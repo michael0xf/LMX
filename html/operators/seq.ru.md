@@ -194,6 +194,15 @@
   seq\sdl\ClearProperty(input_props input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-732)
 
   Источник: [SDL_properties.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L497) · [SDL_properties.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L509)
@@ -213,6 +222,17 @@
   ```lm2
   seq\sdl\CopyProperties(input_src input_dst)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скопируйте все свойства из одной группы свойств в другую, за исключением свойств, требующих очистки (устанавливаемых с помощью SDL_SetPointerPropertyWithCleanup()), которые копироваться не будут. Любое свойство, которое уже существует в `dst`, будет перезаписано.
+
+  потокобезопасность: эту function можно безопасно вызывать из любого thread. Эта function одновременно блокирует mutex как для исходного, так и для целевого набора свойств.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-251)
 
@@ -234,6 +254,19 @@
   seq\sdl\CreateProperties()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Все свойства автоматически уничтожаются при вызове SDL_Quit().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroyProperties
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-156)
 
   Источник: [SDL_properties.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L120) · [SDL_properties.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L134)
@@ -251,6 +284,19 @@
   ```lm2
   seq\sdl\DestroyProperties(input_props)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Все свойства будут удалены, и будут вызваны их function очистки, если таковые имеются.
+
+  безопасность thread: эту function не следует вызывать, пока эти свойства заблокированы или другие thread могут устанавливать или получать значения из этих свойств.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateProperties
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-812)
 
@@ -272,6 +318,17 @@
   seq\sdl\EnumerateProperties(input_props input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  callback вызывается для каждого свойства в группе свойств. Свойства блокируются во время перечисления.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-754)
 
   Источник: [SDL_properties.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L530) · [SDL_properties.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L546)
@@ -291,6 +348,21 @@
   ```lm2
   seq\sdl\GetBooleanProperty(input_props input_name input_default_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете использовать SDL_GetPropertyType(), чтобы узнать, существует ли свойство и является ли оно boolean.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+  са: SDL_HasProperty
+  са: SDL_SetBooleanProperty
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-688)
 
@@ -312,6 +384,21 @@
   seq\sdl\GetFloatProperty(input_props input_name input_default_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете использовать SDL_GetPropertyType(), чтобы узнать, существует ли свойство и является ли оно свойством с плавающей запятой.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+  са: SDL_HasProperty
+  са: SDL_SetFloatProperty
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-644)
 
   Источник: [SDL_properties.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L453) · [SDL_properties.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L473)
@@ -331,6 +418,15 @@
   ```lm2
   seq\sdl\GetGlobalProperties()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-142)
 
@@ -352,6 +448,21 @@
   seq\sdl\GetNumberProperty(input_props input_name input_default_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете использовать SDL_GetPropertyType(), чтобы узнать, существует ли свойство и является ли оно числовым свойством.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+  са: SDL_HasProperty
+  са: SDL_SetNumberProperty
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-600)
 
   Источник: [SDL_properties.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L431) · [SDL_properties.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L451)
@@ -372,6 +483,26 @@
   seq\sdl\GetPointerProperty(input_props input_name input_default_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По соглашению имена свойств, которые SDL предоставляет object, будут начинаться с "SDL.", а имена свойств, которые SDL использует внутри, будут начинаться с "SDL.internal.". Они должны рассматриваться как доступные read-only и не должны изменяться приложениями.
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, хотя возвращаемые данные не защищены и потенциально могут быть освобождены, если вы вызовете SDL_SetPointerProperty() или SDL_ClearProperty() для этих свойств из другого thread.
+  Если вам нужно избежать этого, используйте SDL_LockProperties() и SDL_UnlockProperties().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetBooleanProperty
+  са: SDL_GetFloatProperty
+  са: SDL_GetNumberProperty
+  са: SDL_GetPropertyType
+  са: SDL_GetStringProperty
+  са: SDL_HasProperty
+  са: SDL_SetPointerProperty
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-508)
 
   Источник: [SDL_properties.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L374) · [SDL_properties.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L405)
@@ -391,6 +522,17 @@
   ```lm2
   seq\sdl\GetPropertyType(input_props input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasProperty
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-479)
 
@@ -426,6 +568,17 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-474)
 
   Источник: [SDL_properties.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L343) · [SDL_properties.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L356)
@@ -446,6 +599,21 @@
   seq\sdl\LockProperties(input_props)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите многопоточную lock для этих свойств. Другие thread будут ждать, пытаясь заблокировать эти свойства, пока они не будут разблокированы. Свойства должны быть разблокированы до того, как они будут уничтожены.
+
+  lock автоматически применяется при настройке отдельных свойств. Эта function необходима только в том случае, если вы хотите установить несколько свойств атомарно или хотите гарантировать, что запрашиваемые свойства не будут освобождены в другом thread.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_UnlockProperties
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-286)
 
   Источник: [SDL_properties.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L157) · [SDL_properties.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L179)
@@ -463,6 +631,17 @@
   ```lm2
   seq\sdl\UnlockProperties(input_props)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LockProperties
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-303)
 
@@ -752,6 +931,13 @@
   seq\apr\table_compress(input_t input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При объединении дубликатов два значения объединяются и разделяются string ", ".
+
+  </details>
+
   **Реализация C:** [apr_tables.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-1096)
 
   Источник: [apr_tables.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L488) · [apr_tables.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L499)
@@ -772,6 +958,13 @@
   seq\apr\table_copy(input_p input_t)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: ключи таблицы и соответствующие значения не копируются
+
+  </details>
+
   **Реализация C:** [apr_tables.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-412)
 
   Источник: [apr_tables.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L234) · [apr_tables.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L241)
@@ -787,6 +980,17 @@
   **Результат:** FALSE, если одна из итераций comp() вернула ноль; TRUE, если все итерации вернули ненулевое значение.
 
   **Форма вызова `apr_table_do`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вызов function `comp` возвращает ноль, итерация продолжится с использованием следующего указанного ключа, если таковой имеется.
+
+  ... array varargs из нуля или более (char *) ключей, за которыми следует NULL.
+
+  см.: apr_table_do_callback_fn_t @see apr_table_vdo
+
+  </details>
 
   **Реализация C:** [apr_tables.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-918)
 
@@ -868,6 +1072,13 @@
   seq\apr\table_make(input_p input_nelts)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: эта таблица может хранить только текстовые данные
+
+  </details>
+
   **Реализация C:** [apr_tables.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-400)
 
   Источник: [apr_tables.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L225) · [apr_tables.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L232)
@@ -921,6 +1132,31 @@
   ```lm2
   seq\apr\table_overlap(input_a input_b input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  apr_array_header_t *barr = apr_table_elts(b);
+  apr_table_entry_t *belt = (apr_table_entry_t *)barr->elts;
+  int i;
+
+  for (i = 0; i < barr->nelts; ++i) {
+  if (flags & APR_OVERLAP_TABLES_MERGE) {
+  apr_table_mergen(a, belt[i].key, belt[i].val);
+  }
+  else if (flags & APR_OVERLAP_TABLES_ADD) {
+  apr_table_addn(a, belt[i].key, belt[i].val);
+  }
+  else {
+  apr_table_setn(a, belt[i].key, belt[i].val);
+  }
+  }
+
+  За исключением того, что он более эффективен (меньше места и процессорного времени), особенно когда b имеет много элементов.
+
+  Обратите внимание на предположения относительно ключей и значений в b — они должны находиться в предке пула a.  На практике b и a обычно принадлежат одному и тому же пулу.
+
+  </details>
 
   **Реализация C:** [apr_tables.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-1233)
 
@@ -978,6 +1214,13 @@
   seq\apr\table_setn(input_t input_key input_val)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: при добавлении данных эта function не создает копию ключа или значения, поэтому следует позаботиться о том, чтобы значения не изменились после их добавления.
+
+  </details>
+
   **Реализация C:** [apr_tables.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-572)
 
   Источник: [apr_tables.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L294) · [apr_tables.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L304)
@@ -1016,6 +1259,15 @@
   seq\apr\table_vdo(input_comp input_rec input_t input_vp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вызов function `comp` возвращает ноль, итерация продолжится с использованием следующего указанного ключа, если таковой имеется.
+
+  см.: apr_table_do_callback_fn_t @see apr_table_do
+
+  </details>
+
   **Реализация C:** [apr_tables.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-961)
 
   Источник: [apr_tables.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L414) · [apr_tables.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L433)
@@ -1047,6 +1299,17 @@
   seq\sdl\SetBooleanProperty(input_props input_name input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetBooleanProperty
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-463)
 
   Источник: [SDL_properties.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L326) · [SDL_properties.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L341)
@@ -1066,6 +1329,17 @@
   ```lm2
   seq\sdl\SetFloatProperty(input_props input_name input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetFloatProperty
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-452)
 
@@ -1087,6 +1361,17 @@
   seq\sdl\SetNumberProperty(input_props input_name input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumberProperty
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-441)
 
   Источник: [SDL_properties.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L292) · [SDL_properties.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L307)
@@ -1106,6 +1391,23 @@
   ```lm2
   seq\sdl\SetPointerProperty(input_props input_name input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPointerProperty
+  са: SDL_HasProperty
+  са: SDL_SetBooleanProperty
+  са: SDL_SetFloatProperty
+  са: SDL_SetNumberProperty
+  са: SDL_SetPointerPropertyWithCleanup
+  са: SDL_SetStringProperty
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-381)
 
@@ -1127,6 +1429,23 @@
   seq\sdl\SetPointerPropertyWithCleanup(input_props input_name input_value input_cleanup input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function очистки также вызывается, если установка свойства по какой-либо причине не удалась.
+
+  Для простой установки основных datatype, таких как числа, логические значения или string, вместо этого используйте SDL_SetNumberProperty, SDL_SetBooleanProperty,  или SDL_SetStringProperty, поскольку эти function будут выполнять очистку от вашего имени. Эта function предназначена только для более сложных пользовательских данных.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPointerProperty
+  са: SDL_SetPointerProperty
+  са: SDL_CleanupPropertyCallback
+
+  </details>
+
   **Реализация C:** [SDL_properties.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-355)
 
   Источник: [SDL_properties.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L218) · [SDL_properties.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L247)
@@ -1146,6 +1465,19 @@
   ```lm2
   seq\sdl\SetStringProperty(input_props input_name input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function создает копию string; вызывающему абоненту не нужно сохранять данные после завершения этого вызова.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetStringProperty
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-420)
 
@@ -1245,6 +1577,13 @@
   seq\apr\hash_do(input_comp input_rec input_ht)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: apr_hash_do_callback_fn_t
+
+  </details>
+
   **Реализация C:** [apr_hash.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-527)
 
   Источник: [apr_hash.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L257) · [apr_hash.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L269)
@@ -1280,6 +1619,13 @@
   ```lm2
   seq\apr\hash_first(input_p input_ht)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пример:
+
+  </details>
 
   **Реализация C:** [apr_hash.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-140)
 
@@ -2086,6 +2432,13 @@ DictionarySize:
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: это не потокобезопасно и предназначено для отчетности/мониторинга queue.
+
+  </details>
+
   **Реализация C:** [apr_queue.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-251)
 
   Источник: [apr_queue.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L105) · [apr_queue.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L113)
@@ -2438,6 +2791,13 @@ DictionarySize:
   seq\netcdf\ncproplistadd(input_plist input_key input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте запись NCP_CONST в список свойств.
+
+  </details>
+
   **Реализация C:** [ncproplist.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-142)
 
   Источник: [ncproplist.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L134) · [ncproplist.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L103)
@@ -2457,6 +2817,14 @@ DictionarySize:
   ```lm2
   seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте байтовую string в список свойств.
+  Проплист берет на себя управление значением => не освобождать.
+
+  </details>
 
   **Реализация C:** [ncproplist.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-171)
 
@@ -2478,6 +2846,15 @@ DictionarySize:
   seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Самый общий случай добавления свойства.
+  Значение всегда является указателем некоторой произвольной сложной structure.
+  Проплист берет на себя управление значением => не освобождать.
+
+  </details>
+
   **Реализация C:** [ncproplist.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-223)
 
   Источник: [ncproplist.c:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L210) · [ncproplist.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L110)
@@ -2495,6 +2872,13 @@ DictionarySize:
   ```lm2
   seq\netcdf\ncproplistclone(input_src input_clone)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Клонирование с использованием NCtypefcn для копирования значений
+
+  </details>
 
   **Реализация C:** [ncproplist.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-247)
 
@@ -2538,6 +2922,13 @@ DictionarySize:
   seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ поиска и return value и размер
+
+  </details>
+
   **Реализация C:** [ncproplist.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-309)
 
   Источник: [ncproplist.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L300) · [ncproplist.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L116)
@@ -2558,6 +2949,13 @@ DictionarySize:
   seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить i-й ключ+значение.a
+
+  </details>
+
   **Реализация C:** [ncproplist.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-343)
 
   Источник: [ncproplist.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L333) · [ncproplist.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L127)
@@ -2577,6 +2975,13 @@ DictionarySize:
   ```lm2
   seq\netcdf\ncproplistnew()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создать новый пустой список свойств
+
+  </details>
 
   **Реализация C:** [ncproplist.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-74)
 
@@ -2607,6 +3012,48 @@ DictionarySize:
   seq\sdl\bsearch(input_key input_base input_nmemb input_size input_compare)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Например:
+
+  ```c
+  typedef struct {
+  int key;
+  const char *string;
+  } data;
+
+  int SDLCALL compare(const void *a, const void *b)
+  {
+  const data *A = (const data *)a;
+  const data *B = (const data *)b;
+
+  if (A->n < B->n) {
+  return -1;
+  } else if (B->n < A->n) {
+  return 1;
+  } else {
+  return 0;
+  }
+  }
+
+  data values[] = {
+  { 1, "first" }, { 2, "second" }, { 3, "third" }
+  };
+  data key = { 2, NULL };
+
+  data *result = SDL_bsearch(&key, values, SDL_arraysize(values), sizeof(values[0]), compare);
+  ```
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_bsearch_r
+  са: SDL_qsort
+
+  </details>
+
   **Реализация C:** [SDL_qsort.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_qsort.c&lang=ru#line-572)
 
   Источник: [SDL_stdinc.h:1933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1933) · [SDL_stdinc.h:1981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1981)
@@ -2627,6 +3074,58 @@ DictionarySize:
   seq\sdl\bsearch_r(input_key input_base input_nmemb input_size input_compare input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Например:
+
+  ```c
+  typedef enum {
+  sort_increasing,
+  sort_decreasing,
+  } sort_method;
+
+  typedef struct {
+  int key;
+  const char *string;
+  } data;
+
+  int SDLCALL compare(const void *userdata, const void *a, const void *b)
+  {
+  sort_method method = (sort_method)(uintptr_t)userdata;
+  const data *A = (const data *)a;
+  const data *B = (const data *)b;
+
+  if (A->key < B->key) {
+  return (method == sort_increasing) ? -1 : 1;
+  } else if (B->key < A->key) {
+  return (method == sort_increasing) ? 1 : -1;
+  } else {
+  return 0;
+  }
+  }
+
+  data values[] = {
+  { 1, "first" }, { 2, "second" }, { 3, "third" }
+  };
+  data key = { 2, NULL };
+
+  data *result = SDL_bsearch_r(&key, values, SDL_arraysize(values), sizeof(values[0]), compare, (const void *)(uintptr_t)sort_increasing);
+  ```
+
+  Не используйте среду выполнения C для такой простой function, поскольку мы хотим разрешить callback SDLCALL и пользовательские данные.
+  Замена SDL: взято из публичной библиотеки C (PDCLib):
+  Предоставляется разрешение на использование, изменение и/или распространение по желанию.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_bsearch
+  са: SDL_qsort_r
+
+  </details>
+
   **Реализация C:** [SDL_qsort.c:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_qsort.c&lang=ru#line-547)
 
   Источник: [SDL_qsort.c:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_qsort.c#L544) · [SDL_stdinc.h:2053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2053)
@@ -2645,6 +3144,47 @@ DictionarySize:
   seq\sdl\qsort(input_base input_nmemb input_size input_compare)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Например:
+
+  ```c
+  typedef struct {
+  int key;
+  const char *string;
+  } data;
+
+  int SDLCALL compare(const void *a, const void *b)
+  {
+  const data *A = (const data *)a;
+  const data *B = (const data *)b;
+
+  if (A->n < B->n) {
+  return -1;
+  } else if (B->n < A->n) {
+  return 1;
+  } else {
+  return 0;
+  }
+  }
+
+  data values[] = {
+  { 3, "third" }, { 1, "first" }, { 2, "second" }
+  };
+
+  SDL_qsort(values, SDL_arraysize(values), sizeof(values[0]), compare);
+  ```
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_bsearch
+  са: SDL_qsort_r
+
+  </details>
+
   **Реализация C:** [SDL_qsort.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_qsort.c&lang=ru#line-539)
 
   Источник: [SDL_stdinc.h:1887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1887) · [SDL_stdinc.h:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1931)
@@ -2662,6 +3202,53 @@ DictionarySize:
   ```lm2
   seq\sdl\qsort_r(input_base input_nmemb input_size input_compare input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Например:
+
+  ```c
+  typedef enum {
+  sort_increasing,
+  sort_decreasing,
+  } sort_method;
+
+  typedef struct {
+  int key;
+  const char *string;
+  } data;
+
+  int SDLCALL compare(const void *userdata, const void *a, const void *b)
+  {
+  sort_method method = (sort_method)(uintptr_t)userdata;
+  const data *A = (const data *)a;
+  const data *B = (const data *)b;
+
+  if (A->key < B->key) {
+  return (method == sort_increasing) ? -1 : 1;
+  } else if (B->key < A->key) {
+  return (method == sort_increasing) ? 1 : -1;
+  } else {
+  return 0;
+  }
+  }
+
+  data values[] = {
+  { 3, "third" }, { 1, "first" }, { 2, "second" }
+  };
+
+  SDL_qsort_r(values, SDL_arraysize(values), sizeof(values[0]), compare, (const void *)(uintptr_t)sort_increasing);
+  ```
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_bsearch_r
+  са: SDL_qsort
+
+  </details>
 
   **Реализация C:** [SDL_qsort.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_qsort.c&lang=ru#line-521)
 
@@ -3773,6 +4360,13 @@ DictionarySize:
   seq\klib\hmm_Q(input_hp input_he)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function EM-Q
+
+  </details>
+
   **Реализация C:** [khmm.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-363)
 
   Источник: [khmm.c:361](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L361) · [khmm.h:88](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L88)
@@ -3807,6 +4401,13 @@ DictionarySize:
   seq\klib\hmm_Viterbi(input_hp input_hd)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Алгоритм Витерби
+
+  </details>
+
   **Реализация C:** [khmm.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-83)
 
   Источник: [khmm.c:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L81) · [khmm.h:73](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L73)
@@ -3824,6 +4425,13 @@ DictionarySize:
   ```lm2
   seq\klib\hmm_add_expect(input_he0 input_he1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  добавить he0 к he1
+
+  </details>
 
   **Реализация C:** [khmm.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-346)
 
@@ -3909,6 +4517,13 @@ DictionarySize:
   seq\klib\hmm_expect(input_hp input_hd)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ожидаемое количество
+
+  </details>
+
   **Реализация C:** [khmm.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-297)
 
   Источник: [khmm.c:295](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L295) · [khmm.h:84](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L84)
@@ -3945,6 +4560,13 @@ DictionarySize:
   seq\klib\hmm_lk(input_hd)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  логарифмическое правдоподобие наблюдения
+
+  </details>
+
   **Реализация C:** [khmm.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-245)
 
   Источник: [khmm.c:243](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L243) · [khmm.h:78](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L78)
@@ -3962,6 +4584,13 @@ DictionarySize:
   ```lm2
   seq\klib\hmm_new_data(input_L input_seq input_hp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  новый/удалить hmm_data_t
+
+  </details>
 
   **Реализация C:** [khmm.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-37)
 
@@ -3981,6 +4610,13 @@ DictionarySize:
   seq\klib\hmm_new_exp(input_hp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  новый/удалить hmm_exp_t
+
+  </details>
+
   **Реализация C:** [khmm.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-60)
 
   Источник: [khmm.c:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L58) · [khmm.h:70](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L70)
@@ -3998,6 +4634,13 @@ DictionarySize:
   ```lm2
   seq\klib\hmm_new_par(input_m input_n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  новый/удалить hmm_par_t
+
+  </details>
 
   **Реализация C:** [khmm.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-10)
 
@@ -4035,6 +4678,13 @@ DictionarySize:
   seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  апостериорная вероятность состояний
+
+  </details>
+
   **Реализация C:** [khmm.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-286)
 
   Источник: [khmm.c:284](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L284) · [khmm.h:80](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L80)
@@ -4070,6 +4720,13 @@ DictionarySize:
   ```lm2
   seq\klib\hmm_simulate(input_hp input_L)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  симулировать последовательность
+
+  </details>
 
   **Реализация C:** [khmm.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-386)
 

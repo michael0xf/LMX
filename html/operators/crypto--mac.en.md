@@ -140,6 +140,13 @@ The context retains the algorithm and key between successive message chunks.
   crypto\mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implementation of AES-CMAC-PRF-128 defined in RFC 4615
+
+  </details>
+
   **C implementation:** [cmac.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-387)
 
   Source: [cmac.c:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cmac.c#L384) · [cmac.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L203)
@@ -164,6 +171,23 @@ The context retains the algorithm and key between successive message chunks.
   crypto\mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if `ilen` is `0.`
+
+  Packet-oriented decryption for AEAD/NIST_KW: public function.
+
+  note: If the data is not authentic, then the output buffer
+  is zeroed out to prevent the unauthentic plaintext being
+  used, making this interface safer.
+
+  note: For AEAD modes, the tag must be appended to the
+  ciphertext, as recommended by RFC 5116.
+  (NIST_KW doesn't have a separate tag.)
+
+  </details>
+
   **C implementation:** [cipher.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1665)
 
   Source: [cipher.c:1662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cipher.c#L1662) · [cipher.h:1190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1190)
@@ -187,6 +211,20 @@ The context retains the algorithm and key between successive message chunks.
   crypto\mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if `ilen` is `0.`
+  ilen + 15 is always a safe value.
+
+  Packet-oriented encryption for AEAD/NIST_KW: public function.
+
+  note: For AEAD modes, the tag will be appended to the
+  ciphertext, as recommended by RFC 5116.
+  (NIST_KW doesn't have a separate tag.)
+
+  </details>
+
   **C implementation:** [cipher.c:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=en#line-1614)
 
   Source: [cipher.c:1611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cipher.c#L1611) · [cipher.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1139)
@@ -208,6 +246,23 @@ The context retains the algorithm and key between successive message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function allocates the context, performs the
+  calculation, and frees the context.
+
+  The CMAC result is calculated as
+  output = generic CMAC(cmac key, input buffer).
+
+  note: When the CMAC implementation is supplied by an alternate
+  implementation (through #MBEDTLS_CMAC_ALT), some ciphers
+  may not be supported by that implementation, and thus
+  return an error. Alternate implementations must support
+  AES-128 and AES-256, and may support AES-192 and 3DES.
+
+  </details>
 
   **C implementation:** [cmac.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-347)
 
@@ -231,6 +286,16 @@ The context retains the algorithm and key between successive message chunks.
   crypto\mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It should be followed either by
+  mbedtls_cipher_cmac_reset(), which starts another CMAC
+  operation with the same key, or mbedtls_cipher_free(),
+  which clears the cipher context.
+
+  </details>
+
   **C implementation:** [cmac.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-268)
 
   Source: [cmac.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L133) · [cmac.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L149)
@@ -253,6 +318,17 @@ The context retains the algorithm and key between successive message chunks.
   crypto\mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It should be called after finishing the previous CMAC
+  operation with mbedtls_cipher_cmac_finish().
+  After calling this function,
+  call mbedtls_cipher_cmac_update() to supply the new
+  CMAC operation with data.
+
+  </details>
+
   **C implementation:** [cmac.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-327)
 
   Source: [cmac.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L152) · [cmac.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cmac.h#L168)
@@ -273,6 +349,24 @@ The context retains the algorithm and key between successive message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Once this function has completed, data can be supplied
+  to the CMAC computation by calling
+  mbedtls_cipher_cmac_update().
+
+  To start a CMAC computation using the same key as a previous
+  CMAC computation, use mbedtls_cipher_cmac_finish().
+
+  note: When the CMAC implementation is supplied by an alternate
+  implementation (through #MBEDTLS_CMAC_ALT), some ciphers
+  may not be supported by that implementation, and thus
+  return an error. Alternate implementations must support
+  AES-128 and AES-256, and may support AES-192 and 3DES.
+
+  </details>
 
   **C implementation:** [cmac.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-156)
 
@@ -295,6 +389,21 @@ The context retains the algorithm and key between successive message chunks.
   ```lm2
   crypto\mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The CMAC computation must have previously been started
+  by calling mbedtls_cipher_cmac_starts() or
+  mbedtls_cipher_cmac_reset().
+
+  Call this function as many times as needed to input the
+  data to be authenticated.
+  Once all of the required data has been input,
+  call mbedtls_cipher_cmac_finish() to obtain the result
+  of the CMAC operation.
+
+  </details>
 
   **C implementation:** [cmac.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-198)
 
@@ -329,6 +438,18 @@ The context retains the algorithm and key between successive message chunks.
   ```
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: In case the CMAC routines are provided by an alternative
+  implementation (i.e. #MBEDTLS_CMAC_ALT is defined), the
+  checkup routine will succeed even if the implementation does
+  not support the less widely used AES-192 or 3DES primitives.
+  The self-test requires at least AES-128 and AES-256 to be
+  supported by the underlying implementation.
+
+  </details>
 
   **C implementation:** [cmac.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=en#line-915)
 
@@ -377,6 +498,23 @@ The context retains the algorithm and key between successive message chunks.
   crypto\mbedtls\psa_mac_abort(input_operation)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Aborting an operation frees all associated resources except for the
+  operation structure itself. Once aborted, the operation object
+  can be reused for another operation by calling
+  psa_mac_sign_setup() or psa_mac_verify_setup() again.
+
+  You may call this function any time after the operation object has
+  been initialized by one of the methods described in #psa_mac_operation_t.
+
+  In particular, calling psa_mac_abort() after the operation has been
+  terminated by a call to psa_mac_abort(), psa_mac_sign_finish() or
+  psa_mac_verify_finish() is safe and has no effect.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2626)
 
   Source: [crypto.h:1561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1561) · [crypto.h:1586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1586)
@@ -412,6 +550,23 @@ The context retains the algorithm and key between successive message chunks.
   ```lm2
   crypto\mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  key is not compatible with `alg.`
+  alg is not supported or is not a MAC algorithm.
+  mac_size is too small
+
+  note: To verify the MAC of a message against an
+  expected value, use psa_mac_verify() instead.
+  Beware that comparing integrity or authenticity data such as
+  MAC values with a function such as `memcmp` is risky
+  because the time taken by the comparison may leak information
+  about the MAC value which could allow an attacker to guess
+  a valid MAC and thereby bypass security controls.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:2958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2958)
 
@@ -482,6 +637,17 @@ The context retains the algorithm and key between successive message chunks.
   crypto\mbedtls\psa_mac_update(input_operation input_input input_input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The application must call psa_mac_sign_setup() or psa_mac_verify_setup()
+  before calling this function.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_mac_abort().
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2771)
 
   Source: [crypto.h:1439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1439) · [crypto.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1465)
@@ -520,6 +686,14 @@ The context retains the algorithm and key between successive message chunks.
   crypto\mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  key is not compatible with `alg.`
+  alg is not supported or is not a MAC algorithm.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2985)
 
   Source: [crypto.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1234) · [crypto.h:1267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1267)
@@ -554,6 +728,25 @@ The context retains the algorithm and key between successive message chunks.
   ```lm2
   crypto\mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The application must call psa_mac_verify_setup() before calling this function.
+  This function calculates the MAC of the message formed by concatenating
+  the inputs passed to preceding calls to psa_mac_update(). It then
+  compares the calculated MAC with the expected MAC passed as a
+  parameter to this function.
+
+  When this function returns successfully, the operation becomes inactive.
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_mac_abort().
+
+  note: Implementations shall make the best effort to ensure that the
+  comparison between the actual MAC and the expected MAC is performed
+  in constant time.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2864)
 
@@ -590,6 +783,40 @@ The context retains the algorithm and key between successive message chunks.
   ```lm2
   crypto\mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets up the verification of the MAC
+  (message authentication code) of a byte string against an expected value.
+
+  The sequence of operations to verify a MAC is as follows:
+  -# Allocate an operation object which will be passed to all the functions
+  listed here.
+  -# Initialize the operation object with one of the methods described in the
+  documentation for #psa_mac_operation_t, e.g. #PSA_MAC_OPERATION_INIT.
+  -# Call psa_mac_verify_setup() to specify the algorithm and key.
+  -# Call psa_mac_update() zero, one or more times, passing a fragment
+  of the message each time. The MAC that is calculated is the MAC
+  of the concatenation of these messages in order.
+  -# At the end of the message, call psa_mac_verify_finish() to finish
+  calculating the actual MAC of the message and verify it against
+  the expected value.
+
+  If an error occurs at any step after a call to psa_mac_verify_setup(), the
+  operation will need to be reset by a call to psa_mac_abort(). The
+  application may call psa_mac_abort() at any time after the operation
+  has been initialized.
+
+  After a successful call to psa_mac_verify_setup(), the application must
+  eventually terminate the operation through one of the following methods:
+  - A successful call to psa_mac_verify_finish().
+  - A call to psa_mac_abort().
+
+  key is not compatible with `alg.`
+  alg is not supported or is not a MAC algorithm.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2764)
 
@@ -1072,6 +1299,20 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   crypto\mbedtls\mbedtls_hmac_drbg_init(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function makes the context ready for mbedtls_hmac_drbg_seed(),
+  mbedtls_hmac_drbg_seed_buf() or mbedtls_hmac_drbg_free().
+
+  HMAC_DRBG context initialization
+
+  note: The reseed interval is #MBEDTLS_HMAC_DRBG_RESEED_INTERVAL
+  by default. Override this value by calling
+  mbedtls_hmac_drbg_set_reseed_interval().
+
+  </details>
+
   **C implementation:** [hmac_drbg.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-33)
 
   Source: [hmac_drbg.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L30) · [hmac_drbg.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L104)
@@ -1094,6 +1335,13 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  HMAC_DRBG random function
+
+  </details>
 
   **C implementation:** [hmac_drbg.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-382)
 
@@ -1119,6 +1367,25 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   crypto\mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function automatically reseeds if the reseed counter is exceeded
+  or prediction resistance is enabled.
+
+  output_len > #MBEDTLS_HMAC_DRBG_MAX_REQUEST.
+  add_len > #MBEDTLS_HMAC_DRBG_MAX_INPUT.
+
+  HMAC_DRBG random function with optional additional data:
+  10.1.2.5 (arabic) + 9.3 (Roman)
+
+  note: This function is not thread-safe. It is not safe
+  to call this function if another thread might be
+  concurrently obtaining random numbers from the same
+  context or updating or reseeding the same context.
+
+  </details>
+
   **C implementation:** [hmac_drbg.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-306)
 
   Source: [hmac_drbg.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L302) · [hmac_drbg.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L315)
@@ -1140,6 +1407,18 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  HMAC_DRBG reseeding: 10.1.2.4 + 9.2
+
+  note: This function is not thread-safe. It is not safe
+  to call this function if another thread might be
+  concurrently obtaining random numbers from the same
+  context or updating or reseeding the same context.
+
+  </details>
 
   **C implementation:** [hmac_drbg.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-210)
 
@@ -1166,6 +1445,16 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  HMAC_DRBG initialisation (10.1.2.3 + 9.1)
+
+  The nonce is not passed as a separate parameter but extracted
+  from the entropy source as suggested in 8.6.7.
+
+  </details>
 
   **C implementation:** [hmac_drbg.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-222)
 
@@ -1243,6 +1532,15 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   crypto\mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See the documentation of mbedtls_hmac_drbg_seed() for the default value.
+
+  Set entropy length grabbed for seeding
+
+  </details>
+
   **C implementation:** [hmac_drbg.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-289)
 
   Source: [hmac_drbg.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L286) · [hmac_drbg.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L241)
@@ -1261,6 +1559,19 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   crypto\mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set prediction resistance
+
+  note: If enabled, entropy is gathered at the beginning of
+  every call to mbedtls_hmac_drbg_random_with_add()
+  or mbedtls_hmac_drbg_random().
+  Only use this if your entropy source has sufficient
+  throughput.
+
+  </details>
+
   **C implementation:** [hmac_drbg.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-280)
 
   Source: [hmac_drbg.c:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/hmac_drbg.c#L277) · [hmac_drbg.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hmac_drbg.h#L225)
@@ -1278,6 +1589,19 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The reseed interval is the number of calls to mbedtls_hmac_drbg_random()
+  or mbedtls_hmac_drbg_random_with_add() after which the entropy function
+  is called again.
+
+  The default value is #MBEDTLS_HMAC_DRBG_RESEED_INTERVAL.
+
+  Set reseed interval
+
+  </details>
 
   **C implementation:** [hmac_drbg.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-297)
 
@@ -1299,6 +1623,18 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   ```lm2
   crypto\mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  HMAC_DRBG update, using optional additional data (10.1.2.2)
+
+  note: This function is not thread-safe. It is not safe
+  to call this function if another thread might be
+  concurrently obtaining random numbers from the same
+  context or updating or reseeding the same context.
+
+  </details>
 
   **C implementation:** [hmac_drbg.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=en#line-43)
 
@@ -1370,6 +1706,17 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   crypto\mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function allocates the context, performs the
+  calculation, and frees the context.
+
+  The HMAC result is calculated as
+  output = generic HMAC(hmac key, input buffer).
+
+  </details>
+
   **C implementation:** [md.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-1072)
 
   Source: [md.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L495) · [md.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L518)
@@ -1411,6 +1758,17 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   ```lm2
   crypto\mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function after mbedtls_md_hmac_starts() and
+  mbedtls_md_hmac_update() to get the HMAC value. Afterwards
+  you may either call mbedtls_md_free() to clear the context,
+  or call mbedtls_md_hmac_reset() to reuse the context with
+  the same HMAC key.
+
+  </details>
 
   **C implementation:** [md.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-1026)
 
@@ -1454,6 +1812,15 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   crypto\mbedtls\mbedtls_md_hmac_reset(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You may call this function after mbedtls_md_hmac_finish().
+  Afterwards call mbedtls_md_hmac_update() to pass the new
+  input.
+
+  </details>
+
   **C implementation:** [md.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-1055)
 
   Source: [md.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L477) · [md.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L493)
@@ -1496,6 +1863,16 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   crypto\mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function after mbedtls_md_setup(), to use
+  the MD context for an HMAC calculation, then call
+  mbedtls_md_hmac_update() to provide the input data, and
+  mbedtls_md_hmac_finish() to get the HMAC value.
+
+  </details>
+
   **C implementation:** [md.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-969)
 
   Source: [md.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L411) · [md.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L430)
@@ -1537,6 +1914,17 @@ HMAC combines a key with a selected hash function and supports one-shot or strea
   ```lm2
   crypto\mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call mbedtls_md_hmac_starts() or mbedtls_md_hmac_reset()
+  before calling this function.
+  You may call this function multiple times to pass the
+  input piecewise.
+  Afterwards, call mbedtls_md_hmac_finish().
+
+  </details>
 
   **C implementation:** [md.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-1017)
 
@@ -1891,6 +2279,17 @@ Authentication and verification use a key and the exact message byte sequence.
   crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a *one time* authenticator.
+  Disclosing the mac reveals the key.
+  See crypto_lock() on how to use it properly.
+
+  Direct interface
+
+  </details>
+
   **C implementation:** [monocypher.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-443)
 
   Source: [monocypher.h:276](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L276) · [monocypher.h:284](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L284)
@@ -1996,6 +2395,20 @@ Authentication and verification use a key and the exact message byte sequence.
   crypto\mbedtls\mbedtls_poly1305_init(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It must be the first API called before using
+  the context.
+
+  It is usually followed by a call to
+  mbedtls_poly1305_starts(), then one or more calls to
+  mbedtls_poly1305_update(), then one call to
+  mbedtls_poly1305_finish(), then finally
+  mbedtls_poly1305_free().
+
+  </details>
+
   **C implementation:** [poly1305.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-228)
 
   Source: [poly1305.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L51) · [poly1305.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L66)
@@ -2016,6 +2429,14 @@ Authentication and verification use a key and the exact message byte sequence.
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The key must be unique and unpredictable for each
+  invocation of Poly1305.
+
+  </details>
 
   **C implementation:** [poly1305.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-349)
 
@@ -2072,6 +2493,14 @@ Authentication and verification use a key and the exact message byte sequence.
   crypto\mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The key must be unique and unpredictable for each
+  invocation of Poly1305.
+
+  </details>
+
   **C implementation:** [poly1305.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-242)
 
   Source: [poly1305.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L78) · [poly1305.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/poly1305.h#L91)
@@ -2092,6 +2521,15 @@ Authentication and verification use a key and the exact message byte sequence.
   ```lm2
   crypto\mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is called between `mbedtls_cipher_poly1305_starts`() and
+  mbedtls_cipher_poly1305_finish().
+  It can be called repeatedly to process a stream of data.
+
+  </details>
 
   **C implementation:** [poly1305.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=en#line-270)
 

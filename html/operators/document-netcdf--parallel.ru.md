@@ -79,6 +79,26 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте файл netCDF для параллельного ввода-вывода.
+
+  Эта function создает новый файл netCDF для параллельного доступа к вводу-выводу.
+
+  Доступ к параллельному вводу-выводу доступен только в сборках библиотек, поддерживающих параллельный ввод-вывод. Для поддержки параллельного ввода-вывода netCDF должен быть собран с netCDF-4 enabled (настройте параметры --enable-netcdf-4 и --enable-parallel4) и с библиотекой HDF5, поддерживающей параллельный ввод-вывод, или с поддержкой библиотеки PnetCDF через параметр --enable-pnetcdf.
+  Эта function является коллективной, т.е. должна вызываться всеми процессами MPI, определенными в коммуникаторе MPI, argument comm. Кроме того, значения argument этой function должны быть одинаковыми для всех процессов MPI.
+
+  См. nc_create() для более полного обсуждения создания файлов.
+
+  nc_create_par_example Пример
+
+  В этом примере из nc_test4/tst_parallel.c создается файл для параллельного ввода-вывода.
+
+  Примечание. При открытии файла netCDF-4 файла HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
+
+  </details>
+
   **Реализация C:** [dparallel.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-100)
 
   Источник: [dparallel.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L14) · [netcdf_par.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L34)
@@ -105,6 +125,13 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   ```lm2
   document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вызывает nc_create_par() после преобразования связи и информации MPI из Фортрана в C, если это необходимо.
+
+  </details>
 
   **Реализация C:** [dparallel.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-438)
 
@@ -150,6 +177,24 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   ```lm2
   document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Откройте существующий файл netCDF для параллельного ввода-вывода.
+
+  Эта function открывает существующий dataset netCDF для параллельного доступа к вводу/выводу. Он автоматически определяет основной format файла. Используйте тот же вызов, чтобы открыть классический netCDF, битовое offset 64, файл CDF-5,  или netCDF-4 .
+
+  Доступ к параллельному вводу-выводу доступен только в сборках библиотек, поддерживающих параллельный ввод-вывод. Для поддержки параллельного ввода-вывода netCDF должен быть собран с netCDF-4 enabled (настройте параметры --enable-netcdf-4 и --enable-parallel4) и с библиотекой HDF5, поддерживающей параллельный ввод-вывод, или с поддержкой библиотеки PnetCDF через параметр --enable-pnetcdf.
+  Эта function является коллективной, т.е. должна вызываться всеми процессами MPI, определенными в коммуникаторе MPI, argument comm. Кроме того, значения argument этой function должны быть одинаковыми для всех процессов MPI.
+
+  Нет необходимости передавать какую-либо информацию о format открываемого файла. type файла будет автоматически определен библиотекой netCDF.
+
+  Начиная с версии 4.3.1.2, , несколько вызовов nc_open_par() с одним и тем же путем будут возвращать одно и то же значение ncid.
+
+  Примечание. При открытии файла netCDF-4 файла HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
+
+  </details>
 
   **Реализация C:** [dparallel.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-208)
 
@@ -264,6 +309,13 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   ```lm2
   document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это коллективная подпрограмма.
+
+  </details>
 
   **Реализация C:** [file.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-881)
 
@@ -680,6 +732,13 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте проанализированную информацию о происхождении. Предоставьте анализатор для атрибута _NCProperties.
+
+  </details>
+
   **Реализация C:** [daux.c:1317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1317)
 
   Источник: [daux.c:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L1307) · [netcdf_aux.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L248)
@@ -705,6 +764,13 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ncmpi_get_file_info() устарел, заменен на ncmpi_inq_file_info().
+
+  </details>
 
   **Реализация C:** [file.c:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2522)
 
@@ -865,6 +931,13 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_libvers()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ----< ncmpi_inq_libvers() >------------------------------------------------
+
+  </details>
 
   **Реализация C:** [lib_version.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Flib_version.c&lang=ru#line-49)
 

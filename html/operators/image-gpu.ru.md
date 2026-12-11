@@ -2232,6 +2232,17 @@ Transform feedback записывает выходы обработки верш
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При возобновлении эту function необходимо вызывать перед вызовом любых других function SDL_GPU.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddEventWatch
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-68) · [SDL_gpu_d3d12.c:9695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2Fd3d12%2FSDL_gpu_d3d12.c&lang=ru#line-9695)
 
   Источник: [SDL_gpu.h:4615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4615) · [SDL_gpu.h:4628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4628)

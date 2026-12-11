@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_5e5993d402406093"></a>
 ## `ezxml_add_child`
 
+Adds a child tag. off is the offset of the child tag relative to the start of the parent tag's character content. Returns the child tag.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,8 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
 ```
-
-Adds a child tag. off is the offset of the child tag relative to the start of the parent tag's character content. Returns the child tag.
 
 **Native result:** `ezxml_t`.
 
@@ -69,6 +69,8 @@ Source: [ezxml.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_d40db43917262b03"></a>
 ## `ezxml_attr`
 
+returns the value of the requested tag attribute, or NULL if not found
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -82,10 +84,6 @@ Source: [ezxml.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 const char * ezxml_attr ( ezxml_t xml , const char * attr )
 ```
 
-returns the value of the requested tag attribute, or NULL if not found
-
-returns the value of the requested tag attribute or NULL if not found
-
 **Native result:** `const char *`.
 
 **Call shape [`ezxml_attr`](../document.lm2#L68232):**
@@ -93,6 +91,13 @@ returns the value of the requested tag attribute or NULL if not found
 ```lm2
 document\markup\ezxml\ezxml_attr(input_xml input_attr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+returns the value of the requested tag attribute or NULL if not found
+
+</details>
 
 **C implementation:** [ezxml.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-76)
 
@@ -103,6 +108,8 @@ Source: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_992928b90745f64e"></a>
 ## `ezxml_child`
+
+returns the first child tag (one level deeper) with the given name or NULL if not found
 
 ### Arguments
 
@@ -116,8 +123,6 @@ Source: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 ezxml_t ezxml_child ( ezxml_t xml , const char * name )
 ```
-
-returns the first child tag (one level deeper) with the given name or NULL if not found
 
 **Native result:** `ezxml_t`.
 
@@ -153,6 +158,8 @@ Source: [ezxml.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_23e3cb58bf89e52b"></a>
 ## `ezxml_cut`
 
+removes a tag along with its subtags without freeing its memory
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -164,8 +171,6 @@ Source: [ezxml.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 ezxml_t ezxml_cut ( ezxml_t xml )
 ```
-
-removes a tag along with its subtags without freeing its memory
 
 **Native result:** `ezxml_t`.
 
@@ -200,6 +205,8 @@ Source: [ezxml.c:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_faee904cba24c597"></a>
 ## `ezxml_error`
 
+returns parser error message or empty string if none
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -212,10 +219,6 @@ Source: [ezxml.c:965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 const char * ezxml_error ( ezxml_t xml )
 ```
 
-returns parser error message or empty string if none
-
-return parser error message or empty string if none
-
 **Native result:** `const char *`.
 
 **Call shape [`ezxml_error`](../document.lm2#L68188):**
@@ -223,6 +226,13 @@ return parser error message or empty string if none
 ```lm2
 document\markup\ezxml\ezxml_error(input_xml)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+return parser error message or empty string if none
+
+</details>
 
 **C implementation:** [ezxml.c:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-827)
 
@@ -234,6 +244,8 @@ Source: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_29727c81456c35c2"></a>
 ## `ezxml_free`
 
+frees the memory allocated for an ezxml structure
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -244,10 +256,6 @@ Source: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 void ezxml_free ( ezxml_t xml )
 ```
 
-frees the memory allocated for an ezxml structure
-
-free the memory allocated for the ezxml structure
-
 **Native result:** `void`.
 
 **Call shape [`ezxml_free`](../document.lm2#L68207):**
@@ -255,6 +263,13 @@ free the memory allocated for the ezxml structure
 ```lm2
 document\markup\ezxml\ezxml_free(input_xml)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+free the memory allocated for the ezxml structure
+
+</details>
 
 **C implementation:** [ezxml.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-784)
 
@@ -265,6 +280,8 @@ Source: [ezxml.c:783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_e15635c914c8e95e"></a>
 ## `ezxml_get`
+
+Traverses the ezxml sturcture to retrieve a specific subtag. Takes a variable length list of tag names and indexes. The argument list must be terminated by either an index of -1 or an empty string tag name. Example: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); This retrieves the title of the 3rd book on the 1st shelf of library. Returns NULL if not found.
 
 ### Arguments
 
@@ -281,8 +298,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 ezxml_t ezxml_get ( ezxml_t xml , ... )
 ```
 
-Traverses the ezxml sturcture to retrieve a specific subtag. Takes a variable length list of tag names and indexes. The argument list must be terminated by either an index of -1 or an empty string tag name. Example: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); This retrieves the title of the 3rd book on the 1st shelf of library. Returns NULL if not found.
-
 **Native result:** `ezxml_t`.
 
 **Call form `ezxml_get`:** variadic arguments require a finite typed specialization
@@ -297,6 +312,8 @@ Source: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_e808c9fb7010b0a3"></a>
 ## `ezxml_idx`
 
+Returns the Nth tag with the same name in the same section at the same depth or NULL if not found. An index of 0 returns the tag given.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -310,11 +327,6 @@ Source: [ezxml.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ezxml_t ezxml_idx ( ezxml_t xml , int idx )
 ```
 
-Returns the Nth tag with the same name in the same section at the same depth or NULL if not found. An index of 0 returns the tag given.
-
-returns the Nth tag with the same name in the same subsection or NULL if not
-found
-
 **Native result:** `ezxml_t`.
 
 **Call shape [`ezxml_idx`](../document.lm2#L68329):**
@@ -322,6 +334,14 @@ found
 ```lm2
 document\markup\ezxml\ezxml_idx(input_xml input_idx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+returns the Nth tag with the same name in the same subsection or NULL if not
+found
+
+</details>
 
 **C implementation:** [ezxml.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-69)
 
@@ -332,6 +352,8 @@ Source: [ezxml.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_6f2046823b043242"></a>
 ## `ezxml_insert`
+
+inserts an existing tag into an ezxml structure
 
 ### Arguments
 
@@ -346,8 +368,6 @@ Source: [ezxml.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
 ```
-
-inserts an existing tag into an ezxml structure
 
 **Native result:** `ezxml_t`.
 
@@ -367,6 +387,8 @@ Source: [ezxml.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_9bc2d779acaa09fb"></a>
 ## `ezxml_new`
 
+returns a new empty ezxml structure with the given root tag name
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -378,8 +400,6 @@ Source: [ezxml.c:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ezxml_t ezxml_new ( const char * name )
 ```
-
-returns a new empty ezxml structure with the given root tag name
 
 **Native result:** `ezxml_t`.
 
@@ -399,6 +419,8 @@ Source: [ezxml.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e05c0ef009c8dde9"></a>
 ## `ezxml_parse_fd`
 
+A wrapper for ezxml_parse_str() that accepts a file descriptor. First attempts to mem map the file. Failing that, reads the file into memory. Returns NULL on failure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -410,8 +432,6 @@ Source: [ezxml.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ezxml_t ezxml_parse_fd ( int fd )
 ```
-
-A wrapper for ezxml_parse_str() that accepts a file descriptor. First attempts to mem map the file. Failing that, reads the file into memory. Returns NULL on failure.
 
 **Native result:** `ezxml_t`.
 
@@ -431,6 +451,8 @@ Source: [ezxml.c:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_465a455d60beba97"></a>
 ## `ezxml_parse_file`
 
+a wrapper for ezxml_parse_fd() that accepts a file name
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -442,10 +464,6 @@ Source: [ezxml.c:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ezxml_t ezxml_parse_file ( const char * file )
 ```
-
-a wrapper for ezxml_parse_fd() that accepts a file name
-
-a wrapper for ezxml_parse_fd that accepts a file name
 
 **Native result:** `ezxml_t`.
 
@@ -470,6 +488,13 @@ ReadEzxmlParseFile:
 
 Calling `run` yields a `ezxml_t` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+a wrapper for ezxml_parse_fd that accepts a file name
+
+</details>
+
 **C implementation:** [ezxml.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-656)
 
 Source: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L655) · [ezxml.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L67) · [ezxml.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L68)
@@ -479,6 +504,8 @@ Source: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_1db9d26b8a0fa878"></a>
 ## `ezxml_parse_fp`
+
+Wrapper for ezxml_parse_str() that accepts a file stream. Reads the entire stream into memory and then parses it. For xml files, use ezxml_parse_file() or ezxml_parse_fd()
 
 ### Arguments
 
@@ -491,8 +518,6 @@ Source: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ezxml_t ezxml_parse_fp ( FILE * fp )
 ```
-
-Wrapper for ezxml_parse_str() that accepts a file stream. Reads the entire stream into memory and then parses it. For xml files, use ezxml_parse_file() or ezxml_parse_fd()
 
 **Native result:** `ezxml_t`.
 
@@ -512,6 +537,8 @@ Source: [ezxml.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_fda3a8e750816438"></a>
 ## `ezxml_parse_str`
 
+Given a string of xml data and its length, parses it and creates an ezxml structure. For efficiency, modifies the data by adding null terminators and decoding ampersand sequences. If you don't want this, copy the data and pass in the copy. Returns NULL on failure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -525,10 +552,6 @@ Source: [ezxml.c:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ezxml_t ezxml_parse_str ( char * s , size_t len )
 ```
 
-Given a string of xml data and its length, parses it and creates an ezxml structure. For efficiency, modifies the data by adding null terminators and decoding ampersand sequences. If you don't want this, copy the data and pass in the copy. Returns NULL on failure.
-
-parse the given xml string and return an ezxml structure
-
 **Native result:** `ezxml_t`.
 
 **Call shape [`ezxml_parse_str`](../document.lm2#L68357):**
@@ -536,6 +559,13 @@ parse the given xml string and return an ezxml structure
 ```lm2
 document\markup\ezxml\ezxml_parse_str(input_s input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+parse the given xml string and return an ezxml structure
+
+</details>
 
 **C implementation:** [ezxml.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-470)
 
@@ -546,6 +576,8 @@ Source: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_98090be0e798bf9f"></a>
 ## `ezxml_pi`
+
+returns a NULL terminated array of processing instructions for the given target
 
 ### Arguments
 
@@ -560,11 +592,6 @@ Source: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 const char * * ezxml_pi ( ezxml_t xml , const char * target )
 ```
 
-returns a NULL terminated array of processing instructions for the given target
-
-returns a null terminated array of processing instructions for the given
-target
-
 **Native result:** `const char * *`.
 
 **Call shape [`ezxml_pi`](../document.lm2#L68256):**
@@ -572,6 +599,14 @@ target
 ```lm2
 document\markup\ezxml\ezxml_pi(input_xml input_target)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+returns a null terminated array of processing instructions for the given
+target
+
+</details>
 
 **C implementation:** [ezxml.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-124)
 
@@ -582,6 +617,8 @@ Source: [ezxml.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_de5b4a1fa60dd301"></a>
 ## `ezxml_set_attr`
+
+Sets the given tag attribute or adds a new attribute if not found. A value of NULL will remove the specified attribute. Returns the tag given.
 
 ### Arguments
 
@@ -596,8 +633,6 @@ Source: [ezxml.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
 ```
-
-Sets the given tag attribute or adds a new attribute if not found. A value of NULL will remove the specified attribute. Returns the tag given.
 
 **Native result:** `ezxml_t`.
 
@@ -617,6 +652,8 @@ Source: [ezxml.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_bbe2b58e6c125af7"></a>
 ## `ezxml_set_flag`
 
+sets a flag for the given tag and returns the tag
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -629,8 +666,6 @@ Source: [ezxml.c:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
 ```
-
-sets a flag for the given tag and returns the tag
 
 **Native result:** `ezxml_t`.
 
@@ -650,6 +685,8 @@ Source: [ezxml.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_d1e703225cac16c7"></a>
 ## `ezxml_set_txt`
 
+sets the character content for the given tag and returns the tag
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -662,8 +699,6 @@ Source: [ezxml.c:958](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
 ```
-
-sets the character content for the given tag and returns the tag
 
 **Native result:** `ezxml_t`.
 
@@ -683,6 +718,8 @@ Source: [ezxml.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_3f78ca0b18a71760"></a>
 ## `ezxml_toxml`
 
+Converts an ezxml structure back to xml. Returns a string of xml data that must be freed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -694,8 +731,6 @@ Source: [ezxml.c:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 char * ezxml_toxml ( ezxml_t xml )
 ```
-
-Converts an ezxml structure back to xml. Returns a string of xml data that must be freed.
 
 **Native result:** `char *`.
 

@@ -42,6 +42,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5PTappend(input_table_id input_nrecords input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5PTappend
+
+  Purpose: Appends packets to the end of a packet table
+
+  </details>
+
   **C implementation:** [H5PT.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-462)
 
   Source: [H5PT.c:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PT.c#L453) · [H5PTpublic.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PTpublic.h#L249)
@@ -64,6 +74,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5PTclose(input_table_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5PTclose
+
+  Purpose: Closes a table (i.e. cleans up all open resources used by a
+  table).
+
+  </details>
 
   **C implementation:** [H5PT.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-418)
 
@@ -89,6 +110,34 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5PTcreate(input_loc_id input_dset_name input_dtype_id input_chunk_size input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The datatype, `dtype_id`, may specify any datatype, including
+  variable-length data.  If `dtype_id` specifies a compound
+  datatype, one or more fields in that compound type may be
+  variable-length.
+
+  chunk_size is the size in number of table entries per chunk.
+  Packet table datasets use HDF5 chunked storage
+  to allow them to grow. This value allows the user
+  to set the size of a chunk. The chunk size affects
+  performance.
+
+  -------------------------------------------------------------------------
+  Function:    H5PTcreate
+
+  Purpose:     Creates a dataset containing a table and returns the Identifier
+  of the table. (Copied mostly from H5PTcreate_fl)
+
+  This function does not handle fill data
+  currently.  Fill data is not necessary because the
+  table is initially of size 0.
+
+  since: 1.10.0 and 1.8.17
+
+  </details>
+
   **C implementation:** [H5PT.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-56)
 
   Source: [H5PT.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PT.c#L42) · [H5PTpublic.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PTpublic.h#L122)
@@ -110,6 +159,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5PTcreate_fl(input_loc_id input_dset_name input_dtype_id input_chunk_size input_compression)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5PTcreate_fl
+
+  Purpose:     Creates a dataset containing a table and returns the
+  identifier of the table.
+
+  This function does not handle fill data
+  currently.  Fill data is not necessary because the
+  table is initially of size 0.
+
+  </details>
 
   **C implementation:** [H5PT.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-169)
 
@@ -133,6 +197,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5PTcreate_index(input_table_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5PTcreate_index, H5PTset_index, H5PTget_index
+
+  Purpose: Resets, sets, and gets the current record index for a packet table
+
+  </details>
 
   **C implementation:** [H5PT.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-616)
 
@@ -158,6 +232,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5PTfree_vlen_buff(input_table_id input_bufflen input_buff)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1.10.0 and 1.8.17 Function re-introduced.
+  Function had been removed in 1.8.3.
+
+  -------------------------------------------------------------------------
+  Function: H5PTfree_vlen_buff
+
+  Purpose: Frees memory used when reading from a variable length packet
+  table.
+
+  </details>
+
   **C implementation:** [H5PT.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-752)
 
   Source: [H5PT.c:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PT.c#L740) · [H5PTpublic.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PTpublic.h#L511)
@@ -181,6 +269,18 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5PTget_dataset(input_table_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5PTget_dataset
+
+  Purpose:     Returns the backend dataset of this packet table
+
+  since: 1.10.0 and 1.8.17
+
+  </details>
+
   **C implementation:** [H5PT.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-799)
 
   Source: [H5PT.c:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PT.c#L790) · [H5PTpublic.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PTpublic.h#L400)
@@ -200,6 +300,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5PTget_index(input_table_id input_pt_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5PT.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-640)
 
@@ -224,6 +331,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5PTget_next(input_table_id input_nrecords input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For a packet table holding variable-length records, the data
+  returned in the buffer will be in form of a #hvl_t struct
+  containing the length of the data and a pointer to it in memory.
+  The memory used by this data must be freed using H5PTfree_vlen_buff().
+
+  -------------------------------------------------------------------------
+  Function: H5PTget_next
+
+  Purpose: Reads packets starting at the current index and updates
+  that index
+
+  </details>
+
   **C implementation:** [H5PT.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-502)
 
   Source: [H5PT.c:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PT.c#L492) · [H5PTpublic.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PTpublic.h#L276)
@@ -246,6 +369,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5PTget_num_packets(input_table_id input_nrecords)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5PTget_num_packets
+
+  Purpose: Returns by reference the number of packets in the packet table
+
+  </details>
 
   **C implementation:** [H5PT.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-667)
 
@@ -270,6 +403,18 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5PTget_type(input_table_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5PTget_type
+
+  Purpose:     Returns the backend type of this packet table
+
+  since: 1.10.0 and 1.8.17
+
+  </details>
+
   **C implementation:** [H5PT.c:824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-824)
 
   Source: [H5PT.c:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PT.c#L815) · [H5PTpublic.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PTpublic.h#L419)
@@ -293,6 +438,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5PTis_valid(input_table_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5PTis_valid
+
+  Purpose: Validates a table identifier
+
+  </details>
 
   **C implementation:** [H5PT.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-693)
 
@@ -330,6 +485,20 @@ A property list configures creation, access or data transfer. Choose its class, 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1.10.0 and 1.8.17 Function re-introduced.
+  Function had been removed in 1.8.3.
+
+  -------------------------------------------------------------------------
+  Function: H5PTis_varlen
+
+  Purpose: Returns 1 if a table_id corresponds to a packet table of variable-
+  length records or 0 for fixed-length records.
+
+  </details>
+
   **C implementation:** [H5PT.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-712)
 
   Source: [H5PT.c:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PT.c#L702) · [H5PTpublic.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PTpublic.h#L369)
@@ -354,6 +523,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5PTopen(input_loc_id input_dset_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5PTopen
+
+  Purpose: Opens a dataset containing a table and returns the Identifier
+  of the table.
+
+  </details>
+
   **C implementation:** [H5PT.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-271)
 
   Source: [H5PT.c:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PT.c#L261) · [H5PTpublic.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5PTpublic.h#L161)
@@ -376,6 +556,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5PTread_packets(input_table_id input_start input_nrecords input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For a packet table holding variable-length records, the data
+  returned in the buffer will be in form of #hvl_t structs,
+  each containing the length of the data and a pointer to it in
+  memory. The memory used by this data must be freed using
+  H5PTfree_vlen_buff().
+
+  -------------------------------------------------------------------------
+  Function: H5PTread_packets
+
+  Purpose: Reads packets from anywhere in a packet table
+
+  </details>
 
   **C implementation:** [H5PT.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-535)
 
@@ -431,6 +627,27 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_driver(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This list does not include custom drivers that might be
+  defined and registered by a user.
+
+  The returned driver identifier is only valid as long as the
+  file driver remains registered.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pget_driver
+
+  Purpose:    Return the ID of the low-level file driver.  PLIST_ID should
+  be a file access property list.
+
+  Note:    The ID returned should not be closed.
+
+  since: 1.2.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:1462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-1462)
 
   Source: [H5Pfapl.c:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L1444) · [H5Ppublic.h:3486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3486)
@@ -458,6 +675,29 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_driver_config_str(input_fapl_id input_config_buf input_buf_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `config_buf` is NULL, the length of the driver configuration
+  string is simply returned. The caller can then allocate a buffer
+  of the appropriate size and call this routine again.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pget_driver_config_str
+
+  Purpose:     Retrieves a string representation of the configuration for
+  the driver set on the given FAPL. The returned string can
+  be used to configure the same driver in an identical way.
+
+  `config_buf` may be NULL, in which case the length of the
+  driver configuration string is simply returned. The caller
+  can then allocate a buffer of the appropriate size and call
+  this routine again.
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-1620)
 
@@ -492,6 +732,38 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_driver_info(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pointer returned by this function points to an “uncopied”
+  struct. Driver-specific versions of that struct are defined
+  for each low-level driver in the relevant source code file
+  H5FD*.c. For example, the struct used for the MULTI driver is
+  H5FD_multi_fapl_t defined in H5FDmulti.c.
+
+  If no driver-specific properties have been registered,
+  H5Pget_driver_info() returns NULL.
+
+  1.10.1 Return value was changed from \em void * to
+  const \em void *.
+  1.8.2 Function publicized in this release; previous releases
+  described this function only in the virtual file driver
+  documentation.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pget_driver_info
+
+  Purpose:    Returns a pointer directly to the file driver-specific
+  information of a file access.
+
+  note: H5Pget_driver_info() and H5Pset_driver() are used only when
+  creating a virtual file driver (VFD) in the virtual file
+  layer (VFL).
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:1534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-1534)
 
   Source: [H5Pfapl.c:1517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L1517) · [H5Ppublic.h:3516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3516)
@@ -511,6 +783,18 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_dxpl_mpio(input_dxpl_id input_xfer_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Upon return, `xfer_mode` contains the data transfer mode, if it is
+  non-null.
+
+  H5Pget_dxpl_mpio() is not a collective function.
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5FDmpio.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=en#line-584)
 
@@ -534,6 +818,14 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_elink_fapl(input_lapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:	Gets the file access property list identifier that is
+  set for link access property.
+
+  </details>
+
   **C implementation:** [H5Plapl.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-1033)
 
   Source: [H5Plapl.c:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Plapl.c#L1022) · [H5Ppublic.h:9437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9437)
@@ -553,6 +845,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_core(input_fapl_id input_increment input_backing_store)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5FDcore.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=en#line-620)
 
@@ -574,6 +873,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_fapl_direct(input_fapl_id input_boundary input_block_size input_cbuf_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See H5Pset_fapl_direct() for discussion of these values,
+  requirements, and important considerations.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5FDdirect.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=en#line-252)
 
   Source: [H5FDdirect.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdirect.h#L99) · [H5FDdirect.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdirect.h#L121)
@@ -594,6 +903,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5FDfamily.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=en#line-373)
 
   Source: [H5FDfamily.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDfamily.h#L89) · [H5FDfamily.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDfamily.h#L107)
@@ -613,6 +929,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_hdfs(input_fapl_id input_fa_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.10.6
+
+  </details>
 
   **C implementation:** [H5FDhdfs.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=en#line-610)
 
@@ -637,6 +960,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_fapl_ioc(input_fapl_id input_config_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pget_fapl_ioc
+
+  Purpose:     Returns information about the IOC file access property
+  list through the structure config_out.
+
+  Will fail if config_out is received without pre-set valid
+  magic and version information.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5FDioc.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=en#line-360)
 
   Source: [H5FDioc.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDioc.c#L347) · [H5FDioc.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDioc.h#L160)
@@ -656,6 +995,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_mirror(input_fapl_id input_fa_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.10.7
+
+  </details>
 
   **C implementation:** [H5FDmirror.c:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=en#line-1237)
 
@@ -677,6 +1023,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_fapl_mpio(input_fapl_id input_comm input_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Since the MPI communicator and Info object are duplicates of the
+  stored information, future modifications to the access property list
+  will not affect them. It is the responsibility of the application to
+  free these objects.
+
+  1.4.5 Handling of the MPI Communicator and Info object changed at
+  this release. A duplicate of each of these is now stored in the
+  property list instead of pointers to each.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5FDmpio.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=en#line-474)
 
   Source: [H5FDmpio.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmpio.h#L103) · [H5FDmpio.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmpio.h#L129)
@@ -696,6 +1058,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5FDmulti.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=en#line-326)
 
@@ -720,6 +1089,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_onion(input_fapl_id input_fa_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -----------------------------------------------------------------------------
+  Function:    H5Pget_fapl_onion
+
+  Purpose:     Copy the Onion configuration information from the FAPL at
+  `fapl_id` to the destination pointer `fa_out`.
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5FDonion.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=en#line-271)
 
@@ -762,6 +1144,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Retrieves any I/O block caching parameters set for the ros3
+  VFD.
+
+  since: 2.2.0
+
+  </details>
+
   **C implementation:** [H5FDros3.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=en#line-1119)
 
   Source: [H5FDros3.c:1109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.c#L1109) · [H5FDros3.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.h#L397)
@@ -780,6 +1172,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_fapl_ros3_endpoint(input_fapl_id input_size input_endpoint)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.0.0
+
+  </details>
+
   **C implementation:** [H5FDros3.c:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=en#line-987)
 
   Source: [H5FDros3.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.h#L351) · [H5FDros3.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.h#L363)
@@ -797,6 +1196,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_ros3_token(input_fapl_id input_size input_token)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.14.2
+
+  </details>
 
   **C implementation:** [H5FDros3.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=en#line-626)
 
@@ -817,6 +1223,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_fapl_splitter(input_fapl_id input_config_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The splitter VFD echoes file manipulation (e.g. create, truncate)
+  and write calls to a second file.
+
+  note: The splitter VFD should not be confused with the split VFD,
+  which is a simplification of the multi VFD and creates separate
+  files for metadata and data.
+
+  since: 1.12.1, back-ported to 1.10.7
+
+  </details>
 
   **C implementation:** [H5FDsplitter.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=en#line-306)
 
@@ -842,6 +1262,35 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_fapl_subfiling(input_fapl_id input_config_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `ioc_fapl_id` field of the returned structure will be the ID of a copied or
+  newly-created property list which should be closed with H5Pclose() when the
+  configuration structure is no longer in use. An application should also be sure to
+  close this property list ID first if a different property list ID will be assigned
+  to the `ioc_fapl_id` field.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pget_fapl_subfiling
+
+  Purpose:     Returns information about the subfiling file access
+  property list though the function arguments.
+
+  note: H5Pget_fapl_subfiling() returns the #H5FD_SUBFILING driver properties as they
+  were initially set for the File Access Property List using H5Pset_fapl_subfiling().
+  Alternatively, the driver properties can be modified at runtime according to values
+  set for the #H5FD_SUBFILING_STRIPE_SIZE, #H5FD_SUBFILING_IOC_PER_NODE and
+  #H5FD_SUBFILING_IOC_SELECTION_CRITERIA environment variables. However, driver
+  properties set through environment variables will not be reflected in what is
+  returned by H5Pget_fapl_subfiling(), so an application may need to check those
+  environment variables to get accurate values for the #H5FD_SUBFILING driver
+  properties.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5FDsubfiling.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=en#line-524)
 
   Source: [H5FDsubfiling.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDsubfiling.c#L513) · [H5FDsubfiling.h:379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDsubfiling.h#L379)
@@ -861,6 +1310,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_mpio_actual_chunk_opt_mode(input_plist_id input_actual_chunk_opt_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pget_mpio_actual_chunk_opt_mode() retrieves the type of chunk
+  optimization performed when collective I/O was requested. This
+  property is set before I/O takes place, and will be set even if I/O
+  fails.
+
+  Valid values returned in `actual_chunk_opt_mode`:
+  this H5D_mpio_actual_chunk_opt_mode_t_snip
+  \click4more
+
+  since: 1.8.8
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1899)
 
@@ -882,6 +1347,31 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_mpio_actual_io_mode(input_plist_id input_actual_io_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pget_mpio_actual_io_mode() retrieves the type of I/O performed on
+  the selection of the current process. This property is set after all
+  I/O is completed; if I/O fails, it will not be set.
+
+  Valid values returned in `actual_io_mode`:
+  this H5D_mpio_actual_io_mode_t_snip
+  \click4more
+
+  attention: All processes do not need to have the same value. For example, if
+  I/O is being performed using the multi chunk optimization scheme,
+  one process's selection may include only chunks accessed
+  collectively, while another may include chunks accessed
+  independently. In this case, the first process will report
+  #H5D_MPIO_CHUNK_COLLECTIVE while the second will report
+  #H5D_MPIO_CHUNK_INDEPENDENT.
+
+  see: H5Pget_mpio_no_collective_cause(), H5Pget_mpio_actual_chunk_opt_mode()
+
+  since: 1.8.8
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1931)
 
   Source: [H5Ppublic.h:8436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8436) · [H5Ppublic.h:8476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8476)
@@ -901,6 +1391,45 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_mpio_no_collective_cause(input_plist_id input_local_no_collective_cause input_global_no_collective_cause)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pget_mpio_no_collective_cause() serves two purposes. It can be
+  used to determine whether collective I/O was used for the last
+  preceding parallel I/O call. If collective I/O was not used, the
+  function retrieves the local and global causes that broke collective
+  I/O on that parallel I/O call. The properties retrieved by this
+  function are set before I/O takes place and are retained even when
+  I/O fails.
+
+  Valid values returned in `local_no_collective_cause` and \p
+  global_no_collective_cause are as follows or, if there are multiple
+  causes, a bitwise OR of the relevant causes; the numbers in the
+  center column are the bitmask values:
+  this H5D_mpio_no_collective_cause_t_snip
+  \click4more
+
+  attention: Each process determines whether it can perform collective I/O and
+  broadcasts the result. Those results are combined to make a
+  collective decision; collective I/O will be performed only if all
+  processes can perform collective I/O.\n
+  If collective I/O was not used, the causes that prevented it are
+  reported by individual process by means of an enumerated set. The
+  causes may differ among processes, so H5Pget_mpio_no_collective_cause()
+  returns two property values.
+
+  The first value is the one produced
+  by the local process to report local causes. This local information
+  is encoded in an enumeration, the `H5D_mpio_no_collective_cause_t`
+  described above, with all individual causes combined into a single
+  enumeration value by means of a bitwise OR operation. The second
+  value reports global causes; this global value is the result of a
+  bitwise-OR operation across the values returned by all the processes.
+
+  since: 1.8.10
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1961)
 
@@ -927,6 +1456,33 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_driver(input_plist_id input_driver_id input_driver_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The driver properties will be copied into the property list
+  and the reference count on the driver will be incremented,
+  allowing the caller to close the driver identifier but still
+  use the property list.
+
+  1.8.2 Function publicized in this release; previous releases
+  described this function only in the virtual file driver
+  documentation.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_driver
+
+  Purpose:    Set the file driver (DRIVER_ID) for a file access
+  property list (PLIST_ID) and supply an optional
+  struct containing the driver-specific properties
+  (DRIVER_INFO).  The driver properties will be copied into the
+  property list and the reference count on the driver will be
+  incremented, allowing the caller to close the driver ID but
+  still use the property list.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-1211)
 
   Source: [H5Pfapl.c:1194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L1194) · [H5Ppublic.h:4390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4390)
@@ -951,6 +1507,30 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_driver_by_name(input_plist_id input_driver_name input_driver_config)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the driver specified by `driver_name` is not currently
+  registered, an attempt will be made to load the driver as a
+  plugin.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_driver_by_name
+
+  Purpose:     Set the file driver name (DRIVER_NAME) for a file access
+  property list (PLIST_ID) and supply an optional string
+  containing the driver-specific properties (DRIVER_CONFIG).
+  The driver properties string will be copied into the
+  property list.
+
+  If the file driver specified by DRIVER_NAME is not
+  currently registered, an attempt will be made to load the
+  driver as a plugin.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-1296)
 
   Source: [H5Pfapl.c:1278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L1278) · [H5Ppublic.h:4419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4419)
@@ -974,6 +1554,30 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_driver_by_value(input_plist_id input_driver_value input_driver_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the driver specified by `driver_value` is not currently
+  registered, an attempt will be made to load the driver as a
+  plugin.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_driver_by_value
+
+  Purpose:     Set the file driver value (DRIVER_VALUE) for a file access
+  property list (PLIST_ID) and supply an optional string
+  containing the driver-specific properties (DRIVER_CONFIG).
+  The driver properties string will be copied into the
+  property list.
+
+  If the file driver specified by DRIVER_VALUE is not
+  currently registered, an attempt will be made to load the
+  driver as a plugin.
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-1383)
 
@@ -1000,6 +1604,30 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_dxpl_mpio(input_dxpl_id input_xfer_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Valid transfer modes are #H5FD_MPIO_INDEPENDENT (default) and
+  #H5FD_MPIO_COLLECTIVE.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_dxpl_mpio
+
+  Purpose:     Set the data transfer property list DXPL_ID to use transfer
+  mode XFER_MODE. The property list can then be used to control
+  the I/O transfer mode during data I/O operations. The valid
+  transfer modes are:
+
+  H5FD_MPIO_INDEPENDENT:
+  Use independent I/O access (the default).
+
+  H5FD_MPIO_COLLECTIVE:
+  Use collective I/O access.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5FDmpio.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=en#line-542)
 
   Source: [H5FDmpio.c:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmpio.c#L522) · [H5FDmpio.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmpio.h#L131)
@@ -1024,6 +1652,47 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt(input_dxpl_id input_opt_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When an application uses collective I/O with chunked storage, the
+  HDF5 library normally uses an internal algorithm to determine
+  whether that I/O activity should be conducted as one linked-chunk
+  I/O or as multi-chunk I/O. H5Pset_dxpl_mpio_chunk_opt() is provided
+  so that an application can override the library's algorithm in
+  circumstances where the library might lack the information needed to
+  make an optimal decision.
+
+  H5Pset_dxpl_mpio_chunk_opt() works by setting one of the following
+  flags in the parameter `opt_mode`:
+  - #H5FD_MPIO_CHUNK_ONE_IO -	Do one-link chunked I/O
+  - #H5FD_MPIO_CHUNK_MULTI_IO - Do multi-chunked I/O
+
+  This function works by setting a corresponding property in the
+  dataset transfer property list `dxpl_id.`
+
+  The library performs I/O in the specified manner unless it
+  determines that the low-level MPI IO package does not support the
+  requested behavior; in such cases, the HDF5 library will internally
+  use independent I/O.
+
+  Use of this function is optional.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_dxpl_mpio_chunk_opt
+
+  Purpose:     To set a flag to choose linked chunk I/O or multi-chunk I/O
+  without involving decision-making inside HDF5
+
+  Note:        The library will do linked chunk I/O or multi-chunk I/O without
+  involving communications for decision-making process.
+  The library won't behave as it asks for only when we find
+  that the low-level MPI-IO package doesn't support this.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5FDmpio.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=en#line-669)
 
@@ -1062,6 +1731,29 @@ A property list configures creation, access or data transfer. Choose its class, 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The library will calculate the average number of chunks selected by
+  each process when doing collective access with chunked storage. If
+  the number is greater than the threshold set in \p
+  num_chunk_per_proc, the library will use linked-chunk I/O;
+  otherwise, a separate I/O process will be invoked for each chunk
+  (multi-chunk I/O).
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_dxpl_mpio_chunk_opt_num
+
+  Purpose:     To set a threshold for doing linked chunk IO
+
+  Note:        If the number is greater than the threshold set by the user,
+  the library will do linked chunk I/O; otherwise, I/O will be
+  done for every chunk.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5FDmpio.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=en#line-710)
 
   Source: [H5FDmpio.c:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmpio.c#L695) · [H5FDmpio.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmpio.h#L243)
@@ -1086,6 +1778,31 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio(input_dxpl_id input_percent_num_proc_per_chunk)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The library will calculate the percentage of the total number of
+  processes, the ratio, that hold selections in each chunk. If that
+  percentage is greater than the threshold set in \p
+  percent_proc_per_chunk, the library will do collective I/O for this
+  chunk; otherwise, independent I/O will be done for the chunk.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_dxpl_mpio_chunk_opt_ratio
+
+  Purpose:     To set a threshold for doing collective I/O for each chunk
+
+  Note:        The library will calculate the percentage of the number of
+  process holding selections at each chunk. If that percentage
+  of number of process in the individual chunk is greater than
+  the threshold set by the user, the library will do collective
+  chunk I/O for this chunk; otherwise, independent I/O will be
+  done for this chunk.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5FDmpio.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=en#line-754)
 
@@ -1112,6 +1829,27 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_dxpl_mpio_collective_opt(input_dxpl_id input_opt_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Valid transfer modes are #H5FD_MPIO_COLLECTIVE_IO (default) and
+  #H5FD_MPIO_INDIVIDUAL_IO.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_dxpl_mpio_collective_opt
+
+  Purpose:     Set the data transfer property list DXPL_ID to use transfer
+  mode OPT_MODE during I/O. This allows the application to
+  specify collective I/O at the HDF5 interface level (with
+  the H5Pset_dxpl_mpio routine), while controlling whether
+  the actual I/O is performed collectively (e.g., via
+  MPI_File_write_at_all) or independently (e.g., via
+  MPI_File_write_at).
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5FDmpio.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=en#line-626)
 
   Source: [H5FDmpio.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmpio.c#L609) · [H5FDmpio.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmpio.h#L174)
@@ -1133,6 +1871,18 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_elink_fapl(input_lapl_id input_fapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_elink_fapl
+
+  Purpose:     Sets the file access property list for link access
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Plapl.c:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-1003)
 
@@ -1158,6 +1908,46 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_core(input_fapl_id input_increment input_backing_store)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The #H5FD_CORE driver enables an application to work with a file in
+  memory, speeding reads and writes as no disk access is made. File
+  contents are stored only in memory until the file is closed. The \p
+  backing_store parameter determines whether file contents are ever
+  written to disk.
+
+  increment specifies the increment by which allocated memory is to
+  be increased each time more memory is required.
+
+  While using H5Fcreate() to create a core file, if the \p
+  backing_store is set to 1 (true), the file contents are flushed to a
+  file with the same name as this core file when the file is closed or
+  access to the file is terminated in memory.
+
+  The application is allowed to open an existing file with #H5FD_CORE
+  driver. While using H5Fopen() to open an existing file, if the \p
+  backing_store is set to 1 (true) and the `flags` for H5Fopen() is set to
+  #H5F_ACC_RDWR, any change to the file contents are saved to the file
+  when the file is closed. If `backing_store` is set to 0 (false) and the \c
+  flags for H5Fopen() is set to #H5F_ACC_RDWR, any change to the file
+  contents will be lost when the file is closed. If the flags for
+  H5Fopen() is set to #H5F_ACC_RDONLY, no change to the file is
+  allowed either in memory or on file.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_core
+
+  Purpose:     Modify the file access property list to use the H5FD_CORE
+  driver defined in this source file.  The INCREMENT specifies
+  how much to grow the memory each time we need more.
+
+  note: Currently this driver cannot create or open family or multi files.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5FDcore.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=en#line-583)
 
   Source: [H5FDcore.c:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDcore.c#L571) · [H5FDcore.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDcore.h#L38)
@@ -1181,6 +1971,38 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_direct(input_fapl_id input_alignment input_block_size input_cbuf_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  File systems usually require the data address in memory, the file
+  address, and the size of the data to be aligned. The HDF5 library's
+  direct I/O driver is able to handle unaligned data, though that will
+  consume some additional memory resources and may slow
+  performance. To get better performance, use the system function \p
+  posix_memalign to align the data buffer in memory and the HDF5
+  function H5Pset_alignment() to align the data in the file. Be aware,
+  however, that aligned data I/O may cause the HDF5 file to be bigger
+  than the actual data size would otherwise require because the
+  alignment may leave some holes in the file.
+
+  alignment specifies the required alignment boundary in memory.
+
+  block_size specifies the file system block size. A value of 0
+  (zero) means to use HDF5 library's default value of 4KB.
+
+  cbuf_size specifies the copy buffer size.
+
+  -------------------------------------------------------------------------
+  Function:  H5Pset_fapl_direct
+
+  Purpose:  Modify the file access property list to use the H5FD_DIRECT
+  driver defined in this source file.  There are no driver
+  specific properties.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5FDdirect.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDdirect.c&lang=en#line-219)
 
@@ -1208,6 +2030,55 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  memb_size is the size in bytes of each file member. This size
+  will be saved in file when the property list `fapl_id` is used to
+  create a new file. If `fapl_id` is used to open an existing file,
+  memb_size has to be equal to the original size saved in file. A
+  failure with an error message indicating the correct member size
+  will be returned if `memb_size` does not match the size saved. If
+  any user does not know the original size, #H5F_FAMILY_DEFAULT can be
+  passed in. The library will retrieve the saved size.
+
+  memb_fapl_id is the identifier of the file access property list
+  to be used for each family member.
+
+  The family file driver uses \TText{snprintf} to generate the member file
+  names, passing the member number as an unsigned int.  The file name
+  used with the family file driver must therefore contain a single
+  {printf} format specifier that indicates a variable of the correct
+  width and produces unique strings for each member number passed as a
+  parameter to snprintf. For example one might insert \TText{%06d}
+  into the file name string. There must be no other format specifiers
+  in the string.
+
+  If this file driver is for the source file of a virtual dataset
+  (VDS) \TText{printf}-style mapping, special care must be taken. In this case
+  the VDS code expands the file name with \TText{snprintf} first, then the
+  family driver second. This means that, while the format specifier
+  for the VDS block number is inserted normally, the format specifier
+  for the family file driver member number must be escaped such that
+  it is only recognized as a format specifier the second time it is
+  run through \TText{snprintf}. As an example one may use \TText{%%06d} as
+  the member file number format specifier in the source file name.
+
+  1.8.0 Behavior of the `memb_size` parameter was changed.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_family
+
+  Purpose:    Sets the file access property list FAPL_ID to use the family
+  driver. The MEMB_SIZE is the size in bytes of each file
+  member (used only when creating a new file) and the
+  MEMB_FAPL_ID is a file access property list to be used for
+  each family member.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5FDfamily.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDfamily.c&lang=en#line-328)
 
   Source: [H5FDfamily.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDfamily.c#L312) · [H5FDfamily.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDfamily.h#L38)
@@ -1232,6 +2103,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_hdfs(input_fapl_id input_fa)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_hdfs
+
+  Purpose:     Modify the file access property list to use the H5FD_HDFS
+  driver defined in this source file.  All driver specific
+  properties are passed in as a pointer to a suitably
+  initialized instance of H5FD_hdfs_fapl_t
+
+  since: 1.10.6
+
+  </details>
+
   **C implementation:** [H5FDhdfs.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDhdfs.c&lang=en#line-572)
 
   Source: [H5FDhdfs.c:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDhdfs.c#L559) · [H5FDhdfs.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDhdfs.h#L106)
@@ -1254,6 +2140,34 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_ioc(input_fapl_id input_vfd_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The #H5FD_IOC driver is a reference implementation of an "I/O concentrator"
+  file driver that works in conjunction with the #H5FD_SUBFILING driver and
+  provides the I/O backend for servicing I/O requests to subfiles.
+
+  Typically, an HDF5 application won't need to call this routine directly.
+  The #H5FD_IOC driver is usually set up as a side effect of an HDF5 application
+  using the #H5FD_SUBFILING driver, but this routine is provided in case the
+  application wishes to manually configure the #H5FD_IOC driver.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_ioc
+
+  Purpose:     Sets the file access property list to use the
+  IOC driver.
+
+  note: The `vfd_config` parameter may be NULL. In this case, the driver will
+  be setup with default settings. Note that in this case, it is assumed
+  the parent #H5FD_SUBFILING driver was also setup with default settings.
+  If the two drivers differ in configuration settings, application behavior
+  may not be as expected.
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5FDioc.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDioc.c&lang=en#line-314)
 
@@ -1279,6 +2193,406 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_log(input_fapl_id input_logfile input_flags input_buf_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  logfile is the name of the file in which the logging entries are
+  to be recorded.
+
+  The actions to be logged are specified in the parameter `flags`
+  using the pre-defined constants described in the following
+  table. Multiple flags can be set through the use of a logical `OR`
+  contained in parentheses. For example, logging read and write
+  locations would be specified as
+  {(H5FD_LOG_LOC_READ|H5FD_LOG_LOC_WRITE)}.
+
+  <table>
+  <caption>Table1: Logging Flags</caption>
+  <tr>
+  <td>
+  #H5FD_LOG_LOC_READ
+  </td>
+  <td rowspan="3">
+  Track the location and length of every read, write, or seek operation.
+  </td>
+  </tr>
+  <tr><td>#H5FD_LOG_LOC_WRITE</td></tr>
+  <tr><td>#H5FD_LOG_LOC_SEEK</td></tr>
+  <tr>
+  <td>
+  #H5FD_LOG_LOC_IO
+  </td>
+  <td>
+  Track all I/O locations and lengths. The logical equivalent of the following:
+  {(#H5FD_LOG_LOC_READ | #H5FD_LOG_LOC_WRITE | #H5FD_LOG_LOC_SEEK)}
+  </td>
+  </tr>
+  <tr>
+  <td>
+  #H5FD_LOG_FILE_READ
+  </td>
+  <td rowspan="2">
+  Track the number of times each byte is read or written.
+  </td>
+  </tr>
+  <tr><td>#H5FD_LOG_FILE_WRITE</td></tr>
+  <tr>
+  <td>
+  #H5FD_LOG_FILE_IO
+  </td>
+  <td>
+  Track the number of times each byte is read and written. The logical
+  equivalent of the following:
+  {(#H5FD_LOG_FILE_READ | #H5FD_LOG_FILE_WRITE)}
+  </td>
+  </tr>
+  <tr>
+  <td>
+  #H5FD_LOG_FLAVOR
+  </td>
+  <td>
+  Track the type, or flavor, of information stored at each byte.
+  </td>
+  </tr>
+  <tr>
+  <td>
+  #H5FD_LOG_NUM_READ
+  </td>
+  <td rowspan="4">
+  Track the total number of read, write, seek, or truncate operations that occur.
+  </td>
+  </tr>
+  <tr><td>#H5FD_LOG_NUM_WRITE</td></tr>
+  <tr><td>#H5FD_LOG_NUM_SEEK</td></tr>
+  <tr><td>#H5FD_LOG_NUM_TRUNCATE</td></tr>
+  <tr>
+  <td>
+  #H5FD_LOG_NUM_IO
+  </td>
+  <td>
+  Track the total number of all types of I/O operations. The logical equivalent
+  of the following:
+  {(#H5FD_LOG_NUM_READ | #H5FD_LOG_NUM_WRITE | #H5FD_LOG_NUM_SEEK | #H5FD_LOG_NUM_TRUNCATE)}
+  </td>
+  </tr>
+  <tr>
+  <td>
+  #H5FD_LOG_TIME_OPEN
+  </td>
+  <td rowspan="6">
+  Track the time spent in open, stat, read, write, seek, or close operations.
+  </td>
+  </tr>
+  <tr><td>#H5FD_LOG_TIME_STAT</td></tr>
+  <tr><td>#H5FD_LOG_TIME_READ</td></tr>
+  <tr><td>#H5FD_LOG_TIME_WRITE</td></tr>
+  <tr><td>#H5FD_LOG_TIME_SEEK</td></tr>
+  <tr><td>#H5FD_LOG_TIME_CLOSE</td></tr>
+  <tr>
+  <td>
+  #H5FD_LOG_TIME_IO
+  </td>
+  <td>
+  Track the time spent in each of the above operations. The logical equivalent
+  of the following:
+  {(#H5FD_LOG_TIME_OPEN | #H5FD_LOG_TIME_STAT | #H5FD_LOG_TIME_READ | #H5FD_LOG_TIME_WRITE |
+  #H5FD_LOG_TIME_SEEK | #H5FD_LOG_TIME_CLOSE)}
+  </td>
+  </tr>
+  <tr>
+  <td>
+  #H5FD_LOG_ALLOC
+  </td>
+  <td>
+  Track the allocation of space in the file.
+  </td>
+  </tr>
+  <tr>
+  <td>
+  #H5FD_LOG_ALL
+  </td>
+  <td>
+  Track everything. The logical equivalent of the following:
+  {(#H5FD_LOG_ALLOC | #H5FD_LOG_TIME_IO | #H5FD_LOG_NUM_IO | #H5FD_LOG_FLAVOR | #H5FD_LOG_FILE_IO |
+  #H5FD_LOG_LOC_IO)}
+  </td>
+  </tr>
+  </table>
+  The logging driver can track the number of times each byte in the file is
+  read from or written to (using #H5FD_LOG_FILE_READ and #H5FD_LOG_FILE_WRITE)
+  and what kind of data is at that location (e.g., metadata, raw data; using
+  #H5FD_LOG_FLAVOR). This information is tracked in internal buffers of size
+  buf_size, which must be at least the maximum size in bytes of the file to be
+  logged while the log driver is in use.\n
+  One buffer of size buf_size will be created for each of #H5FD_LOG_FILE_READ,
+  #H5FD_LOG_FILE_WRITE and #H5FD_LOG_FLAVOR when those flags are set; these
+  buffers will not grow as the file increases in size.
+
+  Output:
+  This section describes the logging driver (LOG VFD) output.\n
+  The table, immediately below, describes output of the various logging driver
+  flags and function calls. A list of valid flavor values, describing the type
+  of data stored, follows the table.
+  <table>
+  <caption>Table2: Logging Output</caption>
+  <tr>
+  <th>Flag</th><th>VFD Call</th><th>Output and Comments</th>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_LOC_READ</td>
+  <td>Read</td>
+  <td>
+  {%10a-%10a (%10Zu bytes) (%s) Read}\n\n
+  Start position\n
+  End position\n
+  Number of bytes\n
+  Flavor of read\n\n
+  Adds \TText{(\%f s)} and seek time if #H5FD_LOG_TIME_SEEK is also set.
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_LOC_READ</td>
+  <td>Read Error</td>
+  <td>
+  {Error! Reading: %10a-%10a (%10Zu bytes)}\n\n
+  Same parameters as non-error entry.
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_LOC_WRITE</td>
+  <td>Write</td>
+  <td>
+  {%10a-%10a (%10Zu bytes) (%s) Written}\n\n
+  Start position\n
+  End position\n
+  Number of bytes\n
+  Flavor of write\n\n
+  Adds \TText{(\%f s)} and seek time if #H5FD_LOG_TIME_SEEK is also set.
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_LOC_WRITE</td>
+  <td>Write Error</td>
+  <td>
+  {Error! Writing: %10a-%10a (%10Zu bytes)}\n\n
+  Same parameters as non-error entry.
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_LOC_SEEK</td>
+  <td>Read, Write</td>
+  <td>
+  {Seek: From %10a-%10a}\n\n
+  Start position\n
+  End position\n\n
+  Adds \TText{(\%f s)} and seek time if #H5FD_LOG_TIME_SEEK is also set.
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_FILE_READ</td>
+  <td>Close</td>
+  <td>
+  Begins with:\n
+  Dumping read I/O information\n\n
+  Then, for each range of identical values, there is this line:\n
+  {Addr %10-%10 (%10lu bytes) read from %3d times}\n\n
+  Start address\n
+  End address\n
+  Number of bytes\n
+  Number of times read\n\n
+
+  Note: The data buffer is scanned and each range of identical values
+  gets one entry in the log file to save space and make it easier to read.
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_FILE_WRITE</td>
+  <td>Close</td>
+  <td>
+  Begins with:\n
+  Dumping read I/O information\n\n
+  Then, for each range of identical values, there is this line:\n
+  {Addr %10-%10 (%10lu bytes) written to %3d times}\n\n
+  Start address\n
+  End address\n
+  Number of bytes\n
+  Number of times written\n\n
+
+  Note: The data buffer is scanned and each range of identical values
+  gets one entry in the log file to save space and make it easier to read.
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_FLAVOR</td>
+  <td>Close</td>
+  <td>
+  Begins with:\n
+  Dumping I/O flavor information\n\n
+  Then, for each range of identical values, there is this line:\n
+  {Addr %10-%10 (%10lu bytes) flavor is %s}\n\n
+  Start address\n
+  End address\n
+  Number of bytes\n
+  Flavor\n\n
+
+  Note: The data buffer is scanned and each range of identical values
+  gets one entry in the log file to save space and make it easier to read.
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_NUM_READ</td>
+  <td>Close</td>
+  <td>
+  Total number of read operations: \TText{%11u}
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_NUM_WRITE</td>
+  <td>Close</td>
+  <td>
+  Total number of write operations: \TText{%11u}
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_NUM_SEEK</td>
+  <td>Close</td>
+  <td>
+  Total number of seek operations: \TText{%11u}
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_NUM_TRUNCATE</td>
+  <td>Close</td>
+  <td>
+  Total number of truncate operations: \TText{%11u}
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_TIME_OPEN</td>
+  <td>Open</td>
+  <td>
+  Open took: \TText{(\%f s)}
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_TIME_READ</td>
+  <td>Close, Read</td>
+  <td>
+  Total time in read operations: \TText{\%f s}\n\n
+
+  See also: #H5FD_LOG_LOC_READ
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_TIME_WRITE</td>
+  <td>Close, Write</td>
+  <td>
+  Total time in write operations: \TText{\%f s}\n\n
+
+  See also: #H5FD_LOG_LOC_WRITE
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_TIME_SEEK</td>
+  <td>Close, Read, Write</td>
+  <td>
+  Total time in write operations: \TText{\%f s}\n\n
+
+  See also: #H5FD_LOG_LOC_SEEK or #H5FD_LOG_LOC_WRITE
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_TIME_CLOSE</td>
+  <td>Close</td>
+  <td>
+  Close took: \TText{(\%f s)}
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_TIME_STAT</td>
+  <td>Open</td>
+  <td>
+  Stat took: \TText{(\%f s)}
+  </td>
+  </tr>
+  <tr>
+  <td>#H5FD_LOG_ALLOC</td>
+  <td>Alloc</td>
+  <td>
+  {%10-%10 (%10Hu bytes) (\%s) Allocated}\n\n
+  Start of address space\n
+  End of address space\n
+  Total size allocation\n
+  Flavor of allocation
+  </td>
+  </tr>
+  </table>
+
+  Flavors:
+  The \Emph{flavor} describes the type of stored information. The following
+  table lists the flavors that appear in log output and briefly describes each.
+  These terms are provided here to aid in the construction of log message
+  parsers; a full description is beyond the scope of this document.
+  <table>
+  <caption>Table3: Flavors of logged data</caption>
+  <tr>
+  <th>Flavor</th><th>Description</th>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_NOLIST</td>
+  <td>Error value</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_DEFAULT</td>
+  <td>Value not yet set.\n
+  May also be a datatype set in a larger allocation that will be
+  suballocated by the library.</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_SUPER</td>
+  <td>Superblock data</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_BTREE</td>
+  <td>B-tree data</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_DRAW</td>
+  <td>Raw data (for example, contents of a dataset)</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_GHEAP</td>
+  <td>Global heap data</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_LHEAP</td>
+  <td>Local heap data</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_OHDR</td>
+  <td>Object header data</td>
+  </tr>
+  </table>
+
+  1.8.7 The flags parameter has been changed from \TText{unsigned int}
+  to \TText{unsigned long long}.
+  The implementation of the #H5FD_LOG_TIME_OPEN, #H5FD_LOG_TIME_READ,
+  #H5FD_LOG_TIME_WRITE, and #H5FD_LOG_TIME_SEEK flags has been finished.
+  New flags were added: #H5FD_LOG_NUM_TRUNCATE and #H5FD_LOG_TIME_STAT.
+  1.6.0 The `verbosity` parameter has been removed.
+  Two new parameters have been added: `flags` of type \TText{unsigned} and
+  buf_size of type \TText{size_t}.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_log
+
+  Purpose:     Modify the file access property list to use the H5FD_LOG
+  driver defined in this source file.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5FDlog.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDlog.c&lang=en#line-259)
 
   Source: [H5FDlog.c:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDlog.c#L248) · [H5FDlog.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDlog.h#L98)
@@ -1301,6 +2615,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_mirror(input_fapl_id input_fa)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_mirror
+
+  Purpose:     Modify the file access property list to use the mirror
+  driver (H5FD_MIRROR) defined in this source file.
+
+  since: 1.10.7
+
+  </details>
 
   **C implementation:** [H5FDmirror.c:1278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmirror.c&lang=en#line-1278)
 
@@ -1326,6 +2653,65 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_mpio(input_fapl_id input_comm input_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pset_fapl_mpio() is available only in the parallel HDF5 library
+  and is not a collective function.
+
+  comm is the MPI communicator to be used for file open, as defined
+  in `MPI_File_open` of MPI. This function makes a duplicate of the
+  communicator, so modifications to `comm` after this function call
+  returns have no effect on the file access property list.
+
+  info is the MPI Info object to be used for file open, as defined
+  in MPI_File_open() of MPI. This function makes a duplicate copy of
+  the Info object, so modifications to the Info object after this
+  function call returns will have no effect on the file access
+  property list.
+
+  If the file access property list already contains previously-set
+  communicator and Info values, those values will be replaced and the
+  old communicator and Info object will be freed.
+
+  1.4.5 Handling of the MPI Communicator and Info object changed at
+  this release. A duplicate of each of these is now stored in the property
+  list instead of pointers to each.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_mpio
+
+  Purpose:     Store the user supplied MPIO communicator comm and info in
+  the file access property list FAPL_ID which can then be used
+  to create and/or open the file.  This function is available
+  only in the parallel HDF5 library and is not collective.
+
+  comm is the MPI communicator to be used for file open as
+  defined in MPI_FILE_OPEN of MPI. This function makes a
+  duplicate of comm. Any modification to comm after this function
+  call returns has no effect on the access property list.
+
+  info is the MPI Info object to be used for file open as
+  defined in MPI_FILE_OPEN of MPI. This function makes a
+  duplicate of info. Any modification to info after this
+  function call returns has no effect on the access property
+  list.
+
+  If fapl_id has previously set comm and info values, they
+  will be replaced and the old communicator and Info object
+  are freed.
+
+  note: Raw dataset chunk caching is not currently supported when using this
+  file driver in read/write mode. All calls to H5Dread() and H5Dwrite()
+  will access the disk directly, and H5Pset_cache() and
+  H5Pset_chunk_cache() will have no effect on performance.\n
+  Raw dataset chunk caching is supported when this driver is used in
+  read-only mode.
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5FDmpio.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmpio.c&lang=en#line-420)
 
@@ -1381,6 +2767,159 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The multi-file driver enables different types of HDF5 data and
+  metadata to be written to separate files. These files are viewed by
+  the HDF5 library and the application as a single virtual HDF5 file
+  with a single HDF5 file address space. The types of data that can be
+  broken out into separate files include raw data, the superblock,
+  B-tree data, global heap data, local heap data, and object
+  headers. At the programmer's discretion, two or more types of data
+  can be written to the same file while other types of data are
+  written to separate files.
+
+  The array `memb_map` maps memory usage types to other memory usage
+  types and is the mechanism that allows the caller to specify how
+  many files are created. The array contains #H5FD_MEM_NTYPES entries,
+  which are either the value #H5FD_MEM_DEFAULT or a memory usage
+  type. The number of unique values determines the number of files
+  that are opened.
+
+  The array `memb_fapl` contains a property list for each memory
+  usage type that will be associated with a file.
+
+  The array `memb_name` should be a name generator (a
+  {printf}-style format with a \TText{%%s} which will be replaced
+  with the name passed to H5FDopen(), usually from H5Fcreate() or
+  H5Fopen()). There must be no other format specifiers in the string.
+
+  The array `memb_addr` specifies the offsets within the virtual
+  address space, from 0 (zero) to #HADDR_MAX, at which each type of
+  data storage begins.
+
+  If `relax` is set to 1 (true), then opening an existing file for
+  read-only access will not fail if some file members are
+  missing. This allows a file to be accessed in a limited sense if
+  just the meta data is available.
+
+  Default values for each of the optional arguments are as follows:
+  <table>
+  <tr>
+  <td>`memb_map`</td>
+  <td>The default member map contains the value #H5FD_MEM_DEFAULT for each element.</td>
+  </tr>
+  <tr>
+  <td>
+  memb_fapl
+  </td>
+  <td>
+  The default value is #H5P_DEFAULT for each element.
+  </td>
+  </tr>
+  <tr>
+  <td>
+  memb_name
+  </td>
+  <td>
+  The default string is \TText{%%s-X.h5} where `X` is one of the following letters:
+  - `s` for #H5FD_MEM_SUPER
+  - `b` for #H5FD_MEM_BTREE
+  - `r` for #H5FD_MEM_DRAW
+  - `g` for #H5FD_MEM_GHEAP
+  - `l` for #H5FD_MEM_LHEAP
+  - `o` for #H5FD_MEM_OHDR
+  </td>
+  </tr>
+  <tr>
+  <td>
+  memb_addr
+  </td>
+  <td>
+  The default setting is that the address space is equally divided
+  among all of the elements:
+  - #H5FD_MEM_SUPER \TText{-> 0 * (HADDR_MAX/6)}
+  - #H5FD_MEM_BTREE \TText{-> 1 * (HADDR_MAX/6)}
+  - #H5FD_MEM_DRAW \TText{-> 2 * (HADDR_MAX/6)}
+  - #H5FD_MEM_GHEAP \TText{-> 3 * (HADDR_MAX/6)}
+  - #H5FD_MEM_LHEAP \TText{-> 4 * (HADDR_MAX/6)}
+  - #H5FD_MEM_OHDR \TText{-> 5 * (HADDR_MAX/6)}
+  </td>
+  </tr>
+  </table>
+
+  Example:
+  The following code sample sets up a multi-file access property list that
+  partitions data into meta and raw files, each being one-half of the address:\n
+
+  1.6.3 `memb_name` parameter type changed to \TText{const char* const*}.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_multi
+
+  Purpose:    Sets the file access property list FAPL_ID to use the multi
+  driver. The MEMB_MAP array maps memory usage types to other
+  memory usage types and is the mechanism which allows the
+  caller to specify how many files are created. The array
+  contains H5FD_MEM_NTYPES entries which are either the value
+  H5FD_MEM_DEFAULT or a memory usage type and the number of
+  unique values determines the number of files which are
+  opened.
+
+  For each memory usage type which will be associated
+  with a file the MEMB_FAPL array should have a property list
+  and the MEMB_NAME array should be a name generator (a
+  printf-style format with a %s which will be replaced with the
+  name passed to H5FDopen(), usually from H5Fcreate() or
+  H5Fopen()).
+
+  If RELAX is set then opening an existing file for read-only
+  access will not fail if some file members are missing.  This
+  allows a file to be accessed in a limited sense if just the
+  meta data is available.
+
+  Defaults:    Default values for each of the optional arguments are:
+
+  H5FD_MEM_DEFAULT for each element.
+
+  letters `s' (H5FD_MEM_SUPER),
+  `b' (H5FD_MEM_BTREE), `r' (H5FD_MEM_DRAW),
+  `g' (H5FD_MEM_GHEAP), 'l' (H5FD_MEM_LHEAP),
+  `o' (H5FD_MEM_OHDR).
+
+  Example:    To set up a multi file access property list which partitions
+  data into meta and raw files each being 1/2 of the address
+  space one would say:
+
+  H5FD_mem_t mt, memb_map[H5FD_MEM_NTYPES];
+  hid_t memb_fapl[H5FD_MEM_NTYPES];
+  const char *memb[H5FD_MEM_NTYPES];
+  haddr_t memb_addr[H5FD_MEM_NTYPES];
+
+  // The mapping...
+  for (mt=0; mt<H5FD_MEM_NTYPES; mt++) {
+  memb_map[mt] = H5FD_MEM_SUPER;
+  }
+  memb_map[H5FD_MEM_DRAW] = H5FD_MEM_DRAW;
+
+  // Member information
+  memb_fapl[H5FD_MEM_SUPER] = H5P_DEFAULT;
+  memb_name[H5FD_MEM_SUPER] = "%s.meta";
+  memb_addr[H5FD_MEM_SUPER] = 0;
+
+  memb_fapl[H5FD_MEM_DRAW] = H5P_DEFAULT;
+  memb_name[H5FD_MEM_DRAW] = "%s.raw";
+  memb_addr[H5FD_MEM_DRAW] = HADDR_MAX/2;
+
+  hid_t fapl = H5Pcreate(H5P_FILE_ACCESS);
+  H5Pset_fapl_multi(fapl, memb_map, memb_fapl,
+  memb_name, memb_addr, true);
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5FDmulti.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=en#line-295)
 
   Source: [H5FDmulti.c:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmulti.c#L221) · [H5FDmulti.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmulti.h#L35)
@@ -1405,6 +2944,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_onion(input_fapl_id input_fa)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -----------------------------------------------------------------------------
+  Function:    H5Pset_fapl_onion
+
+  Purpose      Set the file access property list at `fapl_id` to use the
+  Onion virtual file driver with the given configuration.
+  The info structure may be modified or deleted after this call,
+  as its contents are copied into the FAPL.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5FDonion.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=en#line-311)
 
   Source: [H5FDonion.c:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDonion.c#L298) · [H5FDonion.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDonion.h#L144)
@@ -1428,6 +2982,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_ros3(input_fapl_id input_fa)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Modify the file access property list to use the H5FD_ROS3
+  driver defined in this source file.
+
+  note: As of HDF5 2.0.0, as a side effect of calling this function, if the
+  page buffer size has not been set on fapl_id, it is set to 64 MiB.
+  To set a different page buffer size, simply call
+  H5Pset_page_buffer() with fapl_id and your desired page buffer size.
+  To disable the page buffer, call H5Pset_page_buffer() with a size of
+  0. Disabling the page buffer with the ROS3 driver may cause severe
+  performance degradation.
+
+  </details>
+
   **C implementation:** [H5FDros3.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=en#line-430)
 
   Source: [H5FDros3.c:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.c#L420) · [H5FDros3.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.h#L294)
@@ -1448,6 +3018,65 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For `block_size`, the macro #HDF5_ROS3_VFD_DEFAULT_BLOCK_SIZE may be used
+  to specify that the default block size is desired. For `block_cache_size`,
+  the macro #HDF5_ROS3_VFD_DEFAULT_BLOCK_CACHE_SIZE may be used to specify that
+  the default block cache size is desired. Setting either `block_size` or
+  block_cache_size to 0 will disable I/O block caching in the #H5FD_ROS3
+  driver. This can be useful for reading small amounts of data from a file when
+  the default `block_size` is much larger than the amount of data being read.
+
+  block_cache_size is an upper limit of the amount of bytes which will be
+  allocated for caching I/O blocks, excluding a small amount of additional
+  metadata bytes allocated for each block. The block cache will only keep whole
+  blocks, so `block_cache_size` should be set to some multiple of `block_size.`
+  If `block_cache_size` is specified as a value smaller than `block_size`,
+  block_size will be adjusted down to be equal to `block_cache_size` and
+  the block cache will only hold a single cached I/O block.
+
+  lock_superblock determines whether the I/O block containing a file's
+  superblock metadata should be locked in the block cache and prevented from
+  being evicted when trying to make space for other I/O blocks. Depending on
+  the layout of a file, this can be useful for keeping specific often-used
+  metadata in the block cache.
+
+  The value chosen for `block_size` involves a tradeoff between the number of
+  S3 requests the #H5FD_ROS3 driver might issue and how many bytes may be
+  transferred as a result of those requests. Larger `block_size` values may
+  result in less S3 requests being made, while potentially increasing the total
+  number of bytes transferred if more data than necessary is cached. If
+  block_cache_size is too small, I/O blocks may be evicted from the block
+  cache and re-cached later, possibly resulting in the transferring of
+  significantly more bytes than the size of the file.
+
+  The value chosen for `block_cache_size` involves a tradeoff between performance
+  and memory usage, with larger `block_cache_size` values causing more memory to
+  be used to cache more I/O blocks.
+
+  block_size, this will cause the I/O block containing the file's superblock
+  metadata to  NOT  be locked in the I/O block cache. For this case,
+  block_size should be adjusted accordingly to be at least as large as the user
+  block plus some bytes for the superblock metadata.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_ros3_block_caching
+
+  Purpose:     Sets I/O block caching parameters for the ros3 VFD.
+
+  note: The #H5FD_ROS3 driver only performs I/O block caching when a file does
+  NOT  use paged file space allocation. If a file uses paged file
+  space allocation, the library's existing page buffering mechanism will be used
+  instead.
+  warning: When `lock_superblock` is specified as `true`, the first I/O block cached when
+  attempting to locate a file's superblock is assumed to contain the superblock
+  metadata. If a file contains a user block that is as large as, or larger than,
+  since: 2.2.0
+
+  </details>
 
   **C implementation:** [H5FDros3.c:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=en#line-1059)
 
@@ -1472,6 +3101,28 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_ros3_endpoint(input_fapl_id input_endpoint)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The full list of places the driver looks for an endpoint URL, and
+  how to suppress every source but this one, is given in
+  sec_ros3_endpoint.
+
+  Note, the endpoint URL is only needed when you want to access a S3 bucket
+  using an alternate URL. For example, this can be useful when using s3:// object
+  URIs to access files which are located somewhere other than the standard
+  s3.<region-code>.amazonaws.com.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_ros3_endpoint
+
+  Purpose:     Modify the file access property list by adding or modifying
+  the endpoint url property.
+
+  since: 2.0.0
+
+  </details>
+
   **C implementation:** [H5FDros3.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=en#line-934)
 
   Source: [H5FDros3.c:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.c#L924) · [H5FDros3.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.h#L365)
@@ -1495,6 +3146,23 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_ros3_token(input_fapl_id input_token)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note, the session token is only needed when you want to access a S3 bucket
+  using temporary security credentials.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_ros3_token
+
+  Purpose:     Modify the file access property list to use the H5FD_ROS3
+  driver defined in this source file by adding or
+  modifying the session/security token property.
+
+  since: 1.14.2
+
+  </details>
+
   **C implementation:** [H5FDros3.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=en#line-778)
 
   Source: [H5FDros3.c:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.c#L767) · [H5FDros3.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDros3.h#L328)
@@ -1516,6 +3184,15 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_sec2(input_fapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Modify the file access property list to use the H5FD_SEC2
+  driver defined in this source file.  There are no driver
+  specific properties.
+
+  </details>
 
   **C implementation:** [H5FDsec2.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsec2.c&lang=en#line-219)
 
@@ -1563,6 +3240,49 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_split(input_fapl input_meta_ext input_meta_plist_id input_raw_ext input_raw_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  fapl is a file access property list identifier.
+
+  meta_ext is the filename extension for the metadata file. The
+  extension is appended to the name passed to H5FDopen(), usually from
+  H5Fcreate() or H5Fopen(), to form the name of the metadata file. If
+  the string \TText{%%s} is used in the extension, it works like the
+  name generator as in H5Pset_fapl_multi().
+
+  meta_plist_id is the file access property list identifier for the
+  metadata file.
+
+  raw_ext is the filename extension for the raw data file. The
+  extension is appended to the name passed to H5FDopen(), usually from
+  H5Fcreate() or H5Fopen(), to form the name of the raw data file. If
+  the string \TText{%%s} is used in the extension, it works like the
+  name generator as in H5Pset_fapl_multi(). There must be no other
+  format specifiers in the string.
+
+  raw_plist_id is the file access property list identifier for the
+  raw data file.
+
+  If a user wishes to check to see whether this driver is in use, the
+  user must call H5Pget_driver() and compare the returned value to the
+  string #H5FD_MULTI. A positive match will confirm that the multi
+  driver is in use; HDF5 provides no mechanism to determine whether it
+  was called as the special case invoked by H5Pset_fapl_split().
+
+  Example:
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_split
+
+  Purpose:    Compatibility function. Makes the multi driver act like the
+  old split driver which stored meta data in one file and raw
+  data in another file.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5FDmulti.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDmulti.c&lang=en#line-206)
 
   Source: [H5FDmulti.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmulti.c#L192) · [H5FDmulti.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDmulti.h#L189)
@@ -1586,6 +3306,26 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_splitter(input_fapl_id input_config_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The splitter VFD echoes file manipulation (e.g. create, truncate)
+  and write calls to a second, write-only file.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_splitter
+
+  Purpose:     Sets the file access property list to use the
+  splitter driver.
+
+  note: The splitter VFD should not be confused with the split VFD,
+  which is a simplification of the multi VFD and creates separate
+  files for metadata and data.
+
+  since: 1.12.1, back-ported to 1.10.7
+
+  </details>
+
   **C implementation:** [H5FDsplitter.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsplitter.c&lang=en#line-260)
 
   Source: [H5FDsplitter.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsplitter.c#L250) · [H5FDsplitter.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsplitter.h#L72)
@@ -1607,6 +3347,15 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_stdio(input_fapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:  Modify the file access property list to use the H5FD_STDIO
+  driver defined in this source file.  There are no driver
+  specific properties.
+
+  </details>
 
   **C implementation:** [H5FDstdio.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDstdio.c&lang=en#line-267)
 
@@ -1632,6 +3381,54 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fapl_subfiling(input_fapl_id input_vfd_config)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The #H5FD_SUBFILING driver is an MPI-based file driver that allows an
+  HDF5 application to distribute a logical HDF5 file across a collection
+  of "subfiles" in equal-sized data segment "stripes". I/O to the logical
+  HDF5 file is then directed to the appropriate "subfile" according to the
+  #H5FD_SUBFILING configuration and a system of I/O concentrators, which
+  are MPI ranks operating worker threads.
+
+  By allowing a configurable stripe size, number of I/O concentrators and
+  method for selecting MPI ranks as I/O concentrators, the #H5FD_SUBFILING
+  driver aims to enable an HDF5 application to find a middle ground between
+  the single shared file and file-per-process approaches to parallel file I/O
+  for the particular machine the application is running on. In general, the
+  goal is to avoid some of the complexity of the file-per-process approach
+  while also minimizing the locking issues of the single shared file approach
+  on a parallel file system.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fapl_subfiling
+
+  Purpose:     Modify the file access property list to use the
+  H5FD_SUBFILING driver defined in this source file.  All
+  driver specific properties are passed in as a pointer to
+  a suitably initialized instance of H5FD_subfiling_config_t.
+  If NULL is passed for the H5FD_subfiling_config_t
+  structure, a default structure will be used instead.
+
+  note: Since the #H5FD_SUBFILING driver is an MPI-based file driver, the HDF5
+  application should ensure that H5Pset_mpi_params() is called before this
+  routine so that the appropriate MPI communicator and info objects will be
+  setup for use by the #H5FD_SUBFILING and #H5FD_IOC drivers.
+
+  note: The current architecture of the #H5FD_SUBFILING driver requires that the
+  HDF5 application must have been initialized with MPI_Init_thread() using
+  a value of MPI_THREAD_MULTIPLE for the thread support level.
+
+  note: The `vfd_config` parameter may be NULL. In this case, the reference
+  implementation I/O concentrator VFD will be used with the default settings
+  of one I/O concentrator per node and a stripe size of 32MiB. Refer to the
+  H5FD_subfiling_config_t documentation for information about configuration
+  for the #H5FD_SUBFILING driver.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5FDsubfiling.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=en#line-443)
 
   Source: [H5FDsubfiling.c:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDsubfiling.c#L428) · [H5FDsubfiling.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDsubfiling.h#L332)
@@ -1653,6 +3450,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_fapl_windows(input_fapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose: Modify the file access property list to use the H5FD_WINDOWS
+  driver defined in this source file.  There are no driver
+  specific properties.
+
+  NOTE: The Windows VFD was merely a merge of the SEC2 and STDIO drivers
+  so it has been retired.  Selecting the Windows VFD will actually
+  set the SEC2 VFD (though for backwards compatibility, we'll keep
+  the H5FD_WINDOWS symbol).
+
+  </details>
 
   **C implementation:** [H5FDwindows.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDwindows.c&lang=en#line-43)
 
@@ -1688,6 +3499,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pall_filters_avail(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pall_filters_avail
+
+  Purpose:    This is a query routine to verify that all the filters set
+  in the dataset creation property list are available currently.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pocpl.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-930)
 
   Source: [H5Pocpl.c:917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpl.c#L917) · [H5Ppublic.h:1975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1975)
@@ -1712,6 +3536,33 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pfill_value_defined(input_plist input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  <table>
+  <tr>
+  <td>#H5D_FILL_VALUE_UNDEFINED</td>
+  <td>Fill value is undefined.</td>
+  </tr>
+  <tr>
+  <td>#H5D_FILL_VALUE_DEFAULT</td>
+  <td>Fill value is the library default.</td>
+  </tr>
+  <tr>
+  <td>#H5D_FILL_VALUE_USER_DEFINED</td>
+  <td>Fill value is defined by the application.</td>
+  </tr>
+  </table>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pfill_value_defined
+
+  Purpose:	Check if fill value is defined.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:3384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3384)
 
   Source: [H5Pdcpl.c:3374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L3374) · [H5Ppublic.h:5887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5887)
@@ -1731,6 +3582,41 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_alloc_time(input_plist_id input_alloc_time)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  <table>
+  <tr>
+  <td>#H5D_ALLOC_TIME_DEFAULT  </td>
+  <td>Uses the default allocation time, based on the dataset
+  storage method.  See the `alloc_time` description in
+  H5Pset_alloc_time() for default allocation times for
+  various storage methods.</td>
+  </tr>
+  <tr>
+  <td>#H5D_ALLOC_TIME_EARLY</td>
+  <td>All space is allocated when the dataset is created.</td>
+  </tr>
+  <tr>
+  <td>#H5D_ALLOC_TIME_INCR</td>
+  <td>Space is allocated incrementally as data is written
+  to the dataset.</td>
+  </tr>
+  <tr>
+  <td>#H5D_ALLOC_TIME_LATE</td>
+  <td>All space is allocated when data is first written to
+  the dataset.</td>
+  </tr>
+  </table>
+
+  note: H5Pget_alloc_time() is designed to work in concert with the
+  dataset fill value and fill value write time properties, set
+  with the functions H5Pget_fill_value() and H5Pget_fill_time().
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:3502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3502)
 
@@ -1753,6 +3639,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_chunk(input_plist_id input_max_ndims input_dim)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2060)
 
   Source: [H5Ppublic.h:5968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5968) · [H5Ppublic.h:5989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5989)
@@ -1772,6 +3665,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These values are retrieved from a dataset access property
+  list. If the values have not been set on the property list,
+  then values returned will be the corresponding values from
+  a default file access property list.
+
+  Any (or all) pointer arguments may be null pointers, in which
+  case the corresponding data is not returned.
+
+  since: 1.8.3
+
+  </details>
 
   **C implementation:** [H5Pdapl.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-816)
 
@@ -1793,6 +3701,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_chunk_opts(input_plist_id input_opts)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:2667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2667)
 
   Source: [H5Ppublic.h:5990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5990) · [H5Ppublic.h:6015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6015)
@@ -1812,6 +3727,25 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_external(input_plist_id input_idx input_name_size input_name input_offset input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `name_size` is zero or `name` is the null pointer, the
+  external file name is not returned. If `offset` or `size`
+  are null pointers then the corresponding information is not
+  returned.
+
+  2.0.0 `offset` parameter type changed to HDoff_t from off_t.
+  1.6.4 `idx` parameter type changed to unsigned.
+
+  note: In 1.14.x and earlier, the offset parameter was of type off_t,
+  which is a 32-bit signed long value on Windows, which limited
+  the valid offset that can be returned to 2 GiB.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:2833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2833)
 
@@ -1849,6 +3783,13 @@ A property list configures creation, access or data transfer. Choose its class, 
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:	Returns the number of external files for this dataset.
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:2788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2788)
 
   Source: [H5Pdcpl.c:2776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L2776) · [H5Ppublic.h:6112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6112)
@@ -1868,6 +3809,37 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_fill_time(input_plist_id input_fill_time)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  <table>
+  <tr>
+  <td>#H5D_FILL_TIME_IFSET</td>
+  <td>Fill values are written to the dataset when storage
+  space is allocated only if there is a user-defined fill
+  value, i.e., one set with H5Pset_fill_value(). (Default)
+  </td>
+  </tr>
+  <tr>
+  <td>#H5D_FILL_TIME_ALLOC</td>
+  <td>Fill values are written to the dataset when storage
+  space is allocated.</td>
+  </tr>
+  <tr>
+  <td>#H5D_FILL_TIME_NEVER</td>
+  <td>Fill values are never written to the dataset.</td>
+  </tr>
+  </table>
+
+  note: H5Pget_fill_time() is designed to work in coordination with the
+  dataset fill value and dataset storage allocation time properties,
+  retrieved with the functions H5Pget_fill_value() and
+  H5Pget_alloc_time().type == H5FD_MEM_DRAW
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:3582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3582)
 
@@ -1889,6 +3861,25 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_fill_value(input_plist_id input_type_id input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the fill value is undefined, i.e., set to NULL in the
+  property list, H5Pget_fill_value() will return an error.
+  H5Pfill_value_defined() should be used to check for this
+  condition before H5Pget_fill_value() is called.
+
+  Memory must be allocated by the calling application.
+
+  note: H5Pget_fill_value() is designed to coordinate with the dataset
+  storage allocation time and fill value write time properties,
+  which can be retrieved with the functions H5Pget_alloc_time()
+  and H5Pget_fill_time(), respectively.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3280)
 
   Source: [H5Ppublic.h:6173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6173) · [H5Ppublic.h:6209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6209)
@@ -1909,6 +3900,41 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_filter1(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values input_namelen input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  plist_id must be a dataset or group creation property list.
+
+  filter is a value between zero and N-1, as described in
+  H5Pget_nfilters(). The function will return a negative value
+  if the filter number is out of range.
+
+  The structure of the `flags` argument is discussed in
+  H5Pset_filter().
+
+  On input, `cd_nelmts` indicates the number of entries in the
+  cd_values array, as allocated by the caller; on return,
+  cd_nelmts contains the number of values defined by the filter.
+
+  If `name` is a pointer to an array of at least `namelen`
+  bytes, the filter name will be copied into that array. The name
+  will be null terminated if `namelen` is large enough. The
+  filter name returned will be the name appearing in the file, the
+  name registered for the filter, or an empty string.
+
+  1.8.5 Function extended to work with group creation property
+  lists.
+  1.8.0 N-bit and scale-offset filters added.
+  1.8.0 Function H5Pget_filter() renamed to H5Pget_filter1() and
+  deprecated in this release.
+  1.6.4 `filter` parameter type changed to unsigned.
+
+  deprecated: When was this function deprecated?
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pocpl.c:1643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-1643)
 
@@ -1942,6 +3968,38 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_filter2(input_plist_id input_idx input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  plist_id must be a dataset or group creation property list.
+
+  idx is a value between zero and N-1, as described in
+  H5Pget_nfilters(). The function will return a negative value if
+  the filter number is out of range.
+
+  The structure of the `flags` argument is discussed in
+  H5Pset_filter().
+
+  On input, `cd_nelmts` indicates the number of entries in the
+  cd_values array, as allocated by the caller; on return,
+  cd_nelmts contains the number of values defined by the filter.
+
+  If `name` is a pointer to an array of at least `namelen` bytes,
+  the filter name will be copied into that array. The name will be
+  null terminated if `namelen` is large enough. The filter name
+  returned will be the name appearing in the file, the name
+  registered for the filter, or an empty string.
+
+  filter_config is the bit field described in
+  H5Zget_filter_info().
+
+  1.8.5 Function extended to work with group creation property
+  lists.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pocpl.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-748)
 
   Source: [H5Ppublic.h:2075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2075) · [H5Ppublic.h:2136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2136)
@@ -1963,6 +4021,42 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_filter_by_id1(input_plist_id input_id input_flags input_cd_nelmts input_cd_values input_namelen input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  plist_id must be a dataset or group creation property list and
+  id must be in the associated filter pipeline.
+
+  The `id` and `flags` parameters are used in the same
+  manner as described in the discussion of H5Pset_filter().
+
+  Aside from the fact that they are used for output, the parameters
+  cd_nelmts and `cd_values`[] are used in the same manner as
+  described in the discussion of H5Pset_filter().
+  On input, the `cd_nelmts` parameter indicates the number of entries
+  in the `cd_values`[] array allocated by the calling program;
+  on exit it contains the number of values defined by the filter.
+
+  On input, the `namelen` parameter indicates the number of
+  characters allocated for the filter name by the calling program
+  in the array `name`[]. On exit `name`[] contains the name of the
+  filter with one character of the name in each element of the array.
+
+  If the filter specified in `id` is not set for the property
+  list, an error will be returned and this function will fail.
+
+  1.8.5 Function extended to work with group creation property
+  lists.
+  1.8.0 Function H5Pget_filter_by_id() renamed to
+  H5Pget_filter_by_id1() and deprecated in this release.
+
+  deprecated: As of HDF5-1.8 this function was deprecated in favor of
+  H5Pget_filter_by_id2() or the macro H5Pget_filter_by_id().
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pocpl.c:1720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-1720)
 
   Source: [H5Ppublic.h:10478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L10478) · [H5Ppublic.h:10532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L10532)
@@ -1982,6 +4076,43 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_filter_by_id2(input_plist_id input_filter_id input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  plist_id must be a dataset or group creation property list
+  and `filter_id` must be in the associated filter pipeline.
+
+  The `filter_id` and `flags` parameters are used in the same
+  manner as described in the discussion of H5Pset_filter().
+
+  Aside from the fact that they are used for output, the
+  parameters `cd_nelmts` and `cd_values`[] are used in the same
+  manner as described in the discussion of H5Pset_filter(). On
+  input, the `cd_nelmts` parameter indicates the number of
+  entries in the `cd_values`[] array allocated by the calling
+  program; on exit it contains the number of values defined by
+  the filter.
+
+  On input, the `namelen` parameter indicates the number of
+  characters allocated for the filter name by the calling program
+  in the array `name`[]. On exit `name`[] contains the name of the
+  filter with one character of the name in each element of the
+  array.
+
+  filter_config is the bit field described in
+  H5Zget_filter_info().
+
+  If the filter specified in `filter_id` is not set for the
+  property list, an error will be returned and
+  H5Pget_filter_by_id2() will fail.
+
+  1.8.5 Function extended to work with group creation property
+  lists.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pocpl.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-873)
 
@@ -2007,6 +4138,18 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_layout(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:	H5Pget_layout
+
+  Purpose:	Retrieves layout type of a dataset creation property list.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-1968)
 
   Source: [H5Pdcpl.c:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L1956) · [H5Ppublic.h:6210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6210)
@@ -2031,6 +4174,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_nfilters(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:    Returns the number of filters in the data or link
+  pipeline depending on whether PLIST_ID is a dataset creation
+  or group creation property list.  In each pipeline the
+  filters are numbered from zero through N-1 where N is the
+  value returned by this function.  During output to the file
+  the filters of a pipeline are applied in increasing order
+  (the inverse is true for input).
+
+  </details>
+
   **C implementation:** [H5Pocpl.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-703)
 
   Source: [H5Pocpl.c:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpl.c#L685) · [H5Ppublic.h:2197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2197)
@@ -2050,6 +4206,15 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_count(input_dcpl_id input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \see_virtual
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2322)
 
@@ -2072,6 +4237,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_virtual_dsetname(input_dcpl_id input_index input_name input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Up to `size` characters of the dataset name are returned in
+  name; additional characters, if any, are not returned to
+  the user application.
+
+  \details_namelen{dataset,H5Pget_virtual_dsetname}
+
+  \see_virtual
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2573)
 
   Source: [H5Ppublic.h:6265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6265) · [H5Ppublic.h:6300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6300)
@@ -2092,6 +4272,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_filename(input_dcpl_id input_index input_name input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Up to `size` characters of the filename are returned in
+  name; additional characters, if any, are not returned to
+  the user application.
+
+  \details_namelen{file,H5Pget_virtual_filename}
+
+  \see_virtual
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2516)
 
@@ -2115,6 +4310,27 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_virtual_prefix(input_dapl_id input_prefix input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When an VDS source file is traversed, the prefix is retrieved
+  from the dataset access property list `dapl_id`, returned
+  in the user-allocated buffer pointed to by `prefix`, and
+  prepended to the filename stored in the VDS virtual file, set
+  with H5Pset_virtual().
+
+  The size in bytes of the prefix, including the NULL terminator,
+  is specified in `size.` If `size` is unknown, a preliminary
+  H5Pget_virtual_prefix() call with the pointer `prefix` set to
+  NULL will return the size of the prefix without the NULL
+  terminator.
+
+  \see_virtual
+
+  since: 1.10.2
+
+  </details>
+
   **C implementation:** [H5Pdapl.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1522)
 
   Source: [H5Ppublic.h:7415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7415) · [H5Ppublic.h:7448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7448)
@@ -2134,6 +4350,15 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_printf_gap(input_dapl_id input_gap_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The default library value for `gap_size` is 0 (zero).
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdapl.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1255)
 
@@ -2160,6 +4385,39 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_virtual_spatial_tree(input_dcpl_id input_use_tree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use of a spatial tree will accelerate the process of searching through mappings
+  to determine which contain intersections with the user's selection region.
+  With the tree disabled, all mappings will simply be iterated through and
+  checked directly.
+
+  Certain workflows may find that tree creation overhead outweighs the time saved
+  on reads. In this case, disabling this property will lead to a performance improvement,
+  though it is expected that almost all cases will benefit from the tree on net.
+
+  -----------------------------------------------------------------------------
+  Function: H5Pget_virtual_spatial_tree
+
+  Purpose:
+
+  Access the flag for whether or not datasets created by the given dcpl
+  construct a spatial tree and use it when searching over VDS mappings
+
+  Use of a spatial tree will accelerate the process of searching through mappings
+  to determine which contain intersections with the user's selection region.
+  With the tree disabled, all mappings will simply be iterated through and
+  checked directly.
+
+  Certain workflows may find that tree creation overhead outweighs the time saved
+  on reads. In this case, disabling this property will lead to a performance improvement,
+  though it is expected that almost all cases will benefit from the tree on net.
+
+  since: 2.0.0
+
+  </details>
+
   **C implementation:** [H5Pdapl.c:1584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1584)
 
   Source: [H5Pdapl.c:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdapl.c#L1559) · [H5Ppublic.h:6039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6039)
@@ -2185,6 +4443,23 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_virtual_srcspace(input_dcpl_id input_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \see_virtual
+
+  -------------------------------------------------------------------------
+  Function:    H5Pget_virtual_srcspace
+
+  Purpose:     Takes the dataset creation property list for the virtual
+  dataset, dcpl_id, and the mapping index, index, and
+  returns a dataspace identifier for the selection within
+  the source dataset used in the mapping.
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:2416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2416)
 
   Source: [H5Pdcpl.c:2402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L2402) · [H5Ppublic.h:6338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6338)
@@ -2204,6 +4479,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_virtual_view(input_dapl_id input_view)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \dapl_id
+  H5Pget_virtual_view() takes the virtual dataset access property
+  list, `dapl_id`, and retrieves the flag, `view`, set by the
+  H5Pset_virtual_view() call.
+
+  \see_virtual
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdapl.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1114)
 
@@ -2230,6 +4519,23 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_virtual_vspace(input_dcpl_id input_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \see_virtual
+
+  -------------------------------------------------------------------------
+  Function:    H5Pget_virtual_vspace
+
+  Purpose:     Takes the dataset creation property list for the virtual
+  dataset, dcpl_id, and the mapping index, index, and
+  returns a dataspace identifier for the selection within
+  the virtual dataset used in the mapping.
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2363)
 
   Source: [H5Pdcpl.c:2349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L2349) · [H5Ppublic.h:6363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6363)
@@ -2249,6 +4555,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pmodify_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `filter`, `flags` `cd_nelmts`[], and `cd_values`
+  parameters are used in the same manner and accept the same
+  values as described in the discussion of H5Pset_filter().
+
+  1.8.5 Function extended to work with group creation property
+  lists.
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Pocpl.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-537)
 
@@ -2274,6 +4594,68 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Premove_filter(input_plist_id input_filter)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `filter` parameter specifies the filter to be removed.
+  Valid values for use in `filter` are as follows:
+
+  <table>
+  <tr>
+  <td>#H5Z_FILTER_ALL</td>
+  <td>Removes all filters from the filter pipeline</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_DEFLATE</td>
+  <td>Data compression filter, employing the gzip
+  algorithm</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_SHUFFLE</td>
+  <td>Data shuffling filter</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_FLETCHER32</td>
+  <td>Error detection filter, employing the Fletcher32
+  checksum algorithm</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_SZIP</td>
+  <td>Data compression filter, employing the SZIP
+  algorithm</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_NBIT</td>
+  <td>Data compression filter, employing the N-Bit
+  algorithm</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_SCALEOFFSET</td>
+  <td>Data compression filter, employing the scale-offset
+  algorithm</td>
+  </tr>
+  </table>
+
+  Additionally, user-defined filters can be removed with this
+  routine by passing the filter identifier with which they were
+  registered with the HDF5 library.
+
+  Attempting to remove a filter that is not in the filter
+  pipeline is an error.
+
+  1.8.5 Function extended to work with group creation property
+  lists.
+
+  -------------------------------------------------------------------------
+  Function: H5Premove_filter
+
+  Purpose: Deletes a filter from the dataset creation property list;
+  deletes all filters if FILTER is H5Z_FILTER_ALL
+
+  since: 1.6.3
+
+  </details>
+
   **C implementation:** [H5Pocpl.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-997)
 
   Source: [H5Pocpl.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpl.c#L986) · [H5Ppublic.h:2283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2283)
@@ -2298,6 +4680,59 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_alloc_time(input_plist_id input_alloc_time)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  <table>
+  <tr>
+  <td>#H5D_ALLOC_TIME_DEFAULT</td>
+  <td>Allocate dataset storage space at the default time
+  (Defaults differ by storage method.)</td>
+  </tr>
+  <tr>
+  <td>#H5D_ALLOC_TIME_EARLY</td>
+  <td>Allocate all space when the dataset is created
+  (Default for compact datasets.)</td>
+  </tr>
+  <tr>
+  <td>#H5D_ALLOC_TIME_INCR</td>
+  <td>Allocate space incrementally, as data is written to
+  the dataset (Default for chunked storage datasets.)
+
+  Chunked datasets: Storage space allocation for each
+  chunk is deferred until data is written to the chunk.
+  Contiguous datasets: Incremental storage space
+  allocation for contiguous data is treated as late
+  allocation.
+  Compact datasets: Incremental allocation is not
+  allowed with compact datasets; H5Pset_alloc_time()
+  will return an error.</td>
+  </tr>
+  <tr>
+  <td>#H5D_ALLOC_TIME_LATE</td>
+  <td>Allocate all space when data is first written to the
+  dataset
+  (Default for contiguous datasets.)</td>
+  </tr>
+  </table>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_alloc_time
+
+  Purpose:     Set space allocation time for dataset during creation.
+  Valid values are H5D_ALLOC_TIME_DEFAULT, H5D_ALLOC_TIME_EARLY,
+  H5D_ALLOC_TIME_LATE, H5D_ALLOC_TIME_INCR
+
+  note: H5Pset_alloc_time() is designed to work in concert with the
+  dataset fill value and fill value write time properties, set
+  with the functions H5Pset_fill_value() and H5Pset_fill_time().
+
+  note: See H5Dcreate() for further cross-references.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3417)
 
   Source: [H5Pdcpl.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L3405) · [H5Ppublic.h:6388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6388)
@@ -2317,6 +4752,47 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_chunk(input_plist_id input_ndims input_dim)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `ndims` parameter currently must be the same size as the
+  rank of the dataset.
+
+  The values of the `dim` array define the size of the chunks
+  to store the dataset's raw data. The unit of measure for `dim`
+  values is dataset elements.
+
+  As a side-effect of this function, the layout of the dataset is
+  changed to #H5D_CHUNKED, if it is not already so set.
+
+  note: Chunk size cannot exceed the size of a fixed-size dataset. For
+  example, a dataset consisting of a 5x4 fixed-size array cannot be
+  defined with 10x10 chunks.
+
+  note: With HDF5 version 2.0.0, creation of datasets with chunks larger than
+  4 GiB is now supported. However, doing so will upgrade the file format
+  and prevent earlier versions of the library from being able to open the
+  dataset. Users must also be aware that some operations will require the
+  entire chunk be brought into memory, such as when there is a fill value
+  or data filter set.
+
+  These operations will not work on 32 bit systems
+  when using chunks with size >= 4 GiB. The file format will be upgraded
+  when the size of an unfiltered chunk is greater than 2<sup>32</sup>-1
+  which is equal to 4,294,967,295. If a filter grows a chunk from below
+  this value to above it, the write may fail since the file format was
+  not automatically upgraded.
+
+  To fix this, users can call
+  H5Pset_libver_bounds() with #H5F_LIBVER_V200 as the low bound. With the
+  new file format, chunk sizes are now limited to 2<sup>64</sup>-1.
+
+  see: H5Pset_layout(), H5Dwrite()
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2006)
 
@@ -2341,6 +4817,92 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The raw data chunk cache inserts chunks into the cache
+  by first computing a hash value using the address of a chunk,
+  then using that hash value as the chunk's index into the table
+  of cached chunks. The size of this hash table, i.e., and the
+  number of possible hash values, is determined by the
+  rdcc_nslots parameter. If a different chunk in the cache
+  has the same hash value, this causes a collision, which
+  reduces efficiency. If inserting the chunk into cache would
+  cause the cache to be too big, then the cache is pruned
+  according to the `rdcc_w0` parameter.
+
+  Motivation: H5Pset_chunk_cache() is used to adjust the chunk
+  cache parameters on a per-dataset basis, as opposed to a global
+  setting for the file using H5Pset_cache(). The optimum chunk
+  cache parameters may vary widely with different data layout and
+  access patterns, so for optimal performance they must be set
+  individually for each dataset. It may also be beneficial to
+  reduce the size of the chunk cache for datasets whose
+  performance is not important in order to save memory space.
+
+  Example `Usage`: The following code sets the chunk cache to
+  use a hash table with 12421 elements and a maximum size of
+  16 MiB, while using the preemption policy specified for the
+  entire file:
+  {
+  H5Pset_chunk_cache(dapl_id, 12421, 16*1024*1024,
+  H5D_CHUNK_CACHE_W0_DEFAULT);}
+
+  Usage `Notes`: The chunk cache size is a property for
+  accessing a dataset and is not stored with a dataset or a
+  file. To guarantee the same chunk cache settings each time
+  the dataset is opened, call H5Dopen() with a dataset access
+  property list where the chunk cache size is set by calling
+  H5Pset_chunk_cache() for that property list. The property
+  list can be used for multiple accesses in the same
+  application.
+
+  For files where the same chunk cache size will be
+  appropriate for all or most datasets, H5Pset_cache() can
+  be called with a file access property list to set the
+  chunk cache size for accessing all datasets in the file.
+
+  Both methods can be used in combination, in which case
+  the chunk cache size set by H5Pset_cache() will apply
+  except for specific datasets where H5Dopen() is called
+  with dataset property list with the chunk cache size
+  set by H5Pset_chunk_cache().
+
+  In the absence of any cache settings, H5Dopen() will
+  by default create an 8 MiB chunk cache for the opened
+  dataset. If this size happens to be appropriate, no
+  call will be needed to either function to set the
+  chunk cache size.
+
+  It is also possible that a change in access pattern
+  for later access to a dataset will change the
+  appropriate chunk cache size.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_chunk_cache
+
+  Purpose:    Set the number of objects in the meta data cache and the
+  maximum number of chunks and bytes in the raw data chunk cache.
+  Once set, these values will override the values in the file access
+  property list.  Each of these values can be individually unset
+  (or not set at all) by passing the macros:
+  H5D_CHUNK_CACHE_NCHUNKS_DEFAULT,
+  H5D_CHUNK_CACHE_NSLOTS_DEFAULT, and/or
+  H5D_CHUNK_CACHE_W0_DEFAULT
+  as appropriate.
+
+  The RDCC_W0 value should be between 0 and 1 inclusive and
+  indicates how much chunks that have been fully read or fully
+  written are favored for preemption.  A value of zero means
+  fully read or written chunks are treated no differently than
+  other chunks (the preemption is strictly LRU) while a value
+  of one means fully read chunks are always preempted before
+  other chunks.
+
+  since: 1.8.3
+
+  </details>
+
   **C implementation:** [H5Pdapl.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-771)
 
   Source: [H5Pdapl.c:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdapl.c#L746) · [H5Ppublic.h:7572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7572)
@@ -2364,6 +4926,33 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_chunk_opts(input_plist_id input_opts)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pset_chunk_opts() sets the edge chunk option in the
+  dataset creation property list `dcpl_id.`
+
+  The available option is detailed in the parameters section.
+  Only chunks that are not completely filled by the dataset's
+  dataspace are affected by this option. Such chunks are
+  referred to as partial edge chunks.
+
+  Motivation: H5Pset_chunk_opts() is used to specify storage
+  options for chunks on the edge of a dataset's dataspace. This
+  capability allows the user to tune performance in cases where
+  the dataset size may not be a multiple of the chunk size and
+  the handling of partial edge chunks can impact performance.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_chunk_opts
+
+  Purpose:     Sets the options related to chunked storage for a dataset.
+  The storage must already be set to chunked.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:2615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2615)
 
@@ -2391,6 +4980,63 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_deflate(input_plist_id input_level)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The filter identifier set in the property list is
+  #H5Z_FILTER_DEFLATE.
+
+  The compression level, `level`, is a value from zero to nine,
+  inclusive. A compression level of 0 (zero) indicates no
+  compression; compression improves but speed slows progressively
+  from levels 1 through 9:
+
+  <table>
+  <tr>
+  <th>Compression Level</th>
+  <th>Gzip Action</th>
+  </tr>
+  <tr>
+  <td>0</td>
+  <td>No compression</td>
+  </tr>
+  <tr>
+  <td>1</td>
+  <td>Best compression speed; least compression</td>
+  </tr>
+  <tr>
+  <td>2 through 8</td>
+  <td>Compression improves; speed degrades</td>
+  </tr>
+  <tr>
+  <td>9</td>
+  <td>Best compression ratio; slowest speed</td>
+  </tr>
+  </table>
+
+  Note that setting the compression level to 0 (zero) does not turn
+  off use of the gzip filter; it simply sets the filter to perform
+  no compression as it processes the data.
+
+  HDF5 relies on GNU gzip for this compression.
+
+  1.8.5 Function extended to work with group creation property lists.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_deflate
+
+  Purpose:     Sets the compression method for a dataset or group link
+  filter pipeline (depending on whether PLIST_ID is a dataset
+  creation or group creation property list) to H5Z_FILTER_DEFLATE
+  and the compression level to LEVEL which should be a value
+  between zero and nine, inclusive.  Lower compression levels
+  are faster but result in less compression.  This is the same
+  algorithm as used by the GNU gzip program.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pocpl.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-1044)
 
   Source: [H5Pocpl.c:1028](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpl.c#L1028) · [H5Ppublic.h:2437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2437)
@@ -2414,6 +5060,55 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_external(input_plist_id input_name input_offset input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a dataset is split across multiple files, then the files
+  should be defined in order. The total size of the dataset is
+  the sum of the `size` arguments for all the external files.
+  If the total size is larger than the size of a dataset then
+  the dataset can be extended (provided the data space also
+  allows the extending).
+
+  The `size` argument specifies the number of bytes reserved
+  for data in the external file. If `size` is set to
+  #H5F_UNLIMITED, the external file can be of unlimited size
+  and no more files can be added to the external files list.
+  If `size` is set to 0 (zero), no external file will actually
+  be created.
+
+  All of the external files for a given dataset must be specified
+  with H5Pset_external() before H5Dcreate() is called to create
+  the dataset. If one these files does not exist on the system
+  when H5Dwrite() is called to write data to it, the library
+  will create the file.
+
+  2.0.0 `offset` parameter type changed to HDoff_t from off_t.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_external
+
+  Purpose:	Adds an external file to the list of external files. PLIST_ID
+  should be an object ID for a dataset creation property list.
+  NAME is the name of an external file, OFFSET is the location
+  where the data starts in that file, and SIZE is the number of
+  bytes reserved in the file for the data.
+
+  If a dataset is split across multiple files then the files
+  should be defined in order. The total size of the dataset is
+  the sum of the SIZE arguments for all the external files.  If
+  the total size is larger than the size of a dataset then the
+  dataset can be extended (provided the dataspace also allows
+  the extending).
+
+  note: In 1.14.x and earlier, the offset parameter was of type off_t,
+  which is a 32-bit signed long value on Windows, which limited
+  the valid offset that can be set to 2 GiB.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2718)
 
@@ -2439,6 +5134,42 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fill_time(input_plist_id input_fill_time)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  <table>
+  <tr>
+  <td>#H5D_FILL_TIME_IFSET</td>
+  <td>Write fill values to the dataset when storage space is
+  allocated only if there is a user-defined fill value,
+  i.e.,one set with H5Pset_fill_value(). (Default)</td>
+  </tr>
+  <tr>
+  <td>#H5D_FILL_TIME_ALLOC</td>
+  <td>Write fill values to the dataset when storage space is
+  allocated.</td>
+  </tr>
+  <tr>
+  <td>#H5D_FILL_TIME_NEVER</td>
+  <td>Never write fill values to the dataset.</td>
+  </tr>
+  </table>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fill_time
+
+  Purpose:	Set fill value writing time for dataset.  Valid values are
+  H5D_FILL_TIME_ALLOC and H5D_FILL_TIME_NEVER.
+
+  note: H5Pset_fill_time() is designed for coordination with the dataset
+  fill value and dataset storage allocation time properties, set
+  with the functions H5Pset_fill_value() and H5Pset_alloc_time().
+  See H5Dcreate() for further cross-references.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:3540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3540)
 
   Source: [H5Pdcpl.c:3529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L3529) · [H5Ppublic.h:6645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6645)
@@ -2463,6 +5194,50 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fill_value(input_plist_id input_type_id input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The default fill value is 0 (zero), which is interpreted
+  according to the actual dataset datatype.
+
+  Setting `value` to NULL indicates that the fill value is to
+  be undefined.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_fill_value
+
+  Purpose:	Set the fill value for a dataset creation property list. The
+  VALUE is interpreted as being of type TYPE, which need not
+  be the same type as the dataset but the library must be able
+  to convert VALUE to the dataset type when the dataset is
+  created.  If VALUE is NULL, it will be interpreted as
+  undefining fill value.
+
+  note: Applications sometimes write data only to portions of an allocated
+  dataset. It is often useful in such cases to fill the unused space
+  with a known fill value. This function allows the user application
+  to set that fill value; the functions H5Dfill() and
+  H5Pset_fill_time(), respectively, provide the ability to apply the
+  fill value on demand or to set up its automatic application.
+
+  note: A fill value should be defined so that it is appropriate for the
+  application. While the HDF5 default fill value is 0 (zero), it is
+  often appropriate to use another value. It might be useful, for
+  example, to use a value that is known to be impossible for the
+  application to legitimately generate.
+
+  note: H5Pset_fill_value() is designed to work in concert with
+  H5Pset_alloc_time() and H5Pset_fill_time(). H5Pset_alloc_time()
+  and H5Pset_fill_time() govern the timing of dataset storage
+  allocation and fill value write operations and can be important in
+  tuning application performance.
+
+  note: See H5Dcreate() for further cross-references.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3096)
 
   Source: [H5Pdcpl.c:3081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L3081) · [H5Ppublic.h:6687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6687)
@@ -2482,6 +5257,258 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  plist_id must be either a dataset creation property list or
+  group creation property list identifier. If `plist_id` is a
+  dataset creation property list identifier, the filter is added
+  to the raw data filter pipeline.
+
+  If `plist_id` is a group creation property list identifier,
+  the filter is added to the link filter pipeline, which filters
+  the fractal heap used to store most of the link metadata in
+  certain types of groups. The only predefined filters that can
+  be set in a group creation property list are the gzip filter
+  (#H5Z_FILTER_DEFLATE) and the Fletcher32 error detection filter
+  (#H5Z_FILTER_FLETCHER32).
+
+  The array `cd_values` contains `cd_nelmts` unsigned integers
+  which are auxiliary data for the filter. The values are typically
+  used as parameters to control the filter. In a filter's
+  set_local method (called from `H5Dcreate`), the values are
+  interpreted and possibly modified before they are used to control
+  the filter. These, possibly modified values, are then stored in
+  the dataset object header as auxiliary data for the filter.
+
+  The `flags` argument is a bit vector with the following
+  fields specifying certain general properties of the filter:
+
+  <table>
+  <tr>
+  <td>#H5Z_FLAG_OPTIONAL</td>
+  <td>If this bit is set then the filter is optional. If the
+  filter fails (see below) during an H5Dwrite() operation
+  then the filter is just excluded from the pipeline for
+  the chunk for which it failed; the filter will not
+  participate in the pipeline during an H5Dread() of the
+  chunk. This is commonly used for compression filters:
+  if the filter result would be larger than the input,
+  then the compression filter returns failure and the
+  uncompressed data is stored in the file.
+  This flag should not be set for the Fletcher32 checksum
+  filter as it will bypass the checksum filter without
+  reporting checksum errors to an application.</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FLAG_MANDATORY</td>
+  <td>If the filter is required, that is, set to mandatory,
+  and the filter fails, the library's behavior depends
+  on whether the chunk cache is in use:
+  If the chunk cache is enabled, data chunks will
+  be flushed to the file during H5Dclose() and the
+  library will return the failure in H5Dclose().
+  When the chunk cache is disabled or not big enough,
+  or the chunk is being evicted from the cache, the
+  failure will happen during H5Dwrite().
+
+  In each case, the library will still write to the file
+  all data chunks that were processed by the filter
+  before the failure occurred.
+  For example, assume that an application creates a
+  dataset of four chunks, the chunk cache is enabled and
+  is big enough to hold all four chunks, and the filter
+  fails when it tries to write the fourth chunk. The
+  actual flush of the chunks will happen during
+  H5Dclose(), not H5Dwrite(). By the time H5Dclose()
+  fails, the first three chunks will have been written
+  to the file. Even though H5Dclose() fails, all the
+  resources will be released and the file can be closed
+  properly.
+  If, however, the filter fails on the second chunk, only
+  the first chunk will be written to the file as nothing
+  further can be written once the filter fails.</td>
+  </tr>
+  </table>
+  The `filter` parameter specifies the filter to be set. Valid
+  pre-defined filter identifiers are as follows:
+
+  <table>
+  <tr>
+  <td>#H5Z_FILTER_DEFLATE</td>
+  <td>Data compression filter, employing the gzip
+  algorithm</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_SHUFFLE</td>
+  <td>Data shuffling filter</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_FLETCHER32</td>
+  <td>Error detection filter, employing the Fletcher32
+  checksum algorithm</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_SZIP</td>
+  <td>Data compression filter, employing the SZIP
+  algorithm</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_NBIT</td>
+  <td>Data compression filter, employing the N-Bit
+  algorithm</td>
+  </tr>
+  <tr>
+  <td>#H5Z_FILTER_SCALEOFFSET</td>
+  <td>Data compression filter, employing the scale-offset
+  algorithm</td>
+  </tr>
+  </table>
+  Also see H5Pset_edc_check() and H5Pset_filter_callback().
+
+  1.8.5 Function applied to group creation property lists.
+
+  note: When a non-empty filter pipeline is used with a group creation
+  property list, the group will be created with the new group file
+  format. The filters will come into play only when dense storage
+  is used (see H5Pset_link_phase_change()) and will be applied to
+  the group's fractal heap. The fractal heap will contain most of
+  the group's link metadata, including link names.
+
+  note: When working with group creation property lists, if you are
+  adding a filter that is not in HDF5's set of predefined filters,
+  i.e., a user-defined or third-party filter, you must first
+  determine that the filter will work for a group. See the
+  discussion of the set local and can apply callback functions
+  in H5Zregister().
+
+  note: If multiple filters are set for a property list, they will be
+  applied to each chunk of raw data for datasets or each block
+  of the fractal heap for groups in the order in which they were
+  set.
+
+  note: Filters can be applied only to chunked datasets; they cannot be
+  used with other dataset storage methods, such as contiguous,
+  compact, or external datasets.
+
+  note: Dataset elements of variable-length and dataset region
+  reference datatypes are stored in separate structures in the
+  file called heaps. Filters cannot currently be applied to
+  these heaps.
+
+  note:  Filter Behavior in HDF5:
+  Filters can be inserted into the HDF5 pipeline to perform
+  functions such as compression and conversion. As such, they are
+  a very flexible aspect of HDF5; for example, a user-defined
+  filter could provide encryption for an HDF5 dataset.
+
+  note: A filter can be declared as either required or optional.
+  Required is the default status; optional status must be
+  explicitly declared.
+
+  note: A required filter that fails or is not defined causes an
+  entire output operation to fail; if it was applied when the
+  data was written, such a filter will cause an input operation
+  to fail.
+
+  note: The following table summarizes required filter behavior.
+  <table>
+  <tr>
+  <th></th>
+  <th>Required FILTER_X not available</th>
+  <th>FILTER_X available</th>
+  </tr>
+  <tr>
+  <td>H5Pset_<FILTER_X></td>
+  <td>Will fail.</td>
+  <td>Will succeed.</td>
+  </tr>
+  <tr>
+  <td>H5Dwrite with FILTER_X set</td>
+  <td>Will fail.</td>
+  <td>Will succeed; FILTER_X will be applied to
+  the data.</td>
+  </tr>
+  <tr>
+  <td>H5Dread with FILTER_X set</td>
+  <td>Will fail.</td>
+  <td>Will succeed.</td>
+  </tr>
+  </table>
+  note: An optional filter can be set for an HDF5 dataset even when
+  the filter is not available. Such a filter can then be
+  applied to the dataset when it becomes available on the
+  original system or when the file containing the dataset is
+  processed on a system on which it is available.
+
+  note: A filter can be declared as optional through the use of the
+  #H5Z_FLAG_OPTIONAL flag with H5Pset_filter().
+
+  note: Consider a situation where one is creating files that will
+  normally be used only on systems where the optional (and
+  fictional) filter FILTER_Z is routinely available. One can
+  create those files on system A, which lacks FILTER_Z, create
+  chunked datasets in the files with FILTER_Z defined in the
+  dataset creation property list, and even write data to those
+  datasets. The dataset object header will indicate that FILTER_Z
+  has been associated with this dataset. But since system A does
+  not have FILTER_Z, dataset chunks will be written without it
+  being applied.
+
+  note: HDF5 has a mechanism for determining whether chunks are
+  actually written with the filters specified in the object
+  header, so while the filter remains unavailable, system A will
+  be able to read the data. Once the file is moved to system B,
+  where FILTER_Z is available, HDF5 will apply FILTER_Z to any
+  data rewritten or new data written in these datasets. Dataset
+  chunks that have been written on system B will then be
+  unreadable on system A; chunks that have not been re-written
+  since being written on system A will remain readable on system
+  A. All chunks will be readable on system B.
+
+  note: The following table summarizes optional filter behavior.
+  <table>
+  <tr>
+  <th></th>
+  <th>FILTER_Z not available</th>
+  <th>FILTER_Z available  with encode and decode</th>
+  <th>FILTER_Z available decode only</th>
+  </tr>
+  <tr>
+  <td>H5Pset_<FILTER_Z></td>
+  <td>Will succeed.</td>
+  <td>Will succeed.</td>
+  <td>Will succeed.</td>
+  </tr>
+  <tr>
+  <td>H5Dread with FILTER_Z set</td>
+  <td>Will succeed if FILTER_Z has not actually
+  been applied to data.</td>
+  <td>Will succeed.</td>
+  <td>Will succeed.</td>
+  </tr>
+  <tr>
+  <td>H5Dwrite with FILTER_Z set</td>
+  <td>Will succeed;
+  FILTER_Z will not be applied to the data.</td>
+  <td>Will succeed;
+  FILTER_Z will be applied to the data.</td>
+  <td>Will succeed;
+  FILTER_Z will not be applied to the data.</td>
+  </tr>
+  </table>
+  note: The above principles apply generally in the use of HDF5
+  optional filters insofar as HDF5 does as much as possible to
+  complete an operation when an optional filter is unavailable.
+  (The SZIP filter is an exception to this rule; see H5Pset_szip()
+  for details.)
+
+  see: \ref_filter_pipe, `H5G`
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Pocpl.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-595)
 
@@ -2507,6 +5534,33 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_filter_callback(input_plist_id input_func input_op_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The parameter `op_data` is a pointer to user-defined input data for
+  the callback function and will be passed through to the callback
+  function.
+
+  The callback function `func` defines the actions an application is
+  to take when a filter fails. The function prototype is as follows:
+  H5Zpublic.h H5Z_filter_func_t_snip
+  where `filter` indicates which filter has failed, `buf` and `buf_size`
+  are used to pass in the failed data, and op_data is the required
+  input data for this callback function.
+
+  Valid callback function return values are #H5Z_CB_FAIL and #H5Z_CB_CONT.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_filter_callback
+
+  Purpose:     Sets user's callback function for dataset transfer property
+  list.  This callback function defines what user wants to do
+  if certain filter fails.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1319)
 
   Source: [H5Pdxpl.c:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L1307) · [H5Ppublic.h:8228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8228)
@@ -2528,6 +5582,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_fletcher32(input_plist_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fletcher32
+
+  Purpose:     Sets Fletcher32 checksum of EDC for a dataset creation
+  property list or group creation property list.
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Pocpl.c:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-1087)
 
@@ -2552,6 +5619,39 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_layout(input_plist_id input_layout)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Valid values for `layout` are:
+  - #H5D_COMPACT: Store raw data in the dataset object header
+  in file. This should only be used for datasets
+  with small amounts of raw data. The raw data
+  size limit is 64K (65520 bytes). Attempting
+  to create a dataset with raw data larger than
+  this limit will cause the H5Dcreate() call to
+  fail.
+  - #H5D_CONTIGUOUS: Store raw data separately from the object
+  header in one large chunk in the file.
+  - #H5D_CHUNKED: Store raw data separately from the object header
+  as chunks of data in separate locations in
+  the file.
+  - #H5D_VIRTUAL: Draw raw data from multiple datasets in
+  different files.
+
+  Note that a compact storage layout may affect writing data to
+  the dataset with parallel applications. See the note in
+  H5Dwrite() documentation for details.
+  1.10.0 #H5D_VIRTUAL added in this release.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_layout
+
+  Purpose:	Sets the layout of raw data in the file.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-1908)
 
@@ -2579,6 +5679,123 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_scaleoffset(input_plist_id input_scale_type input_scale_factor)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Generally speaking, scale-offset compression performs a scale and/or
+  offset operation on each data value and truncates the resulting
+  value to a minimum number of bits (MinBits) before storing it. The
+  current scale-offset filter supports integer and floating-point
+  datatypes.
+
+  For an integer datatype, the parameter `scale_type` should be set
+  to #H5Z_SO_INT (2). The parameter `scale_factor` denotes MinBits.
+  If the user sets it to H5Z_SO_INT_MINBITS_DEFAULT (0), the filter
+  will calculate MinBits. If `scale_factor` is set to a positive
+  integer, the filter does not do any calculation and just uses the
+  number as MinBits. However, if the user gives a MinBits that is less
+  than what would be generated by the filter, the compression will be
+  lossy. Also, the MinBits supplied by the user cannot exceed the
+  number of bits to store one value of the dataset datatype.
+
+  For a floating-point datatype, the filter adopts the GRiB data
+  packing mechanism, which offers two alternate methods: E-scaling and
+  D-scaling. Both methods are lossy compression. If the parameter
+  scale_type is set to #H5Z_SO_FLOAT_DSCALE (0), the filter will
+  use the D-scaling method; if it is set to #H5Z_SO_FLOAT_ESCALE (1),
+  the filter will use the E-scaling method. Since only the D-scaling
+  method is implemented, `scale_type` should be set to
+  #H5Z_SO_FLOAT_DSCALE or 0.
+
+  When the D-scaling method is used, the original data is "D" scaled
+  — multiplied by 10 to the power of `scale_factor`, and the
+  "significant" part of the value is moved to the left of the decimal
+  point. Care should be taken in setting the decimal `scale_factor`
+  so that the integer part will have enough precision to contain the
+  appropriate information of the data value. For example, if
+  scale_factor is set to 2, the number 104.561 will be 10456.1
+  after "D" scaling.
+
+  The last digit 1 is not "significant" and is
+  thrown off in the process of rounding. The user should make sure that
+  after "D" scaling and rounding, the data values are within the range
+  that can be represented by the integer (same size as the
+  floating-point type).
+
+  Valid values for scale_type are as follows:
+
+  <table>
+  <tr>
+  <td>#H5Z_SO_FLOAT_DSCALE (0)</td>
+  <td>Floating-point type, using variable MinBits method</td>
+  </tr>
+  <tr>
+  <td>#H5Z_SO_FLOAT_ESCALE (1)</td>
+  <td>Floating-point type, using fixed MinBits method</td>
+  </tr>
+  <tr>
+  <td>#H5Z_SO_INT (2)</td>
+  <td>Integer type</td>
+  </tr>
+  </table>
+
+  The meaning of `scale_factor` varies according to the value
+  assigned to `scale_type`:
+
+  <table>
+  <tr>
+  <th>`scale_type` value</th>
+  <th>`scale_factor` description</th>
+  </tr>
+  <tr>
+  <td>#H5Z_SO_FLOAT_DSCALE</td>
+  <td>Denotes the decimal scale factor for D-scaling and can be
+  positive, negative or zero. This is the current
+  implementation of the library.</td>
+  </tr>
+  <tr>
+  <td>#H5Z_SO_FLOAT_ESCALE</td>
+  <td>Denotes MinBits for E-scaling and must be a positive integer.
+  This is not currently implemented by the library.</td>
+  </tr>
+  <tr>
+  <td>#H5Z_SO_INT</td>
+  <td>Denotes MinBits and it should be a positive integer or
+  #H5Z_SO_INT_MINBITS_DEFAULT (0). If it is less than 0, the
+  library will reset it to 0 since it is not implemented.
+  </td>
+  </tr>
+  </table>
+  Like other I/O filters supported by the HDF5 library, an
+  application using the scale-offset filter must store data with
+  chunked storage.
+
+  1.8.8 Fortran90 subroutine introduced in this release.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_scaleoffset
+
+  Purpose:     Sets scaleoffset filter for a dataset creation property list
+  and user-supplied parameters
+
+  Parameters:  scale_factor:
+  for integer datatype,
+  this parameter will be
+  minimum-bits, if this value is set to 0,
+  scaleoffset filter will calculate the minimum-bits.
+
+  For floating-point datatype,
+  For variable-minimum-bits method, this will be
+  the decimal precision of the filter,
+  For fixed-minimum-bits method, this will be
+  the minimum-bit of the filter.
+  1 for floating-point fixed-minimum-bits,
+  other values, for integer datatype
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:3036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3036)
 
   Source: [H5Pdcpl.c:3010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L3010) · [H5Ppublic.h:6902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6902)
@@ -2601,6 +5818,15 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_shuffle(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:	Sets the shuffling method for a permanent
+  filter to H5Z_FILTER_SHUFFLE
+  and bytes of the datatype of the array to be shuffled
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2944)
 
   Source: [H5Pdcpl.c:2932](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L2932) · [H5Ppublic.h:6737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6737)
@@ -2622,6 +5848,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_szip(input_plist_id input_options_mask input_pixels_per_block)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:	Sets the compression method for a permanent or transient
+  filter pipeline (depending on whether PLIST_ID is a dataset
+  creation or transfer property list) to H5Z_FILTER_SZIP
+  Szip is a special compression package that is said to be good
+  for scientific data.
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:2879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2879)
 
@@ -2647,6 +5884,134 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_virtual(input_dcpl_id input_vspace_id input_src_file_name input_src_dset_name input_src_space_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  C-style `printf` Formatting Statements:
+  C-style `printf` formatting allows a pattern to be specified in the name
+  of a source file or dataset. Strings for the file and dataset names are
+  treated as literals except for the following substitutions:
+  <table>
+  <tr>
+  <td>\TText{%%}</td>
+  <td>Replaced with a single \TText{%} (percent) character.</td>
+  </tr>
+  <tr>
+  <td> %\<d\>b </td>
+  <td>Where  \<d\>  is the virtual dataset dimension axis (0-based)
+  and \TText{b} indicates that the block count of the selection in that
+  dimension should be used. The full expression (for example, \TText{%0b})
+  is replaced with a single numeric value when the mapping is evaluated at
+  VDS access time. Example code for many source and virtual dataset mappings
+  is available in the "Examples of Source to Virtual Dataset Mapping"
+  chapter in the
+  <a href="https://\RFCURL/HDF5-VDS-requirements-use-cases-2014-12-10.pdf">
+  RFC: HDF5 Virtual Dataset</a>.
+  </td>
+  </tr>
+  </table>
+  If the printf form is used for the source file or dataset names, the
+  selection in the source dataset's dataspace must be fixed-size.
+
+  If the family driver is used for the source files of a `printf`
+  mapping, special care must be taken. In this case the VDS code expands
+  the file name with `snprintf` first, then the family driver second. This
+  means that, while the format specifier for the VDS block number is
+  inserted normally, the format specifier for the family file driver
+  member number must be escaped such that it is only recognized as a
+  format specifier the second time it is run through `snprintf.` As an
+  example one may use \TText{%%06d} as the member file number format
+  specifier in the source file name.
+
+  Source File Resolutions:
+  When a source dataset residing in a different file is accessed, the
+  library will search for the source file `src_file_name` as described
+  below:
+  If `src_file_name` is a \TText{.} (period) then it refers to the
+  file containing the virtual dataset.
+  If `src_file_name` is a relative pathname, the following steps are
+  performed:
+  - The library will get the prefix(es) set in the environment
+  variable `HDF5_VDS_PREFIX` and will try to prepend each prefix
+  to `src_file_name` to form a new `src_file_name.` If the new
+  src_file_name does not exist or if `HDF5_VDS_PREFIX` is not
+  set, the library will get the prefix set via H5Pset_virtual_prefix()
+  and prepend it to `src_file_name` to form a new `src_file_name.`
+  If the new `src_file_name` does not exist or no prefix is being
+  set by H5Pset_virtual_prefix() then the path of the file containing
+  the virtual dataset is obtained. This path can be the absolute path
+  or the current working directory plus the relative path of that
+  file when it is created/opened. The library will prepend this path
+  to `src_file_name` to form a new `src_file_name.`
+  - If the new `src_file_name` does not exist, then the library will
+  look for `src_file_name` and will return failure/success accordingly.
+  If `src_file_name` is an absolute pathname, the library will first
+  try to find `src_file_name.` If `src_file_name` does not exist,
+  src_file_name is stripped of directory paths to form a new
+  src_file_name. The search for the new `src_file_name` then follows
+  the same steps as described above for a relative pathname. See
+  examples below illustrating how `src_file_name` is stripped to form
+  a new `src_file_name.`
+
+  Note that `src_file_name` is considered to be an absolute pathname when
+  the following condition is true:
+  For Unix, the first character of `src_file_name` is a slash
+  (\TText{/}).\n For example, consider a `src_file_name` of
+  {/tmp/A.h5}. If that source file does not exist, the new
+  src_file_name after stripping will be \TText{A.h5}.
+  For Windows, there are 6 cases:
+  1. `src_file_name` is an absolute drive with absolute pathname.\n
+  For example, consider a `src_file_name` of \TText{/tmp/A.h5}.
+  If that source file does not exist, the new `src_file_name`
+  after stripping will be \TText{A.h5}.
+  2. `src_file_name` is an absolute pathname without specifying
+  drive name.\n For example, consider a `src_file_name` of
+  {/tmp/A.h5}. If that source file does not exist, the new
+  src_file_name after stripping will be \TText{A.h5}.
+  3. `src_file_name` is an absolute drive with relative pathname.\n
+  For example, consider a `src_file_name` of \TText{/tmp/A.h5}.
+  If that source file does not exist, the new `src_file_name`
+  after stripping will be \TText{tmp/A.h5}.
+  4. `src_file_name` is in UNC (Uniform Naming Convention) format
+  with server name, share name, and pathname.\n
+  For example, consider a `src_file_name` of \TText{/tmp/A.h5}.
+  If that source file does not exist, the new `src_file_name`
+  after stripping will be \TText{A.h5}.
+  5. `src_file_name` is in Long UNC (Uniform Naming Convention)
+  format with server name, share name, and pathname.\n
+  For example, consider a `src_file_name` of \TText{/tmp/A.h5}.
+  If that source file does not exist, the new `src_file_name`
+  after stripping will be \TText{A.h5}.
+  6. `src_file_name` is in Long UNC (Uniform Naming Convention)
+  format with an absolute drive and an absolute pathname.\n
+  For example, consider a `src_file_name` of \TText{/tmp/A.h5}.
+  If that source file does not exist, the new `src_file_name`
+  after stripping will be \TText{A.h5}
+
+  1.10.2 A change was made to the method of searching for VDS source files.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_virtual
+
+  Purpose:     Maps elements of the virtual dataset described by the
+  virtual dataspace identifier vspace_id to the elements of
+  the source dataset described by the source dataset
+  dataspace identifier src_space_id.  The source dataset is
+  identified by the name of the file where it is located,
+  src_file_name, and the name of the dataset, src_dset_name.
+
+  As a side effect, the layout method is changed to
+  H5D_VIRTUAL.
+
+  see: <a href="https://\RFCURL/HDF5-VDS-requirements-use-cases-2014-12-10.pdf">
+  Virtual Dataset Overview</a>
+
+  \see_virtual
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2111)
 
   Source: [H5Pdcpl.c:2093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L2093) · [H5Ppublic.h:7170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7170)
@@ -2670,6 +6035,35 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_virtual_prefix(input_dapl_id input_prefix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The prefix is specified in the user-allocated buffer `prefix`
+  and set in the dataset access property list `dapl_id.` The
+  buffer should not be freed until the property list has been
+  closed.
+
+  \see_virtual
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_virtual_prefix
+
+  Purpose:     Set a prefix to be applied to the path of any vds files
+  traversed.
+
+  If the prefix starts with ${ORIGIN}, this will be replaced by
+  the absolute path of the directory of the HDF5 file containing
+  the dataset.
+
+  If the prefix is ".", no prefix will be applied.
+
+  This property can be overwritten by the environment variable
+  HDF5_VDS_PREFIX.
+
+  since: 1.10.2
+
+  </details>
+
   **C implementation:** [H5Pdapl.c:1490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1490)
 
   Source: [H5Pdapl.c:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdapl.c#L1471) · [H5Ppublic.h:7760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7760)
@@ -2692,6 +6086,48 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_virtual_printf_gap(input_dapl_id input_gap_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Consider the following examples where the regularly spaced
+  blocks of a virtual dataset are mapped to datasets with the
+  names d-1, d-2, d-3, ..., d-N, ... :
+
+  If the dataset d-2 is missing and `gap_size` is set to 0,
+  then the virtual dataset will contain only data found
+  in d-1.
+  If d-2 and d-3 are missing and `gap_size` is set to 2,
+  then the virtual dataset will contain the data from
+  d-1, d-3, ..., d-N, ... .  The blocks that are mapped to
+  d-2 and d-3 will be filled according to the virtual
+  dataset's fill value setting.
+
+  \see_virtual
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_virtual_printf_gap
+
+  Purpose:     Sets the access property list for the virtual dataset,
+  dapl_id, to instruct the library to stop looking for the
+  mapped data stored in the files and/or datasets with the
+  printf-style names after not finding gap_size files and/or
+  datasets.  The found source files and datasets will
+  determine the extent of the unlimited VDS with the printf
+  -style mappings.
+
+  For example, if regularly spaced blocks of VDS are mapped
+  to datasets with the names d-1, d-2, d-3, ..., d-N, ...,
+  and d-2 dataset is missing and gap_size is set to 0, then
+  VDS will contain only data found in d-1.  If d-2 and d-3
+  are missing and gap_size is set to 2, then VDS will
+  contain the data from d-1, d-3, ..., d-N, ....  The blocks
+  that are mapped to d-2 and d-3 will be filled according to
+  the VDS fill value setting.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdapl.c:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1219)
 
@@ -2718,6 +6154,39 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_virtual_spatial_tree(input_dcpl_id input_use_tree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use of a spatial tree will accelerate the process of searching through mappings
+  to determine which contain intersections with the user's selection region.
+  With the tree disabled, all mappings will simply be iterated through and
+  checked directly.
+
+  Certain workflows may find that tree creation overhead outweighs the time saved
+  on reads. In this case, disabling this property will lead to a performance improvement,
+  though it is expected that almost all cases will benefit from the tree on net.
+
+  -----------------------------------------------------------------------------
+  Function: H5Pset_virtual_spatial_tree
+
+  Purpose:
+
+  Set the DAPL to construct a spatial tree and use it when searching over
+  VDS mappings
+
+  Use of a spatial tree will accelerate the process of searching through mappings
+  to determine which contain intersections with the user's selection region.
+  With the tree disabled, all mappings will simply be iterated through and
+  checked directly.
+
+  Certain workflows may find that tree creation overhead outweighs the time saved
+  on reads. In this case, disabling this property will lead to a performance improvement,
+  though it is expected that almost all cases will benefit from the tree on net.
+
+  since: 2.0.0
+
+  </details>
+
   **C implementation:** [H5Pdapl.c:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1633)
 
   Source: [H5Pdapl.c:1608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdapl.c#L1608) · [H5Ppublic.h:6563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6563)
@@ -2740,6 +6209,41 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_virtual_view(input_dapl_id input_view)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `view` is set to #H5D_VDS_FIRST_MISSING, the view includes
+  all data before the first missing mapped data. This setting
+  provides a view containing only the continuous data starting
+  with the dataset's first data element. Any break in
+  continuity terminates the view.
+
+  If `view` is set to #H5D_VDS_LAST_AVAILABLE, the view
+  includes all available mapped data.
+
+  Missing mapped data is filled with the fill value set in the
+  VDS creation property list.
+
+  \see_virtual
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_virtual_view
+
+  Purpose:     Takes the access property list for the virtual dataset,
+  dapl_id, and the flag, view, and sets the VDS view
+  according to the flag value.  The view will include all
+  data before the first missing mapped data found if the
+  flag is set to H5D_VDS_FIRST_MISSING or to include all
+  available mapped data if the flag is set to
+  H5D_VDS_LAST_AVAIALBLE.  Missing mapped data will be
+  filled with the fill value according to the VDS creation
+  property settings.  For VDS with unlimited mappings, the
+  view defines the extent.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdapl.c:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1079)
 
@@ -2768,6 +6272,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_alignment(input_fapl_id input_threshold input_alignment)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-1117)
 
   Source: [H5Ppublic.h:3390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3390) · [H5Ppublic.h:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3410)
@@ -2787,6 +6298,15 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_all_coll_metadata_ops(input_plist_id input_is_collective)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \sa_metadata_ops
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:5210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5210)
 
@@ -2808,6 +6328,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_buffer(input_plist_id input_tconv input_bkg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1.6.0 The return type changed from `hsize_t` to `size_t.`
+  1.4.0 The return type changed to `hsize_t.`
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1138)
 
   Source: [H5Ppublic.h:7888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7888) · [H5Ppublic.h:7910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7910)
@@ -2827,6 +6357,24 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Any (or all) arguments may be null pointers, in which case
+  the corresponding datum is not returned.
+
+  Note that the `mdc_nelmts` parameter is no longer used.
+
+  1.8.0 Use of the `mdc_nelmts` parameter discontinued.
+  Metadata cache configuration is managed with
+  H5Pset_mdc_config() and H5Pget_mdc_config()
+  1.6.0 The `rdcc_nbytes` and `rdcc_nslots` parameters changed
+  from type int to size_t.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2199)
 
@@ -2848,6 +6396,15 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_coll_metadata_write(input_plist_id input_is_collective)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \sa_metadata_ops
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:5732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5732)
 
   Source: [H5Ppublic.h:5638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5638) · [H5Ppublic.h:5656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5656)
@@ -2867,6 +6424,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_elink_file_cache_size(input_plist_id input_efc_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.8.7
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2958)
 
@@ -2888,6 +6452,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_file_space_page_size(input_plist_id input_fsp_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The library default is 4KB (4096) if `fsp_size` is not
+  previously set via a call to H5Pset_file_space_page_size().
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5Pfcpl.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-1414)
 
   Source: [H5Ppublic.h:2837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2837) · [H5Ppublic.h:2857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2857)
@@ -2907,6 +6481,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_meta_block_size(input_fapl_id input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This value is set by H5Pset_meta_block_size() and is
+  retrieved from the file access property list `fapl_id.`
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2578)
 
@@ -2928,6 +6512,72 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_metadata_read_attempts(input_plist_id input_attempts)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For a default file access property list, the value retrieved
+  will depend on whether the user sets the number of attempts via
+  H5Pset_metadata_read_attempts():
+
+  <ul>
+
+  <li>If the number of attempts is set to N, the value
+  returned will be N.
+  <li>If the number of attempts is not set, the value returned
+  will be the default for non-SWMR access (1). SWMR is short
+  for single-writer/multiple-reader.
+  </ul>
+
+  For the file access property list of a specified HDF5 file,
+  the value retrieved will depend on how the file is opened
+  and whether the user sets the number of read attempts via
+  H5Pset_metadata_read_attempts():
+
+  <ul>
+  <li>For a file opened with SWMR access:
+
+  <ul>
+  <li> If the number of attempts is set to N, the value
+  returned will be N.
+  <li> If the number of attempts is not set, the value
+  returned will be the default for SWMR access (100).
+  </ul>
+  <li>For a file opened without SWMR access, the value
+  retrieved will always be the default for non-SWMR access
+  (1). The value set via H5Pset_metadata_read_attempts() does
+  not have any effect on non-SWMR access.
+  </ul>
+
+  Failure Modes
+
+  When the input property list is not a file access property list.
+
+  When the library is unable to retrieve the number of read attempts from
+  the file access property list.
+
+  Examples
+
+  The first example illustrates the two cases for retrieving the number
+  of read attempts from a default file access property list.
+
+  H5Pget_metadata_read_attempts.1.c
+
+  The second example illustrates the two cases for retrieving the
+  number of read attempts from the file access property list of a file
+  opened with SWMR access.
+
+  H5Pget_metadata_read_attempts.2.c
+
+  The third example illustrates the two cases for retrieving the number
+  of read attempts from the file access property list of a file opened
+  with non-SWMR access.
+
+  H5Pget_metadata_read_attempts.3.c
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:4512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-4512)
 
   Source: [H5Ppublic.h:3953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3953) · [H5Ppublic.h:4034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4034)
@@ -2948,6 +6598,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_page_buffer_size(input_plist_id input_buf_size input_min_meta_perc input_min_raw_perc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:5811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5811)
 
   Source: [H5Ppublic.h:4098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4098) · [H5Ppublic.h:4123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4123)
@@ -2967,6 +6624,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_sieve_buf_size(input_fapl_id input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This value is set by H5Pset_sieve_buf_size() and is retrieved
+  from the file access property list fapl_id.
+
+  1.6.0 The `size` parameter has changed from type `hsize_t`
+  to `size_t`
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2649)
 
@@ -2992,6 +6662,41 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_alignment(input_fapl_id input_threshold input_alignment)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Default values for `threshold` and `alignment` are one,
+  implying no alignment. Generally the default values will
+  result in the best performance for single-process access to
+  the file. For MPI IO and other parallel systems, choose an
+  alignment that is a multiple of the disk block size.
+
+  If the file space handling strategy is set to
+  #H5F_FSPACE_STRATEGY_PAGE, then the alignment set via this
+  routine is ignored. The file space handling strategy is set
+  by H5Pset_file_space_strategy().
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_alignment
+
+  Purpose:    Sets the alignment properties of a file access property list
+  so that any file object >= THRESHOLD bytes will be aligned on
+  an address which is a multiple of ALIGNMENT.  The addresses
+  are relative to the end of the user block; the alignment is
+  calculated by subtracting the user block size from the
+  absolute file address and then adjusting the address to be a
+  multiple of ALIGNMENT.
+
+  Default values for THRESHOLD and ALIGNMENT are one, implying
+  no alignment.  Generally the default values will result in
+  the best performance for single-process access to the file.
+  For MPI-IO and other parallel systems, choose an alignment
+  which is a multiple of the disk block size.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-1080)
 
   Source: [H5Pfapl.c:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L1058) · [H5Ppublic.h:4201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4201)
@@ -3015,6 +6720,78 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_all_coll_metadata_ops(input_plist_id input_is_collective)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When engaging in parallel I/O, all metadata write operations must be
+  collective. If `is_collective` is \TText{1}, this property specifies
+  that the HDF5 library will perform all metadata read operations
+  collectively; if `is_collective` is \TText{0}, such operations may
+  be performed independently.
+
+  Users must be aware that several HDF5 operations can potentially
+  issue metadata reads. These include opening a dataset, datatype, or
+  group; reading an attribute; or issuing a \Emph{get info} call such
+  as getting information for a group with H5Fget_info(). Collective
+  I/O requirements must be kept in mind when issuing such calls in the
+  context of parallel I/O.
+
+  If this property is collective on a file access property list that
+  is used in creating or opening a file, then the HDF5 library will
+  assume that all metadata read operations issued on that file
+  identifier will be issued collectively from all ranks irrespective
+  of the individual setting of a particular operation. If this
+  assumption is not adhered to, corruption will be introduced in the
+  metadata cache and HDF5's behavior will be undefined.
+
+  Alternatively, a user may wish to avoid setting this property
+  globally on the file access property list, and individually set it
+  on particular object access property lists (dataset, group, link,
+  datatype, attribute access property lists) for certain operations. This will indicate that only the operations issued with such an
+  access property list will be called collectively and other
+  operations may potentially be called independently.
+
+  There are,
+  however, several HDF5 operations that can issue metadata reads but
+  have no property list in their function signatures to allow passing
+  the collective requirement property. For those operations, the only
+  option is to set the global collective requirement property on the
+  file access property list; otherwise the metadata reads that can be
+  triggered from those operations will be done independently by each
+  process.
+
+  Functions that do not accommodate an access property list but that
+  might issue metadata reads are listed in `maybe_metadata_reads`.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_all_coll_metadata_ops
+
+  Purpose:    Tell the library whether the metadata read operations will
+  be done collectively (1) or not (0). Default is independent.
+  With collective mode, the library will optimize access to
+  metadata operations on the file.
+
+  Note:    This routine accepts file access property lists, link
+  access property lists, attribute access property lists,
+  dataset access property lists, group access property lists
+  and named datatype access property lists.
+
+  attention: As noted above, corruption will be introduced into the metadata
+  cache and HDF5 library behavior will be undefined when both of the following
+  conditions exist:
+  - A file is created or opened with a file access property list in which the
+  collective metadata I/O property is set to \TText{1}.
+  - Any function is called that triggers an independent metadata read while the
+  file remains open with that file access property list.
+
+  attention: An approach that avoids this corruption risk is described above.
+
+  \sa_metadata_ops
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:5162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5162)
 
@@ -3040,6 +6817,45 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_buffer(input_plist_id input_size input_tconv input_bkg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that there are minimum size requirements for the buffer. Strip
+  mining can only break the data up along the first dimension, so the
+  buffer must be large enough to accommodate a complete slice that
+  encompasses all of the remaining dimensions. For example, when strip
+  mining a \TText{100x200x300} hyperslab of a simple data space, the
+  buffer must be large enough to hold \TText{1x200x300} data
+  elements. When strip mining a \TText{100x200x300x150} hyperslab of a
+  simple data space, the buffer must be large enough to hold
+  {1x200x300x150} data elements.
+
+  If `tconv` and/or `bkg` are null pointers, then buffers will be
+  allocated and freed during the data transfer.
+
+  The default value for the maximum buffer is 1 MiB.
+
+  1.6.0 The `size` parameter has changed from type hsize_t to `size_t.`
+  1.4.0 The `size` parameter has changed to type hsize_t.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_buffer
+
+  Purpose:	Given a dataset transfer property list, set the maximum size
+  for the type conversion buffer and background buffer and
+  optionally supply pointers to application-allocated buffers.
+  If the buffer size is smaller than the entire amount of data
+  being transferred between application and file, and a type
+  conversion buffer or background buffer is required then
+  strip mining will be used.
+
+  If TCONV and/or BKG are null pointers then buffers will be
+  allocated and freed during the data transfer.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1099)
 
   Source: [H5Pdxpl.c:1080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L1080) · [H5Ppublic.h:8104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8104)
@@ -3059,6 +6875,59 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The raw data chunk cache inserts chunks into the cache by first
+  computing a hash value using the address of a chunk and then by
+  using that hash value as the chunk's index into the table of
+  cached chunks. In other words, the size of this hash table and the
+  number of possible hash values are determined by the `rdcc_nslots`
+  parameter. If a different chunk in the cache has the same hash value,
+  a collision will occur, which will reduce efficiency. If inserting
+  the chunk into the cache would cause the cache to be too big, then
+  the cache will be pruned according to the `rdcc_w0` parameter.
+
+  The `mdc_nelmts` parameter is no longer used; any value passed
+  in that parameter will be ignored.
+
+  Motivation: Setting raw data chunk cache parameters
+  can be done with H5Pset_cache(), H5Pset_chunk_cache(),
+  or a combination of both. H5Pset_cache() is used to
+  adjust the chunk cache parameters for all datasets via
+  a global setting for the file, and H5Pset_chunk_cache()
+  is used to adjust the chunk cache parameters for
+  individual datasets. When both are used, parameters
+  set with H5Pset_chunk_cache() will override any parameters
+  set with H5Pset_cache().
+
+  1.8.0 The use of the `mdc_nelmts` parameter was discontinued.
+  Metadata cache configuration is managed with
+  H5Pset_mdc_config() and H5Pget_mdc_config().
+  1.6.0 The `rdcc_nbytes` and `rdcc_nelmts` parameters
+  changed from type int to size_t.
+
+  note: Optimum chunk cache parameters may vary widely depending
+  on different data layout and access patterns. For datasets
+  with low performance requirements for example, changing
+  the cache settings can save memory.
+
+  note:
+
+  Note: Raw dataset chunk caching is not currently
+  supported when using the MPI I/O and MPI POSIX file drivers
+  in read/write mode; see H5Pset_fapl_mpio(). When using this
+  file driver, all calls to H5Dread() and H5Dwrite() will access
+  the disk directly, and H5Pset_cache() will have no effect on
+  performance.
+
+  note: Raw dataset chunk caching is supported when these drivers are
+  used in read-only mode.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2156)
 
@@ -3083,6 +6952,31 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_coll_metadata_write(input_plist_id input_is_collective)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If collective access is selected, then on a flush of the metadata
+  cache, all processes will divide the metadata cache entries to be
+  flushed evenly among themselves and issue a single MPI-IO collective
+  write operation. This is the preferred method when the size of the
+  metadata created by the application is large.
+
+  If independent access is selected, the library uses the default
+  method for doing metadata I/O either from process zero or
+  independently from each process.
+
+  \sa_metadata_ops
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_coll_metadata_write
+
+  Purpose:    Tell the library whether the metadata write operations will
+  be done collectively (1) or not (0). Default is independent.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:5257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5257)
 
@@ -3114,6 +7008,72 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_elink_file_cache_size(input_plist_id input_efc_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The  external link open file cache  holds files open after
+  they have been accessed via an external link. This cache reduces
+  the number of times such files are opened when external links are
+  accessed repeatedly and can significantly improves performance in
+  certain heavy-use situations and when low-level file opens or closes
+  are expensive.
+
+  H5Pset_elink_file_cache_size() sets the number of files
+  that will be held open in an external link open file
+  cache. H5Pget_elink_file_cache_size() retrieves the size of an existing
+  cache; and H5Fclear_elink_file_cache() clears an existing cache without
+  closing it.
+
+  \fapl_id{plist_id}
+  H5Pset_elink_file_cache_size() specifies the number of files
+  that will be held open in an external link open file cache.
+
+  The default external link open file cache size is 0 (zero),
+  meaning that files accessed via an external link are not
+  held open. Setting the cache size to a positive integer
+  turns on the cache; setting the size back to zero turns it
+  off.
+
+  With this property set, files are placed in the external
+  link open file cache cache when they are opened via an
+  external link. Files are then held open until either
+  they are evicted from the cache or the parent file is
+  closed. This property setting can improve performance when
+  external links are repeatedly accessed.
+
+  When the cache is full, files will be evicted using a least
+  recently used (LRU) scheme; the file which has gone the
+  longest time without being accessed through the parent file
+  will be evicted and closed if nothing else is holding that
+  file open.
+
+  Files opened through external links inherit the parent
+  file's file access property list by default, and therefore
+  inherit the parent file's external link open file cache
+  setting.
+
+  When child files contain external links of their own, the
+  caches can form a graph of cached external files. Closing
+  the last external reference to such a graph will recursively
+  close all files in the graph, even if cycles are present.
+  Example
+
+  The following code sets up an external link open file cache that will
+  hold open up to 8 files reached through external links:
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_elink_file_cache_size
+
+  Purpose:     Sets the number of files opened through external links
+  from the file associated with this fapl to be held open
+  in that file's external file cache.  When the maximum
+  number of files is reached, the least recently used file
+  is closed (unless it is opened from somewhere else).
+
+  since: 1.8.7
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2925)
 
   Source: [H5Pfapl.c:2911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L2911) · [H5Ppublic.h:4470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4470)
@@ -3137,6 +7097,25 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_space_page_size(input_plist_id input_fsp_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  fsp_size has a minimum size of 512. Setting a value less
+  than 512 will return an error. The library default size for
+  the file space page size when not set is 4096.
+
+  The size set via this routine may not be changed for the life
+  of the file.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_file_space_page_size
+
+  Purpose:     Sets the file space page size for paged aggregation.
+
+  since: 1.10.1
+
+  </details>
 
   **C implementation:** [H5Pfcpl.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-1378)
 
@@ -3162,6 +7141,43 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_meta_block_size(input_fapl_id input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each raw metadata block is initially allocated to be of the given size.
+  Specific metadata objects (e.g., object headers, local heaps, B-trees) are then
+  sub-allocated from this block.
+
+  The default setting is 2048 bytes, meaning that the library will
+  attempt to aggregate metadata in at least 2K blocks in the file.
+  Setting the value to zero (\TText{0}) with this function will turn
+  off metadata aggregation, even if the VFL driver attempts to use the
+  metadata aggregation strategy.
+
+  Metadata aggregation reduces the number of small data objects in the file that
+  would otherwise be required for metadata. The aggregated block of metadata is
+  usually written in a single write action and always in a contiguous block,
+  potentially significantly improving library and application performance.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_meta_block_size
+
+  Purpose:    Sets the minimum size of metadata block allocations when
+  the H5FD_FEAT_AGGREGATE_METADATA is set by a VFL driver.
+  Each "raw" metadata block is allocated to be this size and then
+  specific pieces of metadata (object headers, local heaps, B-trees, etc)
+  are sub-allocated from this block.
+
+  The default value is set to 2048 (bytes), indicating that metadata
+  will be attempted to be bunched together in (at least) 2K blocks in
+  the file.  Setting the value to 0 with this API function will
+  turn off the metadata aggregation, even if the VFL driver attempts to
+  use that strategy.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2548)
 
   Source: [H5Pfapl.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L2528) · [H5Ppublic.h:5227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5227)
@@ -3172,7 +7188,7 @@ A property list configures creation, access or data transfer. Choose its class, 
 
 - [`document\hdf5\H5Pset_metadata_read_attempts`](../../docs/core_catalog/bindings/document.lm2#L56015)
 
-  H5Pset_metadata_read_attempts() sets the number of reads that the library will try when reading checksummed metadata in an HDF5 file opened with SWMR access. When reading such metadata, the library will compare the checksum computed for the metadata just read with the checksum stored within the piece of checksum. When performing SWMR operations on a file, the checksum check might fail when the library reads data on a system that is not atomic. To remedy such situations, the library will repeatedly read the piece of metadata until the check passes or finally fails the read when the allowed number of attempts is reached.
+  H5Pset_metadata_read_attempts() sets the number of reads that the library will try when reading checksummed metadata in an HDF5 file opened with SWMR access.
 
   **Result:** \herr_t
 
@@ -3190,6 +7206,55 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_metadata_read_attempts(input_plist_id input_attempts)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pset_metadata_read_attempts() sets the number of reads that the library will try when reading checksummed metadata in an HDF5 file opened with SWMR access. When reading such metadata, the library will compare the checksum computed for the metadata just read with the checksum stored within the piece of checksum. When performing SWMR operations on a file, the checksum check might fail when the library reads data on a system that is not atomic. To remedy such situations, the library will repeatedly read the piece of metadata until the check passes or finally fails the read when the allowed number of attempts is reached.
+
+  The number of read attempts used by the library will depend on how the file is
+  opened and whether the user sets the number of read attempts via this routine:
+
+  - For a file opened with SWMR access:
+  - If the user sets the number of attempts to \TText{N}, the library will use \TText{N}.
+  - If the user does not set the number of attempts, the library will use the
+  default for SWMR access (\TText{100}).
+  - For a file opened with non-SWMR access, the library will always use the default
+  for non-SWMR access (\TText{1}). The value set via this routine does not have any effect
+  during non-SWMR access.
+
+  Example: The first example illustrates the case in setting the number of read attempts for a file
+  opened with SWMR access.
+
+  H5Pset_metadata_read_attempts.c SWMR Access
+
+  Example: The second example illustrates the case in setting the number of
+  read attempts for a file opened with non-SWMR access. The value
+  set in the file access property list does not have any effect.
+
+  H5Pset_metadata_read_attempts.c non-SWMR Access
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_metadata_read_attempts
+
+  Purpose:    Sets the # of read attempts in the file access property list
+  when reading metadata with checksum.
+  The # of read attempts set via this routine will only apply
+  when opening a file with SWMR access.
+  The # of read attempts set via this routine does not have
+  any effect when opening a file with non-SWMR access; for this
+  case, the # of read attempts will be always be 1.
+
+  note: `Motivation`: On a system that is not atomic, the library might
+  possibly read inconsistent metadata with checksum when performing
+  single-writer/multiple-reader (SWMR) operations for an HDF5 file. Upon
+  encountering such situations, the library will try reading the metadata
+  again to obtain consistent data. This routine provides the means to set
+  the number of read attempts other than the library default.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:4478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-4478)
 
@@ -3214,6 +7279,64 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_page_buffer_size(input_plist_id input_buf_size input_min_meta_per input_min_raw_per)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The page buffer layer captures all I/O requests before they are
+  issued to the VFD and "caches" them in fixed sized pages. Once the
+  total number of pages exceeds the page buffer size, the library
+  evicts pages from the page buffer by writing them to the VFD. At
+  file close, the page buffer is flushed writing all the pages to the
+  file.
+
+  If a non-zero page buffer size is set, and the file space strategy
+  is not set to paged or the page size for the file space strategy is
+  larger than the page buffer size, the subsequent call to H5Fcreate()
+  using the `plist_id` will fail.
+
+  The arguments min_meta_perc and min_raw_perc are to prevent one type
+  of data from evicting hot pages of the other type, that is, pushing
+  them out of the buffer.  Setting a minimum percentage for each type
+  reserves a portion of the page buffer for that type, ensuring both
+  metadata and raw data can maintain a presence in the buffer.
+
+  The following constraints apply to min_meta_perc and min_raw_perc:
+  - Each must be between 0 and 100 inclusive
+  - Their sum must not exceed 100, that is, together they can't reserve
+  more than the entire page buffer.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_page_buffer_size
+
+  Purpose:     Set the maximum page buffering size. This has to be a
+  multiple of the page allocation size which must be enabled;
+  otherwise file create/open will fail.
+
+  note: As of HDF5 1.14.4, this property will be ignored when an existing
+  file is being opened and the file space strategy stored in the
+  file isn't paged. This was previously a failure.
+
+  note: As of HDF5 1.14.4, if a file with a paged file space strategy is
+  opened with a page size that is smaller than the file's page size,
+  the page cache size will be rounded up to the file's page size.
+  This was previously a failure.
+
+  The function also allows setting the minimum percentage of pages for
+  metadata and raw data to prevent a certain type of data to evict hot
+  data of the other type.
+
+  note: As of HDF5 2.0.0, the default page buffer size (0) may be overridden
+  in some circumstances, such as when using the ROS3 file driver. To
+  forcibly disable the page buffer, call this function with
+  buf_size set to 0. To return this setting to the overridable
+  default, call this function with buf_size set to
+  H5F_PAGE_BUFFER_SIZE_DEFAULT. This macro is only available in HDF5
+  2.0.0 and later.
+
+  since: 1.10.1
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:5767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5767)
 
@@ -3251,6 +7374,46 @@ A property list configures creation, access or data transfer. Choose its class, 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The data sieve buffer is used when performing I/O on datasets in the
+  file. Using a buffer which is large enough to hold several pieces of
+  the dataset being read in for hyperslab selections boosts
+  performance by quite a bit.
+
+  The default value is set to 64KiB, indicating that file I/O for raw
+  data reads and writes will occur in at least 64KiB blocks. Setting
+  the value to zero (\TText{0}) with this API function will turn off
+  the data sieving, even if the VFL driver attempts to use that
+  strategy.
+
+  Internally, the library checks the storage sizes of the datasets in
+  the file. It picks the smaller one between the size from the file
+  access property and the size of the dataset to allocate the sieve
+  buffer for the dataset in order to save memory usage.
+
+  1.6.0 The `size` parameter has changed from type \TText{hsize_t} to \TText{size_t}.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_sieve_buf_size
+
+  Purpose:    Sets the maximum size of the data sieve buffer used for file
+  drivers which are capable of using data sieving.  The data sieve
+  buffer is used when performing I/O on datasets in the file.  Using a
+  buffer which is large enough to hold several pieces of the dataset
+  being read in for hyperslab selections boosts performance by quite a
+  bit.
+
+  The default value is set to 64KB, indicating that file I/O for raw data
+  reads and writes will occur in at least 64KB blocks.
+  Setting the value to 0 with this API function will turn off the
+  data sieving, even if the VFL driver attempts to use that strategy.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2619)
 
   Source: [H5Pfapl.c:2599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L2599) · [H5Ppublic.h:5398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5398)
@@ -3279,6 +7442,36 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_attr_creation_order(input_plist_id input_crt_order_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  plist_id is an object creation property list (`ocpl`),
+  as it can be a dataset or group creation property list
+  identifier. The term `ocpl` is used when different types
+  of objects may be involved.
+
+  crt_order_flags returns flags with the following meanings:
+
+  <table>
+  <tr>
+  <td>#H5P_CRT_ORDER_TRACKED</td>
+  <td>Attribute creation order is tracked but not necessarily
+  indexed.</td>
+  </tr>
+  <tr>
+  <td>#H5P_CRT_ORDER_INDEXED </td>
+  <td>Attribute creation order is indexed (requires
+  #H5P_CRT_ORDER_TRACKED).</td>
+  </tr>
+  </table>
+
+  If `crt_order_flags` is returned with a value of 0 (zero),
+  attribute creation order is neither tracked nor indexed.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pocpl.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-323)
 
   Source: [H5Ppublic.h:1997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1997) · [H5Ppublic.h:2038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2038)
@@ -3298,6 +7491,26 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_attr_phase_change(input_plist_id input_max_compact input_min_dense)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In the general case, attributes are initially kept in compact
+  storage. When the number of attributes exceeds `max_compact`,
+  attribute storage switches to dense storage. If the number of
+  attributes subsequently falls below `min_dense`, the
+  attributes are returned to compact storage.
+
+  If `max_compact` is set to 0 (zero), dense storage always used.
+
+  plist_id is an object creation property list (`ocpl`), as it
+  can be a dataset or group creation property list identifier.
+  The term `ocpl` is used when different types of objects may be
+  involved.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pocpl.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-240)
 
@@ -3331,6 +7544,20 @@ A property list configures creation, access or data transfer. Choose its class, 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Valid values for `encoding` are defined in H5Tpublic.h and
+  include the following:
+
+  note: H5Pget_char_encoding() retrieves the character set used for an
+  HDF5 link or attribute name while H5Tget_cset() retrieves the
+  character set used in a character or string datatype.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pstrcpl.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=en#line-170)
 
   Source: [H5Ppublic.h:9282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9282) · [H5Ppublic.h:9310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9310)
@@ -3350,6 +7577,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_copy_object(input_plist_id input_copy_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy_options is a bit map indicating the flags, or
+  properties, governing object copying that are set in the
+  property list `plist_id.`
+
+  The available flags are described in H5Pset_copy_object().
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pocpypl.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=en#line-641)
 
@@ -3371,6 +7611,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_create_intermediate_group(input_plist_id input_crt_intmd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Functions that create objects in or move objects to a group
+  other than the current working group make use of this
+  property. H5Gcreate_anon() and H5Lmove() are examples of such
+  functions.
+
+  If `crt_intmd` is positive, missing intermediate groups will
+  be created; if `crt_intmd` is non-positive, missing intermediate
+  groups will not be created.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Plcpl.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=en#line-167)
 
   Source: [H5Ppublic.h:8868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8868) · [H5Ppublic.h:8898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8898)
@@ -3390,6 +7646,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_dset_no_attrs_hint(input_dcpl_id input_minimize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.10.5
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:3625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3625)
 
@@ -3414,6 +7677,27 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_efile_prefix(input_dapl_id input_prefix input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The value of `size` is the size in bytes of the prefix,
+  including the NULL terminator. If the size is unknown, a
+  preliminary H5Pget_elink_prefix() call with the pointer
+  prefix set to NULL will return the size of the prefix
+  without the NULL terminator.
+
+  The `prefix` buffer must be allocated by the caller. In a
+  call that retrieves the actual prefix, that buffer must be
+  of the size specified in `size.`
+
+  note: See H5Pset_efile_prefix() for a more complete description of
+  file location behavior and for notes on the use of the
+  HDF5_EXTFILE_PREFIX environment variable.
+
+  since: 1.8.17
+
+  </details>
+
   **C implementation:** [H5Pdapl.c:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1434)
 
   Source: [H5Ppublic.h:7375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7375) · [H5Ppublic.h:7414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7414)
@@ -3434,6 +7718,34 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_elink_acc_flags(input_lapl_id input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Valid values for `flags` include:
+  #H5F_ACC_RDWR - Files opened through external links will
+  be opened with write access
+  #H5F_ACC_RDONLY - Files opened through external links will
+  be opened with read-only access
+  #H5F_ACC_DEFAULT - Files opened through external links will
+  be opened with the same access flag as
+  the parent file
+
+  The value returned, if it is not #H5F_ACC_DEFAULT, will
+  override the default access flag, which is the access flag
+  used to open the parent file.
+
+  Example Usage:
+  The following code retrieves the external link access flag
+  settings on the link access property list `lapl_id` into a
+  local variable:
+
+  unsigned acc_flags;
+  status = H5Pget_elink_acc_flags(lapl_id, &acc_flags);
+
+  since: 1.8.3
+
+  </details>
+
   **C implementation:** [H5Plapl.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-1099)
 
   Source: [H5Ppublic.h:9353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9353) · [H5Ppublic.h:9393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9393)
@@ -3453,6 +7765,34 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_elink_cb(input_lapl_id input_func input_op_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback function may adjust the file access property
+  list and file access flag to use when opening a file through
+  an external link. The callback will be executed by the HDF5
+  library immediately before opening the target file.
+
+  Failure Modes:  H5Pget_elink_cb() will fail if the link
+  access property list identifier, `lapl_id`, is invalid.
+
+  An invalid function pointer or data pointer, `func` or
+  op_data respectively, may cause a segmentation fault or an
+  invalid memory access.
+
+  Example Usage:  The following code retrieves the external
+  link callback settings on the link access property list
+  lapl_id into local variables:
+
+  H5L_elink_traverse_t elink_callback_func;
+  void *elink_callback_udata;
+  status = H5Pget_elink_cb (lapl_id, &elink_callback_func,
+  &elink_callback_udata);
+
+  since: 1.8.3
+
+  </details>
 
   **C implementation:** [H5Plapl.c:1171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-1171)
 
@@ -3476,6 +7816,24 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_elink_prefix(input_plist_id input_prefix input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When an external link is traversed, the prefix is retrieved
+  from the link access property list `plist_id`, returned in
+  the user-allocated buffer pointed to by `prefix`, and
+  prepended to the filename stored in the external link.
+
+  The size in bytes of the prefix, including the NULL terminator,
+  is specified in `size.` If size is unknown, a preliminary
+  H5Pget_elink_prefix() call with the pointer `prefix` set to
+  NULL will return the size of the prefix without the NULL
+  terminator.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Plapl.c:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-956)
 
   Source: [H5Ppublic.h:9460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9460) · [H5Ppublic.h:9490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9490)
@@ -3495,6 +7853,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The estimated number of links is returned in `est_num_entries.` The
+  limit for `est_num_entries` is 64 K.
+
+  The estimated average length of the anticipated link names is returned
+  in `est_name_len.` The limit for `est_name_len` is 64 K.
+
+  See `H5G` for a discussion of the available types of HDF5
+  group structures.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pgcpl.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=en#line-372)
 
@@ -3516,6 +7890,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_link_creation_order(input_plist_id input_crt_order_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See H5Pset_link_creation_order() for a list of valid creation
+  order flags, as passed in `crt_order_flags`, and their
+  meanings.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pgcpl.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=en#line-454)
 
   Source: [H5Ppublic.h:8951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8951) · [H5Ppublic.h:8974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8974)
@@ -3535,6 +7920,35 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_link_phase_change(input_plist_id input_max_compact input_min_dense)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In the compact format, links are stored as messages in the
+  group's header. In the dense format, links are stored in a
+  fractal heap and indexed with a version 2 B-tree.
+
+  max_compact is the maximum number of links to store as
+  header messages in the group header before converting the
+  group to the dense format. Groups that are in the compact
+  format and exceed this number of links are automatically
+  converted to the dense format.
+
+  min_dense is the minimum number of links to store in the
+  dense format. Groups which are in dense format and in which
+  the number of links falls below this number are automatically
+  converted back to the compact format.
+
+  In the compact format, links are stored as messages in the
+  group's header. In the dense format, links are stored in a
+  fractal heap and indexed with a version 2 B-tree.
+
+  See H5Pset_link_phase_change() for a discussion of
+  traditional, compact, and dense group storage.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pgcpl.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=en#line-276)
 
@@ -3556,6 +7970,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_nlinks(input_plist_id input_nlinks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The limit on the number of soft or user-defined link traversals
+  is designed to terminate link traversal if one or more links
+  form a cycle. User control is provided because some files may
+  have legitimate paths formed of large numbers of soft or
+  user-defined links. This property can be used to allow
+  traversal of as many links as desired.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Plapl.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-889)
 
   Source: [H5Ppublic.h:9491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9491) · [H5Ppublic.h:9517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9517)
@@ -3575,6 +8003,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_object_flush_cb(input_plist_id input_func input_udata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Example
+
+  The example below illustrates the usage of this routine to obtain the
+  object flush property values.
+
+  H5Pget_object_flush_cb.c
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:4590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-4590)
 
@@ -3600,6 +8042,48 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_attr_creation_order(input_plist_id input_crt_order_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  plist_id is a dataset or group creation property list
+  identifier.
+
+  crt_order_flags contains flags with the following meanings:
+
+  <table>
+  <tr>
+  <td>#H5P_CRT_ORDER_TRACKED</td>
+  <td>Attribute creation order is tracked but not necessarily
+  indexed.</td>
+  </tr>
+  <tr>
+  <td>#H5P_CRT_ORDER_INDEXED </td>
+  <td>Attribute creation order is indexed (requires
+  #H5P_CRT_ORDER_TRACKED).</td>
+  </tr>
+  </table>
+
+  Default behavior is that attribute creation order is neither
+  tracked nor indexed.
+
+  H5Pset_attr_creation_order() can be used to set attribute
+  creation order tracking, or to set attribute creation order
+  tracking and indexing.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_attr_creation_order
+
+  Purpose:     Set the flags for creation order of attributes on an object
+
+  note: If a creation order index is to be built, it must be specified in
+  the object creation property list. HDF5 currently provides no
+  mechanism to turn on attribute creation order tracking at object
+  creation time and to build the index later.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pocpl.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-275)
 
   Source: [H5Pocpl.c:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpl.c#L265) · [H5Ppublic.h:2349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2349)
@@ -3623,6 +8107,41 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_attr_phase_change(input_plist_id input_max_compact input_min_dense)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In the general case, attributes are initially kept in compact
+  storage. When the number of attributes exceeds `max_compact`,
+  attribute storage switches to dense storage. If the number of
+  attributes subsequently falls below `min_dense`, the attributes
+  are returned to compact storage.
+
+  If `max_compact` is set to 0 (zero), dense storage is always
+  used.  `min_dense` must be set to 0 (zero) when `max_compact`
+  is 0 (zero).
+
+  plist_id is a dataset or group creation property list
+  identifier.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_attr_phase_change
+
+  Purpose:    Sets the cutoff values for indexes storing attributes
+  in object headers for this file.  If more than max_compact
+  attributes are in an object header, the attributes will be
+  moved to a heap and indexed with a B-tree.
+  Likewise, an object header containing fewer than min_dense
+  attributes will be converted back to storing the attributes
+  directly in the object header.
+
+  If the max_compact is zero then attributes for this object will
+  never be stored in the object header but will be always be
+  stored in a heap.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pocpl.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-201)
 
@@ -3648,6 +8167,38 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_char_encoding(input_plist_id input_encoding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Valid values for encoding include the following:
+
+  For example, if the character set for the property list
+  plist_id is set to #H5T_CSET_UTF8, link names pointing to
+  objects created with the link creation property list
+  plist_id will be encoded using the UTF-8 character set.
+  Similarly, names of attributes created with the attribute
+  creation property list `plist_id` will be encoded as UTF-8.
+
+  ASCII and UTF-8 Unicode are the only currently supported
+  character encodings. Extended ASCII encodings (for example,
+  ISO 8859) are not supported. This encoding policy is not
+  enforced by the HDF5 library. Using encodings other than
+  ASCII and UTF-8 can lead to compatibility and usability
+  problems.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_char_encoding
+
+  Purpose:     Sets the character encoding of the string.
+
+  note: H5Pset_char_encoding() sets the character set used for an
+  HDF5 link or attribute name while H5Tset_cset() sets the
+  character set used in a character or string datatype.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pstrcpl.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pstrcpl.c&lang=en#line-137)
 
   Source: [H5Pstrcpl.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pstrcpl.c#L127) · [H5Ppublic.h:9311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9311)
@@ -3672,6 +8223,103 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_copy_object(input_plist_id input_copy_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The following flags are available for use in an object copy
+  property list:
+
+  <table>
+  <tr>
+  <td>#H5O_COPY_SHALLOW_HIERARCHY_FLAG</td>
+  <td>Copy only immediate members of a group
+  Default behavior, without flag:  Recursively
+  copy all objects in and below the group.</td>
+  </tr>
+  <tr>
+  <td>#H5O_COPY_EXPAND_SOFT_LINK_FLAG</td>
+  <td>Expand soft links into new objects
+  Default behavior, without flag:  Copy soft
+  links as they are.</td>
+  </tr>
+  <tr>
+  <td>#H5O_COPY_EXPAND_EXT_LINK_FLAG</td>
+  <td>Expand external link into new objects
+  Default behavior, without flag:  Copy external
+  links as they are.</td>
+  </tr>
+  <tr>
+  <td>#H5O_COPY_EXPAND_REFERENCE_FLAG</td>
+  <td>Copy objects that are pointed to by references and
+  update reference values in destination file
+  Default behavior, without flag:  Set reference
+  values in destination file to zero (0)</td>
+  </tr>
+  <tr>
+  <td>#H5O_COPY_WITHOUT_ATTR_FLAG</td>
+  <td>Copy object without copying attributes
+  Default behavior, without flag:  Copy object
+  with all its attributes</td>
+  </tr>
+  <tr>
+  <td>#H5O_COPY_MERGE_COMMITTED_DTYPE_FLAG</td>
+  <td>Use a matching committed datatype in the destination
+  file when copying a committed datatype, a dataset with
+  a committed datatype, or an object with an attribute
+  of committed datatype
+  Default behavior without flag:
+
+  A committed datatype in the source will be copied to
+  the destination as a committed datatype.
+  If a dataset in the source uses a committed
+  datatype or an object in the source has an attribute
+  of a committed datatype, that committed datatype will
+  be written to the destination as an anonymous
+  committed datatype.
+  If copied in a single H5Ocopy() operation, objects
+  that share a committed datatype in the source will
+  share an anonymous committed datatype in the
+  destination copy. Subsequent H5Ocopy() operations,
+  however, will be unaware of prior anonymous committed
+  datatypes and will create new ones.
+
+  See the “See Also” section immediately below for
+  functions related to the use of this flag.</td>
+  </tr>
+  </table>
+
+  #H5O_mcdt_search_cb_t
+  H5Padd_merge_committed_dtype_path()
+  H5Pfree_merge_committed_dtype_paths()
+  H5Pget_mcdt_search_cb()
+  H5Pset_copy_object()
+  H5Pset_mcdt_search_cb()
+  `copying_committed`
+
+  1.8.9 #H5O_COPY_MERGE_COMMITTED_DTYPE_FLAG added in this release.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_copy_object
+
+  Purpose:     Set properties when copying an object (group, dataset, and datatype)
+  from one location to another
+
+  Usage:       H5Pset_copy_group(plist_id, cpy_option)
+  hid_t plist_id;			IN: Property list to copy object
+  unsigned cpy_option; 		IN: Options to copy object such as
+  H5O_COPY_SHALLOW_HIERARCHY_FLAG    -- Copy only immediate members
+  H5O_COPY_EXPAND_SOFT_LINK_FLAG     -- Expand soft links into new objects/
+  H5O_COPY_EXPAND_EXT_LINK_FLAG      -- Expand external links into new objects
+  H5O_COPY_EXPAND_REFERENCE_FLAG -- Copy objects that are pointed by references
+  H5O_COPY_WITHOUT_ATTR_FLAG         -- Copy object without copying attributes
+
+  see:
+  Functions and a callback function used to tune committed datatype
+  copying behavior:
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pocpypl.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=en#line-607)
 
   Source: [H5Pocpypl.c:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpypl.c#L587) · [H5Ppublic.h:9939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9939)
@@ -3695,6 +8343,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_create_intermediate_group(input_plist_id input_crt_intmd)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_create_intermediate_group
+
+  Purpose:     set crt_intmd_group so that H5Lcreate_*, H5Olink, etc.
+  will create missing groups along the given path "name"
+
+  Note:        XXX: This property should really be an access property. -QAK
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Plcpl.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plcpl.c&lang=en#line-136)
 
@@ -3721,6 +8384,25 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_dset_no_attrs_hint(input_dcpl_id input_minimize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This setting interacts with H5Fset_dset_no_attrs_hint(): if
+  either is set to true, then the created dataset's object header
+  will be minimized.
+
+  -----------------------------------------------------------------------------
+  Function: H5Pset_dset_no_attrs_hint
+
+  Purpose:
+
+  Set the dcpl to minimize (or explicitly to not minimized) dataset object
+  headers upon creation.
+
+  since: 1.10.5
+
+  </details>
+
   **C implementation:** [H5Pdcpl.c:3665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-3665)
 
   Source: [H5Pdcpl.c:3649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdcpl.c#L3649) · [H5Ppublic.h:6535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L6535)
@@ -3743,6 +8425,74 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_efile_prefix(input_dapl_id input_prefix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pset_efile_prefix() is used in conjunction with
+  H5Pset_external() to control the behavior of the HDF5 library
+  when searching for the raw data files associated with a dataset
+  that uses external storage:
+
+  The default behavior of the library is to search for the
+  dataset's external storage raw data files in the current
+  working directory of the program.
+  If the prefix is set to an absolute path, the target
+  directory will be searched for the dataset's external
+  storage raw data files.
+  If the prefix is set to a relative path, the target
+  directory, relative to the current working directory, will
+  be searched for the dataset's external storage raw data
+  files.
+  If the prefix is set to a relative path that begins with
+  the special token ${ORIGIN}, that directory, relative to
+  the HDF5 file containing the dataset, will be searched for
+  the dataset's external storage raw data files.
+
+  The HDF5_EXTFILE_PREFIX environment variable can be used to
+  override the above behavior (the environment variable
+  supersedes the API call). Setting the variable to a path
+  string and calling H5Dcreate() or H5Dopen() is the equivalent
+  of calling H5Pset_efile_prefix() and calling the same create
+  or open function. The environment variable is checked at the
+  time of the create or open action and copied so it can be
+  safely changed after the H5Dcreate() or H5Dopen() call.
+
+  Calling H5Pset_efile_prefix() with `prefix` set to NULL or
+  the empty string returns the search path to the default. The
+  result would be the same as if H5Pset_efile_prefix() had never
+  been called.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_efile_prefix
+
+  Purpose:     Set a prefix to be used for any external files.
+
+  If the prefix starts with ${ORIGIN}, this will be replaced by
+  the absolute path of the directory of the HDF5 file containing
+  the dataset.
+
+  If the prefix is ".", no prefix will be applied.
+
+  This property can be overwritten by the environment variable
+  HDF5_EXTFILE_PREFIX.
+
+  note: If the external file prefix is not an absolute path and the HDF5
+  file is moved, the external storage files will also need to be
+  moved so they can be accessed at the new location.
+
+  note: As stated above, the use of the HDF5_EXTFILE_PREFIX environment
+  variable overrides any property list setting.
+  H5Pset_efile_prefix() and H5Pget_efile_prefix(), being property
+  functions, set and retrieve only the property list setting; they
+  are unaware of the environment variable.
+
+  note: On Windows, the prefix must be an ASCII string since the Windows
+  standard C library's I/O functions cannot handle UTF-8 file names.
+
+  since: 1.8.17
+
+  </details>
 
   **C implementation:** [H5Pdapl.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1404)
 
@@ -3768,6 +8518,48 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_elink_acc_flags(input_lapl_id input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Valid values for `flags` include:
+  #H5F_ACC_RDWR - Causes files opened through external links
+  to be opened with write access
+  #H5F_ACC_RDONLY - Causes files opened through external
+  links to be opened with read-only access
+  #H5F_ACC_DEFAULT - Removes any external link file access
+  flag setting from `lapl_id`, causing the file access flag
+  setting to be taken from the parent file
+
+  The library will normally use the file access flag used to
+  open the parent file as the file access flag for the target
+  file. This function provides a way to override that behavior.
+  The external link traversal callback function set by
+  H5Pset_elink_cb() can override the setting from
+  H5Pset_elink_acc_flags().
+
+  Motivation:  H5Pset_elink_acc_flags() is used to adjust the
+  file access flag used to open files reached through external links.
+  This may be useful to, for example, prevent modifying files
+  accessed through an external link. Otherwise, the target file is
+  opened with whatever flag was used to open the parent.
+
+  Example Usage:  The following code sets the link access
+  property list `lapl_id` to open external link target files with
+  read-only access:
+
+  status = H5Pset_elink_acc_flags(lapl_id, H5F_ACC_RDONLY);
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_elink_acc_flags
+
+  Purpose:     Sets the file access flags to be used when traversing an
+  external link.  This should be either H5F_ACC_RDONLY or
+  H5F_ACC_RDWR, or H5F_ACC_DEFAULT to unset the value.
+
+  since: 1.8.3
+
+  </details>
+
   **C implementation:** [H5Plapl.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-1063)
 
   Source: [H5Plapl.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Plapl.c#L1051) · [H5Ppublic.h:9518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9518)
@@ -3791,6 +8583,70 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_elink_cb(input_lapl_id input_func input_op_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback function may adjust the file access property
+  list and file access flags to use when opening a file through
+  an external link. The callback will be executed by the HDF5
+  library immediately before opening the target file.
+
+  The callback will be made after the file access property list
+  set by H5Pset_elink_fapl() and the file access flag set by
+  H5Pset_elink_acc_flags() are applied, so changes made by this
+  callback function will take precedence.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_elink_cb
+
+  Purpose:     Sets the file access flags to be used when traversing an
+  external link.  This should be either H5F_ACC_RDONLY or
+  H5F_ACC_RDWR.
+
+  attention: A file close degree property setting (H5Pset_fclose_degree())
+  in this callback function or an associated property list will
+  be ignored. A file opened by means of traversing an external
+  link is always opened with the weak file close degree
+  property setting, #H5F_CLOSE_WEAK.
+
+  Motivation:  H5Pset_elink_cb() is used to specify a
+  callback function that is executed by the HDF5 library when
+  traversing an external link. This provides a mechanism to set
+  specific access permissions, modify the file access property
+  list, modify the parent or target file, or take any other
+  user-defined action. This callback function is used in
+  situations where the HDF5 library's default behavior is not
+  suitable.
+
+  Failure Modes:  H5Pset_elink_cb() will fail if the link
+  access property list identifier, `lapl_id`, is invalid or if
+  the function pointer, `func`, is NULL.
+
+  An invalid function pointer, `func`, will cause a segmentation
+  fault or other failure when an attempt is subsequently made to
+  traverse an external link.
+
+  Example Usage:
+  This example defines a callback function that prints the name
+  of the target file every time an external link is followed, and
+  sets this callback function on `lapl_id.`
+
+  herr_t elink_callback(const char *parent_file_name, const char
+  *parent_group_name, const char *child_file_name, const char
+  *child_object_name, unsigned *acc_flags, hid_t fapl_id, void *op_data) {
+  puts(child_file_name);
+  return 0;
+  }
+  int main(void) {
+  hid_t lapl_id = H5Pcreate(H5P_LINK_ACCESS);
+  H5Pset_elink_cb(lapl_id, elink_callback, NULL);
+  ...
+  }
+
+  since: 1.8.3
+
+  </details>
 
   **C implementation:** [H5Plapl.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-1131)
 
@@ -3816,6 +8672,24 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_elink_prefix(input_plist_id input_prefix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The prefix is specified in the user-allocated buffer `prefix`
+  and set in the link access property list `plist_id.` The buffer
+  should not be freed until the property list has been closed.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_elink_prefix
+
+  Purpose:     Set a prefix to be applied to the path of any external links
+  traversed.  The prefix is appended to the filename stored
+  in the external link.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Plapl.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-923)
 
   Source: [H5Plapl.c:911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Plapl.c#L911) · [H5Ppublic.h:9660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9660)
@@ -3839,6 +8713,46 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The estimated number of links is passed in `est_num_entries.` The
+  limit for `est_num_entries` is 64 K.
+
+  The estimated average length of the anticipated link names is passed
+  in `est_name_len.` The limit for `est_name_len` is 64 K.
+
+  The values for these two settings are multiplied to compute the
+  initial local heap size (for old-style groups, if the local heap
+  size hint is not set) or the initial object header size for
+  (new-style compact groups; see `H5G`). Accurately setting
+  these parameters will help reduce wasted file space.
+
+  If a group is expected to have many links and to be stored in dense
+  format, set `est_num_entries` to 0 (zero) for maximum
+  efficiency. This will prevent the group from being created in the
+  compact format.
+
+  See `H5G` for a discussion of the available types of HDF5
+  group structures.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_est_link_info
+
+  Purpose:     Set the estimates for the number of entries and length of each
+  entry name in a group.
+
+  Note:        Currently both of these must be updated at the same time.
+
+  Note:        EST_NUM_ENTRIES applies only when the number of entries is less
+  than the MAX_COMPACT # of entries (from H5Pset_link_phase_change).
+
+  Note:        Come up with better name & description? -QAK
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pgcpl.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=en#line-323)
 
@@ -3864,6 +8778,58 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_link_creation_order(input_plist_id input_crt_order_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  crt_order_flags contains flags with the following meanings:
+
+  <table>
+  <tr>
+  <td>#H5P_CRT_ORDER_TRACKED</td>
+  <td>Link creation order is tracked but not necessarily
+  indexed</td>
+  </tr>
+  <tr>
+  <td>#H5P_CRT_ORDER_INDEXED</td>
+  <td>Link creation order is indexed (requires
+  #H5P_CRT_ORDER_TRACKED)</td>
+  </tr>
+  </table>
+
+  The default behavior is that links are tracked and indexed by
+  name, and link creation order is neither tracked nor indexed.
+  The name is always the primary index for links in a group.
+
+  H5Pset_link_creation_order() can be used to set link creation
+  order tracking, or to set link creation order tracking and
+  indexing.
+
+  If (#H5P_CRT_ORDER_TRACKED | #H5P_CRT_ORDER_INDEXED) is
+  specified for `crt_order_flags`, then links will be tracked
+  and indexed by creation order. The creation order is added as
+  a secondary index and enables faster queries and iterations
+  by creation order.
+
+  If just #H5P_CRT_ORDER_TRACKED is specified for
+  crt_order_flags, then links will be tracked by creation
+  order, but not indexed by creation order. Queries and iterations
+  by creation order will work but will be much slower for large
+  groups than if #H5P_CRT_ORDER_INDEXED had been included.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_link_creation_order
+
+  Purpose:     Set the flags for creation order of links in a group
+
+  note: If a creation order index is to be built, it must be specified in
+  the group creation property list. HDF5 currently provides no
+  mechanism to turn on link creation order tracking at group
+  creation time and to build the index later.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pgcpl.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=en#line-411)
 
   Source: [H5Pgcpl.c:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pgcpl.c#L401) · [H5Ppublic.h:9077](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9077)
@@ -3888,6 +8854,35 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_link_phase_change(input_plist_id input_max_compact input_min_dense)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  max_compact is the maximum number of links to store as
+  header messages in the group header before converting the
+  group to the dense format. Groups that are in compact format
+  and which exceed this number of links are automatically
+  converted to dense format.
+
+  min_dense is the minimum number of links to store in the
+  dense format. Groups which are in dense format and in which
+  the number of links falls below this threshold are
+  automatically converted to compact format.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_link_phase_change
+
+  Purpose:     Set the maximum # of links to store "compactly" and the
+  minimum # of links to store "densely".  (These should
+  overlap).
+
+  Note:        Currently both of these must be updated at the same time.
+
+  Note:        Come up with better name & description! -QAK
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pgcpl.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=en#line-225)
 
   Source: [H5Pgcpl.c:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pgcpl.c#L209) · [H5Ppublic.h:9136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9136)
@@ -3911,6 +8906,34 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_nlinks(input_plist_id input_nlinks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The limit on the number of soft or user-defined link traversals
+  is designed to terminate link traversal if one or more links
+  form a cycle. User control is provided because some files may
+  have legitimate paths formed of large numbers of soft or
+  user-defined links. This property can be used to allow
+  traversal of as many links as desired.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_nlinks
+
+  Purpose:     Set the number of soft or UD link traversals allowed before
+  the library assumes it has found a cycle and aborts the
+  traversal.
+
+  The limit on soft or UD link traversals is designed to
+  terminate link traversal if one or more links form a cycle.
+  However, users may have a file with a legitimate path
+  formed of a large number of soft or user-defined links.
+  This property can be used to allow traversal of as many
+  links as desired.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Plapl.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Plapl.c&lang=en#line-853)
 
@@ -3942,6 +8965,35 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_object_flush_cb(input_plist_id input_func input_udata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pset_object_flush_cb() sets the callback function to invoke in the
+  file access property list `plist_id` whenever an object flush occurs in
+  the file. Library objects are group, dataset, and committed
+  datatype.
+
+  The callback function `func` must conform to the prototype defined below:
+
+  The parameters of the callback function, per the above prototypes, are defined as follows:
+  - \TText{object_id} is the identifier of the object which has just been flushed.
+  - \TText{user_data} is the user-defined input data for the callback function.
+
+  Example: The example below illustrates the usage of this routine to set
+  the callback function to invoke when an object flush occurs.
+
+  H5Pset_object_flush_cb.c
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_obj_flush_cb
+
+  Purpose:    Sets the callback function to invoke and the user data when an
+  object flush occurs in the file.
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:4550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-4550)
 
   Source: [H5Pfapl.c:4539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L4539) · [H5Ppublic.h:5365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5365)
@@ -3969,6 +9021,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_btree_ratios(input_plist_id input_left input_middle input_right)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The B-tree split ratios are returned through the non-NULL arguments
+  left, `middle`, and `right`, as set by the H5Pset_btree_ratios()
+  function.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1426)
 
   Source: [H5Ppublic.h:7864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7864) · [H5Ppublic.h:7886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7886)
@@ -3988,6 +9051,33 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When a file is created or opened for writing using the core
+  virtual file driver (VFD) with the backing store option turned
+  on, the VFD can be configured to track changes to the file
+  and only write out the modified bytes. To avoid a large number
+  of small writes, the changes can be aggregated into pages of
+  a user-specified size. The core VFD is also known as the
+  memory VFD. The driver identifier is #H5FD_CORE.
+
+  note: This function is only for use with the core VFD and must be used
+  after the call to H5Pset_fapl_core(). It is an error to use this
+  function with any other VFD.
+
+  note: This function only applies to the backing store write operation,
+  which typically occurs when the file is flushed or closed. This
+  function has no relationship to the increment parameter passed
+  to H5Pset_fapl_core().
+
+  note: For optimum performance, the `page_size` parameter should be
+  a power of two.
+
+  since: 1.8.13
+
+  </details>
 
   **C implementation:** [H5FDcore.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=en#line-545)
 
@@ -4009,6 +9099,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_family_offset(input_fapl_id input_offset)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2043)
 
   Source: [H5Ppublic.h:3628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3628) · [H5Ppublic.h:3648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3648)
@@ -4028,6 +9125,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_fclose_degree(input_fapl_id input_degree)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2510)
 
@@ -4049,6 +9153,32 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_file_image(input_fapl_id input_buf_ptr_ptr input_buf_len_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If file image callbacks are defined, H5Pget_file_image() will use
+  them when allocating and loading the buffer to return to the
+  application (see H5Pset_file_image_callbacks()). If file image
+  callbacks are not defined, the function will use `malloc` and \c
+  memcpy. When `malloc` and `memcpy` are used, it is the caller's
+  responsibility to discard the returned buffer with a call to \c
+  free.
+
+  It is the responsibility of the calling application to free the
+  buffer whose address is returned in `buf_ptr_ptr.` This can be
+  accomplished with `free` if file image callbacks have not been set
+  (see H5Pset_file_image_callbacks()) or with the appropriate method
+  if file image callbacks have been set.
+
+  H5FD_file_image_callbacks_t, `H5FD_file_image_op_t`,
+  H5FIM_UG.
+
+  see: H5LTopen_file_image(), H5Fget_file_image(), H5Pset_file_image(),
+  H5Pset_file_image_callbacks(), H5Pget_file_image_callbacks(),
+  since: 1.8.9
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:3101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-3101)
 
   Source: [H5Ppublic.h:3670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3670) · [H5Ppublic.h:3720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3720)
@@ -4068,6 +9198,27 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_file_image_callbacks(input_fapl_id input_callbacks_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callbacks must have been previously set with
+  H5Pset_file_image_callbacks() in the file access property list.
+
+  Upon the successful return of H5Pget_file_image_callbacks(), the
+  fields in the instance of the #H5FD_file_image_callbacks_t struct
+  pointed to by `callbacks_ptr` will contain the same values as were
+  passed in the most recent H5Pset_file_image_callbacks() call for the
+  file access property list `fapl_id.`
+
+  H5FD_file_image_callbacks_t, `H5FD_file_image_op_t`,
+  H5FIM_UG.
+
+  see: H5LTopen_file_image(), H5Fget_file_image(), H5Pset_file_image(),
+  H5Pset_file_image_callbacks(), H5Pget_file_image_callbacks(),
+  since: 1.8.9
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:3288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-3288)
 
@@ -4089,6 +9240,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.10.7
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:5047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5047)
 
   Source: [H5Ppublic.h:3759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3759) · [H5Ppublic.h:3775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3775)
@@ -4108,6 +9266,15 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_file_space(input_plist_id input_strategy input_threshold)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: When was this function deprecated?
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdeprec.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=en#line-659)
 
@@ -4129,6 +9296,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The library default values returned when
+  H5Pset_file_space_strategy() has not been called are:
+
+  `strategy`  - #H5F_FSPACE_STRATEGY_FSM_AGGR
+  `persist`   - 0
+  `threshold` - 1
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5Pfcpl.c:1282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-1282)
 
   Source: [H5Ppublic.h:2858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2858) · [H5Ppublic.h:2887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2887)
@@ -4148,6 +9329,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_istore_k(input_plist_id input_ik)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The argument `ik` may be the null pointer (NULL).
+  This function is valid only for file creation property lists.
+
+  1.6.4 `ik` parameter type changed to \em unsigned.
+
+  see: H5Pset_istore_k()
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pfcpl.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-621)
 
@@ -4169,6 +9364,23 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_libver_bounds(input_plist_id input_low input_high)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This property is retrieved from the file access property list
+  specified by the parameter `fapl_id.`
+
+  The value returned in the parameters `low` and `high` is one
+  of the enumerated values in the #H5F_libver_t struct, which is
+  defined in H5Fpublic.h.
+
+  1.10.2 Add #H5F_LIBVER_V18 to the enumerated defines in
+  #H5F_libver_t
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2887)
 
   Source: [H5Ppublic.h:3798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3798) · [H5Ppublic.h:3828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3828)
@@ -4188,6 +9400,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_local_heap_size_hint(input_plist_id input_size_hint)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pgcpl.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=en#line-183)
 
@@ -4209,6 +9428,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_multi_type(input_fapl_id input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The type of data returned in `type` will be one of those
+  listed in the discussion of the `type` parameter in the
+  description of the function H5Pset_multi_type().
+
+  Use of this function is only appropriate for an HDF5 file
+  written as a set of files with the MULTI file driver.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2113)
 
   Source: [H5Ppublic.h:4035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4035) · [H5Ppublic.h:4067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4067)
@@ -4228,6 +9461,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_relax_file_integrity_checks(input_plist_id input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.14.4
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:6481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-6481)
 
@@ -4249,6 +9489,23 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  index_num specifies the index. `index_num` is zero-indexed,
+  so in a file with three indexes, they will be numbered 0, 1,
+  and 2.
+
+  mesg_type_flags and `min_mesg_size` will contain,
+  respectively, the types of messages and the minimum size, in
+  bytes, of messages that can be stored in this index.
+
+  Valid message types are described in H5Pset_shared_mesg_index().
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pfcpl.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-869)
 
   Source: [H5Ppublic.h:2913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2913) · [H5Ppublic.h:2944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2944)
@@ -4268,6 +9525,16 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_shared_mesg_nindexes(input_plist_id input_nindexes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the value of `nindexes` is 0 (zero), shared object header
+  messages are disabled in files created with this property list.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pfcpl.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-778)
 
@@ -4289,6 +9556,25 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  By default, a shared object header message index is initially
+  stored as a compact list. When the number of messages in an
+  index exceeds the specified `max_list` threshold, storage
+  switches to a B-tree format for improved performance. If the
+  number of messages subsequently falls below the `min_btree`
+  threshold, the index will revert to the list format.
+
+  If `max_list` is set to 0 (zero), shared object header message
+  indexes in the file will always be stored as B-trees.
+
+  plist_id specifies the file creation property list.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pfcpl.c:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-1144)
 
   Source: [H5Ppublic.h:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2969) · [H5Ppublic.h:3003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3003)
@@ -4308,6 +9594,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pfcpl.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-441)
 
@@ -4341,6 +9634,16 @@ A property list configures creation, access or data transfer. Choose its class, 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the returned value is zero (0), the small data block
+  mechanism has been disabled for the file.
+
+  since: 1.4.4
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2719)
 
   Source: [H5Ppublic.h:4146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4146) · [H5Ppublic.h:4164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4164)
@@ -4361,6 +9664,24 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_sym_k(input_plist_id input_ik input_lk)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is valid only for file creation property lists.
+
+  If a parameter value is set to NULL, that parameter is not
+  retrieved.
+
+  1.6.4 `ik` parameter type changed to \em unsigned
+  1.6.0 The `ik` parameter has changed from type int to
+  unsigned
+
+  see: H5Pset_sym_k()
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pfcpl.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-539)
 
   Source: [H5Ppublic.h:3026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3026) · [H5Ppublic.h:3058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3058)
@@ -4380,6 +9701,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_userblock(input_plist_id input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pfcpl.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-357)
 
@@ -4405,6 +9733,37 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_btree_ratios(input_plist_id input_left input_middle input_right)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The ratio `left` is used when the splitting node is the left-most
+  node at its level in the tree;
+  the ratio `right` is used when the splitting node is the right-most
+  node at its level; and
+  the ratio `middle` is used for all other cases.
+
+  A node that is the only node at its level in the tree uses the
+  ratio `right` when it splits.
+
+  All ratios are real numbers between 0 and 1, inclusive.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_btree_ratios
+
+  Purpose:	Sets B-tree split ratios for a dataset transfer property
+  list. The split ratios determine what percent of children go
+  in the first node when a node splits.  The LEFT ratio is
+  used when the splitting node is the left-most node at its
+  level in the tree; the RIGHT ratio is when the splitting node
+  is the right-most node at its level; and the MIDDLE ratio for
+  all other cases.  A node which is the only node at its level
+  in the tree uses the RIGHT ratio when it splits.  All ratios
+  are real numbers between 0 and 1, inclusive.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1472)
 
   Source: [H5Pdxpl.c:1454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L1454) · [H5Ppublic.h:8070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8070)
@@ -4428,6 +9787,54 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This write tracking feature is enabled and disabled with \p
+  is_enabled. The default setting is that write tracking is
+  disabled, or off.
+
+  To avoid a large number of small writes, changes can
+  be aggregated into pages of a user-specified size, \p
+  page_size.
+
+  Setting `page_size` to 1 enables tracking with no page
+  aggregation.
+
+  The backing store option is set via the function
+  H5Pset_fapl_core.
+
+  This function is only for use with the core VFD and must
+  be used after the call to H5Pset_fapl_core(). It is an error
+  to use this function with any other VFD.
+
+  It is an error to use this function when the backing store
+  flag has not been set using H5Pset_fapl_core().
+
+  This function only applies to the backing store write
+  operation which typically occurs when the file is flushed
+  or closed. This function has no relationship to the
+  increment parameter passed to H5Pset_fapl_core().
+
+  For optimum performance, the `page_size` parameter should be
+  a power of two.
+
+  It is an error to set the page size to 0.
+
+  1.8.14 C function modified in this release to return error
+  if `page_size` is set to 0 (zero).
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_core_write_tracking
+
+  Purpose:    Enables/disables core VFD write tracking and page
+  aggregation size.
+
+  attention:
+  since: 1.8.13
+
+  </details>
 
   **C implementation:** [H5FDcore.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDcore.c&lang=en#line-498)
 
@@ -4454,6 +9861,30 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_family_offset(input_fapl_id input_offset)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The value of `offset` is an offset in bytes from the beginning of
+  the HDF5 file, identifying a user-determined location within the
+  HDF5 file.
+  The file handle the user application is seeking is for the specific
+  member-file in the associated family of files to which this offset
+  is mapped.
+
+  Use of this function is only appropriate for an HDF5 file written as
+  a family of files with the `FAMILY` file driver.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_family_offset
+
+  Purpose:     Set offset for family driver.  This file access property
+  list will be passed to H5Fget_vfd_handle or H5FDget_vfd_handle
+  to retrieve VFD file handle.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2009)
 
   Source: [H5Pfapl.c:1996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L1996) · [H5Ppublic.h:4574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4574)
@@ -4478,6 +9909,62 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_fclose_degree(input_fapl_id input_degree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The value of `degree` determines how aggressively
+  H5Fclose() deals with objects within a file that remain open
+  when H5Fclose() is called to close that file. `degree` can
+  have any one of four valid values:
+
+  <table>
+  <tr>
+  <th>Degree name</th>
+  <th>H5Fclose behavior with no open object in file</th>
+  <th>H5Fclose behavior with open object(s) in file</th>
+  </tr>
+  <tr>
+  <td>#H5F_CLOSE_WEAK</td>
+  <td>Actual file is closed.</td>
+  <td>Access to file identifier is terminated; actual file
+  close is delayed until all objects in file are closed
+  </td>
+  </tr>
+  <tr>
+  <td>#H5F_CLOSE_SEMI</td>
+  <td>Actual file is closed.</td>
+  <td>Function returns FAILURE</td>
+  </tr>
+  <tr>
+  <td>#H5F_CLOSE_STRONG</td>
+  <td>Actual file is closed.</td>
+  <td>All open objects remaining in the file are closed then
+  file is closed</td>
+  </tr>
+  <tr>
+  <td>#H5F_CLOSE_DEFAULT</td>
+  <td>The VFL driver chooses the behavior. Currently, all VFL
+  drivers set this value to #H5F_CLOSE_WEAK, except for the
+  MPI-I/O driver, which sets it to #H5F_CLOSE_SEMI.</td>
+  <td></td>
+  </tr>
+
+  </table>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_fclose_degree
+
+  Purpose:     Sets the degree for the file close behavior.
+
+  warning: If a file is opened multiple times without being closed, each
+  open operation must use the same file close degree setting.
+  For example, if a file is already open with #H5F_CLOSE_WEAK,
+  an H5Fopen() call with #H5F_CLOSE_STRONG will fail.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2481)
 
   Source: [H5Pfapl.c:2471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L2471) · [H5Ppublic.h:4606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4606)
@@ -4501,6 +9988,46 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_image(input_fapl_id input_buf_ptr input_buf_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Motivation:
+  H5Pset_file_image() and other elements of HDF5 are
+  used to load an image of an HDF5 file into system memory and open
+  that image as a regular HDF5 file. An application can then use the
+  file without the overhead of disk I/O.
+
+  Recommended Reading:
+  This function is part of the file image
+  operations feature set. It is highly recommended to study the guide
+  H5FIM_UG before using this feature set. See the “See Also” section below
+  for links to other elements of HDF5 file image operations.
+
+  H5LTopen_file_image()
+  H5Fget_file_image()
+  H5Pget_file_image()
+  H5Pset_file_image_callbacks()
+  H5Pget_file_image_callbacks()
+
+  `H5FIM_UG`
+
+  Within H5Pset_file_image_callbacks():
+  Callback #H5FD_file_image_callbacks_t
+  Callback #H5FD_file_image_op_t
+
+  1.8.13 Fortran subroutine added in this release.
+
+  -------------------------------------------------------------------------
+  Function: H5Pset_file_image
+
+  Purpose:     Sets the initial file image. Some file drivers can initialize
+  the starting data in a file from a buffer.
+
+  see:
+  since: 1.8.9
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2989)
 
@@ -4530,6 +10057,161 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_file_image_callbacks(input_fapl_id input_callbacks_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pset_file_image_callbacks() allows an application to control the
+  management of file image buffers through user defined callbacks.
+  These callbacks can be used in the management of file image buffers
+  in property lists and with certain file drivers.
+
+  H5Pset_file_image_callbacks() must be used before any file image has
+  been set in the file access property list. Once a file image has
+  been set, the function will fail.
+
+  The callback routines set up by H5Pset_file_image_callbacks() are
+  invoked when a new file image buffer is allocated, when an existing
+  file image buffer is copied or resized, or when a file image buffer
+  is released from use.
+
+  Some file drivers allow the use of user-defined callback functions
+  for allocating, freeing, and copying the driver's internal buffer,
+  potentially allowing optimizations such as avoiding large `malloc`
+  and `memcpy` operations, or to perform detailed logging.
+
+  From the perspective of the HDF5 library, the operations of the
+  H5FD_file_image_callbacks_t.image_malloc "image_malloc",
+  H5FD_file_image_callbacks_t.image_memcpy "image_memcpy",
+  H5FD_file_image_callbacks_t.image_realloc "image_realloc", and
+  H5FD_file_image_callbacks_t.image_free "image_free" callbacks
+  must be identical to those of the
+  corresponding C standard library calls (`malloc`, `memcpy`,
+  realloc, and `free`). While the operations must be identical,
+  the file image callbacks have more parameters.
+
+  The return values
+  of `H5FD_file_image_callbacks_t`.image_malloc "image_malloc" and
+  H5FD_file_image_callbacks_t.image_realloc "image_realloc" are identical to
+  the return values of `malloc` and `realloc.` The return values of
+  H5FD_file_image_callbacks_t.image_malloc "image_malloc" and
+  H5FD_file_image_callbacks_t.image_free "image_free" differ from the return
+  values of `memcpy` and `free` in that the return values of
+  H5FD_file_image_callbacks_t.image_memcpy "image_memcpy" and
+  H5FD_file_image_callbacks_t.image_free "image_free" can also indicate failure.
+
+  The callbacks and their parameters, along with a struct and
+  an `ENUM` required for their use, are described below.
+
+  Callback struct and \TText{ENUM:}
+
+  The callback functions set up by H5Pset_file_image_callbacks() use
+  a struct and an `ENUM` that are defined as follows
+
+  The struct #H5FD_file_image_callbacks_t serves as a container
+  for the callback functions and a pointer to user-supplied data.
+  The struct is defined as follows:
+  H5FDpublic.h H5FD_file_image_callbacks_t_snip
+
+  Elements of the #H5FD_file_image_op_t are used by the
+  callbacks to invoke certain operations on file images. The ENUM is
+  defined as follows:
+  H5FDpublic.h H5FD_file_image_op_t_snip
+
+  The elements of the #H5FD_file_image_op_t are used in the following
+  callbacks:
+
+  - The `H5FD_file_image_callbacks_t`.image_malloc "image_malloc" callback
+  contains a pointer to a function that must appear to HDF5 to have
+  functionality identical to that of the standard C library `malloc`() call.
+
+  - Signature in #H5FD_file_image_callbacks_t:
+  H5FDpublic.h image_malloc_snip
+
+  - The `H5FD_file_image_callbacks_t`.image_memcpy "image_memcpy"
+  callback contains a pointer to a function
+  that must appear to HDF5 to have functionality identical to that
+  of the standard C library `memcopy`() call, except that it returns
+  a `NULL` on failure. (The `memcpy` C Library routine is defined
+  to return the `dest` parameter in all cases.)
+
+  - Setting `H5FD_file_image_callbacks_t`.image_memcpy "image_memcpy"
+  to `NULL` indicates that HDF5 should invoke
+  the standard C library `memcpy`() routine when copying buffers.
+
+  - Signature in #H5FD_file_image_callbacks_t:
+  H5FDpublic.h image_memcpy_snip
+
+  - The `H5FD_file_image_callbacks_t`.image_realloc "image_realloc" callback
+  contains a pointer to a function that must appear to HDF5 to have
+  functionality identical to that of the standard C library `realloc`() call.
+
+  - Setting `H5FD_file_image_callbacks_t`.image_realloc "image_realloc"
+  to `NULL` indicates that HDF5 should
+  invoke the standard C library `realloc`() routine when resizing
+  file image buffers.
+
+  - Signature in #H5FD_file_image_callbacks_t:
+  H5FDpublic.h image_realloc_snip
+
+  - The `H5FD_file_image_callbacks_t`.image_free "image_free" callback contains
+  a pointer to a function that must appear to HDF5 to have functionality
+  identical to that of the standard C library `free`() call, except
+  that it will return `0` (`SUCCEED`) on success and \c -1 (`FAIL`) on failure.
+
+  - Setting `H5FD_file_image_callbacks_t`.image_free "image_free"
+  to `NULL` indicates that HDF5 should invoke
+  the standard C library `free`() routine when releasing file image
+  buffers.
+
+  - Signature in #H5FD_file_image_callbacks_t:
+  H5FDpublic.h image_free_snip
+
+  - The  `H5FD_file_image_callbacks_t`.udata_copy "udata_copy"
+  callback contains a pointer to a function
+  that, from the perspective of HDF5, allocates a buffer of suitable
+  size, copies the contents of the supplied `udata` into the new
+  buffer, and returns the address of the new buffer. The function
+  returns NULL on failure. This function is necessary if a non-NULL
+  udata parameter is supplied, so that property lists containing
+  the image callbacks can be copied. If the `udata` parameter below
+  is `NULL`, then this parameter should be `NULL` as well.
+
+  - Signature in #H5FD_file_image_callbacks_t:
+  H5FDpublic.h udata_copy_snip
+
+  - The `H5FD_file_image_callbacks_t`.udata_free "udata_free"
+  callback contains a pointer to a function
+  that, from the perspective of HDF5, frees a user data block. This
+  function is necessary if a non-NULL udata parameter is supplied so
+  that property lists containing image callbacks can be discarded
+  without a memory leak. If the udata parameter below is `NULL`,
+  this parameter should be `NULL` as well.
+
+  - Signature in #H5FD_file_image_callbacks_t:
+  H5FDpublic.h udata_free_snip
+
+  - `**udata**`, the final field in the #H5FD_file_image_callbacks_t
+  struct, provides a pointer to user-defined data. This pointer will
+  be passed to the
+  H5FD_file_image_callbacks_t.image_malloc "image_malloc",
+  H5FD_file_image_callbacks_t.image_memcpy "image_memcpy",
+  H5FD_file_image_callbacks_t.image_realloc "image_realloc", and
+  H5FD_file_image_callbacks_t.image_free "image_free" callbacks.
+  Define udata as `NULL` if no user-defined data is provided.
+
+  -------------------------------------------------------------------------
+  Function: H5Pset_file_image_callbacks
+
+  Purpose:     Sets the callbacks for file images. Some file drivers allow
+  the use of user-defined callbacks for allocating, freeing and
+  copying the drivers internal buffer, potentially allowing a
+  clever user to do optimizations such as avoiding large mallocs
+  and memcpys or to perform detailed logging.
+
+  since: 1.8.9
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-3186)
 
   Source: [H5Pfapl.c:3172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L3172) · [H5Ppublic.h:4715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4715)
@@ -4553,6 +10235,33 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This setting can be overridden by the `HDF5_USE_FILE_LOCKING`
+  environment variable.
+
+  File locking is used when creating/opening a file to prevent
+  problematic file accesses.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_file_locking
+
+  Purpose:     Sets the file locking property values.
+
+  Overrides the default file locking flag setting that was
+  set when the library was configured.
+
+  Can be overridden by the HDF5_USE_FILE_LOCKING environment
+  variable.
+
+  File locking is used when creating/opening a file to prevent
+  problematic file accesses.
+
+  since: 1.10.7
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:5009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5009)
 
@@ -4578,6 +10287,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_file_space(input_plist_id input_strategy input_threshold)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_file_space
+
+  Purpose:	Mapped to H5Pset_file_space_strategy().
+
+  deprecated: When was this function deprecated?
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pdeprec.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=en#line-525)
 
   Source: [H5Pdeprec.c:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdeprec.c#L515) · [H5Ppublic.h:10564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L10564)
@@ -4601,6 +10324,33 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  #H5F_fspace_strategy_t is a struct defined in H5Fpublic.h as
+  follows:
+
+  H5Fpublic.h H5F_fspace_strategy_t_snip
+
+  This setting cannot be changed for the life of the file.
+
+  As the #H5F_FSPACE_STRATEGY_AGGR and #H5F_FSPACE_STRATEGY_NONE
+  strategies do not use the free-space managers, the `persist`
+  and `threshold` settings will be ignored for those strategies.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_file_space_strategy
+
+  Purpose:	Sets the "strategy" that the library employs in managing file space
+  Sets the "persist" value as to persist free-space or not
+  Sets the "threshold" value that the free space manager(s) will
+  use to track free space sections. Ignore "persist" and
+  "threshold" for strategies that do not use free-space managers.
+
+  since: 1.10.1
+
+  </details>
 
   **C implementation:** [H5Pfcpl.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-1215)
 
@@ -4626,6 +10376,32 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_istore_k(input_plist_id input_ik)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ik is one half the rank of a tree that stores chunked
+  raw data. On average, such a tree will be 75% full, or have
+  an average rank of 1.5 times the value of `ik.`
+
+  The HDF5 library uses (`ik*2`) as the maximum # of entries
+  before splitting a B-tree node. Since only 2 bytes are used
+  in storing # of entries for a B-tree node in an HDF5 file,
+  (`ik*2`) cannot exceed 65536. The default value for
+  ik is 32.
+
+  1.6.4 `ik` parameter type changed to `unsigned.`
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_istore_k
+
+  Purpose:	IK is one half the rank of a tree that stores chunked raw
+  data.  On average, such a tree will be 75% full, or have an
+  average rank of 1.5 times the value of IK.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pfcpl.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-577)
 
   Source: [H5Pfcpl.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfcpl.c#L565) · [H5Ppublic.h:3137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3137)
@@ -4649,6 +10425,299 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_libver_bounds(input_plist_id input_low input_high)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This property is set in the file access property list
+  specified by the parameter `fapl_id.`
+
+  The parameter `low` sets the earliest possible format
+  versions that the library will use when creating objects in
+  the file.  Note that earliest possible is different from
+  earliest, as some features introduced in library versions
+  later than 1.0.0 resulted in updates to object formats.
+  The parameter `high` sets the latest format versions that
+  the library will be allowed to use when creating objects in
+  the file.
+
+  The parameters `low` and `high` must be one of the
+  enumerated values in the #H5F_libver_t struct, which is
+  defined in H5Fpublic.h.
+
+  #H5F_LIBVER_LATEST is equivalent to the highest explicitly numbered
+  API value in #H5F_libver_t, indicating that this is currently the
+  latest format available.
+
+  The library supports the following pairs of (`low`, `high`)
+  combinations as derived from the values in #H5F_libver_t:
+
+  <table>
+  <tr>
+  <th>Value of `low` and `high`</th>
+  <th>Result</th>
+  </tr>
+  <tr>
+  <td>`low`=#H5F_LIBVER_EARLIEST
+  high=<any other version but not #H5F_LIBVER_LATEST></td>
+  <td>
+  The library will create objects with the earliest
+  possible format versions.
+  The library will allow objects to be created with the
+  latest format versions available to library release
+  specified in the `high` value.
+  API calls that create objects or features that are
+  available to versions of the library greater than the
+  specified version in `high` will fail.</td>
+  </tr>
+  <tr>
+  <td>`low`=#H5F_LIBVER_V18
+  high=<any version higher than `low` but not #H5F_LIBVER_LATEST></td>
+  <td>
+  The library will create objects with the latest format
+  versions available to library release 1.8.x.
+  The library will allow objects to be created with the latest
+  format versions available to library release specified
+  in the `high` value.
+  API calls that create objects or features that are
+  available to versions of the library greater than the
+  specified version in `high` will fail.
+  Earlier versions of the library may not be able to access
+  objects created with this setting.</td>
+  </tr>
+  <tr>
+  <td>`low`=#H5F_LIBVER_V110
+  high=<any version higher than `low` but not #H5F_LIBVER_LATEST></td>
+  <td>
+  The library will create objects with the latest format
+  versions available to library release 1.10.x.
+  The library will allow objects to be created with the latest
+  format versions available to library release specified
+  in the `high` value.
+  API calls that create objects or features that are available
+  to versions of the library greater than version specified in
+  high will fail.
+  Earlier versions of the library may not be able to access
+  objects created with this setting.</td>
+  </tr>
+  <tr>
+  <td>`low`=#H5F_LIBVER_V112
+  high=<any version higher than `low` but not #H5F_LIBVER_LATEST></td>
+  <td>
+  The library will create objects with the latest format
+  versions available to library release 1.12.x.
+  The library will allow objects to be created with the latest
+  format versions available to library release specified
+  in the `high` value.
+  API calls that create objects or features that are available
+  to versions of the library greater than version specified in
+  high will fail.
+  Earlier versions of the library may not be able to access
+  objects created with this setting.</td>
+  </tr>
+  <tr>
+  <td>`low`=#H5F_LIBVER_V114
+  high=<any version higher than `low` but not #H5F_LIBVER_LATEST></td>
+  <td>
+  The library will create objects with the latest format
+  versions available to library release 1.14.x.
+  The library will allow objects to be created with the latest
+  format versions available to library release specified
+  in the `high` value.
+  API calls that create objects or features that are available
+  to versions of the library greater than version specified in
+  high will fail.
+  Earlier versions of the library may not be able to access
+  objects created with this setting.</td>
+  </tr>
+  <tr>
+  <td>`low`=#H5F_LIBVER_V200
+  high=<any version higher than `low` but not #H5F_LIBVER_LATEST></td>
+  <td>
+  The library will create objects with the latest format
+  versions available to library release 2.0.x.
+  The library will allow objects to be created with the latest
+  format versions available to library release specified
+  in the `high` value.
+  API calls that create objects or features that are available
+  to versions of the library greater than version specified in
+  high will fail.
+  Earlier versions of the library may not be able to access
+  objects created with this setting.</td>
+  </tr>
+  <tr>
+  <td>`low`=high </td>
+  <td>
+  The library will create objects with the latest format
+  versions available to library release specified.
+  The objects written with this setting may be
+  accessible to a smaller range of library versions than
+  would be the case if low is set to #H5F_LIBVER_EARLIEST.
+  API calls that create objects or features that are available
+  to versions of the library greater than the specified
+  release will fail.
+  Earlier versions of the library may not be able to access
+  objects created with this setting.</td>
+  </tr>
+  <tr>
+  <td>`low`=#H5F_LIBVER_EARLIEST
+  high=#H5F_LIBVER_LATEST</td>
+  <td>
+  The library will create objects with the earliest possible
+  format versions.
+  The library will allow objects to be created with the latest
+  format versions available to the latest release.  See
+  note #H5F_LIBVER_LATEST below the table.
+  This is the library default setting and provides the greatest
+  format compatibility.</td>
+  </tr>
+  <tr>
+  <td>`low`=<any version lower than `high`>
+  high=#H5F_LIBVER_LATEST</td>
+  <td>
+  The library will create objects with the latest format
+  versions available to library release `low.`
+  The library will allow objects to be created with the latest
+  format versions available to the latest release.  See
+  note *H5F_LIBVER_LATEST* below the table.
+  This setting allows users to take advantage of the latest
+  features and performance enhancements in the library.
+  Earlier versions of the library may not be able to access
+  objects created with this setting.</td>
+  </tr>
+  <tr>
+  <td>`low`=#H5F_LIBVER_LATEST
+  high=#H5F_LIBVER_LATEST</td>
+  <td>
+  The library will create objects with the latest format
+  versions available to the latest release.
+  The library will allow objects to be created with the latest
+  format versions available to the latest release.  See
+  note *H5F_LIBVER_LATEST* below the table.
+  This setting allows users to take advantage of the latest
+  features and performance enhancements in the library.
+  However, objects written with this setting may be
+  accessible to a smaller range of library versions than
+  would be the case if low is set to #H5F_LIBVER_EARLIEST.
+  Earlier versions of the library may not be able to access
+  objects created with this setting.</td>
+  </tr>
+  </table>
+
+  The default settings are `low`=#H5F_LIBVER_V18, `high`=#H5F_LIBVER_LATEST.
+
+  2.0.0  Default setting for `low` changed to #H5F_LIBVER_V18
+
+  1.10.2 #H5F_LIBVER_V18 added to the enumerated defines in
+  #H5F_libver_t.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_libver_bounds
+
+  Purpose:    Indicates which versions of the file format the library should
+  use when creating objects.  LOW is the earliest version of the HDF5
+  library that is guaranteed to be able to access the objects created
+  (the format of some objects in an HDF5 file may not have changed between
+  versions of the HDF5 library, possibly allowing earlier versions of the
+  HDF5 library to access those objects) and HIGH is the latest version
+  of the library required to access the objects created (later versions
+  of the HDF5 library will also be able to access those objects).
+
+  LOW is used to require that objects use a more modern format and HIGH
+  is used to restrict objects from using a more modern format.
+
+  The special values of H5F_FORMAT_EARLIEST and H5F_FORMAT_LATEST can be
+  used in the following manner:  Setting LOW and HIGH to H5F_FORMAT_LATEST
+  will produce files whose objects use the latest version of the file
+  format available in the current HDF5 library for each object created.
+  Setting LOW and HIGH to H5F_FORMAT_EARLIEST will produce files that that
+  always require the use of the earliest version of the file format for
+  each object created. [NOTE!  LOW=HIGH=H5F_FORMAT_EARLIEST is not
+  implemented as of version 1.8.0 and setting LOW and HIGH to
+  H5F_FORMAT_EARLIEST will produce an error currently].
+
+  Currently, the only two valid combinations for this routine are:
+  LOW = H5F_FORMAT_EARLIEST and HIGH = H5F_FORMAT_LATEST (the default
+  setting, which creates objects with the earliest version possible for
+  each object, but no upper limit on the version allowed to be created if
+  a newer version of an object's format is required to support a feature
+  requested with an HDF5 library API routine), and LOW = H5F_FORMAT_LATEST
+  and HIGH = H5F_FORMAT_LATEST (which is described above).
+
+  The LOW and HIGH values set with this routine at imposed with each
+  HDF5 library API call that creates objects in the file.  API calls that
+  would violate the LOW or HIGH format bound will fail.
+
+  Setting the LOW and HIGH values will not affect reading/writing existing
+  objects, only the creation of new objects.
+
+  Note: Eventually we want to add more values to the H5F_libver_t
+  enumerated type that indicate library release values where the file
+  format was changed (like "H5F_FORMAT_1_2_0" for the file format changes
+  in the 1.2.x release branch and possibly even "H5F_FORMAT_1_4_2" for
+  a change mid-way through the 1.4.x release branch, etc).
+
+  Adding more values will allow applications to make settings like the
+  following:
+  LOW = H5F_FORMAT_EARLIEST, HIGH = H5F_FORMAT_1_2_0 => Create objects
+  with the earliest possible format and don't allow any objects
+  to be created that require a library version greater than 1.2.x
+  (This is the "make certain that <application> linked with v1.2.x
+  of the library can read the file produced" use case)
+
+  LOW = H5F_FORMAT_1_4_2, HIGH = H5F_FORMAT_LATEST => create objects
+  with at least the version of their format that the 1.4.2 library
+  uses and allow any later version of the object's format
+  necessary to represent features used.
+  (This is the "make certain to take advantage of <new feature>
+  in the file format" use case (maybe <new feature> is smaller
+  or scales better than an earlier version, which would otherwise
+  be used))
+
+  LOW = H5F_FORMAT_1_2_0, HIGH = H5F_FORMAT_1_6_0 => creates objects
+  with at least the version of their format that the 1.2.x library
+  uses and don't allow any objects to be created that require a
+  library version greater than 1.6.x.
+  (Not certain of a particular use case for these settings,
+  although its probably just the logical combination of the
+  previous two; it just falls out as possible/logical (if it turns
+  out to be hard to implement in some way, we can always disallow
+  it))
+
+  Note #2:     We talked about whether to include enum values for only library
+  versions where the format changed and decided it would be less confusing
+  for application developers if we include enum values for _all_ library
+  releases and then map down to the previous actual library release which
+  had a format change.
+
+  Note #3: The enumerated define for H5F_libver_t in 1.10 is:
+  typedef enum H5F_libver_t {
+  H5F_LIBVER_ERROR = -1,
+  H5F_LIBVER_EARLIEST = 0,
+  H5F_LIBVER_V18 = 1,
+  H5F_LIBVER_V110 = 2,
+  H5F_LIBVER_NBOUNDS
+  } H5F_libver_t;
+  #define H5F_LIBVER_LATEST       H5F_LIBVER_V110
+
+  The library supports five pairs of (low, high) combinations via H5Pset_libver_bounds():
+  1) H5F_LIBVER_EARLIEST, H5F_LIBVER_V18
+  2) H5F_LIBVER_EARLIEST, H5F_LIBVER_LATEST
+  4) H5F_LIBVER_V18, H5F_LIBVER_V18
+  4) H5F_LIBVER_V18, H5F_LIBVER_LATEST
+  5) H5F_LIBVER_LATEST, H5F_LIBVER_LATEST
+  See detailed description in the RFC: Setting Bounds for Object Creation in HDF5 1.10.0.
+
+  note: *H5F_LIBVER_LATEST*:
+  Since 2.0.x is also #H5F_LIBVER_LATEST, there is no upper
+  limit on the format versions to use.  That is, if a
+  newer format version is required to support a feature
+  in 2.0.x series, this setting will allow the object to be
+  created.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2842)
 
@@ -4681,6 +10750,66 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_local_heap_size_hint(input_plist_id input_size_hint)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For groups with many members or very few members, an appropriate
+  initial value of `size_hint` would be the anticipated number of
+  group members times the average length of group member names, plus a
+  small margin:
+  If it is known that there will be groups with zero members, the use
+  of a group creation property list with `size_hint` set to to 1 (one)
+  will guarantee the smallest possible local heap for each of those groups.
+
+  Setting `size_hint` to zero (0) causes the library to make a
+  reasonable estimate for the default local heap size.
+
+  Motivation:
+  In situations where backward-compatibility is required, specifically, when
+  libraries prior to HDF5 Release 1.8.0 may be used to read the file, groups
+  must be created and maintained in the original style. This is HDF5's default
+  behavior. If backward compatibility with pre-1.8.0 libraries is not a concern,
+  greater efficiencies can be obtained with the new-format compact and indexed
+  groups.
+
+  See the \Bold{Group implementations in HDF5:} in the
+  H5G API introduction (at the bottom).\n
+  H5Pset_local_heap_size_hint() is useful for tuning file size when files
+  contain original-style groups with either zero members or very large
+  numbers of members.\n
+  The original style of HDF5 groups, the only style available prior to HDF5
+  Release 1.8.0, was well-suited for moderate-sized groups but was not optimized
+  for either very small or very large groups.
+
+  This original style remains the
+  default, but two new group implementations were introduced in HDF5 Release 1.8.0:
+  compact groups to accommodate zero to small numbers of members and indexed groups
+  for thousands or tens of thousands of members ... or millions, if that's what
+  your application requires.\n
+  The local heap size hint, `size_hint`, is a performance tuning parameter for
+  original-style groups. As indicated above, an HDF5 group may have zero, a handful,
+  or tens of thousands of members.
+
+  Since the original style of HDF5 groups stores the
+  metadata for all of these group members in a uniform format in a local heap, the size
+  of that metadata (and hence, the size of the local heap) can vary wildly from group
+  to group. To intelligently allocate space and to avoid unnecessary fragmentation of
+  the local heap, it can be valuable to provide the library with a hint as to the local
+  heap's likely eventual size. This can be particularly valuable when it is known that
+  a group will eventually have a great many members.
+
+  It can also be useful in conserving
+  space in a file when it is known that certain groups will never have any members.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_local_heap_size_hint
+
+  Purpose:     Set the "size hint" for creating local heaps for a group.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pgcpl.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pgcpl.c&lang=en#line-145)
 
   Source: [H5Pgcpl.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pgcpl.c#L135) · [H5Ppublic.h:9169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9169)
@@ -4706,6 +10835,46 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_multi_type(input_fapl_id input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The type of data specified in `type` may be one of the following:
+
+  <table>
+  <tr>
+  <td>#H5FD_MEM_SUPER</td>    <td>Super block data</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_BTREE</td>    <td>B-tree data</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_DRAW</td>    <td>Dataset raw data</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_GHEAP</td>    <td>Global heap data</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_LHEAP</td>    <td>Local Heap data</td>
+  </tr>
+  <tr>
+  <td>#H5FD_MEM_OHDR</td>    <td>Object header data</td>
+  </tr>
+  </table>
+
+  This function is for use only when accessing an HDF5 file written as a set of
+  files with the \TText{MULTI} file driver.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_multi_type
+
+  Purpose:     Set data type for multi driver.  This file access property
+  list will be passed to H5Fget_vfd_handle or H5FDget_vfd_handle
+  to retrieve VFD file handle.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2079)
 
   Source: [H5Pfapl.c:2066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L2066) · [H5Ppublic.h:5316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5316)
@@ -4716,7 +10885,7 @@ A property list configures creation, access or data transfer. Choose its class, 
 
 - [`document\hdf5\H5Pset_relax_file_integrity_checks`](../../docs/core_catalog/bindings/document.lm2#L56230)
 
-  #H5F_RFIC_UNUSUAL_NUM_UNUSED_NUMERIC_BITS suppresses integrity checks for detecting unusually high values for the number of unused bits in numeric datatype classes (H5T_INTEGER, H5T_FLOAT, and H5T_BITFIELD). Integrity checks are triggered when the precision for a datatype (i.e. the number of bits containing actual data) is less than half of the datatype's size and the datatype is greater than 1 byte in size. For example, a datatype with a precision of 15 bits and a size of 4 bytes (i.e. 32 bits) will issue an error, but a datatype with 17 bits of precision and a size of 4 bytes will not issue an error, nor will a datatype with a precision of 1, 2, or 3 bits and a size of 1 byte issue an error. #H5F_RFIC_ALL relaxes all integrity checks above.
+  #H5F_RFIC_UNUSUAL_NUM_UNUSED_NUMERIC_BITS suppresses integrity checks for detecting unusually high values for the number of unused bits in numeric datatype classes (H5T_INTEGER, H5T_FLOAT, and H5T_BITFIELD).
 
   **Result:** \herr_t
 
@@ -4729,6 +10898,47 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_relax_file_integrity_checks(input_plist_id input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  #H5F_RFIC_UNUSUAL_NUM_UNUSED_NUMERIC_BITS suppresses integrity checks for detecting unusually high values for the number of unused bits in numeric datatype classes (H5T_INTEGER, H5T_FLOAT, and H5T_BITFIELD). Integrity checks are triggered when the precision for a datatype (i.e. the number of bits containing actual data) is less than half of the datatype's size and the datatype is greater than 1 byte in size. For example, a datatype with a precision of 15 bits and a size of 4 bytes (i.e. 32 bits) will issue an error, but a datatype with 17 bits of precision and a size of 4 bytes will not issue an error, nor will a datatype with a precision of 1, 2, or 3 bits and a size of 1 byte issue an error. #H5F_RFIC_ALL relaxes all integrity checks above.
+
+  Incorrectly encoded or corrupted metadata in a native HDF5
+  format file can cause incorrect library behavior when the metadata
+  has no checksum.  Integrity checks within the library detect these
+  circumstances and issue errors when incorrect metadata is found.
+  Unfortunately, some of the integrity checks for detecting these
+  circumstances may incorrectly issue an error for a valid HDF5 file
+  that was intentionally created with these configurations.
+  Setting the appropriate flag(s) with this routine will relax the
+  file integrity checks for these valid files and suppress errors
+  when accessing objects with these configurations.
+
+  The library will also issue errors when these configurations are
+  used to create objects, preventing applications from unintentionally
+  creating them.  Setting the appropriate flag with this routine will
+  also suppress those errors on creation, although using this routine
+  and the appropriate flag(s) will still be required when accessing
+  files created with these configurations.
+
+  A more complete solution that avoids errors on both object creation
+  and access is to use the H5Pset_libver_bounds routine with a low
+  bound of at least #H5F_LIBVER_V18 when creating objects with these
+  configurations.  This will cause the library to checksum a file's
+  metadata, allowing accidental data corruption to be correctly
+  detected and errors correctly issued without ambiguity.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_relax_file_integrity_checks
+
+  Purpose:     Relax certain file integrity checks that may issue errors
+  for valid files that have the potential for incorrect library
+  behavior when data is incorrect or corrupted.
+
+  since: 1.14.4
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:6446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-6446)
 
@@ -4754,6 +10964,69 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  plist_id specifies the file creation property list.
+
+  index_num specifies the index to be configured.
+  index_num is zero-indexed, so in a file with three indexes,
+  they will be numbered 0, 1, and 2.
+
+  mesg_type_flags and `min_mesg_size` specify, respectively,
+  the types and minimum size of messages that can be stored in
+  this index.
+
+  Valid message types are as follows:
+
+  <table>
+  <tr>
+  <td>#H5O_SHMESG_NONE_FLAG</td>
+  <td>No shared messages</td>
+  </tr>
+  <tr>
+  <td>#H5O_SHMESG_SDSPACE_FLAG</td>
+  <td>Simple dataspace message</td>
+  </tr>
+  <tr>
+  <td>#H5O_SHMESG_DTYPE_FLAG</td>
+  <td>Datatype message</td>
+  </tr>
+  <tr>
+  <td>#H5O_SHMESG_FILL_FLAG</td>
+  <td>Fill value message</td>
+  </tr>
+  <tr>
+  <td>#H5O_SHMESG_PLINE_FLAG</td>
+  <td>Filter pipeline message</td>
+  </tr>
+  <tr>
+  <td>#H5O_SHMESG_ATTR_FLAG</td>
+  <td>Attribute message</td>
+  </tr>
+  <tr>
+  <td>#H5O_SHMESG_ALL_FLAG</td>
+  <td>All message types; i.e., equivalent to the following:
+  (#H5O_SHMESG_SDSPACE_FLAG | #H5O_SHMESG_DTYPE_FLAG |
+  #H5O_SHMESG_FILL_FLAG | #H5O_SHMESG_PLINE_FLAG |
+  #H5O_SHMESG_ATTR_FLAG)</td>
+  </tr>
+  </table>
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_shared_mesg_index
+
+  Purpose:	Configure a given shared message index.  Sets the types of
+  message that should be stored in this index and the minimum
+  size of a message in the index.
+
+  INDEX_NUM is zero-indexed (in a file with three indexes,
+  they are numbered 0, 1, and 2).
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pfcpl.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-811)
 
   Source: [H5Pfcpl.c:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfcpl.c#L796) · [H5Ppublic.h:3167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3167)
@@ -4777,6 +11050,37 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_shared_mesg_nindexes(input_plist_id input_nindexes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This setting determines the number of shared object header
+  message indexes, `nindexes`, that will be available in files
+  created with this property list. These indexes can then be
+  configured with H5Pset_shared_mesg_index().
+
+  If `nindexes` is set to 0 (zero), shared object header messages
+  are disabled in files created with this property list.
+
+  There is a limit of #H5O_SHMESG_MAX_NINDEXES (8) that can be set
+  with H5Pset_shared_mesg_nindexes(). An error will occur if
+  specifying a value of `nindexes` that is greater than this value.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_shared_mesg_nindexes
+
+  Purpose:	Set the number of Shared Object Header Message (SOHM)
+  indexes specified in this property list.  If this is
+  zero then shared object header messages are disabled
+  for this file.
+
+  These indexes can then be configured with
+  H5Pset_shared_mesg_index.  H5Pset_shared_mesg_phase_chage
+  also controls settings for all indexes.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pfcpl.c:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-744)
 
@@ -4802,6 +11106,38 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  By default, a shared object header message index is initially
+  stored as a compact list. When the number of messages in an
+  index exceeds the threshold value of `max_list`, storage
+  switches to a B-tree for improved performance. If the number
+  of messages subsequently falls below the `min_btree` threshold,
+  the index will revert to the list format.
+
+  If `max_list` is set to 0 (zero), shared object header message
+  indexes in the file will be created as B-trees and will never
+  revert to lists.
+
+  plist_id specifies the file creation property list.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_shared_mesg_phase_change
+
+  Purpose:	Sets the cutoff values for indexes storing shared object
+  header messages in this file.  If more than max_list
+  messages are in an index, that index will become a B-tree.
+  Likewise, a B-tree index containing fewer than min_btree
+  messages will be converted to a list.
+
+  If the max_list is zero then SOHM indexes in this file will
+  never be lists but will be created as B-trees.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pfcpl.c:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-1095)
 
   Source: [H5Pfcpl.c:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfcpl.c#L1078) · [H5Ppublic.h:3268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3268)
@@ -4825,6 +11161,20 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_sizes
+
+  Purpose:	Sets file size-of addresses and sizes.	PLIST_ID should be a
+  file creation property list.  A value of zero causes the
+  property to not change.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pfcpl.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-389)
 
@@ -4850,6 +11200,46 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_small_data_block_size(input_fapl_id input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A small data block is actually allocated the first time a qualifying
+  small dataset is written to the file. Space for the raw data portion
+  of this small dataset is suballocated within the small data block.
+  The raw data from each subsequent small dataset is also written to
+  the small data block until it is filled; additional small data
+  blocks are allocated as required.
+
+  The HDF5 library employs an algorithm that determines whether I/O
+  performance is likely to benefit from the use of this mechanism with
+  each dataset as storage space is allocated in the file. A larger
+  size will result in this mechanism being employed with larger
+  datasets.
+
+  The small data block size is set as an allocation property in the
+  file access property list identified by `fapl_id.`
+
+  Setting `size` to zero (\TText{0}) disables the small data block mechanism.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_small_data_block_size
+
+  Purpose:    Sets the minimum size of "small" raw data block allocations
+  when the H5FD_FEAT_AGGREGATE_SMALLDATA is set by a VFL driver.
+  Each "small" raw data block is allocated to be this size and then
+  pieces of raw data which are small enough to fit are sub-allocated from
+  this block.
+
+  The default value is set to 2048 (bytes), indicating that raw data
+  smaller than this value will be attempted to be bunched together in (at
+  least) 2K blocks in the file.  Setting the value to 0 with this API
+  function will turn off the "small" raw data aggregation, even if the
+  VFL driver attempts to use that strategy.
+
+  since: 1.4.4
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2689)
 
   Source: [H5Pfapl.c:2669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L2669) · [H5Ppublic.h:5433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5433)
@@ -4874,6 +11264,55 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_sym_k(input_plist_id input_ik input_lk)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is valid only for file creation property lists.
+  Passing in a value of zero (0) for one of the parameters retains
+  the current value.
+
+  ik is one half the rank of a B-tree that stores a symbol
+  table for a group. Internal nodes of the symbol table are on
+  average 75% full. That is, the average rank of the tree is
+  1.5 times the value of `ik.` The HDF5 library uses (`ik*2`) as
+  the maximum # of entries before splitting a B-tree node. Since
+  only 2 bytes are used in storing # of entries for a B-tree node
+  in an HDF5 file, (`ik*2`) cannot exceed 65536. The default value
+  for `ik` is 16.
+
+  lk is one half of the number of symbols that can be stored in
+  a symbol table node. A symbol table node is the leaf of a symbol
+  table tree which is used to store a group. When symbols are
+  inserted randomly into a group, the group's symbol table nodes are
+  75% full on average. That is, they contain 1.5 times the number of
+  symbols specified by `lk.` The default value for `lk` is 4.
+
+  1.6.4 `ik` parameter type changed to \em unsigned.
+  1.6.0 The `ik` parameter has changed from type int to
+  unsigned.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_sym_k
+
+  Purpose:	IK is one half the rank of a tree that stores a symbol
+  table for a group.  Internal nodes of the symbol table are on
+  average 75% full.  That is, the average rank of the tree is
+  1.5 times the value of IK.
+
+  LK is one half of the number of symbols that can be stored in
+  a symbol table node.  A symbol table node is the leaf of a
+  symbol table tree which is used to store a group.  When
+  symbols are inserted randomly into a group, the group's
+  symbol table nodes are 75% full on average.  That is, they
+  contain 1.5 times the number of symbols specified by LK.
+
+  Either (or even both) of IK and LK can be zero in which case
+  that value is left unchanged.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pfcpl.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-495)
 
   Source: [H5Pfcpl.c:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfcpl.c#L472) · [H5Ppublic.h:3328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3328)
@@ -4897,6 +11336,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_userblock(input_plist_id input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_userblock
+
+  Purpose:	Sets the userblock size field of a file creation property
+  list.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pfcpl.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfcpl.c&lang=en#line-314)
 
@@ -4927,6 +11379,43 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_actual_selection_io_mode(input_plist_id input_actual_selection_io_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pget_actual_selection_io_mode() allows the user to determine which
+  type(s) of I/O were actually performed on raw data during the last
+  I/O operation which used `plist_id.`  This property is set after
+  all I/O is completed; if I/O fails, it will not be set.
+
+  H5Pget_no_selection_io_cause() can be used to determine the reason
+  why selection or vector I/O was not performed.
+
+  Valid bitflags returned in `actual_selection_io_mode` are listed
+  as follows.
+
+  - #H5D_SCALAR_IO
+  Scalar (or legacy MPIO) I/O was performed
+  - #H5D_VECTOR_IO
+  Vector I/O was performed
+  - #H5D_SELECTION_IO
+  Selection I/O was performed
+
+  0 or more of these can be present in `actual_selection_io_mode` in
+  a bitwise fashion, since a single operation can trigger multiple
+  instances of I/O, possibly with different types.  A value of `0`
+  indicates no raw data I/O was performed during the operation.
+
+  Be aware that this function will only include raw data I/O performed
+  to/from disk as part of the last I/O operation.  Any metadata
+  I/O, including attribute and compact dataset I/O, is disregarded.
+  It is also possible that data was cached in the dataset chunk cache
+  or sieve buffer, which may prevent I/O from hitting the disk, and
+  thereby prevent it from being counted by this function.
+
+  since: 1.14.3
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:2474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-2474)
 
   Source: [H5Ppublic.h:8706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8706) · [H5Ppublic.h:8759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8759)
@@ -4946,6 +11435,24 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_append_flush(input_dapl_id input_dims input_boundary input_func input_udata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  boundary consists of the sizes set up in the access
+  property list that are used to determine when a dataset
+  dimension size hits the boundary. Only at most `dims`
+  boundary sizes are retrieved, and `dims` will not exceed
+  the corresponding value that is set in the property list.
+
+  func is the user-defined callback function to invoke when
+  a dataset's appended dimension size reaches a boundary and
+  udata is the user-defined input data for the callback
+  function.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdapl.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1352)
 
@@ -4967,6 +11474,28 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_data_transform(input_plist_id input_expression input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pget_data_transform() can be used to both retrieve the transform
+  expression and query its size.
+
+  If `expression` is non-NULL, up to `size` bytes of the data
+  transform expression are written to the buffer. If `expression`
+  is NULL, `size` is ignored, and the function does not write
+  anything to the buffer. The function always returns the size of
+  the data transform expression.
+
+  If 0 is returned for the size of the expression, no data transform
+  expression exists for the property list.
+
+  If an error occurs, the buffer pointed to by `expression` is
+  unchanged, and the function returns a negative value.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1042)
 
@@ -4993,6 +11522,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_edc_check(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:	H5Pget_edc_check
+
+  Purpose:     Enable or disable error-detecting for a dataset reading
+  process.  This error-detecting algorithm is whichever
+  user chooses earlier.  This function cannot control
+  writing process.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1288)
 
   Source: [H5Pdxpl.c:1275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L1275) · [H5Ppublic.h:7949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7949)
@@ -5012,6 +11556,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_hyper_vector_size(input_fapl_id input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The number of I/O vectors set in the dataset transfer property list `fapl_id` is
+  returned in `size.` Unless the default value is in use, `size` was
+  previously set with a call to H5Pset_hyper_vector_size().
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1669)
 
@@ -5033,6 +11588,18 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_io_threads(input_plist_id input_io_threads_enabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function is only present when the library is built with
+  thread support, i.e. when `H5_HAVE_THREADS` is defined.  This is
+  the usual case; the exceptions are builds without a threading
+  package and static libraries on Windows.
+
+  since: 2.3.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:2672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-2672)
 
   Source: [H5Ppublic.h:8840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8840) · [H5Ppublic.h:8865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8865)
@@ -5053,6 +11620,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_modify_write_buf(input_plist_id input_modify_write_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.14.1
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-2604)
 
   Source: [H5Ppublic.h:8790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8790) · [H5Ppublic.h:8810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8810)
@@ -5072,6 +11646,51 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_no_selection_io_cause(input_plist_id input_no_selection_io_cause)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pget_no_selection_io_cause() can be used to determine whether
+  selection or vector I/O was applied for the last preceding I/O call.
+  If selection or vector I/O was not used, this function retrieves the
+  cause(s) that prevent selection or vector I/O to be performed on
+  that I/O call.  The properties retrieved by this function are set
+  before I/O takes place and are retained even when I/O fails.
+
+  If a selection I/O request falls back to vector I/O, that is not
+  considered "breaking" selection I/O by this function, since vector
+  I/O still passes all information to the file driver in a single
+  callback.
+
+  Valid values returned in `no_selection_io_cause` are listed
+  as follows. If there are multiple causes, it is a bitwise OR of
+  the relevant causes.
+
+  - #H5D_SEL_IO_DISABLE_BY_API
+  Selection I/O was not performed because the feature was disabled by the API
+  - #H5D_SEL_IO_NOT_CONTIGUOUS_OR_CHUNKED_DATASET
+  Selection I/O was not performed because the dataset was neither contiguous nor chunked
+  - #H5D_SEL_IO_CONTIGUOUS_SIEVE_BUFFER
+  Selection I/O was not performed because of sieve buffer for contiguous dataset
+  - #H5D_SEL_IO_NO_VECTOR_OR_SELECTION_IO_CB
+  Selection I/O was not performed because the VFD does not have vector or selection I/O callback
+  - #H5D_SEL_IO_PAGE_BUFFER
+  Selection I/O was not performed because of page buffer
+  - #H5D_SEL_IO_DATASET_FILTER
+  Selection I/O was not performed because of dataset filters
+  - #H5D_SEL_IO_CHUNK_CACHE
+  Selection I/O was not performed because of chunk cache
+  - #H5D_SEL_IO_TCONV_BUF_TOO_SMALL
+  Selection I/O was not performed because the type conversion buffer is too small
+  - #H5D_SEL_IO_BKG_BUF_TOO_SMALL
+  Selection I/O was not performed because the type conversion background buffer is too small
+  - #H5D_SEL_IO_DEFAULT_OFF
+  Selection I/O was not performed because the selection I/O mode is DEFAULT and the library chose it
+  to be off for this case
+
+  since: 1.14.1
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:2442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-2442)
 
@@ -5099,6 +11718,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_preserve(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1.6.0 The flag parameter was changed from INTEGER to LOGICAL to
+  better match the C API. (Fortran 90)
+  1.8.2 Deprecated.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pget_preserve
+
+  Purpose:	The inverse of H5Pset_preserve()
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1216)
 
   Source: [H5Pdxpl.c:1204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L1204) · [H5Ppublic.h:7991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L7991)
@@ -5118,6 +11753,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_selection_io(input_plist_id input_selection_io_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Values returned in `selection_io_mode`:
+  this H5D_selection_io_mode_t_snip
+  \click4more
+
+  note: The library may not perform selection I/O as it asks for if the
+  layout callback determines that it is not feasible to do so.  Please
+  refer to H5Pget_no_selection_io_cause() for details.
+
+  since: 1.14.1
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-2412)
 
@@ -5139,6 +11789,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_type_conv_cb(input_dxpl_id input_op input_operate_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The parameter `operate_data` is a pointer to user-defined input
+  data for the callback function.
+
+  The callback function `op` defines the actions an application is
+  to take when there is an exception during datatype conversion.
+
+  Please refer to the function H5Pset_type_conv_cb() for more details.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1389)
 
   Source: [H5Ppublic.h:8016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8016) · [H5Ppublic.h:8043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8043)
@@ -5159,6 +11824,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1588)
 
   Source: [H5Ppublic.h:8044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8044) · [H5Ppublic.h:8068](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8068)
@@ -5178,6 +11850,66 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_append_flush(input_dapl_id input_ndims input_boundary input_func input_udata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call the callback function `func` set in the property
+  list
+  Flush the dataset associated with the dataset access
+  property list
+
+  When a user is appending data to a dataset via H5DOappend()
+  and the dataset's newly extended dimension size hits a
+  specified boundary, the library will perform the first action
+  listed above. Upon return from the callback function, the
+  library will then perform the second action listed above and
+  return to the user. If no boundary is hit or set, the two
+  actions above are not invoked.
+
+  The specified boundary is indicated by the parameter
+  boundary. It is a 1-dimensional array with `ndims`
+  elements, which should be the same as the rank of the
+  dataset's dataspace. While appending to a dataset along a
+  particular dimension index via H5Dappend(), the library
+  determines a boundary is reached when the resulting dimension
+  size is divisible by `boundary`[index]. A zero value for
+  boundary[index] indicates no boundary is set for that
+  dimension index.
+
+  The setting of this property will apply only for a chunked
+  dataset with an extendible dataspace. A dataspace is extendible
+  when it is defined with either one of the following:
+
+  A dataspace with fixed current and maximum dimension sizes
+  A dataspace with at least one unlimited dimension for its
+  maximum dimension size
+
+  When creating or opening a chunked dataset, the library will
+  check whether the boundary as specified in the access property
+  list is set up properly. The library will fail the dataset
+  create or open if the following conditions are true:
+
+  `ndims`, the number of elements for boundary, is not the
+  same as the rank of the dataset's dataspace.
+  A non-zero boundary value is specified for a non-extendible
+  dimension.
+
+  The callback function `func` must conform to the following
+  prototype:
+  H5Dpublic.h H5D_append_cb_t_snip
+
+  The parameters of the callback function, per the above
+  prototype, are defined as follows:
+
+  `dataset_id` is the dataset identifier.
+  `cur_dims` is the dataset's current dimension sizes when
+  a boundary is hit.
+  `user_data` is the user-defined input data.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdapl.c:1291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdapl.c&lang=en#line-1291)
 
@@ -5203,6 +11935,33 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_data_transform(input_plist_id input_expression)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `expression` parameter is a string containing an algebraic
+  expression, such as \TText{(5/9.0)*(x-32)} or \TText{x*(x-5)}. When a
+  dataset is read or written with this property list, the transform
+  expression is applied with the `x` being replaced by the values in
+  the dataset. When reading data, the values in the file are not
+  changed and the transformed data is returned to the user.
+
+  Data transforms can only be applied to integer or
+  floating-point datasets. Order of operations is obeyed and
+  the only supported operations are +, -, *, and /. Parentheses
+  can be nested arbitrarily and can be used to change precedence.
+  When writing data back to the dataset, the transformed data is
+  written to the file and there is no way to recover the original
+  values to which the transform was applied.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_data_transform
+
+  Purpose:	Sets data transform expression.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-982)
 
   Source: [H5Pdxpl.c:972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L972) · [H5Ppublic.h:8147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8147)
@@ -5226,6 +11985,50 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_edc_check(input_plist_id input_check)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Whether error detection is enabled or disabled is specified in the
+  check parameter. Valid values are #H5Z_ENABLE_EDC (default) and
+  #H5Z_DISABLE_EDC.
+
+  {Work-around:} An HDF5 library of Release 1.6.2 or earlier
+  will be able to read a dataset created or written with the
+  checksum filter by an HDF5 library of Release 1.6.3 or later if
+  the checksum filter is disabled for the read operation. This can
+  be accomplished via an H5Pset_edc_check() call with the value
+  #H5Z_DISABLE_EDC in the second parameter. This has the obvious
+  drawback that the application will be unable to verify the
+  checksum, but the data does remain accessible.
+
+  1.6.3 Error in checksum calculation on little-endian systems
+  corrected in this release.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_edc_check
+
+  Purpose:     Enable or disable error-detecting for a dataset reading
+  process.  This error-detecting algorithm is whichever
+  user chooses earlier.  This function cannot control
+  writing process.
+
+  note: The initial error detection implementation, Fletcher32 checksum,
+  supports error detection for chunked datasets only.
+
+  attention: The Fletcher32 EDC checksum filter, set with H5Pset_fletcher32(),
+  was added in HDF5 Release 1.6.0. In the original implementation,
+  however, the checksum value was calculated incorrectly on
+  little-endian systems. The error was fixed in HDF5 Release 1.6.3.\n
+  As a result of this fix, an HDF5 library of Release 1.6.0 through
+  Release 1.6.2 cannot read a dataset created or written with
+  Release 1.6.3 or later if the dataset was created with the
+  checksum filter and the filter is enabled in the reading
+  library. (Libraries of Release 1.6.3 and later understand the
+  earlier error and compensate appropriately.)\n
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1252)
 
@@ -5263,6 +12066,39 @@ A property list configures creation, access or data transfer. Choose its class, 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The I/O vectors are hyperslab offset and length pairs and are
+  generated during hyperslab I/O.
+
+  The number of I/O vectors is passed in `size` to be set in the
+  dataset transfer property list `plist_id.` `size` must be
+  greater than 1 (one).
+
+  H5Pset_hyper_vector_size() is an I/O optimization function;
+  increasing vector_size should provide better performance, but the
+  library will use more memory during hyperslab I/O. The default value
+  of `size` is 1024.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_hyper_vector_size
+
+  Purpose:	Given a dataset transfer property list, set the number of
+  "I/O vectors" (offset and length pairs) which are to be
+  accumulated in memory before being issued to the lower levels
+  of the library for reading or writing the actual data.
+  Increasing the number should give better performance, but use
+  more memory during hyperslab I/O.  The vector size must be
+  greater than 1.
+
+  The default is to use 1024 vectors for I/O during hyperslab
+  reading/writing.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1636)
 
   Source: [H5Pdxpl.c:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L1617) · [H5Ppublic.h:8259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8259)
@@ -5287,6 +12123,24 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_io_threads(input_plist_id input_io_threads_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_io_threads
+
+  Purpose:     Sets whether the library can use the global thread pool to
+  accelerate I/O using concurrent execution.
+
+  note: This function is only present when the library is built with
+  thread support, i.e. when `H5_HAVE_THREADS` is defined.  This is
+  the usual case; the exceptions are builds without a threading
+  package and static libraries on Windows.
+
+  since: 2.3.0
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:2637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-2637)
 
@@ -5313,6 +12167,27 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_modify_write_buf(input_plist_id input_modify_write_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function can be used to allow the library to perform in-place
+  type conversion on write operations to save memory space.  After making an
+  API call with this parameter set to true, the contents of the write buffer
+  are undefined.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_modify_write_buf
+
+  Purpose:     Allows the library to modify the contents of the write
+  buffer
+
+  note: When modify_write_buf is set to true the library may violate the
+  const qualifier on the API parameter for the write buffer.
+
+  since: 1.14.1
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-2571)
 
   Source: [H5Pdxpl.c:2559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L2559) · [H5Ppublic.h:8761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8761)
@@ -5336,6 +12211,34 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_preserve(input_plist_id input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When reading or writing compound datatypes and the destination is
+  partially initialized and the read/write is intended to initialize
+  the other members, one must set this property to `1.` Otherwise the
+  I/O pipeline treats the destination datapoints as completely
+  uninitialized.
+
+  1.8.2 Deprecated.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_preserve
+
+  Purpose:	When reading or writing compound data types and the
+  destination is partially initialized and the read/write is
+  intended to initialize the other members, one must set this
+  property to true.  Otherwise the I/O pipeline treats the
+  destination datapoints as completely uninitialized.
+
+  deprecated: This function is deprecated as it no longer has any effect;
+  compound datatype field preservation is now core functionality in
+  the HDF5 library.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1183)
 
@@ -5362,6 +12265,45 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_selection_io(input_plist_id input_selection_io_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be used to enable collective I/O with type conversion, or
+  with custom VFDs that support vector or selection I/O.
+
+  Values that can be set in `selection_io_mode`:
+  this H5D_selection_io_mode_t_snip
+  \click4more
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_selection_io
+
+  Purpose:     To set the selection I/O mode in the dataset
+  transfer property list.
+
+  Note:        The library may not perform selection I/O as it asks for if
+  the layout callback determines that it is not feasible to do so.
+
+  note: The library may not perform selection I/O as it asks for if the
+  layout callback determines that it is not feasible to do so.  Please
+  refer to H5Pget_no_selection_io_cause() for details.
+
+  When used with type conversion, selection I/O requires the type
+  conversion buffer (and the background buffer if applicable) be large
+  enough to hold the entirety of the data involved in the I/O.  For
+  read operations, the library will use the application's read buffer
+  as the type conversion buffer if the memory type is not smaller than
+  the file type, eliminating the need for a separate type conversion
+  buffer (a background buffer may still be required).  For write
+  operations, the library will similarly use the write buffer as a
+  type conversion buffer, but only if H5Pset_modify_write_buf() is
+  used to allow the library to modify the contents of the write
+  buffer.
+
+  since: 1.14.1
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-2375)
 
   Source: [H5Pdxpl.c:2360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L2360) · [H5Ppublic.h:8574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8574)
@@ -5386,6 +12328,31 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_type_conv_cb(input_dxpl_id input_op input_operate_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The parameter operate_data is a pointer to user-defined input data
+  for the callback function and will be passed through to the callback
+  function.
+
+  The callback function `op` defines the actions an application is to
+  take when there is an exception during datatype conversion. The
+  function prototype is as follows:
+  H5Tpublic.h H5T_conv_except_func_t_snip
+
+  \callback_note
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_type_conv_cb
+
+  Purpose:     Sets user's callback function for dataset transfer property
+  list.  This callback function defines what user wants to do
+  if there's exception during datatype conversion.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1354)
 
   Source: [H5Pdxpl.c:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L1342) · [H5Ppublic.h:8321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8321)
@@ -5409,6 +12376,51 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `alloc_func` and `free_func` parameters identify the memory
+  management routines to be used. If the user has defined custom
+  memory management routines, `alloc_func` and/or free_func should be
+  set to make those routine calls (i.e., the name of the routine is
+  used as the value of the parameter); if the user prefers to use the
+  system's `malloc` and/or `free`, the `alloc_func` and \p
+  free_func parameters, respectively, should be set to `NULL`
+
+  The prototypes for these user-defined functions are as follows:
+  H5MMpublic.h H5MM_allocate_t_snip
+
+  H5MMpublic.h H5MM_free_t_snip
+
+  The `alloc_info` and `free_info` parameters can be used to pass
+  along any required information to the user's memory management
+  routines.
+
+  In summary, if the user has defined custom memory management
+  routines, the name(s) of the routines are passed in the \p
+  alloc_func and `free_func` parameters and the custom routines'
+  parameters are passed in the `alloc_info` and `free_info`
+  parameters. If the user wishes to use the system `malloc` and \c
+  free functions, the `alloc_func` and/or `free_func` parameters are
+  set to `NULL` and the `alloc_info` and `free_info` parameters are
+  ignored.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_vlen_mem_manager
+
+  Purpose:	Sets the memory allocate/free pair for VL datatypes.  The
+  allocation routine is called when data is read into a new
+  array and the free routine is called when H5Treclaim is
+  called.  The alloc_info and free_info are user parameters
+  which are passed to the allocation and freeing functions
+  respectively.  To reset the allocate/free functions to the
+  default setting of using the system's malloc/free functions,
+  call this routine with alloc_func and free_func set to NULL.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pdxpl.c:1558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-1558)
 
@@ -5443,6 +12455,117 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Padd_merge_committed_dtype_path(input_plist_id input_path)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When copying a committed datatype, a dataset with a committed
+  datatype, or an object with an attribute of a committed
+  datatype, the default behavior of H5Ocopy() is to search for
+  a matching committed datatype:
+  <ol>
+  <li> First search the list of suggested paths in the object
+  copy property list.</li>
+  <li> Then, if no match has been found, search all the committed
+  datatypes in the destination file.
+  </ol>
+  The default Step 2 in this search process can be changed by
+  setting a callback function (see H5Pset_mcdt_search_cb()).
+
+  Two datatypes are determined equal if their descriptions are
+  identical, in a manner similar to H5Tequal(). If either
+  committed datatype has one or more attributes, then all
+  attributes must be present in both committed datatypes and they
+  must be identical. Two attributes are considered identical if
+  their datatype description, dataspace, and raw data values are
+  the same. However, if an attribute uses a committed datatype,
+  that committed datatype's attributes will not be compared.
+
+  If a match is found, H5Ocopy() will perform the following in
+  the destination file:
+  For a committed datatype, the library will create a hard
+  link to the found datatype.
+  For a dataset that uses a committed datatype, the library
+  will modify the copied dataset to use the found committed
+  datatype as its datatype.
+  For an object with an attribute of a committed datatype,
+  the library will modify the copied object's attribute to
+  use the found committed datatype as its datatype.
+
+  If no match is found, H5Ocopy() will perform the following in
+  the destination file:
+  For a committed datatype, the library will copy it as it
+  would any other object, creating a named committed
+  datatype at the destination. That is, the library will
+  create a committed datatype that is accessible in the
+  file by a unique path.
+  For a dataset that uses a committed datatype, the
+  library will copy the datatype as an anonymous
+  committed datatype and use that as the dataset's
+  datatype.
+  For an object with an attribute of a committed datatype,
+  the library will copy the datatype as an anonymous
+  committed datatype and use that as the attribute's
+  datatype.
+
+  Motivation: H5Padd_merge_committed_dtype_path() provides a
+  means to override the default behavior of H5Ocopy() when
+  #H5O_COPY_MERGE_COMMITTED_DTYPE_FLAG is set in an object
+  copy property list.
+  H5Padd_merge_committed_dtype_path() is the mechanism for
+  suggesting search paths where H5Ocopy() will look for a
+  matching committed datatype. This can be substantially
+  faster than the default approach of searching the entire
+  destination file for a match.
+
+  Example `Usage`: This example adds two paths to the object
+  copy property list. H5Ocopy() will search the two suggested
+  paths for a match before searching all the committed datatypes
+  in the destination file.
+
+  int main(void) {
+  hid_t ocpypl_id = H5Pcreate(H5P_OBJECT_COPY);
+
+  H5Pset_copy_object(ocpypl_id, H5O_COPY_MERGE_COMMITTED_DTYPE_FLAG);
+  H5Padd_merge_committed_dtype_path(ocpypl_id, "/group/committed_dtypeA");
+  H5Padd_merge_committed_dtype_path(ocpypl_id, "/group2/committed_dset");
+  H5Ocopy(...ocpypl_id...);
+  ...
+  ...
+  }
+
+  H5Ocopy()
+  #H5O_mcdt_search_cb_t
+  H5Padd_merge_committed_dtype_path()
+  H5Pfree_merge_committed_dtype_paths()
+  H5Pget_mcdt_search_cb()
+  H5Pset_copy_object()
+  H5Pset_mcdt_search_cb()
+  `copying_committed`
+
+  -------------------------------------------------------------------------
+  Function:    H5Padd_merge_committed_dtype_path
+
+  Purpose:     Adds path to the list of paths to search first in the
+  target file when merging committed datatypes during H5Ocopy
+  (i.e. when using the H5O_COPY_MERGE_COMMITTED_DTYPE_FLAG flag
+  as set by H5Pset_copy_object).  If the source named
+  datatype is not found in the list of paths created by this
+  function, the entire file will be searched.
+
+  Usage:       H5Padd_merge_committed_dtype_path(plist_id, path)
+  hid_t plist_id;                 IN: Property list to copy object
+  const char *path;               IN: Path to add to list
+
+  note: H5Padd_merge_committed_dtype_path() will fail if the object
+  copy property list is invalid.
+  It will also fail if there is insufficient memory when
+  duplicating `path.`
+
+  see:
+  since: 1.8.9
+
+  </details>
+
   **C implementation:** [H5Pocpypl.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=en#line-680)
 
   Source: [H5Pocpypl.c:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpypl.c#L661) · [H5Ppublic.h:9710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9710)
@@ -5467,6 +12590,54 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pfree_merge_committed_dtype_paths(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Example `Usage`: This example adds a suggested path to the
+  object copy property list, does the copy, clears the list, and
+  then adds a new suggested path to the list for another copy.
+
+  int main(void) {
+  hid_t ocpypl_id = H5Pcreate(H5P_OBJECT_COPY);
+
+  H5Pset_copy_object(ocpypl_id, H5O_COPY_MERGE_COMMITTED_DTYPE_FLAG);
+  H5Padd_merge_committed_dtype_path(ocpypl_id, "/group/committed_dtypeA");
+  H5Ocopy(...ocpypl_id...);
+  ...
+  ...
+  H5Pfree_merge_committed_dtype_paths(ocpypl_id);
+  H5Padd_merge_committed_dtype_path(ocpypl_id, "/group2/committed_dtypeB");
+  H5Ocopy(...ocpypl_id...);
+  ...
+  ...
+  }
+
+  H5Ocopy()
+  #H5O_mcdt_search_cb_t
+  H5Padd_merge_committed_dtype_path()
+  H5Pfree_merge_committed_dtype_paths()
+  H5Pget_mcdt_search_cb()
+  H5Pset_copy_object()
+  H5Pset_mcdt_search_cb()
+
+  -------------------------------------------------------------------------
+  Function:    H5Pfree_merge_committed_dtype_paths
+
+  Purpose:     Frees and clears the list of paths created by
+  H5Padd_merge_committed_dtype_path.  A new list may then be
+  created by calling H5Padd_merge_committed_dtype_path again.
+
+  Usage:       H5Pfree_merge_committed_dtype_paths(plist_id)
+  hid_t plist_id;                 IN: Property list to copy object
+
+  note: H5Pfree_merge_committed_dtype_paths() will fail if the
+  object copy property list is invalid.
+
+  see:
+  since: 1.8.9
+
+  </details>
+
   **C implementation:** [H5Pocpypl.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=en#line-739)
 
   Source: [H5Pocpypl.c:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpypl.c#L724) · [H5Ppublic.h:9825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9825)
@@ -5486,6 +12657,29 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_mcdt_search_cb(input_plist_id input_func input_op_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback function will be returned in the parameter `func`
+  and the user data will be returned in the parameter `op_data.`
+
+  H5Ocopy()
+  #H5O_mcdt_search_cb_t
+  H5Padd_merge_committed_dtype_path()
+  H5Pfree_merge_committed_dtype_paths()
+  H5Pget_mcdt_search_cb()
+  H5Pset_copy_object()
+  H5Pset_mcdt_search_cb()
+  `copying_committed`
+
+  note: H5Pget_mcdt_search_cb() will fail if the object copy property
+  list is invalid.
+
+  see:
+  since: 1.8.9
+
+  </details>
 
   **C implementation:** [H5Pocpypl.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=en#line-829)
 
@@ -5511,6 +12705,39 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_vol_cap_flags(input_plist_id input_cap_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pget_vol_cap_flags
+
+  Purpose:     Queries the current VOL connector information for a FAPL to
+  retrieve the capability flags for the VOL connector stack, as will
+  be used by a file open or create operation that uses this FAPL.
+
+  Current capability flags are:
+  H5VL_CAP_FLAG_THREADSAFE   - Connector is threadsafe
+  H5VL_CAP_FLAG_ASYNC        - Connector performs operations asynchronously
+  H5VL_CAP_FLAG_NATIVE_FILES - Connector produces native file format
+
+  Note:        This routine supports the use of the HDF5_VOL_CONNECTOR environment
+  environment variable to override the VOL connector set programmatically
+  for the FAPL (with H5Pset_vol).
+
+  Note:        The H5VL_CAP_FLAG_ASYNC flag can be checked to see if asynchronous
+  operations are supported by the VOL connector stack.
+
+  note: This routine supports the use of the HDF5_VOL_CONNECTOR environment
+  variable to override the VOL connector set programmatically for the
+  FAPL (with H5Pset_vol).
+
+  note: The H5VL_CAP_FLAG_ASYNC flag can be checked to see if asynchronous
+  operations are supported by the VOL connector stack.
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:6204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-6204)
 
@@ -5544,6 +12771,13 @@ A property list configures creation, access or data transfer. Choose its class, 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:6097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-6097)
 
   Source: [H5Ppublic.h:4165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4165) · [H5Ppublic.h:4182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4182)
@@ -5563,6 +12797,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_vol_info(input_plist_id input_vol_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:6142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-6142)
 
@@ -5588,6 +12829,86 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_mcdt_search_cb(input_plist_id input_func input_op_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback function must conform to the #H5O_mcdt_search_cb_t
+  prototype and will return an instruction for one of the
+  following actions:
+
+  Continue the search for a matching committed datatype in
+  the destination file.
+  Discontinue the search for a matching committed datatype.
+  H5Ocopy() will then apply the default behavior of creating
+  an anonymous committed datatype.
+  Abort the copy operation and exit H5Ocopy().
+
+  Motivation: H5Pset_mcdt_search_cb() provides the means to
+  define a callback function. An application can then use that
+  callback to take an additional action before the default search
+  of all committed datatypes in the destination file or to take an
+  action that replaces the default search. This mechanism is
+  intended to improve performance when the global search might
+  take a long time.
+
+  Example `Usage`: This example defines a callback function in
+  the object copy property list.
+
+  static H5O_mcdt_search_ret_t
+  mcdt_search_cb(void *_udata)
+  {
+  H5O_mcdt_search_ret_t action = *((H5O_mcdt_search_ret_t *)_udata);
+
+  return(action);
+  }
+
+  int main(void) {
+  hid_t ocpypl_id = H5Pcreate(H5P_OBJECT_COPY);
+
+  H5Pset_copy_object(ocpypl_id, H5O_COPY_MERGE_COMMITTED_DTYPE_FLAG);
+  H5Padd_merge_committed_dtype_path(ocpypl_id, "/group/committed_dtypeA");
+
+  action = H5O_MCDT_SEARCH_STOP;
+  H5Pset_mcdt_search_cb(ocpypl_id, mcdt_search_cb, &action);
+  H5Ocopy(...ocpypl_id...);
+  ...
+  ...
+  }
+
+  H5Ocopy()
+  #H5O_mcdt_search_cb_t
+  H5Padd_merge_committed_dtype_path()
+  H5Pfree_merge_committed_dtype_paths()
+  H5Pget_mcdt_search_cb()
+  H5Pset_copy_object()
+  H5Pset_mcdt_search_cb()
+  `copying_committed`
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_mcdt_search_cb
+
+  Purpose:     Set the callback function when a matching committed datatype is not found
+  from the list of paths stored in the object copy property list.
+  H5Ocopy will invoke this callback before searching all committed datatypes
+  at destination.
+
+  Usage:       H5Pset_mcdt_search_cb(plist_id, H5O_mcdt_search_cb_t func, void *op_data)
+  hid_t plist_id;                 IN: Property list to copy object
+  H5O_mcdt_search_cb_t func;      IN: The callback function
+  void *op_data;      		IN: The user data
+
+  note: H5Pset_mcdt_search_cb() will fail if the
+  object copy property list is invalid.
+
+  warning: If the callback function return value causes H5Ocopy() to
+  abort, the destination file may be left in an inconsistent or
+  corrupted state.
+
+  see:
+  since: 1.8.9
+
+  </details>
+
   **C implementation:** [H5Pocpypl.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpypl.c&lang=en#line-784)
 
   Source: [H5Pocpypl.c:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpypl.c#L766) · [H5Ppublic.h:10032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L10032)
@@ -5612,6 +12933,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_vol(input_plist_id input_new_vol_id input_new_vol_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_vol
+
+  Purpose:     Set the file VOL connector (VOL_ID) for a file access
+  property list (PLIST_ID)
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:6063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-6063)
 
@@ -5640,6 +12974,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pclose(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [H5P.c:1457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1457)
 
   Source: [H5P.c:1435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L1435) · [H5Ppublic.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L625)
@@ -5658,6 +13003,21 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pclose_class(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RETURNS
+  Returns non-negative on success, negative on failure.
+  DESCRIPTION
+  Releases memory and de-attach a class from the property list class hierarchy.
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [H5P.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1588)
 
   Source: [H5P.c:1569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L1569) · [H5Ppublic.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L643)
@@ -5675,6 +13035,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pcopy(input_plist_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5P.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-88)
 
@@ -5696,6 +13067,70 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pcopy_prop(input_dst_id input_src_id input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a property is copied from one class to another, all the
+  property information will be first deleted from the destination
+  class and then the property information will be copied from the
+  source class into the destination class.
+
+  If a property is copied from one list to another, the property
+  will be first deleted from the destination list (generating a
+  call to the close callback for the property, if one exists)
+  and then the property is copied from the source list to the
+  destination list (generating a call to the copy callback for
+  the property, if one exists).
+
+  If the property does not exist in the class or list, this
+  call is equivalent to calling H5Pregister() or H5Pinsert() (for
+  a class or list, as appropriate) and the create callback will
+  be called in the case of the property being copied into a list
+  (if such a callback exists for the property).
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pcopy_prop
+  PURPOSE
+  Routine to copy a property from one list or class to another
+  USAGE
+  herr_t H5Pcopy_prop(dst_id, src_id, name)
+  hid_t dst_id;               IN: ID of destination property list or class
+  hid_t src_id;               IN: ID of source property list or class
+  const char *name;           IN: Name of property to copy
+  RETURNS
+  Success: non-negative value.
+  Failure: negative value.
+  DESCRIPTION
+  Copies a property from one property list or class to another.
+
+  If a property is copied from one class to another, all the property
+  information will be first deleted from the destination class and then the
+  property information will be copied from the source class into the
+  destination class.
+
+  If a property is copied from one list to another list that already contains the property,
+  the property will be first deleted from the destination list (generating a call to the 'del'
+  callback for the property, if one exists) and then the property is copied
+  from the source list to the destination list (generating a call to the
+  'copy' callback for the property, if one exists).
+
+  If the property does not exist in the destination class or list, this call
+  is equivalent to calling H5Pregister2 or H5Pinsert2 (for a class or list, as
+  appropriate) and the 'create' callback will be called in the case of the
+  property being copied into a list (if such a callback exists for the
+  property).
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5P.c:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1355)
 
   Source: [H5P.c:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L1316) · [H5Ppublic.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L677)
@@ -5714,6 +13149,36 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pcreate(input_cls_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pcreate
+  PURPOSE
+  Routine to create a new property list of a property list class.
+  USAGE
+  hid_t H5Pcreate(cls_id)
+  hid_t cls_id;       IN: Property list class create list from
+  RETURNS
+  Returns a valid property list ID on success, H5I_INVALID_HID  on failure.
+  DESCRIPTION
+  Creates a property list of a given class.  If a 'create' callback
+  exists for the property list class, it is called before the
+  property list is passed back to the user.  If 'create' callbacks exist for
+  any individual properties in the property list, they are called before the
+  class 'create' callback.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5P.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-228)
 
   Source: [H5P.c:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L205) · [H5Ppublic.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L713)
@@ -5724,7 +13189,7 @@ A property list configures creation, access or data transfer. Choose its class, 
 
 - [`document\hdf5\H5Pcreate_class`](../../docs/core_catalog/bindings/document.lm2#L47631)
 
-  H5Pcreate_class() registers a new property list class with the library. The new property list class can inherit from an existing property list class, `parent`, or may be derived from the default “empty” class, NULL. New classes with inherited properties from existing classes may not remove those existing properties, only add or remove their own class properties. Property list classes defined and supported in the HDF5 library distribution are listed and briefly described in H5Pcreate(). The `create`, `copy`, `close` functions are called when a property list of the new class is created, copied, or closed, respectively.
+  H5Pcreate_class() registers a new property list class with the library.
 
   **Result:** \hid_t{property list class}
 
@@ -5733,6 +13198,51 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pcreate_class(input_parent input_name input_create input_create_data input_copy input_copy_data input_close input_close_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pcreate_class() registers a new property list class with the library. The new property list class can inherit from an existing property list class, `parent`, or may be derived from the default “empty” class, NULL. New classes with inherited properties from existing classes may not remove those existing properties, only add or remove their own class properties. Property list classes defined and supported in the HDF5 library distribution are listed and briefly described in H5Pcreate(). The `create`, `copy`, `close` functions are called when a property list of the new class is created, copied, or closed, respectively.
+
+  H5Pclose_class() must be used to release the property list class
+  identifier returned by this function.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pcreate_class
+  PURPOSE
+  Create a new property list class. USAGE
+  hid_t H5Pcreate_class(parent, name, cls_create, create_data,
+  cls_close, close_data)
+  hid_t parent;       IN: Property list class ID of parent class
+  const char *name;   IN: Name of class we are creating
+  H5P_cls_create_func_t cls_create;   IN: The callback function to call
+  when each property list in this class is
+  created.
+  void *create_data;  IN: Pointer to user data to pass along to class
+  creation callback.
+
+  H5P_cls_copy_func_t cls_copy;   IN: The callback function to call
+  when each property list in this class is
+  copied.
+  void *copy_data;  IN: Pointer to user data to pass along to class
+  copy callback. H5P_cls_close_func_t cls_close;     IN: The callback function to call
+  when each property list in this class is
+  closed.
+  void *close_data;   IN: Pointer to user data to pass along to class
+  close callback. RETURNS
+  Returns a valid property list class ID on success, H5I_INVALID_HID on failure.
+
+  DESCRIPTION
+  Allocates memory and attaches a class to the property list class hierarchy. GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5P.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-164)
 
@@ -5754,6 +13264,46 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pdecode(input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The user is responsible for passing in the correct buffer.
+
+  The property list identifier returned by this function should be
+  released with H5Pclose() when the identifier is no longer needed
+  so that resource leaks will not develop.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pdecode
+  PURPOSE
+  API routine to decode a property list from a binary buffer. USAGE
+  hid_t H5Pdecode(buf)
+  void *buf;    IN: buffer that holds the encoded plist
+  RETURNS
+  Success: ID of new property list object
+  Failure: H5I_INVALID_HID (negative)
+  DESCRIPTION
+  Decodes a property list from a binary buffer. The contents of the buffer
+  contain the values for the corresponding properties of the plist.
+
+  The decode
+  callback of a certain property decodes its value from the buffer and sets it
+  in the property list. GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  Properties in the property list that are not encoded in the serialized
+  form retain their default value. EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  note: Some properties cannot be encoded and therefore will not be available
+  in the decoded property list. These properties are discussed in
+  H5Pencode().
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5P.c:858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-858)
 
   Source: [H5P.c:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L834) · [H5Ppublic.h:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L880)
@@ -5773,6 +13323,55 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pencode1(input_plist_id input_buf input_nalloc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the required buffer size is unknown, `buf` can be passed
+  in as NULL and the function will set the required buffer size
+  in `nalloc.` The buffer can then be created and the property
+  list encoded with a subsequent H5Pencode1() call.
+
+  If the buffer passed in is not big enough to hold the encoded
+  properties, the H5Pencode1() call can be expected to fail with
+  a segmentation fault.
+
+  Properties that do not have encode callbacks will be skipped.
+  There is currently no mechanism to register an encode callback for
+  a user-defined property, so user-defined properties cannot currently
+  be encoded.
+
+  Some properties cannot be encoded, particularly properties that are
+  reliant on local context.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pencode1
+  PURPOSE
+  Routine to convert the property values in a property list into a binary buffer
+  USAGE
+  herr_t H5Pencode1(plist_id, buf, nalloc)
+  hid_t plist_id;         IN: Identifier to property list to encode
+  void *buf:              OUT: buffer to gold the encoded plist
+  size_t *nalloc;         IN/OUT: size of buffer needed to encode plist
+  RETURNS
+  Returns non-negative on success, negative on failure. DESCRIPTION
+  Encodes a property list into a binary buffer.
+
+  If the buffer is NULL, then
+  the call will set the size needed to encode the plist in nalloc. Otherwise
+  the routine will encode the plist in buf. GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  deprecated: As of HDF5-1.12 this function has been deprecated in favor of
+  H5Pencode2() or the macro H5Pencode().
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pdeprec.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=en#line-491)
 
@@ -5794,6 +13393,68 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pencode2(input_plist_id input_buf input_nalloc input_fapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the required buffer size is unknown, `buf` can be passed
+  in as NULL and the function will set the required buffer size
+  in `nalloc.` The buffer can then be created and the property
+  list encoded with a subsequent H5Pencode2() call.
+
+  If the buffer passed in is not big enough to hold the encoded
+  properties, the H5Pencode2() call can be expected to fail with
+  a segmentation fault.
+
+  The file access property list `fapl_id` is used to
+  control the encoding via the `libver_bounds` property
+  (see H5Pset_libver_bounds()). If the `libver_bounds`
+  property is missing, H5Pencode2() proceeds as if the \a
+  libver_bounds property were set to (#H5F_LIBVER_V18,
+  #H5F_LIBVER_LATEST). (Functionally, H5Pencode1() is identical to
+  H5Pencode2() with `libver_bounds` set to (#H5F_LIBVER_V18,
+  #H5F_LIBVER_LATEST).)
+  Properties that do not have encode callbacks will be skipped.
+  There is currently no mechanism to register an encode callback for
+  a user-defined property, so user-defined properties cannot currently
+  be encoded.
+
+  Some properties cannot be encoded, particularly properties that are
+  reliant on local context.
+
+  Motivation:
+  This function was introduced in HDF5-1.12 as part of the `H5Sencode`
+  format change to enable 64-bit selection encodings and a dataspace
+  selection that is tied to a file.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pencode2
+  PURPOSE
+  Routine to convert the property values in a property list into a binary buffer. The encoding of property values will be done according to the file format
+  setting in fapl_id.
+
+  USAGE
+  herr_t H5Pencode2(plist_id, buf, nalloc, fapl_id)
+  hid_t plist_id;         IN: Identifier to property list to encode
+  void *buf:              OUT: buffer to gold the encoded plist
+  size_t *nalloc;         IN/OUT: size of buffer needed to encode plist
+  hid_t fapl_id;          IN: File access property list ID
+  RETURNS
+  Returns non-negative on success, negative on failure. DESCRIPTION
+  Encodes a property list into a binary buffer. If the buffer is NULL, then
+  the call will set the size needed to encode the plist in nalloc.
+
+  Otherwise
+  the routine will encode the plist in buf. GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5P.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-811)
 
   Source: [H5P.c:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L786) · [H5Ppublic.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L909)
@@ -5813,6 +13474,37 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pequal(input_id1 input_id2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Either both `id1` and `id2` must be property lists or both
+  must be classes; comparing a list to a class is an error.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pequal
+  PURPOSE
+  Routine to query whether two property lists or two property classes are equal
+  USAGE
+  htri_t H5Pequal(id1, id2)
+  hid_t id1;         IN: Property list or class ID to compare
+  hid_t id2;         IN: Property list or class ID to compare
+  RETURNS
+  Success: true if equal, false if unequal
+  Failure: negative
+  DESCRIPTION
+  Determines whether two property lists or two property classes are equal.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5P.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1002)
 
@@ -5834,6 +13526,36 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pexist(input_plist_id input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pexist
+  PURPOSE
+  Routine to query the existence of a property in a property object.
+  USAGE
+  htri_t H5P_exist(id, name)
+  hid_t id;           IN: Property object ID to check
+  const char *name;   IN: Name of property to check for
+  RETURNS
+  Success: Positive if the property exists in the property object, zero
+  if the property does not exist.
+  Failure: negative value
+  DESCRIPTION
+  This routine checks if a property exists within a property list or
+  class.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5P.c:689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-689)
 
   Source: [H5P.c:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L666) · [H5Ppublic.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L983)
@@ -5853,6 +13575,22 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget(input_plist_id input_name input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This routine may be called for zero-sized properties with the
+  value set to NULL. The `get` routine will be called with
+  a NULL value if the callback exists.
+
+  The property name must exist or this routine will fail.
+
+  If the `get` callback routine returns an error, `value` will
+  not be modified.
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5P.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1245)
 
@@ -5892,6 +13630,34 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_class(input_plist_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pget_class
+  PURPOSE
+  Routine to query the class of a generic property list
+  USAGE
+  hid_t H5Pget_class(plist_id)
+  hid_t plist_id;         IN: Property list to query
+  RETURNS
+  Success: ID of class object
+  Failure: H5I_INVALID_HID (negative)
+  DESCRIPTION
+  This routine retrieves the class of a property list.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  Change the name of this function to H5Pget_class (and remove old H5Pget_class)
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5P.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-893)
 
   Source: [H5P.c:872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L872) · [H5Ppublic.h:1033](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1033)
@@ -5910,6 +13676,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_class_name(input_pclass_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [H5P.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1499)
 
   Source: [H5P.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L1478) · [H5Ppublic.h:1096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1096)
@@ -5927,6 +13704,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_class_parent(input_pclass_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5P.c:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1538)
 
@@ -5948,6 +13736,15 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_evict_on_close(input_fapl_id input_evict_on_close)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See H5Pset_evict_on_close() for additional notes on behavior.
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:4968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-4968)
 
   Source: [H5Ppublic.h:3601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3601) · [H5Ppublic.h:3627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3627)
@@ -5967,6 +13764,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_gc_references(input_fapl_id input_gc_ref)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.2.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2451)
 
@@ -5988,6 +13792,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5Pmapl.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=en#line-182)
 
   Source: [H5Ppublic.h:9260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9260) · [H5Ppublic.h:9278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L9278)
@@ -6007,6 +13818,30 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_mdc_config(input_plist_id input_config_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pget_mdc_config() gets the initial metadata cache configuration
+  contained in a file access property list and loads it into the
+  instance of #H5AC_cache_config_t pointed to by the `config_ptr`
+  parameter. This configuration is used when the file is opened.
+
+  Note that the version field of \TText{*config_ptr} must be
+  initialized; this allows the library to support earlier versions of
+  the #H5AC_cache_config_t structure.
+
+  See the overview of the metadata cache in the special topics section
+  of the user guide for details on the configuration data returned. If
+  you haven't read and understood that documentation, the results of
+  this call will not make much sense.
+
+  note: The `in` direction applies only to the `H5AC_cache_config_t`.version
+  field. All other fields are `out` parameters.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2369)
 
@@ -6028,6 +13863,17 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_mdc_image_config(input_plist_id input_config_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  #H5AC_cache_image_config_t is defined as follows:
+  H5ACpublic.h H5AC_cache_image_config_t_snip
+  \click4more
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2285)
 
   Source: [H5Ppublic.h:3867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3867) · [H5Ppublic.h:3887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L3887)
@@ -6047,6 +13893,32 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_mdc_log_options(input_plist_id input_is_enabled input_location input_location_size input_start_on_access)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Due to the complexity of the cache, a trace/logging feature has been
+  created that can be used by HDF5 developers for debugging and
+  performance analysis. The functions that control this functionality
+  will normally be of use to a very limited number of developers
+  outside of The HDF Group. The functions have been documented to help
+  users create logs that can be sent with bug reports.
+
+  Control of the log functionality is straightforward. Logging is
+  enabled via the H5Pset_mdc_log_options() function, which will modify
+  the file access property list used to open or create a file. This
+  function has a flag that determines whether logging begins at file
+  open or starts in a paused state. Log messages can then be
+  controlled via the H5Fstart_mdc_logging() / H5Fstop_mdc_logging()
+  functions. H5Pget_mdc_log_options() can be used to examine a file
+  access property list, and H5Fget_mdc_logging_status() will return
+  the current state of the logging flags.
+
+  The log format is described in the \ref_rfc20140224 document.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-4670)
 
@@ -6068,6 +13940,13 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_mpi_params(input_fapl_id input_comm input_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:5290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5290)
 
   Source: [H5Ppublic.h:5658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5658) · [H5Ppublic.h:5673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5673)
@@ -6088,6 +13967,19 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pget_nprops(input_id input_nprops)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `id` is a property list identifier, the current number of
+  properties in the list is returned in `nprops.`
+
+  If `id` is a property list class identifier, the number of
+  registered properties in the class is returned in `nprops.`
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5P.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-948)
 
   Source: [H5Ppublic.h:1256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1256) · [H5Ppublic.h:1278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1278)
@@ -6107,6 +13999,25 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_obj_track_times(input_plist_id input_track_times)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `track_times` is returned as 1, times are being recorded;
+  if `track_times` is returned as 0, times are not being
+  recorded.
+
+  Time data can be retrieved with H5Oget_info(), which will return
+  it in the #H5O_info_t struct.
+
+  If times are not tracked, they will be reported as follows
+  when queried: 12:00 AM UDT, Jan. 1, 1970
+
+  See H5Pset_obj_track_times() for further discussion.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pocpl.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-418)
 
@@ -6140,6 +14051,15 @@ A property list configures creation, access or data transfer. Choose its class, 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Zero-sized properties are allowed and return 0.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5P.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-747)
 
   Source: [H5Ppublic.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1279) · [H5Ppublic.h:1299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1299)
@@ -6159,6 +14079,18 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pget_version(input_plist_id input_boot input_freelist input_stab input_shhdr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1.6.4 `boot`, `freelist`, `stab`, `shhdr` parameter types
+  changed to unsigned.
+
+  deprecated: Deprecated in favor of the function H5Fget_info()
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Pdeprec.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=en#line-442)
 
@@ -6180,6 +14112,244 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pinsert1(input_plist_id input_name input_size input_value input_prp_set input_prp_get input_prp_delete input_prp_copy input_prp_close)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The initial property value must be provided in `value` and
+  the property value will be set accordingly.
+
+  The name of the property must not already exist in this list,
+  or this routine will fail.
+
+  The `prp_set` and `prp_get` callback routines may be set to NULL
+  if they are not needed.
+
+  Zero-sized properties are allowed and do not store any data
+  in the property list. The default value of a zero-size
+  property may be set to NULL. They may be used to indicate the
+  presence or absence of a particular piece of information.
+
+  The `prp_set` routine is called before a new value is copied
+  into the property. The #H5P_prp_set_func_t callback function
+  is defined as #H5P_prp_cb2_t.
+  The `prp_set` routine may modify the value pointer to be set and
+  those changes will be used when setting the property's value.
+  If the `prp_set` routine returns a negative value, the new property
+  value is not copied into the property and the `set` routine
+  returns an error value. The `prp_set` routine will be called for
+  the initial value.
+
+  Note: The `prp_set` callback function may be useful to range
+  check the value being set for the property or may perform some
+  transformation or translation of the value set. The `prp_get`
+  callback would then reverse the transformation or translation.
+  A single `prp_get` or `prp_set` callback could handle multiple
+  properties by performing different actions based on the
+  property name or other properties in the property list.
+
+  The `prp_get` routine is called when a value is retrieved from
+  a property value. The #H5P_prp_get_func_t callback function
+  is defined as #H5P_prp_cb2_t.
+
+  The `prp_get` routine may modify the value to be returned from
+  the query and those changes will be preserved. If the `prp_get`
+  routine returns a negative value, the query routine returns
+  an error value.
+
+  The `prp_delete` routine is called when a property is being
+  deleted from a property list. The #H5P_prp_delete_func_t
+  callback function is defined as #H5P_prp_cb2_t.
+
+  The `prp_copy` routine is called when a new property list with
+  this property is being created through a `prp_copy` operation.
+  The #H5P_prp_copy_func_t callback function is defined as
+  #H5P_prp_cb1_t.
+
+  The `prp_copy` routine may modify the value to be set and those
+  changes will be stored as the new value of the property. If the
+  prp_copy routine returns a negative value, the new property value
+  is not copied into the property and the prp_copy routine returns an
+  error value.
+
+  The `prp_close` routine is called when a property list with this
+  property is being closed.
+  The #H5P_prp_close_func_t callback function is defined as
+  #H5P_prp_cb1_t.
+
+  The `prp_close` routine may modify the value passed in, the
+  value is not used by the library when the close routine
+  returns. If the `prp_close` routine returns a negative value,
+  the property list `prp_close` routine returns an error value
+  but the property list is still closed.
+
+  Note: There is no `prp_create` callback routine for temporary
+  property list objects; the initial value is assumed to
+  have any necessary setup already performed on it.
+
+  The #H5P_prp_cb1_t is as follows:
+  this H5P_prp_cb1_t_snip
+
+  The #H5P_prp_cb2_t is as follows:
+  this H5P_prp_cb2_t_snip
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pinsert1
+  PURPOSE
+  Routine to insert a new property in a property list.
+
+  USAGE
+  herr_t H5Pinsert1(plist, name, size, value, prp_set, prp_get, prp_close)
+  hid_t plist;            IN: Property list to add property to
+  const char *name;       IN: Name of property to add
+  size_t size;            IN: Size of property in bytes
+  void *value;            IN: Pointer to the value for the property
+  H5P_prp_set_func_t prp_set; IN: Function pointer to property set callback
+  H5P_prp_get_func_t prp_get; IN: Function pointer to property get callback
+  H5P_prp_delete_func_t prp_delete; IN: Function pointer to property delete callback
+  H5P_prp_copy_func_t prp_copy; IN: Function pointer to property copy callback
+  H5P_prp_compare_func_t prp_cmp; IN: Function pointer to property compare callback
+  H5P_prp_close_func_t prp_close; IN: Function pointer to property close
+  callback
+  RETURNS
+  Returns non-negative on success, negative on failure.
+
+  DESCRIPTION
+  Inserts a temporary property into a property list. The property will
+  exist only in this property list object. The name of the property must not
+  already exist.
+
+  The value must be provided unless the property is zero-
+  sized. Any of the callback routines may be set to NULL if they are not
+  needed.
+
+  Zero-sized properties are allowed and do not store any data in the
+  property list.  These may be used as flags to indicate the presence or
+  absence of a particular piece of information.  The 'value' pointer for a
+  zero-sized property may be set to NULL.  The property 'close' callback is
+  called for zero-sized properties, but the 'set' and 'get' callbacks are
+  never called.
+
+  The 'set' callback is called before a new value is copied into the
+  property. H5P_prp_set_func_t is defined as:
+  typedef herr_t (*H5P_prp_set_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being modified.
+  const char *name;   IN: The name of the property being modified.
+  size_t size;        IN: The size of the property value
+  void *new_value;    IN/OUT: The value being set for the property.
+
+  The 'set' routine may modify the value to be set and those changes will be
+  stored as the value of the property. If the 'set' routine returns a
+  negative value, the new property value is not copied into the property and
+  the property list set routine returns an error value.
+
+  The 'get' callback is called before a value is retrieved from the
+  property. H5P_prp_get_func_t is defined as:
+  typedef herr_t (*H5P_prp_get_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being queried.
+  const char *name;   IN: The name of the property being queried.
+  size_t size;        IN: The size of the property value
+  void *value;        IN/OUT: The value being retrieved for the property.
+
+  The 'get' routine may modify the value to be retrieved and those changes
+  will be returned to the calling function. If the 'get' routine returns a
+  negative value, the property value is returned and the property list get
+  routine returns an error value.
+
+  The 'delete' callback is called when a property is deleted from a
+  property list. H5P_prp_delete_func_t is defined as:
+  typedef herr_t (*H5P_prp_delete_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list the property is deleted from.
+  const char *name;   IN: The name of the property being deleted.
+  size_t size;        IN: The size of the property value
+  void *value;        IN/OUT: The value of the property being deleted.
+
+  The 'delete' routine may modify the value passed in, but the value is not
+  used by the library when the 'delete' routine returns. If the
+  'delete' routine returns a negative value, the property list deletion
+  routine returns an error value but the property is still deleted.
+
+  The 'copy' callback is called when a property list with this
+  property is copied. H5P_prp_copy_func_t is defined as:
+  typedef herr_t (*H5P_prp_copy_func_t)(const char *name, size_t size,
+  void *value);
+  where the parameters to the callback function are:
+  const char *name;   IN: The name of the property being copied.
+  size_t size;        IN: The size of the property value
+  void *value;        IN: The value of the property being copied. The 'copy' routine may modify the value to be copied and those changes will be
+  stored as the value of the property.
+
+  If the 'copy' routine returns a
+  negative value, the new property value is not copied into the property and
+  the property list copy routine returns an error value.
+
+  The 'compare' callback is called when a property list with this
+  property is compared to another property list. H5P_prp_compare_func_t is
+  defined as:
+  typedef int (*H5P_prp_compare_func_t)( void *value1, void *value2,
+  size_t size);
+  where the parameters to the callback function are:
+  const void *value1; IN: The value of the first property being compared.
+  const void *value2; IN: The value of the second property being compared.
+  size_t size;        IN: The size of the property value
+  The 'compare' routine may not modify the values to be compared.
+
+  The
+  'compare' routine should return a positive value if VALUE1 is greater than
+  VALUE2, a negative value if VALUE2 is greater than VALUE1 and zero if VALUE1
+  and VALUE2 are equal.
+
+  The 'close' callback is called when a property list with this
+  property is being destroyed. H5P_prp_close_func_t is defined as:
+  typedef herr_t (*H5P_prp_close_func_t)(const char *name, size_t size,
+  void *value);
+  where the parameters to the callback function are:
+  const char *name;   IN: The name of the property being closed.
+  size_t size;        IN: The size of the property value
+  void *value;        IN: The value of the property being closed. The 'close' routine may modify the value passed in, but the value is not
+  used by the library when the 'close' routine returns.
+
+  If the
+  'close' routine returns a negative value, the property list close
+  routine returns an error value but the property list is still closed.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  The 'set' callback function may be useful to range check the value being
+  set for the property or may perform some transformation/translation of the
+  value set.  The 'get' callback would then [probably] reverse the
+  transformation, etc.  A single 'get' or 'set' callback could handle
+  multiple properties by performing different actions based on the property
+  name or other properties in the property list.
+
+  There is no 'create' callback routine for temporary property list
+  objects, the initial value is assumed to have any necessary setup already
+  performed on it.
+
+  I would like to say "the property list is not closed" when a 'close'
+  routine fails, but I don't think that's possible due to other properties in
+  the list being successfully closed & removed from the property list.  I
+  suppose that it would be possible to just remove the properties which have
+  successful 'close' callbacks, but I'm not happy with the ramifications
+  of a mangled, un-closable property list hanging around...  Any comments? -QAK
+
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  deprecated: As of HDF5-1.8 this function was deprecated in favor of
+  H5Pinsert2() or the macro H5Pinsert().
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5Pdeprec.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=en#line-395)
 
   Source: [H5Pdeprec.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdeprec.c#L255) · [H5Ppublic.h:10264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L10264)
@@ -6200,6 +14370,379 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pinsert2(input_plist_id input_name input_size input_value input_set input_get input_prp_del input_copy input_compare input_close)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The initial property value must be provided in `value` and
+  the property value will be set accordingly.
+
+  The name of the property must not already exist in this list,
+  or this routine will fail.
+
+  The `set` and `get` callback routines may be set to NULL
+  if they are not needed.
+
+  Zero-sized properties are allowed and do not store any data
+  in the property list. The default value of a zero-size
+  property may be set to NULL. They may be used to indicate the
+  presence or absence of a particular piece of information.
+
+  The `set` routine is called before a new value is copied
+  into the property. The #H5P_prp_set_func_t callback function
+  is defined as follows:
+  this H5P_prp_cb2_t_snip
+
+  The parameters to the callback function are defined as follows:
+  <table>
+  <tr>
+  <td>`hid_t` `prop_id`</td>
+  <td>IN: The identifier of the property list being
+  modified</td>
+  </tr>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property being modified</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void * value}</td>
+  <td>IN: Pointer to new value pointer for the property
+  being modified</td>
+  </tr>
+  </table>
+
+  The `set` routine may modify the value pointer to be set and
+  those changes will be used when setting the property's value.
+  If the `set` routine returns a negative value, the new property
+  value is not copied into the property and the `set` routine
+  returns an error value. The `set` routine will be called for
+  the initial value.
+
+  Note: The `set` callback function may be useful to range
+  check the value being set for the property or may perform some
+  transformation or translation of the value set. The `get`
+  callback would then reverse the transformation or translation.
+  A single `get` or `set` callback could handle multiple
+  properties by performing different actions based on the
+  property name or other properties in the property list.
+
+  The `get` routine is called when a value is retrieved from
+  a property value. The #H5P_prp_get_func_t callback function
+  is defined as follows:
+
+  this H5P_prp_cb2_t_snip
+
+  The parameters to the above callback function are:
+
+  <table>
+  <tr>
+  <td>`hid_t` `prop_id`</td>
+  <td>IN: The identifier of the property list being queried</td>
+  </tr>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property being queried</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t  size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void *  value}</td>
+  <td>IN: The value of the property being returned</td>
+  </tr>
+  </table>
+
+  The `get` routine may modify the value to be returned from
+  the query and those changes will be preserved. If the `get`
+  routine returns a negative value, the query routine returns
+  an error value.
+
+  The `prp_del` routine is called when a property is being
+  deleted from a property list. The #H5P_prp_delete_func_t
+  callback function is defined as follows:
+
+  this H5P_prp_cb2_t_snip
+
+  The parameters to the above callback function are:
+
+  <table>
+  <tr>
+  <td>`hid_t` `prop_id`</td>
+  <td>IN: The identifier of the property list the property is
+  being deleted from</td>
+  </tr>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property in the list</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void * value}</td>
+  <td>IN: The value for the property being deleted</td>
+  </tr>
+  </table>
+
+  The `prp_del` routine may modify the value passed in, but the
+  value is not used by the library when the `prp_del` routine
+  returns. If the `prp_del` routine returns a negative value,
+  the property list `prp_del` routine returns an error value but
+  the property is still deleted.
+
+  The `copy` routine is called when a new property list with
+  this property is being created through a `copy` operation.
+
+  The #H5P_prp_copy_func_t callback function is defined as follows:
+
+  this H5P_prp_cb1_t_snip
+
+  The parameters to the above callback function are:
+  <table>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property being copied</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void * value}</td>
+  <td>IN/OUT: The value for the property being copied</td>
+  </tr>
+  </table>
+
+  The `copy` routine may modify the value to be set and those
+  changes will be stored as the new value of the property. If the
+  copy routine returns a negative value, the new property value
+  is not copied into the property and the copy routine returns an
+  error value.
+
+  The `compare` routine is called when a property list with this
+  property is compared to another property list with the same
+  property.
+
+  The #H5P_prp_compare_func_t callback function is defined as
+  follows:
+
+  this H5P_prp_compare_func_t_snip
+
+  The parameters to the callback function are defined as follows:
+
+  <table>
+  <tr>
+  <td>\TText{const void * value1}</td>
+  <td>IN: The value of the first property to compare</td>
+  </tr>
+  <tr>
+  <td>\TText{const void * value2}</td>
+  <td>IN: The value of the second property to compare</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  </table>
+
+  The `compare` routine may not modify the values. The `compare`
+  routine should return a positive value if `value1` is greater
+  than `value2`, a negative value if `value2` is greater than
+  value1 and zero if `value1` and `value2` are equal.
+
+  The `close` routine is called when a property list with this
+  property is being closed.
+
+  The #H5P_prp_close_func_t callback function is defined as follows:
+  this H5P_prp_cb1_t_snip
+
+  The parameters to the callback function are defined as follows:
+
+  <table>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property in the list</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void * value}</td>
+  <td>IN: The value for the property being closed</td>
+  </tr>
+  </table>
+
+  The `close` routine may modify the value passed in, the
+  value is not used by the library when the close routine
+  returns. If the `close` routine returns a negative value,
+  the property list `close` routine returns an error value
+  but the property list is still closed.
+
+  Note: There is no `create` callback routine for temporary
+  property list objects; the initial value is assumed to
+  have any necessary setup already performed on it.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pinsert2
+  PURPOSE
+  Routine to insert a new property in a property list.
+
+  USAGE
+  herr_t H5Pinsert2(plist, name, size, value, prp_set, prp_get, prp_close)
+  hid_t plist;            IN: Property list to add property to
+  const char *name;       IN: Name of property to add
+  size_t size;            IN: Size of property in bytes
+  void *value;            IN: Pointer to the value for the property
+  H5P_prp_set_func_t prp_set; IN: Function pointer to property set callback
+  H5P_prp_get_func_t prp_get; IN: Function pointer to property get callback
+  H5P_prp_delete_func_t prp_delete; IN: Function pointer to property delete callback
+  H5P_prp_copy_func_t prp_copy; IN: Function pointer to property copy callback
+  H5P_prp_compare_func_t prp_cmp; IN: Function pointer to property compare callback
+  H5P_prp_close_func_t prp_close; IN: Function pointer to property close
+  callback
+  RETURNS
+  Returns non-negative on success, negative on failure.
+
+  DESCRIPTION
+  Inserts a temporary property into a property list. The property will
+  exist only in this property list object. The name of the property must not
+  already exist.
+
+  The value must be provided unless the property is zero-
+  sized. Any of the callback routines may be set to NULL if they are not
+  needed.
+
+  Zero-sized properties are allowed and do not store any data in the
+  property list.  These may be used as flags to indicate the presence or
+  absence of a particular piece of information.  The 'value' pointer for a
+  zero-sized property may be set to NULL.  The property 'close' callback is
+  called for zero-sized properties, but the 'set' and 'get' callbacks are
+  never called.
+
+  The 'set' callback is called before a new value is copied into the
+  property. H5P_prp_set_func_t is defined as:
+  typedef herr_t (*H5P_prp_set_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being modified.
+  const char *name;   IN: The name of the property being modified.
+  size_t size;        IN: The size of the property value
+  void *new_value;    IN/OUT: The value being set for the property.
+
+  The 'set' routine may modify the value to be set and those changes will be
+  stored as the value of the property. If the 'set' routine returns a
+  negative value, the new property value is not copied into the property and
+  the property list set routine returns an error value.
+
+  The 'get' callback is called before a value is retrieved from the
+  property. H5P_prp_get_func_t is defined as:
+  typedef herr_t (*H5P_prp_get_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being queried.
+  const char *name;   IN: The name of the property being queried.
+  size_t size;        IN: The size of the property value
+  void *value;        IN/OUT: The value being retrieved for the property.
+
+  The 'get' routine may modify the value to be retrieved and those changes
+  will be returned to the calling function. If the 'get' routine returns a
+  negative value, the property value is returned and the property list get
+  routine returns an error value.
+
+  The 'delete' callback is called when a property is deleted from a
+  property list. H5P_prp_delete_func_t is defined as:
+  typedef herr_t (*H5P_prp_delete_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list the property is deleted from.
+  const char *name;   IN: The name of the property being deleted.
+  size_t size;        IN: The size of the property value
+  void *value;        IN/OUT: The value of the property being deleted.
+
+  The 'delete' routine may modify the value passed in, but the value is not
+  used by the library when the 'delete' routine returns. If the
+  'delete' routine returns a negative value, the property list deletion
+  routine returns an error value but the property is still deleted.
+
+  The 'copy' callback is called when a property list with this
+  property is copied. H5P_prp_copy_func_t is defined as:
+  typedef herr_t (*H5P_prp_copy_func_t)(const char *name, size_t size,
+  void *value);
+  where the parameters to the callback function are:
+  const char *name;   IN: The name of the property being copied.
+  size_t size;        IN: The size of the property value
+  void *value;        IN: The value of the property being copied. The 'copy' routine may modify the value to be copied and those changes will be
+  stored as the value of the property.
+
+  If the 'copy' routine returns a
+  negative value, the new property value is not copied into the property and
+  the property list copy routine returns an error value.
+
+  The 'compare' callback is called when a property list with this
+  property is compared to another property list. H5P_prp_compare_func_t is
+  defined as:
+  typedef int (*H5P_prp_compare_func_t)( void *value1, void *value2,
+  size_t size);
+  where the parameters to the callback function are:
+  const void *value1; IN: The value of the first property being compared.
+  const void *value2; IN: The value of the second property being compared.
+  size_t size;        IN: The size of the property value
+  The 'compare' routine may not modify the values to be compared.
+
+  The
+  'compare' routine should return a positive value if VALUE1 is greater than
+  VALUE2, a negative value if VALUE2 is greater than VALUE1 and zero if VALUE1
+  and VALUE2 are equal.
+
+  The 'close' callback is called when a property list with this
+  property is being destroyed. H5P_prp_close_func_t is defined as:
+  typedef herr_t (*H5P_prp_close_func_t)(const char *name, size_t size,
+  void *value);
+  where the parameters to the callback function are:
+  const char *name;   IN: The name of the property being closed.
+  size_t size;        IN: The size of the property value
+  void *value;        IN: The value of the property being closed. The 'close' routine may modify the value passed in, but the value is not
+  used by the library when the 'close' routine returns.
+
+  If the
+  'close' routine returns a negative value, the property list close
+  routine returns an error value but the property list is still closed.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  The 'set' callback function may be useful to range check the value being
+  set for the property or may perform some transformation/translation of the
+  value set.  The 'get' callback would then [probably] reverse the
+  transformation, etc.  A single 'get' or 'set' callback could handle
+  multiple properties by performing different actions based on the property
+  name or other properties in the property list.
+
+  There is no 'create' callback routine for temporary property list
+  objects, the initial value is assumed to have any necessary setup already
+  performed on it.
+
+  I would like to say "the property list is not closed" when a 'close'
+  routine fails, but I don't think that's possible due to other properties in
+  the list being successfully closed & removed from the property list.  I
+  suppose that it would be possible to just remove the properties which have
+  successful 'close' callbacks, but I'm not happy with the ramifications
+  of a mangled, un-closable property list hanging around...  Any comments? -QAK
+
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5P.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-585)
 
   Source: [H5P.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L445) · [H5Ppublic.h:1300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1300)
@@ -6217,6 +14760,39 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pisa_class(input_plist_id input_pclass_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pisa_class
+  PURPOSE
+  Routine to query whether a property list is a certain class
+  USAGE
+  hid_t H5Pisa_class(plist_id, pclass_id)
+  hid_t plist_id;         IN: Property list to query
+  hid_t pclass_id;        IN: Property class to query
+  RETURNS
+  Success: true (1) or false (0)
+  Failure: negative
+  DESCRIPTION
+  This routine queries whether a property list is a member of the property
+  list class.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  What about returning a value indicating that the property class is further
+  up the class hierarchy?
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  see: H5Pcreate()
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5P.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1062)
 
@@ -6240,6 +14816,92 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Piterate(input_id input_idx input_iter_func input_iter_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For each property in the object, `iter_func` and the
+  additional information specified below are passed to the
+  #H5P_iterate_t operator function.
+
+  The iteration begins with the `idx`-th property in the
+  object; the next element to be processed by the operator
+  is returned in `idx.` If `idx` is NULL, the iterator
+  starts at the first property; since no stopping point is
+  returned in this case, the iterator cannot be restarted if
+  one of the calls to its operator returns non-zero.
+
+  The operation `iter_func` receives the property list or class
+  identifier for the object being iterated over, `id`, the
+  name of the current property within the object, `name`,
+  and the pointer to the operator data passed in to H5Piterate(),
+  iter_data.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Piterate
+  PURPOSE
+  Routine to iterate over the properties in a property list or class
+  USAGE
+  int H5Piterate(pclass_id, idx, iter_func, iter_data)
+  hid_t id;                   IN: ID of property object to iterate over
+  int *idx;                   IN/OUT: Index of the property to begin with
+  H5P_iterate_t iter_func;    IN: Function pointer to function to be
+  called with each property iterated over.
+  void *iter_data;            IN/OUT: Pointer to iteration data from user
+  RETURNS
+  Success: Returns the return value of the last call to ITER_FUNC if it was
+  non-zero, or zero if all properties have been processed.
+
+  Failure: negative value
+  DESCRIPTION
+  This routine iterates over the properties in the property object specified
+  with ID. The properties in both property lists and classes may be iterated
+  over with this function. For each property in the object, the ITER_DATA and
+  some additional information, specified below, are passed to the ITER_FUNC
+  function.
+
+  The iteration begins with the IDX property in the object and the
+  next element to be processed by the operator is returned in IDX. If IDX is
+  NULL, then the iterator starts at the first property; since no stopping point
+  is returned in this case, the iterator cannot be restarted if one of the calls
+  to its operator returns non-zero. The IDX value is 0-based (ie. to start at
+  the "first" property, the IDX value should be 0).
+
+  The prototype for H5P_iterate_t is:
+  typedef herr_t (*H5P_iterate_t)(hid_t id, const char *name, void *iter_data);
+  The operation receives the property list or class identifier for the object
+  being iterated over, ID, the name of the current property within the object,
+  NAME, and the pointer to the operator data passed in to H5Piterate, ITER_DATA.
+
+  The return values from an operator are:
+  Zero causes the iterator to continue, returning zero when all properties
+  have been processed.
+  Positive causes the iterator to immediately return that positive value,
+  indicating short-circuit success. The iterator can be restarted at the
+  index of the next property.
+  Negative causes the iterator to immediately return that value, indicating
+  failure. The iterator can be restarted at the index of the next
+  property.
+
+  H5Piterate assumes that the properties in the object identified by ID remains
+  unchanged through the iteration.  If the membership changes during the
+  iteration, the function's behavior is undefined.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  warning: H5Piterate() assumes that the properties in the object
+  identified by `id` remain unchanged through the iteration.
+  If the membership changes during the iteration, the function's
+  behavior is undefined.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5P.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1175)
 
   Source: [H5P.c:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L1121) · [H5Ppublic.h:1570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1570)
@@ -6257,6 +14919,164 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pregister1(input_cls_id input_name input_size input_def_value input_prp_create input_prp_set input_prp_get input_prp_del input_prp_copy input_prp_close)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pregister1
+  PURPOSE
+  Routine to register a new property in a property list class.
+
+  USAGE
+  herr_t H5Pregister1(class, name, size, default, prp_create, prp_set, prp_get, prp_close)
+  hid_t class;            IN: Property list class to close
+  const char *name;       IN: Name of property to register
+  size_t size;            IN: Size of property in bytes
+  void *def_value;        IN: Pointer to buffer containing default value
+  for property in newly created property lists
+  H5P_prp_create_func_t prp_create;   IN: Function pointer to property
+  creation callback
+  H5P_prp_set_func_t prp_set; IN: Function pointer to property set callback
+  H5P_prp_get_func_t prp_get; IN: Function pointer to property get callback
+  H5P_prp_delete_func_t prp_delete; IN: Function pointer to property delete callback
+  H5P_prp_copy_func_t prp_copy; IN: Function pointer to property copy callback
+  H5P_prp_close_func_t prp_close; IN: Function pointer to property close
+  callback
+  RETURNS
+  Returns non-negative on success, negative on failure.
+
+  DESCRIPTION
+  Registers a new property with a property list class. The property will
+  exist in all property list objects of that class after this routine is
+  finished. The name of the property must not already exist.
+
+  The default
+  property value must be provided and all new property lists created with this
+  property will have the property value set to the default provided. Any of
+  the callback routines may be set to NULL if they are not needed.
+
+  Zero-sized properties are allowed and do not store any data in the
+  property list.  These may be used as flags to indicate the presence or
+  absence of a particular piece of information.  The 'default' pointer for a
+  zero-sized property may be set to NULL.  The property 'create' & 'close'
+  callbacks are called for zero-sized properties, but the 'set' and 'get'
+  callbacks are never called.
+
+  The 'create' callback is called when a new property list with this
+  property is being created.
+
+  H5P_prp_create_func_t is defined as:
+  typedef herr_t (*H5P_prp_create_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *initial_value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being created.
+  const char *name;   IN: The name of the property being modified.
+  size_t size;        IN: The size of the property value
+  void *initial_value; IN/OUT: The initial value for the property being created.
+  (The 'default' value passed to H5Pregister1)
+  The 'create' routine may modify the value to be set and those changes will
+  be stored as the initial value of the property.
+
+  If the 'create' routine
+  returns a negative value, the new property value is not copied into the
+  property and the property list creation routine returns an error value.
+
+  The 'set' callback is called before a new value is copied into the
+  property. H5P_prp_set_func_t is defined as:
+  typedef herr_t (*H5P_prp_set_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being modified.
+  const char *name;   IN: The name of the property being modified.
+  size_t size;        IN: The size of the property value
+  void *new_value;    IN/OUT: The value being set for the property.
+
+  The 'set' routine may modify the value to be set and those changes will be
+  stored as the value of the property. If the 'set' routine returns a
+  negative value, the new property value is not copied into the property and
+  the property list set routine returns an error value.
+
+  The 'get' callback is called before a value is retrieved from the
+  property. H5P_prp_get_func_t is defined as:
+  typedef herr_t (*H5P_prp_get_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being queried.
+  const char *name;   IN: The name of the property being queried.
+  size_t size;        IN: The size of the property value
+  void *value;        IN/OUT: The value being retrieved for the property.
+
+  The 'get' routine may modify the value to be retrieved and those changes
+  will be returned to the calling function. If the 'get' routine returns a
+  negative value, the property value is returned and the property list get
+  routine returns an error value.
+
+  The 'delete' callback is called when a property is deleted from a
+  property list. H5P_prp_delete_func_t is defined as:
+  typedef herr_t (*H5P_prp_delete_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list the property is deleted from.
+  const char *name;   IN: The name of the property being deleted.
+  size_t size;        IN: The size of the property value
+  void *value;        IN/OUT: The value of the property being deleted.
+
+  The 'delete' routine may modify the value passed in, but the value is not
+  used by the library when the 'delete' routine returns. If the
+  'delete' routine returns a negative value, the property list deletion
+  routine returns an error value but the property is still deleted.
+
+  The 'copy' callback is called when a property list with this
+  property is copied. H5P_prp_copy_func_t is defined as:
+  typedef herr_t (*H5P_prp_copy_func_t)(const char *name, size_t size,
+  void *value);
+  where the parameters to the callback function are:
+  const char *name;   IN: The name of the property being copied.
+  size_t size;        IN: The size of the property value
+  void *value;        IN: The value of the property being copied. The 'copy' routine may modify the value to be copied and those changes will be
+  stored as the value of the property.
+
+  If the 'copy' routine returns a
+  negative value, the new property value is not copied into the property and
+  the property list copy routine returns an error value.
+
+  The 'close' callback is called when a property list with this
+  property is being destroyed. H5P_prp_close_func_t is defined as:
+  typedef herr_t (*H5P_prp_close_func_t)(const char *name, size_t size,
+  void *value);
+  where the parameters to the callback function are:
+  const char *name;   IN: The name of the property being closed.
+  size_t size;        IN: The size of the property value
+  void *value;        IN: The value of the property being closed. The 'close' routine may modify the value passed in, but the value is not
+  used by the library when the 'close' routine returns.
+
+  If the
+  'close' routine returns a negative value, the property list close
+  routine returns an error value but the property list is still closed.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  The 'set' callback function may be useful to range check the value being
+  set for the property or may perform some transformation/translation of the
+  value set.  The 'get' callback would then [probably] reverse the
+  transformation, etc.  A single 'get' or 'set' callback could handle
+  multiple properties by performing different actions based on the property
+  name or other properties in the property list.
+
+  I would like to say "the property list is not closed" when a 'close'
+  routine fails, but I don't think that's possible due to other properties in
+  the list being successfully closed & removed from the property list.  I
+  suppose that it would be possible to just remove the properties which have
+  successful 'close' callbacks, but I'm not happy with the ramifications
+  of a mangled, un-closable property list hanging around...  Any comments? -QAK
+
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5Pdeprec.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdeprec.c&lang=en#line-212)
 
@@ -6278,6 +15098,418 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pregister2(input_cls_id input_name input_size input_def_value input_create input_set input_get input_prp_del input_copy input_compare input_close)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Zero-sized properties are allowed and do not store any data in
+  the property list. These may be used as flags to indicate the
+  presence or absence of a particular piece of information. The
+  default pointer for a zero-sized property may be set to NULL.
+  The property `create` and `close` callbacks are called for
+  zero-sized properties, but the `set` and `get` callbacks are
+  never called.
+
+  The `create` routine is called when a new property list with
+  this property is being created. The #H5P_prp_create_func_t
+  callback function is defined as follows:
+
+  this H5P_prp_cb1_t_snip
+
+  The parameters to this callback function are defined as follows:
+
+  <table>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property being modified</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void * value}</td>
+  <td>IN/OUT: The default value for the property being created,
+  which will be passed to H5Pregister2()</td>
+  </tr>
+  </table>
+
+  The `create` routine may modify the value to be set and those
+  changes will be stored as the initial value of the property.
+  If the `create` routine returns a negative value, the new
+  property value is not copied into the property and the
+  create routine returns an error value.
+
+  The `set` routine is called before a new value is copied into
+  the property. The #H5P_prp_set_func_t callback function is defined
+  as follows:
+
+  this H5P_prp_cb2_t_snip
+
+  The parameters to this callback function are defined as follows:
+
+  <table>
+  <tr>
+  <td>`hid_t` `prop_id`</td>
+  <td>IN: The identifier of the property list being modified</td>
+  </tr>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property being modified</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void *value}</td>
+  <td>IN/OUT: Pointer to new value pointer for the property
+  being modified</td>
+  </tr>
+  </table>
+
+  The `set` routine may modify the value pointer to be set and
+  those changes will be used when setting the property's value.
+  If the `set` routine returns a negative value, the new property
+  value is not copied into the property and the `set` routine
+  returns an error value. The `set` routine will not be called
+  for the initial value; only the `create` routine will be called.
+
+  Note: The `set` callback function may be useful to range
+  check the value being set for the property or may perform some
+  transformation or translation of the value set. The `get`
+  callback would then reverse the transformation or translation.
+  A single `get` or `set` callback could handle multiple
+  properties by performing different actions based on the property
+  name or other properties in the property list.
+
+  The `get` routine is called when a value is retrieved from a
+  property value. The #H5P_prp_get_func_t callback function is
+  defined as follows:
+
+  this H5P_prp_cb2_t_snip
+
+  The parameters to the callback function are defined as follows:
+
+  <table>
+  <tr>
+  <td>`hid_t` `prop_id`</td>
+  <td>IN: The identifier of the property list being
+  queried</td>
+  </tr>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property being queried</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void * value}</td>
+  <td>IN/OUT: The value of the property being returned</td>
+  </tr>
+  </table>
+
+  The `get` routine may modify the value to be returned from the
+  query and those changes will be returned to the calling routine.
+  If the `set` routine returns a negative value, the query
+  routine returns an error value.
+
+  The `prp_del` routine is called when a property is being
+  deleted from a property list. The #H5P_prp_delete_func_t
+  callback function is defined as follows:
+
+  this H5P_prp_cb2_t_snip
+
+  The parameters to the callback function are defined as follows:
+
+  <table>
+  <tr>
+  <td>`hid_t` `prop_id`</td>
+  <td>IN: The identifier of the property list the property is
+  being deleted from</td>
+  </tr>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property in the list</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void * value}</td>
+  <td>IN: The value for the property being deleted</td>
+  </tr>
+  </table>
+
+  The `prp_del` routine may modify the value passed in, but the
+  value is not used by the library when the `prp_del` routine
+  returns. If the `prp_del` routine returns a negative value,
+  the property list  delete routine returns an error value but
+  the property is still deleted.
+
+  The `copy` routine is called when a new property list with
+  this property is being created through a `copy` operation.
+  The #H5P_prp_copy_func_t callback function is defined as follows:
+
+  this H5P_prp_cb1_t_snip
+
+  The parameters to the callback function are defined as follows:
+
+  <table>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property being copied</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void * value}</td>
+  <td>IN/OUT: The value for the property being copied</td>
+  </tr>
+  </table>
+
+  The `copy` routine may modify the value to be set and those
+  changes will be stored as the new value of the property. If
+  the `copy` routine returns a negative value, the new
+  property value is not copied into the property and the `copy`
+  routine returns an error value.
+
+  The `compare` routine is called when a property list with this
+  property is compared to another property list with the same
+  property. The #H5P_prp_compare_func_t callback function is
+  defined as follows:
+
+  this H5P_prp_compare_func_t_snip
+
+  The parameters to the callback function are defined as follows:
+
+  <table>
+  <tr>
+  <td>\TText{const void * value1}</td>
+  <td>IN: The value of the first property to compare</td>
+  </tr>
+  <tr>
+  <td>\TText{const void * value2}</td>
+  <td>IN: The value of the second property to compare</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  </table>
+
+  The `compare` routine may not modify the values. The `compare`
+  routine should return a positive value if `value1` is greater
+  than `value2`, a negative value if `value2` is greater than
+  value1 and zero if `value1` and `value2` are equal.
+
+  The `close` routine is called when a property list with this
+  property is being closed. The #H5P_prp_close_func_t callback
+  function is defined as follows:
+
+  this H5P_prp_cb1_t_snip
+
+  The parameters to the callback function are defined as follows:
+
+  <table>
+  <tr>
+  <td>\TText{const char * name}</td>
+  <td>IN: The name of the property in the list</td>
+  </tr>
+  <tr>
+  <td>\TText{size_t size}</td>
+  <td>IN: The size of the property in bytes</td>
+  </tr>
+  <tr>
+  <td>\TText{void * value}</td>
+  <td>IN: The value for the property being closed</td>
+  </tr>
+  </table>
+
+  The `close` routine may modify the value passed in, but the
+  value is not used by the library when the `close` routine returns.
+  If the `close` routine returns a negative value, the property
+  list close routine returns an error value but the property list is
+  still closed.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pregister2
+  PURPOSE
+  Routine to register a new property in a property list class.
+
+  USAGE
+  herr_t H5Pregister2(class, name, size, default, prp_create, prp_set, prp_get, prp_close)
+  hid_t class;            IN: Property list class to close
+  const char *name;       IN: Name of property to register
+  size_t size;            IN: Size of property in bytes
+  void *def_value;        IN: Pointer to buffer containing default value
+  for property in newly created property lists
+  H5P_prp_create_func_t prp_create;   IN: Function pointer to property
+  creation callback
+  H5P_prp_set_func_t prp_set; IN: Function pointer to property set callback
+  H5P_prp_get_func_t prp_get; IN: Function pointer to property get callback
+  H5P_prp_delete_func_t prp_delete; IN: Function pointer to property delete callback
+  H5P_prp_copy_func_t prp_copy; IN: Function pointer to property copy callback
+  H5P_prp_compare_func_t prp_cmp; IN: Function pointer to property compare callback
+  H5P_prp_close_func_t prp_close; IN: Function pointer to property close
+  callback
+  RETURNS
+  Returns non-negative on success, negative on failure.
+
+  DESCRIPTION
+  Registers a new property with a property list class. The property will
+  exist in all property list objects of that class after this routine is
+  finished. The name of the property must not already exist.
+
+  The default
+  property value must be provided and all new property lists created with this
+  property will have the property value set to the default provided. Any of
+  the callback routines may be set to NULL if they are not needed.
+
+  Zero-sized properties are allowed and do not store any data in the
+  property list.  These may be used as flags to indicate the presence or
+  absence of a particular piece of information.  The 'default' pointer for a
+  zero-sized property may be set to NULL.  The property 'create' & 'close'
+  callbacks are called for zero-sized properties, but the 'set' and 'get'
+  callbacks are never called.
+
+  The 'create' callback is called when a new property list with this
+  property is being created.
+
+  H5P_prp_create_func_t is defined as:
+  typedef herr_t (*H5P_prp_create_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *initial_value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being created.
+  const char *name;   IN: The name of the property being modified.
+  size_t size;        IN: The size of the property value
+  void *initial_value; IN/OUT: The initial value for the property being created.
+  (The 'default' value passed to H5Pregister2)
+  The 'create' routine may modify the value to be set and those changes will
+  be stored as the initial value of the property.
+
+  If the 'create' routine
+  returns a negative value, the new property value is not copied into the
+  property and the property list creation routine returns an error value.
+
+  The 'set' callback is called before a new value is copied into the
+  property. H5P_prp_set_func_t is defined as:
+  typedef herr_t (*H5P_prp_set_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being modified.
+  const char *name;   IN: The name of the property being modified.
+  size_t size;        IN: The size of the property value
+  void *new_value;    IN/OUT: The value being set for the property.
+
+  The 'set' routine may modify the value to be set and those changes will be
+  stored as the value of the property. If the 'set' routine returns a
+  negative value, the new property value is not copied into the property and
+  the property list set routine returns an error value.
+
+  The 'get' callback is called before a value is retrieved from the
+  property. H5P_prp_get_func_t is defined as:
+  typedef herr_t (*H5P_prp_get_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list being queried.
+  const char *name;   IN: The name of the property being queried.
+  size_t size;        IN: The size of the property value
+  void *value;        IN/OUT: The value being retrieved for the property.
+
+  The 'get' routine may modify the value to be retrieved and those changes
+  will be returned to the calling function. If the 'get' routine returns a
+  negative value, the property value is returned and the property list get
+  routine returns an error value.
+
+  The 'delete' callback is called when a property is deleted from a
+  property list. H5P_prp_delete_func_t is defined as:
+  typedef herr_t (*H5P_prp_delete_func_t)(hid_t prop_id, const char *name,
+  size_t size, void *value);
+  where the parameters to the callback function are:
+  hid_t prop_id;      IN: The ID of the property list the property is deleted from.
+  const char *name;   IN: The name of the property being deleted.
+  size_t size;        IN: The size of the property value
+  void *value;        IN/OUT: The value of the property being deleted.
+
+  The 'delete' routine may modify the value passed in, but the value is not
+  used by the library when the 'delete' routine returns. If the
+  'delete' routine returns a negative value, the property list deletion
+  routine returns an error value but the property is still deleted.
+
+  The 'copy' callback is called when a property list with this
+  property is copied. H5P_prp_copy_func_t is defined as:
+  typedef herr_t (*H5P_prp_copy_func_t)(const char *name, size_t size,
+  void *value);
+  where the parameters to the callback function are:
+  const char *name;   IN: The name of the property being copied.
+  size_t size;        IN: The size of the property value
+  void *value;        IN: The value of the property being copied. The 'copy' routine may modify the value to be copied and those changes will be
+  stored as the value of the property.
+
+  If the 'copy' routine returns a
+  negative value, the new property value is not copied into the property and
+  the property list copy routine returns an error value.
+
+  The 'compare' callback is called when a property list with this
+  property is compared to another property list. H5P_prp_compare_func_t is
+  defined as:
+  typedef int (*H5P_prp_compare_func_t)( void *value1, void *value2,
+  size_t size);
+  where the parameters to the callback function are:
+  const void *value1; IN: The value of the first property being compared.
+  const void *value2; IN: The value of the second property being compared.
+  size_t size;        IN: The size of the property value
+  The 'compare' routine may not modify the values to be compared.
+
+  The
+  'compare' routine should return a positive value if VALUE1 is greater than
+  VALUE2, a negative value if VALUE2 is greater than VALUE1 and zero if VALUE1
+  and VALUE2 are equal.
+
+  The 'close' callback is called when a property list with this
+  property is being destroyed. H5P_prp_close_func_t is defined as:
+  typedef herr_t (*H5P_prp_close_func_t)(const char *name, size_t size,
+  void *value);
+  where the parameters to the callback function are:
+  const char *name;   IN: The name of the property being closed.
+  size_t size;        IN: The size of the property value
+  void *value;        IN: The value of the property being closed. The 'close' routine may modify the value passed in, but the value is not
+  used by the library when the 'close' routine returns.
+
+  If the
+  'close' routine returns a negative value, the property list close
+  routine returns an error value but the property list is still closed.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  The 'set' callback function may be useful to range check the value being
+  set for the property or may perform some transformation/translation of the
+  value set.  The 'get' callback would then [probably] reverse the
+  transformation, etc.  A single 'get' or 'set' callback could handle
+  multiple properties by performing different actions based on the property
+  name or other properties in the property list.
+
+  I would like to say "the property list is not closed" when a 'close'
+  routine fails, but I don't think that's possible due to other properties in
+  the list being successfully closed & removed from the property list.  I
+  suppose that it would be possible to just remove the properties which have
+  successful 'close' callbacks, but I'm not happy with the ramifications
+  of a mangled, un-closable property list hanging around...  Any comments? -QAK
+
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5P.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-402)
 
   Source: [H5P.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L247) · [H5Ppublic.h:1616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1616)
@@ -6298,6 +15530,41 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Premove(input_plist_id input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a `close` callback exists for the removed property, it
+  will be called before the property is released.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Premove
+  PURPOSE
+  Routine to remove a property from a property list. USAGE
+  herr_t H5Premove(plist_id, name)
+  hid_t plist_id;         IN: Property list to modify
+  const char *name;       IN: Name of property to remove
+  RETURNS
+  Returns non-negative on success, negative on failure. DESCRIPTION
+  Removes a property from a property list.
+
+  Both properties which were
+  in existence when the property list was created (i.e. properties registered
+  with H5Pregister2) and properties added to the list after it was created
+  (i.e. added with H5Pinsert2) may be removed from a property list. Properties do not need to be removed a property list before the list itself
+  is closed, they will be released automatically when H5Pclose is called. The 'close' callback for this property is called before the property is
+  release, if the callback exists.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5P.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1295)
 
   Source: [H5P.c:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5P.c#L1268) · [H5Ppublic.h:1897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L1897)
@@ -6317,6 +15584,52 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset(input_plist_id input_name input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The property name must exist or this routine will fail.
+
+  If the `set` callback routine returns an error, the property
+  value will not be modified.
+
+  This routine may not be called for zero-sized properties and
+  will return an error in that case.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Pset
+  PURPOSE
+  Routine to set a property's value in a property list. USAGE
+  herr_t H5Pset(plist_id, name, value)
+  hid_t plist_id;         IN: Property list to find property in
+  const char *name;       IN: Name of property to set
+  void *value;            IN: Pointer to the value for the property
+  RETURNS
+  Returns non-negative on success, negative on failure. DESCRIPTION
+  Sets a new value for a property in a property list.
+
+  The property name
+  must exist or this routine will fail. If there is a 'set' callback routine
+  registered for this property, the 'value' will be passed to that routine and
+  any changes to the 'value' will be used when setting the property value. The information pointed at by the 'value' pointer (possibly modified by the
+  'set' callback) is copied into the property list value and may be changed
+  by the application making the H5Pset call without affecting the property
+  value.
+
+  If the 'set' callback routine returns an error, the property value will
+  not be modified.  This routine may not be called for zero-sized properties
+  and will return an error in that case.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5P.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-643)
 
@@ -6342,6 +15655,41 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_dataset_io_hyperslab_selection(input_plist_id input_rank input_op input_start input_stride input_count input_block)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  rank is the dimensionality of the selection and determines
+  the size of the `start`, `stride`, `count`, and `block` arrays.
+  rank must be between 1 and #H5S_MAX_RANK, inclusive.
+
+  The `op`, `start`, `stride`, `count`, and `block` parameters
+  behave identically to their behavior for H5Sselect_hyperslab(),
+  please see the documentation for that routine for details about
+  their use.
+
+  -------------------------------------------------------------------------
+  Function:	H5Pset_dataset_io_hyperslab_selection
+
+  Purpose:	H5Pset_dataset_io_hyperslab_selection() is designed to be used
+  in conjunction with using H5S_PLIST for the file dataspace
+  ID when making a call to H5Dread() or H5Dwrite().  When used
+  with H5S_PLIST, the selection created by one or more calls to
+  this routine is used for determining which dataset elements to
+  access.
+
+  'rank' is the dimensionality of the selection and determines
+  the size of the 'start', 'stride', 'count', and 'block' arrays.
+  'rank' must be between 1 and H5S_MAX_RANK, inclusive.
+
+  The 'op', 'start', 'stride', 'count', and 'block' parameters
+  behave identically to their behavior for H5Sselect_hyperslab(),
+  please see the documentation for that routine for details about
+  their use.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5Pdxpl.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdxpl.c&lang=en#line-2259)
 
   Source: [H5Pdxpl.c:2235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pdxpl.c#L2235) · [H5Ppublic.h:8535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L8535)
@@ -6365,6 +15713,33 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_evict_on_close(input_fapl_id input_evict_on_close)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function only applies to file access property lists.
+
+  The default library behavior is to not evict on object or file
+  close.
+
+  When applied to a file access property list, any subsequently opened
+  object will inherit the "evict on close" property and will have
+  its metadata evicted when the object is closed.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_evict_on_close
+
+  Purpose:     Sets the evict_on_close property value.
+
+  When this property is set, closing an HDF5 object will
+  cause the object's metadata cache entries to be flushed
+  and evicted from the cache.
+
+  Currently only implemented for datasets.
+
+  since: 1.10.1
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:4929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-4929)
 
@@ -6390,6 +15765,42 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_gc_references(input_fapl_id input_gc_ref)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Dataset region references and other reference types use space in an
+  HDF5 file's global heap. If garbage collection is on and the user
+  passes in an uninitialized value in a reference structure, the heap
+  might get corrupted. When garbage collection is off, however, and
+  the user reuses a reference, the previous heap block will be
+  orphaned and not returned to the free heap space.
+
+  When garbage collection is on, the user must initialize the
+  reference structures to 0 or risk heap corruption.
+
+  The default value for garbage collecting references is off.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_gc_references
+
+  Purpose:    Sets the flag for garbage collecting references for the file.
+  Dataset region references (and other reference types
+  probably) use space in the file heap.  If garbage collection
+  is on and the user passes in an uninitialized value in a
+  reference structure, the heap might get corrupted.  When
+  garbage collection is off however and the user reuses a
+  reference, the previous heap block will be orphaned and not
+  returned to the free heap space.  When garbage collection is
+  on, the user must initialize the reference structures to 0 or
+  risk heap corruption.
+
+  Default value for garbage collecting references is off, just
+  to be on the safe side.
+
+  since: 1.2.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2421)
 
   Source: [H5Pfapl.c:2399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L2399) · [H5Ppublic.h:4907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L4907)
@@ -6412,6 +15823,27 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_map_iterate_hints
+
+  Purpose:     H5Pset_map_iterate_hints adjusts the behavior of
+  H5Miterate when prefetching keys for iteration. The
+  KEY_PREFETCH_SIZE parameter specifies the number of keys
+  to prefetch at a time during iteration. The KEY_ALLOC_SIZE
+  parameter specifies the initial size of the buffer
+  allocated to hold these prefetched keys. If this buffer is
+  too small it will be reallocated to a larger size, though
+  this may result in an additional I/O.
+
+  Move to DAOS VOL code? DSINC
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5Pmapl.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pmapl.c&lang=en#line-151)
 
@@ -6437,6 +15869,29 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_mdc_config(input_plist_id input_config_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Pset_mdc_config() attempts to set the initial metadata cache
+  configuration to the supplied value.  It will fail if an invalid
+  configuration is detected.  This configuration is used when the file
+  is opened.
+
+  See the overview of the metadata cache in the special topics section
+  of the user manual for details on what is being configured. If you
+  have not read and understood that documentation, you really should
+  not be using this API call.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_mdc_config
+
+  Purpose:    Set the initial metadata cache resize configuration in the
+  target FAPL.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2326)
 
   Source: [H5Pfapl.c:2315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L2315) · [H5Ppublic.h:5148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5148)
@@ -6460,6 +15915,50 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_mdc_image_config(input_plist_id input_config_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  #H5AC_cache_image_config_t is defined as follows:
+  H5ACpublic.h H5AC_cache_image_config_t_snip
+  \click4more
+
+  Limitations: While it is an obvious error to request a cache image when
+  opening the file read only, it is not in general possible to test for
+  this error in the H5Pset_mdc_image_config() call. Rather than fail the
+  subsequent file open, the library silently ignores the file image
+  request in this case.\n It is also an error to request a cache image on
+  a file that does not support superblock extension messages (i.e. a
+  superblock version less than 2). As above, it is not always possible to
+  detect this error in the H5Pset_mdc_image_config() call, and thus the
+  request for a cache image will fail silently in this case as well.\n
+  Creation of cache images is currently disabled in parallel -- as above,
+  any request for a cache image in this context will fail silently.\n
+  Files with cache images may be read in parallel applications, but note
+  that the load of the cache image is a collective operation triggered by
+  the first operation that accesses metadata after file open (or, if
+  persistent free space managers are enabled, on the first allocation or
+  deallocation of file space, or read of file space manager status,
+  whichever comes first). Thus the parallel process may deadlock if any
+  process does not participate in this access.\n
+  In long sequences of file  closes and opens, infrequently accessed
+  metadata can accumulate in the cache image to the point where the cost
+  of storing and restoring this metadata exceeds the benefit of retaining
+  frequently used metadata in the cache image. When implemented, the
+  #H5AC_cache_image_config_t::entry_ageout should address this problem. In
+  the interim, not requesting a cache image every n file close/open cycles
+  may be an acceptable work around. The choice of `n` will be driven by
+  application behavior, but \TText{n = 10} seems a good starting point.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_mdc_image_config
+
+  Purpose:    Set the initial metadata cache image configuration in the
+  target FAPL.
+
+  since: 1.10.1
+
+  </details>
 
   **C implementation:** [H5Pfapl.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-2242)
 
@@ -6485,6 +15984,40 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_mdc_log_options(input_plist_id input_is_enabled input_location input_start_on_access)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Due to the complexity of the cache, a trace/logging feature has
+  been created that can be used by HDF5 developers for debugging and
+  performance analysis. The functions that control this functionality
+  will normally be of use to a very limited number of developers
+  outside of The HDF Group. The functions have been documented to
+  help users create logs that can be sent with bug reports.
+
+  Control of the log functionality is straightforward. Logging is
+  enabled via the H5Pset_mdc_log_options() function,
+  which will modify the file access property list used to open or
+  create a file. This function has a flag that determines whether
+  logging begins at file open or starts in a paused state. Log
+  messages can then be controlled via the H5Fstart_mdc_logging()
+  and H5Fstop_mdc_logging() function.
+
+  H5Pget_mdc_log_options() can be used to examine a file access
+  property list, and H5Fget_mdc_logging_status() will return the
+  current state of the logging flags.
+
+  The log format is described in [ Metadata Cache Logging ]
+  (https://\DOCURL/advanced_topics/FineTuningMetadataCache.md).
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_mdc_log_options
+
+  Purpose:    Set metadata cache log options.
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:4626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-4626)
 
   Source: [H5Pfapl.c:4616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L4616) · [H5Ppublic.h:5178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5178)
@@ -6509,6 +16042,18 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_mpi_params(input_fapl_id input_comm input_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_mpi_params
+
+  Purpose:     Set the MPI communicator and info
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5Pfapl.c:5325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pfapl.c&lang=en#line-5325)
 
   Source: [H5Pfapl.c:5315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pfapl.c#L5315) · [H5Ppublic.h:5675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L5675)
@@ -6530,6 +16075,18 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Pset_nbit(input_plist_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_nbit
+
+  Purpose:     Sets nbit filter for a dataset creation property list
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Pdcpl.c:2982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pdcpl.c&lang=en#line-2982)
 
@@ -6555,6 +16112,43 @@ A property list configures creation, access or data transfer. Choose its class, 
   document\hdf5\hdf5\H5Pset_obj_track_times(input_plist_id input_track_times)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `track_times` is set to 1, time data will be recorded. If
+  track_times is set to 0, time data will not be recorded.
+
+  Time data can be retrieved with H5Oget_info(), which will
+  return it in the #H5O_info_t struct.
+
+  If times are not tracked, they will be reported as follows when queried:
+  { 12:00 AM UDT, Jan. 1, 1970}
+
+  That date and time are commonly used to represent the beginning of the UNIX epoch.
+
+  -------------------------------------------------------------------------
+  Function:    H5Pset_obj_track_times
+
+  Purpose:     Set whether the birth, access, modification & change times for
+  an object are stored.
+
+  Birth time is the time the object was created.  Access time is
+  the last time that metadata or raw data was read from this
+  object.  Modification time is the last time the data for
+  this object was changed (either writing raw data to a dataset
+  or inserting/modifying/deleting a link in a group).  Change
+  time is the last time the metadata for this object was written
+  (adding/modifying/deleting an attribute on an object, extending
+  the size of a dataset, etc).
+
+  If these times are not tracked, they will be reported as
+  12:00 AM UDT, Jan. 1, 1970 (i.e. 0 seconds past the UNIX
+  epoch) when queried.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5Pocpl.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Pocpl.c&lang=en#line-378)
 
   Source: [H5Pocpl.c:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Pocpl.c#L354) · [H5Ppublic.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ppublic.h#L2805)
@@ -6574,6 +16168,35 @@ A property list configures creation, access or data transfer. Choose its class, 
   ```lm2
   document\hdf5\hdf5\H5Punregister(input_pclass_id input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Punregister
+  PURPOSE
+  Routine to remove a property from a property list class. USAGE
+  herr_t H5Punregister(pclass_id, name)
+  hid_t pclass_id;         IN: Property list class to modify
+  const char *name;       IN: Name of property to remove
+  RETURNS
+  Returns non-negative on success, negative on failure. DESCRIPTION
+  Removes a property from a property list class.
+
+  Future property lists
+  created of that class will not contain this property. Existing property lists
+  which still use the default value for this property will have this property removed. Existing property lists which have modified this property will not be affected.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5P.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5P.c&lang=en#line-1414)
 

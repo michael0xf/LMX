@@ -60,6 +60,14 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
   db\flash\flashdb\fdb_kv_get(input_db input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: this function is NOT supported reentrant
+  note: this function is DEPRECATED
+
+  </details>
+
   **C implementation:** [fdb_kvdb.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-792)
 
   Source: [fdb_kvdb.c:781](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L781) · [flashdb.h:50](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L50)
@@ -238,6 +246,14 @@ Keys are updated with values or blobs. Log records have a separate status that c
   db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a string KV. If it value is NULL, delete it.
+  If not find it in flash, then create it.
+
+  </details>
+
   **C implementation:** [fdb_kvdb.c:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1431)
 
   Source: [fdb_kvdb.c:1421](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1421) · [flashdb.h:48](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L48)
@@ -359,6 +375,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Make a blob object.
+
+  </details>
+
   **C implementation:** [fdb_utils.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-221)
 
   Source: [fdb_utils.c:212](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_utils.c#L212) · [flashdb.h:44](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L44)
@@ -378,6 +401,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   ```lm2
   db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calculate the CRC32 value of a memory buffer.
+
+  </details>
 
   **C implementation:** [fdb_utils.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-77)
 
@@ -515,6 +545,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The KV database initialization.
+
+  </details>
+
   **C implementation:** [fdb_kvdb.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1811)
 
   Source: [fdb_kvdb.c:1800](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1800) · [flashdb.h:33](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L33)
@@ -593,6 +630,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   db\flash\flashdb\fdb_tsl_append(input_db input_blob)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Append a new log to TSDB.
+
+  </details>
+
   **C implementation:** [fdb_tsdb.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-509)
 
   Source: [fdb_tsdb.c:501](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_tsdb.c#L501) · [flashdb.h:61](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L61)
@@ -630,6 +674,13 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
   ```lm2
   db\flash\flashdb\fdb_tsl_clean(input_db)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: It's DANGEROUS. This operation is not reversible.
+
+  </details>
 
   **C implementation:** [fdb_tsdb.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-926)
 

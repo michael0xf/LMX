@@ -85,6 +85,27 @@ Assertion-report, default-handler and platform-name queries take no arguments.
 
   Calling `run` yields a `SDL_AssertionHandler` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns the function pointer that is called when an assertion is
+  triggered. This is either the value last passed to
+  SDL_SetAssertionHandler(), or if no application-specified function is set,
+  is equivalent to calling SDL_GetDefaultAssertionHandler().
+
+  The parameter `puserdata` is a pointer to a void*, which will store the
+  "userdata" pointer that was passed to SDL_SetAssertionHandler(). This value
+  will always be NULL for the default handler. If you don't care about this
+  data, it is safe to pass a NULL pointer to this function to ignore it.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetAssertionHandler
+
+  </details>
+
   **C implementation:** [SDL_assert.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=en#line-435)
 
   Source: [SDL_assert.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L627) · [SDL_assert.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L650)
@@ -108,6 +129,35 @@ Assertion-report, default-handler and platform-name queries take no arguments.
   ui\sdl\GetAssertionReport()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function gets all assertions triggered since the last call to
+  SDL_ResetAssertionReport(), or the start of the program.
+
+  The proper way to examine this data looks something like this:
+
+  ```c
+  const SDL_AssertData *item = SDL_GetAssertionReport();
+  while (item) {
+  printf("'%s', %s (%s:%d), triggered %u times, always ignore: %s.\\n",
+  item->condition, item->function, item->filename,
+  item->linenum, item->trigger_count,
+  item->always_ignore ? "yes" : "no");
+  item = item->next;
+  }
+  ```
+
+  threadsafety: This function is not thread safe. Other threads calling
+  SDL_ResetAssertionReport() simultaneously, may render the
+  returned pointer invalid.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ResetAssertionReport
+
+  </details>
+
   **C implementation:** [SDL_assert.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=en#line-411)
 
   Source: [SDL_assert.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L652) · [SDL_assert.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L684)
@@ -129,6 +179,22 @@ Assertion-report, default-handler and platform-name queries take no arguments.
   ui\sdl\GetDefaultAssertionHandler()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns the function pointer that is called by default when an
+  assertion is triggered. This is an internal function provided by SDL, that
+  is used for assertions when SDL_SetAssertionHandler() hasn't been used to
+  provide a different function.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetAssertionHandler
+
+  </details>
+
   **C implementation:** [SDL_assert.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=en#line-430)
 
   Source: [SDL_assert.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L608) · [SDL_assert.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L625)
@@ -149,6 +215,25 @@ Assertion-report, default-handler and platform-name queries take no arguments.
   ```lm2
   ui\sdl\GetPlatform()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Here are the names returned for some (but not all) supported platforms:
+
+  - "Windows"
+  - "macOS"
+  - "Linux"
+  - "iOS"
+  - "Android"
+
+  Get the name of the platform
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-761)
 
@@ -237,6 +322,34 @@ The following methods operate on the selected family’s state and data.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open a URL in a separate, system-provided application. How this works will
+  vary wildly depending on the platform. This will likely launch what makes
+  sense to handle a specific URL's protocol (a web browser for `http://`,
+  etc), but it might also be able to launch file managers for directories and
+  other things.
+
+  What happens when you open a URL varies wildly as well: your game window
+  may lose focus (and may or may not lose focus if your game was fullscreen
+  or grabbing input at the time). On mobile devices, your app will likely
+  move to the background or your process might be paused. Any given platform
+  may or may not handle a given URL.
+
+  If this is unimplemented (or simply unavailable) for a platform, this will
+  fail with an error. A successful result does not mean the URL loaded, just
+  that we launched _something_ to handle it (or at least believe we did).
+
+  All this to say: this function can be useful, but you should definitely
+  test it on every platform you target.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_url.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmisc%2FSDL_url.c&lang=en#line-25)
 
   Source: [SDL_misc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_misc.h#L41) · [SDL_misc.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_misc.h#L72)
@@ -256,6 +369,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\sdl\ReportAssertion(input_data input_func input_file input_line)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use the SDL_assert macros instead.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_assert.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=en#line-317)
 
@@ -374,6 +498,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk__next(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:19924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19924)
 
@@ -505,6 +638,18 @@ The following methods operate on the selected family’s state and data.
   ui\nuklear\nk_clear(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This includes mostly garbage collector tasks like removing windows or table
+  not called and therefore used anymore.
+
+  ```c
+  void nk_clear(struct nk_context *ctx);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:19702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19702)
 
   Source: [nuklear.h:667](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L667) · [nuklear.h:680](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L680)
@@ -532,6 +677,19 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The vertex format as well as some other configuration values have to be
+  configured by filling out a `nk_convert_config` struct.
+
+  ```c
+  nk_flags nk_convert(struct nk_context *ctx, struct nk_buffer *cmds,
+  struct nk_buffer *vertices, struct nk_buffer *elements, const struct nk_convert_config*);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:11031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-11031)
 
@@ -699,6 +857,24 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
   ui\sdl\ResetAssertionReport()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will clear the list of all assertions triggered up to that
+  point. Immediately following this call, SDL_GetAssertionReport will return
+  no items. In addition, any previously-triggered assertions will be reset to
+  a trigger_count of zero, and their always_ignore state will be false.
+
+  threadsafety: This function is not thread safe. Other threads triggering an
+  assertion, or simultaneously calling this function may cause
+  memory leaks or crashes.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetAssertionReport
+
+  </details>
+
   **C implementation:** [SDL_assert.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=en#line-416)
 
   Source: [SDL_assert.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L686) · [SDL_assert.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L702)
@@ -817,6 +993,18 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
   ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  nk_bool nk_init(struct nk_context *ctx, const struct nk_allocator *alloc, const struct nk_user_font *font);
+  ```
+
+  Parameter   | Description
+  ------------|---------------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:19658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19658)
 
   Source: [nuklear.h:627](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L627) · [nuklear.h:645](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L645)
@@ -836,6 +1024,18 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
   ```lm2
   ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The first buffer is for allocating draw commands while the second buffer is
+  used for allocating windows, panels and state tables.
+
+  ```c
+  nk_bool nk_init_custom(struct nk_context *ctx, struct nk_buffer *cmds, struct nk_buffer *pool, const struct nk_user_font *font);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:19637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19637)
 
@@ -871,6 +1071,18 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  nk_bool nk_init_default(struct nk_context *ctx, const struct nk_user_font *font);
+  ```
+
+  Parameter   | Description
+  ------------|---------------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:19616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19616)
 
   Source: [nuklear.h:584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L584) · [nuklear.h:600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L600)
@@ -890,6 +1102,20 @@ ResetAssertionReport takes no arguments and clears the accumulated assertion rep
   ```lm2
   ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  nk_bool nk_init_fixed(struct nk_context *ctx, void *memory, nk_size size, const struct nk_user_font *font);
+  ```
+
+  warning: Make sure the passed memory block is aligned correctly for `nk_draw_commands`.
+
+  Parameter   | Description
+  ------------|--------------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:19626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19626)
 
@@ -917,6 +1143,27 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\sdl\SetAssertionHandler(input_handler input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function allows an application to show its own assertion UI and/or
+  force the response to an assertion failure. If the application doesn't
+  provide this, SDL will try to do the right thing, popping up a
+  system-specific GUI dialog, and probably minimizing any fullscreen windows.
+
+  This callback may fire from any thread, but it runs wrapped in a mutex, so
+  it will only fire from one thread at a time.
+
+  This callback is NOT reset to SDL's internal handler upon SDL_Quit()!
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetAssertionHandler
+
+  </details>
 
   **C implementation:** [SDL_assert.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=en#line-400)
 
@@ -948,6 +1195,15 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_set_user_data(struct nk_context *ctx, nk_handle data);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:19671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19671)
 
@@ -1001,6 +1257,15 @@ Arg1 is buffer b for nk_buffer_free or context ctx for nk_free. The correspondin
   ```
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `nk_free`.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_free(struct nk_context *ctx);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:19680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19680)
 
@@ -1180,6 +1445,15 @@ The following methods operate on the selected family’s state and data.
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  const struct nk_command* nk__begin(struct nk_context*);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:19902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19902)
 
   Source: [nuklear.h:1226](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1226) · [nuklear.h:1239](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1239)
@@ -1220,6 +1494,18 @@ The following methods operate on the selected family’s state and data.
   ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  nk_bool nk_begin(struct nk_context *ctx, const char *title, struct nk_rect bounds, nk_flags flags);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:20913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-20913)
 
   Source: [nuklear.h:1539](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1539) · [nuklear.h:1559](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1559)
@@ -1240,6 +1526,18 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  nk_bool nk_begin_titled(struct nk_context *ctx, const char *name, const char *title, struct nk_rect bounds, nk_flags flags);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:20919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-20919)
 
@@ -1273,6 +1571,18 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk_end(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_end(struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21074)
 
@@ -1313,6 +1623,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:23535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23535)
 
@@ -1372,6 +1690,14 @@ The following methods operate on the selected family’s state and data.
   ui\nuklear\nk_group_end(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:23540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23540)
 
   Source: [nuklear.h:2920](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2920) · [nuklear.h:2931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2931)
@@ -1390,6 +1716,15 @@ The following methods operate on the selected family’s state and data.
   ui\nuklear\nk_input_begin(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_input_begin(struct nk_context*);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:18290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18290)
 
   Source: [nuklear.h:835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L835) · [nuklear.h:846](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L846)
@@ -1407,6 +1742,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk_input_end(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_input_end(struct nk_context *ctx);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:18310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18310)
 
@@ -1578,6 +1922,14 @@ The following methods operate on the selected family’s state and data.
   ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21380)
 
   Source: [nuklear.h:2086](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2086) · [nuklear.h:2100](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2100)
@@ -1595,6 +1947,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21398)
 
@@ -1617,6 +1977,18 @@ The following methods operate on the selected family’s state and data.
   ui\nuklear\nk_window_find(input_ctx input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  struct nk_window *nk_window_find(struct nk_context *ctx, const char *name);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21317)
 
   Source: [nuklear.h:1600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1600) · [nuklear.h:1616](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1616)
@@ -1635,6 +2007,14 @@ The following methods operate on the selected family’s state and data.
   ui\nuklear\nk_window_show(input_ctx input_name input_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21406)
 
   Source: [nuklear.h:2119](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2119) · [nuklear.h:2132](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2132)
@@ -1652,6 +2032,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21423)
 
@@ -1767,6 +2155,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\nuklear\nk_window_get_content_region(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+
+  ```c
+  struct nk_rect nk_window_get_content_region(struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21132)
 
   Source: [nuklear.h:1733](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1733) · [nuklear.h:1752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1752)
@@ -1791,6 +2193,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\nuklear\nk_window_get_content_region_max(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+
+  ```c
+  struct nk_vec2 nk_window_get_content_region_max(struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21149)
 
   Source: [nuklear.h:1775](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1775) · [nuklear.h:1794](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1794)
@@ -1811,6 +2227,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\nuklear\nk_window_get_content_region_min(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+
+  ```c
+  struct nk_vec2 nk_window_get_content_region_min(struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21140)
 
@@ -1833,6 +2263,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\nuklear\nk_window_get_height(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+  ```c
+  float nk_window_get_height(const struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21124)
 
@@ -1868,6 +2312,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+  ```c
+  float nk_window_get_width(const struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21116)
 
   Source: [nuklear.h:1675](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1675) · [nuklear.h:1691](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1691)
@@ -1889,6 +2347,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\nuklear\nk_window_has_focus(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+  ```c
+  nk_bool nk_window_has_focus(const struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21199)
 
   Source: [nuklear.h:1853](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1853) · [nuklear.h:1869](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1869)
@@ -1908,6 +2380,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\nuklear\nk_window_is_active(input_ctx input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21302)
 
@@ -2011,6 +2491,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\nuklear\nk_window_is_hovered(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+  ```c
+  nk_bool nk_window_is_hovered(struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21208)
 
   Source: [nuklear.h:1871](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1871) · [nuklear.h:1887](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1887)
@@ -2066,6 +2560,14 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21432)
 
@@ -2129,6 +2631,14 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   ui\nuklear\nk_window_close(input_ctx input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21326)
 
@@ -2332,6 +2842,20 @@ The following methods operate on the selected family’s state and data.
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is basically a helper function to quickly push ASCII characters into
+  nuklear.
+
+  note: Stores up to NK_INPUT_MAX bytes between `nk_input_begin` and `nk_input_end`.
+
+  ```c
+  void nk_input_char(struct nk_context *ctx, char c);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:18405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18405)
 
   Source: [nuklear.h:908](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L908) · [nuklear.h:924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L924)
@@ -2350,6 +2874,15 @@ The following methods operate on the selected family’s state and data.
   ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:18337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18337)
 
   Source: [nuklear.h:862](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L862) · [nuklear.h:874](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L874)
@@ -2367,6 +2900,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_input_motion(struct nk_context *ctx, int x, int y);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:18325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18325)
 
@@ -2421,6 +2963,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Stores up to NK_INPUT_MAX bytes between `nk_input_begin` and `nk_input_end`.
+
+  ```c
+  void nk_input_unicode(struct nk_context*, nk_rune rune);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:18414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18414)
 
@@ -2670,6 +3223,47 @@ The following methods operate on the selected family’s state and data.
   ui\sdl\ShowFileDialogWithProperties(input_type input_callback input_userdata input_props)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These are the supported properties:
+
+  - `SDL_PROP_FILE_DIALOG_FILTERS_POINTER`: a pointer to a list of
+  SDL_DialogFileFilter structs, which will be used as filters for
+  file-based selections. Ignored if the dialog is an "Open Folder" dialog.
+  If non-NULL, the array of filters must remain valid at least until the
+  callback is invoked.
+  - `SDL_PROP_FILE_DIALOG_NFILTERS_NUMBER`: the number of filters in the
+  array of filters, if it exists.
+  - `SDL_PROP_FILE_DIALOG_WINDOW_POINTER`: the window that the dialog should
+  be modal for.
+  - `SDL_PROP_FILE_DIALOG_LOCATION_STRING`: the default folder or file to
+  start the dialog at.
+  - `SDL_PROP_FILE_DIALOG_MANY_BOOLEAN`: true to allow the user to select
+  more than one entry.
+  - `SDL_PROP_FILE_DIALOG_TITLE_STRING`: the title for the dialog.
+  - `SDL_PROP_FILE_DIALOG_ACCEPT_STRING`: the label that the accept button
+  should have.
+  - `SDL_PROP_FILE_DIALOG_CANCEL_STRING`: the label that the cancel button
+  should have.
+
+  Note that each platform may or may not support any of the properties.
+
+  threadsafety: This function should be called only from the main thread. The
+  callback may be invoked from the same thread or from a
+  different one, depending on the OS's constraints.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_FileDialogType
+  sa: SDL_DialogFileCallback
+  sa: SDL_DialogFileFilter
+  sa: SDL_ShowOpenFileDialog
+  sa: SDL_ShowSaveFileDialog
+  sa: SDL_ShowOpenFolderDialog
+
+  </details>
+
   **C implementation:** [SDL_dialog.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fdialog%2FSDL_dialog.c&lang=en#line-26)
 
   Source: [SDL_dialog.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L279) · [SDL_dialog.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L326)
@@ -2705,6 +3299,37 @@ The following methods operate on the selected family’s state and data.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If your needs aren't complex, it might be easier to use
+  SDL_ShowSimpleMessageBox.
+
+  This function should be called on the thread that created the parent
+  window, or on the main thread if the messagebox has no parent. It will
+  block execution of that thread until the user clicks a button or closes the
+  messagebox.
+
+  This function may be called at any time, even before SDL_Init(). This makes
+  it useful for reporting errors like a failure to create a renderer or
+  OpenGL context.
+
+  On X11, SDL rolls its own dialog box with X11 primitives instead of a
+  formal toolkit like GTK+ or Qt.
+
+  Note that if SDL_Init() would fail because there isn't any available video
+  target, this function is likely to fail for the same reasons. If this is a
+  concern, check the return value from this function and fall back to writing
+  to stderr if you can.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ShowSimpleMessageBox
+
+  </details>
+
   **C implementation:** [SDL_video.c:5975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5975)
 
   Source: [SDL_messagebox.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_messagebox.h#L141) · [SDL_messagebox.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_messagebox.h#L177)
@@ -2722,6 +3347,40 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\sdl\ShowOpenFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location input_allow_many)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is an asynchronous function; it will return immediately, and the
+  result will be passed to the callback.
+
+  The callback will be invoked with a null-terminated list of files the user
+  chose. The list will be empty if the user canceled the dialog, and it will
+  be NULL if an error occurred.
+
+  Note that the callback may be called from a different thread than the one
+  the function was invoked on.
+
+  Depending on the platform, the user may be allowed to input paths that
+  don't yet exist.
+
+  On Linux, dialogs may require XDG Portals, which requires DBus, which
+  requires an event-handling loop. Apps that do not use SDL to handle events
+  should add a call to SDL_PumpEvents in their main loop.
+
+  threadsafety: This function should be called only from the main thread. The
+  callback may be invoked from the same thread or from a
+  different one, depending on the OS's constraints.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DialogFileCallback
+  sa: SDL_DialogFileFilter
+  sa: SDL_ShowSaveFileDialog
+  sa: SDL_ShowOpenFolderDialog
+  sa: SDL_ShowFileDialogWithProperties
+
+  </details>
 
   **C implementation:** [SDL_dialog.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fdialog%2FSDL_dialog.c&lang=en#line-67)
 
@@ -2741,6 +3400,39 @@ The following methods operate on the selected family’s state and data.
   ui\sdl\ShowOpenFolderDialog(input_callback input_userdata input_window input_default_location input_allow_many)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is an asynchronous function; it will return immediately, and the
+  result will be passed to the callback.
+
+  The callback will be invoked with a null-terminated list of files the user
+  chose. The list will be empty if the user canceled the dialog, and it will
+  be NULL if an error occurred.
+
+  Note that the callback may be called from a different thread than the one
+  the function was invoked on.
+
+  Depending on the platform, the user may be allowed to input paths that
+  don't yet exist.
+
+  On Linux, dialogs may require XDG Portals, which requires DBus, which
+  requires an event-handling loop. Apps that do not use SDL to handle events
+  should add a call to SDL_PumpEvents in their main loop.
+
+  threadsafety: This function should be called only from the main thread. The
+  callback may be invoked from the same thread or from a
+  different one, depending on the OS's constraints.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DialogFileCallback
+  sa: SDL_ShowOpenFileDialog
+  sa: SDL_ShowSaveFileDialog
+  sa: SDL_ShowFileDialogWithProperties
+
+  </details>
+
   **C implementation:** [SDL_dialog.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fdialog%2FSDL_dialog.c&lang=en#line-112)
 
   Source: [SDL_dialog.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L217) · [SDL_dialog.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L260)
@@ -2758,6 +3450,39 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\sdl\ShowSaveFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is an asynchronous function; it will return immediately, and the
+  result will be passed to the callback.
+
+  The callback will be invoked with a null-terminated list of files the user
+  chose. The list will be empty if the user canceled the dialog, and it will
+  be NULL if an error occurred.
+
+  Note that the callback may be called from a different thread than the one
+  the function was invoked on.
+
+  The chosen file may or may not already exist.
+
+  On Linux, dialogs may require XDG Portals, which requires DBus, which
+  requires an event-handling loop. Apps that do not use SDL to handle events
+  should add a call to SDL_PumpEvents in their main loop.
+
+  threadsafety: This function should be called only from the main thread. The
+  callback may be invoked from the same thread or from a
+  different one, depending on the OS's constraints.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DialogFileCallback
+  sa: SDL_DialogFileFilter
+  sa: SDL_ShowOpenFileDialog
+  sa: SDL_ShowOpenFolderDialog
+  sa: SDL_ShowFileDialogWithProperties
+
+  </details>
 
   **C implementation:** [SDL_dialog.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fdialog%2FSDL_dialog.c&lang=en#line-90)
 
@@ -2779,6 +3504,43 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\sdl\ShowSimpleMessageBox(input_flags input_title input_message input_window)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If your needs aren't complex, this function is preferred over
+  SDL_ShowMessageBox.
+
+  `flags` may be any of the following:
+
+  - `SDL_MESSAGEBOX_ERROR`: error dialog
+  - `SDL_MESSAGEBOX_WARNING`: warning dialog
+  - `SDL_MESSAGEBOX_INFORMATION`: informational dialog
+
+  This function should be called on the thread that created the parent
+  window, or on the main thread if the messagebox has no parent. It will
+  block execution of that thread until the user clicks a button or closes the
+  messagebox.
+
+  This function may be called at any time, even before SDL_Init(). This makes
+  it useful for reporting errors like a failure to create a renderer or
+  OpenGL context.
+
+  On X11, SDL rolls its own dialog box with X11 primitives instead of a
+  formal toolkit like GTK+ or Qt.
+
+  Note that if SDL_Init() would fail because there isn't any available video
+  target, this function is likely to fail for the same reasons. If this is a
+  concern, check the return value from this function and fall back to writing
+  to stderr if you can.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ShowMessageBox
+
+  </details>
 
   **C implementation:** [SDL_video.c:6101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6101)
 
@@ -3609,6 +4371,17 @@ Operations transfer data between the application and the system clipboard.
   ui\sdl\ClearClipboardData()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetClipboardData
+
+  </details>
+
   **C implementation:** [SDL_clipboard.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-166)
 
   Source: [SDL_clipboard.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L257) · [SDL_clipboard.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L269)
@@ -3630,6 +4403,21 @@ Operations transfer data between the application and the system clipboard.
   ```lm2
   ui\sdl\GetClipboardData(input_mime_type input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The size of text data does not include the terminator, but the text is
+  guaranteed to be null-terminated.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasClipboardData
+  sa: SDL_SetClipboardData
+
+  </details>
 
   **C implementation:** [SDL_clipboard.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-196)
 
@@ -3653,6 +4441,17 @@ Operations transfer data between the application and the system clipboard.
   ui\sdl\GetClipboardMimeTypes(input_num_mime_types)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetClipboardData
+
+  </details>
+
   **C implementation:** [SDL_clipboard.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-303)
 
   Source: [SDL_clipboard.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L308) · [SDL_clipboard.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L323)
@@ -3675,6 +4474,21 @@ Operations transfer data between the application and the system clipboard.
   ui\sdl\GetClipboardText()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns an empty string if there is not enough memory left
+  for a copy of the clipboard's content.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasClipboardText
+  sa: SDL_SetClipboardText
+
+  </details>
+
   **C implementation:** [SDL_clipboard.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-372)
 
   Source: [SDL_clipboard.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L106) · [SDL_clipboard.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L123)
@@ -3696,6 +4510,21 @@ Operations transfer data between the application and the system clipboard.
   ```lm2
   ui\sdl\GetPrimarySelectionText()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns an empty string if there is not enough memory left
+  for a copy of the primary selection's content.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasPrimarySelectionText
+  sa: SDL_SetPrimarySelectionText
+
+  </details>
 
   **C implementation:** [SDL_clipboard.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-449)
 
@@ -3732,6 +4561,18 @@ Operations transfer data between the application and the system clipboard.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetClipboardData
+  sa: SDL_GetClipboardData
+
+  </details>
+
   **C implementation:** [SDL_clipboard.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-247)
 
   Source: [SDL_clipboard.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L292) · [SDL_clipboard.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L306)
@@ -3752,6 +4593,18 @@ Operations transfer data between the application and the system clipboard.
   ui\sdl\HasClipboardText()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetClipboardText
+  sa: SDL_SetClipboardText
+
+  </details>
+
   **C implementation:** [SDL_clipboard.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-400)
 
   Source: [SDL_clipboard.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L125) · [SDL_clipboard.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L137)
@@ -3771,6 +4624,18 @@ Operations transfer data between the application and the system clipboard.
   ```lm2
   ui\sdl\HasPrimarySelectionText()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPrimarySelectionText
+  sa: SDL_SetPrimarySelectionText
+
+  </details>
 
   **C implementation:** [SDL_clipboard.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-469)
 
@@ -3793,6 +4658,28 @@ Operations transfer data between the application and the system clipboard.
   ui\sdl\SetClipboardData(input_callback input_cleanup input_userdata input_mime_types input_num_mime_types)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Tell the operating system that the application is offering clipboard data
+  for each of the provided mime-types. Once another application requests the
+  data the callback function will be called, allowing it to generate and
+  respond with the data for the requested mime-type.
+
+  The size of text data does not include any terminator, and the text does
+  not need to be null-terminated (e.g., you can directly copy a portion of a
+  document).
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ClearClipboardData
+  sa: SDL_GetClipboardData
+  sa: SDL_HasClipboardData
+
+  </details>
+
   **C implementation:** [SDL_clipboard.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-96)
 
   Source: [SDL_clipboard.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L224) · [SDL_clipboard.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L255)
@@ -3814,6 +4701,18 @@ Operations transfer data between the application and the system clipboard.
   ui\sdl\SetClipboardText(input_text)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetClipboardText
+  sa: SDL_HasClipboardText
+
+  </details>
+
   **C implementation:** [SDL_clipboard.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-354)
 
   Source: [SDL_clipboard.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L90) · [SDL_clipboard.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L104)
@@ -3834,6 +4733,20 @@ Operations transfer data between the application and the system clipboard.
   ```lm2
   ui\sdl\SetPrimarySelectionText(input_text)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Primary selection text
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPrimarySelectionText
+  sa: SDL_HasPrimarySelectionText
+
+  </details>
 
   **C implementation:** [SDL_clipboard.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=en#line-421)
 
@@ -3880,6 +4793,16 @@ The following methods operate on the selected family’s state and data.
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-117) · [unix/SDL_tray.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-690) · [windows/SDL_tray.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-677)
 
   Source: [SDL_tray.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L443) · [SDL_tray.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L453)
@@ -3900,6 +4823,26 @@ The following methods operate on the selected family’s state and data.
   ui\sdl\InsertTrayEntryAt(input_menu input_pos input_label input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If label is NULL, the entry will be a separator. Many functions won't work
+  for an entry that is a separator.
+
+  An entry does not need to be destroyed; it will be destroyed with the tray.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_TrayEntryFlags
+  sa: SDL_GetTrayEntries
+  sa: SDL_RemoveTrayEntry
+  sa: SDL_GetTrayEntryParent
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-79) · [unix/SDL_tray.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-502) · [windows/SDL_tray.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-478)
 
   Source: [SDL_tray.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L284) · [SDL_tray.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L310)
@@ -3918,6 +4861,19 @@ The following methods operate on the selected family’s state and data.
   ui\sdl\RemoveTrayEntry(input_entry)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  sa: SDL_InsertTrayEntryAt
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-75) · [unix/SDL_tray.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-462) · [windows/SDL_tray.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-438)
 
   Source: [SDL_tray.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L269) · [SDL_tray.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L282)
@@ -3935,6 +4891,18 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   ui\sdl\UpdateTrays()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is called automatically by the event loop and is only needed if you're
+  using trays but aren't handling SDL events.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-28) · [unix/SDL_tray.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-235) · [windows/SDL_tray.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-221)
 
@@ -3964,6 +4932,25 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   ui\sdl\CreateTray(input_icon input_tooltip)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Many platforms advise not using a system tray unless persistence is a
+  necessary feature. Avoid needlessly creating a tray icon, as the user may
+  feel like it clutters their interface.
+
+  Using tray icons require the video subsystem.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateTrayMenu
+  sa: SDL_GetTrayMenu
+  sa: SDL_DestroyTray
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-32) · [unix/SDL_tray.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-242) · [windows/SDL_tray.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-270)
 
@@ -3997,6 +4984,27 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called at most once per tray icon.
+
+  This function does the same thing as SDL_CreateTraySubmenu(), except that
+  it takes a SDL_Tray instead of a SDL_TrayEntry.
+
+  A menu does not need to be destroyed; it will be destroyed with the tray.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateTray
+  sa: SDL_GetTrayMenu
+  sa: SDL_GetTrayMenuParentTray
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-46) · [unix/SDL_tray.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-359) · [windows/SDL_tray.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-370)
 
   Source: [SDL_tray.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L153) · [SDL_tray.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L175)
@@ -4016,6 +5024,27 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   ui\sdl\CreateTraySubmenu(input_entry)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called at most once per tray entry.
+
+  This function does the same thing as SDL_CreateTrayMenu, except that it
+  takes a SDL_TrayEntry instead of a SDL_Tray.
+
+  A menu does not need to be destroyed; it will be destroyed with the tray.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_InsertTrayEntryAt
+  sa: SDL_GetTraySubmenu
+  sa: SDL_GetTrayMenuParentEntry
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-58) · [unix/SDL_tray.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-398) · [windows/SDL_tray.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-400)
 
@@ -4054,6 +5083,20 @@ Tray is the system-tray icon; DestroyTray releases it together with its menus an
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `DestroyTray`.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This also destroys all associated menus and entries.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateTray
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-139) · [unix/SDL_tray.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-730) · [windows/SDL_tray.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-722)
 
   Source: [SDL_tray.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L455) · [SDL_tray.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L469)
@@ -4084,6 +5127,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\sdl\GetTrayEntries(input_menu input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RemoveTrayEntry
+  sa: SDL_InsertTrayEntryAt
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-69) · [unix/SDL_tray.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-449) · [windows/SDL_tray.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-425)
 
@@ -4119,6 +5175,22 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The entry must have been created with the SDL_TRAYENTRY_CHECKBOX flag.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  sa: SDL_InsertTrayEntryAt
+  sa: SDL_SetTrayEntryChecked
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-99) · [unix/SDL_tray.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-633) · [windows/SDL_tray.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-628)
 
   Source: [SDL_tray.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L372) · [SDL_tray.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L389)
@@ -4138,6 +5210,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\sdl\GetTrayEntryEnabled(input_entry)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  sa: SDL_InsertTrayEntryAt
+  sa: SDL_SetTrayEntryEnabled
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-108) · [unix/SDL_tray.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-663) · [windows/SDL_tray.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-652)
 
@@ -4159,6 +5245,22 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\sdl\GetTrayEntryLabel(input_entry)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the returned value is NULL, the entry is a separator.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  sa: SDL_InsertTrayEntryAt
+  sa: SDL_SetTrayEntryLabel
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-89) · [unix/SDL_tray.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-600) · [windows/SDL_tray.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-609)
 
   Source: [SDL_tray.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L334) · [SDL_tray.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L351)
@@ -4178,6 +5280,18 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\sdl\GetTrayEntryParent(input_entry)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_InsertTrayEntryAt
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-121) · [unix/SDL_tray.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-705) · [windows/SDL_tray.c:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-692)
 
@@ -4199,6 +5313,27 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\sdl\GetTrayMenu(input_tray)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You should have called SDL_CreateTrayMenu() on the tray object. This
+  function allows you to fetch it again later.
+
+  This function does the same thing as SDL_GetTraySubmenu(), except that it
+  takes a SDL_Tray instead of a SDL_TrayEntry.
+
+  A menu does not need to be destroyed; it will be destroyed with the tray.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateTray
+  sa: SDL_CreateTrayMenu
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-52) · [unix/SDL_tray.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-388) · [windows/SDL_tray.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-390)
 
   Source: [SDL_tray.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L201) · [SDL_tray.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L223)
@@ -4218,6 +5353,22 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\sdl\GetTrayMenuParentEntry(input_menu)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Either this function or SDL_GetTrayMenuParentTray() will return non-NULL
+  for any given menu.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateTraySubmenu
+  sa: SDL_GetTrayMenuParentTray
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-127) · [unix/SDL_tray.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-715) · [windows/SDL_tray.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-702)
 
@@ -4239,6 +5390,22 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ui\sdl\GetTrayMenuParentTray(input_menu)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Either this function or SDL_GetTrayMenuParentEntry() will return non-NULL
+  for any given menu.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateTrayMenu
+  sa: SDL_GetTrayMenuParentEntry
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-133) · [unix/SDL_tray.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-720) · [windows/SDL_tray.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-712)
 
   Source: [SDL_tray.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L506) · [SDL_tray.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L524)
@@ -4258,6 +5425,27 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   ui\sdl\GetTraySubmenu(input_entry)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You should have called SDL_CreateTraySubmenu() on the entry object. This
+  function allows you to fetch it again later.
+
+  This function does the same thing as SDL_GetTrayMenu(), except that it
+  takes a SDL_TrayEntry instead of a SDL_Tray.
+
+  A menu does not need to be destroyed; it will be destroyed with the tray.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_InsertTrayEntryAt
+  sa: SDL_CreateTraySubmenu
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-64) · [unix/SDL_tray.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-439) · [windows/SDL_tray.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-415)
 
@@ -4286,6 +5474,19 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\sdl\SetTrayEntryCallback(input_entry input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  sa: SDL_InsertTrayEntryAt
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-113) · [unix/SDL_tray.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-680) · [windows/SDL_tray.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-667)
 
@@ -4318,6 +5519,22 @@ Settings control subsequent work; a callback connects an event to an application
 
   The next pass skips the call. Set the flag again when the settings change.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The entry must have been created with the SDL_TRAYENTRY_CHECKBOX flag.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  sa: SDL_InsertTrayEntryAt
+  sa: SDL_GetTrayEntryChecked
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-95) · [unix/SDL_tray.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-618) · [windows/SDL_tray.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-619)
 
   Source: [SDL_tray.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L353) · [SDL_tray.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L370)
@@ -4335,6 +5552,20 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\sdl\SetTrayEntryEnabled(input_entry input_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  sa: SDL_InsertTrayEntryAt
+  sa: SDL_GetTrayEntryEnabled
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-104) · [unix/SDL_tray.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-650) · [windows/SDL_tray.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-643)
 
@@ -4354,6 +5585,25 @@ Settings control subsequent work; a callback connects an event to an application
   ui\sdl\SetTrayEntryLabel(input_entry input_label)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  An entry cannot change between a separator and an ordinary entry; that is,
+  it is not possible to set a non-NULL label on an entry that has a NULL
+  label (separators), or to set a NULL label to an entry that has a non-NULL
+  label. The function will silently fail if that happens.
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  sa: SDL_InsertTrayEntryAt
+  sa: SDL_GetTrayEntryLabel
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-85) · [unix/SDL_tray.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-587) · [windows/SDL_tray.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-581)
 
   Source: [SDL_tray.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L312) · [SDL_tray.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L332)
@@ -4372,6 +5622,18 @@ Settings control subsequent work; a callback connects an event to an application
   ui\sdl\SetTrayIcon(input_tray input_icon)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateTray
+
+  </details>
+
   **C implementation — source variants:** [dummy/SDL_tray.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-38) · [unix/SDL_tray.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-330) · [windows/SDL_tray.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-327)
 
   Source: [SDL_tray.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L123) · [SDL_tray.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L136)
@@ -4389,6 +5651,18 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   ui\sdl\SetTrayTooltip(input_tray input_tooltip)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should be called on the thread that created the
+  tray.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateTray
+
+  </details>
 
   **C implementation — source variants:** [dummy/SDL_tray.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=en#line-42) · [unix/SDL_tray.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=en#line-354) · [windows/SDL_tray.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=en#line-353)
 

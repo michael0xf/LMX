@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_9210f89c0c483df3"></a>
 ## `toml_array_at`
 
+... retrieve array or table using index.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,8 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 TOML_EXTERN toml_array_t * toml_array_at ( const toml_array_t * arr , int idx )
 ```
-
-... retrieve array or table using index.
 
 **Native result:** `toml_array_t *`.
 
@@ -87,6 +87,8 @@ Source: [toml.h:102](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_77e21fd890345d6b"></a>
 ## `toml_array_in`
 
+.. retrieve array or table using key.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -99,8 +101,6 @@ Source: [toml.h:102](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN toml_array_t * toml_array_in ( const toml_table_t * tab , const char * key )
 ```
-
-.. retrieve array or table using key.
 
 **Native result:** `toml_array_t *`.
 
@@ -140,6 +140,8 @@ Source: [toml.h:120](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_9f74ed88731bde31"></a>
 ## `toml_array_key`
 
+Return the key of an array
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -151,8 +153,6 @@ Source: [toml.h:120](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN const char * toml_array_key ( const toml_array_t * arr )
 ```
-
-Return the key of an array
 
 **Native result:** `const char *`.
 
@@ -184,6 +184,8 @@ Source: [toml.h:138](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_6bac848a8e56de2f"></a>
 ## `toml_array_kind`
 
+Return the array kind: 't'able, 'a'rray, 'v'alue, 'm'ixed
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -195,8 +197,6 @@ Source: [toml.h:138](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN char toml_array_kind ( const toml_array_t * arr )
 ```
-
-Return the array kind: 't'able, 'a'rray, 'v'alue, 'm'ixed
 
 **Native result:** `char`.
 
@@ -236,6 +236,8 @@ Source: [toml.h:129](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_f17a05b71ce615c8"></a>
 ## `toml_array_nelem`
 
+... retrieve size of array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -247,8 +249,6 @@ Source: [toml.h:129](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN int toml_array_nelem ( const toml_array_t * arr )
 ```
-
-... retrieve size of array.
 
 **Native result:** `int`.
 
@@ -288,6 +288,8 @@ Source: [toml.h:94](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 <a id="method-capi_637e536d5d965baf"></a>
 ## `toml_array_type`
 
+For array kind 'v'alue, return the type of values i:int, d:double, b:bool, s:string, t:time, D:date, T:timestamp, 'm'ixed 0 if unknown
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -299,8 +301,6 @@ Source: [toml.h:94](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 ```c
 TOML_EXTERN char toml_array_type ( const toml_array_t * arr )
 ```
-
-For array kind 'v'alue, return the type of values i:int, d:double, b:bool, s:string, t:time, D:date, T:timestamp, 'm'ixed 0 if unknown
 
 **Native result:** `char`.
 
@@ -524,6 +524,8 @@ Source: [toml.h:116](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_7a6fd6cc0cb8d1f7"></a>
 ## `toml_free`
 
+Free the table returned by toml_parse() or toml_parse_file(). Once this function is called, any handles accessed through this tab directly or indirectly are no longer valid.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -533,8 +535,6 @@ Source: [toml.h:116](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN void toml_free ( toml_table_t * tab )
 ```
-
-Free the table returned by toml_parse() or toml_parse_file(). Once this function is called, any handles accessed through this tab directly or indirectly are no longer valid.
 
 **Native result:** `void`.
 
@@ -676,6 +676,8 @@ Source: [toml.h:115](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_59e49fa8ca06d773"></a>
 ## `toml_key_exists`
 
+... returns 1 if key exists in tab, 0 otherwise
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -688,8 +690,6 @@ Source: [toml.h:115](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN int toml_key_exists ( const toml_table_t * tab , const char * key )
 ```
-
-... returns 1 if key exists in tab, 0 otherwise
 
 **Native result:** `int`.
 
@@ -709,6 +709,8 @@ Source: [toml.h:109](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_013ef6d12a9986db"></a>
 ## `toml_key_in`
 
+... retrieve the key in table at keyidx. Return 0 if out of range.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -721,8 +723,6 @@ Source: [toml.h:109](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN const char * toml_key_in ( const toml_table_t * tab , int keyidx )
 ```
-
-... retrieve the key in table at keyidx. Return 0 if out of range.
 
 **Native result:** `const char *`.
 
@@ -762,6 +762,8 @@ Source: [toml.h:107](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_e9da4580c34079bf"></a>
 ## `toml_parse`
 
+Parse a string containing the full config. Return a table on success, or 0 otherwise. Caller must toml_free(the-return-value) after use.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -775,8 +777,6 @@ Source: [toml.h:107](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN toml_table_t * toml_parse ( char * conf , char * errbuf , int errbufsz )
 ```
-
-Parse a string containing the full config. Return a table on success, or 0 otherwise. Caller must toml_free(the-return-value) after use.
 
 **Native result:** `toml_table_t *`.
 
@@ -796,6 +796,8 @@ Source: [toml.h:51](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 <a id="method-capi_a7e2c8a4373ace87"></a>
 ## `toml_parse_file`
 
+Parse a file. Return a table on success, or 0 otherwise. Caller must toml_free(the-return-value) after use.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -809,8 +811,6 @@ Source: [toml.h:51](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 ```c
 TOML_EXTERN toml_table_t * toml_parse_file ( FILE * fp , char * errbuf , int errbufsz )
 ```
-
-Parse a file. Return a table on success, or 0 otherwise. Caller must toml_free(the-return-value) after use.
 
 **Native result:** `toml_table_t *`.
 
@@ -952,6 +952,8 @@ Source: [toml.h:166](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_e50847cc2583c521"></a>
 ## `toml_rtob`
 
+Raw to boolean
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -964,8 +966,6 @@ Source: [toml.h:166](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN int toml_rtob ( toml_raw_t s , int * ret )
 ```
-
-Raw to boolean
 
 **Native result:** `int`.
 
@@ -1089,6 +1089,8 @@ Source: [toml.h:172](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_aa4ef7b1d4a1edb2"></a>
 ## `toml_rtoi`
 
+Raw to integer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1101,8 +1103,6 @@ Source: [toml.h:172](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN int toml_rtoi ( toml_raw_t s , int64_t * ret )
 ```
-
-Raw to integer
 
 **Native result:** `int`.
 
@@ -1273,6 +1273,8 @@ Source: [toml.h:158](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_01b0211771c2d7b3"></a>
 ## `toml_string_at`
 
+... retrieve values using index.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1285,8 +1287,6 @@ Source: [toml.h:158](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN toml_datum_t toml_string_at ( const toml_array_t * arr , int idx )
 ```
-
-... retrieve values using index.
 
 **Native result:** `toml_datum_t`.
 
@@ -1326,6 +1326,8 @@ Source: [toml.h:96](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 <a id="method-capi_0094f31730766ec6"></a>
 ## `toml_string_in`
 
+... retrieve values using key.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1338,8 +1340,6 @@ Source: [toml.h:96](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0f
 ```c
 TOML_EXTERN toml_datum_t toml_string_in ( const toml_table_t * arr , const char * key )
 ```
-
-... retrieve values using key.
 
 **Native result:** `toml_datum_t`.
 
@@ -1481,6 +1481,8 @@ Source: [toml.h:123](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_1161bfb9f7724054"></a>
 ## `toml_table_key`
 
+Return the key of a table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1492,8 +1494,6 @@ Source: [toml.h:123](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN const char * toml_table_key ( const toml_table_t * tab )
 ```
-
-Return the key of a table
 
 **Native result:** `const char *`.
 
@@ -1513,6 +1513,8 @@ Source: [toml.h:150](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_68b9cbed05e47c9a"></a>
 ## `toml_table_narr`
 
+Return the number of arrays in a table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1524,8 +1526,6 @@ Source: [toml.h:150](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN int toml_table_narr ( const toml_table_t * tab )
 ```
-
-Return the number of arrays in a table
 
 **Native result:** `int`.
 
@@ -1545,6 +1545,8 @@ Source: [toml.h:144](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_378a55c6d3ed52a8"></a>
 ## `toml_table_nkval`
 
+Return the number of key-values in a table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1556,8 +1558,6 @@ Source: [toml.h:144](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN int toml_table_nkval ( const toml_table_t * tab )
 ```
-
-Return the number of key-values in a table
 
 **Native result:** `int`.
 
@@ -1577,6 +1577,8 @@ Source: [toml.h:141](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_0eade40fe32480b6"></a>
 ## `toml_table_ntab`
 
+Return the number of sub-tables in a table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1588,8 +1590,6 @@ Source: [toml.h:141](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN int toml_table_ntab ( const toml_table_t * tab )
 ```
-
-Return the number of sub-tables in a table
 
 **Native result:** `int`.
 
@@ -1711,6 +1711,8 @@ Source: [toml.h:118](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_47901208b90c119c"></a>
 ## `toml_ucs_to_utf8`
 
+Convert a UCS char to utf8 code, and return it in buf. Return #bytes used in buf to encode the char, or -1 on error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1723,8 +1725,6 @@ Source: [toml.h:118](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN int toml_ucs_to_utf8 ( int64_t code , char buf [ 6 ] )
 ```
-
-Convert a UCS char to utf8 code, and return it in buf. Return #bytes used in buf to encode the char, or -1 on error.
 
 **Native result:** `int`.
 
@@ -1744,6 +1744,8 @@ Source: [toml.c:193](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 <a id="method-capi_d2ce916e8e035c7e"></a>
 ## `toml_utf8_to_ucs`
 
+Convert a char in utf8 into UCS, and store it in *ret. Return #bytes consumed or -1 on failure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1757,8 +1759,6 @@ Source: [toml.c:193](https://github.com/cktan/tomlc99/blob/62ce93ceb713dc49909d0
 ```c
 TOML_EXTERN int toml_utf8_to_ucs ( const char * orig , int len , int64_t * ret )
 ```
-
-Convert a char in utf8 into UCS, and store it in *ret. Return #bytes consumed or -1 on failure.
 
 **Native result:** `int`.
 

@@ -98,6 +98,19 @@
   document\xml\libxml2\xmlCopyNode(input_node input_recursive)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `extended` — это 0, сделайте неполную копию.
+
+  Если `extended` — это 1, создайте глубокую копию (свойства, namespace и дочерние элементы, если применимо).
+
+  Если `extended` — это 2, создайте неполную копию, включая свойства и namespace элементов.
+
+  Использование этой function — DISCOURAGED в пользу #xmlDocCopyNode.
+
+  </details>
+
   **Реализация C:** [tree.c:4146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4146)
 
   Источник: [tree.c:4128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4128) · [tree.h:1089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1089)
@@ -117,6 +130,13 @@
   ```lm2
   document\xml\libxml2\xmlCopyNodeList(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использование этой function — DISCOURAGED в пользу #xmlDocCopyNodeList.
+
+  </details>
 
   **Реализация C:** [tree.c:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4199)
 
@@ -193,6 +213,13 @@
   ```lm2
   document\xml\libxml2\xmlFreeNode(input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это не отключает узел от дерева. Сначала вызовите #xmlUnlinkNode, если только `cur` не является корневым узлом.
+
+  </details>
 
   **Реализация C:** [tree.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3418)
 
@@ -324,6 +351,17 @@
   document\xml\libxml2\xmlNewCharRef(input_doc input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function MISNAMED. Он создает не ссылку на символ, а ссылку на сущность.
+
+  Эта function не пытается найти объект в `doc`.
+
+  Также обрабатываются имена объектов, такие как `&entity;`.
+
+  </details>
+
   **Реализация C:** [tree.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2175)
 
   Источник: [tree.c:2159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2159) · [tree.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1083)
@@ -344,6 +382,15 @@
   document\xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `ns` — NULL, вновь созданный элемент наследует namespace родительского элемента.
+
+  Ожидается, что `content`, если он указан, будет действительным значением атрибута XML, возможно, содержащим ссылки на символы и сущности. Текст и узел ссылки на сущность будут добавлены к дочернему элементу, см. #xmlNewDocNode.
+
+  </details>
+
   **Реализация C:** [tree.c:2673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2673)
 
   Источник: [tree.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2654) · [tree.h:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1050)
@@ -363,6 +410,13 @@
   ```lm2
   document\xml\libxml2\xmlNewComment(input_content)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте узел комментариев.
+
+  </details>
 
   **Реализация C:** [tree.c:2342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2342)
 
@@ -444,6 +498,20 @@
   document\xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте узел элемента.
+
+  Ожидается, что `content`, если он указан, будет действительным значением атрибута XML, возможно, содержащим ссылки на символы и сущности. Синтаксические ошибки и ссылки на необъявленные сущности игнорируются молча.
+  Обрабатываются только ссылки, вложенные элементы, комментарии или PI — нет. См. альтернативу #xmlNewDocRawNode.
+
+  Общие замечания по созданию object:
+
+  Каждый узел и все его дочерние элементы связаны с одним и тем же документом. Документ должен быть предоставлен при создании узлов, чтобы избежать снижения производительности при добавлении узла в дерево документа. Обратите внимание, что документу принадлежат только узлы, доступные из корневого узла. Несвязанные поддеревья необходимо освобождать вручную.
+
+  </details>
+
   **Реализация C:** [tree.c:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1899)
 
   Источник: [tree.c:1874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1874) · [tree.h:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1030)
@@ -463,6 +531,13 @@
   ```lm2
   document\xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Аналогично #xmlNewDocNode, но string `name` будет использоваться напрямую, без копирования. Становится владельцем `name`, который также будет освобожден в случае ошибки.
+
+  </details>
 
   **Реализация C:** [tree.c:1943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1943)
 
@@ -504,6 +579,14 @@
   document\xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ожидается, что `value`, если он указан, будет действительным значением атрибута XML, возможно, содержащим ссылки на символы и сущности. Синтаксические ошибки и ссылки на необъявленные сущности игнорируются молча.
+  Если вы хотите передать необработанную string, см. #xmlNewProp.
+
+  </details>
+
   **Реализация C:** [tree.c:1621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1621)
 
   Источник: [tree.c:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1606) · [tree.h:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L998)
@@ -523,6 +606,13 @@
   ```lm2
   document\xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если указано, `value` должен быть необработанной string без экранирования.
+
+  </details>
 
   **Реализация C:** [tree.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1976)
 
@@ -584,6 +674,13 @@
   document\xml\libxml2\xmlNewNode(input_ns input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использование этой function — DISCOURAGED в пользу #xmlNewDocNode.
+
+  </details>
+
   **Реализация C:** [tree.c:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1817)
 
   Источник: [tree.c:1806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1806) · [tree.h:1044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1044)
@@ -603,6 +700,15 @@
   ```lm2
   document\xml\libxml2\xmlNewNodeEatName(input_ns input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использование этой function — DISCOURAGED в пользу #xmlNewDocNodeEatName.
+
+  Аналогично #xmlNewNode, но string `name` будет использоваться напрямую, без копирования. Становится владельцем `name`, который также будет освобожден в случае ошибки.
+
+  </details>
 
   **Реализация C:** [tree.c:1836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1836)
 
@@ -624,6 +730,13 @@
   document\xml\libxml2\xmlNewNs(input_node input_href input_prefix)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если указан `node`, это должен быть узел элемента. namespace будет добавлено к объявлениям namespace узла. Это ошибка, если узел уже имеет определение префикса или namespace по умолчанию.
+
+  </details>
+
   **Реализация C:** [tree.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-517)
 
   Источник: [tree.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L500) · [tree.h:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L986)
@@ -643,6 +756,15 @@
   ```lm2
   document\xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если указано, `value` должен быть необработанной string без экранирования.
+
+  Если указан `node`, созданный атрибут будет добавлен без проверки повторяющихся имен. Если `node` не является элементом, это ошибка.
+
+  </details>
 
   **Реализация C:** [tree.c:1571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1571)
 
@@ -664,6 +786,13 @@
   document\xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Аналогично #xmlNewNsProp, но string `name` будет использоваться напрямую, без копирования. Становится владельцем `name`, который также будет освобожден в случае ошибки.
+
+  </details>
+
   **Реализация C:** [tree.c:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1596)
 
   Источник: [tree.c:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1581) · [tree.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1011)
@@ -683,6 +812,13 @@
   ```lm2
   document\xml\libxml2\xmlNewPI(input_name input_content)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использование этой function — DISCOURAGED в пользу #xmlNewDocPI.
+
+  </details>
 
   **Реализация C:** [tree.c:1802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1802)
 
@@ -704,6 +840,15 @@
   document\xml\libxml2\xmlNewProp(input_node input_name input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если указано, `value` должен быть необработанной string без экранирования.
+
+  Если указан `node`, созданный атрибут будет добавлен без проверки повторяющихся имен. Если `node` не является элементом, это ошибка.
+
+  </details>
+
   **Реализация C:** [tree.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1545)
 
   Источник: [tree.c:1529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1529) · [tree.h:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1002)
@@ -723,6 +868,13 @@
   ```lm2
   document\xml\libxml2\xmlNewReference(input_doc input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Также обрабатываются имена объектов, такие как `&entity;`.
+
+  </details>
 
   **Реализация C:** [tree.c:2209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2209)
 
@@ -744,6 +896,13 @@
   document\xml\libxml2\xmlNewText(input_content)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использование этой function — DISCOURAGED в пользу #xmlNewDocText.
+
+  </details>
+
   **Реализация C:** [tree.c:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2037)
 
   Источник: [tree.c:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2027) · [tree.h:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1058)
@@ -763,6 +922,15 @@
   ```lm2
   document\xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `ns` — NULL, вновь созданный элемент наследует namespace родительского элемента.
+
+  Если указан `content`, к дочернему элементу будет добавлен текстовый узел, см. #xmlNewDocRawNode.
+
+  </details>
 
   **Реализация C:** [tree.c:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2082)
 
@@ -795,6 +963,13 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использование этой function — DISCOURAGED в пользу #xmlNewDocTextLen.
+
+  </details>
 
   **Реализация C:** [tree.c:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2288)
 
@@ -836,6 +1011,28 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `cur` является текстовым узлом, его можно объединить с соседним текстовым узлом и освободить. В этом случае возвращается текстовый узел, содержащий объединенное содержимое.
+
+  Если `cur` является узлом атрибута, он добавляется к атрибутам `parent`. Если список атрибутов содержит атрибут с именем, соответствующим `cur`, старый атрибут уничтожается.
+
+  До версии 2.13 эта function не отсоединяла `cur` перед его перемещением. Вызывающие должны вручную отключить узел, если у него есть одноуровневые узлы.
+
+  Общие примечания:
+
+  Операции перемещения, такие как #xmlAddChild, могут привести к тому, что узлы элементов или атрибутов будут ссылаться на namespace, которые не объявлены ни в одном из их предков. Это может привести к ошибкам использования после освобождения, если элементы, содержащие объявления, будут освобождены позже, особенно при перемещении узлов из одного документа в другой. Вам следует рассмотреть возможность вызова #xmlReconciliateNs после операции перемещения, чтобы нормализовать namespace. Другой вариант – позвонить
+  #xmlDOMWrapAdoptNode с целевым родителем перед перемещением узла.
+
+  По большей части операции перемещения не проверяют корректность полученной древовидной structure. Пользователи должны убедиться, что родительские узлы получают только дочерние узлы допустимых type. Вставленные дочерние узлы никогда не должны быть предками родительского узла, чтобы избежать циклов в древовидной structure. В общем, в качестве родительских узлов следует использовать только документ, фрагменты документа, элементы и атрибуты.
+
+  Если при перемещении узла между документами происходит сбой при memory allocation, содержимое узла будет повреждено и связь с ним будет отключена. В этом случае узел необходимо освободить вручную.
+
+  Перемещение DTD между документами не поддерживается.
+
+  </details>
+
   **Реализация C:** [tree.c:3098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3098)
 
   Источник: [tree.c:3052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L3052) · [tree.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1139)
@@ -855,6 +1052,13 @@
   ```lm2
   document\xml\libxml2\xmlAddChildList(input_parent input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. #xmlAddChild.
+
+  </details>
 
   **Реализация C:** [tree.c:2987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2987)
 
@@ -876,6 +1080,17 @@
   document\xml\libxml2\xmlAddNextSibling(input_cur input_elem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В отличие от #xmlAddChild эта function не объединяет текстовые узлы.
+
+  Если `cur` является узлом атрибута, он вставляется после атрибута `prev`. Если список атрибутов содержит атрибут с именем, соответствующим `cur`, старый атрибут уничтожается.
+
+  См. примечания в #xmlAddChild.
+
+  </details>
+
   **Реализация C:** [tree.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2893)
 
   Источник: [tree.c:2876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2876) · [tree.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1154)
@@ -895,6 +1110,17 @@
   ```lm2
   document\xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В отличие от #xmlAddChild эта function не объединяет текстовые узлы.
+
+  Если `cur` является узлом атрибута, он вставляется перед атрибутом `next`. Если список атрибутов содержит атрибут с именем, соответствующим `cur`, старый атрибут уничтожается.
+
+  См. примечания в #xmlAddChild.
+
+  </details>
 
   **Реализация C:** [tree.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2922)
 
@@ -916,6 +1142,17 @@
   document\xml\libxml2\xmlAddSibling(input_cur input_elem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `cur` является текстовым узлом, его можно объединить с соседним текстовым узлом и освободить. В этом случае возвращается текстовый узел, содержащий объединенное содержимое.
+
+  Если `cur` является узлом атрибута, он добавляется к списку атрибутов, содержащему `node`. Если список атрибутов содержит атрибут с именем, соответствующим `cur`, старый атрибут уничтожается.
+
+  См. примечания в #xmlAddChild.
+
+  </details>
+
   **Реализация C:** [tree.c:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2953)
 
   Источник: [tree.c:2934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2934) · [tree.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1151)
@@ -935,6 +1172,21 @@
   ```lm2
   document\xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ссылки на ns-decl, выходящие за рамки области действия, переопределяются и указывают на `destDoc`:
+  Если задан `destParent`, то используются записи nsDef на узлах-элементах.
+  Если *не* задан `destParent`, то используются записи `destDoc->oldNs`. Это тот случай, когда у вас есть несвязанный узел и вы просто хотите переместить его в context.
+
+  Если задан `destParent`, это гарантирует, что namespace дерева правильно сформировано, путем создания дополнительных ns-decl там, где это необходимо.
+  Обратите внимание: поскольку префиксы уже существующих ns-decl могут быть
+  затененный этим процессом, он может нарушить QNames в значениях атрибутов или содержимом элемента.
+
+  Примечание. Эта function не подвергалась тщательному тестированию.
+
+  </details>
 
   **Реализация C:** [tree.c:8760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-8760)
 
@@ -1004,6 +1256,13 @@
   document\xml\libxml2\xmlReconciliateNs(input_doc input_tree)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function проверяет, что все namespace, объявленные в данном дереве, объявлены правильно. Это необходимо, например, после операций копирования или вырезания, а затем вставки. Поддерево может по-прежнему содержать pointer на объявления namespace вне поддерева или на недействительные/замаскированные. Насколько это возможно, function пытается повторно использовать существующие namespace, найденные в новой среде. Если это невозможно, новые namespace переобъявляются на `tree` в верхней части данного поддерева.
+
+  </details>
+
   **Реализация C:** [tree.c:6003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6003)
 
   Источник: [tree.c:5989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L5989) · [tree.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1316)
@@ -1023,6 +1282,17 @@
   ```lm2
   document\xml\libxml2\xmlReplaceNode(input_old input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если у `old` нет родителя, это ошибка.
+
+  В отличие от #xmlAddChild, эта function не объединяет текстовые узлы и не удаляет повторяющиеся атрибуты.
+
+  См. примечания в #xmlAddChild.
+
+  </details>
 
   **Реализация C:** [tree.c:3559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3559)
 
@@ -1045,6 +1315,13 @@
   document\xml\libxml2\xmlSetListDoc(input_list input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Внутреннюю function см. #xmlSetTreeDoc.
+
+  </details>
+
   **Реализация C:** [tree.c:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2635)
 
   Источник: [tree.c:2623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2623) · [tree.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1173)
@@ -1066,6 +1343,16 @@
   document\xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это внутренняя function, которую не следует использовать. Он вызывается такими function, как #xmlAddChild, #xmlAddSibling или
+  #xmlReplaceNode. `tree`  должен быть корневым узлом несвязанного поддерева.
+
+  Также скопируйте string из словаря старого документа и удалите атрибуты ID из старой таблицы ID.
+
+  </details>
+
   **Реализация C:** [tree.c:2587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2587)
 
   Источник: [tree.c:2569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2569) · [tree.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1170)
@@ -1083,6 +1370,13 @@
   ```lm2
   document\xml\libxml2\xmlUnlinkNode(input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Узел не освобождается. Если он не вставлен повторно, им необходимо управлять вручную и в конечном итоге освободить, вызвав #xmlFreeNode.
+
+  </details>
 
   **Реализация C:** [tree.c:3518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3518)
 
@@ -1128,6 +1422,13 @@
   document\xml\libxml2\xmlBufContent(input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить pointer на содержимое buffer.
+
+  </details>
+
   **Реализация C:** [buf.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-362)
 
   Источник: [buf.c:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L355) · [tree.h:1560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1560)
@@ -1147,6 +1448,13 @@
   ```lm2
   document\xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ссылки на сущности заменяются.
+
+  </details>
 
   **Реализация C:** [tree.c:5204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5204)
 
@@ -1204,6 +1512,14 @@
   document\xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создает QName `prefix:ncname` в `memory`, если достаточно места и префикс не NULL и не пуст, в противном случае выделяется новая string.
+  Если префикс NULL или пустой, возвращается ncname.
+
+  </details>
+
   **Реализация C:** [tree.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-169)
 
   Источник: [tree.c:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L154) · [tree.h:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L957)
@@ -1224,6 +1540,13 @@
   document\xml\libxml2\xmlGetBufferAllocationScheme()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: схемы распределения были удалены.
+
+  </details>
+
   **Реализация C:** [buf.c:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-642)
 
   Источник: [buf.c:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L634) · [tree.h:1499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1499)
@@ -1243,6 +1566,19 @@
   ```lm2
   document\xml\libxml2\xmlGetNoNsProp(input_node input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сущности подменяются. Возвращаемое значение должно быть освобождено вызывающей стороной.
+
+  Эта function ищет в объявлениях атрибутов DTD значения \#FIXED или значения объявлений по умолчанию.
+
+  Эта function аналогична #xmlGetProp, за исключением того, что она принимает только атрибут без namespace.
+
+  Примечание. Эта function не позволяет отличить ошибки malloc от отсутствующих атрибутов. Более надежно использовать #xmlNodeGetAttrValue.
+
+  </details>
 
   **Реализация C:** [tree.c:6424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6424)
 
@@ -1284,6 +1620,13 @@
   document\xml\libxml2\xmlGetNsList(input_doc input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используйте #xmlGetNsListSafe для улучшения отчетов об ошибках.
+
+  </details>
+
   **Реализация C:** [tree.c:5590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5590)
 
   Источник: [tree.c:5578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L5578) · [tree.h:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1191)
@@ -1320,6 +1663,19 @@
   document\xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Атрибут должен соответствовать указанному namespace. namespace NULL означает, что атрибут не должен иметь namespace.
+
+  Сущности подменяются. Возвращаемое значение должно быть освобождено вызывающей стороной.
+
+  Эта function ищет в объявлении атрибута DTD значения \#FIXED или значения объявления по умолчанию.
+
+  Примечание. Эта function не позволяет отличить ошибки malloc от отсутствующих атрибутов. Более надежно использовать #xmlNodeGetAttrValue.
+
+  </details>
+
   **Реализация C:** [tree.c:6455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6455)
 
   Источник: [tree.c:6433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6433) · [tree.h:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1233)
@@ -1339,6 +1695,20 @@
   ```lm2
   document\xml\libxml2\xmlGetProp(input_node input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сущности подменяются. Возвращаемое значение должно быть освобождено вызывающей стороной.
+
+  Эта function ищет в объявлениях атрибутов DTD значения \#FIXED или значения объявлений по умолчанию.
+
+  Примечание. Эта function игнорирует namespace. Используйте #xmlGetNsProp или
+  #xmlGetNoNsProp для обработки с учетом namespace.
+
+  Примечание. Эта function не позволяет отличить ошибки malloc от отсутствующих атрибутов.
+
+  </details>
 
   **Реализация C:** [tree.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6394)
 
@@ -1360,6 +1730,15 @@
   document\xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Атрибут должен соответствовать указанному namespace. namespace NULL означает, что атрибут не должен иметь namespace.
+
+  Эта function также ищет в объявлении атрибута DTD значения \#FIXED или значения объявления по умолчанию.
+
+  </details>
+
   **Реализация C:** [tree.c:6331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6331)
 
   Источник: [tree.c:6314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6314) · [tree.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1229)
@@ -1379,6 +1758,13 @@
   ```lm2
   document\xml\libxml2\xmlHasProp(input_node input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function также ищет в объявлении атрибута DTD значения \#FIXED или значения объявления по умолчанию.
+
+  </details>
 
   **Реализация C:** [tree.c:6277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6277)
 
@@ -1420,6 +1806,15 @@
   document\xml\libxml2\xmlNodeAddContent(input_cur input_content)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. В отличие от #xmlNodeSetContent, `content`  предполагается, что это необработанный текст, поэтому разрешены неэкранированные специальные символы XML, ссылки на сущности не поддерживаются.
+
+  Это не работает с атрибутами до версии 2.15.
+
+  </details>
+
   **Реализация C:** [tree.c:5468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5468)
 
   Источник: [tree.c:5454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L5454) · [tree.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1259)
@@ -1452,6 +1847,15 @@
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. В отличие от #xmlNodeSetContentLen, `content`  предполагается, что это необработанный текст, поэтому разрешены неэкранированные специальные символы XML, ссылки на сущности не поддерживаются.
+
+  Это не работает с атрибутами до версии 2.15.
+
+  </details>
+
   **Реализация C:** [tree.c:5419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5419)
 
   Источник: [tree.c:5404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L5404) · [tree.h:1262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1262)
@@ -1471,6 +1875,13 @@
   ```lm2
   document\xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ссылки на сущности заменяются.
+
+  </details>
 
   **Реализация C:** [tree.c:5111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5111)
 
@@ -1512,6 +1923,13 @@
   document\xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [tree.c:4982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4982)
 
   Источник: [tree.c:4965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4965) · [tree.h:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1286)
@@ -1531,6 +1949,15 @@
   ```lm2
   document\xml\libxml2\xmlNodeGetContent(input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ссылки на сущности заменяются.
+
+  Вызывающий объект должен освободить результат с помощью #xmlFree.
+
+  </details>
 
   **Реализация C:** [tree.c:5257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5257)
 
@@ -1552,6 +1979,13 @@
   document\xml\libxml2\xmlNodeGetLang(input_cur)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите значение атрибута `xml:lang` или значение, которое несет ближайший предок.
+
+  </details>
+
   **Реализация C:** [tree.c:4771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4771)
 
   Источник: [tree.c:4760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4760) · [tree.h:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1276)
@@ -1571,6 +2005,13 @@
   ```lm2
   document\xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите значение атрибута `xml:space` или значение, которое несет ближайший предок.
+
+  </details>
 
   **Реализация C:** [tree.c:4837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4837)
 
@@ -1631,6 +2072,16 @@
   ```lm2
   document\xml\libxml2\xmlNodeSetContent(input_cur input_content)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устанавливает необработанное текстовое содержимое текста, CDATA, комментариев или узлов PI.
+
+  Для узлов элементов и атрибутов удаляет все дочерние элементы и заменяет их путем анализа `content`, который, как ожидается, будет действительным значением атрибута XML, возможно, содержащим ссылки на символы и сущности. Синтаксические ошибки и ссылки на необъявленные сущности игнорируются молча. К сожалению, не существует API для прямой передачи необработанного контента. Неэффективным решением является экранирование содержимого с помощью #xmlEncodeSpecialChars перед его передачей. Лучший трюк — сначала очистить старое содержимое с помощью `xmlNodeSetContent(node, NULL)`, а затем вызвать `xmlNodeAddContent(node, content)`. В отличие от этой function,
+  #xmlNodeAddContent принимает необработанный текст.
+
+  </details>
 
   **Реализация C:** [tree.c:5387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5387)
 
@@ -1728,6 +2179,13 @@
   document\xml\libxml2\xmlNormalizeWindowsPath(input_path)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: это никогда не работало.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-620)
 
   Источник: [xmlIO.c:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L613) · [xmlIO.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L333)
@@ -1747,6 +2205,17 @@
   ```lm2
   document\xml\libxml2\xmlRemoveProp(input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отсоедините и освободите атрибут, включая всех дочерних элементов.
+
+  Обратите внимание, что это не работает для объявлений namespace.
+
+  Атрибут должен иметь родительский pointer, отличный от NULL.
+
+  </details>
 
   **Реализация C:** [tree.c:1714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1714)
 
@@ -1838,6 +2307,13 @@
   document\xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  namespace должно находиться в scope.
+
+  </details>
+
   **Реализация C:** [tree.c:6556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6556)
 
   Источник: [tree.c:6544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6544) · [tree.h:1210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1210)
@@ -1858,6 +2334,13 @@
   document\xml\libxml2\xmlSetProp(input_node input_name input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите (или сбросьте) атрибут элемента. Если у `name` есть префикс, будет использоваться соответствующее namespace. Это ошибка, если такой binding для префикса в области действия нет.
+
+  </details>
+
   **Реализация C:** [tree.c:6516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6516)
 
   Источник: [tree.c:6505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6505) · [tree.h:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1202)
@@ -1877,6 +2360,19 @@
   ```lm2
   document\xml\libxml2\xmlSplitQName2(input_name input_prefix)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: эта function не сообщает об ошибках malloc.
+
+  [NS 5] QName ::= (Prefix ':')? LocalPart
+
+  [NS 6] Prefix ::= NCName
+
+  [NS 7] LocalPart ::= NCName
+
+  </details>
 
   **Реализация C:** [tree.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-220)
 
@@ -1917,6 +2413,13 @@
   ```lm2
   document\xml\libxml2\xmlTextConcat(input_node input_content input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `len` равен -1, будет рассчитана длина string.
+
+  </details>
 
   **Реализация C:** [tree.c:6664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6664)
 
@@ -2046,6 +2549,15 @@
   document\xml\libxml2\xmlBufShrink(input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  обратите внимание, что return value отличается от #xmlBufferShrink, поскольку в случае ошибки оно возвращает 0 вместо -1, поскольку в качестве type return value используется size_t.
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [buf.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-245)
 
   Источник: [buf.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L231) · [tree.h:1567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1567)
@@ -2086,6 +2598,13 @@
   document\xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `len` равен -1, `str` , предполагается, что он имеет нулевой вывод.
+
+  </details>
+
   **Реализация C:** [buf.c:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-995)
 
   Источник: [buf.c:984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L984) · [tree.h:1518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1518)
@@ -2105,6 +2624,13 @@
   ```lm2
   document\xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `len` равен -1, `str` , предполагается, что он имеет нулевой вывод.
+
+  </details>
 
   **Реализация C:** [buf.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-1026)
 
@@ -2166,6 +2692,13 @@
   document\xml\libxml2\xmlBufferCreate()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Начальный размер по умолчанию — 256.
+
+  </details>
+
   **Реализация C:** [buf.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-654)
 
   Источник: [buf.c:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L646) · [tree.h:1502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1502)
@@ -2218,6 +2751,13 @@
   document\xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  memory должна иметь нулевое завершение и не изменяться в течение всего срока службы buffer. Статический buffer нельзя увеличить, изменить или отсоединить, но его можно сжать.
+
+  </details>
+
   **Реализация C:** [buf.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-758)
 
   Источник: [buf.c:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L746) · [tree.h:1506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1506)
@@ -2237,6 +2777,15 @@
   ```lm2
   document\xml\libxml2\xmlBufferDetach(input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает содержимое buffer в виде string `xmlChar`, очищая buffer.
+
+  Это не работает со статическими buffer, поскольку их нельзя сбросить.
+
+  </details>
 
   **Реализация C:** [buf.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-724)
 
@@ -2294,6 +2843,13 @@
   document\xml\libxml2\xmlBufferGrow(input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [buf.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-865)
 
   Источник: [buf.c:855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L855) · [tree.h:1537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1537)
@@ -2334,6 +2890,13 @@
   document\xml\libxml2\xmlBufferResize(input_buf input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [buf.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-971)
 
   Источник: [buf.c:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L961) · [tree.h:1510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1510)
@@ -2353,6 +2916,13 @@
   ```lm2
   document\xml\libxml2\xmlBufferShrink(input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [buf.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-835)
 
@@ -2390,6 +2960,13 @@
   document\xml\libxml2\xmlBufferWriteChar(input_buf input_string)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  То же, что #xmlBufferCCat.
+
+  </details>
+
   **Реализация C:** [buf.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-1114)
 
   Источник: [buf.c:1105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L1105) · [tree.h:1554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1554)
@@ -2407,6 +2984,13 @@
   ```lm2
   document\xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте string, заключённую в одинарные кавычки или кавычки double. Если string содержит как одинарные кавычки, так и кавычки double, кавычки double экранируются с помощью `"`.
+
+  </details>
 
   **Реализация C:** [buf.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-1129)
 
@@ -2428,6 +3012,15 @@
   document\xml\libxml2\xmlChildElementCount(input_parent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подсчитайте количество дочерних узлов, которые являются элементами.
+
+  Обратите внимание, что ссылки на сущности не раскрываются.
+
+  </details>
+
   **Реализация C:** [tree.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3162)
 
   Источник: [tree.c:3152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L3152) · [tree.h:1462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1462)
@@ -2447,6 +3040,16 @@
   ```lm2
   document\xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте узел DTD.
+
+  Если документ предоставлен и у него уже есть внутреннее подмножество, существующий object DTD возвращается без создания нового object.
+  Если документ не имеет внутреннего подмножества, ему будет присвоен созданный DTD.
+
+  </details>
 
   **Реализация C:** [tree.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-721)
 
@@ -2468,6 +3071,13 @@
   document\xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте документ на наличие потенциальных проблем с содержимым и выведите ошибки в `output`.
+
+  </details>
+
   **Реализация C:** [debugXML.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1509)
 
   Источник: [debugXML.c:1500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1500) · [debugXML.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L67)
@@ -2488,6 +3098,13 @@
   document\xml\libxml2\xmlDeregisterNodeDefault(input_func)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: не используйте
+
+  </details>
+
   **Реализация C:** [tree.c:8900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-8900)
 
   Источник: [tree.c:8891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L8891) · [tree.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1482)
@@ -2507,6 +3124,17 @@
   ```lm2
   document\xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `extended` — это 0, сделайте неполную копию.
+
+  Если `extended` — это 1, создайте глубокую копию (свойства, namespace и дочерние элементы, если применимо).
+
+  Если `extended` — это 2, создайте неполную копию, включая свойства и namespace элементов.
+
+  </details>
 
   **Реализация C:** [tree.c:4170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4170)
 
@@ -2548,6 +3176,13 @@
   document\xml\libxml2\xmlDocGetRootElement(input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ищет в дочерних элементах документа корневой элемент. Первый дочерний элемент не обязательно является корневым элементом, но также может быть DTD, комментарием или PI.
+
+  </details>
+
   **Реализация C:** [tree.c:4674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4674)
 
   Источник: [tree.c:4663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4663) · [tree.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1121)
@@ -2567,6 +3202,17 @@
   ```lm2
   document\xml\libxml2\xmlDocSetRootElement(input_doc input_root)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `root` равен NULL, никаких действий не предпринимается. Чтобы удалить узел из документа, используйте вместо него #xmlUnlinkNode.
+
+  Установите корневой элемент документа (`doc->children` — это список, содержащий, возможно, комментарии, PI и т. д.).
+
+  `root` должен быть узлом элемента. Перед вставкой он отключен.
+
+  </details>
 
   **Реализация C:** [tree.c:4702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4702)
 
@@ -2588,6 +3234,13 @@
   document\xml\libxml2\xmlFirstElementChild(input_parent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что ссылки на сущности не раскрываются.
+
+  </details>
+
   **Реализация C:** [tree.c:3196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3196)
 
   Источник: [tree.c:3187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L3187) · [tree.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1471)
@@ -2608,6 +3261,13 @@
   document\xml\libxml2\xmlGetCompressMode()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте #xmlGetDocCompressMode
+
+  </details>
+
   **Реализация C:** [tree.c:6713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6713)
 
   Источник: [tree.c:6705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6705) · [tree.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1424)
@@ -2627,6 +3287,13 @@
   ```lm2
   document\xml\libxml2\xmlGetDocCompressMode(input_doc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите уровень сжатия документа на основе ZLIB.
+
+  </details>
 
   **Реализация C:** [tree.c:6684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6684)
 
@@ -2688,6 +3355,14 @@
   document\xml\libxml2\xmlGetLineNo(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите номер строки `node`. Попробуйте обойти ограничение на сохранение номеров строк в виде целых bit 16. Требуется установка xmlParserOption
+  XML_PARSE_BIG_LINES  при синтаксическом анализе.
+
+  </details>
+
   **Реализация C:** [tree.c:4445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4445)
 
   Источник: [tree.c:4436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4436) · [tree.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1113)
@@ -2728,6 +3403,13 @@
   document\xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Попробуйте выяснить, соответствует ли документ XHTML DTD.
+
+  </details>
+
   **Реализация C:** [tree.c:8851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-8851)
 
   Источник: [tree.c:8843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L8843) · [tree.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1407)
@@ -2748,6 +3430,13 @@
   document\xml\libxml2\xmlLastElementChild(input_parent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что ссылки на сущности не раскрываются.
+
+  </details>
+
   **Реализация C:** [tree.c:3229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3229)
 
   Источник: [tree.c:3220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L3220) · [tree.h:1473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1473)
@@ -2767,6 +3456,13 @@
   ```lm2
   document\xml\libxml2\xmlLinkGetData(input_lk)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. Возврат.
+
+  </details>
 
   **Реализация C:** [list.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-545)
 
@@ -2845,6 +3541,13 @@
   ```lm2
   document\xml\libxml2\xmlListCreate(input_deallocator input_compare)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создать новый список
+
+  </details>
 
   **Реализация C:** [list.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-175)
 
@@ -3116,6 +3819,13 @@
   document\xml\libxml2\xmlListReverse(input_l)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инвертировать порядок элементов в списке
+
+  </details>
+
   **Реализация C:** [list.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-558)
 
   Источник: [list.c:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/list.c#L552) · [list.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/list.h#L113)
@@ -3173,6 +3883,13 @@
   ```lm2
   document\xml\libxml2\xmlListSearch(input_l input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите в списке существующее значение `data`.
+
+  </details>
 
   **Реализация C:** [list.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-213)
 
@@ -3250,6 +3967,13 @@
   document\xml\libxml2\xmlNextElementSibling(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что ссылки на сущности не раскрываются.
+
+  </details>
+
   **Реализация C:** [tree.c:3296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3296)
 
   Источник: [tree.c:3287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L3287) · [tree.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1469)
@@ -3269,6 +3993,17 @@
   ```lm2
   document\xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Атрибут должен соответствовать указанному namespace. namespace NULL означает, что атрибут не должен иметь namespace.
+
+  Сущности подменяются. Возвращаемое значение должно быть освобождено вызывающей стороной.
+
+  с: 2.13.0
+
+  </details>
 
   **Реализация C:** [tree.c:6355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6355)
 
@@ -3306,6 +4041,17 @@
   document\xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `inLine` имеет значение true, ссылки на сущности будут заменены.
+  В противном случае ссылки на объекты будут сохранены, а специальные символы, такие как `&`, а также символы, отличные от ASCII, будут экранированы. См.
+  #xmlEncodeEntitiesReentrant для подробностей. Если `list` является дочерним элементом атрибута, применяются правила экранирования.
+
+  Альтернативный вариант см. #xmlNodeListGetRawString.
+
+  </details>
+
   **Реализация C:** [tree.c:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1373)
 
   Источник: [tree.c:1355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1355) · [tree.h:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1244)
@@ -3325,6 +4071,13 @@
   ```lm2
   document\xml\libxml2\xmlPreviousElementSibling(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что ссылки на сущности не раскрываются.
+
+  </details>
 
   **Реализация C:** [tree.c:3262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3262)
 
@@ -3346,6 +4099,13 @@
   document\xml\libxml2\xmlRegisterNodeDefault(input_func)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: не используйте
+
+  </details>
+
   **Реализация C:** [tree.c:8882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-8882)
 
   Источник: [tree.c:8873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L8873) · [tree.h:1479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1479)
@@ -3364,6 +4124,15 @@
   document\xml\libxml2\xmlSetCompressMode(input_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте #xmlSetDocCompressMode
+
+  Правильные значения: от 0 (без сжатия) до 9 (максимальное сжатие).
+
+  </details>
+
   **Реализация C:** [tree.c:6728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6728)
 
   Источник: [tree.c:6718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6718) · [tree.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1427)
@@ -3381,6 +4150,13 @@
   ```lm2
   document\xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Правильные значения: от 0 (без сжатия) до 9 (максимальное сжатие).
+
+  </details>
 
   **Реализация C:** [tree.c:6698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6698)
 
@@ -3402,6 +4178,13 @@
   document\xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта функция будет удалена.
+
+  </details>
+
   **Реализация C:** [globals.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1093)
 
   Источник: [globals.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L1084) · [tree.h:1488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1488)
@@ -3421,6 +4204,13 @@
   ```lm2
   document\xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта функция будет удалена.
+
+  </details>
 
   **Реализация C:** [globals.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1070)
 

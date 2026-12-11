@@ -40,6 +40,15 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\count_bit_errors(input__s1 input__s2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  подсчитывает количество разных bit между двумя символами
+
+  подсчитывает количество разных bit между двумя символами
+
+  </details>
+
   **Реализация C:** [byte_utilities.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-128)
 
   Источник: [byte_utilities.c:127](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/byte_utilities.c#L127) · [liquid.h:8814](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8814)
@@ -57,6 +66,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\count_bit_errors_array(input__msg0 input__msg1 input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  подсчитывает количество разных bit между двумя array символов
+
+  </details>
 
   **Реализация C:** [byte_utilities.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-138)
 
@@ -76,6 +92,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\gray_decode(input_symbol_in)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  расшифровка серого
+
+  </details>
+
   **Реализация C:** [modem_utilities.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=ru#line-252)
 
   Источник: [modem_utilities.c:251](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/modem_utilities.c#L251) · [liquid.h:8831](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8831)
@@ -94,6 +117,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\gray_encode(input_symbol_in)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  серое кодирование
+
+  </details>
+
   **Реализация C:** [modem_utilities.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=ru#line-246)
 
   Источник: [modem_utilities.c:245](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/modem_utilities.c#L245) · [liquid.h:8827](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8827)
@@ -111,6 +141,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  подсчитывать ведущие нули в integer (например, leading_zeros[], но расширяется до integer)
+
+  </details>
 
   **Реализация C:** [msb_index.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmsb_index.c&lang=ru#line-62)
 
@@ -142,6 +179,13 @@ CRC добавляет проверку целостности, FEC — избы
 
   В двоичной записи 00110101 четыре единицы.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  посчитать количество единиц в integer
+
+  </details>
+
   **Реализация C:** [byte_utilities.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-52)
 
   Источник: [byte_utilities.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/byte_utilities.c#L51) · [liquid.h:10882](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10882)
@@ -159,6 +203,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  подсчитать количество единиц в integer по модулю 2
+
+  </details>
 
   **Реализация C:** [byte_utilities.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-83)
 
@@ -250,6 +301,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_hamming(input__i input__wlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Окно Хэмминга [Nuttall:1981]
+
+  </details>
+
   **Реализация C:** [windows.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-234)
 
   Источник: [windows.c:233](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L233) · [liquid.h:7913](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7913)
@@ -267,6 +325,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_lbcircshift(input__src input__n input__b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  array кругового сдвига влево на _b bit
+
+  </details>
 
   **Реализация C:** [bshift_array.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbshift_array.c&lang=ru#line-78)
 
@@ -286,6 +351,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_lbshift(input__src input__n input__b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвиг array влево на _b bit, заполнение нулями
+
+  </details>
+
   **Реализация C:** [bshift_array.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbshift_array.c&lang=ru#line-40)
 
   Источник: [bshift_array.c:36](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/bshift_array.c#L36) · [liquid.h:10812](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10812)
@@ -303,6 +375,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_lcircshift(input__src input__n input__b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  array кругового сдвига влево на _n byte
+
+  </details>
 
   **Реализация C:** [shift_array.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fshift_array.c&lang=ru#line-85)
 
@@ -322,6 +401,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_lshift(input__src input__n input__b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвиг array влево на _b byte, заполнение нулями
+
+  </details>
+
   **Реализация C:** [shift_array.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fshift_array.c&lang=ru#line-40)
 
   Источник: [shift_array.c:36](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/shift_array.c#L36) · [liquid.h:10844](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10844)
@@ -339,6 +425,33 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_msb_index(input__x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет index самого старшего bit
+
+  Примеры:
+  0x00000000 : 0 0x00000001 : 1 0x00000002 : 2 ...
+  0x00010000 : 17 0x00020000 : 17 0x00040000 : 17 ...
+  0x80000000: 32
+
+  0   0000 0000   :   0
+  1   0000 0001   :   1
+  2   0000 0010   :   2
+  3   0000 0011   :   2
+  4   0000 0100   :   3
+  ...
+  126 0111 1110   :   7
+  127 0111 1111   :   7
+  128 1000 0000   :   8
+  129 1000 0001   :   8
+  ...
+  253 1111 1101   :   8
+  254 1111 1110   :   8
+  255 1111 1111   :   8
+
+  </details>
 
   **Реализация C:** [msb_index.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmsb_index.c&lang=ru#line-95)
 
@@ -358,6 +471,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_pack_array(input__src input__n input__k input__b input__sym_in)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  упаковать двоичный array с символом(ами)
+
+  </details>
+
   **Реализация C:** [pack_bytes.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=ru#line-40)
 
   Источник: [pack_bytes.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/pack_bytes.c#L34) · [liquid.h:10748](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10748)
@@ -375,6 +495,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_pack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  упаковывать однобитовые символы в byte (8-битовые символы)
+
+  </details>
 
   **Реализация C:** [pack_bytes.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=ru#line-182)
 
@@ -394,6 +521,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sym_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  упаковать мягкие bit в символ
+
+  </details>
+
   **Реализация C:** [modem_utilities.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=ru#line-276)
 
   Источник: [modem_utilities.c:272](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/modem_utilities.c#L272) · [liquid.h:8834](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8834)
@@ -411,6 +545,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_rbcircshift(input__src input__n input__b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  array кругового сдвига вправо на _b bit
+
+  </details>
 
   **Реализация C:** [bshift_array.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbshift_array.c&lang=ru#line-121)
 
@@ -430,6 +571,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_rbshift(input__src input__n input__b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвиг array вправо на _b bit, заполнение нулями
+
+  </details>
+
   **Реализация C:** [bshift_array.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbshift_array.c&lang=ru#line-59)
 
   Источник: [bshift_array.c:55](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/bshift_array.c#L55) · [liquid.h:10820](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10820)
@@ -447,6 +595,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_rcircshift(input__src input__n input__b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  array кругового сдвига вправо на _n byte
+
+  </details>
 
   **Реализация C:** [shift_array.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fshift_array.c&lang=ru#line-122)
 
@@ -466,6 +621,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__sym_in_len input__sym_out input__sym_out_bps input__sym_out_len input__num_written)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  переупаковать byte с произвольными размерами символов
+
+  </details>
+
   **Реализация C:** [pack_bytes.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=ru#line-264)
 
   Источник: [pack_bytes.c:256](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/pack_bytes.c#L256) · [liquid.h:10796](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10796)
@@ -483,6 +645,15 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_reverse_byte(input__x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  перестановка byte
+
+  медленная реализация переворота byte
+
+  </details>
 
   **Реализация C:** [byte_utilities.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-212)
 
@@ -556,6 +727,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_rshift(input__src input__n input__b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвиг array вправо на _b byte, заполнение нулями
+
+  </details>
+
   **Реализация C:** [shift_array.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fshift_array.c&lang=ru#line-62)
 
   Источник: [shift_array.c:58](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/shift_array.c#L58) · [liquid.h:10852](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10852)
@@ -592,6 +770,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_unpack_array(input__src input__n input__k input__b input__sym_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распаковать символы из двоичного array
+
+  </details>
+
   **Реализация C:** [pack_bytes.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=ru#line-114)
 
   Источник: [pack_bytes.c:108](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/pack_bytes.c#L108) · [liquid.h:10760](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10760)
@@ -610,6 +795,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\liquid_unpack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распаковать 8-битовые символы (полные byte) в однобитовые символы
+
+  </details>
+
   **Реализация C:** [pack_bytes.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=ru#line-224)
 
   Источник: [pack_bytes.c:218](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/pack_bytes.c#L218) · [liquid.h:10784](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10784)
@@ -627,6 +819,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__soft_bits)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распаковать мягкие bit в символ
+
+  </details>
 
   **Реализация C:** [modem_utilities.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=ru#line-298)
 
@@ -785,6 +984,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\fec_copy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать object
+
+  </details>
+
   **Реализация C:** [fec.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-573)
 
   Источник: [fec.c:572](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L572) · [liquid.h:1837](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1837)
@@ -802,6 +1008,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\fec_create(input__scheme input__opts)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object fec определенной схемы
+
+  </details>
 
   **Реализация C:** [fec.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-473)
 
@@ -821,6 +1034,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\fec_decode(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  декодировать блок данных, используя схему fec
+
+  </details>
+
   **Реализация C:** [fec.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-682)
 
   Источник: [fec.c:677](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L677) · [liquid.h:1856](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1856)
@@ -838,6 +1058,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\fec_decode_soft(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  декодировать блок данных, используя схему fec
+
+  </details>
 
   **Реализация C:** [fec.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-696)
 
@@ -857,6 +1084,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\fec_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object фек
+
+  </details>
+
   **Реализация C:** [fec.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-584)
 
   Источник: [fec.c:583](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L583) · [liquid.h:1840](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1840)
@@ -875,6 +1109,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\fec_encode(input__q input__dec_msg_len input__msg_dec input__msg_enc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  закодировать блок данных, используя схему fec
+
+  </details>
+
   **Реализация C:** [fec.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-668)
 
   Источник: [fec.c:663](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L663) · [liquid.h:1846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1846)
@@ -892,6 +1133,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\fec_get_enc_msg_length(input__scheme input__msg_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вернуть длину закодированного сообщения, используя определенную схему исправления ошибок (объектно-независимый method)
+
+  </details>
 
   **Реализация C:** [fec.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-208)
 
@@ -923,6 +1171,13 @@ CRC добавляет проверку целостности, FEC — избы
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить теоретическую скорость конкретной схемы прямого исправления ошибок (объектно-независимый method)
+
+  </details>
+
   **Реализация C:** [fec.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-400)
 
   Источник: [fec.c:398](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L398) · [liquid.h:1818](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1818)
@@ -941,6 +1196,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\fec_print(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать основные внутренние компоненты object fec
+
+  </details>
+
   **Реализация C:** [fec.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-655)
 
   Источник: [fec.c:654](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L654) · [liquid.h:1843](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1843)
@@ -958,6 +1220,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  воссоздать object fec
+
+  </details>
 
   **Реализация C:** [fec.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=ru#line-558)
 
@@ -1002,6 +1271,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\interleaver_copy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать object перемежителя
+
+  </details>
+
   **Реализация C:** [interleaver.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=ru#line-96)
 
   Источник: [interleaver.c:95](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/interleaver.c#L95) · [liquid.h:1985](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1985)
@@ -1019,6 +1295,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\interleaver_create(input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать перемежитель длиной _n входных/выходных byte
+
+  </details>
 
   **Реализация C:** [interleaver.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=ru#line-78)
 
@@ -1038,6 +1321,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\interleaver_decode(input__q input__msg_enc input__msg_dec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполнить обратный перемежитель (декодер)
+
+  </details>
+
   **Реализация C:** [interleaver.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=ru#line-173)
 
   Источник: [interleaver.c:169](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/interleaver.c#L169) · [liquid.h:2016](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2016)
@@ -1055,6 +1345,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\interleaver_decode_soft(input__q input__msg_enc input__msg_dec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполнить обратный перемежитель (декодер) для мягких bit
+
+  </details>
 
   **Реализация C:** [interleaver.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=ru#line-192)
 
@@ -1074,6 +1371,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\interleaver_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object перемежителя
+
+  </details>
+
   **Реализация C:** [interleaver.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=ru#line-106)
 
   Источник: [interleaver.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/interleaver.c#L105) · [liquid.h:1988](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1988)
@@ -1091,6 +1395,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\interleaver_encode(input__q input__msg_dec input__msg_enc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполнить прямой перемежитель (кодер)
+
+  </details>
 
   **Реализация C:** [interleaver.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=ru#line-135)
 
@@ -1110,6 +1421,13 @@ CRC добавляет проверку целостности, FEC — избы
   audio\dsp\liquid_dsp\interleaver_encode_soft(input__q input__msg_dec input__msg_enc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполнить прямой перемежитель (кодер) для мягких bit
+
+  </details>
+
   **Реализация C:** [interleaver.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=ru#line-154)
 
   Источник: [interleaver.c:150](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/interleaver.c#L150) · [liquid.h:2008](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2008)
@@ -1127,6 +1445,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```lm2
   audio\dsp\liquid_dsp\interleaver_print(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  внутреннее устройство перемежителя печати
+
+  </details>
 
   **Реализация C:** [interleaver.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=ru#line-114)
 
@@ -1157,6 +1482,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить глубину (количество внутренних итераций)
+
+  </details>
 
   **Реализация C:** [interleaver.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=ru#line-124)
 
@@ -1193,6 +1525,13 @@ CRC добавляет проверку целостности, FEC — избы
   ```
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  скремблер данных
+
+  </details>
 
   **Реализация C:** [scramble.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Fscramble.c&lang=ru#line-31)
 

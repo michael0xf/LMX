@@ -33,6 +33,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_cc00007eea7cd145"></a>
 ## `md_html`
 
+Render Markdown into HTML.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -49,22 +51,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int md_html ( const MD_CHAR * input , MD_SIZE input_size , void ( * process_output ) ( const MD_CHAR * , MD_SIZE , void * ) , void * userdata , unsigned parser_flags , unsigned renderer_flags )
 ```
-
-Render Markdown into HTML.
-
-Note only contents of   tag is generated. Caller must generate
-HTML header/footer manually before/after calling md_html().
-
-Params input and input_size specify the Markdown input.
-Callback process_output() gets called with chunks of HTML output.
-(Typical implementation may just output the bytes to a file or append to
-some buffer).
-Param userdata is just propagated back to process_output() callback.
-Param parser_flags are flags from md4c.h propagated to md_parse().
-Param render_flags is bitmask of MD_HTML_FLAG_xxxx.
-
-Returns -1 on error (if md_parse() fails.)
-Returns 0 on success.
 
 **Native result:** `int`.
 
@@ -94,6 +80,25 @@ Read Markdown from the named file or standard input. Example license — MIT.
 document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Note only contents of   tag is generated. Caller must generate
+HTML header/footer manually before/after calling md_html().
+
+Params input and input_size specify the Markdown input.
+Callback process_output() gets called with chunks of HTML output.
+(Typical implementation may just output the bytes to a file or append to
+some buffer).
+Param userdata is just propagated back to process_output() callback.
+Param parser_flags are flags from md4c.h propagated to md_parse().
+Param render_flags is bitmask of MD_HTML_FLAG_xxxx.
+
+Returns -1 on error (if md_parse() fails.)
+Returns 0 on success.
+
+</details>
+
 **C implementation:** [md4c-html.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=en#line-618)
 
 Source: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L43) · [md4c-html.h:59](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59) · [md2html.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/md4c/md2html/md2html.c#L178)
@@ -103,6 +108,8 @@ Source: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d612
 
 <a id="method-capi_30bf1b1fd3228f1f"></a>
 ## `md_parse`
+
+Parse the Markdown document stored in the string 'text' of size 'size'. The parser provides callbacks to be called during the parsing so the caller can render the document on the screen or convert the Markdown to another format.
 
 ### Arguments
 
@@ -119,7 +126,16 @@ Source: [md4c-html.h:43](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d612
 int md_parse ( const MD_CHAR * text , MD_SIZE size , const MD_PARSER * parser , void * userdata )
 ```
 
-Parse the Markdown document stored in the string 'text' of size 'size'. The parser provides callbacks to be called during the parsing so the caller can render the document on the screen or convert the Markdown to another format.
+**Native result:** `int`.
+
+**Call shape [`md_parse`](../document.lm2#L68738):**
+
+```lm2
+document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Zero is returned on success. If a runtime error occurs (e.g. a memory
 fails), -1 is returned. If the processing is aborted due any callback
@@ -129,13 +145,7 @@ returning non-zero, the return value of the callback is returned.
 **  Public API  ***
 ******************
 
-**Native result:** `int`.
-
-**Call shape [`md_parse`](../document.lm2#L68738):**
-
-```lm2
-document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
-```
+</details>
 
 **C implementation:** [md4c.c:7339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=en#line-7339)
 

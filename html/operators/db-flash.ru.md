@@ -60,6 +60,15 @@ FlashDB предоставляет поиск значения по ключу �
   db\flash\flashdb\fdb_kv_get(input_db input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: эта function не поддерживается реентерабельно
+
+  Примечание: эта function устарела
+
+  </details>
+
   **Реализация C:** [fdb_kvdb.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-792)
 
   Источник: [fdb_kvdb.c:781](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L781) · [flashdb.h:50](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L50)
@@ -238,6 +247,14 @@ FlashDB предоставляет поиск значения по ключу �
   db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите string KV. Если это значение NULL, удалите его.
+  Если не найдете его во флеше, то создайте.
+
+  </details>
+
   **Реализация C:** [fdb_kvdb.c:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1431)
 
   Источник: [fdb_kvdb.c:1421](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1421) · [flashdb.h:48](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L48)
@@ -359,6 +376,13 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте object blob.
+
+  </details>
+
   **Реализация C:** [fdb_utils.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=ru#line-221)
 
   Источник: [fdb_utils.c:212](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_utils.c#L212) · [flashdb.h:44](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L44)
@@ -378,6 +402,13 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   ```lm2
   db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычислите значение CRC32 buffer memory.
+
+  </details>
 
   **Реализация C:** [fdb_utils.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=ru#line-77)
 
@@ -515,6 +546,13 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализация базы данных KV.
+
+  </details>
+
   **Реализация C:** [fdb_kvdb.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1811)
 
   Источник: [fdb_kvdb.c:1800](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_kvdb.c#L1800) · [flashdb.h:33](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L33)
@@ -593,6 +631,13 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   db\flash\flashdb\fdb_tsl_append(input_db input_blob)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте новый журнал в TSDB.
+
+  </details>
+
   **Реализация C:** [fdb_tsdb.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-509)
 
   Источник: [fdb_tsdb.c:501](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/src/fdb_tsdb.c#L501) · [flashdb.h:61](https://github.com/armink/FlashDB/blob/6c722f169f27f99f96670ee00c27b2f59b1505e2/inc/flashdb.h#L61)
@@ -630,6 +675,13 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   ```lm2
   db\flash\flashdb\fdb_tsl_clean(input_db)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: это DANGEROUS. Эта операция необратима.
+
+  </details>
 
   **Реализация C:** [fdb_tsdb.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-926)
 

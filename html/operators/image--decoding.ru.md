@@ -157,7 +157,7 @@
 
 - [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L69504)
 
-  Извлеките function из битового потока. structure *features заполняется информацией, полученной из битового потока. Возвращает VP8_STATUS_OK при успешном извлечении объектов. Возвращает VP8_STATUS_NOT_ENOUGH_DATA, когда для извлечения объектов из заголовков требуется больше данных. В остальных случаях возвращает ошибку. Примечание. Следующие последовательности фрагментов (до необработанных данных VP8/VP8L ) считаются допустимыми для этой function: RIFF + VP8(L) RIFF + VP8X + (необязательные фрагменты) + VP8(L) ALPH + VP8 <-- Недопустимый format WebP: разрешен только для внутренних целей. VP8(L) <-- Недопустимый format WebP: разрешен только для внутренних целей.
+  Извлеките function из битового потока. structure *features заполняется информацией, полученной из битового потока.
 
   **Фрагмент исходного примера:**
 
@@ -184,6 +184,13 @@
   ```lm2
   image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Извлеките function из битового потока. structure *features заполняется информацией, полученной из битового потока. Возвращает VP8_STATUS_OK при успешном извлечении объектов. Возвращает VP8_STATUS_NOT_ENOUGH_DATA, когда для извлечения объектов из заголовков требуется больше данных. В остальных случаях возвращает ошибку. Примечание. Следующие последовательности фрагментов (до необработанных данных VP8/VP8L ) считаются допустимыми для этой function: RIFF + VP8(L) RIFF + VP8X + (необязательные фрагменты) + VP8(L) ALPH + VP8 <-- Недопустимый format WebP: разрешен только для внутренних целей. VP8(L) <-- Недопустимый format WebP: разрешен только для внутренних целей.
+
+  </details>
 
   **Реализация в заголовке:** [decode.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-440)
 
@@ -213,13 +220,22 @@
 
 - [`image\WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L69591)
 
-  Получите основную информацию заголовка: ширину, высоту. Эта function также проверяет заголовок, возвращая true в случае успеха и false в противном случае. '*width' и '*height' действительны только при успешном возврате. pointer 'width' и 'height' могут передаваться NULL, если они считаются нерелевантными. Примечание. Следующие последовательности фрагментов (до необработанных данных VP8/VP8L ) считаются допустимыми для этой function: RIFF + VP8(L) RIFF + VP8X + (необязательные фрагменты) + VP8(L) ALPH + VP8 <-- Недопустимый format WebP: разрешен только для внутренних целей. VP8(L) <- Недопустимый format WebP: разрешен только для внутренних целей.
+  Получите основную информацию заголовка: ширину, высоту.
 
   **Форма вызова [`WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L69591):**
 
   ```lm2
   image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите основную информацию заголовка: ширину, высоту. Эта function также проверяет заголовок, возвращая true в случае успеха и false в противном случае. '*width' и '*height' действительны только при успешном возврате. pointer 'width' и 'height' могут передаваться NULL, если они считаются нерелевантными. Примечание. Следующие последовательности фрагментов (до необработанных данных VP8/VP8L ) считаются допустимыми для этой function: RIFF + VP8(L) RIFF + VP8X + (необязательные фрагменты) + VP8(L) ALPH + VP8 <-- Недопустимый format WebP: разрешен только для внутренних целей. VP8(L) <- Недопустимый format WebP: разрешен только для внутренних целей.
+
+  ------------------------------------------------------------------------------ WebPGetInfo()
+
+  </details>
 
   **Реализация C:** [webp_dec.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-718)
 
@@ -424,13 +440,24 @@
 
 - [`image\WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L69555)
 
-  Создайте экземпляр нового object инкрементного декодера с запрошенной конфигурацией. Битовый поток можно передать с помощью parameter 'data' и 'data_size', и в этом случае функции будут проанализированы и сохранены в config->input. В противном случае 'data' может быть NULL, и анализ не произойдет. Обратите внимание, что 'config' также может быть NULL, и в этом случае используется конфигурация по умолчанию. Если 'config' не NULL, он должен пережить object WebPIDecoder, поскольку будут использоваться некоторые ссылки на его field. Внутренняя копия 'config' не создается. Возвращаемый object WebPIDecoder всегда необходимо удалять, вызывая WebPIDelete(). Возвращает NULL в случае ошибки (и config->status тогда будет отражать состояние ошибки, если оно доступно).
+  Создайте экземпляр нового object инкрементного декодера с запрошенной конфигурацией. Битовый поток можно передать с помощью parameter 'data' и 'data_size', и в этом случае функции будут проанализированы и сохранены в config->input. В противном случае 'data' может быть NULL, и анализ не произойдет.
 
   **Форма вызова [`WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L69555):**
 
   ```lm2
   image\libwebp\WebPIDecode(input_data input_data_size input_config)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте экземпляр нового object инкрементного декодера с запрошенной конфигурацией. Битовый поток можно передать с помощью parameter 'data' и 'data_size', и в этом случае функции будут проанализированы и сохранены в config->input. В противном случае 'data' может быть NULL, и анализ не произойдет.
+
+  Обратите внимание, что 'config' также может быть NULL, и в этом случае используется конфигурация по умолчанию. Если 'config' не NULL, он должен пережить object WebPIDecoder, поскольку будут использоваться некоторые ссылки на его field. Внутренняя копия 'config' не создается.
+
+  Возвращаемый object WebPIDecoder всегда необходимо удалять, вызывая WebPIDelete(). Возвращает NULL в случае ошибки (и config->status тогда будет отражать состояние ошибки, если оно доступно).
+
+  </details>
 
   **Реализация C:** [idec_dec.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-665)
 
@@ -478,13 +505,26 @@
 
 - [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L71261)
 
-  Создает новый инкрементный декодер с предоставленным parameter buffer. Этому output_buffer можно передать NULL, и в этом случае используется output buffer по умолчанию (с MODE_RGB). В противном случае сохраняется внутренняя ссылка на 'output_buffer', а это означает, что срок жизни 'output_buffer' должен быть больше, чем у возвращаемого object WebPIDecoder. Предоставленное содержимое 'output_buffer' не должно изменяться между вызовами WebPIAppend() или WebPIUpdate(), если для parameter output_buffer.is_external_memory не установлено значение 0. В таком случае разрешено изменять pointer, размер и stride output_buffer.u.RGBA или output_buffer.u.YUVA при условии, что они остаются в допустимых пределах. Все остальные field WebPDecBuffer должны оставаться постоянными между вызовами. Возвращает NULL, если выделение не удалось.
+  Создает новый инкрементный декодер с предоставленным parameter buffer. Этому output_buffer можно передать NULL, и в этом случае используется output buffer по умолчанию (с MODE_RGB). В противном случае сохраняется внутренняя ссылка на 'output_buffer', а это означает, что срок жизни 'output_buffer' должен быть больше, чем у возвращаемого object WebPIDecoder.
 
   **Форма вызова [`WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L71261):**
 
   ```lm2
   image\libwebp\WebPINewDecoder(input_output_buffer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создает новый инкрементный декодер с предоставленным parameter buffer. Этому output_buffer можно передать NULL, и в этом случае используется output buffer по умолчанию (с MODE_RGB). В противном случае сохраняется внутренняя ссылка на 'output_buffer', а это означает, что срок жизни 'output_buffer' должен быть больше, чем у возвращаемого object WebPIDecoder.
+
+  Предоставленное содержимое 'output_buffer' не должно изменяться между вызовами WebPIAppend() или WebPIUpdate(), если для parameter output_buffer.is_external_memory не установлено значение 0. В таком случае разрешено изменять pointer, размер и stride output_buffer.u.RGBA или output_buffer.u.YUVA при условии, что они остаются в допустимых пределах. Все остальные field WebPDecBuffer должны оставаться постоянными между вызовами.
+
+  Возвращает NULL, если выделение не удалось.
+
+  ------------------------------------------------------------------------------ Публичные function
+
+  </details>
 
   **Реализация C:** [idec_dec.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-661)
 
@@ -496,13 +536,22 @@
 
 - [`image\WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L69303)
 
-  Эта function выделяет и инициализирует object инкрементального декодера, который будет выводить выборки RGB/A, указанные 'csp', в предварительно выделенный buffer 'output_buffer'. Размер этого buffer составляет не менее 'output_buffer_size', а stride (расстояние в byte между двумя строками развертки) определяется 'output_stride'. Кроме того, output_buffer можно передать NULL, и в этом случае output buffer будет выделен автоматически при запуске декодирования. Цветовое пространство 'csp' учитывается при выделении этого buffer. Все остальные parameter игнорируются. Возвращает NULL, если выделение не удалось или некоторые parameter недействительны.
+  Эта function выделяет и инициализирует object инкрементального декодера, который будет выводить выборки RGB/A, указанные 'csp', в предварительно выделенный buffer 'output_buffer'.
 
   **Форма вызова [`WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L69303):**
 
   ```lm2
   image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function выделяет и инициализирует object инкрементального декодера, который будет выводить выборки RGB/A, указанные 'csp', в предварительно выделенный buffer 'output_buffer'. Размер этого buffer составляет не менее 'output_buffer_size', а stride (расстояние в byte между двумя строками развертки) определяется 'output_stride'. Кроме того, output_buffer можно передать NULL, и в этом случае output buffer будет выделен автоматически при запуске декодирования. Цветовое пространство 'csp' учитывается при выделении этого buffer. Все остальные parameter игнорируются. Возвращает NULL, если выделение не удалось или некоторые parameter недействительны.
+
+  ------------------------------------------------------------------------------ Обертка для WebPINewDecoder
+
+  </details>
 
   **Реализация C:** [idec_dec.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-715)
 
@@ -532,13 +581,24 @@
 
 - [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L71019)
 
-  Эта function выделяет и инициализирует object инкрементального декодера, который будет выводить необработанные образцы яркости/цветности в предварительно выделенные плоскости, если они предоставлены. Плоскость яркости определяется pointer 'luma', размером 'luma_size' и stride 'luma_stride'. Аналогично, плоскость цветности-u задается parameter 'u', 'u_size'  и 'u_stride', а плоскость цветности-v — 'v' и 'v_size'. То же самое и с альфа-плоскостью. pointer 'a' можно передать через NULL, если плоскость прозрачности не интересует. И наоборот, 'luma' может быть передан NULL, если предварительно выделенные плоскости не указаны. В этом случае output buffer будет автоматически выделен (с помощью MODE_YUVA) при запуске декодирования. Все parameter тогда игнорируются. Возвращает NULL, если выделение не удалось или parameter недействителен.
+  Эта function выделяет и инициализирует object инкрементального декодера, который будет выводить необработанные образцы яркости/цветности в предварительно выделенные плоскости, если они предоставлены. Плоскость яркости определяется pointer 'luma', размером 'luma_size' и stride 'luma_stride'. Аналогично, плоскость цветности-u задается parameter 'u', 'u_size'  и 'u_stride', а плоскость цветности-v — 'v' и 'v_size'.
 
   **Форма вызова [`WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L71019):**
 
   ```lm2
   image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function выделяет и инициализирует object инкрементального декодера, который будет выводить необработанные образцы яркости/цветности в предварительно выделенные плоскости, если они предоставлены. Плоскость яркости определяется pointer 'luma', размером 'luma_size' и stride 'luma_stride'. Аналогично, плоскость цветности-u задается parameter 'u', 'u_size'  и 'u_stride', а плоскость цветности-v — 'v' и 'v_size'.
+
+  То же самое и с альфа-плоскостью. pointer 'a' можно передать через NULL, если плоскость прозрачности не интересует. И наоборот, 'luma' может быть передан NULL, если предварительно выделенные плоскости не указаны. В этом случае output buffer будет автоматически выделен (с помощью MODE_YUVA) при запуске декодирования.
+
+  Все parameter тогда игнорируются. Возвращает NULL, если выделение не удалось или parameter недействителен.
+
+  </details>
 
   **Реализация C:** [idec_dec.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-739)
 
@@ -594,6 +654,13 @@
   image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------- Конструкторы/деструкторы
+
+  </details>
+
   **Реализация C:** [buffer_dec.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=ru#line-233)
 
   Источник: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L230) · [decode.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L219)
@@ -629,6 +696,13 @@
   ```lm2
   image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------------ Расширенное декодирование API
+
+  </details>
 
   **Реализация C:** [webp_dec.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-739)
 
@@ -799,6 +873,21 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Новую поверхность следует освободить с помощью SDL_DestroySurface(). Невыполнение этого требования приведет к утечке memory.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroySurface
+  са: SDL_LoadBMP_IO
+  са: SDL_SaveBMP
+
+  </details>
+
   **Реализация C:** [SDL_bmp.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=ru#line-676)
 
   Источник: [SDL_surface.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L574) · [SDL_surface.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L592)
@@ -818,6 +907,21 @@
   ```lm2
   image\sdl\LoadBMP_IO(input_src input_closeio)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Новую поверхность следует освободить с помощью SDL_DestroySurface(). Невыполнение этого требования приведет к утечке memory.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroySurface
+  са: SDL_LoadBMP
+  са: SDL_SaveBMP_IO
+
+  </details>
 
   **Реализация C:** [SDL_bmp.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=ru#line-210)
 
@@ -839,6 +943,23 @@
   image\sdl\LoadPNG(input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это задумано как удобная function для загрузки изображений из надежных источников. Если вы хотите загружать произвольные изображения, вам следует использовать libpng или другую библиотеку загрузки изображений, разработанную с учетом требований безопасности.
+
+  Новую поверхность следует освободить с помощью SDL_DestroySurface(). Невыполнение этого требования приведет к утечке memory.
+
+  Функцию можно вызывать из любого потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_DestroySurface
+  са: SDL_LoadPNG_IO
+  са: SDL_SavePNG
+
+  </details>
+
   **Реализация C:** [SDL_stb.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=ru#line-416)
 
   Источник: [SDL_surface.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L670) · [SDL_surface.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L692)
@@ -858,6 +979,23 @@
   ```lm2
   image\sdl\LoadPNG_IO(input_src input_closeio)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это задумано как удобная function для загрузки изображений из надежных источников. Если вы хотите загружать произвольные изображения, вам следует использовать libpng или другую библиотеку загрузки изображений, разработанную с учетом требований безопасности.
+
+  Новую поверхность следует освободить с помощью SDL_DestroySurface(). Невыполнение этого требования приведет к утечке memory.
+
+  Функцию можно вызывать из любого потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_DestroySurface
+  са: SDL_LoadPNG
+  са: SDL_SavePNG_IO
+
+  </details>
 
   **Реализация C:** [SDL_stb.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=ru#line-389)
 
@@ -879,6 +1017,20 @@
   image\sdl\LoadSurface(input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Новую поверхность следует освободить с помощью SDL_DestroySurface(). Невыполнение этого требования приведет к утечке memory.
+
+  Функцию можно вызывать из любого потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_DestroySurface
+  са: SDL_LoadSurface_IO
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-3134)
 
   Источник: [SDL_surface.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L533) · [SDL_surface.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L550)
@@ -898,6 +1050,20 @@
   ```lm2
   image\sdl\LoadSurface_IO(input_src input_closeio)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Новую поверхность следует освободить с помощью SDL_DestroySurface(). Невыполнение этого требования приведет к утечке memory.
+
+  Функцию можно вызывать из любого потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_DestroySurface
+  са: SDL_LoadSurface
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-3114)
 
@@ -934,6 +1100,13 @@
   ```lm2
   image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и декодирования в memory можно использовать внешний method.
+
+  </details>
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5621)
 
@@ -973,6 +1146,13 @@
   image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и декодирования в memory можно использовать внешний method.
+
+  </details>
+
   **Реализация C в исходном .cpp:** [lodepng.cpp:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5617)
 
   Источник: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L174) · [lodepng.h:178](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178)
@@ -990,6 +1170,13 @@
   ```lm2
   image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и декодирования в memory можно использовать внешний method.
+
+  </details>
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:5603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-5603)
 
@@ -1192,6 +1379,19 @@ ReadJpegHeader:
   image\sdl\ReadSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function ставит правильность выше скорости: она подходит для модульных тестов, но не предназначена для использования в игровом движке.
+
+  Как и SDL_GetRGBA, здесь используется весь диапазон 0..255  при преобразовании компонентов цвета из format пикселей с количеством bit менее 8 на компонент RGB.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:2760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2760)
 
   Источник: [SDL_surface.h:1657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1657) · [SDL_surface.h:1685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1685)
@@ -1212,6 +1412,17 @@ ReadJpegHeader:
   image\sdl\ReadSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function ставит правильность выше скорости: она подходит для модульных тестов, но не предназначена для использования в игровом движке.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2850)
 
   Источник: [SDL_surface.h:1687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1687) · [SDL_surface.h:1712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1712)
@@ -1229,6 +1440,14 @@ ReadJpegHeader:
   ```lm2
   image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter:
+  dec — instance декодера (in), из которого должен быть получен object демультиплексора.
+
+  </details>
 
   **Реализация C:** [anim_decode.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-468)
 
@@ -1468,13 +1687,20 @@ ReadJpegHeader:
 
 - [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L69674)
 
-  Декодируйте изображения WebP, на которые указывает 'data', в format Y'UV(*). Возвращаемый pointer — это buffer выборок Y. По возвращении *u и *v будут указывать на данные цветности U и V. Эти buffer U и V не нужно передавать в WebPFree(), в отличие от возвращаемого buffer Y luma. Размеры плоскостей U и V равны (*width + 1) / 2  и (*height + 1) / 2. ). При возврате buffer Y имеет stride, возвращаемый как «*stride», а U и V имеют общий stride, возвращаемый как «*uv_stride». 'width' и 'height' могут быть NULL, остальные pointer быть не должны. Возвращает NULL в случае ошибки. (*) Также называется Y'CbCr. См.: https://en.wikipedia.org/wiki/YCbCr.
+  Декодируйте изображения WebP, на которые указывает 'data', в format Y'UV(*).
 
   **Форма вызова [`WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L69674):**
 
   ```lm2
   image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Декодируйте изображения WebP, на которые указывает 'data', в format Y'UV(*). Возвращаемый pointer — это buffer выборок Y. По возвращении *u и *v будут указывать на данные цветности U и V. Эти buffer U и V не нужно передавать в WebPFree(), в отличие от возвращаемого buffer Y luma. Размеры плоскостей U и V равны (*width + 1) / 2  и (*height + 1) / 2. ). При возврате buffer Y имеет stride, возвращаемый как «*stride», а U и V имеют общий stride, возвращаемый как «*uv_stride». 'width' и 'height' могут быть NULL, остальные pointer быть не должны. Возвращает NULL в случае ошибки. (*) Также называется Y'CbCr. См.: https://en.wikipedia.org/wiki/YCbCr.
+
+  </details>
 
   **Реализация C:** [webp_dec.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-671)
 
@@ -1570,6 +1796,15 @@ ReadJpegHeader:
   image\libnsbmp\bmp_decode(input_bmp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function декодирует данные BMP так, что bmp->bitmap является допустимым изображением. Состояние bmp->decoded при выходе устанавливается на TRUE, так что можно легко определить, какие BMP находятся в полностью декодированном состоянии.
+
+  экспортированный интерфейс, описанный в libnsbmp.h
+
+  </details>
+
   **Реализация C:** [libnsbmp.c:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1276)
 
   Источник: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1275) · [libnsbmp.h:192](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L192)
@@ -1589,6 +1824,17 @@ ReadJpegHeader:
   ```lm2
   image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Растровые изображения не имеют встроенной поддержки прозрачности.  Однако существует "trick", который используется в некоторых случаях, когда первый пиксель растрового изображения становится "transparency index".  Приложение декодирования может заменить этот index любым цветом фона, который оно выберет, чтобы создать иллюзию прозрачности.
+
+  Когда использовать прозрачность, остается на усмотрение приложения декодирования.
+
+  экспортированный интерфейс, описанный в libnsbmp.h
+
+  </details>
 
   **Реализация C:** [libnsbmp.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1343)
 
@@ -1914,6 +2160,13 @@ ReadJpegHeader:
   image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
+
   **Реализация C:** [gif.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1951)
 
   Источник: [gif.c:1950](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1950) · [nsgif.h:348](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L348)
@@ -1931,6 +2184,15 @@ ReadJpegHeader:
   ```lm2
   image\qoi\qoi_decode(input_data input_size input_desc input_channels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function либо возвращает NULL в случае сбоя (неверные parameter или сбой malloc), либо pointer на декодированные пиксели. В случае успеха структура qoi_desc заполняется описанием из заголовка файла.
+
+  После использования возвращаемые данные пикселей должны иметь вид free()d.
+
+  </details>
 
   **Реализация в заголовке:** [qoi.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-488)
 
@@ -2072,6 +2334,13 @@ ReadJpegHeader:
   image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  16-bit на канал интерфейс
+
+  </details>
+
   **Реализация в заголовке:** [stb_image.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1467)
 
   Источник: [stb_image.h:482](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L482) · [stb_image.h:487](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L487)
@@ -2089,6 +2358,13 @@ ReadJpegHeader:
   ```lm2
   image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  8-bit на канал интерфейс
+
+  </details>
 
   **Реализация в заголовке:** [stb_image.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1484)
 
@@ -2123,6 +2399,13 @@ ReadJpegHeader:
   ```lm2
   image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  float-поканальный интерфейс
+
+  </details>
 
   **Реализация в заголовке:** [stb_image.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1533)
 
@@ -2351,13 +2634,22 @@ PixelStorage:
 
 - [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L71248)
 
-  Освободите всю memory, связанную с buffer. Всегда должен вызываться последним. Примечание: не освобождает саму structure 'buffer'.
+  Освободите всю memory, связанную с buffer. Всегда должен вызываться последним.
 
   **Форма вызова [`WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L71248):**
 
   ```lm2
   image\libwebp\WebPFreeDecBuffer(input_buffer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободите всю memory, связанную с buffer. Всегда должен вызываться последним.
+
+  Примечание: не освобождает саму structure 'buffer'.
+
+  </details>
 
   **Реализация C:** [buffer_dec.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=ru#line-242)
 
@@ -2396,6 +2688,17 @@ PixelStorage:
 
   При вызове `run` получим значение типа `bmp_result`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это позволит отсканировать предоставленные данные и выполнить проверку, чтобы убедиться, что данные являются допустимыми BMP, и подготовит structure растрового изображения, готовую к декодированию.
+
+  Эту function необходимо вызвать и вернуть BMP_OK перед bmp_decode(), поскольку она подготавливает внутреннее состояние bmp для процесса декодирования.
+
+  экспортированный интерфейс, описанный в libnsbmp.h
+
+  </details>
+
   **Реализация C:** [libnsbmp.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1239)
 
   Источник: [libnsbmp.c:1238](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1238) · [libnsbmp.h:161](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L161)
@@ -2431,6 +2734,17 @@ PixelStorage:
   ```lm2
   image\libnsbmp\ico_analyse(input_ico input_size input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function просканирует предоставленные данные и выполнит проверку, чтобы убедиться, что данные являются действительными ICO.
+
+  Эту function необходимо вызывать до ico_find().
+
+  экспортированный интерфейс, описанный в libnsbmp.h
+
+  </details>
 
   **Реализация C:** [libnsbmp.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=ru#line-1261)
 
@@ -2469,6 +2783,15 @@ PixelStorage:
   ```lm2
   image\qoi\qoi_read(input_filename input_desc input_channels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function либо возвращает NULL в случае сбоя (неверные данные, сбой malloc или fopen), либо pointer на декодированные пиксели. В случае успеха структура qoi_desc будет заполнена описанием из заголовка файла.
+
+  После использования возвращаемые данные пикселей должны иметь вид free()d.
+
+  </details>
 
   **Реализация в заголовке:** [qoi.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-619)
 

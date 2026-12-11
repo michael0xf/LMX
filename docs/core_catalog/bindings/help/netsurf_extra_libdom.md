@@ -46,6 +46,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_0dbb77b8862760f5"></a>
 ## `dom__html_select_element_add`
 
+Functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -59,8 +61,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 dom_exception dom__html_select_element_add ( dom_html_select_element * select , struct dom_html_element * ele , struct dom_html_element * before )
 ```
-
-Functions
 
 **Native result:** `dom_exception`.
 
@@ -80,6 +80,8 @@ Source: [html_select_element.c:636](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_30e61df7138c4ddc"></a>
 ## `dom__html_select_element_get_options`
 
+The collection of OPTION elements of this element
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -92,8 +94,6 @@ Source: [html_select_element.c:636](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom__html_select_element_get_options ( dom_html_select_element * ele , struct dom_html_options_collection * * col )
 ```
-
-The collection of OPTION elements of this element
 
 **Result:** DOM_NO_ERR on success.
 
@@ -113,6 +113,8 @@ Source: [html_select_element.c:476](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_26eda91c0dfe246a"></a>
 ## `dom_attr_get_bool`
 
+Get the bool value of this attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -125,8 +127,6 @@ Source: [html_select_element.c:476](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_attr_get_bool ( dom_attr * a , bool * value )
 ```
-
-Get the bool value of this attribute
 
 **Result:** DOM_NO_ERR on success,
 DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a bool
@@ -148,6 +148,8 @@ Source: [attr.c:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 <a id="method-capi_3d8a68f74dfa1983"></a>
 ## `dom_attr_get_integer`
 
+Get the integer value of this attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -160,8 +162,6 @@ Source: [attr.c:332](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 ```c
 dom_exception dom_attr_get_integer ( dom_attr * a , uint32_t * value )
 ```
-
-Get the integer value of this attribute
 
 **Result:** DOM_NO_ERR on success,
 DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a integer
@@ -276,6 +276,8 @@ Source: [attr.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 <a id="method-capi_3c5182171d499ee1"></a>
 ## `dom_attr_get_short`
 
+Get the short value of this attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -288,8 +290,6 @@ Source: [attr.h:95](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 ```c
 dom_exception dom_attr_get_short ( dom_attr * a , unsigned short * value )
 ```
-
-Get the short value of this attribute
 
 **Result:** DOM_NO_ERR on success,
 DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a short
@@ -342,6 +342,8 @@ Source: [attr.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 <a id="method-capi_122ba09db486eb7e"></a>
 ## `dom_attr_get_type`
 
+Following are our implementation specific APIs.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -354,7 +356,31 @@ Source: [attr.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77
 dom_attr_type dom_attr_get_type ( dom_attr * a )
 ```
 
-Following are our implementation specific APIs.
+**Result:** the type
+
+**Call shape [`dom_attr_get_type`](../document.lm2#L36446):**
+
+```lm2
+document\dom\libdom\dom_attr_get_type(input_a)
+```
+
+<a id="worked-capi_122ba09db486eb7e"></a>
+**LMX example · `dom_attr_get_type`**
+
+Collect the inputs of `dom_attr_get_type` in one method description.
+
+```lm2
+ReadDomAttrGetType:
+    @document\dom\libdom\dom_attr: a
+    return: document\dom\libdom\dom_attr_type
+    run:
+        return: document\dom\libdom\dom_attr_get_type(a)
+```
+
+Calling `run` yields a `dom_attr_type` value that another method of the same input type can receive.
+
+<details>
+<summary>Details from the library documentation</summary>
 
 These APIs are defined for the purpose that there are some attributes in
 HTML and other DOM module whose type is not DOMString, but uint32_t or
@@ -379,28 +405,7 @@ dom_attr_get_* functions.
 
 Get the Attr Node type
 
-**Result:** the type
-
-**Call shape [`dom_attr_get_type`](../document.lm2#L36446):**
-
-```lm2
-document\dom\libdom\dom_attr_get_type(input_a)
-```
-
-<a id="worked-capi_122ba09db486eb7e"></a>
-**LMX example · `dom_attr_get_type`**
-
-Collect the inputs of `dom_attr_get_type` in one method description.
-
-```lm2
-ReadDomAttrGetType:
-    @document\dom\libdom\dom_attr: a
-    return: document\dom\libdom\dom_attr_type
-    run:
-        return: document\dom\libdom\dom_attr_get_type(a)
-```
-
-Calling `run` yields a `dom_attr_type` value that another method of the same input type can receive.
+</details>
 
 **C implementation:** [attr.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-193)
 
@@ -474,6 +479,8 @@ Source: [attr.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 <a id="method-capi_1845c03f8e4e9029"></a>
 ## `dom_attr_mark_readonly`
 
+Make a attribute node readonly
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -484,10 +491,6 @@ Source: [attr.h:104](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 void dom_attr_mark_readonly ( dom_attr * a )
 ```
 
-Make a attribute node readonly
-
-Set the node as a readonly attribute
-
 **Native result:** `void`.
 
 **Call shape [`dom_attr_mark_readonly`](../document.lm2#L36455):**
@@ -495,6 +498,13 @@ Set the node as a readonly attribute
 ```lm2
 document\dom\libdom\dom_attr_mark_readonly(input_a)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set the node as a readonly attribute
+
+</details>
 
 **C implementation:** [attr.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-404)
 
@@ -505,6 +515,8 @@ Source: [attr.c:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 
 <a id="method-capi_9769bedb3c881030"></a>
 ## `dom_attr_set_bool`
+
+Set the bool value of this attribute
 
 ### Arguments
 
@@ -518,8 +530,6 @@ Source: [attr.c:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 ```c
 dom_exception dom_attr_set_bool ( dom_attr * a , bool value )
 ```
-
-Set the bool value of this attribute
 
 **Result:** DOM_NO_ERR on success,
 DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a bool
@@ -542,6 +552,8 @@ Source: [attr.c:351](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 <a id="method-capi_492120e30e7467f5"></a>
 ## `dom_attr_set_integer`
 
+Set the integer value of this attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -554,8 +566,6 @@ Source: [attr.c:351](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 ```c
 dom_exception dom_attr_set_integer ( dom_attr * a , uint32_t value )
 ```
-
-Set the integer value of this attribute
 
 **Result:** DOM_NO_ERR on success,
 DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a integer
@@ -578,6 +588,8 @@ Source: [attr.c:217](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 <a id="method-capi_06a654ef9aee50c1"></a>
 ## `dom_attr_set_short`
 
+Set the short value of this attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -590,8 +602,6 @@ Source: [attr.c:217](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 ```c
 dom_exception dom_attr_set_short ( dom_attr * a , unsigned short value )
 ```
-
-Set the short value of this attribute
 
 **Result:** DOM_NO_ERR on success,
 DOM_ATTR_WRONG_TYPE_ERR if the attribute node is not a short
@@ -2563,6 +2573,8 @@ Source: [element.h:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 <a id="method-capi_fab0ecfb28b3dca3"></a>
 ## `dom_element_named_ancestor_node`
 
+Functions for implementing some libcss selection callbacks. Note that they don't take a reference to the returned element, as such they are UNSAFE if you require the returned element to live beyond the next time the DOM gets a chance to change.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2577,12 +2589,6 @@ Source: [element.h:338](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 dom_exception dom_element_named_ancestor_node ( dom_element * element , lwc_string * name , dom_element * * ancestor )
 ```
 
-Functions for implementing some libcss selection callbacks. Note that they don't take a reference to the returned element, as such they are UNSAFE if you require the returned element to live beyond the next time the DOM gets a chance to change.
-
-Get a named ancestor node
-
-The caller is responsible for unreffing the returned node.
-
 **Result:** DOM_NO_ERR.
 
 **Call shape [`dom_element_named_ancestor_node`](../document.lm2#L27678):**
@@ -2590,6 +2596,15 @@ The caller is responsible for unreffing the returned node.
 ```lm2
 document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Get a named ancestor node
+
+The caller is responsible for unreffing the returned node.
+
+</details>
 
 **C implementation:** [element.c:1242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=en#line-1242)
 
@@ -2600,6 +2615,8 @@ Source: [element.c:1232](https://github.com/netsurf-browser/libdom/blob/e4150b65
 
 <a id="method-capi_777111b93bb54270"></a>
 ## `dom_element_named_parent_node`
+
+Get a named parent node
 
 ### Arguments
 
@@ -2615,10 +2632,6 @@ Source: [element.c:1232](https://github.com/netsurf-browser/libdom/blob/e4150b65
 dom_exception dom_element_named_parent_node ( dom_element * element , lwc_string * name , dom_element * * parent )
 ```
 
-Get a named parent node
-
-The caller is responsible for unreffing the returned node.
-
 **Result:** DOM_NO_ERR.
 
 **Call shape [`dom_element_named_parent_node`](../document.lm2#L27693):**
@@ -2626,6 +2639,13 @@ The caller is responsible for unreffing the returned node.
 ```lm2
 document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The caller is responsible for unreffing the returned node.
+
+</details>
 
 **C implementation:** [element.c:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=en#line-1274)
 
@@ -2636,6 +2656,8 @@ Source: [element.c:1264](https://github.com/netsurf-browser/libdom/blob/e4150b65
 
 <a id="method-capi_33c5b23bb0129325"></a>
 ## `dom_element_parent_node`
+
+Get a named parent node
 
 ### Arguments
 
@@ -2650,10 +2672,6 @@ Source: [element.c:1264](https://github.com/netsurf-browser/libdom/blob/e4150b65
 dom_exception dom_element_parent_node ( dom_element * element , dom_element * * parent )
 ```
 
-Get a named parent node
-
-The caller is responsible for unreffing the returned node.
-
 **Result:** DOM_NO_ERR.
 
 **Call shape [`dom_element_parent_node`](../document.lm2#L27707):**
@@ -2661,6 +2679,13 @@ The caller is responsible for unreffing the returned node.
 ```lm2
 document\dom\libdom\dom_element_parent_node(input_element input_parent)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The caller is responsible for unreffing the returned node.
+
+</details>
 
 **C implementation:** [element.c:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=en#line-1306)
 
@@ -2993,6 +3018,8 @@ Source: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 <a id="method-capi_536dc7fd13111ce2"></a>
 ## `dom_event_listener_create`
 
+Create an EventListener
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3006,8 +3033,6 @@ Source: [element.h:303](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 ```c
 dom_exception dom_event_listener_create ( handle_event handler , void * pw , dom_event_listener * * listener )
 ```
-
-Create an EventListener
 
 **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion.
 
@@ -3027,6 +3052,8 @@ Source: [event_listener.c:13](https://github.com/netsurf-browser/libdom/blob/e41
 <a id="method-capi_c9fc7253b6267b89"></a>
 ## `dom_event_listener_ref`
 
+Claim a new reference on the listener object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3036,8 +3063,6 @@ Source: [event_listener.c:13](https://github.com/netsurf-browser/libdom/blob/e41
 ```c
 void dom_event_listener_ref ( dom_event_listener * listener )
 ```
-
-Claim a new reference on the listener object
 
 **Native result:** `void`.
 
@@ -3070,6 +3095,8 @@ Source: [event_listener.c:38](https://github.com/netsurf-browser/libdom/blob/e41
 <a id="method-capi_37f3be83ffb6c985"></a>
 ## `dom_event_listener_unref`
 
+Release a reference on the listener object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3079,8 +3106,6 @@ Source: [event_listener.c:38](https://github.com/netsurf-browser/libdom/blob/e41
 ```c
 void dom_event_listener_unref ( dom_event_listener * listener )
 ```
-
-Release a reference on the listener object
 
 **Native result:** `void`.
 
@@ -3266,6 +3291,8 @@ Source: [event_target.h:96](https://github.com/netsurf-browser/libdom/blob/e4150
 <a id="method-capi_899d4ab586609ca0"></a>
 ## `dom_html_anchor_element_blur`
 
+Blur this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3277,8 +3304,6 @@ Source: [event_target.h:96](https://github.com/netsurf-browser/libdom/blob/e4150
 ```c
 dom_exception dom_html_anchor_element_blur ( dom_html_anchor_element * ele )
 ```
-
-Blur this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -3310,6 +3335,8 @@ Source: [html_anchor_element.c:215](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_747f18fe5a8e37c3"></a>
 ## `dom_html_anchor_element_focus`
 
+Focus this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3321,8 +3348,6 @@ Source: [html_anchor_element.c:215](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_anchor_element_focus ( dom_html_anchor_element * ele )
 ```
-
-Focus this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -4904,6 +4929,8 @@ Source: [html_area_element.h:39](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_68a6dc2cd760a53b"></a>
 ## `dom_html_area_element_get_no_href`
 
+Get the no_href property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4916,8 +4943,6 @@ Source: [html_area_element.h:39](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_area_element_get_no_href ( dom_html_area_element * ele , bool * no_href )
 ```
-
-Get the no_href property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -4968,6 +4993,8 @@ Source: [html_area_element.h:51](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_769a1e7e35b3fcea"></a>
 ## `dom_html_area_element_get_tab_index`
 
+Set the tab_index property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4980,8 +5007,6 @@ Source: [html_area_element.h:51](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_area_element_get_tab_index ( dom_html_area_element * area , int32_t * tab_index )
 ```
-
-Set the tab_index property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -5156,6 +5181,8 @@ Source: [html_area_element.h:42](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_757fb3bdfb587d7f"></a>
 ## `dom_html_area_element_set_no_href`
 
+Set the no_href property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5168,8 +5195,6 @@ Source: [html_area_element.h:42](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_area_element_set_no_href ( dom_html_area_element * ele , bool no_href )
 ```
-
-Set the no_href property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -5220,6 +5245,8 @@ Source: [html_area_element.h:54](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_9623214bc527cb72"></a>
 ## `dom_html_area_element_set_tab_index`
 
+Set the tab_index property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5232,8 +5259,6 @@ Source: [html_area_element.h:54](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_area_element_set_tab_index ( dom_html_area_element * area , uint32_t tab_index )
 ```
-
-Set the tab_index property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -5470,6 +5495,8 @@ Source: [html_basefont_element.h:29](https://github.com/netsurf-browser/libdom/b
 <a id="method-capi_4bb710229128f42f"></a>
 ## `dom_html_base_font_element_get_size`
 
+Get the width Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5482,8 +5509,6 @@ Source: [html_basefont_element.h:29](https://github.com/netsurf-browser/libdom/b
 ```c
 dom_exception dom_html_base_font_element_get_size ( dom_html_base_font_element * element , int32_t * size )
 ```
-
-Get the width Property
 
 **Native result:** `dom_exception`.
 
@@ -5565,6 +5590,8 @@ Source: [html_basefont_element.h:32](https://github.com/netsurf-browser/libdom/b
 <a id="method-capi_4f78f3014bcacf6b"></a>
 ## `dom_html_base_font_element_set_size`
 
+Set the width Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5577,8 +5604,6 @@ Source: [html_basefont_element.h:32](https://github.com/netsurf-browser/libdom/b
 ```c
 dom_exception dom_html_base_font_element_set_size ( dom_html_base_font_element * element , uint32_t size )
 ```
-
-Set the width Property
 
 **Native result:** `dom_exception`.
 
@@ -6075,6 +6100,8 @@ Source: [html_button_element.h:21](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_4dae1c164648a04e"></a>
 ## `dom_html_button_element_get_disabled`
 
+Get the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6087,8 +6114,6 @@ Source: [html_button_element.h:21](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_button_element_get_disabled ( dom_html_button_element * button , bool * disabled )
 ```
-
-Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -6294,6 +6319,8 @@ Source: [html_button_element.h:24](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_e5d19e4905587996"></a>
 ## `dom_html_button_element_set_disabled`
 
+Set the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6306,8 +6333,6 @@ Source: [html_button_element.h:24](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_button_element_set_disabled ( dom_html_button_element * button , bool disabled )
 ```
-
-Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -6451,6 +6476,8 @@ Source: [html_canvas_element.h:24](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_3bdd9f33eab8b617"></a>
 ## `dom_html_canvas_element_get_width`
 
+API functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6463,8 +6490,6 @@ Source: [html_canvas_element.h:24](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_canvas_element_get_width ( dom_html_canvas_element * object , dom_ulong * width )
 ```
-
-API functions
 
 **Native result:** `dom_exception`.
 
@@ -6546,6 +6571,8 @@ Source: [html_canvas_element.h:21](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_e5ac8d8709e7ed8b"></a>
 ## `dom_html_collection_get_length`
 
+Get the length of this dom_html_collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6558,8 +6585,6 @@ Source: [html_canvas_element.h:21](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_collection_get_length ( dom_html_collection * col , uint32_t * len )
 ```
-
-Get the length of this dom_html_collection
 
 **Result:** DOM_NO_ERR on success.
 
@@ -6579,6 +6604,8 @@ Source: [html_collection.c:109](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_8b80a3f693bf0f14"></a>
 ## `dom_html_collection_item`
 
+Get the node with certain index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6592,8 +6619,6 @@ Source: [html_collection.c:109](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 dom_exception dom_html_collection_item ( dom_html_collection * col , uint32_t index , struct dom_node * * node )
 ```
-
-Get the node with certain index
 
 **Result:** DOM_NO_ERR on success.
 
@@ -6613,6 +6638,8 @@ Source: [html_collection.c:152](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_5771697c4bcef093"></a>
 ## `dom_html_collection_named_item`
 
+Get the node in the collection according name
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6626,8 +6653,6 @@ Source: [html_collection.c:152](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 dom_exception dom_html_collection_named_item ( dom_html_collection * col , dom_string * name , struct dom_node * * node )
 ```
-
-Get the node in the collection according name
 
 **Result:** DOM_NO_ERR on success.
 
@@ -6647,6 +6672,8 @@ Source: [html_collection.c:204](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_a7deca7081003c9e"></a>
 ## `dom_html_collection_ref`
 
+Claim a reference on this collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6656,8 +6683,6 @@ Source: [html_collection.c:204](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 void dom_html_collection_ref ( dom_html_collection * col )
 ```
-
-Claim a reference on this collection
 
 **Native result:** `void`.
 
@@ -6677,6 +6702,8 @@ Source: [html_collection.c:287](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_be6f5ab1bcc698e1"></a>
 ## `dom_html_collection_unref`
 
+Relese a reference on this collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6686,8 +6713,6 @@ Source: [html_collection.c:287](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 void dom_html_collection_unref ( dom_html_collection * col )
 ```
-
-Relese a reference on this collection
 
 **Native result:** `void`.
 
@@ -6707,6 +6732,8 @@ Source: [html_collection.c:300](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_30bb81c92eebf48d"></a>
 ## `dom_html_directory_element_get_compact`
 
+Get the compact property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6719,8 +6746,6 @@ Source: [html_collection.c:300](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 dom_exception dom_html_directory_element_get_compact ( dom_html_directory_element * ele , bool * compact )
 ```
-
-Get the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -6740,6 +6765,8 @@ Source: [html_directory_element.c:87](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_0541ef510d5f5a79"></a>
 ## `dom_html_directory_element_set_compact`
 
+Set the compact property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6752,8 +6779,6 @@ Source: [html_directory_element.c:87](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_directory_element_set_compact ( dom_html_directory_element * ele , bool compact )
 ```
-
-Set the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -6835,6 +6860,8 @@ Source: [html_div_element.h:20](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_7734260b7dfbc7c7"></a>
 ## `dom_html_dlist_element_get_compact`
 
+Get the compact property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6847,8 +6874,6 @@ Source: [html_div_element.h:20](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 dom_exception dom_html_dlist_element_get_compact ( dom_html_dlist_element * ele , bool * compact )
 ```
-
-Get the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -6868,6 +6893,8 @@ Source: [html_dlist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_0571ac96515a62ae"></a>
 ## `dom_html_dlist_element_set_compact`
 
+Set the compact property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6880,8 +6907,6 @@ Source: [html_dlist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_dlist_element_set_compact ( dom_html_dlist_element * ele , bool compact )
 ```
-
-Set the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -7830,6 +7855,8 @@ Source: [html_element.h:84](https://github.com/netsurf-browser/libdom/blob/e4150
 <a id="method-capi_f2be6f0c4f588a55"></a>
 ## `dom_html_field_set_element_get_form`
 
+Get the dom_html_form_element object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7842,8 +7869,6 @@ Source: [html_element.h:84](https://github.com/netsurf-browser/libdom/blob/e4150
 ```c
 dom_exception dom_html_field_set_element_get_form ( dom_html_field_set_element * ele , dom_html_form_element * * form )
 ```
-
-Get the dom_html_form_element object
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -8111,6 +8136,8 @@ Source: [html_form_element.h:29](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_1687bde682a20db7"></a>
 ## `dom_html_form_element_get_elements`
 
+Get the form controls under this form element
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8123,8 +8150,6 @@ Source: [html_form_element.h:29](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_form_element_get_elements ( dom_html_form_element * ele , struct dom_html_collection * * col )
 ```
-
-Get the form controls under this form element
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -8175,6 +8200,8 @@ Source: [html_form_element.h:35](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_28592d1167b2e5cd"></a>
 ## `dom_html_form_element_get_length`
 
+Get the number of form controls under this form element
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8187,8 +8214,6 @@ Source: [html_form_element.h:35](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_form_element_get_length ( dom_html_form_element * ele , uint32_t * len )
 ```
-
-Get the number of form controls under this form element
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -8282,6 +8307,8 @@ Source: [html_form_element.h:47](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_a4caa5f9232517cf"></a>
 ## `dom_html_form_element_reset`
 
+Reset this form
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8293,8 +8320,6 @@ Source: [html_form_element.h:47](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_form_element_reset ( dom_html_form_element * ele )
 ```
-
-Reset this form
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -8469,6 +8494,8 @@ Source: [html_form_element.h:50](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_c78042ced323cd5e"></a>
 ## `dom_html_form_element_submit`
 
+Submit this form
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8480,8 +8507,6 @@ Source: [html_form_element.h:50](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_form_element_submit ( dom_html_form_element * ele )
 ```
-
-Submit this form
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -8687,6 +8712,8 @@ Source: [html_frame_element.h:42](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_24cebd5d3228323e"></a>
 ## `dom_html_frame_element_get_no_resize`
 
+Get the no_resize property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8699,8 +8726,6 @@ Source: [html_frame_element.h:42](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_frame_element_get_no_resize ( dom_html_frame_element * ele , bool * no_resize )
 ```
-
-Get the no_resize property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -8937,6 +8962,8 @@ Source: [html_frame_element.h:45](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_7125bfbb82eca3ff"></a>
 ## `dom_html_frame_element_set_no_resize`
 
+Set the no_resize property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8949,8 +8976,6 @@ Source: [html_frame_element.h:45](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_frame_element_set_no_resize ( dom_html_frame_element * ele , bool no_resize )
 ```
-
-Set the no_resize property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -9323,6 +9348,8 @@ Source: [html_hr_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4
 <a id="method-capi_2bff823caddce32d"></a>
 ## `dom_html_hr_element_get_no_shade`
 
+Get the no_shade property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9335,8 +9362,6 @@ Source: [html_hr_element.h:23](https://github.com/netsurf-browser/libdom/blob/e4
 ```c
 dom_exception dom_html_hr_element_get_no_shade ( dom_html_hr_element * ele , bool * no_shade )
 ```
-
-Get the no_shade property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -9449,6 +9474,8 @@ Source: [html_hr_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4
 <a id="method-capi_c9827d1b750fce76"></a>
 ## `dom_html_hr_element_set_no_shade`
 
+Set the no_shade property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9461,8 +9488,6 @@ Source: [html_hr_element.h:26](https://github.com/netsurf-browser/libdom/blob/e4
 ```c
 dom_exception dom_html_hr_element_set_no_shade ( dom_html_hr_element * ele , bool no_shade )
 ```
-
-Set the no_shade property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -9649,6 +9674,8 @@ Source: [html_iframe_element.h:24](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_e9d2dc7bfb2ea65d"></a>
 ## `dom_html_iframe_element_get_content_document`
 
+Get the content_document property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9661,8 +9688,6 @@ Source: [html_iframe_element.h:24](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_iframe_element_get_content_document ( dom_html_iframe_element * ele , dom_document * * content_document )
 ```
-
-Get the content_document property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -10426,6 +10451,8 @@ Source: [html_image_element.h:68](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_6bfc9964ffe6aa22"></a>
 ## `dom_html_image_element_get_is_map`
 
+Get the is_map property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10438,8 +10465,6 @@ Source: [html_image_element.h:68](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_image_element_get_is_map ( dom_html_image_element * ele , bool * is_map )
 ```
-
-Get the is_map property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -10812,6 +10837,8 @@ Source: [html_image_element.h:71](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_49c47008ed6c8ad9"></a>
 ## `dom_html_image_element_set_is_map`
 
+Set the is_map property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10824,8 +10851,6 @@ Source: [html_image_element.h:71](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_image_element_set_is_map ( dom_html_image_element * ele , bool is_map )
 ```
-
-Set the is_map property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11031,6 +11056,8 @@ Source: [html_image_element.h:83](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_55465c380e16d950"></a>
 ## `dom_html_input_element_blur`
 
+Blur this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11042,8 +11069,6 @@ Source: [html_image_element.h:83](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_input_element_blur ( dom_html_input_element * ele )
 ```
-
-Blur this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11063,6 +11088,8 @@ Source: [html_input_element.c:463](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_f5814ba39534c6c3"></a>
 ## `dom_html_input_element_click`
 
+Click this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11074,8 +11101,6 @@ Source: [html_input_element.c:463](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_input_element_click ( dom_html_input_element * ele )
 ```
-
-Click this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11095,6 +11120,8 @@ Source: [html_input_element.c:523](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_6786063f49a1ee52"></a>
 ## `dom_html_input_element_focus`
 
+Focus this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11106,8 +11133,6 @@ Source: [html_input_element.c:523](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_input_element_focus ( dom_html_input_element * ele )
 ```
-
-Focus this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11251,6 +11276,8 @@ Source: [html_input_element.h:53](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_382893322c54de57"></a>
 ## `dom_html_input_element_get_checked`
 
+Get the checked property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11263,8 +11290,6 @@ Source: [html_input_element.h:53](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_input_element_get_checked ( dom_html_input_element * input , bool * checked )
 ```
-
-Get the checked property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11284,6 +11309,8 @@ Source: [html_input_element.c:159](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_6d67032cc2a46a01"></a>
 ## `dom_html_input_element_get_default_checked`
 
+Get the defaultChecked property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11296,8 +11323,6 @@ Source: [html_input_element.c:159](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_input_element_get_default_checked ( dom_html_input_element * input , bool * default_checked )
 ```
-
-Get the defaultChecked property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11317,6 +11342,8 @@ Source: [html_input_element.c:232](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_7fda0491e39f2897"></a>
 ## `dom_html_input_element_get_default_value`
 
+Get the defaultValue property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11329,8 +11356,6 @@ Source: [html_input_element.c:232](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_input_element_get_default_value ( dom_html_input_element * input , dom_string * * default_value )
 ```
-
-Get the defaultValue property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11350,6 +11375,8 @@ Source: [html_input_element.c:192](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_2cd56a0038463e07"></a>
 ## `dom_html_input_element_get_disabled`
 
+Get the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11362,8 +11389,6 @@ Source: [html_input_element.c:192](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_input_element_get_disabled ( dom_html_input_element * input , bool * disabled )
 ```
-
-Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11476,6 +11501,8 @@ Source: [html_input_element.h:77](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_ede9d40d39a46322"></a>
 ## `dom_html_input_element_get_read_only`
 
+Get the readOnly property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11488,8 +11515,6 @@ Source: [html_input_element.h:77](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_input_element_get_read_only ( dom_html_input_element * input , bool * read_only )
 ```
-
-Get the readOnly property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11695,6 +11720,8 @@ Source: [html_input_element.h:116](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_0cdcd96195f1c242"></a>
 ## `dom_html_input_element_select`
 
+Select this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11706,8 +11733,6 @@ Source: [html_input_element.h:116](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_input_element_select ( dom_html_input_element * ele )
 ```
-
-Select this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11851,6 +11876,8 @@ Source: [html_input_element.h:56](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_2425e0d08692d18a"></a>
 ## `dom_html_input_element_set_checked`
 
+Set the checked property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11863,8 +11890,6 @@ Source: [html_input_element.h:56](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_input_element_set_checked ( dom_html_input_element * input , bool checked )
 ```
-
-Set the checked property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11884,6 +11909,8 @@ Source: [html_input_element.c:178](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_2ec129e88aa6052e"></a>
 ## `dom_html_input_element_set_default_checked`
 
+Set the defaultChecked property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11896,8 +11923,6 @@ Source: [html_input_element.c:178](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_input_element_set_default_checked ( dom_html_input_element * input , bool default_checked )
 ```
-
-Set the defaultChecked property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11917,6 +11942,8 @@ Source: [html_input_element.c:247](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_8f4bc41b617746d9"></a>
 ## `dom_html_input_element_set_default_value`
 
+Set the defaultValue property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11929,8 +11956,6 @@ Source: [html_input_element.c:247](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_input_element_set_default_value ( dom_html_input_element * input , dom_string * default_value )
 ```
-
-Set the defaultValue property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -11950,6 +11975,8 @@ Source: [html_input_element.c:210](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_931ef66083aee89a"></a>
 ## `dom_html_input_element_set_disabled`
 
+Set the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11962,8 +11989,6 @@ Source: [html_input_element.c:210](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_input_element_set_disabled ( dom_html_input_element * input , bool disabled )
 ```
-
-Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -12045,6 +12070,8 @@ Source: [html_input_element.h:80](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_33674863fbfd973e"></a>
 ## `dom_html_input_element_set_read_only`
 
+Set the readOnly property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12057,8 +12084,6 @@ Source: [html_input_element.h:80](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_input_element_set_read_only ( dom_html_input_element * input , bool read_only )
 ```
-
-Set the readOnly property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -12245,6 +12270,8 @@ Source: [html_input_element.h:119](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_47daf23bcb4b4c70"></a>
 ## `dom_html_isindex_element_get_form`
 
+Get the form element which contains this element
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12257,8 +12284,6 @@ Source: [html_input_element.h:119](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_isindex_element_get_form ( dom_html_isindex_element * ele , struct dom_html_form_element * * form )
 ```
-
-Get the form element which contains this element
 
 **Result:** DOM_NO_ERR on success.
 
@@ -12371,6 +12396,8 @@ Source: [html_label_element.h:19](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_b42e50bc2d8e7d76"></a>
 ## `dom_html_label_element_get_form`
 
+Get the dom_html_form_element object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12383,8 +12410,6 @@ Source: [html_label_element.h:19](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_label_element_get_form ( dom_html_label_element * ele , dom_html_form_element * * form )
 ```
-
-Get the dom_html_form_element object
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -12571,6 +12596,8 @@ Source: [html_legend_element.h:28](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_c64015770f9fc4ec"></a>
 ## `dom_html_legend_element_get_form`
 
+Get the dom_html_form_element object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12583,8 +12610,6 @@ Source: [html_legend_element.h:28](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_legend_element_get_form ( dom_html_legend_element * ele , dom_html_form_element * * form )
 ```
-
-Get the dom_html_form_element object
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -12697,6 +12722,8 @@ Source: [html_li_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4
 <a id="method-capi_0521480ab0582fd7"></a>
 ## `dom_html_li_element_get_value`
 
+Get the value Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12709,8 +12736,6 @@ Source: [html_li_element.h:25](https://github.com/netsurf-browser/libdom/blob/e4
 ```c
 dom_exception dom_html_li_element_get_value ( dom_html_li_element * ele , dom_long * value )
 ```
-
-Get the value Property
 
 **Native result:** `dom_exception`.
 
@@ -12761,6 +12786,8 @@ Source: [html_li_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4
 <a id="method-capi_0c1556691d23648a"></a>
 ## `dom_html_li_element_set_value`
 
+Set the value Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12773,8 +12800,6 @@ Source: [html_li_element.h:28](https://github.com/netsurf-browser/libdom/blob/e4
 ```c
 dom_exception dom_html_li_element_set_value ( dom_html_li_element * ele , dom_long value )
 ```
-
-Set the value Property
 
 **Native result:** `dom_exception`.
 
@@ -12825,6 +12850,8 @@ Source: [html_link_element.h:23](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_7da1ed8c9cd5c8e6"></a>
 ## `dom_html_link_element_get_disabled`
 
+Get the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12837,8 +12864,6 @@ Source: [html_link_element.h:23](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_link_element_get_disabled ( dom_html_link_element * ele , bool * disabled )
 ```
-
-Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -13106,6 +13131,8 @@ Source: [html_link_element.h:26](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_38a255db1e79acb2"></a>
 ## `dom_html_link_element_set_disabled`
 
+Set the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13118,8 +13145,6 @@ Source: [html_link_element.h:26](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_link_element_set_disabled ( dom_html_link_element * ele , bool disabled )
 ```
-
-Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -13356,6 +13381,8 @@ Source: [html_link_element.h:68](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_d0798b1968b3f98f"></a>
 ## `dom_html_map_element_get_areas`
 
+Get the areas property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13368,8 +13395,6 @@ Source: [html_link_element.h:68](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_map_element_get_areas ( dom_html_map_element * ele , dom_html_collection * * areas )
 ```
-
-Get the areas property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -13451,6 +13476,8 @@ Source: [html_map_element.h:22](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_31025f73f526ada3"></a>
 ## `dom_html_menu_element_get_compact`
 
+Get the compact property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13463,8 +13490,6 @@ Source: [html_map_element.h:22](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 dom_exception dom_html_menu_element_get_compact ( dom_html_menu_element * ele , bool * compact )
 ```
-
-Get the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -13484,6 +13509,8 @@ Source: [html_menu_element.c:87](https://github.com/netsurf-browser/libdom/blob/
 <a id="method-capi_6b3e802bbe7b39a0"></a>
 ## `dom_html_menu_element_set_compact`
 
+Set the compact property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13496,8 +13523,6 @@ Source: [html_menu_element.c:87](https://github.com/netsurf-browser/libdom/blob/
 ```c
 dom_exception dom_html_menu_element_set_compact ( dom_html_menu_element * ele , bool compact )
 ```
-
-Set the compact property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -15005,6 +15030,8 @@ Source: [html_object_element.h:105](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_627845216757a3d8"></a>
 ## `dom_html_olist_element_get_compact`
 
+Get the compact Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15017,8 +15044,6 @@ Source: [html_object_element.h:105](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_olist_element_get_compact ( dom_html_olist_element * ele , bool * compact )
 ```
-
-Get the compact Property
 
 **Native result:** `dom_exception`.
 
@@ -15038,6 +15063,8 @@ Source: [html_olist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_23a36ed829811be4"></a>
 ## `dom_html_olist_element_get_start`
 
+Get the start Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15050,8 +15077,6 @@ Source: [html_olist_element.c:87](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_olist_element_get_start ( dom_html_olist_element * ele , dom_long * start )
 ```
-
-Get the start Property
 
 **Native result:** `dom_exception`.
 
@@ -15102,6 +15127,8 @@ Source: [html_olist_element.h:30](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_8608881e7ec0779b"></a>
 ## `dom_html_olist_element_set_compact`
 
+Set the compact Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15114,8 +15141,6 @@ Source: [html_olist_element.h:30](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_olist_element_set_compact ( dom_html_olist_element * ele , bool compact )
 ```
-
-Set the compact Property
 
 **Native result:** `dom_exception`.
 
@@ -15135,6 +15160,8 @@ Source: [html_olist_element.c:99](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_8edcbe65c25e0f9e"></a>
 ## `dom_html_olist_element_set_start`
 
+Set the start Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15147,8 +15174,6 @@ Source: [html_olist_element.c:99](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_olist_element_set_start ( dom_html_olist_element * ele , dom_long start )
 ```
-
-Set the start Property
 
 **Native result:** `dom_exception`.
 
@@ -15199,6 +15224,8 @@ Source: [html_olist_element.h:33](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_2809e42120f79bc3"></a>
 ## `dom_html_opt_group_element_get_disabled`
 
+Get the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15211,8 +15238,6 @@ Source: [html_olist_element.h:33](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_opt_group_element_get_disabled ( dom_html_opt_group_element * opt_group , bool * disabled )
 ```
-
-Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -15288,6 +15313,8 @@ Source: [html_opt_group_element.h:27](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_711d37fbaef524e9"></a>
 ## `dom_html_opt_group_element_set_disabled`
 
+Set the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15300,8 +15327,6 @@ Source: [html_opt_group_element.h:27](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_opt_group_element_set_disabled ( dom_html_opt_group_element * opt_group , bool disabled )
 ```
-
-Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -15352,6 +15377,8 @@ Source: [html_opt_group_element.h:30](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_6064da74e61ddc54"></a>
 ## `dom_html_option_element_get_default_selected`
 
+Get the defaultSelected property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15364,8 +15391,6 @@ Source: [html_opt_group_element.h:30](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_option_element_get_default_selected ( dom_html_option_element * option , bool * default_selected )
 ```
-
-Get the defaultSelected property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -15385,6 +15410,8 @@ Source: [html_option_element.c:123](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_953bb1c777e43382"></a>
 ## `dom_html_option_element_get_disabled`
 
+Get the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15397,8 +15424,6 @@ Source: [html_option_element.c:123](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_get_disabled ( dom_html_option_element * option , bool * disabled )
 ```
-
-Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -15418,6 +15443,8 @@ Source: [html_option_element.c:274](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_28613e4d7584f674"></a>
 ## `dom_html_option_element_get_form`
 
+Public APIs
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15430,8 +15457,6 @@ Source: [html_option_element.c:274](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_get_form ( dom_html_option_element * option , dom_html_form_element * * form )
 ```
-
-Public APIs
 
 **Native result:** `dom_exception`.
 
@@ -15451,6 +15476,8 @@ Source: [html_option_element.c:93](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_c5a177184d7d8e78"></a>
 ## `dom_html_option_element_get_index`
 
+Obtain the index of this option in its parent
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15463,8 +15490,6 @@ Source: [html_option_element.c:93](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_option_element_get_index ( dom_html_option_element * option , int32_t * index )
 ```
-
-Obtain the index of this option in its parent
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -15484,6 +15509,8 @@ Source: [html_option_element.c:248](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_f37746753c57f07e"></a>
 ## `dom_html_option_element_get_label`
 
+Get the label property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15496,8 +15523,6 @@ Source: [html_option_element.c:248](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_get_label ( dom_html_option_element * option , dom_string * * label )
 ```
-
-Get the label property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -15517,6 +15542,8 @@ Source: [html_option_element.c:302](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_6e42eb4232eee980"></a>
 ## `dom_html_option_element_get_selected`
 
+Get the selected property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15529,8 +15556,6 @@ Source: [html_option_element.c:302](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_get_selected ( dom_html_option_element * option , bool * selected )
 ```
-
-Get the selected property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -15550,6 +15575,8 @@ Source: [html_option_element.c:338](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_fc27b625ad228843"></a>
 ## `dom_html_option_element_get_text`
 
+Get the text contained in the option
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15562,8 +15589,6 @@ Source: [html_option_element.c:338](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_get_text ( dom_html_option_element * option , dom_string * * text )
 ```
-
-Get the text contained in the option
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise
 
@@ -15583,6 +15608,8 @@ Source: [html_option_element.c:234](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_ebb5b5fc905c9d34"></a>
 ## `dom_html_option_element_get_value`
 
+Get the value property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15595,8 +15622,6 @@ Source: [html_option_element.c:234](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_get_value ( dom_html_option_element * option , dom_string * * value )
 ```
-
-Get the value property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -15616,6 +15641,8 @@ Source: [html_option_element.c:366](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_df040ba60c044e13"></a>
 ## `dom_html_option_element_set_default_selected`
 
+Set the defaultSelected property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15628,8 +15655,6 @@ Source: [html_option_element.c:366](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_set_default_selected ( dom_html_option_element * option , bool default_selected )
 ```
-
-Set the defaultSelected property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -15649,6 +15674,8 @@ Source: [html_option_element.c:138](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_fd1ee1bc775e5e4f"></a>
 ## `dom_html_option_element_set_disabled`
 
+Set the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15661,8 +15688,6 @@ Source: [html_option_element.c:138](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_set_disabled ( dom_html_option_element * option , bool disabled )
 ```
-
-Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -15682,6 +15707,8 @@ Source: [html_option_element.c:288](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_a4eee432c9262df7"></a>
 ## `dom_html_option_element_set_label`
 
+Set the label property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15694,8 +15721,6 @@ Source: [html_option_element.c:288](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_set_label ( dom_html_option_element * option , dom_string * label )
 ```
-
-Set the label property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -15715,6 +15740,8 @@ Source: [html_option_element.c:320](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_19b85361600d53a0"></a>
 ## `dom_html_option_element_set_selected`
 
+Set the selected property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15727,8 +15754,6 @@ Source: [html_option_element.c:320](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_set_selected ( dom_html_option_element * option , bool selected )
 ```
-
-Set the selected property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -15748,6 +15773,8 @@ Source: [html_option_element.c:352](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_3e97334399bfadd4"></a>
 ## `dom_html_option_element_set_value`
 
+Set the value property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15760,8 +15787,6 @@ Source: [html_option_element.c:352](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_option_element_set_value ( dom_html_option_element * option , dom_string * value )
 ```
-
-Set the value property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -15781,6 +15806,8 @@ Source: [html_option_element.c:395](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_b9cd26c0e24f905c"></a>
 ## `dom_html_options_collection_get_length`
 
+Get the length of this dom_html_options_collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15793,8 +15820,6 @@ Source: [html_option_element.c:395](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_options_collection_get_length ( dom_html_options_collection * col , uint32_t * len )
 ```
-
-Get the length of this dom_html_options_collection
 
 **Result:** DOM_NO_ERR on success.
 
@@ -15814,6 +15839,8 @@ Source: [html_options_collection.c:90](https://github.com/netsurf-browser/libdom
 <a id="method-capi_efc58562932d9a07"></a>
 ## `dom_html_options_collection_item`
 
+Get the node with certain index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15827,8 +15854,6 @@ Source: [html_options_collection.c:90](https://github.com/netsurf-browser/libdom
 ```c
 dom_exception dom_html_options_collection_item ( dom_html_options_collection * col , uint32_t index , struct dom_node * * node )
 ```
-
-Get the node with certain index
 
 **Result:** DOM_NO_ERR on success.
 
@@ -15848,6 +15873,8 @@ Source: [html_options_collection.c:120](https://github.com/netsurf-browser/libdo
 <a id="method-capi_01728e8500111ac8"></a>
 ## `dom_html_options_collection_named_item`
 
+Get the node in the collection according name
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15861,8 +15888,6 @@ Source: [html_options_collection.c:120](https://github.com/netsurf-browser/libdo
 ```c
 dom_exception dom_html_options_collection_named_item ( dom_html_options_collection * col , dom_string * name , struct dom_node * * node )
 ```
-
-Get the node in the collection according name
 
 **Result:** DOM_NO_ERR on success.
 
@@ -15882,6 +15907,8 @@ Source: [html_options_collection.c:134](https://github.com/netsurf-browser/libdo
 <a id="method-capi_d182eee94abb5bfe"></a>
 ## `dom_html_options_collection_ref`
 
+Claim a reference on this collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15892,10 +15919,6 @@ Source: [html_options_collection.c:134](https://github.com/netsurf-browser/libdo
 void dom_html_options_collection_ref ( dom_html_options_collection * col )
 ```
 
-Claim a reference on this collection
-
-col  The collection object
-
 **Native result:** `void`.
 
 **Call shape [`dom_html_options_collection_ref`](../document.lm2#L36583):**
@@ -15903,6 +15926,13 @@ col  The collection object
 ```lm2
 document\dom\libdom\dom_html_options_collection_ref(input_col)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+col  The collection object
+
+</details>
 
 **C implementation:** [html_options_collection.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-219)
 
@@ -15913,6 +15943,8 @@ Source: [html_options_collection.c:214](https://github.com/netsurf-browser/libdo
 
 <a id="method-capi_f2f4baafd8a6c2be"></a>
 ## `dom_html_options_collection_set_length`
+
+Set the length of this dom_html_options_collection
 
 ### Arguments
 
@@ -15926,8 +15958,6 @@ Source: [html_options_collection.c:214](https://github.com/netsurf-browser/libdo
 ```c
 dom_exception dom_html_options_collection_set_length ( dom_html_options_collection * col , uint32_t len )
 ```
-
-Set the length of this dom_html_options_collection
 
 **Result:** DOM_NO_ERR on success.
 
@@ -15947,6 +15977,8 @@ Source: [html_options_collection.c:103](https://github.com/netsurf-browser/libdo
 <a id="method-capi_1c8e692e399103c1"></a>
 ## `dom_html_options_collection_unref`
 
+Relese a reference on this collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15957,10 +15989,6 @@ Source: [html_options_collection.c:103](https://github.com/netsurf-browser/libdo
 void dom_html_options_collection_unref ( dom_html_options_collection * col )
 ```
 
-Relese a reference on this collection
-
-col  The collection object
-
 **Native result:** `void`.
 
 **Call shape [`dom_html_options_collection_unref`](../document.lm2#L36589):**
@@ -15968,6 +15996,13 @@ col  The collection object
 ```lm2
 document\dom\libdom\dom_html_options_collection_unref(input_col)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+col  The collection object
+
+</details>
 
 **C implementation:** [html_options_collection.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-232)
 
@@ -16289,6 +16324,8 @@ Source: [html_param_element.h:38](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_59e9bc499e30e9f1"></a>
 ## `dom_html_pre_element_get_width`
 
+Get the width Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16301,8 +16338,6 @@ Source: [html_param_element.h:38](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_pre_element_get_width ( dom_html_pre_element * element , dom_long * width )
 ```
-
-Get the width Property
 
 **Native result:** `dom_exception`.
 
@@ -16322,6 +16357,8 @@ Source: [html_pre_element.c:87](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_8e8e71714324d2a8"></a>
 ## `dom_html_pre_element_set_width`
 
+Set the width Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16334,8 +16371,6 @@ Source: [html_pre_element.c:87](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 dom_exception dom_html_pre_element_set_width ( dom_html_pre_element * element , dom_long width )
 ```
-
-Set the width Property
 
 **Native result:** `dom_exception`.
 
@@ -16417,6 +16452,8 @@ Source: [html_quote_element.h:20](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_14d70a3053cc4998"></a>
 ## `dom_html_script_element_get_async`
 
+Get the async property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16429,8 +16466,6 @@ Source: [html_quote_element.h:20](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_script_element_get_async ( dom_html_script_element * ele , bool * async )
 ```
-
-Get the async property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -16481,6 +16516,8 @@ Source: [html_script_element.h:63](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_d91acd652e37defc"></a>
 ## `dom_html_script_element_get_defer`
 
+Get the defer property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16493,8 +16530,6 @@ Source: [html_script_element.h:63](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_script_element_get_defer ( dom_html_script_element * ele , bool * defer )
 ```
-
-Get the defer property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -16545,6 +16580,8 @@ Source: [html_script_element.h:57](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_0bebd2df0553fb1a"></a>
 ## `dom_html_script_element_get_flags`
 
+Read the internal node flags
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16557,8 +16594,6 @@ Source: [html_script_element.h:57](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_script_element_get_flags ( dom_html_script_element * ele , dom_html_script_element_flags * flags )
 ```
-
-Read the internal node flags
 
 **Result:** DOM_NO_ERR on success
 
@@ -16640,6 +16675,8 @@ Source: [html_script_element.h:69](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_a18aef44e8a5188b"></a>
 ## `dom_html_script_element_get_text`
 
+Get the text property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16652,8 +16689,6 @@ Source: [html_script_element.h:69](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_script_element_get_text ( dom_html_script_element * element , dom_string * * text )
 ```
-
-Get the text property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -16704,6 +16739,8 @@ Source: [html_script_element.h:75](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_9d7db2515ec738fa"></a>
 ## `dom_html_script_element_set_async`
 
+Set the async property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16716,8 +16753,6 @@ Source: [html_script_element.h:75](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_script_element_set_async ( dom_html_script_element * ele , bool async )
 ```
-
-Set the async property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -16768,6 +16803,8 @@ Source: [html_script_element.h:66](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_12478cd0f63b29a0"></a>
 ## `dom_html_script_element_set_defer`
 
+Set the defer property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16780,8 +16817,6 @@ Source: [html_script_element.h:66](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_script_element_set_defer ( dom_html_script_element * ele , bool defer )
 ```
-
-Set the defer property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -16832,6 +16867,8 @@ Source: [html_script_element.h:60](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_13bcd835af4136e3"></a>
 ## `dom_html_script_element_set_flags`
 
+Set the internal node flags
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16844,8 +16881,6 @@ Source: [html_script_element.h:60](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_script_element_set_flags ( dom_html_script_element * ele , dom_html_script_element_flags flags )
 ```
-
-Set the internal node flags
 
 **Result:** DOM_NO_ERR on success
 
@@ -16927,6 +16962,8 @@ Source: [html_script_element.h:72](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_ed7a68525e8bfe1b"></a>
 ## `dom_html_script_element_set_text`
 
+Set the text property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16939,8 +16976,6 @@ Source: [html_script_element.h:72](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_script_element_set_text ( dom_html_script_element * element , dom_string * text )
 ```
-
-Set the text property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -16991,6 +17026,8 @@ Source: [html_script_element.h:78](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_ae2fef6cdc3bf79b"></a>
 ## `dom_html_select_element_blur`
 
+Blur this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17002,8 +17039,6 @@ Source: [html_script_element.h:78](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_select_element_blur ( struct dom_html_select_element * ele )
 ```
-
-Blur this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -17023,6 +17058,8 @@ Source: [html_select_element.c:687](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_bff1061d97c5f181"></a>
 ## `dom_html_select_element_focus`
 
+Focus this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17034,8 +17071,6 @@ Source: [html_select_element.c:687](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_focus ( struct dom_html_select_element * ele )
 ```
-
-Focus this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -17055,6 +17090,8 @@ Source: [html_select_element.c:707](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_f6e2d958cf0e1ec0"></a>
 ## `dom_html_select_element_get_disabled`
 
+Whether this element is disabled
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17067,8 +17104,6 @@ Source: [html_select_element.c:707](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_disabled ( dom_html_select_element * ele , bool * disabled )
 ```
-
-Whether this element is disabled
 
 **Result:** DOM_NO_ERR on success.
 
@@ -17088,6 +17123,8 @@ Source: [html_select_element.c:490](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_2700b8990220d450"></a>
 ## `dom_html_select_element_get_form`
 
+Get the form associated with a select
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17100,8 +17137,6 @@ Source: [html_select_element.c:490](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_form ( dom_html_select_element * ele , dom_html_form_element * * form )
 ```
-
-Get the form associated with a select
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17121,6 +17156,8 @@ Source: [html_select_element.c:458](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_7dab384888552642"></a>
 ## `dom_html_select_element_get_length`
 
+Get the number of options in this select element
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17133,8 +17170,6 @@ Source: [html_select_element.c:458](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_length ( dom_html_select_element * ele , uint32_t * len )
 ```
-
-Get the number of options in this select element
 
 **Result:** DOM_NO_ERR on success.
 
@@ -17154,6 +17189,8 @@ Source: [html_select_element.c:416](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_8a40ba97213a57e3"></a>
 ## `dom_html_select_element_get_multiple`
 
+Whether this element can be multiple selected
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17166,8 +17203,6 @@ Source: [html_select_element.c:416](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_multiple ( dom_html_select_element * ele , bool * multiple )
 ```
-
-Whether this element can be multiple selected
 
 **Result:** DOM_NO_ERR on success.
 
@@ -17187,6 +17222,8 @@ Source: [html_select_element.c:518](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_dbd2c5732153f61c"></a>
 ## `dom_html_select_element_get_name`
 
+Get the name property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17199,8 +17236,6 @@ Source: [html_select_element.c:518](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_name ( dom_html_select_element * ele , dom_string * * name )
 ```
-
-Get the name property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17220,6 +17255,8 @@ Source: [html_select_element.c:546](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_2db8606d1ad09627"></a>
 ## `dom_html_select_element_get_selected_index`
 
+Get the ordinal index of the selected option
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17232,8 +17269,6 @@ Source: [html_select_element.c:546](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_selected_index ( dom_html_select_element * ele , int32_t * index )
 ```
-
-Get the ordinal index of the selected option
 
 **Result:** DOM_NO_ERR on success.
 
@@ -17253,6 +17288,8 @@ Source: [html_select_element.c:199](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_2f7aac0e6793d12e"></a>
 ## `dom_html_select_element_get_size`
 
+Get the size property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17265,8 +17302,6 @@ Source: [html_select_element.c:199](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_size ( dom_html_select_element * ele , int32_t * size )
 ```
-
-Get the size property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17286,6 +17321,8 @@ Source: [html_select_element.c:579](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_9c3174129deb0c8f"></a>
 ## `dom_html_select_element_get_tab_index`
 
+Get the tabindex property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17298,8 +17335,6 @@ Source: [html_select_element.c:579](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_tab_index ( dom_html_select_element * ele , int32_t * tab_index )
 ```
-
-Get the tabindex property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17319,6 +17354,8 @@ Source: [html_select_element.c:607](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_e4f5fb370fb547a6"></a>
 ## `dom_html_select_element_get_type`
 
+Get the type of selection control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17331,8 +17368,6 @@ Source: [html_select_element.c:607](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_type ( dom_html_select_element * ele , dom_string * * type )
 ```
-
-Get the type of selection control
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17352,6 +17387,8 @@ Source: [html_select_element.c:173](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_7b009e187169dd64"></a>
 ## `dom_html_select_element_get_value`
 
+Get the value of this form control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17364,8 +17401,6 @@ Source: [html_select_element.c:173](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_get_value ( dom_html_select_element * ele , dom_string * * value )
 ```
-
-Get the value of this form control
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17416,6 +17451,8 @@ Source: [html_select_element.h:82](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_313f2d68462bba87"></a>
 ## `dom_html_select_element_set_disabled`
 
+Set the disabled status of this element
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17428,8 +17465,6 @@ Source: [html_select_element.h:82](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_select_element_set_disabled ( dom_html_select_element * ele , bool disabled )
 ```
-
-Set the disabled status of this element
 
 **Result:** DOM_NO_ERR on success.
 
@@ -17449,6 +17484,8 @@ Source: [html_select_element.c:504](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_9459654aa2d4df38"></a>
 ## `dom_html_select_element_set_length`
 
+Set the number of options in this select element
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17461,8 +17498,6 @@ Source: [html_select_element.c:504](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_set_length ( dom_html_select_element * ele , uint32_t len )
 ```
-
-Set the number of options in this select element
 
 **Result:** DOM_NOT_SUPPORTED_ERR.
 
@@ -17484,6 +17519,8 @@ Source: [html_select_element.c:440](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_aca48347373e92de"></a>
 ## `dom_html_select_element_set_multiple`
 
+Set whether this element can be multiple selected
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17496,8 +17533,6 @@ Source: [html_select_element.c:440](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_set_multiple ( dom_html_select_element * ele , bool multiple )
 ```
-
-Set whether this element can be multiple selected
 
 **Result:** DOM_NO_ERR on success.
 
@@ -17517,6 +17552,8 @@ Source: [html_select_element.c:532](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_013cd27fd0d87091"></a>
 ## `dom_html_select_element_set_name`
 
+Set the name property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17529,8 +17566,6 @@ Source: [html_select_element.c:532](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_set_name ( dom_html_select_element * ele , dom_string * name )
 ```
-
-Set the name property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17550,6 +17585,8 @@ Source: [html_select_element.c:562](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_687b7f7b915f167a"></a>
 ## `dom_html_select_element_set_selected_index`
 
+Set the ordinal index of the selected option
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17562,8 +17599,6 @@ Source: [html_select_element.c:562](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_set_selected_index ( dom_html_select_element * ele , int32_t index )
 ```
-
-Set the ordinal index of the selected option
 
 **Result:** DOM_NO_ERR on success.
 
@@ -17583,6 +17618,8 @@ Source: [html_select_element.c:257](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_3d4d14ddae1d214d"></a>
 ## `dom_html_select_element_set_size`
 
+Set the size property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17595,8 +17632,6 @@ Source: [html_select_element.c:257](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_set_size ( dom_html_select_element * ele , int32_t size )
 ```
-
-Set the size property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17628,6 +17663,8 @@ Source: [html_select_element.c:593](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_50893561f482bab5"></a>
 ## `dom_html_select_element_set_tab_index`
 
+Set the tabindex property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17640,8 +17677,6 @@ Source: [html_select_element.c:593](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_set_tab_index ( dom_html_select_element * ele , int32_t tab_index )
 ```
-
-Set the tabindex property
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17661,6 +17696,8 @@ Source: [html_select_element.c:621](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_63bb3f731f5c16d9"></a>
 ## `dom_html_select_element_set_value`
 
+Set the value of this form control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17673,8 +17710,6 @@ Source: [html_select_element.c:621](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_select_element_set_value ( dom_html_select_element * ele , dom_string * value )
 ```
-
-Set the value of this form control
 
 **Result:** DOM_NO_ERR on success, appropriate error otherwise.
 
@@ -17694,6 +17729,8 @@ Source: [html_select_element.c:356](https://github.com/netsurf-browser/libdom/bl
 <a id="method-capi_a953227ae1c3ade5"></a>
 ## `dom_html_style_element_get_disabled`
 
+Get the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17706,8 +17743,6 @@ Source: [html_select_element.c:356](https://github.com/netsurf-browser/libdom/bl
 ```c
 dom_exception dom_html_style_element_get_disabled ( dom_html_style_element * ele , bool * disabled )
 ```
-
-Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -17789,6 +17824,8 @@ Source: [html_style_element.h:29](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_a126254fad832068"></a>
 ## `dom_html_style_element_set_disabled`
 
+Set the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17801,8 +17838,6 @@ Source: [html_style_element.h:29](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_style_element_set_disabled ( dom_html_style_element * ele , bool disabled )
 ```
-
-Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -18070,6 +18105,8 @@ Source: [html_tablecell_element.h:41](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_36bb363bc8925b74"></a>
 ## `dom_html_table_cell_element_get_cell_index`
 
+Get the cell_index property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18082,8 +18119,6 @@ Source: [html_tablecell_element.h:41](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_table_cell_element_get_cell_index ( dom_html_table_cell_element * table_cell , dom_long * cell_index )
 ```
-
-Get the cell_index property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -18165,6 +18200,8 @@ Source: [html_tablecell_element.h:53](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_123dd34c02f75b50"></a>
 ## `dom_html_table_cell_element_get_col_span`
 
+Get the col_span property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18177,8 +18214,6 @@ Source: [html_tablecell_element.h:53](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_table_cell_element_get_col_span ( dom_html_table_cell_element * table_cell , dom_ulong * col_span )
 ```
-
-Get the col_span property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -18260,6 +18295,8 @@ Source: [html_tablecell_element.h:65](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_8f0d2eda9a8362ba"></a>
 ## `dom_html_table_cell_element_get_no_wrap`
 
+Get the no_wrap property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18272,8 +18309,6 @@ Source: [html_tablecell_element.h:65](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_table_cell_element_get_no_wrap ( dom_html_table_cell_element * ele , bool * no_wrap )
 ```
-
-Get the no_wrap property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -18293,6 +18328,8 @@ Source: [html_tablecell_element.c:315](https://github.com/netsurf-browser/libdom
 <a id="method-capi_2b2ddcda1f3bd3ea"></a>
 ## `dom_html_table_cell_element_get_row_span`
 
+Get the row_span property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18305,8 +18342,6 @@ Source: [html_tablecell_element.c:315](https://github.com/netsurf-browser/libdom
 ```c
 dom_exception dom_html_table_cell_element_get_row_span ( dom_html_table_cell_element * table_cell , dom_ulong * row_span )
 ```
-
-Get the row_span property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -18617,6 +18652,8 @@ Source: [html_tablecell_element.h:56](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_159b4f81ac0ba10a"></a>
 ## `dom_html_table_cell_element_set_col_span`
 
+Set the col_span property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18629,8 +18666,6 @@ Source: [html_tablecell_element.h:56](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_table_cell_element_set_col_span ( dom_html_table_cell_element * table_cell , dom_ulong col_span )
 ```
-
-Set the col_span property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -18712,6 +18747,8 @@ Source: [html_tablecell_element.h:68](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_cf6e827514eb137c"></a>
 ## `dom_html_table_cell_element_set_no_wrap`
 
+Set the no_wrap property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18724,8 +18761,6 @@ Source: [html_tablecell_element.h:68](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_table_cell_element_set_no_wrap ( dom_html_table_cell_element * ele , bool no_wrap )
 ```
-
-Set the no_wrap property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -18745,6 +18780,8 @@ Source: [html_tablecell_element.c:329](https://github.com/netsurf-browser/libdom
 <a id="method-capi_be8b498e7419e589"></a>
 ## `dom_html_table_cell_element_set_row_span`
 
+Set the row_span property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18757,8 +18794,6 @@ Source: [html_tablecell_element.c:329](https://github.com/netsurf-browser/libdom
 ```c
 dom_exception dom_html_table_cell_element_set_row_span ( dom_html_table_cell_element * table_cell , dom_ulong row_span )
 ```
-
-Set the row_span property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -18964,6 +18999,8 @@ Source: [html_tablecol_element.h:30](https://github.com/netsurf-browser/libdom/b
 <a id="method-capi_4be38122f1e9ea17"></a>
 ## `dom_html_table_col_element_get_span`
 
+Get the width Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18976,8 +19013,6 @@ Source: [html_tablecol_element.h:30](https://github.com/netsurf-browser/libdom/b
 ```c
 dom_exception dom_html_table_col_element_get_span ( dom_html_table_col_element * table_col , int32_t * span )
 ```
-
-Get the width Property
 
 **Native result:** `dom_exception`.
 
@@ -19164,6 +19199,8 @@ Source: [html_tablecol_element.h:33](https://github.com/netsurf-browser/libdom/b
 <a id="method-capi_35be6466d55cf723"></a>
 ## `dom_html_table_col_element_set_span`
 
+Set the width Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19176,8 +19213,6 @@ Source: [html_tablecol_element.h:33](https://github.com/netsurf-browser/libdom/b
 ```c
 dom_exception dom_html_table_col_element_set_span ( dom_html_table_col_element * table_col , uint32_t span )
 ```
-
-Set the width Property
 
 **Native result:** `dom_exception`.
 
@@ -19259,6 +19294,8 @@ Source: [html_tablecol_element.h:45](https://github.com/netsurf-browser/libdom/b
 <a id="method-capi_187f090cba1fc744"></a>
 ## `dom_html_table_element_create_caption`
 
+Get or Create the table caption
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19271,8 +19308,6 @@ Source: [html_tablecol_element.h:45](https://github.com/netsurf-browser/libdom/b
 ```c
 dom_exception dom_html_table_element_create_caption ( dom_html_table_element * element , dom_html_element * * caption )
 ```
-
-Get or Create the table caption
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -19292,6 +19327,8 @@ Source: [html_table_element.c:445](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_cb193551fd4a003f"></a>
 ## `dom_html_table_element_create_t_foot`
 
+Get or Create the table Foot
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19304,8 +19341,6 @@ Source: [html_table_element.c:445](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_table_element_create_t_foot ( dom_html_table_element * element , dom_html_element * * t_foot )
 ```
-
-Get or Create the table Foot
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -19325,6 +19360,8 @@ Source: [html_table_element.c:518](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_0f8b6e8b5e9792ac"></a>
 ## `dom_html_table_element_create_t_head`
 
+Get or Create the table Head
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19337,8 +19374,6 @@ Source: [html_table_element.c:518](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_table_element_create_t_head ( dom_html_table_element * element , dom_html_element * * t_head )
 ```
-
-Get or Create the table Head
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -19358,6 +19393,8 @@ Source: [html_table_element.c:594](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_bc91010144783839"></a>
 ## `dom_html_table_element_delete_caption`
 
+Delete the table caption, if one exists
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19369,8 +19406,6 @@ Source: [html_table_element.c:594](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_table_element_delete_caption ( dom_html_table_element * element )
 ```
-
-Delete the table caption, if one exists
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -19390,6 +19425,8 @@ Source: [html_table_element.c:491](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_087ff465031dc21e"></a>
 ## `dom_html_table_element_delete_row`
 
+Delete the table Head, if one exists
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19402,8 +19439,6 @@ Source: [html_table_element.c:491](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_table_element_delete_row ( dom_html_table_element * element , int32_t index )
 ```
-
-Delete the table Head, if one exists
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -19423,6 +19458,8 @@ Source: [html_table_element.c:903](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_980c7403605c795e"></a>
 ## `dom_html_table_element_delete_t_foot`
 
+Delete the table Foot, if one exists
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19434,8 +19471,6 @@ Source: [html_table_element.c:903](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_table_element_delete_t_foot ( dom_html_table_element * element )
 ```
-
-Delete the table Foot, if one exists
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -19455,6 +19490,8 @@ Source: [html_table_element.c:567](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_4e0dc51d82d56e0c"></a>
 ## `dom_html_table_element_delete_t_head`
 
+Delete the table Head, if one exists
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19466,8 +19503,6 @@ Source: [html_table_element.c:567](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_table_element_delete_t_head ( dom_html_table_element * element )
 ```
-
-Delete the table Head, if one exists
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -19580,6 +19615,8 @@ Source: [html_table_element.h:58](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_8d1da6617797d345"></a>
 ## `dom_html_table_element_get_caption`
 
+Get the caption Attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19592,8 +19629,6 @@ Source: [html_table_element.h:58](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_table_element_get_caption ( dom_html_table_element * element , dom_html_table_caption_element * * caption )
 ```
-
-Get the caption Attribute
 
 **Native result:** `dom_exception`.
 
@@ -19706,6 +19741,8 @@ Source: [html_table_element.h:76](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_35a323ac58e0482d"></a>
 ## `dom_html_table_element_get_rows`
 
+Get the rows collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19718,8 +19755,6 @@ Source: [html_table_element.h:76](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_table_element_get_rows ( dom_html_table_element * element , dom_html_collection * * rows )
 ```
-
-Get the rows collection
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -19813,6 +19848,8 @@ Source: [html_table_element.h:88](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_7a372078298c5183"></a>
 ## `dom_html_table_element_get_t_bodies`
 
+Get the tBodies collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19825,8 +19862,6 @@ Source: [html_table_element.h:88](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_table_element_get_t_bodies ( dom_html_table_element * element , dom_html_collection * * t_bodies )
 ```
-
-Get the tBodies collection
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -19846,6 +19881,8 @@ Source: [html_table_element.c:428](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_3c9bc747b814e911"></a>
 ## `dom_html_table_element_get_t_foot`
 
+Get the t_foot Attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19858,8 +19895,6 @@ Source: [html_table_element.c:428](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_table_element_get_t_foot ( dom_html_table_element * element , dom_html_table_section_element * * t_foot )
 ```
-
-Get the t_foot Attribute
 
 **Native result:** `dom_exception`.
 
@@ -19879,6 +19914,8 @@ Source: [html_table_element.c:317](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_ffcb674566d17226"></a>
 ## `dom_html_table_element_get_t_head`
 
+Get the t_head Attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19891,8 +19928,6 @@ Source: [html_table_element.c:317](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_table_element_get_t_head ( dom_html_table_element * element , dom_html_table_section_element * * t_head )
 ```
-
-Get the t_head Attribute
 
 **Native result:** `dom_exception`.
 
@@ -19943,6 +19978,8 @@ Source: [html_table_element.h:94](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_ff26a79e893e6a8b"></a>
 ## `dom_html_table_element_insert_row`
 
+Insert a new Row into the table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19956,8 +19993,6 @@ Source: [html_table_element.h:94](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_table_element_insert_row ( dom_html_table_element * element , int32_t index , dom_html_element * * row_out )
 ```
-
-Insert a new Row into the table
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -20070,6 +20105,8 @@ Source: [html_table_element.h:61](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_3e7f265a2a9f1dc4"></a>
 ## `dom_html_table_element_set_caption`
 
+Set the caption Attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20082,8 +20119,6 @@ Source: [html_table_element.h:61](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_table_element_set_caption ( dom_html_table_element * element , dom_html_table_caption_element * caption )
 ```
-
-Set the caption Attribute
 
 **Native result:** `dom_exception`.
 
@@ -20258,6 +20293,8 @@ Source: [html_table_element.h:91](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_5d850e5c0c7eb62e"></a>
 ## `dom_html_table_element_set_t_foot`
 
+Set the t_foot Attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20270,8 +20307,6 @@ Source: [html_table_element.h:91](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_table_element_set_t_foot ( dom_html_table_element * element , dom_html_table_section_element * t_foot )
 ```
-
-Set the t_foot Attribute
 
 **Native result:** `dom_exception`.
 
@@ -20291,6 +20326,8 @@ Source: [html_table_element.c:344](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_0e37df86724cf993"></a>
 ## `dom_html_table_element_set_t_head`
 
+Set the t_head Attribute
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20303,8 +20340,6 @@ Source: [html_table_element.c:344](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_table_element_set_t_head ( dom_html_table_element * element , dom_html_table_section_element * t_head )
 ```
-
-Set the t_head Attribute
 
 **Native result:** `dom_exception`.
 
@@ -20355,6 +20390,8 @@ Source: [html_table_element.h:97](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_efa90f303973d442"></a>
 ## `dom_html_table_row_element_delete_cell`
 
+Delete Cell at given Index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20367,8 +20404,6 @@ Source: [html_table_element.h:97](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_table_row_element_delete_cell ( dom_html_table_row_element * element , int32_t index )
 ```
-
-Delete Cell at given Index
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -20450,6 +20485,8 @@ Source: [html_tablerow_element.h:26](https://github.com/netsurf-browser/libdom/b
 <a id="method-capi_163e0611e5cfed46"></a>
 ## `dom_html_table_row_element_get_cells`
 
+Get the Cells collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20462,8 +20499,6 @@ Source: [html_tablerow_element.h:26](https://github.com/netsurf-browser/libdom/b
 ```c
 dom_exception dom_html_table_row_element_get_cells ( dom_html_table_row_element * element , dom_html_collection * * cells )
 ```
-
-Get the Cells collection
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -20557,6 +20592,8 @@ Source: [html_tablerow_element.h:38](https://github.com/netsurf-browser/libdom/b
 <a id="method-capi_50a83641e22ef8f6"></a>
 ## `dom_html_table_row_element_get_row_index`
 
+Get the index of the Row in logical order
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20569,8 +20606,6 @@ Source: [html_tablerow_element.h:38](https://github.com/netsurf-browser/libdom/b
 ```c
 dom_exception dom_html_table_row_element_get_row_index ( dom_html_table_row_element * table , int32_t * index )
 ```
-
-Get the index of the Row in logical order
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -20590,6 +20625,8 @@ Source: [html_tablerow_element.c:196](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_30c67cd5cb2e7ed8"></a>
 ## `dom_html_table_row_element_get_section_row_index`
 
+Get the index of a row within its Section
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20602,8 +20639,6 @@ Source: [html_tablerow_element.c:196](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_table_row_element_get_section_row_index ( dom_html_table_row_element * table_row , int32_t * section_row_index )
 ```
-
-Get the index of a row within its Section
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -20654,6 +20689,8 @@ Source: [html_tablerow_element.h:44](https://github.com/netsurf-browser/libdom/b
 <a id="method-capi_cddb5d3527342110"></a>
 ## `dom_html_table_row_element_insert_cell`
 
+Insert Cell before the given Index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20667,8 +20704,6 @@ Source: [html_tablerow_element.h:44](https://github.com/netsurf-browser/libdom/b
 ```c
 dom_exception dom_html_table_row_element_insert_cell ( dom_html_table_row_element * element , int32_t index , dom_html_element * * cell )
 ```
-
-Insert Cell before the given Index
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -20843,6 +20878,8 @@ Source: [html_tablerow_element.h:47](https://github.com/netsurf-browser/libdom/b
 <a id="method-capi_4e3d4fee4b93ab51"></a>
 ## `dom_html_table_section_element_delete_row`
 
+Delete Row at given Index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20855,8 +20892,6 @@ Source: [html_tablerow_element.h:47](https://github.com/netsurf-browser/libdom/b
 ```c
 dom_exception dom_html_table_section_element_delete_row ( dom_html_table_section_element * element , int32_t index )
 ```
-
-Delete Row at given Index
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -20969,6 +21004,8 @@ Source: [html_tablesection_element.h:35](https://github.com/netsurf-browser/libd
 <a id="method-capi_93dd0a21d9ba0bc3"></a>
 ## `dom_html_table_section_element_get_rows`
 
+Get the rows collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20981,8 +21018,6 @@ Source: [html_tablesection_element.h:35](https://github.com/netsurf-browser/libd
 ```c
 dom_exception dom_html_table_section_element_get_rows ( dom_html_table_section_element * table_section , dom_html_collection * * rows )
 ```
-
-Get the rows collection
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21033,6 +21068,8 @@ Source: [html_tablesection_element.h:41](https://github.com/netsurf-browser/libd
 <a id="method-capi_e43615b82e8308ca"></a>
 ## `dom_html_table_section_element_insert_row`
 
+Insert Row before the given Index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21046,8 +21083,6 @@ Source: [html_tablesection_element.h:41](https://github.com/netsurf-browser/libd
 ```c
 dom_exception dom_html_table_section_element_insert_row ( dom_html_table_section_element * element , int32_t index , dom_html_element * * new_row )
 ```
-
-Insert Row before the given Index
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21191,6 +21226,8 @@ Source: [html_tablesection_element.h:44](https://github.com/netsurf-browser/libd
 <a id="method-capi_5834803e39f58b3d"></a>
 ## `dom_html_text_area_element_blur`
 
+Blur this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21202,8 +21239,6 @@ Source: [html_tablesection_element.h:44](https://github.com/netsurf-browser/libd
 ```c
 dom_exception dom_html_text_area_element_blur ( dom_html_text_area_element * ele )
 ```
-
-Blur this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21223,6 +21258,8 @@ Source: [html_text_area_element.c:464](https://github.com/netsurf-browser/libdom
 <a id="method-capi_58fa931c5f79750b"></a>
 ## `dom_html_text_area_element_focus`
 
+Focus this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21234,8 +21271,6 @@ Source: [html_text_area_element.c:464](https://github.com/netsurf-browser/libdom
 ```c
 dom_exception dom_html_text_area_element_focus ( dom_html_text_area_element * ele )
 ```
-
-Focus this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21317,6 +21352,8 @@ Source: [html_text_area_element.h:39](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_e6ccc14cba74d18b"></a>
 ## `dom_html_text_area_element_get_default_value`
 
+Get the defaultValue property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21329,8 +21366,6 @@ Source: [html_text_area_element.h:39](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_text_area_element_get_default_value ( dom_html_text_area_element * text_area , dom_string * * default_value )
 ```
-
-Get the defaultValue property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21350,6 +21385,8 @@ Source: [html_text_area_element.c:164](https://github.com/netsurf-browser/libdom
 <a id="method-capi_849548b24122d699"></a>
 ## `dom_html_text_area_element_get_disabled`
 
+Get the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21362,8 +21399,6 @@ Source: [html_text_area_element.c:164](https://github.com/netsurf-browser/libdom
 ```c
 dom_exception dom_html_text_area_element_get_disabled ( dom_html_text_area_element * text_area , bool * disabled )
 ```
-
-Get the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21445,6 +21480,8 @@ Source: [html_text_area_element.h:51](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_1dffd820ec8353b1"></a>
 ## `dom_html_text_area_element_get_read_only`
 
+Get the readOnly property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21457,8 +21494,6 @@ Source: [html_text_area_element.h:51](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_text_area_element_get_read_only ( dom_html_text_area_element * text_area , bool * read_only )
 ```
-
-Get the readOnly property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21583,6 +21618,8 @@ Source: [html_text_area_element.h:69](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_08a066ac532aea5a"></a>
 ## `dom_html_text_area_element_get_value`
 
+Get the value property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21595,8 +21632,6 @@ Source: [html_text_area_element.h:69](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_text_area_element_get_value ( dom_html_text_area_element * text_area , dom_string * * value )
 ```
-
-Get the value property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21616,6 +21651,8 @@ Source: [html_text_area_element.c:214](https://github.com/netsurf-browser/libdom
 <a id="method-capi_d1ba941f6b32a98c"></a>
 ## `dom_html_text_area_element_select`
 
+Select this control
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21627,8 +21664,6 @@ Source: [html_text_area_element.c:214](https://github.com/netsurf-browser/libdom
 ```c
 dom_exception dom_html_text_area_element_select ( dom_html_text_area_element * ele )
 ```
-
-Select this control
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21710,6 +21745,8 @@ Source: [html_text_area_element.h:42](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_ebf24f00a2147ff0"></a>
 ## `dom_html_text_area_element_set_default_value`
 
+Set the defaultValue property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21722,8 +21759,6 @@ Source: [html_text_area_element.h:42](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_text_area_element_set_default_value ( dom_html_text_area_element * text_area , dom_string * default_value )
 ```
-
-Set the defaultValue property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21743,6 +21778,8 @@ Source: [html_text_area_element.c:192](https://github.com/netsurf-browser/libdom
 <a id="method-capi_db061440ab21df20"></a>
 ## `dom_html_text_area_element_set_disabled`
 
+Set the disabled property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21755,8 +21792,6 @@ Source: [html_text_area_element.c:192](https://github.com/netsurf-browser/libdom
 ```c
 dom_exception dom_html_text_area_element_set_disabled ( dom_html_text_area_element * text_area , bool disabled )
 ```
-
-Set the disabled property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21807,6 +21842,8 @@ Source: [html_text_area_element.h:54](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_9063d959d5bb97d8"></a>
 ## `dom_html_text_area_element_set_read_only`
 
+Set the readOnly property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21819,8 +21856,6 @@ Source: [html_text_area_element.h:54](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_text_area_element_set_read_only ( dom_html_text_area_element * text_area , bool read_only )
 ```
-
-Set the readOnly property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21902,6 +21937,8 @@ Source: [html_text_area_element.h:66](https://github.com/netsurf-browser/libdom/
 <a id="method-capi_1193afdccb8e0d41"></a>
 ## `dom_html_text_area_element_set_value`
 
+Set the value property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21914,8 +21951,6 @@ Source: [html_text_area_element.h:66](https://github.com/netsurf-browser/libdom/
 ```c
 dom_exception dom_html_text_area_element_set_value ( dom_html_text_area_element * text_area , dom_string * value )
 ```
-
-Set the value property
 
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
@@ -21935,6 +21970,8 @@ Source: [html_text_area_element.c:247](https://github.com/netsurf-browser/libdom
 <a id="method-capi_69e11e43ba218a39"></a>
 ## `dom_html_title_element_get_text`
 
+Get the text of title
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21947,8 +21984,6 @@ Source: [html_text_area_element.c:247](https://github.com/netsurf-browser/libdom
 ```c
 dom_exception dom_html_title_element_get_text ( dom_html_title_element * ele , dom_string * * text )
 ```
-
-Get the text of title
 
 **Result:** DOM_NO_ERR on success, appropriated dom_exception on failure.
 
@@ -21968,6 +22003,8 @@ Source: [html_title_element.c:150](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_7bc11c7bdbc4f44a"></a>
 ## `dom_html_title_element_set_text`
 
+Set the text of title
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21980,8 +22017,6 @@ Source: [html_title_element.c:150](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_title_element_set_text ( dom_html_title_element * ele , dom_string * text )
 ```
-
-Set the text of title
 
 **Result:** DOM_NO_ERR on success, appropriated dom_exception on failure.
 
@@ -22001,6 +22036,8 @@ Source: [html_title_element.c:163](https://github.com/netsurf-browser/libdom/blo
 <a id="method-capi_5a21269799c0bc0f"></a>
 ## `dom_html_u_list_element_get_compact`
 
+Get the compact Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22013,8 +22050,6 @@ Source: [html_title_element.c:163](https://github.com/netsurf-browser/libdom/blo
 ```c
 dom_exception dom_html_u_list_element_get_compact ( dom_html_u_list_element * ele , bool * compact )
 ```
-
-Get the compact Property
 
 **Native result:** `dom_exception`.
 
@@ -22065,6 +22100,8 @@ Source: [html_ulist_element.h:23](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_421dbc6c33a34347"></a>
 ## `dom_html_u_list_element_set_compact`
 
+Set the compact Property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22077,8 +22114,6 @@ Source: [html_ulist_element.h:23](https://github.com/netsurf-browser/libdom/blob
 ```c
 dom_exception dom_html_u_list_element_set_compact ( dom_html_u_list_element * ele , bool compact )
 ```
-
-Set the compact Property
 
 **Native result:** `dom_exception`.
 
@@ -22129,6 +22164,8 @@ Source: [html_ulist_element.h:26](https://github.com/netsurf-browser/libdom/blob
 <a id="method-capi_3c8fe2ca89d9eb33"></a>
 ## `dom_hubbub_fragment_parser_create`
 
+Create a Hubbub parser instance for a document fragment
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22144,10 +22181,6 @@ Source: [html_ulist_element.h:26](https://github.com/netsurf-browser/libdom/blob
 dom_hubbub_error dom_hubbub_fragment_parser_create ( dom_hubbub_parser_params * params , dom_document * document , dom_hubbub_parser * * parser , dom_document_fragment * * fragment )
 ```
 
-Create a Hubbub parser instance for a document fragment
-
-Create a Hubbub parser instance
-
 **Result:** Error code
 
 **Call shape [`dom_hubbub_fragment_parser_create`](../document.lm2#L34430):**
@@ -22155,6 +22188,13 @@ Create a Hubbub parser instance
 ```lm2
 document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Create a Hubbub parser instance
+
+</details>
 
 **C implementation:** [parser.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-877)
 
@@ -22165,6 +22205,8 @@ Source: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 <a id="method-capi_ab9d6a0f807683ea"></a>
 ## `dom_hubbub_parser_completed`
+
+Notify parser that datastream is empty
 
 ### Arguments
 
@@ -22178,10 +22220,6 @@ Source: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 dom_hubbub_error dom_hubbub_parser_completed ( dom_hubbub_parser * parser )
 ```
 
-Notify parser that datastream is empty
-
-Notify the parser to complete parsing
-
 **Result:** DOM_HUBBUB_OK                          on success,
 DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on underlaying parser failure
 DOMHUBBUB_UNKNOWN | <lwc_error>        on libwapcaplet failure
@@ -22192,6 +22230,13 @@ DOMHUBBUB_UNKNOWN | <lwc_error>        on libwapcaplet failure
 document\dom\libdom\dom_hubbub_parser_completed(input_parser)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Notify the parser to complete parsing
+
+</details>
+
 **C implementation:** [parser.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1039)
 
 Source: [parser.c:1031](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1031) · [parser.h:90](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L90) · [parser.h:91](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L91)
@@ -22201,6 +22246,8 @@ Source: [parser.c:1031](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 
 <a id="method-capi_22dd82d4acca2ccb"></a>
 ## `dom_hubbub_parser_create`
+
+Create a Hubbub parser instance
 
 ### Arguments
 
@@ -22215,8 +22262,6 @@ Source: [parser.c:1031](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 ```c
 dom_hubbub_error dom_hubbub_parser_create ( dom_hubbub_parser_params * params , dom_hubbub_parser * * parser , dom_document * * document )
 ```
-
-Create a Hubbub parser instance
 
 **Result:** Error code
 
@@ -22236,6 +22281,8 @@ Source: [parser.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_0df3eae5fc69d9d3"></a>
 ## `dom_hubbub_parser_destroy`
 
+Destroy a Hubbub parser instance
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22245,8 +22292,6 @@ Source: [parser.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 void dom_hubbub_parser_destroy ( dom_hubbub_parser * parser )
 ```
-
-Destroy a Hubbub parser instance
 
 **Native result:** `void`.
 
@@ -22266,6 +22311,8 @@ Source: [parser.c:992](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_bf9fbe7b242b8392"></a>
 ## `dom_hubbub_parser_get_encoding`
 
+Retrieve the document's encoding
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22279,10 +22326,6 @@ Source: [parser.c:992](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 const char * dom_hubbub_parser_get_encoding ( dom_hubbub_parser * parser , dom_hubbub_encoding_source * source )
 ```
 
-Retrieve the document's encoding
-
-Retrieve the encoding
-
 **Result:** the encoding name
 
 **Call shape [`dom_hubbub_parser_get_encoding`](../document.lm2#L34460):**
@@ -22290,6 +22333,13 @@ Retrieve the encoding
 ```lm2
 document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Retrieve the encoding
+
+</details>
 
 **C implementation:** [parser.c:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1062)
 
@@ -22300,6 +22350,8 @@ Source: [parser.c:1055](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 
 <a id="method-capi_c371a6fadd00e001"></a>
 ## `dom_hubbub_parser_insert_chunk`
+
+insert data into the parse stream but do not parse it
 
 ### Arguments
 
@@ -22314,8 +22366,6 @@ Source: [parser.c:1055](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 ```c
 dom_hubbub_error dom_hubbub_parser_insert_chunk ( dom_hubbub_parser * parser , const uint8_t * data , size_t length )
 ```
-
-insert data into the parse stream but do not parse it
 
 **Native result:** `dom_hubbub_error`.
 
@@ -22335,6 +22385,8 @@ Source: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 <a id="method-capi_b50c667beada9fea"></a>
 ## `dom_hubbub_parser_parse_chunk`
 
+Parse a chunk of data
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22349,10 +22401,6 @@ Source: [parser.h:86](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 dom_hubbub_error dom_hubbub_parser_parse_chunk ( dom_hubbub_parser * parser , const uint8_t * data , size_t len )
 ```
 
-Parse a chunk of data
-
-Parse data with Hubbub parser
-
 **Result:** DOM_HUBBUB_OK on success,
 DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
 
@@ -22361,6 +22409,13 @@ DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
 ```lm2
 document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parse data with Hubbub parser
+
+</details>
 
 **C implementation:** [parser.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1019)
 
@@ -22371,6 +22426,8 @@ Source: [parser.c:1010](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 
 <a id="method-capi_20f78fe091e31cbc"></a>
 ## `dom_hubbub_parser_pause`
+
+Set the Parse pause state.
 
 ### Arguments
 
@@ -22384,8 +22441,6 @@ Source: [parser.c:1010](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 ```c
 dom_hubbub_error dom_hubbub_parser_pause ( dom_hubbub_parser * parser , bool pause )
 ```
-
-Set the Parse pause state.
 
 **Result:** DOM_HUBBUB_OK on success,
 DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on failure
@@ -22406,6 +22461,8 @@ Source: [parser.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 <a id="method-capi_f40c68b8b1831ab1"></a>
 ## `dom_implementation_create_document`
 
+Create a document node
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22423,8 +22480,6 @@ Source: [parser.h:97](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 ```c
 dom_exception dom_implementation_create_document ( uint32_t impl_type , const char * namespace , const char * qname , struct dom_document_type * doctype , dom_events_default_action_fetcher daf , void * daf_ctx , struct dom_document * * doc )
 ```
-
-Create a document node
 
 **Result:** DOM_NO_ERR on success,
 DOM_INVALID_CHARACTER_ERR if ::qname is invalid,
@@ -22464,6 +22519,8 @@ Source: [implementation.c:123](https://github.com/netsurf-browser/libdom/blob/e4
 <a id="method-capi_4488c29556c01d7a"></a>
 ## `dom_implementation_create_document_type`
 
+Create a document type node
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22478,8 +22535,6 @@ Source: [implementation.c:123](https://github.com/netsurf-browser/libdom/blob/e4
 ```c
 dom_exception dom_implementation_create_document_type ( const char * qname , const char * public_id , const char * system_id , struct dom_document_type * * doctype )
 ```
-
-Create a document type node
 
 **Result:** DOM_NO_ERR on success,
 DOM_INVALID_CHARACTER_ERR if ::qname is invalid,
@@ -22509,6 +22564,8 @@ Source: [implementation.c:41](https://github.com/netsurf-browser/libdom/blob/e41
 <a id="method-capi_a9a5c73b94d1466f"></a>
 ## `dom_implementation_get_feature`
 
+Retrieve a specialized object which implements the specified feature and version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22522,8 +22579,6 @@ Source: [implementation.c:41](https://github.com/netsurf-browser/libdom/blob/e41
 ```c
 dom_exception dom_implementation_get_feature ( const char * feature , const char * version , void * * object )
 ```
-
-Retrieve a specialized object which implements the specified feature and version
 
 **Result:** DOM_NO_ERR.
 
@@ -22546,6 +22601,8 @@ Source: [implementation.c:274](https://github.com/netsurf-browser/libdom/blob/e4
 <a id="method-capi_57c64d260f55ed06"></a>
 ## `dom_implementation_has_feature`
 
+Test whether a DOM implementation implements a specific feature and version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22559,8 +22616,6 @@ Source: [implementation.c:274](https://github.com/netsurf-browser/libdom/blob/e4
 ```c
 dom_exception dom_implementation_has_feature ( const char * feature , const char * version , bool * result )
 ```
-
-Test whether a DOM implementation implements a specific feature and version
 
 **Result:** DOM_NO_ERR.
 
@@ -22679,6 +22734,8 @@ Source: [namednodemap.h:20](https://github.com/netsurf-browser/libdom/blob/e4150
 <a id="method-capi_e1105d10562346f1"></a>
 ## `dom_namespace_finalise`
 
+Optional client-callable namespace cleanup function
+
 ### Arguments
 
 No arguments.
@@ -22689,10 +22746,6 @@ No arguments.
 extern dom_exception dom_namespace_finalise ( void )
 ```
 
-Optional client-callable namespace cleanup function
-
-Finalise the namespace component
-
 **Result:** DOM_NO_ERR on success.
 
 **Call shape [`dom_namespace_finalise`](../document.lm2#L36391):**
@@ -22700,6 +22753,13 @@ Finalise the namespace component
 ```lm2
 document\dom\libdom\dom_namespace_finalise()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Finalise the namespace component
+
+</details>
 
 **C implementation:** [namespace.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fnamespace.c&lang=en#line-85)
 
@@ -23088,6 +23148,8 @@ Source: [node.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 <a id="method-capi_210eafb45f91a1c5"></a>
 ## `dom_node_get_node_name`
 
+All the rest are virtual
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -23100,8 +23162,6 @@ Source: [node.h:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 ```c
 static inline dom_exception dom_node_get_node_name ( struct dom_node * node , dom_string * * result )
 ```
-
-All the rest are virtual
 
 **Native result:** `dom_exception`.
 
@@ -23688,6 +23748,8 @@ Source: [node.h:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 <a id="method-capi_823b3836420dc3d7"></a>
 ## `dom_node_ref`
 
+The ref/unref methods define
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -23699,8 +23761,6 @@ Source: [node.h:399](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e7
 ```c
 static inline dom_node * dom_node_ref ( dom_node * node )
 ```
-
-The ref/unref methods define
 
 **Native result:** `dom_node *`.
 
@@ -24069,6 +24129,8 @@ Source: [nodelist.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 <a id="method-capi_d1441c5225c1e03f"></a>
 ## `dom_string_at`
 
+Get the UCS-4 character at position index, the index should be in [0, length), and length can be get by calling dom_string_length
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24083,10 +24145,6 @@ Source: [nodelist.h:18](https://github.com/netsurf-browser/libdom/blob/e4150b65e
 dom_exception dom_string_at ( dom_string * str , uint32_t index , uint32_t * ch )
 ```
 
-Get the UCS-4 character at position index, the index should be in [0, length), and length can be get by calling dom_string_length
-
-Get the UCS4 character at position index
-
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
 **Call shape [`dom_string_at`](../document.lm2#L34602):**
@@ -24094,6 +24152,13 @@ Get the UCS4 character at position index
 ```lm2
 document\dom\libdom\dom_string_at(input_str input_index input_ch)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Get the UCS4 character at position index
+
+</details>
 
 **C implementation:** [string.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-493)
 
@@ -24104,6 +24169,8 @@ Source: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 <a id="method-capi_faf6f2a2f9a6c60e"></a>
 ## `dom_string_byte_length`
+
+Get the byte length of this dom_string
 
 ### Arguments
 
@@ -24116,8 +24183,6 @@ Source: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 size_t dom_string_byte_length ( const dom_string * str )
 ```
-
-Get the byte length of this dom_string
 
 **Native result:** `size_t`.
 
@@ -24137,6 +24202,8 @@ Source: [string.c:906](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_f84968ec22e590a1"></a>
 ## `dom_string_caseless_isequal`
 
+Case insensitively compare two DOM strings
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24149,8 +24216,6 @@ Source: [string.c:906](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 bool dom_string_caseless_isequal ( const dom_string * s1 , const dom_string * s2 )
 ```
-
-Case insensitively compare two DOM strings
 
 **Result:** true if strings match, false otherwise
 
@@ -24170,6 +24235,8 @@ Source: [string.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_d6c081f872517652"></a>
 ## `dom_string_caseless_lwc_isequal`
 
+Case insensitively compare DOM string and lwc_string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24183,10 +24250,6 @@ Source: [string.c:247](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 bool dom_string_caseless_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 ```
 
-Case insensitively compare DOM string and lwc_string
-
-Case insensitively compare DOM string with lwc_string
-
 **Result:** true if strings match, false otherwise
 
 Returns false if either are NULL.
@@ -24197,6 +24260,13 @@ Returns false if either are NULL.
 document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Case insensitively compare DOM string with lwc_string
+
+</details>
+
 **C implementation:** [string.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-344)
 
 Source: [string.c:335](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L335) · [string.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L60) · [string.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L61)
@@ -24206,6 +24276,8 @@ Source: [string.c:335](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 <a id="method-capi_af30744b5e0f119f"></a>
 ## `dom_string_concat`
+
+Concatenate two dom strings
 
 ### Arguments
 
@@ -24220,8 +24292,6 @@ Source: [string.c:335](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 dom_exception dom_string_concat ( dom_string * s1 , dom_string * s2 , dom_string * * result )
 ```
-
-Concatenate two dom strings
 
 **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion
 
@@ -24244,6 +24314,8 @@ Source: [string.c:533](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_cc2e0c17fd035f7c"></a>
 ## `dom_string_create`
 
+Create a DOM string from a string of characters
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24257,8 +24329,6 @@ Source: [string.c:533](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 dom_exception dom_string_create ( const uint8_t * ptr , size_t len , dom_string * * str )
 ```
-
-Create a DOM string from a string of characters
 
 **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion
 
@@ -24284,6 +24354,8 @@ Source: [string.c:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 <a id="method-capi_cdab38d0e4071443"></a>
 ## `dom_string_create_interned`
 
+Create an interned DOM string from a string of characters
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24297,8 +24369,6 @@ Source: [string.c:75](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 ```c
 dom_exception dom_string_create_interned ( const uint8_t * ptr , size_t len , dom_string * * str )
 ```
-
-Create an interned DOM string from a string of characters
 
 **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion
 
@@ -24324,6 +24394,8 @@ Source: [string.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_e3d8eec69efbb889"></a>
 ## `dom_string_data`
 
+Get the raw character data of the dom_string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24335,8 +24407,6 @@ Source: [string.c:123](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 const char * dom_string_data ( const dom_string * str )
 ```
-
-Get the raw character data of the dom_string.
 
 **Result:** The C string pointer
 
@@ -24356,6 +24426,8 @@ Source: [string.c:887](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_bc4cc39fb54a9833"></a>
 ## `dom_string_destroy`
 
+Destroy a DOM string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24365,8 +24437,6 @@ Source: [string.c:887](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 void dom_string_destroy ( dom_string * str )
 ```
-
-Destroy a DOM string
 
 **Native result:** `void`.
 
@@ -24386,6 +24456,8 @@ Source: [string.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 <a id="method-capi_d7c906152f506317"></a>
 ## `dom_string_hash`
 
+Calculate a hash value from a dom string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24397,8 +24469,6 @@ Source: [string.h:32](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 ```c
 uint32_t dom_string_hash ( dom_string * str )
 ```
-
-Calculate a hash value from a dom string
 
 **Result:** The hash value associated with the string
 
@@ -24418,6 +24488,8 @@ Source: [string.c:844](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_07ca2307c14f2321"></a>
 ## `dom_string_index`
 
+Get the index of the first occurrence of a character in a dom string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24430,8 +24502,6 @@ Source: [string.c:844](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 uint32_t dom_string_index ( dom_string * str , uint32_t chr )
 ```
-
-Get the index of the first occurrence of a character in a dom string
 
 **Result:** Character index of found character, or -1 if none found
 
@@ -24451,6 +24521,8 @@ Source: [string.c:384](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_113604229fad01e0"></a>
 ## `dom_string_insert`
 
+Insert data into a dom string at the given location
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24465,8 +24537,6 @@ Source: [string.c:384](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 dom_exception dom_string_insert ( dom_string * target , dom_string * source , uint32_t offset , dom_string * * result )
 ```
-
-Insert data into a dom string at the given location
 
 **Result:** DOM_NO_ERR          on success,
 DOM_NO_MEM_ERR      on memory exhaustion,
@@ -24491,6 +24561,8 @@ Source: [string.c:647](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_95246c1e7b569256"></a>
 ## `dom_string_intern`
 
+Obtain an interned representation of a dom string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24504,10 +24576,6 @@ Source: [string.c:647](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 dom_exception dom_string_intern ( dom_string * str , struct lwc_string_s * * lwcstr )
 ```
 
-Obtain an interned representation of a dom string
-
-Make the dom_string be interned
-
 **Result:** DOM_NO_ERR on success, appropriate dom_exception on failure.
 
 **Call shape [`dom_string_intern`](../document.lm2#L34563):**
@@ -24515,6 +24583,13 @@ Make the dom_string be interned
 ```lm2
 document\dom\libdom\dom_string_intern(input_str input_lwcstr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Make the dom_string be interned
+
+</details>
 
 **C implementation:** [string.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-173)
 
@@ -24525,6 +24600,8 @@ Source: [string.c:166](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 <a id="method-capi_456e4765f59dd6fd"></a>
 ## `dom_string_isequal`
+
+Case sensitively compare two DOM strings
 
 ### Arguments
 
@@ -24538,8 +24615,6 @@ Source: [string.c:166](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 bool dom_string_isequal ( const dom_string * s1 , const dom_string * s2 )
 ```
-
-Case sensitively compare two DOM strings
 
 **Result:** true if strings match, false otherwise
 
@@ -24559,6 +24634,8 @@ Source: [string.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_5d0f532024de640c"></a>
 ## `dom_string_length`
 
+Get the length, in characters, of a dom string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24570,8 +24647,6 @@ Source: [string.c:200](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 uint32_t dom_string_length ( dom_string * str )
 ```
-
-Get the length, in characters, of a dom string
 
 **Result:** The length of the string, in characters
 
@@ -24603,6 +24678,8 @@ Source: [string.c:463](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_f696c731d25c8f1e"></a>
 ## `dom_string_lwc_isequal`
 
+Case sensitively compare DOM string and lwc_string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24616,10 +24693,6 @@ Source: [string.c:463](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 bool dom_string_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 ```
 
-Case sensitively compare DOM string and lwc_string
-
-Case sensitively compare DOM string with lwc_string
-
 **Result:** true if strings match, false otherwise
 
 Returns false if either are NULL.
@@ -24630,6 +24703,13 @@ Returns false if either are NULL.
 document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Case sensitively compare DOM string with lwc_string
+
+</details>
+
 **C implementation:** [string.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-309)
 
 Source: [string.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L300) · [string.h:58](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L58) · [string.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L59)
@@ -24639,6 +24719,8 @@ Source: [string.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 <a id="method-capi_00e39f5757f8ffa0"></a>
 ## `dom_string_ref`
+
+Claim a reference on a DOM string
 
 ### Arguments
 
@@ -24651,8 +24733,6 @@ Source: [string.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 static inline dom_string * dom_string_ref ( dom_string * str )
 ```
-
-Claim a reference on a DOM string
 
 **Native result:** `dom_string *`.
 
@@ -24672,6 +24752,8 @@ Source: [string.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 <a id="method-capi_e879e4f0e423a822"></a>
 ## `dom_string_replace`
 
+Replace a section of a dom string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24687,8 +24769,6 @@ Source: [string.h:24](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e
 ```c
 dom_exception dom_string_replace ( dom_string * target , dom_string * source , uint32_t i1 , uint32_t i2 , dom_string * * result )
 ```
-
-Replace a section of a dom string
 
 **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion.
 
@@ -24711,6 +24791,8 @@ Source: [string.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_2777e29a91c328b2"></a>
 ## `dom_string_rindex`
 
+Get the index of the last occurrence of a character in a dom string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24723,8 +24805,6 @@ Source: [string.c:741](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 uint32_t dom_string_rindex ( dom_string * str , uint32_t chr )
 ```
-
-Get the index of the last occurrence of a character in a dom string
 
 **Result:** Character index of found character, or -1 if none found
 
@@ -24744,6 +24824,8 @@ Source: [string.c:421](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_02a86612b8add1fc"></a>
 ## `dom_string_substr`
 
+Extract a substring from a dom string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24758,8 +24840,6 @@ Source: [string.c:421](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 dom_exception dom_string_substr ( dom_string * str , uint32_t i1 , uint32_t i2 , dom_string * * result )
 ```
-
-Extract a substring from a dom string
 
 **Result:** DOM_NO_ERR on success, DOM_NO_MEM_ERR on memory exhaustion
 
@@ -24782,6 +24862,8 @@ Source: [string.c:588](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_0f06760317d0337b"></a>
 ## `dom_string_tolower`
 
+Generate an lowercase version of the given string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24796,19 +24878,22 @@ Source: [string.c:588](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 dom_exception dom_string_tolower ( dom_string * source , bool ascii_only , dom_string * * lower )
 ```
 
-Generate an lowercase version of the given string
-
-Convert the given string to lowercase
-
 **Result:** DOM_NO_ERR on success.
-
-note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
 
 **Call shape [`dom_string_tolower`](../document.lm2#L34476):**
 
 ```lm2
 document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convert the given string to lowercase
+
+note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
+
+</details>
 
 **C implementation:** [string.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-977)
 
@@ -24819,6 +24904,8 @@ Source: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 
 <a id="method-capi_48bd23621b97dfda"></a>
 ## `dom_string_toupper`
+
+Generate an uppercase version of the given string
 
 ### Arguments
 
@@ -24834,19 +24921,22 @@ Source: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 dom_exception dom_string_toupper ( dom_string * source , bool ascii_only , dom_string * * upper )
 ```
 
-Generate an uppercase version of the given string
-
-Convert the given string to uppercase
-
 **Result:** DOM_NO_ERR on success.
-
-note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
 
 **Call shape [`dom_string_toupper`](../document.lm2#L34491):**
 
 ```lm2
 document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convert the given string to uppercase
+
+note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
+
+</details>
 
 **C implementation:** [string.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-931)
 
@@ -24858,6 +24948,8 @@ Source: [string.c:920](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 <a id="method-capi_fa4f38dd0dab1857"></a>
 ## `dom_string_unref`
 
+Release a reference on a DOM string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24867,8 +24959,6 @@ Source: [string.c:920](https://github.com/netsurf-browser/libdom/blob/e4150b65e4
 ```c
 static inline void dom_string_unref ( dom_string * str )
 ```
-
-Release a reference on a DOM string
 
 **Native result:** `void`.
 
@@ -25289,6 +25379,8 @@ Source: [tokenlist.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65
 <a id="method-capi_76fc9df448c63c6b"></a>
 ## `dom_xml_parser_completed`
 
+Notify parser that datastream is empty
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -25300,8 +25392,6 @@ Source: [tokenlist.h:19](https://github.com/netsurf-browser/libdom/blob/e4150b65
 ```c
 dom_xml_error dom_xml_parser_completed ( dom_xml_parser * parser )
 ```
-
-Notify parser that datastream is empty
 
 **Result:** DOM_XML_OK on success, DOM_XML_EXTERNAL_ERR | expat error on failure
 
@@ -25338,6 +25428,8 @@ Source: [expat_xmlparser.c:598](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_0540ac296697a9b0"></a>
 ## `dom_xml_parser_create`
 
+Create an XML parser instance
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -25353,8 +25445,6 @@ Source: [expat_xmlparser.c:598](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 dom_xml_parser * dom_xml_parser_create ( const char * enc , const char * int_enc , dom_msg msg , void * mctx , dom_document * * document )
 ```
-
-Create an XML parser instance
 
 **Result:** Pointer to instance, or NULL on memory exhaustion
 
@@ -25376,6 +25466,8 @@ Source: [expat_xmlparser.c:466](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_0b769c88be061e49"></a>
 ## `dom_xml_parser_destroy`
 
+Destroy an XML parser instance
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -25385,8 +25477,6 @@ Source: [expat_xmlparser.c:466](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 void dom_xml_parser_destroy ( dom_xml_parser * parser )
 ```
-
-Destroy an XML parser instance
 
 **Native result:** `void`.
 
@@ -25406,6 +25496,8 @@ Source: [expat_xmlparser.c:560](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_44c49a2d77b62056"></a>
 ## `dom_xml_parser_parse_chunk`
 
+Parse a chunk of data
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -25419,8 +25511,6 @@ Source: [expat_xmlparser.c:560](https://github.com/netsurf-browser/libdom/blob/e
 ```c
 dom_xml_error dom_xml_parser_parse_chunk ( dom_xml_parser * parser , uint8_t * data , size_t len )
 ```
-
-Parse a chunk of data
 
 **Result:** DOM_XML_OK on success, DOM_XML_EXTERNAL_ERR | expat error on failure
 
@@ -25440,6 +25530,8 @@ Source: [expat_xmlparser.c:575](https://github.com/netsurf-browser/libdom/blob/e
 <a id="method-capi_8a40613bca4daeaf"></a>
 ## `libdom_treewalk`
 
+Walk a DOM subtree.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -25455,10 +25547,6 @@ Source: [expat_xmlparser.c:575](https://github.com/netsurf-browser/libdom/blob/e
 dom_exception libdom_treewalk ( enum dom_walk_enable mask , dom_walk_cb cb , dom_node * root , void * pw )
 ```
 
-Walk a DOM subtree.
-
-exported interface documented in include/dom/walk.h
-
 **Result:** false for early termination of walk, true otherwise.
 
 **Call shape [`libdom_treewalk`](../document.lm2#L27482):**
@@ -25466,6 +25554,13 @@ exported interface documented in include/dom/walk.h
 ```lm2
 document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported interface documented in include/dom/walk.h
+
+</details>
 
 **C implementation:** [walk.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fwalk.c&lang=en#line-50)
 

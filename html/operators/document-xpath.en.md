@@ -42,6 +42,13 @@ XPath evaluates against a document context and current node. Execute an expressi
   document\xpath\libxml2\xmlXPathCompile(input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compile an XPath expression
+
+  </details>
+
   **C implementation:** [xpath.c:11906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11906)
 
   Source: [xpath.c:11898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L11898) · [xpath.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpath.h#L542)
@@ -144,6 +151,13 @@ XPath evaluates against a document context and current node. Execute an expressi
   document\xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xpath.c:12002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12002)
 
   Source: [xpath.c:11993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L11993) · [xpathInternals.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L496)
@@ -243,6 +257,13 @@ XPath evaluates against a document context and current node. Execute an expressi
   document\xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new xmlXPathParserContext
+
+  </details>
+
   **C implementation:** [xpath.c:4807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4807)
 
   Source: [xpath.c:4799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L4799) · [xpathInternals.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L448)
@@ -335,6 +356,21 @@ XPath evaluates against a document context and current node. Execute an expressi
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  [30a]  Float  ::= Number ('e' Digits?)?
+
+  [30]   Number ::=   Digits ('.' Digits?)?
+  | '.' Digits
+  [31]   Digits ::=   [0-9]+
+
+  Compile a Number in the string
+  In complement of the Number expression, this function also handles
+  negative values : '-' Number.
+
+  </details>
 
   **C implementation:** [xpath.c:8236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8236)
 
@@ -556,6 +592,16 @@ A node set stores selection results and supports combination, comparison and tra
   document\xpath\libxml2\xmlXPathIsNodeType(input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  [38]   NodeType ::=   'comment'
+  | 'text'
+  | 'processing-instruction'
+  | 'node'
+
+  </details>
+
   **C implementation:** [xpath.c:8548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8548)
 
   Source: [xpath.c:8536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L8536) · [xpathInternals.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L538)
@@ -776,6 +822,13 @@ A node set stores selection results and supports combination, comparison and tra
   document\xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  We keep the XML namespace node at the end of the list.
+
+  </details>
+
   **C implementation:** [xpath.c:6814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6814)
 
   Source: [xpath.c:6801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L6801) · [xpathInternals.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L559)
@@ -855,6 +908,14 @@ A node set stores selection results and supports combination, comparison and tra
   ```lm2
   document\xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Traversal function for the "self" direction
+  The self axis contains just the context node itself
+
+  </details>
 
   **C implementation:** [xpath.c:6138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6138)
 
@@ -980,6 +1041,13 @@ A node set stores selection results and supports combination, comparison and tra
   document\xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  checks whether `cur` contains `val`
+
+  </details>
+
   **C implementation:** [xpath.c:2707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2707)
 
   Source: [xpath.c:2699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L2699) · [xpathInternals.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L348)
@@ -1036,6 +1104,15 @@ A node set stores selection results and supports combination, comparison and tra
   document\xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Namespace nodes in libxml don't match the XPath semantic. In a node set
+  the namespace nodes are duplicated and the next pointer is set to the
+  parent node in the XPath semantic. Check if such a node needs to be freed
+
+  </details>
+
   **C implementation:** [xpath.c:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2647)
 
   Source: [xpath.c:2639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L2639) · [xpathInternals.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L599)
@@ -1055,6 +1132,13 @@ A node set stores selection results and supports combination, comparison and tra
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Frees `val1` in case of error.
+
+  </details>
 
   **C implementation:** [xpath.c:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2880)
 
@@ -1214,6 +1298,13 @@ A node set stores selection results and supports combination, comparison and tra
   document\xpath\libxml2\xmlXPathWrapNodeSet(input_val)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In case of error the node set is destroyed and NULL is returned.
+
+  </details>
+
   **C implementation:** [xpath.c:3267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3267)
 
   Source: [xpath.c:3258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L3258) · [xpathInternals.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L524)
@@ -1285,6 +1376,13 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   ```lm2
   document\xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Converts a number to its boolean value
+
+  </details>
 
   **C implementation:** [xpath.c:4617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4617)
 
@@ -1560,6 +1658,13 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   document\xpath\libxml2\xmlXPathNewContext(input_doc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new xmlXPathContext
+
+  </details>
+
   **C implementation:** [xpath.c:4720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4720)
 
   Source: [xpath.c:4713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L4713) · [xpath.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpath.h#L505)
@@ -1700,6 +1805,13 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   document\xpath\libxml2\xmlXPathWrapString(input_val)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Frees `val` in case of error.
+
+  </details>
+
   **C implementation:** [xpath.c:4121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4121)
 
   Source: [xpath.c:4112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L4112) · [xpathInternals.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L468)
@@ -1821,13 +1933,27 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
 - [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L125510)
 
-  Implement the string() XPath function string string(object?) The string function converts an object to a string as follows: - A node-set is converted to a string by returning the value of the node in the node-set that is first in document order. If the node-set is empty, an empty string is returned. - A number is converted to a string as follows + NaN is converted to the string NaN + positive zero is converted to the string 0 + negative zero is converted to the string 0 + positive infinity is converted to the string Infinity + negative infinity is converted to the string -Infinity + if the number is an integer, the number is represented in decimal form as a Number with no decimal point and no leading zeros, preceded by a minus sign (-) if the number is negative + otherwise, the number is represented in decimal form as a Number including a decimal point with at least one digit before the decimal point and at least one digit after the decimal point, preceded by a minus sign (-) if the number is negative; there must be no leading zeros before the decimal point apart possibly from the one required digit immediately before the decimal point; beyond the one required digit after the decimal point there must be as many, but only as many, more digits as are needed to uniquely distinguish the number from all other IEEE 754 numeric values. - The boolean false value is converted to the string false. The boolean true value is converted to the string true.
+  Implement the string() XPath function string string(object?) The string function converts an object to a string as follows: - A node-set is converted to a string by returning the value of the node in the node-set that is first in document order.
 
   **Call shape [`xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L125510):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implement the string() XPath function string string(object?) The string function converts an object to a string as follows: - A node-set is converted to a string by returning the value of the node in the node-set that is first in document order.
+
+  If the node-set is empty, an empty string is returned. - A number is converted to a string as follows + NaN is converted to the string NaN + positive zero is converted to the string 0 + negative zero is converted to the string 0 + positive infinity is converted to the string Infinity + negative infinity is converted to the string -Infinity + if the number is an integer, the number is represented in decimal form as a Number with no decimal point and no leading zeros, preceded by a minus sign (-) if the number is negative + otherwise, the number is represented in decimal form as a Number including a decimal point with at least one digit before the decimal point and at least one digit after the decimal point, preceded by a minus sign (-) if the number is negative; there must be no leading zeros before the decimal point apart possibly from the one required digit immediately before the decimal point; beyond the one required digit after the decimal point there must be as many, but only as many, more digits as are needed to uniquely distinguish the number from all other IEEE 754 numeric values. - The boolean false value is converted to the string false.
+
+  The boolean true value is converted to the string true.
+
+  If the argument is omitted, it defaults to a node-set with the
+  context node as its only member.
+
+  </details>
 
   **C implementation:** [xpath.c:7312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7312)
 
@@ -1893,13 +2019,24 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
 - [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L125549)
 
-  Implement the substring() XPath function string substring(string, number, number?) The substring function returns the substring of the first argument starting at the position specified in the second argument with length specified in the third argument. For example, substring("12345",2,3) returns "234". If the third argument is not specified, it returns the substring starting at the position specified in the second argument and continuing to the end of the string. For example, substring("12345",2) returns "2345". More precisely, each character in the string (see [3.6 Strings]) is considered to have a numeric position: the position of the first character is 1, the position of the second character is 2 and so on. The returned substring contains those characters for which the position of the character is greater than or equal to the second argument and, if the third argument is specified, less than the sum of the second and third arguments; the comparisons and addition used for the above follow the standard IEEE 754 rules. Thus: - substring("12345", 1.5, 2.6) returns "234" - substring("12345", 0, 3) returns "12" - substring("12345", 0 div 0, 3) returns "" - substring("12345", 1, 0 div 0) returns "" - substring("12345", -42, 1 div 0) returns "12345" - substring("12345", -1 div 0, 1 div 0) returns ""
+  Implement the substring() XPath function string substring(string, number, number?) The substring function returns the substring of the first argument starting at the position specified in the second argument with length specified in the third argument. For example, substring("12345",2,3) returns "234". If the third argument is not specified, it returns the substring starting at the position specified in the second argument and continuing to the end of the string.
 
   **Call shape [`xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L125549):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implement the substring() XPath function string substring(string, number, number?) The substring function returns the substring of the first argument starting at the position specified in the second argument with length specified in the third argument. For example, substring("12345",2,3) returns "234". If the third argument is not specified, it returns the substring starting at the position specified in the second argument and continuing to the end of the string.
+
+  For example, substring("12345",2) returns "2345". More precisely, each character in the string (see [3.6 Strings]) is considered to have a numeric position: the position of the first character is 1, the position of the second character is 2 and so on. The returned substring contains those characters for which the position of the character is greater than or equal to the second argument and, if the third argument is specified, less than the sum of the second and third arguments; the comparisons and addition used for the above follow the standard IEEE 754 rules.
+
+  Thus: - substring("12345", 1.5, 2.6) returns "234" - substring("12345", 0, 3) returns "12" - substring("12345", 0 div 0, 3) returns "" - substring("12345", 1, 0 div 0) returns "" - substring("12345", -42, 1 div 0) returns "12345" - substring("12345", -1 div 0, 1 div 0) returns ""
+
+  </details>
 
   **C implementation:** [xpath.c:7520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7520)
 
@@ -1911,13 +2048,24 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
 - [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L125566)
 
-  Implement the translate() XPath function string translate(string, string, string) The translate function returns the first argument string with occurrences of characters in the second argument string replaced by the character at the corresponding position in the third argument string. For example, translate("bar","abc","ABC") returns the string BAr. If there is a character in the second argument string with no character at a corresponding position in the third argument string (because the second argument string is longer than the third argument string), then occurrences of that character in the first argument string are removed. For example, translate("--aaa--","abc-","ABC") returns "AAA". If a character occurs more than once in second argument string, then the first occurrence determines the replacement character. If the third argument string is longer than the second argument string, then excess characters are ignored.
+  Implement the translate() XPath function string translate(string, string, string) The translate function returns the first argument string with occurrences of characters in the second argument string replaced by the character at the corresponding position in the third argument string. For example, translate("bar","abc","ABC") returns the string BAr.
 
   **Call shape [`xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L125566):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implement the translate() XPath function string translate(string, string, string) The translate function returns the first argument string with occurrences of characters in the second argument string replaced by the character at the corresponding position in the third argument string. For example, translate("bar","abc","ABC") returns the string BAr.
+
+  If there is a character in the second argument string with no character at a corresponding position in the third argument string (because the second argument string is longer than the third argument string), then occurrences of that character in the first argument string are removed. For example, translate("--aaa--","abc-","ABC") returns "AAA". If a character occurs more than once in second argument string, then the first occurrence determines the replacement character.
+
+  If the third argument string is longer than the second argument string, then excess characters are ignored.
+
+  </details>
 
   **C implementation:** [xpath.c:7762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7762)
 
@@ -2085,13 +2233,22 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
 - [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L125413)
 
-  Implement the id() XPath function node-set id(object) The id function selects elements by their unique ID (see [5.2.1 Unique IDs]). When the argument to id is of type node-set, then the result is the union of the result of applying id to the string value of each of the nodes in the argument node-set. When the argument to id is of any other type, the argument is converted to a string as if by a call to the string function; the string is split into a whitespace-separated list of tokens (whitespace is any sequence of characters matching the production S); the result is a node-set containing the elements in the same document as the context node that have a unique ID equal to any of the tokens in the list.
+  Implement the id() XPath function node-set id(object) The id function selects elements by their unique ID (see [5.2.1 Unique IDs]). When the argument to id is of type node-set, then the result is the union of the result of applying id to the string value of each of the nodes in the argument node-set.
 
   **Call shape [`xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L125413):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implement the id() XPath function node-set id(object) The id function selects elements by their unique ID (see [5.2.1 Unique IDs]). When the argument to id is of type node-set, then the result is the union of the result of applying id to the string value of each of the nodes in the argument node-set.
+
+  When the argument to id is of any other type, the argument is converted to a string as if by a call to the string function; the string is split into a whitespace-separated list of tokens (whitespace is any sequence of characters matching the production S); the result is a node-set containing the elements in the same document as the context node that have a unique ID equal to any of the tokens in the list.
+
+  </details>
 
   **C implementation:** [xpath.c:7047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7047)
 
@@ -2103,13 +2260,22 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
 
 - [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L125423)
 
-  Implement the lang() XPath function boolean lang(string) The lang function returns true or false depending on whether the language of the context node as specified by xml:lang attributes is the same as or is a sublanguage of the language specified by the argument string. The language of the context node is determined by the value of the xml:lang attribute on the context node, or, if the context node has no xml:lang attribute, by the value of the xml:lang attribute on the nearest ancestor of the context node that has an xml:lang attribute. If there is no such attribute, then lang returns false. If there is such an attribute, then lang returns true if the attribute value is equal to the argument ignoring case, or if there is some suffix starting with - such that the attribute value is equal to the argument ignoring that suffix of the attribute value and ignoring case.
+  Implement the lang() XPath function boolean lang(string) The lang function returns true or false depending on whether the language of the context node as specified by xml:lang attributes is the same as or is a sublanguage of the language specified by the argument string. The language of the context node is determined by the value of the xml:lang attribute on the context node, or, if the context node has no xml:lang attribute, by the value of the xml:lang attribute on the nearest ancestor of the context node that has an xml:lang attribute. If there is no such attribute, then lang returns false.
 
   **Call shape [`xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L125423):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implement the lang() XPath function boolean lang(string) The lang function returns true or false depending on whether the language of the context node as specified by xml:lang attributes is the same as or is a sublanguage of the language specified by the argument string. The language of the context node is determined by the value of the xml:lang attribute on the context node, or, if the context node has no xml:lang attribute, by the value of the xml:lang attribute on the nearest ancestor of the context node that has an xml:lang attribute. If there is no such attribute, then lang returns false.
+
+  If there is such an attribute, then lang returns true if the attribute value is equal to the argument ignoring case, or if there is some suffix starting with - such that the attribute value is equal to the argument ignoring that suffix of the attribute value and ignoring case.
+
+  </details>
 
   **C implementation:** [xpath.c:7942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7942)
 
@@ -2128,6 +2294,15 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   ```lm2
   document\xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implement the last() XPath function
+  number last()
+  The last function returns the number of nodes in the context node list.
+
+  </details>
 
   **C implementation:** [xpath.c:6911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6911)
 
@@ -2222,6 +2397,14 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   ```lm2
   document\xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Pops a boolean from the stack, handling conversion if needed.
+  Check error with xmlXPathCheckError.
+
+  </details>
 
   **C implementation:** [xpath.c:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2049)
 
@@ -2346,6 +2529,13 @@ XPath uses booleans, numbers, strings and node sets. Built-in functions consume 
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Registers an external mechanism to do function lookup.
+
+  </details>
 
   **C implementation:** [xpath.c:3725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3725)
 
@@ -2507,6 +2697,21 @@ A context holds the current node, namespaces, variables and available functions.
   document\xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When neither object to be compared is a node-set and the operator is
+  <=, <, >=, >, then the objects are compared by converted both objects
+  to numbers and comparing the numbers according to IEEE 754. The <
+  comparison will be true if and only if the first number is less than the
+  second number. The <= comparison will be true if and only if the first
+  number is less than or equal to the second number. The > comparison
+  will be true if and only if the first number is greater than the second
+  number. The >= comparison will be true if and only if the first number
+  is greater than or equal to the second number.
+
+  </details>
+
   **C implementation:** [xpath.c:5864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-5864)
 
   Source: [xpath.c:5841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L5841) · [xpathInternals.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L530)
@@ -2526,6 +2731,18 @@ A context holds the current node, namespaces, variables and available functions.
   ```lm2
   document\xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `options` must be set to 0 to enable XPath object caching.
+  Other values for `options` have currently no effect.
+
+  `value` sets the maximum number of XPath objects to be cached per slot.
+  There are two slots for node-set and misc objects.
+  Use <0 for the default number (100).
+
+  </details>
 
   **C implementation:** [xpath.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-1577)
 
@@ -2713,6 +2930,13 @@ A context holds the current node, namespaces, variables and available functions.
   ```lm2
   document\xpath\libxml2\xmlXPathInit()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Alias for #xmlInitParser.
+
+  </details>
 
   **C implementation:** [xpath.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-180)
 
@@ -2930,6 +3154,17 @@ A context holds the current node, namespaces, variables and available functions.
   document\xpath\libxml2\xmlXPathOrderDocElems(input_doc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this routine to speed up XPath computation on static documents.
+  This stamps all the element nodes with the document order
+  Like for line information, the order is kept in the element->content
+  field, the value stored is actually - the node number (starting at -1)
+  to be able to differentiate from line numbers.
+
+  </details>
+
   **C implementation:** [xpath.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2364)
 
   Source: [xpath.c:2352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L2352) · [xpath.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpath.h#L521)
@@ -2949,6 +3184,14 @@ A context holds the current node, namespaces, variables and available functions.
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Register a new namespace. If `ns_uri` is NULL it unregisters
+  the namespace
+
+  </details>
 
   **C implementation:** [xpath.c:3960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3960)
 
@@ -2987,6 +3230,13 @@ A context holds the current node, namespaces, variables and available functions.
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  register an external mechanism to do variable lookup
+
+  </details>
 
   **C implementation:** [xpath.c:3874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3874)
 
@@ -3061,6 +3311,13 @@ A context holds the current node, namespaces, variables and available functions.
   ```lm2
   document\xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
 
   **C implementation:** [xpath.c:4784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4784)
 
@@ -3161,6 +3418,13 @@ A context holds the current node, namespaces, variables and available functions.
   ```lm2
   document\xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The object is destroyed in case of error.
+
+  </details>
 
   **C implementation:** [xpath.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2006)
 

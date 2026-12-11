@@ -30,6 +30,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_6ed903f5d6d05d4f"></a>
 ## `lwc_intern_string`
 
+Intern a string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -44,15 +46,22 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string * * ret )
 ```
 
-Intern a string.
+**Result:** Result of operation, if not OK then the value pointed
+to by `ret` will not be valid.
+
+**Call shape [`lwc_intern_string`](../text.lm2#L3945):**
+
+```lm2
+text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Take a copy of the string data referred to by `s` and `slen` and
 intern it.  The resulting ::lwc_string can be used for simple and
 caseless comparisons by ::lwc_string_isequal and
 ::lwc_string_caseless_isequal respectively.
-
-**Result:** Result of operation, if not OK then the value pointed
-to by `ret` will not be valid.
 
 note: The memory pointed to by `s` is not referenced by the result.
 note: If the string was already present, its reference count is
@@ -62,11 +71,7 @@ note: The returned string is currently NULL-terminated but this
 will not necessarily be the case in future.  Try not to rely
 on it.
 
-**Call shape [`lwc_intern_string`](../text.lm2#L3945):**
-
-```lm2
-text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
-```
+</details>
 
 **C implementation:** [libwapcaplet.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-143)
 
@@ -77,6 +82,8 @@ Source: [libwapcaplet.h:67](https://github.com/netsurf-browser/libwapcaplet/blob
 
 <a id="method-capi_6572edc5705ca087"></a>
 ## `lwc_intern_substring`
+
+Intern a substring.
 
 ### Arguments
 
@@ -93,10 +100,6 @@ Source: [libwapcaplet.h:67](https://github.com/netsurf-browser/libwapcaplet/blob
 extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , size_t sslen , lwc_string * * ret )
 ```
 
-Intern a substring.
-
-Intern a subsequence of the provided ::lwc_string.
-
 **Result:** Result of operation, if not OK then the value
 pointed to by `ret` will not be valid.
 
@@ -105,6 +108,13 @@ pointed to by `ret` will not be valid.
 ```lm2
 text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Intern a subsequence of the provided ::lwc_string.
+
+</details>
 
 **C implementation:** [libwapcaplet.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-152)
 
@@ -115,6 +125,8 @@ Source: [libwapcaplet.h:93](https://github.com/netsurf-browser/libwapcaplet/blob
 
 <a id="method-capi_e1a5f51567a009c5"></a>
 ## `lwc_iterate_strings`
+
+Iterate the context and return every string in it.
 
 ### Arguments
 
@@ -127,14 +139,6 @@ Source: [libwapcaplet.h:93](https://github.com/netsurf-browser/libwapcaplet/blob
 extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )
 ```
 
-Iterate the context and return every string in it.
-
-If there are no strings found in the context, then this has the
-side effect of removing the global context which will reduce the
-chances of false-positives on leak checkers.
-
-* Iteration ***
-
 **Native result:** `void`.
 
 **Call shape [`lwc_iterate_strings`](../text.lm2#L3957):**
@@ -142,6 +146,17 @@ chances of false-positives on leak checkers.
 ```lm2
 text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If there are no strings found in the context, then this has the
+side effect of removing the global context which will reduce the
+chances of false-positives on leak checkers.
+
+* Iteration ***
+
+</details>
 
 **C implementation:** [libwapcaplet.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-270)
 
@@ -152,6 +167,8 @@ Source: [libwapcaplet.c:267](https://github.com/netsurf-browser/libwapcaplet/blo
 
 <a id="method-capi_7995c4ac604c4f7b"></a>
 ## `lwc_string_caseless_hash_value`
+
+Retrieve a hash value for the caseless content of the string.
 
 ### Arguments
 
@@ -165,8 +182,6 @@ Source: [libwapcaplet.c:267](https://github.com/netsurf-browser/libwapcaplet/blo
 ```c
 static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_hash * hash )
 ```
-
-Retrieve a hash value for the caseless content of the string.
 
 **Result:** Result of operation, if not ok then value pointed to by `ret` will
 not be valid.
@@ -187,6 +202,8 @@ Source: [libwapcaplet.h:300](https://github.com/netsurf-browser/libwapcaplet/blo
 <a id="method-capi_f546403665630b2b"></a>
 ## `lwc_string_caseless_isequal`
 
+Check if two interned strings are case-insensitively equal.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -200,8 +217,6 @@ Source: [libwapcaplet.h:300](https://github.com/netsurf-browser/libwapcaplet/blo
 ```c
 static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_string * str2 , bool * ret )
 ```
-
-Check if two interned strings are case-insensitively equal.
 
 **Result:** Result of operation, if not ok then value pointed to by `ret` will
 not be valid.
@@ -222,6 +237,8 @@ Source: [libwapcaplet.h:233](https://github.com/netsurf-browser/libwapcaplet/blo
 <a id="method-capi_5c3711198e4ab1eb"></a>
 ## `lwc_string_destroy`
 
+Destroy an unreffed lwc_string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -232,10 +249,6 @@ Source: [libwapcaplet.h:233](https://github.com/netsurf-browser/libwapcaplet/blo
 extern void lwc_string_destroy ( lwc_string * str )
 ```
 
-Destroy an unreffed lwc_string.
-
-This destroys an lwc_string whose reference count indicates that it should be.
-
 **Native result:** `void`.
 
 **Call shape [`lwc_string_destroy`](../text.lm2#L4040):**
@@ -243,6 +256,13 @@ This destroys an lwc_string whose reference count indicates that it should be.
 ```lm2
 text\libwapcaplet\lwc_string_destroy(input_str)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This destroys an lwc_string whose reference count indicates that it should be.
+
+</details>
 
 **C implementation:** [libwapcaplet.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-187)
 
@@ -253,6 +273,8 @@ Source: [libwapcaplet.h:170](https://github.com/netsurf-browser/libwapcaplet/blo
 
 <a id="method-capi_2f48884dda930af0"></a>
 ## `lwc_string_ref`
+
+Increment the reference count on an lwc_string.
 
 ### Arguments
 
@@ -266,16 +288,7 @@ Source: [libwapcaplet.h:170](https://github.com/netsurf-browser/libwapcaplet/blo
 static inline lwc_string * lwc_string_ref ( lwc_string * str )
 ```
 
-Increment the reference count on an lwc_string.
-
-This increases the reference count on the given string. You should
-use this when copying a string pointer into a persistent data
-structure.
-
 **Result:** The string pointer to use in your new data structure.
-
-note: Use this if copying the string and intending both sides to retain
-ownership.
 
 **Upstream example:**
 
@@ -289,6 +302,18 @@ ownership.
 text\libwapcaplet\lwc_string_ref(input_str)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This increases the reference count on the given string. You should
+use this when copying a string pointer into a persistent data
+structure.
+
+note: Use this if copying the string and intending both sides to retain
+ownership.
+
+</details>
+
 **Implementation in header:** [libwapcaplet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=en#line-140)
 
 Source: [libwapcaplet.h:119](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L119) · [libwapcaplet.h:140](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L140)
@@ -298,6 +323,8 @@ Source: [libwapcaplet.h:119](https://github.com/netsurf-browser/libwapcaplet/blo
 
 <a id="method-capi_f0ca87d2c53bdd5c"></a>
 ## `lwc_string_tolower`
+
+Optain a lowercased lwc_string from given lwc_string.
 
 ### Arguments
 
@@ -311,8 +338,6 @@ Source: [libwapcaplet.h:119](https://github.com/netsurf-browser/libwapcaplet/blo
 ```c
 extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )
 ```
-
-Optain a lowercased lwc_string from given lwc_string.
 
 **Result:** Result of operation, if not OK then the value pointed
 to by `ret` will not be valid.

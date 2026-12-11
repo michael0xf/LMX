@@ -192,6 +192,15 @@
   db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_get_name --
+
+  Возвращает имя collection без имени database.
+
+  </details>
+
   **Реализация C:** [mongoc-collection.c:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2070)
 
   Источник: [mongoc-collection.c:2053](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2053) · [mongoc-collection.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L251)
@@ -216,6 +225,15 @@
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_get_read_concern --
+
+  Получает default read concern для данного collection instance.
+
+  </details>
 
   **Реализация C:** [mongoc-collection.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1956)
 
@@ -242,6 +260,15 @@
   db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_get_read_prefs --
+
+  Получает default read preferences для collection.
+
+  </details>
+
   **Реализация C:** [mongoc-collection.c:1900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1900)
 
   Источник: [mongoc-collection.c:1883](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1883) · [mongoc-collection.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L233)
@@ -267,6 +294,15 @@
   db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_get_write_concern --
+
+  Получает default write concern для instance collection.
+
+  </details>
+
   **Реализация C:** [mongoc-collection.c:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2013)
 
   Источник: [mongoc-collection.c:1996](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1996) · [mongoc-collection.h:245](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L245)
@@ -288,6 +324,25 @@
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_rename --
+
+  Переименовать collection в @new_name.
+
+  Если @new_db равен NULL, используется та же db.
+
+  Если @drop_target_before_rename равен true, collection с именем
+  @new_name будет удалена перед переименованием @collection в
+  @new_name.
+
+  Устанавливается при ошибке.
+
+  --------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [mongoc-collection.c:2101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2101)
 
@@ -519,6 +574,18 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_find_with_opts --
+
+  Создаёт cursor с query filter. Все остальные options
+  задаются в BSON document произвольной формы.
+
+  parameter:
+
+  </details>
+
   **Реализация C:** [mongoc-collection.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-328)
 
   Источник: [mongoc-collection.c:300](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L300) · [mongoc-collection.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L123)
@@ -680,6 +747,17 @@
   db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_insert_many --
+
+  Вставляет documents в коллекцию MongoDB.
+
+  parameter:
+
+  </details>
+
   **Реализация C:** [mongoc-collection.c:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1276)
 
   Источник: [mongoc-collection.c:1250](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1250) · [mongoc-collection.h:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L140)
@@ -737,6 +815,17 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_insert_one --
+
+  Вставить document в MongoDB collection.
+
+  Parameters:
+
+  </details>
 
   **Реализация C:** [mongoc-collection.c:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1184)
 
@@ -827,6 +916,15 @@
   db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_set_read_concern --
+
+  Задаёт default read concern для instance collection.
+
+  </details>
+
   **Реализация C:** [mongoc-collection.c:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1981)
 
   Источник: [mongoc-collection.c:1964](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1964) · [mongoc-collection.h:242](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L242)
@@ -852,6 +950,15 @@
   db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_set_read_prefs --
+
+  Задаёт default read preferences для collection instance.
+
+  </details>
+
   **Реализация C:** [mongoc-collection.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1924)
 
   Источник: [mongoc-collection.c:1907](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1907) · [mongoc-collection.h:236](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L236)
@@ -876,6 +983,15 @@
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_set_write_concern --
+
+  Задаёт default write concern для instance collection.
+
+  </details>
 
   **Реализация C:** [mongoc-collection.c:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2038)
 
@@ -1073,6 +1189,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2412)
 
   Источник: [mcd-rpc.h:679](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L679) · [mcd-rpc.h:683](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L683)
@@ -1090,6 +1213,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2436)
 
@@ -1109,6 +1239,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2354)
 
   Источник: [mcd-rpc.h:642](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L642) · [mcd-rpc.h:646](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L646)
@@ -1126,6 +1263,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2378)
 
@@ -1145,6 +1289,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2183)
 
   Источник: [mcd-rpc.h:524](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L524) · [mcd-rpc.h:528](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L528)
@@ -1162,6 +1313,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2216)
 
@@ -1181,6 +1339,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2245)
 
   Источник: [mcd-rpc.h:565](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L565) · [mcd-rpc.h:569](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L569)
@@ -1199,6 +1364,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2253)
 
   Источник: [mcd-rpc.h:571](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L571) · [mcd-rpc.h:575](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L575)
@@ -1216,6 +1388,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2269)
 
@@ -1247,6 +1426,13 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2261)
 
   Источник: [mcd-rpc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L577) · [mcd-rpc.h:581](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L581)
@@ -1264,6 +1450,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2277)
 
@@ -1283,6 +1476,15 @@
   db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает `NULL`, если field не установлено.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2285)
 
   Источник: [mcd-rpc.h:595](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L595) · [mcd-rpc.h:601](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L601)
@@ -1300,6 +1502,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2293)
 
@@ -1319,6 +1528,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2302)
 
   Источник: [mcd-rpc.h:609](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L609) · [mcd-rpc.h:613](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L613)
@@ -1336,6 +1552,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2326)
 
@@ -1355,6 +1578,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2317)
 
   Источник: [mcd-rpc.h:615](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L615) · [mcd-rpc.h:619](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L619)
@@ -1372,6 +1602,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2335)
 
@@ -1391,6 +1628,15 @@
   db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. `return_fields_selector` может быть `NULL`, чтобы отключить field.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2344)
 
   Источник: [mcd-rpc.h:633](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L633) · [mcd-rpc.h:639](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L639)
@@ -1409,6 +1655,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2103)
 
   Источник: [mcd-rpc.h:469](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L469) · [mcd-rpc.h:473](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L473)
@@ -1426,6 +1679,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2135)
 
@@ -1471,6 +1731,23 @@
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_client_get_collection --
+
+  Эта function возвращает новую collection structure с выделенной memory.
+
+  Должно быть именем database, например "test".
+  Должно быть именем collection, например "test".
+
+  В приведённом выше случае получится namespace "test.test".
+
+  После завершения работы освободите эту structure с помощью
+  mongoc_collection_destroy().
+
+  </details>
 
   **Реализация C:** [mongoc-client.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1430)
 

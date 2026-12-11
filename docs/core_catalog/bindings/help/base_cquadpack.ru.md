@@ -40,6 +40,8 @@ WeightedValue:
 <a id="method-capi_7b935e9c40a7af12"></a>
 ## `c99_quad_dqagi`
 
+inf=1: [связанный,+бесконечность); inf=-1: (-бесконечность,связка]; inf=2: вся реальная строка.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -59,8 +61,6 @@ WeightedValue:
 double c99_quad_dqagi ( c99_quad_1d_func func , double bound , int inf , double epsabs , double epsrel , double * abserr , int * neval , int * ier )
 ```
 
-inf=1: [связанный,+бесконечность); inf=-1: (-бесконечность,связка]; inf=2: вся реальная строка.
-
 **Нативный результат:** `double`.
 
 **Форма вызова [`c99_quad_dqagi`](../math.lm2#L3084):**
@@ -78,6 +78,8 @@ math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_e
 
 <a id="method-capi_38c8a21c4af2c115"></a>
 ## `c99_quad_dqags`
+
+Простые callback, соответствующие предлагаемому интерфейсу; используйте lmx_quadpack_*, когда callback требуются пользовательские данные. Недопустимые argument возвращают NAN и ier=6 при предоставлении.
 
 ### Аргументы
 
@@ -98,8 +100,6 @@ math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_e
 double c99_quad_dqags ( c99_quad_1d_func func , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier )
 ```
 
-Простые callback, соответствующие предлагаемому интерфейсу; используйте lmx_quadpack_*, когда callback требуются пользовательские данные. Недопустимые argument возвращают NAN и ier=6 при предоставлении.
-
 **Нативный результат:** `double`.
 
 **Форма вызова [`c99_quad_dqags`](../math.lm2#L3038):**
@@ -118,6 +118,8 @@ math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs 
 <a id="method-capi_54d41e5bca757aee"></a>
 ## `c99_quad_dqk21`
 
+Собственная подпрограмма точки CQUADPACK 21 называется G_K21, а не dqk21.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -134,8 +136,6 @@ math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs 
 ```c
 double c99_quad_dqk21 ( c99_quad_1d_func func , double a , double b , double * abserr , double * resabs , double * resasc )
 ```
-
-Собственная подпрограмма точки CQUADPACK 21 называется G_K21, а не dqk21.
 
 **Нативный результат:** `double`.
 
@@ -155,6 +155,8 @@ math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr 
 <a id="method-capi_bfe184924f58ef50"></a>
 ## `c99_quad_qmc_sobol`
 
+Детерминированная квадратура Соболя на [0,1]^dim; нет вероятностной оценки ошибки. Эта удобная оболочка намеренно ограничивает яркость до 40; родной Соболь поддерживает до 1111. Недопустимые argument/результаты с неконечным подынтегральным выражением возвращают NAN. Первая выборка представляет собой полностью нулевую точку, поэтому особенности конечной точки требуют внимания.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -169,8 +171,6 @@ math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr 
 ```c
 double c99_quad_qmc_sobol ( c99_quad_nd_func func , int dim , int num_samples , void * userdata )
 ```
-
-Детерминированная квадратура Соболя на [0,1]^dim; нет вероятностной оценки ошибки. Эта удобная оболочка намеренно ограничивает яркость до 40; родной Соболь поддерживает до 1111. Недопустимые argument/результаты с неконечным подынтегральным выражением возвращают NAN. Первая выборка представляет собой полностью нулевую точку, поэтому особенности конечной точки требуют внимания.
 
 **Нативный результат:** `double`.
 
@@ -202,6 +202,8 @@ double: difference observed - reference
 <a id="method-capi_503910d32201e417"></a>
 ## `lmx_quadpack_G_K15`
 
+Гаусса-Кронрода для интегрирования в конечном диапазоне.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -220,8 +222,6 @@ double: difference observed - reference
 double lmx_quadpack_G_K15 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
-Гаусса-Кронрода для интегрирования в конечном диапазоне.
-
 **Нативный результат:** `double`.
 
 **Форма вызова [`lmx_quadpack_G_K15`](../math.lm2#L3677):**
@@ -239,6 +239,8 @@ math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr
 
 <a id="method-capi_4ad1d122c9cf0e29"></a>
 ## `lmx_quadpack_G_K15I`
+
+Гаусса-Кронрода для интегрирования в бесконечном диапазоне.
 
 ### Аргументы
 
@@ -260,8 +262,6 @@ math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr
 double lmx_quadpack_G_K15I ( lmx_quadpack_dq_function_type f , double boun , int inf , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
-Гаусса-Кронрода для интегрирования в бесконечном диапазоне.
-
 **Нативный результат:** `double`.
 
 **Форма вызова [`lmx_quadpack_G_K15I`](../math.lm2#L3785):**
@@ -279,6 +279,8 @@ math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_
 
 <a id="method-capi_e8c5411c6cf317f1"></a>
 ## `lmx_quadpack_G_K15W`
+
+Гаусса-Кронрода для интегрирования весовой function.
 
 ### Аргументы
 
@@ -303,8 +305,6 @@ math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_
 ```c
 double lmx_quadpack_G_K15W ( lmx_quadpack_dq_function_type f , double w ( ) , double p1 , double p2 , double p3 , double p4 , int kp , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
-
-Гаусса-Кронрода для интегрирования весовой function.
 
 **Нативный результат:** `double`.
 

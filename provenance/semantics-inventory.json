@@ -163,6 +163,10 @@
     {
       "id": "unified-core",
       "source_sections": "author's edition of 2026-11-22 (2): types, universal sequences, text patterns, callable adapters"
+    },
+    {
+      "id": "source-serialization",
+      "source_sections": "19.18; 19.21–19.27; 19.30"
     }
   ],
   "source_examples": [

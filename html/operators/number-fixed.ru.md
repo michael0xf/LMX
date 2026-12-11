@@ -323,6 +323,13 @@ DecodeFixed:
   number\fixed\libfixmath\fix16_abs(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что argument вычисляется несколько раз, и в противном случае его следует использовать только для постоянных значений. Для преобразований во время выполнения используйте приведенные выше function.
+
+  </details>
+
   **Реализация в заголовке:** [fix16.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-106)
 
   Источник: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L95) · [fix16.h:106](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L106)
@@ -360,6 +367,14 @@ DecodeFixed:
   ```lm2
   number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Альтернативная реализация 32-bit fix16_div. Самый быстрый, например. Атмел AVR.
+  При этом деление выполняется вручную и поэтому подходит для процессоров, у которых нет аппаратного разделения.
+
+  </details>
 
   **Реализация C — варианты исходников:** [fix16.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-293) · [fix16.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-379)
 
@@ -483,6 +498,13 @@ DecodeFixed:
   number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обертка вокруг fix16_div для добавления насыщающей арифметики.
+
+  </details>
+
   **Реализация C:** [fix16.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-459)
 
   Источник: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.c#L458) · [fix16.h:149](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L149)
@@ -500,6 +522,13 @@ DecodeFixed:
   ```lm2
   number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обертка вокруг fix16_mul для добавления насыщающей арифметики.
+
+  </details>
 
   **Реализация C:** [fix16.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-258)
 
@@ -966,6 +995,20 @@ DecodeFixed:
   number\fixed\libfixmath\fix16_log2(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет базу журнала входных данных 2.
+  Обратите внимание, что отрицательные входные данные недействительны! (вернёт fix16_overflow, поскольку исключений нет)
+
+  т. е. 2 к выходной мощности = входной.
+  Это эквивалентно function log или ln, за исключением того, что вместо базы 10 или базы e используется база 2.
+  Это полезно, поскольку подобные двоичные вещи легко вычисляются двоичными устройствами, такими как современные микропроцессоры.
+
+  Это можно использовать как вспомогательную function для вычисления степеней с нецелыми степенями и/или основаниями.
+
+  </details>
+
   **Реализация C:** [fix16_exp.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=ru#line-177)
 
   Источник: [fix16_exp.c:167](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L167) · [fix16.h:227](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L227)
@@ -984,6 +1027,13 @@ DecodeFixed:
   number\fixed\libfixmath\fix16_slog2(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это оболочка для fix16_log2, реализующая арифметику насыщения.
+
+  </details>
+
   **Реализация C:** [fix16_exp.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=ru#line-204)
 
   Источник: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16_exp.c#L201) · [fix16.h:231](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9142cc41344608bd2dec07fa12e35b55a/libfixmath/fix16.h#L231)
@@ -1001,6 +1051,16 @@ DecodeFixed:
   ```lm2
   number\fixed\libfixmath\fix16_sqrt(input_inValue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Алгоритм квадратного корня напрямую взят из http://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_.28base_2.29. Важным отличием является то, что он разделен на две части, чтобы использовать только 32-битовые операции.
+
+  Обратите внимание, что для отрицательных чисел мы возвращаем -sqrt(-inValue).
+  Не уверен, что кто-то полагается на такое поведение, но пока не собираюсь его нарушать. В целом это не сильно замедляет код.
+
+  </details>
 
   **Реализация C:** [fix16_sqrt.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_sqrt.c&lang=ru#line-12)
 

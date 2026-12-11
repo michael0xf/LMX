@@ -49,6 +49,13 @@ Completion operations close an exchange or release resources owned by an object.
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: After cleanup, a context is free to be reused if necessary.
+
+  </details>
+
   **C implementation:** [apr_crypto.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-646)
 
   Source: [apr_crypto.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L483) · [apr_crypto.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L489)
@@ -68,6 +75,13 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   crypto\apr_util\crypto_shutdown(input_driver)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: After shutdown, it is expected that the init function can be called again.
+
+  </details>
 
   **C implementation:** [apr_crypto.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-657)
 
@@ -160,6 +174,21 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function can be called directly however it is usually
+  called via the #MBEDTLS_ERROR_ADD macro.
+
+  While a value of zero is not a negative error code, it is still an
+  error code (that denotes success) and can be combined with both a
+  negative error code or another value of zero.
+
+  note: When invasive testing is enabled via #MBEDTLS_TEST_HOOKS, also try to
+  call \link mbedtls_test_hook_error_add \endlink.
+
+  </details>
+
   **Implementation in header:** [error.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Ferror.h&lang=en#line-142)
 
   Source: [error.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L124) · [error.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L142)
@@ -180,6 +209,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns a const pointer to an un-modifiable string. The caller
+  must not try to modify the string. It is intended to be used mostly for
+  logging purposes.
+
+  </details>
 
   **C implementation:** [error.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=en#line-174)
 
@@ -214,6 +252,15 @@ The following methods operate on the selected family’s state and data.
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns a const pointer to an un-modifiable string. The caller
+  must not try to modify the string. It is intended to be used mostly for
+  logging purposes.
+
+  </details>
+
   **C implementation:** [error.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=en#line-537)
 
   Source: [error.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L182) · [error.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L195)
@@ -233,6 +280,18 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_ms_time()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Define MBEDTLS_PLATFORM_MS_TIME_ALT to be able to provide an
+  alternative implementation
+
+  warning: This function returns a monotonically-increasing time value from a
+  start time that will differ from platform to platform, and possibly
+  from run to run of the process.
+
+  </details>
 
   **C implementation — source variants:** [platform_util.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=en#line-223) · [platform_util.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=en#line-245)
 
@@ -255,6 +314,27 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function is a thread-safe abstraction that behaves
+  similarly to the gmtime_r() function from Unix/POSIX.
+
+  Mbed TLS will try to identify the underlying platform and
+  make use of an appropriate underlying implementation (e.g.
+  gmtime_r() for POSIX and gmtime_s() for Windows). If this is
+  not possible, then gmtime() will be used. In this case, calls
+  from the library to gmtime() will be guarded by the mutex
+  mbedtls_threading_gmtime_mutex if MBEDTLS_THREADING_C is
+  enabled. It is recommended that calls from outside the library
+  are also guarded by this mutex.
+
+  If MBEDTLS_PLATFORM_GMTIME_R_ALT is defined, then Mbed TLS will
+  unconditionally use the alternative implementation for
+  mbedtls_platform_gmtime_r() supplied by the user at compile time.
+
+  </details>
+
   **C implementation:** [platform_util.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=en#line-173)
 
   Source: [platform_util.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L213) · [platform_util.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L239)
@@ -272,6 +352,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Default implementations for the platform independent seed functions use
+  standard libc file functions to read from and write to a pre-defined filename
+
+  </details>
 
   **C implementation:** [platform.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-293)
 
@@ -306,6 +394,21 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Placeholder platform teardown that does nothing by default
+
+  note: This function should be called after every other Mbed TLS module
+  has been correctly freed using the appropriate free function.
+
+  Its implementation is platform-specific, and unless
+  platform-specific code is provided, it does nothing.
+
+  note: The usage and necessity of this function is dependent on the platform.
+
+  </details>
 
   **C implementation:** [platform.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-396)
 
@@ -357,6 +460,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Provide a dummy implementation when MBEDTLS_ERROR_C is not defined
+
+  </details>
+
   **C implementation — source variants:** [error.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=en#line-792) · [error.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=en#line-867)
 
   Source: [error.c:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/error.c#L864) · [error.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L156)
@@ -392,6 +502,32 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\psa_register_se_driver(input_location input_methods)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is only intended to be used by driver code, not by
+  application code. In implementations with separation between the
+  PSA cryptography module and applications, this function should
+  only be available to callers that run in the same memory space as
+  the cryptography module, and should not be exposed to applications
+  running in a different memory space.
+
+  This function may be called before psa_crypto_init(). It is
+  implementation-defined whether this function may be called
+  after psa_crypto_init().
+
+  location is a reserved value.
+
+  note: Implementations store metadata about keys including the lifetime
+  value, which contains the driver's location indicator. Therefore,
+  from one instantiation of the PSA Cryptography
+  library to the next one, if there is a key in storage with a certain
+  lifetime value, you must always register the same driver (or an
+  updated version that communicates with the same secure element)
+  with the same location value.
+
+  </details>
 
   **C implementation:** [psa_crypto_se.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_se.c&lang=en#line-291)
 
@@ -464,6 +600,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NSS: the params can have "dir", "key3", "cert7" and "secmod"
+  keys, each followed by an equal sign and a value. Such key/value pairs can
+  be delimited by space or tab. If the value contains a space, surround the
+  whole key value pair in quotes: "dir=My Directory".
+  OpenSSL: currently no params are supported.
+
+  </details>
+
   **C implementation:** [apr_crypto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-241)
 
   Source: [apr_crypto.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L211) · [apr_crypto.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L229)
@@ -487,6 +634,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\mbedtls\mbedtls_timing_get_delay(input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get number of delays expired
+
+  </details>
+
   **C implementation:** [timing.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=en#line-121)
 
   Source: [timing.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L118) · [timing.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L65)
@@ -506,6 +660,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the final delay.
+
+  </details>
 
   **C implementation:** [timing.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=en#line-146)
 
@@ -527,6 +688,23 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the elapsed time in milliseconds
+
+  warning: May change without notice
+
+  note: To initialize a timer, call this function with reset=1.
+
+  Determining the elapsed time and resetting the timer is not
+  atomic on all platforms, so after the sequence
+  `{ get_timer(1); ...; time1 = get_timer(1); ...; time2 =
+  get_timer(0) }` the value time1+time2 is only approximately
+  the delay since the first reset.
+
+  </details>
 
   **C implementation — source variants:** [timing.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=en#line-64) · [timing.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=en#line-84)
 
@@ -563,6 +741,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   Zero confirms the feature is present. A result of −1 means it is absent. A result of −2 means this build lacks feature checking.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: only checks against defines in the sections "System
+  support", "Mbed TLS modules" and "Mbed TLS feature
+  support" in mbedtls_config.h
+
+  </details>
 
   **C implementation:** [version_features.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion_features.c&lang=en#line-829)
 
@@ -650,6 +837,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\psa_interruptible_get_max_ops()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This is a beta API, and thus subject to change
+  at any point. It is not bound by the usual
+  interface stability promises.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3590)
 
@@ -931,6 +1127,25 @@ Creation and initialization prepare working state; reset returns it to the start
   crypto\mbedtls\psa_crypto_init()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Applications must call this function before calling any other
+  function in this module.
+
+  Applications may call this function more than once. Once a call
+  succeeds, subsequent calls are guaranteed to succeed.
+
+  If the application calls other functions before calling psa_crypto_init(),
+  the behavior is undefined. Implementations are encouraged to either perform
+  the operation as if the library had been initialized or to return
+  #PSA_ERROR_BAD_STATE or some other applicable error. In particular,
+  implementations should not return a success status if the lack of
+  initialization may have security implications, for example due to improper
+  seeding of the random number generator.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8611)
 
   Source: [crypto.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L78) · [crypto.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L106)
@@ -1170,6 +1385,20 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\mbedtls\mbedtls_platform_setup(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Placeholder platform setup that does nothing by default
+
+  note: This function should be called before any other library functions.
+
+  Its implementation is platform-specific, and unless
+  platform-specific code is provided, it does nothing.
+
+  note: The usage and necessity of this function is dependent on the platform.
+
+  </details>
+
   **C implementation:** [platform.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=en#line-386)
 
   Source: [platform.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/platform.c#L383) · [platform.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L480)
@@ -1187,6 +1416,27 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mutex_free must free any resources associated
+  with the mutex..
+  mutex_init has already been called but
+  mutex_free has not been called yet.
+  The behavior is undefined if the mutex was not
+  initialized, if it has already been destroyed, or if
+  it is currently locked by the calling thread.
+
+  Set functions pointers and initialize global mutexes
+
+  warning: `mutex_init` and `mutex_free` don't return a status code.
+  If `mutex_init` fails, it should leave the mutex in
+  a state such that `mutex_lock` will reliably return
+  #MBEDTLS_ERR_THREADING_MUTEX_ERROR called on this mutex,
+  and `mutex_free` will do nothing.
+
+  </details>
 
   **C implementation:** [threading.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fthreading.c&lang=en#line-133)
 
@@ -1206,6 +1456,16 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set delays to watch
+
+  note: To set a single delay, either use `mbedtls_timing_set_timer`
+  directly or use this function with int_ms == fin_ms.
+
+  </details>
+
   **C implementation:** [timing.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=en#line-106)
 
   Source: [timing.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L103) · [timing.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L49)
@@ -1223,6 +1483,73 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  psa_sign_interruptible_get_num_ops() and
+  psa_verify_interruptible_get_num_ops() are
+  provided to help with tuning this value.
+
+  warning: This is a beta API, and thus subject to change
+  at any point. It is not bound by the usual
+  interface stability promises.
+
+  note: The time taken to execute a single op is
+  implementation specific and depends on
+  software, hardware, the algorithm, key type and
+  curve chosen. Even within a single operation,
+  successive ops can take differing amounts of
+  time. The only guarantee is that lower values
+  for `max_ops` means functions will block for a
+  lesser maximum amount of time. The functions
+  note: This value defaults to
+  #PSA_INTERRUPTIBLE_MAX_OPS_UNLIMITED, which
+  means the whole operation will be done in one
+  go, regardless of the number of ops required.
+
+  note: If more ops are needed to complete a
+  computation, #PSA_OPERATION_INCOMPLETE will be
+  returned by the function performing the
+  computation. It is then the caller's
+  responsibility to either call again with the
+  same operation context until it returns 0 or an
+  error code; or to call the relevant abort
+  function if the answer is no longer required.
+
+  note: The interpretation of `max_ops` is also
+  implementation defined. On a hard real time
+  system, this can indicate a hard deadline, as a
+  real-time system needs a guarantee of not
+  spending more than X time, however care must be
+  taken in such an implementation to avoid the
+  situation whereby calls just return, not being
+  able to do any actual work within the allotted
+  time.  On a non-real-time system, the
+  implementation can be more relaxed, but again
+  whether this number should be interpreted as as
+  hard or soft limit or even whether a less than
+  or equals as regards to ops executed in a
+  single call is implementation defined.
+
+  note: For keys in local storage when no accelerator
+  driver applies, please see also the
+  documentation for `mbedtls_ecp_set_max_ops`(),
+  which is the internal implementation in these
+  cases.
+
+  warning: With implementations that interpret this number
+  as a hard limit, setting this number too small
+  may result in an infinite loop, whereby each
+  call results in immediate return with no ops
+  done (as there is not enough time to execute
+  any), and thus no result will ever be achieved.
+
+  note: This only applies to functions whose
+  documentation mentions they may return
+  #PSA_OPERATION_INCOMPLETE.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3585)
 

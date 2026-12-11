@@ -330,6 +330,8 @@ Source: [pcg_variants.h:400](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 <a id="method-capi_952fea5211ca5731"></a>
 ## `pcg_advance_lcg_16`
 
+Multi-step advance functions (jump-ahead, jump-back)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -345,7 +347,16 @@ Source: [pcg_variants.h:400](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 extern uint16_t pcg_advance_lcg_16 ( uint16_t state , uint16_t delta , uint16_t cur_mult , uint16_t cur_plus )
 ```
 
-Multi-step advance functions (jump-ahead, jump-back)
+**Native result:** `uint16_t`.
+
+**Call shape [`pcg_advance_lcg_16`](../random.lm2#L2568):**
+
+```lm2
+random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The method used here is based on Brown, "Random Number Generation
 with Arbitrary Stride,", Transactions of the American Nuclear
@@ -355,13 +366,7 @@ exponentiation.
 Even though delta is an unsigned integer, we can pass a
 signed integer to go backwards, it just goes "the long way round".
 
-**Native result:** `uint16_t`.
-
-**Call shape [`pcg_advance_lcg_16`](../random.lm2#L2568):**
-
-```lm2
-random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
-```
+</details>
 
 **C implementation:** [pcg-advance-16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-16.c&lang=en#line-44)
 
@@ -372,6 +377,8 @@ Source: [pcg-advance-16.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 
 <a id="method-capi_e000c6683127fa83"></a>
 ## `pcg_advance_lcg_32`
+
+Multi-step advance functions (jump-ahead, jump-back)
 
 ### Arguments
 
@@ -388,7 +395,16 @@ Source: [pcg-advance-16.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 extern uint32_t pcg_advance_lcg_32 ( uint32_t state , uint32_t delta , uint32_t cur_mult , uint32_t cur_plus )
 ```
 
-Multi-step advance functions (jump-ahead, jump-back)
+**Native result:** `uint32_t`.
+
+**Call shape [`pcg_advance_lcg_32`](../random.lm2#L2625):**
+
+```lm2
+random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The method used here is based on Brown, "Random Number Generation
 with Arbitrary Stride,", Transactions of the American Nuclear
@@ -398,13 +414,7 @@ exponentiation.
 Even though delta is an unsigned integer, we can pass a
 signed integer to go backwards, it just goes "the long way round".
 
-**Native result:** `uint32_t`.
-
-**Call shape [`pcg_advance_lcg_32`](../random.lm2#L2625):**
-
-```lm2
-random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
-```
+</details>
 
 **C implementation:** [pcg-advance-32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-32.c&lang=en#line-44)
 
@@ -415,6 +425,8 @@ Source: [pcg-advance-32.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 
 <a id="method-capi_ca9649cb98eec0d8"></a>
 ## `pcg_advance_lcg_64`
+
+Multi-step advance functions (jump-ahead, jump-back)
 
 ### Arguments
 
@@ -431,7 +443,16 @@ Source: [pcg-advance-32.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 extern uint64_t pcg_advance_lcg_64 ( uint64_t state , uint64_t delta , uint64_t cur_mult , uint64_t cur_plus )
 ```
 
-Multi-step advance functions (jump-ahead, jump-back)
+**Native result:** `uint64_t`.
+
+**Call shape [`pcg_advance_lcg_64`](../random.lm2#L2703):**
+
+```lm2
+random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The method used here is based on Brown, "Random Number Generation
 with Arbitrary Stride,", Transactions of the American Nuclear
@@ -441,13 +462,7 @@ exponentiation.
 Even though delta is an unsigned integer, we can pass a
 signed integer to go backwards, it just goes "the long way round".
 
-**Native result:** `uint64_t`.
-
-**Call shape [`pcg_advance_lcg_64`](../random.lm2#L2703):**
-
-```lm2
-random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
-```
+</details>
 
 **C implementation:** [pcg-advance-64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-64.c&lang=en#line-44)
 
@@ -458,6 +473,8 @@ Source: [pcg-advance-64.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 
 <a id="method-capi_99c5fdabb60cd9ad"></a>
 ## `pcg_advance_lcg_8`
+
+Multi-step advance functions (jump-ahead, jump-back)
 
 ### Arguments
 
@@ -474,7 +491,16 @@ Source: [pcg-advance-64.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 extern uint8_t pcg_advance_lcg_8 ( uint8_t state , uint8_t delta , uint8_t cur_mult , uint8_t cur_plus )
 ```
 
-Multi-step advance functions (jump-ahead, jump-back)
+**Native result:** `uint8_t`.
+
+**Call shape [`pcg_advance_lcg_8`](../random.lm2#L2755):**
+
+```lm2
+random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Multi-step advance functions (jump-ahead, jump-back)
 
@@ -486,13 +512,7 @@ exponentiation.
 Even though delta is an unsigned integer, we can pass a
 signed integer to go backwards, it just goes "the long way round".
 
-**Native result:** `uint8_t`.
-
-**Call shape [`pcg_advance_lcg_8`](../random.lm2#L2755):**
-
-```lm2
-random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
-```
+</details>
 
 **C implementation:** [pcg-advance-8.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-8.c&lang=en#line-44)
 
@@ -2349,6 +2369,8 @@ Source: [pcg_variants.h:1783](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 <a id="method-capi_501cd816b56f49a3"></a>
 ## `pcg_oneseq_16_rxs_m_8_random_r`
 
+Generation functions for RXS M
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2360,8 +2382,6 @@ Source: [pcg_variants.h:1783](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 ```c
 inline uint8_t pcg_oneseq_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 ```
-
-Generation functions for RXS M
 
 **Native result:** `uint8_t`.
 
@@ -2542,6 +2562,8 @@ Source: [pcg_variants.h:1190](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 <a id="method-capi_2c3feb7e0607a66a"></a>
 ## `pcg_oneseq_16_xsh_rr_8_random_r`
 
+Generation functions for XSH RR
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2553,8 +2575,6 @@ Source: [pcg_variants.h:1190](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 ```
-
-Generation functions for XSH RR
 
 **Native result:** `uint8_t`.
 
@@ -2605,6 +2625,8 @@ Source: [pcg_variants.h:879](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 <a id="method-capi_fd3bdc617da22ae2"></a>
 ## `pcg_oneseq_16_xsh_rs_8_random_r`
 
+Generation functions for XSH RS
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2616,8 +2638,6 @@ Source: [pcg_variants.h:879](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 ```
-
-Generation functions for XSH RS
 
 **Native result:** `uint8_t`.
 
@@ -3328,6 +3348,8 @@ Source: [pcg_variants.h:2090](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 <a id="method-capi_0f87796dc209ed7c"></a>
 ## `pcg_oneseq_64_xsl_rr_32_random_r`
 
+Generation functions for XSL RR (only defined for "large" types)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3339,8 +3361,6 @@ Source: [pcg_variants.h:2090](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 ```c
 inline uint32_t pcg_oneseq_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 ```
-
-Generation functions for XSL RR (only defined for "large" types)
 
 **Native result:** `uint32_t`.
 
@@ -3391,6 +3411,8 @@ Source: [pcg_variants.h:2255](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 <a id="method-capi_77a2737c374e2d80"></a>
 ## `pcg_oneseq_64_xsl_rr_rr_64_random_r`
 
+Generation functions for XSL RR RR (only defined for "large" types)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3402,8 +3424,6 @@ Source: [pcg_variants.h:2255](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 ```c
 inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng )
 ```
-
-Generation functions for XSL RR RR (only defined for "large" types)
 
 **Native result:** `uint64_t`.
 
@@ -3483,6 +3503,8 @@ Source: [pcg_variants.h:1503](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 <a id="method-capi_b2c1e9fde94e9d79"></a>
 ## `pcg_oneseq_8_rxs_m_xs_8_random_r`
 
+Generation functions for RXS M XS (no MCG versions because they don't make sense when you want to use the entire state)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3494,8 +3516,6 @@ Source: [pcg_variants.h:1503](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 ```c
 inline uint8_t pcg_oneseq_8_rxs_m_xs_8_random_r ( struct pcg_state_8 * rng )
 ```
-
-Generation functions for RXS M XS (no MCG versions because they don't make sense when you want to use the entire state)
 
 **Native result:** `uint8_t`.
 
@@ -3515,6 +3535,8 @@ Source: [pcg_variants.h:1492](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 <a id="method-capi_93920cefc66320a8"></a>
 ## `pcg_oneseq_8_srandom_r`
 
+Functions to seed the RNG state, one version for each size and each style. Unlike the step functions, regular users can and should call these functions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3525,8 +3547,6 @@ Source: [pcg_variants.h:1492](https://github.com/imneme/pcg-c/blob/83252d9c23df9
 ```c
 inline void pcg_oneseq_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
 ```
-
-Functions to seed the RNG state, one version for each size and each style. Unlike the step functions, regular users can and should call these functions.
 
 **Native result:** `void`.
 
@@ -3546,6 +3566,8 @@ Source: [pcg_variants.h:665](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 <a id="method-capi_6f62801bec8a7cc0"></a>
 ## `pcg_oneseq_8_step_r`
 
+Functions to advance the underlying LCG, one version for each size and each style. These functions are considered semi-private. There is rarely a good reason to call them directly.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3555,8 +3577,6 @@ Source: [pcg_variants.h:665](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 ```c
 inline void pcg_oneseq_8_step_r ( struct pcg_state_8 * rng )
 ```
-
-Functions to advance the underlying LCG, one version for each size and each style. These functions are considered semi-private. There is rarely a good reason to call them directly.
 
 **Native result:** `void`.
 
@@ -3619,6 +3639,8 @@ Source: [pcg_variants.h:225](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 <a id="method-capi_91cf6ca547688e22"></a>
 ## `pcg_output_rxs_m_16_8`
 
+RXS M
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3630,8 +3652,6 @@ Source: [pcg_variants.h:225](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 ```c
 inline uint8_t pcg_output_rxs_m_16_8 ( uint16_t state )
 ```
-
-RXS M
 
 **Native result:** `uint8_t`.
 
@@ -3843,6 +3863,8 @@ Source: [pcg_variants.h:188](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 <a id="method-capi_cbf4b3b1f4a1a21c"></a>
 ## `pcg_output_rxs_m_xs_8_8`
 
+RXS M XS
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3854,8 +3876,6 @@ Source: [pcg_variants.h:188](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 ```c
 inline uint8_t pcg_output_rxs_m_xs_8_8 ( uint8_t state )
 ```
-
-RXS M XS
 
 **Native result:** `uint8_t`.
 
@@ -3905,6 +3925,8 @@ Source: [pcg_variants.h:162](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 <a id="method-capi_8b03f2d50c489aff"></a>
 ## `pcg_output_xsh_rr_16_8`
 
+XSH RR
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3916,8 +3938,6 @@ Source: [pcg_variants.h:162](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 ```c
 inline uint8_t pcg_output_xsh_rr_16_8 ( uint16_t state )
 ```
-
-XSH RR
 
 **Native result:** `uint8_t`.
 
@@ -4027,6 +4047,8 @@ Source: [pcg_variants.h:138](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 <a id="method-capi_da6e315c62fef63b"></a>
 ## `pcg_output_xsh_rs_16_8`
 
+XSH RS
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4038,8 +4060,6 @@ Source: [pcg_variants.h:138](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 ```c
 inline uint8_t pcg_output_xsh_rs_16_8 ( uint16_t state )
 ```
-
-XSH RS
 
 **Native result:** `uint8_t`.
 
@@ -4149,6 +4169,8 @@ Source: [pcg_variants.h:243](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 <a id="method-capi_465cc051c3a7faf9"></a>
 ## `pcg_output_xsl_rr_64_32`
 
+XSL RR (only defined for >= 64 bits)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4160,8 +4182,6 @@ Source: [pcg_variants.h:243](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 ```c
 inline uint32_t pcg_output_xsl_rr_64_32 ( uint64_t state )
 ```
-
-XSL RR (only defined for >= 64 bits)
 
 **Native result:** `uint32_t`.
 
@@ -4211,6 +4231,8 @@ Source: [pcg_variants.h:264](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 <a id="method-capi_26d668aa85cf7482"></a>
 ## `pcg_output_xsl_rr_rr_64_64`
 
+XSL RR RR (only defined for >= 64 bits)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4222,8 +4244,6 @@ Source: [pcg_variants.h:264](https://github.com/imneme/pcg-c/blob/83252d9c23df9c
 ```c
 inline uint64_t pcg_output_xsl_rr_rr_64_64 ( uint64_t state )
 ```
-
-XSL RR RR (only defined for >= 64 bits)
 
 **Native result:** `uint64_t`.
 
@@ -4367,6 +4387,8 @@ Source: [pcg_variants.h:96](https://github.com/imneme/pcg-c/blob/83252d9c23df9c8
 <a id="method-capi_4f1b77aa4f1093d9"></a>
 ## `pcg_rotr_8`
 
+Rotate helper functions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4379,8 +4401,6 @@ Source: [pcg_variants.h:96](https://github.com/imneme/pcg-c/blob/83252d9c23df9c8
 ```c
 inline uint8_t pcg_rotr_8 ( uint8_t value , unsigned int rot )
 ```
-
-Rotate helper functions.
 
 **Native result:** `uint8_t`.
 

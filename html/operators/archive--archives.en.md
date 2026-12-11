@@ -479,6 +479,13 @@ An archive contains named entries with sizes and data. Open the archive, then se
   archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  TODO: This func is now pretty freakin complex due to zip64, split it up?
+
+  </details>
+
   **C implementation:** [miniz_zip.c:4044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4044)
 
   Source: [miniz_zip.c:4043](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4043) · [miniz_zip.h:415](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L415)
@@ -496,6 +503,13 @@ An archive contains named entries with sizes and data. Open the archive, then se
   ```lm2
   archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  TODO: pArchive_name is a terrible name here!
+
+  </details>
 
   **C implementation:** [miniz_zip.c:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-3081)
 
@@ -567,6 +581,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
   archive\minizip\unzCloseCurrentFile(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Close the file in zip opened with unzOpenCurrentFile
+  Return UNZ_CRCERROR if all the file was read but the CRC is not good
+
+  </details>
+
   **C implementation:** [unzip.c:1867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1867)
 
   Source: [unzip.c:1863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1863) · [unzip.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L369)
@@ -621,6 +643,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
   archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open for reading data the current file in the zipfile.
+  If there is no error and the file is opened, the return value is UNZ_OK.
+
+  </details>
+
   **C implementation:** [unzip.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1340)
 
   Source: [unzip.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1336) · [unzip.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L355)
@@ -657,6 +687,20 @@ An archive contains named entries with sizes and data. Open the archive, then se
   archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read bytes from the current file.
+  buf contain buffer where data must be copied
+  len the size of buf.
+
+  return the number of byte copied if some bytes are copied
+  return 0 if the end of file was reached
+  return <0 with error code if there is an error
+  (UNZ_ERRNO for IO error, or zLib error for uncompress error)
+
+  </details>
+
   **C implementation:** [unzip.c:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1549)
 
   Source: [unzip.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1539) · [unzip.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L380)
@@ -690,6 +734,13 @@ An archive contains named entries with sizes and data. Open the archive, then se
   ```lm2
   archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open a file in the ZIP for writing. zipfi contain supplemental information if extrafield_local!=NULL and size_extrafield_local>0, extrafield_local contains the extrafield data for the local header if extrafield_global!=NULL and size_extrafield_global>0, extrafield_global contains the extrafield data for the global header size_extrafield_local and size_extrafield_global are limited to 65535 by the format, or less depending on the presence of Zip64 subfields -- size_extrafield_local needs to leave room for a 20-byte Zip64 subfield if zip64 is true, and size_extrafield_global needs to leave room for a 12 to 28 byte Zip64 subfield in case the offset or length exceeds 2^32-1 if comment != NULL, comment contains the comment string method contains the compression method (0 for store, Z_DEFLATED for deflate) level contains the level of compression (can be Z_DEFAULT_COMPRESSION) zip64 is set to 1 if a zip64 extended information block should be added to the local file header. this MUST be '1' if the uncompressed size is >= 0xffffffff.
+
+  </details>
 
   **C implementation:** [zip.c:1542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1542)
 
@@ -776,6 +827,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
   ```lm2
   archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is not done here because then we need to realloc a new buffer since parameters are 'const' and I want to minimize
+  unnecessary allocations.
+
+  </details>
 
   **C implementation:** [zip.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1275)
 
@@ -967,6 +1026,16 @@ An archive contains named entries with sizes and data. Open the archive, then se
   archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: ensure supplied output buffer is large enough.
+  zip_entry_size function (returns uncompressed size for the current
+  entry) can be handy to estimate how big buffer is needed.
+  For large entries, please take a look at zip_entry_extract function.
+
+  </details>
+
   **C implementation:** [zip.c:2713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2713)
 
   Source: [zip.h:436](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L436) · [zip.h:453](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L453)
@@ -988,6 +1057,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
   ```lm2
   archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: the iterator api uses an allocation to create its state
+  note: each call will iterate from the start of the entry
+
+  </details>
 
   **C implementation:** [zip.c:2758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2758)
 
@@ -1029,6 +1106,15 @@ An archive contains named entries with sizes and data. Open the archive, then se
   archive\kuba_zip\zip_entry_open(input_zip input_entryname)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For zip archive opened in 'w' or 'a' mode the function will append
+  a new entry. In readonly mode the function tries to locate the entry
+  in global dictionary.
+
+  </details>
+
   **C implementation:** [zip.c:2011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2011)
 
   Source: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L238) · [zip.h:250](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L250)
@@ -1069,6 +1155,14 @@ An archive contains named entries with sizes and data. Open the archive, then se
   archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is only valid if zip archive was opened in 'r' (readonly)
+  mode.
+
+  </details>
+
   **C implementation:** [zip.c:2019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2019)
 
   Source: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L267) · [zip.h:278](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L278)
@@ -1088,6 +1182,15 @@ An archive contains named entries with sizes and data. Open the archive, then se
   ```lm2
   archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For zip archive opened in 'w' or 'a' mode the function will append
+  a new entry. In readonly mode the function tries to locate the entry
+  in global dictionary (case sensitive).
+
+  </details>
 
   **C implementation:** [zip.c:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2015)
 
@@ -1129,6 +1232,16 @@ An archive contains named entries with sizes and data. Open the archive, then se
   ```lm2
   archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function allocates sufficient memory for a output buffer.
+
+  note: remember to release memory allocated for a output buffer.
+  for large entries, please take a look at zip_entry_extract function.
+
+  </details>
 
   **C implementation:** [zip.c:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2679)
 
@@ -1548,6 +1661,13 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   archive\minizip\unzGetOffset64(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Additions by RX '2004
+
+  </details>
+
   **C implementation:** [unzip.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1940)
 
   Source: [unzip.c:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1939) · [unzip.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L429)
@@ -1598,6 +1718,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   archive\minizip\unzGoToFirstFile(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the current file of the zipfile to the first file.
+  return UNZ_OK if there is no problem
+
+  </details>
+
   **C implementation:** [unzip.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1060)
 
   Source: [unzip.c:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1056) · [unzip.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L228)
@@ -1615,6 +1743,15 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   ```lm2
   archive\minizip\unzGoToNextFile(input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the current file of the zipfile to the next file.
+  return UNZ_OK if there is no problem
+  return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
+
+  </details>
 
   **C implementation:** [unzip.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1080)
 
@@ -1636,6 +1773,14 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   ```lm2
   archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Try locate the file szFileName in the zipfile.
+  For the iCaseSensitivity signification, see unzStringFileNameCompare
+
+  </details>
 
   **C implementation:** [unzip.c:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1112)
 
@@ -1903,6 +2048,18 @@ Code −7 marks the normal end of the archive. Do not interpret the output heade
   archive\kuba_zip\zip_entry_name(input_zip)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The main difference between user's entry name and local entry name
+  is optional relative path.
+  Following .ZIP File Format Specification - the path stored MUST not contain
+  a drive or device letter, or a leading slash.
+  All slashes MUST be forward slashes '/' as opposed to backwards slashes '\'
+  for compatibility with Amiga and UNIX file systems etc.
+
+  </details>
+
   **C implementation:** [zip.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2326)
 
   Source: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L289) · [zip.h:303](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L303)
@@ -2048,6 +2205,13 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\zlib\gzerror(input_file input_errnum)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzlib.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-517)
 
@@ -2227,6 +2391,13 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\miniz\mz_zip_is_zip64(input_pZip)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: Just because the archive is not zip64 doesn't necessarily mean it doesn't have Zip64 extended information extra field, argh.
+
+  </details>
+
   **C implementation:** [miniz_zip.c:4800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=en#line-4800)
 
   Source: [miniz_zip.c:4799](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4799) · [miniz_zip.h:285](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L285)
@@ -2297,6 +2468,15 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the global comment string of the ZipFile, in the szComment buffer.
+  uSizeBuf is the size of the szComment buffer.
+  return the number of byte copied or an error code <0
+
+  </details>
+
   **C implementation:** [unzip.c:1913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1913)
 
   Source: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1908) · [unzip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L211)
@@ -2314,6 +2494,22 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read extra field from the current file (opened by unzOpenCurrentFile)
+  This is the local-header version of the extra field (sometimes, there is
+  more info in the local-header version than in the central-header)
+
+  if buf==NULL, it return the size of the local extra field that can be read
+
+  if buf!=NULL, len is the size of the buffer, the extra header is copied in
+  buf.
+  the return value is the number of bytes copied in buf, or (if <0)
+  the error code
+
+  </details>
 
   **C implementation:** [unzip.c:1820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1820)
 
@@ -2333,6 +2529,13 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\minizip\unzeof(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  return 1 if the end of file was reached, 0 elsewhere
+
+  </details>
+
   **C implementation:** [unzip.c:1789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1789)
 
   Source: [unzip.c:1786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1786) · [unzip.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L402)
@@ -2350,6 +2553,18 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\minizip\unztell(input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  return the number of byte copied if some bytes are copied
+  return 0 if the end of file was reached
+  return <0 with error code if there is an error
+  (UNZ_ERRNO for IO error, or zLib error for uncompress error)
+
+  Give the current position in uncompressed data
+
+  </details>
 
   **C implementation:** [unzip.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1756)
 
@@ -2620,6 +2835,27 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  outBuffer must be 0 before first call for each new archive.
+
+  Extracting cache:
+  If you need to decompress more than one file, you can send
+  these values from previous call:
+  blockIndex,
+  outBuffer,
+  outBufferSize
+  You can consider "*outBuffer" as cache of solid block. If your archive is solid,
+  it will increase decompression speed.
+
+  If you use external function, you can declare these 3 cache variables
+  (blockIndex, outBuffer, outBufferSize) as static in that external function.
+
+  Free *outBuffer and set *outBuffer to 0, if you want to flush cache.
+
+  </details>
+
   **C implementation:** [7zArcIn.c:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1603)
 
   Source: [7z.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L155) · [7z.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L175)
@@ -2765,6 +3001,17 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If on_extract_entry is not NULL, the callback will be called after
+  successfully extracted each zip entry.
+  Returning a negative value from the callback will cause abort and return an
+  error. The last argument (void *arg) is optional, which you can use to pass
+  data to the on_extract_entry callback.
+
+  </details>
+
   **C implementation:** [zip.c:3382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3382)
 
   Source: [zip.h:706](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L706) · [zip.h:722](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L722)
@@ -2784,6 +3031,17 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If on_extract is not NULL, the callback will be called after
+  successfully extracted each zip entry.
+  Returning a negative value from the callback will cause abort and return an
+  error. The last argument (void *arg) is optional, which you can use to pass
+  data to the on_extract callback.
+
+  </details>
 
   **C implementation:** [zip.c:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3039)
 
@@ -3346,6 +3604,16 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Close a ZipFile opened with unzOpen.
+  If there is files inside the .Zip opened with unzOpenCurrentFile (see later),
+  these files MUST be closed with unzCloseCurrentFile before call unzClose.
+  return UNZ_OK if there is no problem.
+
+  </details>
+
   **C implementation:** [unzip.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-668)
 
   Source: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L663) · [unzip.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L194)
@@ -3374,13 +3642,20 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
 - [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10852)
 
-  Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip". If the zipfile cannot be opened (file don't exist or in not valid), the return value is NULL. Else, the return value is a unzFile Handle, usable with other function of this unzip package. the "64" function take a const void* pointer, because the path is just the value passed to the open64_file_func callback. Under Windows, if UNICODE is defined, using fill_fopen64_filefunc, the path is a pointer to a wide unicode string (LPCTSTR is LPCWSTR), so const char* does not describe the reality
+  Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip".
 
   **Call shape [`unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10852):**
 
   ```lm2
   archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip". If the zipfile cannot be opened (file don't exist or in not valid), the return value is NULL. Else, the return value is a unzFile Handle, usable with other function of this unzip package. the "64" function take a const void* pointer, because the path is just the value passed to the open64_file_func callback. Under Windows, if UNICODE is defined, using fill_fopen64_filefunc, the path is a pointer to a wide unicode string (LPCTSTR is LPCWSTR), so const char* does not describe the reality
+
+  </details>
 
   **C implementation:** [unzip.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-628)
 
@@ -4011,6 +4286,30 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SRes SeqInStream_Read2(ISeqInStreamPtr stream, void *buf, size_t size, SRes errorType)
+  {
+  while (size != 0)
+  {
+  size_t processed = size;
+  RINOK(ISeqInStream_Read(stream, buf, &processed))
+  if (processed == 0)
+  return errorType;
+  buf = (void *)((Byte *)buf + processed);
+  size -= processed;
+  }
+  return SZ_OK;
+  }
+
+  SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size)
+  {
+  return SeqInStream_Read2(stream, buf, size, SZ_ERROR_INPUT_EOF);
+  }
+
+  </details>
+
   **C implementation:** [7zStream.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-52)
 
   Source: [7zStream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zStream.c#L30) · [7zTypes.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L353)
@@ -4028,6 +4327,14 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  7zStream.c -- 7z Stream functions
+  2023-04-02 : Igor Pavlov : Public domain
+
+  </details>
 
   **C implementation:** [7zStream.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-11)
 
@@ -4047,6 +4354,21 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\zlib\gzclearerr(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The application must not modify the returned string.  Future calls to
+  this function may invalidate the previously returned string.  If file is
+  closed, then the string previously returned by gzerror will no longer be
+  available.
+
+  gzerror() should be used to distinguish errors from end-of-file for those
+  functions above that do not distinguish those cases in their return values.
+
+  -- see zlib.h --
+
+  </details>
+
   **C implementation:** [gzlib.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-535)
 
   Source: [gzlib.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L534) · [zlib.h:1785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1785)
@@ -4065,6 +4387,33 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\zlib\gzclose(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the input file is empty, gzdirect() will return true, since the input
+  does not contain a gzip stream.
+
+  If gzdirect() is used immediately after gzopen() or gzdopen() it will
+  cause buffers to be allocated to allow reading the file to determine if it
+  is a gzip file. Therefore if gzbuffer() is used, it should be called before
+  gzdirect(). If the input is being written concurrently or the device is non-
+  blocking, then gzdirect() may give a different answer once four bytes of
+  input have been accumulated, which is what is needed to confirm or deny a
+  gzip header. Before this, gzdirect() will return true (1).
+
+  When writing, gzdirect() returns true (1) if transparent writing was
+  requested ("wT" for the gzopen() mode), or false (0) otherwise.  (Note:
+  gzdirect() is not needed when writing.  Transparent writing must be
+  explicitly requested, so the application already knows the answer.  When
+  linking statically, using gzdirect() will include all of the zlib code for
+  gzip file reading and decompression, which may not be desired.)
+
+  gzclose() is in a separate file so that it is linked in only if it is used.
+  That way the other gzclose functions can be used instead to avoid linking in
+  unneeded compression or decompression routines.
+
+  </details>
+
   **C implementation:** [gzclose.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzclose.c&lang=en#line-11)
 
   Source: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzclose.c#L8) · [zlib.h:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1736)
@@ -4082,6 +4431,17 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\zlib\gzclose_r(input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  gzclose will return Z_STREAM_ERROR if file is not valid, Z_ERRNO on a
+  file operation error, Z_MEM_ERROR if out of memory, Z_BUF_ERROR if the
+  last read ended in the middle of a gzip stream, or Z_OK on success.
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzread.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-704)
 
@@ -4119,6 +4479,19 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\zlib\gzeof(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the current compressed (actual) read or write offset of file.  This
+  offset includes the count of bytes that precede the gzip stream, for example
+  when appending or when using gzdopen() for reading.  When reading, the
+  offset does not include as yet unused buffered input.  This information can
+  be used for a progress indicator.  On error, gzoffset() returns -1.
+
+  -- see zlib.h --
+
+  </details>
+
   **C implementation:** [gzlib.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-502)
 
   Source: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L501) · [zlib.h:1710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1710)
@@ -4137,6 +4510,18 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\zlib\gzflush(input_file input_flush)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  gzungetc(-1, file) will force any pending seek to execute. Then gztell()
+  will report the position, even if the requested seek reached end of file.
+  This can be used to determine the number of uncompressed bytes in a gzip
+  file without having to read it into a buffer.
+
+  -- see zlib.h --
+
+  </details>
+
   **C implementation:** [gzwrite.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-638)
 
   Source: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L637) · [zlib.h:1638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1638)
@@ -4154,6 +4539,13 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\zlib\gzgetc(input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzread.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-515)
 
@@ -4209,6 +4601,13 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\zlib\gzopen64(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -- see zlib.h --
+
+  </details>
+
   **C implementation:** [gzlib.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-298)
 
   Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L297) · [zlib.h:1981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1981)
@@ -4241,6 +4640,21 @@ The uncompressed size is 3. This is the required capacity even if the entry take
 
   **Call form `gzprintf`:** variadic arguments require a finite typed specialization
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  gzfwrite() returns the number of full items written of size size, or zero
+  if there was an error.  If the multiplication of size and nitems overflows,
+  i.e. the product does not fit in a z_size_t, then nothing is written, zero
+  is returned, and the error state is set to Z_STREAM_ERROR.
+
+  If writing a concurrently read file or a non-blocking file with size != 1,
+  a partial item could be written, with no way of knowing how much of it was
+  not written, resulting in data loss.  In that case, use size == 1 or
+  gzwrite() instead.
+
+  </details>
+
   **C implementation:** [gzwrite.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-513)
 
   Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1538) · [zlib.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1556)
@@ -4258,6 +4672,22 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\zlib\gzputc(input_file input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  gzgets returns buf which is a null-terminated string, or it returns NULL
+  for end-of-file or in case of error. If some data was read before an error,
+  then that data is returned until exhausted, after which the next call will
+  return NULL to signal the error.
+
+  gzgets can be used on a file being concurrently written, and on a non-
+  blocking device, both as for gzread(). However lines may be broken in the
+  middle, leaving it up to the application to reassemble them as needed.
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzwrite.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-322)
 
@@ -4277,6 +4707,25 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\zlib\gzputs(input_file input_s)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In that last case, there may also be a buffer overflow with unpredictable
+  consequences, which is possible only if zlib was compiled with the insecure
+  functions sprintf() or vsprintf(), because the secure snprintf() and
+  vsnprintf() functions were not available. That would only be the case for
+  a non-ANSI C compiler. zlib may have been built without gzprintf() because
+  secure functions were not available and having gzprintf() be insecure was
+  not an option, in which case, gzprintf() returns Z_STREAM_ERROR. All of
+  these possibilities can be determined using zlibCompileFlags().
+
+  If a Z_BUF_ERROR is returned, then nothing was written due to a stall on
+  the non-blocking write destination. The operation can be retried.
+
+  -- see zlib.h --
+
+  </details>
+
   **C implementation:** [gzwrite.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-365)
 
   Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L364) · [zlib.h:1560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1560)
@@ -4294,6 +4743,17 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\zlib\gzread(input_file input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  gzsetparams returns Z_OK if success, Z_STREAM_ERROR if the file was not
+  opened for writing, Z_ERRNO if there is an error writing the flushed data,
+  or Z_MEM_ERROR if there is a memory allocation error.
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzread.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-425)
 
@@ -4384,6 +4844,33 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\zlib\gzwrite(input_file input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  gzfread() returns the number of full items read of size size, or zero if
+  the end of the file was reached and a full item could not be read, or if
+  there was an error.  gzerror() must be consulted if zero is returned in
+  order to determine if there was an error.  If some data was read before an
+  error, then that data is returned until exhausted, after which the next call
+  will return zero and gzerror() will report the error.  If the multiplication
+  of size and nitems overflows, i.e. the product does not fit in a z_size_t,
+  then nothing is read, zero is returned, and the error state is set to
+  Z_STREAM_ERROR.
+
+  In the event that the end of file is reached and only a partial item is
+  available at the end, i.e. the remaining uncompressed data length is not a
+  multiple of size, then the final partial item is nevertheless read into buf
+  and the end-of-file flag is set.  The length of the partial item read is not
+  provided, but could be inferred from the result of gztell().  This behavior
+  is the same as that of fread() implementations in common libraries. This
+  could result in data loss if used with size != 1 when reading a concurrently
+  written file or a non-blocking file. In that case, use size == 1 or gzread()
+  instead.
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzwrite.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-270)
 
@@ -4646,6 +5133,13 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Must be closed with LZ4F_readClose() when done.
+
+  </details>
+
   **C implementation:** [lz4file.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-222)
 
   Source: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L51) · [lz4file.h:66](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L66)
@@ -4777,6 +5271,13 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Must be closed with LZ4F_writeClose() when done.
+
+  </details>
 
   **C implementation:** [lz4file.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-553)
 
@@ -5036,6 +5537,13 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  level may actually range from [0,10] (10 is a "hidden" max level, where we want a bit more compression and it's fine if throughput to fall off a cliff on some files).
+
+  </details>
+
   **C implementation:** [miniz_tdef.c:1462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1462)
 
   Source: [miniz_tdef.c:1461](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.c#L1461) · [miniz_tdef.h:184](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L184)
@@ -5069,6 +5577,15 @@ The uncompressed size is 3. This is the required capacity even if the entry take
   ```lm2
   archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Simple PNG writer function by Alex Evans, 2011. Released into the public domain: https://gist.github.com/908299, more context at
+  http://altdevblogaday.org/2011/04/06/a-smaller-jpg-encoder/.
+  This is actually a modification of Alex's original code so PNG files generated by this function pass pngcheck.
+
+  </details>
 
   **C implementation:** [miniz_tdef.c:1490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=en#line-1490)
 

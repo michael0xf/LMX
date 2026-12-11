@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_a07c7d30624aa936"></a>
 ## `cJSONUtils_AddPatchToArray`
 
+Utility for generating patch array entries.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -49,8 +51,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )
 ```
-
-Utility for generating patch array entries.
 
 **Native result:** `void`.
 
@@ -70,6 +70,8 @@ Source: [cJSON_Utils.h:41](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 <a id="method-capi_6f3e6a0190bcb582"></a>
 ## `cJSONUtils_ApplyPatches`
 
+Returns 0 for success.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -82,8 +84,6 @@ Source: [cJSON_Utils.h:41](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSON * const patches )
 ```
-
-Returns 0 for success.
 
 **Native result:** `int`.
 
@@ -134,6 +134,8 @@ Source: [cJSON_Utils.h:45](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 <a id="method-capi_49935e5612b8f5ae"></a>
 ## `cJSONUtils_FindPointerFromObjectTo`
 
+Given a root object and a target object, construct a pointer from one to the other.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -146,8 +148,6 @@ Source: [cJSON_Utils.h:45](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 ```c
 CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const object , const cJSON * const target )
 ```
-
-Given a root object and a target object, construct a pointer from one to the other.
 
 **Native result:** `char *`.
 
@@ -167,6 +167,8 @@ Source: [cJSON_Utils.h:77](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 <a id="method-capi_fb19933555533426"></a>
 ## `cJSONUtils_GenerateMergePatch`
 
+NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -179,8 +181,6 @@ Source: [cJSON_Utils.h:77](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJSON * const to )
 ```
-
-NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
 
 **Native result:** `cJSON *`.
 
@@ -231,6 +231,8 @@ Source: [cJSON_Utils.h:75](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 <a id="method-capi_da0dc2df211ea13d"></a>
 ## `cJSONUtils_GeneratePatches`
 
+NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -243,8 +245,6 @@ Source: [cJSON_Utils.h:75](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON * const to )
 ```
-
-NOTE: This modifies objects in 'from' and 'to' by sorting the elements by their key
 
 **Native result:** `cJSON *`.
 
@@ -307,6 +307,8 @@ Source: [cJSON_Utils.h:40](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 <a id="method-capi_1489abc5688aab5d"></a>
 ## `cJSONUtils_GetPointer`
 
+Implement RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer spec.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -319,8 +321,6 @@ Source: [cJSON_Utils.h:40](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const char * pointer )
 ```
-
-Implement RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer spec.
 
 **Native result:** `cJSON *`.
 
@@ -371,6 +371,8 @@ Source: [cJSON_Utils.h:35](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 <a id="method-capi_3027d21dc7dec654"></a>
 ## `cJSONUtils_MergePatch`
 
+target will be modified by patch. return value is new ptr for target.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -383,8 +385,6 @@ Source: [cJSON_Utils.h:35](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * const patch )
 ```
-
-target will be modified by patch. return value is new ptr for target.
 
 **Native result:** `cJSON *`.
 
@@ -435,6 +435,8 @@ Source: [cJSON_Utils.h:71](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 <a id="method-capi_fefb9b455083d88c"></a>
 ## `cJSONUtils_SortObject`
 
+Sorts the members of the object into alphabetical order.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -444,8 +446,6 @@ Source: [cJSON_Utils.h:71](https://github.com/DaveGamble/cJSON/blob/c859b25da029
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
 ```
-
-Sorts the members of the object into alphabetical order.
 
 **Native result:** `void`.
 
@@ -607,6 +607,8 @@ Source: [cJSON.h:272](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_b4e1b120b313bb47"></a>
 ## `cJSON_AddItemReferenceToArray`
 
+Append reference to item to the specified array/object. Use this when you want to add an existing cJSON to a new cJSON, but don't want to corrupt your existing cJSON.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -619,8 +621,6 @@ Source: [cJSON.h:272](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSON * item )
 ```
-
-Append reference to item to the specified array/object. Use this when you want to add an existing cJSON to a new cJSON, but don't want to corrupt your existing cJSON.
 
 **Native result:** `cJSON_bool`.
 
@@ -672,6 +672,8 @@ Source: [cJSON.h:236](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_ef79228db58cf768"></a>
 ## `cJSON_AddItemToArray`
 
+Append item to the specified array/object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -684,8 +686,6 @@ Source: [cJSON.h:236](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToArray ( cJSON * array , cJSON * item )
 ```
-
-Append item to the specified array/object.
 
 **Native result:** `cJSON_bool`.
 
@@ -777,6 +777,8 @@ Source: [cJSON.h:229](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_8f0b8b8e2e420729"></a>
 ## `cJSON_AddItemToObjectCS`
 
+Use this when string is definitely const (i.e. a literal, or as good as), and will definitely survive the cJSON object. WARNING: When this function was used, make sure to always check that (item->type & cJSON_StringIsConst) is zero before writing to `item->string`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -790,8 +792,6 @@ Source: [cJSON.h:229](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const char * string , cJSON * item )
 ```
-
-Use this when string is definitely const (i.e. a literal, or as good as), and will definitely survive the cJSON object. WARNING: When this function was used, make sure to always check that (item->type & cJSON_StringIsConst) is zero before writing to `item->string`
 
 **Native result:** `cJSON_bool`.
 
@@ -811,6 +811,8 @@ Source: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_0b051d5f7a7d4b73"></a>
 ## `cJSON_AddNullToObject`
 
+Helper functions for creating and adding items to an object at the same time. They return the added item or NULL on failure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -823,8 +825,6 @@ Source: [cJSON.h:230](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const char * const name )
 ```
-
-Helper functions for creating and adding items to an object at the same time. They return the added item or NULL on failure.
 
 **Native result:** `cJSON *`.
 
@@ -1054,6 +1054,8 @@ Source: [cJSON.h:271](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_8f265bd96daedb57"></a>
 ## `cJSON_Compare`
 
+Recursively compare two cJSON items for equality. If either a or b is NULL or invalid, they will be considered unequal. case_sensitive determines if object keys are treated case sensitive (1) or case insensitive (0)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1067,8 +1069,6 @@ Source: [cJSON.h:271](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON * const b , const cJSON_bool case_sensitive )
 ```
-
-Recursively compare two cJSON items for equality. If either a or b is NULL or invalid, they will be considered unequal. case_sensitive determines if object keys are treated case sensitive (1) or case insensitive (0)
 
 **Native result:** `cJSON_bool`.
 
@@ -1286,6 +1286,8 @@ Source: [cJSON.h:223](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_d868d9881e6c8bea"></a>
 ## `cJSON_CreateIntArray`
 
+These utilities create an Array of count items. The parameter count cannot be greater than the number of elements in the number array, otherwise array access will be out of bounds.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1298,8 +1300,6 @@ Source: [cJSON.h:223](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateIntArray ( const int * numbers , int count )
 ```
-
-These utilities create an Array of count items. The parameter count cannot be greater than the number of elements in the number array, otherwise array access will be out of bounds.
 
 **Native result:** `cJSON *`.
 
@@ -1339,6 +1339,8 @@ Source: [cJSON.h:220](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_55eb6cb3082f6b16"></a>
 ## `cJSON_CreateNull`
 
+These calls create a cJSON item of the appropriate type.
+
 ### Arguments
 
 No arguments.
@@ -1348,8 +1350,6 @@ No arguments.
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateNull ( void )
 ```
-
-These calls create a cJSON item of the appropriate type.
 
 **Native result:** `cJSON *`.
 
@@ -1447,6 +1447,8 @@ Source: [cJSON.h:210](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_4572a5afe012f72c"></a>
 ## `cJSON_CreateObjectReference`
 
+Create an object/array that only references it's elements so they will not be freed by cJSON_Delete
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1458,8 +1460,6 @@ Source: [cJSON.h:210](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
 ```
-
-Create an object/array that only references it's elements so they will not be freed by cJSON_Delete
 
 **Native result:** `cJSON *`.
 
@@ -1479,6 +1479,8 @@ Source: [cJSON.h:215](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_15c90a02fae96779"></a>
 ## `cJSON_CreateRaw`
 
+raw json
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1490,8 +1492,6 @@ Source: [cJSON.h:215](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
 ```
-
-raw json
 
 **Native result:** `cJSON *`.
 
@@ -1612,6 +1612,8 @@ Source: [cJSON.h:225](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_572f2d4478e81705"></a>
 ## `cJSON_CreateStringReference`
 
+Create a string where valuestring references a string so it will not be freed by cJSON_Delete
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1623,8 +1625,6 @@ Source: [cJSON.h:225](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
 ```
-
-Create a string where valuestring references a string so it will not be freed by cJSON_Delete
 
 **Native result:** `cJSON *`.
 
@@ -1672,6 +1672,8 @@ Source: [cJSON.h:202](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_c285911607d0ab37"></a>
 ## `cJSON_Delete`
 
+Delete a cJSON entity and all subentities.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1681,8 +1683,6 @@ Source: [cJSON.h:202](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )
 ```
-
-Delete a cJSON entity and all subentities.
 
 **Native result:** `void`.
 
@@ -1902,6 +1902,8 @@ Source: [cJSON.h:243](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_c0efa9342246610d"></a>
 ## `cJSON_DetachItemViaPointer`
 
+Remove/Detach items from Arrays/Objects.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1914,8 +1916,6 @@ Source: [cJSON.h:243](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * const item )
 ```
-
-Remove/Detach items from Arrays/Objects.
 
 **Native result:** `cJSON *`.
 
@@ -1935,6 +1935,8 @@ Source: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_bc19b8166d03b36f"></a>
 ## `cJSON_Duplicate`
 
+Duplicate a cJSON item
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1947,8 +1949,6 @@ Source: [cJSON.h:238](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recurse )
 ```
-
-Duplicate a cJSON item
 
 **Native result:** `cJSON *`.
 
@@ -1968,6 +1968,8 @@ Source: [cJSON.h:254](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_7ab11c51415909db"></a>
 ## `cJSON_GetArrayItem`
 
+Retrieve item number "index" from array "array". Returns NULL if unsuccessful.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1980,8 +1982,6 @@ Source: [cJSON.h:254](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
 ```
-
-Retrieve item number "index" from array "array". Returns NULL if unsuccessful.
 
 **Native result:** `cJSON *`.
 
@@ -2001,6 +2001,8 @@ Source: [cJSON.h:175](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_7996a557560719f4"></a>
 ## `cJSON_GetArraySize`
 
+Returns the number of items in an array (or object).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2012,8 +2014,6 @@ Source: [cJSON.h:175](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
 ```
-
-Returns the number of items in an array (or object).
 
 **Native result:** `int`.
 
@@ -2033,6 +2033,8 @@ Source: [cJSON.h:173](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_34d6625128c4b72a"></a>
 ## `cJSON_GetErrorPtr`
 
+For analysing failed parses. This returns a pointer to the parse error. You'll probably need to look a few chars back to make sense of it. Defined when cJSON_Parse() returns 0. 0 when cJSON_Parse() succeeds.
+
 ### Arguments
 
 No arguments.
@@ -2042,8 +2044,6 @@ No arguments.
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )
 ```
-
-For analysing failed parses. This returns a pointer to the parse error. You'll probably need to look a few chars back to make sense of it. Defined when cJSON_Parse() returns 0. 0 when cJSON_Parse() succeeds.
 
 **Native result:** `const char *`.
 
@@ -2105,6 +2105,8 @@ Source: [cJSON.h:186](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_4fc6f4796a64735d"></a>
 ## `cJSON_GetObjectItem`
 
+Get item "string" from object. Case insensitive.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2117,8 +2119,6 @@ Source: [cJSON.h:186](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , const char * const string )
 ```
-
-Get item "string" from object. Case insensitive.
 
 **Native result:** `cJSON *`.
 
@@ -2169,6 +2169,8 @@ Source: [cJSON.h:179](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_262fa54ff6113e0d"></a>
 ## `cJSON_GetStringValue`
 
+Check item type and return its value
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2180,8 +2182,6 @@ Source: [cJSON.h:179](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
 ```
-
-Check item type and return its value
 
 **Native result:** `char *`.
 
@@ -2232,6 +2232,8 @@ Source: [cJSON.h:180](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_df737a5add77b3f8"></a>
 ## `cJSON_InitHooks`
 
+Supply malloc, realloc and free functions to cJSON
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2241,8 +2243,6 @@ Source: [cJSON.h:180](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
 ```
-
-Supply malloc, realloc and free functions to cJSON
 
 **Native result:** `void`.
 
@@ -2262,6 +2262,8 @@ Source: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_0f91941d3da3dfc9"></a>
 ## `cJSON_InsertItemInArray`
 
+Update array items.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2275,8 +2277,6 @@ Source: [cJSON.h:149](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which , cJSON * newitem )
 ```
-
-Update array items.
 
 **Native result:** `cJSON_bool`.
 
@@ -2386,6 +2386,8 @@ Source: [cJSON.h:190](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_f6edb7b8f71c3b58"></a>
 ## `cJSON_IsInvalid`
 
+These functions check the type of an item
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2397,8 +2399,6 @@ Source: [cJSON.h:190](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
 ```
-
-These functions check the type of an item
 
 **Native result:** `cJSON_bool`.
 
@@ -2598,6 +2598,8 @@ Source: [cJSON.h:191](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_b9b4174e0abfe58c"></a>
 ## `cJSON_Minify`
 
+Minify a strings, remove blank characters(such as ' ', '\t', '\r', '\n') from strings. The input pointer json cannot point to a read-only address area, such as a string constant, but should point to a readable and writable address area.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2607,8 +2609,6 @@ Source: [cJSON.h:191](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
 ```
-
-Minify a strings, remove blank characters(such as ' ', '\t', '\r', '\n') from strings. The input pointer json cannot point to a read-only address area, such as a string constant, but should point to a readable and writable address area.
 
 **Native result:** `void`.
 
@@ -2628,6 +2628,8 @@ Source: [cJSON.h:263](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_c222152e596a3f84"></a>
 ## `cJSON_Parse`
 
+Supply a block of JSON, and this returns a cJSON object you can interrogate.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2639,8 +2641,6 @@ Source: [cJSON.h:263](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
 ```
-
-Supply a block of JSON, and this returns a cJSON object you can interrogate.
 
 **Native result:** `cJSON *`.
 
@@ -2736,6 +2736,8 @@ Source: [cJSON.h:159](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_dd90774df991f74c"></a>
 ## `cJSON_ParseWithOpts`
 
+If you supply a ptr in return_parse_end and parsing fails, then return_parse_end will contain a pointer to the error so will match cJSON_GetErrorPtr().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2749,8 +2751,6 @@ Source: [cJSON.h:159](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char * * return_parse_end , cJSON_bool require_null_terminated )
 ```
-
-If you supply a ptr in return_parse_end and parsing fails, then return_parse_end will contain a pointer to the error so will match cJSON_GetErrorPtr().
 
 **Native result:** `cJSON *`.
 
@@ -2770,6 +2770,8 @@ Source: [cJSON.h:157](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_daa1ad85f1c3d335"></a>
 ## `cJSON_Print`
 
+Render a cJSON entity to text for transfer/storage.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2781,8 +2783,6 @@ Source: [cJSON.h:157](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( char * ) cJSON_Print ( const cJSON * item )
 ```
-
-Render a cJSON entity to text for transfer/storage.
 
 **Native result:** `char *`.
 
@@ -2834,6 +2834,8 @@ Source: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_637eec934817bced"></a>
 ## `cJSON_PrintBuffered`
 
+Render a cJSON entity to text using a buffered strategy. prebuffer is a guess at the final size. guessing well reduces reallocation. fmt=0 gives unformatted, =1 gives formatted
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2847,8 +2849,6 @@ Source: [cJSON.h:161](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer , cJSON_bool fmt )
 ```
-
-Render a cJSON entity to text using a buffered strategy. prebuffer is a guess at the final size. guessing well reduces reallocation. fmt=0 gives unformatted, =1 gives formatted
 
 **Native result:** `char *`.
 
@@ -2868,6 +2868,8 @@ Source: [cJSON.h:165](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_f95daf60173b78e0"></a>
 ## `cJSON_PrintPreallocated`
 
+NOTE: cJSON is not always 100% accurate in estimating how much memory it will use, so to be safe allocate 5 bytes more than you actually need
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2882,8 +2884,6 @@ Source: [cJSON.h:165](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_PrintPreallocated ( cJSON * item , char * buffer , const int length , const cJSON_bool format )
 ```
-
-NOTE: cJSON is not always 100% accurate in estimating how much memory it will use, so to be safe allocate 5 bytes more than you actually need
 
 **Native result:** `cJSON_bool`.
 
@@ -2923,6 +2923,8 @@ Source: [cJSON.h:168](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_7a063f6659c8e1d6"></a>
 ## `cJSON_PrintUnformatted`
 
+Render a cJSON entity to text for transfer/storage without any formatting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2934,8 +2936,6 @@ Source: [cJSON.h:168](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
 ```
-
-Render a cJSON entity to text for transfer/storage without any formatting.
 
 **Native result:** `char *`.
 
@@ -3083,6 +3083,8 @@ Source: [cJSON.h:249](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_64fd9ff7160b37f2"></a>
 ## `cJSON_SetNumberHelper`
 
+helper for the cJSON_SetNumberValue macro
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3095,8 +3097,6 @@ Source: [cJSON.h:249](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
 ```
-
-helper for the cJSON_SetNumberValue macro
 
 **Native result:** `double`.
 
@@ -3116,6 +3116,8 @@ Source: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_e0fcbbfe16a474bd"></a>
 ## `cJSON_SetValuestring`
 
+Change the valuestring of a cJSON_String object, only takes effect when type of object is cJSON_String
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3128,8 +3130,6 @@ Source: [cJSON.h:282](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * valuestring )
 ```
-
-Change the valuestring of a cJSON_String object, only takes effect when type of object is cJSON_String
 
 **Native result:** `char *`.
 
@@ -3149,6 +3149,8 @@ Source: [cJSON.h:285](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_f06f233d0a8ebb48"></a>
 ## `cJSON_Version`
 
+returns the version of cJSON as a string
+
 ### Arguments
 
 No arguments.
@@ -3158,8 +3160,6 @@ No arguments.
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_Version ( void )
 ```
-
-returns the version of cJSON as a string
 
 **Native result:** `const char *`.
 
@@ -3238,6 +3238,8 @@ Source: [cJSON.h:300](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 <a id="method-capi_a969b97d074e0f05"></a>
 ## `cJSON_malloc`
 
+malloc/free objects using the malloc/free functions that have been set with cJSON_InitHooks
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3249,8 +3251,6 @@ Source: [cJSON.h:300](https://github.com/DaveGamble/cJSON/blob/c859b25da02955fef
 ```c
 CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )
 ```
-
-malloc/free objects using the malloc/free functions that have been set with cJSON_InitHooks
 
 **Native result:** `void *`.
 

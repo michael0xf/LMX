@@ -33,6 +33,16 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlDictCleanup()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is a no-op. Call #xmlCleanupParser
+  to free global state but see the warnings there. #xmlCleanupParser
+  should be only called once at program exit. In most cases, you don't
+  have call cleanup functions at all.
+
+  </details>
+
   **C implementation:** [dict.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-109)
 
   Source: [dict.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/dict.c#L102) · [dict.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/dict.h#L75)
@@ -52,6 +62,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlDictCreate()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new dictionary
+
+  </details>
 
   **C implementation:** [dict.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-264)
 
@@ -151,6 +168,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlDictLookup(input_dict input_name input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Lookup a string and add it to the dictionary if it wasn't found.
+
+  </details>
 
   **C implementation:** [dict.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-825)
 
@@ -293,6 +317,18 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add a hash table entry. If an entry with this key already exists,
+  payload will not be updated and 0 is returned. This return value
+  can't be distinguished from out-of-memory errors, so this function
+  should be used with care.
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [hash.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-610)
 
   Source: [hash.c:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L596) · [hash.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L106)
@@ -312,6 +348,15 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlHashAdd.
+
+  since: 2.13.0
+
+  </details>
 
   **C implementation:** [hash.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-628)
 
@@ -333,6 +378,15 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlHashAdd.
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [hash.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-648)
 
   Source: [hash.c:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L633) · [hash.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L139)
@@ -352,6 +406,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: This function doesn't allow to distinguish malloc failures from
+  existing entries. Use #xmlHashAdd instead.
+
+  </details>
 
   **C implementation:** [hash.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-669)
 
@@ -373,6 +435,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlHashAddEntry.
+
+  </details>
+
   **C implementation:** [hash.c:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-692)
 
   Source: [hash.c:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L680) · [hash.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L128)
@@ -393,6 +462,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlHashAddEntry.
+
+  </details>
+
   **C implementation:** [hash.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-717)
 
   Source: [hash.c:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L704) · [hash.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L145)
@@ -410,6 +486,15 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlHashCopy(input_hash input_copy)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Leaks memory in error case.
+
+  Copy the hash table using `copy` to copy payloads.
+
+  </details>
 
   **C implementation:** [hash.c:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-1161)
 
@@ -431,6 +516,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [hash.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-1110)
 
   Source: [hash.c:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L1098) · [hash.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L211)
@@ -450,6 +542,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlHashCreate(input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new hash table. Set size to zero if the number of entries
+  can't be estimated.
+
+  </details>
 
   **C implementation:** [hash.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-158)
 
@@ -524,6 +624,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlHashLookup(input_hash input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find the entry specified by `key`.
+
+  </details>
 
   **C implementation:** [hash.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-811)
 
@@ -645,6 +752,14 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find the entry specified by the `key` and remove it from the hash table.
+  Payload will be freed with `dealloc`.
+
+  </details>
+
   **C implementation:** [hash.c:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-1188)
 
   Source: [hash.c:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L1179) · [hash.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L158)
@@ -665,6 +780,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlHashRemoveEntry.
+
+  </details>
+
   **C implementation:** [hash.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-1205)
 
   Source: [hash.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L1193) · [hash.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L166)
@@ -684,6 +806,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlHashRemoveEntry.
+
+  </details>
 
   **C implementation:** [hash.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-1224)
 
@@ -830,6 +959,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlHashUpdateEntry.
+
+  </details>
+
   **C implementation:** [hash.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-765)
 
   Source: [hash.c:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L752) · [hash.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L133)
@@ -849,6 +985,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlHashUpdateEntry.
+
+  </details>
 
   **C implementation:** [hash.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-791)
 
@@ -874,6 +1017,16 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlCleanupMemory()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is a no-op. Call #xmlCleanupParser
+  to free global state but see the warnings there. #xmlCleanupParser
+  should be only called once at program exit. In most cases, you don't
+  have call cleanup functions at all.
+
+  </details>
+
   **C implementation:** [xmlmemory.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-417)
 
   Source: [xmlmemory.c:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L410) · [xmlmemory.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L150)
@@ -893,6 +1046,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlMemGet.
+
+  </details>
 
   **C implementation:** [xmlmemory.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-544)
 
@@ -914,6 +1074,16 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlMemSetup.
+
+  Should this be blocked if there was already some allocations
+  done ?
+
+  </details>
+
   **C implementation:** [xmlmemory.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-508)
 
   Source: [xmlmemory.c:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L489) · [xmlmemory.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L130)
@@ -933,6 +1103,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlInitMemory()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Alias for #xmlInitParser.
+
+  </details>
 
   **C implementation:** [xmlmemory.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-397)
 
@@ -1116,6 +1293,17 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Override the default memory access functions with a new set
+  This has to be called before any other libxml routines !
+
+  Should this be blocked if there was already some allocations
+  done ?
+
+  </details>
+
   **C implementation:** [xmlmemory.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-452)
 
   Source: [xmlmemory.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L438) · [xmlmemory.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L113)
@@ -1240,6 +1428,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlModuleFree(input_module)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Will be removed.
+
+  </details>
+
   **C implementation:** [xmlmodule.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=en#line-150)
 
   Source: [xmlmodule.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmodule.c#L139) · [xmlmodule.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmodule.h#L52)
@@ -1301,6 +1496,16 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlFormatError(input_err input_channel input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can result in a verbose multi-line report including additional
+  information from the parser context.
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [error.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-413)
 
   Source: [error.c:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L401) · [xmlerror.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1041)
@@ -1333,6 +1538,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the last error raised in this thread.
+
+  </details>
+
   **C implementation:** [error.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-935)
 
   Source: [error.c:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L929) · [xmlerror.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1045)
@@ -1352,6 +1564,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlInitializeDict()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Alias for #xmlInitParser.
+
+  </details>
 
   **C implementation:** [dict.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-89)
 
@@ -1373,6 +1592,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlModuleClose(input_module)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Will be removed.
+
+  </details>
 
   **C implementation:** [xmlmodule.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=en#line-123)
 
@@ -1409,6 +1635,18 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Will be removed.
+
+  NOTE: that due to portability issues, behaviour can only be
+  guaranteed with `name` using ASCII. We cannot guarantee that
+  an UTF-8 string would work, which is why name is a const char *
+  and not a const xmlChar * .
+
+  </details>
 
   **C implementation:** [xmlmodule.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=en#line-97)
 
@@ -1464,6 +1702,37 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the thread-local "generic" handler and context for error
+  messages.
+
+  deprecated: See xmlSetStructuredErrorFunc().
+
+  deprecated: See #xmlSetStructuredErrorFunc for alternatives.
+
+  If you only want to disable parser errors being printed to
+  stderr, use xmlParserOption XML_PARSE_NOERROR.
+
+  The generic error handler will only receive fragments of
+  error messages which should be concatenated or printed to a
+  stream.
+
+  If `handler` is NULL, use the built-in default handler which prints
+  to stderr.
+
+  Since this is a thread-local setting, it's a good idea to reset
+  the error handler to its default value after collecting the
+  errors you're interested in. To get the original values, you
+  have to access xmlGenericError and xmlGenericErrorContext
+  directly, making this function kind of useless.
+
+  For multi-threaded applications, this must be set separately for
+  each thread.
+
+  </details>
+
   **C implementation:** [error.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-272)
 
   Source: [error.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L243) · [xmlerror.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L991)
@@ -1481,6 +1750,41 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use a per-context error handler.
+
+  If you only want to disable parser errors being printed to
+  stderr, use xmlParserOption XML_PARSE_NOERROR.
+
+  It's recommended to use the per-context error handlers instead:
+
+  - #xmlCtxtSetErrorHandler (since 2.13.0)
+  - #xmlTextReaderSetStructuredErrorHandler
+  - #xmlXPathSetErrorHandler (since 2.13.0)
+  - #xmlXIncludeSetErrorHandler (since 2.13.0)
+  - #xmlSchemaSetParserStructuredErrors
+  - #xmlSchemaSetValidStructuredErrors
+  - #xmlRelaxNGSetParserStructuredErrors
+  - #xmlRelaxNGSetValidStructuredErrors
+
+  If `handler` is NULL, the error handler is deactivated.
+
+  The structured error handler takes precedence over "generic"
+  handlers, even per-context generic handlers.
+
+  Since this is a thread-local setting, it's a good idea to reset
+  the error handler to its default value after collecting the
+  errors you're interested in. To get the original values, you
+  have to access xmlStructuredError and xmlStructuredErrorContext
+  directly, making this function kind of useless.
+
+  For multi-threaded applications, this must be set separately for
+  each thread.
+
+  </details>
 
   **C implementation:** [error.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-318)
 
@@ -1500,6 +1804,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   document\xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Call #xmlSetGenericErrorFunc in each thread.
+
+  </details>
+
   **C implementation:** [globals.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-866)
 
   Source: [globals.c:857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L857) · [xmlerror.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1009)
@@ -1517,6 +1828,13 @@ Dictionaries intern names, hash tables associate keys with data, and error handl
   ```lm2
   document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Call #xmlSetStructuredErrorFunc in each thread.
+
+  </details>
 
   **C implementation:** [globals.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-885)
 

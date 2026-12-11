@@ -36,6 +36,8 @@ PdfArraySize:
 <a id="method-capi_1b3155b96ef3418e"></a>
 ## `pdfioArrayAppendArray`
 
+function...
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -48,8 +50,6 @@ PdfArraySize:
 ```c
 extern bool pdfioArrayAppendArray ( pdfio_array_t * a , pdfio_array_t * value ) _PDFIO_PUBLIC
 ```
-
-function...
 
 **Нативный результат:** `bool`.
 
@@ -379,6 +379,8 @@ document\pdf\pdfio\pdfioArrayCreate(input_pdf)
 <a id="method-capi_6a19a7e1fd01e939"></a>
 ## `pdfioArrayCreateColorFromICCObj`
 
+function...
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -392,10 +394,6 @@ document\pdf\pdfio\pdfioArrayCreate(input_pdf)
 extern pdfio_array_t * pdfioArrayCreateColorFromICCObj ( pdfio_file_t * pdf , pdfio_obj_t * icc_object ) _PDFIO_PUBLIC
 ```
 
-function...
-
-function цветового array...
-
 **Нативный результат:** `pdfio_array_t *`.
 
 **Форма вызова [`pdfioArrayCreateColorFromICCObj`](../document.lm2#L101047):**
@@ -403,6 +401,13 @@ function цветового array...
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function цветового array...
+
+</details>
 
 **Реализация C:** [pdfio-content.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-200)
 
@@ -924,6 +929,8 @@ document\pdf\pdfio\pdfioArrayRemove(input_a input_n)
 <a id="method-capi_fe05d65dab9bdebe"></a>
 ## `pdfioContentBeginMarked`
 
+PDF function рисования контента...
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -937,8 +944,6 @@ document\pdf\pdfio\pdfioArrayRemove(input_a input_n)
 ```c
 extern bool pdfioContentBeginMarked ( pdfio_stream_t * st , const char * tag , pdfio_dict_t * dict ) _PDFIO_PUBLIC
 ```
-
-PDF function рисования контента...
 
 **Нативный результат:** `bool`.
 
@@ -3746,6 +3751,8 @@ extern bool pdfioDictSetStringf ( pdfio_dict_t * dict , const char * key , const
 <a id="method-capi_7079aad292a6be4e"></a>
 ## `pdfioFileAddOutputIntent`
 
+Ресурсные помощники...
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3761,8 +3768,6 @@ extern bool pdfioDictSetStringf ( pdfio_dict_t * dict , const char * key , const
 ```c
 extern void pdfioFileAddOutputIntent ( pdfio_file_t * pdf , const char * subtype , const char * condition , const char * cond_id , const char * reg_name , const char * info , pdfio_obj_t * profile ) _PDFIO_PUBLIC
 ```
-
-Ресурсные помощники...
 
 **Нативный результат:** `void`.
 
@@ -4237,6 +4242,8 @@ document\pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_
 <a id="method-capi_74341e051cc26654"></a>
 ## `pdfioFileCreatePage`
 
+TODO: Добавить номер, array, string и т. д. версии pdfioFileCreateObject?
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4249,8 +4256,6 @@ document\pdf\pdfio\pdfioFileCreateOutput(input_output_cb input_output_ctx input_
 ```c
 extern pdfio_stream_t * pdfioFileCreatePage ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
 ```
-
-TODO: Добавить номер, array, string и т. д. версии pdfioFileCreateObject?
 
 **Нативный результат:** `pdfio_stream_t *`.
 
@@ -5211,6 +5216,8 @@ document\pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
 <a id="method-capi_663a1ea8da87e7af"></a>
 ## `pdfioImageGetBytesPerLine`
 
+Помощники object изображения...
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5222,8 +5229,6 @@ document\pdf\pdfio\pdfioFileSetTitle(input_pdf input_value)
 ```c
 extern size_t pdfioImageGetBytesPerLine ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
-
-Помощники object изображения...
 
 **Нативный результат:** `size_t`.
 
@@ -5721,6 +5726,8 @@ document\pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
 <a id="method-capi_0636184d04090281"></a>
 ## `pdfioPageDictAddColorSpace`
 
+Помощники по словарям страниц...
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5734,8 +5741,6 @@ document\pdf\pdfio\pdfioPageCopy(input_pdf input_srcpage)
 ```c
 extern bool pdfioPageDictAddColorSpace ( pdfio_dict_t * dict , const char * name , pdfio_array_t * data ) _PDFIO_PUBLIC
 ```
-
-Помощники по словарям страниц...
 
 **Нативный результат:** `bool`.
 
@@ -6237,6 +6242,8 @@ extern char * pdfioStringCreatef ( pdfio_file_t * pdf , const char * format , ..
 <a id="method-capi_7cc0b7c7aa248637"></a>
 ## `ttfCreate`
 
+function...
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6251,8 +6258,6 @@ extern char * pdfioStringCreatef ( pdfio_file_t * pdf , const char * format , ..
 ```c
 extern ttf_t * ttfCreate ( const char * filename , size_t idx , ttf_err_cb_t err_cb , void * err_data )
 ```
-
-function...
 
 **Нативный результат:** `ttf_t *`.
 

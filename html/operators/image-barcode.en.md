@@ -46,6 +46,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize decode struct with default values
+
+  </details>
+
   **C implementation:** [dmtxdecode.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-28)
 
   Source: [dmtxdecode.c:19](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtxdecode.c#L19) · [dmtx.h:570](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L570)
@@ -102,6 +109,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   image\barcode\libdmtx\dmtxEncodeCreate()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize encode struct with default values
+
+  </details>
+
   **C implementation:** [dmtxencode.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-29)
 
   Source: [dmtxencode.c:24](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtxencode.c#L24) · [dmtx.h:558](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L558)
@@ -135,6 +149,20 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   ```lm2
   image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1) count how many codewords it would take to encode the whole thing
+  2) take ceiling N of codeword count divided by 3
+  3) using minimum symbol size that can accomodate N codewords:
+  4) create several barcodes over iterations of increasing numbers of
+  input codewords until you go one too far
+  5) if codewords remain after filling R, G, and B barcodes then go back
+  to 3 and try with next larger size
+  6) take the 3 different images you created and write out a new barcode
+
+  </details>
 
   **C implementation:** [dmtxencode.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-282)
 
@@ -228,6 +256,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  XXX
+
+  </details>
+
   **C implementation:** [dmtximage.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-63)
 
   Source: [dmtximage.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtximage.c#L57) · [dmtx.h:596](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L596)
@@ -320,6 +355,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allocate memory for message
+
+  </details>
+
   **C implementation:** [dmtxmessage.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=en#line-24)
 
   Source: [dmtxmessage.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtxmessage.c#L17) · [dmtx.h:592](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L592)
@@ -339,6 +381,13 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   ```lm2
   image\barcode\libdmtx\dmtxRegionCreate(input_reg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create copy of existing region struct
+
+  </details>
 
   **C implementation:** [dmtxregion.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-26)
 
@@ -501,6 +550,15 @@ Recognition locates a code region in the image, determines its geometry and deco
   image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: You should reaffect msg with the result of this call
+  since a NULL result means msg gets freed and should not be used anymore.
+  ex: msg = dmtxDecodePopulatedArray(sizeidx, msg, fix);
+
+  </details>
+
   **C implementation:** [dmtxdecode.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-382)
 
   Source: [dmtxdecode.c:371](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtxdecode.c#L371) · [dmtx.h:578](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L578)
@@ -602,6 +660,18 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
   ```lm2
   image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  receives symbol row and col and returns status
+  DmtxModuleOn / !DmtxModuleOn (DmtxModuleOff)
+  DmtxModuleAssigned
+  DmtxModuleVisited
+  DmtxModuleData / !DmtxModuleData (DmtxModuleAlignment)
+  row and col are expressed in symbol coordinates, so (0,0) is the intersection of the "L"
+
+  </details>
 
   **C implementation:** [dmtxplacemod.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=en#line-26)
 
@@ -861,6 +931,13 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Copy matrix contents
+
+  </details>
 
   **C implementation:** [dmtxmatrix3.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-24)
 

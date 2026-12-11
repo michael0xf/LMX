@@ -1348,6 +1348,16 @@
   db\document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_topology_description_destroy --
+
+  Уничтожить выделенные resources внутри @description и освободить
+  .
+
+  </details>
+
   **Реализация C:** [mongoc-topology-description.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-256)
 
   Источник: [mongoc-topology-description.c:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L239) · [mongoc-topology-description.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L34)
@@ -1382,6 +1392,20 @@
   db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_topology_description_has_readable_server --
+
+  SDAM Спецификация мониторинга:
+  "Determines if the topology has a readable server available."
+
+  Примечание: этот method должен вызываться только пользовательским кодом в callback мониторинга SDAM.
+
+  --------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [mongoc-topology-description.c:2567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-2567)
 
   Источник: [mongoc-topology-description.c:2553](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L2553) · [mongoc-topology-description.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L40)
@@ -1414,6 +1438,20 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_topology_description_has_writable_server --
+
+  SDAM Спецификация мониторинга:
+  "Determines if the topology has a writable server available."
+
+  Примечание: этот method должен вызываться только пользовательским кодом в callback мониторинга SDAM.
+
+  --------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [mongoc-topology-description.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-2594)
 
   Источник: [mongoc-topology-description.c:2580](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L2580) · [mongoc-topology-description.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L44)
@@ -1439,6 +1477,16 @@
   db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_topology_description_new_copy --
+
+  Выделяет memory для нового topology description и выполняет deep copy @description
+  в него с помощью _mongoc_topology_description_copy_to.
+
+  </details>
+
   **Реализация C:** [mongoc-topology-description.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-189)
 
   Источник: [mongoc-topology-description.c:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L171) · [mongoc-topology-description.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L37)
@@ -1460,6 +1508,19 @@
   ```lm2
   db\document\mongo_c_driver\mongoc_topology_description_type(input_td)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_topology_description_type --
+
+  Получает type этой topology — один из type, определённых в Server
+  Discovery And Monitoring Spec.
+
+  Примечание: пользовательский код должен вызывать этот method только внутри SDAM
+  Monitoring callback.
+
+  </details>
 
   **Реализация C:** [mongoc-topology-description.c:2622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-2622)
 
@@ -2377,6 +2438,13 @@
   Учитывая l-значение pointer `bson_error_t`, убедитесь, что оно не равно нулю, и очистите все значения ошибок, которые оно может содержать.
 
   **Форма вызова `void`:** Результат: для type C необходимо определить соответствующее объявление
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Этот макрос недействителен в C++, поскольку он основан на семантике составного литерала C99.
+
+  </details>
 
   Источник: [error.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L71) · [error.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L83)
 

@@ -195,6 +195,16 @@
   geo\tessellation\libtess2\tessNewTess(input_alloc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  tessNewTess() — Создает новый тесселатор.
+  Используйте tessDeleteTess(), чтобы удалить тесселятор.
+  parameter:
+  alloc — pointer на заполненную структуру TESSalloc или NULL для использования allocator на основе malloc по умолчанию.
+
+  </details>
+
   **Реализация C:** [tess.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-601)
 
   Источник: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L180) · [tesselator.h:193](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L193)
@@ -232,6 +242,13 @@
   ```lm2
   geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  tessTesselate() — мозаичные контуры. parameter: tess — pointer на object тесселятора. windingRule — правила намотки, используемые для тесселяции, должны быть одним из TessWindingRule. elementType — определяет type элемента результата тесселяции, должен быть одним из TessElementType. polySize — определяет максимальное количество vertex на полигоны, если выходные данные представляют собой полигоны. vertexSize - определяет количество координат в vertex результата тесселяции, должно быть 2 или 3. нормальный - определяет нормаль входных контуров, при нулевом значении нормаль рассчитывается автоматически.
+
+  </details>
 
   **Реализация C:** [tess.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1013)
 

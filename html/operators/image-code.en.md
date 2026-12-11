@@ -45,6 +45,43 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Requires 1 <= minVersion <= maxVersion <= 40.
+
+  The smallest possible QR Code version within the given range is automatically
+  chosen for the output. Iff boostEcl is true, then the ECC level of the result
+  may be higher than the ecl argument if it can be done without increasing the
+  version. The mask is either between qrcodegen_Mask_0 to 7 to force that mask, or
+  qrcodegen_Mask_AUTO to automatically choose an appropriate mask (which may be slow).
+
+  About the arrays, letting len = qrcodegen_BUFFER_LEN_FOR_VERSION(maxVersion):
+  - Before calling the function:
+  - The array ranges dataAndTemp[0 : len] and qrcode[0 : len] must allow
+  reading and writing; hence each array must have a length of at least len.
+  - The two ranges must not overlap (aliasing).
+  - The input array range dataAndTemp[0 : dataLen] should normally be
+  valid UTF-8 text, but is not required by the QR Code standard.
+  - The initial state of dataAndTemp[dataLen : len] and qrcode[0 : len]
+  can be uninitialized because the function always writes before reading.
+  - After the function returns:
+  - Both ranges have no guarantee on which elements are initialized and what values are stored.
+  - dataAndTemp contains no useful data and should be treated as entirely uninitialized.
+  - If successful, qrcode can be passed into qrcodegen_getSize() and qrcodegen_getModule().
+
+  If successful, the resulting QR Code will use byte mode to encode the data.
+
+  In the most optimistic case, a QR Code at version 40 with low ECC can hold any byte
+  sequence up to length 2953. This is the hard upper limit of the QR Code standard.
+
+  Please consult the QR Code specification for information on
+  data capacities per version, ECC level, and text encoding mode.
+
+  Public function - see documentation comment in header file.
+
+  </details>
+
   **C implementation:** [qrcodegen.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-167)
 
   Source: [qrcodegen.c:166](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L166) · [qrcodegen.h:191](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L191)
@@ -83,6 +120,39 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The smallest possible QR Code version is automatically chosen for
+  the output. The ECC level of the result may be higher than the
+  ecl argument if it can be done without increasing the version.
+
+  About the byte arrays, letting len = qrcodegen_BUFFER_LEN_FOR_VERSION(qrcodegen_VERSION_MAX):
+  - Before calling the function:
+  - The array ranges tempBuffer[0 : len] and qrcode[0 : len] must allow
+  reading and writing; hence each array must have a length of at least len.
+  - The two ranges must not overlap (aliasing).
+  - The initial state of both ranges can be uninitialized
+  because the function always writes before reading.
+  - The input array segs can contain segments whose data buffers overlap with tempBuffer.
+  - After the function returns:
+  - Both ranges have no guarantee on which elements are initialized and what values are stored.
+  - tempBuffer contains no useful data and should be treated as entirely uninitialized.
+  - Any segment whose data buffer overlaps with tempBuffer[0 : len]
+  must be treated as having invalid values in that array.
+  - If successful, qrcode can be passed into qrcodegen_getSize() and qrcodegen_getModule().
+
+  Please consult the QR Code specification for information on
+  data capacities per version, ECC level, and text encoding mode.
+
+  This function allows the user to create a custom sequence of segments that switches
+  between modes (such as alphanumeric and byte) to encode text in less space.
+  This is a low-level API; the high-level API is qrcodegen_encodeText() and qrcodegen_encodeBinary().
+
+  Public function - see documentation comment in header file.
+
+  </details>
+
   **C implementation:** [qrcodegen.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-196)
 
   Source: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232)
@@ -100,6 +170,43 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   ```lm2
   image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Requires 1 <= minVersion <= maxVersion <= 40.
+
+  The smallest possible QR Code version within the given range is automatically
+  chosen for the output. Iff boostEcl is true, then the ECC level of the result
+  may be higher than the ecl argument if it can be done without increasing the
+  version. The mask is either between qrcodegen_Mask_0 to 7 to force that mask, or
+  qrcodegen_Mask_AUTO to automatically choose an appropriate mask (which may be slow).
+
+  About the byte arrays, letting len = qrcodegen_BUFFER_LEN_FOR_VERSION(qrcodegen_VERSION_MAX):
+  - Before calling the function:
+  - The array ranges tempBuffer[0 : len] and qrcode[0 : len] must allow
+  reading and writing; hence each array must have a length of at least len.
+  - The two ranges must not overlap (aliasing).
+  - The initial state of both ranges can be uninitialized
+  because the function always writes before reading.
+  - The input array segs can contain segments whose data buffers overlap with tempBuffer.
+  - After the function returns:
+  - Both ranges have no guarantee on which elements are initialized and what values are stored.
+  - tempBuffer contains no useful data and should be treated as entirely uninitialized.
+  - Any segment whose data buffer overlaps with tempBuffer[0 : len]
+  must be treated as having invalid values in that array.
+  - If successful, qrcode can be passed into qrcodegen_getSize() and qrcodegen_getModule().
+
+  Please consult the QR Code specification for information on
+  data capacities per version, ECC level, and text encoding mode.
+
+  This function allows the user to create a custom sequence of segments that switches
+  between modes (such as alphanumeric and byte) to encode text in less space.
+  This is a low-level API; the high-level API is qrcodegen_encodeText() and qrcodegen_encodeBinary().
+
+  Public function - see documentation comment in header file.
+
+  </details>
 
   **C implementation:** [qrcodegen.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-204)
 
@@ -139,6 +246,45 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The input text must be encoded in UTF-8 and contain no NULs.
+  Requires 1 <= minVersion <= maxVersion <= 40.
+
+  The smallest possible QR Code version within the given range is automatically
+  chosen for the output. Iff boostEcl is true, then the ECC level of the result
+  may be higher than the ecl argument if it can be done without increasing the
+  version. The mask is either between qrcodegen_Mask_0 to 7 to force that mask, or
+  qrcodegen_Mask_AUTO to automatically choose an appropriate mask (which may be slow).
+
+  About the arrays, letting len = qrcodegen_BUFFER_LEN_FOR_VERSION(maxVersion):
+  - Before calling the function:
+  - The array ranges tempBuffer[0 : len] and qrcode[0 : len] must allow
+  reading and writing; hence each array must have a length of at least len.
+  - The two ranges must not overlap (aliasing).
+  - The initial state of both ranges can be uninitialized
+  because the function always writes before reading.
+  - After the function returns:
+  - Both ranges have no guarantee on which elements are initialized and what values are stored.
+  - tempBuffer contains no useful data and should be treated as entirely uninitialized.
+  - If successful, qrcode can be passed into qrcodegen_getSize() and qrcodegen_getModule().
+
+  If successful, the resulting QR Code may use numeric,
+  alphanumeric, or byte mode to encode the text.
+
+  In the most optimistic case, a QR Code at version 40 with low ECC
+  can hold any UTF-8 string up to 2953 bytes, or any alphanumeric string
+  up to 4296 characters, or any digit string up to 7089 characters.
+  These numbers represent the hard upper limit of the QR Code standard.
+
+  Please consult the QR Code specification for information on
+  data capacities per version, ECC level, and text encoding mode.
+
+  Public function - see documentation comment in header file.
+
+  </details>
+
   **C implementation:** [qrcodegen.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-129)
 
   Source: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150)
@@ -176,6 +322,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   ```lm2
   image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function - see documentation comment in header file.
+
+  </details>
 
   **C implementation:** [qrcodegen.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-925)
 
@@ -215,6 +368,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function - see documentation comment in header file.
+
+  </details>
+
   **C implementation:** [qrcodegen.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-876)
 
   Source: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335)
@@ -232,6 +392,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
   ```lm2
   image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function - see documentation comment in header file.
+
+  </details>
 
   **C implementation:** [qrcodegen.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-959)
 
@@ -287,6 +454,13 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   Calling `run` yields a `struct_qrcodegen_Segment` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function - see documentation comment in header file.
+
+  </details>
+
   **C implementation:** [qrcodegen.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-891)
 
   Source: [qrcodegen.c:890](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L890) · [qrcodegen.h:343](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L343)
@@ -312,7 +486,7 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
 - [`image\code\qrcodegen_calcSegmentBufferSize`](../../docs/core_catalog/bindings/image.lm2#L2028)
 
-  Returns the number of bytes (uint8_t) needed for the data buffer of a segment containing the given number of characters using the given mode. Notes: - Returns SIZE_MAX on failure, i.e. numChars > INT16_MAX or the internal calculation of the number of needed bits exceeds INT16_MAX (i.e. 32767). - Otherwise, all valid results are in the range [0, ceil(INT16_MAX / 8)], i.e. at most 4096. - It is okay for the user to allocate more bytes for the buffer than needed. - For byte mode, numChars measures the number of bytes, not Unicode code points. - For ECI mode, numChars must be 0, and the worst-case number of bytes is returned. An actual ECI segment can have shorter data. For non-ECI modes, the result is exact.
+  Returns the number of bytes (uint8_t) needed for the data buffer of a segment containing the given number of characters using the given mode.
 
   **Upstream usage excerpt:**
 
@@ -339,6 +513,17 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   ```lm2
   image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the number of bytes (uint8_t) needed for the data buffer of a segment containing the given number of characters using the given mode.
+
+  Notes: - Returns SIZE_MAX on failure, i.e. numChars > INT16_MAX or the internal calculation of the number of needed bits exceeds INT16_MAX (i.e. 32767). - Otherwise, all valid results are in the range [0, ceil(INT16_MAX / 8)], i.e. at most 4096. - It is okay for the user to allocate more bytes for the buffer than needed. - For byte mode, numChars measures the number of bytes, not Unicode code points. - For ECI mode, numChars must be 0, and the worst-case number of bytes is returned. An actual ECI segment can have shorter data. For non-ECI modes, the result is exact.
+
+  Public function - see documentation comment in header file.
+
+  </details>
 
   **C implementation:** [qrcodegen.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-832)
 
@@ -375,6 +560,13 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   ```lm2
   image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function - see documentation comment in header file.
+
+  </details>
 
   **C implementation:** [qrcodegen.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-762)
 
@@ -426,6 +618,13 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function - see documentation comment in header file.
+
+  </details>
+
   **C implementation:** [qrcodegen.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-752)
 
   Source: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366)
@@ -443,6 +642,14 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
   ```lm2
   image\code\quirc\quirc_resize(input_q input_w input_h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns 0 on success, or -1 if sufficient memory could
+  not be allocated.
+
+  </details>
 
   **C implementation:** [quirc.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=en#line-48)
 
@@ -476,6 +683,13 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function - see documentation comment in header file.
+
+  </details>
+
   **C implementation:** [qrcodegen.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-821)
 
   Source: [qrcodegen.c:820](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L820) · [qrcodegen.h:313](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L313)
@@ -494,6 +708,13 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   image\code\qrcodegen\qrcodegen_isNumeric(input_text)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function - see documentation comment in header file.
+
+  </details>
+
   **C implementation:** [qrcodegen.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=en#line-810)
 
   Source: [qrcodegen.c:809](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L809) · [qrcodegen.h:306](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L306)
@@ -511,6 +732,15 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
   ```lm2
   image\code\quirc\quirc_begin(input_q input_w input_h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  After filling the buffer, quirc_end() should be called to process
+  the image for QR-code recognition. The locations and content of each
+  code may be obtained using accessor functions described below.
+
+  </details>
 
   **C implementation:** [identify.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=en#line-1090)
 

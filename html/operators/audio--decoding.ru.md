@@ -163,6 +163,15 @@
   audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вызывает `ma_decoder_get_length_in_pcm_frames()`, поэтому вам необходимо знать правила для этой function, в частности, следить за тем, чтобы вы не вызывали ее в stream неопределенной длины, таких как интернет-радио.
+
+  Если общую длину декодера невозможно получить, например, в случае с декодерами Vorbis, будет возвращен `MA_NOT_IMPLEMENTED`.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:67881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67881)
 
   Источник: [miniaudio.h:10104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10104) · [miniaudio.h:10113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10113)
@@ -232,6 +241,21 @@
   ```
 
   При коде 0 длина равна 48 000 кадров. По ней можно оценить размер выходного массива.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Не вызывайте это для потоков неопределенной длины, таких как интернет-радио.
+
+  Если длина неизвестна или произошла ошибка, будет возвращен 0.
+
+  Это всегда будет возвращать 0 для декодеров Vorbis. Это связано с ограничением stb_vorbis в режиме push, который miniaudio использует внутри себя.
+
+  Для MP3 это будет декодировать весь файл. Не вызывайте это в сценариях, критичных по времени.
+
+  Эта function не является thread-safe без вашей собственной синхронизации.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:67842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67842)
 
@@ -387,6 +411,13 @@
   audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это не является thread-safe без вашей собственной синхронизации.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:67590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67590)
 
   Источник: [miniaudio.h:10064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10064) · [miniaudio.h:10069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10069)
@@ -404,6 +435,13 @@
   ```lm2
   audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это не является thread-safe без вашей собственной синхронизации.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:67758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67758)
 
@@ -496,6 +534,24 @@
 
   При успехе SDL заполняет все три поля. После воспроизведения освободите полученный буфер через SDL_free.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это удобная function, которая по сути аналогична:
+
+  ```c
+  SDL_LoadWAV_IO(SDL_IOFromFile(path, "rb"), true, spec, audio_buf, audio_len);
+  ```
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_free
+  са: SDL_LoadWAV_IO
+
+  </details>
+
   **Реализация C:** [SDL_wave.c:2146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_wave.c&lang=ru#line-2146)
 
   Источник: [SDL_audio.h:2244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2244) · [SDL_audio.h:2278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2278)
@@ -520,6 +576,46 @@
   audio\sdl\LoadWAV_IO(input_src input_closeio input_spec input_audio_buf input_audio_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для загрузки файла WAVE требуется, чтобы `src`, `spec`, `audio_buf`  и `audio_len` были действительными pointer. Вся часть данных файла затем загружается в memory и при необходимости декодируется.
+
+  Поддерживаемые format: файлы RIFF WAVE  с bit format PCM (8, 16, 24,  и 32), IEEE с плавающей запятой (bit 32), Microsoft ADPCM и IMA ADPCM (4 bits), а также A-law и mu-law. (bit 8). Другие format в настоящее время не поддерживаются и вызывают ошибку.
+
+  Если эта function завершается успешно, return value равно нулю, а pointer на аудиоданные, выделенные function, записывается в `audio_buf`, а его длина в byte — в `audio_len`. member SDL_AudioSpec `freq`,
+  `channels`,  и `format` присваиваются значения аудиоданных в buffer.
+
+  Необходимо использовать SDL_free(), чтобы освободить аудиоданные, возвращенные в `audio_buf`, когда они больше не используются.
+
+  Из-за недостаточной спецификации format .WAV существует множество проблемных файлов, которые вызывают проблемы со строгими декодерами. Чтобы обеспечить совместимость с этими файлами, этот декодер снисходителен к усечению файла, фрагменту фактов и размеру фрагмента RIFF. Подсказки `SDL_HINT_WAVE_RIFF_CHUNK_SIZE`,
+  `SDL_HINT_WAVE_TRUNCATION`,  и `SDL_HINT_WAVE_FACT_CHUNK` можно использовать для настройки поведения процесса загрузки.
+
+  Любой файл, который является недействительным (из-за усечения, повреждения или неправильных значений в заголовках), слишком большим или неподдерживаемым, вызывает ошибку. Кроме того, любая критическая ошибка ввода-вывода из источника данных приведет к завершению процесса загрузки с ошибкой. function возвращает NULL в случае ошибки, и во всех случаях (за исключением `src`, являющегося NULL) будет установлено соответствующее сообщение об ошибке.
+
+  Требуется, чтобы источник данных поддерживал поиск.
+
+  Пример:
+
+  ```c
+  SDL_LoadWAV_IO(SDL_IOFromFile("sample.wav", "rb"), true, &spec, &buf, &len);
+  ```
+
+  Обратите внимание, что function SDL_LoadWAV делает то же самое, но менее запутанным способом:
+
+  ```c
+  SDL_LoadWAV("sample.wav", &spec, &buf, &len);
+  ```
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_free
+  са: SDL_LoadWAV
+
+  </details>
+
   **Реализация C:** [SDL_wave.c:2088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_wave.c&lang=ru#line-2088)
 
   Источник: [SDL_audio.h:2164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2164) · [SDL_audio.h:2242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2242)
@@ -537,6 +633,21 @@
   ```lm2
   audio\cute_sound\cs_load_wav(input_path input_err)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поддерживаемые format WAV:
+  - PCM 8-bit без знака
+  - PCM 16-bit подписан
+  - PCM 24-bit подписан
+  - PCM 32-bit подписан
+  - IEEE float 32-bit
+  - IEEE float 64-bit
+
+  Поддерживаются только конфигурации моно- и стереоканалов.
+
+  </details>
 
   **Реализация в заголовке:** [cute_sound.h:1573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1573)
 
@@ -606,6 +717,13 @@
   audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:8311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8311)
 
   Источник: [dr_wav.h:1296](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1296) · [dr_wav.h:1301](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1301)
@@ -671,6 +789,13 @@
   ```lm2
   audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
+
+  </details>
 
   **Реализация в заголовке:** [dr_wav.h:8375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8375)
 
@@ -754,6 +879,13 @@
   audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:8505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8505)
 
   Источник: [dr_wav.h:1317](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1317) · [dr_wav.h:1322](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1322)
@@ -788,6 +920,19 @@
   audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выходные данные будут иметь внутренний format файла, преобразованный в собственный byte order. Используйте drwav_read_pcm_frames_s16/f32/s32() для чтения данных в определенном format.
+
+  Если return value меньше <framesToRead>, это означает, что достигнут конец файла или вы запросили больше frame PCM, чем может поместиться в output buffer.
+
+  Эта function будет работать только в том случае, если выборочные данные имеют фиксированный размер и несжаты. Если вы используете сжатый format, рассмотрите возможность использования drwav_read_raw() или drwav_read_pcm_frames_s16/s32/f32().
+
+  pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:6067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6067)
 
   Источник: [dr_wav.h:1072](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1072) · [dr_wav.h:1086](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1086)
@@ -821,6 +966,17 @@
   ```lm2
   audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
+
+  Возвращает количество фактически прочитанных frame PCM.
+
+  Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
+
+  </details>
 
   **Реализация в заголовке:** [dr_wav.h:7566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7566)
 
@@ -888,6 +1044,17 @@
   audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
+
+  Возвращает количество фактически прочитанных frame PCM.
+
+  Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:7121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7121)
 
   Источник: [dr_wav.h:1130](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1130) · [dr_wav.h:1139](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1139)
@@ -938,6 +1105,17 @@
   audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
+
+  Возвращает количество фактически прочитанных frame PCM.
+
+  Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:8005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8005)
 
   Источник: [dr_wav.h:1200](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1200) · [dr_wav.h:1209](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1209)
@@ -987,6 +1165,19 @@
   ```lm2
   audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это function самого низкого уровня для чтения аудиоданных. Он просто считывает заданное количество byte необработанных данных внутренней выборки.
+
+  Рассмотрите возможность использования drwav_read_pcm_frames_s16(), drwav_read_pcm_frames_s32() или drwav_read_pcm_frames_f32() для чтения выборочных данных в согласованном format.
+
+  pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
+
+  Возвращает количество фактически прочитанных byte.
+
+  </details>
 
   **Реализация в заголовке:** [dr_wav.h:5943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5943)
 
@@ -1092,6 +1283,28 @@
   audio\dr_flac\drflac_close(input_pFlac)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- pFlac (in)
+  Декодер закрыть.
+
+  Примечания
+  ------- Это уничтожит object декодера.
+
+  См. также
+  -------- drflac_open()
+  drflac_open_with_metadata()
+  drflac_open_file()
+  drflac_open_file_w()
+  drflac_open_file_with_metadata()
+  drflac_open_file_with_metadata_w()
+  drflac_open_memory()
+  drflac_open_memory_with_metadata()
+
+  </details>
+
   **Реализация в заголовке:** [dr_flac.h:9587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9587)
 
   Источник: [dr_flac.h:877](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L877) · [dr_flac.h:903](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L903)
@@ -1109,6 +1322,13 @@
   ```lm2
   audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите для pAllocationCallbacks тот же object, который был передан в drflac_open_*_and_read_pcm_frames_*(). . Если вы изначально передали NULL, передайте для этого NULL.
+
+  </details>
 
   **Реализация в заголовке:** [dr_flac.h:12946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12946)
 
@@ -1200,6 +1420,47 @@
   audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- onRead (in)
+  function, вызываемая, когда данные необходимо прочитать с клиента.
+
+  onSeek (in)
+  function, вызываемая при необходимости перемещения позиции чтения клиентских данных.
+
+  onTell (in)
+  function, вызываемая, когда необходимо запросить позицию чтения клиента.
+
+  pUserData (в, необязательно) pointer на определенные приложением данные, которые будут переданы в onRead и onSeek.
+
+  pAllocationCallbacks (in, необязательно) pointer на определенные приложением callback для управления распределением memory.
+
+  return value
+  ------------ Возвращает pointer на object, представляющий декодер.
+
+  Примечания
+  ------- Закройте декодер с помощью `drflac_close()`.
+
+  `pAllocationCallbacks` , может быть NULL, и в этом случае он будет использовать `DRFLAC_MALLOC`, `DRFLAC_REALLOC`  и `DRFLAC_FREE`.
+
+  Эта function автоматически определит, пытаетесь ли вы открыть собственный или инкапсулированный в Ogg FLAC, оба из которых должны работать без каких-либо ручных вмешательств. Инкапсуляция Ogg также работает с мультиплексированными stream, что по сути означает, что он может воспроизводить в видео аудиодорожки в кодировке FLAC.
+
+  Это function самого низкого уровня для открытия stream FLAC. Вы также можете использовать `drflac_open_file()` и `drflac_open_memory()`, чтобы открыть stream из файла или из блока memory соответственно.
+
+  Для успеха должен присутствовать блок STREAMINFO. Используйте `drflac_open_relaxed()`, чтобы открыть stream FLAC, в котором заголовок может отсутствовать.
+
+  Используйте `drflac_open_with_metadata()`, если вам нужен доступ к метаданным.
+
+  Ищите также
+  --------- drflac_open_file()
+  drflac_open_memory()
+  drflac_open_with_metadata()
+  drflac_close()
+
+  </details>
+
   **Реализация в заголовке:** [dr_flac.h:9569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9569)
 
   Источник: [dr_flac.h:710](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L710) · [dr_flac.h:761](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L761)
@@ -1254,6 +1515,17 @@
   audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете передать собственные callback memory allocation через parameter pAllocationCallbacks. Это может быть NULL, и в этом случае будут использоваться DRFLAC_MALLOC, DRFLAC_REALLOC  и DRFLAC_FREE.
+
+  Иногда файл FLAC не отслеживает общее количество образцов. В этой ситуации function будет непрерывно считывать выборки в buffer динамического размера в heap до тех пор, пока не останется образцов.
+
+  Не вызывайте эту function для stream широковещательного type (например, stream интернет-радио и т. д.).
+
+  </details>
+
   **Реализация в заголовке:** [dr_flac.h:12745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12745)
 
   Источник: [dr_flac.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1161) · [dr_flac.h:1173](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1173)
@@ -1271,6 +1543,31 @@
   ```lm2
   audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- pFileName (in)
+  Путь к открываемому файлу, абсолютный или относительный к текущему каталогу.
+
+  pAllocationCallbacks (в, необязательно) pointer на определенные приложением callback для управления распределением memory.
+
+  return value
+  ------------ pointer на object, представляющий декодер.
+
+  Примечания
+  ------- Закройте декодер с помощью drflac_close().
+
+  Примечания
+  ------- Здесь будет храниться handle файла до тех пор, пока декодер не будет закрыт с помощью drflac_close(). Некоторые платформы ограничивают количество файлов, которые процесс может открыть в любой момент времени, поэтому имейте это в виду, если у вас одновременно открыто много декодеров.
+
+  См. также
+  -------- drflac_open_file_with_metadata()
+  drflac_open()
+  drflac_close()
+
+  </details>
 
   **Реализация в заголовке:** [dr_flac.h:9364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9364)
 
@@ -1360,6 +1657,34 @@
   audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- pFileName (in)
+  Путь к открываемому файлу, абсолютный или относительный к текущему каталогу.
+
+  pAllocationCallbacks (в, необязательно) pointer на определенные приложением callback для управления распределением memory.
+
+  onMeta (in)
+  callback, запускаемый для каждого блока метаданных.
+
+  pUserData (in)
+  A pointer на пользовательские данные для передачи в callback метаданных.
+
+  pAllocationCallbacks (in)
+  A pointer на определенные приложением callback для управления распределением memory.
+
+  Примечания
+  ------- Дополнительную информацию о том, как обрабатываются метаданные, см. в документации по drflac_open_with_metadata().
+
+  См. также
+  -------- drflac_open_with_metadata()
+  drflac_open()
+  drflac_close()
+
+  </details>
+
   **Реализация в заголовке:** [dr_flac.h:9402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9402)
 
   Источник: [dr_flac.h:1052](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1052) · [dr_flac.h:1085](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1085)
@@ -1393,6 +1718,31 @@
   ```lm2
   audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- pData (in)
+  A pointer на необработанные закодированные данные FLAC.
+
+  dataSize (in)
+  Размер в byte pointer `data`.
+
+  pAllocationCallbacks (in)
+  A на определенные приложением callback для управления распределением memory.
+
+  return value
+  ------------ pointer на object, представляющий декодер.
+
+  Примечания
+  ------- Копия данных не создается. Приложение должно гарантировать, что buffer остается действительным в течение всего срока службы декодера.
+
+  См. также
+  -------- drflac_open()
+  drflac_close()
+
+  </details>
 
   **Реализация в заголовке:** [dr_flac.h:9505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9505)
 
@@ -1466,6 +1816,35 @@
   audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- pData (in)
+  A pointer на необработанные закодированные данные FLAC.
+
+  dataSize (in)
+  Размер в byte `data`.
+
+  onMeta (in)
+  callback, запускаемый для каждого блока метаданных.
+
+  pUserData (in)
+  A pointer на пользовательские данные для передачи в callback метаданных.
+
+  pAllocationCallbacks (in)
+  A pointer на определенные приложением callback для управления распределением memory.
+
+  Примечания
+  ------- Дополнительную информацию о том, как обрабатываются метаданные, см. в документации по drflac_open_with_metadata().
+
+  См. также
+  ------- drflac_open_with_metadata()
+  drflac_open()
+  drflac_close()
+
+  </details>
+
   **Реализация в заголовке:** [dr_flac.h:9536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9536)
 
   Источник: [dr_flac.h:1122](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1122) · [dr_flac.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L1155)
@@ -1483,6 +1862,39 @@
   ```lm2
   audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- onRead (in)
+  function, вызываемая, когда данные необходимо прочитать с клиента.
+
+  onSeek (in)
+  function, вызываемая при необходимости перемещения позиции чтения клиентских данных.
+
+  onTell (in)
+  function, вызываемая, когда необходимо запросить позицию чтения клиента.
+
+  контейнер (in) Определяет, инкапсулирован ли stream FLAC с использованием стандартной инкапсуляции FLAC или инкапсуляции Ogg.
+
+  pUserData (в, необязательно) pointer на определенные приложением данные, которые будут переданы в onRead и onSeek.
+
+  pAllocationCallbacks (in, необязательно) pointer на определенные приложением callback для управления распределением memory.
+
+  return value
+  ------------ pointer на object, представляющий декодер.
+
+  Примечания
+  ------- То же, что drflac_open(), за исключением попыток открыть stream, даже если блок заголовка отсутствует.
+
+  Поскольку заголовок не обязательно доступен, вызывающая сторона должна явно определить контейнер (Native или Ogg). Не устанавливайте для этого parameter значение `drflac_container_unknown`, поскольку оно предназначено только для внутреннего использования.
+
+  При открытии в расслабленном режиме чтение данных из onRead будет продолжаться до тех пор, пока не будет найден действительный frame. Если frame так и не найден, он будет продолжаться вечно. Чтобы прервать выполнение, заставьте свой callback `onRead` вернуть 0, который dr_flac будет использовать в качестве индикатора того, что найден конец stream.
+
+  Используйте `drflac_open_with_metadata_relaxed()`, если вам нужен доступ к метаданным.
+
+  </details>
 
   **Реализация в заголовке:** [dr_flac.h:9573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9573)
 
@@ -1502,6 +1914,51 @@
   audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- onRead (in)
+  function, вызываемая, когда данные необходимо прочитать с клиента.
+
+  onSeek (in)
+  function, вызываемая при необходимости перемещения позиции чтения клиентских данных.
+
+  onTell (in)
+  function, вызываемая, когда необходимо запросить позицию чтения клиента.
+
+  onMeta (in)
+  function, вызываемая для каждого блока метаданных.
+
+  pUserData (в, необязательно) pointer на определенные приложением данные, которые будут переданы в onRead, onSeek  и onMeta.
+
+  pAllocationCallbacks (in, необязательно) pointer на определенные приложением callback для управления распределением memory.
+
+  return value
+  ------------ pointer на object, представляющий декодер.
+
+  Примечания
+  ------- Закройте декодер с помощью `drflac_close()`.
+
+  `pAllocationCallbacks` , может быть NULL, и в этом случае он будет использовать `DRFLAC_MALLOC`, `DRFLAC_REALLOC`  и `DRFLAC_FREE`.
+
+  Это медленнее, чем `drflac_open()`, поэтому избегайте этого, если вам не нужны метаданные. Внутренне это выделит и освободит memory в heap для каждого блока метаданных, за исключением блоков STREAMINFO и PADDING.
+
+  Вызывающий уведомляется о метаданных посредством callback `onMeta`. Все блоки метаданных будут обработаны до возврата function. Этот callback принимает pointer на object `drflac_metadata`, который представляет собой объединение, содержащее данные всех соответствующих блоков метаданных. Используйте элемент `type`, чтобы различать разные type метаданных.
+
+  Для успеха должен присутствовать блок STREAMINFO. Используйте `drflac_open_with_metadata_relaxed()`, чтобы открыть stream FLAC, в котором заголовок может отсутствовать.
+
+  Обратите внимание, что это будет вести себя несовместимо с `drflac_open()`, если stream является инкапсулированным stream Ogg и блок метаданных поврежден. Это связано со способом восстановления stream Ogg после поврежденных страниц. Когда используется `drflac_open_with_metadata()`, открытая процедура попытается прочитать содержимое блока метаданных, тогда как `drflac_open()` просто будет искать его (в целях эффективности). Это несоответствие может привести к тому, что разные образцы будут
+  возвращается в зависимости от того, открывается ли stream с метаданными.
+
+  Ищите также
+  --------- drflac_open_file_with_metadata()
+  drflac_open_memory_with_metadata()
+  drflac_open()
+  drflac_close()
+
+  </details>
+
   **Реализация в заголовке:** [dr_flac.h:9578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9578)
 
   Источник: [dr_flac.h:807](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L807) · [dr_flac.h:865](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L865)
@@ -1519,6 +1976,15 @@
   ```lm2
   audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. также
+  -------- drflac_open_with_metadata()
+  drflac_open_relaxed()
+
+  </details>
 
   **Реализация в заголовке:** [dr_flac.h:9582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9582)
 
@@ -1538,6 +2004,28 @@
   audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- pFlac (in)
+   Декодер.
+
+  framesToRead (in)
+  Количество frame PCM для чтения.
+
+  pBufferOut (выходной, необязательный) pointer на buffer, который будет принимать декодированные выборки.
+
+  return value
+  ------------ Возвращает количество фактически прочитанных frame PCM. Если return value меньше `framesToRead`, значит, достигнут конец.
+
+  Примечания
+  ------- pBufferOut может иметь значение null, в этом случае вызов будет действовать как поиск, а return value будет количество искомых frame.
+
+  Обратите внимание, что это следует считать потерей из-за того, что числа с плавающей запятой не могут точно представлять все возможные числа.
+
+  </details>
+
   **Реализация в заголовке:** [dr_flac.h:12530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12530)
 
   Источник: [dr_flac.h:963](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L963) · [dr_flac.h:990](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L990)
@@ -1555,6 +2043,28 @@
   ```lm2
   audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- pFlac (in)
+   Декодер.
+
+  framesToRead (in)
+  Количество frame PCM для чтения.
+
+  pBufferOut (выходной, необязательный) pointer на buffer, который будет принимать декодированные выборки.
+
+  return value
+  ------------ Возвращает количество фактически прочитанных frame PCM. Если return value меньше `framesToRead`, значит, достигнут конец.
+
+  Примечания
+  ------- pBufferOut может иметь значение null, в этом случае вызов будет действовать как поиск, а return value будет количество искомых frame.
+
+  Обратите внимание, что это приводит к потерям для stream, где количество bit на выборку превышает 16.
+
+  </details>
 
   **Реализация в заголовке:** [dr_flac.h:11584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-11584)
 
@@ -1574,6 +2084,26 @@
   audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- pFlac (in)
+   Декодер.
+
+  framesToRead (in)
+  Количество frame PCM для чтения.
+
+  pBufferOut (выходной, необязательный) pointer на buffer, который будет принимать декодированные выборки.
+
+  return value
+  ------------ Возвращает количество фактически прочитанных frame PCM. Если return value меньше `framesToRead`, значит, достигнут конец.
+
+  Примечания
+  ------- pBufferOut может иметь значение null, в этом случае вызов будет действовать как поиск, а return value будет количество искомых frame.
+
+  </details>
+
   **Реализация в заголовке:** [dr_flac.h:10610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-10610)
 
   Источник: [dr_flac.h:906](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L906) · [dr_flac.h:931](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_flac.h#L931)
@@ -1591,6 +2121,21 @@
   ```lm2
   audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter
+  ---------- pFlac (in)
+   Декодер.
+
+  pcmFrameIndex (in)
+  index frame PCM, который необходимо найти. См. примечания ниже.
+
+  return value
+  ------------- `DRFLAC_TRUE` в случае успеха; `DRFLAC_FALSE` иначе.
+
+  </details>
 
   **Реализация в заголовке:** [dr_flac.h:12578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12578)
 
@@ -1684,6 +2229,15 @@ RestartFlac:
   audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это делает _not_ копией pSeekPoints - он только ссылается на него. Приложение должно гарантировать, что это остается действительным, пока оно привязано к декодеру.
+
+  Используйте drmp3_calculate_seek_points() для расчета точек поиска.
+
+  </details>
+
   **Реализация в заголовке:** [dr_mp3.h:4927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4927)
 
   Источник: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L544) · [dr_mp3.h:552](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L552)
@@ -1701,6 +2255,16 @@ RestartFlac:
   ```lm2
   audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pSeekpoint count — это pointer на uint32, содержащий количество точек поиска. На входе он содержит желаемое количество.
+  На выходе он содержит фактическое количество. Причина такой конструкции заключается в том, что клиент может запросить слишком много точек поиска, и в этом случае dr_mp3 вернет исправленное количество.
+
+  Обратите внимание, что поиск по таблице поиска не совсем точен, когда stream MP3 содержит противоречивые частоты дискретизации.
+
+  </details>
 
   **Реализация в заголовке:** [dr_mp3.h:4817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4817)
 
@@ -1737,6 +2301,13 @@ RestartFlac:
   ```lm2
   audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это эквивалентно вызову drmp3_get_mp3_frame_count() и drmp3_get_pcm_frame_count(), но более эффективно.
+
+  </details>
 
   **Реализация в заголовке:** [dr_mp3.h:4690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4690)
 
@@ -1807,6 +2378,22 @@ RestartFlac:
   audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  onRead    [in]           function, вызываемая, когда данные необходимо прочитать с клиента.
+  onSeek    [in]           function, вызываемая при необходимости перемещения позиции чтения клиентских данных.
+  onTell    [in]           function, вызываемая, когда необходимо получить позицию чтения клиентских данных.
+  pUserData [in, необязательно] pointer на данные, определенные приложением, которые будут переданы в onRead и onSeek.
+
+  Возвращает true в случае успеха; ложь в противном случае.
+
+  Закройте loader с помощью drmp3_uninit().
+
+  См. также: drmp3_init_file(), drmp3_init_memory(), drmp3_uninit()
+
+  </details>
+
   **Реализация в заголовке:** [dr_mp3.h:3463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-3463)
 
   Источник: [dr_mp3.h:445](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L445) · [dr_mp3.h:459](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L459)
@@ -1856,6 +2443,13 @@ RestartFlac:
   ```lm2
   audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он удерживает внутренний object FILE до вызова drmp3_uninit(). Имейте это в виду, если вы кэшируете object drmp3, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
+
+  </details>
 
   **Реализация в заголовке:** [dr_mp3.h:4189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4189)
 
@@ -1907,6 +2501,15 @@ RestartFlac:
   audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это не создает копию данных. Приложение должно гарантировать, что buffer остается действительным в течение всего времени существования object drmp3.
+
+  buffer должен содержать содержимое всего файла MP3.
+
+  </details>
+
   **Реализация в заголовке:** [dr_mp3.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-3538)
 
   Источник: [dr_mp3.h:461](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L461) · [dr_mp3.h:469](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L469)
@@ -1942,6 +2545,15 @@ RestartFlac:
   ```lm2
   audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  На выходе pConfig будет получено количество каналов и частота дискретизации stream.
+
+  Освободите возвращенный pointer с помощью drmp3_free().
+
+  </details>
 
   **Реализация в заголовке:** [dr_mp3.h:5086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-5086)
 
@@ -2041,6 +2653,13 @@ RestartFlac:
   audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что framesToRead указывает количество frame PCM для чтения, _not_ — количество frame MP3.
+
+  </details>
+
   **Реализация в заголовке:** [dr_mp3.h:4404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4404)
 
   Источник: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L492) · [dr_mp3.h:497](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L497)
@@ -2059,6 +2678,13 @@ RestartFlac:
   audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что framesToRead указывает количество frame PCM для чтения, _not_ — количество frame MP3.
+
+  </details>
+
   **Реализация в заголовке:** [dr_mp3.h:4441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4441)
 
   Источник: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L499) · [dr_mp3.h:504](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_mp3.h#L504)
@@ -2076,6 +2702,13 @@ RestartFlac:
   ```lm2
   audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что это _not_ frame MP3, а скорее frame PCM.
+
+  </details>
 
   **Реализация в заголовке:** [dr_mp3.h:4672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4672)
 

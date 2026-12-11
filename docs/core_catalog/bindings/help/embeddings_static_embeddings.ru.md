@@ -81,6 +81,8 @@ int: hasAddress address != 0
 <a id="method-capi_1366d11eaa6d7b12"></a>
 ## `lmx_static_embeddings_encode_ids`
 
+Среднее арифметическое строк, выбранных по идентификаторам, необязательно нормализованное по L2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -98,7 +100,16 @@ int: hasAddress address != 0
 lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_table * table , const uint32_t * ids , size_t token_count , int normalize , float * output , size_t output_count )
 ```
 
-Среднее арифметическое строк, выбранных по идентификаторам, необязательно нормализованное по L2.
+**Нативный результат:** `lmx_embedding_status`.
+
+**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L258):**
+
+```lm2
+ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Идентификаторы уже токенизированы и отфильтрованы вызывающим абонентом. Повторяющиеся идентификаторы учитываются повторно. Никакой неизвестный/специальный/pad-token здесь не рассматривается особым образом.
 normalize должно быть 0 или 1. Пустая последовательность возвращает нулевой вектор и OK; ids может быть NULL только тогда, когда token_count равен нулю. Нулевое среднее остается нулевым.
@@ -108,13 +119,7 @@ output_count должен быть не меньше table->dimensions; лишн
 В возврате, отличном от OK, содержимое вывода не указано и не должно использоваться.
 Для среднего значения используется аккумулятор double. Результатом являются числа с плавающей запятой C, а не обещание побитового вывода NumPy/Model2Vec.
 
-**Нативный результат:** `lmx_embedding_status`.
-
-**Форма вызова [`lmx_static_embeddings_encode_ids`](../ml.lm2#L258):**
-
-```lm2
-ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
-```
+</details>
 
 **Реализация C:** [lmx_static_embeddings.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=ru#line-7)
 

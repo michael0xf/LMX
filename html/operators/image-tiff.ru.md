@@ -608,6 +608,13 @@ TIFF можно читать построчно, полосами или пли�
   image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NB: длина изображения должна быть установлена перед записью; этот интерфейс не поддерживает автоматическое увеличение изображения при каждой записи (как это делает TIFFWriteScanline).
+
+  </details>
+
   **Реализация C:** [tif_write.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-448)
 
   Источник: [tif_write.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_write.c#L436) · [tiffio.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L583)
@@ -643,6 +650,13 @@ TIFF можно читать построчно, полосами или пли�
   ```
 
   При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NB: длина изображения должна быть установлена перед записью; этот интерфейс не поддерживает автоматическое увеличение изображения при каждой записи (как это делает TIFFWriteScanline).
+
+  </details>
 
   **Реализация C:** [tif_write.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-567)
 
@@ -691,6 +705,13 @@ TIFF можно читать построчно, полосами или пли�
   image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NB: длину изображения необходимо настроить перед записью.
+
+  </details>
+
   **Реализация C:** [tif_write.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-249)
 
   Источник: [tif_write.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_write.c#L243) · [tiffio.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L579)
@@ -726,6 +747,13 @@ TIFF можно читать построчно, полосами или пли�
   ```
 
   При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NB: длину изображения необходимо настроить перед записью.
+
+  </details>
 
   **Реализация C:** [tif_write.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-362)
 
@@ -937,6 +965,14 @@ TIFF можно читать построчно, полосами или пли�
   ```lm2
   image\tiff\libtiff\TIFFFlushData(input_tif)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Фрэнк Вармердам'2000: Я изменил это, чтобы возвращать 1, если TIFF_BEENWRITING не установлен, так что TIFFFlush() продолжит запись каталога.
+  В документации говорится, что возврат 1 является индикатором ошибки, но отсутствие записи не является ошибкой.  Надеюсь, это не создаст проблем для других людей.
+
+  </details>
 
   **Реализация C:** [tif_flush.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=ru#line-146)
 
@@ -1270,6 +1306,15 @@ TIFF можно читать построчно, полосами или пли�
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Библиотека TIFF.
+
+  Различные процедуры поддерживают внешнее расширение набора тегов и другие возможности расширения приложения.
+
+  </details>
+
   **Реализация C:** [tif_extension.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-34)
 
   Источник: [tif_extension.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_extension.c#L25) · [tiffio.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L335)
@@ -1402,6 +1447,13 @@ TIFF можно читать построчно, полосами или пли�
   image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NB: Мы используем значение в каталоге, а не явные значения, поэтому значения по умолчанию существуют только в одном месте в библиотеке — в TIFFDefaultDirectory.
+
+  </details>
+
   **Реализация C:** [tif_aux.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_aux.c&lang=ru#line-308)
 
   Источник: [tif_aux.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_aux.c#L300) · [tiffio.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L391)
@@ -1517,6 +1569,13 @@ TIFF можно читать построчно, полосами или пли�
   ```lm2
   image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вновь созданный каталог не будет существовать в файле до тех пор, пока не будет вызвана TIFFWriteDirectory(), TIFFFlush() или TIFFClose().
+
+  </details>
 
   **Реализация C:** [tif_dir.c:1730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1730)
 
@@ -1772,6 +1831,18 @@ TIFF можно читать построчно, полосами или пли�
   image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его эффект действителен только для текущего каталога и до первого вызова TIFFWriteDirectory() и будет сброшен при смене каталога.
+
+  Типичная последовательность вызовов:
+  TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызовами TIFFSetField(tif, ...) TIFFDeferStrileArrayWriting(tif) TIFFWriteCheck(tif, ...) TIFFWriteDirectory(tif) ... потенциально создать другие каталоги и вернуться в указанный выше каталог TIFFForceStrileArrayWriting(tif): создать array в конце файла
+
+  Возвращает 1 в случае успеха и 0 в противном случае.
+
+  </details>
+
   **Реализация C:** [tif_dirwrite.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=ru#line-268)
 
   Источник: [tif_dirwrite.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirwrite.c#L243) · [tiffio.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L460)
@@ -1789,6 +1860,16 @@ TIFF можно читать построчно, полосами или пли�
   ```lm2
   image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Типичная последовательность вызовов:
+  TIFFOpen() [ TIFFCreateDirectory(tif) ] Установить field с вызовами TIFFSetField(tif, ...) TIFFDeferStrileArrayWriting(tif) TIFFWriteCheck(tif, ...) TIFFWriteDirectory(tif) ... потенциально создать другие каталоги и вернуться в указанный выше каталог TIFFForceStrileArrayWriting(tif)
+
+  Возвращает 1 в случае успеха и 0 в противном случае.
+
+  </details>
 
   **Реализация C:** [tif_flush.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=ru#line-76)
 
@@ -2186,6 +2267,13 @@ TIFF можно читать построчно, полосами или пли�
   ```lm2
   image\tiff\libtiff\TIFFStripSize64(input_tif)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание: если RowsPerStrip больше, чем записанное ImageLength, размер полосы усекается, чтобы отразить фактическое пространство, необходимое для хранения полосы.
+
+  </details>
 
   **Реализация C:** [tif_strip.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-230)
 
@@ -2650,6 +2738,13 @@ TIFF можно читать построчно, полосами или пли�
   image\tiff\libtiff\TIFFSwabShort(input_arg1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  XXX Предположим, короткие = 16-bit и длинные = 32-bit XXX.
+
+  </details>
+
   **Реализация C:** [tif_swab.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-33)
 
   Источник: [tif_swab.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L25) · [tiffio.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L591)
@@ -2685,6 +2780,17 @@ TIFF можно читать построчно, полосами или пли�
   ```lm2
   image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  R = Y + Cr*(2 - 2*LumaRed) B = Y + Cb*(2 - 2*LumaBlue) G = Y
+  - LumaBlue*Cb*(2-2*LumaBlue)/LumaGreen
+  - LumaRed*Cr*(2-2*LumaRed)/LumaGreen
+
+  Чтобы избежать арифметики с плавающей запятой, дробные константы, выходящие из уравнений, представлены в виде значений с фиксированной запятой в диапазоне 0...2^16.  Мы также устраняем умножения, предварительно вычисляя возможные значения, индексированные Cb и Cr (в этом коде предполагается, что преобразование выполняется для выборок bit 8).
+
+  </details>
 
   **Реализация C:** [tif_color.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-251)
 
@@ -2989,6 +3095,14 @@ BlackLuminance:
   ```lm2
   image\tiff\libtiff\TIFFClose(input_tif)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  TIFFClose закрывает файл, который ранее был открыт с помощью TIFFOpen().
+  Все буферизованные данные сбрасываются в файл, включая содержимое текущего каталога (если оно изменено); и все ресурсы будут восстановлены.
+
+  </details>
 
   **Реализация C:** [tif_close.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=ru#line-155)
 
@@ -3683,6 +3797,13 @@ BlackLuminance:
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращаемый размер TIFFDataType в файле TIFF в byte
+
+  </details>
 
   **Реализация C:** [tif_dirinfo.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-695)
 

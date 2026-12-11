@@ -43,6 +43,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перевернуть
+
+  </details>
+
   **Реализация C:** [flip.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fflip.c&lang=ru#line-38)
 
   Источник: [flip.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/flip.c#L37) · [functions.h:2714](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2714)
@@ -60,6 +67,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  идентичность
+
+  </details>
 
   **Реализация C:** [identity.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=ru#line-35)
 
@@ -79,6 +93,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MatrixDiag
+
+  </details>
+
   **Реализация C:** [matrix_diag.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=ru#line-36)
 
   Источник: [matrix_diag.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/matrix_diag.c#L35) · [functions.h:2811](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2811)
@@ -97,6 +118,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MatrixDiag
+
+  </details>
+
   **Реализация C:** [matrix_diag_part.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=ru#line-36)
 
   Источник: [matrix_diag_part.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/matrix_diag_part.c#L35) · [functions.h:2824](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2824)
@@ -114,6 +142,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сдвиг
+
+  </details>
 
   **Реализация C:** [shift.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=ru#line-45)
 
@@ -277,6 +312,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Срез
+
+  </details>
+
   **Реализация C:** [slice.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fslice.c&lang=ru#line-39)
 
   Источник: [slice.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/slice.c#L38) · [functions.h:2571](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2571)
@@ -294,6 +336,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Объединить
+
+  </details>
 
   **Реализация C:** [concatenate.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=ru#line-39)
 
@@ -313,6 +362,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подушка
+
+  </details>
+
   **Реализация C:** [pad.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fpad.c&lang=ru#line-40)
 
   Источник: [pad.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/pad.c#L39) · [functions.h:2600](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2600)
@@ -330,6 +386,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Изменить форму
+
+  </details>
 
   **Реализация C:** [reshape.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=ru#line-38)
 
@@ -349,6 +412,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сплит
+
+  </details>
+
   **Реализация C:** [split.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=ru#line-40)
 
   Источник: [split.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/split.c#L39) · [functions.h:2531](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2531)
@@ -367,6 +437,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  stack
+
+  </details>
+
   **Реализация C:** [stack.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=ru#line-39)
 
   Источник: [stack.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/stack.c#L38) · [functions.h:2550](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2550)
@@ -384,6 +461,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Транспонировать
+
+  </details>
 
   **Реализация C:** [transpose.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=ru#line-41)
 
@@ -642,6 +726,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  пресс
+
+  </details>
+
   **Реализация C:** [abs.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fabs.c&lang=ru#line-39)
 
   Источник: [abs.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/abs.c#L38) · [functions.h:2215](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2215)
@@ -659,6 +750,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Add2
+
+  </details>
 
   **Реализация C:** [add2.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=ru#line-28)
 
@@ -678,6 +776,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  AddScalar
+
+  </details>
+
   **Реализация C:** [add_scalar.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=ru#line-29)
 
   Источник: [add_scalar.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/add_scalar.c#L28) · [functions.h:1555](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1555)
@@ -695,6 +800,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Div2
+
+  </details>
 
   **Реализация C:** [div2.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=ru#line-28)
 
@@ -714,6 +826,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Опыт
+
+  </details>
+
   **Реализация C:** [exp.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=ru#line-38)
 
   Источник: [exp.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/exp.c#L37) · [functions.h:2228](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2228)
@@ -731,6 +850,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Журнал
+
+  </details>
 
   **Реализация C:** [log.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=ru#line-37)
 
@@ -750,6 +876,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Maximum2
+
+  </details>
+
   **Реализация C:** [maximum2.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=ru#line-26)
 
   Источник: [maximum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/maximum2.c#L25) · [functions.h:1698](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1698)
@@ -767,6 +900,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MaximumScalar
+
+  </details>
 
   **Реализация C:** [maximum_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=ru#line-26)
 
@@ -786,6 +926,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Minimum2
+
+  </details>
+
   **Реализация C:** [minimum2.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=ru#line-26)
 
   Источник: [minimum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/minimum2.c#L25) · [functions.h:1685](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1685)
@@ -803,6 +950,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MinimumScalar
+
+  </details>
 
   **Реализация C:** [minimum_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=ru#line-26)
 
@@ -822,6 +976,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Mul2
+
+  </details>
+
   **Реализация C:** [mul2.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=ru#line-29)
 
   Источник: [mul2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/mul2.c#L28) · [functions.h:1484](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1484)
@@ -839,6 +1000,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MulScalar
+
+  </details>
 
   **Реализация C:** [mul_scalar.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=ru#line-28)
 
@@ -858,6 +1026,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Pow2
+
+  </details>
+
   **Реализация C:** [pow2.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=ru#line-26)
 
   Источник: [pow2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/pow2.c#L25) · [functions.h:1535](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1535)
@@ -875,6 +1050,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PowScalar
+
+  </details>
 
   **Реализация C:** [pow_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=ru#line-26)
 
@@ -894,6 +1076,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  RDivScalar
+
+  </details>
+
   **Реализация C:** [r_div_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=ru#line-26)
 
   Источник: [r_div_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/r_div_scalar.c#L25) · [functions.h:1633](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1633)
@@ -911,6 +1100,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  RPowScalar
+
+  </details>
 
   **Реализация C:** [r_pow_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=ru#line-26)
 
@@ -930,6 +1126,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  RSubScalar
+
+  </details>
+
   **Реализация C:** [r_sub_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=ru#line-26)
 
   Источник: [r_sub_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/r_sub_scalar.c#L25) · [functions.h:1614](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1614)
@@ -947,6 +1150,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Круглый
+
+  </details>
 
   **Реализация C:** [round.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=ru#line-37)
 
@@ -966,6 +1176,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Знак
+
+  </details>
+
   **Реализация C:** [sign.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=ru#line-26)
 
   Источник: [sign.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/sign.c#L25) · [functions.h:1677](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1677)
@@ -983,6 +1200,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Sub2
+
+  </details>
 
   **Реализация C:** [sub2.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=ru#line-29)
 
@@ -1739,6 +1963,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  BatchMatmul
+
+  </details>
+
   **Реализация C:** [batch_matmul.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fbatch_matmul.c&lang=ru#line-48)
 
   Источник: [batch_matmul.c:47](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/batch_matmul.c#L47) · [functions.h:2279](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2279)
@@ -1809,6 +2040,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  BatchNormalization
+
+  </details>
 
   **Реализация C:** [batch_normalization.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fbatch_normalization.c&lang=ru#line-38)
 
@@ -1881,6 +2119,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MeanSubtraction
+
+  </details>
+
   **Реализация C:** [mean_subtraction.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=ru#line-28)
 
   Источник: [mean_subtraction.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/normalization/mean_subtraction.c#L27) · [functions.h:1157](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1157)
@@ -1910,6 +2155,13 @@
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ctx->update_running_mean опускается, поскольку во время вывода мы больше не обновляем текущее среднее значение.
+
+  </details>
 
   **Реализация C:** [mean_subtraction.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=ru#line-62)
 
@@ -1951,6 +2203,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сумма
+
+  </details>
 
   **Реализация C:** [sum.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Freduction%2Fsum.c&lang=ru#line-37)
 
@@ -2029,6 +2288,17 @@
   ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  @}
+
+  /////////////////////////////////////////////////////////////////////////////
+
+  BinarySigmoid
+
+  </details>
+
   **Реализация C:** [binary_sigmoid.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=ru#line-36)
 
   Источник: [binary_sigmoid.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/quantization/binary_sigmoid.c#L35) · [functions.h:3922](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3922)
@@ -2046,6 +2316,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  BinaryTanh
+
+  </details>
 
   **Реализация C:** [binary_tanh.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=ru#line-36)
 
@@ -2065,6 +2342,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  CReLU
+
+  </details>
+
   **Реализация C:** [crelu.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=ru#line-39)
 
   Источник: [crelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/crelu.c#L38) · [functions.h:688](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L688)
@@ -2082,6 +2366,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LeakyReLU
+
+  </details>
 
   **Реализация C:** [leakyrelu.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=ru#line-28)
 
@@ -2101,6 +2392,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PRelu
+
+  </details>
+
   **Реализация C:** [prelu.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=ru#line-39)
 
   Источник: [prelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/prelu.c#L38) · [functions.h:727](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L727)
@@ -2118,6 +2416,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Релу
+
+  </details>
 
   **Реализация C:** [relu.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Frelu.c&lang=ru#line-41)
 
@@ -2137,6 +2442,17 @@
   ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  @}
+
+  //////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+  сигмовидная
+
+  </details>
+
   **Реализация C:** [sigmoid.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=ru#line-38)
 
   Источник: [sigmoid.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/sigmoid.c#L37) · [functions.h:515](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L515)
@@ -2154,6 +2470,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Тань
+
+  </details>
 
   **Реализация C:** [tanh.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=ru#line-38)
 
@@ -2208,6 +2531,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активация CReLU, обозначаемая ρc: R →R2,* определяется следующим образом: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
+
+  </details>
 
   **Реализация C:** [crelu.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=ru#line-94)
 
@@ -2478,6 +2808,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  CELU
+
+  </details>
+
   **Реализация C:** [celu.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=ru#line-39)
 
   Источник: [celu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/celu.c#L38) · [functions.h:708](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L708)
@@ -2532,6 +2869,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Свиш
+
+  </details>
+
   **Реализация C:** [swish.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=ru#line-38)
 
   Источник: [swish.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/swish.c#L37) · [functions.h:535](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L535)
@@ -2549,6 +2893,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активация CReLU, обозначаемая ρc: R →R2,* определяется следующим образом: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
+
+  </details>
 
   **Реализация C:** [celu.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=ru#line-93)
 
@@ -2855,6 +3206,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Деконволюция
+
+  </details>
 
   **Реализация C:** [deconvolution.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=ru#line-52)
 
@@ -3312,6 +3670,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Аффинный
+
+  </details>
+
   **Реализация C:** [affine.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=ru#line-27)
 
   Источник: [affine.c:26](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/neural_network/affine/affine.c#L26) · [functions.h:106](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L106)
@@ -3329,6 +3694,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  BinaryConnectAffine
+
+  </details>
 
   **Реализация C:** [binary_connect_affine.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=ru#line-26)
 
@@ -3348,6 +3720,13 @@
   ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  BinaryWeightAffine
+
+  </details>
+
   **Реализация C:** [binary_weight_affine.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=ru#line-27)
 
   Источник: [binary_weight_affine.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/quantization/binary_weight_affine.c#L25) · [functions.h:4013](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4013)
@@ -3365,6 +3744,13 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отсев
+
+  </details>
 
   **Реализация C:** [dropout.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=ru#line-34)
 
@@ -3607,6 +3993,34 @@
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Правило выбора callback.
+
+  skinparam monochrome true
+  start
+
+  if (impl <= NN_END_OF_SYSTEM_DEFINED_FUNCTION_IMPLEMENT) then (yes)
+  if (Found callback->type is same as func->type) then (yes)
+  :Call user defined allocator;
+  if (return value == RT_RET_FUNCTION_MATCH) then (yes)
+  stop
+  else (no)
+  :Call default allocator;
+  stop
+  endif
+  else (no)
+  :Call default allocator;
+  stop
+  endif
+  else (no)
+  :Call default allocator;
+  stop
+  endif
+
+  </details>
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-61) · [nnabla_c_runtime/src/runtime/runtime.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-104)
 

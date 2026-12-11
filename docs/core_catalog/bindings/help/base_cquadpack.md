@@ -40,6 +40,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_7b935e9c40a7af12"></a>
 ## `c99_quad_dqagi`
 
+inf=1: [bound,+infinity); inf=-1: (-infinity,bound]; inf=2: entire real line.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -59,8 +61,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 double c99_quad_dqagi ( c99_quad_1d_func func , double bound , int inf , double epsabs , double epsrel , double * abserr , int * neval , int * ier )
 ```
 
-inf=1: [bound,+infinity); inf=-1: (-infinity,bound]; inf=2: entire real line.
-
 **Native result:** `double`.
 
 **Call shape [`c99_quad_dqagi`](../math.lm2#L3084):**
@@ -78,6 +78,8 @@ Source: [c99_quad.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_38c8a21c4af2c115"></a>
 ## `c99_quad_dqags`
+
+Simple callbacks matching the proposed interface; use lmx_quadpack_* when a callback needs userdata. Invalid arguments return NAN and ier=6 when supplied.
 
 ### Arguments
 
@@ -98,8 +100,6 @@ Source: [c99_quad.h:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 double c99_quad_dqags ( c99_quad_1d_func func , double a , double b , double epsabs , double epsrel , double * abserr , int * neval , int * ier )
 ```
 
-Simple callbacks matching the proposed interface; use lmx_quadpack_* when a callback needs userdata. Invalid arguments return NAN and ier=6 when supplied.
-
 **Native result:** `double`.
 
 **Call shape [`c99_quad_dqags`](../math.lm2#L3038):**
@@ -118,6 +118,8 @@ Source: [c99_quad.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_54d41e5bca757aee"></a>
 ## `c99_quad_dqk21`
 
+CQUADPACK's native 21-point routine is named G_K21, not dqk21.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -134,8 +136,6 @@ Source: [c99_quad.h:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 double c99_quad_dqk21 ( c99_quad_1d_func func , double a , double b , double * abserr , double * resabs , double * resasc )
 ```
-
-CQUADPACK's native 21-point routine is named G_K21, not dqk21.
 
 **Native result:** `double`.
 
@@ -155,6 +155,8 @@ Source: [c99_quad.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_bfe184924f58ef50"></a>
 ## `c99_quad_qmc_sobol`
 
+Deterministic Sobol quadrature on [0,1]^dim; no probabilistic error estimate. This convenient wrapper intentionally limits dim to 40; native Sobol supports up to 1111. Invalid arguments/nonfinite integrand results return NAN. The first sample is the all-zero point, so endpoint singularities need care.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -169,8 +171,6 @@ Source: [c99_quad.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 double c99_quad_qmc_sobol ( c99_quad_nd_func func , int dim , int num_samples , void * userdata )
 ```
-
-Deterministic Sobol quadrature on [0,1]^dim; no probabilistic error estimate. This convenient wrapper intentionally limits dim to 40; native Sobol supports up to 1111. Invalid arguments/nonfinite integrand results return NAN. The first sample is the all-zero point, so endpoint singularities need care.
 
 **Native result:** `double`.
 
@@ -202,6 +202,8 @@ Source: [c99_quad.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_503910d32201e417"></a>
 ## `lmx_quadpack_G_K15`
 
+Gauss-Kronrod for integration over finite range.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -220,8 +222,6 @@ Source: [c99_quad.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 double lmx_quadpack_G_K15 ( lmx_quadpack_dq_function_type f , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
-Gauss-Kronrod for integration over finite range.
-
 **Native result:** `double`.
 
 **Call shape [`lmx_quadpack_G_K15`](../math.lm2#L3677):**
@@ -239,6 +239,8 @@ Source: [lmx_quadpack.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_4ad1d122c9cf0e29"></a>
 ## `lmx_quadpack_G_K15I`
+
+Gauss-Kronrod for integration over infinite range.
 
 ### Arguments
 
@@ -260,8 +262,6 @@ Source: [lmx_quadpack.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54
 double lmx_quadpack_G_K15I ( lmx_quadpack_dq_function_type f , double boun , int inf , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
 
-Gauss-Kronrod for integration over infinite range.
-
 **Native result:** `double`.
 
 **Call shape [`lmx_quadpack_G_K15I`](../math.lm2#L3785):**
@@ -279,6 +279,8 @@ Source: [lmx_quadpack.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_e8c5411c6cf317f1"></a>
 ## `lmx_quadpack_G_K15W`
+
+Gauss-Kronrod for integration of weighted function.
 
 ### Arguments
 
@@ -303,8 +305,6 @@ Source: [lmx_quadpack.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 double lmx_quadpack_G_K15W ( lmx_quadpack_dq_function_type f , double w ( ) , double p1 , double p2 , double p3 , double p4 , int kp , double a , double b , double * abserr , double * resabs , double * resasc , void * user_data )
 ```
-
-Gauss-Kronrod for integration of weighted function.
 
 **Native result:** `double`.
 

@@ -101,6 +101,21 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlCopyNode(input_node input_recursive)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `extended` is 0, make a shallow copy.
+
+  If `extended` is 1, make a deep copy (properties, namespaces
+  and children when applicable).
+
+  If `extended` is 2, make a shallow copy including properties and
+  namespaces of elements.
+
+  Use of this function is DISCOURAGED in favor of #xmlDocCopyNode.
+
+  </details>
+
   **C implementation:** [tree.c:4146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4146)
 
   Source: [tree.c:4128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4128) · [tree.h:1089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1089)
@@ -121,6 +136,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlCopyNodeList(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use of this function is DISCOURAGED in favor of #xmlDocCopyNodeList.
+
+  </details>
 
   **C implementation:** [tree.c:4199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4199)
 
@@ -199,6 +221,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlFreeNode(input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This doesn't unlink the node from the tree. Call #xmlUnlinkNode first
+  unless `cur` is a root node.
+
+  </details>
 
   **C implementation:** [tree.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3418)
 
@@ -332,6 +362,18 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNewCharRef(input_doc input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is MISNAMED. It doesn't create a character reference
+  but an entity reference.
+
+  This function doesn't attempt to look up the entity in `doc`.
+
+  Entity names like `&entity;` are handled as well.
+
+  </details>
+
   **C implementation:** [tree.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2175)
 
   Source: [tree.c:2159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2159) · [tree.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1083)
@@ -353,6 +395,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `ns` is NULL, the newly created element inherits the namespace
+  of the parent.
+
+  If provided, `content` is expected to be a valid XML attribute
+  value possibly containing character and entity references. Text
+  and entity reference node will be added to the child element,
+  see #xmlNewDocNode.
+
+  </details>
+
   **C implementation:** [tree.c:2673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2673)
 
   Source: [tree.c:2654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2654) · [tree.h:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1050)
@@ -373,6 +428,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNewComment(input_content)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a comment node.
+
+  </details>
 
   **C implementation:** [tree.c:2342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2342)
 
@@ -457,6 +519,27 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an element node.
+
+  If provided, `content` is expected to be a valid XML attribute value
+  possibly containing character and entity references. Syntax errors
+  and references to undeclared entities are ignored silently.
+  Only references are handled, nested elements, comments or PIs are
+  not. See #xmlNewDocRawNode for an alternative.
+
+  General notes on object creation:
+
+  Each node and all its children are associated with the same
+  document. The document should be provided when creating nodes to
+  avoid a performance penalty when adding the node to a document
+  tree. Note that a document only owns nodes reachable from the root
+  node. Unlinked subtrees must be freed manually.
+
+  </details>
+
   **C implementation:** [tree.c:1899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1899)
 
   Source: [tree.c:1874](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1874) · [tree.h:1030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1030)
@@ -477,6 +560,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Like #xmlNewDocNode, but the `name` string will be used directly
+  without making a copy. Takes ownership of `name` which will also
+  be freed on error.
+
+  </details>
 
   **C implementation:** [tree.c:1943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1943)
 
@@ -520,6 +612,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If provided, `value` is expected to be a valid XML attribute value
+  possibly containing character and entity references. Syntax errors
+  and references to undeclared entities are ignored silently.
+  If you want to pass a raw string, see #xmlNewProp.
+
+  </details>
+
   **C implementation:** [tree.c:1621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1621)
 
   Source: [tree.c:1606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1606) · [tree.h:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L998)
@@ -540,6 +642,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If provided, `value` should be a raw, unescaped string.
+
+  </details>
 
   **C implementation:** [tree.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1976)
 
@@ -604,6 +713,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNewNode(input_ns input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use of this function is DISCOURAGED in favor of #xmlNewDocNode.
+
+  </details>
+
   **C implementation:** [tree.c:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1817)
 
   Source: [tree.c:1806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1806) · [tree.h:1044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1044)
@@ -624,6 +740,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNewNodeEatName(input_ns input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use of this function is DISCOURAGED in favor of #xmlNewDocNodeEatName.
+
+  Like #xmlNewNode, but the `name` string will be used directly
+  without making a copy. Takes ownership of `name` which will also
+  be freed on error.
+
+  </details>
 
   **C implementation:** [tree.c:1836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1836)
 
@@ -646,6 +773,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNewNs(input_node input_href input_prefix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `node` is provided, it must be an element node. The namespace will
+  be appended to the node's namespace declarations. It is an error if
+  the node already has a definition for the prefix or default
+  namespace.
+
+  </details>
+
   **C implementation:** [tree.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-517)
 
   Source: [tree.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L500) · [tree.h:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L986)
@@ -666,6 +803,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If provided, `value` should be a raw, unescaped string.
+
+  If `node` is provided, the created attribute will be appended without
+  checking for duplicate names. It is an error if `node` is not an
+  element.
+
+  </details>
 
   **C implementation:** [tree.c:1571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1571)
 
@@ -688,6 +836,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Like #xmlNewNsProp, but the `name` string will be used directly
+  without making a copy. Takes ownership of `name` which will also
+  be freed on error.
+
+  </details>
+
   **C implementation:** [tree.c:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1596)
 
   Source: [tree.c:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1581) · [tree.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1011)
@@ -708,6 +865,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNewPI(input_name input_content)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use of this function is DISCOURAGED in favor of #xmlNewDocPI.
+
+  </details>
 
   **C implementation:** [tree.c:1802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1802)
 
@@ -730,6 +894,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNewProp(input_node input_name input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If provided, `value` should be a raw, unescaped string.
+
+  If `node` is provided, the created attribute will be appended without
+  checking for duplicate names. It is an error if `node` is not an
+  element.
+
+  </details>
+
   **C implementation:** [tree.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1545)
 
   Source: [tree.c:1529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1529) · [tree.h:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1002)
@@ -750,6 +925,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNewReference(input_doc input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Entity names like `&entity;` are handled as well.
+
+  </details>
 
   **C implementation:** [tree.c:2209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2209)
 
@@ -772,6 +954,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNewText(input_content)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use of this function is DISCOURAGED in favor of #xmlNewDocText.
+
+  </details>
+
   **C implementation:** [tree.c:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2037)
 
   Source: [tree.c:2027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2027) · [tree.h:1058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1058)
@@ -792,6 +981,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `ns` is NULL, the newly created element inherits the namespace
+  of the parent.
+
+  If `content` is provided, a text node will be added to the child
+  element, see #xmlNewDocRawNode.
+
+  </details>
 
   **C implementation:** [tree.c:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2082)
 
@@ -825,6 +1025,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use of this function is DISCOURAGED in favor of #xmlNewDocTextLen.
+
+  </details>
 
   **C implementation:** [tree.c:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2288)
 
@@ -867,6 +1074,48 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `cur` is a text node, it may be merged with an adjacent text
+  node and freed. In this case the text node containing the merged
+  content is returned.
+
+  If `cur` is an attribute node, it is appended to the attributes of
+  `parent`. If the attribute list contains an attribute with a name
+  matching `cur`, the old attribute is destroyed.
+
+  Before version 2.13, this function didn't unlink `cur` before
+  moving it. Callers must unlink the node manually if it has
+  siblings.
+
+  General notes:
+
+  Move operations like #xmlAddChild can cause element or attribute
+  nodes to reference namespaces that aren't declared in one of
+  their ancestors. This can lead to use-after-free errors if the
+  elements containing the declarations are freed later, especially
+  when moving nodes from one document to another. You should
+  consider calling #xmlReconciliateNs after a move operation to
+  normalize namespaces. Another option is to call
+  #xmlDOMWrapAdoptNode with the target parent before moving a node.
+
+  For the most part, move operations don't check whether the
+  resulting tree structure is valid. Users must make sure that
+  parent nodes only receive children of valid types. Inserted
+  child nodes must never be an ancestor of the parent node to
+  avoid cycles in the tree structure. In general, only
+  document, document fragments, elements and attributes
+  should be used as parent nodes.
+
+  When moving a node between documents and a memory allocation
+  fails, the node's content will be corrupted and it will be
+  unlinked. In this case, the node must be freed manually.
+
+  Moving DTDs between documents isn't supported.
+
+  </details>
+
   **C implementation:** [tree.c:3098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3098)
 
   Source: [tree.c:3052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L3052) · [tree.h:1139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1139)
@@ -886,6 +1135,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlAddChildList(input_parent input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlAddChild.
+
+  </details>
 
   **C implementation:** [tree.c:2987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2987)
 
@@ -908,6 +1164,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlAddNextSibling(input_cur input_elem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlike #xmlAddChild this function does not merge text nodes.
+
+  If `cur` is an attribute node, it is inserted after attribute
+  `prev`. If the attribute list contains an attribute with a name
+  matching `cur`, the old attribute is destroyed.
+
+  See the notes in #xmlAddChild.
+
+  </details>
+
   **C implementation:** [tree.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2893)
 
   Source: [tree.c:2876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2876) · [tree.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1154)
@@ -929,6 +1198,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlike #xmlAddChild this function does not merge text nodes.
+
+  If `cur` is an attribute node, it is inserted before attribute
+  `next`. If the attribute list contains an attribute with a name
+  matching `cur`, the old attribute is destroyed.
+
+  See the notes in #xmlAddChild.
+
+  </details>
+
   **C implementation:** [tree.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2922)
 
   Source: [tree.c:2905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2905) · [tree.h:1148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1148)
@@ -949,6 +1231,21 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlAddSibling(input_cur input_elem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `cur` is a text node, it may be merged with an adjacent text
+  node and freed. In this case the text node containing the merged
+  content is returned.
+
+  If `cur` is an attribute node, it is appended to the attribute
+  list containing `node`. If the attribute list contains an attribute
+  with a name matching `cur`, the old attribute is destroyed.
+
+  See the notes in #xmlAddChild.
+
+  </details>
 
   **C implementation:** [tree.c:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2953)
 
@@ -972,6 +1269,25 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  References of out-of scope ns-decls are remapped to point to `destDoc`:
+  If `destParent` is given, then nsDef entries on element-nodes are used.
+  If *no* `destParent` is given, then `destDoc->oldNs` entries are used
+  This is the case when you have an unlinked node and just want to move it
+  to the context of.
+
+  If `destParent` is given, it ensures that the tree is namespace
+  wellformed by creating additional ns-decls where needed.
+  Note that, since prefixes of already existent ns-decls can be
+  shadowed by this process, it could break QNames in attribute
+  values or element content.
+
+  NOTE: This function was not intensively tested.
+
+  </details>
 
   **C implementation:** [tree.c:8760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-8760)
 
@@ -1041,6 +1357,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlReconciliateNs(input_doc input_tree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function checks that all the namespaces declared within the given
+  tree are properly declared. This is needed for example after copy or cut
+  and then paste operations. The subtree may still hold pointers to
+  namespace declarations outside the subtree or invalid/masked. As much
+  as possible the function tries to reuse the existing namespaces found in
+  the new environment. If not possible the new namespaces are redeclared
+  on `tree` at the top of the given subtree.
+
+  </details>
+
   **C implementation:** [tree.c:6003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6003)
 
   Source: [tree.c:5989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L5989) · [tree.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1316)
@@ -1061,6 +1390,18 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlReplaceNode(input_old input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is an error if `old` has no parent.
+
+  Unlike #xmlAddChild, this function doesn't merge text nodes or
+  delete duplicate attributes.
+
+  See the notes in #xmlAddChild.
+
+  </details>
 
   **C implementation:** [tree.c:3559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3559)
 
@@ -1084,6 +1425,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlSetListDoc(input_list input_doc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Internal function, see #xmlSetTreeDoc.
+
+  </details>
+
   **C implementation:** [tree.c:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2635)
 
   Source: [tree.c:2623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2623) · [tree.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1173)
@@ -1106,6 +1454,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is an internal function which shouldn't be used. It is
+  invoked by functions like #xmlAddChild, #xmlAddSibling or
+  #xmlReplaceNode. `tree` must be the root node of an unlinked
+  subtree.
+
+  Also copy strings from the old document's dictionary and
+  remove ID attributes from the old ID table.
+
+  </details>
+
   **C implementation:** [tree.c:2587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2587)
 
   Source: [tree.c:2569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L2569) · [tree.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1170)
@@ -1123,6 +1484,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlUnlinkNode(input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The node is not freed. Unless it is reinserted, it must be managed
+  manually and freed eventually by calling #xmlFreeNode.
+
+  </details>
 
   **C implementation:** [tree.c:3518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3518)
 
@@ -1168,6 +1537,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlBufContent(input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get pointer into buffer content.
+
+  </details>
+
   **C implementation:** [buf.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-362)
 
   Source: [buf.c:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L355) · [tree.h:1560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1560)
@@ -1187,6 +1563,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Entity references are substituted.
+
+  </details>
 
   **C implementation:** [tree.c:5204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5204)
 
@@ -1245,6 +1628,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Builds the QName `prefix:ncname` in `memory` if there is enough space
+  and prefix is not NULL nor empty, otherwise allocate a new string.
+  If prefix is NULL or empty it returns ncname.
+
+  </details>
+
   **C implementation:** [tree.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-169)
 
   Source: [tree.c:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L154) · [tree.h:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L957)
@@ -1264,6 +1656,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlGetBufferAllocationScheme()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Allocation schemes were removed.
+
+  </details>
 
   **C implementation:** [buf.c:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-642)
 
@@ -1285,6 +1684,23 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlGetNoNsProp(input_node input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Entities are substituted. The returned value must be freed by the
+  caller.
+
+  This function looks in DTD attribute declarations for \#FIXED or
+  default declaration values.
+
+  This function is similar to #xmlGetProp except it will accept only
+  an attribute in no namespace.
+
+  NOTE: This function doesn't allow to distinguish malloc failures from
+  missing attributes. It's more robust to use #xmlNodeGetAttrValue.
+
+  </details>
 
   **C implementation:** [tree.c:6424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6424)
 
@@ -1329,6 +1745,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlGetNsList(input_doc input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use #xmlGetNsListSafe for better error reporting.
+
+  </details>
+
   **C implementation:** [tree.c:5590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5590)
 
   Source: [tree.c:5578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L5578) · [tree.h:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1191)
@@ -1366,6 +1789,23 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The attribute has to match the specified namespace. A namespace of
+  NULL means that the attribute must have no namespace.
+
+  Entities are substituted. The returned value must be freed by the
+  caller.
+
+  This function looks in DTD attribute declaration for \#FIXED or
+  default declaration values.
+
+  NOTE: This function doesn't allow to distinguish malloc failures from
+  missing attributes. It's more robust to use #xmlNodeGetAttrValue.
+
+  </details>
+
   **C implementation:** [tree.c:6455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6455)
 
   Source: [tree.c:6433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6433) · [tree.h:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1233)
@@ -1386,6 +1826,23 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlGetProp(input_node input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Entities are substituted. The returned value must be freed by the
+  caller.
+
+  This function looks in DTD attribute declarations for \#FIXED or
+  default declaration values.
+
+  NOTE: This function is ignores namespaces. Use #xmlGetNsProp or
+  #xmlGetNoNsProp for namespace aware processing.
+
+  NOTE: This function doesn't allow to distinguish malloc failures from
+  missing attributes.
+
+  </details>
 
   **C implementation:** [tree.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6394)
 
@@ -1409,6 +1866,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The attribute has to match the specified namespace. A namespace of
+  NULL means that the attribute must have no namespace.
+
+  This function also looks in DTD attribute declaration for \#FIXED or
+  default declaration values.
+
+  </details>
+
   **C implementation:** [tree.c:6331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6331)
 
   Source: [tree.c:6314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6314) · [tree.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1229)
@@ -1430,6 +1898,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlHasProp(input_node input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function also looks in DTD attribute declaration for \#FIXED or
+  default declaration values.
+
+  </details>
 
   **C implementation:** [tree.c:6277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6277)
 
@@ -1471,6 +1947,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNodeAddContent(input_cur input_content)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: In contrast to #xmlNodeSetContent, `content` is supposed
+  to be raw text, so unescaped XML special chars are allowed, entity
+  references are not supported.
+
+  This doesn't work on attributes before version 2.15.
+
+  </details>
+
   **C implementation:** [tree.c:5468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5468)
 
   Source: [tree.c:5454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L5454) · [tree.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1259)
@@ -1503,6 +1990,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: In contrast to #xmlNodeSetContentLen, `content` is supposed
+  to be raw text, so unescaped XML special chars are allowed, entity
+  references are not supported.
+
+  This doesn't work on attributes before version 2.15.
+
+  </details>
+
   **C implementation:** [tree.c:5419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5419)
 
   Source: [tree.c:5404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L5404) · [tree.h:1262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1262)
@@ -1522,6 +2020,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Entity references are substituted.
+
+  </details>
 
   **C implementation:** [tree.c:5111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5111)
 
@@ -1565,6 +2070,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [tree.c:4982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4982)
 
   Source: [tree.c:4965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4965) · [tree.h:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1286)
@@ -1585,6 +2097,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNodeGetContent(input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Entity references are substituted.
+
+  It's up to the caller to free the result with #xmlFree.
+
+  </details>
 
   **C implementation:** [tree.c:5257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5257)
 
@@ -1607,6 +2128,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNodeGetLang(input_cur)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Look up the value of the `xml:lang` attribute or the one carried
+  by the nearest ancestor.
+
+  </details>
+
   **C implementation:** [tree.c:4771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4771)
 
   Source: [tree.c:4760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4760) · [tree.h:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1276)
@@ -1626,6 +2155,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Look up the value of the `xml:space` attribute or the one carried
+  by the nearest ancestor.
+
+  </details>
 
   **C implementation:** [tree.c:4837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4837)
 
@@ -1686,6 +2223,25 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNodeSetContent(input_cur input_content)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sets the raw text content of text, CDATA, comment or PI nodes.
+
+  For element and attribute nodes, removes all children and
+  replaces them by parsing `content` which is expected to be a
+  valid XML attribute value possibly containing character and
+  entity references. Syntax errors and references to undeclared
+  entities are ignored silently. Unfortunately, there isn't an
+  API to pass raw content directly. An inefficient work-around
+  is to escape the content with #xmlEncodeSpecialChars before
+  passing it. A better trick is clearing the old content
+  with `xmlNodeSetContent(node, NULL)` first and then calling
+  `xmlNodeAddContent(node, content)`. Unlike this function,
+  #xmlNodeAddContent accepts raw text.
+
+  </details>
 
   **C implementation:** [tree.c:5387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5387)
 
@@ -1785,6 +2341,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNormalizeWindowsPath(input_path)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This never really worked.
+
+  </details>
+
   **C implementation:** [xmlIO.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-620)
 
   Source: [xmlIO.c:613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L613) · [xmlIO.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L333)
@@ -1805,6 +2368,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlRemoveProp(input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlink and free an attribute including all children.
+
+  Note this doesn't work for namespace declarations.
+
+  The attribute must have a non-NULL parent pointer.
+
+  </details>
 
   **C implementation:** [tree.c:1714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1714)
 
@@ -1896,6 +2470,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The namespace must be in scope.
+
+  </details>
+
   **C implementation:** [tree.c:6556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6556)
 
   Source: [tree.c:6544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6544) · [tree.h:1210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1210)
@@ -1915,6 +2496,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlSetProp(input_node input_name input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set (or reset) an element's attribute. If `name` has a prefix,
+  the corresponding namespace will be used. It is an error if
+  there's no such binding for the prefix in scope.
+
+  </details>
 
   **C implementation:** [tree.c:6516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6516)
 
@@ -1937,6 +2527,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlSplitQName2(input_name input_prefix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function doesn't report malloc failures.
+
+  [NS 5] QName ::= (Prefix ':')? LocalPart
+
+  [NS 6] Prefix ::= NCName
+
+  [NS 7] LocalPart ::= NCName
+
+  </details>
 
   **C implementation:** [tree.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-220)
 
@@ -1979,6 +2582,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlTextConcat(input_node input_content input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `len` is -1, the string length will be calculated.
+
+  </details>
 
   **C implementation:** [tree.c:6664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6664)
 
@@ -2108,6 +2718,17 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlBufShrink(input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE that the return value differs from #xmlBufferShrink
+  as it will return 0 on error instead of -1 due to size_t being
+  used as the return type.
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [buf.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-245)
 
   Source: [buf.c:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L231) · [tree.h:1567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1567)
@@ -2148,6 +2769,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `len` is -1, `str` is assumed to be zero-terminated.
+
+  </details>
+
   **C implementation:** [buf.c:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-995)
 
   Source: [buf.c:984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L984) · [tree.h:1518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1518)
@@ -2167,6 +2795,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `len` is -1, `str` is assumed to be zero-terminated.
+
+  </details>
 
   **C implementation:** [buf.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-1026)
 
@@ -2228,6 +2863,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlBufferCreate()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The default initial size is 256.
+
+  </details>
+
   **C implementation:** [buf.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-654)
 
   Source: [buf.c:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L646) · [tree.h:1502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1502)
@@ -2280,6 +2922,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The memory must be zero-terminated and not be modified for the
+  lifetime of the buffer. A static buffer can't be grown, modified or
+  detached, but it can be shrunk.
+
+  </details>
+
   **C implementation:** [buf.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-758)
 
   Source: [buf.c:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L746) · [tree.h:1506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1506)
@@ -2299,6 +2950,16 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlBufferDetach(input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the contents of the buffer as an `xmlChar` string,
+  clearing the buffer.
+
+  This doesn't work with static buffers as they can't be reset.
+
+  </details>
 
   **C implementation:** [buf.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-724)
 
@@ -2356,6 +3017,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlBufferGrow(input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [buf.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-865)
 
   Source: [buf.c:855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L855) · [tree.h:1537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1537)
@@ -2396,6 +3064,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlBufferResize(input_buf input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [buf.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-971)
 
   Source: [buf.c:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L961) · [tree.h:1510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1510)
@@ -2415,6 +3090,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlBufferShrink(input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [buf.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-835)
 
@@ -2452,6 +3134,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlBufferWriteChar(input_buf input_string)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Same as #xmlBufferCCat.
+
+  </details>
+
   **C implementation:** [buf.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-1114)
 
   Source: [buf.c:1105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/buf.c#L1105) · [tree.h:1554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1554)
@@ -2469,6 +3158,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Append a string quoted with single or double quotes. If the
+  string contains both single and double quotes, double quotes
+  are escaped with `"`.
+
+  </details>
 
   **C implementation:** [buf.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-1129)
 
@@ -2491,6 +3189,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlChildElementCount(input_parent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Count the number of child nodes which are elements.
+
+  Note that entity references are not expanded.
+
+  </details>
+
   **C implementation:** [tree.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3162)
 
   Source: [tree.c:3152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L3152) · [tree.h:1462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1462)
@@ -2512,6 +3219,18 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a DTD node.
+
+  If a document is provided and it already has an internal subset,
+  the existing DTD object is returned without creating a new object.
+  If the document has no internal subset, it will be set to the
+  created DTD.
+
+  </details>
+
   **C implementation:** [tree.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-721)
 
   Source: [tree.c:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L705) · [tree.h:968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L968)
@@ -2531,6 +3250,14 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check the document for potential content problems, and output
+  the errors to `output`
+
+  </details>
 
   **C implementation:** [debugXML.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1509)
 
@@ -2552,6 +3279,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlDeregisterNodeDefault(input_func)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: don't use
+
+  </details>
+
   **C implementation:** [tree.c:8900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-8900)
 
   Source: [tree.c:8891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L8891) · [tree.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1482)
@@ -2571,6 +3305,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `extended` is 0, make a shallow copy.
+
+  If `extended` is 1, make a deep copy (properties, namespaces
+  and children when applicable).
+
+  If `extended` is 2, make a shallow copy including properties and
+  namespaces of elements.
+
+  </details>
 
   **C implementation:** [tree.c:4170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4170)
 
@@ -2613,6 +3360,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlDocGetRootElement(input_doc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Searches the document's children for the root element. The first
+  child is not necessarily the root element, but could also be a
+  DTD, comment or PI.
+
+  </details>
+
   **C implementation:** [tree.c:4674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4674)
 
   Source: [tree.c:4663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4663) · [tree.h:1121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1121)
@@ -2634,6 +3390,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlDocSetRootElement(input_doc input_root)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `root` is NULL no action is taken. To remove a node from a
+  document, use #xmlUnlinkNode instead.
+
+  Set the root element of the document (`doc->children` is a list
+  containing possibly comments, PIs, etc ...).
+
+  `root` must be an element node. It is unlinked before insertion.
+
+  </details>
+
   **C implementation:** [tree.c:4702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4702)
 
   Source: [tree.c:4687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4687) · [tree.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1129)
@@ -2653,6 +3422,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlFirstElementChild(input_parent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that entity references are not expanded.
+
+  </details>
 
   **C implementation:** [tree.c:3196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3196)
 
@@ -2674,6 +3450,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlGetCompressMode()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlGetDocCompressMode
+
+  </details>
+
   **C implementation:** [tree.c:6713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6713)
 
   Source: [tree.c:6705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6705) · [tree.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1424)
@@ -2693,6 +3476,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlGetDocCompressMode(input_doc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the compression level of a document, ZLIB based.
+
+  </details>
 
   **C implementation:** [tree.c:6684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6684)
 
@@ -2754,6 +3544,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlGetLineNo(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get line number of `node`. Try to work around the limitation of
+  line numbers being stored as 16 bits ints. Requires xmlParserOption
+  XML_PARSE_BIG_LINES to be set when parsing.
+
+  </details>
+
   **C implementation:** [tree.c:4445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4445)
 
   Source: [tree.c:4436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L4436) · [tree.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1113)
@@ -2794,6 +3593,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Try to find if the document correspond to an XHTML DTD
+
+  </details>
+
   **C implementation:** [tree.c:8851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-8851)
 
   Source: [tree.c:8843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L8843) · [tree.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1407)
@@ -2814,6 +3620,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlLastElementChild(input_parent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that entity references are not expanded.
+
+  </details>
+
   **C implementation:** [tree.c:3229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3229)
 
   Source: [tree.c:3220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L3220) · [tree.h:1473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1473)
@@ -2833,6 +3646,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlLinkGetData(input_lk)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See Returns.
+
+  </details>
 
   **C implementation:** [list.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-545)
 
@@ -2911,6 +3731,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlListCreate(input_deallocator input_compare)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new list
+
+  </details>
 
   **C implementation:** [list.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-175)
 
@@ -3182,6 +4009,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlListReverse(input_l)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Reverse the order of the elements in the list
+
+  </details>
+
   **C implementation:** [list.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-558)
 
   Source: [list.c:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/list.c#L552) · [list.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/list.h#L113)
@@ -3239,6 +4073,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlListSearch(input_l input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Search the list for an existing value of `data`
+
+  </details>
 
   **C implementation:** [list.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-213)
 
@@ -3316,6 +4157,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNextElementSibling(input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that entity references are not expanded.
+
+  </details>
+
   **C implementation:** [tree.c:3296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3296)
 
   Source: [tree.c:3287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L3287) · [tree.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1469)
@@ -3336,6 +4184,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The attribute has to match the specified namespace. A namespace of
+  NULL means that the attribute must have no namespace.
+
+  Entities are substituted. The returned value must be freed by the
+  caller.
+
+  since: 2.13.0
+
+  </details>
 
   **C implementation:** [tree.c:6355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6355)
 
@@ -3373,6 +4234,19 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `inLine` is true, entity references will be substituted.
+  Otherwise, entity references will be kept and special characters
+  like `&` as well as non-ASCII chars will be escaped. See
+  #xmlEncodeEntitiesReentrant for details. If `list` is the child
+  of an attribute, escaping rules apply are adjusted.
+
+  See #xmlNodeListGetRawString for an alternative option.
+
+  </details>
+
   **C implementation:** [tree.c:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1373)
 
   Source: [tree.c:1355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1355) · [tree.h:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1244)
@@ -3392,6 +4266,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlPreviousElementSibling(input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that entity references are not expanded.
+
+  </details>
 
   **C implementation:** [tree.c:3262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3262)
 
@@ -3413,6 +4294,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlRegisterNodeDefault(input_func)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: don't use
+
+  </details>
+
   **C implementation:** [tree.c:8882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-8882)
 
   Source: [tree.c:8873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L8873) · [tree.h:1479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1479)
@@ -3431,6 +4319,15 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlSetCompressMode(input_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlSetDocCompressMode
+
+  Correct values: 0 (uncompressed) to 9 (max compression)
+
+  </details>
+
   **C implementation:** [tree.c:6728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6728)
 
   Source: [tree.c:6718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L6718) · [tree.h:1427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1427)
@@ -3448,6 +4345,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Correct values: 0 (uncompressed) to 9 (max compression)
+
+  </details>
 
   **C implementation:** [tree.c:6698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6698)
 
@@ -3469,6 +4373,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   document\xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This feature will be removed.
+
+  </details>
+
   **C implementation:** [globals.c:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1093)
 
   Source: [globals.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L1084) · [tree.h:1488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1488)
@@ -3488,6 +4399,13 @@ The tree connects documents, elements, text and attributes. Create, attach, copy
   ```lm2
   document\xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This feature will be removed.
+
+  </details>
 
   **C implementation:** [globals.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1070)
 

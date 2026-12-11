@@ -35,6 +35,8 @@ CharsetNumber:
 <a id="method-capi_d21de8e81c08d6f6"></a>
 ## `parserutils_buffer_append`
 
+Добавить данные в buffer memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -48,8 +50,6 @@ CharsetNumber:
 ```c
 parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , const uint8_t * data , size_t len )
 ```
-
-Добавить данные в buffer memory
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -99,6 +99,8 @@ parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , siz
 <a id="method-capi_a69a57eb940bae13"></a>
 ## `parserutils_buffer_create`
 
+Создать buffer memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -110,8 +112,6 @@ parserutils_error parserutils_buffer_appendv ( parserutils_buffer * buffer , siz
 ```c
 parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
 ```
-
-Создать buffer memory
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter, PARSERUTILS_NOMEM при нехватке memory.
 
@@ -131,6 +131,8 @@ text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
 <a id="method-capi_b619cbe29f2671f5"></a>
 ## `parserutils_buffer_destroy`
 
+Уничтожить buffer memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -142,8 +144,6 @@ text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
 ```c
 parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
 ```
-
-Уничтожить buffer memory
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -163,6 +163,8 @@ text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
 <a id="method-capi_10d0a5d1797e2861"></a>
 ## `parserutils_buffer_discard`
 
+Отбросить раздел buffer memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -176,8 +178,6 @@ text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
 ```c
 parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , size_t offset , size_t len )
 ```
-
-Отбросить раздел buffer memory
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -197,6 +197,8 @@ text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset
 <a id="method-capi_cb8a4a9f70641602"></a>
 ## `parserutils_buffer_grow`
 
+Расширить объем пространства, выделенного для buffer memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -208,8 +210,6 @@ text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset
 ```c
 parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
 ```
-
-Расширить объем пространства, выделенного для buffer memory.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -229,6 +229,8 @@ text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
 <a id="method-capi_acf24a41f17c67d9"></a>
 ## `parserutils_buffer_insert`
 
+Вставка данных в buffer memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -243,8 +245,6 @@ text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
 ```c
 parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size_t offset , const uint8_t * data , size_t len )
 ```
-
-Вставка данных в buffer memory
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -294,6 +294,8 @@ text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 <a id="method-capi_04c781057d8334f5"></a>
 ## `parserutils_charset_codec_create`
 
+Создайте кодек кодировки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -306,8 +308,6 @@ text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 ```c
 parserutils_error parserutils_charset_codec_create ( const char * charset , parserutils_charset_codec * * codec )
 ```
-
-Создайте кодек кодировки
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory, PARSERUTILS_BADENCODING при неподдерживаемой кодировке
 
@@ -327,6 +327,8 @@ text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input
 <a id="method-capi_c049d180df59dd7c"></a>
 ## `parserutils_charset_codec_decode`
 
+Декодируйте фрагмент данных в кодировке кодека в UCS-4.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -342,8 +344,6 @@ text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input
 ```c
 parserutils_error parserutils_charset_codec_decode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
 ```
-
-Декодируйте фрагмент данных в кодировке кодека в UCS-4.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -367,6 +367,8 @@ text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_s
 <a id="method-capi_debcb3d5f7419d5a"></a>
 ## `parserutils_charset_codec_destroy`
 
+Уничтожить кодек кодировки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -378,8 +380,6 @@ text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_s
 ```c
 parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec * codec )
 ```
-
-Уничтожить кодек кодировки
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -399,6 +399,8 @@ text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
 <a id="method-capi_7bd8f79ee87a27f5"></a>
 ## `parserutils_charset_codec_encode`
 
+Закодируйте фрагмент данных UCS-4  в кодировку кодека.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -414,8 +416,6 @@ text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
 ```c
 parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
 ```
-
-Закодируйте фрагмент данных UCS-4  в кодировку кодека.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -437,6 +437,8 @@ text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_s
 <a id="method-capi_4ddda6200d64308c"></a>
 ## `parserutils_charset_codec_reset`
 
+Сбросить кодек кодировки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -449,10 +451,6 @@ text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_s
 parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * codec )
 ```
 
-Сбросить кодек кодировки
-
-Очистить состояние кодировки кодека кодировки
-
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
 **Форма вызова [`parserutils_charset_codec_reset`](../text.lm2#L10797):**
@@ -460,6 +458,13 @@ parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Очистить состояние кодировки кодека кодировки
+
+</details>
 
 **Реализация C:** [codec.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-182)
 
@@ -470,6 +475,8 @@ text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
 
 <a id="method-capi_ef302159dd710cef"></a>
 ## `parserutils_charset_codec_setopt`
+
+Настройте кодек кодировки
 
 ### Аргументы
 
@@ -484,8 +491,6 @@ text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
 ```c
 parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec * codec , parserutils_charset_codec_opttype type , parserutils_charset_codec_optparams * params )
 ```
-
-Настройте кодек кодировки
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -505,6 +510,8 @@ text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_t
 <a id="method-capi_3cad491b1a01facf"></a>
 ## `parserutils_charset_mibenum_from_name`
 
+Преобразование псевдонима кодировки в значение перечисления MIB.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -518,10 +525,6 @@ text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_t
 uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len )
 ```
 
-Преобразование псевдонима кодировки в значение перечисления MIB.
-
-Получите значение перечисления MIB, присвоенное имени кодировки.
-
 **Результат:** Значение перечисления MIB или 0, если не найдено.
 
 **Форма вызова [`parserutils_charset_mibenum_from_name`](../text.lm2#L10116):**
@@ -529,6 +532,13 @@ uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получите значение перечисления MIB, присвоенное имени кодировки.
+
+</details>
 
 **Реализация C:** [aliases.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-107)
 
@@ -539,6 +549,8 @@ text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias in
 
 <a id="method-capi_cdf1f7738e4412c0"></a>
 ## `parserutils_charset_mibenum_is_unicode`
+
+Определите, представляет ли значение перечисления MIB вариант Юникода.
 
 ### Аргументы
 
@@ -552,10 +564,6 @@ text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias in
 bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
 ```
 
-Определите, представляет ли значение перечисления MIB вариант Юникода.
-
-Определить, является ли parserutils_charset Unicode
-
 **Результат:** true, если вариант Unicode, и false в противном случае
 
 **Форма вызова [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10893):**
@@ -563,6 +571,13 @@ bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Определить, является ли parserutils_charset Unicode
+
+</details>
 
 **Реализация C:** [aliases.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-147)
 
@@ -573,6 +588,8 @@ text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum
 
 <a id="method-capi_6840abf2d887854c"></a>
 ## `parserutils_charset_mibenum_to_name`
+
+Преобразование значения перечисления MIB в псевдоним кодировки.
 
 ### Аргументы
 
@@ -585,10 +602,6 @@ text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum
 ```c
 const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
 ```
-
-Преобразование значения перечисления MIB в псевдоним кодировки.
-
-Получите каноническое имя кодировки из перечисления MIB.
 
 **Результат:** pointer на каноническое имя или NULL, если не найден.
 
@@ -610,6 +623,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получите каноническое имя кодировки из перечисления MIB.
+
+</details>
+
 **Реализация C:** [aliases.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-127)
 
 Источник: [aliases.c:121](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L121) · [mibenum.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L24) · [mibenum.h:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L25)
@@ -619,6 +639,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_93f153b163b8b053"></a>
 ## `parserutils_charset_utf16_char_byte_length`
+
+Вычислить длину (в byte) символа UTF-16 .
 
 ### Аргументы
 
@@ -632,8 +654,6 @@ int: hasAddress address != 0
 ```c
 parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s , size_t * len )
 ```
-
-Вычислить длину (в byte) символа UTF-16 .
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -653,6 +673,8 @@ text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s i
 <a id="method-capi_26c262fad9d07c2d"></a>
 ## `parserutils_charset_utf16_from_ucs4`
 
+Преобразование одного символа UCS-4  в последовательность UTF-16 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -666,8 +688,6 @@ text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s i
 ```c
 parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t * s , size_t * len )
 ```
-
-Преобразование одного символа UCS-4  в последовательность UTF-16 .
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -687,6 +707,8 @@ text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input
 <a id="method-capi_4dea5386af0e80ae"></a>
 ## `parserutils_charset_utf16_length`
 
+Вычислить длину (в символах) ограниченной string UTF-16
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -700,8 +722,6 @@ text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input
 ```c
 parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t max , size_t * len )
 ```
-
-Вычислить длину (в символах) ограниченной string UTF-16
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -721,6 +741,8 @@ text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max i
 <a id="method-capi_160b021ed14ce03c"></a>
 ## `parserutils_charset_utf16_next`
 
+Найти следующую легальную string UTF-16 char in.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -735,8 +757,6 @@ text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max i
 ```c
 parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
 ```
-
-Найти следующую легальную string UTF-16 char in.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -756,6 +776,8 @@ text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len inp
 <a id="method-capi_0452c044155478b6"></a>
 ## `parserutils_charset_utf16_next_paranoid`
 
+Найти следующую легальную string UTF-16 char in.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -770,8 +792,6 @@ text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len inp
 ```c
 parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
 ```
-
-Найти следующую легальную string UTF-16 char in.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -791,6 +811,8 @@ text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s inpu
 <a id="method-capi_d47d8579e47d8dd3"></a>
 ## `parserutils_charset_utf16_prev`
 
+Найти предыдущую легальную string UTF-16 char in.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -804,8 +826,6 @@ text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s inpu
 ```c
 parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
 ```
-
-Найти предыдущую легальную string UTF-16 char in.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -825,6 +845,8 @@ text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off inp
 <a id="method-capi_f463b7e3aae915c8"></a>
 ## `parserutils_charset_utf16_to_ucs4`
 
+Преобразование последовательности UTF-16  в один символ UCS-4 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -839,8 +861,6 @@ text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off inp
 ```c
 parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
 ```
-
-Преобразование последовательности UTF-16  в один символ UCS-4 .
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -860,6 +880,8 @@ text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len 
 <a id="method-capi_1463e704c4b4154e"></a>
 ## `parserutils_charset_utf8_char_byte_length`
 
+Вычислить длину (в byte) символа UTF-8 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -872,8 +894,6 @@ text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len 
 ```c
 parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s , size_t * len )
 ```
-
-Вычислить длину (в byte) символа UTF-8 .
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -893,6 +913,8 @@ text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s in
 <a id="method-capi_adc30cec288227d4"></a>
 ## `parserutils_charset_utf8_from_ucs4`
 
+Преобразование одного символа UCS-4  в многобайтовую последовательность UTF-8 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -907,10 +929,6 @@ text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s in
 parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t * * s , size_t * len )
 ```
 
-Преобразование одного символа UCS-4  в многобайтовую последовательность UTF-8 .
-
-Кодирование значений UCS вне плоскости UTF-16  было удалено из RFC3629. Однако эта function соответствует RFC2279.
-
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
 **Форма вызова [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10636):**
@@ -918,6 +936,13 @@ parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t *
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Кодирование значений UCS вне плоскости UTF-16  было удалено из RFC3629. Однако эта function соответствует RFC2279.
+
+</details>
 
 **Реализация C:** [utf8.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-72)
 
@@ -928,6 +953,8 @@ text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_
 
 <a id="method-capi_2dff577fc7fcdab5"></a>
 ## `parserutils_charset_utf8_length`
+
+Вычислить длину (в символах) ограниченной string UTF-8
 
 ### Аргументы
 
@@ -942,8 +969,6 @@ text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_
 ```c
 parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t max , size_t * len )
 ```
-
-Вычислить длину (в символах) ограниченной string UTF-8
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -963,6 +988,8 @@ text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max in
 <a id="method-capi_2ae203aaf4047d5e"></a>
 ## `parserutils_charset_utf8_next`
 
+Найти следующую легальную string UTF-8 char in.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -977,8 +1004,6 @@ text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max in
 ```c
 parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
 ```
-
-Найти следующую легальную string UTF-8 char in.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -998,6 +1023,8 @@ text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len inpu
 <a id="method-capi_8dd06372deeb00e9"></a>
 ## `parserutils_charset_utf8_next_paranoid`
 
+Найти следующую легальную string UTF-8 char in.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1012,8 +1039,6 @@ text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len inpu
 ```c
 parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
 ```
-
-Найти следующую легальную string UTF-8 char in.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1033,6 +1058,8 @@ text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input
 <a id="method-capi_a13930b2a05273c6"></a>
 ## `parserutils_charset_utf8_prev`
 
+Найти предыдущую легальную string UTF-8 char in.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1046,8 +1073,6 @@ text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input
 ```c
 parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
 ```
-
-Найти предыдущую легальную string UTF-8 char in.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1067,6 +1092,8 @@ text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off inpu
 <a id="method-capi_cd9cb5717e85bcd9"></a>
 ## `parserutils_charset_utf8_to_ucs4`
 
+Преобразование многобайтовой последовательности UTF-8  в один символ UCS-4 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1082,10 +1109,6 @@ text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off inpu
 parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
 ```
 
-Преобразование многобайтовой последовательности UTF-8  в один символ UCS-4 .
-
-Кодирование значений UCS вне плоскости UTF-16  было удалено из RFC3629. Однако эта function соответствует RFC2279.
-
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
 **Форма вызова [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L10225):**
@@ -1093,6 +1116,13 @@ parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t 
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Кодирование значений UCS вне плоскости UTF-16  было удалено из RFC3629. Однако эта function соответствует RFC2279.
+
+</details>
 
 **Реализация C:** [utf8.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-51)
 
@@ -1103,6 +1133,8 @@ text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len i
 
 <a id="method-capi_99e3cf4a3252993f"></a>
 ## `parserutils_error_from_string`
+
+Преобразование string в значение ошибки parserutils
 
 ### Аргументы
 
@@ -1117,10 +1149,6 @@ text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len i
 parserutils_error parserutils_error_from_string ( const char * str , size_t len )
 ```
 
-Преобразование string в значение ошибки parserutils
-
-Преобразование строкового представления имени ошибки в error code parserutils.
-
 **Результат:** error code или PARSERUTILS_OK, если неизвестен.
 
 **Форма вызова [`parserutils_error_from_string`](../text.lm2#L10129):**
@@ -1128,6 +1156,13 @@ parserutils_error parserutils_error_from_string ( const char * str , size_t len 
 ```lm2
 text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразование строкового представления имени ошибки в error code parserutils.
+
+</details>
 
 **Реализация C:** [errors.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-59)
 
@@ -1138,6 +1173,8 @@ text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 
 <a id="method-capi_63e55d793af8587b"></a>
 ## `parserutils_error_to_string`
+
+Преобразование значения ошибки parserutils в string
 
 ### Аргументы
 
@@ -1151,10 +1188,6 @@ text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 const char * parserutils_error_to_string ( parserutils_error error )
 ```
 
-Преобразование значения ошибки parserutils в string
-
-Преобразование error code parserutils в string
-
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
 **Форма вызова [`parserutils_error_to_string`](../text.lm2#L10724):**
@@ -1162,6 +1195,13 @@ const char * parserutils_error_to_string ( parserutils_error error )
 ```lm2
 text\unicode\libparserutils\parserutils_error_to_string(input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразование error code parserutils в string
+
+</details>
 
 **Реализация C:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
@@ -1173,6 +1213,8 @@ text\unicode\libparserutils\parserutils_error_to_string(input_error)
 <a id="method-capi_2c34957c0bb6eecd"></a>
 ## `parserutils_inputstream_advance`
 
+Переместить текущую позицию stream
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1183,8 +1225,6 @@ text\unicode\libparserutils\parserutils_error_to_string(input_error)
 ```c
 static inline void parserutils_inputstream_advance ( parserutils_inputstream * stream , size_t bytes )
 ```
-
-Переместить текущую позицию stream
 
 **Нативный результат:** `void`.
 
@@ -1204,6 +1244,8 @@ text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_b
 <a id="method-capi_7942889af8a252d3"></a>
 ## `parserutils_inputstream_append`
 
+Добавить данные во input stream
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1217,8 +1259,6 @@ text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_b
 ```c
 parserutils_error parserutils_inputstream_append ( parserutils_inputstream * stream , const uint8_t * data , size_t len )
 ```
-
-Добавить данные во input stream
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1238,6 +1278,8 @@ text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_da
 <a id="method-capi_b0ea4f7728cf491e"></a>
 ## `parserutils_inputstream_change_charset`
 
+Изменить кодировку документа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1252,10 +1294,6 @@ text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_da
 parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstream * stream , const char * enc , uint32_t source )
 ```
 
-Изменить кодировку документа
-
-Измените исходную кодировку input stream
-
 **Результат:** PARSERUTILS_OK в случае успеха, PARSERUTILS_BADPARM в случае неверных parameter, PARSERUTILS_INVALID, если вызывается после чтения данных из stream, PARSERUTILS_BADENCODING, если кодировка не поддерживается, PARSERUTILS_NOMEM в случае исчерпания memory.
 
 **Форма вызова [`parserutils_inputstream_change_charset`](../text.lm2#L10443):**
@@ -1263,6 +1301,13 @@ parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstre
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Измените исходную кодировку input stream
+
+</details>
 
 **Реализация C:** [inputstream.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-321)
 
@@ -1273,6 +1318,8 @@ text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream 
 
 <a id="method-capi_4df13508fa7c1813"></a>
 ## `parserutils_inputstream_create`
+
+Создать input stream
 
 ### Аргументы
 
@@ -1288,8 +1335,6 @@ text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream 
 ```c
 parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t encsrc , parserutils_charset_detect_func csdetect , parserutils_inputstream * * stream )
 ```
-
-Создать input stream
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory, PARSERUTILS_BADENCODING при неподдерживаемой кодировке
 
@@ -1311,6 +1356,8 @@ text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsr
 <a id="method-capi_9cf443765e870cef"></a>
 ## `parserutils_inputstream_destroy`
 
+Уничтожить input stream
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1322,8 +1369,6 @@ text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsr
 ```c
 parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * stream )
 ```
-
-Уничтожить input stream
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1343,6 +1388,8 @@ text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
 <a id="method-capi_935aadb691a208c5"></a>
 ## `parserutils_inputstream_insert`
 
+Вставить данные в stream в текущем местоположении
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1356,8 +1403,6 @@ text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
 ```c
 parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * stream , const uint8_t * data , size_t len )
 ```
-
-Вставить данные в stream в текущем местоположении
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1377,6 +1422,8 @@ text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_da
 <a id="method-capi_4a25dca357aa3913"></a>
 ## `parserutils_inputstream_peek`
 
+Посмотрите на символ в stream, который начинается со offset byte от курсора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1391,8 +1438,6 @@ text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_da
 ```c
 static inline parserutils_error parserutils_inputstream_peek ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
 ```
-
-Посмотрите на символ в stream, который начинается со offset byte от курсора.
 
 **Результат:** PARSERUTILS_OK — при успехе,
 _NEEDDATA — при достижении конца доступных входных данных,
@@ -1419,6 +1464,8 @@ text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offs
 <a id="method-capi_b79a2aa160f8aa4c"></a>
 ## `parserutils_inputstream_peek_slow`
 
+Медленная форма css_inputstream_peek.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1433,10 +1480,6 @@ text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offs
 ```c
 parserutils_error parserutils_inputstream_peek_slow ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
 ```
-
-Медленная форма css_inputstream_peek.
-
-Посмотрите на символ в stream, который начинается со offset byte от курсора (медленная версия).
 
 **Результат:** PARSERUTILS_OK — при успехе,
 _NEEDDATA — при достижении конца доступных входных данных,
@@ -1453,6 +1496,13 @@ _BADPARM — при неверных parameter.
 text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Посмотрите на символ в stream, который начинается со offset byte от курсора (медленная версия).
+
+</details>
+
 **Реализация C:** [inputstream.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-232)
 
 Источник: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L211) · [inputstream.h:65](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L65) · [inputstream.h:66](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L66)
@@ -1462,6 +1512,8 @@ text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input
 
 <a id="method-capi_b4999d551a756095"></a>
 ## `parserutils_inputstream_read_charset`
+
+Прочитать кодировку документа
 
 ### Аргументы
 
@@ -1476,10 +1528,6 @@ text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input
 const char * parserutils_inputstream_read_charset ( parserutils_inputstream * stream , uint32_t * source )
 ```
 
-Прочитать кодировку документа
-
-Прочитайте исходную кодировку input stream.
-
 **Результат:** pointer на имя кодировки (постоянный; не освобождать)
 
 **Форма вызова [`parserutils_inputstream_read_charset`](../text.lm2#L10482):**
@@ -1487,6 +1535,13 @@ const char * parserutils_inputstream_read_charset ( parserutils_inputstream * st
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Прочитайте исходную кодировку input stream.
+
+</details>
 
 **Реализация C:** [inputstream.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-292)
 
@@ -1497,6 +1552,8 @@ text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream in
 
 <a id="method-capi_9ff3080f9aa1aa5d"></a>
 ## `parserutils_stack_create`
+
+Создать stack
 
 ### Аргументы
 
@@ -1511,8 +1568,6 @@ text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream in
 ```c
 parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_size , parserutils_stack * * stack )
 ```
-
-Создать stack
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неправильных parameter PARSERUTILS_NOMEM при нехватке memory
 
@@ -1532,6 +1587,8 @@ text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk
 <a id="method-capi_ef8677069caf987b"></a>
 ## `parserutils_stack_destroy`
 
+Уничтожить instance stack
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1543,8 +1600,6 @@ text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk
 ```c
 parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
 ```
-
-Уничтожить instance stack
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1564,6 +1619,8 @@ text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
 <a id="method-capi_911edf4d67cb15ec"></a>
 ## `parserutils_stack_get_current`
 
+Получить pointer на текущий элемент в stack
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1575,8 +1632,6 @@ text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
 ```c
 void * parserutils_stack_get_current ( parserutils_stack * stack )
 ```
-
-Получить pointer на текущий элемент в stack
 
 **Результат:** pointer на элемент в stack или NULL, если его нет.
 
@@ -1596,6 +1651,8 @@ text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
 <a id="method-capi_62acb99751c38669"></a>
 ## `parserutils_stack_pop`
 
+Вытащить элемент из stack
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1608,8 +1665,6 @@ text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
 ```c
 parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * item )
 ```
-
-Вытащить элемент из stack
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1629,6 +1684,8 @@ text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
 <a id="method-capi_8ab6e302a470f631"></a>
 ## `parserutils_stack_push`
 
+Поместите элемент в stack
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1641,8 +1698,6 @@ text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
 ```c
 parserutils_error parserutils_stack_push ( parserutils_stack * stack , const void * item )
 ```
-
-Поместите элемент в stack
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1662,6 +1717,8 @@ text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
 <a id="method-capi_711ead8bf76592cd"></a>
 ## `parserutils_vector_append`
 
+Добавить элемент в вектор
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1674,8 +1731,6 @@ text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
 ```c
 parserutils_error parserutils_vector_append ( parserutils_vector * vector , void * item )
 ```
-
-Добавить элемент в вектор
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1695,6 +1750,8 @@ text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
 <a id="method-capi_184c390952db5836"></a>
 ## `parserutils_vector_clear`
 
+Очистить вектор
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1706,8 +1763,6 @@ text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
 ```c
 parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
 ```
-
-Очистить вектор
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1727,6 +1782,8 @@ text\unicode\libparserutils\parserutils_vector_clear(input_vector)
 <a id="method-capi_08a182e582fef122"></a>
 ## `parserutils_vector_create`
 
+Создать вектор
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1740,8 +1797,6 @@ text\unicode\libparserutils\parserutils_vector_clear(input_vector)
 ```c
 parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_size , parserutils_vector * * vector )
 ```
-
-Создать вектор
 
 **Результат:** PARSERUTILS_OK при успехе, PARSERUTILS_BADPARM при неверных parameter, PARSERUTILS_NOMEM при нехватке memory
 
@@ -1761,6 +1816,8 @@ text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chun
 <a id="method-capi_74e0c63baae83f74"></a>
 ## `parserutils_vector_destroy`
 
+Уничтожить instance вектора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1772,8 +1829,6 @@ text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chun
 ```c
 parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
 ```
-
-Уничтожить instance вектора
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1793,6 +1848,8 @@ text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
 <a id="method-capi_8c0aae38811a975b"></a>
 ## `parserutils_vector_get_length`
 
+Получите длину (в элементах) вектора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1805,8 +1862,6 @@ text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
 ```c
 parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , size_t * length )
 ```
-
-Получите длину (в элементах) вектора.
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -1842,6 +1897,8 @@ ReadParserutilsVectorGetLength:
 <a id="method-capi_0682add936719ca5"></a>
 ## `parserutils_vector_iterate`
 
+Перебрать вектор
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1855,11 +1912,7 @@ ReadParserutilsVectorGetLength:
 const void * parserutils_vector_iterate ( const parserutils_vector * vector , int32_t * ctx )
 ```
 
-Перебрать вектор
-
 **Результат:** pointer на текущий элемент или NULL, если его больше нет.
-
-Примечание. Чтобы начать итерацию, значение, указанное `ctx`, должно быть равно нулю.
 
 **Форма вызова [`parserutils_vector_iterate`](../text.lm2#L10326):**
 
@@ -1879,6 +1932,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Чтобы начать итерацию, значение, указанное `ctx`, должно быть равно нулю.
+
+</details>
+
 **Реализация C:** [vector.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-198)
 
 Источник: [vector.c:189](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L189) · [vector.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L34)
@@ -1888,6 +1948,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_ab370ec5422c0da5"></a>
 ## `parserutils_vector_peek`
+
+Просмотр элемента в векторе
 
 ### Аргументы
 
@@ -1901,8 +1963,6 @@ int: hasAddress address != 0
 ```c
 const void * parserutils_vector_peek ( const parserutils_vector * vector , int32_t ctx )
 ```
-
-Просмотр элемента в векторе
 
 **Результат:** pointer на элемент или NULL, если его больше нет.
 
@@ -1922,6 +1982,8 @@ text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
 <a id="method-capi_185e653fa767d1be"></a>
 ## `parserutils_vector_remove_last`
 
+Удалить последний элемент из вектора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1933,8 +1995,6 @@ text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
 ```c
 parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
 ```
-
-Удалить последний элемент из вектора
 
 **Результат:** PARSERUTILS_OK в случае успеха, в противном случае соответствующая ошибка.
 

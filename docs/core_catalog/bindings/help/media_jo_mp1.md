@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_dd7db9a5c2d6654c"></a>
 ## `jo_read_mp1`
 
+public domain Simple, Minimalistic MPEG Layer 1 decoder - http://jonolick.com
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -52,7 +54,16 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 extern bool jo_read_mp1 ( const void * input , int inputSize , short ** output , int * outputSize , int * hz , int * channels )
 ```
 
-public domain Simple, Minimalistic MPEG Layer 1 decoder - http://jonolick.com
+**Native result:** `bool`.
+
+**Call shape [`jo_read_mp1`](../audio.lm2#L40072):**
+
+```lm2
+audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Revision History:
 1.00 (2014-26-1) Initial release.
@@ -64,13 +75,7 @@ jo_read_mp1(input, inputSize, output, outputSize, hz, channels);
 // Do something with the data here
 free(output);
 
-**Native result:** `bool`.
-
-**Call shape [`jo_read_mp1`](../audio.lm2#L40072):**
-
-```lm2
-audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
-```
+</details>
 
 Source: [jo_mp1.cpp:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L1) · [jo_mp1.cpp:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L18)
 

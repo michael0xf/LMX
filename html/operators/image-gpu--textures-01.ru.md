@@ -53,6 +53,21 @@ TextureRow:
   image\gpu\sdl\BindGPUComputeStorageTextures(input_compute_pass input_first_slot input_storage_textures input_num_bindings)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти texture должны быть созданы с помощью SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_READ.
+
+  Привязываемые texture должны иметь соответствующий type, объявленный в shader (2D, 3D, 2DMS и т. д.).
+
+  Убедитесь, что ваш shader настроен в соответствии с требованиями, описанными в SDL_CreateGPUComputePipeline().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUComputePipeline
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2619)
 
   Источник: [SDL_gpu.h:3750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3750) · [SDL_gpu.h:3771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3771)
@@ -71,6 +86,21 @@ TextureRow:
   image\gpu\sdl\BindGPUFragmentStorageTextures(input_render_pass input_first_slot input_storage_textures input_num_bindings)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти texture должны быть созданы с помощью SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ.
+
+  Привязываемые texture должны иметь соответствующий type, объявленный в shader (2D, 3D, 2DMS и т. д.).
+
+  Убедитесь, что ваш shader настроен в соответствии с требованиями, описанными в SDL_CreateGPUShader().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUShader
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2254)
 
   Источник: [SDL_gpu.h:3496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3496) · [SDL_gpu.h:3517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3517)
@@ -88,6 +118,21 @@ TextureRow:
   ```lm2
   image\gpu\sdl\BindGPUVertexStorageTextures(input_render_pass input_first_slot input_storage_textures input_num_bindings)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти texture должны быть созданы с помощью SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ.
+
+  Привязываемые texture должны иметь соответствующий type, объявленный в shader (2D, 3D, 2DMS и т. д.).
+
+  Убедитесь, что ваш shader настроен в соответствии с требованиями, описанными в SDL_CreateGPUShader().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUShader
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2135)
 
@@ -109,6 +154,13 @@ TextureRow:
   image\gpu\sdl\CalculateGPUTextureFormatSize(input_format input_width input_height input_depth_or_layer_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:3561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3561)
 
   Источник: [SDL_gpu.h:4558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4558) · [SDL_gpu.h:4569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4569)
@@ -128,6 +180,21 @@ TextureRow:
   ```lm2
   image\gpu\sdl\CreateGPUSampler(input_device input_createinfo)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Существуют дополнительные свойства, которые можно предоставить через `props`. Вот поддерживаемые свойства:
+
+  - `SDL_PROP_GPU_SAMPLER_CREATE_NAME_STRING`: имя, которое может отображаться в инструментах отладки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BindGPUVertexSamplers
+  са: SDL_BindGPUFragmentSamplers
+  са: SDL_ReleaseGPUSampler
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1166)
 
@@ -149,6 +216,42 @@ TextureRow:
   image\gpu\sdl\CreateGPUTexture(input_device input_createinfo)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Содержимое этой texture не определено до тех пор, пока в texture не будут записаны данные либо через SDL_UploadToGPUTexture, либо путем выполнения прохода рендеринга или вычисления с этой texture в качестве цели.
+
+  Обратите внимание, что некоторые комбинации flag использования недействительны. Например, texture не может иметь одновременно flag SAMPLER и GRAPHICS_STORAGE_READ.
+
+  Если вы запрашиваете количество образцов, превышающее поддерживаемое аппаратным обеспечением, реализация автоматически вернется к максимальному доступному количеству образцов.
+
+  Существуют дополнительные свойства, которые можно предоставить с помощью SDL_GPUTextureCreateInfo `props`. Вот поддерживаемые свойства:
+
+  - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_R_FLOAT`: (только Direct3D 12), если используется texture SDL_GPU_TEXTUREUSAGE_COLOR_TARGET, очистите texture до цвета с этой красной интенсивностью. По умолчанию равно нулю.
+  - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_G_FLOAT`: (только Direct3D 12), если используется texture SDL_GPU_TEXTUREUSAGE_COLOR_TARGET, очистите texture до цвета с этой зеленой интенсивностью. По умолчанию равно нулю.
+  - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_B_FLOAT`: (только Direct3D 12), если используется texture SDL_GPU_TEXTUREUSAGE_COLOR_TARGET, очистите texture до цвета с этой интенсивностью синего цвета. По умолчанию равно нулю.
+  - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_A_FLOAT`: (только Direct3D 12), если используется texture SDL_GPU_TEXTUREUSAGE_COLOR_TARGET, очистите texture до цвета с этой интенсивностью альфа-канала. По умолчанию равно нулю.
+  - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_DEPTH_FLOAT`: (только Direct3D 12), если используется texture SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET, очистите texture до глубины этого значения. По умолчанию равно нулю.
+  - `SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_STENCIL_NUMBER`: (только Direct3D 12), если используется texture SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET, очистите texture до трафарета с этим значением Uint8. По умолчанию равно нулю.
+  - `SDL_PROP_GPU_TEXTURE_CREATE_NAME_STRING`: имя, которое может отображаться в инструментах отладки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_UploadToGPUTexture
+  са: SDL_DownloadFromGPUTexture
+  са: SDL_BeginGPURenderPass
+  са: SDL_BeginGPUComputePass
+  са: SDL_BindGPUVertexSamplers
+  са: SDL_BindGPUVertexStorageTextures
+  са: SDL_BindGPUFragmentSamplers
+  са: SDL_BindGPUFragmentStorageTextures
+  са: SDL_BindGPUComputeStorageTextures
+  са: SDL_BlitGPUTexture
+  са: SDL_ReleaseGPUTexture
+  са: SDL_GPUTextureSupportsFormat
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1237)
 
   Источник: [SDL_gpu.h:2784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2784) · [SDL_gpu.h:2842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2842)
@@ -168,6 +271,23 @@ TextureRow:
   ```lm2
   image\gpu\sdl\CreateTexture(input_renderer input_format input_access input_w input_h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Содержимое texture при ее первом создании не определено.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTextureFromSurface
+  са: SDL_CreateTextureWithProperties
+  са: SDL_DestroyTexture
+  са: SDL_GetTextureSize
+  са: SDL_UpdateTexture
+
+  </details>
 
   **Реализация C:** [SDL_render.c:1680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1680)
 
@@ -189,6 +309,25 @@ TextureRow:
   image\gpu\sdl\CreateTextureFromSurface(input_renderer input_surface)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function не изменяет и не освобождает поверхность.
+
+  Подсказка SDL_TextureAccess для созданной texture — `SDL_TEXTUREACCESS_STATIC`.
+
+  format пикселей созданной texture может отличаться от format пикселей поверхности, и его можно запросить с помощью свойства SDL_PROP_TEXTURE_FORMAT_NUMBER.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTexture
+  са: SDL_CreateTextureWithProperties
+  са: SDL_DestroyTexture
+
+  </details>
+
   **Реализация C:** [SDL_render.c:1769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1769)
 
   Источник: [SDL_render.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L650) · [SDL_render.h:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L676)
@@ -209,6 +348,77 @@ TextureRow:
   image\gpu\sdl\CreateTextureWithProperties(input_renderer input_props)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вот поддерживаемые свойства:
+
+  - `SDL_PROP_TEXTURE_CREATE_COLORSPACE_NUMBER`: значение SDL_Colorspace, описывающее цветовое пространство texture, по умолчанию SDL_COLORSPACE_SRGB_LINEAR для texture с плавающей запятой, SDL_COLORSPACE_HDR10 для битовых texture 10, SDL_COLORSPACE_SRGB для других texture RGB и SDL_COLORSPACE_JPEG для texture YUV.
+  - `SDL_PROP_TEXTURE_CREATE_FORMAT_NUMBER`: одно из перечисленных значений в SDL_PixelFormat, по умолчанию используется лучший format RGBA для средства визуализации.
+  - `SDL_PROP_TEXTURE_CREATE_ACCESS_NUMBER`: одно из перечисленных значений в SDL_TextureAccess, по умолчанию SDL_TEXTUREACCESS_STATIC
+  - `SDL_PROP_TEXTURE_CREATE_WIDTH_NUMBER`: , ширина texture в пикселях обязательна.
+  - `SDL_PROP_TEXTURE_CREATE_HEIGHT_NUMBER`: необходимая высота texture в пикселях
+  - `SDL_PROP_TEXTURE_CREATE_PALETTE_POINTER`: SDL_Palette для использования с texture format с палитрой. Это можно установить позже с помощью SDL_SetTexturePalette()
+  - `SDL_PROP_TEXTURE_CREATE_SDR_WHITE_POINT_FLOAT`:  для HDR10 и texture с плавающей запятой. Это определяет значение 100% диффузного белого цвета, при этом более высокие значения отображаются в запасе расширенного динамического диапазона. По умолчанию это 100 для texture HDR10 и 1.0 для texture с плавающей запятой.
+  - `SDL_PROP_TEXTURE_CREATE_HDR_HEADROOM_FLOAT`: для HDR10 и texture с плавающей запятой определяет максимальный динамический диапазон, используемый содержимым, с точки зрения точки белого SDR. Это будет эквивалентно maxCLL / SDL_PROP_TEXTURE_CREATE_SDR_WHITE_POINT_FLOAT  для содержимого HDR10.
+  Если это определено, любые значения за пределами диапазона, поддерживаемого дисплеем, будут масштабироваться до доступного запаса HDR, в противном случае они обрезаются.
+
+  С рендерером direct3d11:
+
+  - `SDL_PROP_TEXTURE_CREATE_D3D11_TEXTURE_POINTER`: ID3D11Texture2D, связанный с texture, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_D3D11_TEXTURE_U_POINTER`: ID3D11Texture2D, связанный с плоскостью U texture YUV, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_D3D11_TEXTURE_V_POINTER`: ID3D11Texture2D, связанный с плоскостью V texture YUV, если вы хотите обернуть существующую texture.
+
+  С рендерером direct3d12:
+
+  - `SDL_PROP_TEXTURE_CREATE_D3D12_TEXTURE_POINTER`: ID3D12Resource, связанный с texture, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_D3D12_TEXTURE_U_POINTER`: ID3D12Resource, связанный с плоскостью U texture YUV, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_D3D12_TEXTURE_V_POINTER`: ID3D12Resource, связанный с плоскостью V texture YUV, если вы хотите обернуть существующую texture.
+
+  С металлическим рендерером:
+
+  - `SDL_PROP_TEXTURE_CREATE_METAL_PIXELBUFFER_POINTER`: CVPixelBufferRef, связанный с texture, если вы хотите создать texture из существующего buffer пикселей.
+
+  С рендерером opengl:
+
+  - `SDL_PROP_TEXTURE_CREATE_OPENGL_TEXTURE_NUMBER`: texture GLuint, связанная с texture, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_OPENGL_TEXTURE_UV_NUMBER`: texture GLuint, связанная с плоскостью UV texture NV12, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_OPENGL_TEXTURE_U_NUMBER`: texture GLuint, связанная с плоскостью U texture YUV, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_OPENGL_TEXTURE_V_NUMBER`: texture GLuint, связанная с плоскостью V texture YUV, если вы хотите обернуть существующую texture.
+
+  С рендерером opengles2:
+
+  - `SDL_PROP_TEXTURE_CREATE_OPENGLES2_TEXTURE_NUMBER`: texture GLuint, связанная с texture, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_OPENGLES2_TEXTURE_UV_NUMBER`: texture GLuint, связанная с плоскостью UV texture NV12, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_OPENGLES2_TEXTURE_U_NUMBER`: texture GLuint, связанная с плоскостью U texture YUV, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_OPENGLES2_TEXTURE_V_NUMBER`: texture GLuint, связанная с плоскостью V texture YUV, если вы хотите обернуть существующую texture.
+
+  С помощью рендерера Vulkan:
+
+  - `SDL_PROP_TEXTURE_CREATE_VULKAN_TEXTURE_NUMBER`: VkImage, связанный с texture, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_VULKAN_LAYOUT_NUMBER`: VkImageLayout для VkImage, по умолчанию — VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL.
+
+  С рендерером GPU:
+
+  - `SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_POINTER`: SDL_GPUTexture, связанный с texture, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_UV_NUMBER`: SDL_GPUTexture
+  связанный с плоскостью UV texture NV12, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_U_NUMBER`: SDL_GPUTexture, связанный с плоскостью U texture YUV, если вы хотите обернуть существующую texture.
+  - `SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_V_NUMBER`: SDL_GPUTexture, связанный с плоскостью V texture YUV, если вы хотите обернуть существующую texture.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateProperties
+  са: SDL_CreateTexture
+  са: SDL_CreateTextureFromSurface
+  са: SDL_DestroyTexture
+  са: SDL_GetTextureSize
+  са: SDL_UpdateTexture
+
+  </details>
+
   **Реализация C:** [SDL_render.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1493)
 
   Источник: [SDL_render.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L678) · [SDL_render.h:804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L804)
@@ -226,6 +436,20 @@ TextureRow:
   ```lm2
   image\gpu\sdl\DestroyTexture(input_texture)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При передаче NULL или иной недопустимой texture для сообщения об ошибке SDL будет установлено значение "Invalid texture".
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTexture
+  са: SDL_CreateTextureFromSurface
+
+  </details>
 
   **Реализация C:** [SDL_render.c:5605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-5605)
 
@@ -262,6 +486,15 @@ TextureRow:
 
   При вызове `run` получим значение типа `Uint32`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_UploadToGPUTexture
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-799)
 
   Источник: [SDL_gpu.h:4512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4512) · [SDL_gpu.h:4522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4522)
@@ -281,6 +514,13 @@ TextureRow:
   ```lm2
   image\gpu\sdl\GPUTextureSupportsFormat(input_device input_format input_type input_usage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-922)
 
@@ -302,6 +542,13 @@ TextureRow:
   image\gpu\sdl\GPUTextureSupportsSampleCount(input_device input_format input_sample_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-948)
 
   Источник: [SDL_gpu.h:4543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4543) · [SDL_gpu.h:4553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4553)
@@ -319,6 +566,15 @@ TextureRow:
   ```lm2
   image\gpu\sdl\GenerateMipmapsForGPUTexture(input_command_buffer input_texture)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function нельзя вызывать внутри любого прохода.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:3086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3086)
 
@@ -340,6 +596,13 @@ TextureRow:
   image\gpu\sdl\GetGPUTextureFormatFromPixelFormat(input_format)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:3610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3610)
 
   Источник: [SDL_gpu.h:4586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4586) · [SDL_gpu.h:4596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4596)
@@ -359,6 +622,13 @@ TextureRow:
   ```lm2
   image\gpu\sdl\GetPixelFormatFromGPUTextureFormat(input_format)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:3574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3574)
 
@@ -380,6 +650,15 @@ TextureRow:
   image\gpu\sdl\GetTextureSize(input_texture input_w input_h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_render.c:1922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1922)
 
   Источник: [SDL_render.h:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L979) · [SDL_render.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L994)
@@ -398,6 +677,15 @@ TextureRow:
   image\gpu\sdl\ReleaseGPUSampler(input_device input_sampler)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы не должны ссылаться на сэмплер после вызова этой function.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1552)
 
   Источник: [SDL_gpu.h:3067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3067) · [SDL_gpu.h:3077](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3077)
@@ -415,6 +703,17 @@ TextureRow:
   ```lm2
   image\gpu\sdl\ReleaseGPUTexture(input_device input_texture)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы не должны ссылаться на texture после вызова этой function.
+
+  Утилизация
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1537)
 
@@ -862,6 +1161,15 @@ TextureRow:
   image\gpu\sdl\BlitGPUTexture(input_command_buffer input_info)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function нельзя вызывать внутри любого прохода.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:3128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3128)
 
   Источник: [SDL_gpu.h:4070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4070) · [SDL_gpu.h:4080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4080)
@@ -880,6 +1188,18 @@ TextureRow:
   image\gpu\sdl\CopyGPUTextureToTexture(input_copy_pass input_source input_destination input_w input_h input_d input_cycle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта копия находится на временной шкале GPU. Вы можете предположить, что копирование завершилось в последующих командах.
+
+  Эта function не поддерживает копирование между texture глубины и цвета.
+  Для этого скопируйте texture в buffer, а затем в texture назначения.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2903)
 
   Источник: [SDL_gpu.h:3959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3959) · [SDL_gpu.h:3980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3980)
@@ -897,6 +1217,15 @@ TextureRow:
   ```lm2
   image\gpu\sdl\DownloadFromGPUTexture(input_copy_pass input_source input_destination)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Копирование этих данных не гарантируется до тех пор, пока не будет получен сигнал об ограничении command buffer.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:2994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2994)
 
@@ -918,6 +1247,17 @@ TextureRow:
   image\gpu\sdl\GetDefaultTextureScaleMode(input_renderer input_scale_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_SetDefaultTextureScaleMode
+
+  </details>
+
   **Реализация C:** [SDL_render.c:6074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-6074)
 
   Источник: [SDL_render.h:2904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2904) · [SDL_render.h:2920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2920)
@@ -937,6 +1277,17 @@ TextureRow:
   ```lm2
   image\gpu\sdl\GetRenderTextureAddressMode(input_renderer input_u_mode input_v_mode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_SetRenderTextureAddressMode
+
+  </details>
 
   **Реализация C:** [SDL_render.c:5391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-5391)
 
@@ -972,6 +1323,19 @@ TextureRow:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureAlphaModFloat
+  са: SDL_GetTextureColorMod
+  са: SDL_SetTextureAlphaMod
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2120)
 
   Источник: [SDL_render.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1185) · [SDL_render.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1201)
@@ -991,6 +1355,19 @@ TextureRow:
   ```lm2
   image\gpu\sdl\GetTextureAlphaModFloat(input_texture input_alpha)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureAlphaMod
+  са: SDL_GetTextureColorModFloat
+  са: SDL_SetTextureAlphaModFloat
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2137)
 
@@ -1012,6 +1389,17 @@ TextureRow:
   image\gpu\sdl\GetTextureBlendMode(input_texture input_blendMode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetTextureBlendMode
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2172)
 
   Источник: [SDL_render.h:1243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1243) · [SDL_render.h:1257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1257)
@@ -1031,6 +1419,19 @@ TextureRow:
   ```lm2
   image\gpu\sdl\GetTextureColorMod(input_texture input_r input_g input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureAlphaMod
+  са: SDL_GetTextureColorModFloat
+  са: SDL_SetTextureColorMod
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2043)
 
@@ -1052,6 +1453,19 @@ TextureRow:
   image\gpu\sdl\GetTextureColorModFloat(input_texture input_r input_g input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureAlphaModFloat
+  са: SDL_GetTextureColorMod
+  са: SDL_SetTextureColorModFloat
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2072)
 
   Источник: [SDL_render.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1113) · [SDL_render.h:1131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1131)
@@ -1071,6 +1485,17 @@ TextureRow:
   ```lm2
   image\gpu\sdl\GetTexturePalette(input_texture)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_SetTexturePalette
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2014)
 
@@ -1092,6 +1517,67 @@ TextureRow:
   image\gpu\sdl\GetTextureProperties(input_texture)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Следующие свойства, доступные read-only, предоставляются значением SDL:
+
+  - `SDL_PROP_TEXTURE_COLORSPACE_NUMBER`: an SDL_Colorspace, описывающим цветовое пространство texture.
+  - `SDL_PROP_TEXTURE_FORMAT_NUMBER`: одно из перечисляемых значений в SDL_PixelFormat.
+  - `SDL_PROP_TEXTURE_ACCESS_NUMBER`: она перечисляемых значений в SDL_TextureAccess.
+  - `SDL_PROP_TEXTURE_WIDTH_NUMBER`:  — ширина texture в пикселях.
+  - `SDL_PROP_TEXTURE_HEIGHT_NUMBER`: высота texture в пикселях.
+  - `SDL_PROP_TEXTURE_SDR_WHITE_POINT_FLOAT`: для HDR10 и texture с плавающей запятой это определяет значение диффузного белого 100%, причем более высокие значения отображаются в запасе расширенного динамического диапазона. По умолчанию это 100 для texture HDR10 и 1.0 для других texture.
+  - `SDL_PROP_TEXTURE_HDR_HEADROOM_FLOAT`: для HDR10 и texture с плавающей запятой определяет максимальный динамический диапазон, используемый содержимым, с точки зрения точки белого SDR. Если это определено, любые значения вне диапазона, поддерживаемого дисплеем, будут масштабироваться до доступного запаса HDR, в противном случае они обрезаются. По умолчанию это 1.0 для texture SDR, 4.0 для texture HDR10 и не используется по умолчанию для texture с плавающей запятой.
+
+  С рендерером direct3d11:
+
+  - `SDL_PROP_TEXTURE_D3D11_TEXTURE_POINTER`: ID3D11Texture2D, связанный с texture.
+  - `SDL_PROP_TEXTURE_D3D11_TEXTURE_U_POINTER`: ID3D11Texture2D, связанный с плоскостью U texture YUV.
+  - `SDL_PROP_TEXTURE_D3D11_TEXTURE_V_POINTER`: ID3D11Texture2D, связанный с плоскостью V texture YUV.
+
+  С рендерером direct3d12:
+
+  - `SDL_PROP_TEXTURE_D3D12_TEXTURE_POINTER`: ID3D12Resource, связанный с texture.
+  - `SDL_PROP_TEXTURE_D3D12_TEXTURE_U_POINTER`: ID3D12Resource, связанный с плоскостью U texture YUV.
+  - `SDL_PROP_TEXTURE_D3D12_TEXTURE_V_POINTER`: ID3D12Resource, связанный с плоскостью V texture YUV.
+
+  С помощью рендерера Vulkan:
+
+  - `SDL_PROP_TEXTURE_VULKAN_TEXTURE_NUMBER`: VkImage, связанный с texture.
+
+  С рендерером opengl:
+
+  - `SDL_PROP_TEXTURE_OPENGL_TEXTURE_NUMBER`: texture GLuint, связанная с texture.
+  - `SDL_PROP_TEXTURE_OPENGL_TEXTURE_UV_NUMBER`: texture GLuint, связанная с плоскостью UV texture NV12.
+  - `SDL_PROP_TEXTURE_OPENGL_TEXTURE_U_NUMBER`: связанная texture GLuint.
+  с плоскостью U texture YUV
+  - `SDL_PROP_TEXTURE_OPENGL_TEXTURE_V_NUMBER`: texture GLuint, связанная с плоскостью V texture YUV.
+  - `SDL_PROP_TEXTURE_OPENGL_TEXTURE_TARGET_NUMBER`: GLenum для целевой texture (`GL_TEXTURE_2D`, `GL_TEXTURE_RECTANGLE_ARB`, etc)
+  - `SDL_PROP_TEXTURE_OPENGL_TEX_W_FLOAT`: ширина координат texture (0.0 - 1.0)
+  - `SDL_PROP_TEXTURE_OPENGL_TEX_H_FLOAT`:  высота координат texture (0.0 - 1.0)
+
+  ) с рендерером opengles2:
+
+  - `SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_NUMBER`: texture GLuint, связанная с texture.
+  - `SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_UV_NUMBER`: texture GLuint, связанная с плоскостью UV texture NV12.
+  - `SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_U_NUMBER`: texture GLuint, связанная с плоскостью U texture YUV.
+  - `SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_V_NUMBER`: texture GLuint, связанная с плоскостью V texture YUV.
+  - `SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_TARGET_NUMBER`: GLenum для целевой texture (`GL_TEXTURE_2D`, `GL_TEXTURE_EXTERNAL_OES`, etc)
+
+  С рендерером графического процессора:
+
+  - `SDL_PROP_TEXTURE_GPU_TEXTURE_POINTER`: SDL_GPUTexture, связанный с texture.
+  - `SDL_PROP_TEXTURE_GPU_TEXTURE_UV_POINTER`: SDL_GPUTexture, связанный с плоскостью UV texture NV12.
+  - `SDL_PROP_TEXTURE_GPU_TEXTURE_U_POINTER`: SDL_GPUTexture, связанный с плоскостью U texture YUV.
+  - `SDL_PROP_TEXTURE_GPU_TEXTURE_V_POINTER`: SDL_GPUTexture, связанный с плоскостью V texture YUV.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_render.c:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1912)
 
   Источник: [SDL_render.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L836) · [SDL_render.h:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L933)
@@ -1112,6 +1598,17 @@ TextureRow:
   image\gpu\sdl\GetTextureScaleMode(input_texture input_scaleMode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetTextureScaleMode
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2207)
 
   Источник: [SDL_render.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1279) · [SDL_render.h:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1293)
@@ -1129,6 +1626,17 @@ TextureRow:
   ```lm2
   image\gpu\sdl\UploadToGPUTexture(input_copy_pass input_source input_destination input_cycle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Загрузка происходит на временной шкале GPU. Вы можете предположить, что загрузка завершилась в последующих командах.
+
+  Вы должны выровнять данные в buffer передачи по размеру, кратному размеру текселя texture format.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:2827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2827)
 
@@ -3231,6 +3739,21 @@ TextureRow:
   image\gpu\sdl\BindGPUComputeSamplers(input_compute_pass input_first_slot input_texture_sampler_bindings input_num_bindings)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  texture должны быть созданы с помощью SDL_GPU_TEXTUREUSAGE_SAMPLER.
+
+  Привязываемые texture должны иметь соответствующий type, объявленный в shader (2D, 3D и т. д.). Мультисэмплированные texture не допускаются.
+
+  Убедитесь, что ваш shader настроен в соответствии с требованиями, описанными в SDL_CreateGPUComputePipeline().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUComputePipeline
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2577)
 
   Источник: [SDL_gpu.h:3722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3722) · [SDL_gpu.h:3744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3744)
@@ -3249,6 +3772,21 @@ TextureRow:
   image\gpu\sdl\BindGPUFragmentSamplers(input_render_pass input_first_slot input_texture_sampler_bindings input_num_bindings)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  texture должны быть созданы с помощью SDL_GPU_TEXTUREUSAGE_SAMPLER.
+
+  Привязываемые texture должны иметь соответствующий type, объявленный в shader (2D, 3D и т. д.). Мультисэмплированные texture не допускаются.
+
+  Убедитесь, что ваш shader настроен в соответствии с требованиями, описанными в SDL_CreateGPUShader().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUShader
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2204)
 
   Источник: [SDL_gpu.h:3468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3468) · [SDL_gpu.h:3490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3490)
@@ -3266,6 +3804,21 @@ TextureRow:
   ```lm2
   image\gpu\sdl\BindGPUVertexSamplers(input_render_pass input_first_slot input_texture_sampler_bindings input_num_bindings)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  texture должны быть созданы с помощью SDL_GPU_TEXTUREUSAGE_SAMPLER.
+
+  Привязываемые texture должны иметь соответствующий type, объявленный в shader (2D, 3D и т. д.). Мультисэмплированные texture не допускаются.
+
+  Убедитесь, что ваш shader настроен в соответствии с требованиями, описанными в SDL_CreateGPUShader().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUShader
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:2084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2084)
 
@@ -4151,6 +4704,18 @@ TextureRow:
   image\gpu\sdl\RenderTexture(input_renderer input_texture input_srcrect input_dstrect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderTextureRotated
+  са: SDL_RenderTextureTiled
+
+  </details>
+
   **Реализация C:** [SDL_render.c:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-4078)
 
   Источник: [SDL_render.h:2258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2258) · [SDL_render.h:2278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2278)
@@ -4170,6 +4735,20 @@ TextureRow:
   ```lm2
   image\gpu\sdl\RenderTexture9Grid(input_renderer input_texture input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_dstrect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пиксели в texture разделены на сетку 3x3, используя разные размеры углов для каждого угла, а стороны и центр составляют оставшиеся пиксели. Затем углы масштабируются с помощью `scale` и вписываются в углы целевого прямоугольника. Затем стороны и центр растягиваются на место, чтобы покрыть оставшийся целевой прямоугольник.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderTexture
+  са: SDL_RenderTexture9GridTiled
+
+  </details>
 
   **Реализация C:** [SDL_render.c:4552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-4552)
 
@@ -4191,6 +4770,20 @@ TextureRow:
   image\gpu\sdl\RenderTexture9GridTiled(input_renderer input_texture input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_dstrect input_tileScale)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пиксели в texture разделены на сетку 3x3, используя разные размеры углов для каждого угла, а стороны и центр составляют оставшиеся пиксели. Затем углы масштабируются с помощью `scale` и вписываются в углы целевого прямоугольника. Затем стороны и центр помещаются на место, чтобы покрыть оставшийся прямоугольник назначения.
+
+  Вызывайте функцию только из главного потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_RenderTexture
+  са: SDL_RenderTexture9Grid
+
+  </details>
+
   **Реализация C:** [SDL_render.c:4689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-4689)
 
   Источник: [SDL_render.h:2403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2403) · [SDL_render.h:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2439)
@@ -4210,6 +4803,17 @@ TextureRow:
   ```lm2
   image\gpu\sdl\RenderTextureAffine(input_renderer input_texture input_srcrect input_origin input_right input_down)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: вы можете вызывать эту function только из main thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderTexture
+
+  </details>
 
   **Реализация C:** [SDL_render.c:4117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-4117)
 
@@ -4231,6 +4835,17 @@ TextureRow:
   image\gpu\sdl\RenderTextureRotated(input_renderer input_texture input_srcrect input_dstrect input_angle input_center input_flip)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderTexture
+
+  </details>
+
   **Реализация C:** [SDL_render.c:4232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-4232)
 
   Источник: [SDL_render.h:2280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2280) · [SDL_render.h:2306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2306)
@@ -4250,6 +4865,19 @@ TextureRow:
   ```lm2
   image\gpu\sdl\RenderTextureTiled(input_renderer input_texture input_srcrect input_scale input_dstrect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пиксели в `srcrect` будут повторяться столько раз, сколько необходимо для полного заполнения `dstrect`.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderTexture
+
+  </details>
 
   **Реализация C:** [SDL_render.c:4493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-4493)
 
@@ -4284,6 +4912,19 @@ TextureRow:
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_RenderGeometry
+  са: SDL_RenderGeometryRaw
+  са: SDL_GetRenderTextureAddressMode
+
+  </details>
 
   **Реализация C:** [SDL_render.c:5382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-5382)
 
@@ -4331,6 +4972,22 @@ TextureRow:
   image\gpu\sdl\LockTexture(input_texture input_rect input_pixels input_pitch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В целях оптимизации пиксели, доступные для редактирования, не обязательно содержат старые данные texture. Это операция только для записи, и если вам нужно сохранить копию данных texture, вам следует сделать это на уровне приложения.
+
+  Вы должны использовать SDL_UnlockTexture(), чтобы разблокировать пиксели и применить любые изменения.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LockTextureToSurface
+  са: SDL_UnlockTexture
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2624)
 
   Источник: [SDL_render.h:1396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1396) · [SDL_render.h:1426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1426)
@@ -4365,6 +5022,26 @@ TextureRow:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Помимо предоставления SDL_Surface вместо необработанных данных пикселей, эта function работает аналогично SDL_LockTexture.
+
+  В целях оптимизации пиксели, доступные для редактирования, не обязательно содержат старые данные texture. Это операция только для записи, и если вам нужно сохранить копию данных texture, вам следует сделать это на уровне приложения.
+
+  Вы должны использовать SDL_UnlockTexture(), чтобы разблокировать пиксели и применить любые изменения.
+
+  Возвращаемая поверхность освобождается внутренне после вызова SDL_UnlockTexture() или SDL_DestroyTexture(). Вызывающий абонент не должен освобождать его.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LockTexture
+  са: SDL_UnlockTexture
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2664)
 
   Источник: [SDL_render.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1430) · [SDL_render.h:1464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1464)
@@ -4382,6 +5059,21 @@ TextureRow:
   ```lm2
   image\gpu\sdl\UnlockTexture(input_texture)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**. Обратите внимание, что SDL_LockTexture() предназначен только для записи; это не гарантирует, что предыдущее содержимое texture будет предоставлено. Вы должны полностью инициализировать любую область texture, которую вы блокируете, прежде чем разблокировать ее, поскольку в противном случае пиксели могут оказаться неинициализированной memory.
+
+  То есть lock и немедленная разблокировка texture может привести к повреждению texture, в зависимости от используемого средства визуализации.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LockTexture
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2748)
 
@@ -4403,6 +5095,20 @@ TextureRow:
   image\gpu\sdl\UpdateNVTexture(input_texture input_rect input_Yplane input_Ypitch input_UVplane input_UVpitch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете использовать SDL_UpdateTexture(), если ваши пиксельные данные представляют собой непрерывный блок плоскостей NV12/21  в правильном порядке, но эта function доступна, если ваши пиксельные данные не являются смежными.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_UpdateTexture
+  са: SDL_UpdateYUVTexture
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2536)
 
   Источник: [SDL_render.h:1365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1365) · [SDL_render.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1391)
@@ -4423,6 +5129,27 @@ TextureRow:
   image\gpu\sdl\UpdateTexture(input_texture input_rect input_pixels input_pitch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Данные пикселей должны быть в format пикселей texture, который можно запросить с помощью свойства SDL_PROP_TEXTURE_FORMAT_NUMBER.
+
+  Это довольно медленная function, предназначенная для использования со статическими texture, которые не часто меняются.
+
+  Если предполагается, что texture будет часто обновляться, предпочтительно создавать потоковую texture и использовать function lock, указанные ниже.
+  Хотя эта function будет работать с потоковыми texture, из соображений оптимизации вы можете не вернуть пиксели, если впоследствии заблокируете texture.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LockTexture
+  са: SDL_UnlockTexture
+  са: SDL_UpdateNVTexture
+  са: SDL_UpdateYUVTexture
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2321)
 
   Источник: [SDL_render.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1295) · [SDL_render.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1327)
@@ -4442,6 +5169,20 @@ TextureRow:
   ```lm2
   image\gpu\sdl\UpdateYUVTexture(input_texture input_rect input_Yplane input_Ypitch input_Uplane input_Upitch input_Vplane input_Vpitch)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете использовать SDL_UpdateTexture(), если ваши пиксельные данные представляют собой непрерывный блок плоскостей Y и U/V в правильном порядке, но эта function доступна, если ваши пиксельные данные не являются смежными.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_UpdateNVTexture
+  са: SDL_UpdateTexture
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2469)
 
@@ -4491,6 +5232,19 @@ TextureRow:
   image\gpu\sdl\SetDefaultTextureScaleMode(input_renderer input_scale_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При создании средства визуализации scale_mode по умолчанию принимает значение SDL_SCALEMODE_LINEAR.
+
+  Вызывайте функцию только из главного потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_GetDefaultTextureScaleMode
+
+  </details>
+
   **Реализация C:** [SDL_render.c:6065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-6065)
 
   Источник: [SDL_render.h:2886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2886) · [SDL_render.h:2902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2902)
@@ -4508,6 +5262,19 @@ TextureRow:
   ```lm2
   image\gpu\sdl\SetGPUTextureName(input_device input_texture input_text)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вместо этой function следует использовать SDL_PROP_GPU_TEXTURE_CREATE_NAME_STRING с SDL_CreateGPUTexture, чтобы избежать проблем с thread-safe.
+
+  thread-safe: эта function не является thread-safe, вы должны убедиться, что texture не используется одновременно каким-либо другим thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUTexture
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1454)
 
@@ -4543,6 +5310,25 @@ TextureRow:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При рендеринге этой texture во время операции копирования исходное значение альфа модулируется этим значением альфа в соответствии со следующей формулой:
+
+  `srcA = srcA * (alpha / 255)`
+
+  Альфа-модуляция не всегда поддерживается средством рендеринга; он вернет false, если альфа-модуляция не поддерживается.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureAlphaMod
+  са: SDL_SetTextureAlphaModFloat
+  са: SDL_SetTextureColorMod
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2102)
 
   Источник: [SDL_render.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1133) · [SDL_render.h:1157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1157)
@@ -4562,6 +5348,25 @@ TextureRow:
   ```lm2
   image\gpu\sdl\SetTextureAlphaModFloat(input_texture input_alpha)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При рендеринге этой texture во время операции копирования исходное значение альфа модулируется этим значением альфа в соответствии со следующей формулой:
+
+  `srcA = srcA * alpha`
+
+  Альфа-модуляция не всегда поддерживается средством рендеринга; он вернет false, если альфа-модуляция не поддерживается.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureAlphaModFloat
+  са: SDL_SetTextureAlphaMod
+  са: SDL_SetTextureColorModFloat
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2109)
 
@@ -4583,6 +5388,22 @@ TextureRow:
   image\gpu\sdl\SetTextureBlendMode(input_texture input_blendMode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот режим наложения используется для любого рисунка, включающего эту texture.
+
+  Если режим наложения не поддерживается, выбирается ближайший поддерживаемый режим, и эта function возвращает false.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureBlendMode
+  са: SDL_SetRenderDrawBlendMode
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2151)
 
   Источник: [SDL_render.h:1221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1221) · [SDL_render.h:1241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1241)
@@ -4602,6 +5423,25 @@ TextureRow:
   ```lm2
   image\gpu\sdl\SetTextureColorMod(input_texture input_r input_g input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При рендеринге этой texture во время операции копирования каждый исходный цветовой канал модулируется соответствующим значением цвета в соответствии со следующей формулой:
+
+  `srcC = srcC * (color / 255)`
+
+  Модуляция цвета не всегда поддерживается средством визуализации; он вернет false, если цветовая модуляция не поддерживается.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureColorMod
+  са: SDL_SetTextureAlphaMod
+  са: SDL_SetTextureColorModFloat
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2021)
 
@@ -4623,6 +5463,25 @@ TextureRow:
   image\gpu\sdl\SetTextureColorModFloat(input_texture input_r input_g input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При рендеринге этой texture во время операции копирования каждый исходный цветовой канал модулируется соответствующим значением цвета в соответствии со следующей формулой:
+
+  `srcC = srcC * color`
+
+  Модуляция цвета не всегда поддерживается средством визуализации; он вернет false, если цветовая модуляция не поддерживается.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureColorModFloat
+  са: SDL_SetTextureAlphaModFloat
+  са: SDL_SetTextureColorMod
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2030)
 
   Источник: [SDL_render.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1063) · [SDL_render.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1090)
@@ -4643,6 +5502,22 @@ TextureRow:
   image\gpu\sdl\SetTexturePalette(input_texture input_palette)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установка палитры сохраняет внутреннюю ссылку на палитру, которую впоследствии можно безопасно уничтожить.
+
+  Одну палитру можно использовать со многими texture.
+
+  Вызывайте функцию только из главного потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_CreatePalette
+  са: SDL_GetTexturePalette
+
+  </details>
+
   **Реализация C:** [SDL_render.c:1942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1942)
 
   Источник: [SDL_render.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L996) · [SDL_render.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1016)
@@ -4662,6 +5537,21 @@ TextureRow:
   ```lm2
   image\gpu\sdl\SetTextureScaleMode(input_texture input_scaleMode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Режим масштабирования texture по умолчанию — SDL_SCALEMODE_LINEAR.
+
+  Если режим масштабирования не поддерживается, выбирается ближайший поддерживаемый режим.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextureScaleMode
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2186)
 

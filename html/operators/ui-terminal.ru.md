@@ -56,6 +56,14 @@
   ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
+  Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
+
+  </details>
+
   **Реализация C:** [completions.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-274)
 
   Источник: [isocline.h:175](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L175) · [isocline.h:180](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L180)
@@ -73,6 +81,14 @@
   ```lm2
   ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
+  Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
+
+  </details>
 
   **Реализация C:** [completions.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-278)
 
@@ -92,6 +108,14 @@
   ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
+  Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
+
+  </details>
+
   **Реализация C:** [completions.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-282)
 
   Источник: [isocline.h:427](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L427) · [isocline.h:436](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L436)
@@ -110,6 +134,17 @@
   ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
+  Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
+
+  ------------------------------------------------------------- Полные function
+  -------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [completions.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-265)
 
   Источник: [completions.c:261](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/completions.c#L261) · [isocline.h:191](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L191)
@@ -120,13 +155,24 @@
 
 - [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11848)
 
-  Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым ("."). Если `extensions` — это NULL, любое расширение будет соответствовать. Каждый корневой каталог должен заканчиваться разделителем каталогов _not_. Если каталог завершен, в конец добавляется `dir_separator`, если это не `0`. Обычно `dir_separator` — это `/`, но в системах Windows его можно установить на `\\`. Например: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (здесь уже используется ic_complete_quoted_word(), поэтому не вызывайте его из обработчика слов).
+  Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым (".").
 
   **Форма вызова [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11848):**
 
   ```lm2
   ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым (".").
+
+  Если `extensions` — это NULL, любое расширение будет соответствовать. Каждый корневой каталог должен заканчиваться разделителем каталогов _not_. Если каталог завершен, в конец добавляется `dir_separator`, если это не `0`.
+
+  Обычно `dir_separator` — это `/`, но в системах Windows его можно установить на `\\`. Например: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (здесь уже используется ic_complete_quoted_word(), поэтому не вызывайте его из обработчика слов).
+
+  </details>
 
   **Реализация C:** [completers.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=ru#line-673)
 
@@ -138,13 +184,24 @@
 
 - [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11949)
 
-  Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются. Например, завершая `hello world`, `fun` всегда просто завершает `hel` или `hello w` до `hello world`, но в зависимости от ввода пользователя он будет завершен как: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` с соответствующими кавычками и escape-символами. Если `is_word_char` — NULL, используется `&ic_char_is_nonseparator` по умолчанию.
+  Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются.
 
   **Форма вызова [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11949):**
 
   ```lm2
   ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются.
+
+  Например, завершая `hello world`, `fun` всегда просто завершает `hel` или `hello w` до `hello world`, но в зависимости от ввода пользователя он будет завершен как: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` с соответствующими кавычками и escape-символами. Если `is_word_char` — NULL, используется `&ic_char_is_nonseparator` по умолчанию.
+
+  см.: ic_complete_quoted_word() для настройки границы слова, кавычек и т. д.
+
+  </details>
 
   **Реализация C:** [completers.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=ru#line-126)
 
@@ -164,6 +221,13 @@
   ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: ic_complete_word(), который использует значения по умолчанию для `non_word_chars`, `quote_chars`  и `\` для escape-символов.
+
+  </details>
+
   Источник: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L255) · [isocline.h:262](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.ru.md#method-capi_348e806bef8cd59e).
@@ -172,13 +236,22 @@
 
 - [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11961)
 
-  Заполните _word_ (т. е. _token_). Вызывает предоставленную пользователем function `fun` для завершения на текущем _word_. Эту function должны использовать почти все средства завершения, предоставленные пользователем. Если `is_word_char` — NULL, используется значение по умолчанию `&ic_char_is_nonseparator`. `prefix`, переданный в `fun`, модифицируется так, чтобы содержать только текущее слово, а любые результаты из `ic_add_completion` автоматически корректируются для замены этой части. Например, при вводе "hello w" пользователь `fun` получает только `w` и может просто завершить "world", в результате чего получится "hello world" без необходимости учитывать `delete_before` и т. д.
+  Заполните _word_ (т. е. _token_).
 
   **Форма вызова [`ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11961):**
 
   ```lm2
   ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Заполните _word_ (т. е. _token_). Вызывает предоставленную пользователем function `fun` для завершения на текущем _word_. Эту function должны использовать почти все средства завершения, предоставленные пользователем. Если `is_word_char` — NULL, используется значение по умолчанию `&ic_char_is_nonseparator`. `prefix`, переданный в `fun`, модифицируется так, чтобы содержать только текущее слово, а любые результаты из `ic_add_completion` автоматически корректируются для замены этой части. Например, при вводе "hello w" пользователь `fun` получает только `w` и может просто завершить "world", в результате чего получится "hello world" без необходимости учитывать `delete_before` и т. д.
+
+  см.: ic_complete_qword() для завершения цитируемых и экранированных token.
+
+  </details>
 
   **Реализация C:** [completers.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=ru#line-40)
 
@@ -280,6 +353,16 @@
   ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удобство: совпадают ли какие-либо из указанных token?
+  Гарантирует несовпадение префиксов или суффиксов и возвращает длину совпадения (в byte).
+  Гарантирует несовпадение префиксов или суффиксов.
+  Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0.
+
+  </details>
+
   **Реализация C:** [stringbuf.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1045)
 
   Источник: [stringbuf.c:1041](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1041) · [isocline.h:502](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L502)
@@ -315,6 +398,13 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: ic_set_prompt_marker(), ic_style_def()
+
+  </details>
 
   **Реализация C:** [isocline.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-58)
 
@@ -760,6 +850,17 @@ Ic_term_get_color_bits без аргументов возвращает подд
   ui\terminal\isocline\ic_term_get_color_bits()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  - 1: монохромный terminal (`monochrome`)
+  - 3: старый ANSI terminal с 8 цветами; bold используется для ярких цветов (`8color`/`3bit`)
+  - 4: обычный ANSI terminal с 16 цветами.     (`16color`/`4bit`)
+  - 8: terminal с палитрой ANSI из 256 цветов.     (`256color`/`8bit`)
+  - 24: true-color terminal с полным набором RGB цветов. (`truecolor`/`24bit`/`direct`)
+
+  </details>
+
   **Реализация C:** [isocline.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-414)
 
   Источник: [isocline.h:571](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L571) · [isocline.h:580](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L580)
@@ -924,6 +1025,13 @@ Ic_term_get_color_bits без аргументов возвращает подд
   ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удобство: class символов для букв имени файла (`[^ \t\r\n`@$><=;|&{(]`).
+
+  </details>
+
   **Реализация C:** [stringbuf.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1005)
 
   Источник: [stringbuf.c:1004](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L1004) · [isocline.h:488](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L488)
@@ -1032,6 +1140,13 @@ Ic_term_get_color_bits без аргументов возвращает подд
   ui\terminal\isocline\ic_char_is_separator(input_s input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удобство: class символов для разделителей `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
+
+  </details>
+
   **Реализация C:** [stringbuf.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-964)
 
   Источник: [stringbuf.c:963](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/src/stringbuf.c#L963) · [isocline.h:468](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L468)
@@ -1081,6 +1196,13 @@ Ic_term_get_color_bits без аргументов возвращает подд
   ```lm2
   ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удобство: если это начало token, возвращает длину (или <= 0, если не найден).
+
+  </details>
 
   **Реализация C:** [stringbuf.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1012)
 
@@ -1177,6 +1299,15 @@ IsDigit:
   ```lm2
   ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удобство: соответствует ли это указанному token?
+  Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte).
+  Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0.
+
+  </details>
 
   **Реализация C:** [stringbuf.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1030)
 
@@ -1343,6 +1474,13 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   **Форма вызова `ic_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: ic_print()
+
+  </details>
+
   **Реализация C:** [isocline.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-111)
 
   Источник: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L98) · [isocline.h:100](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L100)
@@ -1373,6 +1511,13 @@ Vt выбирает терминал; is_utf8 включает или выклю
   ```
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: ic_print()
+
+  </details>
 
   **Реализация C:** [isocline.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-128)
 
@@ -1477,6 +1622,13 @@ Vt выбирает терминал; is_utf8 включает или выклю
   ```lm2
   ui\terminal\isocline\ic_vprintf(input_fmt input_args)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: ic_print
+
+  </details>
 
   **Реализация C:** [isocline.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-118)
 
@@ -1998,6 +2150,14 @@ WriteCaption:
   ```lm2
   ui\terminal\isocline\ic_starts_with(input_s input_prefix)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------- Сопоставление string
+  -------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [common.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=ru#line-80)
 

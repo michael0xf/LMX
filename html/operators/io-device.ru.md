@@ -56,6 +56,16 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите первый byte `data` в отчет ID отчета, который нужно прочитать.
+  Обязательно оставьте место для этого дополнительного byte в `data`. По возвращении первый byte по-прежнему будет содержать отчет ID, а данные отчета начнутся с data[1].
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1623)
 
   Источник: [SDL_hidapi.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L441) · [SDL_hidapi.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L462)
@@ -75,6 +85,15 @@
   ```lm2
   io\device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пользователь должен предоставить предварительно выделенный buffer, в который будет скопирован descriptor. Рекомендуемый размер предварительно выделенного buffer — 4096 byte.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1683)
 
@@ -96,6 +115,16 @@
   io\device\sdl\hid_read(input_dev input_data input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отчеты о вводе возвращаются на хост через INTERRUPT IN endpoint.
+  Первый byte будет содержать номер отчета, если устройство использует нумерованные отчеты.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1595)
 
   Источник: [SDL_hidapi.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L353) · [SDL_hidapi.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L372)
@@ -115,6 +144,16 @@
   ```lm2
   io\device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отчеты о вводе возвращаются на хост через INTERRUPT IN endpoint.
+  Первый byte будет содержать номер отчета, если устройство использует нумерованные отчеты.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1588)
 
@@ -145,6 +184,15 @@
   ```lm2
   io\device\sdl\hid_send_feature_report(input_dev input_data input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отчеты о функциях отправляются через конечную точку управления как передача Set_Report. Первый byte `data` должен содержать отчет ID. Для устройств, которые поддерживают только один отчет, необходимо установить значение 0x0. Остальные byte содержат данные отчета. Поскольку отчет ID является обязательным, вызовы SDL_hid_send_feature_report() всегда будут содержать на один byte больше, чем содержится в отчете. Например, если длина скрытого отчета составляет 16 byte, byte 17 должны быть переданы в SDL_hid_send_feature_report(): отчет ID (или 0x0 для устройств, которые не используют нумерованные отчеты), за которыми следуют данные отчета (byte 16). В этом примере переданная длина будет 17.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1609)
 
@@ -177,6 +225,18 @@
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Первый byte `data` должен содержать отчет ID. Для устройств, которые поддерживают только один отчет, необходимо установить значение 0x0. Остальные byte содержат данные отчета. Поскольку отчет ID является обязательным, вызовы SDL_hid_write() всегда будут содержать на один byte больше, чем содержится в отчете.
+  Например, если длина скрытого отчета составляет 16 byte, byte 17 должны быть переданы в SDL_hid_write(), отчет ID (или 0x0 для устройств с одним отчетом), а затем данные отчета (byte 16). В этом примере переданная длина будет равна 17.
+
+  SDL_hid_write() . Данные будут отправлены в первую конечную точку OUT, если таковая существует. Если этого не произойдет, данные будут отправлены через конечную точку управления (конечная точка 0).
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1581)
 
@@ -212,6 +272,13 @@ Init/exit управляют подсистемой HID без аргумент�
   io\device\sdl\hid_ble_scan(input_active)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1690)
 
   Источник: [SDL_hidapi.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L556) · [SDL_hidapi.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L563)
@@ -232,6 +299,13 @@ Init/exit управляют подсистемой HID без аргумент�
   io\device\sdl\hid_close(input_dev)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1630)
 
   Источник: [SDL_hidapi.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L464) · [SDL_hidapi.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L473)
@@ -251,6 +325,19 @@ Init/exit управляют подсистемой HID без аргумент�
   ```lm2
   io\device\sdl\hid_device_change_count()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перечисление устройств HID — дорогостоящая операция, поэтому вы можете вызвать ее, чтобы узнать, произошли ли какие-либо изменения в системных устройствах с момента последнего вызова этой function. Изменение возвращаемого счетчика не обязательно означает, что что-то изменилось, но вы можете вызвать SDL_hid_enumerate(), чтобы получить обновленный список устройств.
+
+  Вызов этой function в первый раз может привести к выделению thread или другого системного ресурса для отслеживания уведомлений об изменении устройства.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_hid_enumerate
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1320)
 
@@ -284,6 +371,19 @@ Init/exit управляют подсистемой HID без аргумент�
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает связанный список всех устройств HID, подключенных к системе, которые соответствуют vendor_id и product_id. Если для `vendor_id` установлено значение 0, то подойдет любой поставщик. Если для `product_id` установлено значение 0, то подойдет любой продукт. Если для `vendor_id` и `product_id` установлено значение 0, то будут возвращены все устройства HID.
+
+  По умолчанию SDL будет перечислять только контроллеры, чтобы снизить риск зависания или сбоя из-за плохих драйверов, но для SDL_HINT_HIDAPI_ENUMERATE_ONLY_CONTROLLERS можно установить значение "0" для перечисления всех устройств HID.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_hid_device_change_count
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1400)
 
   Источник: [SDL_hidapi.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L215) · [SDL_hidapi.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L241)
@@ -304,6 +404,17 @@ Init/exit управляют подсистемой HID без аргумент�
   io\device\sdl\hid_exit()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function освобождает все статические данные, связанные с HIDAPI. Его следует вызывать в конце выполнения, чтобы избежать утечек memory.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_hid_init
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1275)
 
   Источник: [SDL_hidapi.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L179) · [SDL_hidapi.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L192)
@@ -321,6 +432,15 @@ Init/exit управляют подсистемой HID без аргумент�
   ```lm2
   io\device\sdl\hid_free_enumeration(input_devs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function освобождает связанный список, созданный SDL_hid_enumerate().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1476)
 
@@ -342,6 +462,13 @@ Init/exit управляют подсистемой HID без аргумент�
   io\device\sdl\hid_get_device_info(input_dev)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1668)
 
   Источник: [SDL_hidapi.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L528) · [SDL_hidapi.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L538)
@@ -361,6 +488,16 @@ Init/exit управляют подсистемой HID без аргумент�
   ```lm2
   io\device\sdl\hid_get_feature_report(input_dev input_data input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите первый byte `data` в отчет ID отчета, который нужно прочитать.
+  Обязательно оставьте место для этого дополнительного byte в `data`. По возвращении первый byte по-прежнему будет содержать отчет ID, а данные отчета начнутся с data[1].
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1616)
 
@@ -382,6 +519,13 @@ Init/exit управляют подсистемой HID без аргумент�
   io\device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1661)
 
   Источник: [SDL_hidapi.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L514) · [SDL_hidapi.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L526)
@@ -401,6 +545,13 @@ Init/exit управляют подсистемой HID без аргумент�
   ```lm2
   io\device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1640)
 
@@ -422,6 +573,13 @@ Init/exit управляют подсистемой HID без аргумент�
   io\device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1647)
 
   Источник: [SDL_hidapi.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L488) · [SDL_hidapi.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L499)
@@ -441,6 +599,17 @@ Init/exit управляют подсистемой HID без аргумент�
   ```lm2
   io\device\sdl\hid_get_properties(input_dev)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Следующие свойства, доступные read-only, предоставляются SDL:
+
+  - `SDL_PROP_HIDAPI_LIBUSB_DEVICE_HANDLE_POINTER`:  — libusb_device_handle, связанным с устройством, если оно было открыто с помощью libusb.
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1571)
 
@@ -462,6 +631,13 @@ Init/exit управляют подсистемой HID без аргумент�
   io\device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1654)
 
   Источник: [SDL_hidapi.h:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L501) · [SDL_hidapi.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L512)
@@ -481,6 +657,19 @@ Init/exit управляют подсистемой HID без аргумент�
   ```lm2
   io\device\sdl\hid_init()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function инициализирует библиотеку HIDAPI. Его вызов не является строго обязательным, поскольку он будет вызван автоматически SDL_hid_enumerate() и любой из function SDL_hid_open_*(), если это необходимо. Однако эту function следует вызывать в начале выполнения, если есть вероятность одновременного открытия handle HIDAPI разными thread.
+
+  Каждый вызов этой function должен иметь соответствующий вызов SDL_hid_exit().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_hid_exit
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1205)
 
@@ -502,6 +691,15 @@ Init/exit управляют подсистемой HID без аргумент�
   io\device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `serial_number` — NULL, открывается первое устройство с указанными VID и PID.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1489)
 
   Источник: [SDL_hidapi.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L255) · [SDL_hidapi.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L271)
@@ -522,6 +720,15 @@ Init/exit управляют подсистемой HID без аргумент�
   io\device\sdl\hid_open_path(input_path)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя пути определяется путем вызова SDL_hid_enumerate(), или можно использовать имя пути, зависящее от платформы (например: /dev/hidraw0 в Linux).
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_hidapi.c:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1530)
 
   Источник: [SDL_hidapi.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L273) · [SDL_hidapi.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L285)
@@ -541,6 +748,17 @@ Init/exit управляют подсистемой HID без аргумент�
   ```lm2
   io\device\sdl\hid_set_nonblocking(input_dev input_nonblock)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В неблокирующем режиме вызовы SDL_hid_read() немедленно вернут результат со значением 0, если нет данных для чтения. В режиме блокировки SDL_hid_read() будет ждать (блокироваться), пока не появятся данные для чтения, прежде чем вернуться.
+
+  Неблокировку можно включить и выключить в любой момент.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_hidapi.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=ru#line-1602)
 

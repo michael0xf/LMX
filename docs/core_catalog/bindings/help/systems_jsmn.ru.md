@@ -34,6 +34,8 @@ ReadJsonObject:
 <a id="method-capi_9ce7ca0b18ad1db1"></a>
 ## `jsmn_init`
 
+Создайте parser JSON для array token.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -43,8 +45,6 @@ ReadJsonObject:
 ```c
 JSMN_API void jsmn_init ( jsmn_parser * parser )
 ```
-
-Создайте parser JSON для array token.
 
 **Нативный результат:** `void`.
 
@@ -64,6 +64,8 @@ document\json\jsmn\jsmn_init(input_parser)
 <a id="method-capi_b68087f984a35ebb"></a>
 ## `jsmn_parse`
 
+Запустите parser JSON. Он анализирует string данных JSON и формирует array token, каждый из которых описывает один object JSON.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -79,8 +81,6 @@ document\json\jsmn\jsmn_init(input_parser)
 ```c
 JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t len , jsmntok_t * tokens , const unsigned int num_tokens )
 ```
-
-Запустите parser JSON. Он анализирует string данных JSON и формирует array token, каждый из которых описывает один object JSON.
 
 **Нативный результат:** `int`.
 

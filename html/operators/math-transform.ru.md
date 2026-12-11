@@ -46,6 +46,14 @@
   math\transform\wavelib\fft_init(input_N input_sgn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создано: апрель 14, 2013
+  Автор: Рафат Хусейн
+
+  </details>
+
   **Реализация C:** [hsfft.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=ru#line-11)
 
   Источник: [hsfft.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/src/hsfft.c#L1) · [wavelib.h:52](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d8199431fde821d7253ac/header/wavelib.h#L52)
@@ -63,6 +71,14 @@
   ```lm2
   math\transform\wavelib\fft_real_init(input_N input_sgn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создано: апрель 20, 2013
+  Автор: Рафат Хусейн
+
+  </details>
 
   **Реализация C:** [real.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=ru#line-10)
 
@@ -118,6 +134,14 @@
   math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполните FFT для комплексного input buffer.
+  для прямого FFT fin должно быть f[0] , f[1] , ... ,f[nfft-1] fout будет F[0] , F[1] , ... ,F[nfft-1] Обратите внимание, что каждый элемент является сложным и доступен как f[k].r и f[k].i
+
+  </details>
+
   **Реализация C:** [kiss_fft.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-397)
 
   Источник: [kiss_fft.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L119) · [kiss_fft.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fft.h#L129)
@@ -135,6 +159,29 @@
   ```lm2
   math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализируйте buffer cfg/состояния алгоритма FFT (или IFFT).
+
+  типичное использование: kiss_fft_cfg mycfg=kiss_fft_alloc(1024,0,NULL,NULL);
+
+  return value из fft_alloc — это buffer cfg, используемый внутри процедуры fft или NULL.
+
+  Если lenmem равен NULL, то kiss_fft_alloc выделит buffer cfg с помощью malloc.
+  return value должно быть free()d, чтобы избежать утечек memory.
+
+  Состояние может быть помещено в предоставленный пользователем buffer 'mem':
+  Если lenmem не NULL, а mem не NULL и *lenmem достаточно велик, то function помещает cfg в mem и размер, используемый в *lenmem, и возвращает mem.
+
+  Если lenmem не NULL и (mem NULL или *lenmem недостаточно велик), то function возвращает NULL и помещает минимальный размер buffer cfg в *lenmem.
+
+  Вызываемая пользователем function для выделения всего необходимого места для хранения FFT.
+
+  return value — это непрерывный блок memory, выделенный с помощью malloc.  Таким образом, его можно освободить с помощью free(), а не с помощью function, специфичной для kiss_fft.
+
+  </details>
 
   **Реализация C:** [kiss_fft.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-337)
 
@@ -216,6 +263,42 @@
   math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По сути, каждый этап начинается с преобразования матрицы в 2d-матрицу DixSi.
+  Из каждого столбца берется БПФ размера Di, транспонируя матрицу по мере ее продвижения.
+
+  Вот пример 3-d:
+  Возьмем матрицу 2x3x4, расположенную в memory в виде непрерывного buffer [ [ [ a b c d ] [ e f g h ] [ i j k l ] ] [ [ m n o p ] [ q r s t ] [ u v w x ] ] ]
+
+  Этап 0 ( D=2): обрабатывать buffer как матрицу 2x12 [[a b ... k l] [m n ... w x] ]
+
+  FFT каждый столбец размером 2.
+  Транспонируйте матрицу одновременно с помощью kiss_fft_stride.
+
+  [ [ а+м а-м ] [ б+н б-н] ...
+  [ k+w k-w ] [ l+x l-x ] ]
+
+  Примечание fft([x y]) == [x+y x-y]
+
+  Этап 1 ( D=3) обрабатывает buffer (выходные данные этапа D=2) как матрицу 3x8, [ [ a+ma a-m b+n b-n c+o c-o d+p d-p ] [ e+q e-q f+r f-r g+s g-s h+t h-t ] [ i+u i-u j+v j-v k+w k-w l+x l-x ] ]
+
+  И выполните БПФ (размер = 3) для каждого из столбцов, как указано выше, транспонируя матрицу по мере ее выполнения.  Результатом этапа 1 является (Легенда: ap = [ a+m e+q i+u ] am = [ a-m e-q i-u ] )
+
+  [ [ sum(ap) fft(ap)[0] fft(ap)[1] ] [ sum(am) fft(am)[0] fft(am)[1] ] [ sum(bp) fft(bp)[0] fft(bp)[1] ] [ sum(bm) fft(bm)[0] fft(bm)[1] ] [ sum(cp) fft(cp)[0] fft(cp)[1] ] [ сумма(см) fft(см)[0] fft(см)[1] ] [ сумма(dp) fft(dp)[0] fft(dp)[1] ] [ сумма(дм) fft(дм)[0] ффт(дм)[1] ] ]
+
+  Этап 2 ( D=4) обрабатывает этот buffer как матрицу 4*6 , [ [ sum(ap) fft(ap)[0] fft(ap)[1] sum(am) fft(am)[0] fft(am)[1] ] [ sum(bp) fft(bp)[0] fft(bp)[1] sum(bm) fft(bm)[0] fft(bm)[1] ] [sum(cp) fft(cp)[0] fft(cp)[1] sum(см) fft(см)[0] fft(см)[1] ]
+  [ sum(dp) fft(dp)[0] fft(dp)[1] sum(dm) fft(dm)[0] fft(dm)[1] ] ]
+
+  Затем выполняет БПФ для каждого столбца, транспонируя по мере его выполнения.
+
+  Полученная матрица представляет собой 3d FFT входной матрицы 2x3x4.
+
+  Для проверки работоспособности обратите внимание, что первый элемент выходных данных конечного этапа (термин DC) — это sum( [ sum(ap) sum(bp) sum(cp) sum(dp) ]) , т. е. суммирование всех входных элементов 24.
+
+  </details>
+
   **Реализация C:** [kiss_fftnd.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-156)
 
   Источник: [kiss_fftnd.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftnd.c#L94) · [kiss_fftnd.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftnd.h#L21)
@@ -249,6 +332,13 @@
   ```lm2
   math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вы не хотите выделять пространство, используйте mem = lenmem = NULL.
+
+  </details>
 
   **Реализация C:** [kiss_fftndr.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-74)
 
@@ -302,6 +392,13 @@
   math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вы не хотите выделять пространство, используйте mem = lenmem = NULL.
+
+  </details>
+
   **Реализация C:** [kiss_fftr.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-63)
 
   Источник: [kiss_fftr.h:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L30) · [kiss_fftr.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/kissfft/kiss_fftr.h#L37)
@@ -353,6 +450,26 @@
   ```lm2
   math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  'input' и 'output' не нуждаются в выравнивании - если какой-либо из PFFASTCONV_DIRECT_INP или PFFASTCONV_DIRECT_OUT не установлен в 'flags'.
+
+  inputLen > , разрешен выход 'blockLen' (из pffastconv_new_setup()).
+  в этом случае для обработки ввода [] внутри вызывается несколько БПФ.
+
+  Вектор 'output' должен иметь размер >= (inputLen - filterLen + 1)
+
+  установите bool опцию 'applyFlush' для обработки полного ввода[].
+  с помощью этой опции также обрабатываются «хвостовые выборки» входных данных.
+  Это может быть неэффективно, поскольку FFT вызывается для создания меньшего количества выходных выборок, чем это возможно.
+  Эта опция полезна для обработки последних выборок входных данных (файла) или для уменьшения задержки.
+
+  return value — это количество произведенных выборок в выходных данных [].
+  такое же количество выборок обрабатывается из input[]. чтобы продолжить обработку, вызывающая сторона должна сохранить/переместить оставшиеся выборки ввода[].
+
+  </details>
 
   **Реализация C:** [pffastconv.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-142)
 
@@ -421,6 +538,15 @@
   ```lm2
   math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  'flags' — это bitmask над перечислением 'pffastconv_flags_t'.
+
+  structure PFFASTCONV_Setup не может использоваться несколькими фильтрами или параллельными thread.
+
+  </details>
 
   **Реализация C:** [pffastconv.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-57)
 
@@ -675,6 +801,25 @@
   math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразования не масштабируются: PFFFT_BACKWARD(PFFFT_FORWARD(x)) = N*x.
+  Обычно вам потребуется масштабировать обратное преобразование на 1/N.
+
+  pointer 'work' должен указывать на область из N (2*N для комплексного fft) чисел с плавающей запятой, правильно выровненных. Если 'work' — это NULL, то вместо этого будет использоваться stack (вероятно, это лучшая стратегия для небольших FFTs, скажем, для N < 16384). thread обычно имеют небольшой stack, поэтому не хватает memory, что обычно приводит к сбою!
+  В этом случае используйте heap с pffft_aligned_malloc().
+
+  Для реального прямого преобразования (PFFFT_REAL | PFFFT_FORWARD)  с реальным входом и длиной входа (= преобразования) N выходной array представляет собой комплекс 'mostly':
+  index k в 1 .. N/2 -1   соответствует частоте k * Samplerate / N index k == 0 является особым случаем:
+  часть real() содержит результат для частоты DC 0, часть imag() содержит результат для частоты Найквиста Samplerate/2. Как частота 0, так и компоненты половинной частоты, которые являются действительными, собраны в первой записи как F(0)+i*F(N/2).
+
+  При размере выходных комплексных значений N/2 (=N действительных/изображенных значений) очевидно, что результат для отрицательных частот не выводится, что является причиной симметрии.
+
+  input и output могут ссылаться на одну область memory (alias).
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026)
 
   Источник: [pffft.h:136](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L136) · [pffft.h:169](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L169)
@@ -692,6 +837,13 @@
   ```lm2
   math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ввод и вывод могут иметь псевдонимы.
+
+  </details>
 
   **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030)
 
@@ -711,6 +863,19 @@
   math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При масштабировании == 1 конвейер Transform(x, FORWARD) ->
+  pffft_zconvolve_zp() -> transform(.., BACKWARD) дает круговую свертку x с фильтром с единичным коэффициентом усиления.
+  'scaling' задает дополнительный коэффициент усиления.
+
+  Предостережение относительно макета: неупорядоченный макет REAL упаковывает два вещественных граничных коэффициента F(0) и F(N/2) в первые полосы первых двух векторов, где F(N/2) занимает мнимую полосу. pffft_zconvert_zp() сохраняет эту полосу (масштабированную), поэтому выходные данные не представляют собой простой спектр: умножайте его только на pffft_zconvolve_zp(), но никогда на pffft_zconvolve_scale() или pffft_zconvolve(), которые будут перекрестно умножать полосы DC и Найквиста.
+
+  Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774)
 
   Источник: [pffft.h:236](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L236) · [pffft.h:261](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L261)
@@ -728,6 +893,15 @@
   ```lm2
   math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполняемая операция: dft_ab = dft_a * dft_b
+
+  pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+  </details>
 
   **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723)
 
@@ -747,6 +921,15 @@
   math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполняемая операция: dft_ab += (dft_a * fdt_b)*масштабирование
+
+  pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619)
 
   Источник: [pffft.h:194](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L194) · [pffft.h:206](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L206)
@@ -764,6 +947,13 @@
   ```lm2
   math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устаревший синоним для pffft_zconvolve_scale() — сохранен для совместимости с ABI.
+
+  </details>
 
   **Реализация C:** [pffft.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=ru#line-140)
 
@@ -783,6 +973,15 @@
   math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполняемая операция: dft_ab = (dft_a * fdt_b)*масштабирование
+
+  pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671)
 
   Источник: [pffft.h:208](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L208) · [pffft.h:220](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L220)
@@ -801,6 +1000,13 @@
   math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812)
 
   Источник: [pffft.h:263](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L263) · [pffft.h:275](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft.h#L275)
@@ -818,6 +1024,15 @@
   ```lm2
   math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  (для реальных преобразований как компоненты 0-частоты, так и компоненты половинной частоты, которые являются реальными, собираются в первой записи как F(0)+i*F(n/2+1). . Обратите внимание, что исходный fftpack действительно поместил F(n/2+1)  в конце array).
+
+  ввод и вывод не должны иметь псевдонимов.
+
+  </details>
 
   **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243)
 
@@ -1038,6 +1253,19 @@
   math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразования не масштабируются: PFFFT_BACKWARD(PFFFT_FORWARD(x)) = N*x.
+  Обычно вам потребуется масштабировать обратное преобразование на 1/N.
+
+  pointer 'work' должен указывать на область из N (2*N для комплексного fft) двойных значений, правильно выровненных. Если 'work' — это NULL, то вместо этого будет использоваться stack (вероятно, это лучшая стратегия для небольших FFT, скажем, для N < 16384). thread обычно имеют небольшой stack, поэтому не хватает memory, что обычно приводит к сбою!
+  В этом случае используйте heap с pffft_aligned_malloc().
+
+  ввод и вывод могут иметь псевдонимы.
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026)
 
   Источник: [pffft_double.h:141](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L141) · [pffft_double.h:161](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L161)
@@ -1055,6 +1283,13 @@
   ```lm2
   math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ввод и вывод могут иметь псевдонимы.
+
+  </details>
 
   **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030)
 
@@ -1074,6 +1309,20 @@
   math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При масштабировании == 1 конвейер pffftd_transform(x, FORWARD) ->
+  pffftd_zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивает круговую свертку x с фильтром с единичным коэффициентом усиления.
+  'scaling' задает дополнительный коэффициент усиления.
+
+  Предостережение относительно макета: неупорядоченный макет REAL упаковывает два действительных граничных коэффициента F(0) и F(N/2) в первые полосы первых двух векторов, где F(N/2) занимает мнимую полосу. pffftd_zconvert_zp() сохраняет эту полосу (масштабируется), поэтому выходные данные
+  не является простым спектром: умножайте его только с помощью pffftd_zconvolve_zp(), но никогда с pffftd_zconvolve_scale() или pffftd_zconvolve(), что приведет к перекрестному умножению полос DC и Найквиста.
+
+  Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774)
 
   Источник: [pffft_double.h:228](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L228) · [pffft_double.h:253](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L253)
@@ -1091,6 +1340,15 @@
   ```lm2
   math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполняемая операция: dft_ab = dft_a * dft_b
+
+  pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+  </details>
 
   **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723)
 
@@ -1110,6 +1368,15 @@
   math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполняемая операция: dft_ab += (dft_a * fdt_b)*масштабирование
+
+  pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619)
 
   Источник: [pffft_double.h:186](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L186) · [pffft_double.h:198](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L198)
@@ -1127,6 +1394,13 @@
   ```lm2
   math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устаревший синоним для pffftd_zconvolve_scale() — сохранен для совместимости с ABI.
+
+  </details>
 
   **Реализация C:** [pffft_double.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=ru#line-151)
 
@@ -1146,6 +1420,15 @@
   math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполняемая операция: dft_ab = (dft_a * fdt_b)*масштабирование
+
+  pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671)
 
   Источник: [pffft_double.h:200](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L200) · [pffft_double.h:212](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L212)
@@ -1164,6 +1447,13 @@
   math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
+
+  </details>
+
   **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812)
 
   Источник: [pffft_double.h:255](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L255) · [pffft_double.h:267](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c222ce17f573a2343fd4aad/include/pffft/pffft_double.h#L267)
@@ -1181,6 +1471,15 @@
   ```lm2
   math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  (для реальных преобразований как компоненты 0-частоты, так и компоненты половинной частоты, которые являются реальными, собираются в первой записи как F(0)+i*F(n/2+1). . Обратите внимание, что исходный fftpack действительно поместил F(n/2+1)  в конце array).
+
+  ввод и вывод не должны иметь псевдонимов.
+
+  </details>
 
   **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243)
 

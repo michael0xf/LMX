@@ -748,6 +748,8 @@ crypto\libsodium\crypto_aead_aes256gcm_abytes()
 <a id="method-capi_f1a782b1d1592e1a"></a>
 ## `crypto_aead_aes256gcm_beforenm`
 
+-- Интерфейс предварительных вычислений --
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -760,8 +762,6 @@ crypto\libsodium\crypto_aead_aes256gcm_abytes()
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_beforenm ( crypto_aead_aes256gcm_state * ctx_ , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
-
--- Интерфейс предварительных вычислений --
 
 **Нативный результат:** `int`.
 
@@ -1645,6 +1645,8 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c inpu
 <a id="method-capi_4760d4992a0c11b3"></a>
 ## `crypto_aead_chacha20poly1305_ietf_keybytes`
 
+-- Конструкция IETF ChaCha20-Poly1305 с одноразовым номером 96 и внутренним счетчиком 32 --
+
 ### Аргументы
 
 Без аргументов.
@@ -1654,8 +1656,6 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c inpu
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_keybytes ( void )
 ```
-
--- Конструкция IETF ChaCha20-Poly1305 с одноразовым номером 96 и внутренним счетчиком 32 --
 
 **Нативный результат:** `size_t`.
 
@@ -1787,6 +1787,8 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
 <a id="method-capi_aba3d3ddede0c026"></a>
 ## `crypto_aead_chacha20poly1305_keybytes`
 
+-- Оригинальная конструкция ChaCha20-Poly1305 с одноразовым номером 64 и внутренним счетчиком 64 --
+
 ### Аргументы
 
 Без аргументов.
@@ -1796,8 +1798,6 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_keybytes ( void )
 ```
-
--- Оригинальная конструкция ChaCha20-Poly1305 с одноразовым номером 64 и внутренним счетчиком 64 --
 
 **Нативный результат:** `size_t`.
 
@@ -3360,6 +3360,8 @@ crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
 <a id="method-capi_96a8fd1c9797f2dc"></a>
 ## `crypto_box_beforenmbytes`
 
+-- Интерфейс предварительных вычислений --
+
 ### Аргументы
 
 Без аргументов.
@@ -3369,8 +3371,6 @@ crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
 ```c
 SODIUM_EXPORT size_t crypto_box_beforenmbytes ( void )
 ```
-
--- Интерфейс предварительных вычислений --
 
 **Нативный результат:** `size_t`.
 
@@ -3418,6 +3418,8 @@ crypto\libsodium\crypto_box_boxzerobytes()
 <a id="method-capi_41dcaa3eab80c653"></a>
 ## `crypto_box_curve25519xchacha20poly1305_beforenm`
 
+-- Интерфейс предварительных вычислений --
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3431,8 +3433,6 @@ crypto\libsodium\crypto_box_boxzerobytes()
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_beforenm ( unsigned char * k , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
-
--- Интерфейс предварительных вычислений --
 
 **Нативный результат:** `int`.
 
@@ -4215,6 +4215,8 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
 <a id="method-capi_d6adce4a84795977"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_boxzerobytes`
 
+-- Интерфейс совместимости с NaCl ; Требует заполнения -
+
 ### Аргументы
 
 Без аргументов.
@@ -4224,8 +4226,6 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_boxzerobytes ( void )
 ```
-
--- Интерфейс совместимости с NaCl ; Требует заполнения -
 
 **Нативный результат:** `size_t`.
 
@@ -5172,6 +5172,8 @@ crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_
 <a id="method-capi_39d9f51ab3f8ce99"></a>
 ## `crypto_box_sealbytes`
 
+-- Эфемерный интерфейс SK --
+
 ### Аргументы
 
 Без аргументов.
@@ -5181,8 +5183,6 @@ crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_
 ```c
 SODIUM_EXPORT size_t crypto_box_sealbytes ( void )
 ```
-
--- Эфемерный интерфейс SK --
 
 **Нативный результат:** `size_t`.
 
@@ -5302,6 +5302,8 @@ crypto\libsodium\crypto_box_seedbytes()
 <a id="method-capi_91a7712d6e64cd44"></a>
 ## `crypto_box_zerobytes`
 
+-- Интерфейс совместимости с NaCl ; Требует заполнения -
+
 ### Аргументы
 
 Без аргументов.
@@ -5311,8 +5313,6 @@ crypto\libsodium\crypto_box_seedbytes()
 ```c
 SODIUM_EXPORT size_t crypto_box_zerobytes ( void )
 ```
-
--- Интерфейс совместимости с NaCl ; Требует заполнения -
 
 **Нативный результат:** `size_t`.
 
@@ -5392,6 +5392,8 @@ crypto\libsodium\crypto_core_ed25519_bytes()
 <a id="method-capi_6e339f142f3fe12b"></a>
 ## `crypto_core_ed25519_from_hash`
 
+LCOV_EXCL_START
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5404,8 +5406,6 @@ crypto\libsodium\crypto_core_ed25519_bytes()
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_from_hash ( unsigned char * p , const unsigned char * h ) __attribute__ ( ( nonnull ) ) __attribute__ ( ( deprecated ) )
 ```
-
-LCOV_EXCL_START
 
 **Нативный результат:** `int`.
 
@@ -5425,6 +5425,8 @@ crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
 <a id="method-capi_9566338db6c46a1d"></a>
 ## `crypto_core_ed25519_from_uniform`
 
+Уведомление об удалении: эта function недокументирована и помечена как устаревшая начиная с 2019. Оно будет удалено. binding не должны ссылаться на него.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5437,8 +5439,6 @@ crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_from_uniform ( unsigned char * p , const unsigned char * r ) __attribute__ ( ( nonnull ) )
 ```
-
-Уведомление об удалении: эта function недокументирована и помечена как устаревшая начиная с 2019. Оно будет удалено. binding не должны ссылаться на него.
 
 **Нативный результат:** `int`.
 
@@ -5558,6 +5558,8 @@ crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
 <a id="method-capi_8985f5e5fc4263ad"></a>
 ## `crypto_core_ed25519_random`
 
+LCOV_EXCL_STOP
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5567,8 +5569,6 @@ crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
 ```
-
-LCOV_EXCL_STOP
 
 **Нативный результат:** `void`.
 
@@ -5765,6 +5765,8 @@ crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
 <a id="method-capi_00db3485b0d7759e"></a>
 ## `crypto_core_ed25519_scalar_reduce`
 
+Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5775,8 +5777,6 @@ crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
-
-Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
 
 **Нативный результат:** `void`.
 
@@ -6059,6 +6059,8 @@ crypto\libsodium\crypto_core_hchacha20_outputbytes()
 <a id="method-capi_1a9a5444b7022c9a"></a>
 ## `crypto_core_hsalsa20`
 
+версия 20080912 DJ Bernstein Общественное достояние.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6073,8 +6075,6 @@ crypto\libsodium\crypto_core_hchacha20_outputbytes()
 ```c
 SODIUM_EXPORT int crypto_core_hsalsa20 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
 ```
-
-версия 20080912 DJ Bernstein Общественное достояние.
 
 **Нативный результат:** `int`.
 
@@ -6788,6 +6788,8 @@ crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
 <a id="method-capi_9d11dfc02f116f33"></a>
 ## `crypto_core_ristretto255_scalar_reduce`
 
+Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6798,8 +6800,6 @@ crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
-
-Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
 
 **Нативный результат:** `void`.
 
@@ -6942,6 +6942,8 @@ crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
 <a id="method-capi_9d136b21fcc90c73"></a>
 ## `crypto_core_salsa2012`
 
+LCOV_EXCL_START
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6956,8 +6958,6 @@ crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
 ```c
 SODIUM_EXPORT int crypto_core_salsa2012 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
 ```
-
-LCOV_EXCL_START
 
 **Нативный результат:** `int`.
 
@@ -12492,6 +12492,8 @@ crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
 <a id="method-capi_3e0d22a24ca60e8b"></a>
 ## `crypto_pwhash`
 
+С помощью этой function не забудьте сохранить все parameter, включая идентификатор алгоритма, чтобы получить детерминированный результат. Определения crypto_pwhash_*, включая crypto_pwhash_ALG_DEFAULT, могут измениться.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12510,8 +12512,6 @@ crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
 ```c
 SODIUM_EXPORT int crypto_pwhash ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
-
-С помощью этой function не забудьте сохранить все parameter, включая идентификатор алгоритма, чтобы получить детерминированный результат. Определения crypto_pwhash_*, включая crypto_pwhash_ALG_DEFAULT, могут измениться.
 
 **Нативный результат:** `int`.
 
@@ -14957,6 +14957,8 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
 <a id="method-capi_fa4a2d7eb34af807"></a>
 ## `crypto_pwhash_str`
 
+Выходная string уже содержит все необходимые parameter, включая идентификатор алгоритма. string — это все, что необходимо сохранить для проверки пароля.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14972,8 +14974,6 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
 ```c
 SODIUM_EXPORT int crypto_pwhash_str ( char out [ crypto_pwhash_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
-
-Выходная string уже содержит все необходимые parameter, включая идентификатор алгоритма. string — это все, что необходимо сохранить для проверки пароля.
 
 **Нативный результат:** `int`.
 
@@ -15160,6 +15160,8 @@ crypto\libsodium\crypto_pwhash_strprefix()
 <a id="method-capi_5c4ccb01e98572c3"></a>
 ## `crypto_scalarmult`
 
+Примечание. Не используйте результат этой function непосредственно для key exchange.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15174,12 +15176,6 @@ crypto\libsodium\crypto_pwhash_strprefix()
 SODIUM_EXPORT int crypto_scalarmult ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-Примечание. Не используйте результат этой function непосредственно для key exchange.
-
-Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
-
-Или, если это не вариант, вместо этого используйте crypto_kx() API .
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`crypto_scalarmult`](../crypto.lm2#L4416):**
@@ -15187,6 +15183,15 @@ SODIUM_EXPORT int crypto_scalarmult ( unsigned char * q , const unsigned char * 
 ```lm2
 crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
+
+Или, если это не вариант, вместо этого используйте crypto_kx() API .
+
+</details>
 
 **Реализация C:** [crypto_scalarmult.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-17)
 
@@ -15257,6 +15262,8 @@ crypto\libsodium\crypto_scalarmult_bytes()
 <a id="method-capi_81ff33abd79bf195"></a>
 ## `crypto_scalarmult_curve25519`
 
+Примечание. Не используйте результат этой function непосредственно для key exchange.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15271,12 +15278,6 @@ crypto\libsodium\crypto_scalarmult_bytes()
 SODIUM_EXPORT int crypto_scalarmult_curve25519 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-Примечание. Не используйте результат этой function непосредственно для key exchange.
-
-Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
-
-Или, если это не вариант, вместо этого используйте crypto_kx() API .
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`crypto_scalarmult_curve25519`](../crypto.lm2#L4424):**
@@ -15284,6 +15285,15 @@ SODIUM_EXPORT int crypto_scalarmult_curve25519 ( unsigned char * q , const unsig
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
+
+Или, если это не вариант, вместо этого используйте crypto_kx() API .
+
+</details>
 
 **Реализация C:** [scalarmult_curve25519.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=ru#line-15)
 
@@ -15382,6 +15392,8 @@ crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
 <a id="method-capi_a8be56e6988ce8d9"></a>
 ## `crypto_scalarmult_ed25519`
 
+Примечание. Не используйте результат этой function непосредственно для key exchange.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15396,12 +15408,6 @@ crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
 SODIUM_EXPORT int crypto_scalarmult_ed25519 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-Примечание. Не используйте результат этой function непосредственно для key exchange.
-
-Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
-
-Или, если это не вариант, вместо этого используйте crypto_kx() API .
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`crypto_scalarmult_ed25519`](../crypto.lm2#L4432):**
@@ -15409,6 +15415,15 @@ SODIUM_EXPORT int crypto_scalarmult_ed25519 ( unsigned char * q , const unsigned
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
+
+Или, если это не вариант, вместо этого используйте crypto_kx() API .
+
+</details>
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-60)
 
@@ -15610,6 +15625,8 @@ crypto\libsodium\crypto_scalarmult_primitive()
 <a id="method-capi_eb11abe146ab3a3b"></a>
 ## `crypto_scalarmult_ristretto255`
 
+Примечание. Не используйте результат этой function непосредственно для key exchange.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15624,12 +15641,6 @@ crypto\libsodium\crypto_scalarmult_primitive()
 SODIUM_EXPORT int crypto_scalarmult_ristretto255 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-Примечание. Не используйте результат этой function непосредственно для key exchange.
-
-Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
-
-Или, если это не вариант, вместо этого используйте crypto_kx() API .
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`crypto_scalarmult_ristretto255`](../crypto.lm2#L4447):**
@@ -15637,6 +15648,15 @@ SODIUM_EXPORT int crypto_scalarmult_ristretto255 ( unsigned char * q , const uns
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Хешируйте результат с public key, чтобы вычислить общий secret key: H(q || client_pk || server_pk)
+
+Или, если это не вариант, вместо этого используйте crypto_kx() API .
+
+</details>
 
 **Реализация C:** [scalarmult_ristretto255_ref10.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=ru#line-10)
 
@@ -16449,6 +16469,8 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen in
 <a id="method-capi_2a00a65d01672793"></a>
 ## `crypto_secretbox_xsalsa20poly1305_boxzerobytes`
 
+-- Интерфейс совместимости с NaCl ; Требует заполнения -
+
 ### Аргументы
 
 Без аргументов.
@@ -16458,8 +16480,6 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen in
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_boxzerobytes ( void )
 ```
-
--- Интерфейс совместимости с NaCl ; Требует заполнения -
 
 **Нативный результат:** `size_t`.
 
@@ -16681,6 +16701,8 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
 <a id="method-capi_dee361a7066b698f"></a>
 ## `crypto_secretbox_zerobytes`
 
+-- Интерфейс совместимости с NaCl ; Требует заполнения -
+
 ### Аргументы
 
 Без аргументов.
@@ -16690,8 +16712,6 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_zerobytes ( void )
 ```
-
--- Интерфейс совместимости с NaCl ; Требует заполнения -
 
 **Нативный результат:** `size_t`.
 
@@ -17347,6 +17367,8 @@ crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input
 <a id="method-capi_22acf1124dc20a15"></a>
 ## `crypto_shorthash_siphash24_bytes`
 
+-- 64-битовый вывод --
+
 ### Аргументы
 
 Без аргументов.
@@ -17356,8 +17378,6 @@ crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphash24_bytes ( void )
 ```
-
--- 64-битовый вывод --
 
 **Нативный результат:** `size_t`.
 
@@ -17450,6 +17470,8 @@ crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen inpu
 <a id="method-capi_61db3ef0fcc848b9"></a>
 ## `crypto_shorthash_siphashx24_bytes`
 
+-- 128-битовый вывод --
+
 ### Аргументы
 
 Без аргументов.
@@ -17459,8 +17481,6 @@ crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen inpu
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphashx24_bytes ( void )
 ```
-
--- 128-битовый вывод --
 
 **Нативный результат:** `size_t`.
 
@@ -18267,6 +18287,8 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p inpu
 <a id="method-capi_809d4cb687597562"></a>
 ## `crypto_sign_edwards25519sha512batch_keypair`
 
+LCOV_EXCL_START
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18279,8 +18301,6 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p inpu
 ```c
 SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
 ```
-
-LCOV_EXCL_START
 
 **Нативный результат:** `int`.
 
@@ -18792,6 +18812,8 @@ crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
 <a id="method-capi_bc64b56d7f4d306c"></a>
 ## `crypto_stream_chacha20`
 
+ChaCha20 с одноразовым номером 64 и счетчиком 64, как это было изначально задумано.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18806,8 +18828,6 @@ crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
-
-ChaCha20 с одноразовым номером 64 и счетчиком 64, как это было изначально задумано.
 
 **Нативный результат:** `int`.
 
@@ -18860,6 +18880,8 @@ crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
 <a id="method-capi_04fb3d65982a0ea6"></a>
 ## `crypto_stream_chacha20_ietf_keybytes`
 
+ChaCha20 с одноразовым номером 96 и счетчиком 32 (IETF)
+
 ### Аргументы
 
 Без аргументов.
@@ -18869,8 +18891,6 @@ crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_keybytes ( void )
 ```
-
-ChaCha20 с одноразовым номером 96 и счетчиком 32 (IETF)
 
 **Нативный результат:** `size_t`.
 
@@ -19421,6 +19441,8 @@ crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
 <a id="method-capi_72b7f4ea5564347c"></a>
 ## `crypto_stream_salsa2012`
 
+версия 20140420 DJ Bernstein Общественное достояние.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19435,8 +19457,6 @@ crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
 ```c
 SODIUM_EXPORT int crypto_stream_salsa2012 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
-
-версия 20140420 DJ Bernstein Общественное достояние.
 
 **Нативный результат:** `int`.
 
@@ -19602,6 +19622,8 @@ crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n 
 <a id="method-capi_7906d9610e000348"></a>
 ## `crypto_stream_salsa208`
 
+LCOV_EXCL_START
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19616,8 +19638,6 @@ crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n 
 ```c
 SODIUM_EXPORT int crypto_stream_salsa208 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
 ```
-
-LCOV_EXCL_START
 
 **Нативный результат:** `int`.
 
@@ -19637,6 +19657,8 @@ crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
 <a id="method-capi_47edd2f31d67d4c3"></a>
 ## `crypto_stream_salsa208_keybytes`
 
+LCOV_EXCL_START
+
 ### Аргументы
 
 Без аргументов.
@@ -19646,8 +19668,6 @@ crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa208_keybytes ( void ) __attribute__ ( ( deprecated ) )
 ```
-
-LCOV_EXCL_START
 
 **Нативный результат:** `size_t`.
 
@@ -20871,6 +20891,8 @@ crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
 <a id="method-capi_3783f8d2f82e4bd6"></a>
 ## `crypto_xof_shake256`
 
+Одноразовый API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20885,8 +20907,6 @@ crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
 ```c
 SODIUM_EXPORT int crypto_xof_shake256 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
-
-Одноразовый API
 
 **Нативный результат:** `int`.
 
@@ -20962,6 +20982,8 @@ crypto\libsodium\crypto_xof_shake256_domain_standard()
 <a id="method-capi_8264828249d86d9f"></a>
 ## `crypto_xof_shake256_init`
 
+Потоковая передача API со стандартным доменом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20973,8 +20995,6 @@ crypto\libsodium\crypto_xof_shake256_domain_standard()
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_init ( crypto_xof_shake256_state * state ) __attribute__ ( ( nonnull ) )
 ```
-
-Потоковая передача API со стандартным доменом
 
 **Нативный результат:** `int`.
 
@@ -20994,6 +21014,8 @@ crypto\libsodium\crypto_xof_shake256_init(input_state)
 <a id="method-capi_a5d959876c1caa51"></a>
 ## `crypto_xof_shake256_init_with_domain`
 
+Потоковая передача API с личным доменом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21006,8 +21028,6 @@ crypto\libsodium\crypto_xof_shake256_init(input_state)
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_init_with_domain ( crypto_xof_shake256_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
 ```
-
-Потоковая передача API с личным доменом
 
 **Нативный результат:** `int`.
 
@@ -21119,6 +21139,8 @@ crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
 <a id="method-capi_e908d5477c3661cf"></a>
 ## `crypto_xof_turboshake128`
 
+Одноразовый API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21133,8 +21155,6 @@ crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
-
-Одноразовый API
 
 **Нативный результат:** `int`.
 
@@ -21210,6 +21230,8 @@ crypto\libsodium\crypto_xof_turboshake128_domain_standard()
 <a id="method-capi_326fdb0e88f76312"></a>
 ## `crypto_xof_turboshake128_init`
 
+Потоковая передача API со стандартным доменом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21221,8 +21243,6 @@ crypto\libsodium\crypto_xof_turboshake128_domain_standard()
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_init ( crypto_xof_turboshake128_state * state ) __attribute__ ( ( nonnull ) )
 ```
-
-Потоковая передача API со стандартным доменом
 
 **Нативный результат:** `int`.
 
@@ -21242,6 +21262,8 @@ crypto\libsodium\crypto_xof_turboshake128_init(input_state)
 <a id="method-capi_8d21f64eb02fb234"></a>
 ## `crypto_xof_turboshake128_init_with_domain`
 
+Потоковая передача API с личным доменом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21254,8 +21276,6 @@ crypto\libsodium\crypto_xof_turboshake128_init(input_state)
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_init_with_domain ( crypto_xof_turboshake128_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
 ```
-
-Потоковая передача API с личным доменом
 
 **Нативный результат:** `int`.
 
@@ -21367,6 +21387,8 @@ crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inle
 <a id="method-capi_38fe4972efe96d07"></a>
 ## `crypto_xof_turboshake256`
 
+Одноразовый API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21381,8 +21403,6 @@ crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inle
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
-
-Одноразовый API
 
 **Нативный результат:** `int`.
 
@@ -21458,6 +21478,8 @@ crypto\libsodium\crypto_xof_turboshake256_domain_standard()
 <a id="method-capi_6fcaf065b23f19f7"></a>
 ## `crypto_xof_turboshake256_init`
 
+Потоковая передача API со стандартным доменом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21469,8 +21491,6 @@ crypto\libsodium\crypto_xof_turboshake256_domain_standard()
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_init ( crypto_xof_turboshake256_state * state ) __attribute__ ( ( nonnull ) )
 ```
-
-Потоковая передача API со стандартным доменом
 
 **Нативный результат:** `int`.
 
@@ -21490,6 +21510,8 @@ crypto\libsodium\crypto_xof_turboshake256_init(input_state)
 <a id="method-capi_51dde345cd220eb3"></a>
 ## `crypto_xof_turboshake256_init_with_domain`
 
+Потоковая передача API с личным доменом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21502,8 +21524,6 @@ crypto\libsodium\crypto_xof_turboshake256_init(input_state)
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_init_with_domain ( crypto_xof_turboshake256_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
 ```
-
-Потоковая передача API с личным доменом
 
 **Нативный результат:** `int`.
 
@@ -21615,6 +21635,8 @@ crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inle
 <a id="method-capi_7b510d3d3aada5a0"></a>
 ## `randombytes`
 
+-- Интерфейс совместимости с NaCl --
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21625,8 +21647,6 @@ crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inle
 ```c
 SODIUM_EXPORT void randombytes ( unsigned char * const buf , const unsigned long long buf_len ) __attribute__ ( ( nonnull ) )
 ```
-
--- Интерфейс совместимости с NaCl --
 
 **Нативный результат:** `void`.
 
@@ -22079,6 +22099,8 @@ crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len i
 <a id="method-capi_7ee23b0a0163d6d9"></a>
 ## `sodium_bin2hex`
 
+Получено из исходного кода CodesInChaos.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22093,8 +22115,6 @@ crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len i
 ```c
 SODIUM_EXPORT char * sodium_bin2hex ( char * const hex , const size_t hex_maxlen , const unsigned char * const bin , const size_t bin_len ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
-
-Получено из исходного кода CodesInChaos.
 
 **Нативный результат:** `char *`.
 
@@ -22146,6 +22166,8 @@ crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
 <a id="method-capi_e3048d654678ee29"></a>
 ## `sodium_compare`
 
+sodium_compare() возвращает -1, если b1_ < b2_, 1 , если b1_ > b2_  и 0, если b1_ == b2_ . Он подходит для лексикографических сравнений или для сравнения одноразовых номеров и счетчиков, хранящихся в format с прямым порядком байтов. Однако он медленнее, чем sodium_memcmp().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22159,8 +22181,6 @@ crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
 ```c
 SODIUM_EXPORT int sodium_compare ( const unsigned char * b1_ , const unsigned char * b2_ , size_t len ) __attribute__ ( ( warn_unused_result ) )
 ```
-
-sodium_compare() возвращает -1, если b1_ < b2_, 1 , если b1_ > b2_  и 0, если b1_ == b2_ . Он подходит для лексикографических сравнений или для сравнения одноразовых номеров и счетчиков, хранящихся в format с прямым порядком байтов. Однако он медленнее, чем sodium_memcmp().
 
 **Нативный результат:** `int`.
 
@@ -22364,6 +22384,8 @@ crypto\libsodium\is_zero(input_n input_nlen)
 <a id="method-capi_b457e144ef0bce0e"></a>
 ## `sodium_malloc`
 
+предупреждение: sodium_malloc() и sodium_allocarray() не являются function распределения общего назначения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22376,7 +22398,16 @@ crypto\libsodium\is_zero(input_n input_nlen)
 SODIUM_EXPORT void * sodium_malloc ( const size_t size ) __attribute__ ( ( malloc ) )
 ```
 
-предупреждение: sodium_malloc() и sodium_allocarray() не являются function распределения общего назначения.
+**Нативный результат:** `void *`.
+
+**Форма вызова [`sodium_malloc`](../crypto.lm2#L2311):**
+
+```lm2
+crypto\libsodium\malloc(input_size)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Они возвращают pointer на область, заполненную byte 0xd0, за которой сразу следует защитная страница. В результате доступ к одному byte после запрошенного размера выделения намеренно вызовет ошибку сегментации.
 
@@ -22399,13 +22430,7 @@ structure crypto_generichash_state упакована, ее длина равн�
 
 состояние = sodium_malloc(crypto_generichash_statebytes());
 
-**Нативный результат:** `void *`.
-
-**Форма вызова [`sodium_malloc`](../crypto.lm2#L2311):**
-
-```lm2
-crypto\libsodium\malloc(input_size)
-```
+</details>
 
 **Реализация C:** [utils.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-647)
 
@@ -22416,6 +22441,8 @@ crypto\libsodium\malloc(input_size)
 
 <a id="method-capi_e4ae2c1100fa775e"></a>
 ## `sodium_memcmp`
+
+предупреждение: sodium_memcmp() необходимо использовать для проверки равенства двух secret key за постоянное время. Он возвращает 0, если ключи равны, и -1, если они различаются. Эта function не предназначена для лексикографических сравнений.
 
 ### Аргументы
 
@@ -22430,8 +22457,6 @@ crypto\libsodium\malloc(input_size)
 ```c
 SODIUM_EXPORT int sodium_memcmp ( const void * const b1_ , const void * const b2_ , size_t len ) __attribute__ ( ( warn_unused_result ) )
 ```
-
-предупреждение: sodium_memcmp() необходимо использовать для проверки равенства двух secret key за постоянное время. Он возвращает 0, если ключи равны, и -1, если они различаются. Эта function не предназначена для лексикографических сравнений.
 
 **Нативный результат:** `int`.
 
@@ -22451,6 +22476,8 @@ crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
 <a id="method-capi_389c19e5a11ae6ca"></a>
 ## `sodium_memzero`
 
+LCOV_EXCL_STOP
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22461,8 +22488,6 @@ crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
 ```c
 SODIUM_EXPORT void sodium_memzero ( void * const pnt , const size_t len )
 ```
-
-LCOV_EXCL_STOP
 
 **Нативный результат:** `void`.
 
@@ -23043,6 +23068,8 @@ crypto\libsodium\runtime_has_ssse3()
 <a id="method-capi_39977212e73887f4"></a>
 ## `sodium_set_misuse_handler`
 
+LCOV_EXCL_STOP
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23054,8 +23081,6 @@ crypto\libsodium\runtime_has_ssse3()
 ```c
 SODIUM_EXPORT int sodium_set_misuse_handler ( void ( * handler ) ( void ) )
 ```
-
-LCOV_EXCL_STOP
 
 **Нативный результат:** `int`.
 

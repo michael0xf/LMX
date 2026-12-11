@@ -66,6 +66,8 @@ Source: [cbor.h:255](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_9897ab74852ae1c3"></a>
 ## `cbor_encode_byte_string`
 
+Appends the byte string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR byte strings are arbitrary raw data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -80,17 +82,20 @@ Source: [cbor.h:255](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8_t * string , size_t length )
 ```
 
-Appends the byte string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR byte strings are arbitrary raw data.
-
 **Native result:** `CborError`.
-
-sa: cbor_encode_text_stringz, cbor_encode_text_string
 
 **Call shape [`cbor_encode_byte_string`](../document.lm2#L15375):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: cbor_encode_text_stringz, cbor_encode_text_string
+
+</details>
 
 **C implementation:** [cborencoder.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-463)
 
@@ -195,6 +200,8 @@ Source: [cbor.h:264](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_7a72603aae96a3cf"></a>
 ## `cbor_encode_floating_point`
 
+Appends the floating-point value of type `fpType` and pointed to by \a value to the CBOR stream provided by `encoder.` The value of `fpType` must be one of CborHalfFloatType, CborFloatType or CborDoubleType, otherwise the behavior of this function is undefined.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -209,20 +216,23 @@ Source: [cbor.h:264](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType fpType , const void * value )
 ```
 
-Appends the floating-point value of type `fpType` and pointed to by \a value to the CBOR stream provided by `encoder.` The value of `fpType` must be one of CborHalfFloatType, CborFloatType or CborDoubleType, otherwise the behavior of this function is undefined.
-
-This function is useful for code that needs to pass through floating point
-values but does not wish to have the actual floating-point code.
-
 **Native result:** `CborError`.
-
-sa: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
 
 **Call shape [`cbor_encode_floating_point`](../document.lm2#L15314):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function is useful for code that needs to pass through floating point
+values but does not wish to have the actual floating-point code.
+
+sa: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
+
+</details>
 
 **C implementation:** [cborencoder.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-409)
 
@@ -265,6 +275,8 @@ Source: [cbor.h:262](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_870a3e6cf75adef5"></a>
 ## `cbor_encode_int`
 
+Appends the signed 64-bit integer `value` to the CBOR stream provided by encoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -278,17 +290,20 @@ Source: [cbor.h:262](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
 ```
 
-Appends the signed 64-bit integer `value` to the CBOR stream provided by encoder.
-
 **Native result:** `CborError`.
-
-sa: cbor_encode_negative_int, cbor_encode_uint
 
 **Call shape [`cbor_encode_int`](../document.lm2#L15430):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: cbor_encode_negative_int, cbor_encode_uint
+
+</details>
 
 **C implementation:** [cborencoder.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-372)
 
@@ -299,6 +314,8 @@ Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 <a id="method-capi_804ef0db8e4520bf"></a>
 ## `cbor_encode_negative_int`
+
+Appends the negative 64-bit integer whose absolute value is \a absolute_value to the CBOR stream provided by `encoder.`
 
 ### Arguments
 
@@ -313,19 +330,22 @@ Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t absolute_value )
 ```
 
-Appends the negative 64-bit integer whose absolute value is \a absolute_value to the CBOR stream provided by `encoder.`
-
-If the value `absolute_value` is zero, this function encodes -2^64.
-
 **Native result:** `CborError`.
-
-sa: cbor_encode_uint, cbor_encode_int
 
 **Call shape [`cbor_encode_negative_int`](../document.lm2#L15529):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If the value `absolute_value` is zero, this function encodes -2^64.
+
+sa: cbor_encode_uint, cbor_encode_int
+
+</details>
 
 **C implementation:** [cborencoder.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-361)
 
@@ -367,6 +387,8 @@ Source: [cbor.h:257](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_19d3364e050caf23"></a>
 ## `cbor_encode_raw`
 
+Puts the data of length `length` in `raw` into to the encoding buffer of \a encoder. This function can be used if you have stored CBOR encoded data and want to push it to your current encoding buffer. Be aware, you are responsible for the data in `raw` is valid and that the validity of the resulting stream after this operation remains valid.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -381,17 +403,20 @@ Source: [cbor.h:257](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw , size_t length )
 ```
 
-Puts the data of length `length` in `raw` into to the encoding buffer of \a encoder. This function can be used if you have stored CBOR encoded data and want to push it to your current encoding buffer. Be aware, you are responsible for the data in `raw` is valid and that the validity of the resulting stream after this operation remains valid.
-
 **Native result:** `CborError`.
-
-sa: CborError cbor_encode_byte_string
 
 **Call shape [`cbor_encode_raw`](../document.lm2#L15360):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: CborError cbor_encode_byte_string
+
+</details>
 
 **C implementation:** [cborencoder.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-489)
 
@@ -402,6 +427,8 @@ Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 <a id="method-capi_f09bcc52bab29783"></a>
 ## `cbor_encode_simple_value`
+
+Appends the CBOR Simple Type of value `value` to the CBOR stream provided by encoder.
 
 ### Arguments
 
@@ -416,11 +443,6 @@ Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t value )
 ```
 
-Appends the CBOR Simple Type of value `value` to the CBOR stream provided by encoder.
-
-This function may return error CborErrorIllegalSimpleType if the `value`
-variable contains a number that is not a valid simple type.
-
 **Native result:** `CborError`.
 
 **Call shape [`cbor_encode_simple_value`](../document.lm2#L15554):**
@@ -428,6 +450,14 @@ variable contains a number that is not a valid simple type.
 ```lm2
 document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function may return error CborErrorIllegalSimpleType if the `value`
+variable contains a number that is not a valid simple type.
+
+</details>
 
 **C implementation:** [cborencoder.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-388)
 
@@ -438,6 +468,8 @@ Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 <a id="method-capi_3c731a0a6687cfab"></a>
 ## `cbor_encode_tag`
+
+Appends the CBOR tag `tag` to the CBOR stream provided by `encoder.`
 
 ### Arguments
 
@@ -452,17 +484,20 @@ Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
 ```
 
-Appends the CBOR tag `tag` to the CBOR stream provided by `encoder.`
-
 **Native result:** `CborError`.
-
-sa: CborTag
 
 **Call shape [`cbor_encode_tag`](../document.lm2#L15297):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: CborTag
+
+</details>
 
 **C implementation:** [cborencoder.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-432)
 
@@ -473,6 +508,8 @@ Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 <a id="method-capi_0a4e4e1df444fd28"></a>
 ## `cbor_encode_text_string`
+
+Appends the text string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR requires that `string` be valid UTF-8, but TinyCBOR makes no verification of correctness.
 
 ### Arguments
 
@@ -488,17 +525,20 @@ Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char * string , size_t length )
 ```
 
-Appends the text string `string` of length `length` to the CBOR stream provided by `encoder.` CBOR requires that `string` be valid UTF-8, but TinyCBOR makes no verification of correctness.
-
 **Native result:** `CborError`.
-
-sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
 
 **Call shape [`cbor_encode_text_string`](../document.lm2#L15342):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
+
+</details>
 
 **C implementation:** [cborencoder.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-475)
 
@@ -541,6 +581,8 @@ Source: [cbor.h:249](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_0b001572144f2387"></a>
 ## `cbor_encode_uint`
 
+Appends the unsigned 64-bit integer `value` to the CBOR stream provided by encoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -554,17 +596,20 @@ Source: [cbor.h:249](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
 ```
 
-Appends the unsigned 64-bit integer `value` to the CBOR stream provided by encoder.
-
 **Native result:** `CborError`.
-
-sa: cbor_encode_negative_int, cbor_encode_int
 
 **Call shape [`cbor_encode_uint`](../document.lm2#L15541):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: cbor_encode_negative_int, cbor_encode_int
+
+</details>
 
 **C implementation:** [cborencoder.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-348)
 
@@ -606,6 +651,8 @@ Source: [cbor.h:259](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_ff38cfdaaceea25a"></a>
 ## `cbor_encoder_close_container`
 
+Closes the CBOR container (array or map) provided by `containerEncoder` and updates the CBOR stream provided by `encoder.` Both parameters must be the same as were passed to cbor_encoder_create_array() or cbor_encoder_create_map().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -619,21 +666,24 @@ Source: [cbor.h:259](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
 ```
 
-Closes the CBOR container (array or map) provided by `containerEncoder` and updates the CBOR stream provided by `encoder.` Both parameters must be the same as were passed to cbor_encoder_create_array() or cbor_encoder_create_map().
-
-Since version 0.5, this function verifies that the number of items (or pairs
-of items, in the case of a map) was correct. It is no longer necessary to call
-cbor_encoder_close_container_checked() instead.
-
 **Native result:** `CborError`.
-
-sa: cbor_encoder_create_array(), cbor_encoder_create_map()
 
 **Call shape [`cbor_encoder_close_container`](../document.lm2#L15492):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Since version 0.5, this function verifies that the number of items (or pairs
+of items, in the case of a map) was correct. It is no longer necessary to call
+cbor_encoder_close_container_checked() instead.
+
+sa: cbor_encoder_create_array(), cbor_encoder_create_map()
+
+</details>
 
 **C implementation:** [cborencoder.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-580)
 
@@ -660,6 +710,15 @@ CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEn
 
 **Native result:** `CborError`.
 
+**Call shape [`cbor_encoder_close_container_checked`](../document.lm2#L15498):**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
 deprecated:
 
 Closes the CBOR container (array or map) provided by `containerEncoder` and
@@ -673,11 +732,7 @@ cbor_encoder_close_container_checked() is no longer needed.
 
 sa: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Call shape [`cbor_encoder_close_container_checked`](../document.lm2#L15498):**
-
-```lm2
-document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
-```
+</details>
 
 **C implementation:** [cborencoder_close_container_checked.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=en#line-48)
 
@@ -688,6 +743,8 @@ Source: [cborencoder_close_container_checked.c:34](https://github.com/intel/tiny
 
 <a id="method-capi_b6416bcee224a875"></a>
 ## `cbor_encoder_create_array`
+
+Creates a CBOR array in the CBOR stream provided by `parentEncoder` and initializes `arrayEncoder` so that items can be added to the array using the CborEncoder functions. The array must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `arrayEncoder` parameters.
 
 ### Arguments
 
@@ -703,22 +760,25 @@ Source: [cborencoder_close_container_checked.c:34](https://github.com/intel/tiny
 CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , CborEncoder * arrayEncoder , size_t length )
 ```
 
-Creates a CBOR array in the CBOR stream provided by `parentEncoder` and initializes `arrayEncoder` so that items can be added to the array using the CborEncoder functions. The array must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `arrayEncoder` parameters.
-
-The number of items inserted into the array must be exactly `length` items,
-otherwise the stream is invalid. If the number of items is not known when
-creating the array, the constant `CborIndefiniteLength` may be passed as
-length instead, and an indefinite length array is created.
-
 **Native result:** `CborError`.
-
-sa: cbor_encoder_create_map
 
 **Call shape [`cbor_encoder_create_array`](../document.lm2#L15460):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The number of items inserted into the array must be exactly `length` items,
+otherwise the stream is invalid. If the number of items is not known when
+creating the array, the constant `CborIndefiniteLength` may be passed as
+length instead, and an indefinite length array is created.
+
+sa: cbor_encoder_create_map
+
+</details>
 
 **C implementation:** [cborencoder.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-537)
 
@@ -729,6 +789,8 @@ Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 <a id="method-capi_51dca7d4afcb8b06"></a>
 ## `cbor_encoder_create_map`
+
+Creates a CBOR map in the CBOR stream provided by `parentEncoder` and initializes `mapEncoder` so that items can be added to the map using the CborEncoder functions. The map must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `mapEncoder` parameters.
 
 ### Arguments
 
@@ -744,7 +806,16 @@ Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborEncoder * mapEncoder , size_t length )
 ```
 
-Creates a CBOR map in the CBOR stream provided by `parentEncoder` and initializes `mapEncoder` so that items can be added to the map using the CborEncoder functions. The map must be terminated by calling either cbor_encoder_close_container() or cbor_encoder_close_container_checked() with the same `encoder` and `mapEncoder` parameters.
+**Native result:** `CborError`.
+
+**Call shape [`cbor_encoder_create_map`](../document.lm2#L15477):**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The number of pair of items inserted into the map must be exactly `length`
 items, otherwise the stream is invalid. If the number is not known
@@ -756,15 +827,9 @@ key-value pairs in the stream. If the length `length` is larger than this
 value (and is not `CborIndefiniteLength`), this function returns error
 CborErrorDataTooLarge.
 
-**Native result:** `CborError`.
-
 sa: cbor_encoder_create_array
 
-**Call shape [`cbor_encoder_create_map`](../document.lm2#L15477):**
-
-```lm2
-document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
-```
+</details>
 
 **C implementation:** [cborencoder.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-561)
 
@@ -849,6 +914,8 @@ Source: [cbor.h:285](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_1cbc8a834cc08c9e"></a>
 ## `cbor_encoder_init`
 
+Initializes a CborEncoder structure `encoder` by pointing it to buffer \a buffer of size `size.` The `flags` field is currently unused and must be zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -861,8 +928,6 @@ Source: [cbor.h:285](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 ```c
 CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , size_t size , int flags )
 ```
-
-Initializes a CborEncoder structure `encoder` by pointing it to buffer \a buffer of size `size.` The `flags` field is currently unused and must be zero.
 
 **Native result:** `void`.
 
@@ -942,6 +1007,8 @@ Source: [cbor.h:206](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_7bc3525d35c88fd2"></a>
 ## `cbor_parser_init`
 
+Initializes the CBOR parser for parsing `size` bytes beginning at \a buffer. Parsing will use flags set in `flags.` The iterator to the first element is returned in `it.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -958,13 +1025,6 @@ Source: [cbor.h:206](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uint32_t flags , CborParser * parser , CborValue * it )
 ```
 
-Initializes the CBOR parser for parsing `size` bytes beginning at \a buffer. Parsing will use flags set in `flags.` The iterator to the first element is returned in `it.`
-
-The `parser` structure needs to remain valid throughout the decoding
-process. It is not thread-safe to share one CborParser among multiple
-threads iterating at the same time, but the object can be copied so multiple
-threads can iterate.
-
 **Native result:** `CborError`.
 
 **Call shape [`cbor_parser_init`](../document.lm2#L15271):**
@@ -972,6 +1032,16 @@ threads can iterate.
 ```lm2
 document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The `parser` structure needs to remain valid throughout the decoding
+process. It is not thread-safe to share one CborParser among multiple
+threads iterating at the same time, but the object can be copied so multiple
+threads can iterate.
+
+</details>
 
 **C implementation:** [cborparser.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-336)
 
@@ -1016,6 +1086,8 @@ Source: [cbor.h:356](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_2937b388cc5104b3"></a>
 ## `cbor_value_advance`
 
+Advances the CBOR value `it` by one element, skipping over containers. Unlike cbor_value_advance_fixed(), this function can be called on a CBOR value of any type. However, if the type is a container (map or array) or a string with a chunked payload, this function will not run in constant time and will recurse into itself (it will run on O(n) time for the number of elements or chunks and will use O(n) memory for the number of nested containers).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1028,20 +1100,23 @@ Source: [cbor.h:356](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_value_advance ( CborValue * it )
 ```
 
-Advances the CBOR value `it` by one element, skipping over containers. Unlike cbor_value_advance_fixed(), this function can be called on a CBOR value of any type. However, if the type is a container (map or array) or a string with a chunked payload, this function will not run in constant time and will recurse into itself (it will run on O(n) time for the number of elements or chunks and will use O(n) memory for the number of nested containers).
-
-The number of recursions can be limited at compile time to avoid stack
-exhaustion in constrained systems.
-
 **Native result:** `CborError`.
-
-sa: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
 
 **Call shape [`cbor_value_advance`](../document.lm2#L16013):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_advance(input_it)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The number of recursions can be limited at compile time to avoid stack
+exhaustion in constrained systems.
+
+sa: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
+
+</details>
 
 **C implementation:** [cborparser.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-506)
 
@@ -1052,6 +1127,8 @@ Source: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 <a id="method-capi_784ecb09187f3ec5"></a>
 ## `cbor_value_advance_fixed`
+
+Advances the CBOR value `it` by one fixed-size position. Fixed-size types are: integers, tags, simple types (including boolean, null and undefined values) and floating point types.
 
 ### Arguments
 
@@ -1065,7 +1142,16 @@ Source: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
 ```
 
-Advances the CBOR value `it` by one fixed-size position. Fixed-size types are: integers, tags, simple types (including boolean, null and undefined values) and floating point types.
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_advance_fixed`](../document.lm2#L16020):**
+
+```lm2
+document\binary\tinycbor\cbor_value_advance_fixed(input_it)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the type is not of fixed size, this function has undefined behavior. Code
 must be sure that the current type is one of the fixed-size types before
@@ -1075,15 +1161,9 @@ that it runs in constant time (O(1)).
 If the caller is not able to determine whether the type is fixed or not, code
 can use the cbor_value_advance() function instead.
 
-**Native result:** `CborError`.
-
 sa: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
 
-**Call shape [`cbor_value_advance_fixed`](../document.lm2#L16020):**
-
-```lm2
-document\binary\tinycbor\cbor_value_advance_fixed(input_it)
-```
+</details>
 
 **C implementation:** [cborparser.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-454)
 
@@ -1155,6 +1235,8 @@ Source: [cbor.h:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_096c8c82958c03c6"></a>
 ## `cbor_value_calculate_string_length`
 
+Calculates the length of the byte or text string that `value` points to and stores it in `len.` If the iterator `value` does not point to a text string or a byte string, the behaviour is undefined, so checking with \ref cbor_value_get_type, with `cbor_value_is_text_string` or \ref cbor_value_is_byte_string is recommended.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1168,14 +1250,21 @@ Source: [cbor.h:533](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value , size_t * length )
 ```
 
-Calculates the length of the byte or text string that `value` points to and stores it in `len.` If the iterator `value` does not point to a text string or a byte string, the behaviour is undefined, so checking with \ref cbor_value_get_type, with `cbor_value_is_text_string` or \ref cbor_value_is_byte_string is recommended.
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_calculate_string_length`](../document.lm2#L15889):**
+
+```lm2
+document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function is different from cbor_value_get_string_length() in that it
 calculates the length even for strings sent in chunks. For that reason, this
 function may not run in constant time (it will run in O(n) time on the
 number of chunks). It does use constant memory (O(1)).
-
-**Native result:** `CborError`.
 
 note: On 32-bit platforms, this function will return error condition of \ref
 CborErrorDataTooLarge if the stream indicates a length that is too big to
@@ -1183,11 +1272,7 @@ fit in 32-bit.
 
 sa: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
 
-**Call shape [`cbor_value_calculate_string_length`](../document.lm2#L15889):**
-
-```lm2
-document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
-```
+</details>
 
 **C implementation:** [cborparser.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-954)
 
@@ -1331,6 +1416,8 @@ Source: [cbor.h:506](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_2c632f573490ee80"></a>
 ## `cbor_value_enter_container`
 
+Creates a CborValue iterator pointing to the first element of the container represented by `it` and saves it in `recursed.` The `it` container object needs to be kept and passed again to cbor_value_leave_container() in order to continue iterating past this container.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1344,19 +1431,22 @@ Source: [cbor.h:506](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue * recursed )
 ```
 
-Creates a CborValue iterator pointing to the first element of the container represented by `it` and saves it in `recursed.` The `it` container object needs to be kept and passed again to cbor_value_leave_container() in order to continue iterating past this container.
-
-The `it` CborValue iterator must point to a container.
-
 **Native result:** `CborError`.
-
-sa: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
 
 **Call shape [`cbor_value_enter_container`](../document.lm2#L15727):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The `it` CborValue iterator must point to a container.
+
+sa: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
+
+</details>
 
 **C implementation:** [cborparser.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-569)
 
@@ -1586,6 +1676,8 @@ Source: [cbor.h:602](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_05129816d65d6dbc"></a>
 ## `cbor_value_get_half_float_as_float`
 
+Retrieves the CBOR half-precision floating point (16-bit) value that \a value points to, converts it to the float and store it in `result.` If the iterator `value` does not point to a half-precision floating point value, the behavior is undefined, so checking with \ref cbor_value_get_type or with `cbor_value_is_half_float` is recommended.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1599,17 +1691,20 @@ Source: [cbor.h:602](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value , float * result )
 ```
 
-Retrieves the CBOR half-precision floating point (16-bit) value that \a value points to, converts it to the float and store it in `result.` If the iterator `value` does not point to a half-precision floating point value, the behavior is undefined, so checking with \ref cbor_value_get_type or with `cbor_value_is_half_float` is recommended.
-
 **Native result:** `CborError`.
-
-sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
 
 **Call shape [`cbor_value_get_half_float_as_float`](../document.lm2#L15777):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
+
+</details>
 
 **C implementation:** [cborparser_float.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser_float.c&lang=en#line-40)
 
@@ -1683,6 +1778,8 @@ Source: [cbor.h:432](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_0a8987391e21c175"></a>
 ## `cbor_value_get_int64_checked`
 
+Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1696,7 +1793,16 @@ Source: [cbor.h:432](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int64_t * result )
 ```
 
-Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_get_int64_checked`](../document.lm2#L15819):**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Unlike `cbor_value_get_int64`(), this function performs a check to see if the
 stored integer fits in `result` without data loss. If the number is outside
@@ -1705,15 +1811,9 @@ error CborErrorDataTooLarge. In that case, use either
 cbor_value_get_uint64() (if the number is positive) or
 cbor_value_get_raw_integer().
 
-**Native result:** `CborError`.
-
 sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
 
-**Call shape [`cbor_value_get_int64_checked`](../document.lm2#L15819):**
-
-```lm2
-document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
-```
+</details>
 
 **C implementation:** [cborparser.c:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-803)
 
@@ -1724,6 +1824,8 @@ Source: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 <a id="method-capi_15184935148ab459"></a>
 ## `cbor_value_get_int_checked`
+
+Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
 
 ### Arguments
 
@@ -1738,7 +1840,16 @@ Source: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * result )
 ```
 
-Retrieves the CBOR integer value that `value` points to and stores it in \a result. If the iterator `value` does not point to an integer value, the behavior is undefined, so checking with `cbor_value_get_type` or with cbor_value_is_integer is recommended.
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_get_int_checked`](../document.lm2#L15798):**
+
+```lm2
+document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Unlike `cbor_value_get_int`(), this function performs a check to see if the
 stored integer fits in `result` without data loss. If the number is outside
@@ -1746,16 +1857,10 @@ the valid range for the data type, this function returns the recoverable
 error CborErrorDataTooLarge. In that case, use one of the other integer
 functions to obtain the value.
 
-**Native result:** `CborError`.
-
 sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
 cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
 
-**Call shape [`cbor_value_get_int_checked`](../document.lm2#L15798):**
-
-```lm2
-document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
-```
+</details>
 
 **C implementation:** [cborparser.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-843)
 
@@ -2077,6 +2182,8 @@ Source: [cbor.h:425](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_8f3aa4c4a6a23c81"></a>
 ## `cbor_value_is_array`
 
+Maps and arrays
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2088,8 +2195,6 @@ Source: [cbor.h:425](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 ```c
 CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
 ```
-
-Maps and arrays
 
 **Native result:** `bool`.
 
@@ -2109,6 +2214,8 @@ Source: [cbor.h:564](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_2ac31514c16c4bb6"></a>
 ## `cbor_value_is_boolean`
 
+Booleans
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2120,8 +2227,6 @@ Source: [cbor.h:564](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 ```c
 CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
 ```
-
-Booleans
 
 **Native result:** `bool`.
 
@@ -2141,6 +2246,8 @@ Source: [cbor.h:390](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_a67b2cea9c83f642"></a>
 ## `cbor_value_is_byte_string`
 
+Strings
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2152,8 +2259,6 @@ Source: [cbor.h:390](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 ```c
 CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
 ```
-
-Strings
 
 **Native result:** `bool`.
 
@@ -2263,6 +2368,8 @@ Source: [cbor.h:612](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_0f41aa2e09f7fe52"></a>
 ## `cbor_value_is_half_float`
 
+Floating point
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2274,8 +2381,6 @@ Source: [cbor.h:612](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 ```c
 CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
 ```
-
-Floating point
 
 **Native result:** `bool`.
 
@@ -2295,6 +2400,8 @@ Source: [cbor.h:598](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_774c9801f967b7b7"></a>
 ## `cbor_value_is_integer`
 
+Integers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2306,8 +2413,6 @@ Source: [cbor.h:598](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 ```c
 CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
 ```
-
-Integers
 
 **Native result:** `bool`.
 
@@ -2417,6 +2522,8 @@ Source: [cbor.h:415](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_af63011461e99dd4"></a>
 ## `cbor_value_is_null`
 
+Null & undefined type
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2428,8 +2535,6 @@ Source: [cbor.h:415](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 ```c
 CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
 ```
-
-Null & undefined type
 
 **Native result:** `bool`.
 
@@ -2449,6 +2554,8 @@ Source: [cbor.h:384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_ebcbf7e0173784de"></a>
 ## `cbor_value_is_simple_type`
 
+Simple types
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2460,8 +2567,6 @@ Source: [cbor.h:384](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 ```c
 CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
 ```
-
-Simple types
 
 **Native result:** `bool`.
 
@@ -2481,6 +2586,8 @@ Source: [cbor.h:400](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_71b4abcc695ccfdd"></a>
 ## `cbor_value_is_tag`
 
+Tags
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2492,8 +2599,6 @@ Source: [cbor.h:400](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 ```c
 CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
 ```
-
-Tags
 
 **Native result:** `bool`.
 
@@ -2633,6 +2738,8 @@ Source: [cbor.h:379](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_76f4677539275bad"></a>
 ## `cbor_value_leave_container`
 
+Updates `it` to point to the next element after the container. The \a recursed object needs to point to the element obtained either by advancing the last element of the container (via cbor_value_advance(), cbor_value_advance_fixed(), a nested cbor_value_leave_container(), or the \c next pointer from cbor_value_copy_string() or cbor_value_dup_string()).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2646,20 +2753,23 @@ Source: [cbor.h:379](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue * recursed )
 ```
 
-Updates `it` to point to the next element after the container. The \a recursed object needs to point to the element obtained either by advancing the last element of the container (via cbor_value_advance(), cbor_value_advance_fixed(), a nested cbor_value_leave_container(), or the \c next pointer from cbor_value_copy_string() or cbor_value_dup_string()).
-
-The `it` and `recursed` parameters must be the exact same as passed to
-cbor_value_enter_container().
-
 **Native result:** `CborError`.
-
-sa: cbor_value_enter_container(), cbor_value_at_end()
 
 **Call shape [`cbor_value_leave_container`](../document.lm2#L15570):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The `it` and `recursed` parameters must be the exact same as passed to
+cbor_value_enter_container().
+
+sa: cbor_value_enter_container(), cbor_value_at_end()
+
+</details>
 
 **C implementation:** [cborparser.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-618)
 
@@ -2670,6 +2780,8 @@ Source: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 <a id="method-capi_1d91494299aeb24a"></a>
 ## `cbor_value_map_find_value`
+
+Attempts to find the value in map `map` that corresponds to the text string entry `string.` If the iterator `value` does not point to a CBOR map, the behaviour is undefined, so checking with `cbor_value_get_type` or \ref cbor_value_is_map is recommended.
 
 ### Arguments
 
@@ -2685,7 +2797,16 @@ Source: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const char * string , CborValue * element )
 ```
 
-Attempts to find the value in map `map` that corresponds to the text string entry `string.` If the iterator `value` does not point to a CBOR map, the behaviour is undefined, so checking with `cbor_value_get_type` or \ref cbor_value_is_map is recommended.
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_map_find_value`](../document.lm2#L15656):**
+
+```lm2
+document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the item is found, it is stored in `element.` If no item is found
 matching the key, then `element` will contain an element of type \ref
@@ -2697,15 +2818,9 @@ elements in the map to be searched. In addition, this function is has O(n)
 memory requirement based on the number of nested containers (maps or arrays)
 found as elements of this map.
 
-**Native result:** `CborError`.
-
 sa: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
 
-**Call shape [`cbor_value_map_find_value`](../document.lm2#L15656):**
-
-```lm2
-document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
-```
+</details>
 
 **C implementation:** [cborparser.c:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-1402)
 
@@ -2716,6 +2831,8 @@ Source: [cborparser.c:1384](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 
 <a id="method-capi_fe7dea9d4c6a1870"></a>
 ## `cbor_value_reparse`
+
+const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
 ### Arguments
 
@@ -2729,7 +2846,16 @@ Source: [cborparser.c:1384](https://github.com/intel/tinycbor/blob/56d325f6ed8f4
 CBOR_API CborError cbor_value_reparse ( CborValue * it )
 ```
 
-const uint8_t *cbor_value_get_next_byte(const CborValue *it)
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_reparse`](../document.lm2#L16026):**
+
+```lm2
+document\binary\tinycbor\cbor_value_reparse(input_it)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Returns a pointer to the next byte that would be decoded if this CborValue
 object were advanced.
@@ -2750,15 +2876,9 @@ parser is initialize by cbor_parser_init()). If using an external source,
 this function may return garbage; instead, consult the external source itself
 to find out more details about the presence of more data.
 
-**Native result:** `CborError`.
-
 sa: cbor_value_at_end()
 
-**Call shape [`cbor_value_reparse`](../document.lm2#L16026):**
-
-```lm2
-document\binary\tinycbor\cbor_value_reparse(input_it)
-```
+</details>
 
 **C implementation:** [cborparser.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-397)
 
@@ -2769,6 +2889,8 @@ Source: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 <a id="method-capi_87b6c7149ae690cc"></a>
 ## `cbor_value_skip_tag`
+
+Advances the CBOR value `it` until it no longer points to a tag. If `it` is already not pointing to a tag, then this function returns it unchanged.
 
 ### Arguments
 
@@ -2782,20 +2904,23 @@ Source: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
 ```
 
-Advances the CBOR value `it` until it no longer points to a tag. If `it` is already not pointing to a tag, then this function returns it unchanged.
-
-This function does not run in constant time: it will run on O(n) for n being
-the number of tags. It does use constant memory (O(1) memory requirements).
-
 **Native result:** `CborError`.
-
-sa: cbor_value_advance_fixed(), cbor_value_advance()
 
 **Call shape [`cbor_value_skip_tag`](../document.lm2#L16033):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_skip_tag(input_it)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function does not run in constant time: it will run on O(n) for n being
+the number of tags. It does use constant memory (O(1) memory requirements).
+
+sa: cbor_value_advance_fixed(), cbor_value_advance()
+
+</details>
 
 **C implementation:** [cborparser.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-542)
 
@@ -2837,6 +2962,8 @@ Source: [cbor.h:526](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_71903a288229a3c0"></a>
 ## `cbor_value_text_string_equals`
 
+Compares the entry `value` with the string `string` and stores the result in `result.` If the value is different from `string` `result` will contain `false.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2851,7 +2978,16 @@ Source: [cbor.h:526](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , const char * string , bool * result )
 ```
 
-Compares the entry `value` with the string `string` and stores the result in `result.` If the value is different from `string` `result` will contain `false.`
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_text_string_equals`](../document.lm2#L15672):**
+
+```lm2
+document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The entry at `value` may be a tagged string. If `value` is not a string or
 a tagged string, the comparison result will be false.
@@ -2864,15 +3000,9 @@ without any Unicode normalization.
 This function may not run in constant time (it will run in O(n) time on the
 number of chunks). It requires constant memory (O(1)).
 
-**Native result:** `CborError`.
-
 sa: cbor_value_skip_tag(), cbor_value_copy_text_string()
 
-**Call shape [`cbor_value_text_string_equals`](../document.lm2#L15672):**
-
-```lm2
-document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
-```
+</details>
 
 **C implementation:** [cborparser.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-1314)
 
@@ -2915,6 +3045,8 @@ Source: [cbor.h:712](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 <a id="method-capi_e28bd8f6a1c33db7"></a>
 ## `cbor_value_to_pretty_advance`
 
+Converts the current CBOR type pointed to by `value` to its textual representation and writes it to the `out` stream. If an error occurs, this function returns an error code similar to CborParsing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2928,22 +3060,25 @@ Source: [cbor.h:712](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef13
 CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value )
 ```
 
-Converts the current CBOR type pointed to by `value` to its textual representation and writes it to the `out` stream. If an error occurs, this function returns an error code similar to CborParsing.
-
-If no error ocurred, this function advances `value` to the next element.
-Often, concatenating the text representation of multiple elements can be
-done by appending a comma to the output stream in between calls to this
-function.
-
 **Native result:** `CborError`.
-
-sa: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
 
 **Call shape [`cbor_value_to_pretty_advance`](../document.lm2#L15584):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If no error ocurred, this function advances `value` to the next element.
+Often, concatenating the text representation of multiple elements can be
+done by appending a comma to the output stream in between calls to this
+function.
+
+sa: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
+
+</details>
 
 **C implementation:** [cborpretty_stdio.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=en#line-63)
 
@@ -2954,6 +3089,8 @@ Source: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6e
 
 <a id="method-capi_4a8e7fb84e3628b4"></a>
 ## `cbor_value_to_pretty_advance_flags`
+
+The following API requires a hosted C implementation (uses FILE*)
 
 ### Arguments
 
@@ -2969,7 +3106,16 @@ Source: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6e
 CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue * value , int flags )
 ```
 
-The following API requires a hosted C implementation (uses FILE*)
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15599):**
+
+```lm2
+document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Converts the current CBOR type pointed to by `value` to its textual
 representation and writes it to the `out` stream. If an error occurs, this
@@ -2983,15 +3129,9 @@ Often, concatenating the text representation of multiple elements can be
 done by appending a comma to the output stream in between calls to this
 function.
 
-**Native result:** `CborError`.
-
 sa: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Call shape [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15599):**
-
-```lm2
-document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
-```
+</details>
 
 **C implementation:** [cborpretty_stdio.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=en#line-83)
 
@@ -3002,6 +3142,8 @@ Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6e
 
 <a id="method-capi_2074081b3bf81f81"></a>
 ## `cbor_value_to_pretty_stream`
+
+Converts the current CBOR type pointed by `value` to its textual representation and writes it to the stream by calling the `streamFunction.` If an error occurs, this function returns an error code similar to CborParsing.
 
 ### Arguments
 
@@ -3018,7 +3160,16 @@ Source: [cborpretty_stdio.c:68](https://github.com/intel/tinycbor/blob/56d325f6e
 CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFunction , void * token , CborValue * value , int flags )
 ```
 
-Converts the current CBOR type pointed by `value` to its textual representation and writes it to the stream by calling the `streamFunction.` If an error occurs, this function returns an error code similar to CborParsing.
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_to_pretty_stream`](../document.lm2#L15251):**
+
+```lm2
+document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The textual representation can be controlled by the `flags` parameter (see
 CborPrettyFlags for more information).
@@ -3032,15 +3183,9 @@ The `streamFunction` function will be called with the `token` value as the
 first parameter and a printf-style format string as the second, with a variable
 number of further parameters.
 
-**Native result:** `CborError`.
-
 sa: cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Call shape [`cbor_value_to_pretty_stream`](../document.lm2#L15251):**
-
-```lm2
-document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
-```
+</details>
 
 **C implementation:** [cborpretty.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty.c&lang=en#line-578)
 
@@ -3051,6 +3196,8 @@ Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 
 <a id="method-capi_d1d1b3736292a29c"></a>
 ## `cbor_value_validate`
+
+Performs a full validation, controlled by the `flags` options, of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no errors will appear during parsing.
 
 ### Arguments
 
@@ -3065,7 +3212,16 @@ Source: [cborpretty.c:558](https://github.com/intel/tinycbor/blob/56d325f6ed8f40
 CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
 ```
 
-Performs a full validation, controlled by the `flags` options, of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no errors will appear during parsing.
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_validate`](../document.lm2#L15968):**
+
+```lm2
+document\binary\tinycbor\cbor_value_validate(input_it input_flags)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If `flags` is CborValidateBasic, the result should be the same as
 cbor_value_validate_basic().
@@ -3073,15 +3229,9 @@ cbor_value_validate_basic().
 This function has the same timing and memory requirements as
 cbor_value_advance() and cbor_value_validate_basic().
 
-**Native result:** `CborError`.
-
 sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
 
-**Call shape [`cbor_value_validate`](../document.lm2#L15968):**
-
-```lm2
-document\binary\tinycbor\cbor_value_validate(input_it input_flags)
-```
+</details>
 
 **C implementation:** [cborvalidation.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborvalidation.c&lang=en#line-640)
 
@@ -3092,6 +3242,8 @@ Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed
 
 <a id="method-capi_f6842a0b06e031f2"></a>
 ## `cbor_value_validate_basic`
+
+Performs a basic validation of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no other errors will appear during parsing.
 
 ### Arguments
 
@@ -3105,7 +3257,16 @@ Source: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed
 CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
 ```
 
-Performs a basic validation of the CBOR stream pointed by `it` and returns the error it found. If no error was found, it returns CborNoError and the application can iterate over the items with certainty that no other errors will appear during parsing.
+**Native result:** `CborError`.
+
+**Call shape [`cbor_value_validate_basic`](../document.lm2#L16070):**
+
+```lm2
+document\binary\tinycbor\cbor_value_validate_basic(input_it)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 A basic validation checks for:
 - absence of undefined additional information bytes;
@@ -3118,15 +3279,9 @@ For further checks, see cbor_value_validate().
 This function has the same timing and memory requirements as
 cbor_value_advance().
 
-**Native result:** `CborError`.
-
 sa: cbor_value_validate(), cbor_value_advance()
 
-**Call shape [`cbor_value_validate_basic`](../document.lm2#L16070):**
-
-```lm2
-document\binary\tinycbor\cbor_value_validate_basic(input_it)
-```
+</details>
 
 **C implementation:** [cborparser.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-433)
 

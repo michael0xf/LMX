@@ -153,6 +153,13 @@
   document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1311)
 
   Источник: [xlsxio_read.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L235) · [xlsxio_read.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L239)
@@ -170,6 +177,13 @@
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1306)
 
@@ -191,6 +205,14 @@
   document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+  са: xlsxioread_free()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1525)
 
   Источник: [xlsxio_read.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L270) · [xlsxio_read.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L276)
@@ -210,6 +232,14 @@
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+  са: xlsxioread_sheet_next_cell()
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1634)
 
@@ -231,6 +261,14 @@
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+  са: xlsxioread_sheet_next_cell()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1623)
 
   Источник: [xlsxio_read.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L297) · [xlsxio_read.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L304)
@@ -250,6 +288,14 @@
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+  са: xlsxioread_sheet_next_cell()
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1607)
 
@@ -271,6 +317,15 @@
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+  са: xlsxioread_sheet_next_cell()
+  са: xlsxioread_free()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1595)
 
   Источник: [xlsxio_read.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L278) · [xlsxio_read.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L286)
@@ -291,6 +346,13 @@
   document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1502)
 
   Источник: [xlsxio_read.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L263) · [xlsxio_read.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L268)
@@ -308,6 +370,13 @@
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_next_row()
+
+  </details>
 
   **Реализация C:** [xlsxio_write.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1054)
 
@@ -327,6 +396,13 @@
   document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_next_row()
+
+  </details>
+
   **Реализация C:** [xlsxio_write.c:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1049)
 
   Источник: [xlsxio_write.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L140) · [xlsxio_write.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L145)
@@ -344,6 +420,13 @@
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_next_row()
+
+  </details>
 
   **Реализация C:** [xlsxio_write.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1044)
 
@@ -363,6 +446,13 @@
   document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_next_row()
+
+  </details>
+
   **Реализация C:** [xlsxio_write.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1032)
 
   Источник: [xlsxio_write.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L126) · [xlsxio_write.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L131)
@@ -380,6 +470,14 @@
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_next_row()
+  са: xlsxiowrite_set_detection_rows()
+
+  </details>
 
   **Реализация C:** [xlsxio_write.c:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1015)
 
@@ -399,6 +497,23 @@
   document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Windows (и Mac Office 2011+):
+
+  timestamp Unix = (timestamp Excel — 25569) * 86400
+  timestamp Excel = (timestamp Unix / 86400) + 25569
+
+  MAC OS X (до Office 2011):
+
+  timestamp Unix = (timestamp Excel - 24107) * 86400
+  timestamp Excel = (timestamp Unix / 86400) + 24107
+
+  са: xlsxiowrite_add_cell_string()
+
+  </details>
+
   **Реализация C:** [xlsxio_write.c:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1071)
 
   Источник: [xlsxio_write.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_write.c#L1059) · [xlsxio_write.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L154)
@@ -416,6 +531,14 @@
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_add_column()
+  са: xlsxiowrite_next_row()
+
+  </details>
 
   **Реализация C:** [xlsxio_write.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-998)
 
@@ -447,6 +570,13 @@
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_next_row()
+
+  </details>
 
   **Реализация C:** [xlsxio_write.c:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1010)
 
@@ -543,6 +673,15 @@ CurrentColumn:
   document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  перечислить все рабочие листы
+
+  са: xlsxioread_list_sheets_callback_fn
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-804)
 
   Источник: [xlsxio_read.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_read.c#L803) · [xlsxio_read.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L136)
@@ -561,6 +700,13 @@ CurrentColumn:
   document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1486)
 
   Источник: [xlsxio_read.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L257) · [xlsxio_read.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L261)
@@ -578,6 +724,13 @@ CurrentColumn:
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_open()
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1316)
 
@@ -599,6 +752,14 @@ CurrentColumn:
   document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_close()
+  са: xlsxioread_open()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1471)
 
   Источник: [xlsxio_read.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L247) · [xlsxio_read.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L255)
@@ -616,6 +777,13 @@ CurrentColumn:
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheetlist_open()
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1439)
 
@@ -649,6 +817,13 @@ CurrentColumn:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheetlist_open()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1456)
 
   Источник: [xlsxio_read.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L217) · [xlsxio_read.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L222)
@@ -666,6 +841,14 @@ CurrentColumn:
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheetlist_close()
+  са: xlsxioread_open()
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1408)
 
@@ -1091,6 +1274,13 @@ CurrentColumn:
   document\sheet\xlsxio\xlsxioread_close(input_handle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_open()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-646)
 
   Источник: [xlsxio_read.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L120) · [xlsxio_read.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L124)
@@ -1108,6 +1298,14 @@ CurrentColumn:
   ```lm2
   document\sheet\xlsxio\xlsxioread_free(input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_sheet_next_cell()
+  са: xlsxioread_sheet_next_cell_string()
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1650)
 
@@ -1127,6 +1325,13 @@ CurrentColumn:
   document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_get_version_string()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-140)
 
   Источник: [xlsxio_read.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L80) · [xlsxio_read.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L86)
@@ -1142,6 +1347,13 @@ CurrentColumn:
   **Результат:** string версии
 
   **Форма вызова `xlsxioread_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_get_version()
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-150)
 
@@ -1163,6 +1375,13 @@ CurrentColumn:
   document\sheet\xlsxio\xlsxioread_open(input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_close()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-379)
 
   Источник: [xlsxio_read.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L97) · [xlsxio_read.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L102)
@@ -1182,6 +1401,13 @@ CurrentColumn:
   ```lm2
   document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_close()
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-464)
 
@@ -1203,6 +1429,13 @@ CurrentColumn:
   document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_close()
+
+  </details>
+
   **Реализация C:** [xlsxio_read.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-605)
 
   Источник: [xlsxio_read.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L111) · [xlsxio_read.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L118)
@@ -1222,6 +1455,14 @@ CurrentColumn:
   ```lm2
   document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxioread_process_row_callback_fn
+  са: xlsxioread_process_cell_callback_fn
+
+  </details>
 
   **Реализация C:** [xlsxio_read.c:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1321)
 
@@ -1243,6 +1484,13 @@ CurrentColumn:
   document\sheet\xlsxio\xlsxiowrite_close(input_handle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_open()
+
+  </details>
+
   **Реализация C:** [xlsxio_write.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-790)
 
   Источник: [xlsxio_write.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L90) · [xlsxio_write.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L95)
@@ -1261,6 +1509,15 @@ CurrentColumn:
   document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  #define CALCULATE_COLUMN_WIDTH(characters) ((double)characters + .75)
+
+  са: xlsxiowrite_get_version_string()
+
+  </details>
+
   **Реализация C:** [xlsxio_write.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-74)
 
   Источник: [xlsxio_write.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_write.c#L70) · [xlsxio_write.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L65)
@@ -1276,6 +1533,13 @@ CurrentColumn:
   **Результат:** string версии
 
   **Форма вызова `xlsxiowrite_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_get_version()
+
+  </details>
 
   **Реализация C:** [xlsxio_write.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-84)
 
@@ -1296,6 +1560,13 @@ CurrentColumn:
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: xlsxiowrite_close()
+
+  </details>
 
   **Реализация C:** [xlsxio_write.c:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-713)
 

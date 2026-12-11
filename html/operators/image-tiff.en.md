@@ -608,6 +608,15 @@ Before writing, set dimensions, sample types and data organization through tags.
   image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NB: Image length must be setup before writing; this
+  interface does not support automatically growing
+  the image on each write (as TIFFWriteScanline does).
+
+  </details>
+
   **C implementation:** [tif_write.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-448)
 
   Source: [tif_write.c:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_write.c#L436) · [tiffio.h:583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L583)
@@ -643,6 +652,15 @@ Before writing, set dimensions, sample types and data organization through tags.
   ```
 
   Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NB: Image length must be setup before writing; this
+  interface does not support automatically growing
+  the image on each write (as TIFFWriteScanline does).
+
+  </details>
 
   **C implementation:** [tif_write.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-567)
 
@@ -691,6 +709,13 @@ Before writing, set dimensions, sample types and data organization through tags.
   image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NB: Image length must be setup before writing.
+
+  </details>
+
   **C implementation:** [tif_write.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-249)
 
   Source: [tif_write.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_write.c#L243) · [tiffio.h:579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L579)
@@ -726,6 +751,13 @@ Before writing, set dimensions, sample types and data organization through tags.
   ```
 
   Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NB: Image length must be setup before writing.
+
+  </details>
 
   **C implementation:** [tif_write.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-362)
 
@@ -937,6 +969,17 @@ Before writing, set dimensions, sample types and data organization through tags.
   ```lm2
   image\tiff\libtiff\TIFFFlushData(input_tif)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Frank Warmerdam'2000: I modified this to return 1 if TIFF_BEENWRITING
+  is not set, so that TIFFFlush() will proceed to write out the directory.
+  The documentation says returning 1 is an error indicator, but not having
+  been writing isn't exactly a an error.  Hopefully this doesn't cause
+  problems for other people.
+
+  </details>
 
   **C implementation:** [tif_flush.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-146)
 
@@ -1270,6 +1313,16 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  TIFF Library.
+
+  Various routines support external extension of the tag set, and other
+  application extension capabilities.
+
+  </details>
+
   **C implementation:** [tif_extension.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-34)
 
   Source: [tif_extension.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_extension.c#L25) · [tiffio.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L335)
@@ -1402,6 +1455,15 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NB:	We use the value in the directory, rather than
+  explicit values so that defaults exist only one
+  place in the library -- in TIFFDefaultDirectory.
+
+  </details>
+
   **C implementation:** [tif_aux.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_aux.c&lang=en#line-308)
 
   Source: [tif_aux.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_aux.c#L300) · [tiffio.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L391)
@@ -1517,6 +1579,14 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   ```lm2
   image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The newly created directory will not exist on the file till
+  TIFFWriteDirectory(), TIFFFlush() or TIFFClose() is called.
+
+  </details>
 
   **C implementation:** [tif_dir.c:1730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1730)
 
@@ -1736,13 +1806,22 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
 
 - [`image\tiff\TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L81376)
 
-  Unlink the specified directory from the directory chain. Note: First directory starts with number dirn=1. This is different to TIFFSetDirectory() where the first directory starts with zero.
+  Unlink the specified directory from the directory chain.
 
   **Call shape [`TIFFUnlinkDirectory`](../../docs/core_catalog/bindings/image.lm2#L81376):**
 
   ```lm2
   image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlink the specified directory from the directory chain.
+
+  Note: First directory starts with number dirn=1. This is different to TIFFSetDirectory() where the first directory starts with zero.
+
+  </details>
 
   **C implementation:** [tif_dir.c:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2274)
 
@@ -1772,6 +1851,27 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Its effect is only valid for the current directory, and before
+  TIFFWriteDirectory() is first called, and  will be reset when
+  changing directory.
+
+  The typical sequence of calls is:
+  TIFFOpen()
+  [ TIFFCreateDirectory(tif) ]
+  Set fields with calls to TIFFSetField(tif, ...)
+  TIFFDeferStrileArrayWriting(tif)
+  TIFFWriteCheck(tif, ...)
+  TIFFWriteDirectory(tif)
+  ... potentially create other directories and come back to the above directory
+  TIFFForceStrileArrayWriting(tif): emit the arrays at the end of file
+
+  Returns 1 in case of success, 0 otherwise.
+
+  </details>
+
   **C implementation:** [tif_dirwrite.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-268)
 
   Source: [tif_dirwrite.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_dirwrite.c#L243) · [tiffio.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L460)
@@ -1789,6 +1889,23 @@ A TIFF directory holds one image’s tags and references to its data. Switching 
   ```lm2
   image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The typical sequence of calls is:
+  TIFFOpen()
+  [ TIFFCreateDirectory(tif) ]
+  Set fields with calls to TIFFSetField(tif, ...)
+  TIFFDeferStrileArrayWriting(tif)
+  TIFFWriteCheck(tif, ...)
+  TIFFWriteDirectory(tif)
+  ... potentially create other directories and come back to the above directory
+  TIFFForceStrileArrayWriting(tif)
+
+  Returns 1 in case of success, 0 otherwise.
+
+  </details>
 
   **C implementation:** [tif_flush.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_flush.c&lang=en#line-76)
 
@@ -2186,6 +2303,16 @@ A strip covers successive rows; a tile covers a rectangular region. Derive buffe
   ```lm2
   image\tiff\libtiff\TIFFStripSize64(input_tif)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that if RowsPerStrip is larger than the
+  recorded ImageLength, then the strip size is
+  truncated to reflect the actual space required
+  to hold the strip.
+
+  </details>
 
   **C implementation:** [tif_strip.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-230)
 
@@ -2650,6 +2777,13 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   image\tiff\libtiff\TIFFSwabShort(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  XXX We assume short = 16-bits and long = 32-bits XXX
+
+  </details>
+
   **C implementation:** [tif_swab.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-33)
 
   Source: [tif_swab.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tif_swab.c#L25) · [tiffio.h:591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtiff/libtiff/tiffio.h#L591)
@@ -2685,6 +2819,23 @@ Color helpers convert TIFF samples among RGB, YCbCr, CIELab and LogL/LogLuv repr
   ```lm2
   image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  R = Y + Cr*(2 - 2*LumaRed)
+  B = Y + Cb*(2 - 2*LumaBlue)
+  G =   Y
+  - LumaBlue*Cb*(2-2*LumaBlue)/LumaGreen
+  - LumaRed*Cr*(2-2*LumaRed)/LumaGreen
+
+  To avoid floating point arithmetic the fractional constants that
+  come out of the equations are represented as fixed point values
+  in the range 0...2^16.  We also eliminate multiplications by
+  pre-calculating possible values indexed by Cb and Cr (this code
+  assumes conversion is being done for 8-bit samples).
+
+  </details>
 
   **C implementation:** [tif_color.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-251)
 
@@ -2989,6 +3140,15 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   ```lm2
   image\tiff\libtiff\TIFFClose(input_tif)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  TIFFClose closes a file that was previously opened with TIFFOpen().
+  Any buffered data are flushed to the file, including the contents of
+  the current directory (if modified); and all resources are reclaimed.
+
+  </details>
 
   **C implementation:** [tif_close.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-155)
 
@@ -3685,6 +3845,13 @@ Open a TIFF file by path or through supplied I/O methods. Its context holds proc
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return size of TIFFDataType within TIFF-file in bytes
+
+  </details>
 
   **C implementation:** [tif_dirinfo.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-695)
 

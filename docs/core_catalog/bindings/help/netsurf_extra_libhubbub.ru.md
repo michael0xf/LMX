@@ -32,6 +32,8 @@ FinishParagraph:
 <a id="method-capi_17cca74c4d6d4e21"></a>
 ## `hubbub_error_to_string`
 
+Преобразование значения ошибки гомона в string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -44,10 +46,6 @@ FinishParagraph:
 const char * hubbub_error_to_string ( hubbub_error error )
 ```
 
-Преобразование значения ошибки гомона в string
-
-Преобразование error code гомона в string
-
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
 **Форма вызова [`hubbub_error_to_string`](../document.lm2#L62168):**
@@ -55,6 +53,13 @@ const char * hubbub_error_to_string ( hubbub_error error )
 ```lm2
 document\html\libhubbub\hubbub_error_to_string(input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразование error code гомона в string
+
+</details>
 
 **Реализация C:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
@@ -65,6 +70,8 @@ document\html\libhubbub\hubbub_error_to_string(input_error)
 
 <a id="method-capi_4cd886a8d69706ad"></a>
 ## `hubbub_parser_completed`
+
+Сообщите parser, что последний фрагмент данных был проанализирован.
 
 ### Аргументы
 
@@ -77,8 +84,6 @@ document\html\libhubbub\hubbub_error_to_string(input_error)
 ```c
 hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
 ```
-
-Сообщите parser, что последний фрагмент данных был проанализирован.
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -98,6 +103,8 @@ document\html\libhubbub\hubbub_parser_completed(input_parser)
 <a id="method-capi_86a323297ca71ae4"></a>
 ## `hubbub_parser_create`
 
+Создать анализатор шума
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -111,8 +118,6 @@ document\html\libhubbub\hubbub_parser_completed(input_parser)
 ```c
 hubbub_error hubbub_parser_create ( const char * enc , bool fix_enc , hubbub_parser * * parser )
 ```
-
-Создать анализатор шума
 
 **Результат:** HUBBUB_OK в случае успеха, HUBBUB_BADPARM в случае неверных parameter, HUBBUB_NOMEM в случае нехватки memory, HUBBUB_BADENCODING, если `enc` не поддерживается.
 
@@ -132,6 +137,8 @@ document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parse
 <a id="method-capi_8d1840bcbefef2a3"></a>
 ## `hubbub_parser_destroy`
 
+Уничтожить parser гомона
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -143,8 +150,6 @@ document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parse
 ```c
 hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
 ```
-
-Уничтожить parser гомона
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -179,6 +184,8 @@ ReadHubbubParserDestroy:
 <a id="method-capi_08a5921e4bfab31c"></a>
 ## `hubbub_parser_insert_chunk`
 
+Вставьте фрагмент данных во input stream parser шума.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -193,7 +200,16 @@ ReadHubbubParserDestroy:
 hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )
 ```
 
-Вставьте фрагмент данных во input stream parser шума.
+**Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
+
+**Форма вызова [`hubbub_parser_insert_chunk`](../document.lm2#L62231):**
+
+```lm2
+document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Эти данные закодированы во входной кодировке
 
@@ -203,13 +219,7 @@ hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t
 
 Вставляет заданные данные во input stream, готовые к анализу, но не вызывает никакой дополнительной обработки входных данных. Это полезно, чтобы позволить callback Hubub добавлять вычисленные данные к входным данным.
 
-**Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
-
-**Форма вызова [`hubbub_parser_insert_chunk`](../document.lm2#L62231):**
-
-```lm2
-document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
-```
+</details>
 
 **Реализация C:** [parser.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-218)
 
@@ -220,6 +230,8 @@ document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input
 
 <a id="method-capi_23415260c32947c8"></a>
 ## `hubbub_parser_parse_chunk`
+
+Эти данные закодированы во входной кодировке
 
 ### Аргументы
 
@@ -235,10 +247,6 @@ document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input
 hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )
 ```
 
-Эти данные закодированы во входной кодировке
-
-Передать фрагмент данных в анализатор шума для анализа.
-
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 
 **Форма вызова [`hubbub_parser_parse_chunk`](../document.lm2#L62240):**
@@ -246,6 +254,13 @@ hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t 
 ```lm2
 document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Передать фрагмент данных в анализатор шума для анализа.
+
+</details>
 
 **Реализация C:** [parser.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-235)
 
@@ -256,6 +271,8 @@ document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_
 
 <a id="method-capi_e2784a553a9c62f1"></a>
 ## `hubbub_parser_read_charset`
+
+Прочитать кодировку документа
 
 ### Аргументы
 
@@ -269,8 +286,6 @@ document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_
 ```c
 const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charset_source * source )
 ```
-
-Прочитать кодировку документа
 
 **Результат:** pointer на имя набора символов (постоянный; не освобождать) или NULL, если неизвестно.
 
@@ -290,6 +305,8 @@ document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
 <a id="method-capi_53e6c2b008cdd53d"></a>
 ## `hubbub_parser_setopt`
 
+Настройка parser хаба
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -303,8 +320,6 @@ document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
 ```c
 hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_opttype type , hubbub_parser_optparams * params )
 ```
-
-Настройка parser хаба
 
 **Результат:** HUBBUB_OK в случае успеха, в противном случае соответствующая ошибка.
 

@@ -117,6 +117,15 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  initialization
+
+  you allocate the grid data structure to this size (note that it will be very big!!!)
+
+  </details>
+
   **Implementation in header:** [stb_connected_components.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-583)
 
   Source: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L95) · [stb_connected_components.h:101](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L101)
@@ -171,6 +180,16 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   image\stb\stbcc_update_batch_begin(input_g)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bonus functions
+
+  wrap multiple stbcc_update_grid calls in these function to compute
+  multiple updates more efficiently; cannot make queries inside batch
+
+  </details>
+
   **Implementation in header:** [stb_connected_components.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-570)
 
   Source: [stb_connected_components.h:120](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L120) · [stb_connected_components.h:127](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L127)
@@ -204,6 +223,16 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   ```lm2
   image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  main functionality
+
+  update a grid square state, 0 = traversable, non-0 is solid
+  i can add a batch-update if it's needed
+
+  </details>
 
   **Implementation in header:** [stb_connected_components.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-529)
 
@@ -387,6 +416,30 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   image\stb\stbvox_get_buffer_count(input_mm)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Multiple meshes are under your control; use the 'selector' input
+  variable to choose which mesh each voxel's vertices are written to.
+  For example, you can use this to generate separate meshes for opaque
+  and transparent data.
+
+  You can query the number of slots by calling stbvox_get_buffer_count
+  described below. The meaning of the buffer for each slot depends
+  on STBVOX_CONFIG_MODE.
+
+  In mode 0 & mode 20, there is only one slot. The mesh data for that
+  slot is two interleaved vertex attributes: attr_vertex, a single
+  32-bit uint, and attr_face, a single 32-bit uint.
+
+  In mode 1 & mode 21, there are two slots. The first buffer should
+  be four times as large as the second buffer. The first buffer
+  contains a single vertex attribute: 'attr_vertex', a single 32-bit uint.
+  The second buffer contains texture buffer data (an array of 32-bit uints)
+  that will be accessed through the sampler identified by STBVOX_UNIFORM_face_data.
+
+  </details>
+
   **Implementation in header:** [stb_voxel_render.h:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3532)
 
   Source: [stb_voxel_render.h:364](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L364) · [stb_voxel_render.h:388](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L388)
@@ -475,6 +528,20 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   image\stb\stbvox_get_quad_count(input_mm input_mesh)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this function appends; you can call it multiple times to
+  build a single mesh. For example, caveview uses chunks that are
+  32x32x255, but builds the mesh for it by processing 32x32x16 at atime
+  (this is faster as it is reuses the same 34x34x18 input buffers rather
+  than needing 34x34x257 input buffers).
+
+  Once you're done creating a mesh into a given buffer,
+  consider the following functions:
+
+  </details>
+
   **Implementation in header:** [stb_voxel_render.h:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3572)
 
   Source: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L447) · [stb_voxel_render.h:464](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L464)
@@ -527,6 +594,15 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   image\stb\stbvox_get_vertex_shader()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  RENDERING
+
+  </details>
+
   **Implementation in header:** [stb_voxel_render.h:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-1971)
 
   Source: [stb_voxel_render.h:506](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L506) · [stb_voxel_render.h:516](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L516)
@@ -544,6 +620,118 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   ```lm2
   image\stb\stbvox_init_mesh_maker(input_mm)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  CONFIGURATION MACROS
+
+  #define STBVOX_CONFIG_MODE <integer>           // REQUIRED
+  Configures the overall behavior of stb_voxel_render. This
+  can affect the shaders, the uniform info, and other things.
+  (If you need more than one mode in the same app, you can
+  use STB_VOXEL_RENDER_STATIC to create multiple versions
+  in separate files, and then wrap them.)
+
+  Mode value       Meaning
+  0               Textured blocks, 32-byte quads
+  1               Textured blocks, 20-byte quads
+  20               Untextured blocks, 32-byte quads
+  21               Untextured blocks, 20-byte quads
+
+  #define STBVOX_CONFIG_PRECISION_Z  <integer>   // OPTIONAL
+  Defines the number of bits of fractional position for Z.
+  Only 0 or 1 are valid. 1 is the default. If 0, then a
+  single mesh has twice the legal Z range; e.g. in
+  modes 0,1,20,21, Z in the mesh can extend to 511 instead
+  of 255. However, half-height blocks cannot be used.
+
+  All of the following are just #ifdef tested so need no values, and are optional.
+
+  STBVOX_CONFIG_BLOCKTYPE_SHORT
+  use unsigned 16-bit values for 'blocktype' in the input instead of 8-bit values
+
+  STBVOX_CONFIG_OPENGL_MODELVIEW
+  use the gl_ModelView matrix rather than the explicit uniform
+
+  STBVOX_CONFIG_HLSL
+  NOT IMPLEMENTED! Define HLSL shaders instead of GLSL shaders
+
+  STBVOX_CONFIG_PREFER_TEXBUFFER
+  Stores many of the uniform arrays in texture buffers instead,
+  so they can be larger and may be more efficient on some hardware.
+
+  STBVOX_CONFIG_LIGHTING_SIMPLE
+  Creates a simple lighting engine with a single point light source
+  in addition to the default half-lambert ambient light.
+
+  STBVOX_CONFIG_LIGHTING
+  Declares a lighting function hook; you must append a lighting function
+  to the shader before compiling it:
+  vec3 compute_lighting(vec3 pos, vec3 norm, vec3 albedo, vec3 ambient);
+  'ambient' is the half-lambert ambient light with vertex ambient-occlusion applied
+
+  STBVOX_CONFIG_FOG_SMOOTHSTEP
+  Defines a simple unrealistic fog system designed to maximize
+  unobscured view distance while not looking too weird when things
+  emerge from the fog. Configured using an extra array element
+  in the STBVOX_UNIFORM_ambient uniform.
+
+  STBVOX_CONFIG_FOG
+  Defines a fog function hook; you must append a fog function to
+  the shader before compiling it:
+  vec3 compute_fog(vec3 color, vec3 relative_pos, float fragment_alpha);
+  "color" is the incoming pre-fogged color, fragment_alpha is the alpha value,
+  and relative_pos is the vector from the point to the camera in worldspace
+
+  STBVOX_CONFIG_DISABLE_TEX2
+  This disables all processing of texture 2 in the shader in case
+  you don't use it. Eventually this could be replaced with a mode
+  that omits the unused data entirely.
+
+  STBVOX_CONFIG_TEX1_EDGE_CLAMP
+  STBVOX_CONFIG_TEX2_EDGE_CLAMP
+  If you want to edge clamp the textures, instead of letting them wrap,
+  set this flag. By default stb_voxel_render relies on texture wrapping
+  to simplify texture coordinate generation. This flag forces it to do
+  it correctly, although there can still be minor artifacts.
+
+  STBVOX_CONFIG_ROTATION_IN_LIGHTING
+  Changes the meaning of the 'lighting' mesher input variable to also
+  store the rotation; see later discussion.
+
+  STBVOX_CONFIG_VHEIGHT_IN_LIGHTING
+  Changes the meaning of the 'lighting' mesher input variable to also
+  store the vheight; see later discussion. Cannot use both this and
+  the previous variable.
+
+  STBVOX_CONFIG_PREMULTIPLIED_ALPHA
+  Adjusts the shader calculations on the assumption that tex1.rgba,
+  tex2.rgba, and color.rgba all use premultiplied values, and that
+  the output of the fragment shader should be premultiplied.
+
+  STBVOX_CONFIG_UNPREMULTIPLY
+  Only meaningful if STBVOX_CONFIG_PREMULTIPLIED_ALPHA is defined.
+  Changes the behavior described above so that the inputs are
+  still premultiplied alpha, but the output of the fragment
+  shader is not premultiplied alpha. This is needed when allowing
+  non-unit alpha values but not doing alpha-blending (for example
+  when alpha testing).
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  MESHING
+
+  A mesh represents a (typically) small chunk of a larger world.
+  Meshes encode coordinates using small integers, so those
+  coordinates must be relative to some base location.
+  All of the coordinates in the functions below use
+  these relative coordinates unless explicitly stated
+  otherwise.
+
+  Input to the meshing step is documented further down
+
+  </details>
 
   **Implementation in header:** [stb_voxel_render.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3523)
 
@@ -563,6 +751,36 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   image\stb\stbvox_make_mesh(input_mm)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The mesh generate generates faces at the boundary between open space
+  and solid space but associates them with the solid space, so if (15,0,0)
+  is open and (16,0,0) is solid, then the mesh will contain the boundary
+  between them if x0 <= 16 and x1 > 16.
+
+  Note that the mesh generator will access array elements 1 beyond the
+  limits set in these parameters. For example, if you set the limits
+  to be (0,0,0) and (16,16,16), then the generator will access all of
+  the voxels between (-1,-1,-1) and (16,16,16), including (16,16,16).
+  You may have to do pointer arithmetic to make it work.
+
+  For example, caveview processes mesh chunks that are 32x32x16, but it
+  does this using input buffers that are 34x34x18.
+
+  The lower limits are x0 >= 0, y0 >= 0, and z0 >= 0.
+
+  The upper limits are mode dependent, but all the current methods are
+  limited to x1 < 127, y1 < 127, z1 < 255. Note that these are not
+  powers of two; if you want to use power-of-two chunks (to make
+  it efficient to decide which chunk a coordinate falls in), you're
+  limited to at most x1=64, y1=64, z1=128. For classic Minecraft-style
+  worlds with limited vertical extent, I recommend using a single
+  chunk for the entire height, which limits the height to 255 blocks
+  (one less than Minecraft), and only chunk the map in X & Y.
+
+  </details>
+
   **Implementation in header:** [stb_voxel_render.h:3492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3492)
 
   Source: [stb_voxel_render.h:416](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L416) · [stb_voxel_render.h:446](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L446)
@@ -573,13 +791,20 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
 
 - [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79710)
 
-  Returns the 'transform' data for the shader uniforms. It is your job to set this to the shader before drawing the mesh. It is the only uniform that needs to change per-mesh. Note that it is not a 3x3 matrix, but rather a scale to decode fixed point numbers as floats, a translate from relative to global space, and a special translation for texture coordinate generation that avoids floating-point precision issues. @TODO: currently we add the global translation to the vertex, than multiply by modelview, but this means if camera location and vertex are far from the origin, we lose precision. Need to make a special modelview with the translation (or some of it) factored out to avoid this.
+  Returns the 'transform' data for the shader uniforms.
 
   **Call shape [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79710):**
 
   ```lm2
   image\stb\stbvox_reset_buffers(input_mm)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the 'transform' data for the shader uniforms. It is your job to set this to the shader before drawing the mesh. It is the only uniform that needs to change per-mesh. Note that it is not a 3x3 matrix, but rather a scale to decode fixed point numbers as floats, a translate from relative to global space, and a special translation for texture coordinate generation that avoids floating-point precision issues. @TODO: currently we add the global translation to the vertex, than multiply by modelview, but this means if camera location and vertex are far from the origin, we lose precision. Need to make a special modelview with the translation (or some of it) factored out to avoid this.
+
+  </details>
 
   **Implementation in header:** [stb_voxel_render.h:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3543)
 
@@ -653,6 +878,13 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See further documentation at the description of stbvox_input_description below.
+
+  </details>
+
   **Implementation in header:** [stb_voxel_render.h:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3636)
 
   Source: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L403) · [stb_voxel_render.h:410](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L410)
@@ -670,6 +902,21 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   ```lm2
   image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Typically you use this function when you're done building the mesh
+  and want to record how to draw it.
+
+  Note that there are no index buffers; the data stored in the buffers
+  should be drawn as quads (e.g. with GL_QUAD); if your API does not
+  support quads, you can create a single index buffer large enough to
+  draw your largest vertex buffer, and reuse it for every rendering.
+  (Note that if you use 32-bit indices, you'll use 24 bytes of bandwidth
+  per quad, more than the 20 bytes for the vertex/face mesh data.)
+
+  </details>
 
   **Implementation in header:** [stb_voxel_render.h:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3629)
 
@@ -736,6 +983,13 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  creation
+
+  </details>
+
   **Implementation in header:** [stb_tilemap_editor.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1007)
 
   Source: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L362) · [stb_tilemap_editor.h:367](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L367)
@@ -753,6 +1007,13 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   ```lm2
   image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If insufficient memory, returns NULL
+
+  </details>
 
   **Implementation in header:** [stb_tilemap_editor.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1102)
 
@@ -772,6 +1033,15 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   image\stb\stbte_draw(input_tm)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  //////
+
+  every frame
+
+  </details>
+
   **Implementation in header:** [stb_tilemap_editor.h:4053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4053)
 
   Source: [stb_tilemap_editor.h:388](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L388) · [stb_tilemap_editor.h:396](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L396)
@@ -789,6 +1059,18 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   ```lm2
   image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  save/load
+
+  There is no editor file format. You have to save and load the data yourself
+  through the following functions. You can also use these functions to get the
+  data to generate game-formatted levels directly. (But make sure you save
+  first! You may also want to autosave to a temp file periodically, etc etc.)
+
+  </details>
 
   **Implementation in header:** [stb_tilemap_editor.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1135)
 
@@ -896,6 +1178,16 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  user input
+
+  if you're using SDL, call the next function for SDL_MOUSEMOTION, SDL_MOUSEBUTTONDOWN, SDL_MOUSEBUTTONUP, SDL_MOUSEWHEEL;
+  the transformation lets you scale from SDL mouse coords to stb_tilemap_editor coords
+
+  </details>
+
   **Implementation in header:** [stb_tilemap_editor.h:4114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4114)
 
   Source: [stb_tilemap_editor.h:400](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L400) · [stb_tilemap_editor.h:407](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L407)
@@ -929,6 +1221,15 @@ Tile maps reuse image fragments, an atlas packs fragments into one image, and a 
   ```lm2
   image\stb\stbte_set_background_tile(input_tm input_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  /////
+
+  optional
+
+  </details>
 
   **Implementation in header:** [stb_tilemap_editor.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1067)
 

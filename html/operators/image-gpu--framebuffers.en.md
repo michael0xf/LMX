@@ -46,6 +46,33 @@ For example, one pass renders a scene into a texture and a second pass samples t
   image\gpu\sdl\BeginGPURenderPass(input_command_buffer input_color_target_infos input_num_color_targets input_depth_stencil_target_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A render pass consists of a set of texture subresources (or depth slices in
+  the 3D texture case) which will be rendered to during the render pass,
+  along with corresponding clear values and load/store operations. All
+  operations related to graphics pipelines must take place inside of a render
+  pass. A default viewport and scissor state are automatically set when this
+  is called. You cannot begin another render pass, or begin a compute pass or
+  copy pass until you have ended the render pass.
+
+  Using SDL_GPU_LOADOP_LOAD before any contents have been written to the
+  texture subresource will result in undefined behavior. SDL_GPU_LOADOP_CLEAR
+  will set the contents of the texture subresource to a single value before
+  any rendering is performed. It's fine to do an empty render pass using
+  SDL_GPU_STOREOP_STORE to clear a texture, but in general it's better to
+  think of clearing not as an independent operation but as something that's
+  done as the beginning of a render pass.
+
+  Render Pass
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_EndGPURenderPass
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1784)
 
   Source: [SDL_gpu.c:1782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/gpu/SDL_gpu.c#L1782) · [SDL_gpu.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3251)
@@ -63,6 +90,16 @@ For example, one pass renders a scene into a texture and a second pass samples t
   ```lm2
   image\gpu\sdl\EndGPURenderPass(input_render_pass)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All bound graphics state on the render pass command buffer is unset. The
+  render pass handle is now invalid.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2433)
 
@@ -83,6 +120,20 @@ For example, one pass renders a scene into a texture and a second pass samples t
   ```lm2
   image\gpu\sdl\GetRenderTarget(input_renderer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The default render target is the window for which the renderer was created,
+  and is reported a NULL here.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderTarget
+
+  </details>
 
   **C implementation:** [SDL_render.c:2832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-2832)
 
@@ -118,6 +169,26 @@ For example, one pass renders a scene into a texture and a second pass samples t
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The default render target is the window for which the renderer was created.
+  To stop rendering to a texture and render to the window again, call this
+  function with a NULL `texture`.
+
+  Viewport, cliprect, scale, and logical presentation are unique to each
+  render target. Get and set functions for these states apply to the current
+  render target set by this function, and those states persist on each target
+  when the current render target changes.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderTarget
+
+  </details>
 
   **C implementation:** [SDL_render.c:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-2776)
 

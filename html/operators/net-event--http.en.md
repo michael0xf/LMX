@@ -41,6 +41,21 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_accept_socket(input_http input_fd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This may be useful to create a socket and then fork multiple instances
+  of an http server, or when a socket has been communicated via file
+  descriptor passing in situations where an http servers does not have
+  permissions to bind to a low-numbered port.
+
+  Can be called multiple times to have the http server listen to
+  multiple different sockets.
+
+  see: evhttp_bind_socket()
+
+  </details>
+
   **C implementation:** [http.c:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3750)
 
   Source: [http.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L117) · [http.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L134)
@@ -61,6 +76,15 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned pointer is not valid after `http` is freed.
+
+  see: evhttp_accept_socket(), evhttp_del_accept_socket()
+
+  </details>
+
   **C implementation:** [http.c:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3771)
 
   Source: [http.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L136) · [http.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L147)
@@ -78,6 +102,13 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_add_server_alias(input_http input_alias)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evhttp_add_remove_alias()
+
+  </details>
 
   **C implementation:** [http.c:3972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3972)
 
@@ -98,6 +129,24 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A virtual host is a newly initialized evhttp object that has request
+  callbacks set on it via evhttp_set_cb() or evhttp_set_gencb().  It
+  most not have any listing sockets associated with it.
+
+  If the virtual host has not been removed by the time that evhttp_free()
+  is called on the main http server, it will be automatically freed, too.
+
+  It is possible to have hierarchical vhosts.  For example: A vhost
+  with the pattern *.example.com may have other vhosts with patterns
+  foo.example.com and bar.example.com associated with it.
+
+  see: evhttp_remove_virtual_host()
+
+  </details>
 
   **C implementation:** [http.c:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3940)
 
@@ -137,6 +186,16 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Can be called multiple times to bind the same http server
+  to multiple different ports.
+
+  see: evhttp_accept_socket()
+
+  </details>
+
   **C implementation:** [http.c:3711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3711)
 
   Source: [http.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L88) · [http.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L101)
@@ -157,6 +216,15 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned pointer is not valid after `http` is freed.
+
+  see: evhttp_bind_socket(), evhttp_del_accept_socket()
+
+  </details>
+
   **C implementation:** [http.c:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3721)
 
   Source: [http.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L103) · [http.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L115)
@@ -176,6 +244,13 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
+
+  </details>
 
   **C implementation:** [http.c:3810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3810)
 
@@ -212,6 +287,23 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This may be useful when a socket has been sent via file descriptor passing
+  and is no longer needed by the current process.
+
+  If you created this bound socket with evhttp_bind_socket_with_handle or
+  evhttp_accept_socket_with_handle, this function closes the fd you provided.
+  If you created this bound socket with evhttp_bind_listener, this function
+  frees the listener you provided.
+
+  bound_socket is an invalid pointer after this call returns.
+
+  see: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
+
+  </details>
 
   **C implementation:** [http.c:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3822)
 
@@ -267,6 +359,15 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_free(input_http)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Works only if no requests are currently being served.
+
+  see: evhttp_start()
+
+  </details>
+
   **C implementation:** [http.c:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3893)
 
   Source: [http.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L207) · [http.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L216)
@@ -288,6 +389,13 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_new(input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evhttp_free()
+
+  </details>
+
   **C implementation:** [http.c:3860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3860)
 
   Source: [http.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L77) · [http.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L86)
@@ -307,6 +415,23 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_parse_query(input_uri input_headers)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parsing a URI like
+
+  http://foo.com/?q=test&s=some+thing
+
+  will result in two entries in the key value queue.
+
+  The first entry is: key="q", value="test"
+  The second entry is: key="s", value="some thing"
+
+  deprecated: This function is deprecated as of Libevent 2.0.9.  Use
+  evhttp_uri_parse and evhttp_parse_query_str instead.
+
+  </details>
 
   **C implementation:** [http.c:3486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3486)
 
@@ -328,6 +453,20 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parsing a query string like
+
+  q=test&s=some+thing
+
+  will result in two entries in the key value queue.
+
+  The first entry is: key="q", value="test"
+  The second entry is: key="s", value="some thing"
+
+  </details>
+
   **C implementation:** [http.c:3491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3491)
 
   Source: [http.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L989) · [http.h:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1007)
@@ -345,6 +484,13 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evhttp_add_server_alias()
+
+  </details>
 
   **C implementation:** [http.c:3992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3992)
 
@@ -366,6 +512,13 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evhttp_add_virtual_host()
+
+  </details>
+
   **C implementation:** [http.c:3958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3958)
 
   Source: [http.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L327) · [http.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L336)
@@ -383,6 +536,13 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_send_error(input_req input_error input_reason)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns an error page.
+
+  </details>
 
   **C implementation:** [http.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2967)
 
@@ -402,6 +562,16 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The body of the reply consists of the data in databuf.  After calling
+  evhttp_send_reply() databuf will be empty, but the buffer is still
+  owned by the caller and needs to be deallocated by the caller if
+  necessary.
+
+  </details>
+
   **C implementation:** [http.c:3024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3024)
 
   Source: [http.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L404) · [http.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L418)
@@ -420,6 +590,16 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The reply chunk consists of the data in databuf.  After calling
+  evhttp_send_reply_chunk() databuf will be empty, but the buffer is
+  still owned by the caller and needs to be deallocated by the caller
+  if necessary.
+
+  </details>
+
   **C implementation:** [http.c:3087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3087)
 
   Source: [http.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L441) · [http.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L453)
@@ -437,6 +617,16 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The reply chunk consists of the data in databuf.  After calling
+  evhttp_send_reply_chunk() databuf will be empty, but the buffer is
+  still owned by the caller and needs to be deallocated by the caller
+  if necessary.
+
+  </details>
 
   **C implementation:** [http.c:3060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3060)
 
@@ -474,6 +664,18 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allows the caller to stream the reply back to the client and is
+  useful when either not all of the reply data is immediately available
+  or when sending very large replies.
+
+  The caller needs to supply data chunks with evhttp_send_reply_chunk()
+  and complete the reply by calling evhttp_send_reply_end().
+
+  </details>
+
   **C implementation:** [http.c:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3033)
 
   Source: [http.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L423) · [http.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L438)
@@ -492,6 +694,15 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If not supported they will generate a "405 Method not allowed" response.
+
+  By default this includes the following methods: GET, POST, HEAD, PUT, DELETE
+
+  </details>
+
   **C implementation:** [http.c:4070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4070)
 
   Source: [http.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L237) · [http.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L249)
@@ -509,6 +720,17 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can use this to override the default bufferevent type -- for example,
+  to make this evhttp object use SSL bufferevents rather than unencrypted
+  ones.
+
+  New bufferevents must be allocated with no fd set on them.
+
+  </details>
 
   **C implementation:** [http.c:4133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4133)
 
@@ -569,6 +791,13 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_set_flags(input_http input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: EVHTTP_SERVER_*
+
+  </details>
+
   **C implementation:** [http.c:4031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4031)
 
   Source: [http.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L380) · [http.h:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L388)
@@ -586,6 +815,15 @@ Bind a server to an address and install handlers; a response contains a status, 
   ```lm2
   net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Invokes the specified callback for all requests that do not match any of
+  the previously specified request paths.  This is catchall for requests not
+  specifically configured with evhttp_set_cb().
+
+  </details>
 
   **C implementation:** [http.c:4125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4125)
 
@@ -675,6 +913,15 @@ Bind a server to an address and install handlers; a response contains a status, 
   net\event\libevent\evhttp_start(input_address input_port)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start a web server on the specified address and port.
+
+  deprecated: It does not allow an event base to be specified
+
+  </details>
+
   **C implementation:** [http.c:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3877)
 
   Source: [http.c:3872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3872) · [http_compat.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L52)
@@ -704,6 +951,13 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\event\libevent\evhttp_add_header(input_headers input_key input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evhttp_find_header(), evhttp_clear_headers()
+
+  </details>
 
   **C implementation:** [http.c:2002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2002)
 
@@ -759,6 +1013,18 @@ URL parsing and encoding are separate from constructing and reading request head
   net\event\libevent\evhttp_decode_uri(input_uri)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned string must be freed by the caller
+
+  deprecated
+
+  deprecated: This function is deprecated; you probably want to use
+  evhttp_uridecode instead.
+
+  </details>
+
   **C implementation:** [http.c:3371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3371)
 
   Source: [http.c:3369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L3369) · [http.h:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L931)
@@ -778,6 +1044,13 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\event\libevent\evhttp_encode_uri(input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned string must be freed by the caller.
+
+  </details>
 
   **C implementation:** [http.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3326)
 
@@ -800,6 +1073,13 @@ URL parsing and encoding are separate from constructing and reading request head
   net\event\libevent\evhttp_find_header(input_headers input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evhttp_add_header(), evhttp_remove_header()
+
+  </details>
+
   **C implementation:** [http.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1908)
 
   Source: [http.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L853) · [http.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L863)
@@ -820,6 +1100,21 @@ URL parsing and encoding are separate from constructing and reading request head
   net\event\libevent\evhttp_htmlescape(input_html)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Replaces <, >, ", ' and & with <, >, ",
+  ' and & correspondingly.
+
+  The returned string needs to be freed by the caller.
+
+  Replaces <, >, ", ' and & with <, >, ",
+  ' and & correspondingly.
+
+  The returned string needs to be freed by the caller.
+
+  </details>
+
   **C implementation:** [http.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-270)
 
   Source: [http.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L262) · [http.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1009)
@@ -839,6 +1134,16 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\event\libevent\evhttp_remove_header(input_headers input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns 0,  if the header was successfully removed.
+  Returns -1, if the header could not be found.
+
+  see: evhttp_find_header(), evhttp_add_header()
+
+  </details>
 
   **C implementation:** [http.c:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1967)
 
@@ -912,6 +1217,13 @@ URL parsing and encoding are separate from constructing and reading request head
   net\event\libevent\evhttp_request_get_uri(input_req)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allows for inspection of the request URI
+
+  </details>
+
   **C implementation:** [http.c:4286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4286)
 
   Source: [http.c:4281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4281) · [http.h:817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L817)
@@ -979,6 +1291,13 @@ URL parsing and encoding are separate from constructing and reading request head
   net\event\libevent\evhttp_uri_free(input_uri)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evhttp_uri_parse()
+
+  </details>
+
   **C implementation:** [http.c:5093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5093)
 
   Source: [http.h:1162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1162) · [http.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1170)
@@ -1014,6 +1333,17 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\event\libevent\evhttp_uri_get_host(input_uri)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that having a NULL host means that the URI has no authority
+  section, but having an empty-string host means that the URI has an
+  authority section with no host part.  For example,
+  "mailto:user@example.com" has a host of NULL, but "file:///etc/motd"
+  has a host of "".
+
+  </details>
 
   **C implementation:** [http.c:5186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5186)
 
@@ -1125,6 +1455,17 @@ URL parsing and encoding are separate from constructing and reading request head
   net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that no escaping of reserved characters is done on the members
+  of the evhttp_uri, so the generated string might not be a valid URI
+  unless the members of evhttp_uri are themselves valid.
+
+  see: evhttp_uri_parse()
+
+  </details>
+
   **C implementation:** [http.c:5112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5112)
 
   Source: [http.h:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1172) · [http.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L1186)
@@ -1180,6 +1521,38 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function matches the URI-Reference production from RFC3986,
+  which includes both URIs like
+
+  scheme://[[userinfo]@]foo.com[:port]]/[path][?query][#fragment]
+
+  and relative-refs like
+
+  [path][?query][#fragment]
+
+  Any optional elements portions not present in the original URI are
+  left set to NULL in the resulting evhttp_uri.  If no port is
+  specified, the port is set to -1.
+
+  Note that no decoding is performed on percent-escaped characters in
+  the string; if you want to parse them, use evhttp_uridecode or
+  evhttp_parse_query_str as appropriate.
+
+  Note also that most URI schemes will have additional constraints that
+  this function does not know about, and cannot check.  For example,
+  mailto://www.example.com/cgi-bin/fortune.pl is not a reasonable
+  mailto url, http://www.example.com:99999/ is not a reasonable HTTP
+  URL, and ftp:username@example.com is not a reasonable FTP URL.
+  Nevertheless, all of these URLs conform to RFC3986, and this function
+  accepts all of them as valid.
+
+  see: evhttp_uri_free()
+
+  </details>
 
   **C implementation:** [http.c:4935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4935)
 
@@ -1345,6 +1718,17 @@ URL parsing and encoding are separate from constructing and reading request head
   net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If 'decode_plus' is 1, then we decode the string as an HTTP parameter
+  value, and convert all plus ('+') characters to spaces.  If
+  'decode_plus' is 0, we leave all plus characters unchanged.
+
+  The returned string must be freed by the caller.
+
+  </details>
+
   **C implementation:** [http.c:3388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3388)
 
   Source: [http.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L948) · [http.h:964](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L964)
@@ -1364,6 +1748,16 @@ URL parsing and encoding are separate from constructing and reading request head
   ```lm2
   net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned string must be freed by the caller.
+
+  Helper functions to encode/decode a string for inclusion in a URI.
+  The returned string must be freed by the caller.
+
+  </details>
 
   **C implementation:** [http.c:3276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3276)
 
@@ -1392,6 +1786,19 @@ A request retains HTTP message parameters and is associated with a connection; a
   ```lm2
   net\event\libevent\evhttp_cancel_request(input_req)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Cancels an ongoing HTTP request.  The callback associated with this request
+  is not executed and the request object is freed.  If the request is
+  currently being processed, e.g. it is ongoing, the corresponding
+  evhttp_connection object is going to get reset.
+
+  A request cannot be canceled if its callback has executed already. A request
+  may be canceled reentrantly from its chunked callback.
+
+  </details>
 
   **C implementation:** [http.c:2870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2870)
 
@@ -1453,6 +1860,13 @@ A request retains HTTP message parameters and is associated with a connection; a
   net\event\libevent\evhttp_connection_free(input_evcon)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Clean up a connection object
+
+  </details>
+
   **C implementation:** [http.c:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1230)
 
   Source: [http.c:1225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L1225) · [http.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L712)
@@ -1470,6 +1884,14 @@ A request retains HTTP message parameters and is associated with a connection; a
   ```lm2
   net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Can be used to tell libevent to free the connection object after
+  the last request has completed or failed.
+
+  </details>
 
   **C implementation:** [http.c:1288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1288)
 
@@ -1583,6 +2005,21 @@ A request retains HTTP message parameters and is associated with a connection; a
   net\event\libevent\evhttp_connection_new(input_address input_port)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Creates a TCP connection to the specified port and executes a callback
+  when finished.  Failure or success is indicate by the passed connection
+  object.
+
+  Although this interface accepts a hostname, it is intended to take
+  only numeric hostnames so that non-blocking DNS resolution can
+  happen elsewhere.
+
+  deprecated: It does not allow an event base to be specified
+
+  </details>
+
   **C implementation:** [http.c:2539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2539)
 
   Source: [http.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2528) · [http_compat.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http_compat.h#L65)
@@ -1600,6 +2037,13 @@ A request retains HTTP message parameters and is associated with a connection; a
   ```lm2
   net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: XXXX Why?
+
+  </details>
 
   **C implementation:** [http.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2650)
 
@@ -1657,6 +2101,13 @@ A request retains HTTP message parameters and is associated with a connection; a
   ```lm2
   net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: EVHTTP_CON_*
+
+  </details>
 
   **C implementation:** [http.c:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2633)
 
@@ -1802,6 +2253,20 @@ A request retains HTTP message parameters and is associated with a connection; a
   net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The connection gets ownership of the request.  On failure, the
+  request object is no longer valid as it has been freed.
+
+  Starts an HTTP request on the provided evhttp_connection object.
+  If the connection object is not connected to the web server already,
+  this will start the connection.
+
+  see: evhttp_cancel_request()
+
+  </details>
+
   **C implementation:** [http.c:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2814)
 
   Source: [http.c:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L2807) · [http.h:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L778)
@@ -1855,6 +2320,14 @@ A request retains HTTP message parameters and is associated with a connection; a
   ```lm2
   net\event\libevent\evhttp_request_get_connection(input_req)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The user needs to either free the request explicitly or call
+  evhttp_send_reply_end().
+
+  </details>
 
   **C implementation:** [http.c:4241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4241)
 
@@ -1992,6 +2465,13 @@ A request retains HTTP message parameters and is associated with a connection; a
   net\event\libevent\evhttp_request_new(input_cb input_arg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Request related functions
+
+  </details>
+
   **C implementation:** [http.c:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4145)
 
   Source: [http.c:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/http.c#L4140) · [http.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L539)
@@ -2009,6 +2489,14 @@ A request retains HTTP message parameters and is associated with a connection; a
   ```lm2
   net\event\libevent\evhttp_request_own(input_req)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Can be used in a request callback to keep onto the request until
+  evhttp_request_free() is explicitly called by the user.
+
+  </details>
 
   **C implementation:** [http.c:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4229)
 
@@ -2046,6 +2534,16 @@ A request retains HTTP message parameters and is associated with a connection; a
   net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evhttp_request_error for error types.
+
+  On error, both the error callback and the regular callback will be called,
+  error callback is called before the regular callback.
+
+  </details>
+
   **C implementation:** [http.c:4267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4267)
 
   Source: [http.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L600) · [http.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/http.h#L608)
@@ -2063,6 +2561,16 @@ A request retains HTTP message parameters and is associated with a connection; a
   ```lm2
   net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback function will be called on the completion of the request after
+  the output data has been written and before the evhttp_request object
+  is destroyed. This can be useful for tracking resources associated with a
+  request (ex: timing metrics).
+
+  </details>
 
   **C implementation:** [http.c:4274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4274)
 

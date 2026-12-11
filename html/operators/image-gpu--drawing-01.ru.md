@@ -55,6 +55,13 @@ DispatchSize:
   image\gpu\sdl\BindGPUComputePipeline(input_compute_pass input_compute_pipeline)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2550)
 
   Источник: [SDL_gpu.h:3710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3710) · [SDL_gpu.h:3718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3718)
@@ -72,6 +79,15 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\BindGPUGraphicsPipeline(input_render_pass input_graphics_pipeline)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Графический конвейер должен быть привязан перед выполнением любых вызовов отрисовки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1915)
 
@@ -93,6 +109,59 @@ DispatchSize:
   image\gpu\sdl\ComposeCustomBlendMode(input_srcColorFactor input_dstColorFactor input_colorOperation input_srcAlphaFactor input_dstAlphaFactor input_alphaOperation)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function SDL_SetRenderDrawBlendMode и SDL_SetTextureBlendMode принимают SDL_BlendMode, возвращаемый этой function, если средство визуализации поддерживает его.
+
+  Режим наложения управляет тем, как пиксели из операции рисования (источника) объединяются с пикселями из render target (назначения). Сначала компоненты пикселей источника и назначения умножаются на их коэффициенты смешивания. Затем операция смешивания принимает два продукта и вычисляет результат, который будет сохранен в render target.
+
+  В псевдокоде это будет выглядеть так:
+
+  ```c
+  dstRGB = colorOperation(srcRGB * srcColorFactor, dstRGB * dstColorFactor);
+  dstA = alphaOperation(srcA * srcAlphaFactor, dstA * dstAlphaFactor);
+  ```
+
+  Где function `colorOperation(src, dst)` и `alphaOperation(src, dst)` могут возвращать одно из следующих значений:
+
+  - `src + dst`
+  - `src - dst`
+  - `dst - src`
+  - `min(src, dst)`
+  - `max(src, dst)`
+
+  Красный, зеленый и синий компоненты всегда умножаются на первый, второй и третий компоненты SDL_BlendFactor соответственно. Четвертый компонент не используется.
+
+  Альфа-компонент всегда умножается на четвертый компонент SDL_BlendFactor. Остальные компоненты не используются в расчете альфа.
+
+  Поддержка этих режимов наложения различается для каждого средства рендеринга. Чтобы проверить, поддерживается ли конкретный SDL_BlendMode, создайте средство рендеринга и передайте его SDL_SetRenderDrawBlendMode или SDL_SetTextureBlendMode. Они вернутся с ошибкой, если режим наложения не поддерживается.
+
+  В этом списке описана поддержка пользовательских режимов наложения для каждого средства рендеринга.
+  Все средства рендеринга поддерживают четыре режима наложения, перечисленные в перечислении SDL_BlendMode.
+
+  - **direct3d**: поддерживает все операции со всеми факторами. Однако некоторые факторы приводят к неожиданным результатам с `SDL_BLENDOPERATION_MINIMUM` и `SDL_BLENDOPERATION_MAXIMUM`.
+  - **direct3d11**: то же, что и Direct3D 9.
+  - **opengl**: поддерживает работу `SDL_BLENDOPERATION_ADD` со всеми факторами. Версии OpenGL 1.1, 1.2,  и 1.3 здесь работают неправильно.
+  - **opengles2**: поддерживает операции `SDL_BLENDOPERATION_ADD`,
+  `SDL_BLENDOPERATION_SUBTRACT`, `SDL_BLENDOPERATION_REV_SUBTRACT`
+   со всеми факторами.
+  - **psp**: нет поддержки пользовательского режима наложения.
+  - **программное обеспечение**: нет поддержки пользовательского режима наложения.
+
+  Некоторые средства визуализации не предоставляют альфа-компонент для render target по умолчанию. Факторы `SDL_BLENDFACTOR_DST_ALPHA` и `SDL_BLENDFACTOR_ONE_MINUS_DST_ALPHA` в этом случае не действуют.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderDrawBlendMode
+  са: SDL_GetRenderDrawBlendMode
+  са: SDL_SetTextureBlendMode
+  са: SDL_GetTextureBlendMode
+
+  </details>
+
   **Реализация C:** [SDL_render.c:5819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-5819)
 
   Источник: [SDL_blendmode.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_blendmode.h#L102) · [SDL_blendmode.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_blendmode.h#L189)
@@ -112,6 +181,41 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\CreateGPUComputePipeline(input_device input_createinfo)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  binding ресурсов shader должны быть созданы в определенном порядке в зависимости от format shader.
+
+  Для shader SPIR-V используйте следующие наборы ресурсов:
+
+  - 0: выборочные texture, за которыми следуют texture для хранения read-only, а затем buffer для хранения read-only.
+  - 1: texture storage read-write, за которыми следуют buffer хранения read-write.
+  - 2: унифицированные buffer.
+
+  Для shader DXBC и DXIL используйте следующий порядок регистров:
+
+  - (t[n], space0): выборочные texture, за которыми следуют texture для хранения read-only, а затем buffer для хранения read-only.
+  - (u[n], space1): texture read-write, за которыми следуют buffer read-write.
+  - (b[n], space2): унифицированные buffer
+
+  Для MSL/metallib используйте следующий порядок:
+
+  - [[buffer]]: унифицированные buffer, за которыми следуют buffer хранения read-only, за которыми следуют buffer хранения read-write.
+  - [[texture]]: выборочные texture, за которыми следуют texture для хранения read-only, а затем texture для хранения read-write.
+
+  Существуют дополнительные свойства, которые можно предоставить с помощью `props`. Вот поддерживаемые свойства:
+
+  - `SDL_PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING`: имя, которое может отображаться в инструментах отладки.
+
+  Создание государства
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BindGPUComputePipeline
+  са: SDL_ReleaseGPUComputePipeline
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-967)
 
@@ -133,6 +237,21 @@ DispatchSize:
   image\gpu\sdl\CreateGPUGraphicsPipeline(input_device input_createinfo)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Существуют дополнительные свойства, которые можно предоставить через `props`. Вот поддерживаемые свойства:
+
+  - `SDL_PROP_GPU_GRAPHICSPIPELINE_CREATE_NAME_STRING`: имя, которое может отображаться в инструментах отладки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUShader
+  са: SDL_BindGPUGraphicsPipeline
+  са: SDL_ReleaseGPUGraphicsPipeline
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1030)
 
   Источник: [SDL_gpu.h:2651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2651) · [SDL_gpu.h:2672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2672)
@@ -152,6 +271,19 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\CreateGPURenderState(input_renderer input_createinfo)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем средство визуализации.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_SetGPURenderStateFragmentUniforms
+  са: SDL_SetGPURenderState
+  са: SDL_DestroyGPURenderState
+
+  </details>
 
   **Реализация C:** [SDL_render.c:6088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-6088)
 
@@ -173,6 +305,25 @@ DispatchSize:
   image\gpu\sdl\CreateGPURenderer(input_device input_window)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используемое устройство GPU передается в качестве parameter. Если это NULL, то устройство будет создано обычным образом и его можно будет получить с помощью SDL_GetGPURendererDevice().
+
+  Используемое окно передается в качестве parameter. Если это NULL, то это станет закадровым рендерером. В этом случае вам следует вызвать SDL_SetRenderTarget(), чтобы настроить рендеринг texture, а затем обычно вызвать SDL_RenderPresent(), чтобы завершить отрисовку frame.
+
+  потокобезопасность: если эта function вызывается с действительным устройством GPU, ее следует вызывать в thread, создавшем устройство. Если эта function вызывается с допустимым окном, ее следует вызывать в thread, создавшем окно.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_CreateRendererWithProperties
+  са: SDL_GetGPURendererDevice
+  са: SDL_CreateGPUShader
+  са: SDL_CreateGPURenderState
+  са: SDL_SetGPURenderState
+
+  </details>
+
   **Реализация C:** [SDL_render.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1292)
 
   Источник: [SDL_render.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L355) · [SDL_render.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L387)
@@ -193,6 +344,20 @@ DispatchSize:
   image\gpu\sdl\CreateSoftwareRenderer(input_surface)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Два других API, которые можно использовать для создания SDL_Renderer:
+  SDL_CreateRenderer()  и SDL_CreateWindowAndRenderer(). Они могут _also_ создать программный рендерер, но они предназначены для использования с SDL_Window в качестве конечного пункта назначения, а не с SDL_Surface.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroyRenderer
+
+  </details>
+
   **Реализация C:** [SDL_render.c:1318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1318)
 
   Источник: [SDL_render.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L402) · [SDL_render.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L421)
@@ -210,6 +375,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\DestroyGPURenderState(input_state)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем средство визуализации.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_CreateGPURenderState
+
+  </details>
 
   **Реализация C:** [SDL_render.c:6201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-6201)
 
@@ -245,6 +421,17 @@ DispatchSize:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderDrawBlendMode
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3509)
 
   Источник: [SDL_render.h:2080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2080) · [SDL_render.h:2094](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2094)
@@ -263,6 +450,15 @@ DispatchSize:
   image\gpu\sdl\ReleaseGPUComputePipeline(input_device input_compute_pipeline)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы не должны ссылаться на вычислительный конвейер после вызова этой function.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1612)
 
   Источник: [SDL_gpu.h:3109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3109) · [SDL_gpu.h:3119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3119)
@@ -280,6 +476,15 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\ReleaseGPUGraphicsPipeline(input_device input_graphics_pipeline)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы не должны ссылаться на графический конвейер после вызова этой function.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1627)
 
@@ -301,6 +506,17 @@ DispatchSize:
   image\gpu\sdl\SetGPURenderState(input_renderer input_state)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает пользовательское состояние рендеринга GPU для последующих вызовов отрисовки. Это позволяет использовать собственные shader с рендерером GPU.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем средство визуализации.
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
+
   **Реализация C:** [SDL_render.c:6193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-6193)
 
   Источник: [SDL_render.h:2996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2996) · [SDL_render.h:3012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L3012)
@@ -320,6 +536,22 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetRenderDrawBlendMode(input_renderer input_blendMode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот режим наложения используется для любого рисунка, не использующего texture.
+
+  Если режим наложения не поддерживается, выбирается ближайший поддерживаемый режим.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderDrawBlendMode
+  са: SDL_SetTextureBlendMode
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3493)
 
@@ -372,6 +604,23 @@ DispatchSize:
   image\gpu\sdl\BeginGPUComputePass(input_command_buffer input_storage_texture_bindings input_num_storage_texture_bindings input_storage_buffer_bindings input_num_storage_buffer_bindings)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проход вычислений определяется набором подресурсов texture и buffer, в которые могут записываться вычислительные конвейеры. Эти texture и buffer должны быть созданы с помощью bit COMPUTE_STORAGE_WRITE или bit COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE. Если вы не создаете texture с помощью COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE, вы не должны читать texture на этапе вычислений. Все операции, связанные с вычислительными конвейерами, должны выполняться внутри compute pass. Вы не должны начинать другую
+  проход вычислений, проход рендеринга или проход копирования перед завершением прохода вычислений.
+
+  Важное примечание VERY. Чтение и запись в ходе вычислений не синхронизируются неявно. Это означает, что вы можете вызвать гонки данных как при чтении, так и при записи региона ресурса в ходе вычислений или при многократной записи в регион ресурса. Если ваша вычислительная работа зависит от чтения завершенного вывода предыдущей отправки, вы должны завершить
+  текущий этап вычислений и начните новый, прежде чем вы сможете безопасно получить доступ к данным. В противном случае вы получите неожиданные результаты. Чтение и запись texture за один и тот же проход вычислений поддерживаются только определенными texture format. Обязательно проверьте поддержку format!
+
+  Вычислить проход
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_EndGPUComputePass
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2471)
 
   Источник: [SDL_gpu.c:2469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/gpu/SDL_gpu.c#L2469) · [SDL_gpu.h:3666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3666)
@@ -404,6 +653,19 @@ DispatchSize:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Все операции, связанные с копированием в buffer или texture или из них, выполняются внутри прохода копирования. Вы не должны начинать другой проход копирования, проход рендеринга или вычисления до завершения прохода копирования.
+
+  Копировать пропуск
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_EndGPUCopyPass
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2800)
 
   Источник: [SDL_gpu.c:2798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/gpu/SDL_gpu.c#L2798) · [SDL_gpu.h:3899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3899)
@@ -421,6 +683,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\DispatchGPUCompute(input_compute_pass input_groupcount_x input_groupcount_y input_groupcount_z)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Не следует вызывать эту function до binding вычислительного конвейера.
+
+  Важное примечание VERY. Если вы выполняете отправку несколько раз в ходе вычисления, и отправки записывают в одну и ту же область ресурсов, что и друг друга, нет никакой гарантии, в каком порядке будут происходить записи. Если порядок записи имеет значение, необходимо завершить этап вычислений и начать следующий.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2687)
 
@@ -440,6 +713,17 @@ DispatchSize:
   image\gpu\sdl\DispatchGPUComputeIndirect(input_compute_pass input_buffer input_offset)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Расположение buffer должно соответствовать расположению SDL_GPUIndirectDispatchCommand. Не следует вызывать эту function до binding вычислительного конвейера.
+
+  Важное примечание VERY. Если вы выполняете отправку несколько раз в ходе вычислительного прохода, и отправки записывают в одну и ту же область ресурсов, что и друг друга, нет никакой гарантии, в каком порядке будут происходить записи. Если порядок записи имеет значение, необходимо завершить этап вычислений и начать следующий.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2711)
 
   Источник: [SDL_gpu.h:3827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3827) · [SDL_gpu.h:3845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3845)
@@ -458,6 +742,15 @@ DispatchSize:
   image\gpu\sdl\EndGPUComputePass(input_compute_pass)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Все связанные состояния вычислений в command buffer не установлены. handle вычислительного прохода теперь недействителен.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2733)
 
   Источник: [SDL_gpu.h:3850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3850) · [SDL_gpu.h:3860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3860)
@@ -475,6 +768,13 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\EndGPUCopyPass(input_copy_pass)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:3066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3066)
 
@@ -901,6 +1201,32 @@ DispatchSize:
   image\gpu\sdl\ConvertEventToRenderCoordinates(input_renderer input_event)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом учитывается несколько состояний:
+
+  - Размеры окна.
+  - Настройки логического представления (SDL_SetRenderLogicalPresentation)
+  - Весы (SDL_SetRenderScale)
+  - Окно просмотра (SDL_SetRenderViewport)
+
+  С помощью этой function преобразуются различные type событий: мышь, касание, перо и т. д.
+
+  Координаты касания преобразуются из нормализованных координат в окне в ненормализованные координаты рендеринга.
+
+  Относительные координаты мыши (field событий xrel и yrel) преобразуются в _also_. Приложения, которым не требуется преобразование этих field, должны использовать SDL_RenderCoordinatesFromWindow() для конкретных field событий вместо преобразования всей structure событий.
+
+  После преобразования координаты могут находиться за пределами области рендеринга.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderCoordinatesFromWindow
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3103)
 
   Источник: [SDL_render.h:1685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1685) · [SDL_render.h:1719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1719)
@@ -918,6 +1244,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GDKSuspendGPU(input_device)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Не вызывайте никаких function SDL_GPU после вызова этой function! Это также необходимо вызвать перед вызовом SDL_GDKSuspendComplete.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddEventWatch
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-64) · [SDL_gpu_d3d12.c:9677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2Fd3d12%2FSDL_gpu_d3d12.c&lang=ru#line-9677)
 
@@ -939,6 +1276,21 @@ DispatchSize:
   image\gpu\sdl\GetCurrentRenderOutputSize(input_renderer input_w input_h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если цель рендеринга активна, это вернет размер цели рендеринга в пикселях, в противном случае вернет значение SDL_GetRenderOutputSize().
+
+  Независимо от цели рендеринга или нет, выходные данные будут корректироваться в соответствии с текущим состоянием логического представления, определяемым SDL_SetRenderLogicalPresentation().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderOutputSize
+
+  </details>
+
   **Реализация C:** [SDL_render.c:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1388)
 
   Источник: [SDL_render.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L602) · [SDL_render.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L623)
@@ -958,6 +1310,20 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderClipRect(input_renderer input_rect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждая render target имеет свой собственный прямоугольник обрезки. Эта function получает клипрект для текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderClipEnabled
+  са: SDL_SetRenderClipRect
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3311)
 
@@ -979,6 +1345,17 @@ DispatchSize:
   image\gpu\sdl\GetRenderColorScale(input_renderer input_scale)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderColorScale
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3479)
 
   Источник: [SDL_render.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2043) · [SDL_render.h:2057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2057)
@@ -998,6 +1375,18 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderDrawColor(input_renderer input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderDrawColorFloat
+  са: SDL_SetRenderDrawColor
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3399)
 
@@ -1019,6 +1408,18 @@ DispatchSize:
   image\gpu\sdl\GetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderDrawColorFloat
+  са: SDL_GetRenderDrawColor
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3434)
 
   Источник: [SDL_render.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1995) · [SDL_render.h:2017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2017)
@@ -1038,6 +1439,21 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function получает ширину и высоту вывода логического рендеринга или 0, если логическое разрешение не включено.
+
+  Каждая render target имеет свое собственное логическое состояние представления. Эта function получает состояние текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderLogicalPresentation
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2986)
 
@@ -1059,6 +1475,21 @@ DispatchSize:
   image\gpu\sdl\GetRenderLogicalPresentationRect(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает рассчитанный прямоугольник, используемый для логического представления, в зависимости от режима представления и размера вывода. Если логическое представление отключено, оно заполнит прямоугольник выходным размером в пикселях.
+
+  Каждая render target имеет свое собственное логическое состояние представления. Эта function получает прямоугольник для текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderLogicalPresentation
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3006)
 
   Источник: [SDL_render.h:1603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1603) · [SDL_render.h:1626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1626)
@@ -1078,6 +1509,21 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderOutputSize(input_renderer input_w input_h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает истинный выходной размер в пикселях, игнорируя любые render target или логический размер и представление.
+
+  Для выходного размера текущей render target с логическими настройками размера используйте вместо этого SDL_GetCurrentRenderOutputSize().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetCurrentRenderOutputSize
+
+  </details>
 
   **Реализация C:** [SDL_render.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-1367)
 
@@ -1099,6 +1545,17 @@ DispatchSize:
   image\gpu\sdl\GetRenderSafeArea(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  На некоторых устройствах части экрана частично затемнены или неинтерактивны, возможно, из-за экранных элементов управления, изогнутых краев, вырезов камеры, переразвертки TV и т. д. Эта function определяет область текущего окна просмотра, в которой безопасно разместить интерактивный контент. Вам следует продолжить рендеринг остальной части объекта рендеринга, но он не должен содержать визуально важного или интерактивного контента.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3247)
 
   Источник: [SDL_render.h:1790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1790) · [SDL_render.h:1810](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1810)
@@ -1119,6 +1576,19 @@ DispatchSize:
   image\gpu\sdl\GetRenderScale(input_renderer input_scaleX input_scaleY)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждая render target имеет свой собственный масштаб. Эта function получает масштаб текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderScale
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3356)
 
   Источник: [SDL_render.h:1901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1901) · [SDL_render.h:1919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1919)
@@ -1138,6 +1608,20 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\GetRenderViewport(input_renderer input_rect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждая render target имеет собственное окно просмотра. Эта function получает viewport для текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderViewportSet
+  са: SDL_SetRenderViewport
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3191)
 
@@ -1173,6 +1657,19 @@ DispatchSize:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function очищает всю цель рендеринга, игнорируя viewport и прямоугольник клипа. Обратите внимание, что очистка также установит/заполнит все пиксели цели рендеринга текущим цветом отрисовки рендерера, поэтому обязательно вызывайте SDL_SetRenderDrawColor() при необходимости.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderDrawColor
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3523)
 
   Источник: [SDL_render.h:2096](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2096) · [SDL_render.h:2114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2114)
@@ -1192,6 +1689,20 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderClipEnabled(input_renderer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждая render target имеет свой собственный прямоугольник обрезки. Эта function проверяет клипрект для текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderClipRect
+  са: SDL_SetRenderClipRect
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3325)
 
@@ -1213,6 +1724,17 @@ DispatchSize:
   image\gpu\sdl\RenderFillRect(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderFillRects
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3966)
 
   Источник: [SDL_render.h:2222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2222) · [SDL_render.h:2238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2238)
@@ -1232,6 +1754,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderFillRects(input_renderer input_rects input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderFillRect
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3980)
 
@@ -1253,6 +1786,18 @@ DispatchSize:
   image\gpu\sdl\RenderGeometry(input_renderer input_texture input_vertices input_num_vertices input_indices input_num_indices)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderGeometryRaw
+  са: SDL_SetRenderTextureAddressMode
+
+  </details>
+
   **Реализация C:** [SDL_render.c:4826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-4826)
 
   Источник: [SDL_render.h:2441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2441) · [SDL_render.h:2464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2464)
@@ -1272,6 +1817,18 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderGeometryRaw(input_renderer input_texture input_xy input_xy_stride input_color input_color_stride input_uv input_uv_stride input_num_vertices input_indices input_num_indices input_size_indices)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderGeometry
+  са: SDL_SetRenderTextureAddressMode
+
+  </details>
 
   **Реализация C:** [SDL_render.c:5233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-5233)
 
@@ -1293,6 +1850,17 @@ DispatchSize:
   image\gpu\sdl\RenderLine(input_renderer input_x1 input_y1 input_x2 input_y2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderLines
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3594)
 
   Источник: [SDL_render.h:2150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2150) · [SDL_render.h:2167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2167)
@@ -1312,6 +1880,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderLines(input_renderer input_points input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderLine
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3771)
 
@@ -1333,6 +1912,17 @@ DispatchSize:
   image\gpu\sdl\RenderPoint(input_renderer input_x input_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderPoints
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3530)
 
   Источник: [SDL_render.h:2116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2116) · [SDL_render.h:2131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2131)
@@ -1352,6 +1942,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderPoints(input_renderer input_points input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderPoint
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3571)
 
@@ -1373,6 +1974,36 @@ DispatchSize:
   image\gpu\sdl\RenderPresent(input_renderer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function рендеринга SDL работают с обратным буфером; то есть вызов function рендеринга, такой как SDL_RenderLine(), не выводит строку напрямую на экран, а обновляет обратный буфер. Таким образом, вы составляете всю сцену и *представляете* составленный задний буфер на экране как целостную картину.
+
+  Таким образом, при использовании рендеринга SDL API выполняется весь рисунок, предназначенный для frame, а затем вызывается эта function один раз для каждого frame, чтобы представить окончательный рисунок пользователю.
+
+  Обратный буфер следует считать недействительным после каждого присутствия; не предполагайте, что предыдущее содержимое будет существовать между frame. Настоятельно рекомендуется вызывать SDL_RenderClear() для инициализации обратного буфера перед началом отрисовки каждого нового frame, даже если вы планируете перезаписать каждый пиксель.
+
+  Обратите внимание, что в случае рендеринга в texture - нет необходимости** вызывать `SDL_RenderPresent` после отрисовки необходимых object в texture, и этого делать не следует; после этого вам потребуется только вернуть цель рендеринга на значение по умолчанию с помощью `SDL_SetRenderTarget(renderer, NULL)`, поскольку texture сами по себе не имеют понятия обратных буферов. Вызов SDL_RenderPresent во время рендеринга texture завершится неудачно.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateRenderer
+  са: SDL_RenderClear
+  са: SDL_RenderFillRect
+  са: SDL_RenderFillRects
+  са: SDL_RenderLine
+  са: SDL_RenderLines
+  са: SDL_RenderPoint
+  са: SDL_RenderPoints
+  са: SDL_RenderRect
+  са: SDL_RenderRects
+  са: SDL_SetRenderDrawBlendMode
+  са: SDL_SetRenderDrawColor
+
+  </details>
+
   **Реализация C:** [SDL_render.c:5512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-5512)
 
   Источник: [SDL_render.h:2574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2574) · [SDL_render.h:2621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2621)
@@ -1392,6 +2023,21 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderReadPixels(input_renderer input_rect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенная поверхность содержит пиксели внутри желаемой области, обрезанные до текущего окна просмотра, и ее следует освободить с помощью SDL_DestroySurface().
+
+  Обратите внимание, что это возвращает фактические пиксели на экране, поэтому, если вы используете логическое представление, вам следует использовать SDL_GetRenderLogicalPresentationRect(), чтобы получить область, содержащую ваш контент.
+
+  **предупреждение**: это очень медленная операция, и ее не следует использовать часто. Если вы используете это в основной цели рендеринга, его следует вызывать после рендеринга и перед SDL_RenderPresent().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_render.c:5411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-5411)
 
@@ -1413,6 +2059,17 @@ DispatchSize:
   image\gpu\sdl\RenderRect(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderRects
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3918)
 
   Источник: [SDL_render.h:2187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2187) · [SDL_render.h:2202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2202)
@@ -1432,6 +2089,17 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\RenderRects(input_renderer input_rects input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderRect
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3944)
 
@@ -1453,6 +2121,22 @@ DispatchSize:
   image\gpu\sdl\RenderViewportSet(input_renderer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это полезно, если вы сохраняете и восстанавливаете viewport и хотите знать, следует ли восстанавливать определенный прямоугольник или NULL.
+
+  Каждая render target имеет собственное окно просмотра. Эта function проверяет viewport для текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderViewport
+  са: SDL_SetRenderViewport
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3217)
 
   Источник: [SDL_render.h:1768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1768) · [SDL_render.h:1788](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1788)
@@ -1470,6 +2154,16 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetGPUBlendConstants(input_render_pass input_blend_constants)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GPU_BLENDFACTOR_CONSTANT_COLOR
+  са: SDL_GPU_BLENDFACTOR_ONE_MINUS_CONSTANT_COLOR
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1994)
 
@@ -1491,6 +2185,20 @@ DispatchSize:
   image\gpu\sdl\SetRenderClipRect(input_renderer input_rect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждая render target имеет свой собственный прямоугольник обрезки. Эта function устанавливает клипрект для текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderClipRect
+  са: SDL_RenderClipEnabled
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3294)
 
   Источник: [SDL_render.h:1812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1812) · [SDL_render.h:1831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1831)
@@ -1510,6 +2218,21 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetRenderColorScale(input_renderer input_scale)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цветовая шкала — это дополнительная шкала, умноженная на значение цвета пикселя при рендеринге. Это можно использовать для регулировки яркости цветов во время рендеринга HDR или изменения яркости видео HDR при воспроизведении на дисплее SDR.
+
+  Цветовая шкала не влияет на альфа-канал, а только на яркость цвета.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderColorScale
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3470)
 
@@ -1531,6 +2254,20 @@ DispatchSize:
   image\gpu\sdl\SetRenderDrawColor(input_renderer input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите цвет для рисования или заливки прямоугольников, линий и точек, а также для SDL_RenderClear().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderDrawColor
+  са: SDL_SetRenderDrawColorFloat
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3378)
 
   Источник: [SDL_render.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1921) · [SDL_render.h:1944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1944)
@@ -1550,6 +2287,20 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите цвет для рисования или заливки прямоугольников, линий и точек, а также для SDL_RenderClear().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderDrawColorFloat
+  са: SDL_SetRenderDrawColor
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3388)
 
@@ -1571,6 +2322,30 @@ DispatchSize:
   image\gpu\sdl\SetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает ширину и высоту вывода логического рендеринга.
+  Средство рендеринга будет действовать так, как будто текущая render target всегда имеет запрошенные размеры, при необходимости масштабируясь до фактического разрешения.
+
+  Это может быть полезно для игр, которые ожидают фиксированного размера, но хотели бы масштабировать вывод до любого доступного значения, независимо от того, как пользователь изменяет размер окна или имеет ли дисплей высоту DPI.
+
+  Логическое представление может использоваться как с целевыми texture рендеринга, так и с окном рендеринга; состояние уникально для каждой render target, и эта function устанавливает состояние для текущей render target. Может оказаться полезным нарисовать texture, соответствующую размерам окна с включенным логическим представлением, а затем нарисовать эту texture по всему окну с отключенным логическим представлением. Однако будьте осторожны и не визуализируйте оба с включенным логическим представлением, так как это может привести к появлению double-почтового ящика и т. д.
+
+  Вы можете отключить логические координаты, установив режим SDL_LOGICAL_PRESENTATION_DISABLED, и в этом случае вы получите полное разрешение в пикселях render target; безопасно переключать логическое представление во время рендеринга frame: возможно, большая часть рендеринга выполняется с определенными размерами, но чтобы шрифты выглядели четкими, приложение отключает логическое представление, например, при рисовании текста.
+
+  Вы можете преобразовать координаты события в координаты рендеринга с помощью SDL_ConvertEventToRenderCoordinates().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ConvertEventToRenderCoordinates
+  са: SDL_GetRenderLogicalPresentation
+  са: SDL_GetRenderLogicalPresentationRect
+
+  </details>
+
   **Реализация C:** [SDL_render.c:2967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2967)
 
   Источник: [SDL_render.h:1531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1531) · [SDL_render.h:1576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1576)
@@ -1591,6 +2366,23 @@ DispatchSize:
   image\gpu\sdl\SetRenderScale(input_renderer input_scaleX input_scaleY)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Координаты чертежа масштабируются с помощью коэффициентов масштабирования x/y, прежде чем они будут использованы средством визуализации. Это позволяет рисовать независимо от разрешения с единой системой координат.
+
+  Если это приводит к масштабированию или рисованию субпикселей серверной частью рендеринга, это будет обработано с использованием соответствующих подсказок по качеству. Для достижения наилучших результатов используйте integer коэффициенты масштабирования.
+
+  Каждая render target имеет свой собственный масштаб. Эта function устанавливает масштаб для текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderScale
+
+  </details>
+
   **Реализация C:** [SDL_render.c:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3331)
 
   Источник: [SDL_render.h:1873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1873) · [SDL_render.h:1899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1899)
@@ -1610,6 +2402,24 @@ DispatchSize:
   ```lm2
   image\gpu\sdl\SetRenderViewport(input_renderer input_rect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Рисунок будет привязан к этой области (отдельно от обрезки, выполненной с помощью SDL_SetRenderClipRect), а верхний левый угол области станет координатным (0, 0)  для будущих команд рисования.
+
+  Ширина и высота области должны быть >= 0.
+
+  Каждая render target имеет собственное окно просмотра. Эта function устанавливает viewport для текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderViewport
+  са: SDL_RenderViewportSet
+
+  </details>
 
   **Реализация C:** [SDL_render.c:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-3172)
 

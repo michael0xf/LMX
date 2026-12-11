@@ -138,6 +138,8 @@ audio\cute_sound\cs_get_channel_count(input_audio)
 <a id="method-capi_a8e5ffa270ef66d6"></a>
 ## `cs_get_context_ptr`
 
+Иногда полезно для махинаций с динамическими библиотеками.
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -147,8 +149,6 @@ C-объявление не задаёт прототип аргументов.
 ```c
 void * cs_get_context_ptr ( )
 ```
-
-Иногда полезно для махинаций с динамическими библиотеками.
 
 **Нативный результат:** `void *`.
 
@@ -272,6 +272,8 @@ audio\cute_sound\cs_get_sample_rate(input_audio)
 <a id="method-capi_4f9d26ab9acf7975"></a>
 ## `cs_init`
 
+play_frequency_in_Hz зависит от ваших аудиофайлов, 44100 является типичным.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -284,8 +286,6 @@ audio\cute_sound\cs_get_sample_rate(input_audio)
 ```c
 cs_error_t cs_init ( unsigned play_frequency_in_Hz , void * user_allocator_context )
 ```
-
-play_frequency_in_Hz зависит от ваших аудиофайлов, 44100 является типичным.
 
 **Нативный результат:** `cs_error_t`.
 
@@ -321,6 +321,8 @@ ReadCsInit:
 <a id="method-capi_4ad2585d388c7fbc"></a>
 ## `cs_load_ogg`
 
+Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -333,8 +335,6 @@ ReadCsInit:
 ```c
 cs_audio_source_t * cs_load_ogg ( const char * path , cs_error_t * err )
 ```
-
-Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
 
 **Нативный результат:** `cs_audio_source_t *`.
 
@@ -366,6 +366,8 @@ int: hasAddress address != 0
 <a id="method-capi_9b6f2eef056c4204"></a>
 ## `cs_load_ogg_rw`
 
+Предоставляет возможность использовать cs_load_ogg с object SDL_RWops.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -378,8 +380,6 @@ int: hasAddress address != 0
 ```c
 cs_audio_source_t * cs_load_ogg_rw ( SDL_RWops * rw , cs_error_t * err )
 ```
-
-Предоставляет возможность использовать cs_load_ogg с object SDL_RWops.
 
 **Нативный результат:** `cs_audio_source_t *`.
 
@@ -399,6 +399,8 @@ audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
 <a id="method-capi_0e9a258fd43788d6"></a>
 ## `cs_load_wav`
 
+Загрузите файл WAV с диска или memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -412,7 +414,16 @@ audio\cute_sound\cs_load_ogg_rw(input_rw input_err)
 cs_audio_source_t * cs_load_wav ( const char * path , cs_error_t * err )
 ```
 
-Загрузите файл WAV с диска или memory.
+**Нативный результат:** `cs_audio_source_t *`.
+
+**Форма вызова [`cs_load_wav`](../audio.lm2#L1131):**
+
+```lm2
+audio\cute_sound\cs_load_wav(input_path input_err)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Поддерживаемые format WAV:
 - PCM 8-bit без знака
@@ -424,13 +435,7 @@ cs_audio_source_t * cs_load_wav ( const char * path , cs_error_t * err )
 
 Поддерживаются только конфигурации моно- и стереоканалов.
 
-**Нативный результат:** `cs_audio_source_t *`.
-
-**Форма вызова [`cs_load_wav`](../audio.lm2#L1131):**
-
-```lm2
-audio\cute_sound\cs_load_wav(input_path input_err)
-```
+</details>
 
 **Реализация в заголовке:** [cute_sound.h:1573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=ru#line-1573)
 
@@ -441,6 +446,8 @@ audio\cute_sound\cs_load_wav(input_path input_err)
 
 <a id="method-capi_1bd191ee30ad090b"></a>
 ## `cs_load_wav_rw`
+
+Предоставляет возможность использовать cs_load_wav с object SDL_RWops.
 
 ### Аргументы
 
@@ -454,8 +461,6 @@ audio\cute_sound\cs_load_wav(input_path input_err)
 ```c
 cs_audio_source_t * cs_load_wav_rw ( SDL_RWops * context , cs_error_t * err )
 ```
-
-Предоставляет возможность использовать cs_load_wav с object SDL_RWops.
 
 **Нативный результат:** `cs_audio_source_t *`.
 
@@ -773,6 +778,8 @@ audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_i
 <a id="method-capi_a66f3012e1470771"></a>
 ## `cs_on_music_finished_callback`
 
+Настройте callback, когда текущая песня завершает воспроизведение. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -783,8 +790,6 @@ audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_i
 ```c
 void cs_on_music_finished_callback ( void ( * on_finish ) ( void * ) , void * udata )
 ```
-
-Настройте callback, когда текущая песня завершает воспроизведение. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
 
 **Нативный результат:** `void`.
 
@@ -804,6 +809,8 @@ audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
 <a id="method-capi_4a6010a2557833bc"></a>
 ## `cs_on_sound_finished_callback`
 
+Настройте callback по окончании воспроизведения звука. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -814,8 +821,6 @@ audio\cute_sound\cs_on_music_finished_callback(input_on_finish input_udata)
 ```c
 void cs_on_sound_finished_callback ( void ( * on_finish ) ( cs_playing_sound_t , void * ) , void * udata )
 ```
-
-Настройте callback по окончании воспроизведения звука. Это будет вызвано из thread микшера, а это значит, что вам придется иметь дело с многопоточным callback, если вы создали отдельный thread микширования.
 
 **Нативный результат:** `void`.
 
@@ -866,6 +871,8 @@ audio\cute_sound\cs_play_sound(input_audio input_params)
 <a id="method-capi_8168050afbc0dc42"></a>
 ## `cs_read_mem_ogg`
 
+Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -879,8 +886,6 @@ audio\cute_sound\cs_play_sound(input_audio input_params)
 ```c
 cs_audio_source_t * cs_read_mem_ogg ( const void * memory , size_t size , cs_error_t * err )
 ```
-
-Если stb_vorbis был включен *до* cute_sound, создайте несколько function для работы с файлами OGG.
 
 **Нативный результат:** `cs_audio_source_t *`.
 
@@ -1647,6 +1652,8 @@ void cs_stop_all_playing_sounds ( )
 <a id="method-capi_55d0ac352aafe132"></a>
 ## `cs_update`
 
+Вызовите эту function один раз за игровой такт.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1656,8 +1663,6 @@ void cs_stop_all_playing_sounds ( )
 ```c
 void cs_update ( float dt )
 ```
-
-Вызовите эту function один раз за игровой такт.
 
 **Нативный результат:** `void`.
 

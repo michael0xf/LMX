@@ -16,6 +16,10 @@ Each number counts the non-whitespace characters in one solution. Read across a 
 
 Java represents explicit service interfaces and a mature ecosystem of transactional applications; Go represents compact service handlers and explicit error handling. The comparison uses identical protocols and identical external guarantees, rather than frameworks with different levels of completeness.
 
-Original IDs 11,12,41,48,50,51,55,57 are retained; 86 is added. LMX handlers reside in executable Messages with a single write lane and their own arenas. Communication between owners uses post/send/receive and the already documented HTTP profile §32: endpoint+route, application/lmx, intake/admission, synchronous reply or replyTo/correlation. The transport/db/store/coordinator names in the listings are explicitly enumerated adapter contracts, not new built-in receivers. Their implementations are equally excluded from all three listings and code lengths. A serial turn is no substitute for a database transaction, consensus, a durable log, or deduplication. The code is original; sources define the meaning and limitations of the patterns. The LMX fixture places dependencies and initial state in the owner's actual DATA in advance; inputs with potentially ambiguous positions are passed explicitly by name. For example, account\debit(amount := 30). The reference listings target Python 3.10+, C# 12, Java 17, and Go 1.18+ wherever the corresponding language appears.
+In a distributed program, a change may become visible to different participants at different times. These examples show who owns the state, how it is shared and which conditions make the result consistent.
+
+Each executing LMX Message owns its data and handles requests sequentially. Owners communicate through `post` or HTTP. A sequential handler alone does not provide a database transaction, durable storage or duplicate-delivery protection; each example states the guarantees it needs.
+
+The names `transport`, `db`, `store` and `coordinator` identify external interfaces. Their behavior is the same for all languages in a comparison. The owner's DATA holds its dependencies and initial state, while named arguments make each receiving field explicit.
 
 [How to compare the examples](../COMPARISON_METHODOLOGY.en.md).

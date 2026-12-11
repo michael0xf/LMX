@@ -37,6 +37,8 @@ UpperHalf:
 <a id="method-capi_87da63c2c0b7a463"></a>
 ## `bgzf_check_EOF`
 
+Проверьте, присутствует ли маркер конца файла BGZF (EOF).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -48,8 +50,6 @@ UpperHalf:
 ```c
 int bgzf_check_EOF ( BGZF * fp )
 ```
-
-Проверьте, присутствует ли маркер конца файла BGZF (EOF).
 
 **Результат:** 1, если присутствует EOF; 0, если нет или ошибка ввода-вывода
 
@@ -69,6 +69,8 @@ seq\klib\bgzf_check_EOF(input_fp)
 <a id="method-capi_f50ac6a22fbbccee"></a>
 ## `bgzf_close`
 
+Закройте BGZF и освободите все связанные ресурсы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -80,8 +82,6 @@ seq\klib\bgzf_check_EOF(input_fp)
 ```c
 int bgzf_close ( BGZF * fp )
 ```
-
-Закройте BGZF и освободите все связанные ресурсы.
 
 **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
@@ -101,6 +101,8 @@ seq\klib\bgzf_close(input_fp)
 <a id="method-capi_485ef2424e2c4cf8"></a>
 ## `bgzf_dopen`
 
+Откройте существующий file descriptor для чтения или записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -113,8 +115,6 @@ seq\klib\bgzf_close(input_fp)
 ```c
 BGZF * bgzf_dopen ( int fd , const char * mode )
 ```
-
-Откройте существующий file descriptor для чтения или записи.
 
 **Результат:** обработчик файлов BGZF; 0 при ошибке
 
@@ -134,6 +134,8 @@ seq\klib\bgzf_dopen(input_fd input_mode)
 <a id="method-capi_ebd7fe240f351982"></a>
 ## `bgzf_flush`
 
+Запишите данные из buffer в файл.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -145,8 +147,6 @@ seq\klib\bgzf_dopen(input_fd input_mode)
 ```c
 int bgzf_flush ( BGZF * fp )
 ```
-
-Запишите данные из buffer в файл.
 
 **Нативный результат:** `int`.
 
@@ -166,6 +166,8 @@ seq\klib\bgzf_flush(input_fp)
 <a id="method-capi_56fe30f9a753d09e"></a>
 ## `bgzf_flush_try`
 
+Сбросить файл, если оставшийся размер buffer меньше _size_.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -178,8 +180,6 @@ seq\klib\bgzf_flush(input_fp)
 ```c
 int bgzf_flush_try ( BGZF * fp , ssize_t size )
 ```
-
-Сбросить файл, если оставшийся размер buffer меньше _size_.
 
 **Нативный результат:** `int`.
 
@@ -199,6 +199,8 @@ seq\klib\bgzf_flush_try(input_fp input_size)
 <a id="method-capi_81ab0deea6128d3d"></a>
 ## `bgzf_getc`
 
+Прочитайте один byte из файла BGZF. Это быстрее, чем bgzf_read().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -210,8 +212,6 @@ seq\klib\bgzf_flush_try(input_fp input_size)
 ```c
 int bgzf_getc ( BGZF * fp )
 ```
-
-Прочитайте один byte из файла BGZF. Это быстрее, чем bgzf_read().
 
 **Результат:** чтение byte; -1 о конце файла или ошибке
 
@@ -231,6 +231,8 @@ seq\klib\bgzf_getc(input_fp)
 <a id="method-capi_349a1e80170a7bc3"></a>
 ## `bgzf_getline`
 
+Прочитайте одну строку из файла BGZF. Это быстрее, чем bgzf_getc().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -244,8 +246,6 @@ seq\klib\bgzf_getc(input_fp)
 ```c
 int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
 ```
-
-Прочитайте одну строку из файла BGZF. Это быстрее, чем bgzf_getc().
 
 **Результат:** длина string; 0 в конце файла; отрицательный результат по ошибке
 
@@ -265,6 +265,8 @@ seq\klib\bgzf_getline(input_fp input_delim input_str)
 <a id="method-capi_95c28d4ddeed065c"></a>
 ## `bgzf_is_bgzf`
 
+Проверьте, имеет ли файл format BGZF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -276,8 +278,6 @@ seq\klib\bgzf_getline(input_fp input_delim input_str)
 ```c
 int bgzf_is_bgzf ( const char * fn )
 ```
-
-Проверьте, имеет ли файл format BGZF.
 
 **Результат:** 1, если _fn_ равен BGZF; 0 , если нет или ошибка ввода-вывода
 
@@ -311,6 +311,8 @@ if: flag
 <a id="method-capi_d8853ded5ecc1cf0"></a>
 ## `bgzf_open`
 
+Откройте указанный файл для чтения или записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -323,8 +325,6 @@ if: flag
 ```c
 BGZF * bgzf_open ( const char * path , const char * mode )
 ```
-
-Откройте указанный файл для чтения или записи.
 
 **Нативный результат:** `BGZF *`.
 
@@ -344,6 +344,8 @@ seq\klib\bgzf_open(input_path input_mode)
 <a id="method-capi_82e5a7ae726769ca"></a>
 ## `bgzf_read`
 
+Считайте до _length_ byte из файла, хранящегося в _data_.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -357,8 +359,6 @@ seq\klib\bgzf_open(input_path input_mode)
 ```c
 ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
 ```
-
-Считайте до _length_ byte из файла, хранящегося в _data_.
 
 **Результат:** количество фактически прочитанных byte; 0 при конце файла и -1 при ошибке.
 
@@ -378,6 +378,8 @@ seq\klib\bgzf_read(input_fp input_data input_length)
 <a id="method-capi_787f4bf5c702b0f4"></a>
 ## `bgzf_read_block`
 
+Прочтите следующий блок BGZF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -389,8 +391,6 @@ seq\klib\bgzf_read(input_fp input_data input_length)
 ```c
 int bgzf_read_block ( BGZF * fp )
 ```
-
-Прочтите следующий блок BGZF.
 
 **Нативный результат:** `int`.
 
@@ -410,6 +410,8 @@ seq\klib\bgzf_read_block(input_fp)
 <a id="method-capi_193863d0615ac20f"></a>
 ## `bgzf_seek`
 
+Установите файл для чтения из местоположения, указанного _pos_.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -423,8 +425,6 @@ seq\klib\bgzf_read_block(input_fp)
 ```c
 int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )
 ```
-
-Установите файл для чтения из местоположения, указанного _pos_.
 
 **Результат:** 0 в случае успеха и -1 в случае ошибки.
 
@@ -444,6 +444,8 @@ seq\klib\bgzf_seek(input_fp input_pos input_whence)
 <a id="method-capi_c133e6ae9c5c5404"></a>
 ## `bgzf_set_cache_size`
 
+Установите размер cache. Эффективен только при компиляции с -DBGZF_CACHE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -454,8 +456,6 @@ seq\klib\bgzf_seek(input_fp input_pos input_whence)
 ```c
 void bgzf_set_cache_size ( BGZF * fp , int size )
 ```
-
-Установите размер cache. Эффективен только при компиляции с -DBGZF_CACHE.
 
 **Нативный результат:** `void`.
 
@@ -475,6 +475,8 @@ seq\klib\bgzf_set_cache_size(input_fp input_size)
 <a id="method-capi_bbe2962e08dbdaca"></a>
 ## `bgzf_write`
 
+Запишите _length_ byte из _data_ в файл.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -488,8 +490,6 @@ seq\klib\bgzf_set_cache_size(input_fp input_size)
 ```c
 ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
 ```
-
-Запишите _length_ byte из _data_ в файл.
 
 **Результат:** количество фактически записанных byte; -1 при ошибке
 
@@ -541,6 +541,8 @@ seq\klib\calloc2(input_n_row input_n_col input_size)
 <a id="method-capi_38d28ecff2186262"></a>
 ## `hmm_Q`
 
+function Q, которая должна быть максимизирована в EM
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -554,10 +556,6 @@ seq\klib\calloc2(input_n_row input_n_col input_size)
 FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )
 ```
 
-function Q, которая должна быть максимизирована в EM
-
-function EM-Q
-
 **Нативный результат:** `FLOAT`.
 
 **Форма вызова [`hmm_Q`](../seq.lm2#L3786):**
@@ -565,6 +563,13 @@ function EM-Q
 ```lm2
 seq\klib\hmm_Q(input_hp input_he)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function EM-Q
+
+</details>
 
 **Реализация C:** [khmm.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-363)
 
@@ -607,6 +612,8 @@ seq\klib\hmm_Q0(input_hp input_he)
 <a id="method-capi_4d0108a8a1c8b39a"></a>
 ## `hmm_Viterbi`
 
+Витерби, прямые и обратные алгоритмы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -620,10 +627,6 @@ seq\klib\hmm_Q0(input_hp input_he)
 FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
 ```
 
-Витерби, прямые и обратные алгоритмы
-
-Алгоритм Витерби
-
 **Нативный результат:** `FLOAT`.
 
 **Форма вызова [`hmm_Viterbi`](../seq.lm2#L3799):**
@@ -631,6 +634,13 @@ FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
 ```lm2
 seq\klib\hmm_Viterbi(input_hp input_hd)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Алгоритм Витерби
+
+</details>
 
 **Реализация C:** [khmm.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-83)
 
@@ -641,6 +651,8 @@ seq\klib\hmm_Viterbi(input_hp input_hd)
 
 <a id="method-capi_cdb1f0d3d77383c2"></a>
 ## `hmm_add_expect`
+
+добавить счетчики he0 к счетчикам he1
 
 ### Аргументы
 
@@ -653,10 +665,6 @@ seq\klib\hmm_Viterbi(input_hp input_hd)
 void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
 ```
 
-добавить счетчики he0 к счетчикам he1
-
-добавить he0 к he1
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`hmm_add_expect`](../seq.lm2#L3730):**
@@ -664,6 +672,13 @@ void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
 ```lm2
 seq\klib\hmm_add_expect(input_he0 input_he1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+добавить he0 к he1
+
+</details>
 
 **Реализация C:** [khmm.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-346)
 
@@ -675,6 +690,8 @@ seq\klib\hmm_add_expect(input_he0 input_he1)
 <a id="method-capi_0606e983e49f42ba"></a>
 ## `hmm_backward`
 
+обратный алгоритм
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -685,8 +702,6 @@ seq\klib\hmm_add_expect(input_he0 input_he1)
 ```c
 void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
 ```
-
-обратный алгоритм
 
 **Нативный результат:** `void`.
 
@@ -790,6 +805,8 @@ seq\klib\hmm_delete_par(input_hp)
 <a id="method-capi_52e3a753c87ca7f4"></a>
 ## `hmm_expect`
 
+ожидаемое количество переходов и выбросов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -803,10 +820,6 @@ seq\klib\hmm_delete_par(input_hp)
 hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
 ```
 
-ожидаемое количество переходов и выбросов
-
-ожидаемое количество
-
 **Нативный результат:** `hmm_exp_t *`.
 
 **Форма вызова [`hmm_expect`](../seq.lm2#L3756):**
@@ -814,6 +827,13 @@ hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
 ```lm2
 seq\klib\hmm_expect(input_hp input_hd)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+ожидаемое количество
+
+</details>
 
 **Реализация C:** [khmm.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-297)
 
@@ -825,6 +845,8 @@ seq\klib\hmm_expect(input_hp input_hd)
 <a id="method-capi_8389c1ec5280e5e2"></a>
 ## `hmm_forward`
 
+прямой алгоритм
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -835,8 +857,6 @@ seq\klib\hmm_expect(input_hp input_hd)
 ```c
 void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
 ```
-
-прямой алгоритм
 
 **Нативный результат:** `void`.
 
@@ -856,6 +876,8 @@ seq\klib\hmm_forward(input_hp input_hd)
 <a id="method-capi_f29b7270c41e4a0e"></a>
 ## `hmm_lk`
 
+логарифмическое правдоподобие наблюдений (естественное)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -868,10 +890,6 @@ seq\klib\hmm_forward(input_hp input_hd)
 FLOAT hmm_lk ( const hmm_data_t * hd )
 ```
 
-логарифмическое правдоподобие наблюдений (естественное)
-
-логарифмическое правдоподобие наблюдения
-
 **Нативный результат:** `FLOAT`.
 
 **Форма вызова [`hmm_lk`](../seq.lm2#L4361):**
@@ -879,6 +897,13 @@ FLOAT hmm_lk ( const hmm_data_t * hd )
 ```lm2
 seq\klib\hmm_lk(input_hd)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+логарифмическое правдоподобие наблюдения
+
+</details>
 
 **Реализация C:** [khmm.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-245)
 
@@ -889,6 +914,8 @@ seq\klib\hmm_lk(input_hd)
 
 <a id="method-capi_56c17ecfddd8f7d6"></a>
 ## `hmm_new_data`
+
+инициализировать и уничтожить hmm_data_t
 
 ### Аргументы
 
@@ -904,10 +931,6 @@ seq\klib\hmm_lk(input_hd)
 hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
 ```
 
-инициализировать и уничтожить hmm_data_t
-
-новый/удалить hmm_data_t
-
 **Нативный результат:** `hmm_data_t *`.
 
 **Форма вызова [`hmm_new_data`](../seq.lm2#L3334):**
@@ -915,6 +938,13 @@ hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
 ```lm2
 seq\klib\hmm_new_data(input_L input_seq input_hp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+новый/удалить hmm_data_t
+
+</details>
 
 **Реализация C:** [khmm.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-37)
 
@@ -925,6 +955,8 @@ seq\klib\hmm_new_data(input_L input_seq input_hp)
 
 <a id="method-capi_eef47ff45daf158f"></a>
 ## `hmm_new_exp`
+
+инициализировать и уничтожить hmm_exp_t
 
 ### Аргументы
 
@@ -938,10 +970,6 @@ seq\klib\hmm_new_data(input_L input_seq input_hp)
 hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
 ```
 
-инициализировать и уничтожить hmm_exp_t
-
-новый/удалить hmm_exp_t
-
 **Нативный результат:** `hmm_exp_t *`.
 
 **Форма вызова [`hmm_new_exp`](../seq.lm2#L4372):**
@@ -949,6 +977,13 @@ hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
 ```lm2
 seq\klib\hmm_new_exp(input_hp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+новый/удалить hmm_exp_t
+
+</details>
 
 **Реализация C:** [khmm.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-60)
 
@@ -959,6 +994,8 @@ seq\klib\hmm_new_exp(input_hp)
 
 <a id="method-capi_146269dc5da7c7de"></a>
 ## `hmm_new_par`
+
+инициализировать и уничтожить hmm_par_t
 
 ### Аргументы
 
@@ -973,10 +1010,6 @@ seq\klib\hmm_new_exp(input_hp)
 hmm_par_t * hmm_new_par ( int m , int n )
 ```
 
-инициализировать и уничтожить hmm_par_t
-
-новый/удалить hmm_par_t
-
 **Нативный результат:** `hmm_par_t *`.
 
 **Форма вызова [`hmm_new_par`](../seq.lm2#L2799):**
@@ -984,6 +1017,13 @@ hmm_par_t * hmm_new_par ( int m , int n )
 ```lm2
 seq\klib\hmm_new_par(input_m input_n)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+новый/удалить hmm_par_t
+
+</details>
 
 **Реализация C:** [khmm.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-10)
 
@@ -995,6 +1035,8 @@ seq\klib\hmm_new_par(input_m input_n)
 <a id="method-capi_896d6db68f4a1387"></a>
 ## `hmm_post_decode`
 
+апостериорное декодирование
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1005,8 +1047,6 @@ seq\klib\hmm_new_par(input_m input_n)
 ```c
 void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
 ```
-
-апостериорное декодирование
 
 **Нативный результат:** `void`.
 
@@ -1026,6 +1066,8 @@ seq\klib\hmm_post_decode(input_hp input_hd)
 <a id="method-capi_d49a601b24731755"></a>
 ## `hmm_post_state`
 
+апостериорная вероятность в позиции последовательности
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1041,10 +1083,6 @@ seq\klib\hmm_post_decode(input_hp input_hd)
 FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FLOAT * prob )
 ```
 
-апостериорная вероятность в позиции последовательности
-
-апостериорная вероятность состояний
-
 **Нативный результат:** `FLOAT`.
 
 **Форма вызова [`hmm_post_state`](../seq.lm2#L3773):**
@@ -1052,6 +1090,13 @@ FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FL
 ```lm2
 seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+апостериорная вероятность состояний
+
+</details>
 
 **Реализация C:** [khmm.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-286)
 
@@ -1063,6 +1108,8 @@ seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
 <a id="method-capi_4fb2bac07983c619"></a>
 ## `hmm_pre_backward`
 
+предварительно рассчитать hp->ae
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1072,8 +1119,6 @@ seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
 ```c
 void hmm_pre_backward ( hmm_par_t * hp )
 ```
-
-предварительно рассчитать hp->ae
 
 **Нативный результат:** `void`.
 
@@ -1093,6 +1138,8 @@ seq\klib\hmm_pre_backward(input_hp)
 <a id="method-capi_d936d36d9ec5b7c2"></a>
 ## `hmm_simulate`
 
+моделировать последовательности
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1106,10 +1153,6 @@ seq\klib\hmm_pre_backward(input_hp)
 char * hmm_simulate ( const hmm_par_t * hp , int L )
 ```
 
-моделировать последовательности
-
-симулировать последовательность
-
 **Нативный результат:** `char *`.
 
 **Форма вызова [`hmm_simulate`](../seq.lm2#L3743):**
@@ -1117,6 +1160,13 @@ char * hmm_simulate ( const hmm_par_t * hp , int L )
 ```lm2
 seq\klib\hmm_simulate(input_hp input_L)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+симулировать последовательность
+
+</details>
 
 **Реализация C:** [khmm.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-386)
 
@@ -1127,6 +1177,8 @@ seq\klib\hmm_simulate(input_hp input_L)
 
 <a id="method-capi_2b30ff58570fae00"></a>
 ## `kba_alloc`
+
+Выделить memory из заблокированной arena
 
 ### Аргументы
 
@@ -1141,8 +1193,6 @@ seq\klib\hmm_simulate(input_hp input_L)
 ```c
 void * kba_alloc ( void * kba , unsigned len , unsigned aln )
 ```
-
-Выделить memory из заблокированной arena
 
 **Результат:** pointer на memory об успехе; NULL при недостаточности memory или когда len превышает длину блока
 
@@ -1162,6 +1212,8 @@ seq\klib\kba_alloc(input_kba input_len input_aln)
 <a id="method-capi_f6d2f072a45130d1"></a>
 ## `kba_capacity`
 
+Получить емкость в byte
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1173,8 +1225,6 @@ seq\klib\kba_alloc(input_kba input_len input_aln)
 ```c
 size_t kba_capacity ( const void * ba_ )
 ```
-
-Получить емкость в byte
 
 **Нативный результат:** `size_t`.
 
@@ -1194,6 +1244,8 @@ seq\klib\kba_capacity(input_ba_)
 <a id="method-capi_7618572d6b658ce5"></a>
 ## `kba_destroy`
 
+Уничтожить заблокированную arena
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1203,8 +1255,6 @@ seq\klib\kba_capacity(input_ba_)
 ```c
 void kba_destroy ( void * kba )
 ```
-
-Уничтожить заблокированную arena
 
 **Нативный результат:** `void`.
 
@@ -1224,6 +1274,8 @@ seq\klib\kba_destroy(input_kba)
 <a id="method-capi_bd8c66105a13329d"></a>
 ## `kba_init`
 
+Инициализировать заблокированную arena
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1235,8 +1287,6 @@ seq\klib\kba_destroy(input_kba)
 ```c
 void * kba_init ( unsigned blen )
 ```
-
-Инициализировать заблокированную arena
 
 **Результат:** pointer на заблокированную arena
 
@@ -1256,6 +1306,8 @@ seq\klib\kba_init(input_blen)
 <a id="method-capi_45db50e4dcaf93f8"></a>
 ## `kba_restore`
 
+Восстановить состояние (эффективно освободить всю memory, выделенную после сохранения сопряжения)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1267,8 +1319,6 @@ seq\klib\kba_init(input_blen)
 ```c
 int kba_restore ( void * kba )
 ```
-
-Восстановить состояние (эффективно освободить всю memory, выделенную после сохранения сопряжения)
 
 **Нативный результат:** `int`.
 
@@ -1288,6 +1338,8 @@ seq\klib\kba_restore(input_kba)
 <a id="method-capi_ef03f2a5b75c09d2"></a>
 ## `kba_save`
 
+Сохранить состояние
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1299,8 +1351,6 @@ seq\klib\kba_restore(input_kba)
 ```c
 int kba_save ( void * kba )
 ```
-
-Сохранить состояние
 
 **Нативный результат:** `int`.
 
@@ -1455,6 +1505,8 @@ seq\klib\kclose(input_handle)
 <a id="method-capi_bb652c4c124466ac"></a>
 ## `ke_core_sstq`
 
+Вычислите собственные значения и собственные векторы для трехдиагональной матрицы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1472,8 +1524,6 @@ seq\klib\kclose(input_handle)
 ```c
 int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , double eps , int l )
 ```
-
-Вычислите собственные значения и собственные векторы для трехдиагональной матрицы
 
 **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
@@ -1493,6 +1543,8 @@ seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps inp
 <a id="method-capi_151dd692a6911762"></a>
 ## `ke_core_strq`
 
+Преобразуйте действительную симметричную матрицу в трехдиагональную матрицу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1505,8 +1557,6 @@ seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps inp
 ```c
 void ke_core_strq ( int n , double * q , double * b , double * c )
 ```
-
-Преобразуйте действительную симметричную матрицу в трехдиагональную матрицу
 
 **Нативный результат:** `void`.
 
@@ -1526,6 +1576,8 @@ seq\klib\ke_core_strq(input_n input_q input_b input_c)
 <a id="method-capi_7a7904e9de8bd086"></a>
 ## `ke_destroy`
 
+свободная memory, выделяемая во время синтаксического анализа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1535,8 +1587,6 @@ seq\klib\ke_core_strq(input_n input_q input_b input_c)
 ```c
 void ke_destroy ( kexpr_t * ke )
 ```
-
-свободная memory, выделяемая во время синтаксического анализа
 
 **Нативный результат:** `void`.
 
@@ -1556,6 +1606,8 @@ seq\klib\ke_destroy(input_ke)
 <a id="method-capi_dfbe229775c63c57"></a>
 ## `ke_eigen_sd`
 
+Вычислите собственные значения/векторы для плотной симметричной матрицы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1572,8 +1624,6 @@ seq\klib\ke_destroy(input_ke)
 ```c
 int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , int max_iter )
 ```
-
-Вычислите собственные значения/векторы для плотной симметричной матрицы
 
 **Результат:** 0 об успехе; KE_EXCESS_ITER, если слишком много итераций
 
@@ -1593,6 +1643,8 @@ seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_it
 <a id="method-capi_54aa953f83028ec5"></a>
 ## `ke_eval`
 
+оценить выражение; вернуть error code; окончательное значение возвращается через pointer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1608,8 +1660,6 @@ seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_it
 ```c
 int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _s , int * ret_type )
 ```
-
-оценить выражение; вернуть error code; окончательное значение возвращается через pointer
 
 **Нативный результат:** `int`.
 
@@ -1691,6 +1741,8 @@ seq\klib\ke_eval_real(input_ke input_err)
 <a id="method-capi_fad7a63f20eb6de0"></a>
 ## `ke_parse`
 
+проанализировать выражение и вернуть ошибки в $err
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1703,8 +1755,6 @@ seq\klib\ke_eval_real(input_ke input_err)
 ```c
 kexpr_t * ke_parse ( const char * _s , int * err )
 ```
-
-проанализировать выражение и вернуть ошибки в $err
 
 **Нативный результат:** `kexpr_t *`.
 
@@ -1724,6 +1774,8 @@ seq\klib\ke_parse(input__s input_err)
 <a id="method-capi_3315d02ab00bf953"></a>
 ## `ke_print`
 
+напечатайте выражение в обратной польской записи (RPN)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1733,8 +1785,6 @@ seq\klib\ke_parse(input__s input_err)
 ```c
 void ke_print ( const kexpr_t * ke )
 ```
-
-напечатайте выражение в обратной польской записи (RPN)
 
 **Нативный результат:** `void`.
 
@@ -1754,6 +1804,8 @@ seq\klib\ke_print(input_ke)
 <a id="method-capi_c079b72b7b7175ba"></a>
 ## `ke_set_default_func`
 
+установить математические function по умолчанию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1765,8 +1817,6 @@ seq\klib\ke_print(input_ke)
 ```c
 int ke_set_default_func ( kexpr_t * ke )
 ```
-
-установить математические function по умолчанию
 
 **Нативный результат:** `int`.
 
@@ -1786,6 +1836,8 @@ seq\klib\ke_set_default_func(input_ke)
 <a id="method-capi_c7f2bd29dd19f81a"></a>
 ## `ke_set_int`
 
+установите для переменной integer значение и верните вхождение переменной
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1799,8 +1851,6 @@ seq\klib\ke_set_default_func(input_ke)
 ```c
 int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
 ```
-
-установите для переменной integer значение и верните вхождение переменной
 
 **Нативный результат:** `int`.
 
@@ -1820,6 +1870,8 @@ seq\klib\ke_set_int(input_ke input_var input_x)
 <a id="method-capi_2152d7fcafceb936"></a>
 ## `ke_set_real`
 
+установите для переменной реальное значение и верните вхождение переменной
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1833,8 +1885,6 @@ seq\klib\ke_set_int(input_ke input_var input_x)
 ```c
 int ke_set_real ( kexpr_t * ke , const char * var , double x )
 ```
-
-установите для переменной реальное значение и верните вхождение переменной
 
 **Нативный результат:** `int`.
 
@@ -1854,6 +1904,8 @@ seq\klib\ke_set_real(input_ke input_var input_x)
 <a id="method-capi_d01f5fe0eed0132d"></a>
 ## `ke_set_real_func1`
 
+установить пользовательскую function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1867,8 +1919,6 @@ seq\klib\ke_set_real(input_ke input_var input_x)
 ```c
 int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( double ) )
 ```
-
-установить пользовательскую function
 
 **Нативный результат:** `int`.
 
@@ -1920,6 +1970,8 @@ seq\klib\ke_set_real_func2(input_ke input_name input_func)
 <a id="method-capi_2801ef6b87b2af61"></a>
 ## `ke_set_str`
 
+установите переменную в строковое значение и верните вхождение переменной
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1933,8 +1985,6 @@ seq\klib\ke_set_real_func2(input_ke input_name input_func)
 ```c
 int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
 ```
-
-установите переменную в строковое значение и верните вхождение переменной
 
 **Нативный результат:** `int`.
 
@@ -1954,6 +2004,8 @@ seq\klib\ke_set_str(input_ke input_var input_x)
 <a id="method-capi_02e4f818aba28355"></a>
 ## `ke_unset`
 
+отметить все переменные как неустановленные
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1963,8 +2015,6 @@ seq\klib\ke_set_str(input_ke input_var input_x)
 ```c
 void ke_unset ( kexpr_t * e )
 ```
-
-отметить все переменные как неустановленные
 
 **Нативный результат:** `void`.
 
@@ -1984,6 +2034,8 @@ seq\klib\ke_unset(input_e)
 <a id="method-capi_267113ae0eade2bf"></a>
 ## `ketopt`
 
+Анализ параметров и argument командной строки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2001,10 +2053,6 @@ seq\klib\ke_unset(input_e)
 static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , const char * ostr , const ko_longopt_t * longopts )
 ```
 
-Анализ параметров и argument командной строки
-
-Эта function имеет интерфейс, аналогичный GNU() getopt_long(). Каждый вызов анализирует одну опцию и возвращает имя опции.  s->arg указывает на argument опции, если он присутствует. function возвращает -1 при анализе всех argument командной строки. В этом случае s->ind — это index первого argument, не являющегося опцией.
-
 **Результат:** ASCII для короткого опциона; ko_longopt_t::val для длинного варианта; -1, если argv[] полностью обработан; '?' для неизвестной опции или неоднозначной длинной опции; ':', если argument опции отсутствует
 
 **Форма вызова [`ketopt`](../seq.lm2#L3938):**
@@ -2012,6 +2060,13 @@ static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , co
 ```lm2
 seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function имеет интерфейс, аналогичный GNU() getopt_long(). Каждый вызов анализирует одну опцию и возвращает имя опции.  s->arg указывает на argument опции, если он присутствует. function возвращает -1 при анализе всех argument командной строки. В этом случае s->ind — это index первого argument, не являющегося опцией.
+
+</details>
 
 **Реализация в заголовке:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-56)
 
@@ -2085,6 +2140,8 @@ seq\klib\kf_betai(input_a input_b input_x)
 <a id="method-capi_1d8797c65cb29796"></a>
 ## `kf_erfc`
 
+дополнительная function ошибок {2}{\sqrt{\pi}} \int_x^{\infty} e^{-t^2} dt AS66, 2-й алгоритм, http://lib.stat.cmu.edu/apstat/66
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2096,8 +2153,6 @@ seq\klib\kf_betai(input_a input_b input_x)
 ```c
 double kf_erfc ( double x )
 ```
-
-дополнительная function ошибок {2}{\sqrt{\pi}} \int_x^{\infty} e^{-t^2} dt AS66, 2-й алгоритм, http://lib.stat.cmu.edu/apstat/66
 
 **Нативный результат:** `double`.
 
@@ -2199,6 +2254,8 @@ seq\klib\kf_gammaq(input_s input_z)
 <a id="method-capi_f822c21eb8a00132"></a>
 ## `kf_lgamma`
 
+****************** Специальные function * *******************
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2210,10 +2267,6 @@ seq\klib\kf_gammaq(input_s input_z)
 ```c
 double kf_lgamma ( double z )
 ```
-
-****************** Специальные function * *******************
-
-Логарифм гамма-function {\Gamma(z)} AS245, 2-й алгоритм, http://lib.stat.cmu.edu/apstat/245
 
 **Нативный результат:** `double`.
 
@@ -2234,6 +2287,13 @@ double: difference observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Логарифм гамма-function {\Gamma(z)} AS245, 2-й алгоритм, http://lib.stat.cmu.edu/apstat/245
+
+</details>
 
 **Реализация C:** [kmath.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-268)
 
@@ -2367,6 +2427,8 @@ seq\klib\kh_hash_str(input_s)
 <a id="method-capi_595e61d227a3a7d0"></a>
 ## `kh_hash_uint32`
 
+*********************************** Общие function хеширования и равенства * *************************************
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2378,8 +2440,6 @@ seq\klib\kh_hash_str(input_s)
 ```c
 static kh_inline khint_t kh_hash_uint32 ( khint_t x )
 ```
-
-*********************************** Общие function хеширования и равенства * *************************************
 
 **Нативный результат:** `kh_inline khint_t`.
 
@@ -2638,6 +2698,8 @@ seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
 <a id="method-capi_457bab0de5be9faa"></a>
 ## `kmin_brent`
 
+Эту function я скопировал где-то несколько лет назад с некоторыми своими модификациями, но забыл исходник.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2654,8 +2716,6 @@ seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
 ```c
 double kmin_brent ( kmin1_f func , double a , double b , void * data , double tol , double * xmin )
 ```
-
-Эту function я скопировал где-то несколько лет назад с некоторыми своими модификациями, но забыл исходник.
 
 **Нативный результат:** `double`.
 
@@ -2920,6 +2980,8 @@ seq\klib\knet_close(input_fp)
 <a id="method-capi_70284ead63756455"></a>
 ## `knet_dopen`
 
+Это работает только с локальными файлами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2932,8 +2994,6 @@ seq\klib\knet_close(input_fp)
 ```c
 knetFile * knet_dopen ( int fd , const char * mode )
 ```
-
-Это работает только с локальными файлами.
 
 **Нативный результат:** `knetFile *`.
 
@@ -2953,6 +3013,8 @@ seq\klib\knet_dopen(input_fd input_mode)
 <a id="method-capi_9f83cf5ffdc79db7"></a>
 ## `knet_open`
 
+***************** Общие процедуры * *******************
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2965,8 +3027,6 @@ seq\klib\knet_dopen(input_fd input_mode)
 ```c
 knetFile * knet_open ( const char * fn , const char * mode )
 ```
-
-***************** Общие процедуры * *******************
 
 **Нативный результат:** `knetFile *`.
 
@@ -2986,6 +3046,8 @@ seq\klib\knet_open(input_fn input_mode)
 <a id="method-capi_1b4b6a2b89a8d2b4"></a>
 ## `knet_read`
 
+Если ->is_ready==0, эта процедура обновляет ->fd; в противном случае он просто читает из ->fd.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2999,8 +3061,6 @@ seq\klib\knet_open(input_fn input_mode)
 ```c
 off_t knet_read ( knetFile * fp , void * buf , off_t len )
 ```
-
-Если ->is_ready==0, эта процедура обновляет ->fd; в противном случае он просто читает из ->fd.
 
 **Нативный результат:** `off_t`.
 
@@ -3020,6 +3080,8 @@ seq\klib\knet_read(input_fp input_buf input_len)
 <a id="method-capi_ff18aab6c6890b92"></a>
 ## `knet_seek`
 
+Эта процедура устанавливает только ->offset и ->is_ready=0. . Она не взаимодействует с сервером FTP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3033,8 +3095,6 @@ seq\klib\knet_read(input_fp input_buf input_len)
 ```c
 off_t knet_seek ( knetFile * fp , int64_t off , int whence )
 ```
-
-Эта процедура устанавливает только ->offset и ->is_ready=0. . Она не взаимодействует с сервером FTP.
 
 **Нативный результат:** `off_t`.
 
@@ -3626,6 +3686,8 @@ seq\klib\ks_len(input_s)
 <a id="method-capi_36e1c3ab5cc97d26"></a>
 ## `ks_release`
 
+Передайте право владения базовым buffer чему-то другому (сделав это чем-то другим ответственным за его освобождение), оставив kstring_t пустым и готовым к использованию снова или готовым выйти за пределы области действия без необходимости использования free(str.s) для предотвращения утечки memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3637,8 +3699,6 @@ seq\klib\ks_len(input_s)
 ```c
 static inline char * ks_release ( kstring_t * s )
 ```
-
-Передайте право владения базовым buffer чему-то другому (сделав это чем-то другим ответственным за его освобождение), оставив kstring_t пустым и готовым к использованию снова или готовым выйти за пределы области действия без необходимости использования free(str.s) для предотвращения утечки memory.
 
 **Нативный результат:** `char *`.
 
@@ -4051,6 +4111,8 @@ int: hasAddress address != 0
 <a id="method-capi_e23b2bd51ed296f3"></a>
 ## `ksplit`
 
+Возвращает 's', разделенный разделителем, где *n — количество компонентов; NULL при сбое.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4064,8 +4126,6 @@ int: hasAddress address != 0
 ```c
 static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
 ```
-
-Возвращает 's', разделенный разделителем, где *n — количество компонентов; NULL при сбое.
 
 **Нативный результат:** `int *`.
 
@@ -4085,6 +4145,8 @@ seq\klib\ksplit(input_s input_delimiter input_n)
 <a id="method-capi_4777eee2fcedbe54"></a>
 ## `ksplit_core`
 
+s должна быть string BE, завершающейся нулем; л = strlen(s)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4099,8 +4161,6 @@ seq\klib\ksplit(input_s input_delimiter input_n)
 ```c
 int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )
 ```
-
-s должна быть string BE, завершающейся нулем; л = strlen(s)
 
 **Нативный результат:** `int`.
 
@@ -4215,6 +4275,8 @@ seq\klib\kstrstr(input_str input_pat input__prep)
 <a id="method-capi_9b363cdd80130acb"></a>
 ## `kstrtok`
 
+kstrtok() аналогичен strtok_r(), за исключением того, что строка не изменяется, а строка и sep могут быть NULL. В целях эффективности рекомендуется установить для обоих значение NULL в последующих вызовах, если sep не изменен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4228,8 +4290,6 @@ seq\klib\kstrstr(input_str input_pat input__prep)
 ```c
 char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
 ```
-
-kstrtok() аналогичен strtok_r(), за исключением того, что строка не изменяется, а строка и sep могут быть NULL. В целях эффективности рекомендуется установить для обоих значение NULL в последующих вызовах, если sep не изменен.
 
 **Нативный результат:** `char *`.
 
@@ -4792,6 +4852,8 @@ seq\klib\kvsprintf(input_s input_fmt input_ap)
 <a id="method-capi_a3a5a0cc000bbc49"></a>
 ## `lmx_klib_strdup`
 
+Адаптер LMX, MIT. Частная замена ISO C99  для вызовов strdup POSIX. Исходный код восходящего потока включается оболочкой только после стандартных заголовков.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4803,8 +4865,6 @@ seq\klib\kvsprintf(input_s input_fmt input_ap)
 ```c
 static char * lmx_klib_strdup ( const char * s )
 ```
-
-Адаптер LMX, MIT. Частная замена ISO C99  для вызовов strdup POSIX. Исходный код восходящего потока включается оболочкой только после стандартных заголовков.
 
 **Нативный результат:** `char *`.
 

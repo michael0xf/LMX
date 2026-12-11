@@ -31,6 +31,8 @@ PaddingForTransform:
 <a id="method-capi_99508543c44899a0"></a>
 ## `kfc_cleanup`
 
+освободить все кэшированные object
+
 ### Аргументы
 
 Без аргументов.
@@ -38,8 +40,6 @@ PaddingForTransform:
 ```c
 void KISS_FFT_API kfc_cleanup ( void )
 ```
-
-освободить все кэшированные object
 
 **Нативный результат:** `void`.
 
@@ -59,6 +59,8 @@ math\transform\kissfft\kfc_cleanup()
 <a id="method-capi_efbe456a765fdfa1"></a>
 ## `kfc_fft`
 
+передовой комплекс FFT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -70,8 +72,6 @@ math\transform\kissfft\kfc_cleanup()
 ```c
 void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
 ```
-
-передовой комплекс FFT
 
 **Нативный результат:** `void`.
 
@@ -91,6 +91,8 @@ math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 <a id="method-capi_4d486dcd91cde067"></a>
 ## `kfc_ifft`
 
+обратный комплекс FFT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -102,8 +104,6 @@ math\transform\kissfft\kfc_fft(input_nfft input_fin input_fout)
 ```c
 void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
 ```
-
-обратный комплекс FFT
 
 **Нативный результат:** `void`.
 
@@ -123,6 +123,8 @@ math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 <a id="method-capi_fe71bec71a4ba0fb"></a>
 ## `kiss_fft`
 
+kiss_fft(cfg,in_out_buf)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -135,11 +137,6 @@ math\transform\kissfft\kfc_ifft(input_nfft input_fin input_fout)
 void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
 ```
 
-kiss_fft(cfg,in_out_buf)
-
-Выполните FFT для комплексного input buffer.
-для прямого FFT fin должно быть f[0] , f[1] , ... ,f[nfft-1] fout будет F[0] , F[1] , ... ,F[nfft-1] Обратите внимание, что каждый элемент является сложным и доступен как f[k].r и f[k].i
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`kiss_fft`](../math.lm2#L40443):**
@@ -147,6 +144,14 @@ kiss_fft(cfg,in_out_buf)
 ```lm2
 math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Выполните FFT для комплексного input buffer.
+для прямого FFT fin должно быть f[0] , f[1] , ... ,f[nfft-1] fout будет F[0] , F[1] , ... ,F[nfft-1] Обратите внимание, что каждый элемент является сложным и доступен как f[k].r и f[k].i
+
+</details>
 
 **Реализация C:** [kiss_fft.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-397)
 
@@ -157,6 +162,8 @@ math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 
 <a id="method-capi_8318dc5908d4364d"></a>
 ## `kiss_fft_alloc`
+
+kiss_fft_alloc
 
 ### Аргументы
 
@@ -173,13 +180,22 @@ math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
 kiss_fft_cfg KISS_FFT_API kiss_fft_alloc ( int nfft , int inverse_fft , void * mem , size_t * lenmem )
 ```
 
-kiss_fft_alloc
+**Нативный результат:** `kiss_fft_cfg`.
+
+**Форма вызова [`kiss_fft_alloc`](../math.lm2#L40392):**
+
+```lm2
+math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Инициализируйте buffer cfg/состояния алгоритма FFT (или IFFT).
 
 типичное использование: kiss_fft_cfg mycfg=kiss_fft_alloc(1024,0,NULL,NULL);
 
- return value из fft_alloc — это buffer cfg, используемый внутри процедуры fft или NULL.
+return value из fft_alloc — это buffer cfg, используемый внутри процедуры fft или NULL.
 
 Если lenmem равен NULL, то kiss_fft_alloc выделит buffer cfg с помощью malloc.
 return value должно быть free()d, чтобы избежать утечек memory.
@@ -193,13 +209,7 @@ return value должно быть free()d, чтобы избежать утеч
 
 return value — это непрерывный блок memory, выделенный с помощью malloc.  Таким образом, его можно освободить с помощью free(), а не с помощью function, специфичной для kiss_fft.
 
-**Нативный результат:** `kiss_fft_cfg`.
-
-**Форма вызова [`kiss_fft_alloc`](../math.lm2#L40392):**
-
-```lm2
-math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
-```
+</details>
 
 **Реализация C:** [kiss_fft.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=ru#line-337)
 
@@ -211,6 +221,8 @@ math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem inp
 <a id="method-capi_6b5e51bf4cb6ae9f"></a>
 ## `kiss_fft_cleanup`
 
+Очищает часть memory, которая управляется внутри. Вызывать не обязательно, но перед выходом вы можете очистить выходные данные compiler.
+
 ### Аргументы
 
 Без аргументов.
@@ -218,8 +230,6 @@ math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem inp
 ```c
 void KISS_FFT_API kiss_fft_cleanup ( void )
 ```
-
-Очищает часть memory, которая управляется внутри. Вызывать не обязательно, но перед выходом вы можете очистить выходные данные compiler.
 
 **Нативный результат:** `void`.
 
@@ -239,6 +249,8 @@ math\transform\kissfft\kiss_fft_cleanup()
 <a id="method-capi_4488a19c73e22051"></a>
 ## `kiss_fft_next_fast_size`
 
+Возвращает наименьшее integer k, такое, что k>=n и k имеет только множители "fast" (2,3,5)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -250,8 +262,6 @@ math\transform\kissfft\kiss_fft_cleanup()
 ```c
 int KISS_FFT_API kiss_fft_next_fast_size ( int n )
 ```
-
-Возвращает наименьшее integer k, такое, что k>=n и k имеет только множители "fast" (2,3,5)
 
 **Нативный результат:** `int`.
 
@@ -279,6 +289,8 @@ math\transform\kissfft\kiss_fft_next_fast_size(input_n)
 <a id="method-capi_55a4d7c587d73fca"></a>
 ## `kiss_fft_stride`
 
+Более общая версия вышеуказанной function. Он считывает входные данные из каждой N-й выборки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -291,8 +303,6 @@ math\transform\kissfft\kiss_fft_next_fast_size(input_n)
 ```c
 void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout , int fin_stride )
 ```
-
-Более общая версия вышеуказанной function. Он считывает входные данные из каждой N-й выборки.
 
 **Нативный результат:** `void`.
 
@@ -312,6 +322,8 @@ math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_
 <a id="method-capi_c4861bb39d1b570d"></a>
 ## `kiss_fftnd`
 
+Это работает, рассматривая одно измерение за раз.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -324,7 +336,16 @@ math\transform\kissfft\kiss_fft_stride(input_cfg input_fin input_fout input_fin_
 void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
 ```
 
-Это работает, рассматривая одно измерение за раз.
+**Нативный результат:** `void`.
+
+**Форма вызова [`kiss_fftnd`](../math.lm2#L40473):**
+
+```lm2
+math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 По сути, каждый этап начинается с преобразования матрицы в 2d-матрицу DixSi.
 Из каждого столбца берется БПФ размера Di, транспонируя матрицу по мере ее продвижения.
@@ -357,13 +378,7 @@ FFT каждый столбец размером 2.
 
 Для проверки работоспособности обратите внимание, что первый элемент выходных данных конечного этапа (термин DC) — это sum( [ sum(ap) sum(bp) sum(cp) sum(dp) ]) , т. е. суммирование всех входных элементов 24.
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`kiss_fftnd`](../math.lm2#L40473):**
-
-```lm2
-math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
-```
+</details>
 
 **Реализация C:** [kiss_fftnd.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=ru#line-156)
 
@@ -409,6 +424,8 @@ math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft
 <a id="method-capi_4ca8e1bfccf3006f"></a>
 ## `kiss_fftndr`
 
+dims[0] должны быть четными
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -421,10 +438,6 @@ math\transform\kissfft\kiss_fftnd_alloc(input_dims input_ndims input_inverse_fft
 void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
 ```
 
-dims[0] должны быть четными
-
-Если вы не хотите выделять пространство, используйте mem = lenmem = NULL.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`kiss_fftndr`](../math.lm2#L40502):**
@@ -432,6 +445,13 @@ dims[0] должны быть четными
 ```lm2
 math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если вы не хотите выделять пространство, используйте mem = lenmem = NULL.
+
+</details>
 
 **Реализация C:** [kiss_fftndr.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=ru#line-74)
 
@@ -477,6 +497,8 @@ math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_ff
 <a id="method-capi_4214401cc8fa50ce"></a>
 ## `kiss_fftndri`
 
+входные временные данные имеют dims[0] X dims[1] X ... X dims[ndims-1] скалярные точки выходные данные частоты имеют dims[0] X dims[1] X ... X dims[ndims-1]/2+1 комплексные точки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -488,8 +510,6 @@ math\transform\kissfft\kiss_fftndr_alloc(input_dims input_ndims input_inverse_ff
 ```c
 void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
 ```
-
-входные временные данные имеют dims[0] X dims[1] X ... X dims[ndims-1] скалярные точки выходные данные частоты имеют dims[0] X dims[1] X ... X dims[ndims-1]/2+1 комплексные точки
 
 **Нативный результат:** `void`.
 
@@ -509,6 +529,8 @@ math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 <a id="method-capi_a3e765d3dfc10e81"></a>
 ## `kiss_fftr`
 
+нффт должно быть четным
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -521,10 +543,6 @@ math\transform\kissfft\kiss_fftndri(input_cfg input_freqdata input_timedata)
 void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
 ```
 
-нффт должно быть четным
-
-Если вы не хотите выделять пространство, используйте mem = lenmem = NULL.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`kiss_fftr`](../math.lm2#L40530):**
@@ -532,6 +550,13 @@ void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timeda
 ```lm2
 math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если вы не хотите выделять пространство, используйте mem = lenmem = NULL.
+
+</details>
 
 **Реализация C:** [kiss_fftr.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=ru#line-63)
 
@@ -576,6 +601,8 @@ math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem in
 <a id="method-capi_f184bbf783bbdf1e"></a>
 ## `kiss_fftri`
 
+Входные данные времени имеют скалярные точки nfft. Выходные данные частоты имеют комплексные точки nfft/2+1 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -587,8 +614,6 @@ math\transform\kissfft\kiss_fftr_alloc(input_nfft input_inverse_fft input_mem in
 ```c
 void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
 ```
-
-Входные данные времени имеют скалярные точки nfft. Выходные данные частоты имеют комплексные точки nfft/2+1 .
 
 **Нативный результат:** `void`.
 

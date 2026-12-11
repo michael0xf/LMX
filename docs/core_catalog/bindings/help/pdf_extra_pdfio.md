@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_1b3155b96ef3418e"></a>
 ## `pdfioArrayAppendArray`
 
+Functions...
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,8 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 extern bool pdfioArrayAppendArray ( pdfio_array_t * a , pdfio_array_t * value ) _PDFIO_PUBLIC
 ```
-
-Functions...
 
 **Native result:** `bool`.
 
@@ -379,6 +379,8 @@ Source: [pdfio.h:142](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 <a id="method-capi_6a19a7e1fd01e939"></a>
 ## `pdfioArrayCreateColorFromICCObj`
 
+Functions...
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -392,10 +394,6 @@ Source: [pdfio.h:142](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 extern pdfio_array_t * pdfioArrayCreateColorFromICCObj ( pdfio_file_t * pdf , pdfio_obj_t * icc_object ) _PDFIO_PUBLIC
 ```
 
-Functions...
-
-Color array functions...
-
 **Native result:** `pdfio_array_t *`.
 
 **Call shape [`pdfioArrayCreateColorFromICCObj`](../document.lm2#L101047):**
@@ -403,6 +401,13 @@ Color array functions...
 ```lm2
 document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Color array functions...
+
+</details>
 
 **C implementation:** [pdfio-content.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=en#line-200)
 
@@ -924,6 +929,8 @@ Source: [pdfio.h:154](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 <a id="method-capi_fe05d65dab9bdebe"></a>
 ## `pdfioContentBeginMarked`
 
+PDF content drawing functions...
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -937,8 +944,6 @@ Source: [pdfio.h:154](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 ```c
 extern bool pdfioContentBeginMarked ( pdfio_stream_t * st , const char * tag , pdfio_dict_t * dict ) _PDFIO_PUBLIC
 ```
-
-PDF content drawing functions...
 
 **Native result:** `bool`.
 
@@ -3746,6 +3751,8 @@ Source: [pdfio.h:184](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 <a id="method-capi_7079aad292a6be4e"></a>
 ## `pdfioFileAddOutputIntent`
 
+Resource helpers...
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3761,8 +3768,6 @@ Source: [pdfio.h:184](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 ```c
 extern void pdfioFileAddOutputIntent ( pdfio_file_t * pdf , const char * subtype , const char * condition , const char * cond_id , const char * reg_name , const char * info , pdfio_obj_t * profile ) _PDFIO_PUBLIC
 ```
-
-Resource helpers...
 
 **Native result:** `void`.
 
@@ -4237,6 +4242,8 @@ Source: [pdfio.h:192](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 <a id="method-capi_74341e051cc26654"></a>
 ## `pdfioFileCreatePage`
 
+TODO: Add number, array, string, etc. versions of pdfioFileCreateObject?
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4249,8 +4256,6 @@ Source: [pdfio.h:192](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 ```c
 extern pdfio_stream_t * pdfioFileCreatePage ( pdfio_file_t * pdf , pdfio_dict_t * dict ) _PDFIO_PUBLIC
 ```
-
-TODO: Add number, array, string, etc. versions of pdfioFileCreateObject?
 
 **Native result:** `pdfio_stream_t *`.
 
@@ -5211,6 +5216,8 @@ Source: [pdfio.h:225](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 <a id="method-capi_663a1ea8da87e7af"></a>
 ## `pdfioImageGetBytesPerLine`
 
+Image object helpers...
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5222,8 +5229,6 @@ Source: [pdfio.h:225](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 ```c
 extern size_t pdfioImageGetBytesPerLine ( pdfio_obj_t * obj ) _PDFIO_PUBLIC
 ```
-
-Image object helpers...
 
 **Native result:** `size_t`.
 
@@ -5721,6 +5726,8 @@ Source: [pdfio.h:240](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 <a id="method-capi_0636184d04090281"></a>
 ## `pdfioPageDictAddColorSpace`
 
+Page dictionary helpers...
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5734,8 +5741,6 @@ Source: [pdfio.h:240](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 ```c
 extern bool pdfioPageDictAddColorSpace ( pdfio_dict_t * dict , const char * name , pdfio_array_t * data ) _PDFIO_PUBLIC
 ```
-
-Page dictionary helpers...
 
 **Native result:** `bool`.
 
@@ -6237,6 +6242,8 @@ Source: [pdfio.h:255](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 <a id="method-capi_7cc0b7c7aa248637"></a>
 ## `ttfCreate`
 
+Functions...
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6251,8 +6258,6 @@ Source: [pdfio.h:255](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8c
 ```c
 extern ttf_t * ttfCreate ( const char * filename , size_t idx , ttf_err_cb_t err_cb , void * err_data )
 ```
-
-Functions...
 
 **Native result:** `ttf_t *`.
 

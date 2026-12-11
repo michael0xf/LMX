@@ -734,6 +734,16 @@ TaggedSize:
   crypto\mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  tag = `output` + `length`,  и убедитесь, что output buffer имеет ширину не менее `length` + `tag_len` .
+
+  Примечание. Тег записывается в отдельный buffer. Чтобы объединить `tag` с `output`, как это сделано в RFC-3610:
+  Counter с CBC-MAC (CCM) , , используйте
+
+  </details>
+
   **Реализация C:** [ccm.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-572)
 
   Источник: [ccm.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L137) · [ccm.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L173)
@@ -755,6 +765,17 @@ TaggedSize:
   crypto\mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он завершает stream CCM и генерирует тег. Тег может иметь максимальную длину 16 byte.
+
+  ctx находится в недопустимом состоянии, недопустимое значение `tag_len`, общий объем дополнительных данных, переданных в mbedtls_ccm_update_ad(), был меньше, чем общая длина дополнительных данных `total_ad_len`, переданных в mbedtls_ccm_set_lengths(), общий объем входных данных, переданных в mbedtls_ccm_update(), был меньше длины открытого текста plaintext_len передан в mbedtls_ccm_set_lengths().
+
+  примечание: эта function еще не реализована в Mbed TLS.
+
+  </details>
+
   **Реализация C:** [ccm.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-474)
 
   Источник: [ccm.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L478) · [ccm.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L509)
@@ -773,6 +794,13 @@ TaggedSize:
   crypto\mbedtls\mbedtls_ccm_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Свободный context
+
+  </details>
+
   **Реализация C:** [ccm.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-100)
 
   Источник: [ccm.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ccm.c#L97) · [ccm.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L128)
@@ -790,6 +818,13 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_ccm_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать context
+
+  </details>
 
   **Реализация C:** [ccm.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-47)
 
@@ -846,6 +881,17 @@ TaggedSize:
   crypto\mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function и mbedtls_ccm_starts() необходимо вызывать перед вызовом mbedtls_ccm_update_ad() или mbedtls_ccm_update(). Эту function можно вызвать до или после mbedtls_ccm_starts().
+
+  ctx находится в недопустимом состоянии, total_ad_len больше, чем `0xFF00.`.
+
+  примечание: эта function еще не реализована в Mbed TLS.
+
+  </details>
+
   **Реализация C:** [ccm.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-262)
 
   Источник: [ccm.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L344) · [ccm.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L371)
@@ -889,6 +935,15 @@ TaggedSize:
   crypto\mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. При использовании этой function в context тега переменной длины длина тега должна быть декодирована из `iv` и передана в эту function, поскольку `tag_len.` (`tag`  необходимо соответствующим образом скорректировать.)
+
+  предупреждение: передача `0` как `tag_len` означает, что сообщение больше не аутентифицировано.
+
+  </details>
+
   **Реализация C:** [ccm.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-622)
 
   Источник: [ccm.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L265) · [ccm.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L305)
@@ -909,6 +964,21 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  tag = `output` + `length`, и убедитесь, что output buffer имеет ширину не менее `length` + `tag_len` .
+
+  Аутентифицированное шифрование
+
+  Примечание. Тег записывается в отдельный buffer. Чтобы объединить `tag` с `output`, как это сделано в RFC-3610:
+  Counter с CBC-MAC (CCM) , , используйте
+  Примечание. При использовании этой function в context тега переменной длины длина тега должна быть закодирована в `iv`, передаваемом в эту function.
+
+  предупреждение: передача `0` как `tag_len` означает, что сообщение больше не аутентифицировано.
+
+  </details>
 
   **Реализация C:** [ccm.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-562)
 
@@ -931,6 +1001,17 @@ TaggedSize:
   crypto\mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function и mbedtls_ccm_set_lengths() необходимо вызывать перед вызовом mbedtls_ccm_update_ad() или mbedtls_ccm_update(). Эту function можно вызвать до или после mbedtls_ccm_set_lengths().
+
+  ctx находится в недопустимом состоянии, режим недействителен, iv_len недействителен (ниже `7` или выше 13).
+
+  примечание: эта function еще не реализована в Mbed TLS.
+
+  </details>
+
   **Реализация C:** [ccm.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-224)
 
   Источник: [ccm.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L311) · [ccm.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L339)
@@ -952,6 +1033,30 @@ TaggedSize:
   crypto\mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете вызвать эту function ноль, один или несколько раз, чтобы передать последовательные части входных данных: открытый текст для шифрования или зашифрованный текст (не включая тег) для расшифровки. После последней части ввода вызовите mbedtls_ccm_finish(). Длины частей данных `input_len` в конечном итоге должны в точности соответствовать длине открытого текста `plaintext_len`, переданной в mbedtls_ccm_set_lengths().
+
+  Эта function может производить вывод в одном из следующих
+  способы:
+  - Немедленный вывод: длина вывода всегда равна длине ввода.
+  - Буферизованный вывод: за исключением последней части входных данных, вывод состоит из целого числа блоков 16-byte.
+  Если общая длина входных данных (без учета связанных данных) равна 16 \* *B* + *A* с *A* < 16, то общая длина выходных данных равна 16 \* *B*.
+  Для последней части входных данных выходная длина равна длине входных данных плюс количество byte (*A*), буферизованных при предыдущем вызове function (если таковые имеются).
+  function использует длину открытого текста plaintext_len, переданную в mbedtls_ccm_set_lengths(), для обнаружения последней части входных данных.
+
+  В частности:
+  - Всегда правильно вызывать эту function с помощью output_size >= `input_len` + 15.
+  - . Если `input_len` кратен 16 для всех вызовов этой function во время операции (не обязательно для последнего), тогда правильно использовать `output_size`
+  =`input_len.`
+
+  ctx, если общая входная длина слишком велика или `output_size` слишком мала.
+
+  примечание: эта function еще не реализована в Mbed TLS.
+
+  </details>
+
   **Реализация C:** [ccm.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-360)
 
   Источник: [ccm.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L410) · [ccm.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L473)
@@ -972,6 +1077,19 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете вызвать эту function ноль, один или несколько раз для передачи последовательных частей дополнительных данных. Длины частей данных `ad_len` в конечном итоге должны в точности соответствовать общей длине дополнительных данных total_ad_len, переданных в mbedtls_ccm_set_lengths(). Вы не можете вызывать эту function после вызова mbedtls_ccm_update().
+
+  объявление может иметь номер `NULL.`
+
+  ctx находится в недопустимом состоянии, общая длина входных данных слишком велика.
+
+  примечание: эта function еще не реализована в Mbed TLS.
+
+  </details>
 
   **Реализация C:** [ccm.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-291)
 
@@ -995,6 +1113,13 @@ TaggedSize:
   crypto\mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. output buffer `output` может быть таким же, как input buffer `input.`. Если `output` больше, чем `input`, они не могут перекрываться. Реализации, требующие включения MBEDTLS_GCM_ALT, могут не обеспечивать поддержку перекрывающихся buffer.
+
+  </details>
+
   **Реализация C:** [gcm.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-738)
 
   Источник: [gcm.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L177) · [gcm.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L212)
@@ -1015,6 +1140,15 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. output buffer `output` может быть таким же, как input buffer `input.`. Если `output` больше, чем `input`, они не могут перекрываться.
+
+  предупреждение: когда эта function выполняет расшифровку, она выводит тег аутентификации и не проверяет подлинность данных. Эту function следует использовать только для шифрования. Вместо этого для расшифровки используйте mbedtls_gcm_auth_decrypt().
+
+  </details>
 
   **Реализация C:** [gcm.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-703)
 
@@ -1037,6 +1171,13 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он завершает stream GCM и генерирует тег. Тег может иметь максимальную длину 16 byte.
+
+  </details>
 
   **Реализация C:** [gcm.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-650)
 
@@ -1073,6 +1214,15 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_gcm_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function не привязывает context GCM к конкретному шифру и не устанавливает ключ. Для этой цели используйте mbedtls_gcm_setkey().
+
+  Инициализировать context
+
+  </details>
 
   **Реализация C:** [gcm.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-53)
 
@@ -1158,6 +1308,24 @@ TaggedSize:
   crypto\mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете вызвать эту function ноль, один или несколько раз, чтобы передать последовательные части входных данных: открытый текст для шифрования или зашифрованный текст (не включая тег) для расшифровки. После последней части ввода вызовите mbedtls_gcm_finish().
+
+  Эта function может производить вывод в одном из следующих
+  способы:
+  - Немедленный вывод: длина вывода всегда равна длине ввода.
+  - Буферизованный вывод: вывод состоит из целого числа блоков byte 16. Если общая длина входных данных (без учета связанных данных) равна 16 \* *B* + *A* с *A* < 16, то общая длина выходных данных равна 16 \* *B*.
+
+  В частности:
+  - Всегда правильно вызывать эту function с помощью output_size >= `input_length` + 15.
+  - . Если `input_length` кратен 16 для всех вызовов этой function во время операции, то правильно использовать `output_size` = `input_length.`.
+
+  Примечание. output buffer `output` может быть таким же, как input buffer `input.`. Если `output` больше, чем `input`, они не могут перекрываться. Реализации, требующие включения MBEDTLS_GCM_ALT, могут не обеспечивать поддержку перекрывающихся buffer.
+
+  </details>
+
   **Реализация C:** [gcm.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-564)
 
   Источник: [gcm.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L265) · [gcm.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L318)
@@ -1177,6 +1345,23 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту function после mbedtls_gcm_starts(), чтобы передать связанные данные. Если связанные данные пусты, вам не нужно вызывать эту function. Вы не можете вызывать эту function после вызова mbedtls_cipher_update().
+
+  add может быть `NULL.`
+
+  mbedtls_gcm_context::buf содержит частичное состояние вычисления тега аутентификации.
+  mbedtls_gcm_context::add_len  и mbedtls_gcm_context::len указывают на разные этапы вычислений:
+  * len == 0 && add_len == 0:      исходное состояние
+  * len == 0 && add_len % 16 != 0: первые byte `add_len % 16` содержат частичный блок AD, который был записан, но еще не умножен.
+  * len == 0 && add_len % 16 == 0:  Тег аутентификации верен, если данные заканчиваются сейчас.
+  * len % 16 != 0: первые byte `len % 16` содержат частичный блок зашифрованного текста, который был извлечен, но еще не умножен.
+  * len > 0 && len % 16 == 0:       Тег аутентификации верен, если данные заканчиваются сейчас.
+
+  </details>
 
   **Реализация C:** [gcm.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-467)
 
@@ -1984,6 +2169,15 @@ TaggedSize:
   crypto\mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_chachapoly_setkey().
+
+  Примечание. Перед использованием этой function необходимо установить ключ с помощью
+
+  </details>
+
   **Реализация C:** [chachapoly.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-300)
 
   Источник: [chachapoly.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L300) · [chachapoly.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L328)
@@ -2006,6 +2200,17 @@ TaggedSize:
   crypto\mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_chachapoly_setkey().
+
+  Примечание. Перед использованием этой function необходимо установить ключ с помощью
+  предупреждение: вы никогда не должны использовать один и тот же nonce дважды с одним и тем же ключом.
+  Это void обеспечит любые гарантии конфиденциальности и подлинности сообщений, зашифрованных с использованием одного и того же nonce и ключа.
+
+  </details>
+
   **Реализация C:** [chachapoly.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-286)
 
   Источник: [chachapoly.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L259) · [chachapoly.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L291)
@@ -2027,6 +2232,13 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: расшифровка с помощью кусочного API не рекомендуется, см. предупреждение о `mbedtls_chachapoly_init`().
+
+  </details>
 
   **Реализация C:** [chachapoly.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-213)
 
@@ -2063,6 +2275,31 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_chachapoly_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это должен быть первый API, вызываемый перед использованием context. За ним должен последовать вызов mbedtls_chachapoly_setkey(), прежде чем можно будет выполнить какую-либо операцию, и `mbedtls_chachapoly_free`(), как только все операции с этим context будут завершены.
+
+  Чтобы зашифровать или расшифровать все сообщения одновременно, для каждого сообщения вам следует выполнить один вызов mbedtls_chachapoly_crypt_and_tag() или mbedtls_chachapoly_auth_decrypt().
+
+  Чтобы зашифровать сообщения по частям, для каждого сообщения необходимо выполнить вызов mbedtls_chachapoly_starts(), затем 0 или несколько вызовов
+  mbedtls_chachapoly_update_aad(), затем 0 или несколько вызовов mbedtls_chachapoly_update(), затем один вызов mbedtls_chachapoly_finish().
+
+  mbedtls_chachapoly_update_aad() , как указано выше,
+  - вызовите `mbedtls_chachapoly_update`() несколько раз и убедитесь, что его выходные данные (открытый текст) не используются каким-либо другим способом, кроме помещения его во временное storage на этом этапе,
+  - вызовите `mbedtls_chachapoly_finish`() для вычисления тега аутентификации и сравните его за постоянное время с тегом, полученным с зашифрованным текстом.
+
+  Если теги не равны, вы должны немедленно отбросить все предыдущие результаты `mbedtls_chachapoly_update`(),
+  в противном случае теперь вы можете безопасно использовать открытый текст.
+
+  предупреждение: расшифровка с помощью кусочного API не рекомендуется! Всегда используйте `mbedtls_chachapoly_auth_decrypt`(), когда это возможно!
+
+  Однако если это невозможно из-за того, что данные слишком велики для размещения в memory, вам необходимо:
+
+  - вызвать `mbedtls_chachapoly_starts`() и (при необходимости)
+
+  </details>
 
   **Реализация C:** [chachapoly.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-72)
 
@@ -2127,6 +2364,18 @@ TaggedSize:
   crypto\mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вы никогда не должны использовать один и тот же nonce дважды с одним и тем же ключом.
+  Это void обеспечит любые гарантии конфиденциальности и подлинности сообщений, зашифрованных с использованием одного и того же nonce и ключа.
+
+  Примечание. Если context используется только для AAD (нет данных для шифрования или дешифрования), то для `mode` можно установить любое значение.
+
+  предупреждение: расшифровка с помощью кусочного API не рекомендуется, см. предупреждение о `mbedtls_chachapoly_init`().
+
+  </details>
+
   **Реализация C:** [chachapoly.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-106)
 
   Источник: [chachapoly.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L129) · [chachapoly.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L154)
@@ -2150,6 +2399,17 @@ TaggedSize:
   crypto\mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Направление (шифрование или дешифрование) зависит от режима, который был задан при вызове mbedtls_chachapoly_starts().
+
+  Вы можете вызывать эту function несколько раз для обработки произвольного объема данных. Разрешается вызывать эту function 0 несколько раз, если данные не подлежат шифрованию или расшифровке.
+
+  предупреждение: расшифровка с помощью кусочного API не рекомендуется, см. предупреждение о `mbedtls_chachapoly_init`().
+
+  </details>
+
   **Реализация C:** [chachapoly.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-158)
 
   Источник: [chachapoly.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L201) · [chachapoly.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L235)
@@ -2171,6 +2431,23 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Дополнительные аутентифицированные данные (AAD), также называемые ассоциированными данными (AD), только аутентифицируются, но не шифруются и не включаются в зашифрованный вывод. Обычно он передается отдельно от зашифрованного текста или вычисляется локально каждой стороной.
+
+  mbedtls_chachapoly_update().
+
+  Вы можете вызывать эту function несколько раз для обработки произвольного количества AAD. Разрешено вызывать эту function 0 несколько раз, если AAD не используется.
+
+  Эту function больше нельзя вызвать, если данные были обработаны function `mbedtls_chachapoly_update`() или если context завершен.
+
+  Примечание. Эта function вызывается перед шифрованием/дешифрованием данных.
+  Т.е. вызовите эту function для обработки AAD перед вызовом
+  предупреждение: расшифровка с помощью кусочного API не рекомендуется, см. предупреждение о `mbedtls_chachapoly_init`().
+
+  </details>
 
   **Реализация C:** [chachapoly.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-145)
 
@@ -2569,6 +2846,19 @@ TaggedSize:
   crypto\mbedtls\psa_aead_abort(input_operation)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прерывание операции освобождает все связанные ресурсы, за исключением самой structure операции. После прерывания object операции можно повторно использовать для другой операции, снова вызвав psa_aead_encrypt_setup() или psa_aead_decrypt_setup().
+
+  Вы можете вызвать эту function в любое время после инициализации object операции, как описано в #psa_aead_operation_t.
+
+  В частности, вызов psa_aead_abort() после завершения операции вызовом psa_aead_abort(), psa_aead_finish()  или psa_aead_verify() безопасен и не имеет никакого эффекта.
+
+  Прервите операцию AEAD.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:5634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5634)
 
   Источник: [psa_crypto.c:5633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5633) · [crypto.h:2821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2821)
@@ -2602,6 +2892,19 @@ TaggedSize:
   crypto\mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  alg, `ciphertext_length`), где key_type — это type `key.`.
+  - #PSA_AEAD_DECRYPT_OUTPUT_MAX_SIZE(\p ciphertext_length) оценивает максимальный размер открытого текста для любой поддерживаемой расшифровки AEAD.
+  ключ несовместим с `alg`, или длина зашифрованных данных неприемлема для `alg.`. Alg не поддерживается или не является алгоритмом AEAD.
+  plaintext_size слишком мал.
+  #PSA_AEAD_DECRYPT_OUTPUT_SIZE(`key_type`, `alg`,
+  ciphertext_length) or
+  #PSA_AEAD_DECRYPT_OUTPUT_MAX_SIZE(`ciphertext_length`) можно использовать для определения необходимого размера buffer.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:4997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4997)
 
   Источник: [crypto.h:2136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2136) · [crypto.h:2202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2202)
@@ -2632,6 +2935,33 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последовательность операций по расшифровке сообщения с аутентификацией следующая:
+  -# Выделить object операции, который будет передан всем перечисленным здесь function.
+  -# Инициализировать object операции одним из method, описанных в документации для #psa_aead_operation_t, например.
+  #PSA_AEAD_OPERATION_INIT.
+  -# Вызовите psa_aead_decrypt_setup(), чтобы указать алгоритм и ключ.
+  -# При необходимости вызовите psa_aead_set_lengths(), чтобы указать длину входных данных для последующих вызовов psa_aead_update_ad() и psa_aead_update(). Подробности смотрите в документации psa_aead_set_lengths().
+  -# Вызовите psa_aead_set_nonce() с nonce для расшифровки.
+  -# Вызовите psa_aead_update_ad() ноль, один или несколько раз, каждый раз передавая фрагмент незашифрованных дополнительных аутентифицированных данных.
+  -# Вызовите psa_aead_update() ноль, один или несколько раз, каждый раз передавая фрагмент зашифрованного текста для расшифровки.
+  -# Вызов psa_aead_verify().
+
+  Если ошибка возникает на любом этапе после вызова psa_aead_decrypt_setup(), операцию необходимо будет сбросить вызовом psa_aead_abort(). Приложение может вызвать psa_aead_abort() в любое время после инициализации операции.
+
+  После успешного вызова psa_aead_decrypt_setup() приложение должно в конечном итоге завершить операцию. Следующие события прекращают
+  операция:
+  - Успешный вызов psa_aead_verify().
+  - Вызов psa_aead_abort().
+
+  Ключ несовместим с `alg.`. Алгоритм не поддерживается или не является алгоритмом AEAD.
+
+  Установите ключ для многочастной операции расшифровки с аутентификацией.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:5195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5195)
 
@@ -2664,6 +2994,19 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  alg, `plaintext_length`), где key_type — это type `key.`.
+  - #PSA_AEAD_ENCRYPT_OUTPUT_MAX_SIZE(\p plaintext_length) оценивает максимальный размер зашифрованного текста любого поддерживаемого шифрования AEAD.
+  Ключ несовместим с `alg` или `plaintext_length` не приемлем для `alg.`. Alg не поддерживается или не является алгоритмом AEAD.
+  ciphertext_size слишком мал.
+  #PSA_AEAD_ENCRYPT_OUTPUT_SIZE(`key_type`, `alg`,
+  plaintext_length) or
+  #PSA_AEAD_ENCRYPT_OUTPUT_MAX_SIZE(`plaintext_length`) можно использовать для определения необходимого размера buffer.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:4931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4931)
 
@@ -2716,6 +3059,33 @@ TaggedSize:
   crypto\mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последовательность операций по шифрованию сообщения с аутентификацией следующая:
+  -# Выделить object операции, который будет передан всем перечисленным здесь function.
+  -# Инициализировать object операции одним из method, описанных в документации для #psa_aead_operation_t, например.
+  #PSA_AEAD_OPERATION_INIT.
+  -# Вызовите psa_aead_encrypt_setup(), чтобы указать алгоритм и ключ.
+  -# При необходимости вызовите psa_aead_set_lengths(), чтобы указать длину входных данных для последующих вызовов psa_aead_update_ad() и psa_aead_update(). Подробности смотрите в документации psa_aead_set_lengths().
+  -# Вызовите psa_aead_generate_nonce() или psa_aead_set_nonce(), чтобы сгенерировать или установить nonce. Вам следует использовать psa_aead_generate_nonce(), если протокол, который вы реализуете, не требует определенного значения nonce.
+  -# Вызовите psa_aead_update_ad() ноль, один или несколько раз, каждый раз передавая фрагмент незашифрованных дополнительных аутентифицированных данных.
+  -# Вызовите psa_aead_update() ноль, один или несколько раз, каждый раз передавая фрагмент сообщения для шифрования.
+  -# Вызов psa_aead_finish().
+
+  Если ошибка возникает на любом этапе после вызова psa_aead_encrypt_setup(), операцию необходимо будет сбросить вызовом psa_aead_abort(). Приложение может вызвать psa_aead_abort() в любое время после инициализации операции.
+
+  После успешного вызова psa_aead_encrypt_setup() приложение должно в конечном итоге завершить операцию. Следующие события прекращают
+  операция:
+  - Успешный вызов psa_aead_finish().
+  - Вызов psa_aead_abort().
+
+  Ключ несовместим с `alg.`. Алгоритм не поддерживается или не является алгоритмом AEAD.
+
+  Установите ключ для операции многочастного шифрования с проверкой подлинности.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:5187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5187)
 
   Источник: [psa_crypto.c:5186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5186) · [crypto.h:2254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2254)
@@ -2767,6 +3137,35 @@ TaggedSize:
   crypto\mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Операция должна быть предварительно настроена с помощью psa_aead_encrypt_setup().
+
+  Эта function завершает authentication дополнительных данных,
+  полученных конкатенацией входных данных предыдущих calls
+  psa_aead_update_ad(), вместе с plaintext, полученным конкатенацией
+  входных данных предыдущих calls psa_aead_update().
+
+  У этой function два output buffers:
+  - `ciphertext` содержит оставшийся ciphertext, сохранённый в buffer
+  при предыдущих calls psa_aead_update().
+  - `tag` содержит authentication tag.
+
+  Когда эта function завершается успешно, операция становится неактивной.
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_aead_abort().
+
+  alg), где `key_type` — type ключа, а `alg` — алгоритм, который использовался для настройки операции.
+  - #PSA_AEAD_FINISH_OUTPUT_MAX_SIZE оценивает максимальный выходной размер любого поддерживаемого алгоритма AEAD.
+  key_type и `key_bits` — это type и разрядность ключа, а `alg` — это
+  алгоритм, который использовался при вызове psa_aead_encrypt_setup().
+  - #PSA_AEAD_TAG_MAX_SIZE оценивает максимальный размер тега любого поддерживаемого алгоритма AEAD.
+  key_bits, `alg`) или #PSA_AEAD_TAG_MAX_SIZE можно использовать для определения требуемого размера buffer `tag`.
+
+  Завершите шифрование сообщения в составной операции AEAD.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:5538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5538)
 
   Источник: [psa_crypto.c:5537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5537) · [crypto.h:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2652)
@@ -2794,6 +3193,19 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function генерирует случайный одноразовый номер для операции шифрования с аутентификацией, размер которого соответствует выбранному алгоритму, type ключа и размеру ключа.
+
+  Приложение должно вызвать psa_aead_encrypt_setup() перед вызовом этой function.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_aead_abort().
+
+  Создайте случайный одноразовый номер / IV для составной операции AEAD.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:5238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5238)
 
@@ -2852,6 +3264,24 @@ TaggedSize:
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложение должно вызвать эту function перед вызовом psa_aead_update_ad() или psa_aead_update(), если этого требует алгоритм операции. Если алгоритм этого не требует, вызов этой function не является обязательным, но если эта function вызывается, реализация должна обеспечить соблюдение длины.
+
+  Вы можете вызвать эту function до или после установки nonce с помощью psa_aead_set_nonce() или psa_aead_generate_nonce().
+
+  - Для #PSA_ALG_CCM требуется вызов этой function.
+  - Для #PSA_ALG_CHACHA20_POLY1305 длина открытого текста не должна превышать `UINT32_MAX * 64` byte.
+  - Для других алгоритмов AEAD, определенных в этой спецификации, вызов этой function не требуется.
+  - Алгоритм, определенный поставщиком, см. в документации поставщика.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_aead_abort().
+
+  Объявите длину сообщения и дополнительные данные для составного AEAD.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:5323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5323)
 
   Источник: [psa_crypto.c:5322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5322) · [crypto.h:2469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2469)
@@ -2899,6 +3329,21 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает nonce для операции шифрования или дешифрования с аутентификацией.
+
+  Приложение должно вызвать psa_aead_encrypt_setup() или psa_aead_decrypt_setup() перед вызовом этой function.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_aead_abort().
+
+  Установите nonce для операции многочастного шифрования или дешифрования с аутентификацией.
+
+  Примечание. При шифровании приложения должны использовать psa_aead_generate_nonce() вместо этой function, если только не реализован протокол, требующий неслучайного IV.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:5301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5301)
 
@@ -2951,6 +3396,30 @@ TaggedSize:
   crypto\mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перед вызовом этой function необходимо:
+  1. Вызовите psa_aead_encrypt_setup() или psa_aead_decrypt_setup().
+  Выбор function настройки определяет, будет ли эта function шифровать или расшифровывать входные данные.
+  2. Установите nonce с помощью psa_aead_generate_nonce() или psa_aead_set_nonce().
+  3. Call psa_aead_update_ad() для передачи всех дополнительных данных.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_aead_abort().
+
+  alg, `input_length`), где key_type — type ключа, а `alg` — алгоритм, который использовался для настройки операции.
+  - #PSA_AEAD_UPDATE_OUTPUT_MAX_SIZE(\p input_length) оценивает максимальный выходной размер любого поддерживаемого алгоритма AEAD.
+
+  Зашифруйте или дешифруйте фрагмент сообщения в активной многочастной операции AEAD.
+
+  предупреждение: при расшифровке, пока psa_aead_verify() не вернет #PSA_SUCCESS, нет гарантии, что введенные данные действительны. Поэтому, пока вы не вызовете psa_aead_verify() и она не вернет #PSA_SUCCESS:
+  - Не используйте выходные данные каким-либо иным образом, кроме как сохраните их в конфиденциальном месте. Если вы предпримете какое-либо действие, зависящее от предварительных расшифрованных данных, это действие необходимо будет отменить, если введенные данные окажутся недействительными. Более того, если злоумышленник сможет заметить, что это действие имело место (например, по времени), он сможет использовать этот факт как оракул для расшифровки любого сообщения, зашифрованного тем же ключом.
+  - В частности, не копируйте выходные данные куда-либо, кроме memory или места хранения, к которым у вас есть эксклюзивный доступ.
+
+  Эта function не требует, чтобы входные данные были выровнены по какой-либо конкретной границе блока. Если реализация может обрабатывать только целый блок за раз, она должна использовать весь предоставленный ввод, но может задержать окончание соответствующего вывода до тех пор, пока последующий вызов psa_aead_update(), psa_aead_finish()  или psa_aead_verify() не предоставит достаточный ввод. Объем данных, которые могут быть задержаны таким образом, ограничен #PSA_AEAD_UPDATE_OUTPUT_SIZE.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:5451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5451)
 
   Источник: [psa_crypto.c:5449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5449) · [crypto.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2564)
@@ -2999,6 +3468,25 @@ TaggedSize:
   crypto\mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Дополнительные данные аутентифицируются, но не шифруются.
+
+  Вы можете вызывать эту function несколько раз для передачи последовательных фрагментов дополнительных данных. Вы не можете вызывать эту function после передачи данных для шифрования или дешифрования с помощью psa_aead_update().
+
+  Перед вызовом этой function необходимо:
+  1. Вызовите psa_aead_encrypt_setup() или psa_aead_decrypt_setup().
+  2. . Установите nonce с помощью psa_aead_generate_nonce() или psa_aead_set_nonce().
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_aead_abort().
+
+  Передайте дополнительные данные в активную составную операцию AEAD.
+
+  предупреждение: при расшифровке, пока psa_aead_verify() не вернет #PSA_SUCCESS, нет гарантии, что введенные данные действительны. Поэтому, пока вы не вызвали psa_aead_verify() и он не вернул #PSA_SUCCESS, рассматривайте входные данные как недоверенные и приготовьтесь отменить любое действие, которое зависит от входных данных, если psa_aead_verify() возвращает статус ошибки.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:5394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5394)
 
   Источник: [psa_crypto.c:5393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5393) · [crypto.h:2516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2516)
@@ -3030,6 +3518,34 @@ TaggedSize:
   ```lm2
   crypto\mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Операция должна быть настроена с помощью psa_aead_decrypt_setup().
+
+  Эта function завершает аутентифицированную расшифровку сообщения.
+  компоненты:
+
+  - Дополнительные данные, состоящие из объединения входных данных, переданных предыдущим вызовам psa_aead_update_ad().
+  - Зашифрованный текст, состоящий из объединения входных данных, переданных предыдущим вызовам psa_aead_update().
+  — Тег, передаваемый при вызове этой function.
+
+  Если тег аутентификации верен, эта function выводит все оставшиеся
+  открытый текст и сообщает об успехе. Если тег аутентификации неверен, эта function возвращает #PSA_ERROR_INVALID_SIGNATURE.
+
+  Когда эта function завершается успешно, операция становится неактивной.
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_aead_abort().
+
+  alg), где `key_type` — type ключа, а `alg` — алгоритм, который использовался для настройки операции.
+  - #PSA_AEAD_VERIFY_OUTPUT_MAX_SIZE оценивается как
+  максимальный выходной размер любого поддерживаемого алгоритма AEAD.
+
+  Завершите аутентификацию и расшифровку сообщения в составной операции AEAD.
+
+  Примечание. Реализации должны приложить все усилия, чтобы гарантировать, что сравнение фактического тега и ожидаемого тега выполняется за постоянное время.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:5592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5592)
 

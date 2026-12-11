@@ -266,6 +266,30 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   image\gpu\sdl\AcquireGPUCommandBuffer(input_device)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This command buffer is managed by the implementation and should not be
+  freed by the user. The command buffer may only be used on the thread it was
+  acquired on. The command buffer should be submitted on the thread it was
+  acquired on.
+
+  It is valid to acquire multiple command buffers on the same thread at once.
+  In fact a common design pattern is to acquire two command buffers per frame
+  where one is dedicated to render and compute passes and the other is
+  dedicated to copy passes and other preparatory work such as generating
+  mipmaps. Interleaving commands between the two command buffers reduces the
+  total amount of passes overall which improves rendering performance.
+
+  Command Buffer
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SubmitGPUCommandBuffer
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1644)
 
   Source: [SDL_gpu.c:1642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/gpu/SDL_gpu.c#L1642) · [SDL_gpu.h:3151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3151)
@@ -301,6 +325,26 @@ A pipeline combines processing state; a command buffer records an ordered sequen
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  None of the enqueued commands are executed.
+
+  It is an error to call this function after a swapchain texture has been
+  acquired.
+
+  This must be called from the thread the command buffer was acquired on.
+
+  You must not reference the command buffer after calling this function.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WaitAndAcquireGPUSwapchainTexture
+  sa: SDL_AcquireGPUCommandBuffer
+  sa: SDL_AcquireGPUSwapchainTexture
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3476)
 
   Source: [SDL_gpu.h:4418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4418) · [SDL_gpu.h:4440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4440)
@@ -321,6 +365,25 @@ A pipeline combines processing state; a command buffer records an ordered sequen
   ```lm2
   image\gpu\sdl\SubmitGPUCommandBuffer(input_command_buffer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is invalid to use the command buffer after this is called.
+
+  This must be called from the thread the command buffer was acquired on.
+
+  All commands in the submission are guaranteed to begin executing before any
+  command in a subsequent submission begins executing.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AcquireGPUCommandBuffer
+  sa: SDL_WaitAndAcquireGPUSwapchainTexture
+  sa: SDL_AcquireGPUSwapchainTexture
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3422)
 

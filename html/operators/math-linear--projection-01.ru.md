@@ -42,6 +42,17 @@
   math\linear\cglm\aabb_frustum(input_box input_planes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это может быть полезно для отсеивания усеченной пирамиды с использованием AABB.
+
+  OPTIMIZATION HINT:
+  , если порядок плоскостей аналогичен LEFT, RIGHT, BOTTOM, TOP, NEAR, FAR
+  , тогда этот method должен работать еще быстрее, потому что он будет использовать только две плоскости, если object не находится внутри двух плоскостей, к счастью, cglm извлекает плоскости в этом порядке! просто передай то, что у тебя есть!
+
+  </details>
+
   **Реализация в заголовке:** [box.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-136)
 
   Источник: [box.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L120) · [box.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/box.h#L136)
@@ -114,6 +125,24 @@
   math\linear\cglm\frustum_corners(input_invMat input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  пространство углов:
+  1- if m = invViewProj: Мировое пространство 2- if m = invMVP: Пространство object
+
+  Вероятно, вы хотите извлечь углы в мировом пространстве, поэтому используйте invViewProj Computing invViewProj:
+  glm_mat4_mul(proj, view, viewProj);
+  ...
+  glm_mat4_inv(viewProj, invViewProj);
+
+  . Если у вас есть ближняя координата по index i, вы можете получить ее дальнюю координату с помощью i + 4.
+
+  Найдите координаты центра:
+  for (j = 0; j < 4; j++) { glm_vec3_center(углы[i], углы[i + 4], centerCorners[i]); }
+
+  </details>
+
   **Реализация в заголовке:** [frustum.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Ffrustum.h&lang=ru#line-117)
 
   Источник: [frustum.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L92) · [frustum.h:117](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L117)
@@ -131,6 +160,14 @@
   ```lm2
   math\linear\cglm\frustum_corners_at(input_corners input_splitDist input_farDist input_planeCorners)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это будет полезно, если вы хотите разделить усеченную пирамиду, например. CSM/PSSM. Это позволит найти углы плоскостей, но вам понадобится еще одна плоскость.
+  На самом деле он у вас есть, он близко, далеко или создан ранее с помощью этой функции ;)
+
+  </details>
 
   **Реализация в заголовке:** [frustum.h:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Ffrustum.h&lang=ru#line-223)
 
@@ -186,6 +223,19 @@
   math\linear\cglm\frustum_planes(input_m input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  пространство самолетов:
+  1- if m = proj: Пространство просмотра 2- if m = viewProj: Мировое пространство 3- if m = MVP: Пространство object
+
+  Вероятно, вы хотите извлечь самолеты в мировое пространство, поэтому используйте viewProj в качестве m Computing viewProj:
+  glm_mat4_mul(proj, view, viewProj);
+
+  Порядок извлеченных плоскостей: [левая, правая, нижняя, верхняя, ближняя, дальняя]
+
+  </details>
+
   **Реализация в заголовке:** [frustum.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Ffrustum.h&lang=ru#line-72)
 
   Источник: [frustum.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L53) · [frustum.h:72](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/frustum.h#L72)
@@ -240,6 +290,13 @@
   math\linear\cglm\persp_move_far(input_proj input_deltaFar)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  эта function не гарантирует, что далеко >= близко, имейте это в виду!
+
+  </details>
+
   **Реализация в заголовке:** [cam.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcam.h&lang=ru#line-314)
 
   Источник: [cam.h:304](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L304) · [cam.h:314](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L314)
@@ -257,6 +314,13 @@
   ```lm2
   math\linear\cglm\persp_move_far_lh_no(input_proj input_deltaFar)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  эта function не гарантирует, что далеко >= близко, имейте это в виду!
+
+  </details>
 
   **Реализация в заголовке:** [persp_lh_no.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-213)
 
@@ -276,6 +340,13 @@
   math\linear\cglm\persp_move_far_lh_zo(input_proj input_deltaFar)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  эта function не гарантирует, что далеко >= близко, имейте это в виду!
+
+  </details>
+
   **Реализация в заголовке:** [persp_lh_zo.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-165)
 
   Источник: [persp_lh_zo.h:153](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L153) · [persp_lh_zo.h:165](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L165)
@@ -294,6 +365,13 @@
   math\linear\cglm\persp_move_far_rh_no(input_proj input_deltaFar)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  эта function не гарантирует, что далеко >= близко, имейте это в виду!
+
+  </details>
+
   **Реализация в заголовке:** [persp_rh_no.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-213)
 
   Источник: [persp_rh_no.h:201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L201) · [persp_rh_no.h:213](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L213)
@@ -311,6 +389,13 @@
   ```lm2
   math\linear\cglm\persp_move_far_rh_zo(input_proj input_deltaFar)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  эта function не гарантирует, что далеко >= близко, имейте это в виду!
+
+  </details>
 
   **Реализация в заголовке:** [persp_rh_zo.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-210)
 
@@ -1331,6 +1416,24 @@
   math\linear\cglm\glms_frustum_corners(input_invMat input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  пространство углов:
+  1- if m = invViewProj: Мировое пространство 2- if m = invMVP: Пространство object
+
+  Вероятно, вы хотите извлечь углы в мировом пространстве, поэтому используйте invViewProj Computing invViewProj:
+  glm_mat4_mul(proj, view, viewProj);
+  ...
+  glm_mat4_inv(viewProj, invViewProj);
+
+  . Если у вас есть ближняя координата по index i, вы можете получить ее дальнюю координату с помощью i + 4.
+
+  Найдите координаты центра:
+  for (j = 0; j < 4; j++) { glm_vec3_center(углы[i], углы[i + 4], centerCorners[i]); }
+
+  </details>
+
   **Реализация в заголовке:** [frustum.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Ffrustum.h&lang=ru#line-88)
 
   Источник: [frustum.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L63) · [frustum.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/frustum.h#L88)
@@ -1348,6 +1451,14 @@
   ```lm2
   math\linear\cglm\glms_frustum_corners_at(input_corners input_splitDist input_farDist input_planeCorners)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это будет полезно, если вы хотите разделить усеченную пирамиду, например. CSM/PSSM. Это позволит найти углы плоскостей, но вам понадобится еще одна плоскость.
+  На самом деле он у вас есть, он близко, далеко или создан ранее с помощью этой функции ;)
+
+  </details>
 
   **Реализация в заголовке:** [frustum.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Ffrustum.h&lang=ru#line-143)
 
@@ -1406,6 +1517,19 @@
   ```lm2
   math\linear\cglm\glms_frustum_planes(input_m input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  пространство самолетов:
+  1- if m = proj: Пространство просмотра 2- if m = viewProj: Мировое пространство 3- if m = MVP: Пространство object
+
+  Вероятно, вы хотите извлечь самолеты в мировое пространство, поэтому используйте viewProj в качестве m Computing viewProj:
+  glm_mat4_mul(proj, view, viewProj);
+
+  Порядок извлеченных плоскостей: [левая, правая, нижняя, верхняя, ближняя, дальняя]
+
+  </details>
 
   **Реализация в заголовке:** [frustum.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Ffrustum.h&lang=ru#line-57)
 
@@ -1474,6 +1598,15 @@
   math\linear\cglm\look(input_eye input_dir input_up input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление, а не целевое значение, это может быть полезно. Потому что вам нужно попасть в цель с направления.
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
+
   **Реализация в заголовке:** [cam.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcam.h&lang=ru#line-422)
 
   Источник: [cam.h:406](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L406) · [cam.h:422](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L422)
@@ -1491,6 +1624,13 @@
   ```lm2
   math\linear\cglm\look_anyup(input_eye input_dir input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление и вас не волнует, что такое вектор UP, то это может быть полезно для создания матрицы представления
+
+  </details>
 
   **Реализация в заголовке:** [cam.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcam.h&lang=ru#line-442)
 
@@ -1510,6 +1650,13 @@
   math\linear\cglm\look_anyup_lh(input_eye input_dir input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление и вас не волнует, что такое вектор UP, то это может быть полезно для создания матрицы представления
+
+  </details>
+
   **Реализация в заголовке:** [view_lh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_lh.h&lang=ru#line-93)
 
   Источник: [view_lh.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L81) · [view_lh.h:93](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L93)
@@ -1527,6 +1674,13 @@
   ```lm2
   math\linear\cglm\look_anyup_lh_no(input_eye input_dir input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление и вас не волнует, что такое вектор UP, то это может быть полезно для создания матрицы представления
+
+  </details>
 
   **Реализация в заголовке:** [view_lh_no.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_lh_no.h&lang=ru#line-70)
 
@@ -1546,6 +1700,13 @@
   math\linear\cglm\look_anyup_lh_zo(input_eye input_dir input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление и вас не волнует, что такое вектор UP, то это может быть полезно для создания матрицы представления
+
+  </details>
+
   **Реализация в заголовке:** [view_lh_zo.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_lh_zo.h&lang=ru#line-70)
 
   Источник: [view_lh_zo.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L58) · [view_lh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L70)
@@ -1563,6 +1724,13 @@
   ```lm2
   math\linear\cglm\look_anyup_rh(input_eye input_dir input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление и вас не волнует, что такое вектор UP, то это может быть полезно для создания матрицы представления
+
+  </details>
 
   **Реализация в заголовке:** [view_rh.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_rh.h&lang=ru#line-93)
 
@@ -1582,6 +1750,13 @@
   math\linear\cglm\look_anyup_rh_no(input_eye input_dir input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление и вас не волнует, что такое вектор UP, то это может быть полезно для создания матрицы представления
+
+  </details>
+
   **Реализация в заголовке:** [view_rh_no.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_rh_no.h&lang=ru#line-70)
 
   Источник: [view_rh_no.h:58](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L58) · [view_rh_no.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L70)
@@ -1599,6 +1774,13 @@
   ```lm2
   math\linear\cglm\look_anyup_rh_zo(input_eye input_dir input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление и вас не волнует, что такое вектор UP, то это может быть полезно для создания матрицы представления
+
+  </details>
 
   **Реализация в заголовке:** [view_rh_zo.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_rh_zo.h&lang=ru#line-70)
 
@@ -1618,6 +1800,15 @@
   math\linear\cglm\look_lh(input_eye input_dir input_up input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление, а не целевое значение, это может быть полезно. Потому что вам нужно попасть в цель с направления.
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
+
   **Реализация в заголовке:** [view_lh.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_lh.h&lang=ru#line-75)
 
   Источник: [view_lh.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L59) · [view_lh.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh.h#L75)
@@ -1635,6 +1826,15 @@
   ```lm2
   math\linear\cglm\look_lh_no(input_eye input_dir input_up input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление, а не целевое значение, это может быть полезно. Потому что вам нужно попасть в цель с направления.
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
 
   **Реализация в заголовке:** [view_lh_no.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_lh_no.h&lang=ru#line-54)
 
@@ -1654,6 +1854,15 @@
   math\linear\cglm\look_lh_zo(input_eye input_dir input_up input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление, а не целевое значение, это может быть полезно. Потому что вам нужно попасть в цель с направления.
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
+
   **Реализация в заголовке:** [view_lh_zo.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_lh_zo.h&lang=ru#line-54)
 
   Источник: [view_lh_zo.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L38) · [view_lh_zo.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_zo.h#L54)
@@ -1671,6 +1880,15 @@
   ```lm2
   math\linear\cglm\look_rh(input_eye input_dir input_up input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление, а не целевое значение, это может быть полезно. Потому что вам нужно попасть в цель с направления.
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
 
   **Реализация в заголовке:** [view_rh.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_rh.h&lang=ru#line-75)
 
@@ -1690,6 +1908,15 @@
   math\linear\cglm\look_rh_no(input_eye input_dir input_up input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление, а не целевое значение, это может быть полезно. Потому что вам нужно попасть в цель с направления.
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
+
   **Реализация в заголовке:** [view_rh_no.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_rh_no.h&lang=ru#line-54)
 
   Источник: [view_rh_no.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L38) · [view_rh_no.h:54](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L54)
@@ -1707,6 +1934,15 @@
   ```lm2
   math\linear\cglm\look_rh_zo(input_eye input_dir input_up input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление, а не целевое значение, это может быть полезно. Потому что вам нужно попасть в цель с направления.
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
 
   **Реализация в заголовке:** [view_rh_zo.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_rh_zo.h&lang=ru#line-54)
 
@@ -1726,6 +1962,13 @@
   math\linear\cglm\lookat(input_eye input_center input_up input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
+
   **Реализация в заголовке:** [cam.h:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcam.h&lang=ru#line-398)
 
   Источник: [cam.h:385](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L385) · [cam.h:398](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L398)
@@ -1743,6 +1986,13 @@
   ```lm2
   math\linear\cglm\lookat_lh(input_eye input_center input_up input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
 
   **Реализация в заголовке:** [view_lh.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_lh.h&lang=ru#line-34)
 
@@ -1762,6 +2012,13 @@
   math\linear\cglm\lookat_lh_no(input_eye input_center input_up input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
+
   **Реализация в заголовке:** [view_lh_no.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_lh_no.h&lang=ru#line-34)
 
   Источник: [view_lh_no.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_no.h#L21) · [view_lh_no.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_lh_no.h#L34)
@@ -1779,6 +2036,13 @@
   ```lm2
   math\linear\cglm\lookat_lh_zo(input_eye input_center input_up input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
 
   **Реализация в заголовке:** [view_lh_zo.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_lh_zo.h&lang=ru#line-34)
 
@@ -1798,6 +2062,13 @@
   math\linear\cglm\lookat_rh(input_eye input_center input_up input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
+
   **Реализация в заголовке:** [view_rh.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_rh.h&lang=ru#line-34)
 
   Источник: [view_rh.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh.h#L21) · [view_rh.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh.h#L34)
@@ -1816,6 +2087,13 @@
   math\linear\cglm\lookat_rh_no(input_eye input_center input_up input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
+
   **Реализация в заголовке:** [view_rh_no.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_rh_no.h&lang=ru#line-34)
 
   Источник: [view_rh_no.h:21](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L21) · [view_rh_no.h:34](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/view_rh_no.h#L34)
@@ -1833,6 +2111,13 @@
   ```lm2
   math\linear\cglm\lookat_rh_zo(input_eye input_center input_up input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
 
   **Реализация в заголовке:** [view_rh_zo.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fview_rh_zo.h&lang=ru#line-34)
 
@@ -2094,6 +2379,15 @@
   math\linear\cglm\glms_look(input_eye input_dir input_up)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление, а не целевое значение, это может быть полезно. Потому что вам нужно попасть в цель с направления.
+
+  примечание: вектор UP не должен быть параллелен линии взгляда от точки глаза до контрольной точки.
+
+  </details>
+
   **Реализация в заголовке:** [cam.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-387)
 
   Источник: [cam.h:371](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L371) · [cam.h:387](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L387)
@@ -2130,6 +2424,13 @@
 
   При вызове `run` получим значение типа `mat4s`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление и вас не волнует, что такое вектор UP, то это может быть полезно для создания матрицы представления
+
+  </details>
+
   **Реализация в заголовке:** [cam.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=ru#line-411)
 
   Источник: [cam.h:399](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L399) · [cam.h:411](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L411)
@@ -2149,6 +2450,13 @@
   ```lm2
   math\linear\cglm\glms_look_anyup_lh_no(input_eye input_dir)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удобная оболочка для просмотра: если у вас есть только направление и вас не волнует, что такое вектор UP, то это может быть полезно для создания матрицы представления
+
+  </details>
 
   **Реализация в заголовке:** [view_lh_no.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_lh_no.h&lang=ru#line-83)
 
@@ -2209,6 +2517,13 @@
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
+
   **Реализация в заголовке:** [cam.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcam.h&lang=ru#line-160)
 
   Источник: [cam.h:150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L150) · [cam.h:160](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L160)
@@ -2226,6 +2541,13 @@
   ```lm2
   math\linear\cglm\ortho_aabb_lh_no(input_box input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
 
   **Реализация в заголовке:** [ortho_lh_no.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_lh_no.h&lang=ru#line-83)
 
@@ -2245,6 +2567,13 @@
   math\linear\cglm\ortho_aabb_lh_zo(input_box input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
+
   **Реализация в заголовке:** [ortho_lh_zo.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_lh_zo.h&lang=ru#line-81)
 
   Источник: [ortho_lh_zo.h:70](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L70) · [ortho_lh_zo.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L81)
@@ -2262,6 +2591,13 @@
   ```lm2
   math\linear\cglm\ortho_aabb_p(input_box input_padding input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
 
   **Реализация в заголовке:** [cam.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcam.h&lang=ru#line-183)
 
@@ -2281,6 +2617,13 @@
   math\linear\cglm\ortho_aabb_p_lh_no(input_box input_padding input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
+
   **Реализация в заголовке:** [ortho_lh_no.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_lh_no.h&lang=ru#line-103)
 
   Источник: [ortho_lh_no.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L90) · [ortho_lh_no.h:103](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_no.h#L103)
@@ -2298,6 +2641,13 @@
   ```lm2
   math\linear\cglm\ortho_aabb_p_lh_zo(input_box input_padding input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
 
   **Реализация в заголовке:** [ortho_lh_zo.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_lh_zo.h&lang=ru#line-100)
 
@@ -2317,6 +2667,13 @@
   math\linear\cglm\ortho_aabb_p_rh_no(input_box input_padding input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
+
   **Реализация в заголовке:** [ortho_rh_no.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_rh_no.h&lang=ru#line-103)
 
   Источник: [ortho_rh_no.h:90](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L90) · [ortho_rh_no.h:103](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L103)
@@ -2334,6 +2691,13 @@
   ```lm2
   math\linear\cglm\ortho_aabb_p_rh_zo(input_box input_padding input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
 
   **Реализация в заголовке:** [ortho_rh_zo.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_rh_zo.h&lang=ru#line-102)
 
@@ -2353,6 +2717,13 @@
   math\linear\cglm\ortho_aabb_pz(input_box input_padding input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
+
   **Реализация в заголовке:** [cam.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcam.h&lang=ru#line-206)
 
   Источник: [cam.h:195](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L195) · [cam.h:206](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/cam.h#L206)
@@ -2370,6 +2741,13 @@
   ```lm2
   math\linear\cglm\ortho_aabb_pz_lh_no(input_box input_padding input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
 
   **Реализация в заголовке:** [ortho_lh_no.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_lh_no.h&lang=ru#line-123)
 
@@ -2389,6 +2767,13 @@
   math\linear\cglm\ortho_aabb_pz_lh_zo(input_box input_padding input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
+
   **Реализация в заголовке:** [ortho_lh_zo.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_lh_zo.h&lang=ru#line-119)
 
   Источник: [ortho_lh_zo.h:107](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L107) · [ortho_lh_zo.h:119](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_lh_zo.h#L119)
@@ -2406,6 +2791,13 @@
   ```lm2
   math\linear\cglm\ortho_aabb_pz_rh_no(input_box input_padding input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
 
   **Реализация в заголовке:** [ortho_rh_no.h:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_rh_no.h&lang=ru#line-123)
 
@@ -2425,6 +2817,13 @@
   math\linear\cglm\ortho_aabb_pz_rh_zo(input_box input_padding input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
+
   **Реализация в заголовке:** [ortho_rh_zo.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_rh_zo.h&lang=ru#line-122)
 
   Источник: [ortho_rh_zo.h:109](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L109) · [ortho_rh_zo.h:122](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_zo.h#L122)
@@ -2443,6 +2842,13 @@
   math\linear\cglm\ortho_aabb_rh_no(input_box input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
+
   **Реализация в заголовке:** [ortho_rh_no.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_rh_no.h&lang=ru#line-83)
 
   Источник: [ortho_rh_no.h:71](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L71) · [ortho_rh_no.h:83](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/ortho_rh_no.h#L83)
@@ -2460,6 +2866,13 @@
   ```lm2
   math\linear\cglm\ortho_aabb_rh_zo(input_box input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ограничивающая рамка (AABB) должна находиться в пространстве просмотра.
+
+  </details>
 
   **Реализация в заголовке:** [ortho_rh_zo.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fortho_rh_zo.h&lang=ru#line-82)
 
@@ -3940,6 +4353,14 @@
   math\linear\cglm\persp_fovy(input_proj)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  если вам нужны градусы, используйте glm_deg для преобразования или используйте это:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
+
   **Реализация в заголовке:** [persp.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fpersp.h&lang=ru#line-33)
 
   Источник: [persp.h:23](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp.h#L23) · [persp.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp.h#L33)
@@ -3957,6 +4378,14 @@
   ```lm2
   math\linear\cglm\persp_fovy_lh_no(input_proj)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  если вам нужны градусы, используйте glm_deg для преобразования или используйте это:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
 
   **Реализация в заголовке:** [persp_lh_no.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fpersp_lh_no.h&lang=ru#line-426)
 
@@ -3976,6 +4405,14 @@
   math\linear\cglm\persp_fovy_lh_zo(input_proj)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  если вам нужны градусы, используйте glm_deg для преобразования или используйте это:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
+
   **Реализация в заголовке:** [persp_lh_zo.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fpersp_lh_zo.h&lang=ru#line-419)
 
   Источник: [persp_lh_zo.h:408](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L408) · [persp_lh_zo.h:419](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_lh_zo.h#L419)
@@ -3994,6 +4431,14 @@
   math\linear\cglm\persp_fovy_rh_no(input_proj)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  если вам нужны градусы, используйте glm_deg для преобразования или используйте это:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
+
   **Реализация в заголовке:** [persp_rh_no.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fpersp_rh_no.h&lang=ru#line-426)
 
   Источник: [persp_rh_no.h:415](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L415) · [persp_rh_no.h:426](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/persp_rh_no.h#L426)
@@ -4011,6 +4456,14 @@
   ```lm2
   math\linear\cglm\persp_fovy_rh_zo(input_proj)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  если вам нужны градусы, используйте glm_deg для преобразования или используйте это:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
 
   **Реализация в заголовке:** [persp_rh_zo.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fpersp_rh_zo.h&lang=ru#line-421)
 
@@ -4943,6 +5396,15 @@
   math\linear\cglm\project(input_pos input_m input_vp input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, просмотр, viewProj);
+  glm_mat4_mul(viewProj, модель, MVP);
+
+  </details>
+
   **Реализация в заголовке:** [project.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fproject.h&lang=ru#line-109)
 
   Источник: [project.h:95](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L95) · [project.h:109](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L109)
@@ -4960,6 +5422,15 @@
   ```lm2
   math\linear\cglm\project_no(input_pos input_m input_vp input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, просмотр, viewProj);
+  glm_mat4_mul(viewProj, модель, MVP);
+
+  </details>
 
   **Реализация в заголовке:** [project_no.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fproject_no.h&lang=ru#line-71)
 
@@ -4993,6 +5464,15 @@
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, просмотр, viewProj);
+  glm_mat4_mul(viewProj, модель, MVP);
+
+  </details>
+
   **Реализация в заголовке:** [project.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fproject.h&lang=ru#line-131)
 
   Источник: [project.h:117](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L117) · [project.h:131](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L131)
@@ -5012,6 +5492,15 @@
   ```lm2
   math\linear\cglm\project_z_no(input_v input_m)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, просмотр, viewProj);
+  glm_mat4_mul(viewProj, модель, MVP);
+
+  </details>
 
   **Реализация в заголовке:** [project_no.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fproject_no.h&lang=ru#line-100)
 
@@ -5033,6 +5522,15 @@
   math\linear\cglm\project_z_zo(input_v input_m)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, просмотр, viewProj);
+  glm_mat4_mul(viewProj, модель, MVP);
+
+  </details>
+
   **Реализация в заголовке:** [project_zo.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fproject_zo.h&lang=ru#line-102)
 
   Источник: [project_zo.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_zo.h#L88) · [project_zo.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_zo.h#L102)
@@ -5050,6 +5548,15 @@
   ```lm2
   math\linear\cglm\project_zo(input_pos input_m input_vp input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, просмотр, viewProj);
+  glm_mat4_mul(viewProj, модель, MVP);
+
+  </details>
 
   **Реализация в заголовке:** [project_zo.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fproject_zo.h&lang=ru#line-71)
 
@@ -5069,6 +5576,22 @@
   math\linear\cglm\unproject(input_pos input_m input_vp input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это то же самое, что и glm_unprojecti, за исключением того, что эта function получает для вас обратную матрицу.
+
+  [1] пробел:
+  1- if m = proj: Пространство просмотра 2- if m = viewProj: Мировое пространство 3- if m = MVP: Пространство object
+
+  Вероятно, вы захотите отобразить координаты в пространстве object, поэтому используйте MVP в качестве m.
+
+  Вычисление viewProj и MVP:
+  glm_mat4_mul(proj, просмотр, модель viewProj);
+  glm_mat4_mul(viewProj, , MVP);
+
+  </details>
+
   **Реализация в заголовке:** [project.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fproject.h&lang=ru#line-89)
 
   Источник: [project.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L63) · [project.h:89](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/project.h#L89)
@@ -5086,6 +5609,23 @@
   ```lm2
   math\linear\cglm\unprojecti(input_pos input_invMat input_vp input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  если у вас нет (и вы не хотите иметь) обратную матрицу, используйте версию glm_unproject. Вы можете использовать существующую обратную матрицу где-то еще, поэтому glm_unprojecti существует для экономии затрат на инверсию.
+
+  [1] пробел:
+  1- if m = invProj: Пространство просмотра 2- if m = invViewProj: Мировое пространство 3- if m = invMVP: Пространство object
+
+  Вероятно, вы захотите отобразить координаты в пространстве object, поэтому используйте invMVP в качестве m.
+
+  Computing viewProj:
+  glm_mat4_mul(proj, просмотр, viewProj);
+  glm_mat4_mul(viewProj, модель, MVP);
+  glm_mat4_inv(viewProj, invMVP);
+
+  </details>
 
   **Реализация в заголовке:** [project.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fproject.h&lang=ru#line-55)
 
@@ -5105,6 +5645,23 @@
   math\linear\cglm\unprojecti_no(input_pos input_invMat input_vp input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  если у вас нет (и вы не хотите иметь) обратную матрицу, используйте версию glm_unproject. Вы можете использовать существующую обратную матрицу где-то еще, поэтому glm_unprojecti существует для экономии затрат на инверсию.
+
+  [1] пробел:
+  1- if m = invProj: Пространство просмотра 2- if m = invViewProj: Мировое пространство 3- if m = invMVP: Пространство object
+
+  Вероятно, вы захотите отобразить координаты в пространстве object, поэтому используйте invMVP в качестве m.
+
+  Computing viewProj:
+  glm_mat4_mul(proj, просмотр, viewProj);
+  glm_mat4_mul(viewProj, модель, MVP);
+  glm_mat4_inv(viewProj, invMVP);
+
+  </details>
+
   **Реализация в заголовке:** [project_no.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fproject_no.h&lang=ru#line-44)
 
   Источник: [project_no.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_no.h#L16) · [project_no.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/clipspace/project_no.h#L44)
@@ -5122,6 +5679,23 @@
   ```lm2
   math\linear\cglm\unprojecti_zo(input_pos input_invMat input_vp input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  если у вас нет (и вы не хотите иметь) обратную матрицу, используйте версию glm_unproject. Вы можете использовать существующую обратную матрицу где-то еще, поэтому glm_unprojecti существует для экономии затрат на инверсию.
+
+  [1] пробел:
+  1- if m = invProj: Пространство просмотра 2- if m = invViewProj: Мировое пространство 3- if m = invMVP: Пространство object
+
+  Вероятно, вы захотите отобразить координаты в пространстве object, поэтому используйте invMVP в качестве m.
+
+  Computing viewProj:
+  glm_mat4_mul(proj, просмотр, viewProj);
+  glm_mat4_mul(viewProj, модель, MVP);
+  glm_mat4_inv(viewProj, invMVP);
+
+  </details>
 
   **Реализация в заголовке:** [project_zo.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fclipspace%2Fproject_zo.h&lang=ru#line-44)
 

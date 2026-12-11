@@ -34,6 +34,8 @@ PrimalityRounds:
 <a id="method-capi_7bf0305c58d102b4"></a>
 ## `mp_2expt`
 
+вычисляет a = 2**b
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -47,12 +49,6 @@ PrimalityRounds:
 mp_err mp_2expt ( mp_int * a , int b ) MP_WUR
 ```
 
-вычисляет a = 2**b
-
-вычисляет a = 2**b
-
-Простой алгоритм, который обнуляет int, увеличивает его, а затем просто устанавливает один bit по мере необходимости.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_2expt`](../number.lm2#L2440):**
@@ -60,6 +56,15 @@ mp_err mp_2expt ( mp_int * a , int b ) MP_WUR
 ```lm2
 number\bigint\libtommath\op_2expt(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычисляет a = 2**b
+
+Простой алгоритм, который обнуляет int, увеличивает его, а затем просто устанавливает один bit по мере необходимости.
+
+</details>
 
 **Реализация C:** [bn_mp_2expt.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_2expt.c&lang=ru#line-11)
 
@@ -70,6 +75,8 @@ number\bigint\libtommath\op_2expt(input_a input_b)
 
 <a id="method-capi_f48f701633b0e71e"></a>
 ## `mp_abs`
+
+б = |а|
 
 ### Аргументы
 
@@ -84,12 +91,6 @@ number\bigint\libtommath\op_2expt(input_a input_b)
 mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR
 ```
 
-б = |а|
-
-б = |а|
-
-Простая function копирует входные данные и фиксирует положительный знак.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_abs`](../number.lm2#L2232):**
@@ -97,6 +98,15 @@ mp_err mp_abs ( const mp_int * a , mp_int * b ) MP_WUR
 ```lm2
 number\bigint\libtommath\abs(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+б = |а|
+
+Простая function копирует входные данные и фиксирует положительный знак.
+
+</details>
 
 **Реализация C:** [bn_mp_abs.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_abs.c&lang=ru#line-10)
 
@@ -107,6 +117,8 @@ number\bigint\libtommath\abs(input_a input_b)
 
 <a id="method-capi_03a2cbfe161da319"></a>
 ## `mp_add`
+
+в = а + б
 
 ### Аргументы
 
@@ -122,10 +134,6 @@ number\bigint\libtommath\abs(input_a input_b)
 mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
 
-в = а + б
-
-дополнение высокого уровня (обрабатывает знаки)
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_add`](../number.lm2#L2015):**
@@ -133,6 +141,13 @@ mp_err mp_add ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```lm2
 number\bigint\libtommath\add(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+дополнение высокого уровня (обрабатывает знаки)
+
+</details>
 
 **Реализация C:** [bn_mp_add.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add.c&lang=ru#line-7)
 
@@ -143,6 +158,8 @@ number\bigint\libtommath\add(input_a input_b input_c)
 
 <a id="method-capi_6c2c62ecfa3479fe"></a>
 ## `mp_add_d`
+
+в = а + б
 
 ### Аргументы
 
@@ -158,10 +175,6 @@ number\bigint\libtommath\add(input_a input_b input_c)
 mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 ```
 
-в = а + б
-
-сложение одной цифры
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_add_d`](../number.lm2#L1859):**
@@ -169,6 +182,13 @@ mp_err mp_add_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 ```lm2
 number\bigint\libtommath\add_d(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сложение одной цифры
+
+</details>
 
 **Реализация C:** [bn_mp_add_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add_d.c&lang=ru#line-7)
 
@@ -179,6 +199,8 @@ number\bigint\libtommath\add_d(input_a input_b input_c)
 
 <a id="method-capi_9255715cc5162f3a"></a>
 ## `mp_addmod`
+
+d = a + b (по модулю c)
 
 ### Аргументы
 
@@ -194,8 +216,6 @@ number\bigint\libtommath\add_d(input_a input_b input_c)
 ```c
 mp_err mp_addmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
 ```
-
-d = a + b (по модулю c)
 
 **Нативный результат:** `mp_err`.
 
@@ -215,6 +235,8 @@ number\bigint\libtommath\addmod(input_a input_b input_c input_d)
 <a id="method-capi_a961e3c61cc8ca81"></a>
 ## `mp_and`
 
+два дополнения и
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -228,8 +250,6 @@ number\bigint\libtommath\addmod(input_a input_b input_c input_d)
 ```c
 mp_err mp_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
-
-два дополнения и
 
 **Нативный результат:** `mp_err`.
 
@@ -249,6 +269,8 @@ number\bigint\libtommath\and(input_a input_b input_c)
 <a id="method-capi_f8d948a89afb2526"></a>
 ## `mp_clamp`
 
+обрезать неиспользуемые цифры
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -259,12 +281,6 @@ number\bigint\libtommath\and(input_a input_b input_c)
 void mp_clamp ( mp_int * a )
 ```
 
-обрезать неиспользуемые цифры
-
-обрезать неиспользуемые цифры
-
-Это используется для того, чтобы гарантировать, что начальные нулевые цифры будут обрезаны, а первая цифра "used" будет ненулевой. Обычно очень быстро.  Также исправляет знак, если ведущих цифр больше нет.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mp_clamp`](../number.lm2#L3081):**
@@ -272,6 +288,15 @@ void mp_clamp ( mp_int * a )
 ```lm2
 number\bigint\libtommath\clamp(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+обрезать неиспользуемые цифры
+
+Это используется для того, чтобы гарантировать, что начальные нулевые цифры будут обрезаны, а первая цифра "used" будет ненулевой. Обычно очень быстро.  Также исправляет знак, если ведущих цифр больше нет.
+
+</details>
 
 **Реализация C:** [bn_mp_clamp.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clamp.c&lang=ru#line-13)
 
@@ -283,6 +308,8 @@ number\bigint\libtommath\clamp(input_a)
 <a id="method-capi_b2d0947fc601d6d9"></a>
 ## `mp_clear`
 
+освободить бигнум
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -293,10 +320,6 @@ number\bigint\libtommath\clamp(input_a)
 void mp_clear ( mp_int * a )
 ```
 
-освободить бигнум
-
-очистить один (освобождает)
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mp_clear`](../number.lm2#L3087):**
@@ -304,6 +327,13 @@ void mp_clear ( mp_int * a )
 ```lm2
 number\bigint\libtommath\clear(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+очистить один (освобождает)
+
+</details>
 
 **Реализация C:** [bn_mp_clear.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clear.c&lang=ru#line-7)
 
@@ -314,6 +344,8 @@ number\bigint\libtommath\clear(input_a)
 
 <a id="method-capi_b740e224d8a03aea"></a>
 ## `mp_clear_multi`
+
+очистить серию argument, оканчивающуюся нулем
 
 ### Аргументы
 
@@ -327,8 +359,6 @@ number\bigint\libtommath\clear(input_a)
 ```c
 void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED
 ```
-
-очистить серию argument, оканчивающуюся нулем
 
 **Нативный результат:** `void`.
 
@@ -344,6 +374,8 @@ void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED
 <a id="method-capi_704cd97626f0a092"></a>
 ## `mp_cmp`
 
+сравнить а и б
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -357,10 +389,6 @@ void mp_clear_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED
 mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR
 ```
 
-сравнить а и б
-
-сравнить два целых числа (со знаком)
-
 **Нативный результат:** `mp_ord`.
 
 **Форма вызова [`mp_cmp`](../number.lm2#L3036):**
@@ -368,6 +396,13 @@ mp_ord mp_cmp ( const mp_int * a , const mp_int * b ) MP_WUR
 ```lm2
 number\bigint\libtommath\cmp(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сравнить два целых числа (со знаком)
+
+</details>
 
 **Реализация C:** [bn_mp_cmp.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp.c&lang=ru#line-7)
 
@@ -378,6 +413,8 @@ number\bigint\libtommath\cmp(input_a input_b)
 
 <a id="method-capi_534f0222676992be"></a>
 ## `mp_cmp_d`
+
+сравнить с одной цифрой
 
 ### Аргументы
 
@@ -392,10 +429,6 @@ number\bigint\libtommath\cmp(input_a input_b)
 mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR
 ```
 
-сравнить с одной цифрой
-
-сравнить цифру
-
 **Нативный результат:** `mp_ord`.
 
 **Форма вызова [`mp_cmp_d`](../number.lm2#L1829):**
@@ -403,6 +436,13 @@ mp_ord mp_cmp_d ( const mp_int * a , mp_digit b ) MP_WUR
 ```lm2
 number\bigint\libtommath\cmp_d(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сравнить цифру
+
+</details>
 
 **Реализация C:** [bn_mp_cmp_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_d.c&lang=ru#line-7)
 
@@ -413,6 +453,8 @@ number\bigint\libtommath\cmp_d(input_a input_b)
 
 <a id="method-capi_9c6423daf619404a"></a>
 ## `mp_cmp_mag`
+
+сравнить |а| до |b|
 
 ### Аргументы
 
@@ -427,10 +469,6 @@ number\bigint\libtommath\cmp_d(input_a input_b)
 mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR
 ```
 
-сравнить |а| до |b|
-
-сравнить величину двух целых чисел (без знака)
-
 **Нативный результат:** `mp_ord`.
 
 **Форма вызова [`mp_cmp_mag`](../number.lm2#L3043):**
@@ -438,6 +476,13 @@ mp_ord mp_cmp_mag ( const mp_int * a , const mp_int * b ) MP_WUR
 ```lm2
 number\bigint\libtommath\cmp_mag(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сравнить величину двух целых чисел (без знака)
+
+</details>
 
 **Реализация C:** [bn_mp_cmp_mag.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_mag.c&lang=ru#line-7)
 
@@ -448,6 +493,8 @@ number\bigint\libtommath\cmp_mag(input_a input_b)
 
 <a id="method-capi_9670897f3a7aa1e7"></a>
 ## `mp_cnt_lsb`
+
+Подсчитывает количество младших разрядов, которые равны нулю перед первым нулевым bit.
 
 ### Аргументы
 
@@ -460,8 +507,6 @@ number\bigint\libtommath\cmp_mag(input_a input_b)
 ```c
 int mp_cnt_lsb ( const mp_int * a ) MP_WUR
 ```
-
-Подсчитывает количество младших разрядов, которые равны нулю перед первым нулевым bit.
 
 **Нативный результат:** `int`.
 
@@ -481,6 +526,8 @@ number\bigint\libtommath\cnt_lsb(input_a)
 <a id="method-capi_43aee53d3bdb5673"></a>
 ## `mp_complement`
 
+b = ~a (побитовое нет, два дополнения)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -494,10 +541,6 @@ number\bigint\libtommath\cnt_lsb(input_a)
 mp_err mp_complement ( const mp_int * a , mp_int * b ) MP_WUR
 ```
 
-b = ~a (побитовое нет, два дополнения)
-
-б = ~а
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_complement`](../number.lm2#L2239):**
@@ -505,6 +548,13 @@ b = ~a (побитовое нет, два дополнения)
 ```lm2
 number\bigint\libtommath\complement(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+б = ~а
+
+</details>
 
 **Реализация C:** [bn_mp_complement.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_complement.c&lang=ru#line-7)
 
@@ -515,6 +565,8 @@ number\bigint\libtommath\complement(input_a input_b)
 
 <a id="method-capi_f505c364daa01929"></a>
 ## `mp_copy`
+
+копия, б = а
 
 ### Аргументы
 
@@ -528,8 +580,6 @@ number\bigint\libtommath\complement(input_a input_b)
 ```c
 mp_err mp_copy ( const mp_int * a , mp_int * b ) MP_WUR
 ```
-
-копия, б = а
 
 **Нативный результат:** `mp_err`.
 
@@ -549,6 +599,8 @@ number\bigint\libtommath\copy(input_a input_b)
 <a id="method-capi_4bbad46bb4a08c8e"></a>
 ## `mp_count_bits`
 
+---> преобразование системы счисления <---
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -561,10 +613,6 @@ number\bigint\libtommath\copy(input_a input_b)
 int mp_count_bits ( const mp_int * a ) MP_WUR
 ```
 
----> преобразование системы счисления <---
-
-возвращает количество bit в int
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mp_count_bits`](../number.lm2#L2917):**
@@ -572,6 +620,13 @@ int mp_count_bits ( const mp_int * a ) MP_WUR
 ```lm2
 number\bigint\libtommath\count_bits(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+возвращает количество bit в int
+
+</details>
 
 **Реализация C:** [bn_mp_count_bits.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_count_bits.c&lang=ru#line-7)
 
@@ -582,6 +637,8 @@ number\bigint\libtommath\count_bits(input_a)
 
 <a id="method-capi_4f3c05bc6a799252"></a>
 ## `mp_decr`
+
+Уменьшите "a" на единицу, например "a--". Меняет ввод!
 
 ### Аргументы
 
@@ -594,8 +651,6 @@ number\bigint\libtommath\count_bits(input_a)
 ```c
 mp_err mp_decr ( mp_int * a ) MP_WUR
 ```
-
-Уменьшите "a" на единицу, например "a--". Меняет ввод!
 
 **Нативный результат:** `mp_err`.
 
@@ -630,6 +685,8 @@ ReadDecr:
 <a id="method-capi_c19155abc8c40dd9"></a>
 ## `mp_div`
 
+a/b => cb + d == а
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -644,8 +701,6 @@ ReadDecr:
 ```c
 mp_err mp_div ( const mp_int * a , const mp_int * b , mp_int * c , mp_int * d ) MP_WUR
 ```
-
-a/b => cb + d == а
 
 **Нативный результат:** `mp_err`.
 
@@ -665,6 +720,8 @@ number\bigint\libtommath\div(input_a input_b input_c input_d)
 <a id="method-capi_64a128886b35665d"></a>
 ## `mp_div_2`
 
+б = а/2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -677,8 +734,6 @@ number\bigint\libtommath\div(input_a input_b input_c input_d)
 ```c
 mp_err mp_div_2 ( const mp_int * a , mp_int * b ) MP_WUR
 ```
-
-б = а/2
 
 **Нативный результат:** `mp_err`.
 
@@ -698,6 +753,8 @@ number\bigint\libtommath\div_2(input_a input_b)
 <a id="method-capi_d587a1e8459aa0f1"></a>
 ## `mp_div_2d`
 
+c = a / 2**b, реализовано как c = a >> b
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -713,10 +770,6 @@ number\bigint\libtommath\div_2(input_a input_b)
 mp_err mp_div_2d ( const mp_int * a , int b , mp_int * c , mp_int * d ) MP_WUR
 ```
 
-c = a / 2**b, реализовано как c = a >> b
-
-сдвиг вправо на определенное количество bit (сохраните частное в c, необязательный остаток в d)
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_div_2d`](../number.lm2#L1816):**
@@ -724,6 +777,13 @@ c = a / 2**b, реализовано как c = a >> b
 ```lm2
 number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сдвиг вправо на определенное количество bit (сохраните частное в c, необязательный остаток в d)
+
+</details>
 
 **Реализация C:** [bn_mp_div_2d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2d.c&lang=ru#line-7)
 
@@ -734,6 +794,8 @@ number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
 
 <a id="method-capi_3f7d19478fbf95a1"></a>
 ## `mp_div_3`
+
+а/3 => 3c + d == а
 
 ### Аргументы
 
@@ -746,8 +808,6 @@ number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
 ```c
 MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_digit * d ) MP_WUR
 ```
-
-а/3 => 3c + d == а
 
 **Нативный результат:** `MP_DEPRECATED ( mp_div_d ) mp_err`.
 
@@ -762,6 +822,8 @@ MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_
 
 <a id="method-capi_23b30b0685478908"></a>
 ## `mp_div_d`
+
+a/b => cb + d == а
 
 ### Аргументы
 
@@ -778,10 +840,6 @@ MP_DEPRECATED ( mp_div_d ) mp_err mp_div_3 ( const mp_int * a , mp_int * c , mp_
 mp_err mp_div_d ( const mp_int * a , mp_digit b , mp_int * c , mp_digit * d ) MP_WUR
 ```
 
-a/b => cb + d == а
-
-деление одной цифры (на основе процедуры из MPI)
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_div_d`](../number.lm2#L1892):**
@@ -789,6 +847,13 @@ a/b => cb + d == а
 ```lm2
 number\bigint\libtommath\div_d(input_a input_b input_c input_d)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+деление одной цифры (на основе процедуры из MPI)
+
+</details>
 
 **Реализация C:** [bn_mp_div_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_d.c&lang=ru#line-7)
 
@@ -799,6 +864,8 @@ number\bigint\libtommath\div_d(input_a input_b input_c input_d)
 
 <a id="method-capi_1fcb3bc6774ec982"></a>
 ## `mp_dr_is_modulus`
+
+возвращает 1, если a является допустимым модулем DR
 
 ### Аргументы
 
@@ -812,10 +879,6 @@ number\bigint\libtommath\div_d(input_a input_b input_c input_d)
 mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR
 ```
 
-возвращает 1, если a является допустимым модулем DR
-
-определяет, является ли число действительным модулем DR
-
 **Нативный результат:** `mp_bool`.
 
 **Форма вызова [`mp_dr_is_modulus`](../number.lm2#L2957):**
@@ -823,6 +886,13 @@ mp_bool mp_dr_is_modulus ( const mp_int * a ) MP_WUR
 ```lm2
 number\bigint\libtommath\dr_is_modulus(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+определяет, является ли число действительным модулем DR
+
+</details>
 
 **Реализация C:** [bn_mp_dr_is_modulus.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_is_modulus.c&lang=ru#line-7)
 
@@ -833,6 +903,8 @@ number\bigint\libtommath\dr_is_modulus(input_a)
 
 <a id="method-capi_9978f7ce57f85710"></a>
 ## `mp_dr_reduce`
+
+уменьшает по модулю n, используя method уменьшенного основания
 
 ### Аргументы
 
@@ -848,7 +920,16 @@ number\bigint\libtommath\dr_is_modulus(input_a)
 mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR
 ```
 
-уменьшает по модулю n, используя method уменьшенного основания
+**Нативный результат:** `mp_err`.
+
+**Форма вызова [`mp_dr_reduce`](../number.lm2#L2658):**
+
+```lm2
+number\bigint\libtommath\dr_reduce(input_x input_n input_k)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 уменьшите "x" по модулю "n", используя алгоритм уменьшенного основания.
 
@@ -862,13 +943,7 @@ mp_err mp_dr_reduce ( mp_int * x , const mp_int * n , mp_digit k ) MP_WUR
 
 Входной сигнал x должен находиться в диапазоне 0 <= x <= (n-1)**2
 
-**Нативный результат:** `mp_err`.
-
-**Форма вызова [`mp_dr_reduce`](../number.lm2#L2658):**
-
-```lm2
-number\bigint\libtommath\dr_reduce(input_x input_n input_k)
-```
+</details>
 
 **Реализация C:** [bn_mp_dr_reduce.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_reduce.c&lang=ru#line-20)
 
@@ -879,6 +954,8 @@ number\bigint\libtommath\dr_reduce(input_x input_n input_k)
 
 <a id="method-capi_9ad190ad064b1d0c"></a>
 ## `mp_dr_setup`
+
+устанавливает значение "d", необходимое для mp_dr_reduce
 
 ### Аргументы
 
@@ -891,10 +968,6 @@ number\bigint\libtommath\dr_reduce(input_x input_n input_k)
 void mp_dr_setup ( const mp_int * a , mp_digit * d )
 ```
 
-устанавливает значение "d", необходимое для mp_dr_reduce
-
-определяет значение настройки
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mp_dr_setup`](../number.lm2#L2207):**
@@ -902,6 +975,13 @@ void mp_dr_setup ( const mp_int * a , mp_digit * d )
 ```lm2
 number\bigint\libtommath\dr_setup(input_a input_d)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+определяет значение настройки
+
+</details>
 
 **Реализация C:** [bn_mp_dr_setup.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_setup.c&lang=ru#line-7)
 
@@ -912,6 +992,8 @@ number\bigint\libtommath\dr_setup(input_a input_d)
 
 <a id="method-capi_55f02c9fae6fb6c6"></a>
 ## `mp_error_to_string`
+
+error code в string char*
 
 ### Аргументы
 
@@ -925,10 +1007,6 @@ number\bigint\libtommath\dr_setup(input_a input_d)
 const char * mp_error_to_string ( mp_err code ) MP_WUR
 ```
 
-error code в string char*
-
-вернуть string char * для заданного кода
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`mp_error_to_string`](../number.lm2#L2830):**
@@ -936,6 +1014,13 @@ error code в string char*
 ```lm2
 number\bigint\libtommath\error_to_string(input_code)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вернуть string char * для заданного кода
+
+</details>
 
 **Реализация C:** [bn_mp_error_to_string.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_error_to_string.c&lang=ru#line-7)
 
@@ -946,6 +1031,8 @@ number\bigint\libtommath\error_to_string(input_code)
 
 <a id="method-capi_91fa7c0c1f9a25a4"></a>
 ## `mp_exch`
+
+поменять два целых числа
 
 ### Аргументы
 
@@ -958,10 +1045,6 @@ number\bigint\libtommath\error_to_string(input_code)
 void mp_exch ( mp_int * a , mp_int * b )
 ```
 
-поменять два целых числа
-
-поменяйте местами элементы двух целых чисел, в тех случаях, когда вы не можете просто поменять местами pointer mp_int.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mp_exch`](../number.lm2#L3104):**
@@ -969,6 +1052,13 @@ void mp_exch ( mp_int * a , mp_int * b )
 ```lm2
 number\bigint\libtommath\exch(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+поменяйте местами элементы двух целых чисел, в тех случаях, когда вы не можете просто поменять местами pointer mp_int.
+
+</details>
 
 **Реализация C:** [bn_mp_exch.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exch.c&lang=ru#line-9)
 
@@ -979,6 +1069,8 @@ number\bigint\libtommath\exch(input_a input_b)
 
 <a id="method-capi_0fc6532b84edda47"></a>
 ## `mp_export`
+
+экспортировать двоичные данные
 
 ### Аргументы
 
@@ -995,8 +1087,6 @@ number\bigint\libtommath\exch(input_a input_b)
 ```c
 MP_DEPRECATED ( mp_pack ) mp_err mp_export ( void * rop , size_t * countp , int order , size_t size , int endian , size_t nails , const mp_int * op ) MP_WUR
 ```
-
-экспортировать двоичные данные
 
 **Нативный результат:** `MP_DEPRECATED ( mp_pack ) mp_err`.
 
@@ -1065,6 +1155,8 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b 
 <a id="method-capi_a780d15b3d001aeb"></a>
 ## `mp_expt_n`
 
+с = а**б
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1079,10 +1171,6 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_d_ex ( const mp_int * a , mp_digit b 
 mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 ```
 
-с = а**б
-
-вычислить c = a**b, используя алгоритм умножения на квадрат
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_expt_n`](../number.lm2#L1767):**
@@ -1090,6 +1178,13 @@ mp_err mp_expt_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 ```lm2
 number\bigint\libtommath\expt_n(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычислить c = a**b, используя алгоритм умножения на квадрат
+
+</details>
 
 **Реализация C:** [bn_mp_expt_n.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_expt_n.c&lang=ru#line-7)
 
@@ -1127,6 +1222,8 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b ,
 <a id="method-capi_5d958ebb15a49453"></a>
 ## `mp_exptmod`
 
+Y = G**X (мод. P)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1142,10 +1239,6 @@ MP_DEPRECATED ( mp_expt_n ) mp_err mp_expt_u32 ( const mp_int * a , uint32_t b ,
 mp_err mp_exptmod ( const mp_int * G , const mp_int * X , const mp_int * P , mp_int * Y ) MP_WUR
 ```
 
-Y = G**X (мод. P)
-
-это function оболочки, которая вызывает либо нормальную function, либо function Montgomery exptmod.  Первоначально вызов кода Монтгомери был встроен в обычную function, но это тратило много места в stack впустую (поскольку 99% времени вызова кода Монтгомери)
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_exptmod`](../number.lm2#L1928):**
@@ -1153,6 +1246,13 @@ Y = G**X (мод. P)
 ```lm2
 number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+это function оболочки, которая вызывает либо нормальную function, либо function Montgomery exptmod.  Первоначально вызов кода Монтгомери был встроен в обычную function, но это тратило много места в stack впустую (поскольку 99% времени вызова кода Монтгомери)
+
+</details>
 
 **Реализация C:** [bn_mp_exptmod.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exptmod.c&lang=ru#line-11)
 
@@ -1163,6 +1263,8 @@ number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
 
 <a id="method-capi_cf3d22fd7e46915b"></a>
 ## `mp_exteuclid`
+
+выдает такое значение, что U1*a + U2*b = U3
 
 ### Аргументы
 
@@ -1180,10 +1282,6 @@ number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
 mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int * U2 , mp_int * U3 ) MP_WUR
 ```
 
-выдает такое значение, что U1*a + U2*b = U3
-
-Расширенный евклидов алгоритм (a, b) дает a*u1 + b*u2 = u3
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_exteuclid`](../number.lm2#L2145):**
@@ -1191,6 +1289,13 @@ mp_err mp_exteuclid ( const mp_int * a , const mp_int * b , mp_int * U1 , mp_int
 ```lm2
 number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Расширенный евклидов алгоритм (a, b) дает a*u1 + b*u2 = u3
+
+</details>
 
 **Реализация C:** [bn_mp_exteuclid.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exteuclid.c&lang=ru#line-9)
 
@@ -1201,6 +1306,8 @@ number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
 
 <a id="method-capi_608cf2ee02bed00d"></a>
 ## `mp_fread`
+
+прочитать bigint из файлового stream в ASCII
 
 ### Аргументы
 
@@ -1215,8 +1322,6 @@ number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
 ```c
 mp_err mp_fread ( mp_int * a , int radix , FILE * stream ) MP_WUR
 ```
-
-прочитать bigint из файлового stream в ASCII
 
 **Нативный результат:** `mp_err`.
 
@@ -1236,6 +1341,8 @@ number\bigint\libtommath\fread(input_a input_radix input_stream)
 <a id="method-capi_426a4324c0e76b23"></a>
 ## `mp_from_sbin`
 
+чтение ячейки со знаком, обратный порядок byte, первый byte 0==положительный или 1==отрицательный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1249,8 +1356,6 @@ number\bigint\libtommath\fread(input_a input_radix input_stream)
 ```c
 mp_err mp_from_sbin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR
 ```
-
-чтение ячейки со знаком, обратный порядок byte, первый byte 0==положительный или 1==отрицательный
 
 **Нативный результат:** `mp_err`.
 
@@ -1270,6 +1375,8 @@ number\bigint\libtommath\from_sbin(input_a input_buf input_size)
 <a id="method-capi_09b55f04473abaa4"></a>
 ## `mp_from_ubin`
 
+читает unsigned array char, предполагает, что старший бит сохраняется первым [с прямым порядком байтов]
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1283,8 +1390,6 @@ number\bigint\libtommath\from_sbin(input_a input_buf input_size)
 ```c
 mp_err mp_from_ubin ( mp_int * a , const unsigned char * buf , size_t size ) MP_WUR
 ```
-
-читает unsigned array char, предполагает, что старший бит сохраняется первым [с прямым порядком байтов]
 
 **Нативный результат:** `mp_err`.
 
@@ -1336,6 +1441,8 @@ number\bigint\libtommath\fwrite(input_a input_radix input_stream)
 <a id="method-capi_957948db98088987"></a>
 ## `mp_gcd`
 
+в = (а, б)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1350,10 +1457,6 @@ number\bigint\libtommath\fwrite(input_a input_radix input_stream)
 mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
 
-в = (а, б)
-
-Наибольший общий делитель с использованием двоичного method.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_gcd`](../number.lm2#L2031):**
@@ -1361,6 +1464,13 @@ mp_err mp_gcd ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```lm2
 number\bigint\libtommath\gcd(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Наибольший общий делитель с использованием двоичного method.
+
+</details>
 
 **Реализация C:** [bn_mp_gcd.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_gcd.c&lang=ru#line-7)
 
@@ -1372,6 +1482,8 @@ number\bigint\libtommath\gcd(input_a input_b input_c)
 <a id="method-capi_32cab9aadde67e17"></a>
 ## `mp_get_bit`
 
+Проверяет bit в позиции b и возвращает MP_YES, если bit равен 1, MP_NO , если это 0, и MP_VAL в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1382,8 +1494,6 @@ number\bigint\libtommath\gcd(input_a input_b input_c)
 ```c
 MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WUR
 ```
-
-Проверяет bit в позиции b и возвращает MP_YES, если bit равен 1, MP_NO , если это 0, и MP_VAL в случае ошибки.
 
 **Нативный результат:** `MP_DEPRECATED ( s_mp_get_bit ) int`.
 
@@ -1399,6 +1509,8 @@ MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WU
 <a id="method-capi_7bb8b38fbbb2da64"></a>
 ## `mp_get_double`
 
+получить и установить дубли
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1410,8 +1522,6 @@ MP_DEPRECATED ( s_mp_get_bit ) int mp_get_bit ( const mp_int * a , int b ) MP_WU
 ```c
 double mp_get_double ( const mp_int * a ) MP_WUR
 ```
-
-получить и установить дубли
 
 **Нативный результат:** `double`.
 
@@ -1431,6 +1541,8 @@ number\bigint\libtommath\get_double(input_a)
 <a id="method-capi_e7123a0906c409f3"></a>
 ## `mp_get_i32`
 
+получить integer, установить integer и инициализировать integer (int32_t)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1442,8 +1554,6 @@ number\bigint\libtommath\get_double(input_a)
 ```c
 int32_t mp_get_i32 ( const mp_int * a ) MP_WUR
 ```
-
-получить integer, установить integer и инициализировать integer (int32_t)
 
 **Нативный результат:** `int32_t`.
 
@@ -1463,6 +1573,8 @@ number\bigint\libtommath\get_i32(input_a)
 <a id="method-capi_c9350ec5cc24ef65"></a>
 ## `mp_get_i64`
 
+получить integer, установить integer и инициализировать integer (int64_t)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1474,8 +1586,6 @@ number\bigint\libtommath\get_i32(input_a)
 ```c
 int64_t mp_get_i64 ( const mp_int * a ) MP_WUR
 ```
-
-получить integer, установить integer и инициализировать integer (int64_t)
 
 **Нативный результат:** `int64_t`.
 
@@ -1495,6 +1605,8 @@ number\bigint\libtommath\get_i64(input_a)
 <a id="method-capi_08da9e5ced56110e"></a>
 ## `mp_get_int`
 
+получить integer, установить integer и инициализировать integer (устарело)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1504,8 +1616,6 @@ number\bigint\libtommath\get_i64(input_a)
 ```c
 MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const mp_int * a ) MP_WUR
 ```
-
-получить integer, установить integer и инициализировать integer (устарело)
 
 **Нативный результат:** `MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long`.
 
@@ -1521,6 +1631,8 @@ MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const m
 <a id="method-capi_067256a088606b31"></a>
 ## `mp_get_l`
 
+получить integer, установить integer (длинное)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1532,8 +1644,6 @@ MP_DEPRECATED ( mp_get_mag_u32 / mp_get_u32 ) unsigned long mp_get_int ( const m
 ```c
 long mp_get_l ( const mp_int * a ) MP_WUR
 ```
-
-получить integer, установить integer (длинное)
 
 **Нативный результат:** `long`.
 
@@ -1553,6 +1663,8 @@ number\bigint\libtommath\get_l(input_a)
 <a id="method-capi_98c2e1e97bce49da"></a>
 ## `mp_get_ll`
 
+получить integer, установить integer (длинное длинное)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1562,8 +1674,6 @@ number\bigint\libtommath\get_l(input_a)
 ```c
 MP_DEPRECATED ( mp_get_i64 ) long long mp_get_ll ( const mp_int * a ) MP_WUR
 ```
-
-получить integer, установить integer (длинное длинное)
 
 **Нативный результат:** `MP_DEPRECATED ( mp_get_i64 ) long long`.
 
@@ -1627,6 +1737,8 @@ MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_lon
 <a id="method-capi_2981800eef7812b1"></a>
 ## `mp_get_mag_u32`
 
+получить величину
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1638,8 +1750,6 @@ MP_DEPRECATED ( mp_get_mag_u64 / mp_get_u64 ) unsigned long long mp_get_long_lon
 ```c
 uint32_t mp_get_mag_u32 ( const mp_int * a ) MP_WUR
 ```
-
-получить величину
 
 **Нативный результат:** `uint32_t`.
 
@@ -1743,6 +1853,8 @@ MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_in
 <a id="method-capi_07adb676375e08b3"></a>
 ## `mp_grow`
 
+вырастить int до заданного размера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1756,10 +1868,6 @@ MP_DEPRECATED ( mp_get_mag_u64 ) unsigned long long mp_get_mag_ull ( const mp_in
 mp_err mp_grow ( mp_int * a , int size ) MP_WUR
 ```
 
-вырастить int до заданного размера
-
-расти по мере необходимости
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_grow`](../number.lm2#L2414):**
@@ -1767,6 +1875,13 @@ mp_err mp_grow ( mp_int * a , int size ) MP_WUR
 ```lm2
 number\bigint\libtommath\grow(input_a input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+расти по мере необходимости
+
+</details>
 
 **Реализация C:** [bn_mp_grow.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_grow.c&lang=ru#line-7)
 
@@ -1777,6 +1892,8 @@ number\bigint\libtommath\grow(input_a input_size)
 
 <a id="method-capi_c6f34384de7490a4"></a>
 ## `mp_import`
+
+импортировать двоичные данные
 
 ### Аргументы
 
@@ -1794,8 +1911,6 @@ number\bigint\libtommath\grow(input_a input_size)
 MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int order , size_t size , int endian , size_t nails , const void * op ) MP_WUR
 ```
 
-импортировать двоичные данные
-
 **Нативный результат:** `MP_DEPRECATED ( mp_unpack ) mp_err`.
 
 **Форма вызова `mp_import`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
@@ -1810,6 +1925,8 @@ MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int
 <a id="method-capi_1f7658d910c8c9ee"></a>
 ## `mp_incr`
 
+Увеличьте "a" на единицу, например "a++". Меняет ввод!
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1821,8 +1938,6 @@ MP_DEPRECATED ( mp_unpack ) mp_err mp_import ( mp_int * rop , size_t count , int
 ```c
 mp_err mp_incr ( mp_int * a ) MP_WUR
 ```
-
-Увеличьте "a" на единицу, например "a++". Меняет ввод!
 
 **Нативный результат:** `mp_err`.
 
@@ -1842,6 +1957,8 @@ number\bigint\libtommath\incr(input_a)
 <a id="method-capi_cb2a6d9bbfc3fddf"></a>
 ## `mp_init`
 
+инициализировать большое число
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1854,10 +1971,6 @@ number\bigint\libtommath\incr(input_a)
 mp_err mp_init ( mp_int * a ) MP_WUR
 ```
 
-инициализировать большое число
-
-инициализировать новый mp_int
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_init`](../number.lm2#L3066):**
@@ -1865,6 +1978,13 @@ mp_err mp_init ( mp_int * a ) MP_WUR
 ```lm2
 number\bigint\libtommath\init(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+инициализировать новый mp_int
+
+</details>
 
 **Реализация C:** [bn_mp_init.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init.c&lang=ru#line-7)
 
@@ -1875,6 +1995,8 @@ number\bigint\libtommath\init(input_a)
 
 <a id="method-capi_53d36f2f4c60e9fb"></a>
 ## `mp_init_copy`
+
+инициализации и копии, a = b
 
 ### Аргументы
 
@@ -1889,10 +2011,6 @@ number\bigint\libtommath\init(input_a)
 mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR
 ```
 
-инициализации и копии, a = b
-
-создает "a", а затем копирует в него b
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_init_copy`](../number.lm2#L2600):**
@@ -1900,6 +2018,13 @@ mp_err mp_init_copy ( mp_int * a , const mp_int * b ) MP_WUR
 ```lm2
 number\bigint\libtommath\init_copy(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+создает "a", а затем копирует в него b
+
+</details>
 
 **Реализация C:** [bn_mp_init_copy.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_copy.c&lang=ru#line-7)
 
@@ -2029,6 +2154,8 @@ MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_
 <a id="method-capi_d55bf0188cd67d83"></a>
 ## `mp_init_multi`
 
+инициализировать серию argument, завершающуюся нулем
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2044,8 +2171,6 @@ MP_DEPRECATED ( mp_init_i64 ) mp_err mp_init_ll ( mp_int * a , long long b ) MP_
 mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
 ```
 
-инициализировать серию argument, завершающуюся нулем
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова `mp_init_multi`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -2060,6 +2185,8 @@ mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
 <a id="method-capi_3db1938bde4a60f0"></a>
 ## `mp_init_set`
 
+инициализировать и установить цифру
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2072,8 +2199,6 @@ mp_err mp_init_multi ( mp_int * mp , ... ) MP_NULL_TERMINATED MP_WUR
 ```c
 mp_err mp_init_set ( mp_int * a , mp_digit b ) MP_WUR
 ```
-
-инициализировать и установить цифру
 
 **Нативный результат:** `mp_err`.
 
@@ -2118,6 +2243,8 @@ MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long
 <a id="method-capi_e5ca473c67c58de4"></a>
 ## `mp_init_size`
 
+инициализировать заданное количество цифр
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2131,10 +2258,6 @@ MP_DEPRECATED ( mp_init_ul ) mp_err mp_init_set_int ( mp_int * a , unsigned long
 mp_err mp_init_size ( mp_int * a , int size ) MP_WUR
 ```
 
-инициализировать заданное количество цифр
-
-инициализировать mp_init для заданного размера
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_init_size`](../number.lm2#L2421):**
@@ -2142,6 +2265,13 @@ mp_err mp_init_size ( mp_int * a , int size ) MP_WUR
 ```lm2
 number\bigint\libtommath\init_size(input_a input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+инициализировать mp_init для заданного размера
+
+</details>
 
 **Реализация C:** [bn_mp_init_size.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_size.c&lang=ru#line-7)
 
@@ -2271,6 +2401,8 @@ MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long lo
 <a id="method-capi_2c63e5d25bbf9a8d"></a>
 ## `mp_invmod`
 
+c = 1/a (мод b)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2285,10 +2417,6 @@ MP_DEPRECATED ( mp_init_u64 ) mp_err mp_init_ull ( mp_int * a , unsigned long lo
 mp_err mp_invmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
 
-c = 1/a (мод b)
-
-hac 14.61, стр. 608
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_invmod`](../number.lm2#L2039):**
@@ -2296,6 +2424,13 @@ hac 14.61, стр. 608
 ```lm2
 number\bigint\libtommath\invmod(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+hac 14.61, стр. 608
+
+</details>
 
 **Реализация C:** [bn_mp_invmod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_invmod.c&lang=ru#line-7)
 
@@ -2306,6 +2441,8 @@ number\bigint\libtommath\invmod(input_a input_b input_c)
 
 <a id="method-capi_3cb3a209ffa2e9ec"></a>
 ## `mp_is_square`
+
+число квадратное?
 
 ### Аргументы
 
@@ -2320,10 +2457,6 @@ number\bigint\libtommath\invmod(input_a input_b input_c)
 mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR
 ```
 
-число квадратное?
-
-Сохраните ненулевое значение для возврата, если arg квадратное, и ноль, если нет.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_is_square`](../number.lm2#L2183):**
@@ -2331,6 +2464,13 @@ mp_err mp_is_square ( const mp_int * arg , mp_bool * ret ) MP_WUR
 ```lm2
 number\bigint\libtommath\is_square(input_arg input_ret)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сохраните ненулевое значение для возврата, если arg квадратное, и ноль, если нет.
+
+</details>
 
 **Реализация C:** [bn_mp_is_square.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_is_square.c&lang=ru#line-29)
 
@@ -2341,6 +2481,8 @@ number\bigint\libtommath\is_square(input_arg input_ret)
 
 <a id="method-capi_61830b6d38b9039d"></a>
 ## `mp_iseven`
+
+---> Основные манипуляции <---
 
 ### Аргументы
 
@@ -2353,8 +2495,6 @@ number\bigint\libtommath\is_square(input_arg input_ret)
 ```c
 mp_bool mp_iseven ( const mp_int * a ) MP_WUR
 ```
-
----> Основные манипуляции <---
 
 **Нативный результат:** `mp_bool`.
 
@@ -2404,6 +2544,8 @@ number\bigint\libtommath\isodd(input_a)
 <a id="method-capi_07e0ef36e514c2ef"></a>
 ## `mp_jacobi`
 
+вычисляет Якоби c = (a | n) (или Лежандра, если b простое число)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2415,8 +2557,6 @@ number\bigint\libtommath\isodd(input_a)
 ```c
 MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_int * n , int * c ) MP_WUR
 ```
-
-вычисляет Якоби c = (a | n) (или Лежандра, если b простое число)
 
 **Нативный результат:** `MP_DEPRECATED ( mp_kronecker ) mp_err`.
 
@@ -2432,6 +2572,8 @@ MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_in
 <a id="method-capi_fad1032de6d70a03"></a>
 ## `mp_kronecker`
 
+вычисляет символ Кронекера c = (a | p) (как jacobi(), но с {a,p} в Z
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2446,12 +2588,6 @@ MP_DEPRECATED ( mp_kronecker ) mp_err mp_jacobi ( const mp_int * a , const mp_in
 mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR
 ```
 
-вычисляет символ Кронекера c = (a | p) (как jacobi(), но с {a,p} в Z
-
-Символ Кронекера (a|p) Простая реализация алгоритма 1.4.10  в Анри Коэне: "A Course in Computational Algebraic Number Theory"
-
-{cohen2013course, title={Курс вычислительной алгебраической теории чисел}, автор={Коэн, Анри}, том={138}, год={2013}, издатель={Springer Science \& Business Media} }
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_kronecker`](../number.lm2#L1977):**
@@ -2459,6 +2595,15 @@ mp_err mp_kronecker ( const mp_int * a , const mp_int * p , int * c ) MP_WUR
 ```lm2
 number\bigint\libtommath\kronecker(input_a input_p input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Символ Кронекера (a|p) Простая реализация алгоритма 1.4.10  в Анри Коэне: "A Course in Computational Algebraic Number Theory"
+
+{cohen2013course, title={Курс вычислительной алгебраической теории чисел}, автор={Коэн, Анри}, том={138}, год={2013}, издатель={Springer Science \& Business Media} }
+
+</details>
 
 **Реализация C:** [bn_mp_kronecker.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_kronecker.c&lang=ru#line-20)
 
@@ -2469,6 +2614,8 @@ number\bigint\libtommath\kronecker(input_a input_p input_c)
 
 <a id="method-capi_fb359c2124716241"></a>
 ## `mp_lcm`
+
+c = [a, b] или (a*b)/(a, b)
 
 ### Аргументы
 
@@ -2484,10 +2631,6 @@ number\bigint\libtommath\kronecker(input_a input_p input_c)
 mp_err mp_lcm ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
 
-c = [a, b] или (a*b)/(a, b)
-
-вычисляет наименьшее общее кратное как |a*b|/(a, b)
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_lcm`](../number.lm2#L2047):**
@@ -2495,6 +2638,13 @@ c = [a, b] или (a*b)/(a, b)
 ```lm2
 number\bigint\libtommath\lcm(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычисляет наименьшее общее кратное как |a*b|/(a, b)
+
+</details>
 
 **Реализация C:** [bn_mp_lcm.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lcm.c&lang=ru#line-7)
 
@@ -2505,6 +2655,8 @@ number\bigint\libtommath\lcm(input_a input_b input_c)
 
 <a id="method-capi_d5b4081c9fd2e24d"></a>
 ## `mp_log_n`
+
+integer логарифм по основанию integer
 
 ### Аргументы
 
@@ -2519,8 +2671,6 @@ number\bigint\libtommath\lcm(input_a input_b input_c)
 ```c
 mp_err mp_log_n ( const mp_int * a , int base , int * c ) MP_WUR
 ```
-
-integer логарифм по основанию integer
 
 **Нативный результат:** `mp_err`.
 
@@ -2566,6 +2716,8 @@ MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base 
 <a id="method-capi_b09432b6bd8cbebd"></a>
 ## `mp_lshd`
 
+сдвиг влево на цифры "b"
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2579,10 +2731,6 @@ MP_DEPRECATED ( mp_log_n ) mp_err mp_log_u32 ( const mp_int * a , uint32_t base 
 mp_err mp_lshd ( mp_int * a , int b ) MP_WUR
 ```
 
-сдвиг влево на цифры "b"
-
-сдвиг влево на определенное количество цифр
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_lshd`](../number.lm2#L2433):**
@@ -2590,6 +2738,13 @@ mp_err mp_lshd ( mp_int * a , int b ) MP_WUR
 ```lm2
 number\bigint\libtommath\lshd(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сдвиг влево на определенное количество цифр
+
+</details>
 
 **Реализация C:** [bn_mp_lshd.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lshd.c&lang=ru#line-7)
 
@@ -2600,6 +2755,8 @@ number\bigint\libtommath\lshd(input_a input_b)
 
 <a id="method-capi_3eefdf9ddf1279f9"></a>
 ## `mp_mod`
+
+c = a mod b, 0 <= c < b
 
 ### Аргументы
 
@@ -2615,10 +2772,6 @@ number\bigint\libtommath\lshd(input_a input_b)
 mp_err mp_mod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
 
-c = a mod b, 0 <= c < b
-
-c = a mod b, 0 <= c < b, если b > 0, b < c <= 0, если b < 0
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_mod`](../number.lm2#L2055):**
@@ -2626,6 +2779,13 @@ c = a mod b, 0 <= c < b, если b > 0, b < c <= 0, если b < 0
 ```lm2
 number\bigint\libtommath\mod(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+c = a mod b, 0 <= c < b, если b > 0, b < c <= 0, если b < 0
+
+</details>
 
 **Реализация C:** [bn_mp_mod.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod.c&lang=ru#line-7)
 
@@ -2636,6 +2796,8 @@ number\bigint\libtommath\mod(input_a input_b input_c)
 
 <a id="method-capi_9134862c7215b2b2"></a>
 ## `mp_mod_2d`
+
+c = мод 2**b
 
 ### Аргументы
 
@@ -2651,10 +2813,6 @@ number\bigint\libtommath\mod(input_a input_b input_c)
 mp_err mp_mod_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
 ```
 
-c = мод 2**b
-
-вычислить значение мод. 2**b
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_mod_2d`](../number.lm2#L1775):**
@@ -2662,6 +2820,13 @@ c = мод 2**b
 ```lm2
 number\bigint\libtommath\mod_2d(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычислить значение мод. 2**b
+
+</details>
 
 **Реализация C:** [bn_mp_mod_2d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_2d.c&lang=ru#line-7)
 
@@ -2672,6 +2837,8 @@ number\bigint\libtommath\mod_2d(input_a input_b input_c)
 
 <a id="method-capi_244c199681f044b3"></a>
 ## `mp_mod_d`
+
+c = a mod b, 0 <= c < b
 
 ### Аргументы
 
@@ -2686,8 +2853,6 @@ number\bigint\libtommath\mod_2d(input_a input_b input_c)
 ```c
 mp_err mp_mod_d ( const mp_int * a , mp_digit b , mp_digit * c ) MP_WUR
 ```
-
-c = a mod b, 0 <= c < b
 
 **Нативный результат:** `mp_err`.
 
@@ -2707,6 +2872,8 @@ number\bigint\libtommath\mod_d(input_a input_b input_c)
 <a id="method-capi_266cc35cff4714bc"></a>
 ## `mp_montgomery_calc_normalization`
 
+вычисляет a = B**n mod b без деления и умножения, что полезно для нормализации чисел в системе Монтгомери.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2720,12 +2887,6 @@ number\bigint\libtommath\mod_d(input_a input_b input_c)
 mp_err mp_montgomery_calc_normalization ( mp_int * a , const mp_int * b ) MP_WUR
 ```
 
-вычисляет a = B**n mod b без деления и умножения, что полезно для нормализации чисел в системе Монтгомери.
-
-сдвигается с вычитанием, когда результат больше b.
-
-method немного модифицирован для безусловного сдвига B чуть ниже ведущего bit b.  Это экономит много прецизионного переключения передач.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_montgomery_calc_normalization`](../number.lm2#L2608):**
@@ -2733,6 +2894,15 @@ method немного модифицирован для безусловного
 ```lm2
 number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сдвигается с вычитанием, когда результат больше b.
+
+method немного модифицирован для безусловного сдвига B чуть ниже ведущего bit b.  Это экономит много прецизионного переключения передач.
+
+</details>
 
 **Реализация C:** [bn_mp_montgomery_calc_normalization.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_calc_normalization.c&lang=ru#line-12)
 
@@ -2743,6 +2913,8 @@ number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
 
 <a id="method-capi_b5f6805170af69c2"></a>
 ## `mp_montgomery_reduce`
+
+вычисляет x/R == x (mod N) с помощью сокращения Монтгомери
 
 ### Аргументы
 
@@ -2758,10 +2930,6 @@ number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
 mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_WUR
 ```
 
-вычисляет x/R == x (mod N) с помощью сокращения Монтгомери
-
-вычисляет xR**-1 == x (модуль N) с помощью сокращения Монтгомери
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_montgomery_reduce`](../number.lm2#L2644):**
@@ -2769,6 +2937,13 @@ mp_err mp_montgomery_reduce ( mp_int * x , const mp_int * n , mp_digit rho ) MP_
 ```lm2
 number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычисляет xR**-1 == x (модуль N) с помощью сокращения Монтгомери
+
+</details>
 
 **Реализация C:** [bn_mp_montgomery_reduce.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_reduce.c&lang=ru#line-7)
 
@@ -2779,6 +2954,8 @@ number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
 
 <a id="method-capi_049ed31fad62616e"></a>
 ## `mp_montgomery_setup`
+
+настраивает редукцию Монтгомери
 
 ### Аргументы
 
@@ -2793,10 +2970,6 @@ number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
 mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR
 ```
 
-настраивает редукцию Монтгомери
-
-настраивает функцию сокращения Монтгомери
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_montgomery_setup`](../number.lm2#L2219):**
@@ -2804,6 +2977,13 @@ mp_err mp_montgomery_setup ( const mp_int * n , mp_digit * rho ) MP_WUR
 ```lm2
 number\bigint\libtommath\montgomery_setup(input_n input_rho)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+настраивает функцию сокращения Монтгомери
+
+</details>
 
 **Реализация C:** [bn_mp_montgomery_setup.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_setup.c&lang=ru#line-7)
 
@@ -2814,6 +2994,8 @@ number\bigint\libtommath\montgomery_setup(input_n input_rho)
 
 <a id="method-capi_36b2e2a232e5145c"></a>
 ## `mp_mul`
+
+в = а * б
 
 ### Аргументы
 
@@ -2829,10 +3011,6 @@ number\bigint\libtommath\montgomery_setup(input_n input_rho)
 mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
 
-в = а * б
-
-умножение высокого уровня (обрабатывает знак)
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_mul`](../number.lm2#L2063):**
@@ -2840,6 +3018,13 @@ mp_err mp_mul ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```lm2
 number\bigint\libtommath\mul(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+умножение высокого уровня (обрабатывает знак)
+
+</details>
 
 **Реализация C:** [bn_mp_mul.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul.c&lang=ru#line-7)
 
@@ -2850,6 +3035,8 @@ number\bigint\libtommath\mul(input_a input_b input_c)
 
 <a id="method-capi_486af8a475fa80f7"></a>
 ## `mp_mul_2`
+
+б = а*2
 
 ### Аргументы
 
@@ -2863,8 +3050,6 @@ number\bigint\libtommath\mul(input_a input_b input_c)
 ```c
 mp_err mp_mul_2 ( const mp_int * a , mp_int * b ) MP_WUR
 ```
-
-б = а*2
 
 **Нативный результат:** `mp_err`.
 
@@ -2884,6 +3069,8 @@ number\bigint\libtommath\mul_2(input_a input_b)
 <a id="method-capi_20dda597d58ddc90"></a>
 ## `mp_mul_2d`
 
+c = a * 2**b, реализовано как c = a << b
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2898,10 +3085,6 @@ number\bigint\libtommath\mul_2(input_a input_b)
 mp_err mp_mul_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
 ```
 
-c = a * 2**b, реализовано как c = a << b
-
-сдвиг влево на определенное количество bit
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_mul_2d`](../number.lm2#L1783):**
@@ -2909,6 +3092,13 @@ c = a * 2**b, реализовано как c = a << b
 ```lm2
 number\bigint\libtommath\mul_2d(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сдвиг влево на определенное количество bit
+
+</details>
 
 **Реализация C:** [bn_mp_mul_2d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2d.c&lang=ru#line-7)
 
@@ -2919,6 +3109,8 @@ number\bigint\libtommath\mul_2d(input_a input_b input_c)
 
 <a id="method-capi_e80714d0610555ea"></a>
 ## `mp_mul_d`
+
+в = а * б
 
 ### Аргументы
 
@@ -2934,10 +3126,6 @@ number\bigint\libtommath\mul_2d(input_a input_b input_c)
 mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 ```
 
-в = а * б
-
-умножить на цифру
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_mul_d`](../number.lm2#L1867):**
@@ -2945,6 +3133,13 @@ mp_err mp_mul_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 ```lm2
 number\bigint\libtommath\mul_d(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+умножить на цифру
+
+</details>
 
 **Реализация C:** [bn_mp_mul_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_d.c&lang=ru#line-7)
 
@@ -2955,6 +3150,8 @@ number\bigint\libtommath\mul_d(input_a input_b input_c)
 
 <a id="method-capi_b3cc9f9592b75f54"></a>
 ## `mp_mulmod`
+
+d = a * b (модуль c)
 
 ### Аргументы
 
@@ -2970,8 +3167,6 @@ number\bigint\libtommath\mul_d(input_a input_b input_c)
 ```c
 mp_err mp_mulmod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
 ```
-
-d = a * b (модуль c)
 
 **Нативный результат:** `mp_err`.
 
@@ -3044,6 +3239,8 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b 
 <a id="method-capi_500cb103e5b222ac"></a>
 ## `mp_neg`
 
+б = -а
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3056,8 +3253,6 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_n_root_ex ( const mp_int * a , mp_digit b 
 ```c
 mp_err mp_neg ( const mp_int * a , mp_int * b ) MP_WUR
 ```
-
-б = -а
 
 **Нативный результат:** `mp_err`.
 
@@ -3077,6 +3272,8 @@ number\bigint\libtommath\neg(input_a input_b)
 <a id="method-capi_3681e4c001570eff"></a>
 ## `mp_or`
 
+два дополнения или
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3090,8 +3287,6 @@ number\bigint\libtommath\neg(input_a input_b)
 ```c
 mp_err mp_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
-
-два дополнения или
 
 **Нативный результат:** `mp_err`.
 
@@ -3110,6 +3305,8 @@ number\bigint\libtommath\or(input_a input_b input_c)
 
 <a id="method-capi_c27f9d4f1a89b30f"></a>
 ## `mp_pack`
+
+на основе GMP mpz_export. см. http://gmplib.org/manual/Integer-Import-and-Export.html
 
 ### Аргументы
 
@@ -3130,8 +3327,6 @@ number\bigint\libtommath\or(input_a input_b input_c)
 mp_err mp_pack ( void * rop , size_t maxcount , size_t * written , mp_order order , size_t size , mp_endian endian , size_t nails , const mp_int * op ) MP_WUR
 ```
 
-на основе GMP mpz_export. см. http://gmplib.org/manual/Integer-Import-and-Export.html
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_pack`](../number.lm2#L1692):**
@@ -3150,6 +3345,8 @@ number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order
 <a id="method-capi_83901ec919793590"></a>
 ## `mp_pack_count`
 
+упаковать двоичные данные
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3163,8 +3360,6 @@ number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order
 ```c
 size_t mp_pack_count ( const mp_int * a , size_t nails , size_t size ) MP_WUR
 ```
-
-упаковать двоичные данные
 
 **Нативный результат:** `size_t`.
 
@@ -3184,6 +3379,8 @@ number\bigint\libtommath\pack_count(input_a input_nails input_size)
 <a id="method-capi_c0a71bb2daac7a72"></a>
 ## `mp_prime_fermat`
 
+выполняет один тест Ферма "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3198,14 +3395,6 @@ number\bigint\libtommath\pack_count(input_a input_nails input_size)
 mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR
 ```
 
-выполняет один тест Ферма "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
-
-выполняет один тест Ферма.
-
-Если бы "a" было простым, то b**a == b (mod a), поскольку порядок мультипликативной подгруппы был бы phi(a) = a-1.  Это означает, что это будет то же самое, что b**(a mod (a-1)) == b**1 == b (mod a).
-
-Устанавливает результат в 1, если сравнение выполнено, или в ноль в противном случае.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_prime_fermat`](../number.lm2#L1992):**
@@ -3213,6 +3402,17 @@ mp_err mp_prime_fermat ( const mp_int * a , const mp_int * b , mp_bool * result 
 ```lm2
 number\bigint\libtommath\prime_fermat(input_a input_b input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+выполняет один тест Ферма.
+
+Если бы "a" было простым, то b**a == b (mod a), поскольку порядок мультипликативной подгруппы был бы phi(a) = a-1.  Это означает, что это будет то же самое, что b**(a mod (a-1)) == b**1 == b (mod a).
+
+Устанавливает результат в 1, если сравнение выполнено, или в ноль в противном случае.
+
+</details>
 
 **Реализация C:** [bn_mp_prime_fermat.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_fermat.c&lang=ru#line-14)
 
@@ -3223,6 +3423,8 @@ number\bigint\libtommath\prime_fermat(input_a input_b input_result)
 
 <a id="method-capi_78856e9a69c32405"></a>
 ## `mp_prime_frobenius_underwood`
+
+выполняет один тест Фробениуса "a", как описано Полом Андервудом. Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
 ### Аргументы
 
@@ -3237,12 +3439,6 @@ number\bigint\libtommath\prime_fermat(input_a input_b input_result)
 mp_err mp_prime_frobenius_underwood ( const mp_int * N , mp_bool * result ) MP_WUR
 ```
 
-выполняет один тест Фробениуса "a", как описано Полом Андервудом. Устанавливает результат 0, если составной, или 1, если вероятно простое число.
-
-уровень положительного решения (2^16)-1 = (a+4)*(2*a+5)
-TODO: Оба значения меньше N^(1/4),  пришлось бы использовать вместо a bigint, но любые числа, превышающие примерно 120, уже настолько редки, что их можно игнорировать и все еще получают достаточно псевдопростых чисел.
-Но это по-прежнему ограничение набора доступных псевдопростых чисел, что делает эту реализацию менее безопасной при автономном использовании.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_prime_frobenius_underwood`](../number.lm2#L2159):**
@@ -3250,6 +3446,15 @@ TODO: Оба значения меньше N^(1/4),  пришлось бы ис�
 ```lm2
 number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+уровень положительного решения (2^16)-1 = (a+4)*(2*a+5)
+TODO: Оба значения меньше N^(1/4),  пришлось бы использовать вместо a bigint, но любые числа, превышающие примерно 120, уже настолько редки, что их можно игнорировать и все еще получают достаточно псевдопростых чисел.
+Но это по-прежнему ограничение набора доступных псевдопростых чисел, что делает эту реализацию менее безопасной при автономном использовании.
+
+</details>
 
 **Реализация C:** [bn_mp_prime_frobenius_underwood.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_frobenius_underwood.c&lang=ru#line-26)
 
@@ -3261,6 +3466,8 @@ number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
 <a id="method-capi_3643562065c28013"></a>
 ## `mp_prime_is_divisible`
 
+result=1, если a делится на одно из первых простых чисел PRIME_SIZE
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3271,8 +3478,6 @@ number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
 ```c
 MP_DEPRECATED ( mp_prime_is_prime ) mp_err mp_prime_is_divisible ( const mp_int * a , mp_bool * result ) MP_WUR
 ```
-
-result=1, если a делится на одно из первых простых чисел PRIME_SIZE
 
 **Нативный результат:** `MP_DEPRECATED ( mp_prime_is_prime ) mp_err`.
 
@@ -3288,6 +3493,8 @@ result=1, если a делится на одно из первых просты
 <a id="method-capi_641289b3554a64c4"></a>
 ## `mp_prime_is_prime`
 
+выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3302,10 +3509,6 @@ result=1, если a делится на одно из первых просты
 mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR
 ```
 
-выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3. Также выполняет начальное сито пробного деления. Определяет, является ли "a" простым числом с вероятностью ошибки не более (1/4)**t). Во время компиляции доступны как сильный тест Лукаса-Селфриджа для завершения теста BPSW, так и отдельный тест Фробениуса. При t<0 выполняется детерминированный тест для простых чисел до 318665857834031151167461. С t<13 (abs(t)-13) дополнительные тесты с последовательными маленькими простыми числами выполняются, начиная с 43. Соответствует ли Fips 186.4, если вызывается с t, вычисленным mp_prime_rabin_miller_trials();
-
-Устанавливает результат в 1, если вероятно простое число, 0 в противном случае.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_prime_is_prime`](../number.lm2#L1752):**
@@ -3313,6 +3516,15 @@ mp_err mp_prime_is_prime ( const mp_int * a , int t , mp_bool * result ) MP_WUR
 ```lm2
 number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+выполняет t случайных раундов Миллера-Рабина на "a" дополнительно к базам 2 и 3. Также выполняет начальное сито пробного деления. Определяет, является ли "a" простым числом с вероятностью ошибки не более (1/4)**t). Во время компиляции доступны как сильный тест Лукаса-Селфриджа для завершения теста BPSW, так и отдельный тест Фробениуса. При t<0 выполняется детерминированный тест для простых чисел до 318665857834031151167461. С t<13 (abs(t)-13) дополнительные тесты с последовательными маленькими простыми числами выполняются, начиная с 43. Соответствует ли Fips 186.4, если вызывается с t, вычисленным mp_prime_rabin_miller_trials();
+
+Устанавливает результат в 1, если вероятно простое число, 0 в противном случае.
+
+</details>
 
 **Реализация C:** [bn_mp_prime_is_prime.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_is_prime.c&lang=ru#line-17)
 
@@ -3323,6 +3535,8 @@ number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
 
 <a id="method-capi_016e56216d0bc901"></a>
 ## `mp_prime_miller_rabin`
+
+выполняет один тест Миллера-Рабина "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
 ### Аргументы
 
@@ -3338,13 +3552,6 @@ number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
 mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * result ) MP_WUR
 ```
 
-выполняет один тест Миллера-Рабина "a" с использованием базы "b". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
-
-Тест Миллера-Рабина от "a" до основания "b", как описано в HAC, стр. 139 Алгоритм 4.24
-
-Устанавливает результат 0, если он определенно составной, или 1, если он, вероятно, простой.
-В случайном порядке вероятность ошибки не превышает 1/4 , а зачастую и намного ниже.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_prime_miller_rabin`](../number.lm2#L2000):**
@@ -3352,6 +3559,16 @@ mp_err mp_prime_miller_rabin ( const mp_int * a , const mp_int * b , mp_bool * r
 ```lm2
 number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Тест Миллера-Рабина от "a" до основания "b", как описано в HAC, стр. 139 Алгоритм 4.24
+
+Устанавливает результат 0, если он определенно составной, или 1, если он, вероятно, простой.
+В случайном порядке вероятность ошибки не превышает 1/4 , а зачастую и намного ниже.
+
+</details>
 
 **Реализация C:** [bn_mp_prime_miller_rabin.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_miller_rabin.c&lang=ru#line-13)
 
@@ -3362,6 +3579,8 @@ number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
 
 <a id="method-capi_1b4d6b38da939111"></a>
 ## `mp_prime_next_prime`
+
+находит следующее простое число после числа "a", используя "t" испытания Миллера-Рабина.
 
 ### Аргументы
 
@@ -3377,10 +3596,6 @@ number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
 mp_err mp_prime_next_prime ( mp_int * a , int t , int bbs_style ) MP_WUR
 ```
 
-находит следующее простое число после числа "a", используя "t" испытания Миллера-Рабина.
-
-bbs_style = 1  означает, что штрих должен соответствовать модулю 3 4.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_prime_next_prime`](../number.lm2#L2510):**
@@ -3388,6 +3603,13 @@ bbs_style = 1  означает, что штрих должен соответс
 ```lm2
 number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+bbs_style = 1  означает, что штрих должен соответствовать модулю 3 4.
+
+</details>
 
 **Реализация C:** [bn_mp_prime_next_prime.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_next_prime.c&lang=ru#line-11)
 
@@ -3398,6 +3620,8 @@ number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
 
 <a id="method-capi_b86a2b9115a978ef"></a>
 ## `mp_prime_rabin_miller_trials`
+
+Это дает [для заданного размера bit] необходимое количество попыток, при котором Миллер-Рабин дает вероятность отказа ниже, чем 2^-96.
 
 ### Аргументы
 
@@ -3410,10 +3634,6 @@ number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
 ```c
 int mp_prime_rabin_miller_trials ( int size ) MP_WUR
 ```
-
-Это дает [для заданного размера bit] необходимое количество попыток, при котором Миллер-Рабин дает вероятность отказа ниже, чем 2^-96.
-
-возвращает количество попыток RM, необходимых для заданного размера bit.
 
 **Нативный результат:** `int`.
 
@@ -3430,6 +3650,13 @@ number\bigint\libtommath\prime_rabin_miller_trials(2048)
 ```lm2
 number\bigint\libtommath\prime_rabin_miller_trials(input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+возвращает количество попыток RM, необходимых для заданного размера bit.
+
+</details>
 
 **Реализация C:** [bn_mp_prime_rabin_miller_trials.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rabin_miller_trials.c&lang=ru#line-32)
 
@@ -3474,6 +3701,8 @@ number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
 <a id="method-capi_0363f1f66d54e477"></a>
 ## `mp_prime_random_ex`
 
+создает действительно случайное простое число заданного размера (в bit),
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3489,7 +3718,12 @@ number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
 MP_DEPRECATED ( mp_prime_rand ) mp_err mp_prime_random_ex ( mp_int * a , int t , int size , int flags , private_mp_prime_callback cb , void * dat ) MP_WUR
 ```
 
-создает действительно случайное простое число заданного размера (в bit),
+**Нативный результат:** `MP_DEPRECATED ( mp_prime_rand ) mp_err`.
+
+**Форма вызова `mp_prime_random_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 flag следующие:
 
@@ -3499,9 +3733,7 @@ MP_PRIME_2MSB_ON  -  сделать второй старший bit единиц
 
 Вам необходимо предоставить callback, который заполняет buffer случайными byte.  "dat" — это parameter, который вы можете передать callback (например, состояние или что-то в этом роде).  Эта function сама не использует "dat", поэтому она может быть NULL.
 
-**Нативный результат:** `MP_DEPRECATED ( mp_prime_rand ) mp_err`.
-
-**Форма вызова `mp_prime_random_ex`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+</details>
 
 **Реализация C:** [bn_deprecated.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_deprecated.c&lang=ru#line-28)
 
@@ -3512,6 +3744,8 @@ MP_PRIME_2MSB_ON  -  сделать второй старший bit единиц
 
 <a id="method-capi_97f5ed29ae1080d9"></a>
 ## `mp_prime_strong_lucas_selfridge`
+
+выполняет один сильный тест Лукаса-Селфриджа "a". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
 ### Аргументы
 
@@ -3525,8 +3759,6 @@ MP_PRIME_2MSB_ON  -  сделать второй старший bit единиц
 ```c
 mp_err mp_prime_strong_lucas_selfridge ( const mp_int * a , mp_bool * result ) MP_WUR
 ```
-
-выполняет один сильный тест Лукаса-Селфриджа "a". Устанавливает результат 0, если составной, или 1, если вероятно простое число.
 
 **Нативный результат:** `mp_err`.
 
@@ -3546,6 +3778,8 @@ number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
 <a id="method-capi_ec510dbc03221436"></a>
 ## `mp_radix_size`
 
+возвращает размер представления ASCII
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3559,8 +3793,6 @@ number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
 ```c
 mp_err mp_radix_size ( const mp_int * a , int radix , int * size ) MP_WUR
 ```
-
-возвращает размер представления ASCII
 
 **Нативный результат:** `mp_err`.
 
@@ -3580,6 +3812,8 @@ number\bigint\libtommath\radix_size(input_a input_radix input_size)
 <a id="method-capi_3214e93c519f4119"></a>
 ## `mp_rand`
 
+создает псевдослучайный mp_int заданного размера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3592,8 +3826,6 @@ number\bigint\libtommath\radix_size(input_a input_radix input_size)
 ```c
 mp_err mp_rand ( mp_int * a , int digits ) MP_WUR
 ```
-
-создает псевдослучайный mp_int заданного размера
 
 **Нативный результат:** `mp_err`.
 
@@ -3613,6 +3845,8 @@ number\bigint\libtommath\rand(input_a input_digits)
 <a id="method-capi_5b82b6295ee2ce15"></a>
 ## `mp_rand_digit`
 
+создает псевдослучайный маленький int заданного размера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3622,8 +3856,6 @@ number\bigint\libtommath\rand(input_a input_digits)
 ```c
 MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
 ```
-
-создает псевдослучайный маленький int заданного размера
 
 **Нативный результат:** `MP_DEPRECATED ( mp_rand ) mp_err`.
 
@@ -3639,6 +3871,8 @@ MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
 <a id="method-capi_12ca1caf1f2a83a0"></a>
 ## `mp_rand_source`
 
+использовать собственный источник случайных данных вместо источника, предоставленного платформой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3648,8 +3882,6 @@ MP_DEPRECATED ( mp_rand ) mp_err mp_rand_digit ( mp_digit * r ) MP_WUR
 ```c
 void mp_rand_source ( mp_err ( * source ) ( void * out , size_t size ) )
 ```
-
-использовать собственный источник случайных данных вместо источника, предоставленного платформой
 
 **Нативный результат:** `void`.
 
@@ -3682,6 +3914,8 @@ if: hasItem
 <a id="method-capi_1d401281a99d3c40"></a>
 ## `mp_read_radix`
 
+прочитать string [ASCII] в заданном основании
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3695,8 +3929,6 @@ if: hasItem
 ```c
 mp_err mp_read_radix ( mp_int * a , const char * str , int radix ) MP_WUR
 ```
-
-прочитать string [ASCII] в заданном основании
 
 **Нативный результат:** `mp_err`.
 
@@ -3768,6 +4000,8 @@ MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const 
 <a id="method-capi_5e685ac402914bfd"></a>
 ## `mp_reduce`
 
+Сокращение Барретта: вычисляет a (mod b) с заранее вычисленным значением c.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3782,13 +4016,6 @@ MP_DEPRECATED ( mp_from_ubin ) mp_err mp_read_unsigned_bin ( mp_int * a , const 
 mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR
 ```
 
-Сокращение Барретта: вычисляет a (mod b) с заранее вычисленным значением c.
-
-Предполагается, что 0 < x <= m*m, обратите внимание, что если 0 > x > -(m*m), то вы можете просто вычислить сокращение как -1 * mp_reduce(mp_abs(x)) [псевдокод].
-
-уменьшает x по модулю m, предполагает 0 < x < m**2, mu предварительно вычисляется с помощью mp_reduce_setup.
-Из HAC стр. 604 Алгоритм 14.42
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_reduce`](../number.lm2#L2687):**
@@ -3796,6 +4023,16 @@ mp_err mp_reduce ( mp_int * x , const mp_int * m , const mp_int * mu ) MP_WUR
 ```lm2
 number\bigint\libtommath\reduce(input_x input_m input_mu)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Предполагается, что 0 < x <= m*m, обратите внимание, что если 0 > x > -(m*m), то вы можете просто вычислить сокращение как -1 * mp_reduce(mp_abs(x)) [псевдокод].
+
+уменьшает x по модулю m, предполагает 0 < x < m**2, mu предварительно вычисляется с помощью mp_reduce_setup.
+Из HAC стр. 604 Алгоритм 14.42
+
+</details>
 
 **Реализация C:** [bn_mp_reduce.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce.c&lang=ru#line-10)
 
@@ -3806,6 +4043,8 @@ number\bigint\libtommath\reduce(input_x input_m input_mu)
 
 <a id="method-capi_d8f07865e7540aba"></a>
 ## `mp_reduce_2k`
+
+уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
 ### Аргументы
 
@@ -3821,10 +4060,6 @@ number\bigint\libtommath\reduce(input_x input_m input_mu)
 mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR
 ```
 
-уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
-
-уменьшает по модулю n, где n имеет вид 2**p - d
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_reduce_2k`](../number.lm2#L2630):**
@@ -3832,6 +4067,13 @@ mp_err mp_reduce_2k ( mp_int * a , const mp_int * n , mp_digit d ) MP_WUR
 ```lm2
 number\bigint\libtommath\reduce_2k(input_a input_n input_d)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+уменьшает по модулю n, где n имеет вид 2**p - d
+
+</details>
 
 **Реализация C:** [bn_mp_reduce_2k.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k.c&lang=ru#line-7)
 
@@ -3842,6 +4084,8 @@ number\bigint\libtommath\reduce_2k(input_a input_n input_d)
 
 <a id="method-capi_a7c481b0834a2316"></a>
 ## `mp_reduce_2k_l`
+
+уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
 
 ### Аргументы
 
@@ -3857,10 +4101,6 @@ number\bigint\libtommath\reduce_2k(input_a input_n input_d)
 mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WUR
 ```
 
-уменьшает a по модулю b, где b имеет вид 2**p - k [0 <= a]
-
-уменьшает по модулю n, где n имеет вид 2**p - d. Это отличается от reduce_2k, поскольку "d" может быть больше одной цифры.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_reduce_2k_l`](../number.lm2#L2673):**
@@ -3868,6 +4108,13 @@ mp_err mp_reduce_2k_l ( mp_int * a , const mp_int * n , const mp_int * d ) MP_WU
 ```lm2
 number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+уменьшает по модулю n, где n имеет вид 2**p - d. Это отличается от reduce_2k, поскольку "d" может быть больше одной цифры.
+
+</details>
 
 **Реализация C:** [bn_mp_reduce_2k_l.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_l.c&lang=ru#line-10)
 
@@ -3878,6 +4125,8 @@ number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
 
 <a id="method-capi_6feb6fffda545ecc"></a>
 ## `mp_reduce_2k_setup`
+
+определяет значение k для уменьшения на 2k
 
 ### Аргументы
 
@@ -3892,10 +4141,6 @@ number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
 mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR
 ```
 
-определяет значение k для уменьшения на 2k
-
-определяет значение настройки
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_reduce_2k_setup`](../number.lm2#L2196):**
@@ -3903,6 +4148,13 @@ mp_err mp_reduce_2k_setup ( const mp_int * a , mp_digit * d ) MP_WUR
 ```lm2
 number\bigint\libtommath\reduce_2k_setup(input_a input_d)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+определяет значение настройки
+
+</details>
 
 **Реализация C:** [bn_mp_reduce_2k_setup.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup.c&lang=ru#line-7)
 
@@ -3913,6 +4165,8 @@ number\bigint\libtommath\reduce_2k_setup(input_a input_d)
 
 <a id="method-capi_2870094ed61a8b14"></a>
 ## `mp_reduce_2k_setup_l`
+
+определяет значение k для уменьшения на 2k
 
 ### Аргументы
 
@@ -3927,10 +4181,6 @@ number\bigint\libtommath\reduce_2k_setup(input_a input_d)
 mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR
 ```
 
-определяет значение k для уменьшения на 2k
-
-определяет значение настройки
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_reduce_2k_setup_l`](../number.lm2#L2286):**
@@ -3938,6 +4188,13 @@ mp_err mp_reduce_2k_setup_l ( const mp_int * a , mp_int * d ) MP_WUR
 ```lm2
 number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+определяет значение настройки
+
+</details>
 
 **Реализация C:** [bn_mp_reduce_2k_setup_l.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup_l.c&lang=ru#line-7)
 
@@ -3948,6 +4205,8 @@ number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
 
 <a id="method-capi_f6114f046903487d"></a>
 ## `mp_reduce_is_2k`
+
+возвращает true, если a можно уменьшить с помощью mp_reduce_2k
 
 ### Аргументы
 
@@ -3961,10 +4220,6 @@ number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
 mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR
 ```
 
-возвращает true, если a можно уменьшить с помощью mp_reduce_2k
-
-определяет, можно ли использовать mp_reduce_2k
-
 **Нативный результат:** `mp_bool`.
 
 **Форма вызова [`mp_reduce_is_2k`](../number.lm2#L2974):**
@@ -3972,6 +4227,13 @@ mp_bool mp_reduce_is_2k ( const mp_int * a ) MP_WUR
 ```lm2
 number\bigint\libtommath\reduce_is_2k(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+определяет, можно ли использовать mp_reduce_2k
+
+</details>
 
 **Реализация C:** [bn_mp_reduce_is_2k.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k.c&lang=ru#line-7)
 
@@ -3982,6 +4244,8 @@ number\bigint\libtommath\reduce_is_2k(input_a)
 
 <a id="method-capi_ddf698368aa81c27"></a>
 ## `mp_reduce_is_2k_l`
+
+возвращает true, если a можно уменьшить с помощью mp_reduce_2k_l
 
 ### Аргументы
 
@@ -3995,10 +4259,6 @@ number\bigint\libtommath\reduce_is_2k(input_a)
 mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR
 ```
 
-возвращает true, если a можно уменьшить с помощью mp_reduce_2k_l
-
-определяет, можно ли использовать reduce_2k_l
-
 **Нативный результат:** `mp_bool`.
 
 **Форма вызова [`mp_reduce_is_2k_l`](../number.lm2#L2980):**
@@ -4006,6 +4266,13 @@ mp_bool mp_reduce_is_2k_l ( const mp_int * a ) MP_WUR
 ```lm2
 number\bigint\libtommath\reduce_is_2k_l(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+определяет, можно ли использовать reduce_2k_l
+
+</details>
 
 **Реализация C:** [bn_mp_reduce_is_2k_l.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k_l.c&lang=ru#line-7)
 
@@ -4016,6 +4283,8 @@ number\bigint\libtommath\reduce_is_2k_l(input_a)
 
 <a id="method-capi_cb1c0ff43043e897"></a>
 ## `mp_reduce_setup`
+
+используется для настройки уменьшения Барретта для данного модуля b
 
 ### Аргументы
 
@@ -4030,10 +4299,6 @@ number\bigint\libtommath\reduce_is_2k_l(input_a)
 mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR
 ```
 
-используется для настройки уменьшения Барретта для данного модуля b
-
-предварительно рассчитать значение, необходимое для уменьшения Барретта. Для данного модуля "b" рассчитывается значение, необходимое в "a".
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_reduce_setup`](../number.lm2#L2615):**
@@ -4041,6 +4306,13 @@ mp_err mp_reduce_setup ( mp_int * a , const mp_int * b ) MP_WUR
 ```lm2
 number\bigint\libtommath\reduce_setup(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предварительно рассчитать значение, необходимое для уменьшения Барретта. Для данного модуля "b" рассчитывается значение, необходимое в "a".
+
+</details>
 
 **Реализация C:** [bn_mp_reduce_setup.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_setup.c&lang=ru#line-9)
 
@@ -4051,6 +4323,8 @@ number\bigint\libtommath\reduce_setup(input_a input_b)
 
 <a id="method-capi_30716cd3a5c41069"></a>
 ## `mp_root_n`
+
+находит один из корней b-й степени a, такой что |c|**b <= |a|
 
 ### Аргументы
 
@@ -4066,7 +4340,16 @@ number\bigint\libtommath\reduce_setup(input_a input_b)
 mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 ```
 
-находит один из корней b-й степени a, такой что |c|**b <= |a|
+**Нативный результат:** `mp_err`.
+
+**Форма вызова [`mp_root_n`](../number.lm2#L1791):**
+
+```lm2
+number\bigint\libtommath\root_n(input_a input_b input_c)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 возвращает ошибку, если a < 0 и b четное
 
@@ -4076,13 +4359,7 @@ mp_err mp_root_n ( const mp_int * a , int b , mp_int * c ) MP_WUR
 
 Этот алгоритм использует аппроксимацию Ньютона x[i+1] = x[i] - f(x[i])/f'(x[i]), которая находит корень за время log(N), где каждый шаг включает в себя справедливый bit.
 
-**Нативный результат:** `mp_err`.
-
-**Форма вызова [`mp_root_n`](../number.lm2#L1791):**
-
-```lm2
-number\bigint\libtommath\root_n(input_a input_b input_c)
-```
+</details>
 
 **Реализация C:** [bn_mp_root_n.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_root_n.c&lang=ru#line-15)
 
@@ -4120,6 +4397,8 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b ,
 <a id="method-capi_ec89ea52dda71902"></a>
 ## `mp_rshd`
 
+сдвиг вправо на цифры "b"
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4131,10 +4410,6 @@ MP_DEPRECATED ( mp_root_n ) mp_err mp_root_u32 ( const mp_int * a , uint32_t b ,
 void mp_rshd ( mp_int * a , int b )
 ```
 
-сдвиг вправо на цифры "b"
-
-сдвиг вправо на определенное количество цифр
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mp_rshd`](../number.lm2#L2451):**
@@ -4142,6 +4417,13 @@ void mp_rshd ( mp_int * a , int b )
 ```lm2
 number\bigint\libtommath\rshd(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сдвиг вправо на определенное количество цифр
+
+</details>
 
 **Реализация C:** [bn_mp_rshd.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rshd.c&lang=ru#line-7)
 
@@ -4152,6 +4434,8 @@ number\bigint\libtommath\rshd(input_a input_b)
 
 <a id="method-capi_64f7b3ffed7be063"></a>
 ## `mp_sbin_size`
+
+получить размер подписанного эквивалента
 
 ### Аргументы
 
@@ -4164,8 +4448,6 @@ number\bigint\libtommath\rshd(input_a input_b)
 ```c
 size_t mp_sbin_size ( const mp_int * a ) MP_WUR
 ```
-
-получить размер подписанного эквивалента
 
 **Нативный результат:** `size_t`.
 
@@ -4197,6 +4479,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_23260085fb192654"></a>
 ## `mp_set`
 
+устанавливается на одну unsigned цифру, до MP_DIGIT_MAX
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4208,10 +4492,6 @@ int: atLeast16 measured >= 16
 void mp_set ( mp_int * a , mp_digit b )
 ```
 
-устанавливается на одну unsigned цифру, до MP_DIGIT_MAX
-
-установить на цифру
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mp_set`](../number.lm2#L2587):**
@@ -4219,6 +4499,13 @@ void mp_set ( mp_int * a , mp_digit b )
 ```lm2
 number\bigint\libtommath\set(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+установить на цифру
+
+</details>
 
 **Реализация C:** [bn_mp_set.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set.c&lang=ru#line-7)
 
@@ -4448,6 +4735,8 @@ MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned lon
 <a id="method-capi_29c46e11ec87e5ad"></a>
 ## `mp_set_u32`
 
+получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint32_t)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4458,8 +4747,6 @@ MP_DEPRECATED ( mp_set_ull ) mp_err mp_set_long_long ( mp_int * a , unsigned lon
 ```c
 void mp_set_u32 ( mp_int * a , uint32_t b )
 ```
-
-получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint32_t)
 
 **Нативный результат:** `void`.
 
@@ -4479,6 +4766,8 @@ number\bigint\libtommath\set_u32(input_a input_b)
 <a id="method-capi_1cb43a1015d00d1c"></a>
 ## `mp_set_u64`
 
+получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint64_t)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4489,8 +4778,6 @@ number\bigint\libtommath\set_u32(input_a input_b)
 ```c
 void mp_set_u64 ( mp_int * a , uint64_t b )
 ```
-
-получить integer, установить integer и инициализировать integer, ведет себя как дополнение к двум отрицательным числам (uint64_t)
 
 **Нативный результат:** `void`.
 
@@ -4510,6 +4797,8 @@ number\bigint\libtommath\set_u64(input_a input_b)
 <a id="method-capi_a775c3d9381ff682"></a>
 ## `mp_set_ul`
 
+получить integer, установить integer (длинное без знака)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4520,8 +4809,6 @@ number\bigint\libtommath\set_u64(input_a input_b)
 ```c
 void mp_set_ul ( mp_int * a , unsigned long b )
 ```
-
-получить integer, установить integer (длинное без знака)
 
 **Нативный результат:** `void`.
 
@@ -4541,6 +4828,8 @@ number\bigint\libtommath\set_ul(input_a input_b)
 <a id="method-capi_65d0c1ad7749ee64"></a>
 ## `mp_set_ull`
 
+получить integer, установить integer (длинное без знака)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4551,8 +4840,6 @@ number\bigint\libtommath\set_ul(input_a input_b)
 ```c
 MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b )
 ```
-
-получить integer, установить integer (длинное без знака)
 
 **Нативный результат:** `MP_DEPRECATED ( mp_set_u64 ) void`.
 
@@ -4568,6 +4855,8 @@ MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b
 <a id="method-capi_f818a2efc282cd70"></a>
 ## `mp_shrink`
 
+для бигнума требуется термоусадочный плунжер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4580,10 +4869,6 @@ MP_DEPRECATED ( mp_set_u64 ) void mp_set_ull ( mp_int * a , unsigned long long b
 mp_err mp_shrink ( mp_int * a ) MP_WUR
 ```
 
-для бигнума требуется термоусадочный плунжер
-
-уменьшить величину
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_shrink`](../number.lm2#L3072):**
@@ -4591,6 +4876,13 @@ mp_err mp_shrink ( mp_int * a ) MP_WUR
 ```lm2
 number\bigint\libtommath\shrink(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+уменьшить величину
+
+</details>
 
 **Реализация C:** [bn_mp_shrink.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_shrink.c&lang=ru#line-7)
 
@@ -4626,6 +4918,8 @@ MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WU
 <a id="method-capi_ef0347ba0b973f26"></a>
 ## `mp_signed_rsh`
 
+сдвиг вправо на определенное количество bit с расширением знака
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4639,8 +4933,6 @@ MP_DEPRECATED ( mp_sbin_size ) int mp_signed_bin_size ( const mp_int * a ) MP_WU
 ```c
 mp_err mp_signed_rsh ( const mp_int * a , int b , mp_int * c ) MP_WUR
 ```
-
-сдвиг вправо на определенное количество bit с расширением знака
 
 **Нативный результат:** `mp_err`.
 
@@ -4660,6 +4952,8 @@ number\bigint\libtommath\signed_rsh(input_a input_b input_c)
 <a id="method-capi_29d19bbe125cfcf4"></a>
 ## `mp_sqr`
 
+б = а*а
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4673,10 +4967,6 @@ number\bigint\libtommath\signed_rsh(input_a input_b input_c)
 mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR
 ```
 
-б = а*а
-
-вычисляет b = a*a
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_sqr`](../number.lm2#L2274):**
@@ -4684,6 +4974,13 @@ mp_err mp_sqr ( const mp_int * a , mp_int * b ) MP_WUR
 ```lm2
 number\bigint\libtommath\sqr(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычисляет b = a*a
+
+</details>
 
 **Реализация C:** [bn_mp_sqr.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqr.c&lang=ru#line-7)
 
@@ -4694,6 +4991,8 @@ number\bigint\libtommath\sqr(input_a input_b)
 
 <a id="method-capi_0f563d79693cd2c7"></a>
 ## `mp_sqrmod`
+
+с = а * а (мод b)
 
 ### Аргументы
 
@@ -4708,8 +5007,6 @@ number\bigint\libtommath\sqr(input_a input_b)
 ```c
 mp_err mp_sqrmod ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
-
-с = а * а (мод b)
 
 **Нативный результат:** `mp_err`.
 
@@ -4729,6 +5026,8 @@ number\bigint\libtommath\sqrmod(input_a input_b input_c)
 <a id="method-capi_3961f3d228006c26"></a>
 ## `mp_sqrt`
 
+специальный алгоритм sqrt
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4742,10 +5041,6 @@ number\bigint\libtommath\sqrmod(input_a input_b input_c)
 mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR
 ```
 
-специальный алгоритм sqrt
-
-эта function менее универсальна, чем mp_n_root, проще и быстрее.
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_sqrt`](../number.lm2#L2298):**
@@ -4753,6 +5048,13 @@ mp_err mp_sqrt ( const mp_int * arg , mp_int * ret ) MP_WUR
 ```lm2
 number\bigint\libtommath\sqrt(input_arg input_ret)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+эта function менее универсальна, чем mp_n_root, проще и быстрее.
+
+</details>
 
 **Реализация C:** [bn_mp_sqrt.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrt.c&lang=ru#line-7)
 
@@ -4763,6 +5065,8 @@ number\bigint\libtommath\sqrt(input_arg input_ret)
 
 <a id="method-capi_20dde80af74fdca1"></a>
 ## `mp_sqrtmod_prime`
+
+специальный sqrt (мод прайм)
 
 ### Аргументы
 
@@ -4778,11 +5082,6 @@ number\bigint\libtommath\sqrt(input_arg input_ret)
 mp_err mp_sqrtmod_prime ( const mp_int * n , const mp_int * prime , mp_int * ret ) MP_WUR
 ```
 
-специальный sqrt (мод прайм)
-
-Алгоритм Тонелли-Шанкса https://en.wikipedia.org/wiki/Tonelli%E2%80%93Shanks_algorithm
-https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_sqrtmod_prime`](../number.lm2#L2109):**
@@ -4790,6 +5089,14 @@ https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
 ```lm2
 number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Алгоритм Тонелли-Шанкса https://en.wikipedia.org/wiki/Tonelli%E2%80%93Shanks_algorithm
+https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
+
+</details>
 
 **Реализация C:** [bn_mp_sqrtmod_prime.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrtmod_prime.c&lang=ru#line-12)
 
@@ -4800,6 +5107,8 @@ number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
 
 <a id="method-capi_bd98e352b1f932dd"></a>
 ## `mp_sub`
+
+в = а - б
 
 ### Аргументы
 
@@ -4815,10 +5124,6 @@ number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
 mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
 
-в = а - б
-
-вычитание высокого уровня (обрабатывает знаки)
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_sub`](../number.lm2#L2087):**
@@ -4826,6 +5131,13 @@ mp_err mp_sub ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```lm2
 number\bigint\libtommath\sub(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычитание высокого уровня (обрабатывает знаки)
+
+</details>
 
 **Реализация C:** [bn_mp_sub.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub.c&lang=ru#line-7)
 
@@ -4836,6 +5148,8 @@ number\bigint\libtommath\sub(input_a input_b input_c)
 
 <a id="method-capi_7d7b4366cdb86145"></a>
 ## `mp_sub_d`
+
+в = а - б
 
 ### Аргументы
 
@@ -4851,10 +5165,6 @@ number\bigint\libtommath\sub(input_a input_b input_c)
 mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 ```
 
-в = а - б
-
-вычитание одной цифры
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_sub_d`](../number.lm2#L1875):**
@@ -4862,6 +5172,13 @@ mp_err mp_sub_d ( const mp_int * a , mp_digit b , mp_int * c ) MP_WUR
 ```lm2
 number\bigint\libtommath\sub_d(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычитание одной цифры
+
+</details>
 
 **Реализация C:** [bn_mp_sub_d.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub_d.c&lang=ru#line-7)
 
@@ -4872,6 +5189,8 @@ number\bigint\libtommath\sub_d(input_a input_b input_c)
 
 <a id="method-capi_4840fb75a07decef"></a>
 ## `mp_submod`
+
+d = a - b (по модулю c)
 
 ### Аргументы
 
@@ -4887,8 +5206,6 @@ number\bigint\libtommath\sub_d(input_a input_b input_c)
 ```c
 mp_err mp_submod ( const mp_int * a , const mp_int * b , const mp_int * c , mp_int * d ) MP_WUR
 ```
-
-d = a - b (по модулю c)
 
 **Нативный результат:** `mp_err`.
 
@@ -4908,6 +5225,8 @@ number\bigint\libtommath\submod(input_a input_b input_c input_d)
 <a id="method-capi_2b330026a0a322c8"></a>
 ## `mp_tc_and`
 
+c = a AND b (двоичное дополнение)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4919,8 +5238,6 @@ number\bigint\libtommath\submod(input_a input_b input_c input_d)
 ```c
 MP_DEPRECATED ( mp_and ) mp_err mp_tc_and ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
-
-c = a AND b (двоичное дополнение)
 
 **Нативный результат:** `MP_DEPRECATED ( mp_and ) mp_err`.
 
@@ -4936,6 +5253,8 @@ c = a AND b (двоичное дополнение)
 <a id="method-capi_29a3ec7f5530c3d9"></a>
 ## `mp_tc_div_2d`
 
+сдвиг вправо с расширением знака
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4947,8 +5266,6 @@ c = a AND b (двоичное дополнение)
 ```c
 MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b , mp_int * c ) MP_WUR
 ```
-
-сдвиг вправо с расширением знака
 
 **Нативный результат:** `MP_DEPRECATED ( mp_signed_rsh ) mp_err`.
 
@@ -4964,6 +5281,8 @@ MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b ,
 <a id="method-capi_9b41d7077a18fb99"></a>
 ## `mp_tc_or`
 
+c = a OR b (двоичное дополнение)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4975,8 +5294,6 @@ MP_DEPRECATED ( mp_signed_rsh ) mp_err mp_tc_div_2d ( const mp_int * a , int b ,
 ```c
 MP_DEPRECATED ( mp_or ) mp_err mp_tc_or ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
-
-c = a OR b (двоичное дополнение)
 
 **Нативный результат:** `MP_DEPRECATED ( mp_or ) mp_err`.
 
@@ -4992,6 +5309,8 @@ c = a OR b (двоичное дополнение)
 <a id="method-capi_daec448a93946ab0"></a>
 ## `mp_tc_xor`
 
+c = a XOR b (двоичное дополнение)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5003,8 +5322,6 @@ c = a OR b (двоичное дополнение)
 ```c
 MP_DEPRECATED ( mp_xor ) mp_err mp_tc_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
-
-c = a XOR b (двоичное дополнение)
 
 **Нативный результат:** `MP_DEPRECATED ( mp_xor ) mp_err`.
 
@@ -5019,6 +5336,8 @@ c = a XOR b (двоичное дополнение)
 
 <a id="method-capi_5692dd8af0803e2d"></a>
 ## `mp_to_radix`
+
+хранит большое число в виде string ASCII в заданном основании (2..64)
 
 ### Аргументы
 
@@ -5036,10 +5355,6 @@ c = a XOR b (двоичное дополнение)
 mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * written , int radix ) MP_WUR
 ```
 
-хранит большое число в виде string ASCII в заданном основании (2..64)
-
-Хранит до символов "size - 1" и всегда byte NULL, помещает количество записанных символов, включая '\0', в "written".
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_to_radix`](../number.lm2#L1911):**
@@ -5047,6 +5362,13 @@ mp_err mp_to_radix ( const mp_int * a , char * str , size_t maxlen , size_t * wr
 ```lm2
 number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Хранит до символов "size - 1" и всегда byte NULL, помещает количество записанных символов, включая '\0', в "written".
+
+</details>
 
 **Реализация C:** [bn_mp_to_radix.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_radix.c&lang=ru#line-11)
 
@@ -5057,6 +5379,8 @@ number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written i
 
 <a id="method-capi_2cdda95ed214c5bb"></a>
 ## `mp_to_sbin`
+
+хранить в подписанном format [big endian]
 
 ### Аргументы
 
@@ -5072,8 +5396,6 @@ number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written i
 ```c
 mp_err mp_to_sbin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR
 ```
-
-хранить в подписанном format [big endian]
 
 **Нативный результат:** `mp_err`.
 
@@ -5144,6 +5466,8 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsi
 <a id="method-capi_1bfed8adc91a5f78"></a>
 ## `mp_to_ubin`
 
+хранить в unsigned format [с прямым порядком байтов]
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5158,8 +5482,6 @@ MP_DEPRECATED ( mp_to_sbin ) mp_err mp_to_signed_bin_n ( const mp_int * a , unsi
 ```c
 mp_err mp_to_ubin ( const mp_int * a , unsigned char * buf , size_t maxlen , size_t * written ) MP_WUR
 ```
-
-хранить в unsigned format [с прямым порядком байтов]
 
 **Нативный результат:** `mp_err`.
 
@@ -5283,6 +5605,8 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * st
 <a id="method-capi_626bb659695a1e30"></a>
 ## `mp_ubin_size`
 
+получить размер unsigned эквивалента
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5294,8 +5618,6 @@ MP_DEPRECATED ( mp_to_radix ) mp_err mp_toradix_n ( const mp_int * a , char * st
 ```c
 size_t mp_ubin_size ( const mp_int * a ) MP_WUR
 ```
-
-получить размер unsigned эквивалента
 
 **Нативный результат:** `size_t`.
 
@@ -5315,6 +5637,8 @@ number\bigint\libtommath\ubin_size(input_a)
 <a id="method-capi_ea42969b9745009f"></a>
 ## `mp_unpack`
 
+распаковать двоичные данные
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5333,11 +5657,6 @@ number\bigint\libtommath\ubin_size(input_a)
 mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , mp_endian endian , size_t nails , const void * op ) MP_WUR
 ```
 
-распаковать двоичные данные
-
-на основе GMP mpz_import.
-см. http://gmplib.org/manual/Integer-Import-and-Export.html
-
 **Нативный результат:** `mp_err`.
 
 **Форма вызова [`mp_unpack`](../number.lm2#L2710):**
@@ -5345,6 +5664,14 @@ mp_err mp_unpack ( mp_int * rop , size_t count , mp_order order , size_t size , 
 ```lm2
 number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+на основе GMP mpz_import.
+см. http://gmplib.org/manual/Integer-Import-and-Export.html
+
+</details>
 
 **Реализация C:** [bn_mp_unpack.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_unpack.c&lang=ru#line-9)
 
@@ -5380,6 +5707,8 @@ MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_
 <a id="method-capi_2a44efa7e77c9700"></a>
 ## `mp_xor`
 
+два дополнения XOR
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5393,8 +5722,6 @@ MP_DEPRECATED ( mp_ubin_size ) int mp_unsigned_bin_size ( const mp_int * a ) MP_
 ```c
 mp_err mp_xor ( const mp_int * a , const mp_int * b , mp_int * c ) MP_WUR
 ```
-
-два дополнения XOR
 
 **Нативный результат:** `mp_err`.
 
@@ -5414,6 +5741,8 @@ number\bigint\libtommath\xor(input_a input_b input_c)
 <a id="method-capi_16fed40bb227fa14"></a>
 ## `mp_zero`
 
+установить на ноль
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5423,8 +5752,6 @@ number\bigint\libtommath\xor(input_a input_b input_c)
 ```c
 void mp_zero ( mp_int * a )
 ```
-
-установить на ноль
 
 **Нативный результат:** `void`.
 

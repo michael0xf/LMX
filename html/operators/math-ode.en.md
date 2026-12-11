@@ -78,6 +78,15 @@ Create the context, configure its options and prepare the integration problem.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  notice that a context can be reused to solve different problems,
+  in that case call lsoda_reset before starting to solve the new problem
+  with lsoda.
+
+  </details>
+
   **C implementation:** [lsoda.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-436)
 
   Source: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L427) · [lsoda.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L37)
@@ -214,6 +223,14 @@ Reset the integrator and release its context and options.
   ```lm2
   math\ode\liblsoda\lsoda_reset(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All options are preserved, no new memory allocation is performed.
+  this function merely resets all internal variables to their default value.
+
+  </details>
 
   **C implementation:** [lsoda.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-457)
 

@@ -82,6 +82,19 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: See documentation for nc_get_att_string() regarding a special
+  case where memory must be explicitly released.
+
+  <h1>Example</h1>
+
+  Here is an example using nc_get_att() from nc_test4/tst_vl.c
+  creates a VLEN attribute, then uses nc_get_att() to read it.
+
+  </details>
+
   **C implementation:** [dattget.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-133)
 
   Source: [dattget.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattget.c#L73) · [netcdf.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L848)
@@ -392,6 +405,30 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ```lm2
   document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The handling of NULL terminators is not specified by
+  netCDF. C programs can write attributes with or without NULL
+  terminators. It is up to the reader to know whether NULL
+  terminators have been used, and, if not, to add a NULL terminator
+  when reading text attributes.
+
+  <h1>Example</h1>
+
+  Here is an example using nc_get_att_text() to read a global
+  attribute named title in an existing netCDF dataset named foo.nc.
+
+  In this example we learn the length of the attribute, so that an
+  array may be allocated, adding 1 in case a NULL terminator is
+  needed. We then take the precaution of setting the last element of
+  the array to 0, to NULL terminate the string. If a NULL terminator
+  was written with this attribute, strlen(title) will show the
+  correct length (the number of chars before the first NULL
+  terminator).
+
+  </details>
 
   **C implementation:** [dattget.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=en#line-222)
 
@@ -803,6 +840,18 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  nc_put_att_double_example Example
+
+  Here is an example using nc_put_att_double() to add a variable
+  attribute named valid_range for a netCDF variable named rh and
+  nc_put_att_text() to add a global attribute named title to an
+  existing netCDF dataset named foo.nc:
+
+  </details>
+
   **C implementation:** [dattput.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-222)
 
   Source: [dattput.c:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L163) · [netcdf.h:843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L843)
@@ -1053,6 +1102,18 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  nc_put_att_text_example Example
+
+  Here is an example using nc_put_att_double() to add a variable
+  attribute named valid_range for a netCDF variable named rh and
+  nc_put_att_text() to add a global attribute named title to an
+  existing netCDF dataset named foo.nc:
+
+  </details>
 
   **C implementation:** [dattput.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=en#line-153)
 
@@ -1456,6 +1517,20 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Special programming challenge: this function must work even if one
+  of the other of the files is a netcdf version 1.0 file (i.e. not
+  HDF5). So only use top level netcdf api functions.
+
+  From the netcdf-3 docs: The output netCDF dataset should be in
+  define mode if the attribute to be copied does not already exist
+  for the target variable, or if it would cause an existing target
+  attribute to grow.
+
+  </details>
+
   **C implementation:** [dcopy.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=en#line-587)
 
   Source: [dcopy.c:565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcopy.c#L565) · [netcdf.h:1135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1135)
@@ -1506,6 +1581,16 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ```lm2
   document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function nc_del_att() deletes a netCDF attribute from an open
+  netCDF dataset. For classic netCDF formats, the dataset must be in
+  define mode to delete an attribute. In netCDF-4/HDF5 files,
+  attributes may be deleted at any time.
+
+  </details>
 
   **C implementation:** [datt.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=en#line-177)
 
@@ -1558,6 +1643,18 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ```lm2
   document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  nc_inq_att_example Example
+
+  Here is an example using nc_inq_att() to find out the type and
+  length of a variable attribute named valid_range for a netCDF
+  variable named rh and a global attribute named title in an existing
+  netCDF dataset named foo.nc:
+
+  </details>
 
   **C implementation:** [dattinq.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-86)
 
@@ -1618,6 +1715,17 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ```lm2
   document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Here is an example using nc_inq_attid() from
+  nc_test4/tst_vars2.c. In this example three attributes are created
+  in a file. Then it is re-opened, and their IDs are checked. They
+  will be 0, 1, and 2, in the order that the attributes were written
+  to the file.
+
+  </details>
 
   **C implementation:** [dattinq.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-164)
 
@@ -1683,6 +1791,15 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Here is an example from nc_test4/tst_h_scalar.c which checks the
+  attributes of an already-open netCDF file. In this code, the length
+  of two attributes are checked, and found to be 1.
+
+  </details>
 
   **C implementation:** [dattinq.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-424)
 
@@ -1759,6 +1876,16 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Here is an example from nc_test4/tst_atts3.c a variable of every
+  type is added to a file, with names from the 'names' array. Then
+  the file is re-opened, and the names of the attributes are checked
+  in a for loop.
+
+  </details>
+
   **C implementation:** [dattinq.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-255)
 
   Source: [dattinq.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L172) · [netcdf.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1132)
@@ -1803,6 +1930,15 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ```lm2
   document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Here is an example from nc_test4/tst_h_refs.c. In this example, a
+  file with an integer attribute is open. It's type is confirmed to
+  be NC_INT.
+
+  </details>
 
   **C implementation:** [dattinq.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-358)
 
@@ -1853,6 +1989,18 @@ An attribute is a named value attached to a variable or file. Typed get/put vari
   ```lm2
   document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function nc_rename_att() changes the name of an attribute. In
+  classic formats, if the new name is longer than the original name,
+  the netCDF dataset must be in define mode. In netCDF-4/HDF5 files,
+  attributes may be renamed at any time. You cannot rename an
+  attribute to have the same name as another attribute of the same
+  variable.
+
+  </details>
 
   **C implementation:** [datt.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=en#line-113)
 

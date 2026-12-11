@@ -30,6 +30,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_f2f92e1e72142ad3"></a>
 ## `c99_gsl_rng_uniform`
 
+Enabled by default in the complete mathematical target. This uses the current permissive implementations selected instead of GPL Cubature.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -41,8 +43,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
 ```
-
-Enabled by default in the complete mathematical target. This uses the current permissive implementations selected instead of GPL Cubature.
 
 **Native result:** `double`.
 
@@ -207,6 +207,8 @@ Source: [lmx_rng.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_57e95fda36331ea3"></a>
 ## `lmx_rng_seed`
 
+Seed before first use; SplitMix64 expands any 64-bit seed to a valid state.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -217,8 +219,6 @@ Source: [lmx_rng.h:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
 ```
-
-Seed before first use; SplitMix64 expands any 64-bit seed to a valid state.
 
 **Native result:** `void`.
 
@@ -238,6 +238,8 @@ Source: [lmx_rng.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_134ad63c085e06c4"></a>
 ## `lmx_rng_uniform`
 
+Uniform dyadic double in [0, 1), using the high 53 bits.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -249,8 +251,6 @@ Source: [lmx_rng.h:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 double lmx_rng_uniform ( lmx_rng * rng )
 ```
-
-Uniform dyadic double in [0, 1), using the high 53 bits.
 
 **Native result:** `double`.
 

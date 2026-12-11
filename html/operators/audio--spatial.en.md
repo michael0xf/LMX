@@ -831,6 +831,13 @@ Spatial processing relates a source's position and direction to the listener. At
   audio\miniaudio\ma_channel_map_contains_channel_position(input_channels input_pChannelMap input_channelPosition)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The channel map buffer must have a capacity of at least `channels`.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:58104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58104)
 
   Source: [miniaudio.h:5782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5782) · [miniaudio.h:5787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5787)
@@ -848,6 +855,13 @@ Spatial processing relates a source's position and direction to the listener. At
   ```lm2
   audio\miniaudio\ma_channel_map_find_channel_position(input_channels input_pChannelMap input_channelPosition input_pChannelIndex)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The channel map buffer must have a capacity of at least `channels`.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:58109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58109)
 

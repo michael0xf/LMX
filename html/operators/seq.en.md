@@ -195,6 +195,15 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\sdl\ClearProperty(input_props input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_properties.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-732)
 
   Source: [SDL_properties.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L497) · [SDL_properties.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L509)
@@ -215,6 +224,22 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   ```lm2
   seq\sdl\CopyProperties(input_src input_dst)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Copy all the properties from one group of properties to another, with the
+  exception of properties requiring cleanup (set using
+  SDL_SetPointerPropertyWithCleanup()), which will not be copied. Any
+  property that already exists on `dst` will be overwritten.
+
+  threadsafety: It is safe to call this function from any thread. This
+  function acquires simultaneous mutex locks on both the source
+  and destination property sets.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_properties.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-251)
 
@@ -237,6 +262,19 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\sdl\CreateProperties()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All properties are automatically destroyed when SDL_Quit() is called.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroyProperties
+
+  </details>
+
   **C implementation:** [SDL_properties.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-156)
 
   Source: [SDL_properties.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L120) · [SDL_properties.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L134)
@@ -254,6 +292,22 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   ```lm2
   seq\sdl\DestroyProperties(input_props)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All properties are deleted and their cleanup functions will be called, if
+  any.
+
+  threadsafety: This function should not be called while these properties are
+  locked or other threads might be setting or getting values
+  from these properties.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateProperties
+
+  </details>
 
   **C implementation:** [SDL_properties.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-812)
 
@@ -276,6 +330,18 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\sdl\EnumerateProperties(input_props input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback function is called for each property in the group of
+  properties. The properties are locked during enumeration.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_properties.c:754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-754)
 
   Source: [SDL_properties.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L530) · [SDL_properties.h:546](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L546)
@@ -296,6 +362,22 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   ```lm2
   seq\sdl\GetBooleanProperty(input_props input_name input_default_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can use SDL_GetPropertyType() to query whether the property exists and
+  is a boolean property.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+  sa: SDL_HasProperty
+  sa: SDL_SetBooleanProperty
+
+  </details>
 
   **C implementation:** [SDL_properties.c:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-688)
 
@@ -318,6 +400,22 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\sdl\GetFloatProperty(input_props input_name input_default_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can use SDL_GetPropertyType() to query whether the property exists and
+  is a floating point property.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+  sa: SDL_HasProperty
+  sa: SDL_SetFloatProperty
+
+  </details>
+
   **C implementation:** [SDL_properties.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-644)
 
   Source: [SDL_properties.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L453) · [SDL_properties.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L473)
@@ -338,6 +436,15 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   ```lm2
   seq\sdl\GetGlobalProperties()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_properties.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-142)
 
@@ -360,6 +467,22 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\sdl\GetNumberProperty(input_props input_name input_default_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can use SDL_GetPropertyType() to query whether the property exists and
+  is a number property.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+  sa: SDL_HasProperty
+  sa: SDL_SetNumberProperty
+
+  </details>
+
   **C implementation:** [SDL_properties.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-600)
 
   Source: [SDL_properties.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L431) · [SDL_properties.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L451)
@@ -381,6 +504,33 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\sdl\GetPointerProperty(input_props input_name input_default_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  By convention, the names of properties that SDL exposes on objects will
+  start with "SDL.", and properties that SDL uses internally will start with
+  "SDL.internal.". These should be considered read-only and should not be
+  modified by applications.
+
+  threadsafety: It is safe to call this function from any thread, although
+  the data returned is not protected and could potentially be
+  freed if you call SDL_SetPointerProperty() or
+  SDL_ClearProperty() on these properties from another thread.
+  If you need to avoid this, use SDL_LockProperties() and
+  SDL_UnlockProperties().
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetBooleanProperty
+  sa: SDL_GetFloatProperty
+  sa: SDL_GetNumberProperty
+  sa: SDL_GetPropertyType
+  sa: SDL_GetStringProperty
+  sa: SDL_HasProperty
+  sa: SDL_SetPointerProperty
+
+  </details>
+
   **C implementation:** [SDL_properties.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-508)
 
   Source: [SDL_properties.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L374) · [SDL_properties.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L405)
@@ -401,6 +551,17 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   ```lm2
   seq\sdl\GetPropertyType(input_props input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasProperty
+
+  </details>
 
   **C implementation:** [SDL_properties.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-479)
 
@@ -436,6 +597,17 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+
+  </details>
+
   **C implementation:** [SDL_properties.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-474)
 
   Source: [SDL_properties.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L343) · [SDL_properties.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L356)
@@ -457,6 +629,26 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\sdl\LockProperties(input_props)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Obtain a multi-threaded lock for these properties. Other threads will wait
+  while trying to lock these properties until they are unlocked. Properties
+  must be unlocked before they are destroyed.
+
+  The lock is automatically taken when setting individual properties, this
+  function is only needed when you want to set several properties atomically
+  or want to guarantee that properties being queried aren't freed in another
+  thread.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_UnlockProperties
+
+  </details>
+
   **C implementation:** [SDL_properties.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-286)
 
   Source: [SDL_properties.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L157) · [SDL_properties.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L179)
@@ -474,6 +666,17 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   ```lm2
   seq\sdl\UnlockProperties(input_props)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LockProperties
+
+  </details>
 
   **C implementation:** [SDL_properties.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-303)
 
@@ -763,6 +966,14 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\apr\table_compress(input_t input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When merging duplicates, the two values are concatenated,
+  separated by the string ", ".
+
+  </details>
+
   **C implementation:** [apr_tables.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-1096)
 
   Source: [apr_tables.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L488) · [apr_tables.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L499)
@@ -783,6 +994,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\apr\table_copy(input_p input_t)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The table keys and respective values are not copied
+
+  </details>
+
   **C implementation:** [apr_tables.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-412)
 
   Source: [apr_tables.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L234) · [apr_tables.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L241)
@@ -799,6 +1017,18 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   iterations returned non-zero
 
   **Call form `apr_table_do`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If an invocation of the `comp` function returns zero,
+  iteration will continue using the next specified key, if any.
+
+  ... A varargs array of zero or more (char *) keys followed by NULL
+
+  see: apr_table_do_callback_fn_t @see apr_table_vdo
+
+  </details>
 
   **C implementation:** [apr_tables.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-918)
 
@@ -880,6 +1110,13 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\apr\table_make(input_p input_nelts)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This table can only store text data
+
+  </details>
+
   **C implementation:** [apr_tables.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-400)
 
   Source: [apr_tables.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L225) · [apr_tables.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L232)
@@ -933,6 +1170,34 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   ```lm2
   seq\apr\table_overlap(input_a input_b input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  apr_array_header_t *barr = apr_table_elts(b);
+  apr_table_entry_t *belt = (apr_table_entry_t *)barr->elts;
+  int i;
+
+  for (i = 0; i < barr->nelts; ++i) {
+  if (flags & APR_OVERLAP_TABLES_MERGE) {
+  apr_table_mergen(a, belt[i].key, belt[i].val);
+  }
+  else if (flags & APR_OVERLAP_TABLES_ADD) {
+  apr_table_addn(a, belt[i].key, belt[i].val);
+  }
+  else {
+  apr_table_setn(a, belt[i].key, belt[i].val);
+  }
+  }
+
+  Except that it is more efficient (less space and cpu-time) especially
+  when b has many elements.
+
+  Notice the assumptions on the keys and values in b -- they must be
+  in an ancestor of a's pool.  In practice b and a are usually from
+  the same pool.
+
+  </details>
 
   **C implementation:** [apr_tables.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-1233)
 
@@ -990,6 +1255,15 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\apr\table_setn(input_t input_key input_val)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: When adding data, this function does not make a copy of the key or
+  the value, so care should be taken to ensure that the values will
+  not change after they have been added..
+
+  </details>
+
   **C implementation:** [apr_tables.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-572)
 
   Source: [apr_tables.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L294) · [apr_tables.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L304)
@@ -1029,6 +1303,16 @@ Dynamic arrays store elements by index; SDL property tables store named, typed v
   seq\apr\table_vdo(input_comp input_rec input_t input_vp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If an invocation of the `comp` function returns zero,
+  iteration will continue using the next specified key, if any.
+
+  see: apr_table_do_callback_fn_t @see apr_table_do
+
+  </details>
+
   **C implementation:** [apr_tables.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=en#line-961)
 
   Source: [apr_tables.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L414) · [apr_tables.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_tables.h#L433)
@@ -1061,6 +1345,17 @@ A hash table associates keys with values. APR supports iteration and table mergi
   seq\sdl\SetBooleanProperty(input_props input_name input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetBooleanProperty
+
+  </details>
+
   **C implementation:** [SDL_properties.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-463)
 
   Source: [SDL_properties.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L326) · [SDL_properties.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L341)
@@ -1081,6 +1376,17 @@ A hash table associates keys with values. APR supports iteration and table mergi
   ```lm2
   seq\sdl\SetFloatProperty(input_props input_name input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetFloatProperty
+
+  </details>
 
   **C implementation:** [SDL_properties.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-452)
 
@@ -1103,6 +1409,17 @@ A hash table associates keys with values. APR supports iteration and table mergi
   seq\sdl\SetNumberProperty(input_props input_name input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumberProperty
+
+  </details>
+
   **C implementation:** [SDL_properties.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-441)
 
   Source: [SDL_properties.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L292) · [SDL_properties.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L307)
@@ -1123,6 +1440,23 @@ A hash table associates keys with values. APR supports iteration and table mergi
   ```lm2
   seq\sdl\SetPointerProperty(input_props input_name input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPointerProperty
+  sa: SDL_HasProperty
+  sa: SDL_SetBooleanProperty
+  sa: SDL_SetFloatProperty
+  sa: SDL_SetNumberProperty
+  sa: SDL_SetPointerPropertyWithCleanup
+  sa: SDL_SetStringProperty
+
+  </details>
 
   **C implementation:** [SDL_properties.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-381)
 
@@ -1145,6 +1479,27 @@ A hash table associates keys with values. APR supports iteration and table mergi
   seq\sdl\SetPointerPropertyWithCleanup(input_props input_name input_value input_cleanup input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The cleanup function is also called if setting the property fails for any
+  reason.
+
+  For simply setting basic data types, like numbers, bools, or strings, use
+  SDL_SetNumberProperty, SDL_SetBooleanProperty, or SDL_SetStringProperty
+  instead, as those functions will handle cleanup on your behalf. This
+  function is only for more complex, custom data.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPointerProperty
+  sa: SDL_SetPointerProperty
+  sa: SDL_CleanupPropertyCallback
+
+  </details>
+
   **C implementation:** [SDL_properties.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-355)
 
   Source: [SDL_properties.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L218) · [SDL_properties.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_properties.h#L247)
@@ -1165,6 +1520,20 @@ A hash table associates keys with values. APR supports iteration and table mergi
   ```lm2
   seq\sdl\SetStringProperty(input_props input_name input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function makes a copy of the string; the caller does not have to
+  preserve the data after this call completes.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetStringProperty
+
+  </details>
 
   **C implementation:** [SDL_properties.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-420)
 
@@ -1265,6 +1634,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
   seq\apr\hash_do(input_comp input_rec input_ht)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: apr_hash_do_callback_fn_t
+
+  </details>
+
   **C implementation:** [apr_hash.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-527)
 
   Source: [apr_hash.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L257) · [apr_hash.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_hash.h#L269)
@@ -1300,6 +1676,13 @@ A hash table associates keys with values. APR supports iteration and table mergi
   ```lm2
   seq\apr\hash_first(input_p input_ht)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Example:
+
+  </details>
 
   **C implementation:** [apr_hash.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=en#line-140)
 
@@ -2111,6 +2494,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: this is not threadsafe, and is intended for reporting/monitoring
+  of the queue.
+
+  </details>
+
   **C implementation:** [apr_queue.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=en#line-251)
 
   Source: [apr_queue.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L105) · [apr_queue.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L113)
@@ -2469,6 +2860,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   seq\netcdf\ncproplistadd(input_plist input_key input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add an NCP_CONST  entry to the property list
+
+  </details>
+
   **C implementation:** [ncproplist.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-142)
 
   Source: [ncproplist.c:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L134) · [ncproplist.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L103)
@@ -2488,6 +2886,14 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   ```lm2
   seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add a byte string to the property list.
+  The proplist takes control of the value => do not free.
+
+  </details>
 
   **C implementation:** [ncproplist.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-171)
 
@@ -2509,6 +2915,15 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Most general case for adding a property.
+  The value is always a ptr to some arbitrary complex structure.
+  The proplist takes control of the value => do not free.
+
+  </details>
+
   **C implementation:** [ncproplist.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-223)
 
   Source: [ncproplist.c:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L210) · [ncproplist.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L110)
@@ -2526,6 +2941,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   ```lm2
   seq\netcdf\ncproplistclone(input_src input_clone)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Clone using the NCtypefcn to copy values
+
+  </details>
 
   **C implementation:** [ncproplist.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-247)
 
@@ -2569,6 +2991,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Lookup key and return value and size
+
+  </details>
+
   **C implementation:** [ncproplist.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-309)
 
   Source: [ncproplist.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L300) · [ncproplist.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L116)
@@ -2589,6 +3018,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the ith key+value.a
+
+  </details>
+
   **C implementation:** [ncproplist.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-343)
 
   Source: [ncproplist.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L333) · [ncproplist.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L127)
@@ -2608,6 +3044,13 @@ A queue transfers elements between producers and consumers. Blocking and try ope
   ```lm2
   seq\netcdf\ncproplistnew()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create new empty property list
+
+  </details>
 
   **C implementation:** [ncproplist.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-74)
 
@@ -2639,6 +3082,48 @@ Sorting orders elements through comparison or key digits. Binary search requires
   seq\sdl\bsearch(input_key input_base input_nmemb input_size input_compare)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For example:
+
+  ```c
+  typedef struct {
+  int key;
+  const char *string;
+  } data;
+
+  int SDLCALL compare(const void *a, const void *b)
+  {
+  const data *A = (const data *)a;
+  const data *B = (const data *)b;
+
+  if (A->n < B->n) {
+  return -1;
+  } else if (B->n < A->n) {
+  return 1;
+  } else {
+  return 0;
+  }
+  }
+
+  data values[] = {
+  { 1, "first" }, { 2, "second" }, { 3, "third" }
+  };
+  data key = { 2, NULL };
+
+  data *result = SDL_bsearch(&key, values, SDL_arraysize(values), sizeof(values[0]), compare);
+  ```
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_bsearch_r
+  sa: SDL_qsort
+
+  </details>
+
   **C implementation:** [SDL_qsort.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_qsort.c&lang=en#line-572)
 
   Source: [SDL_stdinc.h:1933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1933) · [SDL_stdinc.h:1981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1981)
@@ -2660,6 +3145,58 @@ Sorting orders elements through comparison or key digits. Binary search requires
   seq\sdl\bsearch_r(input_key input_base input_nmemb input_size input_compare input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For example:
+
+  ```c
+  typedef enum {
+  sort_increasing,
+  sort_decreasing,
+  } sort_method;
+
+  typedef struct {
+  int key;
+  const char *string;
+  } data;
+
+  int SDLCALL compare(const void *userdata, const void *a, const void *b)
+  {
+  sort_method method = (sort_method)(uintptr_t)userdata;
+  const data *A = (const data *)a;
+  const data *B = (const data *)b;
+
+  if (A->key < B->key) {
+  return (method == sort_increasing) ? -1 : 1;
+  } else if (B->key < A->key) {
+  return (method == sort_increasing) ? 1 : -1;
+  } else {
+  return 0;
+  }
+  }
+
+  data values[] = {
+  { 1, "first" }, { 2, "second" }, { 3, "third" }
+  };
+  data key = { 2, NULL };
+
+  data *result = SDL_bsearch_r(&key, values, SDL_arraysize(values), sizeof(values[0]), compare, (const void *)(uintptr_t)sort_increasing);
+  ```
+
+  Don't use the C runtime for such a simple function, since we want to allow SDLCALL callbacks and userdata.
+  SDL's replacement: Taken from the Public Domain C Library (PDCLib):
+  Permission is granted to use, modify, and / or redistribute at will.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_bsearch
+  sa: SDL_qsort_r
+
+  </details>
+
   **C implementation:** [SDL_qsort.c:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_qsort.c&lang=en#line-547)
 
   Source: [SDL_qsort.c:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_qsort.c#L544) · [SDL_stdinc.h:2053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2053)
@@ -2678,6 +3215,47 @@ Sorting orders elements through comparison or key digits. Binary search requires
   seq\sdl\qsort(input_base input_nmemb input_size input_compare)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For example:
+
+  ```c
+  typedef struct {
+  int key;
+  const char *string;
+  } data;
+
+  int SDLCALL compare(const void *a, const void *b)
+  {
+  const data *A = (const data *)a;
+  const data *B = (const data *)b;
+
+  if (A->n < B->n) {
+  return -1;
+  } else if (B->n < A->n) {
+  return 1;
+  } else {
+  return 0;
+  }
+  }
+
+  data values[] = {
+  { 3, "third" }, { 1, "first" }, { 2, "second" }
+  };
+
+  SDL_qsort(values, SDL_arraysize(values), sizeof(values[0]), compare);
+  ```
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_bsearch
+  sa: SDL_qsort_r
+
+  </details>
+
   **C implementation:** [SDL_qsort.c:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_qsort.c&lang=en#line-539)
 
   Source: [SDL_stdinc.h:1887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1887) · [SDL_stdinc.h:1931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1931)
@@ -2695,6 +3273,53 @@ Sorting orders elements through comparison or key digits. Binary search requires
   ```lm2
   seq\sdl\qsort_r(input_base input_nmemb input_size input_compare input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For example:
+
+  ```c
+  typedef enum {
+  sort_increasing,
+  sort_decreasing,
+  } sort_method;
+
+  typedef struct {
+  int key;
+  const char *string;
+  } data;
+
+  int SDLCALL compare(const void *userdata, const void *a, const void *b)
+  {
+  sort_method method = (sort_method)(uintptr_t)userdata;
+  const data *A = (const data *)a;
+  const data *B = (const data *)b;
+
+  if (A->key < B->key) {
+  return (method == sort_increasing) ? -1 : 1;
+  } else if (B->key < A->key) {
+  return (method == sort_increasing) ? 1 : -1;
+  } else {
+  return 0;
+  }
+  }
+
+  data values[] = {
+  { 3, "third" }, { 1, "first" }, { 2, "second" }
+  };
+
+  SDL_qsort_r(values, SDL_arraysize(values), sizeof(values[0]), compare, (const void *)(uintptr_t)sort_increasing);
+  ```
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_bsearch_r
+  sa: SDL_qsort
+
+  </details>
 
   **C implementation:** [SDL_qsort.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_qsort.c&lang=en#line-521)
 
@@ -3806,6 +4431,13 @@ Generators retain state between samples, distributions transform random values, 
   seq\klib\hmm_Q(input_hp input_he)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  the EM-Q function
+
+  </details>
+
   **C implementation:** [khmm.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-363)
 
   Source: [khmm.c:361](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L361) · [khmm.h:88](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L88)
@@ -3840,6 +4472,13 @@ Generators retain state between samples, distributions transform random values, 
   seq\klib\hmm_Viterbi(input_hp input_hd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Viterbi algorithm
+
+  </details>
+
   **C implementation:** [khmm.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-83)
 
   Source: [khmm.c:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L81) · [khmm.h:73](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L73)
@@ -3857,6 +4496,13 @@ Generators retain state between samples, distributions transform random values, 
   ```lm2
   seq\klib\hmm_add_expect(input_he0 input_he1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  add he0 to he1
+
+  </details>
 
   **C implementation:** [khmm.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-346)
 
@@ -3942,6 +4588,13 @@ Generators retain state between samples, distributions transform random values, 
   seq\klib\hmm_expect(input_hp input_hd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  expected counts
+
+  </details>
+
   **C implementation:** [khmm.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-297)
 
   Source: [khmm.c:295](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L295) · [khmm.h:84](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L84)
@@ -3978,6 +4631,13 @@ Generators retain state between samples, distributions transform random values, 
   seq\klib\hmm_lk(input_hd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  log-likelihood of the observation
+
+  </details>
+
   **C implementation:** [khmm.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-245)
 
   Source: [khmm.c:243](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L243) · [khmm.h:78](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L78)
@@ -3995,6 +4655,13 @@ Generators retain state between samples, distributions transform random values, 
   ```lm2
   seq\klib\hmm_new_data(input_L input_seq input_hp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  new/delete hmm_data_t
+
+  </details>
 
   **C implementation:** [khmm.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-37)
 
@@ -4014,6 +4681,13 @@ Generators retain state between samples, distributions transform random values, 
   seq\klib\hmm_new_exp(input_hp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  new/delete hmm_exp_t
+
+  </details>
+
   **C implementation:** [khmm.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-60)
 
   Source: [khmm.c:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L58) · [khmm.h:70](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L70)
@@ -4031,6 +4705,13 @@ Generators retain state between samples, distributions transform random values, 
   ```lm2
   seq\klib\hmm_new_par(input_m input_n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  new/delete hmm_par_t
+
+  </details>
 
   **C implementation:** [khmm.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-10)
 
@@ -4068,6 +4749,13 @@ Generators retain state between samples, distributions transform random values, 
   seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  posterior probability of states
+
+  </details>
+
   **C implementation:** [khmm.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-286)
 
   Source: [khmm.c:284](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.c#L284) · [khmm.h:80](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/khmm.h#L80)
@@ -4103,6 +4791,13 @@ Generators retain state between samples, distributions transform random values, 
   ```lm2
   seq\klib\hmm_simulate(input_hp input_L)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  simulate sequence
+
+  </details>
 
   **C implementation:** [khmm.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-386)
 

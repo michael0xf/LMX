@@ -40,6 +40,15 @@
   text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  CHARACTER TO GLYPH-INDEX CONVERSION
+
+  </details>
+
   **Реализация в заголовке:** [stb_truetype.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1525)
 
   Источник: [stb_truetype.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L738) · [stb_truetype.h:749](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L749)
@@ -112,6 +121,13 @@
   text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  xoff/yoff — это offset в пикселях от начала координат глифа до верхнего левого угла растрового изображения.
+
+  </details>
+
   **Реализация в заголовке:** [stb_truetype.h:3897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3897)
 
   Источник: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L892) · [stb_truetype.h:900](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L900)
@@ -147,6 +163,13 @@
   ```lm2
   text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает 1 в случае успеха (таблица присутствует), 0 в случае неудачи.
+
+  </details>
 
   **Реализация в заголовке:** [stb_truetype.h:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2714)
 
@@ -303,6 +326,13 @@
   ```lm2
   text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Следующие function эквивалентны вышеуказанным function, но работают с index глифов вместо кодовых точек Unicode (для эффективности)
+
+  </details>
 
   **Реализация в заголовке:** [stb_truetype.h:3868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3868)
 
@@ -664,6 +694,16 @@
   text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает величину передискретизации для всех последующих вызовов stbtt_PackFontRange(s) или stbtt_PackFontRangesGatherRects для данного context пакета. Значение по умолчанию (без передискретизации) достигается с помощью h_oversample=1
+   и v_oversample=1. . Общее количество необходимых пикселей h_oversample*v_oversample  больше, чем значение по умолчанию; например, передискретизация 2x2 требует в 4 раза больше памяти, чем 1x1. Для достижения наилучших результатов визуализируйте texture с передискретизацией с помощью билинейной фильтрации. Посмотрите файл readme в stb/tests/oversample для получения информации о шрифтах с избыточной выборкой.
+
+  Для использования с PackFontRangesGather и т. д. необходимо установить его перед вызовом PackFontRangesGatherRects.
+
+  </details>
+
   **Реализация в заголовке:** [stb_truetype.h:4120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4120)
 
   Источник: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L640) · [stb_truetype.h:655](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L655)
@@ -709,6 +749,15 @@
   ```lm2
   text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  BITMAP RENDERING
+
+  </details>
 
   **Реализация в заголовке:** [stb_truetype.h:3823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3823)
 
@@ -806,6 +855,13 @@
   ```
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает 0 в случае неудачи и 1 в случае успеха.
+
+  </details>
 
   **Реализация в заголовке:** [stb_truetype.h:4104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4104)
 
@@ -969,6 +1025,45 @@
   text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти function вычисляют дискретизированное field SDF для одного символа, подходящее для хранения в одноканальной texture, выборки с билинейной фильтрацией и тестирования на соответствие значению, превышающему некоторый порог, для создания масштабируемых шрифтов. info -- масштаб шрифта -- управляет размером результирующего растрового изображения SDF так же, как при создании обычного растрового глифа/кодовой точки -- символ для создания SDF для заполнения -- дополнительные "pixels" вокруг символа, которые заполняются расстоянием до символа (не 0), что позволяет использовать такие эффекты, как битовые контуры onedge_value -- значение 0-255  для проверки SDF для восстановления символа (т.е. изоконтура символа) pixel_dist_scale -- на какое значение должен увеличиться SDF при перемещении на один SDF "pixel"  от края (на 0..255 scale), если положительный, > onedge_value находится внутри; если отрицательное значение, < onedge_value находится внутри width,height -- выходная высота и ширина растрового изображения SDF (включая заполнение) xoff,yoff -- выходное начало символа, return value -- двумерный array byte 0..255, width*высота в размере
+
+  pixel_dist_scale и onedge_value — это масштаб и offset, которые позволяют оптимально использовать ограниченный 0..255  для вашего приложения, жертвуя точностью и спецэффектами. Значения SDF вне диапазона 0..255 a ограничиваются значением 0..255.
+
+  Пример:
+  Scale = stbtt_ScaleForPixelHeight(22)
+  padding = 5
+  onedge_value = 180
+  pixel_dist_scale = 180/5.0 = 36.0
+
+  Это создаст растровое изображение SDF, в котором высота символа составляет около 22 пикселей, а высота всего растрового изображения — около 22+5+5=32  пикселей. Чтобы создать фигуру с заливкой, выберите SDF в каждом пикселе и заполните пиксель, если значение SDF больше или равно 180/255. (. На самом деле вам понадобится сглаживание, что выходит за рамки этого примера.) Кроме того, вы можете вычислить контуры offset (например, для обводки границы символа внутри и снаружи или только снаружи).
+
+  Например, чтобы заполнить вне символа до пикселей 3 SDF
+  , вы должны сравнить его с (180-36.0*3)/255 = 72/255. . Вышеуказанный выбор переменных отображает диапазон от пикселей 5 вне формы до пикселей 2 внутри формы до 0..255; . Это предназначено в первую очередь только для применения внешних эффектов (внутренний диапазон необходим для обеспечения правильного сглаживание шрифта *меньших* размеров)
+
+  function вычисляет SDF аналитически для каждого пикселя SDF, а не, например,
+  создание растрового изображения с более высоким разрешением и его аппроксимация. Теоретически качество должно быть максимально высоким для SDF такого размера и представления, но неясно, верно ли это на практике (возможно, создание растрового изображения с более высоким разрешением и вычисления на его основе могут предотвратить выпадение).
+
+  Алгоритм вообще не был оптимизирован, поэтому ожидайте, что он будет медленным при вычислении большого количества символов или очень больших размеров.
+
+  ////////////////////////////////////////////////////////////////////////////
+
+  Ищем правильный шрифт...
+
+  Вам действительно следует просто решить эту проблему в автономном режиме, сохранить свои собственные таблицы.
+  что это за шрифт, и не пытайтесь получить это из файла .ttf.
+  Это потому, что извлечь его из файла .ttf очень сложно, потому что имена в файле могут появляться во многих возможных кодировках, на многих возможных языках и, например, если вам нужно сравнение без учета регистра, детали этого зависят от кодировки и языка сложным образом (фактически недостаточно указано в truetype, но также гигантское).
+
+  Но использовать предоставленные function можно двумя возможными способами:
+  stbtt_FindMatchingFont() будет использовать *чувствительные к регистру* сравнения имен в кодировке Unicode, чтобы попытаться найти нужный вам шрифт; вы можете запустить это перед вызовом stbtt_InitFont()
+
+  stbtt_GetFontNameString() , что позволит вам самостоятельно получить любые string из файла и выполнить их собственные сравнения.
+  Сначала вам нужно было вызвать stbtt_InitFont().
+
+  </details>
+
   **Реализация в заголовке:** [stb_truetype.h:5201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5201)
 
   Источник: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L967) · [stb_truetype.h:1038](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1038)
@@ -1005,6 +1100,13 @@
   text\font\stb\stbtt_FreeShape(input_info input_vertices)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Форма представляет собой серию контуров. Каждый из них начинается с STBTT_moveto, затем состоит из серии смешанных сегментов STBTT_lineto и STBTT_curveto. Lineto рисует линию от предыдущей конечной точки до ее x,y; кривая to рисует квадратичную кривую Безье от предыдущей конечной точки до ее x,y, используя cx,cy в качестве контрольной точки Безье.
+
+  </details>
+
   **Реализация в заголовке:** [stb_truetype.h:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2785)
 
   Источник: [stb_truetype.h:864](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L864) · [stb_truetype.h:874](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L874)
@@ -1023,6 +1125,13 @@
   text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает 1 в случае успеха (таблица присутствует), 0 в случае неудачи.
+
+  </details>
+
   **Реализация в заголовке:** [stb_truetype.h:2749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2749)
 
   Источник: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L791) · [stb_truetype.h:796](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L796)
@@ -1040,6 +1149,15 @@
   ```lm2
   text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  некоторые значения идентификаторов приведены ниже; подробнее см. спецификацию truetype:
+  https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6name.html
+  http://www.microsoft.com/typography/otspec/name.htm
+
+  </details>
 
   **Реализация в заголовке:** [stb_truetype.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5041)
 
@@ -1107,6 +1225,13 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  FONT LOADING
+
+  </details>
+
   **Реализация в заголовке:** [stb_truetype.h:5191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5191)
 
   Источник: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L695) · [stb_truetype.h:701](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L701)
@@ -1158,6 +1283,15 @@
   ```lm2
   text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  CHARACTER PROPERTIES
+
+  </details>
 
   **Реализация в заголовке:** [stb_truetype.h:2767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2767)
 

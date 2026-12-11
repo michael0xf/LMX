@@ -51,6 +51,8 @@ UnchangedSample:
 <a id="method-capi_ea5c7820c9d13182"></a>
 ## `ma_aligned_free`
 
+Free — это выровненный buffer malloc.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -61,8 +63,6 @@ UnchangedSample:
 ```c
 MA_API void ma_aligned_free ( void * p , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Free — это выровненный buffer malloc.
 
 **Нативный результат:** `void`.
 
@@ -82,6 +82,8 @@ audio\miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
 <a id="method-capi_1ae82074359cf879"></a>
 ## `ma_aligned_malloc`
 
+Выполняет alignment malloc, предполагая, что alignment представляет собой степень 2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -95,8 +97,6 @@ audio\miniaudio\ma_aligned_free(input_p input_pAllocationCallbacks)
 ```c
 MA_API void * ma_aligned_malloc ( size_t sz , size_t alignment , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Выполняет alignment malloc, предполагая, что alignment представляет собой степень 2.
 
 **Нативный результат:** `void *`.
 
@@ -663,6 +663,8 @@ audio\miniaudio\ma_async_notification_signal(input_pNotification)
 <a id="method-capi_6888888d346f1c09"></a>
 ## `ma_audio_buffer_alloc_and_init`
 
+Всегда копирует данные. В противном случае использовать это значение не имеет смысла. Используйте ma_audio_buffer_uninit_and_free() для отмены инициализации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -675,8 +677,6 @@ audio\miniaudio\ma_async_notification_signal(input_pNotification)
 ```c
 MA_API ma_result ma_audio_buffer_alloc_and_init ( const ma_audio_buffer_config * pConfig , ma_audio_buffer * * ppAudioBuffer )
 ```
-
-Всегда копирует данные. В противном случае использовать это значение не имеет смысла. Используйте ma_audio_buffer_uninit_and_free() для отмены инициализации.
 
 **Нативный результат:** `ma_result`.
 
@@ -1327,6 +1327,8 @@ audio\miniaudio\ma_audio_buffer_ref_uninit(input_pAudioBufferRef)
 <a id="method-capi_8e4a455af36e04ce"></a>
 ## `ma_audio_buffer_ref_unmap`
 
+Возвращает MA_AT_END, если достигнут конец. Это следует считать успешным.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1339,8 +1341,6 @@ audio\miniaudio\ma_audio_buffer_ref_uninit(input_pAudioBufferRef)
 ```c
 MA_API ma_result ma_audio_buffer_ref_unmap ( ma_audio_buffer_ref * pAudioBufferRef , ma_uint64 frameCount )
 ```
-
-Возвращает MA_AT_END, если достигнут конец. Это следует считать успешным.
 
 **Нативный результат:** `ma_result`.
 
@@ -1447,6 +1447,8 @@ audio\miniaudio\ma_audio_buffer_uninit_and_free(input_pAudioBuffer)
 <a id="method-capi_5d8aeb2414cfa73c"></a>
 ## `ma_audio_buffer_unmap`
 
+Возвращает MA_AT_END, если достигнут конец. Это следует считать успешным.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1459,8 +1461,6 @@ audio\miniaudio\ma_audio_buffer_uninit_and_free(input_pAudioBuffer)
 ```c
 MA_API ma_result ma_audio_buffer_unmap ( ma_audio_buffer * pAudioBuffer , ma_uint64 frameCount )
 ```
-
-Возвращает MA_AT_END, если достигнут конец. Это следует считать успешным.
 
 **Нативный результат:** `ma_result`.
 
@@ -1913,6 +1913,8 @@ audio\miniaudio\ma_biquad_uninit(input_pBQ input_pAllocationCallbacks)
 <a id="method-capi_586cf5ba156efaab"></a>
 ## `ma_blend_f32`
 
+Смешивает два frame в format с плавающей запятой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1926,8 +1928,6 @@ audio\miniaudio\ma_biquad_uninit(input_pBQ input_pAllocationCallbacks)
 ```c
 MA_API void ma_blend_f32 ( float * pOut , float * pInA , float * pInB , float factor , ma_uint32 channels )
 ```
-
-Смешивает два frame в format с плавающей запятой.
 
 **Нативный результат:** `void`.
 
@@ -2596,6 +2596,8 @@ audio\miniaudio\ma_bpf_uninit(input_pBPF input_pAllocationCallbacks)
 <a id="method-capi_42c356f8f75c40ff"></a>
 ## `ma_calculate_buffer_size_in_frames_from_descriptor`
 
+Вычисляет подходящий размер buffer на основе descriptor, собственной частоты дискретизации и профиля производительности.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2610,7 +2612,16 @@ audio\miniaudio\ma_bpf_uninit(input_pBPF input_pAllocationCallbacks)
 MA_API ma_uint32 ma_calculate_buffer_size_in_frames_from_descriptor ( const ma_device_descriptor * pDescriptor , ma_uint32 nativeSampleRate , ma_performance_profile performanceProfile )
 ```
 
-Вычисляет подходящий размер buffer на основе descriptor, собственной частоты дискретизации и профиля производительности.
+**Нативный результат:** `ma_uint32`.
+
+**Форма вызова [`ma_calculate_buffer_size_in_frames_from_descriptor`](../audio.lm2#L45275):**
+
+```lm2
+audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Эта function используется серверными модулями для определения buffer подходящего размера для использования с устройством в зависимости от значений `periodSizeInFrames` и `periodSizeInMilliseconds` в object `pDescriptor`. Поскольку расчет размера buffer на основе времени зависит от частоты дискретизации, также требуется наиболее точное предположение о собственной частоте дискретизации устройства, и именно здесь появляется `nativeSampleRate`. Кроме того, профиль производительности также необходим для случаев, когда и размер периода в frame, и миллисекунды равны нулю.
 
@@ -2636,13 +2647,7 @@ return value
 Примечания
 ------- Если `nativeSampleRate` равен нулю, эта function вернется к `pDescriptor->sampleRate`. Если оно также равно нулю, вместо него будет использоваться `MA_DEFAULT_SAMPLE_RATE`.
 
-**Нативный результат:** `ma_uint32`.
-
-**Форма вызова [`ma_calculate_buffer_size_in_frames_from_descriptor`](../audio.lm2#L45275):**
-
-```lm2
-audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44725)
 
@@ -2653,6 +2658,8 @@ audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescri
 
 <a id="method-capi_68d72b8975512aff"></a>
 ## `ma_calculate_buffer_size_in_frames_from_milliseconds`
+
+Вычисляет размер buffer в frame на основе указанного количества миллисекунд и частоты дискретизации.
 
 ### Аргументы
 
@@ -2666,8 +2673,6 @@ audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescri
 ```c
 MA_API ma_uint32 ma_calculate_buffer_size_in_frames_from_milliseconds ( ma_uint32 bufferSizeInMilliseconds , ma_uint32 sampleRate )
 ```
-
-Вычисляет размер buffer в frame на основе указанного количества миллисекунд и частоты дискретизации.
 
 **Нативный результат:** `ma_uint32`.
 
@@ -2703,6 +2708,8 @@ TenMilliseconds:
 <a id="method-capi_f3e144f008224a39"></a>
 ## `ma_calculate_buffer_size_in_milliseconds_from_frames`
 
+Вычисляет размер buffer в миллисекундах (округляется вверх) на основе указанного количества frame и частоты дискретизации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2715,8 +2722,6 @@ TenMilliseconds:
 ```c
 MA_API ma_uint32 ma_calculate_buffer_size_in_milliseconds_from_frames ( ma_uint32 bufferSizeInFrames , ma_uint32 sampleRate )
 ```
-
-Вычисляет размер buffer в миллисекундах (округляется вверх) на основе указанного количества frame и частоты дискретизации.
 
 **Нативный результат:** `ma_uint32`.
 
@@ -2736,6 +2741,8 @@ audio\miniaudio\ma_calculate_buffer_size_in_milliseconds_from_frames(input_buffe
 <a id="method-capi_60af6d641839866c"></a>
 ## `ma_calloc`
 
+calloc()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2748,8 +2755,6 @@ audio\miniaudio\ma_calculate_buffer_size_in_milliseconds_from_frames(input_buffe
 ```c
 MA_API void * ma_calloc ( size_t sz , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-calloc()
 
 **Нативный результат:** `void *`.
 
@@ -3044,6 +3049,8 @@ audio\miniaudio\ma_channel_converter_uninit(input_pConverter input_pAllocationCa
 <a id="method-capi_a2fec6b1672d9413"></a>
 ## `ma_channel_map_contains_channel_position`
 
+Помощник для определения того, присутствует ли канал в данной карте каналов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3058,10 +3065,6 @@ audio\miniaudio\ma_channel_converter_uninit(input_pConverter input_pAllocationCa
 MA_API ma_bool32 ma_channel_map_contains_channel_position ( ma_uint32 channels , const ma_channel * pChannelMap , ma_channel channelPosition )
 ```
 
-Помощник для определения того, присутствует ли канал в данной карте каналов.
-
-buffer карты каналов должен иметь емкость не менее `channels`.
-
 **Нативный результат:** `ma_bool32`.
 
 **Форма вызова [`ma_channel_map_contains_channel_position`](../audio.lm2#L44158):**
@@ -3069,6 +3072,13 @@ buffer карты каналов должен иметь емкость не м�
 ```lm2
 audio\miniaudio\ma_channel_map_contains_channel_position(input_channels input_pChannelMap input_channelPosition)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+buffer карты каналов должен иметь емкость не менее `channels`.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58104)
 
@@ -3079,6 +3089,8 @@ audio\miniaudio\ma_channel_map_contains_channel_position(input_channels input_pC
 
 <a id="method-capi_efa6d241bb2f6453"></a>
 ## `ma_channel_map_copy`
+
+Копирует карту каналов.
 
 ### Аргументы
 
@@ -3092,10 +3104,6 @@ audio\miniaudio\ma_channel_map_contains_channel_position(input_channels input_pC
 MA_API void ma_channel_map_copy ( ma_channel * pOut , const ma_channel * pIn , ma_uint32 channels )
 ```
 
-Копирует карту каналов.
-
-buffer карты входных и выходных каналов должны иметь емкость не менее `channels`.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ma_channel_map_copy`](../audio.lm2#L47288):**
@@ -3103,6 +3111,13 @@ buffer карты входных и выходных каналов должны
 ```lm2
 audio\miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+buffer карты входных и выходных каналов должны иметь емкость не менее `channels`.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58029)
 
@@ -3113,6 +3128,8 @@ audio\miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
 
 <a id="method-capi_1bf02d754ff00fc6"></a>
 ## `ma_channel_map_copy_or_default`
+
+Копирует карту каналов, если она указана, в противном случае копирует карту каналов по умолчанию.
 
 ### Аргументы
 
@@ -3127,10 +3144,6 @@ audio\miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
 MA_API void ma_channel_map_copy_or_default ( ma_channel * pOut , size_t channelMapCapOut , const ma_channel * pIn , ma_uint32 channels )
 ```
 
-Копирует карту каналов, если она указана, в противном случае копирует карту каналов по умолчанию.
-
-output buffer должен иметь емкость не менее `channels`. Если не NULL, карта входных каналов также должна иметь емкость не менее `channels`.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ma_channel_map_copy_or_default`](../audio.lm2#L47304):**
@@ -3138,6 +3151,13 @@ output buffer должен иметь емкость не менее `channels`.
 ```lm2
 audio\miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut input_pIn input_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+output buffer должен иметь емкость не менее `channels`. Если не NULL, карта входных каналов также должна иметь емкость не менее `channels`.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58036)
 
@@ -3148,6 +3168,8 @@ audio\miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut
 
 <a id="method-capi_6d8b74270b8b015f"></a>
 ## `ma_channel_map_find_channel_position`
+
+Найдите положение канала на данной карте каналов. Возвращает MA_TRUE, если канал найден; MA_FALSE иначе. index канала выводится в `pChannelIndex`.
 
 ### Аргументы
 
@@ -3164,10 +3186,6 @@ audio\miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut
 MA_API ma_bool32 ma_channel_map_find_channel_position ( ma_uint32 channels , const ma_channel * pChannelMap , ma_channel channelPosition , ma_uint32 * pChannelIndex )
 ```
 
-Найдите положение канала на данной карте каналов. Возвращает MA_TRUE, если канал найден; MA_FALSE иначе. index канала выводится в `pChannelIndex`.
-
-buffer карты каналов должен иметь емкость не менее `channels`.
-
 **Нативный результат:** `ma_bool32`.
 
 **Форма вызова [`ma_channel_map_find_channel_position`](../audio.lm2#L44176):**
@@ -3175,6 +3193,13 @@ buffer карты каналов должен иметь емкость не м�
 ```lm2
 audio\miniaudio\ma_channel_map_find_channel_position(input_channels input_pChannelMap input_channelPosition input_pChannelIndex)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+buffer карты каналов должен иметь емкость не менее `channels`.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58109)
 
@@ -3185,6 +3210,8 @@ audio\miniaudio\ma_channel_map_find_channel_position(input_channels input_pChann
 
 <a id="method-capi_edd011c5e0a69b0a"></a>
 ## `ma_channel_map_get_channel`
+
+Получает позицию указанного канала в данной карте каналов.
 
 ### Аргументы
 
@@ -3200,10 +3227,6 @@ audio\miniaudio\ma_channel_map_find_channel_position(input_channels input_pChann
 MA_API ma_channel ma_channel_map_get_channel ( const ma_channel * pChannelMap , ma_uint32 channelCount , ma_uint32 channelIndex )
 ```
 
-Получает позицию указанного канала в данной карте каналов.
-
-parameter pChannelMap может иметь значение null, и в этом случае будет использоваться карта каналов miniaudio по умолчанию.
-
 **Нативный результат:** `ma_channel`.
 
 **Форма вызова [`ma_channel_map_get_channel`](../audio.lm2#L45064):**
@@ -3211,6 +3234,13 @@ parameter pChannelMap может иметь значение null, и в это�
 ```lm2
 audio\miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount input_channelIndex)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter pChannelMap может иметь значение null, и в этом случае будет использоваться карта каналов miniaudio по умолчанию.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:57279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57279)
 
@@ -3221,6 +3251,8 @@ audio\miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount 
 
 <a id="method-capi_c5564ab36c4e0f70"></a>
 ## `ma_channel_map_init_blank`
+
+Инициализирует пустую карту каналов.
 
 ### Аргументы
 
@@ -3233,10 +3265,6 @@ audio\miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount 
 MA_API void ma_channel_map_init_blank ( ma_channel * pChannelMap , ma_uint32 channels )
 ```
 
-Инициализирует пустую карту каналов.
-
-Если где-либо указана пустая карта каналов, это означает, что следует использовать собственную карту каналов.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ma_channel_map_init_blank`](../audio.lm2#L47274):**
@@ -3244,6 +3272,13 @@ MA_API void ma_channel_map_init_blank ( ma_channel * pChannelMap , ma_uint32 cha
 ```lm2
 audio\miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если где-либо указана пустая карта каналов, это означает, что следует использовать собственную карту каналов.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:57292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57292)
 
@@ -3254,6 +3289,8 @@ audio\miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
 
 <a id="method-capi_dca82a74f9b4fc9c"></a>
 ## `ma_channel_map_init_standard`
+
+Помощник для получения стандартной карты каналов.
 
 ### Аргументы
 
@@ -3268,10 +3305,6 @@ audio\miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
 MA_API void ma_channel_map_init_standard ( ma_standard_channel_map standardChannelMap , ma_channel * pChannelMap , size_t channelMapCap , ma_uint32 channels )
 ```
 
-Помощник для получения стандартной карты каналов.
-
-buffer карты выходного канала должен иметь емкость не менее `channelMapCap`.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ma_channel_map_init_standard`](../audio.lm2#L43976):**
@@ -3279,6 +3312,13 @@ buffer карты выходного канала должен иметь емк
 ```lm2
 audio\miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pChannelMap input_channelMapCap input_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+buffer карты выходного канала должен иметь емкость не менее `channelMapCap`.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58010)
 
@@ -3289,6 +3329,8 @@ audio\miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pCha
 
 <a id="method-capi_305929552a68ebdb"></a>
 ## `ma_channel_map_is_blank`
+
+Помощник для определения того, пуста ли карта каналов (все каналы установлены на MA_CHANNEL_NONE).
 
 ### Аргументы
 
@@ -3303,10 +3345,6 @@ audio\miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pCha
 MA_API ma_bool32 ma_channel_map_is_blank ( const ma_channel * pChannelMap , ma_uint32 channels )
 ```
 
-Помощник для определения того, пуста ли карта каналов (все каналы установлены на MA_CHANNEL_NONE).
-
-buffer карты каналов должен иметь емкость не менее `channels`.
-
 **Нативный результат:** `ma_bool32`.
 
 **Форма вызова [`ma_channel_map_is_blank`](../audio.lm2#L45042):**
@@ -3314,6 +3352,13 @@ buffer карты каналов должен иметь емкость не м�
 ```lm2
 audio\miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+buffer карты каналов должен иметь емкость не менее `channels`.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58086)
 
@@ -3324,6 +3369,8 @@ audio\miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
 
 <a id="method-capi_a5ffd0e9ea594999"></a>
 ## `ma_channel_map_is_equal`
+
+Помощник для сравнения двух карт каналов на равенство.
 
 ### Аргументы
 
@@ -3339,12 +3386,6 @@ audio\miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
 MA_API ma_bool32 ma_channel_map_is_equal ( const ma_channel * pChannelMapA , const ma_channel * pChannelMapB , ma_uint32 channels )
 ```
 
-Помощник для сравнения двух карт каналов на равенство.
-
-Это предполагает, что количество каналов у них одинаковое.
-
-Оба buffer карты каналов должны иметь емкость не менее `channels`.
-
 **Нативный результат:** `ma_bool32`.
 
 **Форма вызова [`ma_channel_map_is_equal`](../audio.lm2#L45096):**
@@ -3352,6 +3393,15 @@ MA_API ma_bool32 ma_channel_map_is_equal ( const ma_channel * pChannelMapA , con
 ```lm2
 audio\miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB input_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это предполагает, что количество каналов у них одинаковое.
+
+Оба buffer карты каналов должны иметь емкость не менее `channels`.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58069)
 
@@ -3362,6 +3412,8 @@ audio\miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB in
 
 <a id="method-capi_ce852d3ca5f802ad"></a>
 ## `ma_channel_map_is_valid`
+
+Определяет, действительна ли карта каналов.
 
 ### Аргументы
 
@@ -3376,7 +3428,16 @@ audio\miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB in
 MA_API ma_bool32 ma_channel_map_is_valid ( const ma_channel * pChannelMap , ma_uint32 channels )
 ```
 
-Определяет, действительна ли карта каналов.
+**Нативный результат:** `ma_bool32`.
+
+**Форма вызова [`ma_channel_map_is_valid`](../audio.lm2#L45049):**
+
+```lm2
+audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Пустая карта каналов действительна (все каналы установлены на MA_CHANNEL_NONE). Способ обработки пустой карты каналов зависит от context, но обычно рассматривается как сквозная передача.
 
@@ -3386,13 +3447,7 @@ MA_API ma_bool32 ma_channel_map_is_valid ( const ma_channel * pChannelMap , ma_u
 
 buffer карты каналов должен иметь емкость не менее `channels`.
 
-**Нативный результат:** `ma_bool32`.
-
-**Форма вызова [`ma_channel_map_is_valid`](../audio.lm2#L45049):**
-
-```lm2
-audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58049)
 
@@ -3403,6 +3458,8 @@ audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
 
 <a id="method-capi_114c27d6adf6aa75"></a>
 ## `ma_channel_map_to_string`
+
+Генерирует string, представляющую данную карту каналов.
 
 ### Аргументы
 
@@ -3419,12 +3476,6 @@ audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
 MA_API size_t ma_channel_map_to_string ( const ma_channel * pChannelMap , ma_uint32 channels , char * pBufferOut , size_t bufferCap )
 ```
 
-Генерирует string, представляющую данную карту каналов.
-
-Это предназначено для печати и отладки, а не для сериализации/десериализации.
-
-Возвращает длину string, не включая нулевой знак завершения.
-
 **Нативный результат:** `size_t`.
 
 **Форма вызова [`ma_channel_map_to_string`](../audio.lm2#L45081):**
@@ -3432,6 +3483,15 @@ MA_API size_t ma_channel_map_to_string ( const ma_channel * pChannelMap , ma_uin
 ```lm2
 audio\miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_pBufferOut input_bufferCap)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это предназначено для печати и отладки, а не для сериализации/десериализации.
+
+Возвращает длину string, не включая нулевой знак завершения.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58131)
 
@@ -3442,6 +3502,8 @@ audio\miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_
 
 <a id="method-capi_4f1541dc58a1e028"></a>
 ## `ma_channel_position_to_string`
+
+Получает удобочитаемую версию позиции канала.
 
 ### Аргументы
 
@@ -3454,8 +3516,6 @@ audio\miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_
 ```c
 MA_API const char * ma_channel_position_to_string ( ma_channel channel )
 ```
-
-Получает удобочитаемую версию позиции канала.
 
 **Нативный результат:** `const char *`.
 
@@ -3642,6 +3702,8 @@ audio\miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
 <a id="method-capi_93e3862c9610d938"></a>
 ## `ma_clip_samples_u8`
 
+Образцы клипов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3653,8 +3715,6 @@ audio\miniaudio\ma_clip_samples_s32(input_pDst input_pSrc input_count)
 ```c
 MA_API void ma_clip_samples_u8 ( ma_uint8 * pDst , const ma_int16 * pSrc , ma_uint64 count )
 ```
-
-Образцы клипов.
 
 **Нативный результат:** `void`.
 
@@ -3674,6 +3734,8 @@ audio\miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
 <a id="method-capi_9bb5b483df4261d7"></a>
 ## `ma_context_config_init`
 
+Инициализирует object `ma_context_config`.
+
 ### Аргументы
 
 Без аргументов.
@@ -3684,7 +3746,16 @@ audio\miniaudio\ma_clip_samples_u8(input_pDst input_pSrc input_count)
 MA_API ma_context_config ma_context_config_init ( void )
 ```
 
-Инициализирует object `ma_context_config`.
+**Нативный результат:** `ma_context_config`.
+
+**Форма вызова [`ma_context_config_init`](../audio.lm2#L52486):**
+
+```lm2
+audio\miniaudio\ma_context_config_init()
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 return value
 ------------ `ma_context_config` инициализируется значениями по умолчанию.
@@ -3697,13 +3768,7 @@ return value
 См. также
 -------- ma_context_init()
 
-**Нативный результат:** `ma_context_config`.
-
-**Форма вызова [`ma_context_config_init`](../audio.lm2#L52486):**
-
-```lm2
-audio\miniaudio\ma_context_config_init()
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43351)
 
@@ -3714,6 +3779,8 @@ audio\miniaudio\ma_context_config_init()
 
 <a id="method-capi_c6060b310ac492b5"></a>
 ## `ma_context_enumerate_devices`
+
+Перечисляет каждое устройство (как воспроизведение, так и захват).
 
 ### Аргументы
 
@@ -3729,7 +3796,16 @@ audio\miniaudio\ma_context_config_init()
 MA_API ma_result ma_context_enumerate_devices ( ma_context * pContext , ma_enum_devices_callback_proc callback , void * pUserData )
 ```
 
-Перечисляет каждое устройство (как воспроизведение, так и захват).
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_context_enumerate_devices`](../audio.lm2#L47338):**
+
+```lm2
+audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Это function перечисления более низкого уровня по сравнению с более простой в использовании `ma_context_get_devices()`. Используйте `ma_context_enumerate_devices()`, если вы предпочитаете не использовать внутреннее распределение heap или он просто больше подходит вашему коду.
 
@@ -3777,13 +3853,7 @@ Error.
 См. также
 -------- ma_context_get_devices()
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_context_enumerate_devices`](../audio.lm2#L47338):**
-
-```lm2
-audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43616)
 
@@ -3794,6 +3864,8 @@ audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input
 
 <a id="method-capi_38e917f76ff09e50"></a>
 ## `ma_context_get_device_info`
+
+Получает информацию об устройстве заданного type с указанным ID и режимом общего доступа.
 
 ### Аргументы
 
@@ -3810,7 +3882,16 @@ audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input
 MA_API ma_result ma_context_get_device_info ( ma_context * pContext , ma_device_type deviceType , const ma_device_id * pDeviceID , ma_device_info * pDeviceInfo )
 ```
 
-Получает информацию об устройстве заданного type с указанным ID и режимом общего доступа.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_context_get_device_info`](../audio.lm2#L47323):**
+
+```lm2
+audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pContext (in)
@@ -3838,13 +3919,7 @@ return value
 
 Это оставляет pDeviceInfo неизмененным в результате ошибки.
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_context_get_device_info`](../audio.lm2#L47323):**
-
-```lm2
-audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43741)
 
@@ -3855,6 +3930,8 @@ audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input
 
 <a id="method-capi_ec1384de8c3142ef"></a>
 ## `ma_context_get_devices`
+
+Получает основную информацию о каждом активном устройстве воспроизведения и/или захвата.
 
 ### Аргументы
 
@@ -3872,7 +3949,36 @@ audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input
 MA_API ma_result ma_context_get_devices ( ma_context * pContext , ma_device_info * * ppPlaybackDeviceInfos , ma_uint32 * pPlaybackDeviceCount , ma_device_info * * ppCaptureDeviceInfos , ma_uint32 * pCaptureDeviceCount )
 ```
 
-Получает основную информацию о каждом активном устройстве воспроизведения и/или захвата.
+**Нативный результат:** `ma_result`.
+
+**Фрагмент исходного примера:**
+
+```c
+if (ma_context_init(NULL, 0, NULL, &context) != MA_SUCCESS) {
+    printf("Failed to initialize context.\n");
+    return -2;
+}
+
+result = ma_context_get_devices(&context, &pPlaybackDeviceInfos, &playbackDeviceCount, &pCaptureDeviceInfos, &captureDeviceCount);
+if (result != MA_SUCCESS) {
+    printf("Failed to retrieve device information.\n");
+    return -3;
+}
+
+printf("Playback Devices\n");
+for (iDevice = 0; iDevice < playbackDeviceCount; ++iDevice) {
+```
+
+Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
+
+**Форма вызова [`ma_context_get_devices`](../audio.lm2#L47381):**
+
+```lm2
+audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Эта function выделит внутреннюю memory для списков устройств и вернет pointer на них через parameter `ppPlaybackDeviceInfos` и `ppCaptureDeviceInfos`. Если вы не хотите нести накладные расходы на эти выделения, рассмотрите возможность использования `ma_context_enumerate_devices()`, который вместо этого будет использовать callback.
 
@@ -3910,33 +4016,7 @@ return value
 См. также
 -------- ma_context_enumerate_devices()
 
-**Нативный результат:** `ma_result`.
-
-**Фрагмент исходного примера:**
-
-```c
-if (ma_context_init(NULL, 0, NULL, &context) != MA_SUCCESS) {
-    printf("Failed to initialize context.\n");
-    return -2;
-}
-
-result = ma_context_get_devices(&context, &pPlaybackDeviceInfos, &playbackDeviceCount, &pCaptureDeviceInfos, &captureDeviceCount);
-if (result != MA_SUCCESS) {
-    printf("Failed to retrieve device information.\n");
-    return -3;
-}
-
-printf("Playback Devices\n");
-for (iDevice = 0; iDevice < playbackDeviceCount; ++iDevice) {
-```
-
-Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
-
-**Форма вызова [`ma_context_get_devices`](../audio.lm2#L47381):**
-
-```lm2
-audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43686)
 
@@ -3947,6 +4027,8 @@ audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfo
 
 <a id="method-capi_60d80bb2a68020ec"></a>
 ## `ma_context_get_log`
+
+Получает pointer на object журнала, связанный с этим context.
 
 ### Аргументы
 
@@ -3960,7 +4042,16 @@ audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfo
 MA_API ma_log * ma_context_get_log ( ma_context * pContext )
 ```
 
-Получает pointer на object журнала, связанный с этим context.
+**Нативный результат:** `ma_log *`.
+
+**Форма вызова [`ma_context_get_log`](../audio.lm2#L53806):**
+
+```lm2
+audio\miniaudio\ma_context_get_log(input_pContext)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Примечания
 ------- Передайте возвращенный pointer на `ma_log_post()`, `ma_log_postv()`  или `ma_log_postf()`, чтобы опубликовать сообщение журнала.
@@ -3970,13 +4061,7 @@ MA_API ma_log * ma_context_get_log ( ma_context * pContext )
 return value
 ------------ pointer на object `ma_log`, который context использует для публикации сообщений журнала. Если произойдет какая-то ошибка, будет возвращен NULL.
 
-**Нативный результат:** `ma_log *`.
-
-**Форма вызова [`ma_context_get_log`](../audio.lm2#L53806):**
-
-```lm2
-audio\miniaudio\ma_context_get_log(input_pContext)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43606)
 
@@ -3987,6 +4072,8 @@ audio\miniaudio\ma_context_get_log(input_pContext)
 
 <a id="method-capi_5da0b77154ebe0fa"></a>
 ## `ma_context_init`
+
+Инициализирует context.
 
 ### Аргументы
 
@@ -4003,7 +4090,36 @@ audio\miniaudio\ma_context_get_log(input_pContext)
 MA_API ma_result ma_context_init ( const ma_backend backends [ ] , ma_uint32 backendCount , const ma_context_config * pConfig , ma_context * pContext )
 ```
 
-Инициализирует context.
+**Нативный результат:** `ma_result`.
+
+**Фрагмент исходного примера:**
+
+```c
+ma_uint32 playbackDeviceCount;
+ma_device_info* pCaptureDeviceInfos;
+ma_uint32 captureDeviceCount;
+ma_uint32 iDevice;
+
+if (ma_context_init(NULL, 0, NULL, &context) != MA_SUCCESS) {
+    printf("Failed to initialize context.\n");
+    return -2;
+}
+
+result = ma_context_get_devices(&context, &pPlaybackDeviceInfos, &playbackDeviceCount, &pCaptureDeviceInfos, &captureDeviceCount);
+if (result != MA_SUCCESS) {
+    printf("Failed to retrieve device information.\n");
+```
+
+Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
+
+**Форма вызова [`ma_context_init`](../audio.lm2#L43209):**
+
+```lm2
+audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 context используется для выбора и инициализации соответствующего бэкэнда и для представления бэкэнда на более глобальном уровне, чем уровень отдельного устройства. Для многих устройств существует один context, и устройство создается на основе context. Для перечисления устройств необходим context.
 
@@ -4129,8 +4245,6 @@ jack.tryStartServer Стоит ли пытаться автоматически 
 Пример 1 — инициализация по умолчанию
 ---------------------------------- В примере ниже показано, как инициализировать context, используя конфигурацию по умолчанию.
 
-
-
 ```c
 ma_context context;
 ma_result result = ma_context_init(NULL, 0, NULL, &context);
@@ -4139,14 +4253,10 @@ Error.
 }
 ```
 
-
-
 Пример 2 — пользовательская конфигурация
 -------------------------------- В примере ниже показано, как инициализировать context с использованием пользовательских приоритетов серверной части и пользовательской конфигурации. В этом гипотетическом примере программа хочет отдать приоритет ALSA над PulseAudio в Linux. Они также хотят избежать использования серверной части WinMM в Windows, поскольку ее задержка слишком велика. Они также хотят, чтобы возвращалась ошибка, если действительный бэкэнд недоступен, чего они добиваются, исключив нулевой бэкэнд.
 
 Для настройки программа хочет захватывать любые сообщения журнала, чтобы их можно было, например, направить в файл журнала и пользовательский интерфейс.
-
-
 
 ```c
 ma_backend backends[] = {
@@ -4176,39 +4286,11 @@ You could also attach a log callback post-initialization:
 ma_log_register_callback(ma_context_get_log(&context), ma_log_callback_init(my_log_callback, pMyLogUserData));
 ```
 
-
-
 См. также
 -------- ma_context_config_init()
 ma_context_uninit()
 
-**Нативный результат:** `ma_result`.
-
-**Фрагмент исходного примера:**
-
-```c
-ma_uint32 playbackDeviceCount;
-ma_device_info* pCaptureDeviceInfos;
-ma_uint32 captureDeviceCount;
-ma_uint32 iDevice;
-
-if (ma_context_init(NULL, 0, NULL, &context) != MA_SUCCESS) {
-    printf("Failed to initialize context.\n");
-    return -2;
-}
-
-result = ma_context_get_devices(&context, &pPlaybackDeviceInfos, &playbackDeviceCount, &pCaptureDeviceInfos, &captureDeviceCount);
-if (result != MA_SUCCESS) {
-    printf("Failed to retrieve device information.\n");
-```
-
-Доступные способы работы со звуком зависят от системы. Лицензия примера — Unlicense OR MIT-0.
-
-**Форма вызова [`ma_context_init`](../audio.lm2#L43209):**
-
-```lm2
-audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43359)
 
@@ -4219,6 +4301,8 @@ audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig 
 
 <a id="method-capi_67b82b63ddb90591"></a>
 ## `ma_context_is_loopback_supported`
+
+Определяет, поддерживает ли данный context режим обратной связи.
 
 ### Аргументы
 
@@ -4232,7 +4316,16 @@ audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig 
 MA_API ma_bool32 ma_context_is_loopback_supported ( ma_context * pContext )
 ```
 
-Определяет, поддерживает ли данный context режим обратной связи.
+**Нативный результат:** `ma_bool32`.
+
+**Форма вызова [`ma_context_is_loopback_supported`](../audio.lm2#L53784):**
+
+```lm2
+audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pContext (in)
@@ -4241,13 +4334,7 @@ A pointer на запрашиваемый context.
 return value
 ------------ MA_TRUE, если context поддерживает режим обратной связи; MA_FALSE иначе.
 
-**Нативный результат:** `ma_bool32`.
-
-**Форма вызова [`ma_context_is_loopback_supported`](../audio.lm2#L53784):**
-
-```lm2
-audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43772)
 
@@ -4259,6 +4346,8 @@ audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
 <a id="method-capi_796535609c793127"></a>
 ## `ma_context_sizeof`
 
+Получает размер object ma_context.
+
 ### Аргументы
 
 Без аргументов.
@@ -4269,10 +4358,6 @@ audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
 MA_API size_t ma_context_sizeof ( void )
 ```
 
-Получает размер object ma_context.
-
-В основном это делается для того, чтобы binding знали, сколько memory выделить.
-
 **Нативный результат:** `size_t`.
 
 **Форма вызова [`ma_context_sizeof`](../audio.lm2#L52585):**
@@ -4280,6 +4365,13 @@ MA_API size_t ma_context_sizeof ( void )
 ```lm2
 audio\miniaudio\ma_context_sizeof()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В основном это делается для того, чтобы binding знали, сколько memory выделить.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43600)
 
@@ -4290,6 +4382,8 @@ audio\miniaudio\ma_context_sizeof()
 
 <a id="method-capi_91de30e826d10485"></a>
 ## `ma_context_uninit`
+
+Деинициализирует context.
 
 ### Аргументы
 
@@ -4302,20 +4396,6 @@ audio\miniaudio\ma_context_sizeof()
 ```c
 MA_API ma_result ma_context_uninit ( ma_context * pContext )
 ```
-
-Деинициализирует context.
-
-return value
------------- MA_SUCCESS в случае успеха; в противном случае любой другой error code.
-
-Безопасность thread
-------------- Небезопасно. Не вызывайте эту function в нескольких thread, поскольку некоторые серверные части читают и записывают глобальное состояние.
-
-Примечания
-------- Результаты не определены, если вы вызываете это, когда любое устройство, созданное в этом context, все еще активно.
-
-См. также
--------- ma_context_init()
 
 **Нативный результат:** `ma_result`.
 
@@ -4343,6 +4423,23 @@ return value
 audio\miniaudio\ma_context_uninit(input_pContext)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+return value
+------------ MA_SUCCESS в случае успеха; в противном случае любой другой error code.
+
+Безопасность thread
+------------- Небезопасно. Не вызывайте эту function в нескольких thread, поскольку некоторые серверные части читают и записывают глобальное состояние.
+
+Примечания
+------- Результаты не определены, если вы вызываете это, когда любое устройство, созданное в этом context, все еще активно.
+
+См. также
+-------- ma_context_init()
+
+</details>
+
 **Реализация в заголовке:** [miniaudio.h:43578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43578)
 
 Источник: [miniaudio.h:8322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8322) · [miniaudio.h:8345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8345) · [simple_enumeration.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_enumeration.c#L48) · [miniaudio.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L203)
@@ -4352,6 +4449,8 @@ audio\miniaudio\ma_context_uninit(input_pContext)
 
 <a id="method-capi_5e6f1206e72fb813"></a>
 ## `ma_convert_frames`
+
+Высокоуровневый помощник для полноформатного преобразования за один раз. Возвращает количество выходных frame. Вызовите это с pOut, установленным в NULL, чтобы определить необходимый размер output buffer. frameCountOut должен быть установлен на емкость pOut. Если pOut равен NULL, frameCountOut , он игнорируется.
 
 ### Аргументы
 
@@ -4374,12 +4473,6 @@ audio\miniaudio\ma_context_uninit(input_pContext)
 MA_API ma_uint64 ma_convert_frames ( void * pOut , ma_uint64 frameCountOut , ma_format formatOut , ma_uint32 channelsOut , ma_uint32 sampleRateOut , const void * pIn , ma_uint64 frameCountIn , ma_format formatIn , ma_uint32 channelsIn , ma_uint32 sampleRateIn )
 ```
 
-Высокоуровневый помощник для полноформатного преобразования за один раз. Возвращает количество выходных frame. Вызовите это с pOut, установленным в NULL, чтобы определить необходимый размер output buffer. frameCountOut должен быть установлен на емкость pOut. Если pOut равен NULL, frameCountOut , он игнорируется.
-
-return value 0 указывает на ошибку.
-
-Эта function полезна для одноразовых массовых преобразований, но если вы передаете данные в потоковом режиме, вместо этого вам следует использовать API-интерфейсы ma_data_converter.
-
 **Нативный результат:** `ma_uint64`.
 
 **Форма вызова [`ma_convert_frames`](../audio.lm2#L44601):**
@@ -4387,6 +4480,15 @@ return value 0 указывает на ошибку.
 ```lm2
 audio\miniaudio\ma_convert_frames(input_pOut input_frameCountOut input_formatOut input_channelsOut input_sampleRateOut input_pIn input_frameCountIn input_formatIn input_channelsIn input_sampleRateIn)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+return value 0 указывает на ошибку.
+
+Эта function полезна для одноразовых массовых преобразований, но если вы передаете данные в потоковом режиме, вместо этого вам следует использовать API-интерфейсы ma_data_converter.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:58238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58238)
 
@@ -5003,6 +5105,8 @@ audio\miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSam
 <a id="method-capi_8d4b1406e10d8546"></a>
 ## `ma_copy_and_apply_volume_factor_u8`
 
+Помощник для применения коэффициента объема к образцам.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5016,10 +5120,6 @@ audio\miniaudio\ma_copy_and_apply_volume_factor_s32(input_pSamplesOut input_pSam
 MA_API void ma_copy_and_apply_volume_factor_u8 ( ma_uint8 * pSamplesOut , const ma_uint8 * pSamplesIn , ma_uint64 sampleCount , float factor )
 ```
 
-Помощник для применения коэффициента объема к образцам.
-
-Обратите внимание, что исходный и целевой buffer могут быть одинаковыми, и в этом случае операция будет выполняться на месте.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ma_copy_and_apply_volume_factor_u8`](../audio.lm2#L52054):**
@@ -5027,6 +5127,13 @@ MA_API void ma_copy_and_apply_volume_factor_u8 ( ma_uint8 * pSamplesOut , const 
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что исходный и целевой buffer могут быть одинаковыми, и в этом случае операция будет выполняться на месте.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44903)
 
@@ -5037,6 +5144,8 @@ audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamp
 
 <a id="method-capi_fe4f16c03a247fa1"></a>
 ## `ma_copy_pcm_frames`
+
+Копирует frame PCM из одного buffer в другой.
 
 ### Аргументы
 
@@ -5051,8 +5160,6 @@ audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamp
 ```c
 MA_API void ma_copy_pcm_frames ( void * dst , const void * src , ma_uint64 frameCount , ma_format format , ma_uint32 channels )
 ```
-
-Копирует frame PCM из одного buffer в другой.
 
 **Нативный результат:** `void`.
 
@@ -5729,6 +5836,8 @@ audio\miniaudio\ma_data_source_get_data_format(input_pDataSource input_pFormat i
 <a id="method-capi_e9c35cc6c8729b00"></a>
 ## `ma_data_source_get_length_in_pcm_frames`
 
+Возвращает MA_NOT_IMPLEMENTED, если длина неизвестна или не может быть определена. Декодеры могут вернуть это.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5741,8 +5850,6 @@ audio\miniaudio\ma_data_source_get_data_format(input_pDataSource input_pFormat i
 ```c
 MA_API ma_result ma_data_source_get_length_in_pcm_frames ( ma_data_source * pDataSource , ma_uint64 * pLength )
 ```
-
-Возвращает MA_NOT_IMPLEMENTED, если длина неизвестна или не может быть определена. Декодеры могут вернуть это.
 
 **Нативный результат:** `ma_result`.
 
@@ -6203,6 +6310,8 @@ audio\miniaudio\ma_data_source_node_uninit(input_pDataSourceNode input_pAllocati
 <a id="method-capi_a52772972a3599e4"></a>
 ## `ma_data_source_read_pcm_frames`
 
+Должен поддерживать pFramesOut = NULL , в этом случае следует выполнить прямой поиск.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6217,8 +6326,6 @@ audio\miniaudio\ma_data_source_node_uninit(input_pDataSourceNode input_pAllocati
 ```c
 MA_API ma_result ma_data_source_read_pcm_frames ( ma_data_source * pDataSource , void * pFramesOut , ma_uint64 frameCount , ma_uint64 * pFramesRead )
 ```
-
-Должен поддерживать pFramesOut = NULL , в этом случае следует выполнить прямой поиск.
 
 **Нативный результат:** `ma_result`.
 
@@ -6256,6 +6363,8 @@ ReadChunk:
 <a id="method-capi_eeb69a9856c5093d"></a>
 ## `ma_data_source_seek_pcm_frames`
 
+Могу только стремиться вперед. Эквивалент ma_data_source_read_pcm_frames(pDataSource, NULL, frameCount, &framesRead);
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6269,8 +6378,6 @@ ReadChunk:
 ```c
 MA_API ma_result ma_data_source_seek_pcm_frames ( ma_data_source * pDataSource , ma_uint64 frameCount , ma_uint64 * pFramesSeeked )
 ```
-
-Могу только стремиться вперед. Эквивалент ma_data_source_read_pcm_frames(pDataSource, NULL, frameCount, &framesRead);
 
 **Нативный результат:** `ma_result`.
 
@@ -6290,6 +6397,8 @@ audio\miniaudio\ma_data_source_seek_pcm_frames(input_pDataSource input_frameCoun
 <a id="method-capi_37acf69b316224e5"></a>
 ## `ma_data_source_seek_seconds`
 
+Могу только стремиться вперед. Абстракция к ma_data_source_seek_pcm_frames()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6303,8 +6412,6 @@ audio\miniaudio\ma_data_source_seek_pcm_frames(input_pDataSource input_frameCoun
 ```c
 MA_API ma_result ma_data_source_seek_seconds ( ma_data_source * pDataSource , float secondCount , float * pSecondsSeeked )
 ```
-
-Могу только стремиться вперед. Абстракция к ma_data_source_seek_pcm_frames()
 
 **Нативный результат:** `ma_result`.
 
@@ -6355,6 +6462,8 @@ audio\miniaudio\ma_data_source_seek_to_pcm_frame(input_pDataSource input_frameIn
 <a id="method-capi_a4ad011330c7bec1"></a>
 ## `ma_data_source_seek_to_second`
 
+Абстракция к ma_data_source_seek_to_pcm_frame()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6367,8 +6476,6 @@ audio\miniaudio\ma_data_source_seek_to_pcm_frame(input_pDataSource input_frameIn
 ```c
 MA_API ma_result ma_data_source_seek_to_second ( ma_data_source * pDataSource , float seekPointInSeconds )
 ```
-
-Абстракция к ma_data_source_seek_to_pcm_frame()
 
 **Нативный результат:** `ma_result`.
 
@@ -6637,6 +6744,8 @@ audio\miniaudio\ma_decode_file(input_pFilePath input_pConfig input_pFrameCountOu
 <a id="method-capi_a348ed08f04d9605"></a>
 ## `ma_decode_from_vfs`
 
+Помощник для открытия и декодирования файла в выделенный в heap блок memory. Освободите возвращенный pointer с помощью ma_free(). При вводе pConfig должно быть установлено то, что вы хотите. На выходе будет установлено то, что вы получили.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6652,8 +6761,6 @@ audio\miniaudio\ma_decode_file(input_pFilePath input_pConfig input_pFrameCountOu
 ```c
 MA_API ma_result ma_decode_from_vfs ( ma_vfs * pVFS , const char * pFilePath , ma_decoder_config * pConfig , ma_uint64 * pFrameCountOut , void * * ppPCMFramesOut )
 ```
-
-Помощник для открытия и декодирования файла в выделенный в heap блок memory. Освободите возвращенный pointer с помощью ma_free(). При вводе pConfig должно быть установлено то, что вы хотите. На выходе будет установлено то, что вы получили.
 
 **Нативный результат:** `ma_result`.
 
@@ -6787,6 +6894,8 @@ audio\miniaudio\ma_decoder_config_init_default()
 <a id="method-capi_8f2313698877c114"></a>
 ## `ma_decoder_get_available_frames`
 
+Получает количество frame, которые можно прочитать до достижения конца.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6800,12 +6909,6 @@ audio\miniaudio\ma_decoder_config_init_default()
 MA_API ma_result ma_decoder_get_available_frames ( ma_decoder * pDecoder , ma_uint64 * pAvailableFrames )
 ```
 
-Получает количество frame, которые можно прочитать до достижения конца.
-
-Это вызывает `ma_decoder_get_length_in_pcm_frames()`, поэтому вам необходимо знать правила для этой function, в частности, следить за тем, чтобы вы не вызывали ее в stream неопределенной длины, таких как интернет-радио.
-
-Если общую длину декодера невозможно получить, например, в случае с декодерами Vorbis, будет возвращен `MA_NOT_IMPLEMENTED`.
-
 **Нативный результат:** `ma_result`.
 
 **Форма вызова [`ma_decoder_get_available_frames`](../audio.lm2#L47741):**
@@ -6813,6 +6916,15 @@ MA_API ma_result ma_decoder_get_available_frames ( ma_decoder * pDecoder , ma_ui
 ```lm2
 audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это вызывает `ma_decoder_get_length_in_pcm_frames()`, поэтому вам необходимо знать правила для этой function, в частности, следить за тем, чтобы вы не вызывали ее в stream неопределенной длины, таких как интернет-радио.
+
+Если общую длину декодера невозможно получить, например, в случае с декодерами Vorbis, будет возвращен `MA_NOT_IMPLEMENTED`.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:67881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67881)
 
@@ -6823,6 +6935,8 @@ audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableF
 
 <a id="method-capi_f91692c53f2c7b62"></a>
 ## `ma_decoder_get_cursor_in_pcm_frames`
+
+Получает текущую позицию курсора чтения в frame PCM.
 
 ### Аргументы
 
@@ -6836,8 +6950,6 @@ audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableF
 ```c
 MA_API ma_result ma_decoder_get_cursor_in_pcm_frames ( ma_decoder * pDecoder , ma_uint64 * pCursor )
 ```
-
-Получает текущую позицию курсора чтения в frame PCM.
 
 **Нативный результат:** `ma_result`.
 
@@ -6857,6 +6969,8 @@ audio\miniaudio\ma_decoder_get_cursor_in_pcm_frames(input_pDecoder input_pCursor
 <a id="method-capi_05d1a92e63d6736c"></a>
 ## `ma_decoder_get_data_format`
 
+Получает format выходных данных декодера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6873,8 +6987,6 @@ audio\miniaudio\ma_decoder_get_cursor_in_pcm_frames(input_pDecoder input_pCursor
 ```c
 MA_API ma_result ma_decoder_get_data_format ( ma_decoder * pDecoder , ma_format * pFormat , ma_uint32 * pChannels , ma_uint32 * pSampleRate , ma_channel * pChannelMap , size_t channelMapCap )
 ```
-
-Получает format выходных данных декодера.
 
 **Нативный результат:** `ma_result`.
 
@@ -6894,6 +7006,8 @@ audio\miniaudio\ma_decoder_get_data_format(input_pDecoder input_pFormat input_pC
 <a id="method-capi_f6ef15ef3ff2a9e5"></a>
 ## `ma_decoder_get_length_in_pcm_frames`
 
+Получает длину декодера в frame PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6906,18 +7020,6 @@ audio\miniaudio\ma_decoder_get_data_format(input_pDecoder input_pFormat input_pC
 ```c
 MA_API ma_result ma_decoder_get_length_in_pcm_frames ( ma_decoder * pDecoder , ma_uint64 * pLength )
 ```
-
-Получает длину декодера в frame PCM.
-
-Не вызывайте это для потоков неопределенной длины, таких как интернет-радио.
-
-Если длина неизвестна или произошла ошибка, будет возвращен 0.
-
-Это всегда будет возвращать 0 для декодеров Vorbis. Это связано с ограничением stb_vorbis в режиме push, который miniaudio использует внутри себя.
-
-Для MP3 это будет декодировать весь файл. Не вызывайте это в сценариях, критичных по времени.
-
-Эта function не является thread-safe без вашей собственной синхронизации.
 
 **Нативный результат:** `ma_result`.
 
@@ -6942,6 +7044,21 @@ DecodedLength:
 ```
 
 При коде 0 длина равна 48 000 кадров. По ней можно оценить размер выходного массива.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Не вызывайте это для потоков неопределенной длины, таких как интернет-радио.
+
+Если длина неизвестна или произошла ошибка, будет возвращен 0.
+
+Это всегда будет возвращать 0 для декодеров Vorbis. Это связано с ограничением stb_vorbis в режиме push, который miniaudio использует внутри себя.
+
+Для MP3 это будет декодировать весь файл. Не вызывайте это в сценариях, критичных по времени.
+
+Эта function не является thread-safe без вашей собственной синхронизации.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:67842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67842)
 
@@ -7170,6 +7287,8 @@ audio\miniaudio\ma_decoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig i
 <a id="method-capi_b17b92db3bb2d1d9"></a>
 ## `ma_decoder_read_pcm_frames`
 
+Считывает frame PCM из данного декодера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7184,10 +7303,6 @@ audio\miniaudio\ma_decoder_init_vfs_w(input_pVFS input_pFilePath input_pConfig i
 ```c
 MA_API ma_result ma_decoder_read_pcm_frames ( ma_decoder * pDecoder , void * pFramesOut , ma_uint64 frameCount , ma_uint64 * pFramesRead )
 ```
-
-Считывает frame PCM из данного декодера.
-
-Это не является thread-safe без вашей собственной синхронизации.
 
 **Нативный результат:** `ma_result`.
 
@@ -7217,6 +7332,13 @@ int main(int argc, char** argv)
 audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это не является thread-safe без вашей собственной синхронизации.
+
+</details>
+
 **Реализация в заголовке:** [miniaudio.h:67590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67590)
 
 Источник: [miniaudio.h:10064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10064) · [miniaudio.h:10069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10069) · [simple_playback.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_playback.c#L24) · [miniaudio.h:67590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L67590)
@@ -7226,6 +7348,8 @@ audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input
 
 <a id="method-capi_a10f3dcaf3f9b603"></a>
 ## `ma_decoder_seek_to_pcm_frame`
+
+Ищет frame PCM на основе его абсолютного index.
 
 ### Аргументы
 
@@ -7240,10 +7364,6 @@ audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input
 MA_API ma_result ma_decoder_seek_to_pcm_frame ( ma_decoder * pDecoder , ma_uint64 frameIndex )
 ```
 
-Ищет frame PCM на основе его абсолютного index.
-
-Это не является thread-safe без вашей собственной синхронизации.
-
 **Нативный результат:** `ma_result`.
 
 **Форма вызова [`ma_decoder_seek_to_pcm_frame`](../audio.lm2#L47683):**
@@ -7251,6 +7371,13 @@ MA_API ma_result ma_decoder_seek_to_pcm_frame ( ma_decoder * pDecoder , ma_uint6
 ```lm2
 audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это не является thread-safe без вашей собственной синхронизации.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:67758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-67758)
 
@@ -7261,6 +7388,8 @@ audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
 
 <a id="method-capi_b8ccdd0c02ce05d8"></a>
 ## `ma_decoder_uninit`
+
+Деинициализирует декодер.
 
 ### Аргументы
 
@@ -7273,8 +7402,6 @@ audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
 ```c
 MA_API ma_result ma_decoder_uninit ( ma_decoder * pDecoder )
 ```
-
-Деинициализирует декодер.
 
 **Нативный результат:** `ma_result`.
 
@@ -7376,6 +7503,8 @@ audio\miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
 <a id="method-capi_394b040aa097b11b"></a>
 ## `ma_deinterleave_pcm_frames`
 
+Деинтерлевирует чередующийся buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7389,8 +7518,6 @@ audio\miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
 ```c
 MA_API void ma_deinterleave_pcm_frames ( ma_format format , ma_uint32 channels , ma_uint64 frameCount , const void * pInterleavedPCMFrames , void * * ppDeinterleavedPCMFrames )
 ```
-
-Деинтерлевирует чередующийся buffer.
 
 **Нативный результат:** `void`.
 
@@ -8062,6 +8189,8 @@ audio\miniaudio\ma_delay_uninit(input_pDelay input_pAllocationCallbacks)
 <a id="method-capi_43db07900b25f719"></a>
 ## `ma_device_config_init`
 
+Инициализирует конфигурацию устройства с настройками по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8074,7 +8203,36 @@ audio\miniaudio\ma_delay_uninit(input_pDelay input_pAllocationCallbacks)
 MA_API ma_device_config ma_device_config_init ( ma_device_type deviceType )
 ```
 
-Инициализирует конфигурацию устройства с настройками по умолчанию.
+**Нативный результат:** `ma_device_config`.
+
+**Фрагмент исходного примера:**
+
+```c
+if (ma_encoder_init_file(argv[1], &encoderConfig, &encoder) != MA_SUCCESS) {
+    printf("Failed to initialize output file.\n");
+    return -1;
+}
+
+deviceConfig = ma_device_config_init(ma_device_type_capture);
+deviceConfig.capture.format   = encoder.config.format;
+deviceConfig.capture.channels = encoder.config.channels;
+deviceConfig.sampleRate       = encoder.config.sampleRate;
+deviceConfig.dataCallback     = data_callback;
+deviceConfig.pUserData        = &encoder;
+
+result = ma_device_init(NULL, &deviceConfig, &device);
+```
+
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
+
+**Форма вызова [`ma_device_config_init`](../audio.lm2#L41716):**
+
+```lm2
+audio\miniaudio\ma_device_config_init(input_deviceType)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- deviceType (in)
@@ -8106,8 +8264,6 @@ return value
 Пример 1 — простая конфигурация
 -------------------------------- В приведенном ниже примере показано, что программа обычно хочет настроить как минимум для каждого устройства. Обратите внимание, что сначала вызывается `ma_device_config_init()`, а затем непосредственно изменяется возвращаемый object. Это важно, поскольку гарантирует, что ваша программа продолжит работать при добавлении новых parameter конфигурации в structure `ma_device_config`.
 
-
-
 ```c
 ma_device_config config = ma_device_config_init(ma_device_type_playback);
 config.playback.format   = ma_format_f32;
@@ -8117,39 +8273,11 @@ config.dataCallback      = ma_data_callback;
 config.pUserData         = pMyUserData;
 ```
 
-
-
 См. также
 -------- ma_device_init()
 ma_device_init_ex()
 
-**Нативный результат:** `ma_device_config`.
-
-**Фрагмент исходного примера:**
-
-```c
-if (ma_encoder_init_file(argv[1], &encoderConfig, &encoder) != MA_SUCCESS) {
-    printf("Failed to initialize output file.\n");
-    return -1;
-}
-
-deviceConfig = ma_device_config_init(ma_device_type_capture);
-deviceConfig.capture.format   = encoder.config.format;
-deviceConfig.capture.channels = encoder.config.channels;
-deviceConfig.sampleRate       = encoder.config.sampleRate;
-deviceConfig.dataCallback     = data_callback;
-deviceConfig.pUserData        = &encoder;
-
-result = ma_device_init(NULL, &deviceConfig, &device);
-```
-
-Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
-
-**Форма вызова [`ma_device_config_init`](../audio.lm2#L41716):**
-
-```lm2
-audio\miniaudio\ma_device_config_init(input_deviceType)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43782)
 
@@ -8160,6 +8288,8 @@ audio\miniaudio\ma_device_config_init(input_deviceType)
 
 <a id="method-capi_98c66b934f7b05f4"></a>
 ## `ma_device_get_context`
+
+Получает pointer на context, которому принадлежит данное устройство.
 
 ### Аргументы
 
@@ -8172,8 +8302,6 @@ audio\miniaudio\ma_device_config_init(input_deviceType)
 ```c
 MA_API ma_context * ma_device_get_context ( ma_device * pDevice )
 ```
-
-Получает pointer на context, которому принадлежит данное устройство.
 
 **Нативный результат:** `ma_context *`.
 
@@ -8193,6 +8321,8 @@ audio\miniaudio\ma_device_get_context(input_pDevice)
 <a id="method-capi_6fb6d921517d5e48"></a>
 ## `ma_device_get_info`
 
+Получает информацию об устройстве.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8207,7 +8337,16 @@ audio\miniaudio\ma_device_get_context(input_pDevice)
 MA_API ma_result ma_device_get_info ( ma_device * pDevice , ma_device_type type , ma_device_info * pDeviceInfo )
 ```
 
-Получает информацию об устройстве.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_get_info`](../audio.lm2#L47989):**
+
+```lm2
+audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pDevice (in)
@@ -8227,13 +8366,7 @@ return value
 Безопасность callback
 --------------- Небезопасно. Вам следует избегать вызова этого в callback данных, поскольку он может вызвать серверную часть, что может быть или не быть безопасным.
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_get_info`](../audio.lm2#L47989):**
-
-```lm2
-audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44381)
 
@@ -8244,6 +8377,8 @@ audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
 
 <a id="method-capi_bee53da4dfd33992"></a>
 ## `ma_device_get_log`
+
+Вспомогательная function для получения object журнала, связанного с context, которому принадлежит это устройство.
 
 ### Аргументы
 
@@ -8256,8 +8391,6 @@ audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
 ```c
 MA_API ma_log * ma_device_get_log ( ma_device * pDevice )
 ```
-
-Вспомогательная function для получения object журнала, связанного с context, которому принадлежит это устройство.
 
 **Нативный результат:** `ma_log *`.
 
@@ -8277,6 +8410,8 @@ audio\miniaudio\ma_device_get_log(input_pDevice)
 <a id="method-capi_a5676c87f48cec7b"></a>
 ## `ma_device_get_master_volume`
 
+Получает основной коэффициент объема для устройства.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8290,7 +8425,16 @@ audio\miniaudio\ma_device_get_log(input_pDevice)
 MA_API ma_result ma_device_get_master_volume ( ma_device * pDevice , float * pVolume )
 ```
 
-Получает основной коэффициент объема для устройства.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_get_master_volume`](../audio.lm2#L48036):**
+
+```lm2
+audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pDevice (in)
@@ -8318,13 +8462,7 @@ MA_INVALID_ARGS , если pVolume — это NULL.
 ma_device_set_master_volume_gain_db()
 ma_device_get_master_volume_gain_db()
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_get_master_volume`](../audio.lm2#L48036):**
-
-```lm2
-audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44631)
 
@@ -8335,6 +8473,8 @@ audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
 
 <a id="method-capi_9ee1f6f91f4b35d0"></a>
 ## `ma_device_get_master_volume_db`
+
+Получает общее усиление в децибелах.
 
 ### Аргументы
 
@@ -8349,7 +8489,16 @@ audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
 MA_API ma_result ma_device_get_master_volume_db ( ma_device * pDevice , float * pGainDB )
 ```
 
-Получает общее усиление в децибелах.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_get_master_volume_db`](../audio.lm2#L48023):**
+
+```lm2
+audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pDevice (in)
@@ -8377,13 +8526,7 @@ MA_INVALID_ARGS , если pGainDB — это NULL.
 ma_device_set_master_volume()
 ma_device_get_master_volume()
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_get_master_volume_db`](../audio.lm2#L48023):**
-
-```lm2
-audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44656)
 
@@ -8394,6 +8537,8 @@ audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
 
 <a id="method-capi_af89ab1c2928c463"></a>
 ## `ma_device_get_name`
+
+Получает имя устройства.
 
 ### Аргументы
 
@@ -8411,7 +8556,16 @@ audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
 MA_API ma_result ma_device_get_name ( ma_device * pDevice , ma_device_type type , char * pName , size_t nameCap , size_t * pLengthNotIncludingNullTerminator )
 ```
 
-Получает имя устройства.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_get_name`](../audio.lm2#L47954):**
+
+```lm2
+audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pDevice (in)
@@ -8441,13 +8595,7 @@ return value
 
 Это реализовано в терминах `ma_device_get_info()`.
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_get_name`](../audio.lm2#L47954):**
-
-```lm2
-audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44417)
 
@@ -8458,6 +8606,8 @@ audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_na
 
 <a id="method-capi_712895690acd6a43"></a>
 ## `ma_device_get_state`
+
+Получает состояние устройства.
 
 ### Аргументы
 
@@ -8471,7 +8621,16 @@ audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_na
 MA_API ma_device_state ma_device_get_state ( const ma_device * pDevice )
 ```
 
-Получает состояние устройства.
+**Нативный результат:** `ma_device_state`.
+
+**Форма вызова [`ma_device_get_state`](../audio.lm2#L52764):**
+
+```lm2
+audio\miniaudio\ma_device_get_state(input_pDevice)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pDevice (in)
@@ -8501,26 +8660,16 @@ return value
 Примечания
 ------- Общий порядок состояния устройств выглядит следующим образом:
 
-
-
 ```
 ma_device_init()  -> ma_device_state_uninitialized -> ma_device_state_stopped
 ma_device_start() -> ma_device_state_starting      -> ma_device_state_started
 ma_device_stop()  -> ma_device_state_stopping      -> ma_device_state_stopped
 ```
 
-
-
 Когда состояние устройства изменяется с помощью `ma_device_start()` или `ma_device_stop()` одновременно с вызовом этой function,
 значение, возвращаемое этой function, потенциально может быть не синхронизировано. Если это важно для вашей программы, вам необходимо реализовать собственную синхронизацию.
 
-**Нативный результат:** `ma_device_state`.
-
-**Форма вызова [`ma_device_get_state`](../audio.lm2#L52764):**
-
-```lm2
-audio\miniaudio\ma_device_get_state(input_pDevice)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44607)
 
@@ -8531,6 +8680,8 @@ audio\miniaudio\ma_device_get_state(input_pDevice)
 
 <a id="method-capi_0fa2b516b81f75ac"></a>
 ## `ma_device_handle_backend_data_callback`
+
+Вызывается из callback данных асинхронных серверных частей, чтобы позволить miniaudio обработать данные и запустить callback данных miniaudio.
 
 ### Аргументы
 
@@ -8547,7 +8698,16 @@ audio\miniaudio\ma_device_get_state(input_pDevice)
 MA_API ma_result ma_device_handle_backend_data_callback ( ma_device * pDevice , void * pOutput , const void * pInput , ma_uint32 frameCount )
 ```
 
-Вызывается из callback данных асинхронных серверных частей, чтобы позволить miniaudio обработать данные и запустить callback данных miniaudio.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_handle_backend_data_callback`](../audio.lm2#L48009):**
+
+```lm2
+audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pDevice (in)
@@ -8576,13 +8736,7 @@ return value
 
 Если вы реализуете собственный бэкэнд, и этот бэкэнд использует callback для доставки данных, вам нужно будет вызвать его изнутри этого callback.
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_handle_backend_data_callback`](../audio.lm2#L48009):**
-
-```lm2
-audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44677)
 
@@ -8625,6 +8779,8 @@ audio\miniaudio\ma_device_id_equal(input_pA input_pB)
 <a id="method-capi_7acfdb504083d35f"></a>
 ## `ma_device_init`
 
+Инициализирует устройство.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8639,11 +8795,44 @@ audio\miniaudio\ma_device_id_equal(input_pA input_pB)
 MA_API ma_result ma_device_init ( ma_context * pContext , const ma_device_config * pConfig , ma_device * pDevice )
 ```
 
-Инициализирует устройство.
+**Нативный результат:** `ma_result`.
+
+**Фрагмент исходного примера:**
+
+```c
+deviceConfig.capture.channels = encoder.config.channels;
+deviceConfig.sampleRate       = encoder.config.sampleRate;
+deviceConfig.dataCallback     = data_callback;
+deviceConfig.pUserData        = &encoder;
+
+result = ma_device_init(NULL, &deviceConfig, &device);
+if (result != MA_SUCCESS) {
+    printf("Failed to initialize capture device.\n");
+    return -2;
+}
+
+result = ma_device_start(&device);
+if (result != MA_SUCCESS) {
+```
+
+Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
+
+**Форма вызова [`ma_device_init`](../audio.lm2#L47358):**
+
+```lm2
+audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Устройство представляет собой физическое аудиоустройство. Идея заключается в том, что вы отправляете или получаете аудиоданные с устройства, чтобы воспроизвести их через динамик или записать с микрофона. Следует ли вам отправлять или получать данные с устройства (или и то, и другое) зависит от type инициализируемого вами устройства: устройства воспроизведения, захвата, полнодуплексного режима или обратной связи. (Обратите внимание, что режим обратной связи поддерживается только на некоторых серверных модулях.) Отправка и получение аудиоданных на устройство и обратно осуществляется посредством callback, который запускается miniaudio через периодические интервалы времени.
 
-Частота доставки данных на устройство и обратно зависит от размера его периода. Размер периода можно определить в frame PCM или в миллисекундах, в зависимости от того, что удобнее. Вообще говоря, чем меньше период, тем ниже задержка за счет более высокого использования CPU и повышенного риска сбоев из-за более частых и детальных интервалов доставки данных. Размер периода будет зависеть от ваших требований, но настройки miniaudio по умолчанию подходят для большинства сценариев. Если вы создаете игру, вам следует оставить его довольно маленьким, тогда как если вы создаете простой медиаплеер, вы можете сделать его больше. Обратите внимание, что размер периода, который вы запрашиваете, на самом деле является лишь подсказкой: miniaudio сообщит серверной части, что вы хотите, но в конечном итоге серверная часть несет ответственность за то, что она вам дает. Вы не можете рассчитывать на то, что получите именно то, о чем просите.
+Частота доставки данных на устройство и обратно зависит от размера его периода. Размер периода можно определить в frame PCM или в миллисекундах, в зависимости от того, что удобнее. Вообще говоря, чем меньше период, тем ниже задержка за счет более высокого использования CPU и повышенного риска сбоев из-за более частых и детальных интервалов доставки данных.
+
+Размер периода будет зависеть от ваших требований, но настройки miniaudio по умолчанию подходят для большинства сценариев. Если вы создаете игру, вам следует оставить его довольно маленьким, тогда как если вы создаете простой медиаплеер, вы можете сделать его больше. Обратите внимание, что размер периода, который вы запрашиваете, на самом деле является лишь подсказкой: miniaudio сообщит серверной части, что вы хотите, но в конечном итоге серверная часть несет ответственность за то, что она вам дает.
+
+Вы не можете рассчитывать на то, что получите именно то, о чем просите.
 
 При доставке данных на устройство и обратно вам необходимо убедиться, что они имеют правильный format, который вы можете установить в конфигурации устройства. Вы просто устанавливаете format, который хотите использовать, и miniaudio самостоятельно выполнит за вас все необходимые преобразования. При доставке данных в callback и обратно вы можете предположить, что format такой же, как тот, который вы запрашивали при инициализации устройства. См. «Примечания» для получения более подробной информации о конвейере преобразования данных miniaudio.
 
@@ -8668,13 +8857,9 @@ return value
 Примечания
 ------- Установка `pContext` в NULL приведет к тому, что miniaudio создаст внутренний context по умолчанию и эквивалентно передаче context, инициализированного следующим образом:
 
-
-
 ```c
 ma_context_init(NULL, 0, NULL, &context);
 ```
-
-
 
 Не устанавливайте для `pContext` значение NULL, если вам нужно открыть несколько устройств. Однако вы можете использовать NULL при инициализации первого устройства, а затем использовать device.pContext для инициализации других устройств.
 
@@ -8768,8 +8953,12 @@ Pulse.pStreamNameCapture Только PulseAudio. Устанавливает и�
 
 Pulse.channelMap Только PulseAudio. Устанавливает карту каналов, запрашиваемую у PulseAudio. См. константы MA_PA_CHANNEL_MAP_*. По умолчанию MA_PA_CHANNEL_MAP_AIFF.
 
-coreaudio.allowNominalSampleRateChange Только Core Audio. Только рабочий стол. Если этот parameter включен, позволяет изменять частоту дискретизации устройства на уровне операционной системы. Это
-по умолчанию отключено, чтобы предотвратить навязчивые изменения в системе пользователя. Это полезно, если вы хотите использовать частоту дискретизации, которая, как известно, изначально поддерживается аппаратным обеспечением, что позволяет избежать затрат на повторную выборку. Если установлено значение true, miniaudio найдет наиболее близкое соответствие между частотой дискретизации, запрошенной в конфигурации устройства, и частотой дискретизации, изначально поддерживаемой оборудованием. Если установлено значение false, всегда будет использоваться частота дискретизации, установленная операционной системой.
+coreaudio.allowNominalSampleRateChange Только Core Audio. Только рабочий стол. Если этот parameter включен, позволяет изменять частоту дискретизации устройства на уровне операционной системы.
+
+Это
+по умолчанию отключено, чтобы предотвратить навязчивые изменения в системе пользователя. Это полезно, если вы хотите использовать частоту дискретизации, которая, как известно, изначально поддерживается аппаратным обеспечением, что позволяет избежать затрат на повторную выборку. Если установлено значение true, miniaudio найдет наиболее близкое соответствие между частотой дискретизации, запрошенной в конфигурации устройства, и частотой дискретизации, изначально поддерживаемой оборудованием.
+
+Если установлено значение false, всегда будет использоваться частота дискретизации, установленная операционной системой.
 
 opensl.streamType Только OpenSL. Явно задает type потока. Если оставить неустановленным (`ma_opensl_stream_type_default`), type потока останется неустановленным. Думайте об этом как о type звука, который вы воспроизводите.
 
@@ -8789,8 +8978,9 @@ aaudio.noAutoStartAfterReroute Только AAudio. Определяет, дол
 
 Если для `periodSizeInFrames` и `periodSizeInMilliseconds` установлено нулевое значение, по умолчанию будет `MA_DEFAULT_PERIOD_SIZE_IN_MILLISECONDS_LOW_LATENCY` или `MA_DEFAULT_PERIOD_SIZE_IN_MILLISECONDS_CONSERVATIVE`, в зависимости от того, установлено ли для `performanceProfile` значение `ma_performance_profile_low_latency` или `ma_performance_profile_conservative`.
 
-Если вы запрашиваете эксклюзивный режим, а серверная часть его не поддерживает, будет возвращена ошибка. Для обеспечения надежности вы можете сначала попытаться инициализировать устройство в монопольном режиме, а затем при необходимости вернуться в общий режим. В качестве альтернативы вы можете просто запросить общий режим (по умолчанию, если вы не установите его в конфигурации), что является наиболее надежным вариантом. Некоторые серверные части не имеют практического способа выбора, должно ли устройство быть эксклюзивным или нет (например, ALSA), и в этом случае это просто действует как подсказка. Если у вас нет особых требований, вам следует избегать эксклюзивного режима, поскольку он мешает пользователю.
-Начиная с Windows 10, miniaudio будет использовать общий режим с малой задержкой, где это возможно, что может сделать эксклюзивный режим ненужным.
+Если вы запрашиваете эксклюзивный режим, а серверная часть его не поддерживает, будет возвращена ошибка. Для обеспечения надежности вы можете сначала попытаться инициализировать устройство в монопольном режиме, а затем при необходимости вернуться в общий режим. В качестве альтернативы вы можете просто запросить общий режим (по умолчанию, если вы не установите его в конфигурации), что является наиболее надежным вариантом.
+
+Некоторые серверные части не имеют практического способа выбора, должно ли устройство быть эксклюзивным или нет (например, ALSA), и в этом случае это просто действует как подсказка. Если у вас нет особых требований, вам следует избегать эксклюзивного режима, поскольку он мешает пользователю. Начиная с Windows 10, miniaudio будет использовать общий режим с малой задержкой, где это возможно, что может сделать эксклюзивный режим ненужным.
 
 При отправке или получении данных на устройство или с него miniaudio выполняет внутреннее преобразование format для преобразования между format, указанным в конфигурации, и format, используемым внутри серверной части. Если вы передадите 0 для format выборки, количества каналов, частоты дискретизации карты каналов _and_, передача данных будет осуществляться по оптимизированному сквозному быстрому пути. Вы можете получить format, количество каналов и частоту дискретизации, проверив элементы `playback/capture.format`,
 `playback/capture.channels`  и `sampleRate` object устройства.
@@ -8803,8 +8993,6 @@ aaudio.noAutoStartAfterReroute Только AAudio. Определяет, дол
 Пример 1 — Простая инициализация
 ---------------------------------
 В этом примере показано, как инициализировать простое устройство воспроизведения, используя стандартную конфигурацию. Если вам просто нужно выполнить простое воспроизведение с устройства воспроизведения по умолчанию, обычно это все, что вам нужно.
-
-
 
 ```c
 ma_device_config config = ma_device_config_init(ma_device_type_playback);
@@ -8821,12 +9009,8 @@ Error
 }
 ```
 
-
-
 Пример 2 — расширенная инициализация
 ----------------------------------- В этом примере показано, как можно выполнить более сложную инициализацию. В этом гипотетическом примере мы хотим контролировать задержку, устанавливая размер buffer и количество периодов. Мы также хотим, чтобы пользователь мог выбирать, с какого устройства выводить данные, а это означает, что нам нужен context, чтобы мы могли выполнить перечисление устройств.
-
-
 
 ```c
 ma_context context;
@@ -8861,8 +9045,6 @@ Error
 }
 ```
 
-
-
 См. также
 -------- ma_device_config_init()
 ma_device_uninit()
@@ -8871,33 +9053,7 @@ ma_context_init()
 ma_context_get_devices()
 ma_context_enumerate_devices()
 
-**Нативный результат:** `ma_result`.
-
-**Фрагмент исходного примера:**
-
-```c
-deviceConfig.capture.channels = encoder.config.channels;
-deviceConfig.sampleRate       = encoder.config.sampleRate;
-deviceConfig.dataCallback     = data_callback;
-deviceConfig.pUserData        = &encoder;
-
-result = ma_device_init(NULL, &deviceConfig, &device);
-if (result != MA_SUCCESS) {
-    printf("Failed to initialize capture device.\n");
-    return -2;
-}
-
-result = ma_device_start(&device);
-if (result != MA_SUCCESS) {
-```
-
-Выберите устройство записи и имя для выходного файла WAV. Лицензия примера — Unlicense OR MIT-0.
-
-**Форма вызова [`ma_device_init`](../audio.lm2#L47358):**
-
-```lm2
-audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:43792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43792)
 
@@ -8908,6 +9064,8 @@ audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
 
 <a id="method-capi_8024296783d1dd7c"></a>
 ## `ma_device_init_ex`
+
+Инициализирует устройство без context с дополнительными parameter для управления настройкой внутреннего самоуправляемого context.
 
 ### Аргументы
 
@@ -8925,7 +9083,16 @@ audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
 MA_API ma_result ma_device_init_ex ( const ma_backend backends [ ] , ma_uint32 backendCount , const ma_context_config * pContextConfig , const ma_device_config * pConfig , ma_device * pDevice )
 ```
 
-Инициализирует устройство без context с дополнительными parameter для управления настройкой внутреннего самоуправляемого context.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_init_ex`](../audio.lm2#L43191):**
+
+```lm2
+audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Это то же самое, что и `ma_device_init()`, только вместо передачи context передаются parameter из `ma_context_init()`. Эта function позволяет вам настроить внутренне созданный context.
 
@@ -8962,13 +9129,7 @@ ma_device_uninit()
 ma_device_config_init()
 ma_context_init()
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_init_ex`](../audio.lm2#L43191):**
-
-```lm2
-audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44201)
 
@@ -8979,6 +9140,8 @@ audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pConte
 
 <a id="method-capi_5119a54921c5d183"></a>
 ## `ma_device_is_started`
+
+Определяет, запущено ли устройство.
 
 ### Аргументы
 
@@ -8992,7 +9155,16 @@ audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pConte
 MA_API ma_bool32 ma_device_is_started ( const ma_device * pDevice )
 ```
 
-Определяет, запущено ли устройство.
+**Нативный результат:** `ma_bool32`.
+
+**Форма вызова [`ma_device_is_started`](../audio.lm2#L52754):**
+
+```lm2
+audio\miniaudio\ma_device_is_started(input_pDevice)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pDevice (in)
@@ -9011,13 +9183,7 @@ return value
 -------- ma_device_start()
 ma_device_stop()
 
-**Нативный результат:** `ma_bool32`.
-
-**Форма вызова [`ma_device_is_started`](../audio.lm2#L52754):**
-
-```lm2
-audio\miniaudio\ma_device_is_started(input_pDevice)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44602)
 
@@ -9180,6 +9346,8 @@ audio\miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCa
 <a id="method-capi_4a8e9ecbd1ac208f"></a>
 ## `ma_device_post_init`
 
+Выполняет процедуры инициализации после серверной части для настройки внутреннего преобразования данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9195,7 +9363,16 @@ audio\miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCa
 MA_API ma_result ma_device_post_init ( ma_device * pDevice , ma_device_type deviceType , const ma_device_descriptor * pPlaybackDescriptor , const ma_device_descriptor * pCaptureDescriptor )
 ```
 
-Выполняет процедуры инициализации после серверной части для настройки внутреннего преобразования данных.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_post_init`](../audio.lm2#L47972):**
+
+```lm2
+audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Это следует вызывать всякий раз, когда инициализируется серверная часть. Единственный раз, когда это следует вызывать из-за пределов miniaudio, — это если вы реализуете собственный бэкэнд, и вы будете делать это только в том случае, если вы повторно инициализируете бэкэнд из-за перенаправления или повторной инициализации по какой-либо причине.
 
@@ -9226,13 +9403,7 @@ return value
 
 Вам не нужно вызывать это вручную, если вы не используете собственный бэкэнд; в этом случае вам нужно делать это только в том случае, если вы вручную выполняете перенаправление или повторную инициализацию.
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_post_init`](../audio.lm2#L47972):**
-
-```lm2
-audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:42863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-42863)
 
@@ -9243,6 +9414,8 @@ audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlayba
 
 <a id="method-capi_621bf8bc0218852a"></a>
 ## `ma_device_set_master_volume`
+
+Устанавливает основной коэффициент громкости для устройства.
 
 ### Аргументы
 
@@ -9257,7 +9430,16 @@ audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlayba
 MA_API ma_result ma_device_set_master_volume ( ma_device * pDevice , float volume )
 ```
 
-Устанавливает основной коэффициент громкости для устройства.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_set_master_volume`](../audio.lm2#L47897):**
+
+```lm2
+audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Коэффициент громкости должен находиться в диапазоне от 0 (тишина) до 1 (полная громкость). Используйте `ma_device_set_master_volume_db()`, чтобы использовать обозначение децибел, где 0 — полная громкость, а значения меньше 0 уменьшают громкость.
 
@@ -9288,13 +9470,7 @@ MA_INVALID_ARGS , если объем отрицательный.
 ma_device_set_master_volume_db()
 ma_device_get_master_volume_db()
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_set_master_volume`](../audio.lm2#L47897):**
-
-```lm2
-audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44616)
 
@@ -9305,6 +9481,8 @@ audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
 
 <a id="method-capi_7ff739c5279d65a5"></a>
 ## `ma_device_set_master_volume_db`
+
+Устанавливает общую громкость устройства в виде усиления в децибелах.
 
 ### Аргументы
 
@@ -9319,7 +9497,16 @@ audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
 MA_API ma_result ma_device_set_master_volume_db ( ma_device * pDevice , float gainDB )
 ```
 
-Устанавливает общую громкость устройства в виде усиления в децибелах.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_set_master_volume_db`](../audio.lm2#L47885):**
+
+```lm2
+audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Усиление 0 соответствует полной громкости, тогда как усиление < 0 приведет к уменьшению громкости.
 
@@ -9351,13 +9538,7 @@ MA_INVALID_ARGS , если коэффициент усиления > 0.
 ma_device_set_master_volume()
 ma_device_get_master_volume()
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_set_master_volume_db`](../audio.lm2#L47885):**
-
-```lm2
-audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44647)
 
@@ -9368,6 +9549,8 @@ audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
 
 <a id="method-capi_8d18e05cf0140d11"></a>
 ## `ma_device_start`
+
+Запускает устройство. Для устройств воспроизведения начинается воспроизведение. Для устройств захвата начинается запись.
 
 ### Аргументы
 
@@ -9380,33 +9563,6 @@ audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
 ```c
 MA_API ma_result ma_device_start ( ma_device * pDevice )
 ```
-
-Запускает устройство. Для устройств воспроизведения начинается воспроизведение. Для устройств захвата начинается запись.
-
-Используйте `ma_device_stop()`, чтобы остановить устройство.
-
-parameter
----------- pDevice (in)
-A pointer на устройство для запуска.
-
-return value
------------- MA_SUCCESS в случае успеха; в противном случае любой другой error code.
-
-Безопасность thread
-------------- Безопасно. Это безопасно вызывать из любого thread, за исключением thread callback.
-
-Безопасность callback
---------------- Небезопасно. Небезопасно вызывать это внутри любого callback.
-
-Примечания
-------- Для устройства воспроизведения перед возвратом будет получен исходный фрагмент аудиоданных от клиента. Причина этого заключается в том, чтобы убедиться, что в buffer есть действительные аудиоданные, что необходимо сделать до того, как устройство начнет воспроизведение.
-
-Этот API ждет, пока серверное устройство не будет по-настоящему запущено worker thread. Он также ожидает mutex для обеспечения thread-safe.
-
-Не вызывайте это ни при каком callback.
-
-См. также
--------- ma_device_stop()
 
 **Нативный результат:** `ma_result`.
 
@@ -9436,6 +9592,36 @@ printf("Press Enter to stop recording...\n");
 audio\miniaudio\ma_device_start(input_pDevice)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используйте `ma_device_stop()`, чтобы остановить устройство.
+
+parameter
+---------- pDevice (in)
+A pointer на устройство для запуска.
+
+return value
+------------ MA_SUCCESS в случае успеха; в противном случае любой другой error code.
+
+Безопасность thread
+------------- Безопасно. Это безопасно вызывать из любого thread, за исключением thread callback.
+
+Безопасность callback
+--------------- Небезопасно. Небезопасно вызывать это внутри любого callback.
+
+Примечания
+------- Для устройства воспроизведения перед возвратом будет получен исходный фрагмент аудиоданных от клиента. Причина этого заключается в том, чтобы убедиться, что в buffer есть действительные аудиоданные, что необходимо сделать до того, как устройство начнет воспроизведение.
+
+Этот API ждет, пока серверное устройство не будет по-настоящему запущено worker thread. Он также ожидает mutex для обеспечения thread-safe.
+
+Не вызывайте это ни при каком callback.
+
+См. также
+-------- ma_device_stop()
+
+</details>
+
 **Реализация в заголовке:** [miniaudio.h:44456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44456)
 
 Источник: [miniaudio.h:9147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9147) · [miniaudio.h:9188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9188) · [simple_capture.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_capture.c#L56) · [miniaudio.h:9155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9155)
@@ -9445,6 +9631,8 @@ audio\miniaudio\ma_device_start(input_pDevice)
 
 <a id="method-capi_30cffd2098af55ee"></a>
 ## `ma_device_stop`
+
+Останавливает устройство. Для устройств воспроизведения это останавливает воспроизведение. Для устройств захвата запись прекращается.
 
 ### Аргументы
 
@@ -9458,7 +9646,16 @@ audio\miniaudio\ma_device_start(input_pDevice)
 MA_API ma_result ma_device_stop ( ma_device * pDevice )
 ```
 
-Останавливает устройство. Для устройств воспроизведения это останавливает воспроизведение. Для устройств захвата запись прекращается.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_device_stop`](../audio.lm2#L53902):**
+
+```lm2
+audio\miniaudio\ma_device_stop(input_pDevice)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Используйте `ma_device_start()`, чтобы снова запустить устройство.
 
@@ -9485,13 +9682,7 @@ return value
 См. также
 -------- ma_device_start()
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_device_stop`](../audio.lm2#L53902):**
-
-```lm2
-audio\miniaudio\ma_device_stop(input_pDevice)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44525)
 
@@ -9503,6 +9694,8 @@ audio\miniaudio\ma_device_stop(input_pDevice)
 <a id="method-capi_907875b9302d820b"></a>
 ## `ma_device_uninit`
 
+Деинициализирует устройство.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9512,27 +9705,6 @@ audio\miniaudio\ma_device_stop(input_pDevice)
 ```c
 MA_API void ma_device_uninit ( ma_device * pDevice )
 ```
-
-Деинициализирует устройство.
-
-Это явно остановит устройство. Вам не нужно предварительно звонить по `ma_device_stop()`, но если вы это сделаете, это безвредно.
-
-parameter
----------- pDevice (in)
-A pointer на устройство, которое необходимо остановить.
-
-return value
------------- Ничего
-
-Безопасность thread
-------------- Небезопасно. Как только будет вызван этот API, устройство должно считаться неопределенным.
-
-Безопасность callback
---------------- Небезопасно. Небезопасно вызывать это внутри любого callback. Это приведет к тупику.
-
-См. также
--------- ma_device_init()
-ma_device_stop()
 
 **Нативный результат:** `void`.
 
@@ -9561,6 +9733,30 @@ getchar();
 ```lm2
 audio\miniaudio\ma_device_uninit(input_pDevice)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это явно остановит устройство. Вам не нужно предварительно звонить по `ma_device_stop()`, но если вы это сделаете, это безвредно.
+
+parameter
+---------- pDevice (in)
+A pointer на устройство, которое необходимо остановить.
+
+return value
+------------ Ничего
+
+Безопасность thread
+------------- Небезопасно. Как только будет вызван этот API, устройство должно считаться неопределенным.
+
+Безопасность callback
+--------------- Небезопасно. Небезопасно вызывать это внутри любого callback. Это приведет к тупику.
+
+См. также
+-------- ma_device_init()
+ma_device_stop()
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44290)
 
@@ -10335,6 +10531,8 @@ HalfSecond:
 <a id="method-capi_cf9f0245cbacb3c3"></a>
 ## `ma_engine_get_time`
 
+Устарело. Используйте ma_engine_get_time_in_pcm_frames(). Будет удалено в версии 0.12.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10346,8 +10544,6 @@ HalfSecond:
 ```c
 MA_API ma_uint64 ma_engine_get_time ( const ma_engine * pEngine )
 ```
-
-Устарело. Используйте ma_engine_get_time_in_pcm_frames(). Будет удалено в версии 0.12.
 
 **Нативный результат:** `ma_uint64`.
 
@@ -11041,6 +11237,8 @@ audio\miniaudio\ma_engine_node_uninit(input_pEngineNode input_pAllocationCallbac
 <a id="method-capi_919a857add33e6e8"></a>
 ## `ma_engine_play_sound`
 
+Выстрели и забудь.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11054,8 +11252,6 @@ audio\miniaudio\ma_engine_node_uninit(input_pEngineNode input_pAllocationCallbac
 ```c
 MA_API ma_result ma_engine_play_sound ( ma_engine * pEngine , const char * pFilePath , ma_sound_group * pGroup )
 ```
-
-Выстрели и забудь.
 
 **Нативный результат:** `ma_result`.
 
@@ -11192,6 +11388,8 @@ audio\miniaudio\ma_engine_set_gain_db(input_pEngine input_gainDB)
 <a id="method-capi_a03bdb621a14d71d"></a>
 ## `ma_engine_set_time`
 
+Устарело. Используйте ma_engine_set_time_in_pcm_frames(). Будет удалено в версии 0.12.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11204,8 +11402,6 @@ audio\miniaudio\ma_engine_set_gain_db(input_pEngine input_gainDB)
 ```c
 MA_API ma_result ma_engine_set_time ( ma_engine * pEngine , ma_uint64 globalTime )
 ```
-
-Устарело. Используйте ma_engine_set_time_in_pcm_frames(). Будет удалено в версии 0.12.
 
 **Нативный результат:** `ma_result`.
 
@@ -11422,6 +11618,8 @@ audio\miniaudio\ma_engine_uninit(input_pEngine)
 <a id="method-capi_e02146d541f2a062"></a>
 ## `ma_event_init`
 
+Инициализирует событие автоматического сброса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11433,8 +11631,6 @@ audio\miniaudio\ma_engine_uninit(input_pEngine)
 ```c
 MA_API ma_result ma_event_init ( ma_event * pEvent )
 ```
-
-Инициализирует событие автоматического сброса.
 
 **Нативный результат:** `ma_result`.
 
@@ -11489,6 +11685,8 @@ PrepareWakeup:
 <a id="method-capi_084e5f1ad934ac5d"></a>
 ## `ma_event_signal`
 
+Сигнализирует об указанном событии автоматического сброса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11500,8 +11698,6 @@ PrepareWakeup:
 ```c
 MA_API ma_result ma_event_signal ( ma_event * pEvent )
 ```
-
-Сигнализирует об указанном событии автоматического сброса.
 
 **Нативный результат:** `ma_result`.
 
@@ -11541,6 +11737,8 @@ audio\miniaudio\ma_event_signal(input_pEvent)
 <a id="method-capi_2bd872b9154e58bf"></a>
 ## `ma_event_uninit`
 
+Деинициализирует событие автоматического сброса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11550,8 +11748,6 @@ audio\miniaudio\ma_event_signal(input_pEvent)
 ```c
 MA_API void ma_event_uninit ( ma_event * pEvent )
 ```
-
-Деинициализирует событие автоматического сброса.
 
 **Нативный результат:** `void`.
 
@@ -11571,6 +11767,8 @@ audio\miniaudio\ma_event_uninit(input_pEvent)
 <a id="method-capi_5bd7ab5bcf113319"></a>
 ## `ma_event_wait`
 
+Ожидает появления сигнала об указанном событии автоматического сброса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11582,8 +11780,6 @@ audio\miniaudio\ma_event_uninit(input_pEvent)
 ```c
 MA_API ma_result ma_event_wait ( ma_event * pEvent )
 ```
-
-Ожидает появления сигнала об указанном событии автоматического сброса.
 
 **Нативный результат:** `ma_result`.
 
@@ -11843,6 +12039,8 @@ audio\miniaudio\ma_fader_set_fade_ex(input_pFader input_volumeBeg input_volumeEn
 <a id="method-capi_c71aeac282dc5568"></a>
 ## `ma_fence_acquire`
 
+Счетчик приращений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11854,8 +12052,6 @@ audio\miniaudio\ma_fader_set_fade_ex(input_pFader input_volumeBeg input_volumeEn
 ```c
 MA_API ma_result ma_fence_acquire ( ma_fence * pFence )
 ```
-
-Счетчик приращений.
 
 **Нативный результат:** `ma_result`.
 
@@ -11905,6 +12101,8 @@ audio\miniaudio\ma_fence_init(input_pFence)
 <a id="method-capi_dc267795dd9778df"></a>
 ## `ma_fence_release`
 
+Декремент счетчика.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11916,8 +12114,6 @@ audio\miniaudio\ma_fence_init(input_pFence)
 ```c
 MA_API ma_result ma_fence_release ( ma_fence * pFence )
 ```
-
-Декремент счетчика.
 
 **Нативный результат:** `ma_result`.
 
@@ -11965,6 +12161,8 @@ audio\miniaudio\ma_fence_uninit(input_pFence)
 <a id="method-capi_fbb452a0ff6c143f"></a>
 ## `ma_fence_wait`
 
+Подождите, пока счетчик достигнет 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11976,8 +12174,6 @@ audio\miniaudio\ma_fence_uninit(input_pFence)
 ```c
 MA_API ma_result ma_fence_wait ( ma_fence * pFence )
 ```
-
-Подождите, пока счетчик достигнет 0.
 
 **Нативный результат:** `ma_result`.
 
@@ -11997,6 +12193,8 @@ audio\miniaudio\ma_fence_wait(input_pFence)
 <a id="method-capi_e657138045e46d06"></a>
 ## `ma_free`
 
+free()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12007,8 +12205,6 @@ audio\miniaudio\ma_fence_wait(input_pFence)
 ```c
 MA_API void ma_free ( void * p , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-free()
 
 **Нативный результат:** `void`.
 
@@ -12359,6 +12555,8 @@ audio\miniaudio\ma_gainer_uninit(input_pGainer input_pAllocationCallbacks)
 <a id="method-capi_6b31b932c6b69d3c"></a>
 ## `ma_get_backend_from_name`
 
+Извлекает серверное перечисление по заданному имени.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12371,8 +12569,6 @@ audio\miniaudio\ma_gainer_uninit(input_pGainer input_pAllocationCallbacks)
 ```c
 MA_API ma_result ma_get_backend_from_name ( const char * pBackendName , ma_backend * pBackend )
 ```
-
-Извлекает серверное перечисление по заданному имени.
 
 **Нативный результат:** `ma_result`.
 
@@ -12392,6 +12588,8 @@ audio\miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
 <a id="method-capi_d841b05b7c3681f3"></a>
 ## `ma_get_backend_name`
 
+Получает понятное имя для серверной части.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12403,8 +12601,6 @@ audio\miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
 ```c
 MA_API const char * ma_get_backend_name ( ma_backend backend )
 ```
-
-Получает понятное имя для серверной части.
 
 **Нативный результат:** `const char *`.
 
@@ -12475,6 +12671,8 @@ audio\miniaudio\ma_get_bytes_per_frame(input_format input_channels)
 <a id="method-capi_29630daf3106a875"></a>
 ## `ma_get_bytes_per_sample`
 
+Получает размер выборки в byte для данного format.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12487,12 +12685,6 @@ audio\miniaudio\ma_get_bytes_per_frame(input_format input_channels)
 MA_API ma_uint32 ma_get_bytes_per_sample ( ma_format format )
 ```
 
-Получает размер выборки в byte для данного format.
-
-Этот API эффективен и реализован с использованием таблицы поиска.
-
-Безопасность резьбы: SAFE. Этот API является чистым.
-
 **Нативный результат:** `ma_uint32`.
 
 **Форма вызова [`ma_get_bytes_per_sample`](../audio.lm2#L41927):**
@@ -12500,6 +12692,15 @@ MA_API ma_uint32 ma_get_bytes_per_sample ( ma_format format )
 ```lm2
 audio\miniaudio\ma_get_bytes_per_sample(input_format)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Этот API эффективен и реализован с использованием таблицы поиска.
+
+Безопасность резьбы: SAFE. Этот API является чистым.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:59307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59307)
 
@@ -12510,6 +12711,8 @@ audio\miniaudio\ma_get_bytes_per_sample(input_format)
 
 <a id="method-capi_d629b941e73aee8e"></a>
 ## `ma_get_enabled_backends`
+
+Извлекает серверные части, включенные во время компиляции.
 
 ### Аргументы
 
@@ -12525,7 +12728,16 @@ audio\miniaudio\ma_get_bytes_per_sample(input_format)
 MA_API ma_result ma_get_enabled_backends ( ma_backend * pBackends , size_t backendCap , size_t * pBackendCount )
 ```
 
-Извлекает серверные части, включенные во время компиляции.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_get_enabled_backends`](../audio.lm2#L47122):**
+
+```lm2
+audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pBackends (выходной, необязательный) pointer на buffer, который будет получать включенные серверные части. Установите значение NULL, чтобы получить счетчик серверной части. Установка емкости buffer на `MA_BACKEND_COUNT` гарантирует, что он будет достаточно большим для всех серверных частей.
@@ -12560,8 +12772,6 @@ MA_NO_SPACE , если емкость `pBackends` недостаточно ве�
 --------- В приведенном ниже примере извлекается счетчик включенного бэкэнда с использованием buffer фиксированного размера, выделенного в stack. buffer присваивается емкость `MA_BACKEND_COUNT`, что гарантирует, что он будет достаточно большим для хранения всех доступных серверных частей.
 Поскольку значение `MA_BACKEND_COUNT` всегда относительно небольшое, оно должно подойти для большинства сценариев.
 
-
-
 ```
 ma_backend enabledBackends[MA_BACKEND_COUNT];
 size_t enabledBackendCount;
@@ -12572,18 +12782,10 @@ Failed to retrieve enabled backends. Should never happen in this example since a
 }
 ```
 
-
-
 См. также
 -------- ma_is_backend_enabled()
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_get_enabled_backends`](../audio.lm2#L47122):**
-
-```lm2
-audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:19762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19762)
 
@@ -12594,6 +12796,8 @@ audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_p
 
 <a id="method-capi_e95fcbaa4f92c409"></a>
 ## `ma_get_format_name`
+
+Получает понятное имя для format.
 
 ### Аргументы
 
@@ -12606,8 +12810,6 @@ audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_p
 ```c
 MA_API const char * ma_get_format_name ( ma_format format )
 ```
-
-Получает понятное имя для format.
 
 **Нативный результат:** `const char *`.
 
@@ -13907,6 +14109,8 @@ audio\miniaudio\ma_hpf_uninit(input_pHPF input_pAllocationCallbacks)
 <a id="method-capi_eb4349b5ce3dd0eb"></a>
 ## `ma_interleave_pcm_frames`
 
+Перемежает группу buffer с обращенным чередованием.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13920,8 +14124,6 @@ audio\miniaudio\ma_hpf_uninit(input_pHPF input_pAllocationCallbacks)
 ```c
 MA_API void ma_interleave_pcm_frames ( ma_format format , ma_uint32 channels , ma_uint64 frameCount , const void * * ppDeinterleavedPCMFrames , void * pInterleavedPCMFrames )
 ```
-
-Перемежает группу buffer с обращенным чередованием.
 
 **Нативный результат:** `void`.
 
@@ -13941,6 +14143,8 @@ audio\miniaudio\ma_interleave_pcm_frames(input_format input_channels input_frame
 <a id="method-capi_50f6e010e9cfab2d"></a>
 ## `ma_is_backend_enabled`
 
+Определяет, доступен ли данный серверный компонент среде компиляции.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13952,8 +14156,6 @@ audio\miniaudio\ma_interleave_pcm_frames(input_format input_channels input_frame
 ```c
 MA_API ma_bool32 ma_is_backend_enabled ( ma_backend backend )
 ```
-
-Определяет, доступен ли данный серверный компонент среде компиляции.
 
 **Нативный результат:** `ma_bool32`.
 
@@ -13973,6 +14175,8 @@ audio\miniaudio\ma_is_backend_enabled(input_backend)
 <a id="method-capi_82dffdfe227b15af"></a>
 ## `ma_is_loopback_supported`
 
+Определяет, поддерживается ли серверной частью режим обратной связи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13984,8 +14188,6 @@ audio\miniaudio\ma_is_backend_enabled(input_backend)
 ```c
 MA_API ma_bool32 ma_is_loopback_supported ( ma_backend backend )
 ```
-
-Определяет, поддерживается ли серверной частью режим обратной связи.
 
 **Нативный результат:** `ma_bool32`.
 
@@ -14210,6 +14412,8 @@ audio\miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_p
 <a id="method-capi_a7b9b0d0ed299aab"></a>
 ## `ma_job_queue_next`
 
+Возвращает MA_CANCELLED, если следующее задание завершается.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14222,8 +14426,6 @@ audio\miniaudio\ma_job_queue_init_preallocated(input_pConfig input_pHeap input_p
 ```c
 MA_API ma_result ma_job_queue_next ( ma_job_queue * pQueue , ma_job * pJob )
 ```
-
-Возвращает MA_CANCELLED, если следующее задание завершается.
 
 **Нативный результат:** `ma_result`.
 
@@ -14773,6 +14975,8 @@ audio\miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
 <a id="method-capi_534e4b1a671bfdf6"></a>
 ## `ma_log_level_to_string`
 
+Преобразует уровень журнала в string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14784,8 +14988,6 @@ audio\miniaudio\ma_log_init(input_pAllocationCallbacks input_pLog)
 ```c
 MA_API const char * ma_log_level_to_string ( ma_uint32 logLevel )
 ```
-
-Преобразует уровень журнала в string.
 
 **Нативный результат:** `const char *`.
 
@@ -16421,6 +16623,8 @@ audio\miniaudio\ma_lpf_uninit(input_pLPF input_pAllocationCallbacks)
 <a id="method-capi_de71c0397be9a43b"></a>
 ## `ma_malloc`
 
+malloc()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16433,8 +16637,6 @@ audio\miniaudio\ma_lpf_uninit(input_pLPF input_pAllocationCallbacks)
 ```c
 MA_API void * ma_malloc ( size_t sz , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-malloc()
 
 **Нативный результат:** `void *`.
 
@@ -16474,6 +16676,8 @@ audio\miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
 <a id="method-capi_1bafa3db98fc3d6e"></a>
 ## `ma_mix_pcm_frames_f32`
 
+Смешивает указанное количество frame в format с плавающей запятой с коэффициентом объема.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16490,10 +16694,6 @@ audio\miniaudio\ma_malloc(input_sz input_pAllocationCallbacks)
 MA_API ma_result ma_mix_pcm_frames_f32 ( float * pDst , const float * pSrc , ma_uint64 frameCount , ma_uint32 channels , float volume )
 ```
 
-Смешивает указанное количество frame в format с плавающей запятой с коэффициентом объема.
-
-Это будет работать по оптимизированному пути, когда том равен 1.
-
 **Нативный результат:** `ma_result`.
 
 **Форма вызова [`ma_mix_pcm_frames_f32`](../audio.lm2#L46890):**
@@ -16501,6 +16701,13 @@ MA_API ma_result ma_mix_pcm_frames_f32 ( float * pDst , const float * pSrc , ma_
 ```lm2
 audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это будет работать по оптимизированному пути, когда том равен 1.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:45246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45246)
 
@@ -16511,6 +16718,8 @@ audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount inp
 
 <a id="method-capi_1d96999e958a7627"></a>
 ## `ma_mutex_init`
+
+Создает mutex.
 
 ### Аргументы
 
@@ -16524,10 +16733,6 @@ audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount inp
 MA_API ma_result ma_mutex_init ( ma_mutex * pMutex )
 ```
 
-Создает mutex.
-
-mutex должен быть создан из допустимого context. mutex изначально разблокирован.
-
 **Нативный результат:** `ma_result`.
 
 **Форма вызова [`ma_mutex_init`](../audio.lm2#L54205):**
@@ -16535,6 +16740,13 @@ mutex должен быть создан из допустимого context. mu
 ```lm2
 audio\miniaudio\ma_mutex_init(input_pMutex)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mutex должен быть создан из допустимого context. mutex изначально разблокирован.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:18167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-18167)
 
@@ -16546,6 +16758,8 @@ audio\miniaudio\ma_mutex_init(input_pMutex)
 <a id="method-capi_e67c79f59ad202e8"></a>
 ## `ma_mutex_lock`
 
+Блокирует mutex с бесконечным timeout.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16555,8 +16769,6 @@ audio\miniaudio\ma_mutex_init(input_pMutex)
 ```c
 MA_API void ma_mutex_lock ( ma_mutex * pMutex )
 ```
-
-Блокирует mutex с бесконечным timeout.
 
 **Нативный результат:** `void`.
 
@@ -16576,6 +16788,8 @@ audio\miniaudio\ma_mutex_lock(input_pMutex)
 <a id="method-capi_fcd7f6b68947f481"></a>
 ## `ma_mutex_uninit`
 
+Удаляет mutex.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16585,8 +16799,6 @@ audio\miniaudio\ma_mutex_lock(input_pMutex)
 ```c
 MA_API void ma_mutex_uninit ( ma_mutex * pMutex )
 ```
-
-Удаляет mutex.
 
 **Нативный результат:** `void`.
 
@@ -16606,6 +16818,8 @@ audio\miniaudio\ma_mutex_uninit(input_pMutex)
 <a id="method-capi_9ad45a5f62e3a7ea"></a>
 ## `ma_mutex_unlock`
 
+Разблокирует mutex.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16615,8 +16829,6 @@ audio\miniaudio\ma_mutex_uninit(input_pMutex)
 ```c
 MA_API void ma_mutex_unlock ( ma_mutex * pMutex )
 ```
-
-Разблокирует mutex.
 
 **Нативный результат:** `void`.
 
@@ -18541,6 +18753,8 @@ audio\miniaudio\ma_offset_pcm_frames_const_ptr_f32(input_p input_offsetInFrames 
 <a id="method-capi_9638d8363d26d36a"></a>
 ## `ma_offset_pcm_frames_ptr`
 
+Смещает pointer на указанное количество frame PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18555,8 +18769,6 @@ audio\miniaudio\ma_offset_pcm_frames_const_ptr_f32(input_p input_offsetInFrames 
 ```c
 MA_API void * ma_offset_pcm_frames_ptr ( void * p , ma_uint64 offsetInFrames , ma_format format , ma_uint32 channels )
 ```
-
-Смещает pointer на указанное количество frame PCM.
 
 **Нативный результат:** `void *`.
 
@@ -19013,6 +19225,8 @@ audio\miniaudio\ma_paged_audio_buffer_init(input_pConfig input_pPagedAudioBuffer
 <a id="method-capi_e174c0ceb881c8ce"></a>
 ## `ma_paged_audio_buffer_read_pcm_frames`
 
+Возвращает MA_AT_END, если доступных страниц больше нет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19027,8 +19241,6 @@ audio\miniaudio\ma_paged_audio_buffer_init(input_pConfig input_pPagedAudioBuffer
 ```c
 MA_API ma_result ma_paged_audio_buffer_read_pcm_frames ( ma_paged_audio_buffer * pPagedAudioBuffer , void * pFramesOut , ma_uint64 frameCount , ma_uint64 * pFramesRead )
 ```
-
-Возвращает MA_AT_END, если доступных страниц больше нет.
 
 **Нативный результат:** `ma_result`.
 
@@ -19964,6 +20176,8 @@ audio\miniaudio\ma_pcm_rb_init_ex(input_format input_channels input_subbufferSiz
 <a id="method-capi_8209251af42d9d8c"></a>
 ## `ma_pcm_rb_pointer_distance`
 
+return value находится в frame.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19975,8 +20189,6 @@ audio\miniaudio\ma_pcm_rb_init_ex(input_format input_channels input_subbufferSiz
 ```c
 MA_API ma_int32 ma_pcm_rb_pointer_distance ( ma_pcm_rb * pRB )
 ```
-
-return value находится в frame.
 
 **Нативный результат:** `ma_int32`.
 
@@ -20546,6 +20758,8 @@ audio\miniaudio\ma_pcm_u8_to_f32(input_pOut input_pIn input_count input_ditherMo
 <a id="method-capi_5f42fafeb9fdcd56"></a>
 ## `ma_pcm_u8_to_s16`
 
+*********************************************************************************************************************************************************
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20559,12 +20773,6 @@ audio\miniaudio\ma_pcm_u8_to_f32(input_pOut input_pIn input_count input_ditherMo
 MA_API void ma_pcm_u8_to_s16 ( void * pOut , const void * pIn , ma_uint64 count , ma_dither_mode ditherMode )
 ```
 
-*********************************************************************************************************************************************************
-
-Преобразование format
-
-****************************************************************************************************************************************************
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ma_pcm_u8_to_s16`](../audio.lm2#L44344):**
@@ -20572,6 +20780,15 @@ MA_API void ma_pcm_u8_to_s16 ( void * pOut , const void * pIn , ma_uint64 count 
 ```lm2
 audio\miniaudio\ma_pcm_u8_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразование format
+
+****************************************************************************************************************************************************
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:45347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45347)
 
@@ -21719,6 +21936,8 @@ audio\miniaudio\ma_rb_init_ex(input_subbufferSizeInBytes input_subbufferCount in
 <a id="method-capi_453728db6b9a34c6"></a>
 ## `ma_rb_pointer_distance`
 
+Возвращает расстояние между pointer записи и pointer чтения. Никогда не должно быть отрицательным для правильной программы. Возвращает количество byte, которые можно прочитать до того, как pointer чтения достигнет pointer записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21730,8 +21949,6 @@ audio\miniaudio\ma_rb_init_ex(input_subbufferSizeInBytes input_subbufferCount in
 ```c
 MA_API ma_int32 ma_rb_pointer_distance ( ma_rb * pRB )
 ```
-
-Возвращает расстояние между pointer записи и pointer чтения. Никогда не должно быть отрицательным для правильной программы. Возвращает количество byte, которые можно прочитать до того, как pointer чтения достигнет pointer записи.
 
 **Нативный результат:** `ma_int32`.
 
@@ -21869,6 +22086,8 @@ audio\miniaudio\ma_rb_uninit(input_pRB)
 <a id="method-capi_fc1f2008d46c06d8"></a>
 ## `ma_realloc`
 
+realloc()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21882,8 +22101,6 @@ audio\miniaudio\ma_rb_uninit(input_pRB)
 ```c
 MA_API void * ma_realloc ( void * p , size_t sz , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-realloc()
 
 **Нативный результат:** `void *`.
 
@@ -21937,6 +22154,8 @@ audio\miniaudio\ma_resampler_config_init(input_format input_channels input_sampl
 <a id="method-capi_67658b1c30acad7f"></a>
 ## `ma_resampler_get_expected_output_frame_count`
 
+Вычисляет количество целых выходных frame, которые будут выведены после полного чтения и использования указанного количества входных frame.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21950,8 +22169,6 @@ audio\miniaudio\ma_resampler_config_init(input_format input_channels input_sampl
 ```c
 MA_API ma_result ma_resampler_get_expected_output_frame_count ( const ma_resampler * pResampler , ma_uint64 inputFrameCount , ma_uint64 * pOutputFrameCount )
 ```
-
-Вычисляет количество целых выходных frame, которые будут выведены после полного чтения и использования указанного количества входных frame.
 
 **Нативный результат:** `ma_result`.
 
@@ -22002,6 +22219,8 @@ audio\miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 <a id="method-capi_ed4d83d5acaf8664"></a>
 ## `ma_resampler_get_input_latency`
 
+Извлекает задержку, внесенную преобразователем частоты во входных frame.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22013,8 +22232,6 @@ audio\miniaudio\ma_resampler_get_heap_size(input_pConfig input_pHeapSizeInBytes)
 ```c
 MA_API ma_uint64 ma_resampler_get_input_latency ( const ma_resampler * pResampler )
 ```
-
-Извлекает задержку, внесенную преобразователем частоты во входных frame.
 
 **Нативный результат:** `ma_uint64`.
 
@@ -22034,6 +22251,8 @@ audio\miniaudio\ma_resampler_get_input_latency(input_pResampler)
 <a id="method-capi_c78ea22a24b5b883"></a>
 ## `ma_resampler_get_output_latency`
 
+Получает задержку, внесенную преобразователем частоты в выходные frame.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22045,8 +22264,6 @@ audio\miniaudio\ma_resampler_get_input_latency(input_pResampler)
 ```c
 MA_API ma_uint64 ma_resampler_get_output_latency ( const ma_resampler * pResampler )
 ```
-
-Получает задержку, внесенную преобразователем частоты в выходные frame.
 
 **Нативный результат:** `ma_uint64`.
 
@@ -22066,6 +22283,8 @@ audio\miniaudio\ma_resampler_get_output_latency(input_pResampler)
 <a id="method-capi_6f94ee09d2d4a951"></a>
 ## `ma_resampler_get_required_input_frame_count`
 
+Вычисляет количество целых входных frame, которые необходимо прочитать от клиента, чтобы вывести указанное количество выходных frame.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22080,10 +22299,6 @@ audio\miniaudio\ma_resampler_get_output_latency(input_pResampler)
 MA_API ma_result ma_resampler_get_required_input_frame_count ( const ma_resampler * pResampler , ma_uint64 outputFrameCount , ma_uint64 * pInputFrameCount )
 ```
 
-Вычисляет количество целых входных frame, которые необходимо прочитать от клиента, чтобы вывести указанное количество выходных frame.
-
-Возвращаемое значение не включает кэшированные входные frame. Он возвращает только количество дополнительных frame, которые необходимо прочитать из input buffer, чтобы вывести указанное количество выходных frame.
-
 **Нативный результат:** `ma_result`.
 
 **Форма вызова [`ma_resampler_get_required_input_frame_count`](../audio.lm2#L46500):**
@@ -22091,6 +22306,13 @@ MA_API ma_result ma_resampler_get_required_input_frame_count ( const ma_resample
 ```lm2
 audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращаемое значение не включает кэшированные входные frame. Он возвращает только количество дополнительных frame, которые необходимо прочитать из input buffer, чтобы вывести указанное количество выходных frame.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:54425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54425)
 
@@ -22101,6 +22323,8 @@ audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler inp
 
 <a id="method-capi_3d4fa413603dc733"></a>
 ## `ma_resampler_init`
+
+Инициализирует новый object ресэмплера из конфигурации.
 
 ### Аргументы
 
@@ -22115,8 +22339,6 @@ audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler inp
 ```c
 MA_API ma_result ma_resampler_init ( const ma_resampler_config * pConfig , const ma_allocation_callbacks * pAllocationCallbacks , ma_resampler * pResampler )
 ```
-
-Инициализирует новый object ресэмплера из конфигурации.
 
 **Нативный результат:** `ma_result`.
 
@@ -22168,6 +22390,8 @@ audio\miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_p
 <a id="method-capi_e79ef21c7cf97927"></a>
 ## `ma_resampler_process_pcm_frames`
 
+Преобразует заданные входные данные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22184,7 +22408,16 @@ audio\miniaudio\ma_resampler_init_preallocated(input_pConfig input_pHeap input_p
 MA_API ma_result ma_resampler_process_pcm_frames ( ma_resampler * pResampler , const void * pFramesIn , ma_uint64 * pFrameCountIn , void * pFramesOut , ma_uint64 * pFrameCountOut )
 ```
 
-Преобразует заданные входные данные.
+**Нативный результат:** `ma_result`.
+
+**Форма вызова [`ma_resampler_process_pcm_frames`](../audio.lm2#L50127):**
+
+```lm2
+audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 И входные, и выходные frame должны быть в format, указанном в конфигурации при инициализации ресэмплера.
 
@@ -22198,13 +22431,7 @@ MA_API ma_result ma_resampler_process_pcm_frames ( ma_resampler * pResampler , c
 
 Это ошибка, если [pFrameCountOut] и [pFrameCountIn] равны NULL.
 
-**Нативный результат:** `ma_result`.
-
-**Форма вызова [`ma_resampler_process_pcm_frames`](../audio.lm2#L50127):**
-
-```lm2
-audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
-```
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:54330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54330)
 
@@ -22215,6 +22442,8 @@ audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn
 
 <a id="method-capi_0ba31fea64839502"></a>
 ## `ma_resampler_reset`
+
+Сбрасывает таймер ресэмплера и очищает его внутренний cache.
 
 ### Аргументы
 
@@ -22227,8 +22456,6 @@ audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn
 ```c
 MA_API ma_result ma_resampler_reset ( ma_resampler * pResampler )
 ```
-
-Сбрасывает таймер ресэмплера и очищает его внутренний cache.
 
 **Нативный результат:** `ma_result`.
 
@@ -22248,6 +22475,8 @@ audio\miniaudio\ma_resampler_reset(input_pResampler)
 <a id="method-capi_b63a02a194b39bff"></a>
 ## `ma_resampler_set_rate`
 
+Устанавливает входную и выходную частоту дискретизации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22261,8 +22490,6 @@ audio\miniaudio\ma_resampler_reset(input_pResampler)
 ```c
 MA_API ma_result ma_resampler_set_rate ( ma_resampler * pResampler , ma_uint32 sampleRateIn , ma_uint32 sampleRateOut )
 ```
-
-Устанавливает входную и выходную частоту дискретизации.
 
 **Нативный результат:** `ma_result`.
 
@@ -22282,6 +22509,8 @@ audio\miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_
 <a id="method-capi_7bac9f5c9d6251d3"></a>
 ## `ma_resampler_set_rate_ratio`
 
+Устанавливает частоту дискретизации ввода и вывода как соотношение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22294,10 +22523,6 @@ audio\miniaudio\ma_resampler_set_rate(input_pResampler input_sampleRateIn input_
 ```c
 MA_API ma_result ma_resampler_set_rate_ratio ( ma_resampler * pResampler , float ratio )
 ```
-
-Устанавливает частоту дискретизации ввода и вывода как соотношение.
-
-Рацион входной/выходной.
 
 **Нативный результат:** `ma_result`.
 
@@ -22323,6 +22548,13 @@ DoubleRate:
 
 Отношение равно 0,5. При коде 0 преобразователь применит новую настройку.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Рацион входной/выходной.
+
+</details>
+
 **Реализация в заголовке:** [miniaudio.h:54374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54374)
 
 Источник: [miniaudio.h:5486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5486) · [miniaudio.h:5491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5491) · [miniaudio.h:5441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5441) · [miniaudio.h:54374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L54374)
@@ -22332,6 +22564,8 @@ DoubleRate:
 
 <a id="method-capi_ec0d827a52d55ead"></a>
 ## `ma_resampler_uninit`
+
+Деинициализирует ресэмплер.
 
 ### Аргументы
 
@@ -22343,8 +22577,6 @@ DoubleRate:
 ```c
 MA_API void ma_resampler_uninit ( ma_resampler * pResampler , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Деинициализирует ресэмплер.
 
 **Нативный результат:** `void`.
 
@@ -22602,6 +22834,8 @@ audio\miniaudio\ma_resource_manager_data_buffer_init_copy(input_pResourceManager
 <a id="method-capi_4a952968086da918"></a>
 ## `ma_resource_manager_data_buffer_init_ex`
 
+buffer данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22615,8 +22849,6 @@ audio\miniaudio\ma_resource_manager_data_buffer_init_copy(input_pResourceManager
 ```c
 MA_API ma_result ma_resource_manager_data_buffer_init_ex ( ma_resource_manager * pResourceManager , const ma_resource_manager_data_source_config * pConfig , ma_resource_manager_data_buffer * pDataBuffer )
 ```
-
-buffer данных.
 
 **Нативный результат:** `ma_result`.
 
@@ -23095,6 +23327,8 @@ audio\miniaudio\ma_resource_manager_data_source_init_copy(input_pResourceManager
 <a id="method-capi_972e2253ec334bb5"></a>
 ## `ma_resource_manager_data_source_init_ex`
 
+Источники данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23108,8 +23342,6 @@ audio\miniaudio\ma_resource_manager_data_source_init_copy(input_pResourceManager
 ```c
 MA_API ma_result ma_resource_manager_data_source_init_ex ( ma_resource_manager * pResourceManager , const ma_resource_manager_data_source_config * pConfig , ma_resource_manager_data_source * pDataSource )
 ```
-
-Источники данных.
 
 **Нативный результат:** `ma_result`.
 
@@ -23510,6 +23742,8 @@ audio\miniaudio\ma_resource_manager_data_stream_init(input_pResourceManager inpu
 <a id="method-capi_7b61d3f476daaebf"></a>
 ## `ma_resource_manager_data_stream_init_ex`
 
+stream данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23523,8 +23757,6 @@ audio\miniaudio\ma_resource_manager_data_stream_init(input_pResourceManager inpu
 ```c
 MA_API ma_result ma_resource_manager_data_stream_init_ex ( ma_resource_manager * pResourceManager , const ma_resource_manager_data_source_config * pConfig , ma_resource_manager_data_stream * pDataStream )
 ```
-
-stream данных.
 
 **Нативный результат:** `ma_result`.
 
@@ -23793,6 +24025,8 @@ audio\miniaudio\ma_resource_manager_get_log(input_pResourceManager)
 <a id="method-capi_04b4f340837b9a69"></a>
 ## `ma_resource_manager_init`
 
+Иниц.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23805,8 +24039,6 @@ audio\miniaudio\ma_resource_manager_get_log(input_pResourceManager)
 ```c
 MA_API ma_result ma_resource_manager_init ( const ma_resource_manager_config * pConfig , ma_resource_manager * pResourceManager )
 ```
-
-Иниц.
 
 **Нативный результат:** `ma_result`.
 
@@ -23885,6 +24117,8 @@ audio\miniaudio\ma_resource_manager_pipeline_notifications_init()
 <a id="method-capi_3f820209b455a76b"></a>
 ## `ma_resource_manager_post_job`
 
+Управление работой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23897,8 +24131,6 @@ audio\miniaudio\ma_resource_manager_pipeline_notifications_init()
 ```c
 MA_API ma_result ma_resource_manager_post_job ( ma_resource_manager * pResourceManager , const ma_job * pJob )
 ```
-
-Управление работой.
 
 **Нативный результат:** `ma_result`.
 
@@ -23918,6 +24150,8 @@ audio\miniaudio\ma_resource_manager_post_job(input_pResourceManager input_pJob)
 <a id="method-capi_422648fd7a20aaf0"></a>
 ## `ma_resource_manager_post_job_quit`
 
+Помощник для размещения информации об увольнении.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23929,8 +24163,6 @@ audio\miniaudio\ma_resource_manager_post_job(input_pResourceManager input_pJob)
 ```c
 MA_API ma_result ma_resource_manager_post_job_quit ( ma_resource_manager * pResourceManager )
 ```
-
-Помощник для размещения информации об увольнении.
 
 **Нативный результат:** `ma_result`.
 
@@ -23950,6 +24182,8 @@ audio\miniaudio\ma_resource_manager_post_job_quit(input_pResourceManager)
 <a id="method-capi_3369cfde910de98a"></a>
 ## `ma_resource_manager_process_job`
 
+устарел. Используйте ma_job_process(). Будет удалено в версии 0.12.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23962,8 +24196,6 @@ audio\miniaudio\ma_resource_manager_post_job_quit(input_pResourceManager)
 ```c
 MA_API ma_result ma_resource_manager_process_job ( ma_resource_manager * pResourceManager , ma_job * pJob )
 ```
-
-устарел. Используйте ma_job_process(). Будет удалено в версии 0.12.
 
 **Нативный результат:** `ma_result`.
 
@@ -23983,6 +24215,8 @@ audio\miniaudio\ma_resource_manager_process_job(input_pResourceManager input_pJo
 <a id="method-capi_ff164d7342f5fe3d"></a>
 ## `ma_resource_manager_process_next_job`
 
+Возвращает MA_CANCELLED, если найдено задание MA_JOB_TYPE_QUIT. В неблокирующем режиме возвращает MA_NO_DATA_AVAILABLE, если доступных заданий нет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23994,8 +24228,6 @@ audio\miniaudio\ma_resource_manager_process_job(input_pResourceManager input_pJo
 ```c
 MA_API ma_result ma_resource_manager_process_next_job ( ma_resource_manager * pResourceManager )
 ```
-
-Возвращает MA_CANCELLED, если найдено задание MA_JOB_TYPE_QUIT. В неблокирующем режиме возвращает MA_NO_DATA_AVAILABLE, если доступных заданий нет.
 
 **Нативный результат:** `ma_result`.
 
@@ -24015,6 +24247,8 @@ audio\miniaudio\ma_resource_manager_process_next_job(input_pResourceManager)
 <a id="method-capi_ead7284cebdfbfae"></a>
 ## `ma_resource_manager_register_decoded_data`
 
+Не копирует. Увеличивает reference count, если он уже существует, и возвращает MA_SUCCESS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24032,8 +24266,6 @@ audio\miniaudio\ma_resource_manager_process_next_job(input_pResourceManager)
 ```c
 MA_API ma_result ma_resource_manager_register_decoded_data ( ma_resource_manager * pResourceManager , const char * pName , const void * pData , ma_uint64 frameCount , ma_format format , ma_uint32 channels , ma_uint32 sampleRate )
 ```
-
-Не копирует. Увеличивает reference count, если он уже существует, и возвращает MA_SUCCESS.
 
 **Нативный результат:** `ma_result`.
 
@@ -24089,6 +24321,8 @@ audio\miniaudio\ma_resource_manager_register_decoded_data_w(input_pResourceManag
 <a id="method-capi_2c544d5b2586ba60"></a>
 ## `ma_resource_manager_register_encoded_data`
 
+Не копирует. Увеличивает reference count, если он уже существует, и возвращает MA_SUCCESS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24103,8 +24337,6 @@ audio\miniaudio\ma_resource_manager_register_decoded_data_w(input_pResourceManag
 ```c
 MA_API ma_result ma_resource_manager_register_encoded_data ( ma_resource_manager * pResourceManager , const char * pName , const void * pData , size_t sizeInBytes )
 ```
-
-Не копирует. Увеличивает reference count, если он уже существует, и возвращает MA_SUCCESS.
 
 **Нативный результат:** `ma_result`.
 
@@ -24157,6 +24389,8 @@ audio\miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManag
 <a id="method-capi_ee14d0e7c4e4e796"></a>
 ## `ma_resource_manager_register_file`
 
+Регистрация.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24170,8 +24404,6 @@ audio\miniaudio\ma_resource_manager_register_encoded_data_w(input_pResourceManag
 ```c
 MA_API ma_result ma_resource_manager_register_file ( ma_resource_manager * pResourceManager , const char * pFilePath , ma_uint32 flags )
 ```
-
-Регистрация.
 
 **Нативный результат:** `ma_result`.
 
@@ -24375,6 +24607,8 @@ audio\miniaudio\ma_resource_manager_unregister_file_w(input_pResourceManager inp
 <a id="method-capi_e63ce2442e317b7c"></a>
 ## `ma_result_description`
 
+Получает удобочитаемое описание данного результирующего кода.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24386,8 +24620,6 @@ audio\miniaudio\ma_resource_manager_unregister_file_w(input_pResourceManager inp
 ```c
 MA_API const char * ma_result_description ( ma_result result )
 ```
-
-Получает удобочитаемое описание данного результирующего кода.
 
 **Нативный результат:** `const char *`.
 
@@ -24526,6 +24758,8 @@ audio\miniaudio\ma_semaphore_wait(input_pSemaphore)
 <a id="method-capi_04dd5e75af3c3e93"></a>
 ## `ma_silence_pcm_frames`
 
+Копирует тихие frame в заданный buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24539,11 +24773,6 @@ audio\miniaudio\ma_semaphore_wait(input_pSemaphore)
 MA_API void ma_silence_pcm_frames ( void * p , ma_uint64 frameCount , ma_format format , ma_uint32 channels )
 ```
 
-Копирует тихие frame в заданный buffer.
-
-Примечания
-------- Для всех format, кроме `ma_format_u8`, output buffer будет заполнен 0. Для `ma_format_u8` он будет заполнен 128. Причина этого в том, что для целей микширования имеет смысл инициализировать его центральной точкой.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ma_silence_pcm_frames`](../audio.lm2#L44537):**
@@ -24551,6 +24780,14 @@ MA_API void ma_silence_pcm_frames ( void * p , ma_uint64 frameCount , ma_format 
 ```lm2
 audio\miniaudio\ma_silence_pcm_frames(input_p input_frameCount input_format input_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечания
+------- Для всех format, кроме `ma_format_u8`, output buffer будет заполнен 0. Для `ma_format_u8` он будет заполнен 128. Причина этого в том, что для целей микширования имеет смысл инициализировать его центральной точкой.
+
+</details>
 
 **Реализация в заголовке:** [miniaudio.h:44792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44792)
 
@@ -24827,6 +25064,8 @@ audio\miniaudio\ma_sound_at_end(input_pSound)
 <a id="method-capi_27356147bc1c28a8"></a>
 ## `ma_sound_config_init`
 
+Устарело. Будет удалено в версии 0.12. Вместо этого используйте ma_sound_config_2().
+
 ### Аргументы
 
 Без аргументов.
@@ -24836,8 +25075,6 @@ audio\miniaudio\ma_sound_at_end(input_pSound)
 ```c
 MA_API ma_sound_config ma_sound_config_init ( void )
 ```
-
-Устарело. Будет удалено в версии 0.12. Вместо этого используйте ma_sound_config_2().
 
 **Нативный результат:** `ma_sound_config`.
 
@@ -24857,6 +25094,8 @@ audio\miniaudio\ma_sound_config_init()
 <a id="method-capi_d8ad374bdbc6dd2c"></a>
 ## `ma_sound_config_init_2`
 
+Будет переименован в ma_sound_config_init() в версии 0.12.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24868,8 +25107,6 @@ audio\miniaudio\ma_sound_config_init()
 ```c
 MA_API ma_sound_config ma_sound_config_init_2 ( ma_engine * pEngine )
 ```
-
-Будет переименован в ma_sound_config_init() в версии 0.12.
 
 **Нативный результат:** `ma_sound_config`.
 
@@ -25799,6 +26036,8 @@ audio\miniaudio\ma_sound_get_volume(input_pSound)
 <a id="method-capi_6ad968473b50712b"></a>
 ## `ma_sound_group_config_init`
 
+Устарело. Будет удалено в версии 0.12. Вместо этого используйте ma_sound_config_2().
+
 ### Аргументы
 
 Без аргументов.
@@ -25808,8 +26047,6 @@ audio\miniaudio\ma_sound_get_volume(input_pSound)
 ```c
 MA_API ma_sound_group_config ma_sound_group_config_init ( void )
 ```
-
-Устарело. Будет удалено в версии 0.12. Вместо этого используйте ma_sound_config_2().
 
 **Нативный результат:** `ma_sound_group_config`.
 
@@ -25829,6 +26066,8 @@ audio\miniaudio\ma_sound_group_config_init()
 <a id="method-capi_0cfce4c1e172eb5d"></a>
 ## `ma_sound_group_config_init_2`
 
+Будет переименован в ma_sound_config_init() в версии 0.12.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25840,8 +26079,6 @@ audio\miniaudio\ma_sound_group_config_init()
 ```c
 MA_API ma_sound_group_config ma_sound_group_config_init_2 ( ma_engine * pEngine )
 ```
-
-Будет переименован в ma_sound_config_init() в версии 0.12.
 
 **Нативный результат:** `ma_sound_group_config`.
 
@@ -27846,6 +28083,8 @@ audio\miniaudio\ma_sound_reset_stop_time(input_pSound)
 <a id="method-capi_b302df93784bc851"></a>
 ## `ma_sound_reset_stop_time_and_fade`
 
+Сбрасывает затухания и запланированное время остановки. Не стремится вернуться к началу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -27855,8 +28094,6 @@ audio\miniaudio\ma_sound_reset_stop_time(input_pSound)
 ```c
 MA_API void ma_sound_reset_stop_time_and_fade ( ma_sound * pSound )
 ```
-
-Сбрасывает затухания и запланированное время остановки. Не стремится вернуться к началу.
 
 **Нативный результат:** `void`.
 
@@ -27876,6 +28113,8 @@ audio\miniaudio\ma_sound_reset_stop_time_and_fade(input_pSound)
 <a id="method-capi_9e2a890a97553c29"></a>
 ## `ma_sound_seek_to_pcm_frame`
 
+Просто оболочка ma_data_source_seek_to_pcm_frame().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -27888,8 +28127,6 @@ audio\miniaudio\ma_sound_reset_stop_time_and_fade(input_pSound)
 ```c
 MA_API ma_result ma_sound_seek_to_pcm_frame ( ma_sound * pSound , ma_uint64 frameIndex )
 ```
-
-Просто оболочка ma_data_source_seek_to_pcm_frame().
 
 **Нативный результат:** `ma_result`.
 
@@ -27909,6 +28146,8 @@ audio\miniaudio\ma_sound_seek_to_pcm_frame(input_pSound input_frameIndex)
 <a id="method-capi_9a719eec9b433701"></a>
 ## `ma_sound_seek_to_second`
 
+Абстракция к ma_sound_seek_to_pcm_frame()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -27921,8 +28160,6 @@ audio\miniaudio\ma_sound_seek_to_pcm_frame(input_pSound input_frameIndex)
 ```c
 MA_API ma_result ma_sound_seek_to_second ( ma_sound * pSound , float seekPointInSeconds )
 ```
-
-Абстракция к ma_sound_seek_to_pcm_frame()
 
 **Нативный результат:** `ma_result`.
 
@@ -28924,6 +29161,8 @@ audio\miniaudio\ma_sound_stop(input_pSound)
 <a id="method-capi_937c0d6f4d967263"></a>
 ## `ma_sound_stop_with_fade_in_milliseconds`
 
+Перезапишет любую запланированную остановку и исчезновение. Если вы хотите перезапустить звук, сначала сбросьте его с помощью `ma_sound_reset_stop_time_and_fade()`. В будущем планируется сделать это менее неловким.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -28936,8 +29175,6 @@ audio\miniaudio\ma_sound_stop(input_pSound)
 ```c
 MA_API ma_result ma_sound_stop_with_fade_in_milliseconds ( ma_sound * pSound , ma_uint64 fadeLengthInFrames )
 ```
-
-Перезапишет любую запланированную остановку и исчезновение. Если вы хотите перезапустить звук, сначала сбросьте его с помощью `ma_sound_reset_stop_time_and_fade()`. В будущем планируется сделать это менее неловким.
 
 **Нативный результат:** `ma_result`.
 
@@ -28957,6 +29194,8 @@ audio\miniaudio\ma_sound_stop_with_fade_in_milliseconds(input_pSound input_fadeL
 <a id="method-capi_dcf49de8ace13dd3"></a>
 ## `ma_sound_stop_with_fade_in_pcm_frames`
 
+Перезапишет любую запланированную остановку и исчезновение. Если вы хотите перезапустить звук, сначала сбросьте его с помощью `ma_sound_reset_stop_time_and_fade()`. В будущем планируется сделать это менее неловким.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -28969,8 +29208,6 @@ audio\miniaudio\ma_sound_stop_with_fade_in_milliseconds(input_pSound input_fadeL
 ```c
 MA_API ma_result ma_sound_stop_with_fade_in_pcm_frames ( ma_sound * pSound , ma_uint64 fadeLengthInFrames )
 ```
-
-Перезапишет любую запланированную остановку и исчезновение. Если вы хотите перезапустить звук, сначала сбросьте его с помощью `ma_sound_reset_stop_time_and_fade()`. В будущем планируется сделать это менее неловким.
 
 **Нативный результат:** `ma_result`.
 
@@ -30782,6 +31019,8 @@ audio\miniaudio\ma_spatializer_uninit(input_pSpatializer input_pAllocationCallba
 <a id="method-capi_b9839fbef21f26f6"></a>
 ## `ma_spinlock_lock`
 
+Блокирует спин-lock.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30793,8 +31032,6 @@ audio\miniaudio\ma_spatializer_uninit(input_pSpatializer input_pAllocationCallba
 ```c
 MA_API ma_result ma_spinlock_lock ( volatile ma_spinlock * pSpinlock )
 ```
-
-Блокирует спин-lock.
 
 **Нативный результат:** `ma_result`.
 
@@ -30814,6 +31051,8 @@ audio\miniaudio\ma_spinlock_lock(input_pSpinlock)
 <a id="method-capi_787a7cc7332d57e5"></a>
 ## `ma_spinlock_lock_noyield`
 
+Блокирует спин-lock, но не вызывает метод Give() при цикле.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30825,8 +31064,6 @@ audio\miniaudio\ma_spinlock_lock(input_pSpinlock)
 ```c
 MA_API ma_result ma_spinlock_lock_noyield ( volatile ma_spinlock * pSpinlock )
 ```
-
-Блокирует спин-lock, но не вызывает метод Give() при цикле.
 
 **Нативный результат:** `ma_result`.
 
@@ -30846,6 +31083,8 @@ audio\miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
 <a id="method-capi_956cf8c8630f013d"></a>
 ## `ma_spinlock_unlock`
 
+Разблокирует спин-блокировку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30857,8 +31096,6 @@ audio\miniaudio\ma_spinlock_lock_noyield(input_pSpinlock)
 ```c
 MA_API ma_result ma_spinlock_unlock ( volatile ma_spinlock * pSpinlock )
 ```
-
-Разблокирует спин-блокировку.
 
 **Нативный результат:** `ma_result`.
 
@@ -31030,6 +31267,8 @@ audio\miniaudio\ma_splitter_node_uninit(input_pSplitterNode input_pAllocationCal
 <a id="method-capi_32c2a09d19d3fb40"></a>
 ## `ma_version`
 
+Получает версию miniaudio в виде отдельных целых чисел. Каждый компонент может иметь номер NULL, если он не требуется.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -31041,8 +31280,6 @@ audio\miniaudio\ma_splitter_node_uninit(input_pSplitterNode input_pAllocationCal
 ```c
 MA_API void ma_version ( ma_uint32 * pMajor , ma_uint32 * pMinor , ma_uint32 * pRevision )
 ```
-
-Получает версию miniaudio в виде отдельных целых чисел. Каждый компонент может иметь номер NULL, если он не требуется.
 
 **Нативный результат:** `void`.
 
@@ -31062,6 +31299,8 @@ audio\miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
 <a id="method-capi_a73a7c7974198302"></a>
 ## `ma_version_string`
 
+Получает версию miniaudio в виде string, которая может быть полезна для целей ведения журнала.
+
 ### Аргументы
 
 Без аргументов.
@@ -31071,8 +31310,6 @@ audio\miniaudio\ma_version(input_pMajor input_pMinor input_pRevision)
 ```c
 MA_API const char * ma_version_string ( void )
 ```
-
-Получает версию miniaudio в виде string, которая может быть полезна для целей ведения журнала.
 
 **Нативный результат:** `const char *`.
 
@@ -31418,6 +31655,8 @@ audio\miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes 
 <a id="method-capi_9a2f8cee60c4d8f0"></a>
 ## `ma_volume_db_to_linear`
 
+Помощник для преобразования усиления в децибелах в линейный коэффициент.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -31429,8 +31668,6 @@ audio\miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes 
 ```c
 MA_API float ma_volume_db_to_linear ( float gain )
 ```
-
-Помощник для преобразования усиления в децибелах в линейный коэффициент.
 
 **Нативный результат:** `float`.
 
@@ -31450,6 +31687,8 @@ audio\miniaudio\ma_volume_db_to_linear(input_gain)
 <a id="method-capi_3582f6a73d85fb13"></a>
 ## `ma_volume_linear_to_db`
 
+Помощник для преобразования линейного коэффициента в децибелы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -31461,8 +31700,6 @@ audio\miniaudio\ma_volume_db_to_linear(input_gain)
 ```c
 MA_API float ma_volume_linear_to_db ( float factor )
 ```
-
-Помощник для преобразования линейного коэффициента в децибелы.
 
 **Нативный результат:** `float`.
 

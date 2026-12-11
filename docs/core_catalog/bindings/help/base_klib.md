@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_87da63c2c0b7a463"></a>
 ## `bgzf_check_EOF`
 
+Check if the BGZF end-of-file (EOF) marker is present
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,8 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int bgzf_check_EOF ( BGZF * fp )
 ```
-
-Check if the BGZF end-of-file (EOF) marker is present
 
 **Result:** 1 if EOF is present; 0 if not or on I/O error
 
@@ -69,6 +69,8 @@ Source: [bgzf.h:137](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_f50ac6a22fbbccee"></a>
 ## `bgzf_close`
 
+Close the BGZF and free all associated resources.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -80,8 +82,6 @@ Source: [bgzf.h:137](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int bgzf_close ( BGZF * fp )
 ```
-
-Close the BGZF and free all associated resources.
 
 **Result:** 0 on success and -1 on error
 
@@ -101,6 +101,8 @@ Source: [bgzf.h:86](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 <a id="method-capi_485ef2424e2c4cf8"></a>
 ## `bgzf_dopen`
 
+Open an existing file descriptor for reading or writing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -113,8 +115,6 @@ Source: [bgzf.h:86](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 ```c
 BGZF * bgzf_dopen ( int fd , const char * mode )
 ```
-
-Open an existing file descriptor for reading or writing.
 
 **Result:** BGZF file handler; 0 on error
 
@@ -134,6 +134,8 @@ Source: [bgzf.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 <a id="method-capi_ebd7fe240f351982"></a>
 ## `bgzf_flush`
 
+Write the data in the buffer to the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -145,8 +147,6 @@ Source: [bgzf.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 ```c
 int bgzf_flush ( BGZF * fp )
 ```
-
-Write the data in the buffer to the file.
 
 **Native result:** `int`.
 
@@ -166,6 +166,8 @@ Source: [bgzf.h:114](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_56fe30f9a753d09e"></a>
 ## `bgzf_flush_try`
 
+Flush the file if the remaining buffer size is smaller than _size_
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -178,8 +180,6 @@ Source: [bgzf.h:114](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int bgzf_flush_try ( BGZF * fp , ssize_t size )
 ```
-
-Flush the file if the remaining buffer size is smaller than _size_
 
 **Native result:** `int`.
 
@@ -199,6 +199,8 @@ Source: [bgzf.h:165](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_81ab0deea6128d3d"></a>
 ## `bgzf_getc`
 
+Read one byte from a BGZF file. It is faster than bgzf_read()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -210,8 +212,6 @@ Source: [bgzf.h:165](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int bgzf_getc ( BGZF * fp )
 ```
-
-Read one byte from a BGZF file. It is faster than bgzf_read()
 
 **Result:** byte read; -1 on end-of-file or error
 
@@ -231,6 +231,8 @@ Source: [bgzf.h:170](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_349a1e80170a7bc3"></a>
 ## `bgzf_getline`
 
+Read one line from a BGZF file. It is faster than bgzf_getc()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -244,8 +246,6 @@ Source: [bgzf.h:170](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
 ```
-
-Read one line from a BGZF file. It is faster than bgzf_getc()
 
 **Result:** length of the string; 0 on end-of-file; negative on error
 
@@ -265,6 +265,8 @@ Source: [bgzf.h:177](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_95c28d4ddeed065c"></a>
 ## `bgzf_is_bgzf`
 
+Check if a file is in the BGZF format
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -276,8 +278,6 @@ Source: [bgzf.h:177](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int bgzf_is_bgzf ( const char * fn )
 ```
-
-Check if a file is in the BGZF format
 
 **Result:** 1 if _fn_ is BGZF; 0 if not or on I/O error
 
@@ -311,6 +311,8 @@ Source: [bgzf.h:145](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_d8853ded5ecc1cf0"></a>
 ## `bgzf_open`
 
+Open the specified file for reading or writing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -323,8 +325,6 @@ Source: [bgzf.h:145](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 BGZF * bgzf_open ( const char * path , const char * mode )
 ```
-
-Open the specified file for reading or writing.
 
 **Native result:** `BGZF *`.
 
@@ -344,6 +344,8 @@ Source: [bgzf.h:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 <a id="method-capi_82e5a7ae726769ca"></a>
 ## `bgzf_read`
 
+Read up to _length_ bytes from the file storing into _data_.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -357,8 +359,6 @@ Source: [bgzf.h:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 ```c
 ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
 ```
-
-Read up to _length_ bytes from the file storing into _data_.
 
 **Result:** number of bytes actually read; 0 on end-of-file and -1 on error
 
@@ -378,6 +378,8 @@ Source: [bgzf.h:94](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 <a id="method-capi_787f4bf5c702b0f4"></a>
 ## `bgzf_read_block`
 
+Read the next BGZF block.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -389,8 +391,6 @@ Source: [bgzf.h:94](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 ```c
 int bgzf_read_block ( BGZF * fp )
 ```
-
-Read the next BGZF block.
 
 **Native result:** `int`.
 
@@ -410,6 +410,8 @@ Source: [bgzf.h:187](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_193863d0615ac20f"></a>
 ## `bgzf_seek`
 
+Set the file to read from the location specified by _pos_.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -423,8 +425,6 @@ Source: [bgzf.h:187](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )
 ```
-
-Set the file to read from the location specified by _pos_.
 
 **Result:** 0 on success and -1 on error
 
@@ -444,6 +444,8 @@ Source: [bgzf.h:127](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_c133e6ae9c5c5404"></a>
 ## `bgzf_set_cache_size`
 
+Set the cache size. Only effective when compiled with -DBGZF_CACHE.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -454,8 +456,6 @@ Source: [bgzf.h:127](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 void bgzf_set_cache_size ( BGZF * fp , int size )
 ```
-
-Set the cache size. Only effective when compiled with -DBGZF_CACHE.
 
 **Native result:** `void`.
 
@@ -475,6 +475,8 @@ Source: [bgzf.h:157](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_bbe2962e08dbdaca"></a>
 ## `bgzf_write`
 
+Write _length_ bytes from _data_ to the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -488,8 +490,6 @@ Source: [bgzf.h:157](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
 ```
-
-Write _length_ bytes from _data_ to the file.
 
 **Result:** number of bytes actually written; -1 on error
 
@@ -541,6 +541,8 @@ Source: [khmm.h:97](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 <a id="method-capi_38d28ecff2186262"></a>
 ## `hmm_Q`
 
+the Q function that should be maximized in EM
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -554,10 +556,6 @@ Source: [khmm.h:97](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )
 ```
 
-the Q function that should be maximized in EM
-
-the EM-Q function
-
 **Native result:** `FLOAT`.
 
 **Call shape [`hmm_Q`](../seq.lm2#L3786):**
@@ -565,6 +563,13 @@ the EM-Q function
 ```lm2
 seq\klib\hmm_Q(input_hp input_he)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+the EM-Q function
+
+</details>
 
 **C implementation:** [khmm.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-363)
 
@@ -607,6 +612,8 @@ Source: [khmm.h:90](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 <a id="method-capi_4d0108a8a1c8b39a"></a>
 ## `hmm_Viterbi`
 
+Viterbi, forward and backward algorithms
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -620,10 +627,6 @@ Source: [khmm.h:90](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
 ```
 
-Viterbi, forward and backward algorithms
-
-Viterbi algorithm
-
 **Native result:** `FLOAT`.
 
 **Call shape [`hmm_Viterbi`](../seq.lm2#L3799):**
@@ -631,6 +634,13 @@ Viterbi algorithm
 ```lm2
 seq\klib\hmm_Viterbi(input_hp input_hd)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Viterbi algorithm
+
+</details>
 
 **C implementation:** [khmm.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-83)
 
@@ -641,6 +651,8 @@ Source: [khmm.c:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 <a id="method-capi_cdb1f0d3d77383c2"></a>
 ## `hmm_add_expect`
+
+add he0 counts to he1 counts
 
 ### Arguments
 
@@ -653,10 +665,6 @@ Source: [khmm.c:81](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
 ```
 
-add he0 counts to he1 counts
-
-add he0 to he1
-
 **Native result:** `void`.
 
 **Call shape [`hmm_add_expect`](../seq.lm2#L3730):**
@@ -664,6 +672,13 @@ add he0 to he1
 ```lm2
 seq\klib\hmm_add_expect(input_he0 input_he1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+add he0 to he1
+
+</details>
 
 **C implementation:** [khmm.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-346)
 
@@ -675,6 +690,8 @@ Source: [khmm.c:344](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_0606e983e49f42ba"></a>
 ## `hmm_backward`
 
+backward algorithm
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -685,8 +702,6 @@ Source: [khmm.c:344](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
 ```
-
-backward algorithm
 
 **Native result:** `void`.
 
@@ -790,6 +805,8 @@ Source: [khmm.h:66](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 <a id="method-capi_52e3a753c87ca7f4"></a>
 ## `hmm_expect`
 
+expected counts of transitions and emissions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -803,10 +820,6 @@ Source: [khmm.h:66](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
 ```
 
-expected counts of transitions and emissions
-
-expected counts
-
 **Native result:** `hmm_exp_t *`.
 
 **Call shape [`hmm_expect`](../seq.lm2#L3756):**
@@ -814,6 +827,13 @@ expected counts
 ```lm2
 seq\klib\hmm_expect(input_hp input_hd)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+expected counts
+
+</details>
 
 **C implementation:** [khmm.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-297)
 
@@ -825,6 +845,8 @@ Source: [khmm.c:295](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_8389c1ec5280e5e2"></a>
 ## `hmm_forward`
 
+forward algorithm
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -835,8 +857,6 @@ Source: [khmm.c:295](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
 ```
-
-forward algorithm
 
 **Native result:** `void`.
 
@@ -856,6 +876,8 @@ Source: [khmm.c:143](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_f29b7270c41e4a0e"></a>
 ## `hmm_lk`
 
+log-likelihood of the observations (natural based)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -868,10 +890,6 @@ Source: [khmm.c:143](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 FLOAT hmm_lk ( const hmm_data_t * hd )
 ```
 
-log-likelihood of the observations (natural based)
-
-log-likelihood of the observation
-
 **Native result:** `FLOAT`.
 
 **Call shape [`hmm_lk`](../seq.lm2#L4361):**
@@ -879,6 +897,13 @@ log-likelihood of the observation
 ```lm2
 seq\klib\hmm_lk(input_hd)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+log-likelihood of the observation
+
+</details>
 
 **C implementation:** [khmm.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-245)
 
@@ -889,6 +914,8 @@ Source: [khmm.c:243](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 <a id="method-capi_56c17ecfddd8f7d6"></a>
 ## `hmm_new_data`
+
+initialize and destroy hmm_data_t
 
 ### Arguments
 
@@ -904,10 +931,6 @@ Source: [khmm.c:243](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
 ```
 
-initialize and destroy hmm_data_t
-
-new/delete hmm_data_t
-
 **Native result:** `hmm_data_t *`.
 
 **Call shape [`hmm_new_data`](../seq.lm2#L3334):**
@@ -915,6 +938,13 @@ new/delete hmm_data_t
 ```lm2
 seq\klib\hmm_new_data(input_L input_seq input_hp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+new/delete hmm_data_t
+
+</details>
 
 **C implementation:** [khmm.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-37)
 
@@ -925,6 +955,8 @@ Source: [khmm.c:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 <a id="method-capi_eef47ff45daf158f"></a>
 ## `hmm_new_exp`
+
+initialize and destroy hmm_exp_t
 
 ### Arguments
 
@@ -938,10 +970,6 @@ Source: [khmm.c:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
 ```
 
-initialize and destroy hmm_exp_t
-
-new/delete hmm_exp_t
-
 **Native result:** `hmm_exp_t *`.
 
 **Call shape [`hmm_new_exp`](../seq.lm2#L4372):**
@@ -949,6 +977,13 @@ new/delete hmm_exp_t
 ```lm2
 seq\klib\hmm_new_exp(input_hp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+new/delete hmm_exp_t
+
+</details>
 
 **C implementation:** [khmm.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-60)
 
@@ -959,6 +994,8 @@ Source: [khmm.c:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 
 <a id="method-capi_146269dc5da7c7de"></a>
 ## `hmm_new_par`
+
+initialize and destroy hmm_par_t
 
 ### Arguments
 
@@ -973,10 +1010,6 @@ Source: [khmm.c:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 hmm_par_t * hmm_new_par ( int m , int n )
 ```
 
-initialize and destroy hmm_par_t
-
-new/delete hmm_par_t
-
 **Native result:** `hmm_par_t *`.
 
 **Call shape [`hmm_new_par`](../seq.lm2#L2799):**
@@ -984,6 +1017,13 @@ new/delete hmm_par_t
 ```lm2
 seq\klib\hmm_new_par(input_m input_n)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+new/delete hmm_par_t
+
+</details>
 
 **C implementation:** [khmm.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-10)
 
@@ -995,6 +1035,8 @@ Source: [khmm.c:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e
 <a id="method-capi_896d6db68f4a1387"></a>
 ## `hmm_post_decode`
 
+posterior decoding
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1005,8 +1047,6 @@ Source: [khmm.c:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e
 ```c
 void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
 ```
-
-posterior decoding
 
 **Native result:** `void`.
 
@@ -1026,6 +1066,8 @@ Source: [khmm.c:262](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_d49a601b24731755"></a>
 ## `hmm_post_state`
 
+posterior probability at the position on the sequence
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1041,10 +1083,6 @@ Source: [khmm.c:262](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FLOAT * prob )
 ```
 
-posterior probability at the position on the sequence
-
-posterior probability of states
-
 **Native result:** `FLOAT`.
 
 **Call shape [`hmm_post_state`](../seq.lm2#L3773):**
@@ -1052,6 +1090,13 @@ posterior probability of states
 ```lm2
 seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+posterior probability of states
+
+</details>
 
 **C implementation:** [khmm.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-286)
 
@@ -1063,6 +1108,8 @@ Source: [khmm.c:284](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_4fb2bac07983c619"></a>
 ## `hmm_pre_backward`
 
+precalculate hp->ae
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1072,8 +1119,6 @@ Source: [khmm.c:284](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 void hmm_pre_backward ( hmm_par_t * hp )
 ```
-
-precalculate hp->ae
 
 **Native result:** `void`.
 
@@ -1093,6 +1138,8 @@ Source: [khmm.c:192](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_d936d36d9ec5b7c2"></a>
 ## `hmm_simulate`
 
+simulate sequences
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1106,10 +1153,6 @@ Source: [khmm.c:192](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 char * hmm_simulate ( const hmm_par_t * hp , int L )
 ```
 
-simulate sequences
-
-simulate sequence
-
 **Native result:** `char *`.
 
 **Call shape [`hmm_simulate`](../seq.lm2#L3743):**
@@ -1117,6 +1160,13 @@ simulate sequence
 ```lm2
 seq\klib\hmm_simulate(input_hp input_L)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+simulate sequence
+
+</details>
 
 **C implementation:** [khmm.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=en#line-386)
 
@@ -1127,6 +1177,8 @@ Source: [khmm.c:384](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 
 <a id="method-capi_2b30ff58570fae00"></a>
 ## `kba_alloc`
+
+Allocate memory from a blocked arena
 
 ### Arguments
 
@@ -1141,8 +1193,6 @@ Source: [khmm.c:384](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 void * kba_alloc ( void * kba , unsigned len , unsigned aln )
 ```
-
-Allocate memory from a blocked arena
 
 **Result:** pointer to the memory on success; NULL on insufficient memory or
 when len is longer than block length
@@ -1163,6 +1213,8 @@ Source: [kbarena.h:22](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 <a id="method-capi_f6d2f072a45130d1"></a>
 ## `kba_capacity`
 
+Get the capacity in byte
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1174,8 +1226,6 @@ Source: [kbarena.h:22](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 ```c
 size_t kba_capacity ( const void * ba_ )
 ```
-
-Get the capacity in byte
 
 **Native result:** `size_t`.
 
@@ -1195,6 +1245,8 @@ Source: [kbarena.h:39](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 <a id="method-capi_7618572d6b658ce5"></a>
 ## `kba_destroy`
 
+Destroy a blocked arena
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1204,8 +1256,6 @@ Source: [kbarena.h:39](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 ```c
 void kba_destroy ( void * kba )
 ```
-
-Destroy a blocked arena
 
 **Native result:** `void`.
 
@@ -1225,6 +1275,8 @@ Source: [kbarena.h:19](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 <a id="method-capi_bd8c66105a13329d"></a>
 ## `kba_init`
 
+Initialize a blocked arena
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1236,8 +1288,6 @@ Source: [kbarena.h:19](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 ```c
 void * kba_init ( unsigned blen )
 ```
-
-Initialize a blocked arena
 
 **Result:** pointer to a blocked arena
 
@@ -1257,6 +1307,8 @@ Source: [kbarena.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 <a id="method-capi_45db50e4dcaf93f8"></a>
 ## `kba_restore`
 
+Restore the state (effectively free all memory allocated after the pairing save)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1268,8 +1320,6 @@ Source: [kbarena.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 ```c
 int kba_restore ( void * kba )
 ```
-
-Restore the state (effectively free all memory allocated after the pairing save)
 
 **Native result:** `int`.
 
@@ -1289,6 +1339,8 @@ Source: [kbarena.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 <a id="method-capi_ef03f2a5b75c09d2"></a>
 ## `kba_save`
 
+Save the state
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1300,8 +1352,6 @@ Source: [kbarena.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 ```c
 int kba_save ( void * kba )
 ```
-
-Save the state
 
 **Native result:** `int`.
 
@@ -1456,6 +1506,8 @@ Source: [kopen.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 <a id="method-capi_bb652c4c124466ac"></a>
 ## `ke_core_sstq`
 
+Compute eigenvalues and eigenvectors for a tridiagonal matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1473,8 +1525,6 @@ Source: [kopen.h:8](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 ```c
 int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , double eps , int l )
 ```
-
-Compute eigenvalues and eigenvectors for a tridiagonal matrix
 
 **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
@@ -1494,6 +1544,8 @@ Source: [keigen.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 <a id="method-capi_151dd692a6911762"></a>
 ## `ke_core_strq`
 
+Transform a real symmetric matrix to a tridiagonal matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1506,8 +1558,6 @@ Source: [keigen.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 ```c
 void ke_core_strq ( int n , double * q , double * b , double * c )
 ```
-
-Transform a real symmetric matrix to a tridiagonal matrix
 
 **Native result:** `void`.
 
@@ -1527,6 +1577,8 @@ Source: [keigen.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 <a id="method-capi_7a7904e9de8bd086"></a>
 ## `ke_destroy`
 
+free memory allocated during parsing
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1536,8 +1588,6 @@ Source: [keigen.h:24](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 ```c
 void ke_destroy ( kexpr_t * ke )
 ```
-
-free memory allocated during parsing
 
 **Native result:** `void`.
 
@@ -1557,6 +1607,8 @@ Source: [kexpr.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_dfbe229775c63c57"></a>
 ## `ke_eigen_sd`
 
+Compute eigenvalues/vectors for a dense symmetric matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1573,8 +1625,6 @@ Source: [kexpr.h:34](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , int max_iter )
 ```
-
-Compute eigenvalues/vectors for a dense symmetric matrix
 
 **Result:** 0 on success; KE_EXCESS_ITER if too many iterations
 
@@ -1594,6 +1644,8 @@ Source: [keigen.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 <a id="method-capi_54aa953f83028ec5"></a>
 ## `ke_eval`
 
+evaluate expression; return error code; final value is returned via pointers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1609,8 +1661,6 @@ Source: [keigen.h:10](https://github.com/attractivechaos/klib/blob/97a0fcb790b43
 ```c
 int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _s , int * ret_type )
 ```
-
-evaluate expression; return error code; final value is returned via pointers
 
 **Native result:** `int`.
 
@@ -1692,6 +1742,8 @@ Source: [kexpr.h:59](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_fad7a63f20eb6de0"></a>
 ## `ke_parse`
 
+parse an expression and return errors in $err
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1704,8 +1756,6 @@ Source: [kexpr.h:59](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 kexpr_t * ke_parse ( const char * _s , int * err )
 ```
-
-parse an expression and return errors in $err
 
 **Native result:** `kexpr_t *`.
 
@@ -1725,6 +1775,8 @@ Source: [kexpr.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_3315d02ab00bf953"></a>
 ## `ke_print`
 
+print the expression in Reverse Polish notation (RPN)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1734,8 +1786,6 @@ Source: [kexpr.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 void ke_print ( const kexpr_t * ke )
 ```
-
-print the expression in Reverse Polish notation (RPN)
 
 **Native result:** `void`.
 
@@ -1755,6 +1805,8 @@ Source: [kexpr.h:61](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_c079b72b7b7175ba"></a>
 ## `ke_set_default_func`
 
+set default math functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1766,8 +1818,6 @@ Source: [kexpr.h:61](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int ke_set_default_func ( kexpr_t * ke )
 ```
-
-set default math functions
 
 **Native result:** `int`.
 
@@ -1787,6 +1837,8 @@ Source: [kexpr.h:50](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_c7f2bd29dd19f81a"></a>
 ## `ke_set_int`
 
+set a variable to integer value and return the occurrence of the variable
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1800,8 +1852,6 @@ Source: [kexpr.h:50](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
 ```
-
-set a variable to integer value and return the occurrence of the variable
 
 **Native result:** `int`.
 
@@ -1821,6 +1871,8 @@ Source: [kexpr.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_2152d7fcafceb936"></a>
 ## `ke_set_real`
 
+set a variable to real value and return the occurrence of the variable
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1834,8 +1886,6 @@ Source: [kexpr.h:37](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int ke_set_real ( kexpr_t * ke , const char * var , double x )
 ```
-
-set a variable to real value and return the occurrence of the variable
 
 **Native result:** `int`.
 
@@ -1855,6 +1905,8 @@ Source: [kexpr.h:40](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_d01f5fe0eed0132d"></a>
 ## `ke_set_real_func1`
 
+set a user-defined function
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1868,8 +1920,6 @@ Source: [kexpr.h:40](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( double ) )
 ```
-
-set a user-defined function
 
 **Native result:** `int`.
 
@@ -1921,6 +1971,8 @@ Source: [kexpr.h:48](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_2801ef6b87b2af61"></a>
 ## `ke_set_str`
 
+set a variable to string value and return the occurrence of the variable
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1934,8 +1986,6 @@ Source: [kexpr.h:48](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
 ```
-
-set a variable to string value and return the occurrence of the variable
 
 **Native result:** `int`.
 
@@ -1955,6 +2005,8 @@ Source: [kexpr.h:43](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_02e4f818aba28355"></a>
 ## `ke_unset`
 
+mark all variable as unset
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1964,8 +2016,6 @@ Source: [kexpr.h:43](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 void ke_unset ( kexpr_t * e )
 ```
-
-mark all variable as unset
 
 **Native result:** `void`.
 
@@ -1985,6 +2035,8 @@ Source: [kexpr.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_267113ae0eade2bf"></a>
 ## `ketopt`
 
+Parse command-line options and arguments
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2002,14 +2054,6 @@ Source: [kexpr.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , const char * ostr , const ko_longopt_t * longopts )
 ```
 
-Parse command-line options and arguments
-
-This fuction has a similar interface to GNU's getopt_long(). Each call
-parses one option and returns the option name.  s->arg points to the option
-argument if present. The function returns -1 when all command-line arguments
-are parsed. In this case, s->ind is the index of the first non-option
-argument.
-
 **Result:** ASCII for a short option; ko_longopt_t::val for a long option; -1 if
 argv[] is fully processed; '?' for an unknown option or an ambiguous
 long option; ':' if an option argument is missing
@@ -2019,6 +2063,17 @@ long option; ':' if an option argument is missing
 ```lm2
 seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This fuction has a similar interface to GNU's getopt_long(). Each call
+parses one option and returns the option name.  s->arg points to the option
+argument if present. The function returns -1 when all command-line arguments
+are parsed. In this case, s->ind is the index of the first non-option
+argument.
+
+</details>
 
 **Implementation in header:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-56)
 
@@ -2092,6 +2147,8 @@ Source: [kmath.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_1d8797c65cb29796"></a>
 ## `kf_erfc`
 
+complementary error function {2}{\sqrt{\pi}} \int_x^{\infty} e^{-t^2} dt AS66, 2nd algorithm, http://lib.stat.cmu.edu/apstat/66
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2103,8 +2160,6 @@ Source: [kmath.h:32](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 double kf_erfc ( double x )
 ```
-
-complementary error function {2}{\sqrt{\pi}} \int_x^{\infty} e^{-t^2} dt AS66, 2nd algorithm, http://lib.stat.cmu.edu/apstat/66
 
 **Native result:** `double`.
 
@@ -2206,6 +2261,8 @@ Source: [kmath.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 <a id="method-capi_f822c21eb8a00132"></a>
 ## `kf_lgamma`
 
+****************** Special functions * *******************
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2217,12 +2274,6 @@ Source: [kmath.h:31](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b
 ```c
 double kf_lgamma ( double z )
 ```
-
-****************** Special functions * *******************
-
-Log gamma function
-{\Gamma(z)}
-AS245, 2nd algorithm, http://lib.stat.cmu.edu/apstat/245
 
 **Native result:** `double`.
 
@@ -2243,6 +2294,15 @@ double: difference observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Log gamma function
+{\Gamma(z)}
+AS245, 2nd algorithm, http://lib.stat.cmu.edu/apstat/245
+
+</details>
 
 **C implementation:** [kmath.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-268)
 
@@ -2376,6 +2436,8 @@ Source: [khashl.h:466](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 <a id="method-capi_595e61d227a3a7d0"></a>
 ## `kh_hash_uint32`
 
+*********************************** Common hash and equality functions * ************************************
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2387,8 +2449,6 @@ Source: [khashl.h:466](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 ```c
 static kh_inline khint_t kh_hash_uint32 ( khint_t x )
 ```
-
-*********************************** Common hash and equality functions * ************************************
 
 **Native result:** `kh_inline khint_t`.
 
@@ -2647,6 +2707,8 @@ Source: [kstring.h:77](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 <a id="method-capi_457bab0de5be9faa"></a>
 ## `kmin_brent`
 
+I copied this function somewhere several years ago with some of my modifications, but I forgot the source.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2663,8 +2725,6 @@ Source: [kstring.h:77](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 ```c
 double kmin_brent ( kmin1_f func , double a , double b , void * data , double tol , double * xmin )
 ```
-
-I copied this function somewhere several years ago with some of my modifications, but I forgot the source.
 
 **Native result:** `double`.
 
@@ -2929,6 +2989,8 @@ Source: [knetfile.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 <a id="method-capi_70284ead63756455"></a>
 ## `knet_dopen`
 
+This only works with local files.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2941,8 +3003,6 @@ Source: [knetfile.h:69](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 ```c
 knetFile * knet_dopen ( int fd , const char * mode )
 ```
-
-This only works with local files.
 
 **Native result:** `knetFile *`.
 
@@ -2962,6 +3022,8 @@ Source: [knetfile.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 <a id="method-capi_9f83cf5ffdc79db7"></a>
 ## `knet_open`
 
+***************** Generic routines * ******************
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2974,8 +3036,6 @@ Source: [knetfile.h:53](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 ```c
 knetFile * knet_open ( const char * fn , const char * mode )
 ```
-
-***************** Generic routines * ******************
 
 **Native result:** `knetFile *`.
 
@@ -2995,6 +3055,8 @@ Source: [knetfile.c:447](https://github.com/attractivechaos/klib/blob/97a0fcb790
 <a id="method-capi_1b4b6a2b89a8d2b4"></a>
 ## `knet_read`
 
+If ->is_ready==0, this routine updates ->fd; otherwise, it simply reads from ->fd.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3008,8 +3070,6 @@ Source: [knetfile.c:447](https://github.com/attractivechaos/klib/blob/97a0fcb790
 ```c
 off_t knet_read ( knetFile * fp , void * buf , off_t len )
 ```
-
-If ->is_ready==0, this routine updates ->fd; otherwise, it simply reads from ->fd.
 
 **Native result:** `off_t`.
 
@@ -3029,6 +3089,8 @@ Source: [knetfile.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 <a id="method-capi_ff18aab6c6890b92"></a>
 ## `knet_seek`
 
+This routine only sets ->offset and ->is_ready=0. It does not communicate with the FTP server.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3042,8 +3104,6 @@ Source: [knetfile.h:58](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 ```c
 off_t knet_seek ( knetFile * fp , int64_t off , int whence )
 ```
-
-This routine only sets ->offset and ->is_ready=0. It does not communicate with the FTP server.
 
 **Native result:** `off_t`.
 
@@ -3635,6 +3695,8 @@ Source: [kstring.h:115](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 <a id="method-capi_36e1c3ab5cc97d26"></a>
 ## `ks_release`
 
+Give ownership of the underlying buffer away to something else (making that something else responsible for freeing it), leaving the kstring_t empty and ready to be used again, or ready to go out of scope without needing free(str.s) to prevent a memory leak.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3646,8 +3708,6 @@ Source: [kstring.h:115](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 ```c
 static inline char * ks_release ( kstring_t * s )
 ```
-
-Give ownership of the underlying buffer away to something else (making that something else responsible for freeing it), leaving the kstring_t empty and ready to be used again, or ready to go out of scope without needing free(str.s) to prevent a memory leak.
 
 **Native result:** `char *`.
 
@@ -4060,6 +4120,8 @@ Source: [kson.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 <a id="method-capi_e23b2bd51ed296f3"></a>
 ## `ksplit`
 
+Returns 's' split by delimiter, with *n being the number of components; NULL on failue.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4073,8 +4135,6 @@ Source: [kson.h:35](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9
 ```c
 static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
 ```
-
-Returns 's' split by delimiter, with *n being the number of components; NULL on failue.
 
 **Native result:** `int *`.
 
@@ -4094,6 +4154,8 @@ Source: [kstring.h:266](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 <a id="method-capi_4777eee2fcedbe54"></a>
 ## `ksplit_core`
 
+s MUST BE a null terminated string; l = strlen(s)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4108,8 +4170,6 @@ Source: [kstring.h:266](https://github.com/attractivechaos/klib/blob/97a0fcb790b
 ```c
 int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )
 ```
-
-s MUST BE a null terminated string; l = strlen(s)
 
 **Native result:** `int`.
 
@@ -4224,6 +4284,8 @@ Source: [kstring.h:75](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 <a id="method-capi_9b363cdd80130acb"></a>
 ## `kstrtok`
 
+kstrtok() is similar to strtok_r() except that str is not modified and both str and sep can be NULL. For efficiency, it is actually recommended to set both to NULL in the subsequent calls if sep is not changed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4237,8 +4299,6 @@ Source: [kstring.h:75](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 ```c
 char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
 ```
-
-kstrtok() is similar to strtok_r() except that str is not modified and both str and sep can be NULL. For efficiency, it is actually recommended to set both to NULL in the subsequent calls if sep is not changed.
 
 **Native result:** `char *`.
 
@@ -4801,6 +4861,8 @@ Source: [kstring.h:72](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 <a id="method-capi_a3a5a0cc000bbc49"></a>
 ## `lmx_klib_strdup`
 
+LMX adapter, MIT. Private ISO C99 replacement for the POSIX strdup calls. Upstream source is included by the wrapper only after standard headers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4812,8 +4874,6 @@ Source: [kstring.h:72](https://github.com/attractivechaos/klib/blob/97a0fcb790b4
 ```c
 static char * lmx_klib_strdup ( const char * s )
 ```
-
-LMX adapter, MIT. Private ISO C99 replacement for the POSIX strdup calls. Upstream source is included by the wrapper only after standard headers.
 
 **Native result:** `char *`.
 

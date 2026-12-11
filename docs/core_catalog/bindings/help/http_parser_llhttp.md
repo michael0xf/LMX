@@ -128,6 +128,8 @@ Source: [llhttp.h:629](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_e06e464571eb92f6"></a>
 ## `llhttp_errno_name`
 
+Returns textual name of error code
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -139,8 +141,6 @@ Source: [llhttp.h:629](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT const char * llhttp_errno_name ( llhttp_errno_t err )
 ```
-
-Returns textual name of error code
 
 **Native result:** `const char *`.
 
@@ -160,6 +160,8 @@ Source: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_44faeddefb6da093"></a>
 ## `llhttp_execute`
 
+Parse full or partial request/response, invoking user callbacks along the way.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -174,7 +176,16 @@ Source: [llhttp.h:757](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT llhttp_errno_t llhttp_execute ( llhttp_t * parser , const char * data , size_t len )
 ```
 
-Parse full or partial request/response, invoking user callbacks along the way.
+**Native result:** `llhttp_errno_t`.
+
+**Call shape [`llhttp_execute`](../net.lm2#L18455):**
+
+```lm2
+net\http\llhttp\llhttp_execute(input_parser input_data input_len)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If any of `llhttp_data_cb` returns errno not equal to `HPE_OK` - the parsing
 interrupts, and such errno is returned from `llhttp_execute()`. If
@@ -189,13 +200,7 @@ NOTE: if this function ever returns a non-pause type error, it will continue
 to return the same error upon each successive call up until `llhttp_init()`
 is called.
 
-**Native result:** `llhttp_errno_t`.
-
-**Call shape [`llhttp_execute`](../net.lm2#L18455):**
-
-```lm2
-net\http\llhttp\llhttp_execute(input_parser input_data input_len)
-```
+</details>
 
 **C implementation:** [api.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-125)
 
@@ -206,6 +211,8 @@ Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_9dded0483d0a4c93"></a>
 ## `llhttp_finish`
+
+This method should be called when the other side has no further bytes to send (e.g. shutdown of readable side of the TCP connection.)
 
 ### Arguments
 
@@ -218,13 +225,6 @@ Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT llhttp_errno_t llhttp_finish ( llhttp_t * parser )
 ```
-
-This method should be called when the other side has no further bytes to send (e.g. shutdown of readable side of the TCP connection.)
-
-Requests without `Content-Length` and other messages might require treating
-all incoming bytes as the part of the body, up to the last byte of the
-connection. This method will invoke `on_message_complete()` callback if the
-request was terminated safely. Otherwise a error code would be returned.
 
 **Native result:** `llhttp_errno_t`.
 
@@ -248,6 +248,16 @@ ReadLlhttpFinish:
 ```
 
 Calling `run` yields a `llhttp_errno_t` value that another method of the same input type can receive.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Requests without `Content-Length` and other messages might require treating
+all incoming bytes as the part of the body, up to the last byte of the
+connection. This method will invoke `on_message_complete()` callback if the
+request was terminated safely. Otherwise a error code would be returned.
+
+</details>
 
 **C implementation:** [api.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-135)
 
@@ -287,6 +297,8 @@ Source: [llhttp.h:632](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_8c3ca10bcbee7957"></a>
 ## `llhttp_get_errno`
 
+Returns the latest return error
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -298,8 +310,6 @@ Source: [llhttp.h:632](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT llhttp_errno_t llhttp_get_errno ( const llhttp_t * parser )
 ```
-
-Returns the latest return error
 
 **Native result:** `llhttp_errno_t`.
 
@@ -334,6 +344,8 @@ Source: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_2652da1b85bbb3c2"></a>
 ## `llhttp_get_error_pos`
 
+Returns the pointer to the last parsed byte before the returned error. The pointer is relative to the `data` argument of `llhttp_execute()`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -346,10 +358,6 @@ Source: [llhttp.h:729](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT const char * llhttp_get_error_pos ( const llhttp_t * parser )
 ```
 
-Returns the pointer to the last parsed byte before the returned error. The pointer is relative to the `data` argument of `llhttp_execute()`.
-
-Note: this method might be useful for counting the number of parsed bytes.
-
 **Native result:** `const char *`.
 
 **Call shape [`llhttp_get_error_pos`](../net.lm2#L18564):**
@@ -357,6 +365,13 @@ Note: this method might be useful for counting the number of parsed bytes.
 ```lm2
 net\http\llhttp\llhttp_get_error_pos(input_parser)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: this method might be useful for counting the number of parsed bytes.
+
+</details>
 
 **C implementation:** [api.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-203)
 
@@ -367,6 +382,8 @@ Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_33af83e51fa6f6e4"></a>
 ## `llhttp_get_error_reason`
+
+Returns the verbal explanation of the latest returned error.
 
 ### Arguments
 
@@ -380,11 +397,6 @@ Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT const char * llhttp_get_error_reason ( const llhttp_t * parser )
 ```
 
-Returns the verbal explanation of the latest returned error.
-
-Note: User callback should set error reason when returning the error. See
-`llhttp_set_error_reason()` for details.
-
 **Native result:** `const char *`.
 
 **Call shape [`llhttp_get_error_reason`](../net.lm2#L18570):**
@@ -392,6 +404,14 @@ Note: User callback should set error reason when returning the error. See
 ```lm2
 net\http\llhttp\llhttp_get_error_reason(input_parser)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: User callback should set error reason when returning the error. See
+`llhttp_set_error_reason()` for details.
+
+</details>
 
 **C implementation:** [api.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-193)
 
@@ -523,6 +543,8 @@ Source: [llhttp.h:647](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_a7b3dc8ff7a08572"></a>
 ## `llhttp_get_type`
 
+Some getters required to get stuff from the parser
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -534,8 +556,6 @@ Source: [llhttp.h:647](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT uint8_t llhttp_get_type ( llhttp_t * parser )
 ```
-
-Some getters required to get stuff from the parser
 
 **Native result:** `uint8_t`.
 
@@ -597,6 +617,8 @@ Source: [llhttp.h:650](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_81f11b0f8196b67b"></a>
 ## `llhttp_init`
 
+Initialize the parser with specific type and user settings.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -609,12 +631,6 @@ Source: [llhttp.h:650](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_init ( llhttp_t * parser , llhttp_type_t type , const llhttp_settings_t * settings )
 ```
 
-Initialize the parser with specific type and user settings.
-
-NOTE: lifetime of `settings` has to be at least the same as the lifetime of
-the `parser` here. In practice, `settings` has to be either a static
-variable or be allocated with `malloc`, `new`, etc.
-
 **Native result:** `void`.
 
 **Call shape [`llhttp_init`](../net.lm2#L18552):**
@@ -622,6 +638,15 @@ variable or be allocated with `malloc`, `new`, etc.
 ```lm2
 net\http\llhttp\llhttp_init(input_parser input_type input_settings)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: lifetime of `settings` has to be at least the same as the lifetime of
+the `parser` here. In practice, `settings` has to be either a static
+variable or be allocated with `malloc`, `new`, etc.
+
+</details>
 
 **C implementation:** [api.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-33)
 
@@ -632,6 +657,8 @@ Source: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_f7713a0b53f9415e"></a>
 ## `llhttp_message_needs_eof`
+
+Returns `1` if the incoming message is parsed until the last byte, and has to be completed by calling `llhttp_finish()` on EOF
 
 ### Arguments
 
@@ -644,8 +671,6 @@ Source: [llhttp.h:618](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT int llhttp_message_needs_eof ( const llhttp_t * parser )
 ```
-
-Returns `1` if the incoming message is parsed until the last byte, and has to be completed by calling `llhttp_finish()` on EOF
 
 **Native result:** `int`.
 
@@ -665,6 +690,8 @@ Source: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_ce7f75bb3e5c46ef"></a>
 ## `llhttp_method_name`
 
+Returns textual name of HTTP method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -676,8 +703,6 @@ Source: [llhttp.h:692](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT const char * llhttp_method_name ( llhttp_method_t method )
 ```
-
-Returns textual name of HTTP method
 
 **Native result:** `const char *`.
 
@@ -709,6 +734,8 @@ Source: [llhttp.h:761](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_9244f9399ac426ee"></a>
 ## `llhttp_pause`
 
+Make further calls of `llhttp_execute()` return `HPE_PAUSED` and set appropriate error reason.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -719,11 +746,6 @@ Source: [llhttp.h:761](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_pause ( llhttp_t * parser )
 ```
 
-Make further calls of `llhttp_execute()` return `HPE_PAUSED` and set appropriate error reason.
-
-Important: do not call this from user callbacks! User callbacks must return
-`HPE_PAUSED` if pausing is required.
-
 **Native result:** `void`.
 
 **Call shape [`llhttp_pause`](../net.lm2#L18682):**
@@ -731,6 +753,14 @@ Important: do not call this from user callbacks! User callbacks must return
 ```lm2
 net\http\llhttp\llhttp_pause(input_parser)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Important: do not call this from user callbacks! User callbacks must return
+`HPE_PAUSED` if pausing is required.
+
+</details>
 
 **C implementation:** [api.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-160)
 
@@ -742,6 +772,8 @@ Source: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_131c4ec415023bfc"></a>
 ## `llhttp_reset`
 
+Reset an already initialized parser back to the start state, preserving the existing parser type, callback settings, user data, and lenient flags.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -751,8 +783,6 @@ Source: [llhttp.h:704](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT void llhttp_reset ( llhttp_t * parser )
 ```
-
-Reset an already initialized parser back to the start state, preserving the existing parser type, callback settings, user data, and lenient flags.
 
 **Native result:** `void`.
 
@@ -785,6 +815,8 @@ Source: [llhttp.h:652](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_e73446591ec4684b"></a>
 ## `llhttp_resume`
 
+Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -795,10 +827,6 @@ Source: [llhttp.h:652](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_resume ( llhttp_t * parser )
 ```
 
-Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
-
-Call this only if `llhttp_execute()` returns `HPE_PAUSED`.
-
 **Native result:** `void`.
 
 **Call shape [`llhttp_resume`](../net.lm2#L18696):**
@@ -806,6 +834,13 @@ Call this only if `llhttp_execute()` returns `HPE_PAUSED`.
 ```lm2
 net\http\llhttp\llhttp_resume(input_parser)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Call this only if `llhttp_execute()` returns `HPE_PAUSED`.
+
+</details>
 
 **C implementation:** [api.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-170)
 
@@ -817,6 +852,8 @@ Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_da432670d3a41cd0"></a>
 ## `llhttp_resume_after_upgrade`
 
+Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -827,10 +864,6 @@ Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_resume_after_upgrade ( llhttp_t * parser )
 ```
 
-Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
-
-Call this only if `llhttp_execute()` returns `HPE_PAUSED_UPGRADE`
-
 **Native result:** `void`.
 
 **Call shape [`llhttp_resume_after_upgrade`](../net.lm2#L18703):**
@@ -838,6 +871,13 @@ Call this only if `llhttp_execute()` returns `HPE_PAUSED_UPGRADE`
 ```lm2
 net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Call this only if `llhttp_execute()` returns `HPE_PAUSED_UPGRADE`
+
+</details>
 
 **C implementation:** [api.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-179)
 
@@ -848,6 +888,8 @@ Source: [llhttp.h:721](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_0bae8ba3bb81dc31"></a>
 ## `llhttp_set_error_reason`
+
+Assign verbal description to the returned error. Must be called in user callbacks right before returning the errno.
 
 ### Arguments
 
@@ -860,10 +902,6 @@ Source: [llhttp.h:721](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_error_reason ( llhttp_t * parser , const char * reason )
 ```
 
-Assign verbal description to the returned error. Must be called in user callbacks right before returning the errno.
-
-Note: `HPE_USER` error code might be useful in user callbacks.
-
 **Native result:** `void`.
 
 **Call shape [`llhttp_set_error_reason`](../net.lm2#L18440):**
@@ -871,6 +909,13 @@ Note: `HPE_USER` error code might be useful in user callbacks.
 ```lm2
 net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: `HPE_USER` error code might be useful in user callbacks.
+
+</details>
 
 **C implementation:** [api.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-198)
 
@@ -881,6 +926,8 @@ Source: [llhttp.h:741](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_cc46b76c10d86535"></a>
 ## `llhttp_set_lenient_chunked_length`
+
+Enables/disables lenient handling of conflicting `Transfer-Encoding` and `Content-Length` headers (disabled by default).
 
 ### Arguments
 
@@ -893,7 +940,16 @@ Source: [llhttp.h:741](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_lenient_chunked_length ( llhttp_t * parser , int enabled )
 ```
 
-Enables/disables lenient handling of conflicting `Transfer-Encoding` and `Content-Length` headers (disabled by default).
+**Native result:** `void`.
+
+**Call shape [`llhttp_set_lenient_chunked_length`](../net.lm2#L18468):**
+
+```lm2
+net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Normally `llhttp` would error when `Transfer-Encoding` is present in
 conjunction with `Content-Length`. This error is important to prevent HTTP
@@ -903,13 +959,7 @@ involving legacy servers.
 **Enabling this flag can pose a security issue since you will be exposed to
 request smuggling attacks. USE WITH CAUTION!**
 
-**Native result:** `void`.
-
-**Call shape [`llhttp_set_lenient_chunked_length`](../net.lm2#L18468):**
-
-```lm2
-net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
-```
+</details>
 
 **C implementation:** [api.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-246)
 
@@ -920,6 +970,8 @@ Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_ee52d82ef39b5ba7"></a>
 ## `llhttp_set_lenient_data_after_close`
+
+Enables/disables lenient handling of additional data received after a message ends and keep-alive is disabled.
 
 ### Arguments
 
@@ -932,7 +984,16 @@ Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_lenient_data_after_close ( llhttp_t * parser , int enabled )
 ```
 
-Enables/disables lenient handling of additional data received after a message ends and keep-alive is disabled.
+**Native result:** `void`.
+
+**Call shape [`llhttp_set_lenient_data_after_close`](../net.lm2#L18475):**
+
+```lm2
+net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Normally `llhttp` would error when additional unexpected data is received if the message
 contains the `Connection` header with `close` value.
@@ -941,13 +1002,7 @@ With this flag the extra data will discarded without throwing an error.
 **Enabling this flag can pose a security issue since you will be exposed to
 poisoning attacks. USE WITH CAUTION!**
 
-**Native result:** `void`.
-
-**Call shape [`llhttp_set_lenient_data_after_close`](../net.lm2#L18475):**
-
-```lm2
-net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
-```
+</details>
 
 **C implementation:** [api.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-279)
 
@@ -958,6 +1013,8 @@ Source: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_2f65aff226b70296"></a>
 ## `llhttp_set_lenient_header_value_relaxed`
+
+Enables/disables relaxed handling of unusual characters in header values.
 
 ### Arguments
 
@@ -970,7 +1027,16 @@ Source: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_lenient_header_value_relaxed ( llhttp_t * parser , int enabled )
 ```
 
-Enables/disables relaxed handling of unusual characters in header values.
+**Native result:** `void`.
+
+**Call shape [`llhttp_set_lenient_header_value_relaxed`](../net.lm2#L18482):**
+
+```lm2
+net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 RFC 9110 describes NULL, CR and LF as 'dangerous' and says they MUST be
 rejected, while other control characters are merely 'invalid' and discouraged,
@@ -984,13 +1050,7 @@ Unlike `llhttp_set_lenient_headers()`, this does NOT enable any other
 potentially unsafe behaviors (like accepting whitespace before colons
 or after the start line).
 
-**Native result:** `void`.
-
-**Call shape [`llhttp_set_lenient_header_value_relaxed`](../net.lm2#L18482):**
-
-```lm2
-net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
-```
+</details>
 
 **C implementation:** [api.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-319)
 
@@ -1001,6 +1061,8 @@ Source: [llhttp.h:902](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_a16a82699c0d314d"></a>
 ## `llhttp_set_lenient_headers`
+
+Enables/disables lenient header value parsing (disabled by default).
 
 ### Arguments
 
@@ -1013,7 +1075,16 @@ Source: [llhttp.h:902](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_lenient_headers ( llhttp_t * parser , int enabled )
 ```
 
-Enables/disables lenient header value parsing (disabled by default).
+**Native result:** `void`.
+
+**Call shape [`llhttp_set_lenient_headers`](../net.lm2#L18489):**
+
+```lm2
+net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Lenient parsing disables header value token checks, extending llhttp's
 protocol support to highly non-compliant clients/server. No
@@ -1023,13 +1094,7 @@ lenient parsing is "on".
 **Enabling this flag can pose a security issue since you will be exposed to
 request smuggling attacks. USE WITH CAUTION!**
 
-**Native result:** `void`.
-
-**Call shape [`llhttp_set_lenient_headers`](../net.lm2#L18489):**
-
-```lm2
-net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
-```
+</details>
 
 **C implementation:** [api.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-237)
 
@@ -1040,6 +1105,8 @@ Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_20ccef48c479b0ae"></a>
 ## `llhttp_set_lenient_keep_alive`
+
+Enables/disables lenient handling of `Connection: close` and HTTP/1.0 requests responses.
 
 ### Arguments
 
@@ -1052,7 +1119,16 @@ Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_lenient_keep_alive ( llhttp_t * parser , int enabled )
 ```
 
-Enables/disables lenient handling of `Connection: close` and HTTP/1.0 requests responses.
+**Native result:** `void`.
+
+**Call shape [`llhttp_set_lenient_keep_alive`](../net.lm2#L18496):**
+
+```lm2
+net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Normally `llhttp` would error on (in strict mode) or discard (in loose mode)
 the HTTP request/response after the request/response with `Connection: close`
@@ -1063,13 +1139,7 @@ the extra request/response will be parsed normally.
 **Enabling this flag can pose a security issue since you will be exposed to
 poisoning attacks. USE WITH CAUTION!**
 
-**Native result:** `void`.
-
-**Call shape [`llhttp_set_lenient_keep_alive`](../net.lm2#L18496):**
-
-```lm2
-net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
-```
+</details>
 
 **C implementation:** [api.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-255)
 
@@ -1080,6 +1150,8 @@ Source: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_e62e46677a3b5632"></a>
 ## `llhttp_set_lenient_optional_cr_before_lf`
+
+Enables/disables lenient handling of line separators.
 
 ### Arguments
 
@@ -1092,7 +1164,16 @@ Source: [llhttp.h:798](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_lenient_optional_cr_before_lf ( llhttp_t * parser , int enabled )
 ```
 
-Enables/disables lenient handling of line separators.
+**Native result:** `void`.
+
+**Call shape [`llhttp_set_lenient_optional_cr_before_lf`](../net.lm2#L18503):**
+
+```lm2
+net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Normally `llhttp` would error when a LF is not preceded by CR when terminating the
 request line, the status line, the headers, a chunk header or a chunk data.
@@ -1101,13 +1182,7 @@ With this flag only a LF is required to terminate such sections.
 **Enabling this flag can pose a security issue since you will be exposed to
 request smuggling attacks. USE WITH CAUTION!**
 
-**Native result:** `void`.
-
-**Call shape [`llhttp_set_lenient_optional_cr_before_lf`](../net.lm2#L18503):**
-
-```lm2
-net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
-```
+</details>
 
 **C implementation:** [api.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-303)
 
@@ -1118,6 +1193,8 @@ Source: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_90ba1eeeada926c5"></a>
 ## `llhttp_set_lenient_optional_crlf_after_chunk`
+
+Enables/disables lenient handling of chunks not separated via CRLF.
 
 ### Arguments
 
@@ -1130,7 +1207,16 @@ Source: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_lenient_optional_crlf_after_chunk ( llhttp_t * parser , int enabled )
 ```
 
-Enables/disables lenient handling of chunks not separated via CRLF.
+**Native result:** `void`.
+
+**Call shape [`llhttp_set_lenient_optional_crlf_after_chunk`](../net.lm2#L18510):**
+
+```lm2
+net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Normally `llhttp` would error when after a chunk data a CRLF is missing before
 starting a new chunk.
@@ -1139,13 +1225,7 @@ With this flag the new chunk can start immediately after the previous one.
 **Enabling this flag can pose a security issue since you will be exposed to
 request smuggling attacks. USE WITH CAUTION!**
 
-**Native result:** `void`.
-
-**Call shape [`llhttp_set_lenient_optional_crlf_after_chunk`](../net.lm2#L18510):**
-
-```lm2
-net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
-```
+</details>
 
 **C implementation:** [api.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-295)
 
@@ -1156,6 +1236,8 @@ Source: [llhttp.h:878](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_511bdfd169943041"></a>
 ## `llhttp_set_lenient_optional_lf_after_cr`
+
+Enables/disables lenient handling of incomplete CRLF sequences.
 
 ### Arguments
 
@@ -1168,7 +1250,16 @@ Source: [llhttp.h:878](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_lenient_optional_lf_after_cr ( llhttp_t * parser , int enabled )
 ```
 
-Enables/disables lenient handling of incomplete CRLF sequences.
+**Native result:** `void`.
+
+**Call shape [`llhttp_set_lenient_optional_lf_after_cr`](../net.lm2#L18517):**
+
+```lm2
+net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Normally `llhttp` would error when a CR is not followed by LF when terminating the
 request line, the status line, the headers or a chunk header.
@@ -1177,13 +1268,7 @@ With this flag only a CR is required to terminate such sections.
 **Enabling this flag can pose a security issue since you will be exposed to
 request smuggling attacks. USE WITH CAUTION!**
 
-**Native result:** `void`.
-
-**Call shape [`llhttp_set_lenient_optional_lf_after_cr`](../net.lm2#L18517):**
-
-```lm2
-net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
-```
+</details>
 
 **C implementation:** [api.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-287)
 
@@ -1195,6 +1280,8 @@ Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_f59ed200d23fba79"></a>
 ## `llhttp_set_lenient_spaces_after_chunk_size`
 
+Enables/disables lenient handling of spaces after chunk size.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1205,15 +1292,6 @@ Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_spaces_after_chunk_size ( llhttp_t * parser , int enabled )
 ```
-
-Enables/disables lenient handling of spaces after chunk size.
-
-Normally `llhttp` would error when after a chunk size is followed by one or more
-spaces are present instead of a CRLF or `;`.
-With this flag this check is disabled.
-
-**Enabling this flag can pose a security issue since you will be exposed to
-request smuggling attacks. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
@@ -1236,6 +1314,18 @@ if: settingsChanged
 
 The next pass skips the call. Set the flag again when the settings change.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Normally `llhttp` would error when after a chunk size is followed by one or more
+spaces are present instead of a CRLF or `;`.
+With this flag this check is disabled.
+
+**Enabling this flag can pose a security issue since you will be exposed to
+request smuggling attacks. USE WITH CAUTION!**
+
+</details>
+
 **C implementation:** [api.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-311)
 
 Source: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L890) · [llhttp.h:900](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L900) · [llhttp.h:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L890)
@@ -1245,6 +1335,8 @@ Source: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 
 <a id="method-capi_fcf723fd88c9d9c8"></a>
 ## `llhttp_set_lenient_transfer_encoding`
+
+Enables/disables lenient handling of `Transfer-Encoding` header.
 
 ### Arguments
 
@@ -1257,7 +1349,16 @@ Source: [llhttp.h:890](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 LLHTTP_EXPORT void llhttp_set_lenient_transfer_encoding ( llhttp_t * parser , int enabled )
 ```
 
-Enables/disables lenient handling of `Transfer-Encoding` header.
+**Native result:** `void`.
+
+**Call shape [`llhttp_set_lenient_transfer_encoding`](../net.lm2#L18531):**
+
+```lm2
+net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Normally `llhttp` would error when a `Transfer-Encoding` has `chunked` value
 and another value after it (either in a single header or in multiple
@@ -1269,13 +1370,7 @@ With this flag the extra value will be parsed normally.
 **Enabling this flag can pose a security issue since you will be exposed to
 request smuggling attacks. USE WITH CAUTION!**
 
-**Native result:** `void`.
-
-**Call shape [`llhttp_set_lenient_transfer_encoding`](../net.lm2#L18531):**
-
-```lm2
-net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
-```
+</details>
 
 **C implementation:** [api.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-263)
 
@@ -1287,6 +1382,8 @@ Source: [llhttp.h:813](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_7b71ad9fa2ab275f"></a>
 ## `llhttp_set_lenient_version`
 
+Enables/disables lenient handling of HTTP version.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1297,15 +1394,6 @@ Source: [llhttp.h:813](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT void llhttp_set_lenient_version ( llhttp_t * parser , int enabled )
 ```
-
-Enables/disables lenient handling of HTTP version.
-
-Normally `llhttp` would error when the HTTP version in the request or status line
-is not `0.9`, `1.0`, `1.1` or `2.0`.
-With this flag the invalid value will be parsed normally.
-
-**Enabling this flag can pose a security issue since you will allow unsupported
-HTTP versions. USE WITH CAUTION!**
 
 **Native result:** `void`.
 
@@ -1328,6 +1416,18 @@ if: settingsChanged
 
 The next pass skips the call. Set the flag again when the settings change.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Normally `llhttp` would error when the HTTP version in the request or status line
+is not `0.9`, `1.0`, `1.1` or `2.0`.
+With this flag the invalid value will be parsed normally.
+
+**Enabling this flag can pose a security issue since you will allow unsupported
+HTTP versions. USE WITH CAUTION!**
+
+</details>
+
 **C implementation:** [api.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-271)
 
 Source: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L828) · [llhttp.h:838](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L838) · [llhttp.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/llhttp/include/llhttp.h#L828)
@@ -1338,6 +1438,8 @@ Source: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_0d0f1e482e7441f8"></a>
 ## `llhttp_settings_init`
 
+Initialize the settings object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1347,8 +1449,6 @@ Source: [llhttp.h:828](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT void llhttp_settings_init ( llhttp_settings_t * settings )
 ```
-
-Initialize the settings object
 
 **Native result:** `void`.
 
@@ -1368,6 +1468,8 @@ Source: [llhttp.h:658](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_340745d72b699f0f"></a>
 ## `llhttp_should_keep_alive`
 
+Returns `1` if there might be any other messages following the last that was successfully parsed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1379,8 +1481,6 @@ Source: [llhttp.h:658](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT int llhttp_should_keep_alive ( const llhttp_t * parser )
 ```
-
-Returns `1` if there might be any other messages following the last that was successfully parsed.
 
 **Native result:** `int`.
 
@@ -1400,6 +1500,8 @@ Source: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 <a id="method-capi_5d02424bac4b456d"></a>
 ## `llhttp_status_name`
 
+Returns textual name of HTTP status
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1411,8 +1513,6 @@ Source: [llhttp.h:698](https://github.com/nodejs/llhttp/blob/816485216511b86459b
 ```c
 LLHTTP_EXPORT const char * llhttp_status_name ( llhttp_status_t status )
 ```
-
-Returns textual name of HTTP status
 
 **Native result:** `const char *`.
 

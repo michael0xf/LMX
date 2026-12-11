@@ -57,6 +57,21 @@ Red:
   image\sdl\CreatePalette(input_ncolors)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The palette entries are initialized to white.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroyPalette
+  sa: SDL_SetPaletteColors
+  sa: SDL_SetSurfacePalette
+
+  </details>
+
   **C implementation:** [SDL_pixels.c:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-1160)
 
   Source: [SDL_pixels.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1246) · [SDL_pixels.h:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1264)
@@ -79,6 +94,32 @@ Red:
   image\sdl\CreateSurfacePalette(input_surface)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function creates a palette compatible with the provided surface. The
+  palette is then returned for you to modify, and the surface will
+  automatically use the new palette in future operations. You do not need to
+  destroy the returned palette, it will be freed when the reference count
+  reaches 0, usually when the surface is destroyed.
+
+  Bitmap surfaces (with format SDL_PIXELFORMAT_INDEX1LSB or
+  SDL_PIXELFORMAT_INDEX1MSB) will have the palette initialized with 0 as
+  white and 1 as black. Other surfaces will get a palette initialized with
+  white in every entry.
+
+  If this function is called for a surface that already has a palette, a new
+  palette will be created to replace it.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetPaletteColors
+
+  </details>
+
   **C implementation:** [SDL_surface.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-384)
 
   Source: [SDL_surface.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L309) · [SDL_surface.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L338)
@@ -96,6 +137,18 @@ Red:
   ```lm2
   image\sdl\DestroyPalette(input_palette)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread, as long as
+  the palette is not modified or destroyed in another thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreatePalette
+
+  </details>
 
   **C implementation:** [SDL_pixels.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-1213)
 
@@ -118,6 +171,17 @@ Red:
   image\sdl\GetSurfacePalette(input_surface)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetSurfacePalette
+
+  </details>
+
   **C implementation:** [SDL_surface.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-455)
 
   Source: [SDL_surface.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L363) · [SDL_surface.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L376)
@@ -138,6 +202,16 @@ Red:
   ```lm2
   image\sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread, as long as
+  the palette is not modified or destroyed in another thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_pixels.c:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-1188)
 
@@ -173,6 +247,24 @@ Red:
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Setting the palette keeps an internal reference to the palette, which can
+  be safely destroyed afterwards.
+
+  A single palette can be shared with many surfaces.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreatePalette
+  sa: SDL_GetSurfacePalette
+
+  </details>
 
   **C implementation:** [SDL_surface.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-424)
 
@@ -295,6 +387,17 @@ Red:
   image\sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatForMasks
+
+  </details>
+
   **C implementation:** [SDL_pixels.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-227)
 
   Source: [SDL_pixels.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1187) · [SDL_pixels.h:1205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1205)
@@ -316,6 +419,19 @@ Red:
   image\sdl\GetPixelFormatDetails(input_format)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returned structure may come from a shared global cache (i.e. not newly
+  allocated), and hence should not be modified, especially the palette. Weird
+  errors such as `Blit combination not supported` may occur.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_pixels.c:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-775)
 
   Source: [SDL_pixels.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1229) · [SDL_pixels.h:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1244)
@@ -336,6 +452,20 @@ Red:
   ```lm2
   image\sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will return `SDL_PIXELFORMAT_UNKNOWN` if the conversion wasn't
+  possible.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetMasksForPixelFormat
+
+  </details>
 
   **C implementation:** [SDL_pixels.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-467)
 
@@ -372,6 +502,15 @@ Red:
   ```
 
   The result is SDL_PIXELFORMAT_RGB24. This format has no alpha channel.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_pixels.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-152)
 
@@ -553,6 +692,19 @@ A pixel requires 32 bits, or four bytes before compression.
   image\sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: The same destination pixels should not be used from two
+  threads at once. It is safe to use the same source pixels
+  from multiple threads.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ConvertPixelsAndColorspace
+
+  </details>
+
   **C implementation:** [SDL_surface.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2455)
 
   Source: [SDL_surface.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1151) · [SDL_surface.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1173)
@@ -573,6 +725,19 @@ A pixel requires 32 bits, or four bytes before compression.
   ```lm2
   image\sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: The same destination pixels should not be used from two
+  threads at once. It is safe to use the same source pixels
+  from multiple threads.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ConvertPixels
+
+  </details>
 
   **C implementation:** [SDL_surface.c:2368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2368)
 
@@ -595,6 +760,30 @@ A pixel requires 32 bits, or four bytes before compression.
   image\sdl\ConvertSurface(input_surface input_format)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is used to optimize images for faster *repeat* blitting. This
+  is accomplished by converting the original and storing the result as a new
+  surface. The new, optimized surface can then be used as the source for
+  future blits, making them faster.
+
+  If you are converting to an indexed surface and want to map colors to a
+  palette, you can use SDL_ConvertSurfaceAndColorspace() instead.
+
+  If the original surface has alternate images, the new surface will have a
+  reference to them as well.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ConvertSurfaceAndColorspace
+  sa: SDL_DestroySurface
+
+  </details>
+
   **C implementation:** [SDL_surface.c:2336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2336)
 
   Source: [SDL_surface.h:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1093) · [SDL_surface.h:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1120)
@@ -616,6 +805,26 @@ A pixel requires 32 bits, or four bytes before compression.
   image\sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function converts an existing surface to a new format and colorspace
+  and returns the new surface. This will perform any pixel format and
+  colorspace conversion needed.
+
+  If the original surface has alternate images, the new surface will have a
+  reference to them as well.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ConvertSurface
+  sa: SDL_DestroySurface
+
+  </details>
+
   **C implementation:** [SDL_surface.c:2176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2176)
 
   Source: [SDL_surface.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1122) · [SDL_surface.h:1149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1149)
@@ -634,6 +843,26 @@ A pixel requires 32 bits, or four bytes before compression.
   image\sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses the entire 8-bit [0..255] range when converting color
+  components from pixel formats with less than 8-bits per RGB component
+  (e.g., a completely white pixel in 16-bit RGB565 format would return [0xff,
+  0xff, 0xff] not [0xf8, 0xfc, 0xf8]).
+
+  threadsafety: It is safe to call this function from any thread, as long as
+  the palette is not modified.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatDetails
+  sa: SDL_GetRGBA
+  sa: SDL_MapRGB
+  sa: SDL_MapRGBA
+
+  </details>
+
   **C implementation:** [SDL_pixels.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-1406)
 
   Source: [SDL_pixels.h:1374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1374) · [SDL_pixels.h:1400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1400)
@@ -651,6 +880,29 @@ A pixel requires 32 bits, or four bytes before compression.
   ```lm2
   image\sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses the entire 8-bit [0..255] range when converting color
+  components from pixel formats with less than 8-bits per RGB component
+  (e.g., a completely white pixel in 16-bit RGB565 format would return [0xff,
+  0xff, 0xff] not [0xf8, 0xfc, 0xf8]).
+
+  If the surface has no alpha component, the alpha will be returned as 0xff
+  (100% opaque).
+
+  threadsafety: It is safe to call this function from any thread, as long as
+  the palette is not modified.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatDetails
+  sa: SDL_GetRGB
+  sa: SDL_MapRGB
+  sa: SDL_MapRGBA
+
+  </details>
 
   **C implementation:** [SDL_pixels.c:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-1455)
 
@@ -673,6 +925,18 @@ A pixel requires 32 bits, or four bytes before compression.
   image\sdl\GetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetSurfaceColorMod
+  sa: SDL_SetSurfaceAlphaMod
+
+  </details>
+
   **C implementation:** [SDL_surface.c:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-864)
 
   Source: [SDL_surface.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L906) · [SDL_surface.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L921)
@@ -692,6 +956,38 @@ A pixel requires 32 bits, or four bytes before compression.
   ```lm2
   image\sdl\MapRGB(input_format input_palette input_r input_g input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function maps the RGB color value to the specified pixel format and
+  returns the pixel value best approximating the given RGB color value for
+  the given pixel format.
+
+  If the format has a palette (8-bit) the index of the closest matching color
+  in the palette will be returned.
+
+  If the specified pixel format has an alpha component it will be returned as
+  all 1 bits (fully opaque).
+
+  If the pixel format bpp (color depth) is less than 32-bpp then the unused
+  upper bits of the return value can safely be ignored (e.g., with a 16-bpp
+  format the return value can be assigned to a Uint16, and similarly a Uint8
+  for an 8-bpp format).
+
+  Find the opaque pixel value corresponding to an RGB triple
+
+  threadsafety: It is safe to call this function from any thread, as long as
+  the palette is not modified.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatDetails
+  sa: SDL_GetRGB
+  sa: SDL_MapRGBA
+  sa: SDL_MapSurfaceRGB
+
+  </details>
 
   **C implementation:** [SDL_pixels.c:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-1349)
 
@@ -713,6 +1009,38 @@ A pixel requires 32 bits, or four bytes before compression.
   image\sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function maps the RGBA color value to the specified pixel format and
+  returns the pixel value best approximating the given RGBA color value for
+  the given pixel format.
+
+  If the specified pixel format has no alpha component the alpha value will
+  be ignored (as it will be in formats with a palette).
+
+  If the format has a palette (8-bit) the index of the closest matching color
+  in the palette will be returned.
+
+  If the pixel format bpp (color depth) is less than 32-bpp then the unused
+  upper bits of the return value can safely be ignored (e.g., with a 16-bpp
+  format the return value can be assigned to a Uint16, and similarly a Uint8
+  for an 8-bpp format).
+
+  Find the pixel value corresponding to an RGBA quadruple
+
+  threadsafety: It is safe to call this function from any thread, as long as
+  the palette is not modified.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatDetails
+  sa: SDL_GetRGBA
+  sa: SDL_MapRGB
+  sa: SDL_MapSurfaceRGBA
+
+  </details>
+
   **C implementation:** [SDL_pixels.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=en#line-1378)
 
   Source: [SDL_pixels.c:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_pixels.c#L1377) · [SDL_pixels.h:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1335)
@@ -733,6 +1061,33 @@ A pixel requires 32 bits, or four bytes before compression.
   image\sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function maps the RGB color value to the specified pixel format and
+  returns the pixel value best approximating the given RGB color value for
+  the given pixel format.
+
+  If the surface has a palette, the index of the closest matching color in
+  the palette will be returned.
+
+  If the surface pixel format has an alpha component it will be returned as
+  all 1 bits (fully opaque).
+
+  If the pixel format bpp (color depth) is less than 32-bpp then the unused
+  upper bits of the return value can safely be ignored (e.g., with a 16-bpp
+  format the return value can be assigned to a Uint16, and similarly a Uint8
+  for an 8-bpp format).
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_MapSurfaceRGBA
+
+  </details>
+
   **C implementation:** [SDL_surface.c:2745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2745)
 
   Source: [SDL_surface.h:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1590) · [SDL_surface.h:1621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1621)
@@ -752,6 +1107,33 @@ A pixel requires 32 bits, or four bytes before compression.
   ```lm2
   image\sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function maps the RGBA color value to the specified pixel format and
+  returns the pixel value best approximating the given RGBA color value for
+  the given pixel format.
+
+  If the surface pixel format has no alpha component the alpha value will be
+  ignored (as it will be in formats with a palette).
+
+  If the surface has a palette, the index of the closest matching color in
+  the palette will be returned.
+
+  If the pixel format bpp (color depth) is less than 32-bpp then the unused
+  upper bits of the return value can safely be ignored (e.g., with a 16-bpp
+  format the return value can be assigned to a Uint16, and similarly a Uint8
+  for an 8-bpp format).
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_MapSurfaceRGB
+
+  </details>
 
   **C implementation:** [SDL_surface.c:2750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2750)
 
@@ -774,6 +1156,19 @@ A pixel requires 32 bits, or four bytes before compression.
   image\sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is safe to use with src == dst, but not for other overlapping areas.
+
+  threadsafety: The same destination pixels should not be used from two
+  threads at once. It is safe to use the same source pixels
+  from multiple threads.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_surface.c:2664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2664)
 
   Source: [SDL_surface.h:1208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1208) · [SDL_surface.h:1232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1232)
@@ -795,6 +1190,18 @@ A pixel requires 32 bits, or four bytes before compression.
   image\sdl\PremultiplySurfaceAlpha(input_surface input_linear)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is safe to use with src == dst, but not for other overlapping areas.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_surface.c:2674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2674)
 
   Source: [SDL_surface.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1234) · [SDL_surface.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1250)
@@ -815,6 +1222,24 @@ A pixel requires 32 bits, or four bytes before compression.
   ```lm2
   image\sdl\SetSurfaceAlphaMod(input_surface input_alpha)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When this surface is blitted, during the blit operation the source alpha
+  value is modulated by this alpha value according to the following formula:
+
+  `srcA = srcA * (alpha / 255)`
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetSurfaceAlphaMod
+  sa: SDL_SetSurfaceColorMod
+
+  </details>
 
   **C implementation:** [SDL_surface.c:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-842)
 
@@ -844,13 +1269,22 @@ A pixel requires 32 bits, or four bytes before compression.
 
 - [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L69821)
 
-  Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling. This is slower than standard downsampling (averaging of 4 UV values). Assumes that the image will be upsampled using a bilinear filter. If nearest neighbor is used instead, the upsampled image might look worse than with standard downsampling. r_ptr, g_ptr, b_ptr: pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. r, g and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. r, g, and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. Note: 16 bit input is truncated to 14 bits before conversion to yuv. y_ptr, u_ptr, v_ptr: pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. y_stride, u_stride, v_stride: distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. width, height: width and height of the image in pixels depend on the input's rgb_bit_depth. This function calls SharpYuvConvertWithOptions with a default transfer function of kSharpYuvTransferFunctionSrgb.
+  Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling.
 
   **Call shape [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L69821):**
 
   ```lm2
   image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling. This is slower than standard downsampling (averaging of 4 UV values). Assumes that the image will be upsampled using a bilinear filter. If nearest neighbor is used instead, the upsampled image might look worse than with standard downsampling. r_ptr, g_ptr, b_ptr: pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. r, g and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. r, g, and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2.
+
+  Note: 16 bit input is truncated to 14 bits before conversion to yuv. y_ptr, u_ptr, v_ptr: pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. y_stride, u_stride, v_stride: distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. width, height: width and height of the image in pixels depend on the input's rgb_bit_depth. This function calls SharpYuvConvertWithOptions with a default transfer function of kSharpYuvTransferFunctionSrgb.
+
+  </details>
 
   **C implementation:** [sharpyuv.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=en#line-482)
 
@@ -998,13 +1432,20 @@ A pixel requires 32 bits, or four bytes before compression.
 
 - [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L72616)
 
-  Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type. See the reference manual at the end of this header file to see which color conversions are supported. return value = LodePNG error code (0 if all went ok, an error if the conversion isn't supported) The out buffer must have size (w * h * bpp + 7) / 8, where bpp is the bits per pixel of the output color type (lodepng_get_bpp). For < 8 bpp images, there should not be padding bits at the end of scanlines. For 16-bit per channel colors, uses big endian format like PNG does. Return value is LodePNG error code
+  Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type.
 
   **Call shape [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L72616):**
 
   ```lm2
   image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type. See the reference manual at the end of this header file to see which color conversions are supported. return value = LodePNG error code (0 if all went ok, an error if the conversion isn't supported) The out buffer must have size (w * h * bpp + 7) / 8, where bpp is the bits per pixel of the output color type (lodepng_get_bpp). For < 8 bpp images, there should not be padding bits at the end of scanlines. For 16-bit per channel colors, uses big endian format like PNG does. Return value is LodePNG error code
+
+  </details>
 
   **C implementation in original .cpp:** [lodepng.cpp:3882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3882)
 
@@ -1195,6 +1636,23 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   image\sdl\GetSurfaceColorKey(input_surface input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The color key is a pixel of the format used by the surface, as generated by
+  SDL_MapRGB().
+
+  If the surface doesn't have color key enabled this function returns false.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetSurfaceColorKey
+  sa: SDL_SurfaceHasColorKey
+
+  </details>
+
   **C implementation:** [SDL_surface.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-680)
 
   Source: [SDL_surface.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L814) · [SDL_surface.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L834)
@@ -1215,6 +1673,19 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   ```lm2
   image\sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetSurfaceAlphaMod
+  sa: SDL_SetSurfaceColorMod
+
+  </details>
 
   **C implementation:** [SDL_surface.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-815)
 
@@ -1237,6 +1708,22 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   image\sdl\GetSurfaceColorspace(input_surface)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The colorspace defaults to SDL_COLORSPACE_SRGB_LINEAR for floating point
+  formats, SDL_COLORSPACE_HDR10 for 10-bit formats, SDL_COLORSPACE_SRGB for
+  other RGB surfaces and SDL_COLORSPACE_BT709_FULL for YUV textures.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetSurfaceColorspace
+
+  </details>
+
   **C implementation:** [SDL_surface.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-318)
 
   Source: [SDL_surface.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L289) · [SDL_surface.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L307)
@@ -1257,6 +1744,27 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   ```lm2
   image\sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The color key defines a pixel value that will be treated as transparent in
+  a blit. For example, one can use this to specify that cyan pixels should be
+  considered transparent, and therefore not rendered.
+
+  It is a pixel of the format used by the surface, as generated by
+  SDL_MapRGB().
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetSurfaceColorKey
+  sa: SDL_SetSurfaceRLE
+  sa: SDL_SurfaceHasColorKey
+
+  </details>
 
   **C implementation:** [SDL_surface.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-641)
 
@@ -1279,6 +1787,25 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   image\sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When this surface is blitted, during the blit operation each source color
+  channel is modulated by the appropriate color value according to the
+  following formula:
+
+  `srcC = srcC * (color / 255)`
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetSurfaceColorMod
+  sa: SDL_SetSurfaceAlphaMod
+
+  </details>
+
   **C implementation:** [SDL_surface.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-791)
 
   Source: [SDL_surface.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L836) · [SDL_surface.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L860)
@@ -1299,6 +1826,21 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   ```lm2
   image\sdl\SetSurfaceColorspace(input_surface input_colorspace)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Setting the colorspace doesn't change the pixels, only how they are
+  interpreted in color operations.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetSurfaceColorspace
+
+  </details>
 
   **C implementation:** [SDL_surface.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-308)
 
@@ -1333,6 +1875,20 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is safe to pass a NULL `surface` here; it will return false.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetSurfaceColorKey
+  sa: SDL_GetSurfaceColorKey
+
+  </details>
 
   **C implementation:** [SDL_surface.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-667)
 

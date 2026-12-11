@@ -1003,6 +1003,13 @@ Numerical comparison, classification and total ordering of representations answe
   number\decimal\mpdecimal\iseven(input_dec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Even: Undefined for non-integers!
+
+  </details>
+
   **C implementation:** [mpdecimal.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1042)
 
   Source: [mpdecimal.c:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1040) · [mpdecimal.h.in:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L713)
@@ -1129,6 +1136,13 @@ Numerical comparison, classification and total ordering of representations answe
   number\decimal\mpdecimal\isodd(input_dec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Odd decimal: Undefined for non-integers!
+
+  </details>
+
   **C implementation:** [mpdecimal.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1027)
 
   Source: [mpdecimal.c:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1025) · [mpdecimal.h.in:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L711)
@@ -1147,6 +1161,13 @@ Numerical comparison, classification and total ordering of representations answe
   number\decimal\mpdecimal\isoddcoeff(input_dec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Odd coefficient
+
+  </details>
+
   **C implementation:** [mpdecimal.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-377)
 
   Source: [mpdecimal.c:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L375) · [mpdecimal.h.in:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L709)
@@ -1164,6 +1185,13 @@ Numerical comparison, classification and total ordering of representations answe
   ```lm2
   number\decimal\mpdecimal\isoddword(input_word)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Odd word
+
+  </details>
 
   **C implementation:** [mpdecimal.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-370)
 
@@ -1363,6 +1391,13 @@ Numerical comparison, classification and total ordering of representations answe
   number\decimal\mpdecimal\iszerocoeff(input_dec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Test for zero when specials have been ruled out already
+
+  </details>
+
   **C implementation:** [mpdecimal.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-343)
 
   Source: [mpdecimal.c:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L341) · [mpdecimal.h.in:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L703)
@@ -1510,6 +1545,15 @@ Numerical comparison, classification and total ordering of representations answe
   ```lm2
   number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check if the operand is NaN, copy to result and return 1 if this is
+  the case. Copying can fail since NaNs are allowed to have a payload that
+  does not fit in MPD_MINALLOC.
+
+  </details>
 
   **C implementation:** [mpdecimal.c:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1622)
 
@@ -1742,6 +1786,13 @@ Numerical comparison, classification and total ordering of representations answe
   ```lm2
   number\decimal\mpdecimal\signcpy(input_result input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Copy sign from another decimal
+
+  </details>
 
   **C implementation:** [mpdecimal.c:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-632)
 

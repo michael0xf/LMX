@@ -47,6 +47,17 @@
   net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите, как часто следует отправлять сообщения поддержки активности.  WANT_REPLY указывает, должны ли сообщения поддержки активности запрашивать ответ от сервера.  INTERVAL — это количество секунд, которое может пройти без каких-либо операций ввода-вывода. Используйте 0 (по умолчанию), чтобы отключить проверки активности.  Чтобы избежать некоторых угловых случаев цикла занятости, если вы укажете интервал 1, он будет обрабатываться как 2.
+
+  Обратите внимание, что неблокирующие приложения отвечают за отправку сообщений поддержки активности с помощью libssh2_keepalive_send().
+
+  Поддерживающая жизнь штука.
+
+  </details>
+
   **Реализация C:** [keepalive.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-46)
 
   Источник: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1459)
@@ -109,6 +120,13 @@
   net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить (или сбросить) callback. Возвращает предыдущий адрес.
+
+  </details>
+
   **Реализация C:** [session.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-492)
 
   Источник: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L485) · [libssh2.h:656](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L656)
@@ -147,6 +165,13 @@
   net\ssh\libssh2\session_set_blocking(input_session input_blocking)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Включите или выключите режим блокировки канала, аналогично команде socket fcntl(fd, F_SETFL, O_NONBLOCK); type).
+
+  </details>
+
   **Реализация C:** [session.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1464)
 
   Источник: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1458) · [libssh2.h:988](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L988)
@@ -164,6 +189,15 @@
   ```lm2
   net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устанавливает внутренний error code для сеанса.
+
+  Эта function доступна специально для использования оболочками языка высокого уровня (например, Python или Perl), которые могут расширять возможности библиотеки, по-прежнему полагаясь на ее механизм сообщения об ошибках.
+
+  </details>
 
   **Реализация C:** [session.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1406)
 
@@ -183,6 +217,13 @@
   net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите timeout сеанса (в секундах) при чтении packet или 0, чтобы использовать значение по умолчанию 60 секунд.
+
+  </details>
+
   **Реализация C:** [session.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1507)
 
   Источник: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1501) · [libssh2.h:999](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L999)
@@ -200,6 +241,13 @@
   ```lm2
   net\ssh\libssh2\session_set_timeout(input_session input_timeout)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите timeout сеанса (в мсек) для режима блокировки или 0 для отключения timeout.
+
+  </details>
 
   **Реализация C:** [session.c:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1486)
 
@@ -229,6 +277,13 @@
   ```lm2
   net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При необходимости отправьте сообщение поддержки активности.  SECONDS_TO_NEXT указывает, сколько секунд вы можете спать после этого звонка, прежде чем вам нужно будет позвонить еще раз.  Возвращает 0 в случае успеха или LIBSSH2_ERROR_SOCKET_SEND в случае ошибок ввода-вывода.
+
+  </details>
 
   **Реализация C:** [keepalive.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-58)
 
@@ -283,6 +338,15 @@
   ```lm2
   net\ssh\libssh2\session_flag(input_session input_flag input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить/получить flag сеанса
+
+  Вернуть error code.
+
+  </details>
 
   **Реализация C:** [session.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1421)
 
@@ -374,6 +438,13 @@
   net\ssh\libssh2\session_last_errno(input_session)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает error code
+
+  </details>
+
   **Реализация C:** [session.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1392)
 
   Источник: [session.c:1387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1387) · [libssh2.h:698](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L698)
@@ -412,6 +483,13 @@
   net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает error code и заполняет string ошибки в errmsg. Если want_buf не равно нулю, то string, помещенная в errmsg, должна быть освобождена вызывающей программой. В противном случае предполагается, что он принадлежит libssh2.
+
+  </details>
+
   **Реализация C:** [session.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1339)
 
   Источник: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1332) · [libssh2.h:695](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L695)
@@ -448,6 +526,15 @@
   net\ssh\libssh2\session_methods(input_session input_method_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вернуть текущие активные method для method_type.
+
+  примечание: в настоящее время lang_cs и lang_sc всегда имеют пустую string независимо от фактического согласования. string не должны освобождаться.
+
+  </details>
+
   **Реализация C:** [session.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1264)
 
   Источник: [session.c:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1256) · [libssh2.h:693](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L693)
@@ -463,6 +550,13 @@
   **Результат:** 0 в случае успеха или ненулевое значение в случае неудачи.
 
   **Форма вызова `libssh2_session_startup`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел. Вместо этого используйте libssh2_session_handshake()! Эта function недостаточно портативна.
+
+  </details>
 
   **Реализация C:** [session.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-896)
 
@@ -481,6 +575,17 @@
   ```lm2
   net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Заполняет алгоритмы списком поддерживаемых акриптографических алгоритмов. Возвращает неотрицательное число (количество поддерживаемых алгоритмов) в случае успеха или отрицательное число (error code) в случае неудачи.
+
+  примечание: в случае успеха алгоритмы должны быть освобождены (путем вызова libssh2_free), когда они больше не нужны.
+
+  libssh2_session_supported_algs возвращает количество возвращенных алгоритмов (положительное число) в случае успеха и отрицательное число в случае неудачи.
+
+  </details>
 
   **Реализация C:** [kex.c:4331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4331)
 
@@ -536,6 +641,13 @@
   net\ssh\libssh2\session_get_blocking(input_session)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает режим блокировки сеанса вкл. или выкл.
+
+  </details>
+
   **Реализация C:** [session.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1474)
 
   Источник: [session.c:1469](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1469) · [libssh2.h:990](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L990)
@@ -554,6 +666,13 @@
   net\ssh\libssh2\session_get_read_timeout(input_session)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает timeout сеанса. По умолчанию — 60 секунд.
+
+  </details>
+
   **Реализация C:** [session.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1520)
 
   Источник: [session.c:1515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1515) · [libssh2.h:1001](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1001)
@@ -571,6 +690,13 @@
   ```lm2
   net\ssh\libssh2\session_get_timeout(input_session)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает timeout сеанса или 0, если отключено.
+
+  </details>
 
   **Реализация C:** [session.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1496)
 
@@ -646,6 +772,13 @@ IsNonblocking:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освобождает memory, выделенную для сеанса. Также закрывает и освобождает все каналы, подключенные к этому сеансу.
+
+  </details>
+
   **Реализация C:** [session.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1176)
 
   Источник: [session.c:1169](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1169) · [libssh2.h:682](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L682)
@@ -716,6 +849,21 @@ IsNonblocking:
   net\ssh\libssh2\agent_connect(input_agent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подключитесь к ssh-агенту.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  libssh2_agent_connect
+
+  Подключитесь к ssh-агенту.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  </details>
+
   **Реализация C:** [agent.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-816)
 
   Источник: [agent.c:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L808) · [libssh2.h:1355](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1355)
@@ -733,6 +881,21 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\agent_disconnect(input_agent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закройте соединение с ssh-агентом.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  libssh2_agent_disconnect
+
+  Закройте соединение с ssh-агентом.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  </details>
 
   **Реализация C:** [agent.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-970)
 
@@ -752,6 +915,21 @@ IsNonblocking:
   net\ssh\libssh2\agent_list_identities(input_agent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запросите ssh-агент для получения списка идентификаторов.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  libssh2_agent_list_identities
+
+  Запросите ssh-агента для получения списка идентификаторов.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  </details>
+
   **Реализация C:** [agent.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-836)
 
   Источник: [agent.c:828](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L828) · [libssh2.h:1365](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1365)
@@ -769,6 +947,21 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подпишите payload с помощью установленного в системе ssh-агента.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  libssh2_agent_sign
+
+  Подпишите payload с помощью установленного в системе ssh-агента.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  </details>
 
   **Реализация C:** [agent.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-919)
 
@@ -788,6 +981,21 @@ IsNonblocking:
   net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполните аутентификацию пользователя с открытым ключом с помощью ssh-агента.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  libssh2_agent_userauth
+
+  Выполните аутентификацию пользователя с открытым ключом с помощью ssh-агента.
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  </details>
+
   **Реализация C:** [agent.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-889)
 
   Источник: [agent.c:881](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L881) · [libssh2.h:1392](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1392)
@@ -805,6 +1013,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_request_auth_agent(input_channel)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запрашивает, чтобы для сеанса была включена переадресация агента. Запрос должен быть отправлен по определенному каналу, который запускает прослушиватель агента на удаленной стороне. После закрытия канала прослушиватель агента продолжает существовать.
+
+  </details>
 
   **Реализация C:** [channel.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1222)
 
@@ -844,6 +1059,13 @@ IsNonblocking:
   net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает хэш-подпись. Возвращенный buffer не должен освобождаться. Длина buffer определяется type хеша, т. е. MD5 == 16, SHA1 == 20, SHA256 == 32.
+
+  </details>
+
   **Реализация C:** [hostkey.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1392)
 
   Источник: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1383) · [libssh2.h:684](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L684)
@@ -862,6 +1084,24 @@ IsNonblocking:
   net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте хост и связанный с ним ключ в коллекцию известных хостов.
+
+  argument 'type' указывает format данного хоста и ключей:
+
+  plain — ascii "hostname.domain.tld" sha1 — SHA1(<salt> <host>) в кодировке base64!
+  custom — другой hash
+
+  Если в качестве type выбран 'sha1', salt должен быть указан в argument salt. Это тоже в кодировке base64.
+
+  SHA-1 hash — это то, что OpenSSH можно использовать в файлах known_hosts.  Если используется пользовательский type, соль игнорируется, и вы должны предоставить предварительно хешированный хост при проверке его в function libssh2_knownhost_check().
+
+  parameter keylen можно опустить (ноль), если ключ предоставляется в виде string в кодировке base64, завершающейся NULL.
+
+  </details>
+
   **Реализация C:** [knownhost.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-284)
 
   Источник: [knownhost.c:261](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L261) · [libssh2.h:1158](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1158)
@@ -879,6 +1119,44 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте хост и связанный с ним ключ в коллекцию известных хостов.
+
+  Принимает argument комментария, который может быть NULL.  Комментарий NULL указывает на отсутствие комментария и запись заканчивается сразу после ключа при записи в файл.  Пустая string комментария "" будет обозначать пустой комментарий, который приведет к написанию одного пробела после ключа.
+
+  argument 'type' указывает format данного хоста и ключей:
+
+  обычный — ascii "hostname.domain.tld" sha1 — SHA1(<salt> <host>) base64 в кодировке!
+  кастом - другой хэш
+
+  Если в качестве type выбран 'sha1', соль должна быть указана в argument соли. Это тоже в кодировке base64.
+
+  SHA-1 hash — это то, что OpenSSH можно использовать в файлах known_hosts.
+  Если используется пользовательский type, соль игнорируется, и вы должны предоставить предварительно хешированный хост при проверке его в function libssh2_knownhost_check().
+
+  parameter keylen можно опустить (ноль), если ключ предоставляется в виде string в кодировке base64, завершающейся NULL.
+
+  libssh2_knownhost_addc
+
+  Добавьте хост и связанный с ним ключ в коллекцию известных хостов.
+
+  Принимает argument комментария, который может быть NULL.  Комментарий NULL указывает на отсутствие комментария и запись заканчивается сразу после ключа при записи в файл.  Пустая string комментария "" будет обозначать пустой комментарий, который приведет к написанию одного пробела после ключа.
+
+  argument 'type' указывает format данного хоста и ключей:
+
+  обычный — ascii "hostname.domain.tld" sha1 — SHA1(<salt> <host>) base64 в кодировке!
+  кастом - другой хеш
+
+  Если в качестве type выбран 'sha1', соль должна быть указана в argument соли. Это тоже в кодировке base64.
+
+  SHA-1 hash — это то, что OpenSSH можно использовать в файлах known_hosts.  Если используется пользовательский type, соль игнорируется, и вы должны предоставить предварительно хешированный хост при проверке его в function libssh2_knownhost_check().
+
+  parameter keylen можно опустить (ноль), если ключ предоставляется в виде string в кодировке base64, завершающейся NULL.
+
+  </details>
 
   **Реализация C:** [knownhost.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-322)
 
@@ -904,6 +1182,30 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте хост и связанный с ним ключ по коллекции известных хостов.
+
+  type — это type/format данного имени хоста.
+
+  plain — ascii "hostname.domain.tld"
+  custom — предварительно хешированный в кодировке base64. Обратите внимание, что при этом нельзя использовать соли.
+
+  'knownhost' можно установить на NULL, если эта информация вас не волнует.
+
+  libssh2_knownhost_check
+
+  Проверьте хост и связанный с ним ключ по коллекции известных хостов.
+
+  Маска type — это type/format данного имени хоста и ключа.
+
+  plain — ascii "hostname.domain.tld"
+  sha1 — НЕ ПОДДЕРЖИВАЕТСЯ НА ВХОДЕ
+  custom — предварительно хешированная кодировка base64. Обратите внимание, что при этом нельзя использовать соли.
+
+  </details>
 
   **Реализация C:** [knownhost.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-518)
 
@@ -948,6 +1250,23 @@ IsNonblocking:
   net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_knownhost_checkp
+
+  Проверьте хост+порт и связанный с ним ключ по набору известных хостов.
+
+  Обратите внимание: если для 'port' указано значение больше нуля, function проверки сможет проверять выделенный ключ для этой конкретной комбинации хост+порт, а если 'port' имеет отрицательное значение, она проверяет только общий ключ хоста.
+
+  Маска type — это type/format данного имени хоста и ключа.
+
+  plain — ascii "hostname.domain.tld"
+  sha1 — НЕ ПОДДЕРЖИВАЕТСЯ НА ВХОДЕ
+  custom — предварительно хешированный в кодировке base64. Обратите внимание, что при этом нельзя использовать соли.
+
+  </details>
+
   **Реализация C:** [knownhost.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-551)
 
   Источник: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1229)
@@ -965,6 +1284,17 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\knownhost_del(input_hosts input_entry)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удалить хост из коллекции известных хостов. Структура 'entry' извлекается путем вызова libssh2_knownhost_check().
+
+  libssh2_knownhost_del
+
+  Remove хоста из коллекции известных хостов.
+
+  </details>
 
   **Реализация C:** [knownhost.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-569)
 
@@ -1004,6 +1334,23 @@ IsNonblocking:
   net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте пары хостов+ключей из данного файла.
+
+  Возвращает отрицательное значение для ошибки или количества успешно добавленных хостов.
+
+  В настоящее время эта реализация знает только один 'type' (openssh), все остальные зарезервированы для использования в будущем.
+
+  libssh2_knownhost_readfile
+
+  Чтение пар хост+ключ из заданного файла.
+
+  Возвращает отрицательное значение для ошибки или количества успешно добавленных хостов.
+
+  </details>
+
   **Реализация C:** [knownhost.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-960)
 
   Источник: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1270)
@@ -1021,6 +1368,39 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Передать строку файла с 'type'. Это заставляет libssh2 прочитать эту строку.
+
+  Поддерживается только type LIBSSH2_KNOWNHOST_FILE_OPENSSH.
+
+  libssh2_knownhost_readline
+
+  Передать строку файла с 'type'.
+
+  Поддерживается только type LIBSSH2_KNOWNHOST_FILE_OPENSSH.
+
+  Format строки OpenSSH:
+
+  <host> <key>
+
+  Две части формируются следующим образом:
+
+  <host> может быть
+  <name> или <hash>
+
+  <name> состоит из
+  [name], после которого необязательно следует [,name] один или несколько раз
+
+  <hash> состоит из
+  |1|<salt>|hash
+
+  <key> может быть одним из следующих:
+  [bit RSA] [e] [n как десятичное число] 'ssh-dss' [ключ в кодировке Base64] 'ssh-rsa' [ключ в кодировке Base64]
+
+  </details>
 
   **Реализация C:** [knownhost.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-879)
 
@@ -1060,6 +1440,19 @@ IsNonblocking:
   net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запишите пары хост+ключ в данный файл.
+
+  В настоящее время эта реализация знает только один 'type' (openssh), все остальные зарезервированы для использования в будущем.
+
+  libssh2_knownhost_writefile
+
+  Запишите пары хост+ключ в данный файл.
+
+  </details>
+
   **Реализация C:** [knownhost.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1200)
 
   Источник: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1306)
@@ -1078,6 +1471,17 @@ IsNonblocking:
   net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Попросите libssh2 преобразовать известный хост в выходную строку для хранения.
+
+  Обратите внимание, что эта function возвращает LIBSSH2_ERROR_BUFFER_TOO_SMALL, если данный output buffer слишком мал для хранения желаемого вывода.
+
+  В настоящее время эта реализация знает только один 'type' (openssh), все остальные зарезервированы для использования в будущем.
+
+  </details>
+
   **Реализация C:** [knownhost.c:1177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1177)
 
   Источник: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300)
@@ -1095,6 +1499,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавить новую запись public key
+
+  </details>
 
   **Реализация C:** [publickey.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-589)
 
@@ -1170,6 +1581,13 @@ IsNonblocking:
   net\ssh\libssh2\session_hostkey(input_session input_len input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает ключ и длину сервера.
+
+  </details>
+
   **Реализация C:** [hostkey.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1479)
 
   Источник: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687)
@@ -1220,6 +1638,14 @@ IsNonblocking:
   net\ssh\libssh2\userauth_banner(input_session input_banner)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить баннерное сообщение с сервера, если оно доступно.
+  Если такое сообщение не отправлено сервером или попытка аутентификации не была предпринята, эта function возвращает LIBSSH2_ERROR_MISSING_AUTH_BANNER.
+
+  </details>
+
   **Реализация C:** [userauth.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-254)
 
   Источник: [userauth.c:247](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L247) · [libssh2.h:712](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L712)
@@ -1251,6 +1677,15 @@ IsNonblocking:
   response_callback снабжен заполненным array подсказок библиотеки, но клиент должен выделить и заполнить отдельные ответы. array ответов уже выделен. Данные ответов будут освобождены libssh2 после возврата callback, но до последующего вызова callback.
 
   **Форма вызова `libssh2_userauth_keyboard_interactive_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_userauth_keyboard_interactive_ex
+
+  Аутентификация с использованием аутентификации «запрос-ответ».
+
+  </details>
 
   **Реализация C:** [userauth.c:2374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2374)
 
@@ -1290,6 +1725,15 @@ IsNonblocking:
   net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_userauth_list
+
+  Список method аутентификации приведет к успешному входу в систему, если "none" разрешен для этого пользователя. Не является общей конфигурацией для любого сервера SSH, хотя имя пользователя должно быть NULL или string с нулевым завершением.
+
+  </details>
+
   **Реализация C:** [userauth.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-238)
 
   Источник: [userauth.c:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L230) · [libssh2.h:708](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L708)
@@ -1303,6 +1747,13 @@ IsNonblocking:
   libssh2_userauth_password_ex
 
   **Форма вызова `libssh2_userauth_password_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Старый простой вход
+
+  </details>
 
   **Реализация C:** [userauth.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-548)
 
@@ -1368,6 +1819,13 @@ IsNonblocking:
 
   **Форма вызова `libssh2_userauth_publickey_sk`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Аутентификация с использованием внешней callback
+
+  </details>
+
   **Реализация C:** [userauth.c:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2393)
 
   Источник: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2387) · [libssh2.h:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L808)
@@ -1394,6 +1852,17 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\agent_free(input_agent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободите handle ssh-агента.  Эта function также освобождает внутреннюю коллекцию public key.
+
+  libssh2_agent_free
+
+  Освободите handle ssh-агента.  Эта function также освобождает внутреннюю коллекцию public key.
+
+  </details>
 
   **Реализация C:** [agent.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-984)
 
@@ -1432,6 +1901,17 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\knownhost_free(input_hosts)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Бесплатная целая коллекция известных хостов.
+
+  libssh2_knownhost_free
+
+  Бесплатная целая коллекция известных хостов.
+
+  </details>
 
   **Реализация C:** [knownhost.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-602)
 
@@ -1511,6 +1991,17 @@ IsNonblocking:
   net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Просмотрите внутренний список public key. Передайте NULL 'prev', чтобы получить первый. Или передайте pointer на ранее возвращенный, чтобы получить следующий.
+
+  libssh2_agent_get_identity
+
+  Просмотрите внутренний список public key. Передайте NULL 'prev', чтобы получить первый. Или передайте pointer на ранее возвращенный, чтобы получить следующий.
+
+  </details>
+
   **Реализация C:** [agent.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-857)
 
   Источник: [agent.c:844](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L844) · [libssh2.h:1375](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1375)
@@ -1541,6 +2032,17 @@ IsNonblocking:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает путь к socket пользовательского идентификатора агента, если он установлен.
+
+  libssh2_agent_get_identity_path
+
+  Возвращает путь к пользовательскому socket агента, если он установлен
+
+  </details>
+
   **Реализация C:** [agent.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1029)
 
   Источник: [agent.c:1023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L1023) · [libssh2.h:1450](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1450)
@@ -1561,6 +2063,17 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Просмотрите внутренний список известных хостов. Передайте NULL 'prev', чтобы получить первый. Или передайте pointer на ранее возвращенный, чтобы получить следующий.
+
+  libssh2_knownhost_get
+
+  Просмотрите внутренний список известных хостов. Передайте NULL 'prev', чтобы получить первый.
+
+  </details>
 
   **Реализация C:** [knownhost.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1257)
 
@@ -1597,6 +2110,17 @@ IsNonblocking:
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализируйте handle ssh-агента. Возвращает pointer на handle.
+
+  libssh2_agent_init
+
+  Инициализируйте handle ssh-агента. Возвращает pointer на handle.
+
+  </details>
 
   **Реализация C:** [agent.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-784)
 
@@ -1636,6 +2160,17 @@ IsNonblocking:
   net\ssh\libssh2\knownhost_init(input_session)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать коллекцию известных хостов. Возвращает pointer на коллекцию.
+
+  libssh2_knownhost_init
+
+  Инициализировать коллекцию известных хостов. Возвращает pointer на коллекцию.
+
+  </details>
+
   **Реализация C:** [knownhost.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-94)
 
   Источник: [knownhost.c:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L87) · [libssh2.h:1103](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1103)
@@ -1653,6 +2188,15 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\publickey_init(input_session)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_publickey_init
+
+  Запуск подсистемы открытых ключей
+
+  </details>
 
   **Реализация C:** [publickey.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-572)
 
@@ -1690,6 +2234,17 @@ IsNonblocking:
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Позволяет использовать собственный путь к socket идентификатора агента за пределами среды SSH_AUTH_SOCK.
+
+  libssh2_agent_set_identity_path
+
+  Позволяет использовать собственный путь к socket агента за пределами среды SSH_AUTH_SOCK.
+
+  </details>
 
   **Реализация C:** [agent.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1005)
 
@@ -1739,6 +2294,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_close(input_channel)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закрыть канал
+
+  </details>
 
   **Реализация C:** [channel.c:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2735)
 
@@ -1790,6 +2352,15 @@ IsNonblocking:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Убедитесь, что канал закрыт, затем удалите канал из сеанса и освободите его ресурсы.
+
+  Возвращает 0 в случае успеха, отрицательный результат в случае неудачи.
+
+  </details>
+
   **Реализация C:** [channel.c:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2902)
 
   Источник: [channel.c:2893](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2893) · [libssh2.h:1047](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1047)
@@ -1807,6 +2378,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_wait_closed(input_channel)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ожидание закрытия канала после EOF
+
+  </details>
 
   **Реализация C:** [channel.c:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2796)
 
@@ -1840,6 +2418,13 @@ IsNonblocking:
   net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Туннель TCP/IP подключитесь через сеанс SSH к прямому socket UNIX.
+
+  </details>
+
   **Реализация C:** [channel.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-521)
 
   Источник: [channel.c:515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L515) · [libssh2.h:856](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L856)
@@ -1857,6 +2442,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Туннель TCP/IP подключитесь через сеанс SSH к прямому хосту/порту.
+
+  </details>
 
   **Реализация C:** [channel.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-443)
 
@@ -1888,6 +2480,13 @@ IsNonblocking:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтение статуса eof канала
+
+  </details>
+
   **Реализация C:** [channel.c:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2544)
 
   Источник: [channel.c:2538](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2538) · [libssh2.h:1043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1043)
@@ -1905,6 +2504,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сбросить данные из одного (или всех) stream. Возвращает количество сброшенных byte или отрицательное значение в случае сбоя.
+
+  </details>
 
   **Реализация C:** [channel.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1768)
 
@@ -1924,6 +2530,13 @@ IsNonblocking:
   net\ssh\libssh2\channel_forward_accept(input_listener)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Принять соединение
+
+  </details>
+
   **Реализация C:** [channel.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-865)
 
   Источник: [channel.c:859](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L859) · [libssh2.h:870](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L870)
@@ -1941,6 +2554,15 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_forward_cancel(input_listener)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прекратить прослушивание удаленного порта и освободить прослушиватель. Отбросить все ожидающие (un-accept()) соединения.
+
+  Возвращает 0 в случае успеха, LIBSSH2_ERROR_EAGAIN в случае блокировки, -1 в случае ошибки.
+
+  </details>
 
   **Реализация C:** [channel.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-809)
 
@@ -1960,6 +2582,13 @@ IsNonblocking:
   net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Привяжите порт на удаленном хосте и прослушивайте соединения
+
+  </details>
+
   **Реализация C:** [channel.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-696)
 
   Источник: [channel.c:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L690) · [libssh2.h:861](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L861)
@@ -1973,6 +2602,16 @@ IsNonblocking:
   libssh2_channel_handle_extended_data (устарело, не используйте!)
 
   **Форма вызова `libssh2_channel_handle_extended_data`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Как extended data должны представляться вызывающему приложению? Оставить их в отдельных
+  channels[_read() _read_stdder()]? (NORMAL) Объединить extended data со
+  standard data? [всё через _read()]? (MERGE) Полностью игнорировать [отбрасывать
+  поступающие packets]? (IGNORE)
+
+  </details>
 
   **Реализация C:** [channel.c:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2051)
 
@@ -2010,6 +2649,15 @@ IsNonblocking:
   net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_channel_open_ex
+
+  Установите общий канал сеанса
+
+  </details>
+
   **Реализация C:** [channel.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-358)
 
   Источник: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L352) · [libssh2.h:835](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L835)
@@ -2027,6 +2675,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примитив для libssh2_channel_(оболочка|exec|подсистема)
+
+  </details>
 
   **Реализация C:** [channel.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1634)
 
@@ -2046,6 +2701,18 @@ IsNonblocking:
   net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтение данных из канала (блокировка или неблокировка в зависимости от установленного состояния)
+
+  Когда это делается без блокировки, важно не возвращать 0 до тех пор, пока текущий канал чтения не будет завершен. Если мы читаем данные из сети, но в buffer нет payload, мы должны обязательно вернуть LIBSSH2_ERROR_EAGAIN.
+
+  Эта function сначала проверяет наличие достаточного окна приема для приема всего содержимого buffer. Приложение может выбрать
+  отрегулируйте окно приема, чтобы повысить производительность передачи.
+
+  </details>
+
   **Реализация C:** [channel.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2242)
 
   Источник: [channel.c:2227](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2227) · [libssh2.h:938](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L938)
@@ -2059,6 +2726,16 @@ IsNonblocking:
   libssh2_channel_receive_window_adjust (устарело, не используйте!)
 
   **Форма вызова `libssh2_channel_receive_window_adjust`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Настройте окно приема для канала с помощью регулировочных byte. Если сумма, подлежащая корректировке, меньше LIBSSH2_CHANNEL_MINADJUST, а принудительное значение равно 0, сумма корректировки будет поставлена ​​в очередь для следующего packet.
+
+  Возвращает новый размер окна приема (в понимании удаленной стороны).
+  Обратите внимание, что он также может вернуть EAGAIN, что очень глупо.
+
+  </details>
 
   **Реализация C:** [channel.c:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1946)
 
@@ -2077,6 +2754,17 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Настройте окно приема для канала с помощью регулировочных byte. Если сумма, подлежащая корректировке, меньше LIBSSH2_CHANNEL_MINADJUST, а принудительное значение равно 0, сумма корректировки будет поставлена ​​в очередь для следующего packet.
+
+  Сохраняет новый размер окна приема в данных, на которые указывает 'window'.
+
+  Возвращает error code "normal": 0 — в случае успеха, отрицательный — в случае неудачи.
+
+  </details>
 
   **Реализация C:** [channel.c:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1979)
 
@@ -2114,6 +2802,13 @@ IsNonblocking:
   net\ssh\libssh2\channel_send_eof(input_channel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отправить EOF на канал
+
+  </details>
+
   **Реализация C:** [channel.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2527)
 
   Источник: [channel.c:2521](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2521) · [libssh2.h:1042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1042)
@@ -2147,6 +2842,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_wait_eof(input_channel)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ожидаю канал EOF
+
+  </details>
 
   **Реализация C:** [channel.c:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2635)
 
@@ -2182,6 +2884,13 @@ IsNonblocking:
   net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверить состояние окна записи. Возвращает количество byte, которые можно безопасно записать в канал без блокировки. window_size_initial (если передан) будет заполнен размером начального окна, как определено запросом channel_open.
+
+  </details>
+
   **Реализация C:** [channel.c:2978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2978)
 
   Источник: [channel.c:2969](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2969) · [libssh2.h:983](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L983)
@@ -2199,6 +2908,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отправка данных в канал
+
+  </details>
 
   **Реализация C:** [channel.c:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2476)
 
@@ -2235,6 +2951,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\poll_channel_read(input_channel input_extended)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает 0, если на канале не ожидаются данные, и не 0, если данные доступны.
+
+  </details>
 
   **Реализация C:** [session.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1532)
 
@@ -2284,6 +3007,14 @@ IsNonblocking:
   net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите сигнал выхода (без начального "SIG"), сообщение об ошибке и языковой тег во вновь выделенные buffer указанной длины.  Вызывающий объект может использовать pointer NULL, чтобы указать, что значение не следует устанавливать.
+  Переменные *_len устанавливаются, если они не являются NULL, даже если соответствующий строковый parameter равен NULL.  Возвращает LIBSSH2_ERROR_NONE в случае успеха или error code API.
+
+  </details>
+
   **Реализация C:** [channel.c:1808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1808)
 
   Источник: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1797) · [libssh2.h:1035](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1035)
@@ -2321,6 +3052,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_get_exit_status(input_channel)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вернуть статус выхода программы канала. Обратите внимание, что фактический протокол предоставляет полный 32-битный код, возвращаемый этой function.  Мы не можем злоупотреблять этим, чтобы возвращать значения ошибок в случае ошибок, поэтому мы возвращаем ноль, если канал NULL.
+
+  </details>
 
   **Реализация C:** [channel.c:1789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1789)
 
@@ -2408,6 +3146,13 @@ IsNonblocking:
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Включите или выключите блокировку канала BEHAVIOR. socket останется неблокирующим.
+
+  </details>
+
   **Реализация C:** [channel.c:1657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1657)
 
   Источник: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1650) · [libssh2.h:992](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L992)
@@ -2425,6 +3170,13 @@ IsNonblocking:
   ```lm2
   net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите переменную среды перед запросом оболочки/программы/подсистемы
+
+  </details>
 
   **Реализация C:** [channel.c:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-992)
 
@@ -2458,6 +3210,15 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Форма вызова `libssh2_scp_recv`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел
+
+  Откройте канал и запросите удаленный файл через SCP.  При этом принимаются файлы размером более 2 GB, , но невозможно сообщить правильный размер на платформах, где member st_size структуры stat ограничен 2 GB (e.g. окна).
+
+  </details>
+
   **Реализация C:** [scp.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-807)
 
   Источник: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L796) · [libssh2.h:1051](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1051)
@@ -2475,6 +3236,15 @@ SFTP и SCP задают файловый обмен с собственными
   ```lm2
   net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_scp_recv2
+
+  Откройте канал и запросите удаленный файл через SCP.  Это поддерживает файлы размером > 2 ГБ на платформах, которые это поддерживают.
+
+  </details>
 
   **Реализация C:** [scp.c:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-842)
 
@@ -2494,6 +3264,13 @@ SFTP и SCP задают файловый обмен с собственными
   net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отправьте файл с помощью SCP.
+
+  </details>
+
   **Реализация C:** [scp.c:1178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1178)
 
   Источник: [scp.c:1172](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1172) · [libssh2.h:1064](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1064)
@@ -2511,6 +3288,13 @@ SFTP и SCP задают файловый обмен с собственными
   ```lm2
   net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отправьте файл, используя SCP. Старый API.
+
+  </details>
 
   **Реализация C:** [scp.c:1162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1162)
 
@@ -2549,6 +3333,13 @@ SFTP и SCP задают файловый обмен с собственными
   ```lm2
   net\ssh\libssh2\session_block_directions(input_session)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить заблокированное направление, когда function возвращает LIBSSH2_ERROR_EAGAIN. Возвращает LIBSSH2_SOCKET_BLOCK_INBOUND, если Recv() заблокирован, или LIBSSH2_SOCKET_BLOCK_OUTBOUND, если send() заблокирован.
+
+  </details>
 
   **Реализация C:** [session.c:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1938)
 
@@ -2678,6 +3469,13 @@ SFTP и SCP задают файловый обмен с собственными
   net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_sftp_open_ex
+
+  </details>
+
   **Реализация C:** [sftp.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1364)
 
   Источник: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L228)
@@ -2781,6 +3579,13 @@ SFTP и SCP задают файловый обмен с собственными
   ```lm2
   net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_sftp_rename_ex Переименование файла на удаленном сервере.
+
+  </details>
 
   **Реализация C:** [sftp.c:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3007)
 
@@ -2998,6 +3803,13 @@ SFTP и SCP задают файловый обмен с собственными
   net\ssh\libssh2\sftp_close_handle(input_handle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закрыть handle файла или каталога. Также освобождает ресурс handle и отключает его от structure SFTP.
+
+  </details>
+
   **Реализация C:** [sftp.c:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2766)
 
   Источник: [sftp.c:2760](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2760) · [libssh2_sftp.h:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L271)
@@ -3104,6 +3916,13 @@ SFTP и SCP задают файловый обмен с собственными
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_sftp_init Запуск сеанса SFTP
+
+  </details>
+
   **Реализация C:** [sftp.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1034)
 
   Источник: [sftp.c:1031](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1031) · [libssh2_sftp.h:222](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L222)
@@ -3148,6 +3967,15 @@ SFTP и SCP задают файловый обмен с собственными
   ```lm2
   net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  libssh2_base64_decode
+
+  Унаследованная общественная function. устарел.
+
+  </details>
 
   **Реализация C:** [misc.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-361)
 
@@ -3203,6 +4031,13 @@ SFTP и SCP задают файловый обмен с собственными
   net\ssh\libssh2\exit()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выйдите из function libssh2 и освободите всю внутреннюю memory.
+
+  </details>
+
   **Реализация C:** [global.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=ru#line-60)
 
   Источник: [libssh2.h:616](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L616) · [libssh2.h:621](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L621)
@@ -3220,6 +4055,15 @@ SFTP и SCP задают файловый обмен с собственными
   ```lm2
   net\ssh\libssh2\free(input_session input_ptr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободить memory, выделенную предыдущим вызовом function libssh2.
+
+  ---- Конец кодировки Base64 ----
+
+  </details>
 
   **Реализация C:** [misc.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-512)
 
@@ -3259,6 +4103,19 @@ SFTP и SCP задают файловый обмен с собственными
   net\ssh\libssh2\init(input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализируйте function libssh2.  Обычно это инициализирует криптобиблиотеку.  Он использует глобальное состояние и не является thread-safe — вы должны убедиться, что эта function не вызывается одновременно.
+
+  flag могут быть:
+  0: Обычная инициализация LIBSSH2_INIT_NO_CRYPTO: Не инициализировать криптобиблиотеку (т.
+  OPENSSL_add_cipher_algoritms() для OpenSSL
+
+  Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+  </details>
+
   **Реализация C:** [global.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=ru#line-47)
 
   Источник: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614)
@@ -3276,6 +4133,13 @@ SFTP и SCP задают файловый обмен с собственными
   ```lm2
   net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Опрос socket, каналов и прослушивателей на предмет активности
+
+  </details>
 
   **Реализация C:** [session.c:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1596)
 

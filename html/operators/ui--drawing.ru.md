@@ -597,6 +597,14 @@
   ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22800)
 
   Источник: [nuklear.h:2768](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2768) · [nuklear.h:2782](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2782)
@@ -636,6 +644,14 @@
   ```lm2
   ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22784)
 
@@ -863,6 +879,15 @@
   ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const struct nk_buffer*);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:11173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11173)
 
   Источник: [nuklear.h:1301](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1301) · [nuklear.h:1314](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1314)
@@ -877,12 +902,9 @@
 
   **Результат:** команда рисования vertex в конце command buffer рисования vertex
 
-
   ```c
   const struct nk_draw_command* nk__draw_end(const struct nk_context *ctx, const struct nk_buffer *buf);
   ```
-
-
 
   parameter | Описание
   ------------|----------------------------------------------------------- pointer команды отрисовки vertex, указывающий на конец последней команды отрисовки vertex внутри command buffer отрисовки vertex
@@ -962,6 +984,18 @@
   ```lm2
   ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  const struct nk_draw_command* nk__draw_next(const struct nk_draw_command*, const struct nk_buffer*, const struct nk_context*);
+  ```
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:11184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11184)
 
@@ -1067,6 +1101,14 @@
   ui\nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ----------------|-------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21450)
 
   Источник: [nuklear.h:2151](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2151) · [nuklear.h:2164](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2164)
@@ -1118,6 +1160,21 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+  предупреждение: не храните возвращенный pointer command buffer вокруг него, он действителен только до тех пор, пока `nk_end`
+
+  ```c
+  struct nk_command_buffer* nk_window_get_canvas(struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21168)
 
@@ -2143,6 +2200,14 @@
   ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:23200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23200)
 
   Источник: [nuklear.h:3196](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3196) · [nuklear.h:3217](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3217)
@@ -2162,6 +2227,14 @@
   ```lm2
   ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:23168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23168)
 

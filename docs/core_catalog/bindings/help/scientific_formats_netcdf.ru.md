@@ -52,6 +52,8 @@ MissingVariable:
 <a id="method-capi_e35390824b54e6ef"></a>
 ## `NCJaddstring`
 
+Добавьте atomic значение к object array или dict.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -65,8 +67,6 @@ MissingVariable:
 ```c
 OPTEXPORT int NCJaddstring ( NCjson * json , int sort , const char * s )
 ```
-
-Добавьте atomic значение к object array или dict.
 
 **Нативный результат:** `int`.
 
@@ -86,6 +86,8 @@ document\json\netcdf\NCJaddstring(input_json input_sort input_s)
 <a id="method-capi_661e470e6a3e732d"></a>
 ## `NCJappend`
 
+Добавить значение к object array или dict.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -98,8 +100,6 @@ document\json\netcdf\NCJaddstring(input_json input_sort input_s)
 ```c
 OPTEXPORT int NCJappend ( NCjson * object , NCjson * value )
 ```
-
-Добавить значение к object array или dict.
 
 **Нативный результат:** `int`.
 
@@ -119,6 +119,8 @@ document\json\netcdf\NCJappend(input_object input_value)
 <a id="method-capi_da1d17e1f998d296"></a>
 ## `NCJappendint`
 
+Добавьте значение int к object array или dict.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -132,10 +134,6 @@ document\json\netcdf\NCJappend(input_object input_value)
 OPTEXPORT int NCJappendint ( NCjson * object , long long n )
 ```
 
-Добавьте значение int к object array или dict.
-
-Добавьте значение int в object array/диктанта.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`NCJappendint`](../document.lm2#L66199):**
@@ -143,6 +141,13 @@ OPTEXPORT int NCJappendint ( NCjson * object , long long n )
 ```lm2
 document\json\netcdf\NCJappendint(input_object input_n)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Добавьте значение int в object array/диктанта.
+
+</details>
 
 **Реализация C:** [ncjson.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1090)
 
@@ -153,6 +158,8 @@ document\json\netcdf\NCJappendint(input_object input_n)
 
 <a id="method-capi_7068552461a41a37"></a>
 ## `NCJappendstring`
+
+Добавьте строковое значение в object array или dict.
 
 ### Аргументы
 
@@ -167,8 +174,6 @@ document\json\netcdf\NCJappendint(input_object input_n)
 ```c
 OPTEXPORT int NCJappendstring ( NCjson * object , int sort , const char * s )
 ```
-
-Добавьте строковое значение в object array или dict.
 
 **Нативный результат:** `int`.
 
@@ -188,6 +193,8 @@ document\json\netcdf\NCJappendstring(input_object input_sort input_s)
 <a id="method-capi_cbd23dda9812a0d9"></a>
 ## `NCJclone`
 
+Глубокое клонирование object json
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -200,8 +207,6 @@ document\json\netcdf\NCJappendstring(input_object input_sort input_s)
 ```c
 OPTEXPORT int NCJclone ( const NCjson * json , NCjson * * clonep )
 ```
-
-Глубокое клонирование object json
 
 **Нативный результат:** `int`.
 
@@ -221,6 +226,8 @@ document\json\netcdf\NCJclone(input_json input_clonep)
 <a id="method-capi_9c5f6c395dde1360"></a>
 ## `NCJcvt`
 
+Преобразовать одну сортировку json в значение другого type; не используйте объединение, чтобы мы знали, когда вернуть sval
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -235,10 +242,6 @@ document\json\netcdf\NCJclone(input_json input_clonep)
 OPTEXPORT int NCJcvt ( const NCjson * value , int outsort , struct NCJconst * output )
 ```
 
-Преобразовать одну сортировку json в значение другого type; не используйте объединение, чтобы мы знали, когда вернуть sval
-
-Преобразование значения JSON в эквивалентное значение указанного типа.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`NCJcvt`](../document.lm2#L66242):**
@@ -246,6 +249,13 @@ OPTEXPORT int NCJcvt ( const NCjson * value , int outsort , struct NCJconst * ou
 ```lm2
 document\json\netcdf\NCJcvt(input_value input_outsort input_output)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразование значения JSON в эквивалентное значение указанного типа.
+
+</details>
 
 **Реализация C:** [ncjson.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-731)
 
@@ -256,6 +266,8 @@ document\json\netcdf\NCJcvt(input_value input_outsort input_output)
 
 <a id="method-capi_4c6c927347fc31d1"></a>
 ## `NCJdictget`
+
+Получить значение ключа dict по имени
 
 ### Аргументы
 
@@ -270,8 +282,6 @@ document\json\netcdf\NCJcvt(input_value input_outsort input_output)
 ```c
 OPTEXPORT int NCJdictget ( const NCjson * dict , const char * key , const NCjson * * valuep )
 ```
-
-Получить значение ключа dict по имени
 
 **Нативный результат:** `int`.
 
@@ -291,6 +301,8 @@ document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
 <a id="method-capi_fa8736fb2695f30a"></a>
 ## `NCJdictlookup`
 
+Функциональная версия NCJdictget
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -303,8 +315,6 @@ document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
 ```c
 OPTEXPORT NCjson * NCJdictlookup ( const NCjson * dict , const char * key )
 ```
-
-Функциональная версия NCJdictget
 
 **Нативный результат:** `NCjson *`.
 
@@ -324,6 +334,8 @@ document\json\netcdf\NCJdictlookup(input_dict input_key)
 <a id="method-capi_454e151352c9664b"></a>
 ## `NCJdictsort`
 
+Сортировка словаря по ключу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -333,8 +345,6 @@ document\json\netcdf\NCJdictlookup(input_dict input_key)
 ```c
 extern void NCJdictsort ( NCjson * jdict )
 ```
-
-Сортировка словаря по ключу
 
 **Нативный результат:** `void`.
 
@@ -354,6 +364,8 @@ document\json\netcdf\NCJdictsort(input_jdict)
 <a id="method-capi_73f88ac109857adb"></a>
 ## `NCJdump`
 
+дамп object NCjson* в выходной файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -365,8 +377,6 @@ document\json\netcdf\NCJdictsort(input_jdict)
 ```c
 OPTEXPORT void NCJdump ( const NCjson * json , unsigned flags , FILE * )
 ```
-
-дамп object NCjson* в выходной файл
 
 **Нативный результат:** `void`.
 
@@ -386,6 +396,8 @@ document\json\netcdf\NCJdump(input_json input_flags input_arg3)
 <a id="method-capi_c3fae8addd96309b"></a>
 ## `NCJinsert`
 
+Вставьте пару (string)ключ-(NCjson*)значение в object dict. ключ будет скопирован; jvalue не будет
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -400,11 +412,6 @@ document\json\netcdf\NCJdump(input_json input_flags input_arg3)
 OPTEXPORT int NCJinsert ( NCjson * object , const char * key , NCjson * jvalue )
 ```
 
-Вставьте пару (string)ключ-(NCjson*)значение в object dict. ключ будет скопирован; jvalue не будет
-
-Вставьте пару ключ-значение в object dict. ключ будет strdup, jvalue будет использоваться без копирования.
-Если ключ уже существует, его значение перезаписывается.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`NCJinsert`](../document.lm2#L66143):**
@@ -412,6 +419,14 @@ OPTEXPORT int NCJinsert ( NCjson * object , const char * key , NCjson * jvalue )
 ```lm2
 document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вставьте пару ключ-значение в object dict. ключ будет strdup, jvalue будет использоваться без копирования.
+Если ключ уже существует, его значение перезаписывается.
+
+</details>
 
 **Реализация C:** [ncjson.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-977)
 
@@ -422,6 +437,8 @@ document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
 
 <a id="method-capi_423059d24ca92e9a"></a>
 ## `NCJinsertint`
+
+Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
 
 ### Аргументы
 
@@ -437,10 +454,6 @@ document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
 OPTEXPORT int NCJinsertint ( NCjson * object , const char * key , long long n )
 ```
 
-Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
-
-Вставьте пару ключ-значение в object dict. ключ будет передан по стрдупу
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`NCJinsertint`](../document.lm2#L66128):**
@@ -448,6 +461,13 @@ OPTEXPORT int NCJinsertint ( NCjson * object , const char * key , long long n )
 ```lm2
 document\json\netcdf\NCJinsertint(input_object input_key input_n)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вставьте пару ключ-значение в object dict. ключ будет передан по стрдупу
+
+</details>
 
 **Реализация C:** [ncjson.c:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1033)
 
@@ -458,6 +478,8 @@ document\json\netcdf\NCJinsertint(input_object input_key input_n)
 
 <a id="method-capi_9e6b722a66fac293"></a>
 ## `NCJinsertstring`
+
+Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
 
 ### Аргументы
 
@@ -473,10 +495,6 @@ document\json\netcdf\NCJinsertint(input_object input_key input_n)
 OPTEXPORT int NCJinsertstring ( NCjson * object , const char * key , const char * value )
 ```
 
-Вставьте пару ключ-значение в object dict. ключ и значение будут скопированы
-
-Вставьте пару ключ-значение в object dict. ключ будет передан по стрдупу
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`NCJinsertstring`](../document.lm2#L66113):**
@@ -484,6 +502,13 @@ OPTEXPORT int NCJinsertstring ( NCjson * object , const char * key , const char 
 ```lm2
 document\json\netcdf\NCJinsertstring(input_object input_key input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вставьте пару ключ-значение в object dict. ключ будет передан по стрдупу
+
+</details>
 
 **Реализация C:** [ncjson.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1016)
 
@@ -494,6 +519,8 @@ document\json\netcdf\NCJinsertstring(input_object input_key input_value)
 
 <a id="method-capi_226285a09c93e559"></a>
 ## `NCJnew`
+
+Создайте новый узел JSON заданного типа.
 
 ### Аргументы
 
@@ -508,10 +535,6 @@ document\json\netcdf\NCJinsertstring(input_object input_key input_value)
 OPTEXPORT int NCJnew ( int sort , NCjson * * objectp )
 ```
 
-Создайте новый узел JSON заданного типа.
-
-function сборки
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`NCJnew`](../document.lm2#L66081):**
@@ -519,6 +542,13 @@ function сборки
 ```lm2
 document\json\netcdf\NCJnew(input_sort input_objectp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function сборки
+
+</details>
 
 **Реализация C:** [ncjson.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-569)
 
@@ -529,6 +559,8 @@ document\json\netcdf\NCJnew(input_sort input_objectp)
 
 <a id="method-capi_4839f8bbb92435c6"></a>
 ## `NCJnewstring`
+
+Создать новый object json с заданным строковым содержимым.
 
 ### Аргументы
 
@@ -543,8 +575,6 @@ document\json\netcdf\NCJnew(input_sort input_objectp)
 ```c
 OPTEXPORT int NCJnewstring ( int sort , const char * value , NCjson * * jsonp )
 ```
-
-Создать новый object json с заданным строковым содержимым.
 
 **Нативный результат:** `int`.
 
@@ -564,6 +594,8 @@ document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
 <a id="method-capi_7f3f63a2957bff6d"></a>
 ## `NCJnewstringn`
 
+Создайте новый object json с заданным содержимым подсчитанной string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -578,8 +610,6 @@ document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
 ```c
 OPTEXPORT int NCJnewstringn ( int sort , size_t len , const char * value , NCjson * * jsonp )
 ```
-
-Создайте новый object json с заданным содержимым подсчитанной string.
 
 **Нативный результат:** `int`.
 
@@ -599,6 +629,8 @@ document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
 <a id="method-capi_e847800ca78f9c91"></a>
 ## `NCJoverwrite`
 
+Перезаписать пару ключ-значение в object dict. Действуйте как NCJinsert, если ключ не найден.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -613,11 +645,6 @@ document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
 OPTEXPORT int NCJoverwrite ( NCjson * object , const char * key , NCjson * value )
 ```
 
-Перезаписать пару ключ-значение в object dict. Действуйте как NCJinsert, если ключ не найден.
-
-Перезаписать пару ключ-значение в object dict.
-Если ключ не существует, действуйте как NCJinsert().
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`NCJoverwrite`](../document.lm2#L66157):**
@@ -625,6 +652,14 @@ OPTEXPORT int NCJoverwrite ( NCjson * object , const char * key , NCjson * value
 ```lm2
 document\json\netcdf\NCJoverwrite(input_object input_key input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Перезаписать пару ключ-значение в object dict.
+Если ключ не существует, действуйте как NCJinsert().
+
+</details>
 
 **Реализация C:** [ncjson.c:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1108)
 
@@ -635,6 +670,8 @@ document\json\netcdf\NCJoverwrite(input_object input_key input_value)
 
 <a id="method-capi_c9bf49a1a6b15e60"></a>
 ## `NCJparse`
+
+Разобрать string в NCjson
 
 ### Аргументы
 
@@ -649,8 +686,6 @@ document\json\netcdf\NCJoverwrite(input_object input_key input_value)
 ```c
 OPTEXPORT int NCJparse ( const char * text , unsigned flags , NCjson * * jsonp )
 ```
-
-Разобрать string в NCjson
 
 **Нативный результат:** `int`.
 
@@ -670,6 +705,8 @@ document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
 <a id="method-capi_528ac750b599817b"></a>
 ## `NCJparsen`
 
+Разобрать посчитанную string в NCjson
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -684,8 +721,6 @@ document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
 ```c
 OPTEXPORT int NCJparsen ( size_t len , const char * text , unsigned flags , NCjson * * jsonp )
 ```
-
-Разобрать посчитанную string в NCjson
 
 **Нативный результат:** `int`.
 
@@ -705,6 +740,8 @@ document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
 <a id="method-capi_09723d711859db97"></a>
 ## `NCJreclaim`
 
+Восстановить дерево JSON
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -714,8 +751,6 @@ document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
 ```c
 OPTEXPORT void NCJreclaim ( NCjson * json )
 ```
-
-Восстановить дерево JSON
 
 **Нативный результат:** `void`.
 
@@ -748,6 +783,8 @@ if: hasItem
 <a id="method-capi_efe9d103c1218070"></a>
 ## `NCJtotext`
 
+преобразовать object NCjson* в выходную string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -760,8 +797,6 @@ if: hasItem
 ```c
 OPTEXPORT const char * NCJtotext ( const NCjson * json , unsigned flags )
 ```
-
-преобразовать object NCjson* в выходную string
 
 **Нативный результат:** `const char *`.
 
@@ -781,6 +816,8 @@ document\json\netcdf\NCJtotext(input_json input_flags)
 <a id="method-capi_63f397ee83c8f1ab"></a>
 ## `NCJunparse`
 
+Unparser для преобразования object NCjson в текст в buffer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -794,8 +831,6 @@ document\json\netcdf\NCJtotext(input_json input_flags)
 ```c
 OPTEXPORT int NCJunparse ( const NCjson * json , unsigned flags , char * * textp )
 ```
-
-Unparser для преобразования object NCjson в текст в buffer
 
 **Нативный результат:** `int`.
 
@@ -815,6 +850,8 @@ document\json\netcdf\NCJunparse(input_json input_flags input_textp)
 <a id="method-capi_feeadc2aedcec297"></a>
 ## `NC_NOOP_inq_filter_avail`
 
+Не работает проверка доступности фильтра. Всегда возвращает NC_ENOFILTER.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -827,8 +864,6 @@ document\json\netcdf\NCJunparse(input_json input_flags input_textp)
 ```c
 EXTERNL int NC_NOOP_inq_filter_avail ( int ncid , unsigned id )
 ```
-
-Не работает проверка доступности фильтра. Всегда возвращает NC_ENOFILTER.
 
 **Результат:** ::NC_ENOFILTER Фильтр отсутствует.
 
@@ -848,6 +883,8 @@ document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
 <a id="method-capi_855542a0a7d4e68e"></a>
 ## `NC_NOOP_inq_var_filter_ids`
 
+Нет операции для запроса фильтра. Сообщает об отсутствии фильтров.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -862,8 +899,6 @@ document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
 ```c
 EXTERNL int NC_NOOP_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
 ```
-
-Нет операции для запроса фильтра. Сообщает об отсутствии фильтров.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -883,6 +918,8 @@ document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_n
 <a id="method-capi_1b166bce154036a1"></a>
 ## `NC_NOOP_inq_var_filter_info`
 
+Нет операций для запроса информации о фильтре. Всегда возвращает NC_ENOFILTER.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -898,8 +935,6 @@ document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_n
 ```c
 EXTERNL int NC_NOOP_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
 ```
-
-Нет операций для запроса информации о фильтре. Всегда возвращает NC_ENOFILTER.
 
 **Результат:** ::NC_ENOFILTER Фильтр не определен.
 
@@ -918,6 +953,8 @@ document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_
 
 <a id="method-capi_89dd6b64e108e650"></a>
 ## `NC_NOTNC3_get_varm`
+
+Эти function предназначены для уровней диспетчеризации, которые не хотят реализовывать устаревшие function varm. Они возвращают NC_ENOTNC3.
 
 ### Аргументы
 
@@ -938,10 +975,6 @@ document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_
 EXTERNL int NC_NOTNC3_get_varm ( int ncid , int varid , const size_t * start , const size_t * edges , const ptrdiff_t * stride , const ptrdiff_t * imapp , void * value0 , nc_type memtype )
 ```
 
-Эти function предназначены для уровней диспетчеризации, которые не хотят реализовывать устаревшие function varm. Они возвращают NC_ENOTNC3.
-
-Эта function делает что-либо только для файлов netcdf-3.
-
 **Результат:** ::NC_ENOTNC3 Не является файлом классического format netCDF.
 
 **Форма вызова [`NC_NOTNC3_get_varm`](../document.lm2#L73961):**
@@ -949,6 +982,13 @@ EXTERNL int NC_NOTNC3_get_varm ( int ncid , int varid , const size_t * start , c
 ```lm2
 document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function делает что-либо только для файлов netcdf-3.
+
+</details>
 
 **Реализация C:** [dnotnc3.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc3.c&lang=ru#line-28)
 
@@ -959,6 +999,8 @@ document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start inp
 
 <a id="method-capi_e4bdd0f8ad60c9ba"></a>
 ## `NC_NOTNC3_put_varm`
+
+Эта function делает что-либо только для файлов netcdf-3.
 
 ### Аргументы
 
@@ -978,8 +1020,6 @@ document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start inp
 ```c
 EXTERNL int NC_NOTNC3_put_varm ( int ncid , int varid , const size_t * start , const size_t * edges , const ptrdiff_t * stride , const ptrdiff_t * imapp , const void * value0 , nc_type memtype )
 ```
-
-Эта function делает что-либо только для файлов netcdf-3.
 
 **Результат:** ::NC_ENOTNC3 Не является файлом классического format netCDF.
 
@@ -1011,6 +1051,8 @@ int: matches observed = expected
 <a id="method-capi_c0529f17f8dc8680"></a>
 ## `NC_NOTNC4_def_compound`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1025,8 +1067,6 @@ int: matches observed = expected
 ```c
 EXTERNL int NC_NOTNC4_def_compound ( int , size_t , const char * , nc_type * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1046,6 +1086,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 i
 <a id="method-capi_e38cdd833fbfd494"></a>
 ## `NC_NOTNC4_def_enum`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1060,8 +1102,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 i
 ```c
 EXTERNL int NC_NOTNC4_def_enum ( int , nc_type , const char * , nc_type * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1081,6 +1121,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input
 <a id="method-capi_44b1de52e0b98cd2"></a>
 ## `NC_NOTNC4_def_grp`
 
+Не допускается для классической модели.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1094,8 +1136,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input
 ```c
 EXTERNL int NC_NOTNC4_def_grp ( int , const char * , int * )
 ```
-
-Не допускается для классической модели.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1115,6 +1155,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_cbdfc65f3d5e527c"></a>
 ## `NC_NOTNC4_def_opaque`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1129,8 +1171,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
 ```c
 EXTERNL int NC_NOTNC4_def_opaque ( int , size_t , const char * , nc_type * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1150,6 +1190,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 inp
 <a id="method-capi_f6e0e3f51e5678df"></a>
 ## `NC_NOTNC4_def_var_chunking`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1164,8 +1206,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 inp
 ```c
 EXTERNL int NC_NOTNC4_def_var_chunking ( int , int , int , const size_t * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1185,6 +1225,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_ar
 <a id="method-capi_72097f93d3f1d6c9"></a>
 ## `NC_NOTNC4_def_var_deflate`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1200,8 +1242,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_ar
 ```c
 EXTERNL int NC_NOTNC4_def_var_deflate ( int , int , int , int , int )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1221,6 +1261,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg
 <a id="method-capi_53ac984006016a4b"></a>
 ## `NC_NOTNC4_def_var_endian`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1234,8 +1276,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg
 ```c
 EXTERNL int NC_NOTNC4_def_var_endian ( int , int , int )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1255,6 +1295,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3
 <a id="method-capi_b7ad7bba2cd8b6f9"></a>
 ## `NC_NOTNC4_def_var_filter`
 
+Эти function предназначены для уровней диспетчеризации, которые не реализуют расширенную модель. Они возвращают NC_ENOTNC4.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1271,10 +1313,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3
 EXTERNL int NC_NOTNC4_def_var_filter ( int , int , unsigned int , size_t , const unsigned int * )
 ```
 
-Эти function предназначены для уровней диспетчеризации, которые не реализуют расширенную модель. Они возвращают NC_ENOTNC4.
-
-Не реализовано в некоторых таблицах диспетчеризации.
-
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки
 
 **Форма вызова [`NC_NOTNC4_def_var_filter`](../document.lm2#L76790):**
@@ -1282,6 +1320,13 @@ EXTERNL int NC_NOTNC4_def_var_filter ( int , int , unsigned int , size_t , const
 ```lm2
 document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Не реализовано в некоторых таблицах диспетчеризации.
+
+</details>
 
 **Реализация C:** [dnotnc4.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-70)
 
@@ -1292,6 +1337,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3
 
 <a id="method-capi_72b8729ee81e3a99"></a>
 ## `NC_NOTNC4_def_var_fletcher32`
+
+Не реализовано для таблицы отправки.
 
 ### Аргументы
 
@@ -1306,8 +1353,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3
 ```c
 EXTERNL int NC_NOTNC4_def_var_fletcher32 ( int , int , int )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1327,6 +1372,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_
 <a id="method-capi_4c844d6239b7445c"></a>
 ## `NC_NOTNC4_def_var_quantize`
 
+Не реализовано в некоторых таблицах диспетчеризации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1341,8 +1388,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_
 ```c
 EXTERNL int NC_NOTNC4_def_var_quantize ( int , int , int , int )
 ```
-
-Не реализовано в некоторых таблицах диспетчеризации.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки
 
@@ -1362,6 +1407,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_ar
 <a id="method-capi_52277822afabf028"></a>
 ## `NC_NOTNC4_def_vlen`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1376,8 +1423,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_ar
 ```c
 EXTERNL int NC_NOTNC4_def_vlen ( int , const char * , nc_type base_typeid , nc_type * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1397,6 +1442,8 @@ document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typei
 <a id="method-capi_dd43b7680f3ed37a"></a>
 ## `NC_NOTNC4_get_var_chunk_cache`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1412,8 +1459,6 @@ document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typei
 ```c
 EXTERNL int NC_NOTNC4_get_var_chunk_cache ( int , int , size_t * , size_t * , float * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1433,6 +1478,8 @@ document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input
 <a id="method-capi_e0c5f9110dca339a"></a>
 ## `NC_NOTNC4_get_vlen_element`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1448,8 +1495,6 @@ document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input
 ```c
 EXTERNL int NC_NOTNC4_get_vlen_element ( int , int , const void * , size_t * , void * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1481,6 +1526,8 @@ int: unsupported status = -111
 <a id="method-capi_3ec35f1c12418fed"></a>
 ## `NC_NOTNC4_inq_compound_field`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1500,8 +1547,6 @@ int: unsupported status = -111
 EXTERNL int NC_NOTNC4_inq_compound_field ( int , nc_type , int , char * , size_t * , nc_type * , int * , int * )
 ```
 
-Не реализовано для таблицы отправки.
-
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
 **Форма вызова [`NC_NOTNC4_inq_compound_field`](../document.lm2#L77214):**
@@ -1520,6 +1565,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_
 <a id="method-capi_ea5393407a92a016"></a>
 ## `NC_NOTNC4_inq_compound_fieldindex`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1534,8 +1581,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_
 ```c
 EXTERNL int NC_NOTNC4_inq_compound_fieldindex ( int , nc_type , const char * , int * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1555,6 +1600,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 i
 <a id="method-capi_af37fe006abf7a3c"></a>
 ## `NC_NOTNC4_inq_dimids`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1569,8 +1616,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 i
 ```c
 EXTERNL int NC_NOTNC4_inq_dimids ( int , int * , int * , int )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1590,6 +1635,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 inp
 <a id="method-capi_297595b3a5ff39cf"></a>
 ## `NC_NOTNC4_inq_enum_ident`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1604,8 +1651,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 inp
 ```c
 EXTERNL int NC_NOTNC4_inq_enum_ident ( int , nc_type , long long , char * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1625,6 +1670,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3
 <a id="method-capi_b856df72b2e345ec"></a>
 ## `NC_NOTNC4_inq_enum_member`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1640,8 +1687,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3
 ```c
 EXTERNL int NC_NOTNC4_inq_enum_member ( int , nc_type , int , char * , void * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1661,6 +1706,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg
 <a id="method-capi_05d74f994fee11ac"></a>
 ## `NC_NOTNC4_inq_grp_full_ncid`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1674,8 +1721,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg
 ```c
 EXTERNL int NC_NOTNC4_inq_grp_full_ncid ( int , const char * , int * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1695,6 +1740,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_a
 <a id="method-capi_aedc5d43267e906f"></a>
 ## `NC_NOTNC4_inq_grp_parent`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1707,8 +1754,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_a
 ```c
 EXTERNL int NC_NOTNC4_inq_grp_parent ( int , int * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1728,6 +1773,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
 <a id="method-capi_1f280f2b70f77a9d"></a>
 ## `NC_NOTNC4_inq_grpname`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1740,8 +1787,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
 ```c
 EXTERNL int NC_NOTNC4_inq_grpname ( int , char * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1761,6 +1806,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
 <a id="method-capi_f45c5427ba04ff01"></a>
 ## `NC_NOTNC4_inq_grpname_full`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1774,8 +1821,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
 ```c
 EXTERNL int NC_NOTNC4_inq_grpname_full ( int , size_t * , char * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1795,6 +1840,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_ar
 <a id="method-capi_7810f125bc9826db"></a>
 ## `NC_NOTNC4_inq_grps`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1808,8 +1855,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_ar
 ```c
 EXTERNL int NC_NOTNC4_inq_grps ( int , int * , int * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1829,6 +1874,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_2cc33b6dc1943f53"></a>
 ## `NC_NOTNC4_inq_ncid`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1842,8 +1889,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
 ```c
 EXTERNL int NC_NOTNC4_inq_ncid ( int , const char * , int * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1863,6 +1908,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_5c41036cbd5a3589"></a>
 ## `NC_NOTNC4_inq_typeid`
 
+Получите идентификатор type из имени.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1876,8 +1923,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
 ```c
 EXTERNL int NC_NOTNC4_inq_typeid ( int , const char * , nc_type * )
 ```
-
-Получите идентификатор type из имени.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1897,6 +1942,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_70f063beb029a845"></a>
 ## `NC_NOTNC4_inq_typeids`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1910,8 +1957,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
 ```c
 EXTERNL int NC_NOTNC4_inq_typeids ( int , int * , int * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1931,6 +1976,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_014567aa24d74df8"></a>
 ## `NC_NOTNC4_inq_user_type`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1948,8 +1995,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
 ```c
 EXTERNL int NC_NOTNC4_inq_user_type ( int , nc_type , char * , size_t * , nc_type * , size_t * , int * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -1969,6 +2014,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 
 <a id="method-capi_f0a90662feade137"></a>
 ## `NC_NOTNC4_inq_var_filter_ids`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1983,8 +2030,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 
 ```c
 EXTERNL int NC_NOTNC4_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не файл netCDF-4 .
 
@@ -2004,6 +2049,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input
 <a id="method-capi_7121ac3c167f796c"></a>
 ## `NC_NOTNC4_inq_var_filter_info`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2019,8 +2066,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input
 ```c
 EXTERNL int NC_NOTNC4_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не файл netCDF-4 .
 
@@ -2040,6 +2085,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid inpu
 <a id="method-capi_44e006f847da6eb3"></a>
 ## `NC_NOTNC4_inq_var_quantize`
 
+Не реализовано в некоторых таблицах диспетчеризации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2054,8 +2101,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid inpu
 ```c
 EXTERNL int NC_NOTNC4_inq_var_quantize ( int , int , int * , int * )
 ```
-
-Не реализовано в некоторых таблицах диспетчеризации.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки
 
@@ -2075,6 +2120,8 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_ar
 <a id="method-capi_869a5ee4046bb2bc"></a>
 ## `NC_NOTNC4_inq_varids`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2088,8 +2135,6 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_ar
 ```c
 EXTERNL int NC_NOTNC4_inq_varids ( int , int * , int * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -2145,6 +2190,8 @@ document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 inp
 <a id="method-capi_1f5fa5bd082cc381"></a>
 ## `NC_NOTNC4_insert_compound`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2160,8 +2207,6 @@ document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 inp
 ```c
 EXTERNL int NC_NOTNC4_insert_compound ( int , nc_type , const char * , size_t , nc_type )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -2181,6 +2226,8 @@ document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg
 <a id="method-capi_904759afdb0b14f5"></a>
 ## `NC_NOTNC4_insert_enum`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2195,8 +2242,6 @@ document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg
 ```c
 EXTERNL int NC_NOTNC4_insert_enum ( int , nc_type , const char * , const void * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -2216,6 +2261,8 @@ document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 in
 <a id="method-capi_75c2c788e1ed3430"></a>
 ## `NC_NOTNC4_put_vlen_element`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2231,8 +2278,6 @@ document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 in
 ```c
 EXTERNL int NC_NOTNC4_put_vlen_element ( int , int , void * , size_t , const void * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не файл netCDF-4 .
 
@@ -2252,6 +2297,8 @@ document\netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_ar
 <a id="method-capi_480f0ae1e09540e4"></a>
 ## `NC_NOTNC4_rename_grp`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2264,8 +2311,6 @@ document\netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_ar
 ```c
 EXTERNL int NC_NOTNC4_rename_grp ( int , const char * )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -2285,6 +2330,8 @@ document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
 <a id="method-capi_653cf386f607aa5f"></a>
 ## `NC_NOTNC4_set_var_chunk_cache`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2300,8 +2347,6 @@ document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
 ```c
 EXTERNL int NC_NOTNC4_set_var_chunk_cache ( int , int , size_t , size_t , float )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -2321,6 +2366,8 @@ document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input
 <a id="method-capi_1239948be6926fa9"></a>
 ## `NC_NOTNC4_var_par_access`
 
+Не реализовано для таблицы отправки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2334,8 +2381,6 @@ document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input
 ```c
 EXTERNL int NC_NOTNC4_var_par_access ( int , int , int )
 ```
-
-Не реализовано для таблицы отправки.
 
 **Результат:** ::NC_ENOTNC4 Не реализовано для таблицы отправки.
 
@@ -2355,6 +2400,8 @@ document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3
 <a id="method-capi_9d3ee5b5091df00f"></a>
 ## `NC_RO__enddef`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2370,8 +2417,6 @@ document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3
 ```c
 EXTERNL int NC_RO__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v_minfree , size_t r_align )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2390,6 +2435,8 @@ document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align in
 
 <a id="method-capi_76348b0f03daed75"></a>
 ## `NC_RO_create`
+
+Уровни диспетчеризации, доступные read-only, могут использовать эти function для возврата NC_EPERM при всех попытках изменить файл.
 
 ### Аргументы
 
@@ -2410,10 +2457,6 @@ document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align in
 EXTERNL int NC_RO_create ( const char * path , int cmode , size_t initialsz , int basepe , size_t * chunksizehintp , void * parameters , const NC_Dispatch * , int )
 ```
 
-Уровни диспетчеризации, доступные read-only, могут использовать эти function для возврата NC_EPERM при всех попытках изменить файл.
-
-Запрещен доступ read-only.
-
 **Результат:** ::NC_EPERM Невозможно создавать файлы.
 
 **Форма вызова [`NC_RO_create`](../document.lm2#L71076):**
@@ -2421,6 +2464,13 @@ EXTERNL int NC_RO_create ( const char * path , int cmode , size_t initialsz , in
 ```lm2
 document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Запрещен доступ read-only.
+
+</details>
 
 **Реализация C:** [dreadonly.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-254)
 
@@ -2431,6 +2481,8 @@ document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input
 
 <a id="method-capi_9447a924fe72ca1d"></a>
 ## `NC_RO_def_dim`
+
+Запрещен доступ read-only.
 
 ### Аргументы
 
@@ -2446,8 +2498,6 @@ document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input
 ```c
 EXTERNL int NC_RO_def_dim ( int ncid , const char * name , size_t len , int * idp )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2467,6 +2517,8 @@ document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
 <a id="method-capi_a9ce9e32baddc26f"></a>
 ## `NC_RO_def_var`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2483,8 +2535,6 @@ document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
 ```c
 EXTERNL int NC_RO_def_var ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp , int * varidp )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2504,6 +2554,8 @@ document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndi
 <a id="method-capi_349173e1120e5b38"></a>
 ## `NC_RO_def_var_fill`
 
+Доступ к классической модели запрещен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2518,8 +2570,6 @@ document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndi
 ```c
 EXTERNL int NC_RO_def_var_fill ( int , int , int , const void * )
 ```
-
-Доступ к классической модели запрещен.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2539,6 +2589,8 @@ document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input
 <a id="method-capi_5e6c2d94647a7e11"></a>
 ## `NC_RO_del_att`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2552,8 +2604,6 @@ document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input
 ```c
 EXTERNL int NC_RO_del_att ( int ncid , int varid , const char * )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2573,6 +2623,8 @@ document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
 <a id="method-capi_959176b3a72a5430"></a>
 ## `NC_RO_put_att`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2590,8 +2642,6 @@ document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
 ```c
 EXTERNL int NC_RO_put_att ( int ncid , int varid , const char * name , nc_type datatype , size_t len , const void * value , nc_type )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2646,6 +2696,8 @@ document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_c
 <a id="method-capi_9a52372ebf3f8af0"></a>
 ## `NC_RO_redef`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2657,8 +2709,6 @@ document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_c
 ```c
 EXTERNL int NC_RO_redef ( int ncid )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2678,6 +2728,8 @@ document\netcdf\netcdf\NC_RO_redef(input_ncid)
 <a id="method-capi_4e6bf0e50a261b9a"></a>
 ## `NC_RO_rename_att`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2692,8 +2744,6 @@ document\netcdf\netcdf\NC_RO_redef(input_ncid)
 ```c
 EXTERNL int NC_RO_rename_att ( int ncid , int varid , const char * name , const char * newname )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2713,6 +2763,8 @@ document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_
 <a id="method-capi_507b30d7d43f08ce"></a>
 ## `NC_RO_rename_dim`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2726,8 +2778,6 @@ document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_
 ```c
 EXTERNL int NC_RO_rename_dim ( int ncid , int dimid , const char * name )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2747,6 +2797,8 @@ document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
 <a id="method-capi_7eb0ebe92b787783"></a>
 ## `NC_RO_rename_var`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2760,8 +2812,6 @@ document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
 ```c
 EXTERNL int NC_RO_rename_var ( int ncid , int varid , const char * name )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2781,6 +2831,8 @@ document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
 <a id="method-capi_358e8a32148ae5e7"></a>
 ## `NC_RO_set_fill`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2794,8 +2846,6 @@ document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
 ```c
 EXTERNL int NC_RO_set_fill ( int ncid , int fillmode , int * old_modep )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2815,6 +2865,8 @@ document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
 <a id="method-capi_887618405f44f786"></a>
 ## `NC_RO_sync`
 
+Запрещен доступ read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2826,8 +2878,6 @@ document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
 ```c
 EXTERNL int NC_RO_sync ( int ncid )
 ```
-
-Запрещен доступ read-only.
 
 **Результат:** ::NC_EPERM Не разрешено.
 
@@ -2859,6 +2909,8 @@ int: matches observed = expected
 <a id="method-capi_3f15c36ca4a938b3"></a>
 ## `nc__create`
 
+Создайте файл netCDF с некоторыми дополнительными parameter, управляющими классическим кэшированием файлов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2875,10 +2927,6 @@ int: matches observed = expected
 EXTERNL int nc__create ( const char * path , int cmode , size_t initialsz , size_t * chunksizehintp , int * ncidp )
 ```
 
-Создайте файл netCDF с некоторыми дополнительными parameter, управляющими классическим кэшированием файлов.
-
-Как и nc_create(), эта function создает файл netCDF.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_ENOMEM Недостаточно memory в системе.
 ::NC_EHDFERR HDF5 error (только для файлов netCDF-4 ).
@@ -2888,8 +2936,6 @@ EXTERNL int nc__create ( const char * path , int cmode , size_t initialsz , size
 <h1>Примеры</h1>
 
 В этом примере мы создаем dataset netCDF с именем foo_large.nc; мы хотим, чтобы dataset создавался в текущем каталоге только в том случае, если dataset с таким именем еще не существует. Мы также указываем размер буфера и начальный размер файла.
-
-Примечание. Эта function использует те же коды возврата, что и function nc_create().
 
 **Пример из документации:**
 
@@ -2912,6 +2958,15 @@ bufrsize = 1024;
 document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Как и nc_create(), эта function создает файл netCDF.
+
+Примечание. Эта function использует те же коды возврата, что и function nc_create().
+
+</details>
+
 **Реализация C:** [dfile.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-500)
 
 Источник: [dfile.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L433) · [netcdf.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L649)
@@ -2921,6 +2976,8 @@ document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_c
 
 <a id="method-capi_eaf33541d77a35cb"></a>
 ## `nc__create_mp`
+
+Следующие function были написаны для поддержки старых систем Cray. Современные системы HPC больше не используют эти function, а вместо этого используют function nc_open_par()/nc_create_par() . Эти function сохранены для обеспечения обратной совместимости. Эти function работают так, как заявлено, но вы можете использовать только "processor element" 0..
 
 ### Аргументы
 
@@ -2939,19 +2996,22 @@ document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_c
 EXTERNL int nc__create_mp ( const char * path , int cmode , size_t initialsz , int basepe , size_t * chunksizehintp , int * ncidp )
 ```
 
-Следующие function были написаны для поддержки старых систем Cray. Современные системы HPC больше не используют эти function, а вместо этого используют function nc_open_par()/nc_create_par() . Эти function сохранены для обеспечения обратной совместимости. Эти function работают так, как заявлено, но вы можете использовать только "processor element" 0..
-
-Создайте файл со специальными (устаревшими) настройками Cray.
-
 **Результат:** ::NC_NOERR Нет ошибок.
-
-устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости. Вместо этого используйте nc_create().
 
 **Форма вызова [`nc__create_mp`](../document.lm2#L71100):**
 
 ```lm2
 document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте файл со специальными (устаревшими) настройками Cray.
+
+устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости. Вместо этого используйте nc_create().
+
+</details>
 
 **Реализация C:** [dfile.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-573)
 
@@ -2962,6 +3022,8 @@ document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz inpu
 
 <a id="method-capi_6c066dc0d275b99a"></a>
 ## `nc__enddef`
+
+Это когда-нибудь используется? Преобразование в форму parameter
 
 ### Аргументы
 
@@ -2978,8 +3040,6 @@ document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz inpu
 ```c
 EXTERNL int nc__enddef ( int ncid , size_t h_minfree , size_t v_align , size_t v_minfree , size_t r_align )
 ```
-
-Это когда-нибудь используется? Преобразование в форму parameter
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -3052,6 +3112,8 @@ document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input
 <a id="method-capi_362da34bf8e407c2"></a>
 ## `nc__open_mp`
 
+Откройте файл netCDF с дополнительными parameter для Cray.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3068,17 +3130,20 @@ document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input
 EXTERNL int nc__open_mp ( const char * path , int mode , int basepe , size_t * chunksizehintp , int * ncidp )
 ```
 
-Откройте файл netCDF с дополнительными parameter для Cray.
-
 **Результат:** ::NC_NOERR
-
-устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости. Вместо этого используйте nc_open().
 
 **Форма вызова [`nc__open_mp`](../document.lm2#L70899):**
 
 ```lm2
 document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости. Вместо этого используйте nc_open().
+
+</details>
 
 **Реализация C:** [dfile.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-904)
 
@@ -3229,6 +3294,8 @@ document\netcdf\netcdf\nc_close(input_ncid)
 <a id="method-capi_d08bc35e06f48d4e"></a>
 ## `nc_close_memio`
 
+Закройте файл memory и верните окончательное состояние memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3241,8 +3308,6 @@ document\netcdf\netcdf\nc_close(input_ncid)
 ```c
 EXTERNL int nc_close_memio ( int ncid , NC_memio * info )
 ```
-
-Закройте файл memory и верните окончательное состояние memory.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -3291,6 +3356,8 @@ document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
 <a id="method-capi_432dc4b2bdbb89f9"></a>
 ## `nc_copy_att`
 
+Скопируйте атрибут из одного открытого файла в другой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3307,12 +3374,6 @@ document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
 EXTERNL int nc_copy_att ( int ncid_in , int varid_in , const char * name , int ncid_out , int varid_out )
 ```
 
-Скопируйте атрибут из одного открытого файла в другой.
-
-Особая задача программирования: эта function должна работать, даже если один из других файлов является файлом netcdf версии 1.0 (т. е. не HDF5). Поэтому используйте только function netcdf api верхнего уровня.
-
-Из документации netcdf-3: Выходной dataset netCDF должен находиться в режиме определения, если копируемый атрибут еще не существует для целевой переменной или если это приведет к увеличению существующего целевого атрибута.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 
 **Форма вызова [`nc_copy_att`](../document.lm2#L71850):**
@@ -3320,6 +3381,15 @@ EXTERNL int nc_copy_att ( int ncid_in , int varid_in , const char * name , int n
 ```lm2
 document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Особая задача программирования: эта function должна работать, даже если один из других файлов является файлом netcdf версии 1.0 (т. е. не HDF5). Поэтому используйте только function netcdf api верхнего уровня.
+
+Из документации netcdf-3: Выходной dataset netCDF должен находиться в режиме определения, если копируемый атрибут еще не существует для целевой переменной или если это приведет к увеличению существующего целевого атрибута.
+
+</details>
 
 **Реализация C:** [dcopy.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=ru#line-587)
 
@@ -3330,6 +3400,8 @@ document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input
 
 <a id="method-capi_478c57de784adbac"></a>
 ## `nc_copy_data`
+
+Копировать вектор instance произвольного type. Это рекурсивно обходит instance верхнего уровня для копирования любых вложенных данных, таких как vlen, string и т. д.
 
 ### Аргументы
 
@@ -3347,13 +3419,6 @@ document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input
 EXTERNL int nc_copy_data ( int ncid , nc_type xtypeid , const void * memory , size_t count , void * copy )
 ```
 
-Копировать вектор instance произвольного type. Это рекурсивно обходит instance верхнего уровня для копирования любых вложенных данных, таких как vlen, string и т. д.
-
-Предполагается, что ему передан pointer для подсчета instance xtype.
-предупреждение: nc_copy_data не копирует memory верхнего уровня, но предполагает, что был передан блок подходящего размера. Однако nc_copy_data_all выделяет копию memory верхнего уровня.
-
-Должно работать для любого format netcdf.
-
 **Результат:** error code
 
 **Форма вызова [`nc_copy_data`](../document.lm2#L77087):**
@@ -3361,6 +3426,16 @@ EXTERNL int nc_copy_data ( int ncid , nc_type xtypeid , const void * memory , si
 ```lm2
 document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Предполагается, что ему передан pointer для подсчета instance xtype.
+предупреждение: nc_copy_data не копирует memory верхнего уровня, но предполагает, что был передан блок подходящего размера. Однако nc_copy_data_all выделяет копию memory верхнего уровня.
+
+Должно работать для любого format netcdf.
+
+</details>
 
 **Реализация C:** [dinstance.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-184)
 
@@ -3406,6 +3481,8 @@ document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory in
 <a id="method-capi_d82a0b4864b355a5"></a>
 ## `nc_copy_var`
 
+Это скопирует переменную, которая представляет собой array примитивного type, и ее атрибуты из одного файла в другой, при условии, что измерения в выходном файле уже определены и имеют одинаковые dimension IDs и длину. Однако это не работает для копирования переменных netCDF-4  строкового type или пользовательского type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3420,14 +3497,6 @@ document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory in
 EXTERNL int nc_copy_var ( int ncid_in , int varid , int ncid_out )
 ```
 
-Это скопирует переменную, которая представляет собой array примитивного type, и ее атрибуты из одного файла в другой, при условии, что измерения в выходном файле уже определены и имеют одинаковые dimension IDs и длину. Однако это не работает для копирования переменных netCDF-4  строкового type или пользовательского type.
-
-Эта function работает, даже если файлы имеют разные format (например, один netcdf classic, другой netcdf-4).
-
-Если вы копируете в файл классической модели из файла netcdf-4, вы должны копировать переменную одного из шести type классической модели, и аналогично для атрибутов.
-
-Для больших файлов netCDF-3  это может быть очень неэффективным способом копирования данных из одного файла в другой, поскольку добавление новой переменной в целевой файл может потребовать больше места в заголовке и, таким образом, привести к перемещению данных для других переменных в целевом файле. Это не проблема для файлов netCDF-4 , которые поддерживают эффективное добавление переменных без перемещения данных для других переменных.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 
 **Форма вызова [`nc_copy_var`](../document.lm2#L70521):**
@@ -3435,6 +3504,17 @@ EXTERNL int nc_copy_var ( int ncid_in , int varid , int ncid_out )
 ```lm2
 document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function работает, даже если файлы имеют разные format (например, один netcdf classic, другой netcdf-4).
+
+Если вы копируете в файл классической модели из файла netcdf-4, вы должны копировать переменную одного из шести type классической модели, и аналогично для атрибутов.
+
+Для больших файлов netCDF-3  это может быть очень неэффективным способом копирования данных из одного файла в другой, поскольку добавление новой переменной в целевой файл может потребовать больше места в заголовке и, таким образом, привести к перемещению данных для других переменных в целевом файле. Это не проблема для файлов netCDF-4 , которые поддерживают эффективное добавление переменных без перемещения данных для других переменных.
+
+</details>
 
 **Реализация C:** [dcopy.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=ru#line-282)
 
@@ -3469,24 +3549,6 @@ EXTERNL int nc_create ( const char * path , int cmode , int * ncidp )
 ::NC_EFILEMETA Ошибка записи метаданных уровня файла netCDF-4  в файле HDF5. (Только для файлов netCDF-4 ).
 ::NC_EDISKLESS, если при создании файла в memory произошла ошибка.
 
-Примечание. При создании файла netCDF-4 file HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
-
-<h1>Примеры</h1>
-
-В этом примере мы создаем dataset netCDF с именем foo.nc; мы хотим, чтобы dataset создавался в текущем каталоге только в том случае, если dataset с таким именем еще не существует:
-
-В этом примере мы создаем dataset netCDF с именем foo_large.nc. Он будет иметь format битового offset 64.
-
-В этом примере мы создаем dataset netCDF с именем foo_HDF5.nc. Он будет в format HDF5.
-
-В этом примере мы создаем dataset netCDF с именем foo_HDF5_classic.nc. Он будет в format HDF5, но не позволит использовать какие-либо расширенные функции netCDF-4 . То есть он будет соответствовать классической модели данных netCDF-3 .
-
-В этом примере мы создаем в memory классический dataset netCDF с именем diskless.nc, содержимое которого будет потеряно при вызове nc_close().
-
-В этом примере мы создаем в memory классический dataset netCDF с именем diskless.nc и указываем, что он должен быть постоянным в файле с именем diskless.nc при вызове nc_close().
-
-Вариант nc_create(), nc__create() ( (обратите внимание на подчеркивание double) позволяет пользователям указывать два parameter настройки для создаваемого файла.
-
 **Пример из документации:**
 
 ```c
@@ -3516,6 +3578,29 @@ EXTERNL int nc_create ( const char * path , int cmode , int * ncidp )
 ```lm2
 document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. При создании файла netCDF-4 file HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
+
+<h1>Примеры</h1>
+
+В этом примере мы создаем dataset netCDF с именем foo.nc; мы хотим, чтобы dataset создавался в текущем каталоге только в том случае, если dataset с таким именем еще не существует:
+
+В этом примере мы создаем dataset netCDF с именем foo_large.nc. Он будет иметь format битового offset 64.
+
+В этом примере мы создаем dataset netCDF с именем foo_HDF5.nc. Он будет в format HDF5.
+
+В этом примере мы создаем dataset netCDF с именем foo_HDF5_classic.nc. Он будет в format HDF5, но не позволит использовать какие-либо расширенные функции netCDF-4 . То есть он будет соответствовать классической модели данных netCDF-3 .
+
+В этом примере мы создаем в memory классический dataset netCDF с именем diskless.nc, содержимое которого будет потеряно при вызове nc_close().
+
+В этом примере мы создаем в memory классический dataset netCDF с именем diskless.nc и указываем, что он должен быть постоянным в файле с именем diskless.nc при вызове nc_close().
+
+Вариант nc_create(), nc__create() ( (обратите внимание на подчеркивание double) позволяет пользователям указывать два parameter настройки для создаваемого файла.
+
+</details>
 
 **Реализация C:** [dfile.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-428)
 
@@ -3584,6 +3669,8 @@ document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize inp
 <a id="method-capi_1308e124b309749a"></a>
 ## `nc_create_par`
 
+Создайте файл и включите параллельный ввод-вывод.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3600,21 +3687,6 @@ document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize inp
 EXTERNL int nc_create_par ( const char * path , int cmode , MPI_Comm comm , MPI_Info info , int * ncidp )
 ```
 
-Создайте файл и включите параллельный ввод-вывод.
-
-Создайте файл netCDF для параллельного ввода-вывода.
-
-Эта function создает новый файл netCDF для параллельного доступа к вводу-выводу.
-
-Доступ к параллельному вводу-выводу доступен только в сборках библиотек, поддерживающих параллельный ввод-вывод. Для поддержки параллельного ввода-вывода netCDF должен быть собран с netCDF-4 enabled (настройте параметры --enable-netcdf-4 и --enable-parallel4) и с библиотекой HDF5, поддерживающей параллельный ввод-вывод, или с поддержкой библиотеки PnetCDF через параметр --enable-pnetcdf.
-Эта function является коллективной, т.е. должна вызываться всеми процессами MPI, определенными в коммуникаторе MPI, argument comm. Кроме того, значения argument этой function должны быть одинаковыми для всех процессов MPI.
-
-См. nc_create() для более полного обсуждения создания файлов.
-
-nc_create_par_example Пример
-
-В этом примере из nc_test4/tst_parallel.c создается файл для параллельного ввода-вывода.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_ENOPAR Библиотека не была построена с функциями параллельного ввода-вывода.
 ::NC_EPERM: попытка создать файл netCDF в каталоге, где у вас нет разрешения на создание файлов.
@@ -3624,8 +3696,6 @@ nc_create_par_example Пример
 ::NC_ENOMEM Недостаточно memory в системе.
 ::NC_EHDFERR HDF5 error (только файлы netCDF-4 ).
 ::NC_EFILEMETA Ошибка записи метаданных уровня файла netCDF-4  в файле HDF5. (Только для файлов netCDF-4 ).
-
-Примечание. При открытии файла netCDF-4 файла HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
 
 **Пример из документации:**
 
@@ -3665,6 +3735,26 @@ nc_create_par_example Пример
 document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте файл netCDF для параллельного ввода-вывода.
+
+Эта function создает новый файл netCDF для параллельного доступа к вводу-выводу.
+
+Доступ к параллельному вводу-выводу доступен только в сборках библиотек, поддерживающих параллельный ввод-вывод. Для поддержки параллельного ввода-вывода netCDF должен быть собран с netCDF-4 enabled (настройте параметры --enable-netcdf-4 и --enable-parallel4) и с библиотекой HDF5, поддерживающей параллельный ввод-вывод, или с поддержкой библиотеки PnetCDF через параметр --enable-pnetcdf.
+Эта function является коллективной, т.е. должна вызываться всеми процессами MPI, определенными в коммуникаторе MPI, argument comm. Кроме того, значения argument этой function должны быть одинаковыми для всех процессов MPI.
+
+См. nc_create() для более полного обсуждения создания файлов.
+
+nc_create_par_example Пример
+
+В этом примере из nc_test4/tst_parallel.c создается файл для параллельного ввода-вывода.
+
+Примечание. При открытии файла netCDF-4 файла HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
+
+</details>
+
 **Реализация C:** [dparallel.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-100)
 
 Источник: [dparallel.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L14) · [netcdf_par.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L34) · [netcdf_par.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L36)
@@ -3674,6 +3764,8 @@ document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_inf
 
 <a id="method-capi_3b49cefdf0a58c00"></a>
 ## `nc_create_par_fortran`
+
+Создайте файл netCDF для параллельного доступа из Fortran API.
 
 ### Аргументы
 
@@ -3691,10 +3783,6 @@ document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_inf
 EXTERNL int nc_create_par_fortran ( const char * path , int cmode , int comm , int info , int * ncidp )
 ```
 
-Создайте файл netCDF для параллельного доступа из Fortran API.
-
-Эта function вызывает nc_create_par() после преобразования связи и информации MPI из Фортрана в C, если это необходимо.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_ENOPAR Библиотека не была построена с функциями параллельного ввода-вывода.
 ::NC_EPERM: попытка создать файл netCDF в каталоге, где у вас нет разрешения на создание файлов.
@@ -3710,6 +3798,13 @@ EXTERNL int nc_create_par_fortran ( const char * path , int cmode , int comm , i
 document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function вызывает nc_create_par() после преобразования связи и информации MPI из Фортрана в C, если это необходимо.
+
+</details>
+
 **Реализация C:** [dparallel.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-438)
 
 Источник: [dparallel.c:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L399) · [netcdf_par.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L50)
@@ -3719,6 +3814,8 @@ document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm i
 
 <a id="method-capi_fb1b34b00856f485"></a>
 ## `nc_def_compound`
+
+Создайте составной type.
 
 ### Аргументы
 
@@ -3734,10 +3831,6 @@ document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm i
 ```c
 EXTERNL int nc_def_compound ( int ncid , size_t size , const char * name , nc_type * typeidp )
 ```
-
-Создайте составной type.
-
-nc_def_compound_example Пример
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -3779,6 +3872,13 @@ if (nc_close(ncid)) ERR;
 document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+nc_def_compound_example Пример
+
+</details>
+
 **Реализация C:** [dcompound.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-63)
 
 Источник: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L14) · [netcdf.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L730) · [netcdf.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L732)
@@ -3788,6 +3888,8 @@ document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_ty
 
 <a id="method-capi_8e5e7d16ab9e1475"></a>
 ## `nc_def_dim`
+
+Начать _dim
 
 ### Аргументы
 
@@ -3803,14 +3905,6 @@ document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_ty
 ```c
 EXTERNL int nc_def_dim ( int ncid , const char * name , size_t len , int * idp )
 ```
-
-Начать _dim
-
-Определите новое измерение. function nc_def_dim() добавляет новое измерение к открытому dataset netCDF в режиме определения. Он возвращает (в качестве argument) измерение ID, учитывая имя измерения netCDF ID,  и длину измерения. Для каждого классического dataset или dataset с битовым offset 64 netCDF может быть определено не более одного измерения неограниченной длины, называемого измерением record. dataset NetCDF-4 могут иметь несколько неограниченных измерений.
-
-nc_def_dim_example Пример
-
-Вот пример использования nc_def_dim() для создания измерения с именем lat длиной 18 и неограниченного измерения с именем Rec в новом dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недопустимое имя ID.
@@ -3844,6 +3938,17 @@ nc_def_dim_example Пример
 document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Определите новое измерение. function nc_def_dim() добавляет новое измерение к открытому dataset netCDF в режиме определения. Он возвращает (в качестве argument) измерение ID, учитывая имя измерения netCDF ID,  и длину измерения. Для каждого классического dataset или dataset с битовым offset 64 netCDF может быть определено не более одного измерения неограниченной длины, называемого измерением record. dataset NetCDF-4 могут иметь несколько неограниченных измерений.
+
+nc_def_dim_example Пример
+
+Вот пример использования nc_def_dim() для создания измерения с именем lat длиной 18 и неограниченного измерения с именем Rec в новом dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [ddim.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-121)
 
 Источник: [ddim.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L67) · [netcdf.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1095) · [netcdf.h:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1098)
@@ -3853,6 +3958,8 @@ document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
 
 <a id="method-capi_7fb5e3d705f4c8e8"></a>
 ## `nc_def_enum`
+
+Создайте type перечисления. Укажите базовый type и имя. На данный момент в качестве базовых type принимаются только целые числа.
 
 ### Аргументы
 
@@ -3868,8 +3975,6 @@ document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
 ```c
 EXTERNL int nc_def_enum ( int ncid , nc_type base_typeid , const char * name , nc_type * typeidp )
 ```
-
-Создайте type перечисления. Укажите базовый type и имя. На данный момент в качестве базовых type принимаются только целые числа.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -3898,6 +4003,8 @@ document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input
 <a id="method-capi_b7baa4439793bca6"></a>
 ## `nc_def_grp`
 
+Создайте группу. его ncid возвращается в pointer new_ncid.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3911,12 +4018,6 @@ document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input
 ```c
 EXTERNL int nc_def_grp ( int parent_ncid , const char * name , int * new_ncid )
 ```
-
-Создайте группу. его ncid возвращается в pointer new_ncid.
-
-nc_def_grp_example Пример
-
-Вот пример использования nc_def_grp() для создания новой группы и определения в ней переменной.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_ENOTNC4 Это не файл netCDF-4 .
@@ -3949,6 +4050,15 @@ nc_def_grp_example Пример
 document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+nc_def_grp_example Пример
+
+Вот пример использования nc_def_grp() для создания новой группы и определения в ней переменной.
+
+</details>
+
 **Реализация C:** [dgroup.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-296)
 
 Источник: [dgroup.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L253) · [netcdf.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L720) · [netcdf.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L722)
@@ -3958,6 +4068,8 @@ document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
 
 <a id="method-capi_69e2a39e28bf605e"></a>
 ## `nc_def_opaque`
+
+Создайте непрозрачный type. Укажите размер и имя.
 
 ### Аргументы
 
@@ -3973,8 +4085,6 @@ document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
 ```c
 EXTERNL int nc_def_opaque ( int ncid , size_t size , const char * name , nc_type * xtypep )
 ```
-
-Создайте непрозрачный type. Укажите размер и имя.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -4003,6 +4113,8 @@ document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtyp
 <a id="method-capi_4419b7bcba0a89ef"></a>
 ## `nc_def_user_format`
 
+Добавьте обработку пользовательского format.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4017,23 +4129,26 @@ document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtyp
 EXTERNL int nc_def_user_format ( int mode_flag , NC_Dispatch * dispatch_table , char * magic_number )
 ```
 
-Добавьте обработку пользовательского format.
-
-Пользовательские format позволяют пользователям писать библиотеки, которые могут читать их собственный format, как если бы это был netCDF. Это позволяет существующим кодам netCDF работать с format данных, отличными от netCDF.
-
-Пользовательские format работают путем указания таблицы отправки netCDF. Таблица диспетчеризации представляет собой структуру (в основном) function pointer C. Он содержит pointer на ключевые function netCDF
-API. . Как только эти function предоставлены и указана таблица диспетчеризации, библиотека netcdf-c может читать любой format.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Неверный ввод.
-
-Примечание. В отличие от общедоступной версии netCDF API, , таблица диспетчеризации может не иметь обратной совместимости между выпусками netCDF. Вместо этого он содержит номер версии отправки. Если этот номер неверен (т.е. не соответствует текущей версии таблицы диспетчеризации), то будет возвращен ::NC_EINVAL.
 
 **Форма вызова [`nc_def_user_format`](../document.lm2#L77648):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Пользовательские format позволяют пользователям писать библиотеки, которые могут читать их собственный format, как если бы это был netCDF. Это позволяет существующим кодам netCDF работать с format данных, отличными от netCDF.
+
+Пользовательские format работают путем указания таблицы отправки netCDF. Таблица диспетчеризации представляет собой структуру (в основном) function pointer C. Он содержит pointer на ключевые function netCDF
+API. . Как только эти function предоставлены и указана таблица диспетчеризации, библиотека netcdf-c может читать любой format.
+
+Примечание. В отличие от общедоступной версии netCDF API, , таблица диспетчеризации может не иметь обратной совместимости между выпусками netCDF. Вместо этого он содержит номер версии отправки. Если этот номер неверен (т.е. не соответствует текущей версии таблицы диспетчеризации), то будет возвращен ::NC_EINVAL.
+
+</details>
 
 **Реализация C:** [dfile.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-166)
 
@@ -4044,6 +4159,8 @@ document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table i
 
 <a id="method-capi_d37cf70c99e74823"></a>
 ## `nc_def_var`
+
+Начать _var
 
 ### Аргументы
 
@@ -4061,18 +4178,6 @@ document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table i
 ```c
 EXTERNL int nc_def_var ( int ncid , const char * name , nc_type xtype , int ndims , const int * dimidsp , int * varidp )
 ```
-
-Начать _var
-
-Определите новую переменную.
-
-Эта function добавляет новую переменную в открытый dataset или группу netCDF.
-Он возвращает (в качестве argument) переменную ID, учитывая имя переменной netCDF ID,
-, type переменной, количество измерений и список идентификаторов измерений.
-
-nc_def_var_example Пример
-
-Вот пример использования nc_def_var для создания переменной с именем rh type double с тремя измерениями, временем, широтой и долготой в новом dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -4120,6 +4225,21 @@ nc_def_var_example Пример
 document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Определите новую переменную.
+
+Эта function добавляет новую переменную в открытый dataset или группу netCDF.
+Он возвращает (в качестве argument) переменную ID, учитывая имя переменной netCDF ID,
+, type переменной, количество измерений и список идентификаторов измерений.
+
+nc_def_var_example Пример
+
+Вот пример использования nc_def_var для создания переменной с именем rh type double с тремя измерениями, временем, широтой и долготой в новом dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [dvar.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-216)
 
 Источник: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L141) · [netcdf.h:1239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1239) · [netcdf.h:1242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1242)
@@ -4129,6 +4249,8 @@ document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims 
 
 <a id="method-capi_b09f7ce46d6e96a3"></a>
 ## `nc_def_var_blosc`
+
+Включите blosc для переменной.
 
 ### Аргументы
 
@@ -4147,17 +4269,20 @@ document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims 
 EXTERNL int nc_def_var_blosc ( int ncid , int varid , unsigned subcompressor , unsigned level , unsigned blocksize , unsigned addshuffle )
 ```
 
-Включите blosc для переменной.
-
 **Результат:** 0 в случае успеха, в противном случае — error code.
-
-с: 4.9.0
 
 **Форма вызова [`nc_def_var_blosc`](../document.lm2#L76831):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+с: 4.9.0
+
+</details>
 
 **Реализация C:** [dfilter.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-390)
 
@@ -4168,6 +4293,8 @@ document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompress
 
 <a id="method-capi_9ead0530927b2205"></a>
 ## `nc_def_var_bzip2`
+
+function доступа к стандартизированным фильтрам
 
 ### Аргументы
 
@@ -4183,19 +4310,22 @@ document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompress
 EXTERNL int nc_def_var_bzip2 ( int ncid , int varid , int level )
 ```
 
-function доступа к стандартизированным фильтрам
-
-Включите сжатие bzip2 для переменной.
-
 **Результат:** 0 в случае успеха, в противном случае — error code.
-
-с: 4.9.0
 
 **Форма вызова [`nc_def_var_bzip2`](../document.lm2#L70589):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Включите сжатие bzip2 для переменной.
+
+с: 4.9.0
+
+</details>
 
 **Реализация C:** [dfilter.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-238)
 
@@ -4206,6 +4336,8 @@ document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
 
 <a id="method-capi_00e531642dc6ec99"></a>
 ## `nc_def_var_chunking`
+
+Определите фрагментацию для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
 
 ### Аргументы
 
@@ -4222,37 +4354,17 @@ document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
 EXTERNL int nc_def_var_chunking ( int ncid , int varid , int storage , const size_t * chunksizesp )
 ```
 
-Определите фрагментацию для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
-
-Определите storage и, если используется фрагментированное storage, parameter фрагментирования для переменной.
-
-В качестве storage можно установить NC_CONTIGUOUS, NC_COMPACT,  или NC_CHUNKED.
-
-Непрерывное хранение означает, что переменная хранится в виде одного блока данных в файле. Это storage по умолчанию.
-
-Компактное хранение означает, что переменная хранится в record заголовка файла. Это может дать большой выигрыш в производительности в системе HPC, на которой работает много процессоров. Компактное storage доступно только для переменных, данные которых имеют размер 64 KB  или меньше. Попытка включить компактное storage для слишком большой переменной приведет к ошибке ::NC_EVARSIZE.
-
-Фрагментированное storage означает, что данные хранятся в виде блоков настраиваемого пользователем размера. Фрагментированное storage требуется для переменных с одним или несколькими неограниченными размерами, переменных, использующих сжатие, или любого другого фильтра.
-
-Общий размер чанка должен быть меньше 4 GiB. То есть произведение всех размеров блоков и размера данных (или размера nc_vlen_t для type VLEN) должно быть меньше 4 GiB.
-
-Эту function можно вызывать только после определения переменной, но до вызова nc_enddef. После того как parameter фрагментации установлены для переменной, их нельзя изменить.
-
-nc_def_var_chunking_example Пример
-
-В этом примере из libsrc4/tst_vars2.c размеры фрагментов устанавливаются с помощью nc_var_def_chunking и проверяются с помощью nc_var_inq_chunking.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Плохой ID.
 ::NC_ENOTNC4 Это не файл netCDF-4 .
-::NC_ELATEDEF Эта переменная уже была предметом вызова nc_enddef.  В файлах netCDF-4  nc_enddef будет вызываться автоматически при чтении или записи любых данных. Если nc_enddef был вызван после вызова nc_def_var для переменной, невозможно установить фрагментирование для этой переменной.
-::NC_ENOTINDEFINE Не в режиме определения.  Это значение возвращается для файлов netCDF classic или 64-битового offset, а также для файлов netCDF-4 , когда они были созданы с flag ::NC_CLASSIC_MODEL с помощью nc_create().
+::NC_ELATEDEF Эта переменная уже была предметом вызова nc_enddef. В файлах netCDF-4  nc_enddef будет вызываться автоматически при чтении или записи любых данных. Если nc_enddef был вызван после вызова nc_def_var для переменной, невозможно установить фрагментирование для этой переменной.
+::NC_ENOTINDEFINE Не в режиме определения.
+
+Это значение возвращается для файлов netCDF classic или 64-битового offset, а также для файлов netCDF-4 , когда они были созданы с flag ::NC_CLASSIC_MODEL с помощью nc_create().
 ::NC_EPERM Attempt создать object в файле, доступном read-only.
 ::NC_EBADCHUNK Возвращает значение, если размер фрагмента, указанный для переменной, больше длины измерений, связанных с переменной.
 ::NC_EVARSIZE Попытка компактного хранения для переменной, превышающей 64 KB.
 ::NC_EINVAL Попытка установить непрерывное или компактное storage для переменной с одним или несколькими неограниченными размерами или разделение на фрагменты для скалярной переменной.
-
-Примечание. Скалярные переменные могут иметь storage NC_CONTIGUOUS или NC_COMPACT. Попытки установить фрагментацию скалярной переменной приведут к возврату ::NC_EINVAL. Только нескалярные переменные могут иметь фрагментирование.
 
 **Пример из документации:**
 
@@ -4296,6 +4408,31 @@ nc_def_var_chunking_example Пример
 document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Определите storage и, если используется фрагментированное storage, parameter фрагментирования для переменной.
+
+В качестве storage можно установить NC_CONTIGUOUS, NC_COMPACT,  или NC_CHUNKED.
+
+Непрерывное хранение означает, что переменная хранится в виде одного блока данных в файле. Это storage по умолчанию.
+
+Компактное хранение означает, что переменная хранится в record заголовка файла. Это может дать большой выигрыш в производительности в системе HPC, на которой работает много процессоров. Компактное storage доступно только для переменных, данные которых имеют размер 64 KB  или меньше. Попытка включить компактное storage для слишком большой переменной приведет к ошибке ::NC_EVARSIZE.
+
+Фрагментированное storage означает, что данные хранятся в виде блоков настраиваемого пользователем размера. Фрагментированное storage требуется для переменных с одним или несколькими неограниченными размерами, переменных, использующих сжатие, или любого другого фильтра.
+
+Общий размер чанка должен быть меньше 4 GiB. То есть произведение всех размеров блоков и размера данных (или размера nc_vlen_t для type VLEN) должно быть меньше 4 GiB.
+
+Эту function можно вызывать только после определения переменной, но до вызова nc_enddef. После того как parameter фрагментации установлены для переменной, их нельзя изменить.
+
+nc_def_var_chunking_example Пример
+
+В этом примере из libsrc4/tst_vars2.c размеры фрагментов устанавливаются с помощью nc_var_def_chunking и проверяются с помощью nc_var_inq_chunking.
+
+Примечание. Скалярные переменные могут иметь storage NC_CONTIGUOUS или NC_COMPACT. Попытки установить фрагментацию скалярной переменной приведут к возврату ::NC_EINVAL. Только нескалярные переменные могут иметь фрагментирование.
+
+</details>
+
 **Реализация C:** [dvar.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-732)
 
 Источник: [dvar.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L620) · [netcdf.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L987) · [netcdf.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L990)
@@ -4305,6 +4442,8 @@ document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage 
 
 <a id="method-capi_4c58eea15c9cc8d5"></a>
 ## `nc_def_var_deflate`
+
+Установите параметры сжатия для переменной. Ниже – быстрее, выше – лучше. Должен вызываться после nc_def_var и перед nc_enddef.
 
 ### Аргументы
 
@@ -4322,24 +4461,6 @@ document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage 
 EXTERNL int nc_def_var_deflate ( int ncid , int varid , int shuffle , int deflate , int deflate_level )
 ```
 
-Установите параметры сжатия для переменной. Ниже – быстрее, выше – лучше. Должен вызываться после nc_def_var и перед nc_enddef.
-
-Установите параметры сжатия и перемешивания zlib для переменной в файле netCDF/HDF5 .
-
-Эту function необходимо вызывать после nc_def_var и до nc_enddef или любых function, записывающих данные в файл.
-
-Дефляция и перемешивание доступны только для файлов HDF5. Попытка установить их для файлов, отличных от HDF5, вернет ::NC_ENOTNC4.
-
-Дефляция и перемешивание требуют фрагментированных данных. Если эта function вызывается для переменной со смежными данными, тогда данные изменяются на фрагментированные данные с размерами фрагментов по умолчанию. Используйте nc_def_var_chunking() для настройки производительности с помощью определяемых пользователем размеров фрагментов.
-
-Если эта function вызывается для скалярной переменной, возвращается ::NC_EINVAL. Только фрагментированные переменные могут использовать фильтры.
-
-Сжатие Zlib нельзя использовать со сжатием szip. Если эта function вызывается для переменной, для которой уже включено сжатие szip, возвращается ::NC_EINVAL.
-
-nc_def_var_deflate_example Пример
-
-Вот пример из /examples/C/simple_xy_nc4_wr.c использования nc_def_var_deflate для создания переменной, а затем включения фильтра случайного воспроизведения и сжатия.
-
 **Результат:** ::NC_NOERR — ошибок нет.
 ::NC_EBADID — неверный ncid.
 ::NC_ENOTVAR — недопустимый идентификатор переменной.
@@ -4350,20 +4471,9 @@ nc_def_var_deflate_example Пример
 ::NC_EPERM — файл доступен read-only.
 ::NC_ESTRICTNC3 — попытка создать переменную type netCDF-4 в файле классической модели.
 ::NC_EHDFERR — уровень HDF5 вернул ошибку.
-::NC_EINVAL — недопустимые входные данные. Сжатие Deflate можно включить только при хранении переменной в формате NC_CHUNK.
+::NC_EINVAL — недопустимые входные данные.
 
-Примечание. Параллельное чтение ввода-вывода работает со сжатыми данными. Параллельная запись ввода-вывода работает со сжатыми данными в netcdf-c-4.7.4  и более поздних версиях, используя hdf5-1.10.3  и более поздних версиях. Использование фильтра zlib, shuffle (или любого другого) требует коллективного доступа к переменной. Включение опустошения и/или перемешивания для переменной в файле, открытом для параллельного ввода-вывода, автоматически переключит доступ к этой переменной на коллективный доступ.
-
-примечание: в руководстве HDF5 о перемешивании говорится следующее:
-
-Фильтр перемешивания устраняет чересстрочную развертку блока данных, меняя порядок byte. Все byte из одной согласованной позиции каждого элемента данных помещаются вместе в один блок; все byte из второй согласованной позиции byte каждого элемента данных помещаются вместе во второй блок; и т. д. Например, для трех элементов данных байтового типа 4, хранящихся как 012301230123, при перетасовке данные будут переупорядочены как 000111222333. Это может быть ценным шагом в эффективном алгоритме сжатия, поскольку byte в каждой позиции byte часто тесно связаны друг с другом, и их объединение может увеличить степень сжатия.
-
-Как подразумевалось выше, основная ценность фильтра перемешивания заключается в его скоординированном использовании с фильтром сжатия; он не обеспечивает сжатие данных при использовании отдельно. Когда фильтр перемешивания применяется к dataset непосредственно перед использованием фильтра сжатия, достигаемая степень сжатия часто превосходит коэффициент, достигнутый при использовании фильтра сжатия без фильтра перемешивания.
-
-Примечание. flag перемешивания и сдувания неоднозначны.
-
-В большинстве случаев, если flag перемешивания или сдувания равен нулю, это интерпретируется как означающее, что перетасовку или сдувание устанавливать не следует. Однако, если для переменной уже включено перемешивание или выкачивание, то неясно, означает ли нулевое значение flag оставить состояние как есть или это означает
-что его следует отключить. Поскольку в настоящее время никакие другие фильтры невозможно отключить, здесь предполагается, что нулевое значение означает оставить состояние как есть.
+Сжатие Deflate можно включить только при хранении переменной в формате NC_CHUNK.
 
 **Пример из документации:**
 
@@ -4412,6 +4522,40 @@ nc_def_var_deflate_example Пример
 document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите параметры сжатия и перемешивания zlib для переменной в файле netCDF/HDF5 .
+
+Эту function необходимо вызывать после nc_def_var и до nc_enddef или любых function, записывающих данные в файл.
+
+Дефляция и перемешивание доступны только для файлов HDF5. Попытка установить их для файлов, отличных от HDF5, вернет ::NC_ENOTNC4.
+
+Дефляция и перемешивание требуют фрагментированных данных. Если эта function вызывается для переменной со смежными данными, тогда данные изменяются на фрагментированные данные с размерами фрагментов по умолчанию. Используйте nc_def_var_chunking() для настройки производительности с помощью определяемых пользователем размеров фрагментов.
+
+Если эта function вызывается для скалярной переменной, возвращается ::NC_EINVAL. Только фрагментированные переменные могут использовать фильтры.
+
+Сжатие Zlib нельзя использовать со сжатием szip. Если эта function вызывается для переменной, для которой уже включено сжатие szip, возвращается ::NC_EINVAL.
+
+nc_def_var_deflate_example Пример
+
+Вот пример из /examples/C/simple_xy_nc4_wr.c использования nc_def_var_deflate для создания переменной, а затем включения фильтра случайного воспроизведения и сжатия.
+
+Примечание. Параллельное чтение ввода-вывода работает со сжатыми данными. Параллельная запись ввода-вывода работает со сжатыми данными в netcdf-c-4.7.4  и более поздних версиях, используя hdf5-1.10.3  и более поздних версиях. Использование фильтра zlib, shuffle (или любого другого) требует коллективного доступа к переменной. Включение опустошения и/или перемешивания для переменной в файле, открытом для параллельного ввода-вывода, автоматически переключит доступ к этой переменной на коллективный доступ.
+
+примечание: в руководстве HDF5 о перемешивании говорится следующее:
+
+Фильтр перемешивания устраняет чересстрочную развертку блока данных, меняя порядок byte. Все byte из одной согласованной позиции каждого элемента данных помещаются вместе в один блок; все byte из второй согласованной позиции byte каждого элемента данных помещаются вместе во второй блок; и т. д. Например, для трех элементов данных байтового типа 4, хранящихся как 012301230123, при перетасовке данные будут переупорядочены как 000111222333. Это может быть ценным шагом в эффективном алгоритме сжатия, поскольку byte в каждой позиции byte часто тесно связаны друг с другом, и их объединение может увеличить степень сжатия.
+
+Как подразумевалось выше, основная ценность фильтра перемешивания заключается в его скоординированном использовании с фильтром сжатия; он не обеспечивает сжатие данных при использовании отдельно. Когда фильтр перемешивания применяется к dataset непосредственно перед использованием фильтра сжатия, достигаемая степень сжатия часто превосходит коэффициент, достигнутый при использовании фильтра сжатия без фильтра перемешивания.
+
+Примечание. flag перемешивания и сдувания неоднозначны.
+
+В большинстве случаев, если flag перемешивания или сдувания равен нулю, это интерпретируется как означающее, что перетасовку или сдувание устанавливать не следует. Однако, если для переменной уже включено перемешивание или выкачивание, то неясно, означает ли нулевое значение flag оставить состояние как есть или это означает
+что его следует отключить. Поскольку в настоящее время никакие другие фильтры невозможно отключить, здесь предполагается, что нулевое значение означает оставить состояние как есть.
+
+</details>
+
 **Реализация C:** [dvar.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-463)
 
 Источник: [dvar.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L326) · [netcdf.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L959) · [netcdf.h:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L962)
@@ -4421,6 +4565,8 @@ document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle i
 
 <a id="method-capi_8c239c93b87a15a8"></a>
 ## `nc_def_var_endian`
+
+Определите byte order переменной.
 
 ### Аргументы
 
@@ -4435,20 +4581,6 @@ document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle i
 ```c
 EXTERNL int nc_def_var_endian ( int ncid , int varid , int endian )
 ```
-
-Определите byte order переменной.
-
-Определите byte order переменной.
-
-С помощью этой function byte order (т. е. byte order в integer) можно изменить для каждой переменной. По умолчанию byte order такой же, как byte order по умолчанию для платформы. Но с помощью nc_def_var_endianness для переменной можно явно установить byte order.
-
-Внимание: эта function определяется только в том случае, если type переменной является atomic integer или type float.
-
-Эту function можно вызывать только после определения переменной, но до вызова nc_enddef.
-
-nc_def_var_endian_example Пример
-
-В этом примере из libsrc4/tst_vars2.c создается переменная, и byte order устанавливается на ::NC_ENDIAN_BIG.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Плохой ID.
@@ -4490,6 +4622,23 @@ nc_def_var_endian_example Пример
 document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Определите byte order переменной.
+
+С помощью этой function byte order (т. е. byte order в integer) можно изменить для каждой переменной. По умолчанию byte order такой же, как byte order по умолчанию для платформы. Но с помощью nc_def_var_endianness для переменной можно явно установить byte order.
+
+Внимание: эта function определяется только в том случае, если type переменной является atomic integer или type float.
+
+Эту function можно вызывать только после определения переменной, но до вызова nc_enddef.
+
+nc_def_var_endian_example Пример
+
+В этом примере из libsrc4/tst_vars2.c создается переменная, и byte order устанавливается на ::NC_ENDIAN_BIG.
+
+</details>
+
 **Реализация C:** [dvar.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-810)
 
 Источник: [dvar.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L741) · [netcdf.h:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1005) · [netcdf.h:1007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1007)
@@ -4499,6 +4648,8 @@ document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
 
 <a id="method-capi_362115b1a5bbb586"></a>
 ## `nc_def_var_fill`
+
+Определите поведение значения заполнения для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
 
 ### Аргументы
 
@@ -4515,14 +4666,6 @@ document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
 EXTERNL int nc_def_var_fill ( int ncid , int varid , int no_fill , const void * fill_value )
 ```
 
-Определите поведение значения заполнения для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
-
-Установите значение заполнения для переменной.
-
-nc_def_var_fill_example Пример
-
-В этом примере из libsrc4/tst_vars.c определена переменная и режим заполнения отключен. Затем nc_inq_fill() используется для проверки правильности настройки. Затем в переменную записываются некоторые данные. Поскольку записанные данные не охватывают всю переменную, пропущенные значения будут случайными. Если режим заполнения значений был включен, недостающие значения получат значение заполнения.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Ошибка ID.
 ::NC_ENOTINDEFINE Не в режиме определения.  Это возвращается для файлов данных netCDF classic, 64-bit или 64-bit данных, а также для файлов netCDF-4 , когда они были созданы с flag ::NC_CLASSIC_MODEL с помощью nc_create().
@@ -4531,8 +4674,6 @@ nc_def_var_fill_example Пример
 ::NC_EGLOBAL Попытка установить значение заполнения для NC_GLOBAL.
 
 Предупреждение. Использование type vlen в качестве значения заполнения может привести к утечке memory.
-
-Примечание. Для format netCDF classic, 64-bit offset и CDF5 разрешено (но не является хорошей практикой) устанавливать значение заполнения после записи данных в переменную. В этом случае, если переменная не указана полностью (без пробелов в данных), любые существующие заполненные значения не будут распознаваться приложениями, читающими данные, как значения заполнения. Лучше всего устанавливать значение заполнения после определения переменной, но до того, как в эту переменную будут записаны какие-либо данные. В файлах NetCDF-4 это обеспечивается библиотекой HDF5. Для файлов netCDF-4  возвращается ошибка, если пользователь пытается установить значение заполнения после записи данных в переменную.
 
 **Пример из документации:**
 
@@ -4571,6 +4712,21 @@ nc_def_var_fill_example Пример
 document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите значение заполнения для переменной.
+
+nc_def_var_fill_example Пример
+
+В этом примере из libsrc4/tst_vars.c определена переменная и режим заполнения отключен. Затем nc_inq_fill() используется для проверки правильности настройки. Затем в переменную записываются некоторые данные. Поскольку записанные данные не охватывают всю переменную, пропущенные значения будут случайными. Если режим заполнения значений был включен, недостающие значения получат значение заполнения.
+
+Примечание. Для format netCDF classic, 64-bit offset и CDF5 разрешено (но не является хорошей практикой) устанавливать значение заполнения после записи данных в переменную. В этом случае, если переменная не указана полностью (без пробелов в данных), любые существующие заполненные значения не будут распознаваться приложениями, читающими данные, как значения заполнения.
+
+Лучше всего устанавливать значение заполнения после определения переменной, но до того, как в эту переменную будут записаны какие-либо данные. В файлах NetCDF-4 это обеспечивается библиотекой HDF5. Для файлов netCDF-4  возвращается ошибка, если пользователь пытается установить значение заполнения после записи данных в переменную.
+
+</details>
+
 **Реализация C:** [dvar.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-311)
 
 Источник: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L229) · [netcdf.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L996) · [netcdf.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L999)
@@ -4580,6 +4736,8 @@ document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill inpu
 
 <a id="method-capi_c1bf7a7826c9acf8"></a>
 ## `nc_def_var_filter`
+
+Определить фильтр для переменной
 
 ### Аргументы
 
@@ -4597,11 +4755,6 @@ document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill inpu
 EXTERNL int nc_def_var_filter ( int ncid , int varid , unsigned int id , size_t nparams , const unsigned int * parms )
 ```
 
-Определить фильтр для переменной
-
-Определить новый фильтр переменных. Предполагается format HDF5 с использованием unsigned целых чисел.
-Только переменные с фрагментированным storage могут использовать фильтры.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Переменная должна быть разбита на фрагменты.
 ::NC_EBADID Плохой ID.
@@ -4612,6 +4765,14 @@ EXTERNL int nc_def_var_filter ( int ncid , int varid , unsigned int id , size_t 
 document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Определить новый фильтр переменных. Предполагается format HDF5 с использованием unsigned целых чисел.
+Только переменные с фрагментированным storage могут использовать фильтры.
+
+</details>
+
 **Реализация C:** [dfilter.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-126)
 
 Источник: [dfilter.c:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L108) · [netcdf.h:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1013) · [netcdf.h:1015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1015)
@@ -4621,6 +4782,8 @@ document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_n
 
 <a id="method-capi_e621a9a185d11660"></a>
 ## `nc_def_var_fletcher32`
+
+Установите контрольную сумму fletcher32 для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
 
 ### Аргументы
 
@@ -4636,14 +4799,6 @@ document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_n
 EXTERNL int nc_def_var_fletcher32 ( int ncid , int varid , int fletcher32 )
 ```
 
-Установите контрольную сумму fletcher32 для переменной. Это необходимо сделать после nc_def_var и до nc_enddef.
-
-Установить контрольную сумму для переменной.
-
-Эту function необходимо вызывать после nc_def_var и до nc_enddef или любых function, записывающих данные в файл.
-
-Контрольные суммы требуют фрагментированных данных. Если эта function вызывается для переменной со смежными данными, тогда данные изменяются на фрагментированные данные с размерами фрагментов по умолчанию. Используйте nc_def_var_chunking() для настройки производительности с помощью определяемых пользователем размеров фрагментов.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная. ID.
@@ -4652,14 +4807,25 @@ EXTERNL int nc_def_var_fletcher32 ( int ncid , int varid , int fletcher32 )
 ::NC_ELATEDEF Слишком поздно менять настройки этой переменной.
 ::NC_EINVAL Неверный ввод
 
-Примечание. Параллельное чтение ввода-вывода работает с данными, закодированными fletcher32. Параллельная запись ввода-вывода работает с fletcher32 в netcdf-c-4.7.4
- и более поздних версиях, используя hdf5-1.10.2  и более поздних версиях. Использование фильтра fletcher32 (или любого другого) требует использования коллективного доступа к переменной. Включение fletcher32 для переменной в файле, открытом для параллельного ввода-вывода, автоматически переключит доступ к этой переменной на коллективный доступ.
-
 **Форма вызова [`nc_def_var_fletcher32`](../document.lm2#L70573):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установить контрольную сумму для переменной.
+
+Эту function необходимо вызывать после nc_def_var и до nc_enddef или любых function, записывающих данные в файл.
+
+Контрольные суммы требуют фрагментированных данных. Если эта function вызывается для переменной со смежными данными, тогда данные изменяются на фрагментированные данные с размерами фрагментов по умолчанию. Используйте nc_def_var_chunking() для настройки производительности с помощью определяемых пользователем размеров фрагментов.
+
+Примечание. Параллельное чтение ввода-вывода работает с данными, закодированными fletcher32. Параллельная запись ввода-вывода работает с fletcher32 в netcdf-c-4.7.4
+ и более поздних версиях, используя hdf5-1.10.2  и более поздних версиях. Использование фильтра fletcher32 (или любого другого) требует использования коллективного доступа к переменной. Включение fletcher32 для переменной в файле, открытом для параллельного ввода-вывода, автоматически переключит доступ к этой переменной на коллективный доступ.
+
+</details>
 
 **Реализация C:** [dvar.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-612)
 
@@ -4670,6 +4836,8 @@ document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletch
 
 <a id="method-capi_161b8e5f04a4fa21"></a>
 ## `nc_def_var_quantize`
+
+Установите настройки квантования для переменной. Квантование данных улучшает последующее сжатие. Должен вызываться после nc_def_var и перед nc_enddef.
 
 ### Аргументы
 
@@ -4686,7 +4854,23 @@ document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletch
 EXTERNL int nc_def_var_quantize ( int ncid , int varid , int quantize_mode , int nsd )
 ```
 
-Установите настройки квантования для переменной. Квантование данных улучшает последующее сжатие. Должен вызываться после nc_def_var и перед nc_enddef.
+**Результат:** ::NC_NOERR — ошибок нет.
+::NC_EGLOBAL — ::NC_GLOBAL нельзя использовать с этой function.
+::NC_EBADID — неверный ncid.
+::NC_ENOTVAR — недопустимый идентификатор переменной.
+::NC_ENOTNC4 — попытка выполнить операцию netcdf-4 над файлом, который не имеет формата netCDF-4/HDF5.
+::NC_ESTRICTNC3 — попытка выполнить операцию netcdf-4 над файлом netcdf-4 со строгим соблюдением модели nc3.
+::NC_ELATEDEF — менять настройки этой переменной уже слишком поздно.
+::NC_EINVAL — недопустимые входные данные.
+
+**Форма вызова [`nc_def_var_quantize`](../document.lm2#L70668):**
+
+```lm2
+document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Включите квантование для переменной.
 
@@ -4715,24 +4899,11 @@ EXTERNL int nc_def_var_quantize ( int ncid , int varid , int quantize_mode , int
 
 Дополнительные сведения о квантовании и фильтре BitGroom см. в `quantize`.
 
-**Результат:** ::NC_NOERR — ошибок нет.
-::NC_EGLOBAL — ::NC_GLOBAL нельзя использовать с этой function.
-::NC_EBADID — неверный ncid.
-::NC_ENOTVAR — недопустимый идентификатор переменной.
-::NC_ENOTNC4 — попытка выполнить операцию netcdf-4 над файлом, который не имеет формата netCDF-4/HDF5.
-::NC_ESTRICTNC3 — попытка выполнить операцию netcdf-4 над файлом netcdf-4 со строгим соблюдением модели nc3.
-::NC_ELATEDEF — менять настройки этой переменной уже слишком поздно.
-::NC_EINVAL — недопустимые входные данные.
-
 Примечание. Пользователям, плохо знакомым с квантованием, следует начать с Granular Bit Round, что обеспечивает наилучшее сжатие. Алгоритм Bit Groom не так эффективен при сжатии, но работает быстрее, чем Granular Bit Round. Алгоритм Bit Round принимает для обслуживания несколько bit, а не количество десятичных цифр, и предназначен для пользователей, которые уже выполняют некоторое побитовое квантование и хотят передать эту задачу библиотеке netCDF.
 
 с: 4.9.0
 
-**Форма вызова [`nc_def_var_quantize`](../document.lm2#L70668):**
-
-```lm2
-document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
-```
+</details>
 
 **Реализация C:** [dvar.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-563)
 
@@ -4743,6 +4914,8 @@ document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize
 
 <a id="method-capi_40c8e1c80552f50c"></a>
 ## `nc_def_var_szip`
+
+Установите сжатие szip для переменной.
 
 ### Аргументы
 
@@ -4759,7 +4932,22 @@ document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize
 EXTERNL int nc_def_var_szip ( int ncid , int varid , int options_mask , int pixels_per_block )
 ```
 
-Установите сжатие szip для переменной.
+**Результат:** ::NC_NOERR Нет ошибок.
+::NC_EBADID Неверный NCID.
+::NC_ENOTVAR Недопустимая переменная ID.
+::NC_ENOTNC4 Попытка операции netcdf-4 с файлом, отличным от netCDF-4/HDF5.
+::NC_ELATEDEF . Слишком поздно менять настройки этой переменной.
+::NC_ENOTINDEFINE Не в режиме определения.
+::NC_EINVAL Неверный ввод или фильтр zlib уже применен к этой переменной.
+
+**Форма вызова [`nc_def_var_szip`](../document.lm2#L70624):**
+
+```lm2
+document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Установите параметры сжатия szip для переменной. Szip — это реализация расширенного алгоритма сжатия без потерь Райса; Сообщается, что он обеспечивает быстрое и эффективное сжатие. Szip доступен только для netCDF, если HDF5 был создан с поддержкой szip.
 
@@ -4769,14 +4957,6 @@ EXTERNL int nc_def_var_szip ( int ncid , int varid , int options_mask , int pixe
 
 Чтобы узнать настройки szip для переменной, используйте nc_inq_var_szip().
 
-**Результат:** ::NC_NOERR Нет ошибок.
-::NC_EBADID Неверный NCID.
-::NC_ENOTVAR Недопустимая переменная ID.
-::NC_ENOTNC4 Попытка операции netcdf-4 с файлом, отличным от netCDF-4/HDF5.
-::NC_ELATEDEF . Слишком поздно менять настройки этой переменной.
-::NC_ENOTINDEFINE Не в режиме определения.
-::NC_EINVAL Неверный ввод или фильтр zlib уже применен к этой переменной.
-
 Примечание. parameter options_mask может быть либо ::NC_SZIP_EC (энтропийное кодирование), либо ::NC_SZIP_NN (ближайший сосед):
 * method энтропийного кодирования лучше всего подходит для уже обработанных данных. method EC лучше всего работает для небольших чисел.
 * method кодирования ближайшего соседа предварительно обрабатывает данные, а затем применяет method EC, как указано выше.
@@ -4785,11 +4965,7 @@ EXTERNL int nc_def_var_szip ( int ncid , int varid , int options_mask , int pixe
 
 с: 4.0.0
 
-**Форма вызова [`nc_def_var_szip`](../document.lm2#L70624):**
-
-```lm2
-document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
-```
+</details>
 
 **Реализация C:** [dvar.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-868)
 
@@ -4800,6 +4976,8 @@ document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask
 
 <a id="method-capi_eb7561ffadab822d"></a>
 ## `nc_def_var_zstandard`
+
+Обратите внимание на использование 'zstandard' вместо 'zstd'.
 
 ### Аргументы
 
@@ -4815,19 +4993,22 @@ document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask
 EXTERNL int nc_def_var_zstandard ( int ncid , int varid , int level )
 ```
 
-Обратите внимание на использование 'zstandard' вместо 'zstd'.
-
-Включите сжатие Zstandard для переменной.
-
 **Результат:** 0 в случае успеха, в противном случае — error code.
-
-с: 4.9.0
 
 **Форма вызова [`nc_def_var_zstandard`](../document.lm2#L70601):**
 
 ```lm2
 document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Включите сжатие Zstandard для переменной.
+
+с: 4.9.0
+
+</details>
 
 **Реализация C:** [dfilter.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-310)
 
@@ -4838,6 +5019,8 @@ document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
 
 <a id="method-capi_ed142449a1d2aa02"></a>
 ## `nc_def_vlen`
+
+Создайте type переменной длины.
 
 ### Аргументы
 
@@ -4853,8 +5036,6 @@ document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
 ```c
 EXTERNL int nc_def_vlen ( int ncid , const char * name , nc_type base_typeid , nc_type * xtypep )
 ```
-
-Создайте type переменной длины.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -4883,6 +5064,8 @@ document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input
 <a id="method-capi_8b2d1b01827551b1"></a>
 ## `nc_del_att`
 
+Удалить атрибут.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4896,10 +5079,6 @@ document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input
 ```c
 EXTERNL int nc_del_att ( int ncid , int varid , const char * name )
 ```
-
-Удалить атрибут.
-
-function nc_del_att() удаляет атрибут netCDF из открытого dataset netCDF. Для классических format netCDF dataset должен находиться в режиме определения, чтобы удалить атрибут. В файлах netCDF-4/HDF5  атрибуты можно удалить в любое время.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -4940,6 +5119,13 @@ function nc_del_att() удаляет атрибут netCDF из открытог
 document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function nc_del_att() удаляет атрибут netCDF из открытого dataset netCDF. Для классических format netCDF dataset должен находиться в режиме определения, чтобы удалить атрибут. В файлах netCDF-4/HDF5  атрибуты можно удалить в любое время.
+
+</details>
+
 **Реализация C:** [datt.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=ru#line-177)
 
 Источник: [datt.c:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/datt.c#L122) · [netcdf.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1141)
@@ -4949,6 +5135,8 @@ document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
 
 <a id="method-capi_86c302af97ea08fa"></a>
 ## `nc_delete`
+
+Удалить файл.
 
 ### Аргументы
 
@@ -4961,8 +5149,6 @@ document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
 ```c
 EXTERNL int nc_delete ( const char * path )
 ```
-
-Удалить файл.
 
 **Нативный результат:** `int`.
 
@@ -4982,6 +5168,8 @@ document\netcdf\netcdf\nc_delete(input_path)
 <a id="method-capi_5ca74d61fabe8e7b"></a>
 ## `nc_delete_mp`
 
+Это устаревшая форма nc_delete(), поддерживаемая для обратной совместимости.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4994,8 +5182,6 @@ document\netcdf\netcdf\nc_delete(input_path)
 ```c
 EXTERNL int nc_delete_mp ( const char * path , int basepe )
 ```
-
-Это устаревшая форма nc_delete(), поддерживаемая для обратной совместимости.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EIO Не удалось удалить файл.
@@ -5070,6 +5256,8 @@ document\netcdf\netcdf\nc_enddef(input_ncid)
 <a id="method-capi_9a4e5a4e9ba3f22d"></a>
 ## `nc_filter_path_query`
 
+Запрос/установка пути фильтра
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5081,8 +5269,6 @@ document\netcdf\netcdf\nc_enddef(input_ncid)
 ```c
 EXTERNL int nc_filter_path_query ( int id )
 ```
-
-Запрос/установка пути фильтра
 
 **Нативный результат:** `int`.
 
@@ -5096,6 +5282,8 @@ EXTERNL int nc_filter_path_query ( int id )
 <a id="method-capi_bcea38f8f8aa2765"></a>
 ## `nc_finalize`
 
+Эту function можно вызвать, чтобы заставить библиотеку очистить глобальную memory, чтобы средства проверки memory не сообщали об ошибках. Однако это не обязательно.
+
 ### Аргументы
 
 Без аргументов.
@@ -5106,7 +5294,17 @@ EXTERNL int nc_filter_path_query ( int id )
 EXTERNL int nc_finalize ( void )
 ```
 
-Эту function можно вызвать, чтобы заставить библиотеку очистить глобальную memory, чтобы средства проверки memory не сообщали об ошибках. Однако это не обязательно.
+**Результат:** ::NC_NOERR Нет ошибок.
+::NC_EXXX Во время финализации произошла ошибка.
+
+**Форма вызова [`nc_finalize`](../document.lm2#L78653):**
+
+```lm2
+document\netcdf\netcdf\nc_finalize()
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Завершите работу над библиотекой netCDF.
 
@@ -5116,16 +5314,9 @@ EXTERNL int nc_finalize ( void )
 
 Эту function можно безопасно вызывать более одного раза; последующие вызовы являются пустыми.
 
-**Результат:** ::NC_NOERR Нет ошибок.
-::NC_EXXX Во время финализации произошла ошибка.
-
 см.: nc_initialize
 
-**Форма вызова [`nc_finalize`](../document.lm2#L78653):**
-
-```lm2
-document\netcdf\netcdf\nc_finalize()
-```
+</details>
 
 **Реализация C:** [nc_initialize.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=ru#line-170)
 
@@ -5136,6 +5327,8 @@ document\netcdf\netcdf\nc_finalize()
 
 <a id="method-capi_955e3e5d165f1f62"></a>
 ## `nc_free_string`
+
+Когда вы читаете array instance строкового типа, библиотека выделяет место для хранения string в array (но не для самого array). В конечном итоге string должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance string. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
 
 ### Аргументы
 
@@ -5149,14 +5342,6 @@ document\netcdf\netcdf\nc_finalize()
 ```c
 EXTERNL int nc_free_string ( size_t nelems , char * * data )
 ```
-
-Когда вы читаете array instance строкового типа, библиотека выделяет место для хранения string в array (но не для самого array). В конечном итоге string должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance string. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
-
-Свободное строковое пространство, выделенное библиотекой.
-
-Когда вы читаете данные типа string array, библиотека выделяет место для хранения данных. Выделенные string должны быть освобождены, поэтому передайте в эту function pointer на array плюс количество элементов в array, когда вы закончите с данными, и она освободит выделенную строковую memory.
-
-предупреждение: это не освобождает сам array верхнего уровня, а только string, на которые он указывает.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -5178,6 +5363,17 @@ int: succeeded status = 0
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Свободное строковое пространство, выделенное библиотекой.
+
+Когда вы читаете данные типа string array, библиотека выделяет место для хранения данных. Выделенные string должны быть освобождены, поэтому передайте в эту function pointer на array плюс количество элементов в array, когда вы закончите с данными, и она освободит выделенную строковую memory.
+
+предупреждение: это не освобождает сам array верхнего уровня, а только string, на которые он указывает.
+
+</details>
+
 **Реализация C:** [dvar.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1320)
 
 Источник: [dvar.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1302) · [netcdf.h:1831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1831) · [netcdf.h:1840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1840)
@@ -5187,6 +5383,8 @@ int: succeeded status = 0
 
 <a id="method-capi_74a7071b00924fa1"></a>
 ## `nc_free_vlen`
+
+Эта function является частным случаем "nc_free_vlens", где nelem == 1.
 
 ### Аргументы
 
@@ -5199,8 +5397,6 @@ int: succeeded status = 0
 ```c
 EXTERNL int nc_free_vlen ( nc_vlen_t * vl )
 ```
-
-Эта function является частным случаем "nc_free_vlens", где nelem == 1.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -5232,6 +5428,8 @@ int: succeeded status = 0
 <a id="method-capi_8a7bd71771cf02ac"></a>
 ## `nc_free_vlens`
 
+Когда вы читаете array instance типа VLEN, библиотека выделяет место для хранения данных в каждом VLEN в array (но не в самом array). Эти данные VLEN в конечном итоге должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance VLEN. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5245,10 +5443,6 @@ int: succeeded status = 0
 EXTERNL int nc_free_vlens ( size_t nelems , nc_vlen_t vlens [ ] )
 ```
 
-Когда вы читаете array instance типа VLEN, библиотека выделяет место для хранения данных в каждом VLEN в array (но не в самом array). Эти данные VLEN в конечном итоге должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance VLEN. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
-
-предупреждение: эта function работает только в том случае, если базовый type type vlen имеет фиксированный размер. Это означает, что это atomic type, за исключением NC_STRING, или NC_ENUM, или NC_OPAQUE, или NC_COMPOUND, где все field составного type сами имеют фиксированный размер.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 
 **Форма вызова [`nc_free_vlens`](../document.lm2#L78546):**
@@ -5256,6 +5450,13 @@ EXTERNL int nc_free_vlens ( size_t nelems , nc_vlen_t vlens [ ] )
 ```lm2
 document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: эта function работает только в том случае, если базовый type type vlen имеет фиксированный размер. Это означает, что это atomic type, за исключением NC_STRING, или NC_ENUM, или NC_OPAQUE, или NC_COMPOUND, где все field составного type сами имеют фиксированный размер.
+
+</details>
 
 **Реализация C:** [dvlen.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-39)
 
@@ -5266,6 +5467,8 @@ document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
 
 <a id="method-capi_0588944245a3d8da"></a>
 ## `nc_get_alignment`
+
+Получить свойство глобального alignment
 
 ### Аргументы
 
@@ -5280,12 +5483,6 @@ document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
 EXTERNL int nc_get_alignment ( int * thresholdp , int * alignmentp )
 ```
 
-Получить свойство глобального alignment
-
-Предоставьте function get для получения информации о глобальном alignment данных.
-
-function nc_get_alignment возвращает последние значения, установленные nc_set_alignment.  Если nc_set_alignment не был вызван, он возвращает значение 0 как для порога, так и для alignment.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Неверный ввод.
 
@@ -5294,6 +5491,15 @@ function nc_get_alignment возвращает последние значени
 ```lm2
 document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Предоставьте function get для получения информации о глобальном alignment данных.
+
+function nc_get_alignment возвращает последние значения, установленные nc_set_alignment.  Если nc_set_alignment не был вызван, он возвращает значение 0 как для порога, так и для alignment.
+
+</details>
 
 **Реализация C:** [ddispatch.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-386)
 
@@ -5304,6 +5510,8 @@ document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
 
 <a id="method-capi_ec90447970c63479"></a>
 ## `nc_get_att`
+
+Чтение атрибута любого type.
 
 ### Аргументы
 
@@ -5320,8 +5528,6 @@ document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
 EXTERNL int nc_get_att ( int ncid , int varid , const char * name , void * ip )
 ```
 
-Чтение атрибута любого type.
-
 **Результат:** ::NC_NOERR для успеха.
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Неверный вариант.
@@ -5331,12 +5537,6 @@ EXTERNL int nc_get_att ( int ncid , int varid , const char * name , void * ip )
 ::NC_ECHAR Невозможно преобразовать в или из NC_CHAR.
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
-
-Примечание. См. документацию по nc_get_att_string() для особого случая, когда memory должна быть явно освобождена.
-
-<h1>Пример</h1>
-
-Вот пример использования nc_get_att() из nc_test4/tst_vl.c, который создает атрибут VLEN, а затем использует nc_get_att() для его чтения.
 
 **Пример из документации:**
 
@@ -5379,6 +5579,17 @@ int: succeeded status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. См. документацию по nc_get_att_string() для особого случая, когда memory должна быть явно освобождена.
+
+<h1>Пример</h1>
+
+Вот пример использования nc_get_att() из nc_test4/tst_vl.c, который создает атрибут VLEN, а затем использует nc_get_att() для его чтения.
+
+</details>
 
 **Реализация C:** [dattget.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-133)
 
@@ -5677,6 +5888,8 @@ document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_
 <a id="method-capi_9956775815528f87"></a>
 ## `nc_get_att_string`
 
+nc_get_att_string_example Пример
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5691,8 +5904,6 @@ document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_
 ```c
 EXTERNL int nc_get_att_string ( int ncid , int varid , const char * name , char * * ip )
 ```
-
-nc_get_att_string_example Пример
 
 **Результат:** ::NC_NOERR для успеха.
 ::NC_EBADID Неверный NCID.
@@ -5792,14 +6003,6 @@ EXTERNL int nc_get_att_text ( int ncid , int varid , const char * name , char * 
 ::NC_ENOMEM Недостаточно memory.
 ::NC_ERANGE Преобразование данных вышло за пределы допустимого диапазона.
 
-Примечание. Обработка терминаторов NULL не указана в netCDF. Программы C могут записывать атрибуты с терминатором NULL или без него. Читатель должен узнать, использовались ли терминаторы NULL, и, если нет, добавить терминатор NULL при чтении текстовых атрибутов.
-
-<h1>Пример</h1>
-
-Вот пример использования nc_get_att_text() для чтения глобального атрибута с именем title в существующем dataset netCDF с именем foo.nc.
-
-В этом примере мы узнаем длину атрибута, чтобы можно было выделить array, добавив 1 на случай, если потребуется терминатор NULL. Затем мы принимаем меры предосторожности, присваивая последнему элементу array значение 0, чтобы NULL завершил string. Если терминатор NULL был записан с этим атрибутом, strlen(title) покажет правильную длину (количество символов перед первым терминатором NULL).
-
 **Пример из документации:**
 
 ```c
@@ -5833,6 +6036,19 @@ EXTERNL int nc_get_att_text ( int ncid , int varid , const char * name , char * 
 ```lm2
 document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Обработка терминаторов NULL не указана в netCDF. Программы C могут записывать атрибуты с терминатором NULL или без него. Читатель должен узнать, использовались ли терминаторы NULL, и, если нет, добавить терминатор NULL при чтении текстовых атрибутов.
+
+<h1>Пример</h1>
+
+Вот пример использования nc_get_att_text() для чтения глобального атрибута с именем title в существующем dataset netCDF с именем foo.nc.
+
+В этом примере мы узнаем длину атрибута, чтобы можно было выделить array, добавив 1 на случай, если потребуется терминатор NULL. Затем мы принимаем меры предосторожности, присваивая последнему элементу array значение 0, чтобы NULL завершил string. Если терминатор NULL был записан с этим атрибутом, strlen(title) покажет правильную длину (количество символов перед первым терминатором NULL).
+
+</details>
 
 **Реализация C:** [dattget.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-222)
 
@@ -6049,6 +6265,8 @@ document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input
 <a id="method-capi_2a6fb5f72a644fa5"></a>
 ## `nc_get_chunk_cache`
 
+Получите размер cache, нелемы и политику вытеснения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6063,10 +6281,6 @@ document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input
 EXTERNL int nc_get_chunk_cache ( size_t * sizep , size_t * nelemsp , float * preemptionp )
 ```
 
-Получите размер cache, нелемы и политику вытеснения.
-
-Получите текущие настройки cache фрагментов netCDF. Эти настройки можно изменить с помощью nc_set_chunk_cache(). Эта function не получает настройки из HDF5, она просто сообщает текущие настройки cache фрагментов netCDF.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 
 **Форма вызова [`nc_get_chunk_cache`](../document.lm2#L78469):**
@@ -6074,6 +6288,13 @@ EXTERNL int nc_get_chunk_cache ( size_t * sizep , size_t * nelemsp , float * pre
 ```lm2
 document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получите текущие настройки cache фрагментов netCDF. Эти настройки можно изменить с помощью nc_set_chunk_cache(). Эта function не получает настройки из HDF5, она просто сообщает текущие настройки cache фрагментов netCDF.
+
+</details>
 
 **Реализация C:** [nc4cache.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=ru#line-95)
 
@@ -6084,6 +6305,8 @@ document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemp
 
 <a id="method-capi_509d295909f9df1d"></a>
 ## `nc_get_meta_block_size`
+
+Получите глобальное свойство минимального размера блока метаданных HDF5.
 
 ### Аргументы
 
@@ -6097,12 +6320,6 @@ document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemp
 EXTERNL int nc_get_meta_block_size ( size_t * sizep )
 ```
 
-Получите глобальное свойство минимального размера блока метаданных HDF5.
-
-Получите текущий глобальный минимальный размер блока метаданных HDF5.
-
-Возвращает значение, последнее установленное nc_set_meta_block_size. Если nc_set_meta_block_size не вызывался или последний раз вызывался с размером 0, при возврате sizep устанавливается в 0.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 
 **Форма вызова [`nc_get_meta_block_size`](../document.lm2#L78830):**
@@ -6110,6 +6327,15 @@ EXTERNL int nc_get_meta_block_size ( size_t * sizep )
 ```lm2
 document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получите текущий глобальный минимальный размер блока метаданных HDF5.
+
+Возвращает значение, последнее установленное nc_set_meta_block_size. Если nc_set_meta_block_size не вызывался или последний раз вызывался с размером 0, при возврате sizep устанавливается в 0.
+
+</details>
 
 **Реализация C:** [ddispatch.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-464)
 
@@ -6120,6 +6346,8 @@ document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
 
 <a id="method-capi_80ad593fed319566"></a>
 ## `nc_get_var`
+
+Прочитать всю переменную любого type.
 
 ### Аргументы
 
@@ -6134,8 +6362,6 @@ document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
 ```c
 EXTERNL int nc_get_var ( int ncid , int varid , void * ip )
 ```
-
-Прочитать всю переменную любого type.
 
 **Нативный результат:** `int`.
 
@@ -6167,6 +6393,8 @@ int: succeeded status = 0
 <a id="method-capi_a471243a43cccbbb"></a>
 ## `nc_get_var1`
 
+Прочитайте одно значение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6181,8 +6409,6 @@ int: succeeded status = 0
 ```c
 EXTERNL int nc_get_var1 ( int ncid , int varid , const size_t * indexp , void * ip )
 ```
-
-Прочитайте одно значение.
 
 **Нативный результат:** `int`.
 
@@ -6676,6 +6902,8 @@ document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp in
 <a id="method-capi_0cfa80e658569fcf"></a>
 ## `nc_get_var_chunk_cache`
 
+Получите размер cache для каждой переменной, нелемы и политику вытеснения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6692,12 +6920,6 @@ document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp in
 EXTERNL int nc_get_var_chunk_cache ( int ncid , int varid , size_t * sizep , size_t * nelemsp , float * preemptionp )
 ```
 
-Получите размер cache для каждой переменной, нелемы и политику вытеснения.
-
-Получите настройки cache фрагментов для каждой переменной из слоя HDF5. Эти настройки можно изменить с помощью nc_set_var_chunk_cache().
-
-См. nc_set_chunk_cache() для полного обсуждения этих настроек.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTVAR Недопустимая переменная ID.
@@ -6709,6 +6931,15 @@ EXTERNL int nc_get_var_chunk_cache ( int ncid , int varid , size_t * sizep , siz
 ```lm2
 document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получите настройки cache фрагментов для каждой переменной из слоя HDF5. Эти настройки можно изменить с помощью nc_set_var_chunk_cache().
+
+См. nc_set_chunk_cache() для полного обсуждения этих настроек.
+
+</details>
 
 **Реализация C:** [dvar.c:1439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1439)
 
@@ -7168,6 +7399,8 @@ document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
 <a id="method-capi_3331d2877bd62314"></a>
 ## `nc_get_vara`
 
+Прочитайте array значений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7183,8 +7416,6 @@ document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
 ```c
 EXTERNL int nc_get_vara ( int ncid , int varid , const size_t * startp , const size_t * countp , void * ip )
 ```
-
-Прочитайте array значений.
 
 **Нативный результат:** `int`.
 
@@ -7692,6 +7923,8 @@ document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp in
 <a id="method-capi_4458c297146ec4d4"></a>
 ## `nc_get_varm`
 
+Чтение сопоставленных фрагментов array значений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7709,8 +7942,6 @@ document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp in
 ```c
 EXTERNL int nc_get_varm ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , void * ip )
 ```
-
-Чтение сопоставленных фрагментов array значений.
 
 **Нативный результат:** `int`.
 
@@ -8246,6 +8477,8 @@ document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp in
 <a id="method-capi_e8141bdc3075ef89"></a>
 ## `nc_get_vars`
 
+Чтение фрагментов array значений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8262,8 +8495,6 @@ document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp in
 ```c
 EXTERNL int nc_get_vars ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , void * ip )
 ```
-
-Чтение фрагментов array значений.
 
 **Нативный результат:** `int`.
 
@@ -8823,6 +9054,8 @@ document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_e
 <a id="method-capi_c0231d51edf9740a"></a>
 ## `nc_initialize`
 
+Эту function можно вызвать, чтобы заставить библиотеку инициализировать себя. Однако это не обязательно.
+
 ### Аргументы
 
 Без аргументов.
@@ -8832,8 +9065,6 @@ document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_e
 ```c
 EXTERNL int nc_initialize ( void )
 ```
-
-Эту function можно вызвать, чтобы заставить библиотеку инициализировать себя. Однако это не обязательно.
 
 **Нативный результат:** `int`.
 
@@ -8907,6 +9138,8 @@ document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp 
 <a id="method-capi_134d1bc1992ff74a"></a>
 ## `nc_inq_att`
 
+Начать _att
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8922,12 +9155,6 @@ document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp 
 ```c
 EXTERNL int nc_inq_att ( int ncid , int varid , const char * name , nc_type * xtypep , size_t * lenp )
 ```
-
-Начать _att
-
-nc_inq_att_example Пример
-
-Вот пример использования nc_inq_att() для определения type и длины переменного атрибута с именем valid_range для переменной netCDF с именем rh и глобального атрибута с именем title в существующем dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR ошибки нет.
 ::NC_EBADID некорректный ncid.
@@ -8969,6 +9196,15 @@ nc_inq_att_example Пример
 document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+nc_inq_att_example Пример
+
+Вот пример использования nc_inq_att() для определения type и длины переменного атрибута с именем valid_range для переменной netCDF с именем rh и глобального атрибута с именем title в существующем dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [dattinq.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-86)
 
 Источник: [dattinq.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L17) · [netcdf.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1116) · [netcdf.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1119)
@@ -8978,6 +9214,8 @@ document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep
 
 <a id="method-capi_df6952c08ae1e43c"></a>
 ## `nc_inq_attid`
+
+nc_inq_attid_example Пример
 
 ### Аргументы
 
@@ -8993,10 +9231,6 @@ document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep
 ```c
 EXTERNL int nc_inq_attid ( int ncid , int varid , const char * name , int * idp )
 ```
-
-nc_inq_attid_example Пример
-
-Вот пример использования nc_inq_attid() из nc_test4/tst_vars2.c. В этом примере в файле создаются три атрибута. Затем его снова открывают и проверяют их IDs. Это будут 0, 1,  и 2 в том порядке, в котором атрибуты были записаны в файл.
 
 **Результат:** ::NC_NOERR нет ошибок.
 ::NC_EBADID плохой NCID.
@@ -9046,6 +9280,13 @@ nc_inq_attid_example Пример
 document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вот пример использования nc_inq_attid() из nc_test4/tst_vars2.c. В этом примере в файле создаются три атрибута. Затем его снова открывают и проверяют их IDs. Это будут 0, 1,  и 2 в том порядке, в котором атрибуты были записаны в файл.
+
+</details>
+
 **Реализация C:** [dattinq.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-164)
 
 Источник: [dattinq.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L95) · [netcdf.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1123)
@@ -9055,6 +9296,8 @@ document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
 
 <a id="method-capi_063563c6093871fa"></a>
 ## `nc_inq_attlen`
+
+nc_inq_attlen_example Пример
 
 ### Аргументы
 
@@ -9070,10 +9313,6 @@ document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
 ```c
 EXTERNL int nc_inq_attlen ( int ncid , int varid , const char * name , size_t * lenp )
 ```
-
-nc_inq_attlen_example Пример
-
-Вот пример из nc_test4/tst_h_scalar.c, который проверяет атрибуты уже открытого файла netCDF. В этом коде проверяется длина двух атрибутов и оказывается 1.
 
 **Результат:** ::NC_NOERR ошибки нет.
 ::NC_EBADID некорректный ncid.
@@ -9128,6 +9367,13 @@ int: succeeded status = 0
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вот пример из nc_test4/tst_h_scalar.c, который проверяет атрибуты уже открытого файла netCDF. В этом коде проверяется длина двух атрибутов и оказывается 1.
+
+</details>
+
 **Реализация C:** [dattinq.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-424)
 
 Источник: [dattinq.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L366) · [netcdf.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1129)
@@ -9137,6 +9383,8 @@ int: succeeded status = 0
 
 <a id="method-capi_9f7f07c4ca4727eb"></a>
 ## `nc_inq_attname`
+
+nc_inq_attname_example Пример
 
 ### Аргументы
 
@@ -9152,10 +9400,6 @@ int: succeeded status = 0
 ```c
 EXTERNL int nc_inq_attname ( int ncid , int varid , int attnum , char * name )
 ```
-
-nc_inq_attname_example Пример
-
-Вот пример из nc_test4/tst_atts3.c: в файл добавляется переменная каждого type с именами из array 'names'. Затем файл открывается повторно и в цикле for проверяются имена атрибутов.
 
 **Результат:** ::NC_NOERR ошибки нет.
 ::NC_EBADID некорректный ncid.
@@ -9220,6 +9464,13 @@ tst_att_ordering(int cmode)
 document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вот пример из nc_test4/tst_atts3.c: в файл добавляется переменная каждого type с именами из array 'names'. Затем файл открывается повторно и в цикле for проверяются имена атрибутов.
+
+</details>
+
 **Реализация C:** [dattinq.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-255)
 
 Источник: [dattinq.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L172) · [netcdf.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1132)
@@ -9229,6 +9480,8 @@ document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_
 
 <a id="method-capi_d1e231228cbede5c"></a>
 ## `nc_inq_atttype`
+
+nc_inq_atttype_example Пример
 
 ### Аргументы
 
@@ -9244,10 +9497,6 @@ document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_
 ```c
 EXTERNL int nc_inq_atttype ( int ncid , int varid , const char * name , nc_type * xtypep )
 ```
-
-nc_inq_atttype_example Пример
-
-Вот пример из nc_test4/tst_h_refs.c. В этом примере открыт файл с integer атрибутом. Его type подтвержден как NC_INT.
 
 **Результат:** ::NC_NOERR ошибки нет.
 ::NC_EBADID некорректный ncid.
@@ -9282,6 +9531,13 @@ nc_inq_atttype_example Пример
 document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вот пример из nc_test4/tst_h_refs.c. В этом примере открыт файл с integer атрибутом. Его type подтвержден как NC_INT.
+
+</details>
+
 **Реализация C:** [dattinq.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-358)
 
 Источник: [dattinq.c:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L309) · [netcdf.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1126)
@@ -9291,6 +9547,8 @@ document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xt
 
 <a id="method-capi_8827463b4d15fc24"></a>
 ## `nc_inq_base_pe`
+
+Изучите базу PE.
 
 ### Аргументы
 
@@ -9305,18 +9563,21 @@ document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xt
 EXTERNL int nc_inq_base_pe ( int ncid , int * pe )
 ```
 
-Изучите базу PE.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Передан неверный ncid.
-
-устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Края давно нет, и этот призыв теперь бессмыслен. Значение, возвращаемое для pe, всегда равно 0.
 
 **Форма вызова [`nc_inq_base_pe`](../document.lm2#L77815):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Края давно нет, и этот призыв теперь бессмыслен. Значение, возвращаемое для pe, всегда равно 0.
+
+</details>
 
 **Реализация C:** [dfile.c:1527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1527)
 
@@ -9327,6 +9588,8 @@ document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
 
 <a id="method-capi_02bd18884575dc28"></a>
 ## `nc_inq_compound`
+
+Получите имя, размер и количество field в составном type.
 
 ### Аргументы
 
@@ -9343,8 +9606,6 @@ document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
 ```c
 EXTERNL int nc_inq_compound ( int ncid , nc_type xtype , char * name , size_t * sizep , size_t * nfieldsp )
 ```
-
-Получите имя, размер и количество field в составном type.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9368,6 +9629,8 @@ document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_s
 <a id="method-capi_2c0a321b6a32f2cb"></a>
 ## `nc_inq_compound_field`
 
+Учитывая xtype и fieldid, получите всю информацию об этом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9386,8 +9649,6 @@ document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_s
 ```c
 EXTERNL int nc_inq_compound_field ( int ncid , nc_type xtype , int fieldid , char * name , size_t * offsetp , nc_type * field_typeidp , int * ndimsp , int * dim_sizesp )
 ```
-
-Учитывая xtype и fieldid, получите всю информацию об этом.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9411,6 +9672,8 @@ document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldi
 <a id="method-capi_dbb5c725bbf61d55"></a>
 ## `nc_inq_compound_fielddim_sizes`
 
+Учитывая xtype и fieldid, получите размеры измерений для этого field. Пользователь должен выделить storage для dim_sizes.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9425,8 +9688,6 @@ document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldi
 ```c
 EXTERNL int nc_inq_compound_fielddim_sizes ( int ncid , nc_type xtype , int fieldid , int * dim_sizes )
 ```
-
-Учитывая xtype и fieldid, получите размеры измерений для этого field. Пользователь должен выделить storage для dim_sizes.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9450,6 +9711,8 @@ document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype inp
 <a id="method-capi_1932aab50827f7b0"></a>
 ## `nc_inq_compound_fieldindex`
 
+Учитывая xtype и имя, получите fieldid.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9464,8 +9727,6 @@ document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype inp
 ```c
 EXTERNL int nc_inq_compound_fieldindex ( int ncid , nc_type xtype , const char * name , int * fieldidp )
 ```
-
-Учитывая xtype и имя, получите fieldid.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9489,6 +9750,8 @@ document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_n
 <a id="method-capi_284a4a419836baf3"></a>
 ## `nc_inq_compound_fieldname`
 
+Учитывая typeid и fieldid, получите имя.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9503,8 +9766,6 @@ document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_n
 ```c
 EXTERNL int nc_inq_compound_fieldname ( int ncid , nc_type xtype , int fieldid , char * name )
 ```
-
-Учитывая typeid и fieldid, получите имя.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9528,6 +9789,8 @@ document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fi
 <a id="method-capi_5dd4fa198932f6e2"></a>
 ## `nc_inq_compound_fieldndims`
 
+Учитывая xtype и fieldid, получите количество измерений для этого field (скаляры — 0).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9542,8 +9805,6 @@ document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fi
 ```c
 EXTERNL int nc_inq_compound_fieldndims ( int ncid , nc_type xtype , int fieldid , int * ndimsp )
 ```
-
-Учитывая xtype и fieldid, получите количество измерений для этого field (скаляры — 0).
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9567,6 +9828,8 @@ document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_f
 <a id="method-capi_84f872b9aab055e9"></a>
 ## `nc_inq_compound_fieldoffset`
 
+Учитывая xtype и fieldid, получите offset.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9581,8 +9844,6 @@ document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_f
 ```c
 EXTERNL int nc_inq_compound_fieldoffset ( int ncid , nc_type xtype , int fieldid , size_t * offsetp )
 ```
-
-Учитывая xtype и fieldid, получите offset.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9606,6 +9867,8 @@ document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_
 <a id="method-capi_93b2711016c43f97"></a>
 ## `nc_inq_compound_fieldtype`
 
+Учитывая xtype и fieldid, получите type этого field.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9620,8 +9883,6 @@ document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_
 ```c
 EXTERNL int nc_inq_compound_fieldtype ( int ncid , nc_type xtype , int fieldid , nc_type * field_typeidp )
 ```
-
-Учитывая xtype и fieldid, получите type этого field.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9645,6 +9906,8 @@ document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fi
 <a id="method-capi_8d039cb798dfd153"></a>
 ## `nc_inq_compound_name`
 
+Получить имя составного type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9658,8 +9921,6 @@ document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fi
 ```c
 EXTERNL int nc_inq_compound_name ( int ncid , nc_type xtype , char * name )
 ```
-
-Получить имя составного type.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9683,6 +9944,8 @@ document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
 <a id="method-capi_450c277f1ebd0c3f"></a>
 ## `nc_inq_compound_nfields`
 
+Получите количество field в этом составном type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9696,8 +9959,6 @@ document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
 ```c
 EXTERNL int nc_inq_compound_nfields ( int ncid , nc_type xtype , size_t * nfieldsp )
 ```
-
-Получите количество field в этом составном type.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9721,6 +9982,8 @@ document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfie
 <a id="method-capi_0ca9c5eb5fd63b37"></a>
 ## `nc_inq_compound_size`
 
+Получите размер составного type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9734,8 +9997,6 @@ document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfie
 ```c
 EXTERNL int nc_inq_compound_size ( int ncid , nc_type xtype , size_t * sizep )
 ```
-
-Получите размер составного type.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -9771,6 +10032,8 @@ int: succeeded status = 0
 <a id="method-capi_1ff737fffd18c663"></a>
 ## `nc_inq_dim`
 
+Найдите имя и длину измерения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9785,14 +10048,6 @@ int: succeeded status = 0
 ```c
 EXTERNL int nc_inq_dim ( int ncid , int dimid , char * name , size_t * lenp )
 ```
-
-Найдите имя и длину измерения.
-
-Длина неограниченного измерения, если таковое имеется, равна количеству записей, записанных на данный момент.
-
-nc_inq_dim_example Пример
-
-Вот пример использования nc_inq_dim() для определения длины измерения с именем lat, а также имени и текущей максимальной длины неограниченного измерения для существующего dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недопустимый ID.
@@ -9827,6 +10082,17 @@ nc_inq_dim_example Пример
 document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Длина неограниченного измерения, если таковое имеется, равна количеству записей, записанных на данный момент.
+
+nc_inq_dim_example Пример
+
+Вот пример использования nc_inq_dim() для определения длины измерения с именем lat, а также имени и текущей максимальной длины неограниченного измерения для существующего dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [ddim.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-216)
 
 Источник: [ddim.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L161) · [netcdf.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1104)
@@ -9836,6 +10102,8 @@ document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
 
 <a id="method-capi_f95cea5fd37bbe92"></a>
 ## `nc_inq_dimid`
+
+Найдите ID размера по названию.
 
 ### Аргументы
 
@@ -9851,10 +10119,6 @@ document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
 EXTERNL int nc_inq_dimid ( int ncid , const char * name , int * idp )
 ```
 
-Найдите ID размера по названию.
-
-function nc_inq_dimid возвращает (в качестве argument) ID измерения netCDF, учитывая имя измерения. Если ndims — это количество измерений, определенных для dataset netCDF, каждое измерение имеет ID между 0 и ndims-1.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недопустимый ID.
 ::NC_EBADDIM Недопустимый размер ID.
@@ -9865,6 +10129,13 @@ function nc_inq_dimid возвращает (в качестве argument) ID и�
 document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function nc_inq_dimid возвращает (в качестве argument) ID измерения netCDF, учитывая имя измерения. Если ndims — это количество измерений, определенных для dataset netCDF, каждое измерение имеет ID между 0 и ndims-1.
+
+</details>
+
 **Реализация C:** [ddim.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-152)
 
 Источник: [ddim.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L130) · [netcdf.h:1101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1101)
@@ -9874,6 +10145,8 @@ document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
 
 <a id="method-capi_acfc975fd2a3b7f1"></a>
 ## `nc_inq_dimids`
+
+Найдите все димиды для локации. При этом будут найдены все измерения в группе или любом из ее родителей.
 
 ### Аргументы
 
@@ -9889,8 +10162,6 @@ document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
 ```c
 EXTERNL int nc_inq_dimids ( int ncid , int * ndims , int * dimids , int include_parents )
 ```
-
-Найдите все димиды для локации. При этом будут найдены все измерения в группе или любом из ее родителей.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -9911,6 +10182,8 @@ document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_i
 <a id="method-capi_23dfbdd1c1a18237"></a>
 ## `nc_inq_dimlen`
 
+Найдите длину измерения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9924,14 +10197,6 @@ document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_i
 ```c
 EXTERNL int nc_inq_dimlen ( int ncid , int dimid , size_t * lenp )
 ```
-
-Найдите длину измерения.
-
-Длина неограниченного измерения, если таковое имеется, равна количеству записей, записанных на данный момент.
-
-nc_inq_dim_example3 Пример
-
-Вот пример использования nc_inq_dim() для определения длины измерения с именем lat, а также имени и текущей максимальной длины неограниченного измерения для существующего dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недопустимый ID.
@@ -9978,6 +10243,17 @@ int: succeeded status = 0
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Длина неограниченного измерения, если таковое имеется, равна количеству записей, записанных на данный момент.
+
+nc_inq_dim_example3 Пример
+
+Вот пример использования nc_inq_dim() для определения длины измерения с именем lat, а также имени и текущей максимальной длины неограниченного измерения для существующего dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [ddim.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-467)
 
 Источник: [ddim.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L419) · [netcdf.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1110)
@@ -9987,6 +10263,8 @@ int: succeeded status = 0
 
 <a id="method-capi_b5ac0c795e290872"></a>
 ## `nc_inq_dimname`
+
+Узнайте название измерения.
 
 ### Аргументы
 
@@ -10001,12 +10279,6 @@ int: succeeded status = 0
 ```c
 EXTERNL int nc_inq_dimname ( int ncid , int dimid , char * name )
 ```
-
-Узнайте название измерения.
-
-nc_inq_dim_example2 Пример
-
-Вот пример использования nc_inq_dim() для определения длины измерения с именем lat, а также имени и текущей максимальной длины неограниченного измерения для существующего dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недопустимый ID.
@@ -10041,6 +10313,15 @@ nc_inq_dim_example2 Пример
 document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+nc_inq_dim_example2 Пример
+
+Вот пример использования nc_inq_dim() для определения длины измерения с именем lat, а также имени и текущей максимальной длины неограниченного измерения для существующего dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [ddim.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-409)
 
 Источник: [ddim.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L359) · [netcdf.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1107)
@@ -10050,6 +10331,8 @@ document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
 
 <a id="method-capi_a7eb2eaed65a7fdd"></a>
 ## `nc_inq_enum`
+
+Получите информацию о type перечисления: его имя, базовый type и количество определенных member.
 
 ### Аргументы
 
@@ -10067,8 +10350,6 @@ document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
 ```c
 EXTERNL int nc_inq_enum ( int ncid , nc_type xtype , char * name , nc_type * base_nc_typep , size_t * base_sizep , size_t * num_membersp )
 ```
-
-Получите информацию о type перечисления: его имя, базовый type и количество определенных member.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -10092,6 +10373,8 @@ document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_
 <a id="method-capi_cfa299fabc452bd3"></a>
 ## `nc_inq_enum_ident`
 
+Если значение равно нулю и соответствующий идентификатор отсутствует, верните _UNDEFINED.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10106,8 +10389,6 @@ document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_
 ```c
 EXTERNL int nc_inq_enum_ident ( int ncid , nc_type xtype , long long value , char * identifier )
 ```
-
-Если значение равно нулю и соответствующий идентификатор отсутствует, верните _UNDEFINED.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -10131,6 +10412,8 @@ document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value inpu
 <a id="method-capi_49a95f21947059f5"></a>
 ## `nc_inq_enum_member`
 
+Получите информацию об member перечисления: имя и значение. Размер имени будет <= NC_MAX_NAME.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10146,8 +10429,6 @@ document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value inpu
 ```c
 EXTERNL int nc_inq_enum_member ( int ncid , nc_type xtype , int idx , char * name , void * value )
 ```
-
-Получите информацию об member перечисления: имя и значение. Размер имени будет <= NC_MAX_NAME.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -10171,6 +10452,8 @@ document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input
 <a id="method-capi_cff2cfe399a5d19a"></a>
 ## `nc_inq_filter_avail`
 
+Посмотрите, доступен ли фильтр
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10184,10 +10467,6 @@ document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input
 EXTERNL int nc_inq_filter_avail ( int ncid , unsigned id )
 ```
 
-Посмотрите, доступен ли фильтр
-
-Проверьте, доступен ли фильтр. Предпочел бы вернуть список всех доступных фильтров, но HDF5 не поддерживает такую ​​возможность.
-
 **Результат:** NC_NOERR, если фильтр доступен. NC_EBADID, если ncid недействителен. NC_ENOFILTER, если фильтр недоступен.
 
 **Форма вызова [`nc_inq_filter_avail`](../document.lm2#L78259):**
@@ -10195,6 +10474,13 @@ EXTERNL int nc_inq_filter_avail ( int ncid , unsigned id )
 ```lm2
 document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Проверьте, доступен ли фильтр. Предпочел бы вернуть список всех доступных фильтров, но HDF5 не поддерживает такую ​​возможность.
+
+</details>
 
 **Реализация C:** [dfilter.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-209)
 
@@ -10205,6 +10491,8 @@ document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
 
 <a id="method-capi_f41b490b149467c2"></a>
 ## `nc_inq_format`
+
+Добавлен 3.6.1  для возврата format файла netCDF.
 
 ### Аргументы
 
@@ -10218,8 +10506,6 @@ document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
 ```c
 EXTERNL int nc_inq_format ( int ncid , int * formatp )
 ```
-
-Добавлен 3.6.1  для возврата format файла netCDF.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Передан неверный ncid.
@@ -10240,6 +10526,8 @@ document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
 <a id="method-capi_e8920bac6d220f01"></a>
 ## `nc_inq_format_extended`
 
+Добавлен в 4.3.1  для возврата дополнительной информации о format.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10253,8 +10541,6 @@ document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
 ```c
 EXTERNL int nc_inq_format_extended ( int ncid , int * formatp , int * modep )
 ```
-
-Добавлен в 4.3.1  для возврата дополнительной информации о format.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -10276,6 +10562,8 @@ document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_mod
 <a id="method-capi_27ff7e229bf19c25"></a>
 ## `nc_inq_grp_full_ncid`
 
+По полному имени и ncid найдите группу ncid.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10289,8 +10577,6 @@ document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_mod
 ```c
 EXTERNL int nc_inq_grp_full_ncid ( int ncid , const char * full_name , int * grp_ncid )
 ```
-
-По полному имени и ncid найдите группу ncid.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -10314,6 +10600,8 @@ document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp
 <a id="method-capi_44e1c8ab7609fc43"></a>
 ## `nc_inq_grp_ncid`
 
+Учитывая имя и родительский ncid, найдите группу ncid.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10328,20 +10616,23 @@ document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp
 EXTERNL int nc_inq_grp_ncid ( int ncid , const char * grp_name , int * grp_ncid )
 ```
 
-Учитывая имя и родительский ncid, найдите группу ncid.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
 ::NC_ENOTNC4 Это не файл netCDF-4 .
 ::NC_ENOGRP Группа не найдена.
-
-примечание: {Это имеет ту же семантику, что и nc_inq_ncid}
 
 **Форма вызова [`nc_inq_grp_ncid`](../document.lm2#L71536):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: {Это имеет ту же семантику, что и nc_inq_ncid}
+
+</details>
 
 **Реализация C:** [dgroup.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-170)
 
@@ -10352,6 +10643,8 @@ document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
 
 <a id="method-capi_d9ad510360e74f23"></a>
 ## `nc_inq_grp_parent`
+
+Учитывая ncid, найдите ncid его родительской группы.
 
 ### Аргументы
 
@@ -10365,8 +10658,6 @@ document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
 ```c
 EXTERNL int nc_inq_grp_parent ( int ncid , int * parent_ncid )
 ```
-
-Учитывая ncid, найдите ncid его родительской группы.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -10388,6 +10679,8 @@ document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
 <a id="method-capi_ef1978ed25729772"></a>
 ## `nc_inq_grpname`
 
+Учитывая лоцид, найдите название группы. (Корневая группа называется "/".)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10400,8 +10693,6 @@ document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
 ```c
 EXTERNL int nc_inq_grpname ( int ncid , char * name )
 ```
-
-Учитывая лоцид, найдите название группы. (Корневая группа называется "/".)
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -10422,6 +10713,8 @@ document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
 <a id="method-capi_b1d5cb444dbbd452"></a>
 ## `nc_inq_grpname_full`
 
+Учитывая ncid, найдите полное имя и длину полного имени. (Корневая группа называется "/" и имеет длину 1.)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10435,8 +10728,6 @@ document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
 ```c
 EXTERNL int nc_inq_grpname_full ( int ncid , size_t * lenp , char * full_name )
 ```
-
-Учитывая ncid, найдите полное имя и длину полного имени. (Корневая группа называется "/" и имеет длину 1.)
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -10458,6 +10749,8 @@ document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name
 <a id="method-capi_5907fcd5bdcf6aaa"></a>
 ## `nc_inq_grpname_len`
 
+Учитывая ncid, найдите len полного имени.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10470,8 +10763,6 @@ document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name
 ```c
 EXTERNL int nc_inq_grpname_len ( int ncid , size_t * lenp )
 ```
-
-Учитывая ncid, найдите len полного имени.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -10493,6 +10784,8 @@ document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
 <a id="method-capi_d5e7218152d80b23"></a>
 ## `nc_inq_grps`
 
+Учитывая идентификатор местоположения, верните количество содержащихся в нем групп и array их лоцидов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10506,8 +10799,6 @@ document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
 ```c
 EXTERNL int nc_inq_grps ( int ncid , int * numgrps , int * ncids )
 ```
-
-Учитывая идентификатор местоположения, верните количество содержащихся в нем групп и array их лоцидов.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -10528,6 +10819,8 @@ document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
 <a id="method-capi_9a20060c44cb1494"></a>
 ## `nc_inq_libvers`
 
+Верните версию библиотеки.
+
 ### Аргументы
 
 Без аргументов.
@@ -10537,8 +10830,6 @@ document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
 ```c
 EXTERNL const char * nc_inq_libvers ( void )
 ```
-
-Верните версию библиотеки.
 
 **Результат:** короткая string, содержащая информацию о версии библиотеки.
 
@@ -10570,6 +10861,8 @@ int: hasAddress address != 0
 <a id="method-capi_1f5b04e95649ad17"></a>
 ## `nc_inq_natts`
 
+nc_inq_natts_example Пример
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10582,10 +10875,6 @@ int: hasAddress address != 0
 ```c
 EXTERNL int nc_inq_natts ( int ncid , int * nattsp )
 ```
-
-nc_inq_natts_example Пример
-
-Вот пример из nc_test4/tst_vars.c:
 
 **Результат:** ::NC_NOERR нет ошибок.
 ::NC_EBADID плохой NCID.
@@ -10615,6 +10904,13 @@ check_4D_example(char *file_name, int expected_format)
 document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вот пример из nc_test4/tst_vars.c:
+
+</details>
+
 **Реализация C:** [dattinq.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-300)
 
 Источник: [dattinq.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L263) · [netcdf.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1078)
@@ -10624,6 +10920,8 @@ document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
 
 <a id="method-capi_abfc6c2d0476f6b6"></a>
 ## `nc_inq_ncid`
+
+Учитывая ncid и имя группы (NULL получает корневую группу), верните locid.
 
 ### Аргументы
 
@@ -10638,8 +10936,6 @@ document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
 ```c
 EXTERNL int nc_inq_ncid ( int ncid , const char * name , int * grp_ncid )
 ```
-
-Учитывая ncid и имя группы (NULL получает корневую группу), верните locid.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -10662,6 +10958,8 @@ document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
 <a id="method-capi_ce1e2b60932617d0"></a>
 ## `nc_inq_ndims`
 
+Найдите количество измерений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10675,10 +10973,6 @@ document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
 EXTERNL int nc_inq_ndims ( int ncid , int * ndimsp )
 ```
 
-Найдите количество измерений.
-
-В файле классической модели netCDF эта function возвращает количество определенных измерений. В файле netCDF-4/HDF5  эта function возвращает количество измерений, доступных в группе, указанной ncid, которое может быть меньше общего количества измерений в файле. В файле netCDF-4/HDF5  размеры находятся во всех подгруппах, подподгруппах и т. д.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недействительный ID.
 
@@ -10687,6 +10981,13 @@ EXTERNL int nc_inq_ndims ( int ncid , int * ndimsp )
 ```lm2
 document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В файле классической модели netCDF эта function возвращает количество определенных измерений. В файле netCDF-4/HDF5  эта function возвращает количество измерений, доступных в группе, указанной ncid, которое может быть меньше общего количества измерений в файле. В файле netCDF-4/HDF5  размеры находятся во всех подгруппах, подподгруппах и т. д.
+
+</details>
 
 **Реализация C:** [ddim.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-317)
 
@@ -10697,6 +10998,8 @@ document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
 
 <a id="method-capi_39d1e2b9b731cc3e"></a>
 ## `nc_inq_nvars`
+
+Узнайте количество переменных в файле или группе.
 
 ### Аргументы
 
@@ -10710,8 +11013,6 @@ document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
 ```c
 EXTERNL int nc_inq_nvars ( int ncid , int * nvarsp )
 ```
-
-Узнайте количество переменных в файле или группе.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -10732,6 +11033,8 @@ document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
 <a id="method-capi_523bfb96cafe9a3d"></a>
 ## `nc_inq_opaque`
 
+Получите информацию о непрозрачном type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10746,8 +11049,6 @@ document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
 ```c
 EXTERNL int nc_inq_opaque ( int ncid , nc_type xtype , char * name , size_t * sizep )
 ```
-
-Получите информацию о непрозрачном type.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -10771,6 +11072,8 @@ document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_siz
 <a id="method-capi_29f5874b337031ef"></a>
 ## `nc_inq_path`
 
+Узнайте путь, используемый для открытия/создания файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10784,8 +11087,6 @@ document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_siz
 ```c
 EXTERNL int nc_inq_path ( int ncid , size_t * pathlen , char * path )
 ```
-
-Узнайте путь, используемый для открытия/создания файла.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -10807,6 +11108,8 @@ document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
 <a id="method-capi_6c2680747e67b709"></a>
 ## `nc_inq_type`
 
+Получите имя и размер type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10821,8 +11124,6 @@ document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
 ```c
 EXTERNL int nc_inq_type ( int ncid , nc_type xtype , char * name , size_t * size )
 ```
-
-Получите имя и размер type.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -10880,6 +11181,8 @@ document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
 <a id="method-capi_1eb69ffc8bc03653"></a>
 ## `nc_inq_type_equal`
 
+Два type равны?
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10895,8 +11198,6 @@ document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
 ```c
 EXTERNL int nc_inq_type_equal ( int ncid1 , nc_type typeid1 , int ncid2 , nc_type typeid2 , int * equal )
 ```
-
-Два type равны?
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -10920,6 +11221,8 @@ document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 i
 <a id="method-capi_e24ec1da8e63afe6"></a>
 ## `nc_inq_typeid`
 
+Получите идентификатор type по имени, которое может быть полным именем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10933,8 +11236,6 @@ document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 i
 ```c
 EXTERNL int nc_inq_typeid ( int ncid , const char * name , nc_type * typeidp )
 ```
-
-Получите идентификатор type по имени, которое может быть полным именем.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -10958,6 +11259,8 @@ document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
 <a id="method-capi_fa6751c816e4ec04"></a>
 ## `nc_inq_typeids`
 
+Найдите все определяемые пользователем type для местоположения. При этом будут найдены все определяемые пользователем type в группе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10971,8 +11274,6 @@ document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
 ```c
 EXTERNL int nc_inq_typeids ( int ncid , int * ntypes , int * typeids )
 ```
-
-Найдите все определяемые пользователем type для местоположения. При этом будут найдены все определяемые пользователем type в группе.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -10993,6 +11294,8 @@ document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
 <a id="method-capi_5a931a36b0346fd9"></a>
 ## `nc_inq_unlimdim`
 
+Найдите ID неограниченного измерения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11006,10 +11309,6 @@ document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
 EXTERNL int nc_inq_unlimdim ( int ncid , int * unlimdimidp )
 ```
 
-Найдите ID неограниченного измерения.
-
-Эта function находит ID неограниченного размера. Для файлов netCDF-4/HDF5  (которые могут иметь более одного неограниченного измерения) возвращается ID первого неограниченного измерения. Для этих файлов nc_inq_unlimdims() вернет все неограниченные идентификаторы измерений.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недействительный ID.
 
@@ -11018,6 +11317,13 @@ EXTERNL int nc_inq_unlimdim ( int ncid , int * unlimdimidp )
 ```lm2
 document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function находит ID неограниченного размера. Для файлов netCDF-4/HDF5  (которые могут иметь более одного неограниченного измерения) возвращается ID первого неограниченного измерения. Для этих файлов nc_inq_unlimdims() вернет все неограниченные идентификаторы измерений.
+
+</details>
 
 **Реализация C:** [ddim.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-350)
 
@@ -11028,6 +11334,8 @@ document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
 
 <a id="method-capi_10452ccd88de5671"></a>
 ## `nc_inq_unlimdims`
+
+Следующая function предназначена только для NetCDF-4.
 
 ### Аргументы
 
@@ -11042,20 +11350,6 @@ document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
 ```c
 EXTERNL int nc_inq_unlimdims ( int ncid , int * nunlimdimsp , int * unlimdimidsp )
 ```
-
-Следующая function предназначена только для NetCDF-4.
-
-Номер возврата и список неограниченных размеров.
-
-В файлах netCDF-4  возможно иметь несколько неограниченных размеров. Эта function возвращает список неограниченных идентификаторов измерений, видимых в группе.
-
-Измерения видны в группе, если они были определены в этой группе или любой родительской группе.
-
-nc_inq_unlimdims_example Пример
-
-Вот пример из nc_test4/tst_dims.c. В этом примере мы создаем файл с двумя неограниченными размерами, а затем вызываем nc_inq_unlimdims(), чтобы проверить, что существуют неограниченные размеры 2 и что у них есть димиды 0 и 1.
-
-Эта function вернет одно из следующих значений.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный идентификатор группы.
@@ -11093,6 +11387,23 @@ nc_inq_unlimdims_example Пример
 document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Номер возврата и список неограниченных размеров.
+
+В файлах netCDF-4  возможно иметь несколько неограниченных размеров. Эта function возвращает список неограниченных идентификаторов измерений, видимых в группе.
+
+Измерения видны в группе, если они были определены в этой группе или любой родительской группе.
+
+nc_inq_unlimdims_example Пример
+
+Вот пример из nc_test4/tst_dims.c. В этом примере мы создаем файл с двумя неограниченными размерами, а затем вызываем nc_inq_unlimdims(), чтобы проверить, что существуют неограниченные размеры 2 и что у них есть димиды 0 и 1.
+
+Эта function вернет одно из следующих значений.
+
+</details>
+
 **Реализация C:** [dvarinq.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-673)
 
 Источник: [dvarinq.c:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L608) · [netcdf.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1083) · [netcdf.h:1085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1085)
@@ -11102,6 +11413,8 @@ document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlim
 
 <a id="method-capi_d24db48542007b5d"></a>
 ## `nc_inq_user_format`
+
+Узнайте о пользовательском format.
 
 ### Аргументы
 
@@ -11116,8 +11429,6 @@ document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlim
 ```c
 EXTERNL int nc_inq_user_format ( int mode_flag , NC_Dispatch * * dispatch_table , char * magic_number )
 ```
-
-Узнайте о пользовательском format.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Неверный ввод.
@@ -11138,6 +11449,8 @@ document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table i
 <a id="method-capi_14dea96e40318c1c"></a>
 ## `nc_inq_user_type`
 
+Узнайте о type, определяемом пользователем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11155,8 +11468,6 @@ document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table i
 ```c
 EXTERNL int nc_inq_user_type ( int ncid , nc_type xtype , char * name , size_t * size , nc_type * base_nc_typep , size_t * nfieldsp , int * classp )
 ```
-
-Узнайте о type, определяемом пользователем.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -11180,6 +11491,8 @@ document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_
 <a id="method-capi_a3cc35a377878e4b"></a>
 ## `nc_inq_var`
 
+Пример nc_inq_var_example_id_query_2 (найти ID переменной)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11197,10 +11510,6 @@ document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_
 ```c
 EXTERNL int nc_inq_var ( int ncid , int varid , char * name , nc_type * xtypep , int * ndimsp , int * dimidsp , int * nattsp )
 ```
-
-Пример nc_inq_var_example_id_query_2 (найти ID переменной)
-
-Вот пример использования nc_inq_var() для получения информации о переменной с именем rh в существующем dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -11235,6 +11544,13 @@ EXTERNL int nc_inq_var ( int ncid , int varid , char * name , nc_type * xtypep ,
 document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вот пример использования nc_inq_var() для получения информации о переменной с именем rh в существующем dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [dvarinq.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-124)
 
 Источник: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L68) · [netcdf.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1246)
@@ -11244,6 +11560,8 @@ document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep
 
 <a id="method-capi_2f6269c497998aeb"></a>
 ## `nc_inq_var_blosc`
+
+Узнайте, включено ли сжатие Blosc для переменной, и если да, то какие настройки.
 
 ### Аргументы
 
@@ -11263,17 +11581,20 @@ document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep
 EXTERNL int nc_inq_var_blosc ( int ncid , int varid , int * hasfilterp , unsigned * subcompressorp , unsigned * levelp , unsigned * blocksizep , unsigned * addshufflep )
 ```
 
-Узнайте, включено ли сжатие Blosc для переменной, и если да, то какие настройки.
-
 **Результат:** 0 в случае успеха, в противном случае — error code.
-
-с: 4.9.0
 
 **Форма вызова [`nc_inq_var_blosc`](../document.lm2#L76380):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+с: 4.9.0
+
+</details>
 
 **Реализация C:** [dfilter.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-442)
 
@@ -11284,6 +11605,8 @@ document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp 
 
 <a id="method-capi_5483fdcc1e1f077c"></a>
 ## `nc_inq_var_bzip2`
+
+Узнайте, включено ли сжатие bzip2 для переменной, и, если да, настройку уровня.
 
 ### Аргументы
 
@@ -11300,17 +11623,20 @@ document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp 
 EXTERNL int nc_inq_var_bzip2 ( int ncid , int varid , int * hasfilterp , int * levelp )
 ```
 
-Узнайте, включено ли сжатие bzip2 для переменной, и, если да, настройку уровня.
-
 **Результат:** 0 в случае успеха, в противном случае — error code.
-
-с: 4.9.0
 
 **Форма вызова [`nc_inq_var_bzip2`](../document.lm2#L76254):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+с: 4.9.0
+
+</details>
 
 **Реализация C:** [dfilter.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-271)
 
@@ -11321,6 +11647,8 @@ document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp 
 
 <a id="method-capi_7ab8a83265040399"></a>
 ## `nc_inq_var_chunking`
+
+Inq фрагментирование данных для var.
 
 ### Аргументы
 
@@ -11336,10 +11664,6 @@ document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp 
 ```c
 EXTERNL int nc_inq_var_chunking ( int ncid , int varid , int * storagep , size_t * chunksizesp )
 ```
-
-Inq фрагментирование данных для var.
-
-nc_inq_var_chunking_example Пример
 
 **Результат:** ::NC_NOERR — ошибок нет.
 ::NC_EBADID — неверный ncid.
@@ -11388,6 +11712,13 @@ nc_inq_var_chunking_example Пример
 document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+nc_inq_var_chunking_example Пример
+
+</details>
+
 **Реализация C:** [dvarinq.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-466)
 
 Источник: [dvarinq.c:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L404) · [netcdf.h:992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L992) · [netcdf.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L994)
@@ -11397,6 +11728,8 @@ document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep
 
 <a id="method-capi_4962ac6426ecf82f"></a>
 ## `nc_inq_var_deflate`
+
+Узнайте настройки сжатия var.
 
 ### Аргументы
 
@@ -11413,8 +11746,6 @@ document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep
 ```c
 EXTERNL int nc_inq_var_deflate ( int ncid , int varid , int * shufflep , int * deflatep , int * deflate_levelp )
 ```
-
-Узнайте настройки сжатия var.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -11436,6 +11767,8 @@ document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep 
 <a id="method-capi_b3efe86c7cca5d43"></a>
 ## `nc_inq_var_endian`
 
+Узнайте о byte order переменной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11449,8 +11782,6 @@ document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep 
 ```c
 EXTERNL int nc_inq_var_endian ( int ncid , int varid , int * endianp )
 ```
-
-Узнайте о byte order переменной.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_ENOTNC4 Это не файл netCDF-4 .
@@ -11473,6 +11804,8 @@ document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
 <a id="method-capi_e0465e3ca14fbd46"></a>
 ## `nc_inq_var_fill`
 
+Настройка значения заполнения Inq для переменной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11487,8 +11820,6 @@ document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
 ```c
 EXTERNL int nc_inq_var_fill ( int ncid , int varid , int * no_fill , void * fill_valuep )
 ```
-
-Настройка значения заполнения Inq для переменной.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -11510,6 +11841,8 @@ document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill inpu
 <a id="method-capi_7d52961a8446bde3"></a>
 ## `nc_inq_var_filter`
 
+Узнайте о первом фильтре по переменной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11526,11 +11859,6 @@ document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill inpu
 EXTERNL int nc_inq_var_filter ( int ncid , int varid , unsigned int * idp , size_t * nparams , unsigned int * params )
 ```
 
-Узнайте о первом фильтре по переменной.
-
-Найдите первый фильтр (если есть), связанный с переменной.
-Предполагается format HDF5 с использованием unsigned int.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_ENOTNC4 Это не файл netCDF-4 .
 ::NC_EBADID Неверный NCID.
@@ -11542,6 +11870,14 @@ EXTERNL int nc_inq_var_filter ( int ncid , int varid , unsigned int * idp , size
 document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Найдите первый фильтр (если есть), связанный с переменной.
+Предполагается format HDF5 с использованием unsigned int.
+
+</details>
+
 **Реализация C:** [dfilter.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-167)
 
 Источник: [dfilter.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L139) · [netcdf.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1017) · [netcdf.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1019)
@@ -11551,6 +11887,8 @@ document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_
 
 <a id="method-capi_98525674d546605c"></a>
 ## `nc_inq_var_filter_ids`
+
+Как обычно, ожидается, что это будет вызвано дважды: один раз для получения количества фильтров, а затем второй раз для чтения идентификаторов.
 
 ### Аргументы
 
@@ -11567,11 +11905,6 @@ document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_
 EXTERNL int nc_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , unsigned int * filterids )
 ```
 
-Как обычно, ожидается, что это будет вызвано дважды: один раз для получения количества фильтров, а затем второй раз для чтения идентификаторов.
-
-Найдите набор фильтров (если есть), связанных с переменной.
-Предполагается format HDF5 с использованием unsigned целых чисел.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_ENOTNC4 Это не файл netCDF-4 .
 ::NC_EBADID Неверный ncid ::NC_ENOTVAR Недопустимая переменная ID.
@@ -11583,6 +11916,14 @@ EXTERNL int nc_inq_var_filter_ids ( int ncid , int varid , size_t * nfilters , u
 document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Найдите набор фильтров (если есть), связанных с переменной.
+Предполагается format HDF5 с использованием unsigned целых чисел.
+
+</details>
+
 **Реализация C:** [dfilter.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-59)
 
 Источник: [dfilter.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L39) · [netcdf_filter.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L84) · [netcdf_filter.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L86)
@@ -11592,6 +11933,8 @@ document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilte
 
 <a id="method-capi_e797dd2c9b42b6b6"></a>
 ## `nc_inq_var_filter_info`
+
+Узнайте о фильтре с указанным идентификатором по переменной.
 
 ### Аргументы
 
@@ -11609,11 +11952,6 @@ document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilte
 EXTERNL int nc_inq_var_filter_info ( int ncid , int varid , unsigned int id , size_t * nparams , unsigned int * params )
 ```
 
-Узнайте о фильтре с указанным идентификатором по переменной.
-
-Найдите информацию о параметрах фильтра (если есть), связанного с переменной и с указанным идентификатором.
-Предполагается format HDF5 с использованием unsigned целых чисел.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_ENOTNC4 Это не файл netCDF-4 .
 ::NC_EBADID Неверный NCID.
@@ -11626,6 +11964,14 @@ EXTERNL int nc_inq_var_filter_info ( int ncid , int varid , unsigned int id , si
 document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Найдите информацию о параметрах фильтра (если есть), связанного с переменной и с указанным идентификатором.
+Предполагается format HDF5 с использованием unsigned целых чисел.
+
+</details>
+
 **Реализация C:** [dfilter.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-95)
 
 Источник: [dfilter.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L71) · [netcdf_filter.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L88) · [netcdf_filter.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L89)
@@ -11635,6 +11981,8 @@ document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id in
 
 <a id="method-capi_25fcc724a31ca07e"></a>
 ## `nc_inq_var_fletcher32`
+
+Запросите контрольную сумму fletcher32 для переменной.
 
 ### Аргументы
 
@@ -11649,8 +11997,6 @@ document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id in
 ```c
 EXTERNL int nc_inq_var_fletcher32 ( int ncid , int varid , int * fletcher32p )
 ```
-
-Запросите контрольную сумму fletcher32 для переменной.
 
 **Результат:** ::NC_NOERR — ошибок нет.
 ::NC_EBADID — неверный ncid.
@@ -11673,6 +12019,8 @@ document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletch
 <a id="method-capi_0e1e778d135fb414"></a>
 ## `nc_inq_var_quantize`
 
+Узнайте настройки квантования переменной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11688,17 +12036,20 @@ document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletch
 EXTERNL int nc_inq_var_quantize ( int ncid , int varid , int * quantize_modep , int * nsdp )
 ```
 
-Узнайте настройки квантования переменной.
-
 **Результат:** 0 в случае успеха, в противном случае — error code.
-
-с: 4.9.0
 
 **Форма вызова [`nc_inq_var_quantize`](../document.lm2#L76307):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+с: 4.9.0
+
+</details>
 
 **Реализация C:** [dvarinq.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-546)
 
@@ -11709,6 +12060,8 @@ document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize
 
 <a id="method-capi_4ef6730158b17e47"></a>
 ## `nc_inq_var_szip`
+
+Узнайте настройки szip var.
 
 ### Аргументы
 
@@ -11724,8 +12077,6 @@ document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize
 ```c
 EXTERNL int nc_inq_var_szip ( int ncid , int varid , int * options_maskp , int * pixels_per_blockp )
 ```
-
-Узнайте настройки szip var.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -11748,6 +12099,8 @@ document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_mask
 <a id="method-capi_33e3755842542838"></a>
 ## `nc_inq_var_zstandard`
 
+Узнайте, включено ли сжатие Zstandard для переменной, и, если да, настройку уровня.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11763,17 +12116,20 @@ document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_mask
 EXTERNL int nc_inq_var_zstandard ( int ncid , int varid , int * hasfilterp , int * levelp )
 ```
 
-Узнайте, включено ли сжатие Zstandard для переменной, и, если да, настройку уровня.
-
 **Результат:** 0 в случае успеха, в противном случае — error code.
-
-с: 4.9.0
 
 **Форма вызова [`nc_inq_var_zstandard`](../document.lm2#L76266):**
 
 ```lm2
 document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+с: 4.9.0
+
+</details>
 
 **Реализация C:** [dfilter.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-348)
 
@@ -11784,6 +12140,8 @@ document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilt
 
 <a id="method-capi_d7116352207c3952"></a>
 ## `nc_inq_vardimid`
+
+Узнайте dimension IDs, связанные с переменной.
 
 ### Аргументы
 
@@ -11798,8 +12156,6 @@ document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilt
 ```c
 EXTERNL int nc_inq_vardimid ( int ncid , int varid , int * dimidsp )
 ```
-
-Узнайте dimension IDs, связанные с переменной.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -11821,6 +12177,8 @@ document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
 <a id="method-capi_f5aee3a7923cf9c6"></a>
 ## `nc_inq_varid`
 
+Пример nc_inq_varid_example_id_query (найти ID переменной)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11834,10 +12192,6 @@ document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
 ```c
 EXTERNL int nc_inq_varid ( int ncid , const char * name , int * varidp )
 ```
-
-Пример nc_inq_varid_example_id_query (найти ID переменной)
-
-Вот пример использования nc_inq_varid для определения ID переменной с именем rh в существующем dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -11863,6 +12217,13 @@ EXTERNL int nc_inq_varid ( int ncid , const char * name , int * varidp )
 document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вот пример использования nc_inq_varid для определения ID переменной с именем rh в существующем dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [dvarinq.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-60)
 
 Источник: [dvarinq.c:22](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L22) · [netcdf.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1250)
@@ -11872,6 +12233,8 @@ document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
 
 <a id="method-capi_e6386adb2874c50f"></a>
 ## `nc_inq_varids`
+
+Получите список идентификаторов для всех переменных в группе.
 
 ### Аргументы
 
@@ -11886,8 +12249,6 @@ document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
 ```c
 EXTERNL int nc_inq_varids ( int ncid , int * nvars , int * varids )
 ```
-
-Получите список идентификаторов для всех переменных в группе.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -11942,6 +12303,8 @@ document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
 <a id="method-capi_1990d8bde4ea7808"></a>
 ## `nc_inq_varnatts`
 
+Узнайте, сколько атрибутов связано с переменной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11955,8 +12318,6 @@ document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
 ```c
 EXTERNL int nc_inq_varnatts ( int ncid , int varid , int * nattsp )
 ```
-
-Узнайте, сколько атрибутов связано с переменной.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -11978,6 +12339,8 @@ document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
 <a id="method-capi_04ab56fc199fc37d"></a>
 ## `nc_inq_varndims`
 
+Узнайте, сколько измерений связано с переменной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11991,8 +12354,6 @@ document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
 ```c
 EXTERNL int nc_inq_varndims ( int ncid , int varid , int * ndimsp )
 ```
-
-Узнайте, сколько измерений связано с переменной.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -12014,6 +12375,8 @@ document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
 <a id="method-capi_0e95e65422892144"></a>
 ## `nc_inq_vartype`
 
+Узнайте type переменной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12027,8 +12390,6 @@ document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
 ```c
 EXTERNL int nc_inq_vartype ( int ncid , int varid , nc_type * xtypep )
 ```
-
-Узнайте type переменной.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -12050,6 +12411,8 @@ document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
 <a id="method-capi_5960b084bdc24380"></a>
 ## `nc_inq_vlen`
 
+Узнайте о влене.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12065,8 +12428,6 @@ document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
 ```c
 EXTERNL int nc_inq_vlen ( int ncid , nc_type xtype , char * name , size_t * datum_sizep , nc_type * base_nc_typep )
 ```
-
-Узнайте о влене.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -12090,6 +12451,8 @@ document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum
 <a id="method-capi_ddb5678aa282b3be"></a>
 ## `nc_insert_array_compound`
 
+Вставьте именованный array в составной type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12107,8 +12470,6 @@ document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum
 ```c
 EXTERNL int nc_insert_array_compound ( int ncid , nc_type xtype , const char * name , size_t offset , nc_type field_typeid , int ndims , const int * dim_sizes )
 ```
-
-Вставьте именованный array в составной type.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -12138,6 +12499,8 @@ document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_nam
 <a id="method-capi_b55ba291b249d9c0"></a>
 ## `nc_insert_compound`
 
+Вставьте именованное field в составной type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12153,8 +12516,6 @@ document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_nam
 ```c
 EXTERNL int nc_insert_compound ( int ncid , nc_type xtype , const char * name , size_t offset , nc_type field_typeid )
 ```
-
-Вставьте именованное field в составной type.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -12183,6 +12544,8 @@ document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name inpu
 <a id="method-capi_a4d3e31cc08e79af"></a>
 ## `nc_insert_enum`
 
+Вставьте именованное значение в type перечисления. Значение должно соответствовать размеру type перечисления, размер имени должен быть <= NC_MAX_NAME.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12197,8 +12560,6 @@ document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name inpu
 ```c
 EXTERNL int nc_insert_enum ( int ncid , nc_type xtype , const char * name , const void * value )
 ```
-
-Вставьте именованное значение в type перечисления. Значение должно соответствовать размеру type перечисления, размер имени должен быть <= NC_MAX_NAME.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -12239,6 +12600,8 @@ int: succeeded status = 0
 <a id="method-capi_64d4f869fd1f1cf2"></a>
 ## `nc_open`
 
+Откройте существующий файл netCDF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12253,10 +12616,6 @@ int: succeeded status = 0
 EXTERNL int nc_open ( const char * path , int mode , int * ncidp )
 ```
 
-Откройте существующий файл netCDF.
-
-Эта function открывает для доступа существующий dataset netCDF. Он автоматически определяет основной format файла. Используйте тот же вызов, чтобы открыть классический файл netCDF или файл netCDF-4 .
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EPERM Попытка создать файл netCDF в каталоге, где у вас нет разрешения на открытие файлов.
 ::NC_ENFILE Открыто слишком много файлов ::NC_ENOMEM Недостаточно memory.
@@ -12266,12 +12625,6 @@ EXTERNL int nc_open ( const char * path , int mode , int * ncidp )
 
 Вот пример использования nc_open() для открытия существующего dataset netCDF.
 назван foo.nc для закрытого доступа read-only:
-
-Примечание. При открытии файла netCDF-4 файла HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
-
-nc_open() возвращает значение NC_NOERR, если ошибок не произошло. В противном случае возвращаемый статус указывает на ошибку. Возможные причины ошибок:
-
-Обратите внимание, что nc_open(path,omode,ncidp) эквивалентен вызову nc__open(path,omode,NC_SIZEHINT_DEFAULT,NULL,ncidp).
 
 **Пример из документации:**
 
@@ -12291,6 +12644,19 @@ if (status != NC_NOERR) handle_error(status);
 document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function открывает для доступа существующий dataset netCDF. Он автоматически определяет основной format файла. Используйте тот же вызов, чтобы открыть классический файл netCDF или файл netCDF-4 .
+
+Примечание. При открытии файла netCDF-4 файла HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
+
+nc_open() возвращает значение NC_NOERR, если ошибок не произошло. В противном случае возвращаемый статус указывает на ошибку. Возможные причины ошибок:
+
+Обратите внимание, что nc_open(path,omode,ncidp) эквивалентен вызову nc__open(path,omode,NC_SIZEHINT_DEFAULT,NULL,ncidp).
+
+</details>
+
 **Реализация C:** [dfile.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-694)
 
 Источник: [dfile.c:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L580) · [netcdf.h:660](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L660)
@@ -12300,6 +12666,8 @@ document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
 
 <a id="method-capi_20de77c96a571ac0"></a>
 ## `nc_open_mem`
+
+Рассматривайте блок memory как файл; read-only
 
 ### Аргументы
 
@@ -12316,8 +12684,6 @@ document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
 ```c
 EXTERNL int nc_open_mem ( const char * path , int mode , size_t size , void * memory , int * ncidp )
 ```
-
-Рассматривайте блок memory как файл; read-only
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -12365,6 +12731,8 @@ document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory
 <a id="method-capi_84d78c272ed4270f"></a>
 ## `nc_open_memio`
 
+Альтернатива nc_open_mem с расширенными возможностями См. docs/inmemory.md
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12379,8 +12747,6 @@ document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory
 ```c
 EXTERNL int nc_open_memio ( const char * path , int mode , NC_memio * info , int * ncidp )
 ```
-
-Альтернатива nc_open_mem с расширенными возможностями См. docs/inmemory.md
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -12428,6 +12794,8 @@ document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncid
 <a id="method-capi_6a678172f828ae2e"></a>
 ## `nc_open_par`
 
+Откройте файл и включите параллельный ввод-вывод.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12444,19 +12812,6 @@ document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncid
 EXTERNL int nc_open_par ( const char * path , int mode , MPI_Comm comm , MPI_Info info , int * ncidp )
 ```
 
-Откройте файл и включите параллельный ввод-вывод.
-
-Откройте существующий файл netCDF для параллельного ввода-вывода.
-
-Эта function открывает существующий dataset netCDF для параллельного доступа к вводу/выводу. Он автоматически определяет основной format файла. Используйте тот же вызов, чтобы открыть классический netCDF, битовое offset 64, файл CDF-5,  или netCDF-4 .
-
-Доступ к параллельному вводу-выводу доступен только в сборках библиотек, поддерживающих параллельный ввод-вывод. Для поддержки параллельного ввода-вывода netCDF должен быть собран с netCDF-4 enabled (настройте параметры --enable-netcdf-4 и --enable-parallel4) и с библиотекой HDF5, поддерживающей параллельный ввод-вывод, или с поддержкой библиотеки PnetCDF через параметр --enable-pnetcdf.
-Эта function является коллективной, т.е. должна вызываться всеми процессами MPI, определенными в коммуникаторе MPI, argument comm. Кроме того, значения argument этой function должны быть одинаковыми для всех процессов MPI.
-
-Нет необходимости передавать какую-либо информацию о format открываемого файла. type файла будет автоматически определен библиотекой netCDF.
-
-Начиная с версии 4.3.1.2, , несколько вызовов nc_open_par() с одним и тем же путем будут возвращать одно и то же значение ncid.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_ENOPAR Библиотека не была построена с функциями параллельного ввода-вывода.
 ::NC_EPERM: попытка открыть файл netCDF, если у вас нет разрешения на запись в него.
@@ -12469,8 +12824,6 @@ EXTERNL int nc_open_par ( const char * path , int mode , MPI_Comm comm , MPI_Inf
 <h1>Примеры</h1>
 
 Вот пример использования nc_open_par() из example/C/parallel_vara.c.
-
-Примечание. При открытии файла netCDF-4 файла HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
 
 **Пример из документации:**
 
@@ -12492,6 +12845,24 @@ EXTERNL int nc_open_par ( const char * path , int mode , MPI_Comm comm , MPI_Inf
 document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Откройте существующий файл netCDF для параллельного ввода-вывода.
+
+Эта function открывает существующий dataset netCDF для параллельного доступа к вводу/выводу. Он автоматически определяет основной format файла. Используйте тот же вызов, чтобы открыть классический netCDF, битовое offset 64, файл CDF-5,  или netCDF-4 .
+
+Доступ к параллельному вводу-выводу доступен только в сборках библиотек, поддерживающих параллельный ввод-вывод. Для поддержки параллельного ввода-вывода netCDF должен быть собран с netCDF-4 enabled (настройте параметры --enable-netcdf-4 и --enable-parallel4) и с библиотекой HDF5, поддерживающей параллельный ввод-вывод, или с поддержкой библиотеки PnetCDF через параметр --enable-pnetcdf.
+Эта function является коллективной, т.е. должна вызываться всеми процессами MPI, определенными в коммуникаторе MPI, argument comm. Кроме того, значения argument этой function должны быть одинаковыми для всех процессов MPI.
+
+Нет необходимости передавать какую-либо информацию о format открываемого файла. type файла будет автоматически определен библиотекой netCDF.
+
+Начиная с версии 4.3.1.2, , несколько вызовов nc_open_par() с одним и тем же путем будут возвращать одно и то же значение ncid.
+
+Примечание. При открытии файла netCDF-4 файла HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
+
+</details>
+
 **Реализация C:** [dparallel.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-208)
 
 Источник: [dparallel.c:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L135) · [netcdf_par.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L39) · [netcdf_par.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L41)
@@ -12501,6 +12872,8 @@ document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info i
 
 <a id="method-capi_173bc46b24a3d575"></a>
 ## `nc_open_par_fortran`
+
+Это то же самое, что и nc_open_par(), но принимает данные связи/информации MPI как integer.
 
 ### Аргументы
 
@@ -12517,8 +12890,6 @@ document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info i
 ```c
 EXTERNL int nc_open_par_fortran ( const char * path , int mode , int comm , int info , int * ncidp )
 ```
-
-Это то же самое, что и nc_open_par(), но принимает данные связи/информации MPI как integer.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Неверные parameter.
@@ -12542,6 +12913,8 @@ document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm inpu
 <a id="method-capi_32e8f265188f9575"></a>
 ## `nc_plugin_path_get`
 
+Возвращает текущую последовательность каталогов во внутреннем глобальном списке путей плагина. Поскольку эта function не изменяет путь к плагину, ее можно вызвать в любое время.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12553,8 +12926,6 @@ document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm inpu
 ```c
 EXTERNL int nc_plugin_path_get ( NCPluginList * dirs )
 ```
-
-Возвращает текущую последовательность каталогов во внутреннем глобальном списке путей плагина. Поскольку эта function не изменяет путь к плагину, ее можно вызвать в любое время.
 
 **Результат:** NC_NOERR | NC_EXXX
 
@@ -12574,6 +12945,8 @@ document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
 <a id="method-capi_ddc57a2346b53e77"></a>
 ## `nc_plugin_path_ndirs`
 
+Возвращает длину текущей последовательности каталогов во внутреннем глобальном списке путей плагина.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12585,8 +12958,6 @@ document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
 ```c
 EXTERNL int nc_plugin_path_ndirs ( size_t * ndirsp )
 ```
-
-Возвращает длину текущей последовательности каталогов во внутреннем глобальном списке путей плагина.
 
 **Результат:** NC_NOERR | NC_EXXX
 
@@ -12606,6 +12977,8 @@ document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
 <a id="method-capi_1de7e09f1ec9d46a"></a>
 ## `nc_plugin_path_set`
 
+Очистите текущую последовательность внутренних путей и замените argument последовательности каталогов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12618,13 +12991,6 @@ document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
 EXTERNL int nc_plugin_path_set ( NCPluginList * dirs )
 ```
 
-Очистите текущую последовательность внутренних путей и замените argument последовательности каталогов.
-
-Использование argument paths NULL или argument npaths 0 очистит набор путей к плагинам.
-
-Очистите текущую последовательность внутренних путей и замените argument последовательности каталогов.
-Использование argument dirs->ndirs 0 очистит набор каталогов плагинов.
-
 **Результат:** NC_NOERR | NC_EXXX
 
 **Форма вызова [`nc_plugin_path_set`](../document.lm2#L78720):**
@@ -12632,6 +12998,16 @@ EXTERNL int nc_plugin_path_set ( NCPluginList * dirs )
 ```lm2
 document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Использование argument paths NULL или argument npaths 0 очистит набор путей к плагинам.
+
+Очистите текущую последовательность внутренних путей и замените argument последовательности каталогов.
+Использование argument dirs->ndirs 0 очистит набор каталогов плагинов.
+
+</details>
 
 **Реализация C:** [dplugins.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=ru#line-271)
 
@@ -12642,6 +13018,8 @@ document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
 
 <a id="method-capi_eebf060127c71c90"></a>
 ## `nc_put_att`
+
+Напишите атрибут любого type.
 
 ### Аргументы
 
@@ -12659,12 +13037,6 @@ document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
 ```c
 EXTERNL int nc_put_att ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const void * op )
 ```
-
-Напишите атрибут любого type.
-
-nc_put_att_double_example Пример
-
-Вот пример использования nc_put_att_double() для добавления атрибута переменной с именем valid_range для переменной netCDF с именем rh и nc_put_att_text() для добавления глобального атрибута с именем title в существующий dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -12707,6 +13079,15 @@ nc_put_att_double_example Пример
 ```lm2
 document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+nc_put_att_double_example Пример
+
+Вот пример использования nc_put_att_double() для добавления атрибута переменной с именем valid_range для переменной netCDF с именем rh и nc_put_att_text() для добавления глобального атрибута с именем title в существующий dataset netCDF с именем foo.nc:
+
+</details>
 
 **Реализация C:** [dattput.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-222)
 
@@ -13029,6 +13410,8 @@ document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input
 <a id="method-capi_090a6d7088166c4a"></a>
 ## `nc_put_att_text`
 
+Начать {put,get}_att
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13044,12 +13427,6 @@ document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input
 ```c
 EXTERNL int nc_put_att_text ( int ncid , int varid , const char * name , size_t len , const char * op )
 ```
-
-Начать {put,get}_att
-
-nc_put_att_text_example Пример
-
-Вот пример использования nc_put_att_double() для добавления атрибута переменной с именем valid_range для переменной netCDF с именем rh и nc_put_att_text() для добавления глобального атрибута с именем title в существующий dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -13105,6 +13482,15 @@ int: succeeded status = 0
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+nc_put_att_text_example Пример
+
+Вот пример использования nc_put_att_double() для добавления атрибута переменной с именем valid_range для переменной netCDF с именем rh и nc_put_att_text() для добавления глобального атрибута с именем title в существующий dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [dattput.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-153)
 
 Источник: [dattput.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattput.c#L85) · [netcdf.h:1144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1144) · [netcdf.h:1146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1146)
@@ -13114,6 +13500,8 @@ int: succeeded status = 0
 
 <a id="method-capi_7b5964304d38f6c4"></a>
 ## `nc_put_att_ubyte`
+
+Начало устаревшего, то же, что и function с заменой "_ubyte" на "_uchar".
 
 ### Аргументы
 
@@ -13131,8 +13519,6 @@ int: succeeded status = 0
 ```c
 EXTERNL int nc_put_att_ubyte ( int ncid , int varid , const char * name , nc_type xtype , size_t len , const unsigned char * op )
 ```
-
-Начало устаревшего, то же, что и function с заменой "_ubyte" на "_uchar".
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -13312,6 +13698,8 @@ document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input
 <a id="method-capi_fbb74916c051a8c7"></a>
 ## `nc_put_var`
 
+Напишите целую переменную любого type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13325,8 +13713,6 @@ document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input
 ```c
 EXTERNL int nc_put_var ( int ncid , int varid , const void * op )
 ```
-
-Напишите целую переменную любого type.
 
 **Нативный результат:** `int`.
 
@@ -13358,6 +13744,8 @@ int: succeeded status = 0
 <a id="method-capi_0e65af8e3e8bb5d8"></a>
 ## `nc_put_var1`
 
+Напишите одно значение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13372,8 +13760,6 @@ int: succeeded status = 0
 ```c
 EXTERNL int nc_put_var1 ( int ncid , int varid , const size_t * indexp , const void * op )
 ```
-
-Напишите одно значение.
 
 **Нативный результат:** `int`.
 
@@ -13669,6 +14055,8 @@ document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp in
 <a id="method-capi_7ef2193a767e418f"></a>
 ## `nc_put_var1_text`
 
+Начать {put,get}_var1
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13683,8 +14071,6 @@ document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp in
 ```c
 EXTERNL int nc_put_var1_text ( int ncid , int varid , const size_t * indexp , const char * op )
 ```
-
-Начать {put,get}_var1
 
 **Нативный результат:** `int`.
 
@@ -14125,6 +14511,8 @@ document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
 <a id="method-capi_5890863367ed3b36"></a>
 ## `nc_put_var_text`
 
+Начать {put,get}_var
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14138,8 +14526,6 @@ document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
 ```c
 EXTERNL int nc_put_var_text ( int ncid , int varid , const char * op )
 ```
-
-Начать {put,get}_var
 
 **Нативный результат:** `int`.
 
@@ -14319,6 +14705,8 @@ document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
 <a id="method-capi_c839cd27849faf59"></a>
 ## `nc_put_vara`
 
+Напишите array значений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14334,8 +14722,6 @@ document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
 ```c
 EXTERNL int nc_put_vara ( int ncid , int varid , const size_t * startp , const size_t * countp , const void * op )
 ```
-
-Напишите array значений.
 
 **Нативный результат:** `int`.
 
@@ -14639,6 +15025,8 @@ document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp in
 <a id="method-capi_e759c4be5d2e7508"></a>
 ## `nc_put_vara_text`
 
+Начать {put,get}_vara
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14654,8 +15042,6 @@ document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp in
 ```c
 EXTERNL int nc_put_vara_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const char * op )
 ```
-
-Начать {put,get}_vara
 
 **Нативный результат:** `int`.
 
@@ -14845,6 +15231,8 @@ document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp in
 <a id="method-capi_6d48329350e69b9e"></a>
 ## `nc_put_varm`
 
+Запишите сопоставленные фрагменты array значений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14862,8 +15250,6 @@ document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp in
 ```c
 EXTERNL int nc_put_varm ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const void * op )
 ```
-
-Запишите сопоставленные фрагменты array значений.
 
 **Нативный результат:** `int`.
 
@@ -15171,6 +15557,8 @@ document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp in
 <a id="method-capi_54c7354e2366437e"></a>
 ## `nc_put_varm_text`
 
+Начать {put,get}_varm
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15188,8 +15576,6 @@ document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp in
 ```c
 EXTERNL int nc_put_varm_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const ptrdiff_t * imapp , const char * op )
 ```
-
-Начать {put,get}_varm
 
 **Нативный результат:** `int`.
 
@@ -15389,6 +15775,8 @@ document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp in
 <a id="method-capi_cbe044c35f1a5049"></a>
 ## `nc_put_vars`
 
+Запишите фрагменты array значений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15405,8 +15793,6 @@ document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp in
 ```c
 EXTERNL int nc_put_vars ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const void * op )
 ```
-
-Запишите фрагменты array значений.
 
 **Нативный результат:** `int`.
 
@@ -15718,6 +16104,8 @@ document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp in
 <a id="method-capi_e7f60fbf9747d967"></a>
 ## `nc_put_vars_text`
 
+Начать {put,get}_vars
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15734,8 +16122,6 @@ document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp in
 ```c
 EXTERNL int nc_put_vars_text ( int ncid , int varid , const size_t * startp , const size_t * countp , const ptrdiff_t * stridep , const char * op )
 ```
-
-Начать {put,get}_vars
 
 **Нативный результат:** `int`.
 
@@ -15930,6 +16316,8 @@ document\netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp in
 <a id="method-capi_d846a8435725ec33"></a>
 ## `nc_put_vlen_element`
 
+Поместите или получите один элемент в array vlen.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15945,8 +16333,6 @@ document\netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp in
 ```c
 EXTERNL int nc_put_vlen_element ( int ncid , int typeid1 , void * vlen_element , size_t len , const void * data )
 ```
-
-Поместите или получите один элемент в array vlen.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный `ncid`.
@@ -15983,6 +16369,8 @@ int: succeeded status = 0
 <a id="method-capi_d543c83e660c4612"></a>
 ## `nc_rc_get`
 
+Получите значение, соответствующее ключу | вернуть NULL; вызывающий абонент освобождает результат
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15994,11 +16382,6 @@ int: succeeded status = 0
 ```c
 EXTERNL char * nc_rc_get ( const char * key )
 ```
-
-Получите значение, соответствующее ключу | вернуть NULL; вызывающий абонент освобождает результат
-
-Наиболее распространенным случаем является получение наиболее общего значения ключа, где наиболее общее означает, что URL-путь и порт хоста имеют значение null. Таким образом, эта function возвращает значение, связанное с ключом, где запись .rc имеет простую форму "key=value".
-Если эта запись не найдена, верните NULL.
 
 **Результат:** значение, соответствующее ключу - вызывающий объект освобождает NULL, если не существует записи в форме ключ=значение
 
@@ -16020,6 +16403,14 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Наиболее распространенным случаем является получение наиболее общего значения ключа, где наиболее общее означает, что URL-путь и порт хоста имеют значение null. Таким образом, эта function возвращает значение, связанное с ключом, где запись .rc имеет простую форму "key=value".
+Если эта запись не найдена, верните NULL.
+
+</details>
+
 **Реализация C:** [drc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=ru#line-80)
 
 Источник: [drc.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/drc.c#L67) · [netcdf.h:2169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2169) · [netcdf.h:2170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2170)
@@ -16029,6 +16420,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_6f80f1824e2da9bf"></a>
 ## `nc_rc_set`
+
+Установить/перезаписать значение, соответствующее ключу
 
 ### Аргументы
 
@@ -16043,11 +16436,6 @@ int: hasAddress address != 0
 EXTERNL int nc_rc_set ( const char * key , const char * value )
 ```
 
-Установить/перезаписать значение, соответствующее ключу
-
-Установите простой ключ = значение в таблице .rc.
-Перезапишет любое существующее значение.
-
 **Результат:** NC_NOERR в случае успеха NC_EINVAL в случае неудачи
 
 **Форма вызова [`nc_rc_set`](../document.lm2#L70295):**
@@ -16055,6 +16443,14 @@ EXTERNL int nc_rc_set ( const char * key , const char * value )
 ```lm2
 document\netcdf\netcdf\nc_rc_set(input_key input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите простой ключ = значение в таблице .rc.
+Перезапишет любое существующее значение.
+
+</details>
 
 **Реализация C:** [drc.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=ru#line-106)
 
@@ -16065,6 +16461,8 @@ document\netcdf\netcdf\nc_rc_set(input_key input_value)
 
 <a id="method-capi_bfa47070e49547bd"></a>
 ## `nc_reclaim_data`
+
+Восстановить array instance произвольного type. Эта function предназначена для использования, например. nc_get_vara или вход, например. nc_put_vara. Эта function рекурсивно обходит instance верхнего уровня, чтобы восстановить любые вложенные данные, такие как vlen, string и т. д.
 
 ### Аргументы
 
@@ -16081,14 +16479,6 @@ document\netcdf\netcdf\nc_rc_set(input_key input_value)
 EXTERNL int nc_reclaim_data ( int ncid , nc_type xtypeid , void * memory , size_t nelems )
 ```
 
-Восстановить array instance произвольного type. Эта function предназначена для использования, например. nc_get_vara или вход, например. nc_put_vara. Эта function рекурсивно обходит instance верхнего уровня, чтобы восстановить любые вложенные данные, такие как vlen, string и т. д.
-
-предупреждение: nc_reclaim_data не освобождает memory верхнего уровня, поскольку мы не знаем, как она была выделена.  Однако nc_reclaim_data_all пытается вернуть memory верхнего уровня.
-
-предупреждение: все блоки данных ниже верхнего уровня (например, instance string) будут восстановлены, поэтому не вызывайте, если в instance есть какие-либо статические данные.
-
-Должно работать для любого format netcdf.
-
 **Результат:** error code
 
 **Форма вызова [`nc_reclaim_data`](../document.lm2#L77372):**
@@ -16096,6 +16486,17 @@ EXTERNL int nc_reclaim_data ( int ncid , nc_type xtypeid , void * memory , size_
 ```lm2
 document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: nc_reclaim_data не освобождает memory верхнего уровня, поскольку мы не знаем, как она была выделена.  Однако nc_reclaim_data_all пытается вернуть memory верхнего уровня.
+
+предупреждение: все блоки данных ниже верхнего уровня (например, instance string) будут восстановлены, поэтому не вызывайте, если в instance есть какие-либо статические данные.
+
+Должно работать для любого format netcdf.
+
+</details>
 
 **Реализация C:** [dinstance.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-95)
 
@@ -16197,6 +16598,8 @@ document\netcdf\netcdf\nc_redef(input_ncid)
 <a id="method-capi_dafab09c9d2a89fb"></a>
 ## `nc_rename_att`
 
+Переименуйте атрибут.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16211,10 +16614,6 @@ document\netcdf\netcdf\nc_redef(input_ncid)
 ```c
 EXTERNL int nc_rename_att ( int ncid , int varid , const char * name , const char * newname )
 ```
-
-Переименуйте атрибут.
-
-function nc_rename_att() изменяет имя атрибута. В классических format, если новое имя длиннее исходного, dataset netCDF должен находиться в режиме определения. В файлах netCDF-4/HDF5  атрибуты можно переименовать в любое время. Вы не можете переименовать атрибут, чтобы он имел то же имя, что и другой атрибут той же переменной.
 
 **Результат:** ::NC_NOERR — ошибок нет.
 ::NC_EBADID — неверный ncid.
@@ -16254,6 +16653,13 @@ function nc_rename_att() изменяет имя атрибута. В класс
 document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function nc_rename_att() изменяет имя атрибута. В классических format, если новое имя длиннее исходного, dataset netCDF должен находиться в режиме определения. В файлах netCDF-4/HDF5  атрибуты можно переименовать в любое время. Вы не можете переименовать атрибут, чтобы он имел то же имя, что и другой атрибут той же переменной.
+
+</details>
+
 **Реализация C:** [datt.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=ru#line-113)
 
 Источник: [datt.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/datt.c#L56) · [netcdf.h:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1138)
@@ -16263,6 +16669,8 @@ document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_new
 
 <a id="method-capi_340875e933582206"></a>
 ## `nc_rename_dim`
+
+Переименуйте измерение.
 
 ### Аргументы
 
@@ -16277,18 +16685,6 @@ document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_new
 ```c
 EXTERNL int nc_rename_dim ( int ncid , int dimid , const char * name )
 ```
-
-Переименуйте измерение.
-
-Эта function переименовывает существующее измерение в dataset netCDF, открытом для записи. Вы не можете переименовать измерение, чтобы оно имело то же имя, что и другое измерение.
-
-Для файлов netCDF classic и 64-битового offset, если новое имя длиннее старого имени, которое было записано на диск, dataset netCDF должен находиться в режиме определения.
-
-Для файлов netCDF-4  длина имени не сверяется с длиной старого имени, даже для файлов классической модели. Это связано со сложностью точного воспроизведения поведения классической библиотеки в данном случае.
-
-nc_rename_dim_example Пример
-
-Вот пример использования nc_rename_dim для переименования измерения от широты к широте в существующем dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Недопустимый ID.
@@ -16321,6 +16717,21 @@ nc_rename_dim_example Пример
 document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function переименовывает существующее измерение в dataset netCDF, открытом для записи. Вы не можете переименовать измерение, чтобы оно имело то же имя, что и другое измерение.
+
+Для файлов netCDF classic и 64-битового offset, если новое имя длиннее старого имени, которое было записано на диск, dataset netCDF должен находиться в режиме определения.
+
+Для файлов netCDF-4  длина имени не сверяется с длиной старого имени, даже для файлов классической модели. Это связано со сложностью точного воспроизведения поведения классической библиотеки в данном случае.
+
+nc_rename_dim_example Пример
+
+Вот пример использования nc_rename_dim для переименования измерения от широты к широте в существующем dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [ddim.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-285)
 
 Источник: [ddim.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L225) · [netcdf.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1113)
@@ -16330,6 +16741,8 @@ document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
 
 <a id="method-capi_fc3a4c535165e382"></a>
 ## `nc_rename_grp`
+
+Переименование группы
 
 ### Аргументы
 
@@ -16343,8 +16756,6 @@ document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
 ```c
 EXTERNL int nc_rename_grp ( int grpid , const char * name )
 ```
-
-Переименование группы
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -16369,6 +16780,8 @@ document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
 <a id="method-capi_8ed84bddddd0cca2"></a>
 ## `nc_rename_var`
 
+Переименуйте переменную.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16382,18 +16795,6 @@ document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
 ```c
 EXTERNL int nc_rename_var ( int ncid , int varid , const char * name )
 ```
-
-Переименуйте переменную.
-
-Эта function изменяет имя переменной netCDF в открытом файле или группе netCDF. Вы не можете переименовать переменную, чтобы она имела имя любой существующей переменной.
-
-Для классического format, format битового offset 64 и netCDF-4/HDF5  с классическим режимом, если новое имя длиннее старого, dataset netCDF должен находиться в режиме определения.
-
-Для файлов netCDF-4/HDF5  переименование переменной изменяет порядок переменных в файле. Переименованная переменная становится последней переменной в файле.
-
-nc_rename_var_example Пример
-
-Вот пример использования nc_rename_var для переименования переменной rh в rel_hum в существующем dataset netCDF с именем foo.nc:
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -16443,6 +16844,21 @@ int: succeeded status = 0
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function изменяет имя переменной netCDF в открытом файле или группе netCDF. Вы не можете переименовать переменную, чтобы она имела имя любой существующей переменной.
+
+Для классического format, format битового offset 64 и netCDF-4/HDF5  с классическим режимом, если новое имя длиннее старого, dataset netCDF должен находиться в режиме определения.
+
+Для файлов netCDF-4/HDF5  переименование переменной изменяет порядок переменных в файле. Переименованная переменная становится последней переменной в файле.
+
+nc_rename_var_example Пример
+
+Вот пример использования nc_rename_var для переименования переменной rh в rel_hum в существующем dataset netCDF с именем foo.nc:
+
+</details>
+
 **Реализация C:** [dvar.c:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-948)
 
 Источник: [dvar.c:890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L890) · [netcdf.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1268)
@@ -16452,6 +16868,8 @@ int: succeeded status = 0
 
 <a id="method-capi_fac1dc020b16d9c4"></a>
 ## `nc_set_alignment`
+
+Установите свойство глобального alignment
 
 ### Аргументы
 
@@ -16466,7 +16884,17 @@ int: succeeded status = 0
 EXTERNL int nc_set_alignment ( int threshold , int alignment )
 ```
 
-Установите свойство глобального alignment
+**Результат:** ::NC_NOERR Нет ошибок.
+::NC_EINVAL Неверный ввод.
+
+**Форма вызова [`nc_set_alignment`](../document.lm2#L70720):**
+
+```lm2
+document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Предоставьте function для хранения информации о глобальном alignment данных.
 Повторные вызовы nc_set_alignment перезапишут любые существующие значения.
@@ -16483,14 +16911,7 @@ alignment применяется ко всем вновь записанным �
 
 Обратитесь к H5Pset_alignment в документации HDF5 для получения более подробной информации, взаимодействий и дополнительных правил.
 
-**Результат:** ::NC_NOERR Нет ошибок.
-::NC_EINVAL Неверный ввод.
-
-**Форма вызова [`nc_set_alignment`](../document.lm2#L70720):**
-
-```lm2
-document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
-```
+</details>
 
 **Реализация C:** [ddispatch.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-359)
 
@@ -16501,6 +16922,8 @@ document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
 
 <a id="method-capi_24a55a77eead9bfb"></a>
 ## `nc_set_base_pe`
+
+Устанавливает базовый элемент обработки (игнорируется).
 
 ### Аргументы
 
@@ -16515,18 +16938,21 @@ document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
 EXTERNL int nc_set_base_pe ( int ncid , int pe )
 ```
 
-Устанавливает базовый элемент обработки (игнорируется).
-
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Передан неверный ncid.
-
-устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости.
 
 **Форма вызова [`nc_set_base_pe`](../document.lm2#L70534):**
 
 ```lm2
 document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости.
+
+</details>
 
 **Реализация C:** [dfile.c:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1551)
 
@@ -16537,6 +16963,8 @@ document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
 
 <a id="method-capi_a5e31e3fae1c95fd"></a>
 ## `nc_set_chunk_cache`
+
+Установите размер cache, нелемы и политику вытеснения.
 
 ### Аргументы
 
@@ -16552,7 +16980,17 @@ document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
 EXTERNL int nc_set_chunk_cache ( size_t size , size_t nelems , float preemption )
 ```
 
-Установите размер cache, нелемы и политику вытеснения.
+**Результат:** ::NC_NOERR Нет ошибок.
+::NC_EINVAL Плохое упреждение.
+
+**Форма вызова [`nc_set_chunk_cache`](../document.lm2#L78589):**
+
+```lm2
+document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Установите размер cache фрагментов. Влияет только на файлы netCDF-4/HDF5 , открытые/созданные *после* его вызова.
 
@@ -16564,14 +17002,7 @@ cache фрагментов HDF5 для каждого dataset используе
 
 Дополнительную информацию о кэшировании HDF5 см. в разделе https://support.hdfgroup.org/HDF5/doc/RM/RM_H5P.html#Property-SetCache..
 
-**Результат:** ::NC_NOERR Нет ошибок.
-::NC_EINVAL Плохое упреждение.
-
-**Форма вызова [`nc_set_chunk_cache`](../document.lm2#L78589):**
-
-```lm2
-document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
-```
+</details>
 
 **Реализация C:** [nc4cache.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=ru#line-66)
 
@@ -16582,6 +17013,8 @@ document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preempti
 
 <a id="method-capi_e6289c52e78f81f8"></a>
 ## `nc_set_default_format`
+
+Установите format nc_create по умолчанию на NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4,  или NC_FORMAT_NETCDF4_CLASSIC.
 
 ### Аргументы
 
@@ -16595,8 +17028,6 @@ document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preempti
 ```c
 EXTERNL int nc_set_default_format ( int format , int * old_formatp )
 ```
-
-Установите format nc_create по умолчанию на NC_FORMAT_CLASSIC, NC_FORMAT_64BIT, NC_FORMAT_CDF5, NC_FORMAT_NETCDF4,  или NC_FORMAT_NETCDF4_CLASSIC.
 
 **Нативный результат:** `int`.
 
@@ -16616,6 +17047,8 @@ document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
 <a id="method-capi_575abd1be018824e"></a>
 ## `nc_set_fill`
 
+Установите режим заполнения (только классический или файлы offset с bit 64).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16629,8 +17062,6 @@ document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
 ```c
 EXTERNL int nc_set_fill ( int ncid , int fillmode , int * old_modep )
 ```
-
-Установите режим заполнения (только классический или файлы offset с bit 64).
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -16678,6 +17109,8 @@ document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
 <a id="method-capi_f1e5f414577b454d"></a>
 ## `nc_set_log_level`
 
+Установите уровень журнала. 0 показывает только ошибки, 1 — только основные сообщения и т. д., а 5 показывает слишком много информации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16690,12 +17123,6 @@ document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
 EXTERNL int nc_set_log_level ( int new_level )
 ```
 
-Установите уровень журнала. 0 показывает только ошибки, 1 — только основные сообщения и т. д., а 5 показывает слишком много информации.
-
-Используйте это, чтобы установить глобальный уровень журнала.
-
-Установите для него значение NC_TURN_OFF_LOGGING (-1) , чтобы отключить ведение журнала. Установите значение 0, чтобы отображались только ошибки, и более высокие значения, чтобы отображать все больше и больше деталей журнала. Если ведение журнала не включено при сборке netCDF, эта function ничего не сделает.
-
 **Результат:** ::NC_NOERR Нет ошибок.
 
 **Форма вызова [`nc_set_log_level`](../document.lm2#L70707):**
@@ -16703,6 +17130,15 @@ EXTERNL int nc_set_log_level ( int new_level )
 ```lm2
 document\netcdf\netcdf\nc_set_log_level(input_new_level)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используйте это, чтобы установить глобальный уровень журнала.
+
+Установите для него значение NC_TURN_OFF_LOGGING (-1) , чтобы отключить ведение журнала. Установите значение 0, чтобы отображались только ошибки, и более высокие значения, чтобы отображать все больше и больше деталей журнала. Если ведение журнала не включено при сборке netCDF, эта function ничего не сделает.
+
+</details>
 
 **Реализация C:** [nc4internal.c:1816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=ru#line-1816)
 
@@ -16713,6 +17149,8 @@ document\netcdf\netcdf\nc_set_log_level(input_new_level)
 
 <a id="method-capi_9d464f50b7e6f1ea"></a>
 ## `nc_set_meta_block_size`
+
+Установите свойство глобального минимального размера блока метаданных HDF5.
 
 ### Аргументы
 
@@ -16725,22 +17163,6 @@ document\netcdf\netcdf\nc_set_log_level(input_new_level)
 ```c
 EXTERNL int nc_set_meta_block_size ( size_t size )
 ```
-
-Установите свойство глобального минимального размера блока метаданных HDF5.
-
-Установите глобальный минимальный размер блока метаданных HDF5.
-
-Если определено (размер > 0), это значение передается в качестве argument FAPL meta_block_size
- в H5Pset_meta_block_size для каждого файла netCDF-4/HDF5 , созданного или открытого после этого вызова. Установка размера 0 отключает переопределение и позволяет HDF5 использовать встроенное значение по умолчанию (byte 2048).
-
-HDF5 записывает метаданные — B-деревья index фрагментов, заголовки атрибутов и другие structure бухгалтерского учета — в непрерывный блок в начале файла. Когда блок исчерпан, HDF5 добавляет новый блок после текущих данных и записывает его адрес в конец предыдущего блока, создавая связанную цепочку. Читатель должен выдать один дополнительный запрос ввода-вывода на каждое звено цепочки, что требует больших затрат по сравнению с удаленным storage. Достаточно большой meta_block_size сохраняет все метаданные в одном месте и устраняет накладные расходы на обход.
-
-Повторные вызовы перезаписывают предыдущее значение. Эта настройка является глобальной, а не индивидуальной для каждого файла; оно применяется ко всем файлам, созданным или открытым после этого вызова, пока процесс не завершится или настройка не будет изменена.
-
-Вызовите nc_set_meta_block_size перед nc_create или nc_open. Настройка фиксируется при открытии файла и забывается при его закрытии.
-Несколько файлов с разными значениями могут сосуществовать, чередуя вызовы nc_set_meta_block_size и nc_create/nc_open .
-
-Обратитесь к H5Pset_meta_block_size в документации HDF5 для получения информации об особенностях реализации, значениях по умолчанию и взаимодействии с другими свойствами FAPL.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 
@@ -16762,6 +17184,25 @@ int: succeeded status = 0
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите глобальный минимальный размер блока метаданных HDF5.
+
+Если определено (размер > 0), это значение передается в качестве argument FAPL meta_block_size
+ в H5Pset_meta_block_size для каждого файла netCDF-4/HDF5 , созданного или открытого после этого вызова. Установка размера 0 отключает переопределение и позволяет HDF5 использовать встроенное значение по умолчанию (byte 2048).
+
+HDF5 записывает метаданные — B-деревья index фрагментов, заголовки атрибутов и другие structure бухгалтерского учета — в непрерывный блок в начале файла. Когда блок исчерпан, HDF5 добавляет новый блок после текущих данных и записывает его адрес в конец предыдущего блока, создавая связанную цепочку. Читатель должен выдать один дополнительный запрос ввода-вывода на каждое звено цепочки, что требует больших затрат по сравнению с удаленным storage. Достаточно большой meta_block_size сохраняет все метаданные в одном месте и устраняет накладные расходы на обход.
+
+Повторные вызовы перезаписывают предыдущее значение. Эта настройка является глобальной, а не индивидуальной для каждого файла; оно применяется ко всем файлам, созданным или открытым после этого вызова, пока процесс не завершится или настройка не будет изменена.
+
+Вызовите nc_set_meta_block_size перед nc_create или nc_open. Настройка фиксируется при открытии файла и забывается при его закрытии.
+Несколько файлов с разными значениями могут сосуществовать, чередуя вызовы nc_set_meta_block_size и nc_create/nc_open .
+
+Обратитесь к H5Pset_meta_block_size в документации HDF5 для получения информации об особенностях реализации, значениях по умолчанию и взаимодействии с другими свойствами FAPL.
+
+</details>
+
 **Реализация C:** [ddispatch.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-442)
 
 Источник: [ddispatch.c:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddispatch.c#L405) · [netcdf.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L640) · [netcdf.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L642)
@@ -16771,6 +17212,8 @@ int: succeeded status = 0
 
 <a id="method-capi_da8bfe0e26c036f7"></a>
 ## `nc_set_var_chunk_cache`
+
+Установите размер cache для каждой переменной, нелемы и политику вытеснения.
 
 ### Аргументы
 
@@ -16787,18 +17230,6 @@ int: succeeded status = 0
 ```c
 EXTERNL int nc_set_var_chunk_cache ( int ncid , int varid , size_t size , size_t nelems , float preemption )
 ```
-
-Установите размер cache для каждой переменной, нелемы и политику вытеснения.
-
-Измените настройки cache для фрагментированной переменной. Эта function позволяет пользователям контролировать объем memory, используемой в cache фрагментов для каждой переменной на уровне HDF5. Изменение cache фрагментов действует только до тех пор, пока файл не будет закрыт. После повторного открытия cache переменных фрагментов возвращается к значению по умолчанию.
-
-Текущие настройки cache для каждой переменной можно получить с помощью nc_get_var_chunk_cache().
-
-Значения по умолчанию для этих параметров можно изменить для всего файла с помощью nc_set_chunk_cache().
-
-nc_def_var_chunk_cache_example Example.
-
-В этом примере из nc_test4/tst_coords.c определена переменная, и для этой переменной изменяются настройки cache фрагментов.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -16837,6 +17268,21 @@ nc_def_var_chunk_cache_example Example.
 document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Измените настройки cache для фрагментированной переменной. Эта function позволяет пользователям контролировать объем memory, используемой в cache фрагментов для каждой переменной на уровне HDF5. Изменение cache фрагментов действует только до тех пор, пока файл не будет закрыт. После повторного открытия cache переменных фрагментов возвращается к значению по умолчанию.
+
+Текущие настройки cache для каждой переменной можно получить с помощью nc_get_var_chunk_cache().
+
+Значения по умолчанию для этих параметров можно изменить для всего файла с помощью nc_set_chunk_cache().
+
+nc_def_var_chunk_cache_example Example.
+
+В этом примере из nc_test4/tst_coords.c определена переменная, и для этой переменной изменяются настройки cache фрагментов.
+
+</details>
+
 **Реализация C:** [dvar.c:1398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1398)
 
 Источник: [dvar.c:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1335) · [netcdf.h:1038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1038) · [netcdf.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1040)
@@ -16846,6 +17292,8 @@ document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size 
 
 <a id="method-capi_c4d7a645dd224365"></a>
 ## `nc_show_metadata`
+
+Показать метаданные библиотеки netCDF для файла в memory.
 
 ### Аргументы
 
@@ -16858,8 +17306,6 @@ document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size 
 ```c
 EXTERNL int nc_show_metadata ( int ncid )
 ```
-
-Показать метаданные библиотеки netCDF для файла в memory.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Неверный NCID.
@@ -16880,6 +17326,8 @@ document\netcdf\netcdf\nc_show_metadata(input_ncid)
 <a id="method-capi_9c6330ec89bf90b7"></a>
 ## `nc_strerror`
 
+Учитывая номер ошибки, вернуть сообщение об ошибке.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16891,10 +17339,6 @@ document\netcdf\netcdf\nc_show_metadata(input_ncid)
 ```c
 EXTERNL const char * nc_strerror ( int ncerr )
 ```
-
-Учитывая номер ошибки, вернуть сообщение об ошибке.
-
-Эта function возвращает статическую ссылку на string сообщения об ошибке, соответствующую integer статусу ошибки netCDF или номеру системной ошибки, предположительно возвращенному предыдущим вызовом какой-либо другой function netCDF. error code определены в netcdf.h.
 
 **Результат:** короткая string, содержащая сообщение об ошибке.
 
@@ -16918,6 +17362,13 @@ EXTERNL const char * nc_strerror ( int ncerr )
 ```lm2
 document\netcdf\netcdf\nc_strerror(input_ncerr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function возвращает статическую ссылку на string сообщения об ошибке, соответствующую integer статусу ошибки netCDF или номеру системной ошибки, предположительно возвращенному предыдущим вызовом какой-либо другой function netCDF. error code определены в netcdf.h.
+
+</details>
 
 **Реализация C — варианты исходников:** [tst_h_mem.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fh5_test%2Ftst_h_mem.c&lang=ru#line-20) · [derror.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=ru#line-87)
 
@@ -16961,6 +17412,8 @@ document\netcdf\netcdf\nc_sync(input_ncid)
 <a id="method-capi_611929f078aaa144"></a>
 ## `nc_var_par_access`
 
+Измените переменную с независимого (по умолчанию) на коллективный доступ.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16974,12 +17427,6 @@ document\netcdf\netcdf\nc_sync(input_ncid)
 ```c
 EXTERNL int nc_var_par_access ( int ncid , int varid , int par_access )
 ```
-
-Измените переменную с независимого (по умолчанию) на коллективный доступ.
-
-nc_var_par_access_example Пример
-
-Вот пример из example/C/parallel_vara.c, который меняет параллельный доступ к переменной и затем записывает в нее.
 
 **Результат:** ::NC_NOERR Нет ошибок.
 ::NC_EBADID Передан неверный ncid.
@@ -17030,6 +17477,15 @@ nc_var_par_access_example Пример
 ```lm2
 document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+nc_var_par_access_example Пример
+
+Вот пример из example/C/parallel_vara.c, который меняет параллельный доступ к переменной и затем записывает в нее.
+
+</details>
 
 **Реализация C:** [dparallel.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-381)
 
@@ -17381,6 +17837,8 @@ document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type inp
 <a id="method-capi_6f1f0a9d2b089e33"></a>
 ## `ncaux_begin_compound`
 
+Этот код является вариантом кода H5detect.c из HDF5. Автор: Д. Хаймбигнер 10/7/2008
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17395,8 +17853,6 @@ document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type inp
 ```c
 EXTERNL int ncaux_begin_compound ( int ncid , const char * name , int alignmode , void * * tag )
 ```
-
-Этот код является вариантом кода H5detect.c из HDF5. Автор: Д. Хаймбигнер 10/7/2008
 
 **Нативный результат:** `int`.
 
@@ -17568,6 +18024,8 @@ document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
 <a id="method-capi_42104e179737e248"></a>
 ## `ncaux_h5filterspec_fix8`
 
+Эта function реализует алгоритмы преобразования byte 8 для HDF5. Перед вызовом *nc_def_var_filter* (если не использовалось *NC_parsefilterspec*) клиент должен вызвать эту function с argument декодирования, установленным в 0. Внутри кода фильтра эту function следует вызывать с argument декодирования, установленным на 1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17579,11 +18037,6 @@ document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
 EXTERNL void ncaux_h5filterspec_fix8 ( unsigned char * mem , int decode )
 ```
 
-Эта function реализует алгоритмы преобразования byte 8 для HDF5. Перед вызовом *nc_def_var_filter* (если не использовалось *NC_parsefilterspec*) клиент должен вызвать эту function с argument декодирования, установленным в 0. Внутри кода фильтра эту function следует вызывать с argument декодирования, установленным на 1.
-
-mem8 — это pointer на значение byte 8, которое необходимо исправить.
-decode — 1, если function должна применять алгоритм декодирования byte 8, иначе применяется алгоритм кодирования.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ncaux_h5filterspec_fix8`](../document.lm2#L78508):**
@@ -17591,6 +18044,14 @@ decode — 1, если function должна применять алгоритм
 ```lm2
 document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mem8 — это pointer на значение byte 8, которое необходимо исправить.
+decode — 1, если function должна применять алгоритм декодирования byte 8, иначе применяется алгоритм кодирования.
+
+</details>
 
 **Реализация C:** [daux.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-401)
 
@@ -17630,6 +18091,8 @@ document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
 <a id="method-capi_e6fd62d8451795de"></a>
 ## `ncaux_h5filterspec_parse`
 
+Разобрать string спецификации фильтра в NC_FILTER_SPEC*. Обратите внимание, что это отличается от обычного случая тем, что function вызывается один раз, чтобы получить как количество parameter, так и сами parameter (отсюда и unsigned parameter int**).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17644,8 +18107,6 @@ document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
 ```c
 EXTERNL int ncaux_h5filterspec_parse ( const char * txt , unsigned int * idp , size_t * nparamsp , unsigned int * * paramsp )
 ```
-
-Разобрать string спецификации фильтра в NC_FILTER_SPEC*. Обратите внимание, что это отличается от обычного случая тем, что function вызывается один раз, чтобы получить как количество parameter, так и сами parameter (отсюда и unsigned parameter int**).
 
 **Результат:** NC_NOERR, если анализ завершился успешно, NC_EINVAL в противном случае.
 
@@ -17665,6 +18126,8 @@ document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparam
 <a id="method-capi_215c11ea1bcdc4d6"></a>
 ## `ncaux_h5filterspec_parse_parameter`
 
+Разберите string parameter фильтра на последовательность целых чисел без знака.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17678,8 +18141,6 @@ document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparam
 ```c
 EXTERNL int ncaux_h5filterspec_parse_parameter ( const char * txt , size_t * nuiparamsp , unsigned int * uiparams )
 ```
-
-Разберите string parameter фильтра на последовательность целых чисел без знака.
 
 **Результат:** NC_NOERR, если анализ завершился успешно, NC_EINVAL в противном случае.
 
@@ -17768,6 +18229,8 @@ document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name inp
 <a id="method-capi_efdddc69cc41b8fd"></a>
 ## `ncaux_parse_provenance`
 
+Предоставьте анализатор атрибута _NCProperties.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17780,10 +18243,6 @@ document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name inp
 ```c
 EXTERNL int ncaux_parse_provenance ( const char * ncprop , char * * * pairsp )
 ```
-
-Предоставьте анализатор атрибута _NCProperties.
-
-Создайте проанализированную информацию о происхождении. Предоставьте анализатор для атрибута _NCProperties.
 
 **Результат:** NC_NOERR | NC_EXXX
 
@@ -17805,6 +18264,13 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте проанализированную информацию о происхождении. Предоставьте анализатор для атрибута _NCProperties.
+
+</details>
+
 **Реализация C:** [daux.c:1317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1317)
 
 Источник: [daux.c:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L1307) · [netcdf_aux.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L248) · [netcdf_aux.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L253)
@@ -17814,6 +18280,8 @@ int: matches observed = expected
 
 <a id="method-capi_201c4d43a5a744e1"></a>
 ## `ncaux_plugin_path_append`
+
+Измените набор путей плагина, чтобы добавить в конец новый каталог.
 
 ### Аргументы
 
@@ -17827,8 +18295,6 @@ int: matches observed = expected
 ```c
 EXTERNL int ncaux_plugin_path_append ( struct NCPluginList * dirs , const char * dir )
 ```
-
-Измените набор путей плагина, чтобы добавить в конец новый каталог.
 
 **Результат:** ::NC_NOERR
 ::NC_EINVAL  за незаконные argument
@@ -17851,6 +18317,8 @@ document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
 <a id="method-capi_e515e7ece6d394b3"></a>
 ## `ncaux_plugin_path_clear`
 
+Очистите содержимое object NCPluginList.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17862,8 +18330,6 @@ document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
 ```c
 EXTERNL int ncaux_plugin_path_clear ( struct NCPluginList * dirs )
 ```
-
-Очистите содержимое object NCPluginList.
 
 **Результат:** ::NC_NOERR
 ::NC_EINVAL  за незаконные argument
@@ -17886,6 +18352,8 @@ document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
 <a id="method-capi_beffc9ebcf54b58a"></a>
 ## `ncaux_plugin_path_parse`
 
+Разберите string, завершающуюся нулем, в последовательность каталогов путей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17899,8 +18367,6 @@ document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
 ```c
 EXTERNL int ncaux_plugin_path_parse ( const char * pathlist , char sep , struct NCPluginList * dirs )
 ```
-
-Разберите string, завершающуюся нулем, в последовательность каталогов путей.
 
 **Результат:** ::NC_NOERR | NC_EXXX
 Смотрите также комментарии к ncaux_plugin_path_parsen
@@ -17922,6 +18388,8 @@ document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_di
 <a id="method-capi_437aad0891875a8a"></a>
 ## `ncaux_plugin_path_parsen`
 
+Разберите посчитанную string в последовательность каталогов путей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17937,12 +18405,6 @@ document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_di
 EXTERNL int ncaux_plugin_path_parsen ( size_t pathlen , const char * pathlist , char sep , struct NCPluginList * dirs )
 ```
 
-Разберите посчитанную string в последовательность каталогов путей.
-
-argument списка путей имеет следующий синтаксис:
-пути := | список каталогов список каталогов := каталог | разделитель списка каталогов разделитель каталогов := ';' | ':'
-dir := <OS specific directory path>
-
 **Результат:** ::NC_NOERR | NC_EXXX
 
 Примечание: Если dirs->dirs не NULL, то эта function выделит место для вектора пути к каталогу.
@@ -17956,6 +18418,15 @@ dir := <OS specific directory path>
 document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+argument списка путей имеет следующий синтаксис:
+пути := | список каталогов список каталогов := каталог | разделитель списка каталогов разделитель каталогов := ';' | ':'
+dir := <OS specific directory path>
+
+</details>
+
 **Реализация C:** [daux.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-981)
 
 Источник: [netcdf_aux.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L105) · [netcdf_aux.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L127)
@@ -17965,6 +18436,8 @@ document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist inp
 
 <a id="method-capi_6f5c4a664aa2cc0b"></a>
 ## `ncaux_plugin_path_prepend`
+
+Измените набор путей плагина, чтобы добавить новый каталог вперед.
 
 ### Аргументы
 
@@ -17978,8 +18451,6 @@ document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist inp
 ```c
 EXTERNL int ncaux_plugin_path_prepend ( struct NCPluginList * dirs , const char * dir )
 ```
-
-Измените набор путей плагина, чтобы добавить новый каталог вперед.
 
 **Результат:** ::NC_NOERR
 ::NC_EINVAL за незаконные argument
@@ -18009,6 +18480,8 @@ document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
 <a id="method-capi_c967ac9f980ee3d7"></a>
 ## `ncaux_plugin_path_reclaim`
 
+Восстановите object NCPluginList, возможно, созданный function ncaux_plugin_parse. предупреждение: не вызывайте статический object или object, выделенный в stack.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18020,8 +18493,6 @@ document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
 ```c
 EXTERNL int ncaux_plugin_path_reclaim ( struct NCPluginList * dirs )
 ```
-
-Восстановите object NCPluginList, возможно, созданный function ncaux_plugin_parse. предупреждение: не вызывайте статический object или object, выделенный в stack.
 
 **Результат:** ::NC_NOERR
 ::NC_EINVAL  за незаконные argument
@@ -18044,6 +18515,8 @@ document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
 <a id="method-capi_a77d01cf8e3b8ba1"></a>
 ## `ncaux_plugin_path_stringget`
 
+Возвращает текущую последовательность каталогов во внутреннем глобальном списке путей плагина, закодированную как строковый путь, используя ';' в качестве разделителя путей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18056,8 +18529,6 @@ document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
 ```c
 EXTERNL int ncaux_plugin_path_stringget ( int pathlen , char * path )
 ```
-
-Возвращает текущую последовательность каталогов во внутреннем глобальном списке путей плагина, закодированную как строковый путь, используя ';' в качестве разделителя путей.
 
 **Результат:** NC_NOERR | NC_EXXX
 
@@ -18077,6 +18548,8 @@ document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
 <a id="method-capi_0a93cb48c4b246cc"></a>
 ## `ncaux_plugin_path_stringlen`
 
+Возвращает длину (как в strlen) текущих каталогов пути плагина, закодированную в виде string.
+
 ### Аргументы
 
 Без аргументов.
@@ -18086,8 +18559,6 @@ document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
 ```c
 EXTERNL int ncaux_plugin_path_stringlen ( void )
 ```
-
-Возвращает длину (как в strlen) текущих каталогов пути плагина, закодированную в виде string.
 
 **Результат:** длина пути к плагину в строковом кодировании.
 
@@ -18121,6 +18592,8 @@ int: matches observed = expected
 <a id="method-capi_4ee186aa57537b40"></a>
 ## `ncaux_plugin_path_stringset`
 
+Установите текущую последовательность каталогов во внутреннем глобальном списке путей плагина на последовательность каталогов, закодированную как строковый путь, используя ';' в качестве разделителя путей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18133,8 +18606,6 @@ int: matches observed = expected
 ```c
 EXTERNL int ncaux_plugin_path_stringset ( int pathlen , const char * path )
 ```
-
-Установите текущую последовательность каталогов во внутреннем глобальном списке путей плагина на последовательность каталогов, закодированную как строковый путь, используя ';' в качестве разделителя путей.
 
 **Результат:** NC_NOERR | NC_EXXX
 
@@ -18154,6 +18625,8 @@ document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
 <a id="method-capi_f3f41bd215d6c6b1"></a>
 ## `ncaux_plugin_path_tostring`
 
+Объедините вектор каталогов с разделителем между ними. Это более или менее обратная function ncaux_plugin_path_parse.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18167,12 +18640,6 @@ document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
 ```c
 EXTERNL int ncaux_plugin_path_tostring ( const struct NCPluginList * dirs , char sep , char * * catp )
 ```
-
-Объедините вектор каталогов с разделителем между ними. Это более или менее обратная function ncaux_plugin_path_parse.
-
-Результирующая string имеет следующий синтаксис:
-пути := | список каталогов список каталогов := каталог | разделитель списка каталогов разделитель каталогов := ';' | ':'
-dir := <OS specific directory path>
 
 **Результат:** ::NC_NOERR
 ::NC_EINVAL за незаконные argument
@@ -18188,6 +18655,15 @@ dir := <OS specific directory path>
 document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Результирующая string имеет следующий синтаксис:
+пути := | список каталогов список каталогов := каталог | разделитель списка каталогов разделитель каталогов := ';' | ':'
+dir := <OS specific directory path>
+
+</details>
+
 **Реализация C:** [daux.c:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1062)
 
 Источник: [netcdf_aux.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L140) · [netcdf_aux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L164)
@@ -18197,6 +18673,8 @@ document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_cat
 
 <a id="method-capi_14f2615eb49721b1"></a>
 ## `ncaux_readfile`
+
+Обертки для экспорта выбранных function из libnetcdf
 
 ### Аргументы
 
@@ -18211,8 +18689,6 @@ document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_cat
 ```c
 EXTERNL int ncaux_readfile ( const char * filename , size_t * sizep , void * * content )
 ```
-
-Обертки для экспорта выбранных function из libnetcdf
 
 **Нативный результат:** `int`.
 
@@ -18232,6 +18708,8 @@ document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
 <a id="method-capi_a0bd1a559e17595b"></a>
 ## `ncaux_reclaim_data`
 
+Восстановить вектор instance произвольного type. Предназначен для использования, напр. nc_get_vara или вход, например. nc_put_vara. Это рекурсивно обходит instance верхнего уровня, чтобы вернуть любые вложенные данные, такие как vlen, string и т. д.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18247,7 +18725,16 @@ document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
 EXTERNL int ncaux_reclaim_data ( int ncid , int xtype , void * memory , size_t count )
 ```
 
-Восстановить вектор instance произвольного type. Предназначен для использования, напр. nc_get_vara или вход, например. nc_put_vara. Это рекурсивно обходит instance верхнего уровня, чтобы вернуть любые вложенные данные, такие как vlen, string и т. д.
+**Результат:** error code
+
+**Форма вызова [`ncaux_reclaim_data`](../document.lm2#L75862):**
+
+```lm2
+document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Предполагается, что ему передан pointer для подсчета instance xtype.
 Восстанавливает любые вложенные данные.
@@ -18266,13 +18753,7 @@ EXTERNL int ncaux_reclaim_data ( int ncid , int xtype , void * memory , size_t c
 
 Эта function является просто оберткой nc_reclaim_data.
 
-**Результат:** error code
-
-**Форма вызова [`ncaux_reclaim_data`](../document.lm2#L75862):**
-
-```lm2
-document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
-```
+</details>
 
 **Реализация C:** [daux.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-902)
 
@@ -18283,6 +18764,8 @@ document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory in
 
 <a id="method-capi_124bb3b7c0b7ec98"></a>
 ## `ncaux_reclaim_data_all`
+
+Эта function является просто оберткой nc_reclaim_data_all.
 
 ### Аргументы
 
@@ -18298,8 +18781,6 @@ document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory in
 ```c
 EXTERNL int ncaux_reclaim_data_all ( int ncid , int xtype , void * memory , size_t count )
 ```
-
-Эта function является просто оберткой nc_reclaim_data_all.
 
 **Результат:** error code
 
@@ -18319,6 +18800,8 @@ document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memor
 <a id="method-capi_fc506059e074e545"></a>
 ## `ncaux_type_alignment`
 
+Берет любой type
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18332,8 +18815,6 @@ document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memor
 ```c
 EXTERNL int ncaux_type_alignment ( int xtype , int ncid , size_t * alignp )
 ```
-
-Берет любой type
 
 **Нативный результат:** `int`.
 
@@ -18669,6 +19150,8 @@ document\netcdf\netcdf\ncopen(input_path input_mode)
 <a id="method-capi_131c08cf61302f81"></a>
 ## `ncproplistadd`
 
+Вставить свойства
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18683,10 +19166,6 @@ document\netcdf\netcdf\ncopen(input_path input_mode)
 OPTEXPORT int ncproplistadd ( NCproplist * plist , const char * key , uintptr_t value )
 ```
 
-Вставить свойства
-
-Добавьте запись NCP_CONST в список свойств.
-
 **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
 **Форма вызова [`ncproplistadd`](../seq.lm2#L4984):**
@@ -18694,6 +19173,13 @@ OPTEXPORT int ncproplistadd ( NCproplist * plist , const char * key , uintptr_t 
 ```lm2
 seq\netcdf\ncproplistadd(input_plist input_key input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Добавьте запись NCP_CONST в список свойств.
+
+</details>
 
 **Реализация C:** [ncproplist.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-142)
 
@@ -18704,6 +19190,8 @@ seq\netcdf\ncproplistadd(input_plist input_key input_value)
 
 <a id="method-capi_e69dc69d7ab0bd27"></a>
 ## `ncproplistaddbytes`
+
+Вставьте instance type NCP_BYTES.
 
 ### Аргументы
 
@@ -18720,11 +19208,6 @@ seq\netcdf\ncproplistadd(input_plist input_key input_value)
 OPTEXPORT int ncproplistaddbytes ( NCproplist * plist , const char * key , void * value , uintptr_t size )
 ```
 
-Вставьте instance type NCP_BYTES.
-
-Добавьте байтовую string в список свойств.
-Проплист берет на себя управление значением => не освобождать.
-
 **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
 **Форма вызова [`ncproplistaddbytes`](../seq.lm2#L4946):**
@@ -18732,6 +19215,14 @@ OPTEXPORT int ncproplistaddbytes ( NCproplist * plist , const char * key , void 
 ```lm2
 seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Добавьте байтовую string в список свойств.
+Проплист берет на себя управление значением => не освобождать.
+
+</details>
 
 **Реализация C:** [ncproplist.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-171)
 
@@ -18742,6 +19233,8 @@ seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
 
 <a id="method-capi_efb2ed75be6c2790"></a>
 ## `ncproplistaddstring`
+
+использовать, когда значение представляет собой простую string (char*)
 
 ### Аргументы
 
@@ -18757,12 +19250,6 @@ seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
 OPTEXPORT int ncproplistaddstring ( NCproplist * plist , const char * key , const char * str )
 ```
 
-использовать, когда значение представляет собой простую string (char*)
-
-Добавьте string, завершающуюся нулем, в список свойств.
-Обертывает ncproplistaddbytes.
-Проплист берет на себя управление значением => не освобождать.
-
 **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
 **Форма вызова [`ncproplistaddstring`](../seq.lm2#L4928):**
@@ -18770,6 +19257,15 @@ OPTEXPORT int ncproplistaddstring ( NCproplist * plist , const char * key , cons
 ```lm2
 seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Добавьте string, завершающуюся нулем, в список свойств.
+Обертывает ncproplistaddbytes.
+Проплист берет на себя управление значением => не освобождать.
+
+</details>
 
 **Реализация C:** [ncproplist.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-203)
 
@@ -18780,6 +19276,8 @@ seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
 
 <a id="method-capi_4479b77529462f0c"></a>
 ## `ncproplistaddx`
+
+Добавить instance сложного type
 
 ### Аргументы
 
@@ -18798,12 +19296,6 @@ seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
 OPTEXPORT int ncproplistaddx ( NCproplist * plist , const char * key , void * value , uintptr_t size , uintptr_t userdata , NCPtypefcn typefcn )
 ```
 
-Добавить instance сложного type
-
-Самый общий случай добавления свойства.
-Значение всегда является указателем некоторой произвольной сложной structure.
-Проплист берет на себя управление значением => не освобождать.
-
 **Результат:** >= 0 в случае успеха, < 0 в противном случае.
 
 **Форма вызова [`ncproplistaddx`](../seq.lm2#L4968):**
@@ -18811,6 +19303,15 @@ OPTEXPORT int ncproplistaddx ( NCproplist * plist , const char * key , void * va
 ```lm2
 seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Самый общий случай добавления свойства.
+Значение всегда является указателем некоторой произвольной сложной structure.
+Проплист берет на себя управление значением => не освобождать.
+
+</details>
 
 **Реализация C:** [ncproplist.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-223)
 
@@ -18821,6 +19322,8 @@ seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_use
 
 <a id="method-capi_d95d211b6bf80eba"></a>
 ## `ncproplistclone`
+
+клон; ключи являются копиями, а значения копируются с использованием NCPtypefcn.
 
 ### Аргументы
 
@@ -18835,10 +19338,6 @@ seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_use
 OPTEXPORT int ncproplistclone ( const NCproplist * src , NCproplist * clone )
 ```
 
-клон; ключи являются копиями, а значения копируются с использованием NCPtypefcn.
-
-Клонирование с использованием NCtypefcn для копирования значений
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ncproplistclone`](../seq.lm2#L5016):**
@@ -18846,6 +19345,13 @@ OPTEXPORT int ncproplistclone ( const NCproplist * src , NCproplist * clone )
 ```lm2
 seq\netcdf\ncproplistclone(input_src input_clone)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Клонирование с использованием NCtypefcn для копирования значений
+
+</details>
 
 **Реализация C:** [ncproplist.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-247)
 
@@ -18856,6 +19362,8 @@ seq\netcdf\ncproplistclone(input_src input_clone)
 
 <a id="method-capi_2cbf45b1a479efe5"></a>
 ## `ncproplistfree`
+
+Освободить memory, используемую списком свойств
 
 ### Аргументы
 
@@ -18868,8 +19376,6 @@ seq\netcdf\ncproplistclone(input_src input_clone)
 ```c
 OPTEXPORT int ncproplistfree ( NCproplist * )
 ```
-
-Освободить memory, используемую списком свойств
 
 **Результат:** >= 0 в случае успеха, < 0 в случае неудачи.
 
@@ -18889,6 +19395,8 @@ seq\netcdf\ncproplistfree(input_arg1)
 <a id="method-capi_ee0fd6dc1ce5c0a1"></a>
 ## `ncproplistget`
 
+Ключ поиска и return value.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18904,10 +19412,6 @@ seq\netcdf\ncproplistfree(input_arg1)
 OPTEXPORT int ncproplistget ( const NCproplist * , const char * key , uintptr_t * datap , uintptr_t * sizep )
 ```
 
-Ключ поиска и return value.
-
-Ключ поиска и return value и размер
-
 **Результат:** ::NC_NOERR, если найден ::NC_EINVAL в противном случае; возвращает данные в datap, если !null
 
 NC_NOERR, если ключ найден, NC_ENOOBJECT, если ключ не найден; NC_EXXX иначе
@@ -18918,6 +19422,13 @@ NC_NOERR, если ключ найден, NC_ENOOBJECT, если ключ не �
 seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Ключ поиска и return value и размер
+
+</details>
+
 **Реализация C:** [ncproplist.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-309)
 
 Источник: [ncproplist.c:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncproplist.c#L300) · [ncproplist.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L116) · [ncproplist.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncproplist.h#L120)
@@ -18927,6 +19438,8 @@ seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
 
 <a id="method-capi_20e5392d6fbe37a6"></a>
 ## `ncproplistith`
+
+получить i-й ключ+значение
 
 ### Аргументы
 
@@ -18944,10 +19457,6 @@ seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
 OPTEXPORT int ncproplistith ( const NCproplist * , size_t i , char * const * keyp , uintptr_t const * valuep , uintptr_t * sizep )
 ```
 
-получить i-й ключ+значение
-
-Получить i-й ключ+значение.a
-
 **Результат:** NC_NOERR в случае успеха, NC_EINVAL в противном случае.
 
 **Форма вызова [`ncproplistith`](../seq.lm2#L5036):**
@@ -18955,6 +19464,13 @@ OPTEXPORT int ncproplistith ( const NCproplist * , size_t i , char * const * key
 ```lm2
 seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получить i-й ключ+значение.a
+
+</details>
 
 **Реализация C:** [ncproplist.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-343)
 
@@ -18966,6 +19482,8 @@ seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
 <a id="method-capi_f41262d052a68150"></a>
 ## `ncproplistnew`
 
+Создать, бесплатно и т. д.
+
 ### Аргументы
 
 Без аргументов.
@@ -18976,10 +19494,6 @@ seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
 OPTEXPORT NCproplist * ncproplistnew ( void )
 ```
 
-Создать, бесплатно и т. д.
-
-Создать новый пустой список свойств
-
 **Результат:** pointer на созданный список свойств.
 
 **Форма вызова [`ncproplistnew`](../seq.lm2#L5047):**
@@ -18987,6 +19501,13 @@ OPTEXPORT NCproplist * ncproplistnew ( void )
 ```lm2
 seq\netcdf\ncproplistnew()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создать новый пустой список свойств
+
+</details>
 
 **Реализация C:** [ncproplist.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-74)
 
@@ -19210,6 +19731,8 @@ document\netcdf\netcdf\ncsync(input_ncid)
 <a id="method-capi_4df8717902fc9622"></a>
 ## `nctypelen`
 
+Эта function v2 используется в программе nc_test.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19221,10 +19744,6 @@ document\netcdf\netcdf\ncsync(input_ncid)
 ```c
 EXTERNL int nctypelen ( nc_type datatype )
 ```
-
-Эта function v2 используется в программе nc_test.
-
-Найдите длину type. Это то, сколько места требуется в memory для хранения одного элемента этого type.
 
 **Результат:** Длина type в byte или -1, если type не найден.
 
@@ -19245,6 +19764,13 @@ int: matches observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Найдите длину type. Это то, сколько места требуется в memory для хранения одного элемента этого type.
+
+</details>
 
 **Реализация C:** [dvar.c:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1091)
 
@@ -19866,6 +20392,8 @@ document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
 <a id="method-capi_24dd40c8bff6cc62"></a>
 ## `vlistnew`
 
+Вперед
+
 ### Аргументы
 
 Без аргументов.
@@ -19875,8 +20403,6 @@ document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
 ```c
 static VList * vlistnew ( void )
 ```
-
-Вперед
 
 **Нативный результат:** `VList *`.
 

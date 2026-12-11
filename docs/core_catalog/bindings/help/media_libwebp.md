@@ -38,6 +38,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_17429466862cc877"></a>
 ## `SharpYuvComputeConversionMatrix`
 
+Fills in 'matrix' for the given YUVColorSpace.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,8 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace * yuv_color_space , SharpYuvConversionMatrix * matrix )
 ```
-
-Fills in 'matrix' for the given YUVColorSpace.
 
 **Native result:** `void`.
 
@@ -68,6 +68,8 @@ Source: [sharpyuv_csp.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_aa936809a761bd06"></a>
 ## `SharpYuvConvert`
+
+Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling.
 
 ### Arguments
 
@@ -96,8 +98,6 @@ Source: [sharpyuv_csp.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54
 SHARPYUV_EXTERN int SharpYuvConvert ( const void * r_ptr , const void * g_ptr , const void * b_ptr , int rgb_step , int rgb_stride , int rgb_bit_depth , void * y_ptr , int y_stride , void * u_ptr , int u_stride , void * v_ptr , int v_stride , int yuv_bit_depth , int width , int height , const SharpYuvConversionMatrix * yuv_matrix )
 ```
 
-Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling. This is slower than standard downsampling (averaging of 4 UV values). Assumes that the image will be upsampled using a bilinear filter. If nearest neighbor is used instead, the upsampled image might look worse than with standard downsampling. r_ptr, g_ptr, b_ptr: pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. r, g and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. r, g, and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. Note: 16 bit input is truncated to 14 bits before conversion to yuv. y_ptr, u_ptr, v_ptr: pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. y_stride, u_stride, v_stride: distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. width, height: width and height of the image in pixels depend on the input's rgb_bit_depth. This function calls SharpYuvConvertWithOptions with a default transfer function of kSharpYuvTransferFunctionSrgb.
-
 **Native result:** `int`.
 
 **Call shape [`SharpYuvConvert`](../image.lm2#L69821):**
@@ -105,6 +105,15 @@ Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts c
 ```lm2
 image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling. This is slower than standard downsampling (averaging of 4 UV values). Assumes that the image will be upsampled using a bilinear filter. If nearest neighbor is used instead, the upsampled image might look worse than with standard downsampling. r_ptr, g_ptr, b_ptr: pointers to the source r, g and b channels. Should point to uint8_t buffers if rgb_bit_depth is 8, or uint16_t buffers otherwise. r, g and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2. r, g, and b channels. If rgb_bit_depth is > 8, it should be a multiple of 2.
+
+Note: 16 bit input is truncated to 14 bits before conversion to yuv. y_ptr, u_ptr, v_ptr: pointers to the destination y, u and v channels. Should point to uint8_t buffers if yuv_bit_depth is 8, or uint16_t buffers otherwise. y_stride, u_stride, v_stride: distance in bytes between two vertically adjacent pixels on the y, u and v channels. If yuv_bit_depth > 8, they should be multiples of 2. width, height: width and height of the image in pixels depend on the input's rgb_bit_depth. This function calls SharpYuvConvertWithOptions with a default transfer function of kSharpYuvTransferFunctionSrgb.
+
+</details>
 
 **C implementation:** [sharpyuv.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=en#line-482)
 
@@ -161,6 +170,8 @@ Source: [sharpyuv.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_5306b2a0a522c21d"></a>
 ## `SharpYuvGetConversionMatrix`
 
+Returns a pointer to a matrix for one of the predefined colorspaces.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -172,8 +183,6 @@ Source: [sharpyuv.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 SHARPYUV_EXTERN const SharpYuvConversionMatrix * SharpYuvGetConversionMatrix ( SharpYuvMatrixType matrix_type )
 ```
-
-Returns a pointer to a matrix for one of the predefined colorspaces.
 
 **Native result:** `const SharpYuvConversionMatrix *`.
 
@@ -205,6 +214,8 @@ Source: [sharpyuv_csp.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_923c374bd2f7b612"></a>
 ## `SharpYuvGetVersion`
 
+Returns the library's version number, packed in hexadecimal. See SHARPYUV_VERSION.
+
 ### Arguments
 
 No arguments.
@@ -214,8 +225,6 @@ No arguments.
 ```c
 SHARPYUV_EXTERN int SharpYuvGetVersion ( void )
 ```
-
-Returns the library's version number, packed in hexadecimal. See SHARPYUV_VERSION.
 
 **Native result:** `int`.
 
@@ -235,6 +244,8 @@ Source: [sharpyuv.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_59aa25eea6cdbcaa"></a>
 ## `SharpYuvOptionsInit`
 
+Should always be called, to initialize a fresh SharpYuvOptions structure before modification. SharpYuvOptionsInit() must have succeeded before using the 'options' object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -247,8 +258,6 @@ Source: [sharpyuv.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 static SHARPYUV_INLINE int SharpYuvOptionsInit ( const SharpYuvConversionMatrix * yuv_matrix , SharpYuvOptions * options )
 ```
-
-Should always be called, to initialize a fresh SharpYuvOptions structure before modification. SharpYuvOptionsInit() must have succeeded before using the 'options' object.
 
 **Native result:** `SHARPYUV_INLINE int`.
 
@@ -268,6 +277,8 @@ Source: [sharpyuv.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_ec3ae1364141ef06"></a>
 ## `SharpYuvOptionsInitInternal`
 
+Internal, version-checked, entry point
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -281,8 +292,6 @@ Source: [sharpyuv.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 SHARPYUV_EXTERN int SharpYuvOptionsInitInternal ( const SharpYuvConversionMatrix * , SharpYuvOptions * , int )
 ```
-
-Internal, version-checked, entry point
 
 **Native result:** `int`.
 
@@ -302,6 +311,8 @@ Source: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_66075bf45dd6b172"></a>
 ## `WebPAnimDecoderDelete`
 
+Deletes the WebPAnimDecoder object. Parameters: dec - (in/out) decoder instance to be deleted
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -311,8 +322,6 @@ Source: [sharpyuv.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 WEBP_EXTERN void WebPAnimDecoderDelete ( WebPAnimDecoder * dec )
 ```
-
-Deletes the WebPAnimDecoder object. Parameters: dec - (in/out) decoder instance to be deleted
 
 **Native result:** `void`.
 
@@ -332,6 +341,8 @@ Source: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_18d57f56c95fea96"></a>
 ## `WebPAnimDecoderGetDemuxer`
 
+Grab the internal demuxer object. Getting the demuxer object can be useful if one wants to use operations only available through demuxer; e.g. to get XMP/EXIF/ICC metadata. The returned demuxer object is owned by 'dec' and is valid only until the next call to WebPAnimDecoderDelete().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -344,11 +355,6 @@ Source: [demux.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 WEBP_NODISCARD WEBP_EXTERN const WebPDemuxer * WebPAnimDecoderGetDemuxer ( const WebPAnimDecoder * dec )
 ```
 
-Grab the internal demuxer object. Getting the demuxer object can be useful if one wants to use operations only available through demuxer; e.g. to get XMP/EXIF/ICC metadata. The returned demuxer object is owned by 'dec' and is valid only until the next call to WebPAnimDecoderDelete().
-
-Parameters:
-dec - (in) decoder instance from which the demuxer object is to be fetched.
-
 **Native result:** `WEBP_NODISCARD const WebPDemuxer *`.
 
 **Call shape [`WebPAnimDecoderGetDemuxer`](../image.lm2#L71435):**
@@ -356,6 +362,14 @@ dec - (in) decoder instance from which the demuxer object is to be fetched.
 ```lm2
 image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameters:
+dec - (in) decoder instance from which the demuxer object is to be fetched.
+
+</details>
 
 **C implementation:** [anim_decode.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-468)
 
@@ -366,6 +380,8 @@ Source: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_02dde58c9e069586"></a>
 ## `WebPAnimDecoderGetInfo`
+
+Get global information about the animation. Parameters: dec - (in) decoder instance to get information from. info - (out) global information fetched from the animation.
 
 ### Arguments
 
@@ -379,8 +395,6 @@ Source: [demux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetInfo ( const WebPAnimDecoder * dec , WebPAnimInfo * info )
 ```
-
-Get global information about the animation. Parameters: dec - (in) decoder instance to get information from. info - (out) global information fetched from the animation.
 
 **Result:** True on success.
 
@@ -416,6 +430,8 @@ Source: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_13a135dceeaaa027"></a>
 ## `WebPAnimDecoderGetNext`
 
+Fetch the next frame from 'dec' based on options supplied to WebPAnimDecoderNew(). This will be a fully reconstructed canvas of size 'canvas_width * 4 * canvas_height', and not just the frame sub-rectangle. The returned buffer 'buf' is valid only until the next call to WebPAnimDecoderGetNext(), WebPAnimDecoderReset() or WebPAnimDecoderDelete(). Parameters: dec - (in/out) decoder instance from which the next frame is to be fetched. buf - (out) decoded frame. timestamp - (out) timestamp of the frame in milliseconds.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -429,8 +445,6 @@ Source: [demux.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetNext ( WebPAnimDecoder * dec , uint8_t * * buf , int * timestamp )
 ```
-
-Fetch the next frame from 'dec' based on options supplied to WebPAnimDecoderNew(). This will be a fully reconstructed canvas of size 'canvas_width * 4 * canvas_height', and not just the frame sub-rectangle. The returned buffer 'buf' is valid only until the next call to WebPAnimDecoderGetNext(), WebPAnimDecoderReset() or WebPAnimDecoderDelete(). Parameters: dec - (in/out) decoder instance from which the next frame is to be fetched. buf - (out) decoded frame. timestamp - (out) timestamp of the frame in milliseconds.
 
 **Result:** False if any of the arguments are NULL, or if there is a parsing or
 decoding error, or if there are no more frames. Otherwise, returns true.
@@ -451,6 +465,8 @@ Source: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_dfcac8f66bb386c1"></a>
 ## `WebPAnimDecoderHasMoreFrames`
 
+Check if there are more frames left to decode. Parameters: dec - (in) decoder instance to be checked.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -462,8 +478,6 @@ Source: [demux.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderHasMoreFrames ( const WebPAnimDecoder * dec )
 ```
-
-Check if there are more frames left to decode. Parameters: dec - (in) decoder instance to be checked.
 
 **Result:** True if 'dec' is not NULL and some frames are yet to be decoded.
 Otherwise, returns false.
@@ -499,6 +513,8 @@ Source: [demux.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_95db820e57ddacec"></a>
 ## `WebPAnimDecoderNew`
 
+Creates and initializes a WebPAnimDecoder object. Parameters: webp_data - (in) WebP bitstream. This should remain unchanged during the lifetime of the output WebPAnimDecoder object. dec_options - (in) decoding options. Can be passed NULL to choose reasonable defaults (in particular, color mode MODE_RGBA will be picked).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -511,8 +527,6 @@ Source: [demux.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPAnimDecoder * WebPAnimDecoderNew ( const WebPData * webp_data , const WebPAnimDecoderOptions * dec_options )
 ```
-
-Creates and initializes a WebPAnimDecoder object. Parameters: webp_data - (in) WebP bitstream. This should remain unchanged during the lifetime of the output WebPAnimDecoder object. dec_options - (in) decoding options. Can be passed NULL to choose reasonable defaults (in particular, color mode MODE_RGBA will be picked).
 
 **Result:** A pointer to the newly created WebPAnimDecoder object, or NULL in case of
 parsing error, invalid option or memory error.
@@ -533,6 +547,8 @@ Source: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e22a86c2433a1f0e"></a>
 ## `WebPAnimDecoderNewInternal`
 
+Internal, version-checked, entry point.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -546,8 +562,6 @@ Source: [demux.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPAnimDecoder * WebPAnimDecoderNewInternal ( const WebPData * , const WebPAnimDecoderOptions * , int )
 ```
-
-Internal, version-checked, entry point.
 
 **Native result:** `WEBP_NODISCARD WebPAnimDecoder *`.
 
@@ -567,6 +581,8 @@ Source: [demux.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_942e9c1c9740dc84"></a>
 ## `WebPAnimDecoderOptionsInit`
 
+Should always be called, to initialize a fresh WebPAnimDecoderOptions structure before modification. Returns false in case of version mismatch. WebPAnimDecoderOptionsInit() must have succeeded before using the 'dec_options' object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -578,8 +594,6 @@ Source: [demux.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPAnimDecoderOptionsInit ( WebPAnimDecoderOptions * dec_options )
 ```
-
-Should always be called, to initialize a fresh WebPAnimDecoderOptions structure before modification. Returns false in case of version mismatch. WebPAnimDecoderOptionsInit() must have succeeded before using the 'dec_options' object.
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
@@ -599,6 +613,8 @@ Source: [demux.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_30b8d87f1888b07c"></a>
 ## `WebPAnimDecoderOptionsInitInternal`
 
+Internal, version-checked, entry point.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -611,8 +627,6 @@ Source: [demux.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderOptionsInitInternal ( WebPAnimDecoderOptions * , int )
 ```
-
-Internal, version-checked, entry point.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -632,6 +646,8 @@ Source: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_98afffb434fd0f73"></a>
 ## `WebPAnimDecoderReset`
 
+Resets the WebPAnimDecoder object, so that next call to WebPAnimDecoderGetNext() will restart decoding from 1st frame. This would be helpful when all frames need to be decoded multiple times (e.g. info.loop_count times) without destroying and recreating the 'dec' object. Parameters: dec - (in/out) decoder instance to be reset
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -641,8 +657,6 @@ Source: [demux.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_EXTERN void WebPAnimDecoderReset ( WebPAnimDecoder * dec )
 ```
-
-Resets the WebPAnimDecoder object, so that next call to WebPAnimDecoderGetNext() will restart decoding from 1st frame. This would be helpful when all frames need to be decoded multiple times (e.g. info.loop_count times) without destroying and recreating the 'dec' object. Parameters: dec - (in/out) decoder instance to be reset
 
 **Native result:** `void`.
 
@@ -662,6 +676,8 @@ Source: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_8ac153563341d092"></a>
 ## `WebPAnimEncoderAdd`
 
+Optimize the given frame for WebP, encode it and add it to the WebPAnimEncoder object. The last call to 'WebPAnimEncoderAdd' should be with frame = NULL, which indicates that no more frames are to be added. This call is also used to determine the duration of the last frame.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -677,8 +693,6 @@ Source: [demux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAdd ( WebPAnimEncoder * enc , struct WebPPicture * frame , int timestamp_ms , const struct WebPConfig * config )
 ```
 
-Optimize the given frame for WebP, encode it and add it to the WebPAnimEncoder object. The last call to 'WebPAnimEncoderAdd' should be with frame = NULL, which indicates that no more frames are to be added. This call is also used to determine the duration of the last frame. Parameters: enc - (in/out) object to which the frame is to be added. frame - (in/out) frame data in ARGB or YUV(A) format. If it is in YUV(A) format, it will be converted to ARGB, which incurs a small loss. timestamp_ms - (in) timestamp of this frame in milliseconds. Duration of a frame would be calculated as "timestamp of next frame - timestamp of this frame". Hence, timestamps should be in non-decreasing order. config - (in) encoding options; can be passed NULL to pick reasonable defaults.
-
 **Result:** On error, returns false and frame->error_code is set appropriately.
 Otherwise, returns true.
 
@@ -687,6 +701,17 @@ Otherwise, returns true.
 ```lm2
 image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Optimize the given frame for WebP, encode it and add it to the WebPAnimEncoder object. The last call to 'WebPAnimEncoderAdd' should be with frame = NULL, which indicates that no more frames are to be added. This call is also used to determine the duration of the last frame.
+
+Parameters: enc - (in/out) object to which the frame is to be added. frame - (in/out) frame data in ARGB or YUV(A) format. If it is in YUV(A) format, it will be converted to ARGB, which incurs a small loss. timestamp_ms - (in) timestamp of this frame in milliseconds. Duration of a frame would be calculated as "timestamp of next frame - timestamp of this frame".
+
+Hence, timestamps should be in non-decreasing order. config - (in) encoding options; can be passed NULL to pick reasonable defaults.
+
+</details>
 
 **C implementation:** [anim_encode.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-1340)
 
@@ -697,6 +722,8 @@ Source: [mux.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_331ec3ec049d6de6"></a>
 ## `WebPAnimEncoderAssemble`
+
+Assemble all frames added so far into a WebP bitstream. This call should be preceded by a call to 'WebPAnimEncoderAdd' with frame = NULL; if not, the duration of the last frame will be internally estimated. Parameters: enc - (in/out) object from which the frames are to be assembled. webp_data - (out) generated WebP bitstream.
 
 ### Arguments
 
@@ -710,8 +737,6 @@ Source: [mux.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAssemble ( WebPAnimEncoder * enc , WebPData * webp_data )
 ```
-
-Assemble all frames added so far into a WebP bitstream. This call should be preceded by a call to 'WebPAnimEncoderAdd' with frame = NULL; if not, the duration of the last frame will be internally estimated. Parameters: enc - (in/out) object from which the frames are to be assembled. webp_data - (out) generated WebP bitstream.
 
 **Result:** True on success.
 
@@ -731,6 +756,8 @@ Source: [mux.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_77e7f4934113d429"></a>
 ## `WebPAnimEncoderDelete`
 
+Deletes the WebPAnimEncoder object. Parameters: enc - (in/out) object to be deleted
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -740,8 +767,6 @@ Source: [mux.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN void WebPAnimEncoderDelete ( WebPAnimEncoder * enc )
 ```
-
-Deletes the WebPAnimEncoder object. Parameters: enc - (in/out) object to be deleted
 
 **Native result:** `void`.
 
@@ -761,6 +786,8 @@ Source: [mux.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_dc7c09c5d15e6571"></a>
 ## `WebPAnimEncoderDeleteChunk`
 
+Deletes the chunk with the given 'fourcc' from the enc object. Parameters: enc - (in/out) object from which the chunk is to be deleted fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF", etc.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -773,8 +800,6 @@ Source: [mux.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderDeleteChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] )
 ```
-
-Deletes the chunk with the given 'fourcc' from the enc object. Parameters: enc - (in/out) object from which the chunk is to be deleted fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF", etc.
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if enc or fourcc is NULL.
 WEBP_MUX_NOT_FOUND - If enc does not contain a chunk with the given fourcc.
@@ -796,6 +821,8 @@ Source: [mux.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_47df5d34aefabc8f"></a>
 ## `WebPAnimEncoderGetChunk`
 
+Gets a reference to the data of the chunk with id 'fourcc' in the enc object. The caller should NOT free the returned data. Parameters: enc - (in) object from which the chunk data is to be fetched fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF", etc. chunk_data - (out) returned chunk data
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -809,8 +836,6 @@ Source: [mux.h:573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPAnimEncoderGetChunk ( const WebPAnimEncoder * enc , const char fourcc [ 4 ] , WebPData * chunk_data )
 ```
-
-Gets a reference to the data of the chunk with id 'fourcc' in the enc object. The caller should NOT free the returned data. Parameters: enc - (in) object from which the chunk data is to be fetched fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF", etc. chunk_data - (out) returned chunk data
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if enc, fourcc or chunk_data is NULL.
 WEBP_MUX_NOT_FOUND - If enc does not contain a chunk with the given id.
@@ -832,6 +857,8 @@ Source: [mux.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_32e7b163ed690ccb"></a>
 ## `WebPAnimEncoderGetError`
 
+Get error string corresponding to the most recent call using 'enc'. The returned string is owned by 'enc' and is valid only until the next call to WebPAnimEncoderAdd() or WebPAnimEncoderAssemble() or WebPAnimEncoderDelete(). Parameters: enc - (in/out) object from which the error string is to be fetched.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -843,8 +870,6 @@ Source: [mux.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN const char * WebPAnimEncoderGetError ( WebPAnimEncoder * enc )
 ```
-
-Get error string corresponding to the most recent call using 'enc'. The returned string is owned by 'enc' and is valid only until the next call to WebPAnimEncoderAdd() or WebPAnimEncoderAssemble() or WebPAnimEncoderDelete(). Parameters: enc - (in/out) object from which the error string is to be fetched.
 
 **Result:** NULL if 'enc' is NULL. Otherwise, returns the error string if the last call
 to 'enc' had an error, or an empty string if the last call was a success.
@@ -877,6 +902,8 @@ Source: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_eddeea7843a4610a"></a>
 ## `WebPAnimEncoderNew`
 
+Creates and initializes a WebPAnimEncoder object. Parameters: width/height - (in) canvas width and height of the animation. enc_options - (in) encoding options; can be passed NULL to pick reasonable defaults.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -890,8 +917,6 @@ Source: [mux.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 static WEBP_INLINE WebPAnimEncoder * WebPAnimEncoderNew ( int width , int height , const WebPAnimEncoderOptions * enc_options )
 ```
-
-Creates and initializes a WebPAnimEncoder object. Parameters: width/height - (in) canvas width and height of the animation. enc_options - (in) encoding options; can be passed NULL to pick reasonable defaults.
 
 **Result:** A pointer to the newly created WebPAnimEncoder object.
 Or NULL in case of memory error.
@@ -912,6 +937,8 @@ Source: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_d730e3cbc79234f2"></a>
 ## `WebPAnimEncoderNewInternal`
 
+Internal, version-checked, entry point.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -926,8 +953,6 @@ Source: [mux.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPAnimEncoder * WebPAnimEncoderNewInternal ( int , int , const WebPAnimEncoderOptions * , int )
 ```
-
-Internal, version-checked, entry point.
 
 **Native result:** `WebPAnimEncoder *`.
 
@@ -947,6 +972,8 @@ Source: [mux.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_1f31a2390d092af0"></a>
 ## `WebPAnimEncoderOptionsInit`
 
+Should always be called, to initialize a fresh WebPAnimEncoderOptions structure before modification. Returns false in case of version mismatch. WebPAnimEncoderOptionsInit() must have succeeded before using the 'enc_options' object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -958,8 +985,6 @@ Source: [mux.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPAnimEncoderOptionsInit ( WebPAnimEncoderOptions * enc_options )
 ```
-
-Should always be called, to initialize a fresh WebPAnimEncoderOptions structure before modification. Returns false in case of version mismatch. WebPAnimEncoderOptionsInit() must have succeeded before using the 'enc_options' object.
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
@@ -979,6 +1004,8 @@ Source: [mux.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_a11af4e57cb8981c"></a>
 ## `WebPAnimEncoderOptionsInitInternal`
 
+Internal, version-checked, entry point.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -991,8 +1018,6 @@ Source: [mux.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN int WebPAnimEncoderOptionsInitInternal ( WebPAnimEncoderOptions * , int )
 ```
-
-Internal, version-checked, entry point.
 
 **Native result:** `int`.
 
@@ -1012,6 +1037,8 @@ Source: [mux.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_19887ada13b0669f"></a>
 ## `WebPAnimEncoderSetChunk`
 
+------------------------------------------------------------------------------ Non-image chunks.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1027,7 +1054,18 @@ Source: [mux.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 WEBP_EXTERN WebPMuxError WebPAnimEncoderSetChunk ( WebPAnimEncoder * enc , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )
 ```
 
------------------------------------------------------------------------------- Non-image chunks.
+**Result:** WEBP_MUX_INVALID_ARGUMENT - if enc, fourcc or chunk_data is NULL.
+WEBP_MUX_MEMORY_ERROR - on memory allocation error.
+WEBP_MUX_OK - on success.
+
+**Call shape [`WebPAnimEncoderSetChunk`](../image.lm2#L69982):**
+
+```lm2
+image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note: Only non-image related chunks should be managed through chunk APIs.
 (Image related chunks are: "ANMF", "VP8 ", "VP8L" and "ALPH").
@@ -1044,15 +1082,7 @@ object and value 0 indicates data will NOT be copied. If the
 data is not copied, it must exist until a call to
 WebPAnimEncoderAssemble() is made.
 
-**Result:** WEBP_MUX_INVALID_ARGUMENT - if enc, fourcc or chunk_data is NULL.
-WEBP_MUX_MEMORY_ERROR - on memory allocation error.
-WEBP_MUX_OK - on success.
-
-**Call shape [`WebPAnimEncoderSetChunk`](../image.lm2#L69982):**
-
-```lm2
-image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
-```
+</details>
 
 **C implementation:** [anim_encode.c:1595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-1595)
 
@@ -1064,6 +1094,8 @@ Source: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_9f8553d3d6c17151"></a>
 ## `WebPBlendAlpha`
 
+Remove the transparency information (if present) by blending the color with the background color 'background_rgb' (specified as 24bit RGB triplet). After this call, all alpha values are reset to 0xff.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1074,8 +1106,6 @@ Source: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rgb )
 ```
-
-Remove the transparency information (if present) by blending the color with the background color 'background_rgb' (specified as 24bit RGB triplet). After this call, all alpha values are reset to 0xff.
 
 **Native result:** `void`.
 
@@ -1108,6 +1138,8 @@ Source: [encode.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_0660ce97ef65a01f"></a>
 ## `WebPCleanupTransparentArea`
 
+Helper function: given a width x height plane of RGBA or YUV(A) samples clean-up or smoothen the YUV or RGB samples under fully transparent area, to help compressibility (no guarantee, though).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1117,8 +1149,6 @@ Source: [encode.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
 ```
-
-Helper function: given a width x height plane of RGBA or YUV(A) samples clean-up or smoothen the YUV or RGB samples under fully transparent area, to help compressibility (no guarantee, though).
 
 **Native result:** `void`.
 
@@ -1138,6 +1168,8 @@ Source: [encode.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_bcedf8aa6239e448"></a>
 ## `WebPConfigInit`
 
+Should always be called, to initialize a fresh WebPConfig structure before modification. Returns false in case of version mismatch. WebPConfigInit() must have succeeded before using the 'config' object. Note that the default values are lossless=0 and quality=75.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1149,8 +1181,6 @@ Source: [encode.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPConfigInit ( WebPConfig * config )
 ```
-
-Should always be called, to initialize a fresh WebPConfig structure before modification. Returns false in case of version mismatch. WebPConfigInit() must have succeeded before using the 'config' object. Note that the default values are lossless=0 and quality=75.
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
@@ -1170,6 +1200,8 @@ Source: [encode.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_6ff3241037a0669c"></a>
 ## `WebPConfigInitInternal`
 
+Internal, version-checked, entry point
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1185,12 +1217,6 @@ Source: [encode.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN int WebPConfigInitInternal ( WebPConfig * , WebPPreset , float , int )
 ```
 
-Internal, version-checked, entry point
-
-------------------------------------------------------------------------------
-WebPConfig
-------------------------------------------------------------------------------
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPConfigInitInternal`](../image.lm2#L70056):**
@@ -1198,6 +1224,15 @@ WebPConfig
 ```lm2
 image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+------------------------------------------------------------------------------
+WebPConfig
+------------------------------------------------------------------------------
+
+</details>
 
 **C implementation:** [config_enc.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fconfig_enc.c&lang=en#line-27)
 
@@ -1208,6 +1243,8 @@ Source: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_282e1e9e6eda26bd"></a>
 ## `WebPConfigLosslessPreset`
+
+Activate the lossless compression mode with the desired efficiency level between 0 (fastest, lowest compression) and 9 (slower, best compression). A good default level is '6', providing a fair tradeoff between compression speed and final compressed size. This function will overwrite several fields from config: 'method', 'quality' and 'lossless'. Returns false in case of parameter error.
 
 ### Arguments
 
@@ -1221,8 +1258,6 @@ Source: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPConfigLosslessPreset ( WebPConfig * config , int level )
 ```
-
-Activate the lossless compression mode with the desired efficiency level between 0 (fastest, lowest compression) and 9 (slower, best compression). A good default level is '6', providing a fair tradeoff between compression speed and final compressed size. This function will overwrite several fields from config: 'method', 'quality' and 'lossless'. Returns false in case of parameter error.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -1242,6 +1277,8 @@ Source: [encode.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_3645636bbc685ea3"></a>
 ## `WebPConfigPreset`
 
+This function will initialize the configuration according to a predefined set of parameters (referred to by 'preset') and a given quality factor. This function can be called as a replacement to WebPConfigInit(). Will return false in case of error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1255,8 +1292,6 @@ Source: [encode.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPConfigPreset ( WebPConfig * config , WebPPreset preset , float quality )
 ```
-
-This function will initialize the configuration according to a predefined set of parameters (referred to by 'preset') and a given quality factor. This function can be called as a replacement to WebPConfigInit(). Will return false in case of error.
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
@@ -1276,6 +1311,8 @@ Source: [encode.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_33279b1754e93e04"></a>
 ## `WebPDataClear`
 
+Clears the contents of the 'webp_data' object by calling WebPFree(). Does not deallocate the object itself.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1285,8 +1322,6 @@ Source: [encode.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 static WEBP_INLINE void WebPDataClear ( WebPData * webp_data )
 ```
-
-Clears the contents of the 'webp_data' object by calling WebPFree(). Does not deallocate the object itself.
 
 **Native result:** `WEBP_INLINE void`.
 
@@ -1326,6 +1361,8 @@ Source: [mux_types.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_7144bfcf73b1bf73"></a>
 ## `WebPDataCopy`
 
+Allocates necessary storage for 'dst' and copies the contents of 'src'. Returns true on success.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1338,8 +1375,6 @@ Source: [mux_types.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPDataCopy ( const WebPData * src , WebPData * dst )
 ```
-
-Allocates necessary storage for 'dst' and copies the contents of 'src'. Returns true on success.
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
@@ -1359,6 +1394,8 @@ Source: [mux_types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_ed404817c844e0d8"></a>
 ## `WebPDataInit`
 
+Initializes the contents of the 'webp_data' object with default values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1368,8 +1405,6 @@ Source: [mux_types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 static WEBP_INLINE void WebPDataInit ( WebPData * webp_data )
 ```
-
-Initializes the contents of the 'webp_data' object with default values.
 
 **Native result:** `WEBP_INLINE void`.
 
@@ -1422,6 +1457,8 @@ Source: [mux_types.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_591f64bd91e96981"></a>
 ## `WebPDecode`
 
+Non-incremental version. This version decodes the full data at once, taking 'config' into account. Returns decoding status (which should be VP8_STATUS_OK if the decoding was successful). Note that 'config' cannot be NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1435,8 +1472,6 @@ Source: [mux_types.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 WEBP_EXTERN VP8StatusCode WebPDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )
 ```
-
-Non-incremental version. This version decodes the full data at once, taking 'config' into account. Returns decoding status (which should be VP8_STATUS_OK if the decoding was successful). Note that 'config' cannot be NULL.
 
 **Native result:** `VP8StatusCode`.
 
@@ -1456,6 +1491,8 @@ Source: [decode.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_cc476b7a228e3ee0"></a>
 ## `WebPDecodeARGB`
 
+Same as WebPDecodeRGBA, but returning A, R, G, B, A, R, G, B... ordered data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1470,8 +1507,6 @@ Source: [decode.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGB ( const uint8_t * data , size_t data_size , int * width , int * height )
 ```
-
-Same as WebPDecodeRGBA, but returning A, R, G, B, A, R, G, B... ordered data.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
@@ -1525,6 +1560,8 @@ Source: [decode.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_acf44acd46b24af9"></a>
 ## `WebPDecodeBGR`
 
+Same as WebPDecodeRGB, but returning B, G, R, B, G, R... ordered data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1539,8 +1576,6 @@ Source: [decode.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGR ( const uint8_t * data , size_t data_size , int * width , int * height )
 ```
-
-Same as WebPDecodeRGB, but returning B, G, R, B, G, R... ordered data.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
@@ -1560,6 +1595,8 @@ Source: [decode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_02837e3b1257497e"></a>
 ## `WebPDecodeBGRA`
 
+Same as WebPDecodeRGBA, but returning B, G, R, A, B, G, R, A... ordered data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1574,8 +1611,6 @@ Source: [decode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRA ( const uint8_t * data , size_t data_size , int * width , int * height )
 ```
-
-Same as WebPDecodeRGBA, but returning B, G, R, A, B, G, R, A... ordered data.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
@@ -1663,6 +1698,8 @@ Source: [decode.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_4b9f63238488dda1"></a>
 ## `WebPDecodeRGB`
 
+Same as WebPDecodeRGBA, but returning R, G, B, R, G, B... ordered data. If the bitstream contains transparency, it is ignored.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1677,8 +1714,6 @@ Source: [decode.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGB ( const uint8_t * data , size_t data_size , int * width , int * height )
 ```
-
-Same as WebPDecodeRGBA, but returning R, G, B, R, G, B... ordered data. If the bitstream contains transparency, it is ignored.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
@@ -1698,6 +1733,8 @@ Source: [decode.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_bc8d3e78c0477a13"></a>
 ## `WebPDecodeRGBA`
 
+Decodes WebP images pointed to by 'data' and returns RGBA samples, along with the dimensions in *width and *height. The ordering of samples in memory is R, G, B, A, R, G, B, A... in scan order (endian-independent). The returned pointer should be deleted calling WebPFree(). Returns NULL in case of error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1712,8 +1749,6 @@ Source: [decode.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBA ( const uint8_t * data , size_t data_size , int * width , int * height )
 ```
-
-Decodes WebP images pointed to by 'data' and returns RGBA samples, along with the dimensions in *width and *height. The ordering of samples in memory is R, G, B, A, R, G, B, A... in scan order (endian-independent). The returned pointer should be deleted calling WebPFree(). Returns NULL in case of error.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
@@ -1733,6 +1768,8 @@ Source: [decode.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_c1b65e9bbb83cc6d"></a>
 ## `WebPDecodeRGBAInto`
 
+These five functions are variants of the above ones, that decode the image directly into a pre-allocated buffer 'output_buffer'. The maximum storage available in this buffer is indicated by 'output_buffer_size'. If this storage is not sufficient (or an error occurred), NULL is returned. Otherwise, output_buffer is returned, for convenience. The parameter 'output_stride' specifies the distance (in bytes) between scanlines. Hence, output_buffer_size is expected to be at least output_stride x picture-height.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1748,8 +1785,6 @@ Source: [decode.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBAInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
 ```
-
-These five functions are variants of the above ones, that decode the image directly into a pre-allocated buffer 'output_buffer'. The maximum storage available in this buffer is indicated by 'output_buffer_size'. If this storage is not sufficient (or an error occurred), NULL is returned. Otherwise, output_buffer is returned, for convenience. The parameter 'output_stride' specifies the distance (in bytes) between scanlines. Hence, output_buffer_size is expected to be at least output_stride x picture-height.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
@@ -1769,6 +1804,8 @@ Source: [decode.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_45e3764ce25cc545"></a>
 ## `WebPDecodeRGBInto`
 
+RGB and BGR variants. Here too the transparency information, if present, will be dropped and ignored.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1784,8 +1821,6 @@ Source: [decode.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBInto ( const uint8_t * data , size_t data_size , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
 ```
-
-RGB and BGR variants. Here too the transparency information, if present, will be dropped and ignored.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
@@ -1804,6 +1839,8 @@ Source: [decode.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_fc1103b16018c4f2"></a>
 ## `WebPDecodeYUV`
+
+Decode WebP images pointed to by 'data' to Y'UV format(*).
 
 ### Arguments
 
@@ -1824,8 +1861,6 @@ Source: [decode.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUV ( const uint8_t * data , size_t data_size , int * width , int * height , uint8_t * * u , uint8_t * * v , int * stride , int * uv_stride )
 ```
 
-Decode WebP images pointed to by 'data' to Y'UV format(*). The pointer returned is the Y samples buffer. Upon return, *u and *v will point to the U and V chroma data. These U and V buffers need NOT be passed to WebPFree(), unlike the returned Y luma one. The dimension of the U and V planes are both (*width + 1) / 2 and (*height + 1) / 2. Upon return, the Y buffer has a stride returned as '*stride', while U and V have a common stride returned as '*uv_stride'. 'width' and 'height' may be NULL, the other pointers must not be. Returns NULL in case of error. (*) Also named Y'CbCr. See: https://en.wikipedia.org/wiki/YCbCr
-
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
 **Call shape [`WebPDecodeYUV`](../image.lm2#L69674):**
@@ -1833,6 +1868,13 @@ Decode WebP images pointed to by 'data' to Y'UV format(*). The pointer returned 
 ```lm2
 image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Decode WebP images pointed to by 'data' to Y'UV format(*). The pointer returned is the Y samples buffer. Upon return, *u and *v will point to the U and V chroma data. These U and V buffers need NOT be passed to WebPFree(), unlike the returned Y luma one. The dimension of the U and V planes are both (*width + 1) / 2 and (*height + 1) / 2. Upon return, the Y buffer has a stride returned as '*stride', while U and V have a common stride returned as '*uv_stride'. 'width' and 'height' may be NULL, the other pointers must not be. Returns NULL in case of error. (*) Also named Y'CbCr. See: https://en.wikipedia.org/wiki/YCbCr
+
+</details>
 
 **C implementation:** [webp_dec.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-671)
 
@@ -1843,6 +1885,8 @@ Source: [decode.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_2a8dbbe51df85a97"></a>
 ## `WebPDecodeYUVInto`
+
+WebPDecodeYUVInto() is a variant of WebPDecodeYUV() that operates directly into pre-allocated luma/chroma plane buffers. This function requires the strides to be passed: one for the luma plane and one for each of the chroma ones. The size of each plane buffer is passed as 'luma_size', 'u_size' and 'v_size' respectively. Pointer to the luma plane ('*luma') is returned or NULL if an error occurred during decoding (or because some buffers were found to be too small).
 
 ### Arguments
 
@@ -1866,8 +1910,6 @@ Source: [decode.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUVInto ( const uint8_t * data , size_t data_size , uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )
 ```
 
-WebPDecodeYUVInto() is a variant of WebPDecodeYUV() that operates directly into pre-allocated luma/chroma plane buffers. This function requires the strides to be passed: one for the luma plane and one for each of the chroma ones. The size of each plane buffer is passed as 'luma_size', 'u_size' and 'v_size' respectively. Pointer to the luma plane ('*luma') is returned or NULL if an error occurred during decoding (or because some buffers were found to be too small).
-
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
 **Call shape [`WebPDecodeYUVInto`](../image.lm2#L69766):**
@@ -1886,6 +1928,8 @@ Source: [decode.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_3204c87f4198c840"></a>
 ## `WebPDemux`
 
+Parses the full WebP file given by 'data'. For single images the WebP file header alone or the file header and the chunk header may be absent. Returns a WebPDemuxer object on successful parse, NULL otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1897,8 +1941,6 @@ Source: [decode.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemux ( const WebPData * data )
 ```
-
-Parses the full WebP file given by 'data'. For single images the WebP file header alone or the file header and the chunk header may be absent. Returns a WebPDemuxer object on successful parse, NULL otherwise.
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
 
@@ -1918,6 +1960,8 @@ Source: [demux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_fdd599e080b05f82"></a>
 ## `WebPDemuxDelete`
 
+Frees memory associated with 'dmux'.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1927,8 +1971,6 @@ Source: [demux.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
 ```
-
-Frees memory associated with 'dmux'.
 
 **Native result:** `void`.
 
@@ -1948,6 +1990,8 @@ Source: [demux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_b6c544d4c0221619"></a>
 ## `WebPDemuxGetChunk`
 
+Retrieves the 'chunk_number' instance of the chunk with id 'fourcc' from 'dmux'. 'fourcc' is a character array containing the fourcc of the chunk to return, e.g., "ICCP", "XMP ", "EXIF", etc. Setting 'chunk_number' equal to 0 will return the last chunk in a set. Returns true if the chunk is found, false otherwise. Image related chunk payloads are accessed through WebPDemuxGetFrame() and related functions. Call WebPDemuxReleaseChunkIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of the iterator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1962,8 +2006,6 @@ Source: [demux.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetChunk ( const WebPDemuxer * dmux , const char fourcc [ 4 ] , int chunk_number , WebPChunkIterator * iter )
 ```
-
-Retrieves the 'chunk_number' instance of the chunk with id 'fourcc' from 'dmux'. 'fourcc' is a character array containing the fourcc of the chunk to return, e.g., "ICCP", "XMP ", "EXIF", etc. Setting 'chunk_number' equal to 0 will return the last chunk in a set. Returns true if the chunk is found, false otherwise. Image related chunk payloads are accessed through WebPDemuxGetFrame() and related functions. Call WebPDemuxReleaseChunkIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of the iterator.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -1983,6 +2025,8 @@ Source: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_91749a3286fe859c"></a>
 ## `WebPDemuxGetFrame`
 
+Retrieves frame 'frame_number' from 'dmux'. 'iter->fragment' points to the frame on return from this function. Setting 'frame_number' equal to 0 will return the last frame of the image. Returns false if 'dmux' is NULL or frame 'frame_number' is not present. Call WebPDemuxReleaseIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of 'iter'.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1996,8 +2040,6 @@ Source: [demux.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetFrame ( const WebPDemuxer * dmux , int frame_number , WebPIterator * iter )
 ```
-
-Retrieves frame 'frame_number' from 'dmux'. 'iter->fragment' points to the frame on return from this function. Setting 'frame_number' equal to 0 will return the last frame of the image. Returns false if 'dmux' is NULL or frame 'frame_number' is not present. Call WebPDemuxReleaseIterator() when use of the iterator is complete. NOTE: 'dmux' must persist for the lifetime of 'iter'.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -2017,6 +2059,8 @@ Source: [demux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_299a4f1be02a42b0"></a>
 ## `WebPDemuxGetI`
 
+Get the 'feature' value from the 'dmux'. NOTE: values are only valid if WebPDemux() was used or WebPDemuxPartial() returned a state > WEBP_DEMUX_PARSING_HEADER. If 'feature' is WEBP_FF_FORMAT_FLAGS, the returned value is a bit-wise combination of WebPFeatureFlags values. If 'feature' is WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, the returned value is only meaningful if the bitstream is animated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2029,8 +2073,6 @@ Source: [demux.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_EXTERN uint32_t WebPDemuxGetI ( const WebPDemuxer * dmux , WebPFormatFeature feature )
 ```
-
-Get the 'feature' value from the 'dmux'. NOTE: values are only valid if WebPDemux() was used or WebPDemuxPartial() returned a state > WEBP_DEMUX_PARSING_HEADER. If 'feature' is WEBP_FF_FORMAT_FLAGS, the returned value is a bit-wise combination of WebPFeatureFlags values. If 'feature' is WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, the returned value is only meaningful if the bitstream is animated.
 
 **Native result:** `uint32_t`.
 
@@ -2050,6 +2092,8 @@ Source: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_7d7641b573db065d"></a>
 ## `WebPDemuxInternal`
 
+Internal, version-checked, entry point
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2064,8 +2108,6 @@ Source: [demux.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPDemuxer * WebPDemuxInternal ( const WebPData * , int , WebPDemuxState * , int )
 ```
-
-Internal, version-checked, entry point
 
 **Native result:** `WEBP_NODISCARD WebPDemuxer *`.
 
@@ -2085,6 +2127,8 @@ Source: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_10a1fda2e3ec0ba4"></a>
 ## `WebPDemuxNextChunk`
 
+Sets 'iter->chunk' to point to the next ('iter->chunk_num' + 1) or previous ('iter->chunk_num' - 1) chunk. These functions do not loop. Returns true on success, false otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2096,8 +2140,6 @@ Source: [demux.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextChunk ( WebPChunkIterator * iter )
 ```
-
-Sets 'iter->chunk' to point to the next ('iter->chunk_num' + 1) or previous ('iter->chunk_num' - 1) chunk. These functions do not loop. Returns true on success, false otherwise.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -2117,6 +2159,8 @@ Source: [demux.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_5524db8ae23c92ae"></a>
 ## `WebPDemuxNextFrame`
 
+Sets 'iter->fragment' to point to the next ('iter->frame_num' + 1) or previous ('iter->frame_num' - 1) frame. These functions do not loop. Returns true on success, false otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2128,8 +2172,6 @@ Source: [demux.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextFrame ( WebPIterator * iter )
 ```
-
-Sets 'iter->fragment' to point to the next ('iter->frame_num' + 1) or previous ('iter->frame_num' - 1) frame. These functions do not loop. Returns true on success, false otherwise.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -2149,6 +2191,8 @@ Source: [demux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_8fd0075f38566ecf"></a>
 ## `WebPDemuxPartial`
 
+Parses the possibly incomplete WebP file given by 'data'. If 'state' is non-NULL it will be set to indicate the status of the demuxer. Returns NULL in case of error or if there isn't enough data to start parsing; and a WebPDemuxer object on successful parse. Note that WebPDemuxer keeps internal pointers to 'data' memory segment. If this data is volatile, the demuxer object should be deleted (by calling WebPDemuxDelete()) and WebPDemuxPartial() called again on the new data. This is usually an inexpensive operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2161,8 +2205,6 @@ Source: [demux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemuxPartial ( const WebPData * data , WebPDemuxState * state )
 ```
-
-Parses the possibly incomplete WebP file given by 'data'. If 'state' is non-NULL it will be set to indicate the status of the demuxer. Returns NULL in case of error or if there isn't enough data to start parsing; and a WebPDemuxer object on successful parse. Note that WebPDemuxer keeps internal pointers to 'data' memory segment. If this data is volatile, the demuxer object should be deleted (by calling WebPDemuxDelete()) and WebPDemuxPartial() called again on the new data. This is usually an inexpensive operation.
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE WebPDemuxer *`.
 
@@ -2242,6 +2284,8 @@ Source: [demux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_20a1b105fc736cfa"></a>
 ## `WebPDemuxReleaseChunkIterator`
 
+Releases any memory associated with 'iter'. Must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2251,8 +2295,6 @@ Source: [demux.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
 ```
-
-Releases any memory associated with 'iter'. Must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
 
 **Native result:** `void`.
 
@@ -2272,6 +2314,8 @@ Source: [demux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_ad8121c5f1924fc7"></a>
 ## `WebPDemuxReleaseIterator`
 
+Releases any memory associated with 'iter'. Must be called before any subsequent calls to WebPDemuxGetChunk() on the same iter. Also, must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2281,8 +2325,6 @@ Source: [demux.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
 ```
-
-Releases any memory associated with 'iter'. Must be called before any subsequent calls to WebPDemuxGetChunk() on the same iter. Also, must be called before destroying the associated WebPDemuxer with WebPDemuxDelete().
 
 **Native result:** `void`.
 
@@ -2302,6 +2344,8 @@ Source: [demux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_3a66edfca53c289c"></a>
 ## `WebPEncode`
 
+------------------------------------------------------------------------------ Main call
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2315,7 +2359,16 @@ Source: [demux.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 WEBP_NODISCARD WEBP_EXTERN int WebPEncode ( const WebPConfig * config , WebPPicture * picture )
 ```
 
------------------------------------------------------------------------------- Main call
+**Native result:** `WEBP_NODISCARD int`.
+
+**Call shape [`WebPEncode`](../image.lm2#L70544):**
+
+```lm2
+image\libwebp\WebPEncode(input_config input_picture)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Main encoding call, after config and picture have been initialized.
 'picture' must be less than 16384x16384 in dimension (cf WEBP_MAX_DIMENSION),
@@ -2328,13 +2381,7 @@ the former for lossy encoding, and the latter for lossless encoding
 (when config.lossless is true). Automatic conversion from one format to
 another is provided but they both incur some loss.
 
-**Native result:** `WEBP_NODISCARD int`.
-
-**Call shape [`WebPEncode`](../image.lm2#L70544):**
-
-```lm2
-image\libwebp\WebPEncode(input_config input_picture)
-```
+</details>
 
 **C implementation:** [webp_enc.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fwebp_enc.c&lang=en#line-334)
 
@@ -2484,6 +2531,8 @@ Source: [encode.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_8f3f71e28ae90bc4"></a>
 ## `WebPEncodeLosslessRGB`
 
+These functions are the equivalent of the above, but compressing in a lossless manner. Files are usually larger than lossy format, but will not suffer any compression loss. Note these functions, like the lossy versions, use the library's default settings. For lossless this means 'exact' is disabled. RGB values in transparent areas will be modified to improve compression. To avoid this, use WebPEncode() and set WebPConfig::exact to 1.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2499,8 +2548,6 @@ Source: [encode.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_EXTERN size_t WebPEncodeLosslessRGB ( const uint8_t * rgb , int width , int height , int stride , uint8_t * * output )
 ```
-
-These functions are the equivalent of the above, but compressing in a lossless manner. Files are usually larger than lossy format, but will not suffer any compression loss. Note these functions, like the lossy versions, use the library's default settings. For lossless this means 'exact' is disabled. RGB values in transparent areas will be modified to improve compression. To avoid this, use WebPEncode() and set WebPConfig::exact to 1.
 
 **Native result:** `size_t`.
 
@@ -2554,6 +2601,8 @@ Source: [encode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_4e3a9aecffd47348"></a>
 ## `WebPEncodeRGB`
 
+------------------------------------------------------------------------------ One-stop-shop call! No questions asked:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2571,7 +2620,16 @@ Source: [encode.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 WEBP_EXTERN size_t WebPEncodeRGB ( const uint8_t * rgb , int width , int height , int stride , float quality_factor , uint8_t * * output )
 ```
 
------------------------------------------------------------------------------- One-stop-shop call! No questions asked:
+**Native result:** `size_t`.
+
+**Call shape [`WebPEncodeRGB`](../image.lm2#L69363):**
+
+```lm2
+image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Returns the size of the compressed data (pointed to by *output), or 0 if
 an error occurred. The compressed data must be released by the caller
@@ -2580,13 +2638,7 @@ These functions compress using the lossy format, and the quality_factor
 can go from 0 (smaller output, lower quality) to 100 (best quality,
 larger output).
 
-**Native result:** `size_t`.
-
-**Call shape [`WebPEncodeRGB`](../image.lm2#L69363):**
-
-```lm2
-image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
-```
+</details>
 
 **Macro-generated implementation:** [picture_enc.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-281) · [macro body: picture_enc.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-275)
 
@@ -2633,6 +2685,8 @@ Source: [encode.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_3cb9e938104f69fa"></a>
 ## `WebPFree`
 
+Releases memory returned by the WebPDecode*() functions (from decode.h).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2642,8 +2696,6 @@ Source: [encode.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_EXTERN void WebPFree ( void * ptr )
 ```
-
-Releases memory returned by the WebPDecode*() functions (from decode.h).
 
 **Native result:** `void`.
 
@@ -2696,6 +2748,8 @@ Source: [types.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_d20537252f8d2b7d"></a>
 ## `WebPFreeDecBuffer`
 
+Free any memory associated with the buffer. Must always be called last.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2706,8 +2760,6 @@ Source: [types.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
 ```
 
-Free any memory associated with the buffer. Must always be called last. Note: doesn't free the 'buffer' structure itself.
-
 **Native result:** `void`.
 
 **Call shape [`WebPFreeDecBuffer`](../image.lm2#L71248):**
@@ -2715,6 +2767,15 @@ Free any memory associated with the buffer. Must always be called last. Note: do
 ```lm2
 image\libwebp\WebPFreeDecBuffer(input_buffer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Free any memory associated with the buffer. Must always be called last.
+
+Note: doesn't free the 'buffer' structure itself.
+
+</details>
 
 **C implementation:** [buffer_dec.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-242)
 
@@ -2726,6 +2787,8 @@ Source: [decode.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_b4fa37c89c11a23d"></a>
 ## `WebPGetDecoderVersion`
 
+Return the decoder's version number, packed in hexadecimal using 8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
+
 ### Arguments
 
 No arguments.
@@ -2735,8 +2798,6 @@ No arguments.
 ```c
 WEBP_EXTERN int WebPGetDecoderVersion ( void )
 ```
-
-Return the decoder's version number, packed in hexadecimal using 8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
 
 **Native result:** `int`.
 
@@ -2784,6 +2845,8 @@ Source: [decode.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_63dd141c89e87558"></a>
 ## `WebPGetDemuxVersion`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 No arguments.
@@ -2793,11 +2856,6 @@ No arguments.
 ```c
 WEBP_EXTERN int WebPGetDemuxVersion ( void )
 ```
-
-------------------------------------------------------------------------------
-
-Returns the version number of the demux library, packed in hexadecimal using
-8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
 
 **Native result:** `int`.
 
@@ -2819,6 +2877,14 @@ int: sameVersion versionCode = expectedVersion
 
 If they differ, both numbers remain available for display.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns the version number of the demux library, packed in hexadecimal using
+8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
+
+</details>
+
 **C implementation:** [demux.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-105)
 
 Source: [demux.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L73) · [demux.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L77)
@@ -2829,6 +2895,8 @@ Source: [demux.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_c90284965b3412c7"></a>
 ## `WebPGetEncoderVersion`
 
+Return the encoder's version number, packed in hexadecimal using 8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
+
 ### Arguments
 
 No arguments.
@@ -2838,8 +2906,6 @@ No arguments.
 ```c
 WEBP_EXTERN int WebPGetEncoderVersion ( void )
 ```
-
-Return the encoder's version number, packed in hexadecimal using 8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
 
 **Native result:** `int`.
 
@@ -2871,6 +2937,8 @@ Source: [encode.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_c741ecf142d92c30"></a>
 ## `WebPGetFeatures`
 
+Retrieve features from the bitstream. The *features structure is filled with information gathered from the bitstream. Returns VP8_STATUS_OK when the features are successfully retrieved. Returns VP8_STATUS_NOT_ENOUGH_DATA when more data is needed to retrieve the features from headers. Returns error in other cases.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2884,8 +2952,6 @@ Source: [encode.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 static WEBP_INLINE VP8StatusCode WebPGetFeatures ( const uint8_t * data , size_t data_size , WebPBitstreamFeatures * features )
 ```
-
-Retrieve features from the bitstream. The *features structure is filled with information gathered from the bitstream. Returns VP8_STATUS_OK when the features are successfully retrieved. Returns VP8_STATUS_NOT_ENOUGH_DATA when more data is needed to retrieve the features from headers. Returns error in other cases. Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
 
 **Native result:** `WEBP_INLINE VP8StatusCode`.
 
@@ -2915,6 +2981,15 @@ Specify the WebP images and output filenames as command arguments. Example licen
 image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Retrieve features from the bitstream. The *features structure is filled with information gathered from the bitstream. Returns VP8_STATUS_OK when the features are successfully retrieved. Returns VP8_STATUS_NOT_ENOUGH_DATA when more data is needed to retrieve the features from headers. Returns error in other cases.
+
+Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
+
+</details>
+
 **Implementation in header:** [decode.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-440)
 
 Source: [decode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L429) · [decode.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L440) · [webpinfo.c:800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpinfo.c#L800)
@@ -2924,6 +2999,8 @@ Source: [decode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_16104e47d61a86fa"></a>
 ## `WebPGetFeaturesInternal`
+
+Internal, version-checked, entry point
 
 ### Arguments
 
@@ -2939,8 +3016,6 @@ Source: [decode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_EXTERN VP8StatusCode WebPGetFeaturesInternal ( const uint8_t * , size_t , WebPBitstreamFeatures * , int )
 ```
-
-Internal, version-checked, entry point
 
 **Native result:** `VP8StatusCode`.
 
@@ -2960,6 +3035,8 @@ Source: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_7c1bbc2db18b2bae"></a>
 ## `WebPGetInfo`
 
+Retrieve basic header information: width, height. This function will also validate the header, returning true on success, false otherwise. '*width' and '*height' are only valid on successful return. Pointers 'width' and 'height' can be passed NULL if deemed irrelevant.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2975,11 +3052,6 @@ Source: [decode.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN int WebPGetInfo ( const uint8_t * data , size_t data_size , int * width , int * height )
 ```
 
-Retrieve basic header information: width, height. This function will also validate the header, returning true on success, false otherwise. '*width' and '*height' are only valid on successful return. Pointers 'width' and 'height' can be passed NULL if deemed irrelevant. Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
-
-------------------------------------------------------------------------------
-WebPGetInfo()
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPGetInfo`](../image.lm2#L69591):**
@@ -2987,6 +3059,18 @@ WebPGetInfo()
 ```lm2
 image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Retrieve basic header information: width, height. This function will also validate the header, returning true on success, false otherwise. '*width' and '*height' are only valid on successful return. Pointers 'width' and 'height' can be passed NULL if deemed irrelevant.
+
+Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
+
+------------------------------------------------------------------------------
+WebPGetInfo()
+
+</details>
 
 **C implementation:** [webp_dec.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-718)
 
@@ -2998,6 +3082,8 @@ Source: [webp_dec.c:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_876e6ad063c417b6"></a>
 ## `WebPGetMuxVersion`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 No arguments.
@@ -3007,11 +3093,6 @@ No arguments.
 ```c
 WEBP_EXTERN int WebPGetMuxVersion ( void )
 ```
-
-------------------------------------------------------------------------------
-
-Returns the version number of the mux library, packed in hexadecimal using
-8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
 
 **Native result:** `int`.
 
@@ -3041,6 +3122,14 @@ Specify the WebP images and output filenames as command arguments. Example licen
 image\libwebp\WebPGetMuxVersion()
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns the version number of the mux library, packed in hexadecimal using
+8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
+
+</details>
+
 **C implementation:** [muxinternal.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxinternal.c&lang=en#line-45)
 
 Source: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L98) · [mux.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L102) · [webpmux.c:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L741)
@@ -3050,6 +3139,8 @@ Source: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 <a id="method-capi_bf53114ed94e0da4"></a>
 ## `WebPIAppend`
+
+Copies and decodes the next available data. Returns VP8_STATUS_OK when the image is successfully decoded. Returns VP8_STATUS_SUSPENDED when more data is expected. Returns error in other cases.
 
 ### Arguments
 
@@ -3064,8 +3155,6 @@ Source: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 WEBP_EXTERN VP8StatusCode WebPIAppend ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )
 ```
-
-Copies and decodes the next available data. Returns VP8_STATUS_OK when the image is successfully decoded. Returns VP8_STATUS_SUSPENDED when more data is expected. Returns error in other cases.
 
 **Native result:** `VP8StatusCode`.
 
@@ -3085,6 +3174,8 @@ Source: [decode.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c2c085d0415ee669"></a>
 ## `WebPIDecGetRGB`
 
+Returns the RGB/A image decoded so far. Returns NULL if output params are not initialized yet. The RGB/A output type corresponds to the colorspace specified during call to WebPINewDecoder() or WebPINewRGB(). *last_y is the index of last decoded row in raster scan order. Some pointers (*last_y, *width etc.) can be NULL if corresponding information is not needed. The values in these pointers are only valid on successful (non-NULL) return.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3100,8 +3191,6 @@ Source: [decode.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetRGB ( const WebPIDecoder * idec , int * last_y , int * width , int * height , int * stride )
 ```
-
-Returns the RGB/A image decoded so far. Returns NULL if output params are not initialized yet. The RGB/A output type corresponds to the colorspace specified during call to WebPINewDecoder() or WebPINewRGB(). *last_y is the index of last decoded row in raster scan order. Some pointers (*last_y, *width etc.) can be NULL if corresponding information is not needed. The values in these pointers are only valid on successful (non-NULL) return.
 
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
@@ -3120,6 +3209,8 @@ Source: [decode.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_b2d698f8b40eca13"></a>
 ## `WebPIDecGetYUV`
+
+Deprecated alpha-less version of WebPIDecGetYUVA(): it will ignore the alpha information (if present). Kept for backward compatibility.
 
 ### Arguments
 
@@ -3140,8 +3231,6 @@ Source: [decode.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD static WEBP_INLINE uint8_t * WebPIDecGetYUV ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , int * width , int * height , int * stride , int * uv_stride )
 ```
 
-Deprecated alpha-less version of WebPIDecGetYUVA(): it will ignore the alpha information (if present). Kept for backward compatibility.
-
 **Native result:** `WEBP_NODISCARD WEBP_INLINE uint8_t *`.
 
 **Call shape [`WebPIDecGetYUV`](../image.lm2#L70811):**
@@ -3159,6 +3248,8 @@ Source: [decode.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_40d124326ab6c82f"></a>
 ## `WebPIDecGetYUVA`
+
+Same as above function to get a YUVA image. Returns pointer to the luma plane or NULL in case of error. If there is no alpha information the alpha pointer '*a' will be returned NULL.
 
 ### Arguments
 
@@ -3181,8 +3272,6 @@ Source: [decode.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetYUVA ( const WebPIDecoder * idec , int * last_y , uint8_t * * u , uint8_t * * v , uint8_t * * a , int * width , int * height , int * stride , int * uv_stride , int * a_stride )
 ```
 
-Same as above function to get a YUVA image. Returns pointer to the luma plane or NULL in case of error. If there is no alpha information the alpha pointer '*a' will be returned NULL.
-
 **Native result:** `WEBP_NODISCARD uint8_t *`.
 
 **Call shape [`WebPIDecGetYUVA`](../image.lm2#L70785):**
@@ -3201,6 +3290,8 @@ Source: [decode.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_b7074d203398c28e"></a>
 ## `WebPIDecode`
 
+Instantiate a new incremental decoder object with the requested configuration.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3215,8 +3306,6 @@ Source: [decode.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPIDecode ( const uint8_t * data , size_t data_size , WebPDecoderConfig * config )
 ```
 
-Instantiate a new incremental decoder object with the requested configuration. The bitstream can be passed using 'data' and 'data_size' parameter, in which case the features will be parsed and stored into config->input. Otherwise, 'data' can be NULL and no parsing will occur. Note that 'config' can be NULL too, in which case a default configuration is used. If 'config' is not NULL, it must outlive the WebPIDecoder object as some references to its fields will be used. No internal copy of 'config' is made. The return WebPIDecoder object must always be deleted calling WebPIDelete(). Returns NULL in case of error (and config->status will then reflect the error condition, if available).
-
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
 **Call shape [`WebPIDecode`](../image.lm2#L69555):**
@@ -3224,6 +3313,13 @@ Instantiate a new incremental decoder object with the requested configuration. T
 ```lm2
 image\libwebp\WebPIDecode(input_data input_data_size input_config)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Instantiate a new incremental decoder object with the requested configuration. The bitstream can be passed using 'data' and 'data_size' parameter, in which case the features will be parsed and stored into config->input. Otherwise, 'data' can be NULL and no parsing will occur. Note that 'config' can be NULL too, in which case a default configuration is used. If 'config' is not NULL, it must outlive the WebPIDecoder object as some references to its fields will be used. No internal copy of 'config' is made. The return WebPIDecoder object must always be deleted calling WebPIDelete(). Returns NULL in case of error (and config->status will then reflect the error condition, if available).
+
+</details>
 
 **C implementation:** [idec_dec.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-665)
 
@@ -3234,6 +3330,8 @@ Source: [decode.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_3decc44ce71f3c18"></a>
 ## `WebPIDecodedArea`
+
+Generic call to retrieve information about the displayable area. If non NULL, the left/right/width/height pointers are filled with the visible rectangular area so far. Returns NULL in case the incremental decoder object is in an invalid state. Otherwise returns the pointer to the internal representation. This structure is read-only, tied to WebPIDecoder's lifespan and should not be modified.
 
 ### Arguments
 
@@ -3250,8 +3348,6 @@ Source: [decode.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN const WebPDecBuffer * WebPIDecodedArea ( const WebPIDecoder * idec , int * left , int * top , int * width , int * height )
 ```
-
-Generic call to retrieve information about the displayable area. If non NULL, the left/right/width/height pointers are filled with the visible rectangular area so far. Returns NULL in case the incremental decoder object is in an invalid state. Otherwise returns the pointer to the internal representation. This structure is read-only, tied to WebPIDecoder's lifespan and should not be modified.
 
 **Native result:** `WEBP_NODISCARD const WebPDecBuffer *`.
 
@@ -3271,6 +3367,8 @@ Source: [decode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_bce7062b00b5902f"></a>
 ## `WebPIDelete`
 
+Deletes the WebPIDecoder object and associated memory. Must always be called if WebPINewDecoder, WebPINewRGB or WebPINewYUV succeeded.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3280,8 +3378,6 @@ Source: [decode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
 ```
-
-Deletes the WebPIDecoder object and associated memory. Must always be called if WebPINewDecoder, WebPINewRGB or WebPINewYUV succeeded.
 
 **Native result:** `void`.
 
@@ -3301,6 +3397,8 @@ Source: [decode.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_0c211d5c4434c924"></a>
 ## `WebPINewDecoder`
 
+Creates a new incremental decoder with the supplied buffer parameter. This output_buffer can be passed NULL, in which case a default output buffer is used (with MODE_RGB). Otherwise, an internal reference to 'output_buffer' is kept, which means that the lifespan of 'output_buffer' must be larger than that of the returned WebPIDecoder object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3313,11 +3411,6 @@ Source: [decode.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewDecoder ( WebPDecBuffer * output_buffer )
 ```
 
-Creates a new incremental decoder with the supplied buffer parameter. This output_buffer can be passed NULL, in which case a default output buffer is used (with MODE_RGB). Otherwise, an internal reference to 'output_buffer' is kept, which means that the lifespan of 'output_buffer' must be larger than that of the returned WebPIDecoder object. The supplied 'output_buffer' content MUST NOT be changed between calls to WebPIAppend() or WebPIUpdate() unless 'output_buffer.is_external_memory' is not set to 0. In such a case, it is allowed to modify the pointers, size and stride of output_buffer.u.RGBA or output_buffer.u.YUVA, provided they remain within valid bounds. All other fields of WebPDecBuffer MUST remain constant between calls. Returns NULL if the allocation failed.
-
-------------------------------------------------------------------------------
-Public functions
-
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
 **Call shape [`WebPINewDecoder`](../image.lm2#L71261):**
@@ -3325,6 +3418,20 @@ Public functions
 ```lm2
 image\libwebp\WebPINewDecoder(input_output_buffer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Creates a new incremental decoder with the supplied buffer parameter. This output_buffer can be passed NULL, in which case a default output buffer is used (with MODE_RGB). Otherwise, an internal reference to 'output_buffer' is kept, which means that the lifespan of 'output_buffer' must be larger than that of the returned WebPIDecoder object.
+
+The supplied 'output_buffer' content MUST NOT be changed between calls to WebPIAppend() or WebPIUpdate() unless 'output_buffer.is_external_memory' is not set to 0. In such a case, it is allowed to modify the pointers, size and stride of output_buffer.u.RGBA or output_buffer.u.YUVA, provided they remain within valid bounds. All other fields of WebPDecBuffer MUST remain constant between calls.
+
+Returns NULL if the allocation failed.
+
+------------------------------------------------------------------------------
+Public functions
+
+</details>
 
 **C implementation:** [idec_dec.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-661)
 
@@ -3335,6 +3442,8 @@ Source: [idec_dec.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_7ff7f15c485b24fd"></a>
 ## `WebPINewRGB`
+
+This function allocates and initializes an incremental-decoder object, which will output the RGB/A samples specified by 'csp' into a preallocated buffer 'output_buffer'.
 
 ### Arguments
 
@@ -3351,11 +3460,6 @@ Source: [idec_dec.c:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewRGB ( WEBP_CSP_MODE csp , uint8_t * output_buffer , size_t output_buffer_size , int output_stride )
 ```
 
-This function allocates and initializes an incremental-decoder object, which will output the RGB/A samples specified by 'csp' into a preallocated buffer 'output_buffer'. The size of this buffer is at least 'output_buffer_size' and the stride (distance in bytes between two scanlines) is specified by 'output_stride'. Additionally, output_buffer can be passed NULL in which case the output buffer will be allocated automatically when the decoding starts. The colorspace 'csp' is taken into account for allocating this buffer. All other parameters are ignored. Returns NULL if the allocation failed, or if some parameters are invalid.
-
-------------------------------------------------------------------------------
-Wrapper toward WebPINewDecoder
-
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
 **Call shape [`WebPINewRGB`](../image.lm2#L69303):**
@@ -3363,6 +3467,16 @@ Wrapper toward WebPINewDecoder
 ```lm2
 image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function allocates and initializes an incremental-decoder object, which will output the RGB/A samples specified by 'csp' into a preallocated buffer 'output_buffer'. The size of this buffer is at least 'output_buffer_size' and the stride (distance in bytes between two scanlines) is specified by 'output_stride'. Additionally, output_buffer can be passed NULL in which case the output buffer will be allocated automatically when the decoding starts. The colorspace 'csp' is taken into account for allocating this buffer. All other parameters are ignored. Returns NULL if the allocation failed, or if some parameters are invalid.
+
+------------------------------------------------------------------------------
+Wrapper toward WebPINewDecoder
+
+</details>
 
 **C implementation:** [idec_dec.c:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-715)
 
@@ -3373,6 +3487,8 @@ Source: [idec_dec.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_0059a7469d5b820e"></a>
 ## `WebPINewYUV`
+
+Deprecated version of the above, without the alpha plane. Kept for backward compatibility.
 
 ### Arguments
 
@@ -3394,8 +3510,6 @@ Source: [idec_dec.c:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUV ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride )
 ```
 
-Deprecated version of the above, without the alpha plane. Kept for backward compatibility.
-
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
 **Call shape [`WebPINewYUV`](../image.lm2#L71046):**
@@ -3413,6 +3527,8 @@ Source: [decode.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_2cee5b557c32f941"></a>
 ## `WebPINewYUVA`
+
+This function allocates and initializes an incremental-decoder object, which will output the raw luma/chroma samples into a preallocated planes if supplied. The luma plane is specified by its pointer 'luma', its size 'luma_size' and its stride 'luma_stride'. Similarly, the chroma-u plane is specified by the 'u', 'u_size' and 'u_stride' parameters, and the chroma-v plane by 'v' and 'v_size'.
 
 ### Arguments
 
@@ -3437,8 +3553,6 @@ Source: [decode.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUVA ( uint8_t * luma , size_t luma_size , int luma_stride , uint8_t * u , size_t u_size , int u_stride , uint8_t * v , size_t v_size , int v_stride , uint8_t * a , size_t a_size , int a_stride )
 ```
 
-This function allocates and initializes an incremental-decoder object, which will output the raw luma/chroma samples into a preallocated planes if supplied. The luma plane is specified by its pointer 'luma', its size 'luma_size' and its stride 'luma_stride'. Similarly, the chroma-u plane is specified by the 'u', 'u_size' and 'u_stride' parameters, and the chroma-v plane by 'v' and 'v_size'. And same for the alpha-plane. The 'a' pointer can be pass NULL in case one is not interested in the transparency plane. Conversely, 'luma' can be passed NULL if no preallocated planes are supplied. In this case, the output buffer will be automatically allocated (using MODE_YUVA) when decoding starts. All parameters are then ignored. Returns NULL if the allocation failed or if a parameter is invalid.
-
 **Native result:** `WEBP_NODISCARD WebPIDecoder *`.
 
 **Call shape [`WebPINewYUVA`](../image.lm2#L71019):**
@@ -3446,6 +3560,17 @@ This function allocates and initializes an incremental-decoder object, which wil
 ```lm2
 image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function allocates and initializes an incremental-decoder object, which will output the raw luma/chroma samples into a preallocated planes if supplied. The luma plane is specified by its pointer 'luma', its size 'luma_size' and its stride 'luma_stride'. Similarly, the chroma-u plane is specified by the 'u', 'u_size' and 'u_stride' parameters, and the chroma-v plane by 'v' and 'v_size'.
+
+And same for the alpha-plane. The 'a' pointer can be pass NULL in case one is not interested in the transparency plane. Conversely, 'luma' can be passed NULL if no preallocated planes are supplied.
+
+In this case, the output buffer will be automatically allocated (using MODE_YUVA) when decoding starts. All parameters are then ignored. Returns NULL if the allocation failed or if a parameter is invalid.
+
+</details>
 
 **C implementation:** [idec_dec.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-739)
 
@@ -3456,6 +3581,8 @@ Source: [decode.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_ef922be3d8759220"></a>
 ## `WebPIUpdate`
+
+A variant of the above function to be used when data buffer contains partial data from the beginning. In this case data buffer is not copied to the internal memory. Note that the value of the 'data' pointer can change between calls to WebPIUpdate, for instance when the data buffer is resized to fit larger data.
 
 ### Arguments
 
@@ -3470,8 +3597,6 @@ Source: [decode.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_EXTERN VP8StatusCode WebPIUpdate ( WebPIDecoder * idec , const uint8_t * data , size_t data_size )
 ```
-
-A variant of the above function to be used when data buffer contains partial data from the beginning. In this case data buffer is not copied to the internal memory. Note that the value of the 'data' pointer can change between calls to WebPIUpdate, for instance when the data buffer is resized to fit larger data.
 
 **Native result:** `VP8StatusCode`.
 
@@ -3491,6 +3616,8 @@ Source: [decode.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_1b850d7d394cb499"></a>
 ## `WebPInitDecBuffer`
 
+Initialize the structure as empty. Must be called before any other use. Returns false in case of version mismatch
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3502,8 +3629,6 @@ Source: [decode.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPInitDecBuffer ( WebPDecBuffer * buffer )
 ```
-
-Initialize the structure as empty. Must be called before any other use. Returns false in case of version mismatch
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
@@ -3523,6 +3648,8 @@ Source: [decode.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_75c532d2ee127464"></a>
 ## `WebPInitDecBufferInternal`
 
+Internal, version-checked, entry point
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3536,11 +3663,6 @@ Source: [decode.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN int WebPInitDecBufferInternal ( WebPDecBuffer * , int )
 ```
 
-Internal, version-checked, entry point
-
-------------------------------------------------------------------------------
-constructors / destructors
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPInitDecBufferInternal`](../image.lm2#L70085):**
@@ -3548,6 +3670,14 @@ constructors / destructors
 ```lm2
 image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+------------------------------------------------------------------------------
+constructors / destructors
+
+</details>
 
 **C implementation:** [buffer_dec.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-233)
 
@@ -3558,6 +3688,8 @@ Source: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_f5a5d54ac7373102"></a>
 ## `WebPInitDecoderConfig`
+
+Initialize the configuration as empty. This function must always be called first, unless WebPGetFeatures() is to be called. Returns false in case of mismatched version.
 
 ### Arguments
 
@@ -3570,8 +3702,6 @@ Source: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPInitDecoderConfig ( WebPDecoderConfig * config )
 ```
-
-Initialize the configuration as empty. This function must always be called first, unless WebPGetFeatures() is to be called. Returns false in case of mismatched version.
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
@@ -3591,6 +3721,8 @@ Source: [decode.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_a70d581cb47c50cf"></a>
 ## `WebPInitDecoderConfigInternal`
 
+Internal, version-checked, entry point
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3604,11 +3736,6 @@ Source: [decode.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN int WebPInitDecoderConfigInternal ( WebPDecoderConfig * , int )
 ```
 
-Internal, version-checked, entry point
-
-------------------------------------------------------------------------------
-Advance decoding API
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPInitDecoderConfigInternal`](../image.lm2#L70098):**
@@ -3616,6 +3743,14 @@ Advance decoding API
 ```lm2
 image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+------------------------------------------------------------------------------
+Advance decoding API
+
+</details>
 
 **C implementation:** [webp_dec.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-739)
 
@@ -3657,6 +3792,8 @@ Source: [decode.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_488d43f9ec949f60"></a>
 ## `WebPIsPremultipliedMode`
 
+Some useful macros:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3668,8 +3805,6 @@ Source: [decode.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 static WEBP_INLINE int WebPIsPremultipliedMode ( WEBP_CSP_MODE mode )
 ```
-
-Some useful macros:
 
 **Native result:** `WEBP_INLINE int`.
 
@@ -3719,6 +3854,8 @@ Source: [decode.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_07bd0548b060a900"></a>
 ## `WebPMalloc`
 
+Allocates 'size' bytes of memory. Returns NULL upon error. Memory must be deallocated by calling WebPFree(). This function is made available by the core 'libwebp' library.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3730,10 +3867,6 @@ Source: [decode.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN void * WebPMalloc ( size_t size )
 ```
-
-Allocates 'size' bytes of memory. Returns NULL upon error. Memory must be deallocated by calling WebPFree(). This function is made available by the core 'libwebp' library.
-
-Public API functions.
 
 **Native result:** `WEBP_NODISCARD void *`.
 
@@ -3763,6 +3896,13 @@ Example license — BSD-3-Clause AND LicenseRef-WebM-Patent-Grant.
 image\libwebp\WebPMalloc(input_size)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public API functions.
+
+</details>
+
 **C implementation:** [utils.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Futils%2Futils.c&lang=en#line-226)
 
 Source: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/utils/utils.c#L224) · [types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L81) · [types.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L84) · [example_util.c:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/example_util.c#L106)
@@ -3772,6 +3912,8 @@ Source: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_338aa5b20e2e9a84"></a>
 ## `WebPMemoryWrite`
+
+The custom writer to be used with WebPMemoryWriter as custom_ptr. Upon completion, writer.mem and writer.size will hold the coded data. writer.mem must be freed by calling WebPMemoryWriterClear.
 
 ### Arguments
 
@@ -3786,8 +3928,6 @@ Source: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPMemoryWrite ( const uint8_t * data , size_t data_size , const WebPPicture * picture )
 ```
-
-The custom writer to be used with WebPMemoryWriter as custom_ptr. Upon completion, writer.mem and writer.size will hold the coded data. writer.mem must be freed by calling WebPMemoryWriterClear.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -3807,6 +3947,8 @@ Source: [encode.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_112432d11545be18"></a>
 ## `WebPMemoryWriterClear`
 
+The following must be called to deallocate writer->mem memory. The 'writer' object itself is not deallocated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3816,8 +3958,6 @@ Source: [encode.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
 ```
-
-The following must be called to deallocate writer->mem memory. The 'writer' object itself is not deallocated.
 
 **Native result:** `void`.
 
@@ -3837,6 +3977,8 @@ Source: [encode.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d1f8d903f7ae051a"></a>
 ## `WebPMemoryWriterInit`
 
+The following must be called first before any use.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3847,11 +3989,6 @@ Source: [encode.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )
 ```
 
-The following must be called first before any use.
-
-------------------------------------------------------------------------------
-WebPMemoryWriter: Write-to-memory
-
 **Native result:** `void`.
 
 **Call shape [`WebPMemoryWriterInit`](../image.lm2#L71337):**
@@ -3859,6 +3996,14 @@ WebPMemoryWriter: Write-to-memory
 ```lm2
 image\libwebp\WebPMemoryWriterInit(input_writer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+------------------------------------------------------------------------------
+WebPMemoryWriter: Write-to-memory
+
+</details>
 
 **C implementation:** [picture_enc.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-191)
 
@@ -3869,6 +4014,8 @@ Source: [picture_enc.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_92cd8b0256c94397"></a>
 ## `WebPMuxAssemble`
+
+Assembles all chunks in WebP RIFF format and returns in 'assembled_data'. This function also validates the mux object.
 
 ### Arguments
 
@@ -3882,8 +4029,6 @@ Source: [picture_enc.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxAssemble ( WebPMux * mux , WebPData * assembled_data )
 ```
-
-Assembles all chunks in WebP RIFF format and returns in 'assembled_data'. This function also validates the mux object. Note: The content of 'assembled_data' will be ignored and overwritten. Also, the content of 'assembled_data' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). It's always safe to call WebPDataClear() upon return, even in case of error. Parameters: mux - (in/out) object whose chunks are to be assembled assembled_data - (out) assembled WebP data
 
 **Result:** WEBP_MUX_BAD_DATA - if mux object is invalid.
 WEBP_MUX_INVALID_ARGUMENT - if mux or assembled_data is NULL.
@@ -3916,6 +4061,15 @@ Specify the WebP images and output filenames as command arguments. Example licen
 image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Assembles all chunks in WebP RIFF format and returns in 'assembled_data'. This function also validates the mux object.
+
+Note: The content of 'assembled_data' will be ignored and overwritten. Also, the content of 'assembled_data' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). It's always safe to call WebPDataClear() upon return, even in case of error. Parameters: mux - (in/out) object whose chunks are to be assembled assembled_data - (out) assembled WebP data
+
+</details>
+
 **C implementation:** [muxedit.c:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-610)
 
 Source: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L386) · [mux.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L401) · [webpmux.c:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L434) · [mux.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L395) · [mux.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L394)
@@ -3925,6 +4079,8 @@ Source: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_4e495e7a65bdb14b"></a>
 ## `WebPMuxCreate`
+
+Creates a mux object from raw data given in WebP RIFF format. Parameters: bitstream - (in) the bitstream data in WebP RIFF format copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist for the lifetime of the mux object.
 
 ### Arguments
 
@@ -3938,8 +4094,6 @@ Source: [mux.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPMux * WebPMuxCreate ( const WebPData * bitstream , int copy_data )
 ```
-
-Creates a mux object from raw data given in WebP RIFF format. Parameters: bitstream - (in) the bitstream data in WebP RIFF format copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist for the lifetime of the mux object.
 
 **Result:** A pointer to the mux object created from given data - on success.
 NULL - In case of invalid data or memory error.
@@ -3980,6 +4134,8 @@ Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_c67f2c99f5ae8dc2"></a>
 ## `WebPMuxCreateInternal`
 
+------------------------------------------------------------------------------ Create a mux object from WebP-RIFF data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3993,8 +4149,6 @@ Source: [mux.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , int , int )
 ```
-
------------------------------------------------------------------------------- Create a mux object from WebP-RIFF data.
 
 **Native result:** `WEBP_NODISCARD WebPMux *`.
 
@@ -4014,6 +4168,8 @@ Source: [muxread.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_4ae08005508cae8b"></a>
 ## `WebPMuxDelete`
 
+Deletes the mux object. Parameters: mux - (in/out) object to be deleted
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4023,8 +4179,6 @@ Source: [muxread.c:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 WEBP_EXTERN void WebPMuxDelete ( WebPMux * mux )
 ```
-
-Deletes the mux object. Parameters: mux - (in/out) object to be deleted
 
 **Native result:** `void`.
 
@@ -4064,6 +4218,8 @@ Source: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_7b617a39a3d0712a"></a>
 ## `WebPMuxDeleteChunk`
 
+Deletes the chunk with the given 'fourcc' from the mux object. Parameters: mux - (in/out) object from which the chunk is to be deleted fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4076,11 +4232,6 @@ Source: [mux.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxDeleteChunk ( WebPMux * mux , const char fourcc [ 4 ] )
 ```
-
-Deletes the chunk with the given 'fourcc' from the mux object. Parameters: mux - (in/out) object from which the chunk is to be deleted fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc.
-
-------------------------------------------------------------------------------
-Delete API(s).
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux or fourcc is NULL
 or if fourcc corresponds to an image chunk.
@@ -4113,6 +4264,14 @@ Specify the WebP images and output filenames as command arguments. Example licen
 image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+------------------------------------------------------------------------------
+Delete API(s).
+
+</details>
+
 **C implementation:** [muxedit.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-386)
 
 Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188) · [mux.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L198) · [webpmux.c:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1213) · [mux.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L191) · [mux.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L190)
@@ -4122,6 +4281,8 @@ Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_b1f340c9d7d08b34"></a>
 ## `WebPMuxDeleteFrame`
+
+Deletes a frame from the mux object. nth=0 has a special meaning - last position. Parameters: mux - (in/out) object from which a frame is to be deleted nth - (in) The position from which the frame is to be deleted
 
 ### Arguments
 
@@ -4135,8 +4296,6 @@ Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxDeleteFrame ( WebPMux * mux , uint32_t nth )
 ```
-
-Deletes a frame from the mux object. nth=0 has a special meaning - last position. Parameters: mux - (in/out) object from which a frame is to be deleted nth - (in) The position from which the frame is to be deleted
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux is NULL.
 WEBP_MUX_NOT_FOUND - If there are less than nth frames in the mux object
@@ -4159,6 +4318,8 @@ Source: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_0d295b5817b0c8a5"></a>
 ## `WebPMuxGetAnimationParams`
 
+Gets the animation parameters from the mux object. Parameters: mux - (in) object from which the animation parameters to be fetched params - (out) animation parameters extracted from the ANIM chunk
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4171,8 +4332,6 @@ Source: [mux.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetAnimationParams ( const WebPMux * mux , WebPMuxAnimParams * params )
 ```
-
-Gets the animation parameters from the mux object. Parameters: mux - (in) object from which the animation parameters to be fetched params - (out) animation parameters extracted from the ANIM chunk
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux or params is NULL.
 WEBP_MUX_NOT_FOUND - if ANIM chunk is not present in mux object.
@@ -4214,6 +4373,8 @@ Source: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_2e8cb8d63b3f2d90"></a>
 ## `WebPMuxGetCanvasSize`
 
+Gets the canvas size from the mux object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4227,8 +4388,6 @@ Source: [mux.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetCanvasSize ( const WebPMux * mux , int * width , int * height )
 ```
-
-Gets the canvas size from the mux object. Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the canvas size is to be fetched width - (out) canvas width height - (out) canvas height
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux, width or height is NULL.
 WEBP_MUX_BAD_DATA - if VP8X/VP8/VP8L chunk or canvas size is invalid.
@@ -4260,6 +4419,15 @@ Specify the WebP images and output filenames as command arguments. Example licen
 image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Gets the canvas size from the mux object.
+
+Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the canvas size is to be fetched width - (out) canvas width height - (out) canvas height
+
+</details>
+
 **C implementation:** [muxread.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-374)
 
 Source: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L344) · [mux.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L356) · [webpmux.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L196) · [mux.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L351) · [mux.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L349) · [mux.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L350)
@@ -4269,6 +4437,8 @@ Source: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_52e3cd93051553c8"></a>
 ## `WebPMuxGetChunk`
+
+Gets a reference to the data of the chunk with id 'fourcc' in the mux object. The caller should NOT free the returned data. Parameters: mux - (in) object from which the chunk data is to be fetched fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc. chunk_data - (out) returned chunk data
 
 ### Arguments
 
@@ -4283,8 +4453,6 @@ Source: [mux.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetChunk ( const WebPMux * mux , const char fourcc [ 4 ] , WebPData * chunk_data )
 ```
-
-Gets a reference to the data of the chunk with id 'fourcc' in the mux object. The caller should NOT free the returned data. Parameters: mux - (in) object from which the chunk data is to be fetched fourcc - (in) a character array containing the fourcc of the chunk; e.g., "ICCP", "XMP ", "EXIF" etc. chunk_data - (out) returned chunk data
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux, fourcc or chunk_data is NULL
 or if fourcc corresponds to an image chunk.
@@ -4327,6 +4495,8 @@ Source: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_8f8c59b620975263"></a>
 ## `WebPMuxGetFeatures`
 
+Gets the feature flags from the mux object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4339,8 +4509,6 @@ Source: [mux.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetFeatures ( const WebPMux * mux , uint32_t * flags )
 ```
-
-Gets the feature flags from the mux object. Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the features are to be fetched flags - (out) the flags specifying which features are present in the mux object. This will be an OR of various flag values. Enum 'WebPFeatureFlags' can be used to test individual flag values.
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux or flags is NULL.
 WEBP_MUX_BAD_DATA - if VP8X/VP8/VP8L chunk or canvas size is invalid.
@@ -4372,6 +4540,15 @@ Specify the WebP images and output filenames as command arguments. Example licen
 image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Gets the feature flags from the mux object.
+
+Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the features are to be fetched flags - (out) the flags specifying which features are present in the mux object. This will be an OR of various flag values. Enum 'WebPFeatureFlags' can be used to test individual flag values.
+
+</details>
+
 **C implementation:** [muxread.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-381)
 
 Source: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L359) · [mux.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L372) · [webpmux.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L200) · [mux.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L365) · [mux.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L364)
@@ -4381,6 +4558,8 @@ Source: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_546caf516e3a1cb7"></a>
 ## `WebPMuxGetFrame`
+
+Gets the nth frame from the mux object. The content of 'frame->bitstream' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). nth=0 has a special meaning - last position. Parameters: mux - (in) object from which the info is to be fetched nth - (in) index of the frame in the mux object frame - (out) data of the returned frame
 
 ### Arguments
 
@@ -4395,8 +4574,6 @@ Source: [mux.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxGetFrame ( const WebPMux * mux , uint32_t nth , WebPMuxFrameInfo * frame )
 ```
-
-Gets the nth frame from the mux object. The content of 'frame->bitstream' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). nth=0 has a special meaning - last position. Parameters: mux - (in) object from which the info is to be fetched nth - (in) index of the frame in the mux object frame - (out) data of the returned frame
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux or frame is NULL.
 WEBP_MUX_NOT_FOUND - if there are less than nth frames in the mux object.
@@ -4440,6 +4617,8 @@ Source: [mux.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_98e2050dd796478f"></a>
 ## `WebPMuxNew`
 
+Creates an empty mux object.
+
 ### Arguments
 
 No arguments.
@@ -4449,8 +4628,6 @@ No arguments.
 ```c
 WEBP_NODISCARD static WEBP_INLINE WebPMux * WebPMuxNew ( void )
 ```
-
-Creates an empty mux object.
 
 **Result:** A pointer to the newly created empty mux object.
 Or NULL in case of memory error.
@@ -4491,6 +4668,8 @@ Source: [mux.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_553417cff9b70485"></a>
 ## `WebPMuxNumChunks`
 
+Gets number of chunks with the given 'id' in the mux object. Parameters: mux - (in) object from which the info is to be fetched id - (in) chunk id specifying the type of chunk num_elements - (out) number of chunks with the given chunk id
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4504,8 +4683,6 @@ Source: [mux.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxNumChunks ( const WebPMux * mux , WebPChunkId id , int * num_elements )
 ```
-
-Gets number of chunks with the given 'id' in the mux object. Parameters: mux - (in) object from which the info is to be fetched id - (in) chunk id specifying the type of chunk num_elements - (out) number of chunks with the given chunk id
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux, or num_elements is NULL.
 WEBP_MUX_OK - on success.
@@ -4546,6 +4723,8 @@ Source: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_b86c576fa2d14c62"></a>
 ## `WebPMuxPushFrame`
 
+Adds a frame at the end of the mux object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4559,8 +4738,6 @@ Source: [mux.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxPushFrame ( WebPMux * mux , const WebPMuxFrameInfo * frame , int copy_data )
 ```
-
-Adds a frame at the end of the mux object. Notes: (1) frame.id should be WEBP_CHUNK_ANMF (2) For setting a non-animated image, use WebPMuxSetImage() instead. (3) Type of frame being pushed must be same as the frames in mux. (4) As WebP only supports even offsets, any odd offset will be snapped to an even location using: offset &= ~1 Parameters: mux - (in/out) object to which the frame is to be added frame - (in) frame data. copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux or frame is NULL
 or if content of 'frame' is invalid.
@@ -4593,6 +4770,13 @@ Specify the WebP images and output filenames as command arguments. Example licen
 image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Adds a frame at the end of the mux object. Notes: (1) frame.id should be WEBP_CHUNK_ANMF (2) For setting a non-animated image, use WebPMuxSetImage() instead. (3) Type of frame being pushed must be same as the frames in mux. (4) As WebP only supports even offsets, any odd offset will be snapped to an even location using: offset &= ~1 Parameters: mux - (in/out) object to which the frame is to be added frame - (in) frame data. copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
+
+</details>
+
 **C implementation:** [muxedit.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-275)
 
 Source: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L236) · [mux.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L254) · [webpmux.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L1031) · [mux.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L245) · [mux.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L244) · [mux.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L243)
@@ -4602,6 +4786,8 @@ Source: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_e2f8107d9aa69ed5"></a>
 ## `WebPMuxSetAnimationParams`
+
+Sets the animation parameters in the mux object. Any existing ANIM chunks will be removed. Parameters: mux - (in/out) object in which ANIM chunk is to be set/added params - (in) animation parameters.
 
 ### Arguments
 
@@ -4615,8 +4801,6 @@ Source: [mux.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetAnimationParams ( WebPMux * mux , const WebPMuxAnimParams * params )
 ```
-
-Sets the animation parameters in the mux object. Any existing ANIM chunks will be removed. Parameters: mux - (in/out) object in which ANIM chunk is to be set/added params - (in) animation parameters.
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux or params is NULL.
 WEBP_MUX_MEMORY_ERROR - on memory allocation error.
@@ -4658,6 +4842,8 @@ Source: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_71108fe4dc023c97"></a>
 ## `WebPMuxSetCanvasSize`
 
+------------------------------------------------------------------------------ Misc Utilities.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4671,20 +4857,6 @@ Source: [mux.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetCanvasSize ( WebPMux * mux , int width , int height )
 ```
-
------------------------------------------------------------------------------- Misc Utilities.
-
-Sets the canvas size for the mux object. The width and height can be
-specified explicitly or left as zero (0, 0).
-* When width and height are specified explicitly, then this frame bound is
-enforced during subsequent calls to WebPMuxAssemble() and an error is
-reported if any animated frame does not completely fit within the canvas.
-* When unspecified (0, 0), the constructed canvas will get the frame bounds
-from the bounding-box over all frames after calling WebPMuxAssemble().
-Parameters:
-mux - (in) object to which the canvas size is to be set
-width - (in) canvas width
-height - (in) canvas height
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux is NULL; or
 width or height are invalid or out of bounds
@@ -4713,6 +4885,23 @@ ReadWebPMuxSetCanvasSize:
 
 Calling `run` yields a `WebPMuxError` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Sets the canvas size for the mux object. The width and height can be
+specified explicitly or left as zero (0, 0).
+* When width and height are specified explicitly, then this frame bound is
+enforced during subsequent calls to WebPMuxAssemble() and an error is
+reported if any animated frame does not completely fit within the canvas.
+* When unspecified (0, 0), the constructed canvas will get the frame bounds
+from the bounding-box over all frames after calling WebPMuxAssemble().
+Parameters:
+mux - (in) object to which the canvas size is to be set
+width - (in) canvas width
+height - (in) canvas height
+
+</details>
+
 **C implementation:** [muxedit.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-357)
 
 Source: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341) · [mux.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L336) · [mux.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L334) · [mux.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L335)
@@ -4722,6 +4911,8 @@ Source: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_55e09cd02e043d3a"></a>
 ## `WebPMuxSetChunk`
+
+------------------------------------------------------------------------------ Non-image chunks.
 
 ### Arguments
 
@@ -4737,28 +4928,6 @@ Source: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetChunk ( WebPMux * mux , const char fourcc [ 4 ] , const WebPData * chunk_data , int copy_data )
 ```
-
------------------------------------------------------------------------------- Non-image chunks.
-
-Note: Only non-image related chunks should be managed through chunk APIs.
-(Image related chunks are: "ANMF", "VP8 ", "VP8L" and "ALPH").
-To add, get and delete images, use WebPMuxSetImage(), WebPMuxPushFrame(),
-WebPMuxGetFrame() and WebPMuxDeleteFrame().
-
-Adds a chunk with id 'fourcc' and data 'chunk_data' in the mux object.
-Any existing chunk(s) with the same id will be removed.
-Parameters:
-mux - (in/out) object to which the chunk is to be added
-fourcc - (in) a character array containing the fourcc of the given chunk;
-e.g., "ICCP", "XMP ", "EXIF" etc.
-chunk_data - (in) the chunk data to be added
-copy_data - (in) value 1 indicates given data WILL be copied to the mux
-object and value 0 indicates data will NOT be copied. If the
-data is not copied, it must exist until a call to
-WebPMuxAssemble() is made.
-
-------------------------------------------------------------------------------
-Set API(s).
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux, fourcc or chunk_data is NULL
 or if fourcc corresponds to an image chunk.
@@ -4791,6 +4960,31 @@ Specify the WebP images and output filenames as command arguments. Example licen
 image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: Only non-image related chunks should be managed through chunk APIs.
+(Image related chunks are: "ANMF", "VP8 ", "VP8L" and "ALPH").
+To add, get and delete images, use WebPMuxSetImage(), WebPMuxPushFrame(),
+WebPMuxGetFrame() and WebPMuxDeleteFrame().
+
+Adds a chunk with id 'fourcc' and data 'chunk_data' in the mux object.
+Any existing chunk(s) with the same id will be removed.
+Parameters:
+mux - (in/out) object to which the chunk is to be added
+fourcc - (in) a character array containing the fourcc of the given chunk;
+e.g., "ICCP", "XMP ", "EXIF" etc.
+chunk_data - (in) the chunk data to be added
+copy_data - (in) value 1 indicates given data WILL be copied to the mux
+object and value 0 indicates data will NOT be copied. If the
+data is not copied, it must exist until a call to
+WebPMuxAssemble() is made.
+
+------------------------------------------------------------------------------
+Set API(s).
+
+</details>
+
 **C implementation:** [muxedit.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-189)
 
 Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145) · [mux.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L169) · [webpmux.c:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libwebp/examples/webpmux.c#L468) · [mux.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L159) · [mux.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L160) · [mux.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L157) · [mux.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L156)
@@ -4800,6 +4994,8 @@ Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_7d7fc335f32bad84"></a>
 ## `WebPMuxSetImage`
+
+Sets the (non-animated) image in the mux object.
 
 ### Arguments
 
@@ -4814,8 +5010,6 @@ Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 WEBP_EXTERN WebPMuxError WebPMuxSetImage ( WebPMux * mux , const WebPData * bitstream , int copy_data )
 ```
-
-Sets the (non-animated) image in the mux object. Note: Any existing images (including frames) will be removed. Parameters: mux - (in/out) object in which the image is to be set bitstream - (in) can be a raw VP8/VP8L bitstream or a single-image WebP file (non-animated) copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
 
 **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux is NULL or bitstream is NULL.
 WEBP_MUX_MEMORY_ERROR - on memory allocation error.
@@ -4846,6 +5040,15 @@ Specify the WebP images and output filenames as command arguments. Example licen
 ```lm2
 image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Sets the (non-animated) image in the mux object.
+
+Note: Any existing images (including frames) will be removed. Parameters: mux - (in/out) object in which the image is to be set bitstream - (in) can be a raw VP8/VP8L bitstream or a single-image WebP file (non-animated) copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
+
+</details>
 
 **C implementation:** [muxedit.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-244)
 
@@ -4887,6 +5090,8 @@ Source: [mux.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_3855bbfb12460cb1"></a>
 ## `WebPPictureARGBToYUVA`
 
+Converts picture->argb data to the YUV420A format. The 'colorspace' parameter is deprecated and should be equal to WEBP_YUV420. Upon return, picture->use_argb is set to false. The presence of real non-opaque transparent values is detected, and 'colorspace' will be adjusted accordingly. Note that this method is lossy. Returns false in case of error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4899,8 +5104,6 @@ Source: [mux.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVA ( WebPPicture * picture , WebPEncCSP )
 ```
-
-Converts picture->argb data to the YUV420A format. The 'colorspace' parameter is deprecated and should be equal to WEBP_YUV420. Upon return, picture->use_argb is set to false. The presence of real non-opaque transparent values is detected, and 'colorspace' will be adjusted accordingly. Note that this method is lossy. Returns false in case of error.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -4920,6 +5123,8 @@ Source: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_efc7ce8b34c5de44"></a>
 ## `WebPPictureARGBToYUVADithered`
 
+Same as WebPPictureARGBToYUVA(), but the conversion is done using pseudo-random dithering with a strength 'dithering' between 0.0 (no dithering) and 1.0 (maximum dithering). This is useful for photographic picture.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4933,8 +5138,6 @@ Source: [encode.h:490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVADithered ( WebPPicture * picture , WebPEncCSP colorspace , float dithering )
 ```
-
-Same as WebPPictureARGBToYUVA(), but the conversion is done using pseudo-random dithering with a strength 'dithering' between 0.0 (no dithering) and 1.0 (maximum dithering). This is useful for photographic picture.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -4954,6 +5157,8 @@ Source: [encode.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c6293a0054d472f3"></a>
 ## `WebPPictureAlloc`
 
+------------------------------------------------------------------------------ WebPPicture utils
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4966,13 +5171,6 @@ Source: [encode.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureAlloc ( WebPPicture * picture )
 ```
 
------------------------------------------------------------------------------- WebPPicture utils
-
-Convenience allocation / deallocation based on picture->width/height:
-Allocate y/u/v buffers as per colorspace/width/height specification.
-Note! This function will free the previous buffer if needed.
-Returns false in case of memory error.
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPPictureAlloc`](../image.lm2#L71370):**
@@ -4980,6 +5178,16 @@ Returns false in case of memory error.
 ```lm2
 image\libwebp\WebPPictureAlloc(input_picture)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convenience allocation / deallocation based on picture->width/height:
+Allocate y/u/v buffers as per colorspace/width/height specification.
+Note! This function will free the previous buffer if needed.
+Returns false in case of memory error.
+
+</details>
 
 **C implementation:** [picture_enc.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-167)
 
@@ -4990,6 +5198,8 @@ Source: [encode.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_b0af5fbd0891501e"></a>
 ## `WebPPictureCopy`
+
+Copy the pixels of *src into *dst, using WebPPictureAlloc. Upon return, *dst will fully own the copied pixels (this is not a view). The 'dst' picture need not be initialized as its content is overwritten. Returns false in case of memory allocation error.
 
 ### Arguments
 
@@ -5003,8 +5213,6 @@ Source: [encode.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureCopy ( const WebPPicture * src , WebPPicture * dst )
 ```
-
-Copy the pixels of *src into *dst, using WebPPictureAlloc. Upon return, *dst will fully own the copied pixels (this is not a view). The 'dst' picture need not be initialized as its content is overwritten. Returns false in case of memory allocation error.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -5024,6 +5232,8 @@ Source: [encode.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_554798a652cb77cd"></a>
 ## `WebPPictureCrop`
 
+self-crops a picture to the rectangle defined by top/left/width/height. Returns false in case of memory allocation error, or if the rectangle is outside of the source picture. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture. If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5040,11 +5250,6 @@ Source: [encode.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureCrop ( WebPPicture * picture , int left , int top , int width , int height )
 ```
 
-self-crops a picture to the rectangle defined by top/left/width/height. Returns false in case of memory allocation error, or if the rectangle is outside of the source picture. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture. If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values.
-
-------------------------------------------------------------------------------
-Picture cropping
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPPictureCrop`](../image.lm2#L70441):**
@@ -5052,6 +5257,14 @@ Picture cropping
 ```lm2
 image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+------------------------------------------------------------------------------
+Picture cropping
+
+</details>
 
 **C implementation — source variants:** [picture_rescale_enc.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-132) · [picture_rescale_enc.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-290)
 
@@ -5062,6 +5275,8 @@ Source: [picture_rescale_enc.c:129](https://github.com/michael0xf/LMX/blob/43981
 
 <a id="method-capi_2e616f07a958eee0"></a>
 ## `WebPPictureDistortion`
+
+Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are in dB, stored in result[] in the B/G/R/A/All order. The distortion is always performed using ARGB samples. Hence if the input is YUV(A), the picture will be internally converted to ARGB (just for the measurement).
 
 ### Arguments
 
@@ -5078,8 +5293,6 @@ Source: [picture_rescale_enc.c:129](https://github.com/michael0xf/LMX/blob/43981
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureDistortion ( const WebPPicture * src , const WebPPicture * ref , int metric_type , float result [ 5 ] )
 ```
 
-Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are in dB, stored in result[] in the B/G/R/A/All order. The distortion is always performed using ARGB samples. Hence if the input is YUV(A), the picture will be internally converted to ARGB (just for the measurement). Warning: this function is rather CPU-intensive.
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPPictureDistortion`](../image.lm2#L70984):**
@@ -5087,6 +5300,15 @@ Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are i
 ```lm2
 image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are in dB, stored in result[] in the B/G/R/A/All order. The distortion is always performed using ARGB samples. Hence if the input is YUV(A), the picture will be internally converted to ARGB (just for the measurement).
+
+Warning: this function is rather CPU-intensive.
+
+</details>
 
 **C implementation — source variants:** [picture_psnr_enc.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=en#line-180) · [picture_psnr_enc.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=en#line-248)
 
@@ -5098,6 +5320,8 @@ Source: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d68dbbff80857238"></a>
 ## `WebPPictureFree`
 
+Release the memory allocated by WebPPictureAlloc() or WebPPictureImport*(). Note that this function does _not_ free the memory used by the 'picture' object itself. Besides memory (which is reclaimed) all other fields of 'picture' are preserved.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5107,8 +5331,6 @@ Source: [encode.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
 ```
-
-Release the memory allocated by WebPPictureAlloc() or WebPPictureImport*(). Note that this function does _not_ free the memory used by the 'picture' object itself. Besides memory (which is reclaimed) all other fields of 'picture' are preserved.
 
 **Native result:** `void`.
 
@@ -5128,6 +5350,8 @@ Source: [encode.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_82525eb4e2140649"></a>
 ## `WebPPictureHasTransparency`
 
+Scan the picture 'picture' for the presence of non fully opaque alpha values. Returns true in such case. Otherwise returns false (indicating that the alpha plane can be ignored altogether e.g.).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5140,10 +5364,6 @@ Source: [encode.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_EXTERN int WebPPictureHasTransparency ( const WebPPicture * picture )
 ```
 
-Scan the picture 'picture' for the presence of non fully opaque alpha values. Returns true in such case. Otherwise returns false (indicating that the alpha plane can be ignored altogether e.g.).
-
-Checking for the presence of non-opaque alpha.
-
 **Native result:** `int`.
 
 **Call shape [`WebPPictureHasTransparency`](../image.lm2#L71481):**
@@ -5151,6 +5371,13 @@ Checking for the presence of non-opaque alpha.
 ```lm2
 image\libwebp\WebPPictureHasTransparency(input_picture)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Checking for the presence of non-opaque alpha.
+
+</details>
 
 **C implementation:** [picture_csp_enc.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-72)
 
@@ -5161,6 +5388,8 @@ Source: [picture_csp_enc.c:71](https://github.com/michael0xf/LMX/blob/43981fc237
 
 <a id="method-capi_9b6600820a66fa70"></a>
 ## `WebPPictureImportBGR`
+
+Variants of the above, but taking BGR(A|X) input.
 
 ### Arguments
 
@@ -5176,10 +5405,6 @@ Source: [picture_csp_enc.c:71](https://github.com/michael0xf/LMX/blob/43981fc237
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGR ( WebPPicture * picture , const uint8_t * bgr , int bgr_stride )
 ```
 
-Variants of the above, but taking BGR(A|X) input.
-
-Public API
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPPictureImportBGR`](../image.lm2#L70319):**
@@ -5187,6 +5412,13 @@ Public API
 ```lm2
 image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public API
+
+</details>
 
 **C implementation:** [picture_csp_enc.c:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-804)
 
@@ -5262,6 +5494,8 @@ Source: [encode.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_ef4ae24ae06a305d"></a>
 ## `WebPPictureImportRGB`
 
+Colorspace conversion function to import RGB samples. Previous buffer will be free'd, if any. *rgb buffer should have a size of at least height * rgb_stride. Returns false in case of memory error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5275,8 +5509,6 @@ Source: [encode.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGB ( WebPPicture * picture , const uint8_t * rgb , int rgb_stride )
 ```
-
-Colorspace conversion function to import RGB samples. Previous buffer will be free'd, if any. *rgb buffer should have a size of at least height * rgb_stride. Returns false in case of memory error.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -5296,6 +5528,8 @@ Source: [encode.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_46fff7a4c70ddf21"></a>
 ## `WebPPictureImportRGBA`
 
+Same, but for RGBA buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5309,8 +5543,6 @@ Source: [encode.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBA ( WebPPicture * picture , const uint8_t * rgba , int rgba_stride )
 ```
-
-Same, but for RGBA buffer.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -5330,6 +5562,8 @@ Source: [encode.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_a920d631d26adc6b"></a>
 ## `WebPPictureImportRGBX`
 
+Same, but for RGBA buffer. Imports the RGB direct from the 32-bit format input buffer ignoring the alpha channel. Avoids needing to copy the data to a temporary 24-bit RGB buffer to import the RGB only.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5343,8 +5577,6 @@ Source: [encode.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBX ( WebPPicture * picture , const uint8_t * rgbx , int rgbx_stride )
 ```
-
-Same, but for RGBA buffer. Imports the RGB direct from the 32-bit format input buffer ignoring the alpha channel. Avoids needing to copy the data to a temporary 24-bit RGB buffer to import the RGB only.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -5364,6 +5596,8 @@ Source: [encode.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_363ed8a9161e8e96"></a>
 ## `WebPPictureInit`
 
+Should always be called, to initialize the structure. Returns false in case of version mismatch. WebPPictureInit() must have succeeded before using the 'picture' object. Note that, by default, use_argb is false and colorspace is WEBP_YUV420.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5375,8 +5609,6 @@ Source: [encode.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD static WEBP_INLINE int WebPPictureInit ( WebPPicture * picture )
 ```
-
-Should always be called, to initialize the structure. Returns false in case of version mismatch. WebPPictureInit() must have succeeded before using the 'picture' object. Note that, by default, use_argb is false and colorspace is WEBP_YUV420.
 
 **Native result:** `WEBP_NODISCARD WEBP_INLINE int`.
 
@@ -5396,6 +5628,8 @@ Source: [encode.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_e5338d740ac471af"></a>
 ## `WebPPictureInitInternal`
 
+Internal, version-checked, entry point
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5408,8 +5642,6 @@ Source: [encode.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureInitInternal ( WebPPicture * , int )
 ```
-
-Internal, version-checked, entry point
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -5429,6 +5661,8 @@ Source: [encode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_b0d4e07f72c1625e"></a>
 ## `WebPPictureIsView`
 
+Returns true if the 'picture' is actually a view and therefore does not own the memory for pixels.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5440,8 +5674,6 @@ Source: [encode.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_EXTERN int WebPPictureIsView ( const WebPPicture * picture )
 ```
-
-Returns true if the 'picture' is actually a view and therefore does not own the memory for pixels.
 
 **Native result:** `int`.
 
@@ -5461,6 +5693,8 @@ Source: [encode.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_26c23d0e50a69b94"></a>
 ## `WebPPictureRescale`
 
+Rescale a picture to new dimension width x height. If either 'width' or 'height' (but not both) is 0 the corresponding dimension will be calculated preserving the aspect ratio. No gamma correction is applied. Returns false in case of error (invalid parameter or insufficient memory).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5474,8 +5708,6 @@ Source: [encode.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureRescale ( WebPPicture * picture , int width , int height )
 ```
-
-Rescale a picture to new dimension width x height. If either 'width' or 'height' (but not both) is 0 the corresponding dimension will be calculated preserving the aspect ratio. No gamma correction is applied. Returns false in case of error (invalid parameter or insufficient memory).
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -5495,6 +5727,8 @@ Source: [encode.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_fadabf15267dc761"></a>
 ## `WebPPictureSharpARGBToYUVA`
 
+Performs 'sharp' RGBA->YUVA420 downsampling and colorspace conversion Downsampling is handled with extra care in case of color clipping. This method is roughly 2x slower than WebPPictureARGBToYUVA() but produces better and sharper YUV representation. Returns false in case of error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5506,8 +5740,6 @@ Source: [encode.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureSharpARGBToYUVA ( WebPPicture * picture )
 ```
-
-Performs 'sharp' RGBA->YUVA420 downsampling and colorspace conversion Downsampling is handled with extra care in case of color clipping. This method is roughly 2x slower than WebPPictureARGBToYUVA() but produces better and sharper YUV representation. Returns false in case of error.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -5527,6 +5759,8 @@ Source: [encode.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_6dde8040c7426fc4"></a>
 ## `WebPPictureSmartARGBToYUVA`
 
+kept for backward compatibility:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5539,10 +5773,6 @@ Source: [encode.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureSmartARGBToYUVA ( WebPPicture * picture )
 ```
 
-kept for backward compatibility:
-
-for backward compatibility
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPPictureSmartARGBToYUVA`](../image.lm2#L71384):**
@@ -5550,6 +5780,13 @@ for backward compatibility
 ```lm2
 image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+for backward compatibility
+
+</details>
 
 **C implementation:** [picture_csp_enc.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-665)
 
@@ -5560,6 +5797,8 @@ Source: [picture_csp_enc.c:664](https://github.com/michael0xf/LMX/blob/43981fc23
 
 <a id="method-capi_21241bef99fb79c2"></a>
 ## `WebPPictureView`
+
+Extracts a view from 'src' picture into 'dst'. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture.
 
 ### Arguments
 
@@ -5578,8 +5817,6 @@ Source: [picture_csp_enc.c:664](https://github.com/michael0xf/LMX/blob/43981fc23
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureView ( const WebPPicture * src , int left , int top , int width , int height , WebPPicture * dst )
 ```
 
-Extracts a view from 'src' picture into 'dst'. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture. If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values. Picture 'src' must out-live 'dst' picture. Self-extraction of view is allowed ('src' equal to 'dst') as a mean of fast-cropping (but note that doing so, the original dimension will be lost). Picture 'dst' need not be initialized with WebPPictureInit() if it is different from 'src', since its content will be overwritten. Returns false in case of invalid parameters.
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPPictureView`](../image.lm2#L70949):**
@@ -5587,6 +5824,17 @@ Extracts a view from 'src' picture into 'dst'. The rectangle for the view is def
 ```lm2
 image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Extracts a view from 'src' picture into 'dst'. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture.
+
+If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values. Picture 'src' must out-live 'dst' picture. Self-extraction of view is allowed ('src' equal to 'dst') as a mean of fast-cropping (but note that doing so, the original dimension will be lost).
+
+Picture 'dst' need not be initialized with WebPPictureInit() if it is different from 'src', since its content will be overwritten. Returns false in case of invalid parameters.
+
+</details>
 
 **C implementation:** [picture_rescale_enc.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-98)
 
@@ -5597,6 +5845,8 @@ Source: [encode.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_d49fe368a3e3a503"></a>
 ## `WebPPictureYUVAToARGB`
+
+Converts picture->yuv to picture->argb and sets picture->use_argb to true. The input format must be YUV_420 or YUV_420A. The conversion from YUV420 to ARGB incurs a small loss too. Note that the use of this colorspace is discouraged if one has access to the raw ARGB samples, since using YUV420 is comparatively lossy. Returns false in case of error.
 
 ### Arguments
 
@@ -5610,11 +5860,6 @@ Source: [encode.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 WEBP_NODISCARD WEBP_EXTERN int WebPPictureYUVAToARGB ( WebPPicture * picture )
 ```
 
-Converts picture->yuv to picture->argb and sets picture->use_argb to true. The input format must be YUV_420 or YUV_420A. The conversion from YUV420 to ARGB incurs a small loss too. Note that the use of this colorspace is discouraged if one has access to the raw ARGB samples, since using YUV420 is comparatively lossy. Returns false in case of error.
-
-------------------------------------------------------------------------------
-call for YUVA -> ARGB conversion
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPPictureYUVAToARGB`](../image.lm2#L71393):**
@@ -5622,6 +5867,14 @@ call for YUVA -> ARGB conversion
 ```lm2
 image\libwebp\WebPPictureYUVAToARGB(input_picture)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+------------------------------------------------------------------------------
+call for YUVA -> ARGB conversion
+
+</details>
 
 **C implementation:** [picture_csp_enc.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-672)
 
@@ -5632,6 +5885,8 @@ Source: [picture_csp_enc.c:669](https://github.com/michael0xf/LMX/blob/43981fc23
 
 <a id="method-capi_efc409fc96fe2be2"></a>
 ## `WebPPlaneDistortion`
+
+Compute the single distortion for packed planes of samples. 'src' will be compared to 'ref', and the raw distortion stored into '*distortion'. The refined metric (log(MSE), log(1 - ssim),...' will be stored in '*result'. 'x_step' is the horizontal stride (in bytes) between samples. 'src/ref_stride' is the byte distance between rows. Returns false in case of error (bad parameter, memory allocation error, ...).
 
 ### Arguments
 
@@ -5654,8 +5909,6 @@ Source: [picture_csp_enc.c:669](https://github.com/michael0xf/LMX/blob/43981fc23
 WEBP_NODISCARD WEBP_EXTERN int WebPPlaneDistortion ( const uint8_t * src , size_t src_stride , const uint8_t * ref , size_t ref_stride , int width , int height , size_t x_step , int type , float * distortion , float * result )
 ```
 
-Compute the single distortion for packed planes of samples. 'src' will be compared to 'ref', and the raw distortion stored into '*distortion'. The refined metric (log(MSE), log(1 - ssim),...' will be stored in '*result'. 'x_step' is the horizontal stride (in bytes) between samples. 'src/ref_stride' is the byte distance between rows. Returns false in case of error (bad parameter, memory allocation error, ...).
-
 **Native result:** `WEBP_NODISCARD int`.
 
 **Call shape [`WebPPlaneDistortion`](../image.lm2#L69486):**
@@ -5674,6 +5927,8 @@ Source: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c415a924a107d3a6"></a>
 ## `WebPValidateConfig`
 
+Returns true if 'config' is non-NULL and all configuration parameters are within their valid ranges.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5685,8 +5940,6 @@ Source: [encode.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPValidateConfig ( const WebPConfig * config )
 ```
-
-Returns true if 'config' is non-NULL and all configuration parameters are within their valid ranges.
 
 **Native result:** `WEBP_NODISCARD int`.
 
@@ -5721,6 +5974,8 @@ Source: [encode.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_08225e06c96dde3f"></a>
 ## `WebPValidateDecoderConfig`
 
+Returns true if 'config' is non-NULL and all configuration parameters are within their valid ranges.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5732,8 +5987,6 @@ Source: [encode.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 WEBP_NODISCARD WEBP_EXTERN int WebPValidateDecoderConfig ( const WebPDecoderConfig * config )
 ```
-
-Returns true if 'config' is non-NULL and all configuration parameters are within their valid ranges.
 
 **Native result:** `WEBP_NODISCARD int`.
 

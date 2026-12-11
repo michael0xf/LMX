@@ -42,6 +42,8 @@ ParseLoopback:
 <a id="method-capi_83856ee6421bfdc5"></a>
 ## `ares_cancel`
 
+ares_cancel() отменяет все текущие запросы/решения, которые могут происходить на данном канале. Он не убивает канал, используйте для этого ares_destroy().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -51,8 +53,6 @@ ParseLoopback:
 ```c
 CARES_EXTERN void ares_cancel ( ares_channel_t * channel )
 ```
-
-ares_cancel() отменяет все текущие запросы/решения, которые могут происходить на данном канале. Он не убивает канал, используйте для этого ares_destroy().
 
 **Нативный результат:** `void`.
 
@@ -192,6 +192,8 @@ net\dns\cares\ares_destroy_options(input_options)
 <a id="method-capi_95809b6660a7f8f9"></a>
 ## `ares_dns_addr_to_ptr`
 
+Преобразуйте IP-адрес в format PTR для in-addr.arpa или in6.arpa.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -203,8 +205,6 @@ net\dns\cares\ares_destroy_options(input_options)
 ```c
 CARES_EXTERN char * ares_dns_addr_to_ptr ( const struct ares_addr * addr )
 ```
-
-Преобразуйте IP-адрес в format PTR для in-addr.arpa или in6.arpa.
 
 **Результат:** string, представляющая PTR, используйте ares_free_string(), чтобы освободить
 
@@ -224,6 +224,8 @@ net\dns\cares\ares_dns_addr_to_ptr(input_addr)
 <a id="method-capi_61f2a9a5a248f604"></a>
 ## `ares_dns_class_fromstr`
 
+Преобразовать имя class DNS в виде string в ares_dns_class_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -236,8 +238,6 @@ net\dns\cares\ares_dns_addr_to_ptr(input_addr)
 ```c
 CARES_EXTERN ares_bool_t ares_dns_class_fromstr ( ares_dns_class_t * qclass , const char * str )
 ```
-
-Преобразовать имя class DNS в виде string в ares_dns_class_t.
 
 **Результат:** ARES_TRUE об успехе
 
@@ -257,6 +257,8 @@ net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
 <a id="method-capi_879a54335204b2d6"></a>
 ## `ares_dns_class_tostr`
 
+Строковое представление class DNS
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -268,8 +270,6 @@ net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
 ```c
 CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )
 ```
-
-Строковое представление class DNS
 
 **Результат:** string
 
@@ -301,6 +301,8 @@ int: hasAddress address != 0
 <a id="method-capi_98de33338fcca3e0"></a>
 ## `ares_dns_opcode_tostr`
 
+Строковое представление DNS OpCode
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -312,8 +314,6 @@ int: hasAddress address != 0
 ```c
 CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )
 ```
-
-Строковое представление DNS OpCode
 
 **Результат:** string
 
@@ -333,6 +333,8 @@ net\dns\cares\ares_dns_opcode_tostr(input_opcode)
 <a id="method-capi_5e31b73e9347383e"></a>
 ## `ares_dns_opt_get_datatype`
 
+Расширения опций/parameter для некоторых RR могут быть несколько непрозрачными, это помогает вернуть наилучшее соответствие datatype для интерпретации record parameter.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -345,8 +347,6 @@ net\dns\cares\ares_dns_opcode_tostr(input_opcode)
 ```c
 CARES_EXTERN ares_dns_opt_datatype_t ares_dns_opt_get_datatype ( ares_dns_rr_key_t key , unsigned short opt )
 ```
-
-Расширения опций/parameter для некоторых RR могут быть несколько непрозрачными, это помогает вернуть наилучшее соответствие datatype для интерпретации record parameter.
 
 **Результат:** datatype
 
@@ -366,6 +366,8 @@ net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
 <a id="method-capi_540c65abe4f2515c"></a>
 ## `ares_dns_opt_get_name`
 
+Расширения опций/parameter для некоторых RR могут быть несколько непрозрачными, это помогает вернуть имя, если опция известна.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -378,8 +380,6 @@ net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
 ```c
 CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsigned short opt )
 ```
-
-Расширения опций/parameter для некоторых RR могут быть несколько непрозрачными, это помогает вернуть имя, если опция известна.
 
 **Результат:** имя или NULL, если неизвестно.
 
@@ -399,6 +399,8 @@ net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
 <a id="method-capi_9b15b418c478e2b5"></a>
 ## `ares_dns_parse`
 
+Разберите полное сообщение DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -413,8 +415,6 @@ net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
 ```c
 CARES_EXTERN ares_status_t ares_dns_parse ( const unsigned char * buf , size_t buf_len , unsigned int flags , ares_dns_record_t * * dnsrec )
 ```
-
-Разберите полное сообщение DNS.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -434,6 +434,8 @@ net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
 <a id="method-capi_96d1bd314071e312"></a>
 ## `ares_dns_pton`
 
+Преобразуйте любой действительный IP-адрес (ipv4 или ipv6) в структуру ares_addr и верните начальный pointer адреса сетевого byte order и длину адреса (4 или 16).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -447,8 +449,6 @@ net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
 ```c
 CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr * addr , size_t * out_len )
 ```
-
-Преобразуйте любой действительный IP-адрес (ipv4 или ipv6) в структуру ares_addr и верните начальный pointer адреса сетевого byte order и длину адреса (4 или 16).
 
 **Результат:** pointer на начало двоичного адреса или NULL в случае ошибки.
 
@@ -468,6 +468,8 @@ net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
 <a id="method-capi_1ad890c4da890955"></a>
 ## `ares_dns_rcode_tostr`
 
+Преобразование кода ответа DNS в виде string в ares_dns_rcode_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -479,8 +481,6 @@ net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
 ```c
 CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )
 ```
-
-Преобразование кода ответа DNS в виде string в ares_dns_rcode_t.
 
 **Результат:** ARES_TRUE об успехе
 
@@ -500,6 +500,8 @@ net\dns\cares\ares_dns_rcode_tostr(input_rcode)
 <a id="method-capi_b3d075c874774e31"></a>
 ## `ares_dns_rec_type_fromstr`
 
+Преобразование type record DNS в виде string в ares_dns_rec_type_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -512,8 +514,6 @@ net\dns\cares\ares_dns_rcode_tostr(input_rcode)
 ```c
 CARES_EXTERN ares_bool_t ares_dns_rec_type_fromstr ( ares_dns_rec_type_t * qtype , const char * str )
 ```
-
-Преобразование type record DNS в виде string в ares_dns_rec_type_t.
 
 **Результат:** ARES_TRUE об успехе
 
@@ -533,6 +533,8 @@ net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
 <a id="method-capi_49cb5484744d2db5"></a>
 ## `ares_dns_rec_type_tostr`
 
+Строковое представление type record DNS
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -544,8 +546,6 @@ net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
 ```c
 CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )
 ```
-
-Строковое представление type record DNS
 
 **Результат:** string
 
@@ -565,6 +565,8 @@ net\dns\cares\ares_dns_rec_type_tostr(input_type)
 <a id="method-capi_d7c7020a8feffb51"></a>
 ## `ares_dns_record_create`
 
+Создайте новый object record DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -580,8 +582,6 @@ net\dns\cares\ares_dns_rec_type_tostr(input_type)
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_create ( ares_dns_record_t * * dnsrec , unsigned short id , unsigned short flags , ares_dns_opcode_t opcode , ares_dns_rcode_t rcode )
 ```
-
-Создайте новый object record DNS.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -613,6 +613,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_3a08efdb6d63d01c"></a>
 ## `ares_dns_record_destroy`
 
+Уничтожить object record DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -622,8 +624,6 @@ int: matched observed = expectedStatus
 ```c
 CARES_EXTERN void ares_dns_record_destroy ( ares_dns_record_t * dnsrec )
 ```
-
-Уничтожить object record DNS.
 
 **Нативный результат:** `void`.
 
@@ -656,6 +656,8 @@ if: releasePending
 <a id="method-capi_e2c34a778b222905"></a>
 ## `ares_dns_record_duplicate`
 
+Дублируйте полное сообщение DNS. При этом не копируются внутренние элементы (например, возможность уменьшения ttl).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -667,8 +669,6 @@ if: releasePending
 ```c
 CARES_EXTERN ares_dns_record_t * ares_dns_record_duplicate ( const ares_dns_record_t * dnsrec )
 ```
-
-Дублируйте полное сообщение DNS. При этом не копируются внутренние элементы (например, возможность уменьшения ttl).
 
 **Результат:** дублированный object record DNS или NULL из-за нехватки memory.
 
@@ -688,6 +688,8 @@ net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
 <a id="method-capi_2d64466ec580d39c"></a>
 ## `ares_dns_record_get_flags`
 
+Получите flag record DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -699,8 +701,6 @@ net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
 ```c
 CARES_EXTERN unsigned short ares_dns_record_get_flags ( const ares_dns_record_t * dnsrec )
 ```
-
-Получите flag record DNS.
 
 **Результат:** Один или несколько \ares_dns_flags_t
 
@@ -720,6 +720,8 @@ net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
 <a id="method-capi_fbe2e96ca80ea351"></a>
 ## `ares_dns_record_get_id`
 
+Получите запрос DNS ID
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -731,8 +733,6 @@ net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
 ```c
 CARES_EXTERN unsigned short ares_dns_record_get_id ( const ares_dns_record_t * dnsrec )
 ```
-
-Получите запрос DNS ID
 
 **Результат:** DNS идентификатор запроса
 
@@ -752,6 +752,8 @@ net\dns\cares\ares_dns_record_get_id(input_dnsrec)
 <a id="method-capi_25afe6be428f43fe"></a>
 ## `ares_dns_record_get_opcode`
 
+Получить OpCode record DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -763,8 +765,6 @@ net\dns\cares\ares_dns_record_get_id(input_dnsrec)
 ```c
 CARES_EXTERN ares_dns_opcode_t ares_dns_record_get_opcode ( const ares_dns_record_t * dnsrec )
 ```
-
-Получить OpCode record DNS.
 
 **Результат:** код операции
 
@@ -784,6 +784,8 @@ net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
 <a id="method-capi_11b9d00c9dbfb9d6"></a>
 ## `ares_dns_record_get_rcode`
 
+Получить RCode record DNS
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -795,8 +797,6 @@ net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
 ```c
 CARES_EXTERN ares_dns_rcode_t ares_dns_record_get_rcode ( const ares_dns_record_t * dnsrec )
 ```
-
-Получить RCode record DNS
 
 **Результат:** rcode
 
@@ -816,6 +816,8 @@ net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
 <a id="method-capi_8f93739099bd771c"></a>
 ## `ares_dns_record_query_add`
 
+Добавьте запрос к record DNS. Обычно record содержит только запрос 1. Большинство серверов DNS отклоняют запросы, содержащие более 1 вопросов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -830,8 +832,6 @@ net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_add ( ares_dns_record_t * dnsrec , const char * name , ares_dns_rec_type_t qtype , ares_dns_class_t qclass )
 ```
-
-Добавьте запрос к record DNS. Обычно record содержит только запрос 1. Большинство серверов DNS отклоняют запросы, содержащие более 1 вопросов.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -851,6 +851,8 @@ net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype inpu
 <a id="method-capi_4218afbeac84ae3a"></a>
 ## `ares_dns_record_query_cnt`
 
+Получите количество запросов в record DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -862,8 +864,6 @@ net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype inpu
 ```c
 CARES_EXTERN size_t ares_dns_record_query_cnt ( const ares_dns_record_t * dnsrec )
 ```
-
-Получите количество запросов в record DNS.
 
 **Результат:** количество запросов
 
@@ -895,6 +895,8 @@ int: matches observed = expected
 <a id="method-capi_feb5df27859f4cd1"></a>
 ## `ares_dns_record_query_get`
 
+Получите данные о запросе по предоставленному index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -910,8 +912,6 @@ int: matches observed = expected
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_get ( const ares_dns_record_t * dnsrec , size_t idx , const char * * name , ares_dns_rec_type_t * qtype , ares_dns_class_t * qclass )
 ```
-
-Получите данные о запросе по предоставленному index.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -931,6 +931,8 @@ net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_
 <a id="method-capi_7b3036322d12205c"></a>
 ## `ares_dns_record_query_set_name`
 
+Замените название вопроса на новое. Это можно использовать при выполнении поиска с псевдонимами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -944,10 +946,6 @@ net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_set_name ( ares_dns_record_t * dnsrec , size_t idx , const char * name )
 ```
-
-Замените название вопроса на новое. Это можно использовать при выполнении поиска с псевдонимами.
-
-Обратите внимание, что это сделает недействительным pointer имени, возвращаемый функцией ares_dns_record_query_get().
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -969,6 +967,13 @@ int: matched observed = expectedStatus
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что это сделает недействительным pointer имени, возвращаемый функцией ares_dns_record_query_get().
+
+</details>
+
 **Реализация C:** [ares_dns_record.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-283)
 
 Источник: [ares_dns_record.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L654) · [ares_dns_record.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares_dns_record.h#L665)
@@ -978,6 +983,8 @@ int: matched observed = expectedStatus
 
 <a id="method-capi_e1adc67dd016803f"></a>
 ## `ares_dns_record_query_set_type`
+
+Замените type вопроса другим type. Это можно использовать, когда необходимо запросить более одного class адресов (например, A и AAAA).
 
 ### Аргументы
 
@@ -992,8 +999,6 @@ int: matched observed = expectedStatus
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_query_set_type ( ares_dns_record_t * dnsrec , size_t idx , ares_dns_rec_type_t qtype )
 ```
-
-Замените type вопроса другим type. Это можно использовать, когда необходимо запросить более одного class адресов (например, A и AAAA).
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -1025,6 +1030,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_78cd562107992c9e"></a>
 ## `ares_dns_record_rr_add`
 
+Добавьте record ресурса в record DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1042,8 +1049,6 @@ int: matched observed = expectedStatus
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_rr_add ( ares_dns_rr_t * * rr_out , ares_dns_record_t * dnsrec , ares_dns_section_t sect , const char * name , ares_dns_rec_type_t type , ares_dns_class_t rclass , unsigned int ttl )
 ```
-
-Добавьте record ресурса в record DNS.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -1063,6 +1068,8 @@ net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_
 <a id="method-capi_93fa1976bf4969f0"></a>
 ## `ares_dns_record_rr_cnt`
 
+Получите количество record ресурсов в соответствующем разделе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1075,8 +1082,6 @@ net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_
 ```c
 CARES_EXTERN size_t ares_dns_record_rr_cnt ( const ares_dns_record_t * dnsrec , ares_dns_section_t sect )
 ```
-
-Получите количество record ресурсов в соответствующем разделе.
 
 **Результат:** количество record ресурсов.
 
@@ -1096,6 +1101,8 @@ net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
 <a id="method-capi_358a6f7ab279bd96"></a>
 ## `ares_dns_record_rr_del`
 
+Удалить record ресурса на основе раздела и index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1109,8 +1116,6 @@ net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
 ```c
 CARES_EXTERN ares_status_t ares_dns_record_rr_del ( ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )
 ```
-
-Удалить record ресурса на основе раздела и index
 
 **Результат:** ARES_SUCCESS в случае успеха, в противном случае — error code.
 
@@ -1130,6 +1135,8 @@ net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
 <a id="method-capi_7945c9ae1a81faf1"></a>
 ## `ares_dns_record_rr_get`
 
+Получите доступную для record record ресурса на основе раздела и index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1143,8 +1150,6 @@ net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
 ```c
 CARES_EXTERN ares_dns_rr_t * ares_dns_record_rr_get ( ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )
 ```
-
-Получите доступную для record record ресурса на основе раздела и index.
 
 **Результат:** NULL при неправильном использовании, в противном случае — записываемый pointer на record ресурса.
 
@@ -1164,6 +1169,8 @@ net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
 <a id="method-capi_c2cd2732de18ff7f"></a>
 ## `ares_dns_record_rr_get_const`
 
+Получите недоступную для record record ресурса на основе раздела и index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1177,8 +1184,6 @@ net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
 ```c
 CARES_EXTERN const ares_dns_rr_t * ares_dns_record_rr_get_const ( const ares_dns_record_t * dnsrec , ares_dns_section_t sect , size_t idx )
 ```
-
-Получите недоступную для record record ресурса на основе раздела и index.
 
 **Результат:** NULL при неправильном использовании, в противном случае константный pointer на record ресурса.
 
@@ -1198,6 +1203,8 @@ net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
 <a id="method-capi_94a9d522015c7d62"></a>
 ## `ares_dns_record_set_id`
 
+Перезаписать идентификатор запроса DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1210,8 +1217,6 @@ net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
 ```c
 CARES_EXTERN ares_bool_t ares_dns_record_set_id ( ares_dns_record_t * dnsrec , unsigned short id )
 ```
-
-Перезаписать идентификатор запроса DNS.
 
 **Результат:** ARES_TRUE в случае успеха, ARES_FALSE в случае ошибки использования.
 
@@ -1247,6 +1252,8 @@ ReadAresDnsRecordSetId:
 <a id="method-capi_6da5cbfe3dd8e37a"></a>
 ## `ares_dns_rr_add_abin`
 
+Добавьте данные значения двоичного array (ABINP) для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Значение будет добавлено как последний элемент array.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1261,8 +1268,6 @@ ReadAresDnsRecordSetId:
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_add_abin ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const unsigned char * val , size_t len )
 ```
-
-Добавьте данные значения двоичного array (ABINP) для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Значение будет добавлено как последний элемент array.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -1282,6 +1287,8 @@ net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
 <a id="method-capi_a4e765215250b1c0"></a>
 ## `ares_dns_rr_del_abin`
 
+Удалить данные значения двоичного array (ABINP) для указанной record ресурса и ключа по указанному index. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Значение в index будет удалено.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1295,8 +1302,6 @@ net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_del_abin ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx )
 ```
-
-Удалить данные значения двоичного array (ABINP) для указанной record ресурса и ключа по указанному index. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Значение в index будет удалено.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -1316,6 +1321,8 @@ net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
 <a id="method-capi_777c43a0f5fc5d04"></a>
 ## `ares_dns_rr_del_opt_byid`
 
+Удалите опцию для RR по идентификатору.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1329,8 +1336,6 @@ net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_del_opt_byid ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt )
 ```
-
-Удалите опцию для RR по идентификатору.
 
 **Результат:** ARES_SUCCESS, если удален, ARES_ENOTFOUND, если не найден.
 
@@ -1350,6 +1355,8 @@ net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
 <a id="method-capi_8fbd989b9fbc671a"></a>
 ## `ares_dns_rr_get_abin`
 
+Получите pointer на данные двоичного array по указанному index. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Если ABINP, данные гарантированно будут иметь терминатор NULL, который не включен в длину. Если вы хотите объединить все элементы array, вместо этого можно использовать ares_dns_rr_get_bin().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1364,8 +1371,6 @@ net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , size_t * len )
 ```
-
-Получите pointer на данные двоичного array по указанному index. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP. Если ABINP, данные гарантированно будут иметь терминатор NULL, который не включен в длину. Если вы хотите объединить все элементы array, вместо этого можно использовать ares_dns_rr_get_bin().
 
 **Результат:** двоичные данные pointer или NULL в случае ошибки
 
@@ -1385,6 +1390,8 @@ net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
 <a id="method-capi_8a052f9607f2f9ec"></a>
 ## `ares_dns_rr_get_abin_cnt`
 
+Получите счетчик array сохраненных двоичных значений. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1397,8 +1404,6 @@ net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
 ```c
 CARES_EXTERN size_t ares_dns_rr_get_abin_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Получите счетчик array сохраненных двоичных значений. Может использоваться только с ключами с datatype ARES_DATATYPE_ABINP.
 
 **Результат:** количество значений
 
@@ -1418,6 +1423,8 @@ net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
 <a id="method-capi_2204be01d024ac10"></a>
 ## `ares_dns_rr_get_addr`
 
+Получите pointer на адрес ipv4. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1430,8 +1437,6 @@ net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
 ```c
 CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Получите pointer на адрес ipv4. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR.
 
 **Результат:** pointer на адрес ipv4 или NULL в случае ошибки
 
@@ -1451,6 +1456,8 @@ net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
 <a id="method-capi_d0a7c50d45265781"></a>
 ## `ares_dns_rr_get_addr6`
 
+Получите pointer на адрес ipv6. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR6.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1463,8 +1470,6 @@ net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
 ```c
 CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Получите pointer на адрес ipv6. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR6.
 
 **Результат:** pointer на адрес ipv6 или NULL в случае ошибки
 
@@ -1484,6 +1489,8 @@ net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
 <a id="method-capi_c8514c8a7bc40dc7"></a>
 ## `ares_dns_rr_get_bin`
 
+Получите pointer на двоичные данные. Может использоваться только с ключами с datatype ARES_DATATYPE_BIN, ARES_DATATYPE_BINP,  или ARES_DATATYPE_ABINP. Если BINP или ABINP, данные гарантированно будут иметь терминатор NULL, который не включен в длину.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1497,8 +1504,6 @@ net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
 ```c
 CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t * len )
 ```
-
-Получите pointer на двоичные данные. Может использоваться только с ключами с datatype ARES_DATATYPE_BIN, ARES_DATATYPE_BINP,  или ARES_DATATYPE_ABINP. Если BINP или ABINP, данные гарантированно будут иметь терминатор NULL, который не включен в длину.
 
 **Результат:** двоичные данные pointer или NULL в случае ошибки
 
@@ -1518,6 +1523,8 @@ net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
 <a id="method-capi_1a51fa52f61f403b"></a>
 ## `ares_dns_rr_get_class`
 
+Получить class record ресурса
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1529,8 +1536,6 @@ net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
 ```c
 CARES_EXTERN ares_dns_class_t ares_dns_rr_get_class ( const ares_dns_rr_t * rr )
 ```
-
-Получить class record ресурса
 
 **Результат:** class
 
@@ -1550,6 +1555,8 @@ net\dns\cares\ares_dns_rr_get_class(input_rr)
 <a id="method-capi_85f538d133a7931c"></a>
 ## `ares_dns_rr_get_keys`
 
+Получите список ключей record ресурсов, которые можно установить или получить для type record ресурса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1562,8 +1569,6 @@ net\dns\cares\ares_dns_rr_get_class(input_rr)
 ```c
 CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_t type , size_t * cnt )
 ```
-
-Получите список ключей record ресурсов, которые можно установить или получить для type record ресурса.
 
 **Результат:** array ключей, связанных с record ресурса
 
@@ -1583,6 +1588,8 @@ net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
 <a id="method-capi_4868370ad7e232c1"></a>
 ## `ares_dns_rr_get_name`
 
+Получить имя/имя хоста record ресурса
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1594,8 +1601,6 @@ net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )
 ```
-
-Получить имя/имя хоста record ресурса
 
 **Результат:** Имя
 
@@ -1615,6 +1620,8 @@ net\dns\cares\ares_dns_rr_get_name(input_rr)
 <a id="method-capi_f9aed0058419a873"></a>
 ## `ares_dns_rr_get_opt`
 
+Получите опцию RR по index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1630,8 +1637,6 @@ net\dns\cares\ares_dns_rr_get_name(input_rr)
 ```c
 CARES_EXTERN unsigned short ares_dns_rr_get_opt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , size_t idx , const unsigned char * * val , size_t * val_len )
 ```
-
-Получите опцию RR по index.
 
 **Результат:** Ключ/идентификатор опции в случае успеха, 65535 в случае неправильного использования.
 
@@ -1651,6 +1656,8 @@ net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val inp
 <a id="method-capi_68caaf0ae8f9f305"></a>
 ## `ares_dns_rr_get_opt_byid`
 
+Получите опцию для RR по ключу/идентификатору опции.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1666,8 +1673,6 @@ net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val inp
 ```c
 CARES_EXTERN ares_bool_t ares_dns_rr_get_opt_byid ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt , const unsigned char * * val , size_t * val_len )
 ```
-
-Получите опцию для RR по ключу/идентификатору опции.
 
 **Результат:** ARES_TRUE при успехе, ARES_FALSE при неправильном использовании.
 
@@ -1687,6 +1692,8 @@ net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_va
 <a id="method-capi_70f991f790b56231"></a>
 ## `ares_dns_rr_get_opt_cnt`
 
+Получите количество опций, сохраненных для RR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1699,8 +1706,6 @@ net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_va
 ```c
 CARES_EXTERN size_t ares_dns_rr_get_opt_cnt ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Получите количество опций, сохраненных для RR.
 
 **Результат:** count или 0, если нет.
 
@@ -1720,6 +1725,8 @@ net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
 <a id="method-capi_a4adb4b74aeb9a31"></a>
 ## `ares_dns_rr_get_str`
 
+Получить pointer на string. Может использоваться только с ключами с datatype ARES_DATATYPE_STR и ARES_DATATYPE_NAME.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1732,8 +1739,6 @@ net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
 ```c
 CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Получить pointer на string. Может использоваться только с ключами с datatype ARES_DATATYPE_STR и ARES_DATATYPE_NAME.
 
 **Результат:** string pointer или NULL в случае ошибки
 
@@ -1753,6 +1758,8 @@ net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
 <a id="method-capi_4226932c0c050588"></a>
 ## `ares_dns_rr_get_ttl`
 
+Получите record ресурса TTL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1764,8 +1771,6 @@ net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
 ```c
 CARES_EXTERN unsigned int ares_dns_rr_get_ttl ( const ares_dns_rr_t * rr )
 ```
-
-Получите record ресурса TTL.
 
 **Результат:** TTL
 
@@ -1797,6 +1802,8 @@ int: matches observed = expected
 <a id="method-capi_f70f85b99395bb80"></a>
 ## `ares_dns_rr_get_type`
 
+Получить type record ресурса
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1808,8 +1815,6 @@ int: matches observed = expected
 ```c
 CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_get_type ( const ares_dns_rr_t * rr )
 ```
-
-Получить type record ресурса
 
 **Результат:** type
 
@@ -1829,6 +1834,8 @@ net\dns\cares\ares_dns_rr_get_type(input_rr)
 <a id="method-capi_68cb4a1d8764fbf1"></a>
 ## `ares_dns_rr_get_u16`
 
+Получите 16-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U16.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1841,8 +1848,6 @@ net\dns\cares\ares_dns_rr_get_type(input_rr)
 ```c
 CARES_EXTERN unsigned short ares_dns_rr_get_u16 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Получите 16-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U16.
 
 **Результат:** 16-битное integer без знака
 
@@ -1862,6 +1867,8 @@ net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
 <a id="method-capi_93ce5fc85bf98ea8"></a>
 ## `ares_dns_rr_get_u32`
 
+Получить 32-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U32.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1874,8 +1881,6 @@ net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
 ```c
 CARES_EXTERN unsigned int ares_dns_rr_get_u32 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Получить 32-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U32.
 
 **Результат:** 32-битное integer без знака
 
@@ -1895,6 +1900,8 @@ net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
 <a id="method-capi_4fdc58ba6fd48bd9"></a>
 ## `ares_dns_rr_get_u8`
 
+Получить 8-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U8.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1907,8 +1914,6 @@ net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
 ```c
 CARES_EXTERN unsigned char ares_dns_rr_get_u8 ( const ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key )
 ```
-
-Получить 8-битное integer без знака. Может использоваться только с ключами с datatype ARES_DATATYPE_U8.
 
 **Результат:** 8-битное integer без знака
 
@@ -1928,6 +1933,8 @@ net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
 <a id="method-capi_f99422192939846c"></a>
 ## `ares_dns_rr_key_datatype`
 
+Получите datatype, связанный с ключом record ресурса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1939,8 +1946,6 @@ net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
 ```c
 CARES_EXTERN ares_dns_datatype_t ares_dns_rr_key_datatype ( ares_dns_rr_key_t key )
 ```
-
-Получите datatype, связанный с ключом record ресурса.
 
 **Результат:** datatype
 
@@ -1960,6 +1965,8 @@ net\dns\cares\ares_dns_rr_key_datatype(input_key)
 <a id="method-capi_e0cb70d9a0b6cc87"></a>
 ## `ares_dns_rr_key_to_rec_type`
 
+Получите type record ресурса DNS, связанный с ключом record ресурса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1971,8 +1978,6 @@ net\dns\cares\ares_dns_rr_key_datatype(input_key)
 ```c
 CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_key_to_rec_type ( ares_dns_rr_key_t key )
 ```
-
-Получите type record ресурса DNS, связанный с ключом record ресурса.
 
 **Результат:** DNS type record ресурса
 
@@ -1992,6 +1997,8 @@ net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
 <a id="method-capi_c128aed7d890fa57"></a>
 ## `ares_dns_rr_key_tostr`
 
+Строковое представление parameter record ресурса DNS
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2003,8 +2010,6 @@ net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
 ```c
 CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )
 ```
-
-Строковое представление parameter record ресурса DNS
 
 **Результат:** string
 
@@ -2024,6 +2029,8 @@ net\dns\cares\ares_dns_rr_key_tostr(input_key)
 <a id="method-capi_ea14c86843b97f38"></a>
 ## `ares_dns_rr_set_addr`
 
+Установите datatype адреса ipv4 для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2037,8 +2044,6 @@ net\dns\cares\ares_dns_rr_key_tostr(input_key)
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_addr ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct in_addr * addr )
 ```
-
-Установите datatype адреса ipv4 для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -2058,6 +2063,8 @@ net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
 <a id="method-capi_e8a43ab044c688a9"></a>
 ## `ares_dns_rr_set_addr6`
 
+Установите datatype адреса ipv6 для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR6.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2071,8 +2078,6 @@ net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_addr6 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const struct ares_in6_addr * addr )
 ```
-
-Установите datatype адреса ipv6 для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_INADDR6.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -2092,6 +2097,8 @@ net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
 <a id="method-capi_6ff1a0624ffafe35"></a>
 ## `ares_dns_rr_set_bin`
 
+Установите двоичные данные (BIN или BINP) для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_BIN или ARES_DATATYPE_BINP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2106,8 +2113,6 @@ net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_bin ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const unsigned char * val , size_t len )
 ```
-
-Установите двоичные данные (BIN или BINP) для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_BIN или ARES_DATATYPE_BINP.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -2127,6 +2132,8 @@ net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
 <a id="method-capi_2f32d2f215d6b02f"></a>
 ## `ares_dns_rr_set_opt`
 
+Установите опцию для RR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2142,8 +2149,6 @@ net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_opt ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short opt , const unsigned char * val , size_t val_len )
 ```
-
-Установите опцию для RR.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -2163,6 +2168,8 @@ net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val inp
 <a id="method-capi_8c8b5e2d0478c77e"></a>
 ## `ares_dns_rr_set_str`
 
+Установите строковые данные для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_STR или ARES_DATATYPE_NAME.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2176,8 +2183,6 @@ net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val inp
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_str ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , const char * val )
 ```
-
-Установите строковые данные для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_STR или ARES_DATATYPE_NAME.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -2197,6 +2202,8 @@ net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
 <a id="method-capi_f1f3015036ab5d79"></a>
 ## `ares_dns_rr_set_u16`
 
+Установите 16-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U16.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2210,8 +2217,6 @@ net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u16 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned short val )
 ```
-
-Установите 16-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U16.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -2231,6 +2236,8 @@ net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
 <a id="method-capi_1d710394ee00f7a6"></a>
 ## `ares_dns_rr_set_u32`
 
+Установите 32-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U32.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2244,8 +2251,6 @@ net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u32 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned int val )
 ```
-
-Установите 32-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U32.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -2265,6 +2270,8 @@ net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
 <a id="method-capi_394d3770ab292d20"></a>
 ## `ares_dns_rr_set_u8`
 
+Установите 8-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U8.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2278,8 +2285,6 @@ net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
 ```c
 CARES_EXTERN ares_status_t ares_dns_rr_set_u8 ( ares_dns_rr_t * dns_rr , ares_dns_rr_key_t key , unsigned char val )
 ```
-
-Установите 8-битное integer без знака для указанной record ресурса и ключа. Может использоваться только с ключами с datatype ARES_DATATYPE_U8.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -2299,6 +2304,8 @@ net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
 <a id="method-capi_a83a786e726ddfe5"></a>
 ## `ares_dns_section_tostr`
 
+Строковое представление раздела record ресурса DNS
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2310,8 +2317,6 @@ net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
 ```c
 CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )
 ```
-
-Строковое представление раздела record ресурса DNS
 
 **Результат:** string
 
@@ -2331,6 +2336,8 @@ net\dns\cares\ares_dns_section_tostr(input_section)
 <a id="method-capi_9ee4bebf729fdf66"></a>
 ## `ares_dns_write`
 
+Напишите полное сообщение DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2344,8 +2351,6 @@ net\dns\cares\ares_dns_section_tostr(input_section)
 ```c
 CARES_EXTERN ares_status_t ares_dns_write ( const ares_dns_record_t * dnsrec , unsigned char * * buf , size_t * buf_len )
 ```
-
-Напишите полное сообщение DNS.
 
 **Результат:** ARES_SUCCESS об успехе
 
@@ -2365,6 +2370,8 @@ net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 <a id="method-capi_15b5ce8c9d6d8513"></a>
 ## `ares_dup`
 
+ares_dup() дублирует handle канала со всеми его параметрами и возвращает новый handle канала.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2377,8 +2384,6 @@ net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 ```c
 CARES_EXTERN int ares_dup ( ares_channel_t * * dest , const ares_channel_t * src )
 ```
-
-ares_dup() дублирует handle канала со всеми его параметрами и возвращает новый handle канала.
 
 **Нативный результат:** `int`.
 
@@ -2492,6 +2497,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 <a id="method-capi_b1064b31d55f5f3a"></a>
 ## `ares_free_data`
 
+* ares_free_data() — внешняя function API. * * Эта function должна использоваться приложением для освобождения memory данных, * которая была выделена внутри некоторой function c-ares и для которой pointer * уже был возвращен вызывающему приложению. Список * function c-ares, возвращающих pointer, которые необходимо освободить с помощью этой * function: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2501,8 +2508,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 ```c
 CARES_EXTERN void ares_free_data ( void * dataptr )
 ```
-
-* ares_free_data() — внешняя function API. * * Эта function должна использоваться приложением для освобождения memory данных, * которая была выделена внутри некоторой function c-ares и для которой pointer * уже был возвращен вызывающему приложению. Список * function c-ares, возвращающих pointer, которые необходимо освободить с помощью этой * function: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
 
 **Нативный результат:** `void`.
 
@@ -2872,6 +2877,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 <a id="method-capi_2a1d5121729b5dcd"></a>
 ## `ares_inet_ntop`
 
+char * inet_ntop(af, src, dst, size) преобразует адрес сетевого format в format представления.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2886,8 +2893,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 ```c
 CARES_EXTERN const char * ares_inet_ntop ( int af , const void * src , char * dst , ares_socklen_t size )
 ```
-
-char * inet_ntop(af, src, dst, size) преобразует адрес сетевого format в format представления.
 
 **Результат:** pointer на адрес format представления («dst») или NULL (см. номер ошибки).
 автор:
@@ -2921,6 +2926,8 @@ int: hasAddress address != 0
 <a id="method-capi_fff5ee4c01044ed1"></a>
 ## `ares_inet_pton`
 
+int inet_pton(af, src, dst) преобразует адрес (не сеть) из представления в сетевой format, например POSIX inet_pton(). Длина префикса "/bits" обозначает префикс, а не адрес (RFC 4291 раздел 2.3 по сравнению с текстовыми формами адреса из раздела 2.2), и отклоняется; В случае успеха dst всегда записывается полностью (4 byte для AF_INET, 16 byte для AF_INET6). Для сети с длиной префикса используйте ares_inet_net_pton().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2934,8 +2941,6 @@ int: hasAddress address != 0
 ```c
 CARES_EXTERN int ares_inet_pton ( int af , const char * src , void * dst )
 ```
-
-int inet_pton(af, src, dst) преобразует адрес (не сеть) из представления в сетевой format, например POSIX inet_pton(). Длина префикса "/bits" обозначает префикс, а не адрес (RFC 4291 раздел 2.3 по сравнению с текстовыми формами адреса из раздела 2.2), и отклоняется; В случае успеха dst всегда записывается полностью (4 byte для AF_INET, 16 byte для AF_INET6). Для сети с длиной префикса используйте ares_inet_net_pton().
 
 **Результат:** 1 в случае успеха, 0, если src не является допустимым адресом для af (как это делает POSIX
 inet_pton()  для любого неразбираемого ввода), или -1 с errno, установленным в EAFNOSUPPORT, если af не поддерживается.
@@ -2956,6 +2961,8 @@ net\dns\cares\ares_inet_pton(input_af input_src input_dst)
 <a id="method-capi_59e2ba490163eff2"></a>
 ## `ares_init`
 
+Из бионических источников
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2965,8 +2972,6 @@ net\dns\cares\ares_inet_pton(input_af input_src input_dst)
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_channel_t * * channelptr )
 ```
-
-Из бионических источников
 
 **Нативный результат:** `CARES_DEPRECATED_FOR ( ares_init_options ) int`.
 
@@ -3259,6 +3264,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 <a id="method-capi_444979bf6982a56c"></a>
 ## `ares_parse_a_reply`
 
+* Анализируем buffer, начиная с *abuf и длиной alen byte, * ранее полученный в результате вызова ares_search. Поместите результаты в *host, если оно не равно нулю. * Кроме того, если значение addrttls не равно null, поместите в этот array до *naddrttls IPv4-address вместе с * их TTL и задайте для *naddrttls количество address, * записанных таким образом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3272,8 +3279,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( const unsigned char * abuf , int alen , struct hostent * * host , struct ares_addrttl * addrttls , int * naddrttls )
 ```
-
-* Анализируем buffer, начиная с *abuf и длиной alen byte, * ранее полученный в результате вызова ares_search. Поместите результаты в *host, если оно не равно нулю. * Кроме того, если значение addrttls не равно null, поместите в этот array до *naddrttls IPv4-address вместе с * их TTL и задайте для *naddrttls количество address, * записанных таким образом.
 
 **Нативный результат:** `CARES_DEPRECATED_FOR ( ares_dns_parse ) int`.
 
@@ -3580,6 +3585,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 <a id="method-capi_86dbe5150ff40109"></a>
 ## `ares_process`
 
+На проводе произошло что-то интересное, или произошел timeout. Посмотрите, что происходит, и отреагируйте соответствующим образом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3591,8 +3598,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 ```c
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_channel_t * channel , fd_set * read_fds , fd_set * write_fds )
 ```
-
-На проводе произошло что-то интересное, или произошел timeout. Посмотрите, что происходит, и отреагируйте соответствующим образом.
 
 **Нативный результат:** `CARES_DEPRECATED_FOR ( ares_process_fds ) void`.
 
@@ -3638,6 +3643,8 @@ net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
 <a id="method-capi_b34497ee63110d14"></a>
 ## `ares_process_fds`
 
+Обработка событий для нескольких file descriptor на основе mask событий, связанной с каждым file descriptor. Рекомендуется вызывать ares_process_fd() несколько раз, поскольку это приведет к срабатыванию дополнительной логики, такой как обработка timeout при каждом вызове.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3652,8 +3659,6 @@ net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
 ```c
 CARES_EXTERN ares_status_t ares_process_fds ( ares_channel_t * channel , const ares_fd_events_t * events , size_t nevents , unsigned int flags )
 ```
-
-Обработка событий для нескольких file descriptor на основе mask событий, связанной с каждым file descriptor. Рекомендуется вызывать ares_process_fd() несколько раз, поскольку это приведет к срабатыванию дополнительной логики, такой как обработка timeout при каждом вызове.
 
 **Результат:** ARES_ENOMEM при нехватке memory, ARES_EFORMERR при неправильном использовании, в противном случае ARES_SUCCESS
 
@@ -3730,6 +3735,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_c
 <a id="method-capi_11409c9d5a38c999"></a>
 ## `ares_query_dnsrec`
 
+Выполните запрос DNS с callback, содержащим проанализированную record DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3747,8 +3754,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_c
 ```c
 CARES_EXTERN ares_status_t ares_query_dnsrec ( ares_channel_t * channel , const char * name , ares_dns_class_t dnsclass , ares_dns_rec_type_t type , ares_callback_dnsrec callback , void * arg , unsigned short * qid )
 ```
-
-Выполните запрос DNS с callback, содержащим проанализированную record DNS.
 
 **Результат:** Один из status code c-ares.
 
@@ -3768,6 +3773,8 @@ net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_ty
 <a id="method-capi_699c3c3096d1aba2"></a>
 ## `ares_queue_active_queries`
 
+Получите общее количество активных запросов, ожидающих ответов от серверов. Некоторые запросы c-ares могут порождать несколько запросов, например ares_getaddrinfo() при использовании AF_UNSPEC, что будет отражено в этом числе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3779,8 +3786,6 @@ net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_ty
 ```c
 CARES_EXTERN size_t ares_queue_active_queries ( const ares_channel_t * channel )
 ```
-
-Получите общее количество активных запросов, ожидающих ответов от серверов. Некоторые запросы c-ares могут порождать несколько запросов, например ares_getaddrinfo() при использовании AF_UNSPEC, что будет отражено в этом числе.
 
 **Результат:** Количество активных запросов к серверам
 
@@ -3800,6 +3805,8 @@ net\dns\cares\ares_queue_active_queries(input_channel)
 <a id="method-capi_71af72266a23225e"></a>
 ## `ares_queue_wait_empty`
 
+Блокировать до тех пор, пока не будет получено уведомление о том, что в queue больше нет запросов или пока не истечет указанное timeout.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3813,10 +3820,6 @@ net\dns\cares\ares_queue_active_queries(input_channel)
 CARES_EXTERN ares_status_t ares_queue_wait_empty ( ares_channel_t * channel , int timeout_ms )
 ```
 
-Блокировать до тех пор, пока не будет получено уведомление о том, что в queue больше нет запросов или пока не истечет указанное timeout.
-
-Должно быть, уже не удерживается lock канала, только публичная function.
-
 **Результат:** ARES_ENOTIMP, если не реализована поддержка потоков, ARES_ETIMEOUT, если истекает запрошенный timeout, ARES_SUCCESS, когда queue пуста.
 
 **Форма вызова [`ares_queue_wait_empty`](../net.lm2#L6316):**
@@ -3824,6 +3827,13 @@ CARES_EXTERN ares_status_t ares_queue_wait_empty ( ares_channel_t * channel , in
 ```lm2
 net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Должно быть, уже не удерживается lock канала, только публичная function.
+
+</details>
 
 **Реализация C:** [ares_threads.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=ru#line-551)
 
@@ -3897,6 +3907,8 @@ net\dns\cares\ares_save_options(input_channel input_options input_optmask)
 <a id="method-capi_1e5f90fa5f6dcce2"></a>
 ## `ares_search`
 
+Найдите имя DNS по заданному class и type. Обертка вокруг ares_search_int(), в которой сначала создается record DNS для поиска.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3912,8 +3924,6 @@ net\dns\cares\ares_save_options(input_channel input_options input_optmask)
 CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares_channel_t * channel , const char * name , int dnsclass , int type , ares_callback callback , void * arg )
 ```
 
-Найдите имя DNS по заданному class и type. Обертка вокруг ares_search_int(), в которой сначала создается record DNS для поиска.
-
 **Нативный результат:** `CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void`.
 
 **Форма вызова `ares_search`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
@@ -3927,6 +3937,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares
 
 <a id="method-capi_02347021975fa015"></a>
 ## `ares_search_dnsrec`
+
+Найдите полное сообщение DNS.
 
 ### Аргументы
 
@@ -3943,10 +3955,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares
 CARES_EXTERN ares_status_t ares_search_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg )
 ```
 
-Найдите полное сообщение DNS.
-
-Найдите record DNS. Обертка ares_search_int().
-
 **Результат:** Один из status code c-ares.  Во всех случаях, за исключением ARES_EFORMERR из-за неправильного использования, этот error code также будет отправлен в предоставленный callback.
 
 **Форма вызова [`ares_search_dnsrec`](../net.lm2#L6357):**
@@ -3954,6 +3962,13 @@ CARES_EXTERN ares_status_t ares_search_dnsrec ( ares_channel_t * channel , const
 ```lm2
 net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Найдите record DNS. Обертка ares_search_int().
+
+</details>
 
 **Реализация C:** [ares_search.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=ru#line-478)
 
@@ -3993,6 +4008,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_cha
 <a id="method-capi_fe47db7a87993a61"></a>
 ## `ares_send_dnsrec`
 
+Отправьте запрос DNS как ares_dns_record_t с callback, содержащим проанализированную record DNS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4008,8 +4025,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_cha
 ```c
 CARES_EXTERN ares_status_t ares_send_dnsrec ( ares_channel_t * channel , const ares_dns_record_t * dnsrec , ares_callback_dnsrec callback , void * arg , unsigned short * qid )
 ```
-
-Отправьте запрос DNS как ares_dns_record_t с callback, содержащим проанализированную record DNS.
 
 **Результат:** Один из status code c-ares.
 
@@ -4029,6 +4044,8 @@ net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_a
 <a id="method-capi_14f8ddbc0fe0c1be"></a>
 ## `ares_set_local_dev`
 
+local_dev_name должен заканчиваться нулем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4039,8 +4056,6 @@ net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_a
 ```c
 CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * local_dev_name )
 ```
-
-local_dev_name должен заканчиваться нулем.
 
 **Нативный результат:** `void`.
 
@@ -4060,6 +4075,8 @@ net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 <a id="method-capi_c5996966a624fd1e"></a>
 ## `ares_set_local_ip4`
 
+Следующие 3 настраивают локальную binding для исходящего соединения socket. Используйте их для указания источника IP и/или сетевого устройства в многосетевых системах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4070,8 +4087,6 @@ net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 ```c
 CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int local_ip )
 ```
-
-Следующие 3 настраивают локальную binding для исходящего соединения socket. Используйте их для указания источника IP и/или сетевого устройства в многосетевых системах.
 
 **Нативный результат:** `void`.
 
@@ -4091,6 +4106,8 @@ net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 <a id="method-capi_5a81d39361521666"></a>
 ## `ares_set_local_ip6`
 
+local_ip6 должен иметь длину 16 byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4101,8 +4118,6 @@ net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 ```c
 CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned char * local_ip6 )
 ```
-
-local_ip6 должен иметь длину 16 byte.
 
 **Нативный результат:** `void`.
 
@@ -4207,6 +4222,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 <a id="method-capi_715108815d0e7412"></a>
 ## `ares_set_servers_csv`
 
+format входящей string: хост[:порт][,хост[:порт]]...
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4219,10 +4236,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 ```c
 CARES_EXTERN int ares_set_servers_csv ( ares_channel_t * channel , const char * servers )
 ```
-
-format входящей string: хост[:порт][,хост[:порт]]...
-
-Мы все равно продолжим и будем чтить порты
 
 **Нативный результат:** `int`.
 
@@ -4243,6 +4256,13 @@ int: matches observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Мы все равно продолжим и будем чтить порты
+
+</details>
 
 **Реализация C:** [ares_update_servers.c:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1348)
 
@@ -4396,6 +4416,8 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set
 <a id="method-capi_8ed3763acd42b9f5"></a>
 ## `ares_set_socket_functions_ex`
 
+Переопределите собственные function socket для OS с помощью предоставленного набора. Можно указать дополнительный преобразователь пользовательских данных, который будет передаваться в каждый зарегистрированный callback. Заменяет ares_set_socket_functions().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4409,8 +4431,6 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set
 ```c
 CARES_EXTERN ares_status_t ares_set_socket_functions_ex ( ares_channel_t * channel , const struct ares_socket_functions_ex * funcs , void * user_data )
 ```
-
-Переопределите собственные function socket для OS с помощью предоставленного набора. Можно указать дополнительный преобразователь пользовательских данных, который будет передаваться в каждый зарегистрированный callback. Заменяет ares_set_socket_functions().
 
 **Результат:** ARES_SUCCESS в случае успеха или другой error code, например ARES_EFORMERR, в случае неправильного использования.
 
@@ -4491,6 +4511,8 @@ net\dns\cares\ares_strerror(input_code)
 <a id="method-capi_a168d376a044b0de"></a>
 ## `ares_threadsafety`
 
+Была ли библиотека c-ares построена с потокобезопасностью.
+
 ### Аргументы
 
 Без аргументов.
@@ -4500,8 +4522,6 @@ net\dns\cares\ares_strerror(input_code)
 ```c
 CARES_EXTERN ares_bool_t ares_threadsafety ( void )
 ```
-
-Была ли библиотека c-ares построена с потокобезопасностью.
 
 **Результат:** ARES_TRUE, если он создан с потокобезопасностью, ARES_FALSE, если нет.
 

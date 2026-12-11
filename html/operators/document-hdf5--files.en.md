@@ -41,6 +41,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Releases the external file cache associated with the
+  provided file, potentially closing any cached files
+  unless they are held open from somewhere else.
+
+  </details>
+
   **C implementation:** [H5F.c:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2194)
 
   Source: [H5F.c:2182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2182) · [H5Fpublic.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1465)
@@ -63,6 +72,58 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fclose(input_file_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If this is the last file identifier open for the file and no other
+  access identifier is open (e.g., a dataset identifier, group
+  identifier, or shared datatype identifier), the file will be fully
+  closed and access will end.
+
+  Example
+  H5F_examples.c minimal
+
+  data_sample is open when H5Fclose() is called for the file
+  containing it, `data_sample` will remain open and accessible
+  (including writable) until it is explicitly closed. The file will be
+  automatically closed once all objects in the file have been closed.\n
+  Be warned, however, that there are circumstances where it is not
+  possible to delay closing a file. For example, an MPI-IO file close is
+  a collective call; all of the processes that open the file must
+  close it collectively.
+
+  The file cannot be closed at some time in the
+  future by each process in an independent fashion. Another example is
+  that an application using an AFS token-based file access privilege may
+  destroy its AFS token after H5Fclose() has returned successfully. This
+  would make any future access to the file, or any object within it,
+  illegal.\n
+  In such situations, applications must close all open objects in a file
+  before calling H5Fclose.
+
+  It is generally recommended to do so in all
+  cases.
+
+  -------------------------------------------------------------------------
+  Function:    H5Fclose
+
+  Purpose:     This function closes the file specified by FILE_ID by
+  flushing all data to storage, and terminating access to the
+  file through FILE_ID.  If objects (e.g., datasets, groups,
+  etc.) are open in the file then the underlying storage is not
+  closed until those objects are closed; however, all data for
+  the file and the open objects is flushed.
+
+  note: \Bold{Delayed close:} Note the following deviation from the
+  above-described behavior. If H5Fclose() is called for a file, but one
+  or more objects within the file remain open, those objects will remain
+  accessible until they are individually closed. Thus, if the dataset
+  since: 1.0.0
+
+  see: H5Fopen()
+
+  </details>
+
   **C implementation:** [H5F.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1027)
 
   Source: [H5F.c:1012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1012) · [H5Fpublic.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L603)
@@ -84,6 +145,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Fclose
+
+  </details>
 
   **C implementation:** [H5F.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1057)
 
@@ -111,6 +179,91 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `filename` parameter specifies the name of the new file.
+
+  The `flags` parameter specifies whether an existing file is to be
+  overwritten. It should be set to either #H5F_ACC_TRUNC to overwrite
+  an existing file or #H5F_ACC_EXCL, instructing the function to fail
+  if the file already exists.
+
+  New files are always created in read-write mode, so the read-write
+  and read-only flags, #H5F_ACC_RDWR and #H5F_ACC_RDONLY,
+  respectively, are not relevant in this function. Further note that
+  a specification of #H5F_ACC_RDONLY will be ignored; the file will
+  be created in read-write mode, regardless.
+
+  More complex behaviors of file creation and access are controlled
+  through the file creation and file access property lists,
+  fcpl_id and `fapl_id`, respectively. The value of #H5P_DEFAULT
+  for any property list value indicates that the library should use
+  the default values for that appropriate property list.
+
+  The return value is a file identifier for the newly-created file;
+  this file identifier should be closed by calling H5Fclose() when
+  it is no longer needed.
+
+  Example
+  H5F_examples.c minimal
+
+  {it is neither tested nor supported for use in applications}.
+
+  \unicode_filename_note
+
+  -------------------------------------------------------------------------
+  Function:    H5Fcreate
+
+  Purpose:     This is the primary function for creating HDF5 files . The
+  flags parameter determines whether an existing file will be
+  overwritten or not.  All newly created files are opened for
+  both reading and writing.  All flags may be combined with the
+  bit-wise OR operator (`|') to change the behavior of the file
+  create call.
+
+  The more complex behaviors of a file's creation and access
+  are controlled through the file-creation and file-access
+  property lists.  The value of H5P_DEFAULT for a template
+  value indicates that the library should use the default
+  values for the appropriate template.
+
+  See also:    H5Fpublic.h for the list of supported flags. H5Ppublic.h for
+  the list of file creation and file access properties.
+
+  note: #H5F_ACC_TRUNC and #H5F_ACC_EXCL are mutually exclusive; use
+  exactly one.
+  note: An additional flag, #H5F_ACC_DEBUG, prints debug information. This
+  flag can be combined with one of the above values using the bit-wise
+  OR operator (\c |), but it is used only by HDF5 library developers;
+  attention: \Bold{Special case — File creation in the case of an already-open file:}
+  If a file being created is already opened, by either a previous
+  H5Fopen() or H5Fcreate() call, the HDF5 library may or may not
+  detect that the open file and the new file are the same physical
+  file. (See H5Fopen() regarding the limitations in detecting the
+  re-opening of an already-open file.)\n
+  If the library detects that the file is already opened,
+  H5Fcreate() will return a failure, regardless of the use of
+  #H5F_ACC_TRUNC.\n
+  If the library does not detect that the file is already opened
+  and #H5F_ACC_TRUNC is not used, H5Fcreate() will return a failure
+  because the file already exists. Note that this is correct
+  behavior.\n
+  But if the library does not detect that the file is already
+  opened and #H5F_ACC_TRUNC is used, H5Fcreate() will truncate the
+  existing file and return a valid file identifier. Such a
+  truncation of a currently-opened file will almost certainly
+  result in errors. While unlikely, the HDF5 library may not be
+  able to detect, and thus report, such errors.\n
+  Applications should avoid calling H5Fcreate() with an already
+  opened file.
+
+  since: 1.0.0
+
+  see: H5Fopen(), H5Fclose()
+
+  </details>
+
   **C implementation:** [H5F.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-638)
 
   Source: [H5F.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L612) · [H5Fpublic.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L295)
@@ -132,6 +285,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Fcreate
+
+  See Also:    H5Fpublic.h for a list of possible values for FLAGS.
+
+  </details>
 
   **C implementation:** [H5F.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-673)
 
@@ -157,6 +319,36 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fflush(input_object_id input_scope)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  object_id can be any object associated with the file, including
+  the file itself, a dataset, a group, an attribute, or a named
+  datatype.
+
+  scope specifies whether the scope of the flush action is
+  global or local. Valid values are as follows:
+
+  Example
+  H5F_examples.c flush
+
+  -------------------------------------------------------------------------
+  Function:    H5Fflush
+
+  Purpose:     Flushes all outstanding buffers of a file to disk but does
+  not remove them from the cache.  The OBJECT_ID can be a file,
+  dataset, group, attribute, or named data type.
+
+  attention: HDF5 does not possess full control over buffering. H5Fflush()
+  flushes the internal HDF5 buffers and then asks the operating system
+  (the OS) to flush the system buffers for the open files. After
+  that, the OS is responsible for ensuring that the data is
+  actually flushed to disk.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5F.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-957)
 
   Source: [H5F.c:945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L945) · [H5Fpublic.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L554)
@@ -180,6 +372,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Fflush
+
+  </details>
+
   **C implementation:** [H5F.c:982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-982)
 
   Source: [H5F.c:971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L971) · [H5Fpublic.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L598)
@@ -201,6 +400,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fformat_convert(input_fid)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Fformat_convert (Internal)
+
+  Purpose:     Downgrade the superblock version to v2 and
+  downgrade persistent file space to non-persistent
+  for 1.8 library.
+
+  </details>
 
   **C implementation:** [H5F.c:2447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2447)
 
@@ -227,6 +438,19 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_access_plist(input_file_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Returns a copy of the file access property list of the
+  specified file.
+
+  NOTE: Make sure that, if you are going to overwrite
+  information in the copied property list that was
+  previously opened and assigned to the property list, then
+  you must close it before overwriting the values.
+
+  </details>
+
   **C implementation:** [H5F.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-152)
 
   Source: [H5F.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L133) · [H5Fpublic.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L726)
@@ -252,6 +476,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_create_plist(input_file_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Get an ID for a copy of the file-creation property list for
+  this file. This function returns an ID with a copy of the
+  properties used to create a file.
+
+  </details>
+
   **C implementation:** [H5F.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-106)
 
   Source: [H5F.c:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L91) · [H5Fpublic.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L706)
@@ -271,6 +504,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The setting's value is returned in the boolean pointer minimized.
+
+  since: 1.10.5
+
+  </details>
 
   **C implementation:** [H5F.c:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2683)
 
@@ -292,6 +534,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.10.2
+
+  </details>
+
   **C implementation:** [H5F.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2606)
 
   Source: [H5Fpublic.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L999) · [H5Fpublic.h:1015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1015)
@@ -311,6 +560,39 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the return value of H5Fget_file_image() is a positive value, it
+  will be the length in bytes of the buffer required to store the
+  file image. So if the file size is unknown, it can be safely
+  determined with an initial H5Fget_file_image() call with buf_ptr
+  set to NULL. The file image can then be retrieved with a second
+  H5Fget_file_image() call with `buf_len` set to the initial call's
+  return value.
+
+  While the current file size can also be retrieved with
+  H5Fget_filesize(), that call may produce a larger value than is
+  needed. The value returned by H5Fget_filesize() includes the user
+  block, if it exists, and any unallocated space at the end of the
+  file. It is safe in all situations to get the file size with
+  H5Fget_file_image() and it often produces a value that is more
+  appropriate for the size of a file image buffer.
+
+  H5FIM_UG before using this feature set.
+
+  note: \Bold{Recommended Reading:} This function is part of the file image
+  operations feature set. It is highly recommended to study the guide
+  attention: H5Pget_file_image() will fail, returning a negative value, if the
+  file is too large for the supplied buffer.
+
+  see: H5LTopen_file_image(), H5Pset_file_image(), H5Pget_file_image(),
+  H5Pset_file_image_callbacks(), H5Pget_file_image_callbacks()
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5F.c:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1725)
 
@@ -332,6 +614,20 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This file number is the same for all open instances of the same
+  file, as long as 1. The active VFD implements the file comparison operator,
+  and 2. The current filesystem is able to determine if the same file is opened more
+  than once. If these conditions are not met, it is the application's
+  responsibility to avoid opening multiple handles into the same file,
+  which results in undefined behavior.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5F.c:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1579)
 
   Source: [H5Fpublic.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L771) · [H5Fpublic.h:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L795)
@@ -351,6 +647,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned size is that of the entire file, as opposed to only
+  the HDF5 portion of the file. I.e., size includes the user block,
+  if any, the HDF5 portion of the file, and any data that may have
+  been appended beyond the data written through the HDF5 library.
+
+  since: 1.6.3
+
+  </details>
 
   **C implementation:** [H5F.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1659)
 
@@ -372,6 +680,37 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Valid values for `type` are the following:
+  \mem_types
+
+  H5F_sect_info_t is defined as follows (in H5Fpublic.h):
+  this H5F_sect_info_t_snip
+
+  This routine retrieves free-space section information for `nsects`
+  sections or, at most, the maximum number of sections in the specified
+  free-space manager. If the number of sections is not known, a
+  preliminary H5Fget_free_sections() call can be made by setting \p
+  sect_info to NULL and the total number of free-space sections for
+  the specified free-space manager will be returned. Users can then
+  allocate space for entries in `sect_info`, each of which is
+  defined as an H5F_sect_info_t `struct.`
+
+  The library fails to retrieve the file creation property list
+  associated with `file_id.`
+  If the parameter `sect_info` is non-null, but the parameter
+  nsects is equal to 0.
+  The library fails to retrieve free-space section information
+  for the file.
+
+  attention: \Bold{Failure Modes:} This routine will fail when the following
+  is true:
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5F.c:2147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2147)
 
@@ -395,6 +734,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_freespace(input_file_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Retrieves the amount of free space in the file.
+
+  </details>
+
   **C implementation:** [H5F.c:1617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1617)
 
   Source: [H5F.c:1607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1607) · [H5Fpublic.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L953)
@@ -414,6 +760,37 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  obj_id is an identifier for any object in the file of interest.
+
+  H5F_info1_t struct is defined in H5Fpublic.h as follows:
+  this H5F_info1_t_snip
+
+  super_ext_size is the size of the superblock extension.
+
+  The `sohm` sub-struct contains shared object header message
+  information as follows:
+  `hdr_size` is the size of the shared object header message.
+  `msgs_info` is an H5_ih_info_t struct defined in H5public.h as
+  follows: \snippet H5public.h H5_ih_info_t_snip
+
+  `index_size` is the summed size of all the shared object
+  header indexes. Each index might be either a B-tree or
+  a list.
+
+  1.10.0 Function H5Fget_info() renamed to H5Fget_info1() and
+  deprecated in this release.
+
+  deprecated: This function has been renamed from H5Fget_info() and is
+  deprecated in favor of the macro #H5Fget_info or the function
+  H5Fget_info2().
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Fdeprec.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fdeprec.c&lang=en#line-86)
 
@@ -435,6 +812,39 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  obj_id is an identifier for any object in the file of interest.
+
+  H5F_info2_t struct is defined in H5Fpublic.h as follows:
+  this H5F_info2_t_snip
+
+  The `super` sub-struct contains the following information:
+  `vers` is the version number of the superblock.
+  `super_size` is the size of the superblock.
+  `super_ext_size` is the size of the superblock extension.
+
+  The `free` sub-struct contains the following information:
+  vers is the version number of the free-space manager.
+  `hdr_size` is the size of the free-space manager header.
+  `tot_space` is the total amount of free space in the file.
+
+  The `sohm` sub-struct contains shared object header message
+  information as follows:
+  `vers` is the version number of the shared object header information.
+  `hdr_size` is the size of the shared object header message.
+  `msgs_info` is an H5_ih_info_t struct defined in H5public.h as
+  follows: \snippet H5public.h H5_ih_info_t_snip
+  `index_size` is the summed size of all the shared object
+  header indexes. Each index might be either a B-tree or
+  a list.
+  `heap_size` is the size of the heap.
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5F.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2055)
 
   Source: [H5Fpublic.h:1253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1253) · [H5Fpublic.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1297)
@@ -454,6 +864,22 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The value of the flag is returned in `intent.` Valid values are as
+  follows:
+  \file_access
+
+  1.10.0 Function enhanced to work with SWMR functionality.
+
+  note: The function will not return an error if intent is NULL; it will
+  simply do nothing.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5F.c:1540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1540)
 
@@ -475,6 +901,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The `in` direction applies only to the H5AC_cache_config_t::version
+  field. All other fields are out parameters.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5F.c:1772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1772)
 
   Source: [H5Fpublic.h:1085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1085) · [H5Fpublic.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1110)
@@ -494,6 +930,20 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The hit rate stats can be reset either manually (via H5Freset_mdc_hit_rate_stats()), or
+  automatically. If the cache's adaptive resize code is enabled, the hit rate stats will be
+  reset once per epoch. If they are reset manually as well, the cache may behave oddly.
+
+  See the overview of the metadata cache in the special topics section of the user manual for
+  details on the metadata cache and its adaptive resize algorithms.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5F.c:1853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1853)
 
@@ -515,6 +965,26 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When an HDF5 file is opened in Read/Write mode, any metadata cache image will
+  be read and deleted from the file on the first metadata cache access (or, if
+  persistent free space managers are enabled, on the first file space
+  allocation / deallocation, or read of free space manager status, whichever
+  comes first).
+
+  Thus, if the file is opened Read/Write, H5Fget_mdc_image_info() should be called
+  immediately after file open and before any other operation. If H5Fget_mdc_image_info()
+  is called after the cache image is loaded, it will correctly report that no cache image
+  exists, as the image will have already been read and deleted from the file. In the Read Only
+  case, the function may be called at any time, as any cache image will not be deleted
+  from the file.
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5F.c:2567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2567)
 
   Source: [H5Fpublic.h:1697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1697) · [H5Fpublic.h:1727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1727)
@@ -534,6 +1004,35 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Due to the complexity of the cache, a trace/logging feature has been
+  created that can be used by HDF5 developers for debugging and performance
+  analysis. The functions that control this functionality will normally be
+  of use to a very limited number of developers outside of The HDF Group.
+  The functions have been documented to help users create logs that can
+  be sent with bug reports.
+
+  Control of the log functionality is straightforward. Logging is enabled
+  via the H5Pset_mdc_log_options() function, which will modify the file
+  access property list used to open or create a file. This function has
+  a flag that determines whether logging begins at file open or starts
+  in a paused state. Log messages can then be controlled via the
+  H5Fstart_mdc_logging() and H5Fstop_mdc_logging() functions.
+  H5Pget_mdc_log_options() can be used to examine a file access property
+  list, and H5Fget_mdc_logging_status() will return the current state of
+  the logging flags.
+
+  The log format is described in the \ref_rfc20140224 document.
+
+  note: Unlike H5Fstart_mdc_logging() and H5Fstop_mdc_logging(), this function can
+  be called on any open file identifier.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5F.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2364)
 
@@ -555,6 +1054,22 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the API call fails, the values returned via the pointer parameters are undefined.
+
+  If adaptive cache resizing is enabled, the cache maximum size and minimum clean size
+  may change at the end of each epoch. Current size and current number of entries can
+  change on each cache access.
+
+  Current size can exceed maximum size under certain conditions. See the overview of the
+  metadata cache in the special topics section of the user manual for a discussion of this.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5F.c:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1895)
 
   Source: [H5Fpublic.h:1158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1158) · [H5Fpublic.h:1190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1190)
@@ -574,6 +1089,80 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Fget_metadata_read_retry_info() retrieves information regarding the number
+  of read retries for metadata entries with checksum for the file `file_id.`
+  This information is reported in the H5F_retry_info_t struct defined in
+  H5Fpublic.h as follows:
+  this H5F_retry_info_t_snip
+  nbins is the number of bins for each `retries`[i] of metadata entry `i.`
+  It is calculated based on the current number of read attempts used in the
+  library and logarithmic base 10.
+
+  If read retries are incurred for a metadata entry `i`, the library will
+  allocate memory for \TText{retries[i] (nbins * sizeof(uint32_t)} and store
+  the collection of retries there. If there are no retries for a metadata entry
+  i, \TText{retries[i]} will be NULL. After a call to this routine, users should
+  free each \TText{retries[i]} that is non-NULL, otherwise resource leak will occur.
+
+  For the library default read attempts of 100 for SWMR access, nbins will be 2
+  as depicted below:
+  \TText{retries[i][0]} is the number of 1 to 9 read retries.
+  \TText{retries[i][1]} is the number of 10 to 99 read retries.
+  For the library default read attempts of 1 for non-SWMR access, `nbins` will
+  be 0 and each \TText{retries[i]} will be NULL.
+
+  The following table lists the 21 metadata entries of \TText{retries[]}:
+  <table>
+  <tr>
+  <th>Index for \TText{retries[]}</th>
+  <th>Metadata entries<sup>*</sup></th>
+  </tr>
+  <tr><td>0</td><td>Object header (version 2)</td></tr>
+  <tr><td>1</td><td>Object header chunk (version 2)</td></tr>
+  <tr><td>2</td><td>B-tree header (version 2)</td></tr>
+  <tr><td>3</td><td>B-tree internal node (version 2)</td></tr>
+  <tr><td>4</td><td>B-tree leaf node (version 2)</td></tr>
+  <tr><td>5</td><td>Fractal heap header</td></tr>
+  <tr><td>6</td><td>Fractal heap direct block (optional checksum)</td></tr>
+  <tr><td>7</td><td>Fractal heap indirect block</td></tr>
+  <tr><td>8</td><td>Free-space header</td></tr>
+  <tr><td>9</td><td>Free-space sections</td></tr>
+  <tr><td>10</td><td>Shared object header message table</td></tr>
+  <tr><td>11</td><td>Shared message record list</td></tr>
+  <tr><td>12</td><td>Extensive array header</td></tr>
+  <tr><td>13</td><td>Extensive array index block</td></tr>
+  <tr><td>14</td><td>Extensive array super block</td></tr>
+  <tr><td>15</td><td>Extensive array data block</td></tr>
+  <tr><td>16</td><td>Extensive array data block page</td></tr>
+  <tr><td>17</td><td>Fixed array super block</td></tr>
+  <tr><td>18</td><td>Fixed array data block</td></tr>
+  <tr><td>19</td><td>Fixed array data block page</td></tr>
+  <tr><td>20</td><td>File's superblock (version 2)</td></tr>
+  <tr><td colspan=2><sup>*</sup> All entries are of version 0 (zero) unless indicated
+  otherwise.</td></tr>
+  </table>
+
+  note: On a system that is not atomic, the library might possibly read inconsistent
+  metadata with checksum when performing single-writer/multiple-reader (SWMR)
+  operations for an HDF5 file. Upon encountering such situations, the library
+  will try reading the metadata again for a set number of times to attempt to
+  obtain consistent data.
+
+  The maximum number of read attempts used by the library
+  will be either the value set via H5Pset_metadata_read_attempts() or the library
+  default value when a value is not set.\n
+  When the current number of metadata read attempts used in the library is unable
+  to remedy the reading of inconsistent metadata on a system, the user can assess
+  the information obtained via this routine to derive a different maximum value. The information can also be helpful for debugging purposes to identify potential
+  issues with metadata flush dependencies and SWMR implementation in general.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5F.c:2104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2104)
 
@@ -595,6 +1184,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Upon successful return, `flag` will be set to `1` if file access is set
+  to atomic mode and `0` if file access is set to nonatomic mode.
+
+  see: \ref_cons_semantics
+
+  since: 1.8.9
+
+  </details>
+
   **C implementation:** [H5Fmpi.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fmpi.c&lang=en#line-320)
 
   Source: [H5Fpublic.h:1849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1849) · [H5Fpublic.h:1871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1871)
@@ -615,6 +1216,22 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Up to `size` characters of the file name are returned in `name`;
+  additional characters, if any, are not returned to the user
+  application.
+
+  \details_namelen{file,H5Fget_name}
+
+  If an error occurs, the buffer pointed to by `name` is unchanged
+  and the function returns a negative value.
+
+  since: 1.6.3
+
+  </details>
 
   **C implementation:** [H5F.c:1999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1999)
 
@@ -643,6 +1260,38 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To retrieve a count of open identifiers for open objects in all
+  HDF5 application files that are currently open, as well as transient
+  datatype objects that are not associated with any file, pass the value
+  #H5F_OBJ_ALL in `file_id.`
+
+  The types of objects to be counted are specified in types as
+  follows:
+  \obj_types
+
+  Multiple object types can be combined with the
+  logical `OR` operator (|). For example, the expression
+  (#H5F_OBJ_DATASET|#H5F_OBJ_GROUP) would call for datasets and
+  groups.
+
+  1.6.8, 1.8.2 Function return type changed to `ssize_t.`
+  1.6.5 #H5F_OBJ_LOCAL has been added as a qualifier on the types
+  of objects to be counted. #H5F_OBJ_LOCAL restricts the
+  search to objects opened through current file identifier.
+
+  -------------------------------------------------------------------------
+  Function:    H5Fget_obj_count
+
+  Purpose:     Public function returning the number of opened object IDs
+  (files, datasets, groups and datatypes) in the same file.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5F.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-216)
 
   Source: [H5F.c:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L203) · [H5Fpublic.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L796)
@@ -664,6 +1313,29 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To retrieve identifiers for open objects in all HDF5 application
+  files that are currently open, pass the value #H5F_OBJ_ALL in
+  file_id.
+
+  The types of object identifiers to be retrieved are specified in
+  types using the codes listed for the same parameter in
+  H5Fget_obj_count().
+
+  To retrieve a count of open objects, use the H5Fget_obj_count()
+  function. This count can be used to set the `max_objs` parameter.
+
+  1.8.2 Function return type changed to `ssize_t` and \p
+  max_objs parameter datatype changed to `size_t.`
+  1.6.8 Function return type changed to `ssize_t` and \p
+  max_objs parameter datatype changed to `size_t.`
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5F.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-333)
 
   Source: [H5Fpublic.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L834) · [H5Fpublic.h:872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L872)
@@ -684,6 +1356,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5F.c:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2519)
 
   Source: [H5Fpublic.h:1668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1668) · [H5Fpublic.h:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1695)
@@ -703,6 +1382,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  FAMILY driver and H5Pset_multi_type() for the `MULTI` driver
+
+  note: For most drivers, the value of `fapl_id` will be #H5P_DEFAULT. For
+  the `FAMILY` or `MULTI` drivers, this value should be defined
+  through the property list functions: H5Pset_family_offset() for the
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5F.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-422)
 
@@ -727,6 +1418,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Fincrement_filesize
+
+  Purpose:     Set the EOA for the file to the maximum of (EOA, EOF) + increment
+
+  since: 1.10.2
+
+  </details>
 
   **C implementation:** [H5F.c:2646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2646)
 
@@ -753,6 +1456,23 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \unicode_filename_note
+
+  -------------------------------------------------------------------------
+  Function:    H5Fis_accessible
+
+  Purpose:     Check if the file can be opened with the given fapl.
+
+  note: The H5Fis_accessible() function enables files to be checked with a
+  given file access property list, unlike H5Fis_hdf5(), which only uses
+  the default file driver when opening a file.
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5F.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-464)
 
   Source: [H5F.c:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L453) · [H5Fpublic.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L266)
@@ -777,6 +1497,25 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fis_hdf5(input_file_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \unicode_filename_note
+
+  -------------------------------------------------------------------------
+  Function:    H5Fis_hdf5
+
+  Purpose:     Check the file signature to detect an HDF5 file.
+
+  Bugs:        This function is not robust: it only uses the default file
+  driver when attempting to open the file when in fact it
+  should use all known file drivers.
+
+  since: 1.0.0
+  deprecated: 1.12.0 Deprecated in favor of the function H5Fis_accessible()
+
+  </details>
+
   **C implementation:** [H5Fdeprec.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fdeprec.c&lang=en#line-144)
 
   Source: [H5Fdeprec.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fdeprec.c#L130) · [H5Fpublic.h:1983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1983)
@@ -800,6 +1539,26 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Example
+  H5F_examples.c mount
+
+  -------------------------------------------------------------------------
+  Function:    H5Fmount
+
+  Purpose:     Mount file CHILD_ID onto the group specified by LOC_ID and
+  NAME using mount properties PLIST_ID.
+
+  note: To date, no file mount properties have been defined in HDF5. The
+  proper value to pass for `plist` is #H5P_DEFAULT, indicating the
+  default file mount property list.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5F.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1183)
 
@@ -827,6 +1586,93 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that H5Fopen() does not create a file if it does not already
+  exist; see H5Fcreate().
+
+  The `filename` parameter specifies the name of the file to be
+  opened.
+
+  The `fapl_id` parameter specifies the file access property list.
+  The use of #H5P_DEFAULT specifies that default I/O access properties
+  are to be used.
+
+  The `flags` parameter specifies whether the file will be opened in
+  read-write or read-only mode, #H5F_ACC_RDWR or #H5F_ACC_RDONLY,
+  respectively. More complex behaviors of file access are controlled
+  through the file-access property list.
+
+  The return value is a file identifier for the open file; this file
+  identifier should be closed by calling H5Fclose() when it is no
+  longer needed.
+
+  Example
+  H5F_examples.c open
+
+  \unicode_filename_note
+
+  1.10.0 The #H5F_ACC_SWMR_WRITE and #H5F_ACC_SWMR_READ flags were added.
+
+  -------------------------------------------------------------------------
+  Function:    H5Fopen
+
+  Purpose:     This is the primary function for accessing existing HDF5
+  files.  The FLAGS argument determines whether writing to an
+  existing file will be allowed or not.  All flags may be
+  combined with the bit-wise OR operator (`|') to change the
+  behavior of the file open call.  The more complex behaviors
+  of a file's access are controlled through the file-access
+  property list.
+
+  See Also:    H5Fpublic.h for a list of possible values for FLAGS.
+
+  note: #H5F_ACC_RDWR and #H5F_ACC_RDONLY are mutually exclusive; use
+  exactly one.
+  attention: \Bold{Special cases — Multiple opens:} A file can often be opened
+  with a new H5Fopen() call without closing an already-open
+  identifier established in a previous H5Fopen() or H5Fcreate()
+  call. Each such H5Fopen() call will return a unique identifier
+  and the file can be accessed through any of these identifiers as
+  long as the identifier remains valid.
+
+  In such multiply-opened
+  cases, the open calls must use the same flags argument and the
+  file access property lists must use the same file close degree
+  property setting (see the external link discussion below and
+  H5Pset_fclose_degree()).\n
+  In some cases, such as files on a local Unix file system, the
+  HDF5 library can detect that a file is multiply opened and will
+  maintain coherent access among the file identifiers.\n
+  But in many other cases, such as parallel file systems or
+  networked file systems, it is not always possible to detect
+  multiple opens of the same physical file.
+
+  In such cases, HDF5
+  will treat the file identifiers as though they are accessing
+  different files and will be unable to maintain coherent access. Errors are likely to result in these cases. While unlikely, the
+  HDF5 library may not be able to detect, and thus report,
+  such errors.\n
+  It is generally recommended that applications avoid multiple
+  opens of the same file.
+
+  attention: \Bold{Special restriction on multiple opens of a file first
+  opened by means of an external link:} When an external link is
+  followed, the external file is always opened with the weak file
+  close degree property setting, #H5F_CLOSE_WEAK (see
+  H5Lcreate_external() and H5Pset_fclose_degree()). If the file is
+  reopened with H5Fopen while it remains held open from such an
+  external link call, the file access property list used in the
+  open call must include the file close degree setting
+  #H5F_CLOSE_WEAK or the open will fail.
+
+  since: 1.0.0
+
+  see: H5Fclose()
+
+  </details>
+
   **C implementation:** [H5F.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-812)
 
   Source: [H5F.c:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L792) · [H5Fpublic.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L396)
@@ -849,6 +1695,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Fopen
+
+  See Also:    H5Fpublic.h for a list of possible values for FLAGS.
+
+  </details>
 
   **C implementation:** [H5F.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-848)
 
@@ -876,6 +1731,30 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Freopen(input_file_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The new file identifier should be closed by calling H5Fclose() when
+  it is no longer needed.
+
+  file_id then use H5Freopen() on `file_id` to reopen it.
+
+  -------------------------------------------------------------------------
+  Function:    H5Freopen
+
+  Purpose:     Reopen a file.  The new file handle which is returned points
+  to the same file as the specified file handle.  Both handles
+  share caches and other information.  The only difference
+  between the handles is that the new handle is not mounted
+  anywhere and no files are mounted on it.
+
+  note: Note that there is no circumstance under which H5Freopen() can
+  actually open a closed file; the file must already be open and have an
+  active `file_id.` E.g., one cannot close a file with H5Fclose() on
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5F.c:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1440)
 
   Source: [H5F.c:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1424) · [H5Fpublic.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L512)
@@ -898,6 +1777,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Freopen
+
+  See Also:    H5Fpublic.h for a list of possible values for FLAGS.
+
+  </details>
 
   **C implementation:** [H5F.c:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1477)
 
@@ -933,6 +1821,37 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the adaptive cache resizing code is enabled, the hit rate statistics are reset at the beginning
+  of each epoch. This API call allows you to do the same thing from your program.
+
+  The adaptive cache resizing code may behave oddly if you use this call when adaptive cache resizing
+  is enabled. However, the call should be useful if you choose to control metadata cache size from your
+  program.
+
+  See `TNMDC` for details about the metadata cache and the adaptive cache resizing
+  algorithms. If you have not read, understood, and thought about the material covered in that
+  documentation,
+  you should not be using this API call.
+
+  -------------------------------------------------------------------------
+  Function:    H5Freset_mdc_hit_rate_stats
+
+  Purpose:     Reset the hit rate statistic whose current value can
+  be obtained via the H5Fget_mdc_hit_rate() call.  Note
+  that this statistic will also be reset once per epoch
+  by the automatic cache resize code if it is enabled.
+
+  It is probably a bad idea to call this function unless
+  you are controlling cache size from your program instead
+  of using our cache size control code.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5F.c:1947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1947)
 
   Source: [H5F.c:1930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1930) · [H5Fpublic.h:1192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1192)
@@ -955,6 +1874,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Resets statistics for the page buffer layer.
+
+  </details>
+
   **C implementation:** [H5F.c:2485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2485)
 
   Source: [H5F.c:2475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2475) · [H5Fpublic.h:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1652)
@@ -965,7 +1891,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
 - [`document\hdf5\H5Fset_dset_no_attrs_hint`](../../docs/core_catalog/bindings/document.lm2#L52200)
 
-  H5Fset_dset_no_attrs_hint() sets the no dataset attributes hint setting for the file specified by the file identifier `file_id.` If the boolean flag `minimize` is set to `true`, then the library will create minimized dataset object headers in the file. {All} files that refer to the same file-on-disk will be affected by the most recent setting, regardless of the file identifier/handle (e.g., as returned by H5Fopen()). By setting the minimize flag to `true`, the library expects that no attributes will be added to the dataset - attributes can be added, but they are appended with a continuation message, which can reduce performance.
+  H5Fset_dset_no_attrs_hint() sets the no dataset attributes hint setting for the file specified by the file identifier `file_id.` If the boolean flag `minimize` is set to `true`, then the library will create minimized dataset object headers in the file. {All} files that refer to the same file-on-disk will be affected by the most recent setting, regardless of the file identifier/handle (e.g., as returned by H5Fopen()).
 
   **Result:** \herr_t
 
@@ -978,6 +1904,25 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Fset_dset_no_attrs_hint() sets the no dataset attributes hint setting for the file specified by the file identifier `file_id.` If the boolean flag `minimize` is set to `true`, then the library will create minimized dataset object headers in the file. {All} files that refer to the same file-on-disk will be affected by the most recent setting, regardless of the file identifier/handle (e.g., as returned by H5Fopen()). By setting the minimize flag to `true`, the library expects that no attributes will be added to the dataset - attributes can be added, but they are appended with a continuation message, which can reduce performance.
+
+  -------------------------------------------------------------------------
+  Function:    H5Fset_dset_no_attrs_hint
+
+  Purpose:     Set the file-level setting to create minimized dataset object
+  headers.
+
+  attention: This setting interacts with H5Pset_dset_no_attrs_hint(): if
+  either is set to `true`, then the created dataset's object header
+  will be minimized.
+
+  since: 1.10.5
+
+  </details>
 
   **C implementation:** [H5F.c:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2722)
 
@@ -1003,6 +1948,39 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Enable switching between latest or non-latest format while
+  a file is open.
+  This is deprecated starting release 1.10.2 and is modified
+  to call the private H5F_set_libver_bounds() to set the
+  bounds.
+
+  Before release 1.10.2, the library supports only two
+  combinations of low/high bounds:
+  (earliest, latest)
+  (latest, latest)
+  Thus, this public routine does the job in switching
+  between the two combinations listed above.
+
+  Starting release 1.10.2, we add v18 to the enumerated
+  define H5F_libver_t and the library supports five combinations
+  as below:
+  (earliest, v18)
+  (earliest, v10)
+  (v18, v18)
+  (v18, v10)
+  (v10, v10)
+  So we introduce the new public routine H5Fset_libver_bounds()
+  in place of H5Fset_latest_format().
+  See also RFC: Setting Bounds for Object Creation in HDF5 1.10.0.
+
+  since: 1.10.1
+  deprecated: 1.10.2 Deprecated in favor of the function H5Fset_libver_bounds()
+
+  </details>
+
   **C implementation:** [H5Fdeprec.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fdeprec.c&lang=en#line-206)
 
   Source: [H5Fdeprec.c:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fdeprec.c#L173) · [H5Fpublic.h:1968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1968)
@@ -1027,6 +2005,27 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For the parameters `low` and `high`, see the description for
+  H5Pset_libver_bounds().
+
+  Example
+  H5F_examples.c libver_bounds
+
+  -------------------------------------------------------------------------
+  Function:    H5Fset_libver_bounds
+
+  Purpose:     Set to a different low and high bounds while a file is open.
+  This public routine is introduced in place of
+  H5Fset_latest_format() starting release 1.10.2.
+  See explanation for H5Fset_latest_format() in H5Fdeprec.c.
+
+  since: 1.10.2
+
+  </details>
+
   **C implementation:** [H5F.c:2404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2404)
 
   Source: [H5F.c:2391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2391) · [H5Fpublic.h:1488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1488)
@@ -1050,6 +2049,20 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Fset_mdc_config
+
+  Purpose:     Sets the current metadata cache automatic resize
+  configuration, using the contents of the instance of
+  H5AC_cache_config_t pointed to by config_ptr.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5F.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1814)
 
@@ -1076,6 +2089,57 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Fset_mpi_atomicity() sets MPI consistency semantics for data access to the file,
+  file_id.
+
+  If `flag` is set to `1`, all file access operations will appear atomic, guaranteeing
+  sequential consistency. If `flag` is set to `0`, enforcement of atomic file access
+  will be turned off.
+
+  H5Fset_mpi_atomicity() is a collective function and all participating processes must
+  pass the same values for `file_id` and `flag.`
+
+  This function is available only when the HDF5 library is configured with parallel support
+  (\TText{HDF5_ENABLE_PARALLEL}). It is useful only when used with the #H5FD_MPIO driver
+  (see H5Pset_fapl_mpio()).
+
+  H5Fset_mpi_atomicity() calls \TText{MPI_File_set_atomicity} underneath and is not supported
+  if the execution platform does not support \TText{MPI_File_set_atomicity}. When it is
+  supported and used, the performance of data access operations may drop significantly.
+
+  In certain scenarios, even when \TText{MPI_File_set_atomicity} is supported, setting
+  atomicity with H5Fset_mpi_atomicity() and `flag` set to 1 does not always yield
+  strictly atomic updates. For example, some H5Dwrite() calls translate to multiple
+  {MPI_File_write_at} calls. This happens in all cases where the high-level file
+  access routine translates to multiple lower level file access routines.
+  The following scenarios will raise this issue:
+  Non-contiguous file access using independent I/O
+  Partial collective I/O using chunked access
+  Collective I/O using filters or when data conversion is required
+
+  This issue arises because MPI atomicity is a matter of MPI file access operations rather
+  than HDF5 access operations. But the user is normally seeking atomicity at the HDF5 level.
+  To accomplish this, the application must set a barrier after a write, H5Dwrite(), but before
+  the next read, H5Dread(), in addition to calling H5Fset_mpi_atomicity().The barrier will
+  guarantee that all underlying write operations execute atomically before the read
+  operations starts. This ensures additional ordering semantics and will normally produce
+  the desired behavior.
+
+  -------------------------------------------------------------------------
+  Function:    H5Fset_mpi_atomicity
+
+  Purpose:     Sets the atomicity mode
+
+  attention:
+  see: \ref_cons_semantics
+
+  since: 1.8.9
+
+  </details>
+
   **C implementation:** [H5Fmpi.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Fmpi.c&lang=en#line-250)
 
   Source: [H5Fmpi.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fmpi.c#L239) · [H5Fpublic.h:1784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1784)
@@ -1098,6 +2162,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Start metadata cache logging operations for a file.
+  - Logging must have been set up via the fapl.
+
+  </details>
+
   **C implementation:** [H5F.c:2292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2292)
 
   Source: [H5F.c:2281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L2281) · [H5Fpublic.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L1514)
@@ -1108,7 +2180,7 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
 - [`document\hdf5\H5Fstart_swmr_write`](../../docs/core_catalog/bindings/document.lm2#L42040)
 
-  Check that the file is opened with write access (#H5F_ACC_RDWR). Check that the file is opened with the latest library format to ensure data structures with check-summed metadata are used. Check that the file is not already marked in SWMR writing mode. Enable reading retries for check-summed metadata to remedy possible checksum failures from reading inconsistent metadata on a system that is not atomic. Turn off usage of the library's accumulator to avoid possible ordering problem on a system that is not atomic. Perform a flush of the file's data buffers and metadata to set a consistent state for starting SWMR write operations.
+  Check that the file is opened with write access (#H5F_ACC_RDWR).
 
   **Result:** Success:    Non-negative
   Failure:    Negative
@@ -1119,6 +2191,50 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check that the file is opened with write access (#H5F_ACC_RDWR). Check that the file is opened with the latest library format to ensure data structures with check-summed metadata are used. Check that the file is not already marked in SWMR writing mode. Enable reading retries for check-summed metadata to remedy possible checksum failures from reading inconsistent metadata on a system that is not atomic. Turn off usage of the library's accumulator to avoid possible ordering problem on a system that is not atomic. Perform a flush of the file's data buffers and metadata to set a consistent state for starting SWMR write operations.
+
+  Library objects are groups, datasets, and committed datatypes. For
+  the current implementation, groups and datasets can remain open when
+  activating SWMR writing mode, but not committed datatypes. Attributes
+  attached to objects cannot remain open either.
+
+  -------------------------------------------------------------------------
+  Function:    H5Fstart_swmr_write
+
+  Purpose:     To enable SWMR writing mode for the file
+
+  1) Refresh opened objects: part 1
+  2) Flush & reset accumulator
+  3) Mark the file in SWMR writing mode
+  4) Set metadata read attempts and retries info
+  5) Disable accumulator
+  6) Evict all cache entries except the superblock
+  7) Refresh opened objects (part 2)
+  8) Unlock the file
+
+  Pre-conditions:
+
+  1) The file being opened has v3 superblock
+  2) The file is opened with H5F_ACC_RDWR
+  3) The file is not already marked for SWMR writing
+  4) Current implementation for opened objects:
+  --only allow datasets and groups without attributes
+  --disallow named datatype with/without attributes
+  --disallow opened attributes attached to objects
+
+  NOTE:        Currently, only opened groups and datasets are allowed
+  when enabling SWMR via H5Fstart_swmr_write().
+  Will later implement a different approach--
+  set up flush dependency/proxy even for file opened without
+  SWMR to resolve issues with opened objects.
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5F.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2253)
 
@@ -1141,6 +2257,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Stop metadata cache logging operations for a file.
+  - Does not close the log file.
+  - Logging must have been set up via the fapl.
+
+  </details>
 
   **C implementation:** [H5F.c:2328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-2328)
 
@@ -1166,6 +2291,31 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5Funmount(input_loc_id input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The mount point can be either the group in the parent or the root
+  group of the mounted file (both groups have the same name). If the
+  mount point was opened before the mount then it is the group in the
+  parent; if it was opened after the mount then it is the root group
+  of the child.
+
+  -------------------------------------------------------------------------
+  Function:    H5Funmount
+
+  Purpose:     Given a mount point, disassociate the mount point's file
+  from the file mounted there. Do not close either file.
+
+  The mount point can either be the group in the parent or the
+  root group of the mounted file (both groups have the same
+  name). If the mount point was opened before the mount then
+  it's the group in the parent, but if it was opened after the
+  mount then it's the root group of the child.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5F.c:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1301)
 
   Source: [H5F.c:1284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5F.c#L1284) · [H5Fpublic.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Fpublic.h#L929)
@@ -1189,6 +2339,51 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5free_memory(input_mem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Tget_member_name() provides an example of memory allocation on
+  behalf of the caller: The function returns a buffer containing the
+  name of a compound datatype member. It is the caller's
+  responsibility to eventually free that buffer with H5free_memory().
+
+  -------------------------------------------------------------------------
+  Function:    H5free_memory
+
+  Purpose:        Frees memory allocated by the library that it is the user's
+  responsibility to free.  Ensures that the same library
+  that was used to allocate the memory frees it.  Passing
+  NULL pointers is allowed.
+
+  This function is thread-safe and does not take the API
+  lock.
+
+  note: This function does not take the global thread lock and may be executed
+  concurrently.
+
+  attention: It is especially important to use this function to free memory
+  allocated by the library on Windows. The C standard library is
+  implemented in dynamic link libraries (DLLs) known as the C
+  run-time (CRT). Each version of Visual Studio comes with two CRT
+  DLLs (debug and release) and allocating and freeing across DLL
+  boundaries can cause resource leaks and subtle bugs due to heap
+  corruption.\n
+  Only use this function to free memory allocated by the HDF5
+  Library.
+
+  It will generally not be safe to use this function to
+  free memory allocated by any other means.\n
+  Even when using this function, it is still best to ensure that
+  all components of a C application are built with the same version
+  of Visual Studio and build (debug or release) and thus linked
+  against the same CRT.
+
+  see: H5allocate_memory(), H5resize_memory()
+
+  since: 1.8.13
+
+  </details>
 
   **C implementation:** [H5.c:1236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1236)
 
@@ -1223,6 +2418,38 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Allocates SIZE bytes of memory from the FILE. The memory will
+  be used according to the allocation class TYPE. First we try
+  to satisfy the request from one of the free lists, according
+  to the free list map provided by the driver. The free list
+  array has one entry for each request type and the value of
+  that array element can be one of four possibilities:
+
+  It can be the constant H5FD_MEM_DEFAULT (or zero) which
+  indicates that the identity mapping is used. In other
+  words, the request type maps to its own free list.
+
+  It can be the request type itself, which has the same
+  effect as the H5FD_MEM_DEFAULT value above.
+
+  It can be the ID for another request type, which
+  indicates that the free list for the specified type
+  should be used instead.
+
+  It can be the constant H5FD_MEM_NOLIST which means that
+  no free list should be used for this type of request.
+
+  If the request cannot be satisfied from a free list then
+  either the driver's 'alloc' callback is invoked (if one was
+  supplied) or the end-of-address marker is extended. The
+  'alloc' callback is always called with the same arguments as
+  the H5FDalloc().
+
+  </details>
+
   **C implementation:** [H5FD.c:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1277)
 
   Source: [H5FD.c:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1240) · [H5FDdevelop.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L378)
@@ -1244,6 +2471,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDclose(input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Closes the file by calling the driver 'close' callback, which
+  should free all driver-private data and free the file struct.
+  Note that the public part of the file struct (the H5FD_t part)
+  will be all zero during the driver close callback like during
+  the 'open' callback.
+
+  </details>
 
   **C implementation:** [H5FD.c:1023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1023)
 
@@ -1275,6 +2513,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDcmp(input_f1 input_f2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Compare the keys of two files using the file driver callback
+  if the files belong to the same driver, otherwise sort the
+  files by driver class pointer value.
+
+  </details>
+
   **C implementation:** [H5FD.c:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1106)
 
   Source: [H5FD.c:1086](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1086) · [H5FDdevelop.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L376)
@@ -1296,6 +2543,22 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Perform a CTL operation.
+
+  The desired operation is specified by the op_code
+  parameter.
+
+  The flags parameter controls management of op_codes that
+  are unknown to the callback
+
+  The input and output parameters allow op_code specific
+  input and output
+
+  </details>
 
   **C implementation:** [H5FD.c:2722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2722)
 
@@ -1319,6 +2582,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Deletes a file
+
+  </details>
+
   **C implementation:** [H5FD.c:3022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-3022)
 
   Source: [H5FD.c:3012](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L3012) · [H5FDdevelop.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L414)
@@ -1338,6 +2608,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The flags obtained here are just those of the base driver and
+  do not take any configuration options (e.g., set via a fapl
+  call) into consideration.
+
+  since: 1.10.2
+
+  </details>
 
   **C implementation:** [H5FD.c:2991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2991)
 
@@ -1361,6 +2642,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Notify driver to flush all cached data.  If the driver has no
+  flush method then nothing happens.
+
+  </details>
+
   **C implementation:** [H5FD.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2434)
 
   Source: [H5FD.c:2423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2423) · [H5FDdevelop.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L410)
@@ -1382,6 +2671,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Frees format addresses starting with ADDR and continuing for
+  SIZE bytes in the file FILE. The type of space being freed is
+  specified by TYPE, which is mapped to a free list as
+  described for the H5FDalloc() function above.  If the request
+  doesn't map to a free list then either the application 'free'
+  callback is invoked (if defined) or the memory is leaked.
+
+  </details>
 
   **C implementation:** [H5FD.c:1326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1326)
 
@@ -1406,6 +2707,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDget_eoa(input_file input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Returns the address of the first byte after the last
+  allocated memory in the file.
+
+  </details>
+
   **C implementation:** [H5FD.c:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1368)
 
   Source: [H5FD.c:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L1356) · [H5FDdevelop.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L380)
@@ -1429,6 +2738,23 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDget_eof(input_file input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Returns the end-of-file address, which is the greater of the
+  end-of-format address and the actual EOF marker. This
+  function is called after an existing file is opened in order
+  for the library to learn the true size of the underlying file
+  and to determine whether the hdf5 data has been truncated.
+
+  It is also used when a file is first opened to learn whether
+  the file is empty or not.
+
+  It is permissible for the driver to return the maximum address
+  for the file size if the file is not empty.
+
+  </details>
 
   **C implementation:** [H5FD.c:1462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1462)
 
@@ -1470,6 +2796,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Tests whether a VFD class has been registered or not
+  according to a supplied driver name.
+
+  </details>
+
   **C implementation:** [H5FD.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-435)
 
   Source: [H5FD.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L422) · [H5FDdevelop.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L371)
@@ -1494,6 +2828,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Tests whether a VFD class has been registered or not
+  according to a supplied driver value (ID).
+
+  </details>
+
   **C implementation:** [H5FD.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-462)
 
   Source: [H5FD.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L449) · [H5FDdevelop.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L372)
@@ -1515,6 +2857,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDlock(input_file input_rw)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Set a file lock
+
+  </details>
 
   **C implementation:** [H5FD.c:2581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2581)
 
@@ -1548,6 +2897,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5FDonion.c:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDonion.c&lang=en#line-1651)
 
   Source: [H5FDonion.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDonion.h#L163) · [H5FDonion.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDonion.h#L182)
@@ -1571,6 +2927,52 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Opens a file named NAME for the type(s) of access described
+  by the bit vector FLAGS according to a file access property
+  list FAPL_ID (which may be the constant H5P_DEFAULT). The
+  file should expect to handle format addresses in the range [0,
+  MAXADDR] (if MAXADDR is the undefined address then the caller
+  doesn't care about the address range).
+
+  Possible values for the FLAGS bits are:
+
+  H5F_ACC_RDWR:   Open the file for read and write access. If
+  this bit is not set then open the file for
+  read only access. It is permissible to open a
+  file for read and write access when only read
+  access is requested by the library (the
+  library will never attempt to write to a file
+  which it opened with only read access).
+
+  H5F_ACC_CREATE: Create the file if it doesn't already exist.
+  However, see H5F_ACC_EXCL below.
+
+  H5F_ACC_TRUNC:  Truncate the file if it already exists. This
+  is equivalent to deleting the file and then
+  creating a new empty file.
+
+  H5F_ACC_EXCL:   When used with H5F_ACC_CREATE, if the file
+  already exists then the open should fail.
+  Note that this is unsupported/broken with
+  some file drivers (e.g., sec2 across nfs) and
+  will contain a race condition when used to
+  perform file locking.
+
+  The MAXADDR is the maximum address which will be requested by
+  the library during an allocation operation. Usually this is
+  the same value as the MAXADDR field of the class structure,
+  but it can be smaller if the driver is being used under some
+  other driver.
+
+  Note that when the driver 'open' callback gets control that
+  the public part of the file struct (the H5FD_t part) will be
+  incomplete and will be filled in after that callback returns.
+
+  </details>
 
   **C implementation:** [H5FD.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-848)
 
@@ -1631,6 +3033,37 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Perform count reads from the specified file at the
+  locations selected in the dataspaces in the file_spaces
+  array, with each of those dataspaces starting at the file
+  address specified by the corresponding element of the
+  offsets array, and with the size of each element in the
+  dataspace specified by the corresponding element of the
+  element_sizes array.  The memory type provided by type is
+  the same for all selections.  Data read is returned in
+  the locations selected in the dataspaces in the
+  mem_spaces array, within the buffers provided in the
+  corresponding elements of the bufs array.
+
+  If i > 0 and element_sizes[i] == 0, presume
+  element_sizes[n] = element_sizes[i-1] for all n >= i and
+  < count.
+
+  Note:
+  It will skip selection and vector read calls whether the underlying
+  VFD supports selection and vector reads or not.
+
+  It will translate the selection read to a series of
+  scalar read calls.
+
+  All reads are done according to the data transfer property
+  list dxpl_id (which may be the constant H5P_DEFAULT).
+
+  </details>
 
   **C implementation:** [H5FD.c:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2273)
 
@@ -1706,6 +3139,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDregister(input_cls)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Registers a new file driver as a member of the virtual file
+  driver class.  Certain fields of the class struct are
+  required and that is checked here so it doesn't have to be
+  checked every time the field is accessed.
+
+  </details>
+
   **C implementation:** [H5FD.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-334)
 
   Source: [H5FD.c:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L317) · [H5FDdevelop.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L370)
@@ -1728,6 +3171,24 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:	Set the end-of-address marker for the file. The ADDR is the
+  address of the first byte past the last allocated byte of the
+  file. This function is called from two places:
+
+  It is called after an existing file is opened in order to
+  "allocate" enough space to read the superblock and then
+  to "allocate" the entire hdf5 file based on the contents
+  of the superblock.
+
+  It is called during file memory allocation if the
+  allocation request cannot be satisfied from the free list
+  and the driver didn't supply an allocation callback.
+
+  </details>
 
   **C implementation:** [H5FD.c:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1415)
 
@@ -1758,6 +3219,47 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function returns an array of subfile names corresponding to the physical files
+  stored on the file system. Each MPI rank may be responsible for different subfiles,
+  and this function provides visibility into which subfiles are associated with the
+  calling rank.
+
+  **Typical use cases include:**
+  - **File management**: Understanding the physical storage layout for backup and archival
+  - **Performance analysis**: Identifying subfile distribution patterns
+  - **File fusion**: Providing subfile lists to tools like h5fuse for recombining files
+  - **Debugging**: Troubleshooting subfiling configuration and I/O patterns
+  - **Storage optimization**: Analyzing subfile sizes and distribution
+
+  **Memory management**: The caller must call H5free_memory() on each string in the
+  filenames array, and then call H5free_memory() on the `filenames` array itself:
+
+  **VFD requirement**: This function only works with files that use the subfiling VFD.
+  Calling it on files using other VFDs will result in an error. This function will not
+  be accessible if support for the subfiling VFD is unavailable or disabled.
+
+  **MPI context**: The function returns subfiles associated with the calling MPI rank.
+  Different ranks may receive different subfile lists depending on the subfiling
+  configuration and I/O concentrator (IOC) assignment.
+
+  Example
+
+  note:
+  note:
+  note:
+  note:
+  warning:
+  see: H5Pset_fapl_subfiling()
+  see: H5Pget_fapl_subfiling()
+  see: H5free_memory()
+
+  since: 2.0.0
+
+  </details>
+
   **C implementation:** [H5FDsubfiling.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDsubfiling%2FH5FDsubfiling.c&lang=en#line-568)
 
   Source: [H5FDsubfiling.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDsubfiling.h#L420) · [H5FDsubfiling.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDsubfiling/H5FDsubfiling.h#L515)
@@ -1779,6 +3281,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Notify driver to truncate the file back to the allocated size.
+
+  </details>
 
   **C implementation:** [H5FD.c:2508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2508)
 
@@ -1802,6 +3311,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDunlock(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Remove a file lock
+
+  </details>
+
   **C implementation:** [H5FD.c:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2647)
 
   Source: [H5FD.c:2637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2637) · [H5FDdevelop.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L413)
@@ -1824,6 +3340,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDunregister(input_driver_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Removes a driver ID from the library. This in no way affects
+  file access property lists which have been defined to use
+  this driver or files which are already opened under this
+  driver.
+
+  </details>
+
   **C implementation:** [H5FD.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-489)
 
   Source: [H5FD.c:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L476) · [H5FDdevelop.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L373)
@@ -1845,6 +3371,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Writes SIZE bytes to FILE beginning at address ADDR according
+  to the data transfer property list DXPL_ID (which may be the
+  constant H5P_DEFAULT). The bytes to be written come from the
+  buffer BUF.
+
+  </details>
 
   **C implementation:** [H5FD.c:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1663)
 
@@ -1872,6 +3408,37 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Perform count writes to the specified file at the
+  locations selected in the dataspaces in the file_spaces
+  array, with each of those dataspaces starting at the file
+  address specified by the corresponding element of the
+  offsets array, and with the size of each element in the
+  dataspace specified by the corresponding element of the
+  element_sizes array.  The memory type provided by type is
+  the same for all selections.  Data write is from
+  the locations selected in the dataspaces in the
+  mem_spaces array, within the buffers provided in the
+  corresponding elements of the bufs array.
+
+  If i > 0 and element_sizes[i] == 0, presume
+  element_sizes[n] = element_sizes[i-1] for all n >= i and
+  < count.
+
+  Note:
+  It will skip selection and vector write calls whether the underlying
+  VFD supports selection and vector writes or not.
+
+  It will translate the selection write to a series of
+  scalar write calls.
+
+  All writes are done according to the data transfer property
+  list dxpl_id (which may be the constant H5P_DEFAULT).
+
+  </details>
+
   **C implementation:** [H5FD.c:2367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2367)
 
   Source: [H5FD.c:2328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2328) · [H5FDdevelop.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L407)
@@ -1897,6 +3464,36 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Perform count writes to the specified file at the
+  locations selected in the dataspaces in the file_spaces
+  array, with each of those dataspaces starting at the file
+  address specified by the corresponding element of the
+  offsets array, and with the size of each element in the
+  dataspace specified by the corresponding element of the
+  element_sizes array.  The memory type provided by type is
+  the same for all selections.  Data write is from
+  the locations selected in the dataspaces in the
+  mem_spaces array, within the buffers provided in the
+  corresponding elements of the bufs array.
+
+  If i > 0 and element_sizes[i] == 0, presume
+  element_sizes[n] = element_sizes[i-1] for all n >= i and
+  < count.
+
+  If the underlying VFD supports selection writes, pass the
+  call through directly.
+
+  If it doesn't, convert the selection write into a sequence
+  of individual writes.
+
+  All writes are done according to the data transfer property
+  list dxpl_id (which may be the constant H5P_DEFAULT).
+
+  </details>
 
   **C implementation:** [H5FD.c:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1979)
 
@@ -1940,6 +3537,38 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Perform count writes to the specified file at the
+  locations selected in the dataspaces in the file_spaces
+  array, with each of those dataspaces starting at the file
+  address specified by the corresponding element of the
+  offsets array, and with the size of each element in the
+  dataspace specified by the corresponding element of the
+  element_sizes array.  The memory type provided by type is
+  the same for all selections.  Data write is from
+  the locations selected in the dataspaces in the
+  mem_spaces array, within the buffers provided in the
+  corresponding elements of the bufs array.
+
+  If i > 0 and element_sizes[i] == 0, presume
+  element_sizes[n] = element_sizes[i-1] for all n >= i and
+  < count.
+
+  Note:
+  It will skip selection write call whether the underlying VFD
+  supports selection writes or not.
+
+  It will translate the selection write to a vector write call
+  if vector writes are supported, or a series of scalar write
+  calls otherwise.
+
+  All writes are done according to the data transfer property
+  list dxpl_id (which may be the constant H5P_DEFAULT).
+
+  </details>
+
   **C implementation:** [H5FD.c:2176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2176)
 
   Source: [H5FD.c:2136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FD.c#L2136) · [H5FDdevelop.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5FDdevelop.h#L401)
@@ -1963,6 +3592,41 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This API was introduced for use with the Virtual Object Layer
+  (VOL). With the VOL, HDF5 "files" can map to arbitrary storage
+  schemes such as object stores and relational database tables. The
+  data created by these implementations may be inconvenient for a
+  user to remove without a detailed knowledge of the storage scheme.
+  H5Fdelete() gives VOL connector authors the ability to add
+  connector-specific delete code to their connectors so that users
+  can remove these "files" without detailed knowledge of the storage
+  scheme.
+
+  For a VOL connector, H5Fdelete() deletes the file in a way that
+  makes sense for the specified VOL connector.
+
+  For the native HDF5 connector, HDF5 files will be deleted via the
+  VFDs, each of which will have to be modified to delete the files it
+  creates.
+
+  For all implementations, H5Fdelete() will first check if the file
+  is an HDF5 file via H5Fis_accessible(). This is done to ensure that
+  H5Fdelete() cannot be used as an arbitrary file deletion call.
+
+  \unicode_filename_note
+
+  -------------------------------------------------------------------------
+  Function:    H5Fdelete
+
+  Purpose:     Deletes an HDF5 file.
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5F.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5F.c&lang=en#line-1117)
 
@@ -2082,6 +3746,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs an optional connector-specific operation on an attribute
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:1779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1779)
 
   Source: [H5VLcallback.c:1768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L1768) · [H5VLconnector.h:1113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1113)
@@ -2180,6 +3851,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose: Optional operation on blobs through the VOL
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:7768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7768)
 
   Source: [H5VLcallback.c:7758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7758) · [H5VLconnector_passthru.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L281)
@@ -2202,6 +3880,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5VLblob_put
+
+  Purpose:     Put a blob through the VOL
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:7470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7470)
 
   Source: [H5VLcallback.c:7460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7460) · [H5VLconnector_passthru.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L274)
@@ -2223,6 +3911,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose: Specific operation on blobs through the VOL
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:7669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7669)
 
@@ -2328,6 +4023,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs an optional connector-specific operation on a dataset
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2720)
 
@@ -2482,6 +4184,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs an optional connector-specific operation on a datatype
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:3448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3448)
 
   Source: [H5VLcallback.c:3437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L3437) · [H5VLconnector.h:1117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1117)
@@ -2613,6 +4322,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs an optional connector-specific operation on a file
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:4266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4266)
 
   Source: [H5VLcallback.c:4255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L4255) · [H5VLconnector.h:1119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1119)
@@ -2733,6 +4449,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs an optional connector-specific operation on a group
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:4941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4941)
 
@@ -2855,6 +4578,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs an optional connector-specific operation on a link
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:5756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5756)
 
   Source: [H5VLcallback.c:5745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L5745) · [H5VLconnector.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1123)
@@ -2905,6 +4635,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Retrieve the object pointer associated with an hid_t for a
+  VOL object.
+
+  Note:        This routine is mainly targeted toward unwrapping objects for
+  testing.
+
+  </details>
 
   **C implementation:** [H5VL.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-619)
 
@@ -2961,6 +4702,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Determines whether an object ID represents a native VOL
+  connector object.
+
+  since: 1.12.2
+
+  </details>
 
   **C implementation:** [H5VL.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-644)
 
@@ -3019,6 +4770,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs an optional connector-specific operation on an object
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:6356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6356)
 
   Source: [H5VLcallback.c:6345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L6345) · [H5VLconnector.h:1126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1126)
@@ -3073,6 +4831,21 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLclose(input_connector_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5VLclose
+
+  Purpose:     Closes a VOL connector ID.  This in no way affects
+  file access property lists which have been defined to use
+  this VOL connector or files which are already opened under with
+  this connector.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5VL.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-439)
 
   Source: [H5VL.c:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L425) · [H5VLpublic.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L390)
@@ -3092,6 +4865,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLclose_lib_context(input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: \vol_only_api
+
+  since: 2.0.0
+
+  </details>
 
   **C implementation:** [H5VL.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-825)
 
@@ -3116,6 +4898,19 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ---------------------------------------------------------------------------
+  Function:    H5VLcmp_connector_cls
+
+  Purpose:     Compares two connector classes (based on their value field)
+
+  Note:        This routine is _only_ for HDF5 VOL connector authors!  It is
+  _not_ part of the public API for HDF5 application developers.
+
+  </details>
 
   **C implementation:** [H5VL.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-516)
 
@@ -3143,6 +4938,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Compares two connector info objects
+
+  Note:	Both info objects must be from the same VOL connector class
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-551)
 
   Source: [H5VLcallback.c:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L535) · [H5VLconnector_passthru.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L146)
@@ -3165,6 +4969,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Serialize a connector's info into a string
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-653)
 
@@ -3205,6 +5016,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ---------------------------------------------------------------------------
+  Function:    H5VLcopy_connector_info
+
+  Purpose:     Copies a VOL connector's info object
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-454)
 
   Source: [H5VLcallback.c:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L443) · [H5VLconnector_passthru.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L144)
@@ -3244,6 +5065,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Free VOL connector info object
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-623)
 
   Source: [H5VLcallback.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L612) · [H5VLconnector_passthru.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L147)
@@ -3267,6 +5095,19 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLfree_lib_state(input_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Free a retrieved library state.
+
+  Note:        This routine is _only_ for HDF5 VOL connector authors!  It is
+  _not_ part of the public API for HDF5 application developers.
+
+  Note:        This routine must be called as a "pair" with
+  H5VLretrieve_lib_state.
+
+  </details>
+
   **C implementation:** [H5VL.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-861)
 
   Source: [H5VL.c:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L844) · [H5VLconnector_passthru.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L129)
@@ -3289,6 +5130,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Release a VOL connector's object wrapping context
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1000)
 
@@ -3346,6 +5194,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
 
   Calling `run` yields a `hid_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Retrieves the VOL connector ID for a given object ID.
+
+  </details>
+
   **C implementation:** [H5VL.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-290)
 
   Source: [H5VL.c:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L277) · [H5VLpublic.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L318)
@@ -3374,6 +5229,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5VLget_connector_id_by_name
+
+  Purpose:     Retrieves the ID for a registered VOL connector.
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5VL.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-324)
 
@@ -3404,6 +5271,27 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  connector_value has a type of H5VL_class_value_t, which is
+  defined in H5VLpublic.h as follows:
+  this H5VL_class_value_t_snip
+
+  Valid VOL connector identifiers can have values from 0 through 255
+  for connectors defined by the HDF5 library. Values 256 through 511
+  are available for testing new connectors. Subsequent values should
+  be obtained by contacting the The HDF Help Desk.
+
+  -------------------------------------------------------------------------
+  Function:    H5VLget_connector_id_by_value
+
+  Purpose:     Retrieves the ID for a registered VOL connector.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5VL.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-364)
 
   Source: [H5VL.c:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L349) · [H5VLpublic.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L347)
@@ -3423,6 +5311,17 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Passing in a NULL pointer for size will return the size of the
+  connector name. This can be used to determine the size of the
+  buffer to allocate for the name.
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5VL.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-407)
 
@@ -3446,6 +5345,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Returns a copy of dtype_id with its location set to be in
+  the file, with updated size, etc.
+
+  </details>
+
   **C implementation:** [H5VL.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-676)
 
   Source: [H5VL.c:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L665) · [H5VLconnector.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1104)
@@ -3468,6 +5375,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ---------------------------------------------------------------------------
+  Function:    H5VLget_object
+
+  Purpose:     Retrieves an underlying object.
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-769)
 
@@ -3523,6 +5440,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5VLinitialize
+
+  Purpose:     Calls the connector-specific callback to initialize the connector.
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-224)
 
@@ -3600,6 +5527,19 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5VLis_connector_registered_by_name
+
+  Purpose:     Tests whether a VOL class has been registered or not
+  according to a supplied connector name.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5VL.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-236)
 
   Source: [H5VL.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L223) · [H5VLpublic.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L281)
@@ -3626,6 +5566,28 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  connector_value has a type of H5VL_class_value_t, which is
+  defined in H5VLpublic.h as follows:
+  this H5VL_class_value_t_snip
+
+  Valid VOL connector identifiers can have values from 0 through 255
+  for connectors defined by the HDF5 library. Values 256 through 511
+  are available for testing new connectors. Subsequent values should
+  be obtained by contacting the The HDF Help Desk.
+
+  -------------------------------------------------------------------------
+  Function:    H5VLis_connector_registered_by_value
+
+  Purpose:     Tests whether a VOL class has been registered or not
+  according to a supplied connector value (ID).
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5VL.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-263)
 
   Source: [H5VL.c:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L250) · [H5VLpublic.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L295)
@@ -3649,6 +5611,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5VLnative_addr_to_token
+
+  Purpose:     Converts a native VOL haddr_t address to an abstract VOL token.
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5VLnative.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLnative.c&lang=en#line-374)
 
@@ -3674,6 +5648,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5VLnative_token_to_addr
+
+  Purpose:     Converts an abstract VOL token to a native VOL haddr_t address.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5VLnative.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLnative.c&lang=en#line-467)
 
   Source: [H5VLnative.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLnative.c#L457) · [H5VLnative.h:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLnative.h#L543)
@@ -3694,6 +5680,15 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLopen_lib_context(input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: \vol_only_api
+
+  since: 2.0.0
+
+  </details>
 
   **C implementation:** [H5VL.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-772)
 
@@ -3731,6 +5726,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.12.1
+
+  </details>
+
   **C implementation:** [H5VL.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-892)
 
   Source: [H5VLpublic.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L423) · [H5VLpublic.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L436)
@@ -3758,6 +5760,38 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  vipl_id is either #H5P_DEFAULT or the identifier of a VOL
+  initialization property list of class #H5P_VOL_INITIALIZE created
+  with H5Pcreate(). When created, this property list contains no
+  library properties. If a VOL connector author decides that
+  initialization-specific data are needed, they can be added to the
+  empty list and retrieved by the connector in the VOL connector's
+  initialize callback. Use of the VOL initialization property list is
+  uncommon, as most VOL-specific properties are added to the file
+  access property list via the connector's API calls which set the
+  VOL connector for the file open/create. For more information, see
+  the \ref_vol_doc.
+
+  H5VL_class_t is defined in H5VLconnector.h in the source code. It
+  contains class information for each VOL connector:
+  this H5VL_class_t_snip
+
+  -------------------------------------------------------------------------
+  Function:    H5VLregister_connector
+
+  Purpose:     Registers a new VOL connector as a member of the virtual object
+  layer class.
+
+  VIPL_ID is a VOL initialization property list which must be
+  created with H5Pcreate(H5P_VOL_INITIALIZE) (or H5P_DEFAULT).
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5VL.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-82)
 
@@ -3787,6 +5821,34 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  vipl_id is either #H5P_DEFAULT or the identifier of a VOL
+  initialization property list of class #H5P_VOL_INITIALIZE created
+  with H5Pcreate(). When created, this property list contains no
+  library properties. If a VOL connector author decides that
+  initialization-specific data are needed, they can be added to the
+  empty list and retrieved by the connector in the VOL connector's
+  initialize callback. Use of the VOL initialization property list is
+  uncommon, as most VOL-specific properties are added to the file
+  access property list via the connector's API calls which set the
+  VOL connector for the file open/create. For more information, see
+  \ref_vol_doc.
+
+  -------------------------------------------------------------------------
+  Function:    H5VLregister_connector_by_name
+
+  Purpose:     Registers a new VOL connector as a member of the virtual object
+  layer class.
+
+  VIPL_ID is a VOL initialization property list which must be
+  created with H5Pcreate(H5P_VOL_INITIALIZE) (or H5P_DEFAULT).
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5VL.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-131)
 
   Source: [H5VL.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L113) · [H5VLpublic.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L214)
@@ -3814,6 +5876,43 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  connector_value has a type of H5VL_class_value_t, which is
+  defined in H5VLpublic.h as follows:
+  this H5VL_class_value_t_snip
+
+  Valid VOL connector identifiers can have values from 0 through 255
+  for connectors defined by the HDF5 library. Values 256 through 511
+  are available for testing new connectors. Subsequent values should
+  be obtained by contacting the The HDF Help Desk.
+
+  vipl_id is either #H5P_DEFAULT or the identifier of a VOL
+  initialization property list of class #H5P_VOL_INITIALIZE created
+  with H5Pcreate(). When created, this property list contains no
+  library properties. If a VOL connector author decides that
+  initialization-specific data are needed, they can be added to the
+  empty list and retrieved by the connector in the VOL connector's
+  initialize callback. Use of the VOL initialization property list is
+  uncommon, as most VOL-specific properties are added to the file
+  access property list via the connector's API calls which set the
+  VOL connector for the file open/create. For more information, see
+  the \ref_vol_doc.
+
+  -------------------------------------------------------------------------
+  Function:    H5VLregister_connector_by_value
+
+  Purpose:     Registers a new VOL connector as a member of the virtual object
+  layer class.
+
+  VIPL_ID is a VOL initialization property list which must be
+  created with H5Pcreate(H5P_VOL_INITIALIZE) (or H5P_DEFAULT).
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5VL.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-187)
 
@@ -3872,6 +5971,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Frees a request
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:7372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7372)
 
   Source: [H5VLcallback.c:7361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7361) · [H5VLconnector_passthru.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L272)
@@ -3894,6 +6000,14 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Registers a user callback to be invoked when an asynchronous
+  operation completes
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:6902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6902)
 
@@ -3918,6 +6032,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs an optional connector-specific operation on an asynchronous request
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:7228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7228)
 
   Source: [H5VLcallback.c:7217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7217) · [H5VLconnector_passthru.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L271)
@@ -3941,6 +6062,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs an optional connector-specific operation on a request
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:7259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7259)
 
   Source: [H5VLcallback.c:7248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7248) · [H5VLconnector.h:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector.h#L1129)
@@ -3963,6 +6091,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Performs a connector-specific operation on an asynchronous request
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:7118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7118)
 
@@ -4005,6 +6140,16 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLrestore_lib_state(input_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Restores the internal state of the HDF5 library.
+
+  Note:        This routine is _only_ for HDF5 VOL connector authors!  It is
+  _not_ part of the public API for HDF5 application developers.
+
+  </details>
+
   **C implementation:** [H5VL.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-805)
 
   Source: [H5VL.c:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L791) · [H5VLconnector_passthru.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L108)
@@ -4046,6 +6191,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLterminate(input_connector_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Calls the connector-specific callback to terminate the connector.
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-262)
 
   Source: [H5VLcallback.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L251) · [H5VLconnector_passthru.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L140)
@@ -4072,6 +6224,18 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ---------------------------------------------------------------------------
+  Function:    H5VLtoken_cmp
+
+  Purpose:     Compares two VOL connector object tokens
+
+  Note:        Both object tokens must be from the same VOL connector class
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:7894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7894)
 
   Source: [H5VLcallback.c:7878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L7878) · [H5VLconnector_passthru.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L283)
@@ -4095,6 +6259,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Deserialize a string into a connector object token
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:8116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-8116)
 
   Source: [H5VLcallback.c:8105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L8105) · [H5VLconnector_passthru.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L288)
@@ -4117,6 +6288,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Serialize a connector's object token into a string
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:8004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-8004)
 
@@ -4143,6 +6321,27 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLunregister_connector(input_connector_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5VLunregister_connector
+
+  Purpose:     Removes a VOL connector ID from the library. This in no way affects
+  file access property lists which have been defined to use
+  this VOL connector or files which are already opened under with
+  this connector.
+
+  The native VOL connector cannot be unregistered and attempts
+  to do so are considered an error.
+
+  attention: H5VLunregister_connector() will fail if attempting to unregister
+  the native VOL connector.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5VL.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-474)
 
   Source: [H5VL.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VL.c#L457) · [H5VLpublic.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLpublic.h#L405)
@@ -4165,6 +6364,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Unregister a optional operation for a VOL object subclass, by name.
+
+  </details>
 
   **C implementation:** [H5VL.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-1018)
 
@@ -4189,6 +6395,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   document\hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Unwrap an object from connector
+
+  </details>
+
   **C implementation:** [H5VLcallback.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-968)
 
   Source: [H5VLcallback.c:957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLcallback.c#L957) · [H5VLconnector_passthru.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5VLconnector_passthru.h#L135)
@@ -4211,6 +6424,13 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asks a connector to wrap an underlying object.
+
+  </details>
 
   **C implementation:** [H5VLcallback.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-896)
 
@@ -4236,6 +6456,27 @@ Open or create a file, perform operations, then close it. A VFD implements physi
   ```lm2
   document\hdf5\hdf5\H5VLwrap_register(input_obj input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Wrap an internal object with a "wrap context" and register an
+  hid_t for the resulting object.
+
+  Note:        This routine is mainly targeted toward wrapping objects for
+  iteration routine callbacks (i.e. the callbacks from H5Aiterate*,
+  H5Literate* / H5Lvisit*, and H5Ovisit* ).
+
+  type must be a VOL-managed object class (H5I_FILE,
+  H5I_GROUP, H5I_DATATYPE, H5I_DATASET, H5I_MAP, or H5I_ATTR).
+
+  note: This routine is mainly targeted toward wrapping objects for
+  iteration routine callbacks (i.e. the callbacks from H5Aiterate*,
+  H5Literate* / H5Lvisit*, and H5Ovisit* ). Using it in an application
+  will return an error indicating the API context isn't available or
+  can't be retrieved.
+
+  </details>
 
   **C implementation:** [H5VL.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-556)
 

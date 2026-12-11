@@ -731,6 +731,53 @@ A data source exposes PCM through a common read and seek interface. An audio buf
   audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is used by backends for helping determine an appropriately sized buffer to use with
+  the device depending on the values of `periodSizeInFrames` and `periodSizeInMilliseconds` in the
+  `pDescriptor` object. Since buffer size calculations based on time depends on the sample rate, a
+  best guess at the device's native sample rate is also required which is where `nativeSampleRate`
+  comes in. In addition, the performance profile is also needed for cases where both the period size
+  in frames and milliseconds are both zero.
+
+  Parameters
+  ----------
+  pDescriptor (in)
+  A pointer to device descriptor whose `periodSizeInFrames` and `periodSizeInMilliseconds` members
+  will be used for the calculation of the buffer size.
+
+  nativeSampleRate (in)
+  The device's native sample rate. This is only ever used when the `periodSizeInFrames` member of
+  `pDescriptor` is zero. In this case, `periodSizeInMilliseconds` will be used instead, in which
+  case a sample rate is required to convert to a size in frames.
+
+  performanceProfile (in)
+  When both the `periodSizeInFrames` and `periodSizeInMilliseconds` members of `pDescriptor` are
+  zero, miniaudio will fall back to a buffer size based on the performance profile. The profile
+  to use for this calculation is determine by this parameter.
+
+  Return Value
+  ------------
+  The calculated buffer size in frames.
+
+  Thread Safety
+  -------------
+  This is safe so long as nothing modifies `pDescriptor` at the same time. However, this function
+  should only ever be called from within the backend's device initialization routine and therefore
+  shouldn't have any multithreading concerns.
+
+  Callback Safety
+  ---------------
+  This is safe to call within the data callback, but there is no reason to ever do this.
+
+  Remarks
+  -------
+  If `nativeSampleRate` is zero, this function will fall back to `pDescriptor->sampleRate`. If that
+  is also zero, `MA_DEFAULT_SAMPLE_RATE` will be used instead.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:44725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44725)
 
   Source: [miniaudio.h:9604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9604) · [miniaudio.h:9654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9654)

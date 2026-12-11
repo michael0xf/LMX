@@ -43,6 +43,25 @@ Format conversion changes sample representation; channel conversion changes chan
   audio\sdl\ConvertAudioSamples(input_src_spec input_src_data input_src_len input_dst_spec input_dst_data input_dst_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Please note that this function is for convenience, but should not be used
+  to resample audio in blocks, as it will introduce audio artifacts on the
+  boundaries. You should only use this function if you are converting audio
+  data in its entirety in one call. If you want to convert audio in smaller
+  chunks, use an SDL_AudioStream, which is designed for this situation.
+
+  Internally, this function creates and destroys an SDL_AudioStream on each
+  use, so it's also less efficient than using one directly, if you need to
+  convert multiple times.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_audiocvt.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=en#line-1541)
 
   Source: [SDL_audio.h:2316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2316) · [SDL_audio.h:2344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2344)
@@ -63,6 +82,15 @@ Format conversion changes sample representation; channel conversion changes chan
   ```lm2
   audio\sdl\GetAudioFormatName(input_format)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_audio.c:2373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2373)
 
@@ -99,6 +127,19 @@ Format conversion changes sample representation; channel conversion changes chan
 
   The function returns 128, the midpoint of the 0 to 255 range. It represents zero amplitude.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The value returned by this function can be used as the second argument to
+  memset (or SDL_memset) to set an audio buffer in a specific format to
+  silence.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_audio.c:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2392)
 
   Source: [SDL_audio.h:2359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2359) · [SDL_audio.h:2373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2373)
@@ -116,6 +157,15 @@ Format conversion changes sample representation; channel conversion changes chan
   ```lm2
   audio\miniaudio\ma_convert_frames(input_pOut input_frameCountOut input_formatOut input_channelsOut input_sampleRateOut input_pIn input_frameCountIn input_formatIn input_channelsIn input_sampleRateIn)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A return value of 0 indicates an error.
+
+  This function is useful for one-off bulk conversions, but if you're streaming data you should use the ma_data_converter APIs instead.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:58238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58238)
 
@@ -476,6 +526,16 @@ Format conversion changes sample representation; channel conversion changes chan
   ```lm2
   audio\miniaudio\ma_get_bytes_per_sample(input_format)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This API is efficient and is implemented using a lookup table.
+
+  Thread Safety: SAFE
+  This API is pure.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:59307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59307)
 
@@ -885,6 +945,15 @@ Format conversion changes sample representation; channel conversion changes chan
   audio\miniaudio\ma_pcm_u8_to_s16(input_pOut input_pIn input_count input_ditherMode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Format Conversion
+
+  **********************************************************************************************************************************************************
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:45347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45347)
 
   Source: [miniaudio.h:5667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5667) · [miniaudio.h:5672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5672)
@@ -934,6 +1003,16 @@ Format conversion changes sample representation; channel conversion changes chan
   ```lm2
   audio\miniaudio\ma_silence_pcm_frames(input_p input_frameCount input_format input_channels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Remarks
+  -------
+  For all formats except `ma_format_u8`, the output buffer will be filled with 0. For `ma_format_u8` it will be filled with 128. The reason for this is that it
+  makes more sense for the purpose of mixing to initialize it to the center point.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:44792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44792)
 
@@ -1112,6 +1191,13 @@ Format conversion changes sample representation; channel conversion changes chan
   audio\miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Both input and output channel map buffers must have a capacity of at least `channels`.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:58029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58029)
 
   Source: [miniaudio.h:5737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5737) · [miniaudio.h:5742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5742)
@@ -1129,6 +1215,13 @@ Format conversion changes sample representation; channel conversion changes chan
   ```lm2
   audio\miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut input_pIn input_channels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The output buffer must have a capacity of at least `channels`. If not NULL, the input channel map must also have a capacity of at least `channels`.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:58036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58036)
 
@@ -1148,6 +1241,13 @@ Format conversion changes sample representation; channel conversion changes chan
   audio\miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount input_channelIndex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pChannelMap parameter can be null, in which case miniaudio's default channel map will be assumed.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:57279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57279)
 
   Source: [miniaudio.h:5716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5716) · [miniaudio.h:5721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5721)
@@ -1165,6 +1265,13 @@ Format conversion changes sample representation; channel conversion changes chan
   ```lm2
   audio\miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When a blank channel map is specified anywhere it indicates that the native channel map should be used.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:57292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57292)
 
@@ -1184,6 +1291,13 @@ Format conversion changes sample representation; channel conversion changes chan
   audio\miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pChannelMap input_channelMapCap input_channels)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The output channel map buffer must have a capacity of at least `channelMapCap`.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:58010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58010)
 
   Source: [miniaudio.h:5730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5730) · [miniaudio.h:5735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5735)
@@ -1201,6 +1315,13 @@ Format conversion changes sample representation; channel conversion changes chan
   ```lm2
   audio\miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The channel map buffer must have a capacity of at least `channels`.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:58086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58086)
 
@@ -1220,6 +1341,15 @@ Format conversion changes sample representation; channel conversion changes chan
   audio\miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB input_channels)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This assumes the channel count is the same between the two.
+
+  Both channels map buffers must have a capacity of at least `channels`.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:58069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58069)
 
   Source: [miniaudio.h:5766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5766) · [miniaudio.h:5773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5773)
@@ -1238,6 +1368,20 @@ Format conversion changes sample representation; channel conversion changes chan
   audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A blank channel map is valid (all channels set to MA_CHANNEL_NONE). The way a blank channel map is handled is context specific, but
+  is usually treated as a passthrough.
+
+  Invalid channel maps:
+  - A channel map with no channels
+  - A channel map with more than one channel and a mono channel
+
+  The channel map buffer must have a capacity of at least `channels`.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:58049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58049)
 
   Source: [miniaudio.h:5752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5752) · [miniaudio.h:5764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5764)
@@ -1255,6 +1399,15 @@ Format conversion changes sample representation; channel conversion changes chan
   ```lm2
   audio\miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_pBufferOut input_bufferCap)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is for printing and debugging purposes, not serialization/deserialization.
+
+  Returns the length of the string, not including the null terminator.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:58131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58131)
 

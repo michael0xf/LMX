@@ -38,6 +38,8 @@ LastPixel:
 <a id="method-capi_c8ba4b084c05d9cb"></a>
 ## `olivec_barycentric`
 
+примечание: мы подразумеваем u3 = det - u1 - u2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -59,8 +61,6 @@ LastPixel:
 ```c
 static inline bool olivec_barycentric ( int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int xp , int yp , int * u1 , int * u2 , int * det )
 ```
-
-примечание: мы подразумеваем u3 = det - u1 - u2
 
 **Нативный результат:** `bool`.
 
@@ -94,6 +94,8 @@ if: flag
 <a id="method-capi_b8fc14b5872f4673"></a>
 ## `olivec_blend_color`
 
+TODO: пользовательские format пикселей. Возможно, мы сможем хранить информацию о format пикселей в Olivec_Canvas.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -104,8 +106,6 @@ if: flag
 ```c
 static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )
 ```
-
-TODO: пользовательские format пикселей. Возможно, мы сможем хранить информацию о format пикселей в Olivec_Canvas.
 
 **Нативный результат:** `void`.
 
@@ -423,6 +423,8 @@ image\olive\olivec_in_bounds(input_oc input_x input_y)
 <a id="method-capi_f122704adca9e1c9"></a>
 ## `olivec_line`
 
+TODO: линии разной толщины.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -438,10 +440,6 @@ image\olive\olivec_in_bounds(input_oc input_x input_y)
 static inline void olivec_line ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , uint32_t color )
 ```
 
-TODO: линии разной толщины.
-
-TODO: AA для линии
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`olivec_line`](../image.lm2#L73619):**
@@ -449,6 +447,13 @@ TODO: AA для линии
 ```lm2
 image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+TODO: AA для линии
+
+</details>
 
 **Реализация C:** [olive.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-644)
 
@@ -459,6 +464,8 @@ image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color
 
 <a id="method-capi_40b10d4f82dc2b17"></a>
 ## `olivec_normalize_rect`
+
+Целью этой function является создание двух диапазонов x1..x2 и y1..y2, которые гарантированно можно будет безопасно перебирать по холсту размером pixels_width по pixels_height без каких-либо проверок границ.
 
 ### Аргументы
 
@@ -478,10 +485,6 @@ image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color
 static inline bool olivec_normalize_rect ( int x , int y , int w , int h , size_t canvas_width , size_t canvas_height , Olivec_Normalized_Rect * nr )
 ```
 
-Целью этой function является создание двух диапазонов x1..x2 и y1..y2, которые гарантированно можно будет безопасно перебирать по холсту размером pixels_width по pixels_height без каких-либо проверок границ.
-
-Olivec_Normalized_Rect номер = {0}; if (olivec_normalize_rect(x, y, w, h, WIDTH, HEIGHT, &nr)) { for (int x = nr.x1; x <= nr.x2; ++x) { for (int y = nr.y1; y <= nr.y2; ++y) { OLIVEC_PIXEL(oc, x, y) = 0x69696969; } } } else { // Прямоугольник невидим, потому что он полностью находится за пределами границ }
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`olivec_normalize_rect`](../image.lm2#L73720):**
@@ -489,6 +492,13 @@ Olivec_Normalized_Rect номер = {0}; if (olivec_normalize_rect(x, y, w, h, W
 ```lm2
 image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Olivec_Normalized_Rect номер = {0}; if (olivec_normalize_rect(x, y, w, h, WIDTH, HEIGHT, &nr)) { for (int x = nr.x1; x <= nr.x2; ++x) { for (int y = nr.y1; y <= nr.y2; ++y) { OLIVEC_PIXEL(oc, x, y) = 0x69696969; } } } else { // Прямоугольник невидим, потому что он полностью находится за пределами границ }
+
+</details>
 
 **Реализация C:** [olive.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-480)
 
@@ -541,6 +551,8 @@ image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1
 <a id="method-capi_4722bec7f1f36495"></a>
 ## `olivec_pixel_bilinear`
 
+TODO: olivec_pixel_bilinear  не проверяет выход за пределы поля. Но, возможно, этого и не должно быть. Возможно, это ответственность вызывающего function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -556,8 +568,6 @@ image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1
 ```c
 static inline uint32_t olivec_pixel_bilinear ( Olivec_Canvas sprite , int nx , int ny , int w , int h )
 ```
-
-TODO: olivec_pixel_bilinear  не проверяет выход за пределы поля. Но, возможно, этого и не должно быть. Возможно, это ответственность вызывающего function.
 
 **Нативный результат:** `uint32_t`.
 
@@ -838,6 +848,8 @@ image\olive\olivec_text(input_oc input_text input_x input_y input_font input_siz
 <a id="method-capi_ef98a55772782ac9"></a>
 ## `olivec_triangle`
 
+TODO: AA для треугольника
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -854,8 +866,6 @@ image\olive\olivec_text(input_oc input_text input_x input_y input_font input_siz
 ```c
 static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t color )
 ```
-
-TODO: AA для треугольника
 
 **Нативный результат:** `void`.
 

@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_29328a620c741055"></a>
 ## `cnd_broadcast`
 
+Broadcast a condition variable. Unblocks all of the threads that are blocked on the given condition variable at the time of the call. If no threads are blocked on the condition variable at the time of the call, the function does nothing and return success.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,8 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int cnd_broadcast ( cnd_t * cond )
 ```
-
-Broadcast a condition variable. Unblocks all of the threads that are blocked on the given condition variable at the time of the call. If no threads are blocked on the condition variable at the time of the call, the function does nothing and return success.
 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
@@ -68,6 +68,8 @@ Source: [tinycthread.h:271](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_d840eefd9d5ec224"></a>
 ## `cnd_destroy`
 
+Release any resources used by the given condition variable.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -77,8 +79,6 @@ Source: [tinycthread.h:271](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 void cnd_destroy ( cnd_t * cond )
 ```
-
-Release any resources used by the given condition variable.
 
 **Native result:** `void`.
 
@@ -98,6 +98,8 @@ Source: [tinycthread.h:256](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_2276719ae21a476a"></a>
 ## `cnd_init`
 
+Create a condition variable object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -109,8 +111,6 @@ Source: [tinycthread.h:256](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int cnd_init ( cnd_t * cond )
 ```
-
-Create a condition variable object.
 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
@@ -131,6 +131,8 @@ Source: [tinycthread.h:249](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_f98b5b27791c87b1"></a>
 ## `cnd_signal`
 
+Signal a condition variable. Unblocks one of the threads that are blocked on the given condition variable at the time of the call. If no threads are blocked on the condition variable at the time of the call, the function does nothing and return success.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -142,8 +144,6 @@ Source: [tinycthread.h:249](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int cnd_signal ( cnd_t * cond )
 ```
-
-Signal a condition variable. Unblocks one of the threads that are blocked on the given condition variable at the time of the call. If no threads are blocked on the condition variable at the time of the call, the function does nothing and return success.
 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
@@ -164,6 +164,8 @@ Source: [tinycthread.h:261](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_6cd86149e05ecfa6"></a>
 ## `cnd_timedwait`
 
+Wait for a condition variable to become signaled. The function atomically unlocks the given mutex and endeavors to block until the given condition variable is signaled by a call to cnd_signal or to cnd_broadcast, or until after the specified time. When the calling thread becomes unblocked it locks the mutex before it returns. thrd_error if the request could not be honored.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -177,8 +179,6 @@ Source: [tinycthread.h:261](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
 ```
-
-Wait for a condition variable to become signaled. The function atomically unlocks the given mutex and endeavors to block until the given condition variable is signaled by a call to cnd_signal or to cnd_broadcast, or until after the specified time. When the calling thread becomes unblocked it locks the mutex before it returns. thrd_error if the request could not be honored.
 
 **Result:** `thrd_success` upon success, or `thrd_timeout` if the time
 specified in the call was reached without acquiring the requested resource, or
@@ -199,6 +199,8 @@ Source: [tinycthread.h:293](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_7940997da910fc59"></a>
 ## `cnd_wait`
 
+Wait for a condition variable to become signaled. The function atomically unlocks the given mutex and endeavors to block until the given condition variable is signaled by a call to cnd_signal or to cnd_broadcast. When the calling thread becomes unblocked it locks the mutex before it returns.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -211,8 +213,6 @@ Source: [tinycthread.h:293](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int cnd_wait ( cnd_t * cond , mtx_t * mtx )
 ```
-
-Wait for a condition variable to become signaled. The function atomically unlocks the given mutex and endeavors to block until the given condition variable is signaled by a call to cnd_signal or to cnd_broadcast. When the calling thread becomes unblocked it locks the mutex before it returns.
 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
@@ -233,6 +233,8 @@ Source: [tinycthread.h:281](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_119d50abe17cb7d6"></a>
 ## `mtx_destroy`
 
+Release any resources used by the given mutex.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -242,8 +244,6 @@ Source: [tinycthread.h:281](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 void mtx_destroy ( mtx_t * mtx )
 ```
-
-Release any resources used by the given mutex.
 
 **Native result:** `void`.
 
@@ -263,6 +263,8 @@ Source: [tinycthread.h:202](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_c9ec46b33ddf0e4d"></a>
 ## `mtx_init`
 
+Create a mutex object. `mtx_plain` for a simple non-recursive mutex `mtx_timed` for a non-recursive mutex that supports timeout `mtx_try` for a non-recursive mutex that supports test and return `mtx_plain` | `mtx_recursive` (same as `mtx_plain`, but recursive) `mtx_timed` | `mtx_recursive` (same as `mtx_timed`, but recursive) `mtx_try` | `mtx_recursive` (same as `mtx_try`, but recursive)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -276,10 +278,6 @@ Source: [tinycthread.h:202](https://github.com/tinycthread/tinycthread/blob/8d16
 int mtx_init ( mtx_t * mtx , int type )
 ```
 
-Create a mutex object. `mtx_plain` for a simple non-recursive mutex `mtx_timed` for a non-recursive mutex that supports timeout `mtx_try` for a non-recursive mutex that supports test and return `mtx_plain` | `mtx_recursive` (same as `mtx_plain`, but recursive) `mtx_timed` | `mtx_recursive` (same as `mtx_timed`, but recursive) `mtx_try` | `mtx_recursive` (same as `mtx_try`, but recursive)
-
-Standard, good-to-have defines
-
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
 
@@ -288,6 +286,13 @@ not be honored.
 ```lm2
 os\thread\tinycthread\mtx_init(input_mtx input_type)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Standard, good-to-have defines
+
+</details>
 
 **C implementation:** [tinycthread.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-50)
 
@@ -298,6 +303,8 @@ Source: [tinycthread.c:39](https://github.com/tinycthread/tinycthread/blob/8d160
 
 <a id="method-capi_f53e11efe3b3d51e"></a>
 ## `mtx_lock`
+
+Lock the given mutex. Blocks until the given mutex can be locked. If the mutex is non-recursive, and the calling thread already has a lock on the mutex, this call will block forever.
 
 ### Arguments
 
@@ -310,8 +317,6 @@ Source: [tinycthread.c:39](https://github.com/tinycthread/tinycthread/blob/8d160
 ```c
 int mtx_lock ( mtx_t * mtx )
 ```
-
-Lock the given mutex. Blocks until the given mutex can be locked. If the mutex is non-recursive, and the calling thread already has a lock on the mutex, this call will block forever.
 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
@@ -332,6 +337,8 @@ Source: [tinycthread.h:207](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_f2a12ebae9124e1f"></a>
 ## `mtx_timedlock`
 
+NOT YET IMPLEMENTED.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -344,8 +351,6 @@ Source: [tinycthread.h:207](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
 ```
-
-NOT YET IMPLEMENTED.
 
 **Native result:** `int`.
 
@@ -365,6 +370,8 @@ Source: [tinycthread.h:217](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_da17b18e1ba435d7"></a>
 ## `mtx_trylock`
 
+Try to lock the given mutex. The specified mutex shall support either test and return or timeout. If the mutex is already locked, the function returns without blocking.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -376,8 +383,6 @@ Source: [tinycthread.h:217](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int mtx_trylock ( mtx_t * mtx )
 ```
-
-Try to lock the given mutex. The specified mutex shall support either test and return or timeout. If the mutex is already locked, the function returns without blocking.
 
 **Result:** `thrd_success` on success, or `thrd_busy` if the resource
 requested is already in use, or `thrd_error` if the request could not be
@@ -399,6 +404,8 @@ Source: [tinycthread.h:221](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_c4e904628b6bb302"></a>
 ## `mtx_unlock`
 
+Unlock the given mutex.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -410,8 +417,6 @@ Source: [tinycthread.h:221](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int mtx_unlock ( mtx_t * mtx )
 ```
-
-Unlock the given mutex.
 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
@@ -432,6 +437,8 @@ Source: [tinycthread.h:231](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_2c3107e411f68857"></a>
 ## `thrd_create`
 
+Create a new thread.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -446,15 +453,9 @@ Source: [tinycthread.h:231](https://github.com/tinycthread/tinycthread/blob/8d16
 int thrd_create ( thrd_t * thr , thrd_start_t func , void * arg )
 ```
 
-Create a new thread.
-
 **Result:** `thrd_success` on success, or `thrd_nomem` if no memory could
 be allocated for the thread requested, or `thrd_error` if the request
 could not be honored.
-
-note: A thread’s identifier may be reused for a different thread once the
-original thread has exited and either been detached or joined to another
-thread.
 
 **Upstream usage excerpt:**
 
@@ -482,6 +483,15 @@ Example license — Zlib.
 os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+note: A thread’s identifier may be reused for a different thread once the
+original thread has exited and either been detached or joined to another
+thread.
+
+</details>
+
 **C implementation:** [tinycthread.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-355)
 
 Source: [tinycthread.h:324](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L324) · [tinycthread.h:336](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L336) · [hello.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinycthread/test/hello.c#L39)
@@ -492,6 +502,8 @@ Source: [tinycthread.h:324](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_0fb1f069aa7ff255"></a>
 ## `thrd_current`
 
+Identify the calling thread.
+
 ### Arguments
 
 No arguments.
@@ -501,8 +513,6 @@ No arguments.
 ```c
 thrd_t thrd_current ( void )
 ```
-
-Identify the calling thread.
 
 **Result:** The identifier of the calling thread.
 
@@ -522,6 +532,8 @@ Source: [tinycthread.h:338](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_55d276627c6d821b"></a>
 ## `thrd_detach`
 
+NOT YET IMPLEMENTED.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -533,8 +545,6 @@ Source: [tinycthread.h:338](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int thrd_detach ( thrd_t thr )
 ```
-
-NOT YET IMPLEMENTED.
 
 **Native result:** `int`.
 
@@ -554,6 +564,8 @@ Source: [tinycthread.h:343](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_dd46ba538bf8ad27"></a>
 ## `thrd_equal`
 
+Compare two thread identifiers. The function determines if two thread identifiers refer to the same thread.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -566,8 +578,6 @@ Source: [tinycthread.h:343](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
 ```
-
-Compare two thread identifiers. The function determines if two thread identifiers refer to the same thread.
 
 **Result:** Zero if the two thread identifiers refer to different threads.
 Otherwise a nonzero value is returned.
@@ -588,6 +598,8 @@ Source: [tinycthread.h:347](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_04aa9365a56af247"></a>
 ## `thrd_exit`
 
+Terminate execution of the calling thread.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -597,8 +609,6 @@ Source: [tinycthread.h:347](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 void thrd_exit ( int res )
 ```
-
-Terminate execution of the calling thread.
 
 **Native result:** `void`.
 
@@ -618,6 +628,8 @@ Source: [tinycthread.h:354](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_2f84f25e3140cbce"></a>
 ## `thrd_join`
 
+Wait for a thread to terminate. The function joins the given thread with the current thread by blocking until the other thread has terminated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -630,8 +642,6 @@ Source: [tinycthread.h:354](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int thrd_join ( thrd_t thr , int * res )
 ```
-
-Wait for a thread to terminate. The function joins the given thread with the current thread by blocking until the other thread has terminated.
 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
@@ -669,6 +679,8 @@ Source: [tinycthread.h:359](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_eda223a0470adaa0"></a>
 ## `thrd_sleep`
 
+Put the calling thread to sleep. Suspend execution of the calling thread.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -681,8 +693,6 @@ Source: [tinycthread.h:359](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int thrd_sleep ( const struct timespec * time_point , struct timespec * remaining )
 ```
-
-Put the calling thread to sleep. Suspend execution of the calling thread.
 
 **Result:** 0 (zero) on successful sleep, or -1 if an interrupt occurred.
 
@@ -714,6 +724,8 @@ Source: [tinycthread.h:370](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_79b424762d76bcdc"></a>
 ## `thrd_yield`
 
+Yield execution to another thread. Permit other threads to run, even if the current thread would ordinarily continue to run.
+
 ### Arguments
 
 No arguments.
@@ -721,8 +733,6 @@ No arguments.
 ```c
 void thrd_yield ( void )
 ```
-
-Yield execution to another thread. Permit other threads to run, even if the current thread would ordinarily continue to run.
 
 **Native result:** `void`.
 
@@ -742,6 +752,8 @@ Source: [tinycthread.h:382](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_f5f067a9a75ec3c2"></a>
 ## `tss_create`
 
+Create a thread-specific storage.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -755,20 +767,23 @@ Source: [tinycthread.h:382](https://github.com/tinycthread/tinycthread/blob/8d16
 int tss_create ( tss_t * key , tss_dtor_t dtor )
 ```
 
-Create a thread-specific storage.
-
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.
-
-note: The destructor function is not supported under Windows. If `dtor` is
-not NULL when calling this function under Windows, the function will fail
-and return `thrd_error`.
 
 **Call shape [`tss_create`](../os.lm2#L13140):**
 
 ```lm2
 os\thread\tinycthread\tss_create(input_key input_dtor)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The destructor function is not supported under Windows. If `dtor` is
+not NULL when calling this function under Windows, the function will fail
+and return `thrd_error`.
+
+</details>
 
 **C implementation:** [tinycthread.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-515)
 
@@ -780,6 +795,8 @@ Source: [tinycthread.h:400](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_3dc0631076aa5509"></a>
 ## `tss_delete`
 
+Delete a thread-specific storage. The function releases any resources used by the given thread-specific storage.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -789,8 +806,6 @@ Source: [tinycthread.h:400](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 void tss_delete ( tss_t key )
 ```
-
-Delete a thread-specific storage. The function releases any resources used by the given thread-specific storage.
 
 **Native result:** `void`.
 
@@ -810,6 +825,8 @@ Source: [tinycthread.h:412](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_93e89d85a219885b"></a>
 ## `tss_get`
 
+Get the value for a thread-specific storage.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -821,8 +838,6 @@ Source: [tinycthread.h:412](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 void * tss_get ( tss_t key )
 ```
-
-Get the value for a thread-specific storage.
 
 **Result:** The value for the current thread held in the given thread-specific
 storage.
@@ -843,6 +858,8 @@ Source: [tinycthread.h:419](https://github.com/tinycthread/tinycthread/blob/8d16
 <a id="method-capi_1647d13164c4813b"></a>
 ## `tss_set`
 
+Set the value for a thread-specific storage.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -855,8 +872,6 @@ Source: [tinycthread.h:419](https://github.com/tinycthread/tinycthread/blob/8d16
 ```c
 int tss_set ( tss_t key , void * val )
 ```
-
-Set the value for a thread-specific storage.
 
 **Result:** `thrd_success` on success, or `thrd_error` if the request could
 not be honored.

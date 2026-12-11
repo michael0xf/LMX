@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_4a16a46d0f1341e9"></a>
 ## `fdb_blob_make`
 
+blob API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -50,10 +52,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 fdb_blob_t fdb_blob_make ( fdb_blob_t blob , const void * value_buf , size_t buf_len )
 ```
 
-blob API
-
-Make a blob object.
-
 **Result:** new blob object
 
 **Call shape [`fdb_blob_make`](../db.lm2#L16139):**
@@ -61,6 +59,13 @@ Make a blob object.
 ```lm2
 db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Make a blob object.
+
+</details>
 
 **C implementation:** [fdb_utils.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-221)
 
@@ -71,6 +76,8 @@ Source: [fdb_utils.c:212](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 <a id="method-capi_3d736e02188a006b"></a>
 ## `fdb_blob_read`
+
+Read the blob object in database.
 
 ### Arguments
 
@@ -84,8 +91,6 @@ Source: [fdb_utils.c:212](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 size_t fdb_blob_read ( fdb_db_t db , fdb_blob_t blob )
 ```
-
-Read the blob object in database.
 
 **Result:** read length
 
@@ -105,6 +110,8 @@ Source: [fdb_utils.c:229](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_53cb14645e095a52"></a>
 ## `fdb_calc_crc32`
 
+fdb_utils.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -119,10 +126,6 @@ Source: [fdb_utils.c:229](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 uint32_t fdb_calc_crc32 ( uint32_t crc , const void * buf , size_t size )
 ```
 
-fdb_utils.c
-
-Calculate the CRC32 value of a memory buffer.
-
 **Result:** calculated CRC32 value
 
 **Call shape [`fdb_calc_crc32`](../db.lm2#L16502):**
@@ -130,6 +133,13 @@ Calculate the CRC32 value of a memory buffer.
 ```lm2
 db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Calculate the CRC32 value of a memory buffer.
+
+</details>
 
 **C implementation:** [fdb_utils.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=en#line-77)
 
@@ -140,6 +150,8 @@ Source: [fdb_utils.c:68](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 <a id="method-capi_98e496e51cb69bb3"></a>
 ## `fdb_kv_del`
+
+Delete an KV.
 
 ### Arguments
 
@@ -153,8 +165,6 @@ Source: [fdb_utils.c:68](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 fdb_err_t fdb_kv_del ( fdb_kvdb_t db , const char * key )
 ```
-
-Delete an KV.
 
 **Result:** result
 
@@ -174,6 +184,8 @@ Source: [fdb_kvdb.c:1329](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_3fc2f12d82f1df10"></a>
 ## `fdb_kv_get`
 
+Get an KV value by key name.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -187,18 +199,21 @@ Source: [fdb_kvdb.c:1329](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 char * fdb_kv_get ( fdb_kvdb_t db , const char * key )
 ```
 
-Get an KV value by key name.
-
 **Result:** value
-
-note: this function is NOT supported reentrant
-note: this function is DEPRECATED
 
 **Call shape [`fdb_kv_get`](../db.lm2#L16208):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_get(input_db input_key)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: this function is NOT supported reentrant
+note: this function is DEPRECATED
+
+</details>
 
 **C implementation:** [fdb_kvdb.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-792)
 
@@ -209,6 +224,8 @@ Source: [fdb_kvdb.c:781](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 <a id="method-capi_1b5fc2e51410825f"></a>
 ## `fdb_kv_get_blob`
+
+Get a blob KV value by key name.
 
 ### Arguments
 
@@ -223,8 +240,6 @@ Source: [fdb_kvdb.c:781](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 size_t fdb_kv_get_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
 ```
-
-Get a blob KV value by key name.
 
 **Result:** the actually get size on successful
 
@@ -244,6 +259,8 @@ Source: [fdb_kvdb.c:752](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_35b1e5bc84f6024a"></a>
 ## `fdb_kv_get_obj`
 
+Get a KV object by key name
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -257,8 +274,6 @@ Source: [fdb_kvdb.c:752](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 fdb_kv_t fdb_kv_get_obj ( fdb_kvdb_t db , const char * key , fdb_kv_t kv )
 ```
-
-Get a KV object by key name
 
 **Result:** KV object when is not NULL
 
@@ -278,6 +293,8 @@ Source: [fdb_kvdb.c:706](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_2ad149b4b16779bc"></a>
 ## `fdb_kv_iterate`
 
+The KV database iterator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -290,8 +307,6 @@ Source: [fdb_kvdb.c:706](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 bool fdb_kv_iterate ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
 ```
-
-The KV database iterator.
 
 **Result:** false if iteration is ended, true if iteration is not ended.
 
@@ -324,6 +339,8 @@ Source: [fdb_kvdb.c:1938](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_815edbea5ceb9f87"></a>
 ## `fdb_kv_iterator_init`
 
+The KV database initialization.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -336,8 +353,6 @@ Source: [fdb_kvdb.c:1938](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 fdb_kv_iterator_t fdb_kv_iterator_init ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
 ```
-
-The KV database initialization.
 
 **Result:** pointer to the iterator initialized.
 
@@ -357,6 +372,8 @@ Source: [fdb_kvdb.c:1916](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_d2bff7ccd8c25c97"></a>
 ## `fdb_kv_print`
 
+Print all KV.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -366,8 +383,6 @@ Source: [fdb_kvdb.c:1916](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 void fdb_kv_print ( fdb_kvdb_t db )
 ```
-
-Print all KV.
 
 **Native result:** `void`.
 
@@ -387,6 +402,8 @@ Source: [fdb_kvdb.c:1548](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_06c2c98d9b511577"></a>
 ## `fdb_kv_set`
 
+Key-Value API like a KV DB
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -401,11 +418,6 @@ Source: [fdb_kvdb.c:1548](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 fdb_err_t fdb_kv_set ( fdb_kvdb_t db , const char * key , const char * value )
 ```
 
-Key-Value API like a KV DB
-
-Set a string KV. If it value is NULL, delete it.
-If not find it in flash, then create it.
-
 **Result:** result
 
 **Call shape [`fdb_kv_set`](../db.lm2#L16224):**
@@ -413,6 +425,14 @@ If not find it in flash, then create it.
 ```lm2
 db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set a string KV. If it value is NULL, delete it.
+If not find it in flash, then create it.
+
+</details>
 
 **C implementation:** [fdb_kvdb.c:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1431)
 
@@ -423,6 +443,8 @@ Source: [fdb_kvdb.c:1421](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 <a id="method-capi_70bb472b684b63b9"></a>
 ## `fdb_kv_set_blob`
+
+Set a blob KV. If it blob value is NULL, delete it. If not find it in flash, then create it.
 
 ### Arguments
 
@@ -437,8 +459,6 @@ Source: [fdb_kvdb.c:1421](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 fdb_err_t fdb_kv_set_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
 ```
-
-Set a blob KV. If it blob value is NULL, delete it. If not find it in flash, then create it.
 
 **Result:** result
 
@@ -458,6 +478,8 @@ Source: [fdb_kvdb.c:1391](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_628fca2eb651acab"></a>
 ## `fdb_kv_set_default`
 
+recovery all KV to default.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -469,8 +491,6 @@ Source: [fdb_kvdb.c:1391](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 fdb_err_t fdb_kv_set_default ( fdb_kvdb_t db )
 ```
-
-recovery all KV to default.
 
 **Result:** result
 
@@ -502,6 +522,8 @@ Source: [fdb_kvdb.c:1488](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_c205c0f8b5997740"></a>
 ## `fdb_kv_to_blob`
 
+Convert the KV object to blob object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -514,8 +536,6 @@ Source: [fdb_kvdb.c:1488](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 fdb_blob_t fdb_kv_to_blob ( fdb_kv_t kv , fdb_blob_t blob )
 ```
-
-Convert the KV object to blob object
 
 **Result:** new blob object
 
@@ -535,6 +555,8 @@ Source: [fdb_kvdb.c:735](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_779431ee1686438b"></a>
 ## `fdb_kvdb_check`
 
+The database inergrity check
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -546,8 +568,6 @@ Source: [fdb_kvdb.c:735](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 fdb_err_t fdb_kvdb_check ( fdb_kvdb_t db )
 ```
-
-The database inergrity check
 
 **Result:** result, FDB_NO_ERR: check OK
 
@@ -567,6 +587,8 @@ Source: [fdb_kvdb.c:1996](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_a5f7f34f4267829a"></a>
 ## `fdb_kvdb_control`
 
+This function will get or set some options of the database
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -578,8 +600,6 @@ Source: [fdb_kvdb.c:1996](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 void fdb_kvdb_control ( fdb_kvdb_t db , int cmd , void * arg )
 ```
-
-This function will get or set some options of the database
 
 **Native result:** `void`.
 
@@ -599,6 +619,8 @@ Source: [fdb_kvdb.c:1736](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_6806010c766cf349"></a>
 ## `fdb_kvdb_deinit`
 
+The KV database initialization.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -610,8 +632,6 @@ Source: [fdb_kvdb.c:1736](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 fdb_err_t fdb_kvdb_deinit ( fdb_kvdb_t db )
 ```
-
-The KV database initialization.
 
 **Result:** result
 
@@ -631,6 +651,8 @@ Source: [fdb_kvdb.c:1899](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_8a77e48d180e5fbd"></a>
 ## `fdb_kvdb_init`
 
+FlashDB database API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -647,10 +669,6 @@ Source: [fdb_kvdb.c:1899](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 fdb_err_t fdb_kvdb_init ( fdb_kvdb_t db , const char * name , const char * path , struct fdb_default_kv * default_kv , void * user_data )
 ```
 
-FlashDB database API
-
-The KV database initialization.
-
 **Result:** result
 
 **Call shape [`fdb_kvdb_init`](../db.lm2#L16244):**
@@ -658,6 +676,13 @@ The KV database initialization.
 ```lm2
 db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The KV database initialization.
+
+</details>
 
 **C implementation:** [fdb_kvdb.c:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=en#line-1811)
 
@@ -668,6 +693,8 @@ Source: [fdb_kvdb.c:1800](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 
 <a id="method-capi_53d690312f4cd225"></a>
 ## `fdb_tsdb_control`
+
+This function will get or set some options of the database
 
 ### Arguments
 
@@ -680,8 +707,6 @@ Source: [fdb_kvdb.c:1800](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 void fdb_tsdb_control ( fdb_tsdb_t db , int cmd , void * arg )
 ```
-
-This function will get or set some options of the database
 
 **Native result:** `void`.
 
@@ -701,6 +726,8 @@ Source: [fdb_tsdb.c:933](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_f2202867f1de65bf"></a>
 ## `fdb_tsdb_deinit`
 
+The time series database deinitialization.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -712,8 +739,6 @@ Source: [fdb_tsdb.c:933](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 fdb_err_t fdb_tsdb_deinit ( fdb_tsdb_t db )
 ```
-
-The time series database deinitialization.
 
 **Result:** result
 
@@ -733,6 +758,8 @@ Source: [fdb_tsdb.c:1107](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_ca803d6e3eef0857"></a>
 ## `fdb_tsdb_init`
 
+The time series database initialization.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -749,8 +776,6 @@ Source: [fdb_tsdb.c:1107](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 ```c
 fdb_err_t fdb_tsdb_init ( fdb_tsdb_t db , const char * name , const char * path , fdb_get_time get_time , size_t max_len , void * user_data )
 ```
-
-The time series database initialization.
 
 **Result:** result
 
@@ -770,6 +795,8 @@ Source: [fdb_tsdb.c:1008](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 <a id="method-capi_623cac68d2242bb3"></a>
 ## `fdb_tsl_append`
 
+Time series log API like a TSDB
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -783,10 +810,6 @@ Source: [fdb_tsdb.c:1008](https://github.com/armink/FlashDB/blob/6c722f169f27f99
 fdb_err_t fdb_tsl_append ( fdb_tsdb_t db , fdb_blob_t blob )
 ```
 
-Time series log API like a TSDB
-
-Append a new log to TSDB.
-
 **Result:** result
 
 **Call shape [`fdb_tsl_append`](../db.lm2#L16368):**
@@ -794,6 +817,13 @@ Append a new log to TSDB.
 ```lm2
 db\flash\flashdb\fdb_tsl_append(input_db input_blob)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Append a new log to TSDB.
+
+</details>
 
 **C implementation:** [fdb_tsdb.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-509)
 
@@ -804,6 +834,8 @@ Source: [fdb_tsdb.c:501](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 <a id="method-capi_6bd71d10c64285be"></a>
 ## `fdb_tsl_append_with_ts`
+
+Append a new log to TSDB with specific timestamp.
 
 ### Arguments
 
@@ -818,8 +850,6 @@ Source: [fdb_tsdb.c:501](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 fdb_err_t fdb_tsl_append_with_ts ( fdb_tsdb_t db , fdb_blob_t blob , fdb_time_t timestamp )
 ```
-
-Append a new log to TSDB with specific timestamp.
 
 **Result:** result
 
@@ -839,6 +869,8 @@ Source: [fdb_tsdb.c:525](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_ab0d367b26e8894d"></a>
 ## `fdb_tsl_clean`
 
+Clean all the data in the TSDB.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -849,17 +881,20 @@ Source: [fdb_tsdb.c:525](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 void fdb_tsl_clean ( fdb_tsdb_t db )
 ```
 
-Clean all the data in the TSDB.
-
 **Native result:** `void`.
-
-note: It's DANGEROUS. This operation is not reversible.
 
 **Call shape [`fdb_tsl_clean`](../db.lm2#L16083):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_clean(input_db)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: It's DANGEROUS. This operation is not reversible.
+
+</details>
 
 **C implementation:** [fdb_tsdb.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=en#line-926)
 
@@ -870,6 +905,8 @@ Source: [fdb_tsdb.c:919](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 
 <a id="method-capi_6895792beda91572"></a>
 ## `fdb_tsl_iter`
+
+The TSDB iterator for each TSL.
 
 ### Arguments
 
@@ -882,8 +919,6 @@ Source: [fdb_tsdb.c:919](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 void fdb_tsl_iter ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
 ```
-
-The TSDB iterator for each TSL.
 
 **Native result:** `void`.
 
@@ -903,6 +938,8 @@ Source: [fdb_tsdb.c:549](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_7079b27bf2efbd99"></a>
 ## `fdb_tsl_iter_by_time`
 
+The TSDB iterator for each TSL by timestamp.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -916,8 +953,6 @@ Source: [fdb_tsdb.c:549](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 void fdb_tsl_iter_by_time ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_cb cb , void * cb_arg )
 ```
-
-The TSDB iterator for each TSL by timestamp.
 
 **Native result:** `void`.
 
@@ -937,6 +972,8 @@ Source: [fdb_tsdb.c:682](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_6eb072a33ab15218"></a>
 ## `fdb_tsl_iter_reverse`
 
+The TSDB iterator for each TSL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -948,8 +985,6 @@ Source: [fdb_tsdb.c:682](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 void fdb_tsl_iter_reverse ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
 ```
-
-The TSDB iterator for each TSL.
 
 **Native result:** `void`.
 
@@ -969,6 +1004,8 @@ Source: [fdb_tsdb.c:599](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_f546146fef060058"></a>
 ## `fdb_tsl_max_blob_count`
 
+Get the maximum number of blobs that a TSL can hold, assuming all blobs are max_len (or FDB_TSDB_FIXED_BLOB_SIZE if defined).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -980,8 +1017,6 @@ Source: [fdb_tsdb.c:599](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 size_t fdb_tsl_max_blob_count ( fdb_tsdb_t db )
 ```
-
-Get the maximum number of blobs that a TSL can hold, assuming all blobs are max_len (or FDB_TSDB_FIXED_BLOB_SIZE if defined).
 
 **Result:** the database capacity
 
@@ -1014,6 +1049,8 @@ Source: [fdb_tsdb.c:807](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_bd98824c7c76f034"></a>
 ## `fdb_tsl_query_count`
 
+Query some TSL's count by timestamp and status.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1028,8 +1065,6 @@ Source: [fdb_tsdb.c:807](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 size_t fdb_tsl_query_count ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_status_t status )
 ```
-
-Query some TSL's count by timestamp and status.
 
 **Native result:** `size_t`.
 
@@ -1049,6 +1084,8 @@ Source: [fdb_tsdb.c:782](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_42139e95233cfaf0"></a>
 ## `fdb_tsl_set_status`
 
+Set the TSL status.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1062,8 +1099,6 @@ Source: [fdb_tsdb.c:782](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 fdb_err_t fdb_tsl_set_status ( fdb_tsdb_t db , fdb_tsl_t tsl , fdb_tsl_status_t status )
 ```
-
-Set the TSL status.
 
 **Result:** result
 
@@ -1083,6 +1118,8 @@ Source: [fdb_tsdb.c:829](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_b78d80e43a83c1f6"></a>
 ## `fdb_tsl_to_blob`
 
+Convert the TSL object to blob object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1095,8 +1132,6 @@ Source: [fdb_tsdb.c:829](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 fdb_blob_t fdb_tsl_to_blob ( fdb_tsl_t tsl , fdb_blob_t blob )
 ```
-
-Convert the TSL object to blob object
 
 **Result:** new blob object
 
@@ -1116,6 +1151,8 @@ Source: [fdb_tsdb.c:849](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 <a id="method-capi_7623fd8e8d7d9abc"></a>
 ## `lmx_fdb_set_callbacks`
 
+Set before initialization; use native typed fields, never void
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1127,8 +1164,6 @@ Source: [fdb_tsdb.c:849](https://github.com/armink/FlashDB/blob/6c722f169f27f99f
 ```c
 static inline void lmx_fdb_set_callbacks ( fdb_db_t db , lmx_fdb_callback lock , lmx_fdb_callback unlock )
 ```
-
-Set before initialization; use native typed fields, never void
 
 **Native result:** `void`.
 

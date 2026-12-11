@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_a0bedad9aeabdc21"></a>
 ## `cn_client_connect`
 
+The client will make an attempt to connect to all servers listed in the connect token, one after another. If no server can be connected to the client's state will be set to an error state. Call `cn_client_state_get` to get the client's state. Once `cn_client_connect` is called then successive calls to `cn_client_update` is expected, where `cn_client_update` will perform the connection handshake and make connection attempts to your servers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -47,8 +49,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 cn_result_t cn_client_connect ( cn_client_t * client , const uint8_t * connect_token )
 ```
-
-The client will make an attempt to connect to all servers listed in the connect token, one after another. If no server can be connected to the client's state will be set to an error state. Call `cn_client_state_get` to get the client's state. Once `cn_client_connect` is called then successive calls to `cn_client_update` is expected, where `cn_client_update` will perform the connection handshake and make connection attempts to your servers.
 
 **Native result:** `cn_result_t`.
 
@@ -338,6 +338,8 @@ Source: [cute_net.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_15e1535b21b03be7"></a>
 ## `cn_client_pop_packet`
 
+Returns a packet from the server if one is available. You must free this packet when you're done by calling `cn_client_free_packet`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -352,8 +354,6 @@ Source: [cute_net.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 bool cn_client_pop_packet ( cn_client_t * client , void * * packet , int * size , bool * was_sent_reliably )
 ```
-
-Returns a packet from the server if one is available. You must free this packet when you're done by calling `cn_client_free_packet`.
 
 **Native result:** `bool`.
 
@@ -373,6 +373,8 @@ Source: [cute_net.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_afdd0f2a9111ebd6"></a>
 ## `cn_client_send`
 
+Sends a packet to the server. If the packet size is too large (over 1k bytes) it will be split up and sent in smaller chunks.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -388,7 +390,16 @@ Source: [cute_net.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 cn_result_t cn_client_send ( cn_client_t * client , const void * packet , int size , bool send_reliably )
 ```
 
-Sends a packet to the server. If the packet size is too large (over 1k bytes) it will be split up and sent in smaller chunks.
+**Native result:** `cn_result_t`.
+
+**Call shape [`cn_client_send`](../net.lm2#L3843):**
+
+```lm2
+net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 `send_reliably` as true means the packet will be sent reliably an in-order relative to other
 reliable packets. Under packet loss the packet will continually be sent until an acknowledgement
@@ -411,13 +422,7 @@ constantly send packets back and forth each game tick. Each packet can confirm
 32 other packets, so as a rule of thumb make sure you are sending at least one
 packet for every 16 received.
 
-**Native result:** `cn_result_t`.
-
-**Call shape [`cn_client_send`](../net.lm2#L3843):**
-
-```lm2
-net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
-```
+</details>
 
 **Implementation in header:** [cute_net.h:9035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9035)
 
@@ -489,6 +494,8 @@ Source: [cute_net.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_d0044db4a141c00b"></a>
 ## `cn_client_update`
 
+You should call this one per game loop after calling `cn_client_connect`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -500,8 +507,6 @@ Source: [cute_net.h:414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 void cn_client_update ( cn_client_t * client , double dt , uint64_t current_time )
 ```
-
-You should call this one per game loop after calling `cn_client_connect`.
 
 **Native result:** `void`.
 
@@ -521,6 +526,8 @@ Source: [cute_net.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_fcfea6b32cc1ad85"></a>
 ## `cn_crypto_generate_key`
 
+Generates a cryptography key in a cryptographically secure way.
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -530,8 +537,6 @@ The C declaration does not specify an argument prototype.
 ```c
 cn_crypto_key_t cn_crypto_generate_key ( )
 ```
-
-Generates a cryptography key in a cryptographically secure way.
 
 **Native result:** `cn_crypto_key_t`.
 
@@ -547,6 +552,8 @@ Source: [cute_net.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_289e8abe792de50c"></a>
 ## `cn_crypto_random_bytes`
 
+Fills a buffer in a cryptographically secure way (i.e. a slow way).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -557,8 +564,6 @@ Source: [cute_net.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 void cn_crypto_random_bytes ( void * data , int byte_count )
 ```
-
-Fills a buffer in a cryptographically secure way (i.e. a slow way).
 
 **Native result:** `void`.
 
@@ -591,6 +596,8 @@ Source: [cute_net.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_5fd95a1d11d639ca"></a>
 ## `cn_crypto_sign_keygen`
 
+Generates a cryptographically secure keypair, used for facilitating connect tokens.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -601,8 +608,6 @@ Source: [cute_net.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 void cn_crypto_sign_keygen ( cn_crypto_sign_public_t * public_key , cn_crypto_sign_secret_t * secret_key )
 ```
-
-Generates a cryptographically secure keypair, used for facilitating connect tokens.
 
 **Native result:** `void`.
 
@@ -772,6 +777,8 @@ Source: [cute_net.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_93ec65605d376fc0"></a>
 ## `cn_generate_connect_token`
 
+Generates a connect token, useable by clients to authenticate and securely connect to a server. You can use this function whenever a validated client wants to join your game servers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -795,7 +802,16 @@ Source: [cute_net.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 cn_result_t cn_generate_connect_token ( uint64_t application_id , uint64_t creation_timestamp , const cn_crypto_key_t * client_to_server_key , const cn_crypto_key_t * server_to_client_key , uint64_t expiration_timestamp , uint32_t handshake_timeout , int address_count , const char * * address_list , uint64_t client_id , const uint8_t * user_data , const cn_crypto_sign_secret_t * shared_secret_key , uint8_t * token_ptr_out )
 ```
 
-Generates a connect token, useable by clients to authenticate and securely connect to a server. You can use this function whenever a validated client wants to join your game servers.
+**Native result:** `cn_result_t`.
+
+**Call shape [`cn_generate_connect_token`](../net.lm2#L4142):**
+
+```lm2
+net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 It's recommended to setup a web service specifically for allowing players to authenticate
 themselves (login). Once authenticated, the webservice can call this function and hand
@@ -809,13 +825,7 @@ which means the token cannot be modified or forged as long as the `shared_secret
 not leaked. In the event your secret key is accidentally leaked, you can always roll a
 new one and distribute it to your webservice and game servers.
 
-**Native result:** `cn_result_t`.
-
-**Call shape [`cn_generate_connect_token`](../net.lm2#L4142):**
-
-```lm2
-net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
-```
+</details>
 
 **Implementation in header:** [cute_net.h:5570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-5570)
 
@@ -1204,6 +1214,8 @@ Source: [cute_net.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_8d16859e2d296079"></a>
 ## `cn_server_pop_event`
 
+Server events notify of when a client connects/disconnects, or has sent a payload packet. You must free the payload packets with `cn_server_free_packet` when done.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1216,8 +1228,6 @@ Source: [cute_net.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 bool cn_server_pop_event ( cn_server_t * server , cn_server_event_t * event )
 ```
-
-Server events notify of when a client connects/disconnects, or has sent a payload packet. You must free the payload packets with `cn_server_free_packet` when done.
 
 **Native result:** `bool`.
 
@@ -1251,6 +1261,8 @@ Source: [cute_net.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_7ada3ae9978b32df"></a>
 ## `cn_server_send`
 
+Sends a packet to the client. If the packet size is too large (over 1k bytes) it will be split up and sent in smaller chunks.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1267,7 +1279,16 @@ Source: [cute_net.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 cn_result_t cn_server_send ( cn_server_t * server , const void * packet , int size , int client_index , bool send_reliably )
 ```
 
-Sends a packet to the client. If the packet size is too large (over 1k bytes) it will be split up and sent in smaller chunks.
+**Native result:** `cn_result_t`.
+
+**Call shape [`cn_server_send`](../net.lm2#L3971):**
+
+```lm2
+net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 `send_reliably` as true means the packet will be sent reliably an in-order relative to other
 reliable packets. Under packet loss the packet will continually be sent until an acknowledgement
@@ -1290,13 +1311,7 @@ constantly send packets back and forth each game tick. Each packet can confirm
 32 other packets, so as a rule of thumb make sure you are sending at least one
 packet for every 16 received.
 
-**Native result:** `cn_result_t`.
-
-**Call shape [`cn_server_send`](../net.lm2#L3971):**
-
-```lm2
-net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
-```
+</details>
 
 **Implementation in header:** [cute_net.h:9290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9290)
 
@@ -1307,6 +1322,8 @@ Source: [cute_net.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_5f50bd2ed16fd54f"></a>
 ## `cn_server_set_public_ip`
+
+WARNING -- For test/dev builds only!
 
 ### Arguments
 
@@ -1319,7 +1336,16 @@ Source: [cute_net.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 void cn_server_set_public_ip ( cn_server_t * server , const char * address_and_port )
 ```
 
-WARNING -- For test/dev builds only!
+**Native result:** `void`.
+
+**Call shape [`cn_server_set_public_ip`](../net.lm2#L3951):**
+
+```lm2
+net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If your server runs in the cloud with a public ip (highly recommended) this function is not at all necessary. However,
 for testing purposes a lot of developers want to start out with port forwarding on their personal machine. Unfortunately
@@ -1333,13 +1359,7 @@ a real public IP address.
 
 For some more info/context you can see the original GitHub issue on this topic: https://github.com/RandyGaul/cute_headers/issues/344
 
-**Native result:** `void`.
-
-**Call shape [`cn_server_set_public_ip`](../net.lm2#L3951):**
-
-```lm2
-net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
-```
+</details>
 
 **Implementation in header:** [cute_net.h:9305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9305)
 
@@ -1350,6 +1370,8 @@ Source: [cute_net.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_ea836941380d6452"></a>
 ## `cn_server_start`
+
+Starts up the server, ready to receive new client connections.
 
 ### Arguments
 
@@ -1364,11 +1386,6 @@ Source: [cute_net.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 cn_result_t cn_server_start ( cn_server_t * server , const char * address_and_port )
 ```
 
-Starts up the server, ready to receive new client connections.
-
-Please note that not all users will be able to access an ipv6 server address, so it might
-be good to also provide a way to connect through ipv4.
-
 **Native result:** `cn_result_t`.
 
 **Call shape [`cn_server_start`](../net.lm2#L3940):**
@@ -1376,6 +1393,14 @@ be good to also provide a way to connect through ipv4.
 ```lm2
 net\cute_net\cn_server_start(input_server input_address_and_port)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Please note that not all users will be able to access an ipv6 server address, so it might
+be good to also provide a way to connect through ipv4.
+
+</details>
 
 **Implementation in header:** [cute_net.h:9143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9143)
 

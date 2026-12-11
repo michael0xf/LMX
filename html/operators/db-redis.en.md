@@ -826,6 +826,18 @@ A synchronous context waits for command replies. An asynchronous context attache
   db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is similar to redisInitiateSSL() but does not require the caller
+  to directly interact with OpenSSL, and instead uses a redisSSLContext
+  previously created using redisCreateSSLContext().
+
+  A wrapper around redisSSLConnect() for users who use redisSSLContext and don't
+  manage their own SSL objects.
+
+  </details>
+
   **C implementation:** [ssl.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-508)
 
   Source: [ssl.c:503](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L503) · [hiredis_ssl.h:161](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L161)
@@ -855,6 +867,17 @@ A synchronous context waits for command replies. An asynchronous context attache
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This re-uses the exact same connect options as in the initial connection.
+  host, ip (or path), timeout and bind address are reused,
+  flags are used unmodified from the existing context.
+
+  Returns REDIS_OK on successful connect or REDIS_ERR otherwise.
+
+  </details>
 
   **C implementation:** [hiredis.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-771)
 
@@ -931,6 +954,31 @@ A synchronous context waits for command replies. An asynchronous context attache
   db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  cacert_filename is an optional name of a CA certificate/bundle file to load
+  and use for validation.
+
+  capath is an optional directory path where trusted CA certificate files are
+  stored in an OpenSSL-compatible structure.
+
+  cert_filename and private_key_filename are optional names of a client side
+  certificate and private key files to use for authentication. They need to
+  be both specified or omitted.
+
+  server_name is an optional and will be used as a server name indication
+  (SNI) TLS extension. Note that it is NOT matched against the certificate
+  the peer presents: to bind the connection to a specific peer identity, use
+  redisCreateSSLContextWithOptions() with the verify_name option.
+
+  If error is non-null, it will be populated in case the context creation fails
+  (returning a NULL).
+
+  redisSSLContext helper context initialization.
+
+  </details>
+
   **C implementation:** [ssl.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-251)
 
   Source: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L247) · [hiredis_ssl.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L117)
@@ -948,6 +996,16 @@ A synchronous context waits for command replies. An asynchronous context attache
   ```lm2
   db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  options contains a structure of SSL options to use.
+
+  If error is non-null, it will be populated in case the context creation fails
+  (returning a NULL).
+
+  </details>
 
   **C implementation:** [ssl.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-312)
 
@@ -985,6 +1043,15 @@ A synchronous context waits for command replies. An asynchronous context attache
   db\redis\hiredis\redisInitOpenSSL()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  OpenSSL requires one-time initialization before it can be used. Callers should
+  call this function only once, and only if OpenSSL is not directly initialized
+  elsewhere.
+
+  </details>
+
   **C implementation:** [ssl.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-188)
 
   Source: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L108) · [hiredis_ssl.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L115)
@@ -1014,6 +1081,13 @@ A synchronous context waits for command replies. An asynchronous context attache
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  redisSSLContext helper context destruction.
+
+  </details>
 
   **C implementation:** [ssl.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-202)
 
@@ -1829,6 +1903,13 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   db\redis\hiredis\freeReplyObject(input_reply)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free a reply object
+
+  </details>
+
   **C implementation:** [hiredis.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-91)
 
   Source: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L90) · [hiredis.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L136)
@@ -1895,6 +1976,14 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   db\redis\hiredis\redisAsyncHandleRead(input_ac)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function should be called when the socket is readable.
+  It processes all replies that can be read and executes their callbacks.
+
+  </details>
+
   **C implementation:** [async.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-724)
 
   Source: [async.c:721](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L721) · [async.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L134)
@@ -1940,6 +2029,14 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  After this function is called, you may use redisGetReplyFromReader to
+  see if there is a reply available.
+
+  </details>
 
   **C implementation:** [hiredis.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-983)
 
@@ -3065,6 +3162,30 @@ SDS strings track length and capacity separately from content. They can grow or 
   db\redis\hiredis\sdsIncrLen(input_s input_incr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is used in order to fix the string length after the
+  user calls sdsMakeRoomFor(), writes something after the end of
+  the current string, and finally needs to set the new length.
+
+  Note: it is possible to use a negative increment in order to
+  right-trim the string.
+
+  Usage example:
+
+  Using sdsIncrLen() and sdsMakeRoomFor() it is possible to mount the
+  following schema, to cat bytes coming from the kernel to the end of an
+  sds string without copying into an intermediate buffer:
+
+  oldlen = sdslen(s);
+  s = sdsMakeRoomFor(s, BUFFER_SIZE);
+  nread = read(fd, s+oldlen, BUFFER_SIZE);
+  ... check for nread <= 0 and handle it ...
+  sdsIncrLen(s, nread);
+
+  </details>
+
   **C implementation:** [sds.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-317)
 
   Source: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L294) · [sds.h:267](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267)
@@ -3083,6 +3204,18 @@ SDS strings track length and capacity separately from content. They can grow or 
   db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Enlarge the free space at the end of the sds string so that the caller
+  is sure that after calling this function can overwrite up to addlen
+  bytes after the end of the string, plus one more byte for nul term.
+
+  Note: this does not change the *length* of the sds string as returned
+  by sdslen(), but only the free buffer space we have.
+
+  </details>
+
   **C implementation:** [sds.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-197)
 
   Source: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L191) · [sds.h:265](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L265)
@@ -3100,6 +3233,14 @@ SDS strings track length and capacity separately from content. They can grow or 
   ```lm2
   db\redis\hiredis\sdsRemoveFreeSpace(input_s)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  After the call, the passed sds string is no longer valid and all the
+  references must be substituted with the new pointer returned by the call.
+
+  </details>
 
   **C implementation:** [sds.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-250)
 
@@ -3148,6 +3289,17 @@ SDS strings track length and capacity separately from content. They can grow or 
   ```lm2
   db\redis\hiredis\sds_malloc(input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Wrappers to the allocators used by SDS. Note that SDS will actually
+  just use the macros defined into sdsalloc.h in order to avoid to pay
+  the overhead of function calls. Here we define these wrappers only for
+  the programs SDS is linked to, if they want to touch the SDS internals
+  even if they use a different allocator.
+
+  </details>
 
   **C implementation:** [sds.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1114)
 
@@ -3217,6 +3369,14 @@ SDS strings track length and capacity separately from content. They can grow or 
   db\redis\hiredis\sdscat(input_s input_t)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  After the call, the passed sds string is no longer valid and all the
+  references must be substituted with the new pointer returned by the call.
+
+  </details>
+
   **C implementation:** [sds.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-396)
 
   Source: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L392) · [sds.h:235](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235)
@@ -3246,6 +3406,14 @@ SDS strings track length and capacity separately from content. They can grow or 
   ```lm2
   db\redis\hiredis\sdscatlen(input_s input_t input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  After the call, the passed sds string is no longer valid and all the
+  references must be substituted with the new pointer returned by the call.
+
+  </details>
 
   **C implementation:** [sds.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-381)
 
@@ -3277,6 +3445,14 @@ SDS strings track length and capacity separately from content. They can grow or 
   db\redis\hiredis\sdscatrepr(input_s input_p input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  After the call, the modified sds string is no longer valid and all the
+  references must be substituted with the new pointer returned by the call.
+
+  </details>
+
   **C implementation:** [sds.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-875)
 
   Source: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L869) · [sds.h:259](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259)
@@ -3294,6 +3470,14 @@ SDS strings track length and capacity separately from content. They can grow or 
   ```lm2
   db\redis\hiredis\sdscatsds(input_s input_t)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  After the call, the modified sds string is no longer valid and all the
+  references must be substituted with the new pointer returned by the call.
+
+  </details>
 
   **C implementation:** [sds.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-404)
 
@@ -3483,6 +3667,13 @@ SDS strings track length and capacity separately from content. They can grow or 
   db\redis\hiredis\sdsfromlonglong(input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sdscatprintf(sdsempty(),"%lld\n", value);
+
+  </details>
+
   **C implementation:** [sds.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-498)
 
   Source: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L494) · [sds.h:258](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
@@ -3500,6 +3691,14 @@ SDS strings track length and capacity separately from content. They can grow or 
   ```lm2
   db\redis\hiredis\sdsgrowzero(input_s input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  if the specified length is smaller than the current length, no operation
+  is performed.
+
+  </details>
 
   **C implementation:** [sds.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-363)
 
@@ -3587,6 +3786,17 @@ SDS strings track length and capacity separately from content. They can grow or 
   db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For instance: sdsmapchars(mystring, "ho", "01", 2)
+  will have the effect of turning the string "hello" into "0ell1".
+
+  The function returns the sds string pointer, that is always the same
+  as the input pointer since no resize is needed.
+
+  </details>
+
   **C implementation:** [sds.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1070)
 
   Source: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1061) · [sds.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261)
@@ -3623,6 +3833,20 @@ SDS strings track length and capacity separately from content. They can grow or 
   db\redis\hiredis\sdsnewlen(input_init input_initlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The string is always null-terminated (all the sds strings are, always) so
+  even if you create an sds string with:
+
+  mystring = sdsnewlen("abc",3);
+
+  You can print the string with printf() as there is an implicit \0 at the
+  end of the string. However the string is binary safe and can contain
+  \0 characters in the middle, as the length is stored in the sds header.
+
+  </details>
+
   **C implementation:** [sds.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-83)
 
   Source: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L71) · [sds.h:228](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
@@ -3648,6 +3872,19 @@ SDS strings track length and capacity separately from content. They can grow or 
   ```lm2
   db\redis\hiredis\sdsrange(input_s input_start input_end)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  start and end can be negative, where -1 means the last character of the
+  string, -2 the penultimate character, and so forth.
+
+  The interval is inclusive, so the start and end characters will be part
+  of the resulting string.
+
+  The string is modified in-place.
+
+  </details>
 
   **C implementation:** [sds.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-729)
 
@@ -3699,6 +3936,27 @@ SDS strings track length and capacity separately from content. They can grow or 
   db\redis\hiredis\sdssplitargs(input_line input_argc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  foo bar "newline are supported\n" and "\xff\x00otherstuff"
+
+  The number of arguments is stored into *argc, and an array
+  of sds is returned.
+
+  The caller should free the resulting array of sds strings with
+  sdsfreesplitres().
+
+  Note that sdscatrepr() is able to convert back a string into
+  a quoted string in the same format sdssplitargs() is able to parse.
+
+  The function returns the allocated tokens on success, even when the
+  input string is empty, or NULL if the input contains unbalanced
+  quotes or closed quotes followed by non space characters
+  as in: "foo"bar or "foo'
+
+  </details>
+
   **C implementation:** [sds.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-943)
 
   Source: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L924) · [sds.h:260](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260)
@@ -3716,6 +3974,23 @@ SDS strings track length and capacity separately from content. They can grow or 
   ```lm2
   db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On out of memory, zero length string, zero length
+  separator, NULL is returned.
+
+  Note that 'sep' is able to split a string using
+  a multi-character separator. For example
+  sdssplit("foo_-_bar","_-_"); will return two
+  elements "foo" and "bar".
+
+  This version of the function is binary-safe but
+  requires length arguments. sdssplit() is just the
+  same function but for zero-terminated strings.
+
+  </details>
 
   **C implementation:** [sds.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-812)
 
@@ -3771,6 +4046,22 @@ SDS strings track length and capacity separately from content. They can grow or 
   db\redis\hiredis\sdstrim(input_s input_cset)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  After the call, the modified sds string is no longer valid and all the
+  references must be substituted with the new pointer returned by the call.
+
+  Example:
+
+  s = sdsnew("AA...AA.a.aa.aHelloWorld     :::");
+  s = sdstrim(s,"Aa. :");
+  printf("%s\n", s);
+
+  Output will be just "Hello World".
+
+  </details>
+
   **C implementation:** [sds.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-694)
 
   Source: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L680) · [sds.h:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249)
@@ -3788,6 +4079,23 @@ SDS strings track length and capacity separately from content. They can grow or 
   ```lm2
   db\redis\hiredis\sdsupdatelen(input_s)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is useful when the sds string is hacked manually in some
+  way, like in the following example:
+
+  s = sdsnew("foobar");
+  s[2] = '\0';
+  sdsupdatelen(s);
+  printf("%d\n", sdslen(s));
+
+  The output will be "2", but if we comment out the call to sdsupdatelen()
+  the output will be "6" as the string was modified but the logical length
+  remains 6 bytes.
+
+  </details>
 
   **C implementation:** [sds.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-177)
 
@@ -4058,6 +4366,18 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns REDIS_OK when the buffer is empty, or (a part of) the buffer was
+  successfully written to the socket. When the buffer is empty after the
+  write operation, "done" is set to 1 (if given).
+
+  Returns REDIS_ERR if an unrecoverable error occurred in the underlying
+  c->funcs->write function.
+
+  </details>
+
   **C implementation:** [hiredis.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1011)
 
   Source: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1002) · [hiredis.h:331](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
@@ -4090,6 +4410,14 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   ```lm2
   db\redis\apr_util\redis_add_server(input_rc input_server)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Changing servers after startup may cause keys to go to
+  different servers.
+
+  </details>
 
   **C implementation:** [apr_redis.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-143)
 
@@ -4232,6 +4560,13 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: apr_redis_hash
+
+  </details>
 
   **C implementation:** [apr_redis.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-158)
 
@@ -4414,6 +4749,13 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   ```lm2
   db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: apr_reslist_create
+
+  </details>
 
   **C implementation:** [apr_redis.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=en#line-425)
 
@@ -5082,6 +5424,14 @@ Support interfaces select servers, manage timers, read statistics and connect cl
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Generic hash function (a popular one from Bernstein).
+  I tested a few and this was the best.
+
+  </details>
 
   **C implementation:** [dict.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-54)
 

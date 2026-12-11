@@ -233,6 +233,18 @@ The following methods operate on the selected family’s state and data.
   net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Cost is roughly linear in the number of emitted CAN frames plus log-time queue indexing.
+  Memory use is one TX transfer object plus one shared TX frame object per emitted CAN frame.
+
+  Returns true on success; false on invalid arguments, OOM, TX queue exhaustion, or no available interface.
+  See err.oom and err.tx_capacity for OOM/capacity failures; a drop because no requested interface is available
+  increments no counter.
+
+  </details>
+
   **C implementation:** [canard.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-881)
 
   Source: [canard.h:444](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L444) · [canard.h:457](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L457)
@@ -352,6 +364,18 @@ The following methods operate on the selected family’s state and data.
   net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The extent specifies the maximum message size that can be received from the subject; longer messages will be
+  truncated per the implicit truncation rule (see the Spec).
+  Subscription updates are log-time; per-remote RX session state is allocated lazily on demand.
+
+  Returns the passed subscription on success, the incumbent if there is already a subscription for the same subject,
+  or NULL if any of the arguments are invalid. Clobbers the passed subscription on failure.
+
+  </details>
+
   **C implementation:** [canard.c:1790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1790)
 
   Source: [canard.h:494](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L494) · [canard.h:504](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L504)
@@ -441,6 +465,47 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ATTENTION: Due to the v0 design, the problem of protocol version detection for correct frame parsing given
+  multi-frame transfers is undecidable without imposing constraints on the network configuration.
+
+  The core problem is that the protocol version is encoded in the initial state of the toggle bit, which is
+  by definition only observable in the first frame of a transfer; if there happen to be concurrent multi-frame
+  transfers emitted by the same node under the same transfer-ID under different versions, and their port-IDs
+  (and in the case of service transfers also the destination node-IDs, with a 1-bit bias) happen to alias
+  pathologically, remote subscribers will observe the two frame sequences as belonging to the same transfer.
+
+  Various heuristics exist, but due to intricate edge cases no robust solution exists for the general case.
+  The recommended solution is to adopt at least one of the following constraints on the network configuration:
+
+  - A single node-ID can only emit transfers of any single protocol version. The disambiguation problem is addressed
+  by the fact that the multi-frame reassembly state machine necessarily indexes states by the remote node-ID
+  (this is not an implementation detail but a requirement from the Specification of both UAVCAN v0 and Cyphal/CAN).
+  The first frame of any transfer is only accepted if the protocol version matches (it is observable reliably
+  in this case); subsequent frames even if aliased will not cause data corruption because without the start frame
+  the transfer will not be accepted. An application may maintain more than one node-ID with multiple canard_t.
+
+  - A single node-ID may emit transfers of both versions simultaneously as long as the resulting CAN IDs do not alias.
+  For example, if a v0 data type ID is chosen such that it maps a 1-bit onto a reserved 0-bit of the v1 CAN ID,
+  no ambiguity will occur.
+
+  The above concerns only data emission. It is always safe to receive transfers of any version from any node as long
+  as the above emission constraints are satisfied.
+
+  The legacy UAVCAN v0 protocol has 5-bit priority, which is obtained from 3-bit priority by left-shifting.
+
+  All legacy transfers are always sent in Classic CAN mode regardless of the FD flag.
+
+  To obtain the CRC seed, use canard_v0_crc_seed_from_data_type_signature(); if the payload does not exceed 7 bytes,
+  the CRC seed can be arbitrary since it is not needed for single-frame transfers.
+  The interface bitmap is ANDed with the node's available interfaces set at init, as in canard_publish().
+  Returns true on success; false on invalid arguments, OOM, TX queue exhaustion, or no available interface.
+  A nonzero local node-ID is required.
+
+  </details>
 
   **C implementation:** [canard.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-986)
 
@@ -627,6 +692,37 @@ Creation and initialization prepare working state; reset returns it to the start
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The PRNG seed must be likely to be distinct per node on the network; it may be a constant value.
+  In the absence of a true RNG, a good way to obtain the seed is to use a unique hardware identifier hashed
+  down to 64 bits with a good hash, e.g., rapidhash.
+
+  The local node-ID will be chosen randomly by default, and the stack will monitor the network for node-ID occupancy
+  and collisions, and will automatically migrate to a free node-ID shall a collision be detected.
+  If manual allocation is desired, use the corresponding function to set the node-ID after initialization.
+
+  The filter count is the number of CAN acceptance filters that the stack can utilize. It is possible to pass zero
+  filters if filtering is unneeded/unsupported. When the number of active subscriptions exceeds the number of
+  available filters, filter coalescence is performed, which however has a high complexity bound; it is thus
+  recommended that the number of filters is either large enough to accommodate all subscriptions,
+  or small enough in the single digits where the coalescence load remains low. The filter configuration is
+  recomputed and applied on every poll() following a change in the subscription set or local node-ID.
+
+  Steady-state heap use is O(queued TX transfers + queued TX frames + active RX sessions + RX slots).
+  Each RX slot is bounded by the subscription extent; filter recomputation may dominate only if coalescence is needed.
+
+  CAN FD mode is selected by default for outgoing frames; override the fd flag to change the mode if needed.
+
+  iface_bitmap is the set of interfaces available on this node; every enqueue interface bitmap is ANDed with it,
+  so a transfer targeting only unavailable interfaces is enqueued nowhere. Zero makes the node listen-only (no TX).
+  It may use only the CANARD_IFACE_COUNT least significant bits.
+
+  Returns true on success, false if any of the parameters are invalid.
+
+  </details>
 
   **C implementation:** [canard.c:1964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1964)
 

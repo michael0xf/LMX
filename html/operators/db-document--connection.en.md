@@ -197,6 +197,19 @@ A URI specifies addresses and connection options. Create a client or client pool
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_uri_get_option_as_bool --
+
+  Checks if the URI 'option' is set and of correct type (bool).
+
+  If not set, or set to invalid type, 'fallback' is returned.
+
+  NOTE: 'option' is case*in*sensitive.
+
+  </details>
+
   **C implementation:** [mongoc-uri.c:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3336)
 
   Source: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L159)
@@ -219,6 +232,23 @@ A URI specifies addresses and connection options. Create a client or client pool
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_uri_get_option_as_int32 --
+
+  Checks if the URI 'option' is set and of correct type (int32).
+  The special value '0' is considered as "unset".
+  This is so users can provide
+  sprintf("mongodb://localhost/?option=%d", myvalue) style connection
+  strings, and still apply default values.
+
+  If not set, or set to invalid type, 'fallback' is returned.
+
+  NOTE: 'option' is case*in*sensitive.
+
+  </details>
 
   **C implementation:** [mongoc-uri.c:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2974)
 
@@ -243,6 +273,24 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_uri_get_option_as_int64 --
+
+  Checks if the URI 'option' is set and of correct type (int32 or
+  int64).
+  The special value '0' is considered as "unset".
+  This is so users can provide
+  sprintf("mongodb://localhost/?option=%" PRId64, myvalue) style
+  connection strings, and still apply default values.
+
+  If not set, or set to invalid type, 'fallback' is returned.
+
+  NOTE: 'option' is case*in*sensitive.
+
+  </details>
+
   **C implementation:** [mongoc-uri.c:3189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3189)
 
   Source: [mongoc-uri.c:3165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3165) · [mongoc-uri.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L156)
@@ -264,6 +312,19 @@ A URI specifies addresses and connection options. Create a client or client pool
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_uri_get_option_as_utf8 --
+
+  Checks if the URI 'option' is set and of correct type (utf8).
+
+  If not set, or set to invalid type, 'fallback' is returned.
+
+  NOTE: 'option' is case*in*sensitive.
+
+  </details>
 
   **C implementation:** [mongoc-uri.c:3423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3423)
 
@@ -607,6 +668,28 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_uri_set_option_as_bool --
+
+  Sets a URI option 'after the fact'. Allows users to set individual
+  URI options without passing them as a connection string.
+
+  Only allows a set of known options to be set.
+
+  see: mongoc_uri_option_is_bool ().
+
+  Does in-place-update of the option BSON if 'option' is already set.
+  Appends the option to the end otherwise.
+
+  NOTE: If 'option' is already set, and is of invalid type, this
+  function will return false.
+
+  NOTE: 'option' is case*in*sensitive.
+
+  </details>
+
   **C implementation:** [mongoc-uri.c:3377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3377)
 
   Source: [mongoc-uri.c:3351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3351) · [mongoc-uri.h:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L171)
@@ -628,6 +711,28 @@ A URI specifies addresses and connection options. Create a client or client pool
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_uri_set_option_as_int32 --
+
+  Sets a URI option 'after the fact'. Allows users to set individual
+  URI options without passing them as a connection string.
+
+  Only allows a set of known options to be set.
+
+  see: mongoc_uri_option_is_int32 ().
+
+  Does in-place-update of the option BSON if 'option' is already set.
+  Appends the option to the end otherwise.
+
+  NOTE: If 'option' is already set, and is of invalid type, this
+  function will return false.
+
+  NOTE: 'option' is case*in*sensitive.
+
+  </details>
 
   **C implementation:** [mongoc-uri.c:3030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3030)
 
@@ -651,6 +756,28 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_uri_set_option_as_int64 --
+
+  Sets a URI option 'after the fact'. Allows users to set individual
+  URI options without passing them as a connection string.
+
+  Only allows a set of known options to be set.
+
+  see: mongoc_uri_option_is_int64 ().
+
+  Does in-place-update of the option BSON if 'option' is already set.
+  Appends the option to the end otherwise.
+
+  NOTE: If 'option' is already set, and is of invalid type, this
+  function will return false.
+
+  NOTE: 'option' is case*in*sensitive.
+
+  </details>
+
   **C implementation:** [mongoc-uri.c:3234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3234)
 
   Source: [mongoc-uri.c:3208](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3208) · [mongoc-uri.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L168)
@@ -672,6 +799,32 @@ A URI specifies addresses and connection options. Create a client or client pool
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_uri_set_option_as_utf8 --
+
+  Sets a URI option 'after the fact'. Allows users to set individual
+  URI options without passing them as a connection string.
+
+  Only allows a set of known options to be set.
+
+  see: mongoc_uri_option_is_utf8 ().
+
+  If the option is not already set, this function will append it to
+  the end of the options bson. NOTE: If the option is already set the entire
+  options bson will be overwritten, containing the new option=value
+  (at the same position).
+
+  NOTE: If 'option' is already set, and is of invalid type, this
+  function will return false.
+
+  NOTE: 'option' must be valid utf8.
+
+  NOTE: 'option' is case*in*sensitive.
+
+  </details>
 
   **C implementation:** [mongoc-uri.c:3468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3468)
 
@@ -1038,6 +1191,20 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\mongoc_client_destroy(input_client)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_destroy --
+
+  Destroys a mongoc_client_t and cleans up all resources associated
+  with the client instance.
+
+  is destroyed.
+
+  --------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [mongoc-client.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1201)
 
   Source: [mongoc-client.c:1183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1183) · [mongoc-client.h:176](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L176)
@@ -1106,6 +1273,15 @@ A URI specifies addresses and connection options. Create a client or client pool
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_get_uri --
+
+  Fetch the URI used for @client.
+
+  </details>
 
   **C implementation:** [mongoc-client.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1254)
 
@@ -1368,6 +1544,13 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+
+  </details>
+
   **C implementation:** [service-gcp.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-220)
 
   Source: [service-gcp.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L132) · [service-gcp.h:146](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L146)
@@ -1533,6 +1716,15 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_server_description_compressor_id --
+
+  Get the compressor id if compression was negotiated.
+
+  </details>
+
   **C implementation:** [mongoc-server-description.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-1096)
 
   Source: [mongoc-server-description.c:1082](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L1082) · [mongoc-server-description.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L57)
@@ -1558,6 +1750,16 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_server_description_destroy --
+
+  Destroy allocated resources within @description and free
+  .
+
+  </details>
+
   **C implementation:** [mongoc-server-description.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-170)
 
   Source: [mongoc-server-description.c:153](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L153) · [mongoc-server-description.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L33)
@@ -1579,6 +1781,15 @@ A URI specifies addresses and connection options. Create a client or client pool
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_server_description_hello_response --
+
+  Return this server's most recent "hello" command response.
+
+  </details>
 
   **C implementation:** [mongoc-server-description.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-388)
 
@@ -1602,6 +1813,15 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\mongoc_server_description_host(input_description)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_server_description_host --
+
+  Return a reference to the host associated with this server description.
+
+  </details>
+
   **C implementation:** [mongoc-server-description.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-298)
 
   Source: [mongoc-server-description.c:284](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L284) · [mongoc-server-description.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L42)
@@ -1623,6 +1843,15 @@ A URI specifies addresses and connection options. Create a client or client pool
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_id(input_description)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_server_description_id --
+
+  Get the id of this server.
+
+  </details>
 
   **C implementation:** [mongoc-server-description.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-279)
 
@@ -1658,6 +1887,17 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_server_description_new_copy --
+
+  A copy of a server description that you must destroy, or NULL.
+
+  -------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [mongoc-server-description.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-773)
 
   Source: [mongoc-server-description.c:763](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L763) · [mongoc-server-description.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L36)
@@ -1680,6 +1920,16 @@ A URI specifies addresses and connection options. Create a client or client pool
   db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_server_description_round_trip_time --
+
+  Get the round trip time of this server, which is the client's
+  measurement of the duration of a "hello" command.
+
+  </details>
+
   **C implementation:** [mongoc-server-description.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-324)
 
   Source: [mongoc-server-description.c:309](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L309) · [mongoc-server-description.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L48)
@@ -1701,6 +1951,16 @@ A URI specifies addresses and connection options. Create a client or client pool
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_type(input_description)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_server_description_type --
+
+  Get this server's type, one of the types defined in the Server
+  Discovery And Monitoring Spec.
+
+  </details>
 
   **C implementation:** [mongoc-server-description.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-344)
 

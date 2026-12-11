@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_dc0749b163baf200"></a>
 ## `H264E_encode`
 
+Encode single video frame
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -50,10 +52,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int H264E_encode ( H264E_persist_t * enc , H264E_scratch_t * scratch , const H264E_run_param_t * run_param , H264E_io_yuv_t * frame , unsigned char * * coded_data , int * sizeof_coded_data )
 ```
-
-Encode single video frame
-
-Output buffer is in the scratch RAM
 
 **Result:** -zero in case of success
 -error code (H264E_STATUS_*), if fails
@@ -76,6 +74,13 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Output buffer is in the scratch RAM
+
+</details>
+
 **Implementation in header:** [minih264e.h:11464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11464)
 
 Source: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291) · [minih264e.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L296) · [minih264e.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L292) · [minih264e.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L295) · [minih264e.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L294) · [minih264e.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L293) · [minih264e.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/minih264/minih264e.h#L297)
@@ -85,6 +90,8 @@ Source: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc
 
 <a id="method-capi_2f2d699135e1cf63"></a>
 ## `H264E_init`
+
+Initialize encoding session
 
 ### Arguments
 
@@ -98,8 +105,6 @@ Source: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc
 ```c
 int H264E_init ( H264E_persist_t * enc , const H264E_create_param_t * param )
 ```
-
-Initialize encoding session
 
 **Result:** -zero in case of success
 -error code (H264E_STATUS_*), if fails
@@ -120,6 +125,8 @@ Source: [minih264e.h:270](https://github.com/lieff/minih264/blob/207dee34b6996cc
 <a id="method-capi_27a199f78f570bbc"></a>
 ## `H264E_set_vbv_state`
 
+This is a "hack" function to set internal rate-control state Note that encoder allows application to completely override rate-control, so this function should be used only by lazy coders, who just want to change VBV size, without implementing custom rate-control.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -132,10 +139,6 @@ Source: [minih264e.h:270](https://github.com/lieff/minih264/blob/207dee34b6996cc
 void H264E_set_vbv_state ( H264E_persist_t * enc , int vbv_size_bytes , int vbv_fullness_bytes )
 ```
 
-This is a "hack" function to set internal rate-control state Note that encoder allows application to completely override rate-control, so this function should be used only by lazy coders, who just want to change VBV size, without implementing custom rate-control.
-
-Note that H.264 level defined by VBV size on initialization.
-
 **Native result:** `void`.
 
 **Call shape [`H264E_set_vbv_state`](../video.lm2#L2405):**
@@ -143,6 +146,13 @@ Note that H.264 level defined by VBV size on initialization.
 ```lm2
 video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that H.264 level defined by VBV size on initialization.
+
+</details>
 
 **Implementation in header:** [minih264e.h:11708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11708)
 
@@ -153,6 +163,8 @@ Source: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc
 
 <a id="method-capi_456860c95259f83f"></a>
 ## `H264E_sizeof`
+
+Return persistent and scratch memory requirements for given encoding options.
 
 ### Arguments
 
@@ -167,8 +179,6 @@ Source: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc
 ```c
 int H264E_sizeof ( const H264E_create_param_t * param , int * sizeof_persist , int * sizeof_scratch )
 ```
-
-Return persistent and scratch memory requirements for given encoding options.
 
 **Result:** -zero in case of success
 -error code (H264E_STATUS_*), if fails

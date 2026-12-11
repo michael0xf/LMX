@@ -1328,6 +1328,13 @@ FitsOneFrame:
 
   **Форма вызова `quiet_get_last_error`:** Объявление f() в C99 не задаёт требования к argument
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  quiet_get_last_error извлекает последний набор ошибок. Если libquiet был скомпилирован с pthread, то эта ошибка будет характерна для thread, в котором он вызывается.
+
+  </details>
+
   **Реализация C:** [error.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Ferror.c&lang=ru#line-47)
 
   Источник: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L32) · [quiet.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L39)

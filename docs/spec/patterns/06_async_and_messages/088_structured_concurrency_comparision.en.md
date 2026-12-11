@@ -39,7 +39,9 @@ ScopeMessage:
 
 Each [message handler](../MESSAGE_HTTP_PROFILE.md) owns its data and processes requests one at a time. `post` delivers a request to its destination and associates it with the reply.
 
-The host launches exactly two direct children of ScopeMessage; stopped(childId:0|1,ok:0|1,value:int) arrives only after cleanup and safe child termination. lifecycle.requestStopChildren():void sends stop through the standard Thread.children without a second registry. result.finish(ok:int,total:int):void closes the scope after the barrier; when ok=0, total is not a successful result. November 23 shortening: The two child IDs 0 and 1 select one shared duplicate-notification branch; lifecycle and result barrier are unchanged.
+The host starts two direct children of `ScopeMessage`. Each reports `stopped` only after cleanup and termination. The `seen` field makes each child's notification count once.
+
+The first failure calls `requestStopChildren()`. `result\finish` sends the final outcome only after both termination notifications. When `ok=0`, the accumulated total is not a successful result. The parent therefore waits for all children even when one fails.
 
 [Standalone listing](examples/lmx/088_structured_concurrency.lm3)
 
@@ -68,7 +70,7 @@ func Scope(a, b func(context.Context) (int, error)) (int, error) {
 }
 ```
 
-Go excerpt; imports are listed where needed; the package/harness is omitted. The host launches exactly two direct children of ScopeMessage; stopped(childId:0|1,ok:0|1,value:int) arrives only after cleanup and safe child termination. lifecycle.requestStopChildren():void sends stop through the standard Thread.children without a second registry. result.finish(ok:int,total:int):void closes the scope after the barrier; when ok=0, total is not a successful result.
+Two goroutines run the actions with one cancellation context. The first failure calls `cancel()`, but each action must cooperate with cancellation. The `WaitGroup` keeps `Scope` open until both actions have finished.
 
 [Standalone listing](examples/go/088_structured_concurrency.go)
 
@@ -95,7 +97,9 @@ gather(Children, Total, Error) ->
     end.
 ```
 
-Erlang functions for a single module; -module/-export and the launching test are omitted. The host launches exactly two direct children of ScopeMessage; stopped(childId:0|1,ok:0|1,value:int) arrives only after cleanup and safe child termination. lifecycle.requestStopChildren():void sends stop through the standard Thread.children without a second registry. result.finish(ok:int,total:int):void closes the scope after the barrier; when ok=0, total is not a successful result. In this limited fixture, scope is called once in a separate, newly created collector process with an empty mailbox; it receives only the results and DOWN notifications from the two monitored children created. Use in a shared mailbox requires scope correlation and filtering by the scope's own monitor references; the gather shown here does not provide such general routing.
+Each action runs in a monitored process. On failure, `gather` sends `shutdown` to the others and continues waiting for `DOWN` messages confirming termination.
+
+The example calls `scope` once in a separate process with an empty mailbox. That mailbox receives only results and `DOWN` messages from the two children. A shared mailbox would require filtering by the scope's monitor references; here the dedicated process supplies that isolation.
 
 [Standalone listing](examples/erlang/088_structured_concurrency.erl)
 

@@ -51,6 +51,19 @@ The following methods operate on the selected family’s state and data.
   crypto\certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse one or more CRLs and add them to the chained list
+
+  note: Multiple CRLs are accepted only if using PEM format
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  </details>
+
   **C implementation:** [x509_crl.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=en#line-505)
 
   Source: [x509_crl.c:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crl.c#L502) · [x509_crl.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L111)
@@ -70,6 +83,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse one  CRLs in DER format and append it to the chained list
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  </details>
 
   **C implementation:** [x509_crl.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=en#line-283)
 
@@ -103,6 +127,19 @@ The following methods operate on the selected family’s state and data.
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Load one or more CRLs and add them to the chained list
+
+  note: Multiple CRLs are accepted only if using PEM format
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  </details>
+
   **C implementation:** [x509_crl.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=en#line-567)
 
   Source: [x509_crl.c:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crl.c#L564) · [x509_crl.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L130)
@@ -126,6 +163,30 @@ The following methods operate on the selected family’s state and data.
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For CRTs in PEM encoding, the function parses permissively:
+  if at least one certificate can be parsed, the function
+  returns the number of certificates for which parsing failed
+  (hence `0` if all certificates were parsed successfully).
+  If no certificate could be parsed, the function returns
+  the first (negative) error encountered during parsing.
+
+  PEM encoded certificates may be interleaved by other data
+  such as human readable descriptions of their content, as
+  long as the certificates are enclosed in the PEM specific
+  '-----{BEGIN/END} CERTIFICATE-----' delimiters.
+
+  Parse one or more PEM certificates from a buffer and add them to the chained
+  list
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  </details>
+
   **C implementation:** [x509_crt.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1399)
 
   Source: [x509_crt.c:1395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L1395) · [x509_crt.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L495)
@@ -146,6 +207,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: `cn` is parsed as an IPv6 address if string contains ':',
+  else `cn` is parsed as an IPv4 address.
+
+  </details>
 
   **C implementation:** [x509_crt.c:2885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-2885)
 
@@ -168,6 +237,22 @@ The following methods operate on the selected family’s state and data.
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  buf. In particular, `buf` may be destroyed or reused
+  after this call returns. To avoid duplicating the CRT
+  buffer (at the cost of stricter lifetime constraints),
+  use mbedtls_x509_crt_parse_der_nocopy() instead.
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  note: This function makes an internal copy of the CRT buffer
+
+  </details>
+
   **C implementation:** [x509_crt.c:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1388)
 
   Source: [x509_crt.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L344) · [x509_crt.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L368)
@@ -188,6 +273,21 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  note: This call is functionally equivalent to
+  mbedtls_x509_crt_parse_der(), but it avoids creating a
+  copy of the input buffer at the cost of stronger lifetime
+  constraints. This is useful in constrained environments
+  where duplication of the CRT cannot be tolerated.
+
+  </details>
 
   **C implementation:** [x509_crt.c:1371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1371)
 
@@ -210,6 +310,30 @@ The following methods operate on the selected family’s state and data.
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  note: This call is functionally equivalent to
+  mbedtls_x509_crt_parse_der(), and/or
+  mbedtls_x509_crt_parse_der_nocopy()
+  but it calls the callback with every unsupported
+  certificate extension and additionally the
+  "certificate policies" extension if it contains any
+  unsupported certificate policies. The callback must return a negative error code if it
+  does not know how to handle such an extension. When the callback fails to parse a critical extension
+  mbedtls_x509_crt_parse_der_with_ext_cb() also fails.
+
+  When the callback fails to parse a non critical extension
+  mbedtls_x509_crt_parse_der_with_ext_cb() simply skips
+  the extension and continues parsing. Future versions of the library may invoke the callback
+  in other cases, if and when the need arises.
+
+  </details>
+
   **C implementation:** [x509_crt.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1378)
 
   Source: [x509_crt.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L409) · [x509_crt.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L453)
@@ -230,6 +354,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Load one or more certificates and add them to the chained list
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  </details>
 
   **C implementation:** [x509_crt.c:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1513)
 
@@ -272,6 +407,19 @@ The following methods operate on the selected family’s state and data.
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse a CSR, allowing for PEM or raw DER encoding
+
+  note: See notes for `mbedtls_x509_csr_parse_der`()
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  </details>
+
   **C implementation:** [x509_csr.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=en#line-463)
 
   Source: [x509_csr.c:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L460) · [x509_csr.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L156)
@@ -291,6 +439,21 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse a CSR in DER format
+
+  note: Any unsupported requested extensions are silently
+  ignored, unless the critical flag is set, in which case
+  the CSR is rejected.
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  </details>
 
   **C implementation:** [x509_csr.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=en#line-443)
 
@@ -312,6 +475,22 @@ The following methods operate on the selected family’s state and data.
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse a CSR in DER format with callback for unknown extensions
+
+  note: Any unsupported requested extensions are silently
+  ignored, unless the critical flag is set, in which case
+  the result of the callback function decides whether
+  CSR is rejected.
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  </details>
+
   **C implementation:** [x509_csr.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=en#line-452)
 
   Source: [x509_csr.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L449) · [x509_csr.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L130)
@@ -332,6 +511,15 @@ The following methods operate on the selected family’s state and data.
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Load a CSR into the structure
+
+  note: See notes for `mbedtls_x509_csr_parse`()
+
+  </details>
+
   **C implementation:** [x509_csr.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=en#line-513)
 
   Source: [x509_csr.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L510) · [x509_csr.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L175)
@@ -342,7 +530,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1608)
 
-  Write a built up certificate to a X509 DER structure Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
+  Write a built up certificate to a X509 DER structure
 
   **Result:** length of data written if successful, or a specific
   error code
@@ -352,6 +540,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write a built up certificate to a X509 DER structure
+
+  Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
+
+  note: `f_rng` is used for the signature operation.
+
+  </details>
 
   **C implementation:** [x509write_crt.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-421)
 
@@ -373,6 +572,13 @@ The following methods operate on the selected family’s state and data.
   crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: `f_rng` is used for the signature operation.
+
+  </details>
+
   **C implementation:** [x509write_crt.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-665)
 
   Source: [x509_crt.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1183) · [x509_crt.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1196)
@@ -383,7 +589,7 @@ The following methods operate on the selected family’s state and data.
 
 - [`crypto\certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1743)
 
-  Write a CSR (Certificate Signing Request) to a DER structure Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
+  Write a CSR (Certificate Signing Request) to a DER structure
 
   **Result:** length of data written if successful, or a specific
   error code
@@ -393,6 +599,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write a CSR (Certificate Signing Request) to a DER structure
+
+  Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
+
+  note: `f_rng` is used for the signature operation.
+
+  </details>
 
   **C implementation:** [x509write_csr.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-289)
 
@@ -413,6 +630,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: `f_rng` is used for the signature operation.
+
+  </details>
 
   **C implementation:** [x509write_csr.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-314)
 
@@ -454,6 +678,26 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  crt->subject_alt_names sequence, and pass it to
+  this function.
+
+  note: Supported GeneralName types, as defined in RFC 5280:
+  "rfc822Name", "dnsName", "directoryName",
+  "uniformResourceIdentifier" and "hardware_module_name"
+  of type "otherName", as defined in RFC 4108.
+
+  note: This function should be called on a single raw data of
+  subject alternative name. For example, after successful
+  certificate parsing, one must iterate on every item in the
+  warning: The target structure contains pointers to the raw data of the
+  parsed certificate, and its lifetime is restricted by the
+  lifetime of the certificate.
+
+  </details>
 
   **C implementation:** [x509.c:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-1394)
 
@@ -507,6 +751,13 @@ Verification checks signatures, certificate constraints and selected trust ancho
   crypto\certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return an informational string about the CRL.
+
+  </details>
+
   **C implementation:** [x509_crl.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=en#line-589)
 
   Source: [x509_crl.c:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crl.c#L586) · [x509_crl.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L148)
@@ -524,6 +775,13 @@ Verification checks signatures, certificate constraints and selected trust ancho
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize a CRL chain
+
+  </details>
 
   **C implementation:** [x509_crl.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=en#line-664)
 
@@ -546,6 +804,13 @@ Verification checks signatures, certificate constraints and selected trust ancho
   crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Usually only makes sense on leaf certificates.
+
+  </details>
+
   **C implementation:** [x509_crt.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1961)
 
   Source: [x509_crt.h:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L845) · [x509_crt.h:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L858)
@@ -567,6 +832,20 @@ Verification checks signatures, certificate constraints and selected trust ancho
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Except for decipherOnly and encipherOnly, a bit set in the
+  usage argument means this bit MUST be set in the
+  certificate. For decipherOnly and encipherOnly, it means
+  that bit MAY be set.
+
+  note: You should only call this function on leaf certificates, on
+  (intermediate) CAs the keyUsage extension is automatically
+  checked by `mbedtls_x509_crt_verify`().
+
+  </details>
 
   **C implementation:** [x509_crt.c:1935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1935)
 
@@ -602,6 +881,13 @@ Verification checks signatures, certificate constraints and selected trust ancho
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return 1 if the certificate is revoked, or 0 otherwise.
+
+  </details>
+
   **C implementation:** [x509_crt.c:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1995)
 
   Source: [x509_crt.c:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L1992) · [x509_crt.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L863)
@@ -626,6 +912,55 @@ Verification checks signatures, certificate constraints and selected trust ancho
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The verify callback is a user-supplied callback that
+  can clear / modify / add flags for a certificate. If set,
+  the verification callback is called for each
+  certificate in the chain (from the trust-ca down to the
+  presented crt). The parameters for the callback are:
+  (void *parameter, mbedtls_x509_crt *crt, int certificate_depth,
+  int *flags). With the flags representing current flags for
+  that specific certificate and the certificate depth from
+  the bottom (Peer cert depth = 0).
+
+  All flags left after returning from the callback
+  are also returned to the application. The function should
+  return 0 for anything (including invalid certificates)
+  other than fatal error, as a non-zero return code
+  immediately aborts the verification process. For fatal
+  errors, a specific error code should be used (different
+  from MBEDTLS_ERR_X509_CERT_VERIFY_FAILED which should not
+  be returned at this point), or MBEDTLS_ERR_X509_FATAL_ERROR
+  can be used if no better code is available.
+
+  *flags will have one or more
+  MBEDTLS_X509_BADCERT_XXX or `MBEDTLS_X509_BADCRL_XXX`
+  flags set.
+
+  Verify the certificate validity (default profile, not restartable)
+
+  note: In case verification failed, the results can be displayed
+  using `mbedtls_x509_crt_verify_info`()
+
+  note: Same as `mbedtls_x509_crt_verify_with_profile`() with the
+  default security profile.
+
+  note: It is your responsibility to provide up-to-date CRLs for
+  all trusted CAs. If no CRL is provided for the CA that was
+  used to sign the certificate, CRL verification is skipped
+  silently, that is *without* setting any flag.
+
+  note: The `trust_ca` list can contain two types of certificates:
+  (1) those of trusted root CAs, so that certificates
+  chaining up to those CAs will be trusted, and (2)
+  self-signed end-entity certificates to be trusted (for
+  specific peers you know) - in that case, the self-signed
+  certificate doesn't need to have the CA bit set.
+
+  </details>
 
   **C implementation:** [x509_crt.c:3159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-3159)
 
@@ -670,6 +1005,15 @@ Verification checks signatures, certificate constraints and selected trust ancho
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Performs the same job as `mbedtls_crt_verify_with_profile`()
+  but can return early and restart according to the limit
+  set with `mbedtls_ecp_set_max_ops`() to reduce blocking.
+
+  </details>
+
   **C implementation:** [x509_crt.c:3210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-3210)
 
   Source: [x509_crt.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L719) · [x509_crt.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L745)
@@ -689,6 +1033,14 @@ Verification checks signatures, certificate constraints and selected trust ancho
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Verify the certificate validity (user-chosen profile, CA callback,
+  not restartable).
+
+  </details>
 
   **C implementation:** [x509_crt.c:3195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-3195)
 
@@ -714,6 +1066,24 @@ Verification checks signatures, certificate constraints and selected trust ancho
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  *flags will have one or more
+  MBEDTLS_X509_BADCERT_XXX or `MBEDTLS_X509_BADCRL_XXX`
+  flags set.
+
+  Verify the certificate validity (user-chosen profile, not restartable)
+
+  note: Same as `mbedtls_x509_crt_verify`(), but with explicit
+  security profile.
+
+  note: The restrictions on keys (RSA minimum size, allowed curves
+  for ECDSA) apply to all certificates: trusted root,
+  intermediate CAs if any, and end entity certificate.
+
+  </details>
 
   **C implementation:** [x509_crt.c:3176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-3176)
 
@@ -835,6 +1205,13 @@ The following methods operate on the selected family’s state and data.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return an informational string about the CSR.
+
+  </details>
+
   **C implementation:** [x509_csr.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=en#line-537)
 
   Source: [x509_csr.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L534) · [x509_csr.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L189)
@@ -890,6 +1267,16 @@ Creation and initialization prepare working state; reset returns it to the start
   crypto\certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  References:
+  - certificates: RFC 5280, updated by RFC 6818
+  - CSRs: PKCS#10 v1.7 aka RFC 2986
+  - attributes: PKCS#9 v2.0 aka RFC 2985
+
+  </details>
+
   **C implementation:** [x509write_crt.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-40)
 
   Source: [x509write_crt.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509write_crt.c#L7) · [x509_crt.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L934)
@@ -907,6 +1294,15 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  References:
+  - CSRs: PKCS#10 v1.7 aka RFC 2986
+  - attributes: PKCS#9 v2.0 aka RFC 2985
+
+  </details>
 
   **C implementation:** [x509write_csr.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-39)
 
@@ -1097,6 +1493,20 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated and will be removed in a
+  future version of the library. Please use
+  mbedtls_x509write_crt_set_serial_raw() instead.
+
+  note: Even though the MBEDTLS_BIGNUM_C guard looks redundant since
+  X509 depends on PK and PK depends on BIGNUM, this emphasizes
+  a direct dependency between X509 and BIGNUM which is going
+  to be deprecated in the future.
+
+  </details>
+
   **C implementation:** [x509write_crt.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-99)
 
   Source: [x509_crt.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L952) · [x509_crt.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L969)
@@ -1248,6 +1658,19 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The  decipherOnly  flag from the Key Usage
+  extension is represented by bit 8 (i.e.
+  0x8000 ), which cannot typically be represented
+  in an unsigned char. Therefore, the flag
+  decipherOnly  (i.e.
+  #MBEDTLS_X509_KU_DECIPHER_ONLY) cannot be set using this
+  function.
+
+  </details>
+
   **C implementation:** [x509write_csr.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-88)
 
   Source: [x509_csr.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L263) · [x509_csr.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L280)
@@ -1338,6 +1761,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: "dnsName", "uniformResourceIdentifier", "IP address",
+  "otherName", and "DirectoryName", as defined in RFC 5280,
+  are supported.
+
+  </details>
+
   **C implementation:** [x509write_crt.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=en#line-151)
 
   Source: [x509_crt.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L232) · [x509_crt.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L244)
@@ -1409,6 +1841,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Only "dnsName", "uniformResourceIdentifier" and "otherName",
+  as defined in RFC 5280, are supported.
+
+  </details>
 
   **C implementation:** [x509write_csr.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=en#line-82)
 
@@ -1527,6 +1967,13 @@ Queries read certificate fields; initialization and release manage the context l
   crypto\certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return an informational string about the certificate.
+
+  </details>
+
   **C implementation:** [x509_crt.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-1756)
 
   Source: [x509_crt.c:1751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L1751) · [x509_crt.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L569)
@@ -1544,6 +1991,13 @@ Queries read certificate fields; initialization and release manage the context l
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize a certificate chain
+
+  </details>
 
   **C implementation:** [x509_crt.c:3229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=en#line-3229)
 
@@ -1602,6 +2056,14 @@ Queries read certificate fields; initialization and release manage the context l
   crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Intended use is to compare function result to dn->next
+  in order to detect boundaries of multi-valued RDNs.
+
+  </details>
+
   **Implementation in header:** [x509.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509.h&lang=en#line-354)
 
   Source: [x509.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L343) · [x509.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L354)
@@ -1622,6 +2084,14 @@ Queries read certificate fields; initialization and release manage the context l
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Store the name in printable form into buf; no more
+  than size characters will be written
+
+  </details>
 
   **C implementation:** [x509.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-812)
 
@@ -1662,6 +2132,14 @@ Queries read certificate fields; initialization and release manage the context l
   crypto\certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Store the serial in printable form into buf; no more
+  than size characters will be written
+
+  </details>
+
   **C implementation:** [x509.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-945)
 
   Source: [x509.c:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509.c#L941) · [x509.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L363)
@@ -1681,6 +2159,15 @@ Queries read certificate fields; initialization and release manage the context l
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function allocates a linked list, and places the head
+  pointer in `head.` This list must later be freed by a
+  call to mbedtls_asn1_free_named_data_list().
+
+  </details>
 
   **C implementation:** [x509_create.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_create.c&lang=en#line-281)
 
@@ -1746,6 +2233,14 @@ Queries read certificate fields; initialization and release manage the context l
   crypto\certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Intended usage is "if( is_future( valid_from ) ) ERROR".
+  Hence the return value of 1 if on internal errors.
+
+  </details>
+
   **C implementation — source variants:** [x509.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-1086) · [x509.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-1105)
 
   Source: [x509.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L415) · [x509.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L427)
@@ -1780,6 +2275,14 @@ Queries read certificate fields; initialization and release manage the context l
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Intended usage is "if( is_past( valid_to ) ) ERROR".
+  Hence the return value of 1 if on internal errors.
+
+  </details>
 
   **C implementation — source variants:** [x509.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-1075) · [x509.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=en#line-1099)
 

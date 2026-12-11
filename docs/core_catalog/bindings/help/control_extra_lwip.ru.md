@@ -76,6 +76,8 @@ net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
 <a id="method-capi_42f66d3a4f6f2ddd"></a>
 ## `acd_arp_reply`
 
+Обрабатывает каждый входящий packet ARP, вызываемый etharp_input().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -86,8 +88,6 @@ net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
 ```c
 void acd_arp_reply ( struct netif * netif , struct etharp_hdr * hdr )
 ```
-
-Обрабатывает каждый входящий packet ARP, вызываемый etharp_input().
 
 **Нативный результат:** `void`.
 
@@ -256,6 +256,8 @@ net\lwip\acd_stop(input_acd)
 <a id="method-capi_e1a2e1ecd5a902fc"></a>
 ## `acd_tmr`
 
+Должен вызываться в цикле каждые ACD_TMR_INTERVAL миллисекунды.
+
 ### Аргументы
 
 Без аргументов.
@@ -263,8 +265,6 @@ net\lwip\acd_stop(input_acd)
 ```c
 void acd_tmr ( void )
 ```
-
-Должен вызываться в цикле каждые ACD_TMR_INTERVAL миллисекунды.
 
 **Нативный результат:** `void`.
 
@@ -678,6 +678,8 @@ net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
 <a id="method-capi_1680056830f5a33b"></a>
 ## `altcp_listen_with_backlog_and_err`
 
+вернуть conn для совместимости исходного кода только с callback tcp API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -691,8 +693,6 @@ net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
 ```c
 struct altcp_pcb * altcp_listen_with_backlog_and_err ( struct altcp_pcb * conn , u8_t backlog , err_t * err )
 ```
-
-вернуть conn для совместимости исходного кода только с callback tcp API
 
 **Нативный результат:** `struct altcp_pcb *`.
 
@@ -1202,6 +1202,8 @@ ReadAltcpSndqueuelen:
 <a id="method-capi_a0d65f43bbf912e9"></a>
 ## `altcp_tcp_alloc`
 
+function allocator altcp_tcp соответствует `altcp_allocator_t` / `altcp_new`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1215,10 +1217,6 @@ ReadAltcpSndqueuelen:
 struct altcp_pcb * altcp_tcp_alloc ( void * arg , u8_t ip_type )
 ```
 
-function allocator altcp_tcp соответствует `altcp_allocator_t` / `altcp_new`.
-
-pointer arg не используется для TCP.
-
 **Нативный результат:** `struct altcp_pcb *`.
 
 **Форма вызова [`altcp_tcp_alloc`](../net.lm2#L20166):**
@@ -1226,6 +1224,13 @@ pointer arg не используется для TCP.
 ```lm2
 net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pointer arg не используется для TCP.
+
+</details>
 
 **Реализация C:** [altcp_tcp.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=ru#line-218)
 
@@ -1297,6 +1302,8 @@ net\lwip\altcp_tcp_wrap(input_tpcb)
 <a id="method-capi_ccbf318900e82b72"></a>
 ## `altcp_tls_alloc`
 
+altcp_allocator_t / `altcp_new`. 'arg'  должен содержать структуру altcp_tls_config *.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1310,10 +1317,6 @@ net\lwip\altcp_tcp_wrap(input_tpcb)
 struct altcp_pcb * altcp_tls_alloc ( void * arg , u8_t ip_type )
 ```
 
-altcp_allocator_t / `altcp_new`. 'arg'  должен содержать структуру altcp_tls_config *.
-
-Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
-
 **Нативный результат:** `struct altcp_pcb *`.
 
 **Форма вызова [`altcp_tls_alloc`](../net.lm2#L20173):**
@@ -1321,6 +1324,13 @@ altcp_allocator_t / `altcp_new`. 'arg'  должен содержать стру
 ```lm2
 net\lwip\altcp_tls_alloc(input_arg input_ip_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
+
+</details>
 
 **Реализация C:** [altcp_alloc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=ru#line-80)
 
@@ -1515,6 +1525,8 @@ net\lwip\altcp_tls_create_config_server(input_cert_count)
 <a id="method-capi_39413472d0a59ea1"></a>
 ## `altcp_tls_create_config_server_privkey_cert`
 
+altcp_tls_config_server_add_privkey_cert)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1531,8 +1543,6 @@ net\lwip\altcp_tls_create_config_server(input_cert_count)
 ```c
 struct altcp_tls_config * altcp_tls_create_config_server_privkey_cert ( const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
 ```
-
-altcp_tls_config_server_add_privkey_cert)
 
 **Нативный результат:** `struct altcp_tls_config *`.
 
@@ -1681,6 +1691,8 @@ net\lwip\altcp_tls_init_session(input_dest)
 <a id="method-capi_f6dab84e2a4e7cda"></a>
 ## `altcp_tls_new`
 
+Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1693,8 +1705,6 @@ net\lwip\altcp_tls_init_session(input_dest)
 ```c
 struct altcp_pcb * altcp_tls_new ( struct altcp_tls_config * config , u8_t ip_type )
 ```
-
-Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
 
 **Нативный результат:** `struct altcp_pcb *`.
 
@@ -1805,6 +1815,8 @@ net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
 <a id="method-capi_f1e41b6874cf469f"></a>
 ## `autoip_accept_packet`
 
+для внутреннего использования lwIP с помощью ip4.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1817,8 +1829,6 @@ net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
 ```c
 u8_t autoip_accept_packet ( struct netif * netif , const ip4_addr_t * addr )
 ```
-
-для внутреннего использования lwIP с помощью ip4.c
 
 **Нативный результат:** `u8_t`.
 
@@ -1838,6 +1848,8 @@ net\lwip\autoip_accept_packet(input_netif input_addr)
 <a id="method-capi_f66c684f6afeff86"></a>
 ## `autoip_network_changed_link_down`
 
+Обработать возможное изменение конфигурации сети: соединение отключено.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1848,10 +1860,6 @@ net\lwip\autoip_accept_packet(input_netif input_addr)
 void autoip_network_changed_link_down ( struct netif * netif )
 ```
 
-Обработать возможное изменение конфигурации сети: соединение отключено.
-
-Если настроен адрес AutoIP и AutoIP взаимодействует с DHCP, остановите модуль autoip. Когда ссылка поднимается, мы не хотим, чтобы модуль autoip запускался снова. DHCP при необходимости инициирует autoip.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`autoip_network_changed_link_down`](../net.lm2#L24507):**
@@ -1859,6 +1867,13 @@ void autoip_network_changed_link_down ( struct netif * netif )
 ```lm2
 net\lwip\autoip_network_changed_link_down(input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если настроен адрес AutoIP и AutoIP взаимодействует с DHCP, остановите модуль autoip. Когда ссылка поднимается, мы не хотим, чтобы модуль autoip запускался снова. DHCP при необходимости инициирует autoip.
+
+</details>
 
 **Реализация C:** [autoip.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-323)
 
@@ -1870,6 +1885,8 @@ net\lwip\autoip_network_changed_link_down(input_netif)
 <a id="method-capi_ab92322c56f6b8b1"></a>
 ## `autoip_network_changed_link_up`
 
+Обработать возможное изменение конфигурации сети: подключиться
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1880,10 +1897,6 @@ net\lwip\autoip_network_changed_link_down(input_netif)
 void autoip_network_changed_link_up ( struct netif * netif )
 ```
 
-Обработать возможное изменение конфигурации сети: подключиться
-
-Если настроен адрес AutoIP и AutoIP не взаимодействует с DHCP, начните поиск предыдущего адреса.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`autoip_network_changed_link_up`](../net.lm2#L24513):**
@@ -1891,6 +1904,13 @@ void autoip_network_changed_link_up ( struct netif * netif )
 ```lm2
 net\lwip\autoip_network_changed_link_up(input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если настроен адрес AutoIP и AutoIP не взаимодействует с DHCP, начните поиск предыдущего адреса.
+
+</details>
 
 **Реализация C:** [autoip.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-302)
 
@@ -2019,6 +2039,8 @@ net\lwip\autoip_stop(input_netif)
 <a id="method-capi_0973d5e144689de5"></a>
 ## `autoip_supplied_address`
 
+проверьте, предоставил ли AutoIP netif->ip_addr
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2030,8 +2052,6 @@ net\lwip\autoip_stop(input_netif)
 ```c
 u8_t autoip_supplied_address ( struct netif * netif )
 ```
-
-проверьте, предоставил ли AutoIP netif->ip_addr
 
 **Результат:** 1, если AutoIP предоставил netif->ip_addr (в противном случае укажите BOUND),
 0
@@ -2052,6 +2072,8 @@ net\lwip\autoip_supplied_address(input_netif)
 <a id="method-capi_e2da781a28557e8b"></a>
 ## `dhcp6_cleanup`
 
+Удалите структуру dhcp6, ранее установленную в netif, с помощью dhcp6_set_struct().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2061,8 +2083,6 @@ net\lwip\autoip_supplied_address(input_netif)
 ```c
 void dhcp6_cleanup ( struct netif * netif )
 ```
-
-Удалите структуру dhcp6, ранее установленную в netif, с помощью dhcp6_set_struct().
 
 **Нативный результат:** `void`.
 
@@ -2170,6 +2190,8 @@ net\lwip\dhcp6_enable_stateless(input_netif)
 <a id="method-capi_46104737c1e4af67"></a>
 ## `dhcp6_nd6_ra_trigger`
 
+Эта function вызывается из модуля nd6 при получении сообщения RA. Она запускает запросы DHCPv6 (если включено).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2181,8 +2203,6 @@ net\lwip\dhcp6_enable_stateless(input_netif)
 ```c
 void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8_t other_config )
 ```
-
-Эта function вызывается из модуля nd6 при получении сообщения RA. Она запускает запросы DHCPv6 (если включено).
 
 **Нативный результат:** `void`.
 
@@ -2202,6 +2222,8 @@ net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_
 <a id="method-capi_c68fb5f378c3c7a5"></a>
 ## `dhcp6_set_ntp_servers`
 
+Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP6_MAX_NTP_SERVERS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2212,8 +2234,6 @@ net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_
 ```c
 extern void dhcp6_set_ntp_servers ( u8_t num_ntp_servers , const ip_addr_t * ntp_server_addrs )
 ```
-
-Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP6_MAX_NTP_SERVERS.
 
 **Нативный результат:** `void`.
 
@@ -2260,6 +2280,8 @@ net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
 <a id="method-capi_e3c73f8aa70b0479"></a>
 ## `dhcp6_tmr`
 
+Обработка timeout DHCPv6 (эта function должна вызываться каждые 500 мс, см. `DHCP6_TIMER_MSECS`).
+
 ### Аргументы
 
 Без аргументов.
@@ -2268,11 +2290,6 @@ net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
 void dhcp6_tmr ( void )
 ```
 
-Обработка timeout DHCPv6 (эта function должна вызываться каждые 500 мс, см. `DHCP6_TIMER_MSECS`).
-
-Ожидается, что сервер DHCPv6 ответит в течение короткого периода времени.
-Этот таймер проверяет, истекло ли время ожидания ожидания запроса DHCPv6.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`dhcp6_tmr`](../net.lm2#L23783):**
@@ -2280,6 +2297,14 @@ void dhcp6_tmr ( void )
 ```lm2
 net\lwip\dhcp6_tmr()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Ожидается, что сервер DHCPv6 ответит в течение короткого периода времени.
+Этот таймер проверяет, истекло ли время ожидания ожидания запроса DHCPv6.
+
+</details>
 
 **Реализация C:** [dhcp6.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=ru#line-799)
 
@@ -2291,6 +2316,8 @@ net\lwip\dhcp6_tmr()
 <a id="method-capi_ed5e0240268671df"></a>
 ## `dhcp_cleanup`
 
+Удалите структуру dhcp, ранее установленную в netif, с помощью dhcp_set_struct().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2300,8 +2327,6 @@ net\lwip\dhcp6_tmr()
 ```c
 void dhcp_cleanup ( struct netif * netif )
 ```
-
-Удалите структуру dhcp, ранее установленную в netif, с помощью dhcp_set_struct().
 
 **Нативный результат:** `void`.
 
@@ -2321,6 +2346,8 @@ net\lwip\dhcp_cleanup(input_netif)
 <a id="method-capi_a53b589669814bf8"></a>
 ## `dhcp_coarse_tmr`
 
+звонить каждую минуту
+
 ### Аргументы
 
 Без аргументов.
@@ -2329,11 +2356,6 @@ net\lwip\dhcp_cleanup(input_netif)
 void dhcp_coarse_tmr ( void )
 ```
 
-звонить каждую минуту
-
-Таймер DHCP, который проверяет timeout продления/перепривязки аренды.
-Должен вызываться раз в минуту (см. `DHCP_COARSE_TIMER_SECS`).
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`dhcp_coarse_tmr`](../net.lm2#L23789):**
@@ -2341,6 +2363,14 @@ void dhcp_coarse_tmr ( void )
 ```lm2
 net\lwip\dhcp_coarse_tmr()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Таймер DHCP, который проверяет timeout продления/перепривязки аренды.
+Должен вызываться раз в минуту (см. `DHCP_COARSE_TIMER_SECS`).
+
+</details>
 
 **Реализация C:** [dhcp.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-510)
 
@@ -2352,6 +2382,8 @@ net\lwip\dhcp_coarse_tmr()
 <a id="method-capi_eacd092dbb91bfee"></a>
 ## `dhcp_fine_tmr`
 
+звонить каждые полсекунды
+
 ### Аргументы
 
 Без аргументов.
@@ -2360,13 +2392,6 @@ net\lwip\dhcp_coarse_tmr()
 void dhcp_fine_tmr ( void )
 ```
 
-звонить каждые полсекунды
-
-Обработка timeout транзакции DHCP (эта function должна вызываться каждые 500 мс, см. `DHCP_FINE_TIMER_MSECS`).
-
-Ожидается, что сервер DHCP ответит в течение короткого периода времени.
-Этот таймер проверяет, истекло ли timeout ожидающего запроса DHCP.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`dhcp_fine_tmr`](../net.lm2#L23795):**
@@ -2374,6 +2399,16 @@ void dhcp_fine_tmr ( void )
 ```lm2
 net\lwip\dhcp_fine_tmr()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обработка timeout транзакции DHCP (эта function должна вызываться каждые 500 мс, см. `DHCP_FINE_TIMER_MSECS`).
+
+Ожидается, что сервер DHCP ответит в течение короткого периода времени.
+Этот таймер проверяет, истекло ли timeout ожидающего запроса DHCP.
+
+</details>
 
 **Реализация C:** [dhcp.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-548)
 
@@ -2413,6 +2448,8 @@ net\lwip\dhcp_inform(input_netif)
 <a id="method-capi_f2e1406464ca804f"></a>
 ## `dhcp_network_changed_link_up`
 
+Обработайте возможные изменения в конфигурации сети.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2423,10 +2460,6 @@ net\lwip\dhcp_inform(input_netif)
 void dhcp_network_changed_link_up ( struct netif * netif )
 ```
 
-Обработайте возможные изменения в конфигурации сети.
-
-При этом происходит переход в состояние REBOOTING, чтобы убедиться, что текущий привязанный адрес все еще действителен.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`dhcp_network_changed_link_up`](../net.lm2#L24546):**
@@ -2434,6 +2467,13 @@ void dhcp_network_changed_link_up ( struct netif * netif )
 ```lm2
 net\lwip\dhcp_network_changed_link_up(input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+При этом происходит переход в состояние REBOOTING, чтобы убедиться, что текущий привязанный адрес все еще действителен.
+
+</details>
 
 **Реализация C:** [dhcp.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-939)
 
@@ -2533,6 +2573,8 @@ net\lwip\dhcp_renew(input_netif)
 <a id="method-capi_07d1c8f1ff2654e2"></a>
 ## `dhcp_set_ntp_servers`
 
+Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP_MAX_NTP_SERVERS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2543,8 +2585,6 @@ net\lwip\dhcp_renew(input_netif)
 ```c
 extern void dhcp_set_ntp_servers ( u8_t num_ntp_servers , const ip4_addr_t * ntp_server_addrs )
 ```
-
-Эта function должна существовать, иначе говоря, для добавления предлагаемых серверов NTP в движок NTP (или SNTP). См. LWIP_DHCP_MAX_NTP_SERVERS.
 
 **Нативный результат:** `void`.
 
@@ -2663,6 +2703,8 @@ net\lwip\dhcp_stop(input_netif)
 <a id="method-capi_93dbb5f406e9aa92"></a>
 ## `dhcp_supplied_address`
 
+проверьте, предоставил ли DHCP netif->ip_addr
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2674,8 +2716,6 @@ net\lwip\dhcp_stop(input_netif)
 ```c
 u8_t dhcp_supplied_address ( const struct netif * netif )
 ```
-
-проверьте, предоставил ли DHCP netif->ip_addr
 
 **Результат:** 1, если DHCP предоставил netif->ip_addr (в противном случае указывается BOUND или RENEWING),
 0
@@ -2805,6 +2845,8 @@ int: hasAddress address != 0
 <a id="method-capi_f83a60215cff8134"></a>
 ## `dns_init`
 
+Инициализируйте преобразователь: настройте плату UDP и настройте сервер по умолчанию (если установлен DNS_SERVER_ADDRESS).
+
 ### Аргументы
 
 Без аргументов.
@@ -2812,8 +2854,6 @@ int: hasAddress address != 0
 ```c
 void dns_init ( void )
 ```
-
-Инициализируйте преобразователь: настройте плату UDP и настройте сервер по умолчанию (если установлен DNS_SERVER_ADDRESS).
 
 **Нативный результат:** `void`.
 
@@ -2987,6 +3027,8 @@ net\lwip\dns_setserver(input_numdns input_dnsserver)
 <a id="method-capi_5c79c682a6d16b91"></a>
 ## `dns_tmr`
 
+Таймер клиента преобразователя DNS обрабатывает повторные попытки и timeout и должен вызываться каждые миллисекунды DNS_TMR_INTERVAL (по умолчанию каждую секунду).
+
 ### Аргументы
 
 Без аргументов.
@@ -2994,8 +3036,6 @@ net\lwip\dns_setserver(input_numdns input_dnsserver)
 ```c
 void dns_tmr ( void )
 ```
-
-Таймер клиента преобразователя DNS обрабатывает повторные попытки и timeout и должен вызываться каждые миллисекунды DNS_TMR_INTERVAL (по умолчанию каждую секунду).
 
 **Нативный результат:** `void`.
 
@@ -3043,6 +3083,8 @@ net\lwip\err_to_errno(input_err)
 <a id="method-capi_312aaa78ceaf49e7"></a>
 ## `etharp_acd_announce`
 
+Отправьте packet запроса ARP, объявляющий ipaddr. Используется для отправки сообщений объявлений для обнаружения конфликта адресов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3055,8 +3097,6 @@ net\lwip\err_to_errno(input_err)
 ```c
 err_t etharp_acd_announce ( struct netif * netif , const ip4_addr_t * ipaddr )
 ```
-
-Отправьте packet запроса ARP, объявляющий ipaddr. Используется для отправки сообщений объявлений для обнаружения конфликта адресов.
 
 **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
@@ -3076,6 +3116,8 @@ net\lwip\etharp_acd_announce(input_netif input_ipaddr)
 <a id="method-capi_c351bfc9cf71538d"></a>
 ## `etharp_acd_probe`
 
+Отправьте packet запроса ARP для проверки ipaddr. Используется для отправки тестовых сообщений для обнаружения конфликта адресов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3088,8 +3130,6 @@ net\lwip\etharp_acd_announce(input_netif input_ipaddr)
 ```c
 err_t etharp_acd_probe ( struct netif * netif , const ip4_addr_t * ipaddr )
 ```
-
-Отправьте packet запроса ARP для проверки ipaddr. Используется для отправки тестовых сообщений для обнаружения конфликта адресов.
 
 **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
@@ -3109,6 +3149,8 @@ net\lwip\etharp_acd_probe(input_netif input_ipaddr)
 <a id="method-capi_8f2d4eb2ab8a59ca"></a>
 ## `etharp_add_static_entry`
 
+Добавьте новую статическую запись в таблицу ARP. Если запись для указанного адреса IP существует, эта запись перезаписывается. Если packet поставлены в очередь по указанному адресу IP, они отправляются.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3121,8 +3163,6 @@ net\lwip\etharp_acd_probe(input_netif input_ipaddr)
 ```c
 err_t etharp_add_static_entry ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr )
 ```
-
-Добавьте новую статическую запись в таблицу ARP. Если запись для указанного адреса IP существует, эта запись перезаписывается. Если packet поставлены в очередь по указанному адресу IP, они отправляются.
 
 **Результат:** См. return value etharp_add_static_entry.
 
@@ -3142,6 +3182,8 @@ net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
 <a id="method-capi_0ef08da96bd50972"></a>
 ## `etharp_cleanup_netif`
 
+Для сетевых интерфейсов Ethernet мы можем захотеть отправить "gratuitous ARP"; это packet ARP, отправленный узлом для того, чтобы заставить другие узлы спонтанно обновить запись в своем cache ARP. Из RFC 3220 "IP Mobility Support for IPv4"  раздела 4.6.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3152,10 +3194,6 @@ net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
 void etharp_cleanup_netif ( struct netif * netif )
 ```
 
-Для сетевых интерфейсов Ethernet мы можем захотеть отправить "gratuitous ARP"; это packet ARP, отправленный узлом для того, чтобы заставить другие узлы спонтанно обновить запись в своем cache ARP. Из RFC 3220 "IP Mobility Support for IPv4"  раздела 4.6.
-
-Удалите все записи таблицы ARP указанного netif.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`etharp_cleanup_netif`](../net.lm2#L24564):**
@@ -3163,6 +3201,13 @@ void etharp_cleanup_netif ( struct netif * netif )
 ```lm2
 net\lwip\etharp_cleanup_netif(input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Удалите все записи таблицы ARP указанного netif.
+
+</details>
 
 **Реализация C:** [etharp.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-560)
 
@@ -3173,6 +3218,8 @@ net\lwip\etharp_cleanup_netif(input_netif)
 
 <a id="method-capi_c3f08dbfcdbfa5b9"></a>
 ## `etharp_find_addr`
+
+Находит (стабильную) пару адресов Ethernet/IP из таблицы ARP, используя интерфейс и index адреса IP.
 
 ### Аргументы
 
@@ -3189,17 +3236,20 @@ net\lwip\etharp_cleanup_netif(input_netif)
 ssize_t etharp_find_addr ( struct netif * netif , const ip4_addr_t * ipaddr , struct eth_addr * * eth_ret , const ip4_addr_t * * ip_ret )
 ```
 
-Находит (стабильную) пару адресов Ethernet/IP из таблицы ARP, используя интерфейс и index адреса IP.
-
 **Результат:** index таблицы, если найден, -1 в противном случае
-
-обратите внимание: address в таблице ARP указаны в сетевом порядке!
 
 **Форма вызова [`etharp_find_addr`](../net.lm2#L21367):**
 
 ```lm2
 net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+обратите внимание: address в таблице ARP указаны в сетевом порядке!
+
+</details>
 
 **Реализация C:** [etharp.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-584)
 
@@ -3210,6 +3260,8 @@ net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
 
 <a id="method-capi_40aea94f9effbf16"></a>
 ## `etharp_get_entry`
+
+Возможность перебора стабильных записей таблицы ARP.
 
 ### Аргументы
 
@@ -3225,8 +3277,6 @@ net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
 ```c
 int etharp_get_entry ( size_t i , ip4_addr_t * * ipaddr , struct netif * * netif , struct eth_addr * * eth_ret )
 ```
-
-Возможность перебора стабильных записей таблицы ARP.
 
 **Результат:** 1 для действительного index, 0 в противном случае.
 
@@ -3246,6 +3296,8 @@ net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
 <a id="method-capi_4e88d873d0be72e8"></a>
 ## `etharp_input`
 
+Отвечает на запросы ARP к нам. После того как ARP ответит нам, добавьте запись в cache для отправки packet IP, находящихся в очереди. Обновляет cache с помощью отслеживаемых пар адресов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3257,19 +3309,22 @@ net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
 void etharp_input ( struct pbuf * p , struct netif * netif )
 ```
 
-Отвечает на запросы ARP к нам. После того как ARP ответит нам, добавьте запись в cache для отправки packet IP, находящихся в очереди. Обновляет cache с помощью отслеживаемых пар адресов.
-
-Должен вызываться для входящих packet ARP. Эта function освобождает pbuf в argument.
-
 **Нативный результат:** `void`.
-
-см.: pbuf_free()
 
 **Форма вызова [`etharp_input`](../net.lm2#L22234):**
 
 ```lm2
 net\lwip\etharp_input(input_p input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Должен вызываться для входящих packet ARP. Эта function освобождает pbuf в argument.
+
+см.: pbuf_free()
+
+</details>
 
 **Реализация C:** [etharp.c:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-642)
 
@@ -3280,6 +3335,8 @@ net\lwip\etharp_input(input_p input_netif)
 
 <a id="method-capi_9899343a133ddb9c"></a>
 ## `etharp_output`
+
+Определите и заполните заголовок адреса Ethernet для исходящего packet IP.
 
 ### Аргументы
 
@@ -3295,12 +3352,6 @@ net\lwip\etharp_input(input_p input_netif)
 err_t etharp_output ( struct netif * netif , struct pbuf * q , const ip4_addr_t * ipaddr )
 ```
 
-Определите и заполните заголовок адреса Ethernet для исходящего packet IP.
-
-Для многоадресной и широковещательной рассылки IP выбираются соответствующие address Ethernet, и packet передается по каналу.
-
-Для одноадресных address packet передается в etharp_query(). В случае, если address IP находится за пределами локальной сети, используется address IP шлюза.
-
 **Результат:** - ERR_RTE Нет маршрута к месту назначения (нет шлюза к внешним сетям) или type возвращаемого значения etharp_query() или ethernet_output().
 
 **Форма вызова [`etharp_output`](../net.lm2#L21605):**
@@ -3308,6 +3359,15 @@ err_t etharp_output ( struct netif * netif , struct pbuf * q , const ip4_addr_t 
 ```lm2
 net\lwip\etharp_output(input_netif input_q input_ipaddr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Для многоадресной и широковещательной рассылки IP выбираются соответствующие address Ethernet, и packet передается по каналу.
+
+Для одноадресных address packet передается в etharp_query(). В случае, если address IP находится за пределами локальной сети, используется address IP шлюза.
+
+</details>
 
 **Реализация C:** [etharp.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-792)
 
@@ -3318,6 +3378,8 @@ net\lwip\etharp_output(input_netif input_q input_ipaddr)
 
 <a id="method-capi_cc883c437a424632"></a>
 ## `etharp_query`
+
+Отправьте запрос ARP для данного адреса IP и/или поставьте packet в queue.
 
 ### Аргументы
 
@@ -3333,7 +3395,20 @@ net\lwip\etharp_output(input_netif input_q input_ipaddr)
 err_t etharp_query ( struct netif * netif , const ip4_addr_t * ipaddr , struct pbuf * q )
 ```
 
-Отправьте запрос ARP для данного адреса IP и/или поставьте packet в queue.
+**Результат:** - ERR_BUF Не удалось освободить место для заголовка Ethernet.
+- ERR_MEM Аппаратный адрес неизвестен, и больше нет доступных записей ARP для запроса адреса или постановки packet в queue.
+- ERR_MEM Не удалось поставить packet в queue из-за нехватки memory.
+- ERR_RTE Нет маршрута до пункта назначения (нет шлюза во внешние сети).
+- ERR_ARG Указан неодноадресный адрес, он не появится в cache ARP.
+
+**Форма вызова [`etharp_query`](../net.lm2#L21387):**
+
+```lm2
+net\lwip\etharp_query(input_netif input_ipaddr input_q)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Если адрес IP еще не был в cache, добавляется ожидающая запись в cache ARP и для данного адреса отправляется запрос ARP. packet ставится в очередь на этой записи.
 
@@ -3343,19 +3418,9 @@ err_t etharp_query ( struct netif * netif , const ip4_addr_t * ipaddr , struct p
 
 Если адрес IP уже стабилен в cache и packet не передан, отправляется запрос ARP.
 
-**Результат:** - ERR_BUF Не удалось освободить место для заголовка Ethernet.
-- ERR_MEM Аппаратный адрес неизвестен, и больше нет доступных записей ARP для запроса адреса или постановки packet в queue.
-- ERR_MEM Не удалось поставить packet в queue из-за нехватки memory.
-- ERR_RTE Нет маршрута до пункта назначения (нет шлюза во внешние сети).
-- ERR_ARG Указан неодноадресный адрес, он не появится в cache ARP.
-
 примечание: q должен быть только packet ONE, а не queue packet!
 
-**Форма вызова [`etharp_query`](../net.lm2#L21387):**
-
-```lm2
-net\lwip\etharp_query(input_netif input_ipaddr input_q)
-```
+</details>
 
 **Реализация C:** [etharp.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-934)
 
@@ -3366,6 +3431,8 @@ net\lwip\etharp_query(input_netif input_ipaddr input_q)
 
 <a id="method-capi_e50fe97fdd682966"></a>
 ## `etharp_remove_static_entry`
+
+Удалите статическую запись из таблицы ARP, добавленную ранее с помощью вызова etharp_add_static_entry.
 
 ### Аргументы
 
@@ -3378,8 +3445,6 @@ net\lwip\etharp_query(input_netif input_ipaddr input_q)
 ```c
 err_t etharp_remove_static_entry ( const ip4_addr_t * ipaddr )
 ```
-
-Удалите статическую запись из таблицы ARP, добавленную ранее с помощью вызова etharp_add_static_entry.
 
 **Результат:** ERR_OK: запись удалена ERR_MEM: запись не найдена ERR_ARG: запись была не статической, а динамической
 
@@ -3399,6 +3464,8 @@ net\lwip\etharp_remove_static_entry(input_ipaddr)
 <a id="method-capi_70f8b298ed8e449f"></a>
 ## `etharp_request`
 
+Отправьте packet запроса ARP с запросом ipaddr.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3411,8 +3478,6 @@ net\lwip\etharp_remove_static_entry(input_ipaddr)
 ```c
 err_t etharp_request ( struct netif * netif , const ip4_addr_t * ipaddr )
 ```
-
-Отправьте packet запроса ARP с запросом ipaddr.
 
 **Результат:** ERR_OK, если запрос отправлен. ERR_MEM, если packet ARP не может быть выделен другим packet err_t в случае сбоя.
 
@@ -3432,6 +3497,8 @@ net\lwip\etharp_request(input_netif input_ipaddr)
 <a id="method-capi_4f239176f94d27ee"></a>
 ## `etharp_tmr`
 
+Очищает просроченные записи в таблице ARP.
+
 ### Аргументы
 
 Без аргументов.
@@ -3440,10 +3507,6 @@ net\lwip\etharp_request(input_netif input_ipaddr)
 void etharp_tmr ( void )
 ```
 
-Очищает просроченные записи в таблице ARP.
-
-Эту function следует вызывать каждые миллисекунды ARP_TMR_INTERVAL (секунды 1), чтобы истечь записи в таблице ARP.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`etharp_tmr`](../net.lm2#L23814):**
@@ -3451,6 +3514,13 @@ void etharp_tmr ( void )
 ```lm2
 net\lwip\etharp_tmr()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эту function следует вызывать каждые миллисекунды ARP_TMR_INTERVAL (секунды 1), чтобы истечь записи в таблице ARP.
+
+</details>
 
 **Реализация C:** [etharp.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-198)
 
@@ -3461,6 +3531,8 @@ net\lwip\etharp_tmr()
 
 <a id="method-capi_29bf98ae91968c32"></a>
 ## `ethip6_output`
+
+Определите и заполните заголовок адреса Ethernet для исходящего packet IPv6.
 
 ### Аргументы
 
@@ -3476,14 +3548,6 @@ net\lwip\etharp_tmr()
 err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr )
 ```
 
-Определите и заполните заголовок адреса Ethernet для исходящего packet IPv6.
-
-Для многоадресной рассылки IPv6 выбираются соответствующие address Ethernet, и packet передается по каналу.
-
-Для одноадресных address спросите модуль ND6, что делать. Это либо позволит нам отправить packet сразу, либо поставить его в queue на потом, если не произойдет ошибка.
-
-произвольные address
-
 **Результат:** - ERR_OK или return value `nd6_get_next_hop_addr_or_queue`.
 
 **Форма вызова [`ethip6_output`](../net.lm2#L21621):**
@@ -3491,6 +3555,17 @@ err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t 
 ```lm2
 net\lwip\ethip6_output(input_netif input_q input_ip6addr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Для многоадресной рассылки IPv6 выбираются соответствующие address Ethernet, и packet передается по каналу.
+
+Для одноадресных address спросите модуль ND6, что делать. Это либо позволит нам отправить packet сразу, либо поставить его в queue на потом, если не произойдет ошибка.
+
+произвольные address
+
+</details>
 
 **Реализация C:** [ethip6.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fethip6.c&lang=ru#line-79)
 
@@ -3501,6 +3576,8 @@ net\lwip\ethip6_output(input_netif input_q input_ip6addr)
 
 <a id="method-capi_8008d92d81012e1e"></a>
 ## `fcntl`
+
+Это помогает анализаторам кода/завершению кода, поскольку у него отсутствуют function COMPAT, как определено
 
 ### Аргументы
 
@@ -3518,8 +3595,6 @@ net\lwip\ethip6_output(input_netif input_q input_ip6addr)
 int fcntl ( int s , int cmd , ... )
 ```
 
-Это помогает анализаторам кода/завершению кода, поскольку у него отсутствуют function COMPAT, как определено
-
 **Нативный результат:** `int`.
 
 **Форма вызова `fcntl`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -3532,6 +3607,8 @@ int fcntl ( int s , int cmd , ... )
 <a id="method-capi_e0f7e133891d07de"></a>
 ## `icmp6_dest_unreach`
 
+Отправьте packet icmpv6 «пункт назначения недоступен».
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3543,10 +3620,6 @@ int fcntl ( int s , int cmd , ... )
 void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
 ```
 
-Отправьте packet icmpv6 «пункт назначения недоступен».
-
-Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`icmp6_dest_unreach`](../net.lm2#L21775):**
@@ -3554,6 +3627,13 @@ void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
 ```lm2
 net\lwip\icmp6_dest_unreach(input_p input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
+
+</details>
 
 **Реализация C:** [icmp6.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-220)
 
@@ -3564,6 +3644,8 @@ net\lwip\icmp6_dest_unreach(input_p input_c)
 
 <a id="method-capi_1dbae10803df6da4"></a>
 ## `icmp6_input`
+
+Обработать входное сообщение ICMPv6. Вызывается ip6_input.
 
 ### Аргументы
 
@@ -3576,10 +3658,6 @@ net\lwip\icmp6_dest_unreach(input_p input_c)
 void icmp6_input ( struct pbuf * p , struct netif * inp )
 ```
 
-Обработать входное сообщение ICMPv6. Вызывается ip6_input.
-
-Будет генерировать ответ на эхо-запросы. Остальные сообщения перенаправляются на nd6_input или mld6_input.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`icmp6_input`](../net.lm2#L22194):**
@@ -3587,6 +3665,13 @@ void icmp6_input ( struct pbuf * p , struct netif * inp )
 ```lm2
 net\lwip\icmp6_input(input_p input_inp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Будет генерировать ответ на эхо-запросы. Остальные сообщения перенаправляются на nd6_input или mld6_input.
+
+</details>
 
 **Реализация C:** [icmp6.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-83)
 
@@ -3597,6 +3682,8 @@ net\lwip\icmp6_input(input_p input_inp)
 
 <a id="method-capi_6acc2670d11c5589"></a>
 ## `icmp6_packet_too_big`
+
+Отправьте packet icmpv6 «слишком большой».
 
 ### Аргументы
 
@@ -3609,10 +3696,6 @@ net\lwip\icmp6_input(input_p input_inp)
 void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
 ```
 
-Отправьте packet icmpv6 «слишком большой».
-
-Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`icmp6_packet_too_big`](../net.lm2#L22446):**
@@ -3620,6 +3703,13 @@ void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
 ```lm2
 net\lwip\icmp6_packet_too_big(input_p input_mtu)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
+
+</details>
 
 **Реализация C:** [icmp6.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-236)
 
@@ -3630,6 +3720,8 @@ net\lwip\icmp6_packet_too_big(input_p input_mtu)
 
 <a id="method-capi_96278acbbd4cf6d3"></a>
 ## `icmp6_param_problem`
+
+Отправьте packet icmpv6 «проблема с parameter».
 
 ### Аргументы
 
@@ -3643,10 +3735,6 @@ net\lwip\icmp6_packet_too_big(input_p input_mtu)
 void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void * pointer )
 ```
 
-Отправьте packet icmpv6 «проблема с parameter».
-
-Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны, а вычисленное offset будет неправильным (рассчитано по ip6_current_header()).
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`icmp6_param_problem`](../net.lm2#L21790):**
@@ -3654,6 +3742,13 @@ void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void *
 ```lm2
 net\lwip\icmp6_param_problem(input_p input_c input_pointer)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны, а вычисленное offset будет неправильным (рассчитано по ip6_current_header()).
+
+</details>
 
 **Реализация C:** [icmp6.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-292)
 
@@ -3664,6 +3759,8 @@ net\lwip\icmp6_param_problem(input_p input_c input_pointer)
 
 <a id="method-capi_4cae3309a27a2b12"></a>
 ## `icmp6_time_exceeded`
+
+Отправьте packet icmpv6 «время превышено».
 
 ### Аргументы
 
@@ -3676,10 +3773,6 @@ net\lwip\icmp6_param_problem(input_p input_c input_pointer)
 void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
 ```
 
-Отправьте packet icmpv6 «время превышено».
-
-Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`icmp6_time_exceeded`](../net.lm2#L21803):**
@@ -3687,6 +3780,13 @@ void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
 ```lm2
 net\lwip\icmp6_time_exceeded(input_p input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
+
+</details>
 
 **Реализация C:** [icmp6.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-252)
 
@@ -3697,6 +3797,8 @@ net\lwip\icmp6_time_exceeded(input_p input_c)
 
 <a id="method-capi_76bca386e9de63b9"></a>
 ## `icmp6_time_exceeded_with_addrs`
+
+Отправьте packet icmpv6 «превышено время» с явными address источника и назначения.
 
 ### Аргументы
 
@@ -3711,10 +3813,6 @@ net\lwip\icmp6_time_exceeded(input_p input_c)
 void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , const ip6_addr_t * src_addr , const ip6_addr_t * dest_addr )
 ```
 
-Отправьте packet icmpv6 «превышено время» с явными address источника и назначения.
-
-Эту function можно использовать для отправки ответа через некоторое время после получения packet, для которого предназначен этот ответ. Предоставленные address источника и назначения используются в первую очередь для сохранения информации об их зоне.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`icmp6_time_exceeded_with_addrs`](../net.lm2#L21820):**
@@ -3722,6 +3820,13 @@ void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , c
 ```lm2
 net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эту function можно использовать для отправки ответа через некоторое время после получения packet, для которого предназначен этот ответ. Предоставленные address источника и назначения используются в первую очередь для сохранения информации об их зоне.
+
+</details>
 
 **Реализация C:** [icmp6.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-273)
 
@@ -3733,6 +3838,8 @@ net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_des
 <a id="method-capi_69f73d57ce8bb236"></a>
 ## `icmp_dest_unreach`
 
+Отправьте packet icmp «пункт назначения недоступен», вызываемый из ip_input(), если протокол транспортного уровня неизвестен, и из udp_input(), если локальный порт не привязан.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3743,8 +3850,6 @@ net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_des
 ```c
 void icmp_dest_unreach ( struct pbuf * p , enum icmp_dur_type t )
 ```
-
-Отправьте packet icmp «пункт назначения недоступен», вызываемый из ip_input(), если протокол транспортного уровня неизвестен, и из udp_input(), если локальный порт не привязан.
 
 **Нативный результат:** `void`.
 
@@ -3764,6 +3869,8 @@ net\lwip\icmp_dest_unreach(input_p input_t)
 <a id="method-capi_c30869c7733ea0ba"></a>
 ## `icmp_input`
 
+Обрабатывает входные packet ICMP, вызываемые из ip_input().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3775,10 +3882,6 @@ net\lwip\icmp_dest_unreach(input_p input_t)
 void icmp_input ( struct pbuf * p , struct netif * inp )
 ```
 
-Обрабатывает входные packet ICMP, вызываемые из ip_input().
-
-В настоящее время обрабатывает только эхо-запросы icmp и отправляет эхо-ответ.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`icmp_input`](../net.lm2#L22201):**
@@ -3786,6 +3889,13 @@ void icmp_input ( struct pbuf * p , struct netif * inp )
 ```lm2
 net\lwip\icmp_input(input_p input_inp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В настоящее время обрабатывает только эхо-запросы icmp и отправляет эхо-ответ.
+
+</details>
 
 **Реализация C:** [icmp.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=ru#line-80)
 
@@ -3797,6 +3907,8 @@ net\lwip\icmp_input(input_p input_inp)
 <a id="method-capi_266640a1ab188ae2"></a>
 ## `icmp_time_exceeded`
 
+Отправьте packet «превышено время», вызываемый из ip_forward(), если TTL равен 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3807,8 +3919,6 @@ net\lwip\icmp_input(input_p input_inp)
 ```c
 void icmp_time_exceeded ( struct pbuf * p , enum icmp_te_type t )
 ```
-
-Отправьте packet «превышено время», вызываемый из ip_forward(), если TTL равен 0.
 
 **Нативный результат:** `void`.
 
@@ -3828,6 +3938,8 @@ net\lwip\icmp_time_exceeded(input_p input_t)
 <a id="method-capi_28edd3dfacc9e0c6"></a>
 ## `igmp_init`
 
+Прототипы
+
 ### Аргументы
 
 Без аргументов.
@@ -3836,10 +3948,6 @@ net\lwip\icmp_time_exceeded(input_p input_t)
 void igmp_init ( void )
 ```
 
-Прототипы
-
-Инициализируйте модуль IGMP.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`igmp_init`](../net.lm2#L23820):**
@@ -3847,6 +3955,13 @@ void igmp_init ( void )
 ```lm2
 net\lwip\igmp_init()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Инициализируйте модуль IGMP.
+
+</details>
 
 **Реализация C:** [igmp.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-114)
 
@@ -3857,6 +3972,8 @@ net\lwip\igmp_init()
 
 <a id="method-capi_b2ae3fa1da364186"></a>
 ## `igmp_input`
+
+Вызывается из ip_input(), если получен новый packet IGMP.
 
 ### Аргументы
 
@@ -3869,8 +3986,6 @@ net\lwip\igmp_init()
 ```c
 void igmp_input ( struct pbuf * p , struct netif * inp , const ip4_addr_t * dest )
 ```
-
-Вызывается из ip_input(), если получен новый packet IGMP.
 
 **Нативный результат:** `void`.
 
@@ -4014,6 +4129,8 @@ net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
 <a id="method-capi_54f1c6edf2a1cf79"></a>
 ## `igmp_lookfor_group`
 
+Найдите группу в списке групп igmp netif.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4026,8 +4143,6 @@ net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
 ```c
 struct igmp_group * igmp_lookfor_group ( struct netif * ifp , const ip4_addr_t * addr )
 ```
-
-Найдите группу в списке групп igmp netif.
 
 **Результат:** структура igmp_group*, если группа найдена, NULL, если группа не найдена.
 
@@ -4059,6 +4174,8 @@ int: hasAddress address != 0
 <a id="method-capi_089bfc5f1e0f49b2"></a>
 ## `igmp_report_groups`
 
+Сообщить о членстве в IGMP для этого интерфейса
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4068,8 +4185,6 @@ int: hasAddress address != 0
 ```c
 void igmp_report_groups ( struct netif * netif )
 ```
-
-Сообщить о членстве в IGMP для этого интерфейса
 
 **Нативный результат:** `void`.
 
@@ -4089,6 +4204,8 @@ net\lwip\igmp_report_groups(input_netif)
 <a id="method-capi_bc87f0e253f3b8aa"></a>
 ## `igmp_start`
 
+Запустить обработку IGMP на интерфейсе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4100,8 +4217,6 @@ net\lwip\igmp_report_groups(input_netif)
 ```c
 err_t igmp_start ( struct netif * netif )
 ```
-
-Запустить обработку IGMP на интерфейсе.
 
 **Нативный результат:** `err_t`.
 
@@ -4121,6 +4236,8 @@ net\lwip\igmp_start(input_netif)
 <a id="method-capi_f602e99b05a8741b"></a>
 ## `igmp_stop`
 
+Остановить обработку IGMP на интерфейсе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4132,8 +4249,6 @@ net\lwip\igmp_start(input_netif)
 ```c
 err_t igmp_stop ( struct netif * netif )
 ```
-
-Остановить обработку IGMP на интерфейсе.
 
 **Нативный результат:** `err_t`.
 
@@ -4153,6 +4268,8 @@ net\lwip\igmp_stop(input_netif)
 <a id="method-capi_d92ef356058a4a25"></a>
 ## `igmp_tmr`
 
+function таймера igmp (как для NO_SYS=1 , так и для =0) должна вызываться каждые миллисекунды IGMP_TMR_INTERVAL (по умолчанию 100 мс).
+
 ### Аргументы
 
 Без аргументов.
@@ -4160,8 +4277,6 @@ net\lwip\igmp_stop(input_netif)
 ```c
 void igmp_tmr ( void )
 ```
-
-function таймера igmp (как для NO_SYS=1 , так и для =0) должна вызываться каждые миллисекунды IGMP_TMR_INTERVAL (по умолчанию 100 мс).
 
 **Нативный результат:** `void`.
 
@@ -4181,6 +4296,8 @@ net\lwip\igmp_tmr()
 <a id="method-capi_222715dbd9a83724"></a>
 ## `inet_chksum`
 
+inet_chksum:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4194,10 +4311,6 @@ net\lwip\igmp_tmr()
 u16_t inet_chksum ( const void * dataptr , u16_t len )
 ```
 
-inet_chksum:
-
-Вычисляет контрольную сумму Интернета по участку memory. Используется в основном для IP и ICMP.
-
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
 **Форма вызова [`inet_chksum`](../net.lm2#L19668):**
@@ -4205,6 +4318,13 @@ inet_chksum:
 ```lm2
 net\lwip\inet_chksum(input_dataptr input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вычисляет контрольную сумму Интернета по участку memory. Используется в основном для IP и ICMP.
+
+</details>
 
 **Реализация C:** [inet_chksum.c:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-555)
 
@@ -4215,6 +4335,8 @@ net\lwip\inet_chksum(input_dataptr input_len)
 
 <a id="method-capi_4b69b2d2b7f21107"></a>
 ## `inet_chksum_pbuf`
+
+Вычислить контрольную сумму по цепочке pbufs (без псевдозаголовка, очень похоже на inet_chksum, используются только pbufs).
 
 ### Аргументы
 
@@ -4227,8 +4349,6 @@ net\lwip\inet_chksum(input_dataptr input_len)
 ```c
 u16_t inet_chksum_pbuf ( struct pbuf * p )
 ```
-
-Вычислить контрольную сумму по цепочке pbufs (без псевдозаголовка, очень похоже на inet_chksum, используются только pbufs).
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
@@ -4248,6 +4368,8 @@ net\lwip\inet_chksum_pbuf(input_p)
 <a id="method-capi_6821539add3ce2d7"></a>
 ## `inet_chksum_pseudo`
 
+inet_chksum_pseudo:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4264,11 +4386,6 @@ net\lwip\inet_chksum_pbuf(input_p)
 u16_t inet_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip4_addr_t * src , const ip4_addr_t * dest )
 ```
 
-inet_chksum_pseudo:
-
-Вычисляет псевдоинтернет-контрольную сумму IPv4, используемую TCP и UDP для цепочки pbuf.
-Ожидается, что address IP будут располагаться в сетевом byte order.
-
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
 **Форма вызова [`inet_chksum_pseudo`](../net.lm2#L22466):**
@@ -4276,6 +4393,14 @@ inet_chksum_pseudo:
 ```lm2
 net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вычисляет псевдоинтернет-контрольную сумму IPv4, используемую TCP и UDP для цепочки pbuf.
+Ожидается, что address IP будут располагаться в сетевом byte order.
+
+</details>
 
 **Реализация C:** [inet_chksum.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-310)
 
@@ -4286,6 +4411,8 @@ net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_
 
 <a id="method-capi_9ad56bd0a17e1c4e"></a>
 ## `inet_chksum_pseudo_partial`
+
+inet_chksum_pseudo_partial:
 
 ### Аргументы
 
@@ -4304,11 +4431,6 @@ net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_
 u16_t inet_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip4_addr_t * src , const ip4_addr_t * dest )
 ```
 
-inet_chksum_pseudo_partial:
-
-Вычисляет псевдоинтернет-контрольную сумму IPv4, используемую TCP и UDP для цепочки pbuf.
-Ожидается, что address IP будут располагаться в сетевом byte order.
-
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
 **Форма вызова [`inet_chksum_pseudo_partial`](../net.lm2#L22529):**
@@ -4316,6 +4438,14 @@ inet_chksum_pseudo_partial:
 ```lm2
 net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вычисляет псевдоинтернет-контрольную сумму IPv4, используемую TCP и UDP для цепочки pbuf.
+Ожидается, что address IP будут располагаться в сетевом byte order.
+
+</details>
 
 **Реализация C:** [inet_chksum.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-456)
 
@@ -4326,6 +4456,8 @@ net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_ch
 
 <a id="method-capi_b3727d2e819510fd"></a>
 ## `ip4_addr_isbroadcast_u32`
+
+Определите, является ли адрес широковещательным адресом на сетевом интерфейсе.
 
 ### Аргументы
 
@@ -4340,17 +4472,20 @@ net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_ch
 u8_t ip4_addr_isbroadcast_u32 ( u32_t addr , const struct netif * netif )
 ```
 
-Определите, является ли адрес широковещательным адресом на сетевом интерфейсе.
-
 **Результат:** возвращает ненулевое значение, если адрес является широковещательным адресом
-
-устарел: переименован в ip4_addr_eq.
 
 **Форма вызова [`ip4_addr_isbroadcast_u32`](../net.lm2#L23427):**
 
 ```lm2
 net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+устарел: переименован в ip4_addr_eq.
+
+</details>
 
 **Реализация C:** [ip4_addr.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-58)
 
@@ -4361,6 +4496,8 @@ net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
 
 <a id="method-capi_d07e10ad3700a329"></a>
 ## `ip4_addr_netmask_valid`
+
+Проверяет, действительна ли сетевая маска (начиная с единиц, затем только с нулей)
 
 ### Аргументы
 
@@ -4373,8 +4510,6 @@ net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
 ```c
 u8_t ip4_addr_netmask_valid ( u32_t netmask )
 ```
-
-Проверяет, действительна ли сетевая маска (начиная с единиц, затем только с нулей)
 
 **Результат:** 1, если сетевая маска действительна, 0, если нет.
 
@@ -4394,6 +4529,8 @@ net\lwip\ip4_addr_netmask_valid(input_netmask)
 <a id="method-capi_db738985f2d4f373"></a>
 ## `ip4_debug_print`
 
+Распечатайте заголовок IP с помощью LWIP_DEBUGF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4403,8 +4540,6 @@ net\lwip\ip4_addr_netmask_valid(input_netmask)
 ```c
 void ip4_debug_print ( struct pbuf * p )
 ```
-
-Распечатайте заголовок IP с помощью LWIP_DEBUGF.
 
 **Нативный результат:** `void`.
 
@@ -4424,6 +4559,8 @@ net\lwip\ip4_debug_print(input_p)
 <a id="method-capi_e46bbe349bd69fea"></a>
 ## `ip4_frag`
 
+Фрагментируйте датаграмму IP, если она слишком велика для netif.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4438,10 +4575,6 @@ net\lwip\ip4_debug_print(input_p)
 err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * dest )
 ```
 
-Фрагментируйте датаграмму IP, если она слишком велика для netif.
-
-Разрежьте datagram на куски размером MTU и отправьте их по порядку, указав PBUF_REFs в p.
-
 **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
 **Форма вызова [`ip4_frag`](../net.lm2#L22277):**
@@ -4449,6 +4582,13 @@ err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * des
 ```lm2
 net\lwip\ip4_frag(input_p input_netif input_dest)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Разрежьте datagram на куски размером MTU и отправьте их по порядку, указав PBUF_REFs в p.
+
+</details>
 
 **Реализация C:** [ip4_frag.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=ru#line-742)
 
@@ -4459,6 +4599,8 @@ net\lwip\ip4_frag(input_p input_netif input_dest)
 
 <a id="method-capi_be0731e205be0833"></a>
 ## `ip4_input`
+
+Эта function вызывается драйвером устройства сетевого интерфейса при получении packet IP. function выполняет базовые проверки заголовка IP, такие как размер packet, по крайней мере, превышающий размер заголовка и т. д. Если packet предназначался не для нас, packet пересылается (с использованием ip_forward). Контрольная сумма IP всегда проверяется.
 
 ### Аргументы
 
@@ -4473,10 +4615,6 @@ net\lwip\ip4_frag(input_p input_netif input_dest)
 err_t ip4_input ( struct pbuf * p , struct netif * inp )
 ```
 
-Эта function вызывается драйвером устройства сетевого интерфейса при получении packet IP. function выполняет базовые проверки заголовка IP, такие как размер packet, по крайней мере, превышающий размер заголовка и т. д. Если packet предназначался не для нас, packet пересылается (с использованием ip_forward). Контрольная сумма IP всегда проверяется.
-
-Наконец, packet отправляется function ввода протокола верхнего уровня.
-
 **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
 **Форма вызова [`ip4_input`](../net.lm2#L22154):**
@@ -4484,6 +4622,13 @@ err_t ip4_input ( struct pbuf * p , struct netif * inp )
 ```lm2
 net\lwip\ip4_input(input_p input_inp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Наконец, packet отправляется function ввода протокола верхнего уровня.
+
+</details>
 
 **Реализация C:** [ip4.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=ru#line-460)
 
@@ -4494,6 +4639,8 @@ net\lwip\ip4_input(input_p input_inp)
 
 <a id="method-capi_c38e663f33522f55"></a>
 ## `ip4_output`
+
+Простой интерфейс к ip_output_if. Он находит исходящий сетевой интерфейс и вызывает ip_output_if для выполнения фактической работы.
 
 ### Аргументы
 
@@ -4511,8 +4658,6 @@ net\lwip\ip4_input(input_p input_inp)
 ```c
 err_t ip4_output ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto )
 ```
-
-Простой интерфейс к ip_output_if. Он находит исходящий сетевой интерфейс и вызывает ip_output_if для выполнения фактической работы.
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
@@ -4532,6 +4677,8 @@ net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto
 <a id="method-capi_317a2ab6699536d7"></a>
 ## `ip4_output_hinted`
 
+Подобен ip_output, но принимает pointer addr_hint, который передается в netif->addr_hint перед вызовом ip_output_if.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4549,8 +4696,6 @@ net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto
 ```c
 err_t ip4_output_hinted ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif_hint * netif_hint )
 ```
-
-Подобен ip_output, но принимает pointer addr_hint, который передается в netif->addr_hint перед вызовом ip_output_if.
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
@@ -4570,6 +4715,8 @@ net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos inpu
 <a id="method-capi_8551d02f3f812191"></a>
 ## `ip4_output_if`
 
+Отправляет packet IP на сетевой интерфейс. Эта function создает заголовок IP и вычисляет контрольную сумму заголовка IP. Если исходный адрес IP равен NULL, то в качестве исходного адреса заполняется адрес IP исходящего сетевого интерфейса. Если адресом назначения IP является LWIP_IP_HDRINCL, предполагается, что p уже включает заголовок IP, и p->payload указывает на него вместо данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4588,18 +4735,21 @@ net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos inpu
 err_t ip4_output_if ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
 ```
 
-Отправляет packet IP на сетевой интерфейс. Эта function создает заголовок IP и вычисляет контрольную сумму заголовка IP. Если исходный адрес IP равен NULL, то в качестве исходного адреса заполняется адрес IP исходящего сетевого интерфейса. Если адресом назначения IP является LWIP_IP_HDRINCL, предполагается, что p уже включает заголовок IP, и p->payload указывает на него вместо данных.
-
 **Результат:** ERR_OK, если packet был отправлен OK
 ERR_BUF if p недостаточно места для IP/LINK headers возвращает ошибки, возвращаемые netif->output
-
-примечание: ip_id: RFC791  «некоторые хосты могут просто использовать уникальные идентификаторы независимо от места назначения»
 
 **Форма вызова [`ip4_output_if`](../net.lm2#L21890):**
 
 ```lm2
 net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: ip_id: RFC791  «некоторые хосты могут просто использовать уникальные идентификаторы независимо от места назначения»
+
+</details>
 
 **Реализация C:** [ip4.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=ru#line-821)
 
@@ -4610,6 +4760,8 @@ net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_pr
 
 <a id="method-capi_5d266a91bb1b358f"></a>
 ## `ip4_output_if_opt`
+
+То же, что ip_output_if(), но с возможностью включения опций IP:
 
 ### Аргументы
 
@@ -4631,10 +4783,6 @@ net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_pr
 err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
 ```
 
-То же, что ip_output_if(), но с возможностью включения опций IP:
-
-@ param ip_options pointer на параметры IP, скопированный в заголовок IP @ param optlen длина ip_options
-
 **Нативный результат:** `err_t`.
 
 **Форма вызова [`ip4_output_if_opt`](../net.lm2#L21929):**
@@ -4642,6 +4790,13 @@ err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 ```lm2
 net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+@ param ip_options pointer на параметры IP, скопированный в заголовок IP @ param optlen длина ip_options
+
+</details>
 
 **Реализация C:** [ip4.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=ru#line-836)
 
@@ -4652,6 +4807,8 @@ net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos inpu
 
 <a id="method-capi_000111d1f01c4315"></a>
 ## `ip4_output_if_opt_src`
+
+То же, что и ip_output_if_opt(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
 ### Аргументы
 
@@ -4673,8 +4830,6 @@ net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos inpu
 err_t ip4_output_if_opt_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
 ```
 
-То же, что и ip_output_if_opt(), но адрес 'src' не заменяется адресом netif, если это 'any'.
-
 **Нативный результат:** `err_t`.
 
 **Форма вызова [`ip4_output_if_opt_src`](../net.lm2#L21943):**
@@ -4692,6 +4847,8 @@ net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos 
 
 <a id="method-capi_390703fed9889b96"></a>
 ## `ip4_output_if_src`
+
+То же, что и ip_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
 ### Аргументы
 
@@ -4711,8 +4868,6 @@ net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos 
 err_t ip4_output_if_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
 ```
 
-То же, что и ip_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
-
 **Нативный результат:** `err_t`.
 
 **Форма вызова [`ip4_output_if_src`](../net.lm2#L21902):**
@@ -4731,6 +4886,8 @@ net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos inpu
 <a id="method-capi_469e5363547d7fd6"></a>
 ## `ip4_reass`
 
+Собирает входящие фрагменты IP в datagram IP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4742,8 +4899,6 @@ net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos inpu
 ```c
 struct pbuf * ip4_reass ( struct pbuf * p )
 ```
-
-Собирает входящие фрагменты IP в datagram IP.
 
 **Результат:** NULL, если сборка неполная, ? иначе
 
@@ -4775,6 +4930,8 @@ int: hasAddress address != 0
 <a id="method-capi_16d7d9553fafaa51"></a>
 ## `ip4_route`
 
+Находит соответствующий сетевой интерфейс для данного адреса IP. Он ищет список сетевых интерфейсов линейно. Соответствие обнаруживается, если замаскированный адрес IP сетевого интерфейса равен замаскированному адресу IP, указанному function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4786,8 +4943,6 @@ int: hasAddress address != 0
 ```c
 struct netif * ip4_route ( const ip4_addr_t * dest )
 ```
-
-Находит соответствующий сетевой интерфейс для данного адреса IP. Он ищет список сетевых интерфейсов линейно. Соответствие обнаруживается, если замаскированный адрес IP сетевого интерфейса равен замаскированному адресу IP, указанному function.
 
 **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
@@ -4819,6 +4974,8 @@ int: hasAddress address != 0
 <a id="method-capi_1a66d6533ad6d85b"></a>
 ## `ip4_route_src`
 
+Маршрутизация IPv4 на основе источника должна быть полностью реализована в LWIP_HOOK_IP4_ROUTE_SRC(). Эта function предоставляет только parameter.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4831,8 +4988,6 @@ int: hasAddress address != 0
 ```c
 struct netif * ip4_route_src ( const ip4_addr_t * src , const ip4_addr_t * dest )
 ```
-
-Маршрутизация IPv4 на основе источника должна быть полностью реализована в LWIP_HOOK_IP4_ROUTE_SRC(). Эта function предоставляет только parameter.
 
 **Нативный результат:** `struct netif *`.
 
@@ -4880,6 +5035,8 @@ net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
 <a id="method-capi_0810ebfd7bd991e2"></a>
 ## `ip4addr_aton`
 
+Проверьте, является ли "cp" допустимым ascii-представлением интернет-адреса, и преобразуйте его в двоичный адрес. Возвращает 1, если адрес действителен, и 0, если нет. Это заменяет inet_addr, return value которого не позволяет отличить ошибку от локального широковещательного адреса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4892,8 +5049,6 @@ net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
 ```c
 int ip4addr_aton ( const char * cp , ip4_addr_t * addr )
 ```
-
-Проверьте, является ли "cp" допустимым ascii-представлением интернет-адреса, и преобразуйте его в двоичный адрес. Возвращает 1, если адрес действителен, и 0, если нет. Это заменяет inet_addr, return value которого не позволяет отличить ошибку от локального широковещательного адреса.
 
 **Результат:** 1, если cp можно преобразовать в addr, 0 в случае ошибки
 
@@ -4913,6 +5068,8 @@ net\lwip\ip4addr_aton(input_cp input_addr)
 <a id="method-capi_02c15d2561ad512e"></a>
 ## `ip4addr_ntoa`
 
+возвращает ptr в статический buffer; не реентерабельный!
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4924,11 +5081,6 @@ net\lwip\ip4addr_aton(input_cp input_addr)
 ```c
 char * ip4addr_ntoa ( const ip4_addr_t * addr )
 ```
-
-возвращает ptr в статический buffer; не реентерабельный!
-
-Преобразуйте числовой адрес IP в десятичное представление ASCII, разделенное точками.
-возвращает ptr в статический buffer; не реентерабельный!
 
 **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
@@ -4950,6 +5102,14 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразуйте числовой адрес IP в десятичное представление ASCII, разделенное точками.
+возвращает ptr в статический buffer; не реентерабельный!
+
+</details>
+
 **Реализация C:** [ip4_addr.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-269)
 
 Источник: [ip4_addr.c:260](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L260) · [ip4_addr.h:215](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L215) · [ip4_addr.h:216](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L216)
@@ -4959,6 +5119,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_af029e02368b0c3a"></a>
 ## `ip4addr_ntoa_r`
+
+То же, что ip4addr_ntoa, но реентерабельно, поскольку используется buffer, предоставленный пользователем.
 
 ### Аргументы
 
@@ -4973,8 +5135,6 @@ int: hasAddress address != 0
 ```c
 char * ip4addr_ntoa_r ( const ip4_addr_t * addr , char * buf , int buflen )
 ```
-
-То же, что ip4addr_ntoa, но реентерабельно, поскольку используется buffer, предоставленный пользователем.
 
 **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
@@ -4994,6 +5154,8 @@ net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
 <a id="method-capi_e385a4a49b4694fc"></a>
 ## `ip6_chksum_pseudo`
 
+Вычисляет контрольную сумму с помощью псевдозаголовка IPv6, используемого TCP и UDP для цепочки pbuf. Ожидается, что address IPv6 будут располагаться в сетевом byte order.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5009,8 +5171,6 @@ net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
 ```c
 u16_t ip6_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip6_addr_t * src , const ip6_addr_t * dest )
 ```
-
-Вычисляет контрольную сумму с помощью псевдозаголовка IPv6, используемого TCP и UDP для цепочки pbuf. Ожидается, что address IPv6 будут располагаться в сетевом byte order.
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
@@ -5030,6 +5190,8 @@ net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_d
 <a id="method-capi_ed5b1a38749aa87e"></a>
 ## `ip6_chksum_pseudo_partial`
 
+Вычисляет контрольную сумму с помощью псевдозаголовка IPv6, используемого TCP и UDP для цепочки pbuf. Ожидается, что address IPv6 будут располагаться в сетевом byte order. Будет вычисляться только для части payload.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5046,8 +5208,6 @@ net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_d
 ```c
 u16_t ip6_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip6_addr_t * src , const ip6_addr_t * dest )
 ```
-
-Вычисляет контрольную сумму с помощью псевдозаголовка IPv6, используемого TCP и UDP для цепочки pbuf. Ожидается, что address IPv6 будут располагаться в сетевом byte order. Будет вычисляться только для части payload.
 
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
@@ -5067,6 +5227,8 @@ net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chk
 <a id="method-capi_aba3b774e28f0bb9"></a>
 ## `ip6_debug_print`
 
+Распечатайте заголовок IPv6, используя LWIP_DEBUGF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5076,8 +5238,6 @@ net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chk
 ```c
 void ip6_debug_print ( struct pbuf * p )
 ```
-
-Распечатайте заголовок IPv6, используя LWIP_DEBUGF.
 
 **Нативный результат:** `void`.
 
@@ -5097,6 +5257,8 @@ net\lwip\ip6_debug_print(input_p)
 <a id="method-capi_8cd9e199051e4723"></a>
 ## `ip6_frag`
 
+Фрагментируйте датаграмму IPv6, если она слишком велика для netif или пути MTU.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5111,10 +5273,6 @@ net\lwip\ip6_debug_print(input_p)
 err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * dest )
 ```
 
-Фрагментируйте датаграмму IPv6, если она слишком велика для netif или пути MTU.
-
-Разрежьте datagram на куски размером MTU и отправьте их по порядку, указав PBUF_REFs в p.
-
 **Результат:** ERR_OK в случае успешной отправки, err_t в противном случае.
 
 **Форма вызова [`ip6_frag`](../net.lm2#L22293):**
@@ -5122,6 +5280,13 @@ err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * des
 ```lm2
 net\lwip\ip6_frag(input_p input_netif input_dest)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Разрежьте datagram на куски размером MTU и отправьте их по порядку, указав PBUF_REFs в p.
+
+</details>
 
 **Реализация C:** [ip6_frag.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=ru#line-736)
 
@@ -5132,6 +5297,8 @@ net\lwip\ip6_frag(input_p input_netif input_dest)
 
 <a id="method-capi_fd1ca293dde9fbe9"></a>
 ## `ip6_input`
+
+Эта function вызывается драйвером устройства сетевого интерфейса при получении packet IPv6. function выполняет базовые проверки заголовка IP, такие как размер packet, по крайней мере превышающий размер заголовка и т. д. Если packet предназначался не для нас, packet пересылается (с использованием ip6_forward).
 
 ### Аргументы
 
@@ -5146,10 +5313,6 @@ net\lwip\ip6_frag(input_p input_netif input_dest)
 err_t ip6_input ( struct pbuf * p , struct netif * inp )
 ```
 
-Эта function вызывается драйвером устройства сетевого интерфейса при получении packet IPv6. function выполняет базовые проверки заголовка IP, такие как размер packet, по крайней мере превышающий размер заголовка и т. д. Если packet предназначался не для нас, packet пересылается (с использованием ip6_forward).
-
-Наконец, packet отправляется function ввода протокола верхнего уровня.
-
 **Результат:** ERR_OK, если packet был обработан (может вернуть ERR_*, если он не был обработан, но в настоящее время всегда возвращает ERR_OK)
 
 **Форма вызова [`ip6_input`](../net.lm2#L22165):**
@@ -5157,6 +5320,13 @@ err_t ip6_input ( struct pbuf * p , struct netif * inp )
 ```lm2
 net\lwip\ip6_input(input_p input_inp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Наконец, packet отправляется function ввода протокола верхнего уровня.
+
+</details>
 
 **Реализация C:** [ip6.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-509)
 
@@ -5167,6 +5337,8 @@ net\lwip\ip6_input(input_p input_inp)
 
 <a id="method-capi_c92bbe67cd0c77ae"></a>
 ## `ip6_options_add_hbh_ra`
+
+Добавьте заголовок параметров шаг за шагом с опцией оповещения маршрутизатора и дополнением.
 
 ### Аргументы
 
@@ -5182,10 +5354,6 @@ net\lwip\ip6_input(input_p input_inp)
 err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
 ```
 
-Добавьте заголовок параметров шаг за шагом с опцией оповещения маршрутизатора и дополнением.
-
-Используется MLD при отправке отчета/сообщения о завершении прослушивателя многоадресной рассылки.
-
 **Результат:** ERR_OK, если был добавлен пошаговый заголовок, ERR_* в противном случае.
 
 **Форма вызова [`ip6_options_add_hbh_ra`](../net.lm2#L22590):**
@@ -5193,6 +5361,13 @@ err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
 ```lm2
 net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используется MLD при отправке отчета/сообщения о завершении прослушивателя многоадресной рассылки.
+
+</details>
 
 **Реализация C:** [ip6.c:1406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-1406)
 
@@ -5203,6 +5378,8 @@ net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
 
 <a id="method-capi_0593b55f40901873"></a>
 ## `ip6_output`
+
+Простой интерфейс к ip6_output_if. Он находит исходящий сетевой интерфейс и вызывает ip6_output_if для выполнения фактической работы.
 
 ### Аргументы
 
@@ -5220,8 +5397,6 @@ net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
 ```c
 err_t ip6_output ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth )
 ```
-
-Простой интерфейс к ip6_output_if. Он находит исходящий сетевой интерфейс и вызывает ip6_output_if для выполнения фактической работы.
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
@@ -5241,6 +5416,8 @@ net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
 <a id="method-capi_d457ca01e73ccf10"></a>
 ## `ip6_output_hinted`
 
+Подобен ip6_output, но принимает pointer addr_hint, который передается в netif->addr_hint перед вызовом ip6_output_if.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5258,8 +5435,6 @@ net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
 ```c
 err_t ip6_output_hinted ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif_hint * netif_hint )
 ```
-
-Подобен ip6_output, но принимает pointer addr_hint, который передается в netif->addr_hint перед вызовом ip6_output_if.
 
 **Результат:** ERR_RTE, если маршрут не найден, см. ip_output_if() для получения дополнительных return value.
 
@@ -5279,6 +5454,8 @@ net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_
 <a id="method-capi_1c9e7fb201a0de14"></a>
 ## `ip6_output_if`
 
+Отправляет packet IPv6 на сетевой интерфейс. Эта function создает заголовок IPv6. Если исходный IPv6-адрес — NULL, в качестве источника используется IPv6-адрес "ANY" (обычно во время запуска сети). Если исходный IPv6-адрес IP6_ADDR_ANY, в качестве исходного адреса заполняется наиболее подходящий IPv6-адрес исходящего сетевого интерфейса. Если IPv6-адрес назначения — LWIP_IP_HDRINCL, предполагается, что p уже включает заголовок IPv6, и p->payload указывает на него вместо данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5296,8 +5473,6 @@ net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_
 ```c
 err_t ip6_output_if ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
 ```
-
-Отправляет packet IPv6 на сетевой интерфейс. Эта function создает заголовок IPv6. Если исходный IPv6-адрес — NULL, в качестве источника используется IPv6-адрес "ANY" (обычно во время запуска сети). Если исходный IPv6-адрес IP6_ADDR_ANY, в качестве исходного адреса заполняется наиболее подходящий IPv6-адрес исходящего сетевого интерфейса. Если IPv6-адрес назначения — LWIP_IP_HDRINCL, предполагается, что p уже включает заголовок IPv6, и p->payload указывает на него вместо данных.
 
 **Результат:** ERR_OK, если packet был отправлен OK
 ERR_BUF if p недостаточно места для заголовков IPv6/LINK, возвращает ошибки, возвращаемые netif->output_ip6
@@ -5318,6 +5493,8 @@ net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_next
 <a id="method-capi_82120e17a4ac46d7"></a>
 ## `ip6_output_if_src`
 
+То же, что и ip6_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5335,8 +5512,6 @@ net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_next
 ```c
 err_t ip6_output_if_src ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
 ```
-
-То же, что и ip6_output_if(), но адрес 'src' не заменяется адресом netif, если это 'any'.
 
 **Нативный результат:** `err_t`.
 
@@ -5356,6 +5531,8 @@ net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_
 <a id="method-capi_9cff27c3aeb9afe2"></a>
 ## `ip6_reass`
 
+Собирает входящие фрагменты IPv6 в datagram IPv6.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5367,8 +5544,6 @@ net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_
 ```c
 struct pbuf * ip6_reass ( struct pbuf * p )
 ```
-
-Собирает входящие фрагменты IPv6 в datagram IPv6.
 
 **Результат:** NULL, если сборка не завершена, pbuf указывает на заголовок IPv6, если сборка завершена.
 
@@ -5414,6 +5589,8 @@ net\lwip\ip6_reass_tmr()
 <a id="method-capi_ad155e1d9b9d3264"></a>
 ## `ip6_route`
 
+Находит соответствующий сетевой интерфейс для данного адреса IPv6.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5427,10 +5604,6 @@ net\lwip\ip6_reass_tmr()
 struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
 ```
 
-Находит соответствующий сетевой интерфейс для данного адреса IPv6. Он пытается выбрать netif, следуя последовательности эвристик: 1) если есть только netif 1, вернуть его 2) если пункт назначения является зональным адресом, сопоставить его зону с netif 3), если адрес источника или назначения является адресом с ограниченной областью, сопоставить зону адреса источника (если установлен) или адрес (если нет) в netif 4) пытается сопоставить подсеть назначения с настроенным адресом 5) пытается найти маршрут, объявленный маршрутизатором 6) пытается сопоставить (незаданный) адрес источника с netif 7) возвращает netif по умолчанию, если настроено
-
-Обратите внимание, что каждый из двух указанных address может быть правильно зонирован, а может и не быть.
-
 **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
 **Форма вызова [`ip6_route`](../net.lm2#L24145):**
@@ -5438,6 +5611,15 @@ struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
 ```lm2
 net\lwip\ip6_route(input_src input_dest)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Находит соответствующий сетевой интерфейс для данного адреса IPv6. Он пытается выбрать netif, следуя последовательности эвристик: 1) если есть только netif 1, вернуть его 2) если пункт назначения является зональным адресом, сопоставить его зону с netif 3), если адрес источника или назначения является адресом с ограниченной областью, сопоставить зону адреса источника (если установлен) или адрес (если нет) в netif 4) пытается сопоставить подсеть назначения с настроенным адресом 5) пытается найти маршрут, объявленный маршрутизатором 6) пытается сопоставить (незаданный) адрес источника с netif 7) возвращает netif по умолчанию, если настроено
+
+Обратите внимание, что каждый из двух указанных address может быть правильно зонирован, а может и не быть.
+
+</details>
 
 **Реализация C:** [ip6.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-86)
 
@@ -5480,6 +5662,8 @@ net\lwip\ip6_select_source_address(input_netif input_dest)
 <a id="method-capi_ac074ebf4a5a8a4e"></a>
 ## `ip6addr_aton`
 
+Проверьте, является ли "cp" допустимым ascii-представлением адреса IPv6, и преобразуйте его в двоичный адрес. Возвращает 1, если адрес действителен, и 0, если нет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5492,8 +5676,6 @@ net\lwip\ip6_select_source_address(input_netif input_dest)
 ```c
 int ip6addr_aton ( const char * cp , ip6_addr_t * addr )
 ```
-
-Проверьте, является ли "cp" допустимым ascii-представлением адреса IPv6, и преобразуйте его в двоичный адрес. Возвращает 1, если адрес действителен, и 0, если нет.
 
 **Результат:** 1, если cp можно преобразовать в addr, 0 в случае ошибки
 
@@ -5513,6 +5695,8 @@ net\lwip\ip6addr_aton(input_cp input_addr)
 <a id="method-capi_fbb2e1839d1607d5"></a>
 ## `ip6addr_ntoa`
 
+возвращает ptr в статический buffer; не реентерабельный!
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5524,11 +5708,6 @@ net\lwip\ip6addr_aton(input_cp input_addr)
 ```c
 char * ip6addr_ntoa ( const ip6_addr_t * addr )
 ```
-
-возвращает ptr в статический buffer; не реентерабельный!
-
-Преобразуйте числовой адрес IPv6 в представление ASCII.
-возвращает ptr в статический buffer; не реентерабельный!
 
 **Результат:** pointer на глобальный статический (!) buffer, содержащий представление ASCII адреса addr.
 
@@ -5550,6 +5729,14 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразуйте числовой адрес IPv6 в представление ASCII.
+возвращает ptr в статический buffer; не реентерабельный!
+
+</details>
+
 **Реализация C:** [ip6_addr.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-218)
 
 Источник: [ip6_addr.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_addr.c#L209) · [ip6_addr.h:360](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_addr.h#L360) · [ip6_addr.h:361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_addr.h#L361)
@@ -5559,6 +5746,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_592b33c7fe421852"></a>
 ## `ip6addr_ntoa_r`
+
+То же, что ipaddr_ntoa, но реентерабельно, поскольку используется buffer, предоставляемый пользователем.
 
 ### Аргументы
 
@@ -5573,8 +5762,6 @@ int: hasAddress address != 0
 ```c
 char * ip6addr_ntoa_r ( const ip6_addr_t * addr , char * buf , int buflen )
 ```
-
-То же, что ipaddr_ntoa, но реентерабельно, поскольку используется buffer, предоставляемый пользователем.
 
 **Результат:** либо pointer на buf, который теперь содержит ASCII-представление addr, либо NULL, если buf был слишком мал.
 
@@ -5594,6 +5781,8 @@ net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
 <a id="method-capi_7a55dff495418bef"></a>
 ## `ip_chksum_pseudo`
 
+ip_chksum_pseudo:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5610,11 +5799,6 @@ net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
 u16_t ip_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip_addr_t * src , const ip_addr_t * dest )
 ```
 
-ip_chksum_pseudo:
-
-Вычисляет псевдоинтернет-контрольную сумму IPv4 или IPv6, используемую TCP и UDP для цепочки pbuf.
-Ожидается, что address IP будут располагаться в сетевом byte order.
-
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
 **Форма вызова [`ip_chksum_pseudo`](../net.lm2#L22507):**
@@ -5622,6 +5806,14 @@ ip_chksum_pseudo:
 ```lm2
 net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вычисляет псевдоинтернет-контрольную сумму IPv4 или IPv6, используемую TCP и UDP для цепочки pbuf.
+Ожидается, что address IP будут располагаться в сетевом byte order.
+
+</details>
 
 **Реализация C:** [inet_chksum.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-379)
 
@@ -5632,6 +5824,8 @@ net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_de
 
 <a id="method-capi_6955220926bd153e"></a>
 ## `ip_chksum_pseudo_partial`
+
+ip_chksum_pseudo_partial:
 
 ### Аргументы
 
@@ -5650,10 +5844,6 @@ net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_de
 u16_t ip_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip_addr_t * src , const ip_addr_t * dest )
 ```
 
-ip_chksum_pseudo_partial:
-
-Вычисляет псевдоинтернет-контрольную сумму IPv4 или IPv6, используемую TCP и UDP для цепочки pbuf.
-
 **Результат:** контрольная сумма (как u16_t) сохраняется непосредственно в заголовке протокола.
 
 **Форма вызова [`ip_chksum_pseudo_partial`](../net.lm2#L22574):**
@@ -5661,6 +5851,13 @@ ip_chksum_pseudo_partial:
 ```lm2
 net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вычисляет псевдоинтернет-контрольную сумму IPv4 или IPv6, используемую TCP и UDP для цепочки pbuf.
+
+</details>
 
 **Реализация C:** [inet_chksum.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-526)
 
@@ -5727,6 +5924,8 @@ net\lwip\ip_reass_init()
 <a id="method-capi_08cd8ecac67f1ac8"></a>
 ## `ip_reass_tmr`
 
+Соберите базовую function таймера для NO_SYS == 0  и 1 (!).
+
 ### Аргументы
 
 Без аргументов.
@@ -5735,10 +5934,6 @@ net\lwip\ip_reass_init()
 void ip_reass_tmr ( void )
 ```
 
-Соберите базовую function таймера для NO_SYS == 0  и 1 (!).
-
-Должен вызываться каждую 1000 мс (определяется IP_TMR_INTERVAL).
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ip_reass_tmr`](../net.lm2#L23843):**
@@ -5746,6 +5941,13 @@ void ip_reass_tmr ( void )
 ```lm2
 net\lwip\ip_reass_tmr()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Должен вызываться каждую 1000 мс (определяется IP_TMR_INTERVAL).
+
+</details>
 
 **Реализация C:** [ip4_frag.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=ru#line-128)
 
@@ -5756,6 +5958,8 @@ net\lwip\ip_reass_tmr()
 
 <a id="method-capi_8c66d3294d16a594"></a>
 ## `ipaddr_addr`
+
+Для обратной совместимости
 
 ### Аргументы
 
@@ -5769,11 +5973,6 @@ net\lwip\ip_reass_tmr()
 u32_t ipaddr_addr ( const char * cp )
 ```
 
-Для обратной совместимости
-
-Процедура интерпретации интернет-адресов Ascii.
-Возвращаемое значение находится в сетевом порядке.
-
 **Результат:** IP-адрес в порядке сети
 
 **Форма вызова [`ipaddr_addr`](../net.lm2#L18890):**
@@ -5781,6 +5980,14 @@ u32_t ipaddr_addr ( const char * cp )
 ```lm2
 net\lwip\ipaddr_addr(input_cp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Процедура интерпретации интернет-адресов Ascii.
+Возвращаемое значение находится в сетевом порядке.
+
+</details>
 
 **Реализация C:** [ip4_addr.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-123)
 
@@ -5945,6 +6152,8 @@ net\lwip\lwip_bind(input_s input_name input_namelen)
 <a id="method-capi_1bf8dd8d9281e989"></a>
 ## `lwip_chksum_copy`
 
+Безопасно, но медленно: сначала позвоните MEMCPY, затем позвоните LWIP_CHKSUM. В архитектурах с большими cache данные могут все еще находиться в cache при формировании контрольной суммы после копирования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5958,8 +6167,6 @@ net\lwip\lwip_bind(input_s input_name input_namelen)
 ```c
 u16_t lwip_chksum_copy ( void * dst , const void * src , u16_t len )
 ```
-
-Безопасно, но медленно: сначала позвоните MEMCPY, затем позвоните LWIP_CHKSUM. В архитектурах с большими cache данные могут все еще находиться в cache при формировании контрольной суммы после копирования.
 
 **Нативный результат:** `u16_t`.
 
@@ -6037,6 +6244,8 @@ net\lwip\lwip_connect(input_s input_name input_namelen)
 <a id="method-capi_928f37af39f05c8d"></a>
 ## `lwip_cyclic_timer`
 
+callback таймера, которая вызывает cycl->handler() и перепланирует себя.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6046,8 +6255,6 @@ net\lwip\lwip_connect(input_s input_name input_namelen)
 ```c
 void lwip_cyclic_timer ( void * arg )
 ```
-
-callback таймера, которая вызывает cycl->handler() и перепланирует себя.
 
 **Нативный результат:** `void`.
 
@@ -6123,6 +6330,8 @@ net\lwip\lwip_freeaddrinfo(input_ai)
 <a id="method-capi_9c006489c5b24766"></a>
 ## `lwip_fuzz_rand`
 
+Использовать специальную воспроизводимую версию rand() для нечетких тестов?
+
 ### Аргументы
 
 Без аргументов.
@@ -6132,8 +6341,6 @@ net\lwip\lwip_freeaddrinfo(input_ai)
 ```c
 u32_t lwip_fuzz_rand ( void )
 ```
-
-Использовать специальную воспроизводимую версию rand() для нечетких тестов?
 
 **Нативный результат:** `u32_t`.
 
@@ -6335,6 +6542,8 @@ net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_op
 <a id="method-capi_d95e7e07688ff430"></a>
 ## `lwip_htonl`
 
+Преобразуйте u32_t из хостового в сетевой byte order.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6346,8 +6555,6 @@ net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_op
 ```c
 u32_t lwip_htonl ( u32_t x )
 ```
-
-Преобразуйте u32_t из хостового в сетевой byte order.
 
 **Результат:** n в сетевом byte order
 
@@ -6382,6 +6589,8 @@ ReadLwipHtonl:
 <a id="method-capi_ca767eec311ea079"></a>
 ## `lwip_htons`
 
+Преобразуйте u16_t из хостового в сетевой byte order.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6393,8 +6602,6 @@ ReadLwipHtonl:
 ```c
 u16_t lwip_htons ( u16_t x )
 ```
-
-Преобразуйте u16_t из хостового в сетевой byte order.
 
 **Результат:** n в сетевом byte order
 
@@ -6532,6 +6739,8 @@ net\lwip\lwip_inet_pton(input_af input_src input_dst)
 <a id="method-capi_7a3848ee657db89c"></a>
 ## `lwip_init`
 
+Инициализация модулей
+
 ### Аргументы
 
 Без аргументов.
@@ -6539,8 +6748,6 @@ net\lwip\lwip_inet_pton(input_af input_src input_dst)
 ```c
 void lwip_init ( void )
 ```
-
-Инициализация модулей
 
 **Нативный результат:** `void`.
 
@@ -6590,6 +6797,8 @@ net\lwip\lwip_ioctl(input_s input_cmd input_argp)
 <a id="method-capi_a5ff621174d189d5"></a>
 ## `lwip_itoa`
 
+Это может быть #определено для itoa() или snprintf(result, bufsize, "%d", Number) в зависимости от вашей платформы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6601,8 +6810,6 @@ net\lwip\lwip_ioctl(input_s input_cmd input_argp)
 ```c
 void lwip_itoa ( char * result , size_t bufsize , int number )
 ```
-
-Это может быть #определено для itoa() или snprintf(result, bufsize, "%d", Number) в зависимости от вашей платформы.
 
 **Нативный результат:** `void`.
 
@@ -6651,6 +6858,8 @@ net\lwip\lwip_listen(input_s input_backlog)
 <a id="method-capi_5225f3cc3b280df5"></a>
 ## `lwip_memcmp_consttime`
 
+Это может быть #определено для чего-то, существующего на вашей платформе. Цель этой function — сравнить memory с постоянным временем выполнения, чтобы предотвратить атаки по времени на различные части stack. Для этого, в отличие от memcmp(), она возвращает только: 0: равно!= 0: не равно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6664,8 +6873,6 @@ net\lwip\lwip_listen(input_s input_backlog)
 ```c
 int lwip_memcmp_consttime ( const void * s1 , const void * s2 , size_t len )
 ```
-
-Это может быть #определено для чего-то, существующего на вашей платформе. Цель этой function — сравнить memory с постоянным временем выполнения, чтобы предотвратить атаки по времени на различные части stack. Для этого, в отличие от memcmp(), она возвращает только: 0: равно!= 0: не равно.
 
 **Нативный результат:** `int`.
 
@@ -7086,6 +7293,8 @@ net\lwip\lwip_socket(input_domain input_type input_protocol)
 <a id="method-capi_8ef6492aa7989f4b"></a>
 ## `lwip_socket_thread_cleanup`
 
+LWIP_NETCONN_SEM_PER_THREAD==1: уничтожить локальный semaphore thread
+
 ### Аргументы
 
 Без аргументов.
@@ -7093,8 +7302,6 @@ net\lwip\lwip_socket(input_domain input_type input_protocol)
 ```c
 void lwip_socket_thread_cleanup ( void )
 ```
-
-LWIP_NETCONN_SEM_PER_THREAD==1: уничтожить локальный semaphore thread
 
 **Нативный результат:** `void`.
 
@@ -7112,6 +7319,8 @@ net\lwip\lwip_socket_thread_cleanup()
 <a id="method-capi_22a2ca29edd13188"></a>
 ## `lwip_socket_thread_init`
 
+LWIP_NETCONN_SEM_PER_THREAD==1: Инициализация локального semaphore thread
+
 ### Аргументы
 
 Без аргументов.
@@ -7119,8 +7328,6 @@ net\lwip\lwip_socket_thread_cleanup()
 ```c
 void lwip_socket_thread_init ( void )
 ```
-
-LWIP_NETCONN_SEM_PER_THREAD==1: Инициализация локального semaphore thread
 
 **Нативный результат:** `void`.
 
@@ -7166,6 +7373,8 @@ net\lwip\lwip_strerr(input_err)
 <a id="method-capi_94ca03ca4947524c"></a>
 ## `lwip_stricmp`
 
+Это может быть #определено для stricmp() или strcasecmp() в зависимости от вашей платформы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7178,8 +7387,6 @@ net\lwip\lwip_strerr(input_err)
 ```c
 int lwip_stricmp ( const char * str1 , const char * str2 )
 ```
-
-Это может быть #определено для stricmp() или strcasecmp() в зависимости от вашей платформы.
 
 **Нативный результат:** `int`.
 
@@ -7211,6 +7418,8 @@ int: sameHost order = 0
 <a id="method-capi_77649a155705ca9a"></a>
 ## `lwip_strnicmp`
 
+Это может быть #определено для strnicmp() или strncasecmp() в зависимости от вашей платформы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7224,8 +7433,6 @@ int: sameHost order = 0
 ```c
 int lwip_strnicmp ( const char * str1 , const char * str2 , size_t len )
 ```
-
-Это может быть #определено для strnicmp() или strncasecmp() в зависимости от вашей платформы.
 
 **Нативный результат:** `int`.
 
@@ -7245,6 +7452,8 @@ net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 <a id="method-capi_b7f012a70b2ead63"></a>
 ## `lwip_strnistr`
 
+Это может быть #определено для strnistr() в зависимости от вашей платформы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7258,8 +7467,6 @@ net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 ```c
 char * lwip_strnistr ( const char * buffer , const char * token , size_t n )
 ```
-
-Это может быть #определено для strnistr() в зависимости от вашей платформы.
 
 **Нативный результат:** `char *`.
 
@@ -7279,6 +7486,8 @@ net\lwip\lwip_strnistr(input_buffer input_token input_n)
 <a id="method-capi_53dca5ee3d28554f"></a>
 ## `lwip_strnstr`
 
+Это может быть #определено для strnstr() в зависимости от вашей платформы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7292,8 +7501,6 @@ net\lwip\lwip_strnistr(input_buffer input_token input_n)
 ```c
 char * lwip_strnstr ( const char * buffer , const char * token , size_t n )
 ```
-
-Это может быть #определено для strnstr() в зависимости от вашей платформы.
 
 **Нативный результат:** `char *`.
 
@@ -7406,6 +7613,8 @@ net\lwip\lwip_writev(input_s input_iov input_iovcnt)
 <a id="method-capi_c6d6a60caddff84e"></a>
 ## `mem_calloc`
 
+Непрерывно выделяет достаточно места для object-счетчиков, размер каждого из которых составляет byte memory, и возвращает pointer на выделенную memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7418,10 +7627,6 @@ net\lwip\lwip_writev(input_s input_iov input_iovcnt)
 ```c
 void * mem_calloc ( mem_size_t count , mem_size_t size )
 ```
-
-Непрерывно выделяет достаточно места для object-счетчиков, размер каждого из которых составляет byte memory, и возвращает pointer на выделенную memory.
-
-Выделенная memory заполняется byte нулевого значения.
 
 **Результат:** pointer на выделенную memory/pointer NULL в случае ошибки
 
@@ -7442,6 +7647,13 @@ int: hasAddress address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Выделенная memory заполняется byte нулевого значения.
+
+</details>
 
 **Реализация C — варианты исходников:** [mem.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=ru#line-969) · [mem.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=ru#line-986)
 
@@ -7596,6 +7808,8 @@ net\lwip\mem_trim(input_mem input_size)
 <a id="method-capi_1ee5a71cf5d3ada7"></a>
 ## `memp_free`
 
+Поместите элемент обратно в его пул.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7606,8 +7820,6 @@ net\lwip\mem_trim(input_mem input_size)
 ```c
 void memp_free ( memp_t type , void * mem )
 ```
-
-Поместите элемент обратно в его пул.
 
 **Нативный результат:** `void`.
 
@@ -7627,6 +7839,8 @@ net\lwip\memp_free(input_type input_mem)
 <a id="method-capi_0752c30bcd369819"></a>
 ## `memp_init`
 
+Инициализирует встроенные пулы lwIP. Связанные function: memp_malloc, memp_free
+
 ### Аргументы
 
 Без аргументов.
@@ -7635,10 +7849,6 @@ net\lwip\memp_free(input_type input_mem)
 void memp_init ( void )
 ```
 
-Инициализирует встроенные пулы lwIP. Связанные function: memp_malloc, memp_free
-
-Вырезает memp_memory в связанные списки для каждого type пула.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`memp_init`](../net.lm2#L23872):**
@@ -7646,6 +7856,13 @@ void memp_init ( void )
 ```lm2
 net\lwip\memp_init()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вырезает memp_memory в связанные списки для каждого type пула.
+
+</details>
 
 **Реализация C:** [memp.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=ru#line-224)
 
@@ -7717,6 +7934,8 @@ net\lwip\memp_malloc_fn(input_type input_file input_line)
 <a id="method-capi_aa863d246e086e7f"></a>
 ## `mib2_add_arp_entry`
 
+ARP (для atTable и ipNetToMediaTable)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7727,8 +7946,6 @@ net\lwip\memp_malloc_fn(input_type input_file input_line)
 ```c
 void mib2_add_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 ```
-
-ARP (для atTable и ipNetToMediaTable)
 
 **Нативный результат:** `void`.
 
@@ -7746,6 +7963,8 @@ net\lwip\mib2_add_arp_entry(input_ni input_ip)
 <a id="method-capi_5203b0521c95e3d5"></a>
 ## `mib2_add_ip4`
 
+IP
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7755,8 +7974,6 @@ net\lwip\mib2_add_arp_entry(input_ni input_ip)
 ```c
 void mib2_add_ip4 ( struct netif * ni )
 ```
-
-IP
 
 **Нативный результат:** `void`.
 
@@ -7801,6 +8018,8 @@ net\lwip\mib2_add_route_ip4(input_dflt input_ni)
 <a id="method-capi_90ed24bc31f6ab2f"></a>
 ## `mib2_netif_added`
 
+сетевой интерфейс
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7810,8 +8029,6 @@ net\lwip\mib2_add_route_ip4(input_dflt input_ni)
 ```c
 void mib2_netif_added ( struct netif * ni )
 ```
-
-сетевой интерфейс
 
 **Нативный результат:** `void`.
 
@@ -7935,6 +8152,8 @@ net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
 <a id="method-capi_f3cb358d030f7da6"></a>
 ## `mib2_udp_bind`
 
+UDP
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7944,8 +8163,6 @@ net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
 ```c
 void mib2_udp_bind ( struct udp_pcb * pcb )
 ```
-
-UDP
 
 **Нативный результат:** `void`.
 
@@ -7989,6 +8206,8 @@ net\lwip\mib2_udp_unbind(input_pcb)
 <a id="method-capi_33f510e43b8bd59b"></a>
 ## `mld6_input`
 
+Обработать входное сообщение MLD. Вызывается icmp6_input.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7999,8 +8218,6 @@ net\lwip\mib2_udp_unbind(input_pcb)
 ```c
 void mld6_input ( struct pbuf * p , struct netif * inp )
 ```
-
-Обработать входное сообщение MLD. Вызывается icmp6_input.
 
 **Нативный результат:** `void`.
 
@@ -8144,6 +8361,8 @@ net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
 <a id="method-capi_cae7d0d9a52cc2b7"></a>
 ## `mld6_lookfor_group`
 
+Найдите группу, к которой присоединились в нетифе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8156,8 +8375,6 @@ net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
 ```c
 struct mld_group * mld6_lookfor_group ( struct netif * ifp , const ip6_addr_t * addr )
 ```
-
-Найдите группу, к которой присоединились в нетифе.
 
 **Результат:** структура mld_group*, если группа найдена, NULL, если группа не найдена.
 
@@ -8177,6 +8394,8 @@ net\lwip\mld6_lookfor_group(input_ifp input_addr)
 <a id="method-capi_ba9da664485343fd"></a>
 ## `mld6_report_groups`
 
+Сообщить о членстве в MLD для этого интерфейса
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8186,8 +8405,6 @@ net\lwip\mld6_lookfor_group(input_ifp input_addr)
 ```c
 void mld6_report_groups ( struct netif * netif )
 ```
-
-Сообщить о членстве в MLD для этого интерфейса
 
 **Нативный результат:** `void`.
 
@@ -8207,6 +8424,8 @@ net\lwip\mld6_report_groups(input_netif)
 <a id="method-capi_f7fe6660942bc19f"></a>
 ## `mld6_stop`
 
+Остановить обработку MLD на интерфейсе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8218,8 +8437,6 @@ net\lwip\mld6_report_groups(input_netif)
 ```c
 err_t mld6_stop ( struct netif * netif )
 ```
-
-Остановить обработку MLD на интерфейсе.
 
 **Нативный результат:** `err_t`.
 
@@ -8239,6 +8456,8 @@ net\lwip\mld6_stop(input_netif)
 <a id="method-capi_960fc2472e5436cd"></a>
 ## `mld6_tmr`
 
+Периодический таймер для обработки MLD. Должен вызываться каждые MLD6_TMR_INTERVAL миллисекунды (100).
+
 ### Аргументы
 
 Без аргументов.
@@ -8247,10 +8466,6 @@ net\lwip\mld6_stop(input_netif)
 void mld6_tmr ( void )
 ```
 
-Периодический таймер для обработки MLD. Должен вызываться каждые MLD6_TMR_INTERVAL миллисекунды (100).
-
-Когда срок действия member, задерживающего членство, истекает, отправляется отчет о членстве.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mld6_tmr`](../net.lm2#L23878):**
@@ -8258,6 +8473,13 @@ void mld6_tmr ( void )
 ```lm2
 net\lwip\mld6_tmr()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Когда срок действия member, задерживающего членство, истекает, отправляется отчет о членстве.
+
+</details>
 
 **Реализация C:** [mld6.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-496)
 
@@ -8268,6 +8490,8 @@ net\lwip\mld6_tmr()
 
 <a id="method-capi_0077a721975b5bef"></a>
 ## `nd6_adjust_mld_membership`
+
+Состояние записи локального адреса IPv6 скоро изменится. При необходимости присоединитесь к группе многоадресной рассылки запрошенного узла для данного адреса или покиньте ее.
 
 ### Аргументы
 
@@ -8280,8 +8504,6 @@ net\lwip\mld6_tmr()
 ```c
 void nd6_adjust_mld_membership ( struct netif * netif , s8_t addr_idx , u8_t new_state )
 ```
-
-Состояние записи локального адреса IPv6 скоро изменится. При необходимости присоединитесь к группе многоадресной рассылки запрошенного узла для данного адреса или покиньте ее.
 
 **Нативный результат:** `void`.
 
@@ -8301,6 +8523,8 @@ net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
 <a id="method-capi_de31049dae22e6e2"></a>
 ## `nd6_cleanup_netif`
 
+Удалите все префиксы, neighbor_cache и записи маршрутизатора указанного netif.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8310,8 +8534,6 @@ net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
 ```c
 void nd6_cleanup_netif ( struct netif * netif )
 ```
-
-Удалите все префиксы, neighbor_cache и записи маршрутизатора указанного netif.
 
 **Нативный результат:** `void`.
 
@@ -8331,6 +8553,8 @@ net\lwip\nd6_cleanup_netif(input_netif)
 <a id="method-capi_b4a0d16f3bf0ad06"></a>
 ## `nd6_clear_destination_cache`
 
+Очистите cache назначения.
+
 ### Аргументы
 
 Без аргументов.
@@ -8339,10 +8563,6 @@ net\lwip\nd6_cleanup_netif(input_netif)
 void nd6_clear_destination_cache ( void )
 ```
 
-Очистите cache назначения.
-
-Эта операция может потребоваться для обеспечения согласованности в свете изменения локальных address и/или использования перехватчика шлюза.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nd6_clear_destination_cache`](../net.lm2#L23884):**
@@ -8350,6 +8570,13 @@ void nd6_clear_destination_cache ( void )
 ```lm2
 net\lwip\nd6_clear_destination_cache()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта операция может потребоваться для обеспечения согласованности в свете изменения локальных address и/или использования перехватчика шлюза.
+
+</details>
 
 **Реализация C:** [nd6.c:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-1654)
 
@@ -8360,6 +8587,8 @@ net\lwip\nd6_clear_destination_cache()
 
 <a id="method-capi_b1a9f029ea1ca89b"></a>
 ## `nd6_find_route`
+
+Найдите объявленный маршрутизатором маршрут до заданного пункта назначения. Этот маршрут может основываться на префиксе on-link или маршрутизаторе по умолчанию.
 
 ### Аргументы
 
@@ -8372,10 +8601,6 @@ net\lwip\nd6_clear_destination_cache()
 ```c
 struct netif * nd6_find_route ( const ip6_addr_t * ip6addr )
 ```
-
-Найдите объявленный маршрутизатором маршрут до заданного пункта назначения. Этот маршрут может основываться на префиксе on-link или маршрутизаторе по умолчанию.
-
-Если подходящий маршрут найден, возвращаемый netif гарантированно будет в подходящем состоянии (работает, установлено соединение) для использования для передачи packet.
 
 **Результат:** netif, который будет использоваться для назначения, или NULL, если ничего не найдено.
 
@@ -8397,6 +8622,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если подходящий маршрут найден, возвращаемый netif гарантированно будет в подходящем состоянии (работает, установлено соединение) для использования для передачи packet.
+
+</details>
+
 **Реализация C:** [nd6.c:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-1783)
 
 Источник: [nd6.c:1772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/nd6.c#L1772) · [nd6.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/nd6.h#L72)
@@ -8406,6 +8638,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_dfdea0c0b621b850"></a>
 ## `nd6_get_destination_mtu`
+
+Получите путь MTU для пункта назначения.
 
 ### Аргументы
 
@@ -8419,8 +8653,6 @@ int: hasAddress address != 0
 ```c
 u16_t nd6_get_destination_mtu ( const ip6_addr_t * ip6addr , struct netif * netif )
 ```
-
-Получите путь MTU для пункта назначения.
 
 **Результат:** Путь MTU, если он известен, или MTU по умолчанию для netif.
 
@@ -8440,6 +8672,8 @@ net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
 <a id="method-capi_7f5410867428691d"></a>
 ## `nd6_get_next_hop_addr_or_queue`
 
+packet должен быть передан в определенный пункт назначения IPv6 на определенном интерфейсе. Проверьте, сможем ли мы найти аппаратный адрес следующего перехода, который будет использоваться для packet. Если да, сообщите аппаратный адрес вызывающему абоненту, который должен использовать его для немедленной отправки packet. В противном случае поставьте packet в очередь для последующей передачи, проверяя аппаратный адрес, если это возможно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8455,14 +8689,6 @@ net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
 err_t nd6_get_next_hop_addr_or_queue ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr , const u8_t * * hwaddrp )
 ```
 
-packet должен быть передан в определенный пункт назначения IPv6 на определенном интерфейсе. Проверьте, сможем ли мы найти аппаратный адрес следующего перехода, который будет использоваться для packet. Если да, сообщите аппаратный адрес вызывающему абоненту, который должен использовать его для немедленной отправки packet. В противном случае поставьте packet в очередь для последующей передачи, проверяя аппаратный адрес, если это возможно.
-
-Таким образом, эта function возвращает один из трех возможных результатов:
-
-- ERR_OK с кодом, отличным от NULL 'hwaddrp': , вызывающий абонент должен отправить packet сейчас.
-- ERR_OK с NULL 'hwaddrp':  — packet поставлен в очередь на позднее время.
-- не ERR_OK: что-то пошло не так; переслать ошибку вверх по stack.
-
 **Результат:** - ERR_OK в случае успеха, ERR_RTE, если для packet не найден маршрут, или ERR_MEM, если нехватка memory вообще запрещает отправку packet.
 
 **Форма вызова [`nd6_get_next_hop_addr_or_queue`](../net.lm2#L21644):**
@@ -8470,6 +8696,17 @@ packet должен быть передан в определенный пунк
 ```lm2
 net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Таким образом, эта function возвращает один из трех возможных результатов:
+
+- ERR_OK с кодом, отличным от NULL 'hwaddrp': , вызывающий абонент должен отправить packet сейчас.
+- ERR_OK с NULL 'hwaddrp':  — packet поставлен в очередь на позднее время.
+- не ERR_OK: что-то пошло не так; переслать ошибку вверх по stack.
+
+</details>
 
 **Реализация C:** [nd6.c:2299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2299)
 
@@ -8481,6 +8718,8 @@ net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_
 <a id="method-capi_c243659f5a6a242d"></a>
 ## `nd6_input`
 
+Обработать входящее сообщение об обнаружении соседа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8491,8 +8730,6 @@ net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_
 ```c
 void nd6_input ( struct pbuf * p , struct netif * inp )
 ```
-
-Обработать входящее сообщение об обнаружении соседа
 
 **Нативный результат:** `void`.
 
@@ -8512,6 +8749,8 @@ net\lwip\nd6_input(input_p input_inp)
 <a id="method-capi_c9410607e4a10e11"></a>
 ## `nd6_reachability_hint`
 
+Предоставьте процессу обнаружения соседей подсказку о том, что пункт назначения доступен. Вызывается tcp_receive при получении или отправке ACK (согласно RFC). Это полезно, чтобы избежать отправки сообщений NS каждые 30 секунд.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8521,8 +8760,6 @@ net\lwip\nd6_input(input_p input_inp)
 ```c
 void nd6_reachability_hint ( const ip6_addr_t * ip6addr )
 ```
-
-Предоставьте процессу обнаружения соседей подсказку о том, что пункт назначения доступен. Вызывается tcp_receive при получении или отправке ACK (согласно RFC). Это полезно, чтобы избежать отправки сообщений NS каждые 30 секунд.
 
 **Нативный результат:** `void`.
 
@@ -8542,6 +8779,8 @@ net\lwip\nd6_reachability_hint(input_ip6addr)
 <a id="method-capi_42ce915fb24ba7f1"></a>
 ## `nd6_restart_netif`
 
+Netif был добавлен, настроен или повторно подключен (подключение)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8551,8 +8790,6 @@ net\lwip\nd6_reachability_hint(input_ip6addr)
 ```c
 void nd6_restart_netif ( struct netif * netif )
 ```
-
-Netif был добавлен, настроен или повторно подключен (подключение)
 
 **Нативный результат:** `void`.
 
@@ -8572,6 +8809,8 @@ net\lwip\nd6_restart_netif(input_netif)
 <a id="method-capi_db79dd845028272f"></a>
 ## `nd6_tmr`
 
+Периодический таймер для function обнаружения соседей:
+
 ### Аргументы
 
 Без аргументов.
@@ -8580,7 +8819,16 @@ net\lwip\nd6_restart_netif(input_netif)
 void nd6_tmr ( void )
 ```
 
-Периодический таймер для function обнаружения соседей:
+**Нативный результат:** `void`.
+
+**Форма вызова [`nd6_tmr`](../net.lm2#L23890):**
+
+```lm2
+net\lwip\nd6_tmr()
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 - Обновление состояний доступности соседей.
 - Обновление возраста записей cache назначения.
@@ -8589,13 +8837,7 @@ void nd6_tmr ( void )
 - Выполните обнаружение дубликатов address (DAD) для наших address.
 - Отправка запросов маршрутизатора
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`nd6_tmr`](../net.lm2#L23890):**
-
-```lm2
-net\lwip\nd6_tmr()
-```
+</details>
 
 **Реализация C:** [nd6.c:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-988)
 
@@ -8771,6 +9013,8 @@ net\lwip\netbuf_free(input_buf)
 <a id="method-capi_f21d2c06975cb73a"></a>
 ## `netbuf_new`
 
+function сетевого buffer:
+
 ### Аргументы
 
 Без аргументов.
@@ -8780,8 +9024,6 @@ net\lwip\netbuf_free(input_buf)
 ```c
 struct netbuf * netbuf_new ( void )
 ```
-
-function сетевого buffer:
 
 **Нативный результат:** `struct netbuf *`.
 
@@ -9087,6 +9329,8 @@ net\lwip\netconn_err(input_conn)
 <a id="method-capi_ec0679517a7e4df3"></a>
 ## `netconn_getaddr`
 
+Получите type сетевого подключения (в виде перечисления netconn_type).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9101,8 +9345,6 @@ net\lwip\netconn_err(input_conn)
 ```c
 err_t netconn_getaddr ( struct netconn * conn , ip_addr_t * addr , u16_t * port , u8_t local )
 ```
-
-Получите type сетевого подключения (в виде перечисления netconn_type).
 
 **Нативный результат:** `err_t`.
 
@@ -9893,6 +10135,8 @@ net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
 <a id="method-capi_f4b723c11549279b"></a>
 ## `netif_find`
 
+Возвращает сетевой интерфейс по его имени. Имя имеет вид "et0", где первые две буквы — это field "name" в structure netif, а цифра — в field num в той же structure.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9904,8 +10148,6 @@ net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
 ```c
 struct netif * netif_find ( const char * name )
 ```
-
-Возвращает сетевой интерфейс по его имени. Имя имеет вид "et0", где первые две буквы — это field "name" в structure netif, а цифра — в field num в той же structure.
 
 **Нативный результат:** `struct netif *`.
 
@@ -9955,6 +10197,8 @@ net\lwip\netif_get_by_index(input_idx)
 <a id="method-capi_7b60527f0073ecca"></a>
 ## `netif_get_ip6_addr_match`
 
+Проверяет, присутствует ли конкретный локальный адрес в netif, и возвращает его index. В зависимости от его состояния он может быть назначен или не назначен интерфейсу (согласно терминологии RFC).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9968,10 +10212,6 @@ net\lwip\netif_get_by_index(input_idx)
 s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6addr )
 ```
 
-Проверяет, присутствует ли конкретный локальный адрес в netif, и возвращает его index. В зависимости от его состояния он может быть назначен или не назначен интерфейсу (согласно терминологии RFC).
-
-Данный адрес может быть зонирован или не зонирован (т. е. иметь index зоны, отличный от IP6_NO_ZONE). Если адрес зонирован, он должен иметь правильную зону для данного нетифа, иначе совпадение не будет найдено.
-
 **Результат:** >= 0: адрес найден, это его index -1: адрес не найден в этом нетифе
 
 **Форма вызова [`netif_get_ip6_addr_match`](../net.lm2#L21446):**
@@ -9979,6 +10219,13 @@ s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6add
 ```lm2
 net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Данный адрес может быть зонирован или не зонирован (т. е. иметь index зоны, отличный от IP6_NO_ZONE). Если адрес зонирован, он должен иметь правильную зону для данного нетифа, иначе совпадение не будет найдено.
+
+</details>
 
 **Реализация C:** [netif.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1520)
 
@@ -10106,6 +10353,8 @@ net\lwip\netif_input(input_p input_inp)
 <a id="method-capi_c8642f30d3661118"></a>
 ## `netif_invoke_ext_callback`
 
+Вызвать расширенное событие состояния netif
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10117,8 +10366,6 @@ net\lwip\netif_input(input_p input_inp)
 ```c
 void netif_invoke_ext_callback ( struct netif * netif , netif_nsc_reason_t reason , const netif_ext_callback_args_t * args )
 ```
-
-Вызвать расширенное событие состояния netif
 
 **Нативный результат:** `void`.
 
@@ -10152,13 +10399,18 @@ void netif_ip6_addr_set ( struct netif * netif , s8_t addr_idx , const ip6_addr_
 
 **Нативный результат:** `void`.
 
-примечание: вызовите netif_ip6_addr_set_state(), чтобы установить действительный/желательный адрес.
-
 **Форма вызова [`netif_ip6_addr_set`](../net.lm2#L21657):**
 
 ```lm2
 net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: вызовите netif_ip6_addr_set_state(), чтобы установить действительный/желательный адрес.
+
+</details>
 
 **Реализация C:** [netif.c:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1370)
 
@@ -10169,6 +10421,8 @@ net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
 
 <a id="method-capi_f165209ce296f021"></a>
 ## `netif_ip6_addr_set_parts`
+
+Измените IPv6-адрес сетевого интерфейса (внутренняя версия 4 * u32_t)).
 
 ### Аргументы
 
@@ -10184,8 +10438,6 @@ net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
 ```c
 void netif_ip6_addr_set_parts ( struct netif * netif , s8_t addr_idx , u32_t i0 , u32_t i1 , u32_t i2 , u32_t i3 )
 ```
-
-Измените IPv6-адрес сетевого интерфейса (внутренняя версия 4 * u32_t)).
 
 **Нативный результат:** `void`.
 
@@ -10296,6 +10548,8 @@ net\lwip\netif_name_to_index(input_name)
 <a id="method-capi_f575f96bfec1aa93"></a>
 ## `netif_poll`
 
+Вызовите netif_poll() в основном цикле вашего приложения. Это сделано для предотвращения повторного входа в нереентерабельные function, такие как tcp_input(). packet, переданные в netif_loop_output(), помещаются в список, который передается в netif->input() с помощью netif_poll().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10305,8 +10559,6 @@ net\lwip\netif_name_to_index(input_name)
 ```c
 void netif_poll ( struct netif * netif )
 ```
-
-Вызовите netif_poll() в основном цикле вашего приложения. Это сделано для предотвращения повторного входа в нереентерабельные function, такие как tcp_input(). packet, переданные в netif_loop_output(), помещаются в список, который передается в netif->input() с помощью netif_poll().
 
 **Нативный результат:** `void`.
 
@@ -10326,6 +10578,8 @@ net\lwip\netif_poll(input_netif)
 <a id="method-capi_522e0a31b7c9120b"></a>
 ## `netif_poll_all`
 
+Вызывает netif_poll() для каждого нетифа в netif_list.
+
 ### Аргументы
 
 Без аргументов.
@@ -10333,8 +10587,6 @@ net\lwip\netif_poll(input_netif)
 ```c
 void netif_poll_all ( void )
 ```
-
-Вызывает netif_poll() для каждого нетифа в netif_list.
 
 **Нативный результат:** `void`.
 
@@ -10510,13 +10762,18 @@ void netif_set_gw ( struct netif * netif , const ip4_addr_t * gw )
 
 **Нативный результат:** `void`.
 
-примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и маску сети.
-
 **Форма вызова [`netif_set_gw`](../net.lm2#L21224):**
 
 ```lm2
 net\lwip\netif_set_gw(input_netif input_gw)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и маску сети.
+
+</details>
 
 **Реализация C:** [netif.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-644)
 
@@ -10541,13 +10798,18 @@ void netif_set_ipaddr ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 **Нативный результат:** `void`.
 
-примечание: вызовите netif_set_addr(), если вы также хотите изменить маску сети и шлюз по умолчанию.
-
 **Форма вызова [`netif_set_ipaddr`](../net.lm2#L21266):**
 
 ```lm2
 net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: вызовите netif_set_addr(), если вы также хотите изменить маску сети и шлюз по умолчанию.
+
+</details>
 
 **Реализация C:** [netif.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-523)
 
@@ -10559,6 +10821,8 @@ net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
 <a id="method-capi_fe218f40c8657c6c"></a>
 ## `netif_set_link_callback`
 
+Спросить, активна ли ссылка
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10569,8 +10833,6 @@ net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
 ```c
 void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn link_callback )
 ```
-
-Спросить, активна ли ссылка
 
 **Нативный результат:** `void`.
 
@@ -10659,13 +10921,18 @@ void netif_set_netmask ( struct netif * netif , const ip4_addr_t * netmask )
 
 **Нативный результат:** `void`.
 
-примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и шлюз по умолчанию.
-
 **Форма вызова [`netif_set_netmask`](../net.lm2#L21276):**
 
 ```lm2
 net\lwip\netif_set_netmask(input_netif input_netmask)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и шлюз по умолчанию.
+
+</details>
 
 **Реализация C:** [netif.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-583)
 
@@ -10975,6 +11242,8 @@ net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw
 <a id="method-capi_3673f12eb7816299"></a>
 ## `pbuf_add_header`
 
+Корректирует pointer payload для отображения заголовков в payload.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10988,12 +11257,6 @@ net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw
 u8_t pbuf_add_header ( struct pbuf * p , size_t header_size_increment )
 ```
 
-Корректирует pointer payload для отображения заголовков в payload.
-
-Корректирует pointer ->payload так, чтобы в payload pbuf появилось место для заголовка.
-
-field ->payload, ->tot_len и ->len настроены.
-
 **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
 **Форма вызова [`pbuf_add_header`](../net.lm2#L22336):**
@@ -11001,6 +11264,15 @@ field ->payload, ->tot_len и ->len настроены.
 ```lm2
 net\lwip\pbuf_add_header(input_p input_header_size_increment)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Корректирует pointer ->payload так, чтобы в payload pbuf появилось место для заголовка.
+
+field ->payload, ->tot_len и ->len настроены.
+
+</details>
 
 **Реализация C:** [pbuf.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-556)
 
@@ -11011,6 +11283,8 @@ net\lwip\pbuf_add_header(input_p input_header_size_increment)
 
 <a id="method-capi_f8a1dfc1fd2cd4bb"></a>
 ## `pbuf_add_header_force`
+
+То же, что `pbuf_add_header`, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
 ### Аргументы
 
@@ -11024,8 +11298,6 @@ net\lwip\pbuf_add_header(input_p input_header_size_increment)
 ```c
 u8_t pbuf_add_header_force ( struct pbuf * p , size_t header_size_increment )
 ```
-
-То же, что `pbuf_add_header`, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
 **Нативный результат:** `u8_t`.
 
@@ -11045,6 +11317,8 @@ net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
 <a id="method-capi_d27c9a6134b27af4"></a>
 ## `pbuf_alloc`
 
+Инициализирует модуль pbuf. На данный момент этот вызов пуст, но может стать пустым в будущем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11058,8 +11332,6 @@ net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
 ```c
 struct pbuf * pbuf_alloc ( pbuf_layer l , u16_t length , pbuf_type type )
 ```
-
-Инициализирует модуль pbuf. На данный момент этот вызов пуст, но может стать пустым в будущем.
 
 **Результат:** выделенный pbuf. Если выделено несколько pbuf, это первый pbuf в цепочке pbuf.
 
@@ -11188,6 +11460,15 @@ void pbuf_chain ( struct pbuf * head , struct pbuf * tail )
 
 **Нативный результат:** `void`.
 
+**Форма вызова [`pbuf_chain`](../net.lm2#L24668):**
+
+```lm2
+net\lwip\pbuf_chain(input_head input_tail)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
 примечание: pbufs должны принадлежать одному и тому же packet.
 примечание: MAY не может быть вызван в queue packet.
 
@@ -11195,11 +11476,7 @@ field ->tot_len всех pbufs головной цепочки скоррект�
 field ->next последнего pbuf головной цепочки корректируется.
 field ->ref первого pbuf хвостовой цепочки настраивается.
 
-**Форма вызова [`pbuf_chain`](../net.lm2#L24668):**
-
-```lm2
-net\lwip\pbuf_chain(input_head input_tail)
-```
+</details>
 
 **Реализация C:** [pbuf.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-900)
 
@@ -11210,6 +11487,8 @@ net\lwip\pbuf_chain(input_head input_tail)
 
 <a id="method-capi_5e9b6def63c2017b"></a>
 ## `pbuf_clen`
+
+Подсчитать количество pbuf в цепочке
 
 ### Аргументы
 
@@ -11222,8 +11501,6 @@ net\lwip\pbuf_chain(input_head input_tail)
 ```c
 u16_t pbuf_clen ( const struct pbuf * p )
 ```
-
-Подсчитать количество pbuf в цепочке
 
 **Результат:** количество pbuf в цепочке
 
@@ -11404,6 +11681,8 @@ net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_off
 <a id="method-capi_38cb854d2ed0a991"></a>
 ## `pbuf_dechain`
 
+Отключает первый pbuf от последующих pbuf в цепочке.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11416,19 +11695,22 @@ net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_off
 struct pbuf * pbuf_dechain ( struct pbuf * p )
 ```
 
-Отключает первый pbuf от последующих pbuf в цепочке.
-
-Делает field p->tot_len равным p->len.
-
 **Результат:** остаток цепочки pbuf или NULL, если он был освобожден.
-
-Примечание. Не может быть вызван в queue packet.
 
 **Форма вызова [`pbuf_dechain`](../net.lm2#L24693):**
 
 ```lm2
 net\lwip\pbuf_dechain(input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Делает field p->tot_len равным p->len.
+
+Примечание. Не может быть вызван в queue packet.
+
+</details>
 
 **Реализация C:** [pbuf.c:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-917)
 
@@ -11439,6 +11721,8 @@ net\lwip\pbuf_dechain(input_p)
 
 <a id="method-capi_175eba5d46b20ad3"></a>
 ## `pbuf_fill_chksum`
+
+Копирует данные в один pbuf (*не* в queue pbuf!) и обновляет контрольную сумму во время копирования.
 
 ### Аргументы
 
@@ -11455,8 +11739,6 @@ net\lwip\pbuf_dechain(input_p)
 ```c
 err_t pbuf_fill_chksum ( struct pbuf * p , u16_t start_offset , const void * dataptr , u16_t len , u16_t * chksum )
 ```
-
-Копирует данные в один pbuf (*не* в queue pbuf!) и обновляет контрольную сумму во время копирования.
 
 **Результат:** ERR_OK в случае успеха, еще одна ошибка, если данные не помещаются в (первый) pbuf (queue pbuf нет!)
 
@@ -11476,6 +11758,8 @@ net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len inp
 <a id="method-capi_79485116dcb034a4"></a>
 ## `pbuf_free`
 
+примеры:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11488,7 +11772,16 @@ net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len inp
 u8_t pbuf_free ( struct pbuf * p )
 ```
 
-примеры:
+**Результат:** количество pbuf, которые были освобождены от головы цепочки.
+
+**Форма вызова [`pbuf_free`](../net.lm2#L24725):**
+
+```lm2
+net\lwip\pbuf_free(input_p)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Предполагая, что существуют цепочки a->b->c со следующими reference count, вызов pbuf_free(a) приводит к:
 
@@ -11498,15 +11791,9 @@ u8_t pbuf_free ( struct pbuf * p )
 2->1->1  становится 1->1->1
 1->1->1  становится .......
 
-**Результат:** количество pbuf, которые были освобождены от головы цепочки.
-
 примечание: счетчик ссылок pbuf равен количеству pointer, ссылающихся на pbuf (или на pbuf).
 
-**Форма вызова [`pbuf_free`](../net.lm2#L24725):**
-
-```lm2
-net\lwip\pbuf_free(input_p)
-```
+</details>
 
 **Реализация C:** [pbuf.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-729)
 
@@ -11517,6 +11804,8 @@ net\lwip\pbuf_free(input_p)
 
 <a id="method-capi_4b79651837d41363"></a>
 ## `pbuf_free_callback`
+
+освободить pbufs или memory heap из другого context без блокировки
 
 ### Аргументы
 
@@ -11529,8 +11818,6 @@ net\lwip\pbuf_free(input_p)
 ```c
 err_t pbuf_free_callback ( struct pbuf * p )
 ```
-
-освободить pbufs или memory heap из другого context без блокировки
 
 **Нативный результат:** `err_t`.
 
@@ -11548,6 +11835,8 @@ net\lwip\pbuf_free_callback(input_p)
 <a id="method-capi_fa7f683291442755"></a>
 ## `pbuf_free_header`
 
+Аналогично pbuf_header(-size), но удаляет ссылку на заголовок pbufs для (размер >= p->len)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11560,8 +11849,6 @@ net\lwip\pbuf_free_callback(input_p)
 ```c
 struct pbuf * pbuf_free_header ( struct pbuf * q , u16_t size )
 ```
-
-Аналогично pbuf_header(-size), но удаляет ссылку на заголовок pbufs для (размер >= p->len)
 
 **Результат:** новая голова, пбуф
 
@@ -11581,6 +11868,8 @@ net\lwip\pbuf_free_header(input_q input_size)
 <a id="method-capi_74e0b0da2544998e"></a>
 ## `pbuf_free_ooseq`
 
+Попытайтесь освободить часть memory из находящихся в очереди сегментов TCP, находящихся в очереди, если у нас закончились pbufs пула. Лучше отдать приоритет новым packet, если они заканчиваются.
+
 ### Аргументы
 
 Без аргументов.
@@ -11589,10 +11878,6 @@ net\lwip\pbuf_free_header(input_q input_size)
 void pbuf_free_ooseq ( void )
 ```
 
-Попытайтесь освободить часть memory из находящихся в очереди сегментов TCP, находящихся в очереди, если у нас закончились pbufs пула. Лучше отдать приоритет новым packet, если они заканчиваются.
-
-Это должно быть сделано в правильном context thread, поэтому эту function можно использовать только с NO_SYS=0  и через tcpip_callback.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pbuf_free_ooseq`](../net.lm2#L23918):**
@@ -11600,6 +11885,13 @@ void pbuf_free_ooseq ( void )
 ```lm2
 net\lwip\pbuf_free_ooseq()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это должно быть сделано в правильном context thread, поэтому эту function можно использовать только с NO_SYS=0  и через tcpip_callback.
+
+</details>
 
 **Реализация C:** [pbuf.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-128)
 
@@ -11678,6 +11970,8 @@ net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_
 <a id="method-capi_893076b6f59346b4"></a>
 ## `pbuf_header`
 
+Настраивает pointer payload, чтобы скрыть или показать заголовки в payload.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11691,12 +11985,6 @@ net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_
 u8_t pbuf_header ( struct pbuf * p , s16_t header_size )
 ```
 
-Настраивает pointer payload, чтобы скрыть или показать заголовки в payload.
-
-Корректирует pointer ->payload так, чтобы в payload pbuf появилось место для заголовка (dis).
-
-field ->payload, ->tot_len и ->len настроены.
-
 **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
 **Форма вызова [`pbuf_header`](../net.lm2#L22311):**
@@ -11704,6 +11992,15 @@ field ->payload, ->tot_len и ->len настроены.
 ```lm2
 net\lwip\pbuf_header(input_p input_header_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Корректирует pointer ->payload так, чтобы в payload pbuf появилось место для заголовка (dis).
+
+field ->payload, ->tot_len и ->len настроены.
+
+</details>
 
 **Реализация C:** [pbuf.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-651)
 
@@ -11714,6 +12011,8 @@ net\lwip\pbuf_header(input_p input_header_size)
 
 <a id="method-capi_5c1d7fd536950af0"></a>
 ## `pbuf_header_force`
+
+То же, что pbuf_header, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
 ### Аргументы
 
@@ -11727,8 +12026,6 @@ net\lwip\pbuf_header(input_p input_header_size)
 ```c
 u8_t pbuf_header_force ( struct pbuf * p , s16_t header_size )
 ```
-
-То же, что pbuf_header, но не проверяет, разрешено ли «header_size > 0». Это используется только для внутреннего использования, чтобы разрешить PBUF_REF для RX.
 
 **Нативный результат:** `u8_t`.
 
@@ -11857,16 +12154,21 @@ void pbuf_realloc ( struct pbuf * p , u16_t size )
 
 **Нативный результат:** `void`.
 
-Примечание. Если pbuf равен ROM/REF, , изменяются только field ->tot_len и ->len.
-Примечание. Не может быть вызван в queue packet.
-
-Примечание. Несмотря на свое название, pbuf_realloc не может увеличивать размер pbuf (цепочки).
-
 **Форма вызова [`pbuf_realloc`](../net.lm2#L22371):**
 
 ```lm2
 net\lwip\pbuf_realloc(input_p input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Если pbuf равен ROM/REF, , изменяются только field ->tot_len и ->len.
+Примечание. Не может быть вызван в queue packet.
+
+Примечание. Несмотря на свое название, pbuf_realloc не может увеличивать размер pbuf (цепочки).
+
+</details>
 
 **Реализация C:** [pbuf.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-404)
 
@@ -11906,6 +12208,8 @@ net\lwip\pbuf_ref(input_p)
 <a id="method-capi_3ad1a9c7b5b5781c"></a>
 ## `pbuf_remove_header`
 
+Настраивает pointer payload, чтобы скрыть заголовки в payload.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11919,12 +12223,6 @@ net\lwip\pbuf_ref(input_p)
 u8_t pbuf_remove_header ( struct pbuf * p , size_t header_size )
 ```
 
-Настраивает pointer payload, чтобы скрыть заголовки в payload.
-
-Корректирует pointer ->payload так, чтобы в payload pbuf исчезло место для заголовка.
-
-field ->payload, ->tot_len и ->len настроены.
-
 **Результат:** ненулевое значение в случае неудачи, ноль в случае успеха.
 
 **Форма вызова [`pbuf_remove_header`](../net.lm2#L22358):**
@@ -11932,6 +12230,15 @@ field ->payload, ->tot_len и ->len настроены.
 ```lm2
 net\lwip\pbuf_remove_header(input_p input_header_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Корректирует pointer ->payload так, чтобы в payload pbuf исчезло место для заголовка.
+
+field ->payload, ->tot_len и ->len настроены.
+
+</details>
 
 **Реализация C:** [pbuf.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-587)
 
@@ -11975,6 +12282,8 @@ net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
 <a id="method-capi_6b24b62f7330f10c"></a>
 ## `pbuf_split_64k`
 
+Этот method изменяет «цепочку pbuf», так что ее общая длина становится меньше 64 КБ. Оставшаяся часть исходной цепочки pbuf хранится в *rest. Эта function никогда не создает новые pbufs, а разбивает существующую цепочку на две части. tot_len модифицированной queue packet, скорее всего, будет меньше 64 КБ. «queue packet» не поддерживаются этой function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11985,8 +12294,6 @@ net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
 ```c
 void pbuf_split_64k ( struct pbuf * p , struct pbuf * * rest )
 ```
-
-Этот method изменяет «цепочку pbuf», так что ее общая длина становится меньше 64 КБ. Оставшаяся часть исходной цепочки pbuf хранится в *rest. Эта function никогда не создает новые pbufs, а разбивает существующую цепочку на две части. tot_len модифицированной queue packet, скорее всего, будет меньше 64 КБ. «queue packet» не поддерживаются этой function.
 
 **Нативный результат:** `void`.
 
@@ -12006,6 +12313,8 @@ net\lwip\pbuf_split_64k(input_p input_rest)
 <a id="method-capi_7f93c6095a920279"></a>
 ## `pbuf_strstr`
 
+Найдите вхождение substr длиной substr_len в pbuf p, начните со offset start_offset.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12019,8 +12328,6 @@ net\lwip\pbuf_split_64k(input_p input_rest)
 u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
 ```
 
-Найдите вхождение substr длиной substr_len в pbuf p, начните со offset start_offset. Внимание: в отличие от strstr(), здесь не заканчивается первый \0 в string pbuf/source!
-
 **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
 **Форма вызова [`pbuf_strstr`](../net.lm2#L20318):**
@@ -12028,6 +12335,15 @@ u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
 ```lm2
 net\lwip\pbuf_strstr(input_p input_substr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Найдите вхождение substr длиной substr_len в pbuf p, начните со offset start_offset.
+
+Внимание: в отличие от strstr(), здесь не заканчивается первый \0 в string pbuf/source!
+
+</details>
 
 **Реализация C:** [pbuf.c:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-1543)
 
@@ -12152,13 +12468,18 @@ err_t raw_bind ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 - ERR_OK. Успешный. Никакой ошибки не произошло.
 - ERR_USE. Указанный адрес IP уже привязан к другому RAW PCB..
 
-см.: raw_disconnect()
-
 **Форма вызова [`raw_bind`](../net.lm2#L22631):**
 
 ```lm2
 net\lwip\raw_bind(input_pcb input_ipaddr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: raw_disconnect()
+
+</details>
 
 **Реализация C:** [raw.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-221)
 
@@ -12183,13 +12504,18 @@ void raw_bind_netif ( struct raw_pcb * pcb , const struct netif * netif )
 
 **Нативный результат:** `void`.
 
-см.: raw_disconnect()
-
 **Форма вызова [`raw_bind_netif`](../net.lm2#L22649):**
 
 ```lm2
 net\lwip\raw_bind_netif(input_pcb input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: raw_disconnect()
+
+</details>
 
 **Реализация C:** [raw.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-253)
 
@@ -12216,13 +12542,18 @@ err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 
 **Результат:** error code lwIP
 
-см.: raw_disconnect() и raw_sendto().
-
 **Форма вызова [`raw_connect`](../net.lm2#L22638):**
 
 ```lm2
 net\lwip\raw_connect(input_pcb input_ipaddr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: raw_disconnect() и raw_sendto().
+
+</details>
 
 **Реализация C:** [raw.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-278)
 
@@ -12262,6 +12593,8 @@ net\lwip\raw_disconnect(input_pcb)
 <a id="method-capi_201e99688949d848"></a>
 ## `raw_new`
 
+Следующие function представляют собой интерфейс прикладного уровня для кода RAW.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12274,17 +12607,20 @@ net\lwip\raw_disconnect(input_pcb)
 struct raw_pcb * raw_new ( u8_t proto )
 ```
 
-Следующие function представляют собой интерфейс прикладного уровня для кода RAW.
-
 **Нативный результат:** `struct raw_pcb *`.
-
-см.: raw_remove()
 
 **Форма вызова [`raw_new`](../net.lm2#L25640):**
 
 ```lm2
 net\lwip\raw_new(input_proto)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: raw_remove()
+
+</details>
 
 **Реализация C:** [raw.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-596)
 
@@ -12311,13 +12647,18 @@ struct raw_pcb * raw_new_ip_type ( u8_t type , u8_t proto )
 
 **Нативный результат:** `struct raw_pcb *`.
 
-см.: raw_remove()
-
 **Форма вызова [`raw_new_ip_type`](../net.lm2#L25652):**
 
 ```lm2
 net\lwip\raw_new_ip_type(input_type input_proto)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: raw_remove()
+
+</details>
 
 **Реализация C:** [raw.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-636)
 
@@ -12371,13 +12712,18 @@ void raw_remove ( struct raw_pcb * pcb )
 
 **Нативный результат:** `void`.
 
-см.: raw_new()
-
 **Форма вызова [`raw_remove`](../net.lm2#L24760):**
 
 ```lm2
 net\lwip\raw_remove(input_pcb)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: raw_new()
+
+</details>
 
 **Реализация C:** [raw.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-562)
 
@@ -12486,6 +12832,8 @@ net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_
 <a id="method-capi_66b15e08bfe085c8"></a>
 ## `sio_open`
 
+Открывает последовательное устройство для связи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12497,8 +12845,6 @@ net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_
 ```c
 sio_fd_t sio_open ( u8_t devnum )
 ```
-
-Открывает последовательное устройство для связи.
 
 **Результат:** handle последовательного устройства в случае успеха, NULL в противном случае
 
@@ -12533,6 +12879,8 @@ ReadSioOpen:
 <a id="method-capi_2c783adea4619989"></a>
 ## `sio_read`
 
+Чтение с последовательного устройства.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12547,17 +12895,20 @@ ReadSioOpen:
 u32_t sio_read ( sio_fd_t fd , u8_t * data , u32_t len )
 ```
 
-Чтение с последовательного устройства.
-
 **Результат:** количество фактически полученных byte — может быть 0, если прервано sio_read_abort
-
-Примечание. Эта function будет заблокирована до тех пор, пока не будут получены данные. Блокировку можно отменить вызовом sio_read_abort().
 
 **Форма вызова [`sio_read`](../net.lm2#L23315):**
 
 ```lm2
 net\lwip\sio_read(input_fd input_data input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Эта function будет заблокирована до тех пор, пока не будут получены данные. Блокировку можно отменить вызовом sio_read_abort().
+
+</details>
 
 **Реализация C — варианты исходников:** [netif/sio.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=ru#line-314) · [win32/sio.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-239)
 
@@ -12569,6 +12920,8 @@ net\lwip\sio_read(input_fd input_data input_len)
 <a id="method-capi_2f33fe80f0a9b8be"></a>
 ## `sio_read_abort`
 
+Прерывает блокирующий вызов sio_read().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12578,8 +12931,6 @@ net\lwip\sio_read(input_fd input_data input_len)
 ```c
 void sio_read_abort ( sio_fd_t fd )
 ```
-
-Прерывает блокирующий вызов sio_read().
 
 **Нативный результат:** `void`.
 
@@ -12599,6 +12950,8 @@ net\lwip\sio_read_abort(input_fd)
 <a id="method-capi_979622454bff387d"></a>
 ## `sio_recv`
 
+Получает один символ от последовательного устройства.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12611,11 +12964,7 @@ net\lwip\sio_read_abort(input_fd)
 u8_t sio_recv ( sio_fd_t fd )
 ```
 
-Получает один символ от последовательного устройства.
-
 **Нативный результат:** `u8_t`.
-
-Примечание. Эта function будет блокироваться до тех пор, пока не будет получен символ.
 
 **Форма вызова [`sio_recv`](../net.lm2#L25008):**
 
@@ -12638,6 +12987,13 @@ ReadSioRecv:
 
 При вызове `run` получим значение типа `u8_t`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Эта function будет блокироваться до тех пор, пока не будет получен символ.
+
+</details>
+
 **Реализация C — варианты исходников:** [netif/sio.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=ru#line-265) · [win32/sio.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-218)
 
 Источник: [sio.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L77) · [sio.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L84)
@@ -12647,6 +13003,8 @@ ReadSioRecv:
 
 <a id="method-capi_eaff8901b85a15f4"></a>
 ## `sio_send`
+
+Отправляет один символ на последовательное устройство.
 
 ### Аргументы
 
@@ -12659,17 +13017,20 @@ ReadSioRecv:
 void sio_send ( u8_t c , sio_fd_t fd )
 ```
 
-Отправляет один символ на последовательное устройство.
-
 **Нативный результат:** `void`.
-
-Примечание. Эта function будет заблокирована до тех пор, пока персонаж не будет отправлен.
 
 **Форма вызова [`sio_send`](../net.lm2#L23556):**
 
 ```lm2
 net\lwip\sio_send(input_c input_fd)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Эта function будет заблокирована до тех пор, пока персонаж не будет отправлен.
+
+</details>
 
 **Реализация C — варианты исходников:** [netif/sio.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=ru#line-232) · [win32/sio.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-203)
 
@@ -12680,6 +13041,8 @@ net\lwip\sio_send(input_c input_fd)
 
 <a id="method-capi_fc5fbddaf2b36286"></a>
 ## `sio_tryread`
+
+Пытается прочитать с последовательного устройства. То же, что sio_read, но возвращает немедленно, если данные недоступны, и никогда не блокируется.
 
 ### Аргументы
 
@@ -12694,8 +13057,6 @@ net\lwip\sio_send(input_c input_fd)
 ```c
 u32_t sio_tryread ( sio_fd_t fd , u8_t * data , u32_t len )
 ```
-
-Пытается прочитать с последовательного устройства. То же, что sio_read, но возвращает немедленно, если данные недоступны, и никогда не блокируется.
 
 **Результат:** количество фактически полученных byte
 
@@ -12715,6 +13076,8 @@ net\lwip\sio_tryread(input_fd input_data input_len)
 <a id="method-capi_78a1036adf8bb843"></a>
 ## `sio_write`
 
+Записывает на последовательное устройство.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12729,17 +13092,20 @@ net\lwip\sio_tryread(input_fd input_data input_len)
 u32_t sio_write ( sio_fd_t fd , const u8_t * data , u32_t len )
 ```
 
-Записывает на последовательное устройство.
-
 **Результат:** количество фактически отправленных byte
-
-Примечание. Эта function будет заблокирована до тех пор, пока не будут отправлены все данные.
 
 **Форма вызова [`sio_write`](../net.lm2#L23299):**
 
 ```lm2
 net\lwip\sio_write(input_fd input_data input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Эта function будет заблокирована до тех пор, пока не будут отправлены все данные.
+
+</details>
 
 **Реализация C — варианты исходников:** [netif/sio.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=ru#line-308) · [win32/sio.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-281)
 
@@ -12751,6 +13117,8 @@ net\lwip\sio_write(input_fd input_data input_len)
 <a id="method-capi_bd7f92798e4874c1"></a>
 ## `stats_display`
 
+Отображение статистики
+
 ### Аргументы
 
 Без аргументов.
@@ -12758,8 +13126,6 @@ net\lwip\sio_write(input_fd input_data input_len)
 ```c
 void stats_display ( void )
 ```
-
-Отображение статистики
 
 **Нативный результат:** `void`.
 
@@ -12923,6 +13289,8 @@ net\lwip\stats_display_sys(input_sys)
 <a id="method-capi_f3748e20a5b3694e"></a>
 ## `stats_init`
 
+Статистика инициализации
+
 ### Аргументы
 
 Без аргументов.
@@ -12930,8 +13298,6 @@ net\lwip\stats_display_sys(input_sys)
 ```c
 void stats_init ( void )
 ```
-
-Статистика инициализации
 
 **Нативный результат:** `void`.
 
@@ -13014,6 +13380,8 @@ net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
 <a id="method-capi_b01eb6845331da9e"></a>
 ## `sys_arch_protect`
 
+sys_prot_t sys_arch_protect(void)
+
 ### Аргументы
 
 Без аргументов.
@@ -13024,12 +13392,6 @@ net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
 sys_prot_t sys_arch_protect ( void )
 ```
 
-sys_prot_t sys_arch_protect(void)
-
-Эта дополнительная function выполняет защиту критической области "fast" и возвращает предыдущий уровень защиты. Эта function вызывается только во время очень коротких критических областей. Встроенная система, поддерживающая драйверы на основе ISR, возможно, захочет реализовать эту function путем отключения прерываний. Системы, основанные на задачах, возможно, захотят реализовать это, используя mutex или отключив постановку задач. Эта function должна поддерживать рекурсивные вызовы из одной и той же задачи или прерывания. Другими словами, sys_arch_protect() можно вызвать уже защищенным. В этом случае return value указывает, что оно уже защищено.
-
-sys_arch_protect() требуется только в том случае, если ваш порт поддерживает операционную систему.
-
 **Нативный результат:** `sys_prot_t`.
 
 **Форма вызова [`sys_arch_protect`](../net.lm2#L23730):**
@@ -13037,6 +13399,15 @@ sys_arch_protect() требуется только в том случае, ес�
 ```lm2
 net\lwip\sys_arch_protect()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта дополнительная function выполняет защиту критической области "fast" и возвращает предыдущий уровень защиты. Эта function вызывается только во время очень коротких критических областей. Встроенная система, поддерживающая драйверы на основе ISR, возможно, захочет реализовать эту function путем отключения прерываний. Системы, основанные на задачах, возможно, захотят реализовать это, используя mutex или отключив постановку задач. Эта function должна поддерживать рекурсивные вызовы из одной и той же задачи или прерывания. Другими словами, sys_arch_protect() можно вызвать уже защищенным. В этом случае return value указывает, что оно уже защищено.
+
+sys_arch_protect() требуется только в том случае, если ваш порт поддерживает операционную систему.
+
+</details>
 
 **Реализация C — варианты исходников:** [freertos/sys_arch.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=ru#line-140) · [port/sys_arch.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=ru#line-787) · [win32/sys_arch.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=ru#line-164)
 
@@ -13047,6 +13418,8 @@ net\lwip\sys_arch_protect()
 
 <a id="method-capi_24ff033e527926f4"></a>
 ## `sys_arch_sem_wait`
+
+semaphore основаны на 1, поскольку RAM инициализируется как 0, что будет допустимо.
 
 ### Аргументы
 
@@ -13060,8 +13433,6 @@ net\lwip\sys_arch_protect()
 ```c
 u32_t sys_arch_sem_wait ( sys_sem_t * sem , u32_t timeout )
 ```
-
-semaphore основаны на 1, поскольку RAM инициализируется как 0, что будет допустимо.
 
 **Результат:** SYS_ARCH_TIMEOUT при timeout, любое другое значение при успехе
 
@@ -13081,6 +13452,8 @@ net\lwip\sys_arch_sem_wait(input_sem input_timeout)
 <a id="method-capi_5e558bcc9f8ac685"></a>
 ## `sys_arch_unprotect`
 
+void sys_arch_unprotect(sys_prot_t pval)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13091,10 +13464,6 @@ net\lwip\sys_arch_sem_wait(input_sem input_timeout)
 void sys_arch_unprotect ( sys_prot_t pval )
 ```
 
-void sys_arch_unprotect(sys_prot_t pval)
-
-Эта дополнительная function выполняет набор "fast" защиты критической области до значения, указанного в pval. Дополнительную информацию смотрите в документации по sys_arch_protect(). Эта function требуется только в том случае, если ваш порт поддерживает операционную систему.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`sys_arch_unprotect`](../net.lm2#L25397):**
@@ -13102,6 +13471,13 @@ void sys_arch_unprotect(sys_prot_t pval)
 ```lm2
 net\lwip\sys_arch_unprotect(input_pval)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта дополнительная function выполняет набор "fast" защиты критической области до значения, указанного в pval. Дополнительную информацию смотрите в документации по sys_arch_protect(). Эта function требуется только в том случае, если ваш порт поддерживает операционную систему.
+
+</details>
 
 **Реализация C — варианты исходников:** [freertos/sys_arch.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=ru#line-165) · [port/sys_arch.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=ru#line-814) · [win32/sys_arch.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=ru#line-183)
 
@@ -13167,6 +13543,8 @@ net\lwip\sys_init()
 <a id="method-capi_db6dc9cb9846d4fb"></a>
 ## `sys_jiffies`
 
+Тики/дрожания с момента включения питания.
+
 ### Аргументы
 
 Без аргументов.
@@ -13176,8 +13554,6 @@ net\lwip\sys_init()
 ```c
 u32_t sys_jiffies ( void )
 ```
-
-Тики/дрожания с момента включения питания.
 
 **Нативный результат:** `u32_t`.
 
@@ -13409,6 +13785,8 @@ int: matches observed = expected
 <a id="method-capi_80bd15115e920c42"></a>
 ## `sys_msleep`
 
+Поспать несколько мс. timeout не обрабатываются во время сна.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13418,8 +13796,6 @@ int: matches observed = expected
 ```c
 void sys_msleep ( u32_t ms )
 ```
-
-Поспать несколько мс. timeout не обрабатываются во время сна.
 
 **Нативный результат:** `void`.
 
@@ -13495,6 +13871,8 @@ net\lwip\sys_mutex_lock(input_mutex)
 <a id="method-capi_99239eb2c34ee346"></a>
 ## `sys_mutex_new`
 
+Создать новый mutex
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13506,8 +13884,6 @@ net\lwip\sys_mutex_lock(input_mutex)
 ```c
 err_t sys_mutex_new ( sys_mutex_t * mutex )
 ```
-
-Создать новый mutex
 
 **Результат:** ERR_OK в случае успеха, в противном случае еще один err_t.
 
@@ -13621,6 +13997,8 @@ net\lwip\sys_mutex_valid(input_mutex)
 <a id="method-capi_a863350c59bb80f6"></a>
 ## `sys_now`
 
+Время
+
 ### Аргументы
 
 Без аргументов.
@@ -13630,8 +14008,6 @@ net\lwip\sys_mutex_valid(input_mutex)
 ```c
 u32_t sys_now ( void )
 ```
-
-Время
 
 **Нативный результат:** `u32_t`.
 
@@ -13647,6 +14023,8 @@ u32_t sys_now ( void )
 <a id="method-capi_fd04b7af1384e231"></a>
 ## `sys_restart_timeouts`
 
+Перебазируйте время timeout на текущее время. Это необходимо, если sys_check_timeouts() не вызывалась в течение длительного времени (например, в целях экономии энергии), чтобы предотвратить вызов всех таймерных function этого периода.
+
 ### Аргументы
 
 Без аргументов.
@@ -13654,8 +14032,6 @@ u32_t sys_now ( void )
 ```c
 void sys_restart_timeouts ( void )
 ```
-
-Перебазируйте время timeout на текущее время. Это необходимо, если sys_check_timeouts() не вызывалась в течение длительного времени (например, в целях экономии энергии), чтобы предотвратить вызов всех таймерных function этого периода.
 
 **Нативный результат:** `void`.
 
@@ -13937,6 +14313,8 @@ net\lwip\sys_timeouts_get_next_timeout()
 <a id="method-capi_e561a089aebeabfd"></a>
 ## `sys_timeouts_init`
 
+Инициализируйте этот модуль
+
 ### Аргументы
 
 Без аргументов.
@@ -13944,8 +14322,6 @@ net\lwip\sys_timeouts_get_next_timeout()
 ```c
 void sys_timeouts_init ( void )
 ```
-
-Инициализируйте этот модуль
 
 **Нативный результат:** `void`.
 
@@ -13965,6 +14341,8 @@ net\lwip\sys_timeouts_init()
 <a id="method-capi_1c1b01f223e6cbe1"></a>
 ## `sys_timeouts_sleeptime`
 
+Возвращает время, оставшееся до наступления следующего timeout. Если timeout не поставлены в очередь, возвращается 0xffffffff.
+
 ### Аргументы
 
 Без аргументов.
@@ -13974,8 +14352,6 @@ net\lwip\sys_timeouts_init()
 ```c
 u32_t sys_timeouts_sleeptime ( void )
 ```
-
-Возвращает время, оставшееся до наступления следующего timeout. Если timeout не поставлены в очередь, возвращается 0xffffffff.
 
 **Нативный результат:** `u32_t`.
 
@@ -13995,6 +14371,8 @@ net\lwip\sys_timeouts_sleeptime()
 <a id="method-capi_0441da45e245430f"></a>
 ## `sys_untimeout`
 
+Просмотрите список timeout (только для этой задачи) и удалите первую соответствующую запись (последующие записи остаются нетронутыми), даже если timeout еще не сработал.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14005,8 +14383,6 @@ net\lwip\sys_timeouts_sleeptime()
 ```c
 void sys_untimeout ( sys_timeout_handler handler , void * arg )
 ```
-
-Просмотрите список timeout (только для этой задачи) и удалите первую соответствующую запись (последующие записи остаются нетронутыми), даже если timeout еще не сработал.
 
 **Нативный результат:** `void`.
 
@@ -14292,6 +14668,8 @@ net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
 <a id="method-capi_ee8c62a023e6f0af"></a>
 ## `tcp_debug_state_str`
 
+flag для parameter "apiflags" в tcp_write
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14303,8 +14681,6 @@ net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
 ```c
 const char * tcp_debug_state_str ( enum tcp_state s )
 ```
-
-flag для parameter "apiflags" в tcp_write
 
 **Нативный результат:** `const char *`.
 
@@ -14353,6 +14729,8 @@ net\lwip\tcp_err(input_pcb input_err)
 <a id="method-capi_e0a3063fa1672ab5"></a>
 ## `tcp_ext_arg_alloc_id`
 
+для совместимости со старой реализацией
+
 ### Аргументы
 
 Без аргументов.
@@ -14362,8 +14740,6 @@ net\lwip\tcp_err(input_pcb input_err)
 ```c
 u8_t tcp_ext_arg_alloc_id ( void )
 ```
-
-для совместимости со старой реализацией
 
 **Нативный результат:** `u8_t`.
 
@@ -14489,14 +14865,19 @@ struct tcp_pcb * tcp_listen_with_backlog ( struct tcp_pcb * pcb , u8_t backlog )
 
 **Результат:** tcp_pcb используется для прослушивания, потребляет меньше memory.
 
-примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
-tpcb = tcp_listen_with_backlog(tpcb, отставание);
-
 **Форма вызова [`tcp_listen_with_backlog`](../net.lm2#L22926):**
 
 ```lm2
 net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
+tpcb = tcp_listen_with_backlog(tpcb, отставание);
+
+</details>
 
 **Реализация C:** [tcp.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=ru#line-826)
 
@@ -14524,14 +14905,19 @@ struct tcp_pcb * tcp_listen_with_backlog_and_err ( struct tcp_pcb * pcb , u8_t b
 
 **Результат:** tcp_pcb используется для прослушивания, потребляет меньше memory.
 
-примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
-tpcb = tcp_listen_with_backlog_and_err(tpcb, отставание, &err);
-
 **Форма вызова [`tcp_listen_with_backlog_and_err`](../net.lm2#L22978):**
 
 ```lm2
 net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
+tpcb = tcp_listen_with_backlog_and_err(tpcb, отставание, &err);
+
+</details>
 
 **Реализация C:** [tcp.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=ru#line-849)
 
@@ -14543,6 +14929,8 @@ net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
 <a id="method-capi_ed342546807edecb"></a>
 ## `tcp_new`
 
+Интерфейс прикладной программы:
+
 ### Аргументы
 
 Без аргументов.
@@ -14552,8 +14940,6 @@ net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
 ```c
 struct tcp_pcb * tcp_new ( void )
 ```
-
-Интерфейс прикладной программы:
 
 **Результат:** новый tcp_pcb, который изначально находится в состоянии CLOSED
 
@@ -15300,13 +15686,18 @@ err_t udp_bind ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
 - ERR_OK. Успешный. Никакой ошибки не произошло.
 - ERR_USE. Указанный ipaddr и порт уже привязаны к другому UDP PCB..
 
-см.: udp_disconnect()
-
 **Форма вызова [`udp_bind`](../net.lm2#L22996):**
 
 ```lm2
 net\lwip\udp_bind(input_pcb input_ipaddr input_port)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: udp_disconnect()
+
+</details>
 
 **Реализация C:** [udp.c:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-935)
 
@@ -15331,13 +15722,18 @@ void udp_bind_netif ( struct udp_pcb * pcb , const struct netif * netif )
 
 **Нативный результат:** `void`.
 
-см.: udp_disconnect()
-
 **Форма вызова [`udp_bind_netif`](../net.lm2#L23016):**
 
 ```lm2
 net\lwip\udp_bind_netif(input_pcb input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: udp_disconnect()
+
+</details>
 
 **Реализация C:** [udp.c:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1049)
 
@@ -15369,13 +15765,18 @@ err_t udp_connect ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port
 
 Плата udp привязана к случайному локальному порту, если она еще не привязана.
 
-см.: udp_disconnect()
-
 **Форма вызова [`udp_connect`](../net.lm2#L23005):**
 
 ```lm2
 net\lwip\udp_connect(input_pcb input_ipaddr input_port)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: udp_disconnect()
+
+</details>
 
 **Реализация C:** [udp.c:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1078)
 
@@ -15387,6 +15788,8 @@ net\lwip\udp_connect(input_pcb input_ipaddr input_port)
 <a id="method-capi_2bf2071efba9a608"></a>
 ## `udp_debug_print`
 
+Распечатайте информацию заголовка UDP для целей отладки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15396,8 +15799,6 @@ net\lwip\udp_connect(input_pcb input_ipaddr input_port)
 ```c
 void udp_debug_print ( struct udp_hdr * udphdr )
 ```
-
-Распечатайте информацию заголовка UDP для целей отладки.
 
 **Нативный результат:** `void`.
 
@@ -15458,6 +15859,8 @@ net\lwip\udp_disconnect(input_pcb)
 <a id="method-capi_01a3a4a6f191116d"></a>
 ## `udp_init`
 
+Инициализируйте этот модуль.
+
 ### Аргументы
 
 Без аргументов.
@@ -15465,8 +15868,6 @@ net\lwip\udp_disconnect(input_pcb)
 ```c
 void udp_init ( void )
 ```
-
-Инициализируйте этот модуль.
 
 **Нативный результат:** `void`.
 
@@ -15486,6 +15887,8 @@ net\lwip\udp_init()
 <a id="method-capi_f0d4ff27fdfa45a1"></a>
 ## `udp_input`
 
+Следующие function представляют собой интерфейс нижнего уровня для UDP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15497,12 +15900,6 @@ net\lwip\udp_init()
 void udp_input ( struct pbuf * p , struct netif * inp )
 ```
 
-Следующие function представляют собой интерфейс нижнего уровня для UDP.
-
-Обработать входящую датаграмму UDP.
-
-Учитывая входящую датаграмму UDP (как цепочку pbufs), эта function находит соответствующий UDP PCB  и передает pbuf function Recv pcbs. Если плата не найдена или датаграмма неверна, pbuf освобождается.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`udp_input`](../net.lm2#L22222):**
@@ -15510,6 +15907,15 @@ void udp_input ( struct pbuf * p , struct netif * inp )
 ```lm2
 net\lwip\udp_input(input_p input_inp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обработать входящую датаграмму UDP.
+
+Учитывая входящую датаграмму UDP (как цепочку pbufs), эта function находит соответствующий UDP PCB  и передает pbuf function Recv pcbs. Если плата не найдена или датаграмма неверна, pbuf освобождается.
+
+</details>
 
 **Реализация C:** [udp.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-194)
 
@@ -15521,6 +15927,8 @@ net\lwip\udp_input(input_p input_inp)
 <a id="method-capi_4392af4e2680d76b"></a>
 ## `udp_netif_ip_addr_changed`
 
+Эта function вызывается из netif.c при изменении адреса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15531,8 +15939,6 @@ net\lwip\udp_input(input_p input_inp)
 ```c
 void udp_netif_ip_addr_changed ( const ip_addr_t * old_addr , const ip_addr_t * new_addr )
 ```
-
-Эта function вызывается из netif.c при изменении адреса.
 
 **Нативный результат:** `void`.
 
@@ -15552,6 +15958,8 @@ net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
 <a id="method-capi_2e8dccff359f2ffa"></a>
 ## `udp_new`
 
+Следующие function представляют собой интерфейс прикладного уровня для кода UDP.
+
 ### Аргументы
 
 Без аргументов.
@@ -15561,8 +15969,6 @@ net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
 ```c
 struct udp_pcb * udp_new ( void )
 ```
-
-Следующие function представляют собой интерфейс прикладного уровня для кода UDP.
 
 **Нативный результат:** `struct udp_pcb *`.
 
@@ -15608,13 +16014,18 @@ struct udp_pcb * udp_new_ip_type ( u8_t type )
 
 **Результат:** UDP PCB , который был создан. NULL, если не удалось выделить structure данных PCB.
 
-см.: udp_remove()
-
 **Форма вызова [`udp_new_ip_type`](../net.lm2#L25674):**
 
 ```lm2
 net\lwip\udp_new_ip_type(input_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: udp_remove()
+
+</details>
 
 **Реализация C:** [udp.c:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1265)
 
@@ -15668,13 +16079,18 @@ void udp_remove ( struct udp_pcb * pcb )
 
 **Нативный результат:** `void`.
 
-см.: udp_new()
-
 **Форма вызова [`udp_remove`](../net.lm2#L24872):**
 
 ```lm2
 net\lwip\udp_remove(input_pcb)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: udp_new()
+
+</details>
 
 **Реализация C:** [udp.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1186)
 
@@ -15706,13 +16122,18 @@ err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
 - ERR_VAL. Никакие PCB или PCB не являются двухстековыми.
 - Больше ошибок может быть возвращено нижними уровнями протокола.
 
-см.: udp_disconnect() udp_sendto()
-
 **Форма вызова [`udp_send`](../net.lm2#L23032):**
 
 ```lm2
 net\lwip\udp_send(input_pcb input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: udp_disconnect() udp_sendto()
+
+</details>
 
 **Реализация C:** [udp.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-470)
 
@@ -15774,13 +16195,18 @@ err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * ds
 
 **Результат:** error code lwIP (@возможные error code см. в udp_send)
 
-см.: udp_disconnect() udp_send()
-
 **Форма вызова [`udp_sendto`](../net.lm2#L23050):**
 
 ```lm2
 net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: udp_disconnect() udp_send()
+
+</details>
 
 **Реализация C:** [udp.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-523)
 
@@ -15845,13 +16271,18 @@ err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t *
 
 **Результат:** error code lwIP (@возможные error code см. в udp_send)
 
-см.: udp_disconnect() udp_send()
-
 **Форма вызова [`udp_sendto_if`](../net.lm2#L23138):**
 
 ```lm2
 net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: udp_disconnect() udp_send()
+
+</details>
 
 **Реализация C:** [udp.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-627)
 
@@ -15862,6 +16293,8 @@ net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif
 
 <a id="method-capi_2d2902bc5ddf8dad"></a>
 ## `udp_sendto_if_chksum`
+
+То же, что udp_sendto_if(), но с контрольной суммой.
 
 ### Аргументы
 
@@ -15880,8 +16313,6 @@ net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif
 ```c
 err_t udp_sendto_if_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum )
 ```
-
-То же, что udp_sendto_if(), но с контрольной суммой.
 
 **Нативный результат:** `err_t`.
 
@@ -15936,6 +16367,8 @@ net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_n
 <a id="method-capi_e4081ea1c771b898"></a>
 ## `udp_sendto_if_src_chksum`
 
+То же, что udp_sendto_if_src(), но с контрольной суммой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15954,8 +16387,6 @@ net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_n
 ```c
 err_t udp_sendto_if_src_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum , const ip_addr_t * src_ip )
 ```
-
-То же, что udp_sendto_if_src(), но с контрольной суммой.
 
 **Нативный результат:** `err_t`.
 

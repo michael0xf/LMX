@@ -77,6 +77,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\bpacketgen_encode(input__q input__msg_dec input__packet)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  encode packet
+
+  </details>
+
   **C implementation:** [bpacketgen.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-221)
 
   Source: [bpacketgen.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L220) · [liquid.h:6350](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6350)
@@ -124,6 +131,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_print(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print bpacketgen internals
+
+  </details>
 
   **C implementation:** [bpacketgen.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-199)
 
@@ -196,6 +210,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  run synchronizer on array of input bytes
+
+  </details>
 
   **C implementation:** [bpacketsync.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-216)
 
@@ -305,6 +326,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_compute_dec_msg_len(input__k input__crc input__fec0 input__fec1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  computes the number of decoded bytes before packetizing
+
+  </details>
+
   **C implementation:** [packetizer.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-85)
 
   Source: [packetizer.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L79) · [liquid.h:1891](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1891)
@@ -322,6 +350,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_compute_enc_msg_len(input__n input__crc input__fec0 input__fec1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  computes the number of encoded bytes after packetizing
+
+  </details>
 
   **C implementation:** [packetizer.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-67)
 
@@ -341,6 +376,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_copy(input__p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy packetizer object
+
+  </details>
+
   **C implementation:** [packetizer.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-202)
 
   Source: [packetizer.c:201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L201) · [liquid.h:1923](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1923)
@@ -358,6 +400,15 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_create(input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create packetizer object
+
+  _n      :   number of uncoded input bytes
+
+  </details>
 
   **C implementation:** [packetizer.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-118)
 
@@ -413,6 +464,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_destroy(input__p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy packetizer object
+
+  </details>
+
   **C implementation:** [packetizer.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-218)
 
   Source: [packetizer.c:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L217) · [liquid.h:1926](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1926)
@@ -467,6 +525,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_get_dec_msg_len(input__p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get decoded message length
+
+  </details>
+
   **C implementation:** [packetizer.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-262)
 
   Source: [packetizer.c:261](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L261) · [liquid.h:1932](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1932)
@@ -484,6 +549,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_enc_msg_len(input__p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get encoded message length
+
+  </details>
 
   **C implementation:** [packetizer.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-268)
 
@@ -539,6 +611,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\packetizer_print(input__p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print packetizer object internals
+
+  </details>
+
   **C implementation:** [packetizer.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-243)
 
   Source: [packetizer.c:242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L242) · [liquid.h:1929](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1929)
@@ -556,6 +635,15 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\packetizer_recreate(input__p input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  re-create packetizer object
+
+  _n      :   number of uncoded input bytes
+
+  </details>
 
   **C implementation:** [packetizer.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-174)
 
@@ -654,6 +742,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_get_frame_len(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get full frame length [samples]
+
+  </details>
 
   **C implementation:** [dsssframe64gen.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-133)
 
@@ -780,6 +875,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_get_range(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get detection threshold
+
+  </details>
 
   **C implementation:** [dsssframe64sync.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-259)
 
@@ -1377,6 +1479,14 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  execute frame generator (create the frame)
+  _payload_dec_len:   length of payload
+
+  </details>
+
   **C implementation:** [flexframegen.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-343)
 
   Source: [flexframegen.c:338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L338) · [liquid.h:6229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6229)
@@ -1443,6 +1553,13 @@ Construct and recognize transmission frames and packets.
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get frame length (number of samples)
+
+  </details>
+
   **C implementation:** [flexframegen.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-323)
 
   Source: [flexframegen.c:322](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L322) · [liquid.h:6226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6226)
@@ -1461,6 +1578,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_getprops(input__q input__props)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get flexframegen properties
+
+  </details>
+
   **C implementation:** [flexframegen.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-223)
 
   Source: [flexframegen.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L220) · [liquid.h:6213](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6213)
@@ -1478,6 +1602,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_is_assembled(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  is frame assembled?
+
+  </details>
 
   **C implementation:** [flexframegen.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-215)
 
@@ -1569,6 +1700,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframegen_setprops(input__q input__props)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set flexframegen properties
+
+  </details>
+
   **C implementation:** [flexframegen.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-234)
 
   Source: [flexframegen.c:231](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L231) · [liquid.h:6216](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6216)
@@ -1621,6 +1759,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_create(input__callback input__userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create flexframesync object
+
+  </details>
+
   **C implementation:** [flexframesync.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-156)
 
   Source: [flexframesync.c:153](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L153) · [liquid.h:6253](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6253)
@@ -1638,6 +1783,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_disable(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  disable debugging
+
+  </details>
 
   **C implementation:** [flexframesync.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-855)
 
@@ -1657,6 +1809,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_debug_enable(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  enable debugging
+
+  </details>
+
   **C implementation:** [flexframesync.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-835)
 
   Source: [flexframesync.c:834](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L834) · [liquid.h:6301](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6301)
@@ -1674,6 +1833,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print debugging information
+
+  </details>
 
   **C implementation:** [flexframesync.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-867)
 
@@ -1729,6 +1895,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_destroy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy frame synchronizer object, freeing all internal memory
+
+  </details>
+
   **C implementation:** [flexframesync.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-244)
 
   Source: [flexframesync.c:243](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L243) · [liquid.h:6259](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6259)
@@ -1764,6 +1937,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_get_framedatastats(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  retrieve frame data statistics
+
+  </details>
 
   **C implementation:** [flexframesync.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-829)
 
@@ -1801,6 +1981,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_print(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print frame synchronizer object internals
+
+  </details>
+
   **C implementation:** [flexframesync.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-280)
 
   Source: [flexframesync.c:279](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L279) · [liquid.h:6262](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6262)
@@ -1819,6 +2006,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\flexframesync_reset(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset frame synchronizer object
+
+  </details>
+
   **C implementation:** [flexframesync.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-287)
 
   Source: [flexframesync.c:286](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L286) · [liquid.h:6265](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6265)
@@ -1836,6 +2030,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset frame data statistics
+
+  </details>
 
   **C implementation:** [flexframesync.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-823)
 
@@ -1927,6 +2128,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framegen64_copy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy object
+
+  </details>
+
   **C implementation:** [framegen64.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=en#line-90)
 
   Source: [framegen64.c:89](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framegen64.c#L89) · [liquid.h:6067](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6067)
@@ -1958,6 +2166,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framegen64_destroy(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy framegen64 object
+
+  </details>
 
   **C implementation:** [framegen64.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=en#line-101)
 
@@ -1995,6 +2210,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framegen64_print(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print framegen64 object internals
+
+  </details>
+
   **C implementation:** [framegen64.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=en#line-114)
 
   Source: [framegen64.c:113](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framegen64.c#L113) · [liquid.h:6073](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6073)
@@ -2013,6 +2235,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_copy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy object
+
+  </details>
+
   **C implementation:** [framesync64.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-138)
 
   Source: [framesync64.c:137](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L137) · [liquid.h:6096](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6096)
@@ -2030,6 +2259,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_create(input__callback input__userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create framesync64 object
+
+  </details>
 
   **C implementation:** [framesync64.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-79)
 
@@ -2103,6 +2339,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_destroy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy frame synchronizer object, freeing all internal memory
+
+  </details>
+
   **C implementation:** [framesync64.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-173)
 
   Source: [framesync64.c:172](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L172) · [liquid.h:6099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6099)
@@ -2139,6 +2382,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_get_filename(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get name of last debugging file written
+
+  </details>
+
   **C implementation:** [framesync64.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-368)
 
   Source: [framesync64.c:367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L367) · [liquid.h:6146](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6146)
@@ -2156,6 +2406,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_framedatastats(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  retrieve frame data statistics
+
+  </details>
 
   **C implementation:** [framesync64.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-380)
 
@@ -2211,6 +2468,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_get_threshold(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get detection threshold
+
+  </details>
+
   **C implementation:** [framesync64.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-313)
 
   Source: [framesync64.c:312](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L312) · [liquid.h:6149](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6149)
@@ -2228,6 +2492,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_print(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print frame synchronizer object internals
+
+  </details>
 
   **C implementation:** [framesync64.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-191)
 
@@ -2247,6 +2518,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_reset(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset frame synchronizer object
+
+  </details>
+
   **C implementation:** [framesync64.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-202)
 
   Source: [framesync64.c:201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L201) · [liquid.h:6105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6105)
@@ -2265,6 +2543,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_reset_framedatastats(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset frame data statistics
+
+  </details>
+
   **C implementation:** [framesync64.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-374)
 
   Source: [framesync64.c:373](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L373) · [liquid.h:6165](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6165)
@@ -2282,6 +2567,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_callback(input__q input__callback)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set the callback function
+
+  </details>
 
   **C implementation:** [framesync64.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-210)
 
@@ -2319,6 +2611,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_set_range(input__q input__range)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set detection range
+
+  </details>
+
   **C implementation:** [framesync64.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-326)
 
   Source: [framesync64.c:325](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L325) · [liquid.h:6157](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6157)
@@ -2337,6 +2636,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\framesync64_set_threshold(input__q input__threshold)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set detection threshold
+
+  </details>
+
   **C implementation:** [framesync64.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-319)
 
   Source: [framesync64.c:318](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L318) · [liquid.h:6152](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6152)
@@ -2354,6 +2660,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set the user-defined data field (context)
+
+  </details>
 
   **C implementation:** [framesync64.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-218)
 
@@ -2421,6 +2734,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  assemble a frame from an array of data (NULL pointers will use random data)
+
+  </details>
+
   **C implementation:** [ofdmflexframegen.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-392)
 
   Source: [ofdmflexframegen.c:387](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L387) · [liquid.h:6775](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6775)
@@ -2438,6 +2758,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_create(input__M input__cp_len input__taper_len input__p input__fgprops)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create OFDM flexible framing generator object
+
+  </details>
 
   **C implementation:** [ofdmflexframegen.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-148)
 
@@ -2487,6 +2814,13 @@ Construct and recognize transmission frames and packets.
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get length of frame (symbols)
+
+  </details>
+
   **C implementation:** [ofdmflexframegen.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-375)
 
   Source: [ofdmflexframegen.c:373](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L373) · [liquid.h:6772](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6772)
@@ -2505,6 +2839,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframegen_getprops(input__q input__props)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get ofdmflexframegen properties
+
+  </details>
+
   **C implementation:** [ofdmflexframegen.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-285)
 
   Source: [ofdmflexframegen.c:282](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L282) · [liquid.h:6756](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6756)
@@ -2522,6 +2863,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_is_assembled(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  is frame assembled?
+
+  </details>
 
   **C implementation:** [ofdmflexframegen.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-264)
 
@@ -2665,6 +3013,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create ofdmflexframesync object
+
+  </details>
+
   **C implementation:** [ofdmflexframesync.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-139)
 
   Source: [ofdmflexframesync.c:132](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L132) · [liquid.h:6797](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6797)
@@ -2682,6 +3037,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_disable(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  disable debugging for internal ofdm frame synchronizer
+
+  </details>
 
   **C implementation:** [ofdmflexframesync.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-422)
 
@@ -2701,6 +3063,15 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_enable(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  debugging methods
+
+  enable debugging for internal ofdm frame synchronizer
+
+  </details>
+
   **C implementation:** [ofdmflexframesync.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-416)
 
   Source: [ofdmflexframesync.c:411](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L411) · [liquid.h:6865](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6865)
@@ -2718,6 +3089,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print debugging file for internal ofdm frame synchronizer
+
+  </details>
 
   **C implementation:** [ofdmflexframesync.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-428)
 
@@ -2809,6 +3187,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_get_cfo(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  received carrier frequency offset
+
+  </details>
+
   **C implementation:** [ofdmflexframesync.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-384)
 
   Source: [ofdmflexframesync.c:383](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L383) · [liquid.h:6853](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6853)
@@ -2827,6 +3212,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  retrieve frame data statistics
+
+  </details>
+
   **C implementation:** [ofdmflexframesync.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-396)
 
   Source: [ofdmflexframesync.c:395](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L395) · [liquid.h:6859](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6859)
@@ -2844,6 +3236,15 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_get_rssi(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  query methods
+
+  received signal strength indication
+
+  </details>
 
   **C implementation:** [ofdmflexframesync.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-378)
 
@@ -2917,6 +3318,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reset frame data statistics
+
+  </details>
+
   **C implementation:** [ofdmflexframesync.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-390)
 
   Source: [ofdmflexframesync.c:389](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L389) · [liquid.h:6856](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6856)
@@ -2935,6 +3343,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set the callback
+
+  </details>
+
   **C implementation:** [ofdmflexframesync.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-344)
 
   Source: [ofdmflexframesync.c:343](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L343) · [liquid.h:6836](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6836)
@@ -2952,6 +3367,15 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set methods
+
+  received carrier frequency offset
+
+  </details>
 
   **C implementation:** [ofdmflexframesync.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-406)
 
@@ -3007,6 +3431,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmflexframesync_set_userdata(input__q input__userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set the user-defined data field (context)
+
+  </details>
+
   **C implementation:** [ofdmflexframesync.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-352)
 
   Source: [ofdmflexframesync.c:351](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L351) · [liquid.h:6839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6839)
@@ -3024,6 +3455,16 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_init_default_sctype(input__M input__p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  initialize default subcarrier allocation
+
+  key: '.' (null), 'P' (pilot), '+' (data)
+  .+++P+++++++P.........P+++++++P+++
+
+  </details>
 
   **C implementation:** [ofdmframe.common.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=en#line-174)
 
@@ -3061,6 +3502,16 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframe_print_sctype(input__p input__M)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print subcarrier allocation to screen
+
+  key: '.' (null), 'P' (pilot), '+' (data)
+  .+++P+++++++P.........P+++++++P+++
+
+  </details>
+
   **C implementation:** [ofdmframe.common.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=en#line-317)
 
   Source: [ofdmframe.common.c:312](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframe.common.c#L312) · [liquid.h:9735](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9735)
@@ -3097,6 +3548,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframegen_create(input__M input__cp_len input__taper_len input__p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create OFDM framing generator object
+
+  </details>
+
   **C implementation:** [ofdmframegen.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-84)
 
   Source: [ofdmframegen.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframegen.c#L79) · [liquid.h:9745](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9745)
@@ -3114,6 +3572,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_destroy(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  free transform object memory
+
+  </details>
 
   **C implementation:** [ofdmframegen.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-159)
 
@@ -3259,6 +3724,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create OFDM framing synchronizer object
+
+  </details>
+
   **C implementation:** [ofdmframesync.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-179)
 
   Source: [ofdmframesync.c:172](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframesync.c#L172) · [liquid.h:9795](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9795)
@@ -3294,6 +3766,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_debug_enable(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  enable debugging
+
+  </details>
 
   **C implementation:** [ofdmframesync.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-1138)
 
@@ -3366,6 +3845,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_get_cfo(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get receiver carrier frequency offset estimate
+
+  </details>
 
   **C implementation:** [ofdmframesync.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-451)
 
@@ -3457,6 +3943,13 @@ Construct and recognize transmission frames and packets.
   audio\dsp\liquid_dsp\ofdmframesync_set_cfo(input__q input__cfo)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set receiver carrier frequency offset estimate
+
+  </details>
+
   **C implementation:** [ofdmframesync.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-457)
 
   Source: [ofdmframesync.c:456](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframesync.c#L456) · [liquid.h:9832](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9832)
@@ -3513,6 +4006,13 @@ Construct and recognize transmission frames and packets.
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get length of frame in symbols
+
+  </details>
+
   **C implementation:** [qpilotgen.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=en#line-151)
 
   Source: [qpilotgen.c:150](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L150) · [liquid.h:5993](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5993)
@@ -3530,6 +4030,13 @@ Construct and recognize transmission frames and packets.
   ```lm2
   audio\dsp\liquid_dsp\qpilotsync_get_frame_len(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get length of frame in symbols
+
+  </details>
 
   **C implementation:** [qpilotsync.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=en#line-168)
 

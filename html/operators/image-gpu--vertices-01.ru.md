@@ -49,6 +49,17 @@ Vertices:
   image\gpu\sdl\DrawGPUIndexedPrimitives(input_render_pass input_num_indices input_num_instances input_first_index input_vertex_offset input_first_instance)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы не должны вызывать эту function перед binding графического конвейера.
+
+  Обратите внимание, что parameter `first_vertex` и `first_instance` несовместимы со встроенными переменными vertex/instance ID в shader (например, SV_VertexID); GPU API и языки shader не определяют эти встроенные переменные последовательно, поэтому, если ваш shader зависит от них, единственный способ сохранить согласованность и переносимость поведения — всегда передавать 0 для коррелирующего parameter в вызовах отрисовки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2323)
 
   Источник: [SDL_gpu.h:3549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3549) · [SDL_gpu.h:3572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3572)
@@ -66,6 +77,15 @@ Vertices:
   ```lm2
   image\gpu\sdl\DrawGPUIndexedPrimitivesIndirect(input_render_pass input_buffer input_offset input_draw_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buffer должен состоять из плотно упакованных наборов parameter отрисовки, каждый из которых соответствует макету SDL_GPUIndexedIndirectDrawCommand. Вы не должны вызывать эту function перед binding графического конвейера.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2405)
 
@@ -85,6 +105,17 @@ Vertices:
   image\gpu\sdl\DrawGPUPrimitives(input_render_pass input_num_vertices input_num_instances input_first_vertex input_first_instance)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы не должны вызывать эту function перед binding графического конвейера.
+
+  Обратите внимание, что parameter `first_vertex` и `first_instance` несовместимы со встроенными переменными vertex/instance ID в shader (например, SV_VertexID); GPU API и языки shader не определяют эти встроенные переменные последовательно, поэтому, если ваш shader зависит от них, единственный способ сохранить согласованность и переносимость поведения — всегда передавать 0 для коррелирующего parameter в вызовах отрисовки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2351)
 
   Источник: [SDL_gpu.h:3580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3580) · [SDL_gpu.h:3600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3600)
@@ -102,6 +133,15 @@ Vertices:
   ```lm2
   image\gpu\sdl\DrawGPUPrimitivesIndirect(input_render_pass input_buffer input_offset input_draw_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buffer должен состоять из плотно упакованных наборов parameter отрисовки, каждый из которых соответствует макету SDL_GPUIndirectDrawCommand. Вы не должны вызывать эту function перед binding графического конвейера.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2377)
 

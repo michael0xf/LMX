@@ -597,6 +597,14 @@ Operations fill the specified shape with a selected color.
   ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22800)
 
   Source: [nuklear.h:2768](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2768) · [nuklear.h:2782](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2782)
@@ -636,6 +644,14 @@ Operations fill the specified shape with a selected color.
   ```lm2
   ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22784)
 
@@ -863,6 +879,15 @@ Commands are collected in a buffer that the renderer consumes.
   ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const struct nk_buffer*);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:11173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-11173)
 
   Source: [nuklear.h:1301](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1301) · [nuklear.h:1314](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1314)
@@ -960,6 +985,18 @@ Commands are collected in a buffer that the renderer consumes.
   ```lm2
   ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  const struct nk_draw_command* nk__draw_next(const struct nk_draw_command*, const struct nk_buffer*, const struct nk_context*);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:11184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-11184)
 
@@ -1065,6 +1102,14 @@ Commands are collected in a buffer that the renderer consumes.
   ui\nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter       | Description
+  ----------------|-------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21450)
 
   Source: [nuklear.h:2151](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2151) · [nuklear.h:2164](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2164)
@@ -1118,6 +1163,21 @@ Commands are collected in a buffer that the renderer consumes.
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+  warning: Do not keep the returned command buffer pointer around it is only valid until `nk_end`
+
+  ```c
+  struct nk_command_buffer* nk_window_get_canvas(struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21168)
 
@@ -2143,6 +2203,14 @@ These variants supply an image or symbol together with the usual widget data.
   ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:23200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23200)
 
   Source: [nuklear.h:3196](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3196) · [nuklear.h:3217](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3217)
@@ -2162,6 +2230,14 @@ These variants supply an image or symbol together with the usual widget data.
   ```lm2
   ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:23168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23168)
 

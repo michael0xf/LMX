@@ -350,6 +350,15 @@ The following methods operate on the selected family’s state and data.
   net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  According to RFC3493 and most Linux distributions, default value for the
+  sockets is to work in IPv4-mapped mode. In IPv4-mapped mode, it is not possible
+  to bind same port from different IPv4 and IPv6 handlers.
+
+  </details>
+
   **C implementation:** [evutil.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-395)
 
   Source: [util.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L426) · [util.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L436)
@@ -370,6 +379,17 @@ The following methods operate on the selected family’s state and data.
   net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Specifically, we want to make sure that another program will be able
+  to bind this address right after we've closed the listener.
+
+  This differs from Windows's interpretation of "reusable", which
+  allows multiple listeners to bind the same address at the same time.
+
+  </details>
+
   **C implementation:** [evutil.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-366)
 
   Source: [util.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L399) · [util.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L411)
@@ -389,6 +409,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Specifically, we want to make sure that multiple programs which also
+  set the same socket option will be able to bind, listen at the same time.
+
+  This is a feature available only to Linux 3.9+
+
+  </details>
 
   **C implementation:** [evutil.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-381)
 
@@ -443,6 +473,15 @@ The following methods operate on the selected family’s state and data.
   net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Not all platforms support this.  You don't want to do this for every
+  listener socket: only the ones that implement a protocol where the
+  client transmits before the server needs to respond.
+
+  </details>
+
   **C implementation:** [evutil.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-406)
 
   Source: [util.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L458) · [util.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L470)
@@ -461,6 +500,13 @@ The following methods operate on the selected family’s state and data.
   net\event\libevent\evutil_socket_error_to_string(input_errcode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Equivalent to strerror, but for windows socket errors.
+
+  </details>
+
   **C implementation:** [evutil.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1758)
 
   Source: [evutil.c:1756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil.c#L1756) · [util.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L481)
@@ -478,6 +524,20 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On Unix, this simply calls socketpair().  On Windows, it uses the
+  loopback network interface on 127.0.0.1, and only
+  AF_INET,SOCK_STREAM are supported.
+
+  (This may fail on some Windows hosts where firewall software has cleverly
+  decided to keep 127.0.0.1 from talking to itself.)
+
+  Parameters and return values are as for socketpair()
+
+  </details>
 
   **C implementation:** [evutil.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-203)
 
@@ -510,6 +570,14 @@ A timeout determines the next handler invocation or the completion of a pending 
   net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The only case where we don't use wait_for_io_or_timeout is on
+  pre-BONE BeOS, so this check should be sufficient and simpler
+
+  </details>
+
   **C implementation — source variants:** [waitio.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fsupport%2Funix%2Fwaitio.c&lang=en#line-39) · [waitio.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fsupport%2Funix%2Fwaitio.c&lang=en#line-68)
 
   Source: [waitio.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/support/unix/waitio.c#L23) · [apr_support.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_support.h#L39)
@@ -528,6 +596,26 @@ A timeout determines the next handler invocation or the completion of a pending 
   net\event\libevent\base_init_common_timeout(input_base input_duration)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Libevent's default scheduling algorithm is optimized for having a large
+  number of timeouts with their durations more or less randomly
+  distributed.  But if you have a large number of timeouts that all have
+  the same duration (for example, if you have a large number of
+  connections that all have a 10-second timeout), then you can improve
+  Libevent's performance by telling Libevent about it.
+
+  To do this, call this function with the common duration.  It will return a
+  pointer to a different, opaque timeout value.  (Don't depend on its actual
+  contents!)  When you use this timeout value in event_add(), Libevent will
+  schedule the event more efficiently.
+
+  (This optimization probably will not be worthwhile until you have thousands
+  or tens of thousands of events with the same timeout.)
+
+  </details>
+
   **C implementation:** [event.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1501)
 
   Source: [event.h:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1492) · [event.h:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1512)
@@ -545,6 +633,13 @@ A timeout determines the next handler invocation or the completion of a pending 
   ```lm2
   net\event\libevent\gettime_monotonic(input_base input_tp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the monotonic time for this event_base' timer
+
+  </details>
 
   **C implementation:** [event.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1090)
 
@@ -577,6 +672,14 @@ A timeout determines the next handler invocation or the completion of a pending 
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the event has a scheduled timeout, this function unschedules it but
+  leaves the event otherwise pending.
+
+  </details>
 
   **C implementation:** [event.c:2588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2588)
 
@@ -628,6 +731,16 @@ A timeout determines the next handler invocation or the completion of a pending 
   net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is not safe to use this funtion on the same timer from multiple
+  threads.
+
+  Query the current monotonic time
+
+  </details>
+
   **C implementation:** [evutil_time.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-289)
 
   Source: [evutil_time.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L285) · [util.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L364)
@@ -646,6 +759,13 @@ A timeout determines the next handler invocation or the completion of a pending 
   net\event\libevent\evutil_monotonic_timer_free(input_timer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free a struct evutil_monotonic_timer
+
+  </details>
+
   **C implementation:** [evutil_time.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-268)
 
   Source: [evutil_time.c:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L264) · [util.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L351)
@@ -663,6 +783,13 @@ A timeout determines the next handler invocation or the completion of a pending 
   ```lm2
   net\event\libevent\evutil_monotonic_timer_new()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allocate a new struct evutil_monotonic_timer
+
+  </details>
 
   **C implementation:** [evutil_time.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-251)
 
@@ -702,6 +829,14 @@ Registration connects a system signal with handling inside the event loop.
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function activates pending events only.  Events which have not been
+  added will not become active.
+
+  </details>
+
   **C implementation:** [event.c:3876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3876)
 
   Source: [event.h:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1575) · [event.h:1585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1585)
@@ -739,6 +874,20 @@ The following methods operate on the selected family’s state and data.
   net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a hook returns TERMINATE, the processing is aborted. On CONTINUE,
+  the request is immediately processed after the hook returns.  If the
+  hook returns PAUSE, request processing stops until evrpc_resume_request()
+  has been called.
+
+  The add functions return handles that can be used for removing hooks.
+
+  see: evrpc_remove_hook()
+
+  </details>
+
   **C implementation:** [evrpc.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-120)
 
   Source: [rpc.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L496) · [rpc.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L513)
@@ -756,6 +905,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  evrpc_hook_add_meta() allows hooks to add meta data to a request. for
+  a client request, the meta data can be inserted by an outgoing request hook
+  and retrieved by the incoming request hook.
+
+  Adds meta data
+
+  </details>
 
   **C implementation:** [evrpc.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1029)
 
@@ -776,6 +936,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  evrpc_hook_find_meta() can be used to retrieve meta data associated to a
+  request by a previous hook.
+
+  </details>
 
   **C implementation:** [evrpc.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1052)
 
@@ -808,6 +976,17 @@ The following methods operate on the selected family’s state and data.
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a low-level function and should not be used directly
+  unless a custom context object is provided.  Use EVRPC_MAKE_REQUEST()
+  instead.
+
+  see: EVRPC_MAKE_REQUEST(), EVRPC_MAKE_CTX()
+
+  </details>
 
   **C implementation:** [evrpc.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-800)
 
@@ -845,6 +1024,16 @@ The following methods operate on the selected family’s state and data.
   net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The connection object must have been newly created.
+
+  Add a connection to the RPC pool.   A request scheduled on the pool
+  may use any available connection.
+
+  </details>
+
   **C implementation:** [evrpc.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-580)
 
   Source: [evrpc.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evrpc.c#L574) · [rpc.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L425)
@@ -862,6 +1051,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The connection object must have been newly created.
+
+  </details>
 
   **C implementation:** [evrpc.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-613)
 
@@ -881,6 +1077,15 @@ The following methods operate on the selected family’s state and data.
   net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Do not call this function directly, use EVRPC_REGISTER() instead.
+
+  see: EVRPC_REGISTER()
+
+  </details>
+
   **C implementation:** [evrpc.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1132)
 
   Source: [rpc.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L595) · [rpc.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L603)
@@ -898,6 +1103,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use EVRPC_REGISTER() instead.
+
+  see: EVRPC_REGISTER()
+
+  </details>
 
   **C implementation:** [evrpc.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-228)
 
@@ -918,6 +1132,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  remove the hook specified by the handle
+
+  see: evrpc_add_hook()
+
+  </details>
 
   **C implementation:** [evrpc.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-169)
 
@@ -973,6 +1196,15 @@ The following methods operate on the selected family’s state and data.
   net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Do not call this function directly, use EVRPC_MAKE_REQUEST() instead.
+
+  see: EVRPC_MAKE_REQUEST()
+
+  </details>
+
   **C implementation:** [evrpc.c:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1079)
 
   Source: [rpc.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L578) · [rpc.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L586)
@@ -992,6 +1224,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\event\libevent\evrpc_unregister_rpc(input_base input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: EVRPC_REGISTER()
+
+  </details>
 
   **C implementation:** [evrpc.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-250)
 
@@ -1030,6 +1269,15 @@ Completion operations close an exchange or release resources owned by an object.
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `evrpc_free`.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For now, you are responsible for making sure that no rpcs are ongoing.
+
+  see: evrpc_init
+
+  </details>
+
   **C implementation:** [evrpc.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-93)
 
   Source: [rpc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L303) · [rpc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L312)
@@ -1047,6 +1295,13 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net\event\libevent\evrpc_pool_free(input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evrpc_pool_new()
+
+  </details>
 
   **C implementation:** [evrpc.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-538)
 
@@ -1177,6 +1432,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evrpc_free()
+
+  </details>
+
   **C implementation:** [evrpc.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-72)
 
   Source: [rpc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L294) · [rpc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L301)
@@ -1197,6 +1459,16 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\event\libevent\evrpc_pool_new(input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  a pool has a number of connections associated with it.
+  rpc requests are always made via a pool.
+
+  see: evrpc_pool_free()
+
+  </details>
 
   **C implementation:** [evrpc.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-508)
 
@@ -1237,6 +1509,16 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Any connection already in the pool will be updated with the new
+  timeout.  Connections added to the pool after set_timeout has be
+  called receive the pool timeout only if no timeout has been set
+  for the connection itself.
+
+  </details>
 
   **C implementation:** [evrpc.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-620)
 

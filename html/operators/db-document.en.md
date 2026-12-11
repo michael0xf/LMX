@@ -77,6 +77,13 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+
+  </details>
+
   **C implementation:** [service-gcp.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-162)
 
   Source: [service-gcp.h:108](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L108) · [service-gcp.h:126](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L126)
@@ -97,6 +104,14 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+  note: The 'out' token must later be given to gcp_access_token_destroy
+
+  </details>
 
   **C implementation:** [service-gcp.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-116)
 
@@ -137,6 +152,13 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: the request must later be destroyed with gcp_request_destroy
+
+  </details>
+
   **C implementation:** [service-gcp.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-31)
 
   Source: [service-gcp.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L50) · [service-gcp.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L67)
@@ -176,6 +198,13 @@ An authentication callback receives request parameters and supplies credentials.
   db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+
+  </details>
+
   **C implementation:** [mcd-azure.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-191)
 
   Source: [mcd-azure.h:122](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L122) · [mcd-azure.h:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L140)
@@ -196,6 +225,15 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+  note: The 'out' token must later be given to @ref
+  mcd_azure_access_token_destroy
+
+  </details>
 
   **C implementation:** [mcd-azure.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-102)
 
@@ -235,6 +273,13 @@ An authentication callback receives request parameters and supplies credentials.
   ```lm2
   db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: the request must later be destroyed with mcd_azure_imds_request_destroy, even on error.
+
+  </details>
 
   **C implementation:** [mcd-azure.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-32)
 
@@ -670,6 +715,21 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_get_database --
+
+  Fetches a newly allocated database structure to communicate with
+  a database over @client.
+
+  should be a db name such as "test".
+
+  This structure should be freed when the caller is done with it
+  using mongoc_database_destroy().
+
+  </details>
+
   **C implementation:** [mongoc-client.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1359)
 
   Source: [mongoc-client.c:1336](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1336) · [mongoc-client.h:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L183)
@@ -722,6 +782,19 @@ Obtain a database object from a client by name. Use it for commands, collection 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_get_default_database --
+
+  Get the database named in the MongoDB connection URI, or NULL
+  if none was specified in the URI.
+
+  This structure should be freed when the caller is done with it
+  using mongoc_database_destroy().
+
+  </details>
 
   **C implementation:** [mongoc-client.c:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1389)
 
@@ -821,6 +894,16 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_database_copy(input_database)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_database_copy --
+
+  Returns a copy of @database that needs to be freed by calling
+  mongoc_database_destroy.
+
+  </details>
+
   **C implementation:** [mongoc-database.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-170)
 
   Source: [mongoc-database.c:152](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L152) · [mongoc-database.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L66)
@@ -864,6 +947,15 @@ Obtain a database object from a client by name. Use it for commands, collection 
   db\document\mongo_c_driver\mongoc_database_destroy(input_database)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_database_destroy --
+
+  Releases resources associated with @database.
+
+  </details>
+
   **C implementation:** [mongoc-database.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-103)
 
   Source: [mongoc-database.c:86](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L86) · [mongoc-database.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L57)
@@ -899,6 +991,22 @@ Obtain a database object from a client by name. Use it for commands, collection 
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_database_drop --
+
+  Requests that the MongoDB server drops @database, including all
+  collections and indexes associated with @database.
+
+  Make sure this is really what you want!
+
+  may be set.
+
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [mongoc-database.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-320)
 
@@ -1126,6 +1234,24 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   ```lm2
   db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that passing in a va_list that isn't perferectly formatted for BCON
+  ingestion will almost certainly result in undefined behavior
+
+  The workflow relies on the passed ctx object, which holds a stack of bson
+  objects, along with metadata (if the emedded layer is an array, and which
+  element it is on if so).  We iterate, generating tokens from the va_list,
+  until we reach an END token.  If any errors occur, we just blow up (the
+  var_args stuff is already incredibly fragile to mistakes, and we have no way
+  of introspecting, so just don't screw it up).
+
+  There are also a few STACK_* macros in here which manipulate ctx that are
+  defined up top.
+
+  </details>
 
   **C implementation:** [bson-bcon.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-740)
 
@@ -1581,6 +1707,27 @@ BCON builds BSON from a sequence of field descriptions. Nested documents and arr
   db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that passing in a va_list that isn't perferectly formatted for BCON
+  ingestion will almost certainly result in undefined behavior
+
+  The workflow relies on the passed ctx object, which holds a stack of iterator
+  objects, along with metadata (if the emedded layer is an array, and which
+  element it is on if so).  We iterate, generating tokens from the va_list,
+  until we reach an END token.  If any errors occur, we just blow up (the
+  var_args stuff is already incredibly fragile to mistakes, and we have no way
+  of introspecting, so just don't screw it up).
+
+  There are also a few STACK_* macros in here which manipulate ctx that are
+  defined up top.
+
+  The function returns true if all tokens could be successfully matched, false
+  otherwise.
+
+  </details>
+
   **C implementation:** [bson-bcon.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-826)
 
   Source: [bson-bcon.c:804](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L804) · [bson-bcon.h:212](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L212)
@@ -1665,6 +1812,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2370)
 
   Source: [mcd-rpc.h:654](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L654) · [mcd-rpc.h:658](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L658)
@@ -1683,6 +1837,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2402)
 
   Source: [mcd-rpc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L672) · [mcd-rpc.h:676](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L676)
@@ -1700,6 +1861,15 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `NULL` if the OP_KILL_CURSORS numberOfCursorIDs field equals 0.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2478)
 
@@ -1731,6 +1901,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2470)
 
   Source: [mcd-rpc.h:716](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L716) · [mcd-rpc.h:720](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L720)
@@ -1748,6 +1925,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2486)
 
@@ -1767,6 +1951,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2018)
 
   Source: [mcd-rpc.h:402](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L402) · [mcd-rpc.h:406](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L406)
@@ -1784,6 +1975,13 @@ A cursor yields result documents one at a time. A change stream yields change ev
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2066)
 
@@ -2187,6 +2385,21 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_get_gridfs --
+
+  This function returns a newly allocated collection structure.
+
+  should be the name of the database, such as "test".
+
+  optional prefix for GridFS collection names, or NULL. Default
+  is "fs", thus the default collection names for GridFS are "fs.files"
+  and "fs.chunks".
+
+  </details>
+
   **C implementation:** [mongoc-client.c:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1465)
 
   Source: [mongoc-client.c:1441](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1441) · [mongoc-client.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L189)
@@ -2398,6 +2611,13 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The stream is fully consumed in creating the file
+
+  </details>
 
   **C implementation:** [mongoc-gridfs.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-245)
 
@@ -2706,6 +2926,20 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Adjust the file position pointer in `file` by `delta`, starting from the
+  position `whence`. The `whence` argument is interpreted as in fseek(2):
+
+  SEEK_SET    Set the position relative to the start of the file.
+  SEEK_CUR    Move `delta` from the current file position.
+  SEEK_END    Move `delta` from the end-of-file.
+
+  Parameters:
+
+  </details>
+
   **C implementation:** [mongoc-gridfs-file.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-991)
 
   Source: [mongoc-gridfs-file.c:959](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L959) · [mongoc-gridfs-file.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L77)
@@ -2771,6 +3005,14 @@ GridFS stores file chunks in MongoDB collections. Upload and download streams tr
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  the user can set the files_id to an id of any type. Must be called before
+  mongoc_gridfs_file_save.
+
+  </details>
 
   **C implementation:** [mongoc-gridfs-file.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-117)
 
@@ -3108,6 +3350,18 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  return a character width analogous to wcwidth (except portable and
+  hopefully less buggy than most system wcwidth functions).
+
+  note:
+  If you want to check for particular types of non-printable characters,
+  (analogous to `isprint` or `iscntrl`), use utf8proc_category().
+
+  </details>
+
   **C implementation:** [utf8proc.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-431)
 
   Source: [utf8proc.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.c#L429) · [utf8proc.h:705](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L705)
@@ -3140,6 +3394,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```
 
   Calling `run` yields a `UTF8PROC_DLLEXPORT_utf8proc_bool` value that another method of the same input type can receive.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Codepoints with this property are considered to have charwidth 1 (if they are printable)
+  but some East Asian fonts render them as double width.
+
+  </details>
 
   **C implementation:** [utf8proc.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-435)
 
@@ -3179,6 +3441,24 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the `UTF8PROC_NULLTERM` flag in `options` is set, processing
+  will be stopped, when a NULL byte is encountered, otherwise `strlen`
+  bytes are processed.  The result (in the form of 32-bit unicode
+  codepoints) is written into the buffer being pointed to by
+  `buffer` (which must contain at least `bufsize` entries).  In case of
+  success, the number of codepoints written is returned; in case of an
+  error, a negative error code is returned (utf8proc_errmsg()).
+  See utf8proc_decompose_custom() to supply additional transformations.
+
+  If the number of written codepoints would be bigger than `bufsize`, the
+  required buffer size is returned, while the buffer will be overwritten with
+  undefined data.
+
+  </details>
+
   **C implementation:** [utf8proc.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-540)
 
   Source: [utf8proc.h:555](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L555) · [utf8proc.h:572](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L572)
@@ -3199,6 +3479,15 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the number of written codepoints would be bigger than `bufsize`, the
+  required buffer size is returned, while the buffer will be overwritten with
+  undefined data.
+
+  </details>
 
   **C implementation:** [utf8proc.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-452)
 
@@ -3235,6 +3524,16 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In case of success the number of bytes written is returned, and
+  otherwise 0 is returned.
+
+  This function does not check whether `codepoint` is valid Unicode.
+
+  </details>
 
   **C implementation:** [utf8proc.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-177)
 
@@ -3275,6 +3574,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the codepoint is unassigned or invalid, a pointer to a special struct is
+  returned in which `category` is 0 (`UTF8PROC_CATEGORY_CN`).
+
+  </details>
+
   **C implementation:** [utf8proc.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-242)
 
   Source: [utf8proc.h:502](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L502) · [utf8proc.h:514](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L514)
@@ -3310,6 +3617,15 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: If the state parameter is used, `utf8proc_grapheme_break_stateful` must
+  be called IN ORDER on ALL potential breaks in a string.  However, it
+  is safe to reset the state to zero after a grapheme break.
+
+  </details>
 
   **C implementation:** [utf8proc.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-345)
 
@@ -3365,6 +3681,16 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a valid codepoint could be read, it is stored in the variable
+  pointed to by `codepoint_ref`, otherwise that variable will be set to -1.
+  In case of success, the number of bytes read is returned; otherwise, a
+  negative error code is returned.
+
+  </details>
+
   **C implementation:** [utf8proc.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-125)
 
   Source: [utf8proc.h:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L471) · [utf8proc.h:481](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L481)
@@ -3382,6 +3708,30 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the `UTF8PROC_NULLTERM` flag in the `options` field is set,
+  the length is determined by a NULL terminator, otherwise the
+  parameter `strlen` is evaluated to determine the string length, but
+  in any case the result will be NULL terminated (though it might
+  contain NULL characters with the string if `str` contained NULL
+  characters). Other flags in the `options` field are passed to the
+  functions defined above, and regarded as described.  See also
+  utf8proc_map_custom() to supply a custom codepoint transformation.
+
+  In case of success the length of the new string is returned,
+  otherwise a negative error code is returned.
+
+  note: The memory of the new UTF-8 string will have been allocated
+  with `malloc`, and should therefore be deallocated with `free`.
+
+  note: `utf8proc_map` simply calls `utf8proc_decompose` followed by `utf8proc_reencode`,
+  and applications requiring greater control over memory allocation should instead call
+  those two functions directly.
+
+  </details>
 
   **C implementation:** [utf8proc.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-769)
 
@@ -3422,6 +3772,14 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The entries of the array pointed to by `str` have to be in the
+  range `0x0000` to `0x10FFFF`. Otherwise, the program might crash!
+
+  </details>
+
   **C implementation:** [utf8proc.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-624)
 
   Source: [utf8proc.h:589](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L589) · [utf8proc.h:612](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L612)
@@ -3443,6 +3801,16 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   ```lm2
   db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The amount of free space pointed to by `buffer` must
+  exceed the amount of the input data by one byte, and the
+  entries of the array pointed to by `str` have to be in the
+  range `0x0000` to `0x10FFFF`. Otherwise, the program might crash!
+
+  </details>
 
   **C implementation:** [utf8proc.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-745)
 
@@ -3534,6 +3902,15 @@ utf8proc decodes UTF-8, classifies code points and normalizes text. NFC and NFD 
   db\document\mongo_c_driver\utf8proc_version()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Should follow semantic-versioning rules (semver.org) based on API
+  compatibility.  (Note that the shared-library version number will
+  be different, being based on ABI compatibility.):
+
+  </details>
+
   **C implementation:** [utf8proc.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-99)
 
   Source: [utf8proc.c:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.c#L94) · [utf8proc.h:453](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L453)
@@ -3560,6 +3937,14 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   ```lm2
   db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  True if libmongoc's version is greater than or equal to the required
+  version.
+
+  </details>
 
   **C implementation:** [mongoc-version-functions.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-74)
 
@@ -3607,6 +3992,13 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
 
   **Call form `mongoc_get_major_version`:** the extracted source declaration is unresolved
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Helper function to return the runtime major version of the library.
+
+  </details>
+
   **C implementation:** [mongoc-version-functions.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-28)
 
   Source: [mongoc-version-functions.c:22](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L22) · [mongoc-version-functions.h:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L30)
@@ -3625,6 +4017,13 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   db\document\mongo_c_driver\mongoc_get_micro_version()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Helper function to return the runtime micro version of the library.
+
+  </details>
+
   **C implementation:** [mongoc-version-functions.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-51)
 
   Source: [mongoc-version-functions.c:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L45) · [mongoc-version-functions.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L34)
@@ -3642,6 +4041,13 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   ```lm2
   db\document\mongo_c_driver\mongoc_get_minor_version()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Helper function to return the runtime minor version of the library.
+
+  </details>
 
   **C implementation:** [mongoc-version-functions.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-40)
 
@@ -3672,6 +4078,13 @@ Initialization and cleanup apply to the driver as a whole. Version queries inspe
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Helper function to return the runtime string version of the library.
+
+  </details>
 
   **C implementation:** [mongoc-version-functions.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-62)
 

@@ -56,6 +56,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convenient wrapper for look: if you only have direction and if you don't
+  care what UP vector is then this might be useful to create view matrix
+
+  </details>
+
   **Implementation in header:** [view_lh_zo.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_lh_zo.h&lang=en#line-83)
 
   Source: [view_lh_zo.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_lh_zo.h#L69) · [view_lh_zo.h:83](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_lh_zo.h#L83)
@@ -75,6 +83,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_look_anyup_rh_no(input_eye input_dir)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convenient wrapper for look: if you only have direction and if you don't
+  care what UP vector is then this might be useful to create view matrix
+
+  </details>
 
   **Implementation in header:** [view_rh_no.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_rh_no.h&lang=en#line-83)
 
@@ -96,6 +112,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_look_anyup_rh_zo(input_eye input_dir)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convenient wrapper for look: if you only have direction and if you don't
+  care what UP vector is then this might be useful to create view matrix
+
+  </details>
+
   **Implementation in header:** [view_rh_zo.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_rh_zo.h&lang=en#line-83)
 
   Source: [view_rh_zo.h:69](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_rh_zo.h#L69) · [view_rh_zo.h:83](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_rh_zo.h#L83)
@@ -115,6 +139,17 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_look_lh_no(input_eye input_dir input_up)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convenient wrapper for lookat: if you only have direction not target self
+  then this might be useful. Because you need to get target from direction.
+
+  NOTE: The UP vector must not be parallel to the line of sight from
+  the eye point to the reference point
+
+  </details>
 
   **Implementation in header:** [view_lh_no.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_lh_no.h&lang=en#line-63)
 
@@ -136,6 +171,17 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_look_lh_zo(input_eye input_dir input_up)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convenient wrapper for lookat: if you only have direction not target self
+  then this might be useful. Because you need to get target from direction.
+
+  NOTE: The UP vector must not be parallel to the line of sight from
+  the eye point to the reference point
+
+  </details>
+
   **Implementation in header:** [view_lh_zo.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_lh_zo.h&lang=en#line-63)
 
   Source: [view_lh_zo.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_lh_zo.h#L45) · [view_lh_zo.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_lh_zo.h#L63)
@@ -155,6 +201,17 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_look_rh_no(input_eye input_dir input_up)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convenient wrapper for lookat: if you only have direction not target self
+  then this might be useful. Because you need to get target from direction.
+
+  NOTE: The UP vector must not be parallel to the line of sight from
+  the eye point to the reference point
+
+  </details>
 
   **Implementation in header:** [view_rh_no.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_rh_no.h&lang=en#line-63)
 
@@ -176,6 +233,17 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_look_rh_zo(input_eye input_dir input_up)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convenient wrapper for lookat: if you only have direction not target self
+  then this might be useful. Because you need to get target from direction.
+
+  NOTE: The UP vector must not be parallel to the line of sight from
+  the eye point to the reference point
+
+  </details>
+
   **Implementation in header:** [view_rh_zo.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_rh_zo.h&lang=en#line-63)
 
   Source: [view_rh_zo.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_rh_zo.h#L45) · [view_rh_zo.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_rh_zo.h#L63)
@@ -195,6 +263,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_lookat(input_eye input_center input_up)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: The UP vector must not be parallel to the line of sight from
+  the eye point to the reference point
+
+  </details>
 
   **Implementation in header:** [cam.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-359)
 
@@ -216,6 +292,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_lookat_lh_no(input_eye input_center input_up)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: The UP vector must not be parallel to the line of sight from
+  the eye point to the reference point
+
+  </details>
+
   **Implementation in header:** [view_lh_no.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_lh_no.h&lang=en#line-39)
 
   Source: [view_lh_no.h:24](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_lh_no.h#L24) · [view_lh_no.h:39](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_lh_no.h#L39)
@@ -235,6 +319,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_lookat_lh_zo(input_eye input_center input_up)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: The UP vector must not be parallel to the line of sight from
+  the eye point to the reference point
+
+  </details>
 
   **Implementation in header:** [view_lh_zo.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_lh_zo.h&lang=en#line-39)
 
@@ -256,6 +348,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_lookat_rh_no(input_eye input_center input_up)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: The UP vector must not be parallel to the line of sight from
+  the eye point to the reference point
+
+  </details>
+
   **Implementation in header:** [view_rh_no.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_rh_no.h&lang=en#line-39)
 
   Source: [view_rh_no.h:24](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_rh_no.h#L24) · [view_rh_no.h:39](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/view_rh_no.h#L39)
@@ -275,6 +375,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_lookat_rh_zo(input_eye input_center input_up)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: The UP vector must not be parallel to the line of sight from
+  the eye point to the reference point
+
+  </details>
 
   **Implementation in header:** [view_rh_zo.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fview_rh_zo.h&lang=en#line-39)
 
@@ -340,6 +448,13 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
+
   **Implementation in header:** [cam.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-151)
 
   Source: [cam.h:141](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L141) · [cam.h:151](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L151)
@@ -359,6 +474,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_ortho_aabb_lh_no(input_box)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
 
   **Implementation in header:** [ortho_lh_no.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=en#line-65)
 
@@ -380,6 +502,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_ortho_aabb_lh_zo(input_box)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
+
   **Implementation in header:** [ortho_lh_zo.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=en#line-65)
 
   Source: [ortho_lh_zo.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_lh_zo.h#L53) · [ortho_lh_zo.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_lh_zo.h#L65)
@@ -399,6 +528,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_ortho_aabb_p(input_box input_padding)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
 
   **Implementation in header:** [cam.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-174)
 
@@ -420,6 +556,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_ortho_aabb_p_lh_no(input_box input_padding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
+
   **Implementation in header:** [ortho_lh_no.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=en#line-88)
 
   Source: [ortho_lh_no.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_lh_no.h#L75) · [ortho_lh_no.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_lh_no.h#L88)
@@ -439,6 +582,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_ortho_aabb_p_lh_zo(input_box input_padding)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
 
   **Implementation in header:** [ortho_lh_zo.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=en#line-88)
 
@@ -460,6 +610,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_ortho_aabb_p_rh_no(input_box input_padding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
+
   **Implementation in header:** [ortho_rh_no.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=en#line-88)
 
   Source: [ortho_rh_no.h:75](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_rh_no.h#L75) · [ortho_rh_no.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_rh_no.h#L88)
@@ -479,6 +636,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_ortho_aabb_p_rh_zo(input_box input_padding)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
 
   **Implementation in header:** [ortho_rh_zo.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=en#line-88)
 
@@ -500,6 +664,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_ortho_aabb_pz(input_box input_padding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
+
   **Implementation in header:** [cam.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-197)
 
   Source: [cam.h:186](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L186) · [cam.h:197](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L197)
@@ -519,6 +690,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_ortho_aabb_pz_lh_no(input_box input_padding)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
 
   **Implementation in header:** [ortho_lh_no.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=en#line-111)
 
@@ -540,6 +718,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_ortho_aabb_pz_lh_zo(input_box input_padding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
+
   **Implementation in header:** [ortho_lh_zo.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=en#line-111)
 
   Source: [ortho_lh_zo.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_lh_zo.h#L98) · [ortho_lh_zo.h:111](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_lh_zo.h#L111)
@@ -559,6 +744,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_ortho_aabb_pz_rh_no(input_box input_padding)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
 
   **Implementation in header:** [ortho_rh_no.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=en#line-111)
 
@@ -580,6 +772,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_ortho_aabb_pz_rh_zo(input_box input_padding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
+
   **Implementation in header:** [ortho_rh_zo.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=en#line-111)
 
   Source: [ortho_rh_zo.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_rh_zo.h#L98) · [ortho_rh_zo.h:111](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_rh_zo.h#L111)
@@ -600,6 +799,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_ortho_aabb_rh_no(input_box)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
+
   **Implementation in header:** [ortho_rh_no.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=en#line-65)
 
   Source: [ortho_rh_no.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_rh_no.h#L53) · [ortho_rh_no.h:65](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/ortho_rh_no.h#L65)
@@ -619,6 +825,13 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_ortho_aabb_rh_zo(input_box)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bounding box (AABB) must be in view space
+
+  </details>
 
   **Implementation in header:** [ortho_rh_zo.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=en#line-65)
 
@@ -1647,6 +1860,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_persp_fovy(input_proj)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  if you need to degrees, use glm_deg to convert it or use this:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
+
   **Implementation in header:** [cam.h:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-594)
 
   Source: [cam.h:584](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L584) · [cam.h:594](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L594)
@@ -1664,6 +1885,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_persp_fovy_lh_no(input_proj)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  if you need to degrees, use glm_deg to convert it or use this:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
 
   **Implementation in header:** [persp_lh_no.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-278)
 
@@ -1683,6 +1912,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_persp_fovy_lh_zo(input_proj)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  if you need to degrees, use glm_deg to convert it or use this:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
+
   **Implementation in header:** [persp_lh_zo.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-278)
 
   Source: [persp_lh_zo.h:266](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_zo.h#L266) · [persp_lh_zo.h:278](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_zo.h#L278)
@@ -1701,6 +1938,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_persp_fovy_rh_no(input_proj)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  if you need to degrees, use glm_deg to convert it or use this:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
+
   **Implementation in header:** [persp_rh_no.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-278)
 
   Source: [persp_rh_no.h:266](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_no.h#L266) · [persp_rh_no.h:278](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_no.h#L278)
@@ -1718,6 +1963,14 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_persp_fovy_rh_zo(input_proj)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  if you need to degrees, use glm_deg to convert it or use this:
+  fovy_deg = glm_deg(glm_persp_fovy(projMatrix))
+
+  </details>
 
   **Implementation in header:** [persp_rh_zo.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-278)
 
@@ -1862,6 +2115,17 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_persp_move_far(input_proj input_deltaFar)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glm_persp_move_far(prooj.raw, deltaFar) to avoid create new mat4
+  each time
+
+  this function does not guarantee far >= near, be aware of that!
+
+  </details>
+
   **Implementation in header:** [cam.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-287)
 
   Source: [cam.h:273](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L273) · [cam.h:287](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L287)
@@ -1879,6 +2143,17 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_persp_move_far_lh_no(input_proj input_deltaFar)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glms_persp_move_far_lh_no(prooj.raw, deltaFar) to avoid create new mat4
+  each time
+
+  this function does not guarantee far >= near, be aware of that!
+
+  </details>
 
   **Implementation in header:** [persp_lh_no.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-102)
 
@@ -1898,6 +2173,17 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_persp_move_far_lh_zo(input_proj input_deltaFar)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glms_persp_move_far_lh_zo(prooj.raw, deltaFar) to avoid create new mat4
+  each time
+
+  this function does not guarantee far >= near, be aware of that!
+
+  </details>
+
   **Implementation in header:** [persp_lh_zo.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-102)
 
   Source: [persp_lh_zo.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_zo.h#L86) · [persp_lh_zo.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_zo.h#L102)
@@ -1916,6 +2202,17 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_persp_move_far_rh_no(input_proj input_deltaFar)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glms_persp_move_far_rh_no(prooj.raw, deltaFar) to avoid create new mat4
+  each time
+  s
+  this function does not guarantee far >= near, be aware of that!
+
+  </details>
+
   **Implementation in header:** [persp_rh_no.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-102)
 
   Source: [persp_rh_no.h:86](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_no.h#L86) · [persp_rh_no.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_no.h#L102)
@@ -1933,6 +2230,17 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_persp_move_far_rh_zo(input_proj input_deltaFar)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glms_persp_move_far_rh_zo(prooj.raw, deltaFar) to avoid create new mat4
+  each time
+
+  this function does not guarantee far >= near, be aware of that!
+
+  </details>
 
   **Implementation in header:** [persp_rh_zo.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-102)
 
@@ -2128,6 +2436,15 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glms_perspective_resize(proj.raw, aspect) to avoid create new mat4
+  each time
+
+  </details>
+
   **Implementation in header:** [cam.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-334)
 
   Source: [cam.h:320](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L320) · [cam.h:334](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/cam.h#L334)
@@ -2145,6 +2462,15 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_perspective_resize_lh_no(input_proj input_aspect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glm_perspective_resize_lh_no(proj.raw, aspect) to avoid create new mat4
+  each time
+
+  </details>
 
   **Implementation in header:** [persp_lh_no.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-140)
 
@@ -2164,6 +2490,15 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_perspective_resize_lh_zo(input_proj input_aspect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glms_perspective_resize_lh_zo(proj.raw, aspect) to avoid create new mat4
+  each time
+
+  </details>
+
   **Implementation in header:** [persp_lh_zo.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-140)
 
   Source: [persp_lh_zo.h:125](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_zo.h#L125) · [persp_lh_zo.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_lh_zo.h#L140)
@@ -2182,6 +2517,15 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_perspective_resize_rh_no(input_proj input_aspect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glm_perspective_resize_rh_no(proj.raw, aspect) to avoid create new mat4
+  each time
+
+  </details>
+
   **Implementation in header:** [persp_rh_no.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-140)
 
   Source: [persp_rh_no.h:125](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_no.h#L125) · [persp_rh_no.h:140](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/persp_rh_no.h#L140)
@@ -2199,6 +2543,15 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_perspective_resize_rh_zo(input_proj input_aspect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: if you dodn't want to create new matrix then use array api on struct.raw
+  like glm_perspective_resize_rh_zo(proj.raw, aspect) to avoid create new mat4
+  each time
+
+  </details>
 
   **Implementation in header:** [persp_rh_zo.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-140)
 
@@ -2269,6 +2622,18 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_project(input_pos input_m input_vp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+
+  or in struct api:
+  MVP = mat4_mul(mat4_mul(proj, view), model)
+
+  </details>
+
   **Implementation in header:** [project.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-115)
 
   Source: [project.h:98](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/project.h#L98) · [project.h:115](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/project.h#L115)
@@ -2288,6 +2653,15 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_project_no(input_pos input_m input_vp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+
+  </details>
 
   **Implementation in header:** [project_no.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fproject_no.h&lang=en#line-74)
 
@@ -2321,6 +2695,18 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+
+  or in struct api:
+  MVP = mat4_mul(mat4_mul(proj, view), model)
+
+  </details>
+
   **Implementation in header:** [project.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-138)
 
   Source: [project.h:121](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/project.h#L121) · [project.h:138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/project.h#L138)
@@ -2340,6 +2726,15 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_project_z_no(input_v input_m)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+
+  </details>
 
   **Implementation in header:** [project_no.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fproject_no.h&lang=en#line-94)
 
@@ -2361,6 +2756,15 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_project_z_zo(input_v input_m)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+
+  </details>
+
   **Implementation in header:** [project_zo.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fproject_zo.h&lang=en#line-94)
 
   Source: [project_zo.h:80](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/project_zo.h#L80) · [project_zo.h:94](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/project_zo.h#L94)
@@ -2380,6 +2784,15 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_project_zo(input_pos input_m input_vp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Computing MVP:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+
+  </details>
 
   **Implementation in header:** [project_zo.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fproject_zo.h&lang=en#line-74)
 
@@ -2401,6 +2814,29 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_unproject(input_pos input_m input_vp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is same as glm_unprojecti except this function get inverse matrix for
+  you.
+
+  [1] space:
+  1- if m = proj:     View Space
+  2- if m = viewProj: World Space
+  3- if m = MVP:      Object Space
+
+  You probably want to map the coordinates into object space
+  so use MVP as m
+
+  Computing viewProj and MVP:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+
+  or in struct api:
+  MVP = mat4_mul(mat4_mul(proj, view), model)
+
+  </details>
+
   **Implementation in header:** [project.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-92)
 
   Source: [project.h:63](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/project.h#L63) · [project.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/project.h#L92)
@@ -2420,6 +2856,28 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_unprojecti(input_pos input_invMat input_vp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  if you don't have ( and don't want to have ) an inverse matrix then use
+  glm_unproject version. You may use existing inverse of matrix in somewhere
+  else, this is why glm_unprojecti exists to save save inversion cost
+
+  [1] space:
+  1- if m = invProj:     View Space
+  2- if m = invViewProj: World Space
+  3- if m = invMVP:      Object Space
+
+  You probably want to map the coordinates into object space
+  so use invMVP as m
+
+  Computing viewProj:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+  glm_mat4_inv(viewProj, invMVP);
+
+  </details>
 
   **Implementation in header:** [project.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fproject.h&lang=en#line-57)
 
@@ -2441,6 +2899,28 @@ View and projection matrices and conversion between screen and spatial coordinat
   math\linear\cglm\glms_unprojecti_no(input_pos input_invMat input_vp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  if you don't have ( and don't want to have ) an inverse matrix then use
+  glm_unproject version. You may use existing inverse of matrix in somewhere
+  else, this is why glm_unprojecti exists to save save inversion cost
+
+  [1] space:
+  1- if m = invProj:     View Space
+  2- if m = invViewProj: World Space
+  3- if m = invMVP:      Object Space
+
+  You probably want to map the coordinates into object space
+  so use invMVP as m
+
+  Computing viewProj:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+  glm_mat4_inv(viewProj, invMVP);
+
+  </details>
+
   **Implementation in header:** [project_no.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fproject_no.h&lang=en#line-53)
 
   Source: [project_no.h:24](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/project_no.h#L24) · [project_no.h:53](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/clipspace/project_no.h#L53)
@@ -2460,6 +2940,28 @@ View and projection matrices and conversion between screen and spatial coordinat
   ```lm2
   math\linear\cglm\glms_unprojecti_zo(input_pos input_invMat input_vp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  if you don't have ( and don't want to have ) an inverse matrix then use
+  glm_unproject version. You may use existing inverse of matrix in somewhere
+  else, this is why glm_unprojecti exists to save save inversion cost
+
+  [1] space:
+  1- if m = invProj:     View Space
+  2- if m = invViewProj: World Space
+  3- if m = invMVP:      Object Space
+
+  You probably want to map the coordinates into object space
+  so use invMVP as m
+
+  Computing viewProj:
+  glm_mat4_mul(proj, view, viewProj);
+  glm_mat4_mul(viewProj, model, MVP);
+  glm_mat4_inv(viewProj, invMVP);
+
+  </details>
 
   **Implementation in header:** [project_zo.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fproject_zo.h&lang=en#line-53)
 

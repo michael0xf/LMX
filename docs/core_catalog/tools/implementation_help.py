@@ -263,5 +263,9 @@ def render_links(record, language="en", compact=False):
         for (path, line), proof in sorted(bodies.items()):
             label = ("тело макроса: " if ru else "macro body: ") + PurePosixPath(path).name + ":" + str(line)
             links.append("[" + label + "](" + source_viewer_url(path, line, document, language) + ")")
-        lines.append("**" + title + ":** " + " · ".join(links))
+        if len(links) > 4:
+            lines.append("<details>\n<summary>" + title + " (" + str(len(links)) + ")</summary>\n\n" +
+                         "\n".join("- " + link for link in links) + "\n\n</details>")
+        else:
+            lines.append("**" + title + ":** " + " · ".join(links))
     return "\n\n".join(lines)

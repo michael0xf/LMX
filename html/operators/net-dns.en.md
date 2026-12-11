@@ -198,6 +198,13 @@ The following methods operate on the selected family’s state and data.
   net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Search for a DNS record. Wrapper around ares_search_int().
+
+  </details>
+
   **C implementation:** [ares_search.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=en#line-478)
 
   Source: [ares_search.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L477) · [ares.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L871)
@@ -291,6 +298,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this will invalidate the name pointer returned from
+  ares_dns_record_query_get().
+
+  </details>
 
   **C implementation:** [ares_dns_record.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-283)
 
@@ -2125,6 +2140,13 @@ The following methods operate on the selected family’s state and data.
   net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Must not be holding a channel lock already, public function only
+
+  </details>
+
   **C implementation:** [ares_threads.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=en#line-551)
 
   Source: [ares_threads.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/util/ares_threads.c#L550) · [ares.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1211)
@@ -2697,6 +2719,13 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  We'll go ahead and honor ports anyhow
+
+  </details>
 
   **C implementation:** [ares_update_servers.c:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1348)
 

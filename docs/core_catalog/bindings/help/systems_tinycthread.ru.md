@@ -35,6 +35,8 @@ SameThread:
 <a id="method-capi_29328a620c741055"></a>
 ## `cnd_broadcast`
 
+Передача условной переменной. Разблокирует все thread, заблокированные для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ SameThread:
 ```c
 int cnd_broadcast ( cnd_t * cond )
 ```
-
-Передача условной переменной. Разблокирует все thread, заблокированные для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
@@ -67,6 +67,8 @@ os\thread\tinycthread\cnd_broadcast(input_cond)
 <a id="method-capi_d840eefd9d5ec224"></a>
 ## `cnd_destroy`
 
+Освободите все ресурсы, используемые данной условной переменной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -76,8 +78,6 @@ os\thread\tinycthread\cnd_broadcast(input_cond)
 ```c
 void cnd_destroy ( cnd_t * cond )
 ```
-
-Освободите все ресурсы, используемые данной условной переменной.
 
 **Нативный результат:** `void`.
 
@@ -97,6 +97,8 @@ os\thread\tinycthread\cnd_destroy(input_cond)
 <a id="method-capi_2276719ae21a476a"></a>
 ## `cnd_init`
 
+Создайте object переменной условия.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -108,8 +110,6 @@ os\thread\tinycthread\cnd_destroy(input_cond)
 ```c
 int cnd_init ( cnd_t * cond )
 ```
-
-Создайте object переменной условия.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
@@ -129,6 +129,8 @@ os\thread\tinycthread\cnd_init(input_cond)
 <a id="method-capi_f98b5b27791c87b1"></a>
 ## `cnd_signal`
 
+Подайте сигнал об условной переменной. Разблокирует один из thread, заблокированных для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -140,8 +142,6 @@ os\thread\tinycthread\cnd_init(input_cond)
 ```c
 int cnd_signal ( cnd_t * cond )
 ```
-
-Подайте сигнал об условной переменной. Разблокирует один из thread, заблокированных для данной условной переменной во время вызова. Если во время вызова ни один thread не заблокирован для условной переменной, function ничего не делает и возвращает успех.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
@@ -161,6 +161,8 @@ os\thread\tinycthread\cnd_signal(input_cond)
 <a id="method-capi_6cd86149e05ecfa6"></a>
 ## `cnd_timedwait`
 
+Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast, или до истечения указанного времени. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом. thrd_error, если запрос не может быть удовлетворен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -174,8 +176,6 @@ os\thread\tinycthread\cnd_signal(input_cond)
 ```c
 int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
 ```
-
-Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast, или до истечения указанного времени. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом. thrd_error, если запрос не может быть удовлетворен.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_timeout`, если время, указанное в вызове, было достигнуто без получения запрошенного ресурса, или
 
@@ -195,6 +195,8 @@ os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
 <a id="method-capi_7940997da910fc59"></a>
 ## `cnd_wait`
 
+Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -207,8 +209,6 @@ os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
 ```c
 int cnd_wait ( cnd_t * cond , mtx_t * mtx )
 ```
-
-Подождите, пока условная переменная не станет сигнализированной. function атомарно разблокирует данный mutex и пытается заблокировать его до тех пор, пока данная условная переменная не будет сигнализирована вызовом cnd_signal или cnd_broadcast. Когда вызывающий thread разблокируется, он блокирует mutex перед возвратом.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
@@ -228,6 +228,8 @@ os\thread\tinycthread\cnd_wait(input_cond input_mtx)
 <a id="method-capi_119d50abe17cb7d6"></a>
 ## `mtx_destroy`
 
+Освободите все ресурсы, используемые данным mutex.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -237,8 +239,6 @@ os\thread\tinycthread\cnd_wait(input_cond input_mtx)
 ```c
 void mtx_destroy ( mtx_t * mtx )
 ```
-
-Освободите все ресурсы, используемые данным mutex.
 
 **Нативный результат:** `void`.
 
@@ -258,6 +258,8 @@ os\thread\tinycthread\mtx_destroy(input_mtx)
 <a id="method-capi_c9ec46b33ddf0e4d"></a>
 ## `mtx_init`
 
+Создайте object-mutex. `mtx_plain` для простого нерекурсивного mutex `mtx_timed` для нерекурсивного mutex, поддерживающего timeout `mtx_try` для нерекурсивного mutex, поддерживающего проверку и возврат `mtx_plain` | `mtx_recursive` ( (то же, что `mtx_plain`, но рекурсивно) `mtx_timed` | `mtx_recursive` (то же, что `mtx_timed`, но рекурсивно) `mtx_try` | `mtx_recursive` ( то же, что `mtx_try`, но рекурсивно)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -271,10 +273,6 @@ os\thread\tinycthread\mtx_destroy(input_mtx)
 int mtx_init ( mtx_t * mtx , int type )
 ```
 
-Создайте object-mutex. `mtx_plain` для простого нерекурсивного mutex `mtx_timed` для нерекурсивного mutex, поддерживающего timeout `mtx_try` для нерекурсивного mutex, поддерживающего проверку и возврат `mtx_plain` | `mtx_recursive` ( (то же, что `mtx_plain`, но рекурсивно) `mtx_timed` | `mtx_recursive` (то же, что `mtx_timed`, но рекурсивно) `mtx_try` | `mtx_recursive` ( то же, что `mtx_try`, но рекурсивно)
-
-Стандартные, полезные определения
-
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
 **Форма вызова [`mtx_init`](../os.lm2#L13096):**
@@ -282,6 +280,13 @@ int mtx_init ( mtx_t * mtx , int type )
 ```lm2
 os\thread\tinycthread\mtx_init(input_mtx input_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Стандартные, полезные определения
+
+</details>
 
 **Реализация C:** [tinycthread.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-50)
 
@@ -292,6 +297,8 @@ os\thread\tinycthread\mtx_init(input_mtx input_type)
 
 <a id="method-capi_f53e11efe3b3d51e"></a>
 ## `mtx_lock`
+
+Заблокируйте данный mutex. Блокируется до тех пор, пока данный mutex не будет заблокирован. Если mutex нерекурсивный и вызывающий thread уже заблокировал mutex, этот вызов будет заблокирован навсегда.
 
 ### Аргументы
 
@@ -304,8 +311,6 @@ os\thread\tinycthread\mtx_init(input_mtx input_type)
 ```c
 int mtx_lock ( mtx_t * mtx )
 ```
-
-Заблокируйте данный mutex. Блокируется до тех пор, пока данный mutex не будет заблокирован. Если mutex нерекурсивный и вызывающий thread уже заблокировал mutex, этот вызов будет заблокирован навсегда.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
@@ -325,6 +330,8 @@ os\thread\tinycthread\mtx_lock(input_mtx)
 <a id="method-capi_f2a12ebae9124e1f"></a>
 ## `mtx_timedlock`
 
+не YET IMPLEMENTED.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -337,8 +344,6 @@ os\thread\tinycthread\mtx_lock(input_mtx)
 ```c
 int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
 ```
-
-не YET IMPLEMENTED.
 
 **Нативный результат:** `int`.
 
@@ -358,6 +363,8 @@ os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
 <a id="method-capi_da17b18e1ba435d7"></a>
 ## `mtx_trylock`
 
+Попробуйте заблокировать данный mutex. Указанный mutex должен поддерживать проверку и возврат или timeout. Если mutex уже заблокирован, function возвращается без lock.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -369,8 +376,6 @@ os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
 ```c
 int mtx_trylock ( mtx_t * mtx )
 ```
-
-Попробуйте заблокировать данный mutex. Указанный mutex должен поддерживать проверку и возврат или timeout. Если mutex уже заблокирован, function возвращается без lock.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_busy`, если запрошенный ресурс уже используется, или `thrd_error`, если запрос не может быть обработан.
 
@@ -390,6 +395,8 @@ os\thread\tinycthread\mtx_trylock(input_mtx)
 <a id="method-capi_c4e904628b6bb302"></a>
 ## `mtx_unlock`
 
+Разблокируйте данный mutex.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -401,8 +408,6 @@ os\thread\tinycthread\mtx_trylock(input_mtx)
 ```c
 int mtx_unlock ( mtx_t * mtx )
 ```
-
-Разблокируйте данный mutex.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
@@ -422,6 +427,8 @@ os\thread\tinycthread\mtx_unlock(input_mtx)
 <a id="method-capi_2c3107e411f68857"></a>
 ## `thrd_create`
 
+Создайте новую тему.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -436,11 +443,7 @@ os\thread\tinycthread\mtx_unlock(input_mtx)
 int thrd_create ( thrd_t * thr , thrd_start_t func , void * arg )
 ```
 
-Создайте новую тему.
-
 **Результат:** `thrd_success` в случае успеха или `thrd_nomem`, если для запрошенного thread не удалось выделить memory, или `thrd_error`, если запрос не удалось выполнить.
-
-Примечание. Идентификатор thread может быть повторно использован для другого thread после того, как исходный thread завершился и был отсоединен или присоединен к другому thread.
 
 **Фрагмент исходного примера:**
 
@@ -468,6 +471,13 @@ int main()
 os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Идентификатор thread может быть повторно использован для другого thread после того, как исходный thread завершился и был отсоединен или присоединен к другому thread.
+
+</details>
+
 **Реализация C:** [tinycthread.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-355)
 
 Источник: [tinycthread.h:324](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L324) · [tinycthread.h:336](https://github.com/tinycthread/tinycthread/blob/8d1608be0e9b47d7d80c1ce28efa5608da5fd1b5/source/tinycthread.h#L336) · [hello.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/tinycthread/test/hello.c#L39)
@@ -478,6 +488,8 @@ os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
 <a id="method-capi_0fb1f069aa7ff255"></a>
 ## `thrd_current`
 
+Определите вызывающий thread.
+
 ### Аргументы
 
 Без аргументов.
@@ -487,8 +499,6 @@ os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
 ```c
 thrd_t thrd_current ( void )
 ```
-
-Определите вызывающий thread.
 
 **Результат:** Идентификатор вызывающего thread.
 
@@ -508,6 +518,8 @@ os\thread\tinycthread\thrd_current()
 <a id="method-capi_55d276627c6d821b"></a>
 ## `thrd_detach`
 
+не YET IMPLEMENTED.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -519,8 +531,6 @@ os\thread\tinycthread\thrd_current()
 ```c
 int thrd_detach ( thrd_t thr )
 ```
-
-не YET IMPLEMENTED.
 
 **Нативный результат:** `int`.
 
@@ -540,6 +550,8 @@ os\thread\tinycthread\thrd_detach(input_thr)
 <a id="method-capi_dd46ba538bf8ad27"></a>
 ## `thrd_equal`
 
+Сравните два идентификатора thread. function определяет, относятся ли два идентификатора thread к одному и тому же thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -552,8 +564,6 @@ os\thread\tinycthread\thrd_detach(input_thr)
 ```c
 int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
 ```
-
-Сравните два идентификатора thread. function определяет, относятся ли два идентификатора thread к одному и тому же thread.
 
 **Результат:** Ноль, если два идентификатора thread относятся к разным thread.
 В противном случае возвращается ненулевое значение.
@@ -574,6 +584,8 @@ os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
 <a id="method-capi_04aa9365a56af247"></a>
 ## `thrd_exit`
 
+Завершить выполнение вызывающего thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -583,8 +595,6 @@ os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
 ```c
 void thrd_exit ( int res )
 ```
-
-Завершить выполнение вызывающего thread.
 
 **Нативный результат:** `void`.
 
@@ -604,6 +614,8 @@ os\thread\tinycthread\thrd_exit(input_res)
 <a id="method-capi_2f84f25e3140cbce"></a>
 ## `thrd_join`
 
+Подождите, пока thread завершится. function объединяет данный thread с текущим thread, блокируя его до тех пор, пока другой thread не завершится.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -616,8 +628,6 @@ os\thread\tinycthread\thrd_exit(input_res)
 ```c
 int thrd_join ( thrd_t thr , int * res )
 ```
-
-Подождите, пока thread завершится. function объединяет данный thread с текущим thread, блокируя его до тех пор, пока другой thread не завершится.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 
@@ -654,6 +664,8 @@ os\thread\tinycthread\thrd_join(input_thr input_res)
 <a id="method-capi_eda223a0470adaa0"></a>
 ## `thrd_sleep`
 
+Усыпите вызывающий thread. Приостановить выполнение вызывающего thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -666,8 +678,6 @@ os\thread\tinycthread\thrd_join(input_thr input_res)
 ```c
 int thrd_sleep ( const struct timespec * time_point , struct timespec * remaining )
 ```
-
-Усыпите вызывающий thread. Приостановить выполнение вызывающего thread.
 
 **Результат:** 0 (ноль) при успешном переходе в режим сна или -1, если произошло прерывание.
 
@@ -699,6 +709,8 @@ int: matches observed = expected
 <a id="method-capi_79b424762d76bcdc"></a>
 ## `thrd_yield`
 
+Передать выполнение другому thread. Разрешить запуск других thread, даже если текущий thread обычно продолжает работать.
+
 ### Аргументы
 
 Без аргументов.
@@ -706,8 +718,6 @@ int: matches observed = expected
 ```c
 void thrd_yield ( void )
 ```
-
-Передать выполнение другому thread. Разрешить запуск других thread, даже если текущий thread обычно продолжает работать.
 
 **Нативный результат:** `void`.
 
@@ -727,6 +737,8 @@ os\thread\tinycthread\thrd_yield()
 <a id="method-capi_f5f067a9a75ec3c2"></a>
 ## `tss_create`
 
+Создайте storage для конкретного thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -740,17 +752,20 @@ os\thread\tinycthread\thrd_yield()
 int tss_create ( tss_t * key , tss_dtor_t dtor )
 ```
 
-Создайте storage для конкретного thread.
-
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
-
-Примечание. function деструктора не поддерживается в Windows. Если `dtor` не является NULL при вызове этой function в Windows, function завершится ошибкой и вернет `thrd_error`.
 
 **Форма вызова [`tss_create`](../os.lm2#L13140):**
 
 ```lm2
 os\thread\tinycthread\tss_create(input_key input_dtor)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. function деструктора не поддерживается в Windows. Если `dtor` не является NULL при вызове этой function в Windows, function завершится ошибкой и вернет `thrd_error`.
+
+</details>
 
 **Реализация C:** [tinycthread.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-515)
 
@@ -762,6 +777,8 @@ os\thread\tinycthread\tss_create(input_key input_dtor)
 <a id="method-capi_3dc0631076aa5509"></a>
 ## `tss_delete`
 
+Удалить storage, специфичное для thread. function освобождает любые ресурсы, используемые данным storage для конкретного thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -771,8 +788,6 @@ os\thread\tinycthread\tss_create(input_key input_dtor)
 ```c
 void tss_delete ( tss_t key )
 ```
-
-Удалить storage, специфичное для thread. function освобождает любые ресурсы, используемые данным storage для конкретного thread.
 
 **Нативный результат:** `void`.
 
@@ -792,6 +807,8 @@ os\thread\tinycthread\tss_delete(input_key)
 <a id="method-capi_93e89d85a219885b"></a>
 ## `tss_get`
 
+Получите значение для storage, специфичного для thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -803,8 +820,6 @@ os\thread\tinycthread\tss_delete(input_key)
 ```c
 void * tss_get ( tss_t key )
 ```
-
-Получите значение для storage, специфичного для thread.
 
 **Результат:** Значение текущего thread, хранящееся в заданном storage thread.
 
@@ -824,6 +839,8 @@ os\thread\tinycthread\tss_get(input_key)
 <a id="method-capi_1647d13164c4813b"></a>
 ## `tss_set`
 
+Установите значение для storage, специфичного для thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -836,8 +853,6 @@ os\thread\tinycthread\tss_get(input_key)
 ```c
 int tss_set ( tss_t key , void * val )
 ```
-
-Установите значение для storage, специфичного для thread.
 
 **Результат:** `thrd_success` в случае успеха или `thrd_error`, если запрос не может быть выполнен.
 

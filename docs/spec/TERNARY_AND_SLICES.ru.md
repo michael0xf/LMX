@@ -169,7 +169,7 @@ L2:
 | `nums[::0]` | `SequenceStep` |
 | `nums[-1]` | Недопустимый скалярный индекс; не последний элемент |
 
-[Полные примеры](examples/expression_slices/README.md) содержат исходники и ожидаемые результаты. [Проверки](validation/ternary_slices_reference_test.py) сравнивают 7371 сочетание длины/границ/шага с Python, а отдельно проверяют пропуски, эффекты, ленивость, идентичность ссылок, перекрытие назначения и разделение двоеточий. [Машиночитаемый отчёт](validation/ternary_slices_reference_report.json) не подменяет runtime-приёмку.
+[Полные примеры](examples/expression_slices/README.md) показывают пропуски границ, положительный и отрицательный шаг, ленивое вычисление и присваивание перекрывающихся срезов. Исходники сопровождаются ожидаемыми результатами; [проверки](validation/ternary_slices_reference_test.py) и [отчёт](validation/ternary_slices_reference_report.json) позволяют разобрать отдельные случаи.
 
 <a id="receiver-algorithms"></a>
 ## 8. Тела ресиверов и границы реализации

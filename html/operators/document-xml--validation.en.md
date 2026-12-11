@@ -129,6 +129,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start an xml DTD.
+
+  </details>
+
   **C implementation:** [xmlwriter.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2720)
 
   Source: [xmlwriter.c:2710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2710) · [xmlwriter.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L300)
@@ -148,6 +155,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start an xml DTD ATTLIST.
+
+  </details>
 
   **C implementation:** [xmlwriter.c:3259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3259)
 
@@ -169,6 +183,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start an xml DTD element.
+
+  </details>
+
   **C implementation:** [xmlwriter.c:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3032)
 
   Source: [xmlwriter.c:3024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3024) · [xmlwriter.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L339)
@@ -188,6 +209,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start an xml DTD ATTLIST.
+
+  </details>
 
   **C implementation:** [xmlwriter.c:3487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3487)
 
@@ -348,6 +376,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write a DTD entity.
+
+  </details>
 
   **C implementation:** [xmlwriter.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3956)
 
@@ -511,6 +546,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:3295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3295)
 
   Source: [parserInternals.c:3288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3288) · [parser.h:1936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1936)
@@ -531,6 +573,18 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Like #xmlValidateDocument but uses the parser context's error handler.
+
+  Option XML_PARSE_DTDLOAD should be enabled in the parser context
+  to make external entities work.
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [valid.c:6380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-6380)
 
   Source: [valid.c:6365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L6365) · [parser.h:1530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1530)
@@ -550,6 +604,15 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Like #xmlValidateDtd but uses the parser context's error handler.
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [valid.c:6118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-6118)
 
@@ -587,6 +650,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlIsBaseChar(input_ch)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlIsBaseChar_ch or #xmlIsBaseCharQ.
+
+  </details>
+
   **C implementation:** [chvalid.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=en#line-87)
 
   Source: [chvalid.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L80) · [chvalid.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L192)
@@ -604,6 +674,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlIsBlank(input_ch)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlIsBlank_ch or #xmlIsBlankQ.
+
+  </details>
 
   **C implementation:** [chvalid.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=en#line-99)
 
@@ -623,6 +700,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlIsChar(input_ch)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlIsChar_ch or #xmlIsCharQ.
+
+  </details>
+
   **C implementation:** [chvalid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=en#line-111)
 
   Source: [chvalid.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L104) · [chvalid.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L198)
@@ -640,6 +724,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlIsCombining(input_ch)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlIsCombiningQ.
+
+  </details>
 
   **C implementation:** [chvalid.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=en#line-123)
 
@@ -659,6 +750,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlIsDigit(input_ch)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlIsDigit_ch or #xmlIsDigitQ.
+
+  </details>
+
   **C implementation:** [chvalid.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=en#line-135)
 
   Source: [chvalid.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L128) · [chvalid.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L204)
@@ -676,6 +774,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlIsExtender(input_ch)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlIsExtender_ch or #xmlIsExtenderQ.
+
+  </details>
 
   **C implementation:** [chvalid.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=en#line-147)
 
@@ -716,6 +821,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlIsIdeographic(input_ch)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlIsIdeographicQ.
+
+  </details>
+
   **C implementation:** [chvalid.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=en#line-159)
 
   Source: [chvalid.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L152) · [chvalid.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L210)
@@ -737,6 +849,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlIsMixedElement(input_doc input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:3031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3031)
 
   Source: [valid.c:3018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3018) · [valid.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L374)
@@ -754,6 +873,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlIsPubidChar(input_ch)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlIsPubidChar_ch or #xmlIsPubidCharQ.
+
+  </details>
 
   **C implementation:** [chvalid.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=en#line-171)
 
@@ -775,6 +901,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use. This function will be removed from the
+  public API.
+
+  </details>
+
   **C implementation:** [valid.c:2658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2658)
 
   Source: [valid.c:2644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2644) · [valid.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L268)
@@ -795,6 +929,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlNewValidCtxt()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allocate a validation context structure.
+
+  </details>
 
   **C implementation:** [valid.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-664)
 
@@ -901,6 +1042,21 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  If the declared value is not CDATA, then the XML processor must further
+  process the normalized attribute value by discarding any leading and
+  trailing space (\#x20) characters, and by replacing sequences of space
+  (\#x20) characters by single space (\#x20) character.
+
+  Also  check VC: Standalone Document Declaration in P32, and update
+  `ctxt->valid` accordingly
+
+  </details>
+
   **C implementation:** [valid.c:3483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3483)
 
   Source: [valid.c:3459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3459) · [valid.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L307)
@@ -920,6 +1076,19 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  - [ VC: Attribute Default Legal ]
+  - [ VC: Enumeration ]
+  - [ VC: ID Attribute Default ]
+
+  The ID/IDREF uniqueness and matching are done separately.
+
+  </details>
 
   **C implementation:** [valid.c:3640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3640)
 
@@ -941,6 +1110,28 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidateAttributeValue(input_type input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [ VC: ID ]
+  Values of type ID must match the Name production....
+
+  [ VC: IDREF ]
+  Values of type IDREF must match the Name production, and values
+  of type IDREFS must match Names ...
+
+  [ VC: Entity Name ]
+  Values of type ENTITY must match the Name production, values
+  of type ENTITIES must match Names ...
+
+  [ VC: Name Token ]
+  Values of type NMTOKEN must match the Nmtoken production; values
+  of type NMTOKENS must match Nmtokens.
+
+  </details>
+
   **C implementation:** [valid.c:3334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3334)
 
   Source: [valid.c:3309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3309) · [valid.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L319)
@@ -960,6 +1151,18 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function can't report malloc or other failures.
+  Use #xmlCtxtValidateDocument.
+
+  Performs the all the checks described by the XML Rec,
+  i.e. validates the internal and external subset (if present)
+  and validates the document tree.
+
+  </details>
 
   **C implementation:** [valid.c:6361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-6361)
 
@@ -981,6 +1184,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  Performs the following checks described by the XML Rec:
+
+  - Check all the IDREF/IDREFS attributes definition for validity.
+
+  </details>
+
   **C implementation:** [valid.c:6004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-6004)
 
   Source: [valid.c:5988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5988) · [valid.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L363)
@@ -1001,6 +1215,15 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that the internal subset (if present) is de-coupled
+  (i.e. not used), which could cause problems if ID or IDREF
+  attributes are present.
+
+  </details>
+
   **C implementation:** [valid.c:6061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-6061)
 
   Source: [valid.c:6047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L6047) · [valid.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L327)
@@ -1020,6 +1243,20 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  Performs the following checks described by the XML Rec:
+
+  - check that ENTITY and ENTITIES type attributes default or
+  possible values matches one of the defined entities.
+  - check that NOTATION type attributes default or
+  possible values matches one of the defined notations.
+
+  </details>
 
   **C implementation:** [valid.c:6223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-6223)
 
@@ -1061,6 +1298,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  - [ VC: One ID per Element Type ]
+  - [ VC: No Duplicate Types ]
+  - [ VC: Unique Element Type Declaration ]
+
+  </details>
+
   **C implementation:** [valid.c:3768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3768)
 
   Source: [valid.c:3750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3750) · [valid.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L296)
@@ -1081,6 +1329,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidateNCName(input_value input_space)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check that a value conforms to the lexical space of NCName
+
+  </details>
 
   **C implementation:** [tree.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-355)
 
@@ -1196,6 +1451,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidateNmtokenValue(input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  [ VC: Name Token ]
+
+  </details>
+
   **C implementation:** [valid.c:3190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3190)
 
   Source: [valid.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3180) · [valid.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L415)
@@ -1215,6 +1477,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidateNmtokensValue(input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  [ VC: Name Token ]
+
+  </details>
 
   **C implementation:** [valid.c:3246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3246)
 
@@ -1252,6 +1521,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:2998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2998)
 
   Source: [valid.c:2985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2985) · [valid.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L367)
@@ -1271,6 +1547,24 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  - [ VC: Attribute Value Type ]
+  - [ VC: Fixed Attribute Default ]
+  - [ VC: Entity Name ]
+  - [ VC: Name Token ]
+  - [ VC: ID ]
+  - [ VC: IDREF ]
+  - [ VC: Entity Name ]
+  - [ VC: Notation Attributes ]
+
+  ID/IDREF uniqueness and matching are handled separately.
+
+  </details>
 
   **C implementation:** [valid.c:3895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3895)
 
@@ -1292,6 +1586,20 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  - [ VC: Element Valid ]
+  - [ VC: Required Attribute ]
+
+  Then calls #xmlValidateOneAttribute for each attribute present.
+
+  ID/IDREF checks are handled separately.
+
+  </details>
+
   **C implementation:** [valid.c:5457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-5457)
 
   Source: [valid.c:5436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5436) · [valid.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L343)
@@ -1311,6 +1619,24 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  - [ VC: Attribute Value Type ]
+  - [ VC: Fixed Attribute Default ]
+  - [ VC: Entity Name ]
+  - [ VC: Name Token ]
+  - [ VC: ID ]
+  - [ VC: IDREF ]
+  - [ VC: Entity Name ]
+  - [ VC: Notation Attributes ]
+
+  ID/IDREF uniqueness and matching are handled separately.
+
+  </details>
 
   **C implementation:** [valid.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-4066)
 
@@ -1348,6 +1674,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:5318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-5318)
 
   Source: [valid.c:5307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5307) · [valid.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L436)
@@ -1367,6 +1700,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [valid.c:5221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-5221)
 
@@ -1409,6 +1749,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  - [ VC: Root Element Type ]
+
+  It doesn't try to recurse or apply other checks to the element.
+
+  </details>
+
   **C implementation:** [valid.c:5747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-5747)
 
   Source: [valid.c:5730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5730) · [valid.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L292)
@@ -1436,6 +1787,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Register a new attribute declaration.
+
+  </details>
+
   **C implementation:** [valid.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1568)
 
   Source: [valid.c:1553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1553) · [valid.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L206)
@@ -1456,6 +1814,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  #xmlAddEntity offers better error handling.
+
+  </details>
+
   **C implementation:** [entities.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-347)
 
   Source: [entities.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L333) · [entities.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L120)
@@ -1475,6 +1840,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Register a new element declaration.
+
+  </details>
 
   **C implementation:** [valid.c:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1103)
 
@@ -1517,6 +1889,15 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlAddIDSafe(input_attr input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add an attribute to the docment's ID table.
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [valid.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2259)
 
   Source: [valid.c:2248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2248) · [valid.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L234)
@@ -1536,6 +1917,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Register a new notation declaration.
+
+  </details>
 
   **C implementation:** [valid.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1925)
 
@@ -1557,6 +1945,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Register a new ref declaration.
+
+  deprecated: Don't use. This function will be removed from the
+  public API.
+
+  </details>
+
   **C implementation:** [valid.c:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2544)
 
   Source: [valid.c:2531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2531) · [valid.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L256)
@@ -1576,6 +1974,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlCharInRange(input_val input_group)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Does a binary search of the range table to determine if char
+  is valid
+
+  </details>
 
   **C implementation:** [chvalid.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=en#line-32)
 
@@ -1597,6 +2003,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlCopyAttributeTable(input_table)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:1826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1826)
 
   Source: [valid.c:1817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1817) · [valid.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L219)
@@ -1616,6 +2029,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [valid.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-778)
 
@@ -1657,6 +2077,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlCopyElementContent(input_content)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-872)
 
   Source: [valid.c:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L862) · [valid.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L140)
@@ -1676,6 +2103,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlCopyElementTable(input_table)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [valid.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1339)
 
@@ -1710,6 +2144,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1459)
 
   Source: [valid.c:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1449) · [valid.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L204)
@@ -1729,6 +2170,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlCopyNotationTable(input_table)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [valid.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2066)
 
@@ -1751,6 +2199,15 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlCreateEnumeration(input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create and initialize an enumeration attribute node.
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1413)
 
   Source: [valid.c:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1403) · [valid.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L195)
@@ -1769,6 +2226,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:1727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1727)
 
@@ -1790,6 +2254,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Option XML_PARSE_DTDLOAD should be enabled in the parser context
+  to make external entities work.
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parser.c:11512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11512)
 
@@ -1827,6 +2301,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlSaveTree.
+
+  </details>
+
   **C implementation:** [valid.c:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1842)
 
   Source: [valid.c:1832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1832) · [valid.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L230)
@@ -1844,6 +2325,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [valid.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1878)
 
@@ -1863,6 +2351,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlSaveTree.
+
+  </details>
+
   **C implementation:** [valid.c:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1354)
 
   Source: [valid.c:1344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1344) · [valid.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L191)
@@ -1880,6 +2375,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlDumpElementTable(input_buf input_table)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [valid.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1390)
 
@@ -1899,6 +2401,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [valid.c:2081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2081)
 
   Source: [valid.c:2071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2071) · [valid.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L125)
@@ -1916,6 +2425,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlDumpNotationTable(input_buf input_table)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will dump the content of the notation table as an XML
+  DTD definition.
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [valid.c:2103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2103)
 
@@ -1935,6 +2454,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlFreeAttributeTable(input_table)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1762)
 
   Source: [valid.c:1754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1754) · [valid.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L222)
@@ -1952,6 +2478,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [valid.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-885)
 
@@ -1989,6 +2522,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlFreeElementContent(input_cur)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-940)
 
   Source: [valid.c:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L931) · [valid.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L143)
@@ -2007,6 +2547,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlFreeElementTable(input_table)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1284)
 
   Source: [valid.c:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1276) · [valid.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L183)
@@ -2024,6 +2571,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlFreeEnumeration(input_cur)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free an enumeration attribute node (recursive).
+
+  </details>
 
   **C implementation:** [valid.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-1438)
 
@@ -2061,6 +2615,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlFreeNotationTable(input_table)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2015)
 
   Source: [valid.c:2007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2007) · [valid.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L121)
@@ -2078,6 +2639,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlFreeRefTable(input_table)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use. This function will be removed from the
+  public API.
+
+  </details>
 
   **C implementation:** [valid.c:2640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2640)
 
@@ -2118,6 +2687,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: A NULL return value can also mean that a memory allocation failed.
+
+  </details>
 
   **C implementation:** [valid.c:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2794)
 
@@ -2239,6 +2815,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlGetRefs(input_doc input_ID)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use. This function will be removed from the
+  public API.
+
+  </details>
+
   **C implementation:** [valid.c:2759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2759)
 
   Source: [valid.c:2748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2748) · [valid.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L277)
@@ -2259,6 +2843,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlCtxtParseDtd.
+
+  </details>
 
   **C implementation:** [parser.c:11586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11586)
 
@@ -2281,6 +2872,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [valid.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-707)
 
   Source: [valid.c:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L695) · [valid.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L146)
@@ -2302,6 +2900,17 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a document is provided, it is an error if it already has an
+  external subset. If the document has no external subset, it
+  will be set to the created DTD.
+
+  To create an internal subset, use #xmlCreateIntSubset.
+
+  </details>
+
   **C implementation:** [tree.c:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-639)
 
   Source: [tree.c:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L622) · [tree.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L977)
@@ -2322,6 +2931,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlNewElementContent(input_name input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allocate an element content structure.
+  Deprecated in favor of #xmlNewDocElementContent
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [valid.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-764)
 
@@ -2361,6 +2980,24 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlParseNotationDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [82] NotationDecl ::= '<!NOTATION' S Name S (ExternalID |  PublicID)
+  S? '>'
+
+  Hence there is actually 3 choices:
+
+  'PUBLIC' S PubidLiteral
+  'PUBLIC' S PubidLiteral S SystemLiteral
+  'SYSTEM' S SystemLiteral
+
+  See the NOTE on #xmlParseExternalID.
+
+  </details>
+
   **C implementation:** [parser.c:5359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5359)
 
   Source: [parser.c:5339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5339) · [parserInternals.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L374)
@@ -2380,6 +3017,21 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlParseNotationType(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  Note: the leading 'NOTATION' S part has already being parsed...
+
+  [58] NotationType ::= 'NOTATION' S '(' S? Name (S? '|' S? Name)* S? ')'
+
+  [ VC: Notation Attributes ]
+  Values of this type must match one of the notation names included
+  in the declaration; all notation names in the declaration must be declared.
+
+  </details>
 
   **C implementation:** [parser.c:5748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5748)
 
@@ -2445,6 +3097,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlRemoveRef(input_doc input_attr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use. This function will be removed from the
+  public API.
+
+  </details>
+
   **C implementation:** [valid.c:2702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2702)
 
   Source: [valid.c:2691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2691) · [valid.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L273)
@@ -2483,6 +3143,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlCtxtParseDtd.
+
+  </details>
+
   **C implementation:** [parser.c:11634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11634)
 
   Source: [parser.c:11622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11622) · [parser.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1538)
@@ -2500,6 +3167,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [valid.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-973)
 
@@ -2557,6 +3231,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use xmlParserOption XML_PARSE_DTDVALID.
+
+  </details>
+
   **C implementation:** [globals.c:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-900)
 
   Source: [globals.c:892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L892) · [parser.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1441)
@@ -2577,6 +3258,13 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use xmlParserOption XML_PARSE_DTDLOAD.
+
+  </details>
+
   **C implementation:** [globals.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1018)
 
   Source: [globals.c:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L1010) · [parser.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1447)
@@ -2596,6 +3284,16 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  (Re)Build the automata associated to the content model of this
+  element
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [valid.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-597)
 
@@ -2639,6 +3337,26 @@ A DTD declares elements, attributes and entities. Validation compares a document
   document\xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns the list of authorized children to insert
+  within an existing tree while respecting the validity constraints
+  forced by the Dtd. The insertion point is defined using `prev` and
+  `next` in the following ways:
+  to insert before 'node': xmlValidGetValidElements(node->prev, node, ...
+  to insert next 'node': xmlValidGetValidElements(node, node->next, ...
+  to replace 'node': xmlValidGetValidElements(node->prev, node->next, ...
+  to prepend a child to 'node': xmlValidGetValidElements(NULL, node->childs,
+  to append a child to 'node': xmlValidGetValidElements(node->last, NULL, ...
+
+  pointers to the element names are inserted at the beginning of the array
+  and do not need to be freed.
+
+  deprecated: This feature will be removed.
+
+  </details>
+
   **C implementation:** [valid.c:6472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-6472)
 
   Source: [valid.c:6446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L6446) · [valid.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L404)
@@ -2659,6 +3377,18 @@ A DTD declares elements, attributes and entities. Validation compares a document
   ```lm2
   document\xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  If the declared value is not CDATA, then the XML processor must further
+  process the normalized attribute value by discarding any leading and
+  trailing space (\#x20) characters, and by replacing sequences of space
+  (\#x20) characters by single space (\#x20) character.
+
+  </details>
 
   **C implementation:** [valid.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3576)
 

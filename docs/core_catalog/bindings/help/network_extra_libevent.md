@@ -46,6 +46,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_4df48167934c523d"></a>
 ## `bufferevent_add_to_rate_limit_group`
 
+Add 'bev' to the list of bufferevents whose aggregate reading and writing is restricted by 'g'. If 'g' is NULL, remove 'bev' from its current group.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -59,14 +61,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 EVENT2_EXPORT_SYMBOL int bufferevent_add_to_rate_limit_group ( struct bufferevent * bev , struct bufferevent_rate_limit_group * g )
 ```
 
-Add 'bev' to the list of bufferevents whose aggregate reading and writing is restricted by 'g'. If 'g' is NULL, remove 'bev' from its current group.
-
-A bufferevent may belong to no more than one rate-limit group at a time.
-If 'bev' is already a member of a group, it will be removed from its old
-group before being added to 'g'.
-
-Return 0 on success and -1 on failure.
-
 **Native result:** `int`.
 
 **Call shape [`bufferevent_add_to_rate_limit_group`](../net.lm2#L12066):**
@@ -74,6 +68,17 @@ Return 0 on success and -1 on failure.
 ```lm2
 net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+A bufferevent may belong to no more than one rate-limit group at a time.
+If 'bev' is already a member of a group, it will be removed from its old
+group before being added to 'g'.
+
+Return 0 on success and -1 on failure.
+
+</details>
 
 **C implementation:** [bufferevent_ratelim.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-735)
 
@@ -84,6 +89,8 @@ Source: [bufferevent.h:869](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_63079a6cc73f92cf"></a>
 ## `bufferevent_base_set`
+
+Assign a bufferevent to a specific event_base.
 
 ### Arguments
 
@@ -98,21 +105,24 @@ Source: [bufferevent.h:869](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_base_set ( struct event_base * base , struct bufferevent * bufev )
 ```
 
-Assign a bufferevent to a specific event_base.
-
-NOTE that only socket bufferevents support this function.
-
-XXXX Should non-socket bufferevents support this?
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: bufferevent_new()
 
 **Call shape [`bufferevent_base_set`](../net.lm2#L13814):**
 
 ```lm2
 net\event\libevent\bufferevent_base_set(input_base input_bufev)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE that only socket bufferevents support this function.
+
+XXXX Should non-socket bufferevents support this?
+
+see: bufferevent_new()
+
+</details>
 
 **C implementation:** [bufferevent_sock.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-678)
 
@@ -123,6 +133,8 @@ Source: [bufferevent_sock.c:676](https://github.com/michael0xf/LMX/blob/43981fc2
 
 <a id="method-capi_231dd8c497b2bede"></a>
 ## `bufferevent_decref`
+
+Public interface to manually decrement the reference count of a bufferevent
 
 ### Arguments
 
@@ -136,12 +148,6 @@ Source: [bufferevent_sock.c:676](https://github.com/michael0xf/LMX/blob/43981fc2
 EVENT2_EXPORT_SYMBOL int bufferevent_decref ( struct bufferevent * bufev )
 ```
 
-Public interface to manually decrement the reference count of a bufferevent
-
-Warning: make sure you know what you're doing. This is mainly used in
-conjunction with bufferevent_incref(). This will free up all data associated
-with a bufferevent if the reference count hits 0.
-
 **Result:** 1 if the bufferevent was freed, otherwise 0 (still referenced)
 
 **Call shape [`bufferevent_decref`](../net.lm2#L15769):**
@@ -149,6 +155,15 @@ with a bufferevent if the reference count hits 0.
 ```lm2
 net\event\libevent\bufferevent_decref(input_bufev)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Warning: make sure you know what you're doing. This is mainly used in
+conjunction with bufferevent_incref(). This will free up all data associated
+with a bufferevent if the reference count hits 0.
+
+</details>
 
 **C implementation:** [bufferevent.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-799)
 
@@ -222,6 +237,8 @@ Source: [bufferevent.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_eb21bc36692ce9ad"></a>
 ## `bufferevent_disable`
 
+Disable a bufferevent.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -235,17 +252,20 @@ Source: [bufferevent.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_disable ( struct bufferevent * bufev , short event )
 ```
 
-Disable a bufferevent.
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: bufferevent_enable()
 
 **Call shape [`bufferevent_disable`](../net.lm2#L12138):**
 
 ```lm2
 net\event\libevent\bufferevent_disable(input_bufev input_event)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: bufferevent_enable()
+
+</details>
 
 **C implementation:** [bufferevent.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-573)
 
@@ -256,6 +276,8 @@ Source: [bufferevent.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_5235980c9a2d842b"></a>
 ## `bufferevent_enable`
+
+Enable a bufferevent.
 
 ### Arguments
 
@@ -270,17 +292,20 @@ Source: [bufferevent.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_enable ( struct bufferevent * bufev , short event )
 ```
 
-Enable a bufferevent.
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: bufferevent_disable()
 
 **Call shape [`bufferevent_enable`](../net.lm2#L12146):**
 
 ```lm2
 net\event\libevent\bufferevent_enable(input_bufev input_event)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: bufferevent_disable()
+
+</details>
 
 **C implementation:** [bufferevent.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-482)
 
@@ -291,6 +316,8 @@ Source: [bufferevent.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_9bead9ae0eb671e6"></a>
 ## `bufferevent_filter_new`
+
+Allocate a new filtering bufferevent on top of an existing bufferevent.
 
 ### Arguments
 
@@ -308,8 +335,6 @@ Source: [bufferevent.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_filter_new ( struct bufferevent * underlying , bufferevent_filter_cb input_filter , bufferevent_filter_cb output_filter , int options , void ( * free_context ) ( void * ) , void * ctx )
 ```
-
-Allocate a new filtering bufferevent on top of an existing bufferevent.
 
 **Native result:** `struct bufferevent *`.
 
@@ -329,6 +354,8 @@ Source: [bufferevent.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_d603913774b76fe3"></a>
 ## `bufferevent_flush`
 
+Triggers the bufferevent to produce more data if possible.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -342,8 +369,6 @@ Source: [bufferevent.h:707](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_flush ( struct bufferevent * bufev , short iotype , enum bufferevent_flush_mode mode )
 ```
-
-Triggers the bufferevent to produce more data if possible.
 
 **Result:** -1 on failure, 0 if no data was produces, 1 if data was produced
 
@@ -363,6 +388,8 @@ Source: [bufferevent.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_c775bc31b21defff"></a>
 ## `bufferevent_free`
 
+Deallocate the storage associated with a bufferevent structure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -373,11 +400,6 @@ Source: [bufferevent.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL void bufferevent_free ( struct bufferevent * bufev )
 ```
 
-Deallocate the storage associated with a bufferevent structure.
-
-If there is pending data to write on the bufferevent, it probably won't be
-flushed before the bufferevent is freed.
-
 **Native result:** `void`.
 
 **Call shape [`bufferevent_free`](../net.lm2#L15817):**
@@ -385,6 +407,14 @@ flushed before the bufferevent is freed.
 ```lm2
 net\event\libevent\bufferevent_free(input_bufev)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If there is pending data to write on the bufferevent, it probably won't be
+flushed before the bufferevent is freed.
+
+</details>
 
 **C implementation:** [bufferevent.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-806)
 
@@ -395,6 +425,8 @@ Source: [bufferevent.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_b0b92b2fa37a2319"></a>
 ## `bufferevent_get_base`
+
+Return the event_base used by a bufferevent
 
 ### Arguments
 
@@ -407,8 +439,6 @@ Source: [bufferevent.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * bufferevent_get_base ( struct bufferevent * bev )
 ```
-
-Return the event_base used by a bufferevent
 
 **Native result:** `struct event_base *`.
 
@@ -428,6 +458,8 @@ Source: [bufferevent.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_09ca7f1d93ba06fa"></a>
 ## `bufferevent_get_enabled`
 
+Return the events that are enabled on a given bufferevent.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -439,8 +471,6 @@ Source: [bufferevent.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL short bufferevent_get_enabled ( struct bufferevent * bufev )
 ```
-
-Return the events that are enabled on a given bufferevent.
 
 **Result:** A combination of EV_READ | EV_WRITE
 
@@ -460,6 +490,8 @@ Source: [bufferevent.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_145f0c07779ef50b"></a>
 ## `bufferevent_get_input`
 
+Returns the input buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -471,10 +503,6 @@ Source: [bufferevent.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_input ( struct bufferevent * bufev )
 ```
-
-Returns the input buffer.
-
-The user MUST NOT set the callback on this buffer.
 
 **Result:** the evbuffer object for the input buffer
 
@@ -496,6 +524,13 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The user MUST NOT set the callback on this buffer.
+
+</details>
+
 **C implementation:** [bufferevent.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-424)
 
 Source: [bufferevent.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L427) · [bufferevent.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L437)
@@ -505,6 +540,8 @@ Source: [bufferevent.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_9ad3412f6cb97319"></a>
 ## `bufferevent_get_max_single_read`
+
+Get the current size limit for single read operation.
 
 ### Arguments
 
@@ -517,8 +554,6 @@ Source: [bufferevent.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_read ( struct bufferevent * bev )
 ```
-
-Get the current size limit for single read operation.
 
 **Native result:** `ev_ssize_t`.
 
@@ -538,6 +573,8 @@ Source: [bufferevent.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_cc42169eb1ca6d58"></a>
 ## `bufferevent_get_max_single_write`
 
+Get the current size limit for single write operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -549,8 +586,6 @@ Source: [bufferevent.h:907](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_write ( struct bufferevent * bev )
 ```
-
-Get the current size limit for single write operation.
 
 **Native result:** `ev_ssize_t`.
 
@@ -630,6 +665,8 @@ Source: [bufferevent.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_6e5f080e43b1b99a"></a>
 ## `bufferevent_get_openssl_error`
 
+Return the most recent OpenSSL error reported on an SSL bufferevent.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -641,8 +678,6 @@ Source: [bufferevent.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL unsigned long bufferevent_get_openssl_error ( struct bufferevent * bev )
 ```
-
-Return the most recent OpenSSL error reported on an SSL bufferevent.
 
 **Native result:** `unsigned long`.
 
@@ -660,6 +695,8 @@ Source: [bufferevent_ssl.h:124](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_c8f682a6417e9807"></a>
 ## `bufferevent_get_output`
 
+Returns the output buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -672,13 +709,6 @@ Source: [bufferevent_ssl.h:124](https://github.com/michael0xf/LMX/blob/43981fc23
 EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_output ( struct bufferevent * bufev )
 ```
 
-Returns the output buffer.
-
-The user MUST NOT set the callback on this buffer.
-
-When filters are being used, the filters need to be manually
-triggered if the output buffer was manipulated.
-
 **Result:** the evbuffer object for the output buffer
 
 **Call shape [`bufferevent_get_output`](../net.lm2#L15787):**
@@ -686,6 +716,16 @@ triggered if the output buffer was manipulated.
 ```lm2
 net\event\libevent\bufferevent_get_output(input_bufev)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The user MUST NOT set the callback on this buffer.
+
+When filters are being used, the filters need to be manually
+triggered if the output buffer was manipulated.
+
+</details>
 
 **C implementation:** [bufferevent.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-430)
 
@@ -696,6 +736,8 @@ Source: [bufferevent.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_938ebc88556700c2"></a>
 ## `bufferevent_get_priority`
+
+Return the priority of a bufferevent.
 
 ### Arguments
 
@@ -709,10 +751,6 @@ Source: [bufferevent.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_get_priority ( const struct bufferevent * bufev )
 ```
 
-Return the priority of a bufferevent.
-
-Only supported for socket bufferevents
-
 **Native result:** `int`.
 
 **Call shape [`bufferevent_get_priority`](../net.lm2#L15378):**
@@ -720,6 +758,13 @@ Only supported for socket bufferevents
 ```lm2
 net\event\libevent\bufferevent_get_priority(input_bufev)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Only supported for socket bufferevents
+
+</details>
 
 **C implementation:** [bufferevent.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-442)
 
@@ -730,6 +775,8 @@ Source: [bufferevent.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_9dfc9d9b9482b5f5"></a>
 ## `bufferevent_get_read_limit`
+
+Mostly you don't want to use this function from inside libevent; bufferevent_get_read_max_() is more likely what you want
 
 ### Arguments
 
@@ -742,8 +789,6 @@ Source: [bufferevent.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_read_limit ( struct bufferevent * bev )
 ```
-
-Mostly you don't want to use this function from inside libevent; bufferevent_get_read_max_() is more likely what you want
 
 **Native result:** `ev_ssize_t`.
 
@@ -808,6 +853,8 @@ Source: [bufferevent.h:938](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_8c88fb34c150bcf1"></a>
 ## `bufferevent_get_underlying`
 
+Returns the underlying bufferevent associated with a bufferevent (if the bufferevent is a wrapper), or NULL if there is no underlying bufferevent.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -819,8 +866,6 @@ Source: [bufferevent.h:938](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_get_underlying ( struct bufferevent * bufev )
 ```
-
-Returns the underlying bufferevent associated with a bufferevent (if the bufferevent is a wrapper), or NULL if there is no underlying bufferevent.
 
 **Native result:** `struct bufferevent *`.
 
@@ -840,6 +885,8 @@ Source: [bufferevent.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_f8bf0b727d8709ac"></a>
 ## `bufferevent_get_write_limit`
 
+Mostly you don't want to use this function from inside libevent; bufferevent_get_write_max_() is more likely what you want
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -851,8 +898,6 @@ Source: [bufferevent.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_write_limit ( struct bufferevent * bev )
 ```
-
-Mostly you don't want to use this function from inside libevent; bufferevent_get_write_max_() is more likely what you want
 
 **Native result:** `ev_ssize_t`.
 
@@ -872,6 +917,8 @@ Source: [bufferevent_ratelim.c:835](https://github.com/michael0xf/LMX/blob/43981
 <a id="method-capi_ffccff559e52d5d3"></a>
 ## `bufferevent_getcb`
 
+Retrieves the callbacks for a bufferevent.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -886,17 +933,20 @@ Source: [bufferevent_ratelim.c:835](https://github.com/michael0xf/LMX/blob/43981
 EVENT2_EXPORT_SYMBOL void bufferevent_getcb ( struct bufferevent * bufev , bufferevent_data_cb * readcb_ptr , bufferevent_data_cb * writecb_ptr , bufferevent_event_cb * eventcb_ptr , void * * cbarg_ptr )
 ```
 
-Retrieves the callbacks for a bufferevent.
-
 **Native result:** `void`.
-
-see: buffervent_setcb()
 
 **Call shape [`bufferevent_getcb`](../net.lm2#L12021):**
 
 ```lm2
 net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: buffervent_setcb()
+
+</details>
 
 **C implementation:** [bufferevent.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-404)
 
@@ -907,6 +957,8 @@ Source: [bufferevent.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_3f7450a88cd6114f"></a>
 ## `bufferevent_getfd`
+
+Returns the file descriptor associated with a bufferevent, or -1 if no file descriptor is associated with the bufferevent.
 
 ### Arguments
 
@@ -919,8 +971,6 @@ Source: [bufferevent.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t bufferevent_getfd ( struct bufferevent * bufev )
 ```
-
-Returns the file descriptor associated with a bufferevent, or -1 if no file descriptor is associated with the bufferevent.
 
 **Native result:** `evutil_socket_t`.
 
@@ -940,6 +990,8 @@ Source: [bufferevent.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_abf062d82d39df6d"></a>
 ## `bufferevent_getwatermark`
 
+Retrieves the watermarks for read or write events. Returns non-zero if events contains not only EV_READ or EV_WRITE. Returns zero if events equal EV_READ or EV_WRITE
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -954,8 +1006,6 @@ Source: [bufferevent.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_getwatermark ( struct bufferevent * bufev , short events , size_t * lowmark , size_t * highmark )
 ```
-
-Retrieves the watermarks for read or write events. Returns non-zero if events contains not only EV_READ or EV_WRITE. Returns zero if events equal EV_READ or EV_WRITE
 
 **Native result:** `int`.
 
@@ -975,6 +1025,8 @@ Source: [bufferevent.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_c0ec99ec19cb6454"></a>
 ## `bufferevent_incref`
 
+Public interface to manually increase the reference count of a bufferevent this is useful in situations where a user may reference the bufferevent somewhere else (unknown to libevent)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -984,8 +1036,6 @@ Source: [bufferevent.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_incref ( struct bufferevent * bufev )
 ```
-
-Public interface to manually increase the reference count of a bufferevent this is useful in situations where a user may reference the bufferevent somewhere else (unknown to libevent)
 
 **Native result:** `void`.
 
@@ -1005,6 +1055,8 @@ Source: [bufferevent.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_f2aca39eb986df91"></a>
 ## `bufferevent_lock`
 
+Acquire the lock on a bufferevent. Has no effect if locking was not enabled with BEV_OPT_THREADSAFE.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1015,11 +1067,6 @@ Source: [bufferevent.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL void bufferevent_lock ( struct bufferevent * bufev )
 ```
 
-Acquire the lock on a bufferevent. Has no effect if locking was not enabled with BEV_OPT_THREADSAFE.
-
-For use by user programs only; internally, we should be calling
-either bufferevent_incref_and_lock_(), or BEV_LOCK.
-
 **Native result:** `void`.
 
 **Call shape [`bufferevent_lock`](../net.lm2#L15830):**
@@ -1027,6 +1074,14 @@ either bufferevent_incref_and_lock_(), or BEV_LOCK.
 ```lm2
 net\event\libevent\bufferevent_lock(input_bufev)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+For use by user programs only; internally, we should be calling
+either bufferevent_incref_and_lock_(), or BEV_LOCK.
+
+</details>
 
 **C implementation:** [bufferevent.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1027)
 
@@ -1037,6 +1092,8 @@ Source: [bufferevent.c:1024](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_b5c49ff44eb2cf5e"></a>
 ## `bufferevent_new`
+
+Create a new bufferevent for an fd.
 
 ### Arguments
 
@@ -1054,7 +1111,17 @@ Source: [bufferevent.c:1024](https://github.com/michael0xf/LMX/blob/43981fc237f5
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_new ( evutil_socket_t fd , evbuffercb readcb , evbuffercb writecb , everrorcb errorcb , void * cbarg )
 ```
 
-Create a new bufferevent for an fd.
+**Result:** a pointer to a newly allocated bufferevent struct, or NULL if an
+error occurred
+
+**Call shape [`bufferevent_new`](../net.lm2#L11425):**
+
+```lm2
+net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function is deprecated.  Use bufferevent_socket_new and
 bufferevent_set_callbacks instead.
@@ -1076,20 +1143,13 @@ default.
 If multiple bases are in use, bufferevent_base_set() must be called before
 enabling the bufferevent for the first time.
 
-**Result:** a pointer to a newly allocated bufferevent struct, or NULL if an
-error occurred
-
 deprecated: This function is deprecated because it uses the current
 event base, and as such can be error prone for multithreaded programs.
 Use bufferevent_socket_new() instead.
 
 see: bufferevent_base_set(), bufferevent_free()
 
-**Call shape [`bufferevent_new`](../net.lm2#L11425):**
-
-```lm2
-net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
-```
+</details>
 
 **C implementation:** [bufferevent_sock.c:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-559)
 
@@ -1100,6 +1160,8 @@ Source: [bufferevent_compat.h:36](https://github.com/michael0xf/LMX/blob/43981fc
 
 <a id="method-capi_b4b139712bbbdbb8"></a>
 ## `bufferevent_openssl_filter_new`
+
+Create a new SSL bufferevent to send its data over another bufferevent.
 
 ### Arguments
 
@@ -1117,8 +1179,6 @@ Source: [bufferevent_compat.h:36](https://github.com/michael0xf/LMX/blob/43981fc
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_filter_new ( struct event_base * base , struct bufferevent * underlying , struct ssl_st * ssl , enum bufferevent_ssl_state state , int options )
 ```
 
-Create a new SSL bufferevent to send its data over another bufferevent.
-
 **Result:** A new bufferevent on success, or NULL on failure
 
 **Call shape [`bufferevent_openssl_filter_new`](../net.lm2#L13835):**
@@ -1135,6 +1195,8 @@ Source: [bufferevent_ssl.h:56](https://github.com/michael0xf/LMX/blob/43981fc237
 <a id="method-capi_39a3f257e34dbd57"></a>
 ## `bufferevent_openssl_get_allow_dirty_shutdown`
 
+Control how to report dirty SSL shutdowns.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1147,7 +1209,16 @@ Source: [bufferevent_ssl.h:56](https://github.com/michael0xf/LMX/blob/43981fc237
 EVENT2_EXPORT_SYMBOL int bufferevent_openssl_get_allow_dirty_shutdown ( struct bufferevent * bev )
 ```
 
-Control how to report dirty SSL shutdowns.
+**Native result:** `int`.
+
+**Call shape [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L15697):**
+
+```lm2
+net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the peer (or the network, or an attacker) closes the TCP
 connection before closing the SSL channel, and the protocol is SSL >= v3,
@@ -1162,13 +1233,7 @@ BEV_EVENT_EOF, since SSL 2 and earlier cannot distinguish a secure
 connection close from a dirty one.  This is one reason (among many)
 not to use SSL 2.)
 
-**Native result:** `int`.
-
-**Call shape [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L15697):**
-
-```lm2
-net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
-```
+</details>
 
 Source: [bufferevent_ssl.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L93) · [bufferevent_ssl.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L110)
 
@@ -1177,6 +1242,8 @@ Source: [bufferevent_ssl.h:93](https://github.com/michael0xf/LMX/blob/43981fc237
 
 <a id="method-capi_cb8dd7f1d0e8c25e"></a>
 ## `bufferevent_openssl_get_ssl`
+
+Return the underlying openssl SSL * object for an SSL bufferevent.
 
 ### Arguments
 
@@ -1189,8 +1256,6 @@ Source: [bufferevent_ssl.h:93](https://github.com/michael0xf/LMX/blob/43981fc237
 ```c
 EVENT2_EXPORT_SYMBOL struct ssl_st * bufferevent_openssl_get_ssl ( struct bufferevent * bufev )
 ```
-
-Return the underlying openssl SSL * object for an SSL bufferevent.
 
 **Native result:** `struct ssl_st *`.
 
@@ -1235,6 +1300,8 @@ Source: [bufferevent_ssl.h:112](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_f7092a1ab731d29a"></a>
 ## `bufferevent_openssl_socket_new`
 
+Create a new SSL bufferevent to send its data over an SSL * on a socket.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1250,8 +1317,6 @@ Source: [bufferevent_ssl.h:112](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_socket_new ( struct event_base * base , evutil_socket_t fd , struct ssl_st * ssl , enum bufferevent_ssl_state state , int options )
 ```
-
-Create a new SSL bufferevent to send its data over an SSL * on a socket.
 
 **Result:** A new bufferevent on success, or NULL on failure.
 
@@ -1269,6 +1334,8 @@ Source: [bufferevent_ssl.h:75](https://github.com/michael0xf/LMX/blob/43981fc237
 <a id="method-capi_6736d7c14271b3c2"></a>
 ## `bufferevent_pair_get_partner`
 
+Given one bufferevent returned by bufferevent_pair_new(), returns the other one if it still exists. Otherwise returns NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1280,8 +1347,6 @@ Source: [bufferevent_ssl.h:75](https://github.com/michael0xf/LMX/blob/43981fc237
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_pair_get_partner ( struct bufferevent * bev )
 ```
-
-Given one bufferevent returned by bufferevent_pair_new(), returns the other one if it still exists. Otherwise returns NULL.
 
 **Native result:** `struct bufferevent *`.
 
@@ -1301,6 +1366,8 @@ Source: [bufferevent.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_d20dd404394b1e79"></a>
 ## `bufferevent_pair_new`
 
+Allocate a pair of linked bufferevents. The bufferevents behave as would two bufferevent_sock instances connected to opposite ends of a socketpair(), except that no internal socketpair is allocated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1314,8 +1381,6 @@ Source: [bufferevent.h:744](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_pair_new ( struct event_base * base , int options , struct bufferevent * pair [ 2 ] )
 ```
-
-Allocate a pair of linked bufferevents. The bufferevents behave as would two bufferevent_sock instances connected to opposite ends of a socketpair(), except that no internal socketpair is allocated.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -1335,6 +1400,8 @@ Source: [bufferevent.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_eeec07cfb0a8e9e3"></a>
 ## `bufferevent_priority_set`
 
+Assign a priority to a bufferevent.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1348,12 +1415,6 @@ Source: [bufferevent.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_priority_set ( struct bufferevent * bufev , int pri )
 ```
 
-Assign a priority to a bufferevent.
-
-Only supported for socket bufferevents.
-
-XXXX Should non-socket bufferevents support this?
-
 **Result:** 0 if successful, or -1 if an error occurred
 
 **Call shape [`bufferevent_priority_set`](../net.lm2#L11910):**
@@ -1361,6 +1422,15 @@ XXXX Should non-socket bufferevents support this?
 ```lm2
 net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Only supported for socket bufferevents.
+
+XXXX Should non-socket bufferevents support this?
+
+</details>
 
 **C implementation:** [bufferevent_sock.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-654)
 
@@ -1434,6 +1504,8 @@ Source: [bufferevent.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_d2ba573208e512e2"></a>
 ## `bufferevent_rate_limit_group_free`
 
+Free a rate-limiting group. The group must have no members when this function is called.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1443,8 +1515,6 @@ Source: [bufferevent.h:994](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent_rate_limit_group * )
 ```
-
-Free a rate-limiting group. The group must have no members when this function is called.
 
 **Native result:** `void`.
 
@@ -1464,6 +1534,8 @@ Source: [bufferevent.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_2988151a202248ce"></a>
 ## `bufferevent_rate_limit_group_get_read_limit`
 
+Mostly you don't want to use this function from inside libevent; bufferevent_get_read_max_() is more likely what you want
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1475,8 +1547,6 @@ Source: [bufferevent.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_read_limit ( struct bufferevent_rate_limit_group * )
 ```
-
-Mostly you don't want to use this function from inside libevent; bufferevent_get_read_max_() is more likely what you want
 
 **Native result:** `ev_ssize_t`.
 
@@ -1496,6 +1566,8 @@ Source: [bufferevent_ratelim.c:942](https://github.com/michael0xf/LMX/blob/43981
 <a id="method-capi_2d1d8f3645de34db"></a>
 ## `bufferevent_rate_limit_group_get_totals`
 
+Inspect the total bytes read/written on a group.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1508,12 +1580,6 @@ Source: [bufferevent_ratelim.c:942](https://github.com/michael0xf/LMX/blob/43981
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct bufferevent_rate_limit_group * grp , ev_uint64_t * total_read_out , ev_uint64_t * total_written_out )
 ```
 
-Inspect the total bytes read/written on a group.
-
-Set the variable pointed to by total_read_out to the total number of bytes
-ever read on grp, and the variable pointed to by total_written_out to the
-total number of bytes ever written on grp.
-
 **Native result:** `void`.
 
 **Call shape [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L11969):**
@@ -1521,6 +1587,15 @@ total number of bytes ever written on grp.
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set the variable pointed to by total_read_out to the total number of bytes
+ever read on grp, and the variable pointed to by total_written_out to the
+total number of bytes ever written on grp.
+
+</details>
 
 **C implementation:** [bufferevent_ratelim.c:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1065)
 
@@ -1531,6 +1606,8 @@ Source: [bufferevent.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_98dcb7b8fada4f17"></a>
 ## `bufferevent_rate_limit_group_get_write_limit`
+
+Mostly you don't want to use this function from inside libevent; bufferevent_get_write_max_() is more likely what you want.
 
 ### Arguments
 
@@ -1543,8 +1620,6 @@ Source: [bufferevent.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_write_limit ( struct bufferevent_rate_limit_group * )
 ```
-
-Mostly you don't want to use this function from inside libevent; bufferevent_get_write_max_() is more likely what you want.
 
 **Native result:** `ev_ssize_t`.
 
@@ -1564,6 +1639,8 @@ Source: [bufferevent_ratelim.c:955](https://github.com/michael0xf/LMX/blob/43981
 <a id="method-capi_9b173be54831dae7"></a>
 ## `bufferevent_rate_limit_group_new`
 
+Create a new rate-limit group for bufferevents. A rate-limit group constrains the maximum number of bytes sent and received, in toto, by all of its bufferevents.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1576,8 +1653,6 @@ Source: [bufferevent_ratelim.c:955](https://github.com/michael0xf/LMX/blob/43981
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent_rate_limit_group * bufferevent_rate_limit_group_new ( struct event_base * base , const struct ev_token_bucket_cfg * cfg )
 ```
-
-Create a new rate-limit group for bufferevents. A rate-limit group constrains the maximum number of bytes sent and received, in toto, by all of its bufferevents.
 
 **Native result:** `struct bufferevent_rate_limit_group *`.
 
@@ -1597,6 +1672,8 @@ Source: [bufferevent.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_9a7bf1a6e7778e83"></a>
 ## `bufferevent_rate_limit_group_reset_totals`
 
+Reset the total bytes read/written on a group.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1607,11 +1684,6 @@ Source: [bufferevent.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct bufferevent_rate_limit_group * grp )
 ```
 
-Reset the total bytes read/written on a group.
-
-Reset the number of bytes read or written on grp as given by
-bufferevent_rate_limit_group_reset_totals().
-
 **Native result:** `void`.
 
 **Call shape [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L15873):**
@@ -1619,6 +1691,14 @@ bufferevent_rate_limit_group_reset_totals().
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Reset the number of bytes read or written on grp as given by
+bufferevent_rate_limit_group_reset_totals().
+
+</details>
 
 **C implementation:** [bufferevent_ratelim.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1076)
 
@@ -1629,6 +1709,8 @@ Source: [bufferevent.h:1010](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_410138064b821df8"></a>
 ## `bufferevent_rate_limit_group_set_cfg`
+
+Change the rate-limiting settings for a given rate-limiting group.
 
 ### Arguments
 
@@ -1643,10 +1725,6 @@ Source: [bufferevent.h:1010](https://github.com/michael0xf/LMX/blob/43981fc237f5
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_cfg ( struct bufferevent_rate_limit_group * , const struct ev_token_bucket_cfg * )
 ```
 
-Change the rate-limiting settings for a given rate-limiting group.
-
-Return 0 on success, -1 on failure.
-
 **Native result:** `int`.
 
 **Call shape [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L11955):**
@@ -1654,6 +1732,13 @@ Return 0 on success, -1 on failure.
 ```lm2
 net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Return 0 on success, -1 on failure.
+
+</details>
 
 **C implementation:** [bufferevent_ratelim.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-672)
 
@@ -1664,6 +1749,8 @@ Source: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_9ac10ff53b989e93"></a>
 ## `bufferevent_rate_limit_group_set_min_share`
+
+Change the smallest quantum we're willing to allocate to any single bufferevent in a group for reading or writing at a time.
 
 ### Arguments
 
@@ -1678,7 +1765,16 @@ Source: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_min_share ( struct bufferevent_rate_limit_group * , size_t )
 ```
 
-Change the smallest quantum we're willing to allocate to any single bufferevent in a group for reading or writing at a time.
+**Native result:** `int`.
+
+**Call shape [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11983):**
+
+```lm2
+net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The rationale is that, because of TCP/IP protocol overheads and kernel
 behavior, if a rate-limiting group is so tight on bandwidth that you're
@@ -1692,13 +1788,7 @@ The default min-share is currently 64 bytes.
 
 Returns 0 on success, -1 on failure.
 
-**Native result:** `int`.
-
-**Call shape [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11983):**
-
-```lm2
-net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
-```
+</details>
 
 **C implementation:** [bufferevent_ratelim.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-703)
 
@@ -1709,6 +1799,8 @@ Source: [bufferevent.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_32316a48b363b8eb"></a>
 ## `bufferevent_read`
+
+Read data from a bufferevent buffer.
 
 ### Arguments
 
@@ -1724,10 +1816,6 @@ Source: [bufferevent.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL size_t bufferevent_read ( struct bufferevent * bufev , void * data , size_t size )
 ```
 
-Read data from a bufferevent buffer.
-
-The bufferevent_read() function is used to read data from the input buffer.
-
 **Result:** the amount of data read, in bytes.
 
 **Call shape [`bufferevent_read`](../net.lm2#L11999):**
@@ -1735,6 +1823,13 @@ The bufferevent_read() function is used to read data from the input buffer.
 ```lm2
 net\event\libevent\bufferevent_read(input_bufev input_data input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The bufferevent_read() function is used to read data from the input buffer.
+
+</details>
 
 **C implementation:** [bufferevent.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-470)
 
@@ -1745,6 +1840,8 @@ Source: [bufferevent.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_5065598a6f4c2f37"></a>
 ## `bufferevent_read_buffer`
+
+Read data from a bufferevent buffer into an evbuffer. This avoids memory copies.
 
 ### Arguments
 
@@ -1758,8 +1855,6 @@ Source: [bufferevent.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_read_buffer ( struct bufferevent * bufev , struct evbuffer * buf )
 ```
-
-Read data from a bufferevent buffer into an evbuffer. This avoids memory copies.
 
 **Result:** 0 if successful, or -1 if an error occurred.
 
@@ -1779,6 +1874,8 @@ Source: [bufferevent.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_6b6df8553b0a1abe"></a>
 ## `bufferevent_remove_from_rate_limit_group`
 
+Remove 'bev' from its current rate-limit group (if any).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1790,8 +1887,6 @@ Source: [bufferevent.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_remove_from_rate_limit_group ( struct bufferevent * bev )
 ```
-
-Remove 'bev' from its current rate-limit group (if any).
 
 **Native result:** `int`.
 
@@ -1811,6 +1906,8 @@ Source: [bufferevent.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_52506e8a1ad8b7a1"></a>
 ## `bufferevent_set_max_single_read`
 
+Set the size limit for single read operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1824,12 +1921,6 @@ Source: [bufferevent.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_read ( struct bufferevent * bev , size_t size )
 ```
 
-Set the size limit for single read operation.
-
-Set to 0 for a reasonable default.
-
-Return 0 on success and -1 on failure.
-
 **Native result:** `int`.
 
 **Call shape [`bufferevent_set_max_single_read`](../net.lm2#L12236):**
@@ -1837,6 +1928,15 @@ Return 0 on success and -1 on failure.
 ```lm2
 net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set to 0 for a reasonable default.
+
+Return 0 on success and -1 on failure.
+
+</details>
 
 **C implementation:** [bufferevent_ratelim.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-855)
 
@@ -1847,6 +1947,8 @@ Source: [bufferevent.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_30e01e461c606b03"></a>
 ## `bufferevent_set_max_single_write`
+
+Set the size limit for single write operation.
 
 ### Arguments
 
@@ -1861,12 +1963,6 @@ Source: [bufferevent.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_write ( struct bufferevent * bev , size_t size )
 ```
 
-Set the size limit for single write operation.
-
-Set to 0 for a reasonable default.
-
-Return 0 on success and -1 on failure.
-
 **Native result:** `int`.
 
 **Call shape [`bufferevent_set_max_single_write`](../net.lm2#L12243):**
@@ -1874,6 +1970,15 @@ Return 0 on success and -1 on failure.
 ```lm2
 net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set to 0 for a reasonable default.
+
+Return 0 on success and -1 on failure.
+
+</details>
 
 **C implementation:** [bufferevent_ratelim.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-869)
 
@@ -1884,6 +1989,8 @@ Source: [bufferevent.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_4cf86460fae63aa9"></a>
 ## `bufferevent_set_rate_limit`
+
+Set the rate-limit of a the bufferevent 'bev' to the one specified in 'cfg'. If 'cfg' is NULL, disable any per-bufferevent rate-limiting on 'bev'.
 
 ### Arguments
 
@@ -1898,14 +2005,6 @@ Source: [bufferevent.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_set_rate_limit ( struct bufferevent * bev , struct ev_token_bucket_cfg * cfg )
 ```
 
-Set the rate-limit of a the bufferevent 'bev' to the one specified in 'cfg'. If 'cfg' is NULL, disable any per-bufferevent rate-limiting on 'bev'.
-
-Note that only some bufferevent types currently respect rate-limiting.
-They are: socket-based bufferevents (normal and IOCP-based), and SSL-based
-bufferevents.
-
-Return 0 on success, -1 on failure.
-
 **Native result:** `int`.
 
 **Call shape [`bufferevent_set_rate_limit`](../net.lm2#L12080):**
@@ -1913,6 +2012,17 @@ Return 0 on success, -1 on failure.
 ```lm2
 net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that only some bufferevent types currently respect rate-limiting.
+They are: socket-based bufferevents (normal and IOCP-based), and SSL-based
+bufferevents.
+
+Return 0 on success, -1 on failure.
+
+</details>
 
 **C implementation:** [bufferevent_ratelim.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-560)
 
@@ -1923,6 +2033,8 @@ Source: [bufferevent.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_d86936f97c63cd68"></a>
 ## `bufferevent_set_timeouts`
+
+Set the read and write timeout for a bufferevent.
 
 ### Arguments
 
@@ -1938,7 +2050,16 @@ Source: [bufferevent.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_set_timeouts ( struct bufferevent * bufev , const struct timeval * timeout_read , const struct timeval * timeout_write )
 ```
 
-Set the read and write timeout for a bufferevent.
+**Native result:** `int`.
+
+**Call shape [`bufferevent_set_timeouts`](../net.lm2#L12052):**
+
+```lm2
+net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 A bufferevent's timeout will fire the first time that the indicated
 amount of time has elapsed since a successful read or write operation,
@@ -1959,13 +2080,7 @@ bufferevent's event callback is called with the
 BEV_EVENT_TIMEOUT|BEV_EVENT_READING or
 BEV_EVENT_TIMEOUT|BEV_EVENT_WRITING.
 
-**Native result:** `int`.
-
-**Call shape [`bufferevent_set_timeouts`](../net.lm2#L12052):**
-
-```lm2
-net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
-```
+</details>
 
 **C implementation:** [bufferevent.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-506)
 
@@ -1976,6 +2091,8 @@ Source: [bufferevent.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_e2ca9b661a28719e"></a>
 ## `bufferevent_setcb`
+
+Changes the callbacks for a bufferevent.
 
 ### Arguments
 
@@ -1991,17 +2108,20 @@ Source: [bufferevent.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL void bufferevent_setcb ( struct bufferevent * bufev , bufferevent_data_cb readcb , bufferevent_data_cb writecb , bufferevent_event_cb eventcb , void * cbarg )
 ```
 
-Changes the callbacks for a bufferevent.
-
 **Native result:** `void`.
-
-see: bufferevent_new()
 
 **Call shape [`bufferevent_setcb`](../net.lm2#L11817):**
 
 ```lm2
 net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: bufferevent_new()
+
+</details>
 
 **C implementation:** [bufferevent.c:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-389)
 
@@ -2012,6 +2132,8 @@ Source: [bufferevent.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_5075b5a423cec1ec"></a>
 ## `bufferevent_setfd`
+
+Changes the file descriptor on which the bufferevent operates. Not supported for all bufferevent types.
 
 ### Arguments
 
@@ -2025,8 +2147,6 @@ Source: [bufferevent.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_setfd ( struct bufferevent * bufev , evutil_socket_t fd )
 ```
-
-Changes the file descriptor on which the bufferevent operates. Not supported for all bufferevent types.
 
 **Native result:** `int`.
 
@@ -2046,6 +2166,8 @@ Source: [bufferevent.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_257869a5b452b88e"></a>
 ## `bufferevent_settimeout`
 
+Set the read and write timeout for a buffered event.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2058,10 +2180,6 @@ Source: [bufferevent.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL void bufferevent_settimeout ( struct bufferevent * bufev , int timeout_read , int timeout_write )
 ```
 
-Set the read and write timeout for a buffered event.
-
-Obsolete; use bufferevent_set_timeouts
-
 **Native result:** `void`.
 
 **Call shape [`bufferevent_settimeout`](../net.lm2#L11924):**
@@ -2069,6 +2187,13 @@ Obsolete; use bufferevent_set_timeouts
 ```lm2
 net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Obsolete; use bufferevent_set_timeouts
+
+</details>
 
 **C implementation:** [bufferevent.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-533)
 
@@ -2079,6 +2204,8 @@ Source: [bufferevent.c:531](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_8544342c0102e0ac"></a>
 ## `bufferevent_setwatermark`
+
+Sets the watermarks for read and write events.
 
 ### Arguments
 
@@ -2093,7 +2220,16 @@ Source: [bufferevent.c:531](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL void bufferevent_setwatermark ( struct bufferevent * bufev , short events , size_t lowmark , size_t highmark )
 ```
 
-Sets the watermarks for read and write events.
+**Native result:** `void`.
+
+**Call shape [`bufferevent_setwatermark`](../net.lm2#L12223):**
+
+```lm2
+net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 On input, a bufferevent does not invoke the user read callback unless
 there is at least low watermark data in the buffer.	If the read buffer
@@ -2109,13 +2245,7 @@ except when flushing.
 
 Sets the water marks
 
-**Native result:** `void`.
-
-**Call shape [`bufferevent_setwatermark`](../net.lm2#L12223):**
-
-```lm2
-net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
-```
+</details>
 
 **C implementation:** [bufferevent.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-594)
 
@@ -2126,6 +2256,8 @@ Source: [bufferevent.c:589](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_8e11c81fc875ce47"></a>
 ## `bufferevent_socket_connect`
+
+Launch a connect() attempt with a socket-based bufferevent.
 
 ### Arguments
 
@@ -2141,7 +2273,16 @@ Source: [bufferevent.c:589](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect ( struct bufferevent * , const struct sockaddr * , int )
 ```
 
-Launch a connect() attempt with a socket-based bufferevent.
+**Result:** 0 on success, -1 on failure.
+
+**Call shape [`bufferevent_socket_connect`](../net.lm2#L12037):**
+
+```lm2
+net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 When the connect succeeds, the eventcb will be invoked with
 BEV_EVENT_CONNECTED set.
@@ -2153,13 +2294,7 @@ If no address is provided, we assume that the socket is already connecting,
 and configure the bufferevent so that a BEV_EVENT_CONNECTED event will be
 yielded when it is done connecting.
 
-**Result:** 0 on success, -1 on failure.
-
-**Call shape [`bufferevent_socket_connect`](../net.lm2#L12037):**
-
-```lm2
-net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
-```
+</details>
 
 **C implementation:** [bufferevent_sock.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-384)
 
@@ -2170,6 +2305,8 @@ Source: [bufferevent.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_af1c99d06144c004"></a>
 ## `bufferevent_socket_connect_hostname`
+
+Resolve the hostname 'hostname' and connect to it as with bufferevent_socket_connect().
 
 ### Arguments
 
@@ -2186,8 +2323,6 @@ Source: [bufferevent.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect_hostname ( struct bufferevent * , struct evdns_base * , int , const char * , int )
 ```
-
-Resolve the hostname 'hostname' and connect to it as with bufferevent_socket_connect().
 
 **Result:** 0 if successful, -1 on failure.
 
@@ -2218,6 +2353,8 @@ Source: [bufferevent.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_efd64d25a278d60a"></a>
 ## `bufferevent_socket_get_dns_error`
 
+Return the error code for the last failed DNS lookup attempt made by bufferevent_socket_connect_hostname().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2230,17 +2367,20 @@ Source: [bufferevent.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_socket_get_dns_error ( struct bufferevent * bev )
 ```
 
-Return the error code for the last failed DNS lookup attempt made by bufferevent_socket_connect_hostname().
-
 **Result:** DNS error code.
-
-see: evutil_gai_strerror()
 
 **Call shape [`bufferevent_socket_get_dns_error`](../net.lm2#L15710):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evutil_gai_strerror()
+
+</details>
 
 **C implementation:** [bufferevent_sock.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-535)
 
@@ -2251,6 +2391,8 @@ Source: [bufferevent.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_51690e70e7eca968"></a>
 ## `bufferevent_socket_new`
+
+Create a new socket bufferevent over an existing socket.
 
 ### Arguments
 
@@ -2266,18 +2408,21 @@ Source: [bufferevent.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_socket_new ( struct event_base * base , evutil_socket_t fd , int options )
 ```
 
-Create a new socket bufferevent over an existing socket.
-
 **Result:** a pointer to a newly allocated bufferevent struct, or NULL if an
 error occurred
-
-see: bufferevent_free()
 
 **Call shape [`bufferevent_socket_new`](../net.lm2#L13585):**
 
 ```lm2
 net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: bufferevent_free()
+
+</details>
 
 **C implementation:** [bufferevent_sock.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-348)
 
@@ -2288,6 +2433,8 @@ Source: [bufferevent.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_4c97194268e08c2e"></a>
 ## `bufferevent_ssl_renegotiate`
+
+Tells a bufferevent to begin SSL renegotiation.
 
 ### Arguments
 
@@ -2300,8 +2447,6 @@ Source: [bufferevent.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int bufferevent_ssl_renegotiate ( struct bufferevent * bev )
 ```
-
-Tells a bufferevent to begin SSL renegotiation.
 
 **Native result:** `int`.
 
@@ -2319,6 +2464,8 @@ Source: [bufferevent_ssl.h:120](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_142aef84ecf6949d"></a>
 ## `bufferevent_trigger`
 
+Triggers bufferevent data callbacks.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2331,12 +2478,6 @@ Source: [bufferevent_ssl.h:120](https://github.com/michael0xf/LMX/blob/43981fc23
 EVENT2_EXPORT_SYMBOL void bufferevent_trigger ( struct bufferevent * bufev , short iotype , int options )
 ```
 
-Triggers bufferevent data callbacks.
-
-The function will honor watermarks unless options contain
-BEV_TRIG_IGNORE_WATERMARKS. If the options contain BEV_OPT_DEFER_CALLBACKS,
-the callbacks are deferred.
-
 **Native result:** `void`.
 
 **Call shape [`bufferevent_trigger`](../net.lm2#L12176):**
@@ -2344,6 +2485,15 @@ the callbacks are deferred.
 ```lm2
 net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The function will honor watermarks unless options contain
+BEV_TRIG_IGNORE_WATERMARKS. If the options contain BEV_OPT_DEFER_CALLBACKS,
+the callbacks are deferred.
+
+</details>
 
 **C implementation:** [bufferevent.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-277)
 
@@ -2354,6 +2504,8 @@ Source: [bufferevent.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_492b387935babc8f"></a>
 ## `bufferevent_trigger_event`
+
+Triggers the bufferevent event callback.
 
 ### Arguments
 
@@ -2367,10 +2519,6 @@ Source: [bufferevent.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev , short what , int options )
 ```
 
-Triggers the bufferevent event callback.
-
-If the options contain BEV_OPT_DEFER_CALLBACKS, the callbacks are deferred.
-
 **Native result:** `void`.
 
 **Call shape [`bufferevent_trigger_event`](../net.lm2#L12189):**
@@ -2378,6 +2526,13 @@ If the options contain BEV_OPT_DEFER_CALLBACKS, the callbacks are deferred.
 ```lm2
 net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If the options contain BEV_OPT_DEFER_CALLBACKS, the callbacks are deferred.
+
+</details>
 
 **C implementation:** [bufferevent.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-301)
 
@@ -2389,6 +2544,8 @@ Source: [bufferevent.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_47ed4d90ae9b532c"></a>
 ## `bufferevent_unlock`
 
+Release the lock on a bufferevent. Has no effect if locking was not enabled with BEV_OPT_THREADSAFE.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2398,8 +2555,6 @@ Source: [bufferevent.h:652](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL void bufferevent_unlock ( struct bufferevent * bufev )
 ```
-
-Release the lock on a bufferevent. Has no effect if locking was not enabled with BEV_OPT_THREADSAFE.
 
 **Native result:** `void`.
 
@@ -2419,6 +2574,8 @@ Source: [bufferevent.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_764036394060779f"></a>
 ## `bufferevent_write`
 
+Write data to a bufferevent buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2433,21 +2590,24 @@ Source: [bufferevent.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_write ( struct bufferevent * bufev , const void * data , size_t size )
 ```
 
-Write data to a bufferevent buffer.
-
-The bufferevent_write() function can be used to write data to the file
-descriptor.  The data is appended to the output buffer and written to the
-descriptor automatically as it becomes available for writing.
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: bufferevent_write_buffer()
 
 **Call shape [`bufferevent_write`](../net.lm2#L11855):**
 
 ```lm2
 net\event\libevent\bufferevent_write(input_bufev input_data input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The bufferevent_write() function can be used to write data to the file
+descriptor.  The data is appended to the output buffer and written to the
+descriptor automatically as it becomes available for writing.
+
+see: bufferevent_write_buffer()
+
+</details>
 
 **C implementation:** [bufferevent.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-452)
 
@@ -2458,6 +2618,8 @@ Source: [bufferevent.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_34adc39941e45758"></a>
 ## `bufferevent_write_buffer`
+
+Write data from an evbuffer to a bufferevent buffer. The evbuffer is being drained as a result.
 
 ### Arguments
 
@@ -2472,17 +2634,20 @@ Source: [bufferevent.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int bufferevent_write_buffer ( struct bufferevent * bufev , struct evbuffer * buf )
 ```
 
-Write data from an evbuffer to a bufferevent buffer. The evbuffer is being drained as a result.
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: bufferevent_write()
 
 **Call shape [`bufferevent_write_buffer`](../net.lm2#L12102):**
 
 ```lm2
 net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: bufferevent_write()
+
+</details>
 
 **C implementation:** [bufferevent.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-461)
 
@@ -2494,6 +2659,8 @@ Source: [bufferevent.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_2634b817fef112ed"></a>
 ## `ev_token_bucket_cfg_free`
 
+Free all storage held in 'cfg'.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2504,11 +2671,6 @@ Source: [bufferevent.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg * cfg )
 ```
 
-Free all storage held in 'cfg'.
-
-Note: 'cfg' is not currently reference-counted; it is not safe to free it
-until no bufferevent is using it.
-
 **Native result:** `void`.
 
 **Call shape [`ev_token_bucket_cfg_free`](../net.lm2#L15883):**
@@ -2516,6 +2678,14 @@ until no bufferevent is using it.
 ```lm2
 net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: 'cfg' is not currently reference-counted; it is not safe to free it
+until no bufferevent is using it.
+
+</details>
 
 **C implementation:** [bufferevent_ratelim.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-176)
 
@@ -2526,6 +2696,8 @@ Source: [bufferevent.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_f0f94c534d83c796"></a>
 ## `ev_token_bucket_cfg_new`
+
+Initialize and return a new object to configure the rate-limiting behavior of bufferevents.
 
 ### Arguments
 
@@ -2542,8 +2714,6 @@ Source: [bufferevent.h:788](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL struct ev_token_bucket_cfg * ev_token_bucket_cfg_new ( size_t read_rate , size_t read_burst , size_t write_rate , size_t write_burst , const struct timeval * tick_len )
 ```
-
-Initialize and return a new object to configure the rate-limiting behavior of bufferevents.
 
 **Native result:** `struct ev_token_bucket_cfg *`.
 
@@ -2563,6 +2733,8 @@ Source: [bufferevent.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_b0e425fd988ccb6a"></a>
 ## `evbuffer_add`
 
+Append data to the end of an evbuffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2577,10 +2749,6 @@ Source: [bufferevent.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int evbuffer_add ( struct evbuffer * buf , const void * data , size_t datlen )
 ```
 
-Append data to the end of an evbuffer.
-
-Adds data to an event buffer
-
 **Result:** 0 on success, -1 on failure.
 
 **Call shape [`evbuffer_add`](../net.lm2#L12333):**
@@ -2588,6 +2756,13 @@ Adds data to an event buffer
 ```lm2
 net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Adds data to an event buffer
+
+</details>
 
 **C implementation:** [buffer.c:1735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1735)
 
@@ -2598,6 +2773,8 @@ Source: [buffer.c:1732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_7802a076827cbab9"></a>
 ## `evbuffer_add_buffer`
+
+Move all data from one evbuffer into another evbuffer.
 
 ### Arguments
 
@@ -2612,20 +2789,23 @@ Source: [buffer.c:1732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer ( struct evbuffer * outbuf , struct evbuffer * inbuf )
 ```
 
-Move all data from one evbuffer into another evbuffer.
-
-This is a destructive add.  The data from one buffer moves into
-the other buffer.  However, no unnecessary memory copies occur.
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: evbuffer_remove_buffer()
 
 **Call shape [`evbuffer_add_buffer`](../net.lm2#L15951):**
 
 ```lm2
 net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is a destructive add.  The data from one buffer moves into
+the other buffer.  However, no unnecessary memory copies occur.
+
+see: evbuffer_remove_buffer()
+
+</details>
 
 **C implementation:** [buffer.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-966)
 
@@ -2636,6 +2816,8 @@ Source: [buffer.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_2d9b4a1cbd5ad969"></a>
 ## `evbuffer_add_buffer_reference`
+
+Copy data from one evbuffer into another evbuffer.
 
 ### Arguments
 
@@ -2650,14 +2832,6 @@ Source: [buffer.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer_reference ( struct evbuffer * outbuf , struct evbuffer * inbuf )
 ```
 
-Copy data from one evbuffer into another evbuffer.
-
-This is a non-destructive add.  The data from one buffer is copied
-into the other buffer.  However, no unnecessary memory copies occur.
-
-Note that buffers already containing buffer references can't be added
-to other buffers.
-
 **Result:** 0 if successful, or -1 if an error occurred
 
 **Call shape [`evbuffer_add_buffer_reference`](../net.lm2#L15959):**
@@ -2665,6 +2839,17 @@ to other buffers.
 ```lm2
 net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is a non-destructive add.  The data from one buffer is copied
+into the other buffer.  However, no unnecessary memory copies occur.
+
+Note that buffers already containing buffer references can't be added
+to other buffers.
+
+</details>
 
 **C implementation:** [buffer.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1012)
 
@@ -2675,6 +2860,8 @@ Source: [buffer.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_1d1e1a9cfb4eee91"></a>
 ## `evbuffer_add_cb`
+
+Add a new callback to an evbuffer.
 
 ### Arguments
 
@@ -2690,11 +2877,6 @@ Source: [buffer.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL struct evbuffer_cb_entry * evbuffer_add_cb ( struct evbuffer * buffer , evbuffer_cb_func cb , void * cbarg )
 ```
 
-Add a new callback to an evbuffer.
-
-Subsequent calls to evbuffer_add_cb() add new callbacks.  To remove this
-callback, call evbuffer_remove_cb or evbuffer_remove_cb_entry.
-
 **Result:** a handle to the callback on success, or NULL on failure.
 
 **Call shape [`evbuffer_add_cb`](../net.lm2#L12660):**
@@ -2702,6 +2884,14 @@ callback, call evbuffer_remove_cb or evbuffer_remove_cb_entry.
 ```lm2
 net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Subsequent calls to evbuffer_add_cb() add new callbacks.  To remove this
+callback, call evbuffer_remove_cb or evbuffer_remove_cb_entry.
+
+</details>
 
 **C implementation:** [buffer.c:3339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3339)
 
@@ -2712,6 +2902,8 @@ Source: [buffer.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_624540f1d381286f"></a>
 ## `evbuffer_add_file`
+
+Copy data from a file into the evbuffer for writing to a socket.
 
 ### Arguments
 
@@ -2728,7 +2920,16 @@ Source: [buffer.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_add_file ( struct evbuffer * outbuf , int fd , ev_off_t offset , ev_off_t length )
 ```
 
-Copy data from a file into the evbuffer for writing to a socket.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evbuffer_add_file`](../net.lm2#L12780):**
+
+```lm2
+net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function avoids unnecessary data copies between userland and
 kernel.  If sendfile is available and the EVBUFFER_FLAG_DRAINS_TO_FD
@@ -2743,13 +2944,7 @@ evbuffers whose data was added using this function are undefined.
 
 For more fine-grained control, use evbuffer_add_file_segment.
 
-**Result:** 0 if successful, or -1 if an error occurred
-
-**Call shape [`evbuffer_add_file`](../net.lm2#L12780):**
-
-```lm2
-net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
-```
+</details>
 
 **C implementation:** [buffer.c:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3301)
 
@@ -2760,6 +2955,8 @@ Source: [buffer.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_f66bed401731c3e7"></a>
 ## `evbuffer_add_file_segment`
+
+Insert some or all of an evbuffer_file_segment at the end of an evbuffer
 
 ### Arguments
 
@@ -2776,7 +2973,16 @@ Source: [buffer.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_add_file_segment ( struct evbuffer * buf , struct evbuffer_file_segment * seg , ev_off_t offset , ev_off_t length )
 ```
 
-Insert some or all of an evbuffer_file_segment at the end of an evbuffer
+**Result:** 0 on success, -1 on failure.
+
+**Call shape [`evbuffer_add_file_segment`](../net.lm2#L12969):**
+
+```lm2
+net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note that the offset and length parameters of this function have a
 different meaning from those provided to evbuffer_file_segment_new: When
@@ -2791,13 +2997,7 @@ refer to bytes 20..1019 inclusive.  If you then pass this segment to
 evbuffer_add_file_segment and specify an offset of 20 and a length of
 50, you will be adding bytes 40..99 inclusive.
 
-**Result:** 0 on success, -1 on failure.
-
-**Call shape [`evbuffer_add_file_segment`](../net.lm2#L12969):**
-
-```lm2
-net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
-```
+</details>
 
 **C implementation:** [buffer.c:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3199)
 
@@ -2808,6 +3008,8 @@ Source: [buffer.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_4847650a7e057a14"></a>
 ## `evbuffer_add_iovec`
+
+Append data from 1 or more iovec's to an evbuffer
 
 ### Arguments
 
@@ -2823,13 +3025,6 @@ Source: [buffer.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL size_t evbuffer_add_iovec ( struct evbuffer * buffer , struct evbuffer_iovec * vec , int n_vec )
 ```
 
-Append data from 1 or more iovec's to an evbuffer
-
-Calculates the number of bytes needed for an iovec structure and guarantees
-all data will fit into a single chain. Can be used in lieu of functionality
-which calls evbuffer_add() constantly before being used to increase
-performance.
-
 **Result:** the number of bytes successfully written to the output buffer.
 
 **Call shape [`evbuffer_add_iovec`](../net.lm2#L13000):**
@@ -2837,6 +3032,16 @@ performance.
 ```lm2
 net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Calculates the number of bytes needed for an iovec structure and guarantees
+all data will fit into a single chain. Can be used in lieu of functionality
+which calls evbuffer_add() constantly before being used to increase
+performance.
+
+</details>
 
 **C implementation:** [buffer.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-635)
 
@@ -2847,6 +3052,8 @@ Source: [buffer.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_c35aa7a491da2b58"></a>
 ## `evbuffer_add_printf`
+
+Append a formatted string to the end of an evbuffer.
 
 ### Arguments
 
@@ -2864,17 +3071,20 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 EVENT2_EXPORT_SYMBOL int evbuffer_add_printf ( struct evbuffer * buf , const char * fmt , ... ) __attribute__ ( ( format ( printf , 2 , 3 ) ) )
 ```
 
-Append a formatted string to the end of an evbuffer.
+**Result:** The number of bytes added if successful, or -1 if an error occurred.
+
+**Call form `evbuffer_add_printf`:** variadic arguments require a finite typed specialization
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The string is formated as printf.
 
 ... arguments that will be passed to printf(3)
 
-**Result:** The number of bytes added if successful, or -1 if an error occurred.
-
 see: evutil_printf(), evbuffer_add_vprintf()
 
-**Call form `evbuffer_add_printf`:** variadic arguments require a finite typed specialization
+</details>
 
 **C implementation:** [buffer.c:2913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2913)
 
@@ -2885,6 +3095,8 @@ Source: [buffer.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_705c425142cd951b"></a>
 ## `evbuffer_add_reference`
+
+Reference memory into an evbuffer without copying.
 
 ### Arguments
 
@@ -2902,12 +3114,6 @@ Source: [buffer.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_add_reference ( struct evbuffer * outbuf , const void * data , size_t datlen , evbuffer_ref_cleanup_cb cleanupfn , void * cleanupfn_arg )
 ```
 
-Reference memory into an evbuffer without copying.
-
-The memory needs to remain valid until all the added data has been
-read.  This function keeps just a reference to the memory without
-actually incurring the overhead of a copy.
-
 **Result:** 0 if successful, or -1 if an error occurred
 
 **Call shape [`evbuffer_add_reference`](../net.lm2#L12369):**
@@ -2915,6 +3121,15 @@ actually incurring the overhead of a copy.
 ```lm2
 net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The memory needs to remain valid until all the added data has been
+read.  This function keeps just a reference to the memory without
+actually incurring the overhead of a copy.
+
+</details>
 
 **C implementation:** [buffer.c:2926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2926)
 
@@ -2925,6 +3140,8 @@ Source: [buffer.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_b99905c032e28617"></a>
 ## `evbuffer_add_vprintf`
+
+Append a va_list formatted string to the end of an evbuffer.
 
 ### Arguments
 
@@ -2939,8 +3156,6 @@ Source: [buffer.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_add_vprintf ( struct evbuffer * buf , const char * fmt , va_list ap ) __attribute__ ( ( format ( printf , 2 , 0 ) ) )
 ```
-
-Append a va_list formatted string to the end of an evbuffer.
 
 **Result:** The number of bytes added if successful, or -1 if an error occurred.
 
@@ -2960,6 +3175,8 @@ Source: [buffer.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_b8017abb69869fec"></a>
 ## `evbuffer_cb_clear_flags`
 
+Change the flags that are set for a callback on a buffer by removing some
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2973,8 +3190,6 @@ Source: [buffer.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_cb_clear_flags ( struct evbuffer * buffer , struct evbuffer_cb_entry * cb , ev_uint32_t flags )
 ```
-
-Change the flags that are set for a callback on a buffer by removing some
 
 **Result:** 0 on success, -1 on failure.
 
@@ -2994,6 +3209,8 @@ Source: [buffer.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_0f0d9298e468b4eb"></a>
 ## `evbuffer_cb_set_flags`
 
+Change the flags that are set for a callback on a buffer by adding more.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3007,8 +3224,6 @@ Source: [buffer.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_cb_set_flags ( struct evbuffer * buffer , struct evbuffer_cb_entry * cb , ev_uint32_t flags )
 ```
-
-Change the flags that are set for a callback on a buffer by adding more.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -3028,6 +3243,8 @@ Source: [buffer.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_8c934c0bbb0246b6"></a>
 ## `evbuffer_clear_flags`
 
+Change the flags that are set for an evbuffer by removing some.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3040,8 +3257,6 @@ Source: [buffer.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_clear_flags ( struct evbuffer * buf , ev_uint64_t flags )
 ```
-
-Change the flags that are set for an evbuffer by removing some.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -3061,6 +3276,8 @@ Source: [buffer.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_1237d10fcae842ab"></a>
 ## `evbuffer_commit_space`
 
+Commits previously reserved space.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3075,7 +3292,16 @@ Source: [buffer.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_commit_space ( struct evbuffer * buf , struct evbuffer_iovec * vec , int n_vecs )
 ```
 
-Commits previously reserved space.
+**Result:** 0 on success, -1 on error
+
+**Call shape [`evbuffer_commit_space`](../net.lm2#L12985):**
+
+```lm2
+net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Commits some of the space previously reserved with
 evbuffer_reserve_space().  It then becomes available for reading.
@@ -3089,15 +3315,9 @@ modify the iov_len pointer of the appropriate extent to a smaller
 value.  Note that you may have received more space than you
 requested if it was available!
 
-**Result:** 0 on success, -1 on error
-
 see: evbuffer_reserve_space()
 
-**Call shape [`evbuffer_commit_space`](../net.lm2#L12985):**
-
-```lm2
-net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
-```
+</details>
 
 **C implementation:** [buffer.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-724)
 
@@ -3108,6 +3328,8 @@ Source: [buffer.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_028e2337c95b04e3"></a>
 ## `evbuffer_copyout`
+
+Read data from an evbuffer, and leave the buffer unchanged.
 
 ### Arguments
 
@@ -3123,11 +3345,6 @@ Source: [buffer.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout ( struct evbuffer * buf , void * data_out , size_t datlen )
 ```
 
-Read data from an evbuffer, and leave the buffer unchanged.
-
-If more bytes are requested than are available in the evbuffer, we
-only extract as many bytes as were available.
-
 **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
 **Call shape [`evbuffer_copyout`](../net.lm2#L12825):**
@@ -3135,6 +3352,14 @@ only extract as many bytes as were available.
 ```lm2
 net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If more bytes are requested than are available in the evbuffer, we
+only extract as many bytes as were available.
+
+</details>
 
 **C implementation:** [buffer.c:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1189)
 
@@ -3145,6 +3370,8 @@ Source: [buffer.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_2f8e510e096b3774"></a>
 ## `evbuffer_copyout_from`
+
+Read data from the middle of an evbuffer, and leave the buffer unchanged.
 
 ### Arguments
 
@@ -3161,11 +3388,6 @@ Source: [buffer.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout_from ( struct evbuffer * buf , const struct evbuffer_ptr * pos , void * data_out , size_t datlen )
 ```
 
-Read data from the middle of an evbuffer, and leave the buffer unchanged.
-
-If more bytes are requested than are available in the evbuffer, we
-only extract as many bytes as were available.
-
 **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
 **Call shape [`evbuffer_copyout_from`](../net.lm2#L12843):**
@@ -3173,6 +3395,14 @@ only extract as many bytes as were available.
 ```lm2
 net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If more bytes are requested than are available in the evbuffer, we
+only extract as many bytes as were available.
+
+</details>
 
 **C implementation:** [buffer.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1195)
 
@@ -3183,6 +3413,8 @@ Source: [buffer.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_d63eb49f4194c8ef"></a>
 ## `evbuffer_defer_callbacks`
+
+Force all the callbacks on an evbuffer to be run, not immediately after the evbuffer is altered, but instead from inside the event loop.
 
 ### Arguments
 
@@ -3197,11 +3429,6 @@ Source: [buffer.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_defer_callbacks ( struct evbuffer * buffer , struct event_base * base )
 ```
 
-Force all the callbacks on an evbuffer to be run, not immediately after the evbuffer is altered, but instead from inside the event loop.
-
-This can be used to serialize all the callbacks to a single thread
-of execution.
-
 **Native result:** `int`.
 
 **Call shape [`evbuffer_defer_callbacks`](../net.lm2#L13068):**
@@ -3209,6 +3436,14 @@ of execution.
 ```lm2
 net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This can be used to serialize all the callbacks to a single thread
+of execution.
+
+</details>
 
 **C implementation:** [buffer.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-411)
 
@@ -3219,6 +3454,8 @@ Source: [buffer.h:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_4b059911dfbbe405"></a>
 ## `evbuffer_drain`
+
+Remove a specified number of bytes data from the beginning of an evbuffer.
 
 ### Arguments
 
@@ -3232,8 +3469,6 @@ Source: [buffer.h:1047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_drain ( struct evbuffer * buf , size_t len )
 ```
-
-Remove a specified number of bytes data from the beginning of an evbuffer.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -3253,6 +3488,8 @@ Source: [buffer.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c44610cd7f8a0f1d"></a>
 ## `evbuffer_enable_locking`
 
+Enable locking on an evbuffer so that it can safely be used by multiple threads at the same time.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3266,12 +3503,6 @@ Source: [buffer.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_enable_locking ( struct evbuffer * buf , void * lock )
 ```
 
-Enable locking on an evbuffer so that it can safely be used by multiple threads at the same time.
-
-NOTE: when locking is enabled, the lock will be held when callbacks are
-invoked.  This could result in deadlock if you aren't careful.  Plan
-accordingly!
-
 **Result:** 0 on success, -1 on failure.
 
 **Call shape [`evbuffer_enable_locking`](../net.lm2#L12794):**
@@ -3279,6 +3510,15 @@ accordingly!
 ```lm2
 net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: when locking is enabled, the lock will be held when callbacks are
+invoked.  This could result in deadlock if you aren't careful.  Plan
+accordingly!
+
+</details>
 
 **C implementation:** [buffer.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-424)
 
@@ -3289,6 +3529,8 @@ Source: [buffer.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_0389714bb2b23d99"></a>
 ## `evbuffer_expand`
+
+Expands the available space in an evbuffer.
 
 ### Arguments
 
@@ -3303,11 +3545,6 @@ Source: [buffer.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_expand ( struct evbuffer * buf , size_t datlen )
 ```
 
-Expands the available space in an evbuffer.
-
-Expands the available space in the evbuffer to at least datlen, so that
-appending datlen additional bytes will not require any new allocations.
-
 **Result:** 0 if successful, or -1 if an error occurred
 
 **Call shape [`evbuffer_expand`](../net.lm2#L13082):**
@@ -3315,6 +3552,14 @@ appending datlen additional bytes will not require any new allocations.
 ```lm2
 net\event\libevent\evbuffer_expand(input_buf input_datlen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Expands the available space in the evbuffer to at least datlen, so that
+appending datlen additional bytes will not require any new allocations.
+
+</details>
 
 **C implementation:** [buffer.c:2166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2166)
 
@@ -3325,6 +3570,8 @@ Source: [buffer.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_ae09cfaa3780e092"></a>
 ## `evbuffer_file_segment_add_cleanup_cb`
+
+Add cleanup callback and argument for the callback to an evbuffer_file_segment.
 
 ### Arguments
 
@@ -3338,11 +3585,6 @@ Source: [buffer.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_add_cleanup_cb ( struct evbuffer_file_segment * seg , evbuffer_file_segment_cleanup_cb cb , void * arg )
 ```
 
-Add cleanup callback and argument for the callback to an evbuffer_file_segment.
-
-The cleanup callback will be invoked when no more references to the
-evbuffer_file_segment exist.
-
 **Native result:** `void`.
 
 **Call shape [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L12738):**
@@ -3350,6 +3592,14 @@ evbuffer_file_segment exist.
 ```lm2
 net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The cleanup callback will be invoked when no more references to the
+evbuffer_file_segment exist.
+
+</details>
 
 **C implementation:** [buffer.c:3151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3151)
 
@@ -3361,6 +3611,8 @@ Source: [buffer.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_6ded1e3a9fff4faf"></a>
 ## `evbuffer_file_segment_free`
 
+Free an evbuffer_file_segment
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3371,12 +3623,6 @@ Source: [buffer.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segment * seg )
 ```
 
-Free an evbuffer_file_segment
-
-It is safe to call this function even if the segment has been added to
-one or more evbuffers.  The evbuffer_file_segment will not be freed
-until no more references to it exist.
-
 **Native result:** `void`.
 
 **Call shape [`evbuffer_file_segment_free`](../net.lm2#L15969):**
@@ -3384,6 +3630,15 @@ until no more references to it exist.
 ```lm2
 net\event\libevent\evbuffer_file_segment_free(input_seg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+It is safe to call this function even if the segment has been added to
+one or more evbuffers.  The evbuffer_file_segment will not be freed
+until no more references to it exist.
+
+</details>
 
 **C implementation:** [buffer.c:3160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3160)
 
@@ -3394,6 +3649,8 @@ Source: [buffer.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_7cbec1fceb92412f"></a>
 ## `evbuffer_file_segment_new`
+
+Create and return a new evbuffer_file_segment for reading data from a file and sending it out via an evbuffer.
 
 ### Arguments
 
@@ -3410,7 +3667,16 @@ Source: [buffer.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL struct evbuffer_file_segment * evbuffer_file_segment_new ( int fd , ev_off_t offset , ev_off_t length , unsigned flags )
 ```
 
-Create and return a new evbuffer_file_segment for reading data from a file and sending it out via an evbuffer.
+**Result:** a new evbuffer_file_segment, or NULL on failure.
+
+**Call shape [`evbuffer_file_segment_new`](../net.lm2#L11543):**
+
+```lm2
+net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function avoids unnecessary data copies between userland and
 kernel.  Where available, it uses sendfile or splice.
@@ -3426,13 +3692,7 @@ EVBUF_FS_DISABLE_SENDFILE flag to this function.
 TODO(niels): we may want to add to automagically convert to mmap, in
 case evbuffer_remove() or evbuffer_pullup() are being used.
 
-**Result:** a new evbuffer_file_segment, or NULL on failure.
-
-**Call shape [`evbuffer_file_segment_new`](../net.lm2#L11543):**
-
-```lm2
-net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
-```
+</details>
 
 **C implementation:** [buffer.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2969)
 
@@ -3443,6 +3703,8 @@ Source: [buffer.c:2965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_643d7c7ed8f34ea6"></a>
 ## `evbuffer_find`
+
+Find a string within an evbuffer.
 
 ### Arguments
 
@@ -3457,8 +3719,6 @@ Source: [buffer.c:2965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_find ( struct evbuffer * buffer , const unsigned char * what , size_t len )
 ```
-
-Find a string within an evbuffer.
 
 **Result:** a pointer to the beginning of the search string, or NULL if the search failed.
 
@@ -3478,6 +3738,8 @@ Source: [buffer_compat.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_11158103da0a59d2"></a>
 ## `evbuffer_free`
 
+Deallocate storage for an evbuffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3487,8 +3749,6 @@ Source: [buffer_compat.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_free ( struct evbuffer * buf )
 ```
-
-Deallocate storage for an evbuffer.
 
 **Native result:** `void`.
 
@@ -3508,6 +3768,8 @@ Source: [buffer.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_e943363c3a6fc5d9"></a>
 ## `evbuffer_freeze`
 
+Prevent calls that modify an evbuffer from succeeding. A buffer may frozen at the front, at the back, or at both the front and the back.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3521,13 +3783,6 @@ Source: [buffer.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_freeze ( struct evbuffer * buf , int at_front )
 ```
 
-Prevent calls that modify an evbuffer from succeeding. A buffer may frozen at the front, at the back, or at both the front and the back.
-
-If the front of a buffer is frozen, operations that drain data from
-the front of the buffer, or that prepend data to the buffer, will
-fail until it is unfrozen.   If the back a buffer is frozen, operations
-that append data from the buffer will fail until it is unfrozen.
-
 **Result:** 0 on success, -1 on failure.
 
 **Call shape [`evbuffer_freeze`](../net.lm2#L12753):**
@@ -3535,6 +3790,16 @@ that append data from the buffer will fail until it is unfrozen.
 ```lm2
 net\event\libevent\evbuffer_freeze(input_buf input_at_front)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If the front of a buffer is frozen, operations that drain data from
+the front of the buffer, or that prepend data to the buffer, will
+fail until it is unfrozen.   If the back a buffer is frozen, operations
+that append data from the buffer will fail until it is unfrozen.
+
+</details>
 
 **C implementation:** [buffer.c:3406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3406)
 
@@ -3545,6 +3810,8 @@ Source: [buffer.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_b4d4af7d8f99346d"></a>
 ## `evbuffer_get_contiguous_space`
+
+Returns the number of contiguous available bytes in the first buffer chain.
 
 ### Arguments
 
@@ -3557,13 +3824,6 @@ Source: [buffer.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EVENT2_EXPORT_SYMBOL size_t evbuffer_get_contiguous_space ( const struct evbuffer * buf )
 ```
-
-Returns the number of contiguous available bytes in the first buffer chain.
-
-This is useful when processing data that might be split into multiple
-chains, or that might all be in the first chain.  Calls to
-evbuffer_pullup() that cause reallocation and copying of data can thus be
-avoided.
 
 **Result:** 0 if no data is available, otherwise the number of available bytes
 in the first buffer chain.
@@ -3586,6 +3846,16 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This is useful when processing data that might be split into multiple
+chains, or that might all be in the first chain.  Calls to
+evbuffer_pullup() that cause reallocation and copying of data can thus be
+avoided.
+
+</details>
+
 **C implementation:** [buffer.c:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-621)
 
 Source: [buffer.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L236) · [buffer.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L249)
@@ -3595,6 +3865,8 @@ Source: [buffer.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_72cf4e02aeee7df6"></a>
 ## `evbuffer_get_length`
+
+Returns the total number of bytes stored in the evbuffer
 
 ### Arguments
 
@@ -3607,8 +3879,6 @@ Source: [buffer.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )
 ```
-
-Returns the total number of bytes stored in the evbuffer
 
 **Result:** the number of bytes stored in the evbuffer
 
@@ -3628,6 +3898,8 @@ Source: [buffer.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_ab5f7f8fca590f64"></a>
 ## `evbuffer_lock`
 
+Acquire the lock on an evbuffer. Has no effect if locking was not enabled with evbuffer_enable_locking.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3637,8 +3909,6 @@ Source: [buffer.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_lock ( struct evbuffer * buf )
 ```
-
-Acquire the lock on an evbuffer. Has no effect if locking was not enabled with evbuffer_enable_locking.
 
 **Native result:** `void`.
 
@@ -3658,6 +3928,8 @@ Source: [buffer.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_a3988625fe2c8b6e"></a>
 ## `evbuffer_new`
 
+Allocate storage for a new evbuffer.
+
 ### Arguments
 
 No arguments.
@@ -3667,8 +3939,6 @@ No arguments.
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * evbuffer_new ( void )
 ```
-
-Allocate storage for a new evbuffer.
 
 **Result:** a pointer to a newly allocated evbuffer struct, or NULL if an error
 occurred
@@ -3689,6 +3959,8 @@ Source: [buffer.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_5660f15d3f8efe3e"></a>
 ## `evbuffer_peek`
 
+Function to peek at data inside an evbuffer without removing it or copying it out.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3705,16 +3977,6 @@ Source: [buffer.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_peek ( struct evbuffer * buffer , ev_ssize_t len , struct evbuffer_ptr * start_at , struct evbuffer_iovec * vec_out , int n_vec )
 ```
 
-Function to peek at data inside an evbuffer without removing it or copying it out.
-
-Pointers to the data are returned by filling the 'vec_out' array
-with pointers to one or more extents of data inside the buffer.
-
-The total data in the extents that you get back may be more than
-you requested (if there is more data last extent than you asked
-for), or less (if you do not provide enough evbuffer_iovecs, or if
-the buffer does not have as much data as you asked to see).
-
 **Result:** The number of extents needed.  This may be less than n_vec
 if we didn't need all the evbuffer_iovecs we were given, or more
 than n_vec if we would need more to return all the data that was
@@ -3726,6 +3988,19 @@ requested.
 net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Pointers to the data are returned by filling the 'vec_out' array
+with pointers to one or more extents of data inside the buffer.
+
+The total data in the extents that you get back may be more than
+you requested (if there is more data last extent than you asked
+for), or less (if you do not provide enough evbuffer_iovecs, or if
+the buffer does not have as much data as you asked to see).
+
+</details>
+
 **C implementation:** [buffer.c:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2790)
 
 Source: [buffer.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L825) · [buffer.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L854)
@@ -3735,6 +4010,8 @@ Source: [buffer.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_648ced87792f0757"></a>
 ## `evbuffer_prepend`
+
+Prepends data to the beginning of the evbuffer
 
 ### Arguments
 
@@ -3749,8 +4026,6 @@ Source: [buffer.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_prepend ( struct evbuffer * buf , const void * data , size_t size )
 ```
-
-Prepends data to the beginning of the evbuffer
 
 **Result:** 0 if successful, or -1 otherwise
 
@@ -3770,6 +4045,8 @@ Source: [buffer.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_34e127f50a504c0d"></a>
 ## `evbuffer_prepend_buffer`
 
+Prepends all data from the src evbuffer to the beginning of the dst evbuffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3782,8 +4059,6 @@ Source: [buffer.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_prepend_buffer ( struct evbuffer * dst , struct evbuffer * src )
 ```
-
-Prepends all data from the src evbuffer to the beginning of the dst evbuffer.
 
 **Result:** 0 if successful, or -1 otherwise
 
@@ -3803,6 +4078,8 @@ Source: [buffer.h:1008](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_5c1392d6294477ea"></a>
 ## `evbuffer_ptr_set`
 
+Sets the search pointer in the buffer to position.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3818,7 +4095,16 @@ Source: [buffer.h:1008](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EVENT2_EXPORT_SYMBOL int evbuffer_ptr_set ( struct evbuffer * buffer , struct evbuffer_ptr * ptr , size_t position , enum evbuffer_ptr_how how )
 ```
 
-Sets the search pointer in the buffer to position.
+**Result:** 0 on success or -1 otherwise
+
+**Call shape [`evbuffer_ptr_set`](../net.lm2#L13037):**
+
+```lm2
+net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 There are two ways to use this function: you can call
 evbuffer_ptr_set(buf, &pos, N, EVBUFFER_PTR_SET)
@@ -3832,13 +4118,7 @@ with EVBUFFER_PTR_SET.
 An evbuffer_ptr can represent any position from the start of the buffer to
 a position immediately after the end of the buffer.
 
-**Result:** 0 on success or -1 otherwise
-
-**Call shape [`evbuffer_ptr_set`](../net.lm2#L13037):**
-
-```lm2
-net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
-```
+</details>
 
 **C implementation:** [buffer.c:2628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2628)
 
@@ -3849,6 +4129,8 @@ Source: [buffer.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_0a56f3c7e1d0dd23"></a>
 ## `evbuffer_pullup`
+
+Makes the data at the beginning of an evbuffer contiguous.
 
 ### Arguments
 
@@ -3862,8 +4144,6 @@ Source: [buffer.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_pullup ( struct evbuffer * buf , ev_ssize_t size )
 ```
-
-Makes the data at the beginning of an evbuffer contiguous.
 
 **Result:** a pointer to the contiguous memory array, or NULL if param size
 requested more data than is present in the buffer.
@@ -3884,6 +4164,8 @@ Source: [buffer.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_949c8ef7e4a95156"></a>
 ## `evbuffer_read`
 
+Read from a file descriptor and store the result in an evbuffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3898,20 +4180,23 @@ Source: [buffer.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_read ( struct evbuffer * buffer , evutil_socket_t fd , int howmuch )
 ```
 
-Read from a file descriptor and store the result in an evbuffer.
-
-TODO(niels): should this function return ev_ssize_t and take ev_ssize_t
-as howmuch?
-
 **Result:** the number of bytes read, or -1 if an error occurred
-
-see: evbuffer_write()
 
 **Call shape [`evbuffer_read`](../net.lm2#L12724):**
 
 ```lm2
 net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+TODO(niels): should this function return ev_ssize_t and take ev_ssize_t
+as howmuch?
+
+see: evbuffer_write()
+
+</details>
 
 **C implementation:** [buffer.c:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2289)
 
@@ -3922,6 +4207,8 @@ Source: [buffer.c:2286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_86c5f9075ffbefcc"></a>
 ## `evbuffer_readline`
+
+Obsolete alias for evbuffer_readln(buffer, NULL, EVBUFFER_EOL_ANY).
 
 ### Arguments
 
@@ -3935,22 +4222,25 @@ Source: [buffer.c:2286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EVENT2_EXPORT_SYMBOL char * evbuffer_readline ( struct evbuffer * buffer )
 ```
 
-Obsolete alias for evbuffer_readln(buffer, NULL, EVBUFFER_EOL_ANY).
-
-Reads a line terminated by either '\r\n', '\n\r' or '\r' or '\n'.
-The returned buffer needs to be freed by the called.
-
 **Result:** pointer to a single line, or NULL if an error occurred
-
-deprecated: This function is deprecated because its behavior is not correct
-for almost any protocol, and also because it's wholly subsumed by
-evbuffer_readln().
 
 **Call shape [`evbuffer_readline`](../net.lm2#L15916):**
 
 ```lm2
 net\event\libevent\evbuffer_readline(input_buffer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Reads a line terminated by either '\r\n', '\n\r' or '\r' or '\n'.
+The returned buffer needs to be freed by the called.
+
+deprecated: This function is deprecated because its behavior is not correct
+for almost any protocol, and also because it's wholly subsumed by
+evbuffer_readln().
+
+</details>
 
 **C implementation:** [buffer.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1473)
 
@@ -3961,6 +4251,8 @@ Source: [buffer.c:1468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_ba96eb7180da3634"></a>
 ## `evbuffer_readln`
+
+Read a single line from an evbuffer.
 
 ### Arguments
 
@@ -3976,12 +4268,6 @@ Source: [buffer.c:1468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EVENT2_EXPORT_SYMBOL char * evbuffer_readln ( struct evbuffer * buffer , size_t * n_read_out , enum evbuffer_eol_style eol_style )
 ```
 
-Read a single line from an evbuffer.
-
-Reads a line terminated by an EOL as determined by the evbuffer_eol_style
-argument.  Returns a newly allocated nul-terminated string; the caller must
-free the returned value.  The EOL is not included in the returned string.
-
 **Result:** pointer to a single line, or NULL if an error occurred
 
 **Call shape [`evbuffer_readln`](../net.lm2#L12912):**
@@ -3989,6 +4275,15 @@ free the returned value.  The EOL is not included in the returned string.
 ```lm2
 net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Reads a line terminated by an EOL as determined by the evbuffer_eol_style
+argument.  Returns a newly allocated nul-terminated string; the caller must
+free the returned value.  The EOL is not included in the returned string.
+
+</details>
 
 **C implementation:** [buffer.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1692)
 
@@ -3999,6 +4294,8 @@ Source: [buffer.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_c4b2d2df298741c6"></a>
 ## `evbuffer_remove`
+
+Read data from an evbuffer and drain the bytes read.
 
 ### Arguments
 
@@ -4014,13 +4311,6 @@ Source: [buffer.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_remove ( struct evbuffer * buf , void * data , size_t datlen )
 ```
 
-Read data from an evbuffer and drain the bytes read.
-
-If more bytes are requested than are available in the evbuffer, we
-only extract as many bytes as were available.
-
-Reads data from an event buffer and drains the bytes read
-
 **Result:** the number of bytes read, or -1 if we can't drain the buffer.
 
 **Call shape [`evbuffer_remove`](../net.lm2#L12810):**
@@ -4028,6 +4318,16 @@ Reads data from an event buffer and drains the bytes read
 ```lm2
 net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If more bytes are requested than are available in the evbuffer, we
+only extract as many bytes as were available.
+
+Reads data from an event buffer and drains the bytes read
+
+</details>
 
 **C implementation:** [buffer.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1175)
 
@@ -4038,6 +4338,8 @@ Source: [buffer.c:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_814884cfe44fb79e"></a>
 ## `evbuffer_remove_buffer`
+
+Read data from an evbuffer into another evbuffer, draining the bytes from the source buffer. This function avoids copy operations to the extent possible.
 
 ### Arguments
 
@@ -4053,13 +4355,6 @@ Source: [buffer.c:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 EVENT2_EXPORT_SYMBOL int evbuffer_remove_buffer ( struct evbuffer * src , struct evbuffer * dst , size_t datlen )
 ```
 
-Read data from an evbuffer into another evbuffer, draining the bytes from the source buffer. This function avoids copy operations to the extent possible.
-
-If more bytes are requested than are available in src, the src
-buffer is drained completely.
-
-XXXX should return ev_ssize_t
-
 **Result:** the number of bytes read
 
 **Call shape [`evbuffer_remove_buffer`](../net.lm2#L13054):**
@@ -4067,6 +4362,16 @@ XXXX should return ev_ssize_t
 ```lm2
 net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If more bytes are requested than are available in src, the src
+buffer is drained completely.
+
+XXXX should return ev_ssize_t
+
+</details>
 
 **C implementation:** [buffer.c:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1265)
 
@@ -4077,6 +4382,8 @@ Source: [buffer.c:1263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_d842805fe012271c"></a>
 ## `evbuffer_remove_cb`
+
+Remove a callback from an evbuffer, given the function and argument used to add it.
 
 ### Arguments
 
@@ -4091,8 +4398,6 @@ Source: [buffer.c:1263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb ( struct evbuffer * buffer , evbuffer_cb_func cb , void * cbarg )
 ```
-
-Remove a callback from an evbuffer, given the function and argument used to add it.
 
 **Result:** 0 if a callback was removed, or -1 if no matching callback was
 found.
@@ -4113,6 +4418,8 @@ Source: [buffer.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_9e885280a6afc133"></a>
 ## `evbuffer_remove_cb_entry`
 
+Remove a callback from an evbuffer, given a handle returned from evbuffer_add_cb.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4126,10 +4433,6 @@ Source: [buffer.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb_entry ( struct evbuffer * buffer , struct evbuffer_cb_entry * ent )
 ```
 
-Remove a callback from an evbuffer, given a handle returned from evbuffer_add_cb.
-
-Calling this function invalidates the handle.
-
 **Result:** 0 if a callback was removed, or -1 if no matching callback was
 found.
 
@@ -4138,6 +4441,13 @@ found.
 ```lm2
 net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Calling this function invalidates the handle.
+
+</details>
 
 **C implementation:** [buffer.c:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3354)
 
@@ -4148,6 +4458,8 @@ Source: [buffer.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_6dc354419e0f524e"></a>
 ## `evbuffer_reserve_space`
+
+Reserves space in the last chain or chains of an evbuffer.
 
 ### Arguments
 
@@ -4164,7 +4476,16 @@ Source: [buffer.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_reserve_space ( struct evbuffer * buf , ev_ssize_t size , struct evbuffer_iovec * vec , int n_vec )
 ```
 
-Reserves space in the last chain or chains of an evbuffer.
+**Result:** the number of provided extents, or -1 on error.
+
+**Call shape [`evbuffer_reserve_space`](../net.lm2#L12404):**
+
+```lm2
+net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Makes space available in the last chain or chains of an evbuffer that can
 be arbitrarily written to by a user.  The space does not become
@@ -4185,15 +4506,9 @@ memory structures before committing the space.
 NOTE: The code currently does not ever use more than two extents.
 This may change in future versions.
 
-**Result:** the number of provided extents, or -1 on error.
-
 see: evbuffer_commit_space()
 
-**Call shape [`evbuffer_reserve_space`](../net.lm2#L12404):**
-
-```lm2
-net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
-```
+</details>
 
 **C implementation:** [buffer.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-671)
 
@@ -4204,6 +4519,8 @@ Source: [buffer.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_c0a03c7647626e96"></a>
 ## `evbuffer_search`
+
+Search for a string within an evbuffer.
 
 ### Arguments
 
@@ -4219,8 +4536,6 @@ Source: [buffer.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search ( struct evbuffer * buffer , const char * what , size_t len , const struct evbuffer_ptr * start )
 ```
-
-Search for a string within an evbuffer.
 
 **Result:** a struct evbuffer_ptr whose 'pos' field has the offset of the
 first occurrence of the string in the buffer after 'start'.  The 'pos'
@@ -4242,6 +4557,8 @@ Source: [buffer.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d1d5fe817e5b8610"></a>
 ## `evbuffer_search_eol`
 
+Search for an end-of-line string within an evbuffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4256,8 +4573,6 @@ Source: [buffer.h:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_eol ( struct evbuffer * buffer , struct evbuffer_ptr * start , size_t * eol_len_out , enum evbuffer_eol_style eol_style )
 ```
-
-Search for an end-of-line string within an evbuffer.
 
 **Result:** a struct evbuffer_ptr whose 'pos' field has the offset of the
 first occurrence EOL in the buffer after 'start'.  The 'pos'
@@ -4279,6 +4594,8 @@ Source: [buffer.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_eed07744eba6205b"></a>
 ## `evbuffer_search_range`
 
+Search for a string within part of an evbuffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4294,8 +4611,6 @@ Source: [buffer.h:806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_range ( struct evbuffer * buffer , const char * what , size_t len , const struct evbuffer_ptr * start , const struct evbuffer_ptr * end )
 ```
-
-Search for a string within part of an evbuffer.
 
 **Result:** a struct evbuffer_ptr whose 'pos' field has the offset of the
 first occurrence of the string in the buffer after 'start'.  The 'pos'
@@ -4317,6 +4632,8 @@ Source: [buffer.h:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_e02238133067da18"></a>
 ## `evbuffer_set_flags`
 
+Change the flags that are set for an evbuffer by adding more.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4329,8 +4646,6 @@ Source: [buffer.h:751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_set_flags ( struct evbuffer * buf , ev_uint64_t flags )
 ```
-
-Change the flags that are set for an evbuffer by adding more.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -4350,6 +4665,8 @@ Source: [buffer.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c3661f1613d8897d"></a>
 ## `evbuffer_setcb`
 
+Replace all callbacks on an evbuffer with a single new callback, or remove them.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4364,12 +4681,19 @@ Source: [buffer.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_setcb ( struct evbuffer * buffer , evbuffer_cb cb , void * cbarg )
 ```
 
-Replace all callbacks on an evbuffer with a single new callback, or remove them.
+**Result:** 0 if successful, or -1 on error
+
+**Call shape [`evbuffer_setcb`](../net.lm2#L12677):**
+
+```lm2
+net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Subsequent calls to evbuffer_setcb() replace callbacks set by previous
 calls.  Setting the callback to NULL removes any previously set callback.
-
-**Result:** 0 if successful, or -1 on error
 
 deprecated: This function is deprecated because it clears all previous
 callbacks set on the evbuffer, which can cause confusing behavior if
@@ -4378,11 +4702,7 @@ buffer.  Instead, use evbuffer_add(), evbuffer_del(), and
 evbuffer_setflags() to manage your own evbuffer callbacks without
 interfering with callbacks set by others.
 
-**Call shape [`evbuffer_setcb`](../net.lm2#L12677):**
-
-```lm2
-net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
-```
+</details>
 
 **C implementation:** [buffer.c:3317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3317)
 
@@ -4393,6 +4713,8 @@ Source: [buffer_compat.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_c21ce1dd972764a5"></a>
 ## `evbuffer_unfreeze`
+
+Re-enable calls that modify an evbuffer.
 
 ### Arguments
 
@@ -4406,8 +4728,6 @@ Source: [buffer_compat.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 EVENT2_EXPORT_SYMBOL int evbuffer_unfreeze ( struct evbuffer * buf , int at_front )
 ```
-
-Re-enable calls that modify an evbuffer.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -4427,6 +4747,8 @@ Source: [buffer.h:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_63bb26fa61d84ce3"></a>
 ## `evbuffer_unlock`
 
+Release the lock on an evbuffer. Has no effect if locking was not enabled with evbuffer_enable_locking.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4436,8 +4758,6 @@ Source: [buffer.h:1035](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EVENT2_EXPORT_SYMBOL void evbuffer_unlock ( struct evbuffer * buf )
 ```
-
-Release the lock on an evbuffer. Has no effect if locking was not enabled with evbuffer_enable_locking.
 
 **Native result:** `void`.
 
@@ -4457,6 +4777,8 @@ Source: [buffer.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_592aa37cf267c117"></a>
 ## `evbuffer_write`
 
+Write the contents of an evbuffer to a file descriptor.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4470,19 +4792,22 @@ Source: [buffer.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_write ( struct evbuffer * buffer , evutil_socket_t fd )
 ```
 
-Write the contents of an evbuffer to a file descriptor.
-
-The evbuffer will be drained after the bytes have been successfully written.
-
 **Result:** the number of bytes written, or -1 if an error occurred
-
-see: evbuffer_read()
 
 **Call shape [`evbuffer_write`](../net.lm2#L12691):**
 
 ```lm2
 net\event\libevent\evbuffer_write(input_buffer input_fd)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The evbuffer will be drained after the bytes have been successfully written.
+
+see: evbuffer_read()
+
+</details>
 
 **C implementation:** [buffer.c:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2577)
 
@@ -4493,6 +4818,8 @@ Source: [buffer.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_5fc51324cb92d00d"></a>
 ## `evbuffer_write_atmost`
+
+Write some of the contents of an evbuffer to a file descriptor.
 
 ### Arguments
 
@@ -4508,19 +4835,22 @@ Source: [buffer.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evbuffer_write_atmost ( struct evbuffer * buffer , evutil_socket_t fd , ev_ssize_t howmuch )
 ```
 
-Write some of the contents of an evbuffer to a file descriptor.
-
-The evbuffer will be drained after the bytes have been successfully written.
-
 **Result:** the number of bytes written, or -1 if an error occurred
-
-see: evbuffer_read()
 
 **Call shape [`evbuffer_write_atmost`](../net.lm2#L12707):**
 
 ```lm2
 net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The evbuffer will be drained after the bytes have been successfully written.
+
+see: evbuffer_read()
+
+</details>
 
 **C implementation:** [buffer.c:2529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2529)
 
@@ -4531,6 +4861,8 @@ Source: [buffer.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_9dbdf34711134aa9"></a>
 ## `evconnlistener_disable`
+
+Stop listening for connections on an evconnlistener.
 
 ### Arguments
 
@@ -4543,8 +4875,6 @@ Source: [buffer.h:708](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evconnlistener_disable ( struct evconnlistener * lev )
 ```
-
-Stop listening for connections on an evconnlistener.
 
 **Native result:** `int`.
 
@@ -4564,6 +4894,8 @@ Source: [listener.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_b5d470def06317ef"></a>
 ## `evconnlistener_enable`
 
+Re-enable an evconnlistener that has been disabled.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4575,8 +4907,6 @@ Source: [listener.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EVENT2_EXPORT_SYMBOL int evconnlistener_enable ( struct evconnlistener * lev )
 ```
-
-Re-enable an evconnlistener that has been disabled.
 
 **Native result:** `int`.
 
@@ -4608,6 +4938,8 @@ Source: [listener.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_bd4cc8834e9ca45a"></a>
 ## `evconnlistener_free`
 
+Disable and deallocate an evconnlistener.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4617,8 +4949,6 @@ Source: [listener.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_free ( struct evconnlistener * lev )
 ```
-
-Disable and deallocate an evconnlistener.
 
 **Native result:** `void`.
 
@@ -4638,6 +4968,8 @@ Source: [listener.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_7194d1849c432b97"></a>
 ## `evconnlistener_get_base`
 
+Return an evconnlistener's associated event_base.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4649,8 +4981,6 @@ Source: [listener.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * evconnlistener_get_base ( struct evconnlistener * lev )
 ```
-
-Return an evconnlistener's associated event_base.
 
 **Native result:** `struct event_base *`.
 
@@ -4670,6 +5000,8 @@ Source: [listener.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_ce52c2ea240c76f3"></a>
 ## `evconnlistener_get_fd`
 
+Return the socket that an evconnlistner is listening on.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4681,8 +5013,6 @@ Source: [listener.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t evconnlistener_get_fd ( struct evconnlistener * lev )
 ```
-
-Return the socket that an evconnlistner is listening on.
 
 **Native result:** `evutil_socket_t`.
 
@@ -4702,6 +5032,8 @@ Source: [listener.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_73d6553b008a99e0"></a>
 ## `evconnlistener_new`
 
+Allocate a new evconnlistener object to listen for incoming TCP connections on a given file descriptor.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4718,8 +5050,6 @@ Source: [listener.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new ( struct event_base * base , evconnlistener_cb cb , void * ptr , unsigned flags , int backlog , evutil_socket_t fd )
 ```
-
-Allocate a new evconnlistener object to listen for incoming TCP connections on a given file descriptor.
 
 **Native result:** `struct evconnlistener *`.
 
@@ -4751,6 +5081,8 @@ Source: [listener.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_27184447febf8ebe"></a>
 ## `evconnlistener_new_bind`
 
+Allocate a new evconnlistener object to listen for incoming TCP connections on a given address.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4768,8 +5100,6 @@ Source: [listener.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new_bind ( struct event_base * base , evconnlistener_cb cb , void * ptr , unsigned flags , int backlog , const struct sockaddr * sa , int socklen )
 ```
-
-Allocate a new evconnlistener object to listen for incoming TCP connections on a given address.
 
 **Native result:** `struct evconnlistener *`.
 
@@ -4789,6 +5119,8 @@ Source: [listener.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_80573c199290c681"></a>
 ## `evconnlistener_set_cb`
 
+Change the callback on the listener to cb and its user_data to arg.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4800,8 +5132,6 @@ Source: [listener.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , evconnlistener_cb cb , void * arg )
 ```
-
-Change the callback on the listener to cb and its user_data to arg.
 
 **Native result:** `void`.
 
@@ -4821,6 +5151,8 @@ Source: [listener.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_a43d430d05ffdc5e"></a>
 ## `evconnlistener_set_error_cb`
 
+Set an evconnlistener's error callback.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4831,8 +5163,6 @@ Source: [listener.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * lev , evconnlistener_errorcb errorcb )
 ```
-
-Set an evconnlistener's error callback.
 
 **Native result:** `void`.
 
@@ -4852,6 +5182,8 @@ Source: [listener.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_8fa483fc2c17b195"></a>
 ## `evdns_add_server_port`
 
+As evdns_server_new_with_base.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4867,19 +5199,22 @@ Source: [listener.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port ( evutil_socket_t socket , int flags , evdns_request_callback_fn_type callback , void * user_data )
 ```
 
-As evdns_server_new_with_base.
-
 **Native result:** `struct evdns_server_port *`.
-
-deprecated: This function is deprecated because it does not allow the
-caller to specify which even_base it uses.  The recommended
-function is evdns_add_server_port_with_base().
 
 **Call shape [`evdns_add_server_port`](../net.lm2#L11442):**
 
 ```lm2
 net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: This function is deprecated because it does not allow the
+caller to specify which even_base it uses.  The recommended
+function is evdns_add_server_port_with_base().
+
+</details>
 
 **C implementation:** [evdns.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1757)
 
@@ -4890,6 +5225,8 @@ Source: [dns_compat.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_799f57d505f061f5"></a>
 ## `evdns_add_server_port_with_base`
+
+Create a new DNS server port.
 
 ### Arguments
 
@@ -4907,10 +5244,6 @@ Source: [dns_compat.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port_with_base ( struct event_base * base , evutil_socket_t socket , int flags , evdns_request_callback_fn_type callback , void * user_data )
 ```
 
-Create a new DNS server port.
-
-exported function
-
 **Result:** an evdns_server_port structure for this server port or NULL if
 an error occurred.
 
@@ -4919,6 +5252,13 @@ an error occurred.
 ```lm2
 net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+</details>
 
 **C implementation:** [evdns.c:1726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1726)
 
@@ -4930,6 +5270,8 @@ Source: [evdns.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_006dd407b75d3f05"></a>
 ## `evdns_base_clear_host_addresses`
 
+Remove all hosts entries that have been loaded into the event_base via evdns_base_load_hosts or via event_base_resolv_conf_parse.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4939,8 +5281,6 @@ Source: [evdns.c:1724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_base_clear_host_addresses ( struct evdns_base * base )
 ```
-
-Remove all hosts entries that have been loaded into the event_base via evdns_base_load_hosts or via event_base_resolv_conf_parse.
 
 **Native result:** `void`.
 
@@ -4960,6 +5300,8 @@ Source: [dns.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_d945bf513b071b85"></a>
 ## `evdns_base_clear_nameservers_and_suspend`
 
+Remove all configured nameservers, and suspend all pending resolves.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4972,21 +5314,24 @@ Source: [dns.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evdns_base_clear_nameservers_and_suspend ( struct evdns_base * base )
 ```
 
-Remove all configured nameservers, and suspend all pending resolves.
-
-Resolves will not necessarily be re-attempted until evdns_base_resume() is called.
-
-exported function
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: evdns_base_resume()
 
 **Call shape [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L16038):**
 
 ```lm2
 net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Resolves will not necessarily be re-attempted until evdns_base_resume() is called.
+
+exported function
+
+see: evdns_base_resume()
+
+</details>
 
 **C implementation:** [evdns.c:2416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2416)
 
@@ -4997,6 +5342,8 @@ Source: [evdns.c:2414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_e1fe4c94a7706979"></a>
 ## `evdns_base_config_windows_nameservers`
+
+Obtain nameserver information using the Windows API.
 
 ### Arguments
 
@@ -5010,21 +5357,24 @@ Source: [evdns.c:2414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evdns_base_config_windows_nameservers ( struct evdns_base * )
 ```
 
-Obtain nameserver information using the Windows API.
-
-Attempt to configure a set of nameservers based on platform settings on
-a win32 host.  Preferentially tries to use GetNetworkParams; if that fails,
-looks in the registry.
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: evdns_resolv_conf_parse()
 
 **Call shape [`evdns_base_config_windows_nameservers`](../net.lm2#L16027):**
 
 ```lm2
 net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Attempt to configure a set of nameservers based on platform settings on
+a win32 host.  Preferentially tries to use GetNetworkParams; if that fails,
+looks in the registry.
+
+see: evdns_resolv_conf_parse()
+
+</details>
 
 **C implementation:** [evdns.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3928)
 
@@ -5035,6 +5385,8 @@ Source: [dns.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_34eb19bbe7fc2b7f"></a>
 ## `evdns_base_count_nameservers`
+
+Get the number of configured nameservers.
 
 ### Arguments
 
@@ -5048,18 +5400,7 @@ Source: [dns.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evdns_base_count_nameservers ( struct evdns_base * base )
 ```
 
-Get the number of configured nameservers.
-
-This returns the number of configured nameservers (not necessarily the
-number of running nameservers).  This is useful for double-checking
-whether our calls to the various nameserver configuration functions
-have been successful.
-
-exported function
-
 **Result:** the number of configured nameservers
-
-see: evdns_base_nameserver_add()
 
 **Call shape [`evdns_base_count_nameservers`](../net.lm2#L16045):**
 
@@ -5079,6 +5420,20 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This returns the number of configured nameservers (not necessarily the
+number of running nameservers).  This is useful for double-checking
+whether our calls to the various nameserver configuration functions
+have been successful.
+
+exported function
+
+see: evdns_base_nameserver_add()
+
+</details>
+
 **C implementation:** [evdns.c:2390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2390)
 
 Source: [evdns.c:2388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2388) · [dns.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L310) · [dns.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L323)
@@ -5088,6 +5443,8 @@ Source: [evdns.c:2388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_5c3183154252f58f"></a>
 ## `evdns_base_free`
+
+Shut down the asynchronous DNS resolver and terminate all active requests.
 
 ### Arguments
 
@@ -5100,21 +5457,24 @@ Source: [evdns.c:2388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void evdns_base_free ( struct evdns_base * base , int fail_requests )
 ```
 
-Shut down the asynchronous DNS resolver and terminate all active requests.
-
-If the 'fail_requests' option is enabled, all active requests will return
-an empty result with the error flag set to DNS_ERR_SHUTDOWN. Otherwise,
-the requests will be silently discarded.
-
 **Native result:** `void`.
-
-see: evdns_base_new()
 
 **Call shape [`evdns_base_free`](../net.lm2#L13251):**
 
 ```lm2
 net\event\libevent\evdns_base_free(input_base input_fail_requests)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If the 'fail_requests' option is enabled, all active requests will return
+an empty result with the error flag set to DNS_ERR_SHUTDOWN. Otherwise,
+the requests will be silently discarded.
+
+see: evdns_base_new()
+
+</details>
 
 **C implementation:** [evdns.c:4166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4166)
 
@@ -5125,6 +5485,8 @@ Source: [dns.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_5cc04eb8f8ad92bb"></a>
 ## `evdns_base_get_nameserver_addr`
+
+Retrieve the address of the 'idx'th configured nameserver.
 
 ### Arguments
 
@@ -5140,8 +5502,6 @@ Source: [dns.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_get_nameserver_addr ( struct evdns_base * base , int idx , struct sockaddr * sa , ev_socklen_t len )
 ```
-
-Retrieve the address of the 'idx'th configured nameserver.
 
 **Result:** the number of bytes written into sa on success.  On failure, returns
 -1 if idx is greater than the number of configured nameservers, or a
@@ -5163,6 +5523,8 @@ Source: [dns.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_4fade54cf054025b"></a>
 ## `evdns_base_load_hosts`
 
+Load an /etc/hosts-style file from 'hosts_fname' into 'base'.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5176,7 +5538,16 @@ Source: [dns.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evdns_base_load_hosts ( struct evdns_base * base , const char * hosts_fname )
 ```
 
-Load an /etc/hosts-style file from 'hosts_fname' into 'base'.
+**Native result:** `int`.
+
+**Call shape [`evdns_base_load_hosts`](../net.lm2#L13145):**
+
+```lm2
+net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If hosts_fname is NULL, add minimal entries for localhost, and nothing
 else.
@@ -5188,13 +5559,7 @@ call evdns_base_clear_host_addresses first.
 
 Return 0 on success, negative on failure.
 
-**Native result:** `int`.
-
-**Call shape [`evdns_base_load_hosts`](../net.lm2#L13145):**
-
-```lm2
-net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
-```
+</details>
 
 **C implementation:** [evdns.c:4289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4289)
 
@@ -5205,6 +5570,8 @@ Source: [dns.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_cf5d9cd26e0346cc"></a>
 ## `evdns_base_nameserver_add`
+
+Add a nameserver.
 
 ### Arguments
 
@@ -5219,22 +5586,25 @@ Source: [dns.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_add ( struct evdns_base * base , unsigned long int address )
 ```
 
-Add a nameserver.
-
-The address should be an IPv4 address in network byte order.
-The type of address is chosen so that it matches in_addr.s_addr.
-
-exported function
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: evdns_base_nameserver_ip_add()
 
 **Call shape [`evdns_base_nameserver_add`](../net.lm2#L13370):**
 
 ```lm2
 net\event\libevent\evdns_base_nameserver_add(input_base input_address)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The address should be an IPv4 address in network byte order.
+The type of address is chosen so that it matches in_addr.s_addr.
+
+exported function
+
+see: evdns_base_nameserver_ip_add()
+
+</details>
 
 **C implementation:** [evdns.c:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2605)
 
@@ -5245,6 +5615,8 @@ Source: [evdns.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_3824488bd37c7c83"></a>
 ## `evdns_base_nameserver_ip_add`
+
+Add a nameserver by string address.
 
 ### Arguments
 
@@ -5259,7 +5631,16 @@ Source: [evdns.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_ip_add ( struct evdns_base * base , const char * ip_as_string )
 ```
 
-Add a nameserver by string address.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_base_nameserver_ip_add`](../net.lm2#L13158):**
+
+```lm2
+net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function parses a n IPv4 or IPv6 address from a string and adds it as a
 nameserver.  It supports the following formats:
@@ -5273,15 +5654,9 @@ If no port is specified, it defaults to 53.
 
 exported function
 
-**Result:** 0 if successful, or -1 if an error occurred
-
 see: evdns_base_nameserver_add()
 
-**Call shape [`evdns_base_nameserver_ip_add`](../net.lm2#L13158):**
-
-```lm2
-net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
-```
+</details>
 
 **C implementation:** [evdns.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2650)
 
@@ -5292,6 +5667,8 @@ Source: [evdns.c:2648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_7f24a65f8ff2e9d7"></a>
 ## `evdns_base_nameserver_sockaddr_add`
+
+Add a nameserver by sockaddr.
 
 ### Arguments
 
@@ -5307,8 +5684,6 @@ Source: [evdns.c:2648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_sockaddr_add ( struct evdns_base * base , const struct sockaddr * sa , ev_socklen_t len , unsigned flags )
 ```
-
-Add a nameserver by sockaddr.
 
 **Native result:** `int`.
 
@@ -5328,6 +5703,8 @@ Source: [dns.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_1bcfab65d6580d34"></a>
 ## `evdns_base_new`
 
+Initialize the asynchronous DNS library.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5341,21 +5718,24 @@ Source: [dns.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_base_new ( struct event_base * event_base , int initialize_nameservers )
 ```
 
-Initialize the asynchronous DNS library.
-
-This function initializes support for non-blocking name resolution by
-calling evdns_resolv_conf_parse() on UNIX and
-evdns_config_windows_nameservers() on Windows.
-
 **Result:** evdns_base object if successful, or NULL if an error occurred.
-
-see: evdns_base_free()
 
 **Call shape [`evdns_base_new`](../net.lm2#L13727):**
 
 ```lm2
 net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function initializes support for non-blocking name resolution by
+calling evdns_resolv_conf_parse() on UNIX and
+evdns_config_windows_nameservers() on Windows.
+
+see: evdns_base_free()
+
+</details>
 
 **C implementation:** [evdns.c:3966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3966)
 
@@ -5366,6 +5746,8 @@ Source: [dns.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_9ab972531dc51df6"></a>
 ## `evdns_base_resolv_conf_parse`
+
+Parse a resolv.conf file.
 
 ### Arguments
 
@@ -5381,7 +5763,17 @@ Source: [dns.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evdns_base_resolv_conf_parse ( struct evdns_base * base , int flags , const char * const filename )
 ```
 
-Parse a resolv.conf file.
+**Result:** 0 if successful, or various positive error codes if an error
+occurred (see above)
+
+**Call shape [`evdns_base_resolv_conf_parse`](../net.lm2#L13268):**
+
+```lm2
+net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The 'flags' parameter determines what information is parsed from the
 resolv.conf file. See the man page for resolv.conf for the format of this
@@ -5396,16 +5788,9 @@ memory, 5 = short read from file, 6 = no nameservers listed in the file
 
 5 short read from file
 
-**Result:** 0 if successful, or various positive error codes if an error
-occurred (see above)
-
 see: resolv.conf(3), evdns_config_windows_nameservers()
 
-**Call shape [`evdns_base_resolv_conf_parse`](../net.lm2#L13268):**
-
-```lm2
-net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
-```
+</details>
 
 **C implementation:** [evdns.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3632)
 
@@ -5416,6 +5801,8 @@ Source: [evdns.c:3630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_02cc02a7111188e2"></a>
 ## `evdns_base_resolve_ipv4`
+
+Lookup an A record for a given name.
 
 ### Arguments
 
@@ -5433,19 +5820,22 @@ Source: [evdns.c:3630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv4 ( struct evdns_base * base , const char * name , int flags , evdns_callback_type callback , void * ptr )
 ```
 
-Lookup an A record for a given name.
-
-exported function
-
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
-
-see: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
 **Call shape [`evdns_base_resolve_ipv4`](../net.lm2#L13215):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+see: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+
+</details>
 
 **C implementation:** [evdns.c:2918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2918)
 
@@ -5456,6 +5846,8 @@ Source: [evdns.c:2916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_fbac7dc5f8b88385"></a>
 ## `evdns_base_resolve_ipv6`
+
+Lookup an AAAA record for a given name.
 
 ### Arguments
 
@@ -5473,19 +5865,22 @@ Source: [evdns.c:2916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv6 ( struct evdns_base * base , const char * name , int flags , evdns_callback_type callback , void * ptr )
 ```
 
-Lookup an AAAA record for a given name.
-
-exported function
-
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
-
-see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
 **Call shape [`evdns_base_resolve_ipv6`](../net.lm2#L13226):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+
+</details>
 
 **C implementation:** [evdns.c:2955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2955)
 
@@ -5496,6 +5891,8 @@ Source: [evdns.c:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_8eddfd2058a04b44"></a>
 ## `evdns_base_resolve_reverse`
+
+Lookup a PTR record for a given IP address.
 
 ### Arguments
 
@@ -5513,17 +5910,20 @@ Source: [evdns.c:2953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse ( struct evdns_base * base , const struct in_addr * in , int flags , evdns_callback_type callback , void * ptr )
 ```
 
-Lookup a PTR record for a given IP address.
-
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
-
-see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
 **Call shape [`evdns_base_resolve_reverse`](../net.lm2#L13327):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+
+</details>
 
 **C implementation:** [evdns.c:2990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2990)
 
@@ -5534,6 +5934,8 @@ Source: [dns.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_225bcf2b3c13c06d"></a>
 ## `evdns_base_resolve_reverse_ipv6`
+
+Lookup a PTR record for a given IPv6 address.
 
 ### Arguments
 
@@ -5551,17 +5953,20 @@ Source: [dns.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse_ipv6 ( struct evdns_base * base , const struct in6_addr * in , int flags , evdns_callback_type callback , void * ptr )
 ```
 
-Lookup a PTR record for a given IPv6 address.
-
 **Result:** an evdns_request object if successful, or NULL if an error occurred.
-
-see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
 
 **Call shape [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L13307):**
 
 ```lm2
 net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+
+</details>
 
 **C implementation:** [evdns.c:3024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3024)
 
@@ -5572,6 +5977,8 @@ Source: [dns.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_2b924d11610d13b9"></a>
 ## `evdns_base_resume`
+
+Resume normal operation and continue any suspended resolve requests.
 
 ### Arguments
 
@@ -5585,22 +5992,25 @@ Source: [dns.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evdns_base_resume ( struct evdns_base * base )
 ```
 
-Resume normal operation and continue any suspended resolve requests.
-
-Re-attempt resolves left in limbo after an earlier call to
-evdns_base_clear_nameservers_and_suspend().
-
-exported function
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: evdns_base_clear_nameservers_and_suspend()
 
 **Call shape [`evdns_base_resume`](../net.lm2#L16052):**
 
 ```lm2
 net\event\libevent\evdns_base_resume(input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Re-attempt resolves left in limbo after an earlier call to
+evdns_base_clear_nameservers_and_suspend().
+
+exported function
+
+see: evdns_base_clear_nameservers_and_suspend()
+
+</details>
 
 **C implementation:** [evdns.c:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2489)
 
@@ -5611,6 +6021,8 @@ Source: [evdns.c:2487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_46bd7f292c672611"></a>
 ## `evdns_base_search_add`
+
+Add a domain to the list of search domains
 
 ### Arguments
 
@@ -5623,10 +6035,6 @@ Source: [evdns.c:2487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , const char * domain )
 ```
 
-Add a domain to the list of search domains
-
-exported function
-
 **Native result:** `void`.
 
 **Call shape [`evdns_base_search_add`](../net.lm2#L13133):**
@@ -5634,6 +6042,13 @@ exported function
 ```lm2
 net\event\libevent\evdns_base_search_add(input_base input_domain)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+</details>
 
 **C implementation:** [evdns.c:3175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3175)
 
@@ -5645,6 +6060,8 @@ Source: [evdns.c:3173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_f0510649d1dafadd"></a>
 ## `evdns_base_search_clear`
 
+Clear the list of search domains.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5655,10 +6072,6 @@ Source: [evdns.c:3173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void evdns_base_search_clear ( struct evdns_base * base )
 ```
 
-Clear the list of search domains.
-
-exported function
-
 **Native result:** `void`.
 
 **Call shape [`evdns_base_search_clear`](../net.lm2#L16068):**
@@ -5666,6 +6079,13 @@ exported function
 ```lm2
 net\event\libevent\evdns_base_search_clear(input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+</details>
 
 **C implementation:** [evdns.c:3123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3123)
 
@@ -5676,6 +6096,8 @@ Source: [evdns.c:3121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_f9cdd4c5d977a792"></a>
 ## `evdns_base_search_ndots_set`
+
+Set the 'ndots' parameter for searches.
 
 ### Arguments
 
@@ -5688,13 +6110,6 @@ Source: [evdns.c:3121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base , const int ndots )
 ```
 
-Set the 'ndots' parameter for searches.
-
-Sets the number of dots which, when found in a name, causes
-the first query to be without any search domain.
-
-exported function
-
 **Native result:** `void`.
 
 **Call shape [`evdns_base_search_ndots_set`](../net.lm2#L13238):**
@@ -5702,6 +6117,16 @@ exported function
 ```lm2
 net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Sets the number of dots which, when found in a name, causes
+the first query to be without any search domain.
+
+exported function
+
+</details>
 
 **C implementation:** [evdns.c:3187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3187)
 
@@ -5712,6 +6137,8 @@ Source: [evdns.c:3185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_a4c06117174516a3"></a>
 ## `evdns_base_set_option`
+
+Set the value of a configuration option.
 
 ### Arguments
 
@@ -5727,7 +6154,16 @@ Source: [evdns.c:3185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evdns_base_set_option ( struct evdns_base * base , const char * option , const char * val )
 ```
 
-Set the value of a configuration option.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_base_set_option`](../net.lm2#L13174):**
+
+```lm2
+net\event\libevent\evdns_base_set_option(input_base input_option input_val)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The currently available configuration options are:
 
@@ -5740,13 +6176,7 @@ a colon.
 
 exported function
 
-**Result:** 0 if successful, or -1 if an error occurred
-
-**Call shape [`evdns_base_set_option`](../net.lm2#L13174):**
-
-```lm2
-net\event\libevent\evdns_base_set_option(input_base input_option input_val)
-```
+</details>
 
 **C implementation:** [evdns.c:3461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3461)
 
@@ -5757,6 +6187,8 @@ Source: [evdns.c:3459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_54500d07803e88fa"></a>
 ## `evdns_cancel_request`
+
+Cancels a pending DNS resolution request.
 
 ### Arguments
 
@@ -5769,19 +6201,22 @@ Source: [evdns.c:3459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void evdns_cancel_request ( struct evdns_base * base , struct evdns_request * req )
 ```
 
-Cancels a pending DNS resolution request.
-
-exported function
-
 **Native result:** `void`.
-
-see: evdns_base_resolve_ipv4(), evdns_base_resolve_ipv6, evdns_base_resolve_reverse
 
 **Call shape [`evdns_cancel_request`](../net.lm2#L13356):**
 
 ```lm2
 net\event\libevent\evdns_cancel_request(input_base input_req)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+see: evdns_base_resolve_ipv4(), evdns_base_resolve_ipv6, evdns_base_resolve_reverse
+
+</details>
 
 **C implementation:** [evdns.c:2882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2882)
 
@@ -5793,6 +6228,8 @@ Source: [evdns.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_3380e5269ae40c3e"></a>
 ## `evdns_clear_nameservers_and_suspend`
 
+Remove all configured nameservers, and suspend all pending resolves.
+
 ### Arguments
 
 No arguments.
@@ -5803,11 +6240,18 @@ No arguments.
 EVENT2_EXPORT_SYMBOL int evdns_clear_nameservers_and_suspend ( void )
 ```
 
-Remove all configured nameservers, and suspend all pending resolves.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_clear_nameservers_and_suspend`](../net.lm2#L15155):**
+
+```lm2
+net\event\libevent\evdns_clear_nameservers_and_suspend()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Resolves will not necessarily be re-attempted until evdns_resume() is called.
-
-**Result:** 0 if successful, or -1 if an error occurred
 
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
@@ -5815,11 +6259,7 @@ function is evdns_base_clear_nameservers_and_suspend().
 
 see: evdns_resume()
 
-**Call shape [`evdns_clear_nameservers_and_suspend`](../net.lm2#L15155):**
-
-```lm2
-net\event\libevent\evdns_clear_nameservers_and_suspend()
-```
+</details>
 
 **C implementation:** [evdns.c:2481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2481)
 
@@ -5831,6 +6271,8 @@ Source: [dns_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_039eb0cadd5352fe"></a>
 ## `evdns_close_server_port`
 
+Close down a DNS server port, and free associated structures.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5841,10 +6283,6 @@ Source: [dns_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * port )
 ```
 
-Close down a DNS server port, and free associated structures.
-
-exported function
-
 **Native result:** `void`.
 
 **Call shape [`evdns_close_server_port`](../net.lm2#L16089):**
@@ -5852,6 +6290,13 @@ exported function
 ```lm2
 net\event\libevent\evdns_close_server_port(input_port)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+</details>
 
 **C implementation:** [evdns.c:1764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1764)
 
@@ -5891,6 +6336,8 @@ Source: [dns_compat.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_de13133b74486fb3"></a>
 ## `evdns_count_nameservers`
 
+Get the number of configured nameservers.
+
 ### Arguments
 
 No arguments.
@@ -5901,14 +6348,21 @@ No arguments.
 EVENT2_EXPORT_SYMBOL int evdns_count_nameservers ( void )
 ```
 
-Get the number of configured nameservers.
+**Result:** the number of configured nameservers
+
+**Call shape [`evdns_count_nameservers`](../net.lm2#L15167):**
+
+```lm2
+net\event\libevent\evdns_count_nameservers()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This returns the number of configured nameservers (not necessarily the
 number of running nameservers).  This is useful for double-checking
 whether our calls to the various nameserver configuration functions
 have been successful.
-
-**Result:** the number of configured nameservers
 
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
@@ -5916,11 +6370,7 @@ function is evdns_base_count_nameservers().
 
 see: evdns_nameserver_add()
 
-**Call shape [`evdns_count_nameservers`](../net.lm2#L15167):**
-
-```lm2
-net\event\libevent\evdns_count_nameservers()
-```
+</details>
 
 **C implementation:** [evdns.c:2409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2409)
 
@@ -5931,6 +6381,8 @@ Source: [dns_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_8cfa2f49ac4f6674"></a>
 ## `evdns_err_to_string`
+
+Convert a DNS error code to a string.
 
 ### Arguments
 
@@ -5943,8 +6395,6 @@ Source: [dns_compat.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EVENT2_EXPORT_SYMBOL const char * evdns_err_to_string ( int err )
 ```
-
-Convert a DNS error code to a string.
 
 **Result:** a string containing an explanation of the error code
 
@@ -5964,6 +6414,8 @@ Source: [dns.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_c28b906639162a8c"></a>
 ## `evdns_get_global_base`
 
+Return the global evdns_base created by event_init() and used by the other deprecated functions.
+
 ### Arguments
 
 No arguments.
@@ -5974,18 +6426,21 @@ No arguments.
 EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_get_global_base ( void )
 ```
 
-Return the global evdns_base created by event_init() and used by the other deprecated functions.
-
 **Native result:** `struct evdns_base *`.
-
-deprecated: This function is deprecated because use of the global
-evdns_base is error-prone.
 
 **Call shape [`evdns_get_global_base`](../net.lm2#L15238):**
 
 ```lm2
 net\event\libevent\evdns_get_global_base()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: This function is deprecated because use of the global
+evdns_base is error-prone.
+
+</details>
 
 **C implementation:** [evdns.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-383)
 
@@ -5996,6 +6451,8 @@ Source: [dns_compat.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_cce549c09fbf80d3"></a>
 ## `evdns_getaddrinfo`
+
+Make a non-blocking getaddrinfo request using the dns_base in 'dns_base'.
 
 ### Arguments
 
@@ -6014,7 +6471,16 @@ Source: [dns_compat.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 EVENT2_EXPORT_SYMBOL struct evdns_getaddrinfo_request * evdns_getaddrinfo ( struct evdns_base * dns_base , const char * nodename , const char * servname , const struct evutil_addrinfo * hints_in , evdns_getaddrinfo_cb cb , void * arg )
 ```
 
-Make a non-blocking getaddrinfo request using the dns_base in 'dns_base'.
+**Native result:** `struct evdns_getaddrinfo_request *`.
+
+**Call shape [`evdns_getaddrinfo`](../net.lm2#L13195):**
+
+```lm2
+net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If we can answer the request immediately (with an error or not!), then we
 invoke cb immediately and return NULL.  Otherwise we return
@@ -6031,13 +6497,7 @@ Limitations:
 - For ai_socktype, we only handle SOCKTYPE_STREAM, SOCKTYPE_UDP, and 0.
 - For ai_protocol, we only handle IPPROTO_TCP, IPPROTO_UDP, and 0.
 
-**Native result:** `struct evdns_getaddrinfo_request *`.
-
-**Call shape [`evdns_getaddrinfo`](../net.lm2#L13195):**
-
-```lm2
-net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
-```
+</details>
 
 **C implementation:** [evdns.c:4704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4704)
 
@@ -6049,6 +6509,8 @@ Source: [dns.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_3b87e7b31e4110b3"></a>
 ## `evdns_getaddrinfo_cancel`
 
+Cancel an in-progress evdns_getaddrinfo. This MUST NOT be called after the getaddrinfo's callback has been invoked. The resolves will be canceled, and the callback will be invoked with the error EVUTIL_EAI_CANCEL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6058,8 +6520,6 @@ Source: [dns.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_request * req )
 ```
-
-Cancel an in-progress evdns_getaddrinfo. This MUST NOT be called after the getaddrinfo's callback has been invoked. The resolves will be canceled, and the callback will be invoked with the error EVUTIL_EAI_CANCEL.
 
 **Native result:** `void`.
 
@@ -6092,6 +6552,8 @@ Source: [dns.h:725](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_ed1be4a534686786"></a>
 ## `evdns_init`
 
+Initialize the asynchronous DNS library.
+
 ### Arguments
 
 No arguments.
@@ -6102,13 +6564,20 @@ No arguments.
 EVENT2_EXPORT_SYMBOL int evdns_init ( void )
 ```
 
-Initialize the asynchronous DNS library.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_init`](../net.lm2#L15174):**
+
+```lm2
+net\event\libevent\evdns_init()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function initializes support for non-blocking name resolution by
 calling evdns_resolv_conf_parse() on UNIX and
 evdns_config_windows_nameservers() on Windows.
-
-**Result:** 0 if successful, or -1 if an error occurred
 
 deprecated: This function is deprecated because it always uses the current
 event base, and is easily confused by multiple calls to event_init(), and
@@ -6118,11 +6587,7 @@ evdns_base_new().
 
 see: evdns_shutdown()
 
-**Call shape [`evdns_init`](../net.lm2#L15174):**
-
-```lm2
-net\event\libevent\evdns_init()
-```
+</details>
 
 **C implementation:** [evdns.c:4055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4055)
 
@@ -6133,6 +6598,8 @@ Source: [dns_compat.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_0a8e0a2dc3c013b7"></a>
 ## `evdns_nameserver_add`
+
+Add a nameserver.
 
 ### Arguments
 
@@ -6146,12 +6613,19 @@ Source: [dns_compat.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 EVENT2_EXPORT_SYMBOL int evdns_nameserver_add ( unsigned long int address )
 ```
 
-Add a nameserver.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_nameserver_add`](../net.lm2#L16972):**
+
+```lm2
+net\event\libevent\evdns_nameserver_add(input_address)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The address should be an IPv4 address in network byte order.
 The type of address is chosen so that it matches in_addr.s_addr.
-
-**Result:** 0 if successful, or -1 if an error occurred
 
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
@@ -6159,11 +6633,7 @@ function is evdns_base_nameserver_add().
 
 see: evdns_nameserver_ip_add()
 
-**Call shape [`evdns_nameserver_add`](../net.lm2#L16972):**
-
-```lm2
-net\event\libevent\evdns_nameserver_add(input_address)
-```
+</details>
 
 **C implementation:** [evdns.c:2620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2620)
 
@@ -6174,6 +6644,8 @@ Source: [dns_compat.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_85c60de4273b12f6"></a>
 ## `evdns_nameserver_ip_add`
+
+Add a nameserver.
 
 ### Arguments
 
@@ -6187,12 +6659,19 @@ Source: [dns_compat.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL int evdns_nameserver_ip_add ( const char * ip_as_string )
 ```
 
-Add a nameserver.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_nameserver_ip_add`](../net.lm2#L10012):**
+
+```lm2
+net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This wraps the evdns_nameserver_add() function by parsing a string as an IP
 address and adds it as a nameserver.
-
-**Result:** 0 if successful, or -1 if an error occurred
 
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
@@ -6200,11 +6679,7 @@ function is evdns_base_nameserver_ip_add().
 
 see: evdns_nameserver_add()
 
-**Call shape [`evdns_nameserver_ip_add`](../net.lm2#L10012):**
-
-```lm2
-net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
-```
+</details>
 
 **C implementation:** [evdns.c:2672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2672)
 
@@ -6215,6 +6690,8 @@ Source: [dns_compat.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_b64b653ea7facd00"></a>
 ## `evdns_resolv_conf_parse`
+
+Parse a resolv.conf file.
 
 ### Arguments
 
@@ -6229,7 +6706,17 @@ Source: [dns_compat.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL int evdns_resolv_conf_parse ( int flags , const char * const filename )
 ```
 
-Parse a resolv.conf file.
+**Result:** 0 if successful, or various positive error codes if an error
+occurred (see above)
+
+**Call shape [`evdns_resolv_conf_parse`](../net.lm2#L11475):**
+
+```lm2
+net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The 'flags' parameter determines what information is parsed from the
 resolv.conf file. See the man page for resolv.conf for the format of this
@@ -6242,20 +6729,13 @@ If this function encounters an error, the possible return values are: 1 =
 failed to open file, 2 = failed to stat file, 3 = file too large, 4 = out of
 memory, 5 = short read from file, 6 = no nameservers listed in the file
 
-**Result:** 0 if successful, or various positive error codes if an error
-occurred (see above)
-
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
 function is evdns_base_resolv_conf_parse().
 
 see: resolv.conf(3), evdns_config_windows_nameservers()
 
-**Call shape [`evdns_resolv_conf_parse`](../net.lm2#L11475):**
-
-```lm2
-net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
-```
+</details>
 
 **C implementation:** [evdns.c:3728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3728)
 
@@ -6266,6 +6746,8 @@ Source: [dns_compat.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_040544eb9f3899d0"></a>
 ## `evdns_resolve_ipv4`
+
+Lookup an A record for a given name.
 
 ### Arguments
 
@@ -6282,9 +6764,16 @@ Source: [dns_compat.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv4 ( const char * name , int flags , evdns_callback_type callback , void * ptr )
 ```
 
-Lookup an A record for a given name.
-
 **Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_resolve_ipv4`](../net.lm2#L11267):**
+
+```lm2
+net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
@@ -6292,11 +6781,7 @@ function is evdns_base_resolve_ipv4().
 
 see: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
-**Call shape [`evdns_resolve_ipv4`](../net.lm2#L11267):**
-
-```lm2
-net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
-```
+</details>
 
 **C implementation:** [evdns.c:2945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2945)
 
@@ -6307,6 +6792,8 @@ Source: [dns_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_e0a3d05a8394a85c"></a>
 ## `evdns_resolve_ipv6`
+
+Lookup an AAAA record for a given name.
 
 ### Arguments
 
@@ -6323,17 +6810,20 @@ Source: [dns_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv6 ( const char * name , int flags , evdns_callback_type callback , void * ptr )
 ```
 
-Lookup an AAAA record for a given name.
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
 
 **Call shape [`evdns_resolve_ipv6`](../net.lm2#L11277):**
 
 ```lm2
 net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
+
+</details>
 
 **C implementation:** [evdns.c:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2983)
 
@@ -6344,6 +6834,8 @@ Source: [dns_compat.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_01dc36860f7d1a5b"></a>
 ## `evdns_resolve_reverse`
+
+Lookup a PTR record for a given IP address.
 
 ### Arguments
 
@@ -6360,9 +6852,16 @@ Source: [dns_compat.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse ( const struct in_addr * in , int flags , evdns_callback_type callback , void * ptr )
 ```
 
-Lookup a PTR record for a given IP address.
-
 **Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_resolve_reverse`](../net.lm2#L11780):**
+
+```lm2
+net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
@@ -6370,11 +6869,7 @@ function is evdns_base_resolve_reverse().
 
 see: evdns_resolve_reverse_ipv6()
 
-**Call shape [`evdns_resolve_reverse`](../net.lm2#L11780):**
-
-```lm2
-net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
-```
+</details>
 
 **C implementation:** [evdns.c:3018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3018)
 
@@ -6385,6 +6880,8 @@ Source: [dns_compat.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_9fb0ad58aaf8746d"></a>
 ## `evdns_resolve_reverse_ipv6`
+
+Lookup a PTR record for a given IPv6 address.
 
 ### Arguments
 
@@ -6401,9 +6898,16 @@ Source: [dns_compat.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse_ipv6 ( const struct in6_addr * in , int flags , evdns_callback_type callback , void * ptr )
 ```
 
-Lookup a PTR record for a given IPv6 address.
-
 **Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_resolve_reverse_ipv6`](../net.lm2#L11762):**
+
+```lm2
+net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
@@ -6411,11 +6915,7 @@ function is evdns_base_resolve_reverse_ipv6().
 
 see: evdns_resolve_reverse_ipv6()
 
-**Call shape [`evdns_resolve_reverse_ipv6`](../net.lm2#L11762):**
-
-```lm2
-net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
-```
+</details>
 
 **C implementation:** [evdns.c:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3058)
 
@@ -6427,6 +6927,8 @@ Source: [dns_compat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_981755167c6bbbd1"></a>
 ## `evdns_resume`
 
+Resume normal operation and continue any suspended resolve requests.
+
 ### Arguments
 
 No arguments.
@@ -6437,12 +6939,19 @@ No arguments.
 EVENT2_EXPORT_SYMBOL int evdns_resume ( void )
 ```
 
-Resume normal operation and continue any suspended resolve requests.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`evdns_resume`](../net.lm2#L15181):**
+
+```lm2
+net\event\libevent\evdns_resume()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Re-attempt resolves left in limbo after an earlier call to
 evdns_clear_nameservers_and_suspend().
-
-**Result:** 0 if successful, or -1 if an error occurred
 
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
@@ -6450,11 +6959,7 @@ function is evdns_base_resume().
 
 see: evdns_clear_nameservers_and_suspend()
 
-**Call shape [`evdns_resume`](../net.lm2#L15181):**
-
-```lm2
-net\event\libevent\evdns_resume()
-```
+</details>
 
 **C implementation:** [evdns.c:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2499)
 
@@ -6466,6 +6971,8 @@ Source: [dns_compat.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_eb6a83188878671b"></a>
 ## `evdns_search_add`
 
+Add a domain to the list of search domains
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6476,19 +6983,22 @@ Source: [dns_compat.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
 ```
 
-Add a domain to the list of search domains
-
 **Native result:** `void`.
-
-deprecated: This function is deprecated because it does not allow the
-caller to specify which evdns_base it applies to.  The recommended
-function is evdns_base_search_add().
 
 **Call shape [`evdns_search_add`](../net.lm2#L9990):**
 
 ```lm2
 net\event\libevent\evdns_search_add(input_domain)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: This function is deprecated because it does not allow the
+caller to specify which evdns_base it applies to.  The recommended
+function is evdns_base_search_add().
+
+</details>
 
 **C implementation:** [evdns.c:3181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3181)
 
@@ -6500,6 +7010,8 @@ Source: [dns_compat.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_afe93db6ce0b69e1"></a>
 ## `evdns_search_clear`
 
+Clear the list of search domains.
+
 ### Arguments
 
 No arguments.
@@ -6508,19 +7020,22 @@ No arguments.
 EVENT2_EXPORT_SYMBOL void evdns_search_clear ( void )
 ```
 
-Clear the list of search domains.
-
 **Native result:** `void`.
-
-deprecated: This function is deprecated because it does not allow the
-caller to specify which evdns_base it applies to.  The recommended
-function is evdns_base_search_clear().
 
 **Call shape [`evdns_search_clear`](../net.lm2#L15309):**
 
 ```lm2
 net\event\libevent\evdns_search_clear()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: This function is deprecated because it does not allow the
+caller to specify which evdns_base it applies to.  The recommended
+function is evdns_base_search_clear().
+
+</details>
 
 **C implementation:** [evdns.c:3131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3131)
 
@@ -6532,6 +7047,8 @@ Source: [dns_compat.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_f2e3f52ddc9703a3"></a>
 ## `evdns_search_ndots_set`
 
+Set the 'ndots' parameter for searches.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6542,22 +7059,25 @@ Source: [dns_compat.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
 ```
 
-Set the 'ndots' parameter for searches.
-
-Sets the number of dots which, when found in a name, causes
-the first query to be without any search domain.
-
 **Native result:** `void`.
-
-deprecated: This function is deprecated because it does not allow the
-caller to specify which evdns_base it applies to.  The recommended
-function is evdns_base_search_ndots_set().
 
 **Call shape [`evdns_search_ndots_set`](../net.lm2#L10071):**
 
 ```lm2
 net\event\libevent\evdns_search_ndots_set(input_ndots)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Sets the number of dots which, when found in a name, causes
+the first query to be without any search domain.
+
+deprecated: This function is deprecated because it does not allow the
+caller to specify which evdns_base it applies to.  The recommended
+function is evdns_base_search_ndots_set().
+
+</details>
 
 **C implementation:** [evdns.c:3195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3195)
 
@@ -6568,6 +7088,8 @@ Source: [dns_compat.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_381cc6042d1846c0"></a>
 ## `evdns_server_request_add_a_reply`
+
+exported function
 
 ### Arguments
 
@@ -6584,8 +7106,6 @@ Source: [dns_compat.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_a_reply ( struct evdns_server_request * req , const char * name , int n , const void * addrs , int ttl )
 ```
-
-exported function
 
 **Native result:** `int`.
 
@@ -6605,6 +7125,8 @@ Source: [evdns.c:1849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_2e5760c67a7bafc9"></a>
 ## `evdns_server_request_add_aaaa_reply`
 
+exported function
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6620,8 +7142,6 @@ Source: [evdns.c:1849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_aaaa_reply ( struct evdns_server_request * req , const char * name , int n , const void * addrs , int ttl )
 ```
-
-exported function
 
 **Native result:** `int`.
 
@@ -6641,6 +7161,8 @@ Source: [evdns.c:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_b81c8bbe519985c0"></a>
 ## `evdns_server_request_add_cname_reply`
 
+exported function
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6655,8 +7177,6 @@ Source: [evdns.c:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_cname_reply ( struct evdns_server_request * req , const char * name , const char * cname , int ttl )
 ```
-
-exported function
 
 **Native result:** `int`.
 
@@ -6676,6 +7196,8 @@ Source: [evdns.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_66b6066da8cddcab"></a>
 ## `evdns_server_request_add_ptr_reply`
 
+exported function
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6691,8 +7213,6 @@ Source: [evdns.c:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_ptr_reply ( struct evdns_server_request * req , struct in_addr * in , const char * inaddr_name , const char * hostname , int ttl )
 ```
-
-exported function
 
 **Native result:** `int`.
 
@@ -6711,6 +7231,8 @@ Source: [evdns.c:1867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_43ea2308600523bd"></a>
 ## `evdns_server_request_add_reply`
+
+Functions to add an answer to an in-progress DNS reply.
 
 ### Arguments
 
@@ -6732,10 +7254,6 @@ Source: [evdns.c:1867](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evdns_server_request_add_reply ( struct evdns_server_request * req , int section , const char * name , int type , int dns_class , int ttl , int datalen , int is_name , const char * data )
 ```
 
-Functions to add an answer to an in-progress DNS reply.
-
-exported function
-
 **Native result:** `int`.
 
 **Call shape [`evdns_server_request_add_reply`](../net.lm2#L13467):**
@@ -6743,6 +7261,13 @@ exported function
 ```lm2
 net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+</details>
 
 **C implementation:** [evdns.c:1778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1778)
 
@@ -6753,6 +7278,8 @@ Source: [evdns.c:1776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_ac091d22e584d78b"></a>
 ## `evdns_server_request_drop`
+
+Free a DNS request without sending back a reply.
 
 ### Arguments
 
@@ -6765,10 +7292,6 @@ Source: [evdns.c:1776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evdns_server_request_drop ( struct evdns_server_request * req )
 ```
-
-Free a DNS request without sending back a reply.
-
-exported function
 
 **Native result:** `int`.
 
@@ -6790,6 +7313,13 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+</details>
+
 **C implementation:** [evdns.c:2156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2156)
 
 Source: [evdns.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2154) · [dns.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L684) · [dns.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L688)
@@ -6799,6 +7329,8 @@ Source: [evdns.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_0cbbb6b3e89a932b"></a>
 ## `evdns_server_request_get_requesting_addr`
+
+Get the address that made a DNS request.
 
 ### Arguments
 
@@ -6814,10 +7346,6 @@ Source: [evdns.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evdns_server_request_get_requesting_addr ( struct evdns_server_request * req , struct sockaddr * sa , int addr_len )
 ```
 
-Get the address that made a DNS request.
-
-exported function
-
 **Native result:** `int`.
 
 **Call shape [`evdns_server_request_get_requesting_addr`](../net.lm2#L13501):**
@@ -6825,6 +7353,13 @@ exported function
 ```lm2
 net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+</details>
 
 **C implementation:** [evdns.c:2165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2165)
 
@@ -6835,6 +7370,8 @@ Source: [evdns.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_a1a786dcc153bc7a"></a>
 ## `evdns_server_request_respond`
+
+Send back a response to a DNS request, and free the request structure.
 
 ### Arguments
 
@@ -6849,10 +7386,6 @@ Source: [evdns.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evdns_server_request_respond ( struct evdns_server_request * req , int err )
 ```
 
-Send back a response to a DNS request, and free the request structure.
-
-exported function
-
 **Native result:** `int`.
 
 **Call shape [`evdns_server_request_respond`](../net.lm2#L13429):**
@@ -6860,6 +7393,13 @@ exported function
 ```lm2
 net\event\libevent\evdns_server_request_respond(input_req input_err)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+</details>
 
 **C implementation:** [evdns.c:2008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2008)
 
@@ -6870,6 +7410,8 @@ Source: [evdns.c:2006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_10e2d0e9ad3ea970"></a>
 ## `evdns_server_request_set_flags`
+
+Sets some flags in a reply we're building. Allows setting of the AA or RD flags
 
 ### Arguments
 
@@ -6882,10 +7424,6 @@ Source: [evdns.c:2006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_request * req , int flags )
 ```
 
-Sets some flags in a reply we're building. Allows setting of the AA or RD flags
-
-exported function
-
 **Native result:** `void`.
 
 **Call shape [`evdns_server_request_set_flags`](../net.lm2#L13440):**
@@ -6893,6 +7431,13 @@ exported function
 ```lm2
 net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function
+
+</details>
 
 **C implementation:** [evdns.c:1902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1902)
 
@@ -6904,6 +7449,8 @@ Source: [evdns.c:1900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_14a2f8295f36de73"></a>
 ## `evdns_set_log_fn`
 
+Set the callback function to handle DNS log messages. If this callback is not set, evdns log messages are handled with the regular Libevent logging system.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6913,8 +7460,6 @@ Source: [evdns.c:1900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_log_fn ( evdns_debug_log_fn_type fn )
 ```
-
-Set the callback function to handle DNS log messages. If this callback is not set, evdns log messages are handled with the regular Libevent logging system.
 
 **Native result:** `void`.
 
@@ -6934,6 +7479,8 @@ Source: [dns.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_7bc999be1e9ea6bd"></a>
 ## `evdns_set_option`
 
+Set the value of a configuration option.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6948,23 +7495,26 @@ Source: [dns.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evdns_set_option ( const char * option , const char * val , int flags )
 ```
 
-Set the value of a configuration option.
-
-The currently available configuration options are:
-
-ndots, timeout, max-timeouts, max-inflight, and attempts
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-deprecated: This function is deprecated because it does not allow the
-caller to specify which evdns_base it applies to.  The recommended
-function is evdns_base_set_option().
 
 **Call shape [`evdns_set_option`](../net.lm2#L11172):**
 
 ```lm2
 net\event\libevent\evdns_set_option(input_option input_val input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The currently available configuration options are:
+
+ndots, timeout, max-timeouts, max-inflight, and attempts
+
+deprecated: This function is deprecated because it does not allow the
+caller to specify which evdns_base it applies to.  The recommended
+function is evdns_base_set_option().
+
+</details>
 
 **C implementation:** [evdns.c:3576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3576)
 
@@ -6976,6 +7526,8 @@ Source: [dns_compat.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e681641ccf39b6aa"></a>
 ## `evdns_set_random_bytes_fn`
 
+Set a callback used to generate random bytes. By default, we use the same function as passed to evdns_set_transaction_id_fn to generate bytes two at a time. If a function is provided here, it's also used to generate transaction IDs.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6986,11 +7538,6 @@ Source: [dns_compat.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , size_t ) )
 ```
 
-Set a callback used to generate random bytes. By default, we use the same function as passed to evdns_set_transaction_id_fn to generate bytes two at a time. If a function is provided here, it's also used to generate transaction IDs.
-
-NOTE: This function has no effect in Libevent 2.0.4-alpha and later,
-since Libevent now provides its own secure RNG.
-
 **Native result:** `void`.
 
 **Call shape [`evdns_set_random_bytes_fn`](../net.lm2#L10546):**
@@ -6998,6 +7545,14 @@ since Libevent now provides its own secure RNG.
 ```lm2
 net\event\libevent\evdns_set_random_bytes_fn(input_fn)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: This function has no effect in Libevent 2.0.4-alpha and later,
+since Libevent now provides its own secure RNG.
+
+</details>
 
 **C implementation:** [evdns.c:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1327)
 
@@ -7009,6 +7564,8 @@ Source: [dns.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_95dccda8052e2146"></a>
 ## `evdns_set_transaction_id_fn`
 
+Set a callback that will be invoked to generate transaction IDs. By default, we pick transaction IDs based on the current clock time, which is bad for security.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7018,8 +7575,6 @@ Source: [dns.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EVENT2_EXPORT_SYMBOL void evdns_set_transaction_id_fn ( ev_uint16_t ( * fn ) ( void ) )
 ```
-
-Set a callback that will be invoked to generate transaction IDs. By default, we pick transaction IDs based on the current clock time, which is bad for security.
 
 **Native result:** `void`.
 
@@ -7039,6 +7594,8 @@ Source: [dns.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_b761cb3f5bd608a4"></a>
 ## `evdns_shutdown`
 
+Shut down the asynchronous DNS resolver and terminate all active requests.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7049,13 +7606,20 @@ Source: [dns.h:577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL void evdns_shutdown ( int fail_requests )
 ```
 
-Shut down the asynchronous DNS resolver and terminate all active requests.
+**Native result:** `void`.
+
+**Call shape [`evdns_shutdown`](../net.lm2#L11156):**
+
+```lm2
+net\event\libevent\evdns_shutdown(input_fail_requests)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the 'fail_requests' option is enabled, all active requests will return
 an empty result with the error flag set to DNS_ERR_SHUTDOWN. Otherwise,
 the requests will be silently discarded.
-
-**Native result:** `void`.
 
 deprecated: This function is deprecated because it does not allow the
 caller to specify which evdns_base it applies to.  The recommended
@@ -7063,11 +7627,7 @@ function is evdns_base_shutdown().
 
 see: evdns_init()
 
-**Call shape [`evdns_shutdown`](../net.lm2#L11156):**
-
-```lm2
-net\event\libevent\evdns_shutdown(input_fail_requests)
-```
+</details>
 
 **C implementation:** [evdns.c:4185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4185)
 
@@ -7078,6 +7638,8 @@ Source: [dns_compat.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_aa37703d68629e10"></a>
 ## `event_active`
+
+Make an event active.
 
 ### Arguments
 
@@ -7091,7 +7653,16 @@ Source: [dns_compat.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 EVENT2_EXPORT_SYMBOL void event_active ( struct event * ev , int res , short ncalls )
 ```
 
-Make an event active.
+**Native result:** `void`.
+
+**Call shape [`event_active`](../net.lm2#L14076):**
+
+```lm2
+net\event\libevent\active(input_ev input_res input_ncalls)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 You can use this function on a pending or a non-pending event to make it
 active, so that its callback will be run by event_base_dispatch() or
@@ -7100,13 +7671,7 @@ event_base_loop().
 One common use in multithreaded programs is to wake the thread running
 event_base_loop() from another thread.
 
-**Native result:** `void`.
-
-**Call shape [`event_active`](../net.lm2#L14076):**
-
-```lm2
-net\event\libevent\active(input_ev input_res input_ncalls)
-```
+</details>
 
 **C implementation:** [event.c:2915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2915)
 
@@ -7117,6 +7682,8 @@ Source: [event.h:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_2778bef8bf38c4f4"></a>
 ## `event_add`
+
+Add an event to the set of pending events.
 
 ### Arguments
 
@@ -7131,7 +7698,16 @@ Source: [event.h:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_add ( struct event * ev , const struct timeval * timeout )
 ```
 
-Add an event to the set of pending events.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`event_add`](../net.lm2#L14090):**
+
+```lm2
+net\event\libevent\add(input_ev input_timeout)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The function event_add() schedules the execution of the event 'ev' when the
 condition specified by event_assign() or event_new() occurs, or when the time
@@ -7145,15 +7721,9 @@ in calls to event_assign() until it is no longer pending.
 If the event in the ev argument already has a scheduled timeout, calling
 event_add() replaces the old timeout with the new one if tv is non-NULL.
 
-**Result:** 0 if successful, or -1 if an error occurred
-
 see: event_del(), event_assign(), event_new()
 
-**Call shape [`event_add`](../net.lm2#L14090):**
-
-```lm2
-net\event\libevent\add(input_ev input_timeout)
-```
+</details>
 
 **C implementation:** [event.c:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2498)
 
@@ -7164,6 +7734,8 @@ Source: [event.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_51b37fa35eef5070"></a>
 ## `event_assign`
+
+Prepare a new, already-allocated event structure to be added.
 
 ### Arguments
 
@@ -7182,7 +7754,16 @@ Source: [event.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_assign ( struct event * , struct event_base * , evutil_socket_t , short , event_callback_fn , void * )
 ```
 
-Prepare a new, already-allocated event structure to be added.
+**Result:** 0 if success, or -1 on invalid arguments.
+
+**Call shape [`event_assign`](../net.lm2#L14112):**
+
+```lm2
+net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The function event_assign() prepares the event structure ev to be used
 in future calls to event_add() and event_del().  Unlike event_new(), it
@@ -7207,16 +7788,10 @@ or pending!
 The arguments for this function, and the behavior of the events that it
 makes, are as for event_new().
 
-**Result:** 0 if success, or -1 on invalid arguments.
-
 see: event_new(), event_add(), event_del(), event_base_once(),
 event_get_struct_event_size()
 
-**Call shape [`event_assign`](../net.lm2#L14112):**
-
-```lm2
-net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
-```
+</details>
 
 **C implementation:** [event.c:2127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2127)
 
@@ -7227,6 +7802,8 @@ Source: [event.h:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_cfa23c3fd857adaf"></a>
 ## `event_base_active_by_fd`
+
+Activates all pending events for the given fd and event mask.
 
 ### Arguments
 
@@ -7240,11 +7817,6 @@ Source: [event.h:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void event_base_active_by_fd ( struct event_base * base , evutil_socket_t fd , short events )
 ```
 
-Activates all pending events for the given fd and event mask.
-
-This function activates pending events only.  Events which have not been
-added will not become active.
-
 **Native result:** `void`.
 
 **Call shape [`event_base_active_by_fd`](../net.lm2#L13639):**
@@ -7252,6 +7824,14 @@ added will not become active.
 ```lm2
 net\event\libevent\base_active_by_fd(input_base input_fd input_events)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function activates pending events only.  Events which have not been
+added will not become active.
+
+</details>
 
 **C implementation:** [event.c:3840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3840)
 
@@ -7263,6 +7843,8 @@ Source: [event.h:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_62734ad1bcca81ce"></a>
 ## `event_base_active_by_signal`
 
+Activates all pending signals with a given signal number
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7273,11 +7855,6 @@ Source: [event.h:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base , int sig )
 ```
-
-Activates all pending signals with a given signal number
-
-This function activates pending events only.  Events which have not been
-added will not become active.
 
 **Native result:** `void`.
 
@@ -7300,6 +7877,14 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This function activates pending events only.  Events which have not been
+added will not become active.
+
+</details>
+
 **C implementation:** [event.c:3876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3876)
 
 Source: [event.h:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1575) · [event.h:1585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1585)
@@ -7309,6 +7894,8 @@ Source: [event.h:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_32409816402c5b1f"></a>
 ## `event_base_dispatch`
+
+Event dispatching loop
 
 ### Arguments
 
@@ -7322,22 +7909,25 @@ Source: [event.h:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_base_dispatch ( struct event_base * )
 ```
 
-Event dispatching loop
-
-This loop will run the event base until either there are no more pending or
-active, or until something calls event_base_loopbreak() or
-event_base_loopexit().
-
 **Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
 no events were pending or active.
-
-see: event_base_loop()
 
 **Call shape [`event_base_dispatch`](../net.lm2#L16165):**
 
 ```lm2
 net\event\libevent\base_dispatch(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This loop will run the event base until either there are no more pending or
+active, or until something calls event_base_loopbreak() or
+event_base_loopexit().
+
+see: event_base_loop()
+
+</details>
 
 **C implementation:** [event.c:1829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1829)
 
@@ -7348,6 +7938,8 @@ Source: [event.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_c84316023cb6570f"></a>
 ## `event_base_dump_events`
+
+Writes a human-readable description of all inserted and/or active events to a provided stdio stream.
 
 ### Arguments
 
@@ -7360,11 +7952,6 @@ Source: [event.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void event_base_dump_events ( struct event_base * , FILE * )
 ```
 
-Writes a human-readable description of all inserted and/or active events to a provided stdio stream.
-
-This is intended for debugging; its format is not guaranteed to be the same
-between libevent versions.
-
 **Native result:** `void`.
 
 **Call shape [`event_base_dump_events`](../net.lm2#L13756):**
@@ -7372,6 +7959,14 @@ between libevent versions.
 ```lm2
 net\event\libevent\base_dump_events(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is intended for debugging; its format is not guaranteed to be the same
+between libevent versions.
+
+</details>
 
 **C implementation:** [event.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3828)
 
@@ -7382,6 +7977,8 @@ Source: [event.h:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_16e4f7480de8b912"></a>
 ## `event_base_foreach_event`
+
+Iterate over all added or active events events in an event loop, and invoke a given callback on each one.
 
 ### Arguments
 
@@ -7397,7 +7994,17 @@ Source: [event.h:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_base_foreach_event ( struct event_base * base , event_base_foreach_event_cb fn , void * arg )
 ```
 
-Iterate over all added or active events events in an event loop, and invoke a given callback on each one.
+**Result:** 0 if we iterated over every event, or the value returned by the
+callback function if the loop exited early.
+
+**Call shape [`event_base_foreach_event`](../net.lm2#L13567):**
+
+```lm2
+net\event\libevent\base_foreach_event(input_base input_fn input_arg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The callback must not call any function that modifies the event base, that
 modifies any event in the event base, or that adds or removes any event to
@@ -7414,14 +8021,7 @@ encounter will be the ones you added yourself.
 The callback function must return 0 to continue iteration, or some other
 integer to stop iterating.
 
-**Result:** 0 if we iterated over every event, or the value returned by the
-callback function if the loop exited early.
-
-**Call shape [`event_base_foreach_event`](../net.lm2#L13567):**
-
-```lm2
-net\event\libevent\base_foreach_event(input_base input_fn input_arg)
-```
+</details>
 
 **C implementation:** [event.c:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3813)
 
@@ -7433,6 +8033,8 @@ Source: [event.h:1592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_4a48b24cff169686"></a>
 ## `event_base_free`
 
+Deallocate all memory associated with an event_base, and free the base.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7443,14 +8045,6 @@ Source: [event.h:1592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void event_base_free ( struct event_base * )
 ```
 
-Deallocate all memory associated with an event_base, and free the base.
-
-Note that this function will not close any fds or free any memory passed
-to event_new as the argument to callback.
-
-If there are any pending finalizer callbacks, this function will invoke
-them.
-
 **Native result:** `void`.
 
 **Call shape [`event_base_free`](../net.lm2#L16202):**
@@ -7458,6 +8052,17 @@ them.
 ```lm2
 net\event\libevent\base_free(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that this function will not close any fds or free any memory passed
+to event_new as the argument to callback.
+
+If there are any pending finalizer callbacks, this function will invoke
+them.
+
+</details>
 
 **C implementation:** [event.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-955)
 
@@ -7469,6 +8074,8 @@ Source: [event.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_09bd217470e59479"></a>
 ## `event_base_free_nofinalize`
 
+As event_base_free, but do not run finalizers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7478,8 +8085,6 @@ Source: [event.h:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL void event_base_free_nofinalize ( struct event_base * )
 ```
-
-As event_base_free, but do not run finalizers.
 
 **Native result:** `void`.
 
@@ -7499,6 +8104,8 @@ Source: [event.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_92c9cde96a6fb1d2"></a>
 ## `event_base_get_features`
 
+Return a bitmask of the features implemented by an event base. This will be a bitwise OR of one or more of the values of event_method_feature
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7511,17 +8118,20 @@ Source: [event.h:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_base_get_features ( const struct event_base * base )
 ```
 
-Return a bitmask of the features implemented by an event base. This will be a bitwise OR of one or more of the values of event_method_feature
-
 **Native result:** `int`.
-
-see: event_method_feature
 
 **Call shape [`event_base_get_features`](../net.lm2#L15488):**
 
 ```lm2
 net\event\libevent\base_get_features(input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: event_method_feature
+
+</details>
 
 **C implementation:** [event.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-564)
 
@@ -7532,6 +8142,8 @@ Source: [event.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_2b7b0bbd45a3ad46"></a>
 ## `event_base_get_max_events`
+
+Get the maximum number of events in a given event_base as specified in the flags.
 
 ### Arguments
 
@@ -7546,8 +8158,6 @@ Source: [event.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_max_events ( struct event_base * , unsigned int , int )
 ```
-
-Get the maximum number of events in a given event_base as specified in the flags.
 
 **Result:** the number of events specified in the flags
 
@@ -7567,6 +8177,8 @@ Source: [event.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_59469cea266f6a57"></a>
 ## `event_base_get_method`
 
+Get the kernel event notification mechanism used by Libevent.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7578,8 +8190,6 @@ Source: [event.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_base * )
 ```
-
-Get the kernel event notification mechanism used by Libevent.
 
 **Result:** a string identifying the kernel event mechanism (kqueue, epoll, etc.)
 
@@ -7599,6 +8209,8 @@ Source: [event.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_908f177a39f2cda5"></a>
 ## `event_base_get_npriorities`
 
+Get the number of different event priorities.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7611,17 +8223,20 @@ Source: [event.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_base_get_npriorities ( struct event_base * eb )
 ```
 
-Get the number of different event priorities.
-
 **Result:** Number of different event priorities
-
-see: event_base_priority_init()
 
 **Call shape [`event_base_get_npriorities`](../net.lm2#L16277):**
 
 ```lm2
 net\event\libevent\base_get_npriorities(input_eb)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: event_base_priority_init()
+
+</details>
 
 **C implementation:** [event.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1280)
 
@@ -7632,6 +8247,8 @@ Source: [event.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_f39065169f2b00fa"></a>
 ## `event_base_get_num_events`
+
+Gets the number of events in event_base, as specified in the flags.
 
 ### Arguments
 
@@ -7645,18 +8262,6 @@ Source: [event.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int event_base_get_num_events ( struct event_base * , unsigned int )
 ```
-
-Gets the number of events in event_base, as specified in the flags.
-
-Since event base has some internal events added to make some of its
-functionalities work, EVENT_BASE_COUNT_ADDED may return more than the
-number of events you added using event_add().
-
-If you pass EVENT_BASE_COUNT_ACTIVE and EVENT_BASE_COUNT_ADDED together, an
-active event will be counted twice. However, this might not be the case in
-future libevent versions.  The return value is an indication of the work
-load, but the user shouldn't rely on the exact value as this may change in
-the future.
 
 **Result:** the number of events specified in the flags
 
@@ -7678,6 +8283,21 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Since event base has some internal events added to make some of its
+functionalities work, EVENT_BASE_COUNT_ADDED may return more than the
+number of events you added using event_add().
+
+If you pass EVENT_BASE_COUNT_ACTIVE and EVENT_BASE_COUNT_ADDED together, an
+active event will be counted twice. However, this might not be the case in
+future libevent versions.  The return value is an indication of the work
+load, but the user shouldn't rely on the exact value as this may change in
+the future.
+
+</details>
+
 **C implementation:** [event.c:1294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1294)
 
 Source: [event.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L422) · [event.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L441) · [event.c:1294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1294)
@@ -7687,6 +8307,8 @@ Source: [event.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_6dda938c70b4c28b"></a>
 ## `event_base_get_running_event`
+
+If called from within the callback for an event, returns that event.
 
 ### Arguments
 
@@ -7700,11 +8322,6 @@ Source: [event.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL struct event * event_base_get_running_event ( struct event_base * base )
 ```
 
-If called from within the callback for an event, returns that event.
-
-The behavior of this function is not defined when called from outside the
-callback function for an event.
-
 **Native result:** `struct event *`.
 
 **Call shape [`event_base_get_running_event`](../net.lm2#L16243):**
@@ -7712,6 +8329,14 @@ callback function for an event.
 ```lm2
 net\event\libevent\base_get_running_event(input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The behavior of this function is not defined when called from outside the
+callback function for an event.
+
+</details>
 
 **C implementation:** [event.c:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2208)
 
@@ -7722,6 +8347,8 @@ Source: [event.h:1309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_1076e3ce8a395c35"></a>
 ## `event_base_gettimeofday_cached`
+
+Sets 'tv' to the current time (as returned by gettimeofday()), looking at the cached value in 'base' if possible, and calling gettimeofday() or clock_gettime() as appropriate if there is no cached time.
 
 ### Arguments
 
@@ -7736,14 +8363,6 @@ Source: [event.h:1309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_base_gettimeofday_cached ( struct event_base * base , struct timeval * tv )
 ```
 
-Sets 'tv' to the current time (as returned by gettimeofday()), looking at the cached value in 'base' if possible, and calling gettimeofday() or clock_gettime() as appropriate if there is no cached time.
-
-Generally, this value will only be cached while actually
-processing event callbacks, and may be very inaccurate if your
-callbacks take a long time to execute.
-
-Returns 0 on success, negative on failure.
-
 **Native result:** `int`.
 
 **Call shape [`event_base_gettimeofday_cached`](../net.lm2#L13919):**
@@ -7751,6 +8370,17 @@ Returns 0 on success, negative on failure.
 ```lm2
 net\event\libevent\base_gettimeofday_cached(input_base input_tv)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Generally, this value will only be cached while actually
+processing event callbacks, and may be very inaccurate if your
+callbacks take a long time to execute.
+
+Returns 0 on success, negative on failure.
+
+</details>
 
 **C implementation:** [event.c:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-438)
 
@@ -7761,6 +8391,8 @@ Source: [event.h:1621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_f4c02001c59e8b83"></a>
 ## `event_base_got_break`
+
+Checks if the event loop was told to abort immediately by event_base_loopbreak().
 
 ### Arguments
 
@@ -7774,22 +8406,25 @@ Source: [event.h:1621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_base_got_break ( struct event_base * )
 ```
 
-Checks if the event loop was told to abort immediately by event_base_loopbreak().
-
-This function will return true for an event_base at every point after
-event_base_loopbreak() is called, until the event loop is next entered.
-
 **Result:** true if event_base_loopbreak() was called on this event base,
 or 0 otherwise
-
-see: event_base_loopbreak()
-see: event_base_got_exit()
 
 **Call shape [`event_base_got_break`](../net.lm2#L16172):**
 
 ```lm2
 net\event\libevent\base_got_break(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function will return true for an event_base at every point after
+event_base_loopbreak() is called, until the event loop is next entered.
+
+see: event_base_loopbreak()
+see: event_base_got_exit()
+
+</details>
 
 **C implementation:** [event.c:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1909)
 
@@ -7800,6 +8435,8 @@ Source: [event.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_31fd4ec49747bbb6"></a>
 ## `event_base_got_exit`
+
+Checks if the event loop was told to exit by event_base_loopexit().
 
 ### Arguments
 
@@ -7813,22 +8450,25 @@ Source: [event.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_base_got_exit ( struct event_base * )
 ```
 
-Checks if the event loop was told to exit by event_base_loopexit().
-
-This function will return true for an event_base at every point after
-event_loopexit() is called, until the event loop is next entered.
-
 **Result:** true if event_base_loopexit() was called on this event base,
 or 0 otherwise
-
-see: event_base_loopexit()
-see: event_base_got_break()
 
 **Call shape [`event_base_got_exit`](../net.lm2#L16179):**
 
 ```lm2
 net\event\libevent\base_got_exit(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function will return true for an event_base at every point after
+event_loopexit() is called, until the event loop is next entered.
+
+see: event_base_loopexit()
+see: event_base_got_break()
+
+</details>
 
 **C implementation:** [event.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1919)
 
@@ -7839,6 +8479,8 @@ Source: [event.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_4fef9bfbb6a0040c"></a>
 ## `event_base_init_common_timeout`
+
+Prepare an event_base to use a large number of timeouts with the same duration.
 
 ### Arguments
 
@@ -7853,7 +8495,16 @@ Source: [event.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( struct event_base * base , const struct timeval * duration )
 ```
 
-Prepare an event_base to use a large number of timeouts with the same duration.
+**Native result:** `const struct timeval *`.
+
+**Call shape [`event_base_init_common_timeout`](../net.lm2#L13800):**
+
+```lm2
+net\event\libevent\base_init_common_timeout(input_base input_duration)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Libevent's default scheduling algorithm is optimized for having a large
 number of timeouts with their durations more or less randomly
@@ -7870,13 +8521,7 @@ schedule the event more efficiently.
 (This optimization probably will not be worthwhile until you have thousands
 or tens of thousands of events with the same timeout.)
 
-**Native result:** `const struct timeval *`.
-
-**Call shape [`event_base_init_common_timeout`](../net.lm2#L13800):**
-
-```lm2
-net\event\libevent\base_init_common_timeout(input_base input_duration)
-```
+</details>
 
 **C implementation:** [event.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1501)
 
@@ -7887,6 +8532,8 @@ Source: [event.h:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_078414b9fe964ae4"></a>
 ## `event_base_loop`
+
+Wait for events to become active, and run their callbacks.
 
 ### Arguments
 
@@ -7901,7 +8548,17 @@ Source: [event.h:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_base_loop ( struct event_base * , int )
 ```
 
-Wait for events to become active, and run their callbacks.
+**Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
+no events were pending or active.
+
+**Call shape [`event_base_loop`](../net.lm2#L13695):**
+
+```lm2
+net\event\libevent\base_loop(input_arg1 input_arg2)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This is a more flexible version of event_base_dispatch().
 
@@ -7910,17 +8567,10 @@ pending or active events, or until something calls event_base_loopbreak() or
 event_base_loopexit().  You can override this behavior with the 'flags'
 argument.
 
-**Result:** 0 if successful, -1 if an error occurred, or 1 if we exited because
-no events were pending or active.
-
 see: event_base_loopexit(), event_base_dispatch(), EVLOOP_ONCE,
 EVLOOP_NONBLOCK
 
-**Call shape [`event_base_loop`](../net.lm2#L13695):**
-
-```lm2
-net\event\libevent\base_loop(input_arg1 input_arg2)
-```
+</details>
 
 **C implementation:** [event.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1937)
 
@@ -7931,6 +8581,8 @@ Source: [event.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_484f1091a0b8b1ba"></a>
 ## `event_base_loopbreak`
+
+Abort the active event_base_loop() immediately.
 
 ### Arguments
 
@@ -7944,7 +8596,16 @@ Source: [event.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_base_loopbreak ( struct event_base * )
 ```
 
-Abort the active event_base_loop() immediately.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`event_base_loopbreak`](../net.lm2#L16186):**
+
+```lm2
+net\event\libevent\base_loopbreak(input_arg1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 event_base_loop() will abort the loop after the next event is completed;
 event_base_loopbreak() is typically invoked from this event's callback.
@@ -7952,15 +8613,9 @@ This behavior is analogous to the "break;" statement.
 
 Subsequent invocations of event_base_loop() will proceed normally.
 
-**Result:** 0 if successful, or -1 if an error occurred
-
 see: event_base_loopexit()
 
-**Call shape [`event_base_loopbreak`](../net.lm2#L16186):**
-
-```lm2
-net\event\libevent\base_loopbreak(input_arg1)
-```
+</details>
 
 **C implementation:** [event.c:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1871)
 
@@ -7971,6 +8626,8 @@ Source: [event.h:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_cfa33e90186fe5db"></a>
 ## `event_base_loopcontinue`
+
+Tell the active event_base_loop() to scan for new events immediately.
 
 ### Arguments
 
@@ -7984,7 +8641,16 @@ Source: [event.h:846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_base_loopcontinue ( struct event_base * )
 ```
 
-Tell the active event_base_loop() to scan for new events immediately.
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`event_base_loopcontinue`](../net.lm2#L16193):**
+
+```lm2
+net\event\libevent\base_loopcontinue(input_arg1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Calling this function makes the currently active event_base_loop()
 start the loop over again (scanning for new events) after the current
@@ -7996,15 +8662,9 @@ This behavior is analogous to the "continue;" statement.
 
 Subsequent invocations of event loop will proceed normally.
 
-**Result:** 0 if successful, or -1 if an error occurred
-
 see: event_base_loopbreak()
 
-**Call shape [`event_base_loopcontinue`](../net.lm2#L16193):**
-
-```lm2
-net\event\libevent\base_loopcontinue(input_arg1)
-```
+</details>
 
 **C implementation:** [event.c:1890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1890)
 
@@ -8015,6 +8675,8 @@ Source: [event.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_6198be5e3c1b5d10"></a>
 ## `event_base_loopexit`
+
+Exit the event loop after the specified time
 
 ### Arguments
 
@@ -8029,7 +8691,16 @@ Source: [event.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_base_loopexit ( struct event_base * , const struct timeval * )
 ```
 
-Exit the event loop after the specified time
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`event_base_loopexit`](../net.lm2#L13788):**
+
+```lm2
+net\event\libevent\base_loopexit(input_arg1 input_arg2)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The next event_base_loop() iteration after the given timer expires will
 complete normally (handling all queued events) then exit without
@@ -8037,15 +8708,9 @@ blocking for events again.
 
 Subsequent invocations of event_base_loop() will proceed normally.
 
-**Result:** 0 if successful, or -1 if an error occurred
-
 see: event_base_loopbreak()
 
-**Call shape [`event_base_loopexit`](../net.lm2#L13788):**
-
-```lm2
-net\event\libevent\base_loopexit(input_arg1 input_arg2)
-```
+</details>
 
 **C implementation:** [event.c:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1858)
 
@@ -8057,6 +8722,8 @@ Source: [event.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_085861865ad929fa"></a>
 ## `event_base_new`
 
+Create and return a new event_base to use with the rest of Libevent.
+
 ### Arguments
 
 No arguments.
@@ -8067,17 +8734,20 @@ No arguments.
 EVENT2_EXPORT_SYMBOL struct event_base * event_base_new ( void )
 ```
 
-Create and return a new event_base to use with the rest of Libevent.
-
 **Result:** a new event_base on success, or NULL on failure.
-
-see: event_base_free(), event_base_new_with_config()
 
 **Call shape [`event_base_new`](../net.lm2#L15248):**
 
 ```lm2
 net\event\libevent\base_new()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: event_base_free(), event_base_new_with_config()
+
+</details>
 
 **C implementation:** [event.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-520)
 
@@ -8088,6 +8758,8 @@ Source: [event.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_ee64172afe9db741"></a>
 ## `event_base_new_with_config`
+
+Initialize the event API.
 
 ### Arguments
 
@@ -8101,22 +8773,25 @@ Source: [event.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL struct event_base * event_base_new_with_config ( const struct event_config * )
 ```
 
-Initialize the event API.
-
-Use event_base_new_with_config() to initialize a new event base, taking
-the specified configuration under consideration.  The configuration object
-can currently be used to avoid certain event notification mechanisms.
-
 **Result:** an initialized event_base that can be used to registering events,
 or NULL if no event base can be created with the requested event_config.
-
-see: event_base_new(), event_base_free(), event_init(), event_assign()
 
 **Call shape [`event_base_new_with_config`](../net.lm2#L15501):**
 
 ```lm2
 net\event\libevent\base_new_with_config(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Use event_base_new_with_config() to initialize a new event base, taking
+the specified configuration under consideration.  The configuration object
+can currently be used to avoid certain event notification mechanisms.
+
+see: event_base_new(), event_base_free(), event_init(), event_assign()
+
+</details>
 
 **C implementation:** [event.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-605)
 
@@ -8127,6 +8802,8 @@ Source: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_cc31fc81ea9fdc12"></a>
 ## `event_base_once`
+
+Schedule a one-time event
 
 ### Arguments
 
@@ -8145,7 +8822,16 @@ Source: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_base_once ( struct event_base * , evutil_socket_t , short , event_callback_fn , void * , const struct timeval * )
 ```
 
-Schedule a one-time event
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`event_base_once`](../net.lm2#L13661):**
+
+```lm2
+net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The function event_base_once() is similar to event_new().  However, it
 schedules a callback to be called exactly once, and does not require the
@@ -8157,13 +8843,7 @@ the internal memory will get freed by event_base_free() if the event
 is never triggered.  The 'arg' value, however, will not get freed in either
 case--you'll need to free that on your own if you want it to go away.
 
-**Result:** 0 if successful, or -1 if an error occurred
-
-**Call shape [`event_base_once`](../net.lm2#L13661):**
-
-```lm2
-net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
-```
+</details>
 
 **C implementation:** [event.c:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2065)
 
@@ -8174,6 +8854,8 @@ Source: [event.h:1184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_3477461d34689354"></a>
 ## `event_base_priority_init`
+
+Set the number of different event priorities
 
 ### Arguments
 
@@ -8188,7 +8870,16 @@ Source: [event.h:1184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_base_priority_init ( struct event_base * , int )
 ```
 
-Set the number of different event priorities
+**Result:** 0 if successful, or -1 if an error occurred
+
+**Call shape [`event_base_priority_init`](../net.lm2#L13703):**
+
+```lm2
+net\event\libevent\base_priority_init(input_arg1 input_arg2)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 By default Libevent schedules all active events with the same priority.
 However, some time it is desirable to process some events with a higher
@@ -8209,15 +8900,9 @@ events again, before running less-urgent events.  Less-urgent events
 will not have their callbacks run until there are no events more urgent
 than them that want to be active.
 
-**Result:** 0 if successful, or -1 if an error occurred
-
 see: event_priority_set()
 
-**Call shape [`event_base_priority_init`](../net.lm2#L13703):**
-
-```lm2
-net\event\libevent\base_priority_init(input_arg1 input_arg2)
-```
+</details>
 
 **C implementation:** [event.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1240)
 
@@ -8228,6 +8913,8 @@ Source: [event.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_fcecdccc8b9e7b79"></a>
 ## `event_base_set`
+
+Associate a different event base with an event.
 
 ### Arguments
 
@@ -8242,10 +8929,6 @@ Source: [event.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_base_set ( struct event_base * , struct event * )
 ```
 
-Associate a different event base with an event.
-
-The event to be associated must not be currently active or pending.
-
 **Result:** 0 on success, -1 on failure.
 
 **Call shape [`event_base_set`](../net.lm2#L13893):**
@@ -8253,6 +8936,13 @@ The event to be associated must not be currently active or pending.
 ```lm2
 net\event\libevent\base_set(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The event to be associated must not be currently active or pending.
+
+</details>
 
 **C implementation:** [event.c:2178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2178)
 
@@ -8263,6 +8953,8 @@ Source: [event.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_3ab997edb248fb3a"></a>
 ## `event_base_update_cache_time`
+
+Update cached_tv in the 'base' to the current time
 
 ### Arguments
 
@@ -8276,7 +8968,16 @@ Source: [event.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_base_update_cache_time ( struct event_base * base )
 ```
 
-Update cached_tv in the 'base' to the current time
+**Result:** 0 on success, -1 on failure
+
+**Call shape [`event_base_update_cache_time`](../net.lm2#L16219):**
+
+```lm2
+net\event\libevent\base_update_cache_time(input_base)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 You can use this function is useful for selectively increasing
 the accuracy of the cached time value in 'base' during callbacks
@@ -8286,13 +8987,7 @@ This function has no effect if the base is currently not in its
 event loop, or if timeval caching is disabled via
 EVENT_BASE_FLAG_NO_CACHE_TIME.
 
-**Result:** 0 on success, -1 on failure
-
-**Call shape [`event_base_update_cache_time`](../net.lm2#L16219):**
-
-```lm2
-net\event\libevent\base_update_cache_time(input_base)
-```
+</details>
 
 **C implementation:** [event.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-475)
 
@@ -8303,6 +8998,8 @@ Source: [event.h:1636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_eb8d012952d41e6d"></a>
 ## `event_config_avoid_method`
+
+Enters an event method that should be avoided into the configuration.
 
 ### Arguments
 
@@ -8317,13 +9014,6 @@ Source: [event.h:1636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_config_avoid_method ( struct event_config * cfg , const char * method )
 ```
 
-Enters an event method that should be avoided into the configuration.
-
-This can be used to avoid event mechanisms that do not support certain
-file descriptor types, or for debugging to avoid certain event
-mechanisms.  An application can make use of multiple event bases to
-accommodate incompatible file descriptor types.
-
 **Result:** 0 on success, -1 on failure.
 
 **Call shape [`event_config_avoid_method`](../net.lm2#L13963):**
@@ -8331,6 +9021,16 @@ accommodate incompatible file descriptor types.
 ```lm2
 net\event\libevent\config_avoid_method(input_cfg input_method)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This can be used to avoid event mechanisms that do not support certain
+file descriptor types, or for debugging to avoid certain event
+mechanisms.  An application can make use of multiple event bases to
+accommodate incompatible file descriptor types.
+
+</details>
 
 **C implementation:** [event.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1181)
 
@@ -8342,6 +9042,8 @@ Source: [event.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_ac141703798839e9"></a>
 ## `event_config_free`
 
+Deallocates all memory associated with an event configuration object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8351,8 +9053,6 @@ Source: [event.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL void event_config_free ( struct event_config * cfg )
 ```
-
-Deallocates all memory associated with an event configuration object
 
 **Native result:** `void`.
 
@@ -8372,6 +9072,8 @@ Source: [event.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_112cf53faa61fce1"></a>
 ## `event_config_new`
 
+Allocates a new event configuration object.
+
 ### Arguments
 
 No arguments.
@@ -8382,21 +9084,24 @@ No arguments.
 EVENT2_EXPORT_SYMBOL struct event_config * event_config_new ( void )
 ```
 
-Allocates a new event configuration object.
-
-The event configuration object can be used to change the behavior of
-an event base.
-
 **Result:** an event_config object that can be used to store configuration, or
 NULL if an error is encountered.
-
-see: event_base_new_with_config(), event_config_free(), event_config
 
 **Call shape [`event_config_new`](../net.lm2#L15264):**
 
 ```lm2
 net\event\libevent\config_new()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The event configuration object can be used to change the behavior of
+an event base.
+
+see: event_base_new_with_config(), event_config_free(), event_config
+
+</details>
 
 **C implementation:** [event.c:1136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1136)
 
@@ -8407,6 +9112,8 @@ Source: [event.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_5e070aac9bcbdc0f"></a>
 ## `event_config_require_features`
+
+Enters a required event method feature that the application demands.
 
 ### Arguments
 
@@ -8421,7 +9128,16 @@ Source: [event.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_config_require_features ( struct event_config * cfg , int feature )
 ```
 
-Enters a required event method feature that the application demands.
+**Result:** 0 on success, -1 on failure.
+
+**Call shape [`event_config_require_features`](../net.lm2#L13992):**
+
+```lm2
+net\event\libevent\config_require_features(input_cfg input_feature)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note that not every feature or combination of features is supported
 on every platform.  Code that requests features should be prepared
@@ -8435,15 +9151,9 @@ event_config_require_features(cfg, 0);
 base = event_base_new_with_config(cfg);
 }
 
-**Result:** 0 on success, -1 on failure.
-
 see: event_method_feature, event_base_new_with_config()
 
-**Call shape [`event_config_require_features`](../net.lm2#L13992):**
-
-```lm2
-net\event\libevent\config_require_features(input_cfg input_feature)
-```
+</details>
 
 **C implementation:** [event.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1198)
 
@@ -8454,6 +9164,8 @@ Source: [event.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_0caeb88ecdeb45ba"></a>
 ## `event_config_set_flag`
+
+Sets one or more flags to configure what parts of the eventual event_base will be initialized, and how they'll work.
 
 ### Arguments
 
@@ -8468,17 +9180,20 @@ Source: [event.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_config_set_flag ( struct event_config * cfg , int flag )
 ```
 
-Sets one or more flags to configure what parts of the eventual event_base will be initialized, and how they'll work.
-
 **Native result:** `int`.
-
-see: event_base_config_flags, event_base_new_with_config()
 
 **Call shape [`event_config_set_flag`](../net.lm2#L14005):**
 
 ```lm2
 net\event\libevent\config_set_flag(input_cfg input_flag)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: event_base_config_flags, event_base_new_with_config()
+
+</details>
 
 **C implementation:** [event.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1172)
 
@@ -8489,6 +9204,8 @@ Source: [event.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_f9bfeda706c15992"></a>
 ## `event_config_set_max_dispatch_interval`
+
+Record an interval and/or a number of callbacks after which the event base should check for new events. By default, the event base will run as many events are as activated at the highest activated priority before checking for new events. If you configure it by setting max_interval, it will check the time after each callback, and not allow more than max_interval to elapse before checking for new events. If you configure it by setting max_callbacks to a value >= 0, it will run no more than max_callbacks callbacks before checking for new events.
 
 ### Arguments
 
@@ -8505,13 +9222,6 @@ Source: [event.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_config_set_max_dispatch_interval ( struct event_config * cfg , const struct timeval * max_interval , int max_callbacks , int min_priority )
 ```
 
-Record an interval and/or a number of callbacks after which the event base should check for new events. By default, the event base will run as many events are as activated at the highest activated priority before checking for new events. If you configure it by setting max_interval, it will check the time after each callback, and not allow more than max_interval to elapse before checking for new events. If you configure it by setting max_callbacks to a value >= 0, it will run no more than max_callbacks callbacks before checking for new events.
-
-This option can decrease the latency of high-priority events, and
-avoid priority inversions where multiple low-priority events keep us from
-polling for high-priority events, but at the expense of slightly decreasing
-the throughput.  Use it with caution!
-
 **Result:** 0 on success, -1 on failure.
 
 **Call shape [`event_config_set_max_dispatch_interval`](../net.lm2#L14030):**
@@ -8519,6 +9229,16 @@ the throughput.  Use it with caution!
 ```lm2
 net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This option can decrease the latency of high-priority events, and
+avoid priority inversions where multiple low-priority events keep us from
+polling for high-priority events, but at the expense of slightly decreasing
+the throughput.  Use it with caution!
+
+</details>
 
 **C implementation:** [event.c:1217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1217)
 
@@ -8529,6 +9249,8 @@ Source: [event.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_04f0409438304710"></a>
 ## `event_config_set_num_cpus_hint`
+
+Records a hint for the number of CPUs in the system. This is used for tuning thread pools, etc, for optimal performance. In Libevent 2.0, it is only on Windows, and only when IOCP is in use.
 
 ### Arguments
 
@@ -8542,8 +9264,6 @@ Source: [event.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int event_config_set_num_cpus_hint ( struct event_config * cfg , int cpus )
 ```
-
-Records a hint for the number of CPUs in the system. This is used for tuning thread pools, etc, for optimal performance. In Libevent 2.0, it is only on Windows, and only when IOCP is in use.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -8563,6 +9283,8 @@ Source: [event.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_119b9432b55ba9d2"></a>
 ## `event_debug_unassign`
 
+When debugging mode is enabled, informs Libevent that an event should no longer be considered as assigned. When debugging mode is not enabled, does nothing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8573,19 +9295,22 @@ Source: [event.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void event_debug_unassign ( struct event * )
 ```
 
-When debugging mode is enabled, informs Libevent that an event should no longer be considered as assigned. When debugging mode is not enabled, does nothing.
-
-This function must only be called on a non-added event.
-
 **Native result:** `void`.
-
-see: event_enable_debug_mode()
 
 **Call shape [`event_debug_unassign`](../net.lm2#L16122):**
 
 ```lm2
 net\event\libevent\debug_unassign(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function must only be called on a non-added event.
+
+see: event_enable_debug_mode()
+
+</details>
 
 **C implementation:** [event.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2251)
 
@@ -8596,6 +9321,8 @@ Source: [event.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_ed45d876d0d16da8"></a>
 ## `event_del`
+
+Remove an event from the set of monitored events.
 
 ### Arguments
 
@@ -8609,21 +9336,24 @@ Source: [event.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int event_del ( struct event * )
 ```
 
-Remove an event from the set of monitored events.
-
-The function event_del() will cancel the event in the argument ev.  If the
-event has already executed or has never been added the call will have no
-effect.
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: event_add()
 
 **Call shape [`event_del`](../net.lm2#L16112):**
 
 ```lm2
 net\event\libevent\del(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The function event_del() will cancel the event in the argument ev.  If the
+event has already executed or has never been added the call will have no
+effect.
+
+see: event_add()
+
+</details>
 
 **C implementation:** [event.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2801)
 
@@ -8634,6 +9364,8 @@ Source: [event.h:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_18d4867401e46262"></a>
 ## `event_del_block`
+
+As event_del(), but always blocks while the event's callback is running in another thread, even if the event was constructed with the EV_FINALIZE flag.
 
 ### Arguments
 
@@ -8646,8 +9378,6 @@ Source: [event.h:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int event_del_block ( struct event * ev )
 ```
-
-As event_del(), but always blocks while the event's callback is running in another thread, even if the event was constructed with the EV_FINALIZE flag.
 
 **Native result:** `int`.
 
@@ -8667,6 +9397,8 @@ Source: [event.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_bdf387f0cc5f561c"></a>
 ## `event_del_noblock`
 
+As event_del(), but never blocks while the event's callback is running in another thread, even if the event was constructed without the EV_FINALIZE flag.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8678,8 +9410,6 @@ Source: [event.h:1268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int event_del_noblock ( struct event * ev )
 ```
-
-As event_del(), but never blocks while the event's callback is running in another thread, even if the event was constructed without the EV_FINALIZE flag.
 
 **Native result:** `int`.
 
@@ -8699,6 +9429,8 @@ Source: [event.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_714cab424469dae7"></a>
 ## `event_dispatch`
 
+Loop to process events.
+
 ### Arguments
 
 No arguments.
@@ -8709,13 +9441,20 @@ No arguments.
 EVENT2_EXPORT_SYMBOL int event_dispatch ( void )
 ```
 
-Loop to process events.
+**Native result:** `int`.
+
+**Call shape [`event_dispatch`](../net.lm2#L15148):**
+
+```lm2
+net\event\libevent\dispatch()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Like event_base_dispatch(), but uses the "current" base.
 
 Wait continuously for events.  We exit only if no events are left.
-
-**Native result:** `int`.
 
 deprecated: This function is deprecated because it is easily confused by
 multiple calls to event_init(), and because it is not safe for
@@ -8723,11 +9462,7 @@ multithreaded use.  The replacement is event_base_dispatch().
 
 see: event_base_dispatch(), event_init()
 
-**Call shape [`event_dispatch`](../net.lm2#L15148):**
-
-```lm2
-net\event\libevent\dispatch()
-```
+</details>
 
 **C implementation:** [event.c:1823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1823)
 
@@ -8739,6 +9474,8 @@ Source: [event.c:1818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_efc3bbd289e3c4ab"></a>
 ## `event_enable_debug_logging`
 
+Turn on debugging logs and have them sent to the default log handler.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8749,14 +9486,6 @@ Source: [event.c:1818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void event_enable_debug_logging ( ev_uint32_t which )
 ```
 
-Turn on debugging logs and have them sent to the default log handler.
-
-This is a global setting; if you are going to call it, you must call this
-before any calls that create an event-base.  You must call it before any
-multithreaded use of Libevent.
-
-Debug logs are verbose.
-
 **Native result:** `void`.
 
 **Call shape [`event_enable_debug_logging`](../net.lm2#L10393):**
@@ -8764,6 +9493,17 @@ Debug logs are verbose.
 ```lm2
 net\event\libevent\enable_debug_logging(input_which)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is a global setting; if you are going to call it, you must call this
+before any calls that create an event-base.  You must call it before any
+multithreaded use of Libevent.
+
+Debug logs are verbose.
+
+</details>
 
 **C implementation:** [log.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-76)
 
@@ -8775,6 +9515,8 @@ Source: [event.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e9b803f2008e5ae7"></a>
 ## `event_enable_debug_mode`
 
+Enable some relatively expensive debugging checks in Libevent that would normally be turned off. Generally, these checks cause code that would otherwise crash mysteriously to fail earlier with an assertion failure. Note that this method MUST be called before any events or event_bases have been created.
+
 ### Arguments
 
 No arguments.
@@ -8783,7 +9525,16 @@ No arguments.
 EVENT2_EXPORT_SYMBOL void event_enable_debug_mode ( void )
 ```
 
-Enable some relatively expensive debugging checks in Libevent that would normally be turned off. Generally, these checks cause code that would otherwise crash mysteriously to fail earlier with an assertion failure. Note that this method MUST be called before any events or event_bases have been created.
+**Native result:** `void`.
+
+**Call shape [`event_enable_debug_mode`](../net.lm2#L15303):**
+
+```lm2
+net\event\libevent\enable_debug_mode()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Debug mode can currently catch the following errors:
 An event is re-assigned while it is added
@@ -8796,15 +9547,9 @@ debug mode, and you find yourself running out of memory, you will need
 to use event_debug_unassign to explicitly stop tracking events that
 are no longer considered set-up.
 
-**Native result:** `void`.
-
 see: event_debug_unassign()
 
-**Call shape [`event_enable_debug_mode`](../net.lm2#L15303):**
-
-```lm2
-net\event\libevent\enable_debug_mode()
-```
+</details>
 
 **C implementation:** [event.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-570)
 
@@ -8848,6 +9593,8 @@ Source: [event.h:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_bc8d1f5cbcad48ff"></a>
 ## `event_free`
 
+Deallocate a struct event * returned by event_new().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8858,11 +9605,6 @@ Source: [event.h:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void event_free ( struct event * )
 ```
 
-Deallocate a struct event * returned by event_new().
-
-If the event is pending or active, this function makes it non-pending
-and non-active first.
-
 **Native result:** `void`.
 
 **Call shape [`event_free`](../net.lm2#L16128):**
@@ -8870,6 +9612,14 @@ and non-active first.
 ```lm2
 net\event\libevent\free(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If the event is pending or active, this function makes it non-pending
+and non-active first.
+
+</details>
 
 **C implementation:** [event.c:2237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2237)
 
@@ -8913,6 +9663,8 @@ Source: [event.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_b312bc72d410bb17"></a>
 ## `event_get_assignment`
 
+Extract _all_ of arguments given to construct a given event. The event_base is copied into *base_out, the fd is copied into *fd_out, and so on.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8928,10 +9680,6 @@ Source: [event.h:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , struct event_base * * base_out , evutil_socket_t * fd_out , short * events_out , event_callback_fn * callback_out , void * * arg_out )
 ```
 
-Extract _all_ of arguments given to construct a given event. The event_base is copied into *base_out, the fd is copied into *fd_out, and so on.
-
-If any of the "_out" arguments is NULL, it will be ignored.
-
 **Native result:** `void`.
 
 **Call shape [`event_get_assignment`](../net.lm2#L11712):**
@@ -8939,6 +9687,13 @@ If any of the "_out" arguments is NULL, it will be ignored.
 ```lm2
 net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If any of the "_out" arguments is NULL, it will be ignored.
+
+</details>
 
 **C implementation:** [event.c:2433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2433)
 
@@ -8949,6 +9704,8 @@ Source: [event.h:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_876d5ec66524be9a"></a>
 ## `event_get_base`
+
+Get the event_base associated with an event.
 
 ### Arguments
 
@@ -8961,8 +9718,6 @@ Source: [event.h:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * event_get_base ( const struct event * ev )
 ```
-
-Get the event_base associated with an event.
 
 **Native result:** `struct event_base *`.
 
@@ -8982,6 +9737,8 @@ Source: [event.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_2754c559ffe777be"></a>
 ## `event_get_callback`
 
+Return the callback assigned to an event.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8993,8 +9750,6 @@ Source: [event.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL event_callback_fn event_get_callback ( const struct event * ev )
 ```
-
-Return the callback assigned to an event.
 
 **Native result:** `event_callback_fn`.
 
@@ -9014,6 +9769,8 @@ Source: [event.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_af6efc3fea85cb56"></a>
 ## `event_get_callback_arg`
 
+Return the callback argument assigned to an event.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9025,8 +9782,6 @@ Source: [event.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL void * event_get_callback_arg ( const struct event * ev )
 ```
-
-Return the callback argument assigned to an event.
 
 **Native result:** `void *`.
 
@@ -9046,6 +9801,8 @@ Source: [event.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_04636c34fce4a57e"></a>
 ## `event_get_events`
 
+Return the events (EV_READ, EV_WRITE, etc) assigned to an event.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9057,8 +9814,6 @@ Source: [event.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL short event_get_events ( const struct event * ev )
 ```
-
-Return the events (EV_READ, EV_WRITE, etc) assigned to an event.
 
 **Native result:** `short`.
 
@@ -9078,6 +9833,8 @@ Source: [event.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_02b8e224202ffb03"></a>
 ## `event_get_fd`
 
+Get the socket or signal assigned to an event, or -1 if the event has no socket.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9089,8 +9846,6 @@ Source: [event.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL evutil_socket_t event_get_fd ( const struct event * ev )
 ```
-
-Get the socket or signal assigned to an event, or -1 if the event has no socket.
 
 **Native result:** `evutil_socket_t`.
 
@@ -9110,6 +9865,8 @@ Source: [event.h:1341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_8de02d7f0609a3eb"></a>
 ## `event_get_method`
 
+Get the kernel event notification mechanism used by Libevent.
+
 ### Arguments
 
 No arguments.
@@ -9120,12 +9877,19 @@ No arguments.
 EVENT2_EXPORT_SYMBOL const char * event_get_method ( void )
 ```
 
-Get the kernel event notification mechanism used by Libevent.
+**Native result:** `const char *`.
+
+**Call shape [`event_get_method`](../net.lm2#L15112):**
+
+```lm2
+net\event\libevent\get_method()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 No thread-safe interface needed - the information should be the same
 for all threads.
-
-**Native result:** `const char *`.
 
 deprecated: This function is obsolete, and has been replaced by
 event_base_get_method(). Its use is deprecated because it relies on the
@@ -9133,11 +9897,7 @@ event_base_get_method(). Its use is deprecated because it relies on the
 
 see: event_base_get_method()
 
-**Call shape [`event_get_method`](../net.lm2#L15112):**
-
-```lm2
-net\event\libevent\get_method()
-```
+</details>
 
 **C implementation:** [event.c:3487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3487)
 
@@ -9148,6 +9908,8 @@ Source: [event.c:3481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_eedf035434ef784a"></a>
 ## `event_get_priority`
+
+Return the priority of an event.
 
 ### Arguments
 
@@ -9161,17 +9923,20 @@ Source: [event.c:3481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_get_priority ( const struct event * ev )
 ```
 
-Return the priority of an event.
-
 **Native result:** `int`.
-
-see: event_priority_init(), event_get_priority()
 
 **Call shape [`event_get_priority`](../net.lm2#L15428):**
 
 ```lm2
 net\event\libevent\get_priority(input_ev)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: event_priority_init(), event_get_priority()
+
+</details>
 
 **C implementation:** [event.c:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2491)
 
@@ -9183,6 +9948,8 @@ Source: [event.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_ccce22e58de3d749"></a>
 ## `event_get_struct_event_size`
 
+Return the size of struct event that the Libevent library was compiled with.
+
 ### Arguments
 
 No arguments.
@@ -9193,7 +9960,16 @@ No arguments.
 EVENT2_EXPORT_SYMBOL size_t event_get_struct_event_size ( void )
 ```
 
-Return the size of struct event that the Libevent library was compiled with.
+**Native result:** `size_t`.
+
+**Call shape [`event_get_struct_event_size`](../net.lm2#L15293):**
+
+```lm2
+net\event\libevent\get_struct_event_size()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This will be NO GREATER than sizeof(struct event) if you're running with
 the same version of Libevent that your application was built with, but
@@ -9204,13 +9980,7 @@ version of Libevent adds extra padding to the end of struct event.
 We might do this to help ensure ABI-compatibility between different
 versions of Libevent.
 
-**Native result:** `size_t`.
-
-**Call shape [`event_get_struct_event_size`](../net.lm2#L15293):**
-
-```lm2
-net\event\libevent\get_struct_event_size()
-```
+</details>
 
 **C implementation:** [event.c:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2450)
 
@@ -9222,6 +9992,8 @@ Source: [event.h:1391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_565dea319d22dc70"></a>
 ## `event_get_supported_methods`
 
+Gets all event notification mechanisms supported by Libevent.
+
 ### Arguments
 
 No arguments.
@@ -9231,13 +10003,6 @@ No arguments.
 ```c
 EVENT2_EXPORT_SYMBOL const char * * event_get_supported_methods ( void )
 ```
-
-Gets all event notification mechanisms supported by Libevent.
-
-This functions returns the event mechanism in order preferred by
-Libevent.  Note that this list will include all backends that
-Libevent has compiled-in support for, and will not necessarily check
-your OS to see whether it has the required resources.
 
 **Result:** an array with pointers to the names of support methods.
 The end of the array is indicated by a NULL pointer.  If an
@@ -9249,6 +10014,16 @@ error is encountered NULL is returned.
 net\event\libevent\get_supported_methods()
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This functions returns the event mechanism in order preferred by
+Libevent.  Note that this list will include all backends that
+Libevent has compiled-in support for, and will not necessarily check
+your OS to see whether it has the required resources.
+
+</details>
+
 **C implementation:** [event.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1104)
 
 Source: [event.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L384) · [event.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L397)
@@ -9259,6 +10034,8 @@ Source: [event.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_282483f696452efa"></a>
 ## `event_get_version`
 
+Get the Libevent version.
+
 ### Arguments
 
 No arguments.
@@ -9268,14 +10045,6 @@ No arguments.
 ```c
 EVENT2_EXPORT_SYMBOL const char * event_get_version ( void )
 ```
-
-Get the Libevent version.
-
-Note that this will give you the version of the library that you're
-currently linked against, not the version of the headers that you've
-compiled against.
-
-Functions for debugging
 
 **Result:** a string containing the version number of Libevent
 
@@ -9297,6 +10066,17 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that this will give you the version of the library that you're
+currently linked against, not the version of the headers that you've
+compiled against.
+
+Functions for debugging
+
+</details>
+
 **C implementation:** [event.c:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3470)
 
 Source: [event.c:3467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L3467) · [event.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1407) · [event.h:1417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1417)
@@ -9306,6 +10086,8 @@ Source: [event.c:3467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_b2418429c3610cc0"></a>
 ## `event_get_version_number`
+
+Return a numeric representation of Libevent's version.
 
 ### Arguments
 
@@ -9317,7 +10099,16 @@ No arguments.
 EVENT2_EXPORT_SYMBOL ev_uint32_t event_get_version_number ( void )
 ```
 
-Return a numeric representation of Libevent's version.
+**Native result:** `ev_uint32_t`.
+
+**Call shape [`event_get_version_number`](../net.lm2#L15139):**
+
+```lm2
+net\event\libevent\get_version_number()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note that this will give you the version of the library that you're
 currently linked against, not the version of the headers you've used to
@@ -9327,13 +10118,7 @@ The format uses one byte each for the major, minor, and patchlevel parts of
 the version number.  The low-order byte is unused.  For example, version
 2.0.1-alpha has a numeric representation of 0x02000100
 
-**Native result:** `ev_uint32_t`.
-
-**Call shape [`event_get_version_number`](../net.lm2#L15139):**
-
-```lm2
-net\event\libevent\get_version_number()
-```
+</details>
 
 **C implementation:** [event.c:3476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3476)
 
@@ -9344,6 +10129,8 @@ Source: [event.h:1419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_eee68f0be5c6c451"></a>
 ## `event_gettime_monotonic`
+
+Query the current monotonic time from a the timer for a struct event_base.
 
 ### Arguments
 
@@ -9358,10 +10145,6 @@ Source: [event.h:1419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_gettime_monotonic ( struct event_base * base , struct timeval * tp )
 ```
 
-Query the current monotonic time from a the timer for a struct event_base.
-
-Get the monotonic time for this event_base' timer
-
 **Native result:** `int`.
 
 **Call shape [`event_gettime_monotonic`](../net.lm2#L13906):**
@@ -9369,6 +10152,13 @@ Get the monotonic time for this event_base' timer
 ```lm2
 net\event\libevent\gettime_monotonic(input_base input_tp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Get the monotonic time for this event_base' timer
+
+</details>
 
 **C implementation:** [event.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1090)
 
@@ -9380,6 +10170,8 @@ Source: [event.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_69f3cf2b2df44ac0"></a>
 ## `event_init`
 
+Initialize the event API.
+
 ### Arguments
 
 No arguments.
@@ -9390,13 +10182,20 @@ No arguments.
 EVENT2_EXPORT_SYMBOL struct event_base * event_init ( void )
 ```
 
-Initialize the event API.
+**Native result:** `struct event_base *`.
+
+**Call shape [`event_init`](../net.lm2#L15254):**
+
+```lm2
+net\event\libevent\init()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The event API needs to be initialized with event_init() before it can be
 used.  Sets the global current base that gets used for events that have no
 base associated with them.
-
-**Native result:** `struct event_base *`.
 
 deprecated: This function is deprecated because it replaces the "current"
 event_base, and is totally unsafe for multithreaded use.  The replacement
@@ -9404,11 +10203,7 @@ is event_base_new().
 
 see: event_base_set(), event_base_new()
 
-**Call shape [`event_init`](../net.lm2#L15254):**
-
-```lm2
-net\event\libevent\init()
-```
+</details>
 
 **C implementation:** [event.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-505)
 
@@ -9419,6 +10214,8 @@ Source: [event_compat.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_9ac9ba8148ed8528"></a>
 ## `event_initialized`
+
+Test if an event structure might be initialized.
 
 ### Arguments
 
@@ -9432,7 +10229,17 @@ Source: [event_compat.h:61](https://github.com/michael0xf/LMX/blob/43981fc237f54
 EVENT2_EXPORT_SYMBOL int event_initialized ( const struct event * ev )
 ```
 
-Test if an event structure might be initialized.
+**Result:** 1 if the structure might be initialized, or 0 if it has not been
+initialized
+
+**Call shape [`event_initialized`](../net.lm2#L15435):**
+
+```lm2
+net\event\libevent\initialized(input_ev)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The event_initialized() function can be used to check if an event has been
 initialized.
@@ -9442,14 +10249,7 @@ piece of memory from an initialized event, it can easily be confused by
 uninitialized memory.  Thus, it should ONLY be used to distinguish an
 initialized event from zero.
 
-**Result:** 1 if the structure might be initialized, or 0 if it has not been
-initialized
-
-**Call shape [`event_initialized`](../net.lm2#L15435):**
-
-```lm2
-net\event\libevent\initialized(input_ev)
-```
+</details>
 
 **C implementation:** [event.c:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2424)
 
@@ -9460,6 +10260,8 @@ Source: [event.h:1318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_b78a67b32c0d5076"></a>
 ## `event_loop`
+
+Handle events.
 
 ### Arguments
 
@@ -9473,13 +10275,20 @@ Source: [event.h:1318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_loop ( int )
 ```
 
-Handle events.
+**Native result:** `int`.
+
+**Call shape [`event_loop`](../net.lm2#L11114):**
+
+```lm2
+net\event\libevent\loop(input_arg1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function behaves like event_base_loop(), but uses the "current" base
 
 not thread safe
-
-**Native result:** `int`.
 
 deprecated: This function is deprecated because it uses the event base from
 the last call to event_init, and is therefore not safe for multithreaded
@@ -9487,11 +10296,7 @@ use.  The replacement is event_base_loop().
 
 see: event_base_loop(), event_init()
 
-**Call shape [`event_loop`](../net.lm2#L11114):**
-
-```lm2
-net\event\libevent\loop(input_arg1)
-```
+</details>
 
 **C implementation:** [event.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1931)
 
@@ -9503,6 +10308,8 @@ Source: [event.c:1928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c53d66998a1b17a8"></a>
 ## `event_loopbreak`
 
+Abort the active event_loop() immediately.
+
 ### Arguments
 
 No arguments.
@@ -9513,12 +10320,19 @@ No arguments.
 EVENT2_EXPORT_SYMBOL int event_loopbreak ( void )
 ```
 
-Abort the active event_loop() immediately.
+**Native result:** `int`.
+
+**Call shape [`event_loopbreak`](../net.lm2#L15209):**
+
+```lm2
+net\event\libevent\loopbreak()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function behaves like event_base_loopbreakt(), except that it uses the
 "current" base.
-
-**Native result:** `int`.
 
 deprecated: This function is deprecated because it uses the event base from
 the last call to event_init, and is therefore not safe for multithreaded
@@ -9526,11 +10340,7 @@ use.  The replacement is event_base_loopbreak().
 
 see: event_base_loopbreak(), event_init()
 
-**Call shape [`event_loopbreak`](../net.lm2#L15209):**
-
-```lm2
-net\event\libevent\loopbreak()
-```
+</details>
 
 **C implementation:** [event.c:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1865)
 
@@ -9541,6 +10351,8 @@ Source: [event_compat.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_3431ed0ada413295"></a>
 ## `event_loopexit`
+
+Exit the event loop after the specified time.
 
 ### Arguments
 
@@ -9554,12 +10366,19 @@ Source: [event_compat.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f5
 EVENT2_EXPORT_SYMBOL int event_loopexit ( const struct timeval * )
 ```
 
-Exit the event loop after the specified time.
+**Native result:** `int`.
+
+**Call shape [`event_loopexit`](../net.lm2#L15635):**
+
+```lm2
+net\event\libevent\loopexit(input_arg1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function behaves like event_base_loopexit(), except that it uses the
 "current" base.
-
-**Native result:** `int`.
 
 deprecated: This function is deprecated because it uses the event base from
 the last call to event_init, and is therefore not safe for multithreaded
@@ -9567,11 +10386,7 @@ use.  The replacement is event_base_loopexit().
 
 see: event_init, event_base_loopexit()
 
-**Call shape [`event_loopexit`](../net.lm2#L15635):**
-
-```lm2
-net\event\libevent\loopexit(input_arg1)
-```
+</details>
 
 **C implementation:** [event.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1851)
 
@@ -9582,6 +10397,8 @@ Source: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_accc9cbe27e2fbae"></a>
 ## `event_new`
+
+Allocate and assign a new event structure, ready to be added.
 
 ### Arguments
 
@@ -9599,7 +10416,17 @@ Source: [event_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f5
 EVENT2_EXPORT_SYMBOL struct event * event_new ( struct event_base * , evutil_socket_t , short , event_callback_fn , void * )
 ```
 
-Allocate and assign a new event structure, ready to be added.
+**Result:** a newly allocated struct event that must later be freed with
+event_free() or NULL if an error occurred.
+
+**Call shape [`event_new`](../net.lm2#L13681):**
+
+```lm2
+net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The function event_new() returns a new event that can be used in
 future calls to event_add() and event_del().  The fd and events
@@ -9635,16 +10462,9 @@ that a timeout occurred, and EV_ET indicates that an edge-triggered
 event occurred.  The third event will be the callback_arg pointer that
 you provide.
 
-**Result:** a newly allocated struct event that must later be freed with
-event_free() or NULL if an error occurred.
-
 see: event_free(), event_add(), event_del(), event_assign()
 
-**Call shape [`event_new`](../net.lm2#L13681):**
-
-```lm2
-net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
-```
+</details>
 
 **C implementation:** [event.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2222)
 
@@ -9655,6 +10475,8 @@ Source: [event.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_f3a71d0a07fff951"></a>
 ## `event_once`
+
+Schedule a one-time event to occur.
 
 ### Arguments
 
@@ -9672,11 +10494,18 @@ Source: [event.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_once ( evutil_socket_t , short , void ( * ) ( evutil_socket_t , short , void * ) , void * , const struct timeval * )
 ```
 
-Schedule a one-time event to occur.
+**Native result:** `int`.
+
+**Call shape [`event_once`](../net.lm2#L11461):**
+
+```lm2
+net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 not threadsafe, event scheduled once.
-
-**Native result:** `int`.
 
 deprecated: This function is obsolete, and has been replaced by
 event_base_once(). Its use is deprecated because it relies on the
@@ -9684,11 +10513,7 @@ event_base_once(). Its use is deprecated because it relies on the
 
 see: event_base_once()
 
-**Call shape [`event_once`](../net.lm2#L11461):**
-
-```lm2
-net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
-```
+</details>
 
 **C implementation:** [event.c:2056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2056)
 
@@ -9699,6 +10524,8 @@ Source: [event.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_3d029b55a8ce4e45"></a>
 ## `event_pending`
+
+Checks if a specific event is pending or scheduled.
 
 ### Arguments
 
@@ -9713,8 +10540,6 @@ Source: [event.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int event_pending ( const struct event * ev , short events , struct timeval * tv )
 ```
-
-Checks if a specific event is pending or scheduled.
 
 **Result:** true if the event is pending on any of the events in 'what', (that
 is to say, it has been added), or 0 if the event is not added.
@@ -9735,6 +10560,8 @@ Source: [event.h:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_fce1877ea7d570ea"></a>
 ## `event_priority_init`
 
+Set the number of different event priorities.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9747,9 +10574,16 @@ Source: [event.h:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_priority_init ( int )
 ```
 
-Set the number of different event priorities.
-
 **Native result:** `int`.
+
+**Call shape [`event_priority_init`](../net.lm2#L11120):**
+
+```lm2
+net\event\libevent\priority_init(input_arg1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 deprecated: This function is deprecated because it is easily confused by
 multiple calls to event_init(), and because it is not safe for
@@ -9757,11 +10591,7 @@ multithreaded use.  The replacement is event_base_priority_init().
 
 see: event_base_priority_init()
 
-**Call shape [`event_priority_init`](../net.lm2#L11120):**
-
-```lm2
-net\event\libevent\priority_init(input_arg1)
-```
+</details>
 
 **C implementation:** [event.c:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1234)
 
@@ -9772,6 +10602,8 @@ Source: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f5
 
 <a id="method-capi_b4a6eecfbab6efc9"></a>
 ## `event_priority_set`
+
+Assign a priority to an event.
 
 ### Arguments
 
@@ -9786,20 +10618,23 @@ Source: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f5
 EVENT2_EXPORT_SYMBOL int event_priority_set ( struct event * , int )
 ```
 
-Assign a priority to an event.
-
-Set's the priority of an event - if an event is already scheduled
-changing the priority is going to fail.
-
 **Result:** 0 if successful, or -1 if an error occurred
-
-see: event_priority_init(), event_get_priority()
 
 **Call shape [`event_priority_set`](../net.lm2#L14062):**
 
 ```lm2
 net\event\libevent\priority_set(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set's the priority of an event - if an event is already scheduled
+changing the priority is going to fail.
+
+see: event_priority_init(), event_get_priority()
+
+</details>
 
 **C implementation:** [event.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2370)
 
@@ -9810,6 +10645,8 @@ Source: [event.c:2364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_98430fd82ca93f36"></a>
 ## `event_reinit`
+
+Reinitialize the event base after a fork
 
 ### Arguments
 
@@ -9823,22 +10660,25 @@ Source: [event.c:2364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int event_reinit ( struct event_base * base )
 ```
 
-Reinitialize the event base after a fork
-
-Some event mechanisms do not survive across fork.   The event base needs
-to be reinitialized with the event_reinit() function.
-
-reinitialize the event base after a fork
-
 **Result:** 0 if successful, or -1 if some events could not be re-added.
-
-see: event_base_new()
 
 **Call shape [`event_reinit`](../net.lm2#L16233):**
 
 ```lm2
 net\event\libevent\reinit(input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Some event mechanisms do not survive across fork.   The event base needs
+to be reinitialized with the event_reinit() function.
+
+reinitialize the event base after a fork
+
+see: event_base_new()
+
+</details>
 
 **C implementation:** [event.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-981)
 
@@ -9849,6 +10689,8 @@ Source: [event.c:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_49cb31e91471149a"></a>
 ## `event_remove_timer`
+
+Remove a timer from a pending event without removing the event itself.
 
 ### Arguments
 
@@ -9861,11 +10703,6 @@ Source: [event.c:979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int event_remove_timer ( struct event * ev )
 ```
-
-Remove a timer from a pending event without removing the event itself.
-
-If the event has a scheduled timeout, this function unschedules it but
-leaves the event otherwise pending.
 
 **Result:** 0 on success, or -1 if an error occurred.
 
@@ -9887,6 +10724,14 @@ int: succeeded status = 0
 
 Success gives 1. On failure `status` retains the original diagnostic code.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+If the event has a scheduled timeout, this function unschedules it but
+leaves the event otherwise pending.
+
+</details>
+
 **C implementation:** [event.c:2588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2588)
 
 Source: [event.h:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1235) · [event.h:1245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1245)
@@ -9896,6 +10741,8 @@ Source: [event.h:1235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_0c0a9029fd0d6ad0"></a>
 ## `event_self_cbarg`
+
+Return a value used to specify that the event itself must be used as the callback argument.
 
 ### Arguments
 
@@ -9907,7 +10754,17 @@ No arguments.
 EVENT2_EXPORT_SYMBOL void * event_self_cbarg ( void )
 ```
 
-Return a value used to specify that the event itself must be used as the callback argument.
+**Result:** a value to be passed as the callback argument to event_new() or
+event_assign().
+
+**Call shape [`event_self_cbarg`](../net.lm2#L15219):**
+
+```lm2
+net\event\libevent\self_cbarg()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The function event_new() takes a callback argument which is passed
 to the event's callback function. To specify that the argument to be
@@ -9923,16 +10780,9 @@ For consistency with event_new(), it is possible to pass the return value
 of this function as the callback argument for event_assign() – this
 achieves the same result as passing the event in directly.
 
-**Result:** a value to be passed as the callback argument to event_new() or
-event_assign().
-
 see: event_new(), event_assign()
 
-**Call shape [`event_self_cbarg`](../net.lm2#L15219):**
-
-```lm2
-net\event\libevent\self_cbarg()
-```
+</details>
 
 **C implementation:** [event.c:2202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2202)
 
@@ -9943,6 +10793,8 @@ Source: [event.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_f3df4d48eb089c26"></a>
 ## `event_set`
+
+Prepare an event structure to be added.
 
 ### Arguments
 
@@ -9958,19 +10810,22 @@ Source: [event.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short , void ( * ) ( evutil_socket_t , short , void * ) , void * )
 ```
 
-Prepare an event structure to be added.
-
 **Native result:** `void`.
-
-deprecated: event_set() is not recommended for new code, because it requires
-a subsequent call to event_base_set() to be safe under most circumstances.
-Use event_assign() or event_new() instead.
 
 **Call shape [`event_set`](../net.lm2#L14048):**
 
 ```lm2
 net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: event_set() is not recommended for new code, because it requires
+a subsequent call to event_base_set() to be safe under most circumstances.
+Use event_assign() or event_new() instead.
+
+</details>
 
 **C implementation:** [event.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2193)
 
@@ -9982,6 +10837,8 @@ Source: [event_compat.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_13e00eb557254393"></a>
 ## `event_set_fatal_callback`
 
+Override Libevent's behavior in the event of a fatal internal error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9992,7 +10849,16 @@ Source: [event_compat.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f5
 EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
 ```
 
-Override Libevent's behavior in the event of a fatal internal error.
+**Native result:** `void`.
+
+**Call shape [`event_set_fatal_callback`](../net.lm2#L10608):**
+
+```lm2
+net\event\libevent\set_fatal_callback(input_cb)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 By default, Libevent will call exit(1) if a programming error makes it
 impossible to continue correct operation.  This function allows you to supply
@@ -10003,13 +10869,7 @@ to Libevent may result in undefined behavior.
 Libevent will (almost) always log an EVENT_LOG_ERR message before calling
 this function; look at the last log message to see why Libevent has died.
 
-**Native result:** `void`.
-
-**Call shape [`event_set_fatal_callback`](../net.lm2#L10608):**
-
-```lm2
-net\event\libevent\set_fatal_callback(input_cb)
-```
+</details>
 
 **C implementation:** [log.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-84)
 
@@ -10021,6 +10881,8 @@ Source: [event.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_5140adb135a0dd90"></a>
 ## `event_set_log_callback`
 
+Redirect Libevent's log messages.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10030,8 +10892,6 @@ Source: [event.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL void event_set_log_callback ( event_log_cb cb )
 ```
-
-Redirect Libevent's log messages.
 
 **Native result:** `void`.
 
@@ -10051,6 +10911,8 @@ Source: [event.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_3581fd1e57f8cde2"></a>
 ## `event_set_mem_functions`
 
+Override the functions that Libevent uses for memory management.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10063,7 +10925,16 @@ Source: [event.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void event_set_mem_functions ( void * ( * malloc_fn ) ( size_t sz ) , void * ( * realloc_fn ) ( void * ptr , size_t sz ) , void ( * free_fn ) ( void * ptr ) )
 ```
 
-Override the functions that Libevent uses for memory management.
+**Native result:** `void`.
+
+**Call shape [`event_set_mem_functions`](../net.lm2#L11389):**
+
+```lm2
+net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Usually, Libevent uses the standard libc functions malloc, realloc, and
 free to allocate memory.  Passing replacements for those functions to
@@ -10080,13 +10951,7 @@ before any call to any Libevent function that does allocation.
 Otherwise, those functions will allocate their memory using malloc(), but
 then later free it using your provided free_fn.
 
-**Native result:** `void`.
-
-**Call shape [`event_set_mem_functions`](../net.lm2#L11389):**
-
-```lm2
-net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
-```
+</details>
 
 **C implementation:** [event.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3585)
 
@@ -10097,6 +10962,8 @@ Source: [event.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_5c55989ab83d6f48"></a>
 ## `evhttp_accept_socket`
+
+Makes an HTTP server accept connections on the specified socket.
 
 ### Arguments
 
@@ -10111,7 +10978,16 @@ Source: [event.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evhttp_accept_socket ( struct evhttp * http , evutil_socket_t fd )
 ```
 
-Makes an HTTP server accept connections on the specified socket.
+**Result:** 0 on success, -1 on failure.
+
+**Call shape [`evhttp_accept_socket`](../net.lm2#L14473):**
+
+```lm2
+net\event\libevent\evhttp_accept_socket(input_http input_fd)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This may be useful to create a socket and then fork multiple instances
 of an http server, or when a socket has been communicated via file
@@ -10121,15 +10997,9 @@ permissions to bind to a low-numbered port.
 Can be called multiple times to have the http server listen to
 multiple different sockets.
 
-**Result:** 0 on success, -1 on failure.
-
 see: evhttp_bind_socket()
 
-**Call shape [`evhttp_accept_socket`](../net.lm2#L14473):**
-
-```lm2
-net\event\libevent\evhttp_accept_socket(input_http input_fd)
-```
+</details>
 
 **C implementation:** [http.c:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3750)
 
@@ -10140,6 +11010,8 @@ Source: [http.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_5bb74b73b35094a2"></a>
 ## `evhttp_accept_socket_with_handle`
+
+Like evhttp_accept_socket(), but returns a handle for referencing the socket.
 
 ### Arguments
 
@@ -10154,19 +11026,22 @@ Source: [http.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_accept_socket_with_handle ( struct evhttp * http , evutil_socket_t fd )
 ```
 
-Like evhttp_accept_socket(), but returns a handle for referencing the socket.
-
-The returned pointer is not valid after `http` is freed.
-
 **Result:** Handle for the socket on success, NULL on failure.
-
-see: evhttp_accept_socket(), evhttp_del_accept_socket()
 
 **Call shape [`evhttp_accept_socket_with_handle`](../net.lm2#L14486):**
 
 ```lm2
 net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The returned pointer is not valid after `http` is freed.
+
+see: evhttp_accept_socket(), evhttp_del_accept_socket()
+
+</details>
 
 **C implementation:** [http.c:3771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3771)
 
@@ -10177,6 +11052,8 @@ Source: [http.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_a9bcb9001b826de8"></a>
 ## `evhttp_add_header`
+
+Adds a header to a list of existing headers.
 
 ### Arguments
 
@@ -10192,17 +11069,20 @@ Source: [http.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_add_header ( struct evkeyvalq * headers , const char * key , const char * value )
 ```
 
-Adds a header to a list of existing headers.
-
 **Result:** 0 on success, -1  otherwise.
-
-see: evhttp_find_header(), evhttp_clear_headers()
 
 **Call shape [`evhttp_add_header`](../net.lm2#L14841):**
 
 ```lm2
 net\event\libevent\evhttp_add_header(input_headers input_key input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evhttp_find_header(), evhttp_clear_headers()
+
+</details>
 
 **C implementation:** [http.c:2002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2002)
 
@@ -10213,6 +11093,8 @@ Source: [http.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_2bd6e4f6532a56b5"></a>
 ## `evhttp_add_server_alias`
+
+Add a server alias to an http object. The http object can be a virtual host or the main server.
 
 ### Arguments
 
@@ -10227,17 +11109,20 @@ Source: [http.h:877](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_add_server_alias ( struct evhttp * http , const char * alias )
 ```
 
-Add a server alias to an http object. The http object can be a virtual host or the main server.
-
 **Native result:** `int`.
-
-see: evhttp_add_remove_alias()
 
 **Call shape [`evhttp_add_server_alias`](../net.lm2#L14309):**
 
 ```lm2
 net\event\libevent\evhttp_add_server_alias(input_http input_alias)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evhttp_add_remove_alias()
+
+</details>
 
 **C implementation:** [http.c:3972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3972)
 
@@ -10248,6 +11133,8 @@ Source: [http.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_bde3e99fb7c38eaa"></a>
 ## `evhttp_add_virtual_host`
+
+Adds a virtual host to the http server.
 
 ### Arguments
 
@@ -10263,7 +11150,16 @@ Source: [http.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_add_virtual_host ( struct evhttp * http , const char * pattern , struct evhttp * vhost )
 ```
 
-Adds a virtual host to the http server.
+**Result:** 0 on success, -1 on failure
+
+**Call shape [`evhttp_add_virtual_host`](../net.lm2#L14395):**
+
+```lm2
+net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 A virtual host is a newly initialized evhttp object that has request
 callbacks set on it via evhttp_set_cb() or evhttp_set_gencb().  It
@@ -10276,15 +11172,9 @@ It is possible to have hierarchical vhosts.  For example: A vhost
 with the pattern *.example.com may have other vhosts with patterns
 foo.example.com and bar.example.com associated with it.
 
-**Result:** 0 on success, -1 on failure
-
 see: evhttp_remove_virtual_host()
 
-**Call shape [`evhttp_add_virtual_host`](../net.lm2#L14395):**
-
-```lm2
-net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
-```
+</details>
 
 **C implementation:** [http.c:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3940)
 
@@ -10295,6 +11185,8 @@ Source: [http.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_eabf091a57387b23"></a>
 ## `evhttp_bind_listener`
+
+The most low-level evhttp_bind/accept method: takes an evconnlistener, and returns an evhttp_bound_socket. The listener will be freed when the bound socket is freed.
 
 ### Arguments
 
@@ -10308,8 +11200,6 @@ Source: [http.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_listener ( struct evhttp * http , struct evconnlistener * listener )
 ```
-
-The most low-level evhttp_bind/accept method: takes an evconnlistener, and returns an evhttp_bound_socket. The listener will be freed when the bound socket is freed.
 
 **Native result:** `struct evhttp_bound_socket *`.
 
@@ -10329,6 +11219,8 @@ Source: [http.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_ca643d15856b170c"></a>
 ## `evhttp_bind_socket`
 
+Binds an HTTP server on the specified address and port.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10343,20 +11235,23 @@ Source: [http.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_bind_socket ( struct evhttp * http , const char * address , ev_uint16_t port )
 ```
 
-Binds an HTTP server on the specified address and port.
-
-Can be called multiple times to bind the same http server
-to multiple different ports.
-
 **Result:** 0 on success, -1 on failure.
-
-see: evhttp_accept_socket()
 
 **Call shape [`evhttp_bind_socket`](../net.lm2#L14344):**
 
 ```lm2
 net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Can be called multiple times to bind the same http server
+to multiple different ports.
+
+see: evhttp_accept_socket()
+
+</details>
 
 **C implementation:** [http.c:3711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3711)
 
@@ -10367,6 +11262,8 @@ Source: [http.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_a2a01e26d3708aa8"></a>
 ## `evhttp_bind_socket_with_handle`
+
+Like evhttp_bind_socket(), but returns a handle for referencing the socket.
 
 ### Arguments
 
@@ -10382,19 +11279,22 @@ Source: [http.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_socket_with_handle ( struct evhttp * http , const char * address , ev_uint16_t port )
 ```
 
-Like evhttp_bind_socket(), but returns a handle for referencing the socket.
-
-The returned pointer is not valid after `http` is freed.
-
 **Result:** Handle for the socket on success, NULL on failure.
-
-see: evhttp_bind_socket(), evhttp_del_accept_socket()
 
 **Call shape [`evhttp_bind_socket_with_handle`](../net.lm2#L14359):**
 
 ```lm2
 net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The returned pointer is not valid after `http` is freed.
+
+see: evhttp_bind_socket(), evhttp_del_accept_socket()
+
+</details>
 
 **C implementation:** [http.c:3721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3721)
 
@@ -10405,6 +11305,8 @@ Source: [http.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_d025311c594369c3"></a>
 ## `evhttp_bound_socket_get_fd`
+
+Get the raw file descriptor referenced by an evhttp_bound_socket.
 
 ### Arguments
 
@@ -10418,17 +11320,20 @@ Source: [http.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL evutil_socket_t evhttp_bound_socket_get_fd ( struct evhttp_bound_socket * bound_socket )
 ```
 
-Get the raw file descriptor referenced by an evhttp_bound_socket.
-
 **Result:** the file descriptor used by the bound socket
-
-see: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
 **Call shape [`evhttp_bound_socket_get_fd`](../net.lm2#L16333):**
 
 ```lm2
 net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
+
+</details>
 
 **C implementation:** [http.c:3810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3810)
 
@@ -10439,6 +11344,8 @@ Source: [http.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_c2a93e7f95d112a7"></a>
 ## `evhttp_bound_socket_get_listener`
+
+Return the listener used to implement a bound socket.
 
 ### Arguments
 
@@ -10451,8 +11358,6 @@ Source: [http.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL struct evconnlistener * evhttp_bound_socket_get_listener ( struct evhttp_bound_socket * bound )
 ```
-
-Return the listener used to implement a bound socket.
 
 **Native result:** `struct evconnlistener *`.
 
@@ -10472,6 +11377,8 @@ Source: [http.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_dd8499459c0f7981"></a>
 ## `evhttp_cancel_request`
 
+Cancels a pending HTTP request.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10482,7 +11389,16 @@ Source: [http.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_cancel_request ( struct evhttp_request * req )
 ```
 
-Cancels a pending HTTP request.
+**Native result:** `void`.
+
+**Call shape [`evhttp_cancel_request`](../net.lm2#L16475):**
+
+```lm2
+net\event\libevent\evhttp_cancel_request(input_req)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Cancels an ongoing HTTP request.  The callback associated with this request
 is not executed and the request object is freed.  If the request is
@@ -10492,13 +11408,7 @@ evhttp_connection object is going to get reset.
 A request cannot be canceled if its callback has executed already. A request
 may be canceled reentrantly from its chunked callback.
 
-**Native result:** `void`.
-
-**Call shape [`evhttp_cancel_request`](../net.lm2#L16475):**
-
-```lm2
-net\event\libevent\evhttp_cancel_request(input_req)
-```
+</details>
 
 **C implementation:** [http.c:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2870)
 
@@ -10510,6 +11420,8 @@ Source: [http.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_c8d397bf731d9387"></a>
 ## `evhttp_clear_headers`
 
+Removes all headers from the header list.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10519,8 +11431,6 @@ Source: [http.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_clear_headers ( struct evkeyvalq * headers )
 ```
-
-Removes all headers from the header list.
 
 **Native result:** `void`.
 
@@ -10540,6 +11450,8 @@ Source: [http.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_93388c2d02ca7f83"></a>
 ## `evhttp_connection_base_bufferevent_new`
 
+Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10555,8 +11467,6 @@ Source: [http.h:889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_bufferevent_new ( struct event_base * base , struct evdns_base * dnsbase , struct bufferevent * bev , const char * address , ev_uint16_t port )
 ```
-
-Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
 
 **Result:** an evhttp_connection object that can be used for making requests or
 NULL on error
@@ -10577,6 +11487,8 @@ Source: [http.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_b1371f0f91385957"></a>
 ## `evhttp_connection_base_new`
 
+Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10591,8 +11503,6 @@ Source: [http.h:507](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_new ( struct event_base * base , struct evdns_base * dnsbase , const char * address , ev_uint16_t port )
 ```
-
-Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
 
 **Result:** an evhttp_connection object that can be used for making requests or
 NULL on error
@@ -10613,6 +11523,8 @@ Source: [http.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_dfc597a067da642c"></a>
 ## `evhttp_connection_free`
 
+Frees an http connection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10623,10 +11535,6 @@ Source: [http.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_connection_free ( struct evhttp_connection * evcon )
 ```
 
-Frees an http connection
-
-Clean up a connection object
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_connection_free`](../net.lm2#L16385):**
@@ -10634,6 +11542,13 @@ Clean up a connection object
 ```lm2
 net\event\libevent\evhttp_connection_free(input_evcon)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Clean up a connection object
+
+</details>
 
 **C implementation:** [http.c:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1230)
 
@@ -10645,6 +11560,8 @@ Source: [http.c:1225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_6e39fed00f6fbf29"></a>
 ## `evhttp_connection_free_on_completion`
 
+Disowns a given connection object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10655,11 +11572,6 @@ Source: [http.c:1225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void evhttp_connection_free_on_completion ( struct evhttp_connection * evcon )
 ```
 
-Disowns a given connection object
-
-Can be used to tell libevent to free the connection object after
-the last request has completed or failed.
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_connection_free_on_completion`](../net.lm2#L16391):**
@@ -10667,6 +11579,14 @@ the last request has completed or failed.
 ```lm2
 net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Can be used to tell libevent to free the connection object after
+the last request has completed or failed.
+
+</details>
 
 **C implementation:** [http.c:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1288)
 
@@ -10677,6 +11597,8 @@ Source: [http.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_bea85a12ccce48b0"></a>
 ## `evhttp_connection_get_addr`
+
+Get the remote address associated with this connection. extracted from getpeername() OR from nameserver.
 
 ### Arguments
 
@@ -10689,8 +11611,6 @@ Source: [http.h:716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct evhttp_connection * evcon )
 ```
-
-Get the remote address associated with this connection. extracted from getpeername() OR from nameserver.
 
 **Result:** NULL if getpeername() return non success,
 or connection is not connected,
@@ -10712,6 +11632,8 @@ Source: [http.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_b82018826c2951d6"></a>
 ## `evhttp_connection_get_base`
 
+Returns the underlying event_base for this connection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10723,8 +11645,6 @@ Source: [http.h:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL struct event_base * evhttp_connection_get_base ( struct evhttp_connection * req )
 ```
-
-Returns the underlying event_base for this connection
 
 **Native result:** `struct event_base *`.
 
@@ -10744,6 +11664,8 @@ Source: [http.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_7ee680783acce6ab"></a>
 ## `evhttp_connection_get_bufferevent`
 
+Return the bufferevent that an evhttp_connection is using.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10755,8 +11677,6 @@ Source: [http.h:698](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL struct bufferevent * evhttp_connection_get_bufferevent ( struct evhttp_connection * evcon )
 ```
-
-Return the bufferevent that an evhttp_connection is using.
 
 **Native result:** `struct bufferevent *`.
 
@@ -10776,6 +11696,8 @@ Source: [http.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_8aad19b3b26eaf43"></a>
 ## `evhttp_connection_get_peer`
 
+Get the remote address and port associated with this connection.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10787,8 +11709,6 @@ Source: [http.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection * evcon , char * * address , ev_uint16_t * port )
 ```
-
-Get the remote address and port associated with this connection.
 
 **Native result:** `void`.
 
@@ -10808,6 +11728,8 @@ Source: [http.h:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_002082a19f16e198"></a>
 ## `evhttp_connection_get_server`
 
+Return the HTTP server associated with this connection, or NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10819,8 +11741,6 @@ Source: [http.h:763](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_connection_get_server ( struct evhttp_connection * evcon )
 ```
-
-Return the HTTP server associated with this connection, or NULL.
 
 **Native result:** `struct evhttp *`.
 
@@ -10840,6 +11760,8 @@ Source: [http.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_a226a6613f60cb53"></a>
 ## `evhttp_connection_new`
 
+A connection object that can be used to for making HTTP requests. The connection object tries to establish the connection when it is given an http request object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10853,7 +11775,16 @@ Source: [http.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_new ( const char * address , ev_uint16_t port )
 ```
 
-A connection object that can be used to for making HTTP requests. The connection object tries to establish the connection when it is given an http request object.
+**Native result:** `struct evhttp_connection *`.
+
+**Call shape [`evhttp_connection_new`](../net.lm2#L11249):**
+
+```lm2
+net\event\libevent\evhttp_connection_new(input_address input_port)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Creates a TCP connection to the specified port and executes a callback
 when finished.  Failure or success is indicate by the passed connection
@@ -10863,15 +11794,9 @@ Although this interface accepts a hostname, it is intended to take
 only numeric hostnames so that non-blocking DNS resolution can
 happen elsewhere.
 
-**Native result:** `struct evhttp_connection *`.
-
 deprecated: It does not allow an event base to be specified
 
-**Call shape [`evhttp_connection_new`](../net.lm2#L11249):**
-
-```lm2
-net\event\libevent\evhttp_connection_new(input_address input_port)
-```
+</details>
 
 **C implementation:** [http.c:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2539)
 
@@ -10882,6 +11807,8 @@ Source: [http.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_454bed15c66250e1"></a>
 ## `evhttp_connection_set_base`
+
+Associates an event base with the connection - can only be called on a freshly created connection object that has not been used yet.
 
 ### Arguments
 
@@ -10894,17 +11821,20 @@ Source: [http.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_base ( struct evhttp_connection * evcon , struct event_base * base )
 ```
 
-Associates an event base with the connection - can only be called on a freshly created connection object that has not been used yet.
-
 **Native result:** `void`.
-
-deprecated: XXXX Why?
 
 **Call shape [`evhttp_connection_set_base`](../net.lm2#L14266):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: XXXX Why?
+
+</details>
 
 **C implementation:** [http.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2650)
 
@@ -10915,6 +11845,8 @@ Source: [http_compat.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_efeeccb38c2a0cf7"></a>
 ## `evhttp_connection_set_closecb`
+
+Set a callback for connection close.
 
 ### Arguments
 
@@ -10927,8 +11859,6 @@ Source: [http_compat.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connection * evcon , void ( * ) ( struct evhttp_connection * , void * ) , void * )
 ```
-
-Set a callback for connection close.
 
 **Native result:** `void`.
 
@@ -10948,6 +11878,8 @@ Source: [http.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_895c80bc392058f9"></a>
 ## `evhttp_connection_set_family`
 
+Set family hint for DNS requests.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10958,8 +11890,6 @@ Source: [http.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connection * evcon , int family )
 ```
-
-Set family hint for DNS requests.
 
 **Native result:** `void`.
 
@@ -10979,6 +11909,8 @@ Source: [http.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_b82ff23275d63f4c"></a>
 ## `evhttp_connection_set_flags`
 
+Set connection flags.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10992,18 +11924,21 @@ Source: [http.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_connection_set_flags ( struct evhttp_connection * evcon , int flags )
 ```
 
-Set connection flags.
-
 **Result:** 0 on success, otherwise non zero (for example if flag doesn't
 supported).
-
-see: EVHTTP_CON_*
 
 **Call shape [`evhttp_connection_set_flags`](../net.lm2#L14196):**
 
 ```lm2
 net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: EVHTTP_CON_*
+
+</details>
 
 **C implementation:** [http.c:2633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2633)
 
@@ -11015,6 +11950,8 @@ Source: [http.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_357fefcb26579f06"></a>
 ## `evhttp_connection_set_initial_retry_tv`
 
+Sets the delay before retrying requests on this connection. This is only used if evhttp_connection_set_retries is used to make the number of retries at least one. Each retry after the first is twice as long as the one before it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11025,8 +11962,6 @@ Source: [http.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
 ```
-
-Sets the delay before retrying requests on this connection. This is only used if evhttp_connection_set_retries is used to make the number of retries at least one. Each retry after the first is twice as long as the one before it.
 
 **Native result:** `void`.
 
@@ -11046,6 +11981,8 @@ Source: [http.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_35271eff872f1dc9"></a>
 ## `evhttp_connection_set_local_address`
 
+sets the ip address from which http connections are made
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11056,8 +11993,6 @@ Source: [http.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_connection * evcon , const char * address )
 ```
-
-sets the ip address from which http connections are made
 
 **Native result:** `void`.
 
@@ -11077,6 +12012,8 @@ Source: [http.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0399a7df95b2ea8f"></a>
 ## `evhttp_connection_set_local_port`
 
+sets the local port from which http connections are made
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11087,8 +12024,6 @@ Source: [http.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_port ( struct evhttp_connection * evcon , ev_uint16_t port )
 ```
-
-sets the local port from which http connections are made
 
 **Native result:** `void`.
 
@@ -11166,6 +12101,8 @@ Source: [http.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0800f58d49cee447"></a>
 ## `evhttp_connection_set_retries`
 
+Sets the retry limit for this connection - -1 repeats indefinitely
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11176,8 +12113,6 @@ Source: [http.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connection * evcon , int retry_max )
 ```
-
-Sets the retry limit for this connection - -1 repeats indefinitely
 
 **Native result:** `void`.
 
@@ -11197,6 +12132,8 @@ Source: [http.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_f92bcee24dbc9359"></a>
 ## `evhttp_connection_set_timeout`
 
+Sets the timeout in seconds for events related to this connection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11207,8 +12144,6 @@ Source: [http.h:753](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connection * evcon , int timeout_in_secs )
 ```
-
-Sets the timeout in seconds for events related to this connection
 
 **Native result:** `void`.
 
@@ -11228,6 +12163,8 @@ Source: [http.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_dcb9ed19dc55d4f7"></a>
 ## `evhttp_connection_set_timeout_tv`
 
+Sets the timeout for events related to this connection. Takes a struct timeval.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11238,8 +12175,6 @@ Source: [http.h:734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_connection * evcon , const struct timeval * tv )
 ```
-
-Sets the timeout for events related to this connection. Takes a struct timeval.
 
 **Native result:** `void`.
 
@@ -11259,6 +12194,8 @@ Source: [http.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_aca1b0c41c18e394"></a>
 ## `evhttp_decode_uri`
 
+Helper function to sort of decode a URI-encoded string. Unlike evhttp_uridecode, it decodes all plus characters that appear _after_ the first question mark character, but no plusses that occur before. This is not a good way to decode URIs in whole or in part.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11271,22 +12208,25 @@ Source: [http.h:739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL char * evhttp_decode_uri ( const char * uri )
 ```
 
-Helper function to sort of decode a URI-encoded string. Unlike evhttp_uridecode, it decodes all plus characters that appear _after_ the first question mark character, but no plusses that occur before. This is not a good way to decode URIs in whole or in part.
-
-The returned string must be freed by the caller
-
-deprecated
-
 **Result:** a newly allocated unencoded URI or NULL on failure
-
-deprecated: This function is deprecated; you probably want to use
-evhttp_uridecode instead.
 
 **Call shape [`evhttp_decode_uri`](../net.lm2#L10061):**
 
 ```lm2
 net\event\libevent\evhttp_decode_uri(input_uri)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The returned string must be freed by the caller
+
+deprecated
+
+deprecated: This function is deprecated; you probably want to use
+evhttp_uridecode instead.
+
+</details>
 
 **C implementation:** [http.c:3371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3371)
 
@@ -11297,6 +12237,8 @@ Source: [http.c:3369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_30afa1f6ae05543a"></a>
 ## `evhttp_del_accept_socket`
+
+Makes an HTTP server stop accepting connections on the specified socket
 
 ### Arguments
 
@@ -11309,7 +12251,16 @@ Source: [http.c:3369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void evhttp_del_accept_socket ( struct evhttp * http , struct evhttp_bound_socket * bound_socket )
 ```
 
-Makes an HTTP server stop accepting connections on the specified socket
+**Native result:** `void`.
+
+**Call shape [`evhttp_del_accept_socket`](../net.lm2#L14564):**
+
+```lm2
+net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This may be useful when a socket has been sent via file descriptor passing
 and is no longer needed by the current process.
@@ -11321,15 +12272,9 @@ frees the listener you provided.
 
 bound_socket is an invalid pointer after this call returns.
 
-**Native result:** `void`.
-
 see: evhttp_bind_socket_with_handle(), evhttp_accept_socket_with_handle()
 
-**Call shape [`evhttp_del_accept_socket`](../net.lm2#L14564):**
-
-```lm2
-net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
-```
+</details>
 
 **C implementation:** [http.c:3822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3822)
 
@@ -11340,6 +12285,8 @@ Source: [http.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_1f3cd0042ad3460d"></a>
 ## `evhttp_del_cb`
+
+Removes the callback for a specified URI
 
 ### Arguments
 
@@ -11353,8 +12300,6 @@ Source: [http.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_del_cb ( struct evhttp * , const char * )
 ```
-
-Removes the callback for a specified URI
 
 **Native result:** `int`.
 
@@ -11374,6 +12319,8 @@ Source: [http.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_7c8a493b0c15e0d6"></a>
 ## `evhttp_encode_uri`
 
+Helper function to encode a string for inclusion in a URI. All characters are replaced by their hex-escaped (%22) equivalents, except for characters explicitly unreserved by RFC3986 -- that is, ASCII alphanumeric characters, hyphen, dot, underscore, and tilde.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11386,10 +12333,6 @@ Source: [http.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL char * evhttp_encode_uri ( const char * str )
 ```
 
-Helper function to encode a string for inclusion in a URI. All characters are replaced by their hex-escaped (%22) equivalents, except for characters explicitly unreserved by RFC3986 -- that is, ASCII alphanumeric characters, hyphen, dot, underscore, and tilde.
-
-The returned string must be freed by the caller.
-
 **Result:** a newly allocated URI-encoded string or NULL on failure
 
 **Call shape [`evhttp_encode_uri`](../net.lm2#L10048):**
@@ -11397,6 +12340,13 @@ The returned string must be freed by the caller.
 ```lm2
 net\event\libevent\evhttp_encode_uri(input_str)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The returned string must be freed by the caller.
+
+</details>
 
 **C implementation:** [http.c:3326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3326)
 
@@ -11407,6 +12357,8 @@ Source: [http.h:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_e69be39f4123204a"></a>
 ## `evhttp_find_header`
+
+Finds the value belonging to a header.
 
 ### Arguments
 
@@ -11421,18 +12373,21 @@ Source: [http.h:900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * headers , const char * key )
 ```
 
-Finds the value belonging to a header.
-
 **Result:** a pointer to the value for the header or NULL if the header
 could not be found.
-
-see: evhttp_add_header(), evhttp_remove_header()
 
 **Call shape [`evhttp_find_header`](../net.lm2#L11744):**
 
 ```lm2
 net\event\libevent\evhttp_find_header(input_headers input_key)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evhttp_add_header(), evhttp_remove_header()
+
+</details>
 
 **C implementation:** [http.c:1908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1908)
 
@@ -11443,6 +12398,8 @@ Source: [http.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_c26ff7340a8e52d5"></a>
 ## `evhttp_foreach_bound_socket`
+
+Applies the function specified in the first argument to all evhttp_bound_sockets associated with "http". The user must not attempt to free or remove any connections, sockets or listeners in the callback "function".
 
 ### Arguments
 
@@ -11455,8 +12412,6 @@ Source: [http.h:853](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_foreach_bound_socket ( struct evhttp * http , evhttp_bound_socket_foreach_fn * function , void * argument )
 ```
-
-Applies the function specified in the first argument to all evhttp_bound_sockets associated with "http". The user must not attempt to free or remove any connections, sockets or listeners in the callback "function".
 
 **Native result:** `void`.
 
@@ -11476,6 +12431,8 @@ Source: [http.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_a1c4b0d22b097ff1"></a>
 ## `evhttp_free`
 
+Free the previously created HTTP server.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11486,19 +12443,22 @@ Source: [http.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_free ( struct evhttp * http )
 ```
 
-Free the previously created HTTP server.
-
-Works only if no requests are currently being served.
-
 **Native result:** `void`.
-
-see: evhttp_start()
 
 **Call shape [`evhttp_free`](../net.lm2#L16297):**
 
 ```lm2
 net\event\libevent\evhttp_free(input_http)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Works only if no requests are currently being served.
+
+see: evhttp_start()
+
+</details>
 
 **C implementation:** [http.c:3893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3893)
 
@@ -11509,6 +12469,8 @@ Source: [http.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_4ab9d71eac35d880"></a>
 ## `evhttp_htmlescape`
+
+Escape HTML character entities in a string.
 
 ### Arguments
 
@@ -11522,18 +12484,6 @@ Source: [http.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL char * evhttp_htmlescape ( const char * html )
 ```
 
-Escape HTML character entities in a string.
-
-Replaces <, >, ", ' and & with <, >, ",
-' and & correspondingly.
-
-The returned string needs to be freed by the caller.
-
-Replaces <, >, ", ' and & with <, >, ",
-' and & correspondingly.
-
-The returned string needs to be freed by the caller.
-
 **Result:** an escaped HTML string or NULL on error
 
 **Call shape [`evhttp_htmlescape`](../net.lm2#L10001):**
@@ -11541,6 +12491,21 @@ The returned string needs to be freed by the caller.
 ```lm2
 net\event\libevent\evhttp_htmlescape(input_html)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Replaces <, >, ", ' and & with <, >, ",
+' and & correspondingly.
+
+The returned string needs to be freed by the caller.
+
+Replaces <, >, ", ' and & with <, >, ",
+' and & correspondingly.
+
+The returned string needs to be freed by the caller.
+
+</details>
 
 **C implementation:** [http.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-270)
 
@@ -11551,6 +12516,8 @@ Source: [http.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_6955299b877232a1"></a>
 ## `evhttp_make_request`
+
+Make an HTTP request over the specified connection.
 
 ### Arguments
 
@@ -11567,7 +12534,16 @@ Source: [http.c:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_make_request ( struct evhttp_connection * evcon , struct evhttp_request * req , enum evhttp_cmd_type type , const char * uri )
 ```
 
-Make an HTTP request over the specified connection.
+**Result:** 0 on success, -1 on failure
+
+**Call shape [`evhttp_make_request`](../net.lm2#L14284):**
+
+```lm2
+net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The connection gets ownership of the request.  On failure, the
 request object is no longer valid as it has been freed.
@@ -11576,15 +12552,9 @@ Starts an HTTP request on the provided evhttp_connection object.
 If the connection object is not connected to the web server already,
 this will start the connection.
 
-**Result:** 0 on success, -1 on failure
-
 see: evhttp_cancel_request()
 
-**Call shape [`evhttp_make_request`](../net.lm2#L14284):**
-
-```lm2
-net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
-```
+</details>
 
 **C implementation:** [http.c:2814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2814)
 
@@ -11595,6 +12565,8 @@ Source: [http.c:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_572f1648d8ca40a0"></a>
 ## `evhttp_new`
+
+Create a new HTTP server.
 
 ### Arguments
 
@@ -11608,18 +12580,21 @@ Source: [http.c:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_new ( struct event_base * base )
 ```
 
-Create a new HTTP server.
-
 **Result:** a pointer to a newly initialized evhttp server structure or NULL
 on error
-
-see: evhttp_free()
 
 **Call shape [`evhttp_new`](../net.lm2#L16254):**
 
 ```lm2
 net\event\libevent\evhttp_new(input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evhttp_free()
+
+</details>
 
 **C implementation:** [http.c:3860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3860)
 
@@ -11630,6 +12605,8 @@ Source: [http.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_2f15a2a0fee8a0fd"></a>
 ## `evhttp_parse_query`
+
+Helper function to parse out arguments in a query.
 
 ### Arguments
 
@@ -11644,7 +12621,16 @@ Source: [http.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evhttp_parse_query ( const char * uri , struct evkeyvalq * headers )
 ```
 
-Helper function to parse out arguments in a query.
+**Result:** 0 on success, -1 on failure
+
+**Call shape [`evhttp_parse_query`](../net.lm2#L11322):**
+
+```lm2
+net\event\libevent\evhttp_parse_query(input_uri input_headers)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parsing a URI like
 
@@ -11655,16 +12641,10 @@ will result in two entries in the key value queue.
 The first entry is: key="q", value="test"
 The second entry is: key="s", value="some thing"
 
-**Result:** 0 on success, -1 on failure
-
 deprecated: This function is deprecated as of Libevent 2.0.9.  Use
 evhttp_uri_parse and evhttp_parse_query_str instead.
 
-**Call shape [`evhttp_parse_query`](../net.lm2#L11322):**
-
-```lm2
-net\event\libevent\evhttp_parse_query(input_uri input_headers)
-```
+</details>
 
 **C implementation:** [http.c:3486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3486)
 
@@ -11675,6 +12655,8 @@ Source: [http.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_f00fc103fd28b9a5"></a>
 ## `evhttp_parse_query_str`
+
+Helper function to parse out arguments from the query portion of an HTTP URI.
 
 ### Arguments
 
@@ -11689,7 +12671,16 @@ Source: [http.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_parse_query_str ( const char * uri , struct evkeyvalq * headers )
 ```
 
-Helper function to parse out arguments from the query portion of an HTTP URI.
+**Result:** 0 on success, -1 on failure
+
+**Call shape [`evhttp_parse_query_str`](../net.lm2#L11330):**
+
+```lm2
+net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parsing a query string like
 
@@ -11700,13 +12691,7 @@ will result in two entries in the key value queue.
 The first entry is: key="q", value="test"
 The second entry is: key="s", value="some thing"
 
-**Result:** 0 on success, -1 on failure
-
-**Call shape [`evhttp_parse_query_str`](../net.lm2#L11330):**
-
-```lm2
-net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
-```
+</details>
 
 **C implementation:** [http.c:3491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3491)
 
@@ -11717,6 +12702,8 @@ Source: [http.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_fb1a937be8260ae5"></a>
 ## `evhttp_remove_header`
+
+Removes a header from a list of existing headers.
 
 ### Arguments
 
@@ -11731,20 +12718,23 @@ Source: [http.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_remove_header ( struct evkeyvalq * headers , const char * key )
 ```
 
-Removes a header from a list of existing headers.
-
-Returns 0,  if the header was successfully removed.
-Returns -1, if the header could not be found.
-
 **Result:** 0 if the header was removed, -1  otherwise.
-
-see: evhttp_find_header(), evhttp_add_header()
 
 **Call shape [`evhttp_remove_header`](../net.lm2#L14825):**
 
 ```lm2
 net\event\libevent\evhttp_remove_header(input_headers input_key)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns 0,  if the header was successfully removed.
+Returns -1, if the header could not be found.
+
+see: evhttp_find_header(), evhttp_add_header()
+
+</details>
 
 **C implementation:** [http.c:1967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1967)
 
@@ -11755,6 +12745,8 @@ Source: [http.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_f873a67c69bb23c7"></a>
 ## `evhttp_remove_server_alias`
+
+Remove a server alias from an http object.
 
 ### Arguments
 
@@ -11769,17 +12761,20 @@ Source: [http.c:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL int evhttp_remove_server_alias ( struct evhttp * http , const char * alias )
 ```
 
-Remove a server alias from an http object.
-
 **Native result:** `int`.
-
-see: evhttp_add_server_alias()
 
 **Call shape [`evhttp_remove_server_alias`](../net.lm2#L14316):**
 
 ```lm2
 net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evhttp_add_server_alias()
+
+</details>
 
 **C implementation:** [http.c:3992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3992)
 
@@ -11790,6 +12785,8 @@ Source: [http.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_d307ed394366d75a"></a>
 ## `evhttp_remove_virtual_host`
+
+Removes a virtual host from the http server.
 
 ### Arguments
 
@@ -11804,17 +12801,20 @@ Source: [http.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_remove_virtual_host ( struct evhttp * http , struct evhttp * vhost )
 ```
 
-Removes a virtual host from the http server.
-
 **Result:** 0 on success, -1 on failure
-
-see: evhttp_add_virtual_host()
 
 **Call shape [`evhttp_remove_virtual_host`](../net.lm2#L16310):**
 
 ```lm2
 net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evhttp_add_virtual_host()
+
+</details>
 
 **C implementation:** [http.c:3958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3958)
 
@@ -11826,6 +12826,8 @@ Source: [http.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_01da5910a3d4e38f"></a>
 ## `evhttp_request_free`
 
+Frees the request object and removes associated events.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11835,8 +12837,6 @@ Source: [http.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_free ( struct evhttp_request * req )
 ```
-
-Frees the request object and removes associated events.
 
 **Native result:** `void`.
 
@@ -11856,6 +12856,8 @@ Source: [http.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_43b8199b89b4be7e"></a>
 ## `evhttp_request_get_command`
 
+Returns the request command
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11867,8 +12869,6 @@ Source: [http.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL enum evhttp_cmd_type evhttp_request_get_command ( const struct evhttp_request * req )
 ```
-
-Returns the request command
 
 **Native result:** `enum evhttp_cmd_type`.
 
@@ -11888,6 +12888,8 @@ Source: [http.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_01e221f9c5152015"></a>
 ## `evhttp_request_get_connection`
 
+Returns the connection object associated with the request or NULL
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11900,11 +12902,6 @@ Source: [http.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_request_get_connection ( struct evhttp_request * req )
 ```
 
-Returns the connection object associated with the request or NULL
-
-The user needs to either free the request explicitly or call
-evhttp_send_reply_end().
-
 **Native result:** `struct evhttp_connection *`.
 
 **Call shape [`evhttp_request_get_connection`](../net.lm2#L16450):**
@@ -11912,6 +12909,14 @@ evhttp_send_reply_end().
 ```lm2
 net\event\libevent\evhttp_request_get_connection(input_req)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The user needs to either free the request explicitly or call
+evhttp_send_reply_end().
+
+</details>
 
 **C implementation:** [http.c:4241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4241)
 
@@ -11922,6 +12927,8 @@ Source: [http.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_c29a56ba008f85b1"></a>
 ## `evhttp_request_get_evhttp_uri`
+
+Returns the request URI (parsed)
 
 ### Arguments
 
@@ -11934,8 +12941,6 @@ Source: [http.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( const struct evhttp_request * req )
 ```
-
-Returns the request URI (parsed)
 
 **Native result:** `const struct evhttp_uri *`.
 
@@ -11955,6 +12960,8 @@ Source: [http.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_cfb17dc50d213332"></a>
 ## `evhttp_request_get_host`
 
+Returns the host associated with the request. If a client sends an absolute URI, the host part of that is preferred. Otherwise, the input headers are searched for a Host: header. NULL is returned if no absolute URI or Host: header is provided.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11966,8 +12973,6 @@ Source: [http.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_request * req )
 ```
-
-Returns the host associated with the request. If a client sends an absolute URI, the host part of that is preferred. Otherwise, the input headers are searched for a Host: header. NULL is returned if no absolute URI or Host: header is provided.
 
 **Native result:** `const char *`.
 
@@ -11987,6 +12992,8 @@ Source: [http.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_4016acbccf745e1a"></a>
 ## `evhttp_request_get_input_buffer`
 
+Returns the input buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11998,8 +13005,6 @@ Source: [http.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_input_buffer ( struct evhttp_request * req )
 ```
-
-Returns the input buffer
 
 **Native result:** `struct evbuffer *`.
 
@@ -12019,6 +13024,8 @@ Source: [http.c:4367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_70426f64163af811"></a>
 ## `evhttp_request_get_input_headers`
 
+Returns the input headers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12030,8 +13037,6 @@ Source: [http.c:4367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_input_headers ( struct evhttp_request * req )
 ```
-
-Returns the input headers
 
 **Native result:** `struct evkeyvalq *`.
 
@@ -12051,6 +13056,8 @@ Source: [http.c:4355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_4e94d138804d657e"></a>
 ## `evhttp_request_get_output_buffer`
 
+Returns the output buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12062,8 +13069,6 @@ Source: [http.c:4355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_output_buffer ( struct evhttp_request * req )
 ```
-
-Returns the output buffer
 
 **Native result:** `struct evbuffer *`.
 
@@ -12083,6 +13088,8 @@ Source: [http.c:4373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_ea263fd03fca2bf0"></a>
 ## `evhttp_request_get_output_headers`
 
+Returns the output headers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12094,8 +13101,6 @@ Source: [http.c:4373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_output_headers ( struct evhttp_request * req )
 ```
-
-Returns the output headers
 
 **Native result:** `struct evkeyvalq *`.
 
@@ -12175,6 +13180,8 @@ Source: [http.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_31fd7fe4a4d98f33"></a>
 ## `evhttp_request_get_uri`
 
+Returns the request URI
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12187,10 +13194,6 @@ Source: [http.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_request * req )
 ```
 
-Returns the request URI
-
-Allows for inspection of the request URI
-
 **Native result:** `const char *`.
 
 **Call shape [`evhttp_request_get_uri`](../net.lm2#L15517):**
@@ -12198,6 +13201,13 @@ Allows for inspection of the request URI
 ```lm2
 net\event\libevent\evhttp_request_get_uri(input_req)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Allows for inspection of the request URI
+
+</details>
 
 **C implementation:** [http.c:4286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4286)
 
@@ -12208,6 +13218,8 @@ Source: [http.c:4281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_eb45204751b91773"></a>
 ## `evhttp_request_is_owned`
+
+Returns 1 if the request is owned by the user
 
 ### Arguments
 
@@ -12220,8 +13232,6 @@ Source: [http.c:4281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_request_is_owned ( struct evhttp_request * req )
 ```
-
-Returns 1 if the request is owned by the user
 
 **Native result:** `int`.
 
@@ -12255,6 +13265,8 @@ Source: [http.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_eeac49bf6df4d820"></a>
 ## `evhttp_request_new`
 
+Creates a new request object that needs to be filled in with the request parameters. The callback is executed when the request completed or an error occurred.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12268,10 +13280,6 @@ Source: [http.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL struct evhttp_request * evhttp_request_new ( void ( * cb ) ( struct evhttp_request * , void * ) , void * arg )
 ```
 
-Creates a new request object that needs to be filled in with the request parameters. The callback is executed when the request completed or an error occurred.
-
-Request related functions
-
 **Native result:** `struct evhttp_request *`.
 
 **Call shape [`evhttp_request_new`](../net.lm2#L11403):**
@@ -12279,6 +13287,13 @@ Request related functions
 ```lm2
 net\event\libevent\evhttp_request_new(input_cb input_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Request related functions
+
+</details>
 
 **C implementation:** [http.c:4145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4145)
 
@@ -12290,6 +13305,8 @@ Source: [http.c:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_2c53daff04bab4c5"></a>
 ## `evhttp_request_own`
 
+Takes ownership of the request object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12300,11 +13317,6 @@ Source: [http.c:4140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void evhttp_request_own ( struct evhttp_request * req )
 ```
 
-Takes ownership of the request object
-
-Can be used in a request callback to keep onto the request until
-evhttp_request_free() is explicitly called by the user.
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_request_own`](../net.lm2#L16487):**
@@ -12312,6 +13324,14 @@ evhttp_request_free() is explicitly called by the user.
 ```lm2
 net\event\libevent\evhttp_request_own(input_req)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Can be used in a request callback to keep onto the request until
+evhttp_request_free() is explicitly called by the user.
+
+</details>
 
 **C implementation:** [http.c:4229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4229)
 
@@ -12323,6 +13343,8 @@ Source: [http.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0664615b530cd24e"></a>
 ## `evhttp_request_set_chunked_cb`
 
+Enable delivery of chunks to requestor.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12333,8 +13355,6 @@ Source: [http.h:677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_chunked_cb ( struct evhttp_request * , void ( * cb ) ( struct evhttp_request * , void * ) )
 ```
-
-Enable delivery of chunks to requestor.
 
 **Native result:** `void`.
 
@@ -12354,6 +13374,8 @@ Source: [http.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_ec08f0282f0c5a54"></a>
 ## `evhttp_request_set_error_cb`
 
+Set a callback for errors
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12365,20 +13387,23 @@ Source: [http.h:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * , void ( * ) ( enum evhttp_request_error , void * ) )
 ```
 
-Set a callback for errors
-
 **Native result:** `void`.
-
-see: evhttp_request_error for error types.
-
-On error, both the error callback and the regular callback will be called,
-error callback is called before the regular callback.
 
 **Call shape [`evhttp_request_set_error_cb`](../net.lm2#L14590):**
 
 ```lm2
 net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evhttp_request_error for error types.
+
+On error, both the error callback and the regular callback will be called,
+error callback is called before the regular callback.
+
+</details>
 
 **C implementation:** [http.c:4267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4267)
 
@@ -12390,6 +13415,8 @@ Source: [http.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_dde82ef222567dd0"></a>
 ## `evhttp_request_set_header_cb`
 
+Register callback for additional parsing of request headers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12400,8 +13427,6 @@ Source: [http.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_header_cb ( struct evhttp_request * , int ( * cb ) ( struct evhttp_request * , void * ) )
 ```
-
-Register callback for additional parsing of request headers.
 
 **Native result:** `void`.
 
@@ -12421,6 +13446,8 @@ Source: [http.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_01f61cd6724b1a3a"></a>
 ## `evhttp_request_set_on_complete_cb`
 
+Set a callback to be called on request completion of evhttp_send_* function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12433,13 +13460,6 @@ Source: [http.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_request_set_on_complete_cb ( struct evhttp_request * req , void ( * cb ) ( struct evhttp_request * , void * ) , void * cb_arg )
 ```
 
-Set a callback to be called on request completion of evhttp_send_* function.
-
-The callback function will be called on the completion of the request after
-the output data has been written and before the evhttp_request object
-is destroyed. This can be useful for tracking resources associated with a
-request (ex: timing metrics).
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_request_set_on_complete_cb`](../net.lm2#L14618):**
@@ -12447,6 +13467,16 @@ request (ex: timing metrics).
 ```lm2
 net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The callback function will be called on the completion of the request after
+the output data has been written and before the evhttp_request object
+is destroyed. This can be useful for tracking resources associated with a
+request (ex: timing metrics).
+
+</details>
 
 **C implementation:** [http.c:4274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4274)
 
@@ -12457,6 +13487,8 @@ Source: [http.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_f7ca4e19496bb2a3"></a>
 ## `evhttp_send_error`
+
+Send an HTML error message to the client.
 
 ### Arguments
 
@@ -12470,10 +13502,6 @@ Source: [http.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int error , const char * reason )
 ```
 
-Send an HTML error message to the client.
-
-Returns an error page.
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_send_error`](../net.lm2#L14646):**
@@ -12481,6 +13509,13 @@ Returns an error page.
 ```lm2
 net\event\libevent\evhttp_send_error(input_req input_error input_reason)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns an error page.
+
+</details>
 
 **C implementation:** [http.c:2967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2967)
 
@@ -12491,6 +13526,8 @@ Source: [http.c:2962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_ce9357ef813eeca1"></a>
 ## `evhttp_send_reply`
+
+Send an HTML reply to the client.
 
 ### Arguments
 
@@ -12505,13 +13542,6 @@ Source: [http.c:2962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply ( struct evhttp_request * req , int code , const char * reason , struct evbuffer * databuf )
 ```
 
-Send an HTML reply to the client.
-
-The body of the reply consists of the data in databuf.  After calling
-evhttp_send_reply() databuf will be empty, but the buffer is still
-owned by the caller and needs to be deallocated by the caller if
-necessary.
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_send_reply`](../net.lm2#L14662):**
@@ -12519,6 +13549,16 @@ necessary.
 ```lm2
 net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The body of the reply consists of the data in databuf.  After calling
+evhttp_send_reply() databuf will be empty, but the buffer is still
+owned by the caller and needs to be deallocated by the caller if
+necessary.
+
+</details>
 
 **C implementation:** [http.c:3024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3024)
 
@@ -12529,6 +13569,8 @@ Source: [http.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_6b835b94b91ad8ca"></a>
 ## `evhttp_send_reply_chunk`
+
+Send another data chunk as part of an ongoing chunked reply.
 
 ### Arguments
 
@@ -12541,13 +13583,6 @@ Source: [http.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk ( struct evhttp_request * req , struct evbuffer * databuf )
 ```
 
-Send another data chunk as part of an ongoing chunked reply.
-
-The reply chunk consists of the data in databuf.  After calling
-evhttp_send_reply_chunk() databuf will be empty, but the buffer is
-still owned by the caller and needs to be deallocated by the caller
-if necessary.
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_send_reply_chunk`](../net.lm2#L14674):**
@@ -12555,6 +13590,16 @@ if necessary.
 ```lm2
 net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The reply chunk consists of the data in databuf.  After calling
+evhttp_send_reply_chunk() databuf will be empty, but the buffer is
+still owned by the caller and needs to be deallocated by the caller
+if necessary.
+
+</details>
 
 **C implementation:** [http.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3087)
 
@@ -12565,6 +13610,8 @@ Source: [http.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_d9e629ddcc3bd2c2"></a>
 ## `evhttp_send_reply_chunk_with_cb`
+
+Send another data chunk as part of an ongoing chunked reply.
 
 ### Arguments
 
@@ -12579,13 +13626,6 @@ Source: [http.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_request * , struct evbuffer * , void ( * cb ) ( struct evhttp_connection * , void * ) , void * arg )
 ```
 
-Send another data chunk as part of an ongoing chunked reply.
-
-The reply chunk consists of the data in databuf.  After calling
-evhttp_send_reply_chunk() databuf will be empty, but the buffer is
-still owned by the caller and needs to be deallocated by the caller
-if necessary.
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L14690):**
@@ -12593,6 +13633,16 @@ if necessary.
 ```lm2
 net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The reply chunk consists of the data in databuf.  After calling
+evhttp_send_reply_chunk() databuf will be empty, but the buffer is
+still owned by the caller and needs to be deallocated by the caller
+if necessary.
+
+</details>
 
 **C implementation:** [http.c:3060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3060)
 
@@ -12604,6 +13654,8 @@ Source: [http.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_cc453a7502d3306f"></a>
 ## `evhttp_send_reply_end`
 
+Complete a chunked reply, freeing the request as appropriate.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12613,8 +13665,6 @@ Source: [http.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_end ( struct evhttp_request * req )
 ```
-
-Complete a chunked reply, freeing the request as appropriate.
 
 **Native result:** `void`.
 
@@ -12634,6 +13684,8 @@ Source: [http.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0b514b3eebfc27a8"></a>
 ## `evhttp_send_reply_start`
 
+Initiate a reply that uses Transfer-Encoding chunked.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12646,7 +13698,16 @@ Source: [http.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req , int code , const char * reason )
 ```
 
-Initiate a reply that uses Transfer-Encoding chunked.
+**Native result:** `void`.
+
+**Call shape [`evhttp_send_reply_start`](../net.lm2#L14632):**
+
+```lm2
+net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This allows the caller to stream the reply back to the client and is
 useful when either not all of the reply data is immediately available
@@ -12655,13 +13716,7 @@ or when sending very large replies.
 The caller needs to supply data chunks with evhttp_send_reply_chunk()
 and complete the reply by calling evhttp_send_reply_end().
 
-**Native result:** `void`.
-
-**Call shape [`evhttp_send_reply_start`](../net.lm2#L14632):**
-
-```lm2
-net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
-```
+</details>
 
 **C implementation:** [http.c:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3033)
 
@@ -12672,6 +13727,8 @@ Source: [http.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_e82a6e52f1b029bd"></a>
 ## `evhttp_set_allowed_methods`
+
+Sets the what HTTP methods are supported in requests accepted by this server, and passed to user callbacks.
 
 ### Arguments
 
@@ -12684,12 +13741,6 @@ Source: [http.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_set_allowed_methods ( struct evhttp * http , ev_uint16_t methods )
 ```
 
-Sets the what HTTP methods are supported in requests accepted by this server, and passed to user callbacks.
-
-If not supported they will generate a "405 Method not allowed" response.
-
-By default this includes the following methods: GET, POST, HEAD, PUT, DELETE
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_set_allowed_methods`](../net.lm2#L14430):**
@@ -12697,6 +13748,15 @@ By default this includes the following methods: GET, POST, HEAD, PUT, DELETE
 ```lm2
 net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If not supported they will generate a "405 Method not allowed" response.
+
+By default this includes the following methods: GET, POST, HEAD, PUT, DELETE
+
+</details>
 
 **C implementation:** [http.c:4070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4070)
 
@@ -12707,6 +13767,8 @@ Source: [http.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_a859ef4368d5f671"></a>
 ## `evhttp_set_bevcb`
+
+Set a callback used to create new bufferevents for connections to a given evhttp object.
 
 ### Arguments
 
@@ -12720,14 +13782,6 @@ Source: [http.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_set_bevcb ( struct evhttp * http , struct bufferevent * ( * cb ) ( struct event_base * , void * ) , void * arg )
 ```
 
-Set a callback used to create new bufferevents for connections to a given evhttp object.
-
-You can use this to override the default bufferevent type -- for example,
-to make this evhttp object use SSL bufferevents rather than unencrypted
-ones.
-
-New bufferevents must be allocated with no fd set on them.
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_set_bevcb`](../net.lm2#L14445):**
@@ -12735,6 +13789,17 @@ New bufferevents must be allocated with no fd set on them.
 ```lm2
 net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+You can use this to override the default bufferevent type -- for example,
+to make this evhttp object use SSL bufferevents rather than unencrypted
+ones.
+
+New bufferevents must be allocated with no fd set on them.
+
+</details>
 
 **C implementation:** [http.c:4133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4133)
 
@@ -12745,6 +13810,8 @@ Source: [http.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_97eb7b36643214ec"></a>
 ## `evhttp_set_cb`
+
+Set a callback for a specified URI
 
 ### Arguments
 
@@ -12760,8 +13827,6 @@ Source: [http.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_set_cb ( struct evhttp * http , const char * path , void ( * cb ) ( struct evhttp_request * , void * ) , void * cb_arg )
 ```
-
-Set a callback for a specified URI
 
 **Result:** 0 on success, -1 if the callback existed already, -2 on failure
 
@@ -12781,6 +13846,8 @@ Source: [http.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_2d1f2062c011cdc9"></a>
 ## `evhttp_set_default_content_type`
 
+Set the value to use for the Content-Type header when none was provided. If the content type string is NULL, the Content-Type header will not be automatically added.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12791,8 +13858,6 @@ Source: [http.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http , const char * content_type )
 ```
-
-Set the value to use for the Content-Type header when none was provided. If the content type string is NULL, the Content-Type header will not be automatically added.
 
 **Native result:** `void`.
 
@@ -12812,6 +13877,8 @@ Source: [http.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_5bee38a79ea80d33"></a>
 ## `evhttp_set_flags`
 
+Set connection flags for HTTP server.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12825,18 +13892,21 @@ Source: [http.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evhttp_set_flags ( struct evhttp * http , int flags )
 ```
 
-Set connection flags for HTTP server.
-
 **Result:** 0 on success, otherwise non zero (for example if flag doesn't
 supported).
-
-see: EVHTTP_SERVER_*
 
 **Call shape [`evhttp_set_flags`](../net.lm2#L14500):**
 
 ```lm2
 net\event\libevent\evhttp_set_flags(input_http input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: EVHTTP_SERVER_*
+
+</details>
 
 **C implementation:** [http.c:4031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4031)
 
@@ -12847,6 +13917,8 @@ Source: [http.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_e09ff1a1d859d314"></a>
 ## `evhttp_set_gencb`
+
+Set a callback for all requests that are not caught by specific callbacks
 
 ### Arguments
 
@@ -12860,12 +13932,6 @@ Source: [http.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evhttp_set_gencb ( struct evhttp * http , void ( * cb ) ( struct evhttp_request * , void * ) , void * arg )
 ```
 
-Set a callback for all requests that are not caught by specific callbacks
-
-Invokes the specified callback for all requests that do not match any of
-the previously specified request paths.  This is catchall for requests not
-specifically configured with evhttp_set_cb().
-
 **Native result:** `void`.
 
 **Call shape [`evhttp_set_gencb`](../net.lm2#L14459):**
@@ -12873,6 +13939,15 @@ specifically configured with evhttp_set_cb().
 ```lm2
 net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Invokes the specified callback for all requests that do not match any of
+the previously specified request paths.  This is catchall for requests not
+specifically configured with evhttp_set_cb().
+
+</details>
 
 **C implementation:** [http.c:4125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4125)
 
@@ -12884,6 +13959,8 @@ Source: [http.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_e0a60e7e1a88893c"></a>
 ## `evhttp_set_max_body_size`
 
+XXX Document.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12894,8 +13971,6 @@ Source: [http.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_ssize_t max_body_size )
 ```
-
-XXX Document.
 
 **Native result:** `void`.
 
@@ -12928,6 +14003,8 @@ Source: [http.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0bd1651f57b30cb7"></a>
 ## `evhttp_set_max_headers_size`
 
+XXX Document.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12938,8 +14015,6 @@ Source: [http.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , ev_ssize_t max_headers_size )
 ```
-
-XXX Document.
 
 **Native result:** `void`.
 
@@ -12972,6 +14047,8 @@ Source: [http.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_65418e68c6f93782"></a>
 ## `evhttp_set_timeout`
 
+Set the timeout for an HTTP request.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12982,8 +14059,6 @@ Source: [http.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_timeout ( struct evhttp * http , int timeout_in_secs )
 ```
-
-Set the timeout for an HTTP request.
 
 **Native result:** `void`.
 
@@ -13003,6 +14078,8 @@ Source: [http.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_41f9e215b852c997"></a>
 ## `evhttp_set_timeout_tv`
 
+Set the timeout for an HTTP request.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13013,8 +14090,6 @@ Source: [http.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const struct timeval * tv )
 ```
-
-Set the timeout for an HTTP request.
 
 **Native result:** `void`.
 
@@ -13034,6 +14109,8 @@ Source: [http.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_a77bb545a0e13832"></a>
 ## `evhttp_start`
 
+Start an HTTP server on the specified address and port
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13047,20 +14124,23 @@ Source: [http.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_start ( const char * address , ev_uint16_t port )
 ```
 
-Start an HTTP server on the specified address and port
-
-Start a web server on the specified address and port.
-
 **Result:** a pointer to a newly initialized evhttp server structure
 or NULL on error
-
-deprecated: It does not allow an event base to be specified
 
 **Call shape [`evhttp_start`](../net.lm2#L11236):**
 
 ```lm2
 net\event\libevent\evhttp_start(input_address input_port)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Start a web server on the specified address and port.
+
+deprecated: It does not allow an event base to be specified
+
+</details>
 
 **C implementation:** [http.c:3877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3877)
 
@@ -13072,6 +14152,8 @@ Source: [http.c:3872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_d5b4aa672cefdbaa"></a>
 ## `evhttp_uri_free`
 
+Free all memory allocated for a parsed uri. Only use this for URIs generated by evhttp_uri_parse.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13082,17 +14164,20 @@ Source: [http.c:3872](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void evhttp_uri_free ( struct evhttp_uri * uri )
 ```
 
-Free all memory allocated for a parsed uri. Only use this for URIs generated by evhttp_uri_parse.
-
 **Native result:** `void`.
-
-see: evhttp_uri_parse()
 
 **Call shape [`evhttp_uri_free`](../net.lm2#L16503):**
 
 ```lm2
 net\event\libevent\evhttp_uri_free(input_uri)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evhttp_uri_parse()
+
+</details>
 
 **C implementation:** [http.c:5093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5093)
 
@@ -13103,6 +14188,8 @@ Source: [http.h:1162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_2945dc244802ed8d"></a>
 ## `evhttp_uri_get_fragment`
+
+Return the fragment part of an evhttp_uri (excluding the leading "#"), or NULL if it has no fragment set
 
 ### Arguments
 
@@ -13115,8 +14202,6 @@ Source: [http.h:1162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_uri * uri )
 ```
-
-Return the fragment part of an evhttp_uri (excluding the leading "#"), or NULL if it has no fragment set
 
 **Native result:** `const char *`.
 
@@ -13136,6 +14221,8 @@ Source: [http.h:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_6dbd4c370c500b40"></a>
 ## `evhttp_uri_get_host`
 
+Return the host part of an evhttp_uri, or NULL if it has no host set. The host may either be a regular hostname (conforming to the RFC 3986 "regname" production), or an IPv4 address, or the empty string, or a bracketed IPv6 address, or a bracketed 'IP-Future' address.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13148,14 +14235,6 @@ Source: [http.h:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri * uri )
 ```
 
-Return the host part of an evhttp_uri, or NULL if it has no host set. The host may either be a regular hostname (conforming to the RFC 3986 "regname" production), or an IPv4 address, or the empty string, or a bracketed IPv6 address, or a bracketed 'IP-Future' address.
-
-Note that having a NULL host means that the URI has no authority
-section, but having an empty-string host means that the URI has an
-authority section with no host part.  For example,
-"mailto:user@example.com" has a host of NULL, but "file:///etc/motd"
-has a host of "".
-
 **Native result:** `const char *`.
 
 **Call shape [`evhttp_uri_get_host`](../net.lm2#L15565):**
@@ -13163,6 +14242,17 @@ has a host of "".
 ```lm2
 net\event\libevent\evhttp_uri_get_host(input_uri)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that having a NULL host means that the URI has no authority
+section, but having an empty-string host means that the URI has an
+authority section with no host part.  For example,
+"mailto:user@example.com" has a host of NULL, but "file:///etc/motd"
+has a host of "".
+
+</details>
 
 **C implementation:** [http.c:5186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5186)
 
@@ -13173,6 +14263,8 @@ Source: [http.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_8c22f772b9cd6324"></a>
 ## `evhttp_uri_get_path`
+
+Return the path part of an evhttp_uri, or NULL if it has no path set
 
 ### Arguments
 
@@ -13185,8 +14277,6 @@ Source: [http.h:1046](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri * uri )
 ```
-
-Return the path part of an evhttp_uri, or NULL if it has no path set
 
 **Native result:** `const char *`.
 
@@ -13206,6 +14296,8 @@ Source: [http.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_584bc9543b27f114"></a>
 ## `evhttp_uri_get_port`
 
+Return the port part of an evhttp_uri, or -1 if there is no port set.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13217,8 +14309,6 @@ Source: [http.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_get_port ( const struct evhttp_uri * uri )
 ```
-
-Return the port part of an evhttp_uri, or -1 if there is no port set.
 
 **Native result:** `int`.
 
@@ -13238,6 +14328,8 @@ Source: [http.h:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_b9de77590c65db88"></a>
 ## `evhttp_uri_get_query`
 
+Return the query part of an evhttp_uri (excluding the leading "?"), or NULL if it has no query set
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13249,8 +14341,6 @@ Source: [http.h:1060](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri * uri )
 ```
-
-Return the query part of an evhttp_uri (excluding the leading "?"), or NULL if it has no query set
 
 **Native result:** `const char *`.
 
@@ -13270,6 +14360,8 @@ Source: [http.h:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_275ad9585942f592"></a>
 ## `evhttp_uri_get_scheme`
 
+Return the scheme of an evhttp_uri, or NULL if there is no scheme has been set and the evhttp_uri contains a Relative-Ref.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13281,8 +14373,6 @@ Source: [http.h:1066](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_uri * uri )
 ```
-
-Return the scheme of an evhttp_uri, or NULL if there is no scheme has been set and the evhttp_uri contains a Relative-Ref.
 
 **Native result:** `const char *`.
 
@@ -13302,6 +14392,8 @@ Source: [http.h:1036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_6b7d430b789b8bb9"></a>
 ## `evhttp_uri_get_userinfo`
 
+Return the userinfo part of an evhttp_uri, or NULL if it has no userinfo set.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13313,8 +14405,6 @@ Source: [http.h:1036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_uri * uri )
 ```
-
-Return the userinfo part of an evhttp_uri, or NULL if it has no userinfo set.
 
 **Native result:** `const char *`.
 
@@ -13334,6 +14424,8 @@ Source: [http.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_11e6c46eaa259ebc"></a>
 ## `evhttp_uri_join`
 
+Join together the uri parts from parsed data to form a URI-Reference.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13348,21 +14440,24 @@ Source: [http.h:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL char * evhttp_uri_join ( struct evhttp_uri * uri , char * buf , size_t limit )
 ```
 
-Join together the uri parts from parsed data to form a URI-Reference.
-
-Note that no escaping of reserved characters is done on the members
-of the evhttp_uri, so the generated string might not be a valid URI
-unless the members of evhttp_uri are themselves valid.
-
 **Result:** an joined uri as string or NULL on error
-
-see: evhttp_uri_parse()
 
 **Call shape [`evhttp_uri_join`](../net.lm2#L14799):**
 
 ```lm2
 net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that no escaping of reserved characters is done on the members
+of the evhttp_uri, so the generated string might not be a valid URI
+unless the members of evhttp_uri are themselves valid.
+
+see: evhttp_uri_parse()
+
+</details>
 
 **C implementation:** [http.c:5112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5112)
 
@@ -13374,6 +14469,8 @@ Source: [http.h:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_c3055195b88196ac"></a>
 ## `evhttp_uri_new`
 
+Return a new empty evhttp_uri with no fields set.
+
 ### Arguments
 
 No arguments.
@@ -13383,8 +14480,6 @@ No arguments.
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_new ( void )
 ```
-
-Return a new empty evhttp_uri with no fields set.
 
 **Native result:** `struct evhttp_uri *`.
 
@@ -13404,6 +14499,8 @@ Source: [http.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_9194d51498631c40"></a>
 ## `evhttp_uri_parse`
 
+Alias for evhttp_uri_parse_with_flags(source_uri, 0)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13415,8 +14512,6 @@ Source: [http.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse ( const char * source_uri )
 ```
-
-Alias for evhttp_uri_parse_with_flags(source_uri, 0)
 
 **Native result:** `struct evhttp_uri *`.
 
@@ -13436,6 +14531,8 @@ Source: [http.h:1158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_3e8b8c34c2a5ef50"></a>
 ## `evhttp_uri_parse_with_flags`
 
+Helper function to parse a URI-Reference as specified by RFC3986.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13449,7 +14546,16 @@ Source: [http.h:1158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse_with_flags ( const char * source_uri , unsigned flags )
 ```
 
-Helper function to parse a URI-Reference as specified by RFC3986.
+**Result:** uri container to hold parsed data, or NULL if there is error
+
+**Call shape [`evhttp_uri_parse_with_flags`](../net.lm2#L11375):**
+
+```lm2
+net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function matches the URI-Reference production from RFC3986,
 which includes both URIs like
@@ -13476,15 +14582,9 @@ URL, and ftp:username@example.com is not a reasonable FTP URL.
 Nevertheless, all of these URLs conform to RFC3986, and this function
 accepts all of them as valid.
 
-**Result:** uri container to hold parsed data, or NULL if there is error
-
 see: evhttp_uri_free()
 
-**Call shape [`evhttp_uri_parse_with_flags`](../net.lm2#L11375):**
-
-```lm2
-net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
-```
+</details>
 
 **C implementation:** [http.c:4935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4935)
 
@@ -13496,6 +14596,8 @@ Source: [http.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_95e8edce9deafbc9"></a>
 ## `evhttp_uri_set_flags`
 
+Changes the flags set on a given URI. See EVHTTP_URI_* for a list of flags.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13506,8 +14608,6 @@ Source: [http.h:1106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsigned flags )
 ```
-
-Changes the flags set on a given URI. See EVHTTP_URI_* for a list of flags.
 
 **Native result:** `void`.
 
@@ -13527,6 +14627,8 @@ Source: [http.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_c8592880e75d0027"></a>
 ## `evhttp_uri_set_fragment`
 
+Set the fragment of an evhttp_uri, or clear the fragment if fragment==NULL. The fragment should not include a leading "#". Returns 0 on success, -1 if fragment is not well-formed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13539,8 +14641,6 @@ Source: [http.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_fragment ( struct evhttp_uri * uri , const char * fragment )
 ```
-
-Set the fragment of an evhttp_uri, or clear the fragment if fragment==NULL. The fragment should not include a leading "#". Returns 0 on success, -1 if fragment is not well-formed.
 
 **Native result:** `int`.
 
@@ -13560,6 +14660,8 @@ Source: [http.h:1100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_32a14deeb59b959d"></a>
 ## `evhttp_uri_set_host`
 
+Set the host of an evhttp_uri, or clear the host if host==NULL. Returns 0 on success, -1 if host is not well-formed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13572,8 +14674,6 @@ Source: [http.h:1100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_host ( struct evhttp_uri * uri , const char * host )
 ```
-
-Set the host of an evhttp_uri, or clear the host if host==NULL. Returns 0 on success, -1 if host is not well-formed.
 
 **Native result:** `int`.
 
@@ -13593,6 +14693,8 @@ Source: [http.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_63284acaba0f8d5d"></a>
 ## `evhttp_uri_set_path`
 
+Set the path of an evhttp_uri, or clear the path if path==NULL. Returns 0 on success, -1 if path is not well-formed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13605,8 +14707,6 @@ Source: [http.h:1083](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_path ( struct evhttp_uri * uri , const char * path )
 ```
-
-Set the path of an evhttp_uri, or clear the path if path==NULL. Returns 0 on success, -1 if path is not well-formed.
 
 **Native result:** `int`.
 
@@ -13626,6 +14726,8 @@ Source: [http.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_0db2fd4182333b1e"></a>
 ## `evhttp_uri_set_port`
 
+Set the port of an evhttp_uri, or clear the port if port==-1. Returns 0 on success, -1 if port is not well-formed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13638,8 +14740,6 @@ Source: [http.h:1091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_port ( struct evhttp_uri * uri , int port )
 ```
-
-Set the port of an evhttp_uri, or clear the port if port==-1. Returns 0 on success, -1 if port is not well-formed.
 
 **Native result:** `int`.
 
@@ -13659,6 +14759,8 @@ Source: [http.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_fe2099d9698240ab"></a>
 ## `evhttp_uri_set_query`
 
+Set the query of an evhttp_uri, or clear the query if query==NULL. The query should not include a leading "?". Returns 0 on success, -1 if query is not well-formed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13671,8 +14773,6 @@ Source: [http.h:1087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_query ( struct evhttp_uri * uri , const char * query )
 ```
-
-Set the query of an evhttp_uri, or clear the query if query==NULL. The query should not include a leading "?". Returns 0 on success, -1 if query is not well-formed.
 
 **Native result:** `int`.
 
@@ -13692,6 +14792,8 @@ Source: [http.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_913eed7aff7d782a"></a>
 ## `evhttp_uri_set_scheme`
 
+Set the scheme of an evhttp_uri, or clear the scheme if scheme==NULL. Returns 0 on success, -1 if scheme is not well-formed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13704,8 +14806,6 @@ Source: [http.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_scheme ( struct evhttp_uri * uri , const char * scheme )
 ```
-
-Set the scheme of an evhttp_uri, or clear the scheme if scheme==NULL. Returns 0 on success, -1 if scheme is not well-formed.
 
 **Native result:** `int`.
 
@@ -13725,6 +14825,8 @@ Source: [http.h:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_55ef37ee5d4da2b6"></a>
 ## `evhttp_uri_set_userinfo`
 
+Set the userinfo of an evhttp_uri, or clear the userinfo if userinfo==NULL. Returns 0 on success, -1 if userinfo is not well-formed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13737,8 +14839,6 @@ Source: [http.h:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL int evhttp_uri_set_userinfo ( struct evhttp_uri * uri , const char * userinfo )
 ```
-
-Set the userinfo of an evhttp_uri, or clear the userinfo if userinfo==NULL. Returns 0 on success, -1 if userinfo is not well-formed.
 
 **Native result:** `int`.
 
@@ -13758,6 +14858,8 @@ Source: [http.h:1079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_d3fad805c50bd30e"></a>
 ## `evhttp_uridecode`
 
+Helper function to decode a URI-escaped string or HTTP parameter.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13772,14 +14874,6 @@ Source: [http.h:1079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL char * evhttp_uridecode ( const char * uri , int decode_plus , size_t * size_out )
 ```
 
-Helper function to decode a URI-escaped string or HTTP parameter.
-
-If 'decode_plus' is 1, then we decode the string as an HTTP parameter
-value, and convert all plus ('+') characters to spaces.  If
-'decode_plus' is 0, we leave all plus characters unchanged.
-
-The returned string must be freed by the caller.
-
 **Result:** a newly allocated unencoded URI or NULL on failure
 
 **Call shape [`evhttp_uridecode`](../net.lm2#L11293):**
@@ -13787,6 +14881,17 @@ The returned string must be freed by the caller.
 ```lm2
 net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If 'decode_plus' is 1, then we decode the string as an HTTP parameter
+value, and convert all plus ('+') characters to spaces.  If
+'decode_plus' is 0, we leave all plus characters unchanged.
+
+The returned string must be freed by the caller.
+
+</details>
 
 **C implementation:** [http.c:3388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3388)
 
@@ -13797,6 +14902,8 @@ Source: [http.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_552fcee1a0970684"></a>
 ## `evhttp_uriencode`
+
+As evhttp_encode_uri, but if 'size' is nonnegative, treat the string as being 'size' bytes long. This allows you to encode strings that may contain 0-valued bytes.
 
 ### Arguments
 
@@ -13812,13 +14919,6 @@ Source: [http.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL char * evhttp_uriencode ( const char * str , ev_ssize_t size , int space_to_plus )
 ```
 
-As evhttp_encode_uri, but if 'size' is nonnegative, treat the string as being 'size' bytes long. This allows you to encode strings that may contain 0-valued bytes.
-
-The returned string must be freed by the caller.
-
-Helper functions to encode/decode a string for inclusion in a URI.
-The returned string must be freed by the caller.
-
 **Result:** a newly allocate URI-encoded string, or NULL on failure.
 
 **Call shape [`evhttp_uriencode`](../net.lm2#L11222):**
@@ -13826,6 +14926,16 @@ The returned string must be freed by the caller.
 ```lm2
 net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The returned string must be freed by the caller.
+
+Helper functions to encode/decode a string for inclusion in a URI.
+The returned string must be freed by the caller.
+
+</details>
 
 **C implementation:** [http.c:3276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3276)
 
@@ -13836,6 +14946,8 @@ Source: [http.c:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_9d054cbf265d8a77"></a>
 ## `evrpc_add_hook`
+
+adds a processing hook to either an rpc base or rpc pool
 
 ### Arguments
 
@@ -13852,7 +14964,16 @@ Source: [http.c:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void * evrpc_add_hook ( void * vbase , enum EVRPC_HOOK_TYPE hook_type , int ( * cb ) ( void * , struct evhttp_request * , struct evbuffer * , void * ) , void * cb_arg )
 ```
 
-adds a processing hook to either an rpc base or rpc pool
+**Result:** a handle to the hook so it can be removed later
+
+**Call shape [`evrpc_add_hook`](../net.lm2#L11613):**
+
+```lm2
+net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If a hook returns TERMINATE, the processing is aborted. On CONTINUE,
 the request is immediately processed after the hook returns.  If the
@@ -13861,15 +14982,9 @@ has been called.
 
 The add functions return handles that can be used for removing hooks.
 
-**Result:** a handle to the hook so it can be removed later
-
 see: evrpc_remove_hook()
 
-**Call shape [`evrpc_add_hook`](../net.lm2#L11613):**
-
-```lm2
-net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
-```
+</details>
 
 **C implementation:** [evrpc.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-120)
 
@@ -13881,6 +14996,8 @@ Source: [rpc.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_585cd8a103801b75"></a>
 ## `evrpc_free`
 
+Frees the evrpc base
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13891,13 +15008,7 @@ Source: [rpc.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL void evrpc_free ( struct evrpc_base * base )
 ```
 
-Frees the evrpc base
-
-For now, you are responsible for making sure that no rpcs are ongoing.
-
 **Native result:** `void`.
-
-see: evrpc_init
 
 **Call shape [`evrpc_free`](../net.lm2#L16523):**
 
@@ -13917,6 +15028,15 @@ if: releasePending
 ```
 
 The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `evrpc_free`.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+For now, you are responsible for making sure that no rpcs are ongoing.
+
+see: evrpc_init
+
+</details>
 
 **C implementation:** [evrpc.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-93)
 
@@ -13958,6 +15078,8 @@ Source: [rpc.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_9fdb7246cbb76adb"></a>
 ## `evrpc_get_request`
 
+accessors for request and reply
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13969,8 +15091,6 @@ Source: [rpc.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EVENT2_EXPORT_SYMBOL void * evrpc_get_request ( struct evrpc_req_generic * req )
 ```
-
-accessors for request and reply
 
 **Native result:** `void *`.
 
@@ -13990,6 +15110,8 @@ Source: [rpc.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_10bb1a18e32c800a"></a>
 ## `evrpc_hook_add_meta`
 
+adds meta data to request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14003,14 +15125,6 @@ Source: [rpc.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL void evrpc_hook_add_meta ( void * ctx , const char * key , const void * data , size_t data_size )
 ```
 
-adds meta data to request
-
-evrpc_hook_add_meta() allows hooks to add meta data to a request. for
-a client request, the meta data can be inserted by an outgoing request hook
-and retrieved by the incoming request hook.
-
-Adds meta data
-
 **Native result:** `void`.
 
 **Call shape [`evrpc_hook_add_meta`](../net.lm2#L11576):**
@@ -14018,6 +15132,17 @@ Adds meta data
 ```lm2
 net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+evrpc_hook_add_meta() allows hooks to add meta data to a request. for
+a client request, the meta data can be inserted by an outgoing request hook
+and retrieved by the incoming request hook.
+
+Adds meta data
+
+</details>
 
 **C implementation:** [evrpc.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1029)
 
@@ -14028,6 +15153,8 @@ Source: [evrpc.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_1f31252cafc16a73"></a>
 ## `evrpc_hook_find_meta`
+
+retrieves meta data previously associated
 
 ### Arguments
 
@@ -14044,11 +15171,6 @@ Source: [evrpc.c:1027](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evrpc_hook_find_meta ( void * ctx , const char * key , void * * data , size_t * data_size )
 ```
 
-retrieves meta data previously associated
-
-evrpc_hook_find_meta() can be used to retrieve meta data associated to a
-request by a previous hook.
-
 **Result:** 0 on success or -1 on failure
 
 **Call shape [`evrpc_hook_find_meta`](../net.lm2#L11594):**
@@ -14056,6 +15178,14 @@ request by a previous hook.
 ```lm2
 net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+evrpc_hook_find_meta() can be used to retrieve meta data associated to a
+request by a previous hook.
+
+</details>
 
 **C implementation:** [evrpc.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1052)
 
@@ -14066,6 +15196,8 @@ Source: [rpc.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_a984b15c8d7cbf8d"></a>
 ## `evrpc_hook_get_connection`
+
+returns the connection object associated with the request
 
 ### Arguments
 
@@ -14078,8 +15210,6 @@ Source: [rpc.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EVENT2_EXPORT_SYMBOL struct evhttp_connection * evrpc_hook_get_connection ( void * ctx )
 ```
-
-returns the connection object associated with the request
 
 **Result:** a pointer to the evhttp_connection object or NULL if an error
 occurred
@@ -14112,6 +15242,8 @@ Source: [rpc.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_6b81032c41204fcf"></a>
 ## `evrpc_init`
 
+Creates a new rpc base from which RPC requests can be received
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14124,11 +15256,7 @@ Source: [rpc.h:568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL struct evrpc_base * evrpc_init ( struct evhttp * server )
 ```
 
-Creates a new rpc base from which RPC requests can be received
-
 **Result:** a newly allocated evrpc_base struct or NULL if an error occurred
-
-see: evrpc_free()
 
 **Call shape [`evrpc_init`](../net.lm2#L16321):**
 
@@ -14148,6 +15276,13 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evrpc_free()
+
+</details>
+
 **C implementation:** [evrpc.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-72)
 
 Source: [rpc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L294) · [rpc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L301)
@@ -14157,6 +15292,8 @@ Source: [rpc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_966dce0f7cbcc8fa"></a>
 ## `evrpc_make_request`
+
+Makes an RPC request based on the provided context.
 
 ### Arguments
 
@@ -14170,15 +15307,7 @@ Source: [rpc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evrpc_make_request ( struct evrpc_request_wrapper * ctx )
 ```
 
-Makes an RPC request based on the provided context.
-
-This is a low-level function and should not be used directly
-unless a custom context object is provided.  Use EVRPC_MAKE_REQUEST()
-instead.
-
 **Result:** 0 on success, -1 otherwise.
-
-see: EVRPC_MAKE_REQUEST(), EVRPC_MAKE_CTX()
 
 **Call shape [`evrpc_make_request`](../net.lm2#L16570):**
 
@@ -14198,6 +15327,17 @@ int: succeeded status = 0
 
 Success gives 1. On failure `status` retains the original diagnostic code.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This is a low-level function and should not be used directly
+unless a custom context object is provided.  Use EVRPC_MAKE_REQUEST()
+instead.
+
+see: EVRPC_MAKE_REQUEST(), EVRPC_MAKE_CTX()
+
+</details>
+
 **C implementation:** [evrpc.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-800)
 
 Source: [rpc.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L390) · [rpc.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L402)
@@ -14207,6 +15347,8 @@ Source: [rpc.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_74bfa353d112b583"></a>
 ## `evrpc_make_request_ctx`
+
+use EVRPC_GENERATE instead
 
 ### Arguments
 
@@ -14228,8 +15370,6 @@ Source: [rpc.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL struct evrpc_request_wrapper * evrpc_make_request_ctx ( struct evrpc_pool * pool , void * request , void * reply , const char * rpcname , void ( * req_marshal ) ( struct evbuffer * , void * ) , void ( * rpl_clear ) ( void * ) , int ( * rpl_unmarshal ) ( void * , struct evbuffer * ) , void ( * cb ) ( struct evrpc_status * , void * , void * , void * ) , void * cbarg )
 ```
 
-use EVRPC_GENERATE instead
-
 **Native result:** `struct evrpc_request_wrapper *`.
 
 **Call shape [`evrpc_make_request_ctx`](../net.lm2#L14949):**
@@ -14248,6 +15388,8 @@ Source: [rpc.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_7e3d8ed5f2a1b849"></a>
 ## `evrpc_pool_add_connection`
 
+Adds a connection over which rpc can be dispatched to the pool.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14259,13 +15401,6 @@ Source: [rpc.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL void evrpc_pool_add_connection ( struct evrpc_pool * pool , struct evhttp_connection * evcon )
 ```
 
-Adds a connection over which rpc can be dispatched to the pool.
-
-The connection object must have been newly created.
-
-Add a connection to the RPC pool.   A request scheduled on the pool
-may use any available connection.
-
 **Native result:** `void`.
 
 **Call shape [`evrpc_pool_add_connection`](../net.lm2#L14988):**
@@ -14273,6 +15408,16 @@ may use any available connection.
 ```lm2
 net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The connection object must have been newly created.
+
+Add a connection to the RPC pool.   A request scheduled on the pool
+may use any available connection.
+
+</details>
 
 **C implementation:** [evrpc.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-580)
 
@@ -14284,6 +15429,8 @@ Source: [evrpc.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_bbbedc411983d592"></a>
 ## `evrpc_pool_free`
 
+frees an rpc connection pool
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14294,17 +15441,20 @@ Source: [evrpc.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EVENT2_EXPORT_SYMBOL void evrpc_pool_free ( struct evrpc_pool * pool )
 ```
 
-frees an rpc connection pool
-
 **Native result:** `void`.
-
-see: evrpc_pool_new()
 
 **Call shape [`evrpc_pool_free`](../net.lm2#L16533):**
 
 ```lm2
 net\event\libevent\evrpc_pool_free(input_pool)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: evrpc_pool_new()
+
+</details>
 
 **C implementation:** [evrpc.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-538)
 
@@ -14315,6 +15465,8 @@ Source: [rpc.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_4ff2a7debf22c301"></a>
 ## `evrpc_pool_new`
+
+creates an rpc connection pool
 
 ### Arguments
 
@@ -14328,21 +15480,24 @@ Source: [rpc.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_pool_new ( struct event_base * base )
 ```
 
-creates an rpc connection pool
-
-a pool has a number of connections associated with it.
-rpc requests are always made via a pool.
-
 **Result:** a newly allocated struct evrpc_pool object or NULL if an error
 occurred
-
-see: evrpc_pool_free()
 
 **Call shape [`evrpc_pool_new`](../net.lm2#L16266):**
 
 ```lm2
 net\event\libevent\evrpc_pool_new(input_base)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+a pool has a number of connections associated with it.
+rpc requests are always made via a pool.
+
+see: evrpc_pool_free()
+
+</details>
 
 **C implementation:** [evrpc.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-508)
 
@@ -14353,6 +15508,8 @@ Source: [rpc.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_b49e1c150cf6c452"></a>
 ## `evrpc_pool_remove_connection`
+
+Removes a connection from the pool.
 
 ### Arguments
 
@@ -14365,10 +15522,6 @@ Source: [rpc.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL void evrpc_pool_remove_connection ( struct evrpc_pool * pool , struct evhttp_connection * evcon )
 ```
 
-Removes a connection from the pool.
-
-The connection object must have been newly created.
-
 **Native result:** `void`.
 
 **Call shape [`evrpc_pool_remove_connection`](../net.lm2#L14995):**
@@ -14376,6 +15529,13 @@ The connection object must have been newly created.
 ```lm2
 net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The connection object must have been newly created.
+
+</details>
 
 **C implementation:** [evrpc.c:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-613)
 
@@ -14387,6 +15547,8 @@ Source: [rpc.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_e49265ae8f42a141"></a>
 ## `evrpc_pool_set_timeout`
 
+Sets the timeout in secs after which a request has to complete. The RPC is completely aborted if it does not complete by then. Setting the timeout to 0 means that it never timeouts and can be used to implement callback type RPCs.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14397,13 +15559,6 @@ Source: [rpc.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_pool_set_timeout ( struct evrpc_pool * pool , int timeout_in_secs )
 ```
-
-Sets the timeout in secs after which a request has to complete. The RPC is completely aborted if it does not complete by then. Setting the timeout to 0 means that it never timeouts and can be used to implement callback type RPCs.
-
-Any connection already in the pool will be updated with the new
-timeout.  Connections added to the pool after set_timeout has be
-called receive the pool timeout only if no timeout has been set
-for the connection itself.
 
 **Native result:** `void`.
 
@@ -14426,6 +15581,16 @@ if: settingsChanged
 
 The next pass skips the call. Set the flag again when the settings change.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Any connection already in the pool will be updated with the new
+timeout.  Connections added to the pool after set_timeout has be
+called receive the pool timeout only if no timeout has been set
+for the connection itself.
+
+</details>
+
 **C implementation:** [evrpc.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-620)
 
 Source: [rpc.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L449) · [rpc.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L465)
@@ -14435,6 +15600,8 @@ Source: [rpc.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_0a99ff060da2fda4"></a>
 ## `evrpc_register_generic`
+
+Function for registering a generic RPC with the RPC base.
 
 ### Arguments
 
@@ -14460,19 +15627,22 @@ Source: [rpc.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evrpc_register_generic ( struct evrpc_base * base , const char * name , void ( * callback ) ( struct evrpc_req_generic * , void * ) , void * cbarg , void * ( * req_new ) ( void * ) , void * req_new_arg , void ( * req_free ) ( void * ) , int ( * req_unmarshal ) ( void * , struct evbuffer * ) , void * ( * rpl_new ) ( void * ) , void * rpl_new_arg , void ( * rpl_free ) ( void * ) , int ( * rpl_complete ) ( void * ) , void ( * rpl_marshal ) ( struct evbuffer * , void * ) )
 ```
 
-Function for registering a generic RPC with the RPC base.
-
-Do not call this function directly, use EVRPC_REGISTER() instead.
-
 **Native result:** `int`.
-
-see: EVRPC_REGISTER()
 
 **Call shape [`evrpc_register_generic`](../net.lm2#L14890):**
 
 ```lm2
 net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Do not call this function directly, use EVRPC_REGISTER() instead.
+
+see: EVRPC_REGISTER()
+
+</details>
 
 **C implementation:** [evrpc.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1132)
 
@@ -14483,6 +15653,8 @@ Source: [rpc.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_0d9a3d9aa3b672e9"></a>
 ## `evrpc_register_rpc`
+
+Low level function for registering an RPC with a server.
 
 ### Arguments
 
@@ -14499,19 +15671,22 @@ Source: [rpc.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evrpc_register_rpc ( struct evrpc_base * , struct evrpc * , void ( * ) ( struct evrpc_req_generic * , void * ) , void * )
 ```
 
-Low level function for registering an RPC with a server.
-
-Use EVRPC_REGISTER() instead.
-
 **Native result:** `int`.
-
-see: EVRPC_REGISTER()
 
 **Call shape [`evrpc_register_rpc`](../net.lm2#L14907):**
 
 ```lm2
 net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Use EVRPC_REGISTER() instead.
+
+see: EVRPC_REGISTER()
+
+</details>
 
 **C implementation:** [evrpc.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-228)
 
@@ -14522,6 +15697,8 @@ Source: [rpc.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_f0424a84af0bb09d"></a>
 ## `evrpc_remove_hook`
+
+removes a previously added hook
 
 ### Arguments
 
@@ -14537,19 +15714,22 @@ Source: [rpc.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evrpc_remove_hook ( void * vbase , enum EVRPC_HOOK_TYPE hook_type , void * handle )
 ```
 
-removes a previously added hook
-
-remove the hook specified by the handle
-
 **Result:** 1 on success or 0 on failure
-
-see: evrpc_add_hook()
 
 **Call shape [`evrpc_remove_hook`](../net.lm2#L11629):**
 
 ```lm2
 net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+remove the hook specified by the handle
+
+see: evrpc_add_hook()
+
+</details>
 
 **C implementation:** [evrpc.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-169)
 
@@ -14561,6 +15741,8 @@ Source: [evrpc.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_2b4cd00482f56b6d"></a>
 ## `evrpc_request_done`
 
+completes the server response to an rpc request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14570,8 +15752,6 @@ Source: [evrpc.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
 ```
-
-completes the server response to an rpc request
 
 **Native result:** `void`.
 
@@ -14591,6 +15771,8 @@ Source: [rpc.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_dae3e0961d4f59c2"></a>
 ## `evrpc_request_get_pool`
 
+accessors for obscure and undocumented functionality
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14602,8 +15784,6 @@ Source: [rpc.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_request_get_pool ( struct evrpc_request_wrapper * ctx )
 ```
-
-accessors for obscure and undocumented functionality
 
 **Native result:** `struct evrpc_pool *`.
 
@@ -14682,6 +15862,8 @@ Source: [rpc.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_abc0d62a34f3ec1f"></a>
 ## `evrpc_resume_request`
 
+resume a paused request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14695,8 +15877,6 @@ Source: [rpc.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EVENT2_EXPORT_SYMBOL int evrpc_resume_request ( void * vbase , void * ctx , enum EVRPC_HOOK_RESULT res )
 ```
-
-resume a paused request
 
 **Native result:** `int`.
 
@@ -14715,6 +15895,8 @@ Source: [rpc.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_9acf5d0c583da2a9"></a>
 ## `evrpc_send_request_generic`
+
+Function for sending a generic RPC request.
 
 ### Arguments
 
@@ -14736,19 +15918,22 @@ Source: [rpc.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evrpc_send_request_generic ( struct evrpc_pool * pool , void * request , void * reply , void ( * cb ) ( struct evrpc_status * , void * , void * , void * ) , void * cb_arg , const char * rpcname , void ( * req_marshal ) ( struct evbuffer * , void * ) , void ( * rpl_clear ) ( void * ) , int ( * rpl_unmarshal ) ( void * , struct evbuffer * ) )
 ```
 
-Function for sending a generic RPC request.
-
-Do not call this function directly, use EVRPC_MAKE_REQUEST() instead.
-
 **Native result:** `int`.
-
-see: EVRPC_MAKE_REQUEST()
 
 **Call shape [`evrpc_send_request_generic`](../net.lm2#L14976):**
 
 ```lm2
 net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Do not call this function directly, use EVRPC_MAKE_REQUEST() instead.
+
+see: EVRPC_MAKE_REQUEST()
+
+</details>
 
 **C implementation:** [evrpc.c:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-1079)
 
@@ -14759,6 +15944,8 @@ Source: [rpc.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_f7ace042b9701c90"></a>
 ## `evrpc_unregister_rpc`
+
+Unregisters an already registered RPC
 
 ### Arguments
 
@@ -14773,17 +15960,20 @@ Source: [rpc.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL int evrpc_unregister_rpc ( struct evrpc_base * base , const char * name )
 ```
 
-Unregisters an already registered RPC
-
 **Result:** -1 on error or 0 when successful.
-
-see: EVRPC_REGISTER()
 
 **Call shape [`evrpc_unregister_rpc`](../net.lm2#L14855):**
 
 ```lm2
 net\event\libevent\evrpc_unregister_rpc(input_base input_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: EVRPC_REGISTER()
+
+</details>
 
 **C implementation:** [evrpc.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=en#line-250)
 
@@ -14825,6 +16015,8 @@ Source: [tag.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_b7cd4437c24492f5"></a>
 ## `evtag_encode_int`
 
+Encode an integer and store it in an evbuffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14836,12 +16028,6 @@ Source: [tag.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 EVENT2_EXPORT_SYMBOL void evtag_encode_int ( struct evbuffer * evbuf , ev_uint32_t number )
 ```
 
-Encode an integer and store it in an evbuffer.
-
-We encode integers by nybbles; the first nibble contains the number
-of significant nibbles - 1;  this allows us to encode up to 64-bit
-integers.  This function is byte-order independent.
-
 **Native result:** `void`.
 
 **Call shape [`evtag_encode_int`](../net.lm2#L12441):**
@@ -14849,6 +16035,15 @@ integers.  This function is byte-order independent.
 ```lm2
 net\event\libevent\evtag_encode_int(input_evbuf input_number)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+We encode integers by nybbles; the first nibble contains the number
+of significant nibbles - 1;  this allows us to encode up to 64-bit
+integers.  This function is byte-order independent.
+
+</details>
 
 **C implementation:** [event_tagging.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-157)
 
@@ -14889,6 +16084,8 @@ Source: [tag.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_a73f5289c9bd4bbe"></a>
 ## `evtag_init`
 
+Marshaling tagged data - We assume that all tags are inserted in their numeric order - so that unknown tags will always be higher than the known ones - and we can just ignore the end of an event buffer.
+
 ### Arguments
 
 No arguments.
@@ -14896,8 +16093,6 @@ No arguments.
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_init ( void )
 ```
-
-Marshaling tagged data - We assume that all tags are inserted in their numeric order - so that unknown tags will always be higher than the known ones - and we can just ignore the end of an event buffer.
 
 **Native result:** `void`.
 
@@ -14917,6 +16112,8 @@ Source: [tag.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_9ffa2d161d62a649"></a>
 ## `evtag_marshal`
 
+Marshal a data type, the general format is as follows:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14930,10 +16127,6 @@ Source: [tag.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t tag , const void * data , ev_uint32_t len )
 ```
 
-Marshal a data type, the general format is as follows:
-
-tag number: one byte; length: var bytes; payload: var bytes
-
 **Native result:** `void`.
 
 **Call shape [`evtag_marshal`](../net.lm2#L12470):**
@@ -14941,6 +16134,13 @@ tag number: one byte; length: var bytes; payload: var bytes
 ```lm2
 net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+tag number: one byte; length: var bytes; payload: var bytes
+
+</details>
 
 **C implementation:** [event_tagging.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-262)
 
@@ -14982,6 +16182,8 @@ Source: [tag.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_205b92e1bfef11a5"></a>
 ## `evtag_marshal_int`
 
+Marshaling for integers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14993,8 +16195,6 @@ Source: [tag.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint32_t tag , ev_uint32_t integer )
 ```
-
-Marshaling for integers
 
 **Native result:** `void`.
 
@@ -15197,6 +16397,8 @@ Source: [tag.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_7ed65270cfd88c85"></a>
 ## `evtag_unmarshal`
 
+Reads the data type from an event buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15210,8 +16412,6 @@ Source: [tag.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal ( struct evbuffer * src , ev_uint32_t * ptag , struct evbuffer * dst )
 ```
-
-Reads the data type from an event buffer
 
 **Native result:** `int`.
 
@@ -15231,6 +16431,8 @@ Source: [event_tagging.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f
 <a id="method-capi_aaa3fafd20049ab4"></a>
 ## `evtag_unmarshal_fixed`
 
+Unmarshal a fixed length tag
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15245,8 +16447,6 @@ Source: [event_tagging.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_fixed ( struct evbuffer * src , ev_uint32_t need_tag , void * data , size_t len )
 ```
-
-Unmarshal a fixed length tag
 
 **Native result:** `int`.
 
@@ -15266,6 +16466,8 @@ Source: [event_tagging.c:541](https://github.com/michael0xf/LMX/blob/43981fc237f
 <a id="method-capi_6362a3562a053ec0"></a>
 ## `evtag_unmarshal_header`
 
+Unmarshals the header and returns the length of the payload
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15279,12 +16481,6 @@ Source: [event_tagging.c:541](https://github.com/michael0xf/LMX/blob/43981fc237f
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_header ( struct evbuffer * evbuf , ev_uint32_t * ptag )
 ```
 
-Unmarshals the header and returns the length of the payload
-
-Returns an error if the payload length is above INT_MAX.
-
-just unmarshals the header and returns the length of the remaining data
-
 **Result:** -1 on failure or the number of bytes in the remaining payload.
 
 **Call shape [`evtag_unmarshal_header`](../net.lm2#L12880):**
@@ -15292,6 +16488,15 @@ just unmarshals the header and returns the length of the remaining data
 ```lm2
 net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns an error if the payload length is above INT_MAX.
+
+just unmarshals the header and returns the length of the remaining data
+
+</details>
 
 **C implementation:** [event_tagging.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-443)
 
@@ -15302,6 +16507,8 @@ Source: [event_tagging.c:440](https://github.com/michael0xf/LMX/blob/43981fc237f
 
 <a id="method-capi_a2d7f8083964ed9e"></a>
 ## `evtag_unmarshal_int`
+
+Marshaling for integers
 
 ### Arguments
 
@@ -15316,8 +16523,6 @@ Source: [event_tagging.c:440](https://github.com/michael0xf/LMX/blob/43981fc237f
 ```c
 EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int ( struct evbuffer * evbuf , ev_uint32_t need_tag , ev_uint32_t * pinteger )
 ```
-
-Marshaling for integers
 
 **Native result:** `int`.
 
@@ -15433,6 +16638,8 @@ Source: [tag.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_8b61b0d604a29379"></a>
 ## `evthread_enable_lock_debugging`
 
+Enable debugging wrappers around the current lock callbacks. If Libevent makes one of several common locking errors, exit with an assertion failure.
+
 ### Arguments
 
 No arguments.
@@ -15441,11 +16648,6 @@ No arguments.
 EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debugging ( void )
 ```
 
-Enable debugging wrappers around the current lock callbacks. If Libevent makes one of several common locking errors, exit with an assertion failure.
-
-If you're going to call this function, you must do so before any locks are
-allocated.
-
 **Native result:** `void`.
 
 **Call shape [`evthread_enable_lock_debugging`](../net.lm2#L15323):**
@@ -15453,6 +16655,14 @@ allocated.
 ```lm2
 net\event\libevent\evthread_enable_lock_debugging()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If you're going to call this function, you must do so before any locks are
+allocated.
+
+</details>
 
 **C implementation:** [evthread.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-318)
 
@@ -15464,6 +16674,8 @@ Source: [thread.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_47e9edb4d787db76"></a>
 ## `evthread_enable_lock_debuging`
 
+Old (misspelled) version: This is deprecated; use evthread_enable_log_debugging instead.
+
 ### Arguments
 
 No arguments.
@@ -15472,10 +16684,6 @@ No arguments.
 EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debuging ( void )
 ```
 
-Old (misspelled) version: This is deprecated; use evthread_enable_log_debugging instead.
-
-misspelled version for backward compatibility
-
 **Native result:** `void`.
 
 **Call shape [`evthread_enable_lock_debuging`](../net.lm2#L15329):**
@@ -15483,6 +16691,13 @@ misspelled version for backward compatibility
 ```lm2
 net\event\libevent\evthread_enable_lock_debuging()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+misspelled version for backward compatibility
+
+</details>
 
 **C implementation:** [evthread.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-312)
 
@@ -15493,6 +16708,8 @@ Source: [evthread.c:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_8fbd39dd6cbf1134"></a>
 ## `evthread_make_base_notifiable`
+
+Make sure it's safe to tell an event base to wake up from another thread or a signal handler.
 
 ### Arguments
 
@@ -15505,11 +16722,6 @@ Source: [evthread.c:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_make_base_notifiable ( struct event_base * base )
 ```
-
-Make sure it's safe to tell an event base to wake up from another thread or a signal handler.
-
-You shouldn't need to call this by hand; configuring the base with thread
-support should be necessary and sufficient.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -15531,6 +16743,14 @@ int: succeeded status = 0
 
 Success gives 1. On failure `status` retains the original diagnostic code.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+You shouldn't need to call this by hand; configuring the base with thread
+support should be necessary and sufficient.
+
+</details>
+
 **C implementation:** [event.c:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3632)
 
 Source: [thread.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L238) · [thread.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L247)
@@ -15540,6 +16760,8 @@ Source: [thread.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_a556fca136a85654"></a>
 ## `evthread_set_condition_callbacks`
+
+Sets a group of functions that Libevent should use for condition variables. For full information on the required callback API, see the documentation for the individual members of evthread_condition_callbacks.
 
 ### Arguments
 
@@ -15553,12 +16775,6 @@ Source: [thread.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evthread_set_condition_callbacks ( const struct evthread_condition_callbacks * )
 ```
 
-Sets a group of functions that Libevent should use for condition variables. For full information on the required callback API, see the documentation for the individual members of evthread_condition_callbacks.
-
-Note that if you're using Windows or the Pthreads threading library, you
-probably shouldn't call this function; instead, use
-evthread_use_windows_threads() or evthread_use_pthreads() if you can.
-
 **Native result:** `int`.
 
 **Call shape [`evthread_set_condition_callbacks`](../net.lm2#L15612):**
@@ -15566,6 +16782,15 @@ evthread_use_windows_threads() or evthread_use_pthreads() if you can.
 ```lm2
 net\event\libevent\evthread_set_condition_callbacks(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that if you're using Windows or the Pthreads threading library, you
+probably shouldn't call this function; instead, use
+evthread_use_windows_threads() or evthread_use_pthreads() if you can.
+
+</details>
 
 **C implementation:** [evthread.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-136)
 
@@ -15577,6 +16802,8 @@ Source: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_709ef3674d9f9dea"></a>
 ## `evthread_set_id_callback`
 
+Sets the function for determining the thread id.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15586,8 +16813,6 @@ Source: [thread.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL void evthread_set_id_callback ( unsigned long ( * id_fn ) ( void ) )
 ```
-
-Sets the function for determining the thread id.
 
 **Native result:** `void`.
 
@@ -15607,6 +16832,8 @@ Source: [thread.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_2d81d102dbff6eb1"></a>
 ## `evthread_set_lock_callbacks`
 
+Sets a group of functions that Libevent should use for locking. For full information on the required callback API, see the documentation for the individual members of evthread_lock_callbacks.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15619,12 +16846,6 @@ Source: [thread.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 EVENT2_EXPORT_SYMBOL int evthread_set_lock_callbacks ( const struct evthread_lock_callbacks * )
 ```
 
-Sets a group of functions that Libevent should use for locking. For full information on the required callback API, see the documentation for the individual members of evthread_lock_callbacks.
-
-Note that if you're using Windows or the Pthreads threading library, you
-probably shouldn't call this function; instead, use
-evthread_use_windows_threads() or evthread_use_posix_threads() if you can.
-
 **Native result:** `int`.
 
 **Call shape [`evthread_set_lock_callbacks`](../net.lm2#L15624):**
@@ -15632,6 +16853,15 @@ evthread_use_windows_threads() or evthread_use_posix_threads() if you can.
 ```lm2
 net\event\libevent\evthread_set_lock_callbacks(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that if you're using Windows or the Pthreads threading library, you
+probably shouldn't call this function; instead, use
+evthread_use_windows_threads() or evthread_use_posix_threads() if you can.
+
+</details>
 
 **C implementation:** [evthread.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-93)
 
@@ -15643,6 +16873,8 @@ Source: [thread.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_092cf97bd2a20bdf"></a>
 ## `evthread_use_pthreads`
 
+Sets up Libevent for use with Pthreads locking and thread ID functions. Unavailable if Libevent is not build for use with pthreads. Requires libraries to link against Libevent_pthreads as well as Libevent.
+
 ### Arguments
 
 No arguments.
@@ -15652,8 +16884,6 @@ No arguments.
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_use_pthreads ( void )
 ```
-
-Sets up Libevent for use with Pthreads locking and thread ID functions. Unavailable if Libevent is not build for use with pthreads. Requires libraries to link against Libevent_pthreads as well as Libevent.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -15673,6 +16903,8 @@ Source: [thread.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_4dbe4e7338806cf5"></a>
 ## `evthread_use_windows_threads`
 
+Sets up Libevent for use with Windows builtin locking and thread ID functions. Unavailable if Libevent is not built for Windows.
+
 ### Arguments
 
 No arguments.
@@ -15682,8 +16914,6 @@ No arguments.
 ```c
 EVENT2_EXPORT_SYMBOL int evthread_use_windows_threads ( void )
 ```
-
-Sets up Libevent for use with Windows builtin locking and thread ID functions. Unavailable if Libevent is not built for Windows.
 
 **Result:** 0 on success, -1 on failure.
 
@@ -15703,6 +16933,8 @@ Source: [thread.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_7a38afe9be0d1fcf"></a>
 ## `evutil_ascii_strcasecmp`
 
+As strcasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15715,8 +16947,6 @@ Source: [thread.h:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_ascii_strcasecmp ( const char * str1 , const char * str2 )
 ```
-
-As strcasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
 
 **Native result:** `int`.
 
@@ -15736,6 +16966,8 @@ Source: [util.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_83d0fce86cd0ec42"></a>
 ## `evutil_ascii_strncasecmp`
 
+As strncasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15749,8 +16981,6 @@ Source: [util.h:658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_ascii_strncasecmp ( const char * str1 , const char * str2 , size_t n )
 ```
-
-As strncasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
 
 **Native result:** `int`.
 
@@ -15770,6 +17000,8 @@ Source: [util.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_685c0cf74515b762"></a>
 ## `evutil_closesocket`
 
+Do the platform-specific call needed to close a socket returned from socket() or accept().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15781,8 +17013,6 @@ Source: [util.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_closesocket ( evutil_socket_t sock )
 ```
-
-Do the platform-specific call needed to close a socket returned from socket() or accept().
 
 **Result:** 0 on success (whether the operation is supported or not),
 -1 on failure
@@ -15815,6 +17045,8 @@ Source: [util.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_bce747e11186a060"></a>
 ## `evutil_configure_monotonic_time`
 
+Set up a struct evutil_monotonic_timer; flags can include EV_MONOT_PRECISE and EV_MONOT_FALLBACK.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15827,10 +17059,6 @@ Source: [util.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_configure_monotonic_time ( struct evutil_monotonic_timer * timer , int flags )
 ```
-
-Set up a struct evutil_monotonic_timer; flags can include EV_MONOT_PRECISE and EV_MONOT_FALLBACK.
-
-Set up a struct evutil_monotonic_timer for initial use
 
 **Native result:** `int`.
 
@@ -15852,6 +17080,13 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Set up a struct evutil_monotonic_timer for initial use
+
+</details>
+
 **C implementation:** [evutil_time.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-279)
 
 Source: [evutil_time.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L275) · [util.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L357) · [util.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L361)
@@ -15861,6 +17096,8 @@ Source: [evutil_time.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_91ea42019e662938"></a>
 ## `evutil_date_rfc1123`
+
+Format a date string using RFC 1123 format (used in HTTP). If `tm` is NULL, current system's time will be used. The number of characters written will be returned. One should check if the return value is smaller than `datelen` to check if the result is truncated or not.
 
 ### Arguments
 
@@ -15875,8 +17112,6 @@ Source: [evutil_time.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_date_rfc1123 ( char * date , const size_t datelen , const struct tm * tm )
 ```
-
-Format a date string using RFC 1123 format (used in HTTP). If `tm` is NULL, current system's time will be used. The number of characters written will be returned. One should check if the return value is smaller than `datelen` to check if the result is truncated or not.
 
 **Native result:** `int`.
 
@@ -15896,6 +17131,8 @@ Source: [util.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_ce9665dc2743099c"></a>
 ## `evutil_freeaddrinfo`
 
+Release storage allocated by evutil_getaddrinfo or evdns_getaddrinfo.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15905,8 +17142,6 @@ Source: [util.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
 ```
-
-Release storage allocated by evutil_getaddrinfo or evdns_getaddrinfo.
 
 **Native result:** `void`.
 
@@ -15956,6 +17191,8 @@ Source: [util.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_3dea7e5af079b4e8"></a>
 ## `evutil_getaddrinfo`
 
+This function clones getaddrinfo for systems that don't have it. For full details, see RFC 3493, section 6.1.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15971,7 +17208,16 @@ Source: [util.h:816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evutil_getaddrinfo ( const char * nodename , const char * servname , const struct evutil_addrinfo * hints_in , struct evutil_addrinfo * * res )
 ```
 
-This function clones getaddrinfo for systems that don't have it. For full details, see RFC 3493, section 6.1.
+**Native result:** `int`.
+
+**Call shape [`evutil_getaddrinfo`](../net.lm2#L11189):**
+
+```lm2
+net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Limitations:
 - When the system has no getaddrinfo, we fall back to gethostbyname_r or
@@ -15980,13 +17226,7 @@ gethostbyname, with their attendant issues.
 
 For a nonblocking variant, see evdns_getaddrinfo.
 
-**Native result:** `int`.
-
-**Call shape [`evutil_getaddrinfo`](../net.lm2#L11189):**
-
-```lm2
-net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
-```
+</details>
 
 **C implementation:** [evutil.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1386)
 
@@ -15997,6 +17237,8 @@ Source: [util.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_c8096affd41de0e9"></a>
 ## `evutil_gettime_monotonic`
+
+Query the current monotonic time from a struct evutil_monotonic_timer previously configured with evutil_configure_monotonic_time(). Monotonic time is guaranteed never to run in reverse, but is not necessarily epoch- based, or relative to any other definite point. Use it to make reliable measurements of elapsed time between events even when the system time may be changed.
 
 ### Arguments
 
@@ -16011,13 +17253,6 @@ Source: [util.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evutil_gettime_monotonic ( struct evutil_monotonic_timer * timer , struct timeval * tp )
 ```
 
-Query the current monotonic time from a struct evutil_monotonic_timer previously configured with evutil_configure_monotonic_time(). Monotonic time is guaranteed never to run in reverse, but is not necessarily epoch- based, or relative to any other definite point. Use it to make reliable measurements of elapsed time between events even when the system time may be changed.
-
-It is not safe to use this funtion on the same timer from multiple
-threads.
-
-Query the current monotonic time
-
 **Native result:** `int`.
 
 **Call shape [`evutil_gettime_monotonic`](../net.lm2#L15048):**
@@ -16025,6 +17260,16 @@ Query the current monotonic time
 ```lm2
 net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+It is not safe to use this funtion on the same timer from multiple
+threads.
+
+Query the current monotonic time
+
+</details>
 
 **C implementation:** [evutil_time.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-289)
 
@@ -16067,6 +17312,8 @@ Source: [util.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_83122e5f5e694a8f"></a>
 ## `evutil_inet_ntop`
 
+Replacement for inet_ntop for platforms which lack it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16081,8 +17328,6 @@ Source: [util.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src , char * dst , size_t len )
 ```
-
-Replacement for inet_ntop for platforms which lack it.
 
 **Native result:** `const char *`.
 
@@ -16102,6 +17347,8 @@ Source: [util.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0f48d0187b6062ec"></a>
 ## `evutil_inet_pton`
 
+Replacement for inet_pton for platforms which lack it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16115,8 +17362,6 @@ Source: [util.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_inet_pton ( int af , const char * src , void * dst )
 ```
-
-Replacement for inet_pton for platforms which lack it.
 
 **Native result:** `int`.
 
@@ -16136,6 +17381,8 @@ Source: [util.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_8b3421b0ba1e7d23"></a>
 ## `evutil_inet_pton_scope`
 
+Variation of inet_pton that also parses IPv6 scopes. Public for unit tests. No reason to call this directly.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16150,8 +17397,6 @@ Source: [util.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_inet_pton_scope ( int af , const char * src , void * dst , unsigned * indexp )
 ```
-
-Variation of inet_pton that also parses IPv6 scopes. Public for unit tests. No reason to call this directly.
 
 **Native result:** `int`.
 
@@ -16171,6 +17416,8 @@ Source: [util.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_f8e9b44e47313b35"></a>
 ## `evutil_make_listen_socket_ipv6only`
 
+Set ipv6 only bind socket option to make listener work only in ipv6 sockets.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16183,12 +17430,6 @@ Source: [util.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_ipv6only ( evutil_socket_t sock )
 ```
 
-Set ipv6 only bind socket option to make listener work only in ipv6 sockets.
-
-According to RFC3493 and most Linux distributions, default value for the
-sockets is to work in IPv4-mapped mode. In IPv4-mapped mode, it is not possible
-to bind same port from different IPv4 and IPv6 handlers.
-
 **Result:** 0 on success, -1 on failure
 
 **Call shape [`evutil_make_listen_socket_ipv6only`](../net.lm2#L11050):**
@@ -16196,6 +17437,15 @@ to bind same port from different IPv4 and IPv6 handlers.
 ```lm2
 net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+According to RFC3493 and most Linux distributions, default value for the
+sockets is to work in IPv4-mapped mode. In IPv4-mapped mode, it is not possible
+to bind same port from different IPv4 and IPv6 handlers.
+
+</details>
 
 **C implementation:** [evutil.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-395)
 
@@ -16206,6 +17456,8 @@ Source: [util.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_9a64732187328f5b"></a>
 ## `evutil_make_listen_socket_reuseable`
+
+Do platform-specific operations to make a listener socket reusable.
 
 ### Arguments
 
@@ -16219,14 +17471,6 @@ Source: [util.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable ( evutil_socket_t sock )
 ```
 
-Do platform-specific operations to make a listener socket reusable.
-
-Specifically, we want to make sure that another program will be able
-to bind this address right after we've closed the listener.
-
-This differs from Windows's interpretation of "reusable", which
-allows multiple listeners to bind the same address at the same time.
-
 **Result:** 0 on success, -1 on failure
 
 **Call shape [`evutil_make_listen_socket_reuseable`](../net.lm2#L11057):**
@@ -16234,6 +17478,17 @@ allows multiple listeners to bind the same address at the same time.
 ```lm2
 net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Specifically, we want to make sure that another program will be able
+to bind this address right after we've closed the listener.
+
+This differs from Windows's interpretation of "reusable", which
+allows multiple listeners to bind the same address at the same time.
+
+</details>
 
 **C implementation:** [evutil.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-366)
 
@@ -16244,6 +17499,8 @@ Source: [util.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_a5bc77ff4ae69835"></a>
 ## `evutil_make_listen_socket_reuseable_port`
+
+Do platform-specific operations to make a listener port reusable.
 
 ### Arguments
 
@@ -16257,13 +17514,6 @@ Source: [util.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable_port ( evutil_socket_t sock )
 ```
 
-Do platform-specific operations to make a listener port reusable.
-
-Specifically, we want to make sure that multiple programs which also
-set the same socket option will be able to bind, listen at the same time.
-
-This is a feature available only to Linux 3.9+
-
 **Result:** 0 on success, -1 on failure
 
 **Call shape [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L11064):**
@@ -16271,6 +17521,16 @@ This is a feature available only to Linux 3.9+
 ```lm2
 net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Specifically, we want to make sure that multiple programs which also
+set the same socket option will be able to bind, listen at the same time.
+
+This is a feature available only to Linux 3.9+
+
+</details>
 
 **C implementation:** [evutil.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-381)
 
@@ -16281,6 +17541,8 @@ Source: [util.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_8fb5e6ab3f842be2"></a>
 ## `evutil_make_socket_closeonexec`
+
+Do platform-specific operations as needed to close a socket upon a successful execution of one of the exec*() functions.
 
 ### Arguments
 
@@ -16293,8 +17555,6 @@ Source: [util.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_socket_closeonexec ( evutil_socket_t sock )
 ```
-
-Do platform-specific operations as needed to close a socket upon a successful execution of one of the exec*() functions.
 
 **Result:** 0 on success, -1 on failure
 
@@ -16314,6 +17574,8 @@ Source: [util.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_43587dccae11997f"></a>
 ## `evutil_make_socket_nonblocking`
 
+Do platform-specific operations as needed to make a socket nonblocking.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16325,8 +17587,6 @@ Source: [util.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_make_socket_nonblocking ( evutil_socket_t sock )
 ```
-
-Do platform-specific operations as needed to make a socket nonblocking.
 
 **Result:** 0 on success, -1 on failure
 
@@ -16358,6 +17618,8 @@ Source: [util.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_3cad4869ac051a72"></a>
 ## `evutil_make_tcp_listen_socket_deferred`
 
+Do platform-specific operations, if possible, to make a tcp listener socket defer accept()s until there is data to read.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16370,12 +17632,6 @@ Source: [util.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evutil_make_tcp_listen_socket_deferred ( evutil_socket_t sock )
 ```
 
-Do platform-specific operations, if possible, to make a tcp listener socket defer accept()s until there is data to read.
-
-Not all platforms support this.  You don't want to do this for every
-listener socket: only the ones that implement a protocol where the
-client transmits before the server needs to respond.
-
 **Result:** 0 on success (whether the operation is supported or not),
 -1 on failure
 
@@ -16384,6 +17640,15 @@ client transmits before the server needs to respond.
 ```lm2
 net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Not all platforms support this.  You don't want to do this for every
+listener socket: only the ones that implement a protocol where the
+client transmits before the server needs to respond.
+
+</details>
 
 **C implementation:** [evutil.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-406)
 
@@ -16395,6 +17660,8 @@ Source: [util.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_6a2a7b1ac1a381df"></a>
 ## `evutil_monotonic_timer_free`
 
+Free a struct evutil_monotonic_timer that was allocated using evutil_monotonic_timer_new().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16405,10 +17672,6 @@ Source: [util.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_timer * timer )
 ```
 
-Free a struct evutil_monotonic_timer that was allocated using evutil_monotonic_timer_new().
-
-Free a struct evutil_monotonic_timer
-
 **Native result:** `void`.
 
 **Call shape [`evutil_monotonic_timer_free`](../net.lm2#L16600):**
@@ -16416,6 +17679,13 @@ Free a struct evutil_monotonic_timer
 ```lm2
 net\event\libevent\evutil_monotonic_timer_free(input_timer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Free a struct evutil_monotonic_timer
+
+</details>
 
 **C implementation:** [evutil_time.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-268)
 
@@ -16427,6 +17697,8 @@ Source: [evutil_time.c:264](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_398bde009c88750d"></a>
 ## `evutil_monotonic_timer_new`
 
+Allocate a new struct evutil_monotonic_timer for use with the evutil_configure_monotonic_time() and evutil_gettime_monotonic() functions. You must configure the timer with evutil_configure_monotonic_time() before using it.
+
 ### Arguments
 
 No arguments.
@@ -16437,10 +17709,6 @@ No arguments.
 EVENT2_EXPORT_SYMBOL struct evutil_monotonic_timer * evutil_monotonic_timer_new ( void )
 ```
 
-Allocate a new struct evutil_monotonic_timer for use with the evutil_configure_monotonic_time() and evutil_gettime_monotonic() functions. You must configure the timer with evutil_configure_monotonic_time() before using it.
-
-Allocate a new struct evutil_monotonic_timer
-
 **Native result:** `struct evutil_monotonic_timer *`.
 
 **Call shape [`evutil_monotonic_timer_new`](../net.lm2#L15284):**
@@ -16448,6 +17716,13 @@ Allocate a new struct evutil_monotonic_timer
 ```lm2
 net\event\libevent\evutil_monotonic_timer_new()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Allocate a new struct evutil_monotonic_timer
+
+</details>
 
 **C implementation:** [evutil_time.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-251)
 
@@ -16458,6 +17733,8 @@ Source: [evutil_time.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_581fac0b0e0521b3"></a>
 ## `evutil_parse_sockaddr_port`
+
+Parse an IPv4 or IPv6 address, with optional port, from a string.
 
 ### Arguments
 
@@ -16472,17 +17749,6 @@ Source: [evutil_time.c:247](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_parse_sockaddr_port ( const char * str , struct sockaddr * out , int * outlen )
 ```
-
-Parse an IPv4 or IPv6 address, with optional port, from a string.
-
-Recognized formats are:
-- [IPv6Address]:port
-- [IPv6Address]
-- IPv6Address
-- IPv4Address:port
-- IPv4Address
-
-If no port is specified, the port in the output is set to 0.
 
 **Result:** -1 if the address is not well-formed, if the port is out of range,
 or if out is not large enough to hold the result.  Otherwise returns
@@ -16506,6 +17772,20 @@ int: succeeded status = 0
 
 Success gives 1. On failure `status` retains the original diagnostic code.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Recognized formats are:
+- [IPv6Address]:port
+- [IPv6Address]
+- IPv6Address
+- IPv4Address:port
+- IPv4Address
+
+If no port is specified, the port in the output is set to 0.
+
+</details>
+
 **C implementation:** [evutil.c:2141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2141)
 
 Source: [util.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L626) · [util.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L647)
@@ -16515,6 +17795,8 @@ Source: [util.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_2d53deee1c94b84f"></a>
 ## `evutil_secure_rng_add_bytes`
+
+Seed the random number generator with extra random bytes.
 
 ### Arguments
 
@@ -16527,7 +17809,16 @@ Source: [util.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL void evutil_secure_rng_add_bytes ( const char * dat , size_t datlen )
 ```
 
-Seed the random number generator with extra random bytes.
+**Native result:** `void`.
+
+**Call shape [`evutil_secure_rng_add_bytes`](../net.lm2#L11361):**
+
+```lm2
+net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 You should almost never need to call this function; it should be
 sufficient to invoke evutil_secure_rng_init(), or let Libevent take
@@ -16538,13 +17829,7 @@ entropy sources, then you need to be sure that your input
 contains a fairly large amount of strong entropy.  Doing so is
 notoriously hard: most people who try get it wrong.  Watch out!
 
-**Native result:** `void`.
-
-**Call shape [`evutil_secure_rng_add_bytes`](../net.lm2#L11361):**
-
-```lm2
-net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
-```
+</details>
 
 **C implementation:** [evutil_rand.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-195)
 
@@ -16556,6 +17841,8 @@ Source: [util.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_7ea7fc027bff4e9c"></a>
 ## `evutil_secure_rng_get_bytes`
 
+Generate n bytes of secure pseudorandom data, and store them in buf.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16566,15 +17853,6 @@ Source: [util.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
 ```
-
-Generate n bytes of secure pseudorandom data, and store them in buf.
-
-Current versions of Libevent use an ARC4-based random number generator,
-seeded using the platform's entropy source (/dev/urandom on Unix-like
-systems; CryptGenRandom on Windows).  This is not actually as secure as it
-should be: ARC4 is a pretty lousy cipher, and the current implementation
-provides only rudimentary prediction- and backtracking-resistance.  Don't
-use this for serious cryptographic applications.
 
 **Native result:** `void`.
 
@@ -16597,6 +17875,18 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Current versions of Libevent use an ARC4-based random number generator,
+seeded using the platform's entropy source (/dev/urandom on Unix-like
+systems; CryptGenRandom on Windows).  This is not actually as secure as it
+should be: ARC4 is a pretty lousy cipher, and the current implementation
+provides only rudimentary prediction- and backtracking-resistance.  Don't
+use this for serious cryptographic applications.
+
+</details>
+
 **C implementation:** [evutil_rand.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-188)
 
 Source: [util.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L818) · [util.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L828)
@@ -16606,6 +17896,8 @@ Source: [util.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_6ce38afd1989eccb"></a>
 ## `evutil_secure_rng_init`
+
+Seed the secure random number generator if needed, and return 0 on success or -1 on failure.
 
 ### Arguments
 
@@ -16617,7 +17909,16 @@ No arguments.
 EVENT2_EXPORT_SYMBOL int evutil_secure_rng_init ( void )
 ```
 
-Seed the secure random number generator if needed, and return 0 on success or -1 on failure.
+**Native result:** `int`.
+
+**Call shape [`evutil_secure_rng_init`](../net.lm2#L15203):**
+
+```lm2
+net\event\libevent\evutil_secure_rng_init()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 It is okay to call this function more than once; it will still return
 0 if the RNG has been successfully seeded and -1 if it can't be
@@ -16631,13 +17932,7 @@ the capability to seed (by chrooting, or dropping capabilities, or
 whatever), and you want to make sure that seeding happens before your
 program loses the ability to do it.
 
-**Native result:** `int`.
-
-**Call shape [`evutil_secure_rng_init`](../net.lm2#L15203):**
-
-```lm2
-net\event\libevent\evutil_secure_rng_init()
-```
+</details>
 
 **C implementation — source variants:** [evutil_rand.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-53) · [evutil_rand.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-169)
 
@@ -16648,6 +17943,8 @@ Source: [util.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_57a86b6e7f97c3ea"></a>
 ## `evutil_secure_rng_set_urandom_device_file`
+
+Set a filename to use in place of /dev/urandom for seeding the secure PRNG. Return 0 on success, -1 on failure.
 
 ### Arguments
 
@@ -16661,7 +17958,16 @@ Source: [util.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evutil_secure_rng_set_urandom_device_file ( char * fname )
 ```
 
-Set a filename to use in place of /dev/urandom for seeding the secure PRNG. Return 0 on success, -1 on failure.
+**Native result:** `int`.
+
+**Call shape [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L15358):**
+
+```lm2
+net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Call this function BEFORE calling any other initialization or RNG
 functions.
@@ -16679,13 +17985,7 @@ because A) they aren't in our namespace, and B) it's not nice to name your
 APIs after their implementations.  We keep them in a separate file
 so that other people can rip it out and use it for whatever.
 
-**Native result:** `int`.
-
-**Call shape [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L15358):**
-
-```lm2
-net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
-```
+</details>
 
 **C implementation — source variants:** [evutil_rand.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-47) · [evutil_rand.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-158)
 
@@ -16696,6 +17996,8 @@ Source: [evutil_rand.c:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_ea967dcaf7a05d6e"></a>
 ## `evutil_snprintf`
+
+Replacement for snprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
 
 ### Arguments
 
@@ -16714,8 +18016,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 EVENT2_EXPORT_SYMBOL int evutil_snprintf ( char * buf , size_t buflen , const char * format , ... ) __attribute__ ( ( format ( printf , 3 , 4 ) ) )
 ```
 
-Replacement for snprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
-
 **Native result:** `int`.
 
 **Call form `evutil_snprintf`:** variadic arguments require a finite typed specialization
@@ -16730,6 +18030,8 @@ Source: [util.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_24c991a7dcfeb968"></a>
 ## `evutil_sockaddr_cmp`
 
+Compare two sockaddrs; return 0 if they are equal, or less than 0 if sa1 preceeds sa2, or greater than 0 if sa1 follows sa2. If include_port is true, consider the port as well as the address. Only implemented for AF_INET and AF_INET6 addresses. The ordering is not guaranteed to remain the same between Libevent versions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16743,8 +18045,6 @@ Source: [util.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_sockaddr_cmp ( const struct sockaddr * sa1 , const struct sockaddr * sa2 , int include_port )
 ```
-
-Compare two sockaddrs; return 0 if they are equal, or less than 0 if sa1 preceeds sa2, or greater than 0 if sa1 follows sa2. If include_port is true, consider the port as well as the address. Only implemented for AF_INET and AF_INET6 addresses. The ordering is not guaranteed to remain the same between Libevent versions.
 
 **Native result:** `int`.
 
@@ -16764,6 +18064,8 @@ Source: [util.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_104a259a0f8c50d3"></a>
 ## `evutil_socket_error_to_string`
 
+Convert a socket error to a string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16776,10 +18078,6 @@ Source: [util.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
 ```
 
-Convert a socket error to a string.
-
-Equivalent to strerror, but for windows socket errors.
-
 **Native result:** `const char *`.
 
 **Call shape [`evutil_socket_error_to_string`](../net.lm2#L11146):**
@@ -16787,6 +18085,13 @@ Equivalent to strerror, but for windows socket errors.
 ```lm2
 net\event\libevent\evutil_socket_error_to_string(input_errcode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Equivalent to strerror, but for windows socket errors.
+
+</details>
 
 **C implementation:** [evutil.c:1758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1758)
 
@@ -16797,6 +18102,8 @@ Source: [evutil.c:1756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_6777fe67208c8787"></a>
 ## `evutil_socket_geterror`
+
+Return the most recent socket error to occur on sock.
 
 ### Arguments
 
@@ -16809,8 +18116,6 @@ Source: [evutil.c:1756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_socket_geterror ( evutil_socket_t sock )
 ```
-
-Return the most recent socket error to occur on sock.
 
 **Native result:** `int`.
 
@@ -16842,6 +18147,8 @@ Source: [util.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0bf5b85169b3abda"></a>
 ## `evutil_socketpair`
 
+Create two new sockets that are connected to each other.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16857,7 +18164,16 @@ Source: [util.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EVENT2_EXPORT_SYMBOL int evutil_socketpair ( int d , int type , int protocol , evutil_socket_t sv [ 2 ] )
 ```
 
-Create two new sockets that are connected to each other.
+**Native result:** `int`.
+
+**Call shape [`evutil_socketpair`](../net.lm2#L11560):**
+
+```lm2
+net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 On Unix, this simply calls socketpair().  On Windows, it uses the
 loopback network interface on 127.0.0.1, and only
@@ -16868,13 +18184,7 @@ decided to keep 127.0.0.1 from talking to itself.)
 
 Parameters and return values are as for socketpair()
 
-**Native result:** `int`.
-
-**Call shape [`evutil_socketpair`](../net.lm2#L11560):**
-
-```lm2
-net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
-```
+</details>
 
 **C implementation:** [evutil.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-203)
 
@@ -16885,6 +18195,8 @@ Source: [util.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_b0a116c36fc022a4"></a>
 ## `evutil_strtoll`
+
+Parse a 64-bit value from a string. Arguments are as for strtol.
 
 ### Arguments
 
@@ -16899,8 +18211,6 @@ Source: [util.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL ev_int64_t evutil_strtoll ( const char * s , char * * endptr , int base )
 ```
-
-Parse a 64-bit value from a string. Arguments are as for strtol.
 
 **Native result:** `ev_int64_t`.
 
@@ -16920,6 +18230,8 @@ Source: [util.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_b363b678e23e8c46"></a>
 ## `evutil_vsnprintf`
 
+Replacement for vsnprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16934,8 +18246,6 @@ Source: [util.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EVENT2_EXPORT_SYMBOL int evutil_vsnprintf ( char * buf , size_t buflen , const char * format , va_list ap ) __attribute__ ( ( format ( printf , 3 , 0 ) ) )
 ```
-
-Replacement for vsnprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
 
 **Native result:** `int`.
 
@@ -16955,6 +18265,8 @@ Source: [util.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_713545821f884f86"></a>
 ## `libevent_global_shutdown`
 
+Release up all globally-allocated resources allocated by Libevent.
+
 ### Arguments
 
 No arguments.
@@ -16963,7 +18275,16 @@ No arguments.
 EVENT2_EXPORT_SYMBOL void libevent_global_shutdown ( void )
 ```
 
-Release up all globally-allocated resources allocated by Libevent.
+**Native result:** `void`.
+
+**Call shape [`libevent_global_shutdown`](../net.lm2#L15335):**
+
+```lm2
+net\event\libevent\libevent_global_shutdown()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function does not free developer-controlled resources like
 event_bases, events, bufferevents, listeners, and so on.  It only releases
@@ -16977,13 +18298,7 @@ resources at exit.
 You should only call this function when no other Libevent functions will
 be invoked -- e.g., when cleanly exiting a program.
 
-**Native result:** `void`.
-
-**Call shape [`libevent_global_shutdown`](../net.lm2#L15335):**
-
-```lm2
-net\event\libevent\libevent_global_shutdown()
-```
+</details>
 
 **C implementation:** [event.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3946)
 

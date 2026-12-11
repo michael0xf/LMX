@@ -33,6 +33,8 @@ TryPng:
 <a id="method-capi_fccffc9fb2add23b"></a>
 ## `tpng_get_rgba`
 
+Возвращает buffer необработанных данных, содержащий 32-битный buffer данных RGBA. Должно быть освобождено.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -47,8 +49,6 @@ TryPng:
 ```c
 uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t * w , uint32_t * h )
 ```
-
-Возвращает buffer необработанных данных, содержащий 32-битный buffer данных RGBA. Должно быть освобождено.
 
 **Нативный результат:** `uint8_t *`.
 

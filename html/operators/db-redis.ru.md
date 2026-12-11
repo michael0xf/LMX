@@ -826,6 +826,15 @@
   db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это похоже на redisInitiateSSL(), но не требует, чтобы вызывающая сторона напрямую взаимодействовала с OpenSSL, а вместо этого использует redisSSLContext, ранее созданный с помощью redisCreateSSLContext().
+
+  Обертка redisSSLConnect() для пользователей, которые используют redisSSLContext и не управляют собственными object SSL.
+
+  </details>
+
   **Реализация C:** [ssl.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-508)
 
   Источник: [ssl.c:503](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L503) · [hiredis_ssl.h:161](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L161)
@@ -855,6 +864,16 @@
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом повторно используются те же параметры подключения, что и при первоначальном подключении.
+  хост, IP (или путь), timeout и адрес привязки используются повторно, flag используются без изменений из существующего context.
+
+  Возвращает REDIS_OK при успешном подключении или REDIS_ERR в противном случае.
+
+  </details>
 
   **Реализация C:** [hiredis.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-771)
 
@@ -931,6 +950,23 @@
   db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  cacert_filename — это необязательное имя файла сертификата/пакета CA, который необходимо загрузить и использовать для проверки.
+
+  capath — это необязательный путь к каталогу, в котором файлы доверенных сертификатов CA хранятся в structure, совместимой с OpenSSL.
+
+  cert_filename и private_key_filename — это необязательные имена сертификата на стороне клиента и файлов private key, которые используются для аутентификации. Их необходимо либо указать, либо опустить.
+
+  server_name является необязательным и будет использоваться в качестве указания имени сервера (SNI) TLS extension. Обратите внимание, что он не сопоставляется с сертификатом, который представляет одноранговый узел: чтобы привязать соединение к определенному идентификатору однорангового узла, используйте redisCreateSSLContextWithOptions() с опцией verify_name.
+
+  Если ошибка не равна нулю, она будет заполнена в случае сбоя создания context (возврат инициализации context NULL).
+
+  redisSSLContext helper.
+
+  </details>
+
   **Реализация C:** [ssl.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-251)
 
   Источник: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L247) · [hiredis_ssl.h:117](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L117)
@@ -948,6 +984,15 @@
   ```lm2
   db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  options содержит structure используемых опций SSL.
+
+  Если ошибка не равна нулю, она будет заполнена в случае сбоя создания context (возврат NULL).
+
+  </details>
 
   **Реализация C:** [ssl.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-312)
 
@@ -985,6 +1030,13 @@
   db\redis\hiredis\redisInitOpenSSL()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  OpenSSL требует однократной инициализации, прежде чем его можно будет использовать. Вызывающая сторона должна вызывать эту function только один раз и только в том случае, если OpenSSL не инициализирован напрямую где-либо еще.
+
+  </details>
+
   **Реализация C:** [ssl.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-188)
 
   Источник: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L108) · [hiredis_ssl.h:115](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L115)
@@ -1014,6 +1066,13 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  redisSSLContext Уничтожение вспомогательного context.
+
+  </details>
 
   **Реализация C:** [ssl.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=ru#line-202)
 
@@ -1829,6 +1888,13 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\freeReplyObject(input_reply)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободить object ответа
+
+  </details>
+
   **Реализация C:** [hiredis.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-91)
 
   Источник: [hiredis.c:90](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L90) · [hiredis.h:136](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L136)
@@ -1895,6 +1961,14 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\redisAsyncHandleRead(input_ac)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function следует вызывать, когда socket доступен для чтения.
+  Он обрабатывает все ответы, которые можно прочитать, и выполняет их callback.
+
+  </details>
+
   **Реализация C:** [async.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=ru#line-724)
 
   Источник: [async.c:721](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.c#L721) · [async.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/async.h#L134)
@@ -1940,6 +2014,13 @@ RESP-парсер принимает порции байтов и собирае
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После вызова этой function вы можете использовать redisGetReplyFromReader, чтобы узнать, доступен ли ответ.
+
+  </details>
 
   **Реализация C:** [hiredis.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-983)
 
@@ -3065,6 +3146,22 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\sdsIncrLen(input_s input_incr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function используется для фиксации длины string после того, как пользователь вызывает sdsMakeRoomFor(), записывает что-то после конца текущей string и, наконец, ему необходимо установить новую длину.
+
+  Примечание. Для обрезки string вправо можно использовать отрицательное приращение.
+
+  Пример использования:
+
+  Используя sdsIncrLen() и sdsMakeRoomFor(), можно смонтировать следующую схему, чтобы переносить byte, поступающие из ядра, в конец string sds без копирования в промежуточный buffer:
+
+  Олдлен = SDSLEN(ы); с = sdsMakeRoomFor(s, BUFFER_SIZE); nread = read(fd, s+oldlen, BUFFER_SIZE); ... проверьте nread <= 0 и обработайте его...
+  sdsIncrLen(s, nread);
+
+  </details>
+
   **Реализация C:** [sds.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-317)
 
   Источник: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L294) · [sds.h:267](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L267)
@@ -3083,6 +3180,15 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Увеличьте свободное пространство в конце string sds, чтобы вызывающая сторона была уверена, что после вызова этой function можно будет перезаписать до дополнительных byte после конца string, плюс еще один byte для нулевого термина.
+
+  Примечание: это не меняет *длину* string sds, возвращаемой function sdslen(), а изменяет только имеющееся у нас свободное буферное пространство.
+
+  </details>
+
   **Реализация C:** [sds.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-197)
 
   Источник: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L191) · [sds.h:265](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L265)
@@ -3100,6 +3206,13 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\hiredis\sdsRemoveFreeSpace(input_s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+  </details>
 
   **Реализация C:** [sds.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-250)
 
@@ -3148,6 +3261,13 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\hiredis\sds_malloc(input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обертки для allocator, используемых SDS. Обратите внимание, что SDS на самом деле будет просто использовать макросы, определенные в sdsalloc.h, чтобы избежать накладных расходов на вызовы function. Здесь мы определяем эти оболочки только для программ, с которыми связан SDS, если они хотят использовать внутренние компоненты SDS, даже если они используют другой allocator.
+
+  </details>
 
   **Реализация C:** [sds.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1114)
 
@@ -3217,6 +3337,13 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\sdscat(input_s input_t)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+  </details>
+
   **Реализация C:** [sds.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-396)
 
   Источник: [sds.c:392](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L392) · [sds.h:235](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L235)
@@ -3246,6 +3373,13 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\hiredis\sdscatlen(input_s input_t input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После вызова переданная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+  </details>
 
   **Реализация C:** [sds.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-381)
 
@@ -3277,6 +3411,13 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\sdscatrepr(input_s input_p input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После вызова измененная string sds больше недействительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+  </details>
+
   **Реализация C:** [sds.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-875)
 
   Источник: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L869) · [sds.h:259](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L259)
@@ -3294,6 +3435,13 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\hiredis\sdscatsds(input_s input_t)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После вызова измененная string sds больше недействительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+  </details>
 
   **Реализация C:** [sds.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-404)
 
@@ -3481,6 +3629,13 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\sdsfromlonglong(input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  sdscatprintf(sdsempty(),"%lld\n", значение);
+
+  </details>
+
   **Реализация C:** [sds.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-498)
 
   Источник: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L494) · [sds.h:258](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L258)
@@ -3498,6 +3653,13 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\hiredis\sdsgrowzero(input_s input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  если указанная длина меньше текущей длины, никакая операция не выполняется.
+
+  </details>
 
   **Реализация C:** [sds.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-363)
 
@@ -3585,6 +3747,16 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Например: sdsmapchars(mystring, "ho", "01", 2)
+   приведет к преобразованию string "hello" в "0ell1".
+
+  function возвращает pointer string sds, который всегда совпадает с pointer ввода, поскольку изменение размера не требуется.
+
+  </details>
+
   **Реализация C:** [sds.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-1070)
 
   Источник: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L1061) · [sds.h:261](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L261)
@@ -3621,6 +3793,17 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\sdsnewlen(input_init input_initlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  string всегда заканчивается нулем (все string sds всегда заканчиваются), поэтому даже если вы создаете string sds с помощью:
+
+  mystring = sdsnewlen("abc",3);
+
+  Вы можете напечатать string с помощью printf(), так как в конце string есть неявный \0. Однако string является двоичной и может содержать символы \0 в середине, поскольку длина хранится в заголовке sds.
+
+  </details>
+
   **Реализация C:** [sds.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-83)
 
   Источник: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L71) · [sds.h:228](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L228)
@@ -3645,6 +3828,17 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\hiredis\sdsrange(input_s input_start input_end)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  начало и конец могут быть отрицательными, где -1 означает последний символ string, -2 — предпоследний символ и т. д.
+
+  Интервал является инклюзивным, поэтому начальный и конечный символы будут частью результирующей string.
+
+  string изменяется на месте.
+
+  </details>
 
   **Реализация C:** [sds.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-729)
 
@@ -3696,6 +3890,21 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\sdssplitargs(input_line input_argc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  foo bar "newline are supported\n" и "\xff\x00otherstuff"
+
+  Количество argument сохраняется в *argc, и возвращается array sds.
+
+  Вызывающая сторона должна освободить результирующий array string sds с помощью sdsfreesplitres().
+
+  Обратите внимание, что sdscatrepr() может конвертировать string обратно в string в кавычках в том же format, который может анализировать sdssplitargs().
+
+  function возвращает выделенные token в случае успеха, даже если входная string пуста, или NULL, если входные данные содержат несбалансированные кавычки или закрытые кавычки, за которыми следуют символы без пробелов, например: "foo"bar или «foo».
+
+  </details>
+
   **Реализация C:** [sds.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-943)
 
   Источник: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L924) · [sds.h:260](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L260)
@@ -3713,6 +3922,17 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При нехватке memory возвращается string нулевой длины и разделитель нулевой длины NULL.
+
+  Обратите внимание, что 'sep' может разбивать string с помощью многосимвольного разделителя. Например, sdssplit("foo_-_bar","_-_");  вернет два элемента "foo" и "bar".
+
+  Эта версия function является бинарно-безопасной, но требует argument длины. sdssplit() — это та же function, но для string с нулевым завершением.
+
+  </details>
 
   **Реализация C:** [sds.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-812)
 
@@ -3768,6 +3988,19 @@ RESP-парсер принимает порции байтов и собирае
   db\redis\hiredis\sdstrim(input_s input_cset)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После вызова измененная string sds больше не действительна, и все ссылки должны быть заменены новым pointer, возвращаемым вызовом.
+
+  Пример:
+
+  s = sdsnew("AA...AA.a.aa.aHelloWorld     :::"); s = sdstrim(s,"Aa. :"); printf("%s\n", с);
+
+  Вывод будет просто "Hello World".
+
+  </details>
+
   **Реализация C:** [sds.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-694)
 
   Источник: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.c#L680) · [sds.h:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/sds.h#L249)
@@ -3785,6 +4018,18 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\hiredis\sdsupdatelen(input_s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function полезна, когда string sds каким-либо образом взломана вручную, как в следующем примере:
+
+  s = sdsnew("foobar"); s[2] = '\0';
+  sdsupdatelen(s); printf("%d\n", sdslen(s));
+
+  Выходные данные будут "2", но если мы закомментируем вызов sdsupdatelen(), выходные данные будут "6", поскольку string была изменена, но логическая длина останется 6 byte.
+
+  </details>
 
   **Реализация C:** [sds.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=ru#line-177)
 
@@ -4055,6 +4300,15 @@ RESP-парсер принимает порции байтов и собирае
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает REDIS_OK, когда buffer пуст или (часть) buffer была успешно записана в socket. Когда buffer пуст после операции записи, "done" устанавливается в 1 (если задан).
+
+  Возвращает REDIS_ERR, если в базовой function c->funcs->write произошла неисправимая ошибка.
+
+  </details>
+
   **Реализация C:** [hiredis.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=ru#line-1011)
 
   Источник: [hiredis.c:1002](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L1002) · [hiredis.h:331](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L331)
@@ -4087,6 +4341,13 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\apr_util\redis_add_server(input_rc input_server)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: изменение серверов после запуска может привести к тому, что ключи перейдут на другие серверы.
+
+  </details>
 
   **Реализация C:** [apr_redis.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-143)
 
@@ -4229,6 +4490,13 @@ RESP-парсер принимает порции байтов и собирае
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: apr_redis_hash
+
+  </details>
 
   **Реализация C:** [apr_redis.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-158)
 
@@ -4411,6 +4679,13 @@ RESP-парсер принимает порции байтов и собирае
   ```lm2
   db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: apr_reslist_create
+
+  </details>
 
   **Реализация C:** [apr_redis.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-425)
 
@@ -5079,6 +5354,14 @@ RESP-парсер принимает порции байтов и собирае
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Общая хэш-function (популярная от Бернштейна).
+  Я протестировал несколько, и это было лучшее.
+
+  </details>
 
   **Реализация C:** [dict.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=ru#line-54)
 

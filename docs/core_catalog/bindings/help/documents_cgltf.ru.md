@@ -520,6 +520,8 @@ ReadCgltfComponentSize:
 <a id="method-capi_ec5d557425e57217"></a>
 ## `cgltf_copy_extras_json`
 
+эта function устарела и будет удалена в будущем; вместо этого используйте cgltf_extras::data
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -534,8 +536,6 @@ ReadCgltfComponentSize:
 ```c
 cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extras * extras , char * dest , cgltf_size * dest_size )
 ```
-
-эта function устарела и будет удалена в будущем; вместо этого используйте cgltf_extras::data
 
 **Нативный результат:** `cgltf_result`.
 

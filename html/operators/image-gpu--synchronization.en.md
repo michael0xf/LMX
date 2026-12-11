@@ -52,6 +52,17 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   image\gpu\sdl\GetRenderVSync(input_renderer input_vsync)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderVSync
+
+  </details>
+
   **C implementation:** [SDL_render.c:5905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5905)
 
   Source: [SDL_render.h:2789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2789) · [SDL_render.h:2804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2804)
@@ -72,6 +83,15 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   image\gpu\sdl\QueryGPUFence(input_device input_fence)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:3530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3530)
 
   Source: [SDL_gpu.h:4479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4479) · [SDL_gpu.h:4490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4490)
@@ -89,6 +109,17 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   ```lm2
   image\gpu\sdl\ReleaseGPUFence(input_device input_fence)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must not reference the fence after calling this function.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3546)
 
@@ -111,6 +142,26 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   image\gpu\sdl\SetRenderVSync(input_renderer input_vsync)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When a renderer is created, vsync defaults to SDL_RENDERER_VSYNC_DISABLED.
+
+  The `vsync` parameter can be 1 to synchronize present with every vertical
+  refresh, 2 to synchronize present with every second vertical refresh, etc.,
+  SDL_RENDERER_VSYNC_ADAPTIVE for late swap tearing (adaptive vsync), or
+  SDL_RENDERER_VSYNC_DISABLED to disable. Not every value is supported by
+  every driver, so you should check the return value to see whether the
+  requested setting is supported.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderVSync
+
+  </details>
+
   **C implementation:** [SDL_render.c:5865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5865)
 
   Source: [SDL_render.h:2761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2761) · [SDL_render.h:2784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2784)
@@ -132,6 +183,27 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   image\gpu\sdl\SubmitGPUCommandBufferAndAcquireFence(input_command_buffer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must release this fence when it is no longer needed or it will cause a
+  leak. It is invalid to use the command buffer after this is called.
+
+  This must be called from the thread the command buffer was acquired on.
+
+  All commands in the submission are guaranteed to begin executing before any
+  command in a subsequent submission begins executing.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AcquireGPUCommandBuffer
+  sa: SDL_WaitAndAcquireGPUSwapchainTexture
+  sa: SDL_AcquireGPUSwapchainTexture
+  sa: SDL_SubmitGPUCommandBuffer
+  sa: SDL_ReleaseGPUFence
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:3449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3449)
 
   Source: [SDL_gpu.h:4391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4391) · [SDL_gpu.h:4415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4415)
@@ -152,6 +224,16 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   ```lm2
   image\gpu\sdl\WaitForGPUFences(input_device input_wait_all input_fences input_num_fences)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+  sa: SDL_WaitForGPUIdle
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3506)
 
@@ -187,6 +269,15 @@ For example, after SDL_DownloadFromGPUBuffer, submit the command buffer and acqu
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WaitForGPUFences
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3497)
 
@@ -1237,6 +1328,35 @@ Flush submits queued commands; Finish waits for completion. These OpenGL variant
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You do not need to (and in fact, shouldn't) call this function unless you
+  are planning to call into OpenGL/Direct3D/Metal/whatever directly, in
+  addition to using an SDL_Renderer.
+
+  This is for a very-specific case: if you are using SDL's render API, and
+  you plan to make OpenGL/D3D/whatever calls in addition to SDL render API
+  calls. If this applies, you should call this function between calls to
+  SDL's render API and the low-level API you're using in cooperation.
+
+  In all other cases, you can ignore this function.
+
+  This call makes SDL flush any pending rendering work it was queueing up to
+  do later in a single batch, and marks any internal cached state as invalid,
+  so it'll prepare all its state again later, from scratch.
+
+  This means you do not need to save state in your rendering code to protect
+  the SDL renderer. However, there lots of arbitrary pieces of Direct3D and
+  OpenGL state that can confuse things; you should use your best judgment and
+  be prepared to make changes if specific state needs to be protected.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_render.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-375)
 

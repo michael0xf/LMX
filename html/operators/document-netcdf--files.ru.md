@@ -38,6 +38,13 @@
   document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запрещен доступ read-only.
+
+  </details>
+
   **Реализация C:** [dreadonly.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-254)
 
   Источник: [dreadonly.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L237) · [netcdf_dispatch.h.in:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L161)
@@ -71,6 +78,13 @@
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает файл заголовка CDL, анализирует его и сохраняет метаданные во внутреннем buffer. Возвращает ID для будущих запросов API для получения метаданных.
+
+  </details>
 
   **Реализация C:** [cdl_header_parser.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=ru#line-683)
 
@@ -115,6 +129,15 @@
   document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Как и nc_create(), эта function создает файл netCDF.
+
+  Примечание. Эта function использует те же коды возврата, что и function nc_create().
+
+  </details>
+
   **Реализация C:** [dfile.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-500)
 
   Источник: [dfile.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L433) · [netcdf.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L649)
@@ -134,6 +157,15 @@
   ```lm2
   document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте файл со специальными (устаревшими) настройками Cray.
+
+  устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости. Вместо этого используйте nc_create().
+
+  </details>
 
   **Реализация C:** [dfile.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-573)
 
@@ -178,6 +210,13 @@
   ```lm2
   document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости. Вместо этого используйте nc_open().
+
+  </details>
 
   **Реализация C:** [dfile.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-904)
 
@@ -302,6 +341,29 @@
   document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. При создании файла netCDF-4 file HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
+
+  <h1>Примеры</h1>
+
+  В этом примере мы создаем dataset netCDF с именем foo.nc; мы хотим, чтобы dataset создавался в текущем каталоге только в том случае, если dataset с таким именем еще не существует:
+
+  В этом примере мы создаем dataset netCDF с именем foo_large.nc. Он будет иметь format битового offset 64.
+
+  В этом примере мы создаем dataset netCDF с именем foo_HDF5.nc. Он будет в format HDF5.
+
+  В этом примере мы создаем dataset netCDF с именем foo_HDF5_classic.nc. Он будет в format HDF5, но не позволит использовать какие-либо расширенные функции netCDF-4 . То есть он будет соответствовать классической модели данных netCDF-3 .
+
+  В этом примере мы создаем в memory классический dataset netCDF с именем diskless.nc, содержимое которого будет потеряно при вызове nc_close().
+
+  В этом примере мы создаем в memory классический dataset netCDF с именем diskless.nc и указываем, что он должен быть постоянным в файле с именем diskless.nc при вызове nc_close().
+
+  Вариант nc_create(), nc__create() ( (обратите внимание на подчеркивание double) позволяет пользователям указывать два parameter настройки для создаваемого файла.
+
+  </details>
+
   **Реализация C:** [dfile.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-428)
 
   Источник: [dfile.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L234) · [netcdf.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L653)
@@ -423,6 +485,19 @@
   ```lm2
   document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function открывает для доступа существующий dataset netCDF. Он автоматически определяет основной format файла. Используйте тот же вызов, чтобы открыть классический файл netCDF или файл netCDF-4 .
+
+  Примечание. При открытии файла netCDF-4 файла HDF5 отчет об ошибках отключается, если он включен. Это не мешает stack ошибок HDF5 записывать ошибки, а просто останавливает их отображение пользователю через stderr.
+
+  nc_open() возвращает значение NC_NOERR, если ошибок не произошло. В противном случае возвращаемый статус указывает на ошибку. Возможные причины ошибок:
+
+  Обратите внимание, что nc_open(path,omode,ncidp) эквивалентен вызову nc__open(path,omode,NC_SIZEHINT_DEFAULT,NULL,ncidp).
+
+  </details>
 
   **Реализация C:** [dfile.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-694)
 
@@ -1163,6 +1238,13 @@
   document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вот пример из nc_test4/tst_vars.c:
+
+  </details>
+
   **Реализация C:** [dattinq.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-300)
 
   Источник: [dattinq.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L263) · [netcdf.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1078)
@@ -1206,6 +1288,13 @@
   ```lm2
   document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В файле классической модели netCDF эта function возвращает количество определенных измерений. В файле netCDF-4/HDF5  эта function возвращает количество измерений, доступных в группе, указанной ncid, которое может быть меньше общего количества измерений в файле. В файле netCDF-4/HDF5  размеры находятся во всех подгруппах, подподгруппах и т. д.
+
+  </details>
 
   **Реализация C:** [ddim.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-317)
 
@@ -1331,6 +1420,18 @@
   document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пользовательские format позволяют пользователям писать библиотеки, которые могут читать их собственный format, как если бы это был netCDF. Это позволяет существующим кодам netCDF работать с format данных, отличными от netCDF.
+
+  Пользовательские format работают путем указания таблицы отправки netCDF. Таблица диспетчеризации представляет собой структуру (в основном) function pointer C. Он содержит pointer на ключевые function netCDF
+  API. . Как только эти function предоставлены и указана таблица диспетчеризации, библиотека netcdf-c может читать любой format.
+
+  Примечание. В отличие от общедоступной версии netCDF API, , таблица диспетчеризации может не иметь обратной совместимости между выпусками netCDF. Вместо этого он содержит номер версии отправки. Если этот номер неверен (т.е. не соответствует текущей версии таблицы диспетчеризации), то будет возвращен ::NC_EINVAL.
+
+  </details>
+
   **Реализация C:** [dfile.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-166)
 
   Источник: [dfile.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L136) · [netcdf.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L627)
@@ -1351,6 +1452,21 @@
   ```lm2
   document\netcdf\netcdf\nc_finalize()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Завершите работу над библиотекой netCDF.
+
+  Эта function освобождает все внутренние ресурсы и завершает все внешние библиотеки, инициализированные nc_initialize(). После вызова этой function библиотеку можно повторно инициализировать, снова вызвав nc_initialize().
+
+  Если установлен ::NETCDF_ENABLE_ATEXIT_FINALIZE, эта function регистрируется с помощью atexit() и вызывается автоматически при выходе из программы.
+
+  Эту function можно безопасно вызывать более одного раза; последующие вызовы являются пустыми.
+
+  см.: nc_initialize
+
+  </details>
 
   **Реализация C:** [nc_initialize.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=ru#line-170)
 
@@ -1402,6 +1518,14 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Наиболее распространенным случаем является получение наиболее общего значения ключа, где наиболее общее означает, что URL-путь и порт хоста имеют значение null. Таким образом, эта function возвращает значение, связанное с ключом, где запись .rc имеет простую форму "key=value".
+  Если эта запись не найдена, верните NULL.
+
+  </details>
+
   **Реализация C:** [drc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=ru#line-80)
 
   Источник: [drc.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/drc.c#L67) · [netcdf.h:2169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2169)
@@ -1421,6 +1545,14 @@
   ```lm2
   document\netcdf\netcdf\nc_rc_set(input_key input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите простой ключ = значение в таблице .rc.
+  Перезапишет любое существующее значение.
+
+  </details>
 
   **Реализация C:** [drc.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=ru#line-106)
 
@@ -1460,6 +1592,15 @@
   document\netcdf\netcdf\nc_set_log_level(input_new_level)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используйте это, чтобы установить глобальный уровень журнала.
+
+  Установите для него значение NC_TURN_OFF_LOGGING (-1) , чтобы отключить ведение журнала. Установите значение 0, чтобы отображались только ошибки, и более высокие значения, чтобы отображать все больше и больше деталей журнала. Если ведение журнала не включено при сборке netCDF, эта function ничего не сделает.
+
+  </details>
+
   **Реализация C:** [nc4internal.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=ru#line-1816)
 
   Источник: [nc4internal.c:1802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libsrc4/nc4internal.c#L1802) · [netcdf.h:1944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1944)
@@ -1494,6 +1635,13 @@
   ```lm2
   document\netcdf\netcdf\nc_strerror(input_ncerr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает статическую ссылку на string сообщения об ошибке, соответствующую integer статусу ошибки netCDF или номеру системной ошибки, предположительно возвращенному предыдущим вызовом какой-либо другой function netCDF. error code определены в netcdf.h.
+
+  </details>
 
   **Реализация C — варианты исходников:** [tst_h_mem.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fh5_test%2Ftst_h_mem.c&lang=ru#line-20) · [derror.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=ru#line-87)
 

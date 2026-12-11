@@ -119,13 +119,24 @@ The following methods operate on the selected family’s state and data.
 
 - [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L4929)
 
-  Send a multicast mDNS query on the given socket for the given service names. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries. Each additional service name query consists of a triplet - a record type (mdns_record_type_t), a name string pointer (const char*) and a name length (size_t). The list of variable arguments should be terminated with a record type of 0. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353. Returns the used query ID, or <0 if error.
+  Send a multicast mDNS query on the given socket for the given service names. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries.
 
   **Call shape [`mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L4929):**
 
   ```lm2
   net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Send a multicast mDNS query on the given socket for the given service names. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries.
+
+  Each additional service name query consists of a triplet - a record type (mdns_record_type_t), a name string pointer (const char*) and a name length (size_t). The list of variable arguments should be terminated with a record type of 0. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353.
+
+  Returns the used query ID, or <0 if error.
+
+  </details>
 
   **Implementation in header:** [mdns.h:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1074)
 
@@ -264,6 +275,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse a PTR record, returns the name in the record
+
+  </details>
 
   **Implementation in header:** [mdns.h:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1504)
 
@@ -586,6 +604,17 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open and setup a IPv4 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass
+  in the appropriate socket address in saddr, otherwise pass a null pointer for INADDR_ANY. To
+  send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a
+  random user level ephemeral port. To run discovery service listening for incoming discoveries
+  and queries, you must set MDNS_PORT as port.
+
+  </details>
 
   **Implementation in header:** [mdns.h:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-387)
 

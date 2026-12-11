@@ -108,6 +108,13 @@ The following methods operate on the selected family’s state and data.
   net\lwip\udp_bind(input_pcb input_ipaddr input_port)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: udp_disconnect()
+
+  </details>
+
   **C implementation:** [udp.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-935)
 
   Source: [udp.c:914](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L914) · [udp.h:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L122)
@@ -129,6 +136,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\lwip\udp_connect(input_pcb input_ipaddr input_port)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: udp_disconnect()
+
+  </details>
 
   **C implementation:** [udp.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1078)
 
@@ -195,6 +209,18 @@ The following methods operate on the selected family’s state and data.
   net\lwip\udp_input(input_p input_inp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Process an incoming UDP datagram.
+
+  Given an incoming UDP datagram (as a chain of pbufs) this function
+  finds a corresponding UDP PCB and hands over the pbuf to the pcbs
+  recv function. If no pcb is found or the datagram is incorrect, the
+  pbuf is freed.
+
+  </details>
+
   **C implementation:** [udp.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-194)
 
   Source: [udp.c:181](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L181) · [udp.h:162](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L162)
@@ -227,6 +253,13 @@ The following methods operate on the selected family’s state and data.
   net\lwip\udp_remove(input_pcb)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: udp_new()
+
+  </details>
+
   **C implementation:** [udp.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1186)
 
   Source: [udp.c:1176](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1176) · [udp.h:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L121)
@@ -249,6 +282,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\lwip\udp_send(input_pcb input_p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: udp_disconnect() udp_sendto()
+
+  </details>
 
   **C implementation:** [udp.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-470)
 
@@ -284,6 +324,13 @@ The following methods operate on the selected family’s state and data.
   net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: udp_disconnect() udp_send()
+
+  </details>
+
   **C implementation:** [udp.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-523)
 
   Source: [udp.c:504](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L504) · [udp.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L136)
@@ -317,6 +364,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: udp_disconnect() udp_send()
+
+  </details>
 
   **C implementation:** [udp.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-627)
 
@@ -600,6 +654,14 @@ Creation and initialization prepare working state; reset returns it to the start
   net\lwip\altcp_tls_alloc(input_arg input_ip_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This standard allocator function creates an altcp pcb for
+  TLS over TCP
+
+  </details>
+
   **C implementation:** [altcp_alloc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-80)
 
   Source: [altcp_alloc.c:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L77) · [altcp_tls.h:139](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L139)
@@ -721,6 +783,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   The next pass skips the call. Set the flag again when the settings change.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize a context
+
+  </details>
+
   **C implementation:** [net_sockets.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-148)
 
   Source: [net_sockets.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L145) · [net_sockets.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L94)
@@ -805,6 +874,13 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the socket blocking or non-blocking
+
+  </details>
 
   **C implementation:** [net_sockets.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-425)
 
@@ -949,6 +1025,16 @@ The following methods operate on the selected family’s state and data.
   net\mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a listening socket on bind_ip:port
+
+  note: Regardless of the protocol, opens the sockets and binds it.
+  In addition, make the socket listening if protocol is TCP.
+
+  </details>
+
   **C implementation:** [net_sockets.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-203)
 
   Source: [net_sockets.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L200) · [net_sockets.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L119)
@@ -971,6 +1057,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initiate a TCP connection with host:port and the given protocol
+
+  note: Sets the socket in connected mode even with UDP.
+
+  </details>
 
   **C implementation:** [net_sockets.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-156)
 
@@ -1005,6 +1100,17 @@ The following methods operate on the selected family’s state and data.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check if data is available on the socket
+
+  note: The current implementation of this function uses
+  select() and returns an error if the file descriptor
+  is `FD_SETSIZE` or greater.
+
+  </details>
+
   **C implementation:** [net_sockets.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-451)
 
   Source: [net_sockets.c:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L447) · [net_sockets.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L161)
@@ -1026,6 +1132,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read at most 'len' characters
+
+  </details>
 
   **C implementation:** [net_sockets.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-538)
 
@@ -1051,6 +1164,22 @@ The following methods operate on the selected family’s state and data.
   net\mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read at most 'len' characters, blocking for at most 'timeout' ms
+
+  note: The current implementation of this function uses
+  select() and returns an error if the file descriptor
+  is `FD_SETSIZE` or greater.
+
+  note: This function will block (until data becomes available or
+  timeout is reached) even if the socket is set to
+  non-blocking. Handling timeouts with non-blocking reads
+  requires a different strategy.
+
+  </details>
+
   **C implementation:** [net_sockets.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-579)
 
   Source: [net_sockets.c:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L576) · [net_sockets.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L244)
@@ -1073,6 +1202,13 @@ The following methods operate on the selected family’s state and data.
   net\mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write at most 'len' characters
+
+  </details>
+
   **C implementation:** [net_sockets.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-627)
 
   Source: [net_sockets.c:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L624) · [net_sockets.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L230)
@@ -1090,6 +1226,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\mbedtls\mbedtls_net_usleep(input_usec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Real amount of time slept will not be less than
+  select()'s timeout granularity (typically, 10ms).
+
+  </details>
 
   **C implementation:** [net_sockets.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-518)
 
@@ -1157,6 +1301,17 @@ Completion operations close an exchange or release resources owned by an object.
   net\mbedtls\mbedtls_net_close(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Close the connection
+
+  note: This function frees and clears data associated with the
+  context but does not free the memory pointed to by `ctx.`
+  This memory is the responsibility of the caller.
+
+  </details>
+
   **C implementation:** [net_sockets.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-668)
 
   Source: [net_sockets.c:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L665) · [net_sockets.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L273)
@@ -1187,6 +1342,17 @@ Completion operations close an exchange or release resources owned by an object.
   ```
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `mbedtls_net_free`.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Gracefully close the connection
+
+  note: This function frees and clears data associated with the
+  context but does not free the memory pointed to by `ctx.`
+  This memory is the responsibility of the caller.
+
+  </details>
 
   **C implementation:** [net_sockets.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=en#line-682)
 

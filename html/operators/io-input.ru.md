@@ -60,6 +60,18 @@ Window — окно, в котором очищается ещё не завер
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StartTextInput
+  са: SDL_StopTextInput
+
+  </details>
+
   **Реализация C:** [SDL_video.c:5913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5913)
 
   Источник: [SDL_keyboard.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L520) · [SDL_keyboard.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L534)
@@ -85,6 +97,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   ```lm2
   io\input\sdl\GetKeyFromName(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyFromScancode
+  са: SDL_GetKeyName
+  са: SDL_GetScancodeFromName
+
+  </details>
 
   **Реализация C:** [SDL_keymap.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1163)
 
@@ -118,6 +143,23 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если у ключа нет имени, эта function возвращает пустую string ("").
+
+  Буквы будут представлены в верхнем регистре, если это применимо.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyFromName
+  са: SDL_GetKeyFromScancode
+  са: SDL_GetScancodeFromKey
+
+  </details>
+
   **Реализация C:** [SDL_keymap.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1105)
 
   Источник: [SDL_keyboard.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L322) · [SDL_keyboard.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L340)
@@ -150,6 +192,20 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyFromScancode(input_scancode input_modstate input_key_event)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вы хотите получить код ключа в том виде, в котором он будет доставлен в ключевых событиях, включая параметры, указанные в SDL_HINT_KEYCODE_OPTIONS, вам следует передать `key_event` как true. В противном случае эта function просто транслирует скан-код на основе заданного состояния модификатора.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyName
+  са: SDL_GetScancodeFromKey
+
+  </details>
+
   **Реализация C:** [SDL_keyboard.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-491)
 
   Источник: [SDL_keyboard.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L216) · [SDL_keyboard.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L238)
@@ -169,6 +225,15 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   ```lm2
   io\input\sdl\GetKeyboardFocus()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_keyboard.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-327)
 
@@ -190,6 +255,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyboardNameForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает "", если у клавиатуры нет имени.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyboards
+
+  </details>
+
   **Реализация C:** [SDL_keyboard.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-201)
 
   Источник: [SDL_keyboard.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L100) · [SDL_keyboard.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L115)
@@ -209,6 +287,30 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   ```lm2
   io\input\sdl\GetKeyboardState(input_numkeys)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенный pointer является pointer на внутренний array SDL. Он будет действителен в течение всего времени существования приложения и не должен освобождаться вызывающей стороной.
+
+  Элемент array со значением true означает, что клавиша нажата, а значение false означает, что это не так. index в этом array получаются с использованием значений SDL_Scancode.
+
+  Используйте SDL_PumpEvents() для обновления array состояний.
+
+  Эта function дает вам текущее состояние после обработки всех событий, поэтому, если клавиша или кнопка была нажата и отпущена до обработки событий, то нажатое состояние никогда не будет отображаться в вызовах SDL_GetKeyboardState().
+
+  Примечание. Эта function не учитывает, была ли нажата клавиша Shift или нет.
+
+  Обратите внимание, что эта function называется "thread safe,", поскольку вызов ее из двух thread одновременно вернет один и тот же array и что он не будет перераспределен или освобожден без предупреждения, поскольку по мере поступления новых событий содержимое этого array может измениться без предупреждения или какой-либо синхронизации thread. Для приложений, которым необходима точность, лучше использовать ключевые события в queue событий SDL.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PumpEvents
+  са: SDL_ResetKeyboard
+
+  </details>
 
   **Реализация C:** [SDL_keyboard.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-935)
 
@@ -230,6 +332,20 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetKeyboards(input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что это будет включать в себя любое устройство или виртуальный драйвер, который включает в себя функции клавиатуры, включая некоторые мыши, переключатели KVM, кнопки питания материнской платы и т. д. Вам следует дождаться ввода данных от устройства, прежде чем считать его активно используемым.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyboardNameForID
+  са: SDL_HasKeyboard
+
+  </details>
+
   **Реализация C:** [SDL_keyboard.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-177)
 
   Источник: [SDL_keyboard.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L77) · [SDL_keyboard.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L98)
@@ -249,6 +365,20 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   ```lm2
   io\input\sdl\GetScancodeFromKey(input_key input_modstate)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что может быть несколько состояний скан-кода + модификатора, которые могут генерировать этот код ключа, при этом будет возвращено первое найденное.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyFromScancode
+  са: SDL_GetScancodeName
+
+  </details>
 
   **Реализация C:** [SDL_keyboard.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-521)
 
@@ -270,6 +400,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetScancodeFromName(input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyFromName
+  са: SDL_GetScancodeFromKey
+  са: SDL_GetScancodeName
+
+  </details>
+
   **Реализация C:** [SDL_keymap.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1083)
 
   Источник: [SDL_keyboard.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L305) · [SDL_keyboard.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L320)
@@ -290,6 +433,21 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\GetScancodeName(input_scancode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Внимание**. Возвращаемое имя по своей конструкции нестабильно на разных платформах. имя `SDL_SCANCODE_LGUI` — "Left GUI" в Linux, но «Левая Windows» в Microsoft Windows, а некоторые скан-коды, такие как `SDL_SCANCODE_NONUSBACKSLASH`, вообще не имеют никакого имени. Существуют даже сканкоды с одинаковыми именами, например. `SDL_SCANCODE_RETURN` и `SDL_SCANCODE_RETURN2` (оба называются "Return"). Поэтому эта function не подходит для создания стабильного кросс-платформенного двустороннего сопоставления между string и скан-кодами.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetScancodeFromKey
+  са: SDL_GetScancodeFromName
+  са: SDL_SetScancodeName
+
+  </details>
+
   **Реализация C:** [SDL_keymap.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1066)
 
   Источник: [SDL_keyboard.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L279) · [SDL_keyboard.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L303)
@@ -309,6 +467,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   ```lm2
   io\input\sdl\GetTextInputArea(input_window input_rect input_cursor)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает значения, ранее установленные функцией SDL_SetTextInputArea().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetTextInputArea
+
+  </details>
 
   **Реализация C:** [SDL_video.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5900)
 
@@ -344,6 +515,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyboards
+
+  </details>
+
   **Реализация C:** [SDL_keyboard.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-172)
 
   Источник: [SDL_keyboard.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L64) · [SDL_keyboard.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L75)
@@ -364,6 +546,18 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\HasScreenKeyboardSupport()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StartTextInput
+  са: SDL_ScreenKeyboardShown
+
+  </details>
+
   **Реализация C:** [SDL_video.c:5923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5923)
 
   Источник: [SDL_keyboard.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L580) · [SDL_keyboard.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L593)
@@ -381,6 +575,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   ```lm2
   io\input\sdl\ResetKeyboard()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function будет генерировать события нажатия клавиш для всех нажатых клавиш.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyboardState
+
+  </details>
 
   **Реализация C:** [SDL_keyboard.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-224)
 
@@ -402,6 +609,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\ScreenKeyboardShown(input_window)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasScreenKeyboardSupport
+
+  </details>
+
   **Реализация C:** [SDL_video.c:5931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5931)
 
   Источник: [SDL_keyboard.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L595) · [SDL_keyboard.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L607)
@@ -421,6 +639,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   ```lm2
   io\input\sdl\SetScancodeName(input_scancode input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetScancodeName
+
+  </details>
 
   **Реализация C:** [SDL_keymap.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=ru#line-1056)
 
@@ -442,6 +671,20 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\SetTextInputArea(input_window input_rect input_cursor)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Собственные method ввода могут размещать окно с предложениями слов рядом с курсором, не закрывая вводимый текст.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTextInputArea
+  са: SDL_StartTextInput
+
+  </details>
+
   **Реализация C:** [SDL_video.c:5880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5880)
 
   Источник: [SDL_keyboard.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L536) · [SDL_keyboard.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L557)
@@ -461,6 +704,26 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   ```lm2
   io\input\sdl\StartTextInput(input_window)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function позволит вводить текст (события SDL_EVENT_TEXT_INPUT и SDL_EVENT_TEXT_EDITING) в указанном окне. Пожалуйста, используйте эту function в сочетании с SDL_StopTextInput().
+
+  События ввода текста не принимаются по умолчанию.
+
+  На некоторых платформах при использовании этой function отображается экранная клавиатура и/или активируется IME, что может предотвратить передачу некоторых событий нажатия клавиш.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetTextInputArea
+  са: SDL_StartTextInputWithProperties
+  са: SDL_StopTextInput
+  са: SDL_TextInputActive
+
+  </details>
 
   **Реализация C:** [SDL_video.c:5805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5805)
 
@@ -482,6 +745,37 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\StartTextInputWithProperties(input_window input_props)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function позволит вводить текст (события SDL_EVENT_TEXT_INPUT и SDL_EVENT_TEXT_EDITING) в указанном окне. Пожалуйста, используйте эту function в сочетании с SDL_StopTextInput().
+
+  События ввода текста не принимаются по умолчанию.
+
+  На некоторых платформах при использовании этой function отображается экранная клавиатура и/или активируется IME, что может предотвратить передачу некоторых событий нажатия клавиш.
+
+  Вот поддерживаемые свойства:
+
+  - `SDL_PROP_TEXTINPUT_TYPE_NUMBER` — значение SDL_TextInputType, описывающее вводимый текст, по умолчанию — SDL_TEXTINPUT_TYPE_TEXT.
+  - `SDL_PROP_TEXTINPUT_CAPITALIZATION_NUMBER` - an. Значение SDL_Capitalization, описывающее, как текст должен быть написан с заглавной буквы, по умолчанию — SDL_CAPITALIZE_SENTENCES для обычного ввода текста, SDL_CAPITALIZE_WORDS для SDL_TEXTINPUT_TYPE_TEXT_NAME, и SDL_CAPITALIZE_NONE для address электронной почты, имен пользователей и паролей.
+  - `SDL_PROP_TEXTINPUT_AUTOCORRECT_BOOLEAN` — значение true для включения автозаполнения и автокоррекции, по умолчанию — true.
+  - `SDL_PROP_TEXTINPUT_MULTILINE_BOOLEAN` - true, если разрешено несколько строк текста. По умолчанию это значение равно true, если SDL_HINT_RETURN_KEY_HIDES_IME равно "0" или не установлено, и по умолчанию равно false, если SDL_HINT_RETURN_KEY_HIDES_IME равно "1".
+
+  На Android вы можете напрямую указать type ввода:
+
+  - `SDL_PROP_TEXTINPUT_ANDROID_INPUTTYPE_NUMBER` - используемый type ввода текста, переопределяющий другие свойства. Это задокументировано в https://developer.android.com/reference/android/text/InputType.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetTextInputArea
+  са: SDL_StartTextInput
+  са: SDL_StopTextInput
+  са: SDL_TextInputActive
+
+  </details>
+
   **Реализация C:** [SDL_video.c:5810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5810)
 
   Источник: [SDL_keyboard.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L430) · [SDL_keyboard.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L480)
@@ -502,6 +796,19 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   io\input\sdl\StopTextInput(input_window)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если SDL_StartTextInput() показывал экранную клавиатуру, эта function скроет ее.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StartTextInput
+
+  </details>
+
   **Реализация C:** [SDL_video.c:5859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5859)
 
   Источник: [SDL_keyboard.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L502) · [SDL_keyboard.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L518)
@@ -521,6 +828,17 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   ```lm2
   io\input\sdl\TextInputActive(input_window)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StartTextInput
+
+  </details>
 
   **Реализация C:** [SDL_video.c:5852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5852)
 
@@ -562,6 +880,18 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   При вызове `run` получим значение типа `SDL_Keymod`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetKeyboardState
+  са: SDL_SetModState
+
+  </details>
+
   **Реализация C:** [SDL_keyboard.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-945)
 
   Источник: [SDL_keyboard.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L181) · [SDL_keyboard.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L193)
@@ -599,6 +929,21 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратный вариант SDL_GetModState(), SDL_SetModState()  позволяет вам навязывать состояния клавиш-модификаторов вашему приложению. Просто передайте желаемые состояния модификатора в `modstate`. Это значение может представлять собой поразрядную комбинацию OR значений SDL_Keymod.
+
+  Это не меняет состояние клавиатуры, а только flag модификатора клавиши, о которых сообщает SDL.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetModState
+
+  </details>
+
   **Реализация C:** [SDL_keyboard.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=ru#line-952)
 
   Источник: [SDL_keyboard.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L195) · [SDL_keyboard.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L214)
@@ -635,6 +980,27 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\CaptureMouse(input_enabled)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Захват позволяет вашему приложению получать события мыши глобально, а не только в вашем окне. Не все видеоцели поддерживают эту function. Когда захват включен, текущее окно будет получать все события мыши, но в отличие от относительного режима курсор не изменяется и не ограничивается вашим окном.
+
+  Эта function также может запрещать ввод данных с помощью мыши в другие окна — как в вашем приложении, так и в других окнах системы — поэтому вам следует использовать эту function с осторожностью и небольшими порциями. Например, вам может потребоваться отслеживать мышь, пока пользователь что-то перетаскивает, пока пользователь не отпустит кнопку мыши. Не рекомендуется захватывать мышь в течение длительного периода времени, например, все время работы приложения. Для этого вам, вероятно, следует использовать SDL_SetWindowRelativeMouseMode() или SDL_SetWindowMouseGrab(), в зависимости от ваших целей.
+
+  Во время захвата события мыши по-прежнему сообщают координаты относительно текущего (переднего плана) окна, но эти координаты могут находиться за пределами окна (включая отрицательные значения). Захват разрешен только для окна переднего плана. Если окно теряет фокус во время захвата, захват будет отключен автоматически.
+
+  Пока захват включен, в текущем окне будет установлен flag `SDL_WINDOW_MOUSE_CAPTURE`.
+
+  Обратите внимание, что SDL попытается выполнить "auto capture" мышь, пока пользователь нажимает кнопку; это сделано для того, чтобы попытаться сделать поведение мыши более согласованным на разных платформах и справиться с распространенным случаем, когда пользователь перетаскивает мышь за пределы окна. Это означает, что если вы вызываете SDL_CaptureMouse() только для того, чтобы справиться с этой ситуацией, вам не нужно этого делать (хотя это безопасно). Если это вызывает проблемы в вашем приложении, вы можете отключить автоматический захват, установив подсказку `SDL_HINT_MOUSE_AUTO_CAPTURE` на ноль.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGlobalMouseState
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1482)
 
   Источник: [SDL_mouse.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L492) · [SDL_mouse.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L538)
@@ -654,6 +1020,18 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   ```lm2
   io\input\sdl\CursorVisible()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HideCursor
+  са: SDL_ShowCursor
+
+  </details>
 
   **Реализация C:** [SDL_mouse.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1951)
 
@@ -689,6 +1067,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetMice
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-393)
 
   Источник: [SDL_mouse.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L215) · [SDL_mouse.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L226)
@@ -708,6 +1097,18 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   ```lm2
   io\input\sdl\HideCursor()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CursorVisible
+  са: SDL_ShowCursor
+
+  </details>
 
   **Реализация C:** [SDL_mouse.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1940)
 
@@ -729,6 +1130,18 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\ShowCursor()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CursorVisible
+  са: SDL_HideCursor
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1924)
 
   Источник: [SDL_mouse.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L762) · [SDL_mouse.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L775)
@@ -749,6 +1162,23 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\WarpMouseGlobal(input_x input_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function генерирует событие движения мыши.
+
+  Сбой этой function обычно означает, что она не поддерживается платформой.
+
+  Обратите внимание, что эта function будет работать успешно, но на самом деле не будет перемещать мышь при использовании через Microsoft Remote Desktop.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_WarpMouseInWindow
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1347)
 
   Источник: [SDL_mouse.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L408) · [SDL_mouse.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L430)
@@ -766,6 +1196,21 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   ```lm2
   io\input\sdl\WarpMouseInWindow(input_window input_x input_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function генерирует событие движения мыши, если относительный режим не включен. Если относительный режим включен, вы можете принудительно использовать события мыши для деформации, установив подсказку SDL_HINT_MOUSE_RELATIVE_WARP_MOTION.
+
+  Обратите внимание, что эта function будет работать успешно, но на самом деле не будет перемещать мышь при использовании через Microsoft Remote Desktop.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_WarpMouseGlobal
+
+  </details>
 
   **Реализация C:** [SDL_mouse.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1339)
 
@@ -798,6 +1243,32 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\CreateAnimatedCursor(input_frames input_frame_count input_hot_x input_hot_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Анимированные курсоры состоят из последовательного array frame, заданных как поверхности и длительности в array структур SDL_CursorFrameInfo. Координаты горячей точки универсальны для всех frame, и все frame должны иметь одинаковые размеры.
+
+  Длительность frame указывается в миллисекундах. Длительность 0 подразумевает бесконечное время frame, и анимация остановится на этом frame. Чтобы создать однокадровую анимацию, установите продолжительность последнего frame последовательности 0.
+
+  Если этой function передаются поверхности с альтернативными представлениями, добавленными с помощью SDL_AddSurfaceAlternateImage(), поверхности будут интерпретироваться как содержимое, которое будет использоваться для масштаба отображения 100%, а альтернативные представления будут использоваться для ситуаций с высоким DPI. Например, если исходные поверхности имеют размер 32x32, то на дисплее macOS 2x или масштабе дисплея 200% в Windows будет использоваться версия изображения 64x64, если она доступна.
+
+  Если соответствующая версия изображения недоступна, ближайшее изображение большего размера будет уменьшено до соответствующего размера и использовано вместо него, если оно доступно. В противном случае ближайшее изображение меньшего размера будет увеличено и вместо него будет использовано.
+
+  Если базовая платформа не поддерживает анимированные курсоры, эта function вернется к созданию статического цветного курсора, используя первый frame последовательности.
+
+  Вызывайте функцию только из главного потока.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  са: SDL_CreateCursor
+  са: SDL_CreateColorCursor
+  са: SDL_CreateSystemCursor
+  са: SDL_DestroyCursor
+  са: SDL_SetCursor
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1631)
 
   Источник: [SDL_mouse.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L626) · [SDL_mouse.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L672)
@@ -818,6 +1289,26 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   io\input\sdl\CreateColorCursor(input_surface input_hot_x input_hot_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если этой function передается поверхность с альтернативными представлениями, добавленными с помощью SDL_AddSurfaceAlternateImage(), поверхность будет интерпретироваться как содержимое, которое будет использоваться для масштаба отображения 100%, а альтернативные представления будут использоваться для ситуаций с высоким DPI, если SDL_HINT_MOUSE_DPI_SCALE_CURSORS включен. Например, если исходная поверхность имеет размер 32x32, то на дисплее macOS 2x или масштабе дисплея 200% в Windows будет использоваться версия изображения 64x64, если она доступна.
+
+  Если соответствующая версия изображения недоступна, ближайшее изображение большего размера будет уменьшено до соответствующего размера и использовано вместо него, если оно доступно. В противном случае ближайшее изображение меньшего размера будет увеличено и вместо него будет использовано.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  са: SDL_CreateAnimatedCursor
+  са: SDL_CreateCursor
+  са: SDL_CreateSystemCursor
+  са: SDL_DestroyCursor
+  са: SDL_SetCursor
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1735)
 
   Источник: [SDL_mouse.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L590) · [SDL_mouse.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L622)
@@ -837,6 +1328,38 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   ```lm2
   io\input\sdl\CreateCursor(input_data input_mask input_w input_h input_hot_x input_hot_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `mask` должен быть в format MSB (самый значащий bit).
+
+  Ширина курсора (`w`) должна быть кратна bit 8.
+
+  Курсор создается черно-белым в соответствии со следующим:
+
+  - данные=0, mask=1: белый
+  - данные=1, mask=1: черный
+  - данные=0, mask=0: прозрачный
+  - data=1, mask=0: инвертированный цвет, если возможно, черный, если нет.
+
+  Курсоры, созданные с помощью этой function, необходимо освободить с помощью SDL_DestroyCursor().
+
+  Если вы хотите иметь цветной курсор или создать курсор на основе SDL_Surface, вам следует использовать SDL_CreateColorCursor(). Альтернативно вы можете скрыть курсор и нарисовать свой собственный в рамках рендеринга игры, но он будет привязан к частоте кадров.
+
+  Кроме того, доступен SDL_CreateSystemCursor(), который предоставляет на выбор несколько готовых системных курсоров.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateAnimatedCursor
+  са: SDL_CreateColorCursor
+  са: SDL_CreateSystemCursor
+  са: SDL_DestroyCursor
+  са: SDL_SetCursor
+
+  </details>
 
   **Реализация C:** [SDL_mouse.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1509)
 
@@ -869,6 +1392,17 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroyCursor
+
+  </details>
 
   **Реализация C:** [SDL_mouse.c:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1781)
 
@@ -907,6 +1441,23 @@ Cursor — созданный SDL-курсор, память которого о
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `DestroyCursor`.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используйте эту function, чтобы освободить ресурсы курсора, созданные с помощью SDL_CreateCursor(),
+  SDL_CreateColorCursor()  или SDL_CreateSystemCursor().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateAnimatedCursor
+  са: SDL_CreateColorCursor
+  са: SDL_CreateCursor
+  са: SDL_CreateSystemCursor
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1885)
 
   Источник: [SDL_mouse.h:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L743) · [SDL_mouse.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L760)
@@ -939,6 +1490,19 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetCursor()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает pointer на текущий курсор, принадлежащий библиотеке. Нет необходимости освобождать курсор с помощью SDL_DestroyCursor().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetCursor
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1865)
 
   Источник: [SDL_mouse.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L712) · [SDL_mouse.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L726)
@@ -958,6 +1522,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   ```lm2
   io\input\sdl\GetDefaultCursor()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вам не обязательно вызывать SDL_DestroyCursor() для return value, но это безопасно.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_mouse.c:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1875)
 
@@ -979,6 +1554,27 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetGlobalMouseState(input_x input_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function немедленно запрашивает у платформы самое последнее асинхронное состояние, что обходится дороже, чем получение кэшированного состояния SDL с помощью SDL_GetMouseState().
+
+  Передача pointer, отличных от NULL, в `x` или `y` приведет к записи пункта назначения с соответствующими координатами x или y относительно рабочего стола.
+
+  В относительном режиме положение курсора платформы обычно противоречит положению курсора SDL, рассчитанному вручную с помощью SDL_GetMouseState() и SDL_GetWindowPosition.
+
+  Эта function может быть полезна, если вам нужно отслеживать мышь за пределами определенного окна, а SDL_CaptureMouse() не соответствует вашим потребностям. Например, это может быть полезно, если вам нужно отслеживать мышь во время перетаскивания окна, где координаты относительно окна могут не всегда синхронизироваться.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CaptureMouse
+  са: SDL_GetMouseState
+  са: SDL_GetGlobalMouseState
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1228)
 
   Источник: [SDL_mouse.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L312) · [SDL_mouse.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L347)
@@ -998,6 +1594,21 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   ```lm2
   io\input\sdl\GetMice(input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что сюда входят любые устройства или виртуальные драйверы, поддерживающие функции мыши, включая некоторые игровые контроллеры, переключатели KVM и т. д.
+  Вам следует дождаться ввода данных от устройства, прежде чем считать его активно используемым.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetMouseNameForID
+  са: SDL_HasMouse
+
+  </details>
 
   **Реализация C:** [SDL_mouse.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-398)
 
@@ -1019,6 +1630,15 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetMouseFocus()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-543)
 
   Источник: [SDL_mouse.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L268) · [SDL_mouse.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L277)
@@ -1039,6 +1659,26 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   io\input\sdl\GetMouseState(input_x input_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает кэшированное синхронное состояние в том виде, в котором SDL понимает его из последней перекачки queue событий.
+
+  Чтобы запросить у платформы немедленное асинхронное состояние, используйте SDL_GetGlobalMouseState.
+
+  Передача pointer, отличных от NULL, в `x` или `y` запишет пункт назначения с соответствующими координатами x или y относительно сфокусированного окна.
+
+  В относительном режиме положение курсора SDL обычно противоречит положению курсора платформы, рассчитанному вручную с помощью SDL_GetGlobalMouseState() и SDL_GetWindowPosition.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGlobalMouseState
+  са: SDL_GetRelativeMouseState
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1200)
 
   Источник: [SDL_mouse.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L279) · [SDL_mouse.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L310)
@@ -1058,6 +1698,26 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   ```lm2
   io\input\sdl\GetRelativeMouseState(input_x input_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает кэшированное синхронное состояние в том виде, в котором SDL понимает его из последней перекачки queue событий.
+
+  Чтобы запросить у платформы немедленное асинхронное состояние, используйте SDL_GetGlobalMouseState.
+
+  Передача pointer, отличных от NULL, в `x` или `y` запишет пункт назначения с соответствующими дельтами x или y, накопленными с момента последнего вызова этой function (или с момента инициализации события).
+
+  Эта function полезна для снижения накладных расходов за счет обработки относительных входных данных мыши за один проход для каждого frame, а не индивидуально для каждого события, за счет потери порядка между событиями внутри frame (например, быстрое нажатие и отпускание кнопки в одном и том же frame).
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetMouseState
+  са: SDL_GetGlobalMouseState
+
+  </details>
 
   **Реализация C:** [SDL_mouse.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1213)
 
@@ -1092,6 +1752,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetWindowRelativeMouseMode
+
+  </details>
 
   **Реализация C:** [SDL_video.c:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-4165)
 
@@ -1130,6 +1801,19 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает "", если у мыши нет имени.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetMice
+
+  </details>
 
   **Реализация C:** [SDL_mouse.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-422)
 
@@ -1171,6 +1855,15 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenHapticFromMouse
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-281)
 
   Источник: [SDL_haptic.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1056) · [SDL_haptic.h:1065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1065)
@@ -1190,6 +1883,16 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   ```lm2
   io\input\sdl\OpenHapticFromMouse()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseHaptic
+  са: SDL_IsMouseHaptic
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-289)
 
@@ -1235,6 +1938,21 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает текущий активный курсор на указанный. Если курсор в данный момент виден, изменение будет немедленно отображено на дисплее. SDL_SetCursor(NULL)  можно использовать для принудительной перерисовки курсора, если это необходимо по какой-либо причине.
+
+  SDL_SetCursor(NULL)  можно использовать для принудительной перерисовки курсора, если это необходимо по какой-либо причине.  Это используется при настройке видеорежима и когда окно SDL получает фокус мыши.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetCursor
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1829)
 
   Источник: [SDL_mouse.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_mouse.c#L1825) · [SDL_mouse.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L692)
@@ -1255,6 +1973,18 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   io\input\sdl\SetRelativeMouseTransform(input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это отменяет относительный системный масштаб и подсказки относительной шкалы скорости.
+  Должен вызываться до включения относительного режима мыши, в противном случае происходит сбой.
+
+  Вызывайте функцию только из главного потока.
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
+
   **Реализация C:** [SDL_mouse.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=ru#line-1189)
 
   Источник: [SDL_mouse.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L432) · [SDL_mouse.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L448)
@@ -1274,6 +2004,23 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   ```lm2
   io\input\sdl\SetWindowRelativeMouseMode(input_window input_enabled)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пока окно имеет фокус и включен относительный режим мыши, курсор скрыт, положение мыши ограничено окном, и SDL будет сообщать о непрерывном относительном движении мыши, даже если мышь находится на краю окна.
+
+  Если вы хотите сохранить фиксированное положение мыши в относительном режиме, вы можете использовать SDL_SetWindowMouseRect(). Если вы хотите, чтобы курсор находился в определенном месте после завершения относительного режима, вам следует использовать SDL_WarpMouseInWindow() перед отключением относительного режима.
+
+  Эта function сбрасывает все ожидающие движения мыши для этого окна.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetWindowRelativeMouseMode
+
+  </details>
 
   **Реализация C:** [SDL_video.c:4134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-4134)
 
@@ -1310,6 +2057,41 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\AddGamepadMapping(input_mapping)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  string сопоставления имеет format "GUID,name,mapping", где GUID — строковое значение из SDL_GUIDToString(), name — удобочитаемая string для устройства, а сопоставления — это сопоставления геймпада и джойстика. В Windows существует зарезервированный GUID или "xinput", который охватывает все устройства XInput. format отображения для джойстика:
+
+  - `bX`: кнопка джойстика, index X
+  - `hX.Y`: шляпа X со значением Y.
+  - `aX`: ось X джойстика.
+
+  Кнопки можно использовать как оси геймпада и наоборот.
+
+  Если устройство с этим GUID уже подключено, SDL сгенерирует событие SDL_EVENT_GAMEPAD_ADDED.
+
+  Эта string показывает пример допустимого сопоставления геймпада:
+
+  ```c
+  "341a3608000000000000504944564944,Afterglow PS3 Controller,a:b1,b:b2,y:b3,x:b0,start:b9,guide:b12,back:b8,dpup:h0.1,dpleft:h0.8,dpdown:h0.4,dpright:h0.2,leftshoulder:b4,rightshoulder:b5,leftstick:b10,rightstick:b11,leftx:a0,lefty:a1,rightx:a2,righty:a3,lefttrigger:b6,righttrigger:b7"
+  ```
+
+  Добавить или обновить запись в базе данных сопоставлений
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddGamepadMappingsFromFile
+  са: SDL_AddGamepadMappingsFromIO
+  са: SDL_GetGamepadMapping
+  са: SDL_GetGamepadMappingForGUID
+  са: SDL_HINT_GAMECONTROLLERCONFIG
+  са: SDL_HINT_GAMECONTROLLERCONFIG_FILE
+  са: SDL_EVENT_GAMEPAD_ADDED
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2727)
 
   Источник: [SDL_gamepad.c:2724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2724) · [SDL_gamepad.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L306)
@@ -1329,6 +2111,31 @@ Joystick предоставляет оси и кнопки устройства;
   ```lm2
   io\input\sdl\AddGamepadMappingsFromFile(input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При необходимости вы можете вызвать эту function несколько раз, чтобы загрузить разные файлы базы данных.
+
+  Если для уже известного геймпада GUID загружается новое сопоставление, более поздняя версия перезапишет загруженную в данный момент.
+
+  Любые новые сопоставления для уже подключенных контроллеров будут генерировать события SDL_EVENT_GAMEPAD_ADDED.
+
+  Сопоставления, не принадлежащие текущей платформе или для которых не указано field платформы, будут игнорироваться (т. е. сопоставления для Linux будут игнорироваться в Windows и т. д.).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddGamepadMapping
+  са: SDL_AddGamepadMappingsFromIO
+  са: SDL_GetGamepadMapping
+  са: SDL_GetGamepadMappingForGUID
+  са: SDL_HINT_GAMECONTROLLERCONFIG
+  са: SDL_HINT_GAMECONTROLLERCONFIG_FILE
+  са: SDL_EVENT_GAMEPAD_ADDED
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2461)
 
@@ -1350,6 +2157,35 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\AddGamepadMappingsFromIO(input_src input_closeio)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При необходимости вы можете вызвать эту function несколько раз, чтобы загрузить разные файлы базы данных.
+
+  Если новое сопоставление загружается для уже известного геймпада GUID, более поздняя версия перезапишет загруженную в данный момент.
+
+  Любые новые сопоставления для уже подключенных контроллеров будут генерировать события SDL_EVENT_GAMEPAD_ADDED.
+
+  Сопоставления, не принадлежащие текущей платформе или для которых не указано field платформы, будут игнорироваться (т. е. сопоставления для Linux будут игнорироваться в Windows и т. д.).
+
+  Эта function полностью загрузит текстовую базу данных в memory перед ее обработкой, поэтому примите это во внимание, если вы находитесь в среде с ограниченной memory.
+
+  Добавить или обновить запись в базе данных сопоставлений
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddGamepadMapping
+  са: SDL_AddGamepadMappingsFromFile
+  са: SDL_GetGamepadMapping
+  са: SDL_GetGamepadMappingForGUID
+  са: SDL_HINT_GAMECONTROLLERCONFIG
+  са: SDL_HINT_GAMECONTROLLERCONFIG_FILE
+  са: SDL_EVENT_GAMEPAD_ADDED
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2409)
 
   Источник: [SDL_gamepad.c:2406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2406) · [SDL_gamepad.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L349)
@@ -1369,6 +2205,17 @@ Joystick предоставляет оси и кнопки устройства;
   ```lm2
   io\input\sdl\GetGamepadBindings(input_gamepad input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите binding слоя джойстика SDL для этого геймпада.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4229)
 
@@ -1390,6 +2237,24 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\GetGamepadMapping(input_gamepad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробности о сопоставлениях обсуждаются с помощью SDL_AddGamepadMapping().
+
+  Получить string сопоставления для этого устройства.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddGamepadMapping
+  са: SDL_GetGamepadMappingForID
+  са: SDL_GetGamepadMappingForGUID
+  са: SDL_SetGamepadMapping
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2896)
 
   Источник: [SDL_gamepad.c:2893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2893) · [SDL_gamepad.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L470)
@@ -1409,6 +2274,20 @@ Joystick предоставляет оси и кнопки устройства;
   ```lm2
   io\input\sdl\GetGamepadMappingForGUID(input_guid)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите string сопоставления для этого GUID.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickGUIDForID
+  са: SDL_GetJoystickGUID
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:2874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2874)
 
@@ -1430,6 +2309,20 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\GetGamepadMappingForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepads
+  са: SDL_GetGamepadMapping
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3186)
 
   Источник: [SDL_gamepad.h:722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L722) · [SDL_gamepad.h:738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L738)
@@ -1450,6 +2343,15 @@ Joystick предоставляет оси и кнопки устройства;
   io\input\sdl\GetGamepadMappings(input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2795)
 
   Источник: [SDL_gamepad.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L437) · [SDL_gamepad.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L451)
@@ -1469,6 +2371,17 @@ Joystick предоставляет оси и кнопки устройства;
   ```lm2
   io\input\sdl\ReloadGamepadMappings()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет генерировать события геймпада по мере необходимости, если сопоставления устройств изменятся.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2470)
 
@@ -1504,6 +2417,22 @@ Joystick предоставляет оси и кнопки устройства;
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробности о сопоставлениях обсуждаются с помощью SDL_AddGamepadMapping().
+
+  Установите string сопоставления для этого устройства
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddGamepadMapping
+  са: SDL_GetGamepadMapping
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-2914)
 
   Источник: [SDL_gamepad.c:2911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2911) · [SDL_gamepad.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L491)
@@ -1536,6 +2465,29 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\AttachVirtualJoystick(input_desc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложения могут создавать виртуальные джойстики, которые существуют без непосредственной аппаратной поддержки и имеют программные входы. После подключения виртуальный джойстик выглядит как любой другой джойстик, к которому имеет доступ SDL. Их можно использовать для того, чтобы другие предметы выглядели как джойстики, или для обеспечения предварительно записанного ввода и т. д.
+
+  После подключения приложение может отправлять входные данные джойстика на новый виртуальный джойстик с помощью SDL_SetJoystickVirtualAxis() и т. д.
+
+  Когда виртуальный джойстик больше не нужен, его можно удалить, вызвав SDL_DetachVirtualJoystick().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DetachVirtualJoystick
+  са: SDL_SetJoystickVirtualAxis
+  са: SDL_SetJoystickVirtualButton
+  са: SDL_SetJoystickVirtualBall
+  са: SDL_SetJoystickVirtualHat
+  са: SDL_SetJoystickVirtualTouchpad
+  са: SDL_SetJoystickVirtualSensorData
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1478)
 
   Источник: [SDL_joystick.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L508) · [SDL_joystick.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L539)
@@ -1555,6 +2507,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   ```lm2
   io\input\sdl\DetachVirtualJoystick(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AttachVirtualJoystick
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1493)
 
@@ -1578,6 +2541,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\GamepadConnected(input_gamepad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возврат, если рассматриваемый геймпад в настоящее время подключен к системе,
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4159)
 
   Источник: [SDL_gamepad.c:4155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4155) · [SDL_gamepad.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1056)
@@ -1597,6 +2571,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   ```lm2
   io\input\sdl\GamepadEventsEnabled()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если события геймпада отключены, вы должны самостоятельно вызвать SDL_UpdateGamepads() и проверить состояние геймпада, когда вам нужна информация о геймпаде.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetGamepadEventsEnabled
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4485)
 
@@ -1632,6 +2619,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepads
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3055)
 
   Источник: [SDL_gamepad.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L511) · [SDL_gamepad.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L522)
@@ -1651,6 +2649,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   ```lm2
   io\input\sdl\HasJoystick()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoysticks
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-923)
 
@@ -1672,6 +2681,20 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\IsGamepad(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращайте true, если джойстик по этому index устройства является поддерживаемым геймпадом.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoysticks
+  са: SDL_OpenGamepad
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3228)
 
   Источник: [SDL_gamepad.c:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3225) · [SDL_gamepad.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L542)
@@ -1691,6 +2714,15 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   ```lm2
   io\input\sdl\IsJoystickVirtual(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1507)
 
@@ -1714,6 +2746,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\JoystickConnected(input_joystick)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возврат, если соответствующий джойстик в настоящее время подключен к системе,
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1872)
 
   Источник: [SDL_joystick.c:1868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1868) · [SDL_joystick.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L974)
@@ -1734,6 +2777,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\JoystickEventsEnabled()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если события джойстика отключены, вы должны самостоятельно вызвать SDL_UpdateJoysticks() и проверить состояние джойстика, когда вам нужна информация о джойстике.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetJoystickEventsEnabled
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:2846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2846)
 
   Источник: [SDL_joystick.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1099) · [SDL_joystick.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1114)
@@ -1751,6 +2807,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   ```lm2
   io\input\sdl\LockJoysticks()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function джойстика SDL являются thread-safe, однако вы можете заблокировать джойстики во время обработки, чтобы гарантировать, что список джойстиков не изменится и события джойстика и геймпада не будут доставлены.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-657)
 
@@ -1770,6 +2837,15 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\UnlockJoysticks()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: этот вызов следует вызывать из того же thread, который вызывал SDL_LockJoysticks().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-666)
 
   Источник: [SDL_joystick.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L191) · [SDL_joystick.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L199)
@@ -1788,6 +2864,19 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   io\input\sdl\UpdateGamepads()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вызывается автоматически event loop, если события включены. При таких обстоятельствах нет необходимости вызывать эту function.
+
+  Вручную качать обновления геймпада.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3408)
 
   Источник: [SDL_gamepad.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3405) · [SDL_gamepad.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1141)
@@ -1805,6 +2894,17 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   ```lm2
   io\input\sdl\UpdateJoysticks()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это автоматически вызывается event loop, если включены какие-либо события джойстика.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:2741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2741)
 
@@ -1843,6 +2943,17 @@ Gamepad или joystick — открытое устройство, которо�
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `CloseGamepad`.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenGamepad
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4303)
 
   Источник: [SDL_gamepad.h:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1605) · [SDL_gamepad.h:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1617)
@@ -1860,6 +2971,19 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\CloseJoystick(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закройте джойстик, ранее открытый с помощью SDL_OpenJoystick().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenJoystick
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2178)
 
@@ -1892,6 +3016,22 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GamepadHasAxis(input_gamepad input_axis)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это просто сообщает, определило ли отображение геймпада эту ось, поскольку это вся информация, которую SDL имеет о физическом устройстве.
+
+  Возвращает, имеет ли геймпад заданную ось
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GamepadHasButton
+  са: SDL_GetGamepadAxis
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3417)
 
   Источник: [SDL_gamepad.c:3414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3414) · [SDL_gamepad.h:1230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1230)
@@ -1911,6 +3051,17 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(input_gamepad input_axis)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadAppleSFSymbolsNameForButton
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4535)
 
@@ -1932,6 +3083,28 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadAxis(input_gamepad input_axis)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  index осей начинаются с index 0.
+
+  Для джойстиков состояние представляет собой значение в диапазоне от -32768 (вверх/влево) до 32767 (вниз/вправо).
+
+  Триггеры варьируются от 0 при отпускании до 32767 при полном нажатии и никогда не возвращают отрицательное значение. Обратите внимание, что это отличается от значения, сообщаемого функцией SDL_GetJoystickAxis() нижнего уровня, которая обычно использует полный диапазон.
+
+  Обратите внимание, что для недопустимых геймпадов или осей будет возвращен 0. Ноль также является допустимым значением при нормальной работе; обычно это означает центрированную ось.
+
+  Получите текущее состояние элемента управления осью на геймпаде.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GamepadHasAxis
+  са: SDL_GetGamepadButton
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3443)
 
   Источник: [SDL_gamepad.c:3440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3440) · [SDL_gamepad.h:1249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1249)
@@ -1951,6 +3124,24 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\GetGamepadAxisFromString(input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вызывается внутренне для преобразования string сопоставления SDL_Gamepad для базового джойстика в согласованное сопоставление SDL_Gamepad.
+  Обычно вам не нужно вызывать эту function, если вы не анализируете сопоставления SDL_Gamepad в своем собственном коде.
+
+  Особо обратите внимание, что "righttrigger" и "lefttrigger" соответствуют `SDL_GAMEPAD_AXIS_RIGHT_TRIGGER` и `SDL_GAMEPAD_AXIS_LEFT_TRIGGER` соответственно.
+
+  преобразовать string в ее эквивалент перечисления
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadStringForAxis
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:1546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1546)
 
@@ -1972,6 +3163,19 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadStringForAxis(input_axis)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  преобразовать перечисление в его строковый эквивалент
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadAxisFromString
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1569)
 
   Источник: [SDL_gamepad.c:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1566) · [SDL_gamepad.h:1214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1214)
@@ -1991,6 +3195,23 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\GetJoystickAxis(input_joystick input_axis)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL не дает никаких обещаний относительно того, к какой части джойстика относится та или иная ось. В вашей игре должна быть какая-то конфигурация UI, чтобы пользователи могли указать, к чему должна быть привязана каждая ось. С другой стороны, игровой контроллер API более высокого уровня SDL прилагает большие усилия, чтобы применить порядок к этому интерфейсу более низкого уровня, поэтому вы знаете, что конкретная ось — это "left thumb stick," и т. д.
+
+  Значение, возвращаемое функцией SDL_GetJoystickAxis(), представляет собой integer со знаком (от -32768 до 32767), представляющее текущую позицию оси. Возможно, потребуется установить определенные допуски на эти значения для учета джиттера.
+
+  Получить текущее состояние управления осью на джойстике
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumJoystickAxes
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1747)
 
@@ -2012,6 +3233,21 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetJoystickAxisInitialState(input_joystick input_axis input_state)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Состояние представляет собой значение в диапазоне от -32768 до 32767.
+
+  index осей начинаются с index 0.
+
+  Получить исходное состояние управления осью на джойстике
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1770)
 
   Источник: [SDL_joystick.c:1767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1767) · [SDL_joystick.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1154)
@@ -2031,6 +3267,23 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\GetJoystickBall(input_joystick input_ball input_dx input_dy)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Трекболы могут возвращать только относительное движение с момента последнего вызова SDL_GetJoystickBall(). Эти дельты движения помещаются в `dx` и `dy`.
+
+  Большинство джойстиков не имеют трекболов.
+
+  Получите изменение оси шара с момента последнего опроса
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumJoystickBalls
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1819)
 
@@ -2052,6 +3305,21 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetJoystickHat(input_joystick input_hat)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращаемое значение будет одним из значений `SDL_HAT_*`.
+
+  Получить текущее состояние шапки на джойстике
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumJoystickHats
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1796)
 
   Источник: [SDL_joystick.c:1793](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1793) · [SDL_joystick.h:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1195)
@@ -2071,6 +3339,26 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\GetNumJoystickBalls(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  С трекболами-джойстиками связаны только события относительного движения, и их состояние невозможно опросить.
+
+  Большинство джойстиков не имеют трекболов.
+
+  Получить количество трекболов на джойстике
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickBall
+  са: SDL_GetNumJoystickAxes
+  са: SDL_GetNumJoystickButtons
+  са: SDL_GetNumJoystickHats
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1711)
 
@@ -2104,6 +3392,22 @@ Gamepad или joystick — открытое устройство, которо�
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите количество шляп на джойстике
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickHat
+  са: SDL_GetNumJoystickAxes
+  са: SDL_GetNumJoystickBalls
+  са: SDL_GetNumJoystickButtons
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1693)
 
   Источник: [SDL_joystick.c:1690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1690) · [SDL_joystick.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1045)
@@ -2123,6 +3427,26 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\SetJoystickVirtualAxis(input_joystick input_axis input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что установленные здесь значения не будут применяться до следующего вызова SDL_UpdateJoysticks, который можно вызвать либо напрямую, либо косвенно через различные другие API-интерфейсы SDL, включая, помимо прочего, следующие: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  . Обратите внимание, что при отправке осей триггера вы должны масштабировать значение до полного диапазона Sint16. Например, неактивный триггер будет иметь значение `SDL_JOYSTICK_AXIS_MIN`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualButton
+  са: SDL_SetJoystickVirtualBall
+  са: SDL_SetJoystickVirtualHat
+  са: SDL_SetJoystickVirtualTouchpad
+  са: SDL_SetJoystickVirtualSensorData
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1528)
 
@@ -2144,6 +3468,24 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\SetJoystickVirtualBall(input_joystick input_ball input_xrel input_yrel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что установленные здесь значения не будут применены до следующего вызова SDL_UpdateJoysticks, который можно вызвать либо напрямую, либо косвенно через различные другие API-интерфейсы SDL, включая, помимо прочего, следующие: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  са: SDL_SetJoystickVirtualButton
+  са: SDL_SetJoystickVirtualHat
+  са: SDL_SetJoystickVirtualTouchpad
+  са: SDL_SetJoystickVirtualSensorData
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1548)
 
   Источник: [SDL_joystick.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L600) · [SDL_joystick.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L626)
@@ -2163,6 +3505,24 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\SetJoystickVirtualHat(input_joystick input_hat input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что установленные здесь значения не будут применены до следующего вызова SDL_UpdateJoysticks, который можно вызвать либо напрямую, либо косвенно через различные другие API-интерфейсы SDL, включая, помимо прочего, следующие: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  са: SDL_SetJoystickVirtualButton
+  са: SDL_SetJoystickVirtualBall
+  са: SDL_SetJoystickVirtualTouchpad
+  са: SDL_SetJoystickVirtualSensorData
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1588)
 
@@ -2194,6 +3554,21 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GamepadHasButton(input_gamepad input_button)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это просто сообщает, определило ли сопоставление геймпада эту кнопку, поскольку это вся информация, которую SDL имеет о физическом устройстве.
+
+  Возвращает, есть ли на геймпаде данная кнопка
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GamepadHasAxis
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3512)
 
   Источник: [SDL_gamepad.c:3509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3509) · [SDL_gamepad.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1313)
@@ -2213,6 +3588,17 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(input_gamepad input_button)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadAppleSFSymbolsNameForAxis
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4518)
 
@@ -2234,6 +3620,20 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadButton(input_gamepad input_button)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить текущее состояние кнопки на геймпаде
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GamepadHasButton
+  са: SDL_GetGamepadAxis
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3538)
 
   Источник: [SDL_gamepad.c:3535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3535) · [SDL_gamepad.h:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1331)
@@ -2253,6 +3653,20 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\GetGamepadButtonFromString(input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вызывается внутренне для преобразования string сопоставления SDL_Gamepad для базового джойстика в согласованное сопоставление SDL_Gamepad.
+  Обычно вам не нужно вызывать эту function, если вы не анализируете сопоставления SDL_Gamepad в своем собственном коде.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadStringForButton
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1650)
 
@@ -2274,6 +3688,17 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadButtonLabel(input_gamepad input_button)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadButtonLabelForType
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3678)
 
   Источник: [SDL_gamepad.h:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1362) · [SDL_gamepad.h:1375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1375)
@@ -2293,6 +3718,17 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\GetGamepadButtonLabelForType(input_type input_button)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadButtonLabel
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3670)
 
@@ -2314,6 +3750,19 @@ Gamepad или joystick — открытое устройство, которо�
   io\input\sdl\GetGamepadStringForButton(input_button)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  преобразовать перечисление в его строковый эквивалент
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadButtonFromString
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:1658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1658)
 
   Источник: [SDL_gamepad.c:1655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1655) · [SDL_gamepad.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1297)
@@ -2333,6 +3782,19 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\GetJoystickButton(input_joystick input_button)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить текущее состояние кнопки на джойстике
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumJoystickButtons
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1849)
 
@@ -2366,6 +3828,22 @@ Gamepad или joystick — открытое устройство, которо�
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить количество кнопок на джойстике
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickButton
+  са: SDL_GetNumJoystickAxes
+  са: SDL_GetNumJoystickBalls
+  са: SDL_GetNumJoystickHats
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1729)
 
   Источник: [SDL_joystick.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1726) · [SDL_joystick.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1063)
@@ -2385,6 +3863,24 @@ Gamepad или joystick — открытое устройство, которо�
   ```lm2
   io\input\sdl\SetJoystickVirtualButton(input_joystick input_button input_down)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что установленные здесь значения не будут применены до следующего вызова SDL_UpdateJoysticks, который можно вызвать либо напрямую, либо косвенно через различные другие API-интерфейсы SDL, включая, помимо прочего, следующие: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  са: SDL_SetJoystickVirtualBall
+  са: SDL_SetJoystickVirtualHat
+  са: SDL_SetJoystickVirtualTouchpad
+  са: SDL_SetJoystickVirtualSensorData
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1568)
 
@@ -2419,6 +3915,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GamepadHasSensor(input_gamepad input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadSensorData
+  са: SDL_GetGamepadSensorDataRate
+  са: SDL_SetGamepadSensorEnabled
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3778)
 
   Источник: [SDL_gamepad.h:1432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1432) · [SDL_gamepad.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1447)
@@ -2438,6 +3947,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GamepadSensorEnabled(input_gamepad input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запросить, включена ли передача данных датчиков для геймпада
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetGamepadSensorEnabled
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:3880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3880)
 
@@ -2459,6 +3981,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadSensorData(input_gamepad input_type input_data input_num_values)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Количество значений и интерпретация данных зависят от датчика.
+  Подробную информацию о каждом type датчика см. в примечаниях в SDL_SensorType.
+
+  Получите текущее состояние датчика геймпада.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3932)
 
   Источник: [SDL_gamepad.c:3929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3929) · [SDL_gamepad.h:1495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1495)
@@ -2478,6 +4014,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadSensorDataRate(input_gamepad input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите скорость передачи данных датчика геймпада.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:3905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3905)
 
@@ -2499,6 +4046,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadTouchpadFinger(input_gamepad input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumGamepadTouchpadFingers
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3736)
 
   Источник: [SDL_gamepad.h:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1408) · [SDL_gamepad.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1430)
@@ -2518,6 +4076,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetNumGamepadTouchpadFingers(input_gamepad input_touchpad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите количество поддерживаемых одновременных пальцев на сенсорной панели геймпада.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadTouchpadFinger
+  са: SDL_GetNumGamepadTouchpads
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:3715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3715)
 
@@ -2551,6 +4123,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumGamepadTouchpadFingers
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3696)
 
   Источник: [SDL_gamepad.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1377) · [SDL_gamepad.h:1389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1389)
@@ -2570,6 +4153,24 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\SendJoystickVirtualSensorData(input_joystick input_type input_sensor_timestamp input_data input_num_values)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что установленные здесь значения не будут применены до следующего вызова SDL_UpdateJoysticks, который можно вызвать либо напрямую, либо косвенно через различные другие API-интерфейсы SDL, включая, помимо прочего, следующие: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  са: SDL_SetJoystickVirtualButton
+  са: SDL_SetJoystickVirtualBall
+  са: SDL_SetJoystickVirtualHat
+  са: SDL_SetJoystickVirtualTouchpad
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1628)
 
@@ -2591,6 +4192,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SetGamepadSensorEnabled(input_gamepad input_type input_enabled)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите, включена ли передача данных для датчика геймпада.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GamepadHasSensor
+  са: SDL_GamepadSensorEnabled
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3803)
 
   Источник: [SDL_gamepad.c:3800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3800) · [SDL_gamepad.h:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1449)
@@ -2610,6 +4225,24 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\SetJoystickVirtualTouchpad(input_joystick input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что установленные здесь значения не будут применены до следующего вызова SDL_UpdateJoysticks, который можно вызвать либо напрямую, либо косвенно через различные другие API-интерфейсы SDL, включая, помимо прочего, следующие: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  са: SDL_SetJoystickVirtualButton
+  са: SDL_SetJoystickVirtualBall
+  са: SDL_SetJoystickVirtualHat
+  са: SDL_SetJoystickVirtualSensorData
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1608)
 
@@ -2641,6 +4274,15 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadConnectionState(input_gamepad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4132)
 
   Источник: [SDL_gamepad.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1020) · [SDL_gamepad.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1032)
@@ -2660,6 +4302,21 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadJoystick(input_gamepad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function предоставит вам object SDL_Joystick, который позволит вам использовать function SDL_Joystick с object SDL_Gamepad. Это было бы полезно для получения положения джойстика в любой момент времени, даже если он не перемещался (перемещение его вызовет событие, которое будет иметь значение оси).
+
+  Возвращенный pointer принадлежит SDL_Gamepad. Например, вам не следует вызывать для него SDL_CloseJoystick(), поскольку это, скорее всего, приведет к сбою SDL.
+
+  Приобретите джойстик для этого геймпада
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4172)
 
@@ -2681,6 +4338,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadPowerInfo(input_gamepad input_percent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Никогда не следует воспринимать состояние батареи как абсолютную истину. Аккумуляторы (особенно неисправные) представляют собой хрупкое оборудование, и приведенные здесь значения являются наилучшими оценками, основанными на том, что сообщает это оборудование. Нередко старые батареи теряют запасенную мощность намного быстрее, чем сообщается, или полностью разряжаются, когда сообщается, что у них осталось 20 процентов и т. д.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4142)
 
   Источник: [SDL_gamepad.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1034) · [SDL_gamepad.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1054)
@@ -2700,6 +4368,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadSteamHandle(input_gamepad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает InputHandle_t для геймпада, который можно использовать с Steam Input API: https://partner.steamgames.com/doc/api/ISteamInput.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4117)
 
@@ -2733,6 +4412,18 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasGamepad
+  са: SDL_OpenGamepad
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3075)
 
   Источник: [SDL_gamepad.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L524) · [SDL_gamepad.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L540)
@@ -2752,6 +4443,15 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickConnectionState(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:3708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3708)
 
@@ -2773,6 +4473,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickPowerInfo(input_joystick input_percent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Никогда не следует воспринимать состояние батареи как абсолютную истину. Аккумуляторы (особенно неисправные) представляют собой хрупкое оборудование, и приведенные здесь значения являются наилучшими оценками, основанными на том, что сообщает это оборудование. Нередко старые батареи теряют запасенную мощность намного быстрее, чем сообщается, или полностью разряжаются, когда сообщается, что у них осталось 20 процентов и т. д.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:3723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3723)
 
   Источник: [SDL_joystick.h:1356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1356) · [SDL_joystick.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1377)
@@ -2792,6 +4503,18 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoysticks(input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasJoystick
+  са: SDL_OpenJoystick
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-942)
 
@@ -2824,6 +4547,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadFirmwareVersion(input_gamepad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если версия прошивки недоступна, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4096)
 
   Источник: [SDL_gamepad.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L977) · [SDL_gamepad.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L989)
@@ -2843,6 +4577,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadFromID(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Верните SDL_Gamepad, связанный с идентификатором instance.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4190)
 
@@ -2864,6 +4609,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadFromPlayerIndex(input_player_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает SDL_Gamepad, связанный с index игрока.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadPlayerIndex
+  са: SDL_SetGamepadPlayerIndex
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4210)
 
   Источник: [SDL_gamepad.c:4207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4207) · [SDL_gamepad.h:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L770)
@@ -2883,6 +4642,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadGUIDForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GUIDToString
+  са: SDL_GetGamepads
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3117)
 
@@ -2904,6 +4677,15 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadID(input_gamepad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3956)
 
   Источник: [SDL_gamepad.h:820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L820) · [SDL_gamepad.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L832)
@@ -2923,6 +4705,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadName(input_gamepad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadNameForID
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3981)
 
@@ -2944,6 +4737,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadNameForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadName
+  са: SDL_GetGamepads
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3096)
 
   Источник: [SDL_gamepad.h:558](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L558) · [SDL_gamepad.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L574)
@@ -2963,6 +4770,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadPath(input_gamepad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadPathForID
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4001)
 
@@ -2984,6 +4802,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadPathForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadPath
+  са: SDL_GetGamepads
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3107)
 
   Источник: [SDL_gamepad.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L576) · [SDL_gamepad.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L592)
@@ -3003,6 +4835,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadPlayerIndex(input_gamepad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для геймпадов XInput возвращается index пользователя XInput.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetGamepadPlayerIndex
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4042)
 
@@ -3024,6 +4869,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadPlayerIndexForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadPlayerIndex
+  са: SDL_GetGamepads
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3112)
 
   Источник: [SDL_gamepad.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L594) · [SDL_gamepad.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L609)
@@ -3043,6 +4902,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadProduct(input_gamepad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если продукт ID недоступен, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadProductForID
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4076)
 
@@ -3064,6 +4936,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadProductForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов. Если продукт ID недоступен, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadProduct
+  са: SDL_GetGamepads
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3127)
 
   Источник: [SDL_gamepad.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L648) · [SDL_gamepad.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L665)
@@ -3083,6 +4969,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadProductVersion(input_gamepad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если версия продукта недоступна, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadProductVersionForID
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4086)
 
@@ -3119,6 +5018,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   При вызове `run` получим значение типа `Uint16`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов. Если версия продукта недоступна, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadProductVersion
+  са: SDL_GetGamepads
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3132)
 
   Источник: [SDL_gamepad.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L667) · [SDL_gamepad.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L684)
@@ -3138,6 +5051,25 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadProperties(input_gamepad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти свойства используются совместно с базовым object джойстика.
+
+  Следующие свойства, доступные read-only, предоставляются SDL:
+
+  - `SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN`: true, если этот геймпад оснащен LED с регулируемой яркостью.
+  - `SDL_PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN`: верно, если этот геймпад оснащен LED с регулируемым цветом.
+  - `SDL_PROP_GAMEPAD_CAP_PLAYER_LED_BOOLEAN`: true, если на этом геймпаде есть игрок. LED
+  - `SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN`:  true, если на этом геймпаде есть грохот влево/вправо.
+  - `SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN`: верно, если этот геймпад имеет простой звук триггера.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3966)
 
@@ -3159,6 +5091,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadSerial(input_gamepad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает серийный номер геймпада или NULL, если он недоступен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4106)
 
   Источник: [SDL_gamepad.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L991) · [SDL_gamepad.h:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1003)
@@ -3178,6 +5121,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadStringForType(input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  преобразовать перечисление в его строковый эквивалент
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadTypeFromString
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1525)
 
@@ -3199,6 +5155,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadType(input_gamepad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadTypeForID
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4011)
 
   Источник: [SDL_gamepad.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L866) · [SDL_gamepad.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L879)
@@ -3218,6 +5185,21 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadTypeForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadType
+  са: SDL_GetGamepads
+  са: SDL_GetRealGamepadTypeForID
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3137)
 
@@ -3239,6 +5221,22 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadTypeFromString(input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вызывается внутренне для преобразования string сопоставления SDL_Gamepad для базового джойстика в согласованное сопоставление SDL_Gamepad.
+  Обычно вам не нужно вызывать эту function, если вы не анализируете сопоставления SDL_Gamepad в своем собственном коде.
+
+  преобразовать string в ее эквивалент перечисления
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadStringForType
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-1502)
 
   Источник: [SDL_gamepad.c:1499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1499) · [SDL_gamepad.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1154)
@@ -3258,6 +5256,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetGamepadVendor(input_gamepad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если поставщик ID недоступен, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadVendorForID
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4066)
 
@@ -3279,6 +5290,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetGamepadVendorForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов. Если поставщик ID недоступен, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadVendor
+  са: SDL_GetGamepads
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3122)
 
   Источник: [SDL_gamepad.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L629) · [SDL_gamepad.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L646)
@@ -3298,6 +5323,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickFirmwareVersion(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если версия прошивки недоступна, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3638)
 
@@ -3319,6 +5355,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickFromID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Верните SDL_Joystick, связанный с идентификатором instance.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1908)
 
   Источник: [SDL_joystick.c:1905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1905) · [SDL_joystick.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L397)
@@ -3338,6 +5385,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickFromPlayerIndex(input_player_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает SDL_Joystick, связанный с index игрока.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickPlayerIndex
+  са: SDL_SetJoystickPlayerIndex
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1925)
 
@@ -3359,6 +5420,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickGUID(input_joystick)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для этой function требуется открытый джойстик.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickGUIDForID
+  са: SDL_GUIDToString
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3566)
 
   Источник: [SDL_joystick.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L842) · [SDL_joystick.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L859)
@@ -3379,6 +5454,22 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickGUIDForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо джойстиков.
+
+  вернуть руководство для этого index
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickGUID
+  са: SDL_GUIDToString
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:3488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3488)
 
   Источник: [SDL_joystick.c:3487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L3487) · [SDL_joystick.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L285)
@@ -3396,6 +5487,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickGUIDInfo(input_guid input_vendor input_product input_version input_crc16)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickGUIDForID
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:2860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2860)
 
@@ -3417,6 +5519,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickID(input_joystick)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите идентификатор instance для этого открытого джойстика.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1890)
 
   Источник: [SDL_joystick.c:1887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1887) · [SDL_joystick.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L987)
@@ -3436,6 +5549,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickName(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить понятное имя этого джойстика
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickNameForID
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1965)
 
@@ -3457,6 +5583,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickNameForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо джойстиков.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickName
+  са: SDL_GetJoysticks
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1040)
 
   Источник: [SDL_joystick.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L232) · [SDL_joystick.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L248)
@@ -3476,6 +5616,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickPath(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите путь, зависящий от реализации этого джойстика.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickPathForID
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1989)
 
@@ -3497,6 +5650,22 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickPathForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо джойстиков.
+
+  Получить путь джойстика, зависящий от реализации
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickPath
+  са: SDL_GetJoysticks
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1054)
 
   Источник: [SDL_joystick.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1051) · [SDL_joystick.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L250)
@@ -3516,6 +5685,21 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickPlayerIndex(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для контроллеров XInput возвращается index пользователя XInput. Многие джойстики не смогут предоставить эту информацию.
+
+  Получите index игрока открытого джойстика или -1, если он недоступен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetJoystickPlayerIndex
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2012)
 
@@ -3537,6 +5721,22 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickPlayerIndexForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо джойстиков.
+
+  Получите index игрока джойстика или -1, если он недоступен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickPlayerIndex
+  са: SDL_GetJoysticks
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1075)
 
   Источник: [SDL_joystick.c:1072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1072) · [SDL_joystick.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L268)
@@ -3556,6 +5756,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickProduct(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если продукт ID недоступен, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickProductForID
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:3606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3606)
 
@@ -3577,6 +5790,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickProductForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо джойстиков. Если продукт ID недоступен, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickProduct
+  са: SDL_GetJoysticks
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:3524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3524)
 
   Источник: [SDL_joystick.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L322) · [SDL_joystick.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L339)
@@ -3596,6 +5823,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickProductVersion(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если версия продукта недоступна, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickProductVersionForID
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3629)
 
@@ -3617,6 +5857,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickProductVersionForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо джойстиков. Если версия продукта недоступна, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickProductVersion
+  са: SDL_GetJoysticks
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3543)
 
   Источник: [SDL_joystick.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L341) · [SDL_joystick.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L358)
@@ -3636,6 +5890,25 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickProperties(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Следующие свойства, доступные read-only, предоставляются SDL:
+
+  - `SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN`: : true, если этот джойстик оснащен LED с регулируемой яркостью.
+  - `SDL_PROP_JOYSTICK_CAP_RGB_LED_BOOLEAN`: true, если этот джойстик оснащен LED с регулируемым цветом.
+  - `SDL_PROP_JOYSTICK_CAP_PLAYER_LED_BOOLEAN`: true, если на этом джойстике есть плеер. LED
+  - `SDL_PROP_JOYSTICK_CAP_RUMBLE_BOOLEAN`:  true, если на этом джойстике есть грохот влево/вправо.
+  - `SDL_PROP_JOYSTICK_CAP_TRIGGER_RUMBLE_BOOLEAN`: верно, если этот джойстик имеет простой звук триггера.
+
+  Получить свойства, связанные с джойстиком
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1944)
 
@@ -3657,6 +5930,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickSerial(input_joystick)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает серийный номер джойстика или NULL, если он недоступен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3653)
 
   Источник: [SDL_joystick.h:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L924) · [SDL_joystick.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L937)
@@ -3676,6 +5960,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickType(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickTypeForID
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:3668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3668)
 
@@ -3697,6 +5992,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickTypeForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо джойстиков.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickType
+  са: SDL_GetJoysticks
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3552)
 
   Источник: [SDL_joystick.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L360) · [SDL_joystick.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L377)
@@ -3716,6 +6025,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetJoystickVendor(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если поставщик ID недоступен, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickVendorForID
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3583)
 
@@ -3737,6 +6059,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetJoystickVendorForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо джойстиков. Если поставщик ID недоступен, эта function возвращает 0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickVendor
+  са: SDL_GetJoysticks
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-3505)
 
   Источник: [SDL_joystick.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L303) · [SDL_joystick.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L320)
@@ -3756,6 +6092,24 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetNumJoystickAxes(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Часто джойстик на игровом контроллере будет выглядеть либо как отдельные кнопки 4, либо как шляпа POV, а не как оси, но все это зависит от устройства и платформы.
+
+  Получите количество элементов управления многомерной осью на джойстике.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickAxis
+  са: SDL_GetNumJoystickBalls
+  са: SDL_GetNumJoystickButtons
+  са: SDL_GetNumJoystickHats
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1675)
 
@@ -3777,6 +6131,17 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\GetRealGamepadType(input_gamepad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRealGamepadTypeForID
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4032)
 
   Источник: [SDL_gamepad.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L881) · [SDL_gamepad.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L894)
@@ -3796,6 +6161,21 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\GetRealGamepadTypeForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать перед открытием любых геймпадов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadTypeForID
+  са: SDL_GetGamepads
+  са: SDL_GetRealGamepadType
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3167)
 
@@ -3817,6 +6197,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SetGamepadPlayerIndex(input_gamepad input_player_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить index игрока открытого геймпада
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGamepadPlayerIndex
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4055)
 
   Источник: [SDL_gamepad.c:4052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4052) · [SDL_gamepad.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L912)
@@ -3836,6 +6229,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\SetJoystickPlayerIndex(input_joystick input_player_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить index игрока открытого джойстика
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetJoystickPlayerIndex
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2030)
 
@@ -3882,6 +6288,15 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenHapticFromJoystick
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-303)
 
   Источник: [SDL_haptic.h:1080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1080) · [SDL_haptic.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1090)
@@ -3901,6 +6316,20 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\OpenHapticFromJoystick(input_joystick)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вам все равно придется закрывать тактильное устройство отдельно. Джойстиком он не закроется.
+
+  При открытии с помощью джойстика необходимо сначала закрыть тактильное устройство, а затем закрыть джойстик. В противном случае в некоторых реализациях тактильное устройство также станет нераспределенным, и вы не сможете использовать обратную связь по принуждению на этом устройстве.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseHaptic
+  са: SDL_IsJoystickHaptic
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-324)
 
@@ -3922,6 +6351,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\RumbleGamepad(input_gamepad input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждый вызов этой function отменяет любой предыдущий эффект грохота, а вызов ее с интенсивностью 0 останавливает любой грохот.
+
+  Эта function требует, чтобы вы обработали события SDL или вызвали SDL_UpdateJoysticks() для обновления состояния грохота.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4263)
 
   Источник: [SDL_gamepad.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1514) · [SDL_gamepad.h:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1536)
@@ -3941,6 +6383,23 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\RumbleGamepadTriggers(input_gamepad input_left_rumble input_right_rumble input_duration_ms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждый вызов этой function отменяет любой предыдущий эффект грохота триггера, а вызов ее с интенсивностью 0 останавливает любой грохот.
+
+  Обратите внимание, что это урчание _triggers_, а не геймпада в целом. В настоящее время это поддерживается только на геймпадах Xbox One. Если вам нужен (более распространенный) грохот всего геймпада, используйте вместо этого SDL_RumbleGamepad().
+
+  Эта function требует от вас обработки событий SDL или вызова SDL_UpdateJoysticks() для обновления состояния грохота.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RumbleGamepad
+
+  </details>
 
   **Реализация C:** [SDL_gamepad.c:4273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4273)
 
@@ -3962,6 +6421,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\RumbleJoystick(input_joystick input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждый вызов этой function отменяет любой предыдущий эффект грохота, а вызов ее с интенсивностью 0 останавливает любой грохот.
+
+  Эта function требует, чтобы вы обработали события SDL или вызвали SDL_UpdateJoysticks() для обновления состояния грохота.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_joystick.c:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2045)
 
   Источник: [SDL_joystick.h:1238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1238) · [SDL_joystick.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1259)
@@ -3981,6 +6453,23 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\RumbleJoystickTriggers(input_joystick input_left_rumble input_right_rumble input_duration_ms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждый вызов этой function отменяет любой предыдущий эффект грохота триггера, а вызов ее с интенсивностью 0 останавливает любой грохот.
+
+  Обратите внимание, что это урчание _triggers_, а не игрового контроллера в целом. В настоящее время это поддерживается только на контроллерах Xbox One. Если вам нужен (более распространенный) грохот всего контроллера, используйте вместо этого SDL_RumbleJoystick().
+
+  Эта function требует от вас обработки событий SDL или вызова SDL_UpdateJoysticks() для обновления состояния грохота.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RumbleJoystick
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2089)
 
@@ -4002,6 +6491,15 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SendGamepadEffect(input_gamepad input_data input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4293)
 
   Источник: [SDL_gamepad.h:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1590) · [SDL_gamepad.h:1603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1603)
@@ -4021,6 +6519,15 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\SendJoystickEffect(input_joystick input_data input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:2160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2160)
 
@@ -4042,6 +6549,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   io\input\sdl\SetGamepadLED(input_gamepad input_red input_green input_blue)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примером джойстика LED является индикатор на задней панели контроллера DualShock 4 PlayStation 4.
+
+  Для геймпадов с одним цветом LED в качестве яркости LED будет использоваться максимальное из значений RGB.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4283)
 
   Источник: [SDL_gamepad.h:1568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1568) · [SDL_gamepad.h:1588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1588)
@@ -4061,6 +6581,19 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   ```lm2
   io\input\sdl\SetJoystickLED(input_joystick input_red input_green input_blue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примером джойстика LED является индикатор на задней панели контроллера DualShock 4 PlayStation 4.
+
+  Для джойстиков с одноцветным LED в качестве яркости LED будет использоваться максимальное из значений RGB.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2129)
 
@@ -4100,6 +6633,22 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Откройте геймпад для использования
+
+  Эта function возвращает идентификатор геймпада или NULL, если произошла ошибка.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseGamepad
+  са: SDL_IsGamepad
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-3326)
 
   Источник: [SDL_gamepad.c:3321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3321) · [SDL_gamepad.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L740)
@@ -4119,6 +6668,23 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
   ```lm2
   io\input\sdl\OpenJoystick(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подсистему джойстика необходимо инициализировать, прежде чем джойстик можно будет открыть для использования.
+
+  Откройте джойстик для использования — index, передаваемый в качестве argument, относится к N-му джойстику в системе.  Этот index представляет собой значение, которое будет идентифицировать этот джойстик в будущих событиях с джойстиком.
+
+  Эта function возвращает идентификатор джойстика или NULL, если произошла ошибка.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseJoystick
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-1330)
 
@@ -4157,6 +6723,20 @@ Enabled включает или выключает события gamepad либ
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если события геймпада отключены, вы должны самостоятельно вызвать SDL_UpdateGamepads() и проверить состояние геймпада, когда вам нужна информация о геймпаде.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GamepadEventsEnabled
+  са: SDL_UpdateGamepads
+
+  </details>
+
   **Реализация C:** [SDL_gamepad.c:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=ru#line-4476)
 
   Источник: [SDL_gamepad.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1092) · [SDL_gamepad.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1107)
@@ -4174,6 +6754,20 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\SetJoystickEventsEnabled(input_enabled)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если события джойстика отключены, вы должны самостоятельно вызвать SDL_UpdateJoysticks() и проверить состояние джойстика, когда вам нужна информация о джойстике.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_JoystickEventsEnabled
+  са: SDL_UpdateJoysticks
+
+  </details>
 
   **Реализация C:** [SDL_joystick.c:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=ru#line-2837)
 
@@ -4221,6 +6815,17 @@ Enabled включает или выключает события gamepad либ
 
   При вызове `run` получим значение типа `SDL_PenDeviceType`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Многие платформы не предоставляют эту информацию, поэтому приложение всегда должно быть готово к получению результата SDL_PEN_DEVICE_TYPE_UNKNOWN.
+
+  Функцию можно вызывать из любого потока.
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
+
   **Реализация C:** [SDL_pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_pen.c&lang=ru#line-231)
 
   Источник: [SDL_pen.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L175) · [SDL_pen.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L189)
@@ -4240,6 +6845,13 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\GetTouchDeviceName(input_touchID)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_touch.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-148)
 
@@ -4261,6 +6873,13 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetTouchDeviceType(input_touchID)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_touch.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-164)
 
   Источник: [SDL_touch.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L153) · [SDL_touch.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L161)
@@ -4280,6 +6899,17 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\GetTouchDevices(input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  На некоторых платформах SDL сначала видит сенсорное устройство, если оно действительно использовалось.
+  Поэтому возвращаемый список может быть пустым, хотя устройства доступны.
+  После использования всех устройств хотя бы один раз номер будет верным.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_touch.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-86)
 
@@ -4301,6 +6931,13 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetTouchFingers(input_touchID input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_touch.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=ru#line-204)
 
   Источник: [SDL_touch.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L163) · [SDL_touch.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L176)
@@ -4320,6 +6957,24 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\OpenHaptic(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  index, переданный в качестве argument, относится к N-му тактильному устройству в этой системе.
+
+  При открытии тактильного устройства его усиление будет установлено на максимум, а автоцентр отключен. Чтобы изменить эти значения, используйте SDL_SetHapticGain() и SDL_SetHapticAutocenter().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseHaptic
+  са: SDL_GetHaptics
+  са: SDL_OpenHapticFromJoystick
+  са: SDL_OpenHapticFromMouse
+  са: SDL_SetHapticAutocenter
+  са: SDL_SetHapticGain
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-190)
 
@@ -4354,6 +7009,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\CloseHaptic(input_haptic)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenHaptic
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-419)
 
   Источник: [SDL_haptic.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1114) · [SDL_haptic.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1123)
@@ -4374,6 +7038,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\CreateHapticEffect(input_haptic input_effect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroyHapticEffect
+  са: SDL_RunHapticEffect
+  са: SDL_UpdateHapticEffect
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-525)
 
   Источник: [SDL_haptic.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1201) · [SDL_haptic.h:1216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1216)
@@ -4391,6 +7066,17 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\DestroyHapticEffect(input_haptic input_effect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это остановит эффект, если он запущен. Эффекты автоматически уничтожаются при закрытии устройства.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateHapticEffect
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-653)
 
@@ -4412,6 +7098,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHapticEffectStatus(input_haptic input_effect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устройство должно поддерживать функцию SDL_HAPTIC_STATUS.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetHapticFeatures
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-676)
 
   Источник: [SDL_haptic.h:1294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1294) · [SDL_haptic.h:1308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1308)
@@ -4431,6 +7128,16 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\GetHapticFeatures(input_haptic)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HapticEffectSupported
+  са: SDL_GetMaxHapticEffects
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-497)
 
@@ -4452,6 +7159,13 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHapticFromID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-255)
 
   Источник: [SDL_haptic.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1020) · [SDL_haptic.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1029)
@@ -4471,6 +7185,13 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\GetHapticID(input_haptic)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-267)
 
@@ -4492,6 +7213,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHapticName(input_haptic)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetHapticNameForID
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-274)
 
   Источник: [SDL_haptic.h:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1042) · [SDL_haptic.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1054)
@@ -4511,6 +7241,18 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\GetHapticNameForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия любых тактильных устройств.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetHapticName
+  са: SDL_OpenHaptic
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-179)
 
@@ -4532,6 +7274,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetHaptics(input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenHaptic
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-150)
 
   Источник: [SDL_haptic.h:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L962) · [SDL_haptic.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L975)
@@ -4552,6 +7303,18 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\GetMaxHapticEffects(input_haptic)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  На некоторых платформах это поддерживается не полностью и поэтому является приблизительным. Всегда проверяйте, действительно ли созданный вами эффект был создан, и не полагайтесь исключительно на SDL_GetMaxHapticEffects().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetMaxHapticEffectsPlaying
+  са: SDL_GetHapticFeatures
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-483)
 
   Источник: [SDL_haptic.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1125) · [SDL_haptic.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1141)
@@ -4571,6 +7334,18 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\GetMaxHapticEffectsPlaying(input_haptic)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это поддерживается не на всех платформах, но всегда возвращает значение.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetMaxHapticEffects
+  са: SDL_GetHapticFeatures
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-490)
 
@@ -4605,6 +7380,15 @@ Enabled включает или выключает события gamepad либ
 
   Значения 0 и 1 означают, что осей мало. При −1 запрос завершился ошибкой и число осей неизвестно.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Количество тактильных осей может быть полезно при работе с эффектом SDL_HapticDirection.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-504)
 
   Источник: [SDL_haptic.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1173) · [SDL_haptic.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1185)
@@ -4624,6 +7408,16 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\HapticEffectSupported(input_haptic input_effect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateHapticEffect
+  са: SDL_GetHapticFeatures
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-511)
 
@@ -4645,6 +7439,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\HapticRumbleSupported(input_haptic)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_InitHapticRumble
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-809)
 
   Источник: [SDL_haptic.h:1399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1399) · [SDL_haptic.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1409)
@@ -4664,6 +7467,17 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\InitHapticRumble(input_haptic)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PlayHapticRumble
+  са: SDL_StopHapticRumble
+  са: SDL_HapticRumbleSupported
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-817)
 
@@ -4685,6 +7499,19 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PauseHaptic(input_haptic)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устройство должно поддерживать функцию `SDL_HAPTIC_PAUSE`. Вызовите SDL_ResumeHaptic(), чтобы возобновить воспроизведение.
+
+  Не изменяйте эффекты и не добавляйте новые, пока устройство находится на паузе. Это может вызвать всевозможные странные ошибки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ResumeHaptic
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-762)
 
   Источник: [SDL_haptic.h:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1351) · [SDL_haptic.h:1368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1368)
@@ -4704,6 +7531,16 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\PlayHapticRumble(input_haptic input_strength input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_InitHapticRumble
+  са: SDL_StopHapticRumble
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-853)
 
@@ -4725,6 +7562,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\ResumeHaptic(input_haptic)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызов для возобновления паузы после SDL_PauseHaptic().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PauseHaptic
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-779)
 
   Источник: [SDL_haptic.h:1370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1370) · [SDL_haptic.h:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1383)
@@ -4744,6 +7592,19 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\RunHapticEffect(input_haptic input_effect input_iterations)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтобы повторять эффект снова и снова, установите для `iterations` значение `SDL_HAPTIC_INFINITY`. (Повторяет огибающую - атаку и затухание.) Чтобы один instance эффекта длился неопределенно долго (чтобы эффект не исчезал), вместо этого установите для `length` эффекта в его structure/объединении значение `SDL_HAPTIC_INFINITY`.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetHapticEffectStatus
+  са: SDL_StopHapticEffect
+  са: SDL_StopHapticEffects
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-609)
 
@@ -4765,6 +7626,19 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\SetHapticAutocenter(input_haptic input_autocenter)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Автоцентр должен находиться между 0 и 100. Установка значения 0 отключит автоцентрирование.
+
+  Устройство должно поддерживать функцию SDL_HAPTIC_AUTOCENTER.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetHapticFeatures
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-741)
 
   Источник: [SDL_haptic.h:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1332) · [SDL_haptic.h:1349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1349)
@@ -4784,6 +7658,19 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\SetHapticGain(input_haptic input_gain)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устройство должно поддерживать функцию SDL_HAPTIC_GAIN.
+
+  Пользователь может указать максимальный коэффициент усиления, установив переменную среды `SDL_HAPTIC_GAIN_MAX`, которая должна находиться в диапазоне от 0 до 100. Все вызовы SDL_SetHapticGain() будут масштабироваться линейно, используя `SDL_HAPTIC_GAIN_MAX` как максимум.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetHapticFeatures
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-699)
 
@@ -4805,6 +7692,16 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\StopHapticEffect(input_haptic input_effect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RunHapticEffect
+  са: SDL_StopHapticEffects
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-631)
 
   Источник: [SDL_haptic.h:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1264) · [SDL_haptic.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1277)
@@ -4824,6 +7721,16 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\StopHapticEffects(input_haptic)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RunHapticEffect
+  са: SDL_StopHapticEffect
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-796)
 
@@ -4845,6 +7752,15 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\StopHapticRumble(input_haptic)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PlayHapticRumble
+
+  </details>
+
   **Реализация C:** [SDL_haptic.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-890)
 
   Источник: [SDL_haptic.h:1442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1442) · [SDL_haptic.h:1453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1453)
@@ -4864,6 +7780,18 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\UpdateHapticEffect(input_haptic input_effect input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Может использоваться динамически, хотя поведение при динамическом изменении направления может быть странным. В частности, эффект может повторно загрузиться и начать воспроизведение с самого начала. Вы также не можете изменить type при запуске SDL_UpdateHapticEffect().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateHapticEffect
+  са: SDL_RunHapticEffect
+
+  </details>
 
   **Реализация C:** [SDL_haptic.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=ru#line-576)
 
@@ -4902,6 +7830,27 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\AddEventWatch(input_filter input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `filter` будет вызываться при возникновении события, а его return value игнорируется.
+
+  **предупреждение**: будьте очень осторожны с тем, что вы делаете в function фильтра событий, поскольку она может выполняться в другом thread!
+
+  Если событие выхода генерируется сигналом (например, SIGINT), оно обойдет внутреннюю queue и будет немедленно доставлено в callback наблюдения и попадет в следующий опрос событий.
+
+  Примечание: callback вызывается для событий, опубликованных пользователем через
+  SDL_PushEvent(), но не для отключенных событий, а также для событий с помощью callback фильтра, установленного с помощью SDL_SetEventFilter(), а также для событий, опубликованных пользователем через SDL_PeepEvents().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RemoveEventWatch
+  са: SDL_SetEventFilter
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1868)
 
   Источник: [SDL_events.h:1484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1484) · [SDL_events.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1514)
@@ -4922,6 +7871,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\EventEnabled(input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetEventEnabled
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1953)
 
   Источник: [SDL_events.h:1567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1567) · [SDL_events.h:1579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1579)
@@ -4939,6 +7899,20 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\FilterEvents(input_filter input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. SDL_SetEventFilter() для получения дополнительной информации. В отличие от SDL_SetEventFilter(), эта function не меняет фильтр навсегда, она использует предоставленный фильтр только до тех пор, пока эта function не вернет свой результат.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetEventFilter
+  са: SDL_SetEventFilter
+
+  </details>
 
   **Реализация C:** [SDL_events.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1878)
 
@@ -4958,6 +7932,25 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\FlushEvent(input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это безоговорочно удалит из queue все события, соответствующие `type`. Если вам нужно удалить диапазон type событий, используйте вместо этого SDL_FlushEvents().
+
+  Также нормально просто игнорировать события, которые вас не интересуют в event loop, не вызывая эту function.
+
+  Эта function влияет только на события, находящиеся в queue в настоящий момент. Если вы хотите убедиться, что все ожидающие события OS сброшены, вы можете вызвать SDL_PumpEvents() в main thread непосредственно перед вызовом сброса.
+
+  Если у вас есть пользовательские события с пользовательскими данными, которые необходимо освободить, вам следует использовать SDL_PeepEvents() для удаления и очистки этих событий перед вызовом этой function.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_FlushEvents
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1250)
 
   Источник: [SDL_events.h:1206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1206) · [SDL_events.h:1232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1232)
@@ -4975,6 +7968,23 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\FlushEvents(input_minType input_maxType)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это безоговорочно удалит из queue любые события, находящиеся в диапазоне от `minType` до `maxType` включительно. Если вам нужно удалить один type события, используйте вместо него SDL_FlushEvent().
+
+  Также нормально просто игнорировать события, которые вас не интересуют в event loop, не вызывая эту function.
+
+  Эта function влияет только на события, находящиеся в queue в данный момент. Если вы хотите убедиться, что все ожидающие события OS сброшены, вы можете вызвать SDL_PumpEvents() в main thread непосредственно перед вызовом сброса.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_FlushEvent
+
+  </details>
 
   **Реализация C:** [SDL_events.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1255)
 
@@ -5010,6 +8020,19 @@ Enabled включает или выключает события gamepad либ
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вам нужно проверить диапазон type событий, используйте вместо этого SDL_HasEvents().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasEvents
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1224)
 
   Источник: [SDL_events.h:1167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1167) · [SDL_events.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1183)
@@ -5029,6 +8052,19 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\HasEvents(input_minType input_maxType)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вам нужно проверить один type события, используйте вместо него SDL_HasEvent().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasEvents
+
+  </details>
 
   **Реализация C:** [SDL_events.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1229)
 
@@ -5050,6 +8086,28 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PeepEvents(input_events input_numevents input_action input_minType input_maxType)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `action` может быть любым из следующих:
+
+  - `SDL_ADDEVENT`: события до `numevents` будут добавлены в конец queue событий.
+  - События `SDL_PEEKEVENT`: `numevents`  в начале queue событий в пределах указанного минимального и максимального type будут возвращены вызывающей стороне, а _not_ будет удален из queue. Если вы передадите NULL вместо `events`, то `numevents` игнорируется и будет возвращено общее количество совпадающих событий.
+  - `SDL_GETEVENT`: события до `numevents` в начале queue событий в пределах указанного минимального и максимального type будут возвращены вызывающей стороне и удалены из queue.
+
+  Возможно, вам придется вызвать SDL_PumpEvents() перед вызовом этой function.
+  В противном случае события могут быть не готовы к фильтрации при вызове SDL_PeepEvents().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  са: SDL_PumpEvents
+  са: SDL_PushEvent
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1218)
 
   Источник: [SDL_events.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1122) · [SDL_events.h:1164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1164)
@@ -5070,6 +8128,46 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PollEvent(input_event)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `event` не NULL, следующее событие удаляется из queue и сохраняется в structure SDL_Event, на которую указывает `event`.
+
+  Если `event` — это NULL, он просто возвращает true, если в queue есть событие, но не удаляет его из queue.
+
+  Поскольку эта function может неявно вызывать SDL_PumpEvents(), вы можете вызывать эту function только в thread, который инициализировал видеоподсистему.
+
+  SDL_PollEvent() — это предпочтительный способ получения системных событий, поскольку его можно выполнить из основного цикла и он не приостанавливает основной цикл во время ожидания отправки события.
+
+  Обычной практикой является полная обработка queue событий один раз в каждом frame, обычно в качестве первого шага перед обновлением состояния игры:
+
+  ```c
+  while (game_is_still_running) {
+  SDL_Event event;
+  while (SDL_PollEvent(&event)) {  // poll until all events are handled!
+  // decide what to do with this event.
+  }
+
+  // update game state, draw the current frame
+  }
+  ```
+
+  Обратите внимание, что Windows (и, возможно, другие платформы) имеет особенность обработки событий при перетаскивании/изменении размера окна, что может привести к блокировке этой function на значительное время. Технические пояснения и решения обсуждаются на вики:
+
+  https://wiki.libsdl.org/SDL3/AppFreezeDuringDrag
+
+  Общественные function
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PushEvent
+  са: SDL_WaitEvent
+  са: SDL_WaitEventTimeout
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1550)
 
   Источник: [SDL_events.c:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_events.c#L1548) · [SDL_events.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1261)
@@ -5087,6 +8185,22 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\PumpEvents()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function обновляет queue событий и состояние внутреннего устройства ввода.
+
+  SDL_PumpEvents() собирает всю ожидающую входную информацию от устройств и помещает ее в queue событий. Без вызовов SDL_PumpEvents() никакие события никогда не были бы помещены в queue. Часто необходимость вызова SDL_PumpEvents() скрыта от пользователя, поскольку SDL_PollEvent() и SDL_WaitEvent() неявно вызывают SDL_PumpEvents(). Однако если вы не опрашиваете и не ожидаете событий (например, фильтруете их), вам необходимо вызвать SDL_PumpEvents(), чтобы принудительно обновить queue событий.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  са: SDL_WaitEvent
+
+  </details>
 
   **Реализация C:** [SDL_events.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1543)
 
@@ -5108,6 +8222,28 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\PushEvent(input_event)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  queue событий фактически может использоваться как двусторонний канал связи.
+  События могут не только считываться из queue, но и пользователь может помещать в нее свои собственные события. `event` — это pointer на structure событий, которую вы хотите поместить в queue. Событие копируется в queue, и вызывающая сторона может освободить указанную memory после возврата SDL_PushEvent().
+
+  Примечание. Помещение событий ввода устройства в queue не изменяет состояние устройства в SDL.
+
+  Примечание. События, помещенные в queue с помощью SDL_PushEvent(), проходят через фильтр событий, а события, добавленные с помощью SDL_PeepEvents(), — нет.
+
+  Для отправки событий, специфичных для приложения, используйте SDL_RegisterEvents(), чтобы получить type события, который не конфликтует с другим кодом, которому также нужны собственные type событий.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PeepEvents
+  са: SDL_PollEvent
+  са: SDL_RegisterEvents
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1806)
 
   Источник: [SDL_events.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1366) · [SDL_events.h:1398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1398)
@@ -5128,6 +8264,17 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\RegisterEvents(input_numevents)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PushEvent
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1966)
 
   Источник: [SDL_events.h:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1581) · [SDL_events.h:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1595)
@@ -5145,6 +8292,19 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\RemoveEventWatch(input_filter input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function принимает те же входные данные, что и SDL_AddEventWatch(), для идентификации и удаления соответствующего callback.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddEventWatch
+
+  </details>
 
   **Реализация C:** [SDL_events.c:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1873)
 
@@ -5166,6 +8326,23 @@ Enabled включает или выключает события gamepad либ
   io\input\sdl\WaitEvent(input_event)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `event` не NULL, следующее событие удаляется из queue и сохраняется в structure SDL_Event, на которую указывает `event`.
+
+  Поскольку эта function может неявно вызывать SDL_PumpEvents(), вы можете вызывать эту function только в thread, который инициализировал видеоподсистему.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  са: SDL_PushEvent
+  са: SDL_WaitEventTimeout
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1663)
 
   Источник: [SDL_events.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1312) · [SDL_events.h:1334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1334)
@@ -5185,6 +8362,25 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\WaitEventTimeout(input_event input_timeoutMS)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `event` не NULL, следующее событие удаляется из queue и сохраняется в structure SDL_Event, на которую указывает `event`.
+
+  Поскольку эта function может неявно вызывать SDL_PumpEvents(), вы можете вызвать эту function только в thread, который инициализировал видеоподсистему.
+
+  timeout не гарантируется, фактическое timeout может быть больше из-за системного планирования.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  са: SDL_PushEvent
+  са: SDL_WaitEvent
+
+  </details>
 
   **Реализация C:** [SDL_events.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1668)
 
@@ -5214,6 +8410,25 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\GetEventDescription(input_event input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это заполнит `buf` string с нулевым завершением, которая может выглядеть примерно так:
+
+  ```
+  SDL_EVENT_MOUSE_MOTION (timestamp=1140256324 windowid=2 which=0 state=0 x=492.99 y=139.09 xrel=52 yrel=6)
+  ```
+
+  Точный format string не гарантируется; он предназначен для целей регистрации, чтобы его мог читать человек, а не анализировать компьютер.
+
+  Возвращаемое значение подчиняется тем же правилам, что и SDL_snprintf(): `buf` , оно всегда будет завершаться NULL (если только `buflen` не равно нулю) и будет усекаться, если `buflen` слишком мало. Код возврата — это количество byte, необходимое для полной string, не считая терминатора NULL, независимо от того, была ли string усечена или нет. Однако в отличие от SDL_snprintf() эта function никогда не возвращает -1.
+
+  Функцию можно вызывать из любого потока.
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
 
   **Реализация C:** [SDL_events.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-447)
 
@@ -5249,6 +8464,19 @@ Enabled включает или выключает события gamepad либ
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно использовать для фильтров "chain", сохранив существующий фильтр перед заменой его function, которая вызовет этот сохраненный фильтр.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetEventFilter
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1849)
 
   Источник: [SDL_events.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1465) · [SDL_events.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1482)
@@ -5268,6 +8496,19 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\GetWindowFromEvent(input_event)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  са: SDL_WaitEvent
+  са: SDL_WaitEventTimeout
+
+  </details>
 
   **Реализация C:** [SDL_categories.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_categories.c&lang=ru#line-192)
 
@@ -5309,6 +8550,17 @@ Enabled включает или выключает события gamepad либ
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_EventEnabled
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1893)
 
   Источник: [SDL_events.h:1553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1553) · [SDL_events.h:1565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1565)
@@ -5326,6 +8578,34 @@ Enabled включает или выключает события gamepad либ
   ```lm2
   io\input\sdl\SetEventFilter(input_filter input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вы просто хотите видеть события, не изменяя их и не предотвращая их постановку в queue, вместо этого вам следует использовать SDL_AddEventWatch().
+
+  Если function фильтра при вызове возвращает true, событие будет добавлено во внутреннюю queue. Если он вернет false, событие будет удалено из queue, но внутреннее состояние все равно будет обновлено. Это позволяет выборочно фильтровать динамически поступающие события.
+
+  **предупреждение**: будьте очень осторожны с тем, что вы делаете в function фильтра событий.
+  поскольку он может работать в другом thread! Исключением является обработка SDL_EVENT_WINDOW_EXPOSED, которая гарантированно будет отправлена ​​из OS в main thread, и ожидается, что вы перерисуете свое окно в ответ на это событие.
+
+  На платформах, которые его поддерживают, если событие выхода генерируется сигналом прерывания (например, нажатием Ctrl-C), оно будет доставлено приложению при следующем опросе событий.
+
+  Примечание. Отключенные события никогда не попадают в function фильтра событий; см. SDL_SetEventEnabled().
+
+  Примечание. События, помещенные в queue с помощью SDL_PushEvent(), проходят через фильтр событий, а события, помещенные в queue с помощью SDL_PeepEvents(), — нет.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddEventWatch
+  са: SDL_SetEventEnabled
+  са: SDL_GetEventFilter
+  са: SDL_PeepEvents
+  са: SDL_PushEvent
+
+  </details>
 
   **Реализация C:** [SDL_events.c:1824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1824)
 

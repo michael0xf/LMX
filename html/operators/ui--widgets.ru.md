@@ -172,6 +172,14 @@
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:23207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23207)
 
   Источник: [nuklear.h:3219](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3219) · [nuklear.h:3230](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3230)
@@ -192,6 +200,14 @@
   ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:23193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23193)
 
   Источник: [nuklear.h:3129](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3129) · [nuklear.h:3149](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3149)
@@ -209,6 +225,14 @@
   ```lm2
   ui\nuklear\nk_tree_state_pop(input_arg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:23174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23174)
 
@@ -249,6 +273,14 @@
   ```lm2
   ui\nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:23162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23162)
 
@@ -428,6 +460,15 @@
   ```lm2
   ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, nk_bool down);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:18352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18352)
 
@@ -684,6 +725,20 @@
   ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
+
+  ```c
+  nk_bool nk_property_double(struct nk_context *ctx, const char *name, double min, double *val, double max, double step, double inc_per_pixel);
+  ```
+
+  parameter | Описание
+  --------------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:29722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29722)
 
   Источник: [nuklear.h:3630](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3630) · [nuklear.h:3652](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3652)
@@ -723,6 +778,20 @@
   ```lm2
   ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Оно не будет отображаться, но гарантирует правильное поведение.
+
+  ```c
+  nk_bool nk_property_float(struct nk_context *ctx, const char *name, float min, float *val, float max, float step, float inc_per_pixel);
+  ```
+
+  parameter | Описание
+  --------------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:29705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29705)
 
@@ -764,6 +833,70 @@
   ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  # Использование Каждому свойству требуется уникальное имя для идентификации, которое также используется для отображения метки. Если вы хотите использовать одно и то же имя несколько раз, обязательно добавьте '#' перед своим именем. '#' не будет отображаться, но создаст уникальный ID. Каждое свойство также принимает минимальное и максимальное значение. Если вы хотите использовать полный диапазон номеров type, просто используйте предоставленные ограничения type из `limits.h`. Например `INT_MIN` и `INT_MAX` для `nk_property_int` и `nk_propertyi`. Кроме того, каждое свойство принимает значение приращения, которое будет добавлено или вычтено при нажатии кнопки увеличения или уменьшения. Наконец, есть значение приращения на перетаскиваемый пиксель, которое добавляется или вычитается из значения.
+
+  ```c
+  int value = 0;
+  struct nk_context ctx;
+  nk_init_xxx(&ctx, ...);
+  while (1) {
+  // Input
+  Event evt;
+  nk_input_begin(&ctx);
+  while (GetEvent(&evt)) {
+  if (evt.type == MOUSE_MOVE)
+  nk_input_motion(&ctx, evt.motion.x, evt.motion.y);
+  else if (evt.type == [...]) {
+  nk_input_xxx(...);
+  }
+  }
+  nk_input_end(&ctx);
+  //
+  // Window
+  if (nk_begin_xxx(...) {
+  // Property
+  nk_layout_row_dynamic(...);
+  nk_property_int(ctx, "ID", INT_MIN, &value, INT_MAX, 1, 1);
+  }
+  nk_end(ctx);
+  //
+  // Draw
+  const struct nk_command *cmd = 0;
+  nk_foreach(cmd, &ctx) {
+  switch (cmd->type) {
+  case NK_COMMAND_LINE:
+  your_draw_line_function(...)
+  break;
+  case NK_COMMAND_RECT
+  your_draw_rect_function(...)
+  break;
+  case ...:
+  // [...]
+  }
+  nk_clear(&ctx);
+  }
+  nk_free(&ctx);
+  ```
+
+  # Справочная function | Описание
+  --------------------|------------------------------------------- nk_property_int | integer свойство, непосредственно изменяющее переданное значение nk_property_float | Свойство Float, непосредственно изменяющее переданное значение nk_property_double | Двойное свойство, напрямую изменяющее переданное значение nk_propertyi | integer свойство, возвращающее измененное значение int nk_propertyf | Свойство Float, возвращающее измененное значение float nk_propertyd | Двойное свойство, возвращающее измененное значение double.
+
+  # # nk_property_int integer свойство, напрямую изменяющее переданное значение
+
+  предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
+
+  ```c
+  nk_bool nk_property_int(struct nk_context *ctx, const char *name, int min, int *val, int max, int step, float inc_per_pixel);
+  ```
+
+  parameter | Описание
+  --------------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:29688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29688)
 
   Источник: [nuklear.h:3511](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3511) · [nuklear.h:3604](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3604)
@@ -783,6 +916,17 @@
   ```lm2
   ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
+
+  ```c
+  float nk_propertyd(struct nk_context *ctx, const char *name, double min, double val, double max, double step, double inc_per_pixel);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:29767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29767)
 
@@ -824,6 +968,17 @@
   ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Оно не будет отображаться, но гарантирует правильное поведение.
+
+  ```c
+  float nk_propertyf(struct nk_context *ctx, const char *name, float min, float val, float max, float step, float inc_per_pixel);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:29753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29753)
 
   Источник: [nuklear.h:3676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3676) · [nuklear.h:3696](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3696)
@@ -863,6 +1018,17 @@
   ```lm2
   ui\nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: Чтобы создать уникальное свойство ID с использованием той же метки, обязательно вставьте `#` в начале. Это не будет показано, но гарантирует правильное поведение.
+
+  ```c
+  int nk_propertyi(struct nk_context *ctx, const char *name, int min, int val, int max, int step, float inc_per_pixel);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:29739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29739)
 

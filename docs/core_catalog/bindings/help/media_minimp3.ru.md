@@ -31,6 +31,8 @@ DetectMp3:
 <a id="method-capi_78e4e0e0ed659329"></a>
 ## `mp3dec_decode_frame`
 
+Декодирует один frame MPEG, сначала находя следующий frame и пропуская любой начальный мусор или тег ID3v2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ DetectMp3:
 ```c
 int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes , mp3d_sample_t * pcm , mp3dec_frame_info_t * info )
 ```
-
-Декодирует один frame MPEG, сначала находя следующий frame и пропуская любой начальный мусор или тег ID3v2.
 
 **Результат:** количество выборок PCM на канал или 0 при ошибке/EOF
 
@@ -67,6 +67,8 @@ audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm 
 <a id="method-capi_b313b25441d4e1f5"></a>
 ## `mp3dec_detect`
 
+stdio-версии обнаружения файлов, загрузки, итерации и потоковой передачи
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -78,8 +80,6 @@ audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm 
 ```c
 int mp3dec_detect ( const char * file_name )
 ```
-
-stdio-версии обнаружения файлов, загрузки, итерации и потоковой передачи
 
 **Нативный результат:** `int`.
 
@@ -99,6 +99,8 @@ audio\minimp3\mp3dec_detect(input_file_name)
 <a id="method-capi_7e39e65659d399ff"></a>
 ## `mp3dec_detect_buf`
 
+определить format mp3/mpa
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -111,8 +113,6 @@ audio\minimp3\mp3dec_detect(input_file_name)
 ```c
 int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
 ```
-
-определить format mp3/mpa
 
 **Нативный результат:** `int`.
 
@@ -254,6 +254,8 @@ audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 <a id="method-capi_bbb82ed76de042e8"></a>
 ## `mp3dec_ex_open_buf`
 
+потоковый декодер с возможностью поиска
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -268,8 +270,6 @@ audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 ```c
 int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_size , int flags )
 ```
-
-потоковый декодер с возможностью поиска
 
 **Нативный результат:** `int`.
 
@@ -539,6 +539,8 @@ audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 <a id="method-capi_5c23372f0261e08c"></a>
 ## `mp3dec_iterate_buf`
 
+перебирать frame
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -553,8 +555,6 @@ audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 ```c
 int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
 ```
-
-перебирать frame
 
 **Нативный результат:** `int`.
 
@@ -674,6 +674,8 @@ audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb
 <a id="method-capi_d1c3fc89c8031670"></a>
 ## `mp3dec_load_buf`
 
+декодировать весь буферный блок
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -690,8 +692,6 @@ audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb
 ```c
 int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
 ```
-
-декодировать весь буферный блок
 
 **Нативный результат:** `int`.
 

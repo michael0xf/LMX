@@ -57,6 +57,43 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The frame is a memory pointer to the image data, whose size and format are
+  given by the spec requested when opening the device.
+
+  This is a non blocking API. If there is a frame available, a non-NULL
+  surface is returned, and timestampNS will be filled with a non-zero value.
+
+  Note that an error case can also return NULL, but a NULL by itself is
+  normal and just signifies that a new frame is not yet available. Note that
+  even if a camera device fails outright (a USB camera is unplugged while in
+  use, etc), SDL will send an event separately to notify the app, but
+  continue to provide blank frames at ongoing intervals until
+  SDL_CloseCamera() is called, so real failure here is almost always an out
+  of memory condition.
+
+  After use, the frame should be released with SDL_ReleaseCameraFrame(). If
+  you don't do this, the system may stop providing more video!
+
+  Do not call SDL_DestroySurface() on the returned surface! It must be given
+  back to the camera subsystem with SDL_ReleaseCameraFrame!
+
+  If the system is waiting for the user to approve access to the camera, as
+  some platforms require, this will return NULL (no frames available); you
+  should either wait for an SDL_EVENT_CAMERA_DEVICE_APPROVED (or
+  SDL_EVENT_CAMERA_DEVICE_DENIED) event, or poll
+  SDL_GetCameraPermissionState() occasionally until it returns non-zero.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ReleaseCameraFrame
+
+  </details>
+
   **C implementation:** [SDL_camera.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-1274)
 
   Source: [SDL_camera.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L443) · [SDL_camera.h:484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L484)
@@ -74,6 +111,31 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
   ```lm2
   image\capture\sdl\ReleaseCameraFrame(input_camera input_frame)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Let the back-end re-use the internal buffer for camera.
+
+  This function _must_ be called only on surface objects returned by
+  SDL_AcquireCameraFrame(). This function should be called as quickly as
+  possible after acquisition, as SDL keeps a small FIFO queue of surfaces for
+  video frames; if surfaces aren't released in a timely manner, SDL may drop
+  upcoming video frames from the camera.
+
+  If the app needs to keep the surface for a significant time, they should
+  make a copy of it and release the original.
+
+  The app should not use the surface again after calling this function;
+  assume the surface is freed and the pointer is invalid.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AcquireCameraFrame
+
+  </details>
 
   **C implementation:** [SDL_camera.c:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-1321)
 
@@ -107,6 +169,18 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   image\capture\sdl\CloseCamera(input_camera)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread, but no
+  thread may reference `device` once this function is called.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+
+  </details>
+
   **C implementation:** [SDL_camera.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-663)
 
   Source: [SDL_camera.h:514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L514) · [SDL_camera.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L527)
@@ -127,6 +201,25 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   ```lm2
   image\capture\sdl\GetCameraDriver(input_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The list of camera drivers is given in the order that they are normally
+  initialized by default; the drivers that seem more reasonable to choose
+  first (as far as the SDL developers believe) are earlier in the list.
+
+  The names of drivers are all simple, low-ASCII identifiers, like "v4l2",
+  "coremedia" or "android". These never have Unicode characters, and are not
+  meant to be proper names.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumCameraDrivers
+
+  </details>
 
   **C implementation:** [SDL_camera.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-70)
 
@@ -149,6 +242,27 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   image\capture\sdl\GetCameraFormat(input_camera input_spec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this might not be the native format of the hardware, as SDL might
+  be converting to this format behind the scenes.
+
+  If the system is waiting for the user to approve access to the camera, as
+  some platforms require, this will return false, but this isn't necessarily
+  a fatal error; you should either wait for an
+  SDL_EVENT_CAMERA_DEVICE_APPROVED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event,
+  or poll SDL_GetCameraPermissionState() occasionally until it returns
+  non-zero.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+
+  </details>
+
   **C implementation:** [SDL_camera.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-669)
 
   Source: [SDL_camera.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L417) · [SDL_camera.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L441)
@@ -170,6 +284,17 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   image\capture\sdl\GetCameraID(input_camera)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+
+  </details>
+
   **C implementation:** [SDL_camera.c:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-1363)
 
   Source: [SDL_camera.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L389) · [SDL_camera.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L402)
@@ -190,6 +315,17 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   ```lm2
   image\capture\sdl\GetCameraName(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetCameras
+
+  </details>
 
   **C implementation:** [SDL_camera.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-694)
 
@@ -213,6 +349,36 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   image\capture\sdl\GetCameraPermissionState(input_camera)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Cameras will not function between when the device is opened by the app and
+  when the user permits access to the hardware. On some platforms, this
+  presents as a popup dialog where the user has to explicitly approve access;
+  on others the approval might be implicit and not alert the user at all.
+
+  This function can be used to check the status of that approval. It will
+  return SDL_CAMERA_PERMISSION_STATE_PENDING if waiting for user response,
+  SDL_CAMERA_PERMISSION_STATE_APPROVED if the camera is approved for use, and
+  SDL_CAMERA_PERMISSION_STATE_DENIED if the user denied access.
+
+  Instead of polling with this function, you can wait for a
+  SDL_EVENT_CAMERA_DEVICE_APPROVED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event
+  in the standard SDL event loop, which is guaranteed to be sent once when
+  permission to use the camera is decided.
+
+  If a camera is declined, there's nothing to be done but call
+  SDL_CloseCamera() to dispose of it.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+  sa: SDL_CloseCamera
+
+  </details>
+
   **C implementation:** [SDL_camera.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-1400)
 
   Source: [SDL_camera.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L354) · [SDL_camera.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L387)
@@ -232,6 +398,22 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   ```lm2
   image\capture\sdl\GetCameraPosition(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Most platforms will report UNKNOWN, but mobile devices, like phones, can
+  often make a distinction between cameras on the front of the device (that
+  points towards the user, for taking "selfies") and cameras on the back (for
+  filming in the direction the user is facing).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetCameras
+
+  </details>
 
   **C implementation:** [SDL_camera.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-705)
 
@@ -253,6 +435,15 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   ```lm2
   image\capture\sdl\GetCameraProperties(input_camera)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_camera.c:1380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-1380)
 
@@ -277,6 +468,37 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   image\capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns a list of all formats and frame sizes that a specific camera
+  can offer. This is useful if your app can accept a variety of image formats
+  and sizes and so want to find the optimal spec that doesn't require
+  conversion.
+
+  This function isn't strictly required; if you call SDL_OpenCamera with a
+  NULL spec, SDL will choose a native format for you, and if you instead
+  specify a desired format, it will transparently convert to the requested
+  format on your behalf.
+
+  If `count` is not NULL, it will be filled with the number of elements in
+  the returned array.
+
+  Note that it's legal for a camera to supply an empty list. This is what
+  will happen on Emscripten builds, since that platform won't tell _anything_
+  about available cameras until you've opened one, and won't even tell if
+  there _is_ a camera until the user has given you permission to check
+  through a scary warning popup.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetCameras
+  sa: SDL_OpenCamera
+
+  </details>
+
   **C implementation:** [SDL_camera.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-763)
 
   Source: [SDL_camera.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L234) · [SDL_camera.h:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L271)
@@ -299,6 +521,17 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   image\capture\sdl\GetCameras(input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenCamera
+
+  </details>
+
   **C implementation:** [SDL_camera.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-730)
 
   Source: [SDL_camera.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L217) · [SDL_camera.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L232)
@@ -319,6 +552,19 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   ```lm2
   image\capture\sdl\GetCurrentCameraDriver()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The names of drivers are all simple, low-ASCII identifiers, like "v4l2",
+  "coremedia" or "android". These never have Unicode characters, and are not
+  meant to be proper names.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_camera.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-79)
 
@@ -352,6 +598,27 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns a hardcoded number. This never returns a negative
+  value; if there are no drivers compiled into this build of SDL, this
+  function returns zero. The presence of a driver in this list does not mean
+  it will function, it just means SDL is capable of interacting with that
+  interface. For example, a build of SDL might have v4l2 support, but if
+  there's no kernel support available, SDL's v4l2 driver would fail if used.
+
+  By default, SDL tries all drivers, in its preferred order, until one is
+  found to be usable.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetCameraDriver
+
+  </details>
+
   **C implementation:** [SDL_camera.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-65)
 
   Source: [SDL_camera.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L154) · [SDL_camera.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_camera.h#L175)
@@ -372,6 +639,47 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   ```lm2
   image\capture\sdl\OpenCamera(input_instance_id input_spec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can open the device with any reasonable spec, and if the hardware can't
+  directly support it, it will convert data seamlessly to the requested
+  format. This might incur overhead, including scaling of image data.
+
+  If you would rather accept whatever format the device offers, you can pass
+  a NULL spec here and it will choose one for you (and you can use
+  SDL_Surface's conversion/scaling functions directly if necessary).
+
+  You can call SDL_GetCameraFormat() to get the actual data format if passing
+  a NULL spec here. You can see the exact specs a device can support without
+  conversion with SDL_GetCameraSupportedFormats().
+
+  SDL will not attempt to emulate framerate; it will try to set the hardware
+  to the rate closest to the requested speed, but it won't attempt to limit
+  or duplicate frames artificially; call SDL_GetCameraFormat() to see the
+  actual framerate of the opened the device, and check your timestamps if
+  this is crucial to your app!
+
+  Note that the camera is not usable until the user approves its use! On some
+  platforms, the operating system will prompt the user to permit access to
+  the camera, and they can choose Yes or No at that point. Until they do, the
+  camera will not be usable. The app should either wait for an
+  SDL_EVENT_CAMERA_DEVICE_APPROVED (or SDL_EVENT_CAMERA_DEVICE_DENIED) event,
+  or poll SDL_GetCameraPermissionState() occasionally until it returns
+  non-zero. On platforms that don't require explicit user approval (and
+  perhaps in places where the user previously permitted access), the approval
+  event might come immediately, but it might come seconds, minutes, or hours
+  later!
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetCameras
+  sa: SDL_GetCameraFormat
+
+  </details>
 
   **C implementation:** [SDL_camera.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcamera%2FSDL_camera.c&lang=en#line-1202)
 

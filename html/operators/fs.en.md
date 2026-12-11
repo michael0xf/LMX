@@ -66,6 +66,16 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
 
   Calling `run` yields a `Uint64` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StorageReady
+  sa: SDL_WriteStorageFile
+
+  </details>
+
   **C implementation:** [SDL_storage.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-412)
 
   Source: [SDL_storage.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L627) · [SDL_storage.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L638)
@@ -102,6 +112,18 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   fs\spiffs\SPIFFS_format(input_fs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NB: formatting is awkward. Due to backwards compatibility, SPIFFS_mount
+  MUST be called prior to formatting in order to configure the filesystem.
+  If SPIFFS_mount succeeds, SPIFFS_unmount must be called before calling
+  SPIFFS_format.
+  If SPIFFS_mount fails, SPIFFS_format can be called directly without calling
+  SPIFFS_unmount first.
+
+  </details>
+
   **C implementation:** [spiffs_hydrogen.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-30)
 
   Source: [spiffs.h:621](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L621) · [spiffs.h:634](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L634)
@@ -120,6 +142,17 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   fs\spiffs\SPIFFS_gc(input_fs input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NB: the garbage collector is automatically called when spiffs needs free
+  pages. The reason for this function is to give possibility to do background
+  tidying when user knows the system is idle.
+
+  Use with care.
+
+  </details>
+
   **C implementation:** [spiffs_hydrogen.c:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1219)
 
   Source: [spiffs.h:667](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L667) · [spiffs.h:684](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L684)
@@ -137,6 +170,24 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   ```lm2
   fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NB: the garbage collector is automatically called when spiffs needs free
+  pages. The reason for this function is to give possibility to do background
+  tidying when user knows the system is idle.
+
+  Use with care.
+
+  Setting max_free_pages to anything larger than zero will eventually wear
+  flash more as a block containing free pages can be erased.
+
+  Will set err_no to SPIFFS_OK if a block was found and erased,
+  SPIFFS_ERR_NO_DELETED_BLOCK if no matching block was found,
+  or other error.
+
+  </details>
 
   **C implementation:** [spiffs_hydrogen.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1199)
 
@@ -191,6 +242,33 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   ```lm2
   fs\spiffs\SPIFFS_probe_fs(input_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  phys_addr, log_page_size, and log_block_size.
+
+  Also, hal_read_f must be set in the config struct.
+
+  One must be sure of the correct page size and that the physical address is
+  correct in the probed file system when calling this function. It is not
+  checked if the phys_addr actually points to the start of the file system,
+  so one might get a false positive if entering a phys_addr somewhere in the
+  middle of the file system at block boundary. In addition, it is not checked
+  if the page size is actually correct. If it is not, weird file system sizes
+  will be returned.
+
+  If this function detects a file system it returns the assumed file system
+  size, which can be used to set the phys_size.
+
+  Otherwise, it returns an error indicating why it is not regarded as a file
+  system.
+
+  Note: this function is not protected with SPIFFS_LOCK and SPIFFS_UNLOCK
+  macros. It returns the error code directly, instead of as read by
+  SPIFFS_errno.
+
+  </details>
 
   **C implementation:** [spiffs_hydrogen.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-63)
 
@@ -398,6 +476,19 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   fs\littlefs\lfs_format(input_lfs input_config)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Requires a littlefs object and config struct. This clobbers the littlefs
+  object, and does not leave the filesystem mounted. The config struct must
+  be zeroed for defaults and backwards compatibility.
+
+  Returns a negative error code on failure.
+
+  Public API
+
+  </details>
+
   **C implementation:** [lfs.c:5980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-5980)
 
   Source: [lfs.c:5978](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.c#L5978) · [lfs.h:477](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L477)
@@ -415,6 +506,24 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   ```lm2
   fs\littlefs\lfs_fs_gc(input_lfs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This currently:
+  1. Calls mkconsistent if not already consistent
+  2. Compacts metadata > compact_thresh
+  3. Populates the block allocator
+
+  Though additional janitorial work may be added in the future.
+
+  Calling this function is not required, but may allow the offloading of
+  expensive janitorial work to a less time-critical code path.
+
+  Returns a negative error code on failure. Accomplishing nothing is not
+  an error.
+
+  </details>
 
   **C implementation:** [lfs.c:6497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6497)
 
@@ -434,6 +543,19 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If LFS_SHRINKNONRELOCATING is defined, this function will also accept
+  block_counts smaller than the current configuration, after checking
+  that none of the blocks that are being removed are in use.
+  Note that littlefs's pseudorandom block allocation means that
+  this is very unlikely to work in the general case.
+
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6513)
 
   Source: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L767) · [lfs.h:777](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L777)
@@ -451,6 +573,18 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   ```lm2
   fs\littlefs\lfs_fs_mkconsistent(input_lfs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calling this function is not required, consistency will be implicitly
+  enforced on the first operation that writes to the filesystem, but this
+  function allows the work to be performed earlier and without other
+  filesystem changes.
+
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6481)
 
@@ -470,6 +604,17 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The provided callback will be called with each block address that is
+  currently in use by the filesystem. This can be used to determine which
+  blocks are in use or how much of the storage is available.
+
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6465)
 
   Source: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L727) · [lfs.h:734](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L734)
@@ -487,6 +632,21 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   ```lm2
   fs\littlefs\lfs_migrate(input_lfs input_cfg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Behaves similarly to the lfs_format function. Attempts to mount
+  the previous version of littlefs and update the filesystem so it can be
+  mounted with the current version of littlefs.
+
+  Requires a littlefs object and config struct. This clobbers the littlefs
+  object, and does not leave the filesystem mounted. The config struct must
+  be zeroed for defaults and backwards compatibility.
+
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6529)
 
@@ -506,6 +666,18 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   fs\littlefs\lfs_mount(input_lfs input_config)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Requires a littlefs object and config struct. Multiple filesystems
+  may be mounted simultaneously with multiple littlefs objects. Both
+  lfs and config must be allocated while mounted. The config struct must
+  be zeroed for defaults and backwards compatibility.
+
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6010)
 
   Source: [lfs.h:487](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L487) · [lfs.h:495](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L495)
@@ -523,6 +695,14 @@ Mount a volume before file operations. Formatting creates a filesystem; checking
   ```lm2
   fs\littlefs\lfs_unmount(input_lfs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Does nothing besides releasing any allocated resources.
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6039)
 
@@ -558,6 +738,47 @@ A path locates a file relative to a current directory, root or selected storage.
   fs\sdl\GetBasePath()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL caches the result of this call internally, but the first call to this
+  function is not necessarily fast, so plan accordingly.
+
+  **macOS and iOS Specific Functionality**: If the application is in a ".app"
+  bundle, this function returns the Resource directory (e.g.
+  MyApp.app/Contents/Resources/). This behaviour can be overridden by adding
+  a property to the Info.plist file. Adding a string key with the name
+  SDL_FILESYSTEM_BASE_DIR_TYPE with a supported value will change the
+  behaviour.
+
+  Supported values for the SDL_FILESYSTEM_BASE_DIR_TYPE property (Given an
+  application in /Applications/SDLApp/MyApp.app):
+
+  - `resource`: bundle resource directory (the default). For example:
+  `/Applications/SDLApp/MyApp.app/Contents/Resources`
+  - `bundle`: the Bundle directory. For example:
+  `/Applications/SDLApp/MyApp.app/`
+  - `parent`: the containing directory of the bundle. For example:
+  `/Applications/SDLApp/`
+
+  **Android Specific Functionality**: This function returns "./", which
+  allows filesystem operations to use internal storage and the asset system.
+
+  **Nintendo 3DS Specific Functionality**: This function returns "romfs"
+  directory of the application as it is uncommon to store resources outside
+  the executable. As such it is not a writable directory.
+
+  The returned path is guaranteed to end with a path separator ('\\' on
+  Windows, '/' on most other platforms).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPrefPath
+
+  </details>
+
   **C implementation:** [SDL_filesystem.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-487)
 
   Source: [SDL_filesystem.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L57) · [SDL_filesystem.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L101)
@@ -578,6 +799,19 @@ A path locates a file relative to a current directory, root or selected storage.
   ```lm2
   fs\sdl\GetPathInfo(input_path input_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Symlinks, on filesystems that support them, are always followed, so you
+  will always get information on what the symlink eventually points to, and
+  not the symlink itself.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_filesystem.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-130)
 
@@ -602,6 +836,62 @@ A path locates a file relative to a current directory, root or selected storage.
   fs\sdl\GetPrefPath(input_org input_app)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the "pref dir". This is meant to be where users can write personal
+  files (preferences and save games, etc) that are specific to your
+  application. This directory is unique per user, per application.
+
+  This function will decide the appropriate location in the native
+  filesystem, create the directory if necessary, and return a string of the
+  absolute path to the directory in UTF-8 encoding.
+
+  On Windows, the string might look like:
+
+  `C:\\Users\\bob\\AppData\\Roaming\\My Company\\My Program Name\\`
+
+  On Linux, the string might look like:
+
+  `/home/bob/.local/share/My Program Name/`
+
+  On macOS, the string might look like:
+
+  `/Users/bob/Library/Application Support/My Program Name/`
+
+  You should assume the path returned by this function is the only safe place
+  to write files (and that SDL_GetBasePath(), while it might be writable, or
+  even the parent of the returned path, isn't where you should be writing
+  things).
+
+  Both the org and app strings may become part of a directory name, so please
+  follow these rules:
+
+  - Try to use the same org string (_including case-sensitivity_) for all
+  your applications that use this function.
+  - Always use a unique app string for each one, and make sure it never
+  changes for an app once you've decided on it.
+  - Unicode characters are legal, as long as they are UTF-8 encoded, but...
+  - ...only use letters, numbers, and spaces. Avoid punctuation like "Game
+  Name 2: Bad Guy's Revenge!" ... "Game Name 2" is sufficient.
+
+  Due to historical mistakes, `org` is allowed to be NULL or "". In such
+  cases, SDL will omit the org subdirectory, including on platforms where it
+  shouldn't, and including on platforms where this would make your app fail
+  certification for an app store. New apps should definitely specify a real
+  string for `org`.
+
+  The returned path is guaranteed to end with a path separator ('\\' on
+  Windows, '/' on most other platforms).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetBasePath
+
+  </details>
+
   **C implementation:** [SDL_filesystem.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-522)
 
   Source: [SDL_filesystem.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L103) · [SDL_filesystem.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L164)
@@ -622,6 +912,15 @@ A path locates a file relative to a current directory, root or selected storage.
   ```lm2
   fs\sdl\GetStoragePathInfo(input_storage input_path input_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **C implementation:** [SDL_storage.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-387)
 
@@ -658,6 +957,18 @@ A path locates a file relative to a current directory, root or selected storage.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Directories that are not empty will fail; this function will not recursely
+  delete directory trees.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_filesystem.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-28)
 
   Source: [SDL_filesystem.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L371) · [SDL_filesystem.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L385)
@@ -678,6 +989,15 @@ A path locates a file relative to a current directory, root or selected storage.
   ```lm2
   fs\sdl\RemoveStoragePath(input_storage input_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **C implementation:** [SDL_storage.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-321)
 
@@ -700,6 +1020,26 @@ A path locates a file relative to a current directory, root or selected storage.
   fs\sdl\RenamePath(input_oldpath input_newpath)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the file at `newpath` already exists, it will be replaced.
+
+  Note that this will not copy files across filesystems/drives/volumes, as
+  that is a much more complicated (and possibly time-consuming) operation.
+
+  Which is to say, if this function fails, SDL_CopyFile() to a temporary file
+  in the same directory as `newpath`, then SDL_RenamePath() from the
+  temporary file to `newpath` and SDL_RemovePath() on `oldpath` might work
+  for files. Renaming a non-empty directory across filesystems is
+  dramatically more complex, however.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_filesystem.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-36)
 
   Source: [SDL_filesystem.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L387) · [SDL_filesystem.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L410)
@@ -720,6 +1060,15 @@ A path locates a file relative to a current directory, root or selected storage.
   ```lm2
   fs\sdl\RenameStoragePath(input_storage input_oldpath input_newpath)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **C implementation:** [SDL_storage.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-339)
 
@@ -821,13 +1170,22 @@ A path locates a file relative to a current directory, root or selected storage.
 
 - [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L354)
 
-  Extract the rootpath from the given filepath on return, filepath points to the first non-root character in the given filepath. In the simplest example, given a filepath of "/foo", returns the rootpath of "/" and filepath points at "foo". This is far more complex on other platforms, which will canonicalize the root form to a consistant format, given the APR_FILEPATH_TRUENAME flag, and also test for the validity of that root (e.g., that a drive d:/ or network share //machine/foovol/). The function returns APR_ERELATIVE if filepath isn't rooted (an error), APR_EINCOMPLETE if the root path is ambiguous (but potentially legitimate, e.g. "/" on Windows is incomplete because it doesn't specify the drive letter), or APR_EBADPATH if the root is simply invalid. APR_SUCCESS is returned if filepath is an absolute path.
+  Extract the rootpath from the given filepath on return, filepath points to the first non-root character in the given filepath. In the simplest example, given a filepath of "/foo", returns the rootpath of "/" and filepath points at "foo". This is far more complex on other platforms, which will canonicalize the root form to a consistant format, given the APR_FILEPATH_TRUENAME flag, and also test for the validity of that root (e.g., that a drive d:/ or network share //machine/foovol/).
 
   **Call shape [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L354):**
 
   ```lm2
   fs\apr\filepath_root(input_rootpath input_filepath input_flags input_p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Extract the rootpath from the given filepath on return, filepath points to the first non-root character in the given filepath. In the simplest example, given a filepath of "/foo", returns the rootpath of "/" and filepath points at "foo". This is far more complex on other platforms, which will canonicalize the root form to a consistant format, given the APR_FILEPATH_TRUENAME flag, and also test for the validity of that root (e.g., that a drive d:/ or network share //machine/foovol/).
+
+  The function returns APR_ERELATIVE if filepath isn't rooted (an error), APR_EINCOMPLETE if the root path is ambiguous (but potentially legitimate, e.g. "/" on Windows is incomplete because it doesn't specify the drive letter), or APR_EBADPATH if the root is simply invalid. APR_SUCCESS is returned if filepath is an absolute path.
+
+  </details>
 
   **C implementation — source variants:** [unix/filepath.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=en#line-64) · [win32/filepath.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=en#line-40)
 
@@ -893,6 +1251,20 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This reports success if `path` already exists as a directory.
+
+  If parent directories are missing, it will also create them. Note that if
+  this fails, it will not remove any parent directories it already made.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_filesystem.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-58)
 
   Source: [SDL_filesystem.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L288) · [SDL_filesystem.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L304)
@@ -913,6 +1285,15 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   ```lm2
   fs\sdl\CreateStorageDirectory(input_storage input_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **C implementation:** [SDL_storage.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-286)
 
@@ -935,6 +1316,25 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   fs\sdl\EnumerateDirectory(input_path input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function provides every directory entry through an app-provided
+  callback, called once for each directory entry, until all results have been
+  provided or the callback returns either SDL_ENUM_SUCCESS or
+  SDL_ENUM_FAILURE.
+
+  This will return false if there was a system problem in general, or if a
+  callback returns SDL_ENUM_FAILURE. A successful return means a callback
+  returned SDL_ENUM_SUCCESS to halt enumeration, or all directory entries
+  were enumerated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_filesystem.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-119)
 
   Source: [SDL_filesystem.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L346) · [SDL_filesystem.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L369)
@@ -955,6 +1355,28 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   ```lm2
   fs\sdl\EnumerateStorageDirectory(input_storage input_path input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function provides every directory entry through an app-provided
+  callback, called once for each directory entry, until all results have been
+  provided or the callback returns either SDL_ENUM_SUCCESS or
+  SDL_ENUM_FAILURE.
+
+  This will return false if there was a system problem in general, or if a
+  callback returns SDL_ENUM_FAILURE. A successful return means a callback
+  returned SDL_ENUM_SUCCESS to halt enumeration, or all directory entries
+  were enumerated.
+
+  If `path` is NULL, this is treated as a request to enumerate the root of
+  the storage container's tree. An empty string also works for this.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **C implementation:** [SDL_storage.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-304)
 
@@ -978,6 +1400,25 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   fs\sdl\GetCurrentDirectory()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For systems without a concept of a current working directory, this will
+  still attempt to provide something reasonable.
+
+  SDL does not provide a means to _change_ the current working directory; for
+  platforms without this concept, this would cause surprises with file access
+  outside of SDL.
+
+  The returned path is guaranteed to end with a path separator ('\\' on
+  Windows, '/' on most other platforms).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_filesystem.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-537)
 
   Source: [SDL_filesystem.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L508) · [SDL_filesystem.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L529)
@@ -999,6 +1440,29 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   ```lm2
   fs\sdl\GlobDirectory(input_path input_pattern input_flags input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Files are filtered out if they don't match the string in `pattern`, which
+  may contain wildcard characters `*` (match everything) and `?` (match one
+  character). If pattern is NULL, no filtering is done and all results are
+  returned. Subdirectories are permitted, and are specified with a path
+  separator of `/`. Wildcard characters `*` and `?` never match a path
+  separator.
+
+  `flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+  case-insensitive.
+
+  The returned array is always NULL-terminated, for your iterating
+  convenience, but if `count` is non-NULL, on return it will contain the
+  number of items in the array, not counting the NULL terminator.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_filesystem.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-478)
 
@@ -1023,6 +1487,33 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   ```lm2
   fs\sdl\GlobStorageDirectory(input_storage input_path input_pattern input_flags input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Files are filtered out if they don't match the string in `pattern`, which
+  may contain wildcard characters `*` (match everything) and `?` (match one
+  character). If pattern is NULL, no filtering is done and all results are
+  returned. Subdirectories are permitted, and are specified with a path
+  separator of '/'. Wildcard characters `*` and `?` never match a path
+  separator.
+
+  `flags` may be set to SDL_GLOB_CASEINSENSITIVE to make the pattern matching
+  case-insensitive.
+
+  The returned array is always NULL-terminated, for your iterating
+  convenience, but if `count` is non-NULL, on return it will contain the
+  number of items in the array, not counting the NULL terminator.
+
+  If `path` is NULL, this is treated as a request to enumerate the root of
+  the storage container's tree. An empty string also works for this.
+
+  threadsafety: It is safe to call this function from any thread, assuming
+  the `storage` object is thread-safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_storage.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-434)
 
@@ -1132,6 +1623,16 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   fs\apr\dir_read(input_finfo input_wanted input_thedir)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If `APR_INCOMPLETE` is returned all the fields in `finfo` may
+  not be filled in, and you need to check the `finfo`->valid bitmask
+  to verify that what you're looking for is there. When no more
+  entries are available, APR_ENOENT is returned.
+
+  </details>
+
   **C implementation — source variants:** [os2/dir.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-71) · [unix/dir.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-142) · [win32/dir.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-112)
 
   Source: [apr_file_info.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L254) · [apr_file_info.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L267)
@@ -1185,6 +1686,14 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   ```lm2
   fs\apr\temp_dir_get(input_temp_dir input_p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses an algorithm to search for a directory that an
+  an application can use for temporary storage.
+
+  </details>
 
   **C implementation:** [tempdir.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ftempdir.c&lang=en#line-40)
 
@@ -1294,6 +1803,14 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   fs\littlefs\lfs_dir_close(input_lfs input_dir)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Releases any allocated resources.
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6365)
 
   Source: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L676) · [lfs.h:680](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L680)
@@ -1311,6 +1828,14 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   ```lm2
   fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Once open a directory can be used with read to iterate over files.
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6350)
 
@@ -1330,6 +1855,15 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Fills out the info structure, based on the specified file or directory.
+  Returns a positive value on success, 0 at the end of directory,
+  or a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6379)
 
   Source: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L682) · [lfs.h:687](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L687)
@@ -1347,6 +1881,13 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   ```lm2
   fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6423)
 
@@ -1366,6 +1907,16 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The new off must be a value previous returned from tell and specifies
+  an absolute offset in the directory seek.
+
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6394)
 
   Source: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L689) · [lfs.h:695](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L695)
@@ -1384,6 +1935,16 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   fs\littlefs\lfs_dir_tell(input_lfs input_dir)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned offset is only meant to be consumed by seek and may not make
+  sense, but does indicate the current position in the directory iteration.
+
+  Returns the position of the directory, or a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6409)
 
   Source: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L697) · [lfs.h:703](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L703)
@@ -1401,6 +1962,13 @@ Create a directory, open it for iteration or enumerate it through a callback. Re
   ```lm2
   fs\littlefs\lfs_mkdir(input_lfs input_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6335)
 
@@ -1451,6 +2019,15 @@ Opening associates a path and access mode with a handle. Files, directories and 
   fs\apr\file_open_flags_stderr(input_thefile input_flags input_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  flags should be used. The #APR_FOPEN_WRITE flag will
+  be set unconditionally.
+  See remarks for apr_file_open_stderr().
+
+  </details>
+
   **C implementation — source variants:** [os2/open.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-225) · [unix/open.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-333) · [win32/open.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-679)
 
   Source: [apr_file_io.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L373) · [apr_file_io.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L390)
@@ -1468,6 +2045,15 @@ Opening associates a path and access mode with a handle. Files, directories and 
   ```lm2
   fs\apr\file_open_flags_stdin(input_thefile input_flags input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  flags should be used. The #APR_FOPEN_WRITE flag will
+  be set unconditionally.
+  See remarks for apr_file_open_stderr().
+
+  </details>
 
   **C implementation — source variants:** [os2/open.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-245) · [unix/open.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-351) · [win32/open.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-717)
 
@@ -1487,6 +2073,15 @@ Opening associates a path and access mode with a handle. Files, directories and 
   fs\apr\file_open_flags_stdout(input_thefile input_flags input_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  flags should be used. The #APR_FOPEN_WRITE flag will
+  be set unconditionally.
+  See remarks for apr_file_open_stderr().
+
+  </details>
+
   **C implementation — source variants:** [os2/open.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-235) · [unix/open.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-342) · [win32/open.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-698)
 
   Source: [apr_file_io.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L394) · [apr_file_io.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L411)
@@ -1504,6 +2099,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
   ```lm2
   fs\apr\file_open_stderr(input_thefile input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The other problem is that the C library functions generally work
+  differently on Windows and Unix.  So, by using apr_file_open_std*
+  functions, you can get a handle to an APR struct that works with
+  the APR functions which are supposed to work identically on all
+  platforms.
+
+  </details>
 
   **C implementation — source variants:** [os2/open.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-255) · [unix/open.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-360) · [win32/open.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-736)
 
@@ -1559,6 +2165,13 @@ Opening associates a path and access mode with a handle. Files, directories and 
   fs\apr\file_pipe_create(input_in input_out input_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: @see apr_file_pipe_create_pools()
+
+  </details>
+
   **C implementation — source variants:** [netware/pipe.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-197) · [os2/pipe.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-127) · [unix/pipe.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-244) · [win32/pipe.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-66)
 
   Source: [apr_file_io.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L691) · [apr_file_io.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L704)
@@ -1569,13 +2182,22 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L938)
 
-  Create an anonymous pipe which portably supports async timeout options. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app. Use this function rather than apr_file_pipe_create() to create pipes where one or both ends require non-blocking semantics.
+  Create an anonymous pipe which portably supports async timeout options. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create().
 
   **Call shape [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L938):**
 
   ```lm2
   fs\apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an anonymous pipe which portably supports async timeout options. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app. Use this function rather than apr_file_pipe_create() to create pipes where one or both ends require non-blocking semantics.
+
+  deprecated: @see apr_file_pipe_create_pools()
+
+  </details>
 
   **C implementation — source variants:** [netware/pipe.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-202) · [os2/pipe.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-134) · [unix/pipe.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-250) · [win32/pipe.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-74)
 
@@ -1587,13 +2209,20 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L960)
 
-  Create an anonymous pipe which portably supports async timeout options, placing each side of the pipe in a different pool. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app. Use this function rather than apr_file_pipe_create() to create pipes where one or both ends require non-blocking semantics.
+  Create an anonymous pipe which portably supports async timeout options, placing each side of the pipe in a different pool. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create().
 
   **Call shape [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L960):**
 
   ```lm2
   fs\apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an anonymous pipe which portably supports async timeout options, placing each side of the pipe in a different pool. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK By default, the returned file descriptors will be inherited by child processes created using apr_proc_create(). This can be changed using apr_file_inherit_unset(). Some platforms cannot toggle between blocking and nonblocking, and when passing a pipe as a standard handle to an application which does not expect it, a non-blocking stream will fluxor the client app. Use this function rather than apr_file_pipe_create() to create pipes where one or both ends require non-blocking semantics.
+
+  </details>
 
   **C implementation — source variants:** [netware/pipe.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-218) · [os2/pipe.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-149) · [unix/pipe.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-266) · [win32/pipe.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-82)
 
@@ -1671,6 +2300,18 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenFileStorage
+  sa: SDL_OpenStorage
+  sa: SDL_OpenTitleStorage
+  sa: SDL_OpenUserStorage
+
+  </details>
+
   **C implementation:** [SDL_storage.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-204)
 
   Source: [SDL_storage.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L434) · [SDL_storage.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L450)
@@ -1691,6 +2332,29 @@ Opening associates a path and access mode with a handle. Files, directories and 
   ```lm2
   fs\sdl\GetUserFolder(input_folder)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Many OSes provide certain standard folders for certain purposes, such as
+  storing pictures, music or videos for a certain user. This function gives
+  the path for many of those special locations.
+
+  This function is specifically for _user_ folders, which are meant for the
+  user to access and manage. For application-specific folders, meant to hold
+  data for the application to manage, see SDL_GetBasePath() and
+  SDL_GetPrefPath().
+
+  The returned path is guaranteed to end with a path separator ('\\' on
+  Windows, '/' on most other platforms).
+
+  If NULL is returned, the error may be obtained with SDL_GetError().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_filesystem.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-498)
 
@@ -1713,6 +2377,25 @@ Opening associates a path and access mode with a handle. Files, directories and 
   fs\sdl\OpenFileStorage(input_path)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is provided for development and tools. Portable applications should
+  use SDL_OpenTitleStorage() for access to game data and
+  SDL_OpenUserStorage() for access to user data.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseStorage
+  sa: SDL_GetStorageFileSize
+  sa: SDL_GetStorageSpaceRemaining
+  sa: SDL_OpenTitleStorage
+  sa: SDL_OpenUserStorage
+  sa: SDL_ReadStorageFile
+  sa: SDL_WriteStorageFile
+
+  </details>
+
   **C implementation:** [SDL_storage.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-177)
 
   Source: [SDL_storage.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L381) · [SDL_storage.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L403)
@@ -1733,6 +2416,29 @@ Opening associates a path and access mode with a handle. Files, directories and 
   ```lm2
   fs\sdl\OpenStorage(input_iface input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Applications do not need to use this function unless they are providing
+  their own SDL_Storage implementation. If you just need an SDL_Storage, you
+  should use the built-in implementations in SDL, like SDL_OpenTitleStorage()
+  or SDL_OpenUserStorage().
+
+  This function makes a copy of `iface` and the caller does not need to keep
+  it around after this call.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseStorage
+  sa: SDL_GetStorageFileSize
+  sa: SDL_GetStorageSpaceRemaining
+  sa: SDL_INIT_INTERFACE
+  sa: SDL_ReadStorageFile
+  sa: SDL_StorageReady
+  sa: SDL_WriteStorageFile
+
+  </details>
 
   **C implementation:** [SDL_storage.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-182)
 
@@ -1755,6 +2461,22 @@ Opening associates a path and access mode with a handle. Files, directories and 
   fs\sdl\OpenTitleStorage(input_override input_props)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  By default, SDL_OpenTitleStorage uses the generic storage implementation.
+  When the path override is not provided, the generic implementation will use
+  the output of SDL_GetBasePath as the base path.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseStorage
+  sa: SDL_GetStorageFileSize
+  sa: SDL_OpenUserStorage
+  sa: SDL_ReadStorageFile
+
+  </details>
+
   **C implementation:** [SDL_storage.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-89)
 
   Source: [SDL_storage.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L334) · [SDL_storage.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L353)
@@ -1775,6 +2497,26 @@ Opening associates a path and access mode with a handle. Files, directories and 
   ```lm2
   fs\sdl\OpenUserStorage(input_org input_app input_props)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  While title storage can generally be kept open throughout runtime, user
+  storage should only be opened when the client is ready to read/write files.
+  This allows the backend to properly batch file operations and flush them
+  when the container has been closed; ensuring safe and optimal save I/O.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseStorage
+  sa: SDL_GetStorageFileSize
+  sa: SDL_GetStorageSpaceRemaining
+  sa: SDL_OpenTitleStorage
+  sa: SDL_ReadStorageFile
+  sa: SDL_StorageReady
+  sa: SDL_WriteStorageFile
+
+  </details>
 
   **C implementation:** [SDL_storage.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-133)
 
@@ -1964,6 +2706,17 @@ Opening associates a path and access mode with a handle. Files, directories and 
   fs\apr\file_mktemp(input_fp input_templ input_flags input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function  generates  a unique temporary file name from template.
+  The last six characters of template must be XXXXXX and these are replaced
+  with a string that makes the filename unique. Since it will  be  modified,
+  template must not be a string constant, but should be declared as a character
+  array.
+
+  </details>
+
   **C implementation — source variants:** [netware/mktemp.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fmktemp.c&lang=en#line-26) · [unix/mktemp.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fmktemp.c&lang=en#line-176)
 
   Source: [apr_file_io.h:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L966) · [apr_file_io.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L983)
@@ -1974,13 +2727,24 @@ Opening associates a path and access mode with a handle. Files, directories and 
 
 - [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L846)
 
-  Open the specified file. #APR_FOPEN_READ open for reading #APR_FOPEN_WRITE open for writing #APR_FOPEN_CREATE create the file if not there #APR_FOPEN_APPEND file ptr is set to end prior to all writes #APR_FOPEN_TRUNCATE set length to zero if file exists #APR_FOPEN_BINARY not a text file #APR_FOPEN_BUFFERED buffer the data. Default is non-buffered #APR_FOPEN_EXCL return error if #APR_FOPEN_CREATE and file exists #APR_FOPEN_DELONCLOSE delete the file after closing #APR_FOPEN_XTHREAD Platform dependent tag to open the file for use across multiple threads #APR_FOPEN_SHARELOCK Platform dependent support for higher level locked read/write access to support writes across process/machines #APR_FOPEN_NOCLEANUP Do not register a cleanup with the pool passed in on the `pool` argument (see below) #APR_FOPEN_SENDFILE_ENABLED Open with appropriate platform semantics for sendfile operations. Advisory only, apr_socket_sendfile does not check this flag #APR_FOPEN_LARGEFILE Platform dependent flag to enable large file support, see WARNING below #APR_FOPEN_SPARSE Platform dependent flag to enable sparse file support, see WARNING below #APR_FOPEN_NONBLOCK Platform dependent flag to enable non blocking file io If perm is #APR_FPROT_OS_DEFAULT and the file is being created, appropriate default permissions will be used. By default, the returned file descriptor will not be inherited by child processes created by apr_proc_create(). This can be changed using apr_file_inherit_set().
+  Open the specified file. #APR_FOPEN_READ open for reading #APR_FOPEN_WRITE open for writing #APR_FOPEN_CREATE create the file if not there #APR_FOPEN_APPEND file ptr is set to end prior to all writes #APR_FOPEN_TRUNCATE set length to zero if file exists #APR_FOPEN_BINARY not a text file #APR_FOPEN_BUFFERED buffer the data.
 
   **Call shape [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L846):**
 
   ```lm2
   fs\apr\file_open(input_newf input_fname input_flag input_perm input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open the specified file. #APR_FOPEN_READ open for reading #APR_FOPEN_WRITE open for writing #APR_FOPEN_CREATE create the file if not there #APR_FOPEN_APPEND file ptr is set to end prior to all writes #APR_FOPEN_TRUNCATE set length to zero if file exists #APR_FOPEN_BINARY not a text file #APR_FOPEN_BUFFERED buffer the data.
+
+  Default is non-buffered #APR_FOPEN_EXCL return error if #APR_FOPEN_CREATE and file exists #APR_FOPEN_DELONCLOSE delete the file after closing #APR_FOPEN_XTHREAD Platform dependent tag to open the file for use across multiple threads #APR_FOPEN_SHARELOCK Platform dependent support for higher level locked read/write access to support writes across process/machines #APR_FOPEN_NOCLEANUP Do not register a cleanup with the pool passed in on the `pool` argument (see below) #APR_FOPEN_SENDFILE_ENABLED Open with appropriate platform semantics for sendfile operations.
+
+  Advisory only, apr_socket_sendfile does not check this flag #APR_FOPEN_LARGEFILE Platform dependent flag to enable large file support, see WARNING below #APR_FOPEN_SPARSE Platform dependent flag to enable sparse file support, see WARNING below #APR_FOPEN_NONBLOCK Platform dependent flag to enable non blocking file io If perm is #APR_FPROT_OS_DEFAULT and the file is being created, appropriate default permissions will be used. By default, the returned file descriptor will not be inherited by child processes created by apr_proc_create(). This can be changed using apr_file_inherit_set().
+
+  </details>
 
   **C implementation — source variants:** [os2/open.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-33) · [unix/open.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-90) · [win32/open.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-321)
 
@@ -2151,6 +2915,16 @@ Opening associates a path and access mode with a handle. Files, directories and 
   fs\littlefs\lfs_file_close(input_lfs input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Any pending writes are written out to storage as though
+  sync had been called and releases any allocated resources.
+
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6187)
 
   Source: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L596) · [lfs.h:602](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L602)
@@ -2169,6 +2943,16 @@ Opening associates a path and access mode with a handle. Files, directories and 
   fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The mode that the file is opened in is determined by the flags, which
+  are values from the enum lfs_open_flags that are bitwise-ored together.
+
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6150)
 
   Source: [lfs.h:569](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L569) · [lfs.h:575](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L575)
@@ -2186,6 +2970,20 @@ Opening associates a path and access mode with a handle. Files, directories and 
   ```lm2
   fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The mode that the file is opened in is determined by the flags, which
+  are values from the enum lfs_open_flags that are bitwise-ored together.
+
+  The config struct provides additional config options per file as described
+  above. The config struct must remain allocated while the file is open, and
+  the config struct must be zeroed for defaults and backwards compatibility.
+
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6167)
 
@@ -2248,6 +3046,14 @@ Opening associates a path and access mode with a handle. Files, directories and 
   ```lm2
   fs\apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Platforms which do not implement this feature will return
+  #APR_ENOTIMPL.
+
+  </details>
 
   **C implementation — source variants:** [netware/filestat.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-141) · [os2/filestat.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-180) · [unix/filestat.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-184) · [win32/filestat.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-796)
 
@@ -2373,6 +3179,18 @@ Opening associates a path and access mode with a handle. Files, directories and 
   ```lm2
   fs\apr\file_perms_set(input_fname input_perms)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Some platforms may not be able to apply all of the
+  available permission bits; #APR_INCOMPLETE will be returned if some
+  permissions are specified which could not be set.
+
+  warning: Platforms which do not implement this feature will return
+  #APR_ENOTIMPL.
+
+  </details>
 
   **C implementation — source variants:** [netware/filestat.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-131) · [os2/filestat.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-128) · [unix/filestat.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-174) · [win32/filestat.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-567)
 
@@ -2575,6 +3393,21 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   fs\sdl\ReadStorageFile(input_storage input_path input_destination input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The value of `length` must match the length of the file exactly; call
+  SDL_GetStorageFileSize() to get this value. This behavior may be relaxed in
+  a future release.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetStorageFileSize
+  sa: SDL_StorageReady
+  sa: SDL_WriteStorageFile
+
+  </details>
+
   **C implementation:** [SDL_storage.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-244)
 
   Source: [SDL_storage.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L483) · [SDL_storage.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L504)
@@ -2608,6 +3441,18 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function should be called in regular intervals until it returns true -
+  however, it is not recommended to spinwait on this call, as the backend may
+  depend on a synchronous message loop. You might instead poll this in your
+  game's main loop while processing events and drawing a loading screen.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_storage.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-217)
 
@@ -2775,6 +3620,14 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   fs\apr\file_read(input_thefile input_buf input_nbytes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is not possible for both bytes to be read and an #APR_EOF
+  or other error to be returned.  #APR_EINTR is never returned.
+
+  </details>
+
   **C implementation — source variants:** [os2/readwrite.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-27) · [unix/readwrite.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-85) · [win32/readwrite.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-227)
 
   Source: [apr_file_io.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L436) · [apr_file_io.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L453)
@@ -2792,6 +3645,17 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   ```lm2
   fs\apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is possible for both bytes to be read and an error to be
+  returned.  And if *bytes_read is less than nbytes, an accompanying
+  error is _always_ returned.
+
+  #APR_EINTR is never returned.
+
+  </details>
 
   **C implementation:** [fullrw.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=en#line-20)
 
@@ -3049,6 +3913,14 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Takes a buffer and size indicating where to store the read data.
+  Returns the number of bytes read, or a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6219)
 
   Source: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L610) · [lfs.h:614](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L614)
@@ -3066,6 +3938,14 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   ```lm2
   fs\littlefs\lfs_file_rewind(input_lfs input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Equivalent to lfs_file_seek(lfs, file, 0, LFS_SEEK_SET)
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6305)
 
@@ -3085,6 +3965,14 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The change in position is determined by the offset and whence flag.
+  Returns the new position of the file, or a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6255)
 
   Source: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L628) · [lfs.h:632](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L632)
@@ -3102,6 +3990,14 @@ Track the actual number of bytes read, which can be less than requested. Seeking
   ```lm2
   fs\littlefs\lfs_file_tell(input_lfs input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Equivalent to lfs_file_seek(lfs, file, 0, LFS_SEEK_CUR)
+  Returns the position of the file, or a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6290)
 
@@ -3190,6 +4086,45 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the file at `newpath` already exists, it will be overwritten with the
+  contents of the file at `oldpath`.
+
+  This function will block until the copy is complete, which might be a
+  significant time for large files on slow disks. On some platforms, the copy
+  can be handed off to the OS itself, but on others SDL might just open both
+  paths, and read from one and write to the other.
+
+  Note that this is not an atomic operation! If something tries to read from
+  `newpath` while the copy is in progress, it will see an incomplete copy of
+  the data, and if the calling thread terminates (or the power goes out)
+  during the copy, `newpath`'s previous contents will be gone, replaced with
+  an incomplete copy of the data. To avoid this risk, it is recommended that
+  the app copy to a temporary file in the same directory as `newpath`, and if
+  the copy is successful, use SDL_RenamePath() to replace `newpath` with the
+  temporary file. This will ensure that reads of `newpath` will either see a
+  complete copy of the data, or it will see the pre-copy state of `newpath`.
+
+  This function attempts to synchronize the newly-copied data to disk before
+  returning, if the platform allows it, so that the renaming trick will not
+  have a problem in a system crash or power failure, where the file could be
+  renamed but the contents never made it from the system file cache to the
+  physical disk.
+
+  If the copy fails for any reason, the state of `newpath` is undefined. It
+  might be half a copy, it might be the untouched data of what was already
+  there, or it might be a zero-byte file, etc.
+
+  threadsafety: It is safe to call this function from any thread, but this
+  operation is not atomic, so the app might need to protect
+  access to specific paths from other threads if appropriate.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_filesystem.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=en#line-47)
 
   Source: [SDL_filesystem.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L412) · [SDL_filesystem.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L454)
@@ -3211,6 +4146,15 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   fs\sdl\CopyStorageFile(input_storage input_oldpath input_newpath)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
+
   **C implementation:** [SDL_storage.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-363)
 
   Source: [SDL_storage.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L596) · [SDL_storage.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L609)
@@ -3231,6 +4175,17 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   ```lm2
   fs\sdl\WriteStorageFile(input_storage input_path input_source input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetStorageSpaceRemaining
+  sa: SDL_ReadStorageFile
+  sa: SDL_StorageReady
+
+  </details>
 
   **C implementation:** [SDL_storage.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-265)
 
@@ -3361,6 +4316,13 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   ```lm2
   fs\apr\file_copy(input_from_path input_to_path input_perms input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: If the new file already exists, its contents will be overwritten.
+
+  </details>
 
   **C implementation:** [copy.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fcopy.c&lang=en#line-99)
 
@@ -3504,6 +4466,15 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   fs\apr\file_rename(input_from_path input_to_path input_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: If a file exists at the new location, then it will be
+  overwritten.  Moving files or directories across devices may not be
+  possible.
+
+  </details>
+
   **C implementation — source variants:** [os2/open.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-162) · [unix/open.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-268) · [win32/open.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-531)
 
   Source: [apr_file_io.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L269) · [apr_file_io.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L278)
@@ -3540,6 +4511,14 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   fs\apr\file_write(input_thefile input_buf input_nbytes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is possible for both bytes to be written and an error to
+  be returned.  #APR_EINTR is never returned.
+
+  </details>
+
   **C implementation — source variants:** [os2/readwrite.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-125) · [unix/readwrite.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-147) · [win32/readwrite.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-368)
 
   Source: [apr_file_io.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L456) · [apr_file_io.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L471)
@@ -3558,6 +4537,17 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   fs\apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is possible for both bytes to be written and an error to
+  be returned.  And if *bytes_written is less than nbytes, an
+  accompanying error is _always_ returned.
+
+  #APR_EINTR is never returned.
+
+  </details>
+
   **C implementation:** [fullrw.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=en#line-42)
 
   Source: [apr_file_io.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L517) · [apr_file_io.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L537)
@@ -3575,6 +4565,14 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   ```lm2
   fs\apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  apr_file_writev() is available even if the underlying
+  operating system doesn't provide writev().
+
+  </details>
 
   **C implementation — source variants:** [os2/readwrite.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=en#line-198) · [unix/readwrite.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=en#line-227) · [win32/readwrite.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=en#line-521)
 
@@ -3884,6 +4882,14 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   fs\littlefs\lfs_file_sync(input_lfs input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Any pending writes are written out to storage.
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6203)
 
   Source: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L604) · [lfs.h:608](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L608)
@@ -3901,6 +4907,13 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   ```lm2
   fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6273)
 
@@ -3920,6 +4933,16 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Takes a buffer and size indicating the data to write. The file will not
+  actually be updated on the storage until either sync or close is called.
+
+  Returns the number of bytes written, or a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6237)
 
   Source: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L618) · [lfs.h:624](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
@@ -3937,6 +4960,14 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   ```lm2
   fs\littlefs\lfs_remove(input_lfs input_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If removing a directory, the directory must be empty.
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6054)
 
@@ -3956,6 +4987,15 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If an attribute is not found, nothing happens.
+
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6134)
 
   Source: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L557) · [lfs.h:562](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L562)
@@ -3973,6 +5013,16 @@ Writing transfers bytes to a file and reports its result. Flush or sync persists
   ```lm2
   fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the destination exists, it must match the source in type.
+  If the destination is a directory, the directory must be empty.
+
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6070)
 
@@ -4005,6 +5055,16 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
   ```lm2
   fs\sdl\GetStorageFileSize(input_storage input_path input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ReadStorageFile
+  sa: SDL_StorageReady
+
+  </details>
 
   **C implementation:** [SDL_storage.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=en#line-227)
 
@@ -4168,6 +5228,14 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
   fs\apr\file_mtime_set(input_fname input_mtime input_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Platforms which do not implement this feature will return
+  #APR_ENOTIMPL.
+
+  </details>
+
   **C implementation — source variants:** [netware/filestat.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-376) · [os2/filestat.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-225) · [unix/filestat.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-240) · [win32/filestat.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-868)
 
   Source: [apr_file_io.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L883) · [apr_file_io.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L891)
@@ -4239,6 +5307,15 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
   ```lm2
   fs\apr\stat(input_finfo input_fname input_wanted input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If `APR_INCOMPLETE` is returned all the fields in `finfo` may
+  not be filled in, and you need to check the `finfo`->valid bitmask
+  to verify that what you're looking for is there.
+
+  </details>
 
   **C implementation — source variants:** [netware/filestat.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=en#line-313) · [os2/filestat.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=en#line-134) · [unix/filestat.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=en#line-284) · [win32/filestat.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=en#line-573)
 
@@ -4378,6 +5455,14 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
   fs\littlefs\lfs_file_size(input_lfs input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Similar to lfs_file_seek(lfs, file, 0, LFS_SEEK_END)
+  Returns the size of the file, or a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6319)
 
   Source: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L654) · [lfs.h:658](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L658)
@@ -4411,6 +5496,16 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
 
   Calling `run` yields a `lfs_ssize_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: Result is best effort. If files share COW structures, the returned
+  size may be larger than the filesystem actually is.
+
+  Returns the number of allocated blocks, or a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6451)
 
   Source: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L719) · [lfs.h:725](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
@@ -4428,6 +5523,16 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
   ```lm2
   fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find on-disk info about the filesystem
+
+  Fills out the fsinfo structure based on the filesystem found on-disk.
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6437)
 
@@ -4447,6 +5552,22 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
   fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Custom attributes are uniquely identified by an 8-bit type and limited
+  to LFS_ATTR_MAX bytes. When read, if the stored attribute is smaller than
+  the buffer, it will be padded with zeros. If the stored attribute is larger,
+  then it will be silently truncated. If no attribute is found, the error
+  LFS_ERR_NOATTR is returned and the buffer is filled with zeros.
+
+  Returns the size of the attribute, or a negative error code on failure.
+  Note, the returned size is the size of the attribute on disk, irrespective
+  of the size of the buffer. This can be used to dynamically allocate a buffer
+  or check for existence.
+
+  </details>
+
   **C implementation:** [lfs.c:6099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6099)
 
   Source: [lfs.h:529](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L529) · [lfs.h:541](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L541)
@@ -4465,6 +5586,17 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
   fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Custom attributes are uniquely identified by an 8-bit type and limited
+  to LFS_ATTR_MAX bytes. If an attribute is not found, it will be
+  implicitly created.
+
+  Returns a negative error code on failure.
+
+  </details>
+
   **C implementation:** [lfs.c:6116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6116)
 
   Source: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L545) · [lfs.h:552](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L552)
@@ -4482,6 +5614,14 @@ Metadata describes file size, type, permissions and timestamps. Locks control sh
   ```lm2
   fs\littlefs\lfs_stat(input_lfs input_path input_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Fills out the info structure, based on the specified file or directory.
+  Returns a negative error code on failure.
+
+  </details>
 
   **C implementation:** [lfs.c:6085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=en#line-6085)
 
@@ -4609,13 +5749,26 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
 
 - [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4144)
 
-  Maps the first level index lookup to a given memory map. This will make reading big files faster, as the memory map will be used for looking up data pages instead of searching for the indices on the physical medium. When mapping, all affected indicies are found and the information is copied to the array. Whole file or only parts of it may be mapped. The index map will cover file contents from argument offset until and including arguments (offset+len). It is valid to map a longer range than the current file size. The map will then be populated when the file grows. On garbage collections and file data page movements, the map array will be automatically updated. Do not tamper with the map array, as this contains the references to the data pages. Modifying it from outside will corrupt any future readings using this file descriptor. The map will no longer be used when the file descriptor closed or the file is unmapped. This can be useful to get faster and more deterministic timing when reading large files, or when seeking and reading a lot within a file.
+  Maps the first level index lookup to a given memory map. This will make reading big files faster, as the memory map will be used for looking up data pages instead of searching for the indices on the physical medium. When mapping, all affected indicies are found and the information is copied to the array.
 
   **Call shape [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4144):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Maps the first level index lookup to a given memory map. This will make reading big files faster, as the memory map will be used for looking up data pages instead of searching for the indices on the physical medium. When mapping, all affected indicies are found and the information is copied to the array.
+
+  Whole file or only parts of it may be mapped. The index map will cover file contents from argument offset until and including arguments (offset+len). It is valid to map a longer range than the current file size.
+
+  The map will then be populated when the file grows. On garbage collections and file data page movements, the map array will be automatically updated. Do not tamper with the map array, as this contains the references to the data pages.
+
+  Modifying it from outside will corrupt any future readings using this file descriptor. The map will no longer be used when the file descriptor closed or the file is unmapped. This can be useful to get faster and more deterministic timing when reading large files, or when seeking and reading a lot within a file.
+
+  </details>
 
   **C implementation:** [spiffs_hydrogen.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1296)
 
@@ -4980,6 +6133,14 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
   fs\littlefs\lfs_malloc(input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  littlefs current has no alignment requirements, as it only allocates
+  byte-level buffers.
+
+  </details>
+
   **Implementation in header:** [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-245)
 
   Source: [lfs_util.h:241](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L241) · [lfs_util.h:245](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L245)
@@ -4997,6 +6158,13 @@ Helpers size descriptor and cache memory, map indexes to bytes and inspect error
   ```lm2
   fs\littlefs\lfs_max(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Min/max functions for unsigned 32-bit numbers
+
+  </details>
 
   **Implementation in header:** [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=en#line-126)
 

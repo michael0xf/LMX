@@ -41,6 +41,15 @@
   audio\dsp\liquid_dsp\optim_threshold_switch(input__u0 input__u1 input__minimize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  переключатель порога оптимизации
+
+  переключатель порога оптимизации
+
+  </details>
+
   **Реализация C:** [optim.common.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Foptim.common.c&lang=ru#line-41)
 
   Источник: [optim.common.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/optim.common.c#L33) · [liquid.h:10103](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10103)
@@ -58,6 +67,13 @@
   ```lm2
   audio\dsp\liquid_dsp\optim_sort(input__v input__rank input__len input__descending)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сортировать значения по index
+
+  </details>
 
   **Реализация C:** [optim.common.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Foptim.common.c&lang=ru#line-53)
 
@@ -315,6 +331,13 @@
   audio\dsp\liquid_dsp\chromosome_copy(input__parent input__child)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать хромосому
+
+  </details>
+
   **Реализация C:** [gasearch.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-176)
 
   Источник: [gasearch.c:175](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L175) · [liquid.h:10287](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10287)
@@ -332,6 +355,13 @@
   ```lm2
   audio\dsp\liquid_dsp\chromosome_create(input__bits_per_trait input__num_traits)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать хромосому с различными bit/признаками
+
+  </details>
 
   **Реализация C:** [gasearch.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-101)
 
@@ -351,6 +381,13 @@
   audio\dsp\liquid_dsp\chromosome_create_basic(input__num_traits input__bits_per_trait)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать базовую хромосому
+
+  </details>
+
   **Реализация C:** [gasearch.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-139)
 
   Источник: [gasearch.c:136](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L136) · [liquid.h:10280](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10280)
@@ -369,6 +406,13 @@
   audio\dsp\liquid_dsp\chromosome_create_clone(input__parent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать хромосому, клонируя родителя
+
+  </details>
+
   **Реализация C:** [gasearch.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-163)
 
   Источник: [gasearch.c:162](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L162) · [liquid.h:10284](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10284)
@@ -386,6 +430,13 @@
   ```lm2
   audio\dsp\liquid_dsp\chromosome_crossover(input__p1 input__p2 input__c input__threshold)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  скрестить родительские хромосомы и сохранить в дочерней _q: дочернюю хромосому
+
+  </details>
 
   **Реализация C:** [gasearch.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-302)
 
@@ -507,6 +558,13 @@
   audio\dsp\liquid_dsp\chromosome_mutate(input__c input__index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  изменить bit в _index
+
+  </details>
+
   **Реализация C:** [gasearch.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-271)
 
   Источник: [gasearch.c:270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L270) · [liquid.h:10313](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10313)
@@ -615,6 +673,13 @@
   audio\dsp\liquid_dsp\gasearch_create(input__u input__userdata input__parent input__minmax)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте простой object gasearch; parameter указываются внутри _utility : служебная function приспособленности хромосомы
+
+  </details>
+
   **Реализация C:** [gasearch.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-390)
 
   Источник: [gasearch.c:385](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L385) · [liquid.h:10339](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10339)
@@ -632,6 +697,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gasearch_create_advanced(input__utility input__userdata input__parent input__minmax input__population_size input__mutation_rate)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте object gasearch, указав parameter поиска.
+
+  </details>
 
   **Реализация C:** [gasearch.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-405)
 
@@ -651,6 +723,13 @@
   audio\dsp\liquid_dsp\gasearch_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object газового поиска
+
+  </details>
+
   **Реализация C:** [gasearch.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-472)
 
   Источник: [gasearch.c:471](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L471) · [liquid.h:10364](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10364)
@@ -668,6 +747,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gasearch_evolve(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  перебрать одну эволюцию алгоритма поиска
+
+  </details>
 
   **Реализация C:** [gasearch.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-575)
 
@@ -687,6 +773,13 @@
   audio\dsp\liquid_dsp\gasearch_getopt(input__q input__c input__utility_opt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить оптимальную хромосому _g: object поиска ga
+
+  </details>
+
   **Реализация C:** [gasearch.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-614)
 
   Источник: [gasearch.c:610](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L610) · [liquid.h:10393](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10393)
@@ -704,6 +797,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gasearch_print(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать внутренние parameter поиска
+
+  </details>
 
   **Реализация C:** [gasearch.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-488)
 
@@ -723,6 +823,13 @@
   audio\dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_utility)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполните поиск _g : ga search object _tarutility : целевая утилита
+
+  </details>
+
   **Реализация C:** [gasearch.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-558)
 
   Источник: [gasearch.c:554](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L554) · [liquid.h:10382](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10382)
@@ -741,6 +848,13 @@
   audio\dsp\liquid_dsp\gasearch_set_mutation_rate(input__q input__mutation_rate)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить скорость мутации
+
+  </details>
+
   **Реализация C:** [gasearch.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-544)
 
   Источник: [gasearch.c:543](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L543) · [liquid.h:10370](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10370)
@@ -758,6 +872,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gasearch_set_population_size(input__q input__population_size input__selection_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить размер популяции/выборки
+
+  </details>
 
   **Реализация C:** [gasearch.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-504)
 
@@ -787,6 +908,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_create(input__userdata input__v input__num_parameters input__utility input__direction)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создайте object поиска градиента _u: pointer служебной function
+
+  </details>
 
   **Реализация C:** [gradsearch.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=ru#line-98)
 
@@ -824,6 +952,13 @@
   audio\dsp\liquid_dsp\gradsearch_execute(input__q input__max_iterations input__target_utility)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  пакетное выполнение поиска градиента: выполнить множество шагов и остановиться, когда критерии будут выполнены
+
+  </details>
+
   **Реализация C:** [gradsearch.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=ru#line-218)
 
   Источник: [gradsearch.c:216](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gradsearch.c#L216) · [liquid.h:10198](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10198)
@@ -841,6 +976,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_print(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  статус печати
+
+  </details>
 
   **Реализация C:** [gradsearch.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=ru#line-136)
 
@@ -877,6 +1019,13 @@
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_create(input__userdata input__v input__num_parameters input__u input__direction)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object поиска method квазиньютона
+
+  </details>
 
   **Реализация C:** [qnsearch.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=ru#line-69)
 
@@ -1006,6 +1155,13 @@
   audio\dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  n-мерная мультимодальная function полезности (минимум при _v = {0,0,0...}
+
+  </details>
+
   **Реализация C:** [utilities.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Futilities.c&lang=ru#line-81)
 
   Источник: [utilities.c:77](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/utilities.c#L77) · [liquid.h:10154](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10154)
@@ -1023,6 +1179,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_rosenbrock(input__userdata input__v input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  n-мерная function полезности Розенброка, минимум при _v = {1,1,1...}
+
+  </details>
 
   **Реализация C:** [utilities.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Futilities.c&lang=ru#line-32)
 
@@ -1053,6 +1216,13 @@
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  n-мерная спиральная function полезности (минимум при _v = {0,0,0...}
+
+  </details>
 
   **Реализация C:** [utilities.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Futilities.c&lang=ru#line-108)
 

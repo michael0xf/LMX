@@ -92,6 +92,19 @@ A string buffer has length and capacity; an owning string releases allocated mem
   text\sdl\GUIDToString(input_guid input_pszGUID input_cbGUID)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convert the guid to a printable string
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StringToGUID
+
+  </details>
+
   **C implementation:** [SDL_guid.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=en#line-24)
 
   Source: [SDL_guid.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL_guid.c#L23) · [SDL_guid.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_guid.h#L67)
@@ -115,6 +128,44 @@ A string buffer has length and capacity; an owning string releases allocated mem
   text\sdl\GetPreferredLocales(input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returned language strings are in the format xx, where 'xx' is an ISO-639
+  language specifier (such as "en" for English, "de" for German, etc).
+  Country strings are in the format YY, where "YY" is an ISO-3166 country
+  code (such as "US" for the United States, "CA" for Canada, etc). Country
+  might be NULL if there's no specific guidance on them (so you might get {
+  "en", "US" } for American English, but { "en", NULL } means "English
+  language, generically"). Language strings are never NULL, except to
+  terminate the array.
+
+  Please note that not all of these strings are 2 characters; some are three
+  or more.
+
+  The returned list of locales are in the order of the user's preference. For
+  example, a German citizen that is fluent in US English and knows enough
+  Japanese to navigate around Tokyo might have a list like: { "de", "en_US",
+  "jp", NULL }. Someone from England might prefer British English (where
+  "color" is spelled "colour", etc), but will settle for anything like it: {
+  "en_GB", "en", NULL }.
+
+  This function returns NULL on error, including when the platform does not
+  supply this information at all.
+
+  This might be a "slow" call that has to query the operating system. It's
+  best to ask for this once and save the results. However, this list can
+  change, usually because the user has changed a system preference outside of
+  your program; SDL will send an SDL_EVENT_LOCALE_CHANGED event in this case,
+  if possible, and you can call this function again to get an updated copy of
+  preferred locales.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_locale.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Flocale%2FSDL_locale.c&lang=en#line-101)
 
   Source: [SDL_locale.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_locale.h#L66) · [SDL_locale.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_locale.h#L109)
@@ -134,6 +185,23 @@ A string buffer has length and capacity; an owning string releases allocated mem
   ```lm2
   text\sdl\StringToGUID(input_pchGUID)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Performs no error checking. If this function is given a string containing
+  an invalid GUID, the function will silently succeed, but the GUID generated
+  will not be useful.
+
+  convert the string version of a guid to the struct
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GUIDToString
+
+  </details>
 
   **C implementation:** [SDL_guid.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=en#line-69)
 
@@ -171,6 +239,23 @@ A string buffer has length and capacity; an owning string releases allocated mem
 
   The text length is 3 bytes and the buffer size is 4.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Counts the bytes in `str`, excluding the null terminator.
+
+  If you need the length of a UTF-8 string, consider using SDL_utf8strlen().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_strnlen
+  sa: SDL_utf8strlen
+  sa: SDL_utf8strnlen
+
+  </details>
+
   **C implementation:** [SDL_string.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-724)
 
   Source: [SDL_stdinc.h:3019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3019) · [SDL_stdinc.h:3037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3037)
@@ -190,6 +275,24 @@ A string buffer has length and capacity; an owning string releases allocated mem
   ```lm2
   text\sdl\strlwr(input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only convert ASCII
+  values 'A' through 'Z' to lowercase.
+
+  This function operates on a null-terminated string of bytes--even if it is
+  malformed UTF-8!--and converts ASCII characters 'A' through 'Z' to their
+  lowercase equivalents in-place, returning the original `str` pointer.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_strupr
+
+  </details>
 
   **C implementation:** [SDL_string.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1057)
 
@@ -212,6 +315,24 @@ A string buffer has length and capacity; an owning string releases allocated mem
   text\sdl\strnlen(input_str input_maxlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Counts up to a maximum of `maxlen` bytes in `str`, excluding the null
+  terminator.
+
+  If you need the length of a UTF-8 string, consider using SDL_utf8strnlen().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_strlen
+  sa: SDL_utf8strlen
+  sa: SDL_utf8strnlen
+
+  </details>
+
   **C implementation:** [SDL_string.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-737)
 
   Source: [SDL_stdinc.h:3039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3039) · [SDL_stdinc.h:3061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3061)
@@ -232,6 +353,22 @@ A string buffer has length and capacity; an owning string releases allocated mem
   ```lm2
   text\sdl\strnstr(input_haystack input_needle input_maxlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The search ends once it finds the requested substring, or a null terminator
+  byte to end the string, or `maxlen` bytes have been examined. It is
+  possible to use this function on a string without a null terminator.
+
+  Note that this looks for strings of _bytes_, not _characters_, so it's
+  legal to search for malformed and incomplete UTF-8 sequences.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1105)
 
@@ -254,6 +391,15 @@ A string buffer has length and capacity; an owning string releases allocated mem
   text\sdl\strpbrk(input_str input_breakset)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:2479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-2479)
 
   Source: [SDL_stdinc.h:3954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3954) · [SDL_stdinc.h:3970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3970)
@@ -273,6 +419,24 @@ A string buffer has length and capacity; an owning string releases allocated mem
   ```lm2
   text\sdl\strrev(input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This reverses a null-terminated string in-place. Only the content of the
+  string is reversed; the null-terminator character remains at the end of the
+  reversed string.
+
+  **WARNING**: This function reverses the _bytes_ of the string, not the
+  codepoints. If `str` is a UTF-8 string with Unicode codepoints > 127, this
+  will ruin the string data. You should only use this function on strings
+  that are completely comprised of low ASCII characters.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1029)
 
@@ -294,6 +458,24 @@ A string buffer has length and capacity; an owning string releases allocated mem
   text\sdl\strupr(input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only convert ASCII
+  values 'A' through 'Z' to uppercase.
+
+  This function operates on a null-terminated string of bytes--even if it is
+  malformed UTF-8!--and converts ASCII characters 'a' through 'z' to their
+  uppercase equivalents in-place, returning the original `str` pointer.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_strlwr
+
+  </details>
+
   **C implementation:** [SDL_string.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1047)
 
   Source: [SDL_stdinc.h:3212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3212) · [SDL_stdinc.h:3231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3231)
@@ -311,6 +493,16 @@ A string buffer has length and capacity; an owning string releases allocated mem
   ```lm2
   text\apr\cstr_atoui(input_n input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The behaviour otherwise is as described for apr_cstr_strtoui64(),
+  including the upper limit of APR_INT64_MAX.
+
+  since: New in 1.6.
+
+  </details>
 
   **C implementation:** [apr_cstr.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-345)
 
@@ -330,6 +522,16 @@ A string buffer has length and capacity; an owning string releases allocated mem
   text\apr\cstr_atoui64(input_n input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The behaviour otherwise is as described for apr_cstr_strtoui64(),
+  including the upper limit of APR_INT64_MAX.
+
+  since: New in 1.6.
+
+  </details>
+
   **C implementation:** [apr_cstr.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-340)
 
   Source: [apr_cstr.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L252) · [apr_cstr.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L262)
@@ -348,6 +550,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
   text\apr\cstr_count_newlines(input_msg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: New in 1.6.
+
+  </details>
+
   **C implementation:** [apr_cstr.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-150)
 
   Source: [apr_cstr.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L127) · [apr_cstr.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L133)
@@ -365,6 +574,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
   ```lm2
   text\apr\cstr_skip_prefix(input_str input_prefix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: New in 1.6.
+
+  </details>
 
   **C implementation:** [apr_cstr.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-390)
 
@@ -385,6 +601,17 @@ A string buffer has length and capacity; an owning string releases allocated mem
   ```lm2
   text\apr\filepath_name_get(input_pathname)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For example:
+  "/foo/bar/gum"    -> "gum"
+  "/foo/bar/gum/"   -> ""
+  "gum"             -> "gum"
+  "bs\\path\\stuff" -> "stuff"
+
+  </details>
 
   **C implementation:** [apr_cpystrn.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-198)
 
@@ -801,6 +1028,24 @@ A string buffer has length and capacity; an owning string releases allocated mem
   text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Take a copy of the string data referred to by `s` and `slen` and
+  intern it.  The resulting ::lwc_string can be used for simple and
+  caseless comparisons by ::lwc_string_isequal and
+  ::lwc_string_caseless_isequal respectively.
+
+  note: The memory pointed to by `s` is not referenced by the result.
+  note: If the string was already present, its reference count is
+  incremented rather than allocating more memory.
+
+  note: The returned string is currently NULL-terminated but this
+  will not necessarily be the case in future.  Try not to rely
+  on it.
+
+  </details>
+
   **C implementation:** [libwapcaplet.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-143)
 
   Source: [libwapcaplet.h:67](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L67) · [libwapcaplet.h:90](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L90)
@@ -819,6 +1064,17 @@ A string buffer has length and capacity; an owning string releases allocated mem
   text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If there are no strings found in the context, then this has the
+  side effect of removing the global context which will reduce the
+  chances of false-positives on leak checkers.
+
+  * Iteration ***
+
+  </details>
+
   **C implementation:** [libwapcaplet.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-270)
 
   Source: [libwapcaplet.c:267](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/src/libwapcaplet.c#L267) · [libwapcaplet.h:323](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L323)
@@ -836,6 +1092,13 @@ A string buffer has length and capacity; an owning string releases allocated mem
   ```lm2
   text\libwapcaplet\lwc_string_destroy(input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This destroys an lwc_string whose reference count indicates that it should be.
+
+  </details>
 
   **C implementation:** [libwapcaplet.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-187)
 
@@ -862,6 +1125,18 @@ A string buffer has length and capacity; an owning string releases allocated mem
   ```lm2
   text\libwapcaplet\lwc_string_ref(input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This increases the reference count on the given string. You should
+  use this when copying a string pointer into a persistent data
+  structure.
+
+  note: Use this if copying the string and intending both sides to retain
+  ownership.
+
+  </details>
 
   **Implementation in header:** [libwapcaplet.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=en#line-140)
 
@@ -928,6 +1203,18 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   The digit passes the test. A space would fail it.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only treat ASCII values
+  for English 'a-z', 'A-Z', and '0-9' as true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-512)
 
   Source: [SDL_stdinc.h:2198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2198) · [SDL_stdinc.h:2211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2211)
@@ -963,6 +1250,18 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   The result is zero, so the hyphen fails the check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only treat ASCII values
+  for English 'a-z' and 'A-Z' as true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-511)
 
   Source: [SDL_stdinc.h:2183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2183) · [SDL_stdinc.h:2196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2196)
@@ -983,6 +1282,18 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   text\sdl\isblank(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only treat ASCII values
+  0x20 (space) or 0x9 (tab) as true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-524)
 
   Source: [SDL_stdinc.h:2213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2213) · [SDL_stdinc.h:2226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2226)
@@ -1002,6 +1313,18 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   ```lm2
   text\sdl\iscntrl(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only treat ASCII values
+  0 through 0x1F, and 0x7F, as true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-521)
 
@@ -1038,6 +1361,18 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   It is the ASCII code for `7`. The result is nonzero.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only treat ASCII values
+  '0' (0x30) through '9' (0x39), as true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-513)
 
   Source: [SDL_stdinc.h:2243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2243) · [SDL_stdinc.h:2256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2256)
@@ -1057,6 +1392,24 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   ```lm2
   text\sdl\isgraph(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Be advised that "printable" has a definition that goes back to text
+  terminals from the dawn of computing, making this a sort of special case
+  function that is not suitable for Unicode (or most any) text management.
+
+  **WARNING**: Regardless of system locale, this is equivalent to
+  `(SDL_isprint(x)) && ((x) != ' ')`.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_isprint
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-520)
 
@@ -1078,6 +1431,18 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   text\sdl\islower(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only treat ASCII values
+  'a' through 'z' as true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-518)
 
   Source: [SDL_stdinc.h:2328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2328) · [SDL_stdinc.h:2341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2341)
@@ -1098,6 +1463,22 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   text\sdl\isprint(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Be advised that "printable" has a definition that goes back to text
+  terminals from the dawn of computing, making this a sort of special case
+  function that is not suitable for Unicode (or most any) text management.
+
+  **WARNING**: Regardless of system locale, this will only treat ASCII values
+  ' ' (0x20) through '~' (0x7E) as true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-519)
 
   Source: [SDL_stdinc.h:2343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2343) · [SDL_stdinc.h:2360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2360)
@@ -1117,6 +1498,21 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   ```lm2
   text\sdl\ispunct(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this is equivalent to
+  `((SDL_isgraph(x)) && (!SDL_isalnum(x)))`.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_isgraph
+  sa: SDL_isalnum
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-515)
 
@@ -1153,6 +1549,25 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   The nonzero result identifies a whitespace character.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only treat the
+  following ASCII values as true:
+
+  - space (0x20)
+  - tab (0x09)
+  - newline (0x0A)
+  - vertical tab (0x0B)
+  - form feed (0x0C)
+  - return (0x0D)
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-516)
 
   Source: [SDL_stdinc.h:2291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2291) · [SDL_stdinc.h:2311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2311)
@@ -1172,6 +1587,18 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   ```lm2
   text\sdl\isupper(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only treat ASCII values
+  'A' through 'Z' as true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-517)
 
@@ -1208,6 +1635,18 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   A nonzero answer confirms that the letter is allowed.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only treat ASCII values
+  'A' through 'F', 'a' through 'f', and '0' through '9', as true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-514)
 
   Source: [SDL_stdinc.h:2258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2258) · [SDL_stdinc.h:2271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2271)
@@ -1228,6 +1667,28 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   ```lm2
   text\sdl\strcasestr(input_haystack input_needle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will work with Unicode strings, using a technique called
+  "case-folding" to handle the vast majority of case-sensitive human
+  languages regardless of system locale. It can deal with expanding values: a
+  German Eszett character can compare against two ASCII 's' chars and be
+  considered a match, for example. A notable exception: it does not handle
+  the Turkish 'i' character; human language is complicated!
+
+  Since this handles Unicode, it expects the strings to be well-formed UTF-8
+  and not a null-terminated string of arbitrary bytes. Bytes that are not
+  valid UTF-8 are treated as Unicode character U+FFFD (REPLACEMENT
+  CHARACTER), which is to say two strings of random bits may turn out to
+  match if they convert to the same amount of replacement characters.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1134)
 
@@ -1264,6 +1725,21 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
 
   The result is 97, the ASCII code for `a`.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only convert ASCII
+  values 'A' through 'Z' to lowercase.
+
+  This function returns the lowercase equivalent of `x`. If a character
+  cannot be converted, or is already lowercase, this function returns `x`.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-523)
 
   Source: [SDL_stdinc.h:2401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2401) · [SDL_stdinc.h:2417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2417)
@@ -1298,6 +1774,21 @@ Predicates classify a character as a digit, letter, whitespace or punctuation. B
   ```
 
   The result is 90, the code for `Z`.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **WARNING**: Regardless of system locale, this will only convert ASCII
+  values 'a' through 'z' to uppercase.
+
+  This function returns the uppercase equivalent of `x`. If a character
+  cannot be converted, or is already uppercase, this function returns `x`.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-522)
 
@@ -1716,6 +2207,28 @@ Comparison determines string order; search locates a character or substring. Len
   text\sdl\strcasecmp(input_str1 input_str2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will work with Unicode strings, using a technique called
+  "case-folding" to handle the vast majority of case-sensitive human
+  languages regardless of system locale. It can deal with expanding values: a
+  German Eszett character can compare against two ASCII 's' chars and be
+  considered a match, for example. A notable exception: it does not handle
+  the Turkish 'i' character; human language is complicated!
+
+  Since this handles Unicode, it expects the string to be well-formed UTF-8
+  and not a null-terminated string of arbitrary bytes. Bytes that are not
+  valid UTF-8 are treated as Unicode character U+FFFD (REPLACEMENT
+  CHARACTER), which is to say two strings of random bits may turn out to
+  match if they convert to the same amount of replacement characters.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1381)
 
   Source: [SDL_stdinc.h:3886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3886) · [SDL_stdinc.h:3912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3912)
@@ -1736,6 +2249,21 @@ Comparison determines string order; search locates a character or substring. Len
   ```lm2
   text\sdl\strchr(input_str input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The search ends once it finds the requested byte value, or a null
+  terminator byte to end the string.
+
+  Note that this looks for _bytes_, not _characters_, so you cannot match
+  against a Unicode codepoint > 255, regardless of character encoding.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1067)
 
@@ -1759,6 +2287,20 @@ Comparison determines string order; search locates a character or substring. Len
   text\sdl\strcmp(input_str1 input_str2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Due to the nature of UTF-8 encoding, this will work with Unicode strings,
+  since effectively this function just compares bytes until it hits a
+  null-terminating character. Also due to the nature of UTF-8, this can be
+  used with SDL_qsort() to put strings in (roughly) alphabetical order.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1342)
 
   Source: [SDL_stdinc.h:3836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3836) · [SDL_stdinc.h:3854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3854)
@@ -1780,6 +2322,38 @@ Comparison determines string order; search locates a character or substring. Len
   ```lm2
   text\sdl\strncasecmp(input_str1 input_str2 input_maxlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will work with Unicode strings, using a technique called
+  "case-folding" to handle the vast majority of case-sensitive human
+  languages regardless of system locale. It can deal with expanding values: a
+  German Eszett character can compare against two ASCII 's' chars and be
+  considered a match, for example. A notable exception: it does not handle
+  the Turkish 'i' character; human language is complicated!
+
+  Since this handles Unicode, it expects the string to be well-formed UTF-8
+  and not a null-terminated string of arbitrary bytes. Bytes that are not
+  valid UTF-8 are treated as Unicode character U+FFFD (REPLACEMENT
+  CHARACTER), which is to say two strings of random bits may turn out to
+  match if they convert to the same amount of replacement characters.
+
+  Note that while this function is intended to be used with UTF-8, `maxlen`
+  specifies a _byte_ limit! If the limit lands in the middle of a multi-byte
+  UTF-8 sequence, it may convert a portion of the final character to one or
+  more Unicode character U+FFFD (REPLACEMENT CHARACTER) so as not to overflow
+  a buffer.
+
+  `maxlen` specifies a maximum number of bytes to compare; if the strings
+  match to this number of bytes (or both have matched to a null-terminator
+  character before this number of bytes), they will be considered equal.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1386)
 
@@ -1803,6 +2377,29 @@ Comparison determines string order; search locates a character or substring. Len
   text\sdl\strncmp(input_str1 input_str2 input_maxlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Due to the nature of UTF-8 encoding, this will work with Unicode strings,
+  since effectively this function just compares bytes until it hits a
+  null-terminating character. Also due to the nature of UTF-8, this can be
+  used with SDL_qsort() to put strings in (roughly) alphabetical order.
+
+  Note that while this function is intended to be used with UTF-8, it is
+  doing a bytewise comparison, and `maxlen` specifies a _byte_ limit! If the
+  limit lands in the middle of a multi-byte UTF-8 sequence, it will only
+  compare a portion of the final character.
+
+  `maxlen` specifies a maximum number of bytes to compare; if the strings
+  match to this number of bytes (or both have matched to a null-terminator
+  character before this number of bytes), they will be considered equal.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1361)
 
   Source: [SDL_stdinc.h:3856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3856) · [SDL_stdinc.h:3884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3884)
@@ -1823,6 +2420,20 @@ Comparison determines string order; search locates a character or substring. Len
   ```lm2
   text\sdl\strrchr(input_str input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The search must go until it finds a null terminator byte to end the string.
+
+  Note that this looks for _bytes_, not _characters_, so you cannot match
+  against a Unicode codepoint > 255, regardless of character encoding.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1087)
 
@@ -1845,6 +2456,21 @@ Comparison determines string order; search locates a character or substring. Len
   text\sdl\strstr(input_haystack input_needle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The search ends once it finds the requested substring, or a null terminator
+  byte to end the string.
+
+  Note that this looks for strings of _bytes_, not _characters_, so it's
+  legal to search for malformed and incomplete UTF-8 sequences.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1125)
 
   Source: [SDL_stdinc.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3293) · [SDL_stdinc.h:3311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3311)
@@ -1862,6 +2488,17 @@ Comparison determines string order; search locates a character or substring. Len
   ```lm2
   text\apr\cstr_casecmp(input_str1 input_str2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns in integer greater than, equal to, or less than 0,
+  according to whether `str1` is considered greater than, equal to,
+  or less than `str2.`
+
+  since: New in 1.6.
+
+  </details>
 
   **C implementation:** [apr_cstr.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-283)
 
@@ -1881,6 +2518,17 @@ Comparison determines string order; search locates a character or substring. Len
   text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns in integer greater than, equal to, or less than 0,
+  according to whether `str1` is considered greater than, equal to,
+  or less than `str2.`
+
+  since: New in 1.6.
+
+  </details>
+
   **C implementation:** [apr_cstr.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-300)
 
   Source: [apr_cstr.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L163) · [apr_cstr.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L175)
@@ -1898,6 +2546,13 @@ Comparison determines string order; search locates a character or substring. Len
   ```lm2
   text\apr\cstr_match_glob_list(input_str input_list)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: New in 1.6
+
+  </details>
 
   **C implementation:** [apr_cstr.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-78)
 
@@ -1917,6 +2572,13 @@ Comparison determines string order; search locates a character or substring. Len
   text\apr\cstr_match_list(input_str input_list)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: New in 1.6
+
+  </details>
+
   **C implementation:** [apr_cstr.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-94)
 
   Source: [apr_cstr.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L107) · [apr_cstr.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L111)
@@ -1934,6 +2596,49 @@ Comparison determines string order; search locates a character or substring. Len
   ```lm2
   text\apr\fnmatch(input_pattern input_strings input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  With all flags unset, a pattern is interpreted as such:
+
+  PATTERN: Backslash followed by any character, including another
+  backslash.
+  MATCHES: That character exactly.
+
+  PATTERN: ?
+  MATCHES: Any single character.
+
+  PATTERN: *
+  MATCHES: Any sequence of zero or more characters. (Note that multiple
+  *s in a row are equivalent to one.)
+
+  PATTERN: Any character other than \?*[ or a \ at the end of the pattern
+  MATCHES: That character exactly. (Case sensitive.)
+
+  PATTERN: [ followed by a class description followed by ]
+  MATCHES: A single character described by the class description.
+  (Never matches, if the class description reaches until the
+  end of the string without a ].) If the first character of
+  the class description is ^ or !, the sense of the description
+  is reversed. The rest of the class description is a list of
+  single characters or pairs of characters separated by -. Any
+  of those characters can have a backslash in front of them,
+  which is ignored; this lets you use the characters ] and -
+  in the character class, as well as ^ and ! at the
+  beginning.
+
+  The pattern matches a single character if it
+  is one of the listed characters or falls into one of the
+  listed ranges (inclusive, case sensitive). Ranges with
+  the first character larger than the second are legal but
+  never match. Edge cases: [] never matches, and [^] and [!]
+  always match without consuming a character.
+
+  Note that these patterns attempt to match the entire string, not
+  just find a substring matching the pattern.
+
+  </details>
 
   **C implementation:** [apr_fnmatch.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_fnmatch.c&lang=en#line-194)
 
@@ -2265,6 +2970,13 @@ Comparison determines string order; search locates a character or substring. Len
   text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public functions:
+
+  </details>
+
   **C implementation:** [re.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-73)
 
   Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.c#L72) · [re.h:57](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L57)
@@ -2333,6 +3045,21 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   text\sdl\strdup(input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allocates enough space for a null-terminated copy of `str`, using
+  SDL_malloc, and then makes a copy of the string into this space.
+
+  The returned string is owned by the caller, and should be passed to
+  SDL_free when no longer needed.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1008)
 
   Source: [SDL_stdinc.h:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3148) · [SDL_stdinc.h:3164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3164)
@@ -2350,6 +3077,25 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
 
   **Call form `SDL_strlcat`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function appends up to `maxlen` - SDL_strlen(dst) - 1 characters from
+  `src` to the end of the string in `dst`, then appends a null terminator.
+
+  `src` and `dst` must not overlap.
+
+  If `maxlen` - SDL_strlen(dst) - 1 is less than or equal to 0, then `dst` is
+  unmodified.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_strlcpy
+
+  </details>
+
   **C implementation:** [SDL_string.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-994)
 
   Source: [SDL_stdinc.h:3120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3120) · [SDL_stdinc.h:3146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3146)
@@ -2366,6 +3112,27 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   `src`.
 
   **Call form `SDL_strlcpy`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function copies up to `maxlen` - 1 characters from `src` to `dst`,
+  then appends a null terminator.
+
+  If `maxlen` is 0, no characters are copied and no null terminator is
+  written.
+
+  If you want to copy an UTF-8 string but need to ensure that multi-byte
+  sequences are not truncated, consider using SDL_utf8strlcpy().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_strlcat
+  sa: SDL_utf8strlcpy
+
+  </details>
 
   **C implementation:** [SDL_string.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-926)
 
@@ -2387,6 +3154,26 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   text\sdl\strndup(input_str input_maxlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allocates enough space for a null-terminated copy of `str`, up to
+  `maxlen` bytes, using SDL_malloc, and then makes a copy of the string into
+  this space.
+
+  If the string is longer than `maxlen` bytes, the returned string will be
+  `maxlen` bytes long, plus a null-terminator character that isn't included
+  in the count.
+
+  The returned string is owned by the caller, and should be passed to
+  SDL_free when no longer needed.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1018)
 
   Source: [SDL_stdinc.h:3166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3166) · [SDL_stdinc.h:3189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3189)
@@ -2407,6 +3194,19 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   text\apr\cpystrn(input_dst input_src input_dst_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note the differences between this function and strncpy():
+  1) strncpy() doesn't always NUL terminate; apr_cpystrn() does.
+  2) strncpy() pads the destination string with NULs, which is often
+  unnecessary; apr_cpystrn() does not.
+  3) strncpy() returns a pointer to the beginning of the dst string;
+  apr_cpystrn() returns a pointer to the NUL terminator of dst,
+  to allow a check for truncation.
+
+  </details>
+
   **C implementation:** [apr_cpystrn.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-46)
 
   Source: [apr_strings.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L185) · [apr_strings.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L207)
@@ -2424,6 +3224,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   ```lm2
   text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: New in 1.6
+
+  </details>
 
   **C implementation:** [apr_cstr.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-30)
 
@@ -2797,6 +3604,13 @@ Copying and concatenation require sufficient destination capacity. Allocating fu
   text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Intern a subsequence of the provided ::lwc_string.
+
+  </details>
+
   **C implementation:** [libwapcaplet.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=en#line-152)
 
   Source: [libwapcaplet.h:93](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L93) · [libwapcaplet.h:105](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L105)
@@ -2826,6 +3640,24 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return an array of copies of those substrings (plain const char*),
+  allocating both the array and the copies in `pool.`
+
+  None of the elements added to the array contain any of the
+  characters in `sep_chars`, and none of the new elements are empty
+  (thus, it is possible that the returned array will have length
+  zero).
+
+  If `chop_whitespace` is TRUE, then remove leading and trailing
+  whitespace from the returned strings.
+
+  since: New in 1.6
+
+  </details>
+
   **C implementation:** [apr_cstr.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-67)
 
   Source: [apr_cstr.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L65) · [apr_cstr.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L81)
@@ -2843,6 +3675,15 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   ```lm2
   text\apr\cstr_tokenize(input_sep input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The content of `*str` may be modified by this function.
+
+  since: New in 1.6.
+
+  </details>
 
   **C implementation:** [apr_cstr.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-110)
 
@@ -2865,6 +3706,16 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   text\apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Any non ascii character will be encoded as '\\xHH', where HH is the hex
+  code of the character.
+
+  If quote is not zero, the double quote character will also be escaped.
+
+  </details>
+
   **C implementation:** [apr_escape.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-831)
 
   Source: [apr_escape.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L303) · [apr_escape.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L322)
@@ -2885,6 +3736,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   ```lm2
   text\apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If toasc is not zero, any non ascii character will be encoded as
+  '%\#ddd;', where ddd is the decimal code of the character.
+
+  </details>
 
   **C implementation:** [apr_escape.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-526)
 
@@ -2947,6 +3806,14 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   text\apr\escape_path(input_escaped input_path input_slen input_partial input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If partial is set, os_escape_path() assumes that the path will be appended to
+  something with a '/' in it (and thus does not prefix "./").
+
+  </details>
+
   **C implementation:** [apr_escape.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-369)
 
   Source: [apr_escape.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L168) · [apr_escape.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L187)
@@ -2988,6 +3855,13 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   ```lm2
   text\apr\escape_shell(input_escaped input_str input_slen input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Shell escaping causes characters to be prefixed with a '\' character.
+
+  </details>
 
   **C implementation:** [apr_escape.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-41)
 
@@ -3123,6 +3997,16 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   text\apr\pescape_echo(input_p input_str input_quote)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Any non ascii character will be encoded as '\\xHH', where HH is the hex
+  code of the character.
+
+  If quote is not zero, the double quote character will also be escaped.
+
+  </details>
+
   **C implementation:** [apr_escape.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-961)
 
   Source: [apr_escape.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L325) · [apr_escape.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L342)
@@ -3207,6 +4091,20 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   text\apr\pescape_path(input_p input_str input_partial)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In all cases if a ':' occurs before the first '/' in the URL, the URL should
+  be prefixed with "./" (or the ':' escaped). In the case of Unix, this means
+  leaving '/' alone, but otherwise doing what escape_path_segment() does. For
+  efficiency reasons, we don't use escape_path_segment(), which is provided for
+  reference. Again, RFC 1808 is where this stuff is defined.
+
+  If partial is set, os_escape_path() assumes that the path will be appended to
+  something with a '/' in it (and thus does not prefix "./").
+
+  </details>
+
   **C implementation:** [apr_escape.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-433)
 
   Source: [apr_escape.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L190) · [apr_escape.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L208)
@@ -3248,6 +4146,15 @@ Splitting extracts parts separated by delimiters. Escaping prepares text for a s
   ```lm2
   text\apr\pescape_shell(input_p input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Shell escaping causes characters to be prefixed with a '\' character.
+
+  If no characters were escaped, the original string is returned.
+
+  </details>
 
   **C implementation:** [apr_escape.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=en#line-100)
 
@@ -3474,6 +4381,25 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
 
   The result is 2750 grams. The input uses a decimal point.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The result of calling `SDL_atof(str)` is equivalent to `SDL_strtod(str,
+  NULL)`.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atoi
+  sa: SDL_strtol
+  sa: SDL_strtoul
+  sa: SDL_strtoll
+  sa: SDL_strtoull
+  sa: SDL_strtod
+
+  </details>
+
   **C implementation:** [SDL_string.c:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1263)
 
   Source: [SDL_stdinc.h:3648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3648) · [SDL_stdinc.h:3668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3668)
@@ -3494,6 +4420,26 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   text\sdl\atoi(input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The result of calling `SDL_atoi(str)` is equivalent to
+  `(int)SDL_strtol(str, NULL, 10)`.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atof
+  sa: SDL_strtol
+  sa: SDL_strtoul
+  sa: SDL_strtoll
+  sa: SDL_strtoull
+  sa: SDL_strtod
+  sa: SDL_itoa
+
+  </details>
+
   **C implementation:** [SDL_string.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1254)
 
   Source: [SDL_stdinc.h:3625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3625) · [SDL_stdinc.h:3646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3646)
@@ -3509,6 +4455,20 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   **Result:** the number of items that matched the format string.
 
   **Call form `SDL_sscanf`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Scan a string, matching a format string, converting each '%' item and
+  storing it to pointers provided through variable arguments.
+
+  ... a list of pointers to values to be filled in with scanned items.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1393)
 
@@ -3530,6 +4490,29 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   text\sdl\strtod(input_str input_endp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function makes fewer guarantees than the C runtime `strtod`:
+
+  - Only decimal notation is guaranteed to be supported. The handling of
+  scientific and hexadecimal notation is unspecified.
+  - Whether or not INF and NAN can be parsed is unspecified.
+  - The precision of the result is unspecified.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atoi
+  sa: SDL_atof
+  sa: SDL_strtol
+  sa: SDL_strtoll
+  sa: SDL_strtoul
+  sa: SDL_strtoull
+
+  </details>
+
   **C implementation:** [SDL_string.c:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1328)
 
   Source: [SDL_stdinc.h:3807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3807) · [SDL_stdinc.h:3834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3834)
@@ -3549,6 +4532,29 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   ```lm2
   text\sdl\strtok_r(input_str input_delim input_saveptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Break a string up into a series of tokens.
+
+  To start tokenizing a new string, `str` should be the non-NULL address of
+  the string to start tokenizing. Future calls to get the next token from the
+  same string should specify a NULL.
+
+  Note that this function will overwrite pieces of `str` with null chars to
+  split it into tokens. This function cannot be used with const/read-only
+  strings!
+
+  `saveptr` just needs to point to a `char *` that can be overwritten; SDL
+  will use this to save tokenizing state between calls. It is initialized if
+  `str` is non-NULL, and used to resume tokenizing when `str` is NULL.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_strtokr.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_strtokr.c&lang=en#line-24)
 
@@ -3570,6 +4576,30 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   text\sdl\strtol(input_str input_endp input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `str` starts with whitespace, then those whitespace characters are
+  skipped before attempting to parse the number.
+
+  If the parsed number does not fit inside a `long`, the result is clamped to
+  the minimum and maximum representable `long` values.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atoi
+  sa: SDL_atof
+  sa: SDL_strtoul
+  sa: SDL_strtoll
+  sa: SDL_strtoull
+  sa: SDL_strtod
+  sa: SDL_ltoa
+  sa: SDL_wcstol
+
+  </details>
+
   **C implementation:** [SDL_string.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1272)
 
   Source: [SDL_stdinc.h:3670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3670) · [SDL_stdinc.h:3702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3702)
@@ -3590,6 +4620,29 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   text\sdl\strtoll(input_str input_endp input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `str` starts with whitespace, then those whitespace characters are
+  skipped before attempting to parse the number.
+
+  If the parsed number does not fit inside a `long long`, the result is
+  clamped to the minimum and maximum representable `long long` values.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atoi
+  sa: SDL_atof
+  sa: SDL_strtol
+  sa: SDL_strtoul
+  sa: SDL_strtoull
+  sa: SDL_strtod
+  sa: SDL_lltoa
+
+  </details>
+
   **C implementation:** [SDL_string.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1300)
 
   Source: [SDL_stdinc.h:3739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3739) · [SDL_stdinc.h:3770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3770)
@@ -3609,6 +4662,29 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   ```lm2
   text\sdl\strtoul(input_str input_endp input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `str` starts with whitespace, then those whitespace characters are
+  skipped before attempting to parse the number.
+
+  If the parsed number does not fit inside an `unsigned long`, the result is
+  clamped to the maximum representable `unsigned long` value.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atoi
+  sa: SDL_atof
+  sa: SDL_strtol
+  sa: SDL_strtoll
+  sa: SDL_strtoull
+  sa: SDL_strtod
+  sa: SDL_ultoa
+
+  </details>
 
   **C implementation:** [SDL_string.c:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1286)
 
@@ -3631,6 +4707,29 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   text\sdl\strtoull(input_str input_endp input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `str` starts with whitespace, then those whitespace characters are
+  skipped before attempting to parse the number.
+
+  If the parsed number does not fit inside an `unsigned long long`, the
+  result is clamped to the maximum representable `unsigned long long` value.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atoi
+  sa: SDL_atof
+  sa: SDL_strtol
+  sa: SDL_strtoll
+  sa: SDL_strtoul
+  sa: SDL_strtod
+  sa: SDL_ulltoa
+
+  </details>
+
   **C implementation:** [SDL_string.c:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1314)
 
   Source: [SDL_stdinc.h:3772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3772) · [SDL_stdinc.h:3804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3804)
@@ -3650,6 +4749,20 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   ```lm2
   text\sdl\vsscanf(input_text input_fmt input_ap)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Functions identically to SDL_sscanf(), except it takes a `va_list` instead
+  of using `...` variable arguments.
+
+  NOLINTNEXTLINE(readability-non-const-parameter)
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation — source variants:** [SDL_string.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1404) · [SDL_string.c:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1443)
 
@@ -3690,6 +4803,15 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   text\apr\cstr_atoi(input_n input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The behaviour otherwise is as described for apr_cstr_strtoi64().
+
+  since: New in 1.6.
+
+  </details>
+
   **C implementation:** [apr_cstr.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-379)
 
   Source: [apr_cstr.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L214) · [apr_cstr.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L223)
@@ -3707,6 +4829,15 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   ```lm2
   text\apr\cstr_atoi64(input_n input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The behaviour otherwise is as described for apr_cstr_strtoi64().
+
+  since: New in 1.6.
+
+  </details>
 
   **C implementation:** [apr_cstr.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-374)
 
@@ -3726,6 +4857,24 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Leading whitespace in `str` is skipped in a locale-dependent way.
+  After that, the string may contain an optional '+' (positive, default)
+  or '-' (negative) character, followed by an optional '0x' prefix if
+  base is 0 or 16, followed by numeric digits appropriate for the base.
+  If there are any more characters after the numeric digits, an error is
+  returned.
+
+  If `base` is zero, then a leading '0x' or '0X' prefix means hexadecimal,
+  else a leading '0' means octal (implemented, though not documented, in
+  apr_strtoi64() in APR 0.9.0 through 1.5.0), else use base ten.
+
+  since: New in 1.6.
+
+  </details>
+
   **C implementation:** [apr_cstr.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-354)
 
   Source: [apr_cstr.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L179) · [apr_cstr.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L198)
@@ -3743,6 +4892,27 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   ```lm2
   text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Leading whitespace in `str` is skipped in a locale-dependent way.
+  After that, the string may contain an optional '+' (positive, default)
+  or '-' (negative) character, followed by an optional '0x' prefix if
+  base is 0 or 16, followed by numeric digits appropriate for the base.
+  If there are any more characters after the numeric digits, an error is
+  returned.
+
+  If `base` is zero, then a leading '0x' or '0X' prefix means hexadecimal,
+  else a leading '0' means octal (as implemented, though not documented, in
+  apr_strtoi64(), else use base ten.
+
+  warning: The implementation returns APR_ERANGE if the parsed number
+  is greater than APR_INT64_MAX, even if it is not greater than `maxval.`
+
+  since: New in 1.6.
+
+  </details>
 
   **C implementation:** [apr_cstr.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=en#line-318)
 
@@ -3802,6 +4972,18 @@ Numbers can be formatted or parsed with a chosen base and format. Ryū supports 
   ```lm2
   text\apr\strtok(input_str input_sep input_last)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: the 'last' state points to the trailing NUL char of the final
+  token, otherwise it points to the character following the current
+  token (all successive or empty occurances of sep are skiped on the
+  subsequent call to apr_strtok).  Therefore it is possible to avoid
+  a strlen() determination, with the following logic;
+  toklen = last - retval; if (*last) --toklen;
+
+  </details>
 
   **C implementation:** [apr_strtok.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strtok.c&lang=en#line-27)
 
@@ -4136,6 +5318,30 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   **Call form `SDL_asprintf`:** variadic arguments require a finite typed specialization
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Functions identically to SDL_snprintf(), except it allocates a buffer large
+  enough to hold the output string on behalf of the caller.
+
+  On success, this function returns the number of bytes (not characters)
+  comprising the output string, not counting the null-terminator character,
+  and sets `*strp` to the newly-allocated string.
+
+  On error, this function returns a negative number, and the value of `*strp`
+  is undefined.
+
+  The returned string is owned by the caller, and should be passed to
+  SDL_free when no longer needed.
+
+  ... a list of values to be used with the format string.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-2422)
 
   Source: [SDL_stdinc.h:4236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4236) · [SDL_stdinc.h:4263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4263)
@@ -4155,6 +5361,29 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   ```lm2
   text\sdl\itoa(input_value input_str input_radix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This requires a radix to specified for string format. Specifying 10
+  produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
+  to 36.
+
+  Note that this function will overflow a buffer if `str` is not large enough
+  to hold the output! It may be safer to use SDL_snprintf to clamp output, or
+  SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
+  much more space than you expect to use (and don't forget possible negative
+  signs, null terminator bytes, etc).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_uitoa
+  sa: SDL_ltoa
+  sa: SDL_lltoa
+
+  </details>
 
   **C implementation:** [SDL_string.c:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1161)
 
@@ -4176,6 +5405,29 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   text\sdl\lltoa(input_value input_str input_radix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This requires a radix to specified for string format. Specifying 10
+  produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
+  to 36.
+
+  Note that this function will overflow a buffer if `str` is not large enough
+  to hold the output! It may be safer to use SDL_snprintf to clamp output, or
+  SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
+  much more space than you expect to use (and don't forget possible negative
+  signs, null terminator bytes, etc).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ulltoa
+  sa: SDL_itoa
+  sa: SDL_ltoa
+
+  </details>
+
   **C implementation:** [SDL_string.c:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1212)
 
   Source: [SDL_stdinc.h:3568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3568) · [SDL_stdinc.h:3594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3594)
@@ -4196,6 +5448,29 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   text\sdl\ltoa(input_value input_str input_radix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This requires a radix to specified for string format. Specifying 10
+  produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
+  to 36.
+
+  Note that this function will overflow a buffer if `str` is not large enough
+  to hold the output! It may be safer to use SDL_snprintf to clamp output, or
+  SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
+  much more space than you expect to use (and don't forget possible negative
+  signs, null terminator bytes, etc).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ultoa
+  sa: SDL_itoa
+  sa: SDL_lltoa
+
+  </details>
+
   **C implementation:** [SDL_string.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1170)
 
   Source: [SDL_stdinc.h:3510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3510) · [SDL_stdinc.h:3536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3536)
@@ -4213,6 +5488,33 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   **Call form `SDL_snprintf`:** variadic arguments require a finite typed specialization; source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Format a string of up to `maxlen`-1 bytes, converting each '%' item with
+  values provided through variable arguments.
+
+  While some C runtimes differ on how to deal with too-large strings, this
+  function null-terminates the output, by treating the null-terminator as
+  part of the `maxlen` count. Note that if `maxlen` is zero, however, no
+  bytes will be written at all.
+
+  This function returns the number of _bytes_ (not _characters_) that should
+  be written, excluding the null-terminator character. If this returns a
+  number >= `maxlen`, it means the output string was truncated. A negative
+  return value means an error occurred.
+
+  Referencing the output string's pointer with a format item is undefined
+  behavior.
+
+  ... a list of values to be used with the format string.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:1805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1805)
 
   Source: [SDL_stdinc.h:4128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4128) · [SDL_stdinc.h:4159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4159)
@@ -4229,6 +5531,33 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   the null-terminator char, or a negative value on error.
 
   **Call form `SDL_swprintf`:** variadic arguments require a finite typed specialization; source types are resolved; a native adapter body and its admission have not been generated for this retained contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Format a wide string of up to `maxlen`-1 wchar_t values, converting each
+  '%' item with values provided through variable arguments.
+
+  While some C runtimes differ on how to deal with too-large strings, this
+  function null-terminates the output, by treating the null-terminator as
+  part of the `maxlen` count. Note that if `maxlen` is zero, however, no wide
+  characters will be written at all.
+
+  This function returns the number of _wide characters_ (not _codepoints_)
+  that should be written, excluding the null-terminator character. If this
+  returns a number >= `maxlen`, it means the output string was truncated. A
+  negative return value means an error occurred.
+
+  Referencing the output string's pointer with a format item is undefined
+  behavior.
+
+  ... a list of values to be used with the format string.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1817)
 
@@ -4250,6 +5579,29 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   text\sdl\uitoa(input_value input_str input_radix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This requires a radix to specified for string format. Specifying 10
+  produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
+  to 36.
+
+  Note that this function will overflow a buffer if `str` is not large enough
+  to hold the output! It may be safer to use SDL_snprintf to clamp output, or
+  SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
+  much more space than you expect to use (and don't forget null terminator
+  bytes, etc).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_itoa
+  sa: SDL_ultoa
+  sa: SDL_ulltoa
+
+  </details>
+
   **C implementation:** [SDL_string.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1156)
 
   Source: [SDL_stdinc.h:3482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3482) · [SDL_stdinc.h:3508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3508)
@@ -4270,6 +5622,29 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   text\sdl\ulltoa(input_value input_str input_radix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This requires a radix to specified for string format. Specifying 10
+  produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
+  to 36.
+
+  Note that this function will overflow a buffer if `str` is not large enough
+  to hold the output! It may be safer to use SDL_snprintf to clamp output, or
+  SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
+  much more space than you expect to use (and don't forget null terminator
+  bytes, etc).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_lltoa
+  sa: SDL_uitoa
+  sa: SDL_ultoa
+
+  </details>
+
   **C implementation:** [SDL_string.c:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1230)
 
   Source: [SDL_stdinc.h:3596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3596) · [SDL_stdinc.h:3622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3622)
@@ -4289,6 +5664,29 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   ```lm2
   text\sdl\ultoa(input_value input_str input_radix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This requires a radix to specified for string format. Specifying 10
+  produces a decimal number, 16 hexadecimal, etc. Must be in the range of 2
+  to 36.
+
+  Note that this function will overflow a buffer if `str` is not large enough
+  to hold the output! It may be safer to use SDL_snprintf to clamp output, or
+  SDL_asprintf to allocate a buffer. Otherwise, it doesn't hurt to allocate
+  much more space than you expect to use (and don't forget null terminator
+  bytes, etc).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ltoa
+  sa: SDL_uitoa
+  sa: SDL_ulltoa
+
+  </details>
 
   **C implementation:** [SDL_string.c:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1188)
 
@@ -4311,6 +5709,18 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   text\sdl\vasprintf(input_strp input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Functions identically to SDL_asprintf(), except it takes a `va_list`
+  instead of using `...` variable arguments.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-2434)
 
   Source: [SDL_stdinc.h:4265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4265) · [SDL_stdinc.h:4282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4282)
@@ -4328,6 +5738,20 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
 
   **Call form `SDL_vsnprintf`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Functions identically to SDL_snprintf(), except it takes a `va_list`
+  instead of using `...` variable arguments.
+
+  NOLINTNEXTLINE(readability-non-const-parameter)
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_string.c:1830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-1830) · [SDL_string.c:2132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-2132)
 
   Source: [SDL_string.c:2131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_string.c#L2131) · [SDL_stdinc.h:4195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4195)
@@ -4344,6 +5768,18 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   the null-terminator char, or a negative value on error.
 
   **Call form `SDL_vswprintf`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Functions identically to SDL_swprintf(), except it takes a `va_list`
+  instead of using `...` variable arguments.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:2355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-2355)
 
@@ -4465,6 +5901,72 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   text\apr\vformatter(input_flush_func input_c input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The extensions are:
+
+  - %%pA takes a struct in_addr *, and prints it as a.b.c.d
+  - %%pI takes an apr_sockaddr_t * and prints it as a.b.c.d:port or
+  \[ipv6-address\]:port
+  - %%pT takes an apr_os_thread_t * and prints it in decimal
+  ('0' is printed if !APR_HAS_THREADS)
+  - %%pt takes an apr_os_thread_t * and prints it in hexadecimal
+  ('0' is printed if !APR_HAS_THREADS)
+  - %%pm takes an apr_status_t * and prints the appropriate error
+  string (from apr_strerror) corresponding to that error code.
+  - %%pp takes a void * and outputs it in hex
+  - %%pB takes a apr_uint32_t * as bytes and outputs it's apr_strfsize
+  - %%pF same as above, but takes a apr_off_t *
+  - %%pS same as above, but takes a apr_size_t *
+
+  %%pA, %%pI, %%pT, %%pp are available from APR 1.0.0 onwards (and in 0.9.x).
+  %%pt is only available from APR 1.2.0 onwards.
+  %%pm, %%pB, %%pF and %%pS are only available from APR 1.3.0 onwards.
+
+  The %%p hacks are to force gcc's printf warning code to skip
+  over a pointer argument without complaining.  This does
+  mean that the ANSI-style %%p (output a void * in hex format) won't
+  work as expected at all, but that seems to be a fair trade-off
+  for the increased robustness of having printf-warnings work.
+
+  Additionally, apr_vformatter allows for arbitrary output methods
+  using the apr_vformatter_buff and flush_func.
+
+  The apr_vformatter_buff has two elements curpos and endpos.
+  curpos is where apr_vformatter will write the next byte of output.
+  It proceeds writing output to curpos, and updating curpos, until
+  either the end of output is reached, or curpos == endpos (i.e. the
+  buffer is full).
+
+  If the end of output is reached, apr_vformatter returns the
+  number of bytes written.
+
+  When the buffer is full, the flush_func is called.  The flush_func
+  can return -1 to indicate that no further output should be attempted,
+  and apr_vformatter will return immediately with -1.  Otherwise
+  the flush_func should flush the buffer in whatever manner is
+  appropriate, re apr_pool_t nitialize curpos and endpos, and return 0.
+
+  Note that flush_func is only invoked as a result of attempting to
+  write another byte at curpos when curpos >= endpos.  So for
+  example, it's possible when the output exactly matches the buffer
+  space available that curpos == endpos will be true when
+  apr_vformatter returns.
+
+  apr_vformatter does not call out to any other code, it is entirely
+  self-contained.  This allows the callers to do things which are
+  otherwise "unsafe".  For example, apr_psprintf uses the "scratch"
+  space at the unallocated end of a block, and doesn't actually
+  complete the allocation until apr_vformatter returns.  apr_psprintf
+  would be completely broken if apr_vformatter were to call anything
+  that used this same pool.  Similarly http_bprintf() uses the "scratch"
+  space at the end of its output buffer, and doesn't actually note
+  that the space is in use until it either has to flush the buffer
+  or until apr_vformatter returns.
+
+  </details>
+
   **C implementation:** [apr_snprintf.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_snprintf.c&lang=en#line-682)
 
   Source: [apr_lib.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_lib.h#L102) · [apr_lib.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_lib.h#L174)
@@ -4552,6 +6054,13 @@ The first three bytes contain `1E0`. The function returns length 3 and omits the
   /////////////////////////////////////////////////////////////
 
   **Call form `gb_printf`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Printing
+
+  </details>
 
   **Implementation in header:** [gb.h:8188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8188)
 
@@ -5191,6 +6700,13 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   text\utf8\utf8ndup(input_src input_n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns a new string if successful, 0 otherwise
+
+  </details>
+
   **Implementation in header:** [utf8.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-725)
 
   Source: [utf8.h:201](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L201) · [utf8.h:205](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L205)
@@ -5208,6 +6724,13 @@ UTF-8 represents a code point with one or more bytes. Iteration, length and copy
   ```lm2
   text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns a new string if successful, 0 otherwise.
+
+  </details>
 
   **Implementation in header:** [utf8.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-729)
 

@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_093ab4309a828439"></a>
 ## `mpfit`
 
+External function prototype declarations
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -56,7 +58,16 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * pars , mp_config * config , void * private_data , mp_result * result )
 ```
 
-External function prototype declarations
+**Native result:** `int`.
+
+**Call shape [`mpfit`](../math.lm2#L2902):**
+
+```lm2
+math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 **********
 
@@ -79,15 +90,17 @@ or 0 (null pointer) for unconstrained fitting
 mp_config *config - pointer to structure which specifies the
 configuration of mpfit(); or 0 (null pointer)
 if the default configuration is to be used.
+
 See README and mpfit.h for definition and use
 of config.
 void *private  - any private user data which is to be passed directly
 to funct without modification by mpfit().
 mp_result *result - pointer to structure, which upon return, contains
-the results of the fit.  The user should zero this
-structure.  If any of the array values are to be
+the results of the fit. The user should zero this
+structure. If any of the array values are to be
 returned, the user should allocate storage for them
 and assign the corresponding pointer in *result.
+
 Upon return, *result will be updated, and
 any of the non-null arrays will be filled.
 
@@ -264,13 +277,7 @@ burton s. garbow, kenneth e. hillstrom, jorge j. more
 
 **********
 
-**Native result:** `int`.
-
-**Call shape [`mpfit`](../math.lm2#L2902):**
-
-```lm2
-math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
-```
+</details>
 
 **C implementation:** [mpfit.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-272)
 

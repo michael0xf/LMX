@@ -521,6 +521,8 @@ audio\modem\quiet\modulator_destroy(input_m)
 <a id="method-capi_45da342ff200580f"></a>
 ## `modulator_emit`
 
+modulator_emit предполагает, что выборки достаточно велики для хранения. symbol_len * samples_per_symbol samples возвращает количество выборок, записанных в *samples.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -535,8 +537,6 @@ audio\modem\quiet\modulator_destroy(input_m)
 ```c
 size_t modulator_emit ( modulator * m , const float complex * symbols , size_t symbol_len , sample_t * samples )
 ```
-
-modulator_emit предполагает, что выборки достаточно велики для хранения. symbol_len * samples_per_symbol samples возвращает количество выборок, записанных в *samples.
 
 **Нативный результат:** `size_t`.
 
@@ -737,6 +737,8 @@ audio\modem\quiet\ofdm_subcarriers_create(input_opt)
 <a id="method-capi_bdecd1db82e8fb92"></a>
 ## `quiet_decoder_checksum_fails`
 
+Возвращает количество неудачных frame
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -748,8 +750,6 @@ audio\modem\quiet\ofdm_subcarriers_create(input_opt)
 ```c
 unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
 ```
-
-Возвращает количество неудачных frame
 
 **Результат:** Общее количество полученных frame с неверными контрольными суммами
 
@@ -769,6 +769,8 @@ audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
 <a id="method-capi_fe5577b0148ecc62"></a>
 ## `quiet_decoder_close`
 
+Закрыть декодер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -778,8 +780,6 @@ audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
 ```c
 void quiet_decoder_close ( quiet_decoder * d )
 ```
-
-Закрыть декодер
 
 **Нативный результат:** `void`.
 
@@ -799,6 +799,8 @@ audio\modem\quiet\quiet_decoder_close(input_d)
 <a id="method-capi_c6f5cf553f50c19e"></a>
 ## `quiet_decoder_consume`
 
+Подача полученных образцов звука в декодер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -812,8 +814,6 @@ audio\modem\quiet\quiet_decoder_close(input_d)
 ```c
 ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * samplebuf , size_t sample_len )
 ```
-
-Подача полученных образцов звука в декодер
 
 **Результат:** количество использованных выборок или 0, если декодер закрыт
 
@@ -833,6 +833,8 @@ audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len
 <a id="method-capi_db2a165a7edcd4a0"></a>
 ## `quiet_decoder_consume_stats`
 
+Получить статистику с последнего звонка на номер quiet_decoder_consume.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -845,8 +847,6 @@ audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * d , size_t * num_frames )
 ```
-
-Получить статистику с последнего звонка на номер quiet_decoder_consume.
 
 **Результат:** quiet_decoder_frame_stats, который представляет собой array структур, содержащих информацию о статистике, длиной num_frames.
 
@@ -866,6 +866,8 @@ audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
 <a id="method-capi_ba4d7f20467a9a84"></a>
 ## `quiet_decoder_create`
 
+Создать декодер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -878,8 +880,6 @@ audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
 ```c
 quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float sample_rate )
 ```
-
-Создать декодер
 
 **Результат:** pointer на новый object декодера или NULL, если создание не удалось.
 
@@ -899,6 +899,8 @@ audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
 <a id="method-capi_f1c752e91ae89f36"></a>
 ## `quiet_decoder_destroy`
 
+Уничтожить декодер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -908,8 +910,6 @@ audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
 ```c
 void quiet_decoder_destroy ( quiet_decoder * d )
 ```
-
-Уничтожить декодер
 
 **Нативный результат:** `void`.
 
@@ -929,6 +929,8 @@ audio\modem\quiet\quiet_decoder_destroy(input_d)
 <a id="method-capi_c980e43f2e54ca8b"></a>
 ## `quiet_decoder_disable_stats`
 
+Отключить сбор статистики
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -938,8 +940,6 @@ audio\modem\quiet\quiet_decoder_destroy(input_d)
 ```c
 void quiet_decoder_disable_stats ( quiet_decoder * d )
 ```
-
-Отключить сбор статистики
 
 **Нативный результат:** `void`.
 
@@ -959,6 +959,8 @@ audio\modem\quiet\quiet_decoder_disable_stats(input_d)
 <a id="method-capi_6fab40cb7b8d23ca"></a>
 ## `quiet_decoder_enable_stats`
 
+Включить сбор статистики
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -968,8 +970,6 @@ audio\modem\quiet\quiet_decoder_disable_stats(input_d)
 ```c
 void quiet_decoder_enable_stats ( quiet_decoder * d )
 ```
-
-Включить сбор статистики
 
 **Нативный результат:** `void`.
 
@@ -989,6 +989,8 @@ audio\modem\quiet\quiet_decoder_enable_stats(input_d)
 <a id="method-capi_cc7c34e4bb9b11a3"></a>
 ## `quiet_decoder_flush`
 
+Сбросить существующее состояние через декодер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -998,8 +1000,6 @@ audio\modem\quiet\quiet_decoder_enable_stats(input_d)
 ```c
 void quiet_decoder_flush ( quiet_decoder * d )
 ```
-
-Сбросить существующее состояние через декодер
 
 **Нативный результат:** `void`.
 
@@ -1019,6 +1019,8 @@ audio\modem\quiet\quiet_decoder_flush(input_d)
 <a id="method-capi_e38f27c7853fe360"></a>
 ## `quiet_decoder_frame_in_progress`
 
+Проверьте, вероятно ли получен frame
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1030,8 +1032,6 @@ audio\modem\quiet\quiet_decoder_flush(input_d)
 ```c
 bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
 ```
-
-Проверьте, вероятно ли получен frame
 
 **Результат:** true, если frame, вероятно, получен
 
@@ -1065,6 +1065,8 @@ if: flag
 <a id="method-capi_116906d8215329f8"></a>
 ## `quiet_decoder_profile_file`
 
+Получить профиль декодера из файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1077,8 +1079,6 @@ if: flag
 ```c
 quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * profilename )
 ```
-
-Получить профиль декодера из файла
 
 **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
@@ -1098,6 +1098,8 @@ audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
 <a id="method-capi_fce922f326d371fb"></a>
 ## `quiet_decoder_profile_filename`
 
+Получить профиль декодера по имени файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1110,8 +1112,6 @@ audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
 ```c
 quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , const char * profilename )
 ```
-
-Получить профиль декодера по имени файла
 
 **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
@@ -1131,6 +1131,8 @@ audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
 <a id="method-capi_cb9d5f4e8999fd09"></a>
 ## `quiet_decoder_profile_str`
 
+Получить профиль декодера из string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1143,8 +1145,6 @@ audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
 ```c
 quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const char * profilename )
 ```
-
-Получить профиль декодера из string
 
 **Результат:** pointer на инициализированный quiet_decoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
@@ -1164,6 +1164,8 @@ audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
 <a id="method-capi_25304eb5bd013e0e"></a>
 ## `quiet_decoder_recv`
 
+Попробуйте получить один frame
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1177,8 +1179,6 @@ audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
 ```c
 ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )
 ```
-
-Попробуйте получить один frame
 
 **Результат:** количество byte, записанных в buffer, 0 или EOF или -1, если нет доступных frame.
 
@@ -1228,6 +1228,8 @@ audio\modem\quiet\quiet_decoder_recv_stats(input_d)
 <a id="method-capi_a069770c8eb9942b"></a>
 ## `quiet_decoder_set_blocking`
 
+Установить режим блокировки quiet_decoder_recv
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1239,8 +1241,6 @@ audio\modem\quiet\quiet_decoder_recv_stats(input_d)
 ```c
 void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
 ```
-
-Установить режим блокировки quiet_decoder_recv
 
 **Нативный результат:** `void`.
 
@@ -1260,6 +1260,8 @@ audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
 <a id="method-capi_cc0dd1c4e0d9d505"></a>
 ## `quiet_decoder_set_nonblocking`
 
+Установить неблокирующий режим quiet_decoder_recv
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1269,8 +1271,6 @@ audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
 ```c
 void quiet_decoder_set_nonblocking ( quiet_decoder * d )
 ```
-
-Установить неблокирующий режим quiet_decoder_recv
 
 **Нативный результат:** `void`.
 
@@ -1348,6 +1348,8 @@ audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 <a id="method-capi_bf1513a5b19bd7f6"></a>
 ## `quiet_encoder_clamp_frame_len`
 
+Зафиксируйте длину рамы до максимально возможной длины образца.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1360,8 +1362,6 @@ audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
 ```c
 size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )
 ```
-
-Зафиксируйте длину рамы до максимально возможной длины образца.
 
 **Результат:** новая длина frame
 
@@ -1381,6 +1381,8 @@ audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
 <a id="method-capi_04c6aa9866c0aebf"></a>
 ## `quiet_encoder_close`
 
+Закрыть кодер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1390,8 +1392,6 @@ audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
 ```c
 void quiet_encoder_close ( quiet_encoder * e )
 ```
-
-Закрыть кодер
 
 **Нативный результат:** `void`.
 
@@ -1411,6 +1411,8 @@ audio\modem\quiet\quiet_encoder_close(input_e)
 <a id="method-capi_0cf4aaedea334428"></a>
 ## `quiet_encoder_create`
 
+Создать кодировщик
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1423,8 +1425,6 @@ audio\modem\quiet\quiet_encoder_close(input_e)
 ```c
 quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float sample_rate )
 ```
-
-Создать кодировщик
 
 **Результат:** pointer на новый object кодировщика или NULL, если создание не удалось
 
@@ -1444,6 +1444,8 @@ audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
 <a id="method-capi_fd0caecb7e4273ca"></a>
 ## `quiet_encoder_destroy`
 
+Уничтожить кодировщик
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1453,8 +1455,6 @@ audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
 ```c
 void quiet_encoder_destroy ( quiet_encoder * e )
 ```
-
-Уничтожить кодировщик
 
 **Нативный результат:** `void`.
 
@@ -1474,6 +1474,8 @@ audio\modem\quiet\quiet_encoder_destroy(input_e)
 <a id="method-capi_9cccdb2085f8c4f3"></a>
 ## `quiet_encoder_emit`
 
+Выдача образцов foo bar baz qux quuux
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1487,8 +1489,6 @@ audio\modem\quiet\quiet_encoder_destroy(input_e)
 ```c
 ssize_t quiet_encoder_emit ( quiet_encoder * e , quiet_sample_t * samplebuf , size_t samplebuf_len )
 ```
-
-Выдача образцов foo bar baz qux quuux
 
 **Результат:** количество выборок, записанных в samplebuf, которое никогда не должно превышать samplebuf_len. Если возвращенное количество записанных выборок меньше samplebuf_len, то кодер завершил кодирование payload (его queue передачи пуста и все состояние очищено). Пользователь должен 0 заполнить оставшуюся длину, если блок должен быть передан.
 
@@ -1510,6 +1510,8 @@ audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len
 <a id="method-capi_c3ffab0581b752ae"></a>
 ## `quiet_encoder_get_frame_len`
 
+Получить длину frame кодера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1521,8 +1523,6 @@ audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len
 ```c
 size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
 ```
-
-Получить длину frame кодера
 
 **Результат:** максимальная длина frame кодера, например наибольшая длина, которую можно передать в quiet_encoder_send
 
@@ -1542,6 +1542,8 @@ audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
 <a id="method-capi_96c829dc57bc8c24"></a>
 ## `quiet_encoder_profile_file`
 
+Получить профиль кодировщика из файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1554,8 +1556,6 @@ audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
 ```c
 quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * profilename )
 ```
-
-Получить профиль кодировщика из файла
 
 **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
@@ -1575,6 +1575,8 @@ audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
 <a id="method-capi_7b5d017764978fc6"></a>
 ## `quiet_encoder_profile_filename`
 
+Получить профиль кодировщика по имени файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1587,8 +1589,6 @@ audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
 ```c
 quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , const char * profilename )
 ```
-
-Получить профиль кодировщика по имени файла
 
 **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
@@ -1620,6 +1620,8 @@ int: hasAddress address != 0
 <a id="method-capi_024e421095b591bb"></a>
 ## `quiet_encoder_profile_str`
 
+Получить профиль кодировщика из string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1632,8 +1634,6 @@ int: hasAddress address != 0
 ```c
 quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const char * profilename )
 ```
-
-Получить профиль кодировщика из string
 
 **Результат:** pointer на инициализированный quiet_encoder_options или NULL, если декодирование не удалось. должен быть освобожден вызывающей стороной (с помощью free()).
 
@@ -1684,6 +1684,8 @@ audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 <a id="method-capi_f89c64e4ade5c11f"></a>
 ## `quiet_encoder_send`
 
+Отправить один frame
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1697,8 +1699,6 @@ audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
 ```c
 ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )
 ```
-
-Отправить один frame
 
 **Результат:** количество byte, скопированных из buffer, 0, если queue закрыта, или -1, если отправка не удалась
 
@@ -1718,6 +1718,8 @@ audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
 <a id="method-capi_d0957d499448584d"></a>
 ## `quiet_encoder_set_blocking`
 
+Установить режим блокировки quiet_encoder_send
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1729,8 +1731,6 @@ audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
 ```c
 void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
 ```
-
-Установить режим блокировки quiet_encoder_send
 
 **Нативный результат:** `void`.
 
@@ -1750,6 +1750,8 @@ audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
 <a id="method-capi_92bd1a36c7925ba7"></a>
 ## `quiet_encoder_set_emit_blocking`
 
+Установить режим блокировки quiet_encoder_emit
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1761,8 +1763,6 @@ audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
 ```c
 void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nano )
 ```
-
-Установить режим блокировки quiet_encoder_emit
 
 **Нативный результат:** `void`.
 
@@ -1776,6 +1776,8 @@ void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nan
 <a id="method-capi_f012e4e3e11e5ee1"></a>
 ## `quiet_encoder_set_emit_nonblocking`
 
+Установить неблокирующий режим quiet_encoder_emit
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1785,8 +1787,6 @@ void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nan
 ```c
 void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
 ```
-
-Установить неблокирующий режим quiet_encoder_emit
 
 **Нативный результат:** `void`.
 
@@ -1800,6 +1800,8 @@ void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
 <a id="method-capi_8810d6f56293753f"></a>
 ## `quiet_encoder_set_nonblocking`
 
+Установить неблокирующий режим quiet_encoder_send
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1809,8 +1811,6 @@ void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
 ```c
 void quiet_encoder_set_nonblocking ( quiet_encoder * e )
 ```
-
-Установить неблокирующий режим quiet_encoder_send
 
 **Нативный результат:** `void`.
 
@@ -1830,6 +1830,8 @@ audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
 <a id="method-capi_f56657d99d0acccc"></a>
 ## `quiet_get_last_error`
 
+Получить последнюю ошибку, установленную libquiet
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -1840,13 +1842,16 @@ C-объявление не задаёт прототип аргументов.
 quiet_error quiet_get_last_error ( )
 ```
 
-Получить последнюю ошибку, установленную libquiet
-
-quiet_get_last_error извлекает последний набор ошибок. Если libquiet был скомпилирован с pthread, то эта ошибка будет характерна для thread, в котором он вызывается.
-
 **Нативный результат:** `quiet_error`.
 
 **Форма вызова `quiet_get_last_error`:** Объявление f() в C99 не задаёт требования к argument
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+quiet_get_last_error извлекает последний набор ошибок. Если libquiet был скомпилирован с pthread, то эта ошибка будет характерна для thread, в котором он вызывается.
+
+</details>
 
 **Реализация C:** [error.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Ferror.c&lang=ru#line-47)
 
@@ -1857,6 +1862,8 @@ quiet_get_last_error извлекает последний набор ошибо
 
 <a id="method-capi_46a44a880fe38e18"></a>
 ## `quiet_profile_keys_file`
+
+Получить список ключей профиля из файла
 
 ### Аргументы
 
@@ -1870,8 +1877,6 @@ quiet_get_last_error извлекает последний набор ошибо
 ```c
 char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
 ```
-
-Получить список ключей профиля из файла
 
 **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
 должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
@@ -1892,6 +1897,8 @@ audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
 <a id="method-capi_8a4f9dcad6189c63"></a>
 ## `quiet_profile_keys_filename`
 
+Получить список ключей профиля из имени файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1904,8 +1911,6 @@ audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
 ```c
 char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
 ```
-
-Получить список ключей профиля из имени файла
 
 **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
 должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
@@ -1938,6 +1943,8 @@ int: hasAddress address != 0
 <a id="method-capi_69f4f83cb92fc607"></a>
 ## `quiet_profile_keys_str`
 
+Получить список ключей профиля из string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1950,8 +1957,6 @@ int: hasAddress address != 0
 ```c
 char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
 ```
-
-Получить список ключей профиля из string
 
 **Результат:** array string с именами ключей или NULL, если анализ JSON не удался.
 должен быть освобожден вызывающей стороной (с помощью free()). длина этого array будет записана в numkeys.
@@ -2013,6 +2018,8 @@ if: settingsChanged
 <a id="method-capi_6a1831984dcd9879"></a>
 ## `ring_advance_reader`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2023,8 +2030,6 @@ if: settingsChanged
 ```c
 void ring_advance_reader ( ring * r , size_t len )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `void`.
 
@@ -2108,6 +2113,8 @@ audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 <a id="method-capi_82672a658ef653fe"></a>
 ## `ring_close`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2117,8 +2124,6 @@ audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
 ```c
 void ring_close ( ring * r )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `void`.
 
@@ -2168,6 +2173,8 @@ audio\modem\quiet\ring_create(input_length)
 <a id="method-capi_7b4316fe0baabaf9"></a>
 ## `ring_destroy`
 
+pointer равны -- можно писать все, но не читать write == читать - 1 -- можно читать все, но не писать ничего
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2177,8 +2184,6 @@ audio\modem\quiet\ring_create(input_length)
 ```c
 void ring_destroy ( ring * r )
 ```
-
-pointer равны -- можно писать все, но не читать write == читать - 1 -- можно читать все, но не писать ничего
 
 **Нативный результат:** `void`.
 
@@ -2198,6 +2203,8 @@ audio\modem\quiet\ring_destroy(input_r)
 <a id="method-capi_3cd48b2be2d8226b"></a>
 ## `ring_is_closed`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2209,8 +2216,6 @@ audio\modem\quiet\ring_destroy(input_r)
 ```c
 bool ring_is_closed ( ring * r )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `bool`.
 
@@ -2230,6 +2235,8 @@ audio\modem\quiet\ring_is_closed(input_r)
 <a id="method-capi_5ad96b39223401c1"></a>
 ## `ring_read`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2243,8 +2250,6 @@ audio\modem\quiet\ring_is_closed(input_r)
 ```c
 ssize_t ring_read ( ring * r , void * dst , size_t len )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `ssize_t`.
 
@@ -2264,6 +2269,8 @@ audio\modem\quiet\ring_read(input_r input_dst input_len)
 <a id="method-capi_8ba6a8b3130faf4f"></a>
 ## `ring_reader_lock`
 
+здесь только один mutex, но этот API позволяет нам имитировать атомное кольцо
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2273,8 +2280,6 @@ audio\modem\quiet\ring_read(input_r input_dst input_len)
 ```c
 void ring_reader_lock ( ring * r )
 ```
-
-здесь только один mutex, но этот API позволяет нам имитировать атомное кольцо
 
 **Нативный результат:** `void`.
 
@@ -2322,6 +2327,8 @@ audio\modem\quiet\ring_reader_unlock(input_r)
 <a id="method-capi_c834c70651edaae6"></a>
 ## `ring_set_reader_blocking`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2333,8 +2340,6 @@ audio\modem\quiet\ring_reader_unlock(input_r)
 ```c
 void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `void`.
 
@@ -2354,6 +2359,8 @@ audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
 <a id="method-capi_aed6be02968ea959"></a>
 ## `ring_set_reader_nonblocking`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2363,8 +2370,6 @@ audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
 ```c
 void ring_set_reader_nonblocking ( ring * r )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `void`.
 
@@ -2384,6 +2389,8 @@ audio\modem\quiet\ring_set_reader_nonblocking(input_r)
 <a id="method-capi_bbfd7803707643d4"></a>
 ## `ring_set_writer_blocking`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2395,8 +2402,6 @@ audio\modem\quiet\ring_set_reader_nonblocking(input_r)
 ```c
 void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `void`.
 
@@ -2416,6 +2421,8 @@ audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
 <a id="method-capi_9723e856999ee46c"></a>
 ## `ring_set_writer_nonblocking`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2425,8 +2432,6 @@ audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
 ```c
 void ring_set_writer_nonblocking ( ring * r )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `void`.
 
@@ -2446,6 +2451,8 @@ audio\modem\quiet\ring_set_writer_nonblocking(input_r)
 <a id="method-capi_ce916305adad7817"></a>
 ## `ring_write`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2459,8 +2466,6 @@ audio\modem\quiet\ring_set_writer_nonblocking(input_r)
 ```c
 ssize_t ring_write ( ring * r , const void * buf , size_t len )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `ssize_t`.
 
@@ -2542,6 +2547,8 @@ audio\modem\quiet\ring_write_partial_commit(input_r)
 <a id="method-capi_3389c9d9dc929d62"></a>
 ## `ring_write_partial_init`
 
+необходимо вызывать с удержанием lock
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2554,8 +2561,6 @@ audio\modem\quiet\ring_write_partial_commit(input_r)
 ```c
 ssize_t ring_write_partial_init ( ring * r , size_t len )
 ```
-
-необходимо вызывать с удержанием lock
 
 **Нативный результат:** `ssize_t`.
 
@@ -2575,6 +2580,8 @@ audio\modem\quiet\ring_write_partial_init(input_r input_len)
 <a id="method-capi_ac1e1fa6bd4b09d2"></a>
 ## `ring_writer_lock`
 
+function lock ring_atomic поддерживает одно устройство чтения и одно устройство записи одновременно без какой-либо lock. Если одновременно будет работать более 1 устройств записи, то каждый модуль записи должен использовать ring_writer_lock/ring_writer_unlock . Если будет одновременное число устройств чтения более 1, то каждое устройство чтения должно использовать ring_reader_lock/ring_reader_unlock.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2584,8 +2591,6 @@ audio\modem\quiet\ring_write_partial_init(input_r input_len)
 ```c
 void ring_writer_lock ( ring * r )
 ```
-
-function lock ring_atomic поддерживает одно устройство чтения и одно устройство записи одновременно без какой-либо lock. Если одновременно будет работать более 1 устройств записи, то каждый модуль записи должен использовать ring_writer_lock/ring_writer_unlock . Если будет одновременное число устройств чтения более 1, то каждое устройство чтения должно использовать ring_reader_lock/ring_reader_unlock.
 
 **Нативный результат:** `void`.
 

@@ -143,6 +143,8 @@ db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
 <a id="method-capi_1275133e15cd605f"></a>
 ## `bcon_append_ctx_va`
 
+Append_ctx_va использует va_list до тех пор, пока не будет найден NULL, добавляя его в bson по мере обнаружения token. Он может получать или возвращать незавершенный object bson через параметр ctx. Он также может работать с серединой va_list и поэтому может быть заключен в другую function с переменным числом аргументов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -155,14 +157,6 @@ db\document\mongo_c_driver\bcon_append_ctx_init(input_ctx)
 BSON_EXPORT ( void ) bcon_append_ctx_va ( bson_t * bson , bcon_append_ctx_t * ctx , va_list * va )
 ```
 
-Append_ctx_va использует va_list до тех пор, пока не будет найден NULL, добавляя его в bson по мере обнаружения token. Он может получать или возвращать незавершенный object bson через параметр ctx. Он также может работать с серединой va_list и поэтому может быть заключен в другую function с переменным числом аргументов.
-
-Обратите внимание, что передача va_list, который не идеально отформатирован для приема BCON, почти наверняка приведет к неопределенному поведению.
-
-Рабочий процесс опирается на переданный object ctx, который содержит stack object bson, а также метаданные (если встроенный слой является array, и в каком элементе он находится, если да).  Мы выполняем итерацию, генерируя token из va_list, пока не достигнем token END.  Если возникают какие-либо ошибки, мы просто взрываемся (материал var_args уже невероятно уязвим к ошибкам, и у нас нет возможности самоанализа, так что просто не облажайтесь).
-
-Здесь также есть несколько макросов STACK_*, которые манипулируют ctx, определенными сверху.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`bcon_append_ctx_va`](../db.lm2#L2253):**
@@ -170,6 +164,17 @@ Append_ctx_va использует va_list до тех пор, пока не б�
 ```lm2
 db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что передача va_list, который не идеально отформатирован для приема BCON, почти наверняка приведет к неопределенному поведению.
+
+Рабочий процесс опирается на переданный object ctx, который содержит stack object bson, а также метаданные (если встроенный слой является array, и в каком элементе он находится, если да).  Мы выполняем итерацию, генерируя token из va_list, пока не достигнем token END.  Если возникают какие-либо ошибки, мы просто взрываемся (материал var_args уже невероятно уязвим к ошибкам, и у нас нет возможности самоанализа, так что просто не облажайтесь).
+
+Здесь также есть несколько макросов STACK_*, которые манипулируют ctx, определенными сверху.
+
+</details>
 
 **Реализация C:** [bson-bcon.c:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-740)
 
@@ -998,6 +1003,8 @@ db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
 <a id="method-capi_40a1080a9434d99e"></a>
 ## `bcon_extract_ctx_va`
 
+extract_ctx_va использует va_list до тех пор, пока не будет найден NULL, извлекая значения по мере обнаружения token. Он может получать или возвращать незавершенный object bson через параметр ctx. Он также может работать с серединой va_list и поэтому может быть заключен в другую function с переменным числом аргументов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1012,7 +1019,16 @@ db\document\mongo_c_driver\bcon_extract_ctx_init(input_ctx)
 BSON_EXPORT ( bool ) bcon_extract_ctx_va ( bson_t * bson , bcon_extract_ctx_t * ctx , va_list * ap )
 ```
 
-extract_ctx_va использует va_list до тех пор, пока не будет найден NULL, извлекая значения по мере обнаружения token. Он может получать или возвращать незавершенный object bson через параметр ctx. Он также может работать с серединой va_list и поэтому может быть заключен в другую function с переменным числом аргументов.
+**Нативный результат:** `bool`.
+
+**Форма вызова [`bcon_extract_ctx_va`](../db.lm2#L2271):**
+
+```lm2
+db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Обратите внимание, что передача va_list, который не идеально отформатирован для приема BCON, почти наверняка приведет к неопределенному поведению.
 
@@ -1022,13 +1038,7 @@ extract_ctx_va использует va_list до тех пор, пока не б
 
 function возвращает true, если все token удалось успешно сопоставить, в противном случае — false.
 
-**Нативный результат:** `bool`.
-
-**Форма вызова [`bcon_extract_ctx_va`](../db.lm2#L2271):**
-
-```lm2
-db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
-```
+</details>
 
 **Реализация C:** [bson-bcon.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-826)
 
@@ -4233,6 +4243,8 @@ document\bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
 <a id="method-capi_c4b770e8779e3486"></a>
 ## `bson_array_builder_new`
 
+bson_array_builder_new можно использовать для создания array BSON верхнего уровня. Пример: `[1,2,3]`. Чтобы добавить field array в документ (пример: `{ "field": [1,2,3] }`), используйте `bson_append_array_builder_begin`.
+
 ### Аргументы
 
 Без аргументов.
@@ -4242,8 +4254,6 @@ document\bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
 ```c
 BSON_EXPORT ( bson_array_builder_t * ) bson_array_builder_new ( void )
 ```
-
-bson_array_builder_new можно использовать для создания array BSON верхнего уровня. Пример: `[1,2,3]`. Чтобы добавить field array в документ (пример: `{ "field": [1,2,3] }`), используйте `bson_append_array_builder_begin`.
 
 **Нативный результат:** `bson_array_builder_t *`.
 
@@ -4448,6 +4458,8 @@ document\bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_leng
 <a id="method-capi_ed2b18609a08565d"></a>
 ## `bson_ascii_strtoll`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4462,7 +4474,21 @@ document\bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_leng
 BSON_EXPORT ( int64_t ) bson_ascii_strtoll ( const char * str , char * * endptr , int base )
 ```
 
+**Результат:** Результат конвертации.
+
+Побочные эффекты:
+errno будет установлен в случае ошибки.
+
 --------------------------------------------------------------------------
+
+**Форма вызова [`bson_ascii_strtoll`](../document.lm2#L18500):**
+
+```lm2
+document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 bson_ascii_strtoll --
 
@@ -4479,18 +4505,7 @@ bson_ascii_strtoll --
 
 Если обнаружено недопустимое значение, errno будет установлено в EINVAL и будет возвращен ноль. Если число выходит за пределы диапазона, errno устанавливается в ERANGE и возвращается LLONG_MAX или LLONG_MIN.
 
-**Результат:** Результат конвертации.
-
-Побочные эффекты:
-errno будет установлен в случае ошибки.
-
---------------------------------------------------------------------------
-
-**Форма вызова [`bson_ascii_strtoll`](../document.lm2#L18500):**
-
-```lm2
-document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
-```
+</details>
 
 **Реализация C:** [bson-string.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-432)
 
@@ -4558,6 +4573,8 @@ document\bson\mongo_c_driver\bson_bcone_magic()
 <a id="method-capi_4af9a5c5b9c069a3"></a>
 ## `bson_check_version`
 
+bson_check_version:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4571,10 +4588,6 @@ document\bson\mongo_c_driver\bson_bcone_magic()
 ```c
 BSON_EXPORT ( bool ) bson_check_version ( int required_major , int required_minor , int required_micro )
 ```
-
-bson_check_version:
-
-Истинно, если версия libmongoc больше или равна требуемой версии.
 
 **Нативный результат:** `bool`.
 
@@ -4597,6 +4610,13 @@ native_bool: compatible document\bson\mongo_c_driver\bson_check_version(major mi
 ```
 
 Проверить версию можно один раз перед обработкой документов.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Истинно, если версия libmongoc больше или равна требуемой версии.
+
+</details>
 
 **Реализация C:** [bson-version-functions.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-72)
 
@@ -5104,6 +5124,8 @@ document\bson\mongo_c_driver\bson_equal(input_bson input_other)
 <a id="method-capi_1bee20b5b919b4c5"></a>
 ## `bson_error_clear`
 
+Сбросьте содержимое bson_error_t, чтобы указать отсутствие ошибок.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5113,8 +5135,6 @@ document\bson\mongo_c_driver\bson_equal(input_bson input_other)
 ```c
 static inline void bson_error_clear ( bson_error_t * error )
 ```
-
-Сбросьте содержимое bson_error_t, чтобы указать отсутствие ошибок.
 
 **Нативный результат:** `void`.
 
@@ -5209,6 +5229,8 @@ document\bson\mongo_c_driver\bson_get_data(input_bson)
 <a id="method-capi_198a741c0cd2d423"></a>
 ## `bson_get_major_version`
 
+bson_get_major_version:
+
 ### Аргументы
 
 Без аргументов.
@@ -5219,10 +5241,6 @@ document\bson\mongo_c_driver\bson_get_data(input_bson)
 BSON_BEGIN_DECLS BSON_EXPORT ( int ) bson_get_major_version ( void )
 ```
 
-bson_get_major_version:
-
-Вспомогательная function для возврата основной версии библиотеки во время выполнения.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`bson_get_major_version`](../document.lm2#L20925):**
@@ -5230,6 +5248,13 @@ bson_get_major_version:
 ```lm2
 document\bson\mongo_c_driver\bson_get_major_version()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вспомогательная function для возврата основной версии библиотеки во время выполнения.
+
+</details>
 
 **Реализация C:** [bson-version-functions.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-27)
 
@@ -5241,6 +5266,8 @@ document\bson\mongo_c_driver\bson_get_major_version()
 <a id="method-capi_644d8d6ec642bb68"></a>
 ## `bson_get_micro_version`
 
+bson_get_micro_version:
+
 ### Аргументы
 
 Без аргументов.
@@ -5251,10 +5278,6 @@ document\bson\mongo_c_driver\bson_get_major_version()
 BSON_EXPORT ( int ) bson_get_micro_version ( void )
 ```
 
-bson_get_micro_version:
-
-Вспомогательная function для возврата микроверсии библиотеки во время выполнения.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`bson_get_micro_version`](../document.lm2#L20931):**
@@ -5262,6 +5285,13 @@ bson_get_micro_version:
 ```lm2
 document\bson\mongo_c_driver\bson_get_micro_version()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вспомогательная function для возврата микроверсии библиотеки во время выполнения.
+
+</details>
 
 **Реализация C:** [bson-version-functions.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-49)
 
@@ -5273,6 +5303,8 @@ document\bson\mongo_c_driver\bson_get_micro_version()
 <a id="method-capi_3477be4ff319dfda"></a>
 ## `bson_get_minor_version`
 
+bson_get_minor_version:
+
 ### Аргументы
 
 Без аргументов.
@@ -5283,10 +5315,6 @@ document\bson\mongo_c_driver\bson_get_micro_version()
 BSON_EXPORT ( int ) bson_get_minor_version ( void )
 ```
 
-bson_get_minor_version:
-
-Вспомогательная function для возврата дополнительной версии библиотеки во время выполнения.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`bson_get_minor_version`](../document.lm2#L20937):**
@@ -5294,6 +5322,13 @@ bson_get_minor_version:
 ```lm2
 document\bson\mongo_c_driver\bson_get_minor_version()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вспомогательная function для возврата дополнительной версии библиотеки во время выполнения.
+
+</details>
 
 **Реализация C:** [bson-version-functions.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-38)
 
@@ -5305,6 +5340,8 @@ document\bson\mongo_c_driver\bson_get_minor_version()
 <a id="method-capi_4a769ac09f1854f1"></a>
 ## `bson_get_monotonic_time`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 Без аргументов.
@@ -5314,14 +5351,6 @@ document\bson\mongo_c_driver\bson_get_minor_version()
 ```c
 BSON_BEGIN_DECLS BSON_EXPORT ( int64_t ) bson_get_monotonic_time ( void )
 ```
-
---------------------------------------------------------------------------
-
-bson_get_monotonic_time --
-
-Возвращает монотонное системное время, если оно доступно. По возможности
-используются monotonic clock. Однако некоторые системы могут
-не поддерживать такую возможность.
 
 **Результат:** Монотонные часы в микросекундах.
 
@@ -5336,6 +5365,17 @@ bson_get_monotonic_time --
 document\bson\mongo_c_driver\bson_get_monotonic_time()
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+bson_get_monotonic_time --
+
+Возвращает монотонное системное время, если оно доступно. По возможности
+используются monotonic clock. Однако некоторые системы могут
+не поддерживать такую возможность.
+
+</details>
+
 **Реализация C:** [bson-clock.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-clock.c&lang=ru#line-114)
 
 Источник: [bson-clock.c:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-clock.c#L95) · [bson-clock.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-clock.h#L33)
@@ -5346,6 +5386,8 @@ document\bson\mongo_c_driver\bson_get_monotonic_time()
 <a id="method-capi_7ee1338abd8c6261"></a>
 ## `bson_get_version`
 
+bson_get_version:
+
 ### Аргументы
 
 Без аргументов.
@@ -5355,10 +5397,6 @@ document\bson\mongo_c_driver\bson_get_monotonic_time()
 ```c
 BSON_EXPORT ( const char * ) bson_get_version ( void )
 ```
-
-bson_get_version:
-
-Вспомогательная function для возврата строковой версии библиотеки во время выполнения.
 
 **Нативный результат:** `const char *`.
 
@@ -5379,6 +5417,13 @@ int: hasAddress address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вспомогательная function для возврата строковой версии библиотеки во время выполнения.
+
+</details>
 
 **Реализация C:** [bson-version-functions.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-60)
 
@@ -5880,6 +5925,8 @@ document\bson\mongo_c_driver\bson_iter_bool(input_iter)
 <a id="method-capi_bea4310726c3eb09"></a>
 ## `bson_iter_bool_unsafe`
 
+bson_iter_bool_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5891,8 +5938,6 @@ document\bson\mongo_c_driver\bson_iter_bool(input_iter)
 ```c
 static BSON_INLINE bool bson_iter_bool_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_bool_unsafe:
 
 **Результат:** истина или ложь.
 
@@ -5957,6 +6002,8 @@ document\bson\mongo_c_driver\bson_iter_code(input_iter input_length)
 <a id="method-capi_66ddf140c5fb4ac8"></a>
 ## `bson_iter_code_unsafe`
 
+bson_iter_code_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5969,8 +6016,6 @@ document\bson\mongo_c_driver\bson_iter_code(input_iter input_length)
 ```c
 static BSON_INLINE const char * bson_iter_code_unsafe ( const bson_iter_t * iter , uint32_t * length )
 ```
-
-bson_iter_code_unsafe:
 
 **Результат:** string, которую не следует изменять или освобождать.
 
@@ -6115,6 +6160,8 @@ document\bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
 <a id="method-capi_6fc1c17a31589647"></a>
 ## `bson_iter_decimal128_unsafe`
 
+bson_iter_decimal128_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6125,8 +6172,6 @@ document\bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
 ```c
 static BSON_INLINE void bson_iter_decimal128_unsafe ( const bson_iter_t * iter , bson_decimal128_t * dec )
 ```
-
-bson_iter_decimal128_unsafe:
 
 **Результат:** А #bson_decimal128_t.
 
@@ -6206,6 +6251,8 @@ document\bson\mongo_c_driver\bson_iter_double(input_iter)
 <a id="method-capi_220c2b386a0d3a03"></a>
 ## `bson_iter_double_unsafe`
 
+bson_iter_double_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6217,8 +6264,6 @@ document\bson\mongo_c_driver\bson_iter_double(input_iter)
 ```c
 static BSON_INLINE double bson_iter_double_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_double_unsafe:
 
 **Результат:** А double.
 
@@ -6619,6 +6664,8 @@ document\bson\mongo_c_driver\bson_iter_int32(input_iter)
 <a id="method-capi_03bcc75a88ce6f6c"></a>
 ## `bson_iter_int32_unsafe`
 
+bson_iter_int32_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6630,8 +6677,6 @@ document\bson\mongo_c_driver\bson_iter_int32(input_iter)
 ```c
 static BSON_INLINE int32_t bson_iter_int32_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_int32_unsafe:
 
 **Результат:** 32-битное integer со знаком.
 
@@ -6681,6 +6726,8 @@ document\bson\mongo_c_driver\bson_iter_int64(input_iter)
 <a id="method-capi_6646ea38eedead56"></a>
 ## `bson_iter_int64_unsafe`
 
+bson_iter_int64_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6692,8 +6739,6 @@ document\bson\mongo_c_driver\bson_iter_int64(input_iter)
 ```c
 static BSON_INLINE int64_t bson_iter_int64_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_int64_unsafe:
 
 **Результат:** 64-битное integer со знаком.
 
@@ -6773,6 +6818,8 @@ document\bson\mongo_c_driver\bson_iter_key_len(input_iter)
 <a id="method-capi_90b8873a8bcdf0fe"></a>
 ## `bson_iter_key_unsafe`
 
+bson_iter_key_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6784,8 +6831,6 @@ document\bson\mongo_c_driver\bson_iter_key_len(input_iter)
 ```c
 static BSON_INLINE const char * bson_iter_key_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_key_unsafe:
 
 **Результат:** string, которую не следует изменять или освобождать.
 
@@ -6909,6 +6954,8 @@ document\bson\mongo_c_driver\bson_iter_oid(input_iter)
 <a id="method-capi_8f5c53f88a373ac2"></a>
 ## `bson_iter_oid_unsafe`
 
+bson_iter_oid_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6920,8 +6967,6 @@ document\bson\mongo_c_driver\bson_iter_oid(input_iter)
 ```c
 static BSON_INLINE const bson_oid_t * bson_iter_oid_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_oid_unsafe:
 
 **Результат:** #bson_oid_t, который не следует изменять или освобождать.
 
@@ -7328,6 +7373,8 @@ document\bson\mongo_c_driver\bson_iter_time_t(input_iter)
 <a id="method-capi_49fa56c8628c589e"></a>
 ## `bson_iter_time_t_unsafe`
 
+bson_iter_time_t_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7339,8 +7386,6 @@ document\bson\mongo_c_driver\bson_iter_time_t(input_iter)
 ```c
 static BSON_INLINE time_t bson_iter_time_t_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_time_t_unsafe:
 
 **Результат:** time_t, содержащий количество секунд, прошедших с эпохи UNIX в UTC.
 
@@ -7419,6 +7464,8 @@ document\bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
 <a id="method-capi_fe8f9fca4fe74911"></a>
 ## `bson_iter_timeval_unsafe`
 
+bson_iter_timeval_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7429,8 +7476,6 @@ document\bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
 ```c
 static BSON_INLINE void bson_iter_timeval_unsafe ( const bson_iter_t * iter , struct timeval * tv )
 ```
-
-bson_iter_timeval_unsafe:
 
 **Нативный результат:** `BSON_INLINE void`.
 
@@ -7480,6 +7525,8 @@ document\bson\mongo_c_driver\bson_iter_type(input_iter)
 <a id="method-capi_81d3cf6e81973718"></a>
 ## `bson_iter_type_unsafe`
 
+bson_iter_type_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7491,8 +7538,6 @@ document\bson\mongo_c_driver\bson_iter_type(input_iter)
 ```c
 static BSON_INLINE bson_type_t bson_iter_type_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_type_unsafe:
 
 **Результат:** А bson_type_t.
 
@@ -7543,6 +7588,8 @@ document\bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
 <a id="method-capi_dce0fdbd6471e48e"></a>
 ## `bson_iter_utf8_len_unsafe`
 
+bson_iter_utf8_len_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7554,8 +7601,6 @@ document\bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
 ```c
 static BSON_INLINE uint32_t bson_iter_utf8_len_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_utf8_len_unsafe:
 
 **Нативный результат:** `BSON_INLINE uint32_t`.
 
@@ -7575,6 +7620,8 @@ document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
 <a id="method-capi_f9b17180c191a23b"></a>
 ## `bson_iter_utf8_unsafe`
 
+bson_iter_utf8_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7588,10 +7635,6 @@ document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
 static BSON_INLINE const char * bson_iter_utf8_unsafe ( const bson_iter_t * iter , size_t * length )
 ```
 
-bson_iter_utf8_unsafe:
-
-Аналогично bson_iter_utf8(), но не выполняет проверку целостности.
-
 **Результат:** string, которую не следует изменять или освобождать.
 
 **Форма вызова [`bson_iter_utf8_unsafe`](../document.lm2#L20473):**
@@ -7599,6 +7642,13 @@ bson_iter_utf8_unsafe:
 ```lm2
 document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Аналогично bson_iter_utf8(), но не выполняет проверку целостности.
+
+</details>
 
 **Реализация в заголовке:** [bson-iter.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-385)
 
@@ -8063,6 +8113,8 @@ document\bson\mongo_c_driver\bson_mem_restore_vtable()
 <a id="method-capi_cb4e6427fa92f7b3"></a>
 ## `bson_mem_set_vtable`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8072,16 +8124,6 @@ document\bson\mongo_c_driver\bson_mem_restore_vtable()
 ```c
 BSON_EXPORT ( void ) bson_mem_set_vtable ( const bson_mem_vtable_t * vtable )
 ```
-
---------------------------------------------------------------------------
-
-bson_mem_set_vtable --
-
-function изменяет используемую allocation vtable.
-
-Её необходимо вызвать в самом начале работы
-процесса, прежде чем default allocator
-выделит какую-либо memory.
 
 **Результат:** Нет.
 
@@ -8096,6 +8138,19 @@ function изменяет используемую allocation vtable.
 document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+bson_mem_set_vtable --
+
+function изменяет используемую allocation vtable.
+
+Её необходимо вызвать в самом начале работы
+процесса, прежде чем default allocator
+выделит какую-либо memory.
+
+</details>
+
 **Реализация C:** [memory.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-482)
 
 Источник: [memory.c:461](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.c#L461) · [memory.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L39) · [memory.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L461)
@@ -8105,6 +8160,8 @@ document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
 
 <a id="method-capi_16f0a1130b980983"></a>
 ## `bson_new`
+
+bson_new:
 
 ### Аргументы
 
@@ -8116,10 +8173,6 @@ document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
 BSON_BEGIN_DECLS BSON_EXPORT ( bson_t * ) bson_new ( void )
 ```
 
-bson_new:
-
-Выделяет новую structure bson_t. Вызовите различные function bson_append_*(), чтобы добавить field в bson. Вы можете повторить bson_t в любое время, используя bson_iter_t и bson_iter_init().
-
 **Результат:** Недавно выделенный bson_t, который следует освободить с помощью bson_destroy().
 
 **Форма вызова [`bson_new`](../document.lm2#L20976):**
@@ -8127,6 +8180,13 @@ bson_new:
 ```lm2
 document\bson\mongo_c_driver\bson_new()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Выделяет новую structure bson_t. Вызовите различные function bson_append_*(), чтобы добавить field в bson. Вы можете повторить bson_t в любое время, используя bson_iter_t и bson_iter_init().
+
+</details>
 
 **Реализация C:** [bson.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1931)
 
@@ -8234,6 +8294,8 @@ document\bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error
 <a id="method-capi_540eb701685154e0"></a>
 ## `bson_next_power_of_two`
 
+bson_next_power_of_two:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8245,8 +8307,6 @@ document\bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error
 ```c
 static BSON_INLINE size_t bson_next_power_of_two ( size_t v )
 ```
-
-bson_next_power_of_two:
 
 **Результат:** Очередная сила 2 от @v.
 
@@ -8297,6 +8357,8 @@ document\bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
 <a id="method-capi_58ac9aa634226614"></a>
 ## `bson_oid_compare_unsafe`
 
+bson_oid_compare_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8309,8 +8371,6 @@ document\bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
 ```c
 static BSON_INLINE int bson_oid_compare_unsafe ( const bson_oid_t * oid1 , const bson_oid_t * oid2 )
 ```
-
-bson_oid_compare_unsafe:
 
 **Результат:** integer < 0, если @oid1 меньше @oid2. Ноль, если они равны.
 integer > 0, если @oid1 больше @oid2.
@@ -8360,6 +8420,8 @@ document\bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
 <a id="method-capi_6407199d4da10429"></a>
 ## `bson_oid_copy_unsafe`
 
+bson_oid_copy_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8370,8 +8432,6 @@ document\bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
 ```c
 static BSON_INLINE void bson_oid_copy_unsafe ( const bson_oid_t * src , bson_oid_t * dst )
 ```
-
-bson_oid_copy_unsafe:
 
 **Нативный результат:** `BSON_INLINE void`.
 
@@ -8422,6 +8482,8 @@ document\bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
 <a id="method-capi_4c00eede778f1dfd"></a>
 ## `bson_oid_equal_unsafe`
 
+bson_oid_equal_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8434,8 +8496,6 @@ document\bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
 ```c
 static BSON_INLINE bool bson_oid_equal_unsafe ( const bson_oid_t * oid1 , const bson_oid_t * oid2 )
 ```
-
-bson_oid_equal_unsafe:
 
 **Результат:** true, если @oid1 и @oid2 равны; в противном случае ложь.
 
@@ -8499,6 +8559,8 @@ document\bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
 <a id="method-capi_590bfc24e9dbc2b0"></a>
 ## `bson_oid_get_time_t_unsafe`
 
+bson_oid_get_time_t_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8510,8 +8572,6 @@ document\bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
 ```c
 static BSON_INLINE time_t bson_oid_get_time_t_unsafe ( const bson_oid_t * oid )
 ```
-
-bson_oid_get_time_t_unsafe:
 
 **Результат:** time_t, содержащий timestamp создания UNIX.
 
@@ -8561,6 +8621,8 @@ document\bson\mongo_c_driver\bson_oid_hash(input_oid)
 <a id="method-capi_5cb7fd1d724f8eeb"></a>
 ## `bson_oid_hash_unsafe`
 
+bson_oid_hash_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8572,8 +8634,6 @@ document\bson\mongo_c_driver\bson_oid_hash(input_oid)
 ```c
 static BSON_INLINE uint32_t bson_oid_hash_unsafe ( const bson_oid_t * oid )
 ```
-
-bson_oid_hash_unsafe:
 
 **Результат:** uint32_t, содержащий хеш-код.
 
@@ -8680,6 +8740,8 @@ document\bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
 <a id="method-capi_3ec5b41843bf1303"></a>
 ## `bson_oid_init_from_string_unsafe`
 
+bson_oid_init_from_string_unsafe:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8690,8 +8752,6 @@ document\bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
 ```c
 static BSON_INLINE void bson_oid_init_from_string_unsafe ( bson_oid_t * oid , const char * str )
 ```
-
-bson_oid_init_from_string_unsafe:
 
 **Нативный результат:** `BSON_INLINE void`.
 
@@ -8742,6 +8802,8 @@ document\bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
 <a id="method-capi_b507257395e7b727"></a>
 ## `bson_oid_parse_hex_char`
 
+bson_oid_parse_hex_char:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8753,8 +8815,6 @@ document\bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
 ```c
 static BSON_INLINE uint8_t bson_oid_parse_hex_char ( char hex )
 ```
-
-bson_oid_parse_hex_char:
 
 **Результат:** integer между 0 и 15.
 
@@ -8924,6 +8984,8 @@ document\bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
 <a id="method-capi_9a5ed374b45c27d0"></a>
 ## `bson_reader_new_from_handle`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8938,15 +9000,6 @@ document\bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
 BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_handle ( void * handle , bson_reader_read_func_t rf , bson_reader_destroy_func_t df )
 ```
 
---------------------------------------------------------------------------
-
-bson_reader_new_from_handle --
-
-Выделяет и инициализирует новый bson_reader_t с использованием переданного
-opaque handle.
-
-Parameters:
-
 **Результат:** Вновь выделенный bson_reader_t в случае успеха, в противном случае NULL.
 Освободите успешный результат с помощью bson_reader_destroy().
 
@@ -8960,6 +9013,18 @@ Parameters:
 ```lm2
 document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+bson_reader_new_from_handle --
+
+Выделяет и инициализирует новый bson_reader_t с использованием переданного
+opaque handle.
+
+Parameters:
+
+</details>
 
 **Реализация C:** [bson-reader.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-163)
 
@@ -9002,6 +9067,8 @@ document\bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
 <a id="method-capi_cd991c412aca93ef"></a>
 ## `bson_reader_reset`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9012,7 +9079,16 @@ document\bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
 BSON_EXPORT ( void ) bson_reader_reset ( bson_reader_t * reader )
 ```
 
---------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`bson_reader_reset`](../document.lm2#L21142):**
+
+```lm2
+document\bson\mongo_c_driver\bson_reader_reset(input_reader)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 bson_reader_reset --
 
@@ -9021,13 +9097,7 @@ bson_reader_reset --
 
 --------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`bson_reader_reset`](../document.lm2#L21142):**
-
-```lm2
-document\bson\mongo_c_driver\bson_reader_reset(input_reader)
-```
+</details>
 
 **Реализация C:** [bson-reader.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-807)
 
@@ -10076,6 +10146,8 @@ document\bson\mongo_c_driver\bson_value_destroy(input_value)
 <a id="method-capi_62db4ed9dd33d10d"></a>
 ## `bson_vector_binary_view_impl_as_const`
 
+Деталь реализации. Получите константную ссылку из неконстантной ссылки без повторной проверки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10087,8 +10159,6 @@ document\bson\mongo_c_driver\bson_value_destroy(input_value)
 ```c
 static BSON_INLINE bson_vector_binary_const_view_impl_t bson_vector_binary_view_impl_as_const ( bson_vector_binary_view_impl_t view )
 ```
-
-Деталь реализации. Получите константную ссылку из неконстантной ссылки без повторной проверки.
 
 **Нативный результат:** `BSON_INLINE bson_vector_binary_const_view_impl_t`.
 
@@ -11462,6 +11532,8 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view
 <a id="method-capi_03854bb73eabd964"></a>
 ## `bson_vector_padding_from_header_byte_1`
 
+Деталь реализации, не являющаяся частью документированного API.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11473,8 +11545,6 @@ document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view
 ```c
 static BSON_INLINE size_t bson_vector_padding_from_header_byte_1 ( uint8_t byte_1 )
 ```
-
-Деталь реализации, не являющаяся частью документированного API.
 
 **Нативный результат:** `BSON_INLINE size_t`.
 
@@ -11735,6 +11805,8 @@ document\bson\mongo_c_driver\bson_zero_free(input_mem input_size)
 <a id="method-capi_a6878b3a0c579308"></a>
 ## `gcp_access_token_destroy`
 
+Уничтожить и обнулить token сервисной учетной записи GCP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11744,8 +11816,6 @@ document\bson\mongo_c_driver\bson_zero_free(input_mem input_size)
 ```c
 void gcp_access_token_destroy ( gcp_service_account_token * token )
 ```
-
-Уничтожить и обнулить token сервисной учетной записи GCP.
 
 **Нативный результат:** `void`.
 
@@ -11765,6 +11835,8 @@ db\document\mongo_c_driver\gcp_access_token_destroy(input_token)
 <a id="method-capi_9c0d881ae2ab1bd3"></a>
 ## `gcp_access_token_from_gcp_server`
 
+Попытайтесь получить новый token сервисной учетной записи GCP с сервера метаданных GCP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11781,17 +11853,20 @@ db\document\mongo_c_driver\gcp_access_token_destroy(input_token)
 bool gcp_access_token_from_gcp_server ( gcp_service_account_token * out , const char * opt_host , int opt_port , const char * opt_extra_headers , bson_error_t * error )
 ```
 
-Попытайтесь получить новый token сервисной учетной записи GCP с сервера метаданных GCP.
-
 **Результат:** true При успехе false В противном случае. Устанавливает ошибку через `error`
-
-pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
 
 **Форма вызова [`gcp_access_token_from_gcp_server`](../db.lm2#L2965):**
 
 ```lm2
 db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+
+</details>
 
 **Реализация C:** [service-gcp.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-162)
 
@@ -11802,6 +11877,8 @@ db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_
 
 <a id="method-capi_562d8007c6b25662"></a>
 ## `gcp_access_token_try_parse_from_json`
+
+Попробуйте проанализировать token доступа GCP из ответа сервера метаданных JSON.
 
 ### Аргументы
 
@@ -11818,19 +11895,22 @@ db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_
 bool gcp_access_token_try_parse_from_json ( gcp_service_account_token * out , const char * json , int len , bson_error_t * error )
 ```
 
-Попробуйте проанализировать token доступа GCP из ответа сервера метаданных JSON.
-
 **Результат:** true, если 'out' был успешно инициализирован token.
 ложь в противном случае
-
-pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
-примечание: token 'out' позже должен быть передан gcp_access_token_destroy.
 
 **Форма вызова [`gcp_access_token_try_parse_from_json`](../db.lm2#L2983):**
 
 ```lm2
 db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+примечание: token 'out' позже должен быть передан gcp_access_token_destroy.
+
+</details>
 
 **Реализация C:** [service-gcp.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-116)
 
@@ -11841,6 +11921,8 @@ db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_
 
 <a id="method-capi_cf3e8302e9f9dd9e"></a>
 ## `gcp_identity_token_from_gcp_server`
+
+Аналогичен `gcp_access_token_from_gcp_server`, но запрашивает идентификационный token.
 
 ### Аргументы
 
@@ -11857,17 +11939,20 @@ db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_
 bool gcp_identity_token_from_gcp_server ( gcp_service_account_token * out , const char * audience , mlib_timer opt_timer , bson_error_t * error )
 ```
 
-Аналогичен `gcp_access_token_from_gcp_server`, но запрашивает идентификационный token.
-
 **Результат:** true При успехе false В противном случае. Устанавливает ошибку через `error`
-
-pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
 
 **Форма вызова [`gcp_identity_token_from_gcp_server`](../db.lm2#L3001):**
 
 ```lm2
 db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+
+</details>
 
 **Реализация C:** [service-gcp.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-220)
 
@@ -11879,6 +11964,8 @@ db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_au
 <a id="method-capi_a163e8c5103240e3"></a>
 ## `gcp_request_destroy`
 
+Уничтожить запрос GCP, созданный с помощью gcp_request_init().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11888,8 +11975,6 @@ db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_au
 ```c
 void gcp_request_destroy ( gcp_request * req )
 ```
-
-Уничтожить запрос GCP, созданный с помощью gcp_request_init().
 
 **Нативный результат:** `void`.
 
@@ -11909,6 +11994,8 @@ db\document\mongo_c_driver\gcp_request_destroy(input_req)
 <a id="method-capi_342e06d4c6a0c10c"></a>
 ## `gcp_request_init`
 
+Инициализируйте новый запрос GCP HTTP .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11926,17 +12013,20 @@ db\document\mongo_c_driver\gcp_request_destroy(input_req)
 bool gcp_request_init ( gcp_request * req , const char * metadata_path , const char * opt_audience , const char * const opt_host , int opt_port , const char * const opt_extra_headers )
 ```
 
-Инициализируйте новый запрос GCP HTTP .
-
 **Результат:** true При успехе false В противном случае. Устанавливает ошибку через `error`
-
-примечание: позже запрос должен быть уничтожен с помощью gcp_request_destroy.
 
 **Форма вызова [`gcp_request_init`](../db.lm2#L2945):**
 
 ```lm2
 db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: позже запрос должен быть уничтожен с помощью gcp_request_destroy.
+
+</details>
 
 **Реализация C:** [service-gcp.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-31)
 
@@ -11948,6 +12038,8 @@ db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_
 <a id="method-capi_c6a0b364b1580501"></a>
 ## `mcd_azure_access_token_destroy`
 
+Уничтожить и обнулить object token доступа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11957,8 +12049,6 @@ db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_
 ```c
 void mcd_azure_access_token_destroy ( mcd_azure_access_token * token )
 ```
-
-Уничтожить и обнулить object token доступа
 
 **Нативный результат:** `void`.
 
@@ -11977,6 +12067,8 @@ db\document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
 
 <a id="method-capi_d72878e02fdc0003"></a>
 ## `mcd_azure_access_token_from_imds`
+
+Попытайтесь получить новый token доступа OAuth2 с сервера Azure IMDS HTTP .
 
 ### Аргументы
 
@@ -11997,17 +12089,20 @@ db\document\mongo_c_driver\mcd_azure_access_token_destroy(input_token)
 bool mcd_azure_access_token_from_imds ( mcd_azure_access_token * const out , const char * token_resource , const char * const opt_imds_host , int opt_port , const char * opt_extra_headers , mlib_timer opt_timer , const char * opt_client_id , bson_error_t * error )
 ```
 
-Попытайтесь получить новый token доступа OAuth2 с сервера Azure IMDS HTTP .
-
 **Результат:** true При успехе false В противном случае. Устанавливает ошибку через `error`
-
-pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
 
 **Форма вызова [`mcd_azure_access_token_from_imds`](../db.lm2#L2198):**
 
 ```lm2
 db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+
+</details>
 
 **Реализация C:** [mcd-azure.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-191)
 
@@ -12018,6 +12113,8 @@ db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_toke
 
 <a id="method-capi_cab7d8908fef94df"></a>
 ## `mcd_azure_access_token_try_init_from_json_str`
+
+Попробуйте проанализировать token доступа Azure из ответа метаданных IMDS JSON.
 
 ### Аргументы
 
@@ -12034,19 +12131,22 @@ db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_toke
 bool mcd_azure_access_token_try_init_from_json_str ( mcd_azure_access_token * out , const char * json , int len , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-Попробуйте проанализировать token доступа Azure из ответа метаданных IMDS JSON.
-
 **Результат:** true, если 'out' был успешно инициализирован token.
 ложь в противном случае
-
-pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
-Примечание. token 'out' позже необходимо передать @ref mcd_azure_access_token_destroy.
 
 **Форма вызова [`mcd_azure_access_token_try_init_from_json_str`](../db.lm2#L3019):**
 
 ```lm2
 db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+Примечание. token 'out' позже необходимо передать @ref mcd_azure_access_token_destroy.
+
+</details>
 
 **Реализация C:** [mcd-azure.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-102)
 
@@ -12058,6 +12158,8 @@ db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_o
 <a id="method-capi_03b9da6c1ab47a33"></a>
 ## `mcd_azure_imds_request_destroy`
 
+Уничтожить запрос IMDS, созданный с помощью mcd_azure_imds_request_init().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12067,8 +12169,6 @@ db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_o
 ```c
 void mcd_azure_imds_request_destroy ( mcd_azure_imds_request * req )
 ```
-
-Уничтожить запрос IMDS, созданный с помощью mcd_azure_imds_request_init().
 
 **Нативный результат:** `void`.
 
@@ -12088,6 +12188,8 @@ db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
 <a id="method-capi_b3899b83a4ceb8f5"></a>
 ## `mcd_azure_imds_request_init`
 
+Инициализируйте новый запрос IMDS HTTP .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12105,18 +12207,21 @@ db\document\mongo_c_driver\mcd_azure_imds_request_destroy(input_req)
 bool mcd_azure_imds_request_init ( mcd_azure_imds_request * req , const char * token_resource , const char * const opt_imds_host , int opt_port , const char * const opt_extra_headers , const char * opt_client_id )
 ```
 
-Инициализируйте новый запрос IMDS HTTP .
-
 **Результат:** true При успехе.
 ложь В противном случае.
-
-примечание: позже запрос должен быть уничтожен с помощью mcd_azure_imds_request_destroy, даже в случае ошибки.
 
 **Форма вызова [`mcd_azure_imds_request_init`](../db.lm2#L3041):**
 
 ```lm2
 db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: позже запрос должен быть уничтожен с помощью mcd_azure_imds_request_destroy, даже в случае ошибки.
+
+</details>
 
 **Реализация C:** [mcd-azure.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-32)
 
@@ -12127,6 +12232,8 @@ db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_res
 
 <a id="method-capi_11dd6b980bb010e3"></a>
 ## `mcd_nsinfo_append`
+
+`mcd_nsinfo_append` добавляет `ns`. Ответственность за предотвращение вставки дубликатов лежит на вызывающем абоненте. namespace присваиваются index в порядке вставки, начиная с 0. Возвращает результирующий неотрицательный index в случае успеха. Возвращает -1 в случае ошибки.
 
 ### Аргументы
 
@@ -12141,8 +12248,6 @@ db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_res
 ```c
 int32_t mcd_nsinfo_append ( mcd_nsinfo_t * self , const char * ns , bson_error_t * error )
 ```
-
-`mcd_nsinfo_append` добавляет `ns`. Ответственность за предотвращение вставки дубликатов лежит на вызывающем абоненте. namespace присваиваются index в порядке вставки, начиная с 0. Возвращает результирующий неотрицательный index в случае успеха. Возвращает -1 в случае ошибки.
 
 **Нативный результат:** `int32_t`.
 
@@ -12162,6 +12267,8 @@ db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
 <a id="method-capi_3308f9c0108fe50d"></a>
 ## `mcd_nsinfo_as_document_sequence`
 
+`mcd_nsinfo_as_document_sequence` возвращает последовательность документов. Полезно для создания секции OP_MSG с помощью payloadType=1..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12173,8 +12280,6 @@ db\document\mongo_c_driver\mcd_nsinfo_append(input_self input_ns input_error)
 ```c
 const mongoc_buffer_t * mcd_nsinfo_as_document_sequence ( const mcd_nsinfo_t * self )
 ```
-
-`mcd_nsinfo_as_document_sequence` возвращает последовательность документов. Полезно для создания секции OP_MSG с помощью payloadType=1..
 
 **Нативный результат:** `const mongoc_buffer_t *`.
 
@@ -12222,6 +12327,8 @@ db\document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
 <a id="method-capi_293aca10b712cad6"></a>
 ## `mcd_nsinfo_find`
 
+`mcd_nsinfo_find` возвращает неотрицательный index, если он найден. Возвращает -1, если не найден.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12234,8 +12341,6 @@ db\document\mongo_c_driver\mcd_nsinfo_destroy(input_self)
 ```c
 int32_t mcd_nsinfo_find ( const mcd_nsinfo_t * self , const char * ns )
 ```
-
-`mcd_nsinfo_find` возвращает неотрицательный index, если он найден. Возвращает -1, если не найден.
 
 **Нативный результат:** `int32_t`.
 
@@ -12255,6 +12360,8 @@ db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
 <a id="method-capi_95514dafe1643416"></a>
 ## `mcd_nsinfo_get_bson_size`
 
+`mcd_nsinfo_get_bson_size` возвращает размер документа BSON { "ns": "<ns>" } Полезно для проверки возможности добавления namespace без превышения ограничения размера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12266,8 +12373,6 @@ db\document\mongo_c_driver\mcd_nsinfo_find(input_self input_ns)
 ```c
 uint32_t mcd_nsinfo_get_bson_size ( const char * ns )
 ```
-
-`mcd_nsinfo_get_bson_size` возвращает размер документа BSON { "ns": "<ns>" } Полезно для проверки возможности добавления namespace без превышения ограничения размера.
 
 **Нативный результат:** `uint32_t`.
 
@@ -12315,6 +12420,8 @@ db\document\mongo_c_driver\mcd_nsinfo_new()
 <a id="method-capi_9d335bcc48452874"></a>
 ## `mcd_rpc_header_get_message_length`
 
+Получите field msgHeader.messageLength .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12326,8 +12433,6 @@ db\document\mongo_c_driver\mcd_nsinfo_new()
 ```c
 int32_t mcd_rpc_header_get_message_length ( const mcd_rpc_message * rpc )
 ```
-
-Получите field msgHeader.messageLength .
 
 **Нативный результат:** `int32_t`.
 
@@ -12359,6 +12464,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_8c28ffc060025f44"></a>
 ## `mcd_rpc_header_get_op_code`
 
+Получите field msgHeader.opCode .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12371,10 +12478,6 @@ int: atLeast16 measured >= 16
 int32_t mcd_rpc_header_get_op_code ( const mcd_rpc_message * rpc )
 ```
 
-Получите field msgHeader.opCode .
-
-Эту function можно вызвать, даже если сообщение RPC находится в состоянии iovecs.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_header_get_op_code`](../db.lm2#L10294):**
@@ -12382,6 +12485,13 @@ int32_t mcd_rpc_header_get_op_code ( const mcd_rpc_message * rpc )
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эту function можно вызвать, даже если сообщение RPC находится в состоянии iovecs.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1675)
 
@@ -12392,6 +12502,8 @@ db\document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
 
 <a id="method-capi_b6925fe5e7056540"></a>
 ## `mcd_rpc_header_get_request_id`
+
+Получите field msgHeader.requestId .
 
 ### Аргументы
 
@@ -12404,8 +12516,6 @@ db\document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
 ```c
 int32_t mcd_rpc_header_get_request_id ( const mcd_rpc_message * rpc )
 ```
-
-Получите field msgHeader.requestId .
 
 **Нативный результат:** `int32_t`.
 
@@ -12425,6 +12535,8 @@ db\document\mongo_c_driver\mcd_rpc_header_get_request_id(input_rpc)
 <a id="method-capi_b2dbcd58b7798553"></a>
 ## `mcd_rpc_header_get_response_to`
 
+Получите field msgHeader.responseTo .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12436,8 +12548,6 @@ db\document\mongo_c_driver\mcd_rpc_header_get_request_id(input_rpc)
 ```c
 int32_t mcd_rpc_header_get_response_to ( const mcd_rpc_message * rpc )
 ```
-
-Получите field msgHeader.responseTo .
 
 **Нативный результат:** `int32_t`.
 
@@ -12457,6 +12567,8 @@ db\document\mongo_c_driver\mcd_rpc_header_get_response_to(input_rpc)
 <a id="method-capi_74085047935bf3f0"></a>
 ## `mcd_rpc_header_set_message_length`
 
+Установите field msgHeader.messageLength .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12470,10 +12582,6 @@ db\document\mongo_c_driver\mcd_rpc_header_get_response_to(input_rpc)
 int32_t mcd_rpc_header_set_message_length ( mcd_rpc_message * rpc , int32_t message_length )
 ```
 
-Установите field msgHeader.messageLength .
-
-Возвращает длину field как часть msgHeader.messageLength..
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_header_set_message_length`](../db.lm2#L3271):**
@@ -12481,6 +12589,13 @@ int32_t mcd_rpc_header_set_message_length ( mcd_rpc_message * rpc , int32_t mess
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_message_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает длину field как часть msgHeader.messageLength..
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1683)
 
@@ -12491,6 +12606,8 @@ db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_mes
 
 <a id="method-capi_953e059d7c6e6d15"></a>
 ## `mcd_rpc_header_set_op_code`
+
+Установите field msgHeader.opCode .
 
 ### Аргументы
 
@@ -12505,12 +12622,6 @@ db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_mes
 int32_t mcd_rpc_header_set_op_code ( mcd_rpc_message * rpc , int32_t op_code )
 ```
 
-Установите field msgHeader.opCode .
-
-Примечание. field msgHeader.opCode  можно задать более одного раза.
-
-Возвращает длину field как часть msgHeader.messageLength..
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_header_set_op_code`](../db.lm2#L3326):**
@@ -12518,6 +12629,15 @@ int32_t mcd_rpc_header_set_op_code ( mcd_rpc_message * rpc , int32_t op_code )
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. field msgHeader.opCode  можно задать более одного раза.
+
+Возвращает длину field как часть msgHeader.messageLength..
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1707)
 
@@ -12528,6 +12648,8 @@ db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
 
 <a id="method-capi_3153448baa82d22a"></a>
 ## `mcd_rpc_header_set_request_id`
+
+Установите field msgHeader.requestId .
 
 ### Аргументы
 
@@ -12542,10 +12664,6 @@ db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
 int32_t mcd_rpc_header_set_request_id ( mcd_rpc_message * rpc , int32_t request_id )
 ```
 
-Установите field msgHeader.requestId .
-
-Возвращает длину field как часть msgHeader.messageLength..
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_header_set_request_id`](../db.lm2#L3350):**
@@ -12553,6 +12671,13 @@ int32_t mcd_rpc_header_set_request_id ( mcd_rpc_message * rpc , int32_t request_
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request_id)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает длину field как часть msgHeader.messageLength..
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1691)
 
@@ -12563,6 +12688,8 @@ db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request
 
 <a id="method-capi_c9efb365e613ea63"></a>
 ## `mcd_rpc_header_set_response_to`
+
+Установите field msgHeader.responseTo .
 
 ### Аргументы
 
@@ -12577,10 +12704,6 @@ db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request
 int32_t mcd_rpc_header_set_response_to ( mcd_rpc_message * rpc , int32_t response_to )
 ```
 
-Установите field msgHeader.responseTo .
-
-Возвращает длину field как часть msgHeader.messageLength..
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_header_set_response_to`](../db.lm2#L3374):**
@@ -12588,6 +12711,13 @@ int32_t mcd_rpc_header_set_response_to ( mcd_rpc_message * rpc , int32_t respons
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_response_to)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает длину field как часть msgHeader.messageLength..
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1699)
 
@@ -12599,6 +12729,8 @@ db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_respon
 <a id="method-capi_df1f6deaee02a757"></a>
 ## `mcd_rpc_message_destroy`
 
+Уничтожьте данный object сообщения RPC.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12608,8 +12740,6 @@ db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_respon
 ```c
 void mcd_rpc_message_destroy ( mcd_rpc_message * rpc )
 ```
-
-Уничтожьте данный object сообщения RPC.
 
 **Нативный результат:** `void`.
 
@@ -12629,6 +12759,8 @@ db\document\mongo_c_driver\mcd_rpc_message_destroy(input_rpc)
 <a id="method-capi_8862386962221155"></a>
 ## `mcd_rpc_message_from_data`
 
+Преобразуйте данный array byte в object сообщения RPC. object сообщения RPC должен быть освобожден `mcd_rpc_message_destroy`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12643,14 +12775,6 @@ db\document\mongo_c_driver\mcd_rpc_message_destroy(input_rpc)
 mcd_rpc_message * mcd_rpc_message_from_data ( const void * data , size_t length , const void * * data_end )
 ```
 
-Преобразуйте данный array byte в object сообщения RPC. object сообщения RPC должен быть освобожден `mcd_rpc_message_destroy`.
-
-действительные входные данные. Полезно для диагностики неисправностей.
-
-Примечание. field object сообщения RPC автоматически преобразуются из прямого порядка байтов в собственный порядок байтов.
-
-В случае успеха возвращает новый object сообщения RPC. Возвращает `NULL` в случае сбоя.
-
 **Нативный результат:** `mcd_rpc_message *`.
 
 **Форма вызова [`mcd_rpc_message_from_data`](../db.lm2#L2161):**
@@ -12658,6 +12782,17 @@ mcd_rpc_message * mcd_rpc_message_from_data ( const void * data , size_t length 
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+действительные входные данные. Полезно для диагностики неисправностей.
+
+Примечание. field object сообщения RPC автоматически преобразуются из прямого порядка байтов в собственный порядок байтов.
+
+В случае успеха возвращает новый object сообщения RPC. Возвращает `NULL` в случае сбоя.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-808)
 
@@ -12668,6 +12803,8 @@ db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length inp
 
 <a id="method-capi_5de83f5890a6eb80"></a>
 ## `mcd_rpc_message_from_data_in_place`
+
+Установленная версия `mcd_rpc_message_from_data`.
 
 ### Аргументы
 
@@ -12684,10 +12821,6 @@ db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length inp
 bool mcd_rpc_message_from_data_in_place ( mcd_rpc_message * rpc , const void * data , size_t length , const void * * data_end )
 ```
 
-Установленная версия `mcd_rpc_message_from_data`.
-
-В случае успеха возвращает `true`. Возвращает `false` в случае сбоя.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`mcd_rpc_message_from_data_in_place`](../db.lm2#L3225):**
@@ -12695,6 +12828,13 @@ bool mcd_rpc_message_from_data_in_place ( mcd_rpc_message * rpc , const void * d
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_data input_length input_data_end)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В случае успеха возвращает `true`. Возвращает `false` в случае сбоя.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-831)
 
@@ -12706,6 +12846,8 @@ db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_da
 <a id="method-capi_d6524081d4ae553a"></a>
 ## `mcd_rpc_message_new`
 
+Верните object сообщения RPC в инициализированном состоянии, field которого будут установлены вручную. return value должно быть освобождено с помощью `mcd_rpc_message_destroy`.
+
 ### Аргументы
 
 Без аргументов.
@@ -12715,8 +12857,6 @@ db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_da
 ```c
 mcd_rpc_message * mcd_rpc_message_new ( void )
 ```
-
-Верните object сообщения RPC в инициализированном состоянии, field которого будут установлены вручную. return value должно быть освобождено с помощью `mcd_rpc_message_destroy`.
 
 **Нативный результат:** `mcd_rpc_message *`.
 
@@ -12736,6 +12876,8 @@ db\document\mongo_c_driver\mcd_rpc_message_new()
 <a id="method-capi_1a5dc86266cdb730"></a>
 ## `mcd_rpc_message_reset`
 
+Восстановите данный object сообщения RPC в инициализированное состояние.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12745,8 +12887,6 @@ db\document\mongo_c_driver\mcd_rpc_message_new()
 ```c
 void mcd_rpc_message_reset ( mcd_rpc_message * rpc )
 ```
-
-Восстановите данный object сообщения RPC в инициализированное состояние.
 
 **Нативный результат:** `void`.
 
@@ -12766,6 +12906,8 @@ db\document\mongo_c_driver\mcd_rpc_message_reset(input_rpc)
 <a id="method-capi_2ba7b666dc1612ed"></a>
 ## `mcd_rpc_message_set_length`
 
+Установите длину сообщения для данного object сообщения RPC. Ожидается, что он будет использоваться вместе с return value установщиков.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12776,8 +12918,6 @@ db\document\mongo_c_driver\mcd_rpc_message_reset(input_rpc)
 ```c
 void mcd_rpc_message_set_length ( mcd_rpc_message * rpc , int32_t value )
 ```
-
-Установите длину сообщения для данного object сообщения RPC. Ожидается, что он будет использоваться вместе с return value установщиков.
 
 **Нативный результат:** `void`.
 
@@ -12797,6 +12937,8 @@ db\document\mongo_c_driver\mcd_rpc_message_set_length(input_rpc input_value)
 <a id="method-capi_1a49cfd854724cad"></a>
 ## `mcd_rpc_message_to_iovecs`
 
+Преобразуйте данный object сообщения RPC в array structure iovec, переведя object сообщения RPC в состояние iovec. return value должно быть освобождено с помощью `bson_free`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12810,7 +12952,16 @@ db\document\mongo_c_driver\mcd_rpc_message_set_length(input_rpc input_value)
 void * mcd_rpc_message_to_iovecs ( mcd_rpc_message * rpc , size_t * count )
 ```
 
-Преобразуйте данный object сообщения RPC в array structure iovec, переведя object сообщения RPC в состояние iovec. return value должно быть освобождено с помощью `bson_free`.
+**Нативный результат:** `void *`.
+
+**Форма вызова [`mcd_rpc_message_to_iovecs`](../db.lm2#L3444):**
+
+```lm2
+db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Если не указано иное, поведение доступа к любому field сообщения RPC, когда object находится в состоянии iovecs, является неопределенным. Используйте `mcd_rpc_message_reset`, чтобы вернуть object в инициализированное состояние перед дальнейшим повторным использованием.
 
@@ -12820,13 +12971,7 @@ void * mcd_rpc_message_to_iovecs ( mcd_rpc_message * rpc , size_t * count )
 
 В случае успеха возвращает array structure iovec. Возвращает `NULL` в случае сбоя.
 
-**Нативный результат:** `void *`.
-
-**Форма вызова [`mcd_rpc_message_to_iovecs`](../db.lm2#L3444):**
-
-```lm2
-db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
-```
+</details>
 
 **Реализация C:** [mcd-rpc.c:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1449)
 
@@ -12837,6 +12982,8 @@ db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
 
 <a id="method-capi_8567c6972d2e0ad0"></a>
 ## `mcd_rpc_op_compressed_get_compressed_message`
+
+Получите field OP_COMPRESSED compressedMessage .
 
 ### Аргументы
 
@@ -12850,10 +12997,6 @@ db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
 const void * mcd_rpc_op_compressed_get_compressed_message ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_COMPRESSED compressedMessage .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_compressed_get_compressed_message`](../db.lm2#L10236):**
@@ -12861,6 +13004,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESS
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1744)
 
@@ -12871,6 +13021,8 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rp
 
 <a id="method-capi_a5025e5a724541a5"></a>
 ## `mcd_rpc_op_compressed_get_compressed_message_length`
+
+Получите длину field OP_COMPRESSED compressedMessage .
 
 ### Аргументы
 
@@ -12884,10 +13036,6 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rp
 size_t mcd_rpc_op_compressed_get_compressed_message_length ( const mcd_rpc_message * rpc )
 ```
 
-Получите длину field OP_COMPRESSED compressedMessage .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
-
 **Нативный результат:** `size_t`.
 
 **Форма вызова [`mcd_rpc_op_compressed_get_compressed_message_length`](../db.lm2#L10410):**
@@ -12895,6 +13043,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESS
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1752)
 
@@ -12905,6 +13060,8 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(i
 
 <a id="method-capi_6e2127204b6c1eb4"></a>
 ## `mcd_rpc_op_compressed_get_compressor_id`
+
+Получите field OP_COMPRESSED compressorId .
 
 ### Аргументы
 
@@ -12918,10 +13075,6 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(i
 uint8_t mcd_rpc_op_compressed_get_compressor_id ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_COMPRESSED compressorId .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
-
 **Нативный результат:** `uint8_t`.
 
 **Форма вызова [`mcd_rpc_op_compressed_get_compressor_id`](../db.lm2#L10448):**
@@ -12929,6 +13082,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESS
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1736)
 
@@ -12939,6 +13099,8 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
 
 <a id="method-capi_eb0c3aa4bf82b688"></a>
 ## `mcd_rpc_op_compressed_get_original_opcode`
+
+Получите field OP_COMPRESSED originalOpcode .
 
 ### Аргументы
 
@@ -12952,12 +13114,6 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
 int32_t mcd_rpc_op_compressed_get_original_opcode ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_COMPRESSED originalOpcode .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
-
-Эту function можно вызвать, даже если сообщение RPC находится в состоянии iovecs.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_compressed_get_original_opcode`](../db.lm2#L10312):**
@@ -12965,6 +13121,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESS
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+Эту function можно вызвать, даже если сообщение RPC находится в состоянии iovecs.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1719)
 
@@ -12975,6 +13140,8 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
 
 <a id="method-capi_7bc1c0f8d9d9ec77"></a>
 ## `mcd_rpc_op_compressed_get_uncompressed_size`
+
+Получите field OP_COMPRESSED uncompressedSize .
 
 ### Аргументы
 
@@ -12988,10 +13155,6 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
 int32_t mcd_rpc_op_compressed_get_uncompressed_size ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_COMPRESSED uncompressedSize .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_compressed_get_uncompressed_size`](../db.lm2#L10318):**
@@ -12999,6 +13162,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESS
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1728)
 
@@ -13009,6 +13179,8 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc
 
 <a id="method-capi_6307eddbd24914f0"></a>
 ## `mcd_rpc_op_compressed_set_compressed_message`
+
+Установите field OP_COMPRESSED compressedMessage .
 
 ### Аргументы
 
@@ -13024,10 +13196,6 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc
 int32_t mcd_rpc_op_compressed_set_compressed_message ( mcd_rpc_message * rpc , const void * compressed_message , size_t compressed_message_length )
 ```
 
-Установите field OP_COMPRESSED compressedMessage .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_compressed_set_compressed_message`](../db.lm2#L3186):**
@@ -13035,6 +13203,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESS
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rpc input_compressed_message input_compressed_message_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1787)
 
@@ -13045,6 +13220,8 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rp
 
 <a id="method-capi_ac7c282ae40d5bc1"></a>
 ## `mcd_rpc_op_compressed_set_compressor_id`
+
+Установите field OP_COMPRESSED compressorId .
 
 ### Аргументы
 
@@ -13059,10 +13236,6 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rp
 int32_t mcd_rpc_op_compressed_set_compressor_id ( mcd_rpc_message * rpc , uint8_t compressor_id )
 ```
 
-Установите field OP_COMPRESSED compressorId .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_compressed_set_compressor_id`](../db.lm2#L3571):**
@@ -13070,6 +13243,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESS
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc input_compressor_id)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1778)
 
@@ -13080,6 +13260,8 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc inp
 
 <a id="method-capi_a6c800eefc3d8486"></a>
 ## `mcd_rpc_op_compressed_set_original_opcode`
+
+Установите field OP_COMPRESSED originalOpcode .
 
 ### Аргументы
 
@@ -13094,10 +13276,6 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc inp
 int32_t mcd_rpc_op_compressed_set_original_opcode ( mcd_rpc_message * rpc , int32_t original_opcode )
 ```
 
-Установите field OP_COMPRESSED originalOpcode .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_compressed_set_original_opcode`](../db.lm2#L3338):**
@@ -13105,6 +13283,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESS
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc input_original_opcode)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1760)
 
@@ -13115,6 +13300,8 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc i
 
 <a id="method-capi_8c8bc8debbf707be"></a>
 ## `mcd_rpc_op_compressed_set_uncompressed_size`
+
+Установите field OP_COMPRESSED uncompressedSize .
 
 ### Аргументы
 
@@ -13129,10 +13316,6 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc i
 int32_t mcd_rpc_op_compressed_set_uncompressed_size ( mcd_rpc_message * rpc , int32_t uncompressed_size )
 ```
 
-Установите field OP_COMPRESSED uncompressedSize .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_compressed_set_uncompressed_size`](../db.lm2#L3398):**
@@ -13140,6 +13323,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESS
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc input_uncompressed_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1769)
 
@@ -13150,6 +13340,8 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc
 
 <a id="method-capi_fdd9c3fe25bfad07"></a>
 ## `mcd_rpc_op_delete_get_flags`
+
+Получите field flag OP_DELETE.
 
 ### Аргументы
 
@@ -13163,10 +13355,6 @@ db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc
 int32_t mcd_rpc_op_delete_get_flags ( const mcd_rpc_message * rpc )
 ```
 
-Получите field flag OP_DELETE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_delete_get_flags`](../db.lm2#L10324):**
@@ -13174,6 +13362,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2420)
 
@@ -13184,6 +13379,8 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
 
 <a id="method-capi_dfd563d066c3b7c6"></a>
 ## `mcd_rpc_op_delete_get_full_collection_name`
+
+Получите field OP_DELETE fullCollectionName .
 
 ### Аргументы
 
@@ -13197,10 +13394,6 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
 const char * mcd_rpc_op_delete_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_DELETE fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`mcd_rpc_op_delete_get_full_collection_name`](../db.lm2#L10182):**
@@ -13208,6 +13401,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2412)
 
@@ -13218,6 +13418,8 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
 
 <a id="method-capi_f5e6727df1217596"></a>
 ## `mcd_rpc_op_delete_get_selector`
+
+Получите field выбора OP_DELETE.
 
 ### Аргументы
 
@@ -13231,10 +13433,6 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
 const void * mcd_rpc_op_delete_get_selector ( const mcd_rpc_message * rpc )
 ```
 
-Получите field выбора OP_DELETE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_delete_get_selector`](../db.lm2#L10242):**
@@ -13242,6 +13440,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2428)
 
@@ -13252,6 +13457,8 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
 
 <a id="method-capi_eeabcaad3fada0e8"></a>
 ## `mcd_rpc_op_delete_set_flags`
+
+Установите field flag OP_DELETE.
 
 ### Аргументы
 
@@ -13266,10 +13473,6 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
 int32_t mcd_rpc_op_delete_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 ```
 
-Установите field flag OP_DELETE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_delete_set_flags`](../db.lm2#L3238):**
@@ -13277,6 +13480,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2451)
 
@@ -13287,6 +13497,8 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
 
 <a id="method-capi_c462d916907393e3"></a>
 ## `mcd_rpc_op_delete_set_full_collection_name`
+
+Установите field OP_DELETE fullCollectionName .
 
 ### Аргументы
 
@@ -13301,10 +13513,6 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
 int32_t mcd_rpc_op_delete_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Установите field OP_DELETE fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_delete_set_full_collection_name`](../db.lm2#L3072):**
@@ -13312,6 +13520,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2436)
 
@@ -13322,6 +13537,8 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc 
 
 <a id="method-capi_e8af4fafe6b3ea9d"></a>
 ## `mcd_rpc_op_delete_set_selector`
+
+Установите field выбора OP_DELETE.
 
 ### Аргументы
 
@@ -13336,10 +13553,6 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc 
 int32_t mcd_rpc_op_delete_set_selector ( mcd_rpc_message * rpc , const void * selector )
 ```
 
-Установите field выбора OP_DELETE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_delete_set_selector`](../db.lm2#L3152):**
@@ -13347,6 +13560,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_selector)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2460)
 
@@ -13357,6 +13577,8 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_select
 
 <a id="method-capi_9cbd518207d35b47"></a>
 ## `mcd_rpc_op_get_more_get_cursor_id`
+
+Получите field OP_GET_MORE cursorID .
 
 ### Аргументы
 
@@ -13370,10 +13592,6 @@ db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_select
 int64_t mcd_rpc_op_get_more_get_cursor_id ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_GET_MORE cursorID .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
-
 **Нативный результат:** `int64_t`.
 
 **Форма вызова [`mcd_rpc_op_get_more_get_cursor_id`](../db.lm2#L10394):**
@@ -13381,6 +13599,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2370)
 
@@ -13391,6 +13616,8 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
 
 <a id="method-capi_e8c4ad0149297feb"></a>
 ## `mcd_rpc_op_get_more_get_full_collection_name`
+
+Получите field OP_GET_MORE fullCollectionName .
 
 ### Аргументы
 
@@ -13404,10 +13631,6 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
 const char * mcd_rpc_op_get_more_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_GET_MORE fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`mcd_rpc_op_get_more_get_full_collection_name`](../db.lm2#L10188):**
@@ -13415,6 +13638,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2354)
 
@@ -13425,6 +13655,8 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rp
 
 <a id="method-capi_d0c6b98f3bd60a10"></a>
 ## `mcd_rpc_op_get_more_get_number_to_return`
+
+Получите field OP_GET_MORE numberToReturn .
 
 ### Аргументы
 
@@ -13438,10 +13670,6 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rp
 int32_t mcd_rpc_op_get_more_get_number_to_return ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_GET_MORE numberToReturn .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_get_more_get_number_to_return`](../db.lm2#L10330):**
@@ -13449,6 +13677,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2362)
 
@@ -13459,6 +13694,8 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
 
 <a id="method-capi_a321ea5b5b5d640c"></a>
 ## `mcd_rpc_op_get_more_set_cursor_id`
+
+Установите field OP_GET_MORE cursorID .
 
 ### Аргументы
 
@@ -13473,10 +13710,6 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
 int32_t mcd_rpc_op_get_more_set_cursor_id ( mcd_rpc_message * rpc , int64_t cursor_id )
 ```
 
-Установите field OP_GET_MORE cursorID .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_get_more_set_cursor_id`](../db.lm2#L3423):**
@@ -13484,6 +13717,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2402)
 
@@ -13494,6 +13734,8 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cur
 
 <a id="method-capi_3879d3a0054a6f06"></a>
 ## `mcd_rpc_op_get_more_set_full_collection_name`
+
+Установите field OP_GET_MORE fullCollectionName .
 
 ### Аргументы
 
@@ -13508,10 +13750,6 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cur
 int32_t mcd_rpc_op_get_more_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Установите field OP_GET_MORE fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_get_more_set_full_collection_name`](../db.lm2#L3079):**
@@ -13519,6 +13757,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2378)
 
@@ -13529,6 +13774,8 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rp
 
 <a id="method-capi_193c275ade91b400"></a>
 ## `mcd_rpc_op_get_more_set_number_to_return`
+
+Установите field OP_GET_MORE numberToReturn .
 
 ### Аргументы
 
@@ -13543,10 +13790,6 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rp
 int32_t mcd_rpc_op_get_more_set_number_to_return ( mcd_rpc_message * rpc , int32_t number_to_return )
 ```
 
-Установите field OP_GET_MORE numberToReturn .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_get_more_set_number_to_return`](../db.lm2#L3295):**
@@ -13554,6 +13797,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc input_number_to_return)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2393)
 
@@ -13564,6 +13814,8 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc in
 
 <a id="method-capi_fc28d2abc1e4609c"></a>
 ## `mcd_rpc_op_insert_get_documents`
+
+Получите pointer на начало array документов OP_INSERT.
 
 ### Аргументы
 
@@ -13577,10 +13829,6 @@ db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc in
 const void * mcd_rpc_op_insert_get_documents ( const mcd_rpc_message * rpc )
 ```
 
-Получите pointer на начало array документов OP_INSERT.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_insert_get_documents`](../db.lm2#L10248):**
@@ -13588,6 +13836,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2191)
 
@@ -13598,6 +13853,8 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
 
 <a id="method-capi_8d6a4ef4c18438a1"></a>
 ## `mcd_rpc_op_insert_get_documents_len`
+
+Получите длину array документов OP_INSERT.
 
 ### Аргументы
 
@@ -13611,12 +13868,6 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
 size_t mcd_rpc_op_insert_get_documents_len ( const mcd_rpc_message * rpc )
 ```
 
-Получите длину array документов OP_INSERT.
-
-Примечание: длина — это количество byte, а не количество документов.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
-
 **Нативный результат:** `size_t`.
 
 **Форма вызова [`mcd_rpc_op_insert_get_documents_len`](../db.lm2#L10416):**
@@ -13624,6 +13875,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание: длина — это количество byte, а не количество документов.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2199)
 
@@ -13634,6 +13894,8 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
 
 <a id="method-capi_f02b955386543a87"></a>
 ## `mcd_rpc_op_insert_get_flags`
+
+Получите field flag OP_INSERT.
 
 ### Аргументы
 
@@ -13647,10 +13909,6 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
 int32_t mcd_rpc_op_insert_get_flags ( const mcd_rpc_message * rpc )
 ```
 
-Получите field flag OP_INSERT.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_insert_get_flags`](../db.lm2#L10336):**
@@ -13658,6 +13916,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2175)
 
@@ -13668,6 +13933,8 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
 
 <a id="method-capi_5c77408985b61824"></a>
 ## `mcd_rpc_op_insert_get_full_collection_name`
+
+Получите field OP_INSERT fullCollectionName .
 
 ### Аргументы
 
@@ -13681,10 +13948,6 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
 const char * mcd_rpc_op_insert_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_INSERT fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`mcd_rpc_op_insert_get_full_collection_name`](../db.lm2#L10194):**
@@ -13692,6 +13955,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2183)
 
@@ -13702,6 +13972,8 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
 
 <a id="method-capi_bd90bdfdf1f4763f"></a>
 ## `mcd_rpc_op_insert_set_documents`
+
+Установите array документов OP_INSERT.
 
 ### Аргументы
 
@@ -13717,12 +13989,6 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
 int32_t mcd_rpc_op_insert_set_documents ( mcd_rpc_message * rpc , const void * documents , size_t documents_len )
 ```
 
-Установите array документов OP_INSERT.
-
-`documents_len` должен равняться длине array документов в byte.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_insert_set_documents`](../db.lm2#L3200):**
@@ -13730,6 +13996,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_documents input_documents_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+`documents_len` должен равняться длине array документов в byte.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2231)
 
@@ -13740,6 +14015,8 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_docum
 
 <a id="method-capi_c69c64131b6fbd4f"></a>
 ## `mcd_rpc_op_insert_set_flags`
+
+Установите field flag OP_INSERT.
 
 ### Аргументы
 
@@ -13754,10 +14031,6 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_docum
 int32_t mcd_rpc_op_insert_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 ```
 
-Установите field flag OP_INSERT.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_insert_set_flags`](../db.lm2#L3245):**
@@ -13765,6 +14038,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2207)
 
@@ -13775,6 +14055,8 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
 
 <a id="method-capi_ef7d20b524abdcf4"></a>
 ## `mcd_rpc_op_insert_set_full_collection_name`
+
+Установите field OP_INSERT fullCollectionName .
 
 ### Аргументы
 
@@ -13789,10 +14071,6 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
 int32_t mcd_rpc_op_insert_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Установите field OP_INSERT fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_insert_set_full_collection_name`](../db.lm2#L3086):**
@@ -13800,6 +14078,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2216)
 
@@ -13810,6 +14095,8 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc 
 
 <a id="method-capi_a375380e90aa0669"></a>
 ## `mcd_rpc_op_kill_cursors_get_cursor_ids`
+
+Получите field OP_KILL_CURSORS cursorIDs .
 
 ### Аргументы
 
@@ -13823,12 +14110,6 @@ db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc 
 const int64_t * mcd_rpc_op_kill_cursors_get_cursor_ids ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_KILL_CURSORS cursorIDs .
-
-Возвращает `NULL`, если field OP_KILL_CURSORS numberOfCursorIDs  равно 0.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CURSORS.
-
 **Нативный результат:** `const int64_t *`.
 
 **Форма вызова [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../db.lm2#L10216):**
@@ -13836,6 +14117,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CUR
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает `NULL`, если field OP_KILL_CURSORS numberOfCursorIDs  равно 0.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CURSORS.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2478)
 
@@ -13846,6 +14136,8 @@ db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
 
 <a id="method-capi_bdcaaefc777d41ad"></a>
 ## `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`
+
+Получите field OP_KILL_CURSORS numberOfCursorIDs .
 
 ### Аргументы
 
@@ -13858,10 +14150,6 @@ db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
 ```c
 int32_t mcd_rpc_op_kill_cursors_get_number_of_cursor_ids ( const mcd_rpc_message * rpc )
 ```
-
-Получите field OP_KILL_CURSORS numberOfCursorIDs .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CURSORS.
 
 **Нативный результат:** `int32_t`.
 
@@ -13883,6 +14171,13 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CURSORS.
+
+</details>
+
 **Реализация C:** [mcd-rpc.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2470)
 
 Источник: [mcd-rpc.h:716](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L716) · [mcd-rpc.h:720](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L720)
@@ -13892,6 +14187,8 @@ int: atLeast16 measured >= 16
 
 <a id="method-capi_e42d83d5e2d2a29f"></a>
 ## `mcd_rpc_op_kill_cursors_set_cursor_ids`
+
+Установите field OP_KILL_CURSORS cursorIDs .
 
 ### Аргументы
 
@@ -13907,10 +14204,6 @@ int: atLeast16 measured >= 16
 int32_t mcd_rpc_op_kill_cursors_set_cursor_ids ( mcd_rpc_message * rpc , const int64_t * cursor_ids , int32_t number_of_cursor_ids )
 ```
 
-Установите field OP_KILL_CURSORS cursorIDs .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CURSORS.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../db.lm2#L3115):**
@@ -13918,6 +14211,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CUR
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CURSORS.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2486)
 
@@ -13928,6 +14228,8 @@ db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc inpu
 
 <a id="method-capi_7356ce29d073f9cf"></a>
 ## `mcd_rpc_op_msg_get_checksum`
+
+Получите field контрольной суммы OP_MSG.
 
 ### Аргументы
 
@@ -13941,12 +14243,6 @@ db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc inpu
 const uint32_t * mcd_rpc_op_msg_get_checksum ( const mcd_rpc_message * rpc )
 ```
 
-Получите field контрольной суммы OP_MSG.
-
-Возвращает `NULL`, если field не установлено.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-
 **Нативный результат:** `const uint32_t *`.
 
 **Форма вызова [`mcd_rpc_op_msg_get_checksum`](../db.lm2#L10226):**
@@ -13954,6 +14250,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает `NULL`, если field не установлено.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1972)
 
@@ -13964,6 +14269,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
 
 <a id="method-capi_46aafd756982ddba"></a>
 ## `mcd_rpc_op_msg_get_flag_bits`
+
+Получите field OP_MSG flagBits .
 
 ### Аргументы
 
@@ -13977,10 +14284,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
 uint32_t mcd_rpc_op_msg_get_flag_bits ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_MSG flagBits .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-
 **Нативный результат:** `uint32_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_get_flag_bits`](../db.lm2#L10438):**
@@ -13988,6 +14291,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1956)
 
@@ -13998,6 +14308,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
 
 <a id="method-capi_45ffb66debdd6411"></a>
 ## `mcd_rpc_op_msg_get_sections_count`
+
+Получите количество разделов в array разделов OP_MSG.
 
 ### Аргументы
 
@@ -14010,10 +14322,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
 ```c
 size_t mcd_rpc_op_msg_get_sections_count ( const mcd_rpc_message * rpc )
 ```
-
-Получите количество разделов в array разделов OP_MSG.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 
 **Нативный результат:** `size_t`.
 
@@ -14035,6 +14343,13 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+</details>
+
 **Реализация C:** [mcd-rpc.c:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1964)
 
 Источник: [mcd-rpc.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L363) · [mcd-rpc.h:367](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L367)
@@ -14044,6 +14359,8 @@ int: atLeast16 measured >= 16
 
 <a id="method-capi_ab9df2accc42a0e3"></a>
 ## `mcd_rpc_op_msg_section_get_body`
+
+Получите pointer на начало отдельного object BSON раздела тела OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14058,12 +14375,6 @@ int: atLeast16 measured >= 16
 const void * mcd_rpc_op_msg_section_get_body ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Получите pointer на начало отдельного object BSON раздела тела OP_MSG по заданному index.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-Вид раздела по данному index должен быть равен 0.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_get_body`](../db.lm2#L2322):**
@@ -14071,6 +14382,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+Вид раздела по данному index должен быть равен 0.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1845)
 
@@ -14081,6 +14401,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index
 
 <a id="method-capi_0c245fe2bbc40d05"></a>
 ## `mcd_rpc_op_msg_section_get_document_sequence`
+
+Получите pointer на начало последовательности документов раздела последовательности документов OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14095,12 +14417,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index
 const void * mcd_rpc_op_msg_section_get_document_sequence ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Получите pointer на начало последовательности документов раздела последовательности документов OP_MSG по заданному index.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-Вид раздела по данному index должен быть равен 1.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_get_document_sequence`](../db.lm2#L2330):**
@@ -14108,6 +14424,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rpc input_index)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+Вид раздела по данному index должен быть равен 1.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1857)
 
@@ -14118,6 +14443,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rp
 
 <a id="method-capi_f6ad89c881658dad"></a>
 ## `mcd_rpc_op_msg_section_get_document_sequence_length`
+
+Получите длину последовательности документов раздела последовательности документов OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14132,14 +14459,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rp
 size_t mcd_rpc_op_msg_section_get_document_sequence_length ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Получите длину последовательности документов раздела последовательности документов OP_MSG по заданному index.
-
-Примечание: длина — это количество byte, а не количество документов.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-Вид раздела по данному index должен быть равен 1.
-
 **Нативный результат:** `size_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_get_document_sequence_length`](../db.lm2#L2354):**
@@ -14147,6 +14466,17 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(input_rpc input_index)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание: длина — это количество byte, а не количество документов.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+Вид раздела по данному index должен быть равен 1.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1869)
 
@@ -14157,6 +14487,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(i
 
 <a id="method-capi_9e7025ec7e151e73"></a>
 ## `mcd_rpc_op_msg_section_get_identifier`
+
+Получите идентификатор последовательности документов раздела последовательности документов OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14171,12 +14503,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(i
 const char * mcd_rpc_op_msg_section_get_identifier ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Получите идентификатор последовательности документов раздела последовательности документов OP_MSG по заданному index.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-Вид раздела по данному index должен быть равен 1.
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_get_identifier`](../db.lm2#L2310):**
@@ -14184,6 +14510,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input_index)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+Вид раздела по данному index должен быть равен 1.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1833)
 
@@ -14194,6 +14529,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input
 
 <a id="method-capi_df246187cc8a0e9f"></a>
 ## `mcd_rpc_op_msg_section_get_kind`
+
+Получите byte типа для раздела OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14208,11 +14545,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input
 uint8_t mcd_rpc_op_msg_section_get_kind ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Получите byte типа для раздела OP_MSG по заданному index.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-
 **Нативный результат:** `uint8_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_get_kind`](../db.lm2#L2366):**
@@ -14220,6 +14552,14 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1801)
 
@@ -14230,6 +14570,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index
 
 <a id="method-capi_b5d4644142f8f2b5"></a>
 ## `mcd_rpc_op_msg_section_get_length`
+
+Получите длину раздела OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14244,14 +14586,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index
 int32_t mcd_rpc_op_msg_section_get_length ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Получите длину раздела OP_MSG по заданному index.
-
-Если тип раздела — 0, возвращает длину одного object BSON.
-Если тип раздела — 1, возвращает общую длину раздела.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_get_length`](../db.lm2#L2342):**
@@ -14259,6 +14593,17 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_index)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если тип раздела — 0, возвращает длину одного object BSON.
+Если тип раздела — 1, возвращает общую длину раздела.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1810)
 
@@ -14269,6 +14614,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_ind
 
 <a id="method-capi_36b596fc2d4c0738"></a>
 ## `mcd_rpc_op_msg_section_set_body`
+
+Установите object BSON для раздела тела OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14284,14 +14631,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_ind
 int32_t mcd_rpc_op_msg_section_set_body ( mcd_rpc_message * rpc , size_t index , const void * body )
 ```
 
-Установите object BSON для раздела тела OP_MSG по заданному index.
-
-Примечание. Длина раздела тела OP_MSG равна длине одного object BSON, поэтому не требуется отдельный установщик.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-Вид раздела по данному index должен быть равен 0.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_set_body`](../db.lm2#L3486):**
@@ -14299,6 +14638,17 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Длина раздела тела OP_MSG равна длине одного object BSON, поэтому не требуется отдельный установщик.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+Вид раздела по данному index должен быть равен 0.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1919)
 
@@ -14309,6 +14659,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index
 
 <a id="method-capi_15ad42c5f81826a5"></a>
 ## `mcd_rpc_op_msg_section_set_document_sequence`
+
+Установите последовательность документов для раздела последовательности документов OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14325,14 +14677,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index
 int32_t mcd_rpc_op_msg_section_set_document_sequence ( mcd_rpc_message * rpc , size_t index , const void * document_sequence , size_t document_sequence_length )
 ```
 
-Установите последовательность документов для раздела последовательности документов OP_MSG по заданному index.
-
-`document_sequence_length` должен равняться длине последовательности документа в byte.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-Вид раздела по данному index должен быть равен 1.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_set_document_sequence`](../db.lm2#L3503):**
@@ -14340,6 +14684,17 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+`document_sequence_length` должен равняться длине последовательности документа в byte.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+Вид раздела по данному index должен быть равен 1.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1935)
 
@@ -14350,6 +14705,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rp
 
 <a id="method-capi_93e59fd8fbe0fb78"></a>
 ## `mcd_rpc_op_msg_section_set_identifier`
+
+Установите идентификатор последовательности документов раздела последовательности документов OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14365,12 +14722,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rp
 int32_t mcd_rpc_op_msg_section_set_identifier ( mcd_rpc_message * rpc , size_t index , const char * identifier )
 ```
 
-Установите идентификатор последовательности документов раздела последовательности документов OP_MSG по заданному index.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-Вид раздела по данному index должен быть равен 1.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_set_identifier`](../db.lm2#L3471):**
@@ -14378,6 +14729,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input_index input_identifier)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+Вид раздела по данному index должен быть равен 1.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1902)
 
@@ -14388,6 +14748,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input
 
 <a id="method-capi_c94e609ab60334b3"></a>
 ## `mcd_rpc_op_msg_section_set_kind`
+
+Установите byte типа для раздела OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14403,11 +14765,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input
 int32_t mcd_rpc_op_msg_section_set_kind ( mcd_rpc_message * rpc , size_t index , uint8_t kind )
 ```
 
-Установите byte типа для раздела OP_MSG по заданному index.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_set_kind`](../db.lm2#L3533):**
@@ -14415,6 +14772,14 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index input_kind)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1881)
 
@@ -14425,6 +14790,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index
 
 <a id="method-capi_491073dd0c358ae3"></a>
 ## `mcd_rpc_op_msg_section_set_length`
+
+Установите длину раздела последовательности документов OP_MSG по заданному index.
 
 ### Аргументы
 
@@ -14440,14 +14807,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index
 int32_t mcd_rpc_op_msg_section_set_length ( mcd_rpc_message * rpc , size_t index , int32_t length )
 ```
 
-Установите длину раздела последовательности документов OP_MSG по заданному index.
-
-Примечание. Длина раздела тела OP_MSG равна длине одного object BSON, поэтому не требуется отдельный установщик.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-Данный index должен быть допустимым index в array разделов OP_MSG.
-Вид раздела по данному index должен быть равен 1.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_section_set_length`](../db.lm2#L3518):**
@@ -14455,6 +14814,17 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Длина раздела тела OP_MSG равна длине одного object BSON, поэтому не требуется отдельный установщик.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+Данный index должен быть допустимым index в array разделов OP_MSG.
+Вид раздела по данному index должен быть равен 1.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1891)
 
@@ -14465,6 +14835,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_ind
 
 <a id="method-capi_303cfd512de544a7"></a>
 ## `mcd_rpc_op_msg_set_checksum`
+
+Задайте field контрольной суммы OP_MSG.
 
 ### Аргументы
 
@@ -14479,10 +14851,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_ind
 int32_t mcd_rpc_op_msg_set_checksum ( mcd_rpc_message * rpc , uint32_t checksum )
 ```
 
-Задайте field контрольной суммы OP_MSG.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_set_checksum`](../db.lm2#L3546):**
@@ -14490,6 +14858,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1999)
 
@@ -14500,6 +14875,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
 
 <a id="method-capi_4d2809e7294c99d6"></a>
 ## `mcd_rpc_op_msg_set_flag_bits`
+
+Установите field OP_MSG flagBits .
 
 ### Аргументы
 
@@ -14514,10 +14891,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
 int32_t mcd_rpc_op_msg_set_flag_bits ( mcd_rpc_message * rpc , uint32_t flag_bits )
 ```
 
-Установите field OP_MSG flagBits .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_msg_set_flag_bits`](../db.lm2#L3558):**
@@ -14525,6 +14898,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bits)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1980)
 
@@ -14535,6 +14915,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bit
 
 <a id="method-capi_f77f604e78b45c7d"></a>
 ## `mcd_rpc_op_msg_set_sections_count`
+
+Задайте количество разделов в array разделов OP_MSG.
 
 ### Аргументы
 
@@ -14547,10 +14929,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bit
 void mcd_rpc_op_msg_set_sections_count ( mcd_rpc_message * rpc , size_t section_count )
 ```
 
-Задайте количество разделов в array разделов OP_MSG.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mcd_rpc_op_msg_set_sections_count`](../db.lm2#L3456):**
@@ -14558,6 +14936,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_section_count)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1989)
 
@@ -14568,6 +14953,8 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_sec
 
 <a id="method-capi_7766e991e4ec1ead"></a>
 ## `mcd_rpc_op_query_get_flags`
+
+Получите field flag OP_QUERY.
 
 ### Аргументы
 
@@ -14581,10 +14968,6 @@ db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_sec
 int32_t mcd_rpc_op_query_get_flags ( const mcd_rpc_message * rpc )
 ```
 
-Получите field flag OP_QUERY.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_query_get_flags`](../db.lm2#L10348):**
@@ -14592,6 +14975,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2245)
 
@@ -14602,6 +14992,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
 
 <a id="method-capi_df657d0de1f5d564"></a>
 ## `mcd_rpc_op_query_get_full_collection_name`
+
+Получите field OP_QUERY fullCollectionName .
 
 ### Аргументы
 
@@ -14615,10 +15007,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
 const char * mcd_rpc_op_query_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_QUERY fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`mcd_rpc_op_query_get_full_collection_name`](../db.lm2#L10200):**
@@ -14626,6 +15014,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2253)
 
@@ -14636,6 +15031,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
 
 <a id="method-capi_7792a88b1c7a549a"></a>
 ## `mcd_rpc_op_query_get_number_to_return`
+
+Получите field OP_QUERY numberToReturn .
 
 ### Аргументы
 
@@ -14649,10 +15046,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
 int32_t mcd_rpc_op_query_get_number_to_return ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_QUERY numberToReturn .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_query_get_number_to_return`](../db.lm2#L10354):**
@@ -14660,6 +15053,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2269)
 
@@ -14670,6 +15070,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
 
 <a id="method-capi_39d3eb84ff82a0b4"></a>
 ## `mcd_rpc_op_query_get_number_to_skip`
+
+Получите field OP_QUERY numberToSkip .
 
 ### Аргументы
 
@@ -14682,10 +15084,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
 ```c
 int32_t mcd_rpc_op_query_get_number_to_skip ( const mcd_rpc_message * rpc )
 ```
-
-Получите field OP_QUERY numberToSkip .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 
 **Нативный результат:** `int32_t`.
 
@@ -14707,6 +15105,13 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
+
 **Реализация C:** [mcd-rpc.c:2261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2261)
 
 Источник: [mcd-rpc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L577) · [mcd-rpc.h:581](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L581)
@@ -14716,6 +15121,8 @@ int: atLeast16 measured >= 16
 
 <a id="method-capi_55f15d9c1d4a0828"></a>
 ## `mcd_rpc_op_query_get_query`
+
+Получите field запроса OP_QUERY.
 
 ### Аргументы
 
@@ -14729,10 +15136,6 @@ int: atLeast16 measured >= 16
 const void * mcd_rpc_op_query_get_query ( const mcd_rpc_message * rpc )
 ```
 
-Получите field запроса OP_QUERY.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_query_get_query`](../db.lm2#L10254):**
@@ -14740,6 +15143,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2277)
 
@@ -14750,6 +15160,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
 
 <a id="method-capi_6dca7e1f96cc5c2b"></a>
 ## `mcd_rpc_op_query_get_return_fields_selector`
+
+Получите field OP_QUERY returnFieldsSelector .
 
 ### Аргументы
 
@@ -14763,12 +15175,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
 const void * mcd_rpc_op_query_get_return_fields_selector ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_QUERY returnFieldsSelector .
-
-Возвращает `NULL`, если field не установлено.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_query_get_return_fields_selector`](../db.lm2#L10260):**
@@ -14776,6 +15182,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает `NULL`, если field не установлено.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2285)
 
@@ -14786,6 +15201,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc
 
 <a id="method-capi_8cb5c4493e20b9b5"></a>
 ## `mcd_rpc_op_query_set_flags`
+
+Установите field flag OP_QUERY.
 
 ### Аргументы
 
@@ -14800,10 +15217,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc
 int32_t mcd_rpc_op_query_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 ```
 
-Установите field flag OP_QUERY.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_query_set_flags`](../db.lm2#L3252):**
@@ -14811,6 +15224,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2293)
 
@@ -14821,6 +15241,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
 
 <a id="method-capi_d35c63e3e85decd2"></a>
 ## `mcd_rpc_op_query_set_full_collection_name`
+
+Установите field OP_QUERY fullCollectionName .
 
 ### Аргументы
 
@@ -14835,10 +15257,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
 int32_t mcd_rpc_op_query_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Установите field OP_QUERY fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_query_set_full_collection_name`](../db.lm2#L3093):**
@@ -14846,6 +15264,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2302)
 
@@ -14856,6 +15281,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc i
 
 <a id="method-capi_84b081522fe08a7c"></a>
 ## `mcd_rpc_op_query_set_number_to_return`
+
+Установите field OP_QUERY numberToReturn .
 
 ### Аргументы
 
@@ -14870,10 +15297,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc i
 int32_t mcd_rpc_op_query_set_number_to_return ( mcd_rpc_message * rpc , int32_t number_to_return )
 ```
 
-Установите field OP_QUERY numberToReturn .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_query_set_number_to_return`](../db.lm2#L3302):**
@@ -14881,6 +15304,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2326)
 
@@ -14891,6 +15321,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input
 
 <a id="method-capi_9f9e6fd085bb0249"></a>
 ## `mcd_rpc_op_query_set_number_to_skip`
+
+Установите field OP_QUERY numberToSkip .
 
 ### Аргументы
 
@@ -14905,10 +15337,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input
 int32_t mcd_rpc_op_query_set_number_to_skip ( mcd_rpc_message * rpc , int32_t number_to_skip )
 ```
 
-Установите field OP_QUERY numberToSkip .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_query_set_number_to_skip`](../db.lm2#L3314):**
@@ -14916,6 +15344,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2317)
 
@@ -14926,6 +15361,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_n
 
 <a id="method-capi_3e59abedf8179333"></a>
 ## `mcd_rpc_op_query_set_query`
+
+Установите field запроса OP_QUERY.
 
 ### Аргументы
 
@@ -14940,10 +15377,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_n
 int32_t mcd_rpc_op_query_set_query ( mcd_rpc_message * rpc , const void * query )
 ```
 
-Установите field запроса OP_QUERY.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_query_set_query`](../db.lm2#L3128):**
@@ -14951,6 +15384,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2335)
 
@@ -14961,6 +15401,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
 
 <a id="method-capi_93b150f35d970918"></a>
 ## `mcd_rpc_op_query_set_return_fields_selector`
+
+Установите field OP_QUERY returnFieldsSelector .
 
 ### Аргументы
 
@@ -14975,12 +15417,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
 int32_t mcd_rpc_op_query_set_return_fields_selector ( mcd_rpc_message * rpc , const void * return_fields_selector )
 ```
 
-Установите field OP_QUERY returnFieldsSelector .
-
-Примечание. `return_fields_selector` может быть `NULL`, чтобы отключить field.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_query_set_return_fields_selector`](../db.lm2#L3140):**
@@ -14988,6 +15424,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. `return_fields_selector` может быть `NULL`, чтобы отключить field.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2344)
 
@@ -14998,6 +15443,8 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc
 
 <a id="method-capi_73c2f14ed675c859"></a>
 ## `mcd_rpc_op_reply_get_cursor_id`
+
+Получите field OP_REPLY cursorID .
 
 ### Аргументы
 
@@ -15011,10 +15458,6 @@ db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc
 int64_t mcd_rpc_op_reply_get_cursor_id ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_REPLY cursorID .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `int64_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_get_cursor_id`](../db.lm2#L10400):**
@@ -15022,6 +15465,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2018)
 
@@ -15032,6 +15482,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
 
 <a id="method-capi_509a57a35bc6f932"></a>
 ## `mcd_rpc_op_reply_get_documents`
+
+Получите pointer на начало array документов OP_REPLY.
 
 ### Аргументы
 
@@ -15045,12 +15497,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
 const void * mcd_rpc_op_reply_get_documents ( const mcd_rpc_message * rpc )
 ```
 
-Получите pointer на начало array документов OP_REPLY.
-
-Возвращает `NULL`, если field OP_REPLY numberReturned  равно 0.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_reply_get_documents`](../db.lm2#L10266):**
@@ -15058,6 +15504,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает `NULL`, если field OP_REPLY numberReturned  равно 0.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2042)
 
@@ -15068,6 +15523,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
 
 <a id="method-capi_b7599a0d9799cb1a"></a>
 ## `mcd_rpc_op_reply_get_documents_len`
+
+Получите длину array документов OP_REPLY.
 
 ### Аргументы
 
@@ -15081,12 +15538,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
 size_t mcd_rpc_op_reply_get_documents_len ( const mcd_rpc_message * rpc )
 ```
 
-Получите длину array документов OP_REPLY.
-
-Примечание: длина — это количество byte, а не количество документов.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `size_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_get_documents_len`](../db.lm2#L10428):**
@@ -15094,6 +15545,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание: длина — это количество byte, а не количество документов.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2050)
 
@@ -15104,6 +15564,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
 
 <a id="method-capi_ba0623de858e6c48"></a>
 ## `mcd_rpc_op_reply_get_number_returned`
+
+Получите field OP_REPLY numberReturned .
 
 ### Аргументы
 
@@ -15117,10 +15579,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
 int32_t mcd_rpc_op_reply_get_number_returned ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_REPLY numberReturned .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_get_number_returned`](../db.lm2#L10366):**
@@ -15128,6 +15586,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2034)
 
@@ -15138,6 +15603,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
 
 <a id="method-capi_cb2aef9e3bedbaa3"></a>
 ## `mcd_rpc_op_reply_get_response_flags`
+
+Получите field OP_REPLY responseFlags .
 
 ### Аргументы
 
@@ -15151,10 +15618,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
 int32_t mcd_rpc_op_reply_get_response_flags ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_REPLY responseFlags .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_get_response_flags`](../db.lm2#L10372):**
@@ -15162,6 +15625,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2010)
 
@@ -15172,6 +15642,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
 
 <a id="method-capi_a7ffe1799db08df0"></a>
 ## `mcd_rpc_op_reply_get_starting_from`
+
+Получите field OP_REPLY startingFrom .
 
 ### Аргументы
 
@@ -15185,10 +15657,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
 int32_t mcd_rpc_op_reply_get_starting_from ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_REPLY startingFrom .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_get_starting_from`](../db.lm2#L10378):**
@@ -15196,6 +15664,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2026)
 
@@ -15206,6 +15681,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
 
 <a id="method-capi_933a3a354ba745df"></a>
 ## `mcd_rpc_op_reply_set_cursor_id`
+
+Установите field OP_REPLY cursorID .
 
 ### Аргументы
 
@@ -15220,10 +15697,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
 int32_t mcd_rpc_op_reply_set_cursor_id ( mcd_rpc_message * rpc , int64_t cursor_id )
 ```
 
-Установите field OP_REPLY cursorID .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_set_cursor_id`](../db.lm2#L3430):**
@@ -15231,6 +15704,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2066)
 
@@ -15241,6 +15721,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor
 
 <a id="method-capi_0901af67c4cc6d94"></a>
 ## `mcd_rpc_op_reply_set_documents`
+
+Установите field документов OP_REPLY.
 
 ### Аргументы
 
@@ -15256,12 +15738,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor
 int32_t mcd_rpc_op_reply_set_documents ( mcd_rpc_message * rpc , const void * documents , size_t documents_len )
 ```
 
-Установите field документов OP_REPLY.
-
-`documents_len` должен равняться длине array документов в byte.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_set_documents`](../db.lm2#L3208):**
@@ -15269,6 +15745,15 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_documents input_documents_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+`documents_len` должен равняться длине array документов в byte.
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2090)
 
@@ -15279,6 +15764,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_docume
 
 <a id="method-capi_f6397ca7ca96cfba"></a>
 ## `mcd_rpc_op_reply_set_number_returned`
+
+Установите field OP_REPLY numberReturned .
 
 ### Аргументы
 
@@ -15293,10 +15780,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_docume
 int32_t mcd_rpc_op_reply_set_number_returned ( mcd_rpc_message * rpc , int32_t number_returned )
 ```
 
-Установите field OP_REPLY numberReturned .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_set_number_returned`](../db.lm2#L3283):**
@@ -15304,6 +15787,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_number_returned)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2082)
 
@@ -15314,6 +15804,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_
 
 <a id="method-capi_fbb33686292842de"></a>
 ## `mcd_rpc_op_reply_set_response_flags`
+
+Установите field OP_REPLY responseFlags .
 
 ### Аргументы
 
@@ -15328,10 +15820,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_
 int32_t mcd_rpc_op_reply_set_response_flags ( mcd_rpc_message * rpc , int32_t response_flags )
 ```
 
-Установите field OP_REPLY responseFlags .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_set_response_flags`](../db.lm2#L3362):**
@@ -15339,6 +15827,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_response_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2058)
 
@@ -15349,6 +15844,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_r
 
 <a id="method-capi_054b4703a6003627"></a>
 ## `mcd_rpc_op_reply_set_starting_from`
+
+Установите field OP_REPLY startingFrom .
 
 ### Аргументы
 
@@ -15363,10 +15860,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_r
 int32_t mcd_rpc_op_reply_set_starting_from ( mcd_rpc_message * rpc , int32_t starting_from )
 ```
 
-Установите field OP_REPLY startingFrom .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_reply_set_starting_from`](../db.lm2#L3386):**
@@ -15374,6 +15867,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_starting_from)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2074)
 
@@ -15384,6 +15884,8 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_st
 
 <a id="method-capi_c63c1ce6af420225"></a>
 ## `mcd_rpc_op_update_get_flags`
+
+Получите field flag OP_UPDATE.
 
 ### Аргументы
 
@@ -15397,10 +15899,6 @@ db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_st
 int32_t mcd_rpc_op_update_get_flags ( const mcd_rpc_message * rpc )
 ```
 
-Получите field flag OP_UPDATE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_update_get_flags`](../db.lm2#L10384):**
@@ -15408,6 +15906,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2111)
 
@@ -15418,6 +15923,8 @@ db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
 
 <a id="method-capi_f9f71a58c7b69ddb"></a>
 ## `mcd_rpc_op_update_get_full_collection_name`
+
+Получите field OP_UPDATE fullCollectionName .
 
 ### Аргументы
 
@@ -15431,10 +15938,6 @@ db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
 const char * mcd_rpc_op_update_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Получите field OP_UPDATE fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`mcd_rpc_op_update_get_full_collection_name`](../db.lm2#L10206):**
@@ -15442,6 +15945,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2103)
 
@@ -15452,6 +15962,8 @@ db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
 
 <a id="method-capi_537fef85174662dd"></a>
 ## `mcd_rpc_op_update_get_selector`
+
+Получите field выбора OP_UPDATE.
 
 ### Аргументы
 
@@ -15465,10 +15977,6 @@ db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
 const void * mcd_rpc_op_update_get_selector ( const mcd_rpc_message * rpc )
 ```
 
-Получите field выбора OP_UPDATE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_update_get_selector`](../db.lm2#L10272):**
@@ -15476,6 +15984,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2119)
 
@@ -15486,6 +16001,8 @@ db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
 
 <a id="method-capi_c0ca6d7e4694bb4c"></a>
 ## `mcd_rpc_op_update_get_update`
+
+Получите field обновления OP_UPDATE.
 
 ### Аргументы
 
@@ -15499,10 +16016,6 @@ db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
 const void * mcd_rpc_op_update_get_update ( const mcd_rpc_message * rpc )
 ```
 
-Получите field обновления OP_UPDATE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
-
 **Нативный результат:** `const void *`.
 
 **Форма вызова [`mcd_rpc_op_update_get_update`](../db.lm2#L10278):**
@@ -15510,6 +16023,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2127)
 
@@ -15520,6 +16040,8 @@ db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
 
 <a id="method-capi_905adad63c0e71b7"></a>
 ## `mcd_rpc_op_update_set_flags`
+
+Установите field flag OP_UPDATE.
 
 ### Аргументы
 
@@ -15534,10 +16056,6 @@ db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
 int32_t mcd_rpc_op_update_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 ```
 
-Установите field flag OP_UPDATE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_update_set_flags`](../db.lm2#L3259):**
@@ -15545,6 +16063,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2150)
 
@@ -15555,6 +16080,8 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
 
 <a id="method-capi_fb933726aad8ee19"></a>
 ## `mcd_rpc_op_update_set_full_collection_name`
+
+Установите field OP_UPDATE fullCollectionName .
 
 ### Аргументы
 
@@ -15569,10 +16096,6 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
 int32_t mcd_rpc_op_update_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Установите field OP_UPDATE fullCollectionName .
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_update_set_full_collection_name`](../db.lm2#L3100):**
@@ -15580,6 +16103,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2135)
 
@@ -15590,6 +16120,8 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc 
 
 <a id="method-capi_fc03a319a7940979"></a>
 ## `mcd_rpc_op_update_set_selector`
+
+Установите field выбора OP_UPDATE.
 
 ### Аргументы
 
@@ -15604,10 +16136,6 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc 
 int32_t mcd_rpc_op_update_set_selector ( mcd_rpc_message * rpc , const void * selector )
 ```
 
-Установите field выбора OP_UPDATE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_update_set_selector`](../db.lm2#L3159):**
@@ -15615,6 +16143,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_selector)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2158)
 
@@ -15625,6 +16160,8 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_select
 
 <a id="method-capi_ba5445b5c846da3f"></a>
 ## `mcd_rpc_op_update_set_update`
+
+Установите field обновления OP_UPDATE.
 
 ### Аргументы
 
@@ -15639,10 +16176,6 @@ db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_select
 int32_t mcd_rpc_op_update_set_update ( mcd_rpc_message * rpc , const void * update )
 ```
 
-Установите field обновления OP_UPDATE.
-
-field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
-
 **Нативный результат:** `int32_t`.
 
 **Форма вызова [`mcd_rpc_op_update_set_update`](../db.lm2#L3171):**
@@ -15650,6 +16183,13 @@ field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **Реализация C:** [mcd-rpc.c:2166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2166)
 
@@ -15689,6 +16229,8 @@ db\document\mongo_c_driver\mongoc_apm_callbacks_destroy(input_callbacks)
 <a id="method-capi_e6906fcce22f8ed7"></a>
 ## `mongoc_apm_callbacks_new`
 
+регистрация callback
+
 ### Аргументы
 
 Без аргументов.
@@ -15698,8 +16240,6 @@ db\document\mongo_c_driver\mongoc_apm_callbacks_destroy(input_callbacks)
 ```c
 MONGOC_EXPORT ( mongoc_apm_callbacks_t * ) mongoc_apm_callbacks_new ( void ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-регистрация callback
 
 **Нативный результат:** `mongoc_apm_callbacks_t *`.
 
@@ -15809,6 +16349,8 @@ db\document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(input_eve
 <a id="method-capi_70b9d642ad945b16"></a>
 ## `mongoc_apm_command_failed_get_duration`
 
+field событий, выполненных с ошибкой команды
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15820,8 +16362,6 @@ db\document\mongo_c_driver\mongoc_apm_command_failed_get_database_name(input_eve
 ```c
 MONGOC_EXPORT ( int64_t ) mongoc_apm_command_failed_get_duration ( const mongoc_apm_command_failed_t * event )
 ```
-
-field событий, выполненных с ошибкой команды
 
 **Нативный результат:** `int64_t`.
 
@@ -16092,6 +16632,8 @@ db\document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(input_event)
 <a id="method-capi_ab08c750a47076ab"></a>
 ## `mongoc_apm_command_started_get_command`
 
+field событий, запускаемых командой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16103,8 +16645,6 @@ db\document\mongo_c_driver\mongoc_apm_command_failed_get_service_id(input_event)
 ```c
 MONGOC_EXPORT ( const bson_t * ) mongoc_apm_command_started_get_command ( const mongoc_apm_command_started_t * event )
 ```
-
-field событий, запускаемых командой
 
 **Нативный результат:** `const bson_t *`.
 
@@ -16484,6 +17024,8 @@ db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(input_
 <a id="method-capi_53181e5f2f962e98"></a>
 ## `mongoc_apm_command_succeeded_get_duration`
 
+field событий, выполненных командой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16495,8 +17037,6 @@ db\document\mongo_c_driver\mongoc_apm_command_succeeded_get_database_name(input_
 ```c
 MONGOC_EXPORT ( int64_t ) mongoc_apm_command_succeeded_get_duration ( const mongoc_apm_command_succeeded_t * event )
 ```
-
-field событий, выполненных командой
 
 **Нативный результат:** `int64_t`.
 
@@ -16756,6 +17296,8 @@ db\document\mongo_c_driver\mongoc_apm_server_changed_get_context(input_event)
 <a id="method-capi_645f0c752e0221a2"></a>
 ## `mongoc_apm_server_changed_get_host`
 
+field событий, измененные сервером
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16767,8 +17309,6 @@ db\document\mongo_c_driver\mongoc_apm_server_changed_get_context(input_event)
 ```c
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_changed_get_host ( const mongoc_apm_server_changed_t * event )
 ```
-
-field событий, измененные сервером
 
 **Нативный результат:** `const mongoc_host_list_t *`.
 
@@ -16907,6 +17447,8 @@ db\document\mongo_c_driver\mongoc_apm_server_closed_get_context(input_event)
 <a id="method-capi_83e363de0b0a4cb7"></a>
 ## `mongoc_apm_server_closed_get_host`
 
+field событий закрытия сервера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16918,8 +17460,6 @@ db\document\mongo_c_driver\mongoc_apm_server_closed_get_context(input_event)
 ```c
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_closed_get_host ( const mongoc_apm_server_closed_t * event )
 ```
-
-field событий закрытия сервера
 
 **Нативный результат:** `const mongoc_host_list_t *`.
 
@@ -17028,6 +17568,8 @@ db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(input_
 <a id="method-capi_904c5bab6e2a47f9"></a>
 ## `mongoc_apm_server_heartbeat_failed_get_duration`
 
+field событий с ошибкой Heartbeat
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17039,8 +17581,6 @@ db\document\mongo_c_driver\mongoc_apm_server_heartbeat_failed_get_context(input_
 ```c
 MONGOC_EXPORT ( int64_t ) mongoc_apm_server_heartbeat_failed_get_duration ( const mongoc_apm_server_heartbeat_failed_t * event )
 ```
-
-field событий с ошибкой Heartbeat
 
 **Нативный результат:** `int64_t`.
 
@@ -17179,6 +17719,8 @@ db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(input
 <a id="method-capi_a4b38cf0193d7633"></a>
 ## `mongoc_apm_server_heartbeat_started_get_host`
 
+field события, начавшегося с пульса
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17190,8 +17732,6 @@ db\document\mongo_c_driver\mongoc_apm_server_heartbeat_started_get_context(input
 ```c
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_heartbeat_started_get_host ( const mongoc_apm_server_heartbeat_started_t * event )
 ```
-
-field события, начавшегося с пульса
 
 **Нативный результат:** `const mongoc_host_list_t *`.
 
@@ -17271,6 +17811,8 @@ db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(inp
 <a id="method-capi_f6c92aed4bb081b3"></a>
 ## `mongoc_apm_server_heartbeat_succeeded_get_duration`
 
+field событий, прошедших контрольное сообщение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17282,8 +17824,6 @@ db\document\mongo_c_driver\mongoc_apm_server_heartbeat_succeeded_get_context(inp
 ```c
 MONGOC_EXPORT ( int64_t ) mongoc_apm_server_heartbeat_succeeded_get_duration ( const mongoc_apm_server_heartbeat_succeeded_t * event )
 ```
-
-field событий, прошедших контрольное сообщение
 
 **Нативный результат:** `int64_t`.
 
@@ -17393,6 +17933,8 @@ db\document\mongo_c_driver\mongoc_apm_server_opening_get_context(input_event)
 <a id="method-capi_d34b786d42d5ae64"></a>
 ## `mongoc_apm_server_opening_get_host`
 
+field событий открытия сервера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17404,8 +17946,6 @@ db\document\mongo_c_driver\mongoc_apm_server_opening_get_context(input_event)
 ```c
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_opening_get_host ( const mongoc_apm_server_opening_t * event )
 ```
-
-field событий открытия сервера
 
 **Нативный результат:** `const mongoc_host_list_t *`.
 
@@ -17892,6 +18432,8 @@ db\document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(
 <a id="method-capi_5df079f13f0bfc38"></a>
 ## `mongoc_apm_topology_changed_get_topology_id`
 
+field событий с измененной топологией
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17902,8 +18444,6 @@ db\document\mongo_c_driver\mongoc_apm_topology_changed_get_previous_description(
 ```c
 MONGOC_EXPORT ( void ) mongoc_apm_topology_changed_get_topology_id ( const mongoc_apm_topology_changed_t * event , bson_oid_t * topology_id )
 ```
-
-field событий с измененной топологией
 
 **Нативный результат:** `void`.
 
@@ -17953,6 +18493,8 @@ db\document\mongo_c_driver\mongoc_apm_topology_closed_get_context(input_event)
 <a id="method-capi_683e9b8fc2be4fb9"></a>
 ## `mongoc_apm_topology_closed_get_topology_id`
 
+field событий с закрытой топологией
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17963,8 +18505,6 @@ db\document\mongo_c_driver\mongoc_apm_topology_closed_get_context(input_event)
 ```c
 MONGOC_EXPORT ( void ) mongoc_apm_topology_closed_get_topology_id ( const mongoc_apm_topology_closed_t * event , bson_oid_t * topology_id )
 ```
-
-field событий с закрытой топологией
 
 **Нативный результат:** `void`.
 
@@ -18014,6 +18554,8 @@ db\document\mongo_c_driver\mongoc_apm_topology_opening_get_context(input_event)
 <a id="method-capi_e4a761ec6f907b71"></a>
 ## `mongoc_apm_topology_opening_get_topology_id`
 
+field события открытия топологии
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18024,8 +18566,6 @@ db\document\mongo_c_driver\mongoc_apm_topology_opening_get_context(input_event)
 ```c
 MONGOC_EXPORT ( void ) mongoc_apm_topology_opening_get_topology_id ( const mongoc_apm_topology_opening_t * event , bson_oid_t * topology_id )
 ```
-
-field события открытия топологии
 
 **Нативный результат:** `void`.
 
@@ -18764,6 +19304,8 @@ db\document\mongo_c_driver\mongoc_bulk_operation_insert(input_bulk input_documen
 <a id="method-capi_da2432f8a5064318"></a>
 ## `mongoc_bulk_operation_insert_with_opts`
 
+OUT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18778,8 +19320,6 @@ db\document\mongo_c_driver\mongoc_bulk_operation_insert(input_bulk input_documen
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_insert_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * document , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Нативный результат:** `bool`.
 
@@ -18799,6 +19339,8 @@ db\document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(input_bulk inp
 <a id="method-capi_d646c94d141c7a8f"></a>
 ## `mongoc_bulk_operation_new`
 
+Это реализация как команд записи, так и команд массовой записи. Все они реализованы как один непрерывный набор, поскольку мы хотели бы сократить здесь дублирование кода.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18811,7 +19353,16 @@ db\document\mongo_c_driver\mongoc_bulk_operation_insert_with_opts(input_bulk inp
 MONGOC_EXPORT ( mongoc_bulk_operation_t * ) mongoc_bulk_operation_new ( bool ordered ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-Это реализация как команд записи, так и команд массовой записи. Все они реализованы как один непрерывный набор, поскольку мы хотели бы сократить здесь дублирование кода.
+**Нативный результат:** `mongoc_bulk_operation_t *`.
+
+**Форма вызова [`mongoc_bulk_operation_new`](../db.lm2#L9744):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Эта реализация в настоящее время является наивной.
 
@@ -18821,13 +19372,7 @@ MONGOC_EXPORT ( mongoc_bulk_operation_t * ) mongoc_bulk_operation_new ( bool ord
 - Если подтверждение не требуется, подсчитайте, сколько ответов нам нужно, и попросите уровень socket пропустить это количество byte при чтении.
 - Попробуйте использовать iovec для отправки команд записи с вложенными документами, а не для копирования их в документ команды записи.
 
-**Нативный результат:** `mongoc_bulk_operation_t *`.
-
-**Форма вызова [`mongoc_bulk_operation_new`](../db.lm2#L9744):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
-```
+</details>
 
 **Реализация C:** [mongoc-bulk-operation.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-50)
 
@@ -18868,6 +19413,8 @@ db\document\mongo_c_driver\mongoc_bulk_operation_remove(input_bulk input_selecto
 <a id="method-capi_61508e80e0ea46d6"></a>
 ## `mongoc_bulk_operation_remove_many_with_opts`
 
+OUT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18882,8 +19429,6 @@ db\document\mongo_c_driver\mongoc_bulk_operation_remove(input_bulk input_selecto
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_remove_many_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Нативный результат:** `bool`.
 
@@ -18932,6 +19477,8 @@ db\document\mongo_c_driver\mongoc_bulk_operation_remove_one(input_bulk input_sel
 <a id="method-capi_308f3a1d8c532f0e"></a>
 ## `mongoc_bulk_operation_remove_one_with_opts`
 
+OUT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18946,8 +19493,6 @@ db\document\mongo_c_driver\mongoc_bulk_operation_remove_one(input_bulk input_sel
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_remove_one_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Нативный результат:** `bool`.
 
@@ -18998,6 +19543,8 @@ db\document\mongo_c_driver\mongoc_bulk_operation_replace_one(input_bulk input_se
 <a id="method-capi_d5219155d236cc9f"></a>
 ## `mongoc_bulk_operation_replace_one_with_opts`
 
+OUT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19013,8 +19560,6 @@ db\document\mongo_c_driver\mongoc_bulk_operation_replace_one(input_bulk input_se
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_replace_one_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Нативный результат:** `bool`.
 
@@ -19326,6 +19871,8 @@ db\document\mongo_c_driver\mongoc_bulk_operation_update(input_bulk input_selecto
 <a id="method-capi_c444ac463c20022f"></a>
 ## `mongoc_bulk_operation_update_many_with_opts`
 
+OUT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19341,8 +19888,6 @@ db\document\mongo_c_driver\mongoc_bulk_operation_update(input_bulk input_selecto
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_update_many_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Нативный результат:** `bool`.
 
@@ -19393,6 +19938,8 @@ db\document\mongo_c_driver\mongoc_bulk_operation_update_one(input_bulk input_sel
 <a id="method-capi_5e79b322e8750dee"></a>
 ## `mongoc_bulk_operation_update_one_with_opts`
 
+OUT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19408,8 +19955,6 @@ db\document\mongo_c_driver\mongoc_bulk_operation_update_one(input_bulk input_sel
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_update_one_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Нативный результат:** `bool`.
 
@@ -20700,6 +21245,8 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_destroy(input_self)
 <a id="method-capi_3d123cac60f123bd"></a>
 ## `mongoc_bulkwriteexception_error`
 
+Возвращает true, если произошла ошибка верхнего уровня.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20712,8 +21259,6 @@ db\document\mongo_c_driver\mongoc_bulkwriteexception_destroy(input_self)
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulkwriteexception_error ( const mongoc_bulkwriteexception_t * self , bson_error_t * error )
 ```
-
-Возвращает true, если произошла ошибка верхнего уровня.
 
 **Нативный результат:** `bool`.
 
@@ -21566,6 +22111,8 @@ db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
 <a id="method-capi_28011e0e1cccaf35"></a>
 ## `mongoc_check_version`
 
+mongoc_check_version:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21580,10 +22127,6 @@ db\document\mongo_c_driver\mongoc_change_stream_next(input_arg1 input_arg2)
 MONGOC_EXPORT ( bool ) mongoc_check_version ( int required_major , int required_minor , int required_micro )
 ```
 
-mongoc_check_version:
-
-Истинно, если версия libmongoc больше или равна требуемой версии.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`mongoc_check_version`](../db.lm2#L1975):**
@@ -21591,6 +22134,13 @@ mongoc_check_version:
 ```lm2
 db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Истинно, если версия libmongoc больше или равна требуемой версии.
+
+</details>
 
 **Реализация C:** [mongoc-version-functions.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-74)
 
@@ -21677,6 +22227,8 @@ db\document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name
 <a id="method-capi_1f0b083d6a44c8a0"></a>
 ## `mongoc_client_bulkwrite_new`
 
+`mongoc_client_bulkwrite_new` создает новую операцию массовой записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21688,8 +22240,6 @@ db\document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name
 ```c
 MONGOC_EXPORT ( mongoc_bulkwrite_t * ) mongoc_client_bulkwrite_new ( mongoc_client_t * self )
 ```
-
-`mongoc_client_bulkwrite_new` создает новую операцию массовой записи.
 
 **Нативный результат:** `mongoc_bulkwrite_t *`.
 
@@ -21836,6 +22386,8 @@ db\document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db
 <a id="method-capi_065302dec8ab4a95"></a>
 ## `mongoc_client_destroy`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21845,17 +22397,6 @@ db\document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_destroy ( mongoc_client_t * client )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_destroy --
-
-Уничтожает mongoc_client_t и освобождает все resources,
-связанные с client instance.
-
-Уничтожается.
-
---------------------------------------------------------------------------
 
 **Результат:** Нет.
 
@@ -21883,6 +22424,20 @@ mongoc_client_destroy --
 ```lm2
 db\document\mongo_c_driver\mongoc_client_destroy(input_client)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_destroy --
+
+Уничтожает mongoc_client_t и освобождает все resources,
+связанные с client instance.
+
+Уничтожается.
+
+--------------------------------------------------------------------------
+
+</details>
 
 **Реализация C:** [mongoc-client.c:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1201)
 
@@ -22582,6 +23137,8 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_range_opts(
 <a id="method-capi_9f87e0573f075002"></a>
 ## `mongoc_client_encryption_encrypt_opts_set_string_opts`
 
+-------------------------------------------------------------------------- Параметры string явного шифрования --------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22592,8 +23149,6 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_opts_set_range_opts(
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_string_opts ( mongoc_client_encryption_encrypt_opts_t * opts , const mongoc_client_encryption_encrypt_string_opts_t * string_opts )
 ```
-
--------------------------------------------------------------------------- Параметры string явного шифрования --------------------------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -22666,6 +23221,8 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_destroy(i
 <a id="method-capi_35113da66c0f1d7f"></a>
 ## `mongoc_client_encryption_encrypt_range_opts_new`
 
+-------------------------------------------------------------------------- Параметры диапазона явного шифрования --------------------------------------------------------------------------
+
 ### Аргументы
 
 Без аргументов.
@@ -22675,8 +23232,6 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_range_opts_destroy(i
 ```c
 MONGOC_EXPORT ( mongoc_client_encryption_encrypt_range_opts_t * ) mongoc_client_encryption_encrypt_range_opts_new ( void )
 ```
-
--------------------------------------------------------------------------- Параметры диапазона явного шифрования --------------------------------------------------------------------------
 
 **Нативный результат:** `mongoc_client_encryption_encrypt_range_opts_t *`.
 
@@ -22955,6 +23510,8 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_diac
 <a id="method-capi_e7536fed3737ae30"></a>
 ## `mongoc_client_encryption_encrypt_string_opts_set_prefix`
 
+Сеттеры для текстовых опций
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22965,8 +23522,6 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_opts_set_diac
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_prefix ( mongoc_client_encryption_encrypt_string_opts_t * opts , const mongoc_client_encryption_encrypt_string_prefix_opts_t * popts )
 ```
-
-Сеттеры для текстовых опций
 
 **Нативный результат:** `void`.
 
@@ -23186,6 +23741,8 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opt
 <a id="method-capi_78baec25eaf81e06"></a>
 ## `mongoc_client_encryption_encrypt_string_substring_opts_new`
 
+Параметры подстроки
+
 ### Аргументы
 
 Без аргументов.
@@ -23195,8 +23752,6 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_substring_opt
 ```c
 MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_substring_opts_t * ) mongoc_client_encryption_encrypt_string_substring_opts_new ( void )
 ```
-
-Параметры подстроки
 
 **Нативный результат:** `mongoc_client_encryption_encrypt_string_substring_opts_t *`.
 
@@ -23344,6 +23899,8 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_d
 <a id="method-capi_e1c58a9ea9913773"></a>
 ## `mongoc_client_encryption_encrypt_string_suffix_opts_new`
 
+Суффикс выбирает
+
 ### Аргументы
 
 Без аргументов.
@@ -23353,8 +23910,6 @@ db\document\mongo_c_driver\mongoc_client_encryption_encrypt_string_suffix_opts_d
 ```c
 MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_suffix_opts_t * ) mongoc_client_encryption_encrypt_string_suffix_opts_new ( void )
 ```
-
-Суффикс выбирает
 
 **Нативный результат:** `mongoc_client_encryption_encrypt_string_suffix_opts_t *`.
 
@@ -23627,6 +24182,8 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_destro
 <a id="method-capi_508eb32a2855d172"></a>
 ## `mongoc_client_encryption_encrypt_text_prefix_opts_new`
 
+-------------------------------------------------------------------------- Устаревшие оболочки "text" API . Они пересылаются на эквиваленты "string". --------------------------------------------------------------------------
+
 ### Аргументы
 
 Без аргументов.
@@ -23634,8 +24191,6 @@ BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_destro
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_new ) MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_prefix_opts_t * ) mongoc_client_encryption_encrypt_text_prefix_opts_new ( void )
 ```
-
--------------------------------------------------------------------------- Устаревшие оболочки "text" API . Они пересылаются на эквиваленты "string". --------------------------------------------------------------------------
 
 **Нативный результат:** `BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_new ) mongoc_client_encryption_encrypt_string_prefix_opts_t *`.
 
@@ -24533,6 +25088,8 @@ db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client i
 <a id="method-capi_b475af40113d07e6"></a>
 ## `mongoc_client_get_collection`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24546,20 +25103,6 @@ db\document\mongo_c_driver\mongoc_client_find_databases_with_opts(input_client i
 ```c
 MONGOC_EXPORT ( mongoc_collection_t * ) mongoc_client_get_collection ( mongoc_client_t * client , const char * db , const char * collection ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_collection --
-
-Эта function возвращает новую collection structure с выделенной memory.
-
-Должно быть именем database, например "test".
-Должно быть именем collection, например "test".
-
-В приведённом выше случае получится namespace "test.test".
-
-После завершения работы освободите эту structure с помощью
-mongoc_collection_destroy().
 
 **Результат:** Недавно выделенный mongoc_collection_t, который следует освободить с помощью mongoc_collection_destroy().
 
@@ -24593,6 +25136,23 @@ while (mongoc_cursor_next(cursor, &doc)) {
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_get_collection --
+
+Эта function возвращает новую collection structure с выделенной memory.
+
+Должно быть именем database, например "test".
+Должно быть именем collection, например "test".
+
+В приведённом выше случае получится namespace "test.test".
+
+После завершения работы освободите эту structure с помощью
+mongoc_collection_destroy().
+
+</details>
 
 **Реализация C:** [mongoc-client.c:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1430)
 
@@ -24646,6 +25206,8 @@ int: hasAddress address != 0
 <a id="method-capi_62a64e8fced6fc86"></a>
 ## `mongoc_client_get_database`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24658,18 +25220,6 @@ int: hasAddress address != 0
 ```c
 MONGOC_EXPORT ( mongoc_database_t * ) mongoc_client_get_database ( mongoc_client_t * client , const char * name ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_database --
-
-Возвращает новую выделенную database structure для взаимодействия
-с database через @client.
-
-Должно быть имя db, например "test".
-
-Закончив работу с этой structure, вызывающий код должен
-освободить её вызовом mongoc_database_destroy().
 
 **Результат:** Недавно выделенный mongoc_database_t.
 
@@ -24703,6 +25253,21 @@ if (r) {
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_get_database --
+
+Возвращает новую выделенную database structure для взаимодействия
+с database через @client.
+
+Должно быть имя db, например "test".
+
+Закончив работу с этой structure, вызывающий код должен
+освободить её вызовом mongoc_database_destroy().
+
+</details>
 
 **Реализация C:** [mongoc-client.c:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1359)
 
@@ -24771,6 +25336,8 @@ db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_clie
 <a id="method-capi_5de5a4a5d003c75f"></a>
 ## `mongoc_client_get_default_database`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24782,16 +25349,6 @@ db\document\mongo_c_driver\mongoc_client_get_database_names_with_opts(input_clie
 ```c
 MONGOC_EXPORT ( mongoc_database_t * ) mongoc_client_get_default_database ( mongoc_client_t * client ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_default_database --
-
-Получает database, указанную в URI соединения MongoDB, либо NULL,
-если в URI не указана ни одна database.
-
-Когда caller завершит работу с этой structure, её следует освободить
-с помощью mongoc_database_destroy().
 
 **Результат:** Недавно выделенный mongoc_database_t или NULL.
 
@@ -24806,6 +25363,19 @@ mongoc_client_get_default_database --
 db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_get_default_database --
+
+Получает database, указанную в URI соединения MongoDB, либо NULL,
+если в URI не указана ни одна database.
+
+Когда caller завершит работу с этой structure, её следует освободить
+с помощью mongoc_database_destroy().
+
+</details>
+
 **Реализация C:** [mongoc-client.c:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1389)
 
 Источник: [mongoc-client.c:1368](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1368) · [mongoc-client.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L186) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
@@ -24815,6 +25385,8 @@ db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
 
 <a id="method-capi_7222ee84bb09a0bb"></a>
 ## `mongoc_client_get_gridfs`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -24831,18 +25403,6 @@ db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
 MONGOC_EXPORT ( mongoc_gridfs_t * ) mongoc_client_get_gridfs ( mongoc_client_t * client , const char * db , const char * prefix , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
---------------------------------------------------------------------------
-
-mongoc_client_get_gridfs --
-
-function возвращает вновь выделенную structure collection.
-
-Должно быть именем database, например "test".
-
-Необязательный prefix имён коллекций GridFS либо NULL. Значение по умолчанию —
-"fs", поэтому стандартные имена коллекций GridFS — "fs.files"
-и "fs.chunks".
-
 **Результат:** Недавно выделенный mongoc_gridfs_t, который следует освободить с помощью mongoc_gridfs_destroy().
 
 Побочные эффекты:
@@ -24855,6 +25415,21 @@ function возвращает вновь выделенную structure collecti
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_get_gridfs --
+
+function возвращает вновь выделенную structure collection.
+
+Должно быть именем database, например "test".
+
+Необязательный prefix имён коллекций GridFS либо NULL. Значение по умолчанию —
+"fs", поэтому стандартные имена коллекций GridFS — "fs.files"
+и "fs.chunks".
+
+</details>
 
 **Реализация C:** [mongoc-client.c:1465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1465)
 
@@ -24899,6 +25474,8 @@ db\document\mongo_c_driver\mongoc_client_get_handshake_description(input_client 
 <a id="method-capi_fa7d55900f7860d6"></a>
 ## `mongoc_client_get_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24910,12 +25487,6 @@ db\document\mongo_c_driver\mongoc_client_get_handshake_description(input_client 
 ```c
 MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_client_get_read_concern ( const mongoc_client_t * client )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_read_concern --
-
-Получает default read concern для @client.
 
 **Результат:** mongoc_read_concern_t, который не следует изменять или освобождать.
 
@@ -24930,6 +25501,15 @@ mongoc_client_get_read_concern --
 db\document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_get_read_concern --
+
+Получает default read concern для @client.
+
+</details>
+
 **Реализация C:** [mongoc-client.c:1554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1554)
 
 Источник: [mongoc-client.c:1537](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1537) · [mongoc-client.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L218) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
@@ -24939,6 +25519,8 @@ db\document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
 
 <a id="method-capi_9faa6924f608c15a"></a>
 ## `mongoc_client_get_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -24952,12 +25534,6 @@ db\document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
 MONGOC_EXPORT ( const mongoc_read_prefs_t * ) mongoc_client_get_read_prefs ( const mongoc_client_t * client )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_client_get_read_prefs --
-
-Получает default read preferences для @client.
-
 **Результат:** Нет.
 
 Побочные эффекты:
@@ -24970,6 +25546,15 @@ mongoc_client_get_read_prefs --
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_get_read_prefs --
+
+Получает default read preferences для @client.
+
+</details>
 
 **Реализация C:** [mongoc-client.c:1609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1609)
 
@@ -25043,6 +25628,8 @@ db\document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client in
 <a id="method-capi_a0315974fcd064d7"></a>
 ## `mongoc_client_get_uri`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25054,12 +25641,6 @@ db\document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client in
 ```c
 MONGOC_EXPORT ( const mongoc_uri_t * ) mongoc_client_get_uri ( const mongoc_client_t * client )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_uri --
-
-Получает URI, используемый для @client.
 
 **Результат:** mongoc_uri_t, который не следует изменять или освобождать.
 
@@ -25086,6 +25667,15 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_get_uri --
+
+Получает URI, используемый для @client.
+
+</details>
+
 **Реализация C:** [mongoc-client.c:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1254)
 
 Источник: [mongoc-client.c:1237](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1237) · [mongoc-client.h:118](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L118) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
@@ -25095,6 +25685,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_14b10aff38184498"></a>
 ## `mongoc_client_get_write_concern`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -25108,12 +25700,6 @@ int: hasAddress address != 0
 MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_client_get_write_concern ( const mongoc_client_t * client )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_client_get_write_concern --
-
-Получает default write concern для @client.
-
 **Результат:** mongoc_write_concern_t, который не следует изменять или освобождать.
 
 Побочные эффекты:
@@ -25126,6 +25712,15 @@ mongoc_client_get_write_concern --
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_get_write_concern --
+
+Получает default write concern для @client.
+
+</details>
 
 **Реализация C:** [mongoc-client.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1499)
 
@@ -26614,6 +27209,8 @@ db\document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_ca
 <a id="method-capi_e482365e3defa3a5"></a>
 ## `mongoc_client_set_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -26624,12 +27221,6 @@ db\document\mongo_c_driver\mongoc_client_set_oidc_callback(input_client input_ca
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_read_concern ( mongoc_client_t * client , const mongoc_read_concern_t * read_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_set_read_concern --
-
-Задаёт default read concern для @client.
 
 **Результат:** Нет.
 
@@ -26644,6 +27235,15 @@ mongoc_client_set_read_concern --
 db\document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_set_read_concern --
+
+Задаёт default read concern для @client.
+
+</details>
+
 **Реализация C:** [mongoc-client.c:1579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1579)
 
 Источник: [mongoc-client.c:1562](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1562) · [mongoc-client.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L221) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-read-concern-private.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-concern-private.h#L32)
@@ -26653,6 +27253,8 @@ db\document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_rea
 
 <a id="method-capi_6db669001f321e49"></a>
 ## `mongoc_client_set_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -26664,12 +27266,6 @@ db\document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_rea
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_read_prefs ( mongoc_client_t * client , const mongoc_read_prefs_t * read_prefs )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_set_read_prefs --
-
-Задать default read preferences для @client.
 
 **Результат:** Нет.
 
@@ -26683,6 +27279,15 @@ mongoc_client_set_read_prefs --
 ```lm2
 db\document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_set_read_prefs --
+
+Задать default read preferences для @client.
+
+</details>
 
 **Реализация C:** [mongoc-client.c:1634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1634)
 
@@ -26875,6 +27480,8 @@ db\document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usle
 <a id="method-capi_477c593101e8f9c9"></a>
 ## `mongoc_client_set_write_concern`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -26885,12 +27492,6 @@ db\document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usle
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_write_concern ( mongoc_client_t * client , const mongoc_write_concern_t * write_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_set_write_concern --
-
-Задаёт default write concern для @client.
 
 **Результат:** Нет.
 
@@ -26905,6 +27506,15 @@ mongoc_client_set_write_concern --
 db\document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_set_write_concern --
+
+Задаёт default write concern для @client.
+
+</details>
+
 **Реализация C:** [mongoc-client.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1524)
 
 Источник: [mongoc-client.c:1507](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1507) · [mongoc-client.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L215) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-write-concern-private.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-write-concern-private.h#L35)
@@ -26914,6 +27524,8 @@ db\document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_wr
 
 <a id="method-capi_adfef45c9dc3446b"></a>
 ## `mongoc_client_start_session`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -26929,15 +27541,6 @@ db\document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_wr
 MONGOC_EXPORT ( mongoc_client_session_t * ) mongoc_client_start_session ( mongoc_client_t * client , const mongoc_session_opt_t * opts , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
---------------------------------------------------------------------------
-
-mongoc_client_start_session --
-
-Создаёт structure для обмена данными в session через @client.
-
-Когда caller завершит работу с этой structure, её следует освободить
-с помощью mongoc_client_session_destroy().
-
 **Результат:** Недавно выделенный mongoc_client_session_t.
 
 Побочные эффекты:
@@ -26950,6 +27553,18 @@ mongoc_client_start_session --
 ```lm2
 db\document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_client_start_session --
+
+Создаёт structure для обмена данными в session через @client.
+
+Когда caller завершит работу с этой structure, её следует освободить
+с помощью mongoc_client_session_destroy().
+
+</details>
 
 **Реализация C:** [mongoc-client.c:1281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1281)
 
@@ -27539,6 +28154,8 @@ db\document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll
 <a id="method-capi_38d7405684fe9bfe"></a>
 ## `mongoc_collection_find_and_modify`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -27560,7 +28177,22 @@ db\document\mongo_c_driver\mongoc_collection_estimated_document_count(input_coll
 MONGOC_EXPORT ( bool ) mongoc_collection_find_and_modify ( mongoc_collection_t * collection , const bson_t * query , const bson_t * sort , const bson_t * update , const bson_t * fields , bool _remove , bool upsert , bool _new , bson_t * reply , bson_error_t * error )
 ```
 
+**Результат:** правда при успехе; false в случае неудачи.
+
+Побочные эффекты:
+ответ инициализируется.
+ошибка устанавливается, если возвращается false.
+
 --------------------------------------------------------------------------
+
+**Форма вызова [`mongoc_collection_find_and_modify`](../db.lm2#L6431):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_collection_find_and_modify --
 
@@ -27581,19 +28213,7 @@ fields результата.
 См. дополнительную информацию:
 https://www.mongodb.com/docs/manual/reference/command/findAndModify/
 
-**Результат:** правда при успехе; false в случае неудачи.
-
-Побочные эффекты:
-ответ инициализируется.
-ошибка устанавливается, если возвращается false.
-
---------------------------------------------------------------------------
-
-**Форма вызова [`mongoc_collection_find_and_modify`](../db.lm2#L6431):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
-```
+</details>
 
 **Реализация C:** [mongoc-collection.c:2483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2483)
 
@@ -27604,6 +28224,8 @@ db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection in
 
 <a id="method-capi_075641fae5b13893"></a>
 ## `mongoc_collection_find_and_modify_with_opts`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -27621,18 +28243,6 @@ db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection in
 MONGOC_EXPORT ( bool ) mongoc_collection_find_and_modify_with_opts ( mongoc_collection_t * collection , const bson_t * query , const mongoc_find_and_modify_opts_t * opts , bson_t * reply , bson_error_t * error )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_collection_find_and_modify_with_opts --
-
-Находит в @collection документ, соответствующий @query, с применением @opts.
-
-Если @reply не NULL, результирующий документ помещается
-в reply; его следует освободить с помощью bson_destroy().
-
-Дополнительные сведения:
-https://www.mongodb.com/docs/manual/reference/command/findAndModify/
-
 **Результат:** правда при успехе; false в случае неудачи.
 
 Побочные эффекты:
@@ -27646,6 +28256,21 @@ https://www.mongodb.com/docs/manual/reference/command/findAndModify/
 ```lm2
 db\document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(input_collection input_query input_opts input_reply input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_find_and_modify_with_opts --
+
+Находит в @collection документ, соответствующий @query, с применением @opts.
+
+Если @reply не NULL, результирующий документ помещается
+в reply; его следует освободить с помощью bson_destroy().
+
+Дополнительные сведения:
+https://www.mongodb.com/docs/manual/reference/command/findAndModify/
+
+</details>
 
 **Реализация C:** [mongoc-collection.c:2250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2250)
 
@@ -27688,6 +28313,8 @@ db\document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collec
 <a id="method-capi_bdd1c714b8d57024"></a>
 ## `mongoc_collection_find_with_opts`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -27702,15 +28329,6 @@ db\document\mongo_c_driver\mongoc_collection_find_indexes_with_opts(input_collec
 ```c
 MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_collection_find_with_opts ( mongoc_collection_t * collection , const bson_t * filter , const bson_t * opts , const mongoc_read_prefs_t * read_prefs ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_find_with_opts --
-
-Создаёт cursor с query filter. Все остальные options
-задаются в BSON document произвольной формы.
-
-parameter:
 
 **Результат:** Недавно выделенный mongoc_cursor_t, который следует освободить с помощью mongoc_cursor_destroy().
 
@@ -27759,6 +28377,18 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_find_with_opts --
+
+Создаёт cursor с query filter. Все остальные options
+задаются в BSON document произвольной формы.
+
+parameter:
+
+</details>
+
 **Реализация C:** [mongoc-collection.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-328)
 
 Источник: [mongoc-collection.c:300](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L300) · [mongoc-collection.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L123) · [example-client.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L52)
@@ -27768,6 +28398,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_14466b09d72fa534"></a>
 ## `mongoc_collection_get_name`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -27780,12 +28412,6 @@ int: hasAddress address != 0
 ```c
 MONGOC_EXPORT ( const char * ) mongoc_collection_get_name ( mongoc_collection_t * collection )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_get_name --
-
-Возвращает имя collection без имени database.
 
 **Результат:** string, которую не следует изменять или освобождать.
 
@@ -27800,6 +28426,15 @@ mongoc_collection_get_name --
 db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_get_name --
+
+Возвращает имя collection без имени database.
+
+</details>
+
 **Реализация C:** [mongoc-collection.c:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2070)
 
 Источник: [mongoc-collection.c:2053](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2053) · [mongoc-collection.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L251) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
@@ -27809,6 +28444,8 @@ db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
 
 <a id="method-capi_5885c6e619e25411"></a>
 ## `mongoc_collection_get_read_concern`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -27821,12 +28458,6 @@ db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
 ```c
 MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_collection_get_read_concern ( const mongoc_collection_t * collection )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_get_read_concern --
-
-Получает default read concern для данного collection instance.
 
 **Результат:** mongoc_read_concern_t, который не следует изменять или освобождать.
 
@@ -27841,6 +28472,15 @@ mongoc_collection_get_read_concern --
 db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_get_read_concern --
+
+Получает default read concern для данного collection instance.
+
+</details>
+
 **Реализация C:** [mongoc-collection.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1956)
 
 Источник: [mongoc-collection.c:1939](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1939) · [mongoc-collection.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L239) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
@@ -27850,6 +28490,8 @@ db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
 
 <a id="method-capi_136eda23b76304a8"></a>
 ## `mongoc_collection_get_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -27862,12 +28504,6 @@ db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
 ```c
 MONGOC_EXPORT ( const mongoc_read_prefs_t * ) mongoc_collection_get_read_prefs ( const mongoc_collection_t * collection )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_get_read_prefs --
-
-Получает default read preferences для collection.
 
 **Результат:** mongoc_read_prefs_t, который не следует изменять или освобождать.
 
@@ -27882,6 +28518,15 @@ mongoc_collection_get_read_prefs --
 db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_get_read_prefs --
+
+Получает default read preferences для collection.
+
+</details>
+
 **Реализация C:** [mongoc-collection.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1900)
 
 Источник: [mongoc-collection.c:1883](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1883) · [mongoc-collection.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L233) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
@@ -27891,6 +28536,8 @@ db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
 
 <a id="method-capi_7ba6dab70c4b3741"></a>
 ## `mongoc_collection_get_write_concern`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -27904,12 +28551,6 @@ db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
 MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_collection_get_write_concern ( const mongoc_collection_t * collection )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_collection_get_write_concern --
-
-Получает default write concern для instance collection.
-
 **Результат:** mongoc_write_concern_t, который не следует изменять или освобождать.
 
 Побочные эффекты:
@@ -27922,6 +28563,15 @@ mongoc_collection_get_write_concern --
 ```lm2
 db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_get_write_concern --
+
+Получает default write concern для instance collection.
+
+</details>
 
 **Реализация C:** [mongoc-collection.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2013)
 
@@ -27967,6 +28617,8 @@ db\document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags
 <a id="method-capi_9f05639f94bd7562"></a>
 ## `mongoc_collection_insert_many`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -27984,14 +28636,6 @@ db\document\mongo_c_driver\mongoc_collection_insert(input_collection input_flags
 MONGOC_EXPORT ( bool ) mongoc_collection_insert_many ( mongoc_collection_t * collection , const bson_t * * documents , size_t n_documents , const bson_t * opts , bson_t * reply , bson_error_t * error )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_collection_insert_many --
-
-Вставляет documents в коллекцию MongoDB.
-
-parameter:
-
 **Результат:** true в случае успеха; в противном случае установлено значение false и @error.
 
 Если проблема записи не требует проверки результата вставки, тогда может быть возвращено значение true, даже если документ фактически не был вставлен на сервер или кластер MongoDB.
@@ -28004,6 +28648,17 @@ parameter:
 db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_insert_many --
+
+Вставляет documents в коллекцию MongoDB.
+
+parameter:
+
+</details>
+
 **Реализация C:** [mongoc-collection.c:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1276)
 
 Источник: [mongoc-collection.c:1250](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1250) · [mongoc-collection.h:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L140)
@@ -28013,6 +28668,8 @@ db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_
 
 <a id="method-capi_53b6480514cd2f3c"></a>
 ## `mongoc_collection_insert_one`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -28029,14 +28686,6 @@ db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_
 ```c
 MONGOC_EXPORT ( bool ) mongoc_collection_insert_one ( mongoc_collection_t * collection , const bson_t * document , const bson_t * opts , bson_t * reply , bson_error_t * error )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_insert_one --
-
-Вставить document в MongoDB collection.
-
-Parameters:
 
 **Результат:** true в случае успеха; в противном случае установлено значение false и @error.
 
@@ -28083,6 +28732,17 @@ if: flag
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_insert_one --
+
+Вставить document в MongoDB collection.
+
+Parameters:
+
+</details>
 
 **Реализация C:** [mongoc-collection.c:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1184)
 
@@ -28228,6 +28888,8 @@ db\document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags
 <a id="method-capi_c127ac709206c0e0"></a>
 ## `mongoc_collection_rename`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -28244,7 +28906,18 @@ db\document\mongo_c_driver\mongoc_collection_remove(input_collection input_flags
 MONGOC_EXPORT ( bool ) mongoc_collection_rename ( mongoc_collection_t * collection , const char * new_db , const char * new_name , bool drop_target_before_rename , bson_error_t * error )
 ```
 
---------------------------------------------------------------------------
+**Результат:** правда при успехе; false в случае сбоя и устанавливается @error.
+
+Побочные эффекты:
+
+**Форма вызова [`mongoc_collection_rename`](../db.lm2#L6062):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_collection_rename --
 
@@ -28260,15 +28933,7 @@ mongoc_collection_rename --
 
 --------------------------------------------------------------------------
 
-**Результат:** правда при успехе; false в случае сбоя и устанавливается @error.
-
-Побочные эффекты:
-
-**Форма вызова [`mongoc_collection_rename`](../db.lm2#L6062):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
-```
+</details>
 
 **Реализация C:** [mongoc-collection.c:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2101)
 
@@ -28350,6 +29015,8 @@ db\document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_
 <a id="method-capi_4be05e724b7e5959"></a>
 ## `mongoc_collection_set_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -28360,12 +29027,6 @@ db\document\mongo_c_driver\mongoc_collection_replace_one(input_collection input_
 ```c
 MONGOC_EXPORT ( void ) mongoc_collection_set_read_concern ( mongoc_collection_t * collection , const mongoc_read_concern_t * read_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_set_read_concern --
-
-Задаёт default read concern для instance collection.
 
 **Результат:** Нет.
 
@@ -28380,6 +29041,15 @@ mongoc_collection_set_read_concern --
 db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_set_read_concern --
+
+Задаёт default read concern для instance collection.
+
+</details>
+
 **Реализация C:** [mongoc-collection.c:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1981)
 
 Источник: [mongoc-collection.c:1964](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1964) · [mongoc-collection.h:242](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L242) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [mongoc-read-concern-private.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-concern-private.h#L32)
@@ -28389,6 +29059,8 @@ db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection i
 
 <a id="method-capi_a8920181325acf9b"></a>
 ## `mongoc_collection_set_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -28400,12 +29072,6 @@ db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection i
 ```c
 MONGOC_EXPORT ( void ) mongoc_collection_set_read_prefs ( mongoc_collection_t * collection , const mongoc_read_prefs_t * read_prefs )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_set_read_prefs --
-
-Задаёт default read preferences для collection instance.
 
 **Результат:** Нет.
 
@@ -28420,6 +29086,15 @@ mongoc_collection_set_read_prefs --
 db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_set_read_prefs --
+
+Задаёт default read preferences для collection instance.
+
+</details>
+
 **Реализация C:** [mongoc-collection.c:1924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-1924)
 
 Источник: [mongoc-collection.c:1907](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1907) · [mongoc-collection.h:236](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L236) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [mongoc-read-prefs-private.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-prefs-private.h#L34)
@@ -28429,6 +29104,8 @@ db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection inp
 
 <a id="method-capi_e2f71d6fc130c937"></a>
 ## `mongoc_collection_set_write_concern`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -28440,12 +29117,6 @@ db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection inp
 ```c
 MONGOC_EXPORT ( void ) mongoc_collection_set_write_concern ( mongoc_collection_t * collection , const mongoc_write_concern_t * write_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_set_write_concern --
-
-Задаёт default write concern для instance collection.
 
 **Результат:** Нет.
 
@@ -28459,6 +29130,15 @@ mongoc_collection_set_write_concern --
 ```lm2
 db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_collection_set_write_concern --
+
+Задаёт default write concern для instance collection.
+
+</details>
 
 **Реализация C:** [mongoc-collection.c:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2038)
 
@@ -29289,6 +29969,8 @@ db\document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server
 <a id="method-capi_b890b27a047bc83e"></a>
 ## `mongoc_database_add_user`
 
+mongoc_database_add_user:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -29305,8 +29987,6 @@ db\document\mongo_c_driver\mongoc_cursor_set_server_id(input_cursor input_server
 ```c
 MONGOC_EXPORT ( bool ) mongoc_database_add_user ( mongoc_database_t * database , const char * username , const char * password , const bson_t * roles , const bson_t * custom_data , bson_error_t * error )
 ```
-
-mongoc_database_add_user:
 
 **Результат:** Нет.
 Побочные эффекты: Нет.
@@ -29449,6 +30129,8 @@ db\document\mongo_c_driver\mongoc_database_command_with_opts(input_database inpu
 <a id="method-capi_193af88b3674d7e0"></a>
 ## `mongoc_database_copy`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -29460,13 +30142,6 @@ db\document\mongo_c_driver\mongoc_database_command_with_opts(input_database inpu
 ```c
 MONGOC_EXPORT ( mongoc_database_t * ) mongoc_database_copy ( mongoc_database_t * database ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_copy --
-
-Возвращает копию @database, которую необходимо освободить вызовом
-mongoc_database_destroy.
 
 **Результат:** Копия этой базы данных.
 
@@ -29480,6 +30155,16 @@ mongoc_database_destroy.
 ```lm2
 db\document\mongo_c_driver\mongoc_database_copy(input_database)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_database_copy --
+
+Возвращает копию @database, которую необходимо освободить вызовом
+mongoc_database_destroy.
+
+</details>
 
 **Реализация C:** [mongoc-database.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-170)
 
@@ -29524,6 +30209,8 @@ db\document\mongo_c_driver\mongoc_database_create_collection(input_database inpu
 <a id="method-capi_2a3491a3c9cfa3ee"></a>
 ## `mongoc_database_destroy`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -29533,12 +30220,6 @@ db\document\mongo_c_driver\mongoc_database_create_collection(input_database inpu
 ```c
 MONGOC_EXPORT ( void ) mongoc_database_destroy ( mongoc_database_t * database )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_destroy --
-
-Освобождает resources, связанные с @database.
 
 **Результат:** Нет.
 
@@ -29571,6 +30252,15 @@ mongoc_database_destroy --
 db\document\mongo_c_driver\mongoc_database_destroy(input_database)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_database_destroy --
+
+Освобождает resources, связанные с @database.
+
+</details>
+
 **Реализация C:** [mongoc-database.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-103)
 
 Источник: [mongoc-database.c:86](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L86) · [mongoc-database.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L57) · [mongoc-ping.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L84) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
@@ -29580,6 +30270,8 @@ db\document\mongo_c_driver\mongoc_database_destroy(input_database)
 
 <a id="method-capi_f0dd057c68bc239f"></a>
 ## `mongoc_database_drop`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -29593,19 +30285,6 @@ db\document\mongo_c_driver\mongoc_database_destroy(input_database)
 ```c
 MONGOC_EXPORT ( bool ) mongoc_database_drop ( mongoc_database_t * database , bson_error_t * error )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_drop --
-
-Запрашивает удаление @database сервером MongoDB, включая все
-collections и indexes, связанные с @database.
-
-Убедитесь, что вам действительно нужно именно это!
-
-Может быть задано.
-
---------------------------------------------------------------------------
 
 **Результат:** true, если @database был удален.
 
@@ -29630,6 +30309,22 @@ if: flag
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_database_drop --
+
+Запрашивает удаление @database сервером MongoDB, включая все
+collections и indexes, связанные с @database.
+
+Убедитесь, что вам действительно нужно именно это!
+
+Может быть задано.
+
+--------------------------------------------------------------------------
+
+</details>
 
 **Реализация C:** [mongoc-database.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-320)
 
@@ -29797,6 +30492,8 @@ db\document\mongo_c_driver\mongoc_database_get_name(input_database)
 <a id="method-capi_58cab381b953d989"></a>
 ## `mongoc_database_get_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -29808,12 +30505,6 @@ db\document\mongo_c_driver\mongoc_database_get_name(input_database)
 ```c
 MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_database_get_read_concern ( const mongoc_database_t * database )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_get_read_concern --
-
-Получить read concern для @database.
 
 **Результат:** mongoc_read_concern_t, который не следует изменять или освобождать.
 
@@ -29827,6 +30518,15 @@ mongoc_database_get_read_concern --
 ```lm2
 db\document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_database_get_read_concern --
+
+Получить read concern для @database.
+
+</details>
 
 **Реализация C:** [mongoc-database.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-520)
 
@@ -29868,6 +30568,8 @@ db\document\mongo_c_driver\mongoc_database_get_read_prefs(input_database)
 <a id="method-capi_ae9a5d81f703d5bf"></a>
 ## `mongoc_database_get_write_concern`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -29879,12 +30581,6 @@ db\document\mongo_c_driver\mongoc_database_get_read_prefs(input_database)
 ```c
 MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_database_get_write_concern ( const mongoc_database_t * database )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_get_write_concern --
-
-Получает write concern для @database.
 
 **Результат:** mongoc_write_concern_t, который не следует изменять или освобождать.
 
@@ -29899,6 +30595,15 @@ mongoc_database_get_write_concern --
 db\document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_database_get_write_concern --
+
+Получает write concern для @database.
+
+</details>
+
 **Реализация C:** [mongoc-database.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-577)
 
 Источник: [mongoc-database.c:560](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L560) · [mongoc-database.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L125) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
@@ -29908,6 +30613,8 @@ db\document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
 
 <a id="method-capi_1e8a8612928f6ae1"></a>
 ## `mongoc_database_has_collection`
+
+mongoc_database_has_collection:
 
 ### Аргументы
 
@@ -29922,8 +30629,6 @@ db\document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
 ```c
 MONGOC_EXPORT ( bool ) mongoc_database_has_collection ( mongoc_database_t * database , const char * name , bson_error_t * error )
 ```
-
-mongoc_database_has_collection:
 
 **Результат:** %true, если @name существует, в противном случае %false. @error может быть установлен.
 
@@ -30090,6 +30795,8 @@ db\document\mongo_c_driver\mongoc_database_remove_user(input_database input_user
 <a id="method-capi_c227faaa14fe912d"></a>
 ## `mongoc_database_set_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30100,12 +30807,6 @@ db\document\mongo_c_driver\mongoc_database_remove_user(input_database input_user
 ```c
 MONGOC_EXPORT ( void ) mongoc_database_set_read_concern ( mongoc_database_t * database , const mongoc_read_concern_t * read_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_set_read_concern --
-
-Задать default read concern для @database.
 
 **Результат:** Нет.
 
@@ -30120,6 +30821,15 @@ mongoc_database_set_read_concern --
 db\document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_database_set_read_concern --
+
+Задать default read concern для @database.
+
+</details>
+
 **Реализация C:** [mongoc-database.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-545)
 
 Источник: [mongoc-database.c:528](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L528) · [mongoc-database.h:134](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L134) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36) · [mongoc-read-concern-private.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-concern-private.h#L32)
@@ -30129,6 +30839,8 @@ db\document\mongo_c_driver\mongoc_database_set_read_concern(input_database input
 
 <a id="method-capi_1e3e7c19417fcc2a"></a>
 ## `mongoc_database_set_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -30140,12 +30852,6 @@ db\document\mongo_c_driver\mongoc_database_set_read_concern(input_database input
 ```c
 MONGOC_EXPORT ( void ) mongoc_database_set_read_prefs ( mongoc_database_t * database , const mongoc_read_prefs_t * read_prefs )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_set_read_prefs --
-
-Задаёт default read preferences для @database.
 
 **Результат:** Нет.
 
@@ -30160,6 +30866,15 @@ mongoc_database_set_read_prefs --
 db\document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_database_set_read_prefs --
+
+Задаёт default read preferences для @database.
+
+</details>
+
 **Реализация C:** [mongoc-database.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-488)
 
 Источник: [mongoc-database.c:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L471) · [mongoc-database.h:122](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L122) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36) · [mongoc-read-prefs-private.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-prefs-private.h#L34)
@@ -30169,6 +30884,8 @@ db\document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_r
 
 <a id="method-capi_e68d6d039cafa679"></a>
 ## `mongoc_database_set_write_concern`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -30180,12 +30897,6 @@ db\document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_r
 ```c
 MONGOC_EXPORT ( void ) mongoc_database_set_write_concern ( mongoc_database_t * database , const mongoc_write_concern_t * write_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_set_write_concern --
-
-Задаёт default write concern для @database.
 
 **Результат:** Нет.
 
@@ -30199,6 +30910,15 @@ mongoc_database_set_write_concern --
 ```lm2
 db\document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_database_set_write_concern --
+
+Задаёт default write concern для @database.
+
+</details>
 
 **Реализация C:** [mongoc-database.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-602)
 
@@ -30352,6 +31072,8 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_append(input_opts input_e
 <a id="method-capi_3dcb365069e0b5c5"></a>
 ## `mongoc_find_and_modify_opts_destroy`
 
+mongoc_find_and_modify_opts_destroy:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -30361,8 +31083,6 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_append(input_opts input_e
 ```c
 MONGOC_EXPORT ( void ) mongoc_find_and_modify_opts_destroy ( mongoc_find_and_modify_opts_t * opts )
 ```
-
-mongoc_find_and_modify_opts_destroy:
 
 **Нативный результат:** `void`.
 
@@ -30602,6 +31322,8 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_update(input_opts inp
 <a id="method-capi_82c3f46460bc4790"></a>
 ## `mongoc_find_and_modify_opts_new`
 
+mongoc_find_and_modify_new:
+
 ### Аргументы
 
 Без аргументов.
@@ -30612,10 +31334,6 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_get_update(input_opts inp
 MONGOC_EXPORT ( mongoc_find_and_modify_opts_t * ) mongoc_find_and_modify_opts_new ( void ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-mongoc_find_and_modify_new:
-
-Создайте новый mongoc_find_and_modify_t.
-
 **Результат:** Недавно выделенный mongoc_find_and_modify_t. Его следует освободить с помощью mongoc_find_and_modify_destroy().
 
 **Форма вызова [`mongoc_find_and_modify_opts_new`](../db.lm2#L9983):**
@@ -30623,6 +31341,13 @@ mongoc_find_and_modify_new:
 ```lm2
 db\document\mongo_c_driver\mongoc_find_and_modify_opts_new()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте новый mongoc_find_and_modify_t.
+
+</details>
 
 **Реализация C:** [mongoc-find-and-modify.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-36)
 
@@ -30820,6 +31545,8 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_update(input_opts inp
 <a id="method-capi_708b6ea3ca496f2e"></a>
 ## `mongoc_get_major_version`
 
+mongoc_get_major_version:
+
 ### Аргументы
 
 Без аргументов.
@@ -30830,13 +31557,16 @@ db\document\mongo_c_driver\mongoc_find_and_modify_opts_set_update(input_opts inp
 BSON_BEGIN_DECLS MONGOC_EXPORT ( int ) mongoc_get_major_version ( void )
 ```
 
-mongoc_get_major_version:
-
-Вспомогательная function для возврата основной версии библиотеки во время выполнения.
-
 **Нативный результат:** `int`.
 
 **Форма вызова `mongoc_get_major_version`:** Не удалось разрешить извлечённое исходное объявление
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вспомогательная function для возврата основной версии библиотеки во время выполнения.
+
+</details>
 
 **Реализация C:** [mongoc-version-functions.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-28)
 
@@ -30848,6 +31578,8 @@ mongoc_get_major_version:
 <a id="method-capi_d8f7acbed96bcb13"></a>
 ## `mongoc_get_micro_version`
 
+mongoc_get_micro_version:
+
 ### Аргументы
 
 Без аргументов.
@@ -30858,10 +31590,6 @@ mongoc_get_major_version:
 MONGOC_EXPORT ( int ) mongoc_get_micro_version ( void )
 ```
 
-mongoc_get_micro_version:
-
-Вспомогательная function для возврата микроверсии библиотеки во время выполнения.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mongoc_get_micro_version`](../db.lm2#L9763):**
@@ -30869,6 +31597,13 @@ mongoc_get_micro_version:
 ```lm2
 db\document\mongo_c_driver\mongoc_get_micro_version()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вспомогательная function для возврата микроверсии библиотеки во время выполнения.
+
+</details>
 
 **Реализация C:** [mongoc-version-functions.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-51)
 
@@ -30880,6 +31615,8 @@ db\document\mongo_c_driver\mongoc_get_micro_version()
 <a id="method-capi_2d2a1fdcf00c9800"></a>
 ## `mongoc_get_minor_version`
 
+mongoc_get_minor_version:
+
 ### Аргументы
 
 Без аргументов.
@@ -30890,10 +31627,6 @@ db\document\mongo_c_driver\mongoc_get_micro_version()
 MONGOC_EXPORT ( int ) mongoc_get_minor_version ( void )
 ```
 
-mongoc_get_minor_version:
-
-Вспомогательная function для возврата дополнительной версии библиотеки во время выполнения.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mongoc_get_minor_version`](../db.lm2#L9769):**
@@ -30901,6 +31634,13 @@ mongoc_get_minor_version:
 ```lm2
 db\document\mongo_c_driver\mongoc_get_minor_version()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вспомогательная function для возврата дополнительной версии библиотеки во время выполнения.
+
+</details>
 
 **Реализация C:** [mongoc-version-functions.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-40)
 
@@ -30912,6 +31652,8 @@ db\document\mongo_c_driver\mongoc_get_minor_version()
 <a id="method-capi_3413b52c6eb58a36"></a>
 ## `mongoc_get_version`
 
+mongoc_get_version:
+
 ### Аргументы
 
 Без аргументов.
@@ -30921,10 +31663,6 @@ db\document\mongo_c_driver\mongoc_get_minor_version()
 ```c
 MONGOC_EXPORT ( const char * ) mongoc_get_version ( void )
 ```
-
-mongoc_get_version:
-
-Вспомогательная function для возврата строковой версии библиотеки во время выполнения.
 
 **Нативный результат:** `const char *`.
 
@@ -30945,6 +31683,13 @@ int: hasAddress address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вспомогательная function для возврата строковой версии библиотеки во время выполнения.
+
+</details>
 
 **Реализация C:** [mongoc-version-functions.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-62)
 
@@ -31345,6 +32090,8 @@ db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input
 <a id="method-capi_91a8c83dfb280e14"></a>
 ## `mongoc_gridfs_create_file`
 
+создать пустой файл Gridfs
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -31357,8 +32104,6 @@ db\document\mongo_c_driver\mongoc_gridfs_bucket_upload_from_stream_with_id(input
 ```c
 MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_create_file ( mongoc_gridfs_t * gridfs , mongoc_gridfs_file_opt_t * opt ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-создать пустой файл Gridfs
 
 **Нативный результат:** `mongoc_gridfs_file_t *`.
 
@@ -31378,6 +32123,8 @@ db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
 <a id="method-capi_320b9d92fb824ce3"></a>
 ## `mongoc_gridfs_create_file_from_stream`
 
+создать файл Gridfs из stream
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -31392,10 +32139,6 @@ db\document\mongo_c_driver\mongoc_gridfs_create_file(input_gridfs input_opt)
 MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_create_file_from_stream ( mongoc_gridfs_t * gridfs , mongoc_stream_t * stream , mongoc_gridfs_file_opt_t * opt ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-создать файл Gridfs из stream
-
-stream полностью используется при создании файла
-
 **Нативный результат:** `mongoc_gridfs_file_t *`.
 
 **Форма вызова [`mongoc_gridfs_create_file_from_stream`](../db.lm2#L7643):**
@@ -31403,6 +32146,13 @@ stream полностью используется при создании фа�
 ```lm2
 db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+stream полностью используется при создании файла
+
+</details>
 
 **Реализация C:** [mongoc-gridfs.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-245)
 
@@ -31885,6 +32635,8 @@ db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
 <a id="method-capi_5c00fe38b0b00cc4"></a>
 ## `mongoc_gridfs_file_readv`
 
+readv для файла Gridfs timeout_msec не используется
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -31900,8 +32652,6 @@ db\document\mongo_c_driver\mongoc_gridfs_file_list_next(input_list)
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_gridfs_file_readv ( mongoc_gridfs_file_t * file , mongoc_iovec_t * iov , size_t iovcnt , size_t min_bytes , uint32_t timeout_msec )
 ```
-
-readv для файла Gridfs timeout_msec не используется
 
 **Нативный результат:** `ssize_t`.
 
@@ -31952,6 +32702,8 @@ db\document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
 <a id="method-capi_bd2c6530f2e16e42"></a>
 ## `mongoc_gridfs_file_save`
 
+сохранить файл Gridfs
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -31963,8 +32715,6 @@ db\document\mongo_c_driver\mongoc_gridfs_file_remove(input_file input_error)
 ```c
 MONGOC_EXPORT ( bool ) mongoc_gridfs_file_save ( mongoc_gridfs_file_t * file )
 ```
-
-сохранить файл Gridfs
 
 **Нативный результат:** `bool`.
 
@@ -31998,6 +32748,8 @@ if: flag
 <a id="method-capi_e863845ad338e6bb"></a>
 ## `mongoc_gridfs_file_seek`
 
+mongoc_gridfs_file_seek:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -32012,7 +32764,17 @@ if: flag
 MONGOC_EXPORT ( int ) mongoc_gridfs_file_seek ( mongoc_gridfs_file_t * file , int64_t delta , int whence )
 ```
 
-mongoc_gridfs_file_seek:
+**Результат:** 0 об успехе.
+-1 при ошибке и errno, указывающий на ошибку.
+
+**Форма вызова [`mongoc_gridfs_file_seek`](../db.lm2#L7443):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Настройте pointer позиции файла в `file` на `delta`, начиная с позиции `whence`. argument `whence` интерпретируется как в fseek(2):
 
@@ -32022,14 +32784,7 @@ SEEK_END Переместить `delta` из конца файла.
 
 parameter:
 
-**Результат:** 0 об успехе.
--1 при ошибке и errno, указывающий на ошибку.
-
-**Форма вызова [`mongoc_gridfs_file_seek`](../db.lm2#L7443):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
-```
+</details>
 
 **Реализация C:** [mongoc-gridfs-file.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-991)
 
@@ -32128,6 +32883,8 @@ db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
 <a id="method-capi_a1343593185949e7"></a>
 ## `mongoc_gridfs_file_set_id`
 
+mongoc_gridfs_file_set_id:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -32142,10 +32899,6 @@ db\document\mongo_c_driver\mongoc_gridfs_file_set_filename(input_file input_str)
 MONGOC_EXPORT ( bool ) mongoc_gridfs_file_set_id ( mongoc_gridfs_file_t * file , const bson_value_t * id , bson_error_t * error )
 ```
 
-mongoc_gridfs_file_set_id:
-
-пользователь может установить для files_id идентификатор любого type. Должен вызываться перед mongoc_gridfs_file_save.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`mongoc_gridfs_file_set_id`](../db.lm2#L7499):**
@@ -32153,6 +32906,13 @@ mongoc_gridfs_file_set_id:
 ```lm2
 db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+пользователь может установить для files_id идентификатор любого type. Должен вызываться перед mongoc_gridfs_file_save.
+
+</details>
 
 **Реализация C:** [mongoc-gridfs-file.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-117)
 
@@ -32252,6 +33012,8 @@ db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
 <a id="method-capi_02abac9502156dd5"></a>
 ## `mongoc_gridfs_file_writev`
 
+запись в файл Gridfs timeout_msec не используется
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -32266,8 +33028,6 @@ db\document\mongo_c_driver\mongoc_gridfs_file_tell(input_file)
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_gridfs_file_writev ( mongoc_gridfs_file_t * file , const mongoc_iovec_t * iov , size_t iovcnt , uint32_t timeout_msec )
 ```
-
-запись в файл Gridfs timeout_msec не используется
 
 **Нативный результат:** `ssize_t`.
 
@@ -32287,6 +33047,8 @@ db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_
 <a id="method-capi_9e51e273062c524f"></a>
 ## `mongoc_gridfs_find_one_by_filename`
 
+найти один файл Gridfs по имени файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -32300,8 +33062,6 @@ db\document\mongo_c_driver\mongoc_gridfs_file_writev(input_file input_iov input_
 ```c
 MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_find_one_by_filename ( mongoc_gridfs_t * gridfs , const char * filename , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-найти один файл Gridfs по имени файла
 
 **Нативный результат:** `mongoc_gridfs_file_t *`.
 
@@ -32321,6 +33081,8 @@ db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input
 <a id="method-capi_32731cef5b4629d3"></a>
 ## `mongoc_gridfs_find_one_with_opts`
 
+найти один файл Gridfs
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -32335,8 +33097,6 @@ db\document\mongo_c_driver\mongoc_gridfs_find_one_by_filename(input_gridfs input
 ```c
 MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_find_one_with_opts ( mongoc_gridfs_t * gridfs , const bson_t * filter , const bson_t * opts , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-найти один файл Gridfs
 
 **Нативный результат:** `mongoc_gridfs_file_t *`.
 
@@ -32356,6 +33116,8 @@ db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_f
 <a id="method-capi_8dcf2ee906015526"></a>
 ## `mongoc_gridfs_find_with_opts`
 
+найти все соответствующие файлы Gridfs
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -32369,8 +33131,6 @@ db\document\mongo_c_driver\mongoc_gridfs_find_one_with_opts(input_gridfs input_f
 ```c
 MONGOC_EXPORT ( mongoc_gridfs_file_list_t * ) mongoc_gridfs_find_with_opts ( mongoc_gridfs_t * gridfs , const bson_t * filter , const bson_t * opts ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-найти все соответствующие файлы Gridfs
 
 **Нативный результат:** `mongoc_gridfs_file_list_t *`.
 
@@ -32420,6 +33180,8 @@ db\document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
 <a id="method-capi_f388a19506fedf40"></a>
 ## `mongoc_gridfs_get_files`
 
+function доступа для коллекций
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -32431,8 +33193,6 @@ db\document\mongo_c_driver\mongoc_gridfs_get_chunks(input_gridfs)
 ```c
 MONGOC_EXPORT ( mongoc_collection_t * ) mongoc_gridfs_get_files ( mongoc_gridfs_t * gridfs )
 ```
-
-function доступа для коллекций
 
 **Нативный результат:** `mongoc_collection_t *`.
 
@@ -32484,6 +33244,8 @@ db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_f
 <a id="method-capi_be90ed8e12fcbce7"></a>
 ## `mongoc_handshake_data_append`
 
+Установите некоторые значения в нашей глобальной структуре рукопожатия. Эти значения будут отправлены на сервер как часть первоначального подтверждения соединения (привет). Если эта function вызывается более одного раза или после того, как мы подключились к монгоду, она ничего не сделает и вернет false. Он вернет true, если успешно установит значения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -32498,13 +33260,16 @@ db\document\mongo_c_driver\mongoc_gridfs_remove_by_filename(input_gridfs input_f
 BSON_BEGIN_DECLS MONGOC_EXPORT ( bool ) mongoc_handshake_data_append ( const char * driver_name , const char * driver_version , const char * platform )
 ```
 
-Установите некоторые значения в нашей глобальной структуре рукопожатия. Эти значения будут отправлены на сервер как часть первоначального подтверждения соединения (привет). Если эта function вызывается более одного раза или после того, как мы подключились к монгоду, она ничего не сделает и вернет false. Он вернет true, если успешно установит значения.
-
-Все argument являются необязательными.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова `mongoc_handshake_data_append`:** Не удалось разрешить извлечённое исходное объявление
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Все argument являются необязательными.
+
+</details>
 
 **Реализация C:** [mongoc-handshake.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-handshake.c&lang=ru#line-892)
 
@@ -33506,6 +34271,8 @@ db\document\mongo_c_driver\mongoc_rand_status()
 <a id="method-capi_acaf6a5cb682181a"></a>
 ## `mongoc_read_concern_append`
 
+mongoc_read_concern_append:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -33518,8 +34285,6 @@ db\document\mongo_c_driver\mongoc_rand_status()
 ```c
 MONGOC_EXPORT ( bool ) mongoc_read_concern_append ( mongoc_read_concern_t * read_concern , bson_t * doc )
 ```
-
-mongoc_read_concern_append:
 
 **Нативный результат:** `bool`.
 
@@ -33569,6 +34334,8 @@ db\document\mongo_c_driver\mongoc_read_concern_copy(input_read_concern)
 <a id="method-capi_632f04f51e4b4889"></a>
 ## `mongoc_read_concern_destroy`
 
+mongoc_read_concern_destroy:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -33578,8 +34345,6 @@ db\document\mongo_c_driver\mongoc_read_concern_copy(input_read_concern)
 ```c
 MONGOC_EXPORT ( void ) mongoc_read_concern_destroy ( mongoc_read_concern_t * read_concern )
 ```
-
-mongoc_read_concern_destroy:
 
 **Нативный результат:** `void`.
 
@@ -33629,6 +34394,8 @@ db\document\mongo_c_driver\mongoc_read_concern_get_level(input_read_concern)
 <a id="method-capi_f105d281b8fd6478"></a>
 ## `mongoc_read_concern_is_default`
 
+mongoc_read_concern_is_default:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -33640,8 +34407,6 @@ db\document\mongo_c_driver\mongoc_read_concern_get_level(input_read_concern)
 ```c
 MONGOC_EXPORT ( bool ) mongoc_read_concern_is_default ( const mongoc_read_concern_t * read_concern )
 ```
-
-mongoc_read_concern_is_default:
 
 **Нативный результат:** `bool`.
 
@@ -33675,6 +34440,8 @@ if: flag
 <a id="method-capi_0545975fead978a5"></a>
 ## `mongoc_read_concern_new`
 
+mongoc_read_concern_new:
+
 ### Аргументы
 
 Без аргументов.
@@ -33685,10 +34452,6 @@ if: flag
 MONGOC_EXPORT ( mongoc_read_concern_t * ) mongoc_read_concern_new ( void ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-mongoc_read_concern_new:
-
-Создайте новый mongoc_read_concern_t.
-
 **Результат:** Недавно выделенный mongoc_read_concern_t. Его следует освободить с помощью mongoc_read_concern_destroy().
 
 **Форма вызова [`mongoc_read_concern_new`](../db.lm2#L9993):**
@@ -33696,6 +34459,13 @@ mongoc_read_concern_new:
 ```lm2
 db\document\mongo_c_driver\mongoc_read_concern_new()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте новый mongoc_read_concern_t.
+
+</details>
 
 **Реализация C:** [mongoc-read-concern.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=ru#line-39)
 
@@ -33706,6 +34476,8 @@ db\document\mongo_c_driver\mongoc_read_concern_new()
 
 <a id="method-capi_6143f8da6f1b45e0"></a>
 ## `mongoc_read_concern_set_level`
+
+mongoc_read_concern_set_level:
 
 ### Аргументы
 
@@ -33719,8 +34491,6 @@ db\document\mongo_c_driver\mongoc_read_concern_new()
 ```c
 MONGOC_EXPORT ( bool ) mongoc_read_concern_set_level ( mongoc_read_concern_t * read_concern , const char * level )
 ```
-
-mongoc_read_concern_set_level:
 
 **Нативный результат:** `bool`.
 
@@ -34439,6 +35209,8 @@ db\document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
 <a id="method-capi_150e9a2c27339418"></a>
 ## `mongoc_server_description_compressor_id`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -34451,12 +35223,6 @@ db\document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
 MONGOC_EXPORT ( int32_t ) mongoc_server_description_compressor_id ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_compressor_id --
-
-Получить compressor id, если использование compression было согласовано.
-
 **Результат:** Компрессор ID или -1, если ничего не было согласовано.
 
 --------------------------------------------------------------------------
@@ -34466,6 +35232,15 @@ mongoc_server_description_compressor_id --
 ```lm2
 db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_server_description_compressor_id --
+
+Получить compressor id, если использование compression было согласовано.
+
+</details>
 
 **Реализация C:** [mongoc-server-description.c:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-1096)
 
@@ -34477,6 +35252,8 @@ db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_descrip
 <a id="method-capi_6c47ccfffe14109a"></a>
 ## `mongoc_server_description_destroy`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -34486,13 +35263,6 @@ db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_descrip
 ```c
 MONGOC_EXPORT ( void ) mongoc_server_description_destroy ( mongoc_server_description_t * description )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_server_description_destroy --
-
-Уничтожает выделенные ресурсы внутри @description и освобождает
-.
 
 **Результат:** Нет.
 
@@ -34507,6 +35277,16 @@ mongoc_server_description_destroy --
 db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_server_description_destroy --
+
+Уничтожает выделенные ресурсы внутри @description и освобождает
+.
+
+</details>
+
 **Реализация C:** [mongoc-server-description.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-170)
 
 Источник: [mongoc-server-description.c:153](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L153) · [mongoc-server-description.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L33)
@@ -34516,6 +35296,8 @@ db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
 
 <a id="method-capi_34bf35f23fc9ef8f"></a>
 ## `mongoc_server_description_hello_response`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -34529,12 +35311,6 @@ db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
 MONGOC_EXPORT ( const bson_t * ) mongoc_server_description_hello_response ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_hello_response --
-
-Возвращает самый последний response этого сервера на команду "hello".
-
 **Результат:** Ссылка на документ BSON, принадлежащий описанию сервера.
 
 --------------------------------------------------------------------------
@@ -34545,6 +35321,15 @@ mongoc_server_description_hello_response --
 db\document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_server_description_hello_response --
+
+Возвращает самый последний response этого сервера на команду "hello".
+
+</details>
+
 **Реализация C:** [mongoc-server-description.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-388)
 
 Источник: [mongoc-server-description.c:374](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L374) · [mongoc-server-description.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L54)
@@ -34554,6 +35339,8 @@ db\document\mongo_c_driver\mongoc_server_description_hello_response(input_descri
 
 <a id="method-capi_5ad61c260c825085"></a>
 ## `mongoc_server_description_host`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -34567,12 +35354,6 @@ db\document\mongo_c_driver\mongoc_server_description_hello_response(input_descri
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_server_description_host ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_host --
-
-Вернуть reference на host, связанный с этим server description.
-
 **Результат:** Хост этого описания сервера, константа mongoc_host_list_t *.
 
 --------------------------------------------------------------------------
@@ -34583,6 +35364,15 @@ mongoc_server_description_host --
 db\document\mongo_c_driver\mongoc_server_description_host(input_description)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_server_description_host --
+
+Вернуть reference на host, связанный с этим server description.
+
+</details>
+
 **Реализация C:** [mongoc-server-description.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-298)
 
 Источник: [mongoc-server-description.c:284](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L284) · [mongoc-server-description.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L42)
@@ -34592,6 +35382,8 @@ db\document\mongo_c_driver\mongoc_server_description_host(input_description)
 
 <a id="method-capi_294766b31bfe571c"></a>
 ## `mongoc_server_description_id`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -34605,12 +35397,6 @@ db\document\mongo_c_driver\mongoc_server_description_host(input_description)
 MONGOC_EXPORT ( uint32_t ) mongoc_server_description_id ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_id --
-
-Получает id этого server.
-
 **Результат:** Идентификатор сервера.
 
 --------------------------------------------------------------------------
@@ -34620,6 +35406,15 @@ mongoc_server_description_id --
 ```lm2
 db\document\mongo_c_driver\mongoc_server_description_id(input_description)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_server_description_id --
+
+Получает id этого server.
+
+</details>
 
 **Реализация C:** [mongoc-server-description.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-279)
 
@@ -34661,6 +35456,8 @@ db\document\mongo_c_driver\mongoc_server_description_last_update_time(input_desc
 <a id="method-capi_8ddcb4be36e473f0"></a>
 ## `mongoc_server_description_new_copy`
 
+-------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -34673,14 +35470,6 @@ db\document\mongo_c_driver\mongoc_server_description_last_update_time(input_desc
 MONGOC_EXPORT ( mongoc_server_description_t * ) mongoc_server_description_new_copy ( const mongoc_server_description_t * description ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
--------------------------------------------------------------------------
-
-mongoc_server_description_new_copy --
-
-Копия server description, которую необходимо уничтожить после использования, либо NULL.
-
--------------------------------------------------------------------------
-
 **Нативный результат:** `mongoc_server_description_t *`.
 
 **Форма вызова [`mongoc_server_description_new_copy`](../db.lm2#L11659):**
@@ -34688,6 +35477,17 @@ mongoc_server_description_new_copy --
 ```lm2
 db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_server_description_new_copy --
+
+Копия server description, которую необходимо уничтожить после использования, либо NULL.
+
+-------------------------------------------------------------------------
+
+</details>
 
 **Реализация C:** [mongoc-server-description.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-773)
 
@@ -34698,6 +35498,8 @@ db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
 
 <a id="method-capi_54f8429186d36130"></a>
 ## `mongoc_server_description_round_trip_time`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -34711,13 +35513,6 @@ db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
 MONGOC_EXPORT ( int64_t ) mongoc_server_description_round_trip_time ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_round_trip_time --
-
-Получить round trip time этого server: измеренную client
-длительность выполнения команды "hello".
-
 **Результат:** Время прохождения сервера туда и обратно в миллисекундах.
 
 --------------------------------------------------------------------------
@@ -34728,6 +35523,16 @@ mongoc_server_description_round_trip_time --
 db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_server_description_round_trip_time --
+
+Получить round trip time этого server: измеренную client
+длительность выполнения команды "hello".
+
+</details>
+
 **Реализация C:** [mongoc-server-description.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-324)
 
 Источник: [mongoc-server-description.c:309](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L309) · [mongoc-server-description.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L48)
@@ -34737,6 +35542,8 @@ db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_descr
 
 <a id="method-capi_9eb2cb95d69508e0"></a>
 ## `mongoc_server_description_type`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -34750,13 +35557,6 @@ db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_descr
 MONGOC_EXPORT ( const char * ) mongoc_server_description_type ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_type --
-
-Получить type этого server — один из types, определённых в Server
-Discovery And Monitoring Spec.
-
 **Результат:** string.
 
 --------------------------------------------------------------------------
@@ -34766,6 +35566,16 @@ Discovery And Monitoring Spec.
 ```lm2
 db\document\mongo_c_driver\mongoc_server_description_type(input_description)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_server_description_type --
+
+Получить type этого server — один из types, определённых в Server
+Discovery And Monitoring Spec.
+
+</details>
 
 **Реализация C:** [mongoc-server-description.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-344)
 
@@ -35823,6 +36633,8 @@ if: flag
 <a id="method-capi_007c555a6672ac0a"></a>
 ## `mongoc_stream_close`
 
+mongoc_stream_close:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -35834,8 +36646,6 @@ if: flag
 ```c
 MONGOC_EXPORT ( int ) mongoc_stream_close ( mongoc_stream_t * stream )
 ```
-
-mongoc_stream_close:
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
@@ -35855,6 +36665,8 @@ db\document\mongo_c_driver\mongoc_stream_close(input_stream)
 <a id="method-capi_9858a54ecd60c858"></a>
 ## `mongoc_stream_destroy`
 
+mongoc_stream_destroy:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -35864,8 +36676,6 @@ db\document\mongo_c_driver\mongoc_stream_close(input_stream)
 ```c
 MONGOC_EXPORT ( void ) mongoc_stream_destroy ( mongoc_stream_t * stream )
 ```
-
-mongoc_stream_destroy:
 
 **Нативный результат:** `void`.
 
@@ -35885,6 +36695,8 @@ db\document\mongo_c_driver\mongoc_stream_destroy(input_stream)
 <a id="method-capi_b1445432eb2e2514"></a>
 ## `mongoc_stream_failed`
 
+mongoc_stream_failed:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -35894,8 +36706,6 @@ db\document\mongo_c_driver\mongoc_stream_destroy(input_stream)
 ```c
 MONGOC_EXPORT ( void ) mongoc_stream_failed ( mongoc_stream_t * stream )
 ```
-
-mongoc_stream_failed:
 
 **Нативный результат:** `void`.
 
@@ -36007,6 +36817,8 @@ db\document\mongo_c_driver\mongoc_stream_file_new_for_path(input_path input_flag
 <a id="method-capi_96ed72cf085d70a2"></a>
 ## `mongoc_stream_flush`
 
+mongoc_stream_flush:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -36018,8 +36830,6 @@ db\document\mongo_c_driver\mongoc_stream_file_new_for_path(input_path input_flag
 ```c
 MONGOC_EXPORT ( int ) mongoc_stream_flush ( mongoc_stream_t * stream )
 ```
-
-mongoc_stream_flush:
 
 **Результат:** 0 в случае успеха, -1 в случае неудачи.
 
@@ -36157,6 +36967,8 @@ db\document\mongo_c_driver\mongoc_stream_poll(input_streams input_nstreams input
 <a id="method-capi_c44f81b93fff1c36"></a>
 ## `mongoc_stream_read`
 
+mongoc_stream_read:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -36172,8 +36984,6 @@ db\document\mongo_c_driver\mongoc_stream_poll(input_streams input_nstreams input
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_stream_read ( mongoc_stream_t * stream , void * buf , size_t count , size_t min_bytes , int32_t timeout_msec )
 ```
-
-mongoc_stream_read:
 
 **Результат:** -1 в случае сбоя, в противном случае количество прочитанных byte.
 
@@ -36193,6 +37003,8 @@ db\document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count
 <a id="method-capi_c1f77bd7e501e69f"></a>
 ## `mongoc_stream_readv`
 
+mongoc_stream_readv:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -36208,8 +37020,6 @@ db\document\mongo_c_driver\mongoc_stream_read(input_stream input_buf input_count
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_stream_readv ( mongoc_stream_t * stream , mongoc_iovec_t * iov , size_t iovcnt , size_t min_bytes , int32_t timeout_msec )
 ```
-
-mongoc_stream_readv:
 
 **Результат:** количество прочитанных byte или -1 в случае сбоя.
 
@@ -36383,6 +37193,8 @@ db\document\mongo_c_driver\mongoc_stream_timed_out(input_stream)
 <a id="method-capi_e4c0f0934d894425"></a>
 ## `mongoc_stream_tls_handshake`
 
+mongoc_stream_tls_handshake:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -36399,10 +37211,6 @@ db\document\mongo_c_driver\mongoc_stream_timed_out(input_stream)
 MONGOC_EXPORT ( bool ) mongoc_stream_tls_handshake ( mongoc_stream_t * stream , const char * host , int32_t timeout_msec , int * events , bson_error_t * error )
 ```
 
-mongoc_stream_tls_handshake:
-
-Исполняет танец рукопожатия TLS.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`mongoc_stream_tls_handshake`](../db.lm2#L8011):**
@@ -36410,6 +37218,13 @@ mongoc_stream_tls_handshake:
 ```lm2
 db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host input_timeout_msec input_events input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Исполняет танец рукопожатия TLS.
+
+</details>
 
 **Реализация C:** [mongoc-stream-tls.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=ru#line-61)
 
@@ -36454,6 +37269,8 @@ db\document\mongo_c_driver\mongoc_stream_tls_handshake_block(input_stream input_
 <a id="method-capi_26ab5e748308fd26"></a>
 ## `mongoc_stream_tls_new_with_hostname`
 
+mongoc_stream_tls_new_with_hostname создает stream TLS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -36469,12 +37286,6 @@ db\document\mongo_c_driver\mongoc_stream_tls_handshake_block(input_stream input_
 MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_tls_new_with_hostname ( mongoc_stream_t * base_stream , const char * host , mongoc_ssl_opt_t * opt , int client ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-mongoc_stream_tls_new_with_hostname создает stream TLS.
-
-Побочный эффект: можно установить для opt->allow_invalid_hostname значение true.
-
-Возвращает новый stream в случае успеха. Возвращает `NULL` в случае сбоя.
-
 **Нативный результат:** `mongoc_stream_t *`.
 
 **Форма вызова [`mongoc_stream_tls_new_with_hostname`](../db.lm2#L8030):**
@@ -36482,6 +37293,15 @@ mongoc_stream_tls_new_with_hostname создает stream TLS.
 ```lm2
 db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream input_host input_opt input_client)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Побочный эффект: можно установить для opt->allow_invalid_hostname значение true.
+
+Возвращает новый stream в случае успеха. Возвращает `NULL` в случае сбоя.
+
+</details>
 
 **Реализация C:** [mongoc-stream-tls.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=ru#line-141)
 
@@ -36492,6 +37312,8 @@ db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream
 
 <a id="method-capi_e1e21fa4cfa3d9d6"></a>
 ## `mongoc_stream_tls_openssl_new`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -36508,7 +37330,17 @@ db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream
 BSON_BEGIN_DECLS MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_tls_openssl_new ( mongoc_stream_t * base_stream , const char * host , mongoc_ssl_opt_t * opt , int client ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
+**Результат:** NULL в случае сбоя, в противном случае — mongoc_stream_t.
+
+Побочные эффекты:
+Нет.
+
 --------------------------------------------------------------------------
+
+**Форма вызова `mongoc_stream_tls_openssl_new`:** Не удалось разрешить извлечённое исходное объявление
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_stream_tls_openssl_new --
 
@@ -36518,14 +37350,7 @@ server через TLS stream.
 @base_stream должен быть stream, владение которым перейдёт
 созданному tls stream. Он будет использоваться для raw I/O.
 
-**Результат:** NULL в случае сбоя, в противном случае — mongoc_stream_t.
-
-Побочные эффекты:
-Нет.
-
---------------------------------------------------------------------------
-
-**Форма вызова `mongoc_stream_tls_openssl_new`:** Не удалось разрешить извлечённое исходное объявление
+</details>
 
 **Реализация C:** [mongoc-stream-tls-openssl.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls-openssl.c&lang=ru#line-832)
 
@@ -36595,6 +37420,8 @@ BSON_BEGIN_DECLS MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_tls_secure_tr
 <a id="method-capi_575286f2fe6c729f"></a>
 ## `mongoc_stream_write`
 
+mongoc_stream_write:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -36609,8 +37436,6 @@ BSON_BEGIN_DECLS MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_tls_secure_tr
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_stream_write ( mongoc_stream_t * stream , void * buf , size_t count , int32_t timeout_msec )
 ```
-
-mongoc_stream_write:
 
 **Результат:** -1 в случае сбоя, в противном случае количество записанных byte.
 
@@ -36630,6 +37455,8 @@ db\document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_coun
 <a id="method-capi_11a88e7f389e0b8f"></a>
 ## `mongoc_stream_writev`
 
+mongoc_stream_writev:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -36644,8 +37471,6 @@ db\document\mongo_c_driver\mongoc_stream_write(input_stream input_buf input_coun
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_stream_writev ( mongoc_stream_t * stream , mongoc_iovec_t * iov , size_t iovcnt , int32_t timeout_msec )
 ```
-
-mongoc_stream_writev:
 
 **Результат:** количество записанных byte или -1 в случае сбоя.
 
@@ -37220,6 +38045,8 @@ db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(in
 <a id="method-capi_44f0f1f1991e0ceb"></a>
 ## `mongoc_topology_description_destroy`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -37229,13 +38056,6 @@ db\document\mongo_c_driver\mongoc_structured_log_opts_set_max_levels_from_env(in
 ```c
 MONGOC_EXPORT ( void ) mongoc_topology_description_destroy ( mongoc_topology_description_t * description )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_topology_description_destroy --
-
-Уничтожить выделенные resources внутри @description и освободить
-.
 
 **Результат:** Нет.
 
@@ -37249,6 +38069,16 @@ mongoc_topology_description_destroy --
 ```lm2
 db\document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_topology_description_destroy --
+
+Уничтожить выделенные resources внутри @description и освободить
+.
+
+</details>
 
 **Реализация C:** [mongoc-topology-description.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-256)
 
@@ -37291,6 +38121,8 @@ db\document\mongo_c_driver\mongoc_topology_description_get_servers(input_td inpu
 <a id="method-capi_e4409cbe3aaf80f9"></a>
 ## `mongoc_topology_description_has_readable_server`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -37304,7 +38136,16 @@ db\document\mongo_c_driver\mongoc_topology_description_get_servers(input_td inpu
 MONGOC_EXPORT ( bool ) mongoc_topology_description_has_readable_server ( const mongoc_topology_description_t * td , const mongoc_read_prefs_t * prefs )
 ```
 
---------------------------------------------------------------------------
+**Нативный результат:** `bool`.
+
+**Форма вызова [`mongoc_topology_description_has_readable_server`](../db.lm2#L2682):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_topology_description_has_readable_server --
 
@@ -37315,13 +38156,7 @@ SDAM Спецификация мониторинга:
 
 --------------------------------------------------------------------------
 
-**Нативный результат:** `bool`.
-
-**Форма вызова [`mongoc_topology_description_has_readable_server`](../db.lm2#L2682):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
-```
+</details>
 
 **Реализация C:** [mongoc-topology-description.c:2567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-2567)
 
@@ -37332,6 +38167,8 @@ db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input
 
 <a id="method-capi_f64970a89ff9f956"></a>
 ## `mongoc_topology_description_has_writable_server`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -37344,17 +38181,6 @@ db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input
 ```c
 MONGOC_EXPORT ( bool ) mongoc_topology_description_has_writable_server ( const mongoc_topology_description_t * td )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_topology_description_has_writable_server --
-
-SDAM Спецификация мониторинга:
-"Determines if the topology has a writable server available."
-
-Примечание: этот method должен вызываться только пользовательским кодом в callback мониторинга SDAM.
-
---------------------------------------------------------------------------
 
 **Нативный результат:** `bool`.
 
@@ -37378,6 +38204,20 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_topology_description_has_writable_server --
+
+SDAM Спецификация мониторинга:
+"Determines if the topology has a writable server available."
+
+Примечание: этот method должен вызываться только пользовательским кодом в callback мониторинга SDAM.
+
+--------------------------------------------------------------------------
+
+</details>
+
 **Реализация C:** [mongoc-topology-description.c:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-2594)
 
 Источник: [mongoc-topology-description.c:2580](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L2580) · [mongoc-topology-description.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L44)
@@ -37387,6 +38227,8 @@ if: flag
 
 <a id="method-capi_d9f5da588ceb4202"></a>
 ## `mongoc_topology_description_new_copy`
+
+-------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -37399,13 +38241,6 @@ if: flag
 ```c
 MONGOC_EXPORT ( mongoc_topology_description_t * ) mongoc_topology_description_new_copy ( const mongoc_topology_description_t * description ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
--------------------------------------------------------------------------
-
-mongoc_topology_description_new_copy --
-
-Выделяет memory для нового topology description и выполняет deep copy @description
-в него с помощью _mongoc_topology_description_copy_to.
 
 **Результат:** Копия описания топологии, которую необходимо уничтожить с помощью mongoc_topology_description_destroy или NULL, если @description — NULL.
 
@@ -37420,6 +38255,16 @@ mongoc_topology_description_new_copy --
 db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_topology_description_new_copy --
+
+Выделяет memory для нового topology description и выполняет deep copy @description
+в него с помощью _mongoc_topology_description_copy_to.
+
+</details>
+
 **Реализация C:** [mongoc-topology-description.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-189)
 
 Источник: [mongoc-topology-description.c:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L171) · [mongoc-topology-description.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L37)
@@ -37429,6 +38274,8 @@ db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_descriptio
 
 <a id="method-capi_11de3238f4b33ac9"></a>
 ## `mongoc_topology_description_type`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -37442,16 +38289,6 @@ db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_descriptio
 MONGOC_EXPORT ( const char * ) mongoc_topology_description_type ( const mongoc_topology_description_t * td )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_topology_description_type --
-
-Получает type этой topology — один из type, определённых в Server
-Discovery And Monitoring Spec.
-
-Примечание: пользовательский код должен вызывать этот method только внутри SDAM
-Monitoring callback.
-
 **Результат:** string.
 
 --------------------------------------------------------------------------
@@ -37461,6 +38298,19 @@ Monitoring callback.
 ```lm2
 db\document\mongo_c_driver\mongoc_topology_description_type(input_td)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_topology_description_type --
+
+Получает type этой topology — один из type, определённых в Server
+Discovery And Monitoring Spec.
+
+Примечание: пользовательский код должен вызывать этот method только внутри SDAM
+Monitoring callback.
+
+</details>
 
 **Реализация C:** [mongoc-topology-description.c:2622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=ru#line-2622)
 
@@ -38111,6 +38961,8 @@ db\document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_p
 <a id="method-capi_ba3364b07a9d07c4"></a>
 ## `mongoc_uri_get_option_as_bool`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -38124,16 +38976,6 @@ db\document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_p
 ```c
 MONGOC_EXPORT ( bool ) mongoc_uri_get_option_as_bool ( const mongoc_uri_t * uri , const char * option , bool fallback )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_uri_get_option_as_bool --
-
-Проверяет, задан ли URI parameter 'option' и имеет ли он правильный type (bool).
-
-Если parameter не задан или имеет недопустимый type, возвращается 'fallback'.
-
-Примечание: 'option' регистронезависим (case*in*sensitive).
 
 **Результат:** Значение 'option', если оно доступно как bool или 'fallback'.
 
@@ -38159,6 +39001,19 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_uri_get_option_as_bool --
+
+Проверяет, задан ли URI parameter 'option' и имеет ли он правильный type (bool).
+
+Если parameter не задан или имеет недопустимый type, возвращается 'fallback'.
+
+Примечание: 'option' регистронезависим (case*in*sensitive).
+
+</details>
+
 **Реализация C:** [mongoc-uri.c:3336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3336)
 
 Источник: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L159) · [mongoc-uri.c:3318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
@@ -38168,6 +39023,8 @@ if: flag
 
 <a id="method-capi_1c97562fcbd7e38b"></a>
 ## `mongoc_uri_get_option_as_int32`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -38183,7 +39040,18 @@ if: flag
 MONGOC_EXPORT ( int32_t ) mongoc_uri_get_option_as_int32 ( const mongoc_uri_t * uri , const char * option , int32_t fallback )
 ```
 
+**Результат:** Значение 'option', если оно доступно как int32 (а не 0), или 'fallback'.
+
 --------------------------------------------------------------------------
+
+**Форма вызова [`mongoc_uri_get_option_as_int32`](../db.lm2#L2743):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_uri_get_option_as_int32 --
 
@@ -38197,15 +39065,7 @@ sprintf("mongodb://localhost/?option=%d", myvalue)
 
 Примечание: 'option' регистронезависим (case*in*sensitive).
 
-**Результат:** Значение 'option', если оно доступно как int32 (а не 0), или 'fallback'.
-
---------------------------------------------------------------------------
-
-**Форма вызова [`mongoc_uri_get_option_as_int32`](../db.lm2#L2743):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
-```
+</details>
 
 **Реализация C:** [mongoc-uri.c:2974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2974)
 
@@ -38216,6 +39076,8 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option
 
 <a id="method-capi_d0f3917436d16b99"></a>
 ## `mongoc_uri_get_option_as_int64`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -38231,7 +39093,18 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option
 MONGOC_EXPORT ( int64_t ) mongoc_uri_get_option_as_int64 ( const mongoc_uri_t * uri , const char * option , int64_t fallback )
 ```
 
+**Результат:** Значение 'option', если оно доступно как int64 или int32 (а не 0), или 'fallback'.
+
 --------------------------------------------------------------------------
+
+**Форма вызова [`mongoc_uri_get_option_as_int64`](../db.lm2#L2761):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_uri_get_option_as_int64 --
 
@@ -38246,15 +39119,7 @@ sprintf("mongodb://localhost/?option=%" PRId64, myvalue)
 
 Примечание: 'option' регистронезависим (case*in*sensitive).
 
-**Результат:** Значение 'option', если оно доступно как int64 или int32 (а не 0), или 'fallback'.
-
---------------------------------------------------------------------------
-
-**Форма вызова [`mongoc_uri_get_option_as_int64`](../db.lm2#L2761):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
-```
+</details>
 
 **Реализация C:** [mongoc-uri.c:3189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3189)
 
@@ -38265,6 +39130,8 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option
 
 <a id="method-capi_a907e5f1f5170d5c"></a>
 ## `mongoc_uri_get_option_as_utf8`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -38280,16 +39147,6 @@ db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option
 MONGOC_EXPORT ( const char * ) mongoc_uri_get_option_as_utf8 ( const mongoc_uri_t * uri , const char * option , const char * fallback )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_uri_get_option_as_utf8 --
-
-Проверяет, задана ли URI 'option' и имеет ли она правильный type (utf8).
-
-Если она не задана или имеет недопустимый type, возвращается 'fallback'.
-
-Примечание: 'option' — case*in*sensitive (без учёта регистра).
-
 **Результат:** Значение 'option', если оно доступно как utf8, или 'fallback'.
 
 --------------------------------------------------------------------------
@@ -38299,6 +39156,19 @@ mongoc_uri_get_option_as_utf8 --
 ```lm2
 db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+mongoc_uri_get_option_as_utf8 --
+
+Проверяет, задана ли URI 'option' и имеет ли она правильный type (utf8).
+
+Если она не задана или имеет недопустимый type, возвращается 'fallback'.
+
+Примечание: 'option' — case*in*sensitive (без учёта регистра).
+
+</details>
 
 **Реализация C:** [mongoc-uri.c:3423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3423)
 
@@ -39119,6 +39989,8 @@ db\document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_p
 <a id="method-capi_efa18e29127900a3"></a>
 ## `mongoc_uri_set_option_as_bool`
 
+--------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -39133,7 +40005,18 @@ db\document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_p
 MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_bool ( mongoc_uri_t * uri , const char * option , bool value )
 ```
 
+**Результат:** true в случае успешной установки параметра и false в случае неудачи.
+
 --------------------------------------------------------------------------
+
+**Форма вызова [`mongoc_uri_set_option_as_bool`](../db.lm2#L8389):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_uri_set_option_as_bool --
 
@@ -39141,10 +40024,6 @@ mongoc_uri_set_option_as_bool --
 URI options без передачи их в составе connection string.
 
 Разрешена установка только известных options.
-
-**Результат:** true в случае успешной установки параметра и false в случае неудачи.
-
---------------------------------------------------------------------------
 
 см.: mongoc_uri_option_is_bool ().
 
@@ -39155,11 +40034,7 @@ URI options без передачи их в составе connection string.
 
 примечание: 'option' чувствителен к регистру*в*.
 
-**Форма вызова [`mongoc_uri_set_option_as_bool`](../db.lm2#L8389):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
-```
+</details>
 
 **Реализация C:** [mongoc-uri.c:3377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3377)
 
@@ -39170,6 +40045,8 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option 
 
 <a id="method-capi_70eb292e2e4853ae"></a>
 ## `mongoc_uri_set_option_as_int32`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -39185,7 +40062,18 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option 
 MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_int32 ( mongoc_uri_t * uri , const char * option , int32_t value )
 ```
 
+**Результат:** true в случае успешной установки параметра и false в случае неудачи.
+
 --------------------------------------------------------------------------
+
+**Форма вызова [`mongoc_uri_set_option_as_int32`](../db.lm2#L8353):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_uri_set_option_as_int32 --
 
@@ -39193,10 +40081,6 @@ mongoc_uri_set_option_as_int32 --
 URI options без передачи их в составе connection string.
 
 Разрешена установка только известных options.
-
-**Результат:** true в случае успешной установки параметра и false в случае неудачи.
-
---------------------------------------------------------------------------
 
 см.: mongoc_uri_option_is_int32 ().
 
@@ -39207,11 +40091,7 @@ URI options без передачи их в составе connection string.
 
 примечание: 'option' чувствителен к регистру*в*.
 
-**Форма вызова [`mongoc_uri_set_option_as_int32`](../db.lm2#L8353):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
-```
+</details>
 
 **Реализация C:** [mongoc-uri.c:3030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3030)
 
@@ -39222,6 +40102,8 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option
 
 <a id="method-capi_e74fa116d9925d90"></a>
 ## `mongoc_uri_set_option_as_int64`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -39237,7 +40119,18 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option
 MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_int64 ( mongoc_uri_t * uri , const char * option , int64_t value )
 ```
 
+**Результат:** true в случае успешной установки параметра и false в случае неудачи.
+
 --------------------------------------------------------------------------
+
+**Форма вызова [`mongoc_uri_set_option_as_int64`](../db.lm2#L8371):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_uri_set_option_as_int64 --
 
@@ -39245,10 +40138,6 @@ mongoc_uri_set_option_as_int64 --
 URI options без передачи через connection string.
 
 Разрешает задавать только известные options.
-
-**Результат:** true в случае успешной установки параметра и false в случае неудачи.
-
---------------------------------------------------------------------------
 
 см.: mongoc_uri_option_is_int64 ().
 
@@ -39259,11 +40148,7 @@ URI options без передачи через connection string.
 
 примечание: 'option' чувствителен к регистру*в*.
 
-**Форма вызова [`mongoc_uri_set_option_as_int64`](../db.lm2#L8371):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
-```
+</details>
 
 **Реализация C:** [mongoc-uri.c:3234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3234)
 
@@ -39274,6 +40159,8 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option
 
 <a id="method-capi_f95090464bd1f5c1"></a>
 ## `mongoc_uri_set_option_as_utf8`
+
+--------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -39289,7 +40176,18 @@ db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option
 MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_utf8 ( mongoc_uri_t * uri , const char * option , const char * value )
 ```
 
+**Результат:** true в случае успешной установки параметра и false в случае неудачи.
+
 --------------------------------------------------------------------------
+
+**Форма вызова [`mongoc_uri_set_option_as_utf8`](../db.lm2#L8335):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 mongoc_uri_set_option_as_utf8 --
 
@@ -39297,10 +40195,6 @@ mongoc_uri_set_option_as_utf8 --
 URI options, не передавая их как connection string.
 
 Разрешено задавать только известный набор options.
-
-**Результат:** true в случае успешной установки параметра и false в случае неудачи.
-
---------------------------------------------------------------------------
 
 см.: mongoc_uri_option_is_utf8 ().
 
@@ -39312,11 +40206,7 @@ URI options, не передавая их как connection string.
 
 примечание: 'option' чувствителен к регистру*в*.
 
-**Форма вызова [`mongoc_uri_set_option_as_utf8`](../db.lm2#L8335):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
-```
+</details>
 
 **Реализация C:** [mongoc-uri.c:3468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3468)
 
@@ -39567,6 +40457,8 @@ db\document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data
 <a id="method-capi_8de3ae7862fa214e"></a>
 ## `mongoc_write_concern_append`
 
+mongoc_write_concern_append:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -39579,8 +40471,6 @@ db\document\mongo_c_driver\mongoc_usleep_default_impl(input_usec input_user_data
 ```c
 MONGOC_EXPORT ( bool ) mongoc_write_concern_append ( mongoc_write_concern_t * write_concern , bson_t * doc )
 ```
-
-mongoc_write_concern_append:
 
 **Нативный результат:** `bool`.
 
@@ -39630,6 +40520,8 @@ db\document\mongo_c_driver\mongoc_write_concern_copy(input_write_concern)
 <a id="method-capi_2b80a53814a73201"></a>
 ## `mongoc_write_concern_destroy`
 
+mongoc_write_concern_destroy:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -39639,8 +40531,6 @@ db\document\mongo_c_driver\mongoc_write_concern_copy(input_write_concern)
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_destroy ( mongoc_write_concern_t * write_concern )
 ```
-
-mongoc_write_concern_destroy:
 
 **Нативный результат:** `void`.
 
@@ -39840,6 +40730,8 @@ db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(input_write_c
 <a id="method-capi_5396c662d2f7cc2c"></a>
 ## `mongoc_write_concern_is_acknowledged`
 
+mongoc_write_concern_is_acknowledged:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -39851,8 +40743,6 @@ db\document\mongo_c_driver\mongoc_write_concern_get_wtimeout_int64(input_write_c
 ```c
 MONGOC_EXPORT ( bool ) mongoc_write_concern_is_acknowledged ( const mongoc_write_concern_t * write_concern )
 ```
-
-mongoc_write_concern_is_acknowledged:
 
 **Результат:** true, если должна быть отправлена команда getlasterror.
 
@@ -39872,6 +40762,8 @@ db\document\mongo_c_driver\mongoc_write_concern_is_acknowledged(input_write_conc
 <a id="method-capi_b09e4a1f54800ae3"></a>
 ## `mongoc_write_concern_is_default`
 
+mongoc_write_concern_is_default:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -39883,8 +40775,6 @@ db\document\mongo_c_driver\mongoc_write_concern_is_acknowledged(input_write_conc
 ```c
 MONGOC_EXPORT ( bool ) mongoc_write_concern_is_default ( const mongoc_write_concern_t * write_concern )
 ```
-
-mongoc_write_concern_is_default:
 
 **Нативный результат:** `bool`.
 
@@ -39904,6 +40794,8 @@ db\document\mongo_c_driver\mongoc_write_concern_is_default(input_write_concern)
 <a id="method-capi_f7ded853716b9051"></a>
 ## `mongoc_write_concern_is_valid`
 
+mongoc_write_concern_is_valid:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -39915,8 +40807,6 @@ db\document\mongo_c_driver\mongoc_write_concern_is_default(input_write_concern)
 ```c
 MONGOC_EXPORT ( bool ) mongoc_write_concern_is_valid ( const mongoc_write_concern_t * write_concern )
 ```
-
-mongoc_write_concern_is_valid:
 
 **Результат:** true, если проблема записи действительна; в противном случае ложь.
 
@@ -39980,6 +40870,8 @@ db\document\mongo_c_driver\mongoc_write_concern_journal_is_set(input_write_conce
 <a id="method-capi_93a77fb3c20d950d"></a>
 ## `mongoc_write_concern_new`
 
+mongoc_write_concern_new:
+
 ### Аргументы
 
 Без аргументов.
@@ -39990,10 +40882,6 @@ db\document\mongo_c_driver\mongoc_write_concern_journal_is_set(input_write_conce
 MONGOC_EXPORT ( mongoc_write_concern_t * ) mongoc_write_concern_new ( void ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-mongoc_write_concern_new:
-
-Создайте новый mongoc_write_concern_t.
-
 **Результат:** Недавно выделенный mongoc_write_concern_t. Его следует освободить с помощью mongoc_write_concern_destroy().
 
 **Форма вызова [`mongoc_write_concern_new`](../db.lm2#L10027):**
@@ -40001,6 +40889,13 @@ mongoc_write_concern_new:
 ```lm2
 db\document\mongo_c_driver\mongoc_write_concern_new()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте новый mongoc_write_concern_t.
+
+</details>
 
 **Реализация C:** [mongoc-write-concern.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=ru#line-40)
 
@@ -40012,6 +40907,8 @@ db\document\mongo_c_driver\mongoc_write_concern_new()
 <a id="method-capi_46e917ab3cfcf621"></a>
 ## `mongoc_write_concern_set_journal`
 
+mongoc_write_concern_set_journal:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40022,8 +40919,6 @@ db\document\mongo_c_driver\mongoc_write_concern_new()
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_journal ( mongoc_write_concern_t * write_concern , bool journal )
 ```
-
-mongoc_write_concern_set_journal:
 
 **Нативный результат:** `void`.
 
@@ -40043,6 +40938,8 @@ db\document\mongo_c_driver\mongoc_write_concern_set_journal(input_write_concern 
 <a id="method-capi_83cc99c721b0b730"></a>
 ## `mongoc_write_concern_set_w`
 
+mongoc_write_concern_set_w:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40053,8 +40950,6 @@ db\document\mongo_c_driver\mongoc_write_concern_set_journal(input_write_concern 
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_w ( mongoc_write_concern_t * write_concern , int32_t w )
 ```
-
-mongoc_write_concern_set_w:
 
 **Нативный результат:** `void`.
 
@@ -40074,6 +40969,8 @@ db\document\mongo_c_driver\mongoc_write_concern_set_w(input_write_concern input_
 <a id="method-capi_4ae115f38a2c08e3"></a>
 ## `mongoc_write_concern_set_wmajority`
 
+mongoc_write_concern_set_wmajority:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40084,8 +40981,6 @@ db\document\mongo_c_driver\mongoc_write_concern_set_w(input_write_concern input_
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_wmajority ( mongoc_write_concern_t * write_concern , int32_t wtimeout_msec )
 ```
-
-mongoc_write_concern_set_wmajority:
 
 **Нативный результат:** `void`.
 
@@ -40192,6 +41087,8 @@ db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_c
 <a id="method-capi_329171859d0f692b"></a>
 ## `utf8proc_NFC`
 
+Нормализация NFC (`UTF8PROC_COMPOSE`).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40203,8 +41100,6 @@ db\document\mongo_c_driver\mongoc_write_concern_set_wtimeout_int64(input_write_c
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFC ( const utf8proc_uint8_t * str )
 ```
-
-Нормализация NFC (`UTF8PROC_COMPOSE`).
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40224,6 +41119,8 @@ db\document\mongo_c_driver\utf8proc_NFC(input_str)
 <a id="method-capi_8fd4fdb0a0bf56e6"></a>
 ## `utf8proc_NFD`
 
+Нормализация NFD (`UTF8PROC_DECOMPOSE`).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40235,8 +41132,6 @@ db\document\mongo_c_driver\utf8proc_NFC(input_str)
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFD ( const utf8proc_uint8_t * str )
 ```
-
-Нормализация NFD (`UTF8PROC_DECOMPOSE`).
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40256,6 +41151,8 @@ db\document\mongo_c_driver\utf8proc_NFD(input_str)
 <a id="method-capi_47457c8313e2a3e3"></a>
 ## `utf8proc_NFKC`
 
+Нормализация NFKC (`UTF8PROC_COMPOSE` и `UTF8PROC_COMPAT`).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40267,8 +41164,6 @@ db\document\mongo_c_driver\utf8proc_NFD(input_str)
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFKC ( const utf8proc_uint8_t * str )
 ```
-
-Нормализация NFKC (`UTF8PROC_COMPOSE` и `UTF8PROC_COMPAT`).
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40288,6 +41183,8 @@ db\document\mongo_c_driver\utf8proc_NFKC(input_str)
 <a id="method-capi_6251c380104a17be"></a>
 ## `utf8proc_NFKC_Casefold`
 
+Нормализация NFKC_Casefold (`UTF8PROC_COMPOSE` и `UTF8PROC_COMPAT` и `UTF8PROC_CASEFOLD` и `UTF8PROC_IGNORE`).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40299,8 +41196,6 @@ db\document\mongo_c_driver\utf8proc_NFKC(input_str)
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFKC_Casefold ( const utf8proc_uint8_t * str )
 ```
-
-Нормализация NFKC_Casefold (`UTF8PROC_COMPOSE` и `UTF8PROC_COMPAT` и `UTF8PROC_CASEFOLD` и `UTF8PROC_IGNORE`).
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40320,6 +41215,8 @@ db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
 <a id="method-capi_b07ea85172dd134f"></a>
 ## `utf8proc_NFKD`
 
+Нормализация NFKD (`UTF8PROC_DECOMPOSE` и `UTF8PROC_COMPAT`).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40331,8 +41228,6 @@ db\document\mongo_c_driver\utf8proc_NFKC_Casefold(input_str)
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFKD ( const utf8proc_uint8_t * str )
 ```
-
-Нормализация NFKD (`UTF8PROC_DECOMPOSE` и `UTF8PROC_COMPAT`).
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40352,6 +41247,8 @@ db\document\mongo_c_driver\utf8proc_NFKD(input_str)
 <a id="method-capi_b319f83b739af18b"></a>
 ## `utf8proc_category`
 
+Возвращает категорию Юникода для кодовой точки (одну из констант utf8proc_category_t).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40363,8 +41260,6 @@ db\document\mongo_c_driver\utf8proc_NFKD(input_str)
 ```c
 UTF8PROC_DLLEXPORT utf8proc_category_t utf8proc_category ( utf8proc_int32_t codepoint )
 ```
-
-Возвращает категорию Юникода для кодовой точки (одну из констант utf8proc_category_t).
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_category_t`.
 
@@ -40384,6 +41279,8 @@ db\document\mongo_c_driver\utf8proc_category(input_codepoint)
 <a id="method-capi_47e9acee088f5550"></a>
 ## `utf8proc_category_string`
 
+Возвращает двухбуквенную (оканчивающуюся нулем) string категории Юникода для кодовой точки (например, `"Lu"` или `"Co"`).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40395,8 +41292,6 @@ db\document\mongo_c_driver\utf8proc_category(input_codepoint)
 ```c
 UTF8PROC_DLLEXPORT const char * utf8proc_category_string ( utf8proc_int32_t codepoint )
 ```
-
-Возвращает двухбуквенную (оканчивающуюся нулем) string категории Юникода для кодовой точки (например, `"Lu"` или `"Co"`).
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT const char *`.
 
@@ -40416,6 +41311,8 @@ db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
 <a id="method-capi_24562ebef5ccc4c8"></a>
 ## `utf8proc_charwidth`
 
+Учитывая кодовую точку, верните ширину символа, аналогичную `wcwidth(codepoint)`, за исключением того, что для непечатаемых кодовых точек возвращается ширина 0 вместо -1, как в `wcwidth`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40428,20 +41325,23 @@ db\document\mongo_c_driver\utf8proc_category_string(input_codepoint)
 UTF8PROC_DLLEXPORT int utf8proc_charwidth ( utf8proc_int32_t codepoint )
 ```
 
-Учитывая кодовую точку, верните ширину символа, аналогичную `wcwidth(codepoint)`, за исключением того, что для непечатаемых кодовых точек возвращается ширина 0 вместо -1, как в `wcwidth`.
-
-возвращать ширину символа, аналогичную wcwidth (за исключением переносимой и, надеюсь, менее ошибочной, чем большинство системных function wcwidth).
-
 **Нативный результат:** `UTF8PROC_DLLEXPORT int`.
-
-примечание:
-Если вы хотите проверить определенные type непечатаемых символов (аналог `isprint` или `iscntrl`), используйте utf8proc_category().
 
 **Форма вызова [`utf8proc_charwidth`](../db.lm2#L13307):**
 
 ```lm2
 db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+возвращать ширину символа, аналогичную wcwidth (за исключением переносимой и, надеюсь, менее ошибочной, чем большинство системных function wcwidth).
+
+примечание:
+Если вы хотите проверить определенные type непечатаемых символов (аналог `isprint` или `iscntrl`), используйте utf8proc_category().
+
+</details>
 
 **Реализация C:** [utf8proc.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-431)
 
@@ -40452,6 +41352,8 @@ db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
 
 <a id="method-capi_5ba8a95f36fa0c7f"></a>
 ## `utf8proc_charwidth_ambiguous`
+
+Учитывая кодовую точку, выведите информацию о том, имеет ли она class ширины A в Восточной Азии (неоднозначно).
 
 ### Аргументы
 
@@ -40464,10 +41366,6 @@ db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
 ```c
 UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_charwidth_ambiguous ( utf8proc_int32_t codepoint )
 ```
-
-Учитывая кодовую точку, выведите информацию о том, имеет ли она class ширины A в Восточной Азии (неоднозначно).
-
-Считается, что кодовые точки с этим свойством имеют ширину 1 (если они пригодны для печати), но некоторые восточноазиатские шрифты отображают их как ширину double.
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_bool`.
 
@@ -40492,6 +41390,13 @@ ReadUtf8procCharwidthAmbiguous:
 
 При вызове `run` получим значение типа `UTF8PROC_DLLEXPORT_utf8proc_bool`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Считается, что кодовые точки с этим свойством имеют ширину 1 (если они пригодны для печати), но некоторые восточноазиатские шрифты отображают их как ширину double.
+
+</details>
+
 **Реализация C:** [utf8proc.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-435)
 
 Источник: [utf8proc.h:715](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L715) · [utf8proc.h:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L721) · [utf8proc.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L715)
@@ -40501,6 +41406,8 @@ ReadUtf8procCharwidthAmbiguous:
 
 <a id="method-capi_b9f1ff32f311b790"></a>
 ## `utf8proc_codepoint_valid`
+
+Проверьте, действителен ли код (независимо от того, присвоено ли ему значение текущим стандартом Unicode).
 
 ### Аргументы
 
@@ -40513,8 +41420,6 @@ ReadUtf8procCharwidthAmbiguous:
 ```c
 UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_codepoint_valid ( utf8proc_int32_t codepoint )
 ```
-
-Проверьте, действителен ли код (независимо от того, присвоено ли ему значение текущим стандартом Unicode).
 
 **Результат:** 1, если заданный `codepoint` действителен, в противном случае верните 0.
 
@@ -40534,6 +41439,8 @@ db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
 <a id="method-capi_3ec442a5f22dfbbe"></a>
 ## `utf8proc_decompose`
 
+То же, что utf8proc_decompose_char(), но действует на всю string UTF-8  и правильно упорядочивает разложенные последовательности.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40550,13 +41457,6 @@ db\document\mongo_c_driver\utf8proc_codepoint_valid(input_codepoint)
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_int32_t * buffer , utf8proc_ssize_t bufsize , utf8proc_option_t options )
 ```
 
-То же, что utf8proc_decompose_char(), но действует на всю string UTF-8  и правильно упорядочивает разложенные последовательности.
-
-Если в `options` установлен flag `UTF8PROC_NULLTERM`, обработка будет остановлена при обнаружении byte NULL, в противном случае обрабатываются byte `strlen`.  Результат (в виде 32-битных кодовых точек Юникода) записывается в buffer, на который указывает `buffer` (который должен содержать как минимум записи `bufsize`).  В случае успеха возвращается количество записанных кодовых точек; в случае ошибки возвращается отрицательный error code (utf8proc_errmsg()).
-См. utf8proc_decompose_custom() для предоставления дополнительных преобразований.
-
-Если количество записанных кодовых точек будет больше `bufsize`, возвращается требуемый размер buffer, при этом buffer будет перезаписан неопределенными данными.
-
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
 
 **Форма вызова [`utf8proc_decompose`](../db.lm2#L2881):**
@@ -40564,6 +41464,16 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose ( const utf8proc_uint8_t 
 ```lm2
 db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если в `options` установлен flag `UTF8PROC_NULLTERM`, обработка будет остановлена при обнаружении byte NULL, в противном случае обрабатываются byte `strlen`.  Результат (в виде 32-битных кодовых точек Юникода) записывается в buffer, на который указывает `buffer` (который должен содержать как минимум записи `bufsize`).  В случае успеха возвращается количество записанных кодовых точек; в случае ошибки возвращается отрицательный error code (utf8proc_errmsg()).
+См. utf8proc_decompose_custom() для предоставления дополнительных преобразований.
+
+Если количество записанных кодовых точек будет больше `bufsize`, возвращается требуемый размер buffer, при этом buffer будет перезаписан неопределенными данными.
+
+</details>
 
 **Реализация C:** [utf8proc.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-540)
 
@@ -40574,6 +41484,8 @@ db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffe
 
 <a id="method-capi_a47074aea67ce536"></a>
 ## `utf8proc_decompose_char`
+
+Разложить кодовую точку на array кодовых точек.
 
 ### Аргументы
 
@@ -40591,10 +41503,6 @@ db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffe
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose_char ( utf8proc_int32_t codepoint , utf8proc_int32_t * dst , utf8proc_ssize_t bufsize , utf8proc_option_t options , int * last_boundclass )
 ```
 
-Разложить кодовую точку на array кодовых точек.
-
-Если количество записанных кодовых точек будет больше `bufsize`, возвращается требуемый размер buffer, при этом buffer будет перезаписан неопределенными данными.
-
 **Результат:** В случае успеха возвращается количество записанных кодовых точек; в случае ошибки возвращается отрицательный error code (utf8proc_errmsg()).
 
 **Форма вызова [`utf8proc_decompose_char`](../db.lm2#L8641):**
@@ -40602,6 +41510,13 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose_char ( utf8proc_int32_t c
 ```lm2
 db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если количество записанных кодовых точек будет больше `bufsize`, возвращается требуемый размер buffer, при этом buffer будет перезаписан неопределенными данными.
+
+</details>
 
 **Реализация C:** [utf8proc.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-452)
 
@@ -40612,6 +41527,8 @@ db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst inp
 
 <a id="method-capi_2112c6517444a5da"></a>
 ## `utf8proc_decompose_custom`
+
+То же, что и utf8proc_decompose(), но также использует function сопоставления `custom_func`, которая вызывается для каждой кодовой точки в `str` перед любыми другими преобразованиями (вместе с pointer `custom_data`, который передается в `custom_func`). argument `custom_func` игнорируется, если это `NULL`. См. также utf8proc_map_custom().
 
 ### Аргументы
 
@@ -40631,8 +41548,6 @@ db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst inp
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose_custom ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_int32_t * buffer , utf8proc_ssize_t bufsize , utf8proc_option_t options , utf8proc_custom_func custom_func , void * custom_data )
 ```
 
-То же, что и utf8proc_decompose(), но также использует function сопоставления `custom_func`, которая вызывается для каждой кодовой точки в `str` перед любыми другими преобразованиями (вместе с pointer `custom_data`, который передается в `custom_func`). argument `custom_func` игнорируется, если это `NULL`. См. также utf8proc_map_custom().
-
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
 
 **Форма вызова [`utf8proc_decompose_custom`](../db.lm2#L2906):**
@@ -40651,6 +41566,8 @@ db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen inpu
 <a id="method-capi_a5b5766b590ec912"></a>
 ## `utf8proc_encode_char`
 
+Кодирует кодовую точку как string UTF-8  в array byte, на который указывает `dst`. Длина этого array должна быть не менее 4 byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40664,12 +41581,6 @@ db\document\mongo_c_driver\utf8proc_decompose_custom(input_str input_strlen inpu
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_encode_char ( utf8proc_int32_t codepoint , utf8proc_uint8_t * dst )
 ```
 
-Кодирует кодовую точку как string UTF-8  в array byte, на который указывает `dst`. Длина этого array должна быть не менее 4 byte.
-
-В случае успеха возвращается количество записанных byte, в противном случае возвращается 0.
-
-Эта function не проверяет, является ли `codepoint` действительным Unicode.
-
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
 
 **Форма вызова [`utf8proc_encode_char`](../db.lm2#L8655):**
@@ -40677,6 +41588,15 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_encode_char ( utf8proc_int32_t code
 ```lm2
 db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В случае успеха возвращается количество записанных byte, в противном случае возвращается 0.
+
+Эта function не проверяет, является ли `codepoint` действительным Unicode.
+
+</details>
 
 **Реализация C:** [utf8proc.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-177)
 
@@ -40687,6 +41607,8 @@ db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
 
 <a id="method-capi_5b0a2f11be4ecc20"></a>
 ## `utf8proc_errmsg`
+
+Возвращает информативную string ошибки для данного error code utf8proc (например, error code, возвращаемые utf8proc_map()).
 
 ### Аргументы
 
@@ -40699,8 +41621,6 @@ db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
 ```c
 UTF8PROC_DLLEXPORT const char * utf8proc_errmsg ( utf8proc_ssize_t errcode )
 ```
-
-Возвращает информативную string ошибки для данного error code utf8proc (например, error code, возвращаемые utf8proc_map()).
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT const char *`.
 
@@ -40720,6 +41640,8 @@ db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
 <a id="method-capi_187f01fc52e41d80"></a>
 ## `utf8proc_get_property`
 
+Найдите свойства для данного кода.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40732,10 +41654,6 @@ db\document\mongo_c_driver\utf8proc_errmsg(input_errcode)
 UTF8PROC_DLLEXPORT const utf8proc_property_t * utf8proc_get_property ( utf8proc_int32_t codepoint )
 ```
 
-Найдите свойства для данного кода.
-
-Если кодовая точка не назначена или недействительна, возвращается pointer на специальную структуру, в которой `category` — 0 (`UTF8PROC_CATEGORY_CN`)..
-
 **Результат:** pointer на (постоянную) структуру, содержащую информацию о кодовой точке.
 
 **Форма вызова [`utf8proc_get_property`](../db.lm2#L13356):**
@@ -40743,6 +41661,13 @@ UTF8PROC_DLLEXPORT const utf8proc_property_t * utf8proc_get_property ( utf8proc_
 ```lm2
 db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если кодовая точка не назначена или недействительна, возвращается pointer на специальную структуру, в которой `category` — 0 (`UTF8PROC_CATEGORY_CN`)..
+
+</details>
 
 **Реализация C:** [utf8proc.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-242)
 
@@ -40753,6 +41678,8 @@ db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
 
 <a id="method-capi_29ed428e05813d8c"></a>
 ## `utf8proc_grapheme_break`
+
+То же, что utf8proc_grapheme_break_stateful(), за исключением того, что без поддержки дополнений Unicode 9 к алгоритму. Поддерживается по причинам наследия.
 
 ### Аргументы
 
@@ -40766,8 +41693,6 @@ db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
 ```c
 UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_grapheme_break ( utf8proc_int32_t codepoint1 , utf8proc_int32_t codepoint2 )
 ```
-
-То же, что utf8proc_grapheme_break_stateful(), за исключением того, что без поддержки дополнений Unicode 9 к алгоритму. Поддерживается по причинам наследия.
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_bool`.
 
@@ -40787,6 +41712,8 @@ db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepo
 <a id="method-capi_d8773e77c0554808"></a>
 ## `utf8proc_grapheme_break_stateful`
 
+Учитывая пару последовательных кодовых точек, сообщите, разрешен ли между ними разрыв графемы (как определено расширенными кластерами графем в UAX#29).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40801,17 +41728,20 @@ db\document\mongo_c_driver\utf8proc_grapheme_break(input_codepoint1 input_codepo
 UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_grapheme_break_stateful ( utf8proc_int32_t codepoint1 , utf8proc_int32_t codepoint2 , utf8proc_int32_t * state )
 ```
 
-Учитывая пару последовательных кодовых точек, сообщите, разрешен ли между ними разрыв графемы (как определено расширенными кластерами графем в UAX#29).
-
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_bool`.
-
-предупреждение: если используется parameter состояния, `utf8proc_grapheme_break_stateful` должен называться IN ORDER on ALL, возможны разрывы string.  Однако безопасно сбросить состояние до нуля после разрыва графемы.
 
 **Форма вызова [`utf8proc_grapheme_break_stateful`](../db.lm2#L8674):**
 
 ```lm2
 db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: если используется parameter состояния, `utf8proc_grapheme_break_stateful` должен называться IN ORDER on ALL, возможны разрывы string.  Однако безопасно сбросить состояние до нуля после разрыва графемы.
+
+</details>
 
 **Реализация C:** [utf8proc.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-345)
 
@@ -40822,6 +41752,8 @@ db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 inp
 
 <a id="method-capi_b1f4d3728d6f9ef8"></a>
 ## `utf8proc_islower`
+
+Учитывая кодовую точку `c`, верните `1`, если кодовая точка соответствует символу нижнего регистра, и `0` в противном случае.
 
 ### Аргументы
 
@@ -40834,8 +41766,6 @@ db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 inp
 ```c
 UTF8PROC_DLLEXPORT int utf8proc_islower ( utf8proc_int32_t c )
 ```
-
-Учитывая кодовую точку `c`, верните `1`, если кодовая точка соответствует символу нижнего регистра, и `0` в противном случае.
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT int`.
 
@@ -40855,6 +41785,8 @@ db\document\mongo_c_driver\utf8proc_islower(input_c)
 <a id="method-capi_abee0fd94a657bd3"></a>
 ## `utf8proc_isupper`
 
+Учитывая кодовую точку `c`, верните `1`, если кодовая точка соответствует символу верхнего регистра, и `0` в противном случае.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40866,8 +41798,6 @@ db\document\mongo_c_driver\utf8proc_islower(input_c)
 ```c
 UTF8PROC_DLLEXPORT int utf8proc_isupper ( utf8proc_int32_t c )
 ```
-
-Учитывая кодовую точку `c`, верните `1`, если кодовая точка соответствует символу верхнего регистра, и `0` в противном случае.
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT int`.
 
@@ -40887,6 +41817,8 @@ db\document\mongo_c_driver\utf8proc_isupper(input_c)
 <a id="method-capi_a828f1829fc736ce"></a>
 ## `utf8proc_iterate`
 
+Считывает один код из последовательности UTF-8 , на которую указывает `str`. Максимальное количество читаемых byte равно `strlen`, если `strlen` не является отрицательным (в этом случае считывается до 4 byte).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -40901,11 +41833,6 @@ db\document\mongo_c_driver\utf8proc_isupper(input_c)
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_iterate ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_int32_t * codepoint_ref )
 ```
 
-Считывает один код из последовательности UTF-8 , на которую указывает `str`. Максимальное количество читаемых byte равно `strlen`, если `strlen` не является отрицательным (в этом случае считывается до 4 byte).
-
-Если допустимый код можно прочитать, он сохраняется в переменной, на которую указывает `codepoint_ref`, в противном случае этой переменной будет присвоено значение -1.
-В случае успеха возвращается количество прочитанных byte; в противном случае возвращается отрицательный error code.
-
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
 
 **Форма вызова [`utf8proc_iterate`](../db.lm2#L2922):**
@@ -40913,6 +41840,14 @@ UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_iterate ( const utf8proc_uint8_t * 
 ```lm2
 db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если допустимый код можно прочитать, он сохраняется в переменной, на которую указывает `codepoint_ref`, в противном случае этой переменной будет присвоено значение -1.
+В случае успеха возвращается количество прочитанных byte; в противном случае возвращается отрицательный error code.
+
+</details>
 
 **Реализация C:** [utf8proc.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-125)
 
@@ -40923,6 +41858,8 @@ db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoi
 
 <a id="method-capi_155562dce25c9461"></a>
 ## `utf8proc_map`
+
+Сопоставляет заданную string UTF-8 , на которую указывает `str`, с новой string UTF-8 , динамически выделяемой `malloc` и возвращаемой через `dstptr`.
 
 ### Аргументы
 
@@ -40939,23 +41876,26 @@ db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoi
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_map ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_uint8_t * * dstptr , utf8proc_option_t options )
 ```
 
-Сопоставляет заданную string UTF-8 , на которую указывает `str`, с новой string UTF-8 , динамически выделяемой `malloc` и возвращаемой через `dstptr`.
-
-Если flag `UTF8PROC_NULLTERM` в field `options` установлен, длина определяется терминатором NULL, в противном случае для определения длины string оценивается parameter `strlen`, но в любом случае результатом будет завершенный NULL (хотя он может содержать символы NULL со string, если `str` содержал символы NULL). Другие flag в field `options` передаются function, определенным выше, и рассматриваются как описано.  См. также utf8proc_map_custom(), чтобы предоставить собственное преобразование кодовой точки.
-
-В случае успеха возвращается длина новой string, в противном случае возвращается отрицательный error code.
-
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
-
-Примечание. memory новой string UTF-8  будет выделена с помощью `malloc` и, следовательно, должна быть освобождена с помощью `free`.
-
-примечание: `utf8proc_map` просто вызывает `utf8proc_decompose`, за которым следует `utf8proc_reencode`, и приложения, требующие большего контроля над распределением memory, должны вместо этого вызывать эти две function напрямую.
 
 **Форма вызова [`utf8proc_map`](../db.lm2#L2861):**
 
 ```lm2
 db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если flag `UTF8PROC_NULLTERM` в field `options` установлен, длина определяется терминатором NULL, в противном случае для определения длины string оценивается parameter `strlen`, но в любом случае результатом будет завершенный NULL (хотя он может содержать символы NULL со string, если `str` содержал символы NULL). Другие flag в field `options` передаются function, определенным выше, и рассматриваются как описано.  См. также utf8proc_map_custom(), чтобы предоставить собственное преобразование кодовой точки.
+
+В случае успеха возвращается длина новой string, в противном случае возвращается отрицательный error code.
+
+Примечание. memory новой string UTF-8  будет выделена с помощью `malloc` и, следовательно, должна быть освобождена с помощью `free`.
+
+примечание: `utf8proc_map` просто вызывает `utf8proc_decompose`, за которым следует `utf8proc_reencode`, и приложения, требующие большего контроля над распределением memory, должны вместо этого вызывать эти две function напрямую.
+
+</details>
 
 **Реализация C:** [utf8proc.c:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-769)
 
@@ -40966,6 +41906,8 @@ db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr inpu
 
 <a id="method-capi_274a03dab3fd4ce4"></a>
 ## `utf8proc_map_custom`
+
+Подобно utf8proc_map(), но также принимает function сопоставления `custom_func`, которая вызывается для каждой кодовой точки в `str` перед любыми другими преобразованиями (вместе с pointer `custom_data`, который передается в `custom_func`). argument `custom_func` игнорируется, если это `NULL`.
 
 ### Аргументы
 
@@ -40983,8 +41925,6 @@ db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr inpu
 ```c
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_map_custom ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_uint8_t * * dstptr , utf8proc_option_t options , utf8proc_custom_func custom_func , void * custom_data )
 ```
-
-Подобно utf8proc_map(), но также принимает function сопоставления `custom_func`, которая вызывается для каждой кодовой точки в `str` перед любыми другими преобразованиями (вместе с pointer `custom_data`, который передается в `custom_func`). argument `custom_func` игнорируется, если это `NULL`.
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
 
@@ -41004,6 +41944,8 @@ db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstp
 <a id="method-capi_04e23a11d7a45f9e"></a>
 ## `utf8proc_normalize_utf32`
 
+Нормализует последовательность кодовых точек `length`, на которые указывает `buffer`, на месте (т. е. результат также сохраняется в `buffer`).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -41018,17 +41960,20 @@ db\document\mongo_c_driver\utf8proc_map_custom(input_str input_strlen input_dstp
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_normalize_utf32 ( utf8proc_int32_t * buffer , utf8proc_ssize_t length , utf8proc_option_t options )
 ```
 
-Нормализует последовательность кодовых точек `length`, на которые указывает `buffer`, на месте (т. е. результат также сохраняется в `buffer`).
-
 **Результат:** В случае успеха возвращается длина (в кодовых точках) нормализованной string UTF-32 ; в противном случае возвращается отрицательный error code (utf8proc_errmsg()).
-
-предупреждение: элементы array, на которые указывает `str`, должны находиться в диапазоне от `0x0000` до `0x10FFFF`. В противном случае программа может выйти из строя!
 
 **Форма вызова [`utf8proc_normalize_utf32`](../db.lm2#L8593):**
 
 ```lm2
 db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: элементы array, на которые указывает `str`, должны находиться в диапазоне от `0x0000` до `0x10FFFF`. В противном случае программа может выйти из строя!
+
+</details>
 
 **Реализация C:** [utf8proc.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-624)
 
@@ -41039,6 +41984,8 @@ db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length in
 
 <a id="method-capi_d12adc8ee9c004cc"></a>
 ## `utf8proc_reencode`
+
+Перекодирует последовательность кодовых точек `length`, на которые указывают данные `buffer` UTF-8 , на месте (т. е. результат также сохраняется в `buffer`). При необходимости можно нормализовать последовательность UTF-32  перед преобразованием UTF-8 .
 
 ### Аргументы
 
@@ -41054,17 +42001,20 @@ db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length in
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_reencode ( utf8proc_int32_t * buffer , utf8proc_ssize_t length , utf8proc_option_t options )
 ```
 
-Перекодирует последовательность кодовых точек `length`, на которые указывают данные `buffer` UTF-8 , на месте (т. е. результат также сохраняется в `buffer`). При необходимости можно нормализовать последовательность UTF-32  перед преобразованием UTF-8 .
-
 **Результат:** В случае успеха возвращается длина (в byte) результирующей string UTF-8 , завершающейся нулем; в противном случае возвращается отрицательный error code (utf8proc_errmsg()).
-
-предупреждение: объем свободного пространства, на который указывает `buffer`, должен превышать объем входных данных на один byte, а записи array, на который указывает `str`, должны находиться в диапазоне от `0x0000` до `0x10FFFF`. В противном случае программа может выйти из строя!
 
 **Форма вызова [`utf8proc_reencode`](../db.lm2#L8609):**
 
 ```lm2
 db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: объем свободного пространства, на который указывает `buffer`, должен превышать объем входных данных на один byte, а записи array, на который указывает `str`, должны находиться в диапазоне от `0x0000` до `0x10FFFF`. В противном случае программа может выйти из строя!
+
+</details>
 
 **Реализация C:** [utf8proc.c:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-745)
 
@@ -41075,6 +42025,8 @@ db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_opt
 
 <a id="method-capi_b78ca6b49158731e"></a>
 ## `utf8proc_tolower`
+
+Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа нижнего регистра, если таковой имеется; в противном случае (если вариант в нижнем регистре отсутствует или `c` не является допустимым кодом) верните `c`.
 
 ### Аргументы
 
@@ -41087,8 +42039,6 @@ db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_opt
 ```c
 UTF8PROC_DLLEXPORT utf8proc_int32_t utf8proc_tolower ( utf8proc_int32_t c )
 ```
-
-Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа нижнего регистра, если таковой имеется; в противном случае (если вариант в нижнем регистре отсутствует или `c` не является допустимым кодом) верните `c`.
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_int32_t`.
 
@@ -41108,6 +42058,8 @@ db\document\mongo_c_driver\utf8proc_tolower(input_c)
 <a id="method-capi_5fcf02370ae7a758"></a>
 ## `utf8proc_totitle`
 
+Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа регистра заголовка, если таковой имеется; в противном случае (если вариант регистра заголовка отсутствует или если `c` не является допустимым кодом) верните `c`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -41119,8 +42071,6 @@ db\document\mongo_c_driver\utf8proc_tolower(input_c)
 ```c
 UTF8PROC_DLLEXPORT utf8proc_int32_t utf8proc_totitle ( utf8proc_int32_t c )
 ```
-
-Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа регистра заголовка, если таковой имеется; в противном случае (если вариант регистра заголовка отсутствует или если `c` не является допустимым кодом) верните `c`.
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_int32_t`.
 
@@ -41140,6 +42090,8 @@ db\document\mongo_c_driver\utf8proc_totitle(input_c)
 <a id="method-capi_4579a07f100be6cc"></a>
 ## `utf8proc_toupper`
 
+Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа верхнего регистра, если таковой имеется; в противном случае (если нет варианта в верхнем регистре или если `c` не является допустимым кодом) верните `c`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -41151,8 +42103,6 @@ db\document\mongo_c_driver\utf8proc_totitle(input_c)
 ```c
 UTF8PROC_DLLEXPORT utf8proc_int32_t utf8proc_toupper ( utf8proc_int32_t c )
 ```
-
-Учитывая кодовую точку `c`, верните кодовую точку соответствующего символа верхнего регистра, если таковой имеется; в противном случае (если нет варианта в верхнем регистре или если `c` не является допустимым кодом) верните `c`.
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT utf8proc_int32_t`.
 
@@ -41172,6 +42122,8 @@ db\document\mongo_c_driver\utf8proc_toupper(input_c)
 <a id="method-capi_175b8d0f76fb30b3"></a>
 ## `utf8proc_unicode_version`
 
+Возвращает поддерживаемую utf8proc версию Юникода в виде string MAJOR.MINOR.PATCH..
+
 ### Аргументы
 
 Без аргументов.
@@ -41181,8 +42133,6 @@ db\document\mongo_c_driver\utf8proc_toupper(input_c)
 ```c
 UTF8PROC_DLLEXPORT const char * utf8proc_unicode_version ( void )
 ```
-
-Возвращает поддерживаемую utf8proc версию Юникода в виде string MAJOR.MINOR.PATCH..
 
 **Нативный результат:** `UTF8PROC_DLLEXPORT const char *`.
 
@@ -41202,6 +42152,8 @@ db\document\mongo_c_driver\utf8proc_unicode_version()
 <a id="method-capi_0b24fe675a5187b0"></a>
 ## `utf8proc_version`
 
+Возвращает версию utf8proc API в виде string format MAJOR.MINOR.PATCH (http://semver.org ), возможно, с суффиксом "-dev" для версий разработки.
+
 ### Аргументы
 
 Без аргументов.
@@ -41212,10 +42164,6 @@ db\document\mongo_c_driver\utf8proc_unicode_version()
 UTF8PROC_DLLEXPORT const char * utf8proc_version ( void )
 ```
 
-Возвращает версию utf8proc API в виде string format MAJOR.MINOR.PATCH (http://semver.org ), возможно, с суффиксом "-dev" для версий разработки.
-
-Должен следовать правилам семантического управления версиями (semver.org), основанным на совместимости с API.  (Обратите внимание, что номер версии общей библиотеки будет другим, поскольку он основан на совместимости ABI.):
-
 **Нативный результат:** `UTF8PROC_DLLEXPORT const char *`.
 
 **Форма вызова [`utf8proc_version`](../db.lm2#L9790):**
@@ -41223,6 +42171,13 @@ UTF8PROC_DLLEXPORT const char * utf8proc_version ( void )
 ```lm2
 db\document\mongo_c_driver\utf8proc_version()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Должен следовать правилам семантического управления версиями (semver.org), основанным на совместимости с API.  (Обратите внимание, что номер версии общей библиотеки будет другим, поскольку он основан на совместимости ABI.):
+
+</details>
 
 **Реализация C:** [utf8proc.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-99)
 
@@ -41234,6 +42189,8 @@ db\document\mongo_c_driver\utf8proc_version()
 <a id="method-capi_128612db227d4819"></a>
 ## `void`
 
+Учитывая l-значение pointer `bson_error_t`, убедитесь, что оно не равно нулю, и очистите все значения ошибок, которые оно может содержать.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -41244,13 +42201,16 @@ db\document\mongo_c_driver\utf8proc_version()
 static inline void ( bson_error_reset ) ( bson_error_t * * error , bson_error_t * localptr )
 ```
 
-Учитывая l-значение pointer `bson_error_t`, убедитесь, что оно не равно нулю, и очистите все значения ошибок, которые оно может содержать.
-
 **Нативный результат:** `unknown`.
+
+**Форма вызова `void`:** Результат: для type C необходимо определить соответствующее объявление
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Примечание. Этот макрос недействителен в C++, поскольку он основан на семантике составного литерала C99.
 
-**Форма вызова `void`:** Результат: для type C необходимо определить соответствующее объявление
+</details>
 
 Источник: [error.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L71) · [error.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L83)
 

@@ -52,6 +52,13 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a Hubbub parser instance
+
+  </details>
+
   **C implementation:** [parser.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-877)
 
   Source: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L73)
@@ -73,6 +80,13 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   ```lm2
   document\dom\libdom\dom_hubbub_parser_completed(input_parser)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Notify the parser to complete parsing
+
+  </details>
 
   **C implementation:** [parser.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1039)
 
@@ -132,6 +146,13 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Retrieve the encoding
+
+  </details>
+
   **C implementation:** [parser.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1062)
 
   Source: [parser.c:1055](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1055) · [parser.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L93)
@@ -170,6 +191,13 @@ A streaming parser consumes HTML or XML chunks and builds a DOM document. Signal
   ```lm2
   document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse data with Hubbub parser
+
+  </details>
 
   **C implementation:** [parser.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1019)
 
@@ -448,6 +476,34 @@ An attribute has a name, value and owning element. Namespace and type queries de
 
   Calling `run` yields a `dom_attr_type` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These APIs are defined for the purpose that there are some attributes in
+  HTML and other DOM module whose type is not DOMString, but uint32_t or
+  boolean, for those types of attributes, clients should call one of the
+  following APIs to set it.
+
+  When an Attr node is created, its type is unset and it can be turned into
+  any of the four types. Once the type is fixed by calling any of the four
+  APIs:
+  dom_attr_set_value
+  dom_attr_set_integer
+  dom_attr_set_short
+  dom_attr_set_bool
+  it can't be modified in future.
+
+  For integer/short/bool type of attributes, we provide no string
+  repensentation of them, so when you call dom_attr_get_value on these
+  three type of attribute nodes, you will always get a empty dom_string.
+  If you want to do something with Attr node, you must know its type
+  firstly by calling dom_attr_get_type before you decide to call other
+  dom_attr_get_* functions.
+
+  Get the Attr Node type
+
+  </details>
+
   **C implementation:** [attr.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-193)
 
   Source: [attr.c:187](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L187) · [attr.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L113)
@@ -497,6 +553,13 @@ An attribute has a name, value and owning element. Namespace and type queries de
   ```lm2
   document\dom\libdom\dom_attr_mark_readonly(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the node as a readonly attribute
+
+  </details>
 
   **C implementation:** [attr.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-404)
 
@@ -602,6 +665,13 @@ An attribute has a name, value and owning element. Namespace and type queries de
   ```lm2
   document\dom\libdom\dom_namespace_finalise()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finalise the namespace component
+
+  </details>
 
   **C implementation:** [namespace.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fnamespace.c&lang=en#line-85)
 
@@ -731,6 +801,13 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   document\dom\libdom\dom_string_at(input_str input_index input_ch)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the UCS4 character at position index
+
+  </details>
+
   **C implementation:** [string.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-493)
 
   Source: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L486) · [string.h:81](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L81)
@@ -790,6 +867,13 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   ```lm2
   document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Case insensitively compare DOM string with lwc_string
+
+  </details>
 
   **C implementation:** [string.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-344)
 
@@ -989,6 +1073,13 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   document\dom\libdom\dom_string_intern(input_str input_lwcstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Make the dom_string be interned
+
+  </details>
+
   **C implementation:** [string.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-173)
 
   Source: [string.c:166](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L166) · [string.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L49)
@@ -1062,6 +1153,13 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   ```lm2
   document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Case sensitively compare DOM string with lwc_string
+
+  </details>
 
   **C implementation:** [string.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-309)
 
@@ -1167,6 +1265,15 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convert the given string to lowercase
+
+  note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
+
+  </details>
+
   **C implementation:** [string.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-977)
 
   Source: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L966) · [string.h:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L109)
@@ -1186,6 +1293,15 @@ A DOM string stores bytes and uses reference counting. A collection exposes elem
   ```lm2
   document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convert the given string to uppercase
+
+  note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
+
+  </details>
 
   **C implementation:** [string.c:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-931)
 

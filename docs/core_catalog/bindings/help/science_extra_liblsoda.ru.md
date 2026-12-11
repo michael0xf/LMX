@@ -37,6 +37,8 @@ ExponentialDecay:
 <a id="method-capi_beaed5e4b0c57a46"></a>
 ## `lsoda`
 
+интегрировать от t к tout в context ctx.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -51,8 +53,6 @@ ExponentialDecay:
 ```c
 int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout )
 ```
-
-интегрировать от t к tout в context ctx.
 
 **Нативный результат:** `int`.
 
@@ -133,6 +133,8 @@ struct lsoda_opt_t * lsoda_create_opt ( )
 <a id="method-capi_fce998da4c5b1e9d"></a>
 ## `lsoda_free`
 
+Уничтожьте context, обратите внимание, что memory, содержащая context, не освобождается, поскольку это может быть автоматическая переменная в stack вызывающего объекта.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -142,8 +144,6 @@ struct lsoda_opt_t * lsoda_create_opt ( )
 ```c
 void lsoda_free ( struct lsoda_context_t * ctx )
 ```
-
-Уничтожьте context, обратите внимание, что memory, содержащая context, не освобождается, поскольку это может быть автоматическая переменная в stack вызывающего объекта.
 
 **Нативный результат:** `void`.
 
@@ -204,6 +204,8 @@ math\ode\liblsoda\lsoda_free_opt(input_opt)
 <a id="method-capi_a540549d3eed5b8a"></a>
 ## `lsoda_prepare`
 
+готовит lsoda_context_t с опциями. используйте lsoda_free в context после того, как context больше не используется.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -216,10 +218,6 @@ math\ode\liblsoda\lsoda_free_opt(input_opt)
 ```c
 int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
 ```
-
-готовит lsoda_context_t с опциями. используйте lsoda_free в context после того, как context больше не используется.
-
-обратите внимание, что context можно повторно использовать для решения различных проблем, в этом случае вызовите lsoda_reset, прежде чем начинать решать новую проблему с помощью lsoda.
 
 **Нативный результат:** `int`.
 
@@ -241,6 +239,13 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+обратите внимание, что context можно повторно использовать для решения различных проблем, в этом случае вызовите lsoda_reset, прежде чем начинать решать новую проблему с помощью lsoda.
+
+</details>
+
 **Реализация C:** [lsoda.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-436)
 
 Источник: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L427) · [lsoda.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L37)
@@ -250,6 +255,8 @@ int: matches observed = expected
 
 <a id="method-capi_d9932705793db47b"></a>
 ## `lsoda_reset`
+
+Чтобы повторно использовать context для другой проблемы (не продолжая текущую проблему!), вызовите lsoda_reset.
 
 ### Аргументы
 
@@ -261,11 +268,6 @@ int: matches observed = expected
 void lsoda_reset ( struct lsoda_context_t * ctx )
 ```
 
-Чтобы повторно использовать context для другой проблемы (не продолжая текущую проблему!), вызовите lsoda_reset.
-
-Все параметры сохраняются, новое memory allocation не производится.
-эта function просто сбрасывает все внутренние переменные к значениям по умолчанию.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`lsoda_reset`](../math.lm2#L37612):**
@@ -273,6 +275,14 @@ void lsoda_reset ( struct lsoda_context_t * ctx )
 ```lm2
 math\ode\liblsoda\lsoda_reset(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Все параметры сохраняются, новое memory allocation не производится.
+эта function просто сбрасывает все внутренние переменные к значениям по умолчанию.
+
+</details>
 
 **Реализация C:** [lsoda.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=ru#line-457)
 

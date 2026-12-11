@@ -625,6 +625,13 @@ SavedFlag:
   number\decimal\mpdecimal\lsd(input_word)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Младшая значащая цифра слова
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-240)
 
   Источник: [mpdecimal.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L238) · [mpdecimal.h.in:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L685)
@@ -642,6 +649,13 @@ SavedFlag:
   ```lm2
   number\decimal\mpdecimal\msd(input_word)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Самая значащая цифра слова
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-230)
 
@@ -852,6 +866,30 @@ SavedFlag:
   ```lm2
   number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инвариант ввода: MPD_MINALLOC <= result->alloc.
+
+  Случай nwords == result->alloc:
+  'result' не изменен. Верните 1.
+
+  Регистровые слова > результат->выделить:
+  Успех перераспределения случая:
+  Значение 'result' не меняется. Верните 1.
+  Ошибка перераспределения регистра:
+  'result' имеет значение NaN, статус обновляется с помощью MPD_Malloc_error. Верните 0.
+
+  Регистр nwords < result->alloc:
+  Случай is_static_data или сбой перераспределения [1]:
+  'result'  не изменился. Верните 1.
+  Успех перераспределения случая:
+  Значение результата неопределенное (ожидаемое). Возврат 1.
+
+  [1] В этом случае старая (теперь увеличенная) область все еще действительна.
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-498)
 

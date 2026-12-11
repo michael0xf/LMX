@@ -40,7 +40,9 @@ ConsumerMessage:
         consume(payload := payload)
 ```
 
-SenderMessage и ConsumerMessage — разные владельцы. blobs.put/get — явное внешнее blob-хранилище; transport.publish(ticket) использует Message/post либо описанный HTTP application/lmx. Key — переносимый идентификатор, не адрес арены. Полный payload не входит в Message. Имена формалов этих портов закреплены в примере: atomic(body: @), save(account: @), publish(event: @) или publish(ticket: @), consume(payload: @) по соответствующему листингу. Явное `@Struct` сохраняет структуру или метод целиком; именованный actual выбирает уже определённое место DATA и не меняет правило раскрытия `lmx`. TicketData имеет independent-корень; sender копирует готовые primitive leaves и явно записывает key/size до publish. Получатель получает значения, а не initializer, ссылающийся на завершившийся sender frame.
+`SenderMessage` и `ConsumerMessage` владеют разными данными. `blobs\put` сохраняет большой объект и возвращает переносимый ключ, по которому `blobs\get` затем читает его. В сообщение входит только квитанция `ticket` с ключом и длиной.
+
+Отправитель сначала записывает готовые `key` и `size` в квитанцию, затем публикует её. Поэтому получатель получает сами значения; ему не нужны локальные переменные завершившегося отправителя. `receivePayload` проверяет длину прочитанного объекта и передаёт его в `consume`.
 
 [Отдельный листинг](examples/lmx/057_claim_check.lm3)
 

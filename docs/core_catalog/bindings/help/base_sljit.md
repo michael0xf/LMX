@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_e89b0a52ecf8cbb8"></a>
 ## `sljit_alloc_memory`
 
+Allocate a small amount of memory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -50,8 +52,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_alloc_memory ( struct sljit_compiler * compiler , sljit_s32 size )
 ```
 
-Allocate a small amount of memory. The size must be <= 64 bytes on 32 bit, and <= 128 bytes on 64 bit architectures. The memory area is owned by the compiler, and freed by sljit_free_compiler. The returned pointer is sizeof(sljit_sw) aligned. Excellent for allocating small blocks during compiling, and no need to worry about freeing them. The size is enough to contain at most 16 pointers. If the size is outside of the range, the function will return with NULL. However, this return value does not indicate that there is no more memory (does not set the current error code of the compiler to out-of-memory status).
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
 **Call shape [`sljit_alloc_memory`](../code.lm2#L895):**
@@ -59,6 +59,13 @@ Allocate a small amount of memory. The size must be <= 64 bytes on 32 bit, and <
 ```lm2
 code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Allocate a small amount of memory. The size must be <= 64 bytes on 32 bit, and <= 128 bytes on 64 bit architectures. The memory area is owned by the compiler, and freed by sljit_free_compiler. The returned pointer is sizeof(sljit_sw) aligned. Excellent for allocating small blocks during compiling, and no need to worry about freeing them. The size is enough to contain at most 16 pointers. If the size is outside of the range, the function will return with NULL. However, this return value does not indicate that there is no more memory (does not set the current error code of the compiler to out-of-memory status).
+
+</details>
 
 **C implementation:** [sljitLir.c:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-715)
 
@@ -69,6 +76,8 @@ Source: [sljitLir.h:690](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 <a id="method-capi_c0d0ccc561e36951"></a>
 ## `sljit_allocate_stack`
+
+Allocates a new stack. Returns NULL if unsuccessful.
 
 ### Arguments
 
@@ -84,8 +93,6 @@ Source: [sljitLir.h:690](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC sljit_allocate_stack ( sljit_uw start_size , sljit_uw max_size , void * allocator_data )
 ```
 
-Allocates a new stack. Returns NULL if unsuccessful. Note: see sljit_create_compiler for the explanation of allocator_data.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC`.
 
 **Call shape [`sljit_allocate_stack`](../code.lm2#L1843):**
@@ -93,6 +100,15 @@ Allocates a new stack. Returns NULL if unsuccessful. Note: see sljit_create_comp
 ```lm2
 code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Allocates a new stack. Returns NULL if unsuccessful.
+
+Note: see sljit_create_compiler for the explanation of allocator_data.
+
+</details>
 
 **C implementation — source variants:** [sljitUtils.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-190) · [sljitUtils.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-267)
 
@@ -103,6 +119,8 @@ Source: [sljitLir.h:2714](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_242972bdfcc2c16c"></a>
 ## `sljit_cmp_info`
+
+If type is between SLJIT_ORDERED_EQUAL and SLJIT_ORDERED_LESS_EQUAL, sljit_cmp_info returns with: zero - if the cpu supports the floating point comparison type one - if the comparison requires two machine instructions two - if the comparison requires more than two machine instructions
 
 ### Arguments
 
@@ -116,13 +134,6 @@ Source: [sljitLir.h:2714](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_cmp_info ( sljit_s32 type )
 ```
 
-If type is between SLJIT_ORDERED_EQUAL and SLJIT_ORDERED_LESS_EQUAL, sljit_cmp_info returns with: zero - if the cpu supports the floating point comparison type one - if the comparison requires two machine instructions two - if the comparison requires more than two machine instructions
-
-When the result is non-zero, it is recommended to avoid
-using the specified comparison type if it is easy to do so.
-
-Otherwise it returns zero.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_cmp_info`](../code.lm2#L2237):**
@@ -131,7 +142,30 @@ Otherwise it returns zero.
 code\jit\sljit\sljit_cmp_info(input_type)
 ```
 
-**C implementation — source variants:** [sljitLir.c:3652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3652) · [sljitNativeALPHA_64.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-608) · [sljitNativeARM_64.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-667) · [sljitNativeLOONGARCH_64.c:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-860) · [sljitNativeMIPS_common.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-921) · [sljitNativePPC_common.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-805) · [sljitNativeRISCV_common.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1113) · [sljitNativeS390X.c:1681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1681) · [sljitNativeX86_common.c:1103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-1103)
+<details>
+<summary>Details from the library documentation</summary>
+
+When the result is non-zero, it is recommended to avoid
+using the specified comparison type if it is easy to do so.
+
+Otherwise it returns zero.
+
+</details>
+
+<details>
+<summary>C implementation — source variants (9)</summary>
+
+- [sljitLir.c:3652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3652)
+- [sljitNativeALPHA_64.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-608)
+- [sljitNativeARM_64.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-667)
+- [sljitNativeLOONGARCH_64.c:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-860)
+- [sljitNativeMIPS_common.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-921)
+- [sljitNativePPC_common.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-805)
+- [sljitNativeRISCV_common.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1113)
+- [sljitNativeS390X.c:1681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1681)
+- [sljitNativeX86_common.c:1103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-1103)
+
+</details>
 
 Source: [sljitLir.h:818](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L818) · [sljitLir.h:828](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L828)
 
@@ -140,6 +174,8 @@ Source: [sljitLir.h:818](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 <a id="method-capi_fe7cf6c412eca20e"></a>
 ## `sljit_compiler_get_allocator_data`
+
+Returns the allocator data passed to sljit_create_compiler.
 
 ### Arguments
 
@@ -152,8 +188,6 @@ Source: [sljitLir.h:818](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 ```c
 static SLJIT_INLINE void * sljit_compiler_get_allocator_data ( struct sljit_compiler * compiler )
 ```
-
-Returns the allocator data passed to sljit_create_compiler.
 
 **Native result:** `SLJIT_INLINE void *`.
 
@@ -203,6 +237,8 @@ Source: [sljitLir.h:705](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 <a id="method-capi_48c07dc146d75ffa"></a>
 ## `sljit_compiler_set_user_data`
 
+Sets/get the user data for a compiler.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -213,8 +249,6 @@ Source: [sljitLir.h:705](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 ```c
 static SLJIT_INLINE void sljit_compiler_set_user_data ( struct sljit_compiler * compiler , void * user_data )
 ```
-
-Sets/get the user data for a compiler.
 
 **Native result:** `SLJIT_INLINE void`.
 
@@ -234,6 +268,8 @@ Source: [sljitLir.h:703](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 <a id="method-capi_06b5b0ec035a99da"></a>
 ## `sljit_compiler_verbose`
 
+Passing NULL disables verbose.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -246,8 +282,6 @@ Source: [sljitLir.h:703](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_compiler_verbose ( struct sljit_compiler * compiler , FILE * verbose )
 ```
-
-Passing NULL disables verbose.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
@@ -267,6 +301,8 @@ Source: [sljitLir.h:708](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 <a id="method-capi_a4af95035a7ed909"></a>
 ## `sljit_create_compiler`
 
+Creates an SLJIT compiler. The allocator_data is required by some custom memory managers. This pointer is passed to SLJIT_MALLOC and SLJIT_FREE macros. Most allocators (including the default one) ignores this value, and it is recommended to pass NULL as a dummy value for allocator_data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -279,10 +315,6 @@ Source: [sljitLir.h:708](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_create_compiler ( void * allocator_data )
 ```
 
-Creates an SLJIT compiler. The allocator_data is required by some custom memory managers. This pointer is passed to SLJIT_MALLOC and SLJIT_FREE macros. Most allocators (including the default one) ignores this value, and it is recommended to pass NULL as a dummy value for allocator_data.
-
-Returns NULL if failed.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
 
 **Call shape [`sljit_create_compiler`](../code.lm2#L1922):**
@@ -290,6 +322,13 @@ Returns NULL if failed.
 ```lm2
 code\jit\sljit\sljit_create_compiler(input_allocator_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns NULL if failed.
+
+</details>
 
 **C implementation:** [sljitLir.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-486)
 
@@ -300,6 +339,8 @@ Source: [sljitLir.h:663](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 <a id="method-capi_872a5a2a475c00bb"></a>
 ## `sljit_deserialize_compiler`
+
+Construct a new compiler instance from a buffer produced by sljit_serialize_compiler(). If the operation is successful, the new compiler instance is returned. Otherwise the returned value is NULL.
 
 ### Arguments
 
@@ -316,7 +357,16 @@ Source: [sljitLir.h:663](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_deserialize_compiler ( sljit_uw * buffer , sljit_uw size , sljit_s32 options , void * allocator_data )
 ```
 
-Construct a new compiler instance from a buffer produced by sljit_serialize_compiler(). If the operation is successful, the new compiler instance is returned. Otherwise the returned value is NULL.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
+
+**Call shape [`sljit_deserialize_compiler`](../code.lm2#L812):**
+
+```lm2
+code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 buffer points to a word aligned memory data which was
 created by sljit_serialize_compiler()
@@ -338,13 +388,7 @@ Even sljit_serialize_compiler() can be called again.
 - When debugging is enabled, a buffers without debug
 information cannot be deserialized.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler *`.
-
-**Call shape [`sljit_deserialize_compiler`](../code.lm2#L812):**
-
-```lm2
-code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
-```
+</details>
 
 **C implementation:** [sljitSerialize.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-323)
 
@@ -355,6 +399,8 @@ Source: [sljitLir.h:2637](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_296c709d002e404d"></a>
 ## `sljit_emit_aligned_label`
+
+Emits a label which address is aligned to a power of 2 value. When some extra space needs to be added to align the label, that space is filled with SLJIT_NOP instructions. These labels usually represent the end of a compilation block, and a new function or some read-only data (e.g. a jump table) follows it. In these typical cases the SLJIT_NOPs are never executed.
 
 ### Arguments
 
@@ -370,20 +416,35 @@ Source: [sljitLir.h:2637](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_aligned_label ( struct sljit_compiler * compiler , sljit_s32 alignment , struct sljit_read_only_buffer * buffers )
 ```
 
-Emits a label which address is aligned to a power of 2 value. When some extra space needs to be added to align the label, that space is filled with SLJIT_NOP instructions. These labels usually represent the end of a compilation block, and a new function or some read-only data (e.g. a jump table) follows it. In these typical cases the SLJIT_NOPs are never executed.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
+
+**Call shape [`sljit_emit_aligned_label`](../code.lm2#L959):**
+
+```lm2
+code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Optionally, buffers for storing read-only data or code can be allocated
 by this operation. The buffers are passed as a chain list, and a separate
 memory area is allocated for each item in the list. All buffers are aligned
 to SLJIT_NOP instruction size, and their starting address is returned as
-as a label. The sljit_get_label_abs_addr function or the SLJIT_MOV_ABS_ADDR
+as a label.
+
+The sljit_get_label_abs_addr function or the SLJIT_MOV_ABS_ADDR
 operation can be used to get the real address. The label of the first buffer
 is always the same as the returned label. The buffers are initially
-initialized with SLJIT_NOP instructions. The alignment of the buffers can
+initialized with SLJIT_NOP instructions.
+
+The alignment of the buffers can
 be controlled by their starting address and sizes. If the starting address
 is aligned to N, and size is also divisible by N, the next buffer is aligned
 to N. I.e. if a buffer is 16 byte aligned, and its size is divisible by 4,
-the next buffer is 4 byte aligned. Note: if a buffer is N (>=2) byte aligned,
+the next buffer is 4 byte aligned.
+
+Note: if a buffer is N (>=2) byte aligned,
 it is also N/2 byte aligned.
 
 align represents the alignment, and its value can
@@ -396,15 +457,23 @@ sljit_read_only_buffer_end_writing() functions
 
 Note: the constant pool (if present) may be stored before the label.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
+</details>
 
-**Call shape [`sljit_emit_aligned_label`](../code.lm2#L959):**
+<details>
+<summary>C implementation — source variants (10)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
-```
+- [sljitNativeALPHA_64.c:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2739)
+- [sljitNativeARM_32.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3225)
+- [sljitNativeARM_64.c:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2473)
+- [sljitNativeARM_T2_32.c:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2790)
+- [sljitNativeLOONGARCH_64.c:2751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2751)
+- [sljitNativeMIPS_common.c:3401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3401)
+- [sljitNativePPC_common.c:2522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2522)
+- [sljitNativeRISCV_common.c:3388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3388)
+- [sljitNativeS390X.c:3697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3697)
+- [sljitNativeX86_common.c:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3590)
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2739) · [sljitNativeARM_32.c:3225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3225) · [sljitNativeARM_64.c:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2473) · [sljitNativeARM_T2_32.c:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2790) · [sljitNativeLOONGARCH_64.c:2751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2751) · [sljitNativeMIPS_common.c:3401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3401) · [sljitNativePPC_common.c:2522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2522) · [sljitNativeRISCV_common.c:3388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3388) · [sljitNativeS390X.c:3697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3697) · [sljitNativeX86_common.c:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3590)
+</details>
 
 Source: [sljitLir.h:1681](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1681) · [sljitLir.h:1711](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1711)
 
@@ -413,6 +482,8 @@ Source: [sljitLir.h:1681](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_6aa5a5f908f7baf1"></a>
 ## `sljit_emit_atomic_load`
+
+The sljit_emit_atomic_load and sljit_emit_atomic_store operation pair can perform an atomic read-modify-write operation. First, an unsigned value must be loaded from memory using sljit_emit_atomic_load. Then, the updated value must be written back to the same memory location by sljit_emit_atomic_store. A thread can only perform a single atomic operation at a time.
 
 ### Arguments
 
@@ -429,7 +500,16 @@ Source: [sljitLir.h:1681](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_load ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 mem_reg )
 ```
 
-The sljit_emit_atomic_load and sljit_emit_atomic_store operation pair can perform an atomic read-modify-write operation. First, an unsigned value must be loaded from memory using sljit_emit_atomic_load. Then, the updated value must be written back to the same memory location by sljit_emit_atomic_store. A thread can only perform a single atomic operation at a time.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_atomic_load`](../code.lm2#L1025):**
+
+```lm2
+code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The following conditions must be satisfied, or the operation
 is undefined:
@@ -448,15 +528,23 @@ SLJIT_SP or a virtual register on x86-32)
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_atomic_load`](../code.lm2#L1025):**
+<details>
+<summary>C implementation — source variants (10)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
-```
+- [sljitNativeALPHA_64.c:3464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3464)
+- [sljitNativeARM_32.c:4765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4765)
+- [sljitNativeARM_64.c:3518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3518)
+- [sljitNativeARM_T2_32.c:4442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4442)
+- [sljitNativeLOONGARCH_64.c:3811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3811)
+- [sljitNativeMIPS_common.c:4436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4436)
+- [sljitNativePPC_common.c:3310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3310)
+- [sljitNativeRISCV_common.c:4143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4143)
+- [sljitNativeS390X.c:4604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4604)
+- [sljitNativeX86_common.c:5067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5067)
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:3464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3464) · [sljitNativeARM_32.c:4765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4765) · [sljitNativeARM_64.c:3518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3518) · [sljitNativeARM_T2_32.c:4442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4442) · [sljitNativeLOONGARCH_64.c:3811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3811) · [sljitNativeMIPS_common.c:4436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4436) · [sljitNativePPC_common.c:3310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3310) · [sljitNativeRISCV_common.c:4143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4143) · [sljitNativeS390X.c:4604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4604) · [sljitNativeX86_common.c:5067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5067)
+</details>
 
 Source: [sljitLir.h:2378](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2378) · [sljitLir.h:2401](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2401)
 
@@ -465,6 +553,8 @@ Source: [sljitLir.h:2378](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_22365a0f0e1ca400"></a>
 ## `sljit_emit_atomic_store`
+
+The sljit_emit_atomic_load and sljit_emit_atomic_store operations allows performing an atomic read-modify-write operation. See the description of sljit_emit_atomic_load.
 
 ### Arguments
 
@@ -482,7 +572,16 @@ Source: [sljitLir.h:2378](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_store ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src_reg , sljit_s32 mem_reg , sljit_s32 temp_reg )
 ```
 
-The sljit_emit_atomic_load and sljit_emit_atomic_store operations allows performing an atomic read-modify-write operation. See the description of sljit_emit_atomic_load.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_atomic_store`](../code.lm2#L1130):**
+
+```lm2
+code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 op must be between SLJIT_MOV and SLJIT_MOV_P
 src_reg is the register which value is stored into the memory
@@ -498,15 +597,23 @@ Flags: ATOMIC_STORED
 if ATOMIC_STORED flag is set, it represents that the memory
 is updated with a new value. Otherwise the memory is unchanged.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_atomic_store`](../code.lm2#L1130):**
+<details>
+<summary>C implementation — source variants (10)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
-```
+- [sljitNativeALPHA_64.c:3495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3495)
+- [sljitNativeARM_32.c:4800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4800)
+- [sljitNativeARM_64.c:3579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3579)
+- [sljitNativeARM_T2_32.c:4477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4477)
+- [sljitNativeLOONGARCH_64.c:3876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3876)
+- [sljitNativeMIPS_common.c:4470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4470)
+- [sljitNativePPC_common.c:3344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3344)
+- [sljitNativeRISCV_common.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4177)
+- [sljitNativeS390X.c:4629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4629)
+- [sljitNativeX86_common.c:5084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5084)
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:3495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3495) · [sljitNativeARM_32.c:4800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4800) · [sljitNativeARM_64.c:3579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3579) · [sljitNativeARM_T2_32.c:4477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4477) · [sljitNativeLOONGARCH_64.c:3876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3876) · [sljitNativeMIPS_common.c:4470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4470) · [sljitNativePPC_common.c:3344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3344) · [sljitNativeRISCV_common.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4177) · [sljitNativeS390X.c:4629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4629) · [sljitNativeX86_common.c:5084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5084)
+</details>
 
 Source: [sljitLir.h:2405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2405) · [sljitLir.h:2422](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2422)
 
@@ -515,6 +622,8 @@ Source: [sljitLir.h:2405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_6b9ddf9c8f47f674"></a>
 ## `sljit_emit_call`
+
+Emit a C compiler (ABI) compatible function call. type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP and/or SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
 
 ### Arguments
 
@@ -530,10 +639,6 @@ Source: [sljitLir.h:2405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_call ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types )
 ```
 
-Emit a C compiler (ABI) compatible function call. type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP and/or SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
-
-Flags: destroy all flags.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
 **Call shape [`sljit_emit_call`](../code.lm2#L1005):**
@@ -542,7 +647,30 @@ Flags: destroy all flags.
 code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2904) · [sljitNativeARM_32.c:3503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3503) · [sljitNativeARM_64.c:2553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2553) · [sljitNativeARM_T2_32.c:3055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3055) · [sljitNativeLOONGARCH_64.c:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2891) · [sljitNativeMIPS_32.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-338) · [sljitNativeMIPS_64.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-288) · [sljitNativePPC_common.c:2697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2697) · [sljitNativeRISCV_common.c:3545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3545) · [sljitNativeS390X.c:3775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3775) · [sljitNativeX86_32.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1039) · [sljitNativeX86_64.c:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-897)
+<details>
+<summary>Details from the library documentation</summary>
+
+Flags: destroy all flags.
+
+</details>
+
+<details>
+<summary>C implementation — source variants (12)</summary>
+
+- [sljitNativeALPHA_64.c:2904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2904)
+- [sljitNativeARM_32.c:3503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3503)
+- [sljitNativeARM_64.c:2553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2553)
+- [sljitNativeARM_T2_32.c:3055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3055)
+- [sljitNativeLOONGARCH_64.c:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2891)
+- [sljitNativeMIPS_32.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-338)
+- [sljitNativeMIPS_64.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-288)
+- [sljitNativePPC_common.c:2697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2697)
+- [sljitNativeRISCV_common.c:3545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3545)
+- [sljitNativeS390X.c:3775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3775)
+- [sljitNativeX86_32.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1039)
+- [sljitNativeX86_64.c:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-897)
+
+</details>
 
 Source: [sljitLir.h:1858](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1858) · [sljitLir.h:1864](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1864)
 
@@ -551,6 +679,8 @@ Source: [sljitLir.h:1858](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_bf11b4c3cd5e9b56"></a>
 ## `sljit_emit_cmp`
+
+Integer comparison operation. In most architectures it is implemented as a compare (sljit_emit_op2u with SLJIT_SUB) operation followed by an sljit_emit_jump. However, some architectures (e.g: ARM64 or RISCV) may optimize the generated code further. It is suggested to use this comparison form when appropriate. type must be between SLJIT_EQUAL and SLJIT_SIG_LESS_EQUAL type can be combined (or'ed) with SLJIT_32 or SLJIT_REWRITABLE_JUMP
 
 ### Arguments
 
@@ -569,10 +699,6 @@ Source: [sljitLir.h:1858](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_cmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
 ```
 
-Integer comparison operation. In most architectures it is implemented as a compare (sljit_emit_op2u with SLJIT_SUB) operation followed by an sljit_emit_jump. However, some architectures (e.g: ARM64 or RISCV) may optimize the generated code further. It is suggested to use this comparison form when appropriate. type must be between SLJIT_EQUAL and SLJIT_SIG_LESS_EQUAL type can be combined (or'ed) with SLJIT_32 or SLJIT_REWRITABLE_JUMP
-
-Flags: may destroy flags.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
 **Call shape [`sljit_emit_cmp`](../code.lm2#L1590):**
@@ -580,6 +706,13 @@ Flags: may destroy flags.
 ```lm2
 code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Flags: may destroy flags.
+
+</details>
 
 **C implementation — source variants:** [sljitLir.c:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3572) · [sljitNativeLOONGARCH_64.c:2907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2907) · [sljitNativeMIPS_common.c:3611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3611) · [sljitNativeRISCV_common.c:3561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3561)
 
@@ -590,6 +723,8 @@ Source: [sljitLir.h:1866](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_f8269fd3ab88345d"></a>
 ## `sljit_emit_const`
+
+Store a value that can be changed at runtime. The constant can be managed by sljit_get_const_addr and sljit_set_const.
 
 ### Arguments
 
@@ -607,7 +742,16 @@ Source: [sljitLir.h:1866](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_const * sljit_emit_const ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_sw init_value )
 ```
 
-Store a value that can be changed at runtime. The constant can be managed by sljit_get_const_addr and sljit_set_const.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_const *`.
+
+**Call shape [`sljit_emit_const`](../code.lm2#L1717):**
+
+```lm2
+code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 op must be SLJIT_MOV, SLJIT_MOV32, SLJIT_MOV_S32,
 SLJIT_MOV_U8, SLJIT_MOV32_U8
@@ -617,15 +761,23 @@ init_value supports a 9 bit signed value between [-256..255]
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_const *`.
+</details>
 
-**Call shape [`sljit_emit_const`](../code.lm2#L1717):**
+<details>
+<summary>C implementation — source variants (10)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
-```
+- [sljitNativeALPHA_64.c:3531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3531)
+- [sljitNativeARM_32.c:4846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4846)
+- [sljitNativeARM_64.c:3715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3715)
+- [sljitNativeARM_T2_32.c:4520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4520)
+- [sljitNativeLOONGARCH_64.c:3998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3998)
+- [sljitNativeMIPS_common.c:4510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4510)
+- [sljitNativePPC_common.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3382)
+- [sljitNativeRISCV_common.c:4729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4729)
+- [sljitNativeS390X.c:4667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4667)
+- [sljitNativeX86_common.c:5255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5255)
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:3531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3531) · [sljitNativeARM_32.c:4846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4846) · [sljitNativeARM_64.c:3715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3715) · [sljitNativeARM_T2_32.c:4520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4520) · [sljitNativeLOONGARCH_64.c:3998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3998) · [sljitNativeMIPS_common.c:4510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4510) · [sljitNativePPC_common.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3382) · [sljitNativeRISCV_common.c:4729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4729) · [sljitNativeS390X.c:4667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4667) · [sljitNativeX86_common.c:5255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5255)
+</details>
 
 Source: [sljitLir.h:2440](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2440) · [sljitLir.h:2450](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2450)
 
@@ -634,6 +786,8 @@ Source: [sljitLir.h:2440](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_b9e11618c06dbbf5"></a>
 ## `sljit_emit_enter`
+
+The local_size must be >= 0 and <= SLJIT_MAX_LOCAL_SIZE.
 
 ### Arguments
 
@@ -652,8 +806,6 @@ Source: [sljitLir.h:2440](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_enter ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )
 ```
 
-The local_size must be >= 0 and <= SLJIT_MAX_LOCAL_SIZE.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_enter`](../code.lm2#L1169):**
@@ -662,7 +814,22 @@ The local_size must be >= 0 and <= SLJIT_MAX_LOCAL_SIZE.
 code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-736) · [sljitNativeARM_32.c:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1292) · [sljitNativeARM_64.c:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1274) · [sljitNativeARM_T2_32.c:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1429) · [sljitNativeLOONGARCH_64.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-931) · [sljitNativeMIPS_common.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-976) · [sljitNativePPC_common.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-891) · [sljitNativeRISCV_common.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1186) · [sljitNativeS390X.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1691) · [sljitNativeX86_32.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-313) · [sljitNativeX86_64.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-456)
+<details>
+<summary>C implementation — source variants (11)</summary>
+
+- [sljitNativeALPHA_64.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-736)
+- [sljitNativeARM_32.c:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1292)
+- [sljitNativeARM_64.c:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1274)
+- [sljitNativeARM_T2_32.c:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1429)
+- [sljitNativeLOONGARCH_64.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-931)
+- [sljitNativeMIPS_common.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-976)
+- [sljitNativePPC_common.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-891)
+- [sljitNativeRISCV_common.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1186)
+- [sljitNativeS390X.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1691)
+- [sljitNativeX86_32.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-313)
+- [sljitNativeX86_64.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-456)
+
+</details>
 
 Source: [sljitLir.h:934](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L934) · [sljitLir.h:937](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L937)
 
@@ -671,6 +838,8 @@ Source: [sljitLir.h:934](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 <a id="method-capi_e0c4f88879c156c9"></a>
 ## `sljit_emit_fcmp`
+
+Floating point comparison operation. In most architectures it is implemented as a SLJIT_CMP_F32/64 operation (setting appropriate flags) followed by a sljit_emit_jump. However, some architectures (e.g: MIPS) may optimize the generated code further. It is suggested to use this comparison form when appropriate. type must be between SLJIT_F_EQUAL and SLJIT_ORDERED_LESS_EQUAL type can be combined (or'ed) with SLJIT_32 or SLJIT_REWRITABLE_JUMP
 
 ### Arguments
 
@@ -689,11 +858,6 @@ Source: [sljitLir.h:934](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_fcmp ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
 ```
 
-Floating point comparison operation. In most architectures it is implemented as a SLJIT_CMP_F32/64 operation (setting appropriate flags) followed by a sljit_emit_jump. However, some architectures (e.g: MIPS) may optimize the generated code further. It is suggested to use this comparison form when appropriate. type must be between SLJIT_F_EQUAL and SLJIT_ORDERED_LESS_EQUAL type can be combined (or'ed) with SLJIT_32 or SLJIT_REWRITABLE_JUMP
-
-Flags: destroy flags.
-Note: when any operand is NaN the behaviour depends on the comparison type.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
 **Call shape [`sljit_emit_fcmp`](../code.lm2#L1604):**
@@ -701,6 +865,15 @@ Note: when any operand is NaN the behaviour depends on the comparison type.
 ```lm2
 code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Flags: destroy flags.
+
+Note: when any operand is NaN the behaviour depends on the comparison type.
+
+</details>
 
 **C implementation:** [sljitLir.c:3665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3665)
 
@@ -711,6 +884,8 @@ Source: [sljitLir.h:1879](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_57c4dfc0095f6ae5"></a>
 ## `sljit_emit_fcopy`
+
+Special data copy which involves floating point registers.
 
 ### Arguments
 
@@ -726,12 +901,6 @@ Source: [sljitLir.h:1879](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fcopy ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 freg , sljit_s32 reg )
 ```
-
-Special data copy which involves floating point registers.
-
-op must be between SLJIT_COPY_TO_F64 and SLJIT_COPY32_FROM_F32
-freg must be a floating point register
-reg must be a register or register pair
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
@@ -759,7 +928,34 @@ ReadSljitEmitFcopy:
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another method of the same input type can receive.
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2707) · [sljitNativeARM_32.c:3089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3089) · [sljitNativeARM_64.c:2345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2345) · [sljitNativeARM_T2_32.c:2654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2654) · [sljitNativeLOONGARCH_64.c:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2716) · [sljitNativeMIPS_32.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-128) · [sljitNativeMIPS_64.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-177) · [sljitNativePPC_32.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_32.c&lang=en#line-431) · [sljitNativePPC_64.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_64.c&lang=en#line-691) · [sljitNativeRISCV_32.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_32.c&lang=en#line-81) · [sljitNativeRISCV_64.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_64.c&lang=en#line-221) · [sljitNativeS390X.c:3650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3650) · [sljitNativeX86_32.c:1609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1609) · [sljitNativeX86_64.c:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1378)
+<details>
+<summary>Details from the library documentation</summary>
+
+op must be between SLJIT_COPY_TO_F64 and SLJIT_COPY32_FROM_F32
+freg must be a floating point register
+reg must be a register or register pair
+
+</details>
+
+<details>
+<summary>C implementation — source variants (14)</summary>
+
+- [sljitNativeALPHA_64.c:2707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2707)
+- [sljitNativeARM_32.c:3089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3089)
+- [sljitNativeARM_64.c:2345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2345)
+- [sljitNativeARM_T2_32.c:2654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2654)
+- [sljitNativeLOONGARCH_64.c:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2716)
+- [sljitNativeMIPS_32.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-128)
+- [sljitNativeMIPS_64.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-177)
+- [sljitNativePPC_32.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_32.c&lang=en#line-431)
+- [sljitNativePPC_64.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_64.c&lang=en#line-691)
+- [sljitNativeRISCV_32.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_32.c&lang=en#line-81)
+- [sljitNativeRISCV_64.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_64.c&lang=en#line-221)
+- [sljitNativeS390X.c:3650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3650)
+- [sljitNativeX86_32.c:1609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1609)
+- [sljitNativeX86_64.c:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1378)
+
+</details>
 
 Source: [sljitLir.h:1656](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1656) · [sljitLir.h:1662](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1662)
 
@@ -768,6 +964,8 @@ Source: [sljitLir.h:1656](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_12710799cc4f94d4"></a>
 ## `sljit_emit_fmem`
+
+Same as sljit_emit_mem except the followings:
 
 ### Arguments
 
@@ -785,7 +983,16 @@ Source: [sljitLir.h:1656](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )
 ```
 
-Same as sljit_emit_mem except the followings:
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_fmem`](../code.lm2#L1265):**
+
+```lm2
+code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Loading or storing a pair of registers is not supported.
 
@@ -797,15 +1004,18 @@ mem must be a memory operand
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_fmem`](../code.lm2#L1265):**
+<details>
+<summary>C implementation — source variants (5)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
-```
+- [sljitLir.c:3745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3745)
+- [sljitNativeALPHA_64.c:3386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3386)
+- [sljitNativeARM_32.c:4041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4041)
+- [sljitNativeARM_T2_32.c:3718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3718)
+- [sljitNativeMIPS_common.c:4330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4330)
 
-**C implementation — source variants:** [sljitLir.c:3745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3745) · [sljitNativeALPHA_64.c:3386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3386) · [sljitNativeARM_32.c:4041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4041) · [sljitNativeARM_T2_32.c:3718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3718) · [sljitNativeMIPS_common.c:4330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4330)
+</details>
 
 Source: [sljitLir.h:2104](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2104) · [sljitLir.h:2116](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2116)
 
@@ -814,6 +1024,8 @@ Source: [sljitLir.h:2104](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_58369f4d532d513e"></a>
 ## `sljit_emit_fmem_update`
+
+Same as sljit_emit_mem_update except the followings:
 
 ### Arguments
 
@@ -831,7 +1043,16 @@ Source: [sljitLir.h:2104](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 freg , sljit_s32 mem , sljit_sw memw )
 ```
 
-Same as sljit_emit_mem_update except the followings:
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_fmem_update`](../code.lm2#L1275):**
+
+```lm2
+code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 type must be SLJIT_MOV_F64 or SLJIT_MOV_F32 and can be
 combined (or'ed) with SLJIT_MEM_* flags
@@ -841,13 +1062,7 @@ mem must be a memory operand
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
-
-**Call shape [`sljit_emit_fmem_update`](../code.lm2#L1275):**
-
-```lm2
-code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
-```
+</details>
 
 **C implementation — source variants:** [sljitLir.c:3760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3760) · [sljitNativeARM_64.c:2909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2909) · [sljitNativePPC_common.c:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3271)
 
@@ -858,6 +1073,8 @@ Source: [sljitLir.h:2120](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_83b455229edfb9da"></a>
 ## `sljit_emit_fop1`
+
+Flags: - (may destroy flags)
 
 ### Arguments
 
@@ -876,8 +1093,6 @@ Source: [sljitLir.h:2120](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )
 ```
 
-Flags: - (may destroy flags)
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_fop1`](../code.lm2#L1534):**
@@ -886,7 +1101,21 @@ Flags: - (may destroy flags)
 code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2548) · [sljitNativeARM_32.c:2919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2919) · [sljitNativeARM_64.c:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2195) · [sljitNativeARM_T2_32.c:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2488) · [sljitNativeLOONGARCH_64.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2527) · [sljitNativeMIPS_common.c:3234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3234) · [sljitNativePPC_common.c:2369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2369) · [sljitNativeRISCV_common.c:3218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3218) · [sljitNativeS390X.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3466) · [sljitNativeX86_common.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3384)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2548)
+- [sljitNativeARM_32.c:2919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2919)
+- [sljitNativeARM_64.c:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2195)
+- [sljitNativeARM_T2_32.c:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2488)
+- [sljitNativeLOONGARCH_64.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2527)
+- [sljitNativeMIPS_common.c:3234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3234)
+- [sljitNativePPC_common.c:2369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2369)
+- [sljitNativeRISCV_common.c:3218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3218)
+- [sljitNativeS390X.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3466)
+- [sljitNativeX86_common.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3384)
+
+</details>
 
 Source: [sljitLir.h:1578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1578) · [sljitLir.h:1582](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1582)
 
@@ -895,6 +1124,8 @@ Source: [sljitLir.h:1578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_b340ec0317bbb8ec"></a>
 ## `sljit_emit_fop2`
+
+Flags: - (may destroy flags)
 
 ### Arguments
 
@@ -915,8 +1146,6 @@ Source: [sljitLir.h:1578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
 ```
 
-Flags: - (may destroy flags)
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_fop2`](../code.lm2#L1656):**
@@ -925,7 +1154,21 @@ Flags: - (may destroy flags)
 code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2595) · [sljitNativeARM_32.c:2966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2966) · [sljitNativeARM_64.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2240) · [sljitNativeARM_T2_32.c:2535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2535) · [sljitNativeLOONGARCH_64.c:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2577) · [sljitNativeMIPS_common.c:3284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3284) · [sljitNativePPC_common.c:2419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2419) · [sljitNativeRISCV_common.c:3268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3268) · [sljitNativeS390X.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3522) · [sljitNativeX86_common.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3466)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2595)
+- [sljitNativeARM_32.c:2966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2966)
+- [sljitNativeARM_64.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2240)
+- [sljitNativeARM_T2_32.c:2535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2535)
+- [sljitNativeLOONGARCH_64.c:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2577)
+- [sljitNativeMIPS_common.c:3284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3284)
+- [sljitNativePPC_common.c:2419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2419)
+- [sljitNativeRISCV_common.c:3268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3268)
+- [sljitNativeS390X.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3522)
+- [sljitNativeX86_common.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3466)
+
+</details>
 
 Source: [sljitLir.h:1598](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1598) · [sljitLir.h:1602](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1602)
 
@@ -934,6 +1177,8 @@ Source: [sljitLir.h:1598](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_b9f62ba062960d38"></a>
 ## `sljit_emit_fop2r`
+
+Similar to sljit_emit_fop2, except the destination is always a register.
 
 ### Arguments
 
@@ -953,8 +1198,6 @@ Source: [sljitLir.h:1598](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
 ```
 
-Similar to sljit_emit_fop2, except the destination is always a register.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_fop2r`](../code.lm2#L1064):**
@@ -973,6 +1216,8 @@ Source: [sljitLir.h:1614](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_731e65a0d6314bfa"></a>
 ## `sljit_emit_fselect`
 
+Emit a conditional floating point select instruction which moves src1 to dst_reg, if the conditional flag is set, or src2_reg to dst_reg otherwise. The conditional flag should be set before executing the select instruction.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -990,7 +1235,16 @@ Source: [sljitLir.h:1614](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fselect ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_freg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_freg )
 ```
 
-Emit a conditional floating point select instruction which moves src1 to dst_reg, if the conditional flag is set, or src2_reg to dst_reg otherwise. The conditional flag should be set before executing the select instruction.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_fselect`](../code.lm2#L1393):**
+
+```lm2
+code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 type must be between SLJIT_EQUAL and SLJIT_ORDERED_LESS_EQUAL
 type can be combined (or'ed) with SLJIT_32 to move 32 bit
@@ -1003,15 +1257,23 @@ might be loaded even if the condition is false.
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_fselect`](../code.lm2#L1393):**
+<details>
+<summary>C implementation — source variants (10)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
-```
+- [sljitNativeALPHA_64.c:3141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3141)
+- [sljitNativeARM_32.c:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3813)
+- [sljitNativeARM_64.c:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2762)
+- [sljitNativeARM_T2_32.c:3394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3394)
+- [sljitNativeLOONGARCH_64.c:3245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3245)
+- [sljitNativeMIPS_common.c:4052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4052)
+- [sljitNativePPC_common.c:3056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3056)
+- [sljitNativeRISCV_common.c:4043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4043)
+- [sljitNativeS390X.c:4042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4042)
+- [sljitNativeX86_common.c:3864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3864)
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:3141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3141) · [sljitNativeARM_32.c:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3813) · [sljitNativeARM_64.c:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2762) · [sljitNativeARM_T2_32.c:3394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3394) · [sljitNativeLOONGARCH_64.c:3245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3245) · [sljitNativeMIPS_common.c:4052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4052) · [sljitNativePPC_common.c:3056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3056) · [sljitNativeRISCV_common.c:4043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4043) · [sljitNativeS390X.c:4042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4042) · [sljitNativeX86_common.c:3864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3864)
+</details>
 
 Source: [sljitLir.h:2000](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2000) · [sljitLir.h:2015](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2015)
 
@@ -1020,6 +1282,8 @@ Source: [sljitLir.h:2000](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_a9ad0efac3ae5827"></a>
 ## `sljit_emit_fset32`
+
+Sets a floating point register to an immediate value.
 
 ### Arguments
 
@@ -1035,8 +1299,6 @@ Source: [sljitLir.h:2000](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset32 ( struct sljit_compiler * compiler , sljit_s32 freg , sljit_f32 value )
 ```
 
-Sets a floating point register to an immediate value.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_fset32`](../code.lm2#L974):**
@@ -1045,7 +1307,22 @@ Sets a floating point register to an immediate value.
 code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2667) · [sljitNativeARM_32.c:3021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3021) · [sljitNativeARM_64.c:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2289) · [sljitNativeARM_T2_32.c:2586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2586) · [sljitNativeLOONGARCH_64.c:2676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2676) · [sljitNativeMIPS_common.c:3360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3360) · [sljitNativePPC_common.c:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2482) · [sljitNativeRISCV_common.c:3348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3348) · [sljitNativeS390X.c:3616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3616) · [sljitNativeX86_32.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1507) · [sljitNativeX86_64.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1336)
+<details>
+<summary>C implementation — source variants (11)</summary>
+
+- [sljitNativeALPHA_64.c:2667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2667)
+- [sljitNativeARM_32.c:3021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3021)
+- [sljitNativeARM_64.c:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2289)
+- [sljitNativeARM_T2_32.c:2586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2586)
+- [sljitNativeLOONGARCH_64.c:2676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2676)
+- [sljitNativeMIPS_common.c:3360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3360)
+- [sljitNativePPC_common.c:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2482)
+- [sljitNativeRISCV_common.c:3348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3348)
+- [sljitNativeS390X.c:3616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3616)
+- [sljitNativeX86_32.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1507)
+- [sljitNativeX86_64.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1336)
+
+</details>
 
 Source: [sljitLir.h:1620](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1620) · [sljitLir.h:1622](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1622)
 
@@ -1077,7 +1354,25 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset64 ( struct sljit_compiler * c
 code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2687) · [sljitNativeARM_32.c:3053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3053) · [sljitNativeARM_64.c:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2317) · [sljitNativeARM_T2_32.c:2618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2618) · [sljitNativeLOONGARCH_64.c:2696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2696) · [sljitNativeMIPS_32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-88) · [sljitNativeMIPS_64.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-148) · [sljitNativePPC_32.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_32.c&lang=en#line-407) · [sljitNativePPC_64.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_64.c&lang=en#line-671) · [sljitNativeRISCV_32.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_32.c&lang=en#line-56) · [sljitNativeRISCV_64.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_64.c&lang=en#line-201) · [sljitNativeS390X.c:3633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3633) · [sljitNativeX86_32.c:1542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1542) · [sljitNativeX86_64.c:1357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1357)
+<details>
+<summary>C implementation — source variants (14)</summary>
+
+- [sljitNativeALPHA_64.c:2687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2687)
+- [sljitNativeARM_32.c:3053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3053)
+- [sljitNativeARM_64.c:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2317)
+- [sljitNativeARM_T2_32.c:2618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2618)
+- [sljitNativeLOONGARCH_64.c:2696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2696)
+- [sljitNativeMIPS_32.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-88)
+- [sljitNativeMIPS_64.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-148)
+- [sljitNativePPC_32.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_32.c&lang=en#line-407)
+- [sljitNativePPC_64.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_64.c&lang=en#line-671)
+- [sljitNativeRISCV_32.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_32.c&lang=en#line-56)
+- [sljitNativeRISCV_64.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_64.c&lang=en#line-201)
+- [sljitNativeS390X.c:3633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3633)
+- [sljitNativeX86_32.c:1542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1542)
+- [sljitNativeX86_64.c:1357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1357)
+
+</details>
 
 Source: [sljitLir.h:1624](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1624)
 
@@ -1086,6 +1381,8 @@ Source: [sljitLir.h:1624](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_49bae83f20a9a67e"></a>
 ## `sljit_emit_icall`
+
+Emit a C compiler (ABI) compatible function call. Direct form: set src to SLJIT_IMM() and srcw to the address Indirect form: any other valid addressing mode type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be combined (or'ed) with SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
 
 ### Arguments
 
@@ -1103,10 +1400,6 @@ Source: [sljitLir.h:1624](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_icall ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 arg_types , sljit_s32 src , sljit_sw srcw )
 ```
 
-Emit a C compiler (ABI) compatible function call. Direct form: set src to SLJIT_IMM() and srcw to the address Indirect form: any other valid addressing mode type must be SLJIT_CALL or SLJIT_CALL_REG_ARG type can be combined (or'ed) with SLJIT_CALL_RETURN arg_types can be specified by SLJIT_ARGSx (SLJIT_ARG_RETURN / SLJIT_ARG_VALUE) macros
-
-Flags: destroy all flags.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_icall`](../code.lm2#L1247):**
@@ -1115,7 +1408,30 @@ Flags: destroy all flags.
 code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2953) · [sljitNativeARM_32.c:3603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3603) · [sljitNativeARM_64.c:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2634) · [sljitNativeARM_T2_32.c:3145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3145) · [sljitNativeLOONGARCH_64.c:3037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3037) · [sljitNativeMIPS_32.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-394) · [sljitNativeMIPS_64.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-330) · [sljitNativePPC_common.c:2767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2767) · [sljitNativeRISCV_common.c:3725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3725) · [sljitNativeS390X.c:3825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3825) · [sljitNativeX86_32.c:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1089) · [sljitNativeX86_64.c:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-917)
+<details>
+<summary>Details from the library documentation</summary>
+
+Flags: destroy all flags.
+
+</details>
+
+<details>
+<summary>C implementation — source variants (12)</summary>
+
+- [sljitNativeALPHA_64.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2953)
+- [sljitNativeARM_32.c:3603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3603)
+- [sljitNativeARM_64.c:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2634)
+- [sljitNativeARM_T2_32.c:3145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3145)
+- [sljitNativeLOONGARCH_64.c:3037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3037)
+- [sljitNativeMIPS_32.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-394)
+- [sljitNativeMIPS_64.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-330)
+- [sljitNativePPC_common.c:2767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2767)
+- [sljitNativeRISCV_common.c:3725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3725)
+- [sljitNativeS390X.c:3825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3825)
+- [sljitNativeX86_32.c:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1089)
+- [sljitNativeX86_64.c:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-917)
+
+</details>
 
 Source: [sljitLir.h:1929](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1929) · [sljitLir.h:1937](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1937)
 
@@ -1124,6 +1440,8 @@ Source: [sljitLir.h:1929](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_749a507ea3af7d07"></a>
 ## `sljit_emit_ijump`
+
+Emit an indirect jump or fast call. Direct form: set src to SLJIT_IMM() and srcw to the address Indirect form: any other valid addressing mode type must be between SLJIT_JUMP and SLJIT_FAST_CALL
 
 ### Arguments
 
@@ -1140,10 +1458,6 @@ Source: [sljitLir.h:1929](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_ijump ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 src , sljit_sw srcw )
 ```
 
-Emit an indirect jump or fast call. Direct form: set src to SLJIT_IMM() and srcw to the address Indirect form: any other valid addressing mode type must be between SLJIT_JUMP and SLJIT_FAST_CALL
-
-Flags: does not modify flags.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_ijump`](../code.lm2#L1492):**
@@ -1152,7 +1466,28 @@ Flags: does not modify flags.
 code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2922) · [sljitNativeARM_32.c:3559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3559) · [sljitNativeARM_64.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2606) · [sljitNativeARM_T2_32.c:3112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3112) · [sljitNativeLOONGARCH_64.c:3006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3006) · [sljitNativeMIPS_common.c:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3750) · [sljitNativePPC_common.c:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2719) · [sljitNativeRISCV_common.c:3691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3691) · [sljitNativeS390X.c:3791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3791) · [sljitNativeX86_common.c:3689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3689)
+<details>
+<summary>Details from the library documentation</summary>
+
+Flags: does not modify flags.
+
+</details>
+
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2922)
+- [sljitNativeARM_32.c:3559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3559)
+- [sljitNativeARM_64.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2606)
+- [sljitNativeARM_T2_32.c:3112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3112)
+- [sljitNativeLOONGARCH_64.c:3006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3006)
+- [sljitNativeMIPS_common.c:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3750)
+- [sljitNativePPC_common.c:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2719)
+- [sljitNativeRISCV_common.c:3691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3691)
+- [sljitNativeS390X.c:3791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3791)
+- [sljitNativeX86_common.c:3689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3689)
+
+</details>
 
 Source: [sljitLir.h:1921](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1921) · [sljitLir.h:1927](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1927)
 
@@ -1161,6 +1496,8 @@ Source: [sljitLir.h:1921](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_13cfe4257a58a99d"></a>
 ## `sljit_emit_jump`
+
+Emit a jump instruction. The destination is not set, only the type of the jump. type must be between SLJIT_JUMP and SLJIT_FAST_CALL type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP
 
 ### Arguments
 
@@ -1175,10 +1512,6 @@ Source: [sljitLir.h:1921](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_jump ( struct sljit_compiler * compiler , sljit_s32 type )
 ```
 
-Emit a jump instruction. The destination is not set, only the type of the jump. type must be between SLJIT_JUMP and SLJIT_FAST_CALL type can be combined (or'ed) with SLJIT_REWRITABLE_JUMP
-
-Flags: does not modify flags.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
 **Call shape [`sljit_emit_jump`](../code.lm2#L908):**
@@ -1187,7 +1520,28 @@ Flags: does not modify flags.
 code\jit\sljit\sljit_emit_jump(input_compiler input_type)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2844) · [sljitNativeARM_32.c:3284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3284) · [sljitNativeARM_64.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2527) · [sljitNativeARM_T2_32.c:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2844) · [sljitNativeLOONGARCH_64.c:2856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2856) · [sljitNativeMIPS_common.c:3495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3495) · [sljitNativePPC_common.c:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2661) · [sljitNativeRISCV_common.c:3513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3513) · [sljitNativeS390X.c:3751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3751) · [sljitNativeX86_common.c:3666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3666)
+<details>
+<summary>Details from the library documentation</summary>
+
+Flags: does not modify flags.
+
+</details>
+
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2844)
+- [sljitNativeARM_32.c:3284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3284)
+- [sljitNativeARM_64.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2527)
+- [sljitNativeARM_T2_32.c:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2844)
+- [sljitNativeLOONGARCH_64.c:2856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2856)
+- [sljitNativeMIPS_common.c:3495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3495)
+- [sljitNativePPC_common.c:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2661)
+- [sljitNativeRISCV_common.c:3513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3513)
+- [sljitNativeS390X.c:3751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3751)
+- [sljitNativeX86_common.c:3666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3666)
+
+</details>
 
 Source: [sljitLir.h:1851](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1851) · [sljitLir.h:1856](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1856)
 
@@ -1196,6 +1550,8 @@ Source: [sljitLir.h:1851](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_d88ccb833f6ff19b"></a>
 ## `sljit_emit_label`
+
+Emits a label which can be the target of jump / mov_addr instructions.
 
 ### Arguments
 
@@ -1208,8 +1564,6 @@ Source: [sljitLir.h:1851](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_label ( struct sljit_compiler * compiler )
 ```
-
-Emits a label which can be the target of jump / mov_addr instructions.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_label *`.
 
@@ -1231,7 +1585,21 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2723) · [sljitNativeARM_32.c:3209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3209) · [sljitNativeARM_64.c:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2457) · [sljitNativeARM_T2_32.c:2774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2774) · [sljitNativeLOONGARCH_64.c:2735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2735) · [sljitNativeMIPS_common.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3384) · [sljitNativePPC_common.c:2506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2506) · [sljitNativeRISCV_common.c:3372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3372) · [sljitNativeS390X.c:3681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3681) · [sljitNativeX86_common.c:3568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3568)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2723)
+- [sljitNativeARM_32.c:3209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3209)
+- [sljitNativeARM_64.c:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2457)
+- [sljitNativeARM_T2_32.c:2774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2774)
+- [sljitNativeLOONGARCH_64.c:2735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2735)
+- [sljitNativeMIPS_common.c:3384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3384)
+- [sljitNativePPC_common.c:2506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2506)
+- [sljitNativeRISCV_common.c:3372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3372)
+- [sljitNativeS390X.c:3681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3681)
+- [sljitNativeX86_common.c:3568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3568)
+
+</details>
 
 Source: [sljitLir.h:1667](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1667) · [sljitLir.h:1669](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1669)
 
@@ -1240,6 +1608,8 @@ Source: [sljitLir.h:1667](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_ddc85f4a8ee2b31e"></a>
 ## `sljit_emit_mem`
+
+The sljit_emit_mem emits instructions for various memory operations:
 
 ### Arguments
 
@@ -1257,7 +1627,16 @@ Source: [sljitLir.h:1667](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )
 ```
 
-The sljit_emit_mem emits instructions for various memory operations:
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_mem`](../code.lm2#L1293):**
+
+```lm2
+code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 When SLJIT_MEM_UNALIGNED / SLJIT_MEM_ALIGNED_16 /
 SLJIT_MEM_ALIGNED_32 is set in type argument:
@@ -1286,15 +1665,24 @@ mem must be a memory operand
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_mem`](../code.lm2#L1293):**
+<details>
+<summary>C implementation — source variants (11)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
-```
+- [sljitNativeALPHA_64.c:3307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3307)
+- [sljitNativeARM_32.c:3909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3909)
+- [sljitNativeARM_64.c:2784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2784)
+- [sljitNativeARM_T2_32.c:3424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3424)
+- [sljitNativeLOONGARCH_64.c:3281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3281)
+- [sljitNativeMIPS_common.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4177)
+- [sljitNativePPC_common.c:3110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3110)
+- [sljitNativeRISCV_common.c:4087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4087)
+- [sljitNativeS390X.c:4085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4085)
+- [sljitNativeX86_32.c:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1333)
+- [sljitNativeX86_64.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1082)
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:3307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3307) · [sljitNativeARM_32.c:3909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3909) · [sljitNativeARM_64.c:2784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2784) · [sljitNativeARM_T2_32.c:3424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3424) · [sljitNativeLOONGARCH_64.c:3281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3281) · [sljitNativeMIPS_common.c:4177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4177) · [sljitNativePPC_common.c:3110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3110) · [sljitNativeRISCV_common.c:4087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4087) · [sljitNativeS390X.c:4085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4085) · [sljitNativeX86_32.c:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1333) · [sljitNativeX86_64.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1082)
+</details>
 
 Source: [sljitLir.h:2051](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2051) · [sljitLir.h:2079](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2079)
 
@@ -1303,6 +1691,8 @@ Source: [sljitLir.h:2051](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_e53b20a91e5cd4b5"></a>
 ## `sljit_emit_mem_update`
+
+Emit a single memory load or store with update instruction. When the requested instruction form is not supported by the CPU, it returns with SLJIT_ERR_UNSUPPORTED instead of emulating the instruction. This allows specializing tight loops based on the supported instruction forms (see SLJIT_MEM_SUPP flag). Absolute address (SLJIT_MEM0) forms are never supported and the base (first) register specified by the mem argument must not be SLJIT_SP and must also be different from the register specified by the reg argument.
 
 ### Arguments
 
@@ -1320,15 +1710,6 @@ Source: [sljitLir.h:2051](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem_update ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 reg , sljit_s32 mem , sljit_sw memw )
 ```
 
-Emit a single memory load or store with update instruction. When the requested instruction form is not supported by the CPU, it returns with SLJIT_ERR_UNSUPPORTED instead of emulating the instruction. This allows specializing tight loops based on the supported instruction forms (see SLJIT_MEM_SUPP flag). Absolute address (SLJIT_MEM0) forms are never supported and the base (first) register specified by the mem argument must not be SLJIT_SP and must also be different from the register specified by the reg argument.
-
-type must be between SLJIT_MOV and SLJIT_MOV_P and can be
-combined (or'ed) with SLJIT_MEM_* flags
-reg is the source or destination register of the operation
-mem must be a memory operand
-
-Flags: - (does not modify flags)
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_mem_update`](../code.lm2#L1305):**
@@ -1337,7 +1718,28 @@ Flags: - (does not modify flags)
 code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
 ```
 
-**C implementation — source variants:** [sljitLir.c:3725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3725) · [sljitNativeARM_32.c:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3940) · [sljitNativeARM_64.c:2855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2855) · [sljitNativeARM_T2_32.c:3599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3599) · [sljitNativePPC_common.c:3175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3175)
+<details>
+<summary>Details from the library documentation</summary>
+
+type must be between SLJIT_MOV and SLJIT_MOV_P and can be
+combined (or'ed) with SLJIT_MEM_* flags
+reg is the source or destination register of the operation
+mem must be a memory operand
+
+Flags: - (does not modify flags)
+
+</details>
+
+<details>
+<summary>C implementation — source variants (5)</summary>
+
+- [sljitLir.c:3725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3725)
+- [sljitNativeARM_32.c:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3940)
+- [sljitNativeARM_64.c:2855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2855)
+- [sljitNativeARM_T2_32.c:3599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3599)
+- [sljitNativePPC_common.c:3175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3175)
+
+</details>
 
 Source: [sljitLir.h:2083](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2083) · [sljitLir.h:2100](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2100)
 
@@ -1346,6 +1748,8 @@ Source: [sljitLir.h:2083](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_3d0c4359f8810532"></a>
 ## `sljit_emit_op0`
+
+Flags: - (may destroy flags) Skip stack frames before return when Intel Control-flow Enforcement Technology (CET) is enabled. No instructions are emitted for other architectures.
 
 ### Arguments
 
@@ -1359,8 +1763,6 @@ Source: [sljitLir.h:2083](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op0 ( struct sljit_compiler * compiler , sljit_s32 op )
 ```
-
-Flags: - (may destroy flags) Skip stack frames before return when Intel Control-flow Enforcement Technology (CET) is enabled. No instructions are emitted for other architectures.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
@@ -1386,7 +1788,21 @@ ReadSljitEmitOp0:
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another method of the same input type can receive.
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:1912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-1912) · [sljitNativeARM_32.c:2376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2376) · [sljitNativeARM_64.c:1607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1607) · [sljitNativeARM_T2_32.c:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1894) · [sljitNativeLOONGARCH_64.c:1910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1910) · [sljitNativeMIPS_common.c:2447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2447) · [sljitNativePPC_common.c:1413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1413) · [sljitNativeRISCV_common.c:2596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2596) · [sljitNativeS390X.c:1918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1918) · [sljitNativeX86_common.c:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-1420)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:1912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-1912)
+- [sljitNativeARM_32.c:2376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2376)
+- [sljitNativeARM_64.c:1607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1607)
+- [sljitNativeARM_T2_32.c:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1894)
+- [sljitNativeLOONGARCH_64.c:1910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1910)
+- [sljitNativeMIPS_common.c:2447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2447)
+- [sljitNativePPC_common.c:1413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1413)
+- [sljitNativeRISCV_common.c:2596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2596)
+- [sljitNativeS390X.c:1918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1918)
+- [sljitNativeX86_common.c:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-1420)
+
+</details>
 
 Source: [sljitLir.h:1224](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1224) · [sljitLir.h:1230](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1230)
 
@@ -1395,6 +1811,8 @@ Source: [sljitLir.h:1224](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_e9f435b919df9c97"></a>
 ## `sljit_emit_op1`
+
+The following unary operations are supported by using sljit_emit_op2: - binary not: SLJIT_XOR with immedate -1 as src1 or src2 - negate: SLJIT_SUB with immedate 0 as src1
 
 ### Arguments
 
@@ -1413,10 +1831,6 @@ Source: [sljitLir.h:1224](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op1 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src , sljit_sw srcw )
 ```
 
-The following unary operations are supported by using sljit_emit_op2: - binary not: SLJIT_XOR with immedate -1 as src1 or src2 - negate: SLJIT_SUB with immedate 0 as src1 Note: these operations are optimized by the compiler if the target CPU has specialized instruction forms for them.
-
-LEVAL will be defined later with different parameters as needed
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_op1`](../code.lm2#L1547):**
@@ -1425,7 +1839,32 @@ LEVAL will be defined later with different parameters as needed
 code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:1953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-1953) · [sljitNativeARM_32.c:2458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2458) · [sljitNativeARM_64.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1644) · [sljitNativeARM_T2_32.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1990) · [sljitNativeLOONGARCH_64.c:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1951) · [sljitNativeMIPS_common.c:2595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2595) · [sljitNativePPC_common.c:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1622) · [sljitNativeRISCV_common.c:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2646) · [sljitNativeS390X.c:2121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2121) · [sljitNativeX86_common.c:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-1899)
+<details>
+<summary>Details from the library documentation</summary>
+
+The following unary operations are supported by using sljit_emit_op2: - binary not: SLJIT_XOR with immedate -1 as src1 or src2 - negate: SLJIT_SUB with immedate 0 as src1
+
+Note: these operations are optimized by the compiler if the target CPU has specialized instruction forms for them.
+
+LEVAL will be defined later with different parameters as needed
+
+</details>
+
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:1953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-1953)
+- [sljitNativeARM_32.c:2458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2458)
+- [sljitNativeARM_64.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1644)
+- [sljitNativeARM_T2_32.c:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1990)
+- [sljitNativeLOONGARCH_64.c:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1951)
+- [sljitNativeMIPS_common.c:2595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2595)
+- [sljitNativePPC_common.c:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1622)
+- [sljitNativeRISCV_common.c:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2646)
+- [sljitNativeS390X.c:2121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2121)
+- [sljitNativeX86_common.c:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-1899)
+
+</details>
 
 Source: [sljitNativeS390X.c:2118](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitNativeS390X.c#L2118) · [sljitLir.h:1313](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1313) · [sljitLir.h:1319](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1319)
 
@@ -1434,6 +1873,8 @@ Source: [sljitNativeS390X.c:2118](https://github.com/zherczeg/sljit/blob/23d64b7
 
 <a id="method-capi_cee8276803d6605e"></a>
 ## `sljit_emit_op2`
+
+Flags: - (may destroy flags) Let bit_length be the length of the rotate operation: 32 or 64. The second operand is always masked by (bit_length - 1).
 
 ### Arguments
 
@@ -1454,8 +1895,6 @@ Source: [sljitNativeS390X.c:2118](https://github.com/zherczeg/sljit/blob/23d64b7
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2 ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
 ```
 
-Flags: - (may destroy flags) Let bit_length be the length of the rotate operation: 32 or 64. The second operand is always masked by (bit_length - 1).
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_op2`](../code.lm2#L1670):**
@@ -1464,7 +1903,21 @@ Flags: - (may destroy flags) Let bit_length be the length of the rotate operatio
 code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2009) · [sljitNativeARM_32.c:2502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2502) · [sljitNativeARM_64.c:1751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1751) · [sljitNativeARM_T2_32.c:2075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2075) · [sljitNativeLOONGARCH_64.c:2008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2008) · [sljitNativeMIPS_common.c:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2660) · [sljitNativePPC_common.c:1765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1765) · [sljitNativeRISCV_common.c:2712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2712) · [sljitNativeS390X.c:2929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2929) · [sljitNativeX86_common.c:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-2691)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2009)
+- [sljitNativeARM_32.c:2502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2502)
+- [sljitNativeARM_64.c:1751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1751)
+- [sljitNativeARM_T2_32.c:2075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2075)
+- [sljitNativeLOONGARCH_64.c:2008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2008)
+- [sljitNativeMIPS_common.c:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2660)
+- [sljitNativePPC_common.c:1765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1765)
+- [sljitNativeRISCV_common.c:2712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2712)
+- [sljitNativeS390X.c:2929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2929)
+- [sljitNativeX86_common.c:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-2691)
+
+</details>
 
 Source: [sljitLir.h:1394](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1394) · [sljitLir.h:1400](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1400)
 
@@ -1473,6 +1926,8 @@ Source: [sljitLir.h:1394](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_cd75c21c3dc411b2"></a>
 ## `sljit_emit_op2_shift`
+
+Emits an addition operation, where the second argument is shifted by a value.
 
 ### Arguments
 
@@ -1494,12 +1949,6 @@ Source: [sljitLir.h:1394](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2_shift ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w , sljit_sw shift_arg )
 ```
 
-Emits an addition operation, where the second argument is shifted by a value.
-
-op must be SLJIT_ADD | SLJIT_SHL_IMM, where the immedate value is stored in shift_arg
-
-Flags: - (may destroy flags)
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_op2_shift`](../code.lm2#L1631):**
@@ -1508,7 +1957,30 @@ Flags: - (may destroy flags)
 code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2195) · [sljitNativeARM_32.c:2636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2636) · [sljitNativeARM_64.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1900) · [sljitNativeARM_T2_32.c:2203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2203) · [sljitNativeLOONGARCH_64.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2177) · [sljitNativeMIPS_common.c:2848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2848) · [sljitNativePPC_common.c:2128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2128) · [sljitNativeRISCV_common.c:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2899) · [sljitNativeS390X.c:3148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3148) · [sljitNativeX86_common.c:3031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3031)
+<details>
+<summary>Details from the library documentation</summary>
+
+op must be SLJIT_ADD | SLJIT_SHL_IMM, where the immedate value is stored in shift_arg
+
+Flags: - (may destroy flags)
+
+</details>
+
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2195)
+- [sljitNativeARM_32.c:2636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2636)
+- [sljitNativeARM_64.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1900)
+- [sljitNativeARM_T2_32.c:2203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2203)
+- [sljitNativeLOONGARCH_64.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2177)
+- [sljitNativeMIPS_common.c:2848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2848)
+- [sljitNativePPC_common.c:2128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2128)
+- [sljitNativeRISCV_common.c:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2899)
+- [sljitNativeS390X.c:3148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3148)
+- [sljitNativeX86_common.c:3031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3031)
+
+</details>
 
 Source: [sljitLir.h:1477](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1477) · [sljitLir.h:1482](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1482)
 
@@ -1517,6 +1989,8 @@ Source: [sljitLir.h:1477](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_6544ad6fbf9e7e21"></a>
 ## `sljit_emit_op2cmpz`
+
+Perform an integer arithmetic operation, then its result is compared to zero. In most architectures it is implemented as an sljit_emit_op2 followed by an sljit_emit_jump. However, some architectures (e.g: RISCV) may optimize the generated code further. It is suggested to use this operation form when appropriate (e.g. for loops with counters).
 
 ### Arguments
 
@@ -1537,7 +2011,16 @@ Source: [sljitLir.h:1477](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op2cmpz ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
 ```
 
-Perform an integer arithmetic operation, then its result is compared to zero. In most architectures it is implemented as an sljit_emit_op2 followed by an sljit_emit_jump. However, some architectures (e.g: RISCV) may optimize the generated code further. It is suggested to use this operation form when appropriate (e.g. for loops with counters).
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
+
+**Call shape [`sljit_emit_op2cmpz`](../code.lm2#L1697):**
+
+```lm2
+code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 op must be an sljit_emit_op2 operation where zero flag can be set,
 op can be combined with SLJIT_SET_* status flag setters except
@@ -1548,13 +2031,7 @@ SLJIT_JUMP_IF_ZERO or SLJIT_JUMP_IF_NON_ZERO is specified.
 Flags: sets the variable flag depending on op argument, the
 zero flag is undefined.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
-
-**Call shape [`sljit_emit_op2cmpz`](../code.lm2#L1697):**
-
-```lm2
-code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
-```
+</details>
 
 **C implementation — source variants:** [sljitLir.c:3683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3683) · [sljitLir.c:3700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3700)
 
@@ -1565,6 +2042,8 @@ Source: [sljitLir.h:1897](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_e65778ab4885b559"></a>
 ## `sljit_emit_op2r`
+
+Similar to sljit_emit_fop2, except the destination is always a register.
 
 ### Arguments
 
@@ -1584,8 +2063,6 @@ Source: [sljitLir.h:1897](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2r ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
 ```
 
-Similar to sljit_emit_fop2, except the destination is always a register.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_op2r`](../code.lm2#L1086):**
@@ -1594,7 +2071,21 @@ Similar to sljit_emit_fop2, except the destination is always a register.
 code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2082) · [sljitNativeARM_32.c:2569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2569) · [sljitNativeARM_64.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1814) · [sljitNativeARM_T2_32.c:2129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2129) · [sljitNativeLOONGARCH_64.c:2083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2083) · [sljitNativeMIPS_common.c:2750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2750) · [sljitNativePPC_common.c:2022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2022) · [sljitNativeRISCV_common.c:2792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2792) · [sljitNativeS390X.c:3012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3012) · [sljitNativeX86_common.c:2808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-2808)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2082)
+- [sljitNativeARM_32.c:2569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2569)
+- [sljitNativeARM_64.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1814)
+- [sljitNativeARM_T2_32.c:2129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2129)
+- [sljitNativeLOONGARCH_64.c:2083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2083)
+- [sljitNativeMIPS_common.c:2750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2750)
+- [sljitNativePPC_common.c:2022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2022)
+- [sljitNativeRISCV_common.c:2792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2792)
+- [sljitNativeS390X.c:3012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3012)
+- [sljitNativeX86_common.c:2808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-2808)
+
+</details>
 
 Source: [sljitLir.h:1419](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1419) · [sljitLir.h:1420](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1420)
 
@@ -1603,6 +2094,8 @@ Source: [sljitLir.h:1419](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_7c9af844d1b221d1"></a>
 ## `sljit_emit_op2u`
+
+The sljit_emit_op2u function is the same as sljit_emit_op2 except the result is discarded.
 
 ### Arguments
 
@@ -1621,8 +2114,6 @@ Source: [sljitLir.h:1419](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2u ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2 , sljit_sw src2w )
 ```
 
-The sljit_emit_op2u function is the same as sljit_emit_op2 except the result is discarded.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_op2u`](../code.lm2#L1567):**
@@ -1631,7 +2122,21 @@ The sljit_emit_op2u function is the same as sljit_emit_op2 except the result is 
 code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2071) · [sljitNativeARM_32.c:2558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2558) · [sljitNativeARM_64.c:1803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1803) · [sljitNativeARM_T2_32.c:2118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2118) · [sljitNativeLOONGARCH_64.c:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2072) · [sljitNativeMIPS_common.c:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2733) · [sljitNativePPC_common.c:2007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2007) · [sljitNativeRISCV_common.c:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2781) · [sljitNativeS390X.c:2999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2999) · [sljitNativeX86_common.c:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-2779)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2071)
+- [sljitNativeARM_32.c:2558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2558)
+- [sljitNativeARM_64.c:1803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1803)
+- [sljitNativeARM_T2_32.c:2118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2118)
+- [sljitNativeLOONGARCH_64.c:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2072)
+- [sljitNativeMIPS_common.c:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2733)
+- [sljitNativePPC_common.c:2007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2007)
+- [sljitNativeRISCV_common.c:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2781)
+- [sljitNativeS390X.c:2999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-2999)
+- [sljitNativeX86_common.c:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-2779)
+
+</details>
 
 Source: [sljitLir.h:1405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1405) · [sljitLir.h:1408](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1408)
 
@@ -1640,6 +2145,8 @@ Source: [sljitLir.h:1405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_b5375daf8329889f"></a>
 ## `sljit_emit_op_addr`
+
+Store the value of a label (see: sljit_set_label / sljit_set_target) Flags: - (does not modify flags)
 
 ### Arguments
 
@@ -1656,8 +2163,6 @@ Source: [sljitLir.h:1405](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op_addr ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )
 ```
 
-Store the value of a label (see: sljit_set_label / sljit_set_target) Flags: - (does not modify flags)
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump *`.
 
 **Call shape [`sljit_emit_op_addr`](../code.lm2#L1449):**
@@ -1666,7 +2171,21 @@ Store the value of a label (see: sljit_set_label / sljit_set_target) Flags: - (d
 code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:3577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3577) · [sljitNativeARM_32.c:4883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4883) · [sljitNativeARM_64.c:3761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3761) · [sljitNativeARM_T2_32.c:4550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4550) · [sljitNativeLOONGARCH_64.c:4046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-4046) · [sljitNativeMIPS_common.c:4560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4560) · [sljitNativePPC_common.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3432) · [sljitNativeRISCV_common.c:4782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4782) · [sljitNativeS390X.c:4777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4777) · [sljitNativeX86_common.c:5342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5342)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:3577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3577)
+- [sljitNativeARM_32.c:4883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4883)
+- [sljitNativeARM_64.c:3761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3761)
+- [sljitNativeARM_T2_32.c:4550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4550)
+- [sljitNativeLOONGARCH_64.c:4046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-4046)
+- [sljitNativeMIPS_common.c:4560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4560)
+- [sljitNativePPC_common.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3432)
+- [sljitNativeRISCV_common.c:4782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4782)
+- [sljitNativeS390X.c:4777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4777)
+- [sljitNativeX86_common.c:5342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5342)
+
+</details>
 
 Source: [sljitLir.h:2463](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2463) · [sljitLir.h:2465](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2465)
 
@@ -1675,6 +2194,8 @@ Source: [sljitLir.h:2463](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_bada82f2c1c0695b"></a>
 ## `sljit_emit_op_custom`
+
+Any instruction can be inserted into the instruction stream by sljit_emit_op_custom. It has a similar purpose as inline assembly. The size parameter must match to the instruction size of the target architecture:
 
 ### Arguments
 
@@ -1690,14 +2211,6 @@ Source: [sljitLir.h:2463](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_custom ( struct sljit_compiler * compiler , void * instruction , sljit_u32 size )
 ```
 
-Any instruction can be inserted into the instruction stream by sljit_emit_op_custom. It has a similar purpose as inline assembly. The size parameter must match to the instruction size of the target architecture:
-
-x86: 0 < size <= 15, the instruction argument can be byte aligned.
-Thumb2: if size == 2, the instruction argument must be 2 byte aligned.
-if size == 4, the instruction argument must be 4 byte aligned.
-s390x: size can be 2, 4, or 6, the instruction argument can be byte aligned.
-Otherwise: size must be 4 and instruction argument must be 4 byte aligned.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_op_custom`](../code.lm2#L853):**
@@ -1706,7 +2219,32 @@ Otherwise: size must be 4 and instruction argument must be 4 byte aligned.
 code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2337) · [sljitNativeARM_32.c:2774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2774) · [sljitNativeARM_64.c:2031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2031) · [sljitNativeARM_T2_32.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2340) · [sljitNativeLOONGARCH_64.c:2312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2312) · [sljitNativeMIPS_common.c:2982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2982) · [sljitNativePPC_common.c:2269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2269) · [sljitNativeRISCV_common.c:3041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3041) · [sljitNativeS390X.c:3299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3299) · [sljitNativeX86_common.c:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3214)
+<details>
+<summary>Details from the library documentation</summary>
+
+x86: 0 < size <= 15, the instruction argument can be byte aligned.
+Thumb2: if size == 2, the instruction argument must be 2 byte aligned.
+if size == 4, the instruction argument must be 4 byte aligned.
+s390x: size can be 2, 4, or 6, the instruction argument can be byte aligned.
+Otherwise: size must be 4 and instruction argument must be 4 byte aligned.
+
+</details>
+
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2337)
+- [sljitNativeARM_32.c:2774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2774)
+- [sljitNativeARM_64.c:2031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2031)
+- [sljitNativeARM_T2_32.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2340)
+- [sljitNativeLOONGARCH_64.c:2312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2312)
+- [sljitNativeMIPS_common.c:2982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2982)
+- [sljitNativePPC_common.c:2269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2269)
+- [sljitNativeRISCV_common.c:3041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3041)
+- [sljitNativeS390X.c:3299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3299)
+- [sljitNativeX86_common.c:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3214)
+
+</details>
 
 Source: [sljitLir.h:2529](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2529) · [sljitLir.h:2540](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2540)
 
@@ -1715,6 +2253,8 @@ Source: [sljitLir.h:2529](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_505ea03dc1f47d16"></a>
 ## `sljit_emit_op_dst`
+
+Copies the return address into dst. The return address is the address where the execution continues after the called function returns (see: sljit_emit_return / sljit_emit_return_void). Flags: - (does not modify flags)
 
 ### Arguments
 
@@ -1731,8 +2271,6 @@ Source: [sljitLir.h:2529](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_dst ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw )
 ```
 
-Copies the return address into dst. The return address is the address where the execution continues after the called function returns (see: sljit_emit_return / sljit_emit_return_void). Flags: - (does not modify flags)
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_op_dst`](../code.lm2#L1433):**
@@ -1741,7 +2279,21 @@ Copies the return address into dst. The return address is the address where the 
 code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2299) · [sljitNativeARM_32.c:2715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2715) · [sljitNativeARM_64.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1989) · [sljitNativeARM_T2_32.c:2281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2281) · [sljitNativeLOONGARCH_64.c:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2268) · [sljitNativeMIPS_common.c:2936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2936) · [sljitNativePPC_common.c:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2228) · [sljitNativeRISCV_common.c:2997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2997) · [sljitNativeS390X.c:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3252) · [sljitNativeX86_common.c:3177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3177)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2299)
+- [sljitNativeARM_32.c:2715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2715)
+- [sljitNativeARM_64.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1989)
+- [sljitNativeARM_T2_32.c:2281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2281)
+- [sljitNativeLOONGARCH_64.c:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2268)
+- [sljitNativeMIPS_common.c:2936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2936)
+- [sljitNativePPC_common.c:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2228)
+- [sljitNativeRISCV_common.c:2997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2997)
+- [sljitNativeS390X.c:3252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3252)
+- [sljitNativeX86_common.c:3177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3177)
+
+</details>
 
 Source: [sljitLir.h:1532](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1532) · [sljitLir.h:1538](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1538)
 
@@ -1750,6 +2302,8 @@ Source: [sljitLir.h:1532](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_74952049f64c7b61"></a>
 ## `sljit_emit_op_flags`
+
+Perform an operation using the conditional flags as the second argument. Type must always be between SLJIT_EQUAL and SLJIT_ORDERED_LESS_EQUAL. The value represented by the type is 1, if the condition represented by type is fulfilled, and 0 otherwise.
 
 ### Arguments
 
@@ -1767,7 +2321,16 @@ Source: [sljitLir.h:1532](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_flags ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst , sljit_sw dstw , sljit_s32 type )
 ```
 
-Perform an operation using the conditional flags as the second argument. Type must always be between SLJIT_EQUAL and SLJIT_ORDERED_LESS_EQUAL. The value represented by the type is 1, if the condition represented by type is fulfilled, and 0 otherwise.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_op_flags`](../code.lm2#L1513):**
+
+```lm2
+code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 When op is SLJIT_MOV or SLJIT_MOV32:
 Set dst to the value represented by the type (0 or 1).
@@ -1777,15 +2340,23 @@ Performs the binary operation using dst as the first, and the value
 represented by type as the second argument. Result is written into dst.
 Flags: Z (may destroy flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_op_flags`](../code.lm2#L1513):**
+<details>
+<summary>C implementation — source variants (10)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
-```
+- [sljitNativeALPHA_64.c:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2983)
+- [sljitNativeARM_32.c:3692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3692)
+- [sljitNativeARM_64.c:2662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2662)
+- [sljitNativeARM_T2_32.c:3235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3235)
+- [sljitNativeLOONGARCH_64.c:3065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3065)
+- [sljitNativeMIPS_common.c:3792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3792)
+- [sljitNativePPC_common.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2801)
+- [sljitNativeRISCV_common.c:3753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3753)
+- [sljitNativeS390X.c:3858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3858)
+- [sljitNativeX86_common.c:3726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3726)
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2983) · [sljitNativeARM_32.c:3692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3692) · [sljitNativeARM_64.c:2662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2662) · [sljitNativeARM_T2_32.c:3235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3235) · [sljitNativeLOONGARCH_64.c:3065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3065) · [sljitNativeMIPS_common.c:3792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3792) · [sljitNativePPC_common.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2801) · [sljitNativeRISCV_common.c:3753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3753) · [sljitNativeS390X.c:3858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3858) · [sljitNativeX86_common.c:3726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3726)
+</details>
 
 Source: [sljitLir.h:1939](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1939) · [sljitLir.h:1951](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1951)
 
@@ -1794,6 +2365,8 @@ Source: [sljitLir.h:1939](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_b018c06c5401ee25"></a>
 ## `sljit_emit_op_src`
+
+Prefetch a value which is only used once (and can be discarded afterwards)
 
 ### Arguments
 
@@ -1810,8 +2383,6 @@ Source: [sljitLir.h:1939](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_src ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 src , sljit_sw srcw )
 ```
 
-Prefetch a value which is only used once (and can be discarded afterwards) Note: same as SLJIT_PREFETCH_L1 if the target CPU does not support this instruction form. Note: this instruction never fails, even if the memory address is invalid. Flags: - (does not modify flags)
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_op_src`](../code.lm2#L1467):**
@@ -1820,7 +2391,32 @@ Prefetch a value which is only used once (and can be discarded afterwards) Note:
 code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2245) · [sljitNativeARM_32.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2684) · [sljitNativeARM_64.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1948) · [sljitNativeARM_T2_32.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2251) · [sljitNativeLOONGARCH_64.c:2226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2226) · [sljitNativeMIPS_common.c:2903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2903) · [sljitNativePPC_common.c:2199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2199) · [sljitNativeRISCV_common.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2969) · [sljitNativeS390X.c:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3217) · [sljitNativeX86_common.c:3150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3150)
+<details>
+<summary>Details from the library documentation</summary>
+
+Prefetch a value which is only used once (and can be discarded afterwards)
+
+Note: same as SLJIT_PREFETCH_L1 if the target CPU does not support this instruction form.
+
+Note: this instruction never fails, even if the memory address is invalid. Flags: - (does not modify flags)
+
+</details>
+
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2245)
+- [sljitNativeARM_32.c:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2684)
+- [sljitNativeARM_64.c:1948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1948)
+- [sljitNativeARM_T2_32.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2251)
+- [sljitNativeLOONGARCH_64.c:2226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2226)
+- [sljitNativeMIPS_common.c:2903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2903)
+- [sljitNativePPC_common.c:2199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2199)
+- [sljitNativeRISCV_common.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2969)
+- [sljitNativeS390X.c:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3217)
+- [sljitNativeX86_common.c:3150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3150)
+
+</details>
 
 Source: [sljitLir.h:1518](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1518) · [sljitLir.h:1525](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1525)
 
@@ -1863,6 +2459,8 @@ Source: [sljitLir.h:967](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 <a id="method-capi_37a2c9f6df6f1bf7"></a>
 ## `sljit_emit_return_to`
 
+Restores the saved registers and free the stack area, then the execution continues from the address specified by the source operand. This operation is similar to sljit_emit_return, but it ignores the return address. The code where the exection continues should use the same context as the caller function (see sljit_set_context). A word (pointer) value can be passed in the SLJIT_RETURN_REG register. This function can be used to jump to exception handlers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1877,8 +2475,6 @@ Source: [sljitLir.h:967](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_to ( struct sljit_compiler * compiler , sljit_s32 src , sljit_sw srcw )
 ```
 
-Restores the saved registers and free the stack area, then the execution continues from the address specified by the source operand. This operation is similar to sljit_emit_return, but it ignores the return address. The code where the exection continues should use the same context as the caller function (see sljit_set_context). A word (pointer) value can be passed in the SLJIT_RETURN_REG register. This function can be used to jump to exception handlers.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_return_to`](../code.lm2#L1735):**
@@ -1887,7 +2483,22 @@ Restores the saved registers and free the stack area, then the execution continu
 code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-914) · [sljitNativeARM_32.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1644) · [sljitNativeARM_64.c:1580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1580) · [sljitNativeARM_T2_32.c:1846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1846) · [sljitNativeLOONGARCH_64.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1105) · [sljitNativeMIPS_common.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-1314) · [sljitNativePPC_common.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1107) · [sljitNativeRISCV_common.c:1426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1426) · [sljitNativeS390X.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1891) · [sljitNativeX86_32.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-647) · [sljitNativeX86_64.c:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-760)
+<details>
+<summary>C implementation — source variants (11)</summary>
+
+- [sljitNativeALPHA_64.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-914)
+- [sljitNativeARM_32.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1644)
+- [sljitNativeARM_64.c:1580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1580)
+- [sljitNativeARM_T2_32.c:1846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1846)
+- [sljitNativeLOONGARCH_64.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1105)
+- [sljitNativeMIPS_common.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-1314)
+- [sljitNativePPC_common.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1107)
+- [sljitNativeRISCV_common.c:1426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1426)
+- [sljitNativeS390X.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1891)
+- [sljitNativeX86_32.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-647)
+- [sljitNativeX86_64.c:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-760)
+
+</details>
 
 Source: [sljitLir.h:970](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L970) · [sljitLir.h:978](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L978)
 
@@ -1896,6 +2507,8 @@ Source: [sljitLir.h:970](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 <a id="method-capi_f57e898c45e43f9c"></a>
 ## `sljit_emit_return_void`
+
+Return to the caller function. The sljit_emit_return_void function does not return with any value. The sljit_emit_return function returns with a single value loaded from its source operand. The load operation can be between SLJIT_MOV and SLJIT_MOV_P (see sljit_emit_op1) and SLJIT_MOV_F32/SLJIT_MOV_F64 (see sljit_emit_fop1) depending on the return value specified by sljit_emit_enter/sljit_set_context.
 
 ### Arguments
 
@@ -1909,8 +2522,6 @@ Source: [sljitLir.h:970](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_void ( struct sljit_compiler * compiler )
 ```
 
-Return to the caller function. The sljit_emit_return_void function does not return with any value. The sljit_emit_return function returns with a single value loaded from its source operand. The load operation can be between SLJIT_MOV and SLJIT_MOV_P (see sljit_emit_op1) and SLJIT_MOV_F32/SLJIT_MOV_F64 (see sljit_emit_fop1) depending on the return value specified by sljit_emit_enter/sljit_set_context.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_return_void`](../code.lm2#L1948):**
@@ -1919,7 +2530,22 @@ Return to the caller function. The sljit_emit_return_void function does not retu
 code\jit\sljit\sljit_emit_return_void(input_compiler)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-905) · [sljitNativeARM_32.c:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1636) · [sljitNativeARM_64.c:1570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1570) · [sljitNativeARM_T2_32.c:1838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1838) · [sljitNativeLOONGARCH_64.c:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1096) · [sljitNativeMIPS_common.c:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-1301) · [sljitNativePPC_common.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1098) · [sljitNativeRISCV_common.c:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1417) · [sljitNativeS390X.c:1882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1882) · [sljitNativeX86_32.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-634) · [sljitNativeX86_64.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-749)
+<details>
+<summary>C implementation — source variants (11)</summary>
+
+- [sljitNativeALPHA_64.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-905)
+- [sljitNativeARM_32.c:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1636)
+- [sljitNativeARM_64.c:1570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1570)
+- [sljitNativeARM_T2_32.c:1838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1838)
+- [sljitNativeLOONGARCH_64.c:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1096)
+- [sljitNativeMIPS_common.c:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-1301)
+- [sljitNativePPC_common.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1098)
+- [sljitNativeRISCV_common.c:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1417)
+- [sljitNativeS390X.c:1882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1882)
+- [sljitNativeX86_32.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-634)
+- [sljitNativeX86_64.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-749)
+
+</details>
 
 Source: [sljitLir.h:958](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L958) · [sljitLir.h:965](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L965)
 
@@ -1928,6 +2554,8 @@ Source: [sljitLir.h:958](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 <a id="method-capi_710286f6686cd228"></a>
 ## `sljit_emit_select`
+
+Emit a conditional select instruction which moves src1 to dst_reg, if the conditional flag is set, or src2_reg to dst_reg otherwise. The conditional flag should be set before executing the select instruction unless SLJIT_COMPARE_SELECT is specified.
 
 ### Arguments
 
@@ -1946,7 +2574,16 @@ Source: [sljitLir.h:958](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_select ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_reg , sljit_s32 src1 , sljit_sw src1w , sljit_s32 src2_reg )
 ```
 
-Emit a conditional select instruction which moves src1 to dst_reg, if the conditional flag is set, or src2_reg to dst_reg otherwise. The conditional flag should be set before executing the select instruction unless SLJIT_COMPARE_SELECT is specified.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_select`](../code.lm2#L1415):**
+
+```lm2
+code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 type must be between SLJIT_EQUAL and SLJIT_ORDERED_LESS_EQUAL
 when SLJIT_COMPARE_SELECT option is NOT specified
@@ -1978,15 +2615,24 @@ Flags:
 When SLJIT_COMPARE_SELECT is NOT specified: - (does not modify flags)
 When SLJIT_COMPARE_SELECT is specified: - (may destroy flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_select`](../code.lm2#L1415):**
+<details>
+<summary>C implementation — source variants (11)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
-```
+- [sljitNativeALPHA_64.c:3035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3035)
+- [sljitNativeARM_32.c:3733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3733)
+- [sljitNativeARM_64.c:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2710)
+- [sljitNativeARM_T2_32.c:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3288)
+- [sljitNativeLOONGARCH_64.c:3154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3154)
+- [sljitNativeMIPS_common.c:3944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3944)
+- [sljitNativePPC_common.c:2957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2957)
+- [sljitNativeRISCV_common.c:3844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3844)
+- [sljitNativeS390X.c:3929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3929)
+- [sljitNativeX86_32.c:1253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1253)
+- [sljitNativeX86_64.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1027)
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:3035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3035) · [sljitNativeARM_32.c:3733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-3733) · [sljitNativeARM_64.c:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2710) · [sljitNativeARM_T2_32.c:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3288) · [sljitNativeLOONGARCH_64.c:3154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3154) · [sljitNativeMIPS_common.c:3944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-3944) · [sljitNativePPC_common.c:2957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2957) · [sljitNativeRISCV_common.c:3844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3844) · [sljitNativeS390X.c:3929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3929) · [sljitNativeX86_32.c:1253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-1253) · [sljitNativeX86_64.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-1027)
+</details>
 
 Source: [sljitLir.h:1961](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1961) · [sljitLir.h:1995](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1995)
 
@@ -1995,6 +2641,8 @@ Source: [sljitLir.h:1961](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_32703b839d146144"></a>
 ## `sljit_emit_shift_into`
+
+The src3 operand contains a non-zero value. Improves the generated code on certain architectures, which provides a small performance improvement.
 
 ### Arguments
 
@@ -2014,8 +2662,6 @@ Source: [sljitLir.h:1961](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_shift_into ( struct sljit_compiler * compiler , sljit_s32 op , sljit_s32 dst_reg , sljit_s32 src1_reg , sljit_s32 src2_reg , sljit_s32 src3 , sljit_sw src3w )
 ```
 
-The src3 operand contains a non-zero value. Improves the generated code on certain architectures, which provides a small performance improvement.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_emit_shift_into`](../code.lm2#L1110):**
@@ -2024,7 +2670,21 @@ The src3 operand contains a non-zero value. Improves the generated code on certa
 code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2101) · [sljitNativeARM_32.c:2587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2587) · [sljitNativeARM_64.c:1831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1831) · [sljitNativeARM_T2_32.c:2146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2146) · [sljitNativeLOONGARCH_64.c:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2101) · [sljitNativeMIPS_common.c:2768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2768) · [sljitNativePPC_common.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2040) · [sljitNativeRISCV_common.c:2816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2816) · [sljitNativeS390X.c:3030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3030) · [sljitNativeX86_common.c:2840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-2840)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2101)
+- [sljitNativeARM_32.c:2587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2587)
+- [sljitNativeARM_64.c:1831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1831)
+- [sljitNativeARM_T2_32.c:2146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2146)
+- [sljitNativeLOONGARCH_64.c:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2101)
+- [sljitNativeMIPS_common.c:2768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2768)
+- [sljitNativePPC_common.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2040)
+- [sljitNativeRISCV_common.c:2816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-2816)
+- [sljitNativeS390X.c:3030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3030)
+- [sljitNativeX86_common.c:2840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-2840)
+
+</details>
 
 Source: [sljitLir.h:1459](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1459) · [sljitLir.h:1464](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L1464)
 
@@ -2033,6 +2693,8 @@ Source: [sljitLir.h:1459](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_24434f760eb220a0"></a>
 ## `sljit_emit_simd_extend`
+
+Extend elements and stores them in a vector register. The extension operation increases the size of the elements (e.g. from 16 bit to 64 bit). For integer values, the extension can be signed or unsigned.
 
 ### Arguments
 
@@ -2050,7 +2712,16 @@ Source: [sljitLir.h:1459](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_extend ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )
 ```
 
-Extend elements and stores them in a vector register. The extension operation increases the size of the elements (e.g. from 16 bit to 64 bit). For integer values, the extension can be signed or unsigned.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_simd_extend`](../code.lm2#L1342):**
+
+```lm2
+code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the operation is not supported, it returns with
 SLJIT_ERR_UNSUPPORTED. If SLJIT_SIMD_TEST is passed,
@@ -2065,15 +2736,21 @@ in the lower half of the register.
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_simd_extend`](../code.lm2#L1342):**
+<details>
+<summary>C implementation — source variants (8)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
-```
+- [sljitLir.c:3843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3843)
+- [sljitNativeARM_32.c:4543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4543)
+- [sljitNativeARM_64.c:3321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3321)
+- [sljitNativeARM_T2_32.c:4220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4220)
+- [sljitNativeLOONGARCH_64.c:3645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3645)
+- [sljitNativeRISCV_common.c:4569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4569)
+- [sljitNativeS390X.c:4433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4433)
+- [sljitNativeX86_common.c:4785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4785)
 
-**C implementation — source variants:** [sljitLir.c:3843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3843) · [sljitNativeARM_32.c:4543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4543) · [sljitNativeARM_64.c:3321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3321) · [sljitNativeARM_T2_32.c:4220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4220) · [sljitNativeLOONGARCH_64.c:3645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3645) · [sljitNativeRISCV_common.c:4569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4569) · [sljitNativeS390X.c:4433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4433) · [sljitNativeX86_common.c:4785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4785)
+</details>
 
 Source: [sljitLir.h:2295](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2295) · [sljitLir.h:2313](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2313)
 
@@ -2082,6 +2759,8 @@ Source: [sljitLir.h:2295](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_f4e79027b1601892"></a>
 ## `sljit_emit_simd_lane_mov`
+
+Moves data between a vector register lane and a register or memory. If the srcdst argument is a register, it must be a floating point register when SLJIT_SIMD_FLOAT is specified, or a general purpose register otherwise.
 
 ### Arguments
 
@@ -2100,7 +2779,16 @@ Source: [sljitLir.h:2295](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 lane_index , sljit_s32 srcdst , sljit_sw srcdstw )
 ```
 
-Moves data between a vector register lane and a register or memory. If the srcdst argument is a register, it must be a floating point register when SLJIT_SIMD_FLOAT is specified, or a general purpose register otherwise.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_simd_lane_mov`](../code.lm2#L1225):**
+
+```lm2
+code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the operation is not supported, it returns with
 SLJIT_ERR_UNSUPPORTED. If SLJIT_SIMD_TEST is passed,
@@ -2124,15 +2812,21 @@ The elem size must be lower than register size.
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_simd_lane_mov`](../code.lm2#L1225):**
+<details>
+<summary>C implementation — source variants (8)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
-```
+- [sljitLir.c:3812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3812)
+- [sljitNativeARM_32.c:4377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4377)
+- [sljitNativeARM_64.c:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3199)
+- [sljitNativeARM_T2_32.c:4054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4054)
+- [sljitNativeLOONGARCH_64.c:3471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3471)
+- [sljitNativeRISCV_common.c:4436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4436)
+- [sljitNativeS390X.c:4270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4270)
+- [sljitNativeX86_common.c:4212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4212)
 
-**C implementation — source variants:** [sljitLir.c:3812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3812) · [sljitNativeARM_32.c:4377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4377) · [sljitNativeARM_64.c:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3199) · [sljitNativeARM_T2_32.c:4054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4054) · [sljitNativeLOONGARCH_64.c:3471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3471) · [sljitNativeRISCV_common.c:4436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4436) · [sljitNativeS390X.c:4270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4270) · [sljitNativeX86_common.c:4212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4212)
+</details>
 
 Source: [sljitLir.h:2234](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2234) · [sljitLir.h:2261](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2261)
 
@@ -2141,6 +2835,8 @@ Source: [sljitLir.h:2234](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_35d416cd69e0bd0f"></a>
 ## `sljit_emit_simd_lane_replicate`
+
+Replicates a scalar value from a lane to all lanes of a vector register.
 
 ### Arguments
 
@@ -2158,7 +2854,16 @@ Source: [sljitLir.h:2234](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_s32 src_lane_index )
 ```
 
-Replicates a scalar value from a lane to all lanes of a vector register.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_simd_lane_replicate`](../code.lm2#L1148):**
+
+```lm2
+code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the operation is not supported, it returns with
 SLJIT_ERR_UNSUPPORTED. If SLJIT_SIMD_TEST is passed,
@@ -2172,15 +2877,21 @@ src_lane_index is the lane index of the src register
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_simd_lane_replicate`](../code.lm2#L1148):**
+<details>
+<summary>C implementation — source variants (8)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
-```
+- [sljitLir.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3828)
+- [sljitNativeARM_32.c:4494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4494)
+- [sljitNativeARM_64.c:3289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3289)
+- [sljitNativeARM_T2_32.c:4171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4171)
+- [sljitNativeLOONGARCH_64.c:3612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3612)
+- [sljitNativeRISCV_common.c:4542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4542)
+- [sljitNativeS390X.c:4410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4410)
+- [sljitNativeX86_common.c:4547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4547)
 
-**C implementation — source variants:** [sljitLir.c:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3828) · [sljitNativeARM_32.c:4494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4494) · [sljitNativeARM_64.c:3289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3289) · [sljitNativeARM_T2_32.c:4171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4171) · [sljitNativeLOONGARCH_64.c:3612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3612) · [sljitNativeRISCV_common.c:4542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4542) · [sljitNativeS390X.c:4410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4410) · [sljitNativeX86_common.c:4547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4547)
+</details>
 
 Source: [sljitLir.h:2265](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2265) · [sljitLir.h:2280](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2280)
 
@@ -2189,6 +2900,8 @@ Source: [sljitLir.h:2265](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_fe406532e63186fd"></a>
 ## `sljit_emit_simd_mov`
+
+Moves data between a vector register and memory.
 
 ### Arguments
 
@@ -2205,24 +2918,6 @@ Source: [sljitLir.h:2265](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_mov ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 srcdst , sljit_sw srcdstw )
 ```
-
-Moves data between a vector register and memory.
-
-If the operation is not supported, it returns with
-SLJIT_ERR_UNSUPPORTED. If SLJIT_SIMD_TEST is passed,
-it does not emit any instructions.
-
-type must be a combination of SLJIT_SIMD_* and
-SLJIT_SIMD_MEM_* options
-vreg is the source or destination vector register
-of the operation
-srcdst must be a memory operand or a vector register
-
-Note:
-The alignment and element size must be
-less or equal than vector register size.
-
-Flags: - (does not modify flags)
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
@@ -2251,7 +2946,40 @@ ReadSljitEmitSimdMov:
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another method of the same input type can receive.
 
-**C implementation — source variants:** [sljitLir.c:3782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3782) · [sljitNativeARM_32.c:4124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4124) · [sljitNativeARM_64.c:2987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2987) · [sljitNativeARM_T2_32.c:3801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3801) · [sljitNativeLOONGARCH_64.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3365) · [sljitNativeRISCV_common.c:4309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4309) · [sljitNativeS390X.c:4144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4144) · [sljitNativeX86_common.c:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3902)
+<details>
+<summary>Details from the library documentation</summary>
+
+If the operation is not supported, it returns with
+SLJIT_ERR_UNSUPPORTED. If SLJIT_SIMD_TEST is passed,
+it does not emit any instructions.
+
+type must be a combination of SLJIT_SIMD_* and
+SLJIT_SIMD_MEM_* options
+vreg is the source or destination vector register
+of the operation
+srcdst must be a memory operand or a vector register
+
+Note:
+The alignment and element size must be
+less or equal than vector register size.
+
+Flags: - (does not modify flags)
+
+</details>
+
+<details>
+<summary>C implementation — source variants (8)</summary>
+
+- [sljitLir.c:3782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3782)
+- [sljitNativeARM_32.c:4124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4124)
+- [sljitNativeARM_64.c:2987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2987)
+- [sljitNativeARM_T2_32.c:3801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3801)
+- [sljitNativeLOONGARCH_64.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3365)
+- [sljitNativeRISCV_common.c:4309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4309)
+- [sljitNativeS390X.c:4144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4144)
+- [sljitNativeX86_common.c:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3902)
+
+</details>
 
 Source: [sljitLir.h:2183](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2183) · [sljitLir.h:2201](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2201)
 
@@ -2260,6 +2988,8 @@ Source: [sljitLir.h:2183](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_44249766b2c6bf1a"></a>
 ## `sljit_emit_simd_op2`
+
+Perform simd operations using vector registers.
 
 ### Arguments
 
@@ -2278,7 +3008,16 @@ Source: [sljitLir.h:2183](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_op2 ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 dst_vreg , sljit_s32 src1_vreg , sljit_s32 src2 , sljit_sw src2w )
 ```
 
-Perform simd operations using vector registers.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_simd_op2`](../code.lm2#L1204):**
+
+```lm2
+code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the operation is not supported, it returns with
 SLJIT_ERR_UNSUPPORTED. If SLJIT_SIMD_TEST is passed,
@@ -2293,15 +3032,21 @@ src2 is the second source operand of the operation
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_simd_op2`](../code.lm2#L1204):**
+<details>
+<summary>C implementation — source variants (8)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
-```
+- [sljitLir.c:3873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3873)
+- [sljitNativeARM_32.c:4685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4685)
+- [sljitNativeARM_64.c:3463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3463)
+- [sljitNativeARM_T2_32.c:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4362)
+- [sljitNativeLOONGARCH_64.c:3759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3759)
+- [sljitNativeRISCV_common.c:4666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4666)
+- [sljitNativeS390X.c:4547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4547)
+- [sljitNativeX86_common.c:4974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4974)
 
-**C implementation — source variants:** [sljitLir.c:3873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3873) · [sljitNativeARM_32.c:4685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4685) · [sljitNativeARM_64.c:3463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3463) · [sljitNativeARM_T2_32.c:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4362) · [sljitNativeLOONGARCH_64.c:3759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3759) · [sljitNativeRISCV_common.c:4666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4666) · [sljitNativeS390X.c:4547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4547) · [sljitNativeX86_common.c:4974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4974)
+</details>
 
 Source: [sljitLir.h:2346](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2346) · [sljitLir.h:2361](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2361)
 
@@ -2310,6 +3055,8 @@ Source: [sljitLir.h:2346](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_62fad6277fa678c6"></a>
 ## `sljit_emit_simd_replicate`
+
+Replicates a scalar value to all lanes of a vector register.
 
 ### Arguments
 
@@ -2327,7 +3074,16 @@ Source: [sljitLir.h:2346](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_replicate ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 src , sljit_sw srcw )
 ```
 
-Replicates a scalar value to all lanes of a vector register.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_simd_replicate`](../code.lm2#L1352):**
+
+```lm2
+code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the operation is not supported, it returns with
 SLJIT_ERR_UNSUPPORTED. If SLJIT_SIMD_TEST is passed,
@@ -2344,15 +3100,21 @@ clear a register even when SLJIT_SIMD_FLOAT is set.
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_simd_replicate`](../code.lm2#L1352):**
+<details>
+<summary>C implementation — source variants (8)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
-```
+- [sljitLir.c:3797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3797)
+- [sljitNativeARM_32.c:4277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4277)
+- [sljitNativeARM_64.c:3135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3135)
+- [sljitNativeARM_T2_32.c:3954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3954)
+- [sljitNativeLOONGARCH_64.c:3413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3413)
+- [sljitNativeRISCV_common.c:4378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4378)
+- [sljitNativeS390X.c:4188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4188)
+- [sljitNativeX86_common.c:3961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3961)
 
-**C implementation — source variants:** [sljitLir.c:3797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3797) · [sljitNativeARM_32.c:4277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4277) · [sljitNativeARM_64.c:3135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3135) · [sljitNativeARM_T2_32.c:3954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-3954) · [sljitNativeLOONGARCH_64.c:3413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3413) · [sljitNativeRISCV_common.c:4378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4378) · [sljitNativeS390X.c:4188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4188) · [sljitNativeX86_common.c:3961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3961)
+</details>
 
 Source: [sljitLir.h:2205](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2205) · [sljitLir.h:2223](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2223)
 
@@ -2361,6 +3123,8 @@ Source: [sljitLir.h:2205](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_df1a6fd74c14c05f"></a>
 ## `sljit_emit_simd_sign`
+
+Extract the highest bit (usually the sign bit) from each elements of a vector.
 
 ### Arguments
 
@@ -2378,7 +3142,16 @@ Source: [sljitLir.h:2205](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_sign ( struct sljit_compiler * compiler , sljit_s32 type , sljit_s32 vreg , sljit_s32 dst , sljit_sw dstw )
 ```
 
-Extract the highest bit (usually the sign bit) from each elements of a vector.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_emit_simd_sign`](../code.lm2#L1323):**
+
+```lm2
+code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the operation is not supported, it returns with
 SLJIT_ERR_UNSUPPORTED. If SLJIT_SIMD_TEST is passed,
@@ -2391,15 +3164,21 @@ dst is the destination operand
 
 Flags: - (does not modify flags)
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_emit_simd_sign`](../code.lm2#L1323):**
+<details>
+<summary>C implementation — source variants (8)</summary>
 
-```lm2
-code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
-```
+- [sljitLir.c:3858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3858)
+- [sljitNativeARM_32.c:4608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4608)
+- [sljitNativeARM_64.c:3386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3386)
+- [sljitNativeARM_T2_32.c:4285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4285)
+- [sljitNativeLOONGARCH_64.c:3712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3712)
+- [sljitNativeRISCV_common.c:4635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4635)
+- [sljitNativeS390X.c:4493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4493)
+- [sljitNativeX86_common.c:4860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4860)
 
-**C implementation — source variants:** [sljitLir.c:3858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3858) · [sljitNativeARM_32.c:4608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4608) · [sljitNativeARM_64.c:3386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3386) · [sljitNativeARM_T2_32.c:4285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4285) · [sljitNativeLOONGARCH_64.c:3712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3712) · [sljitNativeRISCV_common.c:4635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4635) · [sljitNativeS390X.c:4493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4493) · [sljitNativeX86_common.c:4860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-4860)
+</details>
 
 Source: [sljitLir.h:2317](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2317) · [sljitLir.h:2331](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2331)
 
@@ -2408,6 +3187,8 @@ Source: [sljitLir.h:2317](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_9501204662de9933"></a>
 ## `sljit_free_code`
+
+Free executable code.
 
 ### Arguments
 
@@ -2421,8 +3202,6 @@ Source: [sljitLir.h:2317](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_code ( void * code , void * exec_allocator_data )
 ```
-
-Free executable code.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
@@ -2442,6 +3221,8 @@ Source: [sljitLir.h:733](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 <a id="method-capi_7dfaf473734e3b73"></a>
 ## `sljit_free_compiler`
 
+Frees everything except the compiled machine code.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2453,8 +3234,6 @@ Source: [sljitLir.h:733](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_compiler ( struct sljit_compiler * compiler )
 ```
-
-Frees everything except the compiled machine code.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
@@ -2505,6 +3284,8 @@ Source: [sljitLir.h:2717](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_56bef411404977c5"></a>
 ## `sljit_free_unused_memory_exec`
 
+Free unused executable memory. The allocator keeps some free memory around to reduce the number of OS executable memory allocations. This improves performance since these calls are costly. However it is sometimes desired to free all unused memory regions, e.g. before the application terminates.
+
 ### Arguments
 
 No arguments.
@@ -2514,8 +3295,6 @@ No arguments.
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_free_unused_memory_exec ( void )
 ```
-
-Free unused executable memory. The allocator keeps some free memory around to reduce the number of OS executable memory allocations. This improves performance since these calls are costly. However it is sometimes desired to free all unused memory regions, e.g. before the application terminates.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
@@ -2535,6 +3314,8 @@ Source: [sljitLir.h:2776](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_19caaac27d8c7c51"></a>
 ## `sljit_generate_code`
 
+Create executable code from the instruction stream. This is the final step of the code generation, and no more instructions can be emitted after this call.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2549,12 +3330,6 @@ Source: [sljitLir.h:2776](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_generate_code ( struct sljit_compiler * compiler , sljit_s32 options , void * exec_allocator_data )
 ```
 
-Create executable code from the instruction stream. This is the final step of the code generation, and no more instructions can be emitted after this call.
-
-options is the combination of SLJIT_GENERATE_CODE_* bits
-exec_allocator_data is passed to SLJIT_MALLOC_EXEC and
-SLJIT_MALLOC_FREE functions
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
 **Call shape [`sljit_generate_code`](../code.lm2#L924):**
@@ -2563,7 +3338,30 @@ SLJIT_MALLOC_FREE functions
 code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-440) · [sljitNativeARM_32.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-865) · [sljitNativeARM_64.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-519) · [sljitNativeARM_T2_32.c:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-611) · [sljitNativeLOONGARCH_64.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-687) · [sljitNativeMIPS_common.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-733) · [sljitNativePPC_common.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-609) · [sljitNativeRISCV_common.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-911) · [sljitNativeS390X.c:1406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1406) · [sljitNativeX86_common.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-919)
+<details>
+<summary>Details from the library documentation</summary>
+
+options is the combination of SLJIT_GENERATE_CODE_* bits
+exec_allocator_data is passed to SLJIT_MALLOC_EXEC and
+SLJIT_MALLOC_FREE functions
+
+</details>
+
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-440)
+- [sljitNativeARM_32.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-865)
+- [sljitNativeARM_64.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-519)
+- [sljitNativeARM_T2_32.c:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-611)
+- [sljitNativeLOONGARCH_64.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-687)
+- [sljitNativeMIPS_common.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-733)
+- [sljitNativePPC_common.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-609)
+- [sljitNativeRISCV_common.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-911)
+- [sljitNativeS390X.c:1406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1406)
+- [sljitNativeX86_common.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-919)
+
+</details>
 
 Source: [sljitLir.h:724](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L724) · [sljitLir.h:731](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L731)
 
@@ -2572,6 +3370,8 @@ Source: [sljitLir.h:724](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 <a id="method-capi_b9a63a4225f0c477"></a>
 ## `sljit_get_compiler_error`
+
+Returns the current error code. If an error occurres, future calls which uses the same compiler argument returns early with the same error code. Thus there is no need for checking the error after every call, it is enough to do it after the code is compiled. Removing these checks increases the performance of the compiling process.
 
 ### Arguments
 
@@ -2584,8 +3384,6 @@ Source: [sljitLir.h:724](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 ```c
 static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler * compiler )
 ```
-
-Returns the current error code. If an error occurres, future calls which uses the same compiler argument returns early with the same error code. Thus there is no need for checking the error after every call, it is enough to do it after the code is compiled. Removing these checks increases the performance of the compiling process.
 
 **Native result:** `SLJIT_INLINE sljit_s32`.
 
@@ -2635,6 +3433,8 @@ Source: [sljitLir.h:2488](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_37f7766a0f632dd7"></a>
 ## `sljit_get_executable_offset`
 
+When the protected executable allocator is used the JIT code is mapped twice. The first mapping has read/write and the second mapping has read/exec permissions. This function returns with the relative offset of the executable mapping using the writable mapping as the base after the machine code is successfully generated. The returned value is always 0 for the normal executable allocator, since it uses only one mapping with read/write/exec permissions. Dynamic code modifications requires this value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2647,10 +3447,6 @@ Source: [sljitLir.h:2488](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 static SLJIT_INLINE sljit_sw sljit_get_executable_offset ( struct sljit_compiler * compiler )
 ```
 
-When the protected executable allocator is used the JIT code is mapped twice. The first mapping has read/write and the second mapping has read/exec permissions. This function returns with the relative offset of the executable mapping using the writable mapping as the base after the machine code is successfully generated. The returned value is always 0 for the normal executable allocator, since it uses only one mapping with read/write/exec permissions. Dynamic code modifications requires this value.
-
-Before a successful code generation, this function returns with 0.
-
 **Native result:** `SLJIT_INLINE sljit_sw`.
 
 **Call shape [`sljit_get_executable_offset`](../code.lm2#L2046):**
@@ -2658,6 +3454,13 @@ Before a successful code generation, this function returns with 0.
 ```lm2
 code\jit\sljit\sljit_get_executable_offset(input_compiler)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Before a successful code generation, this function returns with 0.
+
+</details>
 
 **Implementation in header:** [sljitLir.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-746)
 
@@ -2729,6 +3532,8 @@ Source: [sljitLir.h:2578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_d095412b00b097f6"></a>
 ## `sljit_get_first_label`
 
+Label/jump/const enumeration functions. The items in each group are enumerated in creation order. Serialization / deserialization preserves this order for each group. For example the fifth label after deserialization refers to the same machine code location as the fifth label before the serialization.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2740,8 +3545,6 @@ Source: [sljitLir.h:2578](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 static SLJIT_INLINE struct sljit_label * sljit_get_first_label ( struct sljit_compiler * compiler )
 ```
-
-Label/jump/const enumeration functions. The items in each group are enumerated in creation order. Serialization / deserialization preserves this order for each group. For example the fifth label after deserialization refers to the same machine code location as the fifth label before the serialization.
 
 **Native result:** `SLJIT_INLINE struct sljit_label *`.
 
@@ -2761,6 +3564,8 @@ Source: [sljitLir.h:2572](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_406080f344b99a1e"></a>
 ## `sljit_get_generated_code_size`
 
+The executable memory consumption of the generated code can be retrieved by this function. The returned value can be used for statistical purposes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2772,10 +3577,6 @@ Source: [sljitLir.h:2572](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_generated_code_size ( struct sljit_compiler * compiler )
 ```
-
-The executable memory consumption of the generated code can be retrieved by this function. The returned value can be used for statistical purposes.
-
-Before a successful code generation, this function returns with 0.
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
@@ -2800,6 +3601,13 @@ ReadSljitGetGeneratedCodeSize:
 
 Calling `run` yields a `sljit_uw` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Before a successful code generation, this function returns with 0.
+
+</details>
+
 **Implementation in header:** [sljitLir.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-752)
 
 Source: [sljitLir.h:748](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L748) · [sljitLir.h:752](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L752)
@@ -2809,6 +3617,8 @@ Source: [sljitLir.h:748](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 <a id="method-capi_aee8914cb283a0d3"></a>
 ## `sljit_get_jump_addr`
+
+Returns the address of jump and const instructions after sljit_generate_code is called, and before the compiler is freed by sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler is called.
 
 ### Arguments
 
@@ -2821,8 +3631,6 @@ Source: [sljitLir.h:748](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 ```c
 static SLJIT_INLINE sljit_uw sljit_get_jump_addr ( struct sljit_jump * jump )
 ```
-
-Returns the address of jump and const instructions after sljit_generate_code is called, and before the compiler is freed by sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler is called.
 
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
@@ -2872,6 +3680,8 @@ Source: [sljitLir.h:2478](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_1d168eeab7ab7dd9"></a>
 ## `sljit_get_label_addr`
 
+Returns the address of a label after sljit_generate_code is called, and before the compiler is freed by sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler is called.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2884,12 +3694,6 @@ Source: [sljitLir.h:2478](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 static SLJIT_INLINE sljit_uw sljit_get_label_addr ( struct sljit_label * label )
 ```
 
-Returns the address of a label after sljit_generate_code is called, and before the compiler is freed by sljit_free_compiler. It is recommended to save these addresses elsewhere before sljit_free_compiler is called.
-
-The address returned by sljit_get_label_addr is suitable for a jump/call
-target, and the address returned by sljit_get_label_abs_addr is suitable
-for reading memory.
-
 **Native result:** `SLJIT_INLINE sljit_uw`.
 
 **Call shape [`sljit_get_label_addr`](../code.lm2#L2172):**
@@ -2897,6 +3701,15 @@ for reading memory.
 ```lm2
 code\jit\sljit\sljit_get_label_addr(input_label)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The address returned by sljit_get_label_addr is suitable for a jump/call
+target, and the address returned by sljit_get_label_abs_addr is suitable
+for reading memory.
+
+</details>
 
 **Implementation in header:** [sljitLir.h:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2476)
 
@@ -2907,6 +3720,8 @@ Source: [sljitLir.h:2468](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_3e1db3cf0361fb88"></a>
 ## `sljit_get_label_index`
+
+A number starting from 0 is assigned to each label, which represents its creation index. The first label created by the compiler has index 0, the second one has index 1, the third one has index 2, and so on. The returned value is unspecified after sljit_generate_code() is called.
 
 ### Arguments
 
@@ -2920,12 +3735,6 @@ Source: [sljitLir.h:2468](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_uw sljit_get_label_index ( struct sljit_label * label )
 ```
 
-A number starting from 0 is assigned to each label, which represents its creation index. The first label created by the compiler has index 0, the second one has index 1, the third one has index 2, and so on. The returned value is unspecified after sljit_generate_code() is called.
-
-It is recommended to use this function to get the creation index
-of a label, since sljit_emit_label() may return with the last label,
-if no code is generated since the last sljit_emit_label() call.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw`.
 
 **Call shape [`sljit_get_label_index`](../code.lm2#L2156):**
@@ -2933,6 +3742,15 @@ if no code is generated since the last sljit_emit_label() call.
 ```lm2
 code\jit\sljit\sljit_get_label_index(input_label)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+It is recommended to use this function to get the creation index
+of a label, since sljit_emit_label() may return with the last label,
+if no code is generated since the last sljit_emit_label() call.
+
+</details>
 
 **C implementation:** [sljitSerialize.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-30)
 
@@ -2943,6 +3761,8 @@ Source: [sljitLir.h:2585](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_a59a49327611f990"></a>
 ## `sljit_get_local_base`
+
+Copies the base address of SLJIT_SP + offset to dst. The offset can represent the starting address of a value in the local data (stack). The offset is not limited by the local data limits, it can be any value. For example if an array of bytes are stored on the stack from offset 0x40, and R0 contains the offset of an array item plus 0x120, this item can be changed by two SLJIT instructions:
 
 ### Arguments
 
@@ -2959,13 +3779,6 @@ Source: [sljitLir.h:2585](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_local_base ( struct sljit_compiler * compiler , sljit_s32 dst , sljit_sw dstw , sljit_sw offset )
 ```
 
-Copies the base address of SLJIT_SP + offset to dst. The offset can represent the starting address of a value in the local data (stack). The offset is not limited by the local data limits, it can be any value. For example if an array of bytes are stored on the stack from offset 0x40, and R0 contains the offset of an array item plus 0x120, this item can be changed by two SLJIT instructions:
-
-sljit_get_local_base(compiler, SLJIT_R1, 0, 0x40 - 0x120);
-sljit_emit_op1(compiler, SLJIT_MOV_U8, SLJIT_MEM2(SLJIT_R1, SLJIT_R0), 0, SLJIT_IMM, 0x5);
-
-Flags: - (may destroy flags)
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_get_local_base`](../code.lm2#L1754):**
@@ -2973,6 +3786,16 @@ Flags: - (may destroy flags)
 ```lm2
 code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sljit_get_local_base(compiler, SLJIT_R1, 0, 0x40 - 0x120);
+sljit_emit_op1(compiler, SLJIT_MOV_U8, SLJIT_MEM2(SLJIT_R1, SLJIT_R0), 0, SLJIT_IMM, 0x5);
+
+Flags: - (may destroy flags)
+
+</details>
 
 **C implementation — source variants:** [sljitLir.c:3893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3893) · [sljitNativeARM_64.c:3669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3669) · [sljitNativeX86_common.c:5225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5225)
 
@@ -3074,6 +3897,8 @@ Source: [sljitLir.h:2581](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_33ffb3378d7e33f7"></a>
 ## `sljit_get_platform_name`
 
+Get the human readable name of the platform. Can be useful on platforms like ARM, where ARM and Thumb2 functions can be mixed, and it is useful to know the type of the code generator.
+
 ### Arguments
 
 No arguments.
@@ -3084,8 +3909,6 @@ No arguments.
 SLJIT_API_FUNC_ATTRIBUTE const char * sljit_get_platform_name ( void )
 ```
 
-Get the human readable name of the platform. Can be useful on platforms like ARM, where ARM and Thumb2 functions can be mixed, and it is useful to know the type of the code generator.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE const char *`.
 
 **Call shape [`sljit_get_platform_name`](../code.lm2#L1909):**
@@ -3094,7 +3917,21 @@ Get the human readable name of the platform. Can be useful on platforms like ARM
 code\jit\sljit\sljit_get_platform_name()
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-33) · [sljitNativeARM_32.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-33) · [sljitNativeARM_64.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-33) · [sljitNativeARM_T2_32.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-27) · [sljitNativeLOONGARCH_64.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-27) · [sljitNativeMIPS_common.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-38) · [sljitNativePPC_common.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-27) · [sljitNativeRISCV_common.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-157) · [sljitNativeS390X.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-36) · [sljitNativeX86_common.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-27)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-33)
+- [sljitNativeARM_32.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-33)
+- [sljitNativeARM_64.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-33)
+- [sljitNativeARM_T2_32.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-27)
+- [sljitNativeLOONGARCH_64.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-27)
+- [sljitNativeMIPS_common.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-38)
+- [sljitNativePPC_common.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-27)
+- [sljitNativeRISCV_common.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-157)
+- [sljitNativeS390X.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-36)
+- [sljitNativeX86_common.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-27)
+
+</details>
 
 Source: [sljitLir.h:2668](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2668) · [sljitLir.h:2671](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2671)
 
@@ -3103,6 +3940,8 @@ Source: [sljitLir.h:2668](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_c1043f8d4f46cc27"></a>
 ## `sljit_get_register_index`
+
+The following function is a helper function for sljit_emit_op_custom. It returns with the real machine register index ( >=0 ) of any registers.
 
 ### Arguments
 
@@ -3117,7 +3956,16 @@ Source: [sljitLir.h:2668](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_register_index ( sljit_s32 type , sljit_s32 reg )
 ```
 
-The following function is a helper function for sljit_emit_op_custom. It returns with the real machine register index ( >=0 ) of any registers.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+
+**Call shape [`sljit_get_register_index`](../code.lm2#L2225):**
+
+```lm2
+code\jit\sljit\sljit_get_register_index(input_type input_reg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 When type is SLJIT_GP_REGISTER:
 reg must be an SLJIT_R(i), SLJIT_S(i), or SLJIT_SP register
@@ -3131,15 +3979,23 @@ reg must be an SLJIT_FR(i) or SLJIT_FS(i) register
 Note: it returns with -1 for unknown registers, such as virtual
 registers on x86-32 or unsupported simd registers.
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
+</details>
 
-**Call shape [`sljit_get_register_index`](../code.lm2#L2225):**
+<details>
+<summary>C implementation — source variants (10)</summary>
 
-```lm2
-code\jit\sljit\sljit_get_register_index(input_type input_reg)
-```
+- [sljitNativeALPHA_64.c:2327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2327)
+- [sljitNativeARM_32.c:2758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2758)
+- [sljitNativeARM_64.c:2018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2018)
+- [sljitNativeARM_T2_32.c:2324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2324)
+- [sljitNativeLOONGARCH_64.c:2299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2299)
+- [sljitNativeMIPS_common.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2969)
+- [sljitNativePPC_common.c:2256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2256)
+- [sljitNativeRISCV_common.c:3028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3028)
+- [sljitNativeS390X.c:3286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3286)
+- [sljitNativeX86_common.c:3196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3196)
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:2327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-2327) · [sljitNativeARM_32.c:2758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-2758) · [sljitNativeARM_64.c:2018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-2018) · [sljitNativeARM_T2_32.c:2324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-2324) · [sljitNativeLOONGARCH_64.c:2299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2299) · [sljitNativeMIPS_common.c:2969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-2969) · [sljitNativePPC_common.c:2256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-2256) · [sljitNativeRISCV_common.c:3028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-3028) · [sljitNativeS390X.c:3286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3286) · [sljitNativeX86_common.c:3196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3196)
+</details>
 
 Source: [sljitLir.h:2512](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2512) · [sljitLir.h:2527](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2527)
 
@@ -3184,7 +4040,21 @@ ReadSljitHasCpuFeature:
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another method of the same input type can receive.
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-574) · [sljitNativeARM_32.c:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1164) · [sljitNativeARM_64.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-638) · [sljitNativeARM_T2_32.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-733) · [sljitNativeLOONGARCH_64.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-826) · [sljitNativeMIPS_common.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-880) · [sljitNativePPC_common.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-772) · [sljitNativeRISCV_common.c:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1079) · [sljitNativeS390X.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1650) · [sljitNativeX86_common.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-1032)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-574)
+- [sljitNativeARM_32.c:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1164)
+- [sljitNativeARM_64.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-638)
+- [sljitNativeARM_T2_32.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-733)
+- [sljitNativeLOONGARCH_64.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-826)
+- [sljitNativeMIPS_common.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-880)
+- [sljitNativePPC_common.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-772)
+- [sljitNativeRISCV_common.c:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1079)
+- [sljitNativeS390X.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1650)
+- [sljitNativeX86_common.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-1032)
+
+</details>
 
 Source: [sljitLir.h:816](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L816)
 
@@ -3254,6 +4124,8 @@ Source: [sljitLir.h:2603](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_2fd3eb74e4e623bc"></a>
 ## `sljit_jump_has_label`
 
+The sljit_jump_has_label() and sljit_jump_has_target() functions returns non-zero value if a label or target is set for the jump respectively. Both may return with a zero value. The other two functions return the value assigned to the jump.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3265,8 +4137,6 @@ Source: [sljitLir.h:2603](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_label ( struct sljit_jump * jump )
 ```
-
-The sljit_jump_has_label() and sljit_jump_has_target() functions returns non-zero value if a label or target is set for the jump respectively. Both may return with a zero value. The other two functions return the value assigned to the jump.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
@@ -3393,6 +4263,8 @@ Source: [sljitLir.h:2499](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_ce2eda03dea317c4"></a>
 ## `sljit_read_only_buffer_start_writing`
 
+Only a single buffer is writable at a time, so sljit_read_only_buffer_end_writing() must be called before sljit_read_only_buffer_start_writing() is called again.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3406,8 +4278,6 @@ Source: [sljitLir.h:2499](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void * sljit_read_only_buffer_start_writing ( sljit_uw addr , sljit_uw size , sljit_sw executable_offset )
 ```
-
-Only a single buffer is writable at a time, so sljit_read_only_buffer_end_writing() must be called before sljit_read_only_buffer_start_writing() is called again.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void *`.
 
@@ -3427,6 +4297,8 @@ Source: [sljitLir.h:2496](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_e2201e439a5d8198"></a>
 ## `sljit_serialize_compiler`
 
+Serialize the internal structure of the compiler into a buffer. If the serialization is successful, the returned value is a newly allocated buffer which is allocated by the memory allocator assigned to the compiler. Otherwise the returned value is NULL. Unlike sljit_generate_code(), serialization does not modify the internal state of the compiler, so the code generation can be continued.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3441,7 +4313,16 @@ Source: [sljitLir.h:2496](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_uw * sljit_serialize_compiler ( struct sljit_compiler * compiler , sljit_s32 options , sljit_uw * size )
 ```
 
-Serialize the internal structure of the compiler into a buffer. If the serialization is successful, the returned value is a newly allocated buffer which is allocated by the memory allocator assigned to the compiler. Otherwise the returned value is NULL. Unlike sljit_generate_code(), serialization does not modify the internal state of the compiler, so the code generation can be continued.
+**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw *`.
+
+**Call shape [`sljit_serialize_compiler`](../code.lm2#L941):**
+
+```lm2
+code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 options must be the combination of SLJIT_SERIALIZE_* option bits
 size is an output argument, which is set to the byte size of
@@ -3458,13 +4339,7 @@ the buffer is word aligned. However, the 'size' output argument
 contains the byte size, so this value is always divisible by
 sizeof(sljit_uw).
 
-**Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_uw *`.
-
-**Call shape [`sljit_serialize_compiler`](../code.lm2#L941):**
-
-```lm2
-code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
-```
+</details>
 
 **C implementation:** [sljitSerialize.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-129)
 
@@ -3475,6 +4350,8 @@ Source: [sljitLir.h:2612](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_7c032810fffdca05"></a>
 ## `sljit_set_compiler_memory_error`
+
+Sets the compiler error code to SLJIT_ERR_ALLOC_FAILED except if an error was detected before. After the error code is set the compiler behaves as if the allocation failure happened during an SLJIT function call. This can greatly simplify error checking, since it is enough to check the compiler status after the code is compiled.
 
 ### Arguments
 
@@ -3487,8 +4364,6 @@ Source: [sljitLir.h:2612](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_compiler_memory_error ( struct sljit_compiler * compiler )
 ```
-
-Sets the compiler error code to SLJIT_ERR_ALLOC_FAILED except if an error was detected before. After the error code is set the compiler behaves as if the allocation failure happened during an SLJIT function call. This can greatly simplify error checking, since it is enough to check the compiler status after the code is compiled.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
@@ -3508,6 +4383,8 @@ Source: [sljitLir.h:682](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 <a id="method-capi_2cd05aab0b797262"></a>
 ## `sljit_set_const`
 
+The op opcode must be set to the same value that was passed to sljit_emit_const.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3523,8 +4400,6 @@ Source: [sljitLir.h:682](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_const ( sljit_uw addr , sljit_s32 op , sljit_sw new_constant , sljit_sw executable_offset )
 ```
 
-The op opcode must be set to the same value that was passed to sljit_emit_const.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
 **Call shape [`sljit_set_const`](../code.lm2#L1827):**
@@ -3533,7 +4408,21 @@ The op opcode must be set to the same value that was passed to sljit_emit_const.
 code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:3639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3639) · [sljitNativeARM_32.c:4933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4933) · [sljitNativeARM_64.c:3820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3820) · [sljitNativeARM_T2_32.c:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4601) · [sljitNativeLOONGARCH_64.c:4085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-4085) · [sljitNativeMIPS_common.c:4602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4602) · [sljitNativePPC_common.c:3474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3474) · [sljitNativeRISCV_common.c:4824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4824) · [sljitNativeS390X.c:4729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4729) · [sljitNativeX86_common.c:5418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5418)
+<details>
+<summary>C implementation — source variants (10)</summary>
+
+- [sljitNativeALPHA_64.c:3639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3639)
+- [sljitNativeARM_32.c:4933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4933)
+- [sljitNativeARM_64.c:3820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3820)
+- [sljitNativeARM_T2_32.c:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4601)
+- [sljitNativeLOONGARCH_64.c:4085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-4085)
+- [sljitNativeMIPS_common.c:4602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-4602)
+- [sljitNativePPC_common.c:3474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-3474)
+- [sljitNativeRISCV_common.c:4824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-4824)
+- [sljitNativeS390X.c:4729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4729)
+- [sljitNativeX86_common.c:5418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5418)
+
+</details>
 
 Source: [sljitLir.h:2493](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2493) · [sljitLir.h:2494](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2494)
 
@@ -3542,6 +4431,8 @@ Source: [sljitLir.h:2493](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_0e16c90d30ed64b3"></a>
 ## `sljit_set_context`
+
+The SLJIT compiler has a current context (which contains the local stack space size, number of used registers, etc.) which is initialized by sljit_emit_enter. Several functions (such as sljit_emit_return) requires this context to be able to generate the appropriate code. However, some code fragments (compiled separately) may have no normal entry point so their context is unknown to the compiler.
 
 ### Arguments
 
@@ -3560,14 +4451,6 @@ Source: [sljitLir.h:2493](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_set_context ( struct sljit_compiler * compiler , sljit_s32 options , sljit_s32 arg_types , sljit_s32 scratches , sljit_s32 saveds , sljit_s32 local_size )
 ```
 
-The SLJIT compiler has a current context (which contains the local stack space size, number of used registers, etc.) which is initialized by sljit_emit_enter. Several functions (such as sljit_emit_return) requires this context to be able to generate the appropriate code. However, some code fragments (compiled separately) may have no normal entry point so their context is unknown to the compiler.
-
-sljit_set_context and sljit_emit_enter have the same arguments,
-but sljit_set_context does not generate any machine code.
-
-Note: every call of sljit_emit_enter and sljit_set_context overwrites
-the previous context.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_s32`.
 
 **Call shape [`sljit_set_context`](../code.lm2#L1183):**
@@ -3576,7 +4459,33 @@ the previous context.
 code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-835) · [sljitNativeARM_32.c:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1464) · [sljitNativeARM_64.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1456) · [sljitNativeARM_T2_32.c:1646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1646) · [sljitNativeLOONGARCH_64.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1021) · [sljitNativeMIPS_common.c:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-1189) · [sljitNativePPC_common.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1012) · [sljitNativeRISCV_common.c:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1310) · [sljitNativeS390X.c:1794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1794) · [sljitNativeX86_32.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-540) · [sljitNativeX86_64.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-641)
+<details>
+<summary>Details from the library documentation</summary>
+
+sljit_set_context and sljit_emit_enter have the same arguments,
+but sljit_set_context does not generate any machine code.
+
+Note: every call of sljit_emit_enter and sljit_set_context overwrites
+the previous context.
+
+</details>
+
+<details>
+<summary>C implementation — source variants (11)</summary>
+
+- [sljitNativeALPHA_64.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-835)
+- [sljitNativeARM_32.c:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-1464)
+- [sljitNativeARM_64.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-1456)
+- [sljitNativeARM_T2_32.c:1646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-1646)
+- [sljitNativeLOONGARCH_64.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-1021)
+- [sljitNativeMIPS_common.c:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_common.c&lang=en#line-1189)
+- [sljitNativePPC_common.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-1012)
+- [sljitNativeRISCV_common.c:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_common.c&lang=en#line-1310)
+- [sljitNativeS390X.c:1794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-1794)
+- [sljitNativeX86_32.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_32.c&lang=en#line-540)
+- [sljitNativeX86_64.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_64.c&lang=en#line-641)
+
+</details>
 
 Source: [sljitLir.h:941](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L941) · [sljitLir.h:954](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L954)
 
@@ -3585,6 +4494,8 @@ Source: [sljitLir.h:941](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 
 <a id="method-capi_bfc39a8d1d233241"></a>
 ## `sljit_set_current_flags`
+
+Define the currently available CPU status flags. It is usually used after an sljit_emit_label or sljit_emit_op_custom operations to define which CPU status flags are available.
 
 ### Arguments
 
@@ -3599,11 +4510,6 @@ Source: [sljitLir.h:941](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_current_flags ( struct sljit_compiler * compiler , sljit_s32 current_flags )
 ```
 
-Define the currently available CPU status flags. It is usually used after an sljit_emit_label or sljit_emit_op_custom operations to define which CPU status flags are available.
-
-The current_flags must be a valid combination of SLJIT_SET_* and
-SLJIT_CURRENT_FLAGS_* constants.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
 **Call shape [`sljit_set_current_flags`](../code.lm2#L867):**
@@ -3611,6 +4517,14 @@ SLJIT_CURRENT_FLAGS_* constants.
 ```lm2
 code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The current_flags must be a valid combination of SLJIT_SET_* and
+SLJIT_CURRENT_FLAGS_* constants.
+
+</details>
 
 **C implementation:** [sljitLir.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-650)
 
@@ -3621,6 +4535,8 @@ Source: [sljitLir.h:2558](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_97843b57a7cf1127"></a>
 ## `sljit_set_function_context`
+
+Fill the context arguments using the addr and the function. If func_ptr is NULL, it will not be set to the address of context If addr is NULL, the function address also comes from the func pointer.
 
 ### Arguments
 
@@ -3637,10 +4553,6 @@ Source: [sljitLir.h:2558](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_function_context ( void * * func_ptr , struct sljit_function_context * context , sljit_uw addr , void ( * func ) ( void ) )
 ```
 
-Fill the context arguments using the addr and the function. If func_ptr is NULL, it will not be set to the address of context If addr is NULL, the function address also comes from the func pointer.
-
-shift > 0
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
 **Call shape [`sljit_set_function_context`](../code.lm2#L794):**
@@ -3648,6 +4560,13 @@ shift > 0
 ```lm2
 code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+shift > 0
+
+</details>
 
 **C implementation:** [sljitNativePPC_common.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_common.c&lang=en#line-295)
 
@@ -3658,6 +4577,8 @@ Source: [sljitNativePPC_common.c:270](https://github.com/zherczeg/sljit/blob/23d
 
 <a id="method-capi_47e5e6375a190554"></a>
 ## `sljit_set_jump_addr`
+
+Only the address and executable offset are required to perform dynamic code modifications. See sljit_get_executable_offset function.
 
 ### Arguments
 
@@ -3673,8 +4594,6 @@ Source: [sljitNativePPC_common.c:270](https://github.com/zherczeg/sljit/blob/23d
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_jump_addr ( sljit_uw addr , sljit_uw new_target , sljit_sw executable_offset )
 ```
 
-Only the address and executable offset are required to perform dynamic code modifications. See sljit_get_executable_offset function.
-
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
 **Call shape [`sljit_set_jump_addr`](../code.lm2#L1859):**
@@ -3683,7 +4602,24 @@ Only the address and executable offset are required to perform dynamic code modi
 code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
 ```
 
-**C implementation — source variants:** [sljitNativeALPHA_64.c:3614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3614) · [sljitNativeARM_32.c:4928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4928) · [sljitNativeARM_64.c:3800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3800) · [sljitNativeARM_T2_32.c:4589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4589) · [sljitNativeLOONGARCH_64.c:3970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3970) · [sljitNativeMIPS_32.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-184) · [sljitNativeMIPS_64.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-199) · [sljitNativePPC_32.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_32.c&lang=en#line-473) · [sljitNativePPC_64.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_64.c&lang=en#line-706) · [sljitNativeRISCV_32.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_32.c&lang=en#line-135) · [sljitNativeRISCV_64.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_64.c&lang=en#line-263) · [sljitNativeS390X.c:4717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4717) · [sljitNativeX86_common.c:5405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5405)
+<details>
+<summary>C implementation — source variants (13)</summary>
+
+- [sljitNativeALPHA_64.c:3614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeALPHA_64.c&lang=en#line-3614)
+- [sljitNativeARM_32.c:4928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_32.c&lang=en#line-4928)
+- [sljitNativeARM_64.c:3800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_64.c&lang=en#line-3800)
+- [sljitNativeARM_T2_32.c:4589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeARM_T2_32.c&lang=en#line-4589)
+- [sljitNativeLOONGARCH_64.c:3970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-3970)
+- [sljitNativeMIPS_32.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_32.c&lang=en#line-184)
+- [sljitNativeMIPS_64.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeMIPS_64.c&lang=en#line-199)
+- [sljitNativePPC_32.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_32.c&lang=en#line-473)
+- [sljitNativePPC_64.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativePPC_64.c&lang=en#line-706)
+- [sljitNativeRISCV_32.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_32.c&lang=en#line-135)
+- [sljitNativeRISCV_64.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeRISCV_64.c&lang=en#line-263)
+- [sljitNativeS390X.c:4717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-4717)
+- [sljitNativeX86_common.c:5405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-5405)
+
+</details>
 
 Source: [sljitLir.h:2490](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2490) · [sljitLir.h:2492](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa51d774a01459770f7e1b68d371/sljit_src/sljitLir.h#L2492)
 
@@ -3692,6 +4628,8 @@ Source: [sljitLir.h:2490](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 
 <a id="method-capi_4c91f95f854e2630"></a>
 ## `sljit_set_label`
+
+Set the destination of the jump to this label.
 
 ### Arguments
 
@@ -3705,8 +4643,6 @@ Source: [sljitLir.h:2490](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_label ( struct sljit_jump * jump , struct sljit_label * label )
 ```
-
-Set the destination of the jump to this label.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
@@ -3726,6 +4662,8 @@ Source: [sljitLir.h:1916](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_d811d6781fc64e0e"></a>
 ## `sljit_set_target`
 
+Set the destination address of the jump to this label.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3738,8 +4676,6 @@ Source: [sljitLir.h:1916](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE void sljit_set_target ( struct sljit_jump * jump , sljit_uw target )
 ```
-
-Set the destination address of the jump to this label.
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE void`.
 
@@ -3759,6 +4695,8 @@ Source: [sljitLir.h:1918](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 <a id="method-capi_118ab28167165076"></a>
 ## `sljit_stack_resize`
 
+Can be used to increase (extend) or decrease (shrink) the stack memory area. The new start location inside the stack memory area is passed in the new_start argument. If the operation is successful, the returned value contains the start location. The start field of the stack object is also set to this value. In case of an error, the stack object is not changed, and the returned value is NULL. The function always fails if new_start is less than min_start or greater than end fields of the stack object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3772,24 +4710,6 @@ Source: [sljitLir.h:1918](https://github.com/zherczeg/sljit/blob/23d64b71b8f5fa5
 ```c
 SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC sljit_stack_resize ( struct sljit_stack * stack , sljit_u8 * new_start , sljit_uw extra_allocation )
 ```
-
-Can be used to increase (extend) or decrease (shrink) the stack memory area. The new start location inside the stack memory area is passed in the new_start argument. If the operation is successful, the returned value contains the start location. The start field of the stack object is also set to this value. In case of an error, the stack object is not changed, and the returned value is NULL. The function always fails if new_start is less than min_start or greater than end fields of the stack object.
-
-When extra_allocation is equal to 0:
-The returned value is always equal to new_start if
-the operation is successful.
-
-When extra_allocation is greater than 0:
-Returns with a new stack start location, if the operation is
-successful. The start location is computed using an allocator
-dependent alignment value. The alignment value is always a power
-of 2 (usually eqauls to the page size of the operating system).
-
-alignUp(x): returns ((x + (alignment - 1)) & ~(alignment - 1))
-alignDown(x): returns (x & ~(alignment - 1))
-start_location: max(alignDown(alignUp(new_start) - extra_allocation), min_start)
-
-Note: min_start <= start_location <= new_start
 
 **Native result:** `SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC`.
 
@@ -3815,6 +4735,27 @@ ReadSljitStackResize:
 ```
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC` value that another method of the same input type can receive.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+When extra_allocation is equal to 0:
+The returned value is always equal to new_start if
+the operation is successful.
+
+When extra_allocation is greater than 0:
+Returns with a new stack start location, if the operation is
+successful. The start location is computed using an allocator
+dependent alignment value. The alignment value is always a power
+of 2 (usually eqauls to the page size of the operating system).
+
+alignUp(x): returns ((x + (alignment - 1)) & ~(alignment - 1))
+alignDown(x): returns (x & ~(alignment - 1))
+start_location: max(alignDown(alignUp(new_start) - extra_allocation), min_start)
+
+Note: min_start <= start_location <= new_start
+
+</details>
 
 **C implementation — source variants:** [sljitUtils.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-227) · [sljitUtils.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-328)
 

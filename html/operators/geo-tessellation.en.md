@@ -195,6 +195,16 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
   geo\tessellation\libtess2\tessNewTess(input_alloc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  tessNewTess() - Creates a new tesselator.
+  Use tessDeleteTess() to delete the tesselator.
+  Parameters:
+  alloc - pointer to a filled TESSalloc struct or NULL to use default malloc based allocator.
+
+  </details>
+
   **C implementation:** [tess.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-601)
 
   Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L180) · [tesselator.h:193](https://github.com/memononen/libtess2/blob/8dbd6483e920311a58c9af10a10beb278efebc36/Include/tesselator.h#L193)

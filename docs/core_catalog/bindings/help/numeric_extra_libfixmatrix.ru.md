@@ -35,6 +35,8 @@ DotProduct:
 <a id="method-capi_b300240bbb38e718"></a>
 ## `fa16_dot`
 
+Вычисляет скалярное произведение двух векторов размера n. Если происходит переполнение, возвращается fix16_overflow.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -50,8 +52,6 @@ DotProduct:
 ```c
 fix16_t fa16_dot ( const fix16_t * a , uint_fast8_t a_stride , const fix16_t * b , uint_fast8_t b_stride , uint_fast8_t n )
 ```
-
-Вычисляет скалярное произведение двух векторов размера n. Если происходит переполнение, возвращается fix16_overflow.
 
 **Нативный результат:** `fix16_t`.
 
@@ -71,6 +71,8 @@ math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride 
 <a id="method-capi_c894517d45a4f507"></a>
 ## `fa16_norm`
 
+Вычисляет норму вектора размера n.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -84,10 +86,6 @@ math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride 
 ```c
 fix16_t fa16_norm ( const fix16_t * a , uint_fast8_t a_stride , uint_fast8_t n )
 ```
-
-Вычисляет норму вектора размера n.
-
-Вычисляет норму вектора
 
 **Нативный результат:** `fix16_t`.
 
@@ -114,6 +112,13 @@ ReadFa16Norm:
 
 При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вычисляет норму вектора
+
+</details>
+
 **Реализация C — варианты исходников:** [fixarray.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-121) · [fixarray.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-161)
 
 Источник: [fixarray.c:120](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.c#L120) · [fixarray.h:14](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.h#L14) · [fixarray.h:15](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.h#L15)
@@ -123,6 +128,8 @@ ReadFa16Norm:
 
 <a id="method-capi_4640c8884ca5e34b"></a>
 ## `fa16_unalias`
+
+argument function Unalias используют временное storage, если это необходимо (на самом деле это не связано с array, но является общим для fixquat/fixvector/fixmatrix)
 
 ### Аргументы
 
@@ -137,8 +144,6 @@ ReadFa16Norm:
 ```c
 void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigned size )
 ```
-
-argument function Unalias используют временное storage, если это необходимо (на самом деле это не связано с array, но является общим для fixquat/fixvector/fixmatrix)
 
 **Нативный результат:** `void`.
 
@@ -158,6 +163,8 @@ math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input
 <a id="method-capi_9b5f724e8d4e66de"></a>
 ## `mf16_add`
 
+Кроме сложения и вычитания разрешены a = dest и b = dest.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -169,8 +176,6 @@ math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input
 ```c
 void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )
 ```
-
-Кроме сложения и вычитания разрешены a = dest и b = dest.
 
 **Нативный результат:** `void`.
 
@@ -190,6 +195,8 @@ math\linear\libfixmatrix\mf16_add(input_dest input_a input_b)
 <a id="method-capi_eeddb47ff9c38534"></a>
 ## `mf16_cholesky`
 
+Разложение Холецкого симметричной положительно определенной матрицы (квадратный корень матрицы)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -201,7 +208,16 @@ math\linear\libfixmatrix\mf16_add(input_dest input_a input_b)
 void mf16_cholesky ( mf16 * dest , const mf16 * matrix )
 ```
 
-Разложение Холецкого симметричной положительно определенной матрицы (квадратный корень матрицы)
+**Нативный результат:** `void`.
+
+**Форма вызова [`mf16_cholesky`](../math.lm2#L33579):**
+
+```lm2
+math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Находит L так, что L L' = A и L является нижнетреугольным.
 
@@ -215,13 +231,7 @@ Dest и матрица могут иметь псевдонимы.
 *********************** Разложение Холецкого *
 ************************
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`mf16_cholesky`](../math.lm2#L33579):**
-
-```lm2
-math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
-```
+</details>
 
 **Реализация C:** [fixmatrix.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-410)
 
@@ -263,6 +273,8 @@ math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
 <a id="method-capi_d47daf5b099cb261"></a>
 ## `mf16_fill`
 
+function инициализации. Они ожидают, что количество строк и столбцов будет установлено вызывающим абонентом, все остальное инициализируется function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -273,13 +285,6 @@ math\linear\libfixmatrix\mf16_div_s(input_dest input_matrix input_scalar)
 ```c
 void mf16_fill ( mf16 * dest , fix16_t value )
 ```
-
-function инициализации. Они ожидают, что количество строк и столбцов будет установлено вызывающим абонентом, все остальное инициализируется function.
-
-Заполните все записи одинаковым значением и очистите статус ошибки.
-
-************************* function инициализации *
-**************************
 
 **Нативный результат:** `void`.
 
@@ -302,6 +307,16 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Заполните все записи одинаковым значением и очистите статус ошибки.
+
+************************* function инициализации *
+**************************
+
+</details>
+
 **Реализация C:** [fixmatrix.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-8)
 
 Источник: [fixmatrix.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c#L4) · [fixmatrix.h:62](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L62) · [fixmatrix.h:66](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L66)
@@ -311,6 +326,8 @@ if: hasItem
 
 <a id="method-capi_815efb4ef6d87d4e"></a>
 ## `mf16_fill_diagonal`
+
+Заполните диагональные записи заданным значением, а все остальное нулями и очистите статус ошибки.
 
 ### Аргументы
 
@@ -322,8 +339,6 @@ if: hasItem
 ```c
 void mf16_fill_diagonal ( mf16 * dest , fix16_t value )
 ```
-
-Заполните диагональные записи заданным значением, а все остальное нулями и очистите статус ошибки.
 
 **Нативный результат:** `void`.
 
@@ -343,6 +358,8 @@ math\linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
 <a id="method-capi_dabeddf574585582"></a>
 ## `mf16_invert_lt`
 
+Матричное обращение матрицы путем ее нижнетреугольного разложения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -354,7 +371,16 @@ math\linear\libfixmatrix\mf16_fill_diagonal(input_dest input_value)
 void mf16_invert_lt ( mf16 * dest , const mf16 * matrix )
 ```
 
-Матричное обращение матрицы путем ее нижнетреугольного разложения.
+**Нативный результат:** `void`.
+
+**Форма вызова [`mf16_invert_lt`](../math.lm2#L33586):**
+
+```lm2
+math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Находит inv(A) через L, так что A inv(A) = I и I — единичная матрица, а L — нижняя треугольная матрица, такая что L L' = A.
 
@@ -367,13 +393,7 @@ Dest и матрица могут иметь псевдонимы.
 ******************************** Нижнетреугольная обратная матрица *
 ********************************
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`mf16_invert_lt`](../math.lm2#L33586):**
-
-```lm2
-math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
-```
+</details>
 
 **Реализация C:** [fixmatrix.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-488)
 
@@ -384,6 +404,8 @@ math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
 
 <a id="method-capi_6cf9b89544559a6a"></a>
 ## `mf16_mul`
+
+Операции между двумя матрицами
 
 ### Аргументы
 
@@ -397,11 +419,6 @@ math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
 void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
 ```
 
-Операции между двумя матрицами
-
-****************************** Операции между матрицами 2 *
-*******************************
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mf16_mul`](../math.lm2#L33636):**
@@ -409,6 +426,14 @@ void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
 ```lm2
 math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+****************************** Операции между матрицами 2 *
+*******************************
+
+</details>
 
 **Реализация C:** [fixmatrix.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-39)
 
@@ -419,6 +444,8 @@ math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 
 <a id="method-capi_1b658dde67f7005f"></a>
 ## `mf16_mul_at`
+
+Умножить транспонирование at на b
 
 ### Аргументы
 
@@ -431,8 +458,6 @@ math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 ```c
 void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )
 ```
-
-Умножить транспонирование at на b
 
 **Нативный результат:** `void`.
 
@@ -452,6 +477,8 @@ math\linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
 <a id="method-capi_e750a3b914e05c59"></a>
 ## `mf16_mul_bt`
 
+Умножьте a с транспонированием bt
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -463,8 +490,6 @@ math\linear\libfixmatrix\mf16_mul_at(input_dest input_at input_b)
 ```c
 void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )
 ```
-
-Умножьте a с транспонированием bt
 
 **Нативный результат:** `void`.
 
@@ -484,6 +509,8 @@ math\linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
 <a id="method-capi_8b99ed3c63cc877c"></a>
 ## `mf16_mul_s`
 
+Операции над матрицей и скалярной матрицей и псевдонимом dest.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -495,8 +522,6 @@ math\linear\libfixmatrix\mf16_mul_bt(input_dest input_a input_bt)
 ```c
 void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
 ```
-
-Операции над матрицей и скалярной матрицей и псевдонимом dest.
 
 **Нативный результат:** `void`.
 
@@ -516,6 +541,8 @@ math\linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
 <a id="method-capi_430c6b6cd34a0b11"></a>
 ## `mf16_qr_decomposition`
 
+QR-разложение матрицы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -529,7 +556,16 @@ math\linear\libfixmatrix\mf16_mul_s(input_dest input_matrix input_scalar)
 void mf16_qr_decomposition ( mf16 * q , mf16 * r , const mf16 * matrix , int reorthogonalize )
 ```
 
-QR-разложение матрицы
+**Нативный результат:** `void`.
+
+**Форма вызова [`mf16_qr_decomposition`](../math.lm2#L33716):**
+
+```lm2
+math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Находит Q и R так, что QR = A, Q является ортогональным, а R является верхнетреугольным.
 
@@ -543,13 +579,7 @@ QR-разложение матрицы
 
 В mf16_qr_decomposition q и матрица или, альтернативно, r и матрица могут быть псевдонимами, т.е. указывать на одну и ту же ячейку memory.
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`mf16_qr_decomposition`](../math.lm2#L33716):**
-
-```lm2
-math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
-```
+</details>
 
 **Реализация C:** [fixmatrix.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-282)
 
@@ -560,6 +590,8 @@ math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix inpu
 
 <a id="method-capi_3ad3cbe1f15c479f"></a>
 ## `mf16_solve`
+
+Решение системы линейных уравнений Ax = b или, что то же самое, левого деления A\b с использованием QR-разложения. Матрица — это b, а x сохраняется в dest. Dest может иметь псевдоним с матрицей или q, но не с r. матрица может иметь несколько столбцов, которые затем решаются независимо. Если вы действительно хотите и думаете, что инвертировать матрицы — это хорошая идея, вы можете сделать это, передав идентификационную матрицу как 'matrix'.
 
 ### Аргументы
 
@@ -573,8 +605,6 @@ math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix inpu
 ```c
 void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * matrix )
 ```
-
-Решение системы линейных уравнений Ax = b или, что то же самое, левого деления A\b с использованием QR-разложения. Матрица — это b, а x сохраняется в dest. Dest может иметь псевдоним с матрицей или q, но не с r. матрица может иметь несколько столбцов, которые затем решаются независимо. Если вы действительно хотите и думаете, что инвертировать матрицы — это хорошая идея, вы можете сделать это, передав идентификационную матрицу как 'matrix'.
 
 **Нативный результат:** `void`.
 
@@ -624,6 +654,8 @@ math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
 <a id="method-capi_19748d40ecea5ec3"></a>
 ## `mf16_transpose`
 
+Операции с одной матрицей и псевдонимом dest can.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -635,11 +667,6 @@ math\linear\libfixmatrix\mf16_sub(input_dest input_a input_b)
 void mf16_transpose ( mf16 * dest , const mf16 * matrix )
 ```
 
-Операции с одной матрицей и псевдонимом dest can.
-
-****************************** Операции над одной матрицей *
-*******************************
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mf16_transpose`](../math.lm2#L33593):**
@@ -647,6 +674,14 @@ void mf16_transpose ( mf16 * dest , const mf16 * matrix )
 ```lm2
 math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+****************************** Операции над одной матрицей *
+*******************************
+
+</details>
 
 **Реализация C:** [fixmatrix.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=ru#line-176)
 
@@ -657,6 +692,8 @@ math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
 
 <a id="method-capi_53fa2f5972d1b2e0"></a>
 ## `print_fix16_t`
+
+Все function print_*() имеют интерфейс, аналогичный fprintf().
 
 ### Аргументы
 
@@ -670,8 +707,6 @@ math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
 ```c
 void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_fast8_t decimals )
 ```
-
-Все function print_*() имеют интерфейс, аналогичный fprintf().
 
 **Нативный результат:** `void`.
 
@@ -807,6 +842,8 @@ math\linear\libfixmatrix\print_v3d(input_stream input_vector)
 <a id="method-capi_7e5420bcffd72436"></a>
 ## `qf16_add`
 
+Добавьте два кватерниона, dest = q + r
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -818,8 +855,6 @@ math\linear\libfixmatrix\print_v3d(input_stream input_vector)
 ```c
 void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )
 ```
-
-Добавьте два кватерниона, dest = q + r
 
 **Нативный результат:** `void`.
 
@@ -839,6 +874,8 @@ math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
 <a id="method-capi_2449dd299436a853"></a>
 ## `qf16_avg`
 
+Средневзвешенное значение двух кватернионов. Думайте об этом как q = w * q1 + (1 - w) * q2, но внутренний алгоритм учитывает отношения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -852,10 +889,6 @@ math\linear\libfixmatrix\qf16_add(input_dest input_q input_r)
 void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight )
 ```
 
-Средневзвешенное значение двух кватернионов. Думайте об этом как q = w * q1 + (1 - w) * q2, но внутренний алгоритм учитывает отношения.
-
-Средневзвешенное значение См. http://www.acsu.buffalo.edu/~johnc/ave_sfm07.pdf.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`qf16_avg`](../math.lm2#L33809):**
@@ -863,6 +896,13 @@ void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight
 ```lm2
 math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Средневзвешенное значение См. http://www.acsu.buffalo.edu/~johnc/ave_sfm07.pdf.
+
+</details>
 
 **Реализация C:** [fixquat.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-89)
 
@@ -874,6 +914,8 @@ math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
 <a id="method-capi_424ff4a7a943b459"></a>
 ## `qf16_conj`
 
+Сопряженное кватерниона
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -884,8 +926,6 @@ math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
 ```c
 void qf16_conj ( qf16 * dest , const qf16 * q )
 ```
-
-Сопряженное кватерниона
 
 **Нативный результат:** `void`.
 
@@ -905,6 +945,8 @@ math\linear\libfixmatrix\qf16_conj(input_dest input_q)
 <a id="method-capi_0d7ed99fafeb573e"></a>
 ## `qf16_div_s`
 
+Разделить кватернион на скаляр
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -916,8 +958,6 @@ math\linear\libfixmatrix\qf16_conj(input_dest input_q)
 ```c
 void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )
 ```
-
-Разделить кватернион на скаляр
 
 **Нативный результат:** `void`.
 
@@ -937,6 +977,8 @@ math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
 <a id="method-capi_b8b10c164bbc214e"></a>
 ## `qf16_dot`
 
+Скалярное произведение двух кватернионов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -949,8 +991,6 @@ math\linear\libfixmatrix\qf16_div_s(input_dest input_q input_s)
 ```c
 fix16_t qf16_dot ( const qf16 * q , const qf16 * r )
 ```
-
-Скалярное произведение двух кватернионов
 
 **Нативный результат:** `fix16_t`.
 
@@ -970,6 +1010,8 @@ math\linear\libfixmatrix\qf16_dot(input_q input_r)
 <a id="method-capi_46412928403c9f3d"></a>
 ## `qf16_from_axis_angle`
 
+Единичный кватернион от оси и угла. Ось должна иметь единичную длину и угол в радианах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -981,8 +1023,6 @@ math\linear\libfixmatrix\qf16_dot(input_q input_r)
 ```c
 void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )
 ```
-
-Единичный кватернион от оси и угла. Ось должна иметь единичную длину и угол в радианах.
 
 **Нативный результат:** `void`.
 
@@ -1032,6 +1072,8 @@ math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
 <a id="method-capi_8ec9bb6f01782916"></a>
 ## `qf16_mul`
 
+Умножьте два кватерниона, dest = q * r.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1044,10 +1086,6 @@ math\linear\libfixmatrix\qf16_from_v3d(input_q input_v input_a)
 void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
 ```
 
-Умножьте два кватерниона, dest = q * r.
-
-Умножьте два кватерниона, dest = a * b.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`qf16_mul`](../math.lm2#L33792):**
@@ -1055,6 +1093,13 @@ void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
 ```lm2
 math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Умножьте два кватерниона, dest = a * b.
+
+</details>
 
 **Реализация C:** [fixquat.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-14)
 
@@ -1065,6 +1110,8 @@ math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
 
 <a id="method-capi_7c4add17fbb1e0a8"></a>
 ## `qf16_mul_s`
+
+Умножить кватернион на скаляр
 
 ### Аргументы
 
@@ -1077,8 +1124,6 @@ math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
 ```c
 void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )
 ```
-
-Умножить кватернион на скаляр
 
 **Нативный результат:** `void`.
 
@@ -1098,6 +1143,8 @@ math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
 <a id="method-capi_5ca2106055515a97"></a>
 ## `qf16_norm`
 
+Кватернионная норма
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1109,8 +1156,6 @@ math\linear\libfixmatrix\qf16_mul_s(input_dest input_q input_s)
 ```c
 fix16_t qf16_norm ( const qf16 * q )
 ```
-
-Кватернионная норма
 
 **Нативный результат:** `fix16_t`.
 
@@ -1130,6 +1175,8 @@ math\linear\libfixmatrix\qf16_norm(input_q)
 <a id="method-capi_ab3d6b934ae953d0"></a>
 ## `qf16_normalize`
 
+Нормализовать кватернион
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1140,8 +1187,6 @@ math\linear\libfixmatrix\qf16_norm(input_q)
 ```c
 void qf16_normalize ( qf16 * dest , const qf16 * q )
 ```
-
-Нормализовать кватернион
 
 **Нативный результат:** `void`.
 
@@ -1161,6 +1206,8 @@ math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
 <a id="method-capi_f7e0c40787bdfe37"></a>
 ## `qf16_pow`
 
+Степень кватерниона (возведение в степень)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1173,10 +1220,6 @@ math\linear\libfixmatrix\qf16_normalize(input_dest input_q)
 void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
 ```
 
-Степень кватерниона (возведение в степень)
-
-Кватернионная мощность
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`qf16_pow`](../math.lm2#L33749):**
@@ -1184,6 +1227,13 @@ void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
 ```lm2
 math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Кватернионная мощность
+
+</details>
 
 **Реализация C:** [fixquat.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=ru#line-69)
 
@@ -1194,6 +1244,8 @@ math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
 
 <a id="method-capi_adf80ad7aeb7cb19"></a>
 ## `qf16_rotate`
+
+Поворот вектора с помощью кватерниона
 
 ### Аргументы
 
@@ -1206,8 +1258,6 @@ math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
 ```c
 void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )
 ```
-
-Поворот вектора с помощью кватерниона
 
 **Нативный результат:** `void`.
 
@@ -1227,6 +1277,8 @@ math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
 <a id="method-capi_e895db2fac699dbc"></a>
 ## `qf16_to_matrix`
 
+Единичный кватернион к матрице вращения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1237,8 +1289,6 @@ math\linear\libfixmatrix\qf16_rotate(input_dest input_q input_v)
 ```c
 void qf16_to_matrix ( mf16 * dest , const qf16 * q )
 ```
-
-Единичный кватернион к матрице вращения
 
 **Нативный результат:** `void`.
 
@@ -1287,6 +1337,8 @@ math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
 <a id="method-capi_bb07c74937b31e4f"></a>
 ## `v2d_add`
 
+Основная арифметика
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1298,8 +1350,6 @@ math\linear\libfixmatrix\qf16_to_v3d(input_v input_q)
 ```c
 void v2d_add ( v2d * dest , const v2d * a , const v2d * b )
 ```
-
-Основная арифметика
 
 **Нативный результат:** `void`.
 
@@ -1349,6 +1399,8 @@ math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
 <a id="method-capi_0200870c1a405c7c"></a>
 ## `v2d_dot`
 
+Скалярное произведение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1361,8 +1413,6 @@ math\linear\libfixmatrix\v2d_div_s(input_dest input_a input_b)
 ```c
 fix16_t v2d_dot ( const v2d * a , const v2d * b )
 ```
-
-Скалярное произведение
 
 **Нативный результат:** `fix16_t`.
 
@@ -1412,6 +1462,8 @@ math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
 <a id="method-capi_116d8407d7e2e312"></a>
 ## `v2d_norm`
 
+Норма
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1423,8 +1475,6 @@ math\linear\libfixmatrix\v2d_mul_s(input_dest input_a input_b)
 ```c
 fix16_t v2d_norm ( const v2d * a )
 ```
-
-Норма
 
 **Нативный результат:** `fix16_t`.
 
@@ -1488,6 +1538,8 @@ math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
 <a id="method-capi_8e0f0da3ab9f40da"></a>
 ## `v2d_rotate`
 
+Вращение (положительное направление = против часовой стрелки, угол в радианах)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1499,8 +1551,6 @@ math\linear\libfixmatrix\v2d_normalize(input_dest input_a)
 ```c
 void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )
 ```
-
-Вращение (положительное направление = против часовой стрелки, угол в радианах)
 
 **Нативный результат:** `void`.
 
@@ -1550,6 +1600,8 @@ math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
 <a id="method-capi_001a2a64d8f1e3ef"></a>
 ## `v3d_add`
 
+Основная арифметика
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1561,8 +1613,6 @@ math\linear\libfixmatrix\v2d_sub(input_dest input_a input_b)
 ```c
 void v3d_add ( v3d * dest , const v3d * a , const v3d * b )
 ```
-
-Основная арифметика
 
 **Нативный результат:** `void`.
 
@@ -1582,6 +1632,8 @@ math\linear\libfixmatrix\v3d_add(input_dest input_a input_b)
 <a id="method-capi_b0f9f67632c9f374"></a>
 ## `v3d_cross`
 
+Перекрестное произведение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1593,8 +1645,6 @@ math\linear\libfixmatrix\v3d_add(input_dest input_a input_b)
 ```c
 void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )
 ```
-
-Перекрестное произведение
 
 **Нативный результат:** `void`.
 
@@ -1644,6 +1694,8 @@ math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
 <a id="method-capi_d2a7f51042d2c690"></a>
 ## `v3d_dot`
 
+Скалярное произведение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1656,8 +1708,6 @@ math\linear\libfixmatrix\v3d_div_s(input_dest input_a input_b)
 ```c
 fix16_t v3d_dot ( const v3d * a , const v3d * b )
 ```
-
-Скалярное произведение
 
 **Нативный результат:** `fix16_t`.
 
@@ -1707,6 +1757,8 @@ math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
 <a id="method-capi_b0bf8822bf94a129"></a>
 ## `v3d_norm`
 
+Норма
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1718,8 +1770,6 @@ math\linear\libfixmatrix\v3d_mul_s(input_dest input_a input_b)
 ```c
 fix16_t v3d_norm ( const v3d * a )
 ```
-
-Норма
 
 **Нативный результат:** `fix16_t`.
 

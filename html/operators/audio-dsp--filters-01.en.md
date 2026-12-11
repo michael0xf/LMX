@@ -58,6 +58,21 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\bilinear_nd(input__b input__b_order input__a input__a_order input__m input__bd input__ad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  b[0] + b[1]*s + ... + b[nb]*s^(nb-1)
+  H(s) =   ------------------------------------
+  a[0] + a[1]*s + ... + a[na]*s^(na-1)
+
+  computes H(z) = H( s -> _m*(z-1)/(z+1) ) and expands as
+
+  bd[0] + bd[1]*z^-1 + ... + bd[nb]*z^-n
+  H(z) =   --------------------------------------
+  ad[0] + ad[1]*z^-1 + ... + ad[nb]*z^-m
+
+  </details>
+
   **C implementation:** [iirdes.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=en#line-294)
 
   Source: [liquid.h:3054](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3054) · [liquid.h:3074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3074)
@@ -93,6 +108,17 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\butter_azpkf(input__n input__za input__pa input__ka)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compute analog zeros, poles, gain of low-pass Butterworth
+  filter, grouping complex conjugates together. If filter
+  order is odd, the single real pole (-1) is at the end of
+  the array.  There are no zeros for the analog Butterworth
+  filter.  The gain is unity.
+
+  </details>
 
   **C implementation:** [butter.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fbutter.c&lang=en#line-44)
 
@@ -213,6 +239,14 @@ Design filters and process sample sequences.
 
   The estimated number of filter coefficients is stored in `taps`.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  estimate required filter length given transition bandwidth and
+  stop-band attenuation
+
+  </details>
+
   **C implementation:** [firdes.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-76)
 
   Source: [firdes.c:72](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L72) · [liquid.h:2627](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2627)
@@ -230,6 +264,13 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\fir_group_delay(input__h input__n input__fc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compute group delay for a FIR filter
+
+  </details>
 
   **C implementation:** [group_delay.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fgroup_delay.c&lang=en#line-34)
 
@@ -249,6 +290,13 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\firdespm_copy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy object
+
+  </details>
+
   **C implementation:** [firdespm.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=en#line-413)
 
   Source: [firdespm.c:412](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdespm.c#L412) · [liquid.h:2741](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2741)
@@ -266,6 +314,13 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\firdespm_create(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create firdespm object
+
+  </details>
 
   **C implementation:** [firdespm.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=en#line-221)
 
@@ -375,6 +430,13 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\firdespm_run(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype input__h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  run filter design (full life cycle of object)
+
+  </details>
+
   **C implementation:** [firdespm.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=en#line-142)
 
   Source: [firdespm.c:133](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdespm.c#L133) · [liquid.h:2668](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2668)
@@ -392,6 +454,13 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\iir_group_delay(input__b input__nb input__a input__na input__fc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compute group delay for an IIR filter
+
+  </details>
 
   **C implementation:** [group_delay.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fgroup_delay.c&lang=en#line-64)
 

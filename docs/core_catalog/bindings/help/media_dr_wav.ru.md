@@ -34,6 +34,8 @@ WaveSample:
 <a id="method-capi_50ba181697b2e286"></a>
 ## `drwav_alaw_to_f32`
 
+function низкого уровня для преобразования выборок по закону A в выборки с плавающей запятой IEEE 32-bit.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -45,8 +47,6 @@ WaveSample:
 ```c
 DRWAV_API void drwav_alaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок по закону A в выборки с плавающей запятой IEEE 32-bit.
 
 **Нативный результат:** `void`.
 
@@ -66,6 +66,8 @@ audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_ab16f5d45c205097"></a>
 ## `drwav_alaw_to_s16`
 
+function низкого уровня для преобразования выборок A-law в подписанные 16-битные выборки PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -77,8 +79,6 @@ audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_alaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок A-law в подписанные 16-битные выборки PCM.
 
 **Нативный результат:** `void`.
 
@@ -98,6 +98,8 @@ audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_f88f3b8907790d75"></a>
 ## `drwav_alaw_to_s32`
 
+function низкого уровня для преобразования выборок A-law в подписанные 32-битные выборки PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -109,8 +111,6 @@ audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_alaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок A-law в подписанные 32-битные выборки PCM.
 
 **Нативный результат:** `void`.
 
@@ -250,6 +250,8 @@ audio\dr_wav\drwav_bytes_to_s64(input_data)
 <a id="method-capi_2a94760335a88863"></a>
 ## `drwav_bytes_to_u16`
 
+Преобразует byte из stream WAV в размерный type с собственным порядком byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -261,8 +263,6 @@ audio\dr_wav\drwav_bytes_to_s64(input_data)
 ```c
 DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )
 ```
-
-Преобразует byte из stream WAV в размерный type с собственным порядком byte.
 
 **Нативный результат:** `drwav_uint16`.
 
@@ -357,6 +357,8 @@ audio\dr_wav\drwav_bytes_to_u64(input_data)
 <a id="method-capi_5cb3d4533bf79bda"></a>
 ## `drwav_f32_to_s16`
 
+function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 16-bit PCM со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -368,8 +370,6 @@ audio\dr_wav\drwav_bytes_to_u64(input_data)
 ```c
 DRWAV_API void drwav_f32_to_s16 ( drwav_int16 * pOut , const float * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 16-bit PCM со знаком.
 
 **Нативный результат:** `void`.
 
@@ -389,6 +389,8 @@ audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_57774f7e9170ec67"></a>
 ## `drwav_f32_to_s32`
 
+function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 32-bit PCM со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -400,8 +402,6 @@ audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_f32_to_s32 ( drwav_int32 * pOut , const float * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 32-bit PCM со знаком.
 
 **Нативный результат:** `void`.
 
@@ -421,6 +421,8 @@ audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_489b6061adc0fe7f"></a>
 ## `drwav_f64_to_f32`
 
+function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки с плавающей запятой IEEE 32-bit.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -432,8 +434,6 @@ audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_f64_to_f32 ( float * pOut , const double * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки с плавающей запятой IEEE 32-bit.
 
 **Нативный результат:** `void`.
 
@@ -453,6 +453,8 @@ audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_68c40252bc7395a7"></a>
 ## `drwav_f64_to_s16`
 
+function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 16-bit PCM со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -464,8 +466,6 @@ audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_f64_to_s16 ( drwav_int16 * pOut , const double * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 16-bit PCM со знаком.
 
 **Нативный результат:** `void`.
 
@@ -485,6 +485,8 @@ audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_d1769036ef2fabe2"></a>
 ## `drwav_f64_to_s32`
 
+function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 32-bit PCM со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -496,8 +498,6 @@ audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_f64_to_s32 ( drwav_int32 * pOut , const double * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 32-bit PCM со знаком.
 
 **Нативный результат:** `void`.
 
@@ -547,6 +547,8 @@ audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 <a id="method-capi_001fdb51ec9c13d9"></a>
 ## `drwav_fourcc_equal`
 
+Сравнивает четырехсимвольный код с целью проверки type фрагмента RIFF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -559,8 +561,6 @@ audio\dr_wav\drwav_fmt_get_format(input_pFMT)
 ```c
 DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char * b )
 ```
-
-Сравнивает четырехсимвольный код с целью проверки type фрагмента RIFF.
 
 **Нативный результат:** `drwav_bool32`.
 
@@ -580,6 +580,8 @@ audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 <a id="method-capi_4a4b1f85831acf7e"></a>
 ## `drwav_free`
 
+Освобождает данные, которые были выделены внутри dr_wav.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -590,8 +592,6 @@ audio\dr_wav\drwav_fourcc_equal(input_a input_b)
 ```c
 DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Освобождает данные, которые были выделены внутри dr_wav.
 
 **Нативный результат:** `void`.
 
@@ -611,6 +611,8 @@ audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 <a id="method-capi_68d4c98938a7aa04"></a>
 ## `drwav_get_cursor_in_pcm_frames`
 
+Получает текущую позицию чтения в frame PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -623,8 +625,6 @@ audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
 ```c
 DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uint64 * pCursor )
 ```
-
-Получает текущую позицию чтения в frame PCM.
 
 **Нативный результат:** `drwav_result`.
 
@@ -644,6 +644,8 @@ audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
 <a id="method-capi_f215a85078f5a346"></a>
 ## `drwav_get_length_in_pcm_frames`
 
+Получает длину файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -656,8 +658,6 @@ audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
 ```c
 DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uint64 * pLength )
 ```
-
-Получает длину файла.
 
 **Нативный результат:** `drwav_result`.
 
@@ -677,6 +677,8 @@ audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
 <a id="method-capi_38e735d69d31ee59"></a>
 ## `drwav_guid_equal`
 
+Сравнивает GUID с целью проверки type чанка Wave64.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -689,8 +691,6 @@ audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
 ```c
 DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drwav_uint8 b [ 16 ] )
 ```
-
-Сравнивает GUID с целью проверки type чанка Wave64.
 
 **Нативный результат:** `drwav_bool32`.
 
@@ -710,6 +710,8 @@ audio\dr_wav\drwav_guid_equal(input_a input_b)
 <a id="method-capi_bf92eed806b5b001"></a>
 ## `drwav_init`
 
+Инициализирует предварительно выделенный object drwav для чтения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -727,7 +729,16 @@ audio\dr_wav\drwav_guid_equal(input_a input_b)
 DRWAV_API drwav_bool32 drwav_init ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Инициализирует предварительно выделенный object drwav для чтения.
+**Нативный результат:** `drwav_bool32`.
+
+**Форма вызова [`drwav_init`](../audio.lm2#L3725):**
+
+```lm2
+audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 pWav                         [out]          A pointer на инициализируемый object drwav.
 onRead                       [in]           function, вызываемая, когда данные необходимо прочитать с клиента.
@@ -752,13 +763,7 @@ callback onChunk не вызывается для фрагментов WAVE ил
 
 См. также: drwav_init_file(), drwav_init_memory(), drwav_uninit()
 
-**Нативный результат:** `drwav_bool32`.
-
-**Форма вызова [`drwav_init`](../audio.lm2#L3725):**
-
-```lm2
-audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:4019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4019)
 
@@ -808,6 +813,8 @@ audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell inp
 <a id="method-capi_1d78958808f43284"></a>
 ## `drwav_init_file`
 
+Помощник для инициализации волнового файла для чтения с помощью stdio.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -822,10 +829,6 @@ audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell inp
 DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Помощник для инициализации волнового файла для чтения с помощью stdio.
-
-Он удерживает внутренний object FILE до вызова drwav_uninit(). Имейте это в виду, если вы кэшируете object drwav, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
-
 **Нативный результат:** `drwav_bool32`.
 
 **Форма вызова [`drwav_init_file`](../audio.lm2#L3446):**
@@ -833,6 +836,13 @@ DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , 
 ```lm2
 audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Он удерживает внутренний object FILE до вызова drwav_uninit(). Имейте это в виду, если вы кэшируете object drwav, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:5459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5459)
 
@@ -1012,6 +1022,8 @@ audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_fla
 <a id="method-capi_db60c6ab041f16ff"></a>
 ## `drwav_init_file_write`
 
+Помощник для инициализации волнового файла для записи с помощью stdio.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1027,10 +1039,6 @@ audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_fla
 DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Помощник для инициализации волнового файла для записи с помощью stdio.
-
-Он удерживает внутренний object FILE до вызова drwav_uninit(). Имейте это в виду, если вы кэшируете object drwav, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
-
 **Нативный результат:** `drwav_bool32`.
 
 **Форма вызова [`drwav_init_file_write`](../audio.lm2#L3498):**
@@ -1038,6 +1046,13 @@ DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filen
 ```lm2
 audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Он удерживает внутренний object FILE до вызова drwav_uninit(). Имейте это в виду, если вы кэшируете object drwav, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:5581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5581)
 
@@ -1218,6 +1233,8 @@ audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat inp
 <a id="method-capi_6ed06742887fccb8"></a>
 ## `drwav_init_memory`
 
+Помощник для инициализации loader из заранее выделенного buffer memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1233,12 +1250,6 @@ audio\dr_wav\drwav_init_file_write_w(input_pWav input_filename input_pFormat inp
 DRWAV_API drwav_bool32 drwav_init_memory ( drwav * pWav , const void * data , size_t dataSize , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Помощник для инициализации loader из заранее выделенного buffer memory.
-
-Это не создает копию данных. Приложение должно гарантировать, что buffer остается действительным в течение всего времени существования object drwav.
-
-buffer должен содержать содержимое всего волнового файла, а не только данные выборки.
-
 **Нативный результат:** `drwav_bool32`.
 
 **Форма вызова [`drwav_init_memory`](../audio.lm2#L3555):**
@@ -1246,6 +1257,15 @@ buffer должен содержать содержимое всего волн�
 ```lm2
 audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это не создает копию данных. Приложение должно гарантировать, что buffer остается действительным в течение всего времени существования object drwav.
+
+buffer должен содержать содержимое всего волнового файла, а не только данные выборки.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:5759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5759)
 
@@ -1327,6 +1347,8 @@ audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSiz
 <a id="method-capi_f98514bfe0f9373f"></a>
 ## `drwav_init_memory_write`
 
+Помощник для инициализации модуля записи, который выводит данные в buffer memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1343,12 +1365,6 @@ audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSiz
 DRWAV_API drwav_bool32 drwav_init_memory_write ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Помощник для инициализации модуля записи, который выводит данные в buffer memory.
-
-dr_wav будет управлять выделением memory, однако освобождать данные с помощью drwav_free() должен вызывающий абонент.
-
-buffer останется выделенным даже после вызова drwav_uninit(). buffer не следует считать действительным до тех пор, пока не будет вызван drwav_uninit().
-
 **Нативный результат:** `drwav_bool32`.
 
 **Форма вызова [`drwav_init_memory_write`](../audio.lm2#L4212):**
@@ -1356,6 +1372,15 @@ buffer останется выделенным даже после вызова 
 ```lm2
 audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+dr_wav будет управлять выделением memory, однако освобождать данные с помощью drwav_free() должен вызывающий абонент.
+
+buffer останется выделенным даже после вызова drwav_uninit(). buffer не следует считать действительным до тех пор, пока не будет вызван drwav_uninit().
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:5821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5821)
 
@@ -1473,6 +1498,8 @@ audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input
 <a id="method-capi_1f882198d69d8dd6"></a>
 ## `drwav_init_write`
 
+Инициализирует предварительно выделенный object drwav для записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1490,7 +1517,16 @@ audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input
 DRWAV_API drwav_bool32 drwav_init_write ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Инициализирует предварительно выделенный object drwav для записи.
+**Нативный результат:** `drwav_bool32`.
+
+**Форма вызова [`drwav_init_write`](../audio.lm2#L4129):**
+
+```lm2
+audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 onWrite               [in]           function, вызываемая при необходимости записи данных.
 onSeek                [in]           function, вызываемая при необходимости перемещения позиции записи.
@@ -1507,13 +1543,7 @@ pUserData [in, необязательно] pointer на данные, опред
 
 См. также: drwav_init_file_write(), drwav_init_memory_write(), drwav_uninit()
 
-**Нативный результат:** `drwav_bool32`.
-
-**Форма вызова [`drwav_init_write`](../audio.lm2#L4129):**
-
-```lm2
-audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:4778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4778)
 
@@ -1632,6 +1662,8 @@ audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWri
 <a id="method-capi_d109876f7a7ed32f"></a>
 ## `drwav_mulaw_to_f32`
 
+function низкого уровня для преобразования выборок U-law в выборки IEEE 32-bit с плавающей запятой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1643,8 +1675,6 @@ audio\dr_wav\drwav_init_write_with_metadata(input_pWav input_pFormat input_onWri
 ```c
 DRWAV_API void drwav_mulaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок U-law в выборки IEEE 32-bit с плавающей запятой.
 
 **Нативный результат:** `void`.
 
@@ -1664,6 +1694,8 @@ audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_76893a747d24d299"></a>
 ## `drwav_mulaw_to_s16`
 
+function низкого уровня для преобразования выборок U-law в подписанные 16-битные выборки PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1675,8 +1707,6 @@ audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_mulaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок U-law в подписанные 16-битные выборки PCM.
 
 **Нативный результат:** `void`.
 
@@ -1696,6 +1726,8 @@ audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_aa01665184b3d8e7"></a>
 ## `drwav_mulaw_to_s32`
 
+function низкого уровня для преобразования выборок U-law в подписанные 32-битные выборки PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1707,8 +1739,6 @@ audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_mulaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования выборок U-law в подписанные 32-битные выборки PCM.
 
 **Нативный результат:** `void`.
 
@@ -1765,6 +1795,8 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 <a id="method-capi_77ff4621b798a080"></a>
 ## `drwav_open_and_read_pcm_frames_s16`
 
+Открывает и читает весь WAV-файл за одну операцию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1784,10 +1816,6 @@ audio\dr_wav\drwav_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 DRWAV_API drwav_int16 * drwav_open_and_read_pcm_frames_s16 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает и читает весь WAV-файл за одну операцию.
-
-return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
-
 **Нативный результат:** `drwav_int16 *`.
 
 **Форма вызова [`drwav_open_and_read_pcm_frames_s16`](../audio.lm2#L3352):**
@@ -1795,6 +1823,13 @@ return value — это выделенный в heap buffer, содержащи�
 ```lm2
 audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:8311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8311)
 
@@ -1911,6 +1946,8 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_chan
 <a id="method-capi_74821280f041fba7"></a>
 ## `drwav_open_file_and_read_pcm_frames_s16`
 
+Открывает и декодирует весь WAV-файл за одну операцию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1927,10 +1964,6 @@ audio\dr_wav\drwav_open_file_and_read_pcm_frames_f32_w(input_filename input_chan
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает и декодирует весь WAV-файл за одну операцию.
-
-return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
-
 **Нативный результат:** `drwav_int16 *`.
 
 **Форма вызова [`drwav_open_file_and_read_pcm_frames_s16`](../audio.lm2#L3153):**
@@ -1938,6 +1971,13 @@ return value — это выделенный в heap buffer, содержащи�
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:8375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8375)
 
@@ -2086,6 +2126,8 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize
 <a id="method-capi_117d7d0a27773e19"></a>
 ## `drwav_open_memory_and_read_pcm_frames_s16`
 
+Открывает и декодирует весь WAV-файл из блока memory за одну операцию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2103,10 +2145,6 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_f32(input_data input_dataSize
 DRWAV_API drwav_int16 * drwav_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает и декодирует весь WAV-файл из блока memory за одну операцию.
-
-return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
-
 **Нативный результат:** `drwav_int16 *`.
 
 **Форма вызова [`drwav_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L3191):**
@@ -2114,6 +2152,13 @@ return value — это выделенный в heap buffer, содержащи�
 ```lm2
 audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+return value — это выделенный в heap buffer, содержащий аудиоданные. Используйте drwav_free(), чтобы освободить buffer.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:8505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8505)
 
@@ -2160,6 +2205,8 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize
 <a id="method-capi_3a67d69966095e3f"></a>
 ## `drwav_read_pcm_frames`
 
+Считывает указанное количество frame PCM из файла WAV.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2174,7 +2221,16 @@ audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s32(input_data input_dataSize
 DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
 ```
 
-Считывает указанное количество frame PCM из файла WAV.
+**Нативный результат:** `drwav_uint64`.
+
+**Форма вызова [`drwav_read_pcm_frames`](../audio.lm2#L3782):**
+
+```lm2
+audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Выходные данные будут иметь внутренний format файла, преобразованный в собственный byte order. Используйте drwav_read_pcm_frames_s16/f32/s32() для чтения данных в определенном format.
 
@@ -2184,13 +2240,7 @@ DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 frame
 
 pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
 
-**Нативный результат:** `drwav_uint64`.
-
-**Форма вызова [`drwav_read_pcm_frames`](../audio.lm2#L3782):**
-
-```lm2
-audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
-```
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:6067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6067)
 
@@ -2234,6 +2284,8 @@ audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBuffe
 <a id="method-capi_22fbebefbef5e9eb"></a>
 ## `drwav_read_pcm_frames_f32`
 
+Считывает фрагмент аудиоданных и преобразует его в образцы с плавающей запятой IEEE 32-bit.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2248,14 +2300,6 @@ audio\dr_wav\drwav_read_pcm_frames_be(input_pWav input_framesToRead input_pBuffe
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32 ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
 ```
 
-Считывает фрагмент аудиоданных и преобразует его в образцы с плавающей запятой IEEE 32-bit.
-
-pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
-
-Возвращает количество фактически прочитанных frame PCM.
-
-Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
-
 **Нативный результат:** `drwav_uint64`.
 
 **Форма вызова [`drwav_read_pcm_frames_f32`](../audio.lm2#L3869):**
@@ -2263,6 +2307,17 @@ pBufferOut может быть NULL, и в этом случае будет вы
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
+
+Возвращает количество фактически прочитанных frame PCM.
+
+Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:7566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7566)
 
@@ -2370,6 +2425,8 @@ audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBuffe
 <a id="method-capi_320367d21209cd34"></a>
 ## `drwav_read_pcm_frames_s16`
 
+Считывает фрагмент аудиоданных и преобразует его в подписанные 16-битные сэмплы PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2384,14 +2441,6 @@ audio\dr_wav\drwav_read_pcm_frames_le(input_pWav input_framesToRead input_pBuffe
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
 ```
 
-Считывает фрагмент аудиоданных и преобразует его в подписанные 16-битные сэмплы PCM.
-
-pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
-
-Возвращает количество фактически прочитанных frame PCM.
-
-Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
-
 **Нативный результат:** `drwav_uint64`.
 
 **Форма вызова [`drwav_read_pcm_frames_s16`](../audio.lm2#L3811):**
@@ -2399,6 +2448,17 @@ pBufferOut может быть NULL, и в этом случае будет вы
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
+
+Возвращает количество фактически прочитанных frame PCM.
+
+Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:7121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7121)
 
@@ -2474,6 +2534,8 @@ audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBu
 <a id="method-capi_9752ad971985c899"></a>
 ## `drwav_read_pcm_frames_s32`
 
+Считывает фрагмент аудиоданных и преобразует его в подписанные 32-битные семплы PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2488,14 +2550,6 @@ audio\dr_wav\drwav_read_pcm_frames_s16le(input_pWav input_framesToRead input_pBu
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
 ```
 
-Считывает фрагмент аудиоданных и преобразует его в подписанные 32-битные семплы PCM.
-
-pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
-
-Возвращает количество фактически прочитанных frame PCM.
-
-Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
-
 **Нативный результат:** `drwav_uint64`.
 
 **Форма вызова [`drwav_read_pcm_frames_s32`](../audio.lm2#L3840):**
@@ -2503,6 +2557,17 @@ pBufferOut может быть NULL, и в этом случае будет вы
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pBufferOut может быть NULL, и в этом случае будет выполнен поиск.
+
+Возвращает количество фактически прочитанных frame PCM.
+
+Если return value меньше <framesToRead>, это означает, что достигнут конец файла.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:8005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8005)
 
@@ -2578,6 +2643,8 @@ audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBu
 <a id="method-capi_9fc407beecafe0c6"></a>
 ## `drwav_read_raw`
 
+Считывает необработанные аудиоданные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2592,7 +2659,16 @@ audio\dr_wav\drwav_read_pcm_frames_s32le(input_pWav input_framesToRead input_pBu
 DRWAV_API size_t drwav_read_raw ( drwav * pWav , size_t bytesToRead , void * pBufferOut )
 ```
 
-Считывает необработанные аудиоданные.
+**Нативный результат:** `size_t`.
+
+**Форма вызова [`drwav_read_raw`](../audio.lm2#L4242):**
+
+```lm2
+audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Это function самого низкого уровня для чтения аудиоданных. Он просто считывает заданное количество byte необработанных данных внутренней выборки.
 
@@ -2602,13 +2678,7 @@ pBufferOut может быть NULL, и в этом случае будет вы
 
 Возвращает количество фактически прочитанных byte.
 
-**Нативный результат:** `size_t`.
-
-**Форма вызова [`drwav_read_raw`](../audio.lm2#L4242):**
-
-```lm2
-audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
-```
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:5943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5943)
 
@@ -2619,6 +2689,8 @@ audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 
 <a id="method-capi_ce6ed1c6f5da1a71"></a>
 ## `drwav_s16_to_f32`
+
+function низкого уровня для преобразования signed 16-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
 ### Аргументы
 
@@ -2631,8 +2703,6 @@ audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
 ```c
 DRWAV_API void drwav_s16_to_f32 ( float * pOut , const drwav_int16 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования signed 16-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
 **Нативный результат:** `void`.
 
@@ -2652,6 +2722,8 @@ audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_ff26cbd7a1b69c77"></a>
 ## `drwav_s16_to_s32`
 
+function низкого уровня для преобразования signed 16-битных выборок PCM в подписанные 32-битовые выборки PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2663,8 +2735,6 @@ audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_s16_to_s32 ( drwav_int32 * pOut , const drwav_int16 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования signed 16-битных выборок PCM в подписанные 32-битовые выборки PCM.
 
 **Нативный результат:** `void`.
 
@@ -2684,6 +2754,8 @@ audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_d58252c9ef3ae40e"></a>
 ## `drwav_s24_to_f32`
 
+function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы IEEE 32-bit с плавающей запятой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2695,8 +2767,6 @@ audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_s24_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы IEEE 32-bit с плавающей запятой.
 
 **Нативный результат:** `void`.
 
@@ -2716,6 +2786,8 @@ audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_9ad4e033e44ef42a"></a>
 ## `drwav_s24_to_s16`
 
+function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 16-bit PCM со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2727,8 +2799,6 @@ audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_s24_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 16-bit PCM со знаком.
 
 **Нативный результат:** `void`.
 
@@ -2748,6 +2818,8 @@ audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_bd1512e94bf85461"></a>
 ## `drwav_s24_to_s32`
 
+function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 32-bit PCM со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2759,8 +2831,6 @@ audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_s24_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 32-bit PCM со знаком.
 
 **Нативный результат:** `void`.
 
@@ -2780,6 +2850,8 @@ audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_5455c8aeab8280ee"></a>
 ## `drwav_s32_to_f32`
 
+function низкого уровня для преобразования signed 32-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2791,8 +2863,6 @@ audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_s32_to_f32 ( float * pOut , const drwav_int32 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования signed 32-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
 **Нативный результат:** `void`.
 
@@ -2812,6 +2882,8 @@ audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_10f3c5c600bbb7b1"></a>
 ## `drwav_s32_to_s16`
 
+function низкого уровня для преобразования signed 32-битных выборок PCM в подписанные 16-битовые выборки PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2823,8 +2895,6 @@ audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_s32_to_s16 ( drwav_int16 * pOut , const drwav_int32 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования signed 32-битных выборок PCM в подписанные 16-битовые выборки PCM.
 
 **Нативный результат:** `void`.
 
@@ -2844,6 +2914,8 @@ audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_820ca0f0465b43c5"></a>
 ## `drwav_seek_to_pcm_frame`
 
+Ищет заданный frame PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2857,10 +2929,6 @@ audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
 DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 targetFrameIndex )
 ```
 
-Ищет заданный frame PCM.
-
-Возвращает true в случае успеха; ложь в противном случае.
-
 **Нативный результат:** `drwav_bool32`.
 
 **Форма вызова [`drwav_seek_to_pcm_frame`](../audio.lm2#L3738):**
@@ -2868,6 +2936,13 @@ DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 tar
 ```lm2
 audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает true в случае успеха; ложь в противном случае.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:6144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6144)
 
@@ -2878,6 +2953,8 @@ audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 
 <a id="method-capi_4871cdaee08a9380"></a>
 ## `drwav_take_ownership_of_metadata`
+
+Возьмите на себя ответственность за object метаданных, которые были выделены с помощью одного из вызовов function init_with_metadata(). function init_with_metdata выполняют выделение одной heap для этих метаданных.
 
 ### Аргументы
 
@@ -2891,12 +2968,6 @@ audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
 ```
 
-Возьмите на себя ответственность за object метаданных, которые были выделены с помощью одного из вызовов function init_with_metadata(). function init_with_metdata выполняют выделение одной heap для этих метаданных.
-
-Полезно, если вы хотите, чтобы данные сохранялись после срока существования object drwav.
-
-Вы должны освободить данные, возвращаемые этой function, с помощью drwav_free().
-
 **Нативный результат:** `drwav_metadata *`.
 
 **Форма вызова [`drwav_take_ownership_of_metadata`](../audio.lm2#L4429):**
@@ -2904,6 +2975,15 @@ DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
 ```lm2
 audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Полезно, если вы хотите, чтобы данные сохранялись после срока существования object drwav.
+
+Вы должны освободить данные, возвращаемые этой function, с помощью drwav_free().
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:4042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4042)
 
@@ -2914,6 +2994,8 @@ audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 
 <a id="method-capi_e05e581e04562fc8"></a>
 ## `drwav_target_write_size_bytes`
+
+Служебная function для определения целевого размера всех записываемых данных (включая все заголовки и фрагменты).
 
 ### Аргументы
 
@@ -2929,18 +3011,6 @@ audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 ```c
 DRWAV_API drwav_uint64 drwav_target_write_size_bytes ( const drwav_data_format * pFormat , drwav_uint64 totalFrameCount , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
 ```
-
-Служебная function для определения целевого размера всех записываемых данных (включая все заголовки и фрагменты).
-
-Возвращает целевой размер в byte.
-
-argument метаданных может быть NULL, что означает отсутствие метаданных.
-
-Полезно, если приложению необходимо знать размер для выделения.
-
-В настоящее время поддерживается запись только в фрагмент RIFF и один фрагмент данных.
-
-См. также: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
 
 **Нативный результат:** `drwav_uint64`.
 
@@ -2968,6 +3038,21 @@ ReadDrwavTargetWriteSizeBytes:
 
 При вызове `run` получим значение типа `drwav_uint64`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает целевой размер в byte.
+
+argument метаданных может быть NULL, что означает отсутствие метаданных.
+
+Полезно, если приложению необходимо знать размер для выделения.
+
+В настоящее время поддерживается запись только в фрагмент RIFF и один фрагмент данных.
+
+См. также: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
+
+</details>
+
 **Реализация в заголовке:** [dr_wav.h:4818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4818)
 
 Источник: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1025) · [dr_wav.h:1038](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1038)
@@ -2977,6 +3062,8 @@ ReadDrwavTargetWriteSizeBytes:
 
 <a id="method-capi_f698380d4dca2a05"></a>
 ## `drwav_u8_to_f32`
+
+function низкого уровня для преобразования unsigned выборок 8-bit PCM в выборки с плавающей запятой IEEE 32-bit.
 
 ### Аргументы
 
@@ -2989,8 +3076,6 @@ ReadDrwavTargetWriteSizeBytes:
 ```c
 DRWAV_API void drwav_u8_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования unsigned выборок 8-bit PCM в выборки с плавающей запятой IEEE 32-bit.
 
 **Нативный результат:** `void`.
 
@@ -3010,6 +3095,8 @@ audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_409274b761970e24"></a>
 ## `drwav_u8_to_s16`
 
+function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 16-битовые выборки PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3021,8 +3108,6 @@ audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_u8_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 16-битовые выборки PCM.
 
 **Нативный результат:** `void`.
 
@@ -3042,6 +3127,8 @@ audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_678a7efe1fc214b3"></a>
 ## `drwav_u8_to_s32`
 
+function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 32-битовые выборки PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3053,8 +3140,6 @@ audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
 ```c
 DRWAV_API void drwav_u8_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 32-битовые выборки PCM.
 
 **Нативный результат:** `void`.
 
@@ -3074,6 +3159,8 @@ audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
 <a id="method-capi_ca3865903a08d756"></a>
 ## `drwav_uninit`
 
+Деинициализирует данный object drwav.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3086,10 +3173,6 @@ audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
 DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
 ```
 
-Деинициализирует данный object drwav.
-
-Используйте это только для object, инициализированных с помощью function drwav_init*() (drwav_init(), drwav_init_ex(), drwav_init_write(), drwav_init_write_sequential()).
-
 **Нативный результат:** `drwav_result`.
 
 **Форма вызова [`drwav_uninit`](../audio.lm2#L4418):**
@@ -3097,6 +3180,13 @@ DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
 ```lm2
 audio\dr_wav\drwav_uninit(input_pWav)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используйте это только для object, инициализированных с помощью function drwav_init*() (drwav_init(), drwav_init_ex(), drwav_init_write(), drwav_init_write_sequential()).
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:5903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5903)
 
@@ -3107,6 +3197,8 @@ audio\dr_wav\drwav_uninit(input_pWav)
 
 <a id="method-capi_4fc665aa28ce59d9"></a>
 ## `drwav_version`
+
+flag для передачи в drwav_init_ex() и т. д.
 
 ### Аргументы
 
@@ -3119,8 +3211,6 @@ audio\dr_wav\drwav_uninit(input_pWav)
 ```c
 DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , drwav_uint32 * pRevision )
 ```
-
-flag для передачи в drwav_init_ex() и т. д.
 
 **Нативный результат:** `void`.
 
@@ -3168,6 +3258,8 @@ audio\dr_wav\drwav_version_string()
 <a id="method-capi_0e5eff81e939f0e6"></a>
 ## `drwav_write_pcm_frames`
 
+Записывает frame PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3182,12 +3274,6 @@ audio\dr_wav\drwav_version_string()
 DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
 ```
 
-Записывает frame PCM.
-
-Возвращает количество записанных frame PCM.
-
-Входные образцы должны быть в byte order с прямым byte order. В архитектурах с прямым byte order входные данные будут преобразованы в формат с прямым byte order. Используйте drwav_write_raw() для записи необработанных аудиоданных без выполнения какого-либо преобразования.
-
 **Нативный результат:** `drwav_uint64`.
 
 **Форма вызова [`drwav_write_pcm_frames`](../audio.lm2#L3753):**
@@ -3195,6 +3281,15 @@ DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 fram
 ```lm2
 audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает количество записанных frame PCM.
+
+Входные образцы должны быть в byte order с прямым byte order. В архитектурах с прямым byte order входные данные будут преобразованы в формат с прямым byte order. Используйте drwav_write_raw() для записи необработанных аудиоданных без выполнения какого-либо преобразования.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:6413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6413)
 
@@ -3270,6 +3365,8 @@ audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pDat
 <a id="method-capi_235f8ad2d7519af8"></a>
 ## `drwav_write_raw`
 
+Записывает необработанные аудиоданные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3284,10 +3381,6 @@ audio\dr_wav\drwav_write_pcm_frames_le(input_pWav input_framesToWrite input_pDat
 DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const void * pData )
 ```
 
-Записывает необработанные аудиоданные.
-
-Возвращает количество фактически записанных byte. Если оно отличается от bytesToWrite, это указывает на ошибку.
-
 **Нативный результат:** `size_t`.
 
 **Форма вызова [`drwav_write_raw`](../audio.lm2#L4227):**
@@ -3295,6 +3388,13 @@ DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const vo
 ```lm2
 audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает количество фактически записанных byte. Если оно отличается от bytesToWrite, это указывает на ошибку.
+
+</details>
 
 **Реализация в заголовке:** [dr_wav.h:6287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6287)
 

@@ -352,12 +352,12 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L579)
 
+  Concatenate several tensors at a certain axis
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Concatenate several tensors at a certain axis
 
   **Call shape [`mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L579):**
 
@@ -375,12 +375,12 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L296)
 
+  Resize image to a certain target using bilinear interpolation
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Resize image to a certain target using bilinear interpolation
 
   **Call shape [`mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L296):**
 
@@ -410,12 +410,12 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L444)
 
+  Main permute function that selects the appropriate implementation
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Main permute function that selects the appropriate implementation
 
   **Call shape [`mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L444):**
 
@@ -433,12 +433,12 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L463)
 
+  Reshape tensor in-place. The old and new shape should be compatible.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Reshape tensor in-place. The old and new shape should be compatible.
 
   **Call shape [`mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L463):**
 
@@ -456,12 +456,12 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L509)
 
+  Tensor slice
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Tensor slice
 
   **Call shape [`mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L509):**
 
@@ -479,12 +479,12 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L407)
 
+  Split tensor into `n_split` parts
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Split tensor into `n_split` parts
 
   **Call shape [`mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L407):**
 
@@ -502,12 +502,12 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L874)
 
+  Squeeze tensor at given axis
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Squeeze tensor at given axis
 
   **Call shape [`mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L874):**
 
@@ -525,12 +525,12 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
 
 - [`tensor\mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L194)
 
+  Unsqueeze at given axis
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Unsqueeze at given axis
 
   **Call shape [`mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L194):**
 
@@ -796,12 +796,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L727)
 
+  Element-wise addition
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Element-wise addition
 
   **Call shape [`mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L727):**
 
@@ -819,12 +819,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L739)
 
+  Element-wise division
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Element-wise division
 
   **Call shape [`mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L739):**
 
@@ -842,12 +842,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L710)
 
+  Element-wise exponentiation
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Element-wise exponentiation
 
   **Call shape [`mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L710):**
 
@@ -877,12 +877,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L426)
 
+  Standardize tensor RGB image. Both mu and std must have 3 elements.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Standardize tensor RGB image. Both mu and std must have 3 elements.
 
   **Call shape [`mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L426):**
 
@@ -900,12 +900,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218)
 
+  Local response norm, as introduced in AlexNet paper
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Local response norm, as introduced in AlexNet paper
 
   **Call shape [`mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218):**
 
@@ -923,12 +923,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L763)
 
+  Element-wise multiplication
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Element-wise multiplication
 
   **Call shape [`mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L763):**
 
@@ -946,12 +946,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L775)
 
+  Element-wise subtraction
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Element-wise subtraction
 
   **Call shape [`mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L775):**
 
@@ -969,12 +969,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L790)
 
+  Clone a tensor. The new tensor will manage its own memory region for its data.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Clone a tensor. The new tensor will manage its own memory region for its data.
 
   **Call shape [`mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L790):**
 
@@ -992,12 +992,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L805)
 
+  Get the number of elements of a tensor
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Get the number of elements of a tensor
 
   **Call shape [`mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L805):**
 
@@ -1015,12 +1015,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L841)
 
+  Helper function to print tensor summary
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Helper function to print tensor summary
 
   **Call shape [`mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L841):**
 
@@ -1038,18 +1038,25 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L483)
 
+  This function pads a tensor with up to 4 dimensions.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  This function pads a tensor with up to 4 dimensions.
 
   **Call shape [`mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L483):**
 
   ```lm2
   tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  constant_val: Value for constant padding (unused in reflect mode)
+
+  </details>
 
   **Implementation in header:** [mint.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2271)
 
@@ -1061,12 +1068,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L863)
 
+  Print tensor content representation
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Print tensor content representation
 
   **Call shape [`mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L863):**
 
@@ -1084,12 +1091,12 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
 
 - [`tensor\mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L160)
 
+  Upsample 4D tensor (NCHW, a batch of images). The scaling mode 0: nearest, 1: bilinear.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Upsample 4D tensor (NCHW, a batch of images). The scaling mode 0: nearest, 1: bilinear.
 
   **Call shape [`mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L160):**
 
@@ -1280,12 +1287,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L751)
 
+  Matrix multiplication. Both a and b must have 2 dimensions.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Matrix multiplication. Both a and b must have 2 dimensions.
 
   **Call shape [`mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L751):**
 
@@ -1367,12 +1374,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L909)
 
+  Affine transformation, i.e., matmul(x, w) + b. Tensor b needs to have one dimension with length of matmul result's trailing dimension. The addition operation will broadcast b along matmul(x, w)'s first dimension.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Affine transformation, i.e., matmul(x, w) + b. Tensor b needs to have one dimension with length of matmul result's trailing dimension. The addition operation will broadcast b along matmul(x, w)'s first dimension.
 
   **Call shape [`mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L909):**
 
@@ -1482,12 +1489,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1528)
 
+  stats and updates running_mean/running_var (EMA); training=false normalises with the running stats instead (eval/inference), matching nn.BatchNorm2d.
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  stats and updates running_mean/running_var (EMA); training=false normalises with the running stats instead (eval/inference), matching nn.BatchNorm2d.
 
   **Call shape [`ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1528):**
 
@@ -1514,12 +1521,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L238)
 
+  Find maximum values along dimensions
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Find maximum values along dimensions
 
   **Call shape [`mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L238):**
 
@@ -1549,12 +1556,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L251)
 
+  Find mean values along dimensions
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Find mean values along dimensions
 
   **Call shape [`mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L251):**
 
@@ -1572,12 +1579,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L264)
 
+  Find minimum values along dimensions
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Find minimum values along dimensions
 
   **Call shape [`mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L264):**
 
@@ -1595,12 +1602,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L384)
 
+  Generic reduce function
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Generic reduce function
 
   **Call shape [`mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L384):**
 
@@ -1618,12 +1625,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L277)
 
+  Find sum values along dimensions
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Find sum values along dimensions
 
   **Call shape [`mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L277):**
 
@@ -1667,12 +1674,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L31)
 
+  Allocate tensor without value initialization
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Allocate tensor without value initialization
 
   **Call shape [`mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L31):**
 
@@ -1690,12 +1697,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L63)
 
+  Allocate tensor and fill the data with a consant value
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Allocate tensor and fill the data with a consant value
 
   **Call shape [`mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L63):**
 
@@ -1713,12 +1720,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L43)
 
+  Allocate tensor and fill the data with random values, ranging from 0 to 1
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Allocate tensor and fill the data with random values, ranging from 0 to 1
 
   **Call shape [`mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L43):**
 
@@ -1736,12 +1743,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L83)
 
+  Allocate tensor and fill the data with a specified array of values
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Allocate tensor and fill the data with a specified array of values
 
   **Call shape [`mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L83):**
 
@@ -1759,12 +1766,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L852)
 
+  Free tensor
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Free tensor
 
   **Call shape [`mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L852):**
 
@@ -1879,12 +1886,12 @@ There are 24 elements, with linear indices 0 through 23.
 
 - [`tensor\mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L676)
 
+  Load image as a tensor with shape of CxHxW. C is the number of channel, H is the image height, and W is the image width
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Load image as a tensor with shape of CxHxW. C is the number of channel, H is the image height, and W is the image width
 
   **Call shape [`mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L676):**
 
@@ -2160,12 +2167,12 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L138)
 
+  Leaky relu
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Leaky relu
 
   **Call shape [`mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L138):**
 
@@ -2183,12 +2190,12 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L819)
 
+  Relu activation function, in-place version.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Relu activation function, in-place version.
 
   **Call shape [`mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L819):**
 
@@ -2219,12 +2226,12 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L830)
 
+  Sigmoid activation function, in-place version.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Sigmoid activation function, in-place version.
 
   **Call shape [`mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L830):**
 
@@ -2242,12 +2249,12 @@ An activation transforms a neuron or layer output. During training, its derivati
 
 - [`tensor\mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L178)
 
+  softmax
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  softmax
 
   **Call shape [`mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L178):**
 
@@ -2425,12 +2432,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L316)
 
+  Adaptive version of average pooling. This typically allows the use of any arbitrary input size to obtain consistent size for the intermediate layer representation.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Adaptive version of average pooling. This typically allows the use of any arbitrary input size to obtain consistent size for the intermediate layer representation.
 
   **Call shape [`mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L316):**
 
@@ -2448,12 +2455,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L338)
 
+  Average pooling
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Average pooling
 
   **Call shape [`mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L338):**
 
@@ -2471,12 +2478,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L559)
 
+  Convolution 2d
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Convolution 2d
 
   **Call shape [`mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L559):**
 
@@ -2494,12 +2501,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L889)
 
+  Pooling by taking average of each channel, reducing each channel's matrix into a single value, i.e., the mean.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Pooling by taking average of each channel, reducing each channel's matrix into a single value, i.e., the mean.
 
   **Call shape [`mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L889):**
 
@@ -2517,12 +2524,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L360)
 
+  This function performs 2D max pooling on a 4D input tensor (NCHW format). It slides a kernel over the input, selecting the maximum value in each of the window.
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  This function performs 2D max pooling on a 4D input tensor (NCHW format). It slides a kernel over the input, selecting the maximum value in each of the window.
 
   **Call shape [`mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L360):**
 
@@ -2540,12 +2547,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2034)
 
+  (padding counts as zero, matching PyTorch's count_include_pad=True default)
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  (padding counts as zero, matching PyTorch's count_include_pad=True default)
 
   **Call shape [`ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2034):**
 
@@ -2794,12 +2801,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650)
 
+  filter (no cross-channel mixing) -- the depthwise half of a depthwise- separable conv; follow with a 1x1 ut_conv2d for the pointwise half.
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  filter (no cross-channel mixing) -- the depthwise half of a depthwise- separable conv; follow with a 1x1 ut_conv2d for the pointwise half.
 
   **Call shape [`ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650):**
 
@@ -2838,12 +2845,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2681)
 
+  ========================================================= Pooling =========================================================
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  ========================================================= Pooling =========================================================
 
   **Call shape [`ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2681):**
 
@@ -2862,6 +2869,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  only needs H,W, which the caller already has from x's own shape.
+
+  </details>
 
   **Implementation in header:** [utensil.h:2588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2588)
 
@@ -2946,12 +2960,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1221)
 
+  ========================================================= LSTM ========================================================= Vanilla single-layer LSTM. The two big matmuls per step (x@W_ih, h@W_hh) go through ut_matmul, so they run on whichever device the weights/inputs are on; the gating nonlinearities and state update are a plain CPU loop, the same way conv1d/conv2d finish their bias-add and layernorm/batchnorm2d compute their statistics. Stacking layers or running bidirectionally is left to the caller — wire two ut_lstm instances together.
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  ========================================================= LSTM ========================================================= Vanilla single-layer LSTM. The two big matmuls per step (x@W_ih, h@W_hh) go through ut_matmul, so they run on whichever device the weights/inputs are on; the gating nonlinearities and state update are a plain CPU loop, the same way conv1d/conv2d finish their bias-add and layernorm/batchnorm2d compute their statistics. Stacking layers or running bidirectionally is left to the caller — wire two ut_lstm instances together.
 
   **Call shape [`ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1221):**
 
@@ -2990,12 +3004,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1843)
 
+  cache may be NULL for an inference-only pass (no per-step gate state is kept, same as passing NULL to any other layer's _forward in this file). Returns h_seq [T,B,hidden]; writes the final state into *h_n/*c_n if given (both freshly owned tensors the caller must free).
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  cache may be NULL for an inference-only pass (no per-step gate state is kept, same as passing NULL to any other layer's _forward in this file). Returns h_seq [T,B,hidden]; writes the final state into *h_n/*c_n if given (both freshly owned tensors the caller must free).
 
   **Call shape [`ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1843):**
 
@@ -3068,12 +3082,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1814)
 
+  state into *c_out:[B,hidden] (required; caller owns the returned tensor and typically feeds it back in as c_prev on the next step).
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  state into *c_out:[B,hidden] (required; caller owns the returned tensor and typically feeds it back in as c_prev on the next step).
 
   **Call shape [`ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1814):**
 
@@ -3099,12 +3113,12 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
 - [`tensor\ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1707)
 
+  out = x @ W + bias
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  out = x @ W + bias
 
   **Call shape [`ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1707):**
 
@@ -3168,12 +3182,12 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L531)
 
+  Perform instance normalization
+
   **Build requirements**
 
   - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
   - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-  Perform instance normalization
 
   **Call shape [`mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L531):**
 
@@ -3443,12 +3457,12 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1762)
 
+  zeroed [B,hidden] tensor at the last step of a sequence). Accumulates into dW_ih/dW_hh/db (caller-owned accumulators, like every other _backward in this file); writes fresh *dx/*dh_prev/*dc_prev.
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  zeroed [B,hidden] tensor at the last step of a sequence). Accumulates into dW_ih/dW_hh/db (caller-owned accumulators, like every other _backward in this file); writes fresh *dx/*dh_prev/*dc_prev.
 
   **Call shape [`ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1762):**
 
@@ -3466,12 +3480,12 @@ A forward pass evaluates the model, a loss function compares it with the target,
 
 - [`tensor\ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1788)
 
+  timestep (zero everywhere except where h_t is actually consumed — e.g. only the last slice populated for a many-to-one classifier that reads h_n). Accumulates into dW_ih/dW_hh/db; returns dx_seq [T,B,in].
+
   **Build requirements**
 
   - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
   - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-  timestep (zero everywhere except where h_t is actually consumed — e.g. only the last slice populated for a many-to-one classifier that reads h_n). Accumulates into dW_ih/dW_hh/db; returns dx_seq [T,B,in].
 
   **Call shape [`ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1788):**
 

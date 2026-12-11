@@ -60,6 +60,52 @@ Entry points and notifications connect application startup, event handling and s
 
   **Call form `SDL_AppEvent`:** application/port-owned hook requires an explicit owner implementation
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Apps implement this function when using SDL_MAIN_USE_CALLBACKS. If using a
+  standard "main" function, you should not supply this.
+
+  This function is called as needed by SDL after SDL_AppInit returns
+  SDL_APP_CONTINUE. It is called once for each new event.
+
+  There is (currently) no guarantee about what thread this will be called
+  from; whatever thread pushes an event onto SDL's queue will trigger this
+  function. SDL is responsible for pumping the event queue between each call
+  to SDL_AppIterate, so in normal operation one should only get events in a
+  serial fashion, but be careful if you have a thread that explicitly calls
+  SDL_PushEvent. SDL itself will push events to the queue on the main thread.
+
+  Events sent to this function are not owned by the app; if you need to save
+  the data, you should copy it.
+
+  This function should not go into an infinite mainloop; it should handle the
+  provided event appropriately and return.
+
+  The `appstate` parameter is an optional pointer provided by the app during
+  SDL_AppInit(). If the app never provided a pointer, this will be NULL.
+
+  If this function returns SDL_APP_CONTINUE, the app will continue normal
+  operation, receiving repeated calls to SDL_AppIterate and SDL_AppEvent for
+  the life of the program. If this function returns SDL_APP_FAILURE, SDL will
+  call SDL_AppQuit and terminate the process with an exit code that reports
+  an error to the platform. If it returns SDL_APP_SUCCESS, SDL calls
+  SDL_AppQuit and terminates with an exit code that reports success to the
+  platform.
+
+  This function runs when a new event (mouse input, keypresses, etc) occurs.
+
+  threadsafety: This function may get called concurrently with
+  SDL_AppIterate() or SDL_AppQuit() for events not pushed from
+  the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AppInit
+  sa: SDL_AppIterate
+
+  </details>
+
   Source: [load-bitmaps.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L60) · [SDL_main.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L398)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16433e8a99b7f38b).
@@ -74,6 +120,49 @@ Entry points and notifications connect application startup, event handling and s
   terminate with success, SDL_APP_CONTINUE to continue.
 
   **Call form `SDL_AppInit`:** application/port-owned hook requires an explicit owner implementation
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Apps implement this function when using SDL_MAIN_USE_CALLBACKS. If using a
+  standard "main" function, you should not supply this.
+
+  This function is called by SDL once, at startup. The function should
+  initialize whatever is necessary, possibly create windows and open audio
+  devices, etc. The `argc` and `argv` parameters work like they would with a
+  standard "main" function.
+
+  This function should not go into an infinite mainloop; it should do any
+  one-time setup it requires and then return.
+
+  The app may optionally assign a pointer to `*appstate`. This pointer will
+  be provided on every future call to the other entry points, to allow
+  application state to be preserved between functions without the app needing
+  to use a global variable. If this isn't set, the pointer will be NULL in
+  future entry points.
+
+  If this function returns SDL_APP_CONTINUE, the app will proceed to normal
+  operation, and will begin receiving repeated calls to SDL_AppIterate and
+  SDL_AppEvent for the life of the program. If this function returns
+  SDL_APP_FAILURE, SDL will call SDL_AppQuit and terminate the process with
+  an exit code that reports an error to the platform. If it returns
+  SDL_APP_SUCCESS, SDL calls SDL_AppQuit and terminates with an exit code
+  that reports success to the platform.
+
+  This function is called by SDL on the main thread.
+
+  This function runs once at startup.
+
+  threadsafety: This function is called once by SDL, at startup, on a single
+  thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AppIterate
+  sa: SDL_AppEvent
+  sa: SDL_AppQuit
+
+  </details>
 
   Source: [load-bitmaps.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L26) · [SDL_main.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L298)
 
@@ -90,6 +179,55 @@ Entry points and notifications connect application startup, event handling and s
 
   **Call form `SDL_AppIterate`:** application/port-owned hook requires an explicit owner implementation
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Apps implement this function when using SDL_MAIN_USE_CALLBACKS. If using a
+  standard "main" function, you should not supply this.
+
+  This function is called repeatedly by SDL after SDL_AppInit returns
+  SDL_APP_CONTINUE. The function should operate as a single iteration the
+  program's primary loop; it should update whatever state it needs and draw a
+  new frame of video, usually.
+
+  On some platforms, this function will be called at the refresh rate of the
+  display (which might change during the life of your app!). There are no
+  promises made about what frequency this function might run at. You should
+  use SDL's timer functions if you need to see how much time has passed since
+  the last iteration.
+
+  There is no need to process the SDL event queue during this function; SDL
+  will send events as they arrive in SDL_AppEvent, and in most cases the
+  event queue will be empty when this function runs anyhow.
+
+  This function should not go into an infinite mainloop; it should do one
+  iteration of whatever the program does and return.
+
+  The `appstate` parameter is an optional pointer provided by the app during
+  SDL_AppInit(). If the app never provided a pointer, this will be NULL.
+
+  If this function returns SDL_APP_CONTINUE, the app will continue normal
+  operation, receiving repeated calls to SDL_AppIterate and SDL_AppEvent for
+  the life of the program. If this function returns SDL_APP_FAILURE, SDL will
+  call SDL_AppQuit and terminate the process with an exit code that reports
+  an error to the platform. If it returns SDL_APP_SUCCESS, SDL calls
+  SDL_AppQuit and terminates with an exit code that reports success to the
+  platform.
+
+  This function is called by SDL on the main thread.
+
+  This function runs once per frame, and is the heart of the program.
+
+  threadsafety: This function may get called concurrently with SDL_AppEvent()
+  for events not pushed on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AppInit
+  sa: SDL_AppEvent
+
+  </details>
+
   Source: [load-bitmaps.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L70) · [SDL_main.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L347)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7223a500a4c7b4).
@@ -101,6 +239,43 @@ Entry points and notifications connect application startup, event handling and s
   App-implemented deinit entry point for SDL_MAIN_USE_CALLBACKS apps.
 
   **Call form `SDL_AppQuit`:** application/port-owned hook requires an explicit owner implementation
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Apps implement this function when using SDL_MAIN_USE_CALLBACKS. If using a
+  standard "main" function, you should not supply this.
+
+  This function is called once by SDL before terminating the program.
+
+  This function will be called in all cases, even if SDL_AppInit requests
+  termination at startup.
+
+  This function should not go into an infinite mainloop; it should
+  deinitialize any resources necessary, perform whatever shutdown activities,
+  and return.
+
+  You do not need to call SDL_Quit() in this function, as SDL will call it
+  after this function returns and before the process terminates, but it is
+  safe to do so.
+
+  The `appstate` parameter is an optional pointer provided by the app during
+  SDL_AppInit(). If the app never provided a pointer, this will be NULL. This
+  function call is the last time this pointer will be provided, so any
+  resources to it should be cleaned up here.
+
+  This function is called by SDL on the main thread.
+
+  This function runs once at shutdown.
+
+  threadsafety: SDL_AppEvent() may get called concurrently with this function
+  if other threads that push events are still active.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AppInit
+
+  </details>
 
   Source: [load-bitmaps.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L113) · [SDL_main.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L447)
 
@@ -119,6 +294,25 @@ Entry points and notifications connect application startup, event handling and s
   ```lm2
   os\sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Generally, you should not call this function directly. This only exists to
+  hand off work into SDL as soon as possible, where it has a lot more control
+  and functionality available, and make the inline code in SDL_main.h as
+  small as possible.
+
+  Not all platforms use this, it's actual use is hidden in a magic
+  header-only library, and you should not call this directly unless you
+  _really_ know what you're doing.
+
+  threadsafety: It is not safe to call this anywhere except as the only
+  function call in SDL_main.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation — source variants:** [emscripten/SDL_sysmain_callbacks.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Femscripten%2FSDL_sysmain_callbacks.c&lang=en#line-89) · [generic/SDL_sysmain_callbacks.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fgeneric%2FSDL_sysmain_callbacks.c&lang=en#line-54) · [ngage/SDL_sysmain_callbacks.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fngage%2FSDL_sysmain_callbacks.c&lang=en#line-25)
 
@@ -154,6 +348,24 @@ Entry points and notifications connect application startup, event handling and s
 
   If the result is false, send the window work to the main thread.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On Apple platforms, the main thread is the thread that runs your program's
+  main() entry point. On other platforms, the main thread is the one that
+  calls SDL_Init(SDL_INIT_VIDEO), which should usually be the one that runs
+  your program's main() entry point. If you are using the main callbacks,
+  SDL_AppInit(), SDL_AppIterate(), and SDL_AppQuit() are all called on the
+  main thread.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RunOnMainThread
+
+  </details>
+
   **C implementation:** [SDL.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-272)
 
   Source: [SDL_init.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L312) · [SDL_init.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L330)
@@ -174,6 +386,27 @@ Entry points and notifications connect application startup, event handling and s
   ```lm2
   os\sdl\RegisterApp(input_name input_style input_hInst)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called to set the application window class at startup. It is
+  safe to call this multiple times, as long as every call is eventually
+  paired with a call to SDL_UnregisterApp, but a second registration attempt
+  while a previous registration is still active will be ignored, other than
+  to increment a counter.
+
+  Most applications do not need to, and should not, call this directly; SDL
+  will call it when initializing the video subsystem.
+
+  If `name` is NULL, SDL currently uses `(CS_BYTEALIGNCLIENT | CS_OWNDC)` for
+  the style, regardless of what is specified here.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation — source variants:** [SDL_core_unsupported.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-76) · [SDL_video_unsupported.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-29) · [SDL_windowsevents.c:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=en#line-2807)
 
@@ -197,7 +430,37 @@ Entry points and notifications connect application startup, event handling and s
   os\sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
   ```
 
-  **C implementation — source variants:** [SDL_runapp.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2FSDL_runapp.c&lang=en#line-34) · [emscripten/SDL_sysmain_runapp.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Femscripten%2FSDL_sysmain_runapp.c&lang=en#line-36) · [n3ds/SDL_sysmain_runapp.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fn3ds%2FSDL_sysmain_runapp.c&lang=en#line-30) · [ps2/SDL_sysmain_runapp.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fps2%2FSDL_sysmain_runapp.c&lang=en#line-69) · [psp/SDL_sysmain_runapp.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fpsp%2FSDL_sysmain_runapp.c&lang=en#line-73) · [windows/SDL_sysmain_runapp.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fwindows%2FSDL_sysmain_runapp.c&lang=en#line-31)
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can use this if you want to use your own main() implementation without
+  using SDL_main (like when using SDL_MAIN_HANDLED). When using this, you do
+  *not* need SDL_SetMainReady().
+
+  If `argv` is NULL, SDL will provide command line arguments, either by
+  querying the OS for them if possible, or supplying a filler array if not.
+
+  Win32-specific SDL_RunApp(), which does most of the SDL_main work,
+  based on SDL_windows_main.c, placed in the public domain by Sam Lantinga  4/13/98
+
+  threadsafety: Generally this is called once, near startup, from the
+  process's initial thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
+  <details>
+  <summary>C implementation — source variants (6)</summary>
+
+  - [SDL_runapp.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2FSDL_runapp.c&lang=en#line-34)
+  - [emscripten/SDL_sysmain_runapp.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Femscripten%2FSDL_sysmain_runapp.c&lang=en#line-36)
+  - [n3ds/SDL_sysmain_runapp.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fn3ds%2FSDL_sysmain_runapp.c&lang=en#line-30)
+  - [ps2/SDL_sysmain_runapp.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fps2%2FSDL_sysmain_runapp.c&lang=en#line-69)
+  - [psp/SDL_sysmain_runapp.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fpsp%2FSDL_sysmain_runapp.c&lang=en#line-73)
+  - [windows/SDL_sysmain_runapp.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fwindows%2FSDL_sysmain_runapp.c&lang=en#line-31)
+
+  </details>
 
   Source: [SDL_sysmain_runapp.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/main/windows/SDL_sysmain_runapp.c#L28) · [SDL_main.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L551)
 
@@ -218,6 +481,25 @@ Entry points and notifications connect application startup, event handling and s
   os\sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If this is called on the main thread, the callback is executed immediately.
+  If this is called on another thread, this callback is queued for execution
+  on the main thread during event processing.
+
+  Be careful of deadlocks when using this functionality. You should not have
+  the main thread wait for the current thread while this function is being
+  called with `wait_complete` true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_IsMainThread
+
+  </details>
+
   **C implementation:** [SDL_events.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1405)
 
   Source: [SDL_init.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L343) · [SDL_init.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L367)
@@ -235,6 +517,22 @@ Entry points and notifications connect application startup, event handling and s
   ```lm2
   os\sdl\SetMainReady()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is defined in SDL_main.h, along with the preprocessor rule to
+  redefine main() as SDL_main(). Thus to ensure that your main() function
+  will not be changed it is necessary to define SDL_MAIN_HANDLED before
+  including SDL.h.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Init
+
+  </details>
 
   **C implementation:** [SDL.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-263)
 
@@ -254,6 +552,27 @@ Entry points and notifications connect application startup, event handling and s
   os\sdl\UnregisterApp()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called to undo the effects of SDL_RegisterApp.
+
+  Most applications do not need to, and should not, call this directly; SDL
+  will call it when deinitializing the video subsystem.
+
+  It is safe to call this multiple times, as long as every call is eventually
+  paired with a prior call to SDL_RegisterApp. The window class will only be
+  deregistered when the registration counter in SDL_RegisterApp decrements to
+  zero through calls to this function.
+
+  Unregisters the windowclass registered in SDL_RegisterApp above.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-91) · [SDL_video_unsupported.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-37) · [SDL_windowsevents.c:2863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=en#line-2863)
 
   Source: [SDL_windowsevents.c:2862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/windows/SDL_windowsevents.c#L2862) · [SDL_main.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L643)
@@ -271,6 +590,33 @@ Entry points and notifications connect application startup, event handling and s
   errors.
 
   **Call form `SDL_main`:** application/port-owned hook requires an explicit owner implementation
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Apps do not directly create this function; they should create a standard
+  ANSI-C `main` function instead. If SDL needs to insert some startup code
+  before `main` runs, or the platform doesn't actually _use_ a function
+  called "main", SDL will do some macro magic to redefine `main` to
+  `SDL_main` and provide its own `main`.
+
+  Apps should include `SDL_main.h` in the same file as their `main` function,
+  and they should not use that symbol for anything else in that file, as it
+  might get redefined.
+
+  This function is only provided by the app if it isn't using
+  SDL_MAIN_USE_CALLBACKS.
+
+  Program startup is a surprisingly complex topic. Please see
+  [README-main-functions](README-main-functions), (or
+  docs/README-main-functions.md in the source tree) for a more detailed
+  explanation.
+
+  threadsafety: This is the program entry point.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_main_impl.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main_impl.h&lang=en#line-55)
 
@@ -303,6 +649,23 @@ Named parameters store environment values, settings and application properties.
   os\sdl\CreateEnvironment(input_populated)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: If `populated` is false, it is safe to call this function
+  from any thread, otherwise it is safe if no other threads are
+  calling setenv() or unsetenv()
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetEnvironmentVariable
+  sa: SDL_GetEnvironmentVariables
+  sa: SDL_SetEnvironmentVariable
+  sa: SDL_UnsetEnvironmentVariable
+  sa: SDL_DestroyEnvironment
+
+  </details>
+
   **C implementation:** [SDL_getenv.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-89)
 
   Source: [SDL_stdinc.h:1675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1675) · [SDL_stdinc.h:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1695)
@@ -320,6 +683,18 @@ Named parameters store environment values, settings and application properties.
   ```lm2
   os\sdl\DestroyEnvironment(input_env)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread, as long as
+  the environment is no longer in use.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateEnvironment
+
+  </details>
 
   **C implementation:** [SDL_getenv.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-318)
 
@@ -342,6 +717,26 @@ Named parameters store environment values, settings and application properties.
   os\sdl\GetEnvironment()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is initialized at application start and is not affected by setenv()
+  and unsetenv() calls after that point. Use SDL_SetEnvironmentVariable() and
+  SDL_UnsetEnvironmentVariable() if you want to modify this environment, or
+  SDL_setenv_unsafe() or SDL_unsetenv_unsafe() if you want changes to persist
+  in the C runtime environment after SDL_Quit().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetEnvironmentVariable
+  sa: SDL_GetEnvironmentVariables
+  sa: SDL_SetEnvironmentVariable
+  sa: SDL_UnsetEnvironmentVariable
+
+  </details>
+
   **C implementation:** [SDL_getenv.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-66)
 
   Source: [SDL_stdinc.h:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1652) · [SDL_stdinc.h:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1673)
@@ -362,6 +757,21 @@ Named parameters store environment values, settings and application properties.
   ```lm2
   os\sdl\GetEnvironmentVariable(input_env input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetEnvironment
+  sa: SDL_CreateEnvironment
+  sa: SDL_GetEnvironmentVariables
+  sa: SDL_SetEnvironmentVariable
+  sa: SDL_UnsetEnvironmentVariable
+
+  </details>
 
   **C implementation:** [SDL_getenv.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-155)
 
@@ -386,6 +796,21 @@ Named parameters store environment values, settings and application properties.
   os\sdl\GetEnvironmentVariables(input_env)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetEnvironment
+  sa: SDL_CreateEnvironment
+  sa: SDL_GetEnvironmentVariables
+  sa: SDL_SetEnvironmentVariable
+  sa: SDL_UnsetEnvironmentVariable
+
+  </details>
+
   **C implementation:** [SDL_getenv.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-221)
 
   Source: [SDL_stdinc.h:1717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1717) · [SDL_stdinc.h:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1736)
@@ -406,6 +831,21 @@ Named parameters store environment values, settings and application properties.
   ```lm2
   os\sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetEnvironment
+  sa: SDL_CreateEnvironment
+  sa: SDL_GetEnvironmentVariable
+  sa: SDL_GetEnvironmentVariables
+  sa: SDL_UnsetEnvironmentVariable
+
+  </details>
 
   **C implementation:** [SDL_getenv.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-252)
 
@@ -442,6 +882,22 @@ Named parameters store environment values, settings and application properties.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetEnvironment
+  sa: SDL_CreateEnvironment
+  sa: SDL_GetEnvironmentVariable
+  sa: SDL_GetEnvironmentVariables
+  sa: SDL_SetEnvironmentVariable
+  sa: SDL_UnsetEnvironmentVariable
+
+  </details>
+
   **C implementation:** [SDL_getenv.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-293)
 
   Source: [SDL_stdinc.h:1762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1762) · [SDL_stdinc.h:1781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1781)
@@ -462,6 +918,19 @@ Named parameters store environment values, settings and application properties.
   ```lm2
   os\sdl\getenv(input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The name of the variable is case sensitive on all platforms.
+
+  This function uses SDL's cached copy of the environment and is thread-safe.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_getenv.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-620)
 
@@ -484,6 +953,26 @@ Named parameters store environment values, settings and application properties.
   os\sdl\getenv_unsafe(input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function bypasses SDL's cached copy of the environment and is not
+  thread-safe.
+
+  On some platforms, this may make case-insensitive matches, while other
+  platforms are case-sensitive. It is best to be precise with strings used
+  for queries through this interface. SDL_getenv is always case-sensitive,
+  however.
+
+  threadsafety: This function is not thread safe, consider using SDL_getenv()
+  instead.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_getenv
+
+  </details>
+
   **C implementation — source variants:** [SDL_getenv.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-544) · [SDL_getenv.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-559) · [SDL_getenv.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-596)
 
   Source: [SDL_stdinc.h:1814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1814) · [SDL_stdinc.h:1836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1836)
@@ -504,6 +993,18 @@ Named parameters store environment values, settings and application properties.
   os\sdl\setenv_unsafe(input_name input_value input_overwrite)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function is not thread safe, consider using
+  SDL_SetEnvironmentVariable() instead.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetEnvironmentVariable
+
+  </details>
+
   **C implementation — source variants:** [SDL_getenv.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-333) · [SDL_getenv.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-348) · [SDL_getenv.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-376) · [SDL_getenv.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-399)
 
   Source: [SDL_stdinc.h:1838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1838) · [SDL_stdinc.h:1854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1854)
@@ -523,6 +1024,20 @@ Named parameters store environment values, settings and application properties.
   ```lm2
   os\sdl\unsetenv_unsafe(input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  We have a real environment table, but no unsetenv? Fake it w/ putenv.
+
+  threadsafety: This function is not thread safe, consider using
+  SDL_UnsetEnvironmentVariable() instead.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_UnsetEnvironmentVariable
+
+  </details>
 
   **C implementation — source variants:** [SDL_getenv.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-466) · [SDL_getenv.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-481) · [SDL_getenv.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-497) · [SDL_getenv.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=en#line-514)
 
@@ -634,6 +1149,32 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
   os\sdl\GDKSuspendComplete()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called from an event watch in response to an
+  `SDL_EVENT_DID_ENTER_BACKGROUND` event.
+
+  When using SDL_Render, your event watch should be added _after_ creating
+  the `SDL_Renderer`; this allows the timing of the D3D12 command queue
+  suspension to execute in the correct order.
+
+  When using SDL_GPU, this should be called after calling SDL_GDKSuspendGPU.
+
+  If you're writing your own D3D12 renderer, this should be called after
+  calling `ID3D12CommandQueue::SuspendX`.
+
+  This function is only needed for Xbox GDK support; all other platforms will
+  do nothing and set an "unsupported" error message.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddEventWatch
+
+  </details>
+
   **C implementation:** [SDL_core_unsupported.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-54)
 
   Source: [SDL_main.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L664) · [SDL_main.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L688)
@@ -667,6 +1208,29 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the JNIEnv one needs to access the Java virtual machine from native
+  code, and is needed for many Android APIs to be usable from C.
+
+  The prototype of the function in SDL's code actually declare a void* return
+  type, even if the implementation returns a pointer to a JNIEnv. The
+  rationale being that the SDL headers can avoid including jni.h.
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  Functions exposed to SDL applications in SDL_system.h
+  ///////////////////////////////////////////////////////////////////////////
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetAndroidActivity
+
+  </details>
 
   **C implementation — source variants:** [SDL_core_unsupported.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-135) · [SDL_android.c:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2822)
 
@@ -707,7 +1271,16 @@ Start a process with arguments and an environment; separate methods access its s
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
-  **C implementation — source variants:** [beos/proc_mutex.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=en#line-202) · [netware/proc_mutex.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=en#line-147) · [os2/proc_mutex.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=en#line-248) · [unix/proc_mutex.c:1653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=en#line-1653) · [win32/proc_mutex.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=en#line-261)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/proc_mutex.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=en#line-202)
+  - [netware/proc_mutex.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=en#line-147)
+  - [os2/proc_mutex.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=en#line-248)
+  - [unix/proc_mutex.c:1653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=en#line-1653)
+  - [win32/proc_mutex.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=en#line-261)
+
+  </details>
 
   Source: [apr_portable.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L250) · [apr_portable.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L255)
 
@@ -725,7 +1298,16 @@ Start a process with arguments and an environment; separate methods access its s
   os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
   ```
 
-  **C implementation — source variants:** [beos/proc_mutex.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=en#line-190) · [netware/proc_mutex.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=en#line-128) · [os2/proc_mutex.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=en#line-237) · [unix/proc_mutex.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=en#line-1642) · [win32/proc_mutex.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=en#line-250)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/proc_mutex.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=en#line-190)
+  - [netware/proc_mutex.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=en#line-128)
+  - [os2/proc_mutex.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=en#line-237)
+  - [unix/proc_mutex.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=en#line-1642)
+  - [win32/proc_mutex.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=en#line-250)
+
+  </details>
 
   Source: [apr_portable.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L258) · [apr_portable.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L267)
 
@@ -743,7 +1325,16 @@ Start a process with arguments and an environment; separate methods access its s
   os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
   ```
 
-  **C implementation — source variants:** [beos/proc_mutex.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=en#line-235) · [netware/proc_mutex.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=en#line-187) · [os2/proc_mutex.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=en#line-282) · [unix/proc_mutex.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=en#line-1690) · [win32/proc_mutex.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=en#line-294)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/proc_mutex.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=en#line-235)
+  - [netware/proc_mutex.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=en#line-187)
+  - [os2/proc_mutex.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=en#line-282)
+  - [unix/proc_mutex.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=en#line-1690)
+  - [win32/proc_mutex.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=en#line-294)
+
+  </details>
 
   Source: [apr_portable.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L431) · [apr_portable.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L437)
 
@@ -761,7 +1352,16 @@ Start a process with arguments and an environment; separate methods access its s
   os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
   ```
 
-  **C implementation — source variants:** [beos/proc_mutex.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=en#line-208) · [netware/proc_mutex.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=en#line-153) · [os2/proc_mutex.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=en#line-254) · [unix/proc_mutex.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=en#line-1659) · [win32/proc_mutex.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=en#line-267)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/proc_mutex.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=en#line-208)
+  - [netware/proc_mutex.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=en#line-153)
+  - [os2/proc_mutex.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=en#line-254)
+  - [unix/proc_mutex.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=en#line-1659)
+  - [win32/proc_mutex.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=en#line-267)
+
+  </details>
 
   Source: [apr_portable.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L441) · [apr_portable.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L453)
 
@@ -844,6 +1444,29 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   os\sdl\LoadFunction(input_handle input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function pointer is no longer valid after calling SDL_UnloadObject().
+
+  This function can only look up C function names. Other languages may have
+  name mangling and intrinsic language support that varies from compiler to
+  compiler.
+
+  Make sure you declare your function pointers with the same calling
+  convention as the actual library function. Your code will crash
+  mysteriously if you do not do this.
+
+  If the requested function doesn't exist, NULL is returned.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LoadObject
+
+  </details>
+
   **C implementation — source variants:** [dlopen/SDL_sysloadso.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=en#line-55) · [dummy/SDL_sysloadso.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=en#line-34) · [windows/SDL_sysloadso.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=en#line-50)
 
   Source: [SDL_loadso.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L95) · [SDL_loadso.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L121)
@@ -877,6 +1500,20 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  System dependent library loading routines
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LoadFunction
+  sa: SDL_UnloadObject
+
+  </details>
+
   **C implementation — source variants:** [dlopen/SDL_sysloadso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=en#line-35) · [dummy/SDL_sysloadso.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=en#line-28) · [windows/SDL_sysloadso.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=en#line-30)
 
   Source: [SDL_sysloadso.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/loadso/dlopen/SDL_sysloadso.c#L26) · [SDL_loadso.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L79)
@@ -894,6 +1531,20 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   ```lm2
   os\sdl\UnloadObject(input_handle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that any pointers from this object looked up through
+  SDL_LoadFunction() will no longer be valid.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LoadObject
+
+  </details>
 
   **C implementation — source variants:** [dlopen/SDL_sysloadso.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=en#line-75) · [dummy/SDL_sysloadso.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=en#line-40) · [windows/SDL_sysloadso.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=en#line-61)
 
@@ -913,7 +1564,18 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   os\apr\dso_error(input_dso input_buf input_bufsize)
   ```
 
-  **C implementation — source variants:** [aix/dso.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-169) · [beos/dso.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-75) · [netware/dso.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-128) · [os2/dso.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-94) · [os390/dso.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-102) · [unix/dso.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-241) · [win32/dso.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-162)
+  <details>
+  <summary>C implementation — source variants (7)</summary>
+
+  - [aix/dso.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-169)
+  - [beos/dso.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-75)
+  - [netware/dso.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-128)
+  - [os2/dso.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-94)
+  - [os390/dso.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-102)
+  - [unix/dso.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-241)
+  - [win32/dso.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-162)
+
+  </details>
 
   Source: [apr_dso.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L78) · [apr_dso.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L84)
 
@@ -931,7 +1593,18 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   os\apr\dso_load(input_res_handle input_path input_ctx)
   ```
 
-  **C implementation — source variants:** [aix/dso.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-128) · [beos/dso.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-33) · [netware/dso.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-68) · [os2/dso.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-42) · [os390/dso.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-60) · [unix/dso.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-80) · [win32/dso.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-54)
+  <details>
+  <summary>C implementation — source variants (7)</summary>
+
+  - [aix/dso.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-128)
+  - [beos/dso.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-33)
+  - [netware/dso.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-68)
+  - [os2/dso.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-42)
+  - [os390/dso.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-60)
+  - [unix/dso.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-80)
+  - [win32/dso.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-54)
+
+  </details>
 
   Source: [apr_dso.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L51) · [apr_dso.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L59)
 
@@ -949,7 +1622,18 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   os\apr\dso_sym(input_ressym input_handle input_symname)
   ```
 
-  **C implementation — source variants:** [aix/dso.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-154) · [beos/dso.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-58) · [netware/dso.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-106) · [os2/dso.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-73) · [os390/dso.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-83) · [unix/dso.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-172) · [win32/dso.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-134)
+  <details>
+  <summary>C implementation — source variants (7)</summary>
+
+  - [aix/dso.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-154)
+  - [beos/dso.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-58)
+  - [netware/dso.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-106)
+  - [os2/dso.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-73)
+  - [os390/dso.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-83)
+  - [unix/dso.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-172)
+  - [win32/dso.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-134)
+
+  </details>
 
   Source: [apr_dso.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L68) · [apr_dso.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L74)
 
@@ -967,7 +1651,18 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   os\apr\dso_unload(input_handle)
   ```
 
-  **C implementation — source variants:** [aix/dso.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-149) · [beos/dso.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-53) · [netware/dso.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-101) · [os2/dso.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-66) · [os390/dso.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-78) · [unix/dso.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-167) · [win32/dso.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-129)
+  <details>
+  <summary>C implementation — source variants (7)</summary>
+
+  - [aix/dso.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-149)
+  - [beos/dso.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-53)
+  - [netware/dso.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-101)
+  - [os2/dso.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-66)
+  - [os390/dso.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-78)
+  - [unix/dso.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-167)
+  - [win32/dso.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-129)
+
+  </details>
 
   Source: [apr_dso.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L62) · [apr_dso.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L66)
 
@@ -985,7 +1680,18 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   os\apr\os_dso_handle_get(input_dso input_aprdso)
   ```
 
-  **C implementation — source variants:** [aix/dso.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-110) · [beos/dso.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-91) · [netware/dso.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-34) · [os2/dso.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-125) · [os390/dso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-35) · [unix/dso.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-51) · [win32/dso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-35)
+  <details>
+  <summary>C implementation — source variants (7)</summary>
+
+  - [aix/dso.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-110)
+  - [beos/dso.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-91)
+  - [netware/dso.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-34)
+  - [os2/dso.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-125)
+  - [os390/dso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-35)
+  - [unix/dso.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-51)
+  - [win32/dso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-35)
+
+  </details>
 
   Source: [apr_portable.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L508) · [apr_portable.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L513)
 
@@ -1003,7 +1709,18 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
   ```
 
-  **C implementation — source variants:** [aix/dso.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-100) · [beos/dso.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-81) · [netware/dso.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-24) · [os2/dso.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-111) · [os390/dso.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-25) · [unix/dso.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-41) · [win32/dso.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-25)
+  <details>
+  <summary>C implementation — source variants (7)</summary>
+
+  - [aix/dso.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=en#line-100)
+  - [beos/dso.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=en#line-81)
+  - [netware/dso.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=en#line-24)
+  - [os2/dso.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=en#line-111)
+  - [os390/dso.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=en#line-25)
+  - [unix/dso.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=en#line-41)
+  - [win32/dso.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=en#line-25)
+
+  </details>
 
   Source: [apr_portable.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L498) · [apr_portable.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L504)
 
@@ -1044,6 +1761,27 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\GetAndroidActivity()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The prototype of the function in SDL's code actually declares a void*
+  return type, even if the implementation returns a jobject. The rationale
+  being that the SDL headers can avoid including jni.h.
+
+  The jobject returned by the function is a local reference and must be
+  released by the caller. See the PushLocalFrame() and PopLocalFrame() or
+  DeleteLocalRef() functions of the Java native interface:
+
+  https://docs.oracle.com/javase/1.5.0/docs/guide/jni/spec/functions.html
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetAndroidJNIEnv
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-105) · [SDL_android.c:2827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2827)
 
   Source: [SDL_system.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L328) · [SDL_system.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L351)
@@ -1064,6 +1802,25 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\GetAndroidCachePath()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This path is unique to your application, but is public and can be written
+  to by other applications.
+
+  Your cache path is typically: `/data/data/your.app.package/cache/`.
+
+  This is a C wrapper over `android.content.Context.getCacheDir()`:
+
+  https://developer.android.com/reference/android/content/Context#getCacheDir()
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetAndroidInternalStoragePath
+  sa: SDL_GetAndroidExternalStoragePath
+
+  </details>
 
   **C implementation — source variants:** [SDL_core_unsupported.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-111) · [SDL_android.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-3058)
 
@@ -1086,6 +1843,27 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\GetAndroidExternalStoragePath()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This path is unique to your application, but is public and can be written
+  to by other applications.
+
+  Your external storage path is typically:
+  `/storage/sdcard0/Android/data/your.app.package/files`.
+
+  This is a C wrapper over `android.content.Context.getExternalFilesDir()`:
+
+  https://developer.android.com/reference/android/content/Context#getExternalFilesDir()
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetAndroidExternalStorageState
+  sa: SDL_GetAndroidInternalStoragePath
+  sa: SDL_GetAndroidCachePath
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-118) · [SDL_android.c:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-3013)
 
   Source: [SDL_system.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L478) · [SDL_system.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L500)
@@ -1106,6 +1884,20 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\GetAndroidExternalStorageState()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The current state of external storage, a bitmask of these values:
+  `SDL_ANDROID_EXTERNAL_STORAGE_READ`, `SDL_ANDROID_EXTERNAL_STORAGE_WRITE`.
+
+  If external storage is currently unavailable, this will return 0.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetAndroidExternalStoragePath
+
+  </details>
 
   **C implementation — source variants:** [SDL_core_unsupported.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-124) · [SDL_android.c:2973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2973)
 
@@ -1128,6 +1920,26 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\GetAndroidInternalStoragePath()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This path is unique to your application and cannot be written to by other
+  applications.
+
+  Your internal storage path is typically:
+  `/data/data/your.app.package/files`.
+
+  This is a C wrapper over `android.content.Context.getFilesDir()`:
+
+  https://developer.android.com/reference/android/content/Context#getFilesDir()
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetAndroidExternalStoragePath
+  sa: SDL_GetAndroidCachePath
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-129) · [SDL_android.c:2919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2919)
 
   Source: [SDL_system.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L438) · [SDL_system.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L459)
@@ -1148,6 +1960,42 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\GetAndroidSDKVersion()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  - API level 35: Android 15 (VANILLA_ICE_CREAM)
+  - API level 34: Android 14 (UPSIDE_DOWN_CAKE)
+  - API level 33: Android 13 (TIRAMISU)
+  - API level 32: Android 12L (S_V2)
+  - API level 31: Android 12 (S)
+  - API level 30: Android 11 (R)
+  - API level 29: Android 10 (Q)
+  - API level 28: Android 9 (P)
+  - API level 27: Android 8.1 (O_MR1)
+  - API level 26: Android 8.0 (O)
+  - API level 25: Android 7.1 (N_MR1)
+  - API level 24: Android 7.0 (N)
+  - API level 23: Android 6.0 (M)
+  - API level 22: Android 5.1 (LOLLIPOP_MR1)
+  - API level 21: Android 5.0 (LOLLIPOP, L)
+  - API level 20: Android 4.4W (KITKAT_WATCH)
+  - API level 19: Android 4.4 (KITKAT)
+  - API level 18: Android 4.3 (JELLY_BEAN_MR2)
+  - API level 17: Android 4.2 (JELLY_BEAN_MR1)
+  - API level 16: Android 4.1 (JELLY_BEAN)
+  - API level 15: Android 4.0.3 (ICE_CREAM_SANDWICH_MR1)
+  - API level 14: Android 4.0 (ICE_CREAM_SANDWICH)
+  - API level 13: Android 3.2 (HONEYCOMB_MR2)
+  - API level 12: Android 3.1 (HONEYCOMB_MR1)
+  - API level 11: Android 3.0 (HONEYCOMB)
+  - API level 10: Android 2.3.3 (GINGERBREAD_MR1)
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-166) · [SDL_android.c:2840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2840)
 
   Source: [SDL_system.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L353) · [SDL_system.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L389)
@@ -1167,6 +2015,18 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\GetCPUCacheLineSize()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is useful for determining multi-threaded structure padding or SIMD
+  prefetch sizes.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-862)
 
@@ -1189,6 +2049,17 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The DXGI Adapter and Output indices can be passed to `EnumAdapters` and
+  `EnumOutputs` respectively to get the objects required to create a DX10 or
+  DX11 device and swap chain.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_video_unsupported.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-47) · [SDL_windowsvideo.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsvideo.c&lang=en#line-806)
 
   Source: [SDL_system.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L116) · [SDL_system.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L131)
@@ -1210,6 +2081,16 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\GetDirect3D9AdapterIndex(input_displayID)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned adapter index can be passed to `IDirect3D9::CreateDevice` and
+  controls on which monitor a full screen application will appear.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_video_unsupported.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-55) · [SDL_video_unsupported.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-64) · [SDL_windowsvideo.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsvideo.c&lang=en#line-767)
 
   Source: [SDL_system.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L102) · [SDL_system.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L114)
@@ -1230,6 +2111,16 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\GetGDKDefaultUser(input_outUserHandle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is effectively a synchronous version of XUserAddAsync, which always
+  prefers the default user and allows a sign-in UI.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_core_unsupported.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-59)
 
@@ -1266,6 +2157,17 @@ Queries return properties of the current platform, devices and available instruc
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Once you are done with the task queue, you should call
+  XTaskQueueCloseHandle to reduce the reference count to avoid a resource
+  leak.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_video_unsupported.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-75)
 
   Source: [SDL_system.h:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L801) · [SDL_system.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L815)
@@ -1286,6 +2188,32 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\GetPowerInfo(input_seconds input_percent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You should never take a battery status as absolute truth. Batteries
+  (especially failing batteries) are delicate hardware, and the values
+  reported here are best estimates based on what that hardware reports. It's
+  not uncommon for older batteries to lose stored power much faster than it
+  reports, or completely drain when reporting it has 20 percent left, etc.
+
+  Battery status can change at any time; if you are concerned with power
+  state, you should call this function frequently, and perhaps ignore changes
+  until they seem to be stable for a few seconds.
+
+  It's possible a platform can only report battery percentage or time left
+  but not both.
+
+  On some platforms, retrieving power supply details might be expensive. If
+  you want to display continuous status you could call this function every
+  minute or so.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_power.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fpower%2FSDL_power.c&lang=en#line-84)
 
@@ -1308,6 +2236,33 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\GetRevision()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This value is the revision of the code you are linking against and may be
+  different from the code you are compiling with, which is found in the
+  constant SDL_REVISION if you explicitly include SDL_revision.h
+
+  The revision is an arbitrary string (a hash value) uniquely identifying the
+  exact revision of the SDL library in use, and is only useful in comparing
+  against other revisions. It is NOT an incrementing number.
+
+  If SDL wasn't built from a git repository with the appropriate tools, this
+  will return an empty string.
+
+  You shouldn't use this function for anything but logging it for debugging
+  purposes. The string is not intended to be reliable in any way.
+
+  Get the library source revision
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetVersion
+
+  </details>
+
   **C implementation:** [SDL.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-755)
 
   Source: [SDL.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL.c#L754) · [SDL_version.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_version.h#L162)
@@ -1328,6 +2283,27 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\GetSIMDAlignment()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will return the minimum number of bytes to which a pointer must be
+  aligned to be compatible with SIMD instructions on the current machine. For
+  example, if the machine supports SSE only, it will return 16, but if it
+  supports AVX-512F, it'll return 64 (etc). This only reports values for
+  instruction sets SDL knows about, so if your SDL build doesn't have
+  SDL_HasAVX512F(), then it might return 16 for the SSE support it sees and
+  not 64 for the AVX-512 instructions that exist but SDL doesn't know about.
+  Plan accordingly.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_aligned_alloc
+  sa: SDL_aligned_free
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1268)
 
@@ -1350,6 +2326,24 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\GetSystemPageSize()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Different platforms might have different memory page sizes. In current
+  times, 4 kilobytes is not unusual, but newer systems are moving to larger
+  page sizes, and esoteric platforms might have any unexpected size.
+
+  Note that this function can return 0, which means SDL can't determine the
+  page size on this platform. It will _not_ set an error string to be
+  retrieved with SDL_GetError() in this case! In this case, defaulting to
+  4096 is often a reasonable option.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
+
   **C implementation:** [SDL_cpuinfo.c:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1212)
 
   Source: [SDL_cpuinfo.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L347) · [SDL_cpuinfo.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L366)
@@ -1369,6 +2363,15 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\GetSystemRAM()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1127)
 
@@ -1390,6 +2393,26 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\GetVersion()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you are linking to SDL dynamically, then it is possible that the current
+  version will be different than the version you compiled against. This
+  function returns the current version, while SDL_VERSION is the version you
+  compiled with.
+
+  This function may be called safely at any time, even before SDL_Init().
+
+  Get the library version number
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRevision
+
+  </details>
+
   **C implementation:** [SDL.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-749)
 
   Source: [SDL.c:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL.c#L748) · [SDL_version.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_version.h#L142)
@@ -1409,6 +2432,21 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\HasARMSIMD()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is different from ARM NEON, which is a different instruction set.
+
+  This always returns false on CPUs that aren't using ARM instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasNEON
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1105)
 
@@ -1430,6 +2468,20 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\HasAVX()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using Intel instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasAVX2
+  sa: SDL_HasAVX512F
+
+  </details>
+
   **C implementation:** [SDL_cpuinfo.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1090)
 
   Source: [SDL_cpuinfo.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L206) · [SDL_cpuinfo.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L220)
@@ -1449,6 +2501,20 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\HasAVX2()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using Intel instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasAVX
+  sa: SDL_HasAVX512F
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1095)
 
@@ -1470,6 +2536,20 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\HasAVX512F()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using Intel instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasAVX
+  sa: SDL_HasAVX2
+
+  </details>
+
   **C implementation:** [SDL_cpuinfo.c:1100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1100)
 
   Source: [SDL_cpuinfo.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L238) · [SDL_cpuinfo.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L252)
@@ -1489,6 +2569,18 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\HasAltiVec()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using PowerPC instruction
+  sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1055)
 
@@ -1510,6 +2602,18 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\HasLASX()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using LOONGARCH instruction
+  sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_cpuinfo.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1120)
 
   Source: [SDL_cpuinfo.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L298) · [SDL_cpuinfo.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L310)
@@ -1529,6 +2633,18 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\HasLSX()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using LOONGARCH instruction
+  sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1115)
 
@@ -1550,6 +2666,17 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\HasMMX()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using Intel instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_cpuinfo.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1060)
 
   Source: [SDL_cpuinfo.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L103) · [SDL_cpuinfo.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L114)
@@ -1569,6 +2696,17 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\HasNEON()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using ARM instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1110)
 
@@ -1590,6 +2728,22 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\HasSSE()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using Intel instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasSSE2
+  sa: SDL_HasSSE3
+  sa: SDL_HasSSE41
+  sa: SDL_HasSSE42
+
+  </details>
+
   **C implementation:** [SDL_cpuinfo.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1065)
 
   Source: [SDL_cpuinfo.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L116) · [SDL_cpuinfo.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L132)
@@ -1609,6 +2763,22 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\HasSSE2()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using Intel instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasSSE
+  sa: SDL_HasSSE3
+  sa: SDL_HasSSE41
+  sa: SDL_HasSSE42
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1070)
 
@@ -1630,6 +2800,22 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\HasSSE3()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using Intel instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasSSE
+  sa: SDL_HasSSE2
+  sa: SDL_HasSSE41
+  sa: SDL_HasSSE42
+
+  </details>
+
   **C implementation:** [SDL_cpuinfo.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1075)
 
   Source: [SDL_cpuinfo.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L152) · [SDL_cpuinfo.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L168)
@@ -1650,6 +2836,22 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\HasSSE41()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using Intel instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasSSE
+  sa: SDL_HasSSE2
+  sa: SDL_HasSSE3
+  sa: SDL_HasSSE42
+
+  </details>
+
   **C implementation:** [SDL_cpuinfo.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1080)
 
   Source: [SDL_cpuinfo.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L170) · [SDL_cpuinfo.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L186)
@@ -1669,6 +2871,22 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\HasSSE42()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This always returns false on CPUs that aren't using Intel instruction sets.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasSSE
+  sa: SDL_HasSSE2
+  sa: SDL_HasSSE3
+  sa: SDL_HasSSE41
+
+  </details>
 
   **C implementation:** [SDL_cpuinfo.c:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-1085)
 
@@ -1692,6 +2910,35 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You do not need to call this for built-in functionality of SDL; recording
+  from a microphone or reading images from a camera, using standard SDL APIs,
+  will manage permission requests for you.
+
+  This function never blocks. Instead, the app-supplied callback will be
+  called when a decision has been made. This callback may happen on a
+  different thread, and possibly much later, as it might wait on a user to
+  respond to a system dialog. If permission has already been granted for a
+  specific entitlement, the callback will still fire, probably on the current
+  thread and before this function returns.
+
+  If the request submission fails, this function returns -1 and the callback
+  will NOT be called, but this should only happen in catastrophic conditions,
+  like memory running out. Normally there will be a yes or no to the request
+  through the callback.
+
+  For the `permission` parameter, choose a value from here:
+
+  https://developer.android.com/reference/android/Manifest.permission
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-141) · [SDL_android.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-3203)
 
   Source: [SDL_system.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L537) · [SDL_system.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L571)
@@ -1709,6 +2956,15 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\SendAndroidBackButton()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation — source variants:** [SDL_core_unsupported.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-100) · [SDL_android.c:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2913)
 
@@ -1731,6 +2987,19 @@ Queries return properties of the current platform, devices and available instruc
   os\sdl\SendAndroidMessage(input_command input_param)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Override "boolean onUnhandledMessage(Message msg)" to handle the message.
+
+  See SDLActivity.java for constants.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-149) · [SDL_android.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2684)
 
   Source: [SDL_android.c:2681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/core/android/SDL_android.c#L2681) · [SDL_system.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L601)
@@ -1751,6 +3020,26 @@ Queries return properties of the current platform, devices and available instruc
   ```lm2
   os\sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Toasts are a sort of lightweight notification that are unique to Android.
+
+  https://developer.android.com/guide/topics/ui/notifiers/toasts
+
+  Shows toast in UI thread.
+
+  For the `gravity` parameter, choose a value from here, or -1 if you don't
+  have a preference:
+
+  https://developer.android.com/reference/android/view/Gravity
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation — source variants:** [SDL_core_unsupported.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-156) · [SDL_android.c:3104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-3104)
 
@@ -2075,6 +3364,13 @@ Methods transform values, addresses and memory ranges used by system services.
   os\sdl\GetSandbox()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-884)
 
   Source: [SDL_system.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L659) · [SDL_system.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L667)
@@ -2095,6 +3391,15 @@ Methods transform values, addresses and memory ranges used by system services.
   os\sdl\IsChromebook()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-171) · [SDL_android.c:2901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2901)
 
   Source: [SDL_system.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L391) · [SDL_system.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L400)
@@ -2114,6 +3419,15 @@ Methods transform values, addresses and memory ranges used by system services.
   ```lm2
   os\sdl\IsDeXMode()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation — source variants:** [SDL_core_unsupported.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-177) · [SDL_android.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=en#line-2907)
 
@@ -2149,6 +3463,17 @@ Methods transform values, addresses and memory ranges used by system services.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If SDL can't determine this, it will return false.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL.c:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-846)
 
   Source: [SDL_system.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L632) · [SDL_system.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L643)
@@ -2168,6 +3493,17 @@ Methods transform values, addresses and memory ranges used by system services.
   ```lm2
   os\sdl\IsTablet()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If SDL can't determine this, it will return false.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-834)
 
@@ -2190,6 +3526,17 @@ Methods transform values, addresses and memory ranges used by system services.
   os\sdl\SetLinuxThreadPriority(input_threadID input_priority)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This uses setpriority() if possible, and RealtimeKit if available.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-35) · [SDL_threadprio.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=en#line-252)
 
   Source: [SDL_system.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L183) · [SDL_system.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L197)
@@ -2211,6 +3558,19 @@ Methods transform values, addresses and memory ranges used by system services.
   os\sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This uses setpriority() if possible, and RealtimeKit if available.
+
+  this is a public symbol, so it has to exist even if threads are disabled.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-42) · [SDL_threadprio.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=en#line-284)
 
   Source: [SDL_threadprio.c:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/core/linux/SDL_threadprio.c#L283) · [SDL_system.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L199)
@@ -2229,6 +3589,21 @@ Methods transform values, addresses and memory ranges used by system services.
   os\sdl\SetWindowsMessageHook(input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback may modify the message, and should return true if the message
+  should continue to be processed, or false to prevent further processing.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WindowsMessageHook
+  sa: SDL_HINT_WINDOWS_ENABLE_MESSAGELOOP
+
+  </details>
+
   **C implementation — source variants:** [SDL_core_unsupported.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-84) · [SDL_video_unsupported.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-41) · [SDL_windowsevents.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=en#line-193)
 
   Source: [SDL_system.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L80) · [SDL_system.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L96)
@@ -2246,6 +3621,18 @@ Methods transform values, addresses and memory ranges used by system services.
   ```lm2
   os\sdl\SetX11EventHook(input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback may modify the event, and should return true if the event
+  should continue to be processed, or false to prevent further processing.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation — source variants:** [SDL_core_unsupported.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=en#line-27) · [SDL_x11events.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fx11%2FSDL_x11events.c&lang=en#line-236)
 
@@ -2268,6 +3655,39 @@ Methods transform values, addresses and memory ranges used by system services.
   os\sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function prototype for `callback` is:
+
+  ```c
+  void callback(void *callbackParam);
+  ```
+
+  Where its parameter, `callbackParam`, is what was passed as `callbackParam`
+  to SDL_SetiOSAnimationCallback().
+
+  This function is only available on Apple iOS.
+
+  For more information see:
+
+  https://wiki.libsdl.org/SDL3/README-ios
+
+  Note that if you use the "main callbacks" instead of a standard C `main`
+  function, you don't have to use this API, as SDL will manage this for you.
+
+  Details on main callbacks are here:
+
+  https://wiki.libsdl.org/SDL3/README-main-functions
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetiOSEventPump
+
+  </details>
+
   **C implementation:** [SDL_video_unsupported.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-94)
 
   Source: [SDL_system.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L242) · [SDL_system.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L281)
@@ -2285,6 +3705,19 @@ Methods transform values, addresses and memory ranges used by system services.
   ```lm2
   os\sdl\SetiOSEventPump(input_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is only available on Apple iOS.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetiOSAnimationCallback
+
+  </details>
 
   **C implementation:** [SDL_video_unsupported.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-103)
 
@@ -2340,6 +3773,13 @@ Methods transform values, addresses and memory ranges used by system services.
   os\gb\is_power_of_two(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Memory
+
+  </details>
+
   **Implementation in header:** [gb.h:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3632)
 
   Source: [gb.h:792](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L792) · [gb.h:799](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L799)
@@ -2381,6 +3821,21 @@ Creation and initialization prepare working state; reset returns it to the start
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function and SDL_Init() are interchangeable.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Init
+  sa: SDL_Quit
+  sa: SDL_QuitSubSystem
+
+  </details>
+
   **C implementation:** [SDL.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-329)
 
   Source: [SDL_init.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L240) · [SDL_init.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L257)
@@ -2398,6 +3853,21 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   os\sdl\QuitSubSystem(input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You still need to call SDL_Quit() even if you close all open subsystems
+  with SDL_QuitSubSystem().
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_InitSubSystem
+  sa: SDL_Quit
+
+  </details>
 
   **C implementation:** [SDL.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-589)
 
@@ -2423,6 +3893,22 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
   os\sdl\OnApplicationDidChangeStatusBarOrientation()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions allows iOS apps that have their own event handling to hook
+  into SDL to generate SDL events. This maps directly to an iOS-specific
+  event, but since it doesn't do anything iOS-specific internally, it is
+  available on all platforms, in case it might be useful for some specific
+  paradigm. Most apps do not need to use this directly; SDL's internal event
+  code will handle all this for windows created by SDL_CreateWindow!
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_video_unsupported.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=en#line-85)
 
   Source: [SDL_system.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L776) · [SDL_system.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L791)
@@ -2440,6 +3926,22 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
   ```lm2
   os\sdl\OnApplicationDidEnterBackground()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions allows iOS apps that have their own event handling to hook
+  into SDL to generate SDL events. This maps directly to an iOS-specific
+  event, but since it doesn't do anything iOS-specific internally, it is
+  available on all platforms, in case it might be useful for some specific
+  paradigm. Most apps do not need to use this directly; SDL's internal event
+  code will handle all this for windows created by SDL_CreateWindow!
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_video.c:6241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6241)
 
@@ -2459,6 +3961,22 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
   os\sdl\OnApplicationDidEnterForeground()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions allows iOS apps that have their own event handling to hook
+  into SDL to generate SDL events. This maps directly to an iOS-specific
+  event, but since it doesn't do anything iOS-specific internally, it is
+  available on all platforms, in case it might be useful for some specific
+  paradigm. Most apps do not need to use this directly; SDL's internal event
+  code will handle all this for windows created by SDL_CreateWindow!
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_video.c:6251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6251)
 
   Source: [SDL_system.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L757) · [SDL_system.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L772)
@@ -2476,6 +3994,22 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
   ```lm2
   os\sdl\OnApplicationDidReceiveMemoryWarning()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions allows iOS apps that have their own event handling to hook
+  into SDL to generate SDL events. This maps directly to an iOS-specific
+  event, but since it doesn't do anything iOS-specific internally, it is
+  available on all platforms, in case it might be useful for some specific
+  paradigm. Most apps do not need to use this directly; SDL's internal event
+  code will handle all this for windows created by SDL_CreateWindow!
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_video.c:6218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6218)
 
@@ -2495,6 +4029,22 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
   os\sdl\OnApplicationWillEnterBackground()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions allows iOS apps that have their own event handling to hook
+  into SDL to generate SDL events. This maps directly to an iOS-specific
+  event, but since it doesn't do anything iOS-specific internally, it is
+  available on all platforms, in case it might be useful for some specific
+  paradigm. Most apps do not need to use this directly; SDL's internal event
+  code will handle all this for windows created by SDL_CreateWindow!
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_video.c:6223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6223)
 
   Source: [SDL_system.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L706) · [SDL_system.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L721)
@@ -2512,6 +4062,22 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
   ```lm2
   os\sdl\OnApplicationWillEnterForeground()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions allows iOS apps that have their own event handling to hook
+  into SDL to generate SDL events. This maps directly to an iOS-specific
+  event, but since it doesn't do anything iOS-specific internally, it is
+  available on all platforms, in case it might be useful for some specific
+  paradigm. Most apps do not need to use this directly; SDL's internal event
+  code will handle all this for windows created by SDL_CreateWindow!
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_video.c:6246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6246)
 
@@ -2543,6 +4109,24 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
   ```
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `OnApplicationWillTerminate`.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions allows iOS apps that have their own event handling to hook
+  into SDL to generate SDL events. This maps directly to an iOS-specific
+  event, but since it doesn't do anything iOS-specific internally, it is
+  available on all platforms, in case it might be useful for some specific
+  paradigm. Most apps do not need to use this directly; SDL's internal event
+  code will handle all this for windows created by SDL_CreateWindow!
+
+  Functions used by iOS application delegates
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_video.c:6213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6213)
 
@@ -2643,6 +4227,23 @@ These functions handle time and waiting; units and clock kinds are defined by ea
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The priority controls the behavior when setting a hint that already has a
+  value. Hints will replace existing hints of their priority and lower.
+  Environment variables are considered to have override priority.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetHint
+  sa: SDL_ResetHint
+  sa: SDL_SetHint
+
+  </details>
 
   **C implementation:** [SDL_hints.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-105)
 
@@ -2814,6 +4415,20 @@ Register a handler for an event or parameter change and remove the registration 
   os\sdl\AddHintCallback(input_name input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback function is called _during_ this function, to provide it an
+  initial value, and again each time the hint's value changes.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RemoveHintCallback
+
+  </details>
+
   **C implementation:** [SDL_hints.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-317)
 
   Source: [SDL_hints.h:4996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4996) · [SDL_hints.h:5015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L5015)
@@ -2833,6 +4448,18 @@ Register a handler for an event or parameter change and remove the registration 
   ```lm2
   os\sdl\GetHint(input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetHint
+  sa: SDL_SetHintWithPriority
+
+  </details>
 
   **C implementation:** [SDL_hints.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-258)
 
@@ -2869,6 +4496,18 @@ Register a handler for an event or parameter change and remove the registration 
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetHint
+  sa: SDL_SetHint
+
+  </details>
+
   **C implementation:** [SDL_hints.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-311)
 
   Source: [SDL_hints.h:4957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4957) · [SDL_hints.h:4972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4972)
@@ -2886,6 +4525,17 @@ Register a handler for an event or parameter change and remove the registration 
   ```lm2
   os\sdl\RemoveHintCallback(input_name input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddHintCallback
+
+  </details>
 
   **C implementation:** [SDL_hints.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-374)
 
@@ -2908,6 +4558,22 @@ Register a handler for an event or parameter change and remove the registration 
   os\sdl\ResetHint(input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will reset a hint to the value of the environment variable, or NULL if
+  the environment isn't set. Callbacks will be called normally with this
+  change.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetHint
+  sa: SDL_ResetHints
+
+  </details>
+
   **C implementation:** [SDL_hints.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-166)
 
   Source: [SDL_hints.h:4907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4907) · [SDL_hints.h:4925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4925)
@@ -2926,6 +4592,21 @@ Register a handler for an event or parameter change and remove the registration 
   os\sdl\ResetHints()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will reset all hints to the value of the associated environment
+  variable, or NULL if the environment isn't set. Callbacks will be called
+  normally with this change.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ResetHint
+
+  </details>
+
   **C implementation:** [SDL_hints.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-248)
 
   Source: [SDL_hints.h:4927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4927) · [SDL_hints.h:4940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4940)
@@ -2941,6 +4622,33 @@ Register a handler for an event or parameter change and remove the registration 
   **Result:** false.
 
   **Call form `SDL_SetError`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calling this function will replace any previous error message that was set.
+
+  This function always returns false, since SDL frequently uses false to
+  signify a failing result, leading to this idiom:
+
+  ```c
+  if (error_code) {
+  return SDL_SetError("This operation has failed: %d", error_code);
+  }
+  ```
+
+  ... additional parameters matching % tokens in the `fmt` string, if
+  any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ClearError
+  sa: SDL_GetError
+  sa: SDL_SetErrorV
+
+  </details>
 
   **C implementation:** [SDL_error.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=en#line-29)
 
@@ -2962,6 +4670,21 @@ Register a handler for an event or parameter change and remove the registration 
   os\sdl\SetErrorV(input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calling this function will replace any previous error message that was set.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ClearError
+  sa: SDL_GetError
+  sa: SDL_SetError
+
+  </details>
+
   **C implementation:** [SDL_error.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=en#line-40)
 
   Source: [SDL_error.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L91) · [SDL_error.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L108)
@@ -2982,6 +4705,23 @@ Register a handler for an event or parameter change and remove the registration 
   ```lm2
   os\sdl\SetHint(input_name input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Hints will not be set if there is an existing override hint or environment
+  variable that takes precedence. You can use SDL_SetHintWithPriority() to
+  set the hint with override priority instead.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetHint
+  sa: SDL_ResetHint
+  sa: SDL_SetHintWithPriority
+
+  </details>
 
   **C implementation:** [SDL_hints.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=en#line-253)
 
@@ -3073,6 +4813,13 @@ Register a handler for an event or parameter change and remove the registration 
   os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: APR_OPTIONAL_HOOK
+
+  </details>
+
   **C implementation:** [apr_hooks.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-339)
 
   Source: [apr_optional_hooks.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional_hooks.h#L35) · [apr_optional_hooks.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional_hooks.h#L48)
@@ -3141,6 +4888,25 @@ Named parameters store environment values, settings and application properties.
   os\sdl\GetAppMetadataProperty(input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns metadata previously set using SDL_SetAppMetadata() or
+  SDL_SetAppMetadataProperty(). See SDL_SetAppMetadataProperty() for the list
+  of available properties and their meanings.
+
+  threadsafety: It is safe to call this function from any thread, although
+  the string returned is not protected and could potentially be
+  freed if you call SDL_SetAppMetadataProperty() to set that
+  property from another thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetAppMetadata
+  sa: SDL_SetAppMetadataProperty
+
+  </details>
+
   **C implementation:** [SDL.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-158)
 
   Source: [SDL_init.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L479) · [SDL_init.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L500)
@@ -3175,6 +4941,37 @@ Named parameters store environment values, settings and application properties.
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can optionally provide metadata about your app to SDL. This is not
+  required, but strongly encouraged.
+
+  There are several locations where SDL can make use of metadata (an "About"
+  box in the macOS menu bar, the name of the app can be shown on some audio
+  mixers, etc). Any piece of metadata can be left as NULL, if a specific
+  detail doesn't make sense for the app.
+
+  This function should be called as early as possible, before SDL_Init.
+  Multiple calls to this function are allowed, but various state might not
+  change once it has been set up with a previous call to this function.
+
+  Passing a NULL removes any previous metadata.
+
+  This is a simplified interface for the most important information. You can
+  supply significantly more detailed metadata with
+  SDL_SetAppMetadataProperty().
+
+  App metadata
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetAppMetadataProperty
+
+  </details>
 
   **C implementation:** [SDL.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-123)
 
@@ -3236,6 +5033,61 @@ Creation and initialization prepare working state; reset returns it to the start
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL_Init() simply forwards to calling SDL_InitSubSystem(). Therefore, the
+  two may be used interchangeably. Though for readability of your code
+  SDL_InitSubSystem() might be preferred.
+
+  The file I/O (for example: SDL_IOFromFile) and threading (SDL_CreateThread)
+  subsystems are initialized by default. Message boxes
+  (SDL_ShowSimpleMessageBox) also attempt to work without initializing the
+  video subsystem, in hopes of being useful in showing an error dialog when
+  SDL_Init fails. You must specifically initialize other subsystems if you
+  use them in your application.
+
+  Logging (such as SDL_Log) works without initialization, too.
+
+  `flags` may be any of the following OR'd together:
+
+  - `SDL_INIT_AUDIO`: audio subsystem; automatically initializes the events
+  subsystem
+  - `SDL_INIT_VIDEO`: video subsystem; automatically initializes the events
+  subsystem, should be initialized on the main thread.
+  - `SDL_INIT_JOYSTICK`: joystick subsystem; automatically initializes the
+  events subsystem
+  - `SDL_INIT_HAPTIC`: haptic (force feedback) subsystem
+  - `SDL_INIT_GAMEPAD`: gamepad subsystem; automatically initializes the
+  joystick subsystem
+  - `SDL_INIT_EVENTS`: events subsystem
+  - `SDL_INIT_SENSOR`: sensor subsystem; automatically initializes the events
+  subsystem
+  - `SDL_INIT_CAMERA`: camera subsystem; automatically initializes the events
+  subsystem
+
+  Subsystem initialization is ref-counted, you must call SDL_QuitSubSystem()
+  for each SDL_InitSubSystem() to correctly shutdown a subsystem manually (or
+  call SDL_Quit() to force shutdown). If a subsystem is already loaded then
+  this call will increase the ref-count and return.
+
+  Consider reporting some basic metadata about your application before
+  calling SDL_Init, using either SDL_SetAppMetadata() or
+  SDL_SetAppMetadataProperty().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetAppMetadata
+  sa: SDL_SetAppMetadataProperty
+  sa: SDL_InitSubSystem
+  sa: SDL_Quit
+  sa: SDL_SetMainReady
+  sa: SDL_WasInit
+
+  </details>
+
   **C implementation:** [SDL.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-584)
 
   Source: [SDL_init.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L181) · [SDL_init.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L238)
@@ -3253,6 +5105,26 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   os\sdl\Quit()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You should call this function even if you have already shutdown each
+  initialized subsystem with SDL_QuitSubSystem(). It is safe to call this
+  function even in the case of errors in initialization.
+
+  You can use this function with atexit() to ensure that it is run when your
+  application is shutdown, but it is not wise to do this from a library or
+  other dynamically loaded code.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Init
+  sa: SDL_QuitSubSystem
+
+  </details>
 
   **C implementation:** [SDL.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-705)
 
@@ -3274,6 +5146,18 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   os\sdl\WasInit(input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Init
+  sa: SDL_InitSubSystem
+
+  </details>
 
   **C implementation:** [SDL.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-675)
 
@@ -3326,6 +5210,13 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   os\apr\terminate()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: apr_terminate2
+
+  </details>
 
   **C implementation — source variants:** [netware/start.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=en#line-173) · [unix/start.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=en#line-76) · [win32/start.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=en#line-216)
 
@@ -3676,7 +5567,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
 - [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L733)
 
-  Set a predefined maximum height for the skip list. When a preheight is used, the height of each inserted element is computed randomly up to this preheight instead of the current skip list's height plus one used by the default implementation. Using a preheight can probably ensure more fairness with long living elements (since with an adaptative height, former elements may have been created with a low height, hence a longest path to reach them while the skip list grows). On the other hand, the default behaviour (preheight <= 0) with a growing and decreasing maximum height is more adaptative/suitable for short living values.
+  Set a predefined maximum height for the skip list.
 
   **Call shape [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L733):**
 
@@ -3696,6 +5587,15 @@ A skip list retains elements under a comparison order and supports lookup, inser
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a predefined maximum height for the skip list. When a preheight is used, the height of each inserted element is computed randomly up to this preheight instead of the current skip list's height plus one used by the default implementation. Using a preheight can probably ensure more fairness with long living elements (since with an adaptative height, former elements may have been created with a low height, hence a longest path to reach them while the skip list grows). On the other hand, the default behaviour (preheight <= 0) with a growing and decreasing maximum height is more adaptative/suitable for short living values.
+
+  note: Should be called before any insertion/add.
+
+  </details>
 
   **C implementation:** [apr_skiplist.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-815)
 
@@ -3884,6 +5784,28 @@ A category and priority characterize a log entry; an error message describes the
 
   **Call form `SDL_Log`:** variadic arguments require a finite typed specialization
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ... additional parameters matching % tokens in the `fmt` string, if
+  any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LogCritical
+  sa: SDL_LogDebug
+  sa: SDL_LogError
+  sa: SDL_LogInfo
+  sa: SDL_LogMessage
+  sa: SDL_LogMessageV
+  sa: SDL_LogTrace
+  sa: SDL_LogVerbose
+  sa: SDL_LogWarn
+
+  </details>
+
   **C implementation:** [SDL_log.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-493)
 
   Source: [SDL_log.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L227) · [SDL_log.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L248)
@@ -3897,6 +5819,28 @@ A category and priority characterize a log entry; an error message describes the
   Log a message with SDL_LOG_PRIORITY_CRITICAL.
 
   **Call form `SDL_LogCritical`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ... additional parameters matching % tokens in the **fmt** string,
+  if any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Log
+  sa: SDL_LogDebug
+  sa: SDL_LogError
+  sa: SDL_LogInfo
+  sa: SDL_LogMessage
+  sa: SDL_LogMessageV
+  sa: SDL_LogTrace
+  sa: SDL_LogVerbose
+  sa: SDL_LogWarn
+
+  </details>
 
   **C implementation:** [SDL_log.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-556)
 
@@ -3912,6 +5856,28 @@ A category and priority characterize a log entry; an error message describes the
 
   **Call form `SDL_LogDebug`:** variadic arguments require a finite typed specialization
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ... additional parameters matching % tokens in the **fmt** string,
+  if any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Log
+  sa: SDL_LogCritical
+  sa: SDL_LogError
+  sa: SDL_LogInfo
+  sa: SDL_LogMessage
+  sa: SDL_LogMessageV
+  sa: SDL_LogTrace
+  sa: SDL_LogVerbose
+  sa: SDL_LogWarn
+
+  </details>
+
   **C implementation:** [SDL_log.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-520)
 
   Source: [SDL_log.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L297) · [SDL_log.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L319)
@@ -3926,6 +5892,28 @@ A category and priority characterize a log entry; an error message describes the
 
   **Call form `SDL_LogInfo`:** variadic arguments require a finite typed specialization
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ... additional parameters matching % tokens in the **fmt** string,
+  if any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Log
+  sa: SDL_LogCritical
+  sa: SDL_LogDebug
+  sa: SDL_LogError
+  sa: SDL_LogMessage
+  sa: SDL_LogMessageV
+  sa: SDL_LogTrace
+  sa: SDL_LogVerbose
+  sa: SDL_LogWarn
+
+  </details>
+
   **C implementation:** [SDL_log.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-529)
 
   Source: [SDL_log.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L321) · [SDL_log.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L343)
@@ -3939,6 +5927,28 @@ A category and priority characterize a log entry; an error message describes the
   Log a message with the specified category and priority.
 
   **Call form `SDL_LogMessage`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ... additional parameters matching % tokens in the **fmt** string,
+  if any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Log
+  sa: SDL_LogCritical
+  sa: SDL_LogDebug
+  sa: SDL_LogError
+  sa: SDL_LogInfo
+  sa: SDL_LogMessageV
+  sa: SDL_LogTrace
+  sa: SDL_LogVerbose
+  sa: SDL_LogWarn
+
+  </details>
 
   **C implementation:** [SDL_log.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-565)
 
@@ -3958,6 +5968,25 @@ A category and priority characterize a log entry; an error message describes the
   os\sdl\LogMessageV(input_category input_priority input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Log
+  sa: SDL_LogCritical
+  sa: SDL_LogDebug
+  sa: SDL_LogError
+  sa: SDL_LogInfo
+  sa: SDL_LogMessage
+  sa: SDL_LogTrace
+  sa: SDL_LogVerbose
+  sa: SDL_LogWarn
+
+  </details>
+
   **C implementation:** [SDL_log.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-587)
 
   Source: [SDL_log.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L444) · [SDL_log.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L466)
@@ -3971,6 +6000,28 @@ A category and priority characterize a log entry; an error message describes the
   Log a message with SDL_LOG_PRIORITY_TRACE.
 
   **Call form `SDL_LogTrace`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ... additional parameters matching % tokens in the **fmt** string,
+  if any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Log
+  sa: SDL_LogCritical
+  sa: SDL_LogDebug
+  sa: SDL_LogError
+  sa: SDL_LogInfo
+  sa: SDL_LogMessage
+  sa: SDL_LogMessageV
+  sa: SDL_LogVerbose
+  sa: SDL_LogWarn
+
+  </details>
 
   **C implementation:** [SDL_log.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-502)
 
@@ -3986,6 +6037,27 @@ A category and priority characterize a log entry; an error message describes the
 
   **Call form `SDL_LogVerbose`:** variadic arguments require a finite typed specialization
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ... additional parameters matching % tokens in the **fmt** string,
+  if any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Log
+  sa: SDL_LogCritical
+  sa: SDL_LogDebug
+  sa: SDL_LogError
+  sa: SDL_LogInfo
+  sa: SDL_LogMessage
+  sa: SDL_LogMessageV
+  sa: SDL_LogWarn
+
+  </details>
+
   **C implementation:** [SDL_log.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-511)
 
   Source: [SDL_log.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L274) · [SDL_log.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L295)
@@ -3999,6 +6071,28 @@ A category and priority characterize a log entry; an error message describes the
   Log a message with SDL_LOG_PRIORITY_WARN.
 
   **Call form `SDL_LogWarn`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ... additional parameters matching % tokens in the **fmt** string,
+  if any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Log
+  sa: SDL_LogCritical
+  sa: SDL_LogDebug
+  sa: SDL_LogError
+  sa: SDL_LogInfo
+  sa: SDL_LogMessage
+  sa: SDL_LogMessageV
+  sa: SDL_LogTrace
+  sa: SDL_LogVerbose
+
+  </details>
 
   **C implementation:** [SDL_log.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-538)
 
@@ -4034,6 +6128,15 @@ A category and priority characterize a log entry; an error message describes the
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_cpuinfo.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=en#line-633)
 
   Source: [SDL_cpuinfo.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L62) · [SDL_cpuinfo.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L73)
@@ -4054,6 +6157,17 @@ A category and priority characterize a log entry; an error message describes the
   os\sdl\GetLogPriority(input_category)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetLogPriority
+
+  </details>
+
   **C implementation:** [SDL_log.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-238)
 
   Source: [SDL_log.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L174) · [SDL_log.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L186)
@@ -4071,6 +6185,19 @@ A category and priority characterize a log entry; an error message describes the
   ```lm2
   os\sdl\SetLogPriority(input_category input_priority)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetLogPriority
+  sa: SDL_ResetLogPriorities
+  sa: SDL_SetLogPriorities
+
+  </details>
 
   **C implementation:** [SDL_log.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-206)
 
@@ -4093,6 +6220,25 @@ A category and priority characterize a log entry; an error message describes the
   os\sdl\SetLogPriorityPrefix(input_priority input_prefix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  By default SDL_LOG_PRIORITY_INFO and below have no prefix, and
+  SDL_LOG_PRIORITY_WARN and higher have a prefix showing their priority, e.g.
+  "WARNING: ".
+
+  This function makes a copy of its string argument, **prefix**, so it is not
+  necessary to keep the value of **prefix** alive after the call returns.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetLogPriorities
+  sa: SDL_SetLogPriority
+
+  </details>
+
   **C implementation:** [SDL_log.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-464)
 
   Source: [SDL_log.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L202) · [SDL_log.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L225)
@@ -4112,6 +6258,18 @@ A category and priority characterize a log entry; an error message describes the
   ```lm2
   os\sdl\ClearError()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetError
+  sa: SDL_SetError
+
+  </details>
 
   **C implementation:** [SDL_error.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=en#line-102)
 
@@ -4135,6 +6293,38 @@ A category and priority characterize a log entry; an error message describes the
   os\sdl\GetError()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is possible for multiple errors to occur before calling SDL_GetError().
+  Only the last error is returned.
+
+  The message is only applicable when an SDL function has signaled an error.
+  You must check the return values of SDL function calls to determine when to
+  appropriately call SDL_GetError(). You should *not* use the results of
+  SDL_GetError() to decide if an error has occurred! Sometimes SDL will set
+  an error string even when reporting success.
+
+  SDL will *not* clear the error string for successful API calls. You *must*
+  check return values for failure cases before you can assume the error
+  string applies.
+
+  Error strings are set per-thread, so an error set in a different thread
+  will not interfere with the current thread's operation.
+
+  The returned value is a thread-local string which will remain valid until
+  the current thread's error string is changed. The caller should make a copy
+  if the value is needed after the next SDL API call.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ClearError
+  sa: SDL_SetError
+
+  </details>
+
   **C implementation:** [SDL_error.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=en#line-83)
 
   Source: [SDL_error.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L123) · [SDL_error.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L158)
@@ -4148,6 +6338,28 @@ A category and priority characterize a log entry; an error message describes the
   Log a message with SDL_LOG_PRIORITY_ERROR.
 
   **Call form `SDL_LogError`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ... additional parameters matching % tokens in the **fmt** string,
+  if any.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Log
+  sa: SDL_LogCritical
+  sa: SDL_LogDebug
+  sa: SDL_LogInfo
+  sa: SDL_LogMessage
+  sa: SDL_LogMessageV
+  sa: SDL_LogTrace
+  sa: SDL_LogVerbose
+  sa: SDL_LogWarn
+
+  </details>
 
   **C implementation:** [SDL_log.c:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-547)
 
@@ -4168,6 +6380,17 @@ A category and priority characterize a log entry; an error message describes the
   ```lm2
   os\sdl\OutOfMemory()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function does not do any memory allocation.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_error.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=en#line-113)
 
@@ -4190,6 +6413,18 @@ A category and priority characterize a log entry; an error message describes the
   os\sdl\GetDefaultLogOutputFunction()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetLogOutputFunction
+  sa: SDL_GetLogOutputFunction
+
+  </details>
+
   **C implementation:** [SDL_log.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-812)
 
   Source: [SDL_log.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L487) · [SDL_log.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L500)
@@ -4207,6 +6442,18 @@ A category and priority characterize a log entry; an error message describes the
   ```lm2
   os\sdl\GetLogOutputFunction(input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetDefaultLogOutputFunction
+  sa: SDL_SetLogOutputFunction
+
+  </details>
 
   **C implementation:** [SDL_log.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-817)
 
@@ -4226,6 +6473,20 @@ A category and priority characterize a log entry; an error message describes the
   os\sdl\ResetLogPriorities()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is called by SDL_Quit().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetLogPriorities
+  sa: SDL_SetLogPriority
+
+  </details>
+
   **C implementation:** [SDL_log.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-376)
 
   Source: [SDL_log.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L188) · [SDL_log.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L200)
@@ -4244,6 +6505,18 @@ A category and priority characterize a log entry; an error message describes the
   os\sdl\SetLogOutputFunction(input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetDefaultLogOutputFunction
+  sa: SDL_GetLogOutputFunction
+
+  </details>
+
   **C implementation:** [SDL_log.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-831)
 
   Source: [SDL_log.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L519) · [SDL_log.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L532)
@@ -4261,6 +6534,18 @@ A category and priority characterize a log entry; an error message describes the
   ```lm2
   os\sdl\SetLogPriorities(input_priority)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ResetLogPriorities
+  sa: SDL_SetLogPriority
+
+  </details>
 
   **C implementation:** [SDL_log.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=en#line-190)
 
@@ -4420,6 +6705,13 @@ Methods transform values, addresses and memory ranges used by system services.
   ```lm2
   os\gb\dll_load(input_filepath)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DLL Handling
+
+  </details>
 
   **Implementation in header — source variants:** [gb.h:8657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8657) · [gb.h:8665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8665)
 
@@ -4630,6 +6922,13 @@ Methods transform values, addresses and memory ranges used by system services.
   ```lm2
   os\gb\rdtsc()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Time
+
+  </details>
 
   **Implementation in header — source variants:** [gb.h:8683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8683) · [gb.h:8685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8685) · [gb.h:8691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8691) · [gb.h:8697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8697)
 
@@ -5009,6 +7308,22 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   **Call form `apr_ldap_rebind_add`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function creates a cross reference entry for the specified ldap
+  connection. The rebind callback function will look up this ldap
+  connection so it can retrieve the bindDN and bindPW for use in any
+  binds while referrals are being chased.
+
+  This function will add the callback to the LDAP handle passed in.
+
+  A cleanup is registered within the pool provided to remove this
+  entry when the pool is removed. Alternatively apr_ldap_rebind_remove()
+  can be called to explicitly remove the entry at will.
+
+  </details>
+
   **C implementation — source variants:** [apr_ldap_rebind.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_rebind.c&lang=en#line-98) · [apr_ldap_stub.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_stub.c&lang=en#line-126)
 
   Source: [apr_ldap_rebind.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L54) · [apr_ldap_rebind.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L75)
@@ -5022,6 +7337,17 @@ LDAP context and options prepare a connection and parse directory-service addres
   APR LDAP rebind_remove function
 
   **Call form `apr_ldap_rebind_remove`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function removes the rebind cross reference entry for the
+  specified ldap connection.
+
+  If not explicitly removed, this function will be called automatically
+  when the pool is cleaned up.
+
+  </details>
 
   **C implementation — source variants:** [apr_ldap_rebind.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_rebind.c&lang=en#line-156) · [apr_ldap_stub.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_stub.c&lang=en#line-135)
 
@@ -5338,7 +7664,16 @@ Conversions associate a portable resource representation with its platform handl
   os\apr\os_thread_current()
   ```
 
-  **C implementation — source variants:** [beos/thread.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=en#line-112) · [netware/thread.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=en#line-142) · [os2/thread.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=en#line-122) · [unix/thread.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=en#line-191) · [win32/thread.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=en#line-210)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/thread.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=en#line-112)
+  - [netware/thread.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=en#line-142)
+  - [os2/thread.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=en#line-122)
+  - [unix/thread.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=en#line-191)
+  - [win32/thread.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=en#line-210)
+
+  </details>
 
   Source: [apr_portable.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L335) · [apr_portable.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L338)
 
@@ -5370,7 +7705,16 @@ Conversions associate a portable resource representation with its platform handl
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
-  **C implementation — source variants:** [beos/thread.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=en#line-117) · [netware/thread.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=en#line-147) · [os2/thread.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=en#line-196) · [unix/thread.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=en#line-196) · [win32/thread.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=en#line-271)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/thread.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=en#line-117)
+  - [netware/thread.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=en#line-147)
+  - [os2/thread.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=en#line-196)
+  - [unix/thread.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=en#line-196)
+  - [win32/thread.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=en#line-271)
+
+  </details>
 
   Source: [apr_portable.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L340) · [apr_portable.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L346)
 
@@ -5388,7 +7732,16 @@ Conversions associate a portable resource representation with its platform handl
   os\apr\os_thread_get(input_thethd input_thd)
   ```
 
-  **C implementation — source variants:** [beos/thread.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=en#line-177) · [netware/thread.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=en#line-211) · [os2/thread.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=en#line-175) · [unix/thread.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=en#line-279) · [win32/thread.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=en#line-230)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/thread.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=en#line-177)
+  - [netware/thread.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=en#line-211)
+  - [os2/thread.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=en#line-175)
+  - [unix/thread.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=en#line-279)
+  - [win32/thread.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=en#line-230)
+
+  </details>
 
   Source: [apr_portable.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L300) · [apr_portable.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L305)
 
@@ -5406,7 +7759,16 @@ Conversions associate a portable resource representation with its platform handl
   os\apr\os_thread_put(input_thd input_thethd input_cont)
   ```
 
-  **C implementation — source variants:** [beos/thread.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=en#line-183) · [netware/thread.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=en#line-221) · [os2/thread.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=en#line-183) · [unix/thread.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=en#line-286) · [win32/thread.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=en#line-240)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/thread.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=en#line-183)
+  - [netware/thread.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=en#line-221)
+  - [os2/thread.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=en#line-183)
+  - [unix/thread.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=en#line-286)
+  - [win32/thread.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=en#line-240)
+
+  </details>
 
   Source: [apr_portable.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L316) · [apr_portable.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L322)
 
@@ -5424,7 +7786,16 @@ Conversions associate a portable resource representation with its platform handl
   os\apr\os_threadkey_get(input_thekey input_key)
   ```
 
-  **C implementation — source variants:** [beos/threadpriv.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthreadpriv.c&lang=en#line-162) · [netware/threadpriv.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthreadpriv.c&lang=en#line-82) · [os2/threadpriv.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthreadpriv.c&lang=en#line-69) · [unix/threadpriv.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthreadpriv.c&lang=en#line-93) · [win32/threadpriv.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthreadpriv.c&lang=en#line-80)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/threadpriv.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthreadpriv.c&lang=en#line-162)
+  - [netware/threadpriv.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthreadpriv.c&lang=en#line-82)
+  - [os2/threadpriv.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthreadpriv.c&lang=en#line-69)
+  - [unix/threadpriv.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthreadpriv.c&lang=en#line-93)
+  - [win32/threadpriv.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthreadpriv.c&lang=en#line-80)
+
+  </details>
 
   Source: [apr_portable.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L308) · [apr_portable.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L313)
 
@@ -5442,7 +7813,16 @@ Conversions associate a portable resource representation with its platform handl
   os\apr\os_threadkey_put(input_key input_thekey input_cont)
   ```
 
-  **C implementation — source variants:** [beos/threadpriv.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthreadpriv.c&lang=en#line-168) · [netware/threadpriv.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthreadpriv.c&lang=en#line-89) · [os2/threadpriv.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthreadpriv.c&lang=en#line-75) · [unix/threadpriv.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthreadpriv.c&lang=en#line-100) · [win32/threadpriv.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthreadpriv.c&lang=en#line-87)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [beos/threadpriv.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthreadpriv.c&lang=en#line-168)
+  - [netware/threadpriv.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthreadpriv.c&lang=en#line-89)
+  - [os2/threadpriv.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthreadpriv.c&lang=en#line-75)
+  - [unix/threadpriv.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthreadpriv.c&lang=en#line-100)
+  - [win32/threadpriv.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthreadpriv.c&lang=en#line-87)
+
+  </details>
 
   Source: [apr_portable.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L326) · [apr_portable.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L332)
 
@@ -6126,6 +8506,13 @@ Supporting functions compare and convert textual values.
   os\gb\char_to_lower(input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Char Functions
+
+  </details>
+
   **Implementation in header:** [gb.h:6003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6003)
 
   Source: [gb.h:1346](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1346) · [gb.h:1352](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1352)
@@ -6255,6 +8642,13 @@ Supporting functions compare and convert textual values.
   ```lm2
   os\apr\strcasecmp(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The following two routines were donated for SVR4 by Andreas Vogel
+
+  </details>
 
   **C implementation:** [apr_cpystrn.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-248)
 

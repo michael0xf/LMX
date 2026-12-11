@@ -68,6 +68,8 @@ Source: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 <a id="method-capi_e2465970a924a42c"></a>
 ## `msf_gif_begin_to_file`
 
+TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -84,8 +86,6 @@ Source: [msf_gif.h:114](https://github.com/notnullnotvoid/msf_gif/blob/f56d744e0
 int msf_gif_begin_to_file ( MsfGifState * handle , int width , int height , MsfGifFileWriteFunc func , void * filePointer )
 ```
 
-TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform. If in doubt about which API to use, for now you should use the normal (non-file) functions above. The signature of MsfGifFileWriteFunc matches fwrite for convenience, so that you can use the C file API like so: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&handle); fclose(fp); If you use a custom file write function, you must take care to return the same values that fwrite() would return. Note that all three functions will potentially write to the file.
-
 **Native result:** `int`.
 
 **Call shape [`msf_gif_begin_to_file`](../image.lm2#L73109):**
@@ -93,6 +93,15 @@ TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they wri
 ```lm2
 image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform.
+
+If in doubt about which API to use, for now you should use the normal (non-file) functions above. The signature of MsfGifFileWriteFunc matches fwrite for convenience, so that you can use the C file API like so: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&handle); fclose(fp); If you use a custom file write function, you must take care to return the same values that fwrite() would return. Note that all three functions will potentially write to the file.
+
+</details>
 
 **Implementation in header:** [msf_gif.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-667)
 

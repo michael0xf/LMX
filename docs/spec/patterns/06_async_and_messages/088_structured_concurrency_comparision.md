@@ -39,7 +39,9 @@ ScopeMessage:
 
 У каждого [обработчика сообщений](../MESSAGE_HTTP_PROFILE.md) свои данные. Он обрабатывает запросы по очереди. Метод `post` передаёт запрос адресату и связывает его с ответом.
 
-Хост запускает ровно двух прямых детей ScopeMessage; stopped(childId:0|1,ok:0|1,value:int) приходит только после cleanup и безопасной остановки ребёнка. lifecycle.requestStopChildren():void посылает stop через штатный Thread.children без второго реестра. result.finish(ok:int,total:int):void закрывает scope после barrier; при ok=0 total не является успешным результатом. Сокращение: The two child IDs 0 and 1 select one shared duplicate-notification branch; lifecycle and result barrier are unchanged.
+Хост запускает двух дочерних исполнителей `ScopeMessage`. Каждый сообщает `stopped` только после освобождения своих ресурсов и завершения. Поле `seen` позволяет учесть сообщение от каждого ребёнка один раз.
+
+Первый отказ запускает `requestStopChildren()`. Итог отправляется через `result\finish` только после двух сообщений о завершении. При `ok=0` накопленная сумма не считается успешным результатом. Так родитель ждёт завершения всех детей, даже когда один из них отказал.
 
 [Отдельный листинг](examples/lmx/088_structured_concurrency.lm3)
 
@@ -68,6 +70,8 @@ func Scope(a, b func(context.Context) (int, error)) (int, error) {
 }
 ```
 
+Две goroutine выполняют действия с общим контекстом отмены. Первый отказ вызывает `cancel()`, но каждое действие должно само отреагировать на отмену. `WaitGroup` удерживает выход из `Scope`, пока оба действия не завершатся.
+
 [Отдельный листинг](examples/go/088_structured_concurrency.go)
 
 ## Erlang
@@ -92,6 +96,10 @@ gather(Children, Total, Error) ->
             gather(Rest, Total, case Error of none -> Reason; _ -> Error end)
     end.
 ```
+
+Для каждого действия создаётся процесс под наблюдением. При отказе `gather` посылает остальным `shutdown` и продолжает ждать сообщений `DOWN`, подтверждающих завершение.
+
+Пример запускает `scope` один раз в отдельном процессе с пустой почтой. Туда приходят только результаты и `DOWN` двух созданных детей. Для общей почты потребовалась бы дополнительная фильтрация по ссылкам наблюдения; здесь изоляцию обеспечивает отдельный процесс.
 
 [Отдельный листинг](examples/erlang/088_structured_concurrency.erl)
 

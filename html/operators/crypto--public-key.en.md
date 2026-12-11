@@ -526,6 +526,13 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_can_do(input_ctx input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Tell if a PK can do the operations of the given type
+
+  </details>
+
   **C implementation:** [pk.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-252)
 
   Source: [pk.c:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L249) · [pk.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L447)
@@ -549,6 +556,18 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_can_do_ext(input_ctx input_alg input_usage)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Tell if a PK can do the operations of the given PSA algorithm
+
+  warning: Since the set of allowed algorithms and usage flags may be
+  expanded in the future, the return value `0` should not
+  be taken in account for non-allowed algorithms and usage
+  flags.
+
+  </details>
 
   **C implementation:** [pk.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-268)
 
@@ -596,6 +615,31 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_copy_from_psa(input_key_id input_pk)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The resulting PK object will be a transparent type:
+  - #MBEDTLS_PK_RSA for RSA keys or
+  - #MBEDTLS_PK_ECKEY for EC keys.
+
+  Once this functions returns the PK object will be completely
+  independent from the original PSA key that it was generated
+  from.
+  Calling mbedtls_pk_sign(), mbedtls_pk_verify(),
+  mbedtls_pk_encrypt(), mbedtls_pk_decrypt() on the resulting
+  PK context will perform the corresponding algorithm for that
+  PK context type.
+  * For ECDSA, the choice of deterministic vs randomized will
+  be based on the compile-time setting #MBEDTLS_ECDSA_DETERMINISTIC.
+  * For an RSA key, the output PK context will allow both
+  encrypt/decrypt and sign/verify regardless of the original
+  key's policy.
+  The original key's policy determines the output key's padding
+  mode: PCKS1 v2.1 is set if the PSA key policy is OAEP or PSS,
+  otherwise PKCS1 v1.5 is set.
+
+  </details>
+
   **C implementation:** [pk.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1076)
 
   Source: [pk.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L654) · [pk.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L688)
@@ -617,6 +661,31 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_copy_public_from_psa(input_key_id input_pk)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be an RSA or ECC key. It can be either a
+  public key or a key pair, and only the public key is copied.
+  The resulting PK object will be a transparent type:
+  - #MBEDTLS_PK_RSA for RSA keys or
+  - #MBEDTLS_PK_ECKEY for EC keys.
+
+  Once this functions returns the PK object will be completely
+  independent from the original PSA key that it was generated
+  from.
+  Calling mbedtls_pk_verify() or
+  mbedtls_pk_encrypt() on the resulting
+  PK context will perform the corresponding algorithm for that
+  PK context type.
+
+  For an RSA key, the output PK context will allow both
+  encrypt and verify regardless of the original key's policy.
+  The original key's policy determines the output key's padding
+  mode: PCKS1 v2.1 is set if the PSA key policy is OAEP or PSS,
+  otherwise PKCS1 v1.5 is set.
+
+  </details>
 
   **C implementation:** [pk.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1082)
 
@@ -658,6 +727,20 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_decrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: When using PKCS#1 v1.5 (see note below), this is an
+  inherently dangerous function (CWE-242) and the return value
+  is sensitive, see mbedtls_rsa_rsaes_pkcs1_v15_decrypt().
+
+  note: For keys of type #MBEDTLS_PK_RSA, the encryption algorithm is
+  either PKCS#1 v1.5 or OAEP, depending on the padding mode in
+  the underlying RSA context. For a pk object constructed by
+  parsing, this is PKCS#1 v1.5 by default.
+
+  </details>
+
   **C implementation:** [pk.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1473)
 
   Source: [pk.h:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L930) · [pk.h:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L954)
@@ -677,6 +760,17 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_ec(input_pk)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This function can only be used when the type of the context, as
+  returned by mbedtls_pk_get_type(), is #MBEDTLS_PK_ECKEY,
+  #MBEDTLS_PK_ECKEY_DH, or #MBEDTLS_PK_ECDSA.
+  Ensuring that is the caller's responsibility.
+  Alternatively, you can check whether this function returns NULL.
+
+  </details>
 
   **Implementation in header:** [pk.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=en#line-1067)
 
@@ -698,6 +792,18 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_encrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: For keys of type #MBEDTLS_PK_RSA, the signature algorithm is
+  either PKCS#1 v1.5 or OAEP, depending on the padding mode in
+  the underlying RSA context. For a pk object constructed by
+  parsing, this is PKCS#1 v1.5 by default.
+
+  note: `f_rng` is used for padding generation.
+
+  </details>
+
   **C implementation:** [pk.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1493)
 
   Source: [pk.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L959) · [pk.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L980)
@@ -715,6 +821,18 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_free(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free (the components of) a mbedtls_pk_context
+
+  note: For contexts that have been set up with
+  mbedtls_pk_setup_opaque(), this does not free the underlying
+  PSA key and you still need to call psa_destroy_key()
+  independently if you want to destroy that key.
+
+  </details>
 
   **C implementation:** [pk.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-84)
 
@@ -735,6 +853,13 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_get_bitlen(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get key size in bits
+
+  </details>
 
   **C implementation:** [pk.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1550)
 
@@ -788,6 +913,13 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_get_name(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Access the PK type name
+
+  </details>
+
   **C implementation:** [pk.c:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1581)
 
   Source: [pk.c:1578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1578) · [pk.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1014)
@@ -811,6 +943,86 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_get_psa_attributes(input_pk input_usage input_attributes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The attributes determined by this function are suitable
+  for calling mbedtls_pk_import_into_psa() to create
+  a PSA key with the same key material.
+
+  The typical flow of operations involving this function is
+  ```
+  psa_key_attributes_t attributes = PSA_KEY_ATTRIBUTES_INIT;
+  int ret = mbedtls_pk_get_psa_attributes(pk, &attributes);
+  if (ret != 0) ...; // error handling omitted
+  // Tweak attributes if desired
+  psa_key_id_t key_id = 0;
+  ret = mbedtls_pk_import_into_psa(pk, &attributes, &key_id);
+  if (ret != 0) ...; // error handling omitted
+  ```
+
+  attributes will contain a public key type.
+  - #PSA_KEY_USAGE_SIGN_HASH: `pk` must contain a
+  key pair. The output `attributes` will contain a
+  key pair type, and the usage policy will allow
+  #PSA_KEY_USAGE_VERIFY_HASH as well as
+  #PSA_KEY_USAGE_SIGN_HASH.
+  - #PSA_KEY_USAGE_SIGN_MESSAGE: `pk` must contain a
+  key pair. The output `attributes` will contain a
+  key pair type, and the usage policy will allow
+  #PSA_KEY_USAGE_VERIFY_MESSAGE as well as
+  #PSA_KEY_USAGE_SIGN_MESSAGE.
+  - #PSA_KEY_USAGE_VERIFY_HASH: The output
+  attributes will contain a public key type.
+  - #PSA_KEY_USAGE_VERIFY_MESSAGE: The output
+  attributes will contain a public key type.
+  usage. If the PK context contains a public key,
+  the key type is a public key type.
+  - The key's policy is determined by the key type and
+  the `usage` parameter. The usage always allows
+  usage, exporting and copying the key, and
+  possibly other permissions as documented for the
+  usage parameter.
+  The permitted algorithm policy is determined as follows
+  based on the #mbedtls_pk_type_t type of `pk`,
+  the chosen `usage` and other factors:
+  - #MBEDTLS_PK_RSA whose underlying
+  #mbedtls_rsa_context has the padding mode
+  #MBEDTLS_RSA_PKCS_V15:
+  #PSA_ALG_RSA_PKCS1V15_SIGN(#PSA_ALG_ANY_HASH)
+  if `usage` is SIGN/VERIFY, and
+  #PSA_ALG_RSA_PKCS1V15_CRYPT
+  if `usage` is ENCRYPT/DECRYPT.
+  - #MBEDTLS_PK_RSA whose underlying
+  #mbedtls_rsa_context has the padding mode
+  #MBEDTLS_RSA_PKCS_V21 and the digest type
+  corresponding to the PSA algorithm `hash`:
+  #PSA_ALG_RSA_PSS_ANY_SALT(#PSA_ALG_ANY_HASH)
+  if `usage` is SIGN/VERIFY, and
+  #PSA_ALG_RSA_OAEP(`hash`)
+  if `usage` is ENCRYPT/DECRYPT.
+  - #MBEDTLS_PK_RSA_ALT: not supported.
+  - #MBEDTLS_PK_ECDSA or #MBEDTLS_PK_ECKEY
+  if `usage` is SIGN/VERIFY:
+  #PSA_ALG_DETERMINISTIC_ECDSA(#PSA_ALG_ANY_HASH)
+  if #MBEDTLS_ECDSA_DETERMINISTIC is enabled,
+  otherwise #PSA_ALG_ECDSA(#PSA_ALG_ANY_HASH).
+  - #MBEDTLS_PK_ECKEY_DH or #MBEDTLS_PK_ECKEY
+  if `usage` is DERIVE:
+  #PSA_ALG_ECDH.
+  - #MBEDTLS_PK_OPAQUE: same as the primary algorithm
+  set for the underlying PSA key, except that
+  sign/decrypt flags are removed if the type is
+  set to a public key type.
+  The underlying key must allow `usage.`
+  Note that the enrollment algorithm set with
+  psa_set_key_enrollment_algorithm() is not copied.
+
+  note: This function does not support RSA-alt contexts
+  (set up with mbedtls_pk_setup_rsa_alt()).
+
+  </details>
+
   **C implementation:** [pk.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-425)
 
   Source: [pk.h:494](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L494) · [pk.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L603)
@@ -831,6 +1043,13 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_get_type(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Access the PK type
+
+  </details>
 
   **C implementation:** [pk.c:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1593)
 
@@ -855,6 +1074,32 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_import_into_psa(input_pk input_attributes input_key_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is equivalent to calling psa_import_key()
+  with the key material from `pk.`
+
+  The typical way to use this function is:
+  -# Call mbedtls_pk_get_psa_attributes() to obtain
+  attributes for the given key.
+  -# If desired, modify the attributes, for example:
+  - To create a persistent key, call
+  psa_set_key_identifier() and optionally
+  psa_set_key_lifetime().
+  - To import only the public part of a key pair:
+
+  psa_set_key_type(&attributes,
+  PSA_KEY_TYPE_PUBLIC_KEY_OF_KEY_PAIR(
+  psa_get_key_type(&attributes)));
+  - Restrict the key usage if desired.
+  -# Call mbedtls_pk_import_into_psa().
+
+  note: This function does not support RSA-alt contexts
+  (set up with mbedtls_pk_setup_rsa_alt()).
+
+  </details>
+
   **C implementation:** [pk.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-895)
 
   Source: [pk.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L607) · [pk.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L650)
@@ -875,6 +1120,13 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_info_from_type(input_pk_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get pk_info structure from type
+
+  </details>
+
   **C implementation:** [pk.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-135)
 
   Source: [pk.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L132) · [pk.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L298)
@@ -892,6 +1144,13 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialise a mbedtls_pk_context
+
+  </details>
 
   **C implementation:** [pk.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-66)
 
@@ -913,6 +1172,21 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_parse_key(input_ctx input_key input_keylen input_pwd input_pwdlen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  note: On entry, ctx must be empty, either freshly initialised
+  with mbedtls_pk_init() or reset with mbedtls_pk_free(). If you need a
+  specific key type, check the result with mbedtls_pk_can_do().
+
+  note: The key is also checked for correctness.
+
+  </details>
+
   **C implementation:** [pkparse.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=en#line-973)
 
   Source: [pk.h:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1082) · [pk.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1116)
@@ -932,6 +1206,21 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_parse_keyfile(input_ctx input_path input_password input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  note: On entry, ctx must be empty, either freshly initialised
+  with mbedtls_pk_init() or reset with mbedtls_pk_free(). If you need a
+  specific key type, check the result with mbedtls_pk_can_do().
+
+  note: The key is also checked for correctness.
+
+  </details>
 
   **C implementation:** [pkparse.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=en#line-1347)
 
@@ -953,6 +1242,26 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_parse_public_key(input_ctx input_key input_keylen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse a public key
+
+  note: If #MBEDTLS_USE_PSA_CRYPTO is enabled, the PSA crypto
+  subsystem must have been initialized by calling
+  psa_crypto_init() before calling this function.
+
+  note: On entry, ctx must be empty, either freshly initialised
+  with mbedtls_pk_init() or reset with mbedtls_pk_free(). If you need a
+  specific key type, check the result with mbedtls_pk_can_do().
+
+  note: For compressed points, see #MBEDTLS_ECP_PF_COMPRESSED for
+  limitations.
+
+  note: The key is also checked for correctness.
+
+  </details>
+
   **C implementation:** [pkparse.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=en#line-1180)
 
   Source: [pkparse.c:1177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkparse.c#L1177) · [pk.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1122)
@@ -973,6 +1282,18 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_parse_public_keyfile(input_ctx input_path)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: On entry, ctx must be empty, either freshly initialised
+  with mbedtls_pk_init() or reset with mbedtls_pk_free(). If
+  you need a specific key type, check the result with
+  mbedtls_pk_can_do().
+
+  note: The key is also checked for correctness.
+
+  </details>
+
   **C implementation:** [pkparse.c:1374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=en#line-1374)
 
   Source: [pk.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1186) · [pk.h:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1202)
@@ -992,6 +1313,15 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_parse_subpubkey(input_p input_end input_pk)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SubjectPublicKeyInfo  ::=  SEQUENCE  {
+  algorithm            AlgorithmIdentifier,
+  subjectPublicKey     BIT STRING }
+
+  </details>
 
   **C implementation:** [pkparse.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=en#line-517)
 
@@ -1051,6 +1381,17 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_setup(input_ctx input_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_pk_setup_rsa_alt() instead.
+
+  Initialise context
+
+  note: For contexts holding an RSA-alt key, use
+
+  </details>
+
   **C implementation:** [pk.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-161)
 
   Source: [pk.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L158) · [pk.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L346)
@@ -1076,6 +1417,36 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_setup_opaque(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function creates a PK context which wraps a PSA key. The PSA wrapped
+  key must be an EC or RSA key pair (DH is not suported in the PK module).
+
+  Under the hood PSA functions will be used to perform the required
+  operations and, based on the key type, used algorithms will be:
+  * EC:
+  * verify, verify_ext, sign, sign_ext: ECDSA.
+  * RSA:
+  * sign, decrypt: use the primary algorithm in the wrapped PSA key;
+  * sign_ext: RSA PSS if the pk_type is #MBEDTLS_PK_RSASSA_PSS, otherwise
+  it falls back to the sign() case;
+  * verify, verify_ext, encrypt: not supported.
+
+  In order for the above operations to succeed, the policy of the wrapped PSA
+  key must allow the specified algorithm.
+
+  Opaque PK contexts wrapping an EC keys also support `mbedtls_pk_check_pair`(),
+  whereas RSA ones do not.
+
+  Initialise a PSA-wrapping context
+
+  warning: The PSA wrapped key must remain valid as long as the wrapping PK
+  context is in use, that is at least between the point this function
+  is called and the point mbedtls_pk_free() is called on this context.
+
+  </details>
+
   **C implementation:** [pk.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-181)
 
   Source: [pk.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L178) · [pk.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L364)
@@ -1098,6 +1469,25 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_verify(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  hash is the DigestInfo structure used by RFC 8017
+  §9.2 steps 3–6. If `md_alg` is a valid hash
+  algorithm then `hash` is the digest itself, and this
+  function calculates the DigestInfo encoding internally.
+
+  Verify a signature
+
+  note: For keys of type #MBEDTLS_PK_RSA, the signature algorithm is
+  either PKCS#1 v1.5 or PSS (accepting any salt length),
+  depending on the padding mode in the underlying RSA context.
+  For a pk object constructed by parsing, this is PKCS#1 v1.5
+  by default. Use mbedtls_pk_verify_ext() to explicitly select
+  a different algorithm.
+
+  </details>
 
   **C implementation:** [pk.c:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1187)
 
@@ -1124,6 +1514,24 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_verify_ext(input_type input_options input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Verify a signature with options
+
+  note: If hash_len is 0, then the length associated with md_alg
+  is used instead, or an error returned if it is invalid.
+
+  note: md_alg may be MBEDTLS_MD_NONE, only if hash_len != 0
+
+  note: If type is MBEDTLS_PK_RSASSA_PSS, then options must point
+  to a mbedtls_pk_rsassa_pss_options structure,
+  otherwise it must be NULL. Note that if
+  #MBEDTLS_USE_PSA_CRYPTO is defined, the salt length is not
+  verified as PSA_ALG_RSA_PSS_ANY_SALT is used.
+
+  </details>
+
   **C implementation:** [pk.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1198)
 
   Source: [pk.c:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1195) · [pk.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L784)
@@ -1146,6 +1554,19 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pk_verify_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len input_rs_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_ecp_set_max_ops() to reduce blocking for ECC
+  operations. For RSA, same as `mbedtls_pk_verify`().
+
+  Verify a signature (restartable)
+
+  note: Performs the same job as `mbedtls_pk_verify`(), but can
+  return early and restart according to the limit set with
+
+  </details>
+
   **C implementation:** [pk.c:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1137)
 
   Source: [pk.c:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1134) · [pk.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L758)
@@ -1156,7 +1577,7 @@ A context combines a key, its format and supported encryption and verification o
 
 - [`crypto\mbedtls_pk_write_key_der`](../../docs/core_catalog/bindings/crypto.lm2#L15360)
 
-  Write a private key to a PKCS#1 or SEC1 DER structure Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
+  Write a private key to a PKCS#1 or SEC1 DER structure
 
   **Result:** length of data written if successful, or a specific
   error code
@@ -1166,6 +1587,15 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_key_der(input_ctx input_buf input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write a private key to a PKCS#1 or SEC1 DER structure
+
+  Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
+
+  </details>
 
   **C implementation:** [pkwrite.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=en#line-514)
 
@@ -1197,7 +1627,7 @@ A context combines a key, its format and supported encryption and verification o
 
 - [`crypto\mbedtls_pk_write_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L22955)
 
-  Write a subjectPublicKey to ASN.1 data Note: function works backwards in data buffer
+  Write a subjectPublicKey to ASN.1 data
 
   **Result:** the length written or a negative error code
 
@@ -1206,6 +1636,19 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_pubkey(input_p input_start input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write a subjectPublicKey to ASN.1 data
+
+  Note: function works backwards in data buffer
+
+  ***************************************************************************
+  Public functions for writing private/public DER keys.
+  ****************************************************************************
+
+  </details>
 
   **C implementation:** [pkwrite.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=en#line-421)
 
@@ -1217,7 +1660,7 @@ A context combines a key, its format and supported encryption and verification o
 
 - [`crypto\mbedtls_pk_write_pubkey_der`](../../docs/core_catalog/bindings/crypto.lm2#L15379)
 
-  Write a public key to a SubjectPublicKeyInfo DER structure Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
+  Write a public key to a SubjectPublicKeyInfo DER structure
 
   **Result:** length of data written if successful, or a specific
   error code
@@ -1227,6 +1670,15 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_pubkey_der(input_ctx input_buf input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write a public key to a SubjectPublicKeyInfo DER structure
+
+  Note: data is written at the end of the buffer! Use the return value to determine where you should start using the buffer
+
+  </details>
 
   **C implementation:** [pkwrite.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=en#line-447)
 
@@ -1266,6 +1718,13 @@ A context combines a key, its format and supported encryption and verification o
   crypto\mbedtls\mbedtls_pkcs7_free(input_pkcs7)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unallocate all pkcs7 data
+
+  </details>
+
   **C implementation:** [pkcs7.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=en#line-761)
 
   Source: [pkcs7.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkcs7.c#L758) · [pkcs7.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L240)
@@ -1283,6 +1742,13 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_init(input_pkcs7)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initializes the mbedtls_pkcs7 structure.
+
+  </details>
 
   **C implementation:** [pkcs7.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=en#line-35)
 
@@ -1304,6 +1770,17 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_parse_der(input_pkcs7 input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  buf. In particular, `buf` may be destroyed or reused
+  after this call returns.
+
+  note: This function makes an internal copy of the PKCS #7 buffer
+  note: Signatures with internal data are not supported.
+
+  </details>
 
   **C implementation:** [pkcs7.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=en#line-553)
 
@@ -1345,6 +1822,21 @@ A context combines a key, its format and supported encryption and verification o
   ```lm2
   crypto\mbedtls\psa_asymmetric_decrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: When `alg` is #PSA_ALG_RSA_PKCS1V15_CRYPT, this is an
+  inherently dangerous function (CWE-242): unless it is used
+  in a side channel free and safe way, the calling code
+  is vulnerable.
+  Specifically, callers need to ensure an adversary cannot
+  distinguish between success, #PSA_ERROR_INVALID_PADDING and
+  #PSA_ERROR_BUFFER_TOO_SMALL. Also, in the latter two cases,
+  the values of the output bytes must be ignored, again
+  without revealing whether that's the case.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:3515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3515)
 
@@ -1421,6 +1913,16 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_pk_rsa(input_pk)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This function can only be used when the type of the context, as
+  returned by mbedtls_pk_get_type(), is #MBEDTLS_PK_RSA.
+  Ensuring that is the caller's responsibility.
+  Alternatively, you can check whether this function returns NULL.
+
+  </details>
+
   **Implementation in header:** [pk.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=en#line-1044)
 
   Source: [pk.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1034) · [pk.h:1044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1044)
@@ -1441,6 +1943,13 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_pk_setup_rsa_alt(input_ctx input_key input_decrypt_func input_sign_func input_key_len_func)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function replaces `mbedtls_pk_setup`() for RSA-alt.
+
+  </details>
 
   **C implementation:** [pk.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-220)
 
@@ -1463,6 +1972,40 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_check_privkey(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check for the consistency of all fields in an RSA private key context
+
+  note: The consistency checks performed by this function not only
+  ensure that mbedtls_rsa_private() can be called successfully
+  on the given context, but that the various parameters are
+  mutually consistent with high probability, in the sense that
+  mbedtls_rsa_public() and mbedtls_rsa_private() are inverses.
+
+  warning: This function should catch accidental misconfigurations
+  like swapping of parameters, but it cannot establish full
+  trust in neither the quality nor the consistency of the key
+  material that was used to setup the given RSA context:
+  <ul><li>Consistency: Imported parameters that are irrelevant
+  for the implementation might be silently dropped. If dropped,
+  the current function does not have access to them,
+  and therefore cannot check them. See mbedtls_rsa_complete().
+  If you want to check the consistency of the entire
+  content of a PKCS1-encoded RSA private key, for example, you
+  should use mbedtls_rsa_validate_params() before setting
+  up the RSA context.
+  Additionally, if the implementation performs empirical checks,
+  these checks substantiate but do not guarantee consistency.</li>
+  <li>Quality: This function is not expected to perform
+  extended quality assessments like checking that the prime
+  factors are safe. Additionally, it is the responsibility of the
+  user to ensure the trustworthiness of the source of his RSA
+  parameters, which goes beyond what is effectively checkable
+  by the library.</li></ul>
+
+  </details>
+
   **C implementation:** [rsa.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1180)
 
   Source: [rsa.c:1177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1177) · [rsa.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L488)
@@ -1484,6 +2027,15 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_check_pub_priv(input_pub input_prv)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It checks each of the contexts, and makes sure they match.
+
+  Check if contexts holding a public and private key match
+
+  </details>
+
   **C implementation:** [rsa.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1205)
 
   Source: [rsa.c:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1202) · [rsa.h:526](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L526)
@@ -1504,6 +2056,17 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_check_pubkey(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the function runs successfully, it is guaranteed that
+  enough information is present to perform an RSA public key
+  operation using mbedtls_rsa_public().
+
+  Check a public RSA key
+
+  </details>
 
   **C implementation:** [rsa.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1158)
 
@@ -1527,6 +2090,32 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_complete(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To setup an RSA public key, precisely `N` and `E`
+  must have been imported.
+
+  To setup an RSA private key, sufficient information must
+  be present for the other parameters to be derivable.
+
+  The default implementation supports the following:
+  <ul><li>Derive `P`, `Q` from `N`, `D`, `E.`</li>
+  <li>Derive `N`, `D` from `P`, `Q`, `E.`</li></ul>
+  Alternative implementations need not support these.
+
+  If this function runs successfully, it guarantees that
+  the RSA context can be used for RSA operations without
+  the risk of failure or crash.
+
+  warning: This function need not perform consistency checks
+  for the imported parameters. In particular, parameters that
+  are not needed by the implementation might be silently
+  discarded and left unchecked. To check the consistency
+  of the key material, see mbedtls_rsa_check_privkey().
+
+  </details>
+
   **C implementation:** [rsa.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-723)
 
   Source: [rsa.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L275) · [rsa.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L307)
@@ -1547,6 +2136,13 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_copy(input_dst input_src)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Copy the components of an RSA key
+
+  </details>
 
   **C implementation:** [rsa.c:2828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2828)
 
@@ -1572,6 +2168,29 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_export(input_ctx input_N input_P input_Q input_D input_E)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If this function runs successfully, the non-NULL buffers
+  pointed to by `N`, `P`, `Q`, `D`, and `E` are fully
+  written, with additional unused space filled leading by
+  zero Bytes.
+
+  Possible reasons for returning
+  #MBEDTLS_ERR_PLATFORM_FEATURE_UNSUPPORTED:<ul>
+  <li>An alternative RSA implementation is in use, which
+  stores the key externally, and either cannot or should
+  not export it into RAM.</li>
+  <li>A SW or HW implementation might not support a certain
+  deduction. For example, `P`, `Q` from `N`, `D`,
+  and `E` if the former are not part of the
+  implementation.</li></ul>
+
+  If the function fails due to an unsupported operation,
+  the RSA context stays intact and remains usable.
+
+  </details>
+
   **C implementation:** [rsa.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-873)
 
   Source: [rsa.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L309) · [rsa.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L349)
@@ -1592,6 +2211,20 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_export_crt(input_ctx input_DP input_DQ input_QP)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Export CRT parameters
+  This must also be implemented if CRT is not used, for being able to
+  write DER encoded RSA keys. The helper function mbedtls_rsa_deduce_crt
+  can be used in this case.
+
+  note: Alternative RSA implementations not using CRT-parameters
+  internally can implement this function based on
+  mbedtls_rsa_deduce_opt().
+
+  </details>
 
   **C implementation:** [rsa.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-916)
 
@@ -1617,6 +2250,31 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_export_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If this function runs successfully, the non-NULL buffers
+  pointed to by `N`, `P`, `Q`, `D`, and `E` are fully
+  written, with additional unused space filled leading by
+  zero Bytes.
+
+  Possible reasons for returning
+  #MBEDTLS_ERR_PLATFORM_FEATURE_UNSUPPORTED:<ul>
+  <li>An alternative RSA implementation is in use, which
+  stores the key externally, and either cannot or should
+  not export it into RAM.</li>
+  <li>A SW or HW implementation might not support a certain
+  deduction. For example, `P`, `Q` from `N`, `D`,
+  and `E` if the former are not part of the
+  implementation.</li></ul>
+  If the function fails due to an unsupported operation,
+  the RSA context stays intact and remains usable.
+
+  note: The length parameters are ignored if the corresponding
+  buffer pointers are NULL.
+
+  </details>
+
   **C implementation:** [rsa.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-821)
 
   Source: [rsa.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L353) · [rsa.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L400)
@@ -1634,6 +2292,13 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_free(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free the components of an RSA key
+
+  </details>
 
   **C implementation:** [rsa.c:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2868)
 
@@ -1656,6 +2321,14 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_gen_key(input_ctx input_f_rng input_p_rng input_nbits input_exponent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: mbedtls_rsa_init() must be called before this function,
+  to set up the RSA context.
+
+  </details>
+
   **C implementation:** [rsa.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1045)
 
   Source: [rsa.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L449) · [rsa.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L467)
@@ -1675,6 +2348,13 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_get_bitlen(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get length in bits of RSA modulus
+
+  </details>
 
   **C implementation:** [rsa.c:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1024)
 
@@ -1708,6 +2388,13 @@ The context stores key components and selected parameters; operations use that p
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get length in bytes of RSA modulus
+
+  </details>
+
   **C implementation:** [rsa.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1032)
 
   Source: [rsa.c:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1029) · [rsa.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L439)
@@ -1728,6 +2415,13 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_get_md_alg(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get hash identifier of mbedtls_md_type_t type
+
+  </details>
+
   **C implementation:** [rsa.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1016)
 
   Source: [rsa.c:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1013) · [rsa.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L189)
@@ -1747,6 +2441,13 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_get_padding_mode(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get padding mode of initialized RSA context
+
+  </details>
 
   **C implementation:** [rsa.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1008)
 
@@ -1769,6 +2470,26 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_import(input_ctx input_N input_P input_Q input_D input_E)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function can be called multiple times for successive
+  imports, if the parameters are not simultaneously present.
+
+  Any sequence of calls to this function should be followed
+  by a call to mbedtls_rsa_complete(), which checks and
+  completes the provided information to a ready-for-use
+  public or private RSA key.
+
+  note: See mbedtls_rsa_complete() for more information on which
+  parameters are necessary to set up a private or public
+  RSA key.
+
+  note: The imported parameters are copied and need not be preserved
+  for the lifetime of the RSA context being set up.
+
+  </details>
+
   **C implementation:** [rsa.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-573)
 
   Source: [rsa.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L200) · [rsa.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L229)
@@ -1790,6 +2511,26 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_import_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function can be called multiple times for successive
+  imports, if the parameters are not simultaneously present.
+
+  Any sequence of calls to this function should be followed
+  by a call to mbedtls_rsa_complete(), which checks and
+  completes the provided information to a ready-for-use
+  public or private RSA key.
+
+  note: See mbedtls_rsa_complete() for more information on which
+  parameters are necessary to set up a private or public
+  RSA key.
+
+  note: The imported parameters are copied and need not be preserved
+  for the lifetime of the RSA context being set up.
+
+  </details>
+
   **C implementation:** [rsa.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-595)
 
   Source: [rsa.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L234) · [rsa.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L268)
@@ -1807,6 +2548,18 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize an RSA context
+
+  note: This function initializes the padding and the hash
+  identifier to respectively #MBEDTLS_RSA_PKCS_V15 and
+  #MBEDTLS_MD_NONE. See mbedtls_rsa_set_padding() for more
+  information about those parameters.
+
+  </details>
 
   **C implementation:** [rsa.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-954)
 
@@ -1829,6 +2582,29 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_pkcs1_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is the generic wrapper for performing a PKCS#1 decryption
+  operation.
+
+  NULL if `f_rng` doesn't need a context.
+
+  warning: When `ctx`->padding is set to #MBEDTLS_RSA_PKCS_V15,
+  mbedtls_rsa_rsaes_pkcs1_v15_decrypt() is called, which is an
+  inherently dangerous function (CWE-242). In that case, the
+  return value of this function is sensitive, see the
+  documentation of mbedtls_rsa_rsaes_pkcs1_v15_decrypt().
+
+  note: The output buffer length `output_max_len` should be
+  as large as the size `ctx`->len of `ctx`->N (for example,
+  128 Bytes if RSA-1024 is used) to be able to hold an
+  arbitrary decrypted message. If it is not large enough to
+  hold the decryption of the particular ciphertext provided,
+  the function returns `MBEDTLS_ERR_RSA_OUTPUT_TOO_LARGE.`
+
+  </details>
+
   **C implementation:** [rsa.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2139)
 
   Source: [rsa.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L690) · [rsa.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L727)
@@ -1849,6 +2625,16 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_pkcs1_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is the generic wrapper for performing a PKCS#1 encryption
+  operation.
+
+  NULL if `f_rng` doesn't need a context argument.
+
+  </details>
 
   **C implementation:** [rsa.c:1942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1942)
 
@@ -1871,6 +2657,21 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_pkcs1_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the generic wrapper for performing a PKCS#1
+  verification.
+
+  hash_id.
+
+  Do an RSA operation and check the message digest
+
+  note: For PKCS#1 v2.1 encoding, see comments on
+  mbedtls_rsa_rsassa_pss_verify() about `md_alg` and
+
+  </details>
+
   **C implementation:** [rsa.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2797)
 
   Source: [rsa.c:2794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2794) · [rsa.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1000)
@@ -1891,6 +2692,22 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_private(input_ctx input_f_rng input_p_rng input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Blinding is used if and only if a PRNG is provided.
+
+  note: If blinding is used, both the base of exponentiation
+  and the exponent are blinded, providing protection
+  against some side-channel attacks.
+
+  warning: It is deprecated and a security risk to not provide
+  a PRNG here and thereby prevent the use of blinding.
+  Future versions of the library may enforce the presence
+  of a PRNG.
+
+  </details>
 
   **C implementation:** [rsa.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1476)
 
@@ -1913,6 +2730,18 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_public(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Do an RSA public key operation
+
+  note: This function does not handle message padding.
+
+  note: Make sure to set `input`[0] = 0 or ensure that
+  input is smaller than `N.`
+
+  </details>
+
   **C implementation:** [rsa.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1224)
 
   Source: [rsa.c:1221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1221) · [rsa.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L540)
@@ -1933,6 +2762,21 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsaes_oaep_decrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_olen input_input input_output input_output_max_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if `f_rng` doesn't need a context.
+
+  note: The output buffer length `output_max_len` should be
+  as large as the size `ctx`->len of `ctx`->N, for
+  example, 128 Bytes if RSA-1024 is used, to be able to
+  hold an arbitrary decrypted message. If it is not
+  large enough to hold the decryption of the particular
+  ciphertext provided, the function returns
+  #MBEDTLS_ERR_RSA_OUTPUT_TOO_LARGE.
+
+  </details>
 
   **C implementation:** [rsa.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1971)
 
@@ -1955,6 +2799,14 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_rsaes_oaep_encrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_ilen input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The output buffer must be as large as the size
+  of ctx->N. For example, 128 Bytes if RSA-1024 is used.
+
+  </details>
+
   **C implementation:** [rsa.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1816)
 
   Source: [rsa.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L655) · [rsa.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L682)
@@ -1975,6 +2827,29 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if `f_rng` doesn't need a context.
+
+  warning: This is an inherently dangerous function (CWE-242). Unless
+  it is used in a side channel free and safe way,
+  the calling code is vulnerable.
+  Specifically, callers need to ensure an adversary cannot
+  distinguish between success, MBEDTLS_ERR_RSA_INVALID_PADDING
+  and MBEDTLS_ERR_RSA_OUTPUT_TOO_LARGE. Also, in the latter two
+  cases, the values of the output bytes must be ignored, again
+  without revealing whether that's the case.
+
+  note: The output buffer length `output_max_len` should be
+  as large as the size `ctx`->len of `ctx`->N, for example,
+  128 Bytes if RSA-1024 is used, to be able to hold an
+  arbitrary decrypted message. If it is not large enough to
+  hold the decryption of the particular ciphertext provided,
+  the function returns #MBEDTLS_ERR_RSA_OUTPUT_TOO_LARGE.
+
+  </details>
 
   **C implementation:** [rsa.c:2098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2098)
 
@@ -2018,6 +2893,13 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implementation of the PKCS#1 v2.1 RSASSA-PKCS1-v1_5-VERIFY function
+
+  </details>
+
   **C implementation:** [rsa.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2730)
 
   Source: [rsa.c:2727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2727) · [rsa.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1032)
@@ -2038,6 +2920,23 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Simplified PKCS#1 v2.1 RSASSA-PSS-VERIFY function
+
+  note: The `hash_id` set in `ctx` by calling
+  mbedtls_rsa_set_padding() selects the hash used for the
+  encoding operation and for the mask generation function
+  (MGF1). For more details on the encoding operation and the
+  mask generation function, consult  RFC-3447: Public-Key
+  Cryptography Standards (PKCS) #1 v2.1: RSA Cryptography
+  Specifications . If the `hash_id` set in `ctx` by
+  mbedtls_rsa_set_padding() is #MBEDTLS_MD_NONE, the `md_alg`
+  parameter is used.
+
+  </details>
 
   **C implementation:** [rsa.c:2702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2702)
 
@@ -2060,6 +2959,19 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify_ext(input_ctx input_md_alg input_hashlen input_hash input_mgf1_hash_id input_expected_salt_len input_sig)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implementation of the PKCS#1 v2.1 RSASSA-PSS-VERIFY function
+
+  note: The `sig` buffer must be as large as the size
+  of `ctx`->N. For example, 128 Bytes if RSA-1024 is used.
+
+  note: The `hash_id` set in `ctx` by mbedtls_rsa_set_padding() is
+  ignored.
+
+  </details>
+
   **C implementation:** [rsa.c:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2585)
 
   Source: [rsa.c:2582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2582) · [rsa.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1092)
@@ -2081,6 +2993,13 @@ The context stores key components and selected parameters; operations use that p
   crypto\mbedtls\mbedtls_rsa_self_test(input_verbose)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Checkup routine
+
+  </details>
+
   **C implementation:** [rsa.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2972)
 
   Source: [rsa.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2969) · [rsa.h:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1156)
@@ -2101,6 +3020,33 @@ The context stores key components and selected parameters; operations use that p
   ```lm2
   crypto\mbedtls\mbedtls_rsa_set_padding(input_ctx input_padding input_hash_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_rsa_rsaes_xxx or `mbedtls_rsa_rsassa_xxx`
+  functions.
+
+  padding or `hash_id` is invalid.
+
+  Set padding for an existing RSA context
+
+  note: Set padding to #MBEDTLS_RSA_PKCS_V21 for the RSAES-OAEP
+  encryption scheme and the RSASSA-PSS signature scheme.
+
+  note: The `hash_id` parameter is ignored when using
+  #MBEDTLS_RSA_PKCS_V15 padding.
+
+  note: The choice of padding mode is strictly enforced for private
+  key operations, since there might be security concerns in
+  mixing padding modes. For public key operations it is
+  a default value, which can be overridden by calling specific
+  note: The hash selected in `hash_id` is always used for OEAP
+  encryption. For PSS signatures, it is always used for
+  making signatures, but can be overridden for verifying them.
+  If set to #MBEDTLS_MD_NONE, it is always overridden.
+
+  </details>
 
   **C implementation:** [rsa.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-972)
 

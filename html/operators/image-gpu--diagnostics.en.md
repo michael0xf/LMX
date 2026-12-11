@@ -41,6 +41,21 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   image\gpu\sdl\InsertGPUDebugLabel(input_command_buffer input_text)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Useful for debugging.
+
+  On Direct3D 12, using SDL_InsertGPUDebugLabel requires
+  WinPixEventRuntime.dll to be in your PATH or in the same directory as your
+  executable. See
+  [here](https://devblogs.microsoft.com/pix/winpixeventruntime/)
+  for instructions on how to obtain it.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1475)
 
   Source: [SDL_gpu.h:2984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2984) · [SDL_gpu.h:3000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3000)
@@ -72,6 +87,20 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On Direct3D 12, using SDL_PopGPUDebugGroup requires WinPixEventRuntime.dll
+  to be in your PATH or in the same directory as your executable. See
+  [here](https://devblogs.microsoft.com/pix/winpixeventruntime/)
+  for instructions on how to obtain it.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PushGPUDebugGroup
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1519)
 
   Source: [SDL_gpu.h:3034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3034) · [SDL_gpu.h:3048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3048)
@@ -89,6 +118,31 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   ```lm2
   image\gpu\sdl\PushGPUDebugGroup(input_command_buffer input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Used for denoting groups of calls when viewing the command buffer
+  callstream in a graphics debugging tool.
+
+  Each call to SDL_PushGPUDebugGroup must have a corresponding call to
+  SDL_PopGPUDebugGroup.
+
+  On Direct3D 12, using SDL_PushGPUDebugGroup requires WinPixEventRuntime.dll
+  to be in your PATH or in the same directory as your executable. See
+  [here](https://devblogs.microsoft.com/pix/winpixeventruntime/)
+  for instructions on how to obtain it.
+
+  On some backends (e.g. Metal), pushing a debug group during a
+  render/blit/compute pass will create a group that is scoped to the native
+  pass rather than the command buffer. For best results, if you push a debug
+  group during a pass, always pop it in the same pass.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PopGPUDebugGroup
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1497)
 
@@ -478,6 +532,40 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will render a string of text to an SDL_Renderer. Note that
+  this is a convenience function for debugging, with severe limitations, and
+  not intended to be used for production apps and games.
+
+  Among these limitations:
+
+  - It accepts UTF-8 strings, but will only renders ASCII characters.
+  - It has a single, tiny size (8x8 pixels). You can use logical presentation
+  or SDL_SetRenderScale() to adjust it.
+  - It uses a simple, hardcoded bitmap font. It does not allow different font
+  selections and it does not support truetype, for proper scaling.
+  - It does no word-wrapping and does not treat newline characters as a line
+  break. If the text goes out of the window, it's gone.
+
+  For serious text rendering, there are several good options, such as
+  SDL_ttf, stb_truetype, or other external libraries.
+
+  On first use, this will create an internal texture for rendering glyphs.
+  This texture will live until the renderer is destroyed.
+
+  The text is drawn in the color specified by SDL_SetRenderDrawColor().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderDebugTextFormat
+  sa: SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE
+
+  </details>
+
   **C implementation:** [SDL_render.c:6010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-6010)
 
   Source: [SDL_render.h:2817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2817) · [SDL_render.h:2856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2856)
@@ -494,6 +582,28 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   information.
 
   **Call form `SDL_RenderDebugTextFormat`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will render a printf()-style format string to a renderer.
+  Note that this is a convenience function for debugging, with severe
+  limitations, and is not intended to be used for production apps and games.
+
+  For the full list of limitations and other useful information, see
+  SDL_RenderDebugText.
+
+  ... additional parameters matching % tokens in the `fmt` string, if
+  any.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RenderDebugText
+  sa: SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE
+
+  </details>
 
   **C implementation:** [SDL_render.c:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-6039)
 
@@ -783,6 +893,17 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  saudio_setup(&(saudio_desc){
+  .logger = {
+  .func = slog_func
+  }
+  });
+
+  </details>
+
   **Implementation in header:** [sokol_log.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=en#line-252)
 
   Source: [sokol_log.h:124](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_log.h#L124) · [sokol_log.h:134](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_log.h#L134)
@@ -813,6 +934,22 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   ```lm2
   image\gpu\sdl\GetGPUDriver(input_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The GPU drivers are presented in the order in which they are normally
+  checked during initialization.
+
+  The names of drivers are all simple, low-ASCII identifiers, like "vulkan",
+  "metal" or "direct3d12". These never have Unicode characters, and are not
+  meant to be proper names.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumGPUDrivers
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-768)
 
@@ -846,6 +983,15 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGPUDriver
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-759)
 
   Source: [SDL_gpu.h:2437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2437) · [SDL_gpu.h:2446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2446)
@@ -865,6 +1011,24 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   ```lm2
   image\gpu\sdl\GetNumRenderDrivers()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A render driver is a set of code that handles rendering and texture
+  management on a particular display. Normally there is only one, but some
+  drivers may have several available with different capabilities.
+
+  There may be none if SDL was compiled without render support.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateRenderer
+  sa: SDL_GetRenderDriver
+
+  </details>
 
   **C implementation:** [SDL_render.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-892)
 
@@ -886,6 +1050,25 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   ```lm2
   image\gpu\sdl\GetRenderDriver(input_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The list of rendering drivers is given in the order that they are normally
+  initialized by default; the drivers that seem more reasonable to choose
+  first (as far as the SDL developers believe) are earlier in the list.
+
+  The names of drivers are all simple, low-ASCII identifiers, like "opengl",
+  "direct3d12" or "metal". These never have Unicode characters, and are not
+  meant to be proper names.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumRenderDrivers
+
+  </details>
 
   **C implementation:** [SDL_render.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-901)
 
@@ -1010,6 +1193,23 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You should use SDL_PROP_GPU_BUFFER_CREATE_NAME_STRING with
+  SDL_CreateGPUBuffer instead of this function to avoid thread safety issues.
+
+  Debug Naming
+
+  threadsafety: This function is not thread safe, you must make sure the
+  buffer is not simultaneously used by any other thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUBuffer
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1433)
 

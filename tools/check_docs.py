@@ -68,14 +68,28 @@ def main():
                 count+=1
                 if lines is not None:
                     assert e['text']=='\n'.join(lines[e['start']-1:e['end']]),f'Altered source excerpt {e["start"]}'
-    ru=(ROOT/'docs/spec/LMX_semantics.ru.md').read_text(encoding='utf-8').split('\n\n')
-    expected=[
-        '**Lingvamyxa (далее LMX) — язык, в котором программа — лексический лес примитивных массивов, связанный в динамический граф.** Эта организация самоподобно повторяется на уровне локальных акторов с физической адресацией в памяти и далее — на уровне дальних межмашинных сообщений с комплексной адресацией.',
-        '**И данные, и исполняемые тела являются массивами**, представленными одними и теми же простыми универсальными структурами; каждое исполняемое тело — полноценное абстрактное выражение.',
-        '**`satisfies` проверяет используемые поля на всех уровнях вложенности, к которым явно обращается Consumer, и совместимость примитивов по таблице конвертации актора.** Дочерний актор наследует таблицу и может задать свою. Если задан `test`, он выполняется после этой проверки; именно `test` составляет её аналитическую часть. Результат `satisfies` кешируется, включая проверки при компиляции.'
-    ]
-    assert ru[:3]==expected,'Author opening changed'
-    assert len((ROOT/'docs/spec/LMX_semantics.en.md').read_text(encoding='utf-8').split('\n\n'))==len(ru),'Semantic paragraph counts differ between RU/EN'
+    # Preserve the heading and the three introductory paragraphs in both languages.
+    expected={
+        'ru': [
+            '# Lingvamyxa (LMX): семантика',
+            'LMX описывает данные и программы одной структурной записью. Структура объединяет поля, а ссылки соединяют структуры в граф. Методы читают этот граф как данные или исполняют записанные в нём действия.',
+            'Эта книга объясняет значения, типы, вызовы и взаимодействие частей программы. [Грамматика](LMX_grammar.ru.md) определяет формы записи, а [семантика на примерах](LMX_semantics_guide.ru.md) помогает проследить их действие шаг за шагом. Общие методы работы с [типами, последовательностями и шаблонами](CORE_SEQUENCES_REGEX.ru.md) продолжают эти правила.',
+            'Русская версия следует английской; при расхождении нормативным является английский текст.'
+        ],
+        'en': [
+            '# Lingvamyxa (LMX): semantics',
+            'LMX describes data and programs with one structural notation. A Structure groups fields, and references connect Structures into a graph. Methods read this graph as data or execute the actions recorded in it.',
+            'This book explains values, types, calls and interactions between parts of a program. The [grammar](LMX_grammar.en.md) defines the notation, while [semantics through examples](LMX_semantics_guide.en.md) follows its effects step by step. Common methods for [types, sequences and patterns](CORE_SEQUENCES_REGEX.en.md) extend these rules.',
+            'The English text is normative; the Russian version follows it.'
+        ]
+    }
+    semantic_paragraphs={
+        lang: (ROOT/f'docs/spec/LMX_semantics.{lang}.md').read_text(encoding='utf-8').split('\n\n')
+        for lang in ('ru','en')
+    }
+    for lang in ('ru','en'):
+        assert semantic_paragraphs[lang][:4]==expected[lang],f'Author opening changed: {lang}'
+    assert len(semantic_paragraphs['ru'])==len(semantic_paragraphs['en']),'Semantic paragraph counts differ between RU/EN'
     inventory=json.loads((ROOT/'provenance/parser-tests.json').read_text(encoding='utf-8'))
     files=inventory['files']
     for f in files:

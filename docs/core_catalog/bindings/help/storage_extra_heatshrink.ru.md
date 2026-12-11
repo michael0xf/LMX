@@ -30,6 +30,8 @@ PendingOutput:
 <a id="method-capi_480f41f89effe56e"></a>
 ## `heatshrink_decoder_alloc`
 
+Выделите декодер с input buffer размером INPUT_BUFFER_SIZE byte, размером buffer расширения 2^WINDOW_SZ2 и размером упреждающего просмотра 2^lookahead_sz2. (Размеры оконного buffer и опережающего просмотра должны соответствовать настройкам, использованным при сжатии данных.) В случае ошибки возвращает NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -43,8 +45,6 @@ PendingOutput:
 ```c
 heatshrink_decoder * heatshrink_decoder_alloc ( uint16_t input_buffer_size , uint8_t expansion_buffer_sz2 , uint8_t lookahead_sz2 )
 ```
-
-Выделите декодер с input buffer размером INPUT_BUFFER_SIZE byte, размером buffer расширения 2^WINDOW_SZ2 и размером упреждающего просмотра 2^lookahead_sz2. (Размеры оконного buffer и опережающего просмотра должны соответствовать настройкам, использованным при сжатии данных.) В случае ошибки возвращает NULL.
 
 **Нативный результат:** `heatshrink_decoder *`.
 
@@ -64,6 +64,8 @@ archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expans
 <a id="method-capi_0789c79a656d9661"></a>
 ## `heatshrink_decoder_finish`
 
+Сообщите декодеру, что input stream завершен. Если return value — HSDR_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_decoder_poll и повторите.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -75,8 +77,6 @@ archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expans
 ```c
 HSD_finish_res heatshrink_decoder_finish ( heatshrink_decoder * hsd )
 ```
-
-Сообщите декодеру, что input stream завершен. Если return value — HSDR_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_decoder_poll и повторите.
 
 **Нативный результат:** `HSD_finish_res`.
 
@@ -96,6 +96,8 @@ archive\heatshrink\heatshrink_decoder_finish(input_hsd)
 <a id="method-capi_2da6e039ce6421d0"></a>
 ## `heatshrink_decoder_free`
 
+Бесплатный декодер.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -105,8 +107,6 @@ archive\heatshrink\heatshrink_decoder_finish(input_hsd)
 ```c
 void heatshrink_decoder_free ( heatshrink_decoder * hsd )
 ```
-
-Бесплатный декодер.
 
 **Нативный результат:** `void`.
 
@@ -126,6 +126,8 @@ archive\heatshrink\heatshrink_decoder_free(input_hsd)
 <a id="method-capi_e0f2a470998dfc9c"></a>
 ## `heatshrink_decoder_poll`
 
+Опрос выходных данных декодера, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -140,8 +142,6 @@ archive\heatshrink\heatshrink_decoder_free(input_hsd)
 ```c
 HSD_poll_res heatshrink_decoder_poll ( heatshrink_decoder * hsd , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
 ```
-
-Опрос выходных данных декодера, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
 
 **Нативный результат:** `HSD_poll_res`.
 
@@ -161,6 +161,8 @@ archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf
 <a id="method-capi_b285215ebad18dbd"></a>
 ## `heatshrink_decoder_reset`
 
+Сбросьте декодер.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -170,8 +172,6 @@ archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf
 ```c
 void heatshrink_decoder_reset ( heatshrink_decoder * hsd )
 ```
-
-Сбросьте декодер.
 
 **Нативный результат:** `void`.
 
@@ -191,6 +191,8 @@ archive\heatshrink\heatshrink_decoder_reset(input_hsd)
 <a id="method-capi_91ccb88d82ec9ee1"></a>
 ## `heatshrink_decoder_sink`
 
+Погрузить не более SIZE byte из IN_BUF в декодер. *INPUT_SIZE указывает, сколько byte было фактически упущено (в случае, если buffer был заполнен).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -206,10 +208,6 @@ archive\heatshrink\heatshrink_decoder_reset(input_hsd)
 HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_buf , size_t size , size_t * input_size )
 ```
 
-Погрузить не более SIZE byte из IN_BUF в декодер. *INPUT_SIZE указывает, сколько byte было фактически упущено (в случае, если buffer был заполнен).
-
-Скопируйте byte SIZE во input buffer декодера, если он поместится.
-
 **Нативный результат:** `HSD_sink_res`.
 
 **Форма вызова [`heatshrink_decoder_sink`](../archive.lm2#L108):**
@@ -217,6 +215,13 @@ HSD_sink_res heatshrink_decoder_sink ( heatshrink_decoder * hsd , uint8_t * in_b
 ```lm2
 archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Скопируйте byte SIZE во input buffer декодера, если он поместится.
+
+</details>
 
 **Реализация C:** [heatshrink_decoder.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-95)
 
@@ -227,6 +232,8 @@ archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size inp
 
 <a id="method-capi_fd628a7f774b29bc"></a>
 ## `heatshrink_encoder_alloc`
+
+Выделите новую структуру кодировщика и ее buffer. Возвращает NULL в случае ошибки.
 
 ### Аргументы
 
@@ -240,8 +247,6 @@ archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size inp
 ```c
 heatshrink_encoder * heatshrink_encoder_alloc ( uint8_t window_sz2 , uint8_t lookahead_sz2 )
 ```
-
-Выделите новую структуру кодировщика и ее buffer. Возвращает NULL в случае ошибки.
 
 **Нативный результат:** `heatshrink_encoder *`.
 
@@ -261,6 +266,8 @@ archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2
 <a id="method-capi_b8588be1a24e967b"></a>
 ## `heatshrink_encoder_finish`
 
+Сообщите кодировщику, что input stream завершен. Если return value — HSER_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_encoder_poll и повторите.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -272,8 +279,6 @@ archive\heatshrink\heatshrink_encoder_alloc(input_window_sz2 input_lookahead_sz2
 ```c
 HSE_finish_res heatshrink_encoder_finish ( heatshrink_encoder * hse )
 ```
-
-Сообщите кодировщику, что input stream завершен. Если return value — HSER_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_encoder_poll и повторите.
 
 **Нативный результат:** `HSE_finish_res`.
 
@@ -293,6 +298,8 @@ archive\heatshrink\heatshrink_encoder_finish(input_hse)
 <a id="method-capi_8d6e64b00066c6c1"></a>
 ## `heatshrink_encoder_free`
 
+Освободите кодировщик.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -302,8 +309,6 @@ archive\heatshrink\heatshrink_encoder_finish(input_hse)
 ```c
 void heatshrink_encoder_free ( heatshrink_encoder * hse )
 ```
-
-Освободите кодировщик.
 
 **Нативный результат:** `void`.
 
@@ -323,6 +328,8 @@ archive\heatshrink\heatshrink_encoder_free(input_hse)
 <a id="method-capi_856c4373ec4ffde1"></a>
 ## `heatshrink_encoder_poll`
 
+Опрос выходных данных кодировщика, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -337,8 +344,6 @@ archive\heatshrink\heatshrink_encoder_free(input_hse)
 ```c
 HSE_poll_res heatshrink_encoder_poll ( heatshrink_encoder * hse , uint8_t * out_buf , size_t out_buf_size , size_t * output_size )
 ```
-
-Опрос выходных данных кодировщика, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
 
 **Нативный результат:** `HSE_poll_res`.
 
@@ -358,6 +363,8 @@ archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf
 <a id="method-capi_4f059dbaf5fcefb3"></a>
 ## `heatshrink_encoder_reset`
 
+Сбросьте кодировщик.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -367,8 +374,6 @@ archive\heatshrink\heatshrink_encoder_poll(input_hse input_out_buf input_out_buf
 ```c
 void heatshrink_encoder_reset ( heatshrink_encoder * hse )
 ```
-
-Сбросьте кодировщик.
 
 **Нативный результат:** `void`.
 
@@ -388,6 +393,8 @@ archive\heatshrink\heatshrink_encoder_reset(input_hse)
 <a id="method-capi_658a875594e807c2"></a>
 ## `heatshrink_encoder_sink`
 
+Погрузить до SIZE byte из IN_BUF в кодер. INPUT_SIZE устанавливается на количество фактически потерянных byte (в случае, если buffer был заполнен).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -402,8 +409,6 @@ archive\heatshrink\heatshrink_encoder_reset(input_hse)
 ```c
 HSE_sink_res heatshrink_encoder_sink ( heatshrink_encoder * hse , uint8_t * in_buf , size_t size , size_t * input_size )
 ```
-
-Погрузить до SIZE byte из IN_BUF в кодер. INPUT_SIZE устанавливается на количество фактически потерянных byte (в случае, если buffer был заполнен).
 
 **Нативный результат:** `HSE_sink_res`.
 

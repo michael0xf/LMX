@@ -44,6 +44,13 @@
   net\apr\socket_accept(input_new_sock input_sock input_connection_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Пул будет использоваться различными function, работающими с socket. Вызывающая сторона должна гарантировать, что она не будет использоваться другими thread одновременно.
+
+  </details>
+
   **Реализация C — варианты исходников:** [os2/sockets.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-162) · [unix/sockets.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-247) · [win32/sockets.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-253)
 
   Источник: [apr_network_io.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L364) · [apr_network_io.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L375)
@@ -134,6 +141,13 @@
   net\apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Пул будет использоваться различными function, работающими с socket. Вызывающая сторона должна гарантировать, что она не будет использоваться другими thread одновременно.
+
+  </details>
+
   **Реализация C — варианты исходников:** [os2/sockets.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-82) · [unix/sockets.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-116) · [win32/sockets.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-93)
 
   Источник: [apr_network_io.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L306) · [apr_network_io.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L317)
@@ -170,6 +184,13 @@
   net\apr\socket_shutdown(input_thesocket input_how)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: apr_shutdown_how_e
+
+  </details>
+
   **Реализация C — варианты исходников:** [os2/sockets.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-119) · [unix/sockets.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-205) · [win32/sockets.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-176)
 
   Источник: [apr_network_io.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L322) · [apr_network_io.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L335)
@@ -187,6 +208,15 @@
   ```lm2
   net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Рекомендуется настроить веб-сервис специально для того, чтобы игроки могли аутентифицироваться (входить в систему). После аутентификации веб-сервис может вызвать эту function и передать token подключения клиенту. Затем клиент может прочитать общедоступный раздел token подключения и увидеть `address_list` серверов, к которым он пытается подключиться. Затем клиент отправляет token подключения на один из этих серверов, чтобы начать подтверждение соединения. Если рукопожатие завершится успешно, клиент подключится к серверу.
+
+  token подключения защищен примитивом AEAD (https://en.wikipedia.org/wiki/Authenticated_encryption),, что означает, что token не может быть изменен или подделан до тех пор, пока не произойдет утечка `shared_secret_key`. В случае случайной утечки вашего secret key вы всегда можете создать новый и распространить его на свои веб-сервисы и игровые серверы.
+
+  </details>
 
   **Реализация в заголовке:** [cute_net.h:5570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5570)
 
@@ -724,6 +754,13 @@
   net\lwip\raw_bind(input_pcb input_ipaddr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: raw_disconnect()
+
+  </details>
+
   **Реализация C:** [raw.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-221)
 
   Источник: [raw.c:205](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/raw.c#L205) · [raw.h:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/raw.h#L107)
@@ -741,6 +778,13 @@
   ```lm2
   net\lwip\raw_connect(input_pcb input_ipaddr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: raw_disconnect() и raw_sendto().
+
+  </details>
 
   **Реализация C:** [raw.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-278)
 
@@ -776,6 +820,13 @@
   net\lwip\raw_new(input_proto)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: raw_remove()
+
+  </details>
+
   **Реализация C:** [raw.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-596)
 
   Источник: [raw.c:584](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/raw.c#L584) · [raw.h:102](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/raw.h#L102)
@@ -791,6 +842,13 @@
   ```lm2
   net\lwip\raw_remove(input_pcb)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: raw_new()
+
+  </details>
 
   **Реализация C:** [raw.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-562)
 
@@ -1704,6 +1762,18 @@ NewStreamBytes:
   net\apr\socket_recv(input_sock input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По умолчанию эта function действует как блокирующее чтение.  Чтобы изменить это поведение, используйте apr_socket_timeout_set() или опцию socket APR_SO_NONBLOCK.
+  Фактически полученное количество byte хранится в argument 3.
+
+  Возможно получение обоих byte и возврат APR_EOF или другой ошибки.
+
+  APR_EINTR никогда не возвращается.
+
+  </details>
+
   **Реализация C — варианты исходников:** [beos/sendrecv.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=ru#line-94) · [os2/sendrecv.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv.c&lang=ru#line-68) · [unix/sendrecv.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-70) · [win32/sendrecv.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=ru#line-68)
 
   Источник: [apr_network_io.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L650) · [apr_network_io.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L669)
@@ -1740,6 +1810,19 @@ NewStreamBytes:
   net\apr\socket_send(input_sock input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По умолчанию эта function действует как блокирующая запись.  Чтобы изменить это поведение, используйте apr_socket_timeout_set() или опцию socket APR_SO_NONBLOCK.
+
+  Возможна как отправка byte, так и возврат ошибки.
+
+  APR_EINTR никогда не возвращается.
+
+  osreldate.h необходим только во FreeBSD для обнаружения файла отправки.
+
+  </details>
+
   **Реализация C — варианты исходников:** [beos/sendrecv.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=ru#line-60) · [os2/sendrecv.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv.c&lang=ru#line-24) · [unix/sendrecv.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-30) · [win32/sendrecv.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=ru#line-39)
 
   Источник: [sendrecv.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/network_io/unix/sendrecv.c#L25) · [apr_network_io.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L549)
@@ -1758,7 +1841,18 @@ NewStreamBytes:
   net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
   ```
 
-  **Реализация C — варианты исходников:** [unix/sendrecv.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-257) · [unix/sendrecv.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-413) · [unix/sendrecv.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-531) · [unix/sendrecv.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-667) · [unix/sendrecv.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-815) · [unix/sendrecv.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-977) · [win32/sendrecv.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=ru#line-241)
+  <details>
+  <summary>Реализация C — варианты исходников (7)</summary>
+
+  - [unix/sendrecv.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-257)
+  - [unix/sendrecv.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-413)
+  - [unix/sendrecv.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-531)
+  - [unix/sendrecv.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-667)
+  - [unix/sendrecv.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-815)
+  - [unix/sendrecv.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-977)
+  - [win32/sendrecv.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=ru#line-241)
+
+  </details>
 
   Источник: [apr_network_io.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L623) · [apr_network_io.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L641)
 
@@ -1791,6 +1885,18 @@ NewStreamBytes:
   ```lm2
   net\apr\socket_sendv(input_sock input_vec input_nvec input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По умолчанию эта function действует как блокирующая запись.  Чтобы изменить это поведение, используйте apr_socket_timeout_set() или опцию socket APR_SO_NONBLOCK.
+  Количество фактически отправленных byte хранится в argument 4.
+
+  Возможна как отправка byte, так и возврат ошибки.
+
+  APR_EINTR никогда не возвращается.
+
+  </details>
 
   **Реализация C — варианты исходников:** [beos/sendrecv.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=ru#line-127) · [os2/sendrecv.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv.c&lang=ru#line-108) · [unix/sendrecv.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-194) · [win32/sendrecv.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=ru#line-97)
 
@@ -2246,6 +2352,13 @@ NewStreamBytes:
   net\lwip\sio_read(input_fd input_data input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function будет заблокирована до тех пор, пока не будут получены данные. Блокировку можно отменить вызовом sio_read_abort().
+
+  </details>
+
   **Реализация C — варианты исходников:** [netif/sio.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=ru#line-314) · [win32/sio.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-239)
 
   Источник: [sio.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L88) · [sio.h:99](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L99)
@@ -2297,6 +2410,13 @@ NewStreamBytes:
 
   При вызове `run` получим значение типа `u8_t`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function будет блокироваться до тех пор, пока не будет получен символ.
+
+  </details>
+
   **Реализация C — варианты исходников:** [netif/sio.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=ru#line-265) · [win32/sio.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-218)
 
   Источник: [sio.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L77) · [sio.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L84)
@@ -2314,6 +2434,13 @@ NewStreamBytes:
   ```lm2
   net\lwip\sio_send(input_c input_fd)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function будет заблокирована до тех пор, пока персонаж не будет отправлен.
+
+  </details>
 
   **Реализация C — варианты исходников:** [netif/sio.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=ru#line-232) · [win32/sio.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-203)
 
@@ -2354,6 +2481,13 @@ NewStreamBytes:
   ```lm2
   net\lwip\sio_write(input_fd input_data input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function будет заблокирована до тех пор, пока не будут отправлены все данные.
+
+  </details>
 
   **Реализация C — варианты исходников:** [netif/sio.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=ru#line-308) · [win32/sio.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-281)
 

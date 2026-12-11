@@ -43,6 +43,8 @@ IsNonblocking:
 <a id="method-capi_f4a34fad7704030c"></a>
 ## `libssh2_agent_connect`
 
+libssh2_agent_connect()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -55,7 +57,16 @@ IsNonblocking:
 LIBSSH2_API int libssh2_agent_connect ( LIBSSH2_AGENT * agent )
 ```
 
-libssh2_agent_connect()
+**Нативный результат:** `int`.
+
+**Форма вызова [`libssh2_agent_connect`](../net.lm2#L31556):**
+
+```lm2
+net\ssh\libssh2\agent_connect(input_agent)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Подключитесь к ssh-агенту.
 
@@ -67,13 +78,7 @@ libssh2_agent_connect
 
 Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`libssh2_agent_connect`](../net.lm2#L31556):**
-
-```lm2
-net\ssh\libssh2\agent_connect(input_agent)
-```
+</details>
 
 **Реализация C:** [agent.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-816)
 
@@ -84,6 +89,8 @@ net\ssh\libssh2\agent_connect(input_agent)
 
 <a id="method-capi_1ecb223bb7401e6e"></a>
 ## `libssh2_agent_disconnect`
+
+libssh2_agent_disconnect()
 
 ### Аргументы
 
@@ -97,7 +104,16 @@ net\ssh\libssh2\agent_connect(input_agent)
 LIBSSH2_API int libssh2_agent_disconnect ( LIBSSH2_AGENT * agent )
 ```
 
-libssh2_agent_disconnect()
+**Нативный результат:** `int`.
+
+**Форма вызова [`libssh2_agent_disconnect`](../net.lm2#L31562):**
+
+```lm2
+net\ssh\libssh2\agent_disconnect(input_agent)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Закройте соединение с ssh-агентом.
 
@@ -109,13 +125,7 @@ libssh2_agent_disconnect
 
 Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`libssh2_agent_disconnect`](../net.lm2#L31562):**
-
-```lm2
-net\ssh\libssh2\agent_disconnect(input_agent)
-```
+</details>
 
 **Реализация C:** [agent.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-970)
 
@@ -127,6 +137,8 @@ net\ssh\libssh2\agent_disconnect(input_agent)
 <a id="method-capi_a612651f2d8bd1a7"></a>
 ## `libssh2_agent_free`
 
+libssh2_agent_free()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -137,14 +149,6 @@ net\ssh\libssh2\agent_disconnect(input_agent)
 LIBSSH2_API void libssh2_agent_free ( LIBSSH2_AGENT * agent )
 ```
 
-libssh2_agent_free()
-
-Освободите handle ssh-агента.  Эта function также освобождает внутреннюю коллекцию public key.
-
-libssh2_agent_free
-
-Освободите handle ssh-агента.  Эта function также освобождает внутреннюю коллекцию public key.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`libssh2_agent_free`](../net.lm2#L31577):**
@@ -152,6 +156,17 @@ libssh2_agent_free
 ```lm2
 net\ssh\libssh2\agent_free(input_agent)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Освободите handle ssh-агента.  Эта function также освобождает внутреннюю коллекцию public key.
+
+libssh2_agent_free
+
+Освободите handle ssh-агента.  Эта function также освобождает внутреннюю коллекцию public key.
+
+</details>
 
 **Реализация C:** [agent.c:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-984)
 
@@ -162,6 +177,8 @@ net\ssh\libssh2\agent_free(input_agent)
 
 <a id="method-capi_c8fb2fa8cd8e04e5"></a>
 ## `libssh2_agent_get_identity`
+
+libssh2_agent_get_identity()
 
 ### Аргументы
 
@@ -177,14 +194,6 @@ net\ssh\libssh2\agent_free(input_agent)
 LIBSSH2_API int libssh2_agent_get_identity ( LIBSSH2_AGENT * agent , struct libssh2_agent_publickey * * store , struct libssh2_agent_publickey * prev )
 ```
 
-libssh2_agent_get_identity()
-
-Просмотрите внутренний список public key. Передайте NULL 'prev', чтобы получить первый. Или передайте pointer на ранее возвращенный, чтобы получить следующий.
-
-libssh2_agent_get_identity
-
-Просмотрите внутренний список public key. Передайте NULL 'prev', чтобы получить первый. Или передайте pointer на ранее возвращенный, чтобы получить следующий.
-
 **Результат:** 0, если точный public key был сохранен в 'store'
 1 , если конец public key [отрицательный] при ошибках
 
@@ -193,6 +202,17 @@ libssh2_agent_get_identity
 ```lm2
 net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Просмотрите внутренний список public key. Передайте NULL 'prev', чтобы получить первый. Или передайте pointer на ранее возвращенный, чтобы получить следующий.
+
+libssh2_agent_get_identity
+
+Просмотрите внутренний список public key. Передайте NULL 'prev', чтобы получить первый. Или передайте pointer на ранее возвращенный, чтобы получить следующий.
+
+</details>
 
 **Реализация C:** [agent.c:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-857)
 
@@ -203,6 +223,8 @@ net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
 
 <a id="method-capi_6278d81e00628fa5"></a>
 ## `libssh2_agent_get_identity_path`
+
+libssh2_agent_get_identity_path()
 
 ### Аргументы
 
@@ -215,14 +237,6 @@ net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
 ```c
 LIBSSH2_API const char * libssh2_agent_get_identity_path ( LIBSSH2_AGENT * agent )
 ```
-
-libssh2_agent_get_identity_path()
-
-Возвращает путь к socket пользовательского идентификатора агента, если он установлен.
-
-libssh2_agent_get_identity_path
-
-Возвращает путь к пользовательскому socket агента, если он установлен
 
 **Нативный результат:** `const char *`.
 
@@ -244,6 +258,17 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает путь к socket пользовательского идентификатора агента, если он установлен.
+
+libssh2_agent_get_identity_path
+
+Возвращает путь к пользовательскому socket агента, если он установлен
+
+</details>
+
 **Реализация C:** [agent.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1029)
 
 Источник: [agent.c:1023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L1023) · [libssh2.h:1450](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1450) · [libssh2.h:1457](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1457)
@@ -253,6 +278,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_227f387c01fc0796"></a>
 ## `libssh2_agent_init`
+
+libssh2_agent_init()
 
 ### Аргументы
 
@@ -265,14 +292,6 @@ int: hasAddress address != 0
 ```c
 LIBSSH2_API LIBSSH2_AGENT * libssh2_agent_init ( LIBSSH2_SESSION * session )
 ```
-
-libssh2_agent_init()
-
-Инициализируйте handle ssh-агента. Возвращает pointer на handle.
-
-libssh2_agent_init
-
-Инициализируйте handle ssh-агента. Возвращает pointer на handle.
 
 **Нативный результат:** `LIBSSH2_AGENT *`.
 
@@ -294,6 +313,17 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Инициализируйте handle ssh-агента. Возвращает pointer на handle.
+
+libssh2_agent_init
+
+Инициализируйте handle ssh-агента. Возвращает pointer на handle.
+
+</details>
+
 **Реализация C:** [agent.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-784)
 
 Источник: [agent.c:777](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L777) · [libssh2.h:1346](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1346) · [libssh2.h:1353](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1353)
@@ -303,6 +333,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_3b175b5881bd333f"></a>
 ## `libssh2_agent_list_identities`
+
+libssh2_agent_list_identities()
 
 ### Аргументы
 
@@ -316,7 +348,16 @@ int: hasAddress address != 0
 LIBSSH2_API int libssh2_agent_list_identities ( LIBSSH2_AGENT * agent )
 ```
 
-libssh2_agent_list_identities()
+**Нативный результат:** `int`.
+
+**Форма вызова [`libssh2_agent_list_identities`](../net.lm2#L31568):**
+
+```lm2
+net\ssh\libssh2\agent_list_identities(input_agent)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Запросите ssh-агент для получения списка идентификаторов.
 
@@ -328,13 +369,7 @@ libssh2_agent_list_identities
 
 Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`libssh2_agent_list_identities`](../net.lm2#L31568):**
-
-```lm2
-net\ssh\libssh2\agent_list_identities(input_agent)
-```
+</details>
 
 **Реализация C:** [agent.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-836)
 
@@ -346,6 +381,8 @@ net\ssh\libssh2\agent_list_identities(input_agent)
 <a id="method-capi_ac1ee00684dbfb77"></a>
 ## `libssh2_agent_set_identity_path`
 
+libssh2_agent_set_identity_path()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -356,14 +393,6 @@ net\ssh\libssh2\agent_list_identities(input_agent)
 ```c
 LIBSSH2_API void libssh2_agent_set_identity_path ( LIBSSH2_AGENT * agent , const char * path )
 ```
-
-libssh2_agent_set_identity_path()
-
-Позволяет использовать собственный путь к socket идентификатора агента за пределами среды SSH_AUTH_SOCK.
-
-libssh2_agent_set_identity_path
-
-Позволяет использовать собственный путь к socket агента за пределами среды SSH_AUTH_SOCK.
 
 **Нативный результат:** `void`.
 
@@ -386,6 +415,17 @@ if: settingsChanged
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Позволяет использовать собственный путь к socket идентификатора агента за пределами среды SSH_AUTH_SOCK.
+
+libssh2_agent_set_identity_path
+
+Позволяет использовать собственный путь к socket агента за пределами среды SSH_AUTH_SOCK.
+
+</details>
+
 **Реализация C:** [agent.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1005)
 
 Источник: [agent.c:998](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L998) · [libssh2.h:1440](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1440) · [libssh2.h:1447](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1447)
@@ -395,6 +435,8 @@ if: settingsChanged
 
 <a id="method-capi_c14b67e02db40f2d"></a>
 ## `libssh2_agent_sign`
+
+libssh2_agent_sign()
 
 ### Аргументы
 
@@ -415,7 +457,16 @@ if: settingsChanged
 LIBSSH2_API int libssh2_agent_sign ( LIBSSH2_AGENT * agent , struct libssh2_agent_publickey * identity , unsigned char * * sig , size_t * s_len , const unsigned char * data , size_t d_len , const char * method , unsigned int method_len )
 ```
 
-libssh2_agent_sign()
+**Нативный результат:** `int`.
+
+**Форма вызова [`libssh2_agent_sign`](../net.lm2#L30160):**
+
+```lm2
+net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Подпишите payload с помощью установленного в системе ssh-агента.
 
@@ -427,13 +478,7 @@ libssh2_agent_sign
 
 Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`libssh2_agent_sign`](../net.lm2#L30160):**
-
-```lm2
-net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
-```
+</details>
 
 **Реализация C:** [agent.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-919)
 
@@ -444,6 +489,8 @@ net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len inpu
 
 <a id="method-capi_cef5e4bd797a009c"></a>
 ## `libssh2_agent_userauth`
+
+libssh2_agent_userauth()
 
 ### Аргументы
 
@@ -459,7 +506,16 @@ net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len inpu
 LIBSSH2_API int libssh2_agent_userauth ( LIBSSH2_AGENT * agent , const char * username , struct libssh2_agent_publickey * identity )
 ```
 
-libssh2_agent_userauth()
+**Нативный результат:** `int`.
+
+**Форма вызова [`libssh2_agent_userauth`](../net.lm2#L30119):**
+
+```lm2
+net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Выполните аутентификацию пользователя с открытым ключом с помощью ssh-агента.
 
@@ -471,13 +527,7 @@ libssh2_agent_userauth
 
 Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`libssh2_agent_userauth`](../net.lm2#L30119):**
-
-```lm2
-net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
-```
+</details>
 
 **Реализация C:** [agent.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-889)
 
@@ -489,6 +539,8 @@ net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
 <a id="method-capi_cdf0133956abeb3e"></a>
 ## `libssh2_banner_set`
 
+libssh2_banner_set Установить локальный баннер. устаревший VERSION
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -499,8 +551,6 @@ net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
 ```c
 LIBSSH2_DEPRECATED ( 1.4 . 0 , "Use libssh2_session_banner_set()" ) LIBSSH2_API int libssh2_banner_set ( LIBSSH2_SESSION * session , const char * banner )
 ```
-
-libssh2_banner_set Установить локальный баннер. устаревший VERSION
 
 **Нативный результат:** `( 1.4 . 0 , "Use libssh2_session_banner_set()" ) int`.
 
@@ -515,6 +565,8 @@ libssh2_banner_set Установить локальный баннер. уст�
 
 <a id="method-capi_cf3ddf31bace3461"></a>
 ## `libssh2_base64_decode`
+
+устарел
 
 ### Аргументы
 
@@ -532,12 +584,6 @@ libssh2_banner_set Установить локальный баннер. уст�
 LIBSSH2_API int libssh2_base64_decode ( LIBSSH2_SESSION * session , char * * dest , unsigned int * dest_len , const char * src , unsigned int src_len )
 ```
 
-устарел
-
-libssh2_base64_decode
-
-Унаследованная общественная function. устарел.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_base64_decode`](../net.lm2#L31212):**
@@ -545,6 +591,15 @@ libssh2_base64_decode
 ```lm2
 net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+libssh2_base64_decode
+
+Унаследованная общественная function. устарел.
+
+</details>
 
 **Реализация C:** [misc.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-361)
 
@@ -555,6 +610,8 @@ net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src 
 
 <a id="method-capi_29cb60341dd84180"></a>
 ## `libssh2_channel_close`
+
+libssh2_channel_close
 
 ### Аргументы
 
@@ -567,10 +624,6 @@ net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src 
 ```c
 LIBSSH2_API int libssh2_channel_close ( LIBSSH2_CHANNEL * channel )
 ```
-
-libssh2_channel_close
-
-Закрыть канал
 
 **Нативный результат:** `int`.
 
@@ -600,6 +653,13 @@ if(rc == 0) {
 net\ssh\libssh2\channel_close(input_channel)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Закрыть канал
+
+</details>
+
 **Реализация C:** [channel.c:2735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2735)
 
 Источник: [channel.c:2729](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2729) · [libssh2.h:1045](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1045) · [ssh2_exec.c:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L276)
@@ -609,6 +669,8 @@ net\ssh\libssh2\channel_close(input_channel)
 
 <a id="method-capi_5b4de338abe80f04"></a>
 ## `libssh2_channel_direct_streamlocal_ex`
+
+libssh2_channel_direct_streamlocal_ex
 
 ### Аргументы
 
@@ -625,10 +687,6 @@ net\ssh\libssh2\channel_close(input_channel)
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_streamlocal_ex ( LIBSSH2_SESSION * session , const char * socket_path , const char * shost , int sport )
 ```
 
-libssh2_channel_direct_streamlocal_ex
-
-Туннель TCP/IP подключитесь через сеанс SSH к прямому socket UNIX.
-
 **Нативный результат:** `LIBSSH2_CHANNEL *`.
 
 **Форма вызова [`libssh2_channel_direct_streamlocal_ex`](../net.lm2#L30730):**
@@ -636,6 +694,13 @@ libssh2_channel_direct_streamlocal_ex
 ```lm2
 net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Туннель TCP/IP подключитесь через сеанс SSH к прямому socket UNIX.
+
+</details>
 
 **Реализация C:** [channel.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-521)
 
@@ -646,6 +711,8 @@ net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path in
 
 <a id="method-capi_0d07ae9c9df07499"></a>
 ## `libssh2_channel_direct_tcpip_ex`
+
+libssh2_channel_direct_tcpip_ex
 
 ### Аргументы
 
@@ -663,10 +730,6 @@ net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path in
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_direct_tcpip_ex ( LIBSSH2_SESSION * session , const char * host , int port , const char * shost , int sport )
 ```
 
-libssh2_channel_direct_tcpip_ex
-
-Туннель TCP/IP подключитесь через сеанс SSH к прямому хосту/порту.
-
 **Нативный результат:** `LIBSSH2_CHANNEL *`.
 
 **Форма вызова [`libssh2_channel_direct_tcpip_ex`](../net.lm2#L30749):**
@@ -674,6 +737,13 @@ libssh2_channel_direct_tcpip_ex
 ```lm2
 net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Туннель TCP/IP подключитесь через сеанс SSH к прямому хосту/порту.
+
+</details>
 
 **Реализация C:** [channel.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-443)
 
@@ -684,6 +754,8 @@ net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port inpu
 
 <a id="method-capi_4bbed693c5d12453"></a>
 ## `libssh2_channel_eof`
+
+libssh2_channel_eof
 
 ### Аргументы
 
@@ -696,10 +768,6 @@ net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port inpu
 ```c
 LIBSSH2_API int libssh2_channel_eof ( LIBSSH2_CHANNEL * channel )
 ```
-
-libssh2_channel_eof
-
-Чтение статуса eof канала
 
 **Нативный результат:** `int`.
 
@@ -721,6 +789,13 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Чтение статуса eof канала
+
+</details>
+
 **Реализация C:** [channel.c:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2544)
 
 Источник: [channel.c:2538](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2538) · [libssh2.h:1043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1043)
@@ -730,6 +805,8 @@ int: matches observed = expected
 
 <a id="method-capi_c7a3771913413b26"></a>
 ## `libssh2_channel_flush_ex`
+
+libssh2_channel_flush_ex
 
 ### Аргументы
 
@@ -744,10 +821,6 @@ int: matches observed = expected
 LIBSSH2_API int libssh2_channel_flush_ex ( LIBSSH2_CHANNEL * channel , int streamid )
 ```
 
-libssh2_channel_flush_ex
-
-Сбросить данные из одного (или всех) stream. Возвращает количество сброшенных byte или отрицательное значение в случае сбоя.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_channel_flush_ex`](../net.lm2#L30286):**
@@ -755,6 +828,13 @@ libssh2_channel_flush_ex
 ```lm2
 net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сбросить данные из одного (или всех) stream. Возвращает количество сброшенных byte или отрицательное значение в случае сбоя.
+
+</details>
 
 **Реализация C:** [channel.c:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1768)
 
@@ -765,6 +845,8 @@ net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
 
 <a id="method-capi_a7569e0363015ed4"></a>
 ## `libssh2_channel_forward_accept`
+
+libssh2_channel_forward_accept
 
 ### Аргументы
 
@@ -778,10 +860,6 @@ net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_forward_accept ( LIBSSH2_LISTENER * listener )
 ```
 
-libssh2_channel_forward_accept
-
-Принять соединение
-
 **Нативный результат:** `LIBSSH2_CHANNEL *`.
 
 **Форма вызова [`libssh2_channel_forward_accept`](../net.lm2#L31661):**
@@ -789,6 +867,13 @@ libssh2_channel_forward_accept
 ```lm2
 net\ssh\libssh2\channel_forward_accept(input_listener)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Принять соединение
+
+</details>
 
 **Реализация C:** [channel.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-865)
 
@@ -799,6 +884,8 @@ net\ssh\libssh2\channel_forward_accept(input_listener)
 
 <a id="method-capi_84ab3728bf1adf4e"></a>
 ## `libssh2_channel_forward_cancel`
+
+libssh2_channel_forward_cancel
 
 ### Аргументы
 
@@ -812,12 +899,6 @@ net\ssh\libssh2\channel_forward_accept(input_listener)
 LIBSSH2_API int libssh2_channel_forward_cancel ( LIBSSH2_LISTENER * listener )
 ```
 
-libssh2_channel_forward_cancel
-
-Прекратить прослушивание удаленного порта и освободить прослушиватель. Отбросить все ожидающие (un-accept()) соединения.
-
-Возвращает 0 в случае успеха, LIBSSH2_ERROR_EAGAIN в случае блокировки, -1 в случае ошибки.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_channel_forward_cancel`](../net.lm2#L31651):**
@@ -825,6 +906,15 @@ libssh2_channel_forward_cancel
 ```lm2
 net\ssh\libssh2\channel_forward_cancel(input_listener)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Прекратить прослушивание удаленного порта и освободить прослушиватель. Отбросить все ожидающие (un-accept()) соединения.
+
+Возвращает 0 в случае успеха, LIBSSH2_ERROR_EAGAIN в случае блокировки, -1 в случае ошибки.
+
+</details>
 
 **Реализация C:** [channel.c:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-809)
 
@@ -835,6 +925,8 @@ net\ssh\libssh2\channel_forward_cancel(input_listener)
 
 <a id="method-capi_646dc8de5f49b8cb"></a>
 ## `libssh2_channel_forward_listen_ex`
+
+libssh2_channel_forward_listen_ex
 
 ### Аргументы
 
@@ -852,10 +944,6 @@ net\ssh\libssh2\channel_forward_cancel(input_listener)
 LIBSSH2_API LIBSSH2_LISTENER * libssh2_channel_forward_listen_ex ( LIBSSH2_SESSION * session , const char * host , int port , int * bound_port , int queue_maxsize )
 ```
 
-libssh2_channel_forward_listen_ex
-
-Привяжите порт на удаленном хосте и прослушивайте соединения
-
 **Нативный результат:** `LIBSSH2_LISTENER *`.
 
 **Форма вызова [`libssh2_channel_forward_listen_ex`](../net.lm2#L30789):**
@@ -863,6 +951,13 @@ libssh2_channel_forward_listen_ex
 ```lm2
 net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Привяжите порт на удаленном хосте и прослушивайте соединения
+
+</details>
 
 **Реализация C:** [channel.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-696)
 
@@ -873,6 +968,8 @@ net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port in
 
 <a id="method-capi_f1699f30b1988a24"></a>
 ## `libssh2_channel_free`
+
+libssh2_channel_free
 
 ### Аргументы
 
@@ -885,12 +982,6 @@ net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port in
 ```c
 LIBSSH2_API int libssh2_channel_free ( LIBSSH2_CHANNEL * channel )
 ```
-
-libssh2_channel_free
-
-Убедитесь, что канал закрыт, затем удалите канал из сеанса и освободите его ресурсы.
-
-Возвращает 0 в случае успеха, отрицательный результат в случае неудачи.
 
 **Нативный результат:** `int`.
 
@@ -932,6 +1023,15 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Убедитесь, что канал закрыт, затем удалите канал из сеанса и освободите его ресурсы.
+
+Возвращает 0 в случае успеха, отрицательный результат в случае неудачи.
+
+</details>
+
 **Реализация C:** [channel.c:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2902)
 
 Источник: [channel.c:2893](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2893) · [libssh2.h:1047](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1047) · [ssh2_exec.c:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L291)
@@ -941,6 +1041,8 @@ int: matches observed = expected
 
 <a id="method-capi_c869d83719fe01ea"></a>
 ## `libssh2_channel_get_exit_signal`
+
+libssh2_channel_get_exit_signal
 
 ### Аргументы
 
@@ -959,11 +1061,6 @@ int: matches observed = expected
 ```c
 LIBSSH2_API int libssh2_channel_get_exit_signal ( LIBSSH2_CHANNEL * channel , char * * exitsignal , size_t * exitsignal_len , char * * errmsg , size_t * errmsg_len , char * * langtag , size_t * langtag_len )
 ```
-
-libssh2_channel_get_exit_signal
-
-Получите сигнал выхода (без начального "SIG"), сообщение об ошибке и языковой тег во вновь выделенные buffer указанной длины.  Вызывающий объект может использовать pointer NULL, чтобы указать, что значение не следует устанавливать.
-Переменные *_len устанавливаются, если они не являются NULL, даже если соответствующий строковый parameter равен NULL.  Возвращает LIBSSH2_ERROR_NONE в случае успеха или error code API.
 
 **Нативный результат:** `int`.
 
@@ -993,6 +1090,14 @@ else
 net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получите сигнал выхода (без начального "SIG"), сообщение об ошибке и языковой тег во вновь выделенные buffer указанной длины.  Вызывающий объект может использовать pointer NULL, чтобы указать, что значение не следует устанавливать.
+Переменные *_len устанавливаются, если они не являются NULL, даже если соответствующий строковый parameter равен NULL.  Возвращает LIBSSH2_ERROR_NONE в случае успеха или error code API.
+
+</details>
+
 **Реализация C:** [channel.c:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1808)
 
 Источник: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1797) · [libssh2.h:1035](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1035) · [ssh2_exec.c:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L281) · [channel.c:1797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1797)
@@ -1002,6 +1107,8 @@ net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exi
 
 <a id="method-capi_8c6a767239004f0c"></a>
 ## `libssh2_channel_get_exit_status`
+
+libssh2_channel_get_exit_status
 
 ### Аргументы
 
@@ -1014,10 +1121,6 @@ net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exi
 ```c
 LIBSSH2_API int libssh2_channel_get_exit_status ( LIBSSH2_CHANNEL * channel )
 ```
-
-libssh2_channel_get_exit_status
-
-Вернуть статус выхода программы канала. Обратите внимание, что фактический протокол предоставляет полный 32-битный код, возвращаемый этой function.  Мы не можем злоупотреблять этим, чтобы возвращать значения ошибок в случае ошибок, поэтому мы возвращаем ноль, если канал NULL.
 
 **Нативный результат:** `int`.
 
@@ -1047,6 +1150,13 @@ else
 net\ssh\libssh2\channel_get_exit_status(input_channel)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вернуть статус выхода программы канала. Обратите внимание, что фактический протокол предоставляет полный 32-битный код, возвращаемый этой function.  Мы не можем злоупотреблять этим, чтобы возвращать значения ошибок в случае ошибок, поэтому мы возвращаем ноль, если канал NULL.
+
+</details>
+
 **Реализация C:** [channel.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1789)
 
 Источник: [channel.c:1780](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1780) · [libssh2.h:1034](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1034) · [ssh2_exec.c:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L280)
@@ -1056,6 +1166,8 @@ net\ssh\libssh2\channel_get_exit_status(input_channel)
 
 <a id="method-capi_a327227147429239"></a>
 ## `libssh2_channel_handle_extended_data`
+
+libssh2_channel_handle_extended_data (устарело, не используйте!)
 
 ### Аргументы
 
@@ -1068,16 +1180,19 @@ net\ssh\libssh2\channel_get_exit_status(input_channel)
 LIBSSH2_DEPRECATED ( 1.1 . 0 , "libssh2_channel_handle_extended_data2()" ) LIBSSH2_API void libssh2_channel_handle_extended_data ( LIBSSH2_CHANNEL * channel , int ignore_mode )
 ```
 
-libssh2_channel_handle_extended_data (устарело, не используйте!)
+**Нативный результат:** `( 1.1 . 0 , "libssh2_channel_handle_extended_data2()" ) void`.
+
+**Форма вызова `libssh2_channel_handle_extended_data`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Как extended data должны представляться вызывающему приложению? Оставить их в отдельных
 channels[_read() _read_stdder()]? (NORMAL) Объединить extended data со
 standard data? [всё через _read()]? (MERGE) Полностью игнорировать [отбрасывать
 поступающие packets]? (IGNORE)
 
-**Нативный результат:** `( 1.1 . 0 , "libssh2_channel_handle_extended_data2()" ) void`.
-
-**Форма вызова `libssh2_channel_handle_extended_data`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+</details>
 
 **Реализация C:** [channel.c:2051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2051)
 
@@ -1088,6 +1203,8 @@ standard data? [всё через _read()]? (MERGE) Полностью игно�
 
 <a id="method-capi_efdfa59577d4b8a1"></a>
 ## `libssh2_channel_handle_extended_data2`
+
+libssh2_channel_handle_extended_data2
 
 ### Аргументы
 
@@ -1101,8 +1218,6 @@ standard data? [всё через _read()]? (MERGE) Полностью игно�
 ```c
 LIBSSH2_API int libssh2_channel_handle_extended_data2 ( LIBSSH2_CHANNEL * channel , int ignore_mode )
 ```
-
-libssh2_channel_handle_extended_data2
 
 **Нативный результат:** `int`.
 
@@ -1122,6 +1237,8 @@ net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
 <a id="method-capi_8795cf0e3701a886"></a>
 ## `libssh2_channel_open_ex`
 
+Возвращается любой function, которая блокируется во время операции чтения/записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1140,12 +1257,6 @@ net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_channel_open_ex ( LIBSSH2_SESSION * session , const char * channel_type , unsigned int channel_type_len , unsigned int window_size , unsigned int packet_size , const char * message , unsigned int message_len )
 ```
 
-Возвращается любой function, которая блокируется во время операции чтения/записи.
-
-libssh2_channel_open_ex
-
-Установите общий канал сеанса
-
 **Нативный результат:** `LIBSSH2_CHANNEL *`.
 
 **Форма вызова [`libssh2_channel_open_ex`](../net.lm2#L30938):**
@@ -1153,6 +1264,15 @@ libssh2_channel_open_ex
 ```lm2
 net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+libssh2_channel_open_ex
+
+Установите общий канал сеанса
+
+</details>
 
 **Реализация C:** [channel.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-358)
 
@@ -1163,6 +1283,8 @@ net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_t
 
 <a id="method-capi_ae41489e08b6da18"></a>
 ## `libssh2_channel_process_startup`
+
+libssh2_channel_process_startup
 
 ### Аргументы
 
@@ -1180,10 +1302,6 @@ net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_t
 LIBSSH2_API int libssh2_channel_process_startup ( LIBSSH2_CHANNEL * channel , const char * request , unsigned int request_len , const char * message , unsigned int message_len )
 ```
 
-libssh2_channel_process_startup
-
-Примитив для libssh2_channel_(оболочка|exec|подсистема)
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_channel_process_startup`](../net.lm2#L30193):**
@@ -1191,6 +1309,13 @@ libssh2_channel_process_startup
 ```lm2
 net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примитив для libssh2_channel_(оболочка|exec|подсистема)
+
+</details>
 
 **Реализация C:** [channel.c:1634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1634)
 
@@ -1201,6 +1326,8 @@ net\ssh\libssh2\channel_process_startup(input_channel input_request input_reques
 
 <a id="method-capi_201906a64d697ce9"></a>
 ## `libssh2_channel_read_ex`
+
+libssh2_channel_read_ex
 
 ### Аргументы
 
@@ -1217,7 +1344,16 @@ net\ssh\libssh2\channel_process_startup(input_channel input_request input_reques
 LIBSSH2_API ssize_t libssh2_channel_read_ex ( LIBSSH2_CHANNEL * channel , int stream_id , char * buf , size_t buflen )
 ```
 
-libssh2_channel_read_ex
+**Нативный результат:** `ssize_t`.
+
+**Форма вызова [`libssh2_channel_read_ex`](../net.lm2#L30357):**
+
+```lm2
+net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Чтение данных из канала (блокировка или неблокировка в зависимости от установленного состояния)
 
@@ -1226,13 +1362,7 @@ libssh2_channel_read_ex
 Эта function сначала проверяет наличие достаточного окна приема для приема всего содержимого buffer. Приложение может выбрать
 отрегулируйте окно приема, чтобы повысить производительность передачи.
 
-**Нативный результат:** `ssize_t`.
-
-**Форма вызова [`libssh2_channel_read_ex`](../net.lm2#L30357):**
-
-```lm2
-net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
-```
+</details>
 
 **Реализация C:** [channel.c:2242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2242)
 
@@ -1243,6 +1373,8 @@ net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_bu
 
 <a id="method-capi_6aca0076577e2710"></a>
 ## `libssh2_channel_receive_window_adjust`
+
+libssh2_channel_receive_window_adjust (устарело, не используйте!)
 
 ### Аргументы
 
@@ -1256,16 +1388,19 @@ net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_bu
 LIBSSH2_DEPRECATED ( 1.1 . 0 , "Use libssh2_channel_receive_window_adjust2()" ) LIBSSH2_API unsigned long libssh2_channel_receive_window_adjust ( LIBSSH2_CHANNEL * channel , unsigned long adjustment , unsigned char force )
 ```
 
-libssh2_channel_receive_window_adjust (устарело, не используйте!)
+**Нативный результат:** `( 1.1 . 0 , "Use libssh2_channel_receive_window_adjust2()" ) unsigned long`.
+
+**Форма вызова `libssh2_channel_receive_window_adjust`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Настройте окно приема для канала с помощью регулировочных byte. Если сумма, подлежащая корректировке, меньше LIBSSH2_CHANNEL_MINADJUST, а принудительное значение равно 0, сумма корректировки будет поставлена ​​в очередь для следующего packet.
 
 Возвращает новый размер окна приема (в понимании удаленной стороны).
 Обратите внимание, что он также может вернуть EAGAIN, что очень глупо.
 
-**Нативный результат:** `( 1.1 . 0 , "Use libssh2_channel_receive_window_adjust2()" ) unsigned long`.
-
-**Форма вызова `libssh2_channel_receive_window_adjust`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+</details>
 
 **Реализация C:** [channel.c:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1946)
 
@@ -1276,6 +1411,8 @@ libssh2_channel_receive_window_adjust (устарело, не используй
 
 <a id="method-capi_557b5bc57d5cd720"></a>
 ## `libssh2_channel_receive_window_adjust2`
+
+libssh2_channel_receive_window_adjust2
 
 ### Аргументы
 
@@ -1292,14 +1429,6 @@ libssh2_channel_receive_window_adjust (устарело, не используй
 LIBSSH2_API int libssh2_channel_receive_window_adjust2 ( LIBSSH2_CHANNEL * channel , unsigned long adjustment , unsigned char force , unsigned int * storewindow )
 ```
 
-libssh2_channel_receive_window_adjust2
-
-Настройте окно приема для канала с помощью регулировочных byte. Если сумма, подлежащая корректировке, меньше LIBSSH2_CHANNEL_MINADJUST, а принудительное значение равно 0, сумма корректировки будет поставлена ​​в очередь для следующего packet.
-
-Сохраняет новый размер окна приема в данных, на которые указывает 'window'.
-
-Возвращает error code "normal": 0 — в случае успеха, отрицательный — в случае неудачи.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_channel_receive_window_adjust2`](../net.lm2#L30424):**
@@ -1307,6 +1436,17 @@ libssh2_channel_receive_window_adjust2
 ```lm2
 net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Настройте окно приема для канала с помощью регулировочных byte. Если сумма, подлежащая корректировке, меньше LIBSSH2_CHANNEL_MINADJUST, а принудительное значение равно 0, сумма корректировки будет поставлена ​​в очередь для следующего packet.
+
+Сохраняет новый размер окна приема в данных, на которые указывает 'window'.
+
+Возвращает error code "normal": 0 — в случае успеха, отрицательный — в случае неудачи.
+
+</details>
 
 **Реализация C:** [channel.c:1979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1979)
 
@@ -1317,6 +1457,8 @@ net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment in
 
 <a id="method-capi_1a92a97867dee381"></a>
 ## `libssh2_channel_request_auth_agent`
+
+libssh2_channel_request_auth_agent
 
 ### Аргументы
 
@@ -1330,10 +1472,6 @@ net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment in
 LIBSSH2_API int libssh2_channel_request_auth_agent ( LIBSSH2_CHANNEL * channel )
 ```
 
-libssh2_channel_request_auth_agent
-
-Запрашивает, чтобы для сеанса была включена переадресация агента. Запрос должен быть отправлен по определенному каналу, который запускает прослушиватель агента на удаленной стороне. После закрытия канала прослушиватель агента продолжает существовать.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_channel_request_auth_agent`](../net.lm2#L31612):**
@@ -1341,6 +1479,13 @@ libssh2_channel_request_auth_agent
 ```lm2
 net\ssh\libssh2\channel_request_auth_agent(input_channel)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Запрашивает, чтобы для сеанса была включена переадресация агента. Запрос должен быть отправлен по определенному каналу, который запускает прослушиватель агента на удаленной стороне. После закрытия канала прослушиватель агента продолжает существовать.
+
+</details>
 
 **Реализация C:** [channel.c:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1222)
 
@@ -1351,6 +1496,8 @@ net\ssh\libssh2\channel_request_auth_agent(input_channel)
 
 <a id="method-capi_d46838c0bd6285d1"></a>
 ## `libssh2_channel_request_pty_ex`
+
+libssh2_channel_request_pty_ex Да... Запросить PTY
 
 ### Аргументы
 
@@ -1371,8 +1518,6 @@ net\ssh\libssh2\channel_request_auth_agent(input_channel)
 ```c
 LIBSSH2_API int libssh2_channel_request_pty_ex ( LIBSSH2_CHANNEL * channel , const char * term , unsigned int term_len , const char * modes , unsigned int modes_len , int width , int height , int width_px , int height_px )
 ```
-
-libssh2_channel_request_pty_ex Да... Запросить PTY
 
 **Нативный результат:** `int`.
 
@@ -1426,6 +1571,8 @@ net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_heig
 <a id="method-capi_c7dea1e9c895aacf"></a>
 ## `libssh2_channel_send_eof`
 
+libssh2_channel_send_eof
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1438,10 +1585,6 @@ net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_heig
 LIBSSH2_API int libssh2_channel_send_eof ( LIBSSH2_CHANNEL * channel )
 ```
 
-libssh2_channel_send_eof
-
-Отправить EOF на канал
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_channel_send_eof`](../net.lm2#L31618):**
@@ -1449,6 +1592,13 @@ libssh2_channel_send_eof
 ```lm2
 net\ssh\libssh2\channel_send_eof(input_channel)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Отправить EOF на канал
+
+</details>
 
 **Реализация C:** [channel.c:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2527)
 
@@ -1460,6 +1610,8 @@ net\ssh\libssh2\channel_send_eof(input_channel)
 <a id="method-capi_076f159eff9774af"></a>
 ## `libssh2_channel_set_blocking`
 
+libssh2_channel_set_blocking
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1470,10 +1622,6 @@ net\ssh\libssh2\channel_send_eof(input_channel)
 ```c
 LIBSSH2_API void libssh2_channel_set_blocking ( LIBSSH2_CHANNEL * channel , int blocking )
 ```
-
-libssh2_channel_set_blocking
-
-Включите или выключите блокировку канала BEHAVIOR. socket останется неблокирующим.
 
 **Нативный результат:** `void`.
 
@@ -1496,6 +1644,13 @@ if: settingsChanged
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Включите или выключите блокировку канала BEHAVIOR. socket останется неблокирующим.
+
+</details>
+
 **Реализация C:** [channel.c:1657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1657)
 
 Источник: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1650) · [libssh2.h:992](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L992) · [channel.c:1650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/channel.c#L1650)
@@ -1505,6 +1660,8 @@ if: settingsChanged
 
 <a id="method-capi_a893b43d8abf410e"></a>
 ## `libssh2_channel_setenv_ex`
+
+libssh2_channel_setenv_ex
 
 ### Аргументы
 
@@ -1522,10 +1679,6 @@ if: settingsChanged
 LIBSSH2_API int libssh2_channel_setenv_ex ( LIBSSH2_CHANNEL * channel , const char * varname , unsigned int varname_len , const char * value , unsigned int value_len )
 ```
 
-libssh2_channel_setenv_ex
-
-Установите переменную среды перед запросом оболочки/программы/подсистемы
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_channel_setenv_ex`](../net.lm2#L30211):**
@@ -1533,6 +1686,13 @@ libssh2_channel_setenv_ex
 ```lm2
 net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите переменную среды перед запросом оболочки/программы/подсистемы
+
+</details>
 
 **Реализация C:** [channel.c:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-992)
 
@@ -1576,6 +1736,8 @@ net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
 <a id="method-capi_bc98da778b57d7d3"></a>
 ## `libssh2_channel_wait_closed`
 
+libssh2_channel_wait_closed
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1588,10 +1750,6 @@ net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
 LIBSSH2_API int libssh2_channel_wait_closed ( LIBSSH2_CHANNEL * channel )
 ```
 
-libssh2_channel_wait_closed
-
-Ожидание закрытия канала после EOF
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_channel_wait_closed`](../net.lm2#L31624):**
@@ -1599,6 +1757,13 @@ libssh2_channel_wait_closed
 ```lm2
 net\ssh\libssh2\channel_wait_closed(input_channel)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Ожидание закрытия канала после EOF
+
+</details>
 
 **Реализация C:** [channel.c:2796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2796)
 
@@ -1609,6 +1774,8 @@ net\ssh\libssh2\channel_wait_closed(input_channel)
 
 <a id="method-capi_f4f7fb14a0a26456"></a>
 ## `libssh2_channel_wait_eof`
+
+libssh2_channel_wait_eof
 
 ### Аргументы
 
@@ -1622,10 +1789,6 @@ net\ssh\libssh2\channel_wait_closed(input_channel)
 LIBSSH2_API int libssh2_channel_wait_eof ( LIBSSH2_CHANNEL * channel )
 ```
 
-libssh2_channel_wait_eof
-
-Ожидаю канал EOF
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_channel_wait_eof`](../net.lm2#L31630):**
@@ -1633,6 +1796,13 @@ libssh2_channel_wait_eof
 ```lm2
 net\ssh\libssh2\channel_wait_eof(input_channel)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Ожидаю канал EOF
+
+</details>
 
 **Реализация C:** [channel.c:2635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2635)
 
@@ -1676,6 +1846,8 @@ net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_wind
 <a id="method-capi_98c75183f8d2440e"></a>
 ## `libssh2_channel_window_write_ex`
 
+libssh2_channel_window_write_ex
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1689,10 +1861,6 @@ net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_wind
 LIBSSH2_API unsigned long libssh2_channel_window_write_ex ( LIBSSH2_CHANNEL * channel , unsigned long * window_size_initial )
 ```
 
-libssh2_channel_window_write_ex
-
-Проверить состояние окна записи. Возвращает количество byte, которые можно безопасно записать в канал без блокировки. window_size_initial (если передан) будет заполнен размером начального окна, как определено запросом channel_open.
-
 **Нативный результат:** `unsigned long`.
 
 **Форма вызова [`libssh2_channel_window_write_ex`](../net.lm2#L30393):**
@@ -1700,6 +1868,13 @@ libssh2_channel_window_write_ex
 ```lm2
 net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Проверить состояние окна записи. Возвращает количество byte, которые можно безопасно записать в канал без блокировки. window_size_initial (если передан) будет заполнен размером начального окна, как определено запросом channel_open.
+
+</details>
 
 **Реализация C:** [channel.c:2978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2978)
 
@@ -1710,6 +1885,8 @@ net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
 
 <a id="method-capi_33ed26c8697e55d6"></a>
 ## `libssh2_channel_write_ex`
+
+libssh2_channel_write_ex
 
 ### Аргументы
 
@@ -1726,10 +1903,6 @@ net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
 LIBSSH2_API ssize_t libssh2_channel_write_ex ( LIBSSH2_CHANNEL * channel , int stream_id , const char * buf , size_t buflen )
 ```
 
-libssh2_channel_write_ex
-
-Отправка данных в канал
-
 **Нативный результат:** `ssize_t`.
 
 **Форма вызова [`libssh2_channel_write_ex`](../net.lm2#L30322):**
@@ -1737,6 +1910,13 @@ libssh2_channel_write_ex
 ```lm2
 net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Отправка данных в канал
+
+</details>
 
 **Реализация C:** [channel.c:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2476)
 
@@ -1747,6 +1927,8 @@ net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_b
 
 <a id="method-capi_313bc317232d20b7"></a>
 ## `libssh2_channel_x11_req_ex`
+
+libssh2_channel_x11_req_ex Переадресация запроса X11
 
 ### Аргументы
 
@@ -1763,8 +1945,6 @@ net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_b
 ```c
 LIBSSH2_API int libssh2_channel_x11_req_ex ( LIBSSH2_CHANNEL * channel , int single_connection , const char * auth_proto , const char * auth_cookie , int screen_number )
 ```
-
-libssh2_channel_x11_req_ex Переадресация запроса X11
 
 **Нативный результат:** `int`.
 
@@ -1812,6 +1992,8 @@ net\ssh\libssh2\crypto_engine()
 <a id="method-capi_1b35217636878d6a"></a>
 ## `libssh2_exit`
 
+libssh2_exit()
+
 ### Аргументы
 
 Без аргументов.
@@ -1819,10 +2001,6 @@ net\ssh\libssh2\crypto_engine()
 ```c
 LIBSSH2_API void libssh2_exit ( void )
 ```
-
-libssh2_exit()
-
-Выйдите из function libssh2 и освободите всю внутреннюю memory.
 
 **Нативный результат:** `void`.
 
@@ -1852,6 +2030,13 @@ libssh2_exit()
 net\ssh\libssh2\exit()
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Выйдите из function libssh2 и освободите всю внутреннюю memory.
+
+</details>
+
 **Реализация C:** [global.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=ru#line-60)
 
 Источник: [libssh2.h:616](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L616) · [libssh2.h:621](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L621) · [sftp.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L302)
@@ -1861,6 +2046,8 @@ net\ssh\libssh2\exit()
 
 <a id="method-capi_09cc2e799c91c792"></a>
 ## `libssh2_free`
+
+libssh2_free()
 
 ### Аргументы
 
@@ -1873,12 +2060,6 @@ net\ssh\libssh2\exit()
 LIBSSH2_API void libssh2_free ( LIBSSH2_SESSION * session , void * ptr )
 ```
 
-libssh2_free()
-
-Освободить memory, выделенную предыдущим вызовом function libssh2.
-
----- Конец кодировки Base64 ----
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`libssh2_free`](../net.lm2#L31136):**
@@ -1886,6 +2067,15 @@ libssh2_free()
 ```lm2
 net\ssh\libssh2\free(input_session input_ptr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Освободить memory, выделенную предыдущим вызовом function libssh2.
+
+---- Конец кодировки Base64 ----
+
+</details>
 
 **Реализация C:** [misc.c:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-512)
 
@@ -1896,6 +2086,8 @@ net\ssh\libssh2\free(input_session input_ptr)
 
 <a id="method-capi_b29d195275c1b6a0"></a>
 ## `libssh2_hostkey_hash`
+
+libssh2_hostkey_hash
 
 ### Аргументы
 
@@ -1909,10 +2101,6 @@ net\ssh\libssh2\free(input_session input_ptr)
 ```c
 LIBSSH2_API const char * libssh2_hostkey_hash ( LIBSSH2_SESSION * session , int hash_type )
 ```
-
-libssh2_hostkey_hash
-
-Возвращает хэш-подпись. Возвращенный buffer не должен освобождаться. Длина buffer определяется type хеша, т. е. MD5 == 16, SHA1 == 20, SHA256 == 32.
 
 **Нативный результат:** `const char *`.
 
@@ -1942,6 +2130,13 @@ fprintf(stderr, "\n");
 net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает хэш-подпись. Возвращенный buffer не должен освобождаться. Длина buffer определяется type хеша, т. е. MD5 == 16, SHA1 == 20, SHA256 == 32.
+
+</details>
+
 **Реализация C:** [hostkey.c:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1392)
 
 Источник: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1383) · [libssh2.h:684](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L684) · [sftp.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L178) · [hostkey.c:1383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/hostkey.c#L1383)
@@ -1951,6 +2146,8 @@ net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
 
 <a id="method-capi_d2e2a72555aba9ee"></a>
 ## `libssh2_init`
+
+libssh2_init()
 
 ### Аргументы
 
@@ -1963,16 +2160,6 @@ net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
 ```c
 LIBSSH2_API int libssh2_init ( int flags )
 ```
-
-libssh2_init()
-
-Инициализируйте function libssh2.  Обычно это инициализирует криптобиблиотеку.  Он использует глобальное состояние и не является thread-safe — вы должны убедиться, что эта function не вызывается одновременно.
-
-flag могут быть:
-0: Обычная инициализация LIBSSH2_INIT_NO_CRYPTO: Не инициализировать криптобиблиотеку (т.
-OPENSSL_add_cipher_algoritms() для OpenSSL
-
-Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
 
 **Нативный результат:** `int`.
 
@@ -2002,6 +2189,19 @@ if(rc) {
 net\ssh\libssh2\init(input_flags)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Инициализируйте function libssh2.  Обычно это инициализирует криптобиблиотеку.  Он использует глобальное состояние и не является thread-safe — вы должны убедиться, что эта function не вызывается одновременно.
+
+flag могут быть:
+0: Обычная инициализация LIBSSH2_INIT_NO_CRYPTO: Не инициализировать криптобиблиотеку (т.
+OPENSSL_add_cipher_algoritms() для OpenSSL
+
+Возвращает 0 в случае успеха или отрицательное значение в случае ошибки.
+
+</details>
+
 **Реализация C:** [global.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=ru#line-47)
 
 Источник: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614) · [sftp.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L130) · [libssh2.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L600)
@@ -2011,6 +2211,8 @@ net\ssh\libssh2\init(input_flags)
 
 <a id="method-capi_922b44198dec93cf"></a>
 ## `libssh2_keepalive_config`
+
+libssh2_keepalive_config()
 
 ### Аргументы
 
@@ -2024,14 +2226,6 @@ net\ssh\libssh2\init(input_flags)
 LIBSSH2_API void libssh2_keepalive_config ( LIBSSH2_SESSION * session , int want_reply , unsigned int interval )
 ```
 
-libssh2_keepalive_config()
-
-Установите, как часто следует отправлять сообщения поддержки активности.  WANT_REPLY указывает, должны ли сообщения поддержки активности запрашивать ответ от сервера.  INTERVAL — это количество секунд, которое может пройти без каких-либо операций ввода-вывода. Используйте 0 (по умолчанию), чтобы отключить проверки активности.  Чтобы избежать некоторых угловых случаев цикла занятости, если вы укажете интервал 1, он будет обрабатываться как 2.
-
-Обратите внимание, что неблокирующие приложения отвечают за отправку сообщений поддержки активности с помощью libssh2_keepalive_send().
-
-Поддерживающая жизнь штука.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`libssh2_keepalive_config`](../net.lm2#L31091):**
@@ -2039,6 +2233,17 @@ libssh2_keepalive_config()
 ```lm2
 net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите, как часто следует отправлять сообщения поддержки активности.  WANT_REPLY указывает, должны ли сообщения поддержки активности запрашивать ответ от сервера.  INTERVAL — это количество секунд, которое может пройти без каких-либо операций ввода-вывода. Используйте 0 (по умолчанию), чтобы отключить проверки активности.  Чтобы избежать некоторых угловых случаев цикла занятости, если вы укажете интервал 1, он будет обрабатываться как 2.
+
+Обратите внимание, что неблокирующие приложения отвечают за отправку сообщений поддержки активности с помощью libssh2_keepalive_send().
+
+Поддерживающая жизнь штука.
+
+</details>
 
 **Реализация C:** [keepalive.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-46)
 
@@ -2049,6 +2254,8 @@ net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
 
 <a id="method-capi_b3e06160e6e38e7b"></a>
 ## `libssh2_keepalive_send`
+
+libssh2_keepalive_send()
 
 ### Аргументы
 
@@ -2063,10 +2270,6 @@ net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
 LIBSSH2_API int libssh2_keepalive_send ( LIBSSH2_SESSION * session , int * seconds_to_next )
 ```
 
-libssh2_keepalive_send()
-
-При необходимости отправьте сообщение поддержки активности.  SECONDS_TO_NEXT указывает, сколько секунд вы можете спать после этого звонка, прежде чем вам нужно будет позвонить еще раз.  Возвращает 0 в случае успеха или LIBSSH2_ERROR_SOCKET_SEND в случае ошибок ввода-вывода.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_keepalive_send`](../net.lm2#L31163):**
@@ -2074,6 +2277,13 @@ libssh2_keepalive_send()
 ```lm2
 net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+При необходимости отправьте сообщение поддержки активности.  SECONDS_TO_NEXT указывает, сколько секунд вы можете спать после этого звонка, прежде чем вам нужно будет позвонить еще раз.  Возвращает 0 в случае успеха или LIBSSH2_ERROR_SOCKET_SEND в случае ошибок ввода-вывода.
+
+</details>
 
 **Реализация C:** [keepalive.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-58)
 
@@ -2084,6 +2294,8 @@ net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
 
 <a id="method-capi_25c6910a61a3edcb"></a>
 ## `libssh2_knownhost_add`
+
+libssh2_knownhost_add
 
 ### Аргументы
 
@@ -2103,7 +2315,16 @@ net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
 LIBSSH2_API int libssh2_knownhost_add ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * salt , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * store )
 ```
 
-libssh2_knownhost_add
+**Нативный результат:** `int`.
+
+**Форма вызова [`libssh2_knownhost_add`](../net.lm2#L30474):**
+
+```lm2
+net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Добавьте хост и связанный с ним ключ в коллекцию известных хостов.
 
@@ -2118,13 +2339,7 @@ SHA-1 hash — это то, что OpenSSH можно использовать �
 
 parameter keylen можно опустить (ноль), если ключ предоставляется в виде string в кодировке base64, завершающейся NULL.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`libssh2_knownhost_add`](../net.lm2#L30474):**
-
-```lm2
-net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
-```
+</details>
 
 **Реализация C:** [knownhost.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-284)
 
@@ -2135,6 +2350,8 @@ net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_
 
 <a id="method-capi_b36be01363a6c0ad"></a>
 ## `libssh2_knownhost_addc`
+
+libssh2_knownhost_addc()
 
 ### Аргументы
 
@@ -2156,7 +2373,16 @@ net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_
 LIBSSH2_API int libssh2_knownhost_addc ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * salt , const char * key , size_t keylen , const char * comment , size_t commentlen , int typemask , struct libssh2_knownhost * * store )
 ```
 
-libssh2_knownhost_addc()
+**Нативный результат:** `int`.
+
+**Форма вызова [`libssh2_knownhost_addc`](../net.lm2#L30451):**
+
+```lm2
+net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Добавьте хост и связанный с ним ключ в коллекцию известных хостов.
 
@@ -2191,13 +2417,7 @@ SHA-1 hash — это то, что OpenSSH можно использовать �
 
 parameter keylen можно опустить (ноль), если ключ предоставляется в виде string в кодировке base64, завершающейся NULL.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`libssh2_knownhost_addc`](../net.lm2#L30451):**
-
-```lm2
-net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
-```
+</details>
 
 **Реализация C:** [knownhost.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-322)
 
@@ -2208,6 +2428,8 @@ net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input
 
 <a id="method-capi_7dabfdfc1ca7606c"></a>
 ## `libssh2_knownhost_check`
+
+libssh2_knownhost_check()
 
 ### Аргументы
 
@@ -2226,7 +2448,21 @@ net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input
 LIBSSH2_API int libssh2_knownhost_check ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * knownhost )
 ```
 
-libssh2_knownhost_check()
+**Результат:** Значения LIBSSH2_KNOWNHOST_CHECK_* см. ниже.
+
+LIBSSH2_KNOWNHOST_CHECK_FAILURE
+LIBSSH2_KNOWNHOST_CHECK_NOTFOUND
+LIBSSH2_KNOWNHOST_CHECK_MATCH
+LIBSSH2_KNOWNHOST_CHECK_MISMATCH
+
+**Форма вызова [`libssh2_knownhost_check`](../net.lm2#L30497):**
+
+```lm2
+net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Проверьте хост и связанный с ним ключ по коллекции известных хостов.
 
@@ -2247,18 +2483,7 @@ plain — ascii "hostname.domain.tld"
 sha1 — НЕ ПОДДЕРЖИВАЕТСЯ НА ВХОДЕ
 custom — предварительно хешированная кодировка base64. Обратите внимание, что при этом нельзя использовать соли.
 
-**Результат:** Значения LIBSSH2_KNOWNHOST_CHECK_* см. ниже.
-
-LIBSSH2_KNOWNHOST_CHECK_FAILURE
-LIBSSH2_KNOWNHOST_CHECK_NOTFOUND
-LIBSSH2_KNOWNHOST_CHECK_MATCH
-LIBSSH2_KNOWNHOST_CHECK_MISMATCH
-
-**Форма вызова [`libssh2_knownhost_check`](../net.lm2#L30497):**
-
-```lm2
-net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
-```
+</details>
 
 **Реализация C:** [knownhost.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-518)
 
@@ -2269,6 +2494,8 @@ net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen in
 
 <a id="method-capi_4bf9e2b984771692"></a>
 ## `libssh2_knownhost_checkp`
+
+эта function идентична приведенной выше, но также принимает argument порта, который позволяет libssh2 лучше проверять
 
 ### Аргументы
 
@@ -2287,20 +2514,6 @@ net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen in
 ```c
 LIBSSH2_API int libssh2_knownhost_checkp ( LIBSSH2_KNOWNHOSTS * hosts , const char * host , int port , const char * key , size_t keylen , int typemask , struct libssh2_knownhost * * knownhost )
 ```
-
-эта function идентична приведенной выше, но также принимает argument порта, который позволяет libssh2 лучше проверять
-
-libssh2_knownhost_checkp
-
-Проверьте хост+порт и связанный с ним ключ по набору известных хостов.
-
-Обратите внимание: если для 'port' указано значение больше нуля, function проверки сможет проверять выделенный ключ для этой конкретной комбинации хост+порт, а если 'port' имеет отрицательное значение, она проверяет только общий ключ хоста.
-
-Маска type — это type/format данного имени хоста и ключа.
-
-plain — ascii "hostname.domain.tld"
-sha1 — НЕ ПОДДЕРЖИВАЕТСЯ НА ВХОДЕ
-custom — предварительно хешированный в кодировке base64. Обратите внимание, что при этом нельзя использовать соли.
 
 **Результат:** LIBSSH2_KNOWNHOST_CHECK_FAILURE
 LIBSSH2_KNOWNHOST_CHECK_NOTFOUND
@@ -2333,6 +2546,23 @@ if(fingerprint) {
 net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+libssh2_knownhost_checkp
+
+Проверьте хост+порт и связанный с ним ключ по набору известных хостов.
+
+Обратите внимание: если для 'port' указано значение больше нуля, function проверки сможет проверять выделенный ключ для этой конкретной комбинации хост+порт, а если 'port' имеет отрицательное значение, она проверяет только общий ключ хоста.
+
+Маска type — это type/format данного имени хоста и ключа.
+
+plain — ascii "hostname.domain.tld"
+sha1 — НЕ ПОДДЕРЖИВАЕТСЯ НА ВХОДЕ
+custom — предварительно хешированный в кодировке base64. Обратите внимание, что при этом нельзя использовать соли.
+
+</details>
+
 **Реализация C:** [knownhost.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-551)
 
 Источник: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1229) · [libssh2.h:1232](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1232) · [ssh2_exec.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L178) · [knownhost.c:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1229)
@@ -2342,6 +2572,8 @@ net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key inp
 
 <a id="method-capi_2bfbf83ba1fdf475"></a>
 ## `libssh2_knownhost_del`
+
+libssh2_knownhost_del()
 
 ### Аргументы
 
@@ -2356,14 +2588,6 @@ net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key inp
 LIBSSH2_API int libssh2_knownhost_del ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * entry )
 ```
 
-libssh2_knownhost_del()
-
-Удалить хост из коллекции известных хостов. Структура 'entry' извлекается путем вызова libssh2_knownhost_check().
-
-libssh2_knownhost_del
-
-Remove хоста из коллекции известных хостов.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_knownhost_del`](../net.lm2#L30592):**
@@ -2371,6 +2595,17 @@ Remove хоста из коллекции известных хостов.
 ```lm2
 net\ssh\libssh2\knownhost_del(input_hosts input_entry)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Удалить хост из коллекции известных хостов. Структура 'entry' извлекается путем вызова libssh2_knownhost_check().
+
+libssh2_knownhost_del
+
+Remove хоста из коллекции известных хостов.
+
+</details>
 
 **Реализация C:** [knownhost.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-569)
 
@@ -2382,6 +2617,8 @@ net\ssh\libssh2\knownhost_del(input_hosts input_entry)
 <a id="method-capi_16a9392296e547b5"></a>
 ## `libssh2_knownhost_free`
 
+libssh2_knownhost_free()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2391,14 +2628,6 @@ net\ssh\libssh2\knownhost_del(input_hosts input_entry)
 ```c
 LIBSSH2_API void libssh2_knownhost_free ( LIBSSH2_KNOWNHOSTS * hosts )
 ```
-
-libssh2_knownhost_free()
-
-Бесплатная целая коллекция известных хостов.
-
-libssh2_knownhost_free
-
-Бесплатная целая коллекция известных хостов.
 
 **Нативный результат:** `void`.
 
@@ -2428,6 +2657,17 @@ if(strlen(password) != 0) {
 net\ssh\libssh2\knownhost_free(input_hosts)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Бесплатная целая коллекция известных хостов.
+
+libssh2_knownhost_free
+
+Бесплатная целая коллекция известных хостов.
+
+</details>
+
 **Реализация C:** [knownhost.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-602)
 
 Источник: [knownhost.c:595](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L595) · [libssh2.h:1249](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1249) · [libssh2.h:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1256) · [ssh2_exec.c:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L197)
@@ -2437,6 +2677,8 @@ net\ssh\libssh2\knownhost_free(input_hosts)
 
 <a id="method-capi_df235e6d19d02f1c"></a>
 ## `libssh2_knownhost_get`
+
+libssh2_knownhost_get()
 
 ### Аргументы
 
@@ -2452,14 +2694,6 @@ net\ssh\libssh2\knownhost_free(input_hosts)
 LIBSSH2_API int libssh2_knownhost_get ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * * store , struct libssh2_knownhost * prev )
 ```
 
-libssh2_knownhost_get()
-
-Просмотрите внутренний список известных хостов. Передайте NULL 'prev', чтобы получить первый. Или передайте pointer на ранее возвращенный, чтобы получить следующий.
-
-libssh2_knownhost_get
-
-Просмотрите внутренний список известных хостов. Передайте NULL 'prev', чтобы получить первый.
-
 **Результат:** 0, если в 'store'
 1  был сохранен точный хост, если конец хостов [отрицательный] при ошибках
 
@@ -2468,6 +2702,17 @@ libssh2_knownhost_get
 ```lm2
 net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Просмотрите внутренний список известных хостов. Передайте NULL 'prev', чтобы получить первый. Или передайте pointer на ранее возвращенный, чтобы получить следующий.
+
+libssh2_knownhost_get
+
+Просмотрите внутренний список известных хостов. Передайте NULL 'prev', чтобы получить первый.
+
+</details>
 
 **Реализация C:** [knownhost.c:1257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1257)
 
@@ -2478,6 +2723,8 @@ net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
 
 <a id="method-capi_6c838e22d303555a"></a>
 ## `libssh2_knownhost_init`
+
+libssh2_knownhost_init()
 
 ### Аргументы
 
@@ -2490,14 +2737,6 @@ net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
 ```c
 LIBSSH2_API LIBSSH2_KNOWNHOSTS * libssh2_knownhost_init ( LIBSSH2_SESSION * session )
 ```
-
-libssh2_knownhost_init()
-
-Инициализировать коллекцию известных хостов. Возвращает pointer на коллекцию.
-
-libssh2_knownhost_init
-
-Инициализировать коллекцию известных хостов. Возвращает pointer на коллекцию.
 
 **Нативный результат:** `LIBSSH2_KNOWNHOSTS *`.
 
@@ -2527,6 +2766,17 @@ libssh2_knownhost_readfile(nh, "known_hosts",
 net\ssh\libssh2\knownhost_init(input_session)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Инициализировать коллекцию известных хостов. Возвращает pointer на коллекцию.
+
+libssh2_knownhost_init
+
+Инициализировать коллекцию известных хостов. Возвращает pointer на коллекцию.
+
+</details>
+
 **Реализация C:** [knownhost.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-94)
 
 Источник: [knownhost.c:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L87) · [libssh2.h:1103](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1103) · [libssh2.h:1110](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1110) · [ssh2_exec.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L161)
@@ -2536,6 +2786,8 @@ net\ssh\libssh2\knownhost_init(input_session)
 
 <a id="method-capi_fb03d0be8dc139a2"></a>
 ## `libssh2_knownhost_readfile`
+
+libssh2_knownhost_readfile()
 
 ### Аргументы
 
@@ -2550,20 +2802,6 @@ net\ssh\libssh2\knownhost_init(input_session)
 ```c
 LIBSSH2_API int libssh2_knownhost_readfile ( LIBSSH2_KNOWNHOSTS * hosts , const char * filename , int type )
 ```
-
-libssh2_knownhost_readfile()
-
-Добавьте пары хостов+ключей из данного файла.
-
-Возвращает отрицательное значение для ошибки или количества успешно добавленных хостов.
-
-В настоящее время эта реализация знает только один 'type' (openssh), все остальные зарезервированы для использования в будущем.
-
-libssh2_knownhost_readfile
-
-Чтение пар хост+ключ из заданного файла.
-
-Возвращает отрицательное значение для ошибки или количества успешно добавленных хостов.
 
 **Нативный результат:** `int`.
 
@@ -2593,6 +2831,23 @@ fingerprint = libssh2_session_hostkey(session, &len, &type);
 net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Добавьте пары хостов+ключей из данного файла.
+
+Возвращает отрицательное значение для ошибки или количества успешно добавленных хостов.
+
+В настоящее время эта реализация знает только один 'type' (openssh), все остальные зарезервированы для использования в будущем.
+
+libssh2_knownhost_readfile
+
+Чтение пар хост+ключ из заданного файла.
+
+Возвращает отрицательное значение для ошибки или количества успешно добавленных хостов.
+
+</details>
+
 **Реализация C:** [knownhost.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-960)
 
 Источник: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1270) · [libssh2.h:1284](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1284) · [ssh2_exec.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L168) · [knownhost.c:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1270)
@@ -2602,6 +2857,8 @@ net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
 
 <a id="method-capi_3d2af56b34609659"></a>
 ## `libssh2_knownhost_readline`
+
+libssh2_knownhost_readline()
 
 ### Аргументы
 
@@ -2618,7 +2875,16 @@ net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
 LIBSSH2_API int libssh2_knownhost_readline ( LIBSSH2_KNOWNHOSTS * hosts , const char * line , size_t len , int type )
 ```
 
-libssh2_knownhost_readline()
+**Нативный результат:** `int`.
+
+**Форма вызова [`libssh2_knownhost_readline`](../net.lm2#L30563):**
+
+```lm2
+net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Передать строку файла с 'type'. Это заставляет libssh2 прочитать эту строку.
 
@@ -2648,13 +2914,7 @@ Format строки OpenSSH:
 <key> может быть одним из следующих:
 [bit RSA] [e] [n как десятичное число] 'ssh-dss' [ключ в кодировке Base64] 'ssh-rsa' [ключ в кодировке Base64]
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`libssh2_knownhost_readline`](../net.lm2#L30563):**
-
-```lm2
-net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
-```
+</details>
 
 **Реализация C:** [knownhost.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-879)
 
@@ -2665,6 +2925,8 @@ net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
 
 <a id="method-capi_2c138bfd0cd9a675"></a>
 ## `libssh2_knownhost_writefile`
+
+libssh2_knownhost_writefile()
 
 ### Аргументы
 
@@ -2679,16 +2941,6 @@ net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
 ```c
 LIBSSH2_API int libssh2_knownhost_writefile ( LIBSSH2_KNOWNHOSTS * hosts , const char * filename , int type )
 ```
-
-libssh2_knownhost_writefile()
-
-Запишите пары хост+ключ в данный файл.
-
-В настоящее время эта реализация знает только один 'type' (openssh), все остальные зарезервированы для использования в будущем.
-
-libssh2_knownhost_writefile
-
-Запишите пары хост+ключ в данный файл.
 
 **Нативный результат:** `int`.
 
@@ -2718,6 +2970,19 @@ if(fingerprint) {
 net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Запишите пары хост+ключ в данный файл.
+
+В настоящее время эта реализация знает только один 'type' (openssh), все остальные зарезервированы для использования в будущем.
+
+libssh2_knownhost_writefile
+
+Запишите пары хост+ключ в данный файл.
+
+</details>
+
 **Реализация C:** [knownhost.c:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1200)
 
 Источник: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1306) · [libssh2.h:1316](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1316) · [ssh2_exec.c:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L172) · [knownhost.c:1194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h#L1306)
@@ -2727,6 +2992,8 @@ net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
 
 <a id="method-capi_959f615e4685c70b"></a>
 ## `libssh2_knownhost_writeline`
+
+libssh2_knownhost_writeline()
 
 ### Аргументы
 
@@ -2745,14 +3012,6 @@ net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
 LIBSSH2_API int libssh2_knownhost_writeline ( LIBSSH2_KNOWNHOSTS * hosts , struct libssh2_knownhost * known , char * buffer , size_t buflen , size_t * outlen , int type )
 ```
 
-libssh2_knownhost_writeline()
-
-Попросите libssh2 преобразовать известный хост в выходную строку для хранения.
-
-Обратите внимание, что эта function возвращает LIBSSH2_ERROR_BUFFER_TOO_SMALL, если данный output buffer слишком мал для хранения желаемого вывода.
-
-В настоящее время эта реализация знает только один 'type' (openssh), все остальные зарезервированы для использования в будущем.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_knownhost_writeline`](../net.lm2#L30613):**
@@ -2760,6 +3019,17 @@ libssh2_knownhost_writeline()
 ```lm2
 net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Попросите libssh2 преобразовать известный хост в выходную строку для хранения.
+
+Обратите внимание, что эта function возвращает LIBSSH2_ERROR_BUFFER_TOO_SMALL, если данный output buffer слишком мал для хранения желаемого вывода.
+
+В настоящее время эта реализация знает только один 'type' (openssh), все остальные зарезервированы для использования в будущем.
+
+</details>
 
 **Реализация C:** [knownhost.c:1177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1177)
 
@@ -2770,6 +3040,8 @@ net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_b
 
 <a id="method-capi_11a50de4e7a9fece"></a>
 ## `libssh2_poll`
+
+libssh2_poll
 
 ### Аргументы
 
@@ -2785,10 +3057,6 @@ net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_b
 LIBSSH2_API int libssh2_poll ( LIBSSH2_POLLFD * fds , unsigned int nfds , long timeout )
 ```
 
-libssh2_poll
-
-Опрос socket, каналов и прослушивателей на предмет активности
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_poll`](../net.lm2#L30628):**
@@ -2796,6 +3064,13 @@ libssh2_poll
 ```lm2
 net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Опрос socket, каналов и прослушивателей на предмет активности
+
+</details>
 
 **Реализация C:** [session.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1596)
 
@@ -2806,6 +3081,8 @@ net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
 
 <a id="method-capi_ced40319b1b973c0"></a>
 ## `libssh2_poll_channel_read`
+
+libssh2_poll_channel_read
 
 ### Аргументы
 
@@ -2820,10 +3097,6 @@ net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
 LIBSSH2_API int libssh2_poll_channel_read ( LIBSSH2_CHANNEL * channel , int extended )
 ```
 
-libssh2_poll_channel_read
-
-Возвращает 0, если на канале не ожидаются данные, и не 0, если данные доступны.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_poll_channel_read`](../net.lm2#L30262):**
@@ -2831,6 +3104,13 @@ libssh2_poll_channel_read
 ```lm2
 net\ssh\libssh2\poll_channel_read(input_channel input_extended)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает 0, если на канале не ожидаются данные, и не 0, если данные доступны.
+
+</details>
 
 **Реализация C:** [session.c:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1532)
 
@@ -2841,6 +3121,8 @@ net\ssh\libssh2\poll_channel_read(input_channel input_extended)
 
 <a id="method-capi_c8fc0a4d736106dd"></a>
 ## `libssh2_publickey_add_ex`
+
+libssh2_publickey_add_ex
 
 ### Аргументы
 
@@ -2861,10 +3143,6 @@ net\ssh\libssh2\poll_channel_read(input_channel input_extended)
 LIBSSH2_API int libssh2_publickey_add_ex ( LIBSSH2_PUBLICKEY * pkey , const unsigned char * name , unsigned long name_len , const unsigned char * blob , unsigned long blob_len , char overwrite , unsigned long num_attrs , const libssh2_publickey_attribute attrs [ ] )
 ```
 
-libssh2_publickey_add_ex
-
-Добавить новую запись public key
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_publickey_add_ex`](../net.lm2#L30653):**
@@ -2872,6 +3150,13 @@ libssh2_publickey_add_ex
 ```lm2
 net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Добавить новую запись public key
+
+</details>
 
 **Реализация C:** [publickey.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-589)
 
@@ -2882,6 +3167,8 @@ net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob
 
 <a id="method-capi_46bcbc15085bfab4"></a>
 ## `libssh2_publickey_init`
+
+Подсистема открытых ключей
 
 ### Аргументы
 
@@ -2895,12 +3182,6 @@ net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob
 LIBSSH2_API LIBSSH2_PUBLICKEY * libssh2_publickey_init ( LIBSSH2_SESSION * session )
 ```
 
-Подсистема открытых ключей
-
-libssh2_publickey_init
-
-Запуск подсистемы открытых ключей
-
 **Нативный результат:** `LIBSSH2_PUBLICKEY *`.
 
 **Форма вызова [`libssh2_publickey_init`](../net.lm2#L31764):**
@@ -2908,6 +3189,15 @@ libssh2_publickey_init
 ```lm2
 net\ssh\libssh2\publickey_init(input_session)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+libssh2_publickey_init
+
+Запуск подсистемы открытых ключей
+
+</details>
 
 **Реализация C:** [publickey.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-572)
 
@@ -2918,6 +3208,8 @@ net\ssh\libssh2\publickey_init(input_session)
 
 <a id="method-capi_b5dba35622047202"></a>
 ## `libssh2_publickey_list_fetch`
+
+libssh2_publickey_list_fetch Получить список поддерживаемых public key с сервера.
 
 ### Аргументы
 
@@ -2932,8 +3224,6 @@ net\ssh\libssh2\publickey_init(input_session)
 ```c
 LIBSSH2_API int libssh2_publickey_list_fetch ( LIBSSH2_PUBLICKEY * pkey , unsigned long * num_keys , libssh2_publickey_list * * pkey_list )
 ```
-
-libssh2_publickey_list_fetch Получить список поддерживаемых public key с сервера.
 
 **Нативный результат:** `int`.
 
@@ -2953,6 +3243,8 @@ net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
 <a id="method-capi_12c83ff6bd789d63"></a>
 ## `libssh2_publickey_list_free`
 
+libssh2_publickey_list_free Освободить ранее полученный список public key.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2963,8 +3255,6 @@ net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
 ```c
 LIBSSH2_API void libssh2_publickey_list_free ( LIBSSH2_PUBLICKEY * pkey , libssh2_publickey_list * pkey_list )
 ```
-
-libssh2_publickey_list_free Освободить ранее полученный список public key.
 
 **Нативный результат:** `void`.
 
@@ -2984,6 +3274,8 @@ net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
 <a id="method-capi_787cf16e0a8d3973"></a>
 ## `libssh2_publickey_remove_ex`
 
+libssh2_publickey_remove_ex Удалите существующий открытый ключ, чтобы с его помощью больше нельзя было выполнять аутентификацию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2999,8 +3291,6 @@ net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
 ```c
 LIBSSH2_API int libssh2_publickey_remove_ex ( LIBSSH2_PUBLICKEY * pkey , const unsigned char * name , unsigned long name_len , const unsigned char * blob , unsigned long blob_len )
 ```
-
-libssh2_publickey_remove_ex Удалите существующий открытый ключ, чтобы с его помощью больше нельзя было выполнять аутентификацию.
 
 **Нативный результат:** `int`.
 
@@ -3020,6 +3310,8 @@ net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_b
 <a id="method-capi_4a312f4dbe0b3300"></a>
 ## `libssh2_publickey_shutdown`
 
+libssh2_publickey_shutdown Завершите работу подсистемы открытых ключей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3031,8 +3323,6 @@ net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_b
 ```c
 LIBSSH2_API int libssh2_publickey_shutdown ( LIBSSH2_PUBLICKEY * pkey )
 ```
-
-libssh2_publickey_shutdown Завершите работу подсистемы открытых ключей.
 
 **Нативный результат:** `int`.
 
@@ -3064,6 +3354,8 @@ int: matches observed = expected
 <a id="method-capi_f28f18025ebd8d5b"></a>
 ## `libssh2_scp_recv`
 
+libssh2_scp_recv
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3076,15 +3368,18 @@ int: matches observed = expected
 LIBSSH2_DEPRECATED ( 1.7 . 0 , "Use libssh2_scp_recv2()" ) LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv ( LIBSSH2_SESSION * session , const char * path , struct stat * sb )
 ```
 
-libssh2_scp_recv
+**Нативный результат:** `( 1.7 . 0 , "Use libssh2_scp_recv2()" ) LIBSSH2_CHANNEL *`.
+
+**Форма вызова `libssh2_scp_recv`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 устарел
 
 Откройте канал и запросите удаленный файл через SCP.  При этом принимаются файлы размером более 2 GB, , но невозможно сообщить правильный размер на платформах, где member st_size структуры stat ограничен 2 GB (e.g. окна).
 
-**Нативный результат:** `( 1.7 . 0 , "Use libssh2_scp_recv2()" ) LIBSSH2_CHANNEL *`.
-
-**Форма вызова `libssh2_scp_recv`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+</details>
 
 **Реализация C:** [scp.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-807)
 
@@ -3095,6 +3390,8 @@ libssh2_scp_recv
 
 <a id="method-capi_10b582d6f0c5d488"></a>
 ## `libssh2_scp_recv2`
+
+Используйте libssh2_scp_recv2() для поддержки больших (> 2 ГБ) файлов в Windows.
 
 ### Аргументы
 
@@ -3110,12 +3407,6 @@ libssh2_scp_recv
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_recv2 ( LIBSSH2_SESSION * session , const char * path , libssh2_struct_stat * sb )
 ```
 
-Используйте libssh2_scp_recv2() для поддержки больших (> 2 ГБ) файлов в Windows.
-
-libssh2_scp_recv2
-
-Откройте канал и запросите удаленный файл через SCP.  Это поддерживает файлы размером > 2 ГБ на платформах, которые это поддерживают.
-
 **Нативный результат:** `LIBSSH2_CHANNEL *`.
 
 **Форма вызова [`libssh2_scp_recv2`](../net.lm2#L30825):**
@@ -3123,6 +3414,15 @@ libssh2_scp_recv2
 ```lm2
 net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+libssh2_scp_recv2
+
+Откройте канал и запросите удаленный файл через SCP.  Это поддерживает файлы размером > 2 ГБ на платформах, которые это поддерживают.
+
+</details>
 
 **Реализация C:** [scp.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-842)
 
@@ -3133,6 +3433,8 @@ net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
 
 <a id="method-capi_f7c5ff43bfaa6a6e"></a>
 ## `libssh2_scp_send64`
+
+libssh2_scp_send64
 
 ### Аргументы
 
@@ -3151,10 +3453,6 @@ net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send64 ( LIBSSH2_SESSION * session , const char * path , int mode , libssh2_int64_t size , time_t mtime , time_t atime )
 ```
 
-libssh2_scp_send64
-
-Отправьте файл с помощью SCP.
-
 **Нативный результат:** `LIBSSH2_CHANNEL *`.
 
 **Форма вызова [`libssh2_scp_send64`](../net.lm2#L30770):**
@@ -3162,6 +3460,13 @@ libssh2_scp_send64
 ```lm2
 net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Отправьте файл с помощью SCP.
+
+</details>
 
 **Реализация C:** [scp.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1178)
 
@@ -3172,6 +3477,8 @@ net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_
 
 <a id="method-capi_bdd56adb547cf008"></a>
 ## `libssh2_scp_send_ex`
+
+libssh2_scp_send_ex
 
 ### Аргументы
 
@@ -3190,10 +3497,6 @@ net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_scp_send_ex ( LIBSSH2_SESSION * session , const char * path , int mode , size_t size , long mtime , long atime )
 ```
 
-libssh2_scp_send_ex
-
-Отправьте файл, используя SCP. Старый API.
-
 **Нативный результат:** `LIBSSH2_CHANNEL *`.
 
 **Форма вызова [`libssh2_scp_send_ex`](../net.lm2#L30810):**
@@ -3201,6 +3504,13 @@ libssh2_scp_send_ex
 ```lm2
 net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Отправьте файл, используя SCP. Старый API.
+
+</details>
 
 **Реализация C:** [scp.c:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1162)
 
@@ -3211,6 +3521,8 @@ net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input
 
 <a id="method-capi_47aa38ff0fa10c0f"></a>
 ## `libssh2_session_abstract`
+
+libssh2_session_abstract Получить pointer на абстрактное свойство.
 
 ### Аргументы
 
@@ -3223,8 +3535,6 @@ net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input
 ```c
 LIBSSH2_API void * * libssh2_session_abstract ( LIBSSH2_SESSION * session )
 ```
-
-libssh2_session_abstract Получить pointer на абстрактное свойство.
 
 **Нативный результат:** `void * *`.
 
@@ -3244,6 +3554,8 @@ net\ssh\libssh2\session_abstract(input_session)
 <a id="method-capi_6e6338cbe1ee54d4"></a>
 ## `libssh2_session_banner_get`
 
+libssh2_session_banner_get Получить удаленный баннер (string сервера ID)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3255,8 +3567,6 @@ net\ssh\libssh2\session_abstract(input_session)
 ```c
 LIBSSH2_API const char * libssh2_session_banner_get ( LIBSSH2_SESSION * session )
 ```
-
-libssh2_session_banner_get Получить удаленный баннер (string сервера ID)
 
 **Нативный результат:** `const char *`.
 
@@ -3288,6 +3598,8 @@ int: hasAddress address != 0
 <a id="method-capi_d49326b6895bfa61"></a>
 ## `libssh2_session_banner_set`
 
+libssh2_session_banner_set Установите локальный баннер, который будет использоваться при подтверждении связи с сервером.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3300,8 +3612,6 @@ int: hasAddress address != 0
 ```c
 LIBSSH2_API int libssh2_session_banner_set ( LIBSSH2_SESSION * session , const char * banner )
 ```
-
-libssh2_session_banner_set Установите локальный баннер, который будет использоваться при подтверждении связи с сервером.
 
 **Нативный результат:** `int`.
 
@@ -3333,6 +3643,8 @@ int: matches observed = expected
 <a id="method-capi_155648a6f97585a5"></a>
 ## `libssh2_session_block_directions`
 
+libssh2_session_block_directions
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3344,10 +3656,6 @@ int: matches observed = expected
 ```c
 LIBSSH2_API int libssh2_session_block_directions ( LIBSSH2_SESSION * session )
 ```
-
-libssh2_session_block_directions
-
-Получить заблокированное направление, когда function возвращает LIBSSH2_ERROR_EAGAIN. Возвращает LIBSSH2_SOCKET_BLOCK_INBOUND, если Recv() заблокирован, или LIBSSH2_SOCKET_BLOCK_OUTBOUND, если send() заблокирован.
 
 **Нативный результат:** `int`.
 
@@ -3377,6 +3685,13 @@ libssh2_session_block_directions
 net\ssh\libssh2\session_block_directions(input_session)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получить заблокированное направление, когда function возвращает LIBSSH2_ERROR_EAGAIN. Возвращает LIBSSH2_SOCKET_BLOCK_INBOUND, если Recv() заблокирован, или LIBSSH2_SOCKET_BLOCK_OUTBOUND, если send() заблокирован.
+
+</details>
+
 **Реализация C:** [session.c:1938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1938)
 
 Источник: [session.c:1930](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1930) · [libssh2.h:702](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L702) · [sftp_nonblock.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp_nonblock.c#L78)
@@ -3386,6 +3701,8 @@ net\ssh\libssh2\session_block_directions(input_session)
 
 <a id="method-capi_d434939f4decbffd"></a>
 ## `libssh2_session_callback_set`
+
+'приведение type': от pointer function к pointer данных
 
 ### Аргументы
 
@@ -3398,8 +3715,6 @@ net\ssh\libssh2\session_block_directions(input_session)
 ```c
 LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_API void * libssh2_session_callback_set ( LIBSSH2_SESSION * session , int cbtype , void * callback )
 ```
-
-'приведение type': от pointer function к pointer данных
 
 **Нативный результат:** `( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) void *`.
 
@@ -3415,6 +3730,8 @@ LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_
 <a id="method-capi_41d2708655d39350"></a>
 ## `libssh2_session_callback_set2`
 
+libssh2_session_callback_set2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3429,10 +3746,6 @@ LIBSSH2_DEPRECATED ( 1.11 . 1 , "Use libssh2_session_callback_set2()" ) LIBSSH2_
 LIBSSH2_API libssh2_cb_generic * libssh2_session_callback_set2 ( LIBSSH2_SESSION * session , int cbtype , libssh2_cb_generic * callback )
 ```
 
-libssh2_session_callback_set2
-
-Установить (или сбросить) callback. Возвращает предыдущий адрес.
-
 **Нативный результат:** `libssh2_cb_generic *`.
 
 **Форма вызова [`libssh2_session_callback_set2`](../net.lm2#L31077):**
@@ -3440,6 +3753,13 @@ libssh2_session_callback_set2
 ```lm2
 net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установить (или сбросить) callback. Возвращает предыдущий адрес.
+
+</details>
 
 **Реализация C:** [session.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-492)
 
@@ -3450,6 +3770,8 @@ net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
 
 <a id="method-capi_b2a6c5a7294a0702"></a>
 ## `libssh2_session_disconnect_ex`
+
+libssh2_session_disconnect_ex
 
 ### Аргументы
 
@@ -3465,8 +3787,6 @@ net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
 ```c
 LIBSSH2_API int libssh2_session_disconnect_ex ( LIBSSH2_SESSION * session , int reason , const char * description , const char * lang )
 ```
-
-libssh2_session_disconnect_ex
 
 **Нативный результат:** `int`.
 
@@ -3486,6 +3806,8 @@ net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_descripti
 <a id="method-capi_b1ea56fab3b87cda"></a>
 ## `libssh2_session_flag`
 
+libssh2_session_flag
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3500,12 +3822,6 @@ net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_descripti
 LIBSSH2_API int libssh2_session_flag ( LIBSSH2_SESSION * session , int flag , int value )
 ```
 
-libssh2_session_flag
-
-Установить/получить flag сеанса
-
-Вернуть error code.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_session_flag`](../net.lm2#L31062):**
@@ -3513,6 +3829,15 @@ libssh2_session_flag
 ```lm2
 net\ssh\libssh2\session_flag(input_session input_flag input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установить/получить flag сеанса
+
+Вернуть error code.
+
+</details>
 
 **Реализация C:** [session.c:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1421)
 
@@ -3523,6 +3848,8 @@ net\ssh\libssh2\session_flag(input_session input_flag input_value)
 
 <a id="method-capi_b648ae195fcbd073"></a>
 ## `libssh2_session_free`
+
+libssh2_session_free
 
 ### Аргументы
 
@@ -3535,10 +3862,6 @@ net\ssh\libssh2\session_flag(input_session input_flag input_value)
 ```c
 LIBSSH2_API int libssh2_session_free ( LIBSSH2_SESSION * session )
 ```
-
-libssh2_session_free
-
-Освобождает memory, выделенную для сеанса. Также закрывает и освобождает все каналы, подключенные к этому сеансу.
 
 **Нативный результат:** `int`.
 
@@ -3580,6 +3903,13 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Освобождает memory, выделенную для сеанса. Также закрывает и освобождает все каналы, подключенные к этому сеансу.
+
+</details>
+
 **Реализация C:** [session.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1176)
 
 Источник: [session.c:1169](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1169) · [libssh2.h:682](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L682) · [sftp.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L292)
@@ -3589,6 +3919,8 @@ int: matches observed = expected
 
 <a id="method-capi_a6a231b558cfc21e"></a>
 ## `libssh2_session_get_blocking`
+
+libssh2_session_get_blocking
 
 ### Аргументы
 
@@ -3602,10 +3934,6 @@ int: matches observed = expected
 LIBSSH2_API int libssh2_session_get_blocking ( LIBSSH2_SESSION * session )
 ```
 
-libssh2_session_get_blocking
-
-Возвращает режим блокировки сеанса вкл. или выкл.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_session_get_blocking`](../net.lm2#L31705):**
@@ -3613,6 +3941,13 @@ libssh2_session_get_blocking
 ```lm2
 net\ssh\libssh2\session_get_blocking(input_session)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает режим блокировки сеанса вкл. или выкл.
+
+</details>
 
 **Реализация C:** [session.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1474)
 
@@ -3623,6 +3958,8 @@ net\ssh\libssh2\session_get_blocking(input_session)
 
 <a id="method-capi_4b844768fb82112d"></a>
 ## `libssh2_session_get_read_timeout`
+
+libssh2_session_get_read_timeout
 
 ### Аргументы
 
@@ -3636,10 +3973,6 @@ net\ssh\libssh2\session_get_blocking(input_session)
 LIBSSH2_API long libssh2_session_get_read_timeout ( LIBSSH2_SESSION * session )
 ```
 
-libssh2_session_get_read_timeout
-
-Возвращает timeout сеанса. По умолчанию — 60 секунд.
-
 **Нативный результат:** `long`.
 
 **Форма вызова [`libssh2_session_get_read_timeout`](../net.lm2#L31728):**
@@ -3647,6 +3980,13 @@ libssh2_session_get_read_timeout
 ```lm2
 net\ssh\libssh2\session_get_read_timeout(input_session)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает timeout сеанса. По умолчанию — 60 секунд.
+
+</details>
 
 **Реализация C:** [session.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1520)
 
@@ -3657,6 +3997,8 @@ net\ssh\libssh2\session_get_read_timeout(input_session)
 
 <a id="method-capi_9804452fd85ac2ba"></a>
 ## `libssh2_session_get_timeout`
+
+libssh2_session_get_timeout
 
 ### Аргументы
 
@@ -3670,10 +4012,6 @@ net\ssh\libssh2\session_get_read_timeout(input_session)
 LIBSSH2_API long libssh2_session_get_timeout ( LIBSSH2_SESSION * session )
 ```
 
-libssh2_session_get_timeout
-
-Возвращает timeout сеанса или 0, если отключено.
-
 **Нативный результат:** `long`.
 
 **Форма вызова [`libssh2_session_get_timeout`](../net.lm2#L31734):**
@@ -3681,6 +4019,13 @@ libssh2_session_get_timeout
 ```lm2
 net\ssh\libssh2\session_get_timeout(input_session)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает timeout сеанса или 0, если отключено.
+
+</details>
 
 **Реализация C:** [session.c:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1496)
 
@@ -3691,6 +4036,8 @@ net\ssh\libssh2\session_get_timeout(input_session)
 
 <a id="method-capi_0f77e79cdd32c328"></a>
 ## `libssh2_session_handshake`
+
+libssh2_session_handshake
 
 ### Аргументы
 
@@ -3704,8 +4051,6 @@ net\ssh\libssh2\session_get_timeout(input_session)
 ```c
 LIBSSH2_API int libssh2_session_handshake ( LIBSSH2_SESSION * session , libssh2_socket_t sock )
 ```
-
-libssh2_session_handshake
 
 **Результат:** 0 в случае успеха или ненулевое значение в случае неудачи.
 
@@ -3757,6 +4102,8 @@ int: succeeded status = 0
 <a id="method-capi_1ca62bf4663872fe"></a>
 ## `libssh2_session_hostkey`
 
+libssh2_session_hostkey
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3770,10 +4117,6 @@ int: succeeded status = 0
 ```c
 LIBSSH2_API const char * libssh2_session_hostkey ( LIBSSH2_SESSION * session , size_t * len , int * type )
 ```
-
-libssh2_session_hostkey
-
-Возвращает ключ и длину сервера.
 
 **Нативный результат:** `const char *`.
 
@@ -3803,6 +4146,13 @@ if(fingerprint) {
 net\ssh\libssh2\session_hostkey(input_session input_len input_type)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает ключ и длину сервера.
+
+</details>
+
 **Реализация C:** [hostkey.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1479)
 
 Источник: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687) · [ssh2_exec.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L175) · [hostkey.c:1472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/hostkey.c#L1472)
@@ -3812,6 +4162,8 @@ net\ssh\libssh2\session_hostkey(input_session input_len input_type)
 
 <a id="method-capi_3ec512da8f82916d"></a>
 ## `libssh2_session_last_errno`
+
+libssh2_session_last_errno
 
 ### Аргументы
 
@@ -3824,10 +4176,6 @@ net\ssh\libssh2\session_hostkey(input_session input_len input_type)
 ```c
 LIBSSH2_API int libssh2_session_last_errno ( LIBSSH2_SESSION * session )
 ```
-
-libssh2_session_last_errno
-
-Возвращает error code
 
 **Нативный результат:** `int`.
 
@@ -3857,6 +4205,13 @@ do {
 net\ssh\libssh2\session_last_errno(input_session)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает error code
+
+</details>
+
 **Реализация C:** [session.c:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1392)
 
 Источник: [session.c:1387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1387) · [libssh2.h:698](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L698) · [sftp_nonblock.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp_nonblock.c#L225)
@@ -3866,6 +4221,8 @@ net\ssh\libssh2\session_last_errno(input_session)
 
 <a id="method-capi_0ce0e800cd9a0091"></a>
 ## `libssh2_session_last_error`
+
+libssh2_session_last_error
 
 ### Аргументы
 
@@ -3881,10 +4238,6 @@ net\ssh\libssh2\session_last_errno(input_session)
 ```c
 LIBSSH2_API int libssh2_session_last_error ( LIBSSH2_SESSION * session , char * * errmsg , int * errmsg_len , int want_buf )
 ```
-
-libssh2_session_last_error
-
-Возвращает error code и заполняет string ошибки в errmsg. Если want_buf не равно нулю, то string, помещенная в errmsg, должна быть освобождена вызывающей программой. В противном случае предполагается, что он принадлежит libssh2.
 
 **Нативный результат:** `int`.
 
@@ -3914,6 +4267,13 @@ if(!channel) {
 net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает error code и заполняет string ошибки в errmsg. Если want_buf не равно нулю, то string, помещенная в errmsg, должна быть освобождена вызывающей программой. В противном случае предполагается, что он принадлежит libssh2.
+
+</details>
+
 **Реализация C:** [session.c:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1339)
 
 Источник: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1332) · [libssh2.h:695](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L695) · [ssh2_exec.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/ssh2_exec.c#L228) · [session.c:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1332)
@@ -3923,6 +4283,8 @@ net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len i
 
 <a id="method-capi_719b0229e833d928"></a>
 ## `libssh2_session_method_pref`
+
+libssh2_session_method_pref Установить предпочтительный method
 
 ### Аргументы
 
@@ -3937,8 +4299,6 @@ net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len i
 ```c
 LIBSSH2_API int libssh2_session_method_pref ( LIBSSH2_SESSION * session , int method_type , const char * prefs )
 ```
-
-libssh2_session_method_pref Установить предпочтительный method
 
 **Нативный результат:** `int`.
 
@@ -3958,6 +4318,8 @@ net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
 <a id="method-capi_acda8a99e838a70d"></a>
 ## `libssh2_session_methods`
 
+libssh2_session_methods
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3971,12 +4333,6 @@ net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
 LIBSSH2_API const char * libssh2_session_methods ( LIBSSH2_SESSION * session , int method_type )
 ```
 
-libssh2_session_methods
-
-Вернуть текущие активные method для method_type.
-
-примечание: в настоящее время lang_cs и lang_sc всегда имеют пустую string независимо от фактического согласования. string не должны освобождаться.
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`libssh2_session_methods`](../net.lm2#L30986):**
@@ -3984,6 +4340,15 @@ libssh2_session_methods
 ```lm2
 net\ssh\libssh2\session_methods(input_session input_method_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вернуть текущие активные method для method_type.
+
+примечание: в настоящее время lang_cs и lang_sc всегда имеют пустую string независимо от фактического согласования. string не должны освобождаться.
+
+</details>
 
 **Реализация C:** [session.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1264)
 
@@ -3995,6 +4360,8 @@ net\ssh\libssh2\session_methods(input_session input_method_type)
 <a id="method-capi_dec40dc1cf20fe86"></a>
 ## `libssh2_session_set_blocking`
 
+libssh2_session_set_blocking
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4005,10 +4372,6 @@ net\ssh\libssh2\session_methods(input_session input_method_type)
 ```c
 LIBSSH2_API void libssh2_session_set_blocking ( LIBSSH2_SESSION * session , int blocking )
 ```
-
-libssh2_session_set_blocking
-
-Включите или выключите режим блокировки канала, аналогично команде socket fcntl(fd, F_SETFL, O_NONBLOCK); type).
 
 **Нативный результат:** `void`.
 
@@ -4038,6 +4401,13 @@ if(rc) {
 net\ssh\libssh2\session_set_blocking(input_session input_blocking)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Включите или выключите режим блокировки канала, аналогично команде socket fcntl(fd, F_SETFL, O_NONBLOCK); type).
+
+</details>
+
 **Реализация C:** [session.c:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1464)
 
 Источник: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1458) · [libssh2.h:988](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L988) · [sftp.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L162) · [session.c:1458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libssh2/src/session.c#L1458)
@@ -4047,6 +4417,8 @@ net\ssh\libssh2\session_set_blocking(input_session input_blocking)
 
 <a id="method-capi_08db38349e9ff476"></a>
 ## `libssh2_session_set_last_error`
+
+libssh2_session_set_last_error
 
 ### Аргументы
 
@@ -4062,12 +4434,6 @@ net\ssh\libssh2\session_set_blocking(input_session input_blocking)
 LIBSSH2_API int libssh2_session_set_last_error ( LIBSSH2_SESSION * session , int errcode , const char * errmsg )
 ```
 
-libssh2_session_set_last_error
-
-Устанавливает внутренний error code для сеанса.
-
-Эта function доступна специально для использования оболочками языка высокого уровня (например, Python или Perl), которые могут расширять возможности библиотеки, по-прежнему полагаясь на ее механизм сообщения об ошибках.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_session_set_last_error`](../net.lm2#L31001):**
@@ -4075,6 +4441,15 @@ libssh2_session_set_last_error
 ```lm2
 net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Устанавливает внутренний error code для сеанса.
+
+Эта function доступна специально для использования оболочками языка высокого уровня (например, Python или Perl), которые могут расширять возможности библиотеки, по-прежнему полагаясь на ее механизм сообщения об ошибках.
+
+</details>
 
 **Реализация C:** [session.c:1406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1406)
 
@@ -4085,6 +4460,8 @@ net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
 
 <a id="method-capi_206ddc39c1b4d003"></a>
 ## `libssh2_session_set_read_timeout`
+
+libssh2_session_set_read_timeout
 
 ### Аргументы
 
@@ -4097,10 +4474,6 @@ net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
 LIBSSH2_API void libssh2_session_set_read_timeout ( LIBSSH2_SESSION * session , long timeout )
 ```
 
-libssh2_session_set_read_timeout
-
-Установите timeout сеанса (в секундах) при чтении packet или 0, чтобы использовать значение по умолчанию 60 секунд.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`libssh2_session_set_read_timeout`](../net.lm2#L31117):**
@@ -4108,6 +4481,13 @@ libssh2_session_set_read_timeout
 ```lm2
 net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите timeout сеанса (в секундах) при чтении packet или 0, чтобы использовать значение по умолчанию 60 секунд.
+
+</details>
 
 **Реализация C:** [session.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1507)
 
@@ -4118,6 +4498,8 @@ net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
 
 <a id="method-capi_3c73ef10426fa31a"></a>
 ## `libssh2_session_set_timeout`
+
+libssh2_session_set_timeout
 
 ### Аргументы
 
@@ -4130,10 +4512,6 @@ net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
 LIBSSH2_API void libssh2_session_set_timeout ( LIBSSH2_SESSION * session , long timeout )
 ```
 
-libssh2_session_set_timeout
-
-Установите timeout сеанса (в мсек) для режима блокировки или 0 для отключения timeout.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`libssh2_session_set_timeout`](../net.lm2#L31124):**
@@ -4141,6 +4519,13 @@ libssh2_session_set_timeout
 ```lm2
 net\ssh\libssh2\session_set_timeout(input_session input_timeout)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите timeout сеанса (в мсек) для режима блокировки или 0 для отключения timeout.
+
+</details>
 
 **Реализация C:** [session.c:1486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1486)
 
@@ -4151,6 +4536,8 @@ net\ssh\libssh2\session_set_timeout(input_session input_timeout)
 
 <a id="method-capi_2e7e2cc2bee2615a"></a>
 ## `libssh2_session_startup`
+
+libssh2_session_startup
 
 ### Аргументы
 
@@ -4163,13 +4550,16 @@ net\ssh\libssh2\session_set_timeout(input_session input_timeout)
 LIBSSH2_DEPRECATED ( 1.2 . 8 , "Use libssh2_session_handshake()" ) LIBSSH2_API int libssh2_session_startup ( LIBSSH2_SESSION * session , int sock )
 ```
 
-libssh2_session_startup
-
-устарел. Вместо этого используйте libssh2_session_handshake()! Эта function недостаточно портативна.
-
 **Результат:** 0 в случае успеха или ненулевое значение в случае неудачи.
 
 **Форма вызова `libssh2_session_startup`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+устарел. Вместо этого используйте libssh2_session_handshake()! Эта function недостаточно портативна.
+
+</details>
 
 **Реализация C:** [session.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-896)
 
@@ -4180,6 +4570,8 @@ libssh2_session_startup
 
 <a id="method-capi_cfa87105ea531c6e"></a>
 ## `libssh2_session_supported_algs`
+
+libssh2_session_supported_algs()
 
 ### Аргументы
 
@@ -4195,14 +4587,6 @@ libssh2_session_startup
 LIBSSH2_API int libssh2_session_supported_algs ( LIBSSH2_SESSION * session , int method_type , const char * * * algs )
 ```
 
-libssh2_session_supported_algs()
-
-Заполняет алгоритмы списком поддерживаемых акриптографических алгоритмов. Возвращает неотрицательное число (количество поддерживаемых алгоритмов) в случае успеха или отрицательное число (error code) в случае неудачи.
-
-примечание: в случае успеха алгоритмы должны быть освобождены (путем вызова libssh2_free), когда они больше не нужны.
-
-libssh2_session_supported_algs возвращает количество возвращенных алгоритмов (положительное число) в случае успеха и отрицательное число в случае неудачи.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_session_supported_algs`](../net.lm2#L31047):**
@@ -4210,6 +4594,17 @@ libssh2_session_supported_algs возвращает количество воз�
 ```lm2
 net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Заполняет алгоритмы списком поддерживаемых акриптографических алгоритмов. Возвращает неотрицательное число (количество поддерживаемых алгоритмов) в случае успеха или отрицательное число (error code) в случае неудачи.
+
+примечание: в случае успеха алгоритмы должны быть освобождены (путем вызова libssh2_free), когда они больше не нужны.
+
+libssh2_session_supported_algs возвращает количество возвращенных алгоритмов (положительное число) в случае успеха и отрицательное число в случае неудачи.
+
+</details>
 
 **Реализация C:** [kex.c:4331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4331)
 
@@ -4220,6 +4615,8 @@ net\ssh\libssh2\session_supported_algs(input_session input_method_type input_alg
 
 <a id="method-capi_e16496f5ee64722b"></a>
 ## `libssh2_sftp_close_handle`
+
+libssh2_sftp_close_handle
 
 ### Аргументы
 
@@ -4233,10 +4630,6 @@ net\ssh\libssh2\session_supported_algs(input_session input_method_type input_alg
 LIBSSH2_API int libssh2_sftp_close_handle ( LIBSSH2_SFTP_HANDLE * handle )
 ```
 
-libssh2_sftp_close_handle
-
-Закрыть handle файла или каталога. Также освобождает ресурс handle и отключает его от structure SFTP.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_sftp_close_handle`](../net.lm2#L31826):**
@@ -4244,6 +4637,13 @@ libssh2_sftp_close_handle
 ```lm2
 net\ssh\libssh2\sftp_close_handle(input_handle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Закрыть handle файла или каталога. Также освобождает ресурс handle и отключает его от structure SFTP.
+
+</details>
 
 **Реализация C:** [sftp.c:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2766)
 
@@ -4254,6 +4654,8 @@ net\ssh\libssh2\sftp_close_handle(input_handle)
 
 <a id="method-capi_bcd4fd3e5b3d0d83"></a>
 ## `libssh2_sftp_fstat_ex`
+
+libssh2_sftp_fstat_ex Получить или установить статистику файла
 
 ### Аргументы
 
@@ -4268,8 +4670,6 @@ net\ssh\libssh2\sftp_close_handle(input_handle)
 ```c
 LIBSSH2_API int libssh2_sftp_fstat_ex ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_SFTP_ATTRIBUTES * attrs , int setstat )
 ```
-
-libssh2_sftp_fstat_ex Получить или установить статистику файла
 
 **Нативный результат:** `int`.
 
@@ -4289,6 +4689,8 @@ net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
 <a id="method-capi_4271df1d8bf7937a"></a>
 ## `libssh2_sftp_fstatvfs`
 
+libssh2_sftp_fstatvfs Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка fstatvfs@openssh.com на сервере)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4301,8 +4703,6 @@ net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
 ```c
 LIBSSH2_API int libssh2_sftp_fstatvfs ( LIBSSH2_SFTP_HANDLE * handle , LIBSSH2_SFTP_STATVFS * st )
 ```
-
-libssh2_sftp_fstatvfs Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка fstatvfs@openssh.com на сервере)
 
 **Нативный результат:** `int`.
 
@@ -4322,6 +4722,8 @@ net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
 <a id="method-capi_e5b955b2b6204c5a"></a>
 ## `libssh2_sftp_fsync`
 
+libssh2_sftp_fsync Зафиксировать данные handle на диске.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4333,8 +4735,6 @@ net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
 ```c
 LIBSSH2_API int libssh2_sftp_fsync ( LIBSSH2_SFTP_HANDLE * handle )
 ```
-
-libssh2_sftp_fsync Зафиксировать данные handle на диске.
 
 **Нативный результат:** `int`.
 
@@ -4354,6 +4754,8 @@ net\ssh\libssh2\sftp_fsync(input_handle)
 <a id="method-capi_1f9eb3e647267e4f"></a>
 ## `libssh2_sftp_get_channel`
 
+libssh2_sftp_get_channel Верните канал sftp, тогда вызывающий абонент сможет управлять поведением канала.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4365,8 +4767,6 @@ net\ssh\libssh2\sftp_fsync(input_handle)
 ```c
 LIBSSH2_API LIBSSH2_CHANNEL * libssh2_sftp_get_channel ( LIBSSH2_SFTP * sftp )
 ```
-
-libssh2_sftp_get_channel Верните канал sftp, тогда вызывающий абонент сможет управлять поведением канала.
 
 **Нативный результат:** `LIBSSH2_CHANNEL *`.
 
@@ -4398,6 +4798,8 @@ int: hasAddress address != 0
 <a id="method-capi_dcb0478dd26d6763"></a>
 ## `libssh2_sftp_init`
 
+SFTP API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4409,10 +4811,6 @@ int: hasAddress address != 0
 ```c
 LIBSSH2_API LIBSSH2_SFTP * libssh2_sftp_init ( LIBSSH2_SESSION * session )
 ```
-
-SFTP API
-
-libssh2_sftp_init Запуск сеанса SFTP
 
 **Нативный результат:** `LIBSSH2_SFTP *`.
 
@@ -4454,6 +4852,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+libssh2_sftp_init Запуск сеанса SFTP
+
+</details>
+
 **Реализация C:** [sftp.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1034)
 
 Источник: [sftp.c:1031](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1031) · [libssh2_sftp.h:222](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L222) · [libssh2_sftp.h:223](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L223) · [sftp.c:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L252)
@@ -4463,6 +4868,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_2179e8f3ca5e952b"></a>
 ## `libssh2_sftp_last_error`
+
+libssh2_sftp_last_error Возвращает последний error code, о котором сообщил SFTP.
 
 ### Аргументы
 
@@ -4475,8 +4882,6 @@ int: hasAddress address != 0
 ```c
 LIBSSH2_API unsigned long libssh2_sftp_last_error ( LIBSSH2_SFTP * sftp )
 ```
-
-libssh2_sftp_last_error Возвращает последний error code, о котором сообщил SFTP.
 
 **Нативный результат:** `unsigned long`.
 
@@ -4516,6 +4921,8 @@ net\ssh\libssh2\sftp_last_error(input_sftp)
 <a id="method-capi_4b193c5b48d3f857"></a>
 ## `libssh2_sftp_mkdir_ex`
 
+libssh2_sftp_mkdir_ex Создайте каталог SFTP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4530,8 +4937,6 @@ net\ssh\libssh2\sftp_last_error(input_sftp)
 ```c
 LIBSSH2_API int libssh2_sftp_mkdir_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , long mode )
 ```
-
-libssh2_sftp_mkdir_ex Создайте каталог SFTP.
 
 **Нативный результат:** `int`.
 
@@ -4551,6 +4956,8 @@ net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
 <a id="method-capi_447cc4fe1e29752f"></a>
 ## `libssh2_sftp_open_ex`
 
+Операции с файлами/каталогами
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4568,10 +4975,6 @@ net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
 LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex ( LIBSSH2_SFTP * sftp , const char * filename , unsigned int filename_len , unsigned long flags , long mode , int open_type )
 ```
 
-Операции с файлами/каталогами
-
-libssh2_sftp_open_ex
-
 **Нативный результат:** `LIBSSH2_SFTP_HANDLE *`.
 
 **Форма вызова [`libssh2_sftp_open_ex`](../net.lm2#L31518):**
@@ -4579,6 +4982,13 @@ libssh2_sftp_open_ex
 ```lm2
 net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+libssh2_sftp_open_ex
+
+</details>
 
 **Реализация C:** [sftp.c:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1364)
 
@@ -4589,6 +4999,8 @@ net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_
 
 <a id="method-capi_85130bc48d4a9b2e"></a>
 ## `libssh2_sftp_open_ex_r`
+
+libssh2_sftp_open_ex_r
 
 ### Аргументы
 
@@ -4608,8 +5020,6 @@ net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_
 LIBSSH2_API LIBSSH2_SFTP_HANDLE * libssh2_sftp_open_ex_r ( LIBSSH2_SFTP * sftp , const char * filename , size_t filename_len , unsigned long flags , long mode , int open_type , LIBSSH2_SFTP_ATTRIBUTES * attrs )
 ```
 
-libssh2_sftp_open_ex_r
-
 **Нативный результат:** `LIBSSH2_SFTP_HANDLE *`.
 
 **Форма вызова [`libssh2_sftp_open_ex_r`](../net.lm2#L31390):**
@@ -4628,6 +5038,8 @@ net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len inpu
 <a id="method-capi_825dc0350b0b3808"></a>
 ## `libssh2_sftp_posix_rename_ex`
 
+libssh2_sftp_posix_rename_ex Переименуйте файл на удаленном сервере, используя расширение posix-rename@openssh.com.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4643,8 +5055,6 @@ net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len inpu
 ```c
 LIBSSH2_API int libssh2_sftp_posix_rename_ex ( LIBSSH2_SFTP * sftp , const char * source_filename , size_t srouce_filename_len , const char * dest_filename , size_t dest_filename_len )
 ```
-
-libssh2_sftp_posix_rename_ex Переименуйте файл на удаленном сервере, используя расширение posix-rename@openssh.com.
 
 **Нативный результат:** `int`.
 
@@ -4664,6 +5074,8 @@ net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srou
 <a id="method-capi_93a9ba4deae5aca9"></a>
 ## `libssh2_sftp_read`
 
+libssh2_sftp_read Чтение из file handle SFTP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4677,8 +5089,6 @@ net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srou
 ```c
 LIBSSH2_API ssize_t libssh2_sftp_read ( LIBSSH2_SFTP_HANDLE * handle , char * buffer , size_t buffer_maxlen )
 ```
-
-libssh2_sftp_read Чтение из file handle SFTP.
 
 **Нативный результат:** `ssize_t`.
 
@@ -4749,6 +5159,8 @@ LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \ char 
 <a id="method-capi_0a968e5e684d38e2"></a>
 ## `libssh2_sftp_rename_ex`
 
+Разные операции
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4766,10 +5178,6 @@ LIBSSH2_API int libssh2_sftp_readdir_ex ( LIBSSH2_SFTP_HANDLE * handle , \ char 
 LIBSSH2_API int libssh2_sftp_rename_ex ( LIBSSH2_SFTP * sftp , const char * source_filename , unsigned int srouce_filename_len , const char * dest_filename , unsigned int dest_filename_len , long flags )
 ```
 
-Разные операции
-
-libssh2_sftp_rename_ex Переименование файла на удаленном сервере.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_sftp_rename_ex`](../net.lm2#L31440):**
@@ -4777,6 +5185,13 @@ libssh2_sftp_rename_ex Переименование файла на удален
 ```lm2
 net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+libssh2_sftp_rename_ex Переименование файла на удаленном сервере.
+
+</details>
 
 **Реализация C:** [sftp.c:3007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3007)
 
@@ -4787,6 +5202,8 @@ net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_fil
 
 <a id="method-capi_4ad12504d74337fe"></a>
 ## `libssh2_sftp_rmdir_ex`
+
+libssh2_sftp_rmdir_ex Удалить каталог
 
 ### Аргументы
 
@@ -4801,8 +5218,6 @@ net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_fil
 ```c
 LIBSSH2_API int libssh2_sftp_rmdir_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len )
 ```
-
-libssh2_sftp_rmdir_ex Удалить каталог
 
 **Нативный результат:** `int`.
 
@@ -4822,6 +5237,8 @@ net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
 <a id="method-capi_b6a32bd3b0c4746a"></a>
 ## `libssh2_sftp_seek`
 
+libssh2_sftp_seek Установить pointer чтения/записи в произвольную позицию в файле.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4832,8 +5249,6 @@ net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
 ```c
 LIBSSH2_API void libssh2_sftp_seek ( LIBSSH2_SFTP_HANDLE * handle , size_t offset )
 ```
-
-libssh2_sftp_seek Установить pointer чтения/записи в произвольную позицию в файле.
 
 **Нативный результат:** `void`.
 
@@ -4853,6 +5268,8 @@ net\ssh\libssh2\sftp_seek(input_handle input_offset)
 <a id="method-capi_5d90aa1cc207e87c"></a>
 ## `libssh2_sftp_seek64`
 
+libssh2_sftp_seek64 Установить pointer чтения/записи в произвольную позицию в файле.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4863,8 +5280,6 @@ net\ssh\libssh2\sftp_seek(input_handle input_offset)
 ```c
 LIBSSH2_API void libssh2_sftp_seek64 ( LIBSSH2_SFTP_HANDLE * handle , libssh2_uint64_t offset )
 ```
-
-libssh2_sftp_seek64 Установить pointer чтения/записи в произвольную позицию в файле.
 
 **Нативный результат:** `void`.
 
@@ -4884,6 +5299,8 @@ net\ssh\libssh2\sftp_seek64(input_handle input_offset)
 <a id="method-capi_366f8f706ec4ad61"></a>
 ## `libssh2_sftp_shutdown`
 
+libssh2_sftp_shutdown Отключает подсистему SFTP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4895,8 +5312,6 @@ net\ssh\libssh2\sftp_seek64(input_handle input_offset)
 ```c
 LIBSSH2_API int libssh2_sftp_shutdown ( LIBSSH2_SFTP * sftp )
 ```
-
-libssh2_sftp_shutdown Отключает подсистему SFTP.
 
 **Нативный результат:** `int`.
 
@@ -4948,6 +5363,8 @@ int: matches observed = expected
 <a id="method-capi_5ba3b6e6b339c446"></a>
 ## `libssh2_sftp_stat_ex`
 
+libssh2_sftp_stat_ex Статус файла или символической ссылки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4963,8 +5380,6 @@ int: matches observed = expected
 ```c
 LIBSSH2_API int libssh2_sftp_stat_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , int stat_type , LIBSSH2_SFTP_ATTRIBUTES * attrs )
 ```
-
-libssh2_sftp_stat_ex Статус файла или символической ссылки
 
 **Нативный результат:** `int`.
 
@@ -4984,6 +5399,8 @@ net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_typ
 <a id="method-capi_84afa6da9808c7ce"></a>
 ## `libssh2_sftp_statvfs`
 
+libssh2_sftp_statvfs_ex Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка statvfs@openssh.com на сервере)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4998,8 +5415,6 @@ net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_typ
 ```c
 LIBSSH2_API int libssh2_sftp_statvfs ( LIBSSH2_SFTP * sftp , const char * path , size_t path_len , LIBSSH2_SFTP_STATVFS * st )
 ```
-
-libssh2_sftp_statvfs_ex Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка statvfs@openssh.com на сервере)
 
 **Нативный результат:** `int`.
 
@@ -5019,6 +5434,8 @@ net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
 <a id="method-capi_a3007cba8463940d"></a>
 ## `libssh2_sftp_symlink_ex`
 
+libssh2_sftp_symlink_ex Чтение или установка символической ссылки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5035,8 +5452,6 @@ net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
 ```c
 LIBSSH2_API int libssh2_sftp_symlink_ex ( LIBSSH2_SFTP * sftp , const char * path , unsigned int path_len , char * target , unsigned int target_len , int link_type )
 ```
-
-libssh2_sftp_symlink_ex Чтение или установка символической ссылки
 
 **Нативный результат:** `int`.
 
@@ -5056,6 +5471,8 @@ net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_targe
 <a id="method-capi_94d3e65703ee3026"></a>
 ## `libssh2_sftp_tell`
 
+libssh2_sftp_tell Возвращает текущее offset pointer чтения/записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5067,8 +5484,6 @@ net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_targe
 ```c
 LIBSSH2_API size_t libssh2_sftp_tell ( LIBSSH2_SFTP_HANDLE * handle )
 ```
-
-libssh2_sftp_tell Возвращает текущее offset pointer чтения/записи.
 
 **Нативный результат:** `size_t`.
 
@@ -5100,6 +5515,8 @@ int: matches observed = expected
 <a id="method-capi_b507f35658462b24"></a>
 ## `libssh2_sftp_tell64`
 
+libssh2_sftp_tell64 Возвращает текущее offset pointer чтения/записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5111,8 +5528,6 @@ int: matches observed = expected
 ```c
 LIBSSH2_API libssh2_uint64_t libssh2_sftp_tell64 ( LIBSSH2_SFTP_HANDLE * handle )
 ```
-
-libssh2_sftp_tell64 Возвращает текущее offset pointer чтения/записи.
 
 **Нативный результат:** `libssh2_uint64_t`.
 
@@ -5132,6 +5547,8 @@ net\ssh\libssh2\sftp_tell64(input_handle)
 <a id="method-capi_c5b364146b72541b"></a>
 ## `libssh2_sftp_unlink_ex`
 
+libssh2_sftp_unlink_ex Удалить файл с удаленного сервера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5145,8 +5562,6 @@ net\ssh\libssh2\sftp_tell64(input_handle)
 ```c
 LIBSSH2_API int libssh2_sftp_unlink_ex ( LIBSSH2_SFTP * sftp , const char * filename , unsigned int filename_len )
 ```
-
-libssh2_sftp_unlink_ex Удалить файл с удаленного сервера
 
 **Нативный результат:** `int`.
 
@@ -5166,6 +5581,8 @@ net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
 <a id="method-capi_f73e2d46aa018fb8"></a>
 ## `libssh2_sftp_write`
 
+libssh2_sftp_write Запись данных в file handle.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5179,8 +5596,6 @@ net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
 ```c
 LIBSSH2_API ssize_t libssh2_sftp_write ( LIBSSH2_SFTP_HANDLE * handle , const char * buffer , size_t count )
 ```
-
-libssh2_sftp_write Запись данных в file handle.
 
 **Нативный результат:** `ssize_t`.
 
@@ -5235,6 +5650,8 @@ net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_d
 <a id="method-capi_b2920da4f2ecf27d"></a>
 ## `libssh2_trace`
 
+примечание примечание примечание libssh2_trace() не имеет function в сборках, которые не построены с включенной отладкой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5247,8 +5664,6 @@ net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_d
 ```c
 LIBSSH2_API int libssh2_trace ( LIBSSH2_SESSION * session , int bitmask )
 ```
-
-примечание примечание примечание libssh2_trace() не имеет function в сборках, которые не построены с включенной отладкой
 
 **Нативный результат:** `int`.
 
@@ -5320,6 +5735,8 @@ net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
 <a id="method-capi_dcbe8b7dab6343f5"></a>
 ## `libssh2_userauth_authenticated`
 
+libssh2_userauth_authenticated
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5331,8 +5748,6 @@ net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
 ```c
 LIBSSH2_API int libssh2_userauth_authenticated ( LIBSSH2_SESSION * session )
 ```
-
-libssh2_userauth_authenticated
 
 **Результат:** 0, если еще не аутентифицирован 1, если аутентифицирован уже
 
@@ -5364,6 +5779,8 @@ int: matches observed = expected
 <a id="method-capi_2f63f6fe3c1e96a0"></a>
 ## `libssh2_userauth_banner`
 
+libssh2_userauth_banner
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5377,11 +5794,6 @@ int: matches observed = expected
 LIBSSH2_API int libssh2_userauth_banner ( LIBSSH2_SESSION * session , char * * banner )
 ```
 
-libssh2_userauth_banner
-
-Получить баннерное сообщение с сервера, если оно доступно.
-Если такое сообщение не отправлено сервером или попытка аутентификации не была предпринята, эта function возвращает LIBSSH2_ERROR_MISSING_AUTH_BANNER.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_userauth_banner`](../net.lm2#L31176):**
@@ -5389,6 +5801,14 @@ libssh2_userauth_banner
 ```lm2
 net\ssh\libssh2\userauth_banner(input_session input_banner)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получить баннерное сообщение с сервера, если оно доступно.
+Если такое сообщение не отправлено сервером или попытка аутентификации не была предпринята, эта function возвращает LIBSSH2_ERROR_MISSING_AUTH_BANNER.
+
+</details>
 
 **Реализация C:** [userauth.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-254)
 
@@ -5399,6 +5819,8 @@ net\ssh\libssh2\userauth_banner(input_session input_banner)
 
 <a id="method-capi_7f2103dcb411aac4"></a>
 ## `libssh2_userauth_hostbased_fromfile_ex`
+
+libssh2_userauth_hostbased_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
 
 ### Аргументы
 
@@ -5421,8 +5843,6 @@ net\ssh\libssh2\userauth_banner(input_session input_banner)
 LIBSSH2_API int libssh2_userauth_hostbased_fromfile_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * publickey , const char * privatekey , const char * passphrase , const char * hostname , unsigned int hostname_len , const char * local_username , unsigned int local_username_len )
 ```
 
-libssh2_userauth_hostbased_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_userauth_hostbased_fromfile_ex`](../net.lm2#L30915):**
@@ -5441,6 +5861,8 @@ net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username inpu
 <a id="method-capi_5c25bd71c5fa0b69"></a>
 ## `libssh2_userauth_keyboard_interactive_ex`
 
+response_callback снабжен заполненным array подсказок библиотеки, но клиент должен выделить и заполнить отдельные ответы. array ответов уже выделен. Данные ответов будут освобождены libssh2 после возврата callback, но до последующего вызова callback.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5456,15 +5878,18 @@ net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username inpu
 LIBSSH2_API int libssh2_userauth_keyboard_interactive_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , LIBSSH2_USERAUTH_KBDINT_RESPONSE_FUNC ( ( * response_callback ) ) )
 ```
 
-response_callback снабжен заполненным array подсказок библиотеки, но клиент должен выделить и заполнить отдельные ответы. array ответов уже выделен. Данные ответов будут освобождены libssh2 после возврата callback, но до последующего вызова callback.
+**Нативный результат:** `int`.
+
+**Форма вызова `libssh2_userauth_keyboard_interactive_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 libssh2_userauth_keyboard_interactive_ex
 
 Аутентификация с использованием аутентификации «запрос-ответ».
 
-**Нативный результат:** `int`.
-
-**Форма вызова `libssh2_userauth_keyboard_interactive_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+</details>
 
 **Реализация C:** [userauth.c:2374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2374)
 
@@ -5475,6 +5900,8 @@ libssh2_userauth_keyboard_interactive_ex
 
 <a id="method-capi_39c7acb5656ff490"></a>
 ## `libssh2_userauth_list`
+
+Пользовательская аутентификация API
 
 ### Аргументы
 
@@ -5489,12 +5916,6 @@ libssh2_userauth_keyboard_interactive_ex
 ```c
 LIBSSH2_API char * libssh2_userauth_list ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len )
 ```
-
-Пользовательская аутентификация API
-
-libssh2_userauth_list
-
-Список method аутентификации приведет к успешному входу в систему, если "none" разрешен для этого пользователя. Не является общей конфигурацией для любого сервера SSH, хотя имя пользователя должно быть NULL или string с нулевым завершением.
 
 **Нативный результат:** `char *`.
 
@@ -5524,6 +5945,15 @@ if(userauthlist) {
 net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+libssh2_userauth_list
+
+Список method аутентификации приведет к успешному входу в систему, если "none" разрешен для этого пользователя. Не является общей конфигурацией для любого сервера SSH, хотя имя пользователя должно быть NULL или string с нулевым завершением.
+
+</details>
+
 **Реализация C:** [userauth.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-238)
 
 Источник: [userauth.c:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L230) · [libssh2.h:708](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L708) · [libssh2.h:709](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L709) · [sftp.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/libssh2/example/sftp.c#L186)
@@ -5533,6 +5963,8 @@ net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
 
 <a id="method-capi_6d47999b1b28d253"></a>
 ## `libssh2_userauth_password_ex`
+
+libssh2_userauth_password_ex
 
 ### Аргументы
 
@@ -5551,13 +5983,16 @@ net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
 LIBSSH2_API int libssh2_userauth_password_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * password , unsigned int password_len , LIBSSH2_PASSWD_CHANGEREQ_FUNC ( ( * passwd_change_cb ) ) )
 ```
 
-libssh2_userauth_password_ex
-
-Старый простой вход
-
 **Нативный результат:** `int`.
 
 **Форма вызова `libssh2_userauth_password_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Старый простой вход
+
+</details>
 
 **Реализация C:** [userauth.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-548)
 
@@ -5568,6 +6003,8 @@ libssh2_userauth_password_ex
 
 <a id="method-capi_80c74a563918c3b1"></a>
 ## `libssh2_userauth_publickey`
+
+libssh2_userauth_publickey_ex Аутентификация с использованием внешней callback.
 
 ### Аргументы
 
@@ -5586,8 +6023,6 @@ libssh2_userauth_password_ex
 LIBSSH2_API int libssh2_userauth_publickey ( LIBSSH2_SESSION * session , const char * username , const unsigned char * pubkeydata , size_t pubkeydata_len , LIBSSH2_USERAUTH_PUBLICKEY_SIGN_FUNC ( ( * sign_callback ) ) , void * * abstract )
 ```
 
-libssh2_userauth_publickey_ex Аутентификация с использованием внешней callback.
-
 **Нативный результат:** `int`.
 
 **Форма вызова `libssh2_userauth_publickey`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
@@ -5601,6 +6036,8 @@ libssh2_userauth_publickey_ex Аутентификация с использов
 
 <a id="method-capi_4c6e8a25c016e258"></a>
 ## `libssh2_userauth_publickey_fromfile_ex`
+
+libssh2_userauth_publickey_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
 
 ### Аргументы
 
@@ -5619,8 +6056,6 @@ libssh2_userauth_publickey_ex Аутентификация с использов
 LIBSSH2_API int libssh2_userauth_publickey_fromfile_ex ( LIBSSH2_SESSION * session , const char * username , unsigned int username_len , const char * publickey , const char * privatekey , const char * passphrase )
 ```
 
-libssh2_userauth_publickey_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_userauth_publickey_fromfile_ex`](../net.lm2#L30886):**
@@ -5638,6 +6073,8 @@ net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username inpu
 
 <a id="method-capi_53d7382f4479ca49"></a>
 ## `libssh2_userauth_publickey_frommemory`
+
+libssh2_userauth_publickey_frommemory Аутентификация с использованием пары ключей из memory.
 
 ### Аргументы
 
@@ -5658,8 +6095,6 @@ net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username inpu
 LIBSSH2_API int libssh2_userauth_publickey_frommemory ( LIBSSH2_SESSION * session , const char * username , size_t username_len , const char * publickeyfiledata , size_t publickeyfiledata_len , const char * privatekeyfiledata , size_t privatekeyfiledata_len , const char * passphrase )
 ```
 
-libssh2_userauth_publickey_frommemory Аутентификация с использованием пары ключей из memory.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`libssh2_userauth_publickey_frommemory`](../net.lm2#L30850):**
@@ -5677,6 +6112,8 @@ net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input
 
 <a id="method-capi_440751f915e4f005"></a>
 ## `libssh2_userauth_publickey_sk`
+
+libssh2_userauth_publickey_sk
 
 ### Аргументы
 
@@ -5699,13 +6136,16 @@ net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input
 LIBSSH2_API int libssh2_userauth_publickey_sk ( LIBSSH2_SESSION * session , const char * username , size_t username_len , const unsigned char * pubkeydata , size_t pubkeydata_len , const char * privatekeydata , size_t privatekeydata_len , const char * passphrase , LIBSSH2_USERAUTH_SK_SIGN_FUNC ( ( * sign_callback ) ) , void * * abstract )
 ```
 
-libssh2_userauth_publickey_sk
-
-Аутентификация с использованием внешней callback
-
 **Нативный результат:** `int`.
 
 **Форма вызова `libssh2_userauth_publickey_sk`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Аутентификация с использованием внешней callback
+
+</details>
 
 **Реализация C:** [userauth.c:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2393)
 

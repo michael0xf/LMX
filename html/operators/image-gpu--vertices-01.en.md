@@ -49,6 +49,22 @@ Vertices:
   image\gpu\sdl\DrawGPUIndexedPrimitives(input_render_pass input_num_indices input_num_instances input_first_index input_vertex_offset input_first_instance)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must not call this function before binding a graphics pipeline.
+
+  Note that the `first_vertex` and `first_instance` parameters are NOT
+  compatible with built-in vertex/instance ID variables in shaders (for
+  example, SV_VertexID); GPU APIs and shader languages do not define these
+  built-in variables consistently, so if your shader depends on them, the
+  only way to keep behavior consistent and portable is to always pass 0 for
+  the correlating parameter in the draw calls.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2323)
 
   Source: [SDL_gpu.h:3549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3549) · [SDL_gpu.h:3572](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3572)
@@ -66,6 +82,17 @@ Vertices:
   ```lm2
   image\gpu\sdl\DrawGPUIndexedPrimitivesIndirect(input_render_pass input_buffer input_offset input_draw_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The buffer must consist of tightly-packed draw parameter sets that each
+  match the layout of SDL_GPUIndexedIndirectDrawCommand. You must not call
+  this function before binding a graphics pipeline.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2405)
 
@@ -85,6 +112,22 @@ Vertices:
   image\gpu\sdl\DrawGPUPrimitives(input_render_pass input_num_vertices input_num_instances input_first_vertex input_first_instance)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must not call this function before binding a graphics pipeline.
+
+  Note that the `first_vertex` and `first_instance` parameters are NOT
+  compatible with built-in vertex/instance ID variables in shaders (for
+  example, SV_VertexID); GPU APIs and shader languages do not define these
+  built-in variables consistently, so if your shader depends on them, the
+  only way to keep behavior consistent and portable is to always pass 0 for
+  the correlating parameter in the draw calls.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2351)
 
   Source: [SDL_gpu.h:3580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3580) · [SDL_gpu.h:3600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3600)
@@ -102,6 +145,17 @@ Vertices:
   ```lm2
   image\gpu\sdl\DrawGPUPrimitivesIndirect(input_render_pass input_buffer input_offset input_draw_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The buffer must consist of tightly-packed draw parameter sets that each
+  match the layout of SDL_GPUIndirectDrawCommand. You must not call this
+  function before binding a graphics pipeline.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2377)
 

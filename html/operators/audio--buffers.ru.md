@@ -731,6 +731,35 @@
   audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function используется серверными модулями для определения buffer подходящего размера для использования с устройством в зависимости от значений `periodSizeInFrames` и `periodSizeInMilliseconds` в object `pDescriptor`. Поскольку расчет размера buffer на основе времени зависит от частоты дискретизации, также требуется наиболее точное предположение о собственной частоте дискретизации устройства, и именно здесь появляется `nativeSampleRate`. Кроме того, профиль производительности также необходим для случаев, когда и размер периода в frame, и миллисекунды равны нулю.
+
+  parameter
+  ---------- pDescriptor (in)
+  A pointer на descriptor устройства, member которого `periodSizeInFrames` и `periodSizeInMilliseconds` будут использоваться для расчета размера buffer.
+
+  nativeSampleRate (in)
+   Собственная частота дискретизации устройства. Это используется только тогда, когда member `periodSizeInFrames` `pDescriptor` равен нулю. В этом случае вместо этого будет использоваться `periodSizeInMilliseconds`, и в этом случае частота дискретизации потребуется для преобразования в размер в frame.
+
+  performanceProfile (in)
+  Когда оба элемента `periodSizeInFrames` и `periodSizeInMilliseconds` `pDescriptor` равны нулю, miniaudio возвращается к размеру buffer в зависимости от профиля производительности. Профиль, используемый для этого расчета, определяется этим parameter.
+
+  return value
+  ------------ Рассчитанный размер buffer в frame.
+
+  Безопасность thread
+  ------------- Это безопасно, если ничего одновременно не изменяет `pDescriptor`. Однако эту function следует вызывать только из процедуры инициализации внутреннего устройства, и поэтому она не должна вызывать проблем с многопоточностью.
+
+  Безопасность callback
+  --------------- Это безопасно вызывать в callback данных, но нет причин когда-либо делать это.
+
+  Примечания
+  ------- Если `nativeSampleRate` равен нулю, эта function вернется к `pDescriptor->sampleRate`. Если оно также равно нулю, вместо него будет использоваться `MA_DEFAULT_SAMPLE_RATE`.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:44725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44725)
 
   Источник: [miniaudio.h:9604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9604) · [miniaudio.h:9654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9654)

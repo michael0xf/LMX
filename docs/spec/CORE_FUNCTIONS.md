@@ -377,23 +377,14 @@ The common depth transport accepts a signed integer and preserves absence. A cus
 
 The binary infix header is left/depth/right; separate unary prefix and suffix templates have depth/right and left/depth. Each side is one argument, and depth is a separate parameter. The bilateral template is checked first and PRIORITY remains explicit. A binary operation does not acquire a prefix form or an arbitrary right tail. Operations with C counterparts preserve exactly their relative precedence and associativity; additional operations extend that ordering. Omitted depth remains absent; explicit zero means maximum only under the standard Array contract. Whole [op] keeps its default without a modifier. RAW/PLACE/TYPE/DATA roles retain their declared consumption; []@ is a raw void-pointer Array and lmx is the distinct lmx-link type referencing an existing graph Structure. @link produces an ordinary pointer with the same target Structure address, not a pointer to the link record.
 
-The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis at compilation or interpretation resolves a square structure that the one main parser has read; TYPE prefixes are analysed by the builder pass `sys\fromLmx`. This is an integration specification, not a claim of production parser implementation.
+The [bracket contract](BRACKET_SUBPARSER.en.md) describes how semantic analysis at compilation or interpretation resolves a square structure that the one main parser has read; TYPE prefixes are analysed by the builder pass `sys\fromLmx`.
 
-## Integration and acceptance
+## Publication and related implementations
 
-Shared publication preserves call/operand representations of an explicitly selected method. Same-named structures require explicit indexed selection; actuals do not select an overload or an alternative reading. Adaptive value entry
-captures once; a factory that exists but is not connected to public `some(x)`,
-`type(x)` or `element(x)` does not satisfy the contract. Pattern source adapters
-preserve whole units and profile-specific encoding/coordinate rules. Range and
-numeric profiles retain domain-specific order, exact division, advancement and
-overflow behavior. Host/reference tests and source checks remain separate from
-actual LMX execution.
+Call and operand forms refer to the same explicitly selected method. Same-named structures are selected by index or qualification. Pattern adapters preserve whole source units and the encoding and coordinate rules of their profile. Numeric and range methods preserve their declared order, exact division, advancement, and overflow behavior.
 
-1. Preserve the existing complete graph, DATA ownership, declaration-argument behavior and ordinary interpreter/native dispatch. Do not introduce a second callable representation.
-2. Bind the narrow interfaces listed in the kernel requirements to existing kernel algorithms. An algorithm body is not replaced by a new opaque primitive with the same name.
-3. Include all catalog exports, operand metadata/priorities and named failures. Keep `replaceRange`, `splice` and text `replace` distinct; retain the exact existing `Name :: DATA` operand contract.
-4. Run the package acceptance cases and the comparison-specific cases on interpreter/native paths. A source-consistency check is not a runtime PASS.
+The adapter implementations use the ordinary graph, DATA ownership, argument preparation, and interpreter/native dispatch. Their kernel interfaces are described in the [adapter requirements](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md). The catalogue preserves public names, operand priorities, and declared failures; `replaceRange`, `splice`, and text `replace` have distinct contracts.
 
-Regeneration: `python3 patterns/LMX_Fn_Receivers/tools/rebuild_catalog.py`, then `python3 patterns/LMX_Fn_Receivers/tools/rebuild_core_inventory.py`. The kernel exports, inventory and examples must use the same public names.
+Package checks are described in the [acceptance cases](patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md). Catalogue maintenance uses `python3 patterns/LMX_Fn_Receivers/tools/rebuild_catalog.py`, followed by `python3 patterns/LMX_Fn_Receivers/tools/rebuild_core_inventory.py`, so exports, this inventory, and examples share the same names.
 
 [Расширенная подборка: 28 коротких примеров с `->`](ARROW_EXAMPLES.md) показывает нульарные профили, массивы, ссылки, входные callable и callable-результаты, а также границы групп.

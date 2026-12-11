@@ -63,6 +63,18 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdAllocateDpbImage
+
+  Functional description:
+  function to allocate memory for a image. This function does not
+  really allocate any memory but reserves one of the buffer
+  positions for decoding of current picture
+
+  </details>
+
   **C implementation:** [h264bsd_dpb.c:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-878)
 
   Source: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L863) · [h264bsd_dpb.h:120](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
@@ -85,6 +97,26 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdCheckFrameNum
+
+  Functional description:
+  Peek value of frame_num from the slice header. Function does not
+  modify current stream positions but copies the stream data
+  structure to tmp structure which is used while accessing stream
+  data.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+  maxFrameNum
+
+  Outputs:
+  frameNum        value is stored here
+
+  </details>
 
   **C implementation:** [h264bsd_slice_header.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-791)
 
@@ -111,6 +143,30 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdCheckGapsInFrameNum
+
+  Functional description:
+  Function to check gaps in frame_num and generate non-existing
+  (short term) reference pictures if necessary. This function should
+  be called only for non-IDR pictures.
+
+  Inputs:
+  dpb         pointer to dpb data structure
+  frameNum    frame number of the current picture
+  isRefPic    flag to indicate if current picture is a reference or
+  non-reference picture
+  gapsAllowed Flag which indicates active SPS stance on whether
+  to allow gaps
+
+  Outputs:
+  dpb         'buffer' possibly modified by inserting non-existing
+  pictures with sliding window marking process
+
+  </details>
+
   **C implementation:** [h264bsd_dpb.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1245)
 
   Source: [h264bsd_dpb.c:1216](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1216) · [h264bsd_dpb.h:140](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L140)
@@ -134,6 +190,19 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdCheckValidParamSets
+
+  Functional description:
+  Check if any valid parameter set combinations (SPS/PPS) exists.
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-864)
 
   Source: [h264bsd_decoder.c:847](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L847) · [h264bsd_decoder.h:82](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L82)
@@ -155,6 +224,29 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdConvertToBGRA
+
+  Functional description:
+  Convert decoded image data BGRA format.
+  BGRA is the color format most commonly used by Windows.
+  BGRA format uses u32 pixels where the MSB is alpha.
+  Note* While this function is available, it is not heavily optimized.
+  If possible, you should use decoded image data directly.
+  This function should only be used when there is no other way to get BGRA data.
+
+  Inputs:
+  width       width of the image in pixels
+  height      height of the image in pixels
+  data        pointer to decoded image data
+
+  Outputs:
+  pOutput     pointer to the buffer where the BGRA data will be written
+
+  </details>
 
   **C implementation:** [h264bsd_decoder.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1244)
 
@@ -178,6 +270,29 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdConvertToRGBA
+
+  Functional description:
+  Convert decoded image data RGBA format.
+  RGBA is the color format most commonly used by OpenGL.
+  RGBA format uses u32 pixels where the MSB is alpha.
+  Note* While this function is available, it is not heavily optimized.
+  If possible, you should use decoded image data directly.
+  This function should only be used when there is no other way to get RGBA data.
+
+  Inputs:
+  width       width of the image in pixels
+  height      height of the image in pixels
+  data        pointer to decoded image data
+
+  Outputs:
+  pOutput     pointer to the buffer where the RGBA data will be written
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1163)
 
   Source: [h264bsd_decoder.c:1138](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1138) · [h264bsd_decoder.h:91](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L91)
@@ -200,6 +315,28 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdConvertToYCbCrA
+
+  Functional description:
+  Convert decoded image data YCbCrA format.
+  YCbCrA is a 4:4:4 format that uses u32 pixels where the MSB is alpha.
+  Note* While this function is available, it is not heavily optimized.
+  If possible, you should use decoded image data directly.
+  This function should only be used when there is no other way to get YCbCrA data.
+
+  Inputs:
+  width       width of the image in pixels
+  height      height of the image in pixels
+  data        pointer to decoded image data
+
+  Outputs:
+  pOutput     pointer to the buffer where the YCbCrA data will be written
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1324)
 
   Source: [h264bsd_decoder.c:1300](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1300) · [h264bsd_decoder.h:93](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L93)
@@ -221,6 +358,27 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: hh264bsdCroppingParams
+
+  Functional description:
+  Get cropping parameters of the active SPS
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  Outputs:
+  croppingFlag    flag indicating if cropping params present is
+  stored here
+  leftOffset      cropping left offset in pixels is stored here
+  width           width of the image after cropping is stored here
+  topOffset       cropping top offset in pixels is stored here
+  height          height of the image after cropping is stored here
+
+  </details>
 
   **C implementation:** [h264bsd_decoder.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-970)
 
@@ -250,6 +408,35 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdDecode
+
+  Functional description:
+  Decode a NAL unit. This function calls other modules to perform
+  tasks like
+  extract and decode NAL unit from the byte stream
+  decode parameter sets
+  decode slice header and slice data
+  conceal errors in the picture
+  perform deblocking filtering
+
+  This function contains top level control logic of the decoder.
+
+  Inputs:
+  pStorage        pointer to storage data structure
+  byteStrm        pointer to stream buffer given by application
+  len             length of the buffer in bytes
+  picId           identifier for a picture, assigned by the
+  application
+
+  Outputs:
+  readBytes       number of bytes read from the stream is stored
+  here
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-152)
 
   Source: [h264bsd_decoder.c:115](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L115) · [h264bsd_decoder.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L65)
@@ -272,6 +459,27 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.3  Function: h264bsdDecodeExpGolombMapped
+
+  Functional description:
+  Decode mapped Exp-Golomb code. Code num is determined by
+  h264bsdDecodeExpGolombUnsigned and then mapped to codedBlockPattern
+  either for intra or inter macroblock. The mapping is implemented by
+  look-up tables defined in the beginning of the file.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+  isIntra         flag to indicate if intra or inter mapping is to
+  be used
+
+  Outputs:
+  value           decoded code word is stored here
+
+  </details>
 
   **C implementation:** [h264bsd_vlc.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-302)
 
@@ -296,6 +504,32 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.2  Function: h264bsdDecodeExpGolombSigned
+
+  Functional description:
+  Decode signed Exp-Golomb code. Code num is determined by
+  h264bsdDecodeExpGolombUnsigned and then mapped to signed
+  representation as
+
+  symbol = (-1)^(codeNum+1) * (codeNum+1)/2
+
+  Signed symbols shall be in the range [-2^31, 2^31 - 1]. Symbol
+  -2^31 is obtained when codeNum is 2^32, which cannot be expressed
+  by unsigned 32-bit value. This is signaled as a special case from
+  the h264bsdDecodeExpGolombUnsigned by setting codeNum to
+  BIG_CODE_NUM and returning HANTRO_NOK status.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+
+  Outputs:
+  value           decoded code word is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_vlc.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-232)
 
   Source: [h264bsd_vlc.c:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L203) · [h264bsd_vlc.h:55](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L55)
@@ -318,6 +552,35 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.4  Function: h264bsdDecodeExpGolombTruncated
+
+  Functional description:
+  Decode truncated Exp-Golomb code. greaterThanOne flag indicates
+  the range of the symbol to be decoded as follows:
+  FALSE   ->  [0,1]
+  TRUE    ->  [0,2^32-1]
+
+  If flag is false the decoding is performed by reading one bit
+  from the stream with h264bsdGetBits and mapping this to decoded
+  symbol as
+  symbol = bit ? 0 : 1
+
+  Otherwise, i.e. when flag is TRUE, code num is determined by
+  h264bsdDecodeExpGolombUnsigned and this is used as the decoded
+  symbol.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+  greaterThanOne  flag to indicate if range is wider than [0,1]
+
+  Outputs:
+  value           decoded code word is stored here
+
+  </details>
 
   **C implementation:** [h264bsd_vlc.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-365)
 
@@ -343,6 +606,36 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.1  Function: h264bsdDecodeExpGolombUnsigned
+
+  Functional description:
+  Decode unsigned Exp-Golomb code. This is the same as codeNum used
+  in other Exp-Golomb code mappings. Code num (i.e. the decoded
+  symbol) is determined as
+
+  codeNum = 2^leadingZeros - 1 + GetBits(leadingZeros)
+
+  Normal decoded symbols are in the range [0, 2^32 - 2]. Symbol
+  2^32-1 is indicated by BIG_CODE_NUM with return value HANTRO_OK
+  while symbol 2^32  is indicated by BIG_CODE_NUM with return value
+  HANTRO_NOK.  These two symbols are special cases with code length
+  of 65, i.e.  32 '0' bits, a '1' bit, and either 0 or 1 represented
+  by 32 bits.
+
+  Symbol 2^32 is out of unsigned 32-bit range but is needed for
+  DecodeExpGolombSigned to express value -2^31.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+
+  Outputs:
+  codeNum         decoded code word is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_vlc.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-105)
 
   Source: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L71) · [h264bsd_vlc.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L53)
@@ -365,6 +658,30 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdDecodeMacroblock
+
+  Functional description:
+  Decode one macroblock and write into output image.
+
+  Inputs:
+  pMb           pointer to macroblock specific information
+  mbLayer       pointer to current macroblock data from stream
+  currImage     pointer to output image
+  dpb           pointer to decoded picture buffer
+  qpY           pointer to slice QP
+  mbNum         current macroblock number
+  constrainedIntraPred  flag specifying if neighbouring inter
+  macroblocks are used in intra prediction
+
+  Outputs:
+  pMb           structure is updated with current macroblock
+  currImage     decoded macroblock is written into output image
+
+  </details>
 
   **C implementation:** [h264bsd_macroblock_layer.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-965)
 
@@ -389,6 +706,25 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdDecodeMacroblockLayer
+
+  Functional description:
+  Parse macroblock specific information from bit stream.
+
+  Inputs:
+  pStrmData         pointer to stream data structure
+  pMb               pointer to macroblock storage structure
+  sliceType         type of the current slice
+  numRefIdxActive   maximum reference index
+
+  Outputs:
+  pMbLayer          stores the macroblock data parsed from stream
+
+  </details>
+
   **C implementation:** [h264bsd_macroblock_layer.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-134)
 
   Source: [h264bsd_macroblock_layer.c:112](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L112) · [h264bsd_macroblock_layer.h:191](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L191)
@@ -412,6 +748,22 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdDecodeNalUnit
+
+  Functional description:
+  Decode NAL unit header information
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+
+  Outputs:
+  pNalUnit        NAL unit header information is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_nal_unit.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=en#line-69)
 
   Source: [h264bsd_nal_unit.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_nal_unit.c#L50) · [h264bsd_nal_unit.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_nal_unit.h#L74)
@@ -433,6 +785,34 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdDecodePicOrderCnt
+
+  Functional description:
+  Compute picture order count for a picture. Function implements
+  computation of all POC types (0, 1 and 2), type is obtained from
+  sps. See standard for description of the POC types and how POC is
+  computed for each type.
+
+  Function returns the minimum of top field and bottom field pic
+  order counts.
+
+  Inputs:
+  poc         pointer to previous results
+  sps         pointer to sequence parameter set
+  slicHeader  pointer to current slice header, frame number and
+  other params needed for POC computation
+  pNalUnit    pointer to current NAL unit structrue, function needs
+  to know if this is an IDR picture and also if this is
+  a reference picture
+
+  Outputs:
+  poc         results stored here for computation of next POC
+
+  </details>
 
   **C implementation:** [h264bsd_pic_order_cnt.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=en#line-80)
 
@@ -457,6 +837,32 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdDecodePicParamSet
+
+  Functional description:
+  Decode picture parameter set information from the stream.
+
+  Function allocates memory for
+  - run lengths if slice group map type is 0
+  - top-left and bottom-right arrays if map type is 2
+  - for slice group ids if map type is 6
+
+  Validity of some of the slice group mapping information depends
+  on the image dimensions which are not known here. Therefore the
+  validity has to be checked afterwards, currently in the parameter
+  set activation phase.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+
+  Outputs:
+  pPicParamSet    decoded information is stored here
+
+  </details>
 
   **C implementation:** [h264bsd_pic_param_set.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=en#line-90)
 
@@ -484,6 +890,25 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: DecodeResidualBlockCavlc
+
+  Functional description:
+  Function to decode one CAVLC coded block. This corresponds to
+  syntax elements residual_block_cavlc() in the standard.
+
+  Inputs:
+  pStrmData             pointer to stream data structure
+  nc                    nC value
+  maxNumCoeff           maximum number of residual coefficients
+
+  Outputs:
+  coeffLevel            stores decoded coefficient levels
+
+  </details>
+
   **C implementation:** [h264bsd_cavlc.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=en#line-749)
 
   Source: [h264bsd_cavlc.c:724](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_cavlc.c#L724) · [h264bsd_cavlc.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_cavlc.h#L52)
@@ -501,6 +926,22 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdDecodeSeiMessage
+
+  Functional description:
+  <++>
+  Inputs:
+  <++>
+  Outputs:
+  <++>
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_sei.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=en#line-179)
 
@@ -526,6 +967,26 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdDecodeSeqParamSet
+
+  Functional description:
+  Decode sequence parameter set information from the stream.
+
+  Function allocates memory for offsetForRefFrame array if
+  picture order count type is 1 and numRefFramesInPicOrderCntCycle
+  is greater than zero.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+
+  Outputs:
+  pSeqParamSet    decoded information is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_seq_param_set.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-84)
 
   Source: [h264bsd_seq_param_set.c:60](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.c#L60) · [h264bsd_seq_param_set.h:81](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.h#L81)
@@ -549,6 +1010,33 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.1  Function name: h264bsdDecodeSliceData
+
+  Functional description:
+  Decode one slice. Function decodes stream data, i.e. macroblocks
+  and possible skip_run fields. h264bsdDecodeMacroblock function is
+  called to handle all other macroblock related processing.
+  Macroblock to slice group mapping is considered when next
+  macroblock to process is determined (h264bsdNextMbAddress function)
+  map
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+  pStorage        pointer to storage structure
+  currImage       pointer to current processed picture, needed for
+  intra prediction of the macroblocks
+  pSliceHeader    pointer to slice header of the current slice
+
+  Outputs:
+  currImage       processed macroblocks are written to current image
+  pStorage        mbStorage structure of each processed macroblock
+  is updated here
+
+  </details>
+
   **C implementation:** [h264bsd_slice_data.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-86)
 
   Source: [h264bsd_slice_data.c:56](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.c#L56) · [h264bsd_slice_data.h:54](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.h#L54)
@@ -570,6 +1058,28 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdDecodeSliceGroupMap
+
+  Functional description:
+  Function to decode macroblock to slice group map. Construction
+  of different slice group map types is handled by separate
+  functions defined above. See standard for details how slice group
+  maps are computed.
+
+  Inputs:
+  pps                     active picture parameter set
+  sliceGroupChangeCycle   slice_group_change_cycle
+  picWidth                picture width in macroblocks
+  picHeight               picture height in macroblocks
+
+  Outputs:
+  map                     slice group map is stored here
+
+  </details>
 
   **C implementation:** [h264bsd_slice_group_map.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=en#line-504)
 
@@ -594,6 +1104,25 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdDecodeSliceHeader
+
+  Functional description:
+  Decode slice header data from the stream.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+  pSeqParamSet    pointer to active sequence parameter set
+  pPicParamSet    pointer to active picture parameter set
+  pNalUnit        pointer to current NAL unit structure
+
+  Outputs:
+  pSliceHeader    decoded data is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_slice_header.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-96)
 
   Source: [h264bsd_slice_header.c:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L74) · [h264bsd_slice_header.h:135](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L135)
@@ -617,6 +1146,22 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdDecodeVuiParameters
+
+  Functional description:
+  Decode VUI parameters from the stream. See standard for details.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+
+  Outputs:
+  pVuiParameters  decoded information is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_vui.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=en#line-82)
 
   Source: [h264bsd_vui.c:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vui.c#L63) · [h264bsd_vui.h:127](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vui.h#L127)
@@ -639,6 +1184,16 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdDpbOutputPicture
+
+  Functional description:
+  Function to get next display order picture from the output buffer.
+
+  </details>
 
   **C implementation:** [h264bsd_dpb.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1473)
 
@@ -674,6 +1229,21 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdFlushBuffer(input_pStorage)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdFlushBuffer
+
+  Functional description:
+  Flush the decoded picture buffer, see dpb.c for details
+
+  Inputs:
+  pStorage    pointer to storage data structure
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-834)
 
   Source: [h264bsd_decoder.c:822](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L822) · [h264bsd_decoder.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L84)
@@ -696,6 +1266,22 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdFree(input_pStorage)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdFree
+
+  Functional description:
+  Free storage for a decoder
+
+  Inputs:
+  pStorage            pointer to storage structure
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1133)
 
   Source: [h264bsd_decoder.c:1115](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1115) · [h264bsd_decoder.h:89](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L89)
@@ -717,6 +1303,23 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdInit
+
+  Functional description:
+  Initialize the decoder.
+
+  Inputs:
+  noOutputReordering  flag to indicate the decoder that it does not
+  have to perform reordering of display images.
+
+  Outputs:
+  pStorage            pointer to initialized storage structure
+
+  </details>
 
   **C implementation:** [h264bsd_decoder.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-90)
 
@@ -741,6 +1344,30 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdIsEndOfPicture
+
+  Functional description:
+  Determine if the decoder is in the end of a picture. This
+  information is needed to determine when deblocking filtering
+  and reference picture marking processes should be performed.
+
+  If the decoder is processing primary slices the return value
+  is determined by checking the value of numDecodedMbs in the
+  storage. On the other hand, if the decoder is processing
+  redundant slices the numDecodedMbs may not contain valid
+  informationa and each macroblock has to be checked separately.
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_storage.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-528)
 
   Source: [h264bsd_storage.c:501](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L501) · [h264bsd_storage.h:161](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L161)
@@ -764,6 +1391,26 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdIsStartOfPicture
+
+  Functional description:
+  Determine if the decoder is in the start of a picture. This
+  information is needed to decide if h264bsdActivateParamSets and
+  h264bsdCheckGapsInFrameNum functions should be called. Function
+  considers that new picture is starting if no slice headers
+  have been successfully decoded for the current access unit.
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_storage.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-486)
 
   Source: [h264bsd_storage.c:463](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L463) · [h264bsd_storage.h:160](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L160)
@@ -781,6 +1428,25 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdMatrixCoefficients
+
+  Functional description:
+  Get value of matrix_coefficients received in the VUI data
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  Outputs:
+  value of matrix_coefficients if received
+  2   otherwise (this is the default value)
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_decoder.c:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-928)
 
@@ -805,6 +1471,25 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNextOutputPicture
+
+  Functional description:
+  Get next output picture in display order.
+
+  Inputs:
+  pStorage    pointer to storage data structure
+
+  Outputs:
+  picId       identifier of the picture will be stored here
+  isIdrPic    IDR flag of the picture will be stored here
+  numErrMbs   number of concealed macroblocks in the picture
+  will be stored here
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-599)
 
   Source: [h264bsd_decoder.c:577](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L577) · [h264bsd_decoder.h:69](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L69)
@@ -827,6 +1512,26 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNextOutputPictureRGBA
+
+  Functional description:
+  Get next output picture in display order, converted to BGRA.
+  BGRA is the color format most commonly used by Windows.
+
+  Inputs:
+  pStorage    pointer to storage data structure
+
+  Outputs:
+  picId       identifier of the picture will be stored here
+  isIdrPic    IDR flag of the picture will be stored here
+  numErrMbs   number of concealed macroblocks in the picture
+  will be stored here
+
+  </details>
 
   **C implementation:** [h264bsd_decoder.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-690)
 
@@ -851,6 +1556,26 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNextOutputPictureRGBA
+
+  Functional description:
+  Get next output picture in display order, converted to RGBA.
+  RGBA is the color format most commonly used by OpenGL.
+
+  Inputs:
+  pStorage    pointer to storage data structure
+
+  Outputs:
+  picId       identifier of the picture will be stored here
+  isIdrPic    IDR flag of the picture will be stored here
+  numErrMbs   number of concealed macroblocks in the picture
+  will be stored here
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-648)
 
   Source: [h264bsd_decoder.c:626](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L626) · [h264bsd_decoder.h:70](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L70)
@@ -874,6 +1599,26 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNextOutputPictureYCbCrA
+
+  Functional description:
+  Get next output picture in display order, converted to YCbCrA.
+  YCbCrA is a 4:4:4 format that uses u32 pixels where the MSB is alpha.
+
+  Inputs:
+  pStorage    pointer to storage data structure
+
+  Outputs:
+  picId       identifier of the picture will be stored here
+  isIdrPic    IDR flag of the picture will be stored here
+  numErrMbs   number of concealed macroblocks in the picture
+  will be stored here
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-732)
 
   Source: [h264bsd_decoder.c:710](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L710) · [h264bsd_decoder.h:72](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L72)
@@ -896,6 +1641,22 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdPicHeight(input_pStorage)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdPicHeight
+
+  Functional description:
+  Get height of the picture in macroblocks
+
+  Inputs:
+  pStorage    pointer to storage data structure
+
+  Outputs:
+  none
+
+  </details>
 
   **C implementation:** [h264bsd_decoder.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-806)
 
@@ -935,6 +1696,22 @@ A container is first split into streams and packets; a decoder then receives com
 
   Calling `run` yields a `u32` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdPicWidth
+
+  Functional description:
+  Get width of the picture in macroblocks
+
+  Inputs:
+  pStorage    pointer to storage data structure
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-771)
 
   Source: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L752) · [h264bsd_decoder.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L74)
@@ -953,6 +1730,24 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdProfile(input_pStorage)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdProfile
+
+  Functional description:
+  Get profile information from active SPS
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  Outputs:
+  profile   current profile
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1084)
 
   Source: [h264bsd_decoder.c:1070](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1070) · [h264bsd_decoder.h:86](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L86)
@@ -970,6 +1765,25 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdSampleAspectRatio
+
+  Functional description:
+  Get aspect ratio received in the VUI data
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  Outputs:
+  sarWidth    sample aspect ratio height
+  sarHeight   sample aspect ratio width
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_decoder.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1019)
 
@@ -992,6 +1806,23 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.5  Function: h264bsdSetCurrImageMbPointers
+
+  Functional description:
+  Set luma and chroma pointers in image_t for current MB
+
+  Inputs:
+  image       Current image
+  mbNum       number of current MB
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_util.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-265)
 
   Source: [h264bsd_util.c:248](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L248) · [h264bsd_util.h:176](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L176)
@@ -1013,6 +1844,20 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdShutdown(input_pStorage)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdShutdown
+
+  Functional description:
+  Shutdown a decoder instance. Function frees all the memories
+  allocated for the decoder instance.
+
+  Inputs:
+  pStorage    pointer to storage data structure
+
+  </details>
 
   **C implementation:** [h264bsd_decoder.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-534)
 
@@ -1037,6 +1882,19 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdVideoRange(input_pStorage)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdVideoRange
+
+  Functional description:
+  Get value of video_full_range_flag received in the VUI data.
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  </details>
+
   **C implementation:** [h264bsd_decoder.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-893)
 
   Source: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L877) · [h264bsd_decoder.h:76](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L76)
@@ -1059,6 +1917,24 @@ A container is first split into streams and packets; a decoder then receives com
   video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdWriteMacroblock
+
+  Functional description:
+  Write one macroblock into the image. Both luma and chroma
+  components will be written at the same time.
+
+  Inputs:
+  data    pointer to macroblock data to be written, 256 values for
+  luma followed by 64 values for both chroma components
+
+  Outputs:
+  image   pointer to the image where the macroblock will be written
+
+  </details>
+
   **C implementation:** [h264bsd_image.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-81)
 
   Source: [h264bsd_image.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.c#L61) · [h264bsd_image.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.h#L61)
@@ -1080,6 +1956,29 @@ A container is first split into streams and packets; a decoder then receives com
   ```lm2
   video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdWriteOutputBlocks
+
+  Functional description:
+  Write one macroblock into the image. Prediction for the macroblock
+  and the residual are given separately and will be combined while
+  writing the data to the image
+
+  Inputs:
+  data        pointer to macroblock prediction data, 256 values for
+  luma followed by 64 values for both chroma components
+  mbNum       number of the macroblock
+  residual    pointer to residual data, 16 16-element arrays for luma
+  followed by 4 16-element arrays for both chroma
+  components
+
+  Outputs:
+  image       pointer to the image where the data will be written
+
+  </details>
 
   **C implementation:** [h264bsd_image.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-172)
 
@@ -1401,13 +2300,24 @@ A container is first split into streams and packets; a decoder then receives com
 
 - [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464)
 
-  Seek to the specified time, clamped between 0 -- duration. This can only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If seek_exact is TRUE this will seek to the exact time, otherwise it will seek to the last intra frame just before the desired time. Exact seeking can be slow, because all frames up to the seeked one have to be decoded on top of the previous intra frame. If seeking succeeds, this function will call the video_decode_callback exactly once with the target frame. If audio is enabled, it will also call the audio_decode_callback any number of times, until the audio_lead_time is satisfied. Returns TRUE if seeking succeeded or FALSE if no frame could be found.
+  Seek to the specified time, clamped between 0 -- duration. This can only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If seek_exact is TRUE this will seek to the exact time, otherwise it will seek to the last intra frame just before the desired time.
 
   **Call shape [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464):**
 
   ```lm2
   video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Seek to the specified time, clamped between 0 -- duration. This can only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If seek_exact is TRUE this will seek to the exact time, otherwise it will seek to the last intra frame just before the desired time.
+
+  Exact seeking can be slow, because all frames up to the seeked one have to be decoded on top of the previous intra frame. If seeking succeeds, this function will call the video_decode_callback exactly once with the target frame. If audio is enabled, it will also call the audio_decode_callback any number of times, until the audio_lead_time is satisfied.
+
+  Returns TRUE if seeking succeeded or FALSE if no frame could be found.
+
+  </details>
 
   **Implementation in header:** [pl_mpeg.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1330)
 
@@ -1543,6 +2453,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Output buffer is in the scratch RAM
+
+  </details>
+
   **Implementation in header:** [minih264e.h:11464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11464)
 
   Source: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291)
@@ -1578,6 +2495,32 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: ExtractNalUnit
+
+  Functional description:
+  Extracts one NAL unit from the byte stream buffer. Removes
+  emulation prevention bytes if present. The original stream buffer
+  is used directly and is therefore modified if emulation prevention
+  bytes are present in the stream.
+
+  Stream buffer is assumed to contain either exactly one NAL unit
+  and nothing else, or one or more NAL units embedded in byte
+  stream format described in the Annex B of the standard. Function
+  detects which one is used based on the first bytes in the buffer.
+
+  Inputs:
+  pByteStream     pointer to byte stream buffer
+  len             length of the stream buffer (in bytes)
+
+  Outputs:
+  pStrmData       stream information is stored here
+  readBytes       number of bytes "consumed" from the stream buffer
+
+  </details>
+
   **C implementation:** [h264bsd_byte_stream.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=en#line-81)
 
   Source: [h264bsd_byte_stream.c:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_byte_stream.c#L52) · [h264bsd_byte_stream.h:51](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_byte_stream.h#L51)
@@ -1600,6 +2543,23 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   ```lm2
   video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdFlushBits
+
+  Functional description:
+  Remove bits from the stream buffer
+
+  Input:
+  pStrmData       pointer to stream data structure
+  numBits         number of bits to remove
+
+  Output:
+  none
+
+  </details>
 
   **C implementation:** [h264bsd_stream.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-189)
 
@@ -1624,6 +2584,23 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdGetBits
+
+  Functional description:
+  Read and remove bits from the stream buffer.
+
+  Input:
+  pStrmData   pointer to stream data structure
+  numBits     number of bits to read
+
+  Output:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_stream.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-73)
 
   Source: [h264bsd_stream.c:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L53) · [h264bsd_stream.h:59](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L59)
@@ -1647,6 +2624,22 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   video\h264bsd\h264bsdIsByteAligned(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdIsByteAligned
+
+  Functional description:
+  Check if current stream position is byte aligned.
+
+  Inputs:
+  pStrmData   pointer to stream data structure
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_stream.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-230)
 
   Source: [h264bsd_stream.c:211](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L211) · [h264bsd_stream.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L65)
@@ -1664,6 +2657,36 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   ```lm2
   video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdPredictSamples
+
+  Functional description:
+  This function reconstructs a prediction for a macroblock partition. The prediction is either copied or interpolated using the reference
+  frame and the motion vector. Both luminance and chrominance parts are
+  predicted.
+
+  The prediction is stored in given macroblock array (data).
+
+  Inputs:
+  data          pointer to macroblock array (384 bytes) for output
+  mv            pointer to motion vector used for prediction
+  refPic        pointer to reference picture structure
+  xA            x-coordinate for current macroblock
+  yA            y-coordinate for current macroblock
+  partX         x-offset for partition in macroblock
+  partY         y-offset for partition in macroblock
+  partWidth     width of partition
+  partHeight    height of partition
+  Outputs:
+  data          macroblock array (16x16+8x8+8x8) where predicted
+  partition is stored at correct position
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_reconstruct.c:1818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1818)
 
@@ -1687,6 +2710,26 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   video\h264bsd\h264bsdShowBits32(input_pStrmData)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdShowBits32
+
+  Functional description:
+  Read 32 bits from the stream buffer. Buffer is left as it is, i.e.
+  no bits are removed. First bit read from the stream is the MSB of
+  the return value. If there is not enough bits in the buffer ->
+  bits beyong the end of the stream are set to '0' in the return
+  value.
+
+  Input:
+  pStrmData   pointer to stream data structure
+
+  Output:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_stream.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-116)
 
   Source: [h264bsd_stream.c:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L94) · [h264bsd_stream.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L61)
@@ -1704,6 +2747,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   ```lm2
   video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns false on failure
+
+  </details>
 
   Source: [jo_mpeg.cpp:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L39) · [jo_mpeg.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L44)
 
@@ -2258,6 +3308,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   ```lm2
   video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an audio decoder with a plm_buffer as source.
+
+  </details>
 
   **Implementation in header:** [pl_mpeg.h:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3893)
 
@@ -3173,13 +4230,24 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
 
 - [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563)
 
-  Probe the MPEG-PS data to find the actual number of video and audio streams within the buffer. For certain files (e.g. VideoCD) this can be more accurate than just reading the number of streams from the headers. This should only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If used with dynamic memory buffers it will skip decoding the probesize! The necessary probesize is dependent on the files you expect to read. Usually a few hundred KB should be enough to find all streams. Use plm_get_num_{audio|video}_streams() afterwards to get the number of streams in the file. Returns TRUE if any streams were found within the probesize.
+  Probe the MPEG-PS data to find the actual number of video and audio streams within the buffer. For certain files (e.g. VideoCD) this can be more accurate than just reading the number of streams from the headers.
 
   **Call shape [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563):**
 
   ```lm2
   video\pl_mpeg\plm_probe(input_self input_probesize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Probe the MPEG-PS data to find the actual number of video and audio streams within the buffer. For certain files (e.g. VideoCD) this can be more accurate than just reading the number of streams from the headers.
+
+  This should only be used when the underlying plm_buffer is seekable, i.e. for files, fixed memory buffers or _for_appending buffers. If used with dynamic memory buffers it will skip decoding the probesize! The necessary probesize is dependent on the files you expect to read.
+
+  Usually a few hundred KB should be enough to find all streams. Use plm_get_num_{audio|video}_streams() afterwards to get the number of streams in the file. Returns TRUE if any streams were found within the probesize.
+
+  </details>
 
   **Implementation in header:** [pl_mpeg.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-989)
 
@@ -3298,6 +4366,13 @@ Set frame dimensions and format and prepare encoder storage before encoding. min
   ```lm2
   video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a video decoder with a plm_buffer as source.
+
+  </details>
 
   **Implementation in header:** [pl_mpeg.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2779)
 
@@ -3606,6 +4681,13 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that H.264 level defined by VBV size on initialization.
+
+  </details>
+
   **Implementation in header:** [minih264e.h:11708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=en#line-11708)
 
   Source: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L300) · [minih264e.h:308](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308)
@@ -3694,6 +4776,33 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdActivateParamSets
+
+  Functional description:
+  Activate certain SPS/PPS combination. This function shall be
+  called in the beginning of each picture. Picture parameter set
+  can be changed as wanted, but sequence parameter set may only be
+  changed when the starting picture is an IDR picture.
+
+  When new SPS is activated the function allocates memory for
+  macroblock storages and slice group map and (re-)initializes the
+  decoded picture buffer. If this is not the first activation the old
+  allocations are freed and FreeDpb called before new allocations.
+
+  Inputs:
+  pStorage        pointer to storage data structure
+  ppsId           identifies the PPS to be activated, SPS id obtained
+  from the PPS
+  isIdr           flag to indicate if the picture is an IDR picture
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_storage.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-297)
 
   Source: [h264bsd_storage.c:265](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L265) · [h264bsd_storage.h:164](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L164)
@@ -3718,6 +4827,37 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdCheckAccessUnitBoundary
+
+  Functional description:
+  Check if next NAL unit starts a new access unit. Following
+  conditions specify start of a new access unit:
+
+  -NAL unit types 6-11, 13-18 (e.g. SPS, PPS)
+
+  following conditions checked only for slice NAL units, values
+  compared to ones obtained from previous slice:
+
+  -NAL unit type differs (slice / IDR slice)
+  -frame_num differs
+  -nal_ref_idc differs and one of the values is 0
+  -POC information differs
+  -both are IDR slices and idr_pic_id differs
+
+  Inputs:
+  strm        pointer to stream data structure
+  nuNext      pointer to NAL unit structure
+  storage     pointer to storage structure
+
+  Outputs:
+  accessUnitBoundaryFlag  the result is stored here, TRUE for
+  access unit boundary, FALSE otherwise
+
+  </details>
+
   **C implementation:** [h264bsd_storage.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-626)
 
   Source: [h264bsd_storage.c:591](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L591) · [h264bsd_storage.h:168](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L168)
@@ -3740,6 +4880,29 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdCheckDeltaPicOrderCnt
+
+  Functional description:
+  Peek values delta_pic_order_cnt[0] and delta_pic_order_cnt[1]
+  from the slice header. Function does not modify current stream
+  positions but copies the stream data structure to tmp structure
+  which is used while accessing stream data.
+
+  Inputs:
+  pStrmData               pointer to stream data structure
+  pSeqParamSet            pointer to active SPS
+  nalUnitType             type of the current NAL unit
+  picOrderPresentFlag     flag indicating if delta_pic_order_cnt[1]
+  is present in the stream
+
+  Outputs:
+  deltaPicOrderCnt        values are stored here
+
+  </details>
 
   **C implementation:** [h264bsd_slice_header.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1158)
 
@@ -3764,6 +4927,27 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdCheckDeltaPicOrderCntBottom
+
+  Functional description:
+  Peek value of delta_pic_order_cnt_bottom from the slice header.
+  Function does not modify current stream positions but copies the
+  stream data structure to tmp structure which is used while
+  accessing stream data.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+  pSeqParamSet    pointer to active SPS
+  nalUnitType     type of the current NAL unit
+
+  Outputs:
+  deltaPicOrderCntBottom  value is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_slice_header.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1051)
 
   Source: [h264bsd_slice_header.c:1027](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1027) · [h264bsd_slice_header.h:160](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L160)
@@ -3786,6 +4970,27 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdCheckIdrPicId
+
+  Functional description:
+  Peek value of idr_pic_id from the slice header. Function does not
+  modify current stream positions but copies the stream data
+  structure to tmp structure which is used while accessing stream
+  data.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+  maxFrameNum     max frame number from active SPS
+  nalUnitType     type of the current NAL unit
+
+  Outputs:
+  idrPicId        value is stored here
+
+  </details>
 
   **C implementation:** [h264bsd_slice_header.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-866)
 
@@ -3810,6 +5015,27 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdCheckPicOrderCntLsb
+
+  Functional description:
+  Peek value of pic_order_cnt_lsb from the slice header. Function
+  does not modify current stream positions but copies the stream
+  data structure to tmp structure which is used while accessing
+  stream data.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+  pSeqParamSet    pointer to active SPS
+  nalUnitType     type of the current NAL unit
+
+  Outputs:
+  picOrderCntLsb  value is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_slice_header.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-951)
 
   Source: [h264bsd_slice_header.c:927](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L927) · [h264bsd_slice_header.h:154](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L154)
@@ -3832,6 +5058,25 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdCheckPpsId
+
+  Functional description:
+  Peek value of pic_parameter_set_id from the slice header. Function
+  does not modify current stream positions but copies the stream
+  data structure to tmp structure which is used while accessing
+  stream data.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+
+  Outputs:
+  picParamSetId   value is stored here
+
+  </details>
 
   **C implementation:** [h264bsd_slice_header.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-731)
 
@@ -3874,6 +5119,28 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdCheckRedundantPicCnt
+
+  Functional description:
+  Peek value of redundant_pic_cnt from the slice header. Function
+  does not modify current stream positions but copies the stream
+  data structure to tmp structure which is used while accessing
+  stream data.
+
+  Inputs:
+  pStrmData       pointer to stream data structure
+  pSeqParamSet    pointer to active SPS
+  pPicParamSet    pointer to active PPS
+  nalUnitType     type of the current NAL unit
+
+  Outputs:
+  redundantPicCnt value is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_slice_header.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1262)
 
   Source: [h264bsd_slice_header.c:1237](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1237) · [h264bsd_slice_header.h:173](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L173)
@@ -3906,6 +5173,26 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdCompareSeqParamSets
+
+  Functional description:
+  Compare two sequence parameter sets.
+
+  Inputs:
+  pSps1   pointer to a sequence parameter set
+  pSps2   pointer to another sequence parameter set
+
+  Outputs:
+  0       sequence parameter sets are equal
+  1       otherwise
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_seq_param_set.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-509)
 
   Source: [h264bsd_seq_param_set.c:492](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.c#L492) · [h264bsd_seq_param_set.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.h#L84)
@@ -3927,6 +5214,24 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdComputeSliceGroupMap
+
+  Functional description:
+  Compute slice group map. Just call h264bsdDecodeSliceGroupMap with
+  appropriate parameters.
+
+  Inputs:
+  pStorage                pointer to storage structure
+  sliceGroupChangeCycle
+
+  Outputs:
+  none
+
+  </details>
 
   **C implementation:** [h264bsd_storage.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-576)
 
@@ -3950,6 +5255,67 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdConceal
+
+  Functional description:
+  Perform error concealment for a picture. Two types of concealment
+  is performed based on sliceType:
+  1) copy from previous picture for P-slices.
+  2) concealment from neighbour pixels for I-slices
+
+  I-type concealment is based on ideas presented by Jarno Tulkki.
+  The concealment algorithm determines frequency domain coefficients
+  from the neighbour pixels, applies integer transform (the same
+  transform used in the residual processing) and uses the results as
+  pixel values for concealed macroblocks. Transform produces 4x4
+  array and one pixel value has to be used for 4x4 luma blocks and
+  2x2 chroma blocks.
+
+  Similar concealment is performed for whole picture (the choise
+  of the type is based on last successfully decoded slice header of
+  the picture but it is handled by the calling function). It is
+  acknowledged that this may result in wrong type of concealment
+  when a picture contains both types of slices. However,
+  determination of slice type macroblock-by-macroblock cannot
+  be done due to the fact that it is impossible to know to which
+  slice each corrupted (not successfully decoded) macroblock
+  belongs.
+
+  The error concealment is started by searching the first propoerly
+  decoded macroblock and concealing the row containing the macroblock
+  in question. After that all macroblocks above the row in question
+  are concealed. Finally concealment of rows below is performed.
+  The order of concealment for 4x4 picture where macroblock 9 is the
+  first properly decoded one is as follows (properly decoded
+  macroblocks marked with 'x', numbers indicating the order of
+  concealment):
+
+  4  6  8 10
+  3  5  7  9
+  1  x  x  2
+  11 12 13 14
+
+  If all macroblocks of the picture are lost, the concealment is
+  copy of previous picture for P-type and setting the image to
+  constant gray (pixel value 128) for I-type.
+
+  Concealment sets quantization parameter of the concealed
+  macroblocks to value 40 and macroblock type to intra to enable
+  deblocking filter to smooth the edges of the concealed areas.
+
+  Inputs:
+  pStorage        pointer to storage structure
+  currImage       pointer to current image structure
+  sliceType       type of the slice
+
+  Outputs:
+  currImage       concealed macroblocks will be written here
+
+  </details>
+
   **C implementation:** [h264bsd_conceal.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=en#line-124)
 
   Source: [h264bsd_conceal.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.c#L61) · [h264bsd_conceal.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.h#L52)
@@ -3972,6 +5338,24 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.1  Function: h264bsdCountLeadingZeros
+
+  Functional description:
+  Count leading zeros in a code word. Code word is assumed to be
+  right-aligned, last bit of the code word in the lsb of the value.
+
+  Inputs:
+  value   code word
+  length  number of bits in the code word
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_util.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-81)
 
   Source: [h264bsd_util.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L61) · [h264bsd_util.h:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L166)
@@ -3989,6 +5373,31 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdFillBlock
+
+  Functional description:
+  This function gets a block of reference pels. It determines whether
+  overfilling is needed or not and repeatedly calls an appropriate
+  function (by using a function pointer) that fills one row the block.
+  Inputs:
+  ref               pointer to reference frame
+  x0                x-coordinate for block
+  y0                y-coordinate for block
+  width             width of reference frame
+  height            height of reference frame
+  blockWidth        width of block
+  blockHeight       height of block
+  fillScanLength    length of a line in output array (pixels)
+  Outputs:
+  fill              pointer to array where output block is written
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_reconstruct.c:2244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2244)
 
@@ -4008,6 +5417,27 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdFillRow7
+
+  Functional description:
+  This function gets a row of reference pels when horizontal coordinate
+  is partly negative or partly greater than reference picture width
+  (overfilling some pels on left and/or right edge).
+  Inputs:
+  ref       pointer to reference samples
+  left      amount of pixels to overfill on left-edge
+  center    amount of pixels to copy
+  right     amount of pixels to overfill on right-edge
+  Outputs:
+  fill      pointer where samples are stored
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_reconstruct.c:2192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2192)
 
   Source: [h264bsd_reconstruct.c:2174](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L2174) · [h264bsd_reconstruct.h:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L203)
@@ -4026,6 +5456,21 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdFlushDpb(input_dpb)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdFlushDpb
+
+  Functional description:
+  Function to flush the DPB. Function puts all pictures needed for
+  display into the output buffer. This function shall be called in
+  the end of the stream to obtain pictures buffered for display
+  re-ordering purposes.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_dpb.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1501)
 
   Source: [h264bsd_dpb.c:1489](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1489) · [h264bsd_dpb.h:145](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L145)
@@ -4043,6 +5488,18 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdFreeDpb(input_dpb)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdFreeDpb
+
+  Functional description:
+  Function to free memories reserved for the DPB.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_dpb.c:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1524)
 
@@ -4067,6 +5524,24 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdGetNeighbourMb
+
+  Functional description:
+  Get pointer to neighbour macroblock.
+
+  Inputs:
+  pMb         pointer to macroblock structure of the macroblock
+  whose neighbour is wanted
+  neighbour   indicates which neighbour is wanted
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_neighbour.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-199)
 
   Source: [h264bsd_neighbour.c:178](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L178) · [h264bsd_neighbour.h:69](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L69)
@@ -4084,6 +5559,19 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdGetNeighbourPels
+
+  Functional description:
+  Get pixel values from neighbouring macroblocks into 'above'
+  and 'left' arrays.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_intra_prediction.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-545)
 
@@ -4108,6 +5596,17 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdGetRefPicData
+
+  Functional description:
+  Function to get reference picture data from the reference picture
+  list
+
+  </details>
+
   **C implementation:** [h264bsd_dpb.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-847)
 
   Source: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L833) · [h264bsd_dpb.h:122](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L122)
@@ -4131,6 +5630,33 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInitDpb
+
+  Functional description:
+  Function to initialize DPB. Reserves memories for the buffer,
+  reference picture list and output buffer. dpbSize indicates
+  the maximum DPB size indicated by the levelIdc in the stream.
+  If noReordering flag is FALSE the DPB stores dpbSize pictures
+  for display reordering purposes. On the other hand, if the
+  flag is TRUE the DPB only stores maxRefFrames reference pictures
+  and outputs all the pictures immediately.
+
+  Inputs:
+  picSizeInMbs    picture size in macroblocks
+  dpbSize         size of the DPB (number of pictures)
+  maxRefFrames    max number of reference frames
+  maxFrameNum     max frame number
+  noReordering    flag to indicate that DPB does not have to
+  prepare to reorder frames for display
+
+  Outputs:
+  dpb             pointer to dpb data storage
+
+  </details>
+
   **C implementation:** [h264bsd_dpb.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-981)
 
   Source: [h264bsd_dpb.c:951](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L951) · [h264bsd_dpb.h:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L102)
@@ -4152,6 +5678,28 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInitMbNeighbours
+
+  Functional description:
+  Initialize macroblock neighbours. Function sets neighbour
+  macroblock pointers in macroblock structures to point to
+  macroblocks on the left, above, above-right and above-left.
+  Pointers are set NULL if the neighbour does not fit into the
+  picture.
+
+  Inputs:
+  picWidth        width of the picture in macroblocks
+  picSizeInMbs    no need to clarify
+
+  Outputs:
+  pMbStorage      neighbour pointers of each mbStorage structure
+  stored here
+
+  </details>
 
   **C implementation:** [h264bsd_neighbour.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-128)
 
@@ -4175,6 +5723,25 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdInitRefPicList(input_dpb)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInitRefPicList
+
+  Functional description:
+  Function to initialize reference picture list. Function just
+  sets pointers in the list according to pictures in the buffer.
+  The buffer is assumed to contain pictures sorted according to
+  what the H.264 standard says about initial reference picture list.
+
+  Inputs:
+  dpb     pointer to dpb data structure
+
+  Outputs:
+  dpb     'list' field initialized
+
+  </details>
+
   **C implementation:** [h264bsd_dpb.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1105)
 
   Source: [h264bsd_dpb.c:1084](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1084) · [h264bsd_dpb.h:118](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L118)
@@ -4196,6 +5763,23 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdInitStorage(input_pStorage)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function name: h264bsdInitStorage
+
+  Functional description:
+  Initialize storage structure. Sets contents of the storage to '0'
+  except for the active parameter set ids, which are initialized
+  to invalid values.
+
+  Inputs:
+
+  Outputs:
+  pStorage    initialized data stored here
+
+  </details>
 
   **C implementation:** [h264bsd_storage.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-87)
 
@@ -4220,6 +5804,31 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInterPrediction
+
+  Functional description:
+  Processes one inter macroblock. Performs motion vector prediction
+  and reconstructs prediction macroblock. Writes the final macroblock
+  (prediction + residual) into the output image (currImage)
+
+  Inputs:
+  pMb           pointer to macroblock specific information
+  pMbLayer      pointer to current macroblock data from stream
+  dpb           pointer to decoded picture buffer
+  mbNum         current macroblock number
+  currImage     pointer to output image
+  data          pointer where predicted macroblock will be stored
+
+  Outputs:
+  pMb           structure is updated with current macroblock
+  currImage     current macroblock is written into image
+  data          prediction is stored here
+
+  </details>
+
   **C implementation — source variants:** [h264bsd_inter_prediction.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-198) · [h264bsd_inter_prediction.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-361)
 
   Source: [h264bsd_inter_prediction.c:171](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_inter_prediction.c#L171) · [h264bsd_inter_prediction.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_inter_prediction.h#L53)
@@ -4237,6 +5846,33 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInterpolateChromaHor
+
+  Functional description:
+  This function performs chroma interpolation in horizontal direction. Overfilling is done only if needed.
+
+  Reference image (pRef) is
+  read at correct position and the predicted part is written to
+  macroblock's chrominance (predPartChroma)
+  Inputs:
+  pRef              pointer to reference frame Cb top-left corner
+  x0                integer x-coordinate for prediction
+  y0                integer y-coordinate for prediction
+  width             width of the reference frame chrominance in pixels
+  height            height of the reference frame chrominance in pixels
+  xFrac             horizontal fraction for prediction in 1/8 pixels
+  chromaPartWidth   width of the predicted part in pixels
+  chromaPartHeight  height of the predicted part in pixels
+  Outputs:
+  predPartChroma    pointer where predicted part is written
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_reconstruct.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-109)
 
@@ -4256,6 +5892,21 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInterpolateChromaHorVer
+
+  Functional description:
+  This function performs chroma interpolation in horizontal and
+  vertical direction. Overfilling is done only if needed. Reference
+  image (ref) is read at correct position and the predicted part
+  is written to macroblock's chrominance (predPartChroma)
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_reconstruct.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-301)
 
   Source: [h264bsd_reconstruct.c:289](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L289) · [h264bsd_reconstruct.h:105](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L105)
@@ -4274,6 +5925,21 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInterpolateChromaVer
+
+  Functional description:
+  This function performs chroma interpolation in vertical direction.
+  Overfilling is done only if needed. Reference image (pRef) is
+  read at correct position and the predicted part is written to
+  macroblock's chrominance (predPartChroma)
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_reconstruct.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-205)
 
   Source: [h264bsd_reconstruct.c:193](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L193) · [h264bsd_reconstruct.h:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L94)
@@ -4291,6 +5957,21 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInterpolateHorHalf
+
+  Functional description:
+  Function to perform horizontal interpolation of pixel position 'b'
+  for a block. Overfilling is done only if needed. Reference
+  image (ref) is read at correct position and the predicted part
+  is written to macroblock array (mb)
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_reconstruct.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-742)
 
@@ -4342,6 +6023,21 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInterpolateMidHalf
+
+  Functional description:
+  Function to perform horizontal and vertical interpolation of pixel
+  position 'j' for a block. Overfilling is done only if needed.
+  Reference image (ref) is read at correct position and the predicted
+  part is written to macroblock array (mb)
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_reconstruct.c:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1209)
 
   Source: [h264bsd_reconstruct.c:1197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L1197) · [h264bsd_reconstruct.h:170](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L170)
@@ -4392,6 +6088,21 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdInterpolateVerHalf
+
+  Functional description:
+  Function to perform vertical interpolation of pixel position 'h'
+  for a block. Overfilling is done only if needed. Reference
+  image (ref) is read at correct position and the predicted part
+  is written to macroblock array (mb)
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_reconstruct.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-490)
 
   Source: [h264bsd_reconstruct.c:478](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L478) · [h264bsd_reconstruct.h:117](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L117)
@@ -4426,6 +6137,20 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: Intra16x16Prediction
+
+  Functional description:
+  Perform intra 16x16 prediction mode for luma pixels and add
+  residual into prediction. The resulting luma pixels are
+  stored in macroblock array 'data'.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_intra_prediction.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-627)
 
   Source: [h264bsd_intra_prediction.c:616](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L616) · [h264bsd_intra_prediction.h:58](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L58)
@@ -4444,6 +6169,21 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: Intra4x4Prediction
+
+  Functional description:
+  Perform intra 4x4 prediction for luma pixels and add residual
+  into prediction. The resulting luma pixels are stored in
+  macroblock array 'data'. The intra 4x4 prediction mode for each
+  block is stored in 'pMb' structure.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_intra_prediction.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-701)
 
   Source: [h264bsd_intra_prediction.c:689](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L689) · [h264bsd_intra_prediction.h:55](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L55)
@@ -4461,6 +6201,19 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: IntraChromaPrediction
+
+  Functional description:
+  Perform intra prediction for chroma pixels and add residual
+  into prediction. The resulting chroma pixels are stored in 'data'.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_intra_prediction.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-845)
 
@@ -4485,6 +6238,32 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdIntraPrediction
+
+  Functional description:
+  Processes one intra macroblock. Performs intra prediction using
+  specified prediction mode. Writes the final macroblock
+  (prediction + residual) into the output image (image)
+
+  Inputs:
+  pMb           pointer to macroblock specific information
+  mbLayer       pointer to current macroblock data from stream
+  image         pointer to output image
+  mbNum         current macroblock number
+  constrainedIntraPred  flag specifying if neighbouring inter
+  macroblocks are used in intra prediction
+  data          pointer where output macroblock will be stored
+
+  Outputs:
+  pMb           structure is updated with current macroblock
+  image         current macroblock is written into image
+  data          current macroblock is stored here
+
+  </details>
+
   **C implementation:** [h264bsd_intra_prediction.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-478)
 
   Source: [h264bsd_intra_prediction.c:450](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L450) · [h264bsd_intra_prediction.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L52)
@@ -4507,6 +6286,25 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdIsNeighbourAvailable
+
+  Functional description:
+  Check if neighbour macroblock is available. Neighbour macroblock
+  is considered available if it is within the picture and belongs
+  to the same slice as the current macroblock.
+
+  Inputs:
+  pMb         pointer to the current macroblock
+  pNeighbour  pointer to the neighbour macroblock
+
+  Outputs:
+  none
+
+  </details>
 
   **C implementation:** [h264bsd_neighbour.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-370)
 
@@ -4531,6 +6329,36 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdMarkDecRefPic
+
+  Functional description:
+  Function to perform reference picture marking process. This
+  function should be called both for reference and non-reference
+  pictures.  Non-reference pictures shall have mark pointer set to
+  NULL.
+
+  Inputs:
+  dpb         pointer to the DPB data structure
+  mark        pointer to reference picture marking commands
+  image       pointer to current picture to be placed in the buffer
+  frameNum    frame number of the current picture
+  picOrderCnt picture order count for the current picture
+  isIdr       flag to indicate if the current picture is an
+  IDR picture
+  currentPicId    identifier for the current picture, from the
+  application, stored along with the picture
+  numErrMbs       number of concealed macroblocks in the current
+  picture, stored along with the picture
+
+  Outputs:
+  dpb         'buffer' modified, possible output frames placed into
+  'outBuf'
+
+  </details>
+
   **C implementation:** [h264bsd_dpb.c:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-629)
 
   Source: [h264bsd_dpb.c:596](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L596) · [h264bsd_dpb.h:130](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L130)
@@ -4553,6 +6381,27 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.3  Function name: h264bsdMarkSliceCorrupted
+
+  Functional description:
+  Mark macroblocks of the slice corrupted. If lastMbAddr in the slice
+  storage is set -> picWidhtInMbs (or at least 10) macroblocks back
+  from  the lastMbAddr are marked corrupted. However, if lastMbAddr
+  is not set -> all macroblocks of the slice are marked.
+
+  Inputs:
+  pStorage        pointer to storage structure
+  firstMbInSlice  address of the first macroblock in the slice, this
+  identifies the slice to be marked corrupted
+
+  Outputs:
+  pStorage        mbStorage for the corrupted macroblocks updated
+
+  </details>
+
   **C implementation:** [h264bsd_slice_data.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-298)
 
   Source: [h264bsd_slice_data.c:275](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.c#L275) · [h264bsd_slice_data.h:57](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.h#L57)
@@ -4570,6 +6419,18 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdMbPartPredMode(input_mbType)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdMbPartPredMode
+
+  Functional description:
+  Returns the prediction mode of a macroblock type
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_macroblock_layer.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-254)
 
@@ -4594,6 +6455,25 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdMoreRbspData(input_strmData)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.3  Function: h264bsdMoreRbspData
+
+  Functional description:
+  Check if there is more data in the current RBSP. The standard
+  defines this function so that there is more data if
+  -more than 8 bits left or
+  -last bits are not RBSP trailing bits
+
+  Inputs:
+  pStrmData   pointer to stream data structure
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_util.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-172)
 
   Source: [h264bsd_util.c:150](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L150) · [h264bsd_util.h:172](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L172)
@@ -4615,6 +6495,22 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNeighbour4x4BlockA
+
+  Functional description:
+  Get left neighbour of the block. Function returns pointer to
+  the table defined in the beginning of the file.
+
+  Inputs:
+  blockIndex  indicates the block whose neighbours are wanted
+
+  Outputs:
+
+  </details>
 
   **C implementation:** [h264bsd_neighbour.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-242)
 
@@ -4638,6 +6534,22 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNeighbour4x4BlockB
+
+  Functional description:
+  Get above neighbour of the block. Function returns pointer to
+  the table defined in the beginning of the file.
+
+  Inputs:
+  blockIndex  indicates the block whose neighbours are wanted
+
+  Outputs:
+
+  </details>
+
   **C implementation:** [h264bsd_neighbour.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-273)
 
   Source: [h264bsd_neighbour.c:255](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L255) · [h264bsd_neighbour.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L74)
@@ -4660,6 +6572,22 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNeighbour4x4BlockC
+
+  Functional description:
+  Get above-right  neighbour of the block. Function returns pointer
+  to the table defined in the beginning of the file.
+
+  Inputs:
+  blockIndex  indicates the block whose neighbours are wanted
+
+  Outputs:
+
+  </details>
+
   **C implementation:** [h264bsd_neighbour.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-304)
 
   Source: [h264bsd_neighbour.c:286](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L286) · [h264bsd_neighbour.h:75](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L75)
@@ -4681,6 +6609,22 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNeighbour4x4BlockD
+
+  Functional description:
+  Get above-left neighbour of the block. Function returns pointer to
+  the table defined in the beginning of the file.
+
+  Inputs:
+  blockIndex  indicates the block whose neighbours are wanted
+
+  Outputs:
+
+  </details>
 
   **C implementation:** [h264bsd_neighbour.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-335)
 
@@ -4705,6 +6649,24 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.4  Function: h264bsdNextMbAddress
+
+  Functional description:
+  Get address of the next macroblock in the current slice group.
+
+  Inputs:
+  pSliceGroupMap      slice group for each macroblock
+  picSizeInMbs        size of the picture
+  currMbAddr          where to start
+
+  Outputs:
+  none
+
+  </details>
 
   **C implementation:** [h264bsd_util.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-219)
 
@@ -4739,6 +6701,18 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
 
   Calling `run` yields a `u32` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNumMbPart
+
+  Functional description:
+  Returns the amount of macroblock partitions in a macroblock type
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_macroblock_layer.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-282)
 
   Source: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L273) · [h264bsd_macroblock_layer.h:195](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L195)
@@ -4757,6 +6731,18 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdNumSubMbPart
+
+  Functional description:
+  Returns the amount of sub-partitions in a sub-macroblock type
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_macroblock_layer.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-318)
 
   Source: [h264bsd_macroblock_layer.c:309](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L309) · [h264bsd_macroblock_layer.h:196](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L196)
@@ -4774,6 +6760,18 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdPredModeIntra16x16
+
+  Functional description:
+  Returns the prediction mode for intra 16x16 macroblock.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_macroblock_layer.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-919)
 
@@ -4798,6 +6796,28 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdProcessBlock
+
+  Functional description:
+  Function performs inverse zig-zag scan, inverse scaling and
+  inverse transform for a luma or a chroma residual block
+
+  Inputs:
+  data            pointer to data to be processed
+  qp              quantization parameter
+  skip            skip processing of data[0], set to non-zero value
+  if dc coeff hanled separately
+  coeffMap        16 lsb's indicate which coeffs are non-zero,
+  bit 0 (lsb) for coeff 0, bit 1 for coeff 1 etc.
+
+  Outputs:
+  data            processed data
+
+  </details>
+
   **C implementation:** [h264bsd_transform.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-97)
 
   Source: [h264bsd_transform.c:73](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L73) · [h264bsd_transform.h:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L50)
@@ -4819,6 +6839,24 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdProcessChromaDc
+
+  Functional description:
+  Function performs inverse transform and inverse scaling for a
+  chroma DC coefficients block
+
+  Inputs:
+  data            pointer to data to be processed
+  qp              quantization parameter
+
+  Outputs:
+  data            processed data
+
+  </details>
 
   **C implementation:** [h264bsd_transform.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-359)
 
@@ -4842,6 +6880,24 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdProcessLumaDc
+
+  Functional description:
+  Function performs inverse zig-zag scan, inverse transform and
+  inverse scaling for a luma DC coefficients block
+
+  Inputs:
+  data            pointer to data to be processed
+  qp              quantization parameter
+
+  Outputs:
+  data            processed data
+
+  </details>
+
   **C implementation:** [h264bsd_transform.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-255)
 
   Source: [h264bsd_transform.c:236](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L236) · [h264bsd_transform.h:51](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L51)
@@ -4864,6 +6920,25 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.2  Function: h264bsdRbspTrailingBits
+
+  Functional description:
+  Check Raw Byte Stream Payload (RBSP) trailing bits, i.e. stuffing.
+  Rest of the current byte (whole byte if allready byte aligned)
+  in the stream buffer shall contain a '1' bit followed by zero or
+  more '0' bits.
+
+  Inputs:
+  pStrmData   pointer to stream data structure
+
+  Outputs:
+  none
+
+  </details>
 
   **C implementation:** [h264bsd_util.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-124)
 
@@ -4889,6 +6964,28 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdReorderRefPicList
+
+  Functional description:
+  Function to perform reference picture list reordering based on
+  reordering commands received in the slice header. See details
+  of the process in the H.264 standard.
+
+  Inputs:
+  dpb             pointer to dpb storage structure
+  order           pointer to reordering commands
+  currFrameNum    current frame number
+  numRefIdxActive number of active reference indices for current
+  picture
+
+  Outputs:
+  dpb             'list' field of the structure reordered
+
+  </details>
+
   **C implementation:** [h264bsd_dpb.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-225)
 
   Source: [h264bsd_dpb.c:199](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L199) · [h264bsd_dpb.h:124](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L124)
@@ -4906,6 +7003,22 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdResetDpb
+
+  Functional description:
+  Function to reset DPB. This function should be called when an IDR
+  slice (other than the first) activates new sequence parameter set.
+  Function calls h264bsdFreeDpb to free old allocated memories and
+  h264bsdInitDpb to re-initialize the DPB. Same inputs, outputs and
+  returns as for h264bsdInitDpb.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_dpb.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1061)
 
@@ -4928,6 +7041,23 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdResetStorage(input_pStorage)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdResetStorage
+
+  Functional description:
+  Reset contents of the storage. This should be called before
+  processing of new image is started.
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  Outputs:
+  none
+
+  </details>
 
   **C implementation:** [h264bsd_storage.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-441)
 
@@ -4952,6 +7082,25 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdStorePicParamSet
+
+  Functional description:
+  Store picture parameter set into the storage. If active PPS is
+  overwritten -> check if active SPS changes and if it does -> set
+  parameters to force reactivation of parameter sets
+
+  Inputs:
+  pStorage        pointer to storage structure
+  pPicParamSet    pointer to param set to be stored
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_storage.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-210)
 
   Source: [h264bsd_storage.c:188](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L188) · [h264bsd_storage.h:163](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L163)
@@ -4975,6 +7124,25 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdStoreSeqParamSet
+
+  Functional description:
+  Store sequence parameter set into the storage. If active SPS is
+  overwritten -> check if contents changes and if it does, set
+  parameters to force reactivation of parameter sets
+
+  Inputs:
+  pStorage        pointer to storage structure
+  pSeqParamSet    pointer to param set to be stored
+
+  Outputs:
+  none
+
+  </details>
+
   **C implementation:** [h264bsd_storage.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-127)
 
   Source: [h264bsd_storage.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L104) · [h264bsd_storage.h:162](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L162)
@@ -4993,6 +7161,18 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdSubMbPartMode
+
+  Functional description:
+  Returns the macroblock's sub-partition mode.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [h264bsd_macroblock_layer.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-1433)
 
   Source: [h264bsd_macroblock_layer.c:1424](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L1424) · [h264bsd_macroblock_layer.h:198](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L198)
@@ -5010,6 +7190,28 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\h264bsd\h264bsdValidParamSets(input_pStorage)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Function: h264bsdValidParamSets
+
+  Functional description:
+  Check if any valid SPS/PPS combination exists in the storage.
+  Function tries each PPS in the buffer and checks if corresponding
+  SPS exists and calls CheckPps to determine if the PPS conforms
+  to image dimensions of the SPS.
+
+  Inputs:
+  pStorage    pointer to storage structure
+
+  Outputs:
+  HANTRO_OK   there is at least one valid combination
+  HANTRO_NOK  no valid combinations found
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [h264bsd_storage.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-863)
 
@@ -5175,6 +7377,14 @@ A streaming buffer retains unprocessed bytes. File and application-provided sour
   ```lm2
   video\nestegg\nestegg_tstamp_scale(input_context input_scale)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Timestamps presented by nestegg have been scaled by this value
+  before presentation to the caller.
+
+  </details>
 
   **C implementation:** [nestegg.c:2787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2787)
 

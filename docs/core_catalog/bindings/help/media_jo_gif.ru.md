@@ -34,6 +34,8 @@ CreateSmallGif:
 <a id="method-capi_b51b879aeb0dccae"></a>
 ## `jo_gif_end`
 
+гиф | состояние (возвращено из jo_gif_start)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -43,8 +45,6 @@ CreateSmallGif:
 ```c
 extern void jo_gif_end ( jo_gif_t * gif )
 ```
-
-гиф | состояние (возвращено из jo_gif_start)
 
 **Нативный результат:** `void`.
 
@@ -62,6 +62,8 @@ image\jo_gif\jo_gif_end(input_gif)
 <a id="method-capi_d0152a072505d0ae"></a>
 ## `jo_gif_frame`
 
+гиф | состояние (возвращено из jo_gif_start) rgba | пиксели delayCsec | промежуток времени между frame (в сантисекундах) localPalette | true, если вы хотите, чтобы для этого frame была создана уникальная палитра (не влияет на будущие frame)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -74,8 +76,6 @@ image\jo_gif\jo_gif_end(input_gif)
 ```c
 extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCsec , bool localPalette )
 ```
-
-гиф | состояние (возвращено из jo_gif_start) rgba | пиксели delayCsec | промежуток времени между frame (в сантисекундах) localPalette | true, если вы хотите, чтобы для этого frame была создана уникальная палитра (не влияет на будущие frame)
 
 **Нативный результат:** `void`.
 
@@ -93,6 +93,8 @@ image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalett
 <a id="method-capi_004a3b6330597532"></a>
 ## `jo_gif_start`
 
+ширина/высота | то же самое для каждого повтора frame | 0 = повторяться вечно, 1 = повторяться один раз и т. д. palSize | должна быть степенью 2 - 1. so, 255, а не 256.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -108,8 +110,6 @@ image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalett
 ```c
 extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )
 ```
-
-ширина/высота | то же самое для каждого повтора frame | 0 = повторяться вечно, 1 = повторяться один раз и т. д. palSize | должна быть степенью 2 - 1. so, 255, а не 256.
 
 **Нативный результат:** `jo_gif_t`.
 

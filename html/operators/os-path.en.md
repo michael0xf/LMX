@@ -49,6 +49,18 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function changes the basename of a file path. This function will not
+  write out more than the specified buffer can contain. However, the
+  generated string is always null-terminated - even if not the whole path is
+  written out. The function returns the total number of characters the
+  complete buffer would have, even if it was not written out completely. The
+  path may be the same memory address as the buffer.
+
+  </details>
+
   **C implementation:** [cwalk.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-972)
 
   Source: [cwalk.h:231](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L231) · [cwalk.h:249](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L249)
@@ -70,6 +82,20 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function changes the extension of a file name. The function will
+  append an extension if the basename does not have an extension, or use the
+  extension as a basename if the path does not have a basename. This function
+  will not write out more than the specified buffer can contain. However, the
+  generated string is always null-terminated - even if not the whole path is
+  written out. The function returns the total number of characters the
+  complete buffer would have, even if it was not written out completely. The
+  path may be the same memory address as the buffer.
+
+  </details>
+
   **C implementation:** [cwalk.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1075)
 
   Source: [cwalk.h:294](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L294) · [cwalk.h:315](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L315)
@@ -89,6 +115,18 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function changes the root of a path. It does not normalize the result.
+  The result will be written to a buffer, which might be truncated if the
+  buffer is not large enough to hold the full path. However, the truncated
+  result will always be null-terminated. The returned value is the amount of
+  characters which the resulting path would take if it was not truncated
+  (excluding the null-terminating character).
+
+  </details>
 
   **C implementation:** [cwalk.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-895)
 
@@ -111,6 +149,18 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function overrides the content of a segment to the submitted value and
+  outputs the whole new path to the submitted buffer. The result might
+  require less or more space than before if the new value length differs from
+  the original length. The output is truncated if the new path is larger than
+  the submitted buffer size, but it is always null-terminated. The source of
+  the segment and the submitted buffer may be the same.
+
+  </details>
+
   **C implementation:** [cwalk.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1361)
 
   Source: [cwalk.h:426](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L426) · [cwalk.h:443](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L443)
@@ -129,6 +179,18 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function gets the basename of a file path. A pointer to the beginning
+  of the basename will be returned through the basename parameter. This
+  pointer will be positioned on the first letter after the separator. The
+  length of the file path will be returned through the length parameter. The
+  length will be set to zero and the basename to NULL if there is no basename
+  available.
+
+  </details>
+
   **C implementation:** [cwalk.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-947)
 
   Source: [cwalk.h:213](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L213) · [cwalk.h:228](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L228)
@@ -146,6 +208,16 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_get_dirname(input_path input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function determines the dirname of a file path and returns the length
+  up to which character is considered to be part of it. If no dirname is
+  found, the length will be set to zero. The beginning of the dirname is
+  always equal to the submitted path pointer.
+
+  </details>
 
   **C implementation:** [cwalk.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1021)
 
@@ -167,6 +239,18 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function extracts the extension portion of a file path. A pointer to
+  the beginning of the extension will be returned through the extension
+  parameter if an extension is found and true is returned. This pointer will
+  be positioned on the dot. The length of the extension name will be returned
+  through the length parameter. If no extension is found both parameters
+  won't be touched and false will be returned.
+
+  </details>
+
   **C implementation:** [cwalk.c:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1038)
 
   Source: [cwalk.h:265](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L265) · [cwalk.h:280](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L280)
@@ -186,6 +270,15 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function finds the first segment of a path. The position of the
+  segment is set to the first character after the separator, and the length
+  counts all characters until the next separator (excluding the separator).
+
+  </details>
 
   **C implementation:** [cwalk.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1227)
 
@@ -207,6 +300,17 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function gets the last segment of a path. This function may return
+  false if the path doesn't contain any segments, in which case the submitted
+  segment parameter is not modified. The position of the segment is set to
+  the first character after the separator, and the length counts all
+  characters until the end of the path (excluding the separator).
+
+  </details>
+
   **C implementation:** [cwalk.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1242)
 
   Source: [cwalk.h:371](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L371) · [cwalk.h:384](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L384)
@@ -226,6 +330,15 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_get_next_segment(input_segment)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function advances the current segment to the next segment. If there
+  are no more segments left, the submitted segment structure will stay
+  unchanged and false is returned.
+
+  </details>
 
   **C implementation:** [cwalk.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1261)
 
@@ -248,6 +361,15 @@ Parsing extracts the root, directory, name and extension without reading file co
   os\path\cwalk\cwk_path_get_previous_segment(input_segment)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function moves the current segment to the previous segment. If the
+  current segment is the first one, the submitted segment structure will stay
+  unchanged and false is returned.
+
+  </details>
+
   **C implementation:** [cwalk.c:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1299)
 
   Source: [cwalk.h:399](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L399) · [cwalk.h:410](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L410)
@@ -265,6 +387,15 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_get_root(input_path input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function determines the root of a path by finding its length. The
+  root always starts at the submitted path. If the path has no root, the
+  length will be set to zero.
+
+  </details>
 
   **C implementation:** [cwalk.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-884)
 
@@ -285,6 +416,16 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```lm2
   os\path\cwalk\cwk_path_get_segment_type(input_segment)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function inspects the contents of the segment and determines the type
+  of it. Currently, there are three types CWK_NORMAL, CWK_CURRENT and
+  CWK_BACK. A CWK_NORMAL segment is a normal folder or file entry. A
+  CWK_CURRENT is a "./" and a CWK_BACK a "../" segment.
+
+  </details>
 
   **C implementation:** [cwalk.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1330)
 
@@ -319,6 +460,14 @@ Parsing extracts the root, directory, name and extension without reading file co
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function determines whether the submitted file path has an extension.
+  This will evaluate to true if the last segment of the path contains a dot.
+
+  </details>
 
   **C implementation:** [cwalk.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1066)
 
@@ -383,6 +532,20 @@ Joining respects a path root, while normalization simplifies its textual compone
   os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function generates an absolute path based on a base path and another
+  path. It is guaranteed to return an absolute path. If the second submitted
+  path is absolute, it will override the base path. The result will be
+  written to a buffer, which might be truncated if the buffer is not large
+  enough to hold the full path. However, the truncated result will always be
+  null-terminated. The returned value is the amount of characters which the
+  resulting path would take if it was not truncated (excluding the
+  null-terminating character).
+
+  </details>
+
   **C implementation:** [cwalk.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-681)
 
   Source: [cwalk.h:74](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L74) · [cwalk.h:93](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L93)
@@ -402,6 +565,19 @@ Joining respects a path root, while normalization simplifies its textual compone
   ```lm2
   os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function generates a relative path based on a base path and another
+  path. It determines how to get to the submitted path, starting from the
+  base directory. The result will be written to a buffer, which might be
+  truncated if the buffer is not large enough to hold the full path. However,
+  the truncated result will always be null-terminated. The returned value is
+  the amount of characters which the resulting path would take if it was not
+  truncated (excluding the null-terminating character).
+
+  </details>
 
   **C implementation:** [cwalk.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-753)
 
@@ -437,6 +613,14 @@ Joining respects a path root, while normalization simplifies its textual compone
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function checks whether the path is an absolute path or not. A path is
+  considered to be absolute if the root ends with a separator.
+
+  </details>
+
   **C implementation:** [cwalk.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-929)
 
   Source: [cwalk.h:191](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L191) · [cwalk.h:200](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L200)
@@ -456,6 +640,14 @@ Joining respects a path root, while normalization simplifies its textual compone
   ```lm2
   os\path\cwalk\cwk_path_is_relative(input_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function checks whether the path is a relative path or not. A path is
+  considered to be relative if the root does not end with a separator.
+
+  </details>
 
   **C implementation:** [cwalk.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-941)
 
@@ -477,6 +669,20 @@ Joining respects a path root, while normalization simplifies its textual compone
   os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function generates a new path by combining the two submitted paths. It
+  will remove double separators, and unlike cwk_path_get_absolute it permits
+  the use of two relative paths to combine. The result will be written to a
+  buffer, which might be truncated if the buffer is not large enough to hold
+  the full path. However, the truncated result will always be
+  null-terminated. The returned value is the amount of characters which the
+  resulting path would take if it was not truncated (excluding the
+  null-terminating character).
+
+  </details>
+
   **C implementation:** [cwalk.c:860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-860)
 
   Source: [cwalk.h:117](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L117) · [cwalk.h:135](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L135)
@@ -496,6 +702,21 @@ Joining respects a path root, while normalization simplifies its textual compone
   ```lm2
   os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function generates a new path by joining multiple paths together. It
+  will remove double separators, and unlike cwk_path_get_absolute it permits
+  the use of multiple relative paths to combine. The last path of the
+  submitted string array must be set to NULL. The result will be written to a
+  buffer, which might be truncated if the buffer is not large enough to hold
+  the full path. However, the truncated result will always be
+  null-terminated. The returned value is the amount of characters which the
+  resulting path would take if it was not truncated (excluding the
+  null-terminating character).
+
+  </details>
 
   **C implementation:** [cwalk.c:876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-876)
 
@@ -517,6 +738,24 @@ Joining respects a path root, while normalization simplifies its textual compone
   ```lm2
   os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function creates a normalized version of the path within the specified
+  buffer. This function will not write out more than the specified buffer can
+  contain. However, the generated string is always null-terminated - even if
+  not the whole path is written out. The function returns the total number of
+  characters the complete buffer would have, even if it was not written out
+  completely. The path may be the same memory address as the buffer.
+
+  The following will be true for the normalized path:
+  1) "../" will be resolved.
+  2) "./" will be removed.
+  3) double separators will be fixed with a single separator.
+  4) separator suffixes will be removed.
+
+  </details>
 
   **C implementation:** [cwalk.c:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1146)
 
@@ -605,6 +844,15 @@ This group combines path comparison with queries about actual files or directori
   os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function finds common portions in two paths and returns the number
+  characters from the beginning of the base path which are equal to the other
+  path.
+
+  </details>
+
   **C implementation:** [cwalk.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1158)
 
   Source: [cwalk.h:343](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L343) · [cwalk.h:354](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L354)
@@ -625,6 +873,14 @@ This group combines path comparison with queries about actual files or directori
   os\path\cwalk\cwk_path_get_style()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function gets the style configuration which is currently used for the
+  paths. This configuration determines how paths are parsed and generated.
+
+  </details>
+
   **C implementation:** [cwalk.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1475)
 
   Source: [cwalk.h:484](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L484) · [cwalk.h:492](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L492)
@@ -644,6 +900,15 @@ This group combines path comparison with queries about actual files or directori
   ```lm2
   os\path\cwalk\cwk_path_guess_style(input_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function guesses the path style based on a submitted path-string. The
+  guessing will look at the root and the type of slashes contained in the
+  path and return the style which is more likely used in the path.
+
+  </details>
 
   **C implementation:** [cwalk.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1414)
 
@@ -679,6 +944,16 @@ This group combines path comparison with queries about actual files or directori
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function simply checks whether the submitted pointer points to a
+  separator, which has to be null-terminated (but not necessarily after the
+  separator). The function will return true if it is a separator, or false
+  otherwise.
+
+  </details>
+
   **C implementation:** [cwalk.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1344)
 
   Source: [cwalk.h:446](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L446) · [cwalk.h:457](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L457)
@@ -696,6 +971,17 @@ This group combines path comparison with queries about actual files or directori
   ```lm2
   os\path\cwalk\cwk_path_set_style(input_style)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function configures which path style is used. The following styles are
+  currently supported.
+
+  CWK_STYLE_WINDOWS: Use backslashes as a separator and volume for the root.
+  CWK_STYLE_UNIX: Use slashes as a separator and a slash for the root.
+
+  </details>
 
   **C implementation:** [cwalk.c:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=en#line-1467)
 
@@ -1030,7 +1316,17 @@ This group combines path comparison with queries about actual files or directori
   os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
   ```
 
-  **C implementation — source variants:** [whereami.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-152) · [whereami.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-203) · [whereami.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-391) · [whereami.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-499) · [whereami.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-607) · [whereami.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-712)
+  <details>
+  <summary>C implementation — source variants (6)</summary>
+
+  - [whereami.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-152)
+  - [whereami.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-203)
+  - [whereami.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-391)
+  - [whereami.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-499)
+  - [whereami.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-607)
+  - [whereami.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-712)
+
+  </details>
 
   Source: [whereami.h:41](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L41) · [library.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L16)
 
@@ -1066,7 +1362,16 @@ This group combines path comparison with queries about actual files or directori
   os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
   ```
 
-  **C implementation — source variants:** [whereami.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-158) · [whereami.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-265) · [whereami.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-442) · [whereami.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-548) · [whereami.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-764)
+  <details>
+  <summary>C implementation — source variants (5)</summary>
+
+  - [whereami.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-158)
+  - [whereami.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-265)
+  - [whereami.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-442)
+  - [whereami.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-548)
+  - [whereami.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwhereami%2Fsrc%2Fwhereami.c&lang=en#line-764)
+
+  </details>
 
   Source: [whereami.h:63](https://github.com/gpakosz/whereami/blob/dcb52a058dc14530ba9ae05e4339bd3ddfae0e0e/src/whereami.h#L63) · [library.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/whereami/example/library.c#L30)
 

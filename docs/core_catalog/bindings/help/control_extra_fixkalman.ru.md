@@ -34,6 +34,8 @@ CurrentEstimate:
 <a id="method-capi_8740c90190cacdde"></a>
 ## `kalman_correct`
 
+Выполняет этап обновления измерений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ CurrentEstimate:
 ```c
 HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm )
 ```
-
-Выполняет этап обновления измерений.
 
 **Нативный результат:** `HOT NONNULL void`.
 
@@ -67,6 +67,8 @@ math\filter\fixkalman\kalman_correct(input_kf input_kfm)
 <a id="method-capi_76a11ec9c25b371d"></a>
 ## `kalman_correct_uc`
 
+Выполняет этап обновления измерений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -79,8 +81,6 @@ math\filter\fixkalman\kalman_correct(input_kf input_kfm)
 ```c
 HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16_observation_t * kfm )
 ```
-
-Выполняет этап обновления измерений.
 
 **Нативный результат:** `HOT NONNULL STATIC_INLINE void`.
 
@@ -100,6 +100,8 @@ math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
 <a id="method-capi_01542b26020b10d1"></a>
 ## `kalman_cpredict_P_uc`
 
+Выполняет этап обновления/прогнозирования в непрерывном времени только для ковариационной матрицы состояния с интегрированием.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -113,20 +115,23 @@ math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
 HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
 ```
 
-Выполняет этап обновления/прогнозирования в непрерывном времени только для ковариационной матрицы состояния с интегрированием.
-
-Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
-
 **Нативный результат:** `HOT NONNULL void`.
-
-см.: kalman_predict_uc
-см.: kalman_predict_P_tuned_uc
 
 **Форма вызова [`kalman_cpredict_P_uc`](../math.lm2#L1690):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
+
+см.: kalman_predict_uc
+см.: kalman_predict_P_tuned_uc
+
+</details>
 
 **Реализация C:** [fixkalman.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-552)
 
@@ -137,6 +142,8 @@ math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 
 <a id="method-capi_e595a5d704518d8c"></a>
 ## `kalman_cpredict_uc`
+
+Выполняет этап обновления/прогнозирования времени непрерывного фильтра с интеграцией.
 
 ### Аргументы
 
@@ -151,18 +158,21 @@ math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , register fix16_t deltaT )
 ```
 
-Выполняет этап обновления/прогнозирования времени непрерывного фильтра с интеграцией.
-
 **Нативный результат:** `NONNULL EXTERN_INLINE_KALMAN void`.
-
-см.: kalman_predict_x
-см.: kalman_predict_P
 
 **Форма вызова [`kalman_cpredict_uc`](../math.lm2#L1764):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict_x
+см.: kalman_predict_P
+
+</details>
 
 **Реализация в заголовке:** [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-496)
 
@@ -173,6 +183,8 @@ math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 
 <a id="method-capi_faeecec4531fbf91"></a>
 ## `kalman_cpredict_x_uc`
+
+Выполняет этап обновления/прогнозирования времени только вектора состояния с интегрированием.
 
 ### Аргументы
 
@@ -187,20 +199,23 @@ math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
 ```
 
-Выполняет этап обновления/прогнозирования времени только вектора состояния с интегрированием.
-
-Выполняет шаг обновления/прогнозирования времени только вектора состояния.
-
 **Нативный результат:** `HOT NONNULL void`.
-
-см.: kalman_predict_uc
-см.: kalman_predict_tuned_uc
 
 **Форма вызова [`kalman_cpredict_x_uc`](../math.lm2#L1697):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Выполняет шаг обновления/прогнозирования времени только вектора состояния.
+
+см.: kalman_predict_uc
+см.: kalman_predict_tuned_uc
+
+</details>
 
 **Реализация C:** [fixkalman.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-459)
 
@@ -211,6 +226,8 @@ math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 
 <a id="method-capi_803c25066ae04fc5"></a>
 ## `kalman_filter_initialize`
+
+Инициализирует фильтр Калмана
 
 ### Аргументы
 
@@ -225,8 +242,6 @@ math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 ```c
 COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_t num_states , uint_fast8_t num_inputs )
 ```
-
-Инициализирует фильтр Калмана
 
 **Нативный результат:** `COLD NONNULL void`.
 
@@ -246,6 +261,8 @@ math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_n
 <a id="method-capi_406ef932083b3559"></a>
 ## `kalman_filter_initialize_uc`
 
+Инициализирует фильтр Калмана
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -258,8 +275,6 @@ math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_n
 ```c
 COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_fast8_t num_states )
 ```
-
-Инициализирует фильтр Калмана
 
 **Нативный результат:** `COLD NONNULL void`.
 
@@ -292,6 +307,8 @@ if: settingsChanged
 <a id="method-capi_5cac032959d295bc"></a>
 ## `kalman_get_input_covariance`
 
+Получает pointer на входную ковариационную матрицу P.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -303,8 +320,6 @@ if: settingsChanged
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_covariance ( kalman16_t * kf )
 ```
-
-Получает pointer на входную ковариационную матрицу P.
 
 **Результат:** Входная ковариационная матрица.
 
@@ -324,6 +339,8 @@ math\filter\fixkalman\kalman_get_input_covariance(input_kf)
 <a id="method-capi_0be482e1702e9ed3"></a>
 ## `kalman_get_input_transition`
 
+Получает pointer на входную матрицу перехода B.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -335,8 +352,6 @@ math\filter\fixkalman\kalman_get_input_covariance(input_kf)
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_transition ( kalman16_t * kf )
 ```
-
-Получает pointer на входную матрицу перехода B.
 
 **Результат:** Входная матрица перехода B.
 
@@ -356,6 +371,8 @@ math\filter\fixkalman\kalman_get_input_transition(input_kf)
 <a id="method-capi_dc9d63e9766d5445"></a>
 ## `kalman_get_input_vector`
 
+Получает pointer на входной вектор u.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -367,8 +384,6 @@ math\filter\fixkalman\kalman_get_input_transition(input_kf)
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_vector ( kalman16_t * kf )
 ```
-
-Получает pointer на входной вектор u.
 
 **Результат:** Входной вектор u.
 
@@ -400,6 +415,8 @@ int: hasAddress address != 0
 <a id="method-capi_eb3263a178f10571"></a>
 ## `kalman_get_observation_process_noise`
 
+Получает pointer на матрицу шума процесса R.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -411,8 +428,6 @@ int: hasAddress address != 0
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_process_noise ( kalman16_observation_t * kfm )
 ```
-
-Получает pointer на матрицу шума процесса R.
 
 **Результат:** Матрица шума процесса R.
 
@@ -432,6 +447,8 @@ math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
 <a id="method-capi_5db71cdc219d6f46"></a>
 ## `kalman_get_observation_transformation`
 
+Получает pointer на матрицу преобразования измерений H.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -443,8 +460,6 @@ math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
 ```c
 RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_transformation ( kalman16_observation_t * kfm )
 ```
-
-Получает pointer на матрицу преобразования измерений H.
 
 **Результат:** Матрица преобразования измерений H.
 
@@ -464,6 +479,8 @@ math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
 <a id="method-capi_50c7ac983bcc3772"></a>
 ## `kalman_get_observation_vector`
 
+Получает pointer на вектор измерения z.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -475,8 +492,6 @@ math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_vector ( kalman16_observation_t * kfm )
 ```
-
-Получает pointer на вектор измерения z.
 
 **Результат:** Вектор измерения z.
 
@@ -496,6 +511,8 @@ math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
 <a id="method-capi_91cfaad17e702608"></a>
 ## `kalman_get_state_transition`
 
+Получает pointer на матрицу перехода состояний A.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -507,8 +524,6 @@ math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition ( kalman16_t * kf )
 ```
-
-Получает pointer на матрицу перехода состояний A.
 
 **Результат:** Матрица перехода состояний А.
 
@@ -528,6 +543,8 @@ math\filter\fixkalman\kalman_get_state_transition(input_kf)
 <a id="method-capi_9bd284fa14da9058"></a>
 ## `kalman_get_state_transition_uc`
 
+Получает pointer на матрицу перехода состояний A.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -539,8 +556,6 @@ math\filter\fixkalman\kalman_get_state_transition(input_kf)
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition_uc ( kalman16_uc_t * kf )
 ```
-
-Получает pointer на матрицу перехода состояний A.
 
 **Результат:** Матрица перехода состояний А.
 
@@ -560,6 +575,8 @@ math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
 <a id="method-capi_a9346de9013bf90a"></a>
 ## `kalman_get_state_vector`
 
+Получает pointer на вектор состояния x.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -571,8 +588,6 @@ math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector ( kalman16_t * kf )
 ```
-
-Получает pointer на вектор состояния x.
 
 **Результат:** Вектор состояния x.
 
@@ -592,6 +607,8 @@ math\filter\fixkalman\kalman_get_state_vector(input_kf)
 <a id="method-capi_5a3c64675543ae11"></a>
 ## `kalman_get_state_vector_uc`
 
+Получает pointer на вектор состояния x.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -603,8 +620,6 @@ math\filter\fixkalman\kalman_get_state_vector(input_kf)
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector_uc ( kalman16_uc_t * kf )
 ```
-
-Получает pointer на вектор состояния x.
 
 **Результат:** Вектор состояния x.
 
@@ -624,6 +639,8 @@ math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
 <a id="method-capi_d2e869bc22b8ffa1"></a>
 ## `kalman_get_system_covariance`
 
+Получает pointer на ковариационную матрицу системы P.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -635,8 +652,6 @@ math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance ( kalman16_t * kf )
 ```
-
-Получает pointer на ковариационную матрицу системы P.
 
 **Результат:** Ковариационная матрица системы.
 
@@ -656,6 +671,8 @@ math\filter\fixkalman\kalman_get_system_covariance(input_kf)
 <a id="method-capi_479e4bfcdc8e514b"></a>
 ## `kalman_get_system_covariance_uc`
 
+Получает pointer на ковариационную матрицу системы P.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -667,8 +684,6 @@ math\filter\fixkalman\kalman_get_system_covariance(input_kf)
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance_uc ( kalman16_uc_t * kf )
 ```
-
-Получает pointer на ковариационную матрицу системы P.
 
 **Результат:** Ковариационная матрица системы.
 
@@ -688,6 +703,8 @@ math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
 <a id="method-capi_be261444cb0a1ffa"></a>
 ## `kalman_get_system_process_noise_uc`
 
+Получает pointer на вектор шума системного процесса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -699,8 +716,6 @@ math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_process_noise_uc ( kalman16_uc_t * kf )
 ```
-
-Получает pointer на вектор шума системного процесса.
 
 **Результат:** Вектор шума процесса.
 
@@ -720,6 +735,8 @@ math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
 <a id="method-capi_56542ba728e14748"></a>
 ## `kalman_observation_initialize`
 
+Устанавливает вектор измерения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -733,8 +750,6 @@ math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
 ```c
 COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * const kfm , uint_fast8_t num_states , uint_fast8_t num_observations )
 ```
-
-Устанавливает вектор измерения
 
 **Нативный результат:** `COLD LEAF NONNULL void`.
 
@@ -754,6 +769,8 @@ math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states i
 <a id="method-capi_22b5f42230814278"></a>
 ## `kalman_predict`
 
+Выполняет этап обновления/прогноза времени.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -766,18 +783,21 @@ math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states i
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
 ```
 
-Выполняет этап обновления/прогноза времени.
-
 **Нативный результат:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
-
-см.: kalman_predict_x
-см.: kalman_predict_P
 
 **Форма вызова [`kalman_predict`](../math.lm2#L1832):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict(input_kf)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict_x
+см.: kalman_predict_P
+
+</details>
 
 **Реализация в заголовке:** [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-212)
 
@@ -788,6 +808,8 @@ math\filter\fixkalman\kalman_predict(input_kf)
 
 <a id="method-capi_ec6b25e2fc8d4eb2"></a>
 ## `kalman_predict_P`
+
+Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
 ### Аргументы
 
@@ -801,18 +823,21 @@ math\filter\fixkalman\kalman_predict(input_kf)
 HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
 ```
 
-Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
-
 **Нативный результат:** `HOT NONNULL void`.
-
-см.: kalman_predict
-см.: kalman_predict_P_tuned
 
 **Форма вызова [`kalman_predict_P`](../math.lm2#L1591):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P(input_kf)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict
+см.: kalman_predict_P_tuned
+
+</details>
 
 **Реализация C:** [fixkalman.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-489)
 
@@ -823,6 +848,8 @@ math\filter\fixkalman\kalman_predict_P(input_kf)
 
 <a id="method-capi_d6ec0fc5b0c5f488"></a>
 ## `kalman_predict_P_tuned`
+
+Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
 ### Аргументы
 
@@ -837,18 +864,21 @@ math\filter\fixkalman\kalman_predict_P(input_kf)
 HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16_t lambda )
 ```
 
-Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
-
 **Нативный результат:** `HOT NONNULL void`.
-
-см.: kalman_predict_tuned
-см.: kalman_predict_P
 
 **Форма вызова [`kalman_predict_P_tuned`](../math.lm2#L1662):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict_tuned
+см.: kalman_predict_P
+
+</details>
 
 **Реализация C:** [fixkalman.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-580)
 
@@ -859,6 +889,8 @@ math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 
 <a id="method-capi_cdb11c268f1cc102"></a>
 ## `kalman_predict_P_tuned_uc`
+
+Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
 ### Аргументы
 
@@ -873,18 +905,21 @@ math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf , fix16_t lambda )
 ```
 
-Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
-
 **Нативный результат:** `HOT NONNULL void`.
-
-см.: kalman_predict_tuned_uc
-см.: kalman_predict_P_uc
 
 **Форма вызова [`kalman_predict_P_tuned_uc`](../math.lm2#L1709):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict_tuned_uc
+см.: kalman_predict_P_uc
+
+</details>
 
 **Реализация C:** [fixkalman.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-637)
 
@@ -895,6 +930,8 @@ math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 
 <a id="method-capi_6f6c1cb8184367ef"></a>
 ## `kalman_predict_P_uc`
+
+Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
 
 ### Аргументы
 
@@ -908,18 +945,21 @@ math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
 ```
 
-Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
-
 **Нативный результат:** `HOT NONNULL void`.
-
-см.: kalman_predict_uc
-см.: kalman_predict_P_tuned_uc
 
 **Форма вызова [`kalman_predict_P_uc`](../math.lm2#L1628):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_uc(input_kf)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict_uc
+см.: kalman_predict_P_tuned_uc
+
+</details>
 
 **Реализация C:** [fixkalman.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-529)
 
@@ -930,6 +970,8 @@ math\filter\fixkalman\kalman_predict_P_uc(input_kf)
 
 <a id="method-capi_3a8b7361528ed6cb"></a>
 ## `kalman_predict_tuned`
+
+Выполняет этап обновления/прогноза времени.
 
 ### Аргументы
 
@@ -944,18 +986,21 @@ math\filter\fixkalman\kalman_predict_P_uc(input_kf)
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , fix16_t lambda )
 ```
 
-Выполняет этап обновления/прогноза времени.
-
 **Нативный результат:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
-
-см.: kalman_predict_x
-см.: kalman_predict_P_tuned
 
 **Форма вызова [`kalman_predict_tuned`](../math.lm2#L1737):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict_x
+см.: kalman_predict_P_tuned
+
+</details>
 
 **Реализация в заголовке:** [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-242)
 
@@ -966,6 +1011,8 @@ math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 
 <a id="method-capi_8e2230a35053dee4"></a>
 ## `kalman_predict_tuned_uc`
+
+Выполняет этап обновления/прогноза времени.
 
 ### Аргументы
 
@@ -980,18 +1027,21 @@ math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * kf , fix16_t lambda )
 ```
 
-Выполняет этап обновления/прогноза времени.
-
 **Нативный результат:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
-
-см.: kalman_predict_x
-см.: kalman_predict_P_tuned
 
 **Форма вызова [`kalman_predict_tuned_uc`](../math.lm2#L1778):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict_x
+см.: kalman_predict_P_tuned
+
+</details>
 
 **Реализация в заголовке:** [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-526)
 
@@ -1002,6 +1052,8 @@ math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 
 <a id="method-capi_c4ea6901ad8e7cbc"></a>
 ## `kalman_predict_uc`
+
+Выполняет этап обновления/прогноза времени.
 
 ### Аргументы
 
@@ -1015,18 +1067,21 @@ math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
 ```
 
-Выполняет этап обновления/прогноза времени.
-
 **Нативный результат:** `NONNULL EXTERN_INLINE_KALMAN void`.
-
-см.: kalman_predict_x
-см.: kalman_predict_P
 
 **Форма вызова [`kalman_predict_uc`](../math.lm2#L1893):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_uc(input_kf)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict_x
+см.: kalman_predict_P
+
+</details>
 
 **Реализация в заголовке:** [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-468)
 
@@ -1037,6 +1092,8 @@ math\filter\fixkalman\kalman_predict_uc(input_kf)
 
 <a id="method-capi_1f78aa14d54ea612"></a>
 ## `kalman_predict_x`
+
+Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
 ### Аргументы
 
@@ -1050,12 +1107,7 @@ math\filter\fixkalman\kalman_predict_uc(input_kf)
 HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
 ```
 
-Выполняет шаг обновления/прогнозирования времени только вектора состояния.
-
 **Нативный результат:** `HOT NONNULL void`.
-
-см.: kalman_predict
-см.: kalman_predict_tuned
 
 **Форма вызова [`kalman_predict_x`](../math.lm2#L1597):**
 
@@ -1076,6 +1128,14 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict
+см.: kalman_predict_tuned
+
+</details>
+
 **Реализация C:** [fixkalman.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-406)
 
 Источник: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L167) · [fixkalman.h:175](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L175)
@@ -1085,6 +1145,8 @@ if: hasItem
 
 <a id="method-capi_9b3683e32df50868"></a>
 ## `kalman_predict_x_uc`
+
+Выполняет шаг обновления/прогнозирования времени только вектора состояния.
 
 ### Аргументы
 
@@ -1098,18 +1160,21 @@ if: hasItem
 HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
 ```
 
-Выполняет шаг обновления/прогнозирования времени только вектора состояния.
-
 **Нативный результат:** `HOT NONNULL void`.
-
-см.: kalman_predict_uc
-см.: kalman_predict_tuned_uc
 
 **Форма вызова [`kalman_predict_x_uc`](../math.lm2#L1634):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_x_uc(input_kf)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: kalman_predict_uc
+см.: kalman_predict_tuned_uc
+
+</details>
 
 **Реализация C:** [fixkalman.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-439)
 

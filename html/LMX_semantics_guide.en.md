@@ -123,7 +123,7 @@ The path `Point\x` selects x. A nested Structure also has an actual **parent** l
 
 ### 2.1 A Structure's name and contents
 
-In `head: contents`, the **head** names the Structure and the contents follow the colon. For example, `f(1)` is a Structure named f containing one atom, 1. Grammar retains that Structure without marking it as a call or declaration. In the role of executable code (**CODE**), it calls method f; when read as data, it remains Structure f.
+In `head: contents`, the **head** names the Structure and the contents follow the colon. For example, `f(1)` is a Structure named f containing one value, 1. Grammar retains that Structure without marking it as a call or declaration. In the role of executable code (**CODE**), it calls method f; when read as data, it remains Structure f.
 
 The following compact, short and vertical forms describe one Structure with head int and contents count, 3:
 
@@ -1420,5 +1420,11 @@ A **Table** is data read by a selected method. For example, the illustrative ent
 ### 9.7 Shared source-processing rules
 
 Interpretation and native execution use the same parsing and grouping rules: expressions and argument boundaries keep the same meaning. [Expression grouping](LMX_semantics.en.md#assignment-inside-expression)
+
+### 9.8 Calling another language
+
+`c.*` and `py.*` are gateways to C and Python. For example, `c.sqrt` is passed to the C environment, while `py.math.sqrt` selects `sqrt` from a Python module. The parser and graph builder treat each name as one **atom**, an indivisible part of the notation. Gateway arguments use the common LMX parser and translator.
+
+The same principle preserves the shared meaning of types and operators. The graph builder knows primitive types so it can store finished values and arrays. The parser recognizes every grammar-defined compound operator, such as `:=` and `**`, as a whole. Their spellings do not split into independent signs. [Gateway forms](LMX_grammar.en.md#foreign).
 
 For the full language contracts, continue with [semantics](LMX_semantics.en.md). The [grammar](LMX_grammar.en.md) gives the source forms, and the [comparative pattern examples](patterns.en.md) apply them in larger programs.

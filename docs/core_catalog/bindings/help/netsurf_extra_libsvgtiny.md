@@ -39,6 +39,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_6cf4d2e35be6982c"></a>
 ## `svgtiny_create`
 
+Create a new svgtiny_diagram structure.
+
 ### Arguments
 
 No arguments.
@@ -48,8 +50,6 @@ No arguments.
 ```c
 struct svgtiny_diagram * svgtiny_create ( void )
 ```
-
-Create a new svgtiny_diagram structure.
 
 **Native result:** `struct svgtiny_diagram *`.
 
@@ -81,6 +81,8 @@ Source: [svgtiny.c:1297](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 <a id="method-capi_352a1c0fb5fe6ac7"></a>
 ## `svgtiny_free`
 
+Free all memory used by a diagram.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -90,8 +92,6 @@ Source: [svgtiny.c:1297](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 ```c
 void svgtiny_free ( struct svgtiny_diagram * svg )
 ```
-
-Free all memory used by a diagram.
 
 **Native result:** `void`.
 
@@ -111,6 +111,8 @@ Source: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 <a id="method-capi_58bd4a7e8160fa7a"></a>
 ## `svgtiny_parse`
 
+Parse a block of memory into a svgtiny_diagram.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -127,8 +129,6 @@ Source: [svgtiny.c:1353](https://github.com/netsurf-browser/libsvgtiny/blob/8484
 ```c
 svgtiny_code svgtiny_parse ( struct svgtiny_diagram * diagram , const char * buffer , size_t size , const char * url , int width , int height )
 ```
-
-Parse a block of memory into a svgtiny_diagram.
 
 **Native result:** `svgtiny_code`.
 

@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_18caf5ebfbf9e9b5"></a>
 ## `ccdEq`
 
+Returns true if a and b equal. *
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,8 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 _ccd_inline int ccdEq ( ccd_real_t a , ccd_real_t b )
 ```
-
-Returns true if a and b equal. *
 
 **Native result:** `_ccd_inline int`.
 
@@ -69,6 +69,8 @@ Source: [vec3.h:109](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_918d28002d0c9ea3"></a>
 ## `ccdFirstDirDefault`
 
+Default first direction.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -80,8 +82,6 @@ Source: [vec3.h:109](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec3_t * dir )
 ```
-
-Default first direction.
 
 **Native result:** `void`.
 
@@ -101,6 +101,8 @@ Source: [ccd.h:72](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 <a id="method-capi_6bc0a889cada71cd"></a>
 ## `ccdGJKIntersect`
 
+Returns true if two given objects interest.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -114,8 +116,6 @@ Source: [ccd.h:72](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 ```c
 CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
 ```
-
-Returns true if two given objects interest.
 
 **Native result:** `int`.
 
@@ -135,6 +135,8 @@ Source: [ccd.h:93](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 <a id="method-capi_644b2984617de276"></a>
 ## `ccdGJKPenetration`
 
+Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned. It means that if obj2 is translated by distance depth in direction dir objects will have touching contact, pos should be position in global coordinates where force should take a place.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -152,7 +154,16 @@ Source: [ccd.h:93](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
 ```
 
-Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned. It means that if obj2 is translated by distance depth in direction dir objects will have touching contact, pos should be position in global coordinates where force should take a place.
+**Native result:** `int`.
+
+**Call shape [`ccdGJKPenetration`](../geo.lm2#L1445):**
+
+```lm2
+geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 CCD+EPA algorithm is used.
 
@@ -161,13 +172,7 @@ if given non-NULL pointers.
 If obj1 and obj2 don't intersect -1 is returned.
 If memory allocation fails -2 is returned.
 
-**Native result:** `int`.
-
-**Call shape [`ccdGJKPenetration`](../geo.lm2#L1445):**
-
-```lm2
-geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
-```
+</details>
 
 **C implementation:** [ccd.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-175)
 
@@ -178,6 +183,8 @@ Source: [ccd.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 
 <a id="method-capi_0eed090aaae55860"></a>
 ## `ccdGJKSeparate`
+
+This function computes separation vector of two objects. Separation vector is minimal translation of obj2 to get obj1 and obj2 speparated (without intersection). Returns 0 if obj1 and obj2 intersect and sep is filled with translation vector. If obj1 and obj2 don't intersect -1 is returned. If memory allocation fails -2 is returned.
 
 ### Arguments
 
@@ -193,8 +200,6 @@ Source: [ccd.h:110](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 ```c
 CCD_EXPORT int ccdGJKSeparate ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_vec3_t * sep )
 ```
-
-This function computes separation vector of two objects. Separation vector is minimal translation of obj2 to get obj1 and obj2 speparated (without intersection). Returns 0 if obj1 and obj2 intersect and sep is filled with translation vector. If obj1 and obj2 don't intersect -1 is returned. If memory allocation fails -2 is returned.
 
 **Native result:** `int`.
 
@@ -226,6 +231,8 @@ Source: [ccd.h:99](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 <a id="method-capi_ffea12cdf4f1104c"></a>
 ## `ccdIsZero`
 
+Returns true if val is zero. *
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -237,8 +244,6 @@ Source: [ccd.h:99](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b44337
 ```c
 _ccd_inline int ccdIsZero ( ccd_real_t val )
 ```
-
-Returns true if val is zero. *
 
 **Native result:** `_ccd_inline int`.
 
@@ -258,6 +263,8 @@ Source: [vec3.h:107](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_ebb31df8d0febb52"></a>
 ## `ccdMPRIntersect`
 
+Returns true if two given objects intersect - MPR algorithm is used.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -271,8 +278,6 @@ Source: [vec3.h:107](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 CCD_EXPORT int ccdMPRIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
 ```
-
-Returns true if two given objects intersect - MPR algorithm is used.
 
 **Native result:** `int`.
 
@@ -292,6 +297,8 @@ Source: [ccd.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 <a id="method-capi_4c3090e68d08eb34"></a>
 ## `ccdMPRPenetration`
 
+Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned, i.e. if obj2 is translated by computed depth in resulting direction obj1 and obj2 would have touching contact. Position is point in global coordinates where force should take a place.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -309,13 +316,6 @@ Source: [ccd.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
 ```
 
-Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned, i.e. if obj2 is translated by computed depth in resulting direction obj1 and obj2 would have touching contact. Position is point in global coordinates where force should take a place.
-
-Minkowski Portal Refinement algorithm is used (MPR, a.k.a. XenoCollide,
-see Game Programming Gem 7).
-
-Returns 0 if obj1 and obj2 intersect, otherwise -1 is returned.
-
 **Native result:** `int`.
 
 **Call shape [`ccdMPRPenetration`](../geo.lm2#L1458):**
@@ -323,6 +323,16 @@ Returns 0 if obj1 and obj2 intersect, otherwise -1 is returned.
 ```lm2
 geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Minkowski Portal Refinement algorithm is used (MPR, a.k.a. XenoCollide,
+see Game Programming Gem 7).
+
+Returns 0 if obj1 and obj2 intersect, otherwise -1 is returned.
+
+</details>
 
 **C implementation:** [mpr.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fmpr.c&lang=en#line-117)
 
@@ -365,6 +375,8 @@ Source: [quat.h:40](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 <a id="method-capi_7b9683dbd9ca0f47"></a>
 ## `ccdQuatInvert`
 
+Inverts quaternion. Returns 0 on success.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -376,8 +388,6 @@ Source: [quat.h:40](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 ```c
 _ccd_inline int ccdQuatInvert ( ccd_quat_t * q )
 ```
-
-Inverts quaternion. Returns 0 on success.
 
 **Native result:** `_ccd_inline int`.
 
@@ -458,6 +468,8 @@ Source: [quat.h:37](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 <a id="method-capi_e203008ee5d99d0c"></a>
 ## `ccdQuatLen2`
 
+* INLINES ***
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -469,8 +481,6 @@ Source: [quat.h:37](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 ```c
 _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
 ```
-
-* INLINES ***
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
@@ -505,6 +515,8 @@ Source: [quat.h:74](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 <a id="method-capi_f253d37051c5c50e"></a>
 ## `ccdQuatMul`
 
+q = q * q2
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -517,8 +529,6 @@ Source: [quat.h:74](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 ```c
 _ccd_inline void ccdQuatMul ( ccd_quat_t * q , const ccd_quat_t * q2 )
 ```
-
-q = q * q2
 
 **Native result:** `_ccd_inline void`.
 
@@ -538,6 +548,8 @@ Source: [quat.h:49](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 <a id="method-capi_42616380d128f77b"></a>
 ## `ccdQuatMul2`
 
+q = a * b
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -551,8 +563,6 @@ Source: [quat.h:49](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 ```c
 _ccd_inline void ccdQuatMul2 ( ccd_quat_t * q , const ccd_quat_t * a , const ccd_quat_t * b )
 ```
-
-q = a * b
 
 **Native result:** `_ccd_inline void`.
 
@@ -602,6 +612,8 @@ Source: [quat.h:42](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 <a id="method-capi_8bc38776e0e76ce2"></a>
 ## `ccdQuatRotVec`
 
+Rotate vector v by quaternion q.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -614,8 +626,6 @@ Source: [quat.h:42](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 ```c
 _ccd_inline void ccdQuatRotVec ( ccd_vec3_t * v , const ccd_quat_t * q )
 ```
-
-Rotate vector v by quaternion q.
 
 **Native result:** `_ccd_inline void`.
 
@@ -732,6 +742,8 @@ Source: [quat.h:44](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 <a id="method-capi_2c82d3cdedfa1202"></a>
 ## `ccdSign`
 
+Returns sign of value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -743,8 +755,6 @@ Source: [quat.h:44](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b4433
 ```c
 _ccd_inline int ccdSign ( ccd_real_t val )
 ```
-
-Returns sign of value.
 
 **Native result:** `_ccd_inline int`.
 
@@ -764,6 +774,8 @@ Source: [vec3.h:105](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_65a3968744a01d79"></a>
 ## `ccdVec3Add`
 
+Adds coordinates of vector w to vector v. v = v + w
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -776,8 +788,6 @@ Source: [vec3.h:105](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline void ccdVec3Add ( ccd_vec3_t * v , const ccd_vec3_t * w )
 ```
-
-Adds coordinates of vector w to vector v. v = v + w
 
 **Native result:** `_ccd_inline void`.
 
@@ -797,6 +807,8 @@ Source: [vec3.h:151](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_61e04c44a0b49cee"></a>
 ## `ccdVec3Copy`
 
+v = w
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -809,8 +821,6 @@ Source: [vec3.h:151](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline void ccdVec3Copy ( ccd_vec3_t * v , const ccd_vec3_t * w )
 ```
-
-v = w
 
 **Native result:** `_ccd_inline void`.
 
@@ -830,6 +840,8 @@ Source: [vec3.h:141](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_c4ca968e6236c1df"></a>
 ## `ccdVec3Cross`
 
+Cross product: d = a x b.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -843,8 +855,6 @@ Source: [vec3.h:141](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline void ccdVec3Cross ( ccd_vec3_t * d , const ccd_vec3_t * a , const ccd_vec3_t * b )
 ```
-
-Cross product: d = a x b.
 
 **Native result:** `_ccd_inline void`.
 
@@ -864,6 +874,8 @@ Source: [vec3.h:177](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_327f50326bad13d0"></a>
 ## `ccdVec3Dist2`
 
+Returns distance between a and b.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -876,8 +888,6 @@ Source: [vec3.h:177](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline ccd_real_t ccdVec3Dist2 ( const ccd_vec3_t * a , const ccd_vec3_t * b )
 ```
-
-Returns distance between a and b.
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
@@ -897,6 +907,8 @@ Source: [vec3.h:133](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_9ba547e077fffd17"></a>
 ## `ccdVec3Dot`
 
+Dot product of two vectors.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -909,8 +921,6 @@ Source: [vec3.h:133](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline ccd_real_t ccdVec3Dot ( const ccd_vec3_t * a , const ccd_vec3_t * b )
 ```
-
-Dot product of two vectors.
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
@@ -930,6 +940,8 @@ Source: [vec3.h:172](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_9fc95c637d97b8f2"></a>
 ## `ccdVec3Eq`
 
+Returns true if a and b equal.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -942,8 +954,6 @@ Source: [vec3.h:172](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline int ccdVec3Eq ( const ccd_vec3_t * a , const ccd_vec3_t * b )
 ```
-
-Returns true if a and b equal.
 
 **Native result:** `_ccd_inline int`.
 
@@ -963,6 +973,8 @@ Source: [vec3.h:123](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_5109b193bd6148bd"></a>
 ## `ccdVec3Len2`
 
+Returns squared length of vector.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -974,8 +986,6 @@ Source: [vec3.h:123](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline ccd_real_t ccdVec3Len2 ( const ccd_vec3_t * v )
 ```
-
-Returns squared length of vector.
 
 **Native result:** `_ccd_inline ccd_real_t`.
 
@@ -995,6 +1005,8 @@ Source: [vec3.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_37658ec0b8f4e19a"></a>
 ## `ccdVec3Normalize`
 
+Normalizes given vector to unit length.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1006,8 +1018,6 @@ Source: [vec3.h:128](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline void ccdVec3Normalize ( ccd_vec3_t * d )
 ```
-
-Normalizes given vector to unit length.
 
 **Native result:** `_ccd_inline void`.
 
@@ -1027,6 +1037,8 @@ Source: [vec3.h:166](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_3a8687f038a297c4"></a>
 ## `ccdVec3PointSegmentDist2`
 
+Returns distance^2 of point P to segment ab. If witness is non-NULL it is filled with coordinates of point from which was computed distance to point P.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1041,8 +1053,6 @@ Source: [vec3.h:166](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointSegmentDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , ccd_vec3_t * witness )
 ```
-
-Returns distance^2 of point P to segment ab. If witness is non-NULL it is filled with coordinates of point from which was computed distance to point P.
 
 **Native result:** `ccd_real_t`.
 
@@ -1062,6 +1072,8 @@ Source: [vec3.h:183](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_ebb5b32ca7e38679"></a>
 ## `ccdVec3PointTriDist2`
 
+Returns distance^2 of point P from triangle formed by triplet a, b, c. If witness vector is provided it is filled with coordinates of point from which was computed distance to point P.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1077,8 +1089,6 @@ Source: [vec3.h:183](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointTriDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , const ccd_vec3_t * c , ccd_vec3_t * witness )
 ```
-
-Returns distance^2 of point P from triangle formed by triplet a, b, c. If witness vector is provided it is filled with coordinates of point from which was computed distance to point P.
 
 **Native result:** `ccd_real_t`.
 
@@ -1098,6 +1108,8 @@ Source: [vec3.h:193](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_01c6a315019a2b31"></a>
 ## `ccdVec3Scale`
 
+d = d * k;
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1110,8 +1122,6 @@ Source: [vec3.h:193](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline void ccdVec3Scale ( ccd_vec3_t * d , ccd_real_t k )
 ```
-
-d = d * k;
 
 **Native result:** `_ccd_inline void`.
 
@@ -1164,6 +1174,8 @@ Source: [vec3.h:139](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_4bbf79f8cdcee0c5"></a>
 ## `ccdVec3Sub`
 
+Substracts coordinates of vector w from vector v. v = v - w
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1176,8 +1188,6 @@ Source: [vec3.h:139](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline void ccdVec3Sub ( ccd_vec3_t * v , const ccd_vec3_t * w )
 ```
-
-Substracts coordinates of vector w from vector v. v = v - w
 
 **Native result:** `_ccd_inline void`.
 
@@ -1197,6 +1207,8 @@ Source: [vec3.h:146](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 <a id="method-capi_f885b45c72994398"></a>
 ## `ccdVec3Sub2`
 
+d = v - w
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1210,8 +1222,6 @@ Source: [vec3.h:146](https://github.com/danfis/libccd/blob/7931e764a19ef6b21b443
 ```c
 _ccd_inline void ccdVec3Sub2 ( ccd_vec3_t * d , const ccd_vec3_t * v , const ccd_vec3_t * w )
 ```
-
-d = v - w
 
 **Native result:** `_ccd_inline void`.
 

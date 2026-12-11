@@ -46,6 +46,13 @@
   image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать структуру декодирования со значениями по умолчанию
+
+  </details>
+
   **Реализация C:** [dmtxdecode.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-28)
 
   Источник: [dmtxdecode.c:19](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtxdecode.c#L19) · [dmtx.h:570](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L570)
@@ -102,6 +109,13 @@
   image\barcode\libdmtx\dmtxEncodeCreate()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать структуру кодирования со значениями по умолчанию
+
+  </details>
+
   **Реализация C:** [dmtxencode.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-29)
 
   Источник: [dmtxencode.c:24](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtxencode.c#L24) · [dmtx.h:558](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L558)
@@ -135,6 +149,15 @@
   ```lm2
   image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  1) подсчитайте, сколько кодовых слов потребуется для кодирования всего этого 2) возьмите максимальное количество N количества кодовых слов, разделенное на 3
+  3) , используя минимальный размер символа, который может вместить N кодовых слов:
+  4) создайте несколько штрих-кодов с итерациями увеличения количества входных кодовых слов, пока не зайдете слишком далеко. 5) если кодовые слова остаются после заполнения штрих-кодов R, G и B, вернитесь к 3 и попробуйте использовать следующий больший размер 6) возьмите 3 разные созданные вами изображения и запишите новый штрих-код
+
+  </details>
 
   **Реализация C:** [dmtxencode.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-282)
 
@@ -228,6 +251,13 @@
   image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  XXX
+
+  </details>
+
   **Реализация C:** [dmtximage.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-63)
 
   Источник: [dmtximage.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtximage.c#L57) · [dmtx.h:596](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L596)
@@ -320,6 +350,13 @@
   image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделить memory для сообщения
+
+  </details>
+
   **Реализация C:** [dmtxmessage.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-24)
 
   Источник: [dmtxmessage.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtxmessage.c#L17) · [dmtx.h:592](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L592)
@@ -339,6 +376,13 @@
   ```lm2
   image\barcode\libdmtx\dmtxRegionCreate(input_reg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создать копию существующей структуры региона
+
+  </details>
 
   **Реализация C:** [dmtxregion.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-26)
 
@@ -501,6 +545,14 @@
   image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Вам следует повторно воздействовать на сообщение с результатом этого вызова, поскольку результат NULL означает, что сообщение освобождается и больше не должно использоваться.
+  пример: сообщение = dmtxDecodePopulatedArray (sizeidx, сообщение, исправление);
+
+  </details>
+
   **Реализация C:** [dmtxdecode.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-382)
 
   Источник: [dmtxdecode.c:371](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtxdecode.c#L371) · [dmtx.h:578](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2dacb31ab0faa94c1acc/dmtx.h#L578)
@@ -602,6 +654,13 @@
   ```lm2
   image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получает строку символа и столбец и возвращает статус. DmtxModuleOn / !DmtxModuleOn (DmtxModuleOff) DmtxModuleAssigned DmtxModuleVisited DmtxModuleData / !DmtxModuleData (DmtxModuleAlignment) строка и столбец выражаются в координатах символа, поэтому (0,0)  — пересечение "L"
+
+  </details>
 
   **Реализация C:** [dmtxplacemod.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=ru#line-26)
 
@@ -861,6 +920,13 @@ EdgeLength:
   ```lm2
   image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Копировать содержимое матрицы
+
+  </details>
 
   **Реализация C:** [dmtxmatrix3.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-24)
 

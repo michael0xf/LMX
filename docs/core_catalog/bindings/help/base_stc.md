@@ -93,6 +93,8 @@ Source: [coroutine.h:376](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc6
 <a id="method-capi_38783cc945abaa7f"></a>
 ## `c_basehash_n`
 
+General functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -105,8 +107,6 @@ Source: [coroutine.h:376](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc6
 ```c
 STC_INLINE size_t c_basehash_n ( const void * key , isize len )
 ```
-
-General functions
 
 **Native result:** `STC_INLINE size_t`.
 
@@ -187,6 +187,8 @@ Source: [common.h:263](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_0053192868758f75"></a>
 ## `c_next_pow2`
 
+get next power of two
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -198,8 +200,6 @@ Source: [common.h:263](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 STC_INLINE isize c_next_pow2 ( isize n )
 ```
-
-get next power of two
 
 **Native result:** `STC_INLINE isize`.
 
@@ -219,6 +219,8 @@ Source: [common.h:284](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_661e888bfe3d7e20"></a>
 ## `c_popcount`
 
+Similar to boost::dynamic_bitset / std::bitset
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -231,7 +233,28 @@ Source: [common.h:284](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 STC_INLINE int c_popcount ( uintptr_t x )
 ```
 
-Similar to boost::dynamic_bitset / std::bitset
+**Native result:** `STC_INLINE int`.
+
+**Call shape [`c_popcount`](../seq.lm2#L7431):**
+
+```lm2
+seq\stc\c_popcount(input_x)
+```
+
+<a id="worked-capi_661e888bfe3d7e20"></a>
+**LMX example · `c_popcount`**
+
+Compare the result of `c_popcount` with a threshold of 16, including the boundary.
+
+```lm2
+int: measured seq\stc\c_popcount(x)
+int: atLeast16 measured >= 16
+```
+
+The test is false for 15 and true for 16. The measured value remains available.
+
+<details>
+<summary>Details from the library documentation</summary>
 
 #include <stdio.h>
 #include "cbits.h"
@@ -259,25 +282,7 @@ puts("");
 cbits_drop(&bset);
 }
 
-**Native result:** `STC_INLINE int`.
-
-**Call shape [`c_popcount`](../seq.lm2#L7431):**
-
-```lm2
-seq\stc\c_popcount(input_x)
-```
-
-<a id="worked-capi_661e888bfe3d7e20"></a>
-**LMX example · `c_popcount`**
-
-Compare the result of `c_popcount` with a threshold of 16, including the boundary.
-
-```lm2
-int: measured seq\stc\c_popcount(x)
-int: atLeast16 measured >= 16
-```
-
-The test is false for 15 and true for 16. The measured value remains available.
+</details>
 
 **Implementation in header — source variants:** [cbits.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-73) · [cbits.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-75) · [cbits.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-77)
 
@@ -814,6 +819,8 @@ Source: [coroutine.h:241](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc6
 <a id="method-capi_5dce750745df44fd"></a>
 ## `cco_time`
 
+64-bit value representing 1/10th usecs since Jan 1 1601, 00:00 UTC
+
 ### Arguments
 
 No arguments.
@@ -823,8 +830,6 @@ No arguments.
 ```c
 static inline double cco_time ( void )
 ```
-
-64-bit value representing 1/10th usecs since Jan 1 1601, 00:00 UTC
 
 **Native result:** `double`.
 
@@ -1010,6 +1015,8 @@ Source: [coption.h:89](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_f805820a4f496ba2"></a>
 ## `coption_permute_`
 
+move argv[j] over n elements to the left
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1021,8 +1028,6 @@ Source: [coption.h:89](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 static void coption_permute_ ( char * argv [ ] , int j , int n )
 ```
-
-move argv[j] over n elements to the left
 
 **Native result:** `void`.
 
@@ -1259,6 +1264,8 @@ Source: [random.h:188](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_077602592beeda33"></a>
 ## `crand32_uint_r`
 
+Minimum period length 2^32 per stream. 2^31 streams (odd numbers only)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1271,8 +1278,6 @@ Source: [random.h:188](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 STC_INLINE uint32_t crand32_uint_r ( crand32 * rng , uint32_t stream )
 ```
-
-Minimum period length 2^32 per stream. 2^31 streams (odd numbers only)
 
 **Native result:** `STC_INLINE uint32_t`.
 
@@ -1621,6 +1626,8 @@ Source: [random.h:105](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_0453ddda334a88dd"></a>
 ## `crand64_uint_r`
 
+Minimum period length 2^64 per stream. 2^63 streams (odd numbers only)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1633,8 +1640,6 @@ Source: [random.h:105](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 STC_INLINE uint64_t crand64_uint_r ( crand64 * rng , uint64_t stream )
 ```
-
-Minimum period length 2^64 per stream. 2^63 streams (odd numbers only)
 
 **Native result:** `STC_INLINE uint64_t`.
 
@@ -1716,6 +1721,8 @@ Source: [random.h:139](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_db858b3d4647e394"></a>
 ## `cregex_captures`
 
+number of capture groups in a regex pattern, excluding the full match capture (0)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1727,8 +1734,6 @@ Source: [random.h:139](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 int cregex_captures ( const cregex * re )
 ```
-
-number of capture groups in a regex pattern, excluding the full match capture (0)
 
 **Native result:** `int`.
 
@@ -1779,6 +1784,8 @@ Source: [cregex.h:95](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 <a id="method-capi_d90cde3232737fe3"></a>
 ## `cregex_compile_pro`
 
+compile a regex from a pattern. return CREG_OK, or negative error code on failure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1793,11 +1800,6 @@ Source: [cregex.h:95](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 int cregex_compile_pro ( cregex * re , const char * pattern , int cflags )
 ```
 
-compile a regex from a pattern. return CREG_OK, or negative error code on failure.
-
----------------------------------------------------------------
-API functions
-
 **Native result:** `int`.
 
 **Call shape [`cregex_compile_pro`](../seq.lm2#L6877):**
@@ -1805,6 +1807,14 @@ API functions
 ```lm2
 seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+---------------------------------------------------------------
+API functions
+
+</details>
 
 **C implementation:** [cregex_prv.c:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1276)
 
@@ -1816,6 +1826,8 @@ Source: [cregex_prv.c:1271](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99f
 <a id="method-capi_2b33d15869e33f3d"></a>
 ## `cregex_drop`
 
+destroy regex
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1825,8 +1837,6 @@ Source: [cregex_prv.c:1271](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99f
 ```c
 void cregex_drop ( cregex * re )
 ```
-
-destroy regex
 
 **Native result:** `void`.
 
@@ -1921,6 +1931,8 @@ Source: [cregex.h:123](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_3b5387cc6267165d"></a>
 ## `cregex_make`
 
+construct and return a regex from a pattern. return CREG_OK, or negative error code on failure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1933,8 +1945,6 @@ Source: [cregex.h:123](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 STC_INLINE cregex cregex_make ( const char * pattern , int cflags )
 ```
-
-construct and return a regex from a pattern. return CREG_OK, or negative error code on failure.
 
 **Native result:** `STC_INLINE cregex`.
 
@@ -1986,6 +1996,8 @@ Source: [cregex.h:120](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_9a4e35cc19ed9451"></a>
 ## `cregex_match_aio`
 
+match + compile RE pattern
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1999,8 +2011,6 @@ Source: [cregex.h:120](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 int cregex_match_aio ( const char * pattern , const char * input , csview match [ ] )
 ```
-
-match + compile RE pattern
 
 **Native result:** `int`.
 
@@ -2084,6 +2094,8 @@ Source: [cregex.h:126](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_30b65a9b776c12cd"></a>
 ## `cregex_match_pro`
 
+return CREG_OK, CREG_NOMATCH or CREG_MATCHERROR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2098,8 +2110,6 @@ Source: [cregex.h:126](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 int cregex_match_pro ( const cregex * re , const char * input , csview match [ ] , int mflags )
 ```
-
-return CREG_OK, CREG_NOMATCH or CREG_MATCHERROR.
 
 **Native result:** `int`.
 
@@ -2151,6 +2161,8 @@ Source: [cregex.h:115](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_cfab0a381cc59115"></a>
 ## `cregex_replace`
 
+replace const char* input with replace using regular expression pattern
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2164,8 +2176,6 @@ Source: [cregex.h:115](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 STC_INLINE cstr cregex_replace ( const cregex * re , const char * input , const char * replace )
 ```
-
-replace const char* input with replace using regular expression pattern
 
 **Native result:** `STC_INLINE cstr`.
 
@@ -2217,6 +2227,8 @@ Source: [cregex.h:157](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_8713da8435ae9b33"></a>
 ## `cregex_replace_aio_pro`
 
+replace + compile RE pattern, and extra arguments
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2233,8 +2245,6 @@ Source: [cregex.h:157](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 cstr cregex_replace_aio_pro ( const char * pattern , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int crflags )
 ```
-
-replace + compile RE pattern, and extra arguments
 
 **Native result:** `cstr`.
 
@@ -2254,6 +2264,8 @@ Source: [cregex.h:153](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_9bc40a34a2ded929"></a>
 ## `cregex_replace_pro`
 
+replace csview input with replace using regular expression pattern
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2270,8 +2282,6 @@ Source: [cregex.h:153](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 cstr cregex_replace_pro ( const cregex * re , csview input , const char * replace , int count , bool ( * transform ) ( int group , csview match , cstr * result ) , int rflags )
 ```
-
-replace csview input with replace using regular expression pattern
 
 **Native result:** `cstr`.
 
@@ -2291,6 +2301,8 @@ Source: [cregex.h:142](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_d73ba06d5a316230"></a>
 ## `csview_advance`
 
+csview is a non-zero-terminated string view.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2303,8 +2315,6 @@ Source: [cregex.h:142](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 csview_iter csview_advance ( csview_iter it , isize u8pos )
 ```
-
-csview is a non-zero-terminated string view.
 
 **Native result:** `csview_iter`.
 
@@ -2324,6 +2334,8 @@ Source: [csview.h:23](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 <a id="method-capi_3d136fae3eabdd3e"></a>
 ## `csview_begin`
 
+utf8 iterator
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2335,8 +2347,6 @@ Source: [csview.h:23](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 ```c
 STC_INLINE csview_iter csview_begin ( const csview * self )
 ```
-
-utf8 iterator
 
 **Native result:** `STC_INLINE csview_iter`.
 
@@ -2384,6 +2394,8 @@ Source: [csview.h:48](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 <a id="method-capi_4b3d9d7666f1931d"></a>
 ## `csview_cmp`
 
+---- Container helper functions ----
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2396,8 +2408,6 @@ Source: [csview.h:48](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 ```c
 STC_INLINE int csview_cmp ( const csview * x , const csview * y )
 ```
-
----- Container helper functions ----
 
 **Native result:** `STC_INLINE int`.
 
@@ -2848,6 +2858,8 @@ Source: [csview.h:157](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_3f771b71a4b7c883"></a>
 ## `csview_iequals_sv`
 
+---- case insensitive ----
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2860,8 +2872,6 @@ Source: [csview.h:157](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 STC_INLINE bool csview_iequals_sv ( csview sv1 , csview sv2 )
 ```
-
----- case insensitive ----
 
 **Native result:** `STC_INLINE bool`.
 
@@ -3326,6 +3336,8 @@ Source: [csview.h:41](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 <a id="method-capi_745660c36cb4cebd"></a>
 ## `csview_u8_from`
 
+utf8
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3339,8 +3351,6 @@ Source: [csview.h:41](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 ```c
 STC_INLINE csview csview_u8_from ( const char * str , isize u8pos , isize u8len )
 ```
-
-utf8
 
 **Native result:** `STC_INLINE csview`.
 
@@ -3545,6 +3555,8 @@ Source: [zsview.h:132](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_4bc26f6ed19700b1"></a>
 ## `zsview_begin`
 
+utf8 iterator
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3556,8 +3568,6 @@ Source: [zsview.h:132](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 STC_INLINE zsview_iter zsview_begin ( const zsview * self )
 ```
-
-utf8 iterator
 
 **Native result:** `STC_INLINE zsview_iter`.
 
@@ -3821,6 +3831,8 @@ Source: [zsview.h:51](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 <a id="method-capi_3cc4a3f619bb1c22"></a>
 ## `zsview_from`
 
+zsview is a zero-terminated string view.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3832,8 +3844,6 @@ Source: [zsview.h:51](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 ```c
 STC_INLINE zsview zsview_from ( const char * str )
 ```
-
-zsview is a zero-terminated string view.
 
 **Native result:** `STC_INLINE zsview`.
 
@@ -3884,6 +3894,8 @@ Source: [zsview.h:69](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 <a id="method-capi_1eadc6a5e8253623"></a>
 ## `zsview_hash`
 
+---- Container helper functions ----
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3895,8 +3907,6 @@ Source: [zsview.h:69](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0
 ```c
 STC_INLINE size_t zsview_hash ( const zsview * self )
 ```
-
----- Container helper functions ----
 
 **Native result:** `STC_INLINE size_t`.
 
@@ -4009,6 +4019,8 @@ Source: [zsview.h:153](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_a1cafb48086e35fb"></a>
 ## `zsview_iequals`
 
+---- case insensitive ----
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4021,8 +4033,6 @@ Source: [zsview.h:153](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 STC_INLINE bool zsview_iequals ( zsview zs , const char * str )
 ```
-
----- case insensitive ----
 
 **Native result:** `STC_INLINE bool`.
 
@@ -4316,6 +4326,8 @@ Source: [zsview.h:103](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 <a id="method-capi_9a099be311f3148f"></a>
 ## `zsview_u8_from_pos`
 
+utf8
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4328,8 +4340,6 @@ Source: [zsview.h:103](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a
 ```c
 STC_INLINE zsview zsview_u8_from_pos ( zsview zs , isize u8pos )
 ```
-
-utf8
 
 **Native result:** `STC_INLINE zsview`.
 

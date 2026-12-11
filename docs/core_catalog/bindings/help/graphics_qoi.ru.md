@@ -33,6 +33,8 @@ DecodeInvalidHeader:
 <a id="method-capi_3d56ff4bdb00c6eb"></a>
 ## `qoi_decode`
 
+Декодируйте изображение QOI из memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -48,12 +50,6 @@ DecodeInvalidHeader:
 void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channels )
 ```
 
-Декодируйте изображение QOI из memory.
-
-function либо возвращает NULL в случае сбоя (неверные parameter или сбой malloc), либо pointer на декодированные пиксели. В случае успеха структура qoi_desc заполняется описанием из заголовка файла.
-
-После использования возвращаемые данные пикселей должны иметь вид free()d.
-
 **Нативный результат:** `void *`.
 
 **Форма вызова [`qoi_decode`](../image.lm2#L73883):**
@@ -61,6 +57,15 @@ function либо возвращает NULL в случае сбоя (невер
 ```lm2
 image\qoi\qoi_decode(input_data input_size input_desc input_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function либо возвращает NULL в случае сбоя (неверные parameter или сбой malloc), либо pointer на декодированные пиксели. В случае успеха структура qoi_desc заполняется описанием из заголовка файла.
+
+После использования возвращаемые данные пикселей должны иметь вид free()d.
+
+</details>
 
 **Реализация в заголовке:** [qoi.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-488)
 
@@ -71,6 +76,8 @@ image\qoi\qoi_decode(input_data input_size input_desc input_channels)
 
 <a id="method-capi_de18374fa8b80584"></a>
 ## `qoi_encode`
+
+Закодируйте необработанные пиксели RGB или RGBA в изображение QOI в memory.
 
 ### Аргументы
 
@@ -86,12 +93,6 @@ image\qoi\qoi_decode(input_data input_size input_desc input_channels)
 void * qoi_encode ( const void * data , const qoi_desc * desc , int * out_len )
 ```
 
-Закодируйте необработанные пиксели RGB или RGBA в изображение QOI в memory.
-
-function либо возвращает NULL в случае сбоя (неверные parameter или сбой malloc), либо pointer на закодированные данные в случае успеха. В случае успеха out_len устанавливается на размер закодированных данных в byte.
-
-После использования возвращаемые данные qoi должны иметь вид free()d.
-
 **Нативный результат:** `void *`.
 
 **Форма вызова [`qoi_encode`](../image.lm2#L73898):**
@@ -99,6 +100,15 @@ function либо возвращает NULL в случае сбоя (невер
 ```lm2
 image\qoi\qoi_encode(input_data input_desc input_out_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function либо возвращает NULL в случае сбоя (неверные parameter или сбой malloc), либо pointer на закодированные данные в случае успеха. В случае успеха out_len устанавливается на размер закодированных данных в byte.
+
+После использования возвращаемые данные qoi должны иметь вид free()d.
+
+</details>
 
 **Реализация в заголовке:** [qoi.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-356)
 
@@ -109,6 +119,8 @@ image\qoi\qoi_encode(input_data input_desc input_out_len)
 
 <a id="method-capi_0f9e4e5c78e5c435"></a>
 ## `qoi_read`
+
+Считайте и декодируйте образ QOI из файловой системы. Если каналы — 0, используется количество каналов из заголовка файла. Если каналы 3 или 4, выходной format будет принудительно соответствовать этому количеству каналов.
 
 ### Аргументы
 
@@ -123,12 +135,6 @@ image\qoi\qoi_encode(input_data input_desc input_out_len)
 ```c
 void * qoi_read ( const char * filename , qoi_desc * desc , int channels )
 ```
-
-Считайте и декодируйте образ QOI из файловой системы. Если каналы — 0, используется количество каналов из заголовка файла. Если каналы 3 или 4, выходной format будет принудительно соответствовать этому количеству каналов.
-
-function либо возвращает NULL в случае сбоя (неверные данные, сбой malloc или fopen), либо pointer на декодированные пиксели. В случае успеха структура qoi_desc будет заполнена описанием из заголовка файла.
-
-После использования возвращаемые данные пикселей должны иметь вид free()d.
 
 **Нативный результат:** `void *`.
 
@@ -158,6 +164,15 @@ if (pixels == NULL) {
 image\qoi\qoi_read(input_filename input_desc input_channels)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function либо возвращает NULL в случае сбоя (неверные данные, сбой malloc или fopen), либо pointer на декодированные пиксели. В случае успеха структура qoi_desc будет заполнена описанием из заголовка файла.
+
+После использования возвращаемые данные пикселей должны иметь вид free()d.
+
+</details>
+
 **Реализация в заголовке:** [qoi.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-619)
 
 Источник: [qoi.h:255](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L255) · [qoi.h:265](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L265) · [qoiconv.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qoi/qoiconv.c#L60) · [qoi.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qoi/qoi.h#L265)
@@ -167,6 +182,8 @@ image\qoi\qoi_read(input_filename input_desc input_channels)
 
 <a id="method-capi_fcd773a6b86139d2"></a>
 ## `qoi_write`
+
+Закодируйте необработанные пиксели RGB или RGBA в изображение QOI и запишите его в файловую систему. Структура qoi_desc должна быть заполнена шириной, высотой изображения, количеством каналов (3 = RGB, 4 = RGBA)  и цветовым пространством.
 
 ### Аргументы
 
@@ -181,10 +198,6 @@ image\qoi\qoi_read(input_filename input_desc input_channels)
 ```c
 int qoi_write ( const char * filename , const void * data , const qoi_desc * desc )
 ```
-
-Закодируйте необработанные пиксели RGB или RGBA в изображение QOI и запишите его в файловую систему. Структура qoi_desc должна быть заполнена шириной, высотой изображения, количеством каналов (3 = RGB, 4 = RGBA)  и цветовым пространством.
-
-function возвращает 0 в случае сбоя (неверные parameter, сбой fopen или malloc) или количество byte, записанных в случае успеха.
 
 **Нативный результат:** `int`.
 
@@ -213,6 +226,13 @@ else if (STR_ENDS_WITH(argv[2], ".qoi")) {
 ```lm2
 image\qoi\qoi_write(input_filename input_data input_desc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function возвращает 0 в случае сбоя (неверные parameter, сбой fopen или malloc) или количество byte, записанных в случае успеха.
+
+</details>
 
 **Реализация в заголовке:** [qoi.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-595)
 

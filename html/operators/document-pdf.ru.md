@@ -3538,6 +3538,13 @@ PdfArraySize:
   document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function цветового array...
+
+  </details>
+
   **Реализация C:** [pdfio-content.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=ru#line-200)
 
   Источник: [pdfio-content.h:60](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L60) · [pdfio-content.h:65](https://github.com/michaelrsweet/pdfio/blob/fb05e16bb2ae8cf1b1101669b236401dcb36c906/pdfio-content.h#L65)

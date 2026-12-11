@@ -166,6 +166,13 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  nc_def_compound_example Example
+
+  </details>
+
   **C implementation:** [dcompound.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-63)
 
   Source: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L14) · [netcdf.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L730)
@@ -941,6 +948,16 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  WARNING: this function only works if the basetype of the vlen type
+  is fixed size. This means it is an atomic type except NC_STRING,
+  or an NC_ENUM, or and NC_OPAQUE, or an NC_COMPOUND where all
+  the fields of the compound type are themselves fixed size.
+
+  </details>
+
   **C implementation:** [dvlen.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-39)
 
   Source: [dvlen.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvlen.c#L14) · [netcdf.h:1842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1842)
@@ -1017,6 +1034,18 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Assumes it is passed a pointer to count instances of xtype.
+  WARNING: nc_copy_data does not copy the top-level memory, but
+  assumes a block of proper size was passed in.  However
+  nc_copy_data_all does allocate top-level memory copy.
+
+  Should work for any netcdf format.
+
+  </details>
+
   **C implementation:** [dinstance.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-184)
 
   Source: [dinstance.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c#L157) · [netcdf.h:1883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1883)
@@ -1067,6 +1096,21 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free string space allocated by the library.
+
+  When you read an array string typed data the library will allocate the storage
+  space for the data. The allocated strings must be freed, so pass the
+  pointer to the array plus a count of the number of elements in the array to this function,
+  when you're done with the data, and it will free the allocated string memory.
+
+  WARNING: This does not free the top-level array itself, only
+  the strings to which it points.
+
+  </details>
+
   **C implementation:** [dvar.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1320)
 
   Source: [dvar.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1302) · [netcdf.h:1831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1831)
@@ -1086,6 +1130,21 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ```lm2
   document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  WARNING: nc_reclaim_data does not reclaim the top-level
+  memory because we do not know how it was allocated.  However
+  nc_reclaim_data_all does attempt to reclaim top-level memory.
+
+  WARNING: all data blocks below the top-level (e.g. string
+  instances) will be reclaimed, so do not call if there is any
+  static data in the instance.
+
+  Should work for any netcdf format.
+
+  </details>
 
   **C implementation:** [dinstance.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-95)
 
@@ -1144,6 +1203,34 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ```lm2
   document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Assumes it is passed a pointer to count instances of xtype.
+  Reclaims any nested data.
+  WARNING: ncaux_reclaim_data does not reclaim the top-level memory
+  because we do not know how it was allocated.
+  However ncaux_reclaim_data_all does reclaim top-level memory.
+
+  WARNING: all data blocks below the top-level (e.g. string instances)
+  will be reclaimed, so do not call if there is any static data in the instance.
+
+  Should work for any netcdf format.
+
+  WARNING: deprecated in favor the corresponding function in netcdf.h.
+  These are just wrappers for nc_reclaim_data and
+  nc_reclaim_data_all and nc_copy_data and nc_copy_data_all and
+  are here for back compatibility.
+
+  Reclaim the output tree of data from a call
+  to e.g. nc_get_vara or the input to e.g. nc_put_vara.
+  This recursively walks the top-level instances to
+  reclaim any nested data such as vlen or strings or such.
+
+  This function is just a wrapper around nc_reclaim_data.
+
+  </details>
 
   **C implementation:** [daux.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-902)
 
@@ -1428,6 +1515,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find the length of a type. This is how much space is required by
+  the in memory to hold one element of this type.
+
+  </details>
 
   **C implementation:** [dvar.c:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1091)
 

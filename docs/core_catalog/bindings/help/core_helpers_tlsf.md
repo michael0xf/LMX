@@ -33,6 +33,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_a4a44249e1e80267"></a>
 ## `tlsf_add_pool`
 
+Add/remove memory pools.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,8 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
 ```
-
-Add/remove memory pools.
 
 **Native result:** `pool_t`.
 
@@ -131,6 +131,8 @@ Source: [tlsf.h:77](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 <a id="method-capi_f0d9f2e58c0cf353"></a>
 ## `tlsf_block_size`
 
+Returns internal block size, not original request size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -142,8 +144,6 @@ Source: [tlsf.h:77](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 ```c
 size_t tlsf_block_size ( void * ptr )
 ```
-
-Returns internal block size, not original request size
 
 **Native result:** `size_t`.
 
@@ -219,6 +219,8 @@ Source: [tlsf.h:74](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 <a id="method-capi_6cd6e0531a558856"></a>
 ## `tlsf_check`
 
+Returns nonzero if any internal consistency check fails.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -230,8 +232,6 @@ Source: [tlsf.h:74](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 ```c
 int tlsf_check ( tlsf_t tlsf )
 ```
-
-Returns nonzero if any internal consistency check fails.
 
 **Native result:** `int`.
 
@@ -293,6 +293,8 @@ Source: [tlsf.h:84](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 <a id="method-capi_1ee0a5cb384c014b"></a>
 ## `tlsf_create`
 
+Create/destroy a memory pool.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -304,8 +306,6 @@ Source: [tlsf.h:84](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 ```c
 tlsf_t tlsf_create ( void * mem )
 ```
-
-Create/destroy a memory pool.
 
 **Native result:** `tlsf_t`.
 
@@ -443,6 +443,8 @@ Source: [tlsf.h:56](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 <a id="method-capi_461df9bc6b916efa"></a>
 ## `tlsf_malloc`
 
+malloc/memalign/realloc/free replacements.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -455,8 +457,6 @@ Source: [tlsf.h:56](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 ```c
 void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
 ```
-
-malloc/memalign/realloc/free replacements.
 
 **Native result:** `void *`.
 
@@ -508,6 +508,8 @@ Source: [tlsf.h:64](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 <a id="method-capi_2bbccca5cf0ba6e6"></a>
 ## `tlsf_pool_overhead`
 
+* Overhead of the TLSF structures in a given memory block passed to * tlsf_add_pool, equal to the overhead of a free block and the * sentinel block.
+
 ### Arguments
 
 No arguments.
@@ -517,8 +519,6 @@ No arguments.
 ```c
 size_t tlsf_pool_overhead ( void )
 ```
-
-* Overhead of the TLSF structures in a given memory block passed to * tlsf_add_pool, equal to the overhead of a free block and the * sentinel block.
 
 **Native result:** `size_t`.
 
@@ -538,6 +538,8 @@ Source: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264add
 <a id="method-capi_c81c88dc3c771f71"></a>
 ## `tlsf_realloc`
 
+* The TLSF block information provides us with enough information to * provide a reasonably intelligent implementation of realloc, growing or * shrinking the currently allocated block as required. * * This routine handles the somewhat esoteric edge cases of realloc: * - a non-zero size with a null pointer will behave like malloc * - a zero size with a non-null pointer will behave like free * - a request that cannot be satisfied will leave the original buffer * untouched * - an extended buffer size will leave the newly-allocated area with * contents undefined
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -551,8 +553,6 @@ Source: [tlsf.c:965](https://github.com/mattconte/tlsf/blob/deff9ab509341f264add
 ```c
 void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 ```
-
-* The TLSF block information provides us with enough information to * provide a reasonably intelligent implementation of realloc, growing or * shrinking the currently allocated block as required. * * This routine handles the somewhat esoteric edge cases of realloc: * - a non-zero size with a null pointer will behave like malloc * - a zero size with a non-null pointer will behave like free * - a request that cannot be satisfied will leave the original buffer * untouched * - an extended buffer size will leave the newly-allocated area with * contents undefined
 
 **Native result:** `void *`.
 
@@ -601,6 +601,8 @@ Source: [tlsf.h:60](https://github.com/mattconte/tlsf/blob/deff9ab509341f264addb
 <a id="method-capi_3d226a183b34852d"></a>
 ## `tlsf_size`
 
+Overheads/limits of internal structures.
+
 ### Arguments
 
 No arguments.
@@ -610,11 +612,6 @@ No arguments.
 ```c
 size_t tlsf_size ( void )
 ```
-
-Overheads/limits of internal structures.
-
-* Size of the TLSF structures in a given memory block passed to
-* tlsf_create, equal to the size of a control_t
 
 **Native result:** `size_t`.
 
@@ -635,6 +632,14 @@ int: atLeast16 measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+* Size of the TLSF structures in a given memory block passed to
+* tlsf_create, equal to the size of a control_t
+
+</details>
 
 **C implementation:** [tlsf.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-945)
 

@@ -42,6 +42,36 @@
   document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_NO_MORE_ITEMS. Другие method, такие как QCBORDecode_GetInt64(),
+  QCBORDecode_GetBignum()  и подобные, также могут вызываться до тех пор, пока QCBORDecode_GetError() не вернет QCBOR_SUCCESS.
+
+  Другой вариант — получить количество элементов array из pItem->val.uCount, но учтите, что это не будет работать с array неопределенной длины, в отличие от QCBORDecode_GetError().
+
+  Вложенное декодирование array может выполняться путем вызова QCBORDecode_EnterArray() или использования QCBORDecode_VGetNext() для спуска во вложенный array и обратно из него.
+
+  QCBORDecode_Rewind() можно вызвать для перезапуска декодирования с первого элемента array.
+
+  Когда все декодирование в array завершено, необходимо вызвать QCBORDecode_ExitArray(). Отсутствие соответствующего вызова QCBORDecode_ExitArray() для каждого вызова QCBORDecode_EnterArray() является ошибкой декодирования.
+  В противном случае `QCBOR_ERR_ARRAY_OR_MAP_STILL_OPEN` будет возвращен при вызове QCBORDecode_Finish().
+
+  После вызова QCBORDecode_ExitArray() кусор обхода находится в элементе сразу после array. Это справедливо независимо от того, были ли использованы все элементы array. QCBORDecode_ExitArray() можно даже вызвать сразу после QCBORDecode_EnterArray(), чтобы пропустить array и все его содержимое.
+
+  Это работает одинаково для array определенной и неопределенной длины.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  При попытке ввести элемент данных, который не является array, будет установлен QCBOR_ERR_UNEXPECTED_TYPE.
+
+  Вложенные array и карты можно вводить на глубину QCBOR_MAX_ARRAY_NESTING.
+
+  См. также QCBORDecode_ExitArray(), QCBORDecode_EnterMap(),
+  QCBORDecode_EnterBstrWrapped()  и QCBORDecode_GetArray().
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2256)
 
   Источник: [qcbor_spiffy_decode.h:650](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L650) · [qcbor_spiffy_decode.h:705](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L705)
@@ -217,6 +247,13 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:4499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-4499)
 
@@ -936,6 +973,30 @@
   document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_MAP_NOT_ENTERED установлен.
+
+  На карте осуществляется поиск элемента с запрошенной меткой и type.
+  QCBOR_TYPE_ANY можно указать для поиска label без проверки type.
+
+  Это всегда будет выполнять поиск по всей карте. При этом всегда будет выполняться обнаружение повторяющихся меток с установкой `QCBOR_ERR_DUPLICATE_LABEL`, если искомая метка встречается более одного раза.
+
+  Повторяющиеся labels обнаруживаются только для искомого item.
+
+  При этом выполняется полное декодирование каждого искомого элемента на карте, что включает в себя полный обход каждого элемента. Для карт с небольшой вложенностью это не имеет большого значения, но может иметь значение для больших глубоко вложенных structure CBOR на медленных CPUs.
+
+  Положение курсора перемещения не изменяется.
+
+  См. `Decode`-Errors-Overview "Decode Errors Overview".
+
+  См. также QCBORDecode_GetItemsInMap() для обсуждения ошибок.
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:3535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-3535)
 
   Источник: [qcbor_decode.c:3531](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3531) · [qcbor_spiffy_decode.h:966](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L966)
@@ -972,6 +1033,49 @@
   document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pItemList — это array, содержащий до `QCBOR_DECODE_MAX_GET_ITEMS` элементов, оканчивающийся элементом с `uLabelType` == `QCBOR_TYPE_NONE`.
+
+  . На входе каждый элемент в `pItemList` указывает:
+  - Метка для поиска (field `uLabelType` и `label`).
+  - Ожидаемый type CBOR (`uDataType`).
+  - Чтобы соответствовать любому type, независимо от его type CBOR, установите для `uDataType` значение QCBOR_TYPE_ANY.
+
+  При выводе каждый элемент в `pItemList` может содержать найденный элемент:
+  - `uDataType` — datatype для найденных элементов или `QCBOR_TYPE_NONE`, если метка не совпала.
+  — `value` — значение найденного предмета.
+
+  Это CPU эффективно, поскольку карта просматривается только один раз, а не сканируется для каждой метки отдельно.
+
+  Эта function возвращает карты и array, содержащиеся в карте, но не предоставляет возможности спускаться к ним или декодировать их. Для обработки вложенных карт и array используйте function type QCBORDecode_EnterMapFromMapN(), QCBORDecode_EnterArrayFromMapN(),
+   и подобные.
+
+  Положение курсора в декодере сохраняется; эта function не продвигает его.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  Эта function может устанавливать следующие ошибки:
+
+  - `QCBOR_ERR_MAP_NOT_ENTERED` --- вызывается перед вводом карты с помощью QCBORDecode_EnterMap() или аналогичного.
+
+  - `QCBOR_ERR_DUPLICATE_LABEL` --- Одна из искомых меток дублируется во входных данных CBOR.
+
+  - `QCBOR_ERR_HIT_END` ---  и другие ошибки корректности согласно QCBORDecode_IsNotWellFormedError().
+
+  - `QCBOR_ERR_UNEXPECTED_TYPE` --- . type найденного элемента не соответствует ожидаемому `uDataType.`
+
+  - `QCBOR_ERR_ARRAY_NESTING_TOO_DEEP` ---  и другие ошибки ограничения реализации QCBOR.
+
+  Поскольку просматривается вся карта, эти ошибки могут возникать в несвязанных элементах, а не только в тех, которые ищутся.
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  sa: QCBORDecode_GetItemInMapN(), QCBORDecode_GetItemInMapSZ()  и QCBORDecode_GetItemsInMapWithCallback().
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:3986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-3986)
 
   Источник: [qcbor_decode.c:3982](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3982) · [qcbor_spiffy_decode.h:1013](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1013)
@@ -989,6 +1093,21 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBORItemCallback QCBORItemCallback, который вызывается для несовпадающих элементов.
+
+  Это ищет карту типа QCBORDecode_GetItemsInMap(), но вызывает callback для несовпадающих элементов, а не игнорирует их. Если @c pItemList пуст, callback будет вызываться для каждого элемента на карте.
+
+  Как и QCBORDecode_GetItemsInMap(), он находит и выполняет callback только для элементов на верхнем уровне введенной карты. Элементы во вложенных картах и ​​array пропускаются и не являются кандидатами на сопоставление или callback.
+
+  См. QCBORItemCallback() для обработки ошибок.
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:3996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-3996)
 
@@ -1436,6 +1555,13 @@
   document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Почти общедоступный method декодирования числа и преобразования в int64_t (получастный).
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-5617)
 
   Источник: [qcbor_decode.c:5605](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L5605) · [qcbor_spiffy_decode.h:2087](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2087)
@@ -1453,6 +1579,13 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Почти общедоступный method декодирования числа и преобразования в int64_t (получастный).
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:5645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-5645)
 
@@ -1580,6 +1713,16 @@
   document\binary\mpack\mpack_expect_array(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следует количество значений, равное количеству элементов array.
+  mpack_done_array() должен быть вызван после того, как все элементы будут прочитаны.
+
+  предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого array вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее array из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_array_max() с безопасным максимальным размером.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-411)
 
   Источник: [mpack-expect.h:758](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L758) · [mpack-expect.h:773](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L773)
@@ -1614,6 +1757,16 @@
   document\binary\mpack\mpack_expect_array_match(input_reader input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следует количество значений, равное количеству элементов array.
+  mpack_done_array() должен быть вызван после того, как все элементы будут прочитаны.
+
+  mpack_error_type, если значение не является array или его размер не соответствует заданному счетчику.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-419)
 
   Источник: [mpack-expect.h:805](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L805) · [mpack-expect.h:814](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L814)
@@ -1631,6 +1784,18 @@
   ```lm2
   document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следует количество значений, равное количеству элементов array.
+  mpack_done_array() должен быть вызван после того, как все элементы будут прочитаны.
+
+  Ноль возвращается в случае возникновения ошибки.
+
+  mpack_error_type, если значение не является array или его размер больше max_count.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-801)
 
@@ -1651,6 +1816,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если array был прочитан, за ним следует количество значений, равное количеству элементов array. `mpack_done_array`() также следует вызывать после прочтения всех элементов (только если был прочитан array).
+
+  mpack_error_type, если значение не равно нулю или array.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-441)
 
@@ -1686,6 +1860,17 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если array был прочитан, за ним следует количество значений, равное количеству элементов array. `mpack_done_array`() также следует вызывать после прочтения всех элементов (только если был прочитан array).
+
+  mpack_error_type, если значение не равно нулю или array.
+
+  предупреждение: этот вызов опасен! У него нет ограничения на размер и нет способа проверить, достаточно ли данных в сообщении (поскольку данные могут поступать из stream). При циклическом просмотре содержимого array вы должны проверять наличие ошибок на каждой итерации цикла. В противном случае злоумышленник может создать сообщение, объявляющее array из миллиарда элементов, что превратит ваш код синтаксического анализа в бесконечный цикл! Вместо этого вам следует рассмотреть возможность использования mpack_expect_array_max_or_nil() с безопасным максимальным размером.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-424)
 
   Источник: [mpack-expect.h:816](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L816) · [mpack-expect.h:837](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L837)
@@ -1703,6 +1888,18 @@
   ```lm2
   document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следует количество значений, равное количеству элементов array.
+  mpack_done_array() должен быть вызван после того, как все элементы будут прочитаны.
+
+  min_count возвращается в случае возникновения ошибки.
+
+  mpack_error_type, если значение не является array или его размер не попадает в заданный диапазон.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-304)
 
@@ -1750,6 +1947,13 @@
   document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TYPE_BIGFLOAT и QCBORDecode_GetBigFloat().
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:7277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-7277)
 
   Источник: [qcbor_spiffy_decode.h:1660](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1660) · [qcbor_spiffy_decode.h:1686](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1686)
@@ -1767,6 +1971,34 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TAG_REQUIREMENT_TAG.
+
+  При этом декодируется стандартное большое число CBOR, integer номер тега 2 или 3 или закодированный CBOR, который не является тегом, но заимствует format содержимого.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  Большое число находится в сетевом byte order. Первый byte в @c pValue является старшим byte. Могут быть ведущие нули.
+
+  Отрицательное значение вычисляется как -1 - n, где n — положительное большое число в `pValue.`. В C не существует стандартного представления для больших чисел, положительных или отрицательных, поэтому эта реализация оставляет на усмотрение вызывающей стороны применение этого вычисления для больших отрицательных чисел.
+
+  RFC 8949 Предпочтительная сериализация требует, чтобы большие числа, соответствующие integer, кодировались как integer. Эта function выдаст ошибку, если входные данные CBOR представляют собой integer type 0 или 1. В будущей версии QCBOR это исправляется, но пока приложение должно обрабатывать это вручную.
+
+  См. `Tag`-Usage для обсуждения требований к тегам.
+
+  Определение знака большого числа зависит от требований тега протокола, использующего большое число. Если протокол требует маркировки `QCBOR_TAG_REQUIREMENT_TAG`, то указание знака находится в протоколе, а `pbIsNegative` указывает знак. Если протокол не использует тег `QCBOR_TAG_REQUIREMENT_NOT_A_TAG`, то в конструкции протокола должен быть предусмотрен какой-то способ указания знака.
+
+  См. также QCBORDecode_GetInt64ConvertAll(),
+  QCBORDecode_GetUInt64ConvertAll()  и QCBORDecode_GetDoubleConvertAll(), которые могут преобразовывать большие числа.
+
+  См. также `CBOR_TAG_POS_BIGNUM`, `CBOR_TAG_NEG_BIGNUM`,
+  QCBOREncode_AddTPositiveBignum(), QCBOREncode_AddTNegativeBignum(),
+  QCBOR_TYPE_POSBIGNUM  и `QCBOR_TYPE_NEGBIGNUM`.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:4957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-4957)
 
@@ -1786,6 +2018,13 @@
   document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:4567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-4567)
 
   Источник: [qcbor_decode.c:4563](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4563) · [qcbor_spiffy_decode.h:1127](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1127)
@@ -1803,6 +2042,26 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  INT64_MAX, а CBOR допускает диапазон от @c -UINT64_MAX до UINT64_MAX.
+
+  Различные проблемы с format и type приведут к установке QCBOR_ERR_BAD_EXP_AND_MANTISSA.
+
+  См. `Tag`-Usage для обсуждения требований к тегам.
+
+  См. также QCBORDecode_GetInt64ConvertAll(),
+  QCBORDecode_GetUInt64ConvertAll()  и QCBORDecode_GetDoubleConvertAll(), которые могут преобразовывать большие числа.
+
+  См. также `CBOR_TAG_DECIMAL_FRACTION`,
+  QCBOREncode_AddTDecimalFraction(), `QCBOR_TYPE_DECIMAL_FRACTION`
+   и QCBORDecode_GetDecimalFractionBig().
+
+  Если установлен QCBOR_DISABLE_TAGS, единственным вводом, который будет декодирован, является array из двух целых чисел. Будет установлена ​​ошибка, если array предшествует номер тега или если мантисса является большим числом.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:7006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-7006)
 
@@ -1840,6 +2099,19 @@
   document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_UNEXPECTED_TYPE установлен.
+
+  Если использование HW с плавающей запятой отключено, при обнаружении числа single precision будет установлен QCBOR_ERR_HW_FLOAT_DISABLED. Если поддержка половинной точности отключена, при обнаружении числа половинной точности будет установлен QCBOR_ERR_HALF_PRECISION_DISABLED.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  См. также QCBORDecode_GetDoubleConvert() и QCBORDecode_GetDoubleConvertAll().
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2494)
 
   Источник: [qcbor_spiffy_decode.h:521](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L521) · [qcbor_spiffy_decode.h:543](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L543)
@@ -1857,6 +2129,23 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразования QCBOR_CONVERT_TYPE_XINT64 и `QCBOR_CONVERT_TYPE_FLOAT`. Если закодированный CBOR не является одним из запрошенных type или type, не поддерживаемым этой function, устанавливается `QCBOR_ERR_UNEXPECTED_TYPE`.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  Если использование HW с плавающей запятой отключено, при обнаружении числа single precision будет установлен QCBOR_ERR_HW_FLOAT_DISABLED. Если поддержка половинной точности отключена, при обнаружении числа половинной точности будет установлен QCBOR_ERR_HALF_PRECISION_DISABLED.
+
+  Положительные и отрицательные integer всегда можно преобразовать в числа с плавающей запятой, поэтому это никогда не приведет к ошибке для основного type CBOR 0 или 1.
+
+  Обратите внимание, что большое integer 64 может иметь большую точность (bit 64), чем даже значение с плавающей запятой double (bit 52), поэтому при некоторых преобразованиях происходит потеря точности.
+
+  См. также QCBORDecode_GetDouble() и QCBORDecode_GetDoubleConvertAll().
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2457)
 
@@ -1876,6 +2165,20 @@
   document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_CONVERT_TYPE_FLOAT, `QCBOR_CONVERT_TYPE_BIG_NUM`,
+  QCBOR_CONVERT_TYPE_DECIMAL_FRACTION  и QCBOR_CONVERT_TYPE_BIGFLOAT.
+
+  Большие числа, десятичные дроби и большие числа с плавающей запятой, которые слишком малы или слишком велики для представления в виде числа с плавающей запятой double, будут возвращены как плюс или минус ноль или бесконечность, а не установка ошибки недостаточного или переполнения.
+
+  При преобразовании часто происходит потеря точности.
+
+  См. также QCBORDecode_GetDoubleConvert() и QCBORDecode_GetDoubleConvert().
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:6606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-6606)
 
   Источник: [qcbor_spiffy_decode.h:606](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L606) · [qcbor_spiffy_decode.h:630](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L630)
@@ -1893,6 +2196,18 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW установлен.  Обратите внимание, что integer без знака type 0 могут быть больше, чем помещаются в int64_t, а отрицательные integer type 1 могут быть меньше, чем помещаются в int64_t.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  См. также QCBORDecode_GetUInt64(), QCBORDecode_GetInt64Convert(),
+  QCBORDecode_GetInt64ConvertAll()  и QCBORDecode_GetDoubleConvert().
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2424)
 
@@ -1912,6 +2227,26 @@
   document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  uConvertTypes управляет тем, какие преобразования будут выполняться и, следовательно, какие type CBOR будут декодироваться.  `uConvertType` — это битовая карта, в которой перечислены разрешенные преобразования. Эта function поддерживает преобразования QCBOR_CONVERT_TYPE_XINT64 и `QCBOR_CONVERT_TYPE_FLOAT`.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  Если datatype CBOR никогда не может быть преобразован с помощью этой function или преобразование не было выбрано в `uConversionTypes`
+  QCBOR_ERR_UNEXPECTED_TYPE , это установлено.
+
+  При преобразовании значений с плавающей запятой integer округляется до ближайшего integer с помощью llround(). По умолчанию поддержка чисел с плавающей запятой включена для QCBOR.
+
+  Если использование HW с плавающей запятой отключено, при обнаружении числа single precision будет установлен QCBOR_ERR_HW_FLOAT_DISABLED. Если поддержка половинной точности отключена, при обнаружении числа половинной точности будет установлен QCBOR_ERR_HALF_PRECISION_DISABLED.
+
+  Если использование чисел с плавающей запятой отключено, при обнаружении значения с плавающей запятой будет установлен QCBOR_ERR_ALL_FLOAT_DISABLED.
+
+  См. также QCBORDecode_GetInt64ConvertAll(), который выполнит те же преобразования, что и этот, и многое другое за счет добавления большего количества объектного кода в ваш исполняемый файл.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2387)
 
   Источник: [qcbor_spiffy_decode.h:245](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L245) · [qcbor_spiffy_decode.h:283](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L283)
@@ -1929,6 +2264,25 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_CONVERT_TYPE_XINT64, `QCBOR_CONVERT_TYPE_FLOAT`,
+  QCBOR_CONVERT_TYPE_BIG_NUM,
+  QCBOR_CONVERT_TYPE_DECIMAL_FRACTION  и QCBOR_CONVERT_TYPE_BIGFLOAT.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  Обратите внимание, что большинство этих type могут поддерживать числа, гораздо большие, которые могут быть представлены битовым integer 64, поэтому часто можно встретить QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW.
+
+  При преобразовании больших чисел и десятичных дробей QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW будет установлен, если результат ниже 1, если только мантисса не равна нулю, в этом случае покрытие считается успешным и возвращается значение 0.
+
+  См. также QCBORDecode_GetInt64ConvertAll(), который выполняет некоторые из этих преобразований, но содержит гораздо меньше объектного кода. См. также QCBORDecode_GetUInt64ConvertAll().
+
+  Это использует теги CBOR для идентификации больших чисел, десятичных дробей и больших чисел с плавающей запятой. Он не будет пытаться декодировать CBOR, не являющийся тегом, который может быть одним из них.  (Если установлен QCBOR_DISABLE_TAGS, это фактически то же самое, что и QCBORDecode_GetInt64Convert(), поскольку все дополнительные type чисел, которые этот декодирует, являются тегами).
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:5800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-5800)
 
@@ -1948,6 +2302,17 @@
   document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_NUMBER_SIGN_CONVERSION устанавливается, если входное значение представляет собой отрицательное integer.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  См. также QCBORDecode_GetUInt64Convert() и QCBORDecode_GetUInt64ConvertAll().
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2222)
 
   Источник: [qcbor_spiffy_decode.h:355](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L355) · [qcbor_spiffy_decode.h:371](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L371)
@@ -1965,6 +2330,17 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_HW_FLOAT_DISABLED, если встречается число single precision. Если поддержка половинной точности отключена, при обнаружении числа половинной точности будет установлен QCBOR_ERR_HALF_PRECISION_DISABLED.
+
+  Если использование чисел с плавающей запятой отключено, при обнаружении значения с плавающей запятой будет установлен QCBOR_ERR_ALL_FLOAT_DISABLED.
+
+  См. также QCBORDecode_GetUInt64Convert() и QCBORDecode_GetUInt64ConvertAll().
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2185)
 
@@ -2019,6 +2395,13 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Почти общедоступный method декодирования числа и преобразования в int64_t (получастный).
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:5590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-5590)
 
@@ -2075,6 +2458,23 @@
   ```lm2
   document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  UINT64_MAX. То есть, если значение не настолько велико, что его можно представить только как `uint64_t`, это будет `int64_t.`
+
+  CBOR , который сам по себе не определяет размер отдельных целых чисел, которые он переносит. Единственное ограничение, которое он накладывает на основные integer type, заключается в том, что их длина составляет 8 byte или меньше. Затем подобные кодеры используют наименьшее количество byte 1, 2, 4  или 8 для представления integer на основе его значения. Таким образом, не существует понятия, что один элемент данных в CBOR представляет собой integer 1-byte, а другой - integer 4-byte.
+
+  Интерфейс этого кодера CBOR использует только integer 64. Некоторые протоколы CBOR или реализации протоколов CBOR могут не захотеть работать с чем-то меньшим, чем 64-битное integer.  Возможно, необходимо отправить array целых чисел 1,000 , и ни один из них не имеет значения, превышающего 50,000 , и представлен как `uint16_t.`.
+
+  Сторона отправки/кодирования проста. integer временно расширяются до bit 64 в качестве parameter, проходящего через QCBOREncode_AddInt64(), и кодируются наименьшим возможным способом для их значения, возможно, менее чем за `uint16_t.`.
+
+  На стороне декодирования integer будут возвращены по адресу `int64_t`, даже если они малы и представлены только byte 1 или 2 в закодированном CBOR. function здесь преобразуют integer в небольшое представление с проверкой переполнения.
+
+  (Декодер мог бы поддерживать различные integer type 8 и автоматически представлять integer с наименьшим type, но это сделало бы декодер более сложным, а код, вызывающий декодер, в большинстве случаев использования более сложным. В большинстве случаев использования на машинах с bit 64 перенос даже небольших целых чисел в виде битовых значений 64 не является проблемой).
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_decode.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=ru#line-1420)
 
@@ -2360,6 +2760,13 @@
   document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
+
+  </details>
+
   **Реализация C:** [cborparser_float.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser_float.c&lang=ru#line-40)
 
   Источник: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser_float.c#L32) · [cbor.h:601](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L601)
@@ -2410,6 +2817,15 @@
   document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В отличие от `cbor_value_get_int64`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае используйте либо cbor_value_get_uint64() (если число положительное), либо cbor_value_get_raw_integer().
+
+  са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
+
+  </details>
+
   **Реализация C:** [cborparser.c:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-803)
 
   Источник: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L788) · [cbor.h:450](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L450)
@@ -2427,6 +2843,16 @@
   ```lm2
   document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В отличие от `cbor_value_get_int`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае для получения значения используйте одну из других integer function.
+
+  са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
+  cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
+
+  </details>
 
   **Реализация C:** [cborparser.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-843)
 
@@ -2778,6 +3204,13 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: integer повышают mpack_error_type; значение должно быть строго boolean.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-327)
 
   Источник: [mpack-expect.h:580](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L580) · [mpack-expect.h:585](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L585)
@@ -2795,6 +3228,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_double(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является integer float, double or.
+
+  Примечание. Чтение очень большого integer с помощью этой function может привести к потере точности.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-202)
 
@@ -2814,6 +3256,15 @@
   document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является integer float, double or.
+
+  Примечание. Чтение очень большого integer с помощью этой function может привести к потере точности.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-300)
 
   Источник: [mpack-expect.h:475](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L475) · [mpack-expect.h:485](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L485)
@@ -2831,6 +3282,13 @@
   ```lm2
   document\binary\mpack\mpack_expect_double_strict(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является float или double.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-228)
 
@@ -2850,6 +3308,15 @@
   document\binary\mpack\mpack_expect_float(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является integer float, double or.
+
+  Примечание. Чтение double или большого integer с помощью этой function может привести к потере точности.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-179)
 
   Источник: [mpack-expect.h:150](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L150) · [mpack-expect.h:159](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L159)
@@ -2868,6 +3335,15 @@
   document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является integer float, double or.
+
+  Примечание. Чтение double или большого integer с помощью этой function может привести к потере точности.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-297)
 
   Источник: [mpack-expect.h:461](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L461) · [mpack-expect.h:471](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L471)
@@ -2885,6 +3361,13 @@
   ```lm2
   document\binary\mpack\mpack_expect_float_strict(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не float.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-218)
 
@@ -2914,6 +3397,13 @@
   document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TYPE_UUID.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-3021)
 
   Источник: [qcbor_spiffy_decode.h:1913](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1913) · [qcbor_spiffy_decode.h:1932](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1932)
@@ -2931,6 +3421,13 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установлена ошибка QCBOR_ERR_UNEXPECTED_TYPE.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2527)
 
@@ -2950,6 +3447,13 @@
   document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TYPE_DATE_STRING.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2673)
 
   Источник: [qcbor_spiffy_decode.h:1230](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1230) · [qcbor_spiffy_decode.h:1249](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1249)
@@ -2967,6 +3471,13 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TYPE_DAYS_STRING.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2720)
 
@@ -2986,6 +3497,23 @@
   document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_FLOAT_DATE_DISABLED в некоторых, но не во всех случаях, когда декодирование с плавающей запятой было отключено.
+
+  Даты с плавающей запятой, равные плюс бесконечность, минус бесконечность или NaN (не число), приведут к ошибке `QCBOR_ERR_DATE_OVERFLOW`.
+
+  См. `Decode`-Ошибки-Обзор "Decode Errors Overview".
+
+  См. `Tag`-Usage для обсуждения требований к тегам.
+
+  См. также `CBOR_TAG_DATE_EPOCH`, QCBOREncode_AddTDateEpoch()  и QCBOR_TYPE_DATE_EPOCH.
+
+  Открытая function, см. заголовок файла qcbor/qcbor_spiffy_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:4747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-4747)
 
   Источник: [qcbor_decode.c:4743](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4743) · [qcbor_spiffy_decode.h:1302](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1302)
@@ -3004,6 +3532,15 @@
   document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TYPE_DAYS_EPOCH.
+
+  Открытая function, см. заголовок qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:4843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-4843)
 
   Источник: [qcbor_decode.c:4839](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4839) · [qcbor_spiffy_decode.h:1363](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1363)
@@ -3021,6 +3558,19 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  правда. Разница между ними заключается в том, что тег 36 — это utf8, а тег 257 — это байтовая строка, которая может содержать двоичные файлы. MIME. QCBOR
+   обрабатывает их точно так же. Возможно, разницу можно игнорировать.  NULL может быть передан без возврата значения.
+
+  См. также `CBOR_TAG_MIME`, `CBOR_TAG_BINARY_MIME`,
+  QCBOREncode_AddTMIMEData(), `QCBOR_TYPE_MIME`  и QCBOR_TYPE_BINARY_MIME.
+
+  Это не переводит окончания строк. См. QCBOREncode_AddText() для обсуждения окончания строк в CBOR.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2960)
 
@@ -3043,6 +3593,13 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2705)
 
@@ -3076,6 +3633,15 @@
   document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBORTagListOut.
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2783)
 
   Источник: [qcbor_decode.c:2779](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2779) · [qcbor_decode.h:1587](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1587)
@@ -3102,6 +3668,21 @@
   document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_MAX_TAGS_PER_ITEM при вложении и возвращает @ref QCBOR_ERR_TOO_MANY_TAGS, если их больше. Это ограничение данной реализации, а не CBOR. (Чтобы иметь возможность обрабатывать более глубокую вложенность, константу можно увеличить и перекомпилировать библиотеку. Она будет использовать больше memory).
+
+  См. также `CBORTags`, `Tag`-Usage и `Tags`-Обзор.
+
+  Чтобы уменьшить объем memory, используемой QCBORItem, номера тегов, превышающие UINT16_MAX, отображаются, поэтому к номерам тегов в `uTags` следует обращаться с помощью этой function, а не напрямую.
+
+  Это возвращает `CBOR_TAG_INVALID64`, если при получении элемента произошла какая-либо ошибка. Это также возвращается, если у элемента нет тегов или нет тега по адресу `uIndex.`.
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2902)
 
   Источник: [qcbor_decode.c:2898](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2898) · [qcbor_decode.h:1129](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1129)
@@ -3127,6 +3708,17 @@
   document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBORItem, поэтому в этом нет необходимости.
+
+  Если установлена ​​ошибка декодирования, возвращается CBOR_TAG_INVALID64.
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2929)
 
   Источник: [qcbor_decode.c:2925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2925) · [qcbor_decode.h:1166](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1166)
@@ -3144,6 +3736,13 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ноль. Причина вызова — проверить, возвращается ли ошибка или нет, указывая, является ли элемент нулевым CBOR. Если это не так, то выставляется ошибка `QCBOR_ERR_UNEXPECTED_TYPE`.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2617)
 
@@ -3163,6 +3762,13 @@
   document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:4657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-4657)
 
   Источник: [qcbor_decode.c:4653](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4653) · [qcbor_spiffy_decode.h:1199](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1199)
@@ -3180,6 +3786,15 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установлена ошибка QCBOR_ERR_UNEXPECTED_TYPE.
+
+  Это не переводит окончания строк. См. QCBOREncode_AddText() для обсуждения окончания строк в CBOR.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2571)
 
@@ -3199,6 +3814,13 @@
   document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TYPE_URI.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2769)
 
   Источник: [qcbor_spiffy_decode.h:1715](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1715) · [qcbor_spiffy_decode.h:1734](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1734)
@@ -3216,6 +3838,13 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  неопределенный. Причиной этого вызова является проверка того, возвращается ли ошибка или нет, указывающая, является ли элемент неопределенным элементом CBOR. Если это не так, то выставляется ошибка `QCBOR_ERR_UNEXPECTED_TYPE`.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2644)
 
@@ -3243,6 +3872,13 @@
   document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:2826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2826)
 
   Источник: [qcbor_decode.c:2822](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2822) · [qcbor_decode.h:1556](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1556)
@@ -3260,6 +3896,13 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:2721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2721)
 
@@ -3315,6 +3958,13 @@
   document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая общедоступная function, см. заголовочный файл.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-698)
 
   Источник: [qcbor_decode.c:694](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L694) · [qcbor_decode.h:1542](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1542)
@@ -3341,6 +3991,102 @@
   document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pDecodedItem заполняется из декодированного элемента. Обычно в structure возвращаются следующие данные:
+
+  - `uDataType`, который указывает, в каком member объединения `val` находятся данные. Этот декодер определяет type на основе основного type CBOR, CBOR "additionalInfo", , дополнительных тегов CBOR и значения integer.
+
+  - Значение элемента, которое может быть integer, pointer и длиной, количеством элементов в array, числом с плавающей запятой или другим.
+
+  - Уровень вложенности карт и array.
+
+  — Метка элемента на карте, которая может быть текстовой, байтовой string или integer.
+
+  - Номера необработанных тегов, для которых элемент является содержимым тега.
+
+  См. `QCBORItem` для получения всех подробностей о том, что возвращается.
+
+  Эта function обрабатывает array и карты. При первом обнаружении array или карты `QCBORItem` будет возвращен с основным type QCBOR_TYPE_ARRAY или `QCBOR_TYPE_MAP`.  @c QCBORItem.val.uNestLevel указывает уровень вложенности открытия array или карты. Когда будет выбран следующий элемент, он будет первым в array или карте, и его `QCBORItem.val.uNestLevel` будет на один больше, чем у открытия array или карты.
+
+  Уровень вложенности 0 — это самый верхний уровень вложенности. Первый декодированный элемент всегда имеет уровень вложенности 0. Карта или array верхнего уровня имеет уровень вложенности 0, а элементы array или карты имеют уровень вложенности 1.
+
+  Вот пример того, как сообщается об уровне вложенности для последовательности CBOR вообще без array или карт.
+
+  Ниже приведен пример того, как сообщается уровень вложенности для последовательности CBOR с простым array и некоторыми элементами верхнего уровня.
+
+  Вот более сложный пример, который не является последовательностью CBOR.
+
+  В `QCBORItem`, `uNextNestLevel`  — уровень вложенности для следующего вызова QCBORDecode_VGetNext(). Он указывает, были ли закрыты какие-либо карты или array во время обработки только что полученного объекта QCBORItem. Эта обработка включает в себя просмотр всех разрывов, закрывающих array или карты неопределенной длины.
+
+  Это значение необходимо для понимания иерархической structure. Если uNextNestLevel не равен `uNestLevel`, это означает, что обнаружен конец текущей карты или array. Это работает как для array определенной, так и для неопределенной длины, поэтому это лучший способ найти конец карты или array.
+
+  В качестве альтернативы для array определенной длины QCBORItem.val.uCount содержит количество элементов в array. Для array неопределенной длины `QCBORItem.val.uCount` — `UINT16_MAX.`.
+
+  Все теги, определенные в RFC 8949 a, автоматически полностью декодируются. Для них есть QCBOR_TYPES и member `QCBORItem`. Например, тег 9 будет отображаться в `QCBORItem` как type QCBOR_TYPE_POSBIGNUM со значением в QCBORItem.val.bignum. Также имеется поддержка некоторых тегов из реестра тегов IANA.
+
+  Большинство тегов с CBOR_TAG_XXX, определенных в qcbor_common.h, например @ref CBOR_TAG_DATE_STRING, автоматически декодируются QCBOR. Так отмечают те, которые определены, но не декодированы.
+
+  Теги, которые не декодируются QCBOR, будут идентифицированы и записаны в `QCBORItem`. Используйте QCBORDecode_GetNthTag(), чтобы получить их. Для каждого элемента записываются только теги QCBOR_MAX_TAGS_PER_ITEM, и если их больше, возвращается ошибка.
+
+  Предыдущие версии QCBOR обрабатывали теги более сложным способом, используя QCBORDecode_SetCallerConfiguredTagList() и QCBORDecode_GetNextWithTags().  Эта версия в значительной степени совместима, но накладывает ограничение на количество тегов `QCBOR_MAX_TAGS_PER_ITEM` на элемент.
+
+  См. `Tags`-Overview для описания того, как создавать пользовательские теги.
+
+  Эта конструкция декодирования тегов должна быть открытой и гибкой, чтобы иметь возможность обрабатывать вновь определенные теги, используя при этом очень мало memory, в частности, сохраняя как можно меньше размера `QCBORItem`.
+
+  См. [Обзор ошибок декодирования](#Decode-Errors-Overview).
+
+  Если возникает или возникала ранее ошибка декодирования, `uDataType` и
+  uLabelType будет установлен на `QCBOR_TYPE_NONE`. Если нет необходимости знать конкретную ошибку, достаточно проверить @ref QCBOR_TYPE_NONE.
+
+  Ошибки делятся на несколько категорий:
+
+  - Некорректно сформированные ошибки — это ошибки, в которых есть что-то синтаксически и фундаментально неправильное в декодируемом CBOR. Декодирование должно полностью прекратиться.
+
+  - Неверный CBOR правильно сформирован, но все равно неверен. Вероятно, лучше всего прекратить декодирование, но это не обязательно.
+
+  - Эта реализация имеет некоторые ограничения по размеру. Их следует встречать редко. Если да, то это может быть связано с тем, что с CBOR что-то не так, например, неправильный размер array.
+
+  — Есть несколько конструкций CBOR, которые не обрабатываются без дополнительной настройки. Это string неопределенной длины и карты с метками, которые не являются string или integer. См. QCBORDecode_Init().  Кроме того, библиотека QCBOR могла быть скомпилирована с отключенными некоторыми function для уменьшения размера кода, что может привести к некоторым ошибкам.
+
+  - Исчерпание ресурсов. Это происходит только в том случае, если allocator string настроен на обработку string неопределенной длины, кроме этого, эта реализация не выполняет динамическое memory allocation.
+
+  | Ошибка | Описание |
+  | ---- | ---- |
+  | __Not правильно сформированный errors__  ||
+  | `QCBOR_ERR_HIT_END`                 | Частичный элемент данных; нужно больше входных byte для завершения декодирования |
+  | `QCBOR_ERR_UNSUPPORTED` | Ввод содержит CBOR с зарезервированными значениями дополнительной информации |
+  | `QCBOR_ERR_BAD_TYPE_7` | Простое значение, закодированное как двухбайтовое integer, а не как одно |
+  | `QCBOR_ERR_BAD_BREAK` | Разрыв произошел за пределами карты неопределенной длины или чего-то подобного |
+  | `QCBOR_ERR_BAD_INT` | Неправильная длина integer |
+  | `QCBOR_ERR_INDEFINITE_STRING_CHUNK` | Один из фрагментов string неопределенной длины имеет неправильный type |
+  | __Invalid CBOR__  ||
+  | `QCBOR_ERR_NO_MORE_ITEMS`        | Нужно больше элементов входных данных для декодирования |
+  | `QCBOR_ERR_BAD_EXP_AND_MANTISSA` | structure большого float или большого числа недействительна |
+  | `QCBOR_ERR_UNRECOVERABLE_TAG_CONTENT` | Содержимое тега имеет неверный type |
+  | __Implementation Limits__  ||
+  | `QCBOR_ERR_INT_OVERFLOW`                  | Введите integer, меньшее INT64_MIN |
+  | `QCBOR_ERR_ARRAY_DECODE_TOO_LONG`         | Array или карта содержит больше элементов, чем можно обработать |
+  | `QCBOR_ERR_DATE_OVERFLOW` | Дата больше, чем можно обработать |
+  | `QCBOR_ERR_ARRAY_DECODE_NESTING_TOO_DEEP` | Вложение глубже, чем можно выполнить |
+  | `QCBOR_ERR_STRING_TOO_LONG` | Обнаружена string длиннее size_t, которая может содержать меньше 4 byte |
+  | `QCBOR_ERR_TOO_MANY_TAGS` | Вложенность тегов превышает лимит, обычно 4 |
+  | __Configuration errors__  ||
+  | `QCBOR_ERR_NO_STRING_ALLOCATOR`        | Встречается string неопределенной длины без настроенного allocator |
+  | `QCBOR_ERR_MAP_LABEL_TYPE` | Метка карты, не являющаяся string integer |
+  | `QCBOR_ERR_HALF_PRECISION_DISABLED` | Ввод половинной точности, но отключен в библиотеке QCBOR |
+  | `QCBOR_ERR_INDEF_LEN_ARRAYS_DISABLED` | Ввод неопределенной длины, но отключен в библиотеке QCBOR |
+  | `QCBOR_ERR_INDEF_LEN_STRINGS_DISABLED` | Ввод неопределенной длины, но отключен в библиотеке QCBOR |
+  | `QCBOR_ERR_ALL_FLOAT_DISABLED` | Библиотека, скомпилированная с отключенной поддержкой чисел с плавающей запятой. |
+  | __Resource исчерпание ресурсов errors__  ||
+  | `QCBOR_ERR_STRING_ALLOCATE` | allocator string не может выделить больше memory |
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2766)
 
   Источник: [qcbor_decode.c:2762](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2762) · [qcbor_decode.h:799](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L799)
@@ -3359,6 +4105,21 @@
   document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенный pItem аналогичен QCBORDecode_VGetNext(). Если элемент является array или картой, все содержимое array или карты будет использовано, а курсор останется после array или карты.
+
+  Если этим используется array или карта, произойдет ошибка, если какой-либо из элементов array или карты окажется ошибочным.
+
+  Если элемент является тегом, содержимым которого является array или карта, например, большой float, `pItem` , он будет идентифицировать его как таковой, и содержимое будет использовано, но достоверность тега не будет проверяться, кроме как на предмет правильности формирования.
+
+  Чтобы вернуться к декодированию использованного этим содержимого array или карты, декодер необходимо перемотать с помощью QCBORDecode_Rewind().
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-3203)
 
   Источник: [qcbor_decode.c:3199](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3199) · [qcbor_decode.h:999](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L999)
@@ -3376,6 +4137,15 @@
   ```lm2
   document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pDecodedItem.
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:2739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2739)
 
@@ -3438,6 +4208,17 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function — см. UsefulBuf.h.
+
+  Ядро UsefulInputBuf — потреблять byte, не выходя за пределы buffer.
+
+  Рецензенты кода: этот FUNCTION делает POINTER MATH
+
+  </details>
 
   **Реализация C:** [UsefulBuf.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-455)
 
@@ -3971,6 +4752,15 @@
   document\binary\mpack\mpack_done_bin(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Завершает чтение двоичного объекта данных.
+
+  Это будет отслеживать чтение, чтобы гарантировать, что прочитано правильное количество byte.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-reader.h:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-794)
 
   Источник: [mpack-reader.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L787) · [mpack-reader.h:794](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L794)
@@ -3988,6 +4778,17 @@
   ```lm2
   document\binary\mpack\mpack_done_ext(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Завершает чтение двоичного объекта расширенного type.
+
+  Это будет отслеживать чтение, чтобы гарантировать, что прочитано правильное количество byte.
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-reader.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-808)
 
@@ -4007,6 +4808,15 @@
   document\binary\mpack\mpack_done_str(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Завершает чтение string.
+
+  Это будет отслеживать чтение, чтобы гарантировать, что прочитано правильное количество byte.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-reader.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-783)
 
   Источник: [mpack-reader.h:776](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L776) · [mpack-reader.h:783](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L783)
@@ -4024,6 +4834,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_bin(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следуют byte, которые необходимо читать отдельно с помощью mpack_read_bytes() или mpack_read_bytes_inplace(). `mpack_done_bin`() , который должен вызываться после того, как все byte будут прочитаны.
+
+  mpack_error_type возникает, если значение не является двоичным двоичным объектом.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-555)
 
@@ -4061,6 +4880,13 @@
   document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для совместимости будет принято, является ли базовый type строковым или двоичным (поскольку в MessagePack 1.0 string и двоичные данные были объединены в type "raw", который стал string в 1.1).
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-563)
 
   Источник: [mpack-expect.h:1140](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1140) · [mpack-expect.h:1147](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1147)
@@ -4078,6 +4904,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следуют byte, которые необходимо читать отдельно с помощью mpack_read_bytes() или mpack_read_bytes_inplace(). `mpack_done_bin`() , который должен вызываться после того, как все byte будут прочитаны.
+
+  mpack_error_type возникает, если значение не является двоичным объектом или его длина не совпадает.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1115)
 
@@ -4097,6 +4932,15 @@
   document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следуют byte, которые необходимо читать отдельно с помощью mpack_read_bytes() или mpack_read_bytes_inplace(). `mpack_done_bin`() , который должен вызываться после того, как все byte будут прочитаны.
+
+  mpack_error_type, если значение не является двоичным объектом или его размер не соответствует.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1135)
 
   Источник: [mpack-expect.h:1124](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1124) · [mpack-expect.h:1135](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1135)
@@ -4114,6 +4958,15 @@
   ```lm2
   document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В целях совместимости принимается, если базовый type является строковым или двоичным (поскольку в MessagePack 1.0 string и двоичные данные были объединены в type "raw", который стал string в 1.1.)
+
+  mpack_error_type , если значение не является двоичным объектом или его размер не совпадает.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-580)
 
@@ -4133,6 +4986,14 @@
   document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывает mpack_error_too_big, если недостаточно места для string и нулевого терминатора.
+  Вызывает mpack_error_type, если значение не является string или содержит null terminator.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-620)
 
   Источник: [mpack-expect.h:1010](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1010) · [mpack-expect.h:1017](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1017)
@@ -4150,6 +5011,16 @@
   ```lm2
   document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделенная string должна быть освобождена с помощью MPACK_FREE() (или просто free(), если allocator MPack не был настроен).
+
+  mpack_error_too_big Если string плюс нулевой знак-терминатор превышает заданный максимальный размер.
+  mpack_error_type Если значение не является string или содержит null terminator.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-661)
 
@@ -4169,6 +5040,13 @@
   document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Помните, что в JSON карты не упорядочены. Не используйте это для ключей карты, если на карте нет только одного ключа!
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1079)
 
   Источник: [mpack-expect.h:1072](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1072) · [mpack-expect.h:1079](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1079)
@@ -4186,6 +5064,23 @@
   ```lm2
   document\binary\mpack\mpack_expect_ext(input_reader input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следуют byte, которые необходимо читать отдельно с помощью mpack_read_bytes() или mpack_read_bytes_inplace(). `mpack_done_ext`() , который должен быть вызван после того, как все byte будут прочитаны.
+
+  type будет определяемым пользователем type в диапазоне [0,127] или зарезервированным type в диапазоне [-128,-2].
+
+  mpack_error_type ). Возникает, если значение не является большим двоичным объектом расширения. Значение type @p равно нулю, если возникает ошибка.
+
+  Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  предупреждение: будьте осторожны при использовании зарезервированных type. В будущем они могут перестать быть type ext, а ранее допустимые данные, содержащие зарезервированные type, могут стать недействительными в будущем.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-588)
 
@@ -4205,6 +5100,23 @@
   document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type возникает, если значение не является BLOB-объектом расширения или если его длина не совпадает. Значение `type` равно нулю, если возникает ошибка.
+
+  type будет определяемым пользователем type в диапазоне [0,127]  или зарезервированным type в диапазоне [-128,-2].
+
+  Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
+
+  предупреждение: будьте осторожны при использовании зарезервированных type. В будущем они могут перестать быть type ext, а ранее допустимые данные, содержащие зарезервированные type, могут стать недействительными в будущем.
+
+  примечание: для этого требуются `MPACK_EXTENSIONS` и `MPACK_MALLOC`.
+
+  см.: mpack_expect_ext()
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-743)
 
   Источник: [mpack-expect.h:1296](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1296) · [mpack-expect.h:1318](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1318)
@@ -4222,6 +5134,23 @@
   ```lm2
   document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type возникает, если значение не является BLOB-объектом расширения или если его длина не совпадает. Значение `type` равно нулю, если возникает ошибка.
+
+  type будет определяемым пользователем type в диапазоне [0,127]  или зарезервированным type в диапазоне [-128,-2].
+
+  Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
+
+  предупреждение: будьте осторожны при использовании зарезервированных type. В будущем они могут перестать быть type ext, а ранее допустимые данные, содержащие зарезервированные type, могут стать недействительными в будущем.
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  см.: mpack_expect_ext()
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-599)
 
@@ -4241,6 +5170,25 @@
   document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следуют byte, которые необходимо читать отдельно с помощью mpack_read_bytes() или mpack_read_bytes_inplace(). `mpack_done_ext`() , который должен быть вызван после того, как все byte будут прочитаны.
+
+  mpack_error_type возникает, если значение не является BLOB-объектом расширения или если его длина не совпадает. Значение `type` равно нулю, если возникает ошибка.
+
+  type будет определяемым пользователем type в диапазоне [0,127]  или зарезервированным type в диапазоне [-128,-2].
+
+  Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  предупреждение: будьте осторожны при использовании зарезервированных type. В будущем они могут перестать быть type ext, а ранее допустимые данные, содержащие зарезервированные type, могут стать недействительными в будущем.
+
+  см.: mpack_expect_ext()
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:1228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1228)
 
   Источник: [mpack-expect.h:1202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1202) · [mpack-expect.h:1228](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1228)
@@ -4258,6 +5206,25 @@
   ```lm2
   document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Далее следуют byte, которые необходимо читать отдельно с помощью mpack_read_bytes() или mpack_read_bytes_inplace(). `mpack_done_ext`() , который должен быть вызван после того, как все byte будут прочитаны.
+
+  mpack_error_type возникает, если значение не является BLOB-объектом расширения или если его длина не совпадает. Значение `type` равно нулю, если возникает ошибка.
+
+  type будет определяемым пользователем type в диапазоне [0,127]  или зарезервированным type в диапазоне [-128,-2].
+
+  Примечание. Это нельзя использовать для сопоставления метки времени. `mpack_error_type` будет помечен, если значение является меткой времени. Вместо этого используйте mpack_expect_timestamp() или mpack_expect_timestamp_truncate().
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  предупреждение: будьте осторожны при использовании зарезервированных type. В будущем они могут перестать быть type ext, а ранее допустимые данные, содержащие зарезервированные type, могут стать недействительными в будущем.
+
+  см.: mpack_expect_ext()
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-1263)
 
@@ -4310,6 +5277,13 @@ FirstTag:
   document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:3218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-3218)
 
   Источник: [qcbor_decode.c:3214](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3214) · [qcbor_decode.h:1113](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1113)
@@ -4350,6 +5324,30 @@ FirstTag:
   document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pItem будет содержать метку и теги array. Он заполняется так же, как если бы для элемента array была вызвана QCBORDecode_GetNext(). В частности, счетчик array будет заполнен для array определенной длины и установлен на `UINT16_MAX` для array неопределенной длины.
+
+  Это работает как с array определенной, так и с неопределенной длиной (если декодирование array неопределенной длины не отключено).
+
+  Возвращаемый pointer указывает на элемент данных, открывающий array. Длина в byte включает его и все элементы данных-member. Если array встречается на другой карте и, следовательно, имеет метку, метка не включается в возвращаемые данные.
+
+  Если array предшествуют теги, эти закодированные теги включаются в возвращаемый кодированный CBOR.
+
+  QCBORDecode_GetArray() поглощает весь array и оставляет курсор обхода на элементе после array.
+  QCBORDecode_GetArrayFromMapN() и QCBORDecode_GetArrayFromMapSZ() не влияют на курсор перемещения.
+
+  Это проходит по всему array и каждому подчиненному array или карте в нем. Это необходимо для определения длины array.
+
+  Это не удастся, если какой-либо элемент array имеет неправильный формат.
+
+  При этом используется несколько сотен byte stack, больше, чем у большинства method.
+
+  См. также QCBORDecode_EnterArray().
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2291)
 
   Источник: [qcbor_spiffy_decode.h:736](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L736) · [qcbor_spiffy_decode.h:779](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L779)
@@ -4368,6 +5366,13 @@ FirstTag:
   document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TYPE_BASE64.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2817)
 
   Источник: [qcbor_spiffy_decode.h:1751](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1751) · [qcbor_spiffy_decode.h:1772](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1772)
@@ -4385,6 +5390,13 @@ FirstTag:
   ```lm2
   document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TYPE_BASE64URL.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2864)
 
@@ -4434,6 +5446,30 @@ FirstTag:
   document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pItem будет содержать метку и теги array. Он заполняется так же, как если бы к элементу карты был вызван QCBORDecode_GetNext(). В частности, счетчик карт будет заполнен для карт определенной длины и установлен на `UINT16_MAX` для карт неопределенной длины.
+
+  Это работает как с картами определенной, так и с неопределенной длиной (если декодирование карты неопределенной длины не отключено).
+
+  Возвращаемый pointer указывает на элемент данных, который открывает карту. Длина в byte включает его и все элементы данных-member. Если карта встречается на другой карте и, следовательно, имеет метку, метка не включается в возвращаемые данные.
+
+  Если карте предшествуют теги, эти закодированные теги включаются в возвращаемый закодированный CBOR.
+
+  QCBORDecode_GetMap() поглощает весь array и оставляет курсор обхода на элементе после карты.
+  QCBORDecode_GetMapFromMapN() и QCBORDecode_GetMapFromMapSZ() не влияют на курсор перемещения.
+
+  Это проходит по всей карте и каждому подчиненному array или карте в ней. Это необходимо для определения длины карты. Курсор обхода остается на первом элементе после карты.
+
+  Это не удастся, если какой-либо элемент на карте сформирован неправильно.
+
+  При этом используется несколько сотен byte stack, больше, чем у большинства method.
+
+  См. также QCBORDecode_EnterMap().
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2338)
 
   Источник: [qcbor_spiffy_decode.h:881](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L881) · [qcbor_spiffy_decode.h:925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L925)
@@ -4452,6 +5488,13 @@ FirstTag:
   document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_TYPE_REGEX.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_spiffy_decode.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=ru#line-2912)
 
   Источник: [qcbor_spiffy_decode.h:1825](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1825) · [qcbor_spiffy_decode.h:1844](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1844)
@@ -4469,6 +5512,13 @@ FirstTag:
   ```lm2
   document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовочный файл.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-656)
 
@@ -4515,6 +5565,13 @@ FirstTag:
   document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBORError.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_decode.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=ru#line-1681)
 
   Источник: [qcbor_decode.h:1327](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1327) · [qcbor_decode.h:1347](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1347)
@@ -4550,6 +5607,13 @@ FirstTag:
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получастный. Получите pointer, длину и количество элементов array или карты.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-3736)
 
@@ -4591,6 +5655,13 @@ FirstTag:
   document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:3263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-3263)
 
   Источник: [qcbor_decode.c:3259](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3259) · [qcbor_spiffy_decode.h:942](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L942)
@@ -4608,6 +5679,13 @@ FirstTag:
   ```lm2
   document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_LAST_USER_DEFINED, но OK также устанавливает error code, определенные QCBOR.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_decode.h:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=ru#line-1693)
 
@@ -4644,6 +5722,13 @@ FirstTag:
   document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_decode.c:3105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-3105)
 
   Источник: [qcbor_decode.c:3101](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3101) · [qcbor_decode.h:707](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L707)
@@ -4661,6 +5746,15 @@ FirstTag:
   ```lm2
   document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBORDecode_MakeMallocStringAllocator(). Он вернет function и pointer, которые можно указать здесь как `pAllocatorFunction` и `pAllocatorContext.`. Он использует стандарт `malloc`(), поэтому `free`() необходимо вызывать для всех string, отмеченных `uDataAlloc` @c == `1` или uLabelAlloc @c == `1` в `QCBORItem`. Обратите внимание, что это находится в отдельном репозитории GitHub.
+
+  Открытая function, см. заголовочный файл.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-680)
 
@@ -4685,6 +5779,25 @@ FirstTag:
   ```lm2
   document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  UINT32_MAX возвращается.
+
+  При декодировании элементов карты возвращаемая позиция всегда соответствует метке, а не значению.
+
+  Для array и карт неопределенной длины byte разрыва используется, когда потребляется последний элемент в array или карте, поэтому курсор находится на следующем элементе, который должен быть декодирован, как ожидалось.
+
+  Существуют специальные правила для курсора обхода при выборе элементов карты по метке. См. описание `SpiffyDecode`.
+
+  Если обход ограничен, поскольку был введен array или карта (например, QCBORDecode_EnterMap()) и все элементы в array или карте были использованы, возвращаемая позиция будет относиться к элементу вне array или карты. Прежде чем QCBORDecode_VGetNext() декодирует array или карту, необходимо выйти из него.
+
+  Во многих случаях возвращаемая позиция будет находиться в середине array или карты. Невозможно будет начать декодирование в этом месте другим instance декодера и перейти к концу. Это недействительно CBOR. Если входные данные представляют собой последовательность CBOR и позиция не находится в модуле array или карты, то можно декодировать до конца.
+
+  Соответствующего method поиска не существует, поскольку восстановить состояние внутреннего декодера, отслеживающего вложение, слишком сложно.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_decode.h:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=ru#line-1639)
 
@@ -4753,6 +5866,13 @@ FirstTag:
   document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если было введено состояние ошибки. (Остальные не могут оставаться в стороне, поскольку не возвращают явно выраженное значение ошибки.)
+
+  </details>
+
   **Реализация в заголовке:** [UsefulBuf.h:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2544)
 
   Источник: [UsefulBuf.h:1697](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1697) · [UsefulBuf.h:1726](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1726)
@@ -4774,6 +5894,15 @@ FirstTag:
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  uNum byte.
+
+  Если во input buffer нет byte `uNum`, будет возвращен @ref NULLUsefulBufC и будет введено состояние ошибки.
+
+  </details>
 
   **Реализация в заголовке:** [UsefulBuf.h:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2363)
 
@@ -5207,6 +6336,13 @@ FirstTag:
   document\binary\mpack\mpack_done_array(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет отслеживать чтения, чтобы гарантировать, что будет прочитано правильное количество элементов.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-reader.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-761)
 
   Источник: [mpack-reader.h:756](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L756) · [mpack-reader.h:761](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L761)
@@ -5225,6 +6361,15 @@ FirstTag:
   document\binary\mpack\mpack_done_map(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Заканчивает чтение карты.
+
+  Это будет отслеживать чтения, чтобы гарантировать, что будет прочитано правильное количество элементов.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-reader.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-772)
 
   Источник: [mpack-reader.h:765](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L765) · [mpack-reader.h:772](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L772)
@@ -5242,6 +6387,13 @@ FirstTag:
   ```lm2
   document\binary\mpack\mpack_done_type(input_reader input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет отслеживать операции чтения, чтобы гарантировать, что будет прочитано правильное количество элементов или byte.
+
+  </details>
 
   **Реализация C:** [mpack-reader.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1082)
 
@@ -5274,6 +6426,21 @@ FirstTag:
   document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если значение не соответствует ни одной из заданных string, помечается mpack_error_type. Используйте mpack_expect_enum_optional(), если вы хотите разрешить другие значения, кроме заданных string.
+
+  Если возникает какая-либо ошибка или считыватель находится в состоянии ошибки, возвращается `count`.
+
+  Это можно использовать для быстрого анализа string в перечислении, когда значения перечисления находятся в диапазоне от 0 до `count`-1. . Если последнее значение в перечислении является специальным значением "count", его можно передать как счетчик, а return value можно привести непосредственно к type перечисления.
+
+  Дополнительные примеры см. в `docs`/expect.md.
+
+  Максимальная длина string равна размеру buffer (string читаются на месте).
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-771)
 
   Источник: [mpack-expect.h:1349](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1349) · [mpack-expect.h:1381](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1381)
@@ -5302,6 +6469,21 @@ FirstTag:
   ```lm2
   document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если значение не является string или не соответствует ни одной из заданных string, возвращается `count` и ошибка не помечается.
+
+  Если возникает какая-либо ошибка или считыватель находится в состоянии ошибки, возвращается `count`.
+
+  Это можно использовать для быстрого анализа string в перечислении, когда значения перечисления находятся в диапазоне от 0 до `count`-1. . Если последнее значение в перечислении является специальным значением "count", его можно передать как счетчик, а return value можно привести непосредственно к type перечисления.
+
+  Дополнительные примеры см. в `docs`/expect.md.
+
+  Максимальная длина string равна размеру buffer (string читаются на месте).
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-794)
 
@@ -5339,6 +6521,15 @@ FirstTag:
   document\binary\mpack\mpack_expect_i16(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 16 со знаком int.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-140)
 
   Источник: [mpack-expect.h:119](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L119) · [mpack-expect.h:127](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L127)
@@ -5356,6 +6547,15 @@ FirstTag:
   ```lm2
   document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 16 со знаком int.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-418)
 
@@ -5375,6 +6575,15 @@ FirstTag:
   document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 16 со знаком int.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-292)
 
   Источник: [mpack-expect.h:350](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L350) · [mpack-expect.h:358](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L358)
@@ -5392,6 +6601,15 @@ FirstTag:
   ```lm2
   document\binary\mpack\mpack_expect_i32(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 32 со знаком int.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-153)
 
@@ -5411,6 +6629,15 @@ FirstTag:
   document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 32 со знаком int.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-431)
 
   Источник: [mpack-expect.h:422](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L422) · [mpack-expect.h:431](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L431)
@@ -5428,6 +6655,15 @@ FirstTag:
   ```lm2
   document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 32 со знаком int.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-293)
 
@@ -5447,6 +6683,15 @@ FirstTag:
   document\binary\mpack\mpack_expect_i64(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 64 со знаком int.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-166)
 
   Источник: [mpack-expect.h:139](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L139) · [mpack-expect.h:147](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L147)
@@ -5464,6 +6709,15 @@ FirstTag:
   ```lm2
   document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 64 со знаком int.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-expect.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-444)
 
@@ -5483,6 +6737,15 @@ FirstTag:
   document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 64 со знаком int.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
+
   **Реализация C:** [mpack-expect.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-294)
 
   Источник: [mpack-expect.h:370](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L370) · [mpack-expect.h:378](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L378)
@@ -5500,6 +6763,15 @@ FirstTag:
   ```lm2
   document\binary\mpack\mpack_expect_i8(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 8 со знаком int.
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-127)
 
@@ -5519,6 +6791,15 @@ FirstTag:
   document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 8 со знаком int.
+
+  Возвращает 0 в случае возникновения ошибки.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-expect.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=ru#line-405)
 
   Источник: [mpack-expect.h:396](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L396) · [mpack-expect.h:405](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L405)
@@ -5536,6 +6817,15 @@ FirstTag:
   ```lm2
   document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовый type может быть integer type любого размера и знака, если значение может быть представлено в bit 8 со знаком int.
+
+  Возвращает min_value в случае возникновения ошибки.
+
+  </details>
 
   **Реализация C:** [mpack-expect.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-291)
 
@@ -5562,6 +6852,22 @@ FirstTag:
   ```lm2
   document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_ARRAY_OR_MAP_STILL_OPEN или `QCBOR_ERR_EXTRA_BYTES`.
+
+  Это вызывает деструктор allocator string, если он используется. По этой причине его нельзя вызывать несколько раз, как QCBORDecode_PartialFinish().
+
+  Некоторые протоколы CBOR используют последовательность CBOR, определенную в [RFC 8742]
+  (https://tools.ietf.org/html/rfc8742). A. Последовательность CBOR обычно не начинается с карты или array. Конец CBOR определяется каким-то другим способом, возможно, внешним кадрированием или появлением какого-либо конкретного элемента данных CBOR или чего-то подобного. buffer, переданный для декодирования, должен начинаться с действительного CBOR, но в конце он может иметь дополнительные byte, отличные от CBOR или CBOR, которые следует игнорировать.
+
+  QCBORDecode_Finish() по-прежнему следует вызывать при декодировании последовательностей CBOR, чтобы проверить правильность формирования декодированных входных данных. Если ввод был правильно сформирован и в конце есть лишние byte, будет возвращен @ref QCBOR_ERR_EXTRA_BYTES.  Это можно считать успешным декодированием.  См. также QCBORDecode_PartialFinish().
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:2885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2885)
 
@@ -5590,6 +6896,13 @@ FirstTag:
   ```lm2
   document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function, см. заголовок файла qcbor/qcbor_decode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_decode.c:2853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=ru#line-2853)
 

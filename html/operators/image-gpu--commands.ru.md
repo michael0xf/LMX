@@ -265,6 +265,23 @@ Pipeline объединяет настройки прохода, а команд
   image\gpu\sdl\AcquireGPUCommandBuffer(input_device)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот командный buffer управляется реализацией и не должен освобождаться пользователем. command buffer можно использовать только в том thread, в котором он был получен. command buffer должен быть отправлен в thread, в котором он был получен.
+
+  Допустимо одновременное получение нескольких command buffer в одном thread.
+  Фактически, общепринятым шаблоном проектирования является получение двух командных buffer на frame, один из которых предназначен для рендеринга и вычислений, а другой — для копирования и других подготовительных работ, таких как создание MIP-карт. Чередование команд между двумя command buffer уменьшает общее количество проходов, что повышает производительность рендеринга.
+
+  Командный buffer
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SubmitGPUCommandBuffer
+  са: SDL_SubmitGPUCommandBufferAndAcquireFence
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1644)
 
   Источник: [SDL_gpu.c:1642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/gpu/SDL_gpu.c#L1642) · [SDL_gpu.h:3151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3151)
@@ -299,6 +316,25 @@ Pipeline объединяет настройки прохода, а команд
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ни одна из команд, поставленных в очередь, не выполняется.
+
+  Вызов этой function после получения texture цепочки обмена является ошибкой.
+
+  Это должно быть вызвано из thread, в котором был получен командный buffer.
+
+  Вы не должны ссылаться на command buffer после вызова этой function.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_WaitAndAcquireGPUSwapchainTexture
+  са: SDL_AcquireGPUCommandBuffer
+  са: SDL_AcquireGPUSwapchainTexture
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3476)
 
   Источник: [SDL_gpu.h:4418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4418) · [SDL_gpu.h:4440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4440)
@@ -318,6 +354,24 @@ Pipeline объединяет настройки прохода, а команд
   ```lm2
   image\gpu\sdl\SubmitGPUCommandBuffer(input_command_buffer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Недопустимо использовать командный buffer после его вызова.
+
+  Это должно быть вызвано из thread, в котором был получен командный buffer.
+
+  Все команды в отправке гарантированно начнут выполняться до начала выполнения любой команды в последующей отправке.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AcquireGPUCommandBuffer
+  са: SDL_WaitAndAcquireGPUSwapchainTexture
+  са: SDL_AcquireGPUSwapchainTexture
+  са: SDL_SubmitGPUCommandBufferAndAcquireFence
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3422)
 

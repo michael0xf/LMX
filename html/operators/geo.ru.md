@@ -184,6 +184,19 @@
   geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  g должен быть инициализирован вызовом geod_init().  `lat1`
+   и должен находиться в диапазоне [-90°, 90°].  Возвращаемые значения `lon2` и `azi2` находятся в диапазоне [-180°, 180°].  Любой из argument "return" `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+
+  Если какая-либо точка находится на полюсе, азимут определяется путем сохранения фиксированной долготы, записи `lat` = ±(90° − ε) и принятия предела ε → 0+.  Длина дуги, превышающая 180°, означает геодезическую, которая не является кратчайшим путем.  (Для вытянутого эллипсоида необходимо дополнительное условие кратчайшего пути: продольная протяженность не должна превышать 180°.)
+
+  Пример определения точки 10000 км NE из JFK:
+  ********************************************************************
+
+  </details>
+
   **Реализация C:** [geodesic.c:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-692)
 
   Источник: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L147) · [geodesic.h:183](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183)
@@ -221,6 +234,17 @@
   ```lm2
   geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  g должен быть инициализирован вызовом geod_init().  `lat1`
+   и должен находиться в диапазоне [-90°, 90°].  Значение function \e a12 равно `s12_a12`, если `flags` &::GEOD_ARCMODE.  Любой из argument "return", `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+
+  При установленных bit `flags` и ::GEOD_LONG_UNROLL долгота равна "unrolled", так что величина `lon2` − `lon1` указывает, сколько раз и в каком смысле геодезическая окружает эллипсоид.
+  ********************************************************************
+
+  </details>
 
   **Реализация C:** [geodesic.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-668)
 
@@ -260,6 +284,14 @@
   geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  g должен быть инициализирован вызовом geod_init().  `lat1` , а lat2 должен находиться в диапазоне [-90°, 90°].  Любой из argument "return" `ps12` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+  ********************************************************************
+
+  </details>
+
   **Реализация C:** [geodesic.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1054)
 
   Источник: [geodesic.h:276](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L276) · [geodesic.h:303](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L303)
@@ -296,6 +328,18 @@
   ```lm2
   geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  l должен быть инициализирован вызовом geod_lineinit() с \e caps |= ::GEOD_DISTANCE_IN.  Возвращаемое значение `azi2` находится в диапазоне [-180°, 180°].  Любой из argument "return" `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.  Запрос значения, которое `l` не может вычислить, не является ошибкой; соответствующий argument не будет изменен.
+
+  При установленных bit `flags` и ::GEOD_LONG_UNROLL долгота равна "unrolled", так что величина `lon2` − `lon1` указывает, сколько раз и в каком смысле геодезическая окружает эллипсоид.
+
+  Пример: вычислите точки пути между JFK и сингапурским аэропортом Чанги с помощью geod_genposition().  В этом примере точки равномерно расположены по длине дуги (и, следовательно, только примерно одинаково по расстоянию).  Это быстрее, чем использование geod_position(), и будет уместно при рисовании пути на карте.
+  ********************************************************************
+
+  </details>
 
   **Реализация C:** [geodesic.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-445)
 
@@ -380,6 +424,21 @@
   geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  g должен быть инициализирован вызовом geod_init().  `lat1` , а lat2 должен находиться в диапазоне [-90°, 90°].  Возвращаемые значения azi1 и `azi2` находятся в диапазоне [-180°, 180°].
+  Любой из argument "return", `ps12` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+
+  Если какая-либо точка находится на полюсе, азимут определяется путем сохранения фиксированной долготы, записи `lat` = ±(90° − ε) и принятия предела ε → 0+.
+
+  Решение обратной задачи находится method Ньютона.  Если сходиться не удается (это маловероятно в геодезических приложениях, но случается для очень эксцентричных эллипсоидов), то для уточнения решения используется method деления пополам.
+
+  Пример, определим расстояние между JFK и сингапурским аэропортом Чанги:
+  ********************************************************************
+
+  </details>
+
   **Реализация C:** [geodesic.c:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1085)
 
   Источник: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L233) · [geodesic.h:271](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271)
@@ -416,6 +475,30 @@
   geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  g должен быть инициализирован вызовом geod_init().  `lat1`
+   и должен находиться в диапазоне [-90°, 90°].
+
+  Значения ::geod_mask:
+  - `caps` |= ::GEOD_LATITUDE  для широты `lat2`; это добавляется автоматически,
+  - `caps` |= ::GEOD_LONGITUDE  для широты `lon2`,
+  - `caps` |= ::GEOD_AZIMUTH  для широты `azi2`; это добавляется автоматически,
+  - `caps` |= ::GEOD_DISTANCE  для расстояния `s12`,
+  - `caps` |= ::GEOD_REDUCEDLENGTH  для уменьшенной длины `m12`,
+  - `caps` |= ::GEOD_GEODESICSCALE  для геодезических масштабов `M12` и `M21`,
+  - `caps` |= ::GEOD_AREA  для площади `S12`,
+  - `caps` |= ::GEOD_DISTANCE_IN  позволяет задавать длину геодезической в единицах `s12`; без этой возможности длину можно указать только в единицах длины дуги.
+  .
+  Значение `caps` = 0  рассматривается как ::GEOD_LATITUDE | ::GEOD_LONGITUDE |
+  ::GEOD_AZIMUTH | ::GEOD_DISTANCE_IN ( для поддержки решения прямой задачи "standard").
+
+  При инициализации этой function точка 3 не определена (l->s13 = l->a13 = NaN).
+  ********************************************************************
+
+  </details>
+
   **Реализация C:** [geodesic.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-419)
 
   Источник: [geodesic.h:310](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L310) · [geodesic.h:349](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L349)
@@ -433,6 +516,14 @@
   ```lm2
   geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  g и `p` должны быть инициализированы вызовами geod_init() и geod_polygon_init() соответственно.  Один и тот же `g` должен использоваться для всех точек и ребер многоугольника.  Это ничего не дает, если еще не добавлено ни одного балла.  field `lat` и `lon` в `p` указывают местоположение новой vertex.
+  ********************************************************************
+
+  </details>
 
   **Реализация C:** [geodesic.c:1847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1847)
 
@@ -468,6 +559,16 @@
   ```lm2
   geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  g и `p` должны быть инициализированы вызовами geod_init() и geod_polygon_init() соответственно.  Один и тот же `g` должен использоваться для всех точек и ребер многоугольника.  `lat` должен находиться в диапазоне [-90°, 90°].
+
+  Пример использования этой function приведен в документации к geod_polygon_compute().
+  ********************************************************************
+
+  </details>
 
   **Реализация C:** [geodesic.c:1826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1826)
 
@@ -526,6 +627,18 @@
   ```lm2
   geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pA или `pP` на ноль, если вы не хотите, чтобы возвращалось соответствующее количество.
+
+  После этого вызова к многоугольнику можно добавить больше точек.
+
+  Пример: вычислите периметр и площадь геодезического треугольника с vertex (0°N,0°E), (0°N,90°E), (90°N,0°E).
+  ********************************************************************
+
+  </details>
 
   **Реализация C:** [geodesic.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1868)
 
@@ -606,6 +719,14 @@
   geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  широта должна находиться в диапазоне [−90°, 90°].
+  ********************************************************************
+
+  </details>
+
   **Реализация C:** [geodesic.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1893)
 
   Источник: [geodesic.h:707](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L707) · [geodesic.h:733](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L733)
@@ -639,6 +760,18 @@
   geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  лат должен находиться в диапазоне [−90°, 90°].
+
+  Допускаются полигоны произвольной сложности.  В случае самопересечения полигонов площадь суммируется "algebraically", например, площади петель 2 в полигоне «фигура-8» частично сокращаются.  Нет необходимости "close" многоугольника, повторяя первую vertex.  Возвращенная область подписывается, при этом обход против часовой стрелки считается положительным.
+
+  Пример, вычислите площадь Антарктиды:
+  ********************************************************************
+
+  </details>
+
   **Реализация C:** [geodesic.c:1974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1974)
 
   Источник: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L770) · [geodesic.h:803](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
@@ -670,6 +803,18 @@
   ```lm2
   geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  l должен быть инициализирован вызовом, например, geod_lineinit(), `caps` |= ::GEOD_DISTANCE_IN ( или `caps` = 0).  . Возвращаемые значения \e lon2 и `azi2` находятся в диапазоне [-180°, 180°].
+  Любой из argument "return" `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+
+  Пример: вычислите точки пути между JFK и сингапурским аэропортом Чанги по пути "obvious" с помощью geod_direct():
+  Более быстрый способ использования geod_position():
+  ********************************************************************
+
+  </details>
 
   **Реализация C:** [geodesic.c:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-662)
 
@@ -913,6 +1058,13 @@ R-tree отбирает объекты по пересечению их прям
   ```lm2
   geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возврат false из iter остановит поиск.
+
+  </details>
 
   **Реализация C:** [rtree.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-578)
 
@@ -1727,6 +1879,13 @@ R-tree отбирает объекты по пересечению их прям
   geo\rtree\rtree_clone(input_tr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта операция использует затенение/копирование при записи.
+
+  </details>
+
   **Реализация C:** [rtree.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-792)
 
   Источник: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L25) · [rtree.h:28](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L28)
@@ -1777,6 +1936,15 @@ R-tree отбирает объекты по пересечению их прям
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом в дереве выполняется поиск элемента, содержащегося в предоставленном прямоугольнике, и выполняется двоичное сравнение его данных с предоставленными данными. Первый найденный элемент удаляется.
+
+  Возвращает false, если системе не хватает memory.
+
+  </details>
+
   **Реализация C:** [rtree.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-778)
 
   Источник: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L80) · [rtree.h:87](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
@@ -1794,6 +1962,13 @@ R-tree отбирает объекты по пересечению их прям
   ```lm2
   geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает false, если системе не хватает memory.
+
+  </details>
 
   **Реализация C:** [rtree.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-784)
 
@@ -1831,6 +2006,17 @@ R-tree отбирает объекты по пересечению их прям
   geo\rtree\rtree_insert(input_tr input_min input_max input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта операция выполняет копию данных, на которые указывают второй и третий argument. R-дерево ожидает прямоугольник, который представляет собой два array двойных значений. Первые значения N соответствуют минимальному углу прямоугольника, а следующие значения N — максимальному углу прямоугольника, где N — количество измерений.
+
+  При вставке точек максимальные координаты не являются обязательными (устанавливаются на NULL).
+
+  Возвращает false, если системе не хватает memory.
+
+  </details>
+
   **Реализация C:** [rtree.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-482)
 
   Источник: [rtree.h:48](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L48) · [rtree.h:59](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L59)
@@ -1849,6 +2035,13 @@ R-tree отбирает объекты по пересечению их прям
   geo\rtree\rtree_new()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает NULL, если в системе недостаточно memory.
+
+  </details>
+
   **Реализация C:** [rtree.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-470)
 
   Источник: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L11) · [rtree.h:14](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L14)
@@ -1866,6 +2059,13 @@ R-tree отбирает объекты по пересечению их прям
   ```lm2
   geo\rtree\rtree_new_with_allocator(input_malloc input_free)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает NULL, если в системе недостаточно memory.
+
+  </details>
 
   **Реализация C:** [rtree.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-457)
 
@@ -1903,6 +2103,13 @@ R-tree отбирает объекты по пересечению их прям
   geo\rtree\rtree_scan(input_tr input_iter input_udata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возврат false из iter остановит сканирование.
+
+  </details>
+
   **Реализация C:** [rtree.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-617)
 
   Источник: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L70) · [rtree.h:73](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L73)
@@ -1921,6 +2128,15 @@ R-tree отбирает объекты по пересечению их прям
   geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти callback не являются обязательными, но могут потребоваться программам, которым требуется поддержка копирования при записи с помощью function rtree_clone.
+
+  function клонирования должна возвращать true, если клонирование удалось, или false, если в системе недостаточно memory.
+
+  </details>
+
   **Реализация C:** [rtree.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-474)
 
   Источник: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L30) · [rtree.h:38](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L38)
@@ -1938,6 +2154,13 @@ R-tree отбирает объекты по пересечению их прям
   ```lm2
   geo\rtree\rtree_set_udata(input_tr input_udata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его следует вызывать один раз после rtree_new() и использовать только для callback элементов, как определено в rtree_set_item_callbacks().
+
+  </details>
 
   **Реализация C:** [rtree.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-131)
 

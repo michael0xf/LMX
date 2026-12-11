@@ -205,6 +205,16 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ENet will strategically drop packets on specific sides of a connection between hosts
+  to ensure the host's bandwidth is not overwhelmed.  The bandwidth parameters also determine
+  the window size of a connection which limits the amount of reliable packets that may be in transit
+  at any given time.
+
+  </details>
+
   **C implementation:** [host.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-29)
 
   Source: [host.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/host.c#L13) · [enet.h:567](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L567)
@@ -549,6 +559,23 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If your server runs in the cloud with a public ip (highly recommended) this function is not at all necessary. However,
+  for testing purposes a lot of developers want to start out with port forwarding on their personal machine. Unfortunately
+  routers nowadays will likely act as your public IP. The connect token a client uses must use the router's IP address. As
+  the token is opened up by the server the server will notice it's local IP (something like 192.168.1.3) will not match the
+  the server's public ip listed in the connect token, causing a disconnect.
+
+  Instead you may specify the server to match against it's *local IP*, instead of the public IP. This of course compromises
+  the entire security design, but it's a great way to get going before learning how to setup a proper dedicated server with
+  a real public IP address.
+
+  For some more info/context you can see the original GitHub issue on this topic: https://github.com/RandyGaul/cute_headers/issues/344
+
+  </details>
+
   **Implementation in header:** [cute_net.h:9305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9305)
 
   Source: [cute_net.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L540) · [cute_net.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L555)
@@ -566,6 +593,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   ```lm2
   net\cute_net\cn_server_start(input_server input_address_and_port)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Please note that not all users will be able to access an ipv6 server address, so it might
+  be good to also provide a way to connect through ipv4.
+
+  </details>
 
   **Implementation in header:** [cute_net.h:9143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9143)
 
@@ -788,6 +823,15 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Pings are used both to monitor the liveness of the connection and also to dynamically
+  adjust the throttle during periods of low traffic so that the throttle has reasonable
+  responsiveness during traffic spikes.
+
+  </details>
+
   **C implementation:** [peer.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-469)
 
   Source: [peer.c:459](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/peer.c#L459) · [enet.h:585](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L585)
@@ -838,6 +882,38 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unreliable packets are dropped by ENet in response to the varying conditions
+  of the Internet connection to the peer. The throttle represents a probability
+  that an unreliable packet should not be dropped and thus sent by ENet to the peer. The lowest mean round trip time from the sending of a reliable packet to the
+  receipt of its acknowledgement is measured over an amount of time specified by
+  the interval parameter in milliseconds.
+
+  If a measured round trip time happens to
+  be significantly less than the mean round trip time measured over the interval,
+  then the throttle probability is increased to allow more traffic by an amount
+  specified in the acceleration parameter, which is a ratio to the ENET_PEER_PACKET_THROTTLE_SCALE
+  constant.
+
+  If a measured round trip time happens to be significantly greater than
+  the mean round trip time measured over the interval, then the throttle probability
+  is decreased to limit traffic by an amount specified in the deceleration parameter, which
+  is a ratio to the ENET_PEER_PACKET_THROTTLE_SCALE constant. When the throttle has
+  a value of ENET_PEER_PACKET_THROTTLE_SCALE, no unreliable packets are dropped by
+  ENet, and so 100% of all unreliable packets will be sent. When the throttle has a
+  value of 0, all unreliable packets are dropped by ENet, and so 0% of all unreliable
+  packets will be sent.
+
+  Intermediate values for the throttle represent intermediate
+  probabilities between 0% and 100% of unreliable packets being sent. The bandwidth
+  limits of the local and foreign hosts are taken into account to determine a
+  sensible limit for the throttle probability above which it should not raise even in
+  the best of conditions.
+
+  </details>
+
   **C implementation:** [peer.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-43)
 
   Source: [peer.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/peer.c#L13) · [enet.h:591](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L591)
@@ -855,6 +931,20 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   ```lm2
   net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The timeout parameter control how and when a peer will timeout from a failure to acknowledge
+  reliable traffic. Timeout values use an exponential backoff mechanism, where if a reliable
+  packet is not acknowledge within some multiple of the average RTT plus a variance tolerance,
+  the timeout will be doubled until it reaches a set limit. If the timeout is thus at this
+  limit and reliable packets have been sent but not acknowledged within a certain minimum time
+  period, the peer will be disconnected. Alternatively, if reliable packets have been sent
+  but not acknowledged for a certain maximum time period, the peer will be disconnected regardless
+  of the current timeout limit value.
+
+  </details>
 
   **C implementation:** [peer.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-492)
 
@@ -883,6 +973,32 @@ Operations transfer the next chunk or report received data; interpret the result
   net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `send_reliably` as true means the packet will be sent reliably an in-order relative to other
+  reliable packets. Under packet loss the packet will continually be sent until an acknowledgement
+  from the server is received. False means to send a typical UDP packet, with no special mechanisms
+  regarding packet loss.
+
+  Reliable packets are significantly more expensive than unreliable packets, so try to send any data
+  that can be lost due to packet loss as an unreliable packet. Of course, some packets are required
+  to be sent, and so reliable is appropriate. As an optimization some kinds of data, such as frequent
+  transform updates, can be sent unreliably.
+
+  Will return an error result if the packet cannot be queued up for some reason. This typically means
+  you are sending way too much data to the other end and need to slow down.
+
+  IMPORTANT NOTE -- If you send reliable packets you _MUST_ be sending packets both to the server
+  and to the client. Two-way communication is required. If you only send reliable
+  packets one-way, it will never hear back from the other end whether or not those
+  packets safely arrived, and you will stall the connection. It's recommended to
+  constantly send packets back and forth each game tick. Each packet can confirm
+  32 other packets, so as a rule of thumb make sure you are sending at least one
+  packet for every 16 received.
+
+  </details>
+
   **Implementation in header:** [cute_net.h:9035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9035)
 
   Source: [cute_net.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L372) · [cute_net.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_net.h#L397)
@@ -900,6 +1016,32 @@ Operations transfer the next chunk or report received data; interpret the result
   ```lm2
   net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `send_reliably` as true means the packet will be sent reliably an in-order relative to other
+  reliable packets. Under packet loss the packet will continually be sent until an acknowledgement
+  from the client is received. False means to send a typical UDP packet, with no special mechanisms
+  regarding packet loss.
+
+  Reliable packets are significantly more expensive than unreliable packets, so try to send any data
+  that can be lost due to packet loss as an unreliable packet. Of course, some packets are required
+  to be sent, and so reliable is appropriate. As an optimization some kinds of data, such as frequent
+  transform updates, can be sent unreliably.
+
+  Will return an error result if the packet cannot be queued up for some reason. This typically means
+  you are sending way too much data to the other end and need to slow down.
+
+  IMPORTANT NOTE -- If you send reliable packets you _MUST_ be sending packets both to the server
+  and to the client. Two-way communication is required. If you only send reliable
+  packets one-way, it will never hear back from the other end whether or not those
+  packets safely arrived, and you will stall the connection. It's recommended to
+  constantly send packets back and forth each game tick. Each packet can confirm
+  32 other packets, so as a rule of thumb make sure you are sending at least one
+  packet for every 16 received.
+
+  </details>
 
   **Implementation in header:** [cute_net.h:9290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9290)
 
@@ -953,6 +1095,17 @@ Operations transfer the next chunk or report received data; interpret the result
   ```lm2
   net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On success, ENet will assume ownership of the packet, and so enet_packet_destroy
+  should not be called on it thereafter. On failure, the caller still must destroy
+  the packet on its own as ENet has not queued the packet. The caller can also
+  check the packet's referenceCount field after sending to check if ENet queued
+  the packet and thus incremented the referenceCount.
+
+  </details>
 
   **C implementation:** [peer.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-107)
 
@@ -1071,6 +1224,13 @@ Queues retain pending work and event servicing advances communication.
   net\enet\enet_host_flush(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this function need only be used in circumstances where one wishes to send queued packets earlier than in a call to enet_host_service().
+
+  </details>
+
   **C implementation:** [protocol.c:1752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1752)
 
   Source: [protocol.c:1745](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/protocol.c#L1745) · [enet.h:572](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030ccc2c528a3e4c9e8138a/include/enet/enet.h#L572)
@@ -1092,6 +1252,13 @@ Queues retain pending work and event servicing advances communication.
   ```lm2
   net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  enet_host_service should be called fairly regularly for adequate performance
+
+  </details>
 
   **C implementation:** [protocol.c:1794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1794)
 

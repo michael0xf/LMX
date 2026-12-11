@@ -174,6 +174,27 @@ Comparison establishes the order of values; classification checks properties suc
 
   The velocity along this axis is −4.5 m/s.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of copysign is that ``copysign(x, y) = abs(x) * sign(y)``.
+
+  Domain: `-INF <= x <= INF`, ``-INF <= y <= f``
+
+  Range: `-INF <= z <= INF`
+
+  This function operates on double-precision floating point values, use
+  SDL_copysignf for single-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_copysignf
+  sa: SDL_fabs
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-137)
 
   Source: [SDL_stdinc.h:4807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4807) · [SDL_stdinc.h:4831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4831)
@@ -195,6 +216,27 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\copysignf(input_x input_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of copysign is that ``copysign(x, y) = abs(x) * sign(y)``.
+
+  Domain: `-INF <= x <= INF`, ``-INF <= y <= f``
+
+  Range: `-INF <= z <= INF`
+
+  This function operates on single-precision floating point values, use
+  SDL_copysign for double-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_copysign
+  sa: SDL_fabsf
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-148)
 
   Source: [SDL_stdinc.h:4833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4833) · [SDL_stdinc.h:4857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4857)
@@ -215,6 +257,17 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\isinf(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_isinff
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-269)
 
   Source: [SDL_stdinc.h:5195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5195) · [SDL_stdinc.h:5207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5207)
@@ -234,6 +287,17 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\sdl\isinff(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_isinf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-278)
 
@@ -270,6 +334,17 @@ Comparison establishes the order of values; classification checks properties suc
 
   The function returns 0. The sample can be included in the calculation.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_isnanf
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-289)
 
   Source: [SDL_stdinc.h:5223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5223) · [SDL_stdinc.h:5235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5235)
@@ -289,6 +364,17 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\sdl\isnanf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_isnan
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-298)
 
@@ -398,6 +484,15 @@ Comparison establishes the order of values; classification checks properties suc
 
   The distance is seven floors.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-502)
 
   Source: [SDL_stdinc.h:2111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2111) · [SDL_stdinc.h:2121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2121)
@@ -433,6 +528,24 @@ Comparison establishes the order of values; classification checks properties suc
 
   Its distance from the origin is 2.75 m.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `0 <= y <= INF`
+
+  This function operates on double-precision floating point values, use
+  SDL_fabsf for single-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_fabsf
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-193)
 
   Source: [SDL_stdinc.h:4979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4979) · [SDL_stdinc.h:4998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4998)
@@ -452,6 +565,24 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\sdl\fabsf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `0 <= y <= INF`
+
+  This function operates on single-precision floating point values, use
+  SDL_fabs for double-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_fabs
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-202)
 
@@ -489,6 +620,32 @@ Comparison establishes the order of values; classification checks properties suc
 
   Two full days leave 5.5 hours, or half past five in the morning.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Divides `x` by `y`, and returns the remainder.
+
+  Domain: `-INF <= x <= INF`, `-INF <= y <= INF`, `y != 0`
+
+  Range: `-y <= z <= y`
+
+  This function operates on double-precision floating point values, use
+  SDL_fmodf for single-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_fmodf
+  sa: SDL_modf
+  sa: SDL_trunc
+  sa: SDL_ceil
+  sa: SDL_floor
+  sa: SDL_round
+  sa: SDL_lround
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-251)
 
   Source: [SDL_stdinc.h:5135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5135) · [SDL_stdinc.h:5163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5163)
@@ -508,6 +665,32 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\sdl\fmodf(input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Divides `x` by `y`, and returns the remainder.
+
+  Domain: `-INF <= x <= INF`, `-INF <= y <= INF`, `y != 0`
+
+  Range: `-y <= z <= y`
+
+  This function operates on single-precision floating point values, use
+  SDL_fmod for double-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_fmod
+  sa: SDL_truncf
+  sa: SDL_modff
+  sa: SDL_ceilf
+  sa: SDL_floorf
+  sa: SDL_roundf
+  sa: SDL_lroundf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-260)
 
@@ -529,6 +712,22 @@ Comparison establishes the order of values; classification checks properties suc
   math\sdl\modf(input_x input_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function operates on double-precision floating point values, use
+  SDL_modff for single-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_modff
+  sa: SDL_trunc
+  sa: SDL_fmod
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-345)
 
   Source: [SDL_stdinc.h:5370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5370) · [SDL_stdinc.h:5388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5388)
@@ -548,6 +747,22 @@ Comparison establishes the order of values; classification checks properties suc
   ```lm2
   math\sdl\modff(input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function operates on single-precision floating point values, use
+  SDL_modf for double-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_modf
+  sa: SDL_truncf
+  sa: SDL_fmodf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-354)
 
@@ -821,6 +1036,23 @@ The absolute value is 17. A point at 17 has the same distance.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If there are no bits set (`x` is zero), or more than one bit set, this
+  returns false. If any one bit is exclusively set, this returns true.
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **Implementation in header:** [SDL_bits.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=en#line-132)
 
   Source: [SDL_bits.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_bits.h#L114) · [SDL_bits.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_bits.h#L132)
@@ -840,6 +1072,22 @@ The absolute value is 17. A point at 17 has the same distance.
   ```lm2
   math\sdl\MostSignificantBitIndex32(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This operation can also be stated as "count leading zeroes" and "log base 2".
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_bits.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=en#line-65)
 
@@ -934,6 +1182,31 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   Five boxes hold the entire order.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The ceiling of `x` is the smallest integer `y` such that `y >= x`, i.e `x`
+  rounded up to the nearest integer.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`, y integer
+
+  This function operates on double-precision floating point values, use
+  SDL_ceilf for single-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ceilf
+  sa: SDL_floor
+  sa: SDL_trunc
+  sa: SDL_round
+  sa: SDL_lround
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-114)
 
   Source: [SDL_stdinc.h:4751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4751) · [SDL_stdinc.h:4777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4777)
@@ -953,6 +1226,31 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\ceilf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The ceiling of `x` is the smallest integer `y` such that `y >= x`, i.e `x`
+  rounded up to the nearest integer.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`, y integer
+
+  This function operates on single-precision floating point values, use
+  SDL_ceil for double-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ceil
+  sa: SDL_floorf
+  sa: SDL_truncf
+  sa: SDL_roundf
+  sa: SDL_lroundf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-128)
 
@@ -989,6 +1287,31 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   Three full hours elapsed.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The floor of `x` is the largest integer `y` such that `y <= x`, i.e `x`
+  rounded down to the nearest integer.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`, y integer
+
+  This function operates on double-precision floating point values, use
+  SDL_floorf for single-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_floorf
+  sa: SDL_ceil
+  sa: SDL_trunc
+  sa: SDL_round
+  sa: SDL_lround
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-211)
 
   Source: [SDL_stdinc.h:5021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5021) · [SDL_stdinc.h:5047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5047)
@@ -1008,6 +1331,31 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\floorf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The floor of `x` is the largest integer `y` such that `y <= x`, i.e `x`
+  rounded down to the nearest integer.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`, y integer
+
+  This function operates on single-precision floating point values, use
+  SDL_floor for double-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_floor
+  sa: SDL_ceilf
+  sa: SDL_truncf
+  sa: SDL_roundf
+  sa: SDL_lroundf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-220)
 
@@ -1029,6 +1377,32 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\lround(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rounds `x` to the nearest integer. Values halfway between integers will be
+  rounded away from zero.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `MIN_LONG <= y <= MAX_LONG`
+
+  This function operates on double-precision floating point values, use
+  SDL_lroundf for single-precision floats. To get the result as a
+  floating-point type, use SDL_round.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_lroundf
+  sa: SDL_round
+  sa: SDL_floor
+  sa: SDL_ceil
+  sa: SDL_trunc
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-406)
 
   Source: [SDL_stdinc.h:5532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5532) · [SDL_stdinc.h:5559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5559)
@@ -1048,6 +1422,32 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\lroundf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rounds `x` to the nearest integer. Values halfway between integers will be
+  rounded away from zero.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `MIN_LONG <= y <= MAX_LONG`
+
+  This function operates on single-precision floating point values, use
+  SDL_lround for double-precision floats. To get the result as a
+  floating-point type, use SDL_roundf.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_lround
+  sa: SDL_roundf
+  sa: SDL_floorf
+  sa: SDL_ceilf
+  sa: SDL_truncf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-415)
 
@@ -1084,6 +1484,32 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   The nearest grid point is 13.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rounds `x` to the nearest integer. Values halfway between integers will be
+  rounded away from zero.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`, y integer
+
+  This function operates on double-precision floating point values, use
+  SDL_roundf for single-precision floats. To get the result as an integer
+  type, use SDL_lround.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_roundf
+  sa: SDL_lround
+  sa: SDL_floor
+  sa: SDL_ceil
+  sa: SDL_trunc
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-384)
 
   Source: [SDL_stdinc.h:5474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5474) · [SDL_stdinc.h:5501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5501)
@@ -1103,6 +1529,32 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\roundf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rounds `x` to the nearest integer. Values halfway between integers will be
+  rounded away from zero.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`, y integer
+
+  This function operates on single-precision floating point values, use
+  SDL_round for double-precision floats. To get the result as an integer
+  type, use SDL_lroundf.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_round
+  sa: SDL_lroundf
+  sa: SDL_floorf
+  sa: SDL_ceilf
+  sa: SDL_truncf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-397)
 
@@ -1140,6 +1592,27 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   The new width is 160 pixels.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Multiplies `x` by the `n`th power of the floating point radix (always 2).
+
+  Domain: `-INF <= x <= INF`, `n` integer
+
+  Range: `-INF <= y <= INF`
+
+  This function operates on double-precision floating point values, use
+  SDL_scalbnf for single-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_scalbnf
+  sa: SDL_pow
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-424)
 
   Source: [SDL_stdinc.h:5590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5590) · [SDL_stdinc.h:5613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5613)
@@ -1159,6 +1632,27 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\scalbnf(input_x input_n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Multiplies `x` by the `n`th power of the floating point radix (always 2).
+
+  Domain: `-INF <= x <= INF`, `n` integer
+
+  Range: `-INF <= y <= INF`
+
+  This function operates on single-precision floating point values, use
+  SDL_scalbn for double-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_scalbn
+  sa: SDL_powf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-439)
 
@@ -1195,6 +1689,32 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   Discarding the fractional part gives −3.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rounds `x` to the next closest integer to 0. This is equivalent to removing
+  the fractional part of `x`, leaving only the integer part.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`, y integer
+
+  This function operates on double-precision floating point values, use
+  SDL_truncf for single-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_truncf
+  sa: SDL_fmod
+  sa: SDL_ceil
+  sa: SDL_floor
+  sa: SDL_round
+  sa: SDL_lround
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-229)
 
   Source: [SDL_stdinc.h:5077](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5077) · [SDL_stdinc.h:5104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5104)
@@ -1214,6 +1734,32 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\truncf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rounds `x` to the next closest integer to 0. This is equivalent to removing
+  the fractional part of `x`, leaving only the integer part.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`, y integer
+
+  This function operates on single-precision floating point values, use
+  SDL_trunc for double-precision floats.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_trunc
+  sa: SDL_fmodf
+  sa: SDL_ceilf
+  sa: SDL_floorf
+  sa: SDL_roundf
+  sa: SDL_lroundf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-242)
 
@@ -1355,6 +1901,33 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   The result is π/2 radians. The directions are perpendicular.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `y = acos(x)` is `x = cos(y)`.
+
+  Domain: `-1 <= x <= 1`
+
+  Range: `0 <= y <= Pi`
+
+  This function operates on double-precision floating point values, use
+  SDL_acosf for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_acosf
+  sa: SDL_asin
+  sa: SDL_cos
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-63)
 
   Source: [SDL_stdinc.h:4495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4495) · [SDL_stdinc.h:4523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4523)
@@ -1374,6 +1947,33 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\acosf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `y = acos(x)` is `x = cos(y)`.
+
+  Domain: `-1 <= x <= 1`
+
+  Range: `0 <= y <= Pi`
+
+  This function operates on single-precision floating point values, use
+  SDL_acos for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_acos
+  sa: SDL_asinf
+  sa: SDL_cosf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-81)
 
@@ -1410,6 +2010,33 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   The angle is π/6 radians, or 30°.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `y = asin(x)` is `x = sin(y)`.
+
+  Domain: `-1 <= x <= 1`
+
+  Range: `-Pi/2 <= y <= Pi/2`
+
+  This function operates on double-precision floating point values, use
+  SDL_asinf for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_asinf
+  sa: SDL_acos
+  sa: SDL_sin
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-90)
 
   Source: [SDL_stdinc.h:4555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4555) · [SDL_stdinc.h:4583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4583)
@@ -1429,6 +2056,33 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\asinf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `y = asin(x)` is `x = sin(y)`.
+
+  Domain: `-1 <= x <= 1`
+
+  Range: `-Pi/2 <= y <= Pi/2`
+
+  This function operates on single-precision floating point values, use
+  SDL_asin for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_asin
+  sa: SDL_acosf
+  sa: SDL_sinf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-105)
 
@@ -1464,6 +2118,37 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```
 
   The incline is π/4 radians, or 45°.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `y = atan(x)` is `x = tan(y)`.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-Pi/2 <= y <= Pi/2`
+
+  This function operates on double-precision floating point values, use
+  SDL_atanf for single-precision floats.
+
+  To calculate the arc tangent of y / x, use SDL_atan2.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  This file contains portable stdlib functions for SDL
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atanf
+  sa: SDL_atan2
+  sa: SDL_tan
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-27)
 
@@ -1502,6 +2187,36 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   Its angle above the horizontal is π/4, about 0.7854 radians.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `z = atan2(x, y)` is `y = x tan(z)`, where the quadrant
+  of z is determined based on the signs of x and y.
+
+  Domain: `-INF <= x <= INF`, `-INF <= y <= INF`
+
+  Range: `-Pi <= y <= Pi`
+
+  This function operates on double-precision floating point values, use
+  SDL_atan2f for single-precision floats.
+
+  To calculate the arc tangent of a single value, use SDL_atan.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atan2f
+  sa: SDL_atan
+  sa: SDL_tan
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-45)
 
   Source: [SDL_stdinc.h:4679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4679) · [SDL_stdinc.h:4713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4713)
@@ -1523,6 +2238,36 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\atan2f(input_y input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `z = atan2(x, y)` is `y = x tan(z)`, where the quadrant
+  of z is determined based on the signs of x and y.
+
+  Domain: `-INF <= x <= INF`, `-INF <= y <= INF`
+
+  Range: `-Pi <= y <= Pi`
+
+  This function operates on single-precision floating point values, use
+  SDL_atan2 for double-precision floats.
+
+  To calculate the arc tangent of a single value, use SDL_atanf.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atan2
+  sa: SDL_atan
+  sa: SDL_tan
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-54)
 
   Source: [SDL_stdinc.h:4715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4715) · [SDL_stdinc.h:4749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4749)
@@ -1542,6 +2287,35 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\atanf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `y = atan(x)` is `x = tan(y)`.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-Pi/2 <= y <= Pi/2`
+
+  This function operates on single-precision floating point values, use
+  SDL_atan for dboule-precision floats.
+
+  To calculate the arc tangent of y / x, use SDL_atan2f.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_atan
+  sa: SDL_atan2f
+  sa: SDL_tanf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-36)
 
@@ -1575,6 +2349,31 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   The cosine is 0.5, so the projection is four metres.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-1 <= y <= 1`
+
+  This function operates on double-precision floating point values, use
+  SDL_cosf for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_cosf
+  sa: SDL_acos
+  sa: SDL_sin
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-157)
 
   Source: [SDL_stdinc.h:4859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4859) · [SDL_stdinc.h:4885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4885)
@@ -1594,6 +2393,31 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\cosf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-1 <= y <= 1`
+
+  This function operates on single-precision floating point values, use
+  SDL_cos for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_cos
+  sa: SDL_acosf
+  sa: SDL_sinf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-166)
 
@@ -1615,6 +2439,31 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\sin(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-1 <= y <= 1`
+
+  This function operates on double-precision floating point values, use
+  SDL_sinf for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_sinf
+  sa: SDL_asin
+  sa: SDL_cos
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-448)
 
   Source: [SDL_stdinc.h:5640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5640) · [SDL_stdinc.h:5666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5666)
@@ -1634,6 +2483,31 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\sinf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-1 <= y <= 1`
+
+  This function operates on single-precision floating point values, use
+  SDL_sin for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_sin
+  sa: SDL_asinf
+  sa: SDL_cosf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-457)
 
@@ -1655,6 +2529,33 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\tan(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`
+
+  This function operates on double-precision floating point values, use
+  SDL_tanf for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_tanf
+  sa: SDL_sin
+  sa: SDL_cos
+  sa: SDL_atan
+  sa: SDL_atan2
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-484)
 
   Source: [SDL_stdinc.h:5748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5748) · [SDL_stdinc.h:5776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5776)
@@ -1674,6 +2575,33 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\tanf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `-INF <= y <= INF`
+
+  This function operates on single-precision floating point values, use
+  SDL_tan for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_tan
+  sa: SDL_sinf
+  sa: SDL_cosf
+  sa: SDL_atanf
+  sa: SDL_atan2f
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-493)
 
@@ -2135,6 +3063,35 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   About 0.3679 of the initial value remains.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `y = exp(x)` is `y = e^x`, where `e` is the base of the
+  natural logarithm. The inverse is the natural logarithm, SDL_log.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `0 <= y <= INF`
+
+  The output will overflow if `exp(x)` is too large to be represented.
+
+  This function operates on double-precision floating point values, use
+  SDL_expf for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_expf
+  sa: SDL_log
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-175)
 
   Source: [SDL_stdinc.h:4915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4915) · [SDL_stdinc.h:4945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4945)
@@ -2154,6 +3111,35 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\expf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The definition of `y = exp(x)` is `y = e^x`, where `e` is the base of the
+  natural logarithm. The inverse is the natural logarithm, SDL_logf.
+
+  Domain: `-INF <= x <= INF`
+
+  Range: `0 <= y <= INF`
+
+  The output will overflow if `exp(x)` is too large to be represented.
+
+  This function operates on single-precision floating point values, use
+  SDL_exp for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_exp
+  sa: SDL_logf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-184)
 
@@ -2190,6 +3176,33 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   Doubling takes about 0.6931 time units.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `0 < x <= INF`
+
+  Range: `-INF <= y <= INF`
+
+  It is an error for `x` to be less than or equal to 0.
+
+  This function operates on double-precision floating point values, use
+  SDL_logf for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_logf
+  sa: SDL_log10
+  sa: SDL_exp
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-309)
 
   Source: [SDL_stdinc.h:5251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5251) · [SDL_stdinc.h:5279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5279)
@@ -2209,6 +3222,33 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\log10(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `0 < x <= INF`
+
+  Range: `-INF <= y <= INF`
+
+  It is an error for `x` to be less than or equal to 0.
+
+  This function operates on double-precision floating point values, use
+  SDL_log10f for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_log10f
+  sa: SDL_log
+  sa: SDL_pow
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-327)
 
@@ -2230,6 +3270,33 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\log10f(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `0 < x <= INF`
+
+  Range: `-INF <= y <= INF`
+
+  It is an error for `x` to be less than or equal to 0.
+
+  This function operates on single-precision floating point values, use
+  SDL_log10 for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_log10
+  sa: SDL_logf
+  sa: SDL_powf
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-336)
 
   Source: [SDL_stdinc.h:5340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5340) · [SDL_stdinc.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5368)
@@ -2249,6 +3316,32 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\logf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `0 < x <= INF`
+
+  Range: `-INF <= y <= INF`
+
+  It is an error for `x` to be less than or equal to 0.
+
+  This function operates on single-precision floating point values, use
+  SDL_log for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_log
+  sa: SDL_expf
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-318)
 
@@ -2286,6 +3379,34 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   It ends up at 2.25 times its original value.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`, `-INF <= y <= INF`
+
+  Range: `-INF <= z <= INF`
+
+  If `y` is the base of the natural logarithm (e), consider using SDL_exp
+  instead.
+
+  This function operates on double-precision floating point values, use
+  SDL_powf for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_powf
+  sa: SDL_exp
+  sa: SDL_log
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-366)
 
   Source: [SDL_stdinc.h:5410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5410) · [SDL_stdinc.h:5440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5440)
@@ -2306,6 +3427,34 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\powf(input_x input_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `-INF <= x <= INF`, `-INF <= y <= INF`
+
+  Range: `-INF <= z <= INF`
+
+  If `y` is the base of the natural logarithm (e), consider using SDL_exp
+  instead.
+
+  This function operates on single-precision floating point values, use
+  SDL_pow for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_pow
+  sa: SDL_expf
+  sa: SDL_logf
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-375)
 
   Source: [SDL_stdinc.h:5442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5442) · [SDL_stdinc.h:5472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5472)
@@ -2325,6 +3474,19 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\size_add_check_overflow(input_a input_b input_ret)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `a + b` would overflow, return false.
+
+  Otherwise store `a + b` via ret and return true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_stdinc.h:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6134)
 
@@ -2363,6 +3525,19 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\size_mul_check_overflow(input_a input_b input_ret)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `a * b` would overflow, return false.
+
+  Otherwise store `a * b` via ret and return true.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_stdinc.h:6095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=en#line-6095)
 
@@ -2410,6 +3585,29 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   math\sdl\sqrt(input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `0 <= x <= INF`
+
+  Range: `0 <= y <= INF`
+
+  This function operates on double-precision floating point values, use
+  SDL_sqrtf for single-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_sqrtf
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-466)
 
   Source: [SDL_stdinc.h:5696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5696) · [SDL_stdinc.h:5720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5720)
@@ -2429,6 +3627,29 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
   ```lm2
   math\sdl\sqrtf(input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Domain: `0 <= x <= INF`
+
+  Range: `0 <= y <= INF`
+
+  This function operates on single-precision floating point values, use
+  SDL_sqrt for double-precision floats.
+
+  This function may use a different approximation across different versions,
+  platforms and configurations. i.e, it can return a different value given
+  the same input on different machines or operating systems, or if SDL is
+  updated.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_sqrt
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-475)
 

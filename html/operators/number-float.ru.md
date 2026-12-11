@@ -1167,6 +1167,13 @@
   number\float\fp16\fp16_alt_from_fp32_value(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
+
+  </details>
+
   **Реализация в заголовке:** [fp16.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-494)
 
   Источник: [fp16.h:487](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L487) · [fp16.h:494](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L494)
@@ -1184,6 +1191,13 @@
   ```lm2
   number\float\fp16\fp16_alt_to_fp32_bits(input_h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: реализация не использует никаких операций с плавающей запятой.
+
+  </details>
 
   **Реализация в заголовке:** [fp16.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-319)
 
@@ -1203,6 +1217,13 @@
   number\float\fp16\fp16_alt_to_fp32_value(input_h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
+
+  </details>
+
   **Реализация в заголовке:** [fp16.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-392)
 
   Источник: [fp16.h:385](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L385) · [fp16.h:392](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L392)
@@ -1221,6 +1242,13 @@
   number\float\fp16\fp16_ieee_from_fp32_value(input_f)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
+
+  </details>
+
   **Реализация в заголовке:** [fp16.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-256)
 
   Источник: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L249) · [fp16.h:256](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L256)
@@ -1238,6 +1266,13 @@
   ```lm2
   number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: реализация не использует никаких операций с плавающей запятой.
+
+  </details>
 
   **Реализация в заголовке:** [fp16.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-33)
 
@@ -1268,6 +1303,13 @@
   ```
 
   Код 0x3800 обозначает 0,5. Это половина единичной интенсивности.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Реализация основана на операциях с плавающей запятой, подобных IEEE (без предположений о режиме округления и без операций с денормализованными числами), и битовых преобразованиях между integer переменными и переменными с плавающей запятой.
+
+  </details>
 
   **Реализация в заголовке:** [fp16.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-115)
 

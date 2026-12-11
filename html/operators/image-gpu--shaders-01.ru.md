@@ -54,6 +54,57 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  binding ресурсов shader должны быть созданы в определенном порядке в зависимости от format shader.
+
+  Для shader SPIR-V используйте следующие наборы ресурсов:
+
+  Для вершинных shader:
+
+  - 0: sampled textures, за которыми следуют storage textures, а затем storage buffers.
+  - 1: uniform buffers.
+
+  Для фрагментных shader:
+
+  - 2: sampled textures, за которыми следуют storage textures, а затем storage buffers.
+  - 3: uniform buffers.
+
+  Для shader DXBC и DXIL используйте следующий порядок регистров:
+
+  Для вершинных shader:
+
+  - (t[n], space0): sampled textures, за которыми следуют storage textures, а затем storage buffers.
+  - (s[n], space0): семплеры с index, соответствующими sampled textures.
+  - (b[n], space1): uniform buffers
+
+  Для пиксельных shader:
+
+  - (t[n], space2): sampled textures, за которыми следуют storage textures, а затем storage buffers.
+  - (s[n], space2): семплеры с index, соответствующими sampled textures.
+  - (b[n], space3): uniform buffers
+
+  Для MSL/metallib используйте следующий порядок:
+
+  - [[texture]]: sampled textures, за которыми следуют storage textures.
+  - [[sampler]]: семплеры с index, соответствующими sampled textures.
+  - [[buffer]]: uniform buffers, за которыми следуют storage buffers. vertex buffer 0 привязан к [[buffer(14)]], vertex buffer 1 к [[buffer(15)]] и так далее.
+  Вместо того, чтобы вручную создавать index vertex buffer, используйте атрибут [[stage_in]], который будет автоматически использовать входную информацию vertex из SDL_GPUGraphicsPipeline.
+
+  Семантика shader, отличная от семантики системных значений, не имеет значения в D3D12, и для простоты использования реализация SDL предполагает, что вся семантика несистемных значений будет TEXCOORD. Если вы используете HLSL в качестве исходного языка shader, ваша семантика vertex должна начинаться с TEXCOORD0 и увеличиваться следующим образом: TEXCOORD1, TEXCOORD2 и так далее. Если вы хотите изменить семантический префикс на что-то отличное от TEXCOORD, вы можете использовать SDL_PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING с SDL_CreateGPUDeviceWithProperties().
+
+  Существуют дополнительные свойства, которые можно предоставить с помощью `props`. Вот поддерживаемые свойства:
+
+  - `SDL_PROP_GPU_SHADER_CREATE_NAME_STRING`: имя, которое может отображаться в инструментах отладки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUGraphicsPipeline
+  са: SDL_ReleaseGPUShader
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1190)
 
   Источник: [SDL_gpu.h:2705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2705) · [SDL_gpu.h:2778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2778)
@@ -71,6 +122,15 @@
   ```lm2
   image\gpu\sdl\ReleaseGPUShader(input_device input_shader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы не должны ссылаться на shader после вызова этой function.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1597)
 
@@ -667,6 +727,17 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Данные копируются и будут отправлены с помощью SDL_PushGPUFragmentUniformData() во время выполнения вызова отрисовки.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем средство визуализации.
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
 
   **Реализация C:** [SDL_render.c:6149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-6149)
 
@@ -1330,6 +1401,13 @@
   ```lm2
   image\gpu\sdl\GetGPUShaderFormats(input_device)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-787)
 
@@ -2679,6 +2757,17 @@
   image\gpu\sdl\PushGPUComputeUniformData(input_command_buffer input_slot_index input_data input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последующие вызовы отрисовки в этом командном buffer будут использовать эти унифицированные данные.
+
+  Пересылаемые данные должны соответствовать соглашениям о макете std140. На практике это означает, что вы должны убедиться, что field vec3 и vec4 выровнены по 16-byte.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1752)
 
   Источник: [SDL_gpu.h:3227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3227) · [SDL_gpu.h:3243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3243)
@@ -2697,6 +2786,17 @@
   image\gpu\sdl\PushGPUFragmentUniformData(input_command_buffer input_slot_index input_data input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последующие вызовы отрисовки в этом командном buffer будут использовать эти унифицированные данные.
+
+  Пересылаемые данные должны соответствовать соглашениям о макете std140. На практике это означает, что вы должны убедиться, что field vec3 и vec4 выровнены по 16-byte.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1722)
 
   Источник: [SDL_gpu.h:3205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3205) · [SDL_gpu.h:3221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3221)
@@ -2714,6 +2814,21 @@
   ```lm2
   image\gpu\sdl\PushGPUVertexUniformData(input_command_buffer input_slot_index input_data input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последующие вызовы отрисовки в этом командном buffer будут использовать эти унифицированные данные.
+
+  Пересылаемые данные должны соответствовать соглашениям о макете std140. На практике это означает, что вы должны убедиться, что field vec3 и vec4 выровнены по 16-byte.
+
+  Подробную информацию о доступе к универсальным данным из shader см. в SDL_CreateGPUShader.
+
+  Униформа
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1692)
 

@@ -70,6 +70,16 @@ A context connects a format to byte input, output storage and error handling. CM
   document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `parser` structure needs to remain valid throughout the decoding
+  process. It is not thread-safe to share one CborParser among multiple
+  threads iterating at the same time, but the object can be copied so multiple
+  threads can iterate.
+
+  </details>
+
   **C implementation:** [cborparser.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-336)
 
   Source: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
@@ -87,6 +97,19 @@ A context connects a format to byte input, output storage and error handling. CM
   ```lm2
   document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you don't intend to read, `read` may be NULL, but calling `*read*`
+  functions will crash; there is no check.
+
+  `skip` may be NULL, in which case skipping functions will use `read`.
+
+  If you don't intend to write, `write` may be NULL, but calling `*write*`
+  functions will crash; there is no check.
+
+  </details>
 
   **C implementation:** [cmp.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-789)
 
@@ -160,6 +183,19 @@ A context connects a format to byte input, output storage and error handling. CM
   document\binary\mpack\mpack_assert_fail(input_message)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function should not return. If it does, MPack will `abort`().
+
+  If you use C++, make sure you include `mpack.h` where you define
+  this to get the correct linkage (or define it  extern "C" .)
+
+  Asserts are only used when `MPACK_DEBUG` is enabled, and can be
+  triggered by bugs in MPack or bugs due to incorrect usage of MPack.
+
+  </details>
+
   **C implementation:** [mpack-platform.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-59)
 
   Source: [mpack-platform.h:891](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L891) · [mpack-platform.h:903](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L903)
@@ -177,6 +213,15 @@ A context connects a format to byte input, output storage and error handling. CM
   ```lm2
   document\binary\mpack\mpack_break_hit(input_message)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MPACK_CUSTOM_BREAK is available to define a separate break handler
+  (which is needed by the unit test suite), but this is not offered in
+  mpack-config.h for simplicity.
+
+  </details>
 
   **C implementation — source variants:** [mpack-platform.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-112) · [mpack-platform.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-116)
 
@@ -412,6 +457,13 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function for advancing data length. See qcbor/UsefulBuf.h
+
+  </details>
+
   **C implementation:** [UsefulBuf.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-329)
 
   Source: [UsefulBuf.c:326](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L326) · [UsefulBuf.h:1343](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1343)
@@ -445,6 +497,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   ```lm2
   document\binary\mpack\mpack_tree_context(input_tree)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: mpack_tree_set_context
+  see: mpack_tree_init_stream
+
+  </details>
 
   **Implementation in header:** [mpack-node.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-549)
 
@@ -500,6 +560,17 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allows you to externally flag errors, for example if you are validating
+  data as you read it.
+
+  If the tree is already in an error state, this call is ignored and no
+  error callback is called.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1233)
 
   Source: [mpack-node.h:583](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L583) · [mpack-node.h:593](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L593)
@@ -518,6 +589,13 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tree_init_data().
+
+  </details>
+
   **Implementation in header:** [mpack-node.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-325)
 
   Source: [mpack-node.h:320](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L320) · [mpack-node.h:325](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L325)
@@ -535,6 +613,20 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   ```lm2
   document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Configure the tree if desired, then call mpack_tree_parse() to parse it. The
+  tree will allocate pages of nodes as needed and will free them when
+  destroyed.
+
+  The tree must be destroyed with mpack_tree_destroy().
+
+  Any string or blob data types reference the original data, so the given data
+  pointer must remain valid until after the tree is destroyed.
+
+  </details>
 
   **C implementation:** [mpack-node.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1019)
 
@@ -572,6 +664,13 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_tree_init_filename().
+
+  </details>
+
   **Implementation in header:** [mpack-node.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-400)
 
   Source: [mpack-node.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L395) · [mpack-node.h:400](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L400)
@@ -589,6 +688,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   ```lm2
   document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The file is opened, loaded fully into memory, and closed before this call
+  returns.
+
+  </details>
 
   **C implementation:** [mpack-node.c:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1203)
 
@@ -608,6 +715,18 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Configure the tree if desired, then call mpack_tree_parse() to parse it.
+
+  If the data does not fit in the pool, `mpack_error_too_big` will be flagged
+  on the tree.
+
+  The tree must be destroyed with mpack_tree_destroy(), even if parsing fails.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1039)
 
   Source: [mpack-node.h:360](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L360) · [mpack-node.h:371](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L371)
@@ -625,6 +744,20 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   ```lm2
   document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The tree must be destroyed with mpack_tree_destroy(), even if parsing fails.
+
+  The FILE is fully loaded fully into memory (and closed if requested) before
+  this call returns.
+
+  warning: The tree will read all data in the FILE before parsing it. If this
+  is used on stdin, the parser will block until it is closed, even if
+  a complete message has been written to it!
+
+  </details>
 
   **C implementation:** [mpack-node.c:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1193)
 
@@ -644,6 +777,29 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The parser can be used to read a single message from a stream of unknown
+  length, or multiple messages from an unbounded stream, allowing it to
+  be used for RPC communication. Call `mpack_tree_parse`() to parse
+  a message from a blocking stream, or `mpack_tree_try_parse`() for a
+  non-blocking stream.
+
+  The stream will use a growable internal buffer to store the most recent
+  message, as well as allocated pages of nodes for the parse tree.
+
+  Maximum allowances for message size and node count must be specified in this
+  function (since the stream is unbounded.) They can be changed later with
+  mpack_tree_set_limits().
+
+  mpack_node_data_t for the size of nodes.
+
+  see: mpack_tree_read_t
+  see: mpack_reader_context()
+
+  </details>
+
   **C implementation:** [mpack-node.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1072)
 
   Source: [mpack-node.h:329](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L329) · [mpack-node.h:356](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L356)
@@ -661,6 +817,25 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   ```lm2
   document\binary\mpack\mpack_tree_parse(input_tree)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If successful, the root node will be available under `mpack_tree_root`().
+  If not, an appropriate error will be flagged.
+
+  This can be called repeatedly to parse a series of messages from a data
+  source. When this is called, all previous nodes from this tree and their
+  contents (including the root node) are invalidated.
+
+  If this is called with a stream (see `mpack_tree_init_stream`()), the
+  stream must block until data is available. (Otherwise, if this is called on
+  a non-blocking stream, parsing will fail with `mpack_error_io` when the
+  fill function returns 0.)
+
+  There is no way to recover a tree in an error state. It must be destroyed.
+
+  </details>
 
   **C implementation:** [mpack-node.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-939)
 
@@ -680,6 +855,17 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   document\binary\mpack\mpack_tree_root(input_tree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_tree_parse() was never called, the tree will assert.
+
+  Tree functions
+
+  warning: You must call mpack_tree_parse() before calling this. If
+
+  </details>
+
   **C implementation:** [mpack-node.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-993)
 
   Source: [mpack-node.c:989](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L989) · [mpack-node.h:496](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L496)
@@ -697,6 +883,13 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   ```lm2
   document\binary\mpack\mpack_tree_set_context(input_tree input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: mpack_reader_context()
+
+  </details>
 
   **Implementation in header:** [mpack-node.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-539)
 
@@ -716,6 +909,19 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should normally be used with mpack_tree_set_context() to register
+  a custom pointer to pass to the error function.
+
+  See the definition of mpack_tree_error_t for more information about
+  what you can do from an error callback.
+
+  see: mpack_tree_error_t
+
+  </details>
+
   **Implementation in header:** [mpack-node.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-566)
 
   Source: [mpack-node.h:553](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L553) · [mpack-node.h:566](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L566)
@@ -734,6 +940,19 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The default is SIZE_MAX (no limit) unless `mpack_tree_init_stream`() is
+  called (where maximums are required.)
+
+  If a pool of nodes is used, the node limit is the lesser of this limit and
+  the pool size.
+
+  mpack_node_data_t for the size of nodes.
+
+  </details>
+
   **C implementation:** [mpack-node.c:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1089)
 
   Source: [mpack-node.h:436](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L436) · [mpack-node.h:450](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L450)
@@ -751,6 +970,14 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   ```lm2
   document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should normally be used with mpack_tree_set_context() to register
+  a custom pointer to pass to the teardown function.
+
+  </details>
 
   **Implementation in header:** [mpack-node.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-579)
 
@@ -782,6 +1009,18 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If there is something in the buffer after the MessagePack object, this can
+  be used to find it.
+
+  This is zero if an error occurred during tree parsing (since the
+  portion of the data that the first complete object occupies cannot
+  be determined if the data is invalid or corrupted.)
+
+  </details>
+
   **Implementation in header:** [mpack-node.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-522)
 
   Source: [mpack-node.h:512](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L512) · [mpack-node.h:522](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L522)
@@ -799,6 +1038,29 @@ MPack can parse a message into a tree and expose its root for traversal. The tre
   ```lm2
   document\binary\mpack\mpack_tree_try_parse(input_tree)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A non-blocking read function must have been passed to the tree in
+  mpack_tree_init_stream().
+
+  If this returns true, a message is available under
+  mpack_tree_root(). The tree nodes and data will be valid until
+  the next time a parse is started.
+
+  If this returns false, no message is available, because either not enough
+  data is available yet or an error has occurred. You must check the tree for
+  errors whenever this returns false. If there is no error, you should try
+  again later when more data is available. (You will want to select()/poll()
+  on the underlying socket or use some other asynchronous mechanism to
+  determine when it has data.)
+
+  There is no way to recover a tree in an error state. It must be destroyed.
+
+  see: mpack_tree_init_stream()
+
+  </details>
 
   **C implementation:** [mpack-node.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-970)
 

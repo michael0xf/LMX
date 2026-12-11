@@ -35,6 +35,8 @@ EuroSignStorage:
 <a id="method-capi_e6711380456bad58"></a>
 ## `utf8casecmp`
 
+Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -47,8 +49,6 @@ EuroSignStorage:
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
 ```
-
-Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра.
 
 **Нативный результат:** `utf8_nonnull utf8_pure int`.
 
@@ -68,6 +68,8 @@ text\utf8\utf8casecmp(input_src1 input_src2)
 <a id="method-capi_232a6c001a15f2c5"></a>
 ## `utf8casestr`
 
+Положение иглы string utf8 в стоге сена string utf8, без учета регистра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -80,8 +82,6 @@ text\utf8\utf8casecmp(input_src1 input_src2)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
 ```
-
-Положение иглы string utf8 в стоге сена string utf8, без учета регистра.
 
 **Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
@@ -101,6 +101,8 @@ text\utf8\utf8casestr(input_haystack input_needle)
 <a id="method-capi_2906612735113e7f"></a>
 ## `utf8cat`
 
+Добавьте string utf8 src к string utf8 dst.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -113,8 +115,6 @@ text\utf8\utf8casestr(input_haystack input_needle)
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
 ```
-
-Добавьте string utf8 src к string utf8 dst.
 
 **Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
@@ -134,6 +134,8 @@ text\utf8\utf8cat(input_dst input_src)
 <a id="method-capi_4a78281581f3d204"></a>
 ## `utf8catcodepoint`
 
+Запишите кодовую точку в данную string и верните адрес в следующее место после записанной кодовой точки. Передайте количество byte, оставшихся в buffer, в n. Если для кодовой точки недостаточно места, эта function возвращает значение null.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -147,8 +149,6 @@ text\utf8\utf8cat(input_dst input_src)
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8_int32_t chr , size_t n )
 ```
-
-Запишите кодовую точку в данную string и верните адрес в следующее место после записанной кодовой точки. Передайте количество byte, оставшихся в buffer, в n. Если для кодовой точки недостаточно места, эта function возвращает значение null.
 
 **Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
@@ -168,6 +168,8 @@ text\utf8\utf8catcodepoint(input_str input_chr input_n)
 <a id="method-capi_886733e3c7c58baf"></a>
 ## `utf8chr`
 
+Найдите первое совпадение кодовой точки utf8 chr в string utf8 src.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -180,8 +182,6 @@ text\utf8\utf8catcodepoint(input_str input_chr input_n)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_t * src , utf8_int32_t chr )
 ```
-
-Найдите первое совпадение кодовой точки utf8 chr в string utf8 src.
 
 **Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
@@ -201,6 +201,8 @@ text\utf8\utf8chr(input_src input_chr)
 <a id="method-capi_35d7f1dc07c470be"></a>
 ## `utf8cmp`
 
+Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -213,8 +215,6 @@ text\utf8\utf8chr(input_src input_chr)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 )
 ```
-
-Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно.
 
 **Нативный результат:** `utf8_nonnull utf8_pure int`.
 
@@ -234,6 +234,8 @@ text\utf8\utf8cmp(input_src1 input_src2)
 <a id="method-capi_39a4a737ac469144"></a>
 ## `utf8codepoint`
 
+Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес следующего кодового знака utf8 после текущего в str.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -246,8 +248,6 @@ text\utf8\utf8cmp(input_src1 input_src2)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
 ```
-
-Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес следующего кодового знака utf8 после текущего в str.
 
 **Нативный результат:** `utf8_nonnull utf8_int8_t *`.
 
@@ -267,6 +267,8 @@ text\utf8\utf8codepoint(input_str input_out_codepoint)
 <a id="method-capi_ccb68f0c180bb2ef"></a>
 ## `utf8codepointcalcsize`
 
+Вычисляет размер следующего кода utf8 в str.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -278,8 +280,6 @@ text\utf8\utf8codepoint(input_str input_out_codepoint)
 ```c
 utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t * str )
 ```
-
-Вычисляет размер следующего кода utf8 в str.
 
 **Нативный результат:** `utf8_nonnull size_t`.
 
@@ -299,6 +299,8 @@ text\utf8\utf8codepointcalcsize(input_str)
 <a id="method-capi_53f1a42c1a9d876a"></a>
 ## `utf8codepointsize`
 
+Возвращает размер заданной кодовой точки в byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -310,8 +312,6 @@ text\utf8\utf8codepointcalcsize(input_str)
 ```c
 utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )
 ```
-
-Возвращает размер заданной кодовой точки в byte.
 
 **Нативный результат:** `size_t`.
 
@@ -356,6 +356,8 @@ utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_
 <a id="method-capi_fac68830b9d34f04"></a>
 ## `utf8cpy`
 
+Скопируйте string utf8 src в memory, выделенную в dst.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -368,8 +370,6 @@ utf8_constexpr14_impl int utf8coll ( const utf8_int8_t * src1 , const utf8_int8_
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src )
 ```
-
-Скопируйте string utf8 src в memory, выделенную в dst.
 
 **Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
@@ -389,6 +389,8 @@ text\utf8\utf8cpy(input_dst input_src)
 <a id="method-capi_635fb3bca4c57100"></a>
 ## `utf8cspn`
 
+Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8, а не из отклоненной string utf8.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -401,8 +403,6 @@ text\utf8\utf8cpy(input_dst input_src)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * src , const utf8_int8_t * reject )
 ```
-
-Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8, а не из отклоненной string utf8.
 
 **Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
@@ -422,6 +422,8 @@ text\utf8\utf8cspn(input_src input_reject)
 <a id="method-capi_02dc4a6cd8914159"></a>
 ## `utf8dup`
 
+Дублируйте string utf8 src, получив ее размер, выделив новый buffer, скопировав данные, и вернув его. Или 0, если malloc не удалось.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -433,8 +435,6 @@ text\utf8\utf8cspn(input_src input_reject)
 ```c
 utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )
 ```
-
-Дублируйте string utf8 src, получив ее размер, выделив новый buffer, скопировав данные, и вернув его. Или 0, если malloc не удалось.
 
 **Нативный результат:** `utf8_weak utf8_int8_t *`.
 
@@ -454,6 +454,8 @@ text\utf8\utf8dup(input_src)
 <a id="method-capi_bf9266591a899e9c"></a>
 ## `utf8dup_ex`
 
+Дублируйте string utf8 src, получив ее размер, вызвав alloc_func_ptr для копирования данных в новый buffer и вернув его. Или 0, если alloc_func_ptr вернул ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -467,8 +469,6 @@ text\utf8\utf8dup(input_src)
 ```c
 utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
 ```
-
-Дублируйте string utf8 src, получив ее размер, вызвав alloc_func_ptr для копирования данных в новый buffer и вернув его. Или 0, если alloc_func_ptr вернул ноль.
 
 **Нативный результат:** `utf8_weak utf8_int8_t *`.
 
@@ -512,6 +512,8 @@ utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
 <a id="method-capi_6cdf68dd97272057"></a>
 ## `utf8islower`
 
+Возвращает 1, если заданный символ в нижнем регистре, или 0, если это не так.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -523,8 +525,6 @@ utf8_constexpr14_impl utf8_int8_t * utf8fry ( const utf8_int8_t * str )
 ```c
 utf8_constexpr14 int utf8islower ( utf8_int32_t chr )
 ```
-
-Возвращает 1, если заданный символ в нижнем регистре, или 0, если это не так.
 
 **Нативный результат:** `int`.
 
@@ -544,6 +544,8 @@ text\utf8\utf8islower(input_chr)
 <a id="method-capi_b5e22c2dc6c171c2"></a>
 ## `utf8isupper`
 
+Возвращает 1, если заданный символ в верхнем регистре, или 0, если это не так.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -555,8 +557,6 @@ text\utf8\utf8islower(input_chr)
 ```c
 utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )
 ```
-
-Возвращает 1, если заданный символ в верхнем регистре, или 0, если это не так.
 
 **Нативный результат:** `int`.
 
@@ -576,6 +576,8 @@ text\utf8\utf8isupper(input_chr)
 <a id="method-capi_4fda53d8fdb7c33c"></a>
 ## `utf8len`
 
+Количество кодовых точек utf8 в string utf8 str, исключая нулевой завершающий byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -587,8 +589,6 @@ text\utf8\utf8isupper(input_chr)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str )
 ```
-
-Количество кодовых точек utf8 в string utf8 str, исключая нулевой завершающий byte.
 
 **Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
@@ -608,6 +608,8 @@ text\utf8\utf8len(input_str)
 <a id="method-capi_0e0831e3724ca341"></a>
 ## `utf8lwr`
 
+Преобразуйте данную string во все кодовые точки нижнего регистра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -619,8 +621,6 @@ text\utf8\utf8len(input_str)
 ```c
 utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )
 ```
-
-Преобразуйте данную string во все кодовые точки нижнего регистра.
 
 **Нативный результат:** `utf8_nonnull utf8_weak void`.
 
@@ -640,6 +640,8 @@ text\utf8\utf8lwr(input_str)
 <a id="method-capi_e81d3fcc84c908a8"></a>
 ## `utf8lwrcodepoint`
 
+Если возможно, используйте строчные буквы кода.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -651,8 +653,6 @@ text\utf8\utf8lwr(input_str)
 ```c
 utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )
 ```
-
-Если возможно, используйте строчные буквы кода.
 
 **Нативный результат:** `utf8_int32_t`.
 
@@ -672,6 +672,8 @@ text\utf8\utf8lwrcodepoint(input_cp)
 <a id="method-capi_972e0758a5a5fff8"></a>
 ## `utf8makevalid`
 
+Учитывая string с нулевым завершением, делает string допустимой, заменяя недопустимые кодовые точки заменой 1-byte. В случае успеха возвращает 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -684,8 +686,6 @@ text\utf8\utf8lwrcodepoint(input_cp)
 ```c
 utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_t replacement )
 ```
-
-Учитывая string с нулевым завершением, делает string допустимой, заменяя недопустимые кодовые точки заменой 1-byte. В случае успеха возвращает 0.
 
 **Нативный результат:** `utf8_nonnull utf8_weak int`.
 
@@ -705,6 +705,8 @@ text\utf8\utf8makevalid(input_str input_replacement)
 <a id="method-capi_d41ec3b26ed672ad"></a>
 ## `utf8ncasecmp`
 
+Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра. Проверка не более n byte каждой string utf8.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -718,8 +720,6 @@ text\utf8\utf8makevalid(input_str input_replacement)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
 ```
-
-Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно, без учета регистра. Проверка не более n byte каждой string utf8.
 
 **Нативный результат:** `utf8_nonnull utf8_pure int`.
 
@@ -739,6 +739,8 @@ text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
 <a id="method-capi_9ffd9125ac9cdca7"></a>
 ## `utf8ncat`
 
+Добавьте string utf8 src к string utf8 dst, записав не более n+1 byte. Может создать недопустимую string utf8, если n находится на середине кодовой точки utf8.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -752,8 +754,6 @@ text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
 ```
-
-Добавьте string utf8 src к string utf8 dst, записав не более n+1 byte. Может создать недопустимую string utf8, если n находится на середине кодовой точки utf8.
 
 **Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
@@ -773,6 +773,8 @@ text\utf8\utf8ncat(input_dst input_src input_n)
 <a id="method-capi_cde14fea8273125d"></a>
 ## `utf8ncmp`
 
+Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно. Проверка не более n byte каждой string utf8.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -786,8 +788,6 @@ text\utf8\utf8ncat(input_dst input_src input_n)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 , const utf8_int8_t * src2 , size_t n )
 ```
-
-Возвращает меньше, чем 0, 0, , больше, чем 0, если src1 < src2, src1 == src2, src1 > src2 соответственно. Проверка не более n byte каждой string utf8.
 
 **Нативный результат:** `utf8_nonnull utf8_pure int`.
 
@@ -807,6 +807,8 @@ text\utf8\utf8ncmp(input_src1 input_src2 input_n)
 <a id="method-capi_aec90389b03506c1"></a>
 ## `utf8ncpy`
 
+Скопируйте string utf8 src в memory, выделенную в dst. Копирует не более n byte. Если n попадает в кодовую точку utf8 или если в dst недостаточно места для нулевого терминатора, последняя string будет обрезана, чтобы сохранить валидность utf8.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -820,8 +822,6 @@ text\utf8\utf8ncmp(input_src1 input_src2 input_n)
 ```c
 utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst , const utf8_int8_t * utf8_restrict src , size_t n )
 ```
-
-Скопируйте string utf8 src в memory, выделенную в dst. Копирует не более n byte. Если n попадает в кодовую точку utf8 или если в dst недостаточно места для нулевого терминатора, последняя string будет обрезана, чтобы сохранить валидность utf8.
 
 **Нативный результат:** `utf8_nonnull utf8_weak utf8_int8_t *`.
 
@@ -841,6 +841,8 @@ text\utf8\utf8ncpy(input_dst input_src input_n)
 <a id="method-capi_6b3da43c17b9d43c"></a>
 ## `utf8ndup`
 
+Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -854,10 +856,6 @@ text\utf8\utf8ncpy(input_dst input_src input_n)
 utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )
 ```
 
-Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
-
-Возвращает новую string в случае успеха, в противном случае — 0.
-
 **Нативный результат:** `utf8_weak utf8_int8_t *`.
 
 **Форма вызова [`utf8ndup`](../text.lm2#L11842):**
@@ -865,6 +863,13 @@ utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )
 ```lm2
 text\utf8\utf8ndup(input_src input_n)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает новую string в случае успеха, в противном случае — 0.
+
+</details>
 
 **Реализация в заголовке:** [utf8.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-725)
 
@@ -875,6 +880,8 @@ text\utf8\utf8ndup(input_src input_n)
 
 <a id="method-capi_f049d65b26e393db"></a>
 ## `utf8ndup_ex`
+
+Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
 
 ### Аргументы
 
@@ -891,10 +898,6 @@ text\utf8\utf8ndup(input_src input_n)
 utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_int8_t * ( * alloc_func_ptr ) ( utf8_int8_t * , size_t ) , utf8_int8_t * user_data )
 ```
 
-Аналогично utf8dup, за исключением того, что копируется не более n byte src. Если src длиннее n, копируются только n byte и добавляется нулевой byte.
-
-Возвращает новую string в случае успеха, в противном случае — 0.
-
 **Нативный результат:** `utf8_weak utf8_int8_t *`.
 
 **Форма вызова [`utf8ndup_ex`](../text.lm2#L11892):**
@@ -902,6 +905,13 @@ utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_
 ```lm2
 text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает новую string в случае успеха, в противном случае — 0.
+
+</details>
 
 **Реализация в заголовке:** [utf8.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-729)
 
@@ -912,6 +922,8 @@ text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 
 <a id="method-capi_c987edc43b55b993"></a>
 ## `utf8nlen`
+
+Аналогично utf8len, за исключением того, что просматривается не более n byte src.
 
 ### Аргументы
 
@@ -925,8 +937,6 @@ text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * str , size_t n )
 ```
-
-Аналогично utf8len, за исключением того, что просматривается не более n byte src.
 
 **Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
@@ -946,6 +956,8 @@ text\utf8\utf8nlen(input_str input_n)
 <a id="method-capi_b5f9fa92914e7c0e"></a>
 ## `utf8nsize_lazy`
 
+Аналогично utf8size, за исключением того, что просматривается не более n byte src и исключается нулевой завершающий byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -958,8 +970,6 @@ text\utf8\utf8nlen(input_str input_n)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_t * str , size_t n )
 ```
-
-Аналогично utf8size, за исключением того, что просматривается не более n byte src и исключается нулевой завершающий byte.
 
 **Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
@@ -979,6 +989,8 @@ text\utf8\utf8nsize_lazy(input_str input_n)
 <a id="method-capi_1b75e8745ea98eec"></a>
 ## `utf8nvalid`
 
+Аналогично utf8valid, за исключением того, что просматривается не более n byte src.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -991,8 +1003,6 @@ text\utf8\utf8nsize_lazy(input_str input_n)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_int8_t * str , size_t n )
 ```
-
-Аналогично utf8valid, за исключением того, что просматривается не более n byte src.
 
 **Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
@@ -1012,6 +1022,8 @@ text\utf8\utf8nvalid(input_str input_n)
 <a id="method-capi_6d5a7259e943a550"></a>
 ## `utf8pbrk`
 
+Находит в utf8 string str первое вхождение любого byte из utf8 string accept, либо возвращает 0, если совпадений нет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1024,8 +1036,6 @@ text\utf8\utf8nvalid(input_str input_n)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8_t * str , const utf8_int8_t * accept )
 ```
-
-Находит в utf8 string str первое вхождение любого byte из utf8 string accept, либо возвращает 0, если совпадений нет.
 
 **Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
@@ -1045,6 +1055,8 @@ text\utf8\utf8pbrk(input_str input_accept)
 <a id="method-capi_8fd7400b89d99c6b"></a>
 ## `utf8rchr`
 
+Найдите последнее совпадение кодовой точки utf8 chr в string utf8 src.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1057,8 +1069,6 @@ text\utf8\utf8pbrk(input_str input_accept)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8_t * src , int chr )
 ```
-
-Найдите последнее совпадение кодовой точки utf8 chr в string utf8 src.
 
 **Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
@@ -1078,6 +1088,8 @@ text\utf8\utf8rchr(input_src input_chr)
 <a id="method-capi_7f0cca0d23648775"></a>
 ## `utf8rcodepoint`
 
+Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес предыдущего кодового знака utf8 перед текущим в str.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1090,8 +1102,6 @@ text\utf8\utf8rchr(input_src input_chr)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t * utf8_restrict str , utf8_int32_t * utf8_restrict out_codepoint )
 ```
-
-Устанавливает out_codepoint в текущий код utf8 в str и возвращает адрес предыдущего кодового знака utf8 перед текущим в str.
 
 **Нативный результат:** `utf8_nonnull utf8_int8_t *`.
 
@@ -1111,6 +1121,8 @@ text\utf8\utf8rcodepoint(input_str input_out_codepoint)
 <a id="method-capi_c88f69cfeff3c4d1"></a>
 ## `utf8size`
 
+Количество byte в string utf8 str, включая нулевой завершающий byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1122,8 +1134,6 @@ text\utf8\utf8rcodepoint(input_str input_out_codepoint)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * str )
 ```
-
-Количество byte в string utf8 str, включая нулевой завершающий byte.
 
 **Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
@@ -1158,6 +1168,8 @@ ReadUtf8size:
 <a id="method-capi_1cdde520273e7e30"></a>
 ## `utf8size_lazy`
 
+Аналогично utf8size, за исключением того, что нулевой завершающий byte исключается.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1169,8 +1181,6 @@ ReadUtf8size:
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t * str )
 ```
-
-Аналогично utf8size, за исключением того, что нулевой завершающий byte исключается.
 
 **Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
@@ -1190,6 +1200,8 @@ text\utf8\utf8size_lazy(input_str)
 <a id="method-capi_2ac0db37a43cd112"></a>
 ## `utf8spn`
 
+Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8 из string utf8 Accept.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1202,8 +1214,6 @@ text\utf8\utf8size_lazy(input_str)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src , const utf8_int8_t * accept )
 ```
-
-Количество кодовых точек utf8 в string utf8 src, которая полностью состоит из кодовых точек utf8 из string utf8 Accept.
 
 **Нативный результат:** `utf8_nonnull utf8_pure size_t`.
 
@@ -1223,6 +1233,8 @@ text\utf8\utf8spn(input_src input_accept)
 <a id="method-capi_f4cc4fb5c2d48869"></a>
 ## `utf8str`
 
+Положение иглы string utf8 в стоге сена string utf8.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1235,8 +1247,6 @@ text\utf8\utf8spn(input_src input_accept)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_t * haystack , const utf8_int8_t * needle )
 ```
-
-Положение иглы string utf8 в стоге сена string utf8.
 
 **Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 
@@ -1256,6 +1266,8 @@ text\utf8\utf8str(input_haystack input_needle)
 <a id="method-capi_7e21b60a12aeec03"></a>
 ## `utf8upr`
 
+Преобразуйте данную string во все кодовые точки в верхнем регистре.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1267,8 +1279,6 @@ text\utf8\utf8str(input_haystack input_needle)
 ```c
 utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )
 ```
-
-Преобразуйте данную string во все кодовые точки в верхнем регистре.
 
 **Нативный результат:** `utf8_nonnull utf8_weak void`.
 
@@ -1288,6 +1298,8 @@ text\utf8\utf8upr(input_str)
 <a id="method-capi_6a51423fc7c61027"></a>
 ## `utf8uprcodepoint`
 
+Если возможно, используйте верхний регистр кода.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1299,8 +1311,6 @@ text\utf8\utf8upr(input_str)
 ```c
 utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )
 ```
-
-Если возможно, используйте верхний регистр кода.
 
 **Нативный результат:** `utf8_int32_t`.
 
@@ -1320,6 +1330,8 @@ text\utf8\utf8uprcodepoint(input_cp)
 <a id="method-capi_35a450c3f204b811"></a>
 ## `utf8valid`
 
+Возвращайте 0 в случае успеха или позицию недопустимого кода utf8 в случае неудачи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1331,8 +1343,6 @@ text\utf8\utf8uprcodepoint(input_cp)
 ```c
 utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int8_t * str )
 ```
-
-Возвращайте 0 в случае успеха или позицию недопустимого кода utf8 в случае неудачи.
 
 **Нативный результат:** `utf8_nonnull utf8_pure utf8_int8_t *`.
 

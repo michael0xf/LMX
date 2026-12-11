@@ -396,6 +396,13 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   math\linear\cglm\percent(input_from input_to input_current)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  maybe fraction could be alternative name.
+
+  </details>
+
   **Implementation in header:** [util.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-338)
 
   Source: [util.h:327](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L327) · [util.h:338](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L338)
@@ -468,6 +475,13 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   math\linear\cglm\sign(input_val)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Important: It returns 0 for zero input
+
+  </details>
+
   **Implementation in header:** [util.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-50)
 
   Source: [util.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L41) · [util.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L50)
@@ -485,6 +499,13 @@ These methods operate on the whole matrix. Their dimensions, result profiles and
   ```lm2
   math\linear\cglm\signf(input_val)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Important: It returns 0 for zero/NaN input
+
+  </details>
 
   **Implementation in header:** [util.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-63)
 

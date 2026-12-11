@@ -107,7 +107,8 @@ def reader_document(doc, base, lang="en"):
     """Map read.html?doc= to a repository path; site docs avoid html-relative ../."""
     if doc in BOOKS:
         return f"docs/spec/LMX_{BOOKS[doc]}.{lang}.md"
-    html_aliases = {p.name for p in (ROOT / "html").iterdir() if p.is_file()}
+    html_directory = ROOT / "html"
+    html_aliases = {p.name for p in html_directory.iterdir() if p.is_file()} if html_directory.is_dir() else set()
     if doc.startswith(("../", "./", "operators/")) or doc in html_aliases:
         # Legacy html-relative values such as ../docs/... or operators/....md.
         doc = urlsplit(urljoin(base + "html/", doc)).path[len(urlsplit(base).path):]

@@ -155,6 +155,17 @@
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  CTR_DRBG инициализация context
+
+  Примечание. Интервал повторной подачи
+  #MBEDTLS_CTR_DRBG_RESEED_INTERVAL по умолчанию.
+  Вы можете переопределить его, вызвав mbedtls_ctr_drbg_set_reseed_interval().
+
+  </details>
+
   **Реализация C:** [ctr_drbg.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-73)
 
   Источник: [ctr_drbg.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L70) · [ctr_drbg.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L233)
@@ -228,6 +239,26 @@
   crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function автоматически перезаполняется, если превышено значение счетчика повторного заполнения или включено сопротивление прогнозированию.
+
+  CTR_DRBG_Generate с function деривации (SP 800-90A §10.2.1.5.2)
+  mbedtls_ctr_drbg_random_with_add(ctx, выход, output_len, дополнительный, add_len) реализует CTR_DRBG_Reseed(working_state, entropy_input, additional[:add_len])
+  -> working_state_after_reseed
+  , если требуется, то CTR_DRBG_Generate(working_state_after_reseed,
+  requested_number_of_bits, additional_input)
+  -> status, returned_bits, new_working_state
+  с входами ctx содержит working_state
+  requested_number_of_bits = 8 * output_len
+  additional[:add_len] = additional_input
+   и entropy_input происходит от вызова ctx->f_entropy и с выходами status = SUCCESS (эта function выполняет внутреннее перезаполнение) returned_bits = вывод[:output_len] ctx содержит new_working_state
+
+  Примечание. Эта function не является thread-safe. Небезопасно вызывать эту function, если другой thread может одновременно получать случайные числа из того же context или обновлять или повторно заполнять тот же context.
+
+  </details>
+
   **Реализация C:** [ctr_drbg.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-609)
 
   Источник: [ctr_drbg.c:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L590) · [ctr_drbg.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L487)
@@ -248,6 +279,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function не является thread-safe. Небезопасно вызывать эту function, если другой thread может одновременно получать случайные числа из того же context или обновлять или повторно заполнять тот же context.
+
+  </details>
 
   **Реализация C:** [ctr_drbg.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-504)
 
@@ -290,6 +328,27 @@
   crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  context p_entropy, buffer для заполнения и длина buffer.
+  f_entropy всегда вызывается с размером buffer, меньшим или равным длине энтропии.
+
+  CTR_DRBG_Instantiate с function деривации (SP 800-90A §10.2.1.3.2)
+  mbedtls_ctr_drbg_seed(ctx, f_entropy, p_entropy, custom, len) реализует CTR_DRBG_Instantiate(entropy_input, nonce, personalization_string,
+  security_strength) -> initial_working_state
+   с входными параметрами custom[:len] = nonce || personalization_string, где entropy_input происходит от f_entropy для ctx->entropy_len byte и с выходами ctx = initial_working_state
+
+  Примечание. Для достижения номинальной стойкости безопасности, разрешенной CTR_DRBG, длина энтропии должна составлять:
+  - не менее 16 byte для силы 128-bit (максимально достижимая сила при использовании AES-128);
+  - ) не менее 32 byte для силы 256-bit (максимально достижимая сила при использовании AES-256).
+
+  Кроме того, если вы не передаете nonce в `custom` сумма длины энтропии и длины энтропии nonce должна быть:
+  - не менее 24 byte для разряда 128 (максимально достижимая надежность при использовании AES-128);
+  - ) не менее 48 byte для разряда 256 (максимально достижимая надежность при использовании AES-256).)
+
+  </details>
+
   **Реализация C:** [ctr_drbg.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-535)
 
   Источник: [ctr_drbg.c:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L524) · [ctr_drbg.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L301)
@@ -311,6 +370,13 @@
   crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  План осмотра
+
+  </details>
+
   **Реализация C:** [ctr_drbg.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-949)
 
   Источник: [ctr_drbg.c:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L946) · [ctr_drbg.h:582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L582)
@@ -331,6 +397,29 @@
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, кроме случая, когда `add_len` равен `0.`
+  add_len больше
+  #MBEDTLS_CTR_DRBG_MAX_SEED_INPUT.
+
+  CTR_DRBG_Instantiate с function деривации (SP 800-90A §10.2.1.3.2)
+  mbedtls_ctr_drbg_update(ctx, additional, add_len)
+  реализует
+  CTR_DRBG_Instantiate(entropy_input, nonce, personalization_string,
+  security_strength) -> initial_working_state
+  со входными данными
+  ctx->counter = all-bits-0
+  ctx->aes_ctx = context ключа, у которого все bit равны 0
+  additional[:add_len] = entropy_input || nonce || personalization_string
+  и выходными данными
+  ctx = initial_working_state
+
+  Примечание. Эта function не является thread-safe. Небезопасно вызывать эту function, если другой thread может одновременно получать случайные числа из того же context или обновлять или повторно заполнять тот же context.
+
+  </details>
 
   **Реализация C:** [ctr_drbg.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-411)
 
@@ -459,6 +548,38 @@
   crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вводит данные, которые будут использоваться в качестве начального числа для генератора случайных чисел, используемого реализацией PSA Crypto. На устройствах, у которых нет надежного источника энтропии (предпочтительно аппаратного генератора случайных чисел), реализация Mbed PSA Crypto использует это значение для заполнения своего генератора случайных чисел.
+
+  На устройствах без доверенного источника энтропии эту function необходимо вызывать ровно один раз за время существования устройства. На устройствах с доверенным источником энтропии вызов этой function не является обязательным.
+  Во всех случаях эту function можно вызывать только перед вызовом любой другой function в PSA Crypto API, включая psa_crypto_init().
+
+  Когда эта function завершается успешно, она заполняет файл в постоянном storage. После создания файла эта function больше не может выполняться.
+
+  В случае возникновения какой-либо ошибки эта function не меняет состояние системы.
+  Вы можете вызвать эту function еще раз после устранения причины ошибки, если это возможно.
+
+  seed_size находится вне диапазона.
+
+  предупреждение: эта function **может** выйти из строя! Вызывающие абоненты должны проверить статус возврата.
+
+  предупреждение: если вы используете эту function, вам следует использовать ее как часть процесса заводской подготовки. Ценность введенного начального числа имеет решающее значение для безопасности устройства. Должно быть, это
+  *секретно*, *непредсказуемо* и (статистически) *уникально для каждого устройства*.
+
+  Вы должны генерировать его случайным образом, используя криптографически безопасный генератор случайных чисел, полученный из надежных источников энтропии. Вы должны безопасно передать его на устройство и гарантировать, что его значение не утечет и не сохранится где-либо за пределами необходимости его передачи от точки генерации до вызова этой function, а также стереть все копии значения после возврата этой function.
+
+  Это расширение Mbed TLS.
+
+  Примечание. Эта function доступна только на следующих платформах:
+  * Если включена опция времени компиляции MBEDTLS_PSA_INJECT_ENTROPY.
+  Обратите внимание, что вы должны предоставить совместимые реализации
+  mbedtls_nv_seed_read и mbedtls_nv_seed_write.
+  * При клиент-серверной интеграции криптографии PSA на стороне клиента, если сервер поддерживает эту function.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:8116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8116)
 
   Источник: [crypto_extra.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L283) · [crypto_extra.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L352)
@@ -499,6 +620,15 @@
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: эта function **может** выйти из строя! Вызывающая сторона должна проверить статус возврата и не должна использовать содержимое output buffer, если статус возврата не #PSA_SUCCESS.
+
+  Примечание. Чтобы сгенерировать ключ, вместо этого используйте psa_generate_key().
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:8098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8098)
 
   Источник: [crypto.h:4172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4172) · [crypto.h:4196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4196)
@@ -521,6 +651,22 @@
   ```lm2
   crypto\mbedtls\psa_random_deplete()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Источник(и) энтропии настраиваются во время компиляции.
+
+  Генератор случайных чисел всегда заполняется автоматически перед использованием и повторно заполняется по мере необходимости в соответствии с настроенной политикой, поэтому большинству приложений не требуется вызывать эту function.
+
+  Эта function имеет то же назначение, что и psa_random_reseed(), но повторное заполнение произойдет при следующем использовании генератора случайных чисел.
+  Преимущество этой function заключается в том, что она не дает сбоя, если система не находится в непредусмотренном состоянии, поэтому ее можно использовать в context, где распространение ошибок затруднено.
+
+  Примечание. Эта function не действует, если включен #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG.
+
+  Примечание. Если сопротивление прогнозированию включено (либо явно, либо потому, что интервал повторного заполнения установлен на 1), вызов этой function не требуется, поскольку генератор случайных чисел в любом случае всегда будет повторно задавать значения.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:8043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8043)
 
@@ -545,6 +691,34 @@
   ```lm2
   crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Источник(и) энтропии настраиваются во время компиляции.
+
+  Генератор случайных чисел всегда заполняется автоматически перед использованием и повторно заполняется по мере необходимости в соответствии с настроенной политикой, поэтому большинству приложений не требуется вызывать эту function.
+
+  Основная причина вызова этой function — сценарии, в которых состояние процесса клонируется (т. е. дублируется), когда генератор случайных чисел активен.
+  В таких сценариях вы должны вызывать эту function в каждом клоне исходного процесса перед выполнением любой криптографической операции, использующей случайность. (Обратите внимание, что любая операция, использующая закрытый или secret key, может использовать внутреннюю случайность, даже если результат не рандомизирован, но хеширование и проверка подписи допустимы.) Например:
+
+  — Если процесс является частью действующей виртуальной машины, которая клонируется, вызовите эту function после клонирования, чтобы новый instance имел отличное состояние генератора случайных чисел.
+  — Если процесс является частью спящего образа, который можно возобновлять несколько раз, вызывайте эту function после возобновления, чтобы каждый возобновленный instance имел отдельное состояние генератора случайных чисел.
+  — Если процесс клонируется с помощью системного вызова fork(), дочерний процесс должен вызвать эту function перед использованием генератора случайных чисел.
+
+  Дополнительное соображение применимо в конфигурациях, где нет фактического источника энтропии, а есть только энергонезависимое начальное значение (т.
+  #MBEDTLS_ENTROPY_NV_SEED включен, #MBEDTLS_NO_PLATFORM_ENTROPY включен и #MBEDTLS_ENTROPY_HARDWARE_ALT отключен).
+  В таких конфигурациях простой вызов psa_random_reseed() в нескольких клонированных процессах приведет к тому же состоянию генератора случайных чисел во всех клонах. Чтобы этого избежать, в таких конфигурациях необходимо передавать в каждом клоне уникальную string `perso`.
+
+  примечание: эта function не действует, если опция компиляции
+  #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG включен.
+
+  Примечание. В сборках клиент-сервер эта function может быть недоступна для клиентов, поскольку решение о повторном заполнении обычно зависит от состояния сервера.
+
+  Примечание. Если источник энтропии выходит из строя, генератор случайных чисел остается работоспособным:
+  последующие вызовы для генерации случайных данных будут успешными до тех пор, пока сам генератор случайных чисел не решит выполнить повторное заполнение. Если вы хотите принудительно выполнить повторное заполнение, либо считайте сбой фатальной ошибкой, либо вызовите psa_random_deplete() вместо этой function (или в дополнение).
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:8021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8021)
 
@@ -572,6 +746,21 @@
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Значение по умолчанию — #MBEDTLS_CTR_DRBG_ENTROPY_LEN.
+
+  len должен быть не менее 32 (в byte), чтобы обеспечить битовую силу 256.
+  - При использовании AES-128
+  (`MBEDTLS_CTR_DRBG_USE_128_BIT_KEY`  (включено) len должен быть не меньше 16 (в byte), чтобы достичь битовой силы 128.
+
+  Примечание. Уровень безопасности CTR_DRBG ограничен длиной энтропии. Таким образом:
+  - При использовании AES-256
+  (`MBEDTLS_CTR_DRBG_USE_128_BIT_KEY`  отключен, что по умолчанию),
+
+  </details>
 
   **Реализация C:** [ctr_drbg.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-121)
 
@@ -606,6 +795,13 @@
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту function перед вызовом mbedtls_ctr_drbg_seed(), чтобы прочитать одноразовый номер из источника энтропии во время первоначального заполнения.
+
+  </details>
 
   **Реализация C:** [ctr_drbg.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-127)
 
@@ -645,6 +841,14 @@
   crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если этот параметр включен, энтропия собирается в начале каждого вызова mbedtls_ctr_drbg_random_with_add() или mbedtls_ctr_drbg_random().
+  Используйте это только в том случае, если ваш источник энтропии имеет достаточную пропускную способность.
+
+  </details>
+
   **Реализация C:** [ctr_drbg.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-115)
 
   Источник: [ctr_drbg.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L360) · [ctr_drbg.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L373)
@@ -662,6 +866,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Интервал повторного заполнения — это количество вызовов mbedtls_ctr_drbg_random() или mbedtls_ctr_drbg_random_with_add(), после которых function энтропии вызывается снова.
+
+  Значение по умолчанию — #MBEDTLS_CTR_DRBG_RESEED_INTERVAL.
+
+  </details>
 
   **Реализация C:** [ctr_drbg.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=ru#line-155)
 
@@ -687,6 +900,29 @@
   ```lm2
   crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Когда сопротивление прогнозированию включено, генератор случайных чисел вводит дополнительную энтропию перед каждым запросом независимо от его размера.
+  Как следствие, временная компрометация состояния генератора случайных чисел сама по себе не ставит под угрозу будущие шаги.
+  Более того, дублирование состояния генератора случайных чисел (поскольку запущенный instance приложения клонируется) безопасно, поскольку оно не приведет к идентичным выводам генератора случайных чисел в клонах.
+
+  Когда сопротивление прогнозированию отключено, генератор случайных чисел периодически вводит дополнительную энтропию только в соответствии с определением
+  #MBEDTLS_CTR_DRBG_RESEED_INTERVAL, если #MBEDTLS_CTR_DRBG_C включен, или #MBEDTLS_HMAC_DRBG_RESEED_INTERVAL в противном случае.
+
+  По умолчанию прогнозируемое сопротивление отключено, хотя настройка
+  #MBEDTLS_CTR_DRBG_RESEED_INTERVAL или #MBEDTLS_HMAC_DRBG_RESEED_INTERVAL — `1` удовлетворяет свойству устойчивости к прогнозированию, даже если этот параметр отключен.
+
+  0, чтобы отключить сопротивление прогнозированию.
+
+  включено, недействительно.
+
+  Примечание. Эта function не действует, если включен #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG.
+
+  Примечание. Устойчивость к прогнозированию не может быть включена, если единственным источником энтропии является энергонезависимое начальное значение, поскольку устойчивость к прогнозированию практически невозможно достичь без фактической энтропии.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:8062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8062)
 
@@ -721,6 +957,15 @@
   crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Когда включена опция времени компиляции #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG, эта function заменяет энтропию Mbed TLS и модули DRBG для всей случайной генерации, запускаемой через криптоинтерфейсы PSA.
+
+  Примечание. Этот генератор случайных чисел должен выдавать случайные числа с криптографическим качеством и высокой производительностью. Он должен предоставлять непредсказуемые числа с равномерным распределением. Реализация этой function отвечает за обеспечение достаточной энтропии в генераторе случайных чисел. Если у вас есть аппаратное обеспечение TRNG, которое работает медленно или обеспечивает неравномерный вывод, объявите его как источник энтропии с помощью mbedtls_entropy_add_source() вместо включения этой опции.
+
+  </details>
+
   Источник: [crypto_extra.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L461) · [crypto_extra.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L500)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_da1c18af70c51ad9).
@@ -752,6 +997,24 @@
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function подходит в качестве parameter function генератора случайных чисел `f_rng` многих function `mbedtls_xxx`.
+
+  Реализация этой function зависит от конфигурации библиотеки.
+
+  output_size byte.
+
+  function-оболочка, позволяющая классическому API использовать вызовы PSA RNG.
+
+  `mbedtls_psa_get_random(MBEDTLS_PSA_RANDOM_STATE, ...)`  `psa_generate_random(...)`. parameter состояния игнорируется, поскольку PSA API  не поддерживает передачу явного состояния.
+
+  Примечание. Эту function можно использовать только в том случае, если криптоподсистема PSA активна.
+  Это означает, что вы должны вызывать psa_crypto_init() перед любым вызовом этой function и не должны вызывать эту function после вызова mbedtls_psa_crypto_free().
+
+  </details>
 
   **Реализация C:** [psa_util.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=ru#line-348)
 
@@ -846,6 +1109,13 @@
   crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Когда Mbed TLS построен как часть службы с изоляцией между приложением и хранилищем ключей, служба может предоставлять или не предоставлять эту function.
+
+  </details>
+
   **Реализация C:** [psa_crypto_slot_management.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-1097)
 
   Источник: [crypto_extra.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L274) · [crypto_extra.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L281)
@@ -870,6 +1140,20 @@
   ```lm2
   crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должна быть предусмотрена реализация этой function для конкретного приложения, если
+  #MBEDTLS_PSA_CRYPTO_BUILTIN_KEYS включен. Обычно это предоставляется как часть образа системы платформы.
+
+  #MBEDTLS_SVC_KEY_ID_GET_KEY_ID(`key_id`) должен находиться в диапазоне от
+  От #MBEDTLS_PSA_KEY_ID_BUILTIN_MIN до #MBEDTLS_PSA_KEY_ID_BUILTIN_MAX.
+
+  В конфигурации с несколькими приложениями (определен `MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER`) эта function должна проверять, разрешено ли #MBEDTLS_SVC_KEY_ID_GET_OWNER_ID(`key_id`)
+   использовать данный ключ.
+
+  </details>
 
   Источник: [crypto_extra.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L702) · [crypto_extra.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L746)
 
@@ -908,6 +1192,13 @@
   ```lm2
   crypto\mbedtls\psa_get_key_algorithm(input_attributes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна вычислить свой argument ровно один раз.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_struct.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-413)
 
@@ -958,6 +1249,18 @@
   crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function сначала сбрасывает structure атрибутов, как и в случае с psa_reset_key_attributes(). Затем он копирует атрибуты данного ключа в данную structure атрибутов.
+
+  Получите все общедоступные атрибуты ключа.
+
+  Примечание. Эта function может выделять memory или другие ресурсы.
+  После того как вы вызвали эту function для structure атрибутов, вы должны вызвать psa_reset_key_attributes(), чтобы освободить эти ресурсы.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1430)
 
   Источник: [psa_crypto.c:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L1428) · [crypto.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L365)
@@ -998,6 +1301,13 @@
   crypto\mbedtls\psa_get_key_bits(input_attributes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна вычислить свой argument ровно один раз.
+
+  </details>
+
   **Реализация в заголовке:** [crypto_struct.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-441)
 
   Источник: [crypto.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L353) · [crypto.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L363)
@@ -1017,6 +1327,14 @@
   ```lm2
   crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: Mbed TLS больше не поддерживает никакие parameter домена.
+  Эта function всегда имеет пустой вывод и будет удалена в будущей версии библиотеки.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-206)
 
@@ -1059,6 +1377,13 @@
   crypto\mbedtls\psa_get_key_id(input_attributes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна вычислить свой argument ровно один раз.
+
+  </details>
+
   **Реализация в заголовке:** [crypto_struct.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-350)
 
   Источник: [crypto.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L199) · [crypto.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L211)
@@ -1078,6 +1403,13 @@
   ```lm2
   crypto\mbedtls\psa_get_key_lifetime(input_attributes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна вычислить свой argument ровно один раз.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_struct.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-377)
 
@@ -1101,6 +1433,15 @@
   ```lm2
   crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Номер слота определяется только для ключей, которые хранятся в защищенном элементе.
+
+  Эта информация полезна только в том случае, если элемент безопасности не полностью управляется с помощью криптографии PSA API. Драйвер элемента безопасности должен решить, как номера слотов PSA сопоставляются с любым другим интерфейсом, который может иметь элемент безопасности.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1456)
 
@@ -1142,6 +1483,13 @@
   crypto\mbedtls\psa_get_key_type(input_attributes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна вычислить свой argument ровно один раз.
+
+  </details>
+
   **Реализация в заголовке:** [crypto_struct.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-425)
 
   Источник: [crypto.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L341) · [crypto.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L351)
@@ -1161,6 +1509,13 @@
   ```lm2
   crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна вычислить свой argument ровно один раз.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_struct.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-401)
 
@@ -1250,6 +1605,14 @@
   crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если *key — NULL, из пула будет создан apr_crypto_key_t. Если
+  *ключ не NULL, *ключ должен указывать на ранее созданную structure.
+
+  </details>
+
   **Реализация C:** [apr_crypto.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-443)
 
   Источник: [apr_crypto.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L297) · [apr_crypto.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L313)
@@ -1302,6 +1665,17 @@
   ```lm2
   crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен находиться в защищенном элементе, обозначенном field срока действия в `attributes`, в слоте, заданном с помощью psa_set_key_slot_number() в structure атрибута.
+  Эта function делает ключ доступным через идентификатор ключа, указанный в `attributes.`.
+
+  атрибуты.
+  Атрибуты указывают lifetime, которое не находится в защищенном элементе, или в `attributes` не указан номер слота, или указанный номер слота недействителен.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:2168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2168)
 
@@ -1359,6 +1733,13 @@
   crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function отменяет действие psa_set_key_slot_number().
+
+  </details>
+
   **Реализация в заголовке:** [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-171)
 
   Источник: [crypto_extra.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L165) · [crypto_extra.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L171)
@@ -1393,6 +1774,37 @@
   crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скопируйте ключевой материал из одного места в другое.
+
+  Эта function в первую очередь полезна для копирования ключа из одного места в другое, поскольку она заполняет ключ, используя материал из другого ключа, который может иметь другое lifetime.
+
+  Эту function можно использовать для передачи ключа другой стороне при условии соблюдения определенных реализацией ограничений на совместное использование ключей.
+
+  Политика исходного ключа должна иметь flag использования.
+  Набор #PSA_KEY_USAGE_COPY.
+  Этого flag достаточно, чтобы разрешить копирование, если у ключа есть lifetime.
+  #PSA_KEY_LIFETIME_VOLATILE или #PSA_KEY_LIFETIME_PERSISTENT.
+  Некоторые элементы безопасности не предоставляют возможности скопировать ключ без возможности его извлечения из элемента безопасности. Если ключ находится в таком защищенном элементе, то ключ должен иметь оба flag использования.
+  #PSA_KEY_USAGE_COPY и #PSA_KEY_USAGE_EXPORT, чтобы сделать копию ключа за пределами защищенного элемента.
+
+  Полученный ключ можно использовать только таким образом, который соответствует как политике исходного ключа, так и политике, указанной в parameter `attributes`:
+  - flag использования результирующего ключа являются побитовыми flag использования исходной политики и flag использования в `attributes.`.
+  - Если оба допускают один и тот же алгоритм или политику алгоритма на основе подстановочных знаков, результирующий ключ имеет ту же политику алгоритма.
+  - Если одна из политик разрешает использование алгоритма, а другая политика разрешает политику алгоритма на основе подстановочных знаков, включающую этот алгоритм, результирующий ключ разрешает тот же алгоритм.
+  - Если политики не допускают использования какого-либо общего алгоритма, эта function завершается с ошибкой со статусом #PSA_ERROR_INVALID_ARGUMENT.
+
+  Влияние этой function на атрибуты, определенные реализацией, определяется реализацией.
+
+  0 при сбое.
+
+  source_key недействителен.
+  атрибуты несовместимы, или атрибуты указывают type или размер ключа, который не соответствует атрибутам исходного ключа.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2214)
 
   Источник: [crypto.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L439) · [crypto.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L527)
@@ -1426,6 +1838,48 @@
   crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вывод этой function можно передать в psa_import_key() для создания эквивалентного object.
+
+  Если реализация psa_import_key() поддерживает другие format, помимо указанного здесь, выходные данные psa_export_key() должны использовать указанное здесь представление, а не исходное представление.
+
+  Для стандартных type ключей format вывода следующий:
+
+  - Для симметричных ключей (включая ключи MAC) format являются необработанные byte ключа.
+  - Для DES ключевые данные состоят из byte 8. bit четности должны быть правильными.
+  - Для Triple-DES format представляет собой объединение двух или трех ключей DES.
+  - Для key pair RSA (#PSA_KEY_TYPE_RSA_KEY_PAIR) format представляет собой незашифрованную кодировку DER представления, определенного PKCS\#1 (RFC 8017) as `RSAPrivateKey`, версия 0.
+
+  ```
+  RSAPrivateKey ::= SEQUENCE {
+  version             INTEGER,  -- must be 0
+  modulus             INTEGER,  -- n
+  publicExponent      INTEGER,  -- e
+  privateExponent     INTEGER,  -- d
+  prime1              INTEGER,  -- p
+  prime2              INTEGER,  -- q
+  exponent1           INTEGER,  -- d mod (p-1)
+  exponent2           INTEGER,  -- d mod (q-1)
+  coefficient         INTEGER,  -- (inverse of q) mod p
+  }
+  ```
+
+  - Для key pair с эллиптической кривой (type ключей). для чего
+  #PSA_KEY_TYPE_IS_ECC_KEY_PAIR — true), format представляет собой представление частного значения в виде байтовой string `ceiling(m/8)`, где `m` — это размер bit, связанный с кривой, т. е. размер bit порядка field координат кривой. Эта string byte имеет прямой порядок byte для кривых Монтгомери (type кривых `PSA_ECC_FAMILY_CURVEXXX`) и обратный порядок byte для кривых Вейерштрасса (type кривых `PSA_ECC_FAMILY_SECTXXX`, `PSA_ECC_FAMILY_SECPXXX`
+   и `PSA_ECC_FAMILY_BRAINPOOL_PXXX`).
+  Для кривых Вейерштрасса это содержимое field `privateKey` format `ECPrivateKey`, определенного RFC 5915.  . Для кривых Монтгомери format определяется RFC 7748, , а выходные данные маскируются в соответствии с §5.
+  Для искривленных кривых Эдвардса private key определяется байтовой string RFC 8032
+  (a 32 для Edwards25519 и байтовой string 57 для Edwards448).
+  - Для key pair key exchange Диффи-Хеллмана (type ключей, для которых
+  #PSA_KEY_TYPE_IS_DH_KEY_PAIR — это правда), format представляет собой представление private key `x` в виде байтовой string с обратным порядком byte. Длина байтовой string представляет собой размер private key в byte (ведущие нули не удаляются).
+  - Для public key (type ключей, для которых #PSA_KEY_TYPE_IS_PUBLIC_KEY имеет значение true) format такой же, как для psa_export_public_key().
+
+  В политике ключа должен быть установлен flag использования #PSA_KEY_USAGE_EXPORT.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1507)
 
   Источник: [crypto.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L668) · [crypto.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L756)
@@ -1458,6 +1912,39 @@
   ```lm2
   crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вывод этой function можно передать в psa_import_key(), чтобы создать object, эквивалентный public key.
+
+  Эта спецификация поддерживает один format для каждого type ключа.
+  Реализации могут поддерживать другие format, если поддерживается стандартный format. Реализации, поддерживающие другие format, должны гарантировать, что format однозначно однозначны, чтобы минимизировать риск того, что неверный ввод будет случайно интерпретирован в соответствии с другим format.
+
+  Для стандартных type ключей format вывода следующий:
+  - Для public key RSA (#PSA_KEY_TYPE_RSA_PUBLIC_KEY) используется кодировка DER представления, определенного RFC 3279 §2.3.1 as `RSAPublicKey`.
+
+  ```
+  RSAPublicKey ::= SEQUENCE {
+  modulus            INTEGER,    -- n
+  publicExponent     INTEGER  }  -- e
+  ```
+
+  - . Для ключей с эллиптической кривой на скрученной кривой Эдвардса (type ключей, для которых
+  #PSA_KEY_TYPE_IS_ECC_PUBLIC_KEY имеет значение true, а #PSA_KEY_TYPE_ECC_GET_FAMILY возвращает #PSA_ECC_FAMILY_TWISTED_EDWARDS), public key определяется string byte RFC 8032
+  (a 32 для Edwards25519, string byte 57 для Edwards448).
+  - Для других public key эллиптической кривой (type ключей, для которых
+  #PSA_KEY_TYPE_IS_ECC_PUBLIC_KEY — это правда), format — это несжатое представление, определенное SEC1 §2.3.3  как содержимое ECPoint.
+  Пусть `m` — битовый размер, связанный с кривой, т. е. битовый размер `q` для кривой над `F_q`. Представительство состоит из:
+  - byte 0x04;
+  - `x_P` как байтовая string `ceiling(m/8)` с прямым порядком byte;
+  - `y_P` как байтовая string `ceiling(m/8)` с прямым порядком byte.
+  - Для обмена public key Диффи-Хеллмана (type ключей, для которых
+  #PSA_KEY_TYPE_IS_DH_PUBLIC_KEY — это правда), format представляет собой представление public key `y = g^x mod p` в виде байтовой string с прямым порядком byte. Длина байтовой string равна длине базового простого числа `p` в byte.
+
+  Экспорт object public key или открытой части key pair разрешен всегда, независимо от flag использования ключа.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1622)
 
@@ -1522,6 +2009,24 @@
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ генерируется случайным образом.
+  Его расположение, политика использования, type и размер взяты из `attributes.`.
+
+  Реализации должны отклонять попытку создания ключа размера 0.
+
+  Применяются следующие соображения, относящиеся к конкретному type:
+  - Для ключей RSA (#PSA_KEY_TYPE_RSA_KEY_PAIR) общедоступным показателем является 65537.
+  Модуль представляет собой произведение двух вероятностных простых чисел между 2^{n-1} и 2^n, где n — размер bit, указанный в атрибутах.
+
+  0 при сбое.
+
+  Примечание. Эта function эквивалентна вызову psa_generate_key_custom() с пользовательскими производственными parameter #PSA_CUSTOM_KEY_PARAMETERS_INIT и `custom_data_length == 0` (т. е. `custom_data` пуст).
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:8361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8361)
 
   Источник: [crypto.h:4199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4199) · [crypto.h:4247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4247)
@@ -1557,6 +2062,19 @@
   crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. описание psa_generate_key() для работы этой function с производственными parameter по умолчанию. Кроме того, эта function поддерживает следующие настройки производства, более подробно описанные в документации ::psa_custom_key_parameters_t:
+
+  - RSA keys: генерация с пользовательским общедоступным показателем.
+
+  0 при сбое.
+
+  Примечание. Эта function является экспериментальной и может измениться в будущих младших версиях Mbed TLS.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:8258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8258)
 
   Источник: [crypto.h:4250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4250) · [crypto.h:4300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4300)
@@ -1591,6 +2109,18 @@
   ```lm2
   crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  0 при сбое.
+
+  примечание:
+  Это устаревший вариант psa_key_derivation_output_key_custom().
+  Это эквивалентно, за исключением того, что связанные данные переменной длины передаются в `params->data` вместо отдельного parameter.
+  Эта function будет удалена в будущей версии Mbed TLS.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:8349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8349)
 
@@ -1646,6 +2176,24 @@
   crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function поддерживает любой вывод psa_export_key(). Обратитесь к документации psa_export_public_key() для format public key и к документации psa_export_key() для format для других type ключей.
+
+  Ключевые данные определяют размер ключа. Атрибуты могут дополнительно указывать размер ключа; в этом случае он должен соответствовать размеру, определенному на основе ключевых данных. Размер ключа 0 в `attributes` указывает, что размер ключа определяется исключительно данными ключа.
+
+  Реализации должны отклонять попытку импортировать ключ размера 0.
+
+  Эта спецификация поддерживает один format для каждого type ключа.
+  Реализации могут поддерживать другие format, если поддерживается стандартный format. Реализации, поддерживающие другие format, должны гарантировать, что format однозначно однозначны, чтобы минимизировать риск того, что неверный ввод будет случайно интерпретирован в соответствии с другим format.
+
+  buffer данных.
+  Если размер ключа в `attributes` не равен нулю, он должен быть равен размеру из ошибки `data.`
+  0 on.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2077)
 
   Источник: [crypto.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L590) · [crypto.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L661)
@@ -1677,6 +2225,25 @@
   crypto\mbedtls\psa_open_key(input_key input_handle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Откройте handle постоянного ключа. Ключ является постоянным, если он был создан со сроком действия, отличным от #PSA_KEY_LIFETIME_VOLATILE. Постоянный ключ всегда имеет ненулевой идентификатор ключа, устанавливаемый с помощью psa_set_key_id() при создании ключа. Реализации могут предоставлять дополнительные предварительно предоставленные ключи, которые можно открыть с помощью psa_open_key(). Такие ключи имеют идентификатор ключа приложения в диапазоне поставщика, как описано в описании
+  #psa_key_id_t.
+
+  Приложение должно в конечном итоге закрыть handle с помощью psa_close_key() или psa_destroy_key(), чтобы освободить связанные ресурсы. Если приложение завершает работу без вызова одной из этих function, реализация должна выполнить эквивалент вызова psa_close_key().
+
+  Некоторые реализации позволяют приложению открывать один и тот же ключ несколько раз. Если это удастся, каждый вызов psa_open_key() будет возвращать другой handle ключа.
+
+  key не является допустимым идентификатором постоянного ключа.
+
+  Примечание. Этот API не является частью спецификации PSA Cryptography API Release 1.0.0
+  . Он был определен в бета-версии спецификации 1.0 3, но был удален в выпущенной версии 1.0.0 . Этот API пока сохраняется, чтобы не нарушать работу приложений, использующих его. Он еще не устарел, но будет в ближайшем будущем.
+
+  Примечание. Приложения, которые полагаются на многократное открытие ключа, не будут переносимы на реализации, которые позволяют открывать только один handle ключа. См. также :ref:\`key-handles\`.
+
+  </details>
+
   **Реализация C:** [psa_crypto_slot_management.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-993)
 
   Источник: [crypto_compat.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L46) · [crypto_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L106)
@@ -1699,6 +2266,17 @@
   ```lm2
   crypto\mbedtls\psa_purge_key(input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если идентификатор ключа обозначает изменчивый ключ, эта function ничего не делает и завершает работу успешно.
+
+  Если идентификатор ключа обозначает постоянный ключ, эта function освободит все ресурсы, связанные с ключом, в энергозависимой memory. Ключевые данные в постоянном storage не затрагиваются, и ключ по-прежнему можно использовать.
+
+  ключ не является допустимым идентификатором ключа.
+
+  </details>
 
   **Реализация C:** [psa_crypto_slot_management.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-1062)
 
@@ -1727,6 +2305,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Когда идентификаторы ключей кодируют идентификаторы владельцев ключей, psa_set_key_id() не позволяет определять в атрибутах ключей владельца изменчивых ключей, поскольку psa_set_key_id() обеспечивает постоянство ключа.
+
+  Эта function позволяет установить в атрибутах ключа идентификатор владельца ключа. Он предназначен для использования с энергозависимыми ключами. Для постоянных ключей рекомендуется использовать криптографию PSA API psa_set_key_id() , чтобы определить владельца ключа.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_struct.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-357)
 
@@ -1766,6 +2353,22 @@
   crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Политика разрешенного алгоритма ключа определяет, какой алгоритм или алгоритмы разрешено использовать с этим ключом. Поддерживаются следующие политики алгоритмов:
+  - 0 не допускает никаких криптографических операций с ключом. Ключ можно использовать для некриптографических действий, таких как экспорт (если это разрешено flag использования).
+  - Значение алгоритма разрешает этот конкретный алгоритм.
+  - Подстановочный знак алгоритма, созданный из #PSA_ALG_ANY_HASH, позволяет использовать указанную схему подписи с любым алгоритмом хеширования.
+  - Алгоритм, построенный на основе #PSA_ALG_AT_LEAST_THIS_LENGTH_MAC, позволяет использовать любой алгоритм MAC из того же базового class (например, CMAC), который генерирует/проверяет длину MAC, большую или равную длине, закодированной в алгоритме подстановочных знаков.
+  - Алгоритм, созданный на основе #PSA_ALG_AEAD_WITH_AT_LEAST_THIS_LENGTH_TAG, позволяет использовать любой алгоритм AEAD из того же базового class (например, CCM), который генерирует/проверяет длину тега, превышающую или равную длине, закодированной в алгоритме с подстановочными знаками.
+
+  Эта function перезаписывает любую политику алгоритма, ранее установленную в `attributes.`.
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна оценивать каждый из своих argument ровно один раз.
+
+  </details>
+
   **Реализация в заголовке:** [crypto_struct.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-407)
 
   Источник: [crypto.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L259) · [crypto.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L289)
@@ -1804,6 +2407,15 @@
   crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function перезаписывает любой размер ключа, ранее установленный в `attributes.`.
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна оценивать каждый из своих argument ровно один раз.
+
+  </details>
+
   **Реализация в заголовке:** [crypto_struct.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-431)
 
   Источник: [crypto.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L324) · [crypto.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L338)
@@ -1825,6 +2437,14 @@
   crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: Mbed TLS больше не поддерживает никакие parameter домена.
+  Эта function выполняет только эквивалент psa_set_key_type() и будет удалена в будущей версии библиотеки.
+
+  </details>
+
   **Реализация в заголовке:** [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=ru#line-180)
 
   Источник: [crypto_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L164) · [crypto_compat.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L180)
@@ -1842,6 +2462,15 @@
   ```lm2
   crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Операция с ключом может как угодно использовать алгоритм, установленный с помощью psa_set_key_algorithm() или с помощью этой function.
+
+  предупреждение: установка алгоритма регистрации не рекомендуется, поскольку использование одного и того же ключа с разными алгоритмами может привести к некоторым атакам, основанным на арифметических отношениях между различными вычислениями, выполняемыми с одним и тем же ключом, или может превратить безобидные побочные каналы в уязвимые. Используйте эту function только в том случае, если необходимо поддерживать протокол, для которого было проверено, что использование ключа с несколькими алгоритмами безопасно.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-87)
 
@@ -1861,6 +2490,20 @@
   crypto\mbedtls\psa_set_key_id(input_attributes input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если structure атрибута в настоящее время объявляет ключ как изменчивый (что является содержимым structure атрибута по умолчанию), эта function устанавливает для атрибута lifetime значение #PSA_KEY_LIFETIME_PERSISTENT.
+
+  Эта function не обращается к storage, она просто сохраняет заданное значение в structure.
+  Постоянный ключ будет записан в storage, когда structure атрибута будет передана function создания ключа, например psa_import_key(), psa_generate_key(), psa_generate_key_custom(),
+  psa_key_derivation_output_key(), psa_key_derivation_output_key_custom()
+   или psa_copy_key().
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна оценивать каждый из своих argument ровно один раз.
+
+  </details>
+
   **Реализация в заголовке:** [crypto_struct.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-335)
 
   Источник: [crypto.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L124) · [crypto.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L148)
@@ -1878,6 +2521,21 @@
   ```lm2
   crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтобы сделать ключ постоянным, вы должны присвоить ему постоянный идентификатор ключа с помощью psa_set_key_id(). По умолчанию ключ, имеющий постоянный идентификатор, сохраняется в идентификаторе области хранения по умолчанию с помощью
+  #PSA_KEY_LIFETIME_PERSISTENT. Вызовите эту function, чтобы выбрать область хранения или явно объявить ключ как изменчивый.
+
+  Эта function не обращается к storage, она просто сохраняет заданное значение в structure.
+  Постоянный ключ будет записан в storage, когда structure атрибута будет передана function создания ключа, например psa_import_key(), psa_generate_key(), psa_generate_key_custom(),
+  psa_key_derivation_output_key(), psa_key_derivation_output_key_custom()
+   или psa_copy_key().
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна оценивать каждый из своих argument ровно один раз.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_struct.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-364)
 
@@ -1909,6 +2567,21 @@
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function объявляет номер слота в указанной structure атрибута.
+
+  Номер слота имеет значение только для ключей, которые хранятся в защищенном элементе. Драйвер элемента безопасности должен решить, как номера слотов PSA сопоставляются с любым другим интерфейсом, который может иметь элемент безопасности.
+
+  Примечание. Установка номера слота в атрибутах ключа для создания ключа может привести к следующим ошибкам при создании ключа:
+  - #PSA_ERROR_NOT_SUPPORTED, если выбранный элемент защиты не поддерживает выбор определенного номера слота.
+  - #PSA_ERROR_NOT_PERMITTED, если вызывающему абоненту не разрешено выбирать номера слотов вообще или выбирать этот конкретный слот.
+  - #PSA_ERROR_INVALID_ARGUMENT, если выбранный номер слота недействителен вообще или недействителен для данного конкретного ключа.
+  - #PSA_ERROR_ALREADY_EXISTS, если в выбранном слоте уже есть ключ.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-157)
 
@@ -1948,6 +2621,15 @@
   crypto\mbedtls\psa_set_key_type(input_attributes input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function перезаписывает любой type ключа, ранее установленный в `attributes.`.
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна оценивать каждый из своих argument ровно один раз.
+
+  </details>
+
   **Реализация в заголовке:** [crypto_struct.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-419)
 
   Источник: [crypto.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L306) · [crypto.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L320)
@@ -1985,6 +2667,17 @@
   ```lm2
   crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  flag использования являются частью политики использования ключа. Они кодируют, какие операции разрешены с ключом. Более подробную информацию можно найти в документации type #psa_key_usage_t.
+
+  Эта function перезаписывает любые flag использования, ранее установленные в `attributes.`.
+
+  Эту function можно объявить как `static` (т.е. без внешней связи). Эту function можно предоставить как макрос, подобный function, но в этом случае она должна оценивать каждый из своих argument ровно один раз.
+
+  </details>
 
   **Реализация в заголовке:** [crypto_struct.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-394)
 
@@ -2028,6 +2721,25 @@
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если handle обозначает изменчивый ключ, это приведет к уничтожению материала ключа и освобождению всех связанных ресурсов, точно так же, как psa_destroy_key().
+
+  Если это последний открытый handle постоянного ключа, то закрытие handle освободит все ресурсы, связанные с ключом, в энергозависимой memory. Ключевые данные в постоянном storage не затрагиваются, и их можно открыть позже снова с помощью вызова psa_open_key().
+
+  Закрытие handle ключа делает его недействительным, и приложение не может повторно использовать handle ключа.
+
+  handle был действительным handle или `0.`. Теперь он закрыт.
+  handle не является допустимым handle или `0.`
+
+  Примечание. Этот API не является частью спецификации PSA Cryptography API Release 1.0.0
+  . Он был определен в бета-версии спецификации 1.0 3, но был удален в выпущенной версии 1.0.0 . Этот API пока сохраняется, чтобы не нарушать работу приложений, использующих его. Он еще не устарел, но будет в ближайшем будущем.
+
+  Примечание. Если handle ключа использовался для настройки активного :ref:\`multipart operation <multipart-operations>\`, то закрытие handle ключа может привести к сбою многочастной операции. Приложения должны сохранять handle ключа до завершения многочастной операции.
+
+  </details>
 
   **Реализация C:** [psa_crypto_slot_management.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=ru#line-1021)
 
@@ -2077,6 +2789,21 @@
   ```lm2
   crypto\mbedtls\psa_destroy_key(input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function уничтожает ключ как из энергозависимой memory, так и, если применимо, из энергонезависимой memory. Реализации должны приложить все усилия, чтобы гарантировать, что ключевой материал не может быть восстановлен.
+
+  Эта function также удаляет любые метаданные, такие как политики, и освобождает ресурсы, связанные с ключом.
+
+  Если ключ в настоящее время используется в составной операции, то уничтожение ключа приведет к сбою составной операции.
+
+  Ключ был действительным идентификатором, а материал ключа, на который он ссылался, был стерт. Альтернативно, `key` — это ключ `0.`, который не является действительным идентификатором, а `0.` не является действительным идентификатором.
+
+  предупреждение: мы можем только гарантировать, что ключевой материал в конечном итоге будет стерт из memory. При включенной многопоточности и во время одновременного выполнения копии материала ключа могут существовать до тех пор, пока все thread не завершат использование ключа.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-1280)
 
@@ -2149,6 +2876,15 @@ Init-функции не принимают аргументов и возвра
   ```lm2
   crypto\mbedtls\psa_reset_key_attributes(input_attributes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перед вызовом этой function необходимо инициализировать structure атрибутов, как описано в документации type #psa_key_attributes_t. После инициализации structure вы можете вызвать эту function в любое время.
+
+  Эта function освобождает любые вспомогательные ресурсы, которые может содержать structure.
+
+  </details>
 
   **Реализация C:** [psa_crypto_client.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_client.c&lang=ru#line-17)
 
@@ -2686,6 +3422,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Свободный context
+
+  </details>
+
   **Реализация C:** [nist_kw.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-103)
 
   Источник: [nist_kw.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/nist_kw.c#L100) · [nist_kw.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L91)
@@ -2703,6 +3446,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать context
+
+  </details>
 
   **Реализация C:** [nist_kw.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-46)
 
@@ -2784,6 +3534,14 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  KW-AD as определено в SP 800-38F разделе 6.2
+  KWP-AD as определено в SP 800-38F разделе 6.3
+
+  </details>
+
   **Реализация C:** [nist_kw.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-323)
 
   Источник: [nist_kw.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/nist_kw.c#L319) · [nist_kw.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L124)
@@ -2805,6 +3563,14 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  KW-AE as определено в SP 800-38F разделе 6.2
+  KWP-AE as определено в SP 800-38F разделе 6.3
+
+  </details>
 
   **Реализация C:** [nist_kw.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=ru#line-129)
 
@@ -2846,6 +3612,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  unsigned сложение: X = |A| + |Б|  (HAC 14.7)
+
+  </details>
+
   **Реализация C:** [bignum.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1005)
 
   Источник: [bignum.c:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1002) · [bignum.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L685)
@@ -2868,6 +3641,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  signed сложение: X = A + b
+
+  </details>
+
   **Реализация C:** [bignum.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1166)
 
   Источник: [bignum.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1163) · [bignum.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L742)
@@ -2889,6 +3669,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  signed сложение: X = A + B
+
+  </details>
 
   **Реализация C:** [bignum.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1150)
 
@@ -2922,6 +3709,15 @@ Key wrapping защищает материал ключа для хранени�
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  * \note Это то же самое, что и index старшего bit значения, начинающийся с единицы, `1.`.
+
+  Вернуть количество bit
+
+  </details>
+
   **Реализация C:** [bignum.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-478)
 
   Источник: [bignum.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L475) · [bignum.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L430)
@@ -2944,6 +3740,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сравнить unsigned значения
+
+  </details>
+
   **Реализация C:** [bignum.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-899)
 
   Источник: [bignum.c:896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L896) · [bignum.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L631)
@@ -2964,6 +3767,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сравните значения со знаком
+
+  </details>
 
   **Реализация C:** [bignum.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-989)
 
@@ -2986,6 +3796,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сравните значения со знаком
+
+  </details>
+
   **Реализация C:** [bignum.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-940)
 
   Источник: [bignum.c:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L937) · [bignum.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L643)
@@ -3007,6 +3824,19 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скопируйте содержимое Y в X.
+
+  Эта function не является постоянной по времени. Ведущие нули в Y можно удалить.
+
+  Убедитесь, что X не уменьшается. Это не гарантируется общедоступным API, но некоторый код в модуле bignum все еще может полагаться на это свойство.
+
+  Примечание. buffer конечности в пункте назначения MPI увеличивается, если необходимо сохранить значение в источнике MPI.
+
+  </details>
 
   **Реализация C:** [bignum.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-307)
 
@@ -3031,6 +3861,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Деление на int: A = Q*b + R
+
+  </details>
+
   **Реализация C:** [bignum.c:1521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1521)
 
   Источник: [bignum.c:1518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1518) · [bignum.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L823)
@@ -3053,6 +3890,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Деление на mbedtls_mpi: A = Q*B + R (HAC 14.20)
+
+  </details>
 
   **Реализация C:** [bignum.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1398)
 
@@ -3099,6 +3943,15 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если `f_rng` не требует argument context.
+
+  примечание: byte, полученные из RNG, интерпретируются как представление MPI с обратным порядком byte; это может быть актуально в таких приложениях, как детерминированный ECDSA.
+
+  </details>
+
   **Реализация C:** [bignum.c:1881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1881)
 
   Источник: [bignum.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L914) · [bignum.h:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L931)
@@ -3120,6 +3973,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Наибольший общий делитель: G = gcd(A, B) Обертка для mbedtls_mpi_gcd_modinv(), снимающая его ограничения.
+
+  </details>
 
   **Реализация C:** [bignum.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1825)
 
@@ -3143,6 +4003,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  3 и #MBEDTLS_MPI_MAX_BITS.
+
+  </details>
+
   **Реализация C:** [bignum.c:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2278)
 
   Источник: [bignum.h:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L1050) · [bignum.h:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L1069)
@@ -3164,6 +4031,15 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Увеличить до указанного количества конечностей
+
+  Примечание. Эта function ничего не делает, если MPI уже достаточно велик.
+
+  </details>
 
   **Реализация C:** [bignum.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-209)
 
@@ -3188,6 +4064,15 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Модульный инверсный: X = A^-1 mod N
+
+  Обертка mbedtls_mpi_gcd_modinv_odd(), снимающая его ограничения.
+
+  </details>
+
   **Реализация C:** [bignum.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2042)
 
   Источник: [bignum.c:2037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L2037) · [bignum.h:988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L988)
@@ -3207,6 +4092,15 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lsb(input_X)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает количество менее значимых нулевых bit
+
+  примечание: это то же самое, что index младшего значащего bit значения `1.`, отсчитываемый от нуля.
+
+  </details>
 
   **Реализация C:** [bignum.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-462)
 
@@ -3228,6 +4122,16 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  1, если `X` меньше `Y.`
+  0 , если `X` больше или равен `Y.`
+
+  Сравнить значения со знаком в постоянное время
+
+  </details>
 
   **Реализация C:** [bignum.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-57)
 
@@ -3253,6 +4157,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По модулю: r = A mod b
+
+  </details>
+
   **Реализация C:** [bignum.c:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1565)
 
   Источник: [bignum.c:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1562) · [bignum.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L864)
@@ -3277,6 +4188,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По модулю: R = A mod B
+
+  </details>
+
   **Реализация C:** [bignum.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1539)
 
   Источник: [bignum.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1536) · [bignum.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L844)
@@ -3299,6 +4217,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовое умножение: X = A * b
+
+  </details>
+
   **Реализация C:** [bignum.c:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1258)
 
   Источник: [bignum.c:1255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1255) · [bignum.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L786)
@@ -3320,6 +4245,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовое умножение: X = A * B (HAC 14.12)
+
+  </details>
 
   **Реализация C:** [bignum.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1198)
 
@@ -3345,6 +4277,21 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function генерирует случайное число от `min` включительно до N исключая.
+
+  Процедура соответствует RFC 6979 §3.3 (детерминированный ECDSA), когда RNG является соответствующим образом параметризованным instance HMAC_DRBG, а `min` — `1.`.
+
+  min можно достичь, но верхнюю границу `N` нельзя.
+
+  N должно быть строго больше `min.`.
+
+  Примечание. Возможные выходы `N - min`. Нижняя граница
+
+  </details>
+
   **Реализация C:** [bignum.c:1900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1900)
 
   Источник: [bignum.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L935) · [bignum.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L967)
@@ -3366,6 +4313,17 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buflen byte.
+
+  Импортировать X из unsigned двоичных данных, с прямым порядком byte.
+
+  Эта function гарантированно вернет MPI с ровно необходимым количеством конечностей (в частности, она не пропускает 0 во входных данных).
+
+  </details>
 
   **Реализация C:** [bignum.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-825)
 
@@ -3389,6 +4347,17 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buflen byte.
+
+  Импортировать X из unsigned двоичных данных, с прямым порядком byte.
+
+  Эта function гарантированно вернет MPI с ровно необходимым количеством конечностей (в частности, она не пропускает 0 во входных данных).
+
+  </details>
+
   **Реализация C:** [bignum.c:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-798)
 
   Источник: [bignum.c:792](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L792) · [bignum.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L554)
@@ -3411,6 +4380,19 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прочитать X из открытого файла
+
+  Примечание. В случае успеха эта function перемещает stream файлов в конец текущей строки или на EOF.
+
+  function возвращает `0` в пустой строке.
+
+  Ведущие пробелы игнорируются, как и префикс «0x» для системы счисления `16.`.
+
+  </details>
+
   **Реализация C:** [bignum.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-705)
 
   Источник: [bignum.c:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L702) · [bignum.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L497)
@@ -3431,6 +4413,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Импорт из string ASCII.
+
+  </details>
 
   **Реализация C:** [bignum.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-518)
 
@@ -3453,6 +4442,18 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Условно поменять местами X и Y, не теряя информации о том, был ли произведен обмен или нет.
+  Здесь недопустимо просто менять местами pointer, это приведет к разным шаблонам доступа к memory при последующем использовании X и Y.
+
+  Примечание. Эта function эквивалентна if( swap ) mbedtls_mpi_swap( X, Y ); за исключением того, что он позволяет избежать утечки любой информации о том, была ли произведена замена или нет (приведенный выше код может утечь информацию посредством прогнозирования ветвей и/или анализа шаблонов доступа к memory).
+
+  предупреждение: если `swap` не является ни 0, ни 1, результат этой function неопределенен, и `X` и `Y` могут получить значения, отличные от исходных.
+
+  </details>
 
   **Реализация C:** [bignum.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-149)
 
@@ -3496,6 +4497,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сдвиг влево: X <<= счетчик
+
+  </details>
+
   **Реализация C:** [bignum.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-866)
 
   Источник: [bignum.c:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L863) · [bignum.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L605)
@@ -3517,6 +4525,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сдвиг вправо: X >>= счетчик
+
+  </details>
 
   **Реализация C:** [bignum.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-888)
 
@@ -3540,6 +4555,15 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `X` меньше `nblimbs`, вместо этого его размер увеличивается.
+
+  Уменьшите размер настолько, насколько это возможно, сохраняя при этом хотя бы указанное количество конечностей.
+
+  </details>
+
   **Реализация C:** [bignum.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-240)
 
   Источник: [bignum.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L236) · [bignum.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L276)
@@ -3560,6 +4584,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  unsigned вычитание: X = |A| - |Б|  (HAC 14.9, 14.10)
+
+  </details>
 
   **Реализация C:** [bignum.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1066)
 
@@ -3583,6 +4614,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  signed вычитание: X = A - b
+
+  </details>
+
   **Реализация C:** [bignum.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1182)
 
   Источник: [bignum.c:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1179) · [bignum.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L756)
@@ -3605,6 +4643,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  signed вычитание: X = A - B
+
+  </details>
+
   **Реализация C:** [bignum.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-1158)
 
   Источник: [bignum.c:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1155) · [bignum.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L728)
@@ -3622,6 +4667,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поменяйте местами содержимое X и Y
+
+  </details>
 
   **Реализация C:** [bignum.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-349)
 
@@ -3644,6 +4696,15 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buflen byte.
+
+  Экспортировать X в unsigned двоичные данные, с прямым порядком byte
+
+  </details>
+
   **Реализация C:** [bignum.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-857)
 
   Источник: [bignum.c:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L854) · [bignum.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L569)
@@ -3665,6 +4726,15 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buflen byte.
+
+  Экспортировать X в unsigned двоичные данные, с прямым порядком byte.
+
+  </details>
+
   **Реализация C:** [bignum.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-848)
 
   Источник: [bignum.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L845) · [bignum.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L587)
@@ -3685,6 +4755,13 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запишите X в открытый файл (или в стандартный вывод, если fout == NULL)
+
+  </details>
 
   **Реализация C:** [bignum.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-750)
 
@@ -3708,6 +4785,15 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экспортировать в string ASCII.
+
+  Примечание. Вы можете вызвать эту function с помощью `buflen == 0`, чтобы получить минимально необходимый размер buffer в `*olen`.
+
+  </details>
 
   **Реализация C:** [bignum.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-620)
 
@@ -3746,6 +4832,13 @@ Key wrapping защищает материал ключа для хранени�
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mbedtls_mpi_free`.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отменить распределение одного MPI
+
+  </details>
+
   **Реализация C:** [bignum.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-191)
 
   Источник: [bignum.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L188) · [bignum.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L252)
@@ -3776,6 +4869,13 @@ Key wrapping защищает материал ключа для хранени�
   crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите конкретный bit
+
+  </details>
+
   **Реализация C:** [bignum.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-395)
 
   Источник: [bignum.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L392) · [bignum.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L387)
@@ -3798,6 +4898,15 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  раундов должна составлять не менее половины уровня безопасности криптографического алгоритма. С другой стороны, если `X` выбран равномерно или несостязательно (как в случае, когда mbedtls_mpi_gen_prime вызывает эту function), то количество раундов может быть значительно меньше.
+
+  предупреждение: если `X` потенциально генерируется злоумышленником, например, при проверке криптографических parameter, которые вы не создавали самостоятельно и которые должны быть простыми, тогда
+
+  </details>
 
   **Реализация C:** [bignum.c:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-2240)
 
@@ -3830,6 +4939,16 @@ Key wrapping защищает материал ключа для хранени�
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вернуть общий размер в byte
+
+  Примечание. Значение, возвращаемое этой function, может быть меньше количества byte, используемых для внутреннего хранения `X`.
+  Это происходит тогда и только тогда, когда имеются конечные byte нулевого значения.
+
+  </details>
 
   **Реализация C:** [bignum.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-486)
 
@@ -3867,6 +4986,15 @@ Key wrapping защищает материал ключа для хранени�
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это делает MPI готовым к установке или освобождению, но не определяет значение для MPI.
+
+  Инициализируйте один MPI.
+
+  </details>
 
   **Реализация C:** [bignum.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-181)
 
@@ -3911,6 +5039,13 @@ Key wrapping защищает материал ключа для хранени�
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить значение из integer
+
+  </details>
+
   **Реализация C:** [bignum.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-377)
 
   Источник: [bignum.c:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L374) · [bignum.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L375)
@@ -3932,6 +5067,15 @@ Key wrapping защищает материал ключа для хранени�
   ```lm2
   crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите bit на определенное значение 0 или 1.
+
+  Примечание. Эта function увеличит целевой MPI, если необходимо установить bit до `1` в еще не существующей конечности. Он не будет расти, если bit должен быть установлен на `0.`.
+
+  </details>
 
   **Реализация C:** [bignum.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=ru#line-407)
 

@@ -221,6 +221,8 @@ ml\genann\genann_act_threshold(input_ann input_a)
 <a id="method-capi_2abeb2ab6b304ac7"></a>
 ## `genann_copy`
 
+Возвращает новую копию an.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -232,8 +234,6 @@ ml\genann\genann_act_threshold(input_ann input_a)
 ```c
 genann * genann_copy ( genann const * ann )
 ```
-
-Возвращает новую копию an.
 
 **Нативный результат:** `genann *`.
 
@@ -253,6 +253,8 @@ ml\genann\genann_copy(input_ann)
 <a id="method-capi_beec36282fb8680b"></a>
 ## `genann_free`
 
+Освобождает memory, используемую ann.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -262,8 +264,6 @@ ml\genann\genann_copy(input_ann)
 ```c
 void genann_free ( genann * ann )
 ```
-
-Освобождает memory, используемую ann.
 
 **Нативный результат:** `void`.
 
@@ -296,6 +296,8 @@ if: releasePending
 <a id="method-capi_43af6dcbdac5233e"></a>
 ## `genann_init`
 
+Создает и возвращает новую запись.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -310,8 +312,6 @@ if: releasePending
 ```c
 genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs )
 ```
-
-Создает и возвращает новую запись.
 
 **Нативный результат:** `genann *`.
 
@@ -359,6 +359,8 @@ ml\genann\genann_init_sigmoid_lookup(input_ann)
 <a id="method-capi_2b9e20c496f495a8"></a>
 ## `genann_randomize`
 
+Устанавливает веса случайным образом. Вызывается init.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -368,8 +370,6 @@ ml\genann\genann_init_sigmoid_lookup(input_ann)
 ```c
 void genann_randomize ( genann * ann )
 ```
-
-Устанавливает веса случайным образом. Вызывается init.
 
 **Нативный результат:** `void`.
 
@@ -389,6 +389,8 @@ ml\genann\genann_randomize(input_ann)
 <a id="method-capi_1065de2c0e707572"></a>
 ## `genann_read`
 
+Создает ANN из файла, сохраненного с помощью genann_write.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -400,8 +402,6 @@ ml\genann\genann_randomize(input_ann)
 ```c
 genann * genann_read ( FILE * in )
 ```
-
-Создает ANN из файла, сохраненного с помощью genann_write.
 
 **Нативный результат:** `genann *`.
 
@@ -433,6 +433,8 @@ int: hasAddress address != 0
 <a id="method-capi_572c79736224574c"></a>
 ## `genann_run`
 
+Запускает алгоритм прямой связи для вычисления выходных данных ann.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -445,8 +447,6 @@ int: hasAddress address != 0
 ```c
 double const * genann_run ( genann const * ann , double const * inputs )
 ```
-
-Запускает алгоритм прямой связи для вычисления выходных данных ann.
 
 **Нативный результат:** `double const *`.
 
@@ -466,6 +466,8 @@ ml\genann\genann_run(input_ann input_inputs)
 <a id="method-capi_eccad1895adfca02"></a>
 ## `genann_train`
 
+Выполняет одно резервное обновление.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -478,8 +480,6 @@ ml\genann\genann_run(input_ann input_inputs)
 ```c
 void genann_train ( genann const * ann , double const * inputs , double const * desired_outputs , double learning_rate )
 ```
-
-Выполняет одно резервное обновление.
 
 **Нативный результат:** `void`.
 
@@ -499,6 +499,8 @@ ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learni
 <a id="method-capi_00abdf2bd40c96b0"></a>
 ## `genann_write`
 
+Спасает Анну.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -509,8 +511,6 @@ ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learni
 ```c
 void genann_write ( genann const * ann , FILE * out )
 ```
-
-Спасает Анну.
 
 **Нативный результат:** `void`.
 

@@ -40,6 +40,8 @@ MatchesModelVersion:
 <a id="method-capi_5053ff09decb8782"></a>
 ## `allocate_abs_local_context`
 
+@}
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -52,10 +54,6 @@ MatchesModelVersion:
 rt_function_error_t allocate_abs_local_context ( rt_function_t * f )
 ```
 
-@}
-
-пресс
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_abs_local_context`](../ml.lm2#L2358):**
@@ -63,6 +61,13 @@ rt_function_error_t allocate_abs_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+пресс
+
+</details>
 
 **Реализация C:** [abs.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fabs.c&lang=ru#line-39)
 
@@ -73,6 +78,8 @@ ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
 
 <a id="method-capi_9ec1a82c1083b50d"></a>
 ## `allocate_add2_local_context`
+
+Выделить локальный context Add2
 
 ### Аргументы
 
@@ -86,10 +93,6 @@ ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
 rt_function_error_t allocate_add2_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Add2
-
-Add2
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_add2_local_context`](../ml.lm2#L2364):**
@@ -97,6 +100,13 @@ Add2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Add2
+
+</details>
 
 **Реализация C:** [add2.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=ru#line-28)
 
@@ -107,6 +117,8 @@ ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
 
 <a id="method-capi_3d0e2bc3ff24ae3e"></a>
 ## `allocate_add_scalar_local_context`
+
+Выделить локальный context AddScalar
 
 ### Аргументы
 
@@ -120,10 +132,6 @@ ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
 rt_function_error_t allocate_add_scalar_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context AddScalar
-
-AddScalar
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_add_scalar_local_context`](../ml.lm2#L2370):**
@@ -131,6 +139,13 @@ AddScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+AddScalar
+
+</details>
 
 **Реализация C:** [add_scalar.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=ru#line-29)
 
@@ -141,6 +156,8 @@ ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
 
 <a id="method-capi_2c27f6f45e1ca536"></a>
 ## `allocate_affine_local_context`
+
+Выделить аффинный локальный context
 
 ### Аргументы
 
@@ -154,10 +171,6 @@ ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
 rt_function_error_t allocate_affine_local_context ( rt_function_t * f )
 ```
 
-Выделить аффинный локальный context
-
-Аффинный
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_affine_local_context`](../ml.lm2#L2376):**
@@ -165,6 +178,13 @@ rt_function_error_t allocate_affine_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Аффинный
+
+</details>
 
 **Реализация C:** [affine.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=ru#line-27)
 
@@ -175,6 +195,8 @@ ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
 
 <a id="method-capi_94cb100905f18b80"></a>
 ## `allocate_average_pooling_local_context`
+
+Выделить локальный context AveragePooling
 
 ### Аргументы
 
@@ -187,8 +209,6 @@ ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
 ```c
 rt_function_error_t allocate_average_pooling_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context AveragePooling
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -208,6 +228,8 @@ ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
 <a id="method-capi_2e6de29dee3316fc"></a>
 ## `allocate_batch_matmul_local_context`
 
+Выделить локальный context BatchMatmul
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -220,10 +242,6 @@ ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
 rt_function_error_t allocate_batch_matmul_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context BatchMatmul
-
-BatchMatmul
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_batch_matmul_local_context`](../ml.lm2#L2388):**
@@ -231,6 +249,13 @@ BatchMatmul
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+BatchMatmul
+
+</details>
 
 **Реализация C:** [batch_matmul.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fbatch_matmul.c&lang=ru#line-48)
 
@@ -241,6 +266,8 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
 
 <a id="method-capi_fa6fb2d6c48d434e"></a>
 ## `allocate_batch_normalization_local_context`
+
+Выделить локальный context BatchNormalization
 
 ### Аргументы
 
@@ -254,10 +281,6 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
 rt_function_error_t allocate_batch_normalization_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context BatchNormalization
-
-BatchNormalization
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_batch_normalization_local_context`](../ml.lm2#L2394):**
@@ -265,6 +288,13 @@ BatchNormalization
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+BatchNormalization
+
+</details>
 
 **Реализация C:** [batch_normalization.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fbatch_normalization.c&lang=ru#line-38)
 
@@ -275,6 +305,8 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
 
 <a id="method-capi_1ee0eaf67601c714"></a>
 ## `allocate_binary_connect_affine_local_context`
+
+Выделить локальный context BinaryConnectAffine
 
 ### Аргументы
 
@@ -288,10 +320,6 @@ ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
 rt_function_error_t allocate_binary_connect_affine_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context BinaryConnectAffine
-
-BinaryConnectAffine
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_binary_connect_affine_local_context`](../ml.lm2#L2400):**
@@ -299,6 +327,13 @@ BinaryConnectAffine
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+BinaryConnectAffine
+
+</details>
 
 **Реализация C:** [binary_connect_affine.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=ru#line-26)
 
@@ -309,6 +344,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
 
 <a id="method-capi_e2e3bb43d74776db"></a>
 ## `allocate_binary_connect_convolution_local_context`
+
+Выделить локальный context BinaryConnectConvolution
 
 ### Аргументы
 
@@ -321,8 +358,6 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
 ```c
 rt_function_error_t allocate_binary_connect_convolution_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context BinaryConnectConvolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -342,6 +377,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(inp
 <a id="method-capi_19fb4dcc0e3a0dda"></a>
 ## `allocate_binary_sigmoid_local_context`
 
+@}
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -354,14 +391,6 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(inp
 rt_function_error_t allocate_binary_sigmoid_local_context ( rt_function_t * f )
 ```
 
-@}
-
-@}
-
-/////////////////////////////////////////////////////////////////////////////
-
-BinarySigmoid
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_binary_sigmoid_local_context`](../ml.lm2#L2412):**
@@ -369,6 +398,17 @@ BinarySigmoid
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+@}
+
+/////////////////////////////////////////////////////////////////////////////
+
+BinarySigmoid
+
+</details>
 
 **Реализация C:** [binary_sigmoid.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=ru#line-36)
 
@@ -379,6 +419,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
 
 <a id="method-capi_c84735183e4303a9"></a>
 ## `allocate_binary_tanh_local_context`
+
+@}
 
 ### Аргументы
 
@@ -392,10 +434,6 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
 rt_function_error_t allocate_binary_tanh_local_context ( rt_function_t * f )
 ```
 
-@}
-
-BinaryTanh
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_binary_tanh_local_context`](../ml.lm2#L2418):**
@@ -403,6 +441,13 @@ BinaryTanh
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+BinaryTanh
+
+</details>
 
 **Реализация C:** [binary_tanh.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=ru#line-36)
 
@@ -413,6 +458,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
 
 <a id="method-capi_9b1aee2d1821ef7f"></a>
 ## `allocate_binary_weight_affine_local_context`
+
+Выделить локальный context BinaryWeightAffine
 
 ### Аргументы
 
@@ -426,10 +473,6 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
 rt_function_error_t allocate_binary_weight_affine_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context BinaryWeightAffine
-
-BinaryWeightAffine
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_binary_weight_affine_local_context`](../ml.lm2#L2424):**
@@ -437,6 +480,13 @@ BinaryWeightAffine
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+BinaryWeightAffine
+
+</details>
 
 **Реализация C:** [binary_weight_affine.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=ru#line-27)
 
@@ -447,6 +497,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
 
 <a id="method-capi_da2acd6ad9615584"></a>
 ## `allocate_binary_weight_convolution_local_context`
+
+Выделить локальный context BinaryWeightConvolution
 
 ### Аргументы
 
@@ -459,8 +511,6 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
 ```c
 rt_function_error_t allocate_binary_weight_convolution_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context BinaryWeightConvolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -480,6 +530,8 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(inpu
 <a id="method-capi_27736f5621e9abb5"></a>
 ## `allocate_celu_local_context`
 
+Выделить локальный context CELU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -492,10 +544,6 @@ ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(inpu
 rt_function_error_t allocate_celu_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context CELU
-
-CELU
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_celu_local_context`](../ml.lm2#L2436):**
@@ -503,6 +551,13 @@ CELU
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+CELU
+
+</details>
 
 **Реализация C:** [celu.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=ru#line-39)
 
@@ -513,6 +568,8 @@ ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
 
 <a id="method-capi_93d71af56bc1c8e4"></a>
 ## `allocate_concatenate_local_context`
+
+Выделить объединение локального context
 
 ### Аргументы
 
@@ -526,10 +583,6 @@ ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
 rt_function_error_t allocate_concatenate_local_context ( rt_function_t * f )
 ```
 
-Выделить объединение локального context
-
-Объединить
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_concatenate_local_context`](../ml.lm2#L2442):**
@@ -537,6 +590,13 @@ rt_function_error_t allocate_concatenate_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Объединить
+
+</details>
 
 **Реализация C:** [concatenate.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=ru#line-39)
 
@@ -547,6 +607,8 @@ ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
 
 <a id="method-capi_c801c84e1c7dd0a9"></a>
 ## `allocate_convolution_local_context`
+
+Выделить локальный context свертки
 
 ### Аргументы
 
@@ -559,8 +621,6 @@ ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
 ```c
 rt_function_error_t allocate_convolution_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context свертки
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -580,6 +640,8 @@ ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
 <a id="method-capi_776cd883c107ccb1"></a>
 ## `allocate_crelu_local_context`
 
+Выделить локальный context CReLU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -592,10 +654,6 @@ ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
 rt_function_error_t allocate_crelu_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context CReLU
-
-CReLU
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_crelu_local_context`](../ml.lm2#L2454):**
@@ -603,6 +661,13 @@ CReLU
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+CReLU
+
+</details>
 
 **Реализация C:** [crelu.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=ru#line-39)
 
@@ -613,6 +678,8 @@ ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
 
 <a id="method-capi_d3a6651e9f76a17c"></a>
 ## `allocate_deconvolution_local_context`
+
+Выделить локальный context деконволюции
 
 ### Аргументы
 
@@ -626,10 +693,6 @@ ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
 rt_function_error_t allocate_deconvolution_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context деконволюции
-
-Деконволюция
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_deconvolution_local_context`](../ml.lm2#L2460):**
@@ -637,6 +700,13 @@ rt_function_error_t allocate_deconvolution_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Деконволюция
+
+</details>
 
 **Реализация C:** [deconvolution.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=ru#line-52)
 
@@ -647,6 +717,8 @@ ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
 
 <a id="method-capi_b6599fcf28bc6a07"></a>
 ## `allocate_depthwise_convolution_local_context`
+
+Выделить локальный context DepthwiseConvolution
 
 ### Аргументы
 
@@ -659,8 +731,6 @@ ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
 ```c
 rt_function_error_t allocate_depthwise_convolution_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context DepthwiseConvolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -680,6 +750,8 @@ ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
 <a id="method-capi_dd05833c327893a0"></a>
 ## `allocate_div2_local_context`
 
+Выделить локальный context Div2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -692,10 +764,6 @@ ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
 rt_function_error_t allocate_div2_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Div2
-
-Div2
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_div2_local_context`](../ml.lm2#L2472):**
@@ -703,6 +771,13 @@ Div2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Div2
+
+</details>
 
 **Реализация C:** [div2.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=ru#line-28)
 
@@ -713,6 +788,8 @@ ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
 
 <a id="method-capi_aa03fb2f4583d043"></a>
 ## `allocate_dropout_local_context`
+
+Выделить локальный context Dropout
 
 ### Аргументы
 
@@ -726,10 +803,6 @@ ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
 rt_function_error_t allocate_dropout_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Dropout
-
-Отсев
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_dropout_local_context`](../ml.lm2#L2478):**
@@ -737,6 +810,13 @@ rt_function_error_t allocate_dropout_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Отсев
+
+</details>
 
 **Реализация C:** [dropout.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=ru#line-34)
 
@@ -747,6 +827,8 @@ ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
 
 <a id="method-capi_6931f941e795126e"></a>
 ## `allocate_elu_local_context`
+
+Выделить локальный context ELU
 
 ### Аргументы
 
@@ -759,8 +841,6 @@ ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
 ```c
 rt_function_error_t allocate_elu_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context ELU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -780,6 +860,8 @@ ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
 <a id="method-capi_435073533d505420"></a>
 ## `allocate_exp_local_context`
 
+@}
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -792,10 +874,6 @@ ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
 rt_function_error_t allocate_exp_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Опыт
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_exp_local_context`](../ml.lm2#L2490):**
@@ -803,6 +881,13 @@ rt_function_error_t allocate_exp_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Опыт
+
+</details>
 
 **Реализация C:** [exp.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=ru#line-38)
 
@@ -813,6 +898,8 @@ ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
 
 <a id="method-capi_36991db850eabe56"></a>
 ## `allocate_flip_local_context`
+
+Выделить локальный context Flip
 
 ### Аргументы
 
@@ -826,10 +913,6 @@ ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
 rt_function_error_t allocate_flip_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Flip
-
-Перевернуть
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_flip_local_context`](../ml.lm2#L2496):**
@@ -837,6 +920,13 @@ rt_function_error_t allocate_flip_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Перевернуть
+
+</details>
 
 **Реализация C:** [flip.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fflip.c&lang=ru#line-38)
 
@@ -847,6 +937,8 @@ ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
 
 <a id="method-capi_392539d46c2ad35a"></a>
 ## `allocate_identity_local_context`
+
+@}
 
 ### Аргументы
 
@@ -860,10 +952,6 @@ ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
 rt_function_error_t allocate_identity_local_context ( rt_function_t * f )
 ```
 
-@}
-
-идентичность
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_identity_local_context`](../ml.lm2#L2502):**
@@ -871,6 +959,13 @@ rt_function_error_t allocate_identity_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+идентичность
+
+</details>
 
 **Реализация C:** [identity.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=ru#line-35)
 
@@ -881,6 +976,8 @@ ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
 
 <a id="method-capi_9c57e20451a117c5"></a>
 ## `allocate_leaky_relu_local_context`
+
+Выделить локальный context LeakyReLU
 
 ### Аргументы
 
@@ -894,10 +991,6 @@ ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
 rt_function_error_t allocate_leaky_relu_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context LeakyReLU
-
-LeakyReLU
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_leaky_relu_local_context`](../ml.lm2#L2508):**
@@ -905,6 +998,13 @@ LeakyReLU
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+LeakyReLU
+
+</details>
 
 **Реализация C:** [leakyrelu.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=ru#line-28)
 
@@ -915,6 +1015,8 @@ ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
 
 <a id="method-capi_fc0494b0ecfa5eb2"></a>
 ## `allocate_log_local_context`
+
+@}
 
 ### Аргументы
 
@@ -928,10 +1030,6 @@ ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
 rt_function_error_t allocate_log_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Журнал
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_log_local_context`](../ml.lm2#L2514):**
@@ -939,6 +1037,13 @@ rt_function_error_t allocate_log_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Журнал
+
+</details>
 
 **Реализация C:** [log.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=ru#line-37)
 
@@ -949,6 +1054,8 @@ ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
 
 <a id="method-capi_acefa5d7f14cdfc5"></a>
 ## `allocate_matrix_diag_local_context`
+
+@}
 
 ### Аргументы
 
@@ -962,10 +1069,6 @@ ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
 rt_function_error_t allocate_matrix_diag_local_context ( rt_function_t * f )
 ```
 
-@}
-
-MatrixDiag
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_matrix_diag_local_context`](../ml.lm2#L2520):**
@@ -973,6 +1076,13 @@ MatrixDiag
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+MatrixDiag
+
+</details>
 
 **Реализация C:** [matrix_diag.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=ru#line-36)
 
@@ -983,6 +1093,8 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
 
 <a id="method-capi_52265642c0302fbe"></a>
 ## `allocate_matrix_diag_part_local_context`
+
+@}
 
 ### Аргументы
 
@@ -996,10 +1108,6 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
 rt_function_error_t allocate_matrix_diag_part_local_context ( rt_function_t * f )
 ```
 
-@}
-
-MatrixDiag
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_matrix_diag_part_local_context`](../ml.lm2#L2526):**
@@ -1007,6 +1115,13 @@ MatrixDiag
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+MatrixDiag
+
+</details>
 
 **Реализация C:** [matrix_diag_part.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=ru#line-36)
 
@@ -1017,6 +1132,8 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
 
 <a id="method-capi_6219b501b40f60ee"></a>
 ## `allocate_max_pooling_local_context`
+
+Выделить локальный context MaxPooling
 
 ### Аргументы
 
@@ -1029,8 +1146,6 @@ ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
 ```c
 rt_function_error_t allocate_max_pooling_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context MaxPooling
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -1050,6 +1165,8 @@ ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
 <a id="method-capi_8b02b6363d60098f"></a>
 ## `allocate_maximum2_local_context`
 
+@}
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1062,10 +1179,6 @@ ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
 rt_function_error_t allocate_maximum2_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Maximum2
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_maximum2_local_context`](../ml.lm2#L2538):**
@@ -1073,6 +1186,13 @@ Maximum2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Maximum2
+
+</details>
 
 **Реализация C:** [maximum2.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=ru#line-26)
 
@@ -1083,6 +1203,8 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
 
 <a id="method-capi_5518bb03eb4b9013"></a>
 ## `allocate_maximum_scalar_local_context`
+
+Выделить локальный context MaximumScalar
 
 ### Аргументы
 
@@ -1096,10 +1218,6 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
 rt_function_error_t allocate_maximum_scalar_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context MaximumScalar
-
-MaximumScalar
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_maximum_scalar_local_context`](../ml.lm2#L2544):**
@@ -1107,6 +1225,13 @@ MaximumScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+MaximumScalar
+
+</details>
 
 **Реализация C:** [maximum_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=ru#line-26)
 
@@ -1117,6 +1242,8 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
 
 <a id="method-capi_83381025bcfbee43"></a>
 ## `allocate_mean_subtraction_local_context`
+
+Выделить локальный context MeanSubtraction
 
 ### Аргументы
 
@@ -1130,10 +1257,6 @@ ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
 rt_function_error_t allocate_mean_subtraction_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context MeanSubtraction
-
-MeanSubtraction
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_mean_subtraction_local_context`](../ml.lm2#L2550):**
@@ -1141,6 +1264,13 @@ MeanSubtraction
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+MeanSubtraction
+
+</details>
 
 **Реализация C:** [mean_subtraction.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=ru#line-28)
 
@@ -1151,6 +1281,8 @@ ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
 
 <a id="method-capi_09ed25762606e064"></a>
 ## `allocate_minimum2_local_context`
+
+@}
 
 ### Аргументы
 
@@ -1164,10 +1296,6 @@ ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
 rt_function_error_t allocate_minimum2_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Minimum2
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_minimum2_local_context`](../ml.lm2#L2556):**
@@ -1175,6 +1303,13 @@ Minimum2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Minimum2
+
+</details>
 
 **Реализация C:** [minimum2.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=ru#line-26)
 
@@ -1185,6 +1320,8 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
 
 <a id="method-capi_d6f7942b84dfb584"></a>
 ## `allocate_minimum_scalar_local_context`
+
+Выделить локальный context MinimumScalar
 
 ### Аргументы
 
@@ -1198,10 +1335,6 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
 rt_function_error_t allocate_minimum_scalar_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context MinimumScalar
-
-MinimumScalar
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_minimum_scalar_local_context`](../ml.lm2#L2562):**
@@ -1209,6 +1342,13 @@ MinimumScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+MinimumScalar
+
+</details>
 
 **Реализация C:** [minimum_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=ru#line-26)
 
@@ -1219,6 +1359,8 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
 
 <a id="method-capi_a07566dda4c12aa2"></a>
 ## `allocate_mul2_local_context`
+
+Выделить локальный context Mul2
 
 ### Аргументы
 
@@ -1232,10 +1374,6 @@ ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
 rt_function_error_t allocate_mul2_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Mul2
-
-Mul2
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_mul2_local_context`](../ml.lm2#L2568):**
@@ -1243,6 +1381,13 @@ Mul2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Mul2
+
+</details>
 
 **Реализация C:** [mul2.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=ru#line-29)
 
@@ -1253,6 +1398,8 @@ ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
 
 <a id="method-capi_123240844b994c0c"></a>
 ## `allocate_mul_scalar_local_context`
+
+Выделить локальный context MulScalar
 
 ### Аргументы
 
@@ -1266,10 +1413,6 @@ ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
 rt_function_error_t allocate_mul_scalar_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context MulScalar
-
-MulScalar
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_mul_scalar_local_context`](../ml.lm2#L2574):**
@@ -1277,6 +1420,13 @@ MulScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+MulScalar
+
+</details>
 
 **Реализация C:** [mul_scalar.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=ru#line-28)
 
@@ -1287,6 +1437,8 @@ ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
 
 <a id="method-capi_5494789656642022"></a>
 ## `allocate_pad_local_context`
+
+Выделить локальный context Pad
 
 ### Аргументы
 
@@ -1300,10 +1452,6 @@ ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
 rt_function_error_t allocate_pad_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Pad
-
-Подушка
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_pad_local_context`](../ml.lm2#L2580):**
@@ -1311,6 +1459,13 @@ rt_function_error_t allocate_pad_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Подушка
+
+</details>
 
 **Реализация C:** [pad.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fpad.c&lang=ru#line-40)
 
@@ -1321,6 +1476,8 @@ ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
 
 <a id="method-capi_1023a08d5cc1ee44"></a>
 ## `allocate_pow2_local_context`
+
+Выделить локальный context Pow2
 
 ### Аргументы
 
@@ -1334,10 +1491,6 @@ ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
 rt_function_error_t allocate_pow2_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Pow2
-
-Pow2
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_pow2_local_context`](../ml.lm2#L2586):**
@@ -1345,6 +1498,13 @@ Pow2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Pow2
+
+</details>
 
 **Реализация C:** [pow2.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=ru#line-26)
 
@@ -1355,6 +1515,8 @@ ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
 
 <a id="method-capi_3198bc7f2fe9668a"></a>
 ## `allocate_pow_scalar_local_context`
+
+Выделить локальный context PowScalar
 
 ### Аргументы
 
@@ -1368,10 +1530,6 @@ ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
 rt_function_error_t allocate_pow_scalar_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context PowScalar
-
-PowScalar
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_pow_scalar_local_context`](../ml.lm2#L2592):**
@@ -1379,6 +1537,13 @@ PowScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+PowScalar
+
+</details>
 
 **Реализация C:** [pow_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=ru#line-26)
 
@@ -1389,6 +1554,8 @@ ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
 
 <a id="method-capi_ffb17441094d1876"></a>
 ## `allocate_prelu_local_context`
+
+Выделить локальный context PReLU
 
 ### Аргументы
 
@@ -1402,10 +1569,6 @@ ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
 rt_function_error_t allocate_prelu_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context PReLU
-
-PRelu
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_prelu_local_context`](../ml.lm2#L2598):**
@@ -1413,6 +1576,13 @@ PRelu
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+PRelu
+
+</details>
 
 **Реализация C:** [prelu.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=ru#line-39)
 
@@ -1423,6 +1593,8 @@ ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
 
 <a id="method-capi_d98103235d3fe925"></a>
 ## `allocate_r_div_scalar_local_context`
+
+Выделить локальный context RDivScalar
 
 ### Аргументы
 
@@ -1436,10 +1608,6 @@ ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
 rt_function_error_t allocate_r_div_scalar_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context RDivScalar
-
-RDivScalar
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_r_div_scalar_local_context`](../ml.lm2#L2604):**
@@ -1447,6 +1615,13 @@ RDivScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+RDivScalar
+
+</details>
 
 **Реализация C:** [r_div_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=ru#line-26)
 
@@ -1457,6 +1632,8 @@ ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
 
 <a id="method-capi_00f287e4c6a37d88"></a>
 ## `allocate_r_pow_scalar_local_context`
+
+Выделить локальный context RPowScalar
 
 ### Аргументы
 
@@ -1470,10 +1647,6 @@ ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
 rt_function_error_t allocate_r_pow_scalar_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context RPowScalar
-
-RPowScalar
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_r_pow_scalar_local_context`](../ml.lm2#L2610):**
@@ -1481,6 +1654,13 @@ RPowScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+RPowScalar
+
+</details>
 
 **Реализация C:** [r_pow_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=ru#line-26)
 
@@ -1491,6 +1671,8 @@ ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
 
 <a id="method-capi_f6199dd4e96cd374"></a>
 ## `allocate_r_sub_scalar_local_context`
+
+Выделить локальный context RSubScalar
 
 ### Аргументы
 
@@ -1504,10 +1686,6 @@ ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
 rt_function_error_t allocate_r_sub_scalar_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context RSubScalar
-
-RSubScalar
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_r_sub_scalar_local_context`](../ml.lm2#L2616):**
@@ -1515,6 +1693,13 @@ RSubScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+RSubScalar
+
+</details>
 
 **Реализация C:** [r_sub_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=ru#line-26)
 
@@ -1525,6 +1710,8 @@ ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
 
 <a id="method-capi_59c8d73901f148d4"></a>
 ## `allocate_relu_local_context`
+
+Выделить локальный context ReLU
 
 ### Аргументы
 
@@ -1538,10 +1725,6 @@ ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
 rt_function_error_t allocate_relu_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context ReLU
-
-Релу
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_relu_local_context`](../ml.lm2#L2622):**
@@ -1549,6 +1732,13 @@ rt_function_error_t allocate_relu_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Релу
+
+</details>
 
 **Реализация C:** [relu.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Frelu.c&lang=ru#line-41)
 
@@ -1559,6 +1749,8 @@ ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
 
 <a id="method-capi_7a936bd22f3e9ffe"></a>
 ## `allocate_reshape_local_context`
+
+Выделить локальный context Reshape
 
 ### Аргументы
 
@@ -1572,10 +1764,6 @@ ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
 rt_function_error_t allocate_reshape_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Reshape
-
-Изменить форму
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_reshape_local_context`](../ml.lm2#L2628):**
@@ -1583,6 +1771,13 @@ rt_function_error_t allocate_reshape_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Изменить форму
+
+</details>
 
 **Реализация C:** [reshape.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=ru#line-38)
 
@@ -1593,6 +1788,8 @@ ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
 
 <a id="method-capi_d0aaf1cdda55847f"></a>
 ## `allocate_round_local_context`
+
+@}
 
 ### Аргументы
 
@@ -1606,10 +1803,6 @@ ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
 rt_function_error_t allocate_round_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Круглый
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_round_local_context`](../ml.lm2#L2634):**
@@ -1617,6 +1810,13 @@ rt_function_error_t allocate_round_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Круглый
+
+</details>
 
 **Реализация C:** [round.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=ru#line-37)
 
@@ -1627,6 +1827,8 @@ ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
 
 <a id="method-capi_cf88b6116eb48b2e"></a>
 ## `allocate_selu_local_context`
+
+Выделить локальный context SELU
 
 ### Аргументы
 
@@ -1639,8 +1841,6 @@ ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
 ```c
 rt_function_error_t allocate_selu_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context SELU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -1660,6 +1860,8 @@ ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
 <a id="method-capi_65b0fe3483d46ad5"></a>
 ## `allocate_shift_local_context`
 
+Выделить локальный context Shift
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1672,10 +1874,6 @@ ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
 rt_function_error_t allocate_shift_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Shift
-
-Сдвиг
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_shift_local_context`](../ml.lm2#L2646):**
@@ -1683,6 +1881,13 @@ rt_function_error_t allocate_shift_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сдвиг
+
+</details>
 
 **Реализация C:** [shift.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=ru#line-45)
 
@@ -1693,6 +1898,8 @@ ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
 
 <a id="method-capi_c73ba4d6c315c569"></a>
 ## `allocate_sigmoid_local_context`
+
+@}
 
 ### Аргументы
 
@@ -1706,14 +1913,6 @@ ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
 rt_function_error_t allocate_sigmoid_local_context ( rt_function_t * f )
 ```
 
-@}
-
-@}
-
-//////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-сигмовидная
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_sigmoid_local_context`](../ml.lm2#L2652):**
@@ -1721,6 +1920,17 @@ rt_function_error_t allocate_sigmoid_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+@}
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+сигмовидная
+
+</details>
 
 **Реализация C:** [sigmoid.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=ru#line-38)
 
@@ -1731,6 +1941,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
 
 <a id="method-capi_b54a518fb8afdbd1"></a>
 ## `allocate_sign_local_context`
+
+Выделить локальный context Sign
 
 ### Аргументы
 
@@ -1744,10 +1956,6 @@ ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
 rt_function_error_t allocate_sign_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Sign
-
-Знак
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_sign_local_context`](../ml.lm2#L2658):**
@@ -1755,6 +1963,13 @@ rt_function_error_t allocate_sign_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Знак
+
+</details>
 
 **Реализация C:** [sign.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=ru#line-26)
 
@@ -1765,6 +1980,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
 
 <a id="method-capi_6ed5d0d6d85158e6"></a>
 ## `allocate_slice_local_context`
+
+Выделить локальный context Slice
 
 ### Аргументы
 
@@ -1778,10 +1995,6 @@ ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
 rt_function_error_t allocate_slice_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Slice
-
-Срез
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_slice_local_context`](../ml.lm2#L2664):**
@@ -1789,6 +2002,13 @@ rt_function_error_t allocate_slice_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Срез
+
+</details>
 
 **Реализация C:** [slice.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fslice.c&lang=ru#line-39)
 
@@ -1799,6 +2019,8 @@ ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
 
 <a id="method-capi_dd58b140fae6efa8"></a>
 ## `allocate_softmax_local_context`
+
+Выделить локальный context Softmax
 
 ### Аргументы
 
@@ -1811,8 +2033,6 @@ ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
 ```c
 rt_function_error_t allocate_softmax_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context Softmax
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -1832,6 +2052,8 @@ ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
 <a id="method-capi_8d512ac152f0adff"></a>
 ## `allocate_split_local_context`
 
+Выделить локальный context разделения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1844,10 +2066,6 @@ ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
 rt_function_error_t allocate_split_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context разделения
-
-Сплит
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_split_local_context`](../ml.lm2#L2676):**
@@ -1855,6 +2073,13 @@ rt_function_error_t allocate_split_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сплит
+
+</details>
 
 **Реализация C:** [split.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=ru#line-40)
 
@@ -1865,6 +2090,8 @@ ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
 
 <a id="method-capi_161513a1a42f5ec1"></a>
 ## `allocate_stack_local_context`
+
+Выделить локальный context stack
 
 ### Аргументы
 
@@ -1878,10 +2105,6 @@ ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
 rt_function_error_t allocate_stack_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context stack
-
-stack
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_stack_local_context`](../ml.lm2#L2682):**
@@ -1889,6 +2112,13 @@ stack
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+stack
+
+</details>
 
 **Реализация C:** [stack.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=ru#line-39)
 
@@ -1899,6 +2129,8 @@ ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
 
 <a id="method-capi_99b20dbb724da28a"></a>
 ## `allocate_sub2_local_context`
+
+Выделить локальный context Sub2
 
 ### Аргументы
 
@@ -1912,10 +2144,6 @@ ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
 rt_function_error_t allocate_sub2_local_context ( rt_function_t * f )
 ```
 
-Выделить локальный context Sub2
-
-Sub2
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_sub2_local_context`](../ml.lm2#L2688):**
@@ -1923,6 +2151,13 @@ Sub2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Sub2
+
+</details>
 
 **Реализация C:** [sub2.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=ru#line-29)
 
@@ -1933,6 +2168,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
 
 <a id="method-capi_bafb130cca2e6e0b"></a>
 ## `allocate_sum_local_context`
+
+Выделить сумму в локальном context
 
 ### Аргументы
 
@@ -1946,10 +2183,6 @@ ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
 rt_function_error_t allocate_sum_local_context ( rt_function_t * f )
 ```
 
-Выделить сумму в локальном context
-
-Сумма
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_sum_local_context`](../ml.lm2#L2694):**
@@ -1957,6 +2190,13 @@ rt_function_error_t allocate_sum_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сумма
+
+</details>
 
 **Реализация C:** [sum.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Freduction%2Fsum.c&lang=ru#line-37)
 
@@ -1967,6 +2207,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
 
 <a id="method-capi_70a43997e00a24a6"></a>
 ## `allocate_sum_pooling_local_context`
+
+Выделить локальный context SumPooling
 
 ### Аргументы
 
@@ -1979,8 +2221,6 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
 ```c
 rt_function_error_t allocate_sum_pooling_local_context ( rt_function_t * f )
 ```
-
-Выделить локальный context SumPooling
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2000,6 +2240,8 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
 <a id="method-capi_aaae92efb48a9079"></a>
 ## `allocate_swish_local_context`
 
+@}
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2012,10 +2254,6 @@ ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
 rt_function_error_t allocate_swish_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Свиш
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_swish_local_context`](../ml.lm2#L2706):**
@@ -2023,6 +2261,13 @@ rt_function_error_t allocate_swish_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Свиш
+
+</details>
 
 **Реализация C:** [swish.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=ru#line-38)
 
@@ -2033,6 +2278,8 @@ ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
 
 <a id="method-capi_43c5d4ac7645850c"></a>
 ## `allocate_tanh_local_context`
+
+@}
 
 ### Аргументы
 
@@ -2046,10 +2293,6 @@ ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
 rt_function_error_t allocate_tanh_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Тань
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_tanh_local_context`](../ml.lm2#L2712):**
@@ -2057,6 +2300,13 @@ rt_function_error_t allocate_tanh_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Тань
+
+</details>
 
 **Реализация C:** [tanh.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=ru#line-38)
 
@@ -2067,6 +2317,8 @@ ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
 
 <a id="method-capi_840f13c0dc093370"></a>
 ## `allocate_transpose_local_context`
+
+Выделить Транспонировать локальный context
 
 ### Аргументы
 
@@ -2080,10 +2332,6 @@ ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
 rt_function_error_t allocate_transpose_local_context ( rt_function_t * f )
 ```
 
-Выделить Транспонировать локальный context
-
-Транспонировать
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`allocate_transpose_local_context`](../ml.lm2#L2718):**
@@ -2091,6 +2339,13 @@ rt_function_error_t allocate_transpose_local_context ( rt_function_t * f )
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Транспонировать
+
+</details>
 
 **Реализация C:** [transpose.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=ru#line-41)
 
@@ -2101,6 +2356,8 @@ ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
 
 <a id="method-capi_1fd3b66a0b72e0d0"></a>
 ## `allocate_unpooling_local_context`
+
+Выделение локального context отмены пула
 
 ### Аргументы
 
@@ -2113,8 +2370,6 @@ ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
 ```c
 rt_function_error_t allocate_unpooling_local_context ( rt_function_t * f )
 ```
-
-Выделение локального context отмены пула
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2134,6 +2389,8 @@ ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
 <a id="method-capi_7086e769364ea4bd"></a>
 ## `exec_abs`
 
+Исполнительный пресс
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2145,8 +2402,6 @@ ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
 ```c
 rt_function_error_t exec_abs ( rt_function_t * f )
 ```
-
-Исполнительный пресс
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2178,6 +2433,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_282e273706882684"></a>
 ## `exec_add2`
 
+Руководитель Add2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2189,8 +2446,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_add2 ( rt_function_t * f )
 ```
-
-Руководитель Add2
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2210,6 +2465,8 @@ ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
 <a id="method-capi_1def07b87fadd859"></a>
 ## `exec_add_scalar`
 
+Выполнить AddScalar.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2221,8 +2478,6 @@ ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
 ```c
 rt_function_error_t exec_add_scalar ( rt_function_t * f )
 ```
-
-Выполнить AddScalar.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2242,6 +2497,8 @@ ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
 <a id="method-capi_0a5ae4b46a0a9063"></a>
 ## `exec_affine`
 
+Исполнительный Аффин
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2253,8 +2510,6 @@ ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
 ```c
 rt_function_error_t exec_affine ( rt_function_t * f )
 ```
-
-Исполнительный Аффин
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2274,6 +2529,8 @@ ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
 <a id="method-capi_1c74c741a4cf3ecb"></a>
 ## `exec_average_pooling`
 
+Exec AveragePooling
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2285,8 +2542,6 @@ ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
 ```c
 rt_function_error_t exec_average_pooling ( rt_function_t * f )
 ```
-
-Exec AveragePooling
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2306,6 +2561,8 @@ ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
 <a id="method-capi_1af3c3f7fbccb42f"></a>
 ## `exec_batch_matmul`
 
+Exec BatchMatmul
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2317,8 +2574,6 @@ ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
 ```c
 rt_function_error_t exec_batch_matmul ( rt_function_t * f )
 ```
-
-Exec BatchMatmul
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2350,6 +2605,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_1c38ae42c07e6d5a"></a>
 ## `exec_batch_normalization`
 
+Выполнить BatchNormalization.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2361,8 +2618,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_batch_normalization ( rt_function_t * f )
 ```
-
-Выполнить BatchNormalization.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2394,6 +2649,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_c7ea6674a7229b3b"></a>
 ## `exec_binary_connect_affine`
 
+Exec BinaryConnectAffine
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2405,8 +2662,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_binary_connect_affine ( rt_function_t * f )
 ```
-
-Exec BinaryConnectAffine
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2426,6 +2681,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
 <a id="method-capi_db6daca4fa240ad8"></a>
 ## `exec_binary_connect_convolution`
 
+Exec BinaryConnectConvolution
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2437,8 +2694,6 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
 ```c
 rt_function_error_t exec_binary_connect_convolution ( rt_function_t * f )
 ```
-
-Exec BinaryConnectConvolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2458,6 +2713,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
 <a id="method-capi_c87603918a2192b3"></a>
 ## `exec_binary_sigmoid`
 
+Выполнить BinarySigmoid.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2469,8 +2726,6 @@ ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
 ```c
 rt_function_error_t exec_binary_sigmoid ( rt_function_t * f )
 ```
-
-Выполнить BinarySigmoid.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2490,6 +2745,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
 <a id="method-capi_80ac6c33a35b36e1"></a>
 ## `exec_binary_tanh`
 
+Выполнить BinaryTanh.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2501,8 +2758,6 @@ ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
 ```c
 rt_function_error_t exec_binary_tanh ( rt_function_t * f )
 ```
-
-Выполнить BinaryTanh.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2522,6 +2777,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
 <a id="method-capi_e7e3a6fbbb715b27"></a>
 ## `exec_binary_weight_affine`
 
+Выполнить BinaryWeightAffine
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2533,8 +2790,6 @@ ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
 ```c
 rt_function_error_t exec_binary_weight_affine ( rt_function_t * f )
 ```
-
-Выполнить BinaryWeightAffine
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2554,6 +2809,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
 <a id="method-capi_e9f270b5743180a7"></a>
 ## `exec_binary_weight_convolution`
 
+Exec BinaryWeightConvolution
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2565,8 +2822,6 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
 ```c
 rt_function_error_t exec_binary_weight_convolution ( rt_function_t * f )
 ```
-
-Exec BinaryWeightConvolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2586,6 +2841,8 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
 <a id="method-capi_b3f07a8d2e83b1a3"></a>
 ## `exec_celu`
 
+Исполнительный CELU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2598,10 +2855,6 @@ ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
 rt_function_error_t exec_celu ( rt_function_t * f )
 ```
 
-Исполнительный CELU
-
-https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активация CReLU, обозначаемая ρc: R →R2,* определяется следующим образом: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`exec_celu`](../ml.lm2#L2808):**
@@ -2609,6 +2862,13 @@ https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активац�
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активация CReLU, обозначаемая ρc: R →R2,* определяется следующим образом: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
+
+</details>
 
 **Реализация C:** [celu.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=ru#line-93)
 
@@ -2619,6 +2879,8 @@ ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
 
 <a id="method-capi_7cc570286eb08c33"></a>
 ## `exec_concatenate`
+
+Объединение руководителей
 
 ### Аргументы
 
@@ -2631,8 +2893,6 @@ ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
 ```c
 rt_function_error_t exec_concatenate ( rt_function_t * f )
 ```
-
-Объединение руководителей
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2652,6 +2912,8 @@ ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
 <a id="method-capi_02ccca4aec0d4641"></a>
 ## `exec_convolution`
 
+Исполнительная свертка
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2663,8 +2925,6 @@ ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
 ```c
 rt_function_error_t exec_convolution ( rt_function_t * f )
 ```
-
-Исполнительная свертка
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2684,6 +2944,8 @@ ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
 <a id="method-capi_aeb08e320766394f"></a>
 ## `exec_crelu`
 
+Исполнительный директор CReLU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2696,10 +2958,6 @@ ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
 rt_function_error_t exec_crelu ( rt_function_t * f )
 ```
 
-Исполнительный директор CReLU
-
-https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активация CReLU, обозначаемая ρc: R →R2,* определяется следующим образом: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
-
 **Нативный результат:** `rt_function_error_t`.
 
 **Форма вызова [`exec_crelu`](../ml.lm2#L2826):**
@@ -2707,6 +2965,13 @@ https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активац�
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+https://arxiv.org/pdf/1603.05201.pdf Определение 2.1. Активация CReLU, обозначаемая ρc: R →R2,* определяется следующим образом: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
+
+</details>
 
 **Реализация C:** [crelu.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=ru#line-94)
 
@@ -2717,6 +2982,8 @@ ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
 
 <a id="method-capi_22428a19631acee5"></a>
 ## `exec_deconvolution`
+
+Исполнительная деконволюция
 
 ### Аргументы
 
@@ -2729,8 +2996,6 @@ ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
 ```c
 rt_function_error_t exec_deconvolution ( rt_function_t * f )
 ```
-
-Исполнительная деконволюция
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2750,6 +3015,8 @@ ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
 <a id="method-capi_f4615defc46f9b8a"></a>
 ## `exec_depthwise_convolution`
 
+Exec DepthwiseConvolution
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2761,8 +3028,6 @@ ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
 ```c
 rt_function_error_t exec_depthwise_convolution ( rt_function_t * f )
 ```
-
-Exec DepthwiseConvolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2794,6 +3059,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_449b35d5af6a5bfa"></a>
 ## `exec_div2`
 
+Выполнить Div2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2805,8 +3072,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_div2 ( rt_function_t * f )
 ```
-
-Выполнить Div2.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2826,6 +3091,8 @@ ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
 <a id="method-capi_f861907d1a7d3a43"></a>
 ## `exec_dropout`
 
+Отсев руководителя
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2837,8 +3104,6 @@ ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
 ```c
 rt_function_error_t exec_dropout ( rt_function_t * f )
 ```
-
-Отсев руководителя
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2858,6 +3123,8 @@ ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
 <a id="method-capi_553420b88ae17257"></a>
 ## `exec_elu`
 
+Исполнительный ELU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2869,8 +3136,6 @@ ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
 ```c
 rt_function_error_t exec_elu ( rt_function_t * f )
 ```
-
-Исполнительный ELU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2902,6 +3167,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_ced020ad915caba8"></a>
 ## `exec_exp`
 
+Опыт руководителя
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2913,8 +3180,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_exp ( rt_function_t * f )
 ```
-
-Опыт руководителя
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2934,6 +3199,8 @@ ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
 <a id="method-capi_aef941bbf596908e"></a>
 ## `exec_flip`
 
+Исполнительный флип
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2945,8 +3212,6 @@ ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
 ```c
 rt_function_error_t exec_flip ( rt_function_t * f )
 ```
-
-Исполнительный флип
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2966,6 +3231,8 @@ ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
 <a id="method-capi_3028934063a2c1c5"></a>
 ## `exec_identity`
 
+Личность руководителя
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2977,8 +3244,6 @@ ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
 ```c
 rt_function_error_t exec_identity ( rt_function_t * f )
 ```
-
-Личность руководителя
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -2998,6 +3263,8 @@ ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
 <a id="method-capi_1f267960f1fa1ea8"></a>
 ## `exec_leaky_relu`
 
+Исполнительный директор LeakyReLU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3009,8 +3276,6 @@ ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
 ```c
 rt_function_error_t exec_leaky_relu ( rt_function_t * f )
 ```
-
-Исполнительный директор LeakyReLU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3030,6 +3295,8 @@ ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
 <a id="method-capi_23fbc208d4c2274d"></a>
 ## `exec_log`
 
+Журнал руководителей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3041,8 +3308,6 @@ ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
 ```c
 rt_function_error_t exec_log ( rt_function_t * f )
 ```
-
-Журнал руководителей
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3062,6 +3327,8 @@ ml\nnabla\nnabla_c_runtime\exec_log(input_f)
 <a id="method-capi_5e1738fc705217f3"></a>
 ## `exec_matrix_diag`
 
+Exec MatrixDiag
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3073,8 +3340,6 @@ ml\nnabla\nnabla_c_runtime\exec_log(input_f)
 ```c
 rt_function_error_t exec_matrix_diag ( rt_function_t * f )
 ```
-
-Exec MatrixDiag
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3094,6 +3359,8 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
 <a id="method-capi_426f22462c2d059c"></a>
 ## `exec_matrix_diag_part`
 
+Exec MatrixDiagPart
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3105,8 +3372,6 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
 ```c
 rt_function_error_t exec_matrix_diag_part ( rt_function_t * f )
 ```
-
-Exec MatrixDiagPart
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3126,6 +3391,8 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
 <a id="method-capi_b530a8ad3d9cbf62"></a>
 ## `exec_max_pooling`
 
+Выполнить MaxPooling.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3137,8 +3404,6 @@ ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
 ```c
 rt_function_error_t exec_max_pooling ( rt_function_t * f )
 ```
-
-Выполнить MaxPooling.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3158,6 +3423,8 @@ ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
 <a id="method-capi_83ed4eaf01ca6c88"></a>
 ## `exec_maximum2`
 
+Выполнить Maximum2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3169,8 +3436,6 @@ ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
 ```c
 rt_function_error_t exec_maximum2 ( rt_function_t * f )
 ```
-
-Выполнить Maximum2.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3190,6 +3455,8 @@ ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
 <a id="method-capi_734d8e4cf305d6a9"></a>
 ## `exec_maximum_scalar`
 
+Выполнить MaximumScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3201,8 +3468,6 @@ ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
 ```c
 rt_function_error_t exec_maximum_scalar ( rt_function_t * f )
 ```
-
-Выполнить MaximumScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3222,6 +3487,8 @@ ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
 <a id="method-capi_b63a70e5b2148838"></a>
 ## `exec_mean_subtraction`
 
+Выполнить MeanSubtraction.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3233,10 +3500,6 @@ ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
 ```c
 rt_function_error_t exec_mean_subtraction ( rt_function_t * f )
 ```
-
-Выполнить MeanSubtraction.
-
-ctx->update_running_mean опускается, поскольку во время вывода мы больше не обновляем текущее среднее значение.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3258,6 +3521,13 @@ int: matched observed = expectedStatus
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+ctx->update_running_mean опускается, поскольку во время вывода мы больше не обновляем текущее среднее значение.
+
+</details>
+
 **Реализация C:** [mean_subtraction.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=ru#line-62)
 
 Источник: [mean_subtraction.c:58](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/normalization/mean_subtraction.c#L58) · [functions.h:1163](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1163) · [functions.h:1164](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1164)
@@ -3267,6 +3537,8 @@ int: matched observed = expectedStatus
 
 <a id="method-capi_9bd220bceeb570ba"></a>
 ## `exec_minimum2`
+
+Выполнить Minimum2.
 
 ### Аргументы
 
@@ -3279,8 +3551,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_minimum2 ( rt_function_t * f )
 ```
-
-Выполнить Minimum2.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3300,6 +3570,8 @@ ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
 <a id="method-capi_eb5e6aa8b44ec3c5"></a>
 ## `exec_minimum_scalar`
 
+Выполнить MinimumScalar.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3311,8 +3583,6 @@ ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
 ```c
 rt_function_error_t exec_minimum_scalar ( rt_function_t * f )
 ```
-
-Выполнить MinimumScalar.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3332,6 +3602,8 @@ ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
 <a id="method-capi_1d897cd503289f85"></a>
 ## `exec_mul2`
 
+Выполнить Mul2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3343,8 +3615,6 @@ ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
 ```c
 rt_function_error_t exec_mul2 ( rt_function_t * f )
 ```
-
-Выполнить Mul2.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3364,6 +3634,8 @@ ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
 <a id="method-capi_bdc2e9efd03a3ebf"></a>
 ## `exec_mul_scalar`
 
+Исполнительный директор MulScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3375,8 +3647,6 @@ ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
 ```c
 rt_function_error_t exec_mul_scalar ( rt_function_t * f )
 ```
-
-Исполнительный директор MulScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3396,6 +3666,8 @@ ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
 <a id="method-capi_4d1bf3072e26bec3"></a>
 ## `exec_pad`
 
+Исполнительный блокнот
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3407,8 +3679,6 @@ ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
 ```c
 rt_function_error_t exec_pad ( rt_function_t * f )
 ```
-
-Исполнительный блокнот
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3440,6 +3710,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_698f22ad4c64d7a4"></a>
 ## `exec_pow2`
 
+Исполнительный Pow2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3451,8 +3723,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_pow2 ( rt_function_t * f )
 ```
-
-Исполнительный Pow2
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3472,6 +3742,8 @@ ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
 <a id="method-capi_9f37e5d84d429d91"></a>
 ## `exec_pow_scalar`
 
+Исполнительный PowScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3483,8 +3755,6 @@ ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
 ```c
 rt_function_error_t exec_pow_scalar ( rt_function_t * f )
 ```
-
-Исполнительный PowScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3504,6 +3774,8 @@ ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
 <a id="method-capi_e270ea391425ce7e"></a>
 ## `exec_prelu`
 
+Выполнить PReLU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3515,8 +3787,6 @@ ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
 ```c
 rt_function_error_t exec_prelu ( rt_function_t * f )
 ```
-
-Выполнить PReLU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3536,6 +3806,8 @@ ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
 <a id="method-capi_63a0453383b93ed3"></a>
 ## `exec_r_div_scalar`
 
+Исполнительный RDivScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3547,8 +3819,6 @@ ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
 ```c
 rt_function_error_t exec_r_div_scalar ( rt_function_t * f )
 ```
-
-Исполнительный RDivScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3568,6 +3838,8 @@ ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
 <a id="method-capi_6f7712bdf7003dea"></a>
 ## `exec_r_pow_scalar`
 
+Исполнительный RPowScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3579,8 +3851,6 @@ ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
 ```c
 rt_function_error_t exec_r_pow_scalar ( rt_function_t * f )
 ```
-
-Исполнительный RPowScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3600,6 +3870,8 @@ ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
 <a id="method-capi_f4ec30306c760845"></a>
 ## `exec_r_sub_scalar`
 
+Исполнительный RSubScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3611,8 +3883,6 @@ ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
 ```c
 rt_function_error_t exec_r_sub_scalar ( rt_function_t * f )
 ```
-
-Исполнительный RSubScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3632,6 +3902,8 @@ ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
 <a id="method-capi_042a9c4f38cc5ef9"></a>
 ## `exec_relu`
 
+Выполнить ReLU.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3643,8 +3915,6 @@ ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
 ```c
 rt_function_error_t exec_relu ( rt_function_t * f )
 ```
-
-Выполнить ReLU.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3676,6 +3946,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_8c37f9962ab6d4f4"></a>
 ## `exec_reshape`
 
+Исполнительное изменение формы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3687,8 +3959,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_reshape ( rt_function_t * f )
 ```
-
-Исполнительное изменение формы
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3708,6 +3978,8 @@ ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
 <a id="method-capi_cddc7b815cbc124f"></a>
 ## `exec_round`
 
+Исполнительный раунд
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3719,8 +3991,6 @@ ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
 ```c
 rt_function_error_t exec_round ( rt_function_t * f )
 ```
-
-Исполнительный раунд
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3740,6 +4010,8 @@ ml\nnabla\nnabla_c_runtime\exec_round(input_f)
 <a id="method-capi_6ed9bef827618b00"></a>
 ## `exec_selu`
 
+Исполнительный SELU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3751,8 +4023,6 @@ ml\nnabla\nnabla_c_runtime\exec_round(input_f)
 ```c
 rt_function_error_t exec_selu ( rt_function_t * f )
 ```
-
-Исполнительный SELU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3772,6 +4042,8 @@ ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
 <a id="method-capi_04792bd241baacfe"></a>
 ## `exec_shift`
 
+Исполнительная смена
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3783,8 +4055,6 @@ ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
 ```c
 rt_function_error_t exec_shift ( rt_function_t * f )
 ```
-
-Исполнительная смена
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3804,6 +4074,8 @@ ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
 <a id="method-capi_6930e6513f04ad28"></a>
 ## `exec_sigmoid`
 
+Исполнительный сигмовидный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3815,8 +4087,6 @@ ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
 ```c
 rt_function_error_t exec_sigmoid ( rt_function_t * f )
 ```
-
-Исполнительный сигмовидный
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3836,6 +4106,8 @@ ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
 <a id="method-capi_6c991cfae0edf4e1"></a>
 ## `exec_sign`
 
+Знак руководителя
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3847,8 +4119,6 @@ ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
 ```c
 rt_function_error_t exec_sign ( rt_function_t * f )
 ```
-
-Знак руководителя
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3868,6 +4138,8 @@ ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
 <a id="method-capi_8b99bffc782babe6"></a>
 ## `exec_slice`
 
+Исполнительный срез
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3879,8 +4151,6 @@ ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
 ```c
 rt_function_error_t exec_slice ( rt_function_t * f )
 ```
-
-Исполнительный срез
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3912,6 +4182,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_37a9350ce8f5a4e4"></a>
 ## `exec_softmax`
 
+Исполнительный директор Softmax
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3923,8 +4195,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_softmax ( rt_function_t * f )
 ```
-
-Исполнительный директор Softmax
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3956,6 +4226,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_24f46ad650854baa"></a>
 ## `exec_split`
 
+Исполнительный Сплит
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3967,8 +4239,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_split ( rt_function_t * f )
 ```
-
-Исполнительный Сплит
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -3988,6 +4258,8 @@ ml\nnabla\nnabla_c_runtime\exec_split(input_f)
 <a id="method-capi_a684a1779518f0ae"></a>
 ## `exec_stack`
 
+Исполнительный stack
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3999,8 +4271,6 @@ ml\nnabla\nnabla_c_runtime\exec_split(input_f)
 ```c
 rt_function_error_t exec_stack ( rt_function_t * f )
 ```
-
-Исполнительный stack
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4020,6 +4290,8 @@ ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
 <a id="method-capi_9feffe6a98ea6562"></a>
 ## `exec_sub2`
 
+Выполнить Sub2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4031,8 +4303,6 @@ ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
 ```c
 rt_function_error_t exec_sub2 ( rt_function_t * f )
 ```
-
-Выполнить Sub2
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4052,6 +4322,8 @@ ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
 <a id="method-capi_a05a946e247687a2"></a>
 ## `exec_sum`
 
+Исполнительная сумма
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4063,8 +4335,6 @@ ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
 ```c
 rt_function_error_t exec_sum ( rt_function_t * f )
 ```
-
-Исполнительная сумма
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4096,6 +4366,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_db7231f3c9d87072"></a>
 ## `exec_sum_pooling`
 
+Выполнить SumPooling
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4107,8 +4379,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t exec_sum_pooling ( rt_function_t * f )
 ```
-
-Выполнить SumPooling
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4128,6 +4398,8 @@ ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
 <a id="method-capi_1604ca3d7fa0b3d0"></a>
 ## `exec_swish`
 
+Исполнительный Свиш
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4139,8 +4411,6 @@ ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
 ```c
 rt_function_error_t exec_swish ( rt_function_t * f )
 ```
-
-Исполнительный Свиш
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4160,6 +4430,8 @@ ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
 <a id="method-capi_e39505f7d633c434"></a>
 ## `exec_tanh`
 
+Исполнительный Тан
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4171,8 +4443,6 @@ ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
 ```c
 rt_function_error_t exec_tanh ( rt_function_t * f )
 ```
-
-Исполнительный Тан
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4192,6 +4462,8 @@ ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
 <a id="method-capi_0af84a6406c702bd"></a>
 ## `exec_transpose`
 
+Исполнительное транспонирование
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4203,8 +4475,6 @@ ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
 ```c
 rt_function_error_t exec_transpose ( rt_function_t * f )
 ```
-
-Исполнительное транспонирование
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4224,6 +4494,8 @@ ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
 <a id="method-capi_d9343089e08687dd"></a>
 ## `exec_unpooling`
 
+Эксплуатация
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4235,8 +4507,6 @@ ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
 ```c
 rt_function_error_t exec_unpooling ( rt_function_t * f )
 ```
-
-Эксплуатация
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4256,6 +4526,8 @@ ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
 <a id="method-capi_be7be342afc396bc"></a>
 ## `free_abs_local_context`
 
+Свободный пресс в местном context
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4267,8 +4539,6 @@ ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
 ```c
 rt_function_error_t free_abs_local_context ( rt_function_t * f )
 ```
-
-Свободный пресс в местном context
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4288,6 +4558,8 @@ ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
 <a id="method-capi_ba21cadd59e5b13f"></a>
 ## `free_add2_local_context`
 
+Бесплатный локальный context Add2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4299,8 +4571,6 @@ ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
 ```c
 rt_function_error_t free_add2_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context Add2
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4320,6 +4590,8 @@ ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
 <a id="method-capi_87fc70b9849dbe57"></a>
 ## `free_add_scalar_local_context`
 
+Бесплатный локальный context AddScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4331,8 +4603,6 @@ ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
 ```c
 rt_function_error_t free_add_scalar_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context AddScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4352,6 +4622,8 @@ ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
 <a id="method-capi_e08d11b10c30164e"></a>
 ## `free_affine_local_context`
 
+Бесплатный аффинный локальный context
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4363,8 +4635,6 @@ ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
 ```c
 rt_function_error_t free_affine_local_context ( rt_function_t * f )
 ```
-
-Бесплатный аффинный локальный context
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4384,6 +4654,8 @@ ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
 <a id="method-capi_2353530d2f62e9c9"></a>
 ## `free_average_pooling_local_context`
 
+Бесплатный локальный context AveragePooling
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4395,8 +4667,6 @@ ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
 ```c
 rt_function_error_t free_average_pooling_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context AveragePooling
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4416,6 +4686,8 @@ ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
 <a id="method-capi_1bfcfd49b8dc2e26"></a>
 ## `free_batch_matmul_local_context`
 
+Бесплатный локальный context BatchMatmul
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4427,8 +4699,6 @@ ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
 ```c
 rt_function_error_t free_batch_matmul_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context BatchMatmul
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4448,6 +4718,8 @@ ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
 <a id="method-capi_d4d217e33bee609b"></a>
 ## `free_batch_normalization_local_context`
 
+Локальный context Free BatchNormalization
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4459,8 +4731,6 @@ ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
 ```c
 rt_function_error_t free_batch_normalization_local_context ( rt_function_t * f )
 ```
-
-Локальный context Free BatchNormalization
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4480,6 +4750,8 @@ ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
 <a id="method-capi_ab8a604b82a2efcc"></a>
 ## `free_binary_connect_affine_local_context`
 
+Бесплатный локальный context BinaryConnectAffine
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4491,8 +4763,6 @@ ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
 ```c
 rt_function_error_t free_binary_connect_affine_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context BinaryConnectAffine
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4512,6 +4782,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
 <a id="method-capi_f026de18208aed2d"></a>
 ## `free_binary_connect_convolution_local_context`
 
+Бесплатный локальный context BinaryConnectConvolution
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4523,8 +4795,6 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
 ```c
 rt_function_error_t free_binary_connect_convolution_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context BinaryConnectConvolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4544,6 +4814,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f
 <a id="method-capi_1f2865b968cc3bee"></a>
 ## `free_binary_sigmoid_local_context`
 
+Бесплатный локальный context BinarySigmoid
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4555,8 +4827,6 @@ ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f
 ```c
 rt_function_error_t free_binary_sigmoid_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context BinarySigmoid
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4576,6 +4846,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
 <a id="method-capi_5ecad27a81a689f9"></a>
 ## `free_binary_tanh_local_context`
 
+Бесплатный локальный context BinaryTanh
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4587,8 +4859,6 @@ ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
 ```c
 rt_function_error_t free_binary_tanh_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context BinaryTanh
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4608,6 +4878,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
 <a id="method-capi_ed052ea6117ec483"></a>
 ## `free_binary_weight_affine_local_context`
 
+Бесплатный локальный context BinaryWeightAffine
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4619,8 +4891,6 @@ ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
 ```c
 rt_function_error_t free_binary_weight_affine_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context BinaryWeightAffine
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4640,6 +4910,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
 <a id="method-capi_4b3d2f16b774a84b"></a>
 ## `free_binary_weight_convolution_local_context`
 
+Бесплатный локальный context BinaryWeightConvolution
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4651,8 +4923,6 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
 ```c
 rt_function_error_t free_binary_weight_convolution_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context BinaryWeightConvolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4672,6 +4942,8 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
 <a id="method-capi_aa7c9fe455e88bd6"></a>
 ## `free_celu_local_context`
 
+Бесплатный локальный context CELU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4683,8 +4955,6 @@ ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
 ```c
 rt_function_error_t free_celu_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context CELU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4704,6 +4974,8 @@ ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
 <a id="method-capi_540975d1520f0e66"></a>
 ## `free_concatenate_local_context`
 
+Свободное объединение локального context
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4715,8 +4987,6 @@ ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
 ```c
 rt_function_error_t free_concatenate_local_context ( rt_function_t * f )
 ```
-
-Свободное объединение локального context
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4736,6 +5006,8 @@ ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
 <a id="method-capi_9d2e1539bfc71796"></a>
 ## `free_convolution_local_context`
 
+Локальный context Free Convolution
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4747,8 +5019,6 @@ ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
 ```c
 rt_function_error_t free_convolution_local_context ( rt_function_t * f )
 ```
-
-Локальный context Free Convolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4768,6 +5038,8 @@ ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
 <a id="method-capi_0aea2e13a9fc07a1"></a>
 ## `free_crelu_local_context`
 
+Бесплатный локальный context CReLU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4779,8 +5051,6 @@ ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
 ```c
 rt_function_error_t free_crelu_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context CReLU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4800,6 +5070,8 @@ ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
 <a id="method-capi_82f07069f2a35148"></a>
 ## `free_deconvolution_local_context`
 
+Локальный context свободной деконволюции
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4811,8 +5083,6 @@ ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
 ```c
 rt_function_error_t free_deconvolution_local_context ( rt_function_t * f )
 ```
-
-Локальный context свободной деконволюции
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4832,6 +5102,8 @@ ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
 <a id="method-capi_d8cd9e12b8403932"></a>
 ## `free_depthwise_convolution_local_context`
 
+Бесплатный локальный context DepthwiseConvolution
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4843,8 +5115,6 @@ ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
 ```c
 rt_function_error_t free_depthwise_convolution_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context DepthwiseConvolution
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4864,6 +5134,8 @@ ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
 <a id="method-capi_5623847fdf52f4e7"></a>
 ## `free_div2_local_context`
 
+Бесплатный локальный context Div2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4875,8 +5147,6 @@ ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
 ```c
 rt_function_error_t free_div2_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context Div2
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4896,6 +5166,8 @@ ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
 <a id="method-capi_68eb6829d1eec359"></a>
 ## `free_dropout_local_context`
 
+Локальный context Free Dropout
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4907,8 +5179,6 @@ ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
 ```c
 rt_function_error_t free_dropout_local_context ( rt_function_t * f )
 ```
-
-Локальный context Free Dropout
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4928,6 +5198,8 @@ ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
 <a id="method-capi_870ffe1ed0e4599d"></a>
 ## `free_elu_local_context`
 
+Бесплатный локальный context ELU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4939,8 +5211,6 @@ ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
 ```c
 rt_function_error_t free_elu_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context ELU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4960,6 +5230,8 @@ ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
 <a id="method-capi_d7291963c5aba664"></a>
 ## `free_exp_local_context`
 
+Местный context свободного опыта
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4971,8 +5243,6 @@ ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
 ```c
 rt_function_error_t free_exp_local_context ( rt_function_t * f )
 ```
-
-Местный context свободного опыта
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -4992,6 +5262,8 @@ ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
 <a id="method-capi_b4aaf2256969bab9"></a>
 ## `free_flip_local_context`
 
+Локальный context Free Flip
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5003,8 +5275,6 @@ ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
 ```c
 rt_function_error_t free_flip_local_context ( rt_function_t * f )
 ```
-
-Локальный context Free Flip
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5036,6 +5306,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_60ed00a04facc59f"></a>
 ## `free_identity_local_context`
 
+Локальный context Free Identity
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5047,8 +5319,6 @@ int: matched observed = expectedStatus
 ```c
 rt_function_error_t free_identity_local_context ( rt_function_t * f )
 ```
-
-Локальный context Free Identity
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5068,6 +5338,8 @@ ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
 <a id="method-capi_5fdf4b1547ba3f2c"></a>
 ## `free_leaky_relu_local_context`
 
+Бесплатный локальный context LeakyReLU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5079,8 +5351,6 @@ ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
 ```c
 rt_function_error_t free_leaky_relu_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context LeakyReLU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5100,6 +5370,8 @@ ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
 <a id="method-capi_1a15935e408397e4"></a>
 ## `free_log_local_context`
 
+Локальный context свободного журнала
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5111,8 +5383,6 @@ ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
 ```c
 rt_function_error_t free_log_local_context ( rt_function_t * f )
 ```
-
-Локальный context свободного журнала
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5132,6 +5402,8 @@ ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
 <a id="method-capi_8b337257f9077ac3"></a>
 ## `free_matrix_diag_local_context`
 
+Бесплатный локальный context MatrixDiag
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5143,8 +5415,6 @@ ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
 ```c
 rt_function_error_t free_matrix_diag_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context MatrixDiag
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5164,6 +5434,8 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
 <a id="method-capi_ce4854e8aef1266e"></a>
 ## `free_matrix_diag_part_local_context`
 
+Бесплатный локальный context MatrixDiagPart
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5175,8 +5447,6 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
 ```c
 rt_function_error_t free_matrix_diag_part_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context MatrixDiagPart
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5196,6 +5466,8 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
 <a id="method-capi_7a0cb2c764214d2d"></a>
 ## `free_max_pooling_local_context`
 
+Бесплатный локальный context MaxPooling
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5207,8 +5479,6 @@ ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
 ```c
 rt_function_error_t free_max_pooling_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context MaxPooling
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5228,6 +5498,8 @@ ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
 <a id="method-capi_cf18be5fa3d7e2b9"></a>
 ## `free_maximum2_local_context`
 
+Бесплатный локальный context Maximum2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5239,8 +5511,6 @@ ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
 ```c
 rt_function_error_t free_maximum2_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context Maximum2
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5260,6 +5530,8 @@ ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
 <a id="method-capi_be41390369c3d5c2"></a>
 ## `free_maximum_scalar_local_context`
 
+Свободный локальный context MaximumScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5271,8 +5543,6 @@ ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
 ```c
 rt_function_error_t free_maximum_scalar_local_context ( rt_function_t * f )
 ```
-
-Свободный локальный context MaximumScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5292,6 +5562,8 @@ ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
 <a id="method-capi_700199c3db683cfc"></a>
 ## `free_mean_subtraction_local_context`
 
+Свободный локальный context MeanSubtraction
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5303,8 +5575,6 @@ ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
 ```c
 rt_function_error_t free_mean_subtraction_local_context ( rt_function_t * f )
 ```
-
-Свободный локальный context MeanSubtraction
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5324,6 +5594,8 @@ ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
 <a id="method-capi_1237832555f3b29c"></a>
 ## `free_minimum2_local_context`
 
+Освободить local context Minimum2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5335,8 +5607,6 @@ ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
 ```c
 rt_function_error_t free_minimum2_local_context ( rt_function_t * f )
 ```
-
-Освободить local context Minimum2.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5356,6 +5626,8 @@ ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
 <a id="method-capi_839e38b1f7bf17a5"></a>
 ## `free_minimum_scalar_local_context`
 
+Освободить локальный context MinimumScalar.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5367,8 +5639,6 @@ ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
 ```c
 rt_function_error_t free_minimum_scalar_local_context ( rt_function_t * f )
 ```
-
-Освободить локальный context MinimumScalar.
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5388,6 +5658,8 @@ ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
 <a id="method-capi_dd356a151a973a06"></a>
 ## `free_mul2_local_context`
 
+Бесплатный локальный context Mul2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5399,8 +5671,6 @@ ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
 ```c
 rt_function_error_t free_mul2_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context Mul2
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5420,6 +5690,8 @@ ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
 <a id="method-capi_880b35d49d99e501"></a>
 ## `free_mul_scalar_local_context`
 
+Свободный локальный context MulScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5431,8 +5703,6 @@ ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
 ```c
 rt_function_error_t free_mul_scalar_local_context ( rt_function_t * f )
 ```
-
-Свободный локальный context MulScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5452,6 +5722,8 @@ ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
 <a id="method-capi_94f3c3a568f8127f"></a>
 ## `free_pad_local_context`
 
+Локальный context Free Pad
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5463,8 +5735,6 @@ ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
 ```c
 rt_function_error_t free_pad_local_context ( rt_function_t * f )
 ```
-
-Локальный context Free Pad
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5484,6 +5754,8 @@ ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
 <a id="method-capi_319ff3bef1fe7167"></a>
 ## `free_pow2_local_context`
 
+Бесплатный локальный context Pow2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5495,8 +5767,6 @@ ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
 ```c
 rt_function_error_t free_pow2_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context Pow2
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5516,6 +5786,8 @@ ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
 <a id="method-capi_b216e78234a5273e"></a>
 ## `free_pow_scalar_local_context`
 
+Бесплатный локальный context PowScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5527,8 +5799,6 @@ ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
 ```c
 rt_function_error_t free_pow_scalar_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context PowScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5548,6 +5818,8 @@ ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
 <a id="method-capi_af0b10a3866a2e3e"></a>
 ## `free_prelu_local_context`
 
+Бесплатный локальный context PReLU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5559,8 +5831,6 @@ ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
 ```c
 rt_function_error_t free_prelu_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context PReLU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5580,6 +5850,8 @@ ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
 <a id="method-capi_50a3385bcb5319c5"></a>
 ## `free_r_div_scalar_local_context`
 
+Бесплатный локальный context RDivScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5591,8 +5863,6 @@ ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
 ```c
 rt_function_error_t free_r_div_scalar_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context RDivScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5612,6 +5882,8 @@ ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
 <a id="method-capi_a859cc9c441bafff"></a>
 ## `free_r_pow_scalar_local_context`
 
+Бесплатный локальный context RPowScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5623,8 +5895,6 @@ ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
 ```c
 rt_function_error_t free_r_pow_scalar_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context RPowScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5644,6 +5914,8 @@ ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
 <a id="method-capi_08fad4a89d68eb14"></a>
 ## `free_r_sub_scalar_local_context`
 
+Свободный локальный context RSubScalar
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5655,8 +5927,6 @@ ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
 ```c
 rt_function_error_t free_r_sub_scalar_local_context ( rt_function_t * f )
 ```
-
-Свободный локальный context RSubScalar
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5676,6 +5946,8 @@ ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
 <a id="method-capi_4bfb250ef919b4d7"></a>
 ## `free_relu_local_context`
 
+Бесплатный локальный context ReLU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5687,8 +5959,6 @@ ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
 ```c
 rt_function_error_t free_relu_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context ReLU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5708,6 +5978,8 @@ ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
 <a id="method-capi_a23c07afc8727176"></a>
 ## `free_reshape_local_context`
 
+Бесплатное изменение локального context
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5719,8 +5991,6 @@ ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
 ```c
 rt_function_error_t free_reshape_local_context ( rt_function_t * f )
 ```
-
-Бесплатное изменение локального context
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5740,6 +6010,8 @@ ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
 <a id="method-capi_bc59c96fa6b796dc"></a>
 ## `free_round_local_context`
 
+Бесплатный раунд в местном context
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5751,8 +6023,6 @@ ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
 ```c
 rt_function_error_t free_round_local_context ( rt_function_t * f )
 ```
-
-Бесплатный раунд в местном context
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5772,6 +6042,8 @@ ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
 <a id="method-capi_28ed0a7a4c290114"></a>
 ## `free_selu_local_context`
 
+Бесплатный локальный context SELU
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5783,8 +6055,6 @@ ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
 ```c
 rt_function_error_t free_selu_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context SELU
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5804,6 +6074,8 @@ ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
 <a id="method-capi_2c523d04c5c03512"></a>
 ## `free_shift_local_context`
 
+Местный context Free Shift
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5815,8 +6087,6 @@ ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
 ```c
 rt_function_error_t free_shift_local_context ( rt_function_t * f )
 ```
-
-Местный context Free Shift
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5836,6 +6106,8 @@ ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
 <a id="method-capi_d02eb93e3da8ffd8"></a>
 ## `free_sigmoid_local_context`
 
+Свободный локальный context сигмовидной кишки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5847,8 +6119,6 @@ ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
 ```c
 rt_function_error_t free_sigmoid_local_context ( rt_function_t * f )
 ```
-
-Свободный локальный context сигмовидной кишки
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5868,6 +6138,8 @@ ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
 <a id="method-capi_bda6fc2c0b3374dd"></a>
 ## `free_sign_local_context`
 
+Бесплатный знак в местном context
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5879,8 +6151,6 @@ ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
 ```c
 rt_function_error_t free_sign_local_context ( rt_function_t * f )
 ```
-
-Бесплатный знак в местном context
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5900,6 +6170,8 @@ ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
 <a id="method-capi_2d48eaa9a8a26d7b"></a>
 ## `free_slice_local_context`
 
+Локальный context Free Slice
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5911,8 +6183,6 @@ ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
 ```c
 rt_function_error_t free_slice_local_context ( rt_function_t * f )
 ```
-
-Локальный context Free Slice
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5932,6 +6202,8 @@ ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
 <a id="method-capi_86062892295d5564"></a>
 ## `free_softmax_local_context`
 
+Бесплатный локальный context Softmax
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5943,8 +6215,6 @@ ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
 ```c
 rt_function_error_t free_softmax_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context Softmax
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5964,6 +6234,8 @@ ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
 <a id="method-capi_894a4b745a7b23c4"></a>
 ## `free_split_local_context`
 
+Свободный локальный context Сплита
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5975,8 +6247,6 @@ ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
 ```c
 rt_function_error_t free_split_local_context ( rt_function_t * f )
 ```
-
-Свободный локальный context Сплита
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -5996,6 +6266,8 @@ ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
 <a id="method-capi_b8f18d0f0f8e3606"></a>
 ## `free_stack_local_context`
 
+Локальный context бесплатного stack
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6007,8 +6279,6 @@ ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
 ```c
 rt_function_error_t free_stack_local_context ( rt_function_t * f )
 ```
-
-Локальный context бесплатного stack
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -6028,6 +6298,8 @@ ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
 <a id="method-capi_e34038c0f71440c6"></a>
 ## `free_sub2_local_context`
 
+Бесплатный локальный context Sub2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6039,8 +6311,6 @@ ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
 ```c
 rt_function_error_t free_sub2_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context Sub2
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -6060,6 +6330,8 @@ ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
 <a id="method-capi_7ef1d0dfc98b3224"></a>
 ## `free_sum_local_context`
 
+Свободная сумма в местном context
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6071,8 +6343,6 @@ ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
 ```c
 rt_function_error_t free_sum_local_context ( rt_function_t * f )
 ```
-
-Свободная сумма в местном context
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -6092,6 +6362,8 @@ ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
 <a id="method-capi_7742a0cef16ba174"></a>
 ## `free_sum_pooling_local_context`
 
+Бесплатный локальный context SumPooling
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6103,8 +6375,6 @@ ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
 ```c
 rt_function_error_t free_sum_pooling_local_context ( rt_function_t * f )
 ```
-
-Бесплатный локальный context SumPooling
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -6124,6 +6394,8 @@ ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
 <a id="method-capi_6b507c0e0df03c51"></a>
 ## `free_swish_local_context`
 
+Бесплатный местный context Swish
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6135,8 +6407,6 @@ ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
 ```c
 rt_function_error_t free_swish_local_context ( rt_function_t * f )
 ```
-
-Бесплатный местный context Swish
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -6156,6 +6426,8 @@ ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
 <a id="method-capi_7da2eec1b6672d88"></a>
 ## `free_tanh_local_context`
 
+Свободный местный context Таня
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6167,8 +6439,6 @@ ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
 ```c
 rt_function_error_t free_tanh_local_context ( rt_function_t * f )
 ```
-
-Свободный местный context Таня
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -6188,6 +6458,8 @@ ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
 <a id="method-capi_748c575bd0a6336b"></a>
 ## `free_transpose_local_context`
 
+Свободное транспонирование локального context
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6199,8 +6471,6 @@ ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
 ```c
 rt_function_error_t free_transpose_local_context ( rt_function_t * f )
 ```
-
-Свободное транспонирование локального context
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -6220,6 +6490,8 @@ ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
 <a id="method-capi_399f79d4e4e2fe49"></a>
 ## `free_unpooling_local_context`
 
+Бесплатное удаление локального context
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6231,8 +6503,6 @@ ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
 ```c
 rt_function_error_t free_unpooling_local_context ( rt_function_t * f )
 ```
-
-Бесплатное удаление локального context
 
 **Нативный результат:** `rt_function_error_t`.
 
@@ -6315,6 +6585,8 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
 <a id="method-capi_0cbb6064365e6d3c"></a>
 ## `rt_add_callback`
 
+Добавьте callback в context времени выполнения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6328,8 +6600,6 @@ ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
 ```c
 rt_return_value_t rt_add_callback ( rt_context_pointer context , nn_function_type_t type , rt_return_value_t ( * allocate_local_context ) ( nn_network_t * net , void * function_context ) )
 ```
-
-Добавьте callback в context времени выполнения.
 
 **Результат:** `rt_return_value_t`
 
@@ -6349,6 +6619,8 @@ ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_alloca
 <a id="method-capi_a053ee6d3dfef8cb"></a>
 ## `rt_allocate_context`
 
+Создайте context времени выполнения. В этой function выделяется только context времени выполнения. Вы должны инициализировать context с помощью `rt_initialize_context`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6360,8 +6632,6 @@ ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_alloca
 ```c
 rt_return_value_t rt_allocate_context ( rt_context_pointer * context )
 ```
-
-Создайте context времени выполнения. В этой function выделяется только context времени выполнения. Вы должны инициализировать context с помощью `rt_initialize_context`.
 
 **Результат:** `rt_return_value_t`
 
@@ -6381,6 +6651,8 @@ ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
 <a id="method-capi_32da5c15bfc12106"></a>
 ## `rt_c_runtime_version`
 
+вернуть string версии среды выполнения c
+
 ### Аргументы
 
 Без аргументов.
@@ -6390,8 +6662,6 @@ ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
 ```c
 const char * const rt_c_runtime_version ( void )
 ```
-
-вернуть string версии среды выполнения c
 
 **Нативный результат:** `const char * const`.
 
@@ -6411,6 +6681,8 @@ ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
 <a id="method-capi_6fd75676788467ad"></a>
 ## `rt_forward`
 
+Выполнить упреждающий расчет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6422,8 +6694,6 @@ ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
 ```c
 rt_return_value_t rt_forward ( rt_context_pointer context )
 ```
-
-Выполнить упреждающий расчет.
 
 **Результат:** `rt_return_value_t`
 
@@ -6443,6 +6713,8 @@ ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
 <a id="method-capi_abc7864c9fbe511f"></a>
 ## `rt_free_context`
 
+Свободный context.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6454,8 +6726,6 @@ ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
 ```c
 rt_return_value_t rt_free_context ( rt_context_pointer * context )
 ```
-
-Свободный context.
 
 **Результат:** `rt_return_value_t`
 
@@ -6475,6 +6745,8 @@ ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
 <a id="method-capi_995b1cfa76d1d63b"></a>
 ## `rt_initialize_context`
 
+Инициализируйте context времени выполнения с помощью анализа `nn_network_t`. Инициализируйте все function в context и подготовьте прямой расчет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6488,7 +6760,16 @@ ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
 rt_return_value_t rt_initialize_context ( rt_context_pointer context , nn_network_t * network )
 ```
 
-Инициализируйте context времени выполнения с помощью анализа `nn_network_t`. Инициализируйте все function в context и подготовьте прямой расчет.
+**Результат:** `rt_return_value_t`
+
+**Форма вызова [`rt_initialize_context`](../ml.lm2#L2159):**
+
+```lm2
+ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Правило выбора callback.
 
@@ -6513,13 +6794,7 @@ else (no)
 stop
 endif
 
-**Результат:** `rt_return_value_t`
-
-**Форма вызова [`rt_initialize_context`](../ml.lm2#L2159):**
-
-```lm2
-ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
-```
+</details>
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-61) · [nnabla_c_runtime/src/runtime/runtime.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-104)
 
@@ -6530,6 +6805,8 @@ ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
 
 <a id="method-capi_2808dfbd7aa994bd"></a>
 ## `rt_input_buffer`
+
+Получить input buffer по индексному примечанию: эту function можно использовать в целях отладки.
 
 ### Аргументы
 
@@ -6543,8 +6820,6 @@ ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
 ```c
 void * rt_input_buffer ( rt_context_pointer context , size_t index )
 ```
-
-Получить input buffer по индексному примечанию: эту function можно использовать в целях отладки.
 
 **Результат:** pointer
 
@@ -6564,6 +6839,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
 <a id="method-capi_04972c92424587f8"></a>
 ## `rt_input_dimension`
 
+Получить измерение входных данных по index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6576,8 +6853,6 @@ ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
 ```c
 int rt_input_dimension ( rt_context_pointer context , size_t index )
 ```
-
-Получить измерение входных данных по index
 
 **Результат:** Размер размера
 
@@ -6597,6 +6872,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
 <a id="method-capi_f458dc82f69b2b94"></a>
 ## `rt_input_shape`
 
+Размер формы shape_index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6610,8 +6887,6 @@ ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
 ```c
 int rt_input_shape ( rt_context_pointer context , size_t index , size_t shape_index )
 ```
-
-Размер формы shape_index.
 
 **Результат:** Размер
 
@@ -6631,6 +6906,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_
 <a id="method-capi_8687f6f531099ef7"></a>
 ## `rt_input_size`
 
+Размер входных данных по index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6643,8 +6920,6 @@ ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_
 ```c
 int rt_input_size ( rt_context_pointer context , size_t index )
 ```
-
-Размер входных данных по index
 
 **Результат:** Размер данных
 
@@ -6676,6 +6951,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_b5bcd6010ee364d7"></a>
 ## `rt_input_variable`
 
+Получить описание входной переменной по index. Эта function получает описание переменной, такое как datatype, положение с плавающей запятой (например, 0.5 означает fp = 1) и т. д. Примечание. Эту function можно использовать в целях отладки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6688,8 +6965,6 @@ int: atLeast16 measured >= 16
 ```c
 nn_variable_t * rt_input_variable ( rt_context_pointer context , size_t index )
 ```
-
-Получить описание входной переменной по index. Эта function получает описание переменной, такое как datatype, положение с плавающей запятой (например, 0.5 означает fp = 1) и т. д. Примечание. Эту function можно использовать в целях отладки.
 
 **Результат:** pointer на описание переменной.
 
@@ -6709,6 +6984,8 @@ ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
 <a id="method-capi_13c3614275336dfe"></a>
 ## `rt_nnabla_version`
 
+вернуть string версии nnabla
+
 ### Аргументы
 
 Без аргументов.
@@ -6718,8 +6995,6 @@ ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
 ```c
 const char * const rt_nnabla_version ( void )
 ```
-
-вернуть string версии nnabla
 
 **Нативный результат:** `const char * const`.
 
@@ -6739,6 +7014,8 @@ ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
 <a id="method-capi_bc04d706a56fdb1a"></a>
 ## `rt_nnb_revision`
 
+вернуть редакцию nnb
+
 ### Аргументы
 
 Без аргументов.
@@ -6748,8 +7025,6 @@ ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
 ```c
 const char * const rt_nnb_revision ( void )
 ```
-
-вернуть редакцию nnb
 
 **Нативный результат:** `const char * const`.
 
@@ -6769,6 +7044,8 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
 <a id="method-capi_ba13fbc7a4db6d45"></a>
 ## `rt_nnb_version`
 
+вернуть номер версии nnb
+
 ### Аргументы
 
 Без аргументов.
@@ -6778,8 +7055,6 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
 ```c
 const int rt_nnb_version ( void )
 ```
-
-вернуть номер версии nnb
 
 **Нативный результат:** `const int`.
 
@@ -6807,6 +7082,8 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_version()
 <a id="method-capi_94f0e8bd75b127bf"></a>
 ## `rt_num_of_input`
 
+Получить количество сетевых входов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6818,8 +7095,6 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_version()
 ```c
 int rt_num_of_input ( rt_context_pointer context )
 ```
-
-Получить количество сетевых входов.
 
 **Результат:** Количество входов
 
@@ -6839,6 +7114,8 @@ ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
 <a id="method-capi_26cec71d738841ee"></a>
 ## `rt_num_of_output`
 
+Получить количество сетевых выходов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6850,8 +7127,6 @@ ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
 ```c
 int rt_num_of_output ( rt_context_pointer context )
 ```
-
-Получить количество сетевых выходов.
 
 **Результат:** Количество выходов
 
@@ -6871,6 +7146,8 @@ ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
 <a id="method-capi_971e85d3d56dbe3c"></a>
 ## `rt_output_buffer`
 
+Получить output buffer в индексном примечании: эту function можно использовать в целях отладки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6883,8 +7160,6 @@ ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
 ```c
 void * rt_output_buffer ( rt_context_pointer context , size_t index )
 ```
-
-Получить output buffer в индексном примечании: эту function можно использовать в целях отладки.
 
 **Результат:** pointer
 
@@ -6904,6 +7179,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
 <a id="method-capi_a987b954dca43e9b"></a>
 ## `rt_output_dimension`
 
+Получить измерение выходных данных по index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6916,8 +7193,6 @@ ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
 ```c
 int rt_output_dimension ( rt_context_pointer context , size_t index )
 ```
-
-Получить измерение выходных данных по index
 
 **Результат:** Размер размера
 
@@ -6937,6 +7212,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
 <a id="method-capi_833c153b1de6df78"></a>
 ## `rt_output_shape`
 
+Размер формы shape_index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6950,8 +7227,6 @@ ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
 ```c
 int rt_output_shape ( rt_context_pointer context , size_t index , size_t shape_index )
 ```
-
-Размер формы shape_index.
 
 **Результат:** Размер
 
@@ -6971,6 +7246,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape
 <a id="method-capi_28f5bf46de8a0dfb"></a>
 ## `rt_output_size`
 
+Размер выходных данных по index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6983,8 +7260,6 @@ ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape
 ```c
 int rt_output_size ( rt_context_pointer context , size_t index )
 ```
-
-Размер выходных данных по index
 
 **Результат:** Размер данных
 
@@ -7004,6 +7279,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
 <a id="method-capi_ca20214b674c778e"></a>
 ## `rt_output_variable`
 
+Получить описание выходной переменной по index. Эта function получает описание переменной, такое как datatype, положение с плавающей запятой (например, 0.5 означает fp=1) и т. д. Примечание. Эту function можно использовать в целях отладки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7016,8 +7293,6 @@ ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
 ```c
 nn_variable_t * rt_output_variable ( rt_context_pointer context , size_t index )
 ```
-
-Получить описание выходной переменной по index. Эта function получает описание переменной, такое как datatype, положение с плавающей запятой (например, 0.5 означает fp=1) и т. д. Примечание. Эту function можно использовать в целях отладки.
 
 **Результат:** pointer на описание переменной.
 
@@ -7037,6 +7312,8 @@ ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
 <a id="method-capi_8553347ed4ad0f7f"></a>
 ## `rt_set_free`
 
+Пользователь устанавливает свободную функцию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7046,8 +7323,6 @@ ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
 ```c
 void rt_set_free ( void ( * user_free ) ( void * ptr ) )
 ```
-
-Пользователь устанавливает свободную функцию.
 
 **Нативный результат:** `void`.
 
@@ -7067,6 +7342,8 @@ ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
 <a id="method-capi_c43222506a7d1d2f"></a>
 ## `rt_set_malloc`
 
+пользователь установил функцию malloc.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7076,8 +7353,6 @@ ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
 ```c
 void rt_set_malloc ( void * ( * user_malloc ) ( size_t size ) )
 ```
-
-пользователь установил функцию malloc.
 
 **Нативный результат:** `void`.
 
@@ -7097,6 +7372,8 @@ ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
 <a id="method-capi_d6bb4ddce729a7a3"></a>
 ## `rt_set_variable_free`
 
+пользовательская переменная, свободная функция.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7106,8 +7383,6 @@ ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
 ```c
 void rt_set_variable_free ( void ( * user_free ) ( void * ptr ) )
 ```
-
-пользовательская переменная, свободная функция.
 
 **Нативный результат:** `void`.
 
@@ -7127,6 +7402,8 @@ ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
 <a id="method-capi_dd8fe2de86e79c30"></a>
 ## `rt_set_variable_malloc`
 
+Пользователь устанавливает переменную malloc func.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7136,8 +7413,6 @@ ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
 ```c
 void rt_set_variable_malloc ( void * ( * user_malloc ) ( size_t size ) )
 ```
-
-Пользователь устанавливает переменную malloc func.
 
 **Нативный результат:** `void`.
 

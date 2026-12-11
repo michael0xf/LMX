@@ -42,6 +42,15 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\optim_threshold_switch(input__u0 input__u1 input__minimize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  optimization threshold switch
+
+  optimization threshold switch
+
+  </details>
+
   **C implementation:** [optim.common.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Foptim.common.c&lang=en#line-41)
 
   Source: [optim.common.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/optim.common.c#L33) · [liquid.h:10103](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10103)
@@ -59,6 +68,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\optim_sort(input__v input__rank input__len input__descending)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sort values by index
+
+  </details>
 
   **C implementation:** [optim.common.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Foptim.common.c&lang=en#line-53)
 
@@ -316,6 +332,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\chromosome_copy(input__parent input__child)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy chromosome
+
+  </details>
+
   **C implementation:** [gasearch.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-176)
 
   Source: [gasearch.c:175](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L175) · [liquid.h:10287](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10287)
@@ -333,6 +356,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\chromosome_create(input__bits_per_trait input__num_traits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create chromosome with varying bits/trait
+
+  </details>
 
   **C implementation:** [gasearch.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-101)
 
@@ -352,6 +382,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\chromosome_create_basic(input__num_traits input__bits_per_trait)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create basic chromosome
+
+  </details>
+
   **C implementation:** [gasearch.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-139)
 
   Source: [gasearch.c:136](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L136) · [liquid.h:10280](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10280)
@@ -370,6 +407,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\chromosome_create_clone(input__parent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create chromosome cloning a parent
+
+  </details>
+
   **C implementation:** [gasearch.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-163)
 
   Source: [gasearch.c:162](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L162) · [liquid.h:10284](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10284)
@@ -387,6 +431,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\chromosome_crossover(input__p1 input__p2 input__c input__threshold)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  crossover parent chromosomes and store in child
+  _q          :   child chromosome
+
+  </details>
 
   **C implementation:** [gasearch.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-302)
 
@@ -508,6 +560,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\chromosome_mutate(input__c input__index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mutate bit at _index
+
+  </details>
+
   **C implementation:** [gasearch.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-271)
 
   Source: [gasearch.c:270](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L270) · [liquid.h:10313](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10313)
@@ -616,6 +675,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\gasearch_create(input__u input__userdata input__parent input__minmax)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a simple gasearch object; parameters are specified internally
+  _utility            :   chromosome fitness utility function
+
+  </details>
+
   **C implementation:** [gasearch.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-390)
 
   Source: [gasearch.c:385](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L385) · [liquid.h:10339](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10339)
@@ -633,6 +700,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\gasearch_create_advanced(input__utility input__userdata input__parent input__minmax input__population_size input__mutation_rate)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a gasearch object, specifying search parameters
+
+  </details>
 
   **C implementation:** [gasearch.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-405)
 
@@ -652,6 +726,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\gasearch_destroy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy a gasearch object
+
+  </details>
+
   **C implementation:** [gasearch.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-472)
 
   Source: [gasearch.c:471](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L471) · [liquid.h:10364](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10364)
@@ -669,6 +750,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\gasearch_evolve(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  iterate over one evolution of the search algorithm
+
+  </details>
 
   **C implementation:** [gasearch.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-575)
 
@@ -688,6 +776,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\gasearch_getopt(input__q input__c input__utility_opt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get optimal chromosome
+  _g              :   ga search object
+
+  </details>
+
   **C implementation:** [gasearch.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-614)
 
   Source: [gasearch.c:610](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L610) · [liquid.h:10393](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10393)
@@ -705,6 +801,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\gasearch_print(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print search parameter internals
+
+  </details>
 
   **C implementation:** [gasearch.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-488)
 
@@ -724,6 +827,15 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_utility)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Execute the search
+  _g              :   ga search object
+  _tarutility :   target utility
+
+  </details>
+
   **C implementation:** [gasearch.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-558)
 
   Source: [gasearch.c:554](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L554) · [liquid.h:10382](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10382)
@@ -742,6 +854,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\gasearch_set_mutation_rate(input__q input__mutation_rate)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set mutation rate
+
+  </details>
+
   **C implementation:** [gasearch.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-544)
 
   Source: [gasearch.c:543](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gasearch.c#L543) · [liquid.h:10370](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10370)
@@ -759,6 +878,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\gasearch_set_population_size(input__q input__population_size input__selection_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set population/selection size
+
+  </details>
 
   **C implementation:** [gasearch.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=en#line-504)
 
@@ -788,6 +914,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_create(input__userdata input__v input__num_parameters input__utility input__direction)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create a gradient search object
+  _u                 :   utility function pointer
+
+  </details>
 
   **C implementation:** [gradsearch.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=en#line-98)
 
@@ -825,6 +959,14 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\gradsearch_execute(input__q input__max_iterations input__target_utility)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  batch execution of gradient search : run many steps and stop
+  when criteria are met
+
+  </details>
+
   **C implementation:** [gradsearch.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=en#line-218)
 
   Source: [gradsearch.c:216](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/gradsearch.c#L216) · [liquid.h:10198](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10198)
@@ -842,6 +984,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\gradsearch_print(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print status
+
+  </details>
 
   **C implementation:** [gradsearch.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=en#line-136)
 
@@ -878,6 +1027,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\qnsearch_create(input__userdata input__v input__num_parameters input__u input__direction)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create quasi-newton method search object
+
+  </details>
 
   **C implementation:** [qnsearch.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=en#line-69)
 
@@ -1007,6 +1163,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   audio\dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  n-dimensional multimodal utility function (minimum at _v = {0,0,0...}
+
+  </details>
+
   **C implementation:** [utilities.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Futilities.c&lang=en#line-81)
 
   Source: [utilities.c:77](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/utilities.c#L77) · [liquid.h:10154](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10154)
@@ -1024,6 +1187,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```lm2
   audio\dsp\liquid_dsp\liquid_rosenbrock(input__userdata input__v input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  n-dimensional Rosenbrock utility function, minimum at _v = {1,1,1...}
+
+  </details>
 
   **C implementation:** [utilities.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Futilities.c&lang=en#line-32)
 
@@ -1054,6 +1224,13 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  n-dimensional spiral utility function (minimum at _v = {0,0,0...}
+
+  </details>
 
   **C implementation:** [utilities.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Futilities.c&lang=en#line-108)
 

@@ -720,6 +720,96 @@ def example_note(example, translate, language, conditions):
     return translate(note)
 
 
+def reader_source_prose(value):
+    """Restore paragraphs in upstream comments without changing their claims.
+
+    SQLite's doubled comment stars survived the original census. Its summary
+    consequently contains the whole comment on one line, including metadata
+    for SQLite's own documentation generator. Keep the source record intact;
+    remove that presentation markup only in the reader projection.
+    """
+    preserved_code = []
+    if "CAPI3REF:" in value:
+        def preserve(match):
+            preserved_code.append(match[0])
+            return "\ue000" + str(len(preserved_code) - 1) + "\ue001"
+        value = re.sub(r"<pre\b[^>]*>.*?</pre>|```.*?```|`[^`\n]*`", preserve, value, flags=re.I | re.S)
+        value = re.sub(r"\b(?:CONSTRUCTOR|DESTRUCTOR|METHOD):\s*[A-Za-z_]\w*", "\n\n", value)
+        value = re.sub(r"\bKEYWORDS:\s*(?:\{[^}]*\}\s*)+", "\n\n", value)
+        value = re.sub(r"^\s*\*+\s*", "", value)
+        value = re.sub(r"\s+\*\s+\*(?:\s+\*)*\s*", "\n\n", value)
+        value = re.sub(r"\s+\*\s+", " ", value)
+        value = re.sub(r"\s+\*$", "", value)
+        value = value.replace("CAPI3REF: ", "")
+        value = value.replace("^(", "").replace(")^", "")
+        value = re.sub(r"(?<!\S)\^(?=[A-Za-z\[<*])", "", value)
+        value = re.sub(r"\[\[[^\]]+\]\]", "", value)
+        value = re.sub(r"</?(?:dl|ol|ul)[^>]*>", "\n\n", value, flags=re.I)
+        value = re.sub(r"<dt[^>]*>", "\n\n#### ", value, flags=re.I)
+        value = re.sub(r"</dt>", "\n\n", value, flags=re.I)
+        value = re.sub(r"</?dd[^>]*>", "\n\n", value, flags=re.I)
+        value = re.sub(r"<li[^>]*>", "\n- ", value, flags=re.I)
+        value = re.sub(r"</li>", "\n", value, flags=re.I)
+        value = re.sub(r"<h[1-6][^>]*>(.*?)</h[1-6]>", r"\n\n#### \1\n\n", value, flags=re.I)
+        value = re.sub(r"\[(\w[^\]|]*)\|([^\]]+)\]",
+                       lambda match: match[2].strip() + " (`" + match[1].strip() + "`)", value)
+        # SQLite's unqualified bracket references are not Markdown links.
+        value = re.sub(r"(?<![A-Za-z0-9_`])\[([A-Za-z_][^]\n]+)\]", lambda match: (
+            "`" + match[1] + "`" if re.fullmatch(r"(?:sqlite3_\w+|SQLITE_\w+)(?:\(\))?", match[1])
+            else match[1]), value)
+    # These labels begin a new subject even when an upstream comment did not
+    # include a blank line. Existing Markdown lists, tables and code survive.
+    value = re.sub(r"(?<!\n)\s+(?=(?:Note|Warning|See also|Returns?|Примечание|Внимание):)",
+                   "\n\n", value)
+    paragraphs = []
+    for paragraph in re.split(r"\n\s*\n", value.strip()):
+        if len(paragraph) <= 700 or re.search(r"(?m)^\s*(?:[-*] |\d+\. |```|\||<|#)", paragraph):
+            paragraphs.append(paragraph)
+            continue
+        # A long borrowed description may have no source paragraph markers.
+        # Preserve complete sentences and keep each small group readable.
+        sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZА-ЯЁ])", paragraph)
+        group = []
+        for sentence in sentences:
+            if group and (len(group) == 3 or len(" ".join(group + [sentence])) > 600):
+                paragraphs.append(" ".join(group))
+                group = []
+            group.append(sentence)
+        if group:
+            paragraphs.append(" ".join(group))
+    result = "\n\n".join(part.strip() for part in paragraphs if part.strip())
+    result = "\n".join(line.rstrip() for line in result.splitlines())
+    for number, code in enumerate(preserved_code):
+        result = result.replace("\ue000" + str(number) + "\ue001", code)
+    return result
+
+
+def reader_description(record, translate):
+    """Return the purpose first and keep source qualifications together."""
+    summary = reader_source_prose(translate(record["summary"])) if record["summary"] else ""
+    detail = []
+    if summary:
+        parts = summary.split("\n\n")
+        if len(parts) > 1 or len(summary) > 600:
+            first = parts[0]
+            if len(first) > 600:
+                sentences = re.split(r"(?<=[.!?])\s+(?=[A-ZА-ЯЁ])", first)
+                first = sentences[0]
+            detail.append(summary)
+            summary = first
+    for key in ("details", "notes"):
+        if record.get(key):
+            detail.append(reader_source_prose(translate(record[key])))
+    if "CAPI3REF:" in record["summary"]:
+        # Keep the library's original specification available. The existing
+        # translated title supplies the short purpose; a machine translation
+        # of the long C comment would obscure its technical qualifications.
+        detail = [reader_source_prose(record["summary"])]
+        detail.extend(reader_source_prose(record[key]).removeprefix("* ")
+                      for key in ("details", "notes") if record.get(key))
+    return summary, "\n\n".join(detail)
+
+
 def render_markdown(record, language="en", compact=False, translations=None, conditions=None,
                     group_example=None):
     """Render source facts; compact output follows an existing Arguments block."""
@@ -727,12 +817,15 @@ def render_markdown(record, language="en", compact=False, translations=None, con
     translate = (translations if translations is not None else load_translations()) if ru else lambda value: value
     lines = []
     typed = record.get("typed_adapter")
+    summary, source_detail = reader_description(record, translate)
     if not compact:
         anchors = dict.fromkeys([record["help_anchor"], *record.get("legacy_help_anchors", [])])
         lines += ['<a id="' + anchor + '"></a>' for anchor in anchors]
         lines += ["## `" + record["symbol"] + "`", ""]
         if typed:
             lines += [typed["ru" if ru else "en"], ""]
+        if summary:
+            lines += [summary, ""]
         lines += ["### " + ("Аргументы" if ru else "Arguments"), ""]
         if record["arguments"]:
             lines += ["| " + ("Имя | Тип LMX | Назначение" if ru else "Name | LMX type | Meaning") + " |", "|---|---|---|"]
@@ -764,20 +857,16 @@ def render_markdown(record, language="en", compact=False, translations=None, con
             lines += ["```c", record["signature"], "```", ""]
     elif typed:
         lines += [typed["ru" if ru else "en"], ""]
+    if compact and summary:
+        lines += [summary, ""]
     if record.get("native_build_requirements"):
         lines += ["**Условия сборки**" if ru else "**Build requirements**", ""]
         lines += ["- " + translate(requirement) for requirement in record["native_build_requirements"]]
         lines.append("")
-    if record["summary"]:
-        lines += [translate(record["summary"]), ""]
-    if record["details"] and not compact:
-        lines += [translate(record["details"]), ""]
     if record["returns"]:
-        lines += [("**Результат:** " if ru else "**Result:** ") + translate(record["returns"]), ""]
+        lines += [("**Результат:** " if ru else "**Result:** ") + reader_source_prose(translate(record["returns"])), ""]
     elif not compact and not typed:
         lines += [("**Нативный результат:** `" if ru else "**Native result:** `") + record["return_type"] + "`.", ""]
-    if record.get("notes") and not compact:
-        lines += [translate(record["notes"]), ""]
     if not record["available"]:
         title = "Форма вызова" if ru else "Call form"
         lines += ["**" + title + " " + adapter_method_link(record, compact) + ":** " + "; ".join(translate(value) for value in record["limitations"]), ""]
@@ -799,6 +888,10 @@ def render_markdown(record, language="en", compact=False, translations=None, con
         lines.append('<a id="worked-' + record["id"] + '"></a>')
         title = ("Пример на LMX" if ru else "LMX example") + " · `" + record["symbol"] + "`"
         lines += ["**" + title + "**", "", *worked_fragment(group_example, language)]
+    if source_detail:
+        title = ("Исходная документация SQLite (англ.)" if ru and "CAPI3REF:" in record["summary"] else
+                 "Подробности из документации библиотеки" if ru else "Details from the library documentation")
+        lines += ["<details>", "<summary>" + title + "</summary>", "", source_detail, "", "</details>", ""]
     from implementation_help import render_links, source_viewer_url
     if typed:
         document = "html/operators/method.md" if compact else "docs/core_catalog/" + record["help_file"]

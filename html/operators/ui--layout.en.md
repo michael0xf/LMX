@@ -189,6 +189,15 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22385)
 
   Source: [nuklear.h:2490](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2490) · [nuklear.h:2503](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2503)
@@ -245,6 +254,15 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_layout_row(struct nk_context*, enum nk_layout_format, float height, int cols, const float *ratio);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22477)
 
   Source: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2578) · [nuklear.h:2591](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2591)
@@ -282,6 +300,15 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_layout_row_begin(struct nk_context *ctx, enum nk_layout_format fmt, float row_height, int cols);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22405)
 
@@ -321,6 +348,15 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_layout_row_dynamic(struct nk_context *ctx, float height, int cols);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22395)
 
   Source: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2505) · [nuklear.h:2519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2519)
@@ -358,6 +394,15 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_row_end(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_layout_row_end(struct nk_context*);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22457)
 
@@ -397,6 +442,15 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_row_push(input_arg1 input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_layout_row_push(struct nk_context*, float value);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22431)
 
   Source: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2553) · [nuklear.h:2564](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2564)
@@ -434,6 +488,15 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_layout_row_static(struct nk_context *ctx, float height, int item_width, int cols);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22400)
 
@@ -473,6 +536,14 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22516)
 
   Source: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2593) · [nuklear.h:2605](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2605)
@@ -510,6 +581,14 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_row_template_end(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22603)
 
@@ -549,6 +628,14 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22543)
 
   Source: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2607) · [nuklear.h:2619](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2619)
@@ -586,6 +673,14 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22583)
 
@@ -625,6 +720,14 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22563)
 
   Source: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2621) · [nuklear.h:2633](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2633)
@@ -642,6 +745,18 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The passed height needs to include both your preferred row height
+  as well as padding. No internal padding is added.
+
+  ```c
+  void nk_layout_set_min_row_height(struct nk_context*, float height);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22258)
 
@@ -680,6 +795,14 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22654)
 
@@ -721,6 +844,14 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_space_bounds(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22714)
 
   Source: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2705) · [nuklear.h:2718](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2718)
@@ -758,6 +889,14 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_space_end(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22679)
 
@@ -797,6 +936,14 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22698)
 
   Source: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690)
@@ -816,6 +963,14 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22768)
 
@@ -857,6 +1012,14 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:22752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22752)
 
   Source: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2720) · [nuklear.h:2734](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2734)
@@ -876,6 +1039,15 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_layout_widget_bounds(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  struct nk_rect nk_layout_widget_bounds(struct nk_context*);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:22733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22733)
 
@@ -910,6 +1082,14 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_spacer(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:23012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23012)
 
@@ -1057,6 +1237,20 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_window_get_bounds(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+  ```c
+  struct nk_rect nk_window_get_bounds(const struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21092)
 
   Source: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1618) · [nuklear.h:1635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1635)
@@ -1079,6 +1273,20 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_window_get_content_region_size(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+
+  ```c
+  struct nk_vec2 nk_window_get_content_region_size(struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21159)
 
@@ -1122,6 +1330,22 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_window_get_panel(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+
+  warning: Do not keep the returned panel pointer around, it is only valid until `nk_end`.
+
+  ```c
+  struct nk_panel* nk_window_get_panel(struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21177)
 
   Source: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1712) · [nuklear.h:1731](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1731)
@@ -1143,6 +1367,20 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_window_get_position(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+  ```c
+  struct nk_vec2 nk_window_get_position(const struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21100)
 
@@ -1181,6 +1419,20 @@ Layout rules distribute available space among subsequent widgets.
 
   Calling `run` yields a `struct_nk_vec2` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+  ```c
+  struct nk_vec2 nk_window_get_size(const struct nk_context *ctx);
+  ```
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21108)
 
   Source: [nuklear.h:1656](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1656) · [nuklear.h:1673](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1673)
@@ -1198,6 +1450,14 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21339)
 
@@ -1217,6 +1477,14 @@ Layout rules distribute available space among subsequent widgets.
   ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21350)
 
   Source: [nuklear.h:2006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2006) · [nuklear.h:2020](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2020)
@@ -1234,6 +1502,14 @@ Layout rules distribute available space among subsequent widgets.
   ```lm2
   ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21359)
 
@@ -1313,6 +1589,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter    | Description
+  -------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:23545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23545)
 
   Source: [nuklear.h:2985](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2985) · [nuklear.h:2999](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2999)
@@ -1333,6 +1617,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:23490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23490)
 
   Source: [nuklear.h:2953](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2953) · [nuklear.h:2970](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2970)
@@ -1350,6 +1642,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   ```lm2
   ui\nuklear\nk_group_scrolled_end(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:23428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23428)
 
@@ -1371,6 +1671,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:23379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23379)
 
   Source: [nuklear.h:2933](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2933) · [nuklear.h:2951](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2951)
@@ -1388,6 +1696,14 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   ```lm2
   ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter    | Description
+  -------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:23585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23585)
 
@@ -1419,6 +1735,18 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   ```
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Is generally a scroll value. So does not have to come from mouse and could
+  also originate from balls, tracks, linear guide rails, or other programs.
+
+  ```c
+  void nk_input_scroll(struct nk_context *ctx, struct nk_vec2 val);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:18379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18379)
 
@@ -1470,6 +1798,20 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+
+  ```c
+  void nk_window_get_scroll(struct nk_context *ctx, nk_uint *offset_x, nk_uint *offset_y);
+  ```
+
+  Parameter    | Description
+  -------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:21185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21185)
 
   Source: [nuklear.h:1835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1835) · [nuklear.h:1851](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1851)
@@ -1487,6 +1829,20 @@ Clipping bounds and scroll offsets determine the visible part of the content.
   ```lm2
   ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+
+  ```c
+  void nk_window_set_scroll(struct nk_context *ctx, nk_uint offset_x, nk_uint offset_y);
+  ```
+
+  Parameter    | Description
+  -------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:21368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21368)
 

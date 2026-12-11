@@ -65,6 +65,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function may be called even if the RPC message is in an iovecs state.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1675)
 
   Source: [mcd-rpc.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L156) · [mcd-rpc.h:160](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L160)
@@ -119,6 +126,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_message_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the length of the field as part of msgHeader.messageLength.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1683)
 
   Source: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L162) · [mcd-rpc.h:166](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L166)
@@ -136,6 +150,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: the msgHeader.opCode field may be set more than once.
+
+  Returns the length of the field as part of msgHeader.messageLength.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1707)
 
@@ -155,6 +178,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the length of the field as part of msgHeader.messageLength.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1691)
 
   Source: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L168) · [mcd-rpc.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L172)
@@ -172,6 +202,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_response_to)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the length of the field as part of msgHeader.messageLength.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1699)
 
@@ -209,6 +246,18 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  valid input data. Useful for diagnosing failures.
+
+  Note: the fields of the RPC message object are automatically converted from
+  little endian to native endian.
+
+  Returns the new RPC message object on success. Returns `NULL` on failure.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-808)
 
   Source: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L84) · [mcd-rpc.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L96)
@@ -226,6 +275,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_data input_length input_data_end)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `true` on success. Returns `false` on failure.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-831)
 
@@ -299,6 +355,24 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unless otherwise specified, it is undefined behavior to access any RPC
+  message field when the object is in an iovecs state. Use
+  `mcd_rpc_message_reset` to return the object to an initialized state before
+  further reuse.
+
+  The data layout of the iovec structures is consistent with the definition of
+  `mongoc_iovec_t` as defined in `<mongoc/mongoc-iovec.h>`.
+
+  length: if not `NULL`, `*length` is set to the number of iovec structures in
+  the array.
+
+  Returns the array of iovec structures on success. Returns `NULL` on failure.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1449)
 
   Source: [mcd-rpc.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L106) · [mcd-rpc.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L124)
@@ -325,6 +399,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1744)
 
   Source: [mcd-rpc.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L209) · [mcd-rpc.h:213](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L213)
@@ -342,6 +423,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1752)
 
@@ -361,6 +449,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1736)
 
   Source: [mcd-rpc.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L203) · [mcd-rpc.h:207](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L207)
@@ -378,6 +473,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+  This function may be called even if the RPC message is in an iovecs state.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1719)
 
@@ -397,6 +501,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1728)
 
   Source: [mcd-rpc.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L197) · [mcd-rpc.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L201)
@@ -414,6 +525,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rpc input_compressed_message input_compressed_message_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1787)
 
@@ -433,6 +551,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc input_compressor_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1778)
 
   Source: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L233) · [mcd-rpc.h:237](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L237)
@@ -450,6 +575,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc input_original_opcode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1760)
 
@@ -469,6 +601,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc input_uncompressed_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1769)
 
   Source: [mcd-rpc.h:227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L227) · [mcd-rpc.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L231)
@@ -486,6 +625,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2420)
 
@@ -505,6 +651,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2428)
 
   Source: [mcd-rpc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L691) · [mcd-rpc.h:695](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L695)
@@ -522,6 +675,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2451)
 
@@ -541,6 +701,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_selector)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2460)
 
   Source: [mcd-rpc.h:709](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L709) · [mcd-rpc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L713)
@@ -558,6 +725,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2362)
 
@@ -577,6 +751,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc input_number_to_return)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2393)
 
   Source: [mcd-rpc.h:666](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L666) · [mcd-rpc.h:670](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L670)
@@ -594,6 +775,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2191)
 
@@ -613,6 +801,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: the length is the number of bytes, NOT the number of documents.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2199)
 
   Source: [mcd-rpc.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L536) · [mcd-rpc.h:542](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L542)
@@ -630,6 +827,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2175)
 
@@ -649,6 +853,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_documents input_documents_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `documents_len` MUST equal the length in bytes of the documents array.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2231)
 
   Source: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L556) · [mcd-rpc.h:562](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L562)
@@ -666,6 +879,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2207)
 
@@ -685,6 +905,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `NULL` if the field is not set.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1972)
 
   Source: [mcd-rpc.h:369](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L369) · [mcd-rpc.h:375](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L375)
@@ -702,6 +931,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1956)
 
@@ -733,6 +969,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1964)
 
   Source: [mcd-rpc.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L363) · [mcd-rpc.h:367](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L367)
@@ -750,6 +993,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+  The section kind at the given index MUST equal 0.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1845)
 
@@ -769,6 +1021,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rpc input_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+  The section kind at the given index MUST equal 1.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1857)
 
   Source: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L283) · [mcd-rpc.h:290](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L290)
@@ -786,6 +1047,17 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(input_rpc input_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: the length is the number of bytes, NOT the number of documents.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+  The section kind at the given index MUST equal 1.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1869)
 
@@ -805,6 +1077,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+  The section kind at the given index MUST equal 1.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1833)
 
   Source: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L265) · [mcd-rpc.h:272](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L272)
@@ -822,6 +1103,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1801)
 
@@ -841,6 +1130,17 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the section kind is 0, returns the length of the single BSON object.
+  If the section kind is 1, returns the total length of the section.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1810)
 
   Source: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L255) · [mcd-rpc.h:263](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L263)
@@ -858,6 +1158,18 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: the section length of an OP_MSG body section is equal to the length
+  of the single BSON object, thus does not require a separate setter.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+  The section kind at the given index MUST equal 0.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1919)
 
@@ -877,6 +1189,18 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `document_sequence_length` MUST equal the length in bytes of the document
+  sequence.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+  The section kind at the given index MUST equal 1.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1935)
 
   Source: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L341) · [mcd-rpc.h:351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L351)
@@ -894,6 +1218,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input_index input_identifier)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+  The section kind at the given index MUST equal 1.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1902)
 
@@ -913,6 +1246,14 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index input_kind)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1881)
 
   Source: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L303) · [mcd-rpc.h:308](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L308)
@@ -930,6 +1271,18 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: the section length of an OP_MSG body section is equal to the length
+  of the single BSON object, thus does not require a separate setter.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+  The given index MUST be a valid index into the OP_MSG sections array.
+  The section kind at the given index MUST equal 1.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1891)
 
@@ -949,6 +1302,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1999)
 
   Source: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L389) · [mcd-rpc.h:393](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L393)
@@ -966,6 +1326,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:1980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1980)
 
@@ -985,6 +1352,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_section_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1989)
 
   Source: [mcd-rpc.h:383](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L383) · [mcd-rpc.h:387](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L387)
@@ -1002,6 +1376,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `NULL` if the OP_REPLY numberReturned field equals 0.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2042)
 
@@ -1021,6 +1404,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: the length is the number of bytes, NOT the number of documents.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2050)
 
   Source: [mcd-rpc.h:428](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L428) · [mcd-rpc.h:434](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L434)
@@ -1038,6 +1430,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2034)
 
@@ -1057,6 +1456,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2010)
 
   Source: [mcd-rpc.h:396](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L396) · [mcd-rpc.h:400](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L400)
@@ -1074,6 +1480,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2026)
 
@@ -1093,6 +1506,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_documents input_documents_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `documents_len` MUST equal the length in bytes of the documents array.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2090)
 
   Source: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L460) · [mcd-rpc.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L466)
@@ -1110,6 +1532,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_number_returned)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2082)
 
@@ -1129,6 +1558,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_response_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2058)
 
   Source: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L436) · [mcd-rpc.h:440](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L440)
@@ -1146,6 +1582,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_starting_from)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2074)
 
@@ -1165,6 +1608,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2111)
 
   Source: [mcd-rpc.h:475](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L475) · [mcd-rpc.h:479](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L479)
@@ -1182,6 +1632,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2119)
 
@@ -1201,6 +1658,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2127)
 
   Source: [mcd-rpc.h:487](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L487) · [mcd-rpc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L491)
@@ -1218,6 +1682,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2150)
 
@@ -1237,6 +1708,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_selector)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2158)
 
   Source: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L505) · [mcd-rpc.h:509](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L509)
@@ -1254,6 +1732,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2166)
 
@@ -1656,6 +2141,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   **Call form `mongoc_handshake_data_append`:** the extracted source declaration is unresolved
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All arguments are optional.
+
+  </details>
+
   **C implementation:** [mongoc-handshake.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-handshake.c&lang=en#line-892)
 
   Source: [mongoc-handshake.c:882](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.c#L882) · [mongoc-handshake.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.h#L32)
@@ -1976,6 +2468,13 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host input_timeout_msec input_events input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Performs TLS handshake dance
+
+  </details>
+
   **C implementation:** [mongoc-stream-tls.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=en#line-61)
 
   Source: [mongoc-stream-tls.c:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L55) · [mongoc-stream-tls.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L34)
@@ -2010,6 +2509,15 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream input_host input_opt input_client)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Side effect: May set opt->allow_invalid_hostname to true.
+
+  Returns a new stream on success. Returns `NULL` on failure.
+
+  </details>
+
   **C implementation:** [mongoc-stream-tls.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=en#line-141)
 
   Source: [mongoc-stream-tls.c:130](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L130) · [mongoc-stream-tls.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L41)
@@ -2030,6 +2538,19 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
   --------------------------------------------------------------------------
 
   **Call form `mongoc_stream_tls_openssl_new`:** the extracted source declaration is unresolved
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_stream_tls_openssl_new --
+
+  Creates a new mongoc_stream_tls_openssl_t to communicate with a remote
+  server using a TLS stream.
+
+  @base_stream should be a stream that will become owned by the
+  resulting tls stream. It will be used for raw I/O.
+
+  </details>
 
   **C implementation:** [mongoc-stream-tls-openssl.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls-openssl.c&lang=en#line-832)
 

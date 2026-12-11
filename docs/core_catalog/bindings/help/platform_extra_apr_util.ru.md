@@ -46,6 +46,8 @@ Base64Capacity:
 <a id="method-capi_a9549b41b334e9a4"></a>
 ## `apr_base64_decode`
 
+Декодировать string в обычный текст
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -58,8 +60,6 @@ Base64Capacity:
 ```c
 APU_DECLARE ( int ) apr_base64_decode ( char * plain_dst , const char * coded_src )
 ```
-
-Декодировать string в обычный текст
 
 **Результат:** длина простой текстовой string
 
@@ -79,6 +79,8 @@ document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
 <a id="method-capi_998d539a33ca6761"></a>
 ## `apr_base64_decode_binary`
 
+Декодируйте string EBCDIC в обычный текст.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -91,8 +93,6 @@ document\binary\apr_util\base64_decode(input_plain_dst input_coded_src)
 ```c
 APU_DECLARE ( int ) apr_base64_decode_binary ( unsigned char * plain_dst , const char * coded_src )
 ```
-
-Декодируйте string EBCDIC в обычный текст.
 
 **Результат:** длина простой текстовой string
 
@@ -112,6 +112,8 @@ document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
 <a id="method-capi_00006c3595fd9839"></a>
 ## `apr_base64_decode_len`
 
+Определите максимальную длину buffer, необходимую для декодирования простой текстовой string с учетом закодированной string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -123,8 +125,6 @@ document\binary\apr_util\base64_decode_binary(input_plain_dst input_coded_src)
 ```c
 APU_DECLARE ( int ) apr_base64_decode_len ( const char * coded_src )
 ```
-
-Определите максимальную длину buffer, необходимую для декодирования простой текстовой string с учетом закодированной string.
 
 **Результат:** максимальная требуемая длина buffer для простой текстовой string
 
@@ -144,6 +144,8 @@ document\binary\apr_util\base64_decode_len(input_coded_src)
 <a id="method-capi_becddb92e2c387dc"></a>
 ## `apr_base64_encode`
 
+Закодируйте текстовую string, используя кодировку base64.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -157,8 +159,6 @@ document\binary\apr_util\base64_decode_len(input_coded_src)
 ```c
 APU_DECLARE ( int ) apr_base64_encode ( char * coded_dst , const char * plain_src , int len_plain_src )
 ```
-
-Закодируйте текстовую string, используя кодировку base64.
 
 **Результат:** длина закодированной string
 
@@ -178,6 +178,8 @@ document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len
 <a id="method-capi_fbd6edc84e2fb2f8"></a>
 ## `apr_base64_encode_binary`
 
+Закодируйте string EBCDIC, используя кодировку base64.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -191,8 +193,6 @@ document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len
 ```c
 APU_DECLARE ( int ) apr_base64_encode_binary ( char * coded_dst , const unsigned char * plain_src , int len_plain_src )
 ```
-
-Закодируйте string EBCDIC, используя кодировку base64.
 
 **Результат:** длина закодированной string
 
@@ -212,6 +212,8 @@ document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src in
 <a id="method-capi_4995926417c4fdcd"></a>
 ## `apr_base64_encode_len`
 
+Учитывая длину незакодированной string, получите длину закодированной string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -223,8 +225,6 @@ document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src in
 ```c
 APU_DECLARE ( int ) apr_base64_encode_len ( int len )
 ```
-
-Учитывая длину незакодированной string, получите длину закодированной string.
 
 **Результат:** длина string после ее кодирования, включая завершающий \0
 
@@ -244,6 +244,8 @@ document\binary\apr_util\base64_encode_len(input_len)
 <a id="method-capi_5046a88d088390b0"></a>
 ## `apr_bcrypt_encode`
 
+Зашифруйте пароль с помощью алгоритма bcrypt
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -260,8 +262,6 @@ document\binary\apr_util\base64_encode_len(input_len)
 ```c
 APU_DECLARE ( apr_status_t ) apr_bcrypt_encode ( const char * pw , unsigned int count , const unsigned char * salt , apr_size_t salt_len , char * out , apr_size_t out_len )
 ```
-
-Зашифруйте пароль с помощью алгоритма bcrypt
 
 **Нативный результат:** `apr_status_t`.
 
@@ -281,6 +281,8 @@ hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input
 <a id="method-capi_189a4962e07b8dbe"></a>
 ## `apr_brigade_cleanup`
 
+опустошить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады. Это похоже на apr_brigade_destroy(), за исключением того, что он не отменяет регистрацию function очистки пула бригады. Обычно вам следует использовать apr_brigade_destroy(). Эта function может быть полезна в ситуациях, когда у вас есть одна бригада, которую вы хотите использовать повторно много раз, уничтожая все сегменты в бригаде и добавляя в нее новые сегменты позже.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -292,8 +294,6 @@ hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_cleanup ( void * data )
 ```
-
-опустошить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады. Это похоже на apr_brigade_destroy(), за исключением того, что он не отменяет регистрацию function очистки пула бригады. Обычно вам следует использовать apr_brigade_destroy(). Эта function может быть полезна в ситуациях, когда у вас есть одна бригада, которую вы хотите использовать повторно много раз, уничтожая все сегменты в бригаде и добавляя в нее новые сегменты позже.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -313,6 +313,8 @@ seq\apr_util\brigade_cleanup(input_data)
 <a id="method-capi_0617cc82c392d856"></a>
 ## `apr_brigade_create`
 
+Создайте новую бригаду ведер. Ковшовая бригада изначально пуста.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -325,8 +327,6 @@ seq\apr_util\brigade_cleanup(input_data)
 ```c
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_create ( apr_pool_t * p , apr_bucket_alloc_t * list )
 ```
-
-Создайте новую бригаду ведер. Ковшовая бригада изначально пуста.
 
 **Результат:** Бригада пустых ведер
 
@@ -346,6 +346,8 @@ seq\apr_util\brigade_create(input_p input_list)
 <a id="method-capi_447e3fcca0986361"></a>
 ## `apr_brigade_destroy`
 
+уничтожить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -357,8 +359,6 @@ seq\apr_util\brigade_create(input_p input_list)
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_destroy ( apr_bucket_brigade * b )
 ```
-
-уничтожить целую бригаду ведер. Это включает в себя уничтожение всех сегментов в списке задач бригады.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -378,6 +378,8 @@ seq\apr_util\brigade_destroy(input_b)
 <a id="method-capi_2e491dc485252c07"></a>
 ## `apr_brigade_flatten`
 
+Возьмите бригаду ведра и сохраните данные в плоском char*.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -391,8 +393,6 @@ seq\apr_util\brigade_destroy(input_b)
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_flatten ( apr_bucket_brigade * bb , char * c , apr_size_t * len )
 ```
-
-Возьмите бригаду ведра и сохраните данные в плоском char*.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -412,6 +412,8 @@ seq\apr_util\brigade_flatten(input_bb input_c input_len)
 <a id="method-capi_1bc42ae65b22cf34"></a>
 ## `apr_brigade_insert_file`
 
+Служебная function для вставки файла (или сегмента файла) в конец бригады. Файл разбивается на несколько сегментов, если он превышает максимальный размер, который может быть представлен одним блоком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -427,8 +429,6 @@ seq\apr_util\brigade_flatten(input_bb input_c input_len)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_brigade_insert_file ( apr_bucket_brigade * bb , apr_file_t * f , apr_off_t start , apr_off_t len , apr_pool_t * p )
 ```
-
-Служебная function для вставки файла (или сегмента файла) в конец бригады. Файл разбивается на несколько сегментов, если он превышает максимальный размер, который может быть представлен одним блоком.
 
 **Результат:** последнее ведро вставлено
 
@@ -448,6 +448,8 @@ seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
 <a id="method-capi_94d289b68256a79d"></a>
 ## `apr_brigade_length`
 
+Возвращает общую длину бригады.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -461,8 +463,6 @@ seq\apr_util\brigade_insert_file(input_bb input_f input_start input_len input_p)
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_length ( apr_bucket_brigade * bb , int read_all , apr_off_t * length )
 ```
-
-Возвращает общую длину бригады.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -494,6 +494,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_eef131b778bbf9bd"></a>
 ## `apr_brigade_partition`
 
+Разделить бригаду сегментов по заданному offset (в byte от начала бригады). Это полезно, когда фильтр хочет использовать известные диапазоны byte из бригады; диапазоны могут даже перекрываться. если возвращается APR_INCOMPLETE, `after_point` будет установлен в качестве часового бригады.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -507,8 +509,6 @@ int: matched observed = expectedStatus
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_partition ( apr_bucket_brigade * b , apr_off_t point , apr_bucket * * after_point )
 ```
-
-Разделить бригаду сегментов по заданному offset (в byte от начала бригады). Это полезно, когда фильтр хочет использовать известные диапазоны byte из бригады; диапазоны могут даже перекрываться. если возвращается APR_INCOMPLETE, `after_point` будет установлен в качестве часового бригады.
 
 **Результат:** APR_SUCCESS при успехе, APR_INCOMPLETE, если содержимое бригады было короче `point`, или error code.
 
@@ -528,6 +528,8 @@ seq\apr_util\brigade_partition(input_b input_point input_after_point)
 <a id="method-capi_4017f4a198db6b8e"></a>
 ## `apr_brigade_pflatten`
 
+Создает выделенную пулом string, представляющую бригаду с плоским сегментом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -542,8 +544,6 @@ seq\apr_util\brigade_partition(input_b input_point input_after_point)
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_pflatten ( apr_bucket_brigade * bb , char * * c , apr_size_t * len , apr_pool_t * pool )
 ```
-
-Создает выделенную пулом string, представляющую бригаду с плоским сегментом.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -563,6 +563,8 @@ seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
 <a id="method-capi_14bed5b213762021"></a>
 ## `apr_brigade_printf`
 
+Вычислите printf и поместите полученную string в конец бригады сегментов. ... argument для заполнения format
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -581,8 +583,6 @@ seq\apr_util\brigade_pflatten(input_bb input_c input_len input_pool)
 APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * fmt , ... ) __attribute__ ( ( format ( printf , 4 , 5 ) ) )
 ```
 
-Вычислите printf и поместите полученную string в конец бригады сегментов. ... argument для заполнения format
-
 **Результат:** APR_SUCCESS или error code
 
 **Форма вызова `apr_brigade_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -596,6 +596,8 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b 
 
 <a id="method-capi_16d79b2ed9bfbb43"></a>
 ## `apr_brigade_putc`
+
+Эта function записывает символ в бригаду ведер.
 
 ### Аргументы
 
@@ -611,8 +613,6 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_printf ( apr_bucket_brigade * b 
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_putc ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char c )
 ```
-
-Эта function записывает символ в бригаду ведер.
 
 **Результат:** APR_SUCCESS или error code
 
@@ -632,6 +632,8 @@ seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
 <a id="method-capi_29fbe6564f9a7346"></a>
 ## `apr_brigade_puts`
 
+Эта function записывает string в бригаду ведер.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -646,8 +648,6 @@ seq\apr_util\brigade_putc(input_b input_flush input_ctx input_c)
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_puts ( apr_bucket_brigade * bb , apr_brigade_flush flush , void * ctx , const char * str )
 ```
-
-Эта function записывает string в бригаду ведер.
 
 **Результат:** APR_SUCCESS или error code
 
@@ -667,6 +667,8 @@ seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
 <a id="method-capi_930c0b1f076e2e2e"></a>
 ## `apr_brigade_putstrs`
 
+Эта function записывает неопределенное количество string в бригаду ведер. ... string, которые нужно добавить
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -684,8 +686,6 @@ seq\apr_util\brigade_puts(input_bb input_flush input_ctx input_str)
 APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , ... )
 ```
 
-Эта function записывает неопределенное количество string в бригаду ведер. ... string, которые нужно добавить
-
 **Результат:** APR_SUCCESS или error code
 
 **Форма вызова `apr_brigade_putstrs`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -700,6 +700,8 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b
 <a id="method-capi_34b96fa0f5966f6f"></a>
 ## `apr_brigade_split`
 
+Создайте новую бригаду ведер и переместите ведра из хвостовой части существующей бригады в новую бригаду. Ведра от е до последнего ведра (включительно) бригады `b` перемещаются из `b` в возвращаемую бригаду.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -713,17 +715,20 @@ APU_DECLARE_NONSTD ( apr_status_t ) apr_brigade_putstrs ( apr_bucket_brigade * b
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split ( apr_bucket_brigade * b , apr_bucket * e )
 ```
 
-Создайте новую бригаду ведер и переместите ведра из хвостовой части существующей бригады в новую бригаду. Ведра от е до последнего ведра (включительно) бригады `b` перемещаются из `b` в возвращаемую бригаду.
-
 **Результат:** Новая бригада
-
-предупреждение: обратите внимание, что эта function всегда выделяет новую бригаду, поэтому следует тщательно учитывать потребление memory.
 
 **Форма вызова [`apr_brigade_split`](../seq.lm2#L1368):**
 
 ```lm2
 seq\apr_util\brigade_split(input_b input_e)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: обратите внимание, что эта function всегда выделяет новую бригаду, поэтому следует тщательно учитывать потребление memory.
+
+</details>
 
 **Реализация C:** [apr_brigade.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-98)
 
@@ -734,6 +739,8 @@ seq\apr_util\brigade_split(input_b input_e)
 
 <a id="method-capi_295c5b2a8dee77da"></a>
 ## `apr_brigade_split_ex`
+
+Переместите ведра из хвостовой части существующей бригады `b` в бригаду `a.`. Если `a` равен NULL, создается новая бригада. Ведра из `e` в последний ведро (включительно) бригады `b` перемещаются из `b` в возвращаемую бригаду `a.`.
 
 ### Аргументы
 
@@ -749,17 +756,20 @@ seq\apr_util\brigade_split(input_b input_e)
 APU_DECLARE ( apr_bucket_brigade * ) apr_brigade_split_ex ( apr_bucket_brigade * b , apr_bucket * e , apr_bucket_brigade * a )
 ```
 
-Переместите ведра из хвостовой части существующей бригады `b` в бригаду `a.`. Если `a` равен NULL, создается новая бригада. Ведра из `e` в последний ведро (включительно) бригады `b` перемещаются из `b` в возвращаемую бригаду `a.`.
-
 **Результат:** Бригада поставлена в `a` или новая, если `a` был NULL.
-
-предупреждение: обратите внимание, что эта function выделяет новую бригаду, если `a` равен NULL, поэтому следует тщательно учитывать потребление memory.
 
 **Форма вызова [`apr_brigade_split_ex`](../seq.lm2#L1405):**
 
 ```lm2
 seq\apr_util\brigade_split_ex(input_b input_e input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: обратите внимание, что эта function выделяет новую бригаду, если `a` равен NULL, поэтому следует тщательно учитывать потребление memory.
+
+</details>
 
 **Реализация C:** [apr_brigade.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-71)
 
@@ -770,6 +780,8 @@ seq\apr_util\brigade_split_ex(input_b input_e input_a)
 
 <a id="method-capi_af1b891db5d65d5e"></a>
 ## `apr_brigade_split_line`
+
+Разделите бригаду, чтобы она представляла одну линию LF.
 
 ### Аргументы
 
@@ -785,8 +797,6 @@ seq\apr_util\brigade_split_ex(input_b input_e input_a)
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_split_line ( apr_bucket_brigade * bbOut , apr_bucket_brigade * bbIn , apr_read_type_e block , apr_off_t maxbytes )
 ```
-
-Разделите бригаду, чтобы она представляла одну линию LF.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -806,6 +816,8 @@ seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbyte
 <a id="method-capi_3a9458a92a269002"></a>
 ## `apr_brigade_to_iovec`
 
+Создайте iovec элементов в bucket_brigade... и верните количество использованных элементов. Это полезно для эффективной записи в файл или в сеть.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -819,8 +831,6 @@ seq\apr_util\brigade_split_line(input_bbOut input_bbIn input_block input_maxbyte
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_to_iovec ( apr_bucket_brigade * b , struct iovec * vec , int * nvec )
 ```
-
-Создайте iovec элементов в bucket_brigade... и верните количество использованных элементов. Это полезно для эффективной записи в файл или в сеть.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -840,6 +850,8 @@ seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
 <a id="method-capi_5e6e791eab13941b"></a>
 ## `apr_brigade_vprintf`
 
+Вычислите printf и поместите полученную string в конец бригады сегментов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -855,8 +867,6 @@ seq\apr_util\brigade_to_iovec(input_b input_vec input_nvec)
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_vprintf ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * fmt , va_list va )
 ```
-
-Вычислите printf и поместите полученную string в конец бригады сегментов.
 
 **Результат:** APR_SUCCESS или error code
 
@@ -876,6 +886,8 @@ seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
 <a id="method-capi_c258f019b916cec6"></a>
 ## `apr_brigade_vputstrs`
 
+Эта function записывает список string в бригаду ведер.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -890,8 +902,6 @@ seq\apr_util\brigade_vprintf(input_b input_flush input_ctx input_fmt input_va)
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_vputstrs ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , va_list va )
 ```
-
-Эта function записывает список string в бригаду ведер.
 
 **Результат:** APR_SUCCESS или error code.
 
@@ -911,6 +921,8 @@ seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
 <a id="method-capi_5e51269f3b37d21a"></a>
 ## `apr_brigade_write`
 
+Эта function записывает string в бригаду ведер.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -927,14 +939,6 @@ seq\apr_util\brigade_vputstrs(input_b input_flush input_ctx input_va)
 APU_DECLARE ( apr_status_t ) apr_brigade_write ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const char * str , apr_size_t nbyte )
 ```
 
-Эта function записывает string в бригаду ведер.
-
-function apr_brigade_write пытается эффективно обрабатывать сегменты heap. Независимо от объема данных, хранящихся в сегменте heap, сегменты heap имеют фиксированный размер, что способствует их повторному использованию.
-
-Если предпринята попытка записать string в бригаду, которая уже заканчивается heap, эта function попытается упаковать string в оставшееся пространство в предыдущей heap, прежде чем выделить новую heap.
-
-Эта function всегда возвращает APR_SUCCESS, если только не передана function сброса, и в этом случае будет возвращено return value function сброса, если оно используется.
-
 **Результат:** APR_SUCCESS или error code
 
 **Форма вызова [`apr_brigade_write`](../seq.lm2#L1260):**
@@ -942,6 +946,17 @@ function apr_brigade_write пытается эффективно обрабат�
 ```lm2
 seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function apr_brigade_write пытается эффективно обрабатывать сегменты heap. Независимо от объема данных, хранящихся в сегменте heap, сегменты heap имеют фиксированный размер, что способствует их повторному использованию.
+
+Если предпринята попытка записать string в бригаду, которая уже заканчивается heap, эта function попытается упаковать string в оставшееся пространство в предыдущей heap, прежде чем выделить новую heap.
+
+Эта function всегда возвращает APR_SUCCESS, если только не передана function сброса, и в этом случае будет возвращено return value function сброса, если оно используется.
+
+</details>
 
 **Реализация C:** [apr_brigade.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-439)
 
@@ -952,6 +967,8 @@ seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
 
 <a id="method-capi_4eb1f1773734938e"></a>
 ## `apr_brigade_writev`
+
+Эта function записывает несколько string в бригаду ведер.
 
 ### Аргументы
 
@@ -968,8 +985,6 @@ seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
 ```c
 APU_DECLARE ( apr_status_t ) apr_brigade_writev ( apr_bucket_brigade * b , apr_brigade_flush flush , void * ctx , const struct iovec * vec , apr_size_t nvec )
 ```
-
-Эта function записывает несколько string в бригаду ведер.
 
 **Результат:** APR_SUCCESS или error code
 
@@ -989,6 +1004,8 @@ seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
 <a id="method-capi_eaa38629d5d1b489"></a>
 ## `apr_bucket_alloc`
 
+Выделите memory для использования сегментами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1001,8 +1018,6 @@ seq\apr_util\brigade_writev(input_b input_flush input_ctx input_vec input_nvec)
 ```c
 APU_DECLARE_NONSTD ( void * ) apr_bucket_alloc ( apr_size_t size , apr_bucket_alloc_t * list )
 ```
-
-Выделите memory для использования сегментами.
 
 **Нативный результат:** `void *`.
 
@@ -1022,6 +1037,8 @@ seq\apr_util\bucket_alloc(input_size input_list)
 <a id="method-capi_87c12bf88b69b8a5"></a>
 ## `apr_bucket_alloc_aligned_floor`
 
+Получите выровненный размер, соответствующий запрошенному размеру, но за вычетом накладных расходов allocator, чтобы выделение оставалось в той же границе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1034,8 +1051,6 @@ seq\apr_util\bucket_alloc(input_size input_list)
 ```c
 APU_DECLARE_NONSTD ( apr_size_t ) apr_bucket_alloc_aligned_floor ( apr_bucket_alloc_t * list , apr_size_t size ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
-
-Получите выровненный размер, соответствующий запрошенному размеру, но за вычетом накладных расходов allocator, чтобы выделение оставалось в той же границе.
 
 **Результат:** Соответствующий размер с выравниванием/настилом.
 
@@ -1055,6 +1070,8 @@ seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
 <a id="method-capi_495c547084212257"></a>
 ## `apr_bucket_alloc_create`
 
+Создайте allocator сегментов. Причина, по которой allocator получает свою memory из пула apr_allocator_t, а не из самого пула, заключается в том, что allocator сегментов освобождает большие блоки memory обратно allocator, когда он закончит с ними, тем самым предотвращая рост объема memory, который произошел бы, если бы мы выделили memory из пула.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1067,17 +1084,20 @@ seq\apr_util\bucket_alloc_aligned_floor(input_list input_size)
 APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create ( apr_pool_t * p )
 ```
 
-Создайте allocator сегментов. Причина, по которой allocator получает свою memory из пула apr_allocator_t, а не из самого пула, заключается в том, что allocator сегментов освобождает большие блоки memory обратно allocator, когда он закончит с ними, тем самым предотвращая рост объема memory, который произошел бы, если бы мы выделили memory из пула.
-
 **Нативный результат:** `apr_bucket_alloc_t *`.
-
-предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
 
 **Форма вызова [`apr_bucket_alloc_create`](../seq.lm2#L2082):**
 
 ```lm2
 seq\apr_util\bucket_alloc_create(input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
+
+</details>
 
 **Реализация C:** [apr_buckets_alloc.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-63)
 
@@ -1088,6 +1108,8 @@ seq\apr_util\bucket_alloc_create(input_p)
 
 <a id="method-capi_7fcd663738e803ff"></a>
 ## `apr_bucket_alloc_create_ex`
+
+Создайте allocator сегментов.
 
 ### Аргументы
 
@@ -1101,17 +1123,20 @@ seq\apr_util\bucket_alloc_create(input_p)
 APU_DECLARE_NONSTD ( apr_bucket_alloc_t * ) apr_bucket_alloc_create_ex ( apr_allocator_t * allocator )
 ```
 
-Создайте allocator сегментов.
-
 **Нативный результат:** `apr_bucket_alloc_t *`.
-
-предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
 
 **Форма вызова [`apr_bucket_alloc_create_ex`](../seq.lm2#L2004):**
 
 ```lm2
 seq\apr_util\bucket_alloc_create_ex(input_allocator)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
+
+</details>
 
 **Реализация C:** [apr_buckets_alloc.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-92)
 
@@ -1123,6 +1148,8 @@ seq\apr_util\bucket_alloc_create_ex(input_allocator)
 <a id="method-capi_cbe29002b4e8233a"></a>
 ## `apr_bucket_alloc_destroy`
 
+Уничтожить allocator сегментов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1132,8 +1159,6 @@ seq\apr_util\bucket_alloc_create_ex(input_allocator)
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_alloc_destroy ( apr_bucket_alloc_t * list )
 ```
-
-Уничтожить allocator сегментов.
 
 **Нативный результат:** `void`.
 
@@ -1153,6 +1178,8 @@ seq\apr_util\bucket_alloc_destroy(input_list)
 <a id="method-capi_465f71e3af48ea5c"></a>
 ## `apr_bucket_copy_notimpl`
 
+function-заполнитель, которая означает, что function копирования не была реализована для этого сегмента.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1165,8 +1192,6 @@ seq\apr_util\bucket_alloc_destroy(input_list)
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_copy_notimpl ( apr_bucket * e , apr_bucket * * c )
 ```
-
-function-заполнитель, которая означает, что function копирования не была реализована для этого сегмента.
 
 **Результат:** APR_ENOTIMPL
 
@@ -1186,6 +1211,8 @@ seq\apr_util\bucket_copy_notimpl(input_e input_c)
 <a id="method-capi_c8accfc0286e9c2e"></a>
 ## `apr_bucket_destroy_noop`
 
+function-заполнитель, которая означает, что для уничтожения этого контейнера не нужно делать ничего особенного. Это касается только сегментов, которые либо не имеют данных (корзины метаданных), либо сегментов, pointer данных которых указывает на что-то, что не является structure, зависящей от type сегмента, как в случае с простыми сегментами, где данные указывают на string, и сегментами канала, где данные указывают непосредственно на apr_file_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1195,8 +1222,6 @@ seq\apr_util\bucket_copy_notimpl(input_e input_c)
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_destroy_noop ( void * data )
 ```
-
-function-заполнитель, которая означает, что для уничтожения этого контейнера не нужно делать ничего особенного. Это касается только сегментов, которые либо не имеют данных (корзины метаданных), либо сегментов, pointer данных которых указывает на что-то, что не является structure, зависящей от type сегмента, как в случае с простыми сегментами, где данные указывают на string, и сегментами канала, где данные указывают непосредственно на apr_file_t.
 
 **Нативный результат:** `void`.
 
@@ -1216,6 +1241,8 @@ seq\apr_util\bucket_destroy_noop(input_data)
 <a id="method-capi_b809c9baf30197b2"></a>
 ## `apr_bucket_eos_create`
 
+Создайте сегмент «Конец stream». Это указывает на то, что из stack фильтров больше не поступает данных. На этом этапе все фильтры должны быть промыты.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1227,8 +1254,6 @@ seq\apr_util\bucket_destroy_noop(input_data)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_eos_create ( apr_bucket_alloc_t * list )
 ```
-
-Создайте сегмент «Конец stream». Это указывает на то, что из stack фильтров больше не поступает данных. На этом этапе все фильтры должны быть промыты.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1248,6 +1273,8 @@ seq\apr_util\bucket_eos_create(input_list)
 <a id="method-capi_e6f00a40ef700cb3"></a>
 ## `apr_bucket_eos_make`
 
+Сделайте так, чтобы ведро перешло в ведро EOS. Это указывает на то, что из stack фильтров больше не поступает данных. На этом этапе все фильтры должны быть промыты.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1259,8 +1286,6 @@ seq\apr_util\bucket_eos_create(input_list)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_eos_make ( apr_bucket * b )
 ```
-
-Сделайте так, чтобы ведро перешло в ведро EOS. Это указывает на то, что из stack фильтров больше не поступает данных. На этом этапе все фильтры должны быть промыты.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1292,6 +1317,8 @@ int: hasAddress address != 0
 <a id="method-capi_0ef445fe02ca12a5"></a>
 ## `apr_bucket_file_create`
 
+Создайте корзину, ссылаясь на файл. Если файл усечен так, что сегмент файла, на который ссылается корзина, больше не существует, попытка чтения из корзины завершится неудачей с APR_EOF. apr_brigade_insert_file() , как правило, следует использовать для вставки файлов в бригады, поскольку эта function может правильно обрабатывать большие проблемы с файлами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1307,8 +1334,6 @@ int: hasAddress address != 0
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_file_create ( apr_file_t * fd , apr_off_t offset , apr_size_t len , apr_pool_t * p , apr_bucket_alloc_t * list )
 ```
-
-Создайте корзину, ссылаясь на файл. Если файл усечен так, что сегмент файла, на который ссылается корзина, больше не существует, попытка чтения из корзины завершится неудачей с APR_EOF. apr_brigade_insert_file() , как правило, следует использовать для вставки файлов в бригады, поскольку эта function может правильно обрабатывать большие проблемы с файлами.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1328,6 +1353,8 @@ seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_li
 <a id="method-capi_958f6e27605bd115"></a>
 ## `apr_bucket_file_enable_mmap`
 
+Включить или отключить отображение memory для корзины FILE (по умолчанию включено)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1340,8 +1367,6 @@ seq\apr_util\bucket_file_create(input_fd input_offset input_len input_p input_li
 ```c
 APU_DECLARE ( apr_status_t ) apr_bucket_file_enable_mmap ( apr_bucket * b , int enabled )
 ```
-
-Включить или отключить отображение memory для корзины FILE (по умолчанию включено)
 
 **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
@@ -1361,6 +1386,8 @@ seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
 <a id="method-capi_8857cc632d12dd5e"></a>
 ## `apr_bucket_file_make`
 
+Сделать ведро, переданное в ведре, ссылкой на файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1376,8 +1403,6 @@ seq\apr_util\bucket_file_enable_mmap(input_b input_enabled)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_file_make ( apr_bucket * b , apr_file_t * fd , apr_off_t offset , apr_size_t len , apr_pool_t * p )
 ```
-
-Сделать ведро, переданное в ведре, ссылкой на файл
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1397,6 +1422,8 @@ seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
 <a id="method-capi_58719e0168f97e21"></a>
 ## `apr_bucket_file_set_buf_size`
 
+Установите размер buffer чтения, выделенного корзиной FILE (по умолчанию — `APR_BUCKET_BUFF_SIZE`). Отображение memory отключено.) Актуально/используется только тогда, когда отображение memory отключено (@см. apr_bucket_file_enable_mmap)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1409,8 +1436,6 @@ seq\apr_util\bucket_file_make(input_b input_fd input_offset input_len input_p)
 ```c
 APU_DECLARE ( apr_status_t ) apr_bucket_file_set_buf_size ( apr_bucket * b , apr_size_t size )
 ```
-
-Установите размер buffer чтения, выделенного корзиной FILE (по умолчанию — `APR_BUCKET_BUFF_SIZE`). Отображение memory отключено.) Актуально/используется только тогда, когда отображение memory отключено (@см. apr_bucket_file_enable_mmap)
 
 **Результат:** APR_SUCCESS в обычном режиме или error code, если операция не удалась.
 
@@ -1430,6 +1455,8 @@ seq\apr_util\bucket_file_set_buf_size(input_b input_size)
 <a id="method-capi_16b38b973d744f16"></a>
 ## `apr_bucket_flush_create`
 
+Создайте сливное ведро. Это указывает на то, что фильтры должны очистить свои данные. Нет никакой гарантии, что его смоют, но это лучшее, что мы можем сделать.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1441,8 +1468,6 @@ seq\apr_util\bucket_file_set_buf_size(input_b input_size)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_flush_create ( apr_bucket_alloc_t * list )
 ```
-
-Создайте сливное ведро. Это указывает на то, что фильтры должны очистить свои данные. Нет никакой гарантии, что его смоют, но это лучшее, что мы можем сделать.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1462,6 +1487,8 @@ seq\apr_util\bucket_flush_create(input_list)
 <a id="method-capi_c852c4c74faf88dd"></a>
 ## `apr_bucket_flush_make`
 
+Сделайте так, чтобы ведро перешло в ведро FLUSH. Это указывает на то, что фильтры должны очистить свои данные. Нет никакой гарантии, что его смоют, но это лучшее, что мы можем сделать.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1473,8 +1500,6 @@ seq\apr_util\bucket_flush_create(input_list)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_flush_make ( apr_bucket * b )
 ```
-
-Сделайте так, чтобы ведро перешло в ведро FLUSH. Это указывает на то, что фильтры должны очистить свои данные. Нет никакой гарантии, что его смоют, но это лучшее, что мы можем сделать.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1494,6 +1519,8 @@ seq\apr_util\bucket_flush_make(input_b)
 <a id="method-capi_bd5c5da21d4da640"></a>
 ## `apr_bucket_free`
 
+Свободная memory, ранее выделенная с помощью apr_bucket_alloc().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1503,8 +1530,6 @@ seq\apr_util\bucket_flush_make(input_b)
 ```c
 APU_DECLARE_NONSTD ( void ) apr_bucket_free ( void * block )
 ```
-
-Свободная memory, ранее выделенная с помощью apr_bucket_alloc().
 
 **Нативный результат:** `void`.
 
@@ -1524,6 +1549,8 @@ seq\apr_util\bucket_free(input_block)
 <a id="method-capi_bb4b1b2cbd3241ef"></a>
 ## `apr_bucket_heap_create`
 
+Создайте сегмент, ссылаясь на memory в heap. Если вызывающая сторона запрашивает копирование данных, эта function всегда выделяет 4 КБ memory, чтобы в корзину можно было добавить больше данных, не требуя другого выделения. Поэтому не все данные могут быть помещены в корзину. Если копирование не запрошено, сегмент берет на себя ответственность за free()ing memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1538,8 +1565,6 @@ seq\apr_util\bucket_free(input_block)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_heap_create ( const char * buf , apr_size_t nbyte , void ( * free_func ) ( void * data ) , apr_bucket_alloc_t * list )
 ```
-
-Создайте сегмент, ссылаясь на memory в heap. Если вызывающая сторона запрашивает копирование данных, эта function всегда выделяет 4 КБ memory, чтобы в корзину можно было добавить больше данных, не требуя другого выделения. Поэтому не все данные могут быть помещены в корзину. Если копирование не запрошено, сегмент берет на себя ответственность за free()ing memory.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1559,6 +1584,8 @@ seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list
 <a id="method-capi_28aed4ba2b764747"></a>
 ## `apr_bucket_heap_make`
 
+Сделать корзину, переданную в корзину, ссылкой на данные heap
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1573,8 +1600,6 @@ seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_heap_make ( apr_bucket * b , const char * buf , apr_size_t nbyte , void ( * free_func ) ( void * data ) )
 ```
-
-Сделать корзину, переданную в корзину, ссылкой на данные heap
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1594,6 +1619,8 @@ seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
 <a id="method-capi_d4bf645cd002b30f"></a>
 ## `apr_bucket_immortal_create`
 
+Создайте сегмент, относящийся к долгоживущим данным.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1607,8 +1634,6 @@ seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_create ( const char * buf , apr_size_t nbyte , apr_bucket_alloc_t * list )
 ```
-
-Создайте сегмент, относящийся к долгоживущим данным.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1628,6 +1653,8 @@ seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
 <a id="method-capi_4559eed0add1a882"></a>
 ## `apr_bucket_immortal_make`
 
+Сделайте так, чтобы сегмент, передаваемый в контейнере, ссылался на долгоживущие данные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1641,8 +1668,6 @@ seq\apr_util\bucket_immortal_create(input_buf input_nbyte input_list)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_immortal_make ( apr_bucket * b , const char * buf , apr_size_t nbyte )
 ```
-
-Сделайте так, чтобы сегмент, передаваемый в контейнере, ссылался на долгоживущие данные.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1662,6 +1687,8 @@ seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
 <a id="method-capi_fa53ccef35c61dcb"></a>
 ## `apr_bucket_mmap_create`
 
+Создайте сегмент, ссылающийся на memory, обработанную mmap().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1676,8 +1703,6 @@ seq\apr_util\bucket_immortal_make(input_b input_buf input_nbyte)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_create ( apr_mmap_t * mm , apr_off_t start , apr_size_t length , apr_bucket_alloc_t * list )
 ```
-
-Создайте сегмент, ссылающийся на memory, обработанную mmap().
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1697,6 +1722,8 @@ seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
 <a id="method-capi_85dce27e290cab57"></a>
 ## `apr_bucket_mmap_make`
 
+Сделайте так, чтобы ведро, переданное в ведро, ссылалось на файл MMAP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1711,8 +1738,6 @@ seq\apr_util\bucket_mmap_create(input_mm input_start input_length input_list)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_mmap_make ( apr_bucket * b , apr_mmap_t * mm , apr_off_t start , apr_size_t length )
 ```
-
-Сделайте так, чтобы ведро, переданное в ведро, ссылалось на файл MMAP.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1732,6 +1757,8 @@ seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
 <a id="method-capi_c6d57eff7fad9ada"></a>
 ## `apr_bucket_pipe_create`
 
+Создайте ведро, ссылаясь на трубу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1744,8 +1771,6 @@ seq\apr_util\bucket_mmap_make(input_b input_mm input_start input_length)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_create ( apr_file_t * thispipe , apr_bucket_alloc_t * list )
 ```
-
-Создайте ведро, ссылаясь на трубу.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1765,6 +1790,8 @@ seq\apr_util\bucket_pipe_create(input_thispipe input_list)
 <a id="method-capi_8f805a9c42a84db8"></a>
 ## `apr_bucket_pipe_make`
 
+Сделать ведро, переданное в ведре, ссылкой на трубу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1777,8 +1804,6 @@ seq\apr_util\bucket_pipe_create(input_thispipe input_list)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pipe_make ( apr_bucket * b , apr_file_t * thispipe )
 ```
-
-Сделать ведро, переданное в ведре, ссылкой на трубу
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1798,6 +1823,8 @@ seq\apr_util\bucket_pipe_make(input_b input_thispipe)
 <a id="method-capi_5238a5162854a807"></a>
 ## `apr_bucket_pool_create`
 
+Создайте сегмент, ссылающийся на memory, выделенную из пула.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1812,8 +1839,6 @@ seq\apr_util\bucket_pipe_make(input_b input_thispipe)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pool_create ( const char * buf , apr_size_t length , apr_pool_t * pool , apr_bucket_alloc_t * list )
 ```
-
-Создайте сегмент, ссылающийся на memory, выделенную из пула.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1833,6 +1858,8 @@ seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
 <a id="method-capi_5d399f3896f3f0c7"></a>
 ## `apr_bucket_pool_make`
 
+Сделайте так, чтобы сегмент, переданный в сегменте, ссылался на данные пула
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1847,8 +1874,6 @@ seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_pool_make ( apr_bucket * b , const char * buf , apr_size_t length , apr_pool_t * pool )
 ```
-
-Сделайте так, чтобы сегмент, переданный в сегменте, ссылался на данные пула
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -1868,6 +1893,8 @@ seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
 <a id="method-capi_b3ee05dd7b792069"></a>
 ## `apr_bucket_setaside_noop`
 
+Эта function просто возвращает APR_SUCCESS, чтобы указать, что сегмент не требует, чтобы что-либо происходило для его function setaside(). Это подходит для сегментов с данными "immortal" — данные будут жить как минимум столько же, сколько и сегмент.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1880,8 +1907,6 @@ seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_noop ( apr_bucket * data , apr_pool_t * pool )
 ```
-
-Эта function просто возвращает APR_SUCCESS, чтобы указать, что сегмент не требует, чтобы что-либо происходило для его function setaside(). Это подходит для сегментов с данными "immortal" — данные будут жить как минимум столько же, сколько и сегмент.
 
 **Результат:** APR_SUCCESS
 
@@ -1901,6 +1926,8 @@ seq\apr_util\bucket_setaside_noop(input_data input_pool)
 <a id="method-capi_ce9b04c2a1a50a02"></a>
 ## `apr_bucket_setaside_notimpl`
 
+function-заполнитель, которая означает, что function setaside не была реализована для этого сегмента.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1913,8 +1940,6 @@ seq\apr_util\bucket_setaside_noop(input_data input_pool)
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_setaside_notimpl ( apr_bucket * data , apr_pool_t * pool )
 ```
-
-function-заполнитель, которая означает, что function setaside не была реализована для этого сегмента.
 
 **Результат:** APR_ENOTIMPL
 
@@ -1934,6 +1959,8 @@ seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
 <a id="method-capi_5faa19b502e2fb9e"></a>
 ## `apr_bucket_shared_copy`
 
+Скопируйте сегмент с пересчетом, увеличивая reference count. Большинство type сегментов с reference count смогут использовать эту function в качестве function копирования без какой-либо дополнительной обработки, специфичной для type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1946,8 +1973,6 @@ seq\apr_util\bucket_setaside_notimpl(input_data input_pool)
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_copy ( apr_bucket * a , apr_bucket * * b )
 ```
-
-Скопируйте сегмент с пересчетом, увеличивая reference count. Большинство type сегментов с reference count смогут использовать эту function в качестве function копирования без какой-либо дополнительной обработки, специфичной для type.
 
 **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
@@ -1967,6 +1992,8 @@ seq\apr_util\bucket_shared_copy(input_a input_b)
 <a id="method-capi_a5966b2f9444a8d4"></a>
 ## `apr_bucket_shared_destroy`
 
+Уменьшите счетчик ссылок данных в сегменте. Эту function следует вызывать только function уничтожения сегментов конкретного type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1978,8 +2005,6 @@ seq\apr_util\bucket_shared_copy(input_a input_b)
 ```c
 APU_DECLARE ( int ) apr_bucket_shared_destroy ( void * data )
 ```
-
-Уменьшите счетчик ссылок данных в сегменте. Эту function следует вызывать только function уничтожения сегментов конкретного type.
 
 **Результат:** TRUE или FALSE; TRUE , если reference count теперь равен нулю, что указывает на то, что сам общий ресурс может быть уничтожен вызывающим объектом.
 
@@ -1999,6 +2024,8 @@ seq\apr_util\bucket_shared_destroy(input_data)
 <a id="method-capi_c55598af80105969"></a>
 ## `apr_bucket_shared_make`
 
+Инициализируйте сегмент, содержащий данные с подсчетом ссылок, которые могут быть разделены. Вызывающая сторона должна выделить сегмент, если необходимо, и инициализировать его field, зависящие от type, а также выделить и инициализировать свою собственную частную structure данных. Эту function следует вызывать только function создания сегментов конкретного type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2013,8 +2040,6 @@ seq\apr_util\bucket_shared_destroy(input_data)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_shared_make ( apr_bucket * b , void * data , apr_off_t start , apr_size_t length )
 ```
-
-Инициализируйте сегмент, содержащий данные с подсчетом ссылок, которые могут быть разделены. Вызывающая сторона должна выделить сегмент, если необходимо, и инициализировать его field, зависящие от type, а также выделить и инициализировать свою собственную частную structure данных. Эту function следует вызывать только function создания сегментов конкретного type.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -2034,6 +2059,8 @@ seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
 <a id="method-capi_e939898eca2903cd"></a>
 ## `apr_bucket_shared_split`
 
+Разделите сегмент на две части в заданной точке и настройте счетчик ссылок на базовые данные. Большинство type сегментов подсчета ссылок смогут использовать эту function в качестве function разделения без какой-либо дополнительной обработки, специфичной для type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2046,8 +2073,6 @@ seq\apr_util\bucket_shared_make(input_b input_data input_start input_length)
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_shared_split ( apr_bucket * b , apr_size_t point )
 ```
-
-Разделите сегмент на две части в заданной точке и настройте счетчик ссылок на базовые данные. Большинство type сегментов подсчета ссылок смогут использовать эту function в качестве function разделения без какой-либо дополнительной обработки, специфичной для type.
 
 **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
@@ -2067,6 +2092,8 @@ seq\apr_util\bucket_shared_split(input_b input_point)
 <a id="method-capi_fa64cb98902e85f4"></a>
 ## `apr_bucket_simple_copy`
 
+Скопируйте простое ведро. Большинство сегментов без подсчета ссылок, которые допускают множественные ссылки на один и тот же блок данных (например, временные и бессмертные), будут использовать это в качестве function копирования без какой-либо дополнительной обработки, зависящей от type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2079,8 +2106,6 @@ seq\apr_util\bucket_shared_split(input_b input_point)
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_copy ( apr_bucket * a , apr_bucket * * b )
 ```
-
-Скопируйте простое ведро. Большинство сегментов без подсчета ссылок, которые допускают множественные ссылки на один и тот же блок данных (например, временные и бессмертные), будут использовать это в качестве function копирования без какой-либо дополнительной обработки, зависящей от type.
 
 **Результат:** APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
@@ -2100,6 +2125,8 @@ seq\apr_util\bucket_simple_copy(input_a input_b)
 <a id="method-capi_1f341daac9b324bb"></a>
 ## `apr_bucket_simple_split`
 
+Разделите простое ведро на две части в заданной точке. Большинство сегментов без reference count, которые допускают множественные ссылки на один и тот же блок данных (например, временные и бессмертные), будут использовать это в качестве function разделения без какой-либо дополнительной обработки, зависящей от type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2112,8 +2139,6 @@ seq\apr_util\bucket_simple_copy(input_a input_b)
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_simple_split ( apr_bucket * b , apr_size_t point )
 ```
-
-Разделите простое ведро на две части в заданной точке. Большинство сегментов без reference count, которые допускают множественные ссылки на один и тот же блок данных (например, временные и бессмертные), будут использовать это в качестве function разделения без какой-либо дополнительной обработки, зависящей от type.
 
 **Результат:** APR_EINVAL, если точка не находится внутри сегмента; APR_ENOMEM, если выделение не удалось; или APR_SUCCESS
 
@@ -2133,6 +2158,8 @@ seq\apr_util\bucket_simple_split(input_b input_point)
 <a id="method-capi_d1cf72281c1fbb59"></a>
 ## `apr_bucket_socket_create`
 
+Создайте корзину, ссылаясь на socket.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2145,8 +2172,6 @@ seq\apr_util\bucket_simple_split(input_b input_point)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_socket_create ( apr_socket_t * thissock , apr_bucket_alloc_t * list )
 ```
-
-Создайте корзину, ссылаясь на socket.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -2166,6 +2191,8 @@ seq\apr_util\bucket_socket_create(input_thissock input_list)
 <a id="method-capi_d462d986c1b01e75"></a>
 ## `apr_bucket_socket_make`
 
+Сделайте так, чтобы ведро, переданное в ведро, ссылалось на socket
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2178,8 +2205,6 @@ seq\apr_util\bucket_socket_create(input_thissock input_list)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_socket_make ( apr_bucket * b , apr_socket_t * thissock )
 ```
-
-Сделайте так, чтобы ведро, переданное в ведро, ссылалось на socket
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -2199,6 +2224,8 @@ seq\apr_util\bucket_socket_make(input_b input_thissock)
 <a id="method-capi_817c715a5d5d94b8"></a>
 ## `apr_bucket_split_notimpl`
 
+function-заполнитель, которая означает, что function разделения не была реализована для этого сегмента.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2211,8 +2238,6 @@ seq\apr_util\bucket_socket_make(input_b input_thissock)
 ```c
 APU_DECLARE_NONSTD ( apr_status_t ) apr_bucket_split_notimpl ( apr_bucket * data , apr_size_t point )
 ```
-
-function-заполнитель, которая означает, что function разделения не была реализована для этого сегмента.
 
 **Результат:** APR_ENOTIMPL
 
@@ -2232,6 +2257,8 @@ seq\apr_util\bucket_split_notimpl(input_data input_point)
 <a id="method-capi_335ccf2dc8107726"></a>
 ## `apr_bucket_transient_create`
 
+Создайте сегмент, ссылаясь на данные в stack.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2245,8 +2272,6 @@ seq\apr_util\bucket_split_notimpl(input_data input_point)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_transient_create ( const char * buf , apr_size_t nbyte , apr_bucket_alloc_t * list )
 ```
-
-Создайте сегмент, ссылаясь на данные в stack.
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -2266,6 +2291,8 @@ seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
 <a id="method-capi_69ec586bff4816db"></a>
 ## `apr_bucket_transient_make`
 
+Сделайте так, чтобы ведро, переданное в ведро, ссылалось на данные stack
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2279,8 +2306,6 @@ seq\apr_util\bucket_transient_create(input_buf input_nbyte input_list)
 ```c
 APU_DECLARE ( apr_bucket * ) apr_bucket_transient_make ( apr_bucket * b , const char * buf , apr_size_t nbyte )
 ```
-
-Сделайте так, чтобы ведро, переданное в ведро, ссылалось на данные stack
 
 **Результат:** Новый сегмент или NULL, если выделение не удалось.
 
@@ -2300,6 +2325,8 @@ seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
 <a id="method-capi_dc907dbef6cca061"></a>
 ## `apr_crypto_block_cleanup`
 
+Очистите context шифрования/дешифрования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2312,17 +2339,20 @@ seq\apr_util\bucket_transient_make(input_b input_buf input_nbyte)
 APU_DECLARE ( apr_status_t ) apr_crypto_block_cleanup ( apr_crypto_block_t * ctx )
 ```
 
-Очистите context шифрования/дешифрования.
-
 **Результат:** Возвращает APR_ENOTIMPL, если не поддерживается.
-
-Примечание. После очистки context можно использовать повторно, если это необходимо.
 
 **Форма вызова [`apr_crypto_block_cleanup`](../crypto.lm2#L455):**
 
 ```lm2
 crypto\apr_util\crypto_block_cleanup(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. После очистки context можно использовать повторно, если это необходимо.
+
+</details>
 
 **Реализация C:** [apr_crypto.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-635)
 
@@ -2333,6 +2363,8 @@ crypto\apr_util\crypto_block_cleanup(input_ctx)
 
 <a id="method-capi_569a026a2aa8cecc"></a>
 ## `apr_crypto_block_decrypt`
+
+Расшифруйте данные, предоставленные входом, и запишите их на выход.
 
 ### Аргументы
 
@@ -2350,17 +2382,20 @@ crypto\apr_util\crypto_block_cleanup(input_ctx)
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt ( unsigned char * * out , apr_size_t * outlen , const unsigned char * in , apr_size_t inlen , apr_crypto_block_t * ctx )
 ```
 
-Расшифруйте данные, предоставленные входом, и запишите их на выход.
-
 **Результат:** APR_ECRYPT, если произошла ошибка. Возвращает APR_ENOTIMPL, если не реализовано.
-
-примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_decrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
 
 **Форма вызова [`apr_crypto_block_decrypt`](../crypto.lm2#L403):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_decrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
+
+</details>
 
 **Реализация C:** [apr_crypto.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-598)
 
@@ -2371,6 +2406,8 @@ crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen
 
 <a id="method-capi_468ea2c610d6aff7"></a>
 ## `apr_crypto_block_decrypt_finish`
+
+Расшифруйте окончательный блок данных, запишите его.
 
 ### Аргументы
 
@@ -2386,19 +2423,22 @@ crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_finish ( unsigned char * out , apr_size_t * outlen , apr_crypto_block_t * ctx )
 ```
 
-Расшифруйте окончательный блок данных, запишите его.
-
 **Результат:** APR_ECRYPT, если произошла ошибка.
 APR_EPADDING, если заполнение было включено и блок был неправильно отформатирован.
 APR_ENOTIMPL, если не реализовано.
-
-Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_decrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_decrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_decrypt_init().
 
 **Форма вызова [`apr_crypto_block_decrypt_finish`](../crypto.lm2#L432):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_decrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_decrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_decrypt_init().
+
+</details>
 
 **Реализация C:** [apr_crypto.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-623)
 
@@ -2409,6 +2449,8 @@ crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
 
 <a id="method-capi_35829cc15b231c92"></a>
 ## `apr_crypto_block_decrypt_init`
+
+Инициализируйте context для расшифровки произвольных данных с использованием заданного ключа.
 
 ### Аргументы
 
@@ -2426,19 +2468,22 @@ crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
 APU_DECLARE ( apr_status_t ) apr_crypto_block_decrypt_init ( apr_crypto_block_t * * ctx , apr_size_t * blockSize , const unsigned char * iv , const apr_crypto_key_t * key , apr_pool_t * p )
 ```
 
-Инициализируйте context для расшифровки произвольных данных с использованием заданного ключа.
-
 **Результат:** Возвращает APR_ENOIV, если вектор инициализации требуется, но не указан.
 Возвращает APR_EINIT, если серверной части не удалось инициализировать context. Возвращает APR_ENOTIMPL, если не реализовано.
-
-Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
-*ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
 
 **Форма вызова [`apr_crypto_block_decrypt_init`](../crypto.lm2#L234):**
 
 ```lm2
 crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
+*ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
+
+</details>
 
 **Реализация C:** [apr_crypto.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-573)
 
@@ -2449,6 +2494,8 @@ crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv inp
 
 <a id="method-capi_241950f06d7beae7"></a>
 ## `apr_crypto_block_encrypt`
+
+Зашифруйте данные, предоставленные на входе, и запишите их на выход.
 
 ### Аргументы
 
@@ -2466,17 +2513,20 @@ crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv inp
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt ( unsigned char * * out , apr_size_t * outlen , const unsigned char * in , apr_size_t inlen , apr_crypto_block_t * ctx )
 ```
 
-Зашифруйте данные, предоставленные на входе, и запишите их на выход.
-
 **Результат:** APR_ECRYPT, если произошла ошибка. Возвращает APR_ENOTIMPL, если не реализовано.
-
-примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_encrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
 
 **Форма вызова [`apr_crypto_block_encrypt`](../crypto.lm2#L414):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_encrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
+
+</details>
 
 **Реализация C:** [apr_crypto.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-529)
 
@@ -2487,6 +2537,8 @@ crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen
 
 <a id="method-capi_57b358449166ca40"></a>
 ## `apr_crypto_block_encrypt_finish`
+
+Зашифровать окончательный блок данных и записать его.
 
 ### Аргументы
 
@@ -2502,19 +2554,22 @@ crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_finish ( unsigned char * out , apr_size_t * outlen , apr_crypto_block_t * ctx )
 ```
 
-Зашифровать окончательный блок данных и записать его.
-
 **Результат:** APR_ECRYPT, если произошла ошибка.
 APR_EPADDING, если заполнение было включено и блок был неправильно отформатирован.
 APR_ENOTIMPL, если не реализовано.
-
-Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_encrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_encrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_encrypt_init().
 
 **Форма вызова [`apr_crypto_block_encrypt_finish`](../crypto.lm2#L443):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_encrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_encrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_encrypt_init().
+
+</details>
 
 **Реализация C:** [apr_crypto.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-554)
 
@@ -2525,6 +2580,8 @@ crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
 
 <a id="method-capi_3786d98a675ecaa6"></a>
 ## `apr_crypto_block_encrypt_init`
+
+Инициализируйте context для шифрования произвольных данных с использованием заданного ключа.
 
 ### Аргументы
 
@@ -2542,19 +2599,22 @@ crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
 APU_DECLARE ( apr_status_t ) apr_crypto_block_encrypt_init ( apr_crypto_block_t * * ctx , const unsigned char * * iv , const apr_crypto_key_t * key , apr_size_t * blockSize , apr_pool_t * p )
 ```
 
-Инициализируйте context для шифрования произвольных данных с использованием заданного ключа.
-
 **Результат:** Возвращает APR_ENOIV, если вектор инициализации требуется, но не указан.
 Возвращает APR_EINIT, если серверной части не удалось инициализировать context. Возвращает APR_ENOTIMPL, если не реализовано.
-
-Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
-*ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
 
 **Форма вызова [`apr_crypto_block_encrypt_init`](../crypto.lm2#L213):**
 
 ```lm2
 crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
+*ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
+
+</details>
 
 **Реализация C:** [apr_crypto.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-504)
 
@@ -2565,6 +2625,8 @@ crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blo
 
 <a id="method-capi_d6bb21ee3e862880"></a>
 ## `apr_crypto_cleanup`
+
+Очистите context шифрования/дешифрования.
 
 ### Аргументы
 
@@ -2578,11 +2640,7 @@ crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blo
 APU_DECLARE ( apr_status_t ) apr_crypto_cleanup ( apr_crypto_t * f )
 ```
 
-Очистите context шифрования/дешифрования.
-
 **Результат:** Возвращает APR_ENOTIMPL, если не поддерживается.
-
-Примечание. После очистки context можно использовать повторно, если это необходимо.
 
 **Форма вызова [`apr_crypto_cleanup`](../crypto.lm2#L467):**
 
@@ -2602,6 +2660,13 @@ int: matched observed = expectedStatus
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. После очистки context можно использовать повторно, если это необходимо.
+
+</details>
+
 **Реализация C:** [apr_crypto.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-646)
 
 Источник: [apr_crypto.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L483) · [apr_crypto.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L489)
@@ -2611,6 +2676,8 @@ int: matched observed = expectedStatus
 
 <a id="method-capi_db9a131f5676ec67"></a>
 ## `apr_crypto_clear`
+
+Обнуление buffer, предоставляемого при очистке пула.
 
 ### Аргументы
 
@@ -2625,8 +2692,6 @@ int: matched observed = expectedStatus
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_clear ( apr_pool_t * pool , void * buffer , apr_size_t size )
 ```
-
-Обнуление buffer, предоставляемого при очистке пула.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -2646,6 +2711,8 @@ crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
 <a id="method-capi_a58740df68124be2"></a>
 ## `apr_crypto_driver_name`
 
+Вернуть имя водителя.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2657,8 +2724,6 @@ crypto\apr_util\crypto_clear(input_pool input_buffer input_size)
 ```c
 APU_DECLARE ( const char * ) apr_crypto_driver_name ( const apr_crypto_driver_t * driver )
 ```
-
-Вернуть имя водителя.
 
 **Результат:** Имя водителя.
 
@@ -2678,6 +2743,8 @@ crypto\apr_util\crypto_driver_name(input_driver)
 <a id="method-capi_d550a1a2d4518eb2"></a>
 ## `apr_crypto_equals`
 
+Тайминг атакует безопасное сравнение buffer, где время выполнения зависит не от сравниваемых byte, а исключительно от количества byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2691,8 +2758,6 @@ crypto\apr_util\crypto_driver_name(input_driver)
 ```c
 APU_DECLARE ( int ) apr_crypto_equals ( const void * buf1 , const void * buf2 , apr_size_t size )
 ```
-
-Тайминг атакует безопасное сравнение buffer, где время выполнения зависит не от сравниваемых byte, а исключительно от количества byte.
 
 **Результат:** 1, если buffer равны, 0 в противном случае.
 
@@ -2712,6 +2777,8 @@ crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
 <a id="method-capi_bc1bd54834744ca8"></a>
 ## `apr_crypto_error`
 
+Получите результат последней операции над context. Если результат NULL, операция прошла успешно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2724,8 +2791,6 @@ crypto\apr_util\crypto_equals(input_buf1 input_buf2 input_size)
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_error ( const apu_err_t * * result , const apr_crypto_t * f )
 ```
-
-Получите результат последней операции над context. Если результат NULL, операция прошла успешно.
 
 **Результат:** APR_SUCCESS для успеха
 
@@ -2745,6 +2810,8 @@ crypto\apr_util\crypto_error(input_result input_f)
 <a id="method-capi_1287284031c59b07"></a>
 ## `apr_crypto_get_block_key_modes`
 
+Получите hash table ключевых режимов, связанную с именем режима и pointer на apr_crypto_block_key_mode_t, который, в свою очередь, начинается с integer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2757,8 +2824,6 @@ crypto\apr_util\crypto_error(input_result input_f)
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_modes ( apr_hash_t * * modes , const apr_crypto_t * f )
 ```
-
-Получите hash table ключевых режимов, связанную с именем режима и pointer на apr_crypto_block_key_mode_t, который, в свою очередь, начинается с integer.
 
 **Результат:** APR_SUCCESS для успеха
 
@@ -2778,6 +2843,8 @@ crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
 <a id="method-capi_34fe1c2bd4bccf18"></a>
 ## `apr_crypto_get_block_key_types`
 
+Получите hash table type ключей, основанную на имени type и pointer на apr_crypto_block_key_type_t, который, в свою очередь, начинается с integer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2790,8 +2857,6 @@ crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_get_block_key_types ( apr_hash_t * * types , const apr_crypto_t * f )
 ```
-
-Получите hash table type ключей, основанную на имени type и pointer на apr_crypto_block_key_type_t, который, в свою очередь, начинается с integer.
 
 **Результат:** APR_SUCCESS для успеха
 
@@ -2811,6 +2876,8 @@ crypto\apr_util\crypto_get_block_key_types(input_types input_f)
 <a id="method-capi_4f6df5af38a9d3e8"></a>
 ## `apr_crypto_get_driver`
 
+Получить структуру драйвера для имени
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2827,11 +2894,6 @@ crypto\apr_util\crypto_get_block_key_types(input_types input_f)
 APU_DECLARE ( apr_status_t ) apr_crypto_get_driver ( const apr_crypto_driver_t * * driver , const char * name , const char * params , const apu_err_t * * result , apr_pool_t * pool )
 ```
 
-Получить структуру драйвера для имени
-
-NSS: параметры могут иметь ключи "dir", "key3", "cert7"  и "secmod", за каждым из которых следует знак равенства и значение. Такие пары ключ/значение могут быть разделены пробелом или табуляцией. Если значение содержит пробел, заключите всю пару значений ключа в кавычки: "dir=My Directory".
-OpenSSL: в настоящее время параметры не поддерживаются.
-
 **Результат:** APR_SUCCESS для успеха APR_ENOTIMPL для отсутствия драйвера (когда DSO не включен) APR_EDSOOPEN, если файл драйвера DSO не открывается APR_ESYMNOTFOUND, если файл драйвера не содержит драйвера
 
 **Форма вызова [`apr_crypto_get_driver`](../crypto.lm2#L369):**
@@ -2839,6 +2901,14 @@ OpenSSL: в настоящее время параметры не поддерж
 ```lm2
 crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+NSS: параметры могут иметь ключи "dir", "key3", "cert7"  и "secmod", за каждым из которых следует знак равенства и значение. Такие пары ключ/значение могут быть разделены пробелом или табуляцией. Если значение содержит пробел, заключите всю пару значений ключа в кавычки: "dir=My Directory".
+OpenSSL: в настоящее время параметры не поддерживаются.
+
+</details>
 
 **Реализация C:** [apr_crypto.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-241)
 
@@ -2849,6 +2919,8 @@ crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_res
 
 <a id="method-capi_9fc638f157ca79a3"></a>
 ## `apr_crypto_init`
+
+Выполните однократную инициализацию. Звоните только один раз.
 
 ### Аргументы
 
@@ -2861,8 +2933,6 @@ crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_res
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_init ( apr_pool_t * pool )
 ```
-
-Выполните однократную инициализацию. Звоните только один раз.
 
 **Результат:** APR_NOTIMPL в случае отсутствия поддержки шифрования.
 
@@ -2894,6 +2964,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_e6b57c375184449b"></a>
 ## `apr_crypto_key`
 
+Создайте ключ на основе предоставленного секретного кода или фразы-пароля. Ключ очищается при очистке context и может быть повторно использован в нескольких операциях шифрования или дешифрования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2909,19 +2981,22 @@ int: matched observed = expectedStatus
 APU_DECLARE ( apr_status_t ) apr_crypto_key ( apr_crypto_key_t * * key , const apr_crypto_key_rec_t * rec , const apr_crypto_t * f , apr_pool_t * p )
 ```
 
-Создайте ключ на основе предоставленного секретного кода или фразы-пароля. Ключ очищается при очистке context и может быть повторно использован в нескольких операциях шифрования или дешифрования.
-
 **Результат:** Возвращает APR_ENOKEY, если парольная фраза отсутствует или пуста, или если при создании ключа произошла внутренняя ошибка. APR_ENOCIPHER, если type или режим не поддерживается конкретной серверной частью. APR_EKEYTYPE, если type ключа неизвестен. APR_EPADDING, если заполнение было запрошено, но не поддерживается.
 APR_ENOTIMPL, если не реализовано.
-
-Примечание. Если *key — NULL, из пула будет создан apr_crypto_key_t. Если
-*ключ не NULL, *ключ должен указывать на ранее созданную structure.
 
 **Форма вызова [`apr_crypto_key`](../crypto.lm2#L297):**
 
 ```lm2
 crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Если *key — NULL, из пула будет создан apr_crypto_key_t. Если
+*ключ не NULL, *ключ должен указывать на ранее созданную structure.
+
+</details>
 
 **Реализация C:** [apr_crypto.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-443)
 
@@ -2932,6 +3007,8 @@ crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
 
 <a id="method-capi_b7d698f2f353e928"></a>
 ## `apr_crypto_make`
+
+Создайте context для поддержки шифрования. Ключи, сертификаты, алгоритмы и другие parameter будут установлены для каждого context. Одновременно можно создать более одного context. Очистка будет автоматически зарегистрирована в данном пуле, чтобы гарантировать корректное завершение работы. NSS: на данный момент parameter не поддерживаются. OpenSSL: parameter могут иметь ключ "engine", за которым следуют знак равенства и значение.
 
 ### Аргументы
 
@@ -2947,8 +3024,6 @@ crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_make ( apr_crypto_t * * f , const apr_crypto_driver_t * driver , const char * params , apr_pool_t * pool )
 ```
-
-Создайте context для поддержки шифрования. Ключи, сертификаты, алгоритмы и другие parameter будут установлены для каждого context. Одновременно можно создать более одного context. Очистка будет автоматически зарегистрирована в данном пуле, чтобы гарантировать корректное завершение работы. NSS: на данный момент parameter не поддерживаются. OpenSSL: parameter могут иметь ключ "engine", за которым следуют знак равенства и значение.
 
 **Результат:** APR_EINVAL, если f, driver или pool равен NULL. APR_ENOENGINE, если указанный криптографический механизм не существует. APR_EINITENGINE, если этот механизм невозможно инициализировать.
 
@@ -2968,6 +3043,8 @@ crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
 <a id="method-capi_23fe10a3d3c364cd"></a>
 ## `apr_crypto_memzero`
 
+Обнулить переданный buffer так, чтобы compiler не мог удалить это обнуление при оптимизации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2980,8 +3057,6 @@ crypto\apr_util\crypto_make(input_f input_driver input_params input_pool)
 ```c
 APU_DECLARE ( apr_status_t ) apr_crypto_memzero ( void * buffer , apr_size_t size )
 ```
-
-Обнулить переданный buffer так, чтобы compiler не мог удалить это обнуление при оптимизации.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -3000,6 +3075,8 @@ crypto\apr_util\crypto_memzero(input_buffer input_size)
 
 <a id="method-capi_67da53c606587b9c"></a>
 ## `apr_crypto_passphrase`
+
+Создайте ключ на основе заданной фразы-пароля. По умолчанию для генерации ключа из парольной фразы используется алгоритм PBKDF2. Ожидается, что одна и та же фраза-пароль будет генерировать один и тот же ключ независимо от используемой серверной криптоплатформы. Ключ очищается при очистке context и может быть повторно использован в нескольких операциях шифрования или дешифрования.
 
 ### Аргументы
 
@@ -3024,20 +3101,23 @@ crypto\apr_util\crypto_memzero(input_buffer input_size)
 APU_DECLARE ( apr_status_t ) apr_crypto_passphrase ( apr_crypto_key_t * * key , apr_size_t * ivSize , const char * pass , apr_size_t passLen , const unsigned char * salt , apr_size_t saltLen , const apr_crypto_block_key_type_e type , const apr_crypto_block_key_mode_e mode , const int doPad , const int iterations , const apr_crypto_t * f , apr_pool_t * p )
 ```
 
-Создайте ключ на основе заданной фразы-пароля. По умолчанию для генерации ключа из парольной фразы используется алгоритм PBKDF2. Ожидается, что одна и та же фраза-пароль будет генерировать один и тот же ключ независимо от используемой серверной криптоплатформы. Ключ очищается при очистке context и может быть повторно использован в нескольких операциях шифрования или дешифрования.
-
 **Результат:** Возвращает APR_ENOKEY, если парольная фраза отсутствует или пуста, или если при создании ключа произошла внутренняя ошибка. APR_ENOCIPHER, если type или режим не поддерживается конкретной серверной частью. APR_EKEYTYPE, если type ключа неизвестен. APR_EPADDING, если заполнение было запрошено, но не поддерживается.
 APR_ENOTIMPL, если не реализовано.
-
-Примечание. Если *key — NULL, из пула будет создан apr_crypto_key_t. Если
-*ключ не NULL, *ключ должен указывать на ранее созданную structure.
-устарел: заменен на apr_crypto_key().
 
 **Форма вызова [`apr_crypto_passphrase`](../crypto.lm2#L275):**
 
 ```lm2
 crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Если *key — NULL, из пула будет создан apr_crypto_key_t. Если
+*ключ не NULL, *ключ должен указывать на ранее созданную structure.
+устарел: заменен на apr_crypto_key().
+
+</details>
 
 **Реализация C:** [apr_crypto.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-477)
 
@@ -3048,6 +3128,8 @@ crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLe
 
 <a id="method-capi_c43a0e80529fa71f"></a>
 ## `apr_crypto_shutdown`
+
+Завершите работу криптобиблиотеки.
 
 ### Аргументы
 
@@ -3061,17 +3143,20 @@ crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLe
 APU_DECLARE ( apr_status_t ) apr_crypto_shutdown ( const apr_crypto_driver_t * driver )
 ```
 
-Завершите работу криптобиблиотеки.
-
 **Результат:** Возвращает APR_ENOTIMPL, если не поддерживается.
-
-Примечание. Ожидается, что после завершения работы function инициализации можно будет вызвать снова.
 
 **Форма вызова [`apr_crypto_shutdown`](../crypto.lm2#L491):**
 
 ```lm2
 crypto\apr_util\crypto_shutdown(input_driver)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Ожидается, что после завершения работы function инициализации можно будет вызвать снова.
+
+</details>
 
 **Реализация C:** [apr_crypto.c:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-657)
 
@@ -3082,6 +3167,8 @@ crypto\apr_util\crypto_shutdown(input_driver)
 
 <a id="method-capi_c811f3898dfb9c57"></a>
 ## `apr_date_checkmask`
+
+Сравнение string с mask. mask проверяет точное совпадение любого другого символа.
 
 ### Аргументы
 
@@ -3095,8 +3182,6 @@ crypto\apr_util\crypto_shutdown(input_driver)
 ```c
 APU_DECLARE ( int ) apr_date_checkmask ( const char * data , const char * mask )
 ```
-
-Сравнение string с mask. mask проверяет точное совпадение любого другого символа.
 
 **Результат:** 1, если string совпадает, 0 в противном случае.
 
@@ -3116,6 +3201,8 @@ os\time\apr_util\date_checkmask(input_data input_mask)
 <a id="method-capi_6b368021b454eb48"></a>
 ## `apr_date_parse_http`
 
+Анализирует дату HTTP в одной из трех стандартных форм:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3128,12 +3215,6 @@ os\time\apr_util\date_checkmask(input_data input_mask)
 APU_DECLARE ( apr_time_t ) apr_date_parse_http ( const char * date )
 ```
 
-Анализирует дату HTTP в одной из трех стандартных форм:
-
-Вс, 06 ноя 1994 08:49:37 GMT  ; RFC 822, обновлено RFC 1123
-воскресенье, 06-ноябрь-94 08:49:37 GMT ; RFC 850, устарело RFC 1036
-Sun ноя 6 08:49:37 1994       ; ANSI C's asctime() format
-
 **Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
 
 **Форма вызова [`apr_date_parse_http`](../os.lm2#L13999):**
@@ -3141,6 +3222,15 @@ Sun ноя 6 08:49:37 1994       ; ANSI C's asctime() format
 ```lm2
 os\time\apr_util\date_parse_http(input_date)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вс, 06 ноя 1994 08:49:37 GMT  ; RFC 822, обновлено RFC 1123
+воскресенье, 06-ноябрь-94 08:49:37 GMT ; RFC 850, устарело RFC 1036
+Sun ноя 6 08:49:37 1994       ; ANSI C's asctime() format
+
+</details>
 
 **Реализация C:** [apr_date.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-145)
 
@@ -3151,6 +3241,8 @@ os\time\apr_util\date_parse_http(input_date)
 
 <a id="method-capi_6bc8f1e28e0ba5d1"></a>
 ## `apr_date_parse_rfc`
+
+Анализирует string, похожую на RFC 822 date. Это сделано для облегчения анализа дат. Следовательно, это будет анализировать более широкий диапазон дат, чем apr_date_parse_http.
 
 ### Аргументы
 
@@ -3164,7 +3256,16 @@ os\time\apr_util\date_parse_http(input_date)
 APU_DECLARE ( apr_time_t ) apr_date_parse_rfc ( const char * date )
 ```
 
-Анализирует string, похожую на RFC 822 date. Это сделано для облегчения анализа дат. Следовательно, это будет анализировать более широкий диапазон дат, чем apr_date_parse_http.
+**Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
+
+**Форма вызова [`apr_date_parse_rfc`](../os.lm2#L14008):**
+
+```lm2
+os\time\apr_util\date_parse_rfc(input_date)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Известная почтовая программа (или плакат, если почтовая программа неизвестна), которую видели в дикой природе, включена в неизвестные format.
 
@@ -3175,13 +3276,7 @@ Sun Nov 6 08:49:37 1994       ; ANSI C format asctime() Sun, 6 ноя 1994 08:49
 Вс, 6 ноя 94 08:49:37 GMT     ; RFC 822
 Вс, 06 ноя 94 08:49 GMT       ; Unknown [drtr\@ast.cam.ac.uk] Вс, 6 ноя 94 08:49 GMT        ; Unknown [drtr\@ast.cam.ac.uk] Вс, 06 ноя 94 8:49:37 GMT     ; Unknown [Elm 70.85] Вс, 6 ноя 94 8:49:37 GMT      ; Неизвестно [Вяз 70.85]
 
-**Результат:** количество микросекунд apr_time_t с момента 1 января 1970 GMT,  или 0, если оно выходит за пределы диапазона или если дата недействительна.
-
-**Форма вызова [`apr_date_parse_rfc`](../os.lm2#L14008):**
-
-```lm2
-os\time\apr_util\date_parse_rfc(input_date)
-```
+</details>
 
 **Реализация C:** [apr_date.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-319)
 
@@ -3192,6 +3287,8 @@ os\time\apr_util\date_parse_rfc(input_date)
 
 <a id="method-capi_ec09b7891bd18b77"></a>
 ## `apr_dbd_check_conn`
+
+check_conn: проверить состояние подключения к базе данных.
 
 ### Аргументы
 
@@ -3206,8 +3303,6 @@ os\time\apr_util\date_parse_rfc(input_date)
 ```c
 APU_DECLARE ( int ) apr_dbd_check_conn ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle )
 ```
-
-check_conn: проверить состояние подключения к базе данных.
 
 **Результат:** APR_SUCCESS или ошибка
 
@@ -3227,6 +3322,8 @@ db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
 <a id="method-capi_a0419a6ef21d4ade"></a>
 ## `apr_dbd_close`
 
+apr_dbd_close: закрыть соединение с серверной частью.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3239,8 +3336,6 @@ db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_close ( const apr_dbd_driver_t * driver , apr_dbd_t * handle )
 ```
-
-apr_dbd_close: закрыть соединение с серверной частью.
 
 **Результат:** APR_SUCCESS для статуса успеха или ошибки.
 
@@ -3260,6 +3355,8 @@ db\sql\apr_util\dbd_close(input_driver input_handle)
 <a id="method-capi_cd8bef857be86de5"></a>
 ## `apr_dbd_datum_get`
 
+apr_dbd_datum_get: получить двоичную запись из строки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3275,8 +3372,6 @@ db\sql\apr_util\dbd_close(input_driver input_handle)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_datum_get ( const apr_dbd_driver_t * driver , apr_dbd_row_t * row , int col , apr_dbd_type_e type , void * data )
 ```
-
-apr_dbd_datum_get: получить двоичную запись из строки
 
 **Результат:** APR_SUCCESS в случае успеха, APR_ENOENT, если данные NULL или APR_EGENERAL.
 
@@ -3296,6 +3391,8 @@ db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_
 <a id="method-capi_3deef951a4aaabff"></a>
 ## `apr_dbd_error`
 
+apr_dbd_error: получить текущее сообщение об ошибке (если есть)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3309,8 +3406,6 @@ db\sql\apr_util\dbd_datum_get(input_driver input_row input_col input_type input_
 ```c
 APU_DECLARE ( const char * ) apr_dbd_error ( const apr_dbd_driver_t * driver , apr_dbd_t * handle , int errnum )
 ```
-
-apr_dbd_error: получить текущее сообщение об ошибке (если есть)
 
 **Результат:** текущее сообщение об ошибке базы данных или сообщение об errnum (зависит от реализации, игнорируется ли errnum)
 
@@ -3330,6 +3425,8 @@ db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
 <a id="method-capi_accc3489094b6d87"></a>
 ## `apr_dbd_escape`
 
+apr_dbd_escape: экранируйте string, чтобы ее можно было безопасно использовать в запросе/выборе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3344,8 +3441,6 @@ db\sql\apr_util\dbd_error(input_driver input_handle input_errnum)
 ```c
 APU_DECLARE ( const char * ) apr_dbd_escape ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * string , apr_dbd_t * handle )
 ```
-
-apr_dbd_escape: экранируйте string, чтобы ее можно было безопасно использовать в запросе/выборе.
 
 **Результат:** сбежавшая, безопасная string
 
@@ -3365,6 +3460,8 @@ db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
 <a id="method-capi_7b3340a9777762f7"></a>
 ## `apr_dbd_get_driver`
 
+apr_dbd_get_driver: получить структуру драйвера для имени.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3378,8 +3475,6 @@ db\sql\apr_util\dbd_escape(input_driver input_pool input_string input_handle)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_get_driver ( apr_pool_t * pool , const char * name , const apr_dbd_driver_t * * driver )
 ```
-
-apr_dbd_get_driver: получить структуру драйвера для имени.
 
 **Результат:** APR_SUCCESS для успеха APR_ENOTIMPL для отсутствия драйвера (когда DSO не включен) APR_EDSOOPEN, если файл драйвера DSO не открывается APR_ESYMNOTFOUND, если файл драйвера не содержит драйвера
 
@@ -3399,6 +3494,8 @@ db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
 <a id="method-capi_5a02ce0175e4c020"></a>
 ## `apr_dbd_get_entry`
 
+apr_dbd_get_entry: получить запись из строки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3412,8 +3509,6 @@ db\sql\apr_util\dbd_get_driver(input_pool input_name input_driver)
 ```c
 APU_DECLARE ( const char * ) apr_dbd_get_entry ( const apr_dbd_driver_t * driver , apr_dbd_row_t * row , int col )
 ```
-
-apr_dbd_get_entry: получить запись из строки
 
 **Результат:** значение из строки или NULL, если столбец выходит за пределы.
 
@@ -3433,6 +3528,8 @@ db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
 <a id="method-capi_68a6a19f0d5a349b"></a>
 ## `apr_dbd_get_name`
 
+apr_dbd_get_name: получить имя записи из набора результатов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3446,8 +3543,6 @@ db\sql\apr_util\dbd_get_entry(input_driver input_row input_col)
 ```c
 APU_DECLARE ( const char * ) apr_dbd_get_name ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res , int col )
 ```
-
-apr_dbd_get_name: получить имя записи из набора результатов.
 
 **Результат:** имя записи или NULL, если столбец выходит за пределы.
 
@@ -3467,6 +3562,8 @@ db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
 <a id="method-capi_4f118a40cefee3cf"></a>
 ## `apr_dbd_get_row`
 
+apr_dbd_get_row: получить строку из набора результатов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3482,8 +3579,6 @@ db\sql\apr_util\dbd_get_name(input_driver input_res input_col)
 ```c
 APU_DECLARE ( int ) apr_dbd_get_row ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_results_t * res , apr_dbd_row_t * * row , int rownum )
 ```
-
-apr_dbd_get_row: получить строку из набора результатов.
 
 **Результат:** 0 — успех, -1 — число строк выходит за пределы допустимого диапазона или данные завершены.
 
@@ -3503,6 +3598,8 @@ db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_ro
 <a id="method-capi_b5a20d7783e3a70d"></a>
 ## `apr_dbd_init`
 
+apr_dbd_init: выполнить однократную инициализацию. Звоните только один раз.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3514,8 +3611,6 @@ db\sql\apr_util\dbd_get_row(input_driver input_pool input_res input_row input_ro
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbd_init ( apr_pool_t * pool )
 ```
-
-apr_dbd_init: выполнить однократную инициализацию. Звоните только один раз.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -3535,6 +3630,8 @@ db\sql\apr_util\dbd_init(input_pool)
 <a id="method-capi_ecdcc3ba5f672b2d"></a>
 ## `apr_dbd_name`
 
+apr_dbd_name: узнать имя драйвера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3546,8 +3643,6 @@ db\sql\apr_util\dbd_init(input_pool)
 ```c
 APU_DECLARE ( const char * ) apr_dbd_name ( const apr_dbd_driver_t * driver )
 ```
-
-apr_dbd_name: узнать имя драйвера
 
 **Результат:** - имя
 
@@ -3567,6 +3662,8 @@ db\sql\apr_util\dbd_name(input_driver)
 <a id="method-capi_3913aa85c9090c39"></a>
 ## `apr_dbd_native_handle`
 
+apr_dbd_native_handle: получить собственный handle базовой базы данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3579,8 +3676,6 @@ db\sql\apr_util\dbd_name(input_driver)
 ```c
 APU_DECLARE ( void * ) apr_dbd_native_handle ( const apr_dbd_driver_t * driver , apr_dbd_t * handle )
 ```
-
-apr_dbd_native_handle: получить собственный handle базовой базы данных.
 
 **Результат:** - родная ручка
 
@@ -3600,6 +3695,8 @@ db\sql\apr_util\dbd_native_handle(input_driver input_handle)
 <a id="method-capi_82aed1ebad0c77a3"></a>
 ## `apr_dbd_num_cols`
 
+apr_dbd_num_cols: получить количество столбцов в наборе результатов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3612,8 +3709,6 @@ db\sql\apr_util\dbd_native_handle(input_driver input_handle)
 ```c
 APU_DECLARE ( int ) apr_dbd_num_cols ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res )
 ```
-
-apr_dbd_num_cols: получить количество столбцов в наборе результатов.
 
 **Результат:** количество столбцов
 
@@ -3633,6 +3728,8 @@ db\sql\apr_util\dbd_num_cols(input_driver input_res)
 <a id="method-capi_d5a16780e10b13f9"></a>
 ## `apr_dbd_num_tuples`
 
+apr_dbd_num_tuples: получить количество строк в наборе результатов синхронного выбора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3645,8 +3742,6 @@ db\sql\apr_util\dbd_num_cols(input_driver input_res)
 ```c
 APU_DECLARE ( int ) apr_dbd_num_tuples ( const apr_dbd_driver_t * driver , apr_dbd_results_t * res )
 ```
-
-apr_dbd_num_tuples: получить количество строк в наборе результатов синхронного выбора.
 
 **Результат:** количество строк или -1, если результаты асинхронные
 
@@ -3666,6 +3761,8 @@ db\sql\apr_util\dbd_num_tuples(input_driver input_res)
 <a id="method-capi_1dc9920e6c348060"></a>
 ## `apr_dbd_open`
 
+apr_dbd_open: открыть соединение с серверной частью.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3681,17 +3778,20 @@ db\sql\apr_util\dbd_num_tuples(input_driver input_res)
 APU_DECLARE ( apr_status_t ) apr_dbd_open ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * params , apr_dbd_t * * handle )
 ```
 
-apr_dbd_open: открыть соединение с серверной частью.
-
 **Результат:** APR_SUCCESS для успеха APR_EGENERAL, если драйвер существует, но соединение не удалось
-
-см.: apr_dbd_open_ex
 
 **Форма вызова [`apr_dbd_open`](../db.lm2#L21640):**
 
 ```lm2
 db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: apr_dbd_open_ex
+
+</details>
 
 **Реализация C:** [apr_dbd.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-235)
 
@@ -3702,6 +3802,8 @@ db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
 
 <a id="method-capi_75d9368837832de1"></a>
 ## `apr_dbd_open_ex`
+
+apr_dbd_open_ex: открыть соединение с серверной частью.
 
 ### Аргументы
 
@@ -3719,16 +3821,6 @@ db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
 APU_DECLARE ( apr_status_t ) apr_dbd_open_ex ( const apr_dbd_driver_t * driver , apr_pool_t * pool , const char * params , apr_dbd_t * * handle , const char * * error )
 ```
 
-apr_dbd_open_ex: открыть соединение с серверной частью.
-
-PostgreSQL: параметры передаются непосредственно в function PQconnectdb() (более подробную информацию о синтаксисе см. в документации PostgreSQL).
-SQLite2: параметры разделяются на двоеточие: первая часть используется как имя файла, а вторая часть преобразуется в integer и используется как файловый режим.
-SQLite3: параметры передаются непосредственно в function sqlite3_open() как имя файла, который нужно открыть (более подробную информацию можно найти в документации по SQLite3).
-Oracle: параметры могут иметь ключи "user", "pass", "dbname"  и "server", за каждым из которых следует знак равенства и значение. Такие пары ключ/значение могут быть разделены пробелом, CR, LF, tab, точкой с запятой, вертикальной чертой или запятой.
-MySQL: параметры могут иметь ключи "host", "port", "user", "pass",
-"dbname", "sock", "flags" "fldsz", "group"  и "reconnect", за каждым из которых следует знак равенства и значение. Такие пары ключ/значение могут быть разделены пробелом, CR, LF, tab, точкой с запятой, вертикальной чертой или запятой. На данный момент "flags" может распознавать только CLIENT_FOUND_ROWS (подробности см. в руководстве MySQL). Значение, связанное с "fldsz", определяет максимальный объем memory (в byte) для каждого field в наборе результатов подготовленных операторов. По умолчанию это значение 1 MB. . Значение, связанное с "group", определяет, какую группу из файла конфигурации использовать (см. параметр MYSQL_READ_DEFAULT_GROUP function mysql_options() в руководстве MySQL).
-По умолчанию для параметра Reconnect установлено значение 1 (т. е. true).
-
 **Результат:** APR_SUCCESS для успеха APR_EGENERAL, если драйвер существует, но соединение не удалось
 
 **Форма вызова [`apr_dbd_open_ex`](../db.lm2#L21622):**
@@ -3736,6 +3828,20 @@ MySQL: параметры могут иметь ключи "host", "port", "user
 ```lm2
 db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+PostgreSQL: параметры передаются непосредственно в function PQconnectdb() (более подробную информацию о синтаксисе см. в документации PostgreSQL). SQLite2: параметры разделяются на двоеточие: первая часть используется как имя файла, а вторая часть преобразуется в integer и используется как файловый режим. SQLite3: параметры передаются непосредственно в function sqlite3_open() как имя файла, который нужно открыть (более подробную информацию можно найти в документации по SQLite3).
+
+Oracle: параметры могут иметь ключи "user", "pass", "dbname"  и "server", за каждым из которых следует знак равенства и значение. Такие пары ключ/значение могут быть разделены пробелом, CR, LF, tab, точкой с запятой, вертикальной чертой или запятой. MySQL: параметры могут иметь ключи "host", "port", "user", "pass",
+"dbname", "sock", "flags" "fldsz", "group"  и "reconnect", за каждым из которых следует знак равенства и значение.
+
+Такие пары ключ/значение могут быть разделены пробелом, CR, LF, tab, точкой с запятой, вертикальной чертой или запятой. На данный момент "flags" может распознавать только CLIENT_FOUND_ROWS (подробности см. в руководстве MySQL). Значение, связанное с "fldsz", определяет максимальный объем memory (в byte) для каждого field в наборе результатов подготовленных операторов.
+
+По умолчанию это значение 1 MB. . Значение, связанное с "group", определяет, какую группу из файла конфигурации использовать (см. параметр MYSQL_READ_DEFAULT_GROUP function mysql_options() в руководстве MySQL). По умолчанию для параметра Reconnect установлено значение 1 (т. е. true).
+
+</details>
 
 **Реализация C:** [apr_dbd.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-213)
 
@@ -3746,6 +3852,8 @@ db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle in
 
 <a id="method-capi_4da9dde6840d4781"></a>
 ## `apr_dbd_pbquery`
+
+apr_dbd_pbquery: запрос с использованием подготовленного оператора + двоичные аргументы
 
 ### Аргументы
 
@@ -3763,8 +3871,6 @@ db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle in
 ```c
 APU_DECLARE ( int ) apr_dbd_pbquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , const void * * args )
 ```
-
-apr_dbd_pbquery: запрос с использованием подготовленного оператора + двоичные аргументы
 
 **Результат:** 0 для кода успеха или ошибки.
 
@@ -3784,6 +3890,8 @@ db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows inp
 <a id="method-capi_6758ed56751e4344"></a>
 ## `apr_dbd_pbselect`
 
+apr_dbd_pbselect: выберите, используя подготовленный оператор + двоичные аргументы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3801,8 +3909,6 @@ db\sql\apr_util\dbd_pbquery(input_driver input_pool input_handle input_nrows inp
 ```c
 APU_DECLARE ( int ) apr_dbd_pbselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , const void * * args )
 ```
-
-apr_dbd_pbselect: выберите, используя подготовленный оператор + двоичные аргументы
 
 **Результат:** 0 для кода успеха или ошибки.
 
@@ -3822,6 +3928,8 @@ db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res inpu
 <a id="method-capi_4306b2ba5257e0f7"></a>
 ## `apr_dbd_pquery`
 
+apr_dbd_pquery: запрос с использованием подготовленного оператора + аргументы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3839,8 +3947,6 @@ db\sql\apr_util\dbd_pbselect(input_driver input_pool input_handle input_res inpu
 ```c
 APU_DECLARE ( int ) apr_dbd_pquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , int nargs , const char * * args )
 ```
-
-apr_dbd_pquery: запрос с использованием подготовленного оператора + аргументы
 
 **Результат:** 0 для кода успеха или ошибки.
 
@@ -3860,6 +3966,8 @@ db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows inpu
 <a id="method-capi_ca87bd9112208903"></a>
 ## `apr_dbd_prepare`
 
+apr_dbd_prepare: подготовить заявление
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3877,17 +3985,6 @@ db\sql\apr_util\dbd_pquery(input_driver input_pool input_handle input_nrows inpu
 APU_DECLARE ( int ) apr_dbd_prepare ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , const char * query , const char * label , apr_dbd_prepared_t * * statement )
 ```
 
-apr_dbd_prepare: подготовить заявление
-
-Для указания parameter подготовленного запроса используйте \%s, \%d и т.д.
-(полный список см. ниже) вместо синтаксиса parameter, специфичных для базы данных (например, для PostgreSQL это будет $1, $2, , для SQLite3 это будет ?
-и т. д.).  Например: "SELECT name FROM customers WHERE name=%s" будет запросом, который понимает эта function.
-Вот полный список спецификаторов format, которые понимает эта function, и чему они соответствуют в SQL: \%hhd (TINY INT), \%hhu (UNSIGNED
-TINY INT), \%hd (SHORT), \%hu (UNSIGNED SHORT), \%d (INT), \%u (UNSIGNED
-INT), \%ld (LONG), \%lu (UNSIGNED LONG), \%lld (LONG LONG), \%llu (UNSIGNED LONG LONG), \%f (FLOAT, REAL), \%lf (DOUBLE PRECISION), \%s) (VARCHAR), \%pDt (TEXT), \%pDi (TIME), \%pDd (DATE), \%pDa (DATETIME),
-\%pDs (TIMESTAMP), \%pDz (TIMESTAMP WITH TIME ZONE), \%pDb (BLOB), \%pDc
-(CLOB) and \%pDn (NULL). Не все базы данных поддерживают все эти type, поэтому базовый драйвер будет пытаться использовать "best match", где это возможно. Символ \%, за которым следует любая буква, не указанная в приведенном выше списке, будет интерпретироваться как VARCHAR (т. е. \%s).
-
 **Результат:** 0 для кода успеха или ошибки.
 
 **Форма вызова [`apr_dbd_prepare`](../db.lm2#L21717):**
@@ -3895,6 +3992,23 @@ INT), \%ld (LONG), \%lu (UNSIGNED LONG), \%lld (LONG LONG), \%llu (UNSIGNED LONG
 ```lm2
 db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query input_label input_statement)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Для указания parameter подготовленного запроса используйте \%s, \%d и т.д.
+(полный список см. ниже) вместо синтаксиса parameter, специфичных для базы данных (например, для PostgreSQL это будет $1, $2, , для SQLite3 это будет ?
+и т. д.). Например: "SELECT name FROM customers WHERE name=%s" будет запросом, который понимает эта function.
+
+Вот полный список спецификаторов format, которые понимает эта function, и чему они соответствуют в SQL: \%hhd (TINY INT), \%hhu (UNSIGNED
+TINY INT), \%hd (SHORT), \%hu (UNSIGNED SHORT), \%d (INT), \%u (UNSIGNED
+INT), \%ld (LONG), \%lu (UNSIGNED LONG), \%lld (LONG LONG), \%llu (UNSIGNED LONG LONG), \%f (FLOAT, REAL), \%lf (DOUBLE PRECISION), \%s) (VARCHAR), \%pDt (TEXT), \%pDi (TIME), \%pDd (DATE), \%pDa (DATETIME),
+\%pDs (TIMESTAMP), \%pDz (TIMESTAMP WITH TIME ZONE), \%pDb (BLOB), \%pDc
+(CLOB) and \%pDn (NULL).
+
+Не все базы данных поддерживают все эти type, поэтому базовый драйвер будет пытаться использовать "best match", где это возможно. Символ \%, за которым следует любая буква, не указанная в приведенном выше списке, будет интерпретироваться как VARCHAR (т. е. \%s).
+
+</details>
 
 **Реализация C:** [apr_dbd.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-367)
 
@@ -3905,6 +4019,8 @@ db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query inp
 
 <a id="method-capi_301b14438ea34b9d"></a>
 ## `apr_dbd_pselect`
+
+apr_dbd_pselect: выберите с помощью подготовленного оператора + аргументы
 
 ### Аргументы
 
@@ -3925,8 +4041,6 @@ db\sql\apr_util\dbd_prepare(input_driver input_pool input_handle input_query inp
 APU_DECLARE ( int ) apr_dbd_pselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , int nargs , const char * * args )
 ```
 
-apr_dbd_pselect: выберите с помощью подготовленного оператора + аргументы
-
 **Результат:** 0 для кода успеха или ошибки.
 
 **Форма вызова [`apr_dbd_pselect`](../db.lm2#L21854):**
@@ -3944,6 +4058,8 @@ db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input
 
 <a id="method-capi_6de3d6ed4849493a"></a>
 ## `apr_dbd_pvbquery`
+
+apr_dbd_pvbquery: запрос с использованием подготовленного оператора + двоичные аргументы
 
 ### Аргументы
 
@@ -3964,13 +4080,16 @@ db\sql\apr_util\dbd_pselect(input_driver input_pool input_handle input_res input
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvbquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , ... )
 ```
 
-apr_dbd_pvbquery: запрос с использованием подготовленного оператора + двоичные аргументы
-
-... - список varargs двоичных аргументов
-
 **Результат:** 0 для кода успеха или ошибки.
 
 **Форма вызова `apr_dbd_pvbquery`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+... - список varargs двоичных аргументов
+
+</details>
 
 **Реализация C:** [apr_dbd.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-541)
 
@@ -3981,6 +4100,8 @@ apr_dbd_pvbquery: запрос с использованием подготов�
 
 <a id="method-capi_c66a9a5a109a231a"></a>
 ## `apr_dbd_pvbselect`
+
+apr_dbd_pvbselect: выберите, используя подготовленный оператор + двоичные аргументы
 
 ### Аргументы
 
@@ -4002,13 +4123,16 @@ apr_dbd_pvbquery: запрос с использованием подготов�
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvbselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , ... )
 ```
 
-apr_dbd_pvbselect: выберите, используя подготовленный оператор + двоичные аргументы
-
-... - список varargs двоичных аргументов
-
 **Результат:** 0 для кода успеха или ошибки.
 
 **Форма вызова `apr_dbd_pvbselect`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+... - список varargs двоичных аргументов
+
+</details>
 
 **Реализация C:** [apr_dbd.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-554)
 
@@ -4019,6 +4143,8 @@ apr_dbd_pvbselect: выберите, используя подготовленн
 
 <a id="method-capi_6be10522cff7f7dd"></a>
 ## `apr_dbd_pvquery`
+
+apr_dbd_pvquery: запрос с использованием подготовленного оператора + аргументы
 
 ### Аргументы
 
@@ -4039,13 +4165,16 @@ apr_dbd_pvbselect: выберите, используя подготовленн
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvquery ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , int * nrows , apr_dbd_prepared_t * statement , ... )
 ```
 
-apr_dbd_pvquery: запрос с использованием подготовленного оператора + аргументы
-
-... - список переменных аргументов
-
 **Результат:** 0 для кода успеха или ошибки.
 
 **Форма вызова `apr_dbd_pvquery`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+... - список переменных аргументов
+
+</details>
 
 **Реализация C:** [apr_dbd.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-496)
 
@@ -4056,6 +4185,8 @@ apr_dbd_pvquery: запрос с использованием подготовл
 
 <a id="method-capi_dad671ab628af7bd"></a>
 ## `apr_dbd_pvselect`
+
+apr_dbd_pvselect: выберите с помощью подготовленного оператора + аргументы
 
 ### Аргументы
 
@@ -4077,13 +4208,16 @@ apr_dbd_pvquery: запрос с использованием подготовл
 APU_DECLARE_NONSTD ( int ) apr_dbd_pvselect ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , apr_dbd_prepared_t * statement , int random , ... )
 ```
 
-apr_dbd_pvselect: выберите с помощью подготовленного оператора + аргументы
-
-... - список переменных аргументов
-
 **Результат:** 0 для кода успеха или ошибки.
 
 **Форма вызова `apr_dbd_pvselect`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+... - список переменных аргументов
+
+</details>
 
 **Реализация C:** [apr_dbd.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-509)
 
@@ -4094,6 +4228,8 @@ apr_dbd_pvselect: выберите с помощью подготовленно�
 
 <a id="method-capi_2dfcaea9b96b059f"></a>
 ## `apr_dbd_query`
+
+apr_dbd_query: выполнить запрос SQL, который не возвращает набор результатов.
 
 ### Аргументы
 
@@ -4109,8 +4245,6 @@ apr_dbd_pvselect: выберите с помощью подготовленно�
 ```c
 APU_DECLARE ( int ) apr_dbd_query ( const apr_dbd_driver_t * driver , apr_dbd_t * handle , int * nrows , const char * statement )
 ```
-
-apr_dbd_query: выполнить запрос SQL, который не возвращает набор результатов.
 
 **Результат:** 0 для кода успеха или ошибки.
 
@@ -4130,6 +4264,8 @@ db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
 <a id="method-capi_62a68b8865d915f3"></a>
 ## `apr_dbd_select`
 
+apr_dbd_select: выполнить запрос SQL, который возвращает набор результатов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4146,8 +4282,6 @@ db\sql\apr_util\dbd_query(input_driver input_handle input_nrows input_statement)
 ```c
 APU_DECLARE ( int ) apr_dbd_select ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_results_t * * res , const char * statement , int random )
 ```
-
-apr_dbd_select: выполнить запрос SQL, который возвращает набор результатов.
 
 **Результат:** 0 для кода успеха или ошибки.
 
@@ -4167,6 +4301,8 @@ db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_
 <a id="method-capi_614a4ae39d730047"></a>
 ## `apr_dbd_set_dbname`
 
+apr_dbd_set_dbname: выберите имя базы данных. Может быть неактивен, если не поддерживается.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4181,8 +4317,6 @@ db\sql\apr_util\dbd_select(input_driver input_pool input_handle input_res input_
 ```c
 APU_DECLARE ( int ) apr_dbd_set_dbname ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , const char * name )
 ```
-
-apr_dbd_set_dbname: выберите имя базы данных. Может быть неактивен, если не поддерживается.
 
 **Результат:** 0 для кода успеха или ошибки.
 
@@ -4202,6 +4336,8 @@ db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 <a id="method-capi_7db1e1860bf07ebe"></a>
 ## `apr_dbd_transaction_end`
 
+apr_dbd_transaction_end: завершить транзакцию (фиксация в случае успеха, откат в случае ошибки). Может быть, нет операции.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4215,8 +4351,6 @@ db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_end ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_transaction_t * trans )
 ```
-
-apr_dbd_transaction_end: завершить транзакцию (фиксация в случае успеха, откат в случае ошибки). Может быть, нет операции.
 
 **Результат:** 0 для кода успеха или ошибки.
 
@@ -4236,6 +4370,8 @@ db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
 <a id="method-capi_0de1514c4ba9fff3"></a>
 ## `apr_dbd_transaction_mode_get`
 
+apr_dbd_transaction_mode_get: получить режим транзакции
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4248,8 +4384,6 @@ db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_mode_get ( const apr_dbd_driver_t * driver , apr_dbd_transaction_t * trans )
 ```
-
-apr_dbd_transaction_mode_get: получить режим транзакции
 
 **Результат:** способ транзакции
 
@@ -4281,6 +4415,8 @@ int: matches observed = expected
 <a id="method-capi_3f9f461b6f2e2de6"></a>
 ## `apr_dbd_transaction_mode_set`
 
+apr_dbd_transaction_mode_set: установить режим транзакции
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4294,8 +4430,6 @@ int: matches observed = expected
 ```c
 APU_DECLARE ( int ) apr_dbd_transaction_mode_set ( const apr_dbd_driver_t * driver , apr_dbd_transaction_t * trans , int mode )
 ```
-
-apr_dbd_transaction_mode_set: установить режим транзакции
 
 **Результат:** режим транзакции, действующий после звонка
 
@@ -4315,6 +4449,8 @@ db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
 <a id="method-capi_737c2c23dc136946"></a>
 ## `apr_dbd_transaction_start`
 
+apr_dbd_transaction_start: начать транзакцию. Может быть, нет операции.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4330,10 +4466,6 @@ db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
 APU_DECLARE ( int ) apr_dbd_transaction_start ( const apr_dbd_driver_t * driver , apr_pool_t * pool , apr_dbd_t * handle , apr_dbd_transaction_t * * trans )
 ```
 
-apr_dbd_transaction_start: начать транзакцию. Может быть, нет операции.
-
-Обратите внимание, что режимы транзакций, устанавливаемые вызовом apr_dbd_transaction_mode_set(), будут влиять на все вызовы запроса/выбора в транзакции. По умолчанию любая ошибка в запросе/выборе во время транзакции приведет к тому, что транзакция унаследует error code, и любые дальнейшие вызовы запроса/выбора немедленно завершатся ошибкой. Переведите транзакцию в режим «игнорировать ошибки " mode to avoid that. Use "rollback», чтобы выполнить явный откат.
-
 **Результат:** 0 для кода успеха или ошибки.
 
 **Форма вызова [`apr_dbd_transaction_start`](../db.lm2#L21781):**
@@ -4341,6 +4473,13 @@ apr_dbd_transaction_start: начать транзакцию. Может быт�
 ```lm2
 db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что режимы транзакций, устанавливаемые вызовом apr_dbd_transaction_mode_set(), будут влиять на все вызовы запроса/выбора в транзакции. По умолчанию любая ошибка в запросе/выборе во время транзакции приведет к тому, что транзакция унаследует error code, и любые дальнейшие вызовы запроса/выбора немедленно завершатся ошибкой. Переведите транзакцию в режим «игнорировать ошибки " mode to avoid that. Use "rollback», чтобы выполнить явный откат.
+
+</details>
 
 **Реализация C:** [apr_dbd.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-242)
 
@@ -4352,6 +4491,8 @@ db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input
 <a id="method-capi_7026fee57f8e0ae9"></a>
 ## `apr_dbm_close`
 
+Закройте файл dbm, ранее открытый apr_dbm_open.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4361,8 +4502,6 @@ db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input
 ```c
 APU_DECLARE ( void ) apr_dbm_close ( apr_dbm_t * dbm )
 ```
-
-Закройте файл dbm, ранее открытый apr_dbm_open.
 
 **Нативный результат:** `void`.
 
@@ -4382,6 +4521,8 @@ db\apr_util\dbm_close(input_dbm)
 <a id="method-capi_24b7bb54c796a78b"></a>
 ## `apr_dbm_delete`
 
+Удаление значения record dbm по ключу Удаление несуществующей record не является ошибкой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4394,8 +4535,6 @@ db\apr_util\dbm_close(input_dbm)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_delete ( apr_dbm_t * dbm , apr_datum_t key )
 ```
-
-Удаление значения record dbm по ключу Удаление несуществующей record не является ошибкой.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -4427,6 +4566,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_edb335f19c671368"></a>
 ## `apr_dbm_exists`
 
+Поиск ключа в базе данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4439,8 +4580,6 @@ int: matched observed = expectedStatus
 ```c
 APU_DECLARE ( int ) apr_dbm_exists ( apr_dbm_t * dbm , apr_datum_t key )
 ```
-
-Поиск ключа в базе данных
 
 **Нативный результат:** `int`.
 
@@ -4460,6 +4599,8 @@ db\apr_util\dbm_exists(input_dbm input_key)
 <a id="method-capi_7f2bb196cb2228e3"></a>
 ## `apr_dbm_fetch`
 
+Получить значение record dbm по ключу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4473,8 +4614,6 @@ db\apr_util\dbm_exists(input_dbm input_key)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_fetch ( apr_dbm_t * dbm , apr_datum_t key , apr_datum_t * pvalue )
 ```
-
-Получить значение record dbm по ключу
 
 **Нативный результат:** `apr_status_t`.
 
@@ -4494,6 +4633,8 @@ db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
 <a id="method-capi_512008832dec1efe"></a>
 ## `apr_dbm_firstkey`
 
+Получить первый ключ record из базы данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4506,8 +4647,6 @@ db\apr_util\dbm_fetch(input_dbm input_key input_pvalue)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_firstkey ( apr_dbm_t * dbm , apr_datum_t * pkey )
 ```
-
-Получить первый ключ record из базы данных
 
 **Нативный результат:** `apr_status_t`.
 
@@ -4527,6 +4666,8 @@ db\apr_util\dbm_firstkey(input_dbm input_pkey)
 <a id="method-capi_606fbf4113556aaa"></a>
 ## `apr_dbm_freedatum`
 
+Заранее выбросьте всю memory, связанную с apr_datum_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4537,8 +4678,6 @@ db\apr_util\dbm_firstkey(input_dbm input_pkey)
 ```c
 APU_DECLARE ( void ) apr_dbm_freedatum ( apr_dbm_t * dbm , apr_datum_t data )
 ```
-
-Заранее выбросьте всю memory, связанную с apr_datum_t.
 
 **Нативный результат:** `void`.
 
@@ -4558,6 +4697,8 @@ db\apr_util\dbm_freedatum(input_dbm input_data)
 <a id="method-capi_d05e60315cfecc43"></a>
 ## `apr_dbm_get_usednames`
 
+Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4570,8 +4711,6 @@ db\apr_util\dbm_freedatum(input_dbm input_data)
 ```c
 APU_DECLARE ( void ) apr_dbm_get_usednames ( apr_pool_t * pool , const char * pathname , const char * * used1 , const char * * used2 )
 ```
-
-Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
 
 **Нативный результат:** `void`.
 
@@ -4591,6 +4730,8 @@ db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
 <a id="method-capi_97f5c7a50d6273a9"></a>
 ## `apr_dbm_get_usednames_ex`
 
+Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4606,8 +4747,6 @@ db\apr_util\dbm_get_usednames(input_pool input_pathname input_used1 input_used2)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_get_usednames_ex ( apr_pool_t * pool , const char * type , const char * pathname , const char * * used1 , const char * * used2 )
 ```
-
-Если указанный файл/путь был передан в apr_dbm_open(), верните фактические имена файлов/путей, которые будут (созданы и) использованы. Можно использовать максимум два файла; used2 может быть NULL, если используется только один файл. Файл(ы) dbm не обязательно должны существовать. Эта function управляет только путями.
 
 **Результат:** Ошибка, если указанный type недействителен.
 
@@ -4627,6 +4766,8 @@ db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used
 <a id="method-capi_0f108be064c1a753"></a>
 ## `apr_dbm_geterror`
 
+Сообщайте дополнительную информацию в случае сбоя function apr_dbm.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4641,8 +4782,6 @@ db\apr_util\dbm_get_usednames_ex(input_pool input_type input_pathname input_used
 ```c
 APU_DECLARE ( char * ) apr_dbm_geterror ( apr_dbm_t * dbm , int * errcode , char * errbuf , apr_size_t errbufsize )
 ```
-
-Сообщайте дополнительную информацию в случае сбоя function apr_dbm.
 
 **Результат:** parameter errbuf для удобства.
 
@@ -4662,6 +4801,8 @@ db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
 <a id="method-capi_0e2e91b990ac8996"></a>
 ## `apr_dbm_nextkey`
 
+Получить следующий ключ record из базы данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4674,8 +4815,6 @@ db\apr_util\dbm_geterror(input_dbm input_errcode input_errbuf input_errbufsize)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_nextkey ( apr_dbm_t * dbm , apr_datum_t * pkey )
 ```
-
-Получить следующий ключ record из базы данных
 
 **Нативный результат:** `apr_status_t`.
 
@@ -4695,6 +4834,8 @@ db\apr_util\dbm_nextkey(input_dbm input_pkey)
 <a id="method-capi_fdf570a0e1102c99"></a>
 ## `apr_dbm_open`
 
+Откройте файл dbm по имени файла. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4710,8 +4851,6 @@ db\apr_util\dbm_nextkey(input_dbm input_pkey)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_open ( apr_dbm_t * * dbm , const char * name , apr_int32_t mode , apr_fileperms_t perm , apr_pool_t * cntxt )
 ```
-
-Откройте файл dbm по имени файла. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -4731,6 +4870,8 @@ db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
 <a id="method-capi_44e6098ad66969fb"></a>
 ## `apr_dbm_open_ex`
 
+Откройте файл dbm по имени файла и type DBM. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов. В apr-util 0.9 и 1.x type arg был нечувствителен к регистру. Это было крайне неэффективно, и начиная с 2.x имя базы данных должно быть указано в правильном регистре (нижний регистр для всех связанных поставщиков).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4747,8 +4888,6 @@ db\apr_util\dbm_open(input_dbm input_name input_mode input_perm input_cntxt)
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_open_ex ( apr_dbm_t * * dbm , const char * type , const char * name , apr_int32_t mode , apr_fileperms_t perm , apr_pool_t * cntxt )
 ```
-
-Откройте файл dbm по имени файла и type DBM. Имя dbm может не быть настоящим именем файла, так как многие пакеты dbm добавляют суффиксы для отдельных файлов данных и индексных файлов. В apr-util 0.9 и 1.x type arg был нечувствителен к регистру. Это было крайне неэффективно, и начиная с 2.x имя базы данных должно быть указано в правильном регистре (нижний регистр для всех связанных поставщиков).
 
 **Нативный результат:** `apr_status_t`.
 
@@ -4768,6 +4907,8 @@ db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm in
 <a id="method-capi_759a2985990f25c3"></a>
 ## `apr_dbm_store`
 
+Сохранение значения record dbm по ключу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4781,8 +4922,6 @@ db\apr_util\dbm_open_ex(input_dbm input_type input_name input_mode input_perm in
 ```c
 APU_DECLARE ( apr_status_t ) apr_dbm_store ( apr_dbm_t * dbm , apr_datum_t key , apr_datum_t value )
 ```
-
-Сохранение значения record dbm по ключу
 
 **Нативный результат:** `apr_status_t`.
 
@@ -4831,6 +4970,8 @@ os\apr_util\dynamic_fn_register(input_szName input_pfn)
 <a id="method-capi_574657af30eabda2"></a>
 ## `apr_dynamic_fn_retrieve`
 
+Частная function! не используйте!
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4842,8 +4983,6 @@ os\apr_util\dynamic_fn_register(input_szName input_pfn)
 ```c
 APU_DECLARE ( apr_opt_fn_t * ) apr_dynamic_fn_retrieve ( const char * szName )
 ```
-
-Частная function! не используйте!
 
 **Нативный результат:** `apr_opt_fn_t *`.
 
@@ -4863,6 +5002,8 @@ os\apr_util\dynamic_fn_retrieve(input_szName)
 <a id="method-capi_f2798b17fcef3bf4"></a>
 ## `apr_hook_debug_show`
 
+Выведите всю информацию о текущем хуке. Это используется в целях отладки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4874,8 +5015,6 @@ os\apr_util\dynamic_fn_retrieve(input_szName)
 ```c
 APU_DECLARE ( void ) apr_hook_debug_show ( const char * szName , const char * const * aszPre , const char * const * aszSucc )
 ```
-
-Выведите всю информацию о текущем хуке. Это используется в целях отладки.
 
 **Нативный результат:** `void`.
 
@@ -4895,6 +5034,8 @@ os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
 <a id="method-capi_bad3f18a02484903"></a>
 ## `apr_hook_deregister_all`
 
+Удалить все зарегистрированные на данный момент function.
+
 ### Аргументы
 
 Без аргументов.
@@ -4902,8 +5043,6 @@ os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
 ```c
 APU_DECLARE ( void ) apr_hook_deregister_all ( void )
 ```
-
-Удалить все зарегистрированные на данный момент function.
 
 **Нативный результат:** `void`.
 
@@ -4923,6 +5062,8 @@ os\apr_util\hook_deregister_all()
 <a id="method-capi_3f57e94f41348b69"></a>
 ## `apr_hook_sort_all`
 
+Сортировка всех зарегистрированных function для данного хука.
+
 ### Аргументы
 
 Без аргументов.
@@ -4930,8 +5071,6 @@ os\apr_util\hook_deregister_all()
 ```c
 APU_DECLARE ( void ) apr_hook_sort_all ( void )
 ```
-
-Сортировка всех зарегистрированных function для данного хука.
 
 **Нативный результат:** `void`.
 
@@ -4951,6 +5090,8 @@ os\apr_util\hook_sort_all()
 <a id="method-capi_140d5b89a8157590"></a>
 ## `apr_hook_sort_register`
 
+Зарегистрируйте function-перехватчик для сортировки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4961,8 +5102,6 @@ os\apr_util\hook_sort_all()
 ```c
 APU_DECLARE ( void ) apr_hook_sort_register ( const char * szHookName , apr_array_header_t * * aHooks )
 ```
-
-Зарегистрируйте function-перехватчик для сортировки.
 
 **Нативный результат:** `void`.
 
@@ -4982,6 +5121,8 @@ os\apr_util\hook_sort_register(input_szHookName input_aHooks)
 <a id="method-capi_efbec99ade192405"></a>
 ## `apr_ldap_is_ldap_url`
 
+Это URL URL-адрес ldap? ldap://
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4993,8 +5134,6 @@ os\apr_util\hook_sort_register(input_szHookName input_aHooks)
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldap_url ( const char * url )
 ```
-
-Это URL URL-адрес ldap? ldap://
 
 **Нативный результат:** `int`.
 
@@ -5028,6 +5167,8 @@ if: flag
 <a id="method-capi_3ed1f46050fa5750"></a>
 ## `apr_ldap_is_ldapi_url`
 
+Это URL URL-адрес socket ldap? лдапи://
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5039,8 +5180,6 @@ if: flag
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldapi_url ( const char * url )
 ```
-
-Это URL URL-адрес socket ldap? лдапи://
 
 **Нативный результат:** `int`.
 
@@ -5060,6 +5199,8 @@ os\apr_util\ldap_is_ldapi_url(input_url)
 <a id="method-capi_02b19af014b32af1"></a>
 ## `apr_ldap_is_ldaps_url`
 
+Это URL URL-адрес SSL ldap? ldaps://
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5071,8 +5212,6 @@ os\apr_util\ldap_is_ldapi_url(input_url)
 ```c
 APU_DECLARE ( int ) apr_ldap_is_ldaps_url ( const char * url )
 ```
-
-Это URL URL-адрес SSL ldap? ldaps://
 
 **Нативный результат:** `int`.
 
@@ -5092,6 +5231,8 @@ os\apr_util\ldap_is_ldaps_url(input_url)
 <a id="method-capi_2024a8a47aa497c8"></a>
 ## `apr_ldap_rebind_add`
 
+APR LDAP rebind_add function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5105,7 +5246,12 @@ os\apr_util\ldap_is_ldaps_url(input_url)
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_add ( apr_pool_t * pool , LDAP * ld , const char * bindDN , const char * bindPW )
 ```
 
-APR LDAP rebind_add function
+**Нативный результат:** `APU_DECLARE_LDAP ( apr_status_t )`.
+
+**Форма вызова `apr_ldap_rebind_add`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Эта function создает запись перекрестной ссылки для указанного соединения ldap. callback повторной привязки будет искать это соединение ldap, чтобы получить bindDN и bindPW для использования в любых привязках во время отслеживания рефералов.
 
@@ -5113,9 +5259,7 @@ APR LDAP rebind_add function
 
 В пуле регистрируется очистка, позволяющая удалить эту запись при удалении пула. В качестве альтернативы можно вызвать apr_ldap_rebind_remove() для явного удаления записи по желанию.
 
-**Нативный результат:** `APU_DECLARE_LDAP ( apr_status_t )`.
-
-**Форма вызова `apr_ldap_rebind_add`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+</details>
 
 **Реализация C — варианты исходников:** [apr_ldap_rebind.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_rebind.c&lang=ru#line-98) · [apr_ldap_stub.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_stub.c&lang=ru#line-126)
 
@@ -5127,6 +5271,8 @@ APR LDAP rebind_add function
 <a id="method-capi_e1f4fa297c19e7b4"></a>
 ## `apr_ldap_rebind_remove`
 
+APR LDAP rebind_remove function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5137,15 +5283,18 @@ APR LDAP rebind_add function
 APU_DECLARE_LDAP ( apr_status_t ) apr_ldap_rebind_remove ( LDAP * ld )
 ```
 
-APR LDAP rebind_remove function
+**Нативный результат:** `APU_DECLARE_LDAP ( apr_status_t )`.
+
+**Форма вызова `apr_ldap_rebind_remove`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Эта function удаляет запись перекрестной ссылки повторной привязки для указанного соединения ldap.
 
 Если эта function не удалена явно, она будет вызываться автоматически при очистке пула.
 
-**Нативный результат:** `APU_DECLARE_LDAP ( apr_status_t )`.
-
-**Форма вызова `apr_ldap_rebind_remove`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+</details>
 
 **Реализация C — варианты исходников:** [apr_ldap_rebind.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_rebind.c&lang=ru#line-156) · [apr_ldap_stub.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_stub.c&lang=ru#line-135)
 
@@ -5156,6 +5305,8 @@ APR LDAP rebind_remove function
 
 <a id="method-capi_f9a39d891d8398ac"></a>
 ## `apr_ldap_url_parse`
+
+Разобрать LDAP URL.
 
 ### Аргументы
 
@@ -5171,8 +5322,6 @@ APR LDAP rebind_remove function
 ```c
 APU_DECLARE ( int ) apr_ldap_url_parse ( apr_pool_t * pool , const char * url_in , apr_ldap_url_desc_t * * ludpp , apr_ldap_err_t * * result_err )
 ```
-
-Разобрать LDAP URL.
 
 **Нативный результат:** `int`.
 
@@ -5192,6 +5341,8 @@ os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
 <a id="method-capi_bec7663d376d29b6"></a>
 ## `apr_ldap_url_parse_ext`
 
+Разобрать LDAP URL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5206,8 +5357,6 @@ os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
 ```c
 APU_DECLARE ( int ) apr_ldap_url_parse_ext ( apr_pool_t * pool , const char * url_in , apr_ldap_url_desc_t * * ludpp , apr_ldap_err_t * * result_err )
 ```
-
-Разобрать LDAP URL.
 
 **Нативный результат:** `int`.
 
@@ -5227,6 +5376,8 @@ os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_
 <a id="method-capi_2e62a922beaef536"></a>
 ## `apr_md4`
 
+Вычисление дайджеста MD4
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5240,8 +5391,6 @@ os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4 ( unsigned char digest [ APR_MD4_DIGESTSIZE ] , const unsigned char * input , apr_size_t inputLen )
 ```
-
-Вычисление дайджеста MD4
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5261,6 +5410,8 @@ hash\apr_util\md4(input_digest input_input input_inputLen)
 <a id="method-capi_14fdb0e8c57c6028"></a>
 ## `apr_md4_final`
 
+Доработка MD4. Завершает операцию дайджеста сообщения MD4, записывая дайджест сообщения и обнуляя context.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5273,8 +5424,6 @@ hash\apr_util\md4(input_digest input_input input_inputLen)
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_final ( unsigned char digest [ APR_MD4_DIGESTSIZE ] , apr_md4_ctx_t * context )
 ```
-
-Доработка MD4. Завершает операцию дайджеста сообщения MD4, записывая дайджест сообщения и обнуляя context.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5294,6 +5443,8 @@ hash\apr_util\md4_final(input_digest input_context)
 <a id="method-capi_c98dc22cfc652bad"></a>
 ## `apr_md4_init`
 
+MD4 Инициализируйте. Начинает операцию MD4, записывая новый context.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5305,8 +5456,6 @@ hash\apr_util\md4_final(input_digest input_context)
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_init ( apr_md4_ctx_t * context )
 ```
-
-MD4 Инициализируйте. Начинает операцию MD4, записывая новый context.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5338,6 +5487,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_3b3cf4cec83b1962"></a>
 ## `apr_md4_set_xlate`
 
+Настройка перевода MDr4. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5350,8 +5501,6 @@ int: matched observed = expectedStatus
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_set_xlate ( apr_md4_ctx_t * context , apr_xlate_t * xlate )
 ```
-
-Настройка перевода MDr4. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5371,6 +5520,8 @@ hash\apr_util\md4_set_xlate(input_context input_xlate)
 <a id="method-capi_55407dfe1f9da87b"></a>
 ## `apr_md4_update`
 
+MD4 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD4, обрабатывая другой блок сообщения и обновляя context.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5384,8 +5535,6 @@ hash\apr_util\md4_set_xlate(input_context input_xlate)
 ```c
 APU_DECLARE ( apr_status_t ) apr_md4_update ( apr_md4_ctx_t * context , const unsigned char * input , apr_size_t inputLen )
 ```
-
-MD4 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD4, обрабатывая другой блок сообщения и обновляя context.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5405,6 +5554,8 @@ hash\apr_util\md4_update(input_context input_input input_inputLen)
 <a id="method-capi_1ab1e4ac11333a53"></a>
 ## `apr_md5`
 
+MD5 за один шаг
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5418,8 +5569,6 @@ hash\apr_util\md4_update(input_context input_input input_inputLen)
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5 ( unsigned char digest [ APR_MD5_DIGESTSIZE ] , const void * input , apr_size_t inputLen )
 ```
-
-MD5 за один шаг
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5439,6 +5588,8 @@ hash\apr_util\md5(input_digest input_input input_inputLen)
 <a id="method-capi_1675876de42f295f"></a>
 ## `apr_md5_encode`
 
+Зашифруйте пароль, используя алгоритм MD5.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5453,8 +5604,6 @@ hash\apr_util\md5(input_digest input_input input_inputLen)
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_encode ( const char * password , const char * salt , char * result , apr_size_t nbytes )
 ```
-
-Зашифруйте пароль, используя алгоритм MD5.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5474,6 +5623,8 @@ hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
 <a id="method-capi_a44d7ef737ab2cb6"></a>
 ## `apr_md5_final`
 
+Доработка MD5. Завершает операцию дайджеста сообщения MD5, записывая дайджест сообщения и обнуляя context.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5486,8 +5637,6 @@ hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_final ( unsigned char digest [ APR_MD5_DIGESTSIZE ] , apr_md5_ctx_t * context )
 ```
-
-Доработка MD5. Завершает операцию дайджеста сообщения MD5, записывая дайджест сообщения и обнуляя context.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5507,6 +5656,8 @@ hash\apr_util\md5_final(input_digest input_context)
 <a id="method-capi_cb9b413e34888401"></a>
 ## `apr_md5_init`
 
+MD5 Инициализируйте. Начинает операцию MD5, записывая новый context.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5518,8 +5669,6 @@ hash\apr_util\md5_final(input_digest input_context)
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_init ( apr_md5_ctx_t * context )
 ```
-
-MD5 Инициализируйте. Начинает операцию MD5, записывая новый context.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5539,6 +5688,8 @@ hash\apr_util\md5_init(input_context)
 <a id="method-capi_234d00a809100534"></a>
 ## `apr_md5_set_xlate`
 
+Настройка перевода MD5. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5551,8 +5702,6 @@ hash\apr_util\md5_init(input_context)
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_set_xlate ( apr_md5_ctx_t * context , apr_xlate_t * xlate )
 ```
-
-Настройка перевода MD5. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5572,6 +5721,8 @@ hash\apr_util\md5_set_xlate(input_context input_xlate)
 <a id="method-capi_f3ad172afc5d1165"></a>
 ## `apr_md5_update`
 
+MD5 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD5, обрабатывая другой блок сообщения и обновляя context.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5585,8 +5736,6 @@ hash\apr_util\md5_set_xlate(input_context input_xlate)
 ```c
 APU_DECLARE ( apr_status_t ) apr_md5_update ( apr_md5_ctx_t * context , const void * input , apr_size_t inputLen )
 ```
-
-MD5 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD5, обрабатывая другой блок сообщения и обновляя context.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5606,6 +5755,8 @@ hash\apr_util\md5_update(input_context input_input input_inputLen)
 <a id="method-capi_95b2ceac299340d7"></a>
 ## `apr_memcache_add`
 
+Добавляет значение по ключу на сервере
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5622,8 +5773,6 @@ hash\apr_util\md5_update(input_context input_input input_inputLen)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_add ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
 ```
-
-Добавляет значение по ключу на сервере
 
 **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ уже существует на сервере.
 
@@ -5643,6 +5792,8 @@ db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_ti
 <a id="method-capi_dc65b67bace5e8c0"></a>
 ## `apr_memcache_add_multget_key`
 
+Добавьте ключ в хэш для запроса multiget, если хэш (*значение) равен NULL, он будет создан.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5654,8 +5805,6 @@ db\apr_util\memcache_add(input_mc input_key input_baton input_data_size input_ti
 ```c
 APU_DECLARE ( void ) apr_memcache_add_multget_key ( apr_pool_t * data_pool , const char * key , apr_hash_t * * values )
 ```
-
-Добавьте ключ в хэш для запроса multiget, если хэш (*значение) равен NULL, он будет создан.
 
 **Нативный результат:** `void`.
 
@@ -5675,6 +5824,8 @@ db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
 <a id="method-capi_92aa75cf9e6612c8"></a>
 ## `apr_memcache_add_server`
 
+Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5688,17 +5839,20 @@ db\apr_util\memcache_add_multget_key(input_data_pool input_key input_values)
 APU_DECLARE ( apr_status_t ) apr_memcache_add_server ( apr_memcache_t * mc , apr_memcache_server_t * server )
 ```
 
-Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
-
 **Нативный результат:** `apr_status_t`.
-
-предупреждение: изменение серверов после запуска может привести к тому, что ключи перейдут на другие серверы.
 
 **Форма вызова [`apr_memcache_add_server`](../db.lm2#L542):**
 
 ```lm2
 db\apr_util\memcache_add_server(input_mc input_server)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: изменение серверов после запуска может привести к тому, что ключи перейдут на другие серверы.
+
+</details>
 
 **Реализация C:** [apr_memcache.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-132)
 
@@ -5709,6 +5863,8 @@ db\apr_util\memcache_add_server(input_mc input_server)
 
 <a id="method-capi_64982c7826ce7213"></a>
 ## `apr_memcache_create`
+
+Создает новый клиентский object memcached.
 
 ### Аргументы
 
@@ -5724,8 +5880,6 @@ db\apr_util\memcache_add_server(input_mc input_server)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_create ( apr_pool_t * p , apr_uint16_t max_servers , apr_uint32_t flags , apr_memcache_t * * mc )
 ```
-
-Создает новый клиентский object memcached.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5745,6 +5899,8 @@ db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
 <a id="method-capi_603189dd797aa704"></a>
 ## `apr_memcache_decr`
 
+Уменьшает значение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5759,8 +5915,6 @@ db\apr_util\memcache_create(input_p input_max_servers input_flags input_mc)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_decr ( apr_memcache_t * mc , const char * key , apr_int32_t n , apr_uint32_t * new_value )
 ```
-
-Уменьшает значение
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5780,6 +5934,8 @@ db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
 <a id="method-capi_7da03f3e2e1c21e3"></a>
 ## `apr_memcache_delete`
 
+Удаляет ключ с сервера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5793,8 +5949,6 @@ db\apr_util\memcache_decr(input_mc input_key input_n input_new_value)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_delete ( apr_memcache_t * mc , const char * key , apr_uint32_t timeout )
 ```
-
-Удаляет ключ с сервера
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5814,6 +5968,8 @@ db\apr_util\memcache_delete(input_mc input_key input_timeout)
 <a id="method-capi_77abd9a50fb77688"></a>
 ## `apr_memcache_disable_server`
 
+Отключить сервер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5826,8 +5982,6 @@ db\apr_util\memcache_delete(input_mc input_key input_timeout)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_disable_server ( apr_memcache_t * mc , apr_memcache_server_t * ms )
 ```
-
-Отключить сервер
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5847,6 +6001,8 @@ db\apr_util\memcache_disable_server(input_mc input_ms)
 <a id="method-capi_29c17075638c577f"></a>
 ## `apr_memcache_enable_server`
 
+Позволяет снова использовать сервер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5859,8 +6015,6 @@ db\apr_util\memcache_disable_server(input_mc input_ms)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_enable_server ( apr_memcache_t * mc , apr_memcache_server_t * ms )
 ```
-
-Позволяет снова использовать сервер
 
 **Нативный результат:** `apr_status_t`.
 
@@ -5880,6 +6034,8 @@ db\apr_util\memcache_enable_server(input_mc input_ms)
 <a id="method-capi_456f4df0fd1e0324"></a>
 ## `apr_memcache_find_server`
 
+Находит object сервера на основе пары имя хоста/порт.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5893,8 +6049,6 @@ db\apr_util\memcache_enable_server(input_mc input_ms)
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server ( apr_memcache_t * mc , const char * host , apr_port_t port )
 ```
-
-Находит object сервера на основе пары имя хоста/порт.
 
 **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
@@ -5914,6 +6068,8 @@ db\apr_util\memcache_find_server(input_mc input_host input_port)
 <a id="method-capi_2b6d3fc64f9f5bce"></a>
 ## `apr_memcache_find_server_hash`
 
+Выбирает сервер на основе хеша
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5927,11 +6083,7 @@ db\apr_util\memcache_find_server(input_mc input_host input_port)
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash ( apr_memcache_t * mc , const apr_uint32_t hash )
 ```
 
-Выбирает сервер на основе хеша
-
 **Результат:** сервер, который контролирует указанный хэш
-
-см.: apr_memcache_hash
 
 **Форма вызова [`apr_memcache_find_server_hash`](../db.lm2#L384):**
 
@@ -5951,6 +6103,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: apr_memcache_hash
+
+</details>
+
 **Реализация C:** [apr_memcache.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-149)
 
 Источник: [apr_memcache.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_memcache.h#L147) · [apr_memcache.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_memcache.h#L154)
@@ -5960,6 +6119,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_9d170f44d549ae52"></a>
 ## `apr_memcache_find_server_hash_default`
+
+выбор сервера, совместимого со стандартным клиентом Perl.
 
 ### Аргументы
 
@@ -5974,8 +6135,6 @@ int: hasAddress address != 0
 ```c
 APU_DECLARE ( apr_memcache_server_t * ) apr_memcache_find_server_hash_default ( void * baton , apr_memcache_t * mc , const apr_uint32_t hash )
 ```
-
-выбор сервера, совместимого со стандартным клиентом Perl.
 
 **Нативный результат:** `apr_memcache_server_t *`.
 
@@ -5995,6 +6154,8 @@ db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
 <a id="method-capi_7faa0608d08e93a9"></a>
 ## `apr_memcache_getp`
 
+Получает значение с сервера, распределяя значение из p
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6011,8 +6172,6 @@ db\apr_util\memcache_find_server_hash_default(input_baton input_mc input_hash)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_getp ( apr_memcache_t * mc , apr_pool_t * p , const char * key , char * * baton , apr_size_t * len , apr_uint16_t * flags )
 ```
-
-Получает значение с сервера, распределяя значение из p
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6032,6 +6191,8 @@ db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input
 <a id="method-capi_8c3eacb21d55add6"></a>
 ## `apr_memcache_hash`
 
+Создает хэш crc32, используемый для разделения ключей между серверами. Хэш crc32 несовместим со старыми клиентами memcached.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6045,8 +6206,6 @@ db\apr_util\memcache_getp(input_mc input_p input_key input_baton input_len input
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash ( apr_memcache_t * mc , const char * data , const apr_size_t data_len )
 ```
-
-Создает хэш crc32, используемый для разделения ключей между серверами. Хэш crc32 несовместим со старыми клиентами memcached.
 
 **Результат:** crc32 хеш данных
 
@@ -6083,6 +6242,8 @@ ReadMemcacheHash:
 <a id="method-capi_794037e333283ba7"></a>
 ## `apr_memcache_hash_crc32`
 
+Чистый хеш CRC32. Используется некоторыми клиентами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6096,8 +6257,6 @@ ReadMemcacheHash:
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_crc32 ( void * baton , const char * data , const apr_size_t data_len )
 ```
-
-Чистый хеш CRC32. Используется некоторыми клиентами.
 
 **Нативный результат:** `apr_uint32_t`.
 
@@ -6117,6 +6276,8 @@ db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 <a id="method-capi_f9653edc442fba7e"></a>
 ## `apr_memcache_hash_default`
 
+хэш, совместимый со стандартным клиентом Perl.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6130,8 +6291,6 @@ db\apr_util\memcache_hash_crc32(input_baton input_data input_data_len)
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_memcache_hash_default ( void * baton , const char * data , const apr_size_t data_len )
 ```
-
-хэш, совместимый со стандартным клиентом Perl.
 
 **Нативный результат:** `apr_uint32_t`.
 
@@ -6151,6 +6310,8 @@ db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
 <a id="method-capi_85cb906e34078fa8"></a>
 ## `apr_memcache_incr`
 
+Увеличивает значение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6165,8 +6326,6 @@ db\apr_util\memcache_hash_default(input_baton input_data input_data_len)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_incr ( apr_memcache_t * mc , const char * key , apr_int32_t n , apr_uint32_t * nv )
 ```
-
-Увеличивает значение
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6186,6 +6345,8 @@ db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
 <a id="method-capi_b2fee75698c739e2"></a>
 ## `apr_memcache_multgetp`
 
+Получает несколько значений с сервера, распределяя значения из p
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6200,8 +6361,6 @@ db\apr_util\memcache_incr(input_mc input_key input_n input_nv)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_multgetp ( apr_memcache_t * mc , apr_pool_t * temp_pool , apr_pool_t * data_pool , apr_hash_t * values )
 ```
-
-Получает несколько значений с сервера, распределяя значения из p
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6221,6 +6380,8 @@ db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_val
 <a id="method-capi_72ee629275c2064b"></a>
 ## `apr_memcache_replace`
 
+Заменяет значение по ключу на сервере
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6237,8 +6398,6 @@ db\apr_util\memcache_multgetp(input_mc input_temp_pool input_data_pool input_val
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_replace ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
 ```
-
-Заменяет значение по ключу на сервере
 
 **Результат:** APR_SUCCESS, если ключ был добавлен, APR_EEXIST, если ключ не существовал на сервере.
 
@@ -6257,6 +6416,8 @@ db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size inpu
 
 <a id="method-capi_6b395613eb883ed7"></a>
 ## `apr_memcache_server_create`
+
+Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
 ### Аргументы
 
@@ -6277,17 +6438,20 @@ db\apr_util\memcache_replace(input_mc input_key input_baton input_data_size inpu
 APU_DECLARE ( apr_status_t ) apr_memcache_server_create ( apr_pool_t * p , const char * host , apr_port_t port , apr_uint32_t min , apr_uint32_t smax , apr_uint32_t max , apr_uint32_t ttl , apr_memcache_server_t * * ns )
 ```
 
-Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
-
 **Нативный результат:** `apr_status_t`.
-
-см.: apr_reslist_create
 
 **Форма вызова [`apr_memcache_server_create`](../db.lm2#L623):**
 
 ```lm2
 db\apr_util\memcache_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_ns)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: apr_reslist_create
+
+</details>
 
 **Реализация C:** [apr_memcache.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmemcache%2Fapr_memcache.c&lang=ru#line-399)
 
@@ -6298,6 +6462,8 @@ db\apr_util\memcache_server_create(input_p input_host input_port input_min input
 
 <a id="method-capi_7c4ba6470f4f3f72"></a>
 ## `apr_memcache_set`
+
+Устанавливает значение по ключу на сервере
 
 ### Аргументы
 
@@ -6315,8 +6481,6 @@ db\apr_util\memcache_server_create(input_p input_host input_port input_min input
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_set ( apr_memcache_t * mc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
 ```
-
-Устанавливает значение по ключу на сервере
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6336,6 +6500,8 @@ db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_ti
 <a id="method-capi_8980fbd56ecd6fa2"></a>
 ## `apr_memcache_stats`
 
+Запросить сервер для получения статистики
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6349,8 +6515,6 @@ db\apr_util\memcache_set(input_mc input_key input_baton input_data_size input_ti
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_stats ( apr_memcache_server_t * ms , apr_pool_t * p , apr_memcache_stats_t * * stats )
 ```
-
-Запросить сервер для получения статистики
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6370,6 +6534,8 @@ db\apr_util\memcache_stats(input_ms input_p input_stats)
 <a id="method-capi_04c4c2555bbefdf2"></a>
 ## `apr_memcache_version`
 
+Запросить версию сервера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6383,8 +6549,6 @@ db\apr_util\memcache_stats(input_ms input_p input_stats)
 ```c
 APU_DECLARE ( apr_status_t ) apr_memcache_version ( apr_memcache_server_t * ms , apr_pool_t * p , char * * baton )
 ```
-
-Запросить версию сервера
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6404,6 +6568,8 @@ db\apr_util\memcache_version(input_ms input_p input_baton)
 <a id="method-capi_9e37ab8e8043b221"></a>
 ## `apr_optional_hook_add`
 
+function для реализации макроса APR_OPTIONAL_HOOK
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6418,17 +6584,20 @@ db\apr_util\memcache_version(input_ms input_p input_baton)
 APU_DECLARE ( void ) apr_optional_hook_add ( const char * szName , void ( * pfn ) ( void ) , const char * const * aszPre , const char * const * aszSucc , int nOrder )
 ```
 
-function для реализации макроса APR_OPTIONAL_HOOK
-
 **Нативный результат:** `void`.
-
-см.: APR_OPTIONAL_HOOK
 
 **Форма вызова [`apr_optional_hook_add`](../os.lm2#L1888):**
 
 ```lm2
 os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: APR_OPTIONAL_HOOK
+
+</details>
 
 **Реализация C:** [apr_hooks.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-339)
 
@@ -6470,6 +6639,8 @@ os\apr_util\optional_hook_get(input_szName)
 <a id="method-capi_6a8a5d9888e0f0ac"></a>
 ## `apr_password_validate`
 
+Проверка хешей, созданных алгоритмами, поддерживаемыми APR: md5, bcrypt и sha1. хеши, созданные с помощью crypt, поддерживаются только на платформах, поддерживающих crypt(3), поэтому не полагайтесь на эту function, если вы не уверены, что ваше приложение будет запускаться только на платформах, которые ее поддерживают. На платформах, которые не поддерживают crypt(3), это возвращается к сравнению string открытого текста.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6482,8 +6653,6 @@ os\apr_util\optional_hook_get(input_szName)
 ```c
 APU_DECLARE ( apr_status_t ) apr_password_validate ( const char * passwd , const char * hash )
 ```
-
-Проверка хешей, созданных алгоритмами, поддерживаемыми APR: md5, bcrypt и sha1. хеши, созданные с помощью crypt, поддерживаются только на платформах, поддерживающих crypt(3), поэтому не полагайтесь на эту function, если вы не уверены, что ваше приложение будет запускаться только на платформах, которые ее поддерживают. На платформах, которые не поддерживают crypt(3), это возвращается к сравнению string открытого текста.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6503,6 +6672,8 @@ hash\apr_util\password_validate(input_passwd input_hash)
 <a id="method-capi_878aec08cbfda9c7"></a>
 ## `apr_queue_create`
 
+создать queue FIFO
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6516,8 +6687,6 @@ hash\apr_util\password_validate(input_passwd input_hash)
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_create ( apr_queue_t * * queue , unsigned int queue_capacity , apr_pool_t * a )
 ```
-
-создать queue FIFO
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6537,6 +6706,8 @@ seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
 <a id="method-capi_ccd478834ba21042"></a>
 ## `apr_queue_interrupt_all`
 
+прервать все thread, блокирующиеся в этой queue.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6548,8 +6719,6 @@ seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_interrupt_all ( apr_queue_t * queue )
 ```
-
-прервать все thread, блокирующиеся в этой queue.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6569,6 +6738,8 @@ seq\apr_util\queue_interrupt_all(input_queue)
 <a id="method-capi_cdbe1f6b87177fbf"></a>
 ## `apr_queue_pop`
 
+вытащить/получить object из queue, блокируя, если queue уже пуста
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6581,8 +6752,6 @@ seq\apr_util\queue_interrupt_all(input_queue)
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_pop ( apr_queue_t * queue , void * * data )
 ```
-
-вытащить/получить object из queue, блокируя, если queue уже пуста
 
 **Результат:** APR_EINTR блокировка была прервана (повторите попытку) APR_EOF, если queue была завершена APR_SUCCESS при успешном извлечении
 
@@ -6602,6 +6771,8 @@ seq\apr_util\queue_pop(input_queue input_data)
 <a id="method-capi_1b945eb1c646749e"></a>
 ## `apr_queue_push`
 
+отправить/добавить object в queue, блокируя, если queue уже заполнена
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6614,8 +6785,6 @@ seq\apr_util\queue_pop(input_queue input_data)
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_push ( apr_queue_t * queue , void * data )
 ```
-
-отправить/добавить object в queue, блокируя, если queue уже заполнена
 
 **Результат:** APR_EINTR блокировка прервана (попробуйте еще раз) APR_EOF queue прекращена APR_SUCCESS при успешной отправке
 
@@ -6635,6 +6804,8 @@ seq\apr_util\queue_push(input_queue input_data)
 <a id="method-capi_abec617f584ee888"></a>
 ## `apr_queue_size`
 
+возвращает размер queue.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6647,11 +6818,7 @@ seq\apr_util\queue_push(input_queue input_data)
 APU_DECLARE ( unsigned int ) apr_queue_size ( apr_queue_t * queue )
 ```
 
-возвращает размер queue.
-
 **Результат:** размер queue
-
-предупреждение: это не потокобезопасно и предназначено для отчетности/мониторинга queue.
 
 **Форма вызова [`apr_queue_size`](../seq.lm2#L2110):**
 
@@ -6671,6 +6838,13 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: это не потокобезопасно и предназначено для отчетности/мониторинга queue.
+
+</details>
+
 **Реализация C:** [apr_queue.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-251)
 
 Источник: [apr_queue.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L105) · [apr_queue.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_queue.h#L113)
@@ -6680,6 +6854,8 @@ int: atLeast16 measured >= 16
 
 <a id="method-capi_ac23af31f64b6cf7"></a>
 ## `apr_queue_term`
+
+завершить queue, отправив прерывание всем блокирующим thread
 
 ### Аргументы
 
@@ -6692,8 +6868,6 @@ int: atLeast16 measured >= 16
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_term ( apr_queue_t * queue )
 ```
-
-завершить queue, отправив прерывание всем блокирующим thread
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6713,6 +6887,8 @@ seq\apr_util\queue_term(input_queue)
 <a id="method-capi_6a50a9805998f358"></a>
 ## `apr_queue_trypop`
 
+вытащить/получить object в queue, немедленно вернувшись, если queue пуста
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6725,8 +6901,6 @@ seq\apr_util\queue_term(input_queue)
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_trypop ( apr_queue_t * queue , void * * data )
 ```
-
-вытащить/получить object в queue, немедленно вернувшись, если queue пуста
 
 **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue пуста APR_EOF queue завершена APR_SUCCESS при успешном извлечении
 
@@ -6746,6 +6920,8 @@ seq\apr_util\queue_trypop(input_queue input_data)
 <a id="method-capi_1db793b2cc6401a6"></a>
 ## `apr_queue_trypush`
 
+нажать/добавить object в queue, немедленно вернувшись, если queue заполнена
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6758,8 +6934,6 @@ seq\apr_util\queue_trypop(input_queue input_data)
 ```c
 APU_DECLARE ( apr_status_t ) apr_queue_trypush ( apr_queue_t * queue , void * data )
 ```
-
-нажать/добавить object в queue, немедленно вернувшись, если queue заполнена
 
 **Результат:** APR_EINTR операция блокировки была прервана (попробуйте еще раз) APR_EAGAIN queue заполнена APR_EOF queue завершена APR_SUCCESS при успешном нажатии
 
@@ -6779,6 +6953,8 @@ seq\apr_util\queue_trypush(input_queue input_data)
 <a id="method-capi_02111ffbc879e844"></a>
 ## `apr_redis_add_server`
 
+Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6792,17 +6968,20 @@ seq\apr_util\queue_trypush(input_queue input_data)
 APU_DECLARE ( apr_status_t ) apr_redis_add_server ( apr_redis_t * rc , apr_redis_server_t * server )
 ```
 
-Добавляет сервер к клиентскому object. Добавление серверов не является thread-safe и должно выполняться один раз при запуске.
-
 **Нативный результат:** `apr_status_t`.
-
-предупреждение: изменение серверов после запуска может привести к тому, что ключи перейдут на другие серверы.
 
 **Форма вызова [`apr_redis_add_server`](../db.lm2#L17055):**
 
 ```lm2
 db\redis\apr_util\redis_add_server(input_rc input_server)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: изменение серверов после запуска может привести к тому, что ключи перейдут на другие серверы.
+
+</details>
 
 **Реализация C:** [apr_redis.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-143)
 
@@ -6813,6 +6992,8 @@ db\redis\apr_util\redis_add_server(input_rc input_server)
 
 <a id="method-capi_d0e1566f5fa06fc1"></a>
 ## `apr_redis_create`
+
+Создает новый клиентский object redisd.
 
 ### Аргументы
 
@@ -6828,8 +7009,6 @@ db\redis\apr_util\redis_add_server(input_rc input_server)
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_create ( apr_pool_t * p , apr_uint16_t max_servers , apr_uint32_t flags , apr_redis_t * * rc )
 ```
-
-Создает новый клиентский object redisd.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6849,6 +7028,8 @@ db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
 <a id="method-capi_eaa565f194e81e59"></a>
 ## `apr_redis_decr`
 
+Уменьшает значение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6863,8 +7044,6 @@ db\redis\apr_util\redis_create(input_p input_max_servers input_flags input_rc)
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_decr ( apr_redis_t * rc , const char * key , apr_int32_t inc , apr_uint32_t * new_value )
 ```
-
-Уменьшает значение
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6884,6 +7063,8 @@ db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
 <a id="method-capi_58d75b1a88e7f02f"></a>
 ## `apr_redis_delete`
 
+Удаляет ключ с сервера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6897,8 +7078,6 @@ db\redis\apr_util\redis_decr(input_rc input_key input_inc input_new_value)
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_delete ( apr_redis_t * rc , const char * key , apr_uint32_t timeout )
 ```
-
-Удаляет ключ с сервера
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6918,6 +7097,8 @@ db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
 <a id="method-capi_0a3d190135de4c7e"></a>
 ## `apr_redis_disable_server`
 
+Отключить сервер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6930,8 +7111,6 @@ db\redis\apr_util\redis_delete(input_rc input_key input_timeout)
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_disable_server ( apr_redis_t * rc , apr_redis_server_t * rs )
 ```
-
-Отключить сервер
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6951,6 +7130,8 @@ db\redis\apr_util\redis_disable_server(input_rc input_rs)
 <a id="method-capi_adb2913a005881ce"></a>
 ## `apr_redis_enable_server`
 
+Позволяет снова использовать сервер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6963,8 +7144,6 @@ db\redis\apr_util\redis_disable_server(input_rc input_rs)
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_enable_server ( apr_redis_t * rc , apr_redis_server_t * rs )
 ```
-
-Позволяет снова использовать сервер
 
 **Нативный результат:** `apr_status_t`.
 
@@ -6984,6 +7163,8 @@ db\redis\apr_util\redis_enable_server(input_rc input_rs)
 <a id="method-capi_6c9ccb4c518c0e89"></a>
 ## `apr_redis_find_server`
 
+Находит object сервера на основе пары имя хоста/порт.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6997,8 +7178,6 @@ db\redis\apr_util\redis_enable_server(input_rc input_rs)
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server ( apr_redis_t * rc , const char * host , apr_port_t port )
 ```
-
-Находит object сервера на основе пары имя хоста/порт.
 
 **Результат:** Сервер с совпадающим именем хоста и портом или NULL, если ничего не найдено.
 
@@ -7018,6 +7197,8 @@ db\redis\apr_util\redis_find_server(input_rc input_host input_port)
 <a id="method-capi_0ea96f1bf90f2e84"></a>
 ## `apr_redis_find_server_hash`
 
+Выбирает сервер на основе хеша
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7031,11 +7212,7 @@ db\redis\apr_util\redis_find_server(input_rc input_host input_port)
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash ( apr_redis_t * rc , const apr_uint32_t hash )
 ```
 
-Выбирает сервер на основе хеша
-
 **Результат:** сервер, который контролирует указанный хэш
-
-см.: apr_redis_hash
 
 **Форма вызова [`apr_redis_find_server_hash`](../db.lm2#L16871):**
 
@@ -7055,6 +7232,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: apr_redis_hash
+
+</details>
+
 **Реализация C:** [apr_redis.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-158)
 
 Источник: [apr_redis.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L159) · [apr_redis.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_redis.h#L166)
@@ -7064,6 +7248,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_a13472fb8435ba91"></a>
 ## `apr_redis_find_server_hash_default`
+
+выбор сервера, совместимого со стандартным клиентом Perl.
 
 ### Аргументы
 
@@ -7078,8 +7264,6 @@ int: hasAddress address != 0
 ```c
 APU_DECLARE ( apr_redis_server_t * ) apr_redis_find_server_hash_default ( void * baton , apr_redis_t * rc , const apr_uint32_t hash )
 ```
-
-выбор сервера, совместимого со стандартным клиентом Perl.
 
 **Нативный результат:** `apr_redis_server_t *`.
 
@@ -7099,6 +7283,8 @@ db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash
 <a id="method-capi_f21095fc223f0872"></a>
 ## `apr_redis_getp`
 
+Получает значение с сервера, распределяя значение из p
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7115,8 +7301,6 @@ db\redis\apr_util\redis_find_server_hash_default(input_baton input_rc input_hash
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_getp ( apr_redis_t * rc , apr_pool_t * p , const char * key , char * * baton , apr_size_t * len , apr_uint16_t * flags )
 ```
-
-Получает значение с сервера, распределяя значение из p
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7136,6 +7320,8 @@ db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len in
 <a id="method-capi_b24fb25c54aac5c7"></a>
 ## `apr_redis_hash`
 
+Создает хеш crc32, используемый для разделения ключей между серверами. Хэш crc32 несовместим со старыми клиентами Redisd.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7149,8 +7335,6 @@ db\redis\apr_util\redis_getp(input_rc input_p input_key input_baton input_len in
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash ( apr_redis_t * rc , const char * data , const apr_size_t data_len )
 ```
-
-Создает хеш crc32, используемый для разделения ключей между серверами. Хэш crc32 несовместим со старыми клиентами Redisd.
 
 **Результат:** crc32 хеш данных
 
@@ -7170,6 +7354,8 @@ db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
 <a id="method-capi_4505ddcc0ec4daa8"></a>
 ## `apr_redis_hash_crc32`
 
+Чистый хеш CRC32. Используется некоторыми клиентами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7183,8 +7369,6 @@ db\redis\apr_util\redis_hash(input_rc input_data input_data_len)
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash_crc32 ( void * baton , const char * data , const apr_size_t data_len )
 ```
-
-Чистый хеш CRC32. Используется некоторыми клиентами.
 
 **Нативный результат:** `apr_uint32_t`.
 
@@ -7204,6 +7388,8 @@ db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 <a id="method-capi_960531d96badc468"></a>
 ## `apr_redis_hash_default`
 
+хэш, совместимый со стандартным клиентом Perl.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7217,8 +7403,6 @@ db\redis\apr_util\redis_hash_crc32(input_baton input_data input_data_len)
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_redis_hash_default ( void * baton , const char * data , const apr_size_t data_len )
 ```
-
-хэш, совместимый со стандартным клиентом Perl.
 
 **Нативный результат:** `apr_uint32_t`.
 
@@ -7238,6 +7422,8 @@ db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
 <a id="method-capi_ef8ec22de442f1ba"></a>
 ## `apr_redis_incr`
 
+Увеличивает значение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7252,8 +7438,6 @@ db\redis\apr_util\redis_hash_default(input_baton input_data input_data_len)
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_incr ( apr_redis_t * rc , const char * key , apr_int32_t inc , apr_uint32_t * new_value )
 ```
-
-Увеличивает значение
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7273,6 +7457,8 @@ db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
 <a id="method-capi_38172d803dec10d1"></a>
 ## `apr_redis_info`
 
+Запросить INFO сервера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7286,8 +7472,6 @@ db\redis\apr_util\redis_incr(input_rc input_key input_inc input_new_value)
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_info ( apr_redis_server_t * rs , apr_pool_t * p , char * * baton )
 ```
-
-Запросить INFO сервера
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7307,6 +7491,8 @@ db\redis\apr_util\redis_info(input_rs input_p input_baton)
 <a id="method-capi_b6263fa623c9a745"></a>
 ## `apr_redis_multgetp`
 
+Получает несколько значений с сервера, распределяя значения из p
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7321,8 +7507,6 @@ db\redis\apr_util\redis_info(input_rs input_p input_baton)
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_multgetp ( apr_redis_t * rc , apr_pool_t * temp_pool , apr_pool_t * data_pool , apr_hash_t * values )
 ```
-
-Получает несколько значений с сервера, распределяя значения из p
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7342,6 +7526,8 @@ db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_
 <a id="method-capi_11ab2d4c063bdbd4"></a>
 ## `apr_redis_ping`
 
+Пингует сервер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7353,8 +7539,6 @@ db\redis\apr_util\redis_multgetp(input_rc input_temp_pool input_data_pool input_
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_ping ( apr_redis_server_t * rs )
 ```
-
-Пингует сервер
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7373,6 +7557,8 @@ db\redis\apr_util\redis_ping(input_rs)
 
 <a id="method-capi_412f78c8ad3acb3e"></a>
 ## `apr_redis_server_create`
+
+Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
 
 ### Аргументы
 
@@ -7394,17 +7580,20 @@ db\redis\apr_util\redis_ping(input_rs)
 APU_DECLARE ( apr_status_t ) apr_redis_server_create ( apr_pool_t * p , const char * host , apr_port_t port , apr_uint32_t min , apr_uint32_t smax , apr_uint32_t max , apr_uint32_t ttl , apr_uint32_t rwto , apr_redis_server_t * * ns )
 ```
 
-Создает новый object сервера. min, smax и max используются только при APR_HAS_THREADS.
-
 **Нативный результат:** `apr_status_t`.
-
-см.: apr_reslist_create
 
 **Форма вызова [`apr_redis_server_create`](../db.lm2#L16819):**
 
 ```lm2
 db\redis\apr_util\redis_server_create(input_p input_host input_port input_min input_smax input_max input_ttl input_rwto input_ns)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: apr_reslist_create
+
+</details>
 
 **Реализация C:** [apr_redis.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fredis%2Fapr_redis.c&lang=ru#line-425)
 
@@ -7415,6 +7604,8 @@ db\redis\apr_util\redis_server_create(input_p input_host input_port input_min in
 
 <a id="method-capi_80c8ecce28d0e018"></a>
 ## `apr_redis_set`
+
+Устанавливает значение по ключу на сервере
 
 ### Аргументы
 
@@ -7431,8 +7622,6 @@ db\redis\apr_util\redis_server_create(input_p input_host input_port input_min in
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_set ( apr_redis_t * rc , const char * key , char * baton , const apr_size_t data_size , apr_uint16_t flags )
 ```
-
-Устанавливает значение по ключу на сервере
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7452,6 +7641,8 @@ db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input
 <a id="method-capi_0a2ec092cfb05510"></a>
 ## `apr_redis_setex`
 
+Устанавливает значение по ключу на сервере
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7468,8 +7659,6 @@ db\redis\apr_util\redis_set(input_rc input_key input_baton input_data_size input
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_setex ( apr_redis_t * rc , const char * key , char * baton , const apr_size_t data_size , apr_uint32_t timeout , apr_uint16_t flags )
 ```
-
-Устанавливает значение по ключу на сервере
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7489,6 +7678,8 @@ db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size inp
 <a id="method-capi_583fa44a8e49f382"></a>
 ## `apr_redis_stats`
 
+Запросить сервер для получения статистики
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7502,8 +7693,6 @@ db\redis\apr_util\redis_setex(input_rc input_key input_baton input_data_size inp
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_stats ( apr_redis_server_t * rs , apr_pool_t * p , apr_redis_stats_t * * stats )
 ```
-
-Запросить сервер для получения статистики
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7523,6 +7712,8 @@ db\redis\apr_util\redis_stats(input_rs input_p input_stats)
 <a id="method-capi_1dba297c8f4325cd"></a>
 ## `apr_redis_version`
 
+Запросить версию сервера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7536,8 +7727,6 @@ db\redis\apr_util\redis_stats(input_rs input_p input_stats)
 ```c
 APU_DECLARE ( apr_status_t ) apr_redis_version ( apr_redis_server_t * rs , apr_pool_t * p , char * * baton )
 ```
-
-Запросить версию сервера
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7557,6 +7746,8 @@ db\redis\apr_util\redis_version(input_rs input_p input_baton)
 <a id="method-capi_7721f189dbafa6bc"></a>
 ## `apr_reslist_acquire`
 
+Извлеките ресурс из списка, при необходимости создав новый. Если мы достигли максимального количества ресурсов, мы заблокируем их до тех пор, пока один из них не станет доступным.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7569,8 +7760,6 @@ db\redis\apr_util\redis_version(input_rs input_p input_baton)
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_acquire ( apr_reslist_t * reslist , void * * resource )
 ```
-
-Извлеките ресурс из списка, при необходимости создав новый. Если мы достигли максимального количества ресурсов, мы заблокируем их до тех пор, пока один из них не станет доступным.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7590,6 +7779,8 @@ seq\apr_util\reslist_acquire(input_reslist input_resource)
 <a id="method-capi_4d40a2e59ee3ad70"></a>
 ## `apr_reslist_acquired_count`
 
+Возвращает количество невыплаченных ресурсов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7601,8 +7792,6 @@ seq\apr_util\reslist_acquire(input_reslist input_resource)
 ```c
 APU_DECLARE ( apr_uint32_t ) apr_reslist_acquired_count ( apr_reslist_t * reslist )
 ```
-
-Возвращает количество невыплаченных ресурсов.
 
 **Нативный результат:** `apr_uint32_t`.
 
@@ -7622,6 +7811,8 @@ seq\apr_util\reslist_acquired_count(input_reslist)
 <a id="method-capi_0c984ed69b916d02"></a>
 ## `apr_reslist_cleanup_order_set`
 
+Установите порядок очистки списка переписок. Если используется APR_RESLIST_CLEANUP_FIRST, деструкторы будут вызываться перед уничтожением дочерних пулов пула, использованного для создания списка ресурсов. Это позволяет явно уничтожать дочерние пулы внутри деструкторов reslist.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7632,8 +7823,6 @@ seq\apr_util\reslist_acquired_count(input_reslist)
 ```c
 APU_DECLARE ( void ) apr_reslist_cleanup_order_set ( apr_reslist_t * reslist , apr_uint32_t mode )
 ```
-
-Установите порядок очистки списка переписок. Если используется APR_RESLIST_CLEANUP_FIRST, деструкторы будут вызываться перед уничтожением дочерних пулов пула, использованного для создания списка ресурсов. Это позволяет явно уничтожать дочерние пулы внутри деструкторов reslist.
 
 **Нативный результат:** `void`.
 
@@ -7652,6 +7841,8 @@ seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
 
 <a id="method-capi_ae5ebb2e4509d7b5"></a>
 ## `apr_reslist_create`
+
+Создайте новый список ресурсов со следующими parameter: Если APR был скомпилирован без поддержки thread, hmax будет автоматически установлен на 1, а значения min и smax будут принудительно установлены на 1 для любого ненулевого значения.
 
 ### Аргументы
 
@@ -7673,8 +7864,6 @@ seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
 APU_DECLARE ( apr_status_t ) apr_reslist_create ( apr_reslist_t * * reslist , int min , int smax , int hmax , apr_interval_time_t ttl , apr_reslist_constructor con , apr_reslist_destructor de , void * params , apr_pool_t * pool )
 ```
 
-Создайте новый список ресурсов со следующими parameter: Если APR был скомпилирован без поддержки thread, hmax будет автоматически установлен на 1, а значения min и smax будут принудительно установлены на 1 для любого ненулевого значения.
-
 **Нативный результат:** `apr_status_t`.
 
 **Форма вызова [`apr_reslist_create`](../seq.lm2#L1943):**
@@ -7693,6 +7882,8 @@ seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_
 <a id="method-capi_d49dd64f5abbecab"></a>
 ## `apr_reslist_destroy`
 
+Уничтожить данный список ресурсов и все ресурсы, контролируемые этим списком. FIXME: Следует ли блокировать до тех пор, пока не станут доступны все ресурсы, или, может быть, просто уничтожить все свободные, или, может быть, уничтожить их, даже если они могут использоваться чем-то другим? В настоящее время она будет прервана, если есть ресурсы, которые не были освобождены, поэтому предполагается, что все ресурсы были добавлены в список до вызова этой function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7704,8 +7895,6 @@ seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_destroy ( apr_reslist_t * reslist )
 ```
-
-Уничтожить данный список ресурсов и все ресурсы, контролируемые этим списком. FIXME: Следует ли блокировать до тех пор, пока не станут доступны все ресурсы, или, может быть, просто уничтожить все свободные, или, может быть, уничтожить их, даже если они могут использоваться чем-то другим? В настоящее время она будет прервана, если есть ресурсы, которые не были освобождены, поэтому предполагается, что все ресурсы были добавлены в список до вызова этой function.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7725,6 +7914,8 @@ seq\apr_util\reslist_destroy(input_reslist)
 <a id="method-capi_6a292ae0fc583572"></a>
 ## `apr_reslist_invalidate`
 
+Сделайте недействительным ресурс в пуле – например. соединение с базой данных, которое возвращает ошибку "lost connection" и не может быть восстановлено. Используйте это вместо apr_reslist_release, если ресурс плохой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7737,8 +7928,6 @@ seq\apr_util\reslist_destroy(input_reslist)
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_invalidate ( apr_reslist_t * reslist , void * resource )
 ```
-
-Сделайте недействительным ресурс в пуле – например. соединение с базой данных, которое возвращает ошибку "lost connection" и не может быть восстановлено. Используйте это вместо apr_reslist_release, если ресурс плохой.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7758,6 +7947,8 @@ seq\apr_util\reslist_invalidate(input_reslist input_resource)
 <a id="method-capi_07e13cec6174dec1"></a>
 ## `apr_reslist_maintain`
 
+Выполните плановое обслуживание списка ресурсов. Этот вызов может создать экземпляр новых ресурсов или истечь срок действия старых ресурсов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7769,8 +7960,6 @@ seq\apr_util\reslist_invalidate(input_reslist input_resource)
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_maintain ( apr_reslist_t * reslist )
 ```
-
-Выполните плановое обслуживание списка ресурсов. Этот вызов может создать экземпляр новых ресурсов или истечь срок действия старых ресурсов.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7790,6 +7979,8 @@ seq\apr_util\reslist_maintain(input_reslist)
 <a id="method-capi_0c913bd736cb83e6"></a>
 ## `apr_reslist_release`
 
+Верните ресурс обратно в список доступных ресурсов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7802,8 +7993,6 @@ seq\apr_util\reslist_maintain(input_reslist)
 ```c
 APU_DECLARE ( apr_status_t ) apr_reslist_release ( apr_reslist_t * reslist , void * resource )
 ```
-
-Верните ресурс обратно в список доступных ресурсов.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7823,6 +8012,8 @@ seq\apr_util\reslist_release(input_reslist input_resource)
 <a id="method-capi_5fe60ccf3a413a16"></a>
 ## `apr_reslist_timeout_set`
 
+Установите timeout, в течение которого сбор будет ждать свободного ресурса при превышении максимального количества ресурсов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7833,8 +8024,6 @@ seq\apr_util\reslist_release(input_reslist input_resource)
 ```c
 APU_DECLARE ( void ) apr_reslist_timeout_set ( apr_reslist_t * reslist , apr_interval_time_t timeout )
 ```
-
-Установите timeout, в течение которого сбор будет ждать свободного ресурса при превышении максимального количества ресурсов.
 
 **Нативный результат:** `void`.
 
@@ -7854,6 +8043,8 @@ seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
 <a id="method-capi_1c80865e12352976"></a>
 ## `apr_rmm_addr_get`
 
+Получить физический адрес перемещаемого выделения memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7866,8 +8057,6 @@ seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
 ```c
 APU_DECLARE ( void * ) apr_rmm_addr_get ( apr_rmm_t * rmm , apr_rmm_off_t entity )
 ```
-
-Получить физический адрес перемещаемого выделения memory.
 
 **Результат:** адрес Адрес, выровненный по APR_ALIGN_DEFAULT.
 
@@ -7899,6 +8088,8 @@ int: hasAddress address != 0
 <a id="method-capi_e3e9a267d77b5f92"></a>
 ## `apr_rmm_attach`
 
+Подключитесь к перемещаемому блоку memory, уже управляемому apr_rmm API..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7913,8 +8104,6 @@ int: hasAddress address != 0
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_attach ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_pool_t * cont )
 ```
-
-Подключитесь к перемещаемому блоку memory, уже управляемому apr_rmm API..
 
 **Нативный результат:** `apr_status_t`.
 
@@ -7934,6 +8123,8 @@ os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
 <a id="method-capi_550e422b805d0719"></a>
 ## `apr_rmm_calloc`
 
+Выделите memory из блока перемещаемой memory и инициализируйте ее нулем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7946,8 +8137,6 @@ os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_calloc ( apr_rmm_t * rmm , apr_size_t reqsize )
 ```
-
-Выделите memory из блока перемещаемой memory и инициализируйте ее нулем.
 
 **Нативный результат:** `apr_rmm_off_t`.
 
@@ -7967,6 +8156,8 @@ os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
 <a id="method-capi_4eee75ff7cdc2c0b"></a>
 ## `apr_rmm_destroy`
 
+Уничтожить управляемый блок memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7978,8 +8169,6 @@ os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_destroy ( apr_rmm_t * rmm )
 ```
-
-Уничтожить управляемый блок memory.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8011,6 +8200,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_648e56c36331dad3"></a>
 ## `apr_rmm_detach`
 
+Отсоединиться от управляемого блока memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8022,8 +8213,6 @@ int: matched observed = expectedStatus
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_detach ( apr_rmm_t * rmm )
 ```
-
-Отсоединиться от управляемого блока memory.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8043,6 +8232,8 @@ os\memory\apr_util\rmm_detach(input_rmm)
 <a id="method-capi_36ebf50e001f6120"></a>
 ## `apr_rmm_free`
 
+Бесплатное распределение возвращается apr_rmm_malloc или apr_rmm_calloc.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8055,8 +8246,6 @@ os\memory\apr_util\rmm_detach(input_rmm)
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_free ( apr_rmm_t * rmm , apr_rmm_off_t entity )
 ```
-
-Бесплатное распределение возвращается apr_rmm_malloc или apr_rmm_calloc.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8076,6 +8265,8 @@ os\memory\apr_util\rmm_free(input_rmm input_entity)
 <a id="method-capi_b15de209146a276e"></a>
 ## `apr_rmm_init`
 
+Инициализируйте перемещаемый блок memory, который будет управляться apr_rmm API. . Оба @param membuf и @param memsize должны быть выровнены (например, с помощью APR_ALIGN_DEFAULT).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8091,8 +8282,6 @@ os\memory\apr_util\rmm_free(input_rmm input_entity)
 ```c
 APU_DECLARE ( apr_status_t ) apr_rmm_init ( apr_rmm_t * * rmm , apr_anylock_t * lock , void * membuf , apr_size_t memsize , apr_pool_t * cont )
 ```
-
-Инициализируйте перемещаемый блок memory, который будет управляться apr_rmm API. . Оба @param membuf и @param memsize должны быть выровнены (например, с помощью APR_ALIGN_DEFAULT).
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8112,6 +8301,8 @@ os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize inpu
 <a id="method-capi_79be1dcd7b38e37c"></a>
 ## `apr_rmm_malloc`
 
+Выделить memory из блока перемещаемой memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8124,8 +8315,6 @@ os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize inpu
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_malloc ( apr_rmm_t * rmm , apr_size_t reqsize )
 ```
-
-Выделить memory из блока перемещаемой memory.
 
 **Нативный результат:** `apr_rmm_off_t`.
 
@@ -8145,6 +8334,8 @@ os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
 <a id="method-capi_c25aa7678e28dd85"></a>
 ## `apr_rmm_offset_get`
 
+Вычислить offset перемещаемого выделения memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8157,8 +8348,6 @@ os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_offset_get ( apr_rmm_t * rmm , void * entity )
 ```
-
-Вычислить offset перемещаемого выделения memory
 
 **Нативный результат:** `apr_rmm_off_t`.
 
@@ -8178,6 +8367,8 @@ os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
 <a id="method-capi_eba4e2407d9643f6"></a>
 ## `apr_rmm_overhead_get`
 
+Вычислите необходимое перераспределение memory, необходимое для размещения n выделенных мест.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8189,8 +8380,6 @@ os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
 ```c
 APU_DECLARE ( apr_size_t ) apr_rmm_overhead_get ( int n )
 ```
-
-Вычислите необходимое перераспределение memory, необходимое для размещения n выделенных мест.
 
 **Нативный результат:** `apr_size_t`.
 
@@ -8210,6 +8399,8 @@ os\memory\apr_util\rmm_overhead_get(input_n)
 <a id="method-capi_d0a88c3024ebeec0"></a>
 ## `apr_rmm_realloc`
 
+Перераспределить memory из блока перемещаемой memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8223,8 +8414,6 @@ os\memory\apr_util\rmm_overhead_get(input_n)
 ```c
 APU_DECLARE ( apr_rmm_off_t ) apr_rmm_realloc ( apr_rmm_t * rmm , void * entity , apr_size_t reqsize )
 ```
-
-Перераспределить memory из блока перемещаемой memory.
 
 **Нативный результат:** `apr_rmm_off_t`.
 
@@ -8244,6 +8433,8 @@ os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
 <a id="method-capi_b3631c9a235488a1"></a>
 ## `apr_sdbm_close`
 
+Закройте файл sdbm, ранее открытый apr_sdbm_open.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8255,8 +8446,6 @@ os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_close ( apr_sdbm_t * db )
 ```
-
-Закройте файл sdbm, ранее открытый apr_sdbm_open.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8276,6 +8465,8 @@ db\apr_util\sdbm_close(input_db)
 <a id="method-capi_51e17f8493138e3d"></a>
 ## `apr_sdbm_delete`
 
+Удаление значения record sdbm по ключу Удаление несуществующей record не является ошибкой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8288,8 +8479,6 @@ db\apr_util\sdbm_close(input_db)
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_delete ( apr_sdbm_t * db , const apr_sdbm_datum_t key )
 ```
-
-Удаление значения record sdbm по ключу Удаление несуществующей record не является ошибкой.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8309,6 +8498,8 @@ db\apr_util\sdbm_delete(input_db input_key)
 <a id="method-capi_03c75b7017e169b0"></a>
 ## `apr_sdbm_fetch`
 
+Получить значение record sdbm по ключу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8322,8 +8513,6 @@ db\apr_util\sdbm_delete(input_db input_key)
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_fetch ( apr_sdbm_t * db , apr_sdbm_datum_t * value , apr_sdbm_datum_t key )
 ```
-
-Получить значение record sdbm по ключу
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8343,6 +8532,8 @@ db\apr_util\sdbm_fetch(input_db input_value input_key)
 <a id="method-capi_95d188689366ea65"></a>
 ## `apr_sdbm_firstkey`
 
+Получить первый ключ record из базы данных. Возвращенные ключи не упорядочены. Чтобы просмотреть список ключей для sdbm, открытого с помощью APR_SHARELOCK, вызывающая сторона должна использовать apr_sdbm_lock до получения первой record и удерживать lock до последнего вызова apr_sdbm_nextkey.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8355,8 +8546,6 @@ db\apr_util\sdbm_fetch(input_db input_value input_key)
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_firstkey ( apr_sdbm_t * db , apr_sdbm_datum_t * key )
 ```
-
-Получить первый ключ record из базы данных. Возвращенные ключи не упорядочены. Чтобы просмотреть список ключей для sdbm, открытого с помощью APR_SHARELOCK, вызывающая сторона должна использовать apr_sdbm_lock до получения первой record и удерживать lock до последнего вызова apr_sdbm_nextkey.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8376,6 +8565,8 @@ db\apr_util\sdbm_firstkey(input_db input_key)
 <a id="method-capi_1a689573b3ef2860"></a>
 ## `apr_sdbm_lock`
 
+lock базы данных sdbm для одновременного выполнения нескольких операций. Вызовы apr_sdbm_lock могут быть вложенными. Все function apr_sdbm выполняют неявную lock. Поскольку lock APR_FLOCK_SHARED нельзя перенести переносимо на lock APR_FLOCK_EXCLUSIVE, вызовы apr_sdbm_store и apr_sdbm_delete завершатся неудачно, если lock APR_FLOCK_SHARED удерживается. Вызов apr_sdbm_lock требует, чтобы база данных была открыта со значением режима APR_SHARELOCK.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8388,8 +8579,6 @@ db\apr_util\sdbm_firstkey(input_db input_key)
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_lock ( apr_sdbm_t * db , int type )
 ```
-
-lock базы данных sdbm для одновременного выполнения нескольких операций. Вызовы apr_sdbm_lock могут быть вложенными. Все function apr_sdbm выполняют неявную lock. Поскольку lock APR_FLOCK_SHARED нельзя перенести переносимо на lock APR_FLOCK_EXCLUSIVE, вызовы apr_sdbm_store и apr_sdbm_delete завершатся неудачно, если lock APR_FLOCK_SHARED удерживается. Вызов apr_sdbm_lock требует, чтобы база данных была открыта со значением режима APR_SHARELOCK.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8409,6 +8598,8 @@ db\apr_util\sdbm_lock(input_db input_type)
 <a id="method-capi_9d0f48b2143b074c"></a>
 ## `apr_sdbm_nextkey`
 
+Получить следующий ключ record из sdbm
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8421,8 +8612,6 @@ db\apr_util\sdbm_lock(input_db input_type)
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_nextkey ( apr_sdbm_t * db , apr_sdbm_datum_t * key )
 ```
-
-Получить следующий ключ record из sdbm
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8442,6 +8631,8 @@ db\apr_util\sdbm_nextkey(input_db input_key)
 <a id="method-capi_6bb49cc1a685f934"></a>
 ## `apr_sdbm_open`
 
+Откройте базу данных sdbm по имени файла. Имя sdbm не является настоящим именем файла, поскольку sdbm добавляет суффиксы для отдельных файлов данных и индексных файлов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8457,8 +8648,6 @@ db\apr_util\sdbm_nextkey(input_db input_key)
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_open ( apr_sdbm_t * * db , const char * name , apr_int32_t mode , apr_fileperms_t perms , apr_pool_t * p )
 ```
-
-Откройте базу данных sdbm по имени файла. Имя sdbm не является настоящим именем файла, поскольку sdbm добавляет суффиксы для отдельных файлов данных и индексных файлов.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8478,6 +8667,8 @@ db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
 <a id="method-capi_abf2b51056f12322"></a>
 ## `apr_sdbm_rdonly`
 
+Возвращает true, если база данных sdbm открыта для доступа read-only.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8489,8 +8680,6 @@ db\apr_util\sdbm_open(input_db input_name input_mode input_perms input_p)
 ```c
 APU_DECLARE ( int ) apr_sdbm_rdonly ( apr_sdbm_t * db )
 ```
-
-Возвращает true, если база данных sdbm открыта для доступа read-only.
 
 **Нативный результат:** `int`.
 
@@ -8510,6 +8699,8 @@ db\apr_util\sdbm_rdonly(input_db)
 <a id="method-capi_eef53e8a725c1929"></a>
 ## `apr_sdbm_store`
 
+Сохраните значение record sdbm по ключу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8524,8 +8715,6 @@ db\apr_util\sdbm_rdonly(input_db)
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_store ( apr_sdbm_t * db , apr_sdbm_datum_t key , apr_sdbm_datum_t value , int opt )
 ```
-
-Сохраните значение record sdbm по ключу
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8545,6 +8734,8 @@ db\apr_util\sdbm_store(input_db input_key input_value input_opt)
 <a id="method-capi_a72d9ada74410c64"></a>
 ## `apr_sdbm_unlock`
 
+Снимите lock sdbm, ранее полученную apr_sdbm_lock.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8556,8 +8747,6 @@ db\apr_util\sdbm_store(input_db input_key input_value input_opt)
 ```c
 APU_DECLARE ( apr_status_t ) apr_sdbm_unlock ( apr_sdbm_t * db )
 ```
-
-Снимите lock sdbm, ранее полученную apr_sdbm_lock.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -8577,6 +8766,8 @@ db\apr_util\sdbm_unlock(input_db)
 <a id="method-capi_2aaf8354e842b63b"></a>
 ## `apr_sha1_base64`
 
+Предоставьте средство SHA1 для шифрования/кодирования пароля в виде открытого текста таким образом, чтобы файл паролей был совместим с теми, которые обычно используются в установках Netscape Web и ldap.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8589,17 +8780,20 @@ db\apr_util\sdbm_unlock(input_db)
 APU_DECLARE ( void ) apr_sha1_base64 ( const char * clear , int len , char * out )
 ```
 
-Предоставьте средство SHA1 для шифрования/кодирования пароля в виде открытого текста таким образом, чтобы файл паролей был совместим с теми, которые обычно используются в установках Netscape Web и ldap.
-
 **Нативный результат:** `void`.
-
-Примечание. Поддержка SHA1 полезна для целей миграции, но она менее безопасна, чем format пароля Apache, поскольку format пароля Apache (MD5) использует случайную соль из восьми символов для генерации одного из многих возможных хэшей для одного и того же пароля.  Netscape использует простой SHA1 без соли, поэтому один и тот же пароль всегда будет генерировать один и тот же хэш, что упрощает взлом, поскольку пространство поиска меньше.
 
 **Форма вызова [`apr_sha1_base64`](../hash.lm2#L133):**
 
 ```lm2
 hash\apr_util\sha1_base64(input_clear input_len input_out)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Поддержка SHA1 полезна для целей миграции, но она менее безопасна, чем format пароля Apache, поскольку format пароля Apache (MD5) использует случайную соль из восьми символов для генерации одного из многих возможных хэшей для одного и того же пароля.  Netscape использует простой SHA1 без соли, поэтому один и тот же пароль всегда будет генерировать один и тот же хэш, что упрощает взлом, поскольку пространство поиска меньше.
+
+</details>
 
 **Реализация C:** [apr_sha1.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-348)
 
@@ -8611,6 +8805,8 @@ hash\apr_util\sha1_base64(input_clear input_len input_out)
 <a id="method-capi_b728ed9a844c0ca4"></a>
 ## `apr_sha1_final`
 
+Завершить расчет дайджеста SHA.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8621,8 +8817,6 @@ hash\apr_util\sha1_base64(input_clear input_len input_out)
 ```c
 APU_DECLARE ( void ) apr_sha1_final ( unsigned char digest [ APR_SHA1_DIGESTSIZE ] , apr_sha1_ctx_t * context )
 ```
-
-Завершить расчет дайджеста SHA.
 
 **Нативный результат:** `void`.
 
@@ -8642,6 +8836,8 @@ hash\apr_util\sha1_final(input_digest input_context)
 <a id="method-capi_9c1da02650e06b80"></a>
 ## `apr_sha1_init`
 
+Инициализируйте дайджест SHA.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8651,8 +8847,6 @@ hash\apr_util\sha1_final(input_digest input_context)
 ```c
 APU_DECLARE ( void ) apr_sha1_init ( apr_sha1_ctx_t * context )
 ```
-
-Инициализируйте дайджест SHA.
 
 **Нативный результат:** `void`.
 
@@ -8672,6 +8866,8 @@ hash\apr_util\sha1_init(input_context)
 <a id="method-capi_f2de77e29514fb87"></a>
 ## `apr_sha1_update`
 
+Обновите дайджест SHA.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8683,8 +8879,6 @@ hash\apr_util\sha1_init(input_context)
 ```c
 APU_DECLARE ( void ) apr_sha1_update ( apr_sha1_ctx_t * context , const char * input , unsigned int inputLen )
 ```
-
-Обновите дайджест SHA.
 
 **Нативный результат:** `void`.
 
@@ -8704,6 +8898,8 @@ hash\apr_util\sha1_update(input_context input_input input_inputLen)
 <a id="method-capi_f73327a5e4540cbf"></a>
 ## `apr_sha1_update_binary`
 
+Обновите дайджест SHA двоичными данными.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8715,8 +8911,6 @@ hash\apr_util\sha1_update(input_context input_input input_inputLen)
 ```c
 APU_DECLARE ( void ) apr_sha1_update_binary ( apr_sha1_ctx_t * context , const unsigned char * input , unsigned int inputLen )
 ```
-
-Обновите дайджест SHA двоичными данными.
 
 **Нативный результат:** `void`.
 
@@ -8736,6 +8930,8 @@ hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
 <a id="method-capi_f68c5b92d62ea62e"></a>
 ## `apr_siphash`
 
+Вычисляет SipHash-c-d, создавая 64-битный (APR_SIPHASH_DSIZE) хэш сообщения и 128-битный secret key (APR_SIPHASH_KSIZE).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8751,8 +8947,6 @@ hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] , unsigned int c , unsigned int d )
 ```
-
-Вычисляет SipHash-c-d, создавая 64-битный (APR_SIPHASH_DSIZE) хэш сообщения и 128-битный secret key (APR_SIPHASH_KSIZE).
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
@@ -8772,6 +8966,8 @@ hash\apr_util\siphash(input_src input_len input_key input_c input_d)
 <a id="method-capi_8188a964af2c756b"></a>
 ## `apr_siphash24`
 
+Вычисляет SipHash-2-4, , создавая 64-битный (APR_SIPHASH_DSIZE) хеш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8785,8 +8981,6 @@ hash\apr_util\siphash(input_src input_len input_key input_c input_d)
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash24 ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
 ```
-
-Вычисляет SipHash-2-4, , создавая 64-битный (APR_SIPHASH_DSIZE) хеш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE).
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
@@ -8806,6 +9000,8 @@ hash\apr_util\siphash24(input_src input_len input_key)
 <a id="method-capi_f7bcfdebf05b8cca"></a>
 ## `apr_siphash24_auth`
 
+Вычисляет SipHash-2-4, , создавая 64-битный (APR_SIPHASH_DSIZE) хэш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE) в возможно невыровненный buffer (используя представление с прямым порядком байтов, определенное авторами для совместимости), который можно использовать как MAC.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8818,8 +9014,6 @@ hash\apr_util\siphash24(input_src input_len input_key)
 ```c
 APU_DECLARE ( void ) apr_siphash24_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
 ```
-
-Вычисляет SipHash-2-4, , создавая 64-битный (APR_SIPHASH_DSIZE) хэш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE) в возможно невыровненный buffer (используя представление с прямым порядком байтов, определенное авторами для совместимости), который можно использовать как MAC.
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
@@ -8839,6 +9033,8 @@ hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
 <a id="method-capi_5a5eeb223edae854"></a>
 ## `apr_siphash48`
 
+Вычисляет SipHash-4-8, , создавая 64-битный (APR_SIPHASH_DSIZE) хеш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8852,8 +9048,6 @@ hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
 ```c
 APU_DECLARE ( apr_uint64_t ) apr_siphash48 ( const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
 ```
-
-Вычисляет SipHash-4-8, , создавая 64-битный (APR_SIPHASH_DSIZE) хеш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE).
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
@@ -8873,6 +9067,8 @@ hash\apr_util\siphash48(input_src input_len input_key)
 <a id="method-capi_806be4195b2a6f08"></a>
 ## `apr_siphash48_auth`
 
+Вычисляет SipHash-4-8, , создавая 64-битный (APR_SIPHASH_DSIZE) хэш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE) в возможно невыровненный buffer (используя представление с прямым порядком байтов, определенное авторами для совместимости), который можно использовать как MAC.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8885,8 +9081,6 @@ hash\apr_util\siphash48(input_src input_len input_key)
 ```c
 APU_DECLARE ( void ) apr_siphash48_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] )
 ```
-
-Вычисляет SipHash-4-8, , создавая 64-битный (APR_SIPHASH_DSIZE) хэш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE) в возможно невыровненный buffer (используя представление с прямым порядком байтов, определенное авторами для совместимости), который можно использовать как MAC.
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
@@ -8906,6 +9100,8 @@ hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
 <a id="method-capi_e9ac09439bcd11b0"></a>
 ## `apr_siphash_auth`
 
+Вычисляет SipHash-c-d, создавая 64-битный (APR_SIPHASH_DSIZE) хеш из сообщения и 128-битный (APR_SIPHASH_KSIZE) secret key в возможно невыровненный buffer (используя представление с прямым порядком байтов, определенное авторами для совместимости), который можно использовать как MAC.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8920,8 +9116,6 @@ hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
 ```c
 APU_DECLARE ( void ) apr_siphash_auth ( unsigned char out [ APR_SIPHASH_DSIZE ] , const void * src , apr_size_t len , const unsigned char key [ APR_SIPHASH_KSIZE ] , unsigned int c , unsigned int d )
 ```
-
-Вычисляет SipHash-c-d, создавая 64-битный (APR_SIPHASH_DSIZE) хеш из сообщения и 128-битный (APR_SIPHASH_KSIZE) secret key в возможно невыровненный buffer (используя представление с прямым порядком байтов, определенное авторами для совместимости), который можно использовать как MAC.
 
 **Результат:** Хэш-значение в виде 64-битного integer без знака.
 
@@ -8941,6 +9135,8 @@ hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input
 <a id="method-capi_43bcca599d1a80e1"></a>
 ## `apr_strmatch`
 
+Поиск предварительно скомпилированного шаблона в string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8954,8 +9150,6 @@ hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input
 ```c
 APU_DECLARE ( const char * ) apr_strmatch ( const apr_strmatch_pattern * pattern , const char * s , apr_size_t slen )
 ```
-
-Поиск предварительно скомпилированного шаблона в string
 
 **Результат:** pointer на первый instance шаблона в s или NULL, если не найден.
 
@@ -8985,6 +9179,8 @@ int: hasAddress address != 0
 <a id="method-capi_3e7359a2f60634b1"></a>
 ## `apr_strmatch_precompile`
 
+Предварительно скомпилируйте шаблон для сопоставления с помощью алгоритма Бойера-Мура-Хорспула.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8998,8 +9194,6 @@ int: hasAddress address != 0
 ```c
 APU_DECLARE ( const apr_strmatch_pattern * ) apr_strmatch_precompile ( apr_pool_t * p , const char * s , int case_sensitive )
 ```
-
-Предварительно скомпилируйте шаблон для сопоставления с помощью алгоритма Бойера-Мура-Хорспула.
 
 **Результат:** pointer на скомпилированный шаблон или NULL, если компиляция не удалась.
 
@@ -9031,6 +9225,8 @@ int: hasAddress address != 0
 <a id="method-capi_19c7d87691b5cabe"></a>
 ## `apr_text_append`
 
+Добавить фрагмент текста в конец списка
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9042,8 +9238,6 @@ int: hasAddress address != 0
 ```c
 APU_DECLARE ( void ) apr_text_append ( apr_pool_t * p , apr_text_header * hdr , const char * text )
 ```
-
-Добавить фрагмент текста в конец списка
 
 **Нативный результат:** `void`.
 
@@ -9063,6 +9257,8 @@ document\xml\apr_util\text_append(input_p input_hdr input_text)
 <a id="method-capi_204596c318ad5316"></a>
 ## `apr_thread_pool_busy_count`
 
+Получить текущее количество занятых thread
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9074,8 +9270,6 @@ document\xml\apr_util\text_append(input_p input_hdr input_text)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_busy_count ( apr_thread_pool_t * me )
 ```
-
-Получить текущее количество занятых thread
 
 **Результат:** Количество занятых thread
 
@@ -9110,6 +9304,8 @@ ReadThreadPoolBusyCount:
 <a id="method-capi_bfd9d89b0197d32c"></a>
 ## `apr_thread_pool_create`
 
+Создать thread pool
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9124,8 +9320,6 @@ ReadThreadPoolBusyCount:
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_create ( apr_thread_pool_t * * me , apr_size_t init_threads , apr_size_t max_threads , apr_pool_t * pool )
 ```
-
-Создать thread pool
 
 **Результат:** APR_SUCCESS, если thread pool был создан успешно. В противном случае error code.
 
@@ -9145,6 +9339,8 @@ os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_thre
 <a id="method-capi_88df12da0f7d12c4"></a>
 ## `apr_thread_pool_destroy`
 
+Уничтожить thread pool и остановить все thread
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9156,8 +9352,6 @@ os\thread\apr_util\thread_pool_create(input_me input_init_threads input_max_thre
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_destroy ( apr_thread_pool_t * me )
 ```
-
-Уничтожить thread pool и остановить все thread
 
 **Результат:** APR_SUCCESS, если все thread остановлены.
 
@@ -9177,6 +9371,8 @@ os\thread\apr_util\thread_pool_destroy(input_me)
 <a id="method-capi_7fdc8f58edf28c2f"></a>
 ## `apr_thread_pool_idle_count`
 
+Получить текущее количество простаивающих thread
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9188,8 +9384,6 @@ os\thread\apr_util\thread_pool_destroy(input_me)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_count ( apr_thread_pool_t * me )
 ```
-
-Получить текущее количество простаивающих thread
 
 **Результат:** Количество простаивающих thread
 
@@ -9209,6 +9403,8 @@ os\thread\apr_util\thread_pool_idle_count(input_me)
 <a id="method-capi_c0124367dbcfa6ba"></a>
 ## `apr_thread_pool_idle_max_get`
 
+function доступа для максимального количества простаивающих thread
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9220,8 +9416,6 @@ os\thread\apr_util\thread_pool_idle_count(input_me)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_get ( apr_thread_pool_t * me )
 ```
-
-function доступа для максимального количества простаивающих thread
 
 **Результат:** Текущее максимальное количество
 
@@ -9241,6 +9435,8 @@ os\thread\apr_util\thread_pool_idle_max_get(input_me)
 <a id="method-capi_7dbe38e14bd04a33"></a>
 ## `apr_thread_pool_idle_max_set`
 
+function доступа для максимального количества простаивающих thread. Количество текущих простаивающих thread будет уменьшено до нового предела.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9253,8 +9449,6 @@ os\thread\apr_util\thread_pool_idle_max_get(input_me)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_idle_max_set ( apr_thread_pool_t * me , apr_size_t cnt )
 ```
-
-function доступа для максимального количества простаивающих thread. Количество текущих простаивающих thread будет уменьшено до нового предела.
 
 **Результат:** Количество остановленных thread.
 
@@ -9335,6 +9529,8 @@ os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
 <a id="method-capi_d53e43e5987cda07"></a>
 ## `apr_thread_pool_push`
 
+Запланируйте задачу ниже задач с тем же приоритетом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9350,8 +9546,6 @@ os\thread\apr_util\thread_pool_idle_wait_set(input_me input_timeout)
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_push ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_byte_t priority , void * owner )
 ```
-
-Запланируйте задачу ниже задач с тем же приоритетом.
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
@@ -9371,6 +9565,8 @@ os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priori
 <a id="method-capi_b8f8bbae54ccd615"></a>
 ## `apr_thread_pool_schedule`
 
+Запланируйте запуск задачи после задержки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9386,8 +9582,6 @@ os\thread\apr_util\thread_pool_push(input_me input_func input_param input_priori
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_schedule ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_interval_time_t time , void * owner )
 ```
-
-Запланируйте запуск задачи после задержки
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
@@ -9407,6 +9601,8 @@ os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_ti
 <a id="method-capi_509f92dc1b8e975e"></a>
 ## `apr_thread_pool_scheduled_tasks_count`
 
+Получить текущее количество запланированных задач, ожидающих в queue.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9418,8 +9614,6 @@ os\thread\apr_util\thread_pool_schedule(input_me input_func input_param input_ti
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_scheduled_tasks_count ( apr_thread_pool_t * me )
 ```
-
-Получить текущее количество запланированных задач, ожидающих в queue.
 
 **Результат:** Количество запланированных задач в queue
 
@@ -9439,6 +9633,8 @@ os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
 <a id="method-capi_5cefbb7a8cf8eed5"></a>
 ## `apr_thread_pool_task_owner_get`
 
+Получить владельца задачи, которая в данный момент выполняется thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9451,8 +9647,6 @@ os\thread\apr_util\thread_pool_scheduled_tasks_count(input_me)
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_task_owner_get ( apr_thread_t * thd , void * * owner )
 ```
-
-Получить владельца задачи, которая в данный момент выполняется thread.
 
 **Результат:** APR_SUCCESS, если владелец найден успешно
 
@@ -9472,6 +9666,8 @@ os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
 <a id="method-capi_35a5859698f17857"></a>
 ## `apr_thread_pool_tasks_cancel`
 
+Отменить задачи, отправленные владельцем. Если в данный момент выполняется какая-либо задача от владельца, function будет вращаться до тех пор, пока задача не завершится.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9485,17 +9681,20 @@ os\thread\apr_util\thread_pool_task_owner_get(input_thd input_owner)
 APU_DECLARE ( apr_status_t ) apr_thread_pool_tasks_cancel ( apr_thread_pool_t * me , void * owner )
 ```
 
-Отменить задачи, отправленные владельцем. Если в данный момент выполняется какая-либо задача от владельца, function будет вращаться до тех пор, пока задача не завершится.
-
 **Результат:** APR_SUCCESS, если задача была успешно отменена
-
-Примечание. function задачи не должна вызывать отмену, иначе function может зависнуть навсегда. function утверждает, если обнаруживает такой случай.
 
 **Форма вызова [`apr_thread_pool_tasks_cancel`](../os.lm2#L10487):**
 
 ```lm2
 os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. function задачи не должна вызывать отмену, иначе function может зависнуть навсегда. function утверждает, если обнаруживает такой случай.
+
+</details>
 
 **Реализация C:** [apr_thread_pool.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_thread_pool.c&lang=ru#line-784)
 
@@ -9506,6 +9705,8 @@ os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
 
 <a id="method-capi_f2c3ffecdf6cda05"></a>
 ## `apr_thread_pool_tasks_count`
+
+Получить текущее количество задач, ожидающих в queue
 
 ### Аргументы
 
@@ -9518,8 +9719,6 @@ os\thread\apr_util\thread_pool_tasks_cancel(input_me input_owner)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_tasks_count ( apr_thread_pool_t * me )
 ```
-
-Получить текущее количество задач, ожидающих в queue
 
 **Результат:** Количество задач в queue
 
@@ -9599,6 +9798,8 @@ os\thread\apr_util\thread_pool_tasks_run_count(input_me)
 <a id="method-capi_e23172f7a633e45b"></a>
 ## `apr_thread_pool_thread_max_get`
 
+function доступа для максимального количества thread
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9610,8 +9811,6 @@ os\thread\apr_util\thread_pool_tasks_run_count(input_me)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_get ( apr_thread_pool_t * me )
 ```
-
-function доступа для максимального количества thread
 
 **Результат:** Текущее максимальное количество
 
@@ -9631,6 +9830,8 @@ os\thread\apr_util\thread_pool_thread_max_get(input_me)
 <a id="method-capi_2d3832a4be273cb2"></a>
 ## `apr_thread_pool_thread_max_set`
 
+function доступа для максимального количества thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9643,8 +9844,6 @@ os\thread\apr_util\thread_pool_thread_max_get(input_me)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_thread_max_set ( apr_thread_pool_t * me , apr_size_t cnt )
 ```
-
-function доступа для максимального количества thread.
 
 **Результат:** Исходное максимальное количество thread
 
@@ -9664,6 +9863,8 @@ os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
 <a id="method-capi_d8f0aadb4c652ec3"></a>
 ## `apr_thread_pool_threads_count`
 
+Получить текущее количество thread
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9675,8 +9876,6 @@ os\thread\apr_util\thread_pool_thread_max_set(input_me input_cnt)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threads_count ( apr_thread_pool_t * me )
 ```
-
-Получить текущее количество thread
 
 **Результат:** Общее количество thread
 
@@ -9756,6 +9955,8 @@ os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
 <a id="method-capi_63c46f447c13c4e3"></a>
 ## `apr_thread_pool_threshold_get`
 
+function доступа к порогу задач в queue для запуска нового thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9767,8 +9968,6 @@ os\thread\apr_util\thread_pool_threads_idle_timeout_count(input_me)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_get ( apr_thread_pool_t * me )
 ```
-
-function доступа к порогу задач в queue для запуска нового thread.
 
 **Результат:** Текущий порог
 
@@ -9788,6 +9987,8 @@ os\thread\apr_util\thread_pool_threshold_get(input_me)
 <a id="method-capi_0b4b73150f470152"></a>
 ## `apr_thread_pool_threshold_set`
 
+function доступа к порогу задач в queue для запуска нового thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9800,8 +10001,6 @@ os\thread\apr_util\thread_pool_threshold_get(input_me)
 ```c
 APU_DECLARE ( apr_size_t ) apr_thread_pool_threshold_set ( apr_thread_pool_t * me , apr_size_t val )
 ```
-
-function доступа к порогу задач в queue для запуска нового thread.
 
 **Результат:** Исходный порог
 
@@ -9821,6 +10020,8 @@ os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
 <a id="method-capi_9af599ef291c5f7b"></a>
 ## `apr_thread_pool_top`
 
+Поставьте задачу выше задач с одинаковым приоритетом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9836,8 +10037,6 @@ os\thread\apr_util\thread_pool_threshold_set(input_me input_val)
 ```c
 APU_DECLARE ( apr_status_t ) apr_thread_pool_top ( apr_thread_pool_t * me , apr_thread_start_t func , void * param , apr_byte_t priority , void * owner )
 ```
-
-Поставьте задачу выше задач с одинаковым приоритетом.
 
 **Результат:** APR_SUCCESS, если задача была запланирована успешно
 
@@ -9857,6 +10056,8 @@ os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priorit
 <a id="method-capi_3e5d83a8f4dbb99d"></a>
 ## `apr_uri_parse`
 
+Разберите заданный URI, заполните все предоставленные field structure apr_uri_t. Это устраняет необходимость многократного извлечения информации о хосте, порте, пути и запросе в модулях.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9870,8 +10071,6 @@ os\thread\apr_util\thread_pool_top(input_me input_func input_param input_priorit
 ```c
 APU_DECLARE ( apr_status_t ) apr_uri_parse ( apr_pool_t * p , const char * uri , apr_uri_t * uptr )
 ```
-
-Разберите заданный URI, заполните все предоставленные field structure apr_uri_t. Это устраняет необходимость многократного извлечения информации о хосте, порте, пути и запросе в модулях.
 
 **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
@@ -9891,6 +10090,8 @@ net\apr_util\uri_parse(input_p input_uri input_uptr)
 <a id="method-capi_91c7f4fd77a10eaf"></a>
 ## `apr_uri_parse_hostinfo`
 
+Особый случай для анализа CONNECT: он поставляется только с частью информации о хосте.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9904,8 +10105,6 @@ net\apr_util\uri_parse(input_p input_uri input_uptr)
 ```c
 APU_DECLARE ( apr_status_t ) apr_uri_parse_hostinfo ( apr_pool_t * p , const char * hostinfo , apr_uri_t * uptr )
 ```
-
-Особый случай для анализа CONNECT: он поставляется только с частью информации о хосте.
 
 **Результат:** APR_SUCCESS для кода успеха или ошибки.
 
@@ -9925,6 +10124,8 @@ net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
 <a id="method-capi_83d297b6a90ebddd"></a>
 ## `apr_uri_port_of_scheme`
 
+Возвращает порт по умолчанию для данной схемы. Распознаваемые схемы: http, ftp, https, gopher, wais, nntp, snews и prospero.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9936,8 +10137,6 @@ net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
 ```c
 APU_DECLARE ( apr_port_t ) apr_uri_port_of_scheme ( const char * scheme_str )
 ```
-
-Возвращает порт по умолчанию для данной схемы. Распознаваемые схемы: http, ftp, https, gopher, wais, nntp, snews и prospero.
 
 **Результат:** Порт по умолчанию для этой схемы
 
@@ -9972,6 +10171,8 @@ ReadUriPortOfScheme:
 <a id="method-capi_264d6a2fe0d67480"></a>
 ## `apr_uri_unparse`
 
+Разобрать structure apr_uri_t на string URI. При необходимости отключите пароль из соображений безопасности.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9985,8 +10186,6 @@ ReadUriPortOfScheme:
 ```c
 APU_DECLARE ( char * ) apr_uri_unparse ( apr_pool_t * p , const apr_uri_t * uptr , unsigned flags )
 ```
-
-Разобрать structure apr_uri_t на string URI. При необходимости отключите пароль из соображений безопасности.
 
 **Результат:** URI как string
 
@@ -10006,6 +10205,8 @@ net\apr_util\uri_unparse(input_p input_uptr input_flags)
 <a id="method-capi_fbe994e41d96a8ff"></a>
 ## `apr_uuid_format`
 
+Отформатируйте UUID в string, следуя стандартному format.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10016,8 +10217,6 @@ net\apr_util\uri_unparse(input_p input_uptr input_flags)
 ```c
 APU_DECLARE ( void ) apr_uuid_format ( char * buffer , const apr_uuid_t * uuid )
 ```
-
-Отформатируйте UUID в string, следуя стандартному format.
 
 **Нативный результат:** `void`.
 
@@ -10037,6 +10236,8 @@ random\apr_util\uuid_format(input_buffer input_uuid)
 <a id="method-capi_87c7ce6e046291dd"></a>
 ## `apr_uuid_get`
 
+Создайте и верните (новый) UUID.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10046,8 +10247,6 @@ random\apr_util\uuid_format(input_buffer input_uuid)
 ```c
 APU_DECLARE ( void ) apr_uuid_get ( apr_uuid_t * uuid )
 ```
-
-Создайте и верните (новый) UUID.
 
 **Нативный результат:** `void`.
 
@@ -10067,6 +10266,8 @@ random\apr_util\uuid_get(input_uuid)
 <a id="method-capi_34b97f96923644e7"></a>
 ## `apr_uuid_parse`
 
+Разобрать string стандартного format в UUID.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10079,8 +10280,6 @@ random\apr_util\uuid_get(input_uuid)
 ```c
 APU_DECLARE ( apr_status_t ) apr_uuid_parse ( apr_uuid_t * uuid , const char * uuid_str )
 ```
-
-Разобрать string стандартного format в UUID.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -10100,6 +10299,8 @@ random\apr_util\uuid_parse(input_uuid input_uuid_str)
 <a id="method-capi_9754210f03d3130e"></a>
 ## `apr_xlate_close`
 
+Закройте handle перевода кодовой страницы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10112,10 +10313,6 @@ random\apr_util\uuid_parse(input_uuid input_uuid_str)
 APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
 ```
 
-Закройте handle перевода кодовой страницы.
-
-Верните APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
-
 **Нативный результат:** `apr_status_t`.
 
 **Форма вызова [`apr_xlate_close`](../text.lm2#L9763):**
@@ -10123,6 +10320,13 @@ APU_DECLARE ( apr_status_t ) apr_xlate_close ( apr_xlate_t * convset )
 ```lm2
 text\unicode\apr_util\xlate_close(input_convset)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Верните APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
+
+</details>
 
 **Реализация C — варианты исходников:** [xlate.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-420) · [xlate.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-455)
 
@@ -10133,6 +10337,8 @@ text\unicode\apr_util\xlate_close(input_convset)
 
 <a id="method-capi_da7b3914d672e787"></a>
 ## `apr_xlate_conv_buffer`
+
+Преобразование buffer текста из одной кодовой страницы в другую.
 
 ### Аргументы
 
@@ -10150,13 +10356,6 @@ text\unicode\apr_util\xlate_close(input_convset)
 APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , const char * inbuf , apr_size_t * inbytes_left , char * outbuf , apr_size_t * outbytes_left )
 ```
 
-Преобразование buffer текста из одной кодовой страницы в другую.
-
-Возвращает APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
-Возвращает APR_INCOMPLETE, если input buffer заканчивается неполным многобайтовым символом.
-
-Чтобы правильно завершить output buffer для некоторых кодировок многобайтового набора символов, необходимо выполнить окончательный вызов этой function после преобразования всей входной string, передав parameter inbuf и inbytes_left как NULL.  (Обратите внимание, что этот режим работает только начиная с версии 1.1.0 onward)
-
 **Нативный результат:** `apr_status_t`.
 
 **Форма вызова [`apr_xlate_conv_buffer`](../text.lm2#L9709):**
@@ -10164,6 +10363,16 @@ APU_DECLARE ( apr_status_t ) apr_xlate_conv_buffer ( apr_xlate_t * convset , con
 ```lm2
 text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
+Возвращает APR_INCOMPLETE, если input buffer заканчивается неполным многобайтовым символом.
+
+Чтобы правильно завершить output buffer для некоторых кодировок многобайтового набора символов, необходимо выполнить окончательный вызов этой function после преобразования всей входной string, передав parameter inbuf и inbytes_left как NULL.  (Обратите внимание, что этот режим работает только начиная с версии 1.1.0 onward)
+
+</details>
 
 **Реализация C — варианты исходников:** [xlate.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-283) · [xlate.c:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-446)
 
@@ -10174,6 +10383,8 @@ text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_
 
 <a id="method-capi_6b72ba506e5089df"></a>
 ## `apr_xlate_conv_byte`
+
+Преобразование однобайтового символа из одной кодировки в другую.
 
 ### Аргументы
 
@@ -10188,18 +10399,21 @@ text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_
 APU_DECLARE ( apr_int32_t ) apr_xlate_conv_byte ( apr_xlate_t * convset , unsigned char inchar )
 ```
 
-Преобразование однобайтового символа из одной кодировки в другую.
-
 **Нативный результат:** `apr_int32_t`.
-
-предупреждение: это работает только при преобразовании однобайтовых наборов символов.
--1 будет возвращен, если преобразование невозможно выполнить.
 
 **Форма вызова [`apr_xlate_conv_byte`](../text.lm2#L9735):**
 
 ```lm2
 text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: это работает только при преобразовании однобайтовых наборов символов.
+-1 будет возвращен, если преобразование невозможно выполнить.
+
+</details>
 
 **Реализация C — варианты исходников:** [xlate.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-409) · [xlate.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-440)
 
@@ -10210,6 +10424,8 @@ text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
 
 <a id="method-capi_9932eefd88a9c5ec"></a>
 ## `apr_xlate_conv_char`
+
+Целью apr_xlate_conv_char является перевод одного символа за раз. Это необходимо написать осторожно, чтобы оно работало с наборами символов double-byte.
 
 ### Аргументы
 
@@ -10224,8 +10440,6 @@ text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
 ```c
 APU_DECLARE ( apr_status_t ) apr_xlate_conv_char ( apr_xlate_t * convset , char inchar , char outchar )
 ```
-
-Целью apr_xlate_conv_char является перевод одного символа за раз. Это необходимо написать осторожно, чтобы оно работало с наборами символов double-byte.
 
 **Нативный результат:** `apr_status_t`.
 
@@ -10243,6 +10457,8 @@ text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
 <a id="method-capi_3adafe90012d66e6"></a>
 ## `apr_xlate_open`
 
+Настройте преобразование текста из одной кодировки в другую.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10258,7 +10474,16 @@ text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
 APU_DECLARE ( apr_status_t ) apr_xlate_open ( apr_xlate_t * * convset , const char * topage , const char * frompage , apr_pool_t * pool )
 ```
 
-Настройте преобразование текста из одной кодировки в другую.
+**Нативный результат:** `apr_status_t`.
+
+**Форма вызова [`apr_xlate_open`](../text.lm2#L9752):**
+
+```lm2
+text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Укажите APR_DEFAULT_CHARSET для одного из имен кодировки, чтобы указать кодировку исходного кода во время компиляции.  Это полезно, если в исходном коде есть литеральные string, которые необходимо перевести в соответствии с кодировкой исходного кода.
 APR_DEFAULT_CHARSET бесполезен, если исходный код вызывающего объекта не был закодирован в той же кодировке, что и APR во время компиляции.
@@ -10267,13 +10492,7 @@ APR_DEFAULT_CHARSET бесполезен, если исходный код вы�
 
 Возвращайте APR_EINVAL, если не удается получить конверт, или APR_ENOTIMPL, если перекодирование кодировки вообще недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
 
-**Нативный результат:** `apr_status_t`.
-
-**Форма вызова [`apr_xlate_open`](../text.lm2#L9752):**
-
-```lm2
-text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
-```
+</details>
 
 **Реализация C — варианты исходников:** [xlate.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-198) · [xlate.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-427)
 
@@ -10284,6 +10503,8 @@ text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input
 
 <a id="method-capi_26558b64b2b7c8b6"></a>
 ## `apr_xlate_sb_get`
+
+Узнайте, является ли указанное преобразование однобайтовым.
 
 ### Аргументы
 
@@ -10298,10 +10519,6 @@ text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input
 APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * onoff )
 ```
 
-Узнайте, является ли указанное преобразование однобайтовым.
-
-Верните APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
-
 **Нативный результат:** `apr_status_t`.
 
 **Форма вызова [`apr_xlate_sb_get`](../text.lm2#L9722):**
@@ -10309,6 +10526,13 @@ APU_DECLARE ( apr_status_t ) apr_xlate_sb_get ( apr_xlate_t * convset , int * on
 ```lm2
 text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Верните APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
+
+</details>
 
 **Реализация C — варианты исходников:** [xlate.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-277) · [xlate.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-435)
 
@@ -10319,6 +10543,8 @@ text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
 
 <a id="method-capi_e46d889bb6962659"></a>
 ## `apr_xml_empty_elem`
+
+пустой элемент XML
 
 ### Аргументы
 
@@ -10332,8 +10558,6 @@ text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
 ```c
 APU_DECLARE ( const char * ) apr_xml_empty_elem ( apr_pool_t * p , const apr_xml_elem * elem )
 ```
-
-пустой элемент XML
 
 **Результат:** string, которая хранилась в элементе XML
 
@@ -10353,6 +10577,8 @@ document\xml\apr_util\xml_empty_elem(input_p input_elem)
 <a id="method-capi_6d7106be78076d98"></a>
 ## `apr_xml_insert_uri`
 
+верните index URI (существующий) или вставьте его и верните новый index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10365,8 +10591,6 @@ document\xml\apr_util\xml_empty_elem(input_p input_elem)
 ```c
 APU_DECLARE ( int ) apr_xml_insert_uri ( apr_array_header_t * uri_array , const char * uri )
 ```
-
-верните index URI (существующий) или вставьте его и верните новый index
 
 **Результат:** int index uri
 
@@ -10386,6 +10610,8 @@ document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
 <a id="method-capi_36e7bcad6e0d9fe8"></a>
 ## `apr_xml_parse_file`
 
+Разобрать файл, создав xml_doc
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10401,8 +10627,6 @@ document\xml\apr_util\xml_insert_uri(input_uri_array input_uri)
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parse_file ( apr_pool_t * p , apr_xml_parser * * parser , apr_xml_doc * * ppdoc , apr_file_t * xmlfd , apr_size_t buffer_length )
 ```
-
-Разобрать файл, создав xml_doc
 
 **Результат:** Любые ошибки, обнаруженные при разборе.
 
@@ -10422,6 +10646,8 @@ document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlf
 <a id="method-capi_b6e55c2f95b75803"></a>
 ## `apr_xml_parser_convert_doc`
 
+Преобразовать разобранное дерево в EBCDIC
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10435,8 +10661,6 @@ document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlf
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_convert_doc ( apr_pool_t * p , apr_xml_doc * pdoc , apr_xlate_t * convset )
 ```
-
-Преобразовать разобранное дерево в EBCDIC
 
 **Результат:** Любые ошибки, обнаруженные при конвертации.
 
@@ -10456,6 +10680,8 @@ document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
 <a id="method-capi_3692513054f2805c"></a>
 ## `apr_xml_parser_create`
 
+Создайте parser XML.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10467,8 +10693,6 @@ document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
 ```c
 APU_DECLARE ( apr_xml_parser * ) apr_xml_parser_create ( apr_pool_t * pool )
 ```
-
-Создайте parser XML.
 
 **Результат:** Новый parser.
 
@@ -10488,6 +10712,8 @@ document\xml\apr_util\xml_parser_create(input_pool)
 <a id="method-capi_3281e187ff1818ce"></a>
 ## `apr_xml_parser_done`
 
+Завершите анализ и верните результат. Используйте apr_xml_parser_geterror(), чтобы получить дополнительную информацию об ошибках.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10500,8 +10726,6 @@ document\xml\apr_util\xml_parser_create(input_pool)
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_done ( apr_xml_parser * parser , apr_xml_doc * * pdoc )
 ```
-
-Завершите анализ и верните результат. Используйте apr_xml_parser_geterror(), чтобы получить дополнительную информацию об ошибках.
 
 **Результат:** Любые ошибки, обнаруженные на заключительном этапе синтаксического анализа.
 
@@ -10521,6 +10745,8 @@ document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
 <a id="method-capi_df4075d3db8503a9"></a>
 ## `apr_xml_parser_feed`
 
+Подайте входные данные в анализатор. Используйте apr_xml_parser_geterror(), чтобы получить дополнительную информацию об ошибках.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10534,8 +10760,6 @@ document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
 ```c
 APU_DECLARE ( apr_status_t ) apr_xml_parser_feed ( apr_xml_parser * parser , const char * data , apr_size_t len )
 ```
-
-Подайте входные данные в анализатор. Используйте apr_xml_parser_geterror(), чтобы получить дополнительную информацию об ошибках.
 
 **Результат:** Любые ошибки, обнаруженные при разборе.
 
@@ -10555,6 +10779,8 @@ document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
 <a id="method-capi_d2bcfb720127f5a8"></a>
 ## `apr_xml_parser_geterror`
 
+Получите дополнительную информацию об ошибке от анализатора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10568,8 +10794,6 @@ document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
 ```c
 APU_DECLARE ( char * ) apr_xml_parser_geterror ( apr_xml_parser * parser , char * errbuf , apr_size_t errbufsize )
 ```
-
-Получите дополнительную информацию об ошибке от анализатора.
 
 **Результат:** buffer ошибок
 
@@ -10589,6 +10813,8 @@ document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbuf
 <a id="method-capi_c30dc69229a2cc40"></a>
 ## `apr_xml_quote_elem`
 
+Цитировать элемент XML
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10599,8 +10825,6 @@ document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbuf
 ```c
 APU_DECLARE ( void ) apr_xml_quote_elem ( apr_pool_t * p , apr_xml_elem * elem )
 ```
-
-Цитировать элемент XML
 
 **Нативный результат:** `void`.
 
@@ -10620,6 +10844,8 @@ document\xml\apr_util\xml_quote_elem(input_p input_elem)
 <a id="method-capi_029c5d43f01e7863"></a>
 ## `apr_xml_quote_string`
 
+цитата string XML. Замените '\<', '\>', and '\&' на '\<', '\>',  и '\&'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10634,17 +10860,20 @@ document\xml\apr_util\xml_quote_elem(input_p input_elem)
 APU_DECLARE ( const char * ) apr_xml_quote_string ( apr_pool_t * p , const char * s , int quotes )
 ```
 
-цитата string XML. Замените '\<', '\>', and '\&' на '\<', '\>',  и '\&'.
-
 **Результат:** string в кавычках
-
-Примечание. Если string не содержит специальных символов, она не дублируется в пул и возвращается исходная string.
 
 **Форма вызова [`apr_xml_quote_string`](../document.lm2#L107206):**
 
 ```lm2
 document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Если string не содержит специальных символов, она не дублируется в пул и возвращается исходная string.
+
+</details>
 
 **Реализация C:** [apr_xml.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-606)
 
@@ -10655,6 +10884,8 @@ document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
 
 <a id="method-capi_0c835d7d0cd1f2cf"></a>
 ## `apr_xml_to_text`
+
+Преобразует дерево элементов XML в плоский текст.
 
 ### Аргументы
 
@@ -10671,8 +10902,6 @@ document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
 ```c
 APU_DECLARE ( void ) apr_xml_to_text ( apr_pool_t * p , const apr_xml_elem * elem , int style , apr_array_header_t * namespaces , int * ns_map , const char * * pbuf , apr_size_t * psize )
 ```
-
-Преобразует дерево элементов XML в плоский текст.
 
 **Нативный результат:** `void`.
 
@@ -10692,6 +10921,8 @@ document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespace
 <a id="method-capi_e32c57226c3109ba"></a>
 ## `apu_version`
 
+Возвращает информацию о версии APR-util в числовой форме.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10701,8 +10932,6 @@ document\xml\apr_util\xml_to_text(input_p input_elem input_style input_namespace
 ```c
 APU_DECLARE ( void ) apu_version ( apr_version_t * pvsn )
 ```
-
-Возвращает информацию о версии APR-util в числовой форме.
 
 **Нативный результат:** `void`.
 
@@ -10722,6 +10951,8 @@ os\apr_util\apu_version(input_pvsn)
 <a id="method-capi_ba740464e3b6fd1d"></a>
 ## `apu_version_string`
 
+Верните информацию о версии APU в виде string.
+
 ### Аргументы
 
 Без аргументов.
@@ -10731,8 +10962,6 @@ os\apr_util\apu_version(input_pvsn)
 ```c
 APU_DECLARE ( const char * ) apu_version_string ( void )
 ```
-
-Верните информацию о версии APU в виде string.
 
 **Нативный результат:** `const char *`.
 

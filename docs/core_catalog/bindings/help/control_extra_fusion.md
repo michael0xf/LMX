@@ -33,6 +33,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_42ea576fdd179681"></a>
 ## `FusionAhrsGetEarthAcceleration`
 
+Returns the earth acceleration.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -44,8 +46,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
 ```
-
-Returns the earth acceleration.
 
 **Result:** Earth acceleration in g.
 
@@ -65,6 +65,8 @@ Source: [FusionAhrs.c:506](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_8e43735e0344f0a3"></a>
 ## `FusionAhrsGetFlags`
 
+Returns the flags.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -76,8 +78,6 @@ Source: [FusionAhrs.c:506](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
 ```
-
-Returns the flags.
 
 **Result:** Flags.
 
@@ -112,6 +112,8 @@ Source: [FusionAhrs.c:553](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_be1318cb7cc1a833"></a>
 ## `FusionAhrsGetGravity`
 
+Returns the direction of gravity.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -123,8 +125,6 @@ Source: [FusionAhrs.c:553](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
 ```
-
-Returns the direction of gravity.
 
 **Result:** Direction of gravity as a unit vector.
 
@@ -144,6 +144,8 @@ Source: [FusionAhrs.c:488](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_31623832b395a578"></a>
 ## `FusionAhrsGetInternalStates`
 
+Returns the internal states.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -155,8 +157,6 @@ Source: [FusionAhrs.c:488](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const ahrs )
 ```
-
-Returns the internal states.
 
 **Result:** Internal states.
 
@@ -176,6 +176,8 @@ Source: [FusionAhrs.c:536](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_3271a64aea65db7a"></a>
 ## `FusionAhrsGetLinearAcceleration`
 
+Returns the linear acceleration.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -187,8 +189,6 @@ Source: [FusionAhrs.c:536](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
 ```
-
-Returns the linear acceleration.
 
 **Result:** Linear acceleration in g.
 
@@ -208,6 +208,8 @@ Source: [FusionAhrs.c:497](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_5e37f6e3b0ff843b"></a>
 ## `FusionAhrsGetQuaternion`
 
+Returns the quaternion.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -219,8 +221,6 @@ Source: [FusionAhrs.c:497](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
 ```
-
-Returns the quaternion.
 
 **Result:** Quaternion.
 
@@ -240,6 +240,8 @@ Source: [FusionAhrs.c:470](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_c67c71481b79fcca"></a>
 ## `FusionAhrsInitialise`
 
+Initialises the AHRS structure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -249,8 +251,6 @@ Source: [FusionAhrs.c:470](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 void FusionAhrsInitialise ( FusionAhrs * const ahrs )
 ```
-
-Initialises the AHRS structure.
 
 **Native result:** `void`.
 
@@ -270,6 +270,8 @@ Source: [FusionAhrs.c:65](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 <a id="method-capi_7ff3f79cec07aebb"></a>
 ## `FusionAhrsRestart`
 
+Restarts the AHRS algorithm.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -279,8 +281,6 @@ Source: [FusionAhrs.c:65](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 ```c
 void FusionAhrsRestart ( FusionAhrs * const ahrs )
 ```
-
-Restarts the AHRS algorithm.
 
 **Native result:** `void`.
 
@@ -300,6 +300,8 @@ Source: [FusionAhrs.c:113](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_f5c7bea81bbc53e6"></a>
 ## `FusionAhrsSetHeading`
 
+Sets the heading.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -310,8 +312,6 @@ Source: [FusionAhrs.c:113](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
 ```
-
-Sets the heading.
 
 **Native result:** `void`.
 
@@ -331,6 +331,8 @@ Source: [FusionAhrs.c:568](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_9fa27daae68e38bf"></a>
 ## `FusionAhrsSetQuaternion`
 
+Sets the quaternion.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -341,8 +343,6 @@ Source: [FusionAhrs.c:568](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion quaternion )
 ```
-
-Sets the quaternion.
 
 **Native result:** `void`.
 
@@ -362,6 +362,8 @@ Source: [FusionAhrs.c:479](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_e44944b8c962200d"></a>
 ## `FusionAhrsSetSamplePeriod`
 
+Sets the sample period. The sample period must be approximately equal to the current settings. This function is intended to be called before each algorithm update to compensate for gyroscope sample clock errors.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -372,8 +374,6 @@ Source: [FusionAhrs.c:479](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePeriod )
 ```
-
-Sets the sample period. The sample period must be approximately equal to the current settings. This function is intended to be called before each algorithm update to compensate for gyroscope sample clock errors.
 
 **Native result:** `void`.
 
@@ -393,6 +393,8 @@ Source: [FusionAhrs.c:102](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_59fca9fc6c8a3e2f"></a>
 ## `FusionAhrsSetSettings`
 
+Sets the settings.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -403,8 +405,6 @@ Source: [FusionAhrs.c:102](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings * const settings )
 ```
-
-Sets the settings.
 
 **Native result:** `void`.
 
@@ -424,6 +424,8 @@ Source: [FusionAhrs.c:74](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 <a id="method-capi_78a42c12935d4572"></a>
 ## `FusionAhrsSkipStartup`
 
+Skips startup. This function is intended to be called before the first algorithm update when the initial orientation is already known.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -433,8 +435,6 @@ Source: [FusionAhrs.c:74](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 ```c
 void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
 ```
-
-Skips startup. This function is intended to be called before the first algorithm update when the initial orientation is already known.
 
 **Native result:** `void`.
 
@@ -454,6 +454,8 @@ Source: [FusionAhrs.c:137](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_1cd9124b3ec908f2"></a>
 ## `FusionAhrsUpdate`
 
+Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -466,8 +468,6 @@ Source: [FusionAhrs.c:137](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const FusionVector magnetometer )
 ```
-
-Updates the AHRS algorithm using the gyroscope, accelerometer, and magnetometer.
 
 **Native result:** `void`.
 
@@ -487,6 +487,8 @@ Source: [FusionAhrs.c:147](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_8c2330c4add6a873"></a>
 ## `FusionAhrsUpdateExternalHeading`
 
+Updates the AHRS algorithm using the gyroscope, accelerometer, and an external measurement of heading.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -499,8 +501,6 @@ Source: [FusionAhrs.c:147](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const float heading )
 ```
-
-Updates the AHRS algorithm using the gyroscope, accelerometer, and an external measurement of heading.
 
 **Native result:** `void`.
 
@@ -520,6 +520,8 @@ Source: [FusionAhrs.c:442](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_54055d5cdb39db85"></a>
 ## `FusionAhrsUpdateNoMagnetometer`
 
+Updates the AHRS algorithm using the gyroscope and accelerometer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -531,8 +533,6 @@ Source: [FusionAhrs.c:442](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer )
 ```
-
-Updates the AHRS algorithm using the gyroscope and accelerometer.
 
 **Native result:** `void`.
 
@@ -552,6 +552,8 @@ Source: [FusionAhrs.c:427](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_b18000eeb1985988"></a>
 ## `FusionArcSin`
 
+Returns the arc sine of a value. Out of range values are clamped to avoid a NaN result.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -563,8 +565,6 @@ Source: [FusionAhrs.c:427](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionArcSin ( const float value )
 ```
-
-Returns the arc sine of a value. Out of range values are clamped to avoid a NaN result.
 
 **Result:** Arc sine of the value.
 
@@ -584,6 +584,8 @@ Source: [FusionMath.h:139](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_be0112f7c0cc6633"></a>
 ## `FusionBiasGetOffset`
 
+Returns the gyroscope offset.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -595,8 +597,6 @@ Source: [FusionMath.h:139](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
 ```
-
-Returns the gyroscope offset.
 
 **Result:** Gyroscope offset in degrees per second.
 
@@ -616,6 +616,8 @@ Source: [FusionBias.c:85](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 <a id="method-capi_34fbc5f6932b6c23"></a>
 ## `FusionBiasInitialise`
 
+Initialises the bias structure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -625,8 +627,6 @@ Source: [FusionBias.c:85](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 ```c
 void FusionBiasInitialise ( FusionBias * const bias )
 ```
-
-Initialises the bias structure.
 
 **Native result:** `void`.
 
@@ -646,6 +646,8 @@ Source: [FusionBias.c:33](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 <a id="method-capi_9162f777b693ce80"></a>
 ## `FusionBiasSetOffset`
 
+Sets the gyroscope offset.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -656,8 +658,6 @@ Source: [FusionBias.c:33](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 ```c
 void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
 ```
-
-Sets the gyroscope offset.
 
 **Native result:** `void`.
 
@@ -677,6 +677,8 @@ Source: [FusionBias.c:94](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 <a id="method-capi_dbfb7945985828c5"></a>
 ## `FusionBiasSetSettings`
 
+Sets the settings.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -687,8 +689,6 @@ Source: [FusionBias.c:94](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 ```c
 void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings * const settings )
 ```
-
-Sets the settings.
 
 **Native result:** `void`.
 
@@ -708,6 +708,8 @@ Source: [FusionBias.c:43](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 <a id="method-capi_59c9f5d3e31cdfd0"></a>
 ## `FusionBiasUpdate`
 
+Updates the bias algorithm and returns the offset-corrected gyroscope. This function must be called for every gyroscope sample at the configured sample rate.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -720,8 +722,6 @@ Source: [FusionBias.c:43](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 ```c
 FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope )
 ```
-
-Updates the bias algorithm and returns the offset-corrected gyroscope. This function must be called for every gyroscope sample at the configured sample rate.
 
 **Result:** Offset-corrected gyroscope in degrees per second.
 
@@ -741,6 +741,8 @@ Source: [FusionBias.c:54](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 <a id="method-capi_6a728d8d6d52e9bc"></a>
 ## `FusionCompass`
 
+Calculates magnetic heading.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -754,8 +756,6 @@ Source: [FusionBias.c:54](https://github.com/xioTechnologies/Fusion/blob/a8d7224
 ```c
 float FusionCompass ( const FusionVector accelerometer , const FusionVector magnetometer , const FusionConvention convention )
 ```
-
-Calculates magnetic heading.
 
 **Result:** Magnetic heading in degrees.
 
@@ -775,6 +775,8 @@ Source: [FusionCompass.c:16](https://github.com/xioTechnologies/Fusion/blob/a8d7
 <a id="method-capi_05764c99e17b0f39"></a>
 ## `FusionConventionToString`
 
+Returns a string representation of the earth axes convention.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -786,8 +788,6 @@ Source: [FusionCompass.c:16](https://github.com/xioTechnologies/Fusion/blob/a8d7
 ```c
 const char * FusionConventionToString ( const FusionConvention convention )
 ```
-
-Returns a string representation of the earth axes convention.
 
 **Result:** String representation of the earth axes convention.
 
@@ -819,6 +819,8 @@ Source: [FusionConvention.c:15](https://github.com/xioTechnologies/Fusion/blob/a
 <a id="method-capi_dfee8ba25a523c7d"></a>
 ## `FusionDegreesToRadians`
 
+Converts degrees to radians.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -830,8 +832,6 @@ Source: [FusionConvention.c:15](https://github.com/xioTechnologies/Fusion/blob/a
 ```c
 static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )
 ```
-
-Converts degrees to radians.
 
 **Result:** Radians.
 
@@ -859,6 +859,8 @@ Source: [FusionMath.h:118](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_ec8de1bb8135359f"></a>
 ## `FusionFastInverseSqrt`
 
+Calculates the reciprocal of the square root. See https://pizer.wordpress.com/2008/10/12/fast-inverse-square-root/
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -870,8 +872,6 @@ Source: [FusionMath.h:118](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
 ```
-
-Calculates the reciprocal of the square root. See https://pizer.wordpress.com/2008/10/12/fast-inverse-square-root/
 
 **Result:** Reciprocal of the square root of x.
 
@@ -891,6 +891,8 @@ Source: [FusionMath.h:160](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_759132bf635fd23f"></a>
 ## `FusionMatrixMultiply`
 
+Returns the multiplication of a matrix and a vector: M * v.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -903,8 +905,6 @@ Source: [FusionMath.h:160](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , const FusionVector v )
 ```
-
-Returns the multiplication of a matrix and a vector: M * v.
 
 **Result:** Multiplication of a matrix and a vector.
 
@@ -924,6 +924,8 @@ Source: [FusionMath.h:506](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_4d7830d7412f265f"></a>
 ## `FusionMatrixScale`
 
+Returns a scaled matrix.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -936,8 +938,6 @@ Source: [FusionMath.h:506](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , const float s )
 ```
-
-Returns a scaled matrix.
 
 **Result:** Scaled matrix.
 
@@ -957,6 +957,8 @@ Source: [FusionMath.h:483](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_aa61c5d1e387690f"></a>
 ## `FusionModelInertial`
 
+Gyroscope and accelerometer sensor model.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -971,8 +973,6 @@ Source: [FusionMath.h:483](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncalibrated , const FusionMatrix misalignment , const FusionVector sensitivity , const FusionVector offset )
 ```
-
-Gyroscope and accelerometer sensor model.
 
 **Result:** Calibrated gyroscope or accelerometer.
 
@@ -992,6 +992,8 @@ Source: [FusionModel.h:19](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_4771c47c4edbc4f7"></a>
 ## `FusionModelMagnetic`
 
+Magnetometer sensor model.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1005,8 +1007,6 @@ Source: [FusionModel.h:19](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncalibrated , const FusionMatrix softIronMatrix , const FusionVector hardIronOffset )
 ```
-
-Magnetometer sensor model.
 
 **Result:** Calibrated magnetometer.
 
@@ -1026,6 +1026,8 @@ Source: [FusionModel.h:31](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_b4c472f1e46a1b36"></a>
 ## `FusionQuaternionAdd`
 
+Returns the sum of two quaternions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1038,8 +1040,6 @@ Source: [FusionModel.h:31](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaternion a , const FusionQuaternion b )
 ```
-
-Returns the sum of two quaternions.
 
 **Result:** Sum of two quaternions.
 
@@ -1059,6 +1059,8 @@ Source: [FusionMath.h:341](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_72c8501d62a919ac"></a>
 ## `FusionQuaternionHadamard`
 
+Returns the Hadamard (element-wise) product.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1071,8 +1073,6 @@ Source: [FusionMath.h:341](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQuaternion a , const FusionQuaternion b )
 ```
-
-Returns the Hadamard (element-wise) product.
 
 **Result:** Hadamard (element-wise) product.
 
@@ -1092,6 +1092,8 @@ Source: [FusionMath.h:386](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_201b67b38aa81548"></a>
 ## `FusionQuaternionNorm`
 
+Returns the quaternion norm.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1103,8 +1105,6 @@ Source: [FusionMath.h:386](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
 ```
-
-Returns the quaternion norm.
 
 **Result:** Quaternion norm.
 
@@ -1124,6 +1124,8 @@ Source: [FusionMath.h:458](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_75befd6da64c69ed"></a>
 ## `FusionQuaternionNormSquared`
 
+Returns the quaternion norm squared.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1135,8 +1137,6 @@ Source: [FusionMath.h:458](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion q )
 ```
-
-Returns the quaternion norm squared.
 
 **Result:** Quaternion norm squared.
 
@@ -1156,6 +1156,8 @@ Source: [FusionMath.h:449](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_57cacfb8e74f78b1"></a>
 ## `FusionQuaternionNormalise`
 
+Returns the normalised quaternion.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1167,8 +1169,6 @@ Source: [FusionMath.h:449](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQuaternion q )
 ```
-
-Returns the normalised quaternion.
 
 **Result:** Normalised quaternion.
 
@@ -1188,6 +1188,8 @@ Source: [FusionMath.h:467](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_6ae9c3e734513099"></a>
 ## `FusionQuaternionProduct`
 
+Returns the quaternion product: a * b.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1200,8 +1202,6 @@ Source: [FusionMath.h:467](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuaternion a , const FusionQuaternion b )
 ```
-
-Returns the quaternion product: a * b.
 
 **Result:** Quaternion product.
 
@@ -1221,6 +1221,8 @@ Source: [FusionMath.h:404](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_9555842eeb11ffbf"></a>
 ## `FusionQuaternionScale`
 
+Returns a scaled quaternion.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1233,8 +1235,6 @@ Source: [FusionMath.h:404](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuaternion q , const float s )
 ```
-
-Returns a scaled quaternion.
 
 **Result:** Scaled quaternion.
 
@@ -1254,6 +1254,8 @@ Source: [FusionMath.h:359](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_2cf6f6c42310e9ac"></a>
 ## `FusionQuaternionSum`
 
+Returns the sum of the elements.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1265,8 +1267,6 @@ Source: [FusionMath.h:359](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
 ```
-
-Returns the sum of the elements.
 
 **Result:** Sum of the elements.
 
@@ -1286,6 +1286,8 @@ Source: [FusionMath.h:377](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_03c4e193bdcaf6ff"></a>
 ## `FusionQuaternionToEuler`
 
+Converts a quaternion to Euler angles.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1298,11 +1300,6 @@ Source: [FusionMath.h:377](https://github.com/xioTechnologies/Fusion/blob/a8d722
 static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternion q )
 ```
 
-Converts a quaternion to Euler angles.
-
-Quaternions and Rotation Sequences by Jack B. Kuipers, ISBN 0-691-10298-8,
-Page 168.
-
 **Result:** Euler angles.
 
 **Call shape [`FusionQuaternionToEuler`](../sensor.lm2#L310):**
@@ -1310,6 +1307,14 @@ Page 168.
 ```lm2
 sensor\fusion\FusionQuaternionToEuler(input_q)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Quaternions and Rotation Sequences by Jack B. Kuipers, ISBN 0-691-10298-8,
+Page 168.
+
+</details>
 
 **Implementation in header:** [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-571)
 
@@ -1320,6 +1325,8 @@ Source: [FusionMath.h:562](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 <a id="method-capi_e0e0ed3c0b0faf65"></a>
 ## `FusionQuaternionToMatrix`
+
+Converts a quaternion to a rotation matrix.
 
 ### Arguments
 
@@ -1333,11 +1340,6 @@ Source: [FusionMath.h:562](https://github.com/xioTechnologies/Fusion/blob/a8d722
 static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuaternion q )
 ```
 
-Converts a quaternion to a rotation matrix.
-
-Quaternions and Rotation Sequences by Jack B. Kuipers, ISBN 0-691-10298-8,
-Page 168. The matrix is the transpose of that shown in the book.
-
 **Result:** Rotation matrix.
 
 **Call shape [`FusionQuaternionToMatrix`](../sensor.lm2#L321):**
@@ -1345,6 +1347,14 @@ Page 168. The matrix is the transpose of that shown in the book.
 ```lm2
 sensor\fusion\FusionQuaternionToMatrix(input_q)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Quaternions and Rotation Sequences by Jack B. Kuipers, ISBN 0-691-10298-8,
+Page 168. The matrix is the transpose of that shown in the book.
+
+</details>
 
 **Implementation in header:** [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-539)
 
@@ -1355,6 +1365,8 @@ Source: [FusionMath.h:530](https://github.com/xioTechnologies/Fusion/blob/a8d722
 
 <a id="method-capi_be35048c3fefb59e"></a>
 ## `FusionQuaternionVectorProduct`
+
+Returns the quaternion-vector product: q * v. The vector is treated as a quaternion with w = 0.
 
 ### Arguments
 
@@ -1368,8 +1380,6 @@ Source: [FusionMath.h:530](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const FusionQuaternion q , const FusionVector v )
 ```
-
-Returns the quaternion-vector product: q * v. The vector is treated as a quaternion with w = 0.
 
 **Result:** Quaternion-vector product.
 
@@ -1389,6 +1399,8 @@ Source: [FusionMath.h:426](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_35c7a1c25d1d4f6d"></a>
 ## `FusionRadiansToDegrees`
 
+Converts radians to degrees.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1400,8 +1412,6 @@ Source: [FusionMath.h:426](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
 ```
-
-Converts radians to degrees.
 
 **Result:** Degrees.
 
@@ -1421,6 +1431,8 @@ Source: [FusionMath.h:127](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_2f13d24f58d1e3fa"></a>
 ## `FusionRemap`
 
+Remaps the sensor axes to the body frame.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1433,8 +1445,6 @@ Source: [FusionMath.h:127](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , const FusionRemapAlignment alignment )
 ```
-
-Remaps the sensor axes to the body frame.
 
 **Result:** Sensor remapped to the body frame.
 
@@ -1454,6 +1464,8 @@ Source: [FusionRemap.h:60](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_6b842cf432c65c1e"></a>
 ## `FusionRemapAlignmentToString`
 
+Returns a string representation of the alignment.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1465,8 +1477,6 @@ Source: [FusionRemap.h:60](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment )
 ```
-
-Returns a string representation of the alignment.
 
 **Result:** String representation of the alignment.
 
@@ -1486,6 +1496,8 @@ Source: [FusionRemap.c:15](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_c7ea014fad2437f9"></a>
 ## `FusionVectorAdd`
 
+Returns the sum of two vectors.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1498,8 +1510,6 @@ Source: [FusionRemap.c:15](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const FusionVector b )
 ```
-
-Returns the sum of two vectors.
 
 **Result:** Sum of two vectors.
 
@@ -1519,6 +1529,8 @@ Source: [FusionMath.h:203](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_7889087a92396a4d"></a>
 ## `FusionVectorCross`
 
+Returns the cross product: a cross b.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1531,8 +1543,6 @@ Source: [FusionMath.h:203](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , const FusionVector b )
 ```
-
-Returns the cross product: a cross b.
 
 **Result:** Cross product.
 
@@ -1552,6 +1562,8 @@ Source: [FusionMath.h:280](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_b6b28cbf2b9567e5"></a>
 ## `FusionVectorDot`
 
+Returns the dot product.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1564,8 +1576,6 @@ Source: [FusionMath.h:280](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const FusionVector b )
 ```
-
-Returns the dot product.
 
 **Result:** Dot product.
 
@@ -1585,6 +1595,8 @@ Source: [FusionMath.h:297](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_44f740c921eef6bc"></a>
 ## `FusionVectorEqual`
 
+Returns true if the vectors are equal.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1597,8 +1609,6 @@ Source: [FusionMath.h:297](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const FusionVector b )
 ```
-
-Returns true if the vectors are equal.
 
 **Result:** True if the vectors are equal.
 
@@ -1618,6 +1628,8 @@ Source: [FusionMath.h:191](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_20d9d586701c5734"></a>
 ## `FusionVectorHadamard`
 
+Returns the Hadamard (element-wise) product.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1630,8 +1642,6 @@ Source: [FusionMath.h:191](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , const FusionVector b )
 ```
-
-Returns the Hadamard (element-wise) product.
 
 **Result:** Hadamard (element-wise) product.
 
@@ -1651,6 +1661,8 @@ Source: [FusionMath.h:263](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_dae2363464d74ddf"></a>
 ## `FusionVectorIsZero`
 
+Returns true if the vector is zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1662,8 +1674,6 @@ Source: [FusionMath.h:263](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
 ```
-
-Returns true if the vector is zero.
 
 **Result:** True if the vector is zero.
 
@@ -1697,6 +1707,8 @@ Source: [FusionMath.h:182](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_a9bea39014c06d51"></a>
 ## `FusionVectorNorm`
 
+Returns the vector magnitude.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1708,8 +1720,6 @@ Source: [FusionMath.h:182](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
 ```
-
-Returns the vector magnitude.
 
 **Result:** Vector magnitude.
 
@@ -1729,6 +1739,8 @@ Source: [FusionMath.h:316](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_a94df8d27e4f179c"></a>
 ## `FusionVectorNormSquared`
 
+Returns the vector magnitude squared.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1740,8 +1752,6 @@ Source: [FusionMath.h:316](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
 ```
-
-Returns the vector magnitude squared.
 
 **Result:** Vector magnitude squared.
 
@@ -1761,6 +1771,8 @@ Source: [FusionMath.h:307](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_0b84d7006acb1d6e"></a>
 ## `FusionVectorNormalise`
 
+Returns the normalised vector.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1772,8 +1784,6 @@ Source: [FusionMath.h:307](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
 ```
-
-Returns the normalised vector.
 
 **Result:** Normalised vector.
 
@@ -1793,6 +1803,8 @@ Source: [FusionMath.h:325](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_be8af8241c0f719e"></a>
 ## `FusionVectorScale`
 
+Returns a scaled vector.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1805,8 +1817,6 @@ Source: [FusionMath.h:325](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , const float s )
 ```
-
-Returns a scaled vector.
 
 **Result:** Scaled vector.
 
@@ -1826,6 +1836,8 @@ Source: [FusionMath.h:237](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_76a3850b6af6b646"></a>
 ## `FusionVectorSubtract`
 
+Returns the subtraction of two vectors: a - b.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1838,8 +1850,6 @@ Source: [FusionMath.h:237](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , const FusionVector b )
 ```
-
-Returns the subtraction of two vectors: a - b.
 
 **Result:** Subtraction of two vectors.
 
@@ -1859,6 +1869,8 @@ Source: [FusionMath.h:220](https://github.com/xioTechnologies/Fusion/blob/a8d722
 <a id="method-capi_c46b4c0d52f40eed"></a>
 ## `FusionVectorSum`
 
+Returns the sum of the elements.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1870,8 +1882,6 @@ Source: [FusionMath.h:220](https://github.com/xioTechnologies/Fusion/blob/a8d722
 ```c
 static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
 ```
-
-Returns the sum of the elements.
 
 **Result:** Sum of the elements.
 

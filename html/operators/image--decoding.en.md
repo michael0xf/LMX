@@ -158,7 +158,7 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
 - [`image\WebPGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L69504)
 
-  Retrieve features from the bitstream. The *features structure is filled with information gathered from the bitstream. Returns VP8_STATUS_OK when the features are successfully retrieved. Returns VP8_STATUS_NOT_ENOUGH_DATA when more data is needed to retrieve the features from headers. Returns error in other cases. Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
+  Retrieve features from the bitstream. The *features structure is filled with information gathered from the bitstream. Returns VP8_STATUS_OK when the features are successfully retrieved. Returns VP8_STATUS_NOT_ENOUGH_DATA when more data is needed to retrieve the features from headers. Returns error in other cases.
 
   **Upstream usage excerpt:**
 
@@ -185,6 +185,15 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Retrieve features from the bitstream. The *features structure is filled with information gathered from the bitstream. Returns VP8_STATUS_OK when the features are successfully retrieved. Returns VP8_STATUS_NOT_ENOUGH_DATA when more data is needed to retrieve the features from headers. Returns error in other cases.
+
+  Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
+
+  </details>
 
   **Implementation in header:** [decode.h:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=en#line-440)
 
@@ -214,13 +223,25 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
 - [`image\WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L69591)
 
-  Retrieve basic header information: width, height. This function will also validate the header, returning true on success, false otherwise. '*width' and '*height' are only valid on successful return. Pointers 'width' and 'height' can be passed NULL if deemed irrelevant. Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
+  Retrieve basic header information: width, height. This function will also validate the header, returning true on success, false otherwise. '*width' and '*height' are only valid on successful return. Pointers 'width' and 'height' can be passed NULL if deemed irrelevant.
 
   **Call shape [`WebPGetInfo`](../../docs/core_catalog/bindings/image.lm2#L69591):**
 
   ```lm2
   image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Retrieve basic header information: width, height. This function will also validate the header, returning true on success, false otherwise. '*width' and '*height' are only valid on successful return. Pointers 'width' and 'height' can be passed NULL if deemed irrelevant.
+
+  Note: The following chunk sequences (before the raw VP8/VP8L data) are considered valid by this function: RIFF + VP8(L) RIFF + VP8X + (optional chunks) + VP8(L) ALPH + VP8 <-- Not a valid WebP format: only allowed for internal purpose. VP8(L) <-- Not a valid WebP format: only allowed for internal purpose.
+
+  ------------------------------------------------------------------------------
+  WebPGetInfo()
+
+  </details>
 
   **C implementation:** [webp_dec.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-718)
 
@@ -426,13 +447,20 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
 - [`image\WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L69555)
 
-  Instantiate a new incremental decoder object with the requested configuration. The bitstream can be passed using 'data' and 'data_size' parameter, in which case the features will be parsed and stored into config->input. Otherwise, 'data' can be NULL and no parsing will occur. Note that 'config' can be NULL too, in which case a default configuration is used. If 'config' is not NULL, it must outlive the WebPIDecoder object as some references to its fields will be used. No internal copy of 'config' is made. The return WebPIDecoder object must always be deleted calling WebPIDelete(). Returns NULL in case of error (and config->status will then reflect the error condition, if available).
+  Instantiate a new incremental decoder object with the requested configuration.
 
   **Call shape [`WebPIDecode`](../../docs/core_catalog/bindings/image.lm2#L69555):**
 
   ```lm2
   image\libwebp\WebPIDecode(input_data input_data_size input_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Instantiate a new incremental decoder object with the requested configuration. The bitstream can be passed using 'data' and 'data_size' parameter, in which case the features will be parsed and stored into config->input. Otherwise, 'data' can be NULL and no parsing will occur. Note that 'config' can be NULL too, in which case a default configuration is used. If 'config' is not NULL, it must outlive the WebPIDecoder object as some references to its fields will be used. No internal copy of 'config' is made. The return WebPIDecoder object must always be deleted calling WebPIDelete(). Returns NULL in case of error (and config->status will then reflect the error condition, if available).
+
+  </details>
 
   **C implementation:** [idec_dec.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-665)
 
@@ -480,13 +508,27 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
 - [`image\WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L71261)
 
-  Creates a new incremental decoder with the supplied buffer parameter. This output_buffer can be passed NULL, in which case a default output buffer is used (with MODE_RGB). Otherwise, an internal reference to 'output_buffer' is kept, which means that the lifespan of 'output_buffer' must be larger than that of the returned WebPIDecoder object. The supplied 'output_buffer' content MUST NOT be changed between calls to WebPIAppend() or WebPIUpdate() unless 'output_buffer.is_external_memory' is not set to 0. In such a case, it is allowed to modify the pointers, size and stride of output_buffer.u.RGBA or output_buffer.u.YUVA, provided they remain within valid bounds. All other fields of WebPDecBuffer MUST remain constant between calls. Returns NULL if the allocation failed.
+  Creates a new incremental decoder with the supplied buffer parameter. This output_buffer can be passed NULL, in which case a default output buffer is used (with MODE_RGB). Otherwise, an internal reference to 'output_buffer' is kept, which means that the lifespan of 'output_buffer' must be larger than that of the returned WebPIDecoder object.
 
   **Call shape [`WebPINewDecoder`](../../docs/core_catalog/bindings/image.lm2#L71261):**
 
   ```lm2
   image\libwebp\WebPINewDecoder(input_output_buffer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Creates a new incremental decoder with the supplied buffer parameter. This output_buffer can be passed NULL, in which case a default output buffer is used (with MODE_RGB). Otherwise, an internal reference to 'output_buffer' is kept, which means that the lifespan of 'output_buffer' must be larger than that of the returned WebPIDecoder object.
+
+  The supplied 'output_buffer' content MUST NOT be changed between calls to WebPIAppend() or WebPIUpdate() unless 'output_buffer.is_external_memory' is not set to 0. In such a case, it is allowed to modify the pointers, size and stride of output_buffer.u.RGBA or output_buffer.u.YUVA, provided they remain within valid bounds. All other fields of WebPDecBuffer MUST remain constant between calls.
+
+  Returns NULL if the allocation failed.
+
+  ------------------------------------------------------------------------------
+  Public functions
+
+  </details>
 
   **C implementation:** [idec_dec.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-661)
 
@@ -498,13 +540,23 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
 - [`image\WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L69303)
 
-  This function allocates and initializes an incremental-decoder object, which will output the RGB/A samples specified by 'csp' into a preallocated buffer 'output_buffer'. The size of this buffer is at least 'output_buffer_size' and the stride (distance in bytes between two scanlines) is specified by 'output_stride'. Additionally, output_buffer can be passed NULL in which case the output buffer will be allocated automatically when the decoding starts. The colorspace 'csp' is taken into account for allocating this buffer. All other parameters are ignored. Returns NULL if the allocation failed, or if some parameters are invalid.
+  This function allocates and initializes an incremental-decoder object, which will output the RGB/A samples specified by 'csp' into a preallocated buffer 'output_buffer'.
 
   **Call shape [`WebPINewRGB`](../../docs/core_catalog/bindings/image.lm2#L69303):**
 
   ```lm2
   image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function allocates and initializes an incremental-decoder object, which will output the RGB/A samples specified by 'csp' into a preallocated buffer 'output_buffer'. The size of this buffer is at least 'output_buffer_size' and the stride (distance in bytes between two scanlines) is specified by 'output_stride'. Additionally, output_buffer can be passed NULL in which case the output buffer will be allocated automatically when the decoding starts. The colorspace 'csp' is taken into account for allocating this buffer. All other parameters are ignored. Returns NULL if the allocation failed, or if some parameters are invalid.
+
+  ------------------------------------------------------------------------------
+  Wrapper toward WebPINewDecoder
+
+  </details>
 
   **C implementation:** [idec_dec.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-715)
 
@@ -534,13 +586,24 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
 - [`image\WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L71019)
 
-  This function allocates and initializes an incremental-decoder object, which will output the raw luma/chroma samples into a preallocated planes if supplied. The luma plane is specified by its pointer 'luma', its size 'luma_size' and its stride 'luma_stride'. Similarly, the chroma-u plane is specified by the 'u', 'u_size' and 'u_stride' parameters, and the chroma-v plane by 'v' and 'v_size'. And same for the alpha-plane. The 'a' pointer can be pass NULL in case one is not interested in the transparency plane. Conversely, 'luma' can be passed NULL if no preallocated planes are supplied. In this case, the output buffer will be automatically allocated (using MODE_YUVA) when decoding starts. All parameters are then ignored. Returns NULL if the allocation failed or if a parameter is invalid.
+  This function allocates and initializes an incremental-decoder object, which will output the raw luma/chroma samples into a preallocated planes if supplied. The luma plane is specified by its pointer 'luma', its size 'luma_size' and its stride 'luma_stride'. Similarly, the chroma-u plane is specified by the 'u', 'u_size' and 'u_stride' parameters, and the chroma-v plane by 'v' and 'v_size'.
 
   **Call shape [`WebPINewYUVA`](../../docs/core_catalog/bindings/image.lm2#L71019):**
 
   ```lm2
   image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function allocates and initializes an incremental-decoder object, which will output the raw luma/chroma samples into a preallocated planes if supplied. The luma plane is specified by its pointer 'luma', its size 'luma_size' and its stride 'luma_stride'. Similarly, the chroma-u plane is specified by the 'u', 'u_size' and 'u_stride' parameters, and the chroma-v plane by 'v' and 'v_size'.
+
+  And same for the alpha-plane. The 'a' pointer can be pass NULL in case one is not interested in the transparency plane. Conversely, 'luma' can be passed NULL if no preallocated planes are supplied.
+
+  In this case, the output buffer will be automatically allocated (using MODE_YUVA) when decoding starts. All parameters are then ignored. Returns NULL if the allocation failed or if a parameter is invalid.
+
+  </details>
 
   **C implementation:** [idec_dec.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=en#line-739)
 
@@ -596,6 +659,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ------------------------------------------------------------------------------
+  constructors / destructors
+
+  </details>
+
   **C implementation:** [buffer_dec.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-233)
 
   Source: [buffer_dec.c:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/dec/buffer_dec.c#L230) · [decode.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/decode.h#L219)
@@ -631,6 +702,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ------------------------------------------------------------------------------
+  Advance decoding API
+
+  </details>
 
   **C implementation:** [webp_dec.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-739)
 
@@ -802,6 +881,22 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The new surface should be freed with SDL_DestroySurface(). Not doing so
+  will result in a memory leak.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroySurface
+  sa: SDL_LoadBMP_IO
+  sa: SDL_SaveBMP
+
+  </details>
+
   **C implementation:** [SDL_bmp.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=en#line-676)
 
   Source: [SDL_surface.h:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L574) · [SDL_surface.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L592)
@@ -822,6 +917,22 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\sdl\LoadBMP_IO(input_src input_closeio)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The new surface should be freed with SDL_DestroySurface(). Not doing so
+  will result in a memory leak.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroySurface
+  sa: SDL_LoadBMP
+  sa: SDL_SaveBMP_IO
+
+  </details>
 
   **C implementation:** [SDL_bmp.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=en#line-210)
 
@@ -844,6 +955,26 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\sdl\LoadPNG(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is intended as a convenience function for loading images from trusted
+  sources. If you want to load arbitrary images you should use libpng or
+  another image loading library designed with security in mind.
+
+  The new surface should be freed with SDL_DestroySurface(). Not doing so
+  will result in a memory leak.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_DestroySurface
+  sa: SDL_LoadPNG_IO
+  sa: SDL_SavePNG
+
+  </details>
+
   **C implementation:** [SDL_stb.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=en#line-416)
 
   Source: [SDL_surface.h:670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L670) · [SDL_surface.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L692)
@@ -864,6 +995,26 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\sdl\LoadPNG_IO(input_src input_closeio)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is intended as a convenience function for loading images from trusted
+  sources. If you want to load arbitrary images you should use libpng or
+  another image loading library designed with security in mind.
+
+  The new surface should be freed with SDL_DestroySurface(). Not doing so
+  will result in a memory leak.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_DestroySurface
+  sa: SDL_LoadPNG
+  sa: SDL_SavePNG_IO
+
+  </details>
 
   **C implementation:** [SDL_stb.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=en#line-389)
 
@@ -886,6 +1037,21 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\sdl\LoadSurface(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The new surface should be freed with SDL_DestroySurface(). Not doing so
+  will result in a memory leak.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_DestroySurface
+  sa: SDL_LoadSurface_IO
+
+  </details>
+
   **C implementation:** [SDL_surface.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3134)
 
   Source: [SDL_surface.h:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L533) · [SDL_surface.h:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L550)
@@ -906,6 +1072,21 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\sdl\LoadSurface_IO(input_src input_closeio)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The new surface should be freed with SDL_DestroySurface(). Not doing so
+  will result in a memory leak.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_DestroySurface
+  sa: SDL_LoadSurface
+
+  </details>
 
   **C implementation:** [SDL_surface.c:3114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3114)
 
@@ -942,6 +1123,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: Wide-character filenames are not supported, you can use an external method
+  to handle such files and decode in-memory.
+
+  </details>
 
   **C implementation in original .cpp:** [lodepng.cpp:5621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5621)
 
@@ -981,6 +1170,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: Wide-character filenames are not supported, you can use an external method
+  to handle such files and decode in-memory.
+
+  </details>
+
   **C implementation in original .cpp:** [lodepng.cpp:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5617)
 
   Source: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L174) · [lodepng.h:178](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178)
@@ -998,6 +1195,14 @@ A decoder turns compressed bytes into pixels. Read the dimensions and format, th
   ```lm2
   image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: Wide-character filenames are not supported, you can use an external method
+  to handle such files and decode in-memory.
+
+  </details>
 
   **C implementation in original .cpp:** [lodepng.cpp:5603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5603)
 
@@ -1202,6 +1407,22 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   image\sdl\ReadSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function prioritizes correctness over speed: it is suitable for unit
+  tests, but is not intended for use in a game engine.
+
+  Like SDL_GetRGBA, this uses the entire 0..255 range when converting color
+  components from pixel formats with less than 8 bits per RGB component.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_surface.c:2760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2760)
 
   Source: [SDL_surface.h:1657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1657) · [SDL_surface.h:1685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1685)
@@ -1223,6 +1444,19 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   image\sdl\ReadSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function prioritizes correctness over speed: it is suitable for unit
+  tests, but is not intended for use in a game engine.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_surface.c:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2850)
 
   Source: [SDL_surface.h:1687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1687) · [SDL_surface.h:1712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1712)
@@ -1240,6 +1474,14 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   ```lm2
   image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameters:
+  dec - (in) decoder instance from which the demuxer object is to be fetched.
+
+  </details>
 
   **C implementation:** [anim_decode.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=en#line-468)
 
@@ -1479,13 +1721,20 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
 - [`image\WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L69674)
 
-  Decode WebP images pointed to by 'data' to Y'UV format(*). The pointer returned is the Y samples buffer. Upon return, *u and *v will point to the U and V chroma data. These U and V buffers need NOT be passed to WebPFree(), unlike the returned Y luma one. The dimension of the U and V planes are both (*width + 1) / 2 and (*height + 1) / 2. Upon return, the Y buffer has a stride returned as '*stride', while U and V have a common stride returned as '*uv_stride'. 'width' and 'height' may be NULL, the other pointers must not be. Returns NULL in case of error. (*) Also named Y'CbCr. See: https://en.wikipedia.org/wiki/YCbCr
+  Decode WebP images pointed to by 'data' to Y'UV format(*).
 
   **Call shape [`WebPDecodeYUV`](../../docs/core_catalog/bindings/image.lm2#L69674):**
 
   ```lm2
   image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Decode WebP images pointed to by 'data' to Y'UV format(*). The pointer returned is the Y samples buffer. Upon return, *u and *v will point to the U and V chroma data. These U and V buffers need NOT be passed to WebPFree(), unlike the returned Y luma one. The dimension of the U and V planes are both (*width + 1) / 2 and (*height + 1) / 2. Upon return, the Y buffer has a stride returned as '*stride', while U and V have a common stride returned as '*uv_stride'. 'width' and 'height' may be NULL, the other pointers must not be. Returns NULL in case of error. (*) Also named Y'CbCr. See: https://en.wikipedia.org/wiki/YCbCr
+
+  </details>
 
   **C implementation:** [webp_dec.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=en#line-671)
 
@@ -1581,6 +1830,17 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   image\libnsbmp\bmp_decode(input_bmp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function decodes the BMP data such that bmp->bitmap is a valid
+  image. The state of bmp->decoded is set to TRUE on exit such that it
+  can easily be identified which BMPs are in a fully decoded state.
+
+  exported interface documented in libnsbmp.h
+
+  </details>
+
   **C implementation:** [libnsbmp.c:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1276)
 
   Source: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1275) · [libnsbmp.h:192](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L192)
@@ -1600,6 +1860,22 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   ```lm2
   image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Bitmaps do not have native transparency support.  However, there is a
+  "trick" that is used in some instances in which the first pixel of the
+  bitmap becomes the "transparency index".  The decoding application can
+  replace this index with whatever background colour it chooses to
+  create the illusion of transparency.
+
+  When to use transparency is at the discretion of the decoding
+  application.
+
+  exported interface documented in libnsbmp.h
+
+  </details>
 
   **C implementation:** [libnsbmp.c:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1343)
 
@@ -1841,7 +2117,7 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
 
 - [`image\lodepng_decode_memory`](../../docs/core_catalog/bindings/image.lm2#L72570)
 
-  Converts PNG data in memory to raw pixel data. After decoding, its size is w * h * (bytes per pixel) bytes larger than initially. Bytes per pixel depends on colortype and bitdepth. Must be freed after usage with free(*out). Note: for 16-bit per channel colors, uses big endian format like PNG does.
+  Converts PNG data in memory to raw pixel data. After decoding, its size is w * h * (bytes per pixel) bytes larger than initially. Bytes per pixel depends on colortype and bitdepth. Must be freed after usage with free(*out).
 
   **Result:** LodePNG error code (0 means no error).
 
@@ -1850,6 +2126,15 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   ```lm2
   image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Converts PNG data in memory to raw pixel data. After decoding, its size is w * h * (bytes per pixel) bytes larger than initially. Bytes per pixel depends on colortype and bitdepth. Must be freed after usage with free(*out).
+
+  Note: for 16-bit per channel colors, uses big endian format like PNG does.
+
+  </details>
 
   **C implementation in original .cpp:** [lodepng.cpp:5577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5577)
 
@@ -1925,6 +2210,13 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function documented in nsgif.h
+
+  </details>
+
   **C implementation:** [gif.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1951)
 
   Source: [gif.c:1950](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1950) · [nsgif.h:348](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L348)
@@ -1942,6 +2234,17 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   ```lm2
   image\qoi\qoi_decode(input_data input_size input_desc input_channels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function either returns NULL on failure (invalid parameters or malloc
+  failed) or a pointer to the decoded pixels. On success, the qoi_desc struct
+  is filled with the description from the file header.
+
+  The returned pixel data should be free()d after use.
+
+  </details>
 
   **Implementation in header:** [qoi.h:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488)
 
@@ -2083,6 +2386,13 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  16-bits-per-channel interface
+
+  </details>
+
   **Implementation in header:** [stb_image.h:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1467)
 
   Source: [stb_image.h:482](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L482) · [stb_image.h:487](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image.h#L487)
@@ -2100,6 +2410,13 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   ```lm2
   image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  8-bits-per-channel interface
+
+  </details>
 
   **Implementation in header:** [stb_image.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1484)
 
@@ -2134,6 +2451,13 @@ The stream ends before a JPEG start marker is found. Code `JDR_INP` (2) prevents
   ```lm2
   image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  float-per-channel interface
+
+  </details>
 
   **Implementation in header:** [stb_image.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1533)
 
@@ -2362,13 +2686,22 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
 - [`image\WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L71248)
 
-  Free any memory associated with the buffer. Must always be called last. Note: doesn't free the 'buffer' structure itself.
+  Free any memory associated with the buffer. Must always be called last.
 
   **Call shape [`WebPFreeDecBuffer`](../../docs/core_catalog/bindings/image.lm2#L71248):**
 
   ```lm2
   image\libwebp\WebPFreeDecBuffer(input_buffer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free any memory associated with the buffer. Must always be called last.
+
+  Note: doesn't free the 'buffer' structure itself.
+
+  </details>
 
   **C implementation:** [buffer_dec.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fbuffer_dec.c&lang=en#line-242)
 
@@ -2407,6 +2740,19 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
 
   Calling `run` yields a `bmp_result` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will scan the data provided and perform checks to ensure the data is a
+  valid BMP and prepare the bitmap image structure ready for decode.
+
+  This function must be called and resturn BMP_OK before bmp_decode() as it
+  prepares the bmp internal state for the decode process.
+
+  exported interface documented in libnsbmp.h
+
+  </details>
+
   **C implementation:** [libnsbmp.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1239)
 
   Source: [libnsbmp.c:1238](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1238) · [libnsbmp.h:161](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L161)
@@ -2442,6 +2788,18 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
   ```lm2
   image\libnsbmp\ico_analyse(input_ico input_size input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will scan the data provided and perform checks to ensure the
+  data is a valid ICO.
+
+  This function must be called before ico_find().
+
+  exported interface documented in libnsbmp.h
+
+  </details>
 
   **C implementation:** [libnsbmp.c:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1261)
 
@@ -2480,6 +2838,17 @@ On success the function returns 0 and writes 4 to `byteCount`. Read the output s
   ```lm2
   image\qoi\qoi_read(input_filename input_desc input_channels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function either returns NULL on failure (invalid data, or malloc or fopen
+  failed) or a pointer to the decoded pixels. On success, the qoi_desc struct
+  will be filled with the description from the file header.
+
+  The returned pixel data should be free()d after use.
+
+  </details>
 
   **Implementation in header:** [qoi.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-619)
 

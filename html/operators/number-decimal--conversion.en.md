@@ -972,6 +972,13 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   Calling `run` yields a `mpd_ssize_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Coefficient size needed to store 'digits'
+
+  </details>
+
   **C implementation:** [mpdecimal.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-247)
 
   Source: [mpdecimal.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L245) · [mpdecimal.h.in:687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L687)
@@ -1039,6 +1046,13 @@ Choose source and destination representations: text, an integer, an encoded deci
   ```lm2
   number\decimal\mpdecimal\fprint(input_file input_dec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The following two functions are mainly intended for debugging.
+
+  </details>
 
   **C implementation:** [io.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-1583)
 
@@ -1403,6 +1417,19 @@ Choose source and destination representations: text, an integer, an encoded deci
   number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If rdata is NULL, space is allocated by the function and rlen is irrelevant.
+  In case of an error any allocated storage is freed and rdata is set back to
+  NULL.
+
+  If rdata is non-NULL, it MUST be allocated by one of libmpdec's allocation
+  functions and rlen MUST be correct. If necessary, the function will resize
+  rdata. In case of an error the caller must free rdata.
+
+  </details>
+
   **C implementation:** [mpdecimal.c:8522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8522)
 
   Source: [mpdecimal.c:8506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L8506) · [mpdecimal.h.in:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L540)
@@ -1423,6 +1450,19 @@ Choose source and destination representations: text, an integer, an encoded deci
   ```lm2
   number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If rdata is NULL, space is allocated by the function and rlen is irrelevant.
+  In case of an error any allocated storage is freed and rdata is set back to
+  NULL.
+
+  If rdata is non-NULL, it MUST be allocated by one of libmpdec's allocation
+  functions and rlen MUST be correct. If necessary, the function will resize
+  rdata. In case of an error the caller must free rdata.
+
+  </details>
 
   **C implementation:** [mpdecimal.c:8601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8601)
 
@@ -1511,6 +1551,13 @@ Choose source and destination representations: text, an integer, an encoded deci
   ```lm2
   number\decimal\mpdecimal\qget_ssize(input_dec input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  quietly get an mpd_ssize_t from a decimal
+
+  </details>
 
   **C implementation:** [mpdecimal.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1412)
 
@@ -1706,6 +1753,13 @@ Choose source and destination representations: text, an integer, an encoded deci
   number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  quietly set a decimal from an mpd_ssize_t
+
+  </details>
+
   **C implementation:** [mpdecimal.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1165)
 
   Source: [mpdecimal.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1163) · [mpdecimal.h.in:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L401)
@@ -1723,6 +1777,13 @@ Choose source and destination representations: text, an integer, an encoded deci
   ```lm2
   number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convert a character string to a decimal
+
+  </details>
 
   **C implementation:** [io.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-198)
 
@@ -1995,6 +2056,13 @@ Choose source and destination representations: text, an integer, an encoded deci
   ```lm2
   number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  quietly set a static decimal from an mpd_ssize_t
+
+  </details>
 
   **C implementation:** [mpdecimal.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1097)
 
@@ -2450,6 +2518,13 @@ Choose source and destination representations: text, an integer, an encoded deci
   number\decimal\mpdecimal\setdigits(input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set digits. Assumption: result->len is initialized and > 0.
+
+  </details>
+
   **C implementation:** [mpdecimal.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-616)
 
   Source: [mpdecimal.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L614) · [mpdecimal.h.in:733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L733)
@@ -2467,6 +2542,13 @@ Choose source and destination representations: text, an integer, an encoded deci
   ```lm2
   number\decimal\mpdecimal\seterror(input_result input_flags input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set result of NaN with an error status
+
+  </details>
 
   **C implementation:** [mpdecimal.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1086)
 
@@ -2503,6 +2585,13 @@ Choose source and destination representations: text, an integer, an encoded deci
   ```lm2
   number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a special number from a triple
+
+  </details>
 
   **C implementation:** [mpdecimal.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1076)
 

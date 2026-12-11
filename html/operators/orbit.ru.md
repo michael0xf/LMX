@@ -39,6 +39,38 @@
   orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  процедура dpper
+
+  эта процедура обеспечивает долгопериодические периодические вклады в дальний космос в средние элементы.  по замыслу эти периодики равны нулю в эпоху.
+  раньше это была dscom, которая включала инициализацию, но на самом деле это повторяющаяся function.
+
+  автор : Дэвид Валладо 719-573-2600   28 jun 2005
+
+  входы:
+  e3 - ee2 - peo - pgho - pho - pinco - plo - se2, se3, sgh2, sgh3, sgh4, sh2, sh3, si2, si3, sl2, sl3, sl4 - t - xh2, xh3, xi2, xi3, xl2, xl3, xl4 - zmol - zmos - ep - эксцентриситет 0.0 - 1.0
+  inclo - наклонение - необходимо для модификации лиддана nodep - прямое восхождение восходящего узла argpp - argument перигея mp - средняя аномалия
+
+  выходы:
+  ep - эксцентриситет 0.0 - 1.0
+  inclp - наклонение nodep - прямое восхождение восходящего узла argpp - argument перигея mp - средняя аномалия
+
+  местные жители:
+  alfdp - betdp - cosip , sinip , cosop , sinop , dalf - dbet - dls - f2, f3 - pe - pgh - ph - pinc - pl - sel , ses , sghl , sghs , shl , shs , sil , sinzf , sis , sll , sls xls - xnoh - zf - зм -
+
+  муфта:
+  нет.
+
+  ссылки:
+  Хутс, Рерих, отчет о космической трассе Норад #3 1980
+  hoots, отчет о космической трассе Норад #6 1986
+  Hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
+  ----------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [SGP4.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-130)
 
   Источник: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L63) · [SGP4.h:251](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L251)
@@ -56,6 +88,74 @@
   ```lm2
   orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  процедура dscom
+
+  эта процедура обеспечивает общие элементы дальнего космоса, используемые как secular, так и periodic подпрограммами.  ввод предоставляется, как показано. раньше эта процедура называлась dpper, но ее function не были хорошо организованы.
+
+  автор : Дэвид Валладо 719-573-2600   28 jun 2005
+
+  Входы         :
+  epoch       -
+  ep          - эксцентриситет
+  argpp       - argument перигея
+  tc          -
+  inclp       - наклонение
+  nodep       - прямое восхождение восходящего узла
+  np          - среднее движение
+
+  Выходы        :
+  sinim  , cosim  , sinomm , cosomm , snodm  , cnodm
+  day         -
+  e3          -
+  ee2         -
+  em          - эксцентриситет
+  emsq        - квадрат эксцентриситета
+  gam         -
+  peo         -
+  pgho        -
+  pho         -
+  pinco       -
+  plo         -
+  rtemsq      -
+  se2, se3         -
+  sgh2, sgh3, sgh4        -
+  sh2, sh3, si2, si3, sl2, sl3, sl4         -
+  s1, s2, s3, s4, s5, s6, s7          -
+  ss1, ss2, ss3, ss4, ss5, ss6, ss7, sz1, sz2, sz3         -
+  sz11, sz12, sz13, sz21, sz22, sz23, sz31, sz32, sz33        -
+  xgh2, xgh3, xgh4, xh2, xh3, xi2, xi3, xl2, xl3, xl4         -
+  nm          - среднее движение
+  z1, z2, z3, z11, z12, z13, z21, z22, z23, z31, z32, z33         -
+  zmol        -
+  zmos        -
+
+  Локальные переменные:
+  a1, a2, a3, a4, a5, a6, a7, a8, a9, a10         -
+  betasq      -
+  cc          -
+  ctem, stem        -
+  x1, x2, x3, x4, x5, x6, x7, x8          -
+  xnodce      -
+  xnoi        -
+  zcosg  , zsing  , zcosgl , zsingl , zcosh  , zsinh  , zcoshl , zsinhl ,
+  zcosi  , zsini  , zcosil , zsinil ,
+  zx          -
+  zy          -
+
+  Связанные вызовы:
+  Нет.
+
+  ссылки:
+  Хутс, Рерих, отчет о космической трассе Норада #3 1980
+  hoots, отчет о космической трассе Норада #6 1986
+  hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
+  ----------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [SGP4.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-331)
 
@@ -75,6 +175,34 @@
   orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  процедура dsinit
+
+  эта процедура обеспечивает вклад глубокого космоса в среднюю точку движения из-за геопотенциального резонанса с полудневными и однодневными орбитами.
+
+  автор : Дэвид Валладо 719-573-2600   28 jun 2005
+
+  входы:
+  xke - обратная величина тумина cosim, sinim- emsq - квадрат эксцентриситета argpo - argument перигея s1, s2, s3, s4, s5 - ss1, ss2, ss3, ss4, ss5 - sz1, sz3, sz11, sz13, sz21, sz23, sz31, sz33 - t - время tc - gsto - сидерическое время по Гринвичу rad mo - средняя аномалия mdot - средняя аномалия dot (скорость) no - среднее движение nodeo - прямое восхождение восходящего узла nodedot - прямое восхождение восходящего узла dot (скорость) xpidot - z1, z3, z11, z13, z21, z23, z31, z33 - eccm - эксцентриситет argpm - argument перигея inclm - наклонение mm - средняя аномалия xn - среднее движение nodem - прямое восхождение восходящего узла
+
+  выходы:
+  em - эксцентриситет argpm - argument перигея inclm - наклонение mm - средняя аномалия nm - среднее движение nodem - прямое восхождение восходящего узла irez - flag резонанса 0-нет, 1-один день, 2-полдня за раз - d2201, d2211, d3210, d3222, d4410, d4422, d5220, d5232, d5421, d5433 - dedt - дидт - dmdt - dndt - dnodt - domdt - del1, del2, del3 - ses , sghl , sghs , sgs , shl , shs , sis , sls theta - xfact - xlamo - xli - xni
+
+  местные жители:
+  ainv2 - aonv - cosisq - eoc - f220, f221, f311, f321, f322, f330, f441, f442, f522, f523, f542, f543 - g200, g201, g211, g300, g310, g322, g410, g422, g520, g521, g532, g533 - sini2 - temp - temp1 - тета - xno2 -
+  муфта:
+  getgradconst — больше не используется
+
+  ссылки:
+  Хутс, Рерих, отчет о космической трассе Норада #3 1980
+  hoots, отчет о космической трассе Норада #6 1986
+  hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
+  ----------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [SGP4.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-594)
 
   Источник: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L513) · [SGP4.h:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L263)
@@ -93,6 +221,36 @@
   orbit\sgp4\dspace(input_tc input_rec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  процедура
+
+  эта процедура обеспечивает вклад глубокого космоса в средние элементы для возмущения третьего тела.  эти эффекты были усреднены за один оборот Солнца и Луны.  Для эффектов земного резонанса эффекты были усреднены без учета оборотов спутника.
+  (среднее движение)
+
+  автор : Дэвид Валладо 719-573-2600   28 jun 2005
+
+  входы:
+  d2201, d2211, d3210, d3222, d4410, d4422, d5220, d5232, d5421, d5433 - dedt - del1, del2, del3 - Didt - dmdt - dnodt - domdt - irez - flag для резонанса 0-none, 1-один день, 2-полдня argpo - argument перигея argpdot - argument перигея точка (скорость) t - время tc - gsto - gst xfact - xlamo - no - среднее движение atime - em - эксцентриситет ft - argpm - argument перигея inclm - наклонение xli - мм - среднее аномалия xni - узел среднего движения - прямое восхождение восходящего узла
+
+  выходы:
+  atime - em - эксцентриситет argpm - argument перигея inclm - наклонение xli - mm - средняя аномалия xni - nodem - прямое восхождение восходящего узла dndt - nm - среднее движение
+
+  местные жители:
+  delt - ft - theta - x2li - x2omi - xl - xldot - xnddt - xndt - xomi -
+
+  муфта:
+  нет -
+
+  ссылки:
+  Хутс, Рерих, отчет о космической трассе Норада #3 1980
+  hoots, отчет о космической трассе Норада #6 1986
+  hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
+  ----------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [SGP4.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-874)
 
   Источник: [SGP4.c:801](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L801) · [SGP4.h:265](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L265)
@@ -110,6 +268,32 @@
   ```lm2
   orbit\sgp4\getgravconst(input_whichconst input_rec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function getgradconst
+
+  эта function получает константы для распространителя. Обратите внимание, что mu обозначен для облегчения сравнения с более новыми моделями. обычно используется wgs72.
+
+  автор : Дэвид Валладо 719-573-2600   21 jul 2006
+
+  входы:
+  Whichconst - какой набор констант использовать wgs72old, wgs72, wgs84
+
+  выходы:
+  tumin - минуты в одной единице времени mu - гравитационный parameter Земли radiusearthkm - радиус Земли в км xke - обратная величина тумина j2, j3, j4 - ненормированные значения зональных гармоник j3oj2 - j3, разделенные на j2
+
+  местные жители:
+
+  муфта:
+  нет
+
+  ссылки:
+  Отчет о космической трассе Норада #3 Валладо, Кроуфорд, Хуйсак, Келсо 2006
+  ---------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [SGP4.c:1859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1859)
 
@@ -137,6 +321,32 @@
   orbit\sgp4\gstime(input_jdut1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function gstime
+
+  эта function находит гринвичское звездное время.
+
+  автор : Дэвид Валладо 719-573-2600    1 мар 2001
+
+  входные данные описание диапазон / единицы измерения jdut1 - юлианская дата в ut1 днях от 4713 до н.э.
+
+  выходы:
+  gstime - гринвичское звездное время 0 в 2pi рад
+
+  местные жители:
+  temp - временная переменная для двойников rad tut1 - юлианские столетия из эпохи ян 1, 2000 12 h (ut1)
+
+  муфта:
+  нет
+
+  ссылки:
+  валладо 2013, 187, eq 3-45
+  ---------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [SGP4.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1928)
 
   Источник: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1902) · [SGP4.h:275](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L275)
@@ -154,6 +364,37 @@
   ```lm2
   orbit\sgp4\initl(input_epoch input_rec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  процедура инициализации
+
+  эта процедура инициализирует распространитель spg4. здесь объединена вся инициализация вместо множества циклов внутри других подпрограмм.
+
+  автор : Дэвид Валладо 719-573-2600   28 jun 2005
+
+  входы:
+  satn - номер спутника - не требуется, помещается в satrec xke - обратная величина тумина j2 - j2 зональная гармоника ecco - эксцентриситет 0.0 - 1.0
+  epoch - эпоха времени в днях с января 0, 1950. 0 hr inclo - наклонение спутника no - среднее движение спутника
+
+  выходы:
+  ainv - 1.0 / a ao - большая полуось con41 - con42 - 1.0 - 5.0 cos(i) cosio - косинус наклона cosio2 - квадрат cosio eccsq - method квадрата эксцентриситета - flag для глубокого космоса 'd', 'n'
+  omeosq - 1.0 - ecco * ecco posq - квадрат полупараметра rp - радиус перигея rteosq - квадратный корень из (1.0 - ecco*ecco) sinio - синус наклонения gsto - gst во время наблюдения rad no - среднее движение спутника
+
+  местные жители:
+  ак - д1 - дель - адель - по -
+
+  муфта:
+  getgradconst - больше не используется gstime - найти звездное время по Гринвичу от юлианской даты
+
+  ссылки:
+  Хутс, Рерих, отчет о космической трассе Норада #3 1980
+  hoots, отчет о космической трассе Норада #6 1986
+  hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
+  ----------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [SGP4.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1066)
 
@@ -173,6 +414,40 @@
   orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  процедура jday
+
+  эта процедура находит юлианскую дату по году, месяцу, дню и времени.
+  Юлианская дата определяется каждым днем, прошедшим с полудня января 1, 4713 bc.
+
+  алгоритм: для эффективности вычислите ответ за один шаг
+
+  автор : Дэвид Валладо 719-573-2600    1 мар 2001
+
+  входы описание диапазон/единицы год - год 1900 .. 2100
+  mon - месяц 1 .. 12
+  day - день 1 .. 28,29,30,31
+  hr - часы всемирного времени 0 .. 23
+  min - минуты всемирного времени 0 .. 59
+  sec - всемирного времени секунды 0.0 .. 59.999
+
+  Выходные данные:
+  jd — дни юлианской даты от 4713 до н. э. jdfrac — доля юлианской даты в днях от 4713 до н. э.
+
+  местные жители:
+  нет.
+
+  муфта:
+  нет.
+
+  ссылки:
+  валладо 2013, 183, alg 14, бывший 3-4
+  ---------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [SGP4.c:1977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1977)
 
   Источник: [SGP4.c:1944](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.c#L1944) · [SGP4.h:277](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb6c7e239e84c5950fe/src/c/SGP4.h#L277)
@@ -190,6 +465,41 @@
   ```lm2
   orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  процедура sgp4
+
+  эта процедура представляет собой модель прогнозирования sgp4 от космического командования. это обновленная и объединенная версия sgp4 и sdp4, которые изначально были опубликованы отдельно в отчете о космосе #3. эта версия соответствует методологии из статьи aiaa (2006), описывающей историю и развитие кода.
+
+  автор : Дэвид Валладо 719-573-2600   28 jun 2005
+
+  входы:
+  satrec — structure, инициализированная из вызова sgp4init().
+  tsince - время с эпохи (минуты)
+
+  выходы:
+  r - вектор положения, км v - скорость, км/сек. Код возврата - ненулевое значение в случае ошибки.
+  1 - средние элементы, ecc >= 1.0 или ecc < -0.001 или a < 0.95 er 2 - среднее движение менее 0.0
+  3 - pert элементов, ecc < 0.0 или ecc > 1.0
+  4 - полуширокая прямая кишка < 0.0
+  5 - epoch элементы суборбитальные 6 - спутник распался
+
+  местные жители:
+  am - axnl, aynl - betal - cosim, sinim, cosomm, sinomm, cnod, snod, cos2u, sin2u, coseo1, sineo1, cosi, sini, cosip, sinip, cosisq, cossu, sinsu, cosu, sinu delm - delomg - dndt - eccm - emsq - ecose - el2 - eo1 - eccp - esine - argpm - argpp - omgadf -c pl - r - rtemsq - rdotl - rl - rvdot - rvdotl - su - t2, t3, t4, tc tem5, temp, temp1, temp2, tempa, tempe, templ u, ux, uy , uz , vx , vy , vz inclm - наклонение mm - средняя аномалия nm - среднее движение nodem - прямая восходящая восходящая вершина xinc - xincp - xl - xlm - mp - xmdf - xmx - xmy - nodedf -
+  xnode-nodep-np-
+
+  муфта:
+  getgradconst — больше не используется. Переменные содержатся в пространстве satrec dpper dpspace.
+
+  ссылки:
+  Хутс, Рерих, отчет о космической трассе Норада #3 1980
+  hoots, отчет о космической трассе Норада #6 1986
+  hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
+  ----------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [SGP4.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1543)
 
@@ -222,6 +532,87 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  процедура sgp4init
+
+  эта процедура инициализирует переменные для sgp4.
+
+  автор : Дэвид Валладо 719-573-2600   28 jun 2005
+
+  Входы         :
+  opsmode     - режим работы afspc или improved 'a', 'i'
+  whichconst  - используемый набор констант  72, 84
+  satn        - номер спутника
+  bstar       - коэффициент сопротивления type sgp4              kg/m2er
+  ecco        - эксцентриситет
+  epoch       - время epoch в днях от jan 0, 1950. 0 hr
+  argpo       - argument перигея (выход при ds)
+  inclo       - наклонение
+  mo          - средняя аномалия (выход при ds)
+  no          - среднее движение
+  nodeo       - прямое восхождение восходящего узла
+
+  выходы:
+  satrec — общие значения для последующих вызовов. Код возврата — ненулевое значение в случае ошибки.
+  1 - средние элементы, ecc >= 1.0 или ecc < -0.001 или a < 0.95 er 2 - среднее движение менее 0.0
+  3 - pert элементов, ecc < 0.0 или ecc > 1.0
+  4 - semi-latus rectum < 0.0
+  5 - epoch элементы суборбитальные 6 - спутник распался
+
+  Локальные переменные:
+  cnodm  , snodm  , cosim  , sinim  , cosomm , sinomm
+  cc1sq  , cc2    , cc3
+  coef   , coef1
+  cosio4      -
+  day         -
+  dndt        -
+  em          - эксцентриситет
+  emsq        - квадрат эксцентриситета
+  eeta        -
+  etasq       -
+  gam         -
+  argpm       - argument перигея
+  nodem       -
+  inclm       - наклонение
+  mm          - средняя аномалия
+  nm          - среднее движение
+  perige      - перигей
+  pinvsq      -
+  psisq       -
+  qzms24      -
+  rtemsq      -
+  s1, s2, s3, s4, s5, s6, s7          -
+  sfour       -
+  ss1, ss2, ss3, ss4, ss5, ss6, ss7         -
+  sz1, sz2, sz3
+  sz11, sz12, sz13, sz21, sz22, sz23, sz31, sz32, sz33        -
+  tc          -
+  temp        -
+  temp1, temp2, temp3       -
+  tsi         -
+  xpidot      -
+  xhdot1      -
+  z1, z2, z3          -
+  z11, z12, z13, z21, z22, z23, z31, z32, z33         -
+
+  Связанные вызовы:
+  getgravconst-
+  initl       -
+  dscom       -
+  dpper       -
+  dsinit      -
+  sgp4        -
+
+  ссылки:
+  Хутс, Рерих, отчет о космической трассе Норада #3 1980
+  hoots, отчет о космической трассе Норада #6 1986
+  hoots, Шумахер и Гловер 2004 Валладо, Кроуфорд, Хуйсак, Келсо 2006
+  ----------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [SGP4.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=ru#line-1211)
 

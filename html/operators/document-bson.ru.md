@@ -2107,6 +2107,13 @@ Array builder добавляет элементы в порядке вызово
   document\bson\mongo_c_driver\bson_new()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделяет новую structure bson_t. Вызовите различные function bson_append_*(), чтобы добавить field в bson. Вы можете повторить bson_t в любое время, используя bson_iter_t и bson_iter_init().
+
+  </details>
+
   **Реализация C:** [bson.c:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1931)
 
   Источник: [bson.h:155](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L155) · [bson.h:164](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L164)
@@ -2328,6 +2335,18 @@ Array builder добавляет элементы в порядке вызово
   ```lm2
   document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  bson_reader_new_from_handle --
+
+  Выделяет и инициализирует новый bson_reader_t с использованием переданного
+  opaque handle.
+
+  Parameters:
+
+  </details>
 
   **Реализация C:** [bson-reader.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-163)
 
@@ -3136,6 +3155,13 @@ OID, Decimal128, строки и векторы имеют отдельные п
   document\bson\mongo_c_driver\bson_get_major_version()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вспомогательная function для возврата основной версии библиотеки во время выполнения.
+
+  </details>
+
   **Реализация C:** [bson-version-functions.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-27)
 
   Источник: [bson-version-functions.c:21](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L21) · [bson-version-functions.h:29](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L29)
@@ -3154,6 +3180,13 @@ OID, Decimal128, строки и векторы имеют отдельные п
   document\bson\mongo_c_driver\bson_get_micro_version()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вспомогательная function для возврата микроверсии библиотеки во время выполнения.
+
+  </details>
+
   **Реализация C:** [bson-version-functions.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-49)
 
   Источник: [bson-version-functions.c:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L43) · [bson-version-functions.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L33)
@@ -3171,6 +3204,13 @@ OID, Decimal128, строки и векторы имеют отдельные п
   ```lm2
   document\bson\mongo_c_driver\bson_get_minor_version()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вспомогательная function для возврата дополнительной версии библиотеки во время выполнения.
+
+  </details>
 
   **Реализация C:** [bson-version-functions.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-38)
 
@@ -3196,6 +3236,17 @@ OID, Decimal128, строки и векторы имеют отдельные п
   ```lm2
   document\bson\mongo_c_driver\bson_get_monotonic_time()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  bson_get_monotonic_time --
+
+  Возвращает монотонное системное время, если оно доступно. По возможности
+  используются monotonic clock. Однако некоторые системы могут
+  не поддерживать такую возможность.
+
+  </details>
 
   **Реализация C:** [bson-clock.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-clock.c&lang=ru#line-114)
 
@@ -3226,6 +3277,13 @@ OID, Decimal128, строки и векторы имеют отдельные п
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вспомогательная function для возврата строковой версии библиотеки во время выполнения.
+
+  </details>
 
   **Реализация C:** [bson-version-functions.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-60)
 
@@ -3283,6 +3341,19 @@ OID, Decimal128, строки и векторы имеют отдельные п
   ```lm2
   document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  bson_mem_set_vtable --
+
+  function изменяет используемую allocation vtable.
+
+  Её необходимо вызвать в самом начале работы
+  процесса, прежде чем default allocator
+  выделит какую-либо memory.
+
+  </details>
 
   **Реализация C:** [memory.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-482)
 
@@ -4440,6 +4511,13 @@ BsonSeriesTwo:
   document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Аналогично bson_iter_utf8(), но не выполняет проверку целостности.
+
+  </details>
+
   **Реализация в заголовке:** [bson-iter.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-385)
 
   Источник: [bson-iter.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L377) · [bson-iter.h:385](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L385)
@@ -4674,6 +4752,13 @@ BsonSeriesTwo:
 
   Проверить версию можно один раз перед обработкой документов.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Истинно, если версия libmongoc больше или равна требуемой версии.
+
+  </details>
+
   **Реализация C:** [bson-version-functions.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=ru#line-72)
 
   Источник: [bson-version-functions.c:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L65) · [bson-version-functions.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L37)
@@ -4831,6 +4916,18 @@ Reader последовательно читает документы BSON из 
   ```lm2
   document\bson\mongo_c_driver\bson_reader_reset(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  bson_reader_reset --
+
+  Восстанавливает начальное состояние reader. Допустимо только для readers,
+  созданных через bson_reader_new_from_data.
+
+  --------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [bson-reader.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-807)
 
@@ -5612,6 +5709,26 @@ Reader последовательно читает документы BSON из 
   ```lm2
   document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  bson_ascii_strtoll --
+
+  Переносимая реализация strtoll.
+
+  Преобразует string в 64-bit signed integer по заданному основанию,
+  которое должно быть 16, 10 или 8. Начальные whitespace игнорируются.
+
+  Если в base передан 0, основание определяется по начальным
+  символам string. Числа base-16 начинаются с "0x" или "0X", числа base-8 —
+  с "0", числа base-10 — с цифры от 1 до 9.
+
+  Если `is` не NULL, ему будет присвоен адрес первого недопустимого символа @s или его нулевого завершающего byte, если вся string была допустимой.
+
+  Если обнаружено недопустимое значение, errno будет установлено в EINVAL и будет возвращен ноль. Если число выходит за пределы диапазона, errno устанавливается в ERANGE и возвращается LLONG_MAX или LLONG_MIN.
+
+  </details>
 
   **Реализация C:** [bson-string.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-432)
 

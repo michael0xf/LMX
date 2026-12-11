@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_26d5e7736706b048"></a>
 ## `lodepng_add_itext`
 
+push back the 4 texts of 1 chunk at once
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -51,8 +53,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 unsigned lodepng_add_itext ( LodePNGInfo * info , const char * key , const char * langtag , const char * transkey , const char * str )
 ```
-
-push back the 4 texts of 1 chunk at once
 
 **Native result:** `unsigned`.
 
@@ -72,6 +72,8 @@ Source: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_8bb31ea405765036"></a>
 ## `lodepng_add_text`
 
+push back both texts at once
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -85,8 +87,6 @@ Source: [lodepng.h:783](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_add_text ( LodePNGInfo * info , const char * key , const char * str )
 ```
-
-push back both texts at once
 
 **Native result:** `unsigned`.
 
@@ -106,6 +106,8 @@ Source: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_c16e3d5f567de123"></a>
 ## `lodepng_can_have_alpha`
 
+Check if the given color info indicates the possibility of having non-opaque pixels in the PNG image. Returns true if the image can have translucent or invisible pixels (it still be opaque if it doesn't use such pixels). Returns false if the image can only have opaque pixels. In detail, it returns true only if it's a color type with alpha, or has a palette with non-opaque values, or if "key_defined" is true.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -117,8 +119,6 @@ Source: [lodepng.h:780](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_can_have_alpha ( const LodePNGColorMode * info )
 ```
-
-Check if the given color info indicates the possibility of having non-opaque pixels in the PNG image. Returns true if the image can have translucent or invisible pixels (it still be opaque if it doesn't use such pixels). Returns false if the image can only have opaque pixels. In detail, it returns true only if it's a color type with alpha, or has a palette with non-opaque values, or if "key_defined" is true.
 
 **Native result:** `unsigned`.
 
@@ -138,6 +138,8 @@ Source: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_20d0bd0545563b5b"></a>
 ## `lodepng_chunk_ancillary`
 
+0: it's one of the critical chunk types, 1: it's an ancillary chunk (see PNG standard)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -149,8 +151,6 @@ Source: [lodepng.h:453](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned char lodepng_chunk_ancillary ( const unsigned char * chunk )
 ```
-
-0: it's one of the critical chunk types, 1: it's an ancillary chunk (see PNG standard)
 
 **Native result:** `unsigned char`.
 
@@ -170,6 +170,8 @@ Source: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_95c30cd6def3ade7"></a>
 ## `lodepng_chunk_append`
 
+Appends chunk to the data in out. The given chunk should already have its chunk header. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -183,8 +185,6 @@ Source: [lodepng.h:1057](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_chunk_append ( unsigned char * * out , size_t * outsize , const unsigned char * chunk )
 ```
-
-Appends chunk to the data in out. The given chunk should already have its chunk header. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
 
 **Native result:** `unsigned`.
 
@@ -204,6 +204,8 @@ Source: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_857fc7f65c859625"></a>
 ## `lodepng_chunk_check_crc`
 
+returns 0 if the crc is correct, 1 if it's incorrect (0 for OK as usual!)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -215,8 +217,6 @@ Source: [lodepng.h:1094](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_chunk_check_crc ( const unsigned char * chunk )
 ```
-
-returns 0 if the crc is correct, 1 if it's incorrect (0 for OK as usual!)
 
 **Native result:** `unsigned`.
 
@@ -236,6 +236,8 @@ Source: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_4e58c8b740030ae3"></a>
 ## `lodepng_chunk_create`
 
+Appends new chunk to out. The chunk to append is given by giving its length, type and data separately. The type is a 4-letter string. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -251,8 +253,6 @@ Source: [lodepng.h:1070](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_chunk_create ( unsigned char * * out , size_t * outsize , size_t length , const char * type , const unsigned char * data )
 ```
-
-Appends new chunk to out. The chunk to append is given by giving its length, type and data separately. The type is a 4-letter string. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
 
 **Native result:** `unsigned`.
 
@@ -272,6 +272,8 @@ Source: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_19309b1e0b661c57"></a>
 ## `lodepng_chunk_data`
 
+get pointer to the data of the chunk, where the input points to the header of the chunk
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -283,8 +285,6 @@ Source: [lodepng.h:1101](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned char * lodepng_chunk_data ( unsigned char * chunk )
 ```
-
-get pointer to the data of the chunk, where the input points to the header of the chunk
 
 **Native result:** `unsigned char *`.
 
@@ -334,6 +334,8 @@ Source: [lodepng.h:1068](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_856195355132512f"></a>
 ## `lodepng_chunk_find`
 
+Finds the first chunk with the given type in the range [chunk, end), or returns NULL if not found.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -347,8 +349,6 @@ Source: [lodepng.h:1068](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned char * lodepng_chunk_find ( unsigned char * chunk , unsigned char * end , const char type [ 5 ] )
 ```
-
-Finds the first chunk with the given type in the range [chunk, end), or returns NULL if not found.
 
 **Native result:** `unsigned char *`.
 
@@ -400,6 +400,8 @@ Source: [lodepng.h:1092](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_b62d3d83e03e107f"></a>
 ## `lodepng_chunk_generate_crc`
 
+generates the correct CRC from the data and puts it in the last 4 bytes of the chunk
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -409,8 +411,6 @@ Source: [lodepng.h:1092](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 void lodepng_chunk_generate_crc ( unsigned char * chunk )
 ```
-
-generates the correct CRC from the data and puts it in the last 4 bytes of the chunk
 
 **Native result:** `void`.
 
@@ -430,6 +430,8 @@ Source: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_e2c04f972e478c6c"></a>
 ## `lodepng_chunk_length`
 
+Gets the length of the data of the chunk. Total chunk length has 12 bytes more. There must be at least 4 bytes to read from. If the result value is too large, it may be corrupt data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -441,8 +443,6 @@ Source: [lodepng.h:1073](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_chunk_length ( const unsigned char * chunk )
 ```
-
-Gets the length of the data of the chunk. Total chunk length has 12 bytes more. There must be at least 4 bytes to read from. If the result value is too large, it may be corrupt data.
 
 **Native result:** `unsigned`.
 
@@ -474,6 +474,8 @@ Source: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_96866e22aa5c2733"></a>
 ## `lodepng_chunk_next`
 
+Iterate to next chunks, allows iterating through all chunks of the PNG file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -487,8 +489,6 @@ Source: [lodepng.h:1044](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 unsigned char * lodepng_chunk_next ( unsigned char * chunk , unsigned char * end )
 ```
 
-Iterate to next chunks, allows iterating through all chunks of the PNG file. Input must be at the beginning of a chunk (result of a previous lodepng_chunk_next call, or the 8th byte of a PNG file which always has the first chunk), or alternatively may point to the first byte of the PNG file (which is not a chunk but the magic header, the function will then skip over it and return the first real chunk). Will output pointer to the start of the next chunk, or at or beyond end of the file if there is no more chunk after this or possibly if the chunk is corrupt. Start this process at the 8th byte of the PNG file. In a non-corrupt PNG file, the last chunk should have name "IEND".
-
 **Native result:** `unsigned char *`.
 
 **Call shape [`lodepng_chunk_next`](../image.lm2#L72883):**
@@ -496,6 +496,13 @@ Iterate to next chunks, allows iterating through all chunks of the PNG file. Inp
 ```lm2
 image\lodepng\lodepng_chunk_next(input_chunk input_end)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Iterate to next chunks, allows iterating through all chunks of the PNG file. Input must be at the beginning of a chunk (result of a previous lodepng_chunk_next call, or the 8th byte of a PNG file which always has the first chunk), or alternatively may point to the first byte of the PNG file (which is not a chunk but the magic header, the function will then skip over it and return the first real chunk). Will output pointer to the start of the next chunk, or at or beyond end of the file if there is no more chunk after this or possibly if the chunk is corrupt. Start this process at the 8th byte of the PNG file. In a non-corrupt PNG file, the last chunk should have name "IEND".
+
+</details>
 
 **C implementation in original .cpp:** [lodepng.cpp:2796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2796)
 
@@ -538,6 +545,8 @@ Source: [lodepng.h:1088](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_76cbdbdd9beda4de"></a>
 ## `lodepng_chunk_private`
 
+0: public, 1: private (see PNG standard)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -549,8 +558,6 @@ Source: [lodepng.h:1088](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned char lodepng_chunk_private ( const unsigned char * chunk )
 ```
-
-0: public, 1: private (see PNG standard)
 
 **Native result:** `unsigned char`.
 
@@ -570,6 +577,8 @@ Source: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_2ea9e4e2560964af"></a>
 ## `lodepng_chunk_safetocopy`
 
+0: the chunk is unsafe to copy, 1: the chunk is safe to copy (see PNG standard)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -581,8 +590,6 @@ Source: [lodepng.h:1060](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned char lodepng_chunk_safetocopy ( const unsigned char * chunk )
 ```
-
-0: the chunk is unsafe to copy, 1: the chunk is safe to copy (see PNG standard)
 
 **Native result:** `unsigned char`.
 
@@ -602,6 +609,8 @@ Source: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_c2c4ffb24c61c247"></a>
 ## `lodepng_chunk_type`
 
+puts the 4-byte type in null terminated string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -612,8 +621,6 @@ Source: [lodepng.h:1063](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 void lodepng_chunk_type ( char type [ 5 ] , const unsigned char * chunk )
 ```
-
-puts the 4-byte type in null terminated string
 
 **Native result:** `void`.
 
@@ -633,6 +640,8 @@ Source: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_ebfc725fa75d230c"></a>
 ## `lodepng_chunk_type_equals`
 
+check if the type is the given type
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -645,8 +654,6 @@ Source: [lodepng.h:1051](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned char lodepng_chunk_type_equals ( const unsigned char * chunk , const char * type )
 ```
-
-check if the type is the given type
 
 **Native result:** `unsigned char`.
 
@@ -666,6 +673,8 @@ Source: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_8e2df04a927711c7"></a>
 ## `lodepng_clear_exif`
 
+use this to clear the exif metadata again after you filled it in
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -675,8 +684,6 @@ Source: [lodepng.h:1054](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 void lodepng_clear_exif ( LodePNGInfo * info )
 ```
-
-use this to clear the exif metadata again after you filled it in
 
 **Native result:** `void`.
 
@@ -709,6 +716,8 @@ Source: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_d39ce62e93cd2cf2"></a>
 ## `lodepng_clear_icc`
 
+use this to clear the profile again after you filled it in
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -718,8 +727,6 @@ Source: [lodepng.h:793](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 void lodepng_clear_icc ( LodePNGInfo * info )
 ```
-
-use this to clear the profile again after you filled it in
 
 **Native result:** `void`.
 
@@ -739,6 +746,8 @@ Source: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_750251b9d3ca687d"></a>
 ## `lodepng_clear_itext`
 
+use this to clear the itexts again after you filled them in
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -748,8 +757,6 @@ Source: [lodepng.h:789](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 void lodepng_clear_itext ( LodePNGInfo * info )
 ```
-
-use this to clear the itexts again after you filled them in
 
 **Native result:** `void`.
 
@@ -769,6 +776,8 @@ Source: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_a4bb3a5e32ae5d04"></a>
 ## `lodepng_clear_text`
 
+use this to clear the texts again after you filled them in
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -778,8 +787,6 @@ Source: [lodepng.h:785](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 void lodepng_clear_text ( LodePNGInfo * info )
 ```
-
-use this to clear the texts again after you filled them in
 
 **Native result:** `void`.
 
@@ -827,6 +834,8 @@ Source: [lodepng.h:428](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_18d4416629671d8e"></a>
 ## `lodepng_color_mode_copy`
 
+return value is error code (0 means no error)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -839,8 +848,6 @@ Source: [lodepng.h:428](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_color_mode_copy ( LodePNGColorMode * dest , const LodePNGColorMode * source )
 ```
-
-return value is error code (0 means no error)
 
 **Native result:** `unsigned`.
 
@@ -860,6 +867,8 @@ Source: [lodepng.h:429](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_55414170957336cc"></a>
 ## `lodepng_color_mode_init`
 
+init, cleanup and copy functions to use with this struct
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -869,8 +878,6 @@ Source: [lodepng.h:429](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 void lodepng_color_mode_init ( LodePNGColorMode * info )
 ```
-
-init, cleanup and copy functions to use with this struct
 
 **Native result:** `void`.
 
@@ -890,6 +897,8 @@ Source: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_e327dbdff60bc235"></a>
 ## `lodepng_color_mode_make`
 
+Makes a temporary LodePNGColorMode that does not need cleanup (no palette)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -902,8 +911,6 @@ Source: [lodepng.h:426](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 LodePNGColorMode lodepng_color_mode_make ( LodePNGColorType colortype , unsigned bitdepth )
 ```
-
-Makes a temporary LodePNGColorMode that does not need cleanup (no palette)
 
 **Native result:** `LodePNGColorMode`.
 
@@ -979,6 +986,8 @@ Source: [lodepng.h:375](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_e1ee1c6a5ff07ba3"></a>
 ## `lodepng_compute_color_stats`
 
+Get a LodePNGColorStats of the image. The stats must already have been inited. Returns error code (e.g. alloc fail) or 0 if ok.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -994,8 +1003,6 @@ Source: [lodepng.h:375](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_compute_color_stats ( LodePNGColorStats * stats , const unsigned char * image , unsigned w , unsigned h , const LodePNGColorMode * mode_in )
 ```
-
-Get a LodePNGColorStats of the image. The stats must already have been inited. Returns error code (e.g. alloc fail) or 0 if ok.
 
 **Native result:** `unsigned`.
 
@@ -1015,6 +1022,8 @@ Source: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_332d60c1ae3fab47"></a>
 ## `lodepng_convert`
 
+Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1032,8 +1041,6 @@ Source: [lodepng.h:899](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 unsigned lodepng_convert ( unsigned char * out , const unsigned char * in , const LodePNGColorMode * mode_out , const LodePNGColorMode * mode_in , unsigned w , unsigned h )
 ```
 
-Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type. See the reference manual at the end of this header file to see which color conversions are supported. return value = LodePNG error code (0 if all went ok, an error if the conversion isn't supported) The out buffer must have size (w * h * bpp + 7) / 8, where bpp is the bits per pixel of the output color type (lodepng_get_bpp). For < 8 bpp images, there should not be padding bits at the end of scanlines. For 16-bit per channel colors, uses big endian format like PNG does. Return value is LodePNG error code
-
 **Native result:** `unsigned`.
 
 **Call shape [`lodepng_convert`](../image.lm2#L72616):**
@@ -1041,6 +1048,13 @@ Converts raw buffer from one color type to another color type, based on LodePNGC
 ```lm2
 image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type. See the reference manual at the end of this header file to see which color conversions are supported. return value = LodePNG error code (0 if all went ok, an error if the conversion isn't supported) The out buffer must have size (w * h * bpp + 7) / 8, where bpp is the bits per pixel of the output color type (lodepng_get_bpp). For < 8 bpp images, there should not be padding bits at the end of scanlines. For 16-bit per channel colors, uses big endian format like PNG does. Return value is LodePNG error code
+
+</details>
 
 **C implementation in original .cpp:** [lodepng.cpp:3882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3882)
 
@@ -1051,6 +1065,8 @@ Source: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 <a id="method-capi_4cc25f757019495a"></a>
 ## `lodepng_crc32`
+
+Calculate CRC32 of buffer
 
 ### Arguments
 
@@ -1064,8 +1080,6 @@ Source: [lodepng.h:796](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_crc32 ( const unsigned char * buf , size_t len )
 ```
-
-Calculate CRC32 of buffer
 
 **Native result:** `unsigned`.
 
@@ -1085,6 +1099,8 @@ Source: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_35d8146afdd8698b"></a>
 ## `lodepng_decode`
 
+Same as lodepng_decode_memory, but uses a LodePNGState to allow custom settings and getting much more information about the PNG image and color mode.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1101,8 +1117,6 @@ Source: [lodepng.h:1111](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_decode ( unsigned char * * out , unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )
 ```
-
-Same as lodepng_decode_memory, but uses a LodePNGState to allow custom settings and getting much more information about the PNG image and color mode.
 
 **Native result:** `unsigned`.
 
@@ -1142,6 +1156,8 @@ Source: [lodepng.h:980](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_a3f6bf3e99e19775"></a>
 ## `lodepng_decode24`
 
+Same as lodepng_decode_memory, but always decodes to 24-bit RGB raw image
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1157,8 +1173,6 @@ Source: [lodepng.h:980](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_decode24 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )
 ```
-
-Same as lodepng_decode_memory, but always decodes to 24-bit RGB raw image
 
 **Native result:** `unsigned`.
 
@@ -1178,6 +1192,8 @@ Source: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_4ef60fb082640e25"></a>
 ## `lodepng_decode24_file`
 
+Same as lodepng_decode_file, but always decodes to 24-bit RGB raw image.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1193,11 +1209,6 @@ Source: [lodepng.h:159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 unsigned lodepng_decode24_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )
 ```
 
-Same as lodepng_decode_file, but always decodes to 24-bit RGB raw image.
-
-NOTE: Wide-character filenames are not supported, you can use an external method
-to handle such files and decode in-memory.
-
 **Native result:** `unsigned`.
 
 **Call shape [`lodepng_decode24_file`](../image.lm2#L72483):**
@@ -1205,6 +1216,14 @@ to handle such files and decode in-memory.
 ```lm2
 image\lodepng\lodepng_decode24_file(input_out input_w input_h input_filename)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: Wide-character filenames are not supported, you can use an external method
+to handle such files and decode in-memory.
+
+</details>
 
 **C implementation in original .cpp:** [lodepng.cpp:5621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5621)
 
@@ -1215,6 +1234,8 @@ Source: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 <a id="method-capi_caf3978dd36bb36a"></a>
 ## `lodepng_decode32`
+
+Same as lodepng_decode_memory, but always decodes to 32-bit RGBA raw image
 
 ### Arguments
 
@@ -1231,8 +1252,6 @@ Source: [lodepng.h:181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_decode32 ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize )
 ```
-
-Same as lodepng_decode_memory, but always decodes to 32-bit RGBA raw image
 
 **Native result:** `unsigned`.
 
@@ -1272,6 +1291,8 @@ Source: [lodepng.h:155](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_a957778a973168d6"></a>
 ## `lodepng_decode32_file`
 
+Same as lodepng_decode_file, but always decodes to 32-bit RGBA raw image.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1286,11 +1307,6 @@ Source: [lodepng.h:155](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_decode32_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename )
 ```
-
-Same as lodepng_decode_file, but always decodes to 32-bit RGBA raw image.
-
-NOTE: Wide-character filenames are not supported, you can use an external method
-to handle such files and decode in-memory.
 
 **Native result:** `unsigned`.
 
@@ -1320,6 +1336,14 @@ Pass input and output filenames as command arguments. Example license — zlib.
 image\lodepng\lodepng_decode32_file(input_out input_w input_h input_filename)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: Wide-character filenames are not supported, you can use an external method
+to handle such files and decode in-memory.
+
+</details>
+
 **C implementation in original .cpp:** [lodepng.cpp:5617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5617)
 
 Source: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L174) · [lodepng.h:178](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L178) · [example_decode.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_decode.c#L44) · [lodepng.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L178)
@@ -1329,6 +1353,8 @@ Source: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 <a id="method-capi_0727a498dc88b698"></a>
 ## `lodepng_decode_file`
+
+Load PNG from disk, from file with given name. Same as the other decode functions, but instead takes a filename as input.
 
 ### Arguments
 
@@ -1347,11 +1373,6 @@ Source: [lodepng.h:174](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 unsigned lodepng_decode_file ( unsigned char * * out , unsigned * w , unsigned * h , const char * filename , LodePNGColorType colortype , unsigned bitdepth )
 ```
 
-Load PNG from disk, from file with given name. Same as the other decode functions, but instead takes a filename as input.
-
-NOTE: Wide-character filenames are not supported, you can use an external method
-to handle such files and decode in-memory.
-
 **Native result:** `unsigned`.
 
 **Call shape [`lodepng_decode_file`](../image.lm2#L72514):**
@@ -1359,6 +1380,14 @@ to handle such files and decode in-memory.
 ```lm2
 image\lodepng\lodepng_decode_file(input_out input_w input_h input_filename input_colortype input_bitdepth)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: Wide-character filenames are not supported, you can use an external method
+to handle such files and decode in-memory.
+
+</details>
 
 **C implementation in original .cpp:** [lodepng.cpp:5603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5603)
 
@@ -1369,6 +1398,8 @@ Source: [lodepng.h:164](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 <a id="method-capi_61b08626f94e1fb0"></a>
 ## `lodepng_decode_memory`
+
+Converts PNG data in memory to raw pixel data. After decoding, its size is w * h * (bytes per pixel) bytes larger than initially. Bytes per pixel depends on colortype and bitdepth. Must be freed after usage with free(*out).
 
 ### Arguments
 
@@ -1388,8 +1419,6 @@ Source: [lodepng.h:164](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 unsigned lodepng_decode_memory ( unsigned char * * out , unsigned * w , unsigned * h , const unsigned char * in , size_t insize , LodePNGColorType colortype , unsigned bitdepth )
 ```
 
-Converts PNG data in memory to raw pixel data. After decoding, its size is w * h * (bytes per pixel) bytes larger than initially. Bytes per pixel depends on colortype and bitdepth. Must be freed after usage with free(*out). Note: for 16-bit per channel colors, uses big endian format like PNG does.
-
 **Result:** LodePNG error code (0 means no error).
 
 **Call shape [`lodepng_decode_memory`](../image.lm2#L72570):**
@@ -1397,6 +1426,15 @@ Converts PNG data in memory to raw pixel data. After decoding, its size is w * h
 ```lm2
 image\lodepng\lodepng_decode_memory(input_out input_w input_h input_in input_insize input_colortype input_bitdepth)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Converts PNG data in memory to raw pixel data. After decoding, its size is w * h * (bytes per pixel) bytes larger than initially. Bytes per pixel depends on colortype and bitdepth. Must be freed after usage with free(*out).
+
+Note: for 16-bit per channel colors, uses big endian format like PNG does.
+
+</details>
 
 **C implementation in original .cpp:** [lodepng.cpp:5577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5577)
 
@@ -1464,6 +1502,8 @@ Source: [lodepng.h:342](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_b7e11434f67873aa"></a>
 ## `lodepng_deflate`
 
+Compress a buffer with deflate. See RFC 1951. Out buffer must be freed after use.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1479,8 +1519,6 @@ Source: [lodepng.h:342](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_deflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )
 ```
-
-Compress a buffer with deflate. See RFC 1951. Out buffer must be freed after use.
 
 **Native result:** `unsigned`.
 
@@ -1500,6 +1538,8 @@ Source: [lodepng.h:1159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_ed4873d25120d1e5"></a>
 ## `lodepng_encode`
 
+This function allocates the out buffer with standard malloc and stores the size in *outsize.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1516,8 +1556,6 @@ Source: [lodepng.h:1159](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_encode ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h , LodePNGState * state )
 ```
-
-This function allocates the out buffer with standard malloc and stores the size in *outsize.
 
 **Native result:** `unsigned`.
 
@@ -1557,6 +1595,8 @@ Source: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_0c064af48e4e2820"></a>
 ## `lodepng_encode24`
 
+Same as lodepng_encode_memory, but always encodes from 24-bit RGB raw image.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1572,8 +1612,6 @@ Source: [lodepng.h:1014](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_encode24 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )
 ```
-
-Same as lodepng_encode_memory, but always encodes from 24-bit RGB raw image.
 
 **Native result:** `unsigned`.
 
@@ -1593,6 +1631,8 @@ Source: [lodepng.h:216](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_408cd4b16bc67690"></a>
 ## `lodepng_encode24_file`
 
+Same as lodepng_encode_file, but always encodes from 24-bit RGB raw image.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1608,11 +1648,6 @@ Source: [lodepng.h:216](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 unsigned lodepng_encode24_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )
 ```
 
-Same as lodepng_encode_file, but always encodes from 24-bit RGB raw image.
-
-NOTE: Wide-character filenames are not supported, you can use an external method
-to handle such files and encode in-memory.
-
 **Native result:** `unsigned`.
 
 **Call shape [`lodepng_encode24_file`](../image.lm2#L72023):**
@@ -1620,6 +1655,14 @@ to handle such files and encode in-memory.
 ```lm2
 image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: Wide-character filenames are not supported, you can use an external method
+to handle such files and encode in-memory.
+
+</details>
 
 **C implementation in original .cpp:** [lodepng.cpp:6900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-6900)
 
@@ -1630,6 +1673,8 @@ Source: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 <a id="method-capi_15df76dd4fba9072"></a>
 ## `lodepng_encode32`
+
+Same as lodepng_encode_memory, but always encodes from 32-bit RGBA raw image.
 
 ### Arguments
 
@@ -1646,8 +1691,6 @@ Source: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_encode32 ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h )
 ```
-
-Same as lodepng_encode_memory, but always encodes from 32-bit RGBA raw image.
 
 **Native result:** `unsigned`.
 
@@ -1687,6 +1730,8 @@ Source: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_83cc33ae18519da7"></a>
 ## `lodepng_encode32_file`
 
+Same as lodepng_encode_file, but always encodes from 32-bit RGBA raw image.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1701,11 +1746,6 @@ Source: [lodepng.h:212](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_encode32_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h )
 ```
-
-Same as lodepng_encode_file, but always encodes from 32-bit RGBA raw image.
-
-NOTE: Wide-character filenames are not supported, you can use an external method
-to handle such files and encode in-memory.
 
 **Native result:** `unsigned`.
 
@@ -1735,6 +1775,14 @@ Pass input and output filenames as command arguments. Example license — zlib.
 image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: Wide-character filenames are not supported, you can use an external method
+to handle such files and encode in-memory.
+
+</details>
+
 **C implementation in original .cpp:** [lodepng.cpp:6896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-6896)
 
 Source: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237) · [example_encode.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/lodepng/examples/example_encode.c#L43) · [lodepng.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lodepng/lodepng.h#L237)
@@ -1744,6 +1792,8 @@ Source: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 <a id="method-capi_da57b44af1e26f1d"></a>
 ## `lodepng_encode_file`
+
+Converts raw pixel data into a PNG file on disk. Same as the other encode functions, but instead takes a filename as output.
 
 ### Arguments
 
@@ -1762,13 +1812,6 @@ Source: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 unsigned lodepng_encode_file ( const char * filename , const unsigned char * image , unsigned w , unsigned h , LodePNGColorType colortype , unsigned bitdepth )
 ```
 
-Converts raw pixel data into a PNG file on disk. Same as the other encode functions, but instead takes a filename as output.
-
-NOTE: This overwrites existing files without warning!
-
-NOTE: Wide-character filenames are not supported, you can use an external method
-to handle such files and encode in-memory.
-
 **Native result:** `unsigned`.
 
 **Call shape [`lodepng_encode_file`](../image.lm2#L72054):**
@@ -1776,6 +1819,16 @@ to handle such files and encode in-memory.
 ```lm2
 image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: This overwrites existing files without warning!
+
+NOTE: Wide-character filenames are not supported, you can use an external method
+to handle such files and encode in-memory.
+
+</details>
 
 **C implementation in original .cpp:** [lodepng.cpp:6886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-6886)
 
@@ -1786,6 +1839,8 @@ Source: [lodepng.h:221](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 <a id="method-capi_91bd9cc5e98c4bfb"></a>
 ## `lodepng_encode_memory`
+
+Converts raw pixel data into a PNG image in memory. The colortype and bitdepth of the output PNG image cannot be chosen, they are automatically determined by the colortype, bitdepth and content of the input pixel data.
 
 ### Arguments
 
@@ -1805,8 +1860,6 @@ Source: [lodepng.h:221](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 unsigned lodepng_encode_memory ( unsigned char * * out , size_t * outsize , const unsigned char * image , unsigned w , unsigned h , LodePNGColorType colortype , unsigned bitdepth )
 ```
 
-Converts raw pixel data into a PNG image in memory. The colortype and bitdepth of the output PNG image cannot be chosen, they are automatically determined by the colortype, bitdepth and content of the input pixel data. Note: for 16-bit per channel colors, needs big endian format like PNG does. Must be freed after usage with free(*out). w * h * (bytes per pixel), bytes per pixel depends on colortype and bitdepth.
-
 **Result:** LodePNG error code (0 means no error).
 
 **Call shape [`lodepng_encode_memory`](../image.lm2#L72424):**
@@ -1814,6 +1867,15 @@ Converts raw pixel data into a PNG image in memory. The colortype and bitdepth o
 ```lm2
 image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Converts raw pixel data into a PNG image in memory. The colortype and bitdepth of the output PNG image cannot be chosen, they are automatically determined by the colortype, bitdepth and content of the input pixel data.
+
+Note: for 16-bit per channel colors, needs big endian format like PNG does. Must be freed after usage with free(*out). w * h * (bytes per pixel), bytes per pixel depends on colortype and bitdepth.
+
+</details>
 
 **C implementation in original .cpp:** [lodepng.cpp:6863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-6863)
 
@@ -1853,6 +1915,8 @@ Source: [lodepng.h:943](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_239ae9440e2ecd14"></a>
 ## `lodepng_error_text`
 
+Returns an English description of the numerical error code.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1864,8 +1928,6 @@ Source: [lodepng.h:943](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 const char * lodepng_error_text ( unsigned code )
 ```
-
-Returns an English description of the numerical error code.
 
 **Native result:** `const char *`.
 
@@ -1917,6 +1979,8 @@ Source: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_40c443e47b01356f"></a>
 ## `lodepng_get_bpp`
 
+get the total amount of bits per pixel, based on colortype and bitdepth in the struct
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1928,8 +1992,6 @@ Source: [lodepng.h:307](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_get_bpp ( const LodePNGColorMode * info )
 ```
-
-get the total amount of bits per pixel, based on colortype and bitdepth in the struct
 
 **Native result:** `unsigned`.
 
@@ -1949,6 +2011,8 @@ Source: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_37cb345e892fbf98"></a>
 ## `lodepng_get_channels`
 
+get the amount of color channels used, based on colortype in the struct. If a palette is used, it counts as 1 channel.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1960,8 +2024,6 @@ Source: [lodepng.h:439](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_get_channels ( const LodePNGColorMode * info )
 ```
-
-get the amount of color channels used, based on colortype in the struct. If a palette is used, it counts as 1 channel.
 
 **Native result:** `unsigned`.
 
@@ -1981,6 +2043,8 @@ Source: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_0038fb10a1c85897"></a>
 ## `lodepng_get_raw_size`
 
+Returns the byte size of a raw image buffer with given width, height and color mode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1994,8 +2058,6 @@ Source: [lodepng.h:441](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 size_t lodepng_get_raw_size ( unsigned w , unsigned h , const LodePNGColorMode * color )
 ```
-
-Returns the byte size of a raw image buffer with given width, height and color mode
 
 **Native result:** `size_t`.
 
@@ -2015,6 +2077,8 @@ Source: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_6e0d2b2b7b32df77"></a>
 ## `lodepng_has_palette_alpha`
 
+only returns true if there is a palette and there is a value in the palette with alpha < 255. Loops through the palette to check this.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2026,8 +2090,6 @@ Source: [lodepng.h:461](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_has_palette_alpha ( const LodePNGColorMode * info )
 ```
-
-only returns true if there is a palette and there is a value in the palette with alpha < 255. Loops through the palette to check this.
 
 **Native result:** `unsigned`.
 
@@ -2047,6 +2109,8 @@ Source: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_2b3eeeea8f4cc6d0"></a>
 ## `lodepng_huffman_code_lengths`
 
+Find length-limited Huffman code for given frequencies. This function is in the public interface only for tests, it's used internally by lodepng_deflate.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2061,8 +2125,6 @@ Source: [lodepng.h:450](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_huffman_code_lengths ( unsigned * lengths , const unsigned * frequencies , size_t numcodes , unsigned maxbitlen )
 ```
-
-Find length-limited Huffman code for given frequencies. This function is in the public interface only for tests, it's used internally by lodepng_deflate.
 
 **Native result:** `unsigned`.
 
@@ -2096,6 +2158,8 @@ Source: [lodepng.h:1152](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_68eb03b9f9913253"></a>
 ## `lodepng_inflate`
 
+Inflate a buffer. Inflate is the decompression step of deflate. Out buffer must be freed after use.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2111,8 +2175,6 @@ Source: [lodepng.h:1152](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_inflate ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )
 ```
-
-Inflate a buffer. Inflate is the decompression step of deflate. Out buffer must be freed after use.
 
 **Native result:** `unsigned`.
 
@@ -2132,6 +2194,8 @@ Source: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_ca76d96009c1d12e"></a>
 ## `lodepng_info_cleanup`
 
+destructs the LodePNGInfo and brings it to invalid state, requiring lodepng_info_init again before reusing it
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2141,8 +2205,6 @@ Source: [lodepng.h:1124](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 void lodepng_info_cleanup ( LodePNGInfo * info )
 ```
-
-destructs the LodePNGInfo and brings it to invalid state, requiring lodepng_info_init again before reusing it
 
 **Native result:** `void`.
 
@@ -2162,6 +2224,8 @@ Source: [lodepng.h:774](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_bac932605d2c4710"></a>
 ## `lodepng_info_copy`
 
+return value is error code (0 means no error)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2174,8 +2238,6 @@ Source: [lodepng.h:774](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_info_copy ( LodePNGInfo * dest , const LodePNGInfo * source )
 ```
-
-return value is error code (0 means no error)
 
 **Native result:** `unsigned`.
 
@@ -2195,6 +2257,8 @@ Source: [lodepng.h:776](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_ba40e23a73f71ee1"></a>
 ## `lodepng_info_init`
 
+init, cleanup and copy functions to use with this struct
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2204,8 +2268,6 @@ Source: [lodepng.h:776](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 void lodepng_info_init ( LodePNGInfo * info )
 ```
-
-init, cleanup and copy functions to use with this struct
 
 **Native result:** `void`.
 
@@ -2225,6 +2287,8 @@ Source: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_3b6e607ec23b22e4"></a>
 ## `lodepng_inspect`
 
+Read the PNG header, but not the actual data. This returns only the information that is in the IHDR chunk of the PNG, such as width, height and color type. The information is placed in the info_png field of the LodePNGState.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2240,8 +2304,6 @@ Source: [lodepng.h:772](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_inspect ( unsigned * w , unsigned * h , LodePNGState * state , const unsigned char * in , size_t insize )
 ```
-
-Read the PNG header, but not the actual data. This returns only the information that is in the IHDR chunk of the PNG, such as width, height and color type. The information is placed in the info_png field of the LodePNGState.
 
 **Native result:** `unsigned`.
 
@@ -2261,6 +2323,8 @@ Source: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_948828f91e37bfec"></a>
 ## `lodepng_inspect_chunk`
 
+Reads one metadata chunk (other than IHDR, which is handled by lodepng_inspect) of the PNG file and outputs what it read in the state. Returns error code on failure. Use lodepng_inspect first with a new state, then e.g. lodepng_chunk_find_const to find the desired chunk type, and if non null use lodepng_inspect_chunk (with chunk_pointer - start_of_file as pos).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2276,8 +2340,6 @@ Source: [lodepng.h:988](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 unsigned lodepng_inspect_chunk ( LodePNGState * state , size_t pos , const unsigned char * in , size_t insize )
 ```
 
-Reads one metadata chunk (other than IHDR, which is handled by lodepng_inspect) of the PNG file and outputs what it read in the state. Returns error code on failure. Use lodepng_inspect first with a new state, then e.g. lodepng_chunk_find_const to find the desired chunk type, and if non null use lodepng_inspect_chunk (with chunk_pointer - start_of_file as pos). Supports most metadata chunks from the PNG standard (gAMA, bKGD, tEXt, ...). Ignores unsupported, unknown, non-metadata or IHDR chunks (without error). Requirements: &in[pos] must point to start of a chunk, must use regular lodepng_inspect first since format of most other chunks depends on IHDR, and if there is a PLTE chunk, that one must be inspected before tRNS or bKGD.
-
 **Native result:** `unsigned`.
 
 **Call shape [`lodepng_inspect_chunk`](../image.lm2#L72274):**
@@ -2285,6 +2347,15 @@ Reads one metadata chunk (other than IHDR, which is handled by lodepng_inspect) 
 ```lm2
 image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Reads one metadata chunk (other than IHDR, which is handled by lodepng_inspect) of the PNG file and outputs what it read in the state. Returns error code on failure. Use lodepng_inspect first with a new state, then e.g. lodepng_chunk_find_const to find the desired chunk type, and if non null use lodepng_inspect_chunk (with chunk_pointer - start_of_file as pos).
+
+Supports most metadata chunks from the PNG standard (gAMA, bKGD, tEXt, ...). Ignores unsupported, unknown, non-metadata or IHDR chunks (without error). Requirements: &in[pos] must point to start of a chunk, must use regular lodepng_inspect first since format of most other chunks depends on IHDR, and if there is a PLTE chunk, that one must be inspected before tRNS or bKGD.
+
+</details>
 
 **C implementation in original .cpp:** [lodepng.cpp:5252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5252)
 
@@ -2295,6 +2366,8 @@ Source: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 
 <a id="method-capi_30f6ba5737c95875"></a>
 ## `lodepng_is_alpha_type`
+
+has it got an alpha channel? (only colortype 2 or 6)
 
 ### Arguments
 
@@ -2307,8 +2380,6 @@ Source: [lodepng.h:998](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_is_alpha_type ( const LodePNGColorMode * info )
 ```
-
-has it got an alpha channel? (only colortype 2 or 6)
 
 **Native result:** `unsigned`.
 
@@ -2328,6 +2399,8 @@ Source: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_d1be6f62220fd214"></a>
 ## `lodepng_is_greyscale_type`
 
+is it a grayscale type? (only colortype 0 or 4)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2339,8 +2412,6 @@ Source: [lodepng.h:446](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_is_greyscale_type ( const LodePNGColorMode * info )
 ```
-
-is it a grayscale type? (only colortype 0 or 4)
 
 **Native result:** `unsigned`.
 
@@ -2374,6 +2445,8 @@ Source: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_e83b982bac299758"></a>
 ## `lodepng_is_palette_type`
 
+has it got a palette? (only colortype 3)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2385,8 +2458,6 @@ Source: [lodepng.h:444](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_is_palette_type ( const LodePNGColorMode * info )
 ```
-
-has it got a palette? (only colortype 3)
 
 **Native result:** `unsigned`.
 
@@ -2406,6 +2477,8 @@ Source: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_849b11263f6983ce"></a>
 ## `lodepng_load_file`
 
+Load a file from disk into buffer. The function allocates the out buffer, and after usage you should free it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2419,8 +2492,6 @@ Source: [lodepng.h:448](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_load_file ( unsigned char * * out , size_t * outsize , const char * filename )
 ```
-
-Load a file from disk into buffer. The function allocates the out buffer, and after usage you should free it.
 
 **Result:** error code (0 means ok)
 
@@ -2463,6 +2534,8 @@ Source: [lodepng.h:1168](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_88412c455afefd04"></a>
 ## `lodepng_palette_add`
 
+add 1 color to the palette
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2478,8 +2551,6 @@ Source: [lodepng.h:1168](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_palette_add ( LodePNGColorMode * info , unsigned char r , unsigned char g , unsigned char b , unsigned char a )
 ```
-
-add 1 color to the palette
 
 **Native result:** `unsigned`.
 
@@ -2527,6 +2598,8 @@ Source: [lodepng.h:434](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_cb9fea4228524dbd"></a>
 ## `lodepng_save_file`
 
+Save a file from buffer to disk. Warning, if it exists, this function overwrites the file without warning!
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2540,8 +2613,6 @@ Source: [lodepng.h:434](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_save_file ( const unsigned char * buffer , size_t buffersize , const char * filename )
 ```
-
-Save a file from buffer to disk. Warning, if it exists, this function overwrites the file without warning!
 
 **Result:** error code (0 means ok)
 
@@ -2584,6 +2655,8 @@ Source: [lodepng.h:1181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_a0534406bb2d535b"></a>
 ## `lodepng_set_exif`
 
+replaces if exists
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2597,8 +2670,6 @@ Source: [lodepng.h:1181](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_set_exif ( LodePNGInfo * info , const unsigned char * exif , unsigned exif_size )
 ```
-
-replaces if exists
 
 **Native result:** `unsigned`.
 
@@ -2618,6 +2689,8 @@ Source: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_a2bd5d6cc416f4a3"></a>
 ## `lodepng_set_icc`
 
+replaces if exists
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2632,8 +2705,6 @@ Source: [lodepng.h:791](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_set_icc ( LodePNGInfo * info , const char * name , const unsigned char * profile , unsigned profile_size )
 ```
-
-replaces if exists
 
 **Native result:** `unsigned`.
 
@@ -2653,6 +2724,8 @@ Source: [lodepng.h:787](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_6d79e94d0697cc07"></a>
 ## `lodepng_state_cleanup`
 
+destructs the LodePNGState and brings it to invalid state, requiring lodepng_info_init again before reusing it
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2662,8 +2735,6 @@ Source: [lodepng.h:787](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 void lodepng_state_cleanup ( LodePNGState * state )
 ```
-
-destructs the LodePNGState and brings it to invalid state, requiring lodepng_info_init again before reusing it
 
 **Native result:** `void`.
 
@@ -2703,6 +2774,8 @@ Source: [lodepng.h:973](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_75c730d77e3b3d6b"></a>
 ## `lodepng_state_copy`
 
+return value is error code (0 means no error)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2715,8 +2788,6 @@ Source: [lodepng.h:973](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_state_copy ( LodePNGState * dest , const LodePNGState * source )
 ```
-
-return value is error code (0 means no error)
 
 **Native result:** `unsigned`.
 
@@ -2736,6 +2807,8 @@ Source: [lodepng.h:975](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_30e20f4112017807"></a>
 ## `lodepng_state_init`
 
+init, cleanup and copy functions to use with this struct
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2745,8 +2818,6 @@ Source: [lodepng.h:975](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 void lodepng_state_init ( LodePNGState * state )
 ```
-
-init, cleanup and copy functions to use with this struct
 
 **Native result:** `void`.
 
@@ -2786,6 +2857,8 @@ Source: [lodepng.h:971](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 <a id="method-capi_1deed667362136f4"></a>
 ## `lodepng_zlib_compress`
 
+Compresses data with Zlib. Reallocates the out buffer and appends the data. Zlib adds a small header and trailer around the deflate data. The data is output in the format of the zlib specification. Either, *out must be NULL and *outsize must be 0, or, *out must be a valid buffer and *outsize its size in bytes. out must be freed by user after usage.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2801,8 +2874,6 @@ Source: [lodepng.h:971](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c
 ```c
 unsigned lodepng_zlib_compress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGCompressSettings * settings )
 ```
-
-Compresses data with Zlib. Reallocates the out buffer and appends the data. Zlib adds a small header and trailer around the deflate data. The data is output in the format of the zlib specification. Either, *out must be NULL and *outsize must be 0, or, *out must be a valid buffer and *outsize its size in bytes. out must be freed by user after usage.
 
 **Native result:** `unsigned`.
 
@@ -2822,6 +2893,8 @@ Source: [lodepng.h:1141](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 <a id="method-capi_f23d619238289cc6"></a>
 ## `lodepng_zlib_decompress`
 
+Decompresses Zlib data. Reallocates the out buffer and appends the data. The data must be according to the zlib specification. Either, *out must be NULL and *outsize must be 0, or, *out must be a valid buffer and *outsize its size in bytes. out must be freed by user after usage.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2837,8 +2910,6 @@ Source: [lodepng.h:1141](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0
 ```c
 unsigned lodepng_zlib_decompress ( unsigned char * * out , size_t * outsize , const unsigned char * in , size_t insize , const LodePNGDecompressSettings * settings )
 ```
-
-Decompresses Zlib data. Reallocates the out buffer and appends the data. The data must be according to the zlib specification. Either, *out must be NULL and *outsize must be 0, or, *out must be a valid buffer and *outsize its size in bytes. out must be freed by user after usage.
 
 **Native result:** `unsigned`.
 

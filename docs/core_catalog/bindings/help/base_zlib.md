@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_8a8201965bb8d0b4"></a>
 ## `adler32`
 
+These functions are not related to compression but are exported anyway because they might be useful in applications using the compression library.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -50,8 +52,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 ZEXTERN uLong ZEXPORT adler32 ( uLong adler , const Bytef * buf , uInt len )
 ```
-
-These functions are not related to compression but are exported anyway because they might be useful in applications using the compression library.
 
 **Native result:** `uLong`.
 
@@ -135,6 +135,8 @@ Source: [zlib.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_7c929f7e26849776"></a>
 ## `adler32_z`
 
+Update a running Adler-32 checksum with the bytes buf[0..len-1] and return the updated checksum. An Adler-32 value is in the range of a 32-bit unsigned integer. If buf is Z_NULL, this function returns the required initial value for the checksum.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -149,7 +151,16 @@ Source: [zlib.h:1993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN uLong ZEXPORT adler32_z ( uLong adler , const Bytef * buf , z_size_t len )
 ```
 
-Update a running Adler-32 checksum with the bytes buf[0..len-1] and return the updated checksum. An Adler-32 value is in the range of a 32-bit unsigned integer. If buf is Z_NULL, this function returns the required initial value for the checksum.
+**Native result:** `uLong`.
+
+**Call shape [`adler32_z`](../archive.lm2#L12617):**
+
+```lm2
+archive\zlib\adler32_z(input_adler input_buf input_len)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 An Adler-32 checksum is almost as reliable as a CRC-32 but can be computed
 much faster.
@@ -163,13 +174,7 @@ adler = adler32(adler, buffer, length);
 }
 if (adler != original_adler) error();
 
-**Native result:** `uLong`.
-
-**Call shape [`adler32_z`](../archive.lm2#L12617):**
-
-```lm2
-archive\zlib\adler32_z(input_adler input_buf input_len)
-```
+</details>
 
 **C implementation:** [adler32.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-61)
 
@@ -180,6 +185,8 @@ Source: [zlib.h:1820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_f8a226c7916c7675"></a>
 ## `compress`
+
+The following utility functions are implemented on top of the basic stream-oriented functions. To simplify the interface, some default options are assumed (compression level and memory usage, standard memory allocation functions). The source code of these utility functions can be modified if you need special options. The _z versions of the functions use the size_t type for lengths. Note that a long is 32 bits on Windows.
 
 ### Arguments
 
@@ -195,8 +202,6 @@ Source: [zlib.h:1820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN int ZEXPORT compress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
 ```
-
-The following utility functions are implemented on top of the basic stream-oriented functions. To simplify the interface, some default options are assumed (compression level and memory usage, standard memory allocation functions). The source code of these utility functions can be modified if you need special options. The _z versions of the functions use the size_t type for lengths. Note that a long is 32 bits on Windows.
 
 **Native result:** `int`.
 
@@ -216,6 +221,8 @@ Source: [zlib.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_0732eecb50673d02"></a>
 ## `compress2`
 
+Compresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data. compress() is equivalent to compress2() with a level parameter of Z_DEFAULT_COMPRESSION.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -232,12 +239,6 @@ Source: [zlib.h:1266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT compress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen , int level )
 ```
 
-Compresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data. compress() is equivalent to compress2() with a level parameter of Z_DEFAULT_COMPRESSION.
-
-compress returns Z_OK if success, Z_MEM_ERROR if there was not
-enough memory, Z_BUF_ERROR if there was not enough room in the output
-buffer.
-
 **Native result:** `int`.
 
 **Call shape [`compress2`](../archive.lm2#L12505):**
@@ -245,6 +246,15 @@ buffer.
 ```lm2
 archive\zlib\compress2(input_dest input_destLen input_source input_sourceLen input_level)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+compress returns Z_OK if success, Z_MEM_ERROR if there was not
+enough memory, Z_BUF_ERROR if there was not enough room in the output
+buffer.
+
+</details>
 
 **C implementation:** [compress.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-67)
 
@@ -255,6 +265,8 @@ Source: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_8efb72d423249d2d"></a>
 ## `compress2_z`
+
+=========================================================================== Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least 0.1% larger than sourceLen plus 12 bytes. Upon exit, destLen is the actual size of the compressed buffer.
 
 ### Arguments
 
@@ -272,14 +284,6 @@ Source: [zlib.h:1279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT compress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t sourceLen , int level )
 ```
 
-=========================================================================== Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least 0.1% larger than sourceLen plus 12 bytes. Upon exit, destLen is the actual size of the compressed buffer.
-
-compress2 returns Z_OK if success, Z_MEM_ERROR if there was not enough
-memory, Z_BUF_ERROR if there was not enough room in the output buffer,
-Z_STREAM_ERROR if the level parameter is invalid.
-
-The _z versions of the functions take size_t length arguments.
-
 **Native result:** `int`.
 
 **Call shape [`compress2_z`](../archive.lm2#L12570):**
@@ -287,6 +291,17 @@ The _z versions of the functions take size_t length arguments.
 ```lm2
 archive\zlib\compress2_z(input_dest input_destLen input_source input_sourceLen input_level)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+compress2 returns Z_OK if success, Z_MEM_ERROR if there was not enough
+memory, Z_BUF_ERROR if there was not enough room in the output buffer,
+Z_STREAM_ERROR if the level parameter is invalid.
+
+The _z versions of the functions take size_t length arguments.
+
+</details>
 
 **C implementation:** [compress.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-24)
 
@@ -297,6 +312,8 @@ Source: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_c96172ff21b7735e"></a>
 ## `compressBound`
+
+Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data.
 
 ### Arguments
 
@@ -310,12 +327,6 @@ Source: [compress.c:11](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN uLong ZEXPORT compressBound ( uLong sourceLen )
 ```
 
-Compresses the source buffer into the destination buffer. The level parameter has the same meaning as in deflateInit. sourceLen is the byte length of the source buffer. Upon entry, destLen is the total size of the destination buffer, which must be at least the value returned by compressBound(sourceLen). Upon exit, destLen is the actual size of the compressed data.
-
-compress2 returns Z_OK if success, Z_MEM_ERROR if there was not enough
-memory, Z_BUF_ERROR if there was not enough room in the output buffer,
-Z_STREAM_ERROR if the level parameter is invalid.
-
 **Native result:** `uLong`.
 
 **Call shape [`compressBound`](../archive.lm2#L13183):**
@@ -323,6 +334,15 @@ Z_STREAM_ERROR if the level parameter is invalid.
 ```lm2
 archive\zlib\compressBound(input_sourceLen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+compress2 returns Z_OK if success, Z_MEM_ERROR if there was not enough
+memory, Z_BUF_ERROR if there was not enough room in the output buffer,
+Z_STREAM_ERROR if the level parameter is invalid.
+
+</details>
 
 **C implementation:** [compress.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcompress.c&lang=en#line-96)
 
@@ -333,6 +353,8 @@ Source: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_c30b04673b66d467"></a>
 ## `compressBound_z`
+
+=========================================================================== If the default memLevel or windowBits for deflateInit() is changed, then this function needs to be updated.
 
 ### Arguments
 
@@ -345,8 +367,6 @@ Source: [zlib.h:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN z_size_t ZEXPORT compressBound_z ( z_size_t sourceLen )
 ```
-
-=========================================================================== If the default memLevel or windowBits for deflateInit() is changed, then this function needs to be updated.
 
 **Native result:** `z_size_t`.
 
@@ -399,6 +419,8 @@ Source: [zlib.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_339deaaf0dc42c50"></a>
 ## `crc32`
 
+ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -413,7 +435,16 @@ Source: [zlib.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN uLong ZEXPORT crc32 ( uLong crc , const Bytef * buf , uInt len )
 ```
 
-ZEXTERN uLong ZEXPORT adler32_combine(uLong adler1, uLong adler2, z_off_t len2);
+**Native result:** `uLong`.
+
+**Call shape [`crc32`](../archive.lm2#L12600):**
+
+```lm2
+archive\zlib\crc32(input_crc input_buf input_len)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Combine two Adler-32 checksums into one.  For two sequences of bytes, seq1
 and seq2 with lengths len1 and len2, Adler-32 checksums were calculated for
@@ -422,13 +453,7 @@ seq1 and seq2 concatenated, requiring only adler1, adler2, and len2.  Note
 that the z_off_t type (like off_t) is a signed integer.  If len2 is
 negative, the result has no meaning or utility.
 
-**Native result:** `uLong`.
-
-**Call shape [`crc32`](../archive.lm2#L12600):**
-
-```lm2
-archive\zlib\crc32(input_crc input_buf input_len)
-```
+</details>
 
 **C implementation:** [crc32.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-946)
 
@@ -564,6 +589,8 @@ Source: [zlib.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_b5abdd00091862fc"></a>
 ## `crc32_combine_op`
 
+ZEXTERN uLong ZEXPORT crc32_combine_gen(z_off_t len2);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -578,11 +605,6 @@ Source: [zlib.h:1995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN uLong ZEXPORT crc32_combine_op ( uLong crc1 , uLong crc2 , uLong op )
 ```
 
-ZEXTERN uLong ZEXPORT crc32_combine_gen(z_off_t len2);
-
-Return the operator corresponding to length len2, to be used with
-crc32_combine_op(). len2 must be non-negative, otherwise zero is returned.
-
 **Native result:** `uLong`.
 
 **Call shape [`crc32_combine_op`](../archive.lm2#L13170):**
@@ -590,6 +612,14 @@ crc32_combine_op(). len2 must be non-negative, otherwise zero is returned.
 ```lm2
 archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Return the operator corresponding to length len2, to be used with
+crc32_combine_op(). len2 must be non-negative, otherwise zero is returned.
+
+</details>
 
 **C implementation:** [crc32.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-969)
 
@@ -600,6 +630,8 @@ Source: [zlib.h:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_b0e53a585b0dc546"></a>
 ## `crc32_z`
+
+Update a running CRC-32 with the bytes buf[0..len-1] and return the updated CRC-32. A CRC-32 value is in the range of a 32-bit unsigned integer. If buf is Z_NULL, this function returns the required initial value for the crc. Pre- and post-conditioning (one's complement) is performed within this function so it shouldn't be done by the application.
 
 ### Arguments
 
@@ -615,7 +647,16 @@ Source: [zlib.h:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN uLong ZEXPORT crc32_z ( uLong crc , const Bytef * buf , z_size_t len )
 ```
 
-Update a running CRC-32 with the bytes buf[0..len-1] and return the updated CRC-32. A CRC-32 value is in the range of a 32-bit unsigned integer. If buf is Z_NULL, this function returns the required initial value for the crc. Pre- and post-conditioning (one's complement) is performed within this function so it shouldn't be done by the application.
+**Native result:** `uLong`.
+
+**Call shape [`crc32_z`](../archive.lm2#L12634):**
+
+```lm2
+archive\zlib\crc32_z(input_crc input_buf input_len)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Usage example:
 
@@ -626,13 +667,7 @@ crc = crc32(crc, buffer, length);
 }
 if (crc != original_crc) error();
 
-**Native result:** `uLong`.
-
-**Call shape [`crc32_z`](../archive.lm2#L12634):**
-
-```lm2
-archive\zlib\crc32_z(input_crc input_buf input_len)
-```
+</details>
 
 **C implementation — source variants:** [crc32.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-508) · [crc32.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-626)
 
@@ -643,6 +678,8 @@ Source: [zlib.h:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_7ab0247d4e073e7f"></a>
 ## `deflate`
+
+ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int level);
 
 ### Arguments
 
@@ -657,7 +694,16 @@ Source: [zlib.h:1859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT deflate ( z_streamp strm , int flush )
 ```
 
-ZEXTERN int ZEXPORT deflateInit(z_streamp strm, int level);
+**Native result:** `int`.
+
+**Call shape [`deflate`](../archive.lm2#L12803):**
+
+```lm2
+archive\zlib\deflate(input_strm input_flush)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Initializes the internal stream state for compression.  The fields
 zalloc, zfree and opaque must be initialized before by the caller.  If
@@ -677,13 +723,7 @@ with the version assumed by the caller (ZLIB_VERSION).  msg is set to null
 if there is no error message.  deflateInit does not perform any compression:
 this will be done by deflate().
 
-**Native result:** `int`.
-
-**Call shape [`deflate`](../archive.lm2#L12803):**
-
-```lm2
-archive\zlib\deflate(input_strm input_flush)
-```
+</details>
 
 **C implementation:** [deflate.c:1000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1000)
 
@@ -694,6 +734,8 @@ Source: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_2f397ebbe75c4840"></a>
 ## `deflateBound`
+
+Fine tune deflate's internal compression parameters. This should only be used by someone who understands the algorithm used by zlib's deflate for searching for the best matching string, and even then only by the most fanatic optimizer trying to squeeze out the last compressed bit for their specific input data. Read the deflate.c source code for the meaning of the max_lazy, good_length, nice_length, and max_chain parameters.
 
 ### Arguments
 
@@ -708,11 +750,6 @@ Source: [zlib.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN uLong ZEXPORT deflateBound ( z_streamp strm , uLong sourceLen )
 ```
 
-Fine tune deflate's internal compression parameters. This should only be used by someone who understands the algorithm used by zlib's deflate for searching for the best matching string, and even then only by the most fanatic optimizer trying to squeeze out the last compressed bit for their specific input data. Read the deflate.c source code for the meaning of the max_lazy, good_length, nice_length, and max_chain parameters.
-
-deflateTune() can be called after deflateInit() or deflateInit2(), and
-returns Z_OK on success, or Z_STREAM_ERROR for an invalid deflate stream.
-
 **Native result:** `uLong`.
 
 **Call shape [`deflateBound`](../archive.lm2#L13081):**
@@ -720,6 +757,14 @@ returns Z_OK on success, or Z_STREAM_ERROR for an invalid deflate stream.
 ```lm2
 archive\zlib\deflateBound(input_strm input_sourceLen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deflateTune() can be called after deflateInit() or deflateInit2(), and
+returns Z_OK on success, or Z_STREAM_ERROR for an invalid deflate stream.
+
+</details>
 
 **C implementation:** [deflate.c:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-948)
 
@@ -730,6 +775,8 @@ Source: [zlib.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_e2879a1aa3425556"></a>
 ## `deflateBound_z`
+
+========================================================================= For the default windowBits of 15 and memLevel of 8, this function returns a close to exact, as well as small, upper bound on the compressed size. This is an expansion of ~0.03%, plus a small constant.
 
 ### Arguments
 
@@ -744,7 +791,16 @@ Source: [zlib.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN z_size_t ZEXPORT deflateBound_z ( z_streamp strm , z_size_t sourceLen )
 ```
 
-========================================================================= For the default windowBits of 15 and memLevel of 8, this function returns a close to exact, as well as small, upper bound on the compressed size. This is an expansion of ~0.03%, plus a small constant.
+**Native result:** `z_size_t`.
+
+**Call shape [`deflateBound_z`](../archive.lm2#L13096):**
+
+```lm2
+archive\zlib\deflateBound_z(input_strm input_sourceLen)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 For any setting other than those defaults for windowBits and memLevel, one
 of two worst case bounds is returned. This is at most an expansion of ~4% or
@@ -765,13 +821,7 @@ which this can occur is 255 (memLevel == 2).
 
 Shifts are used to approximate divisions, for speed.
 
-**Native result:** `z_size_t`.
-
-**Call shape [`deflateBound_z`](../archive.lm2#L13096):**
-
-```lm2
-archive\zlib\deflateBound_z(input_strm input_sourceLen)
-```
+</details>
 
 **C implementation:** [deflate.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-875)
 
@@ -782,6 +832,8 @@ Source: [deflate.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_e82eb228d2f5d3e6"></a>
 ## `deflateCopy`
+
+Returns the sliding dictionary being maintained by deflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If deflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
 
 ### Arguments
 
@@ -796,7 +848,16 @@ Source: [deflate.c:851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN int ZEXPORT deflateCopy ( z_streamp dest , z_streamp source )
 ```
 
-Returns the sliding dictionary being maintained by deflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If deflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
+**Native result:** `int`.
+
+**Call shape [`deflateCopy`](../archive.lm2#L13353):**
+
+```lm2
+archive\zlib\deflateCopy(input_dest input_source)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 deflateGetDictionary() may return a length less than the window size, even
 when more than the window size in input has been provided. It may return up
@@ -813,13 +874,7 @@ Copy the source state to the destination state.
 To simplify the source, this is not supported for 16-bit MSDOS (which
 doesn't have enough memory anyway to duplicate compression states).
 
-**Native result:** `int`.
-
-**Call shape [`deflateCopy`](../archive.lm2#L13353):**
-
-```lm2
-archive\zlib\deflateCopy(input_dest input_source)
-```
+</details>
 
 **C implementation:** [deflate.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1336)
 
@@ -830,6 +885,8 @@ Source: [deflate.c:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_1ffcad38347ab4e5"></a>
 ## `deflateEnd`
+
+deflate compresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
 
 ### Arguments
 
@@ -843,7 +900,16 @@ Source: [deflate.c:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ZEXTERN int ZEXPORT deflateEnd ( z_streamp strm )
 ```
 
-deflate compresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
+**Native result:** `int`.
+
+**Call shape [`deflateEnd`](../archive.lm2#L13373):**
+
+```lm2
+archive\zlib\deflateEnd(input_strm)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The detailed semantics are as follows.  deflate performs one or both of the
 following actions:
@@ -949,13 +1015,7 @@ avail_in or avail_out was zero).  Note that Z_BUF_ERROR is not fatal, and
 deflate() can be called again with more input and more output space to
 continue compressing.
 
-**Native result:** `int`.
-
-**Call shape [`deflateEnd`](../archive.lm2#L13373):**
-
-```lm2
-archive\zlib\deflateEnd(input_strm)
-```
+</details>
 
 **C implementation:** [deflate.c:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-1312)
 
@@ -966,6 +1026,8 @@ Source: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_d8ae9843d9ba0e0a"></a>
 ## `deflateGetDictionary`
+
+Initializes the compression dictionary from the given byte sequence without producing any compressed output.
 
 ### Arguments
 
@@ -980,6 +1042,17 @@ Source: [zlib.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 ZEXTERN int ZEXPORT deflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
 ```
+
+**Native result:** `int`.
+
+**Call shape [`deflateGetDictionary`](../archive.lm2#L12998):**
+
+```lm2
+archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Initializes the compression dictionary from the given byte sequence without producing any compressed output. When using the zlib format, this function must be called immediately after deflateInit, deflateInit2 or deflateReset, and before any call of deflate. When doing raw deflate, this function must be called either before any call of deflate, or immediately after the completion of a deflate block, i.e. after all input has been consumed and all output has been delivered when using any of the flush options Z_BLOCK, Z_PARTIAL_FLUSH, Z_SYNC_FLUSH, or Z_FULL_FLUSH. The compressor and decompressor must use exactly the same dictionary (see inflateSetDictionary).
 
@@ -1011,13 +1084,7 @@ inconsistent (for example if deflate has already been called for this stream
 or if not at a block boundary for raw deflate).  deflateSetDictionary does
 not perform any compression: this will be done by deflate().
 
-**Native result:** `int`.
-
-**Call shape [`deflateGetDictionary`](../archive.lm2#L12998):**
-
-```lm2
-archive\zlib\deflateGetDictionary(input_strm input_dictionary input_dictLength)
-```
+</details>
 
 **C implementation:** [deflate.c:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-625)
 
@@ -1066,6 +1133,8 @@ Source: [zlib.h:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_db085480176c5ee7"></a>
 ## `deflateInit_`
 
+deflateInit and inflateInit are macros to allow checking the zlib version and the compiler's view of z_stream:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1080,8 +1149,6 @@ Source: [zlib.h:1917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN int ZEXPORT deflateInit_ ( z_streamp strm , int level , const char * version , int stream_size )
 ```
-
-deflateInit and inflateInit are macros to allow checking the zlib version and the compiler's view of z_stream:
 
 **Native result:** `int`.
 
@@ -1101,6 +1168,8 @@ Source: [zlib.h:1910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_dac5e153fedd9bb1"></a>
 ## `deflateParams`
 
+This function is equivalent to deflateEnd followed by deflateInit, but does not free and reallocate the internal compression state. The stream will leave the compression level and any other attributes that may have been set unchanged. total_in, total_out, adler, and msg are initialized.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1115,11 +1184,6 @@ Source: [zlib.h:1910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT deflateParams ( z_streamp strm , int level , int strategy )
 ```
 
-This function is equivalent to deflateEnd followed by deflateInit, but does not free and reallocate the internal compression state. The stream will leave the compression level and any other attributes that may have been set unchanged. total_in, total_out, adler, and msg are initialized.
-
-deflateReset returns Z_OK if success, or Z_STREAM_ERROR if the source
-stream state was inconsistent (such as zalloc or state being Z_NULL).
-
 **Native result:** `int`.
 
 **Call shape [`deflateParams`](../archive.lm2#L12914):**
@@ -1127,6 +1191,14 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 ```lm2
 archive\zlib\deflateParams(input_strm input_level input_strategy)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deflateReset returns Z_OK if success, or Z_STREAM_ERROR if the source
+stream state was inconsistent (such as zalloc or state being Z_NULL).
+
+</details>
 
 **C implementation:** [deflate.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-793)
 
@@ -1137,6 +1209,8 @@ Source: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_c9b9bfdb872fe6a4"></a>
 ## `deflatePending`
+
+deflateBound() returns an upper bound on the compressed size after deflation of sourceLen bytes. It must be called after deflateInit() or deflateInit2(), and after deflateSetHeader() or deflateSetDictionary(), if used. This would be used to allocate an output buffer for deflation in a single pass, and so would be called before deflate().
 
 ### Arguments
 
@@ -1152,11 +1226,6 @@ Source: [zlib.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT deflatePending ( z_streamp strm , unsigned * pending , int * bits )
 ```
 
-deflateBound() returns an upper bound on the compressed size after deflation of sourceLen bytes. It must be called after deflateInit() or deflateInit2(), and after deflateSetHeader() or deflateSetDictionary(), if used. This would be used to allocate an output buffer for deflation in a single pass, and so would be called before deflate(). If that first deflate() call is provided the sourceLen input bytes, an output buffer allocated to the size returned by deflateBound(), and the flush value Z_FINISH, then deflate() is guaranteed to return Z_STREAM_END. Note that it is possible for the compressed size to be larger than the value returned by deflateBound() if flush options other than Z_FINISH or Z_NO_FLUSH are used.
-
-deflateBound_z() is the same, but takes and returns a size_t length.  Note
-that a long is 32 bits on Windows.
-
 **Native result:** `int`.
 
 **Call shape [`deflatePending`](../archive.lm2#L13065):**
@@ -1164,6 +1233,18 @@ that a long is 32 bits on Windows.
 ```lm2
 archive\zlib\deflatePending(input_strm input_pending input_bits)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deflateBound() returns an upper bound on the compressed size after deflation of sourceLen bytes. It must be called after deflateInit() or deflateInit2(), and after deflateSetHeader() or deflateSetDictionary(), if used. This would be used to allocate an output buffer for deflation in a single pass, and so would be called before deflate().
+
+If that first deflate() call is provided the sourceLen input bytes, an output buffer allocated to the size returned by deflateBound(), and the flush value Z_FINISH, then deflate() is guaranteed to return Z_STREAM_END. Note that it is possible for the compressed size to be larger than the value returned by deflateBound() if flush options other than Z_FINISH or Z_NO_FLUSH are used.
+
+deflateBound_z() is the same, but takes and returns a size_t length.  Note
+that a long is 32 bits on Windows.
+
+</details>
 
 **C implementation:** [deflate.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-736)
 
@@ -1174,6 +1255,8 @@ Source: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_5b4cc48e2fc4e58c"></a>
 ## `deflatePrime`
+
+deflateUsed() returns in *bits the most recent number of deflate bits used in the last byte when flushing to a byte boundary. The result is in 1..8, or 0 if there has not yet been a flush. This helps determine the location of the last bit of a deflate stream.
 
 ### Arguments
 
@@ -1189,11 +1272,6 @@ Source: [zlib.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT deflatePrime ( z_streamp strm , int bits , int value )
 ```
 
-deflateUsed() returns in *bits the most recent number of deflate bits used in the last byte when flushing to a byte boundary. The result is in 1..8, or 0 if there has not yet been a flush. This helps determine the location of the last bit of a deflate stream.
-
-deflateUsed returns Z_OK if success, or Z_STREAM_ERROR if the source
-stream state was inconsistent.
-
 **Native result:** `int`.
 
 **Call shape [`deflatePrime`](../archive.lm2#L12888):**
@@ -1201,6 +1279,14 @@ stream state was inconsistent.
 ```lm2
 archive\zlib\deflatePrime(input_strm input_bits input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deflateUsed returns Z_OK if success, or Z_STREAM_ERROR if the source
+stream state was inconsistent.
+
+</details>
 
 **C implementation:** [deflate.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-759)
 
@@ -1211,6 +1297,8 @@ Source: [zlib.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_0199d8daa46d846b"></a>
 ## `deflateReset`
+
+Sets the destination stream as a complete copy of the source stream.
 
 ### Arguments
 
@@ -1223,22 +1311,6 @@ Source: [zlib.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 ZEXTERN int ZEXPORT deflateReset ( z_streamp strm )
 ```
-
-Sets the destination stream as a complete copy of the source stream.
-
-This function can be useful when several compression strategies will be
-tried, for example when there are several ways of pre-processing the input
-data with a filter.  The streams that will be discarded should then be freed
-by calling deflateEnd.  Note that deflateCopy duplicates the internal
-compression state which can be quite large, so this strategy is slow and can
-consume lots of memory.
-
-deflateCopy returns Z_OK if success, Z_MEM_ERROR if there was not
-enough memory, Z_STREAM_ERROR if the source stream state was inconsistent
-(such as zalloc being Z_NULL).  msg is left unchanged in both source and
-destination.  If deflateCopy fails and dest is not Z_NULL, then dest->state
-is set to Z_NULL with dest otherwise unchanged, so that deflateEnd(dest) can
-be called safely, though dest is not a usable stream.
 
 **Native result:** `int`.
 
@@ -1259,6 +1331,25 @@ int: matches observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function can be useful when several compression strategies will be
+tried, for example when there are several ways of pre-processing the input
+data with a filter.  The streams that will be discarded should then be freed
+by calling deflateEnd.  Note that deflateCopy duplicates the internal
+compression state which can be quite large, so this strategy is slow and can
+consume lots of memory.
+
+deflateCopy returns Z_OK if success, Z_MEM_ERROR if there was not
+enough memory, Z_STREAM_ERROR if the source stream state was inconsistent
+(such as zalloc being Z_NULL).  msg is left unchanged in both source and
+destination.  If deflateCopy fails and dest is not Z_NULL, then dest->state
+is set to Z_NULL with dest otherwise unchanged, so that deflateEnd(dest) can
+be called safely, though dest is not a usable stream.
+
+</details>
 
 **C implementation:** [deflate.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-718)
 
@@ -1300,6 +1391,8 @@ Source: [zlib.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_0c48af9d462f9377"></a>
 ## `deflateSetDictionary`
 
+ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, int level, int method, int windowBits, int memLevel, int strategy);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1314,7 +1407,28 @@ Source: [zlib.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT deflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
 ```
 
-ZEXTERN int ZEXPORT deflateInit2(z_streamp strm, int level, int method, int windowBits, int memLevel, int strategy);
+**Native result:** `int`.
+
+**Call shape [`deflateSetDictionary`](../archive.lm2#L13024):**
+
+```lm2
+archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
+```
+
+<a id="worked-capi_0c48af9d462f9377"></a>
+**LMX example · `deflateSetDictionary`**
+
+Compare the result of `deflateSetDictionary` with a reference value `expected` of the same type.
+
+```lm2
+int: observed archive\zlib\deflateSetDictionary(strm dictionary dictLength)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This is another version of deflateInit with more compression options.  The
 fields zalloc, zfree and opaque must be initialized before by the caller.
@@ -1358,21 +1472,24 @@ slow and reduces compression ratio; memLevel=9 uses maximum memory for
 optimal speed.  The default value is 8.  See zconf.h for total memory usage
 as a function of windowBits and memLevel.
 
-The strategy parameter is used to tune the compression algorithm.  Use the
+The strategy parameter is used to tune the compression algorithm. Use the
 value Z_DEFAULT_STRATEGY for normal data, Z_FILTERED for data produced by a
 filter (or predictor), Z_RLE to limit match distances to one (run-length
 encoding), or Z_HUFFMAN_ONLY to force Huffman encoding only (no string
-matching).  Filtered data consists mostly of small values with a somewhat
-random distribution, as produced by the PNG filters.  In this case, the
-compression algorithm is tuned to compress them better.  The effect of
+matching). Filtered data consists mostly of small values with a somewhat
+random distribution, as produced by the PNG filters.
+
+In this case, the
+compression algorithm is tuned to compress them better. The effect of
 Z_FILTERED is to force more Huffman coding and less string matching than the
-default; it is intermediate between Z_DEFAULT_STRATEGY and Z_HUFFMAN_ONLY.
-Z_RLE is almost as fast as Z_HUFFMAN_ONLY, but should give better
-compression for PNG image data than Huffman only.  The degree of string
+default; it is intermediate between Z_DEFAULT_STRATEGY and Z_HUFFMAN_ONLY. Z_RLE is almost as fast as Z_HUFFMAN_ONLY, but should give better
+compression for PNG image data than Huffman only.
+
+The degree of string
 matching from most to none is: Z_DEFAULT_STRATEGY, Z_FILTERED, Z_RLE, then
 Z_HUFFMAN_ONLY. The strategy parameter affects the compression ratio but
 never the correctness of the compressed output, even if it is not set
-optimally for the given data.  Z_FIXED uses the default string matching, but
+optimally for the given data. Z_FIXED uses the default string matching, but
 prevents the use of dynamic Huffman codes, allowing for a simpler decoder
 for special applications.
 
@@ -1383,25 +1500,7 @@ incompatible with the version assumed by the caller (ZLIB_VERSION).  msg is
 set to null if there is no error message.  deflateInit2 does not perform any
 compression: this will be done by deflate().
 
-**Native result:** `int`.
-
-**Call shape [`deflateSetDictionary`](../archive.lm2#L13024):**
-
-```lm2
-archive\zlib\deflateSetDictionary(input_strm input_dictionary input_dictLength)
-```
-
-<a id="worked-capi_0c48af9d462f9377"></a>
-**LMX example · `deflateSetDictionary`**
-
-Compare the result of `deflateSetDictionary` with a reference value `expected` of the same type.
-
-```lm2
-int: observed archive\zlib\deflateSetDictionary(strm dictionary dictLength)
-int: matches observed = expected
-```
-
-The call runs once. On a mismatch both the actual and expected values remain available.
+</details>
 
 **C implementation:** [deflate.c:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-558)
 
@@ -1412,6 +1511,8 @@ Source: [zlib.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_b5680217daa75adf"></a>
 ## `deflateSetHeader`
+
+deflatePrime() inserts bits in the deflate output stream. The intent is that this function is used to start off the deflate output with the bits leftover from a previous deflate stream when appending to it. As such, this function can only be used for raw deflate, and must be used before the first deflate() call after a deflateInit2() or deflateReset(). bits must be less than or equal to 16, and that many of the least significant bits of value will be inserted in the output.
 
 ### Arguments
 
@@ -1426,12 +1527,6 @@ Source: [zlib.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT deflateSetHeader ( z_streamp strm , gz_headerp head )
 ```
 
-deflatePrime() inserts bits in the deflate output stream. The intent is that this function is used to start off the deflate output with the bits leftover from a previous deflate stream when appending to it. As such, this function can only be used for raw deflate, and must be used before the first deflate() call after a deflateInit2() or deflateReset(). bits must be less than or equal to 16, and that many of the least significant bits of value will be inserted in the output.
-
-deflatePrime returns Z_OK if success, Z_BUF_ERROR if there was not enough
-room in the internal buffer to insert the bits, or Z_STREAM_ERROR if the
-source stream state was inconsistent.
-
 **Native result:** `int`.
 
 **Call shape [`deflateSetHeader`](../archive.lm2#L12743):**
@@ -1439,6 +1534,15 @@ source stream state was inconsistent.
 ```lm2
 archive\zlib\deflateSetHeader(input_strm input_head)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deflatePrime returns Z_OK if success, Z_BUF_ERROR if there was not enough
+room in the internal buffer to insert the bits, or Z_STREAM_ERROR if the
+source stream state was inconsistent.
+
+</details>
 
 **C implementation:** [deflate.c:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-728)
 
@@ -1449,6 +1553,8 @@ Source: [zlib.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_6a181ca348b0264d"></a>
 ## `deflateTune`
+
+Dynamically update the compression level and compression strategy. The interpretation of level and strategy is as in deflateInit2(). This can be used to switch between compression and straight copy of the input data, or to switch to a different kind of input data requiring a different strategy.
 
 ### Arguments
 
@@ -1466,7 +1572,20 @@ Source: [zlib.h:821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT deflateTune ( z_streamp strm , int good_length , int max_lazy , int nice_length , int max_chain )
 ```
 
-Dynamically update the compression level and compression strategy. The interpretation of level and strategy is as in deflateInit2(). This can be used to switch between compression and straight copy of the input data, or to switch to a different kind of input data requiring a different strategy. If the compression approach (which is a function of the level) or the strategy is changed, and if there have been any deflate() calls since the state was initialized or reset, then the input available so far is compressed with the old level and strategy using deflate(strm, Z_BLOCK). There are three approaches for the compression levels 0, 1..3, and 4..9 respectively. The new level and strategy will take effect at the next call of deflate().
+**Native result:** `int`.
+
+**Call shape [`deflateTune`](../archive.lm2#L12936):**
+
+```lm2
+archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Dynamically update the compression level and compression strategy. The interpretation of level and strategy is as in deflateInit2(). This can be used to switch between compression and straight copy of the input data, or to switch to a different kind of input data requiring a different strategy.
+
+If the compression approach (which is a function of the level) or the strategy is changed, and if there have been any deflate() calls since the state was initialized or reset, then the input available so far is compressed with the old level and strategy using deflate(strm, Z_BLOCK). There are three approaches for the compression levels 0, 1..3, and 4..9 respectively. The new level and strategy will take effect at the next call of deflate().
 
 If a deflate(strm, Z_BLOCK) is performed by deflateParams(), and it does
 not have enough output space to complete, then the parameter change will not
@@ -1489,13 +1608,7 @@ in the case of a Z_BUF_ERROR, the parameters are not changed.  A return
 value of Z_BUF_ERROR is not fatal, in which case deflateParams() can be
 retried with more output space.
 
-**Native result:** `int`.
-
-**Call shape [`deflateTune`](../archive.lm2#L12936):**
-
-```lm2
-archive\zlib\deflateTune(input_strm input_good_length input_max_lazy input_nice_length input_max_chain)
-```
+</details>
 
 **C implementation:** [deflate.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-838)
 
@@ -1506,6 +1619,8 @@ Source: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_892497a51e2ef979"></a>
 ## `deflateUsed`
+
+deflatePending() returns the number of bytes and bits of output that have been generated, but not yet provided in the available output. The bytes not provided would be due to the available output space having been consumed. The number of bits of output not provided are between 0 and 7, where they await more bits to join them in order to fill out a full byte. If pending or bits are Z_NULL, then those values are not set.
 
 ### Arguments
 
@@ -1520,14 +1635,6 @@ Source: [zlib.h:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT deflateUsed ( z_streamp strm , int * bits )
 ```
 
-deflatePending() returns the number of bytes and bits of output that have been generated, but not yet provided in the available output. The bytes not provided would be due to the available output space having been consumed. The number of bits of output not provided are between 0 and 7, where they await more bits to join them in order to fill out a full byte. If pending or bits are Z_NULL, then those values are not set.
-
-deflatePending returns Z_OK if success, or Z_STREAM_ERROR if the source
-stream state was inconsistent.  If an int is 16 bits and memLevel is 9, then
-it is possible for the number of pending bytes to not fit in an unsigned. In
-that case Z_BUF_ERROR is returned and *pending is set to the maximum value
-of an unsigned.
-
 **Native result:** `int`.
 
 **Call shape [`deflateUsed`](../archive.lm2#L13048):**
@@ -1535,6 +1642,17 @@ of an unsigned.
 ```lm2
 archive\zlib\deflateUsed(input_strm input_bits)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deflatePending returns Z_OK if success, or Z_STREAM_ERROR if the source
+stream state was inconsistent.  If an int is 16 bits and memLevel is 9, then
+it is possible for the number of pending bytes to not fit in an unsigned. In
+that case Z_BUF_ERROR is returned and *pending is set to the maximum value
+of an unsigned.
+
+</details>
 
 **C implementation:** [deflate.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fdeflate.c&lang=en#line-751)
 
@@ -1546,6 +1664,8 @@ Source: [zlib.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_556216ec025c953e"></a>
 ## `get_crc_table`
 
+========================================================================= This function can be used by asm versions of crc32(), and to force the generation of the CRC tables in a threaded application.
+
 ### Arguments
 
 No arguments.
@@ -1555,8 +1675,6 @@ No arguments.
 ```c
 ZEXTERN const z_crc_t FAR * ZEXPORT get_crc_table ( void )
 ```
-
-========================================================================= This function can be used by asm versions of crc32(), and to force the generation of the CRC tables in a threaded application.
 
 **Native result:** `const z_crc_t FAR *`.
 
@@ -1576,6 +1694,8 @@ Source: [crc32.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_a1e00c410ab43255"></a>
 ## `gzbuffer`
 
+Associate a gzFile with the file descriptor fd. File descriptors are obtained from calls like open, dup, creat, pipe or fileno (if the file has been previously opened with fopen). The mode parameter is as in gzopen. An 'e' in mode will set fd's flag to close the file on an execve() call. An 'N' in mode will set fd's non-blocking flag.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1589,7 +1709,16 @@ Source: [crc32.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT gzbuffer ( gzFile file , unsigned size )
 ```
 
-Associate a gzFile with the file descriptor fd. File descriptors are obtained from calls like open, dup, creat, pipe or fileno (if the file has been previously opened with fopen). The mode parameter is as in gzopen. An 'e' in mode will set fd's flag to close the file on an execve() call. An 'N' in mode will set fd's non-blocking flag.
+**Native result:** `int`.
+
+**Call shape [`gzbuffer`](../archive.lm2#L12342):**
+
+```lm2
+archive\zlib\gzbuffer(input_file input_size)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The next call of gzclose on the returned gzFile will also close the file
 descriptor fd, just like fclose(fdopen(fd, mode)) closes the file descriptor
@@ -1609,13 +1738,7 @@ will not detect if fd is invalid (unless fd is -1).
 
 -- see zlib.h --
 
-**Native result:** `int`.
-
-**Call shape [`gzbuffer`](../archive.lm2#L12342):**
-
-```lm2
-archive\zlib\gzbuffer(input_file input_size)
-```
+</details>
 
 **C implementation:** [gzlib.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-327)
 
@@ -1627,6 +1750,8 @@ Source: [gzlib.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_1810fb9c7e729028"></a>
 ## `gzclearerr`
 
+Return the error message for the last error which occurred on file. If errnum is not NULL, *errnum is set to zlib error number. If an error occurred in the file system and not in the compression library, *errnum is set to Z_ERRNO and the application may consult errno to get the exact error code. The error is reported by gzerror() as soon as it is detected, which may be before all of the data read prior to the error has been returned.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1637,7 +1762,16 @@ Source: [gzlib.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN void ZEXPORT gzclearerr ( gzFile file )
 ```
 
-Return the error message for the last error which occurred on file. If errnum is not NULL, *errnum is set to zlib error number. If an error occurred in the file system and not in the compression library, *errnum is set to Z_ERRNO and the application may consult errno to get the exact error code. The error is reported by gzerror() as soon as it is detected, which may be before all of the data read prior to the error has been returned.
+**Native result:** `void`.
+
+**Call shape [`gzclearerr`](../archive.lm2#L12171):**
+
+```lm2
+archive\zlib\gzclearerr(input_file)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The application must not modify the returned string.  Future calls to
 this function may invalidate the previously returned string.  If file is
@@ -1649,13 +1783,7 @@ functions above that do not distinguish those cases in their return values.
 
 -- see zlib.h --
 
-**Native result:** `void`.
-
-**Call shape [`gzclearerr`](../archive.lm2#L12171):**
-
-```lm2
-archive\zlib\gzclearerr(input_file)
-```
+</details>
 
 **C implementation:** [gzlib.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-535)
 
@@ -1666,6 +1794,8 @@ Source: [gzlib.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_6d54667e67cd07d8"></a>
 ## `gzclose`
+
+Return true (1) if file is being copied directly while reading, or false (0) if file is a gzip stream being decompressed.
 
 ### Arguments
 
@@ -1679,7 +1809,16 @@ Source: [gzlib.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT gzclose ( gzFile file )
 ```
 
-Return true (1) if file is being copied directly while reading, or false (0) if file is a gzip stream being decompressed.
+**Native result:** `int`.
+
+**Call shape [`gzclose`](../archive.lm2#L12111):**
+
+```lm2
+archive\zlib\gzclose(input_file)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the input file is empty, gzdirect() will return true, since the input
 does not contain a gzip stream.
@@ -1703,13 +1842,7 @@ gzclose() is in a separate file so that it is linked in only if it is used.
 That way the other gzclose functions can be used instead to avoid linking in
 unneeded compression or decompression routines.
 
-**Native result:** `int`.
-
-**Call shape [`gzclose`](../archive.lm2#L12111):**
-
-```lm2
-archive\zlib\gzclose(input_file)
-```
+</details>
 
 **C implementation:** [gzclose.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzclose.c&lang=en#line-11)
 
@@ -1720,6 +1853,8 @@ Source: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_79a3d1a6a6c1cc3e"></a>
 ## `gzclose_r`
+
+Flush all pending output for file, if necessary, close file and deallocate the (de)compression state. Note that once file is closed, you cannot call gzerror with file, since its structures have been deallocated. gzclose must not be called more than once on the same file, just as free must not be called more than once on the same allocation.
 
 ### Arguments
 
@@ -1733,14 +1868,6 @@ Source: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT gzclose_r ( gzFile file )
 ```
 
-Flush all pending output for file, if necessary, close file and deallocate the (de)compression state. Note that once file is closed, you cannot call gzerror with file, since its structures have been deallocated. gzclose must not be called more than once on the same file, just as free must not be called more than once on the same allocation.
-
-gzclose will return Z_STREAM_ERROR if file is not valid, Z_ERRNO on a
-file operation error, Z_MEM_ERROR if out of memory, Z_BUF_ERROR if the
-last read ended in the middle of a gzip stream, or Z_OK on success.
-
--- see zlib.h --
-
 **Native result:** `int`.
 
 **Call shape [`gzclose_r`](../archive.lm2#L12119):**
@@ -1748,6 +1875,17 @@ last read ended in the middle of a gzip stream, or Z_OK on success.
 ```lm2
 archive\zlib\gzclose_r(input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+gzclose will return Z_STREAM_ERROR if file is not valid, Z_ERRNO on a
+file operation error, Z_MEM_ERROR if out of memory, Z_BUF_ERROR if the
+last read ended in the middle of a gzip stream, or Z_OK on success.
+
+-- see zlib.h --
+
+</details>
 
 **C implementation:** [gzread.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-704)
 
@@ -1758,6 +1896,8 @@ Source: [gzread.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_031f6828d460df24"></a>
 ## `gzclose_w`
+
+-- see zlib.h --
 
 ### Arguments
 
@@ -1770,8 +1910,6 @@ Source: [gzread.c:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 ZEXTERN int ZEXPORT gzclose_w ( gzFile file )
 ```
-
--- see zlib.h --
 
 **Native result:** `int`.
 
@@ -1791,6 +1929,8 @@ Source: [gzwrite.c:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_0a6af755a632c4c0"></a>
 ## `gzdirect`
 
+Return true (1) if the end-of-file indicator for file has been set while reading, false (0) otherwise. Note that the end-of-file indicator is set only if the read tried to go past the end of the input, but came up short. Therefore, just like feof(), gzeof() may return false even if there is no more data to read, in the event that the last read request was for the exact number of bytes remaining in the input file. This will happen if the input file size is an exact multiple of the buffer size.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1803,14 +1943,6 @@ Source: [gzwrite.c:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN int ZEXPORT gzdirect ( gzFile file )
 ```
 
-Return true (1) if the end-of-file indicator for file has been set while reading, false (0) otherwise. Note that the end-of-file indicator is set only if the read tried to go past the end of the input, but came up short. Therefore, just like feof(), gzeof() may return false even if there is no more data to read, in the event that the last read request was for the exact number of bytes remaining in the input file. This will happen if the input file size is an exact multiple of the buffer size.
-
-If gzeof() returns true, then the read functions will return no more data,
-unless the end-of-file indicator is reset by gzclearerr() and the input file
-has grown since the previous end of file was detected.
-
--- see zlib.h --
-
 **Native result:** `int`.
 
 **Call shape [`gzdirect`](../archive.lm2#L12134):**
@@ -1818,6 +1950,17 @@ has grown since the previous end of file was detected.
 ```lm2
 archive\zlib\gzdirect(input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If gzeof() returns true, then the read functions will return no more data,
+unless the end-of-file indicator is reset by gzclearerr() and the input file
+has grown since the previous end of file was detected.
+
+-- see zlib.h --
+
+</details>
 
 **C implementation:** [gzread.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-684)
 
@@ -1828,6 +1971,8 @@ Source: [gzread.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_9a76d5faa4712f98"></a>
 ## `gzdopen`
+
+ZEXTERN gzFile ZEXPORT gzopen(const char *path, const char *mode);
 
 ### Arguments
 
@@ -1842,17 +1987,30 @@ Source: [gzread.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ZEXTERN gzFile ZEXPORT gzdopen ( int fd , const char * mode )
 ```
 
-ZEXTERN gzFile ZEXPORT gzopen(const char *path, const char *mode);
+**Native result:** `gzFile`.
+
+**Call shape [`gzdopen`](../archive.lm2#L12419):**
+
+```lm2
+archive\zlib\gzdopen(input_fd input_mode)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Open the gzip (.gz) file at path for reading and decompressing, or
-compressing and writing.  The mode parameter is as in fopen ("rb" or "wb")
+compressing and writing.
+
+The mode parameter is as in fopen ("rb" or "wb")
 but can also include a compression level ("wb9") or a strategy: 'f' for
 filtered data as in "wb6f", 'h' for Huffman-only compression as in "wb1h",
 'R' for run-length encoding as in "wb1R", or 'F' for fixed code compression
 as in "wb9F".  (See the description of deflateInit2 for more information
 about the strategy parameter.)  'T' will request transparent writing or
 appending with no compression and not using the gzip format. 'T' cannot be
-used to force transparent reading. Transparent reading is automatically
+used to force transparent reading.
+
+Transparent reading is automatically
 performed if there is no gzip header at the start. Transparent reading can
 be disabled with the 'G' option, which will instead return an error if there
 is no gzip header. 'N' will open the file in non-blocking mode.
@@ -1882,7 +2040,9 @@ specified (an 'r', 'w', or 'a' was not provided, or '+' was provided).
 errno can be checked to determine if the reason gzopen failed was that the
 file could not be opened. Note that if 'N' is in mode for non-blocking, the
 open() itself can fail in order to not block. In that case gzopen() will
-return NULL and errno will be EAGAIN or EWOULDBLOCK. The call to gzopen()
+return NULL and errno will be EAGAIN or EWOULDBLOCK.
+
+The call to gzopen()
 can then be re-tried. If the application would like to block on opening the
 file, then it can use open() without O_NONBLOCK, and then gzdopen() with the
 resulting file descriptor and 'N' in the mode, which will set it to non-
@@ -1890,13 +2050,7 @@ blocking.
 
 -- see zlib.h --
 
-**Native result:** `gzFile`.
-
-**Call shape [`gzdopen`](../archive.lm2#L12419):**
-
-```lm2
-archive\zlib\gzdopen(input_fd input_mode)
-```
+</details>
 
 **C implementation:** [gzlib.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-303)
 
@@ -1907,6 +2061,8 @@ Source: [gzlib.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_170b26f56b8111e3"></a>
 ## `gzeof`
+
+ZEXTERN z_off_t ZEXPORT gzoffset(gzFile file);
 
 ### Arguments
 
@@ -1920,7 +2076,16 @@ Source: [gzlib.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT gzeof ( gzFile file )
 ```
 
-ZEXTERN z_off_t ZEXPORT gzoffset(gzFile file);
+**Native result:** `int`.
+
+**Call shape [`gzeof`](../archive.lm2#L12140):**
+
+```lm2
+archive\zlib\gzeof(input_file)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Return the current compressed (actual) read or write offset of file.  This
 offset includes the count of bytes that precede the gzip stream, for example
@@ -1930,13 +2095,7 @@ be used for a progress indicator.  On error, gzoffset() returns -1.
 
 -- see zlib.h --
 
-**Native result:** `int`.
-
-**Call shape [`gzeof`](../archive.lm2#L12140):**
-
-```lm2
-archive\zlib\gzeof(input_file)
-```
+</details>
 
 **C implementation:** [gzlib.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-502)
 
@@ -1947,6 +2106,8 @@ Source: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_2e5cfd16b44b5c42"></a>
 ## `gzerror`
+
+Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w() is only for use when writing or appending. The advantage to using these instead of gzclose() is that they avoid linking in zlib compression or decompression code that is not used when only reading or only writing respectively. If gzclose() is used, then both compression and decompression code will be included the application when linking to a static zlib library.
 
 ### Arguments
 
@@ -1961,10 +2122,6 @@ Source: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN const char * ZEXPORT gzerror ( gzFile file , int * errnum )
 ```
 
-Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w() is only for use when writing or appending. The advantage to using these instead of gzclose() is that they avoid linking in zlib compression or decompression code that is not used when only reading or only writing respectively. If gzclose() is used, then both compression and decompression code will be included the application when linking to a static zlib library.
-
--- see zlib.h --
-
 **Native result:** `const char *`.
 
 **Call shape [`gzerror`](../archive.lm2#L12326):**
@@ -1972,6 +2129,13 @@ Same as gzclose(), but gzclose_r() is only for use when reading, and gzclose_w()
 ```lm2
 archive\zlib\gzerror(input_file input_errnum)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+-- see zlib.h --
+
+</details>
 
 **C implementation:** [gzlib.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-517)
 
@@ -1982,6 +2146,8 @@ Source: [gzlib.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_39c9b673b8c6afb6"></a>
 ## `gzflush`
+
+Push c back onto the stream for file to be read as the first character on the next read. At least one character of push-back is always allowed. gzungetc() returns the character pushed, or -1 on failure. gzungetc() will fail if c is -1, and may fail if a character has been pushed but not read yet. If gzungetc is used immediately after gzopen or gzdopen, at least the output buffer size of pushed characters is allowed. (See gzbuffer above.) The pushed character will be discarded if the stream is repositioned with gzseek() or gzrewind().
 
 ### Arguments
 
@@ -1996,7 +2162,16 @@ Source: [gzlib.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT gzflush ( gzFile file , int flush )
 ```
 
-Push c back onto the stream for file to be read as the first character on the next read. At least one character of push-back is always allowed. gzungetc() returns the character pushed, or -1 on failure. gzungetc() will fail if c is -1, and may fail if a character has been pushed but not read yet. If gzungetc is used immediately after gzopen or gzdopen, at least the output buffer size of pushed characters is allowed. (See gzbuffer above.) The pushed character will be discarded if the stream is repositioned with gzseek() or gzrewind().
+**Native result:** `int`.
+
+**Call shape [`gzflush`](../archive.lm2#L12277):**
+
+```lm2
+archive\zlib\gzflush(input_file input_flush)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 gzungetc(-1, file) will force any pending seek to execute. Then gztell()
 will report the position, even if the requested seek reached end of file.
@@ -2005,13 +2180,7 @@ file without having to read it into a buffer.
 
 -- see zlib.h --
 
-**Native result:** `int`.
-
-**Call shape [`gzflush`](../archive.lm2#L12277):**
-
-```lm2
-archive\zlib\gzflush(input_file input_flush)
-```
+</details>
 
 **C implementation:** [gzwrite.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-638)
 
@@ -2022,6 +2191,8 @@ Source: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_9098d5c5caac5b42"></a>
 ## `gzfread`
+
+Read and decompress up to len uncompressed bytes from file into buf. If the input file is not in gzip format, gzread copies the given number of bytes into the buffer directly from the file.
 
 ### Arguments
 
@@ -2038,7 +2209,16 @@ Source: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN z_size_t ZEXPORT gzfread ( voidp buf , z_size_t size , z_size_t nitems , gzFile file )
 ```
 
-Read and decompress up to len uncompressed bytes from file into buf. If the input file is not in gzip format, gzread copies the given number of bytes into the buffer directly from the file.
+**Native result:** `z_size_t`.
+
+**Call shape [`gzfread`](../archive.lm2#L12694):**
+
+```lm2
+archive\zlib\gzfread(input_buf input_size input_nitems input_file)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 After reaching the end of a gzip stream in the input, gzread will continue
 to read, looking for another gzip stream.  Any number of gzip streams may be
@@ -2046,16 +2226,19 @@ concatenated in the input file, and will all be decompressed by gzread().
 If something other than a gzip stream is encountered after a gzip stream,
 that remaining trailing garbage is ignored (and no error is returned).
 
-gzread can be used to read a gzip file that is being concurrently written.
-Upon reaching the end of the input, gzread will return with the available
-data.  If the error code returned by gzerror is Z_OK or Z_BUF_ERROR, then
+gzread can be used to read a gzip file that is being concurrently written. Upon reaching the end of the input, gzread will return with the available
+data. If the error code returned by gzerror is Z_OK or Z_BUF_ERROR, then
 gzclearerr can be used to clear the end of file indicator in order to permit
-gzread to be tried again.  Z_OK indicates that a gzip stream was completed
-on the last gzread.  Z_BUF_ERROR indicates that the input file ended in the
-middle of a gzip stream.  Note that gzread does not return -1 in the event
-of an incomplete gzip stream.  This error is deferred until gzclose(), which
+gzread to be tried again.
+
+Z_OK indicates that a gzip stream was completed
+on the last gzread. Z_BUF_ERROR indicates that the input file ended in the
+middle of a gzip stream. Note that gzread does not return -1 in the event
+of an incomplete gzip stream.
+
+This error is deferred until gzclose(), which
 will return Z_BUF_ERROR if the last gzread ended in the middle of a gzip
-stream.  Alternatively, gzerror can be used before gzclose to detect this
+stream. Alternatively, gzerror can be used before gzclose to detect this
 case.
 
 gzread can be used to read a gzip file on a non-blocking device. If the
@@ -2071,13 +2254,7 @@ returned until exhausted, after which the next call will signal the error.
 
 -- see zlib.h --
 
-**Native result:** `z_size_t`.
-
-**Call shape [`gzfread`](../archive.lm2#L12694):**
-
-```lm2
-archive\zlib\gzfread(input_buf input_size input_nitems input_file)
-```
+</details>
 
 **C implementation:** [gzread.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-474)
 
@@ -2088,6 +2265,8 @@ Source: [gzread.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_a868d4771011d947"></a>
 ## `gzfwrite`
+
+Compress and write the len uncompressed bytes at buf to file. gzwrite returns the number of uncompressed bytes written, or 0 in case of error or if len is 0. If the write destination is non-blocking, then gzwrite() may return a number of bytes written that is not 0 and less than len.
 
 ### Arguments
 
@@ -2104,12 +2283,6 @@ Source: [gzread.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ZEXTERN z_size_t ZEXPORT gzfwrite ( voidpc buf , z_size_t size , z_size_t nitems , gzFile file )
 ```
 
-Compress and write the len uncompressed bytes at buf to file. gzwrite returns the number of uncompressed bytes written, or 0 in case of error or if len is 0. If the write destination is non-blocking, then gzwrite() may return a number of bytes written that is not 0 and less than len.
-
-If len does not fit in an int, then 0 is returned and nothing is written.
-
--- see zlib.h --
-
 **Native result:** `z_size_t`.
 
 **Call shape [`gzfwrite`](../archive.lm2#L12713):**
@@ -2117,6 +2290,15 @@ If len does not fit in an int, then 0 is returned and nothing is written.
 ```lm2
 archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If len does not fit in an int, then 0 is returned and nothing is written.
+
+-- see zlib.h --
+
+</details>
 
 **C implementation:** [gzwrite.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-295)
 
@@ -2127,6 +2309,8 @@ Source: [gzwrite.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_be5fc5f0501c8383"></a>
 ## `gzgetc`
+
+Compress and write c, converted to an unsigned char, into file. gzputc returns the value that was written, or -1 in case of error.
 
 ### Arguments
 
@@ -2140,10 +2324,6 @@ Source: [gzwrite.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN int ZEXPORT gzgetc ( gzFile file )
 ```
 
-Compress and write c, converted to an unsigned char, into file. gzputc returns the value that was written, or -1 in case of error.
-
--- see zlib.h --
-
 **Native result:** `int`.
 
 **Call shape [`gzgetc`](../archive.lm2#L12147):**
@@ -2151,6 +2331,13 @@ Compress and write c, converted to an unsigned char, into file. gzputc returns t
 ```lm2
 archive\zlib\gzgetc(input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+-- see zlib.h --
+
+</details>
 
 **C implementation:** [gzread.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-515)
 
@@ -2161,6 +2348,8 @@ Source: [gzread.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_d9c28913cbc51c6e"></a>
 ## `gzgetc_`
+
+backward compatibility
 
 ### Arguments
 
@@ -2173,8 +2362,6 @@ Source: [gzread.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 ZEXTERN int ZEXPORT gzgetc_ ( gzFile file )
 ```
-
-backward compatibility
 
 **Native result:** `int`.
 
@@ -2194,6 +2381,8 @@ Source: [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_286f3946baacb07a"></a>
 ## `gzgets`
 
+Compress and write the given null-terminated string s to file, excluding the terminating null character.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2208,7 +2397,16 @@ Source: [zlib.h:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN char * ZEXPORT gzgets ( gzFile file , char * buf , int len )
 ```
 
-Compress and write the given null-terminated string s to file, excluding the terminating null character.
+**Native result:** `char *`.
+
+**Call shape [`gzgets`](../archive.lm2#L12310):**
+
+```lm2
+archive\zlib\gzgets(input_file input_buf input_len)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 gzputs returns the number of characters written, or -1 in case of error.
 The number of characters written may be less than the length of the string
@@ -2219,13 +2417,7 @@ and nothing is written.
 
 -- see zlib.h --
 
-**Native result:** `char *`.
-
-**Call shape [`gzgets`](../archive.lm2#L12310):**
-
-```lm2
-archive\zlib\gzgets(input_file input_buf input_len)
-```
+</details>
 
 **C implementation:** [gzread.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-618)
 
@@ -2236,6 +2428,8 @@ Source: [gzread.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_823ffe2616e2fc21"></a>
 ## `gzoffset`
+
+-- see zlib.h --
 
 ### Arguments
 
@@ -2248,8 +2442,6 @@ Source: [gzread.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 ZEXTERN z_off_t ZEXPORT gzoffset ( gzFile )
 ```
-
--- see zlib.h --
 
 **Native result:** `z_off_t`.
 
@@ -2284,6 +2476,8 @@ Source: [gzlib.c:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_18ac386cd974b6da"></a>
 ## `gzoffset64`
 
+-- see zlib.h --
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2295,8 +2489,6 @@ Source: [gzlib.c:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN z_off64_t ZEXPORT gzoffset64 ( gzFile )
 ```
-
--- see zlib.h --
 
 **Native result:** `z_off64_t`.
 
@@ -2316,6 +2508,8 @@ Source: [gzlib.c:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_17cd3a7d21342928"></a>
 ## `gzopen`
 
+-- see zlib.h --
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2328,8 +2522,6 @@ Source: [gzlib.c:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN gzFile ZEXPORT gzopen ( const char * , const char * )
 ```
-
--- see zlib.h --
 
 **Native result:** `gzFile`.
 
@@ -2349,6 +2541,8 @@ Source: [gzlib.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_51bf3d064f33db40"></a>
 ## `gzopen64`
 
+provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change the regular functions to 64 bits if _FILE_OFFSET_BITS is 64 (if both are true, the application gets the *64 functions, and the regular functions are changed to 64 bits) -- in case these are set on systems without large file support, _LFS64_LARGEFILE must also be true, except on native Windows, where 64-bit offsets are always available
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2362,10 +2556,6 @@ Source: [gzlib.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN gzFile ZEXPORT gzopen64 ( const char * , const char * )
 ```
 
-provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change the regular functions to 64 bits if _FILE_OFFSET_BITS is 64 (if both are true, the application gets the *64 functions, and the regular functions are changed to 64 bits) -- in case these are set on systems without large file support, _LFS64_LARGEFILE must also be true, except on native Windows, where 64-bit offsets are always available
-
--- see zlib.h --
-
 **Native result:** `gzFile`.
 
 **Call shape [`gzopen64`](../archive.lm2#L12047):**
@@ -2373,6 +2563,13 @@ provide 64-bit offset functions if _LARGEFILE64_SOURCE defined, and/or change th
 ```lm2
 archive\zlib\gzopen64(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+-- see zlib.h --
+
+</details>
 
 **C implementation:** [gzlib.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-298)
 
@@ -2383,6 +2580,8 @@ Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_08c1d54b709ca484"></a>
 ## `gzopen_w`
+
+-- see zlib.h --
 
 ### Arguments
 
@@ -2396,8 +2595,6 @@ Source: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN gzFile ZEXPORT gzopen_w ( const wchar_t * path , const char * mode )
 ```
-
--- see zlib.h --
 
 **Native result:** `gzFile`.
 
@@ -2417,6 +2614,8 @@ Source: [gzlib.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_5b87b4f410281082"></a>
 ## `gzprintf`
 
+Compress and write nitems items of size size from buf to file, duplicating the interface of stdio's fwrite(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2433,7 +2632,12 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 ZEXTERN int ZEXPORTVA gzprintf ( gzFile file , const char * format , ... )
 ```
 
-Compress and write nitems items of size size from buf to file, duplicating the interface of stdio's fwrite(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
+**Native result:** `int`.
+
+**Call form `gzprintf`:** variadic arguments require a finite typed specialization
+
+<details>
+<summary>Details from the library documentation</summary>
 
 gzfwrite() returns the number of full items written of size size, or zero
 if there was an error.  If the multiplication of size and nitems overflows,
@@ -2445,9 +2649,7 @@ a partial item could be written, with no way of knowing how much of it was
 not written, resulting in data loss.  In that case, use size == 1 or
 gzwrite() instead.
 
-**Native result:** `int`.
-
-**Call form `gzprintf`:** variadic arguments require a finite typed specialization
+</details>
 
 **C implementation:** [gzwrite.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-513)
 
@@ -2458,6 +2660,8 @@ Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_3d5b0067bcb615e0"></a>
 ## `gzputc`
+
+Read and decompress bytes from file into buf, until len-1 characters are read, or until a newline character is read and transferred to buf, or an end-of-file condition is encountered. If any characters are read or if len is one, the string is terminated with a null character. If no characters are read due to an end-of-file or len is less than one, then the buffer is left untouched.
 
 ### Arguments
 
@@ -2472,7 +2676,16 @@ Source: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT gzputc ( gzFile file , int c )
 ```
 
-Read and decompress bytes from file into buf, until len-1 characters are read, or until a newline character is read and transferred to buf, or an end-of-file condition is encountered. If any characters are read or if len is one, the string is terminated with a null character. If no characters are read due to an end-of-file or len is less than one, then the buffer is left untouched.
+**Native result:** `int`.
+
+**Call shape [`gzputc`](../archive.lm2#L12262):**
+
+```lm2
+archive\zlib\gzputc(input_file input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 gzgets returns buf which is a null-terminated string, or it returns NULL
 for end-of-file or in case of error. If some data was read before an error,
@@ -2485,13 +2698,7 @@ middle, leaving it up to the application to reassemble them as needed.
 
 -- see zlib.h --
 
-**Native result:** `int`.
-
-**Call shape [`gzputc`](../archive.lm2#L12262):**
-
-```lm2
-archive\zlib\gzputc(input_file input_c)
-```
+</details>
 
 **C implementation:** [gzwrite.c:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-322)
 
@@ -2502,6 +2709,8 @@ Source: [gzwrite.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_35d590cff62f0579"></a>
 ## `gzputs`
+
+Convert, format, compress, and write the arguments (...) to file under control of the string format, as in fprintf. gzprintf returns the number of uncompressed bytes actually written, or a negative zlib error code in case of error. The number of uncompressed bytes written is limited to 8191, or one less than the buffer size given to gzbuffer(). The caller should assure that this limit is not exceeded. If it is exceeded, then gzprintf() will return an error (0) with nothing written.
 
 ### Arguments
 
@@ -2516,7 +2725,16 @@ Source: [gzwrite.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN int ZEXPORT gzputs ( gzFile file , const char * s )
 ```
 
-Convert, format, compress, and write the arguments (...) to file under control of the string format, as in fprintf. gzprintf returns the number of uncompressed bytes actually written, or a negative zlib error code in case of error. The number of uncompressed bytes written is limited to 8191, or one less than the buffer size given to gzbuffer(). The caller should assure that this limit is not exceeded. If it is exceeded, then gzprintf() will return an error (0) with nothing written.
+**Native result:** `int`.
+
+**Call shape [`gzputs`](../archive.lm2#L12231):**
+
+```lm2
+archive\zlib\gzputs(input_file input_s)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 In that last case, there may also be a buffer overflow with unpredictable
 consequences, which is possible only if zlib was compiled with the insecure
@@ -2532,13 +2750,7 @@ the non-blocking write destination. The operation can be retried.
 
 -- see zlib.h --
 
-**Native result:** `int`.
-
-**Call shape [`gzputs`](../archive.lm2#L12231):**
-
-```lm2
-archive\zlib\gzputs(input_file input_s)
-```
+</details>
 
 **C implementation:** [gzwrite.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-365)
 
@@ -2549,6 +2761,8 @@ Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_7dbf06d55aafa756"></a>
 ## `gzread`
+
+Dynamically update the compression level and strategy for file. See the description of deflateInit2 for the meaning of these parameters. Previously provided data is flushed before applying the parameter changes.
 
 ### Arguments
 
@@ -2564,14 +2778,6 @@ Source: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN int ZEXPORT gzread ( gzFile file , voidp buf , unsigned len )
 ```
 
-Dynamically update the compression level and strategy for file. See the description of deflateInit2 for the meaning of these parameters. Previously provided data is flushed before applying the parameter changes.
-
-gzsetparams returns Z_OK if success, Z_STREAM_ERROR if the file was not
-opened for writing, Z_ERRNO if there is an error writing the flushed data,
-or Z_MEM_ERROR if there is a memory allocation error.
-
--- see zlib.h --
-
 **Native result:** `int`.
 
 **Call shape [`gzread`](../archive.lm2#L12358):**
@@ -2579,6 +2785,17 @@ or Z_MEM_ERROR if there is a memory allocation error.
 ```lm2
 archive\zlib\gzread(input_file input_buf input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+gzsetparams returns Z_OK if success, Z_STREAM_ERROR if the file was not
+opened for writing, Z_ERRNO if there is an error writing the flushed data,
+or Z_MEM_ERROR if there is a memory allocation error.
+
+-- see zlib.h --
+
+</details>
 
 **C implementation:** [gzread.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-425)
 
@@ -2589,6 +2806,8 @@ Source: [gzread.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_39d5fe2fcc1c1a22"></a>
 ## `gzrewind`
+
+ZEXTERN z_off_t ZEXPORT gzseek(gzFile file, z_off_t offset, int whence);
 
 ### Arguments
 
@@ -2602,7 +2821,16 @@ Source: [gzread.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ZEXTERN int ZEXPORT gzrewind ( gzFile file )
 ```
 
-ZEXTERN z_off_t ZEXPORT gzseek(gzFile file, z_off_t offset, int whence);
+**Native result:** `int`.
+
+**Call shape [`gzrewind`](../archive.lm2#L12159):**
+
+```lm2
+archive\zlib\gzrewind(input_file)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Set the starting position to offset relative to whence for the next gzread
 or gzwrite on file.  The offset represents a number of bytes in the
@@ -2624,13 +2852,7 @@ position is unchanged.
 
 -- see zlib.h --
 
-**Native result:** `int`.
-
-**Call shape [`gzrewind`](../archive.lm2#L12159):**
-
-```lm2
-archive\zlib\gzrewind(input_file)
-```
+</details>
 
 **C implementation:** [gzlib.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-351)
 
@@ -2641,6 +2863,8 @@ Source: [gzlib.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_87e00f770687a721"></a>
 ## `gzseek`
+
+-- see zlib.h --
 
 ### Arguments
 
@@ -2655,8 +2879,6 @@ Source: [gzlib.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN z_off_t ZEXPORT gzseek ( gzFile , z_off_t , int )
 ```
-
--- see zlib.h --
 
 **Native result:** `z_off_t`.
 
@@ -2676,6 +2898,8 @@ Source: [gzlib.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_0b19132193476a02"></a>
 ## `gzseek64`
 
+-- see zlib.h --
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2689,8 +2913,6 @@ Source: [gzlib.c:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN z_off64_t ZEXPORT gzseek64 ( gzFile , z_off64_t , int )
 ```
-
--- see zlib.h --
 
 **Native result:** `z_off64_t`.
 
@@ -2710,6 +2932,8 @@ Source: [gzlib.c:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_f2ad655befc6e27c"></a>
 ## `gzsetparams`
 
+Set the internal buffer size used by this library's functions for file to size. The default buffer size is 8192 bytes. This function must be called after gzopen() or gzdopen(), and before any other calls that read or write the file. The buffer memory allocation is always deferred to the first read or write. Three times that size in buffer space is allocated. A larger buffer size of, for example, 64K or 128K bytes will noticeably increase the speed of decompression (reading).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2724,7 +2948,16 @@ Source: [gzlib.c:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT gzsetparams ( gzFile file , int level , int strategy )
 ```
 
-Set the internal buffer size used by this library's functions for file to size. The default buffer size is 8192 bytes. This function must be called after gzopen() or gzdopen(), and before any other calls that read or write the file. The buffer memory allocation is always deferred to the first read or write. Three times that size in buffer space is allocated. A larger buffer size of, for example, 64K or 128K bytes will noticeably increase the speed of decompression (reading).
+**Native result:** `int`.
+
+**Call shape [`gzsetparams`](../archive.lm2#L12295):**
+
+```lm2
+archive\zlib\gzsetparams(input_file input_level input_strategy)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The new buffer size also affects the maximum length for gzprintf().
 
@@ -2733,13 +2966,7 @@ too late.
 
 -- see zlib.h --
 
-**Native result:** `int`.
-
-**Call shape [`gzsetparams`](../archive.lm2#L12295):**
-
-```lm2
-archive\zlib\gzsetparams(input_file input_level input_strategy)
-```
+</details>
 
 **C implementation:** [gzwrite.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-665)
 
@@ -2750,6 +2977,8 @@ Source: [gzwrite.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_298564dd244a2d0a"></a>
 ## `gztell`
+
+-- see zlib.h --
 
 ### Arguments
 
@@ -2762,8 +2991,6 @@ Source: [gzwrite.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 ZEXTERN z_off_t ZEXPORT gztell ( gzFile )
 ```
-
--- see zlib.h --
 
 **Native result:** `z_off_t`.
 
@@ -2783,6 +3010,8 @@ Source: [gzlib.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_d7b505a2f7facb20"></a>
 ## `gztell64`
 
+-- see zlib.h --
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2794,8 +3023,6 @@ Source: [gzlib.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN z_off64_t ZEXPORT gztell64 ( gzFile )
 ```
-
--- see zlib.h --
 
 **Native result:** `z_off64_t`.
 
@@ -2815,6 +3042,8 @@ Source: [gzlib.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_4ae43767855c2781"></a>
 ## `gzungetc`
 
+Read and decompress one byte from file. gzgetc returns this byte or -1 in case of end of file or error. If some data was read before an error, then that data is returned until exhausted, after which the next call will return -1 to signal the error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2828,7 +3057,16 @@ Source: [gzlib.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT gzungetc ( int c , gzFile file )
 ```
 
-Read and decompress one byte from file. gzgetc returns this byte or -1 in case of end of file or error. If some data was read before an error, then that data is returned until exhausted, after which the next call will return -1 to signal the error.
+**Native result:** `int`.
+
+**Call shape [`gzungetc`](../archive.lm2#L12434):**
+
+```lm2
+archive\zlib\gzungetc(input_c input_file)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This is implemented as a macro for speed. As such, it does not do all of
 the checking the other functions do. I.e. it does not check to see if file
@@ -2841,13 +3079,7 @@ called again.
 
 -- see zlib.h --
 
-**Native result:** `int`.
-
-**Call shape [`gzungetc`](../archive.lm2#L12434):**
-
-```lm2
-archive\zlib\gzungetc(input_c input_file)
-```
+</details>
 
 **C implementation:** [gzread.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-551)
 
@@ -2858,6 +3090,8 @@ Source: [gzread.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_a065b82e35cc92ed"></a>
 ## `gzvprintf`
+
+-- see zlib.h --
 
 ### Arguments
 
@@ -2872,8 +3106,6 @@ Source: [gzread.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 ZEXTERN int ZEXPORTVA gzvprintf ( gzFile file , const char * format , va_list va )
 ```
-
--- see zlib.h --
 
 **Native result:** `int`.
 
@@ -2893,6 +3125,8 @@ Source: [gzwrite.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_941515acb3004feb"></a>
 ## `gzwrite`
 
+Read and decompress up to nitems items of size size from file into buf, otherwise operating as gzread() does. This duplicates the interface of stdio's fread(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2907,7 +3141,16 @@ Source: [gzwrite.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN int ZEXPORT gzwrite ( gzFile file , voidpc buf , unsigned len )
 ```
 
-Read and decompress up to nitems items of size size from file into buf, otherwise operating as gzread() does. This duplicates the interface of stdio's fread(), with size_t request and return types. If the library defines size_t, then z_size_t is identical to size_t. If not, then z_size_t is an unsigned integer type that can contain a pointer.
+**Native result:** `int`.
+
+**Call shape [`gzwrite`](../archive.lm2#L12376):**
+
+```lm2
+archive\zlib\gzwrite(input_file input_buf input_len)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 gzfread() returns the number of full items read of size size, or zero if
 the end of the file was reached and a full item could not be read, or if
@@ -2931,13 +3174,7 @@ instead.
 
 -- see zlib.h --
 
-**Native result:** `int`.
-
-**Call shape [`gzwrite`](../archive.lm2#L12376):**
-
-```lm2
-archive\zlib\gzwrite(input_file input_buf input_len)
-```
+</details>
 
 **C implementation:** [gzwrite.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-270)
 
@@ -2948,6 +3185,8 @@ Source: [gzwrite.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_a554bff72fc1c357"></a>
 ## `inflate`
+
+ZEXTERN int ZEXPORT inflateInit(z_streamp strm);
 
 ### Arguments
 
@@ -2962,7 +3201,61 @@ Source: [gzwrite.c:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN int ZEXPORT inflate ( z_streamp strm , int flush )
 ```
 
-ZEXTERN int ZEXPORT inflateInit(z_streamp strm);
+**Result:** case STATEw:
+while (want < need) {
+NEEDBITS(n);
+keep[want++] = BITS(n);
+DROPBITS(n);
+}
+state = STATEx;
+case STATEx:
+
+As shown above, if the next state is also the next case, then the break
+is omitted.
+
+A state may also return if there is not enough output space available to
+complete that state.  Those states are copying stored data, writing a
+literal byte, and copying a matching string.
+
+When returning, a "goto inf_leave" is used to update the total counters,
+update the check value, and determine whether any progress has been made
+during that inflate() call in order to return the proper return code.
+Progress is defined as a change in either strm->avail_in or strm->avail_out.
+When there is a window, goto inf_leave will update the window with the last
+output written.  If a goto inf_leave occurs in the middle of decompression
+and there is no window currently, goto inf_leave will create one and copy
+output to the window for the next call of inflate().
+
+In this implementation, the flush parameter of inflate() only affects the
+return code (per zlib.h).  inflate() always writes as much as possible to
+strm->next_out, given the space available and the provided input--the effect
+documented in zlib.h of Z_SYNC_FLUSH.  Furthermore, inflate() always defers
+the allocation of and copying into a sliding window until necessary, which
+provides the effect documented in zlib.h for Z_FINISH when the entire input
+stream available.  So the only thing the flush parameter actually does is:
+when flush is set to Z_FINISH, inflate() cannot return Z_OK.  Instead it
+will return Z_BUF_ERROR if it has not reached the end of the stream.
+
+**Call shape [`inflate`](../archive.lm2#L12825):**
+
+```lm2
+archive\zlib\inflate(input_strm input_flush)
+```
+
+<a id="worked-capi_a554bff72fc1c357"></a>
+**LMX example · `inflate`**
+
+Compare the result of `inflate` with a reference value `expected` of the same type.
+
+```lm2
+int: observed archive\zlib\inflate(strm flush)
+int: matches observed = expected
+```
+
+The call runs once. On a mismatch both the actual and expected values remain available.
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Initializes the internal stream state for decompression.  The fields
 next_in, avail_in, zalloc, zfree and opaque must be initialized before by
@@ -3027,58 +3320,7 @@ state information is maintained to continue the loop where it left off
 if NEEDBITS() returns in the loop.  For example, want, need, and keep
 would all have to actually be part of the saved state in case NEEDBITS()
 
-**Result:** case STATEw:
-while (want < need) {
-NEEDBITS(n);
-keep[want++] = BITS(n);
-DROPBITS(n);
-}
-state = STATEx;
-case STATEx:
-
-As shown above, if the next state is also the next case, then the break
-is omitted.
-
-A state may also return if there is not enough output space available to
-complete that state.  Those states are copying stored data, writing a
-literal byte, and copying a matching string.
-
-When returning, a "goto inf_leave" is used to update the total counters,
-update the check value, and determine whether any progress has been made
-during that inflate() call in order to return the proper return code.
-Progress is defined as a change in either strm->avail_in or strm->avail_out.
-When there is a window, goto inf_leave will update the window with the last
-output written.  If a goto inf_leave occurs in the middle of decompression
-and there is no window currently, goto inf_leave will create one and copy
-output to the window for the next call of inflate().
-
-In this implementation, the flush parameter of inflate() only affects the
-return code (per zlib.h).  inflate() always writes as much as possible to
-strm->next_out, given the space available and the provided input--the effect
-documented in zlib.h of Z_SYNC_FLUSH.  Furthermore, inflate() always defers
-the allocation of and copying into a sliding window until necessary, which
-provides the effect documented in zlib.h for Z_FINISH when the entire input
-stream available.  So the only thing the flush parameter actually does is:
-when flush is set to Z_FINISH, inflate() cannot return Z_OK.  Instead it
-will return Z_BUF_ERROR if it has not reached the end of the stream.
-
-**Call shape [`inflate`](../archive.lm2#L12825):**
-
-```lm2
-archive\zlib\inflate(input_strm input_flush)
-```
-
-<a id="worked-capi_a554bff72fc1c357"></a>
-**LMX example · `inflate`**
-
-Compare the result of `inflate` with a reference value `expected` of the same type.
-
-```lm2
-int: observed archive\zlib\inflate(strm flush)
-int: matches observed = expected
-```
-
-The call runs once. On a mismatch both the actual and expected values remain available.
+</details>
 
 **C implementation:** [inflate.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-482)
 
@@ -3089,6 +3331,8 @@ Source: [inflate.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_57021f75b7730042"></a>
 ## `inflateBack`
+
+strm provides the memory allocation functions and window buffer on input, and provides information on the unused input on return. For Z_DATA_ERROR returns, strm will also provide an error message.
 
 ### Arguments
 
@@ -3106,7 +3350,16 @@ Source: [inflate.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN int ZEXPORT inflateBack ( z_streamp strm , in_func in , void FAR * in_desc , out_func out , void FAR * out_desc )
 ```
 
-strm provides the memory allocation functions and window buffer on input, and provides information on the unused input on return. For Z_DATA_ERROR returns, strm will also provide an error message.
+**Native result:** `int`.
+
+**Call shape [`inflateBack`](../archive.lm2#L12773):**
+
+```lm2
+archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 in() and out() are the call-back input and output functions.  When
 inflateBack() needs more input, it calls in().  When inflateBack() has
@@ -3130,13 +3383,7 @@ error, or Z_MEM_ERROR if it could not allocate memory for the state.
 inflateBack() can also return Z_STREAM_ERROR if the input parameters
 are not correct, i.e. strm is Z_NULL or the state was not initialized.
 
-**Native result:** `int`.
-
-**Call shape [`inflateBack`](../archive.lm2#L12773):**
-
-```lm2
-archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
-```
+</details>
 
 **C implementation:** [infback.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-191)
 
@@ -3147,6 +3394,8 @@ Source: [infback.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_4a01498f10b76792"></a>
 ## `inflateBackEnd`
+
+inflateBack() does a raw inflate with a single call using a call-back interface for input and output. This is potentially more efficient than inflate() for file i/o applications, in that it avoids copying between the output and the sliding window by simply making the window itself the output buffer. inflate() can be faster on modern CPUs when used with large buffers. inflateBack() trusts the application to not change the output buffer passed by the output function, at least until inflateBack() returns.
 
 ### Arguments
 
@@ -3160,7 +3409,16 @@ Source: [infback.c:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ZEXTERN int ZEXPORT inflateBackEnd ( z_streamp strm )
 ```
 
-inflateBack() does a raw inflate with a single call using a call-back interface for input and output. This is potentially more efficient than inflate() for file i/o applications, in that it avoids copying between the output and the sliding window by simply making the window itself the output buffer. inflate() can be faster on modern CPUs when used with large buffers. inflateBack() trusts the application to not change the output buffer passed by the output function, at least until inflateBack() returns.
+**Native result:** `int`.
+
+**Call shape [`inflateBackEnd`](../archive.lm2#L13388):**
+
+```lm2
+archive\zlib\inflateBackEnd(input_strm)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 inflateBackInit() must be called first to allocate the internal state
 and to initialize the state with the user-provided window buffer.
@@ -3179,18 +3437,21 @@ deflate stream.
 inflateBack() uses two subroutines supplied by the caller that are then
 called by inflateBack() for input and output.  inflateBack() calls those
 routines until it reads a complete deflate stream and writes out all of the
-uncompressed data, or until it encounters an error.  The function's
+uncompressed data, or until it encounters an error. The function's
 parameters and return types are defined above in the in_func and out_func
 typedefs.  inflateBack() will call in(in_desc, &buf) which should return the
-number of bytes of provided input, and a pointer to that input in buf.  If
+number of bytes of provided input, and a pointer to that input in buf.
+
+If
 there is no input available, in() must return zero -- buf is ignored in that
 case -- and inflateBack() will return a buffer error.  inflateBack() will
 call out(out_desc, buf, len) to write the uncompressed data buf[0..len-1].
-out() should return zero on success, or non-zero on failure.  If out()
-returns non-zero, inflateBack() will return with an error.  Neither in() nor
+out() should return zero on success, or non-zero on failure. If out()
+returns non-zero, inflateBack() will return with an error. Neither in() nor
 out() are permitted to change the contents of the window provided to
 inflateBackInit(), which is also the buffer that out() uses to write from.
-The length written by out() will be at most the window size.  Any non-zero
+
+The length written by out() will be at most the window size. Any non-zero
 amount of input may be provided by in().
 
 For convenience, inflateBack() can be provided input on the first call by
@@ -3207,25 +3468,20 @@ descriptors can be optionally used to pass any information that the caller-
 supplied in() and out() functions need to do their job.
 
 On return, inflateBack() will set strm->next_in and strm->avail_in to
-pass back any unused input that was provided by the last in() call.  The
+pass back any unused input that was provided by the last in() call. The
 return values of inflateBack() can be Z_STREAM_END on success, Z_BUF_ERROR
 if in() or out() returned an error, Z_DATA_ERROR if there was a format error
 in the deflate stream (in which case strm->msg is set to indicate the nature
-of the error), or Z_STREAM_ERROR if the stream was not properly initialized.
-In the case of Z_BUF_ERROR, an input or output error can be distinguished
-using strm->next_in which will be Z_NULL only if in() returned an error.  If
+of the error), or Z_STREAM_ERROR if the stream was not properly initialized. In the case of Z_BUF_ERROR, an input or output error can be distinguished
+using strm->next_in which will be Z_NULL only if in() returned an error.
+
+If
 strm->next_in is not Z_NULL, then the Z_BUF_ERROR was due to out() returning
 non-zero.  (in() will always be called before out(), so strm->next_in is
 assured to be defined if out() returns non-zero.)  Note that inflateBack()
 cannot return Z_OK.
 
-**Native result:** `int`.
-
-**Call shape [`inflateBackEnd`](../archive.lm2#L13388):**
-
-```lm2
-archive\zlib\inflateBackEnd(input_strm)
-```
+</details>
 
 **C implementation:** [infback.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-572)
 
@@ -3236,6 +3492,8 @@ Source: [zlib.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_9953739ba03a2b26"></a>
 ## `inflateBackInit_`
+
+strm provides memory allocation functions in zalloc and zfree, or Z_NULL to use the library memory allocation functions.
 
 ### Arguments
 
@@ -3253,11 +3511,6 @@ Source: [zlib.h:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT inflateBackInit_ ( z_streamp strm , int windowBits , unsigned char FAR * window , const char * version , int stream_size )
 ```
 
-strm provides memory allocation functions in zalloc and zfree, or Z_NULL to use the library memory allocation functions.
-
-windowBits is in the range 8..15, and window is a user-supplied
-window and output buffer that is 2**windowBits bytes.
-
 **Native result:** `int`.
 
 **Call shape [`inflateBackInit_`](../archive.lm2#L12980):**
@@ -3265,6 +3518,14 @@ window and output buffer that is 2**windowBits bytes.
 ```lm2
 archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+windowBits is in the range 8..15, and window is a user-supplied
+window and output buffer that is 2**windowBits bytes.
+
+</details>
 
 **C implementation:** [infback.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finfback.c&lang=en#line-25)
 
@@ -3306,6 +3567,8 @@ Source: [zlib.h:2049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_664606b37b67bffc"></a>
 ## `inflateCopy`
 
+Skips invalid compressed data until a possible full flush point (see above for the description of deflate with Z_FULL_FLUSH) can be found, or until all available input is skipped. No output is provided.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3319,7 +3582,16 @@ Source: [zlib.h:2049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT inflateCopy ( z_streamp dest , z_streamp source )
 ```
 
-Skips invalid compressed data until a possible full flush point (see above for the description of deflate with Z_FULL_FLUSH) can be found, or until all available input is skipped. No output is provided.
+**Native result:** `int`.
+
+**Call shape [`inflateCopy`](../archive.lm2#L13361):**
+
+```lm2
+archive\zlib\inflateCopy(input_dest input_source)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 inflateSync searches for a 00 00 FF FF pattern in the compressed data.
 All full flush points have this pattern, but not all occurrences of this
@@ -3333,13 +3605,7 @@ which indicates where valid compressed data was found.  In the error case,
 the application may repeatedly call inflateSync, providing more input each
 time, until success or end of the input data.
 
-**Native result:** `int`.
-
-**Call shape [`inflateCopy`](../archive.lm2#L13361):**
-
-```lm2
-archive\zlib\inflateCopy(input_dest input_source)
-```
+</details>
 
 **C implementation:** [inflate.c:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1346)
 
@@ -3350,6 +3616,8 @@ Source: [zlib.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_2607f21c261c4951"></a>
 ## `inflateEnd`
+
+inflate decompresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
 
 ### Arguments
 
@@ -3363,7 +3631,16 @@ Source: [zlib.h:953](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT inflateEnd ( z_streamp strm )
 ```
 
-inflate decompresses as much data as possible, and stops when the input buffer becomes empty or the output buffer becomes full. It may introduce some output latency (reading input without producing any output) except when forced to flush.
+**Native result:** `int`.
+
+**Call shape [`inflateEnd`](../archive.lm2#L13396):**
+
+```lm2
+archive\zlib\inflateEnd(input_strm)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The detailed semantics are as follows.  inflate performs one or both of the
 following actions:
@@ -3399,14 +3676,15 @@ after the header and before the first block.  When doing a raw inflate,
 inflate() will go ahead and process the first block, and will return when it
 gets to the end of that block, or when it runs out of data.
 
-The Z_BLOCK option assists in appending to or combining deflate streams.
-To assist in this, on return inflate() always sets strm->data_type to the
+The Z_BLOCK option assists in appending to or combining deflate streams. To assist in this, on return inflate() always sets strm->data_type to the
 number of unused bits in the input taken from strm->next_in, plus 64 if
 inflate() is currently decoding the last block in the deflate stream, plus
 128 if inflate() returned immediately after decoding an end-of-block code or
 decoding the complete header up to just before the first byte of the deflate
-stream.  The end-of-block will not be indicated until all of the uncompressed
-data from that block has been written to strm->next_out.  The number of
+stream. The end-of-block will not be indicated until all of the uncompressed
+data from that block has been written to strm->next_out.
+
+The number of
 unused bits may in general be greater than seven, except when bit 7 of
 data_type is set, in which case the number of unused bits will be less than
 eight.  data_type is set as noted here every time inflate() returns for all
@@ -3421,16 +3699,18 @@ deflate block header for later use in random access within a deflate block.
 immediately after reaching the end of the deflate block header.
 
 inflate() should normally be called until it returns Z_STREAM_END or an
-error.  However if all decompression is to be performed in a single step (a
-single call of inflate), the parameter flush should be set to Z_FINISH.  In
+error. However if all decompression is to be performed in a single step (a
+single call of inflate), the parameter flush should be set to Z_FINISH. In
 this case all pending input is processed and all pending output is flushed;
 avail_out must be large enough to hold all of the uncompressed data for the
 operation to complete.  (The size of the uncompressed data may have been
 saved by the compressor for this purpose.)  The use of Z_FINISH is not
-required to perform an inflation in one step.  However it may be used to
+required to perform an inflation in one step.
+
+However it may be used to
 inform inflate that a faster approach can be used for the single inflate()
-call.  Z_FINISH also informs inflate to not maintain a sliding window if the
-stream completes, which reduces inflate's memory footprint.  If the stream
+call. Z_FINISH also informs inflate to not maintain a sliding window if the
+stream completes, which reduces inflate's memory footprint. If the stream
 does not complete, either because not all of the stream is provided or not
 enough output space is provided, then a sliding window will be allocated and
 inflate() can be called again to continue the operation as if Z_NO_FLUSH had
@@ -3470,19 +3750,15 @@ error), Z_STREAM_ERROR if the stream structure was inconsistent (for example
 next_in or next_out was Z_NULL, or the state was inadvertently written over
 by the application), Z_MEM_ERROR if there was not enough memory, Z_BUF_ERROR
 if no progress was possible or if there was not enough room in the output
-buffer when Z_FINISH is used.  Note that Z_BUF_ERROR is not fatal, and
+buffer when Z_FINISH is used.
+
+Note that Z_BUF_ERROR is not fatal, and
 inflate() can be called again with more input and more output space to
-continue decompressing.  If Z_DATA_ERROR is returned, the application may
+continue decompressing. If Z_DATA_ERROR is returned, the application may
 then call inflateSync() to look for a good compression block if a partial
 recovery of the data is to be attempted.
 
-**Native result:** `int`.
-
-**Call shape [`inflateEnd`](../archive.lm2#L13396):**
-
-```lm2
-archive\zlib\inflateEnd(input_strm)
-```
+</details>
 
 **C implementation:** [inflate.c:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1164)
 
@@ -3493,6 +3769,8 @@ Source: [zlib.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_0d3f0be93261f3f3"></a>
 ## `inflateGetDictionary`
+
+Initializes the decompression dictionary from the given uncompressed byte sequence. This function must be called immediately after a call of inflate, if that call returned Z_NEED_DICT. The dictionary chosen by the compressor can be determined from the Adler-32 value returned by that call of inflate.
 
 ### Arguments
 
@@ -3508,7 +3786,22 @@ Source: [zlib.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT inflateGetDictionary ( z_streamp strm , Bytef * dictionary , uInt * dictLength )
 ```
 
-Initializes the decompression dictionary from the given uncompressed byte sequence. This function must be called immediately after a call of inflate, if that call returned Z_NEED_DICT. The dictionary chosen by the compressor can be determined from the Adler-32 value returned by that call of inflate. The compressor and decompressor must use exactly the same dictionary (see deflateSetDictionary). For raw inflate, this function can be called at any time to set the dictionary. If the provided dictionary is smaller than the window and there is already data in the window, then the provided dictionary will amend what's there. The application must insure that the dictionary that was used for compression is provided.
+**Native result:** `int`.
+
+**Call shape [`inflateGetDictionary`](../archive.lm2#L13008):**
+
+```lm2
+archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Initializes the decompression dictionary from the given uncompressed byte sequence. This function must be called immediately after a call of inflate, if that call returned Z_NEED_DICT. The dictionary chosen by the compressor can be determined from the Adler-32 value returned by that call of inflate.
+
+The compressor and decompressor must use exactly the same dictionary (see deflateSetDictionary). For raw inflate, this function can be called at any time to set the dictionary. If the provided dictionary is smaller than the window and there is already data in the window, then the provided dictionary will amend what's there.
+
+The application must insure that the dictionary that was used for compression is provided.
 
 inflateSetDictionary returns Z_OK if success, Z_STREAM_ERROR if a
 parameter is invalid (e.g.  dictionary being Z_NULL) or the stream state is
@@ -3517,13 +3810,7 @@ expected one (incorrect Adler-32 value).  inflateSetDictionary does not
 perform any decompression: this will be done by subsequent calls of
 inflate().
 
-**Native result:** `int`.
-
-**Call shape [`inflateGetDictionary`](../archive.lm2#L13008):**
-
-```lm2
-archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
-```
+</details>
 
 **C implementation:** [inflate.c:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1176)
 
@@ -3534,6 +3821,8 @@ Source: [zlib.h:917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_05da648a2748092c"></a>
 ## `inflateGetHeader`
+
+This function returns two values, one in the lower 16 bits of the return value, and the other in the remaining upper bits, obtained by shifting the return value down 16 bits. If the upper value is -1 and the lower value is zero, then inflate() is currently decoding information outside of a block. If the upper value is -1 and the lower value is non-zero, then inflate is in the middle of a stored block, with the lower value equaling the number of bytes from the input remaining to copy.
 
 ### Arguments
 
@@ -3548,7 +3837,20 @@ Source: [zlib.h:917](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT inflateGetHeader ( z_streamp strm , gz_headerp head )
 ```
 
-This function returns two values, one in the lower 16 bits of the return value, and the other in the remaining upper bits, obtained by shifting the return value down 16 bits. If the upper value is -1 and the lower value is zero, then inflate() is currently decoding information outside of a block. If the upper value is -1 and the lower value is non-zero, then inflate is in the middle of a stored block, with the lower value equaling the number of bytes from the input remaining to copy. If the upper value is not -1, then it is the number of bits back from the current bit position in the input of the code (literal or length/distance pair) currently being processed. In that case the lower value is the number of bytes already emitted for that code.
+**Native result:** `int`.
+
+**Call shape [`inflateGetHeader`](../archive.lm2#L12753):**
+
+```lm2
+archive\zlib\inflateGetHeader(input_strm input_head)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function returns two values, one in the lower 16 bits of the return value, and the other in the remaining upper bits, obtained by shifting the return value down 16 bits. If the upper value is -1 and the lower value is zero, then inflate() is currently decoding information outside of a block. If the upper value is -1 and the lower value is non-zero, then inflate is in the middle of a stored block, with the lower value equaling the number of bytes from the input remaining to copy.
+
+If the upper value is not -1, then it is the number of bits back from the current bit position in the input of the code (literal or length/distance pair) currently being processed. In that case the lower value is the number of bytes already emitted for that code.
 
 A code is being processed if inflate is waiting for more input to complete
 decoding of the code, or if it has completed decoding but is waiting for
@@ -3563,13 +3865,7 @@ as noted in the description for the Z_BLOCK flush parameter for inflate.
 inflateMark returns the value noted above, or -65536 if the provided
 source stream state was inconsistent.
 
-**Native result:** `int`.
-
-**Call shape [`inflateGetHeader`](../archive.lm2#L12753):**
-
-```lm2
-archive\zlib\inflateGetHeader(input_strm input_head)
-```
+</details>
 
 **C implementation:** [inflate.c:1229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1229)
 
@@ -3646,6 +3942,8 @@ Source: [zlib.h:1915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_b68b4064ff145a96"></a>
 ## `inflateMark`
 
+This function inserts bits in the inflate input stream.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3658,6 +3956,17 @@ Source: [zlib.h:1915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN long ZEXPORT inflateMark ( z_streamp strm )
 ```
 
+**Native result:** `long`.
+
+**Call shape [`inflateMark`](../archive.lm2#L13424):**
+
+```lm2
+archive\zlib\inflateMark(input_strm)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
 This function inserts bits in the inflate input stream. The intent is to use inflatePrime() to start inflating at a bit position in the middle of a byte. The provided bits will be used before any bytes are used from next_in. This function should be used with raw inflate, before the first inflate() call, after inflateInit2() or inflateReset(). It can also be used after an inflate() return indicates the end of a deflate block or header when using Z_BLOCK. bits must be less than or equal to 16, and that many of the least significant bits of value will be inserted in the input. The other bits in value can be non-zero, and will be ignored.
 
 If bits is negative, then the input stream bit buffer is emptied.  Then
@@ -3666,23 +3975,18 @@ to clear out bits leftover after feeding inflate a block description prior
 to feeding inflate codes.
 
 inflatePrime returns Z_OK if success, or Z_STREAM_ERROR if the source
-stream state was inconsistent, or if bits is out of range.  If inflate was
+stream state was inconsistent, or if bits is out of range. If inflate was
 in the middle of processing a header, trailer, or stored block lengths, then
-it is possible for there to be only eight bits available in the bit buffer.
-In that case, bits > 8 is considered out of range.  However, when used as
+it is possible for there to be only eight bits available in the bit buffer. In that case, bits > 8 is considered out of range.
+
+However, when used as
 outlined above, there will always be 16 bits available in the buffer for
-insertion.  As noted in its documentation above, inflate records the number
+insertion. As noted in its documentation above, inflate records the number
 of bits in the bit buffer on return in data_type. 32 minus that is the
 number of bits available for insertion.  inflatePrime does not update
 data_type with the new number of bits in buffer.
 
-**Native result:** `long`.
-
-**Call shape [`inflateMark`](../archive.lm2#L13424):**
-
-```lm2
-archive\zlib\inflateMark(input_strm)
-```
+</details>
 
 **C implementation:** [inflate.c:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1427)
 
@@ -3693,6 +3997,8 @@ Source: [zlib.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_cf96981af11e46b2"></a>
 ## `inflatePrime`
+
+This function is the same as inflateReset, but it also permits changing the wrap and window size requests. The windowBits parameter is interpreted the same as it is for inflateInit2. If the window size is changed, then the memory allocated for the window is freed, and the window will be reallocated by inflate() if needed.
 
 ### Arguments
 
@@ -3708,12 +4014,6 @@ Source: [zlib.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT inflatePrime ( z_streamp strm , int bits , int value )
 ```
 
-This function is the same as inflateReset, but it also permits changing the wrap and window size requests. The windowBits parameter is interpreted the same as it is for inflateInit2. If the window size is changed, then the memory allocated for the window is freed, and the window will be reallocated by inflate() if needed.
-
-inflateReset2 returns Z_OK if success, or Z_STREAM_ERROR if the source
-stream state was inconsistent (such as zalloc or state being Z_NULL), or if
-the windowBits parameter is invalid.
-
 **Native result:** `int`.
 
 **Call shape [`inflatePrime`](../archive.lm2#L12898):**
@@ -3721,6 +4021,15 @@ the windowBits parameter is invalid.
 ```lm2
 archive\zlib\inflatePrime(input_strm input_bits input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+inflateReset2 returns Z_OK if success, or Z_STREAM_ERROR if the source
+stream state was inconsistent (such as zalloc or state being Z_NULL), or if
+the windowBits parameter is invalid.
+
+</details>
 
 **C implementation:** [inflate.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-227)
 
@@ -3731,6 +4040,8 @@ Source: [zlib.h:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_b378aa4274160a42"></a>
 ## `inflateReset`
+
+Sets the destination stream as a complete copy of the source stream.
 
 ### Arguments
 
@@ -3744,7 +4055,16 @@ Source: [zlib.h:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT inflateReset ( z_streamp strm )
 ```
 
-Sets the destination stream as a complete copy of the source stream.
+**Native result:** `int`.
+
+**Call shape [`inflateReset`](../archive.lm2#L13402):**
+
+```lm2
+archive\zlib\inflateReset(input_strm)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function can be useful when randomly accessing a large stream.  The
 first pass through the stream can periodically record the inflate state,
@@ -3758,13 +4078,7 @@ destination.  If inflateCopy fails and dest is not Z_NULL, then dest->state
 is set to Z_NULL with dest otherwise unchanged, so that inflateEnd(dest) can
 be called safely, though dest is not a usable stream.
 
-**Native result:** `int`.
-
-**Call shape [`inflateReset`](../archive.lm2#L13402):**
-
-```lm2
-archive\zlib\inflateReset(input_strm)
-```
+</details>
 
 **C implementation:** [inflate.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-125)
 
@@ -3775,6 +4089,8 @@ Source: [zlib.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_b46cc13a6d16ac72"></a>
 ## `inflateReset2`
+
+This function is equivalent to inflateEnd followed by inflateInit, but does not free and reallocate the internal decompression state. The stream will keep attributes that may have been set by inflateInit2. total_in, total_out, adler, and msg are initialized.
 
 ### Arguments
 
@@ -3789,11 +4105,6 @@ Source: [zlib.h:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT inflateReset2 ( z_streamp strm , int windowBits )
 ```
 
-This function is equivalent to inflateEnd followed by inflateInit, but does not free and reallocate the internal decompression state. The stream will keep attributes that may have been set by inflateInit2. total_in, total_out, adler, and msg are initialized.
-
-inflateReset returns Z_OK if success, or Z_STREAM_ERROR if the source
-stream state was inconsistent (such as zalloc or state being Z_NULL).
-
 **Native result:** `int`.
 
 **Call shape [`inflateReset2`](../archive.lm2#L12839):**
@@ -3801,6 +4112,14 @@ stream state was inconsistent (such as zalloc or state being Z_NULL).
 ```lm2
 archive\zlib\inflateReset2(input_strm input_windowBits)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+inflateReset returns Z_OK if success, or Z_STREAM_ERROR if the source
+stream state was inconsistent (such as zalloc or state being Z_NULL).
+
+</details>
 
 **C implementation:** [inflate.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-144)
 
@@ -3842,6 +4161,8 @@ Source: [zlib.h:2050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_145ab89df2254791"></a>
 ## `inflateSetDictionary`
 
+ZEXTERN int ZEXPORT inflateInit2(z_streamp strm, int windowBits);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3855,57 +4176,6 @@ Source: [zlib.h:2050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN int ZEXPORT inflateSetDictionary ( z_streamp strm , const Bytef * dictionary , uInt dictLength )
 ```
-
-ZEXTERN int ZEXPORT inflateInit2(z_streamp strm, int windowBits);
-
-This is another version of inflateInit with an extra parameter.  The
-fields next_in, avail_in, zalloc, zfree and opaque must be initialized
-before by the caller.
-
-The windowBits parameter is the base two logarithm of the maximum window
-size (the size of the history buffer).  It should be in the range 8..15 for
-this version of the library.  The default value is 15 if inflateInit is used
-instead.  windowBits must be greater than or equal to the windowBits value
-provided to deflateInit2() while compressing, or it must be equal to 15 if
-deflateInit2() was not used.  If a compressed stream with a larger window
-size is given as input, inflate() may return with a Z_DATA_ERROR.
-
-windowBits can also be zero to request that inflate use the window size in
-the zlib header of the compressed stream.
-
-windowBits can also be -8..-15 for raw inflate.  In this case, -windowBits
-determines the window size.  inflate() will then process raw deflate data,
-not looking for a zlib or gzip header, not generating a check value, and not
-looking for any check values for comparison at the end of the stream.  This
-is for use with other formats that use the deflate compressed data format
-such as zip.  Those formats provide their own check values.  If a custom
-format is developed using the raw deflate format for compressed data, it is
-recommended that a check value such as an Adler-32 or a CRC-32 be applied to
-the uncompressed data as is done in the zlib, gzip, and zip formats.  For
-most applications, the zlib format should be used as is.  Note that comments
-above on the use in deflateInit2() applies to the magnitude of windowBits.
-
-windowBits can also be greater than 15 for optional gzip decoding.  Add
-32 to windowBits to enable zlib and gzip decoding with automatic header
-detection, or add 16 to decode only the gzip format (the zlib format will
-return a Z_DATA_ERROR).  If a gzip stream is being decoded, strm->adler is a
-CRC-32 instead of an Adler-32.  Unlike the gunzip utility and gzread() (see
-below), inflate() will *not* automatically decode concatenated gzip members.
-inflate() will return Z_STREAM_END at the end of the gzip member.  The state
-would need to be reset to continue decoding a subsequent gzip member.  This
-must* be done if there is more data after a gzip member, in order for the
-decompression to be compliant with the gzip standard (RFC 1952).
-
-inflateInit2 returns Z_OK if success, Z_MEM_ERROR if there was not enough
-memory, Z_VERSION_ERROR if the zlib library version is incompatible with the
-version assumed by the caller, or Z_STREAM_ERROR if the parameters are
-invalid, such as a null pointer to the structure.  msg is set to null if
-there is no error message.  inflateInit2 does not perform any decompression
-apart from possibly reading the zlib header if present: actual decompression
-will be done by inflate().  (So next_in and avail_in may be modified, but
-next_out and avail_out are unused and unchanged.) The current implementation
-of inflateInit2() does not process any header information -- that is
-deferred until inflate() is called.
 
 **Native result:** `int`.
 
@@ -3927,6 +4197,66 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This is another version of inflateInit with an extra parameter.  The
+fields next_in, avail_in, zalloc, zfree and opaque must be initialized
+before by the caller.
+
+The windowBits parameter is the base two logarithm of the maximum window
+size (the size of the history buffer).  It should be in the range 8..15 for
+this version of the library.  The default value is 15 if inflateInit is used
+instead.  windowBits must be greater than or equal to the windowBits value
+provided to deflateInit2() while compressing, or it must be equal to 15 if
+deflateInit2() was not used.  If a compressed stream with a larger window
+size is given as input, inflate() may return with a Z_DATA_ERROR.
+
+windowBits can also be zero to request that inflate use the window size in
+the zlib header of the compressed stream.
+
+windowBits can also be -8..-15 for raw inflate. In this case, -windowBits
+determines the window size.  inflate() will then process raw deflate data,
+not looking for a zlib or gzip header, not generating a check value, and not
+looking for any check values for comparison at the end of the stream. This
+is for use with other formats that use the deflate compressed data format
+such as zip.
+
+Those formats provide their own check values. If a custom
+format is developed using the raw deflate format for compressed data, it is
+recommended that a check value such as an Adler-32 or a CRC-32 be applied to
+the uncompressed data as is done in the zlib, gzip, and zip formats. For
+most applications, the zlib format should be used as is.
+
+Note that comments
+above on the use in deflateInit2() applies to the magnitude of windowBits.
+
+windowBits can also be greater than 15 for optional gzip decoding. Add
+32 to windowBits to enable zlib and gzip decoding with automatic header
+detection, or add 16 to decode only the gzip format (the zlib format will
+return a Z_DATA_ERROR). If a gzip stream is being decoded, strm->adler is a
+CRC-32 instead of an Adler-32.
+
+Unlike the gunzip utility and gzread() (see
+below), inflate() will *not* automatically decode concatenated gzip members.
+inflate() will return Z_STREAM_END at the end of the gzip member. The state
+would need to be reset to continue decoding a subsequent gzip member. This
+must* be done if there is more data after a gzip member, in order for the
+decompression to be compliant with the gzip standard (RFC 1952).
+
+inflateInit2 returns Z_OK if success, Z_MEM_ERROR if there was not enough
+memory, Z_VERSION_ERROR if the zlib library version is incompatible with the
+version assumed by the caller, or Z_STREAM_ERROR if the parameters are
+invalid, such as a null pointer to the structure.  msg is set to null if
+there is no error message.  inflateInit2 does not perform any decompression
+apart from possibly reading the zlib header if present: actual decompression
+will be done by inflate().  (So next_in and avail_in may be modified, but
+next_out and avail_out are unused and unchanged.) The current implementation
+of inflateInit2() does not process any header information -- that is
+deferred until inflate() is called.
+
+</details>
+
 **C implementation:** [inflate.c:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1196)
 
 Source: [zlib.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L860) · [zlib.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L914)
@@ -3936,6 +4266,8 @@ Source: [zlib.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_ee375976dbb4d324"></a>
 ## `inflateSync`
+
+Returns the sliding dictionary being maintained by inflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If inflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
 
 ### Arguments
 
@@ -3949,11 +4281,6 @@ Source: [zlib.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ZEXTERN int ZEXPORT inflateSync ( z_streamp strm )
 ```
 
-Returns the sliding dictionary being maintained by inflate. dictLength is set to the number of bytes in the dictionary, and that many bytes are copied to dictionary. dictionary must have enough space, where 32768 bytes is always enough. If inflateGetDictionary() is called with dictionary equal to Z_NULL, then only the dictionary length is returned, and nothing is copied. Similarly, if dictLength is Z_NULL, then it is not set.
-
-inflateGetDictionary returns Z_OK on success, or Z_STREAM_ERROR if the
-stream state is inconsistent.
-
 **Native result:** `int`.
 
 **Call shape [`inflateSync`](../archive.lm2#L13411):**
@@ -3961,6 +4288,14 @@ stream state is inconsistent.
 ```lm2
 archive\zlib\inflateSync(input_strm)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+inflateGetDictionary returns Z_OK on success, or Z_STREAM_ERROR if the
+stream state is inconsistent.
+
+</details>
 
 **C implementation:** [inflate.c:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=en#line-1274)
 
@@ -3971,6 +4306,8 @@ Source: [zlib.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_3278cf11cf1a5cda"></a>
 ## `inflateSyncPoint`
+
+Returns true if inflate is currently at the end of a block generated by Z_SYNC_FLUSH or Z_FULL_FLUSH. This function is used by one PPP implementation to provide an additional safety check. PPP uses Z_SYNC_FLUSH but removes the length bytes of the resulting empty stored block. When decompressing, PPP checks that at the end of input packet, inflate is waiting for these length bytes.
 
 ### Arguments
 
@@ -3983,8 +4320,6 @@ Source: [zlib.h:940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 ZEXTERN int ZEXPORT inflateSyncPoint ( z_streamp )
 ```
-
-Returns true if inflate is currently at the end of a block generated by Z_SYNC_FLUSH or Z_FULL_FLUSH. This function is used by one PPP implementation to provide an additional safety check. PPP uses Z_SYNC_FLUSH but removes the length bytes of the resulting empty stored block. When decompressing, PPP checks that at the end of input packet, inflate is waiting for these length bytes.
 
 **Native result:** `int`.
 
@@ -4066,6 +4401,8 @@ Source: [zlib.h:2048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_1b2367fd3fbb099e"></a>
 ## `uncompress`
 
+compressBound() returns an upper bound on the compressed size after compress() or compress2() on sourceLen bytes. It would be used before a compress() or compress2() call to allocate the destination buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4080,8 +4417,6 @@ Source: [zlib.h:2048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 ZEXTERN int ZEXPORT uncompress ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong sourceLen )
 ```
-
-compressBound() returns an upper bound on the compressed size after compress() or compress2() on sourceLen bytes. It would be used before a compress() or compress2() call to allocate the destination buffer.
 
 **Native result:** `int`.
 
@@ -4101,6 +4436,8 @@ Source: [zlib.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_fd975ff62d3200b7"></a>
 ## `uncompress2`
 
+Decompresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. On entry, *destLen is the total size of the destination buffer, which must be large enough to hold the entire uncompressed data. (The size of the uncompressed data must have been saved previously by the compressor and transmitted to the decompressor by some mechanism outside the scope of this compression library.) On exit, *destLen is the actual size of the uncompressed data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4116,14 +4453,6 @@ Source: [zlib.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT uncompress2 ( Bytef * dest , uLongf * destLen , const Bytef * source , uLong * sourceLen )
 ```
 
-Decompresses the source buffer into the destination buffer. sourceLen is the byte length of the source buffer. On entry, *destLen is the total size of the destination buffer, which must be large enough to hold the entire uncompressed data. (The size of the uncompressed data must have been saved previously by the compressor and transmitted to the decompressor by some mechanism outside the scope of this compression library.) On exit, *destLen is the actual size of the uncompressed data.
-
-uncompress returns Z_OK if success, Z_MEM_ERROR if there was not
-enough memory, Z_BUF_ERROR if there was not enough room in the output
-buffer, or Z_DATA_ERROR if the input data was corrupted or incomplete.  In
-the case where there is not enough room, uncompress() will fill the output
-buffer with the uncompressed data up to that point.
-
 **Native result:** `int`.
 
 **Call shape [`uncompress2`](../archive.lm2#L12453):**
@@ -4131,6 +4460,17 @@ buffer with the uncompressed data up to that point.
 ```lm2
 archive\zlib\uncompress2(input_dest input_destLen input_source input_sourceLen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+uncompress returns Z_OK if success, Z_MEM_ERROR if there was not
+enough memory, Z_BUF_ERROR if there was not enough room in the output
+buffer, or Z_DATA_ERROR if the input data was corrupted or incomplete.  In
+the case where there is not enough room, uncompress() will fill the output
+buffer with the uncompressed data up to that point.
+
+</details>
 
 **C implementation:** [uncompr.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-83)
 
@@ -4141,6 +4481,8 @@ Source: [zlib.h:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_20877c6265cc66a2"></a>
 ## `uncompress2_z`
+
+=========================================================================== Decompresses the source buffer into the destination buffer. *sourceLen is the byte length of the source buffer.
 
 ### Arguments
 
@@ -4157,6 +4499,17 @@ Source: [zlib.h:1323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN int ZEXPORT uncompress2_z ( Bytef * dest , z_size_t * destLen , const Bytef * source , z_size_t * sourceLen )
 ```
 
+**Native result:** `int`.
+
+**Call shape [`uncompress2_z`](../archive.lm2#L12525):**
+
+```lm2
+archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
 =========================================================================== Decompresses the source buffer into the destination buffer. *sourceLen is the byte length of the source buffer. Upon entry, *destLen is the total size of the destination buffer, which must be large enough to hold the entire uncompressed data. (The size of the uncompressed data must have been saved previously by the compressor and transmitted to the decompressor by some mechanism outside the scope of this compression library.) Upon exit, destLen is the size of the decompressed data and *sourceLen is the number of source bytes consumed. Upon return, source + *sourceLen points to the first unused input byte.
 
 uncompress returns Z_OK if success, Z_MEM_ERROR if there was not enough
@@ -4166,13 +4519,7 @@ an incomplete zlib stream.
 
 The _z versions of the functions take size_t length arguments.
 
-**Native result:** `int`.
-
-**Call shape [`uncompress2_z`](../archive.lm2#L12525):**
-
-```lm2
-archive\zlib\uncompress2_z(input_dest input_destLen input_source input_sourceLen)
-```
+</details>
 
 **C implementation:** [uncompr.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Funcompr.c&lang=en#line-29)
 
@@ -4217,6 +4564,8 @@ Source: [zlib.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_8b91dc377e55149b"></a>
 ## `zError`
 
+undocumented functions (not part of the zlib API)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4229,11 +4578,6 @@ Source: [zlib.h:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ZEXTERN const char * ZEXPORT zError ( int )
 ```
 
-undocumented functions (not part of the zlib API)
-
-exported to allow conversion of error code to string for compress() and
-uncompress()
-
 **Native result:** `const char *`.
 
 **Call shape [`zError`](../archive.lm2#L12202):**
@@ -4241,6 +4585,14 @@ uncompress()
 ```lm2
 archive\zlib\zError(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported to allow conversion of error code to string for compress() and
+uncompress()
+
+</details>
 
 **C implementation:** [zutil.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-139)
 
@@ -4252,6 +4604,8 @@ Source: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_348355c35ddef6e6"></a>
 ## `zlibCompileFlags`
 
+All memory allocated by inflateBackInit() is freed.
+
 ### Arguments
 
 No arguments.
@@ -4262,11 +4616,6 @@ No arguments.
 ZEXTERN uLong ZEXPORT zlibCompileFlags ( void )
 ```
 
-All memory allocated by inflateBackInit() is freed.
-
-inflateBackEnd() returns Z_OK on success, or Z_STREAM_ERROR if the stream
-state was inconsistent.
-
 **Native result:** `uLong`.
 
 **Call shape [`zlibCompileFlags`](../archive.lm2#L13125):**
@@ -4274,6 +4623,14 @@ state was inconsistent.
 ```lm2
 archive\zlib\zlibCompileFlags()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+inflateBackEnd() returns Z_OK on success, or Z_STREAM_ERROR if the stream
+state was inconsistent.
+
+</details>
 
 **C implementation:** [zutil.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-31)
 
@@ -4285,6 +4642,8 @@ Source: [zlib.h:1213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_c55900f765c0a145"></a>
 ## `zlibVersion`
 
+basic functions
+
 ### Arguments
 
 No arguments.
@@ -4294,8 +4653,6 @@ No arguments.
 ```c
 ZEXTERN const char * ZEXPORT zlibVersion ( void )
 ```
-
-basic functions
 
 **Native result:** `const char *`.
 

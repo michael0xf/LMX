@@ -76,6 +76,13 @@
   db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+
+  </details>
+
   **Реализация C:** [service-gcp.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-162)
 
   Источник: [service-gcp.h:108](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L108) · [service-gcp.h:126](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L126)
@@ -96,6 +103,14 @@
   ```lm2
   db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+  примечание: token 'out' позже должен быть передан gcp_access_token_destroy.
+
+  </details>
 
   **Реализация C:** [service-gcp.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-116)
 
@@ -135,6 +150,13 @@
   db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: позже запрос должен быть уничтожен с помощью gcp_request_destroy.
+
+  </details>
+
   **Реализация C:** [service-gcp.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-31)
 
   Источник: [service-gcp.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L50) · [service-gcp.h:67](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L67)
@@ -173,6 +195,13 @@
   db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+
+  </details>
+
   **Реализация C:** [mcd-azure.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-191)
 
   Источник: [mcd-azure.h:122](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L122) · [mcd-azure.h:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-azure.h#L140)
@@ -193,6 +222,14 @@
   ```lm2
   db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+  Примечание. token 'out' позже необходимо передать @ref mcd_azure_access_token_destroy.
+
+  </details>
 
   **Реализация C:** [mcd-azure.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-102)
 
@@ -232,6 +269,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: позже запрос должен быть уничтожен с помощью mcd_azure_imds_request_destroy, даже в случае ошибки.
+
+  </details>
 
   **Реализация C:** [mcd-azure.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=ru#line-32)
 
@@ -667,6 +711,21 @@
   db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_client_get_database --
+
+  Возвращает новую выделенную database structure для взаимодействия
+  с database через @client.
+
+  Должно быть имя db, например "test".
+
+  Закончив работу с этой structure, вызывающий код должен
+  освободить её вызовом mongoc_database_destroy().
+
+  </details>
+
   **Реализация C:** [mongoc-client.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1359)
 
   Источник: [mongoc-client.c:1336](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1336) · [mongoc-client.h:183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L183)
@@ -719,6 +778,19 @@
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_client_get_default_database --
+
+  Получает database, указанную в URI соединения MongoDB, либо NULL,
+  если в URI не указана ни одна database.
+
+  Когда caller завершит работу с этой structure, её следует освободить
+  с помощью mongoc_database_destroy().
+
+  </details>
 
   **Реализация C:** [mongoc-client.c:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1389)
 
@@ -818,6 +890,16 @@
   db\document\mongo_c_driver\mongoc_database_copy(input_database)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_database_copy --
+
+  Возвращает копию @database, которую необходимо освободить вызовом
+  mongoc_database_destroy.
+
+  </details>
+
   **Реализация C:** [mongoc-database.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-170)
 
   Источник: [mongoc-database.c:152](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L152) · [mongoc-database.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L66)
@@ -861,6 +943,15 @@
   db\document\mongo_c_driver\mongoc_database_destroy(input_database)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_database_destroy --
+
+  Освобождает resources, связанные с @database.
+
+  </details>
+
   **Реализация C:** [mongoc-database.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-103)
 
   Источник: [mongoc-database.c:86](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L86) · [mongoc-database.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L57)
@@ -896,6 +987,22 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_database_drop --
+
+  Запрашивает удаление @database сервером MongoDB, включая все
+  collections и indexes, связанные с @database.
+
+  Убедитесь, что вам действительно нужно именно это!
+
+  Может быть задано.
+
+  --------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [mongoc-database.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=ru#line-320)
 
@@ -1123,6 +1230,17 @@ BCON строит BSON из последовательности описани�
   ```lm2
   db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что передача va_list, который не идеально отформатирован для приема BCON, почти наверняка приведет к неопределенному поведению.
+
+  Рабочий процесс опирается на переданный object ctx, который содержит stack object bson, а также метаданные (если встроенный слой является array, и в каком элементе он находится, если да).  Мы выполняем итерацию, генерируя token из va_list, пока не достигнем token END.  Если возникают какие-либо ошибки, мы просто взрываемся (материал var_args уже невероятно уязвим к ошибкам, и у нас нет возможности самоанализа, так что просто не облажайтесь).
+
+  Здесь также есть несколько макросов STACK_*, которые манипулируют ctx, определенными сверху.
+
+  </details>
 
   **Реализация C:** [bson-bcon.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-740)
 
@@ -1578,6 +1696,19 @@ BCON строит BSON из последовательности описани�
   db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что передача va_list, который не идеально отформатирован для приема BCON, почти наверняка приведет к неопределенному поведению.
+
+  Рабочий процесс опирается на переданный object ctx, который содержит stack object-iterator, а также метаданные (если встроенный слой является array, и на каком элементе он находится, если да).  Мы выполняем итерацию, генерируя token из va_list, пока не достигнем token END.  Если возникают какие-либо ошибки, мы просто взрываемся (материал var_args уже невероятно уязвим к ошибкам, и у нас нет возможности самоанализа, так что просто не облажайтесь).
+
+  Здесь также есть несколько макросов STACK_*, которые манипулируют ctx, определенными сверху.
+
+  function возвращает true, если все token удалось успешно сопоставить, в противном случае — false.
+
+  </details>
+
   **Реализация C:** [bson-bcon.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-826)
 
   Источник: [bson-bcon.c:804](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.c#L804) · [bson-bcon.h:212](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-bcon.h#L212)
@@ -1662,6 +1793,13 @@ BCON строит BSON из последовательности описани�
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2370)
 
   Источник: [mcd-rpc.h:654](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L654) · [mcd-rpc.h:658](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L658)
@@ -1680,6 +1818,13 @@ BCON строит BSON из последовательности описани�
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2402)
 
   Источник: [mcd-rpc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L672) · [mcd-rpc.h:676](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L676)
@@ -1697,6 +1842,15 @@ BCON строит BSON из последовательности описани�
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает `NULL`, если field OP_KILL_CURSORS numberOfCursorIDs  равно 0.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CURSORS.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2478)
 
@@ -1728,6 +1882,13 @@ BCON строит BSON из последовательности описани�
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CURSORS.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2470)
 
   Источник: [mcd-rpc.h:716](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L716) · [mcd-rpc.h:720](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L720)
@@ -1745,6 +1906,13 @@ BCON строит BSON из последовательности описани�
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_KILL_CURSORS.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2486)
 
@@ -1764,6 +1932,13 @@ BCON строит BSON из последовательности описани�
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2018)
 
   Источник: [mcd-rpc.h:402](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L402) · [mcd-rpc.h:406](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L406)
@@ -1781,6 +1956,13 @@ BCON строит BSON из последовательности описани�
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2066)
 
@@ -2183,6 +2365,21 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
   db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_client_get_gridfs --
+
+  function возвращает вновь выделенную structure collection.
+
+  Должно быть именем database, например "test".
+
+  Необязательный prefix имён коллекций GridFS либо NULL. Значение по умолчанию —
+  "fs", поэтому стандартные имена коллекций GridFS — "fs.files"
+  и "fs.chunks".
+
+  </details>
+
   **Реализация C:** [mongoc-client.c:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1465)
 
   Источник: [mongoc-client.c:1441](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1441) · [mongoc-client.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L189)
@@ -2394,6 +2591,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  stream полностью используется при создании файла
+
+  </details>
 
   **Реализация C:** [mongoc-gridfs.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=ru#line-245)
 
@@ -2702,6 +2906,19 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
   db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Настройте pointer позиции файла в `file` на `delta`, начиная с позиции `whence`. argument `whence` интерпретируется как в fseek(2):
+
+  SEEK_SET    Установить позицию относительно начала файла.
+  SEEK_CUR Переместить `delta` из текущей позиции файла.
+  SEEK_END Переместить `delta` из конца файла.
+
+  parameter:
+
+  </details>
+
   **Реализация C:** [mongoc-gridfs-file.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-991)
 
   Источник: [mongoc-gridfs-file.c:959](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.c#L959) · [mongoc-gridfs-file.h:77](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-gridfs-file.h#L77)
@@ -2767,6 +2984,13 @@ GridFS хранит файл частями в коллекциях MongoDB. П�
   ```lm2
   db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  пользователь может установить для files_id идентификатор любого type. Должен вызываться перед mongoc_gridfs_file_save.
+
+  </details>
 
   **Реализация C:** [mongoc-gridfs-file.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=ru#line-117)
 
@@ -3104,6 +3328,16 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возвращать ширину символа, аналогичную wcwidth (за исключением переносимой и, надеюсь, менее ошибочной, чем большинство системных function wcwidth).
+
+  примечание:
+  Если вы хотите проверить определенные type непечатаемых символов (аналог `isprint` или `iscntrl`), используйте utf8proc_category().
+
+  </details>
+
   **Реализация C:** [utf8proc.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-431)
 
   Источник: [utf8proc.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.c#L429) · [utf8proc.h:705](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L705)
@@ -3136,6 +3370,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   ```
 
   При вызове `run` получим значение типа `UTF8PROC_DLLEXPORT_utf8proc_bool`. Его можно передать следующему методу с таким же типом входа.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считается, что кодовые точки с этим свойством имеют ширину 1 (если они пригодны для печати), но некоторые восточноазиатские шрифты отображают их как ширину double.
+
+  </details>
 
   **Реализация C:** [utf8proc.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-435)
 
@@ -3175,6 +3416,16 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если в `options` установлен flag `UTF8PROC_NULLTERM`, обработка будет остановлена при обнаружении byte NULL, в противном случае обрабатываются byte `strlen`.  Результат (в виде 32-битных кодовых точек Юникода) записывается в buffer, на который указывает `buffer` (который должен содержать как минимум записи `bufsize`).  В случае успеха возвращается количество записанных кодовых точек; в случае ошибки возвращается отрицательный error code (utf8proc_errmsg()).
+  См. utf8proc_decompose_custom() для предоставления дополнительных преобразований.
+
+  Если количество записанных кодовых точек будет больше `bufsize`, возвращается требуемый размер buffer, при этом buffer будет перезаписан неопределенными данными.
+
+  </details>
+
   **Реализация C:** [utf8proc.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-540)
 
   Источник: [utf8proc.h:555](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L555) · [utf8proc.h:572](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L572)
@@ -3194,6 +3445,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   ```lm2
   db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если количество записанных кодовых точек будет больше `bufsize`, возвращается требуемый размер buffer, при этом buffer будет перезаписан неопределенными данными.
+
+  </details>
 
   **Реализация C:** [utf8proc.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-452)
 
@@ -3230,6 +3488,15 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   ```lm2
   db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае успеха возвращается количество записанных byte, в противном случае возвращается 0.
+
+  Эта function не проверяет, является ли `codepoint` действительным Unicode.
+
+  </details>
 
   **Реализация C:** [utf8proc.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-177)
 
@@ -3269,6 +3536,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если кодовая точка не назначена или недействительна, возвращается pointer на специальную структуру, в которой `category` — 0 (`UTF8PROC_CATEGORY_CN`)..
+
+  </details>
+
   **Реализация C:** [utf8proc.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-242)
 
   Источник: [utf8proc.h:502](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L502) · [utf8proc.h:514](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L514)
@@ -3304,6 +3578,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   ```lm2
   db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: если используется parameter состояния, `utf8proc_grapheme_break_stateful` должен называться IN ORDER on ALL, возможны разрывы string.  Однако безопасно сбросить состояние до нуля после разрыва графемы.
+
+  </details>
 
   **Реализация C:** [utf8proc.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-345)
 
@@ -3359,6 +3640,14 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если допустимый код можно прочитать, он сохраняется в переменной, на которую указывает `codepoint_ref`, в противном случае этой переменной будет присвоено значение -1.
+  В случае успеха возвращается количество прочитанных byte; в противном случае возвращается отрицательный error code.
+
+  </details>
+
   **Реализация C:** [utf8proc.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-125)
 
   Источник: [utf8proc.h:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L471) · [utf8proc.h:481](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L481)
@@ -3376,6 +3665,19 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   ```lm2
   db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если flag `UTF8PROC_NULLTERM` в field `options` установлен, длина определяется терминатором NULL, в противном случае для определения длины string оценивается parameter `strlen`, но в любом случае результатом будет завершенный NULL (хотя он может содержать символы NULL со string, если `str` содержал символы NULL). Другие flag в field `options` передаются function, определенным выше, и рассматриваются как описано.  См. также utf8proc_map_custom(), чтобы предоставить собственное преобразование кодовой точки.
+
+  В случае успеха возвращается длина новой string, в противном случае возвращается отрицательный error code.
+
+  Примечание. memory новой string UTF-8  будет выделена с помощью `malloc` и, следовательно, должна быть освобождена с помощью `free`.
+
+  примечание: `utf8proc_map` просто вызывает `utf8proc_decompose`, за которым следует `utf8proc_reencode`, и приложения, требующие большего контроля над распределением memory, должны вместо этого вызывать эти две function напрямую.
+
+  </details>
 
   **Реализация C:** [utf8proc.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-769)
 
@@ -3415,6 +3717,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: элементы array, на которые указывает `str`, должны находиться в диапазоне от `0x0000` до `0x10FFFF`. В противном случае программа может выйти из строя!
+
+  </details>
+
   **Реализация C:** [utf8proc.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-624)
 
   Источник: [utf8proc.h:589](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L589) · [utf8proc.h:612](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L612)
@@ -3434,6 +3743,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   ```lm2
   db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: объем свободного пространства, на который указывает `buffer`, должен превышать объем входных данных на один byte, а записи array, на который указывает `str`, должны находиться в диапазоне от `0x0000` до `0x10FFFF`. В противном случае программа может выйти из строя!
+
+  </details>
 
   **Реализация C:** [utf8proc.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-745)
 
@@ -3525,6 +3841,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   db\document\mongo_c_driver\utf8proc_version()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должен следовать правилам семантического управления версиями (semver.org), основанным на совместимости с API.  (Обратите внимание, что номер версии общей библиотеки будет другим, поскольку он основан на совместимости ABI.):
+
+  </details>
+
   **Реализация C:** [utf8proc.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=ru#line-99)
 
   Источник: [utf8proc.c:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.c#L94) · [utf8proc.h:453](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L453)
@@ -3551,6 +3874,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   ```lm2
   db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Истинно, если версия libmongoc больше или равна требуемой версии.
+
+  </details>
 
   **Реализация C:** [mongoc-version-functions.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-74)
 
@@ -3598,6 +3928,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
 
   **Форма вызова `mongoc_get_major_version`:** Не удалось разрешить извлечённое исходное объявление
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вспомогательная function для возврата основной версии библиотеки во время выполнения.
+
+  </details>
+
   **Реализация C:** [mongoc-version-functions.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-28)
 
   Источник: [mongoc-version-functions.c:22](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L22) · [mongoc-version-functions.h:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L30)
@@ -3616,6 +3953,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   db\document\mongo_c_driver\mongoc_get_micro_version()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вспомогательная function для возврата микроверсии библиотеки во время выполнения.
+
+  </details>
+
   **Реализация C:** [mongoc-version-functions.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-51)
 
   Источник: [mongoc-version-functions.c:45](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.c#L45) · [mongoc-version-functions.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-version-functions.h#L34)
@@ -3633,6 +3977,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   ```lm2
   db\document\mongo_c_driver\mongoc_get_minor_version()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вспомогательная function для возврата дополнительной версии библиотеки во время выполнения.
+
+  </details>
 
   **Реализация C:** [mongoc-version-functions.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-40)
 
@@ -3663,6 +4014,13 @@ utf8proc декодирует UTF-8, классифицирует кодовые
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вспомогательная function для возврата строковой версии библиотеки во время выполнения.
+
+  </details>
 
   **Реализация C:** [mongoc-version-functions.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=ru#line-62)
 

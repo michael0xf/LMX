@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_978eb2430789b8f5"></a>
 ## `tessAddContour`
 
+tessAddContour() - Adds a contour to be tesselated. The type of the vertex coordinates is assumed to be TESSreal. Parameters: tess - pointer to tesselator object. size - number of coordinates per vertex. Must be 2 or 3. pointer - pointer to the first coordinate of the first vertex in the array. stride - defines offset in bytes between consecutive vertices. count - number of vertices in contour.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -47,8 +49,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 void tessAddContour ( TESStesselator * tess , int size , const void * pointer , int stride , int count )
 ```
-
-tessAddContour() - Adds a contour to be tesselated. The type of the vertex coordinates is assumed to be TESSreal. Parameters: tess - pointer to tesselator object. size - number of coordinates per vertex. Must be 2 or 3. pointer - pointer to the first coordinate of the first vertex in the array. stride - defines offset in bytes between consecutive vertices. count - number of vertices in contour.
 
 **Native result:** `void`.
 
@@ -68,6 +68,8 @@ Source: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e9
 <a id="method-capi_5e43d201f0e80eea"></a>
 ## `tessDeleteTess`
 
+tessDeleteTess() - Deletes a tesselator. Parameters: tess - pointer to tesselator object to be deleted.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -77,8 +79,6 @@ Source: [tesselator.h:200](https://github.com/memononen/libtess2/blob/8dbd6483e9
 ```c
 void tessDeleteTess ( TESStesselator * tess )
 ```
-
-tessDeleteTess() - Deletes a tesselator. Parameters: tess - pointer to tesselator object to be deleted.
 
 **Native result:** `void`.
 
@@ -98,6 +98,8 @@ Source: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e9
 <a id="method-capi_91d3e09bf582cb8b"></a>
 ## `tessGetElementCount`
 
+tessGetElementCount() - Returns number of elements in the the tesselated output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -109,8 +111,6 @@ Source: [tesselator.h:195](https://github.com/memononen/libtess2/blob/8dbd6483e9
 ```c
 int tessGetElementCount ( TESStesselator * tess )
 ```
-
-tessGetElementCount() - Returns number of elements in the the tesselated output.
 
 **Native result:** `int`.
 
@@ -130,6 +130,8 @@ Source: [tesselator.h:241](https://github.com/memononen/libtess2/blob/8dbd6483e9
 <a id="method-capi_79947d17440aa25a"></a>
 ## `tessGetElements`
 
+tessGetElements() - Returns pointer to the first element.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -141,8 +143,6 @@ Source: [tesselator.h:241](https://github.com/memononen/libtess2/blob/8dbd6483e9
 ```c
 const TESSindex * tessGetElements ( TESStesselator * tess )
 ```
-
-tessGetElements() - Returns pointer to the first element.
 
 **Native result:** `const TESSindex *`.
 
@@ -162,6 +162,8 @@ Source: [tesselator.h:244](https://github.com/memononen/libtess2/blob/8dbd6483e9
 <a id="method-capi_491fe1e976dbd214"></a>
 ## `tessGetStatus`
 
+Return the success or failure status. If tessTesselate fails (or will fail, e.g. after invalid data is passed to tessAddContour), this can indicate more specifically why. It can also be checked after tessAddContour to see whether to bail out early.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -173,8 +175,6 @@ Source: [tesselator.h:244](https://github.com/memononen/libtess2/blob/8dbd6483e9
 ```c
 TESSstatus tessGetStatus ( TESStesselator * tess )
 ```
-
-Return the success or failure status. If tessTesselate fails (or will fail, e.g. after invalid data is passed to tessAddContour), this can indicate more specifically why. It can also be checked after tessAddContour to see whether to bail out early.
 
 **Native result:** `TESSstatus`.
 
@@ -194,6 +194,8 @@ Source: [tesselator.h:253](https://github.com/memononen/libtess2/blob/8dbd6483e9
 <a id="method-capi_26428dc780dcabde"></a>
 ## `tessGetVertexCount`
 
+tessGetVertexCount() - Returns number of vertices in the tesselated output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -205,8 +207,6 @@ Source: [tesselator.h:253](https://github.com/memononen/libtess2/blob/8dbd6483e9
 ```c
 int tessGetVertexCount ( TESStesselator * tess )
 ```
-
-tessGetVertexCount() - Returns number of vertices in the tesselated output.
 
 **Native result:** `int`.
 
@@ -238,6 +238,8 @@ Source: [tesselator.h:229](https://github.com/memononen/libtess2/blob/8dbd6483e9
 <a id="method-capi_23b1ed6ae05fe9de"></a>
 ## `tessGetVertexIndices`
 
+tessGetVertexIndices() - Returns pointer to first vertex index. Vertex indices can be used to map the generated vertices to the original vertices. Every point added using tessAddContour() will get a new index starting at 0. New vertices generated at the intersections of segments are assigned value TESS_UNDEF.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -249,8 +251,6 @@ Source: [tesselator.h:229](https://github.com/memononen/libtess2/blob/8dbd6483e9
 ```c
 const TESSindex * tessGetVertexIndices ( TESStesselator * tess )
 ```
-
-tessGetVertexIndices() - Returns pointer to first vertex index. Vertex indices can be used to map the generated vertices to the original vertices. Every point added using tessAddContour() will get a new index starting at 0. New vertices generated at the intersections of segments are assigned value TESS_UNDEF.
 
 **Native result:** `const TESSindex *`.
 
@@ -270,6 +270,8 @@ Source: [tesselator.h:235](https://github.com/memononen/libtess2/blob/8dbd6483e9
 <a id="method-capi_837d0492d29616a5"></a>
 ## `tessGetVertices`
 
+tessGetVertices() - Returns pointer to first coordinate of first vertex.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -281,8 +283,6 @@ Source: [tesselator.h:235](https://github.com/memononen/libtess2/blob/8dbd6483e9
 ```c
 const TESSreal * tessGetVertices ( TESStesselator * tess )
 ```
-
-tessGetVertices() - Returns pointer to first coordinate of first vertex.
 
 **Native result:** `const TESSreal *`.
 
@@ -302,6 +302,8 @@ Source: [tesselator.h:232](https://github.com/memononen/libtess2/blob/8dbd6483e9
 <a id="method-capi_0523c7767eee8e2b"></a>
 ## `tessNewTess`
 
+Example use:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -314,13 +316,6 @@ Source: [tesselator.h:232](https://github.com/memononen/libtess2/blob/8dbd6483e9
 TESStesselator * tessNewTess ( TESSalloc * alloc )
 ```
 
-Example use:
-
-tessNewTess() - Creates a new tesselator.
-Use tessDeleteTess() to delete the tesselator.
-Parameters:
-alloc - pointer to a filled TESSalloc struct or NULL to use default malloc based allocator.
-
 **Result:** new tesselator object.
 
 **Call shape [`tessNewTess`](../geo.lm2#L5595):**
@@ -328,6 +323,16 @@ alloc - pointer to a filled TESSalloc struct or NULL to use default malloc based
 ```lm2
 geo\tessellation\libtess2\tessNewTess(input_alloc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+tessNewTess() - Creates a new tesselator.
+Use tessDeleteTess() to delete the tesselator.
+Parameters:
+alloc - pointer to a filled TESSalloc struct or NULL to use default malloc based allocator.
+
+</details>
 
 **C implementation:** [tess.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-601)
 
@@ -338,6 +343,8 @@ Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e9
 
 <a id="method-capi_62ed488404da0ee2"></a>
 ## `tessSetOption`
+
+tessSetOption() - Toggles optional tessellation parameters Parameters: option - one of TessOption value - 1 if enabled, 0 if disabled.
 
 ### Arguments
 
@@ -350,8 +357,6 @@ Source: [tesselator.h:180](https://github.com/memononen/libtess2/blob/8dbd6483e9
 ```c
 void tessSetOption ( TESStesselator * tess , int option , int value )
 ```
-
-tessSetOption() - Toggles optional tessellation parameters Parameters: option - one of TessOption value - 1 if enabled, 0 if disabled.
 
 **Native result:** `void`.
 
@@ -371,6 +376,8 @@ Source: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e9
 <a id="method-capi_c8e1f5868b0f5b0f"></a>
 ## `tessTesselate`
 
+tessTesselate() - tesselate contours. Parameters: tess - pointer to tesselator object. windingRule - winding rules used for tesselation, must be one of TessWindingRule. elementType - defines the tesselation result element type, must be one of TessElementType. polySize - defines maximum vertices per polygons if output is polygons. vertexSize - defines the number of coordinates in tesselation result vertex, must be 2 or 3. normal - defines the normal of the input contours, of null the normal is calculated automatically.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -387,8 +394,6 @@ Source: [tesselator.h:210](https://github.com/memononen/libtess2/blob/8dbd6483e9
 ```c
 int tessTesselate ( TESStesselator * tess , int windingRule , int elementType , int polySize , int vertexSize , const TESSreal * normal )
 ```
-
-tessTesselate() - tesselate contours. Parameters: tess - pointer to tesselator object. windingRule - winding rules used for tesselation, must be one of TessWindingRule. elementType - defines the tesselation result element type, must be one of TessElementType. polySize - defines maximum vertices per polygons if output is polygons. vertexSize - defines the number of coordinates in tesselation result vertex, must be 2 or 3. normal - defines the normal of the input contours, of null the normal is calculated automatically.
 
 **Result:** 1 if succeed, 0 if failed (tessGetStatus can be used after to get a more
 specific failure status)

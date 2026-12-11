@@ -107,6 +107,8 @@ Source: [win32.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_6c985de3d60a1217"></a>
 ## `dictAdd`
 
+Add an element to the target hash table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -120,8 +122,6 @@ Source: [win32.h:26](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 static int dictAdd ( dict * ht , void * key , void * val )
 ```
-
-Add an element to the target hash table
 
 **Native result:** `int`.
 
@@ -141,6 +141,8 @@ Source: [dict.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_b88b58751d0c0b8d"></a>
 ## `dictCreate`
 
+Create a new hash table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -153,8 +155,6 @@ Source: [dict.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 static dict * dictCreate ( dictType * type , void * privDataPtr )
 ```
-
-Create a new hash table
 
 **Native result:** `dict *`.
 
@@ -174,6 +174,8 @@ Source: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_84f36d21d82a24e4"></a>
 ## `dictDelete`
 
+Search and remove an element
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -186,8 +188,6 @@ Source: [dict.c:73](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 static int dictDelete ( dict * ht , const void * key )
 ```
-
-Search and remove an element
 
 **Native result:** `int`.
 
@@ -207,6 +207,8 @@ Source: [dict.c:193](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_eab6179b517c14eb"></a>
 ## `dictExpand`
 
+Expand or create the hashtable
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -219,8 +221,6 @@ Source: [dict.c:193](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 static int dictExpand ( dict * ht , unsigned long size )
 ```
-
-Expand or create the hashtable
 
 **Native result:** `int`.
 
@@ -271,6 +271,8 @@ Source: [dict.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_b61fc4bffd70b419"></a>
 ## `dictGenHashFunction`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -283,11 +285,6 @@ Source: [dict.h:121](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 static unsigned int dictGenHashFunction ( const unsigned char * buf , int len )
 ```
-
-API
-
-Generic hash function (a popular one from Bernstein).
-I tested a few and this was the best.
 
 **Native result:** `unsigned int`.
 
@@ -308,6 +305,14 @@ int: matches observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Generic hash function (a popular one from Bernstein).
+I tested a few and this was the best.
+
+</details>
 
 **C implementation:** [dict.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fdict.c&lang=en#line-54)
 
@@ -378,6 +383,8 @@ Source: [dict.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_eec8535436eb8863"></a>
 ## `dictRelease`
 
+Clear & Release the hash table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -387,8 +394,6 @@ Source: [dict.h:123](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 static void dictRelease ( dict * ht )
 ```
-
-Clear & Release the hash table
 
 **Native result:** `void`.
 
@@ -408,6 +413,8 @@ Source: [dict.c:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_e0afef6809a7fa0e"></a>
 ## `dictReplace`
 
+Add an element, discarding the old if the key already exists. Return 1 if the key was added from scratch, 0 if there was already an element with such key and dictReplace() just performed a value update operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -421,8 +428,6 @@ Source: [dict.c:249](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 static int dictReplace ( dict * ht , void * key , void * val )
 ```
-
-Add an element, discarding the old if the key already exists. Return 1 if the key was added from scratch, 0 if there was already an element with such key and dictReplace() just performed a value update operation.
 
 **Native result:** `int`.
 
@@ -442,6 +447,8 @@ Source: [dict.c:165](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_c20f64d947d812e6"></a>
 ## `ffc_from_chars_double`
 
+When included from a FFC_IMPL translation unit, the critical-path API functions are declared always_inline so GCC inlines them at call sites in the same TU. In non-FFC_IMPL TUs the declarations are plain extern.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -455,8 +462,6 @@ Source: [dict.c:165](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 ffc_result ffc_from_chars_double ( const char * start , const char * end , double * out )
 ```
-
-When included from a FFC_IMPL translation unit, the critical-path API functions are declared always_inline so GCC inlines them at call sites in the same TU. In non-FFC_IMPL TUs the declarations are plain extern.
 
 **Native result:** `ffc_result`.
 
@@ -619,6 +624,8 @@ Source: [ffc.h:211](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_1d9bc786dd3ccf3f"></a>
 ## `ffc_parse_double_simple`
 
+A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -632,8 +639,6 @@ Source: [ffc.h:211](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 double ffc_parse_double_simple ( size_t len , const char * input , ffc_outcome * outcome )
 ```
-
-A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
 
 **Native result:** `double`.
 
@@ -685,6 +690,8 @@ Source: [ffc.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_51d67e7a15bf968f"></a>
 ## `ffc_parse_float_simple`
 
+A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -698,8 +705,6 @@ Source: [ffc.h:262](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 float ffc_parse_float_simple ( size_t len , const char * s , ffc_outcome * outcome )
 ```
-
-A simplified API; the result will be 0.0 on error, not uninitialized. If outcome is null, it will not be written to
 
 **Native result:** `float`.
 
@@ -818,6 +823,8 @@ Source: [ffc.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_155d64650e0de4f0"></a>
 ## `ffc_parse_i64_simple`
 
+A simplified API; the result will be 0 on error, not uninitialized. If outcome is null, it will not be written to
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -832,8 +839,6 @@ Source: [ffc.h:266](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 int64_t ffc_parse_i64_simple ( size_t len , const char * input , int base , ffc_outcome * outcome )
 ```
-
-A simplified API; the result will be 0 on error, not uninitialized. If outcome is null, it will not be written to
 
 **Native result:** `int64_t`.
 
@@ -902,6 +907,8 @@ Source: [ffc.h:304](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_47c6178c8c2bca40"></a>
 ## `ffc_parse_options_default`
 
+section: parse
+
 ### Arguments
 
 No arguments.
@@ -911,8 +918,6 @@ No arguments.
 ```c
 ffc_parse_options ffc_parse_options_default ( void )
 ```
-
-section: parse
 
 **Native result:** `ffc_parse_options`.
 
@@ -1094,6 +1099,8 @@ Source: [macosx.h:48](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 <a id="method-capi_622ed1acc07f52ac"></a>
 ## `freeReplyObject`
 
+Function to free the reply objects hiredis returns by default.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1103,10 +1110,6 @@ Source: [macosx.h:48](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 ```c
 void freeReplyObject ( void * reply )
 ```
-
-Function to free the reply objects hiredis returns by default.
-
-Free a reply object
 
 **Native result:** `void`.
 
@@ -1135,6 +1138,13 @@ Supply a Redis host and port or a Unix socket. The default address is 127.0.0.1:
 ```lm2
 db\redis\hiredis\freeReplyObject(input_reply)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Free a reply object
+
+</details>
 
 **C implementation:** [hiredis.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-91)
 
@@ -1306,6 +1316,8 @@ Source: [alloc.h:87](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_5f2e7f93f9abcdca"></a>
 ## `hiredisResetAllocators`
 
+Reset allocators to use libc defaults
+
 ### Arguments
 
 No arguments.
@@ -1313,8 +1325,6 @@ No arguments.
 ```c
 void hiredisResetAllocators ( void )
 ```
-
-Reset allocators to use libc defaults
 
 **Native result:** `void`.
 
@@ -1334,6 +1344,8 @@ Source: [alloc.c:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_1deb0c51eaec7ca4"></a>
 ## `hiredisSetAllocators`
 
+Override hiredis' allocators with ones supplied by the user
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1345,8 +1357,6 @@ Source: [alloc.c:53](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 hiredisAllocFuncs hiredisSetAllocators ( hiredisAllocFuncs * ha )
 ```
-
-Override hiredis' allocators with ones supplied by the user
 
 **Native result:** `hiredisAllocFuncs`.
 
@@ -1733,6 +1743,8 @@ Source: [hiredis.h:348](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_22ad5640fbe781bb"></a>
 ## `redisAppendFormattedCommand`
 
+Write a formatted command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1746,8 +1758,6 @@ Source: [hiredis.h:348](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 int redisAppendFormattedCommand ( redisContext * c , const char * cmd , size_t len )
 ```
-
-Write a formatted command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
 
 **Native result:** `int`.
 
@@ -1999,6 +2009,8 @@ Source: [async.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 <a id="method-capi_6ec48896532c5ceb"></a>
 ## `redisAsyncConnectWithOptions`
 
+Functions that proxy to hiredis
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2010,8 +2022,6 @@ Source: [async.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 ```c
 redisAsyncContext * redisAsyncConnectWithOptions ( const redisOptions * options )
 ```
-
-Functions that proxy to hiredis
 
 **Native result:** `redisAsyncContext *`.
 
@@ -2043,6 +2053,8 @@ Source: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 <a id="method-capi_58e2fd3c29629174"></a>
 ## `redisAsyncDisconnect`
 
+Tries to do a clean disconnect from Redis, meaning it stops new commands from being issued, but tries to flush the output buffer and execute callbacks for all remaining replies. When this function is called from a callback, there might be more replies and we can safely defer disconnecting to redisProcessCallbacks(). Otherwise, we can only disconnect immediately when there are no pending callbacks.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2052,8 +2064,6 @@ Source: [async.h:118](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 ```c
 void redisAsyncDisconnect ( redisAsyncContext * ac )
 ```
-
-Tries to do a clean disconnect from Redis, meaning it stops new commands from being issued, but tries to flush the output buffer and execute callbacks for all remaining replies. When this function is called from a callback, there might be more replies and we can safely defer disconnecting to redisProcessCallbacks(). Otherwise, we can only disconnect immediately when there are no pending callbacks.
 
 **Native result:** `void`.
 
@@ -2127,6 +2137,8 @@ Source: [async.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 <a id="method-capi_90ab66d82a8938c0"></a>
 ## `redisAsyncFree`
 
+Free the async context. When this function is called from a callback, control needs to be returned to redisProcessCallbacks() before actual free'ing. To do so, a flag is set on the context which is picked up by redisProcessCallbacks(). Otherwise, the context is immediately free'd.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2136,8 +2148,6 @@ Source: [async.h:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 ```c
 void redisAsyncFree ( redisAsyncContext * ac )
 ```
-
-Free the async context. When this function is called from a callback, control needs to be returned to redisProcessCallbacks() before actual free'ing. To do so, a flag is set on the context which is picked up by redisProcessCallbacks(). Otherwise, the context is immediately free'd.
 
 **Native result:** `void`.
 
@@ -2157,6 +2167,8 @@ Source: [async.c:411](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 <a id="method-capi_3ec6cf1138b5bda5"></a>
 ## `redisAsyncHandleRead`
 
+Handle read/write events
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2167,11 +2179,6 @@ Source: [async.c:411](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 void redisAsyncHandleRead ( redisAsyncContext * ac )
 ```
 
-Handle read/write events
-
-This function should be called when the socket is readable.
-It processes all replies that can be read and executes their callbacks.
-
 **Native result:** `void`.
 
 **Call shape [`redisAsyncHandleRead`](../db.lm2#L20162):**
@@ -2179,6 +2186,14 @@ It processes all replies that can be read and executes their callbacks.
 ```lm2
 db\redis\hiredis\redisAsyncHandleRead(input_ac)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function should be called when the socket is readable.
+It processes all replies that can be read and executes their callbacks.
+
+</details>
 
 **C implementation:** [async.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.c&lang=en#line-724)
 
@@ -2497,6 +2512,8 @@ Source: [async.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 <a id="method-capi_0105c75108213bcd"></a>
 ## `redisBufferRead`
 
+Use this function to handle a read event on the descriptor. It will try and read some bytes from the socket and feed them to the reply parser.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2508,11 +2525,6 @@ Source: [async.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 ```c
 int redisBufferRead ( redisContext * c )
 ```
-
-Use this function to handle a read event on the descriptor. It will try and read some bytes from the socket and feed them to the reply parser.
-
-After this function is called, you may use redisGetReplyFromReader to
-see if there is a reply available.
 
 **Native result:** `int`.
 
@@ -2534,6 +2546,14 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+After this function is called, you may use redisGetReplyFromReader to
+see if there is a reply available.
+
+</details>
+
 **C implementation:** [hiredis.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-983)
 
 Source: [hiredis.c:978](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.c#L978) · [hiredis.h:330](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L330)
@@ -2543,6 +2563,8 @@ Source: [hiredis.c:978](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 <a id="method-capi_a52bcefafbc2c14e"></a>
 ## `redisBufferWrite`
+
+Write the output buffer to the socket.
 
 ### Arguments
 
@@ -2556,15 +2578,6 @@ Source: [hiredis.c:978](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 int redisBufferWrite ( redisContext * c , int * done )
 ```
-
-Write the output buffer to the socket.
-
-Returns REDIS_OK when the buffer is empty, or (a part of) the buffer was
-successfully written to the socket. When the buffer is empty after the
-write operation, "done" is set to 1 (if given).
-
-Returns REDIS_ERR if an unrecoverable error occurred in the underlying
-c->funcs->write function.
 
 **Native result:** `int`.
 
@@ -2585,6 +2598,18 @@ int: matches observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns REDIS_OK when the buffer is empty, or (a part of) the buffer was
+successfully written to the socket. When the buffer is empty after the
+write operation, "done" is set to 1 (if given).
+
+Returns REDIS_ERR if an unrecoverable error occurred in the underlying
+c->funcs->write function.
+
+</details>
 
 **C implementation:** [hiredis.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-1011)
 
@@ -2760,6 +2785,8 @@ Source: [hiredis.h:357](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_0f369f836396b201"></a>
 ## `redisConnect`
 
+Connect to a Redis instance. On error the field error in the returned context will be set to the return value of the error function. When no set of reply functions is given, the default set will be used.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2772,8 +2799,6 @@ Source: [hiredis.h:357](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 redisContext * redisConnect ( const char * ip , int port )
 ```
-
-Connect to a Redis instance. On error the field error in the returned context will be set to the return value of the error function. When no set of reply functions is given, the default set will be used.
 
 **Native result:** `redisContext *`.
 
@@ -3292,6 +3317,8 @@ Source: [net.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 <a id="method-capi_128bca8e69906960"></a>
 ## `redisCreateSSLContext`
 
+Helper function to initialize an OpenSSL context that can be used to initiate SSL connections.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3309,7 +3336,16 @@ Source: [net.h:45](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 redisSSLContext * redisCreateSSLContext ( const char * cacert_filename , const char * capath , const char * cert_filename , const char * private_key_filename , const char * server_name , redisSSLContextError * error )
 ```
 
-Helper function to initialize an OpenSSL context that can be used to initiate SSL connections.
+**Native result:** `redisSSLContext *`.
+
+**Call shape [`redisCreateSSLContext`](../db.lm2#L17772):**
+
+```lm2
+db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 cacert_filename is an optional name of a CA certificate/bundle file to load
 and use for validation.
@@ -3331,13 +3367,7 @@ If error is non-null, it will be populated in case the context creation fails
 
 redisSSLContext helper context initialization.
 
-**Native result:** `redisSSLContext *`.
-
-**Call shape [`redisCreateSSLContext`](../db.lm2#L17772):**
-
-```lm2
-db\redis\hiredis\redisCreateSSLContext(input_cacert_filename input_capath input_cert_filename input_private_key_filename input_server_name input_error)
-```
+</details>
 
 **C implementation:** [ssl.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-251)
 
@@ -3348,6 +3378,8 @@ Source: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 <a id="method-capi_45a93c32c3d73347"></a>
 ## `redisCreateSSLContextWithOptions`
+
+Helper function to initialize an OpenSSL context that can be used to initiate SSL connections. This is a more extensible version of redisCreateSSLContext().
 
 ### Arguments
 
@@ -3362,13 +3394,6 @@ Source: [ssl.c:247](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 redisSSLContext * redisCreateSSLContextWithOptions ( redisSSLOptions * options , redisSSLContextError * error )
 ```
 
-Helper function to initialize an OpenSSL context that can be used to initiate SSL connections. This is a more extensible version of redisCreateSSLContext().
-
-options contains a structure of SSL options to use.
-
-If error is non-null, it will be populated in case the context creation fails
-(returning a NULL).
-
 **Native result:** `redisSSLContext *`.
 
 **Call shape [`redisCreateSSLContextWithOptions`](../db.lm2#L18881):**
@@ -3376,6 +3401,16 @@ If error is non-null, it will be populated in case the context creation fails
 ```lm2
 db\redis\hiredis\redisCreateSSLContextWithOptions(input_options input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+options contains a structure of SSL options to use.
+
+If error is non-null, it will be populated in case the context creation fails
+(returning a NULL).
+
+</details>
 
 **C implementation:** [ssl.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-312)
 
@@ -3386,6 +3421,8 @@ Source: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722
 
 <a id="method-capi_955be16b68d646f4"></a>
 ## `redisEnableKeepAlive`
+
+Enable connection KeepAlive.
 
 ### Arguments
 
@@ -3398,8 +3435,6 @@ Source: [hiredis_ssl.h:144](https://github.com/redis/hiredis/blob/644e39907c7722
 ```c
 int redisEnableKeepAlive ( redisContext * c )
 ```
-
-Enable connection KeepAlive.
 
 **Native result:** `int`.
 
@@ -3480,6 +3515,8 @@ Source: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_b605fa0d5546549d"></a>
 ## `redisFormatCommandArgv`
 
+Format a command according to the Redis protocol. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3494,8 +3531,6 @@ Source: [hiredis.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 long long redisFormatCommandArgv ( char * * target , int argc , const char * * argv , const size_t * argvlen )
 ```
-
-Format a command according to the Redis protocol. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
 
 **Native result:** `long long`.
 
@@ -3515,6 +3550,8 @@ Source: [hiredis.c:644](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_4a84191e1a0e863d"></a>
 ## `redisFormatSdsCommandArgv`
 
+Format a command according to the Redis protocol using an sds string and sdscatfmt for the processing of arguments. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3529,8 +3566,6 @@ Source: [hiredis.c:644](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 long long redisFormatSdsCommandArgv ( sds * target , int argc , const char * * argv , const size_t * argvlen )
 ```
-
-Format a command according to the Redis protocol using an sds string and sdscatfmt for the processing of arguments. This function takes the number of arguments, an array with arguments and an array with their lengths. If the latter is set to NULL, strlen will be used to compute the argument lengths.
 
 **Native result:** `long long`.
 
@@ -3656,6 +3691,8 @@ Source: [hiredis.h:329](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_fbc98851836ec6dd"></a>
 ## `redisFreeSSLContext`
 
+Free a previously created OpenSSL context.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3665,8 +3702,6 @@ Source: [hiredis.h:329](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 void redisFreeSSLContext ( redisSSLContext * redis_ssl_ctx )
 ```
-
-Free a previously created OpenSSL context.
 
 **Native result:** `void`.
 
@@ -3727,6 +3762,8 @@ Source: [hiredis.h:145](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_f7ac7d2f306ce3e6"></a>
 ## `redisGetReply`
 
+In a blocking context, this function first checks if there are unconsumed replies to return and returns one if so. Otherwise, it flushes the output buffer to the socket and reads until it has a reply. In a non-blocking context, it will return unconsumed replies until there are no more.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3739,8 +3776,6 @@ Source: [hiredis.h:145](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 int redisGetReply ( redisContext * c , void * * reply )
 ```
-
-In a blocking context, this function first checks if there are unconsumed replies to return and returns one if so. Otherwise, it flushes the output buffer to the socket and reads until it has a reply. In a non-blocking context, it will return unconsumed replies until there are no more.
 
 **Native result:** `int`.
 
@@ -3760,6 +3795,8 @@ Source: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_fa0c23fefdb1d5e7"></a>
 ## `redisGetReplyFromReader`
 
+Get a reply from our reader or set an error in the context.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3772,8 +3809,6 @@ Source: [hiredis.h:333](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 int redisGetReplyFromReader ( redisContext * c , void * * reply )
 ```
-
-Get a reply from our reader or set an error in the context.
 
 **Native result:** `int`.
 
@@ -3793,6 +3828,8 @@ Source: [hiredis.c:1051](https://github.com/redis/hiredis/blob/644e39907c7722a99
 <a id="method-capi_5b6ff81e5e32a64c"></a>
 ## `redisInitOpenSSL`
 
+Helper function to initialize the OpenSSL library.
+
 ### Arguments
 
 No arguments.
@@ -3803,12 +3840,6 @@ No arguments.
 int redisInitOpenSSL ( void )
 ```
 
-Helper function to initialize the OpenSSL library.
-
-OpenSSL requires one-time initialization before it can be used. Callers should
-call this function only once, and only if OpenSSL is not directly initialized
-elsewhere.
-
 **Native result:** `int`.
 
 **Call shape [`redisInitOpenSSL`](../db.lm2#L19479):**
@@ -3816,6 +3847,15 @@ elsewhere.
 ```lm2
 db\redis\hiredis\redisInitOpenSSL()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+OpenSSL requires one-time initialization before it can be used. Callers should
+call this function only once, and only if OpenSSL is not directly initialized
+elsewhere.
+
+</details>
 
 **C implementation:** [ssl.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-188)
 
@@ -3826,6 +3866,8 @@ Source: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722
 
 <a id="method-capi_881242c51dc4465a"></a>
 ## `redisInitiateSSL`
+
+Initiate SSL/TLS negotiation on a provided OpenSSL SSL object.
 
 ### Arguments
 
@@ -3839,8 +3881,6 @@ Source: [hiredis_ssl.h:108](https://github.com/redis/hiredis/blob/644e39907c7722
 ```c
 int redisInitiateSSL ( redisContext * c , struct ssl_st * ssl )
 ```
-
-Initiate SSL/TLS negotiation on a provided OpenSSL SSL object.
 
 **Native result:** `int`.
 
@@ -3860,6 +3900,8 @@ Source: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722
 <a id="method-capi_bbf6dab8cef20c5c"></a>
 ## `redisInitiateSSLWithContext`
 
+Initiate SSL on an existing redisContext.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3873,7 +3915,16 @@ Source: [hiredis_ssl.h:171](https://github.com/redis/hiredis/blob/644e39907c7722
 int redisInitiateSSLWithContext ( redisContext * c , redisSSLContext * redis_ssl_ctx )
 ```
 
-Initiate SSL on an existing redisContext.
+**Native result:** `int`.
+
+**Call shape [`redisInitiateSSLWithContext`](../db.lm2#L18787):**
+
+```lm2
+db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This is similar to redisInitiateSSL() but does not require the caller
 to directly interact with OpenSSL, and instead uses a redisSSLContext
@@ -3882,13 +3933,7 @@ previously created using redisCreateSSLContext().
 A wrapper around redisSSLConnect() for users who use redisSSLContext and don't
 manage their own SSL objects.
 
-**Native result:** `int`.
-
-**Call shape [`redisInitiateSSLWithContext`](../db.lm2#L18787):**
-
-```lm2
-db\redis\hiredis\redisInitiateSSLWithContext(input_c input_redis_ssl_ctx)
-```
+</details>
 
 **C implementation:** [ssl.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-508)
 
@@ -5897,6 +5942,8 @@ Source: [redismoduleapi.h:76](https://github.com/redis/hiredis/blob/644e39907c77
 <a id="method-capi_512bbb171abeae85"></a>
 ## `redisModuleCompatibilityCheck`
 
+Check if Redis version is compatible with the adapter.
+
 ### Arguments
 
 No arguments.
@@ -5906,8 +5953,6 @@ No arguments.
 ```c
 static inline int redisModuleCompatibilityCheck ( void )
 ```
-
-Check if Redis version is compatible with the adapter.
 
 **Native result:** `int`.
 
@@ -6478,6 +6523,8 @@ Source: [poll.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_84c7c7d74a5b2376"></a>
 ## `redisPollTick`
 
+Poll for io, handling any pending callbacks. The timeout argument can be positive to wait for a maximum given time for IO, zero to poll, or negative to wait forever
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6490,8 +6537,6 @@ Source: [poll.h:159](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 static int redisPollTick ( redisAsyncContext * ac , double timeout )
 ```
-
-Poll for io, handling any pending callbacks. The timeout argument can be positive to wait for a maximum given time for IO, zero to poll, or negative to wait forever
 
 **Native result:** `int`.
 
@@ -6585,6 +6630,8 @@ Source: [hiredis.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_b43120338b695dd9"></a>
 ## `redisReaderCreateWithFunctions`
 
+Public API for the protocol parser.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6596,8 +6643,6 @@ Source: [hiredis.h:134](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 redisReader * redisReaderCreateWithFunctions ( redisReplyObjectFunctions * fn )
 ```
-
-Public API for the protocol parser.
 
 **Native result:** `redisReader *`.
 
@@ -6720,6 +6765,8 @@ Source: [read.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_44152a5735857fa5"></a>
 ## `redisReconnect`
 
+Reconnect the given context using the saved information.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6731,14 +6778,6 @@ Source: [read.h:124](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 int redisReconnect ( redisContext * c )
 ```
-
-Reconnect the given context using the saved information.
-
-This re-uses the exact same connect options as in the initial connection.
-host, ip (or path), timeout and bind address are reused,
-flags are used unmodified from the existing context.
-
-Returns REDIS_OK on successful connect or REDIS_ERR otherwise.
 
 **Native result:** `int`.
 
@@ -6760,6 +6799,17 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This re-uses the exact same connect options as in the initial connection.
+host, ip (or path), timeout and bind address are reused,
+flags are used unmodified from the existing context.
+
+Returns REDIS_OK on successful connect or REDIS_ERR otherwise.
+
+</details>
+
 **C implementation:** [hiredis.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.c&lang=en#line-771)
 
 Source: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L312) · [hiredis.h:321](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis.h#L321)
@@ -6769,6 +6819,8 @@ Source: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992
 
 <a id="method-capi_568167b3f322b8d6"></a>
 ## `redisSSLContextGetError`
+
+Return the error message corresponding with the specified error code.
 
 ### Arguments
 
@@ -6781,10 +6833,6 @@ Source: [hiredis.h:312](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 const char * redisSSLContextGetError ( redisSSLContextError error )
 ```
-
-Return the error message corresponding with the specified error code.
-
-redisSSLContext helper context destruction.
 
 **Native result:** `const char *`.
 
@@ -6806,6 +6854,13 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+redisSSLContext helper context destruction.
+
+</details>
+
 **C implementation:** [ssl.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fssl.c&lang=en#line-202)
 
 Source: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L102) · [hiredis_ssl.h:106](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e54f892f4d416a910bd/hiredis_ssl.h#L106) · [ssl.c:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/ssl.c#L198) · [hiredis_ssl.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hiredis/hiredis_ssl.h#L102)
@@ -6815,6 +6870,8 @@ Source: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 <a id="method-capi_689f3fd55904c3b9"></a>
 ## `redisSetPushCallback`
+
+Set a user provided RESP3 PUSH handler and return any old one set.
 
 ### Arguments
 
@@ -6828,8 +6885,6 @@ Source: [ssl.c:198](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 redisPushFn * redisSetPushCallback ( redisContext * c , redisPushFn * fn )
 ```
-
-Set a user provided RESP3 PUSH handler and return any old one set.
 
 **Native result:** `redisPushFn *`.
 
@@ -6879,6 +6934,8 @@ Source: [net.h:54](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 <a id="method-capi_fab36c0cf739fdb4"></a>
 ## `redisSetTcpUserTimeout`
 
+Set the socket option TCP_USER_TIMEOUT.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6891,8 +6948,6 @@ Source: [net.h:54](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 ```c
 int redisSetTcpUserTimeout ( redisContext * c , unsigned int timeout )
 ```
-
-Set the socket option TCP_USER_TIMEOUT.
 
 **Native result:** `int`.
 
@@ -6912,6 +6967,8 @@ Source: [hiredis.c:966](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_88032263b64c4a77"></a>
 ## `redisSetTimeout`
 
+Set read/write timeout on a blocking socket.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6924,8 +6981,6 @@ Source: [hiredis.c:966](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 int redisSetTimeout ( redisContext * c , const struct timeval tv )
 ```
-
-Set read/write timeout on a blocking socket.
 
 **Native result:** `int`.
 
@@ -7236,6 +7291,8 @@ Source: [glib.h:72](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_dbfbe2817adb86ab"></a>
 ## `redisvAppendCommand`
 
+Write a command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7249,8 +7306,6 @@ Source: [glib.h:72](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 int redisvAppendCommand ( redisContext * c , const char * format , va_list ap )
 ```
-
-Write a command to the output buffer. Use these functions in blocking mode to get a pipeline of commands.
 
 **Native result:** `int`.
 
@@ -7270,6 +7325,8 @@ Source: [hiredis.h:344](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_22af62533c2900ae"></a>
 ## `redisvAsyncCommand`
 
+Command functions for an async context. Write the command to the output buffer and register the provided callback.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7285,8 +7342,6 @@ Source: [hiredis.h:344](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 int redisvAsyncCommand ( redisAsyncContext * ac , redisCallbackFn * fn , void * privdata , const char * format , va_list ap )
 ```
-
-Command functions for an async context. Write the command to the output buffer and register the provided callback.
 
 **Native result:** `int`.
 
@@ -7306,6 +7361,8 @@ Source: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 <a id="method-capi_7574b3cb7b6069d2"></a>
 ## `redisvCommand`
 
+Issue a command to Redis. In a blocking context, it is identical to calling redisAppendCommand, followed by redisGetReply. The function will return NULL if there was an error in performing the request, otherwise it will return the reply. In a non-blocking context, it is identical to calling only redisAppendCommand and will always return NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7319,8 +7376,6 @@ Source: [async.h:141](https://github.com/redis/hiredis/blob/644e39907c7722a992a5
 ```c
 void * redisvCommand ( redisContext * c , const char * format , va_list ap )
 ```
-
-Issue a command to Redis. In a blocking context, it is identical to calling redisAppendCommand, followed by redisGetReply. The function will return NULL if there was an error in performing the request, otherwise it will return the reply. In a non-blocking context, it is identical to calling only redisAppendCommand and will always return NULL.
 
 **Native result:** `void *`.
 
@@ -7340,6 +7395,8 @@ Source: [hiredis.h:350](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_1a0bf8e8a4c09416"></a>
 ## `redisvFormatCommand`
 
+Functions to format a command according to the protocol.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7353,8 +7410,6 @@ Source: [hiredis.h:350](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 int redisvFormatCommand ( char * * target , const char * format , va_list ap )
 ```
-
-Functions to format a command according to the protocol.
 
 **Native result:** `int`.
 
@@ -7374,6 +7429,8 @@ Source: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992
 <a id="method-capi_5ea7d1363dddcc81"></a>
 ## `sdsAllocPtr`
 
+Return the pointer of the actual SDS allocation (normally SDS strings are referenced by the start of the string buffer).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7385,8 +7442,6 @@ Source: [hiredis.h:139](https://github.com/redis/hiredis/blob/644e39907c7722a992
 ```c
 void * sdsAllocPtr ( sds s )
 ```
-
-Return the pointer of the actual SDS allocation (normally SDS strings are referenced by the start of the string buffer).
 
 **Native result:** `void *`.
 
@@ -7406,6 +7461,8 @@ Source: [sds.c:288](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_c372b436a49df255"></a>
 ## `sdsAllocSize`
 
+Return the total size of the allocation of the specifed sds string, including: 1) The sds header before the pointer. 2) The string. 3) The free buffer at the end if any. 4) The implicit null term.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7417,8 +7474,6 @@ Source: [sds.c:288](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 size_t sdsAllocSize ( sds s )
 ```
-
-Return the total size of the allocation of the specifed sds string, including: 1) The sds header before the pointer. 2) The string. 3) The free buffer at the end if any. 4) The implicit null term.
 
 **Native result:** `size_t`.
 
@@ -7450,6 +7505,8 @@ Source: [sds.c:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_d65909a53c2109f9"></a>
 ## `sdsIncrLen`
 
+Increment the sds length and decrements the left free space at the end of the string according to 'incr'. Also set the null term in the new end of the string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7461,7 +7518,16 @@ Source: [sds.c:276](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 void sdsIncrLen ( sds s , int incr )
 ```
 
-Increment the sds length and decrements the left free space at the end of the string according to 'incr'. Also set the null term in the new end of the string.
+**Native result:** `void`.
+
+**Call shape [`sdsIncrLen`](../db.lm2#L19186):**
+
+```lm2
+db\redis\hiredis\sdsIncrLen(input_s input_incr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function is used in order to fix the string length after the
 user calls sdsMakeRoomFor(), writes something after the end of
@@ -7482,13 +7548,7 @@ nread = read(fd, s+oldlen, BUFFER_SIZE);
 ... check for nread <= 0 and handle it ...
 sdsIncrLen(s, nread);
 
-**Native result:** `void`.
-
-**Call shape [`sdsIncrLen`](../db.lm2#L19186):**
-
-```lm2
-db\redis\hiredis\sdsIncrLen(input_s input_incr)
-```
+</details>
 
 **C implementation:** [sds.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-317)
 
@@ -7499,6 +7559,8 @@ Source: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 <a id="method-capi_625857ea8da979dd"></a>
 ## `sdsMakeRoomFor`
+
+Low level functions exposed to the user API
 
 ### Arguments
 
@@ -7513,7 +7575,16 @@ Source: [sds.c:294](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdsMakeRoomFor ( sds s , size_t addlen )
 ```
 
-Low level functions exposed to the user API
+**Native result:** `sds`.
+
+**Call shape [`sdsMakeRoomFor`](../db.lm2#L19217):**
+
+```lm2
+db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Enlarge the free space at the end of the sds string so that the caller
 is sure that after calling this function can overwrite up to addlen
@@ -7522,13 +7593,7 @@ bytes after the end of the string, plus one more byte for nul term.
 Note: this does not change the *length* of the sds string as returned
 by sdslen(), but only the free buffer space we have.
 
-**Native result:** `sds`.
-
-**Call shape [`sdsMakeRoomFor`](../db.lm2#L19217):**
-
-```lm2
-db\redis\hiredis\sdsMakeRoomFor(input_s input_addlen)
-```
+</details>
 
 **C implementation:** [sds.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-197)
 
@@ -7539,6 +7604,8 @@ Source: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 <a id="method-capi_0e8553d2517efa63"></a>
 ## `sdsRemoveFreeSpace`
+
+Reallocate the sds string so that it has no free space at the end. The contained string remains not altered, but next concatenation operations will require a reallocation.
 
 ### Arguments
 
@@ -7552,11 +7619,6 @@ Source: [sds.c:191](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdsRemoveFreeSpace ( sds s )
 ```
 
-Reallocate the sds string so that it has no free space at the end. The contained string remains not altered, but next concatenation operations will require a reallocation.
-
-After the call, the passed sds string is no longer valid and all the
-references must be substituted with the new pointer returned by the call.
-
 **Native result:** `sds`.
 
 **Call shape [`sdsRemoveFreeSpace`](../db.lm2#L20368):**
@@ -7564,6 +7626,14 @@ references must be substituted with the new pointer returned by the call.
 ```lm2
 db\redis\hiredis\sdsRemoveFreeSpace(input_s)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+After the call, the passed sds string is no longer valid and all the
+references must be substituted with the new pointer returned by the call.
+
+</details>
 
 **C implementation:** [sds.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-250)
 
@@ -7632,6 +7702,8 @@ Source: [sds.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_1195bd3f70855df0"></a>
 ## `sds_malloc`
 
+Export the allocator used by SDS to the program using SDS. Sometimes the program SDS is linked to, may use a different set of allocators, but may want to allocate or free things that SDS will respectively free or allocate.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7644,14 +7716,6 @@ Source: [sds.h:278](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 void * sds_malloc ( size_t size )
 ```
 
-Export the allocator used by SDS to the program using SDS. Sometimes the program SDS is linked to, may use a different set of allocators, but may want to allocate or free things that SDS will respectively free or allocate.
-
-Wrappers to the allocators used by SDS. Note that SDS will actually
-just use the macros defined into sdsalloc.h in order to avoid to pay
-the overhead of function calls. Here we define these wrappers only for
-the programs SDS is linked to, if they want to touch the SDS internals
-even if they use a different allocator.
-
 **Native result:** `void *`.
 
 **Call shape [`sds_malloc`](../db.lm2#L20455):**
@@ -7659,6 +7723,17 @@ even if they use a different allocator.
 ```lm2
 db\redis\hiredis\sds_malloc(input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Wrappers to the allocators used by SDS. Note that SDS will actually
+just use the macros defined into sdsalloc.h in order to avoid to pay
+the overhead of function calls. Here we define these wrappers only for
+the programs SDS is linked to, if they want to touch the SDS internals
+even if they use a different allocator.
+
+</details>
 
 **C implementation:** [sds.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1114)
 
@@ -7701,6 +7776,8 @@ Source: [sds.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_a07f1f7b78e3037c"></a>
 ## `sdsalloc`
 
+sdsalloc() = sdsavail() + sdslen()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7712,8 +7789,6 @@ Source: [sds.h:277](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 static inline size_t sdsalloc ( const sds s )
 ```
-
-sdsalloc() = sdsavail() + sdslen()
 
 **Native result:** `size_t`.
 
@@ -7763,6 +7838,8 @@ Source: [sds.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_c663a12f3c6c3465"></a>
 ## `sdscat`
 
+Append the specified null termianted C string to the sds string 's'.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7776,11 +7853,6 @@ Source: [sds.h:114](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdscat ( sds s , const char * t )
 ```
 
-Append the specified null termianted C string to the sds string 's'.
-
-After the call, the passed sds string is no longer valid and all the
-references must be substituted with the new pointer returned by the call.
-
 **Native result:** `sds`.
 
 **Call shape [`sdscat`](../db.lm2#L19072):**
@@ -7788,6 +7860,14 @@ references must be substituted with the new pointer returned by the call.
 ```lm2
 db\redis\hiredis\sdscat(input_s input_t)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+After the call, the passed sds string is no longer valid and all the
+references must be substituted with the new pointer returned by the call.
+
+</details>
 
 **C implementation:** [sds.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-396)
 
@@ -7829,6 +7909,8 @@ Source: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_770021b9490020c8"></a>
 ## `sdscatlen`
 
+Append the specified binary-safe string pointed by 't' of 'len' bytes to the end of the specified sds string 's'.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7843,11 +7925,6 @@ Source: [sds.h:248](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdscatlen ( sds s , const void * t , size_t len )
 ```
 
-Append the specified binary-safe string pointed by 't' of 'len' bytes to the end of the specified sds string 's'.
-
-After the call, the passed sds string is no longer valid and all the
-references must be substituted with the new pointer returned by the call.
-
 **Native result:** `sds`.
 
 **Call shape [`sdscatlen`](../db.lm2#L19173):**
@@ -7855,6 +7932,14 @@ references must be substituted with the new pointer returned by the call.
 ```lm2
 db\redis\hiredis\sdscatlen(input_s input_t input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+After the call, the passed sds string is no longer valid and all the
+references must be substituted with the new pointer returned by the call.
+
+</details>
 
 **C implementation:** [sds.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-381)
 
@@ -7896,6 +7981,8 @@ Source: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_15a8ebc275173bed"></a>
 ## `sdscatrepr`
 
+Append to the sds string "s" an escaped string representation where all the non-printable characters (tested with isprint()) are turned into escapes in the form "\n\r\a...." or "\x<hex-number>".
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7910,11 +7997,6 @@ Source: [sds.h:242](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdscatrepr ( sds s , const char * p , size_t len )
 ```
 
-Append to the sds string "s" an escaped string representation where all the non-printable characters (tested with isprint()) are turned into escapes in the form "\n\r\a...." or "\x<hex-number>".
-
-After the call, the modified sds string is no longer valid and all the
-references must be substituted with the new pointer returned by the call.
-
 **Native result:** `sds`.
 
 **Call shape [`sdscatrepr`](../db.lm2#L19114):**
@@ -7922,6 +8004,14 @@ references must be substituted with the new pointer returned by the call.
 ```lm2
 db\redis\hiredis\sdscatrepr(input_s input_p input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+After the call, the modified sds string is no longer valid and all the
+references must be substituted with the new pointer returned by the call.
+
+</details>
 
 **C implementation:** [sds.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-875)
 
@@ -7932,6 +8022,8 @@ Source: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 <a id="method-capi_1219456f18aa2970"></a>
 ## `sdscatsds`
+
+Append the specified sds 't' to the existing sds 's'.
 
 ### Arguments
 
@@ -7946,11 +8038,6 @@ Source: [sds.c:869](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdscatsds ( sds s , const sds t )
 ```
 
-Append the specified sds 't' to the existing sds 's'.
-
-After the call, the modified sds string is no longer valid and all the
-references must be substituted with the new pointer returned by the call.
-
 **Native result:** `sds`.
 
 **Call shape [`sdscatsds`](../db.lm2#L19157):**
@@ -7958,6 +8045,14 @@ references must be substituted with the new pointer returned by the call.
 ```lm2
 db\redis\hiredis\sdscatsds(input_s input_t)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+After the call, the modified sds string is no longer valid and all the
+references must be substituted with the new pointer returned by the call.
+
+</details>
 
 **C implementation:** [sds.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-404)
 
@@ -7968,6 +8063,8 @@ Source: [sds.c:400](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 <a id="method-capi_36effcd5d7e6769b"></a>
 ## `sdscatvprintf`
+
+Like sdscatprintf() but gets va_list instead of being variadic.
 
 ### Arguments
 
@@ -7982,8 +8079,6 @@ Source: [sds.c:400](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 sds sdscatvprintf ( sds s , const char * fmt , va_list ap )
 ```
-
-Like sdscatprintf() but gets va_list instead of being variadic.
 
 **Native result:** `sds`.
 
@@ -8003,6 +8098,8 @@ Source: [sds.c:505](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_904e39db26b10c4f"></a>
 ## `sdsclear`
 
+Modify an sds string in-place to make it empty (zero length). However all the existing buffer is not discarded but set as free space so that next append operations will not require allocations up to the number of bytes previously available.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8012,8 +8109,6 @@ Source: [sds.c:505](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 void sdsclear ( sds s )
 ```
-
-Modify an sds string in-place to make it empty (zero length). However all the existing buffer is not discarded but set as free space so that next append operations will not require allocations up to the number of bytes previously available.
 
 **Native result:** `void`.
 
@@ -8033,6 +8128,8 @@ Source: [sds.c:182](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_eb5f7451e448fa2e"></a>
 ## `sdscmp`
 
+Compare two sds strings s1 and s2 with memcmp().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8045,8 +8142,6 @@ Source: [sds.c:182](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 int sdscmp ( const sds s1 , const sds s2 )
 ```
-
-Compare two sds strings s1 and s2 with memcmp().
 
 **Result:** positive if s1 > s2.
 negative if s1 < s2.
@@ -8072,6 +8167,8 @@ Source: [sds.c:773](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_b4ce178c3dd22948"></a>
 ## `sdscpy`
 
+Like sdscpylen() but 't' must be a null-terminated string so that the length of the string is obtained with strlen().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8084,8 +8181,6 @@ Source: [sds.c:773](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 sds sdscpy ( sds s , const char * t )
 ```
-
-Like sdscpylen() but 't' must be a null-terminated string so that the length of the string is obtained with strlen().
 
 **Native result:** `sds`.
 
@@ -8105,6 +8200,8 @@ Source: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_208fff52ff97d2c0"></a>
 ## `sdscpylen`
 
+Destructively modify the sds string 's' to hold the specified binary safe string pointed by 't' of length 'len' bytes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8118,8 +8215,6 @@ Source: [sds.c:421](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 sds sdscpylen ( sds s , const char * t , size_t len )
 ```
-
-Destructively modify the sds string 's' to hold the specified binary safe string pointed by 't' of length 'len' bytes.
 
 **Native result:** `sds`.
 
@@ -8139,6 +8234,8 @@ Source: [sds.c:408](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_2573fd0ba47db05c"></a>
 ## `sdsdup`
 
+Duplicate an sds string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8150,8 +8247,6 @@ Source: [sds.c:408](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 sds sdsdup ( const sds s )
 ```
-
-Duplicate an sds string.
 
 **Native result:** `sds`.
 
@@ -8171,6 +8266,8 @@ Source: [sds.c:152](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_71b9a254666d4ec2"></a>
 ## `sdsempty`
 
+Create an empty (zero length) sds string. Even in this case the string always has an implicit null term.
+
 ### Arguments
 
 No arguments.
@@ -8180,8 +8277,6 @@ No arguments.
 ```c
 sds sdsempty ( void )
 ```
-
-Create an empty (zero length) sds string. Even in this case the string always has an implicit null term.
 
 **Native result:** `sds`.
 
@@ -8201,6 +8296,8 @@ Source: [sds.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_571e7a3d75625160"></a>
 ## `sdsfree`
 
+Free an sds string. No operation is performed if 's' is NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8210,8 +8307,6 @@ Source: [sds.c:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 void sdsfree ( sds s )
 ```
-
-Free an sds string. No operation is performed if 's' is NULL.
 
 **Native result:** `void`.
 
@@ -8231,6 +8326,8 @@ Source: [sds.c:157](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_6070977ddb5dcee7"></a>
 ## `sdsfreesplitres`
 
+Free the result returned by sdssplitlen(), or do nothing if 'tokens' is NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8241,8 +8338,6 @@ Source: [sds.c:157](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 void sdsfreesplitres ( sds * tokens , int count )
 ```
-
-Free the result returned by sdssplitlen(), or do nothing if 'tokens' is NULL.
 
 **Native result:** `void`.
 
@@ -8262,6 +8357,8 @@ Source: [sds.c:861](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_7bc95fdc5e030697"></a>
 ## `sdsfromlonglong`
 
+Create an sds string from a long long value. It is much faster than:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8274,10 +8371,6 @@ Source: [sds.c:861](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdsfromlonglong ( long long value )
 ```
 
-Create an sds string from a long long value. It is much faster than:
-
-sdscatprintf(sdsempty(),"%lld\n", value);
-
 **Native result:** `sds`.
 
 **Call shape [`sdsfromlonglong`](../db.lm2#L17619):**
@@ -8285,6 +8378,13 @@ sdscatprintf(sdsempty(),"%lld\n", value);
 ```lm2
 db\redis\hiredis\sdsfromlonglong(input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+sdscatprintf(sdsempty(),"%lld\n", value);
+
+</details>
 
 **C implementation:** [sds.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-498)
 
@@ -8295,6 +8395,8 @@ Source: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 <a id="method-capi_e28f98ce51d45b5a"></a>
 ## `sdsgrowzero`
+
+Grow the sds to have the specified length. Bytes that were not part of the original length of the sds will be set to zero.
 
 ### Arguments
 
@@ -8309,11 +8411,6 @@ Source: [sds.c:494](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdsgrowzero ( sds s , size_t len )
 ```
 
-Grow the sds to have the specified length. Bytes that were not part of the original length of the sds will be set to zero.
-
-if the specified length is smaller than the current length, no operation
-is performed.
-
 **Native result:** `sds`.
 
 **Call shape [`sdsgrowzero`](../db.lm2#L19240):**
@@ -8321,6 +8418,14 @@ is performed.
 ```lm2
 db\redis\hiredis\sdsgrowzero(input_s input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+if the specified length is smaller than the current length, no operation
+is performed.
+
+</details>
 
 **C implementation:** [sds.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-363)
 
@@ -8361,6 +8466,8 @@ Source: [sds.h:164](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_62cc635fee6ac47e"></a>
 ## `sdsjoin`
 
+Join an array of C strings using the specified separator (also a C string). Returns the result as an sds string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8374,8 +8481,6 @@ Source: [sds.h:164](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 sds sdsjoin ( char * * argv , int argc , char * sep )
 ```
-
-Join an array of C strings using the specified separator (also a C string). Returns the result as an sds string.
 
 **Native result:** `sds`.
 
@@ -8395,6 +8500,8 @@ Source: [sds.c:1084](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 <a id="method-capi_1aeb3ac667375cb6"></a>
 ## `sdsjoinsds`
 
+Like sdsjoin, but joins an array of SDS strings.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8409,8 +8516,6 @@ Source: [sds.c:1084](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 sds sdsjoinsds ( sds * argv , int argc , const char * sep , size_t seplen )
 ```
-
-Like sdsjoin, but joins an array of SDS strings.
 
 **Native result:** `sds`.
 
@@ -8460,6 +8565,8 @@ Source: [sds.h:97](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 <a id="method-capi_cb6a6d6763f47f98"></a>
 ## `sdsmapchars`
 
+Modify the string substituting all the occurrences of the set of characters specified in the 'from' string to the corresponding character in the 'to' array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8475,14 +8582,6 @@ Source: [sds.h:97](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 sds sdsmapchars ( sds s , const char * from , const char * to , size_t setlen )
 ```
 
-Modify the string substituting all the occurrences of the set of characters specified in the 'from' string to the corresponding character in the 'to' array.
-
-For instance: sdsmapchars(mystring, "ho", "01", 2)
-will have the effect of turning the string "hello" into "0ell1".
-
-The function returns the sds string pointer, that is always the same
-as the input pointer since no resize is needed.
-
 **Native result:** `sds`.
 
 **Call shape [`sdsmapchars`](../db.lm2#L19098):**
@@ -8490,6 +8589,17 @@ as the input pointer since no resize is needed.
 ```lm2
 db\redis\hiredis\sdsmapchars(input_s input_from input_to input_setlen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+For instance: sdsmapchars(mystring, "ho", "01", 2)
+will have the effect of turning the string "hello" into "0ell1".
+
+The function returns the sds string pointer, that is always the same
+as the input pointer since no resize is needed.
+
+</details>
 
 **C implementation:** [sds.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-1070)
 
@@ -8500,6 +8610,8 @@ Source: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 
 <a id="method-capi_de12b44eb4bf15d6"></a>
 ## `sdsnew`
+
+Create a new sds string starting from a null terminated C string.
 
 ### Arguments
 
@@ -8512,8 +8624,6 @@ Source: [sds.c:1061](https://github.com/redis/hiredis/blob/644e39907c7722a992a51
 ```c
 sds sdsnew ( const char * init )
 ```
-
-Create a new sds string starting from a null terminated C string.
 
 **Native result:** `sds`.
 
@@ -8533,6 +8643,8 @@ Source: [sds.c:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_de7fa1cce642e54b"></a>
 ## `sdsnewlen`
 
+Create a new sds string with the content specified by the 'init' pointer and 'initlen'. If NULL is used for 'init' the string is initialized with zero bytes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8546,7 +8658,16 @@ Source: [sds.c:146](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdsnewlen ( const void * init , size_t initlen )
 ```
 
-Create a new sds string with the content specified by the 'init' pointer and 'initlen'. If NULL is used for 'init' the string is initialized with zero bytes.
+**Native result:** `sds`.
+
+**Call shape [`sdsnewlen`](../db.lm2#L18023):**
+
+```lm2
+db\redis\hiredis\sdsnewlen(input_init input_initlen)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The string is always null-terminated (all the sds strings are, always) so
 even if you create an sds string with:
@@ -8557,13 +8678,7 @@ You can print the string with printf() as there is an implicit \0 at the
 end of the string. However the string is binary safe and can contain
 \0 characters in the middle, as the length is stored in the sds header.
 
-**Native result:** `sds`.
-
-**Call shape [`sdsnewlen`](../db.lm2#L18023):**
-
-```lm2
-db\redis\hiredis\sdsnewlen(input_init input_initlen)
-```
+</details>
 
 **C implementation:** [sds.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-83)
 
@@ -8574,6 +8689,8 @@ Source: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 
 <a id="method-capi_89268329fd5df91a"></a>
 ## `sdsrange`
+
+Turn the string into a smaller (or equal) string containing only the substring specified by the 'start' and 'end' indexes.
 
 ### Arguments
 
@@ -8589,16 +8706,6 @@ Source: [sds.c:71](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e5
 int sdsrange ( sds s , ssize_t start , ssize_t end )
 ```
 
-Turn the string into a smaller (or equal) string containing only the substring specified by the 'start' and 'end' indexes.
-
-start and end can be negative, where -1 means the last character of the
-string, -2 the penultimate character, and so forth.
-
-The interval is inclusive, so the start and end characters will be part
-of the resulting string.
-
-The string is modified in-place.
-
 **Result:** -1 (error) if sdslen(s) is larger than maximum positive ssize_t value.
 0 on success.
 
@@ -8612,6 +8719,19 @@ sdsrange(s,1,-1); => "ello World"
 ```lm2
 db\redis\hiredis\sdsrange(input_s input_start input_end)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+start and end can be negative, where -1 means the last character of the
+string, -2 the penultimate character, and so forth.
+
+The interval is inclusive, so the start and end characters will be part
+of the resulting string.
+
+The string is modified in-place.
+
+</details>
 
 **C implementation:** [sds.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-729)
 
@@ -8681,6 +8801,8 @@ Source: [sds.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_9ecdf24d0dd115d4"></a>
 ## `sdssplitargs`
 
+Split a line into arguments, where every argument can be in the following programming-language REPL-alike form:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8694,7 +8816,16 @@ Source: [sds.h:140](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds * sdssplitargs ( const char * line , int * argc )
 ```
 
-Split a line into arguments, where every argument can be in the following programming-language REPL-alike form:
+**Native result:** `sds *`.
+
+**Call shape [`sdssplitargs`](../db.lm2#L17996):**
+
+```lm2
+db\redis\hiredis\sdssplitargs(input_line input_argc)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 foo bar "newline are supported\n" and "\xff\x00otherstuff"
 
@@ -8712,13 +8843,7 @@ input string is empty, or NULL if the input contains unbalanced
 quotes or closed quotes followed by non space characters
 as in: "foo"bar or "foo'
 
-**Native result:** `sds *`.
-
-**Call shape [`sdssplitargs`](../db.lm2#L17996):**
-
-```lm2
-db\redis\hiredis\sdssplitargs(input_line input_argc)
-```
+</details>
 
 **C implementation:** [sds.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-943)
 
@@ -8729,6 +8854,8 @@ Source: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 
 <a id="method-capi_0b17891cf6ecd908"></a>
 ## `sdssplitlen`
+
+Split 's' with separator in 'sep'. An array of sds strings is returned. *count will be set by reference to the number of tokens returned.
 
 ### Arguments
 
@@ -8746,7 +8873,16 @@ Source: [sds.c:924](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds * sdssplitlen ( const char * s , int len , const char * sep , int seplen , int * count )
 ```
 
-Split 's' with separator in 'sep'. An array of sds strings is returned. *count will be set by reference to the number of tokens returned.
+**Native result:** `sds *`.
+
+**Call shape [`sdssplitlen`](../db.lm2#L17969):**
+
+```lm2
+db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 On out of memory, zero length string, zero length
 separator, NULL is returned.
@@ -8760,13 +8896,7 @@ This version of the function is binary-safe but
 requires length arguments. sdssplit() is just the
 same function but for zero-terminated strings.
 
-**Native result:** `sds *`.
-
-**Call shape [`sdssplitlen`](../db.lm2#L17969):**
-
-```lm2
-db\redis\hiredis\sdssplitlen(input_s input_len input_sep input_seplen input_count)
-```
+</details>
 
 **C implementation:** [sds.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-812)
 
@@ -8778,6 +8908,8 @@ Source: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_dcd2fb8040cfc31d"></a>
 ## `sdstolower`
 
+Apply tolower() to every character of the sds string 's'.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8787,8 +8919,6 @@ Source: [sds.c:796](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 void sdstolower ( sds s )
 ```
-
-Apply tolower() to every character of the sds string 's'.
 
 **Native result:** `void`.
 
@@ -8808,6 +8938,8 @@ Source: [sds.c:759](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_6c891d56da70276e"></a>
 ## `sdstoupper`
 
+Apply toupper() to every character of the sds string 's'.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8817,8 +8949,6 @@ Source: [sds.c:759](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 ```c
 void sdstoupper ( sds s )
 ```
-
-Apply toupper() to every character of the sds string 's'.
 
 **Native result:** `void`.
 
@@ -8838,6 +8968,8 @@ Source: [sds.c:766](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_0b44087a60a6b5ad"></a>
 ## `sdstrim`
 
+Remove the part of the string from left and from right composed just of contiguous characters found in 'cset', that is a null terminted C string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8851,7 +8983,16 @@ Source: [sds.c:766](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 sds sdstrim ( sds s , const char * cset )
 ```
 
-Remove the part of the string from left and from right composed just of contiguous characters found in 'cset', that is a null terminted C string.
+**Native result:** `sds`.
+
+**Call shape [`sdstrim`](../db.lm2#L19060):**
+
+```lm2
+db\redis\hiredis\sdstrim(input_s input_cset)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 After the call, the modified sds string is no longer valid and all the
 references must be substituted with the new pointer returned by the call.
@@ -8864,13 +9005,7 @@ printf("%s\n", s);
 
 Output will be just "Hello World".
 
-**Native result:** `sds`.
-
-**Call shape [`sdstrim`](../db.lm2#L19060):**
-
-```lm2
-db\redis\hiredis\sdstrim(input_s input_cset)
-```
+</details>
 
 **C implementation:** [sds.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-694)
 
@@ -8882,6 +9017,8 @@ Source: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 <a id="method-capi_945373c122e9a167"></a>
 ## `sdsupdatelen`
 
+Set the sds string length to the length as obtained with strlen(), so considering as content only up to the first null term character.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8892,7 +9029,16 @@ Source: [sds.c:680](https://github.com/redis/hiredis/blob/644e39907c7722a992a51e
 void sdsupdatelen ( sds s )
 ```
 
-Set the sds string length to the length as obtained with strlen(), so considering as content only up to the first null term character.
+**Native result:** `void`.
+
+**Call shape [`sdsupdatelen`](../db.lm2#L20426):**
+
+```lm2
+db\redis\hiredis\sdsupdatelen(input_s)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function is useful when the sds string is hacked manually in some
 way, like in the following example:
@@ -8906,13 +9052,7 @@ The output will be "2", but if we comment out the call to sdsupdatelen()
 the output will be "6" as the string was modified but the logical length
 remains 6 bytes.
 
-**Native result:** `void`.
-
-**Call shape [`sdsupdatelen`](../db.lm2#L20426):**
-
-```lm2
-db\redis\hiredis\sdsupdatelen(input_s)
-```
+</details>
 
 **C implementation:** [sds.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.c&lang=en#line-177)
 
@@ -9076,6 +9216,8 @@ Source: [sockcompat.h:61](https://github.com/redis/hiredis/blob/644e39907c7722a9
 <a id="method-capi_5101ecdadc8fa69f"></a>
 ## `win32_getaddrinfo`
 
+Emulate the parts of the BSD socket API that we need (override the winsock signatures).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9090,8 +9232,6 @@ Source: [sockcompat.h:61](https://github.com/redis/hiredis/blob/644e39907c7722a9
 ```c
 int win32_getaddrinfo ( const char * node , const char * service , const struct addrinfo * hints , struct addrinfo * * res )
 ```
-
-Emulate the parts of the BSD socket API that we need (override the winsock signatures).
 
 **Native result:** `int`.
 

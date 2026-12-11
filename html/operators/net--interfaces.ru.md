@@ -153,6 +153,13 @@
   net\lwip\autoip_network_changed_link_down(input_netif)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если настроен адрес AutoIP и AutoIP взаимодействует с DHCP, остановите модуль autoip. Когда ссылка поднимается, мы не хотим, чтобы модуль autoip запускался снова. DHCP при необходимости инициирует autoip.
+
+  </details>
+
   **Реализация C:** [autoip.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-323)
 
   Источник: [autoip.c:315](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/autoip.c#L315) · [autoip.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/autoip.h#L76)
@@ -170,6 +177,13 @@
   ```lm2
   net\lwip\autoip_network_changed_link_up(input_netif)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если настроен адрес AutoIP и AutoIP не взаимодействует с DHCP, начните поиск предыдущего адреса.
+
+  </details>
 
   **Реализация C:** [autoip.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=ru#line-302)
 
@@ -351,6 +365,14 @@
   net\lwip\dhcp6_tmr()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ожидается, что сервер DHCPv6 ответит в течение короткого периода времени.
+  Этот таймер проверяет, истекло ли время ожидания ожидания запроса DHCPv6.
+
+  </details>
+
   **Реализация C:** [dhcp6.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=ru#line-799)
 
   Источник: [dhcp6.c:791](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/dhcp6.c#L791) · [dhcp6.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L85)
@@ -387,6 +409,14 @@
   net\lwip\dhcp_coarse_tmr()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Таймер DHCP, который проверяет timeout продления/перепривязки аренды.
+  Должен вызываться раз в минуту (см. `DHCP_COARSE_TIMER_SECS`).
+
+  </details>
+
   **Реализация C:** [dhcp.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-510)
 
   Источник: [dhcp.c:505](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/dhcp.c#L505) · [dhcp.h:135](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L135)
@@ -404,6 +434,16 @@
   ```lm2
   net\lwip\dhcp_fine_tmr()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обработка timeout транзакции DHCP (эта function должна вызываться каждые 500 мс, см. `DHCP_FINE_TIMER_MSECS`).
+
+  Ожидается, что сервер DHCP ответит в течение короткого периода времени.
+  Этот таймер проверяет, истекло ли timeout ожидающего запроса DHCP.
+
+  </details>
 
   **Реализация C:** [dhcp.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-548)
 
@@ -438,6 +478,13 @@
   ```lm2
   net\lwip\dhcp_network_changed_link_up(input_netif)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом происходит переход в состояние REBOOTING, чтобы убедиться, что текущий привязанный адрес все еще действителен.
+
+  </details>
 
   **Реализация C:** [dhcp.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=ru#line-939)
 
@@ -692,6 +739,13 @@
   net\lwip\etharp_cleanup_netif(input_netif)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удалите все записи таблицы ARP указанного netif.
+
+  </details>
+
   **Реализация C:** [etharp.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-560)
 
   Источник: [etharp.c:554](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/etharp.c#L554) · [etharp.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/etharp.h#L84)
@@ -730,6 +784,15 @@
   net\lwip\etharp_input(input_p input_netif)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должен вызываться для входящих packet ARP. Эта function освобождает pbuf в argument.
+
+  см.: pbuf_free()
+
+  </details>
+
   **Реализация C:** [etharp.c:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-642)
 
   Источник: [etharp.c:629](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/etharp.c#L629) · [etharp.h:101](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/etharp.h#L101)
@@ -749,6 +812,15 @@
   ```lm2
   net\lwip\etharp_output(input_netif input_q input_ipaddr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для многоадресной и широковещательной рассылки IP выбираются соответствующие address Ethernet, и packet передается по каналу.
+
+  Для одноадресных address packet передается в etharp_query(). В случае, если address IP находится за пределами локальной сети, используется address IP шлюза.
+
+  </details>
 
   **Реализация C:** [etharp.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-792)
 
@@ -773,6 +845,21 @@
   ```lm2
   net\lwip\etharp_query(input_netif input_ipaddr input_q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если адрес IP еще не был в cache, добавляется ожидающая запись в cache ARP и для данного адреса отправляется запрос ARP. packet ставится в очередь на этой записи.
+
+  Если адрес IP уже находился в cache, для данного адреса отправляется новый запрос ARP. packet ставится в очередь на этой записи.
+
+  Если адрес IP уже был стабилен в cache и передан packet, он отправляется напрямую, а запрос ARP не отправляется.
+
+  Если адрес IP уже стабилен в cache и packet не передан, отправляется запрос ARP.
+
+  примечание: q должен быть только packet ONE, а не queue packet!
+
+  </details>
 
   **Реализация C:** [etharp.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-934)
 
@@ -831,6 +918,13 @@
   ```lm2
   net\lwip\etharp_tmr()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function следует вызывать каждые миллисекунды ARP_TMR_INTERVAL (секунды 1), чтобы истечь записи в таблице ARP.
+
+  </details>
 
   **Реализация C:** [etharp.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-198)
 
@@ -916,6 +1010,13 @@
   net\lwip\nd6_clear_destination_cache()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта операция может потребоваться для обеспечения согласованности в свете изменения локальных address и/или использования перехватчика шлюза.
+
+  </details>
+
   **Реализация C:** [nd6.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-1654)
 
   Источник: [nd6.c:1647](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/nd6.c#L1647) · [nd6.h:71](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/nd6.h#L71)
@@ -947,6 +1048,13 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если подходящий маршрут найден, возвращаемый netif гарантированно будет в подходящем состоянии (работает, установлено соединение) для использования для передачи packet.
+
+  </details>
 
   **Реализация C:** [nd6.c:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-1783)
 
@@ -1040,6 +1148,18 @@
   net\lwip\nd6_tmr()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  - Обновление состояний доступности соседей.
+  - Обновление возраста записей cache назначения.
+  - Обновление таймеров аннулирования маршрутизаторов по умолчанию и префиксов каналов.
+  - Обновление lifetime наших address
+  - Выполните обнаружение дубликатов address (DAD) для наших address.
+  - Отправка запросов маршрутизатора
+
+  </details>
+
   **Реализация C:** [nd6.c:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-988)
 
   Источник: [nd6.c:977](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/nd6.c#L977) · [nd6.h:69](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/nd6.h#L69)
@@ -1099,6 +1219,17 @@
   ```lm2
   net\lwip\ethip6_output(input_netif input_q input_ip6addr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для многоадресной рассылки IPv6 выбираются соответствующие address Ethernet, и packet передается по каналу.
+
+  Для одноадресных address спросите модуль ND6, что делать. Это либо позволит нам отправить packet сразу, либо поставить его в queue на потом, если не произойдет ошибка.
+
+  произвольные address
+
+  </details>
 
   **Реализация C:** [ethip6.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fethip6.c&lang=ru#line-79)
 
@@ -1176,7 +1307,7 @@
 
 - [`net\ip6_route`](../../docs/core_catalog/bindings/net.lm2#L24145)
 
-  Находит соответствующий сетевой интерфейс для данного адреса IPv6. Он пытается выбрать netif, следуя последовательности эвристик: 1) если есть только netif 1, вернуть его 2) если пункт назначения является зональным адресом, сопоставить его зону с netif 3), если адрес источника или назначения является адресом с ограниченной областью, сопоставить зону адреса источника (если установлен) или адрес (если нет) в netif 4) пытается сопоставить подсеть назначения с настроенным адресом 5) пытается найти маршрут, объявленный маршрутизатором 6) пытается сопоставить (незаданный) адрес источника с netif 7) возвращает netif по умолчанию, если настроено
+  Находит соответствующий сетевой интерфейс для данного адреса IPv6.
 
   **Результат:** нетиф, по которому отправить, чтобы достичь места назначения
 
@@ -1185,6 +1316,15 @@
   ```lm2
   net\lwip\ip6_route(input_src input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Находит соответствующий сетевой интерфейс для данного адреса IPv6. Он пытается выбрать netif, следуя последовательности эвристик: 1) если есть только netif 1, вернуть его 2) если пункт назначения является зональным адресом, сопоставить его зону с netif 3), если адрес источника или назначения является адресом с ограниченной областью, сопоставить зону адреса источника (если установлен) или адрес (если нет) в netif 4) пытается сопоставить подсеть назначения с настроенным адресом 5) пытается найти маршрут, объявленный маршрутизатором 6) пытается сопоставить (незаданный) адрес источника с netif 7) возвращает netif по умолчанию, если настроено
+
+  Обратите внимание, что каждый из двух указанных address может быть правильно зонирован, а может и не быть.
+
+  </details>
 
   **Реализация C:** [ip6.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-86)
 
@@ -1618,6 +1758,13 @@
   net\lwip\netif_set_gw(input_netif input_gw)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и маску сети.
+
+  </details>
+
   **Реализация C:** [netif.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-644)
 
   Источник: [netif.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L634) · [netif.h:455](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L455)
@@ -1683,6 +1830,13 @@
   ```lm2
   net\lwip\netif_set_netmask(input_netif input_netmask)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вызовите netif_set_addr(), если вы также хотите изменить IP-адрес и шлюз по умолчанию.
+
+  </details>
 
   **Реализация C:** [netif.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-583)
 
@@ -1804,6 +1958,13 @@
   net\lwip\raw_bind_netif(input_pcb input_netif)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: raw_disconnect()
+
+  </details>
+
   **Реализация C:** [raw.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-253)
 
   Источник: [raw.c:240](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/raw.c#L240) · [raw.h:108](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/raw.h#L108)
@@ -1836,6 +1997,13 @@
   net\lwip\udp_bind_netif(input_pcb input_netif)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: udp_disconnect()
+
+  </details>
+
   **Реализация C:** [udp.c:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1049)
 
   Источник: [udp.c:1036](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1036) · [udp.h:124](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L124)
@@ -1863,6 +2031,13 @@
   ```lm2
   net\lwip\igmp_init()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализируйте модуль IGMP.
+
+  </details>
 
   **Реализация C:** [igmp.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=ru#line-114)
 
@@ -2221,6 +2396,13 @@
   ```lm2
   net\lwip\mld6_tmr()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Когда срок действия member, задерживающего членство, истекает, отправляется отчет о членстве.
+
+  </details>
 
   **Реализация C:** [mld6.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=ru#line-496)
 

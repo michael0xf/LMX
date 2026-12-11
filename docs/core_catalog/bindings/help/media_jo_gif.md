@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_b51b879aeb0dccae"></a>
 ## `jo_gif_end`
 
+gif | the state (returned from jo_gif_start)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -43,8 +45,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 extern void jo_gif_end ( jo_gif_t * gif )
 ```
-
-gif | the state (returned from jo_gif_start)
 
 **Native result:** `void`.
 
@@ -62,6 +62,8 @@ Source: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_d0152a072505d0ae"></a>
 ## `jo_gif_frame`
 
+gif | the state (returned from jo_gif_start) rgba | the pixels delayCsec | amount of time in between frames (in centiseconds) localPalette | true if you want a unique palette generated for this frame (does not effect future frames)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -74,8 +76,6 @@ Source: [jo_gif.cpp:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 extern void jo_gif_frame ( jo_gif_t * gif , unsigned char * rgba , short delayCsec , bool localPalette )
 ```
-
-gif | the state (returned from jo_gif_start) rgba | the pixels delayCsec | amount of time in between frames (in centiseconds) localPalette | true if you want a unique palette generated for this frame (does not effect future frames)
 
 **Native result:** `void`.
 
@@ -93,6 +93,8 @@ Source: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_004a3b6330597532"></a>
 ## `jo_gif_start`
 
+width/height | the same for every frame repeat | 0 = loop forever, 1 = loop once, etc... palSize | must be power of 2 - 1. so, 255 not 256.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -108,8 +110,6 @@ Source: [jo_gif.cpp:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 extern jo_gif_t jo_gif_start ( const char * filename , short width , short height , short repeat , int palSize )
 ```
-
-width/height | the same for every frame repeat | 0 = loop forever, 1 = loop once, etc... palSize | must be power of 2 - 1. so, 255 not 256.
 
 **Native result:** `jo_gif_t`.
 

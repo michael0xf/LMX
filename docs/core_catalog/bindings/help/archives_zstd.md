@@ -65,6 +65,8 @@ Source: [zdict.h:474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_b18c051e098d0327"></a>
 ## `ZDICT_finalizeDictionary`
 
+Given a custom content as a basis for dictionary, and a set of samples, finalize dictionary by adding headers and statistics according to the zstd dictionary format.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -84,7 +86,16 @@ Source: [zdict.h:474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZDICTLIB_API size_t ZDICT_finalizeDictionary ( void * dstDictBuffer , size_t maxDictSize , const void * dictContent , size_t dictContentSize , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_params_t parameters )
 ```
 
-Given a custom content as a basis for dictionary, and a set of samples, finalize dictionary by adding headers and statistics according to the zstd dictionary format.
+**Native result:** `size_t`.
+
+**Call shape [`ZDICT_finalizeDictionary`](../archive.lm2#L15706):**
+
+```lm2
+archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Samples must be stored concatenated in a flat buffer `samplesBuffer`,
 supplied with an array of sizes `samplesSizes`, providing the size of each
@@ -107,13 +118,7 @@ since that is the cheapest to reference.
 
 `maxDictSize` must be >= max(dictContentSize, ZDICT_DICTSIZE_MIN).
 
-**Native result:** `size_t`.
-
-**Call shape [`ZDICT_finalizeDictionary`](../archive.lm2#L15706):**
-
-```lm2
-archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
-```
+</details>
 
 **C implementation:** [zstd.c:53586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-53586)
 
@@ -124,6 +129,8 @@ Source: [zdict.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_6db03808d7ca41c3"></a>
 ## `ZDICT_getDictHeaderSize`
+
+returns dict header size; returns a ZSTD error code on failure
 
 ### Arguments
 
@@ -137,8 +144,6 @@ Source: [zdict.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZDICTLIB_API size_t ZDICT_getDictHeaderSize ( const void * dictBuffer , size_t dictSize )
 ```
-
-returns dict header size; returns a ZSTD error code on failure
 
 **Native result:** `size_t`.
 
@@ -172,6 +177,8 @@ Source: [zdict.h:270](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_04d3c199196dab74"></a>
 ## `ZDICT_getDictID`
 
+< extracts dictID; @return zero if error (not a valid dictionary)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -184,8 +191,6 @@ Source: [zdict.h:270](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZDICTLIB_API unsigned ZDICT_getDictID ( const void * dictBuffer , size_t dictSize )
 ```
-
-< extracts dictID; @return zero if error (not a valid dictionary)
 
 **Native result:** `unsigned`.
 
@@ -265,6 +270,8 @@ Source: [zdict.h:271](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_94bd8f06bee54e81"></a>
 ## `ZDICT_optimizeTrainFromBuffer_cover`
 
+The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -282,13 +289,6 @@ Source: [zdict.h:271](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t * parameters )
 ```
 
-The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`.
-
-All of the parameters d, k, steps are optional.
-If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}.
-if steps is zero it defaults to its default value.
-If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000].
-
 **Native result:** `size_t`.
 
 **Call shape [`ZDICT_optimizeTrainFromBuffer_cover`](../archive.lm2#L15590):**
@@ -296,6 +296,16 @@ If k is non-zero then we don't check multiple values of k, otherwise we check st
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+All of the parameters d, k, steps are optional.
+If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}.
+if steps is zero it defaults to its default value.
+If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000].
+
+</details>
 
 **C implementation:** [zstd.c:49839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-49839)
 
@@ -306,6 +316,8 @@ Source: [zdict.h:357](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_a95b7bf003875787"></a>
 ## `ZDICT_optimizeTrainFromBuffer_fastCover`
+
+The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations (specifically, k and d combinations) and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`. All of the parameters d, k, steps, f, and accel are optional.
 
 ### Arguments
 
@@ -324,8 +336,6 @@ Source: [zdict.h:357](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZDICTLIB_STATIC_API size_t ZDICT_optimizeTrainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t * parameters )
 ```
 
-The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations (specifically, k and d combinations) and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`. All of the parameters d, k, steps, f, and accel are optional. If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}. if steps is zero it defaults to its default value. If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000]. If f is zero, default value of 20 is used. If accel is zero, default value of 1 is used.
-
 **Native result:** `size_t`.
 
 **Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../archive.lm2#L15614):**
@@ -333,6 +343,17 @@ The same requirements as above hold for all the parameters except `parameters`. 
 ```lm2
 archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations (specifically, k and d combinations) and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`. All of the parameters d, k, steps, f, and accel are optional.
+
+If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}. if steps is zero it defaults to its default value. If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000]. If f is zero, default value of 20 is used.
+
+If accel is zero, default value of 1 is used.
+
+</details>
 
 **C implementation:** [zstd.c:52573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52573)
 
@@ -343,6 +364,8 @@ Source: [zdict.h:400](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_6b3f975322b406cf"></a>
 ## `ZDICT_trainFromBuffer`
+
+Train a dictionary from an array of samples. Redirect towards ZDICT_optimizeTrainFromBuffer_fastCover() single-threaded, with d=8, steps=4, f=20, and accel=1. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
 
 ### Arguments
 
@@ -359,8 +382,6 @@ Source: [zdict.h:400](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZDICTLIB_API size_t ZDICT_trainFromBuffer ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples )
 ```
-
-Train a dictionary from an array of samples. Redirect towards ZDICT_optimizeTrainFromBuffer_fastCover() single-threaded, with d=8, steps=4, f=20, and accel=1. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
 
 **Native result:** `size_t`.
 
@@ -380,6 +401,8 @@ Source: [zdict.h:190](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_ea0c70926df0a9f3"></a>
 ## `ZDICT_trainFromBuffer_cover`
 
+Train a dictionary from an array of samples using the COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -396,8 +419,6 @@ Source: [zdict.h:190](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_cover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_cover_params_t parameters )
 ```
-
-Train a dictionary from an array of samples using the COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`.
 
 **Native result:** `size_t`.
 
@@ -417,6 +438,8 @@ Source: [zdict.h:338](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_adcd988bc86cb263"></a>
 ## `ZDICT_trainFromBuffer_fastCover`
 
+Train a dictionary from an array of samples using a modified version of COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. d and k are required. All other parameters are optional, will use default values if not provided The resulting dictionary will be saved into `dictBuffer`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -433,8 +456,6 @@ Source: [zdict.h:338](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_fastCover ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_fastCover_params_t parameters )
 ```
-
-Train a dictionary from an array of samples using a modified version of COVER algorithm. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. d and k are required. All other parameters are optional, will use default values if not provided The resulting dictionary will be saved into `dictBuffer`.
 
 **Native result:** `size_t`.
 
@@ -454,6 +475,8 @@ Source: [zdict.h:379](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_6252951d0241d27c"></a>
 ## `ZDICT_trainFromBuffer_legacy`
 
+Train a dictionary from an array of samples. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`. `parameters` is optional and can be provided with values set to 0 to mean "default".
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -470,8 +493,6 @@ Source: [zdict.h:379](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZDICTLIB_STATIC_API size_t ZDICT_trainFromBuffer_legacy ( void * dictBuffer , size_t dictBufferCapacity , const void * samplesBuffer , const size_t * samplesSizes , unsigned nbSamples , ZDICT_legacy_params_t parameters )
 ```
-
-Train a dictionary from an array of samples. Samples must be stored concatenated in a single flat buffer `samplesBuffer`, supplied with an array of sizes `samplesSizes`, providing the size of each sample, in order. The resulting dictionary will be saved into `dictBuffer`. `parameters` is optional and can be provided with values set to 0 to mean "default".
 
 **Native result:** `size_t`.
 
@@ -491,6 +512,8 @@ Source: [zdict.h:428](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_ded0f917ca2b318a"></a>
 ## `ZSTD_CCtxParams_getParameter`
 
+Similar to ZSTD_CCtx_getParameter. Get the requested value of one compression parameter, selected by enum ZSTD_cParameter.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -504,8 +527,6 @@ Source: [zdict.h:428](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_getParameter ( const ZSTD_CCtx_params * params , ZSTD_cParameter param , int * value )
 ```
-
-Similar to ZSTD_CCtx_getParameter. Get the requested value of one compression parameter, selected by enum ZSTD_cParameter.
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
@@ -525,6 +546,8 @@ Source: [zstd.h:2484](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_801eefdd93e7c15b"></a>
 ## `ZSTD_CCtxParams_init`
 
+Initializes the compression parameters of cctxParams according to compression level. All other parameters are reset to their default values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -537,8 +560,6 @@ Source: [zstd.h:2484](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init ( ZSTD_CCtx_params * cctxParams , int compressionLevel )
 ```
-
-Initializes the compression parameters of cctxParams according to compression level. All other parameters are reset to their default values.
 
 **Native result:** `size_t`.
 
@@ -558,6 +579,8 @@ Source: [zstd.h:2462](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_69505a85fb6391d9"></a>
 ## `ZSTD_CCtxParams_init_advanced`
 
+Initialize an existing compression-parameter object from a ZSTD_parameters value. Compression parameters and frame parameters are taken from params; all other settings return to their defaults. Apply the parameter object to a compression context with ZSTD_CCtx_setParametersUsingCCtxParams before using that context for compression.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -571,11 +594,7 @@ Source: [zstd.h:2462](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_init_advanced ( ZSTD_CCtx_params * cctxParams , ZSTD_parameters params )
 ```
 
-Initialize an existing compression-parameter object from a ZSTD_parameters value. Compression parameters and frame parameters are taken from params; all other settings return to their defaults. Apply the parameter object to a compression context with ZSTD_CCtx_setParametersUsingCCtxParams before using that context for compression.
-
 **Result:** Zero on success. A size_t error code is returned for a null parameter object or invalid compression parameters; use ZSTD_isError to classify it.
-
-This declaration belongs to the advanced API selected by ZSTD_STATIC_LINKING_ONLY in the retained header. The native include/build profile must select that declaration.
 
 **LMX example:**
 
@@ -600,6 +619,13 @@ Enable the advanced Zstandard interface. The method creates a parameter set, che
 archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This declaration belongs to the advanced API selected by ZSTD_STATIC_LINKING_ONLY in the retained header. The native include/build profile must select that declaration.
+
+</details>
+
 **C implementation:** [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23978)
 
 Source: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L23978) · [zstd.h:2468](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2468) · [zstd.h:2438](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2438) · [zstd.h:2472](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2472)
@@ -609,6 +635,8 @@ Source: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_ec358fa1f7ee7801"></a>
 ## `ZSTD_CCtxParams_registerSequenceProducer`
+
+Same as ZSTD_registerSequenceProducer(), but operates on ZSTD_CCtx_params. This is used for accurate size estimation with ZSTD_estimateCCtxSize_usingCCtxParams(), which is needed when creating a ZSTD_CCtx with ZSTD_initStaticCCtx().
 
 ### Arguments
 
@@ -622,13 +650,6 @@ Source: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ZSTDLIB_STATIC_API void ZSTD_CCtxParams_registerSequenceProducer ( ZSTD_CCtx_params * params , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
 ```
 
-Same as ZSTD_registerSequenceProducer(), but operates on ZSTD_CCtx_params. This is used for accurate size estimation with ZSTD_estimateCCtxSize_usingCCtxParams(), which is needed when creating a ZSTD_CCtx with ZSTD_initStaticCCtx().
-
-If you are using the external sequence producer API in a scenario where ZSTD_initStaticCCtx()
-is required, then this function is for you. Otherwise, you probably don't need it.
-
-See tests/zstreamtest.c for example usage.
-
 **Native result:** `void`.
 
 **Call shape [`ZSTD_CCtxParams_registerSequenceProducer`](../archive.lm2#L14708):**
@@ -636,6 +657,16 @@ See tests/zstreamtest.c for example usage.
 ```lm2
 archive\zstd\CCtxParams_registerSequenceProducer(input_params input_sequenceProducerState input_sequenceProducer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If you are using the external sequence producer API in a scenario where ZSTD_initStaticCCtx()
+is required, then this function is for you. Otherwise, you probably don't need it.
+
+See tests/zstreamtest.c for example usage.
+
+</details>
 
 **C implementation:** [zstd.c:32088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32088)
 
@@ -646,6 +677,8 @@ Source: [zstd.h:3038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_f8f424ebeb24753e"></a>
 ## `ZSTD_CCtxParams_reset`
+
+Reset params to default values.
 
 ### Arguments
 
@@ -658,8 +691,6 @@ Source: [zstd.h:3038](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_reset ( ZSTD_CCtx_params * params )
 ```
-
-Reset params to default values.
 
 **Native result:** `size_t`.
 
@@ -679,6 +710,8 @@ Source: [zstd.h:2457](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_2970801b0014132e"></a>
 ## `ZSTD_CCtxParams_setParameter`
 
+Requires v1.4.0+ Similar to ZSTD_CCtx_setParameter. Set one compression parameter, selected by enum ZSTD_cParameter. Parameters must be applied to a ZSTD_CCtx using ZSTD_CCtx_setParametersUsingCCtxParams().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -692,8 +725,6 @@ Source: [zstd.h:2457](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtxParams_setParameter ( ZSTD_CCtx_params * params , ZSTD_cParameter param , int value )
 ```
-
-Requires v1.4.0+ Similar to ZSTD_CCtx_setParameter. Set one compression parameter, selected by enum ZSTD_cParameter. Parameters must be applied to a ZSTD_CCtx using ZSTD_CCtx_setParametersUsingCCtxParams().
 
 **Result:** : a code representing success or failure (which can be tested with
 ZSTD_isError()).
@@ -714,6 +745,8 @@ Source: [zstd.h:2474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_a84059c77d420e5f"></a>
 ## `ZSTD_CCtx_getParameter`
 
+Get the requested compression parameter value, selected by enum ZSTD_cParameter, and store it into int* value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -727,8 +760,6 @@ Source: [zstd.h:2474](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_getParameter ( const ZSTD_CCtx * cctx , ZSTD_cParameter param , int * value )
 ```
-
-Get the requested compression parameter value, selected by enum ZSTD_cParameter, and store it into int* value.
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
@@ -748,6 +779,8 @@ Source: [zstd.h:2429](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_3f17413822328e60"></a>
 ## `ZSTD_CCtx_loadDictionary`
 
+Requires v1.4.0+ Create an internal CDict from `dict` buffer. Decompression will have to use same dictionary.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -762,25 +795,18 @@ Source: [zstd.h:2429](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
 ```
 
-Requires v1.4.0+ Create an internal CDict from `dict` buffer. Decompression will have to use same dictionary.
-
-**Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
-Special: Loading a NULL (or 0-size) dictionary invalidates previous dictionary,
-meaning "return to no-dictionary mode".
-Note 1 : Dictionary is sticky, it will be used for all future compressed frames,
+**Result:** : 0, or an error code (which can be tested with ZSTD_isError()). Special: Loading a NULL (or 0-size) dictionary invalidates previous dictionary,
+meaning "return to no-dictionary mode". Note 1 : Dictionary is sticky, it will be used for all future compressed frames,
 until parameters are reset, a new dictionary is loaded, or the dictionary
 is explicitly invalidated by loading a NULL dictionary.
-Note 2 : Loading a dictionary involves building tables.
-It's also a CPU consuming operation, with non-negligible impact on latency.
-Tables are dependent on compression parameters, and for this reason,
+
+Note 2 : Loading a dictionary involves building tables. It's also a CPU consuming operation, with non-negligible impact on latency. Tables are dependent on compression parameters, and for this reason,
 compression parameters can no longer be changed after loading a dictionary.
-Note 3 :`dict` content will be copied internally.
-Use experimental ZSTD_CCtx_loadDictionary_byReference() to reference content instead.
-In such a case, dictionary buffer must outlive its users.
+
+Note 3 :`dict` content will be copied internally. Use experimental ZSTD_CCtx_loadDictionary_byReference() to reference content instead. In such a case, dictionary buffer must outlive its users.
+
 Note 4 : Use ZSTD_CCtx_loadDictionary_advanced()
-to precisely select how dictionary content must be interpreted.
-Note 5 : This method does not benefit from LDM (long distance mode).
-If you want to employ LDM on some large dictionary content,
+to precisely select how dictionary content must be interpreted. Note 5 : This method does not benefit from LDM (long distance mode). If you want to employ LDM on some large dictionary content,
 prefer employing ZSTD_CCtx_refPrefix() described below.
 
 **Call shape [`ZSTD_CCtx_loadDictionary`](../archive.lm2#L14570):**
@@ -799,6 +825,8 @@ Source: [zstd.h:1131](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_607374ecf6587de3"></a>
 ## `ZSTD_CCtx_loadDictionary_advanced`
 
+Requires v1.6.0+ Same as ZSTD_CCtx_loadDictionary(), but gives finer control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -814,8 +842,6 @@ Source: [zstd.h:1131](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_loadDictionary_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
 ```
-
-Requires v1.6.0+ Same as ZSTD_CCtx_loadDictionary(), but gives finer control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?)
 
 **Native result:** `size_t`.
 
@@ -835,6 +861,8 @@ Source: [zstd.h:1166](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_a586a20ce5d40c8b"></a>
 ## `ZSTD_CCtx_loadDictionary_byReference`
 
+Same as ZSTD_CCtx_loadDictionary(), but dictionary content is referenced, instead of being copied into CCtx. It saves some memory, but also requires that `dict` outlives its usage within `cctx`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -848,8 +876,6 @@ Source: [zstd.h:1166](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_loadDictionary_byReference ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize )
 ```
-
-Same as ZSTD_CCtx_loadDictionary(), but dictionary content is referenced, instead of being copied into CCtx. It saves some memory, but also requires that `dict` outlives its usage within `cctx`
 
 **Native result:** `size_t`.
 
@@ -869,6 +895,8 @@ Source: [zstd.h:2086](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_62bb525677bb6a1d"></a>
 ## `ZSTD_CCtx_refCDict`
 
+Requires v1.4.0+ Reference a prepared dictionary, to be used for all future compressed frames. Note that compression parameters are enforced from within CDict, and supersede any compression parameter previously set within CCtx. The parameters ignored are labelled as "superseded-by-cdict" in the ZSTD_cParameter enum docs. The ignored parameters will be used again if the CCtx is returned to no-dictionary mode. The dictionary will remain valid for future compressed frames using same CCtx.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -881,8 +909,6 @@ Source: [zstd.h:2086](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_refCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
 ```
-
-Requires v1.4.0+ Reference a prepared dictionary, to be used for all future compressed frames. Note that compression parameters are enforced from within CDict, and supersede any compression parameter previously set within CCtx. The parameters ignored are labelled as "superseded-by-cdict" in the ZSTD_cParameter enum docs. The ignored parameters will be used again if the CCtx is returned to no-dictionary mode. The dictionary will remain valid for future compressed frames using same CCtx.
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 Special : Referencing a NULL CDict means "return to no-dictionary mode".
@@ -906,6 +932,8 @@ Source: [zstd.h:1172](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_f2b4d49ad6f0de55"></a>
 ## `ZSTD_CCtx_refPrefix`
 
+Requires v1.4.0+ Reference a prefix (single-usage dictionary) for next compressed frame. A prefix is **only used once**. Tables are discarded at end of frame (ZSTD_e_end). Decompression will need same prefix to properly regenerate data. Compressing with a prefix is similar in outcome as performing a diff and compressing it, but performs much faster, especially during decompression (compression speed is tunable with compression level). This method is compatible with LDM (long distance mode).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -920,20 +948,15 @@ Source: [zstd.h:1172](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_API size_t ZSTD_CCtx_refPrefix ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize )
 ```
 
-Requires v1.4.0+ Reference a prefix (single-usage dictionary) for next compressed frame. A prefix is **only used once**. Tables are discarded at end of frame (ZSTD_e_end). Decompression will need same prefix to properly regenerate data. Compressing with a prefix is similar in outcome as performing a diff and compressing it, but performs much faster, especially during decompression (compression speed is tunable with compression level). This method is compatible with LDM (long distance mode).
-
-**Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
-Special: Adding any prefix (including NULL) invalidates any previous prefix or dictionary
+**Result:** : 0, or an error code (which can be tested with ZSTD_isError()). Special: Adding any prefix (including NULL) invalidates any previous prefix or dictionary
 Note 1 : Prefix buffer is referenced. It **must** outlive compression.
-Its content must remain unmodified during compression.
-Note 2 : If the intention is to diff some large src data blob with some prior version of itself,
-ensure that the window size is large enough to contain the entire source.
-See ZSTD_c_windowLog.
-Note 3 : Referencing a prefix involves building tables, which are dependent on compression parameters.
-It's a CPU consuming operation, with non-negligible impact on latency.
-If there is a need to use the same prefix multiple times, consider loadDictionary instead.
-Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent).
-Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
+
+Its content must remain unmodified during compression. Note 2 : If the intention is to diff some large src data blob with some prior version of itself,
+ensure that the window size is large enough to contain the entire source. See ZSTD_c_windowLog.
+
+Note 3 : Referencing a prefix involves building tables, which are dependent on compression parameters. It's a CPU consuming operation, with non-negligible impact on latency. If there is a need to use the same prefix multiple times, consider loadDictionary instead.
+
+Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent). Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
 
 **Call shape [`ZSTD_CCtx_refPrefix`](../archive.lm2#L14604):**
 
@@ -951,6 +974,8 @@ Source: [zstd.h:1186](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_db33a091ad0af70f"></a>
 ## `ZSTD_CCtx_refPrefix_advanced`
 
+Same as ZSTD_CCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -965,8 +990,6 @@ Source: [zstd.h:1186](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_refPrefix_advanced ( ZSTD_CCtx * cctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
 ```
-
-Same as ZSTD_CCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?)
 
 **Native result:** `size_t`.
 
@@ -1017,6 +1040,8 @@ Source: [zstd.h:1985](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_d7bc88eb5f8d7f87"></a>
 ## `ZSTD_CCtx_reset`
 
+There are 2 different things that can be reset, independently or jointly : - The session : will stop compressing current frame, and make CCtx ready to start a new one. Useful after an error, or to interrupt any ongoing compression. Any internal data not yet flushed is cancelled.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1030,8 +1055,6 @@ Source: [zstd.h:1985](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_API size_t ZSTD_CCtx_reset ( ZSTD_CCtx * cctx , ZSTD_ResetDirective reset )
 ```
 
-There are 2 different things that can be reset, independently or jointly : - The session : will stop compressing current frame, and make CCtx ready to start a new one. Useful after an error, or to interrupt any ongoing compression. Any internal data not yet flushed is cancelled. With nbWorkers >= 1, it waits for the jobs already started to complete. Compression parameters and dictionary remain unchanged. They will be used to compress next frame. Resetting session never fails. - The parameters : changes all parameters back to "default". This also removes any reference to any dictionary or external sequence producer. Parameters can only be changed between 2 sessions (i.e. no compression is currently ongoing) otherwise the reset fails, and function returns an error value (which can be tested using ZSTD_isError()) - Both : similar to resetting the session, followed by resetting parameters.
-
 **Native result:** `size_t`.
 
 **Call shape [`ZSTD_CCtx_reset`](../archive.lm2#L14482):**
@@ -1039,6 +1062,17 @@ There are 2 different things that can be reset, independently or jointly : - The
 ```lm2
 archive\zstd\CCtx_reset(input_cctx input_reset)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+There are 2 different things that can be reset, independently or jointly : - The session : will stop compressing current frame, and make CCtx ready to start a new one. Useful after an error, or to interrupt any ongoing compression. Any internal data not yet flushed is cancelled.
+
+With nbWorkers >= 1, it waits for the jobs already started to complete. Compression parameters and dictionary remain unchanged. They will be used to compress next frame.
+
+Resetting session never fails. - The parameters : changes all parameters back to "default". This also removes any reference to any dictionary or external sequence producer. Parameters can only be changed between 2 sessions (i.e. no compression is currently ongoing) otherwise the reset fails, and function returns an error value (which can be tested using ZSTD_isError()) - Both : similar to resetting the session, followed by resetting parameters.
+
+</details>
 
 **C implementation:** [zstd.c:24966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24966)
 
@@ -1049,6 +1083,8 @@ Source: [zstd.h:620](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 <a id="method-capi_743e7d1d99721176"></a>
 ## `ZSTD_CCtx_setCParams`
+
+Set all parameters provided within `cparams` into the working `cctx.` Note : if modifying parameters during compression (MT mode only), note that changes to the .windowLog parameter will be ignored.
 
 ### Arguments
 
@@ -1062,8 +1098,6 @@ Source: [zstd.h:620](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setCParams ( ZSTD_CCtx * cctx , ZSTD_compressionParameters cparams )
 ```
-
-Set all parameters provided within `cparams` into the working `cctx.` Note : if modifying parameters during compression (MT mode only), note that changes to the .windowLog parameter will be ignored.
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 On failure, no parameters are updated.
@@ -1084,6 +1118,8 @@ Source: [zstd.h:2040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_8e4e9c64711e31fd"></a>
 ## `ZSTD_CCtx_setFParams`
 
+Set all parameters provided within `fparams` into the working `cctx.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1096,8 +1132,6 @@ Source: [zstd.h:2040](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setFParams ( ZSTD_CCtx * cctx , ZSTD_frameParameters fparams )
 ```
-
-Set all parameters provided within `fparams` into the working `cctx.`
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
@@ -1117,6 +1151,8 @@ Source: [zstd.h:2049](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_93c9693e62b6a194"></a>
 ## `ZSTD_CCtx_setParameter`
 
+Set one compression parameter, selected by enum ZSTD_cParameter.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1130,8 +1166,6 @@ Source: [zstd.h:2049](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setParameter ( ZSTD_CCtx * cctx , ZSTD_cParameter param , int value )
 ```
-
-Set one compression parameter, selected by enum ZSTD_cParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_cParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is generally only possible during frame initialization (before starting compression). Exception : when using multi-threading mode (nbWorkers >= 1), the following parameters can be updated _during_ compression (within same frame): => compressionLevel, hashLog, chainLog, searchLog, minMatch, targetLength and strategy. new parameters will be active for next job only (after a flush()).
 
 **Result:** : an error code (which can be tested using ZSTD_isError()).
 
@@ -1161,6 +1195,13 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Set one compression parameter, selected by enum ZSTD_cParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_cParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is generally only possible during frame initialization (before starting compression). Exception : when using multi-threading mode (nbWorkers >= 1), the following parameters can be updated _during_ compression (within same frame): => compressionLevel, hashLog, chainLog, searchLog, minMatch, targetLength and strategy. new parameters will be active for next job only (after a flush()).
+
+</details>
+
 **C implementation:** [zstd.c:24291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24291)
 
 Source: [zstd.h:584](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L584) · [zstd.h:595](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L595) · [streaming_compression.c:43](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_compression.c#L43)
@@ -1170,6 +1211,8 @@ Source: [zstd.h:584](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 <a id="method-capi_6d0a56829cd2948f"></a>
 ## `ZSTD_CCtx_setParametersUsingCCtxParams`
+
+Apply a set of ZSTD_CCtx_params to the compression context. This can be done even after compression is started, if nbWorkers==0, this will have no impact until a new compression is started. if nbWorkers>=1, new parameters will be picked up at next job, with a few restrictions (windowLog, pledgedSrcSize, nbWorkers, jobSize, and overlapLog are not updated).
 
 ### Arguments
 
@@ -1183,8 +1226,6 @@ Source: [zstd.h:584](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParametersUsingCCtxParams ( ZSTD_CCtx * cctx , const ZSTD_CCtx_params * params )
 ```
-
-Apply a set of ZSTD_CCtx_params to the compression context. This can be done even after compression is started, if nbWorkers==0, this will have no impact until a new compression is started. if nbWorkers>=1, new parameters will be picked up at next job, with a few restrictions (windowLog, pledgedSrcSize, nbWorkers, jobSize, and overlapLog are not updated).
 
 **Native result:** `size_t`.
 
@@ -1204,6 +1245,8 @@ Source: [zstd.h:2491](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_de4aab0228e56298"></a>
 ## `ZSTD_CCtx_setParams`
 
+Set all parameters provided within `params` into the working `cctx.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1216,8 +1259,6 @@ Source: [zstd.h:2491](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_CCtx_setParams ( ZSTD_CCtx * cctx , ZSTD_parameters params )
 ```
-
-Set all parameters provided within `params` into the working `cctx.`
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError()).
 
@@ -1237,6 +1278,8 @@ Source: [zstd.h:2055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_e32c63bc2283ddaf"></a>
 ## `ZSTD_CCtx_setPledgedSrcSize`
 
+Total input data size to be compressed as a single frame. Value will be written in frame header, unless if explicitly forbidden using ZSTD_c_contentSizeFlag. This value will also be controlled at end of frame, and trigger an error if not respected.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1249,8 +1292,6 @@ Source: [zstd.h:2055](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_CCtx_setPledgedSrcSize ( ZSTD_CCtx * cctx , unsigned long long pledgedSrcSize )
 ```
-
-Total input data size to be compressed as a single frame. Value will be written in frame header, unless if explicitly forbidden using ZSTD_c_contentSizeFlag. This value will also be controlled at end of frame, and trigger an error if not respected.
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 Note 1 : pledgedSrcSize==0 actually means zero, aka an empty frame.
@@ -1279,6 +1320,8 @@ Source: [zstd.h:597](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_4ae0e367a636eb2e"></a>
 ## `ZSTD_CStreamInSize`
 
+These buffer sizes are softly recommended. They are not required : ZSTD_compressStream*() happily accepts any buffer size, for both input and output. Respecting the recommended size just makes it a bit easier for ZSTD_compressStream*(), reducing the amount of memory shuffling and buffering, resulting in minor performance savings.
+
 ### Arguments
 
 No arguments.
@@ -1288,16 +1331,6 @@ No arguments.
 ```c
 ZSTDLIB_API size_t ZSTD_CStreamInSize ( void )
 ```
-
-These buffer sizes are softly recommended. They are not required : ZSTD_compressStream*() happily accepts any buffer size, for both input and output. Respecting the recommended size just makes it a bit easier for ZSTD_compressStream*(), reducing the amount of memory shuffling and buffering, resulting in minor performance savings.
-
-However, note that these recommendations are from the perspective of a C caller program.
-If the streaming interface is invoked from some other language,
-especially managed ones such as Java or Go, through a foreign function interface such as jni or cgo,
-a major performance rule is to reduce crossing such interface to an absolute minimum.
-It's not rare that performance ends being spent more into the interface, rather than compression itself.
-In which cases, prefer using large buffers, as large as practical,
-for both input and output, to reduce the nb of roundtrips.
 
 **Native result:** `size_t`.
 
@@ -1327,6 +1360,19 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 archive\zstd\CStreamInSize()
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+However, note that these recommendations are from the perspective of a C caller program.
+If the streaming interface is invoked from some other language,
+especially managed ones such as Java or Go, through a foreign function interface such as jni or cgo,
+a major performance rule is to reduce crossing such interface to an absolute minimum.
+It's not rare that performance ends being spent more into the interface, rather than compression itself.
+In which cases, prefer using large buffers, as large as practical,
+for both input and output, to reduce the nb of roundtrips.
+
+</details>
+
 **C implementation:** [zstd.c:29544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29544)
 
 Source: [zstd.h:859](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L859) · [zstd.h:872](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L872) · [streaming_compression.c:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_compression.c#L31)
@@ -1337,6 +1383,8 @@ Source: [zstd.h:859](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_1ba8316f8ac7e521"></a>
 ## `ZSTD_CStreamOutSize`
 
+< recommended size for output buffer. Guarantee to successfully flush at least one complete compressed block.
+
 ### Arguments
 
 No arguments.
@@ -1346,8 +1394,6 @@ No arguments.
 ```c
 ZSTDLIB_API size_t ZSTD_CStreamOutSize ( void )
 ```
-
-< recommended size for output buffer. Guarantee to successfully flush at least one complete compressed block.
 
 **Native result:** `size_t`.
 
@@ -1387,6 +1433,8 @@ Source: [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_61a80d3a9f791f59"></a>
 ## `ZSTD_DCtx_getParameter`
 
+Get the requested decompression parameter value, selected by enum ZSTD_dParameter, and store it into int* value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1400,8 +1448,6 @@ Source: [zstd.h:873](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_getParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int * value )
 ```
-
-Get the requested decompression parameter value, selected by enum ZSTD_dParameter, and store it into int* value.
 
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 
@@ -1421,6 +1467,8 @@ Source: [zstd.h:2548](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_cc837f674d445e3a"></a>
 ## `ZSTD_DCtx_loadDictionary`
 
+Requires v1.4.0+ Create an internal DDict from dict buffer, to be used to decompress all future frames. The dictionary remains valid for all future frames, until explicitly invalidated, or a new dictionary is loaded.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1435,18 +1483,14 @@ Source: [zstd.h:2548](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
 ```
 
-Requires v1.4.0+ Create an internal DDict from dict buffer, to be used to decompress all future frames. The dictionary remains valid for all future frames, until explicitly invalidated, or a new dictionary is loaded.
-
-**Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
-Special : Adding a NULL (or 0-size) dictionary invalidates any previous dictionary,
-meaning "return to no-dictionary mode".
-Loading any dictionary also discards the multiple-DDict reference table,
+**Result:** : 0, or an error code (which can be tested with ZSTD_isError()). Special : Adding a NULL (or 0-size) dictionary invalidates any previous dictionary,
+meaning "return to no-dictionary mode". Loading any dictionary also discards the multiple-DDict reference table,
 without disabling ZSTD_d_refMultipleDDicts.
+
 Note 1 : Loading a dictionary involves building tables,
-which has a non-negligible impact on CPU usage and latency.
-It's recommended to "load once, use many times", to amortize the cost
-Note 2 :`dict` content will be copied internally, so `dict` can be released after loading.
-Use ZSTD_DCtx_loadDictionary_byReference() to reference dictionary content instead.
+which has a non-negligible impact on CPU usage and latency. It's recommended to "load once, use many times", to amortize the cost
+Note 2 :`dict` content will be copied internally, so `dict` can be released after loading. Use ZSTD_DCtx_loadDictionary_byReference() to reference dictionary content instead.
+
 Note 3 : Use ZSTD_DCtx_loadDictionary_advanced() to take control of
 how dictionary content is loaded and interpreted.
 
@@ -1466,6 +1510,8 @@ Source: [zstd.h:1208](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_7ce5520a8506281b"></a>
 ## `ZSTD_DCtx_loadDictionary_advanced`
 
+Requires v1.6.0+ Same as ZSTD_DCtx_loadDictionary(), but gives direct control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1481,8 +1527,6 @@ Source: [zstd.h:1208](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_loadDictionary_advanced ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType )
 ```
-
-Requires v1.6.0+ Same as ZSTD_DCtx_loadDictionary(), but gives direct control over how to load the dictionary (by copy ? by reference ?) and how to interpret it (automatic ? force raw mode ? full mode only ?).
 
 **Native result:** `size_t`.
 
@@ -1502,6 +1546,8 @@ Source: [zstd.h:1227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_c96cee22f3ba266f"></a>
 ## `ZSTD_DCtx_loadDictionary_byReference`
 
+Same as ZSTD_DCtx_loadDictionary(), but references `dict` content instead of copying it into `dctx`. This saves memory if `dict` remains around., However, it's imperative that `dict` remains accessible (and unmodified) while being used, so it must outlive decompression.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1515,8 +1561,6 @@ Source: [zstd.h:1227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_loadDictionary_byReference ( ZSTD_DCtx * dctx , const void * dict , size_t dictSize )
 ```
-
-Same as ZSTD_DCtx_loadDictionary(), but references `dict` content instead of copying it into `dctx`. This saves memory if `dict` remains around., However, it's imperative that `dict` remains accessible (and unmodified) while being used, so it must outlive decompression.
 
 **Native result:** `size_t`.
 
@@ -1536,6 +1580,8 @@ Source: [zstd.h:2525](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_32a0586a4f99cba0"></a>
 ## `ZSTD_DCtx_refDDict`
 
+Requires v1.4.0+ Reference a prepared dictionary, to be used to decompress next frames. In single-DDict mode, the dictionary remains active for decompression of future frames using the same DCtx.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1549,23 +1595,6 @@ Source: [zstd.h:2525](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_API size_t ZSTD_DCtx_refDDict ( ZSTD_DCtx * dctx , const ZSTD_DDict * ddict )
 ```
 
-Requires v1.4.0+ Reference a prepared dictionary, to be used to decompress next frames. In single-DDict mode, the dictionary remains active for decompression of future frames using the same DCtx.
-
-If called with ZSTD_d_refMultipleDDicts enabled, repeated calls of this function
-will store the DDict references in a table, and the DDict used for decompression
-will be determined at decompression time, as per the dict ID in the frame.
-The memory for the table is allocated on the first call to refDDict.
-The table is freed by ZSTD_DCtx_refDDict(dctx, NULL), by ZSTD_DCtx_reset()
-with ZSTD_reset_parameters or ZSTD_reset_session_and_parameters, by any
-ZSTD_DCtx_loadDictionary() or ZSTD_DCtx_refPrefix() call, by disabling
-multiple-DDict mode, and by ZSTD_freeDCtx().
-Disabling multiple-DDict mode releases all dictionary references from the set;
-no dictionary from the set is retained for subsequent decompression.
-Referencing a DDict invalidates any previously loaded dictionary or prefix.
-
-If called with ZSTD_d_refMultipleDDicts disabled (the default), only one dictionary
-will be managed, and referencing a dictionary effectively "discards" any previous one.
-
 **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
 Special: referencing a NULL DDict means "return to no-dictionary mode".
 Note 2 : DDict is just referenced, its lifetime must outlive its usage from DCtx.
@@ -1576,6 +1605,24 @@ Note 2 : DDict is just referenced, its lifetime must outlive its usage from DCtx
 archive\zstd\DCtx_refDDict(input_dctx input_ddict)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+If called with ZSTD_d_refMultipleDDicts enabled, repeated calls of this function
+will store the DDict references in a table, and the DDict used for decompression
+will be determined at decompression time, as per the dict ID in the frame. The memory for the table is allocated on the first call to refDDict. The table is freed by ZSTD_DCtx_refDDict(dctx, NULL), by ZSTD_DCtx_reset()
+with ZSTD_reset_parameters or ZSTD_reset_session_and_parameters, by any
+ZSTD_DCtx_loadDictionary() or ZSTD_DCtx_refPrefix() call, by disabling
+multiple-DDict mode, and by ZSTD_freeDCtx().
+
+Disabling multiple-DDict mode releases all dictionary references from the set;
+no dictionary from the set is retained for subsequent decompression. Referencing a DDict invalidates any previously loaded dictionary or prefix.
+
+If called with ZSTD_d_refMultipleDDicts disabled (the default), only one dictionary
+will be managed, and referencing a dictionary effectively "discards" any previous one.
+
+</details>
+
 **C implementation:** [zstd.c:44978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44978)
 
 Source: [zstd.h:1234](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1234) · [zstd.h:1258](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1258)
@@ -1585,6 +1632,8 @@ Source: [zstd.h:1234](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_5756e43130beb926"></a>
 ## `ZSTD_DCtx_refPrefix`
+
+Requires v1.4.0+ Reference a prefix (single-usage dictionary) for decompression. This is the reverse operation of ZSTD_CCtx_refPrefix(), and must use the same prefix as the one used during compression. The prefix is **only used once**: - ZSTD_decompressDCtx() uses it for exactly one call, including all frames in concatenated input.
 
 ### Arguments
 
@@ -1600,7 +1649,29 @@ Source: [zstd.h:1234](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_API size_t ZSTD_DCtx_refPrefix ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize )
 ```
 
-Requires v1.4.0+ Reference a prefix (single-usage dictionary) for decompression. This is the reverse operation of ZSTD_CCtx_refPrefix(), and must use the same prefix as the one used during compression. The prefix is **only used once**: - ZSTD_decompressDCtx() uses it for exactly one call, including all frames in concatenated input. The call consumes the prefix even if the input is empty, contains only skippable frames, or produces an error. - ZSTD_decompressStream() uses it until the first frame is completely decoded and flushed, as indicated by a return value of 0. This includes empty and skippable frames, even though they produce no output. The explicit-dictionary functions ZSTD_decompress_usingDict() and ZSTD_decompress_usingDDict() use their dictionary argument instead and do not consume the prefix configured on the DCtx.
+**Result:** : 0, or an error code (which can be tested with ZSTD_isError()). Note 1 : Adding any prefix (including NULL or a zero-sized prefix) invalidates
+any previously set prefix or dictionary,
+including the multiple-DDict reference table. Successfully loading or referencing another dictionary, or calling
+ZSTD_initDStream(), also discards the prefix.
+
+Note 2 : Prefix buffer is referenced. It **must** outlive decompression. It must remain unmodified until the one-shot call returns, the
+streaming frame completes, or the prefix is explicitly discarded.
+
+Note 3 : By default, the prefix is treated as raw content (ZSTD_dct_rawContent). Use ZSTD_DCtx_refPrefix_advanced() to alter dictMode (Experimental section)
+Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost. A full dictionary is more costly, as it requires building tables.
+
+**Call shape [`ZSTD_DCtx_refPrefix`](../archive.lm2#L15158):**
+
+```lm2
+archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Requires v1.4.0+ Reference a prefix (single-usage dictionary) for decompression. This is the reverse operation of ZSTD_CCtx_refPrefix(), and must use the same prefix as the one used during compression. The prefix is **only used once**: - ZSTD_decompressDCtx() uses it for exactly one call, including all frames in concatenated input.
+
+The call consumes the prefix even if the input is empty, contains only skippable frames, or produces an error. - ZSTD_decompressStream() uses it until the first frame is completely decoded and flushed, as indicated by a return value of 0. This includes empty and skippable frames, even though they produce no output. The explicit-dictionary functions ZSTD_decompress_usingDict() and ZSTD_decompress_usingDDict() use their dictionary argument instead and do not consume the prefix configured on the DCtx.
 
 ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only) preserves an unused prefix
 if streaming decompression has not started. Once streaming has started,
@@ -1612,25 +1683,7 @@ To unconditionally discard it, use ZSTD_reset_session_and_parameters,
 or ZSTD_reset_parameters when no frame is active. The latter can fail
 with ZSTD_error_stage_wrong during decompression.
 
-**Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
-Note 1 : Adding any prefix (including NULL or a zero-sized prefix) invalidates
-any previously set prefix or dictionary,
-including the multiple-DDict reference table.
-Successfully loading or referencing another dictionary, or calling
-ZSTD_initDStream(), also discards the prefix.
-Note 2 : Prefix buffer is referenced. It **must** outlive decompression.
-It must remain unmodified until the one-shot call returns, the
-streaming frame completes, or the prefix is explicitly discarded.
-Note 3 : By default, the prefix is treated as raw content (ZSTD_dct_rawContent).
-Use ZSTD_DCtx_refPrefix_advanced() to alter dictMode (Experimental section)
-Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost.
-A full dictionary is more costly, as it requires building tables.
-
-**Call shape [`ZSTD_DCtx_refPrefix`](../archive.lm2#L15158):**
-
-```lm2
-archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
-```
+</details>
 
 **C implementation:** [zstd.c:44930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44930)
 
@@ -1641,6 +1694,8 @@ Source: [zstd.h:1260](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_2d37a56a395a1ca0"></a>
 ## `ZSTD_DCtx_refPrefix_advanced`
+
+Same as ZSTD_DCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?). The prefix has the same single-use lifetime and reset behavior described by ZSTD_DCtx_refPrefix().
 
 ### Arguments
 
@@ -1656,8 +1711,6 @@ Source: [zstd.h:1260](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_refPrefix_advanced ( ZSTD_DCtx * dctx , const void * prefix , size_t prefixSize , ZSTD_dictContentType_e dictContentType )
 ```
-
-Same as ZSTD_DCtx_refPrefix(), but gives finer control over how to interpret prefix content (automatic ? force raw mode (default) ? full mode only ?). The prefix has the same single-use lifetime and reset behavior described by ZSTD_DCtx_refPrefix().
 
 **Native result:** `size_t`.
 
@@ -1677,6 +1730,8 @@ Source: [zstd.h:2532](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_49eb19328ba53014"></a>
 ## `ZSTD_DCtx_reset`
 
+Return a DCtx to clean state. Session and parameters can be reset jointly or separately. ZSTD_reset_parameters can only be used when no frame is being decompressed; otherwise it returns ZSTD_error_stage_wrong without resetting the parameters. ZSTD_reset_session_and_parameters also abandons any active frame. A successful parameter reset discards any referenced prefix or dictionary. See ZSTD_DCtx_refPrefix() for the effect of a session-only reset on a prefix.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1689,8 +1744,6 @@ Source: [zstd.h:2532](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_reset ( ZSTD_DCtx * dctx , ZSTD_ResetDirective reset )
 ```
-
-Return a DCtx to clean state. Session and parameters can be reset jointly or separately. ZSTD_reset_parameters can only be used when no frame is being decompressed; otherwise it returns ZSTD_error_stage_wrong without resetting the parameters. ZSTD_reset_session_and_parameters also abandons any active frame. A successful parameter reset discards any referenced prefix or dictionary. See ZSTD_DCtx_refPrefix() for the effect of a session-only reset on a prefix.
 
 **Result:** : 0, or an error code, which can be tested with ZSTD_isError()
 
@@ -1735,6 +1788,8 @@ Source: [zstd.h:2677](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_80731b804c70b4db"></a>
 ## `ZSTD_DCtx_setMaxWindowSize`
 
+Refuses allocating internal buffers for frames requiring a window size larger than provided limit. This protects a decoder context from reserving too much memory for itself (potential attack scenario). This parameter is only useful in streaming mode, since no internal buffer is allocated in single-pass mode. By default, a decompression context accepts all window sizes <= (1 << ZSTD_WINDOWLOG_LIMIT_DEFAULT)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1747,8 +1802,6 @@ Source: [zstd.h:2677](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_DCtx_setMaxWindowSize ( ZSTD_DCtx * dctx , size_t maxWindowSize )
 ```
-
-Refuses allocating internal buffers for frames requiring a window size larger than provided limit. This protects a decoder context from reserving too much memory for itself (potential attack scenario). This parameter is only useful in streaming mode, since no internal buffer is allocated in single-pass mode. By default, a decompression context accepts all window sizes <= (1 << ZSTD_WINDOWLOG_LIMIT_DEFAULT)
 
 **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
@@ -1768,6 +1821,8 @@ Source: [zstd.h:2539](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_a93ca57ef335f1e9"></a>
 ## `ZSTD_DCtx_setParameter`
 
+Set one compression parameter, selected by enum ZSTD_dParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_dParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is only possible during frame initialization (before starting decompression).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1781,8 +1836,6 @@ Source: [zstd.h:2539](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_DCtx_setParameter ( ZSTD_DCtx * dctx , ZSTD_dParameter param , int value )
 ```
-
-Set one compression parameter, selected by enum ZSTD_dParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_dParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is only possible during frame initialization (before starting decompression).
 
 **Result:** : 0, or an error code (which can be tested using ZSTD_isError()).
 
@@ -1802,6 +1855,8 @@ Source: [zstd.h:705](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_4d8d9157edf28331"></a>
 ## `ZSTD_DStreamInSize`
 
+< recommended size for input buffer
+
 ### Arguments
 
 No arguments.
@@ -1811,8 +1866,6 @@ No arguments.
 ```c
 ZSTDLIB_API size_t ZSTD_DStreamInSize ( void )
 ```
-
-< recommended size for input buffer
 
 **Native result:** `size_t`.
 
@@ -1864,6 +1917,8 @@ Source: [zstd.h:983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_c144a9956e42118b"></a>
 ## `ZSTD_DStreamOutSize`
 
+< recommended size for output buffer. Guarantee to successfully flush at least one complete block in all circumstances.
+
 ### Arguments
 
 No arguments.
@@ -1873,8 +1928,6 @@ No arguments.
 ```c
 ZSTDLIB_API size_t ZSTD_DStreamOutSize ( void )
 ```
-
-< recommended size for output buffer. Guarantee to successfully flush at least one complete block in all circumstances.
 
 **Native result:** `size_t`.
 
@@ -1914,6 +1967,8 @@ Source: [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_af69013399075e52"></a>
 ## `ZSTD_adjustCParams`
 
+optimize params for a given `srcSize` and `dictSize`. `srcSize` can be unknown, in which case use ZSTD_CONTENTSIZE_UNKNOWN. `dictSize` must be `0` when there is no dictionary. cPar can be invalid : all parameters will be clamped within valid range in the @return struct. This function never fails (wide contract)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1927,8 +1982,6 @@ Source: [zstd.h:984](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API ZSTD_compressionParameters ZSTD_adjustCParams ( ZSTD_compressionParameters cPar , unsigned long long srcSize , size_t dictSize )
 ```
-
-optimize params for a given `srcSize` and `dictSize`. `srcSize` can be unknown, in which case use ZSTD_CONTENTSIZE_UNKNOWN. `dictSize` must be `0` when there is no dictionary. cPar can be invalid : all parameters will be clamped within valid range in the @return struct. This function never fails (wide contract)
 
 **Native result:** `ZSTD_compressionParameters`.
 
@@ -1948,6 +2001,8 @@ Source: [zstd.h:2032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_0638446e33efbb21"></a>
 ## `ZSTD_cParam_getBounds`
 
+All parameters must belong to an interval with lower and upper bounds, otherwise they will either trigger an error or be automatically clamped.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1959,8 +2014,6 @@ Source: [zstd.h:2032](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_cParam_getBounds ( ZSTD_cParameter cParam )
 ```
-
-All parameters must belong to an interval with lower and upper bounds, otherwise they will either trigger an error or be automatically clamped.
 
 **Result:** : a structure, ZSTD_bounds, which contains
 - an error status field, which must be tested using ZSTD_isError()
@@ -1982,6 +2035,8 @@ Source: [zstd.h:575](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_b869fe1f5d9a625d"></a>
 ## `ZSTD_checkCParams`
 
+Ensure param values remain within authorized range.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1993,8 +2048,6 @@ Source: [zstd.h:575](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_checkCParams ( ZSTD_compressionParameters params )
 ```
-
-Ensure param values remain within authorized range.
 
 **Result:** 0 on success, or an error code (can be checked with ZSTD_isError())
 
@@ -2014,6 +2067,8 @@ Source: [zstd.h:2027](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_401975d9a2ff1e21"></a>
 ## `ZSTD_compress`
 
+Compresses `src` content as a single zstd compressed frame into already allocated `dst`. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2029,8 +2084,6 @@ Source: [zstd.h:2027](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_compress ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
 ```
-
-Compresses `src` content as a single zstd compressed frame into already allocated `dst`. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data.
 
 **Result:** : compressed size written into `dst` (<= `dstCapacity),
 or an error code if it fails (which can be tested using ZSTD_isError()).
@@ -2071,6 +2124,8 @@ Source: [zstd.h:154](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_3168cdfe9fad46f0"></a>
 ## `ZSTD_compress2`
 
+Behave the same as ZSTD_compressCCtx(), but compression parameters are set using the advanced API. (note that this entry point doesn't even expose a compression level parameter).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2087,8 +2142,6 @@ Source: [zstd.h:154](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ZSTDLIB_API size_t ZSTD_compress2 ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
 ```
 
-Behave the same as ZSTD_compressCCtx(), but compression parameters are set using the advanced API. (note that this entry point doesn't even expose a compression level parameter). ZSTD_compress2() always starts a new frame. Should cctx hold data from a previously unfinished frame, everything about it is forgotten. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - The function is always blocking, returns when compression is completed. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data, though it is possible it fails for other reasons.
-
 **Result:** : compressed size written into `dst` (<= `dstCapacity),
 or an error code if it fails (which can be tested using ZSTD_isError()).
 
@@ -2097,6 +2150,13 @@ or an error code if it fails (which can be tested using ZSTD_isError()).
 ```lm2
 archive\zstd\compress2(input_cctx input_dst input_dstCapacity input_src input_srcSize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Behave the same as ZSTD_compressCCtx(), but compression parameters are set using the advanced API. (note that this entry point doesn't even expose a compression level parameter). ZSTD_compress2() always starts a new frame. Should cctx hold data from a previously unfinished frame, everything about it is forgotten. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - The function is always blocking, returns when compression is completed. NOTE: Providing `dstCapacity >= ZSTD_compressBound(srcSize)` guarantees that zstd will have enough space to successfully compress the data, though it is possible it fails for other reasons.
+
+</details>
 
 **C implementation:** [zstd.c:30179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30179)
 
@@ -2133,6 +2193,8 @@ Source: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_ed54e9830079d9da"></a>
 ## `ZSTD_compressBegin_advanced`
 
+< pledgedSrcSize : If srcSize is not known at init time, use ZSTD_CONTENTSIZE_UNKNOWN
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2146,8 +2208,6 @@ Source: [zstd.h:3100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_advanced ( ZSTD_CCtx * cctx , const void * dict , size_t dictSize , ZSTD_parameters params , unsigned long long pledgedSrcSize )
 ```
-
-< pledgedSrcSize : If srcSize is not known at init time, use ZSTD_CONTENTSIZE_UNKNOWN
 
 **Native result:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
 
@@ -2163,6 +2223,8 @@ Source: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_bbbbd21d58448763"></a>
 ## `ZSTD_compressBegin_usingCDict`
 
+< note: fails if cdict==NULL
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2173,8 +2235,6 @@ Source: [zstd.h:3114](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict ( ZSTD_CCtx * cctx , const ZSTD_CDict * cdict )
 ```
-
-< note: fails if cdict==NULL
 
 **Native result:** `ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal streaming API. See docs." ) size_t`.
 
@@ -2190,6 +2250,8 @@ Source: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_c233b9717fb39d2c"></a>
 ## `ZSTD_compressBegin_usingCDict_advanced`
 
+compression parameters are already set within cdict. pledgedSrcSize must be correct. If srcSize is not known, use macro ZSTD_CONTENTSIZE_UNKNOWN
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2202,8 +2264,6 @@ Source: [zstd.h:3104](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATIC_API size_t ZSTD_compressBegin_usingCDict_advanced ( ZSTD_CCtx * const cctx , const ZSTD_CDict * const cdict , ZSTD_frameParameters const fParams , unsigned long long const pledgedSrcSize )
 ```
-
-compression parameters are already set within cdict. pledgedSrcSize must be correct. If srcSize is not known, use macro ZSTD_CONTENTSIZE_UNKNOWN
 
 **Native result:** `ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) size_t`.
 
@@ -2274,6 +2334,8 @@ Source: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_c8501e55fe98b393"></a>
 ## `ZSTD_compressBound`
 
+< maximum compressed size in worst case single-pass scenario
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2285,8 +2347,6 @@ Source: [zstd.h:3285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_compressBound ( size_t srcSize )
 ```
-
-< maximum compressed size in worst case single-pass scenario
 
 **Native result:** `size_t`.
 
@@ -2326,6 +2386,8 @@ Source: [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_4d2b4f8b1c29abc9"></a>
 ## `ZSTD_compressCCtx`
 
+Same as ZSTD_compress(), using an explicit ZSTD_CCtx. Important : in order to mirror `ZSTD_compress()` behavior, this function compresses at the requested compression level, __ignoring any other advanced parameter__ . If any advanced parameter was set using the advanced API, they will all be reset. Only @compressionLevel remains.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2342,8 +2404,6 @@ Source: [zstd.h:272](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API size_t ZSTD_compressCCtx ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , int compressionLevel )
 ```
-
-Same as ZSTD_compress(), using an explicit ZSTD_CCtx. Important : in order to mirror `ZSTD_compress()` behavior, this function compresses at the requested compression level, __ignoring any other advanced parameter__ . If any advanced parameter was set using the advanced API, they will all be reset. Only @compressionLevel remains.
 
 **Native result:** `size_t`.
 
@@ -2419,6 +2479,8 @@ Source: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_6f432648a70fbf44"></a>
 ## `ZSTD_compressSequences`
 
+Compress an array of ZSTD_Sequence, associated with @src buffer, into dst. contains the entire input (not just the literals). If @srcSize > sum(sequence.length), the remaining bytes are considered all literals If a dictionary is included, then the cctx should reference the dict (see: ZSTD_CCtx_refCDict(), ZSTD_CCtx_loadDictionary(), etc.). The entire source is compressed into a single frame.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2437,7 +2499,16 @@ Source: [zstd.h:3109](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequences ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t inSeqsSize , const void * src , size_t srcSize )
 ```
 
-Compress an array of ZSTD_Sequence, associated with @src buffer, into dst. contains the entire input (not just the literals). If @srcSize > sum(sequence.length), the remaining bytes are considered all literals If a dictionary is included, then the cctx should reference the dict (see: ZSTD_CCtx_refCDict(), ZSTD_CCtx_loadDictionary(), etc.). The entire source is compressed into a single frame.
+**Result:** : final compressed size, or a ZSTD error code.
+
+**Call shape [`ZSTD_compressSequences`](../archive.lm2#L14909):**
+
+```lm2
+archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The compression behavior changes based on cctx params. In particular:
 If ZSTD_c_blockDelimiters == ZSTD_sf_noBlockDelimiters, the array of ZSTD_Sequence is expected to contain
@@ -2464,16 +2535,12 @@ In addition to the two adjustable experimental params, there are other important
 is larger than what the spec allows for a given window log and dictionary (if present). See: doc/zstd_compression_format.md
 
 Note: Repcodes are, as of now, always re-calculated within this function, ZSTD_Sequence.rep is effectively unused.
-Dev Note: Once ability to ingest repcodes become available, the explicit block delims mode must respect those repcodes exactly,
+Dev
+
+Note: Once ability to ingest repcodes become available, the explicit block delims mode must respect those repcodes exactly,
 and cannot emit an RLE block that disagrees with the repcode history.
 
-**Result:** : final compressed size, or a ZSTD error code.
-
-**Call shape [`ZSTD_compressSequences`](../archive.lm2#L14909):**
-
-```lm2
-archive\zstd\compressSequences(input_cctx input_dst input_dstCapacity input_inSeqs input_inSeqsSize input_src input_srcSize)
-```
+</details>
 
 **C implementation:** [zstd.c:30679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30679)
 
@@ -2484,6 +2551,8 @@ Source: [zstd.h:1712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_35a5ef2b5d261329"></a>
 ## `ZSTD_compressSequencesAndLiterals`
+
+This is a variant of ZSTD_compressSequences() which, instead of receiving (src,srcSize) as input parameter, receives (literals,litSize), aka all the literals, already extracted and laid out into a single continuous buffer. This can be useful if the process generating the sequences also happens to generate the buffer of literals, thus skipping an extraction + caching stage.
 
 ### Arguments
 
@@ -2505,8 +2574,6 @@ Source: [zstd.h:1712](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_STATIC_API size_t ZSTD_compressSequencesAndLiterals ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const ZSTD_Sequence * inSeqs , size_t nbSequences , const void * literals , size_t litSize , size_t litBufCapacity , size_t decompressedSize )
 ```
 
-This is a variant of ZSTD_compressSequences() which, instead of receiving (src,srcSize) as input parameter, receives (literals,litSize), aka all the literals, already extracted and laid out into a single continuous buffer. This can be useful if the process generating the sequences also happens to generate the buffer of literals, thus skipping an extraction + caching stage. It's a speed optimization, useful when the right conditions are met, but it also features the following limitations: - Only supports explicit delimiter mode - Currently does not support Sequences validation (so input Sequences are trusted) - Not compatible with frame checksum, which must be disabled - If any block is incompressible, will fail and return an error - @litSize must be == sum of all @.litLength fields in @inSeqs. Any discrepancy will generate an error. - @litBufCapacity is the size of the underlying buffer into which literals are written, starting at address @literals. must be at least 8 bytes larger than @litSize. - @decompressedSize must be correct, and correspond to the sum of all Sequences. Any discrepancy will generate an error. - Each block must regenerate at most ZSTD_BLOCKSIZE_MAX bytes, or less with a smaller window or ZSTD_c_maxBlockSize. A larger block will generate an error.
-
 **Result:** : final compressed size, or a ZSTD error code.
 
 **Call shape [`ZSTD_compressSequencesAndLiterals`](../archive.lm2#L14882):**
@@ -2514,6 +2581,17 @@ This is a variant of ZSTD_compressSequences() which, instead of receiving (src,s
 ```lm2
 archive\zstd\compressSequencesAndLiterals(input_cctx input_dst input_dstCapacity input_inSeqs input_nbSequences input_literals input_litSize input_litBufCapacity input_decompressedSize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is a variant of ZSTD_compressSequences() which, instead of receiving (src,srcSize) as input parameter, receives (literals,litSize), aka all the literals, already extracted and laid out into a single continuous buffer. This can be useful if the process generating the sequences also happens to generate the buffer of literals, thus skipping an extraction + caching stage.
+
+It's a speed optimization, useful when the right conditions are met, but it also features the following limitations: - Only supports explicit delimiter mode - Currently does not support Sequences validation (so input Sequences are trusted) - Not compatible with frame checksum, which must be disabled - If any block is incompressible, will fail and return an error - @litSize must be == sum of all @.litLength fields in @inSeqs.
+
+Any discrepancy will generate an error. - @litBufCapacity is the size of the underlying buffer into which literals are written, starting at address @literals. must be at least 8 bytes larger than @litSize. - @decompressedSize must be correct, and correspond to the sum of all Sequences. Any discrepancy will generate an error. - Each block must regenerate at most ZSTD_BLOCKSIZE_MAX bytes, or less with a smaller window or ZSTD_c_maxBlockSize. A larger block will generate an error.
+
+</details>
 
 **C implementation:** [zstd.c:31706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-31706)
 
@@ -2524,6 +2602,8 @@ Source: [zstd.h:1755](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_3f70e5f5fba5fa85"></a>
 ## `ZSTD_compressStream`
+
+Alternative for ZSTD_compressStream2(zcs, output, input, ZSTD_e_continue). NOTE: The return value is different. ZSTD_compressStream() returns a hint for the next read size (if non-zero and not an error). ZSTD_compressStream2() returns the minimum nb of bytes left to flush (if non-zero and not an error).
 
 ### Arguments
 
@@ -2538,8 +2618,6 @@ Source: [zstd.h:1755](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
 ```
-
-Alternative for ZSTD_compressStream2(zcs, output, input, ZSTD_e_continue). NOTE: The return value is different. ZSTD_compressStream() returns a hint for the next read size (if non-zero and not an error). ZSTD_compressStream2() returns the minimum nb of bytes left to flush (if non-zero and not an error).
 
 **Native result:** `size_t`.
 
@@ -2559,6 +2637,8 @@ Source: [zstd.h:893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_9f378ce5eb81d8eb"></a>
 ## `ZSTD_compressStream2`
 
+Requires v1.4.0+ Behaves about the same as ZSTD_compressStream, with additional control on end directive. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - Compression parameters cannot be changed once compression is started (save a list of exceptions in multi-threading mode) - output->pos must be <= dstCapacity, input->pos must be <= srcSize - output->pos and input->pos will be updated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2573,8 +2653,6 @@ Source: [zstd.h:893](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API size_t ZSTD_compressStream2 ( ZSTD_CCtx * cctx , ZSTD_outBuffer * output , ZSTD_inBuffer * input , ZSTD_EndDirective endOp )
 ```
-
-Requires v1.4.0+ Behaves about the same as ZSTD_compressStream, with additional control on end directive. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - Compression parameters cannot be changed once compression is started (save a list of exceptions in multi-threading mode) - output->pos must be <= dstCapacity, input->pos must be <= srcSize - output->pos and input->pos will be updated. They are guaranteed to remain below their respective limit. - endOp must be a valid directive - When nbWorkers==0 (default), function is blocking : it completes its job before returning to caller. - When nbWorkers>=1, function is non-blocking : it copies a portion of input, distributes jobs to internal worker threads, flush to output whatever is available, and then immediately returns, just indicating that there is some data remaining to be flushed. The function nonetheless guarantees forward progress : it will return only after it reads or write at least 1+ byte. - Exception : if the first call requests a ZSTD_e_end directive and provides enough dstCapacity, the function delegates to ZSTD_compress2() which is always blocking. - @return provides a minimum amount of data remaining to be flushed from internal buffers or an error code, which can be tested using ZSTD_isError(). if @return != 0, flush is not fully completed, there is still some data left within internal buffers. This is useful for ZSTD_e_flush, since in this case more flushes are necessary to empty all buffers. For ZSTD_e_end, @return == 0 when internal buffers are fully flushed and frame is completed. - after a ZSTD_e_end directive, if internal buffer is not fully flushed (@return != 0), only ZSTD_e_end or ZSTD_e_flush operations are allowed. Before starting a new compression job, or changing compression parameters, it is required to fully flush internal buffers. - note: if an operation ends with an error, it may leave @cctx in an undefined state. Therefore, it's UB to invoke ZSTD_compressStream2() of ZSTD_compressStream() on such a state. In order to be re-employed after an error, a state must be reset, which can be done explicitly (ZSTD_CCtx_reset()), or is sometimes implied by methods starting a new compression job (ZSTD_initCStream(), ZSTD_compressCCtx())
 
 **Native result:** `size_t`.
 
@@ -2604,6 +2682,21 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 archive\zstd\compressStream2(input_cctx input_output input_input input_endOp)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Requires v1.4.0+ Behaves about the same as ZSTD_compressStream, with additional control on end directive. - Compression parameters are pushed into CCtx before starting compression, using ZSTD_CCtx_set*() - Compression parameters cannot be changed once compression is started (save a list of exceptions in multi-threading mode) - output->pos must be <= dstCapacity, input->pos must be <= srcSize - output->pos and input->pos will be updated.
+
+They are guaranteed to remain below their respective limit. - endOp must be a valid directive - When nbWorkers==0 (default), function is blocking : it completes its job before returning to caller. - When nbWorkers>=1, function is non-blocking : it copies a portion of input, distributes jobs to internal worker threads, flush to output whatever is available, and then immediately returns, just indicating that there is some data remaining to be flushed.
+
+The function nonetheless guarantees forward progress : it will return only after it reads or write at least 1+ byte. - Exception : if the first call requests a ZSTD_e_end directive and provides enough dstCapacity, the function delegates to ZSTD_compress2() which is always blocking. - @return provides a minimum amount of data remaining to be flushed from internal buffers or an error code, which can be tested using ZSTD_isError(). if @return != 0, flush is not fully completed, there is still some data left within internal buffers.
+
+This is useful for ZSTD_e_flush, since in this case more flushes are necessary to empty all buffers. For ZSTD_e_end, @return == 0 when internal buffers are fully flushed and frame is completed. - after a ZSTD_e_end directive, if internal buffer is not fully flushed (@return != 0), only ZSTD_e_end or ZSTD_e_flush operations are allowed. Before starting a new compression job, or changing compression parameters, it is required to fully flush internal buffers. - note: if an operation ends with an error, it may leave @cctx in an undefined state.
+
+Therefore, it's UB to invoke ZSTD_compressStream2() of ZSTD_compressStream() on such a state. In order to be re-employed after an error, a state must be reset, which can be done explicitly (ZSTD_CCtx_reset()), or is sometimes implied by methods starting a new compression job (ZSTD_initCStream(), ZSTD_compressCCtx())
+
+</details>
+
 **C implementation:** [zstd.c:30039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-30039)
 
 Source: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L826) · [zstd.h:853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L853) · [streaming_compression.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_compression.c#L78)
@@ -2613,6 +2706,8 @@ Source: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 <a id="method-capi_1324394bcea9a01a"></a>
 ## `ZSTD_compressStream2_simpleArgs`
+
+Same as ZSTD_compressStream2(), but using only integral types as arguments. This variant might be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
 
 ### Arguments
 
@@ -2632,8 +2727,6 @@ Source: [zstd.h:826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_compressStream2_simpleArgs ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos , ZSTD_EndDirective endOp )
 ```
-
-Same as ZSTD_compressStream2(), but using only integral types as arguments. This variant might be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
 
 **Native result:** `size_t`.
 
@@ -2684,6 +2777,8 @@ Source: [zstd.h:2067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_6769cf30a5489526"></a>
 ## `ZSTD_compress_usingCDict`
 
+Compression using a digested Dictionary. Recommended when same dictionary is used multiple times. Note : compression level is _decided at dictionary creation time_, and frame parameters are hardcoded (dictID=yes, contentSize=yes, checksum=no)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2700,8 +2795,6 @@ Source: [zstd.h:2067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingCDict ( ZSTD_CCtx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_CDict * cdict )
 ```
-
-Compression using a digested Dictionary. Recommended when same dictionary is used multiple times. Note : compression level is _decided at dictionary creation time_, and frame parameters are hardcoded (dictID=yes, contentSize=yes, checksum=no)
 
 **Native result:** `size_t`.
 
@@ -2771,6 +2864,8 @@ Source: [zstd.h:2079](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_7a8d2bfc173590cd"></a>
 ## `ZSTD_compress_usingDict`
 
+Compression at an explicit compression level using a Dictionary. A dictionary can be any arbitrary data segment (also called a prefix), or a buffer with specified information (see zdict.h). Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note 2 : When `dict == NULL || dictSize < 8` no dictionary is used.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2789,8 +2884,6 @@ Source: [zstd.h:2079](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_compress_usingDict ( ZSTD_CCtx * ctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize , int compressionLevel )
 ```
-
-Compression at an explicit compression level using a Dictionary. A dictionary can be any arbitrary data segment (also called a prefix), or a buffer with specified information (see zdict.h). Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note 2 : When `dict == NULL || dictSize < 8` no dictionary is used.
 
 **Native result:** `size_t`.
 
@@ -2858,6 +2951,8 @@ Source: [zstd.h:303](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_3dc4ec7ad278a871"></a>
 ## `ZSTD_createCCtxParams`
 
+ZSTD_CCtx_params : Quick howto : - ZSTD_createCCtxParams() : Create a ZSTD_CCtx_params structure - ZSTD_CCtxParams_setParameter() : Push parameters one by one into an existing ZSTD_CCtx_params structure. This is similar to ZSTD_CCtx_setParameter(). - ZSTD_CCtx_setParametersUsingCCtxParams() : Apply parameters to an existing CCtx. These parameters will be applied to all subsequent frames. - ZSTD_compressStream2() : Do compression using the CCtx. - ZSTD_freeCCtxParams() : Free the memory, accept NULL pointer.
+
 ### Arguments
 
 No arguments.
@@ -2868,11 +2963,6 @@ No arguments.
 ZSTDLIB_STATIC_API ZSTD_CCtx_params * ZSTD_createCCtxParams ( void )
 ```
 
-ZSTD_CCtx_params : Quick howto : - ZSTD_createCCtxParams() : Create a ZSTD_CCtx_params structure - ZSTD_CCtxParams_setParameter() : Push parameters one by one into an existing ZSTD_CCtx_params structure. This is similar to ZSTD_CCtx_setParameter(). - ZSTD_CCtx_setParametersUsingCCtxParams() : Apply parameters to an existing CCtx. These parameters will be applied to all subsequent frames. - ZSTD_compressStream2() : Do compression using the CCtx. - ZSTD_freeCCtxParams() : Free the memory, accept NULL pointer.
-
-This can be used with ZSTD_estimateCCtxSize_advanced_usingCCtxParams()
-for static allocation of CCtx for single-threaded compression.
-
 **Native result:** `ZSTD_CCtx_params *`.
 
 **Call shape [`ZSTD_createCCtxParams`](../archive.lm2#L15906):**
@@ -2880,6 +2970,14 @@ for static allocation of CCtx for single-threaded compression.
 ```lm2
 archive\zstd\createCCtxParams()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This can be used with ZSTD_estimateCCtxSize_advanced_usingCCtxParams()
+for static allocation of CCtx for single-threaded compression.
+
+</details>
 
 **C implementation:** [zstd.c:23924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23924)
 
@@ -2921,6 +3019,8 @@ Source: [zstd.h:1960](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_06471215fc1afac5"></a>
 ## `ZSTD_createCDict`
 
+When compressing multiple messages or blocks using the same dictionary, it's recommended to digest the dictionary only once, since it's a costly operation. ZSTD_createCDict() will create a state from digesting a dictionary. The resulting state can be used for future compression operations with very limited startup cost.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2934,8 +3034,6 @@ Source: [zstd.h:1960](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API ZSTD_CDict * ZSTD_createCDict ( const void * dictBuffer , size_t dictSize , int compressionLevel )
 ```
-
-When compressing multiple messages or blocks using the same dictionary, it's recommended to digest the dictionary only once, since it's a costly operation. ZSTD_createCDict() will create a state from digesting a dictionary. The resulting state can be used for future compression operations with very limited startup cost. ZSTD_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after ZSTD_CDict creation, because its content is copied within CDict. Note 1 : Consider experimental function `ZSTD_createCDict_byReference()` if you prefer to not duplicate @dictBuffer content. Note 2 : A ZSTD_CDict can be created from an empty @dictBuffer, in which case the only thing that it transports is the @compressionLevel. This can be useful in a pipeline featuring ZSTD_compress_usingCDict() exclusively, expecting a ZSTD_CDict parameter with any data, including those without a known dictionary.
 
 **Native result:** `ZSTD_CDict *`.
 
@@ -2964,6 +3062,17 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 ```lm2
 archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+When compressing multiple messages or blocks using the same dictionary, it's recommended to digest the dictionary only once, since it's a costly operation. ZSTD_createCDict() will create a state from digesting a dictionary. The resulting state can be used for future compression operations with very limited startup cost.
+
+ZSTD_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after ZSTD_CDict creation, because its content is copied within CDict. Note 1 : Consider experimental function `ZSTD_createCDict_byReference()` if you prefer to not duplicate @dictBuffer content. Note 2 : A ZSTD_CDict can be created from an empty @dictBuffer, in which case the only thing that it transports is the @compressionLevel.
+
+This can be useful in a pipeline featuring ZSTD_compress_usingCDict() exclusively, expecting a ZSTD_CDict parameter with any data, including those without a known dictionary.
+
+</details>
 
 **C implementation:** [zstd.c:29307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29307)
 
@@ -3010,6 +3119,8 @@ Source: [zstd.h:1965](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_5af12ec3d6fa4b3b"></a>
 ## `ZSTD_createCDict_advanced2`
 
+This API is temporary and is expected to change or disappear in the future!
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3026,8 +3137,6 @@ Source: [zstd.h:1965](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_advanced2 ( const void * dict , size_t dictSize , ZSTD_dictLoadMethod_e dictLoadMethod , ZSTD_dictContentType_e dictContentType , const ZSTD_CCtx_params * cctxParams , ZSTD_customMem customMem )
 ```
-
-This API is temporary and is expected to change or disappear in the future!
 
 **Native result:** `ZSTD_CDict *`.
 
@@ -3047,6 +3156,8 @@ Source: [zstd.h:1988](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_64643ee7b93df014"></a>
 ## `ZSTD_createCDict_byReference`
 
+Create a digested dictionary for compression Dictionary content is just referenced, not duplicated. As a consequence, `dictBuffer` **must** outlive CDict, and its content must remain unmodified throughout the lifetime of CDict. note: equivalent to ZSTD_createCDict_advanced(), with dictLoadMethod==ZSTD_dlm_byRef
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3060,8 +3171,6 @@ Source: [zstd.h:1988](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API ZSTD_CDict * ZSTD_createCDict_byReference ( const void * dictBuffer , size_t dictSize , int compressionLevel )
 ```
-
-Create a digested dictionary for compression Dictionary content is just referenced, not duplicated. As a consequence, `dictBuffer` **must** outlive CDict, and its content must remain unmodified throughout the lifetime of CDict. note: equivalent to ZSTD_createCDict_advanced(), with dictLoadMethod==ZSTD_dlm_byRef
 
 **Native result:** `ZSTD_CDict *`.
 
@@ -3217,6 +3326,8 @@ Source: [zstd.h:1962](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_6a8ab66afd95b092"></a>
 ## `ZSTD_createDDict`
 
+Create a digested dictionary, ready to start decompression operation without startup delay. dictBuffer can be released after DDict creation, as its content is copied inside DDict.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3229,8 +3340,6 @@ Source: [zstd.h:1962](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict ( const void * dictBuffer , size_t dictSize )
 ```
-
-Create a digested dictionary, ready to start decompression operation without startup delay. dictBuffer can be released after DDict creation, as its content is copied inside DDict.
 
 **Native result:** `ZSTD_DDict *`.
 
@@ -3304,6 +3413,8 @@ Source: [zstd.h:1998](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_5b939b11f335548d"></a>
 ## `ZSTD_createDDict_byReference`
 
+Requires v1.6.0+ Create a digested dictionary, ready to start decompression operation without startup delay. Dictionary content is referenced, and therefore stays in dictBuffer. It is important that dictBuffer outlives DDict, it must remain read accessible throughout the lifetime of DDict
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3316,8 +3427,6 @@ Source: [zstd.h:1998](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API ZSTD_DDict * ZSTD_createDDict_byReference ( const void * dictBuffer , size_t dictSize )
 ```
-
-Requires v1.6.0+ Create a digested dictionary, ready to start decompression operation without startup delay. Dictionary content is referenced, and therefore stays in dictBuffer. It is important that dictBuffer outlives DDict, it must remain read accessible throughout the lifetime of DDict
 
 **Native result:** `ZSTD_DDict *`.
 
@@ -3425,6 +3534,8 @@ Source: [zstd.h:1983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_566072334303ae06"></a>
 ## `ZSTD_dParam_getBounds`
 
+All parameters must belong to an interval with lower and upper bounds, otherwise they will either trigger an error or be automatically clamped.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3436,8 +3547,6 @@ Source: [zstd.h:1983](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API ZSTD_bounds ZSTD_dParam_getBounds ( ZSTD_dParameter dParam )
 ```
-
-All parameters must belong to an interval with lower and upper bounds, otherwise they will either trigger an error or be automatically clamped.
 
 **Result:** : a structure, ZSTD_bounds, which contains
 - an error status field, which must be tested using ZSTD_isError()
@@ -3459,6 +3568,8 @@ Source: [zstd.h:696](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_2cf106090bb714d1"></a>
 ## `ZSTD_decodingBufferSize_min`
 
+< when frame content size is not known, pass in frameContentSize == ZSTD_CONTENTSIZE_UNKNOWN
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3471,8 +3582,6 @@ Source: [zstd.h:696](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decodingBufferSize_min ( unsigned long long windowSize , unsigned long long frameContentSize )
 ```
-
-< when frame content size is not known, pass in frameContentSize == ZSTD_CONTENTSIZE_UNKNOWN
 
 **Native result:** `size_t`.
 
@@ -3492,6 +3601,8 @@ Source: [zstd.h:3197](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_ad16ae631e328c4a"></a>
 ## `ZSTD_decompress`
 
+`compressedSize` : must be the _exact_ size of some number of compressed and/or skippable frames. Multiple compressed frames can be decompressed at once with this method. The result will be the concatenation of all decompressed frames, back to back. `dstCapacity` is an upper bound of originalSize to regenerate. First frame's decompressed size can be extracted using ZSTD_getFrameContentSize(). If maximum upper bound isn't known, prefer using streaming mode to decompress data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3506,8 +3617,6 @@ Source: [zstd.h:3197](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_decompress ( void * dst , size_t dstCapacity , const void * src , size_t compressedSize )
 ```
-
-`compressedSize` : must be the _exact_ size of some number of compressed and/or skippable frames. Multiple compressed frames can be decompressed at once with this method. The result will be the concatenation of all decompressed frames, back to back. `dstCapacity` is an upper bound of originalSize to regenerate. First frame's decompressed size can be extracted using ZSTD_getFrameContentSize(). If maximum upper bound isn't known, prefer using streaming mode to decompress data.
 
 **Result:** : the number of bytes decompressed into `dst` (<= `dstCapacity`),
 or an errorCode if it fails (which can be tested using ZSTD_isError()).
@@ -3548,6 +3657,8 @@ Source: [zstd.h:164](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_5274d213365784b7"></a>
 ## `ZSTD_decompressBegin`
 
+Initialize the bufferless decoder to start a new frame without a dictionary. Decompression parameters must be configured before calling this function. Call this function, ZSTD_decompressBegin_usingDict(), or ZSTD_decompressBegin_usingDDict() before the first ZSTD_decompressContinue() call for each frame, including after ZSTD_DCtx_reset(). Use the dictionary-taking variants when the frame requires a dictionary.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3559,8 +3670,6 @@ Source: [zstd.h:164](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressBegin ( ZSTD_DCtx * dctx )
 ```
-
-Initialize the bufferless decoder to start a new frame without a dictionary. Decompression parameters must be configured before calling this function. Call this function, ZSTD_decompressBegin_usingDict(), or ZSTD_decompressBegin_usingDDict() before the first ZSTD_decompressContinue() call for each frame, including after ZSTD_DCtx_reset(). Use the dictionary-taking variants when the frame requires a dictionary.
 
 **Native result:** `size_t`.
 
@@ -3671,6 +3780,8 @@ Source: [zstd.h:3287](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_1f25ccb11bc703ff"></a>
 ## `ZSTD_decompressBound`
 
+`src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3683,8 +3794,6 @@ Source: [zstd.h:3287](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API unsigned long long ZSTD_decompressBound ( const void * src , size_t srcSize )
 ```
-
-`src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
 
 **Result:** : - upper-bound for the decompressed size of all data in all successive frames
 - if an error occurred: ZSTD_CONTENTSIZE_ERROR
@@ -3712,6 +3821,8 @@ Source: [zstd.h:1578](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_9c211fad7df28e49"></a>
 ## `ZSTD_decompressContinue`
 
+Decode the next part of a frame initialized with ZSTD_decompressBegin() or one of its dictionary-taking variants. This function does not initialize the decoder. After finishing a frame or resetting the session, initialize the decoder again before calling this function for a new frame.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3727,8 +3838,6 @@ Source: [zstd.h:1578](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_decompressContinue ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
 ```
-
-Decode the next part of a frame initialized with ZSTD_decompressBegin() or one of its dictionary-taking variants. This function does not initialize the decoder. After finishing a frame or resetting the session, initialize the decoder again before calling this function for a new frame.
 
 **Native result:** `size_t`.
 
@@ -3748,6 +3857,8 @@ Source: [zstd.h:3212](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_bfaccc708e5dbecf"></a>
 ## `ZSTD_decompressDCtx`
 
+Same as ZSTD_decompress(), requires an allocated ZSTD_DCtx. Compatible with sticky parameters (see below). The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only). See ZSTD_DCtx_refPrefix() for the effect on a referenced prefix.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3763,8 +3874,6 @@ Source: [zstd.h:3212](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_decompressDCtx ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize )
 ```
-
-Same as ZSTD_decompress(), requires an allocated ZSTD_DCtx. Compatible with sticky parameters (see below). The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only). See ZSTD_DCtx_refPrefix() for the effect on a referenced prefix.
 
 **Native result:** `size_t`.
 
@@ -3784,6 +3893,8 @@ Source: [zstd.h:329](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_679d14c1ce5224b2"></a>
 ## `ZSTD_decompressStream`
 
+Streaming decompression function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3797,8 +3908,6 @@ Source: [zstd.h:329](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API size_t ZSTD_decompressStream ( ZSTD_DStream * zds , ZSTD_outBuffer * output , ZSTD_inBuffer * input )
 ```
-
-Streaming decompression function. Call repetitively to consume full input updating it as necessary. Function will update both input and output `pos` fields exposing current state via these fields: - `input.pos < input.size`, some input remaining and caller should provide remaining input on the next call. - `output.pos < output.size`, decoder flushed internal output buffer. - `output.pos == output.size`, unflushed data potentially present in the internal buffers, check ZSTD_decompressStream() @return value, if > 0, invoke it again to flush remaining data to output. Note : with no additional input, amount of data flushed <= ZSTD_BLOCKSIZE_MAX.
 
 **Result:** : 0 when a frame is completely decoded and fully flushed,
 or an error code, which can be tested using ZSTD_isError(),
@@ -3839,6 +3948,13 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 archive\zstd\decompressStream(input_zds input_output input_input)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Streaming decompression function. Call repetitively to consume full input updating it as necessary. Function will update both input and output `pos` fields exposing current state via these fields: - `input.pos < input.size`, some input remaining and caller should provide remaining input on the next call. - `output.pos < output.size`, decoder flushed internal output buffer. - `output.pos == output.size`, unflushed data potentially present in the internal buffers, check ZSTD_decompressStream() @return value, if > 0, invoke it again to flush remaining data to output. Note : with no additional input, amount of data flushed <= ZSTD_BLOCKSIZE_MAX.
+
+</details>
+
 **C implementation:** [zstd.c:45293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-45293)
 
 Source: [zstd.h:956](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L956) · [zstd.h:981](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L981) · [streaming_decompression.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/streaming_decompression.c#L56)
@@ -3848,6 +3964,8 @@ Source: [zstd.h:956](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 <a id="method-capi_de82321fd284fd28"></a>
 ## `ZSTD_decompressStream_simpleArgs`
+
+Same as ZSTD_decompressStream(), but using only integral types as arguments. This can be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
 
 ### Arguments
 
@@ -3867,8 +3985,6 @@ Source: [zstd.h:956](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ZSTDLIB_STATIC_API size_t ZSTD_decompressStream_simpleArgs ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , size_t * dstPos , const void * src , size_t srcSize , size_t * srcPos )
 ```
 
-Same as ZSTD_decompressStream(), but using only integral types as arguments. This can be helpful for binders from dynamic languages which have troubles handling structures containing memory pointers.
-
 **Native result:** `size_t`.
 
 **Call shape [`ZSTD_decompressStream_simpleArgs`](../archive.lm2#L15302):**
@@ -3887,6 +4003,8 @@ Source: [zstd.h:2679](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_9300c14320bcd1df"></a>
 ## `ZSTD_decompress_usingDDict`
 
+Decompression using a digested Dictionary. Recommended when same dictionary is used multiple times. Uses the supplied DDict, regardless of dictionaries referenced in dctx. The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3903,8 +4021,6 @@ Source: [zstd.h:2679](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const ZSTD_DDict * ddict )
 ```
-
-Decompression using a digested Dictionary. Recommended when same dictionary is used multiple times. Uses the supplied DDict, regardless of dictionaries referenced in dctx. The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
 **Native result:** `size_t`.
 
@@ -3944,6 +4060,8 @@ Source: [zstd.h:1072](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_b3552a02896e9e53"></a>
 ## `ZSTD_decompress_usingDict`
 
+Decompression using a known Dictionary. Dictionary must be identical to the one used during compression. Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note : When `dict == NULL || dictSize < 8` no dictionary is used. Note : The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3961,8 +4079,6 @@ Source: [zstd.h:1072](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_decompress_usingDict ( ZSTD_DCtx * dctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const void * dict , size_t dictSize )
 ```
-
-Decompression using a known Dictionary. Dictionary must be identical to the one used during compression. Note : This function loads the dictionary, resulting in significant startup delay. It's intended for a dictionary used only once. Note : When `dict == NULL || dictSize < 8` no dictionary is used. Note : The streaming session of @dctx is reset first, as with ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
 **Native result:** `size_t`.
 
@@ -3982,6 +4098,8 @@ Source: [zstd.h:1003](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_e6c5d428dab7e149"></a>
 ## `ZSTD_decompressionMargin`
 
+Zstd supports in-place decompression, where the input and output buffers overlap. In this case, the output buffer must be at least (Margin + Output_Size) bytes large, and the input buffer must be at the end of the output buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3995,7 +4113,16 @@ Source: [zstd.h:1003](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_STATIC_API size_t ZSTD_decompressionMargin ( const void * src , size_t srcSize )
 ```
 
-Zstd supports in-place decompression, where the input and output buffers overlap. In this case, the output buffer must be at least (Margin + Output_Size) bytes large, and the input buffer must be at the end of the output buffer.
+**Result:** The decompression margin or an error that can be checked with ZSTD_isError().
+
+**Call shape [`ZSTD_decompressionMargin`](../archive.lm2#L14254):**
+
+```lm2
+archive\zstd\decompressionMargin(input_src input_srcSize)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 _______________________ Output Buffer ________________________
 |                                                              |
@@ -4011,13 +4138,7 @@ NOTE: This applies only to single-pass decompression through ZSTD_decompress() o
 ZSTD_decompressDCtx().
 NOTE: This function supports multi-frame input.
 
-**Result:** The decompression margin or an error that can be checked with ZSTD_isError().
-
-**Call shape [`ZSTD_decompressionMargin`](../archive.lm2#L14254):**
-
-```lm2
-archive\zstd\decompressionMargin(input_src input_srcSize)
-```
+</details>
 
 Source: [zstd.h:1605](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1605) · [zstd.h:1628](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1628)
 
@@ -4026,6 +4147,8 @@ Source: [zstd.h:1605](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_dfaf2482220625de"></a>
 ## `ZSTD_defaultCLevel`
+
+< default compression level, specified by ZSTD_CLEVEL_DEFAULT, requires v1.5.0+
 
 ### Arguments
 
@@ -4036,8 +4159,6 @@ No arguments.
 ```c
 ZSTDLIB_API int ZSTD_defaultCLevel ( void )
 ```
-
-< default compression level, specified by ZSTD_CLEVEL_DEFAULT, requires v1.5.0+
 
 **Native result:** `int`.
 
@@ -4057,6 +4178,8 @@ Source: [zstd.h:286](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_fe1d50c3f54854fe"></a>
 ## `ZSTD_endStream`
 
+Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_end).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4069,8 +4192,6 @@ Source: [zstd.h:286](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API size_t ZSTD_endStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
 ```
-
-Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_end).
 
 **Native result:** `size_t`.
 
@@ -4090,6 +4211,8 @@ Source: [zstd.h:902](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_71d2b336e05d254d"></a>
 ## `ZSTD_estimateCCtxSize`
 
+ZSTD_estimate*() : These functions make it possible to estimate memory usage of a future {D,C}Ctx, before its creation. This is useful in combination with ZSTD_initStatic(), which makes it possible to employ a static buffer for ZSTD_CCtx* state.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4102,7 +4225,16 @@ Source: [zstd.h:902](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCCtxSize ( int maxCompressionLevel )
 ```
 
-ZSTD_estimate*() : These functions make it possible to estimate memory usage of a future {D,C}Ctx, before its creation. This is useful in combination with ZSTD_initStatic(), which makes it possible to employ a static buffer for ZSTD_CCtx* state.
+**Native result:** `size_t`.
+
+**Call shape [`ZSTD_estimateCCtxSize`](../archive.lm2#L14132):**
+
+```lm2
+archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 ZSTD_estimateCCtxSize() will provide a memory budget large enough
 to compress data of any size using one-shot compression ZSTD_compressCCtx() or ZSTD_compress2()
@@ -4125,13 +4257,7 @@ Both can be used to estimate memory using custom compression parameters and arbi
 Note : only single-threaded compression is supported.
 ZSTD_estimateCCtxSize_usingCCtxParams() will return an error code if ZSTD_c_nbWorkers is >= 1.
 
-**Native result:** `size_t`.
-
-**Call shape [`ZSTD_estimateCCtxSize`](../archive.lm2#L14132):**
-
-```lm2
-archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
-```
+</details>
 
 **C implementation:** [zstd.c:25407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25407)
 
@@ -4203,6 +4329,8 @@ Source: [zstd.h:1854](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_7b98909dc81e2d4a"></a>
 ## `ZSTD_estimateCDictSize`
 
+ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() will bet that src size is relatively "small", and content is copied, like ZSTD_createCDict(). ZSTD_estimateCDictSize_advanced() makes it possible to control compression parameters precisely, like ZSTD_createCDict_advanced(). These estimates return an error code if dictSize is too large. Check the result with ZSTD_isError(). Note : dictionaries created by reference (`ZSTD_dlm_byRef`) are logically smaller.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4215,8 +4343,6 @@ Source: [zstd.h:1854](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCDictSize ( size_t dictSize , int compressionLevel )
 ```
-
-ZSTD_estimate?DictSize() : ZSTD_estimateCDictSize() will bet that src size is relatively "small", and content is copied, like ZSTD_createCDict(). ZSTD_estimateCDictSize_advanced() makes it possible to control compression parameters precisely, like ZSTD_createCDict_advanced(). These estimates return an error code if dictSize is too large. Check the result with ZSTD_isError(). Note : dictionaries created by reference (`ZSTD_dlm_byRef`) are logically smaller.
 
 **Native result:** `size_t`.
 
@@ -4268,6 +4394,8 @@ Source: [zstd.h:1892](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_54b1dee9d87ca3d2"></a>
 ## `ZSTD_estimateCStreamSize`
 
+ZSTD_estimateCStreamSize() will provide a memory budget large enough for streaming compression using any compression level up to the max specified one. It will also consider src size to be arbitrarily "large", which is a worst case scenario. If srcSize is known to always be small, ZSTD_estimateCStreamSize_usingCParams() can provide a tighter estimation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4280,7 +4408,24 @@ Source: [zstd.h:1892](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_STATIC_API size_t ZSTD_estimateCStreamSize ( int maxCompressionLevel )
 ```
 
-ZSTD_estimateCStreamSize() will provide a memory budget large enough for streaming compression using any compression level up to the max specified one. It will also consider src size to be arbitrarily "large", which is a worst case scenario. If srcSize is known to always be small, ZSTD_estimateCStreamSize_usingCParams() can provide a tighter estimation. ZSTD_estimateCStreamSize_usingCParams() can be used in tandem with ZSTD_getCParams() to create cParams from compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams() can be used in tandem with ZSTD_CCtxParams_setParameter(). Only single-threaded compression is supported. This function will return an error code if ZSTD_c_nbWorkers is >= 1. Note : CStream size estimation is only correct for single-threaded compression. ZSTD_estimateCStreamSize_usingCCtxParams() will return an error code if ZSTD_c_nbWorkers is >= 1. Note 2 : ZSTD_estimateCStreamSize* functions are not compatible with the Block-Level Sequence Producer API at this time. Size estimates assume that no external sequence producer is registered.
+**Native result:** `size_t`.
+
+**Call shape [`ZSTD_estimateCStreamSize`](../archive.lm2#L14141):**
+
+```lm2
+archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+ZSTD_estimateCStreamSize() will provide a memory budget large enough for streaming compression using any compression level up to the max specified one. It will also consider src size to be arbitrarily "large", which is a worst case scenario. If srcSize is known to always be small, ZSTD_estimateCStreamSize_usingCParams() can provide a tighter estimation.
+
+ZSTD_estimateCStreamSize_usingCParams() can be used in tandem with ZSTD_getCParams() to create cParams from compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams() can be used in tandem with ZSTD_CCtxParams_setParameter(). Only single-threaded compression is supported.
+
+This function will return an error code if ZSTD_c_nbWorkers is >= 1. Note : CStream size estimation is only correct for single-threaded compression. ZSTD_estimateCStreamSize_usingCCtxParams() will return an error code if ZSTD_c_nbWorkers is >= 1.
+
+Note 2 : ZSTD_estimateCStreamSize* functions are not compatible with the Block-Level Sequence Producer API at this time. Size estimates assume that no external sequence producer is registered.
 
 ZSTD_DStream memory budget depends on frame's window Size.
 This information can be passed manually, using ZSTD_estimateDStreamSize,
@@ -4290,13 +4435,7 @@ Note : if streaming is init with function ZSTD_init?Stream_usingDict(),
 an internal ?Dict will be created, which additional size is not estimated here.
 In this case, get total size by adding ZSTD_estimate?DictSize
 
-**Native result:** `size_t`.
-
-**Call shape [`ZSTD_estimateCStreamSize`](../archive.lm2#L14141):**
-
-```lm2
-archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
-```
+</details>
 
 **C implementation:** [zstd.c:25466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25466)
 
@@ -4488,6 +4627,8 @@ Source: [zstd.h:1882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_b20cfa599edf96bd"></a>
 ## `ZSTD_findDecompressedSize`
 
+`src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4501,24 +4642,21 @@ Source: [zstd.h:1882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_STATIC_API unsigned long long ZSTD_findDecompressedSize ( const void * src , size_t srcSize )
 ```
 
-`src` should point to the start of a series of ZSTD encoded and/or skippable frames `srcSize` must be the _exact_ size of this series (i.e. there should be a frame boundary at `src + srcSize`)
-
 **Result:** : - decompressed size of all data in all successive frames
 - if the decompressed size cannot be determined: ZSTD_CONTENTSIZE_UNKNOWN
 - if an error occurred: ZSTD_CONTENTSIZE_ERROR
 
-note 1 : decompressed size is an optional field, that may not be present, especially in streaming mode.
-When `return==ZSTD_CONTENTSIZE_UNKNOWN`, data to decompress could be any size.
-In which case, it's necessary to use streaming mode to decompress data.
+note 1 : decompressed size is an optional field, that may not be present, especially in streaming mode. When `return==ZSTD_CONTENTSIZE_UNKNOWN`, data to decompress could be any size. In which case, it's necessary to use streaming mode to decompress data.
 note 2 : decompressed size is always present when compression is done with ZSTD_compress()
 note 3 : decompressed size can be very large (64-bits value),
 potentially larger than what local system can handle as a single memory segment.
+
 In which case, it's necessary to use streaming mode to decompress data.
-note 4 : If source is untrusted, decompressed size could be wrong or intentionally modified.
-Always ensure result fits within application's authorized limits.
-Each application can set its own limits.
+note 4 : If source is untrusted, decompressed size could be wrong or intentionally modified. Always ensure result fits within application's authorized limits. Each application can set its own limits.
 note 5 : ZSTD_findDecompressedSize handles multiple frames, and so it must traverse the input to
-read each contained frame header.  This is fast as most of the data is skipped,
+read each contained frame header.
+
+This is fast as most of the data is skipped,
 however it does mean that all frame data must be present and valid.
 
 **Call shape [`ZSTD_findDecompressedSize`](../archive.lm2#L14336):**
@@ -4537,6 +4675,8 @@ Source: [zstd.h:1555](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_aa79a7c76921c349"></a>
 ## `ZSTD_findFrameCompressedSize`
 
+Requires v1.4.0+ `src` should point to the start of a ZSTD frame or skippable frame. `srcSize` must be >= first frame size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4549,8 +4689,6 @@ Source: [zstd.h:1555](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_findFrameCompressedSize ( const void * src , size_t srcSize )
 ```
-
-Requires v1.4.0+ `src` should point to the start of a ZSTD frame or skippable frame. `srcSize` must be >= first frame size
 
 **Result:** : the compressed size of the first frame starting at `src`,
 suitable to pass as `srcSize` to `ZSTD_decompress` or similar,
@@ -4589,6 +4727,8 @@ Source: [zstd.h:216](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_0edae9e26573f9c2"></a>
 ## `ZSTD_flushStream`
 
+Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_flush).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4601,8 +4741,6 @@ Source: [zstd.h:216](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API size_t ZSTD_flushStream ( ZSTD_CStream * zcs , ZSTD_outBuffer * output )
 ```
-
-Equivalent to ZSTD_compressStream2(zcs, output, &emptyInput, ZSTD_e_flush).
 
 **Native result:** `size_t`.
 
@@ -4622,6 +4760,8 @@ Source: [zstd.h:900](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_d0600b77263e088d"></a>
 ## `ZSTD_frameHeaderSize`
 
+srcSize must be large enough, aka >= ZSTD_FRAMEHEADERSIZE_PREFIX.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4634,8 +4774,6 @@ Source: [zstd.h:900](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_frameHeaderSize ( const void * src , size_t srcSize )
 ```
-
-srcSize must be large enough, aka >= ZSTD_FRAMEHEADERSIZE_PREFIX.
 
 **Result:** : size of the Frame Header,
 or an error code (if srcSize is too small)
@@ -4670,6 +4808,8 @@ Source: [zstd.h:1594](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_e3f5c3c6e141fcc6"></a>
 ## `ZSTD_freeCCtx`
 
+compatible with NULL pointer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4681,8 +4821,6 @@ Source: [zstd.h:1594](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_freeCCtx ( ZSTD_CCtx * cctx )
 ```
-
-compatible with NULL pointer
 
 **Native result:** `size_t`.
 
@@ -4722,6 +4860,8 @@ Source: [zstd.h:304](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_a988b594bb4a21c9"></a>
 ## `ZSTD_freeCCtxParams`
 
+accept NULL pointer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4733,8 +4873,6 @@ Source: [zstd.h:304](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_freeCCtxParams ( ZSTD_CCtx_params * params )
 ```
-
-accept NULL pointer
 
 **Native result:** `size_t`.
 
@@ -4754,6 +4892,8 @@ Source: [zstd.h:2455](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_b8f26b19fb621e5a"></a>
 ## `ZSTD_freeCDict`
 
+Function frees memory allocated by ZSTD_createCDict(). If a NULL pointer is passed, no operation is performed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4765,8 +4905,6 @@ Source: [zstd.h:2455](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_freeCDict ( ZSTD_CDict * CDict )
 ```
-
-Function frees memory allocated by ZSTD_createCDict(). If a NULL pointer is passed, no operation is performed.
 
 **Native result:** `size_t`.
 
@@ -4802,6 +4940,8 @@ Source: [zstd.h:1037](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_e48f3c63ea7fe5c7"></a>
 ## `ZSTD_freeCStream`
 
+accept NULL pointer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4813,8 +4953,6 @@ Source: [zstd.h:1037](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_freeCStream ( ZSTD_CStream * zcs )
 ```
-
-accept NULL pointer
 
 **Native result:** `size_t`.
 
@@ -4834,6 +4972,8 @@ Source: [zstd.h:810](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_9519bc16376e96aa"></a>
 ## `ZSTD_freeDCtx`
 
+accept NULL pointer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4845,8 +4985,6 @@ Source: [zstd.h:810](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API size_t ZSTD_freeDCtx ( ZSTD_DCtx * dctx )
 ```
-
-accept NULL pointer
 
 **Native result:** `size_t`.
 
@@ -4886,6 +5024,8 @@ Source: [zstd.h:327](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_8194a25f0ec8d847"></a>
 ## `ZSTD_freeDDict`
 
+Function frees memory allocated with ZSTD_createDDict() If a NULL pointer is passed, no operation is performed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4897,8 +5037,6 @@ Source: [zstd.h:327](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API size_t ZSTD_freeDDict ( ZSTD_DDict * ddict )
 ```
-
-Function frees memory allocated with ZSTD_createDDict() If a NULL pointer is passed, no operation is performed.
 
 **Native result:** `size_t`.
 
@@ -4934,6 +5072,8 @@ Source: [zstd.h:1067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_529d7b119ee8f933"></a>
 ## `ZSTD_freeDStream`
 
+accept NULL pointer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4945,8 +5085,6 @@ Source: [zstd.h:1067](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_freeDStream ( ZSTD_DStream * zds )
 ```
-
-accept NULL pointer
 
 **Native result:** `size_t`.
 
@@ -4966,6 +5104,8 @@ Source: [zstd.h:942](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_b625862812a3c2ab"></a>
 ## `ZSTD_freeThreadPool`
 
+accept NULL pointer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4975,8 +5115,6 @@ Source: [zstd.h:942](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API void ZSTD_freeThreadPool ( ZSTD_threadPool * pool )
 ```
-
-accept NULL pointer
 
 **Native result:** `void`.
 
@@ -5106,6 +5244,8 @@ Source: [zstd.h:214](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_1a6f075cf11d4ffb"></a>
 ## `ZSTD_getDictID_fromCDict`
 
+Requires v1.5.0+ Provides the dictID of the dictionary loaded into `cdict`. If @return == 0, the dictionary is not conformant to Zstandard specification, or empty. Non-conformant dictionaries can still be loaded, but as content-only dictionaries.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5117,8 +5257,6 @@ Source: [zstd.h:214](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromCDict ( const ZSTD_CDict * cdict )
 ```
-
-Requires v1.5.0+ Provides the dictID of the dictionary loaded into `cdict`. If @return == 0, the dictionary is not conformant to Zstandard specification, or empty. Non-conformant dictionaries can still be loaded, but as content-only dictionaries.
 
 **Native result:** `unsigned`.
 
@@ -5138,6 +5276,8 @@ Source: [zstd.h:1094](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_6ae584679becb71d"></a>
 ## `ZSTD_getDictID_fromDDict`
 
+Requires v1.4.0+ Provides the dictID of the dictionary loaded into `ddict`. If @return == 0, the dictionary is not conformant to Zstandard specification, or empty. Non-conformant dictionaries can still be loaded, but as content-only dictionaries.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5149,8 +5289,6 @@ Source: [zstd.h:1094](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDDict ( const ZSTD_DDict * ddict )
 ```
-
-Requires v1.4.0+ Provides the dictID of the dictionary loaded into `ddict`. If @return == 0, the dictionary is not conformant to Zstandard specification, or empty. Non-conformant dictionaries can still be loaded, but as content-only dictionaries.
 
 **Native result:** `unsigned`.
 
@@ -5190,6 +5328,8 @@ Source: [zstd.h:1100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_041813f41e26ad9d"></a>
 ## `ZSTD_getDictID_fromDict`
 
+Requires v1.4.0+ Provides the dictID stored within dictionary. if @return == 0, the dictionary is not conformant with Zstandard specification. It can still be loaded, but as a content-only dictionary.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5202,8 +5342,6 @@ Source: [zstd.h:1100](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromDict ( const void * dict , size_t dictSize )
 ```
-
-Requires v1.4.0+ Provides the dictID stored within dictionary. if @return == 0, the dictionary is not conformant with Zstandard specification. It can still be loaded, but as a content-only dictionary.
 
 **Native result:** `unsigned`.
 
@@ -5223,6 +5361,8 @@ Source: [zstd.h:1088](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_c5e192fbf915632c"></a>
 ## `ZSTD_getDictID_fromFrame`
 
+Requires v1.4.0+ Provides the dictID required to decompressed the frame stored within `src`. If @return == 0, the dictID could not be decoded. This could for one of the following reasons : - The frame does not require a dictionary to be decoded (most common case). - The frame was built with dictID intentionally removed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5235,8 +5375,6 @@ Source: [zstd.h:1088](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API unsigned ZSTD_getDictID_fromFrame ( const void * src , size_t srcSize )
 ```
-
-Requires v1.4.0+ Provides the dictID required to decompressed the frame stored within `src`. If @return == 0, the dictID could not be decoded. This could for one of the following reasons : - The frame does not require a dictionary to be decoded (most common case). - The frame was built with dictID intentionally removed. Whatever dictionary is necessary is a hidden piece of information. Note : this use case also happens when using a non-conformant dictionary. - `srcSize` is too small, and as a result, the frame header could not be decoded (only possible if `srcSize < ZSTD_FRAMEHEADERSIZE_MAX`). - This is not a Zstandard frame. When identifying the exact failure cause, it's possible to use ZSTD_getFrameHeader(), which will provide a more precise error code.
 
 **Native result:** `unsigned`.
 
@@ -5266,6 +5404,15 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 archive\zstd\getDictID_fromFrame(input_src input_srcSize)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Requires v1.4.0+ Provides the dictID required to decompressed the frame stored within `src`. If @return == 0, the dictID could not be decoded. This could for one of the following reasons : - The frame does not require a dictionary to be decoded (most common case). - The frame was built with dictID intentionally removed.
+
+Whatever dictionary is necessary is a hidden piece of information. Note : this use case also happens when using a non-conformant dictionary. - `srcSize` is too small, and as a result, the frame header could not be decoded (only possible if `srcSize < ZSTD_FRAMEHEADERSIZE_MAX`). - This is not a Zstandard frame. When identifying the exact failure cause, it's possible to use ZSTD_getFrameHeader(), which will provide a more precise error code.
+
+</details>
+
 **C implementation:** [zstd.c:44839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44839)
 
 Source: [zstd.h:1106](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1106) · [zstd.h:1116](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1116) · [dictionary_decompression.c:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/dictionary_decompression.c#L51)
@@ -5275,6 +5422,8 @@ Source: [zstd.h:1106](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_76814638b8f45501"></a>
 ## `ZSTD_getErrorCode`
+
+convert a result into an error code, which can be compared to error enum list
 
 ### Arguments
 
@@ -5287,8 +5436,6 @@ Source: [zstd.h:1106](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API ZSTD_ErrorCode ZSTD_getErrorCode ( size_t functionResult )
 ```
-
-convert a result into an error code, which can be compared to error enum list
 
 **Native result:** `ZSTD_ErrorCode`.
 
@@ -5308,6 +5455,8 @@ Source: [zstd.h:282](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_44bbfeb8d8ce01cb"></a>
 ## `ZSTD_getErrorName`
 
+< provides readable string from a function result
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5319,8 +5468,6 @@ Source: [zstd.h:282](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API const char * ZSTD_getErrorName ( size_t result )
 ```
-
-< provides readable string from a function result
 
 **Native result:** `const char *`.
 
@@ -5340,6 +5487,8 @@ Source: [zstd.h:283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_58f634ae736cf2c3"></a>
 ## `ZSTD_getErrorString`
 
+< Same as ZSTD_getErrorName, but using a `ZSTD_ErrorCode` enum argument
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5351,8 +5500,6 @@ Source: [zstd.h:283](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDERRORLIB_API const char * ZSTD_getErrorString ( ZSTD_ErrorCode code )
 ```
-
-< Same as ZSTD_getErrorName, but using a `ZSTD_ErrorCode` enum argument
 
 **Native result:** `const char *`.
 
@@ -5372,6 +5519,8 @@ Source: [zstd_errors.h:100](https://github.com/facebook/zstd/blob/916e8e70b33317
 <a id="method-capi_13af5c9a3b508a69"></a>
 ## `ZSTD_getFrameContentSize`
 
+Returns the decompressed content size stored in a ZSTD frame header.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5385,26 +5534,9 @@ Source: [zstd_errors.h:100](https://github.com/facebook/zstd/blob/916e8e70b33317
 ZSTDLIB_API unsigned long long ZSTD_getFrameContentSize ( const void * src , size_t srcSize )
 ```
 
-Returns the decompressed content size stored in a ZSTD frame header.
-
 **Result:** The decompressed size in bytes when the value is available in the frame header.
 ZSTD_CONTENTSIZE_UNKNOWN The frame does not encode a decompressed size (typical for streaming).
 ZSTD_CONTENTSIZE_ERROR An error occurred (e.g. invalid magic number, `srcSize` too small).
-
-since: v1.3.0
-
-note: The return value is not compatible with `ZSTD_isError()`.
-note: A return value of 0 denotes a valid but empty frame. Skippable frames also report 0.
-note: The decompressed size field is optional. When it is absent (the function returns `ZSTD_CONTENTSIZE_UNKNOWN`),
-the caller must rely on streaming decompression or an application-specific upper bound. `ZSTD_decompress()`
-only requires an upper bound, so applications may enforce their own block limits (for example 16 KB).
-note: The decompressed size is guaranteed to be present when compression was performed with single-pass APIs such as
-`ZSTD_compress()`, `ZSTD_compressCCtx()`, `ZSTD_compress_usingDict()`, or `ZSTD_compress_usingCDict()`.
-note: The decompressed size is a 64-bit value and may exceed the addressable space of the system. Use streaming
-decompression when the value is too large to materialize in contiguous memory.
-warning: When processing untrusted input, validate the returned size against the application's limits; attackers may
-forge an arbitrarily large value.
-note: This function replaces `ZSTD_getDecompressedSize()`.
 
 **Upstream usage excerpt:**
 
@@ -5432,6 +5564,30 @@ Supply the input files. The `dictionary_*` examples also need a dictionary file.
 archive\zstd\getFrameContentSize(input_src input_srcSize)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+since: v1.3.0
+
+note: The return value is not compatible with `ZSTD_isError()`.
+note: A return value of 0 denotes a valid but empty frame. Skippable frames also report 0.
+note: The decompressed size field is optional.
+
+When it is absent (the function returns `ZSTD_CONTENTSIZE_UNKNOWN`),
+the caller must rely on streaming decompression or an application-specific upper bound. `ZSTD_decompress()`
+only requires an upper bound, so applications may enforce their own block limits (for example 16 KB).
+note: The decompressed size is guaranteed to be present when compression was performed with single-pass APIs such as
+`ZSTD_compress()`, `ZSTD_compressCCtx()`, `ZSTD_compress_usingDict()`, or `ZSTD_compress_usingCDict()`.
+note: The decompressed size is a 64-bit value and may exceed the addressable space of the system.
+
+Use streaming
+decompression when the value is too large to materialize in contiguous memory.
+warning: When processing untrusted input, validate the returned size against the application's limits; attackers may
+forge an arbitrarily large value.
+note: This function replaces `ZSTD_getDecompressedSize()`.
+
+</details>
+
 **C implementation:** [zstd.c:43712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43712)
 
 Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L179) · [zstd.h:205](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205) · [simple_decompression.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/zstd/examples/simple_decompression.c#L26)
@@ -5441,6 +5597,8 @@ Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 
 <a id="method-capi_a271e91beaeb99ec"></a>
 ## `ZSTD_getFrameHeader`
+
+Requires v1.6.0+ decode Frame Header into `zfhPtr`, or requires larger `srcSize`.
 
 ### Arguments
 
@@ -5455,8 +5613,6 @@ Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_API size_t ZSTD_getFrameHeader ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize )
 ```
-
-Requires v1.6.0+ decode Frame Header into `zfhPtr`, or requires larger `srcSize`.
 
 **Result:** : 0 => header is complete, `zfhPtr` is correctly filled,
 >0 => `srcSize` is too small, @return value is the wanted `srcSize` amount, `zfhPtr` is not filled,
@@ -5478,6 +5634,8 @@ Source: [zstd.h:244](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_2346f1c391c9ea22"></a>
 ## `ZSTD_getFrameHeader_advanced`
 
+same as ZSTD_getFrameHeader(), with added capability to select a format (like ZSTD_f_zstd1_magicless)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5492,8 +5650,6 @@ Source: [zstd.h:244](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_getFrameHeader_advanced ( ZSTD_FrameHeader * zfhPtr , const void * src , size_t srcSize , ZSTD_format_e format )
 ```
-
-same as ZSTD_getFrameHeader(), with added capability to select a format (like ZSTD_f_zstd1_magicless)
 
 **Native result:** `size_t`.
 
@@ -5513,6 +5669,8 @@ Source: [zstd.h:1600](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_87f801e8240409ad"></a>
 ## `ZSTD_getFrameProgression`
 
+tells how much data has been ingested (read from input) consumed (input actually compressed) and produced (output) for current frame. Note : (ingested - consumed) is amount of input data buffered internally, not yet compressed. Aggregates progression inside active worker threads.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5524,8 +5682,6 @@ Source: [zstd.h:1600](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API ZSTD_frameProgression ZSTD_getFrameProgression ( const ZSTD_CCtx * cctx )
 ```
-
-tells how much data has been ingested (read from input) consumed (input actually compressed) and produced (output) for current frame. Note : (ingested - consumed) is amount of input data buffered internally, not yet compressed. Aggregates progression inside active worker threads.
 
 **Native result:** `ZSTD_frameProgression`.
 
@@ -5545,6 +5701,8 @@ Source: [zstd.h:2818](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_622bc55c200ead3e"></a>
 ## `ZSTD_getParams`
 
+same as ZSTD_getCParams(), but @return a full `ZSTD_parameters` object instead of sub-component `ZSTD_compressionParameters`. All fields of `ZSTD_frameParameters` are set to default : contentSize=1, checksum=0, noDictID=0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5558,8 +5716,6 @@ Source: [zstd.h:2818](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API ZSTD_parameters ZSTD_getParams ( int compressionLevel , unsigned long long estimatedSrcSize , size_t dictSize )
 ```
-
-same as ZSTD_getCParams(), but @return a full `ZSTD_parameters` object instead of sub-component `ZSTD_compressionParameters`. All fields of `ZSTD_frameParameters` are set to default : contentSize=1, checksum=0, noDictID=0
 
 **Native result:** `ZSTD_parameters`.
 
@@ -5579,6 +5735,8 @@ Source: [zstd.h:2022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_fe3cad5a76fe302e"></a>
 ## `ZSTD_initCStream`
 
+Equivalent to:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5592,7 +5750,16 @@ Source: [zstd.h:2022](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_API size_t ZSTD_initCStream ( ZSTD_CStream * zcs , int compressionLevel )
 ```
 
-Equivalent to:
+**Native result:** `size_t`.
+
+**Call shape [`ZSTD_initCStream`](../archive.lm2#L15004):**
+
+```lm2
+archive\zstd\initCStream(input_zcs input_compressionLevel)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 ZSTD_CCtx_reset(zcs, ZSTD_reset_session_only);
 ZSTD_CCtx_refCDict(zcs, NULL); // clear the dictionary (if any)
@@ -5601,13 +5768,7 @@ ZSTD_CCtx_setParameter(zcs, ZSTD_c_compressionLevel, compressionLevel);
 Note that ZSTD_initCStream() clears any previously set dictionary. Use the new API
 to compress with a dictionary.
 
-**Native result:** `size_t`.
-
-**Call shape [`ZSTD_initCStream`](../archive.lm2#L15004):**
-
-```lm2
-archive\zstd\initCStream(input_zcs input_compressionLevel)
-```
+</details>
 
 **C implementation:** [zstd.c:29669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29669)
 
@@ -5752,6 +5913,8 @@ Source: [zstd.h:2732](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_4b578587d85d89db"></a>
 ## `ZSTD_initDStream`
 
+Initialize/reset DStream state for new decompression operation. Call before new decompression operation using same DStream.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5764,12 +5927,6 @@ Source: [zstd.h:2732](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_API size_t ZSTD_initDStream ( ZSTD_DStream * zds )
 ```
 
-Initialize/reset DStream state for new decompression operation. Call before new decompression operation using same DStream.
-
-Note : This function is redundant with the advanced API and equivalent to:
-ZSTD_DCtx_reset(zds, ZSTD_reset_session_only);
-ZSTD_DCtx_refDDict(zds, NULL);
-
 **Native result:** `size_t`.
 
 **Call shape [`ZSTD_initDStream`](../archive.lm2#L16099):**
@@ -5777,6 +5934,15 @@ ZSTD_DCtx_refDDict(zds, NULL);
 ```lm2
 archive\zstd\initDStream(input_zds)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note : This function is redundant with the advanced API and equivalent to:
+ZSTD_DCtx_reset(zds, ZSTD_reset_session_only);
+ZSTD_DCtx_refDDict(zds, NULL);
+
+</details>
 
 **C implementation:** [zstd.c:44948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44948)
 
@@ -5839,6 +6005,8 @@ Source: [zstd.h:2853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_b674299c1eca324c"></a>
 ## `ZSTD_initStaticCCtx`
 
+ZSTD_initStatic*() : Initialize an object using a pre-allocated fixed-size buffer. Provided pointer *must be 8-bytes aligned*. Buffer must outlive object. how large workspace must be to support target scenario.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5852,23 +6020,18 @@ Source: [zstd.h:2853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_STATIC_API ZSTD_CCtx * ZSTD_initStaticCCtx ( void * workspace , size_t workspaceSize )
 ```
 
-ZSTD_initStatic*() : Initialize an object using a pre-allocated fixed-size buffer. Provided pointer *must be 8-bytes aligned*. Buffer must outlive object. how large workspace must be to support target scenario.
-
 **Result:** : pointer to object (same address as workspace, just different type),
 or NULL if error (size too small, incorrect alignment, etc.)
-Note : zstd will never resize nor malloc() when using a static buffer.
-If the object requires more memory than available,
-zstd will just error out (typically ZSTD_error_memory_allocation).
-Note 2 : there is no corresponding "free" function.
-Since workspace is allocated externally, it must be freed externally too.
-Note 3 : cParams : use ZSTD_getCParams() to convert a compression level
-into its associated cParams.
-Limitation 1 : currently not compatible with internal dictionary creation, triggered by
+Note : zstd will never resize nor malloc() when using a static buffer. If the object requires more memory than available,
+zstd will just error out (typically ZSTD_error_memory_allocation). Note 2 : there is no corresponding "free" function.
+
+Since workspace is allocated externally, it must be freed externally too. Note 3 : cParams : use ZSTD_getCParams() to convert a compression level
+into its associated cParams. Limitation 1 : currently not compatible with internal dictionary creation, triggered by
 ZSTD_CCtx_loadDictionary(), ZSTD_DCtx_loadDictionary(), ZSTD_DCtx_refPrefix(),
 ZSTD_initCStream_usingDict() or ZSTD_initDStream_usingDict().
-For one-shot decompression, ZSTD_decompress_usingDict() needs no allocation.
-Otherwise, use ZSTD_initStaticDDict() + ZSTD_DCtx_refDDict().
-Limitation 2 : static cctx currently not compatible with multi-threading.
+
+For one-shot decompression, ZSTD_decompress_usingDict() needs no allocation. Otherwise, use ZSTD_initStaticDDict() + ZSTD_DCtx_refDDict(). Limitation 2 : static cctx currently not compatible with multi-threading.
+
 Limitation 3 : static dctx is incompatible with legacy support.
 
 **Call shape [`ZSTD_initStaticCCtx`](../archive.lm2#L15440):**
@@ -5923,6 +6086,8 @@ Source: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_bcd3b262c5c0ff73"></a>
 ## `ZSTD_initStaticCStream`
 
+< same as ZSTD_initStaticCCtx()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5935,8 +6100,6 @@ Source: [zstd.h:1925](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API ZSTD_CStream * ZSTD_initStaticCStream ( void * workspace , size_t workspaceSize )
 ```
-
-< same as ZSTD_initStaticCCtx()
 
 **Native result:** `ZSTD_CStream *`.
 
@@ -6022,6 +6185,8 @@ Source: [zstd.h:1932](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_956e2742c7fd5dd6"></a>
 ## `ZSTD_initStaticDStream`
 
+< same as ZSTD_initStaticDCtx()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6034,8 +6199,6 @@ Source: [zstd.h:1932](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API ZSTD_DStream * ZSTD_initStaticDStream ( void * workspace , size_t workspaceSize )
 ```
-
-< same as ZSTD_initStaticDCtx()
 
 **Native result:** `ZSTD_DStream *`.
 
@@ -6055,6 +6218,8 @@ Source: [zstd.h:1923](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_357cc420a044f45f"></a>
 ## `ZSTD_insertBlock`
 
+< insert uncompressed block into `dctx` history. Useful for multi-blocks decompression.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6066,8 +6231,6 @@ Source: [zstd.h:1923](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) ZSTDLIB_STATIC_API size_t ZSTD_insertBlock ( ZSTD_DCtx * dctx , const void * blockStart , size_t blockSize )
 ```
-
-< insert uncompressed block into `dctx` history. Useful for multi-blocks decompression.
 
 **Native result:** `ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compression API. See docs." ) size_t`.
 
@@ -6083,6 +6246,8 @@ Source: [zstd.h:3289](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_b631dccf97cf6f6a"></a>
 ## `ZSTD_isDeterministicBuild`
 
+Returns 1 if the library is built using standard compilation flags, and participates in determinism guarantees with other builds of the same version. If this function returns 0, it means the library was compiled with non-standard compilation flags that change the output of the compressor. This is mainly used for Zstd's determinism test suite, which is only run when this function returns 1.
+
 ### Arguments
 
 No arguments.
@@ -6092,8 +6257,6 @@ No arguments.
 ```c
 ZSTDLIB_API int ZSTD_isDeterministicBuild ( void )
 ```
-
-Returns 1 if the library is built using standard compilation flags, and participates in determinism guarantees with other builds of the same version. If this function returns 0, it means the library was compiled with non-standard compilation flags that change the output of the compressor. This is mainly used for Zstd's determinism test suite, which is only run when this function returns 1.
 
 **Native result:** `int`.
 
@@ -6113,6 +6276,8 @@ Source: [zstd.h:3226](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_9dd75f33780541a0"></a>
 ## `ZSTD_isError`
 
+Most ZSTD_* functions returning a size_t value can be tested for error, using ZSTD_isError().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6124,8 +6289,6 @@ Source: [zstd.h:3226](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API unsigned ZSTD_isError ( size_t result )
 ```
-
-Most ZSTD_* functions returning a size_t value can be tested for error, using ZSTD_isError().
 
 **Result:** 1 if error, 0 otherwise
 
@@ -6165,6 +6328,8 @@ Source: [zstd.h:276](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_e42cdb55c836df41"></a>
 ## `ZSTD_isFrame`
 
+Tells if the content of `buffer` starts with a valid Frame Identifier. Note : Frame Identifier is 4 bytes. If `size < 4`, @return will always be 0. Note 2 : Legacy Frame Identifiers are considered valid only if Legacy Support is enabled. Note 3 : Skippable Frame Identifiers are considered valid.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6177,8 +6342,6 @@ Source: [zstd.h:276](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isFrame ( const void * buffer , size_t size )
 ```
-
-Tells if the content of `buffer` starts with a valid Frame Identifier. Note : Frame Identifier is 4 bytes. If `size < 4`, @return will always be 0. Note 2 : Legacy Frame Identifiers are considered valid only if Legacy Support is enabled. Note 3 : Skippable Frame Identifiers are considered valid.
 
 **Native result:** `unsigned`.
 
@@ -6198,6 +6361,8 @@ Source: [zstd.h:2518](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_9dad9af652a2116d"></a>
 ## `ZSTD_isSkippableFrame`
 
+Tells if the content of `buffer` starts with a valid Frame Identifier for a skippable frame.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6210,8 +6375,6 @@ Source: [zstd.h:2518](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API unsigned ZSTD_isSkippableFrame ( const void * buffer , size_t size )
 ```
-
-Tells if the content of `buffer` starts with a valid Frame Identifier for a skippable frame.
 
 **Native result:** `unsigned`.
 
@@ -6231,6 +6394,8 @@ Source: [zstd.h:1815](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_4e215c2c331de2c6"></a>
 ## `ZSTD_maxCLevel`
 
+< maximum compression level available
+
 ### Arguments
 
 No arguments.
@@ -6240,8 +6405,6 @@ No arguments.
 ```c
 ZSTDLIB_API int ZSTD_maxCLevel ( void )
 ```
-
-< maximum compression level available
 
 **Native result:** `int`.
 
@@ -6261,6 +6424,8 @@ Source: [zstd.h:285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_78817dc0b704ec5a"></a>
 ## `ZSTD_mergeBlockDelimiters`
 
+Given an array of ZSTD_Sequence, remove all sequences that represent block delimiters/last literals by merging them into the literals of the next sequence.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6274,14 +6439,6 @@ Source: [zstd.h:285](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ZSTDLIB_STATIC_API size_t ZSTD_mergeBlockDelimiters ( ZSTD_Sequence * sequences , size_t seqsSize )
 ```
 
-Given an array of ZSTD_Sequence, remove all sequences that represent block delimiters/last literals by merging them into the literals of the next sequence.
-
-As such, the final generated result has no explicit representation of block boundaries,
-and the final last literals segment is not represented in the sequences.
-
-The output of this function can be fed into ZSTD_compressSequences() with CCtx
-setting of ZSTD_c_blockDelimiters as ZSTD_sf_noBlockDelimiters
-
 **Result:** : number of sequences left after merging
 
 **Call shape [`ZSTD_mergeBlockDelimiters`](../archive.lm2#L15416):**
@@ -6289,6 +6446,17 @@ setting of ZSTD_c_blockDelimiters as ZSTD_sf_noBlockDelimiters
 ```lm2
 archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+As such, the final generated result has no explicit representation of block boundaries,
+and the final last literals segment is not represented in the sequences.
+
+The output of this function can be fed into ZSTD_compressSequences() with CCtx
+setting of ZSTD_c_blockDelimiters as ZSTD_sf_noBlockDelimiters
+
+</details>
 
 **C implementation:** [zstd.c:27085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-27085)
 
@@ -6300,6 +6468,8 @@ Source: [zstd.h:1699](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_97ca6b7d954da259"></a>
 ## `ZSTD_minCLevel`
 
+< minimum negative compression level allowed, requires v1.4.0+
+
 ### Arguments
 
 No arguments.
@@ -6309,8 +6479,6 @@ No arguments.
 ```c
 ZSTDLIB_API int ZSTD_minCLevel ( void )
 ```
-
-< minimum negative compression level allowed, requires v1.4.0+
 
 **Native result:** `int`.
 
@@ -6390,6 +6558,8 @@ Source: [zstd.h:3210](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_c2bf796aa3e0957d"></a>
 ## `ZSTD_readSkippableFrame`
 
+Retrieves the content of a zstd skippable frame starting at @src, and writes it to @dst buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6406,14 +6576,6 @@ Source: [zstd.h:3210](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_STATIC_API size_t ZSTD_readSkippableFrame ( void * dst , size_t dstCapacity , unsigned * magicVariant , const void * src , size_t srcSize )
 ```
 
-Retrieves the content of a zstd skippable frame starting at @src, and writes it to @dst buffer.
-
-The parameter @magicVariant will receive the magicVariant that was supplied when the frame was written,
-i.e. magicNumber - ZSTD_MAGIC_SKIPPABLE_START.
-This can be NULL if the caller is not interested in the magicVariant.
-
-Returns an error if destination buffer is not large enough, or if the frame is not skippable.
-
 **Result:** : number of bytes written or a ZSTD error.
 
 **Call shape [`ZSTD_readSkippableFrame`](../archive.lm2#L15771):**
@@ -6421,6 +6583,17 @@ Returns an error if destination buffer is not large enough, or if the frame is n
 ```lm2
 archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The parameter @magicVariant will receive the magicVariant that was supplied when the frame was written,
+i.e. magicNumber - ZSTD_MAGIC_SKIPPABLE_START.
+This can be NULL if the caller is not interested in the magicVariant.
+
+Returns an error if destination buffer is not large enough, or if the frame is not skippable.
+
+</details>
 
 **C implementation:** [zstd.c:43757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43757)
 
@@ -6431,6 +6604,8 @@ Source: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 
 <a id="method-capi_0204a01127fc15e3"></a>
 ## `ZSTD_registerSequenceProducer`
+
+Instruct zstd to use a block-level external sequence producer function.
 
 ### Arguments
 
@@ -6444,7 +6619,16 @@ Source: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ZSTDLIB_STATIC_API void ZSTD_registerSequenceProducer ( ZSTD_CCtx * cctx , void * sequenceProducerState , ZSTD_sequenceProducer_F sequenceProducer )
 ```
 
-Instruct zstd to use a block-level external sequence producer function.
+**Native result:** `void`.
+
+**Call shape [`ZSTD_registerSequenceProducer`](../archive.lm2#L14754):**
+
+```lm2
+archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The sequenceProducerState must be initialized by the caller, and the caller is
 responsible for managing its lifetime. This parameter is sticky across
@@ -6463,13 +6647,7 @@ removes all limitations described above in the "LIMITATIONS" section of the API 
 The user is strongly encouraged to read the full API documentation (above) before
 calling this function.
 
-**Native result:** `void`.
-
-**Call shape [`ZSTD_registerSequenceProducer`](../archive.lm2#L14754):**
-
-```lm2
-archive\zstd\registerSequenceProducer(input_cctx input_sequenceProducerState input_sequenceProducer)
-```
+</details>
 
 **C implementation:** [zstd.c:32077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-32077)
 
@@ -6530,6 +6708,8 @@ Source: [zstd.h:2874](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_7dbefc9b47df67de"></a>
 ## `ZSTD_sequenceBound`
 
+`srcSize` : size of the input buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6541,8 +6721,6 @@ Source: [zstd.h:2874](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_sequenceBound ( size_t srcSize )
 ```
-
-`srcSize` : size of the input buffer
 
 **Result:** : upper-bound for the number of sequences that can be generated
 from a buffer of srcSize bytes
@@ -6565,6 +6743,8 @@ Source: [zstd.h:1656](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_94accdbfaea32920"></a>
 ## `ZSTD_sizeof_CCtx`
 
+ZSTD_sizeof_*() : Requires v1.4.0+ These functions give the _current_ memory usage of selected object. Note that object memory usage can evolve (increase or decrease) over time.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6576,8 +6756,6 @@ Source: [zstd.h:1656](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_API size_t ZSTD_sizeof_CCtx ( const ZSTD_CCtx * cctx )
 ```
-
-ZSTD_sizeof_*() : Requires v1.4.0+ These functions give the _current_ memory usage of selected object. Note that object memory usage can evolve (increase or decrease) over time.
 
 **Native result:** `size_t`.
 
@@ -6759,6 +6937,8 @@ Source: [zstd.h:1309](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_4838977939ca9de9"></a>
 ## `ZSTD_toFlushNow`
 
+Tell how many bytes are ready to be flushed immediately. Useful for multithreading scenarios (nbWorkers >= 1). Probe the oldest active job, defined as oldest job not yet entirely flushed, and check its output buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6770,8 +6950,6 @@ Source: [zstd.h:1309](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 ```c
 ZSTDLIB_STATIC_API size_t ZSTD_toFlushNow ( ZSTD_CCtx * cctx )
 ```
-
-Tell how many bytes are ready to be flushed immediately. Useful for multithreading scenarios (nbWorkers >= 1). Probe the oldest active job, defined as oldest job not yet entirely flushed, and check its output buffer.
 
 **Result:** : amount of data stored in oldest job and ready to be flushed immediately.
 if @return == 0, it means either :
@@ -6797,6 +6975,8 @@ Source: [zstd.h:2826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a4
 <a id="method-capi_4ff949c990ba23b6"></a>
 ## `ZSTD_versionNumber`
 
+Return runtime library version, the value is (MAJOR*100*100 + MINOR*100 + RELEASE).
+
 ### Arguments
 
 No arguments.
@@ -6806,8 +6986,6 @@ No arguments.
 ```c
 ZSTDLIB_API unsigned ZSTD_versionNumber ( void )
 ```
-
-Return runtime library version, the value is (MAJOR*100*100 + MINOR*100 + RELEASE).
 
 **Native result:** `unsigned`.
 
@@ -6835,6 +7013,8 @@ Source: [zstd.h:117](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_fb3d37ab8d5de945"></a>
 ## `ZSTD_versionString`
 
+Return runtime library version, like "1.4.5". Requires v1.3.0+.
+
 ### Arguments
 
 No arguments.
@@ -6844,8 +7024,6 @@ No arguments.
 ```c
 ZSTDLIB_API const char * ZSTD_versionString ( void )
 ```
-
-Return runtime library version, like "1.4.5". Requires v1.3.0+.
 
 **Native result:** `const char *`.
 
@@ -6865,6 +7043,8 @@ Source: [zstd.h:126](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 <a id="method-capi_8e7ef085db6d9595"></a>
 ## `ZSTD_writeSkippableFrame`
 
+Generates a zstd skippable frame containing data given by src, and writes it to dst buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6881,7 +7061,16 @@ Source: [zstd.h:126](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41
 ZSTDLIB_STATIC_API size_t ZSTD_writeSkippableFrame ( void * dst , size_t dstCapacity , const void * src , size_t srcSize , unsigned magicVariant )
 ```
 
-Generates a zstd skippable frame containing data given by src, and writes it to dst buffer.
+**Result:** : number of bytes written or a ZSTD error.
+
+**Call shape [`ZSTD_writeSkippableFrame`](../archive.lm2#L15749):**
+
+```lm2
+archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Skippable frames begin with a 4-byte magic number. There are 16 possible choices of magic number,
 ranging from ZSTD_MAGIC_SKIPPABLE_START to ZSTD_MAGIC_SKIPPABLE_START+15.
@@ -6891,13 +7080,7 @@ so the magic number used will be ZSTD_MAGIC_SKIPPABLE_START + magicVariant.
 Returns an error if destination buffer is not large enough, if the source size is not representable
 with a 4-byte unsigned int, or if the parameter magicVariant is greater than 15 (and therefore invalid).
 
-**Result:** : number of bytes written or a ZSTD error.
-
-**Call shape [`ZSTD_writeSkippableFrame`](../archive.lm2#L15749):**
-
-```lm2
-archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
-```
+</details>
 
 **C implementation:** [zstd.c:28284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28284)
 

@@ -289,6 +289,14 @@ An animation combines frames, timing and rules for updating the composed image. 
 
   If they differ, both numbers remain available for display.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the version number of the demux library, packed in hexadecimal using
+  8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
+
+  </details>
+
   **C implementation:** [demux.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=en#line-105)
 
   Source: [demux.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L73) · [demux.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L77)
@@ -391,6 +399,13 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function documented in nsgif.h
+
+  </details>
+
   **C implementation:** [gif.c:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1492)
 
   Source: [gif.c:1491](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1491) · [nsgif.h:251](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L251)
@@ -408,6 +423,23 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_data_complete(input_gif)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this after calling `nsgif_data_scan` with the the entire GIF
+  source data. You can call `nsgif_data_scan` multiple times up until
+  this is called, and after this is called, `nsgif_data_scan` will
+  return an error.
+
+  You can decode a GIF before this is called, however, it will fail to
+  decode any truncated final frame data and will not perform loops when
+  driven via `nsgif_frame_prepare` (because it doesn't know if there
+  will be more frames supplied in future data).
+
+  exported function documented in nsgif.h
+
+  </details>
 
   **C implementation:** [gif.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1767)
 
@@ -429,6 +461,33 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is used to feed the source data into LibNSGIF. This must be called
+  before calling `nsgif_frame_decode`.
+
+  It can be called multiple times with, with increasing sizes. If it is called
+  several times, as more data is available (e.g. slow network fetch) the data
+  already given to `nsgif_data_scan` must be provided each time.
+
+  Once all the data has been provided, call `nsgif_data_complete`.
+
+  For example, if you call `nsgif_data_scan` with 25 bytes of data, and then
+  fetch another 10 bytes, you would need to call `nsgif_data_scan` with a
+  size of 35 bytes, and the whole 35 bytes must be contiguous memory. It is
+  safe to `realloc` the source buffer between calls to `nsgif_data_scan`.
+  (The actual data pointer is allowed to be different.)
+
+  If an error occurs, all previously scanned frames are retained.
+
+  Note that an error returned from this function is purely informational.
+  So long as at least one frame is available, you can display frames.
+
+  exported function documented in nsgif.h
+
+  </details>
+
   **C implementation:** [gif.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1612)
 
   Source: [gif.c:1611](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1611) · [nsgif.h:272](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L272)
@@ -446,6 +505,13 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_destroy(input_gif)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function documented in nsgif.h
+
+  </details>
 
   **C implementation:** [gif.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1387)
 
@@ -467,6 +533,21 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If this is the last frame of an animation with a finite loop count, the
+  returned `delay_cs` will be `NSGIF_INFINITE`, indicating that the frame
+  should be shown forever.
+
+  Note that if `nsgif_data_complete` has not been called on this gif,
+  animated GIFs will not loop back to the start. Instead it will return
+  NSGIF_ERR_END_OF_DATA.
+
+  exported function documented in nsgif.h
+
+  </details>
+
   **C implementation:** [gif.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1877)
 
   Source: [gif.c:1876](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1876) · [nsgif.h:324](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L324)
@@ -486,6 +567,13 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function documented in nsgif.h
+
+  </details>
 
   **C implementation:** [gif.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1994)
 
@@ -507,6 +595,13 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_get_info(input_gif)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function documented in nsgif.h
+
+  </details>
+
   **C implementation:** [gif.c:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1988)
 
   Source: [gif.c:1987](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1987) · [nsgif.h:443](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L443)
@@ -524,6 +619,18 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the GIF has no global colour table, this will return the default
+  colour palette.
+
+  Colours in same pixel format as `nsgif_bitmap_t`.
+
+  exported function documented in nsgif.h
+
+  </details>
 
   **C implementation:** [gif.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2006)
 
@@ -545,6 +652,18 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Frames may have no local palette. In this case they use the global palette.
+  This function returns false if the frame has no local palette.
+
+  Colours in same pixel format as `nsgif_bitmap_t`.
+
+  exported function documented in nsgif.h
+
+  </details>
+
   **C implementation:** [gif.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2018)
 
   Source: [gif.c:2017](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2017) · [nsgif.h:481](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L481)
@@ -565,6 +684,16 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_reset(input_gif)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Some animations are only meant to loop N times, and then show the
+  final frame forever. This function resets the loop and frame counters,
+  so that the animation can be replayed without the overhead of recreating
+  the `nsgif_t` object and rescanning the raw data.
+
+  </details>
+
   **C implementation:** [gif.c:1867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1867)
 
   Source: [nsgif.h:363](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L363) · [nsgif.h:375](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L375)
@@ -582,6 +711,31 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Historically people created GIFs with a tiny frame delay, however the slow
+  hardware of the time meant they actually played much slower. As computers
+  sped up, to prevent animations playing faster than intended, decoders came
+  to ignore overly small frame delays.
+
+  By default a `nsgif_frame_prepare`() managed animation will override
+  frame delays of less than 2 centiseconds with a default frame delay of
+  10 centiseconds. This matches the behaviour of web browsers and other
+  renderers.
+
+  Both the minimum and the default values can be overridden for a given GIF
+  by the client. To get frame delays exactly as specified by the GIF file, set
+  `delay_min` to zero.
+
+  Note that this does not affect the frame delay in the frame info
+  (`nsgif_frame_info_t`) structure, which will always contain values
+  specified by the GIF.
+
+  exported function documented in nsgif.h
+
+  </details>
 
   **C implementation:** [gif.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1518)
 
@@ -603,6 +757,13 @@ An animation combines frames, timing and rules for updating the composed image. 
   image\libnsgif\nsgif_str_disposal(input_disposal)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function documented in nsgif.h
+
+  </details>
+
   **C implementation:** [gif.c:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2065)
 
   Source: [gif.c:2064](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2064) · [nsgif.h:414](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L414)
@@ -622,6 +783,13 @@ An animation combines frames, timing and rules for updating the composed image. 
   ```lm2
   image\libnsgif\nsgif_strerror(input_err)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function documented in nsgif.h
+
+  </details>
 
   **C implementation:** [gif.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2043)
 
@@ -751,13 +919,22 @@ The method returns false. The frame has no local palette, so use the global pale
 
 - [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109)
 
-  TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform. If in doubt about which API to use, for now you should use the normal (non-file) functions above. The signature of MsfGifFileWriteFunc matches fwrite for convenience, so that you can use the C file API like so: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&handle); fclose(fp); If you use a custom file write function, you must take care to return the same values that fwrite() would return. Note that all three functions will potentially write to the file.
+  TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform.
 
   **Call shape [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109):**
 
   ```lm2
   image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  TO-FILE FUNCTIONS These functions are equivalent to the ones above, but they write results to a file incrementally, instead of building a buffer in memory. This can result in lower memory usage when saving large gifs, because memory usage is bounded by only the size of a single frame, and is not dependent on the number of frames. There is currently no reason to use these unless you are on a memory-constrained platform.
+
+  If in doubt about which API to use, for now you should use the normal (non-file) functions above. The signature of MsfGifFileWriteFunc matches fwrite for convenience, so that you can use the C file API like so: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&handle); fclose(fp); If you use a custom file write function, you must take care to return the same values that fwrite() would return. Note that all three functions will potentially write to the file.
+
+  </details>
 
   **Implementation in header:** [msf_gif.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-667)
 
@@ -1067,6 +1244,14 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   image\libwebp\WebPGetMuxVersion()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the version number of the mux library, packed in hexadecimal using
+  8bits for each of major/minor/revision. E.g: v2.5.7 is 0x020507.
+
+  </details>
+
   **C implementation:** [muxinternal.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxinternal.c&lang=en#line-45)
 
   Source: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L98) · [mux.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L102)
@@ -1077,7 +1262,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
 - [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L70198)
 
-  Assembles all chunks in WebP RIFF format and returns in 'assembled_data'. This function also validates the mux object. Note: The content of 'assembled_data' will be ignored and overwritten. Also, the content of 'assembled_data' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). It's always safe to call WebPDataClear() upon return, even in case of error. Parameters: mux - (in/out) object whose chunks are to be assembled assembled_data - (out) assembled WebP data
+  Assembles all chunks in WebP RIFF format and returns in 'assembled_data'. This function also validates the mux object.
 
   **Result:** WEBP_MUX_BAD_DATA - if mux object is invalid.
   WEBP_MUX_INVALID_ARGUMENT - if mux or assembled_data is NULL.
@@ -1109,6 +1294,15 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   ```lm2
   image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Assembles all chunks in WebP RIFF format and returns in 'assembled_data'. This function also validates the mux object.
+
+  Note: The content of 'assembled_data' will be ignored and overwritten. Also, the content of 'assembled_data' is allocated using WebPMalloc(), and NOT owned by the 'mux' object. It MUST be deallocated by the caller by calling WebPDataClear(). It's always safe to call WebPDataClear() upon return, even in case of error. Parameters: mux - (in/out) object whose chunks are to be assembled assembled_data - (out) assembled WebP data
+
+  </details>
 
   **C implementation:** [muxedit.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-610)
 
@@ -1250,6 +1444,14 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ------------------------------------------------------------------------------
+  Delete API(s).
+
+  </details>
+
   **C implementation:** [muxedit.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-386)
 
   Source: [muxedit.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L383) · [mux.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L188)
@@ -1325,7 +1527,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
 - [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L70885)
 
-  Gets the canvas size from the mux object. Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the canvas size is to be fetched width - (out) canvas width height - (out) canvas height
+  Gets the canvas size from the mux object.
 
   **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux, width or height is NULL.
   WEBP_MUX_BAD_DATA - if VP8X/VP8/VP8L chunk or canvas size is invalid.
@@ -1356,6 +1558,15 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   ```lm2
   image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Gets the canvas size from the mux object.
+
+  Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the canvas size is to be fetched width - (out) canvas width height - (out) canvas height
+
+  </details>
 
   **C implementation:** [muxread.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-374)
 
@@ -1410,7 +1621,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
 - [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L70904)
 
-  Gets the feature flags from the mux object. Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the features are to be fetched flags - (out) the flags specifying which features are present in the mux object. This will be an OR of various flag values. Enum 'WebPFeatureFlags' can be used to test individual flag values.
+  Gets the feature flags from the mux object.
 
   **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux or flags is NULL.
   WEBP_MUX_BAD_DATA - if VP8X/VP8/VP8L chunk or canvas size is invalid.
@@ -1441,6 +1652,15 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   ```lm2
   image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Gets the feature flags from the mux object.
+
+  Note: This method assumes that the VP8X chunk, if present, is up-to-date. That is, the mux object hasn't been modified since the last call to WebPMuxAssemble() or WebPMuxCreate(). Parameters: mux - (in) object from which the features are to be fetched flags - (out) the flags specifying which features are present in the mux object. This will be an OR of various flag values. Enum 'WebPFeatureFlags' can be used to test individual flag values.
+
+  </details>
 
   **C implementation:** [muxread.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=en#line-381)
 
@@ -1578,7 +1798,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
 - [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L70256)
 
-  Adds a frame at the end of the mux object. Notes: (1) frame.id should be WEBP_CHUNK_ANMF (2) For setting a non-animated image, use WebPMuxSetImage() instead. (3) Type of frame being pushed must be same as the frames in mux. (4) As WebP only supports even offsets, any odd offset will be snapped to an even location using: offset &= ~1 Parameters: mux - (in/out) object to which the frame is to be added frame - (in) frame data. copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
+  Adds a frame at the end of the mux object.
 
   **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux or frame is NULL
   or if content of 'frame' is invalid.
@@ -1610,6 +1830,13 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   ```lm2
   image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Adds a frame at the end of the mux object. Notes: (1) frame.id should be WEBP_CHUNK_ANMF (2) For setting a non-animated image, use WebPMuxSetImage() instead. (3) Type of frame being pushed must be same as the frames in mux. (4) As WebP only supports even offsets, any odd offset will be snapped to an even location using: offset &= ~1 Parameters: mux - (in/out) object to which the frame is to be added frame - (in) frame data. copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
+
+  </details>
 
   **C implementation:** [muxedit.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-275)
 
@@ -1692,6 +1919,23 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
   Calling `run` yields a `WebPMuxError` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sets the canvas size for the mux object. The width and height can be
+  specified explicitly or left as zero (0, 0).
+  * When width and height are specified explicitly, then this frame bound is
+  enforced during subsequent calls to WebPMuxAssemble() and an error is
+  reported if any animated frame does not completely fit within the canvas.
+  * When unspecified (0, 0), the constructed canvas will get the frame bounds
+  from the bounding-box over all frames after calling WebPMuxAssemble().
+  Parameters:
+  mux - (in) object to which the canvas size is to be set
+  width - (in) canvas width
+  height - (in) canvas height
+
+  </details>
+
   **C implementation:** [muxedit.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-357)
 
   Source: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341)
@@ -1735,6 +1979,31 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: Only non-image related chunks should be managed through chunk APIs.
+  (Image related chunks are: "ANMF", "VP8 ", "VP8L" and "ALPH").
+  To add, get and delete images, use WebPMuxSetImage(), WebPMuxPushFrame(),
+  WebPMuxGetFrame() and WebPMuxDeleteFrame().
+
+  Adds a chunk with id 'fourcc' and data 'chunk_data' in the mux object.
+  Any existing chunk(s) with the same id will be removed.
+  Parameters:
+  mux - (in/out) object to which the chunk is to be added
+  fourcc - (in) a character array containing the fourcc of the given chunk;
+  e.g., "ICCP", "XMP ", "EXIF" etc.
+  chunk_data - (in) the chunk data to be added
+  copy_data - (in) value 1 indicates given data WILL be copied to the mux
+  object and value 0 indicates data will NOT be copied. If the
+  data is not copied, it must exist until a call to
+  WebPMuxAssemble() is made.
+
+  ------------------------------------------------------------------------------
+  Set API(s).
+
+  </details>
+
   **C implementation:** [muxedit.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-189)
 
   Source: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145)
@@ -1745,7 +2014,7 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
 
 - [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L70219)
 
-  Sets the (non-animated) image in the mux object. Note: Any existing images (including frames) will be removed. Parameters: mux - (in/out) object in which the image is to be set bitstream - (in) can be a raw VP8/VP8L bitstream or a single-image WebP file (non-animated) copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
+  Sets the (non-animated) image in the mux object.
 
   **Result:** WEBP_MUX_INVALID_ARGUMENT - if mux is NULL or bitstream is NULL.
   WEBP_MUX_MEMORY_ERROR - on memory allocation error.
@@ -1776,6 +2045,15 @@ A result of 1 means frames can be added. Finish with `msf_gif_end` and release t
   ```lm2
   image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sets the (non-animated) image in the mux object.
+
+  Note: Any existing images (including frames) will be removed. Parameters: mux - (in/out) object in which the image is to be set bitstream - (in) can be a raw VP8/VP8L bitstream or a single-image WebP file (non-animated) copy_data - (in) value 1 indicates given data WILL be copied to the mux object and value 0 indicates data will NOT be copied. If the data is not copied, it must exist until a call to WebPMuxAssemble() is made.
+
+  </details>
 
   **C implementation:** [muxedit.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=en#line-244)
 

@@ -272,6 +272,13 @@ APR brigade связывает последовательность buckets. Buc
   seq\apr_util\brigade_split(input_b input_e)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: обратите внимание, что эта function всегда выделяет новую бригаду, поэтому следует тщательно учитывать потребление memory.
+
+  </details>
+
   **Реализация C:** [apr_brigade.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-98)
 
   Источник: [apr_buckets.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L702) · [apr_buckets.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L713)
@@ -291,6 +298,13 @@ APR brigade связывает последовательность buckets. Buc
   ```lm2
   seq\apr_util\brigade_split_ex(input_b input_e input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: обратите внимание, что эта function выделяет новую бригаду, если `a` равен NULL, поэтому следует тщательно учитывать потребление memory.
+
+  </details>
 
   **Реализация C:** [apr_brigade.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-71)
 
@@ -388,6 +402,17 @@ APR brigade связывает последовательность buckets. Buc
   seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function apr_brigade_write пытается эффективно обрабатывать сегменты heap. Независимо от объема данных, хранящихся в сегменте heap, сегменты heap имеют фиксированный размер, что способствует их повторному использованию.
+
+  Если предпринята попытка записать string в бригаду, которая уже заканчивается heap, эта function попытается упаковать string в оставшееся пространство в предыдущей heap, прежде чем выделить новую heap.
+
+  Эта function всегда возвращает APR_SUCCESS, если только не передана function сброса, и в этом случае будет возвращено return value function сброса, если оно используется.
+
+  </details>
+
   **Реализация C:** [apr_brigade.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=ru#line-439)
 
   Источник: [apr_buckets.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L805) · [apr_buckets.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L828)
@@ -471,6 +496,13 @@ APR brigade связывает последовательность buckets. Buc
   seq\apr_util\bucket_alloc_create(input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
+
+  </details>
+
   **Реализация C:** [apr_buckets_alloc.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-63)
 
   Источник: [apr_buckets.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L935) · [apr_buckets.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L948)
@@ -488,6 +520,13 @@ APR brigade связывает последовательность buckets. Buc
   ```lm2
   seq\apr_util\bucket_alloc_create_ex(input_allocator)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: allocator никогда не должен использоваться более чем одним thread одновременно.
+
+  </details>
 
   **Реализация C:** [apr_buckets_alloc.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=ru#line-92)
 

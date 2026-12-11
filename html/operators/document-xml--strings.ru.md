@@ -209,6 +209,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
   document\xml\libxml2\xmlStrdup(input_cur)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  strdup для array xmlChar. Поскольку они должны быть закодированы в UTF-8  или кодировке с 8-битными символами, мы предполагаем знак завершения '0'.
+
+  </details>
+
   **Реализация C:** [xmlstring.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-72)
 
   Источник: [xmlstring.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlstring.c#L63) · [xmlstring.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlstring.h#L36)
@@ -229,6 +236,15 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
   document\xml\libxml2\xmlStringGetNodeList(input_doc input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  Введенные данные не проверены. Синтаксические ошибки или ссылки на необъявленные сущности будут молча игнорироваться с неопределенными результатами.
+
+  </details>
+
   **Реализация C:** [tree.c:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1283)
 
   Источник: [tree.c:1265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1265) · [tree.h:1237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1237)
@@ -248,6 +264,13 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
   ```lm2
   document\xml\libxml2\xmlStringLenGetNodeList(input_doc input_value input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [tree.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1257)
 
@@ -571,7 +594,7 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
 
 - [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L110062)
 
-  Создать подстроку из заданной string UTF-8 . Примечание: позиции указаны в единицах UTF-8 chars.
+  Создать подстроку из заданной string UTF-8 .
 
   **Результат:** pointer на вновь созданную string или NULL, если начальный index выходит за пределы или не удалось выделить memory.
   Если len слишком велик, результат усекается.
@@ -581,6 +604,15 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
   ```lm2
   document\xml\libxml2\xmlUTF8Strsub(input_utf input_start input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создать подстроку из заданной string UTF-8 .
+
+  Примечание: позиции указаны в единицах UTF-8 chars.
+
+  </details>
 
   **Реализация C:** [xmlstring.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=ru#line-1060)
 
@@ -601,6 +633,16 @@ xmlChar обычно хранит байты UTF-8. Байтовая длина,
   ```lm2
   document\xml\libxml2\xmlUTF8ToIsolat1(input_out input_outlen input_in input_inlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возьмите блок символов UTF-8  и попытайтесь преобразовать его в блок латинских символов ISO 1.
+
+  Значение `inlen` после возврата — это количество использованных byte.
+  Значение `outlen` после возврата — это количество созданных byte.
+
+  </details>
 
   **Реализация C:** [encoding.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2478)
 
@@ -644,6 +686,15 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlAddEncodingAlias(input_name input_alias)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Регистрирует псевдоним `alias` для кодировки с именем `name`. Существующие псевдонимы будут перезаписаны.
+
+  устарела: эта function изменяет глобальное состояние и не является thread-safe. См. альтернативу #xmlCtxtSetCharEncConvImpl.
+
+  </details>
 
   **Реализация C:** [encoding.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-512)
 
@@ -745,6 +796,15 @@ Utf8ByteCount:
   document\xml\libxml2\xmlCharEncOutFunc(input_handler input_out input_in)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для записи BOM необходимо выполнить первый вызов с `in`, установленным в NULL.
+
+  При использовании библиотеки GNU неподдерживаемые символы в выходной кодировке будут автоматически заменены числовыми ссылками на символы.
+
+  </details>
+
   **Реализация C:** [encoding.c:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2100)
 
   Источник: [encoding.c:2085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L2085) · [encoding.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L305)
@@ -783,6 +843,13 @@ Utf8ByteCount:
   document\xml\libxml2\xmlCleanupCharEncodingHandlers()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function станет частной. Вызовите #xmlCleanupParser, чтобы освободить глобальное состояние, но увидите там предупреждения. #xmlCleanupParser следует вызывать только один раз при выходе из программы. В большинстве случаев у вас вообще нет function очистки вызовов.
+
+  </details>
+
   **Реализация C:** [encoding.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-840)
 
   Источник: [encoding.c:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L829) · [encoding.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L240)
@@ -800,6 +867,13 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlCleanupEncodingAliases()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function изменяет глобальное состояние и не является thread-safe. См. альтернативу #xmlCtxtSetCharEncConvImpl.
+
+  </details>
 
   **Реализация C:** [encoding.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-446)
 
@@ -821,6 +895,25 @@ Utf8ByteCount:
   document\xml\libxml2\xmlCreateCharEncodingHandler(input_name input_flags input_impl input_implCtxt input_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  - Встроенный обработчик (UTF-8, UTF-16, ISO-8859-1, ASCII)
+  - Пользовательская реализация, если предусмотрена)
+  - Глобальный обработчик, зарегистрированный пользователем (устарел).
+  - iconv, если включено
+  - ICU, если включено
+
+  Обработчик должен быть закрыт с помощью #xmlCharEncCloseFunc.
+
+  Если кодировка UTF-8, a обработчик NULL, error code не будет возвращен.
+
+  `flags` может содержать XML_ENC_INPUT, XML_ENC_OUTPUT  или оба.
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [encoding.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1064)
 
   Источник: [encoding.c:1036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L1036) · [encoding.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L252)
@@ -840,6 +933,13 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlDelEncodingAlias(input_alias)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function изменяет глобальное состояние и не является thread-safe. См. альтернативу #xmlCtxtSetCharEncConvImpl.
+
+  </details>
 
   **Реализация C:** [encoding.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-584)
 
@@ -861,6 +961,13 @@ Utf8ByteCount:
   document\xml\libxml2\xmlDetectCharEncoding(input_in input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Угадайте кодировку сущности по первым byte содержимого сущности согласно ненормативному приложению F рекомендации XML-1.0 .
+
+  </details>
+
   **Реализация C:** [encoding.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-390)
 
   Источник: [encoding.c:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L380) · [encoding.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L296)
@@ -881,6 +988,13 @@ Utf8ByteCount:
   document\xml\libxml2\xmlFindCharEncodingHandler(input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте #xmlOpenCharEncodingHandler, чтобы улучшить отчеты об ошибках.
+
+  </details>
+
   **Реализация C:** [encoding.c:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1187)
 
   Источник: [encoding.c:1175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L1175) · [encoding.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L260)
@@ -898,6 +1012,13 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlGetCharEncodingHandler(input_enc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте #xmlLookupCharEncodingHandler, чтобы улучшить отчеты об ошибках.
+
+  </details>
 
   **Реализация C:** [encoding.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1029)
 
@@ -951,6 +1072,13 @@ Utf8ByteCount:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function не является thread-safe.
+
+  </details>
+
   **Реализация C:** [encoding.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-473)
 
   Источник: [encoding.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L464) · [encoding.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L287)
@@ -989,6 +1117,13 @@ Utf8ByteCount:
   document\xml\libxml2\xmlInitCharEncodingHandlers()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: псевдоним #xmlInitParser.
+
+  </details>
+
   **Реализация C:** [encoding.c:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-813)
 
   Источник: [encoding.c:809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L809) · [encoding.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L232)
@@ -1008,6 +1143,14 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlIsolat1ToUTF8(input_out input_outlen input_in input_inlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Значение `inlen` после возврата — это количество использованных byte.
+  Значение `outlen` после возврата — это количество созданных byte.
+
+  </details>
 
   **Реализация C:** [encoding.c:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2375)
 
@@ -1029,6 +1172,22 @@ Utf8ByteCount:
   document\xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  - Встроенный обработчик (UTF-8, UTF-16, ISO-8859-1, ASCII)
+  - User-зарегистрированный глобальный обработчик (устаревший)
+  - iconv, если включено
+  - ICU, если включено
+
+  Обработчик должен быть закрыт с помощью #xmlCharEncCloseFunc.
+
+  Если кодировка — обработчик UTF-8, a NULL, error code не будет возвращен.
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [encoding.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-985)
 
   Источник: [encoding.c:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L963) · [encoding.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L245)
@@ -1048,6 +1207,13 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlNewCharEncodingHandler(input_name input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function изменяет глобальное состояние и не является thread-safe. См. альтернативу #xmlCtxtSetCharEncConvImpl.
+
+  </details>
 
   **Реализация C:** [encoding.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-701)
 
@@ -1069,6 +1235,22 @@ Utf8ByteCount:
   document\xml\libxml2\xmlOpenCharEncodingHandler(input_name input_output input_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  - Встроенный обработчик (UTF-8, UTF-16, ISO-8859-1, ASCII)
+  - User-зарегистрированный глобальный обработчик (устаревший)
+  - iconv, если включено
+  - ICU, если включено
+
+  Обработчик должен быть закрыт с помощью #xmlCharEncCloseFunc.
+
+  Если кодировка — обработчик UTF-8, a NULL, error code не будет возвращен.
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [encoding.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-1168)
 
   Источник: [encoding.c:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L1145) · [encoding.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L248)
@@ -1086,6 +1268,13 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlRegisterCharEncodingHandler(input_handler)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function изменяет глобальное состояние и не является thread-safe. См. альтернативу #xmlCtxtSetCharEncConvImpl.
+
+  </details>
 
   **Реализация C:** [encoding.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-870)
 
@@ -1170,6 +1359,13 @@ Utf8ByteCount:
   document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если string не содержит специальных символов, она не дублируется в пул и возвращается исходная string.
+
+  </details>
+
   **Реализация C:** [apr_xml.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-606)
 
   Источник: [apr_xml.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xml.h#L307) · [apr_xml.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xml.h#L317)
@@ -1228,6 +1424,19 @@ Utf8ByteCount:
   document\xml\libxml2\xmlBuildRelativeURISafe(input_URI input_base input_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  base = "http://site1.com/docs/book1.html"
+  URI input URI вернул http://site1.com/docs/pic1.gif pic1.gif http://site2.com/docs/pic1.gif   http://site2.com/docs/pic1.gif
+
+  base = "docs/book1.html"
+  URI input URI вернул docs/pic1.gif pic1.gif docs/img/pic1.gif img/pic1.gif img/pic1.gif ../img/pic1.gif http://site1.com/docs/pic1.gif   http://site1.com/docs/pic1.gif
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [uri.c:2491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2491)
 
   Источник: [uri.c:2466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L2466) · [uri.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L62)
@@ -1247,6 +1456,13 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlBuildURI(input_URI input_base)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.2. Разрешение относительных ссылок на абсолютную форму
+
+  </details>
 
   **Реализация C:** [uri.c:2336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2336)
 
@@ -1268,6 +1484,15 @@ Utf8ByteCount:
   document\xml\libxml2\xmlBuildURISafe(input_URI input_base input_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.2. Разрешение относительных ссылок на абсолютную форму
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [uri.c:1972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1972)
 
   Источник: [uri.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L1955) · [uri.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L55)
@@ -1287,6 +1512,17 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlCanonicPath(input_path)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если путь содержит подстроку "://", он считается устаревшим расширенным IRI. Символы, которые не разрешены в URI, экранируются.
+
+  В противном случае путь считается путем файловой системы, который копируется без изменений.
+
+  Вызывающая сторона отвечает за освобождение memory, занятой возвращаемой string. Если недостаточно доступной memory или argument равен NULL, function возвращает NULL.
+
+  </details>
 
   **Реализация C:** [uri.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-2746)
 
@@ -1398,6 +1634,13 @@ Utf8ByteCount:
   document\xml\libxml2\xmlNormalizeURIPath(input_path)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Нормализация происходит непосредственно в string, новое выделение не выполняется.
+
+  </details>
+
   **Реализация C:** [uri.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1555)
 
   Источник: [uri.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L1545) · [uri.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L92)
@@ -1455,6 +1698,14 @@ Utf8ByteCount:
   ```lm2
   document\xml\libxml2\xmlURIEscape(input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  25 Май 2001 Использует #xmlParseURI и #xmlURIEscapeStr для правильной попытки выхода в соответствии с RFC2396.
+  - Карл Дуглас
+
+  </details>
 
   **Реализация C:** [uri.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1713)
 

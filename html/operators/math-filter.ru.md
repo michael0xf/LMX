@@ -116,6 +116,14 @@
   math\filter\fixkalman\kalman_predict_x_uc(input_kf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict_uc
+  см.: kalman_predict_tuned_uc
+
+  </details>
+
   **Реализация C:** [fixkalman.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-439)
 
   Источник: [fixkalman.h:401](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L401) · [fixkalman.h:409](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L409)
@@ -147,6 +155,14 @@
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict
+  см.: kalman_predict_tuned
+
+  </details>
+
   **Реализация C:** [fixkalman.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-406)
 
   Источник: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L167) · [fixkalman.h:175](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L175)
@@ -164,6 +180,14 @@
   ```lm2
   math\filter\fixkalman\kalman_predict_uc(input_kf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict_x
+  см.: kalman_predict_P
+
+  </details>
 
   **Реализация в заголовке:** [fixkalman.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-468)
 
@@ -183,6 +207,14 @@
   math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict_x
+  см.: kalman_predict_P_tuned
+
+  </details>
+
   **Реализация в заголовке:** [fixkalman.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-526)
 
   Источник: [fixkalman.h:515](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L515) · [fixkalman.h:526](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L526)
@@ -200,6 +232,14 @@
   ```lm2
   math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict_x
+  см.: kalman_predict_P_tuned
+
+  </details>
 
   **Реализация в заголовке:** [fixkalman.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-242)
 
@@ -219,6 +259,14 @@
   math\filter\fixkalman\kalman_predict_P_uc(input_kf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict_uc
+  см.: kalman_predict_P_tuned_uc
+
+  </details>
+
   **Реализация C:** [fixkalman.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-529)
 
   Источник: [fixkalman.h:422](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L422) · [fixkalman.h:430](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L430)
@@ -236,6 +284,14 @@
   ```lm2
   math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict_tuned_uc
+  см.: kalman_predict_P_uc
+
+  </details>
 
   **Реализация C:** [fixkalman.c:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-637)
 
@@ -255,6 +311,14 @@
   math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict_tuned
+  см.: kalman_predict_P
+
+  </details>
+
   **Реализация C:** [fixkalman.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-580)
 
   Источник: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L575) · [fixkalman.h:189](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L189)
@@ -272,6 +336,14 @@
   ```lm2
   math\filter\fixkalman\kalman_predict_P(input_kf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict
+  см.: kalman_predict_P_tuned
+
+  </details>
 
   **Реализация C:** [fixkalman.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-489)
 
@@ -291,6 +363,14 @@
   math\filter\fixkalman\kalman_predict(input_kf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict_x
+  см.: kalman_predict_P
+
+  </details>
+
   **Реализация в заголовке:** [fixkalman.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-212)
 
   Источник: [fixkalman.h:201](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L201) · [fixkalman.h:212](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L212)
@@ -308,6 +388,16 @@
   ```lm2
   math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполняет шаг обновления/прогнозирования времени только вектора состояния.
+
+  см.: kalman_predict_uc
+  см.: kalman_predict_tuned_uc
+
+  </details>
 
   **Реализация C:** [fixkalman.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-459)
 
@@ -327,6 +417,14 @@
   math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: kalman_predict_x
+  см.: kalman_predict_P
+
+  </details>
+
   **Реализация в заголовке:** [fixkalman.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-496)
 
   Источник: [fixkalman.h:485](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L485) · [fixkalman.h:496](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L496)
@@ -344,6 +442,16 @@
   ```lm2
   math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполняет этап обновления/прогнозирования времени только ковариационной матрицы состояния.
+
+  см.: kalman_predict_uc
+  см.: kalman_predict_P_tuned_uc
+
+  </details>
 
   **Реализация C:** [fixkalman.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-552)
 

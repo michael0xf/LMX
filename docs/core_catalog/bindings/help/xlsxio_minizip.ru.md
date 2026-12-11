@@ -37,6 +37,8 @@ SameEntryName:
 <a id="method-capi_543c76eec78cad8d"></a>
 ## `call_zopen64`
 
+#define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -51,10 +53,6 @@ SameEntryName:
 voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * filename , int mode )
 ```
 
-#define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
-
-В Дарвине и, возможно, в других вариантах BSD off_t представляет собой битовое значение 64, поэтому нет необходимости в специальных битовых function 64.
-
 **Нативный результат:** `voidpf`.
 
 **Форма вызова [`call_zopen64`](../archive.lm2#L10940):**
@@ -62,6 +60,13 @@ voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * fi
 ```lm2
 archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В Дарвине и, возможно, в других вариантах BSD off_t представляет собой битовое значение 64, поэтому нет необходимости в специальных битовых function 64.
+
+</details>
 
 **Реализация C:** [ioapi.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-31)
 
@@ -222,6 +227,8 @@ archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_3
 <a id="method-capi_e62997b436c6391e"></a>
 ## `unzClose`
 
+Откройте Zip-файл, например unz64Open, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -233,12 +240,6 @@ archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_3
 ```c
 extern int ZEXPORT unzClose ( unzFile file )
 ```
-
-Откройте Zip-файл, например unz64Open, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
-
-Закройте ZipFile, открытый с помощью unzOpen.
-Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose.
-верните UNZ_OK, если проблем нет.
 
 **Нативный результат:** `int`.
 
@@ -260,6 +261,15 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Закройте ZipFile, открытый с помощью unzOpen.
+Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose.
+верните UNZ_OK, если проблем нет.
+
+</details>
+
 **Реализация C:** [unzip.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-668)
 
 Источник: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L663) · [unzip.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L194) · [unzip.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L199)
@@ -269,6 +279,8 @@ int: matches observed = expected
 
 <a id="method-capi_060bf366faa7d41b"></a>
 ## `unzCloseCurrentFile`
+
+То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
 
 ### Аргументы
 
@@ -282,10 +294,6 @@ int: matches observed = expected
 extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
 ```
 
-То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия. Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
-
-Закройте файл в zip-архиве, открытый с помощью unzOpenCurrentFile. Верните UNZ_CRCERROR, если весь файл был прочитан, но CRC не подходит.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`unzCloseCurrentFile`](../archive.lm2#L11707):**
@@ -293,6 +301,17 @@ extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
 ```lm2
 archive\minizip\unzCloseCurrentFile(input_file)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
+
+Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
+
+Закройте файл в zip-архиве, открытый с помощью unzOpenCurrentFile. Верните UNZ_CRCERROR, если весь файл был прочитан, но CRC не подходит.
+
+</details>
 
 **Реализация C:** [unzip.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1867)
 
@@ -341,6 +360,8 @@ archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileNa
 <a id="method-capi_e4570cbb5862b97d"></a>
 ## `unzGetCurrentFileInfo64`
 
+Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -360,8 +381,6 @@ archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileNa
 extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pfile_info , char * szFileName , uLong fileNameBufferSize , void * extraField , uLong extraFieldBufferSize , char * szComment , uLong commentBufferSize )
 ```
 
-Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`unzGetCurrentFileInfo64`](../archive.lm2#L11130):**
@@ -380,6 +399,8 @@ archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFile
 <a id="method-capi_fa8be89d24bf47e5"></a>
 ## `unzGetCurrentFileZStreamPos64`
 
+Дополнение для GDAL : START
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -391,8 +412,6 @@ archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFile
 ```c
 extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )
 ```
-
-Дополнение для GDAL : START
 
 **Нативный результат:** `ZPOS64_T`.
 
@@ -443,6 +462,8 @@ archive\minizip\unzGetFilePos(input_file input_file_pos)
 <a id="method-capi_96ab2e37489b222f"></a>
 ## `unzGetFilePos64`
 
+typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset в файле ZPOS64_T num_of_file; // # файла } unz_file_pos;
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -455,8 +476,6 @@ archive\minizip\unzGetFilePos(input_file input_file_pos)
 ```c
 extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )
 ```
-
-typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset в файле ZPOS64_T num_of_file; // # файла } unz_file_pos;
 
 **Нативный результат:** `int`.
 
@@ -476,6 +495,8 @@ archive\minizip\unzGetFilePos64(input_file input_file_pos)
 <a id="method-capi_e1c12f37dd13b9a3"></a>
 ## `unzGetGlobalComment`
 
+Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -490,12 +511,6 @@ archive\minizip\unzGetFilePos64(input_file input_file_pos)
 extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong uSizeBuf )
 ```
 
-Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
-
-Получите глобальную string комментария ZipFile в buffer szComment.
-uSizeBuf — размер buffer szComment.
-вернуть количество скопированных byte или error code <0
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`unzGetGlobalComment`](../archive.lm2#L11039):**
@@ -503,6 +518,15 @@ uSizeBuf — размер buffer szComment.
 ```lm2
 archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получите глобальную string комментария ZipFile в buffer szComment.
+uSizeBuf — размер buffer szComment.
+вернуть количество скопированных byte или error code <0
+
+</details>
 
 **Реализация C:** [unzip.c:1913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1913)
 
@@ -513,6 +537,8 @@ archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
 
 <a id="method-capi_b6d41243e73d8c91"></a>
 ## `unzGetGlobalInfo`
+
+Закройте ZipFile, открытый с помощью unzOpen. Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose. верните UNZ_OK, если проблем нет.
 
 ### Аргументы
 
@@ -526,8 +552,6 @@ archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
 ```c
 extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_info )
 ```
-
-Закройте ZipFile, открытый с помощью unzOpen. Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose. верните UNZ_OK, если проблем нет.
 
 **Нативный результат:** `int`.
 
@@ -547,6 +571,8 @@ archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
 <a id="method-capi_466001e5c810b993"></a>
 ## `unzGetGlobalInfo64`
 
+Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -559,8 +585,6 @@ archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
 ```c
 extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglobal_info )
 ```
-
-Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
 **Нативный результат:** `int`.
 
@@ -580,6 +604,8 @@ archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
 <a id="method-capi_0b2b96eeee1a3952"></a>
 ## `unzGetLocalExtrafield`
 
+вернуть 1, если был достигнут конец файла, 0 в другом месте
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -594,7 +620,16 @@ archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
 extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned len )
 ```
 
-вернуть 1, если был достигнут конец файла, 0 в другом месте
+**Нативный результат:** `int`.
+
+**Форма вызова [`unzGetLocalExtrafield`](../archive.lm2#L11228):**
+
+```lm2
+archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Прочитать дополнительное field из текущего файла (открытого unzOpenCurrentFile). Это версия дополнительного field с локальным заголовком (иногда в версии с локальным заголовком содержится больше информации, чем в центральном заголовке).
 
@@ -603,13 +638,7 @@ extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned l
 если buf!=NULL, len — размер buffer, дополнительный заголовок копируется в buf.
 return value — это количество byte, скопированных в buf, или (если <0) error code.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`unzGetLocalExtrafield`](../archive.lm2#L11228):**
-
-```lm2
-archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
-```
+</details>
 
 **Реализация C:** [unzip.c:1820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1820)
 
@@ -651,6 +680,8 @@ archive\minizip\unzGetOffset(input_file)
 <a id="method-capi_696813c9ed34092e"></a>
 ## `unzGetOffset64`
 
+Получить текущее offset файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -663,10 +694,6 @@ archive\minizip\unzGetOffset(input_file)
 extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
 ```
 
-Получить текущее offset файла
-
-Дополнения RX '2004
-
 **Нативный результат:** `ZPOS64_T`.
 
 **Форма вызова [`unzGetOffset64`](../archive.lm2#L11683):**
@@ -674,6 +701,13 @@ extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
 ```lm2
 archive\minizip\unzGetOffset64(input_file)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Дополнения RX '2004
+
+</details>
 
 **Реализация C:** [unzip.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1940)
 
@@ -747,6 +781,8 @@ archive\minizip\unzGoToFilePos64(input_file input_file_pos)
 <a id="method-capi_d0f4c7de13fd12e0"></a>
 ## `unzGoToFirstFile`
 
+Пакет распаковки позволяет просматривать каталог zip-файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -759,11 +795,6 @@ archive\minizip\unzGoToFilePos64(input_file input_file_pos)
 extern int ZEXPORT unzGoToFirstFile ( unzFile file )
 ```
 
-Пакет распаковки позволяет просматривать каталог zip-файла.
-
-Установите текущий файл zip-файла в качестве первого файла.
-верните UNZ_OK, если проблем нет.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`unzGoToFirstFile`](../archive.lm2#L11713):**
@@ -771,6 +802,14 @@ extern int ZEXPORT unzGoToFirstFile ( unzFile file )
 ```lm2
 archive\minizip\unzGoToFirstFile(input_file)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите текущий файл zip-файла в качестве первого файла.
+верните UNZ_OK, если проблем нет.
+
+</details>
 
 **Реализация C:** [unzip.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1060)
 
@@ -781,6 +820,8 @@ archive\minizip\unzGoToFirstFile(input_file)
 
 <a id="method-capi_a7d25b7166257f0e"></a>
 ## `unzGoToNextFile`
+
+Установите текущий файл zip-файла в качестве первого файла. верните UNZ_OK, если проблем нет.
 
 ### Аргументы
 
@@ -794,11 +835,6 @@ archive\minizip\unzGoToFirstFile(input_file)
 extern int ZEXPORT unzGoToNextFile ( unzFile file )
 ```
 
-Установите текущий файл zip-файла в качестве первого файла. верните UNZ_OK, если проблем нет.
-
-Установите текущий файл zip-файла на следующий файл.
-верните UNZ_OK, если проблем нет, верните UNZ_END_OF_LIST_OF_FILE, если фактический файл был самым последним.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`unzGoToNextFile`](../archive.lm2#L11719):**
@@ -806,6 +842,14 @@ extern int ZEXPORT unzGoToNextFile ( unzFile file )
 ```lm2
 archive\minizip\unzGoToNextFile(input_file)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите текущий файл zip-файла на следующий файл.
+верните UNZ_OK, если проблем нет, верните UNZ_END_OF_LIST_OF_FILE, если фактический файл был самым последним.
+
+</details>
 
 **Реализация C:** [unzip.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1080)
 
@@ -816,6 +860,8 @@ archive\minizip\unzGoToNextFile(input_file)
 
 <a id="method-capi_66e0e9bcdded63f0"></a>
 ## `unzLocateFile`
+
+Установите текущий файл zip-файла на следующий файл. верните UNZ_OK, если проблем нет, верните UNZ_END_OF_LIST_OF_FILE, если фактический файл был самым последним.
 
 ### Аргументы
 
@@ -831,11 +877,6 @@ archive\minizip\unzGoToNextFile(input_file)
 extern int ZEXPORT unzLocateFile ( unzFile file , const char * szFileName , int iCaseSensitivity )
 ```
 
-Установите текущий файл zip-файла на следующий файл. верните UNZ_OK, если проблем нет, верните UNZ_END_OF_LIST_OF_FILE, если фактический файл был самым последним.
-
-Попробуйте найти файл szFileName в zip-файле.
-Значение iCaseSensitivity см. в unzStringFileNameCompare.
-
 **Результат:** UNZ_OK, если файл найден. Он становится текущим файлом.
 UNZ_END_OF_LIST_OF_FILE, если файл не найден
 
@@ -844,6 +885,14 @@ UNZ_END_OF_LIST_OF_FILE, если файл не найден
 ```lm2
 archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Попробуйте найти файл szFileName в zip-файле.
+Значение iCaseSensitivity см. в unzStringFileNameCompare.
+
+</details>
 
 **Реализация C:** [unzip.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1112)
 
@@ -854,6 +903,8 @@ archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity
 
 <a id="method-capi_7ffb05db4a74ddd6"></a>
 ## `unzOpen`
+
+Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
 ### Аргументы
 
@@ -866,8 +917,6 @@ archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity
 ```c
 extern unzFile ZEXPORT unzOpen ( const char * path )
 ```
-
-Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
 **Нативный результат:** `unzFile`.
 
@@ -887,6 +936,8 @@ archive\minizip\unzOpen(input_path)
 <a id="method-capi_26f05af6945b412b"></a>
 ## `unzOpen2`
 
+Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip".
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -900,8 +951,6 @@ archive\minizip\unzOpen(input_path)
 extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_filefunc_def )
 ```
 
-Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip". Если zip-файл не может быть открыт (файл не существует или недействителен), return value является NULL. В противном случае return value является handle unzFile, который можно использовать с другой function этот пакет распаковки "64" принимает константный pointer void*, поскольку путь — это просто значение, передаваемое callback open64_file_func. В Windows, если UNICODE определен с использованием fill_fopen64_filefunc, путь представляет собой pointer на широкую string в Юникоде (LPCTSTR). LPCWSTR), поэтому const char* не описывает реальность
-
 **Нативный результат:** `unzFile`.
 
 **Форма вызова [`unzOpen2`](../archive.lm2#L10852):**
@@ -909,6 +958,13 @@ extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_
 ```lm2
 archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip". Если zip-файл не может быть открыт (файл не существует или недействителен), return value является NULL. В противном случае return value является handle unzFile, который можно использовать с другой function этот пакет распаковки "64" принимает константный pointer void*, поскольку путь — это просто значение, передаваемое callback open64_file_func. В Windows, если UNICODE определен с использованием fill_fopen64_filefunc, путь представляет собой pointer на широкую string в Юникоде (LPCTSTR). LPCWSTR), поэтому const char* не описывает реальность
+
+</details>
 
 **Реализация C:** [unzip.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-628)
 
@@ -919,6 +975,8 @@ archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 
 <a id="method-capi_0cef6383b6d85974"></a>
 ## `unzOpen2_64`
+
+Откройте zip-файл, например unzOpen, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
 
 ### Аргументы
 
@@ -932,8 +990,6 @@ archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 ```c
 extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * pzlib_filefunc_def )
 ```
-
-Откройте zip-файл, например unzOpen, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
 
 **Нативный результат:** `unzFile`.
 
@@ -983,6 +1039,8 @@ archive\minizip\unzOpen64(input_path)
 <a id="method-capi_92019bb2d44087d9"></a>
 ## `unzOpenCurrentFile`
 
+для чтения содержимого текущего zip-файла вы можете открыть его, прочитать из него данные и закрыть (вы можете закрыть его перед чтением всего файла)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -994,8 +1052,6 @@ archive\minizip\unzOpen64(input_path)
 ```c
 extern int ZEXPORT unzOpenCurrentFile ( unzFile file )
 ```
-
-для чтения содержимого текущего zip-файла вы можете открыть его, прочитать из него данные и закрыть (вы можете закрыть его перед чтением всего файла)
 
 **Нативный результат:** `int`.
 
@@ -1015,6 +1071,8 @@ archive\minizip\unzOpenCurrentFile(input_file)
 <a id="method-capi_4bb39c54ace803a6"></a>
 ## `unzOpenCurrentFile2`
 
+Открыть для чтения данных текущий файл в zip-архиве. пароль — это зашифрованный пароль. Если ошибок нет, return value — UNZ_OK.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1029,8 +1087,6 @@ archive\minizip\unzOpenCurrentFile(input_file)
 ```c
 extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * level , int raw )
 ```
-
-Открыть для чтения данных текущий файл в zip-архиве. пароль — это зашифрованный пароль. Если ошибок нет, return value — UNZ_OK.
 
 **Нативный результат:** `int`.
 
@@ -1050,6 +1106,8 @@ archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_ra
 <a id="method-capi_783ed20d27140428"></a>
 ## `unzOpenCurrentFile3`
 
+То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1066,11 +1124,6 @@ archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_ra
 extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * level , int raw , const char * password )
 ```
 
-То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия. Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
-
-Открыть для чтения данных текущий файл в zip-архиве.
-Если ошибок нет и файл открыт, return value — UNZ_OK.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`unzOpenCurrentFile3`](../archive.lm2#L11090):**
@@ -1078,6 +1131,18 @@ extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * lev
 ```lm2
 archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
+
+Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
+
+Открыть для чтения данных текущий файл в zip-архиве.
+Если ошибок нет и файл открыт, return value — UNZ_OK.
+
+</details>
 
 **Реализация C:** [unzip.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1340)
 
@@ -1088,6 +1153,8 @@ archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_ra
 
 <a id="method-capi_ef97593434351b20"></a>
 ## `unzOpenCurrentFilePassword`
+
+Открыть для чтения данных текущий файл в zip-архиве. Если ошибок нет, return value — UNZ_OK.
 
 ### Аргументы
 
@@ -1101,8 +1168,6 @@ archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_ra
 ```c
 extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * password )
 ```
-
-Открыть для чтения данных текущий файл в zip-архиве. Если ошибок нет, return value — UNZ_OK.
 
 **Нативный результат:** `int`.
 
@@ -1122,6 +1187,8 @@ archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
 <a id="method-capi_09af489c1808d665"></a>
 ## `unzReadCurrentFile`
 
+Закройте файл в zip-архиве, открытый с помощью unzOpenCurrentFile. Верните UNZ_CRCERROR, если весь файл был прочитан, но CRC не подходит.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1136,13 +1203,6 @@ archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
 extern int ZEXPORT unzReadCurrentFile ( unzFile file , voidp buf , unsigned len )
 ```
 
-Закройте файл в zip-архиве, открытый с помощью unzOpenCurrentFile. Верните UNZ_CRCERROR, если весь файл был прочитан, но CRC не подходит.
-
-Чтение byte из текущего файла.
-buf содержит buffer, в который должны быть скопированы данные, размером с buf.
-
-вернуть количество скопированных byte, если скопированы некоторые byte, вернуть 0, если был достигнут конец файла, вернуть <0 с error code, если есть ошибка (UNZ_ERRNO для ошибки IO или ошибка zLib для ошибки распаковки)
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`unzReadCurrentFile`](../archive.lm2#L11237):**
@@ -1150,6 +1210,16 @@ buf содержит buffer, в который должны быть скопи�
 ```lm2
 archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Чтение byte из текущего файла.
+buf содержит buffer, в который должны быть скопированы данные, размером с buf.
+
+вернуть количество скопированных byte, если скопированы некоторые byte, вернуть 0, если был достигнут конец файла, вернуть <0 с error code, если есть ошибка (UNZ_ERRNO для ошибки IO или ошибка zLib для ошибки распаковки)
+
+</details>
 
 **Реализация C:** [unzip.c:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1549)
 
@@ -1160,6 +1230,8 @@ archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
 
 <a id="method-capi_8eee807b56a7a573"></a>
 ## `unzRepair`
+
+Восстановить файл ZIP (отсутствует центральный каталог)
 
 ### Аргументы
 
@@ -1176,8 +1248,6 @@ archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
 ```c
 extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const char * fileOutTmp , uLong * nRecovered , uLong * bytesRecovered )
 ```
-
-Восстановить файл ZIP (отсутствует центральный каталог)
 
 **Нативный результат:** `int`.
 
@@ -1228,6 +1298,8 @@ archive\minizip\unzSetOffset(input_file input_pos)
 <a id="method-capi_97d995308904cca8"></a>
 ## `unzSetOffset64`
 
+Установить текущее offset файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1240,8 +1312,6 @@ archive\minizip\unzSetOffset(input_file input_pos)
 ```c
 extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )
 ```
-
-Установить текущее offset файла
 
 **Нативный результат:** `int`.
 
@@ -1261,6 +1331,8 @@ archive\minizip\unzSetOffset64(input_file input_pos)
 <a id="method-capi_7663e78276659375"></a>
 ## `unzStringFileNameCompare`
 
+Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1274,8 +1346,6 @@ archive\minizip\unzSetOffset64(input_file input_pos)
 ```c
 extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const char * fileName2 , int iCaseSensitivity )
 ```
-
-Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
 **Нативный результат:** `int`.
 
@@ -1295,6 +1365,8 @@ archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_i
 <a id="method-capi_1ee9a514ffe55428"></a>
 ## `unzeof`
 
+Укажите текущую позицию в несжатых данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1307,10 +1379,6 @@ archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_i
 extern int ZEXPORT unzeof ( unzFile file )
 ```
 
-Укажите текущую позицию в несжатых данных
-
-вернуть 1, если был достигнут конец файла, 0 в другом месте
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`unzeof`](../archive.lm2#L11732):**
@@ -1318,6 +1386,13 @@ extern int ZEXPORT unzeof ( unzFile file )
 ```lm2
 archive\minizip\unzeof(input_file)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вернуть 1, если был достигнут конец файла, 0 в другом месте
+
+</details>
 
 **Реализация C:** [unzip.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1789)
 
@@ -1328,6 +1403,8 @@ archive\minizip\unzeof(input_file)
 
 <a id="method-capi_77e0ca4e49272a13"></a>
 ## `unztell`
+
+Чтение byte из текущего файла (открытого unzOpenCurrentFile), buf содержит buffer, куда необходимо скопировать данные, размером len.
 
 ### Аргументы
 
@@ -1341,12 +1418,6 @@ archive\minizip\unzeof(input_file)
 extern z_off_t ZEXPORT unztell ( unzFile file )
 ```
 
-Чтение byte из текущего файла (открытого unzOpenCurrentFile), buf содержит buffer, куда необходимо скопировать данные, размером len.
-
-вернуть количество скопированных byte, если скопированы некоторые byte, вернуть 0, если был достигнут конец файла, вернуть <0 с error code, если есть ошибка (UNZ_ERRNO для ошибки IO или ошибка zLib для ошибки распаковки)
-
-Укажите текущую позицию в несжатых данных
-
 **Нативный результат:** `z_off_t`.
 
 **Форма вызова [`unztell`](../archive.lm2#L11752):**
@@ -1354,6 +1425,15 @@ extern z_off_t ZEXPORT unztell ( unzFile file )
 ```lm2
 archive\minizip\unztell(input_file)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вернуть количество скопированных byte, если скопированы некоторые byte, вернуть 0, если был достигнут конец файла, вернуть <0 с error code, если есть ошибка (UNZ_ERRNO для ошибки IO или ошибка zLib для ошибки распаковки)
+
+Укажите текущую позицию в несжатых данных
+
+</details>
 
 **Реализация C:** [unzip.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1756)
 
@@ -1395,6 +1475,8 @@ archive\minizip\unztell64(input_file)
 <a id="method-capi_117b749d313fa3eb"></a>
 ## `zipAlreadyThere`
 
+Верните 0, если имя еще не находится в центральном каталоге, 1, если оно есть, -1, если центральный каталог недействителен, -2, если недостаточно memory, или ZIP_PARAMERROR, если файл NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1407,8 +1489,6 @@ archive\minizip\unztell64(input_file)
 ```c
 extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )
 ```
-
-Верните 0, если имя еще не находится в центральном каталоге, 1, если оно есть, -1, если центральный каталог недействителен, -2, если недостаточно memory, или ZIP_PARAMERROR, если файл NULL.
 
 **Нативный результат:** `int`.
 
@@ -1428,6 +1508,8 @@ archive\minizip\zipAlreadyThere(input_file input_name)
 <a id="method-capi_b6ce2a1878178583"></a>
 ## `zipClose`
 
+Закройте текущий файл в zip-файле, для файла, открытого с parameter raw=1 в zipOpenNewFileInZip2 uncompressed_size  и crc32 являются значениями для несжатого размера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1440,8 +1522,6 @@ archive\minizip\zipAlreadyThere(input_file input_name)
 ```c
 extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )
 ```
-
-Закройте текущий файл в zip-файле, для файла, открытого с parameter raw=1 в zipOpenNewFileInZip2 uncompressed_size  и crc32 являются значениями для несжатого размера.
 
 **Нативный результат:** `int`.
 
@@ -1461,6 +1541,8 @@ archive\minizip\zipClose(input_file input_global_comment)
 <a id="method-capi_ba5531c475088d1b"></a>
 ## `zipCloseFileInZip`
 
+Записать данные в zip-файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1472,8 +1554,6 @@ archive\minizip\zipClose(input_file input_global_comment)
 ```c
 extern int ZEXPORT zipCloseFileInZip ( zipFile file )
 ```
-
-Записать данные в zip-файл
 
 **Нативный результат:** `int`.
 
@@ -1493,6 +1573,8 @@ archive\minizip\zipCloseFileInZip(input_file)
 <a id="method-capi_33523d0cb3332d3e"></a>
 ## `zipCloseFileInZipRaw`
 
+Закройте текущий файл в zip-файле
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1506,8 +1588,6 @@ archive\minizip\zipCloseFileInZip(input_file)
 ```c
 extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size , uLong crc32 )
 ```
-
-Закройте текущий файл в zip-файле
 
 **Нативный результат:** `int`.
 
@@ -1590,6 +1670,8 @@ archive\minizip\zipOpen(input_pathname input_append)
 <a id="method-capi_e6d33797337cf63e"></a>
 ## `zipOpen2`
 
+Примечание. В zip-файле нет function удаления. Если вы хотите удалить файл в zip-файл, вы должны открыть zip-файл и создать другой. Конечно, вы можете использовать чтение и запись RAW, чтобы скопировать файл, который вы не хотели удалять.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1604,8 +1686,6 @@ archive\minizip\zipOpen(input_pathname input_append)
 ```c
 extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc * globalcomment , zlib_filefunc_def * pzlib_filefunc_def )
 ```
-
-Примечание. В zip-файле нет function удаления. Если вы хотите удалить файл в zip-файл, вы должны открыть zip-файл и создать другой. Конечно, вы можете использовать чтение и запись RAW, чтобы скопировать файл, который вы не хотели удалять.
 
 **Нативный результат:** `zipFile`.
 
@@ -1761,6 +1841,8 @@ archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_
 <a id="method-capi_84de1cc0699c54b6"></a>
 ## `zipOpenNewFileInZip2`
 
+Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1783,8 +1865,6 @@ archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_
 extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw )
 ```
 
-Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION). Для zip64 устанавливается значение 1, если в заголовок локального файла необходимо добавить блок расширенной информации zip64. это должен быть '1', если несжатый размер >= 0xffffffff.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`zipOpenNewFileInZip2`](../archive.lm2#L11430):**
@@ -1792,6 +1872,15 @@ extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename ,
 ```lm2
 archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION).
+
+Для zip64 устанавливается значение 1, если в заголовок локального файла необходимо добавить блок расширенной информации zip64. это должен быть '1', если несжатый размер >= 0xffffffff.
+
+</details>
 
 **Реализация C:** [zip.c:1542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1542)
 
@@ -1844,6 +1933,8 @@ archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi in
 <a id="method-capi_0a60ca66d565f827"></a>
 ## `zipOpenNewFileInZip3`
 
+То же, что и zipOpenNewFileInZip, за исключением того, что если raw=1, мы записываем необработанный файл.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1870,8 +1961,6 @@ archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi in
 ```c
 extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting )
 ```
-
-То же, что и zipOpenNewFileInZip, за исключением того, что если raw=1, мы записываем необработанный файл.
 
 **Нативный результат:** `int`.
 
@@ -1937,6 +2026,8 @@ archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi in
 <a id="method-capi_1a19b90f198dc304"></a>
 ## `zipOpenNewFileInZip4`
 
+То же, что zipOpenNewFileInZip2, за исключением windowBits,memLevel,,strategy: см. стратегию parameter в deflateInit2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1966,8 +2057,6 @@ archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi in
 extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase )
 ```
 
-То же, что zipOpenNewFileInZip2, за исключением windowBits,memLevel,,strategy: см. стратегию parameter в deflateInit2.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`zipOpenNewFileInZip4`](../archive.lm2#L11364):**
@@ -1985,6 +2074,8 @@ archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input
 
 <a id="method-capi_3ef6beb11dd92c2a"></a>
 ## `zipOpenNewFileInZip4_64`
+
+Примечание. При записи RAW расширенную информацию ZIP64 в extrafield_local и extrafield_global необходимо удалить перед вызовом этой function, это можно сделать с помощью zipRemoveExtraInfoBlock.
 
 ### Аргументы
 
@@ -2016,10 +2107,6 @@ archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input
 extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase , int zip64 )
 ```
 
-Примечание. При записи RAW расширенную информацию ZIP64 в extrafield_local и extrafield_global необходимо удалить перед вызовом этой function, это можно сделать с помощью zipRemoveExtraInfoBlock.
-
-Здесь это не делается, потому что тогда нам нужно перераспределить новый buffer, поскольку parameter являются 'const', и я хочу свести к минимуму ненужные выделения.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`zipOpenNewFileInZip4_64`](../archive.lm2#L11507):**
@@ -2027,6 +2114,13 @@ extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filenam
 ```lm2
 archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Здесь это не делается, потому что тогда нам нужно перераспределить новый buffer, поскольку parameter являются 'const', и я хочу свести к минимуму ненужные выделения.
+
+</details>
 
 **Реализация C:** [zip.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1275)
 
@@ -2078,6 +2172,8 @@ archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi inpu
 <a id="method-capi_23b4d34b529f338e"></a>
 ## `zipRemoveExtraInfoBlock`
 
+Закройте zip-файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2091,8 +2187,6 @@ archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi inpu
 ```c
 extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , short sHeader )
 ```
-
-Закройте zip-файл
 
 **Нативный результат:** `int`.
 
@@ -2112,6 +2206,8 @@ archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 <a id="method-capi_47af86519d9a5e47"></a>
 ## `zipWriteInFileInZip`
 
+То же, что zipOpenNewFileInZip4, за исключением versionMadeBy: значение для версии, созданной по field flag: значение для field flag (будет добавлена информация об уровне сжатия)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2125,8 +2221,6 @@ archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 ```c
 extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsigned len )
 ```
-
-То же, что zipOpenNewFileInZip4, за исключением versionMadeBy: значение для версии, созданной по field flag: значение для field flag (будет добавлена информация об уровне сжатия)
 
 **Нативный результат:** `int`.
 

@@ -135,6 +135,15 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
   ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  (deprecated by tensor_hwc2chw version)
+  change format from CHW to HWC
+  the shape of the data, input data, output data
+
+  </details>
+
   **C implementation:** [nnom_tensor.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-210)
 
   Source: [nnom_tensor.c:207](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L207) · [nnom_tensor.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L46)
@@ -168,6 +177,14 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
   ```lm2
   ml\kann\kann_copy_mt(input_a input_mbs input_i)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In the multi-threading mode, node values are stored in kann_t::mt but not in
+  each node. This function copies values back to a specified node.
+
+  </details>
 
   **C implementation:** [kann.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-409)
 
@@ -204,6 +221,17 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
   **Result:** network on success, or NULL otherwise
 
   **Call form `kann_new`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A network must have at least one scalar cost node (i.e. whose n_d==0). It
+  may optionally contain other cost nodes or output nodes not leading to the
+  primary cost node.
+
+  ...     other nodes (of type kad_node_t*) without predecessors
+
+  </details>
 
   **C implementation:** [kann.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-59)
 
@@ -351,6 +379,14 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
   ml\nnom\tensor_chw2hwc_q7(input_des input_src)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  only support 3d tensor
+  change format from CHW to HWC
+
+  </details>
+
   **C implementation:** [nnom_tensor.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-183)
 
   Source: [nnom_tensor.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L181) · [nnom_tensor.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L42)
@@ -402,6 +438,14 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
   ```lm2
   ml\nnom\tensor_hwc2chw_q7(input_des input_src)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  change format from CHW to HWC
+  the shape of the data, input data, output data
+
+  </details>
 
   **C implementation:** [nnom_tensor.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-162)
 
@@ -793,6 +837,15 @@ For input `a` equal to 3.25, the result is 3.25. The `@` in the type of `ann` sp
   ```lm2
   ml\kann\kann_save_fp(input_fp input_ann)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ********************
+  ** @@IO: model I/O ***
+  *********************
+
+  </details>
 
   **C implementation:** [kann.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-479)
 
@@ -2103,6 +2156,13 @@ An activation transforms a neuron or layer output. During training, its derivati
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  return the decimal bit if the activation will change the q format of the layer.
+
+  </details>
+
   **C implementation:** [nnom_activation.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-364)
 
   Source: [nnom_activation.c:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_activation.c#L363) · [nnom_activation.h:89](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L89)
@@ -2218,6 +2278,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   ml\nnom\act_tensor_run(input_act input_tensor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  a direct api to run activate a tensor
+
+  </details>
 
   **C implementation:** [nnom_activation.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-383)
 
@@ -2524,6 +2591,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  alpha in q7 format with dec_bit=7
+
+  </details>
 
   **C implementation:** [nnom_local.c:1505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1505)
 
@@ -2872,6 +2946,15 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Conv2D
+  multiplier of (output/input channel),
+  shape of kernal, shape of strides, weight struct, bias struct
+
+  </details>
+
   **C implementation:** [nnom_conv2d.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-108)
 
   Source: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L105) · [nnom_layers.h:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L105)
@@ -3071,6 +3154,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  a machine friendly api, with suffix _s for structured configuration.
+
+  </details>
 
   **C implementation:** [nnom_conv2d.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-29)
 
@@ -3749,6 +3839,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  keras's implementation.
+  source: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L85
+
+  </details>
+
   **C implementation:** [nnom_conv2d.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-183)
 
   Source: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L181) · [nnom_conv2d.h:71](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L71)
@@ -3766,6 +3864,15 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  utils, keras method
+  https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L114
+  https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b56c315/tensorflow/python/layers/utils.py#L156
+
+  </details>
 
   **C implementation:** [nnom_conv2d_trans.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-52)
 
@@ -4177,6 +4284,15 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnom\lstm_cell_s(input_config)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LSTM RNN
+  unit = output shape
+  type of activation
+
+  </details>
+
   **C implementation:** [nnom_lstm_cell.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-30)
 
   Source: [nnom_lstm_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lstm_cell.c#L27) · [nnom_lstm_cell.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L53)
@@ -4242,6 +4358,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnom\rnn_s(input_cell input_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RNN
+
+  </details>
 
   **C implementation:** [nnom_rnn.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-27)
 
@@ -4310,6 +4433,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnom\Input(input_input_shape input_p_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  input/output
+
+  </details>
+
   **C implementation:** [nnom_input.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=en#line-73)
 
   Source: [nnom_layers.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L70) · [nnom_input.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L50)
@@ -4343,6 +4473,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnom\baselayer_s(input_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this layer copys the input to the output
+
+  </details>
 
   **C implementation:** [nnom_baselayer.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-24)
 
@@ -4391,6 +4528,15 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnom\default_build(input_layer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is call while output shape is not defined.
+  this will set the output shape same as input shape, and it set only the primary IO
+  this cannot be used as first layer, of course...
+
+  </details>
 
   **C implementation:** [nnom_baselayer.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-64)
 
@@ -4612,6 +4758,15 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnom\model_compile(input_m input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  a compiler can be use for both sequencial / functional model.
+  the output layer is optional only when the model is single output model
+  in this case, if output = NULL, the compile can find it by its own.
+
+  </details>
+
   **C implementation:** [nnom.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-923)
 
   Source: [nnom.c:920](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L920) · [nnom.h:395](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L395)
@@ -4646,6 +4801,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnom\model_run(input_m)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  run all layers.
+
+  </details>
+
   **C implementation:** [nnom.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1070)
 
   Source: [nnom.c:1069](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L1069) · [nnom.h:397](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L397)
@@ -4663,6 +4825,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnom\model_set_callback(input_m input_layer_callback)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  callback, called after each layer has finished the calculation.
+
+  </details>
 
   **C implementation:** [nnom.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1076)
 
@@ -4698,6 +4867,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnom\new_model(input_m)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  when model=NULL, it create a new sequential model
+
+  </details>
+
   **C implementation:** [nnom.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-271)
 
   Source: [nnom.c:270](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L270) · [nnom.h:390](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L390)
@@ -4715,6 +4891,19 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnom\nnom_predict(input_m input_label input_prob)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  stand alone prediction API
+  this api test one set of data, return the prediction
+  return the predicted label
+  return NN_ARGUMENT_ERROR if parameter error
+
+  stand alone prediction API
+  this api test one set of data, return the prediction
+
+  </details>
 
   **C implementation:** [nnom_utils.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-258)
 
@@ -4852,6 +5041,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnom\prediction_top_k(input_pre)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  top-k
+
+  </details>
+
   **C implementation:** [nnom_utils.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-209)
 
   Source: [nnom_utils.c:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L208) · [nnom_utils.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L69)
@@ -4897,6 +5093,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnom\Lambda(input_run input_build input_free input_parameters)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  TODO: extended to multiple IO layer
+
+  </details>
 
   **C implementation:** [nnom_lambda.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=en#line-35)
 
@@ -5174,6 +5377,14 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnom\sequencial_compile(input_m)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a simplified API for compile models with sequencial model only
+  this does not require specified Input / Output layers
+
+  </details>
+
   **C implementation:** [nnom.c:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-999)
 
   Source: [nnom.c:997](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L997) · [nnom.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L393)
@@ -5191,6 +5402,21 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnom\simple_cell_run(input_cell)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  h = K.dot(inputs, self.kernel)
+  h = K.bias_add(h, self.bias)
+
+  h2 = K.dot(prev_output, self.recurrent_kernel)
+  output = h + H2
+  output = self.activation(output)
+
+  new_state = [output] if nest.is_sequence(states) else output
+  return output, new_state
+
+  </details>
 
   **C implementation:** [nnom_simple_cell.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-115)
 
@@ -5621,6 +5847,15 @@ A forward pass evaluates the model, a loss function compares it with the target,
   ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  *************************************************************
+  ** @@XY: simpler API for network with a single input/output ***
+  **************************************************************
+
+  </details>
+
   **C implementation:** [kann.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-854)
 
   Source: [kann.c:850](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.c#L850) · [kann.h:232](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L232)
@@ -5894,6 +6129,13 @@ The prediction is 0.5 and the resulting loss is zero.
   ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  IMPORTANT: kad_node_t::tmp MUST BE set to zero before calling this function
+
+  </details>
+
   **C implementation:** [kautodiff.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-432)
 
   Source: [kautodiff.c:431](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L431) · [kautodiff.h:89](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L89)
@@ -5962,6 +6204,15 @@ The prediction is 0.5 and the resulting loss is zero.
   ml\kann\kad_delete(input_n input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  *********************************
+  Miscellaneous on compiled graphs *
+  **********************************
+
+  </details>
+
   **C implementation:** [kautodiff.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-500)
 
   Source: [kautodiff.c:496](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L496) · [kautodiff.h:101](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L101)
@@ -6011,6 +6262,13 @@ The prediction is 0.5 and the resulting loss is zero.
   ```lm2
   ml\kann\kad_dropout(input_x input_r)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ******* Sampling related *********
+
+  </details>
 
   **C implementation:** [kautodiff.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-275)
 
@@ -6633,6 +6891,15 @@ The prediction is 0.5 and the resulting loss is zero.
   ml\kann\kad_trap_fe()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ***********************
+  ** Debugging routines ***
+  ************************
+
+  </details>
+
   **C implementation:** [kautodiff.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-2362)
 
   Source: [kautodiff.c:2358](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L2358) · [kautodiff.h:221](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L221)
@@ -6772,6 +7039,13 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   ```lm2
   ml\kann\kad_slice(input_x input_axis input_start input_end)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ******* Miscellaneous *********
+
+  </details>
 
   **C implementation:** [kautodiff.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-293)
 
@@ -7052,6 +7326,13 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   ml\nnom\UpSample(input_kernel)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  up sampling layer
+
+  </details>
+
   **C implementation:** [nnom_upsample.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-31)
 
   Source: [nnom_upsample.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_upsample.c#L30) · [nnom_layers.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L85)
@@ -7087,6 +7368,15 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   ```lm2
   ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ************************
+  ** @@MIN: minimization ***
+  *************************
+
+  </details>
 
   **C implementation — source variants:** [kann.c:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-802) · [kann.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-826)
 
@@ -7194,6 +7484,15 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  KANN splits a mini-batch to $n_threads mini-mini-batches and puts each of
+  them on one thread. So far, only kann_cost() takes the advantage of
+  multi-threading.
+
+  </details>
+
   **C implementation — source variants:** [kann.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-319) · [kann.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-466)
 
   Source: [kann.h:99](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L99) · [kann.h:110](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L110)
@@ -7277,6 +7576,13 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   ```lm2
   ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  right shift q15 to q7
+
+  </details>
 
   **C implementation:** [nnom_local.c:1680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1680)
 
@@ -7431,6 +7737,17 @@ Multiplying the dimensions gives 6, the number of values needed in a flat buffer
   ```lm2
   ml\nnom\simple_cell_s(input_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SimpleCell
+
+  Simple RNN
+  unit = output shape
+  type of activation
+
+  </details>
 
   **C implementation:** [nnom_simple_cell.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-30)
 

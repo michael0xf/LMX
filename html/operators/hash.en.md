@@ -48,6 +48,15 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dst_state and `src_state` must not be `NULL` and must not overlap.
+
+  pre:
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3242)
 
   Source: [xxhash.h:680](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L680) · [xxhash.h:688](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L688)
@@ -81,6 +90,15 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Must be freed with XXH32_freeState().
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3230)
 
   Source: [xxhash.h:656](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L656) · [xxhash.h:666](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L666)
@@ -100,6 +118,15 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   ```lm2
   hash\xxhash_modern\XXH32_freeState(input_statePtr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: `statePtr` must be allocated with XXH32_createState().
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:3235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3235)
 
@@ -140,6 +167,18 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note: This function resets and seeds a state. Call it before `XXH32_update`().
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3248)
 
   Source: [xxhash.h:690](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L690) · [xxhash.h:706](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L706)
@@ -160,6 +199,23 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   ```lm2
   hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  pre:
+  The memory between `input` and `input` + `length` must be valid,
+  readable, contiguous memory. However, if `length` is `0`, `input` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  note: Call this to incrementally consume blocks of data.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:3259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3259)
 
@@ -193,6 +249,21 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  - This function resets `statePtr` and generate a secret with default parameters.
+  - Call it before `XXH3_128bits_update`().
+  - Digest will be equivalent to `XXH3_128bits()`.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7343)
 
   Source: [xxhash.h:1462](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1462) · [xxhash.h:1480](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1480)
@@ -221,6 +292,16 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7350)
 
   Source: [xxhash.h:1502](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1502) · [xxhash.h:1524](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1524)
@@ -241,6 +322,21 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: XXH3_64bits_withSecretandSeed(). Contract is identical.
+
+  Note: there was a bug in an earlier version of this function (<= v0.8.2)
+  that would make it generate an incorrect hash value
+  when `seed` == 0 and `length` < XXH3_MIDSIZE_MAX
+  and `secret` is different from XXH3_generateSecret_fromSeed().
+  As stated in the contract, the correct hash result must be
+  the same as XXH3_128bits_withSeed() when `length` <= XXH3_MIDSIZE_MAX.
+  Results generated by this older version are wrong, hence not comparable.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:7364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7364)
 
@@ -263,6 +359,21 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  - This function resets `statePtr` and generate a secret from `seed`.
+  - Call it before `XXH3_128bits_update`().
+  - Digest will be equivalent to `XXH3_128bits_withSeed()`.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7357)
 
   Source: [xxhash.h:1482](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1482) · [xxhash.h:1501](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1501)
@@ -283,6 +394,21 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this to incrementally consume blocks of data.
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  The memory between `input` and `input` + `length` must be valid,
+  readable, contiguous memory. However, if `length` is `0`, `input` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:7371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7371)
 
@@ -320,6 +446,21 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Calling `run` yields a `XXH_errorcode` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  - This function resets `statePtr` and generate a secret with default parameters.
+  - Call this function before `XXH3_64bits_update`().
+  - Digest will be equivalent to `XXH3_64bits()`.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:6637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6637)
 
   Source: [xxhash.h:1250](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1250) · [xxhash.h:1269](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1269)
@@ -340,6 +481,25 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  `secret` is referenced, it _must outlive_ the hash streaming session.
+
+  Similar to one-shot API, `secretSize` must be >= `XXH3_SECRET_SIZE_MIN`,
+  and the quality of produced hash values depends on secret's entropy
+  (secret's content should look like a bunch of random bytes).
+  When in doubt about the randomness of a candidate `secret`,
+  consider employing `XXH3_generateSecret()` instead (see below).
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:6646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6646)
 
@@ -362,6 +522,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: XXH3_64bits_withSecretandSeed(). Contract is identical.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:6669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6669)
 
   Source: [xxhash.h:2001](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2001) · [xxhash.h:2015](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L2015)
@@ -382,6 +549,21 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  - This function resets `statePtr` and generate a secret from `seed`.
+  - Call this function before `XXH3_64bits_update`().
+  - Digest will be equivalent to `XXH3_64bits_withSeed()`.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:6657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6657)
 
@@ -404,6 +586,23 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  pre:
+  The memory between `input` and `input` + `length` must be valid,
+  readable, contiguous memory. However, if `length` is `0`, `input` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  note: Call this to incrementally consume blocks of data.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:6833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6833)
 
   Source: [xxhash.h:1319](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1319) · [xxhash.h:1340](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1340)
@@ -421,6 +620,15 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dst_state and `src_state` must not be `NULL` and must not overlap.
+
+  pre:
+
+  </details>
 
   **Implementation in header:** [xxhash.h:6603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6603)
 
@@ -519,6 +727,15 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dst_state and `src_state` must not be `NULL` and must not overlap.
+
+  pre:
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3739)
 
   Source: [xxhash.h:946](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L946) · [xxhash.h:954](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L954)
@@ -552,6 +769,15 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Must be freed with XXH64_freeState().
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3727)
 
   Source: [xxhash.h:921](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L921) · [xxhash.h:931](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L931)
@@ -572,6 +798,17 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  There may be up to 31 bytes remaining to consume from the input.
+  This final stage will digest them to ensure that all input bytes are present
+  in the final mix.
+
+  see: XXH32_finalize().
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3638)
 
   Source: [xxhash.h:3622](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3622) · [xxhash.h:3638](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L3638)
@@ -591,6 +828,15 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   ```lm2
   hash\xxhash_modern\XXH64_freeState(input_statePtr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: `statePtr` must be allocated with XXH64_createState().
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:3732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3732)
 
@@ -631,6 +877,18 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note: This function resets and seeds a state. Call it before `XXH64_update`().
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3745)
 
   Source: [xxhash.h:956](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L956) · [xxhash.h:972](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L972)
@@ -651,6 +909,23 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   ```lm2
   hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  pre:
+  The memory between `input` and `input` + `length` must be valid,
+  readable, contiguous memory. However, if `length` is `0`, `input` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  note: Call this to incrementally consume blocks of data.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:3755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3755)
 
@@ -912,6 +1187,22 @@ Supporting operations compute a check value or convert an existing result to the
   hash\sdl\crc16(input_crc input_data input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  https://en.wikipedia.org/wiki/Cyclic_redundancy_check
+
+  This function can be called multiple times, to stream data to be
+  checksummed in blocks. Each call must provide the previous CRC-16 return
+  value to be updated with the next block. The first call to this function
+  for a set of blocks should pass in a zero CRC value.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_crc16.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_crc16.c&lang=en#line-44)
 
   Source: [SDL_stdinc.h:2419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2419) · [SDL_stdinc.h:2438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2438)
@@ -932,6 +1223,22 @@ Supporting operations compute a check value or convert an existing result to the
   hash\sdl\crc32(input_crc input_data input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  https://en.wikipedia.org/wiki/Cyclic_redundancy_check
+
+  This function can be called multiple times, to stream data to be
+  checksummed in blocks. Each call must provide the previous CRC-32 return
+  value to be updated with the next block. The first call to this function
+  for a set of blocks should pass in a zero CRC value.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_crc32.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_crc32.c&lang=en#line-42)
 
   Source: [SDL_stdinc.h:2440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2440) · [SDL_stdinc.h:2459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2459)
@@ -951,6 +1258,27 @@ Supporting operations compute a check value or convert an existing result to the
   ```lm2
   hash\sdl\murmur3_32(input_data input_len input_seed)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  https://en.wikipedia.org/wiki/MurmurHash
+
+  A seed may be specified, which changes the final results consistently, but
+  this does not work like SDL_crc16 and SDL_crc32: you can't feed a previous
+  result from this function back into itself as the next seed value to
+  calculate a hash in chunks; it won't produce the same hash as it would if
+  the same data was provided in a single call.
+
+  If you aren't sure what to provide for a seed, zero is fine. Murmur3 is not
+  cryptographically secure, so it shouldn't be used for hashing top-secret
+  data.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_murmur3.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_murmur3.c&lang=en#line-35)
 
@@ -1056,6 +1384,14 @@ Supporting operations compute a check value or convert an existing result to the
 
   Calling `run` yields a `XXH_CONSTF_unsigned` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is mostly useful when xxHash is compiled as a shared library,
+  since the returned value comes from the library, as opposed to header file.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-2907)
 
   Source: [xxhash.h:555](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L555) · [xxhash.h:563](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L563)
@@ -1073,6 +1409,20 @@ Supporting operations compute a check value or convert an existing result to the
   ```lm2
   hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On AArch64, unaligned access is always safe, but on ARMv7-a, it is only
+  *conditionally* safe (`vld1` has an alignment bit like `movdq[ua]` in x86).
+
+  GCC for AArch64 sees `vld1q_u8` as an intrinsic instead of a load, so it
+  prohibits load-store optimizations. Therefore, a direct dereference is used.
+
+  Otherwise, `vld1q_u8` is used with `vreinterpretq_u8_u64` to do a safe
+  unaligned load.
+
+  </details>
 
   **Implementation in header — source variants:** [xxhash.h:4148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-4148) · [xxhash.h:4153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-4153)
 
@@ -1109,6 +1459,15 @@ Supporting operations compute a check value or convert an existing result to the
   ```lm2
   hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a workaround for AArch64 GCC < 11 which implemented arm_neon.h with
+  inline assembly and were therefore incapable of merging the `vget_{low, high}_u32`
+  with `vmlal_u32`.
+
+  </details>
 
   **Implementation in header — source variants:** [xxhash.h:4169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-4169) · [xxhash.h:4184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-4184)
 
@@ -1235,6 +1594,19 @@ Supporting operations compute a check value or convert an existing result to the
   ```lm2
   hash\apr_util\sha1_base64(input_clear input_len input_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: SHA1 support is useful for migration purposes, but is less
+  secure than Apache's password format, since Apache's (MD5)
+  password format uses a random eight character salt to generate
+  one of many possible hashes for the same password.  Netscape
+  uses plain SHA1 without a salt, so the same password
+  will always generate the same hash, making it easier
+  to break since the search space is smaller.
+
+  </details>
 
   **C implementation:** [apr_sha1.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=en#line-348)
 
@@ -1373,6 +1745,13 @@ Supporting operations compute a check value or convert an existing result to the
   ```lm2
   hash\gb\adler32(input_data input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Hashing and Checksum Functions
+
+  </details>
 
   **Implementation in header:** [gb.h:7052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7052)
 
@@ -1587,6 +1966,18 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH128(input_data input_len input_seed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre:
+  The memory between `data` and `data` + `len` must be valid,
+  readable, contiguous memory. However, if `len` is `0`, `data` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  see: `single_shot_example` "Single Shot Example" for an example.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7328)
 
   Source: [xxhash.h:1815](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1815) · [xxhash.h:1831](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1831)
@@ -1614,6 +2005,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_128bits(input_data input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: XXH3_128bits_withSeed(), XXH3_128bits_withSecret(): other seeding variants
+  see: `single_shot_example` "Single Shot Example" for an example.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7292)
 
   Source: [xxhash.h:1380](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1380) · [xxhash.h:1398](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1398)
@@ -1634,6 +2033,18 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  Calling XXH3_128bits_digest() will not affect `statePtr`, so you can update,
+  digest, and update again.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7377)
 
   Source: [xxhash.h:1549](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1549) · [xxhash.h:1564](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1564)
@@ -1648,18 +2059,15 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   **Result:** The calculated 128-bit variant of XXH3 value.
 
-  It's possible to provide any blob of bytes as a "secret" to generate the hash.
-  This makes it more difficult for an external actor to prepare an intentional collision.
-  The main condition is that `secretSize` *must* be large enough (>= `XXH3_SECRET_SIZE_MIN`).
-  However, the quality of the secret impacts the dispersion of the hash algorithm.
-  Therefore, the secret _must_ look like a bunch of random bytes.
-  Avoid "trivial" or structured data such as repeated sequences or a text document.
+  It's possible to provide any blob of bytes as a "secret" to generate the hash. This makes it more difficult for an external actor to prepare an intentional collision. The main condition is that `secretSize` *must* be large enough (>= `XXH3_SECRET_SIZE_MIN`).
+
+  However, the quality of the secret impacts the dispersion of the hash algorithm. Therefore, the secret _must_ look like a bunch of random bytes. Avoid "trivial" or structured data such as repeated sequences or a text document.
+
   Whenever in doubt about the "randomness" of the blob of bytes,
-  consider employing `XXH3_generateSecret`() instead (see below).
-  It will generate a proper high entropy secret derived from the blob of bytes.
-  Another advantage of using XXH3_generateSecret() is that
+  consider employing `XXH3_generateSecret`() instead (see below). It will generate a proper high entropy secret derived from the blob of bytes. Another advantage of using XXH3_generateSecret() is that
   it guarantees that all bits within the initial blob of bytes
   will impact every bit of the output.
+
   This is not necessarily the case when using the blob of bytes directly
   because, when hashing _small_ inputs, only a portion of the secret is employed.
 
@@ -1668,6 +2076,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: `single_shot_example` "Single Shot Example" for an example.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:7301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7301)
 
@@ -1690,6 +2105,13 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: XXH3_64bits_withSecretandSeed(): contract is the same.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7319)
 
   Source: [xxhash.h:1981](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1981) · [xxhash.h:1996](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1996)
@@ -1709,6 +2131,22 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note:
+  seed == 0 produces the same results as `XXH3_64bits`().
+
+  This variant generates a custom secret on the fly based on default secret
+  altered using the `seed` value.
+
+  While this operation is decently fast, note that it's not completely free.
+
+  see: XXH3_128bits(), XXH3_128bits_withSecret(): other seeding variants
+  see: `single_shot_example` "Single Shot Example" for an example.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:7310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7310)
 
@@ -1730,6 +2168,25 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_64bits(input_input input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre:
+  The memory between `input` and `input` + `length` must be valid,
+  readable, contiguous memory. However, if `length` is `0`, `input` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  note:
+  This is equivalent to `XXH3_64bits_withSeed`() with a seed of `0`, however
+  it may have slightly better performance due to constant propagation of the
+  defaults.
+
+  see:
+  XXH3_64bits_withSeed(), XXH3_64bits_withSecret(): other seeding variants
+  see: `single_shot_example` "Single Shot Example" for an example.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:6469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6469)
 
   Source: [xxhash.h:1127](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1127) · [xxhash.h:1149](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1149)
@@ -1750,6 +2207,20 @@ Choose the output size and seed or secret variant, then use the matching interfa
   hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  Calling XXH3_64bits_digest() will not affect `statePtr`, so you can update,
+  digest, and update again.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:6877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6877)
 
   Source: [xxhash.h:1342](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1342) · [xxhash.h:1358](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1358)
@@ -1769,6 +2240,30 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre:
+  The memory between `data` and `data` + `len` must be valid,
+  readable, contiguous memory. However, if `length` is `0`, `data` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  It's possible to provide any blob of bytes as a "secret" to generate the hash. This makes it more difficult for an external actor to prepare an intentional collision. The main condition is that `secretSize` *must* be large enough (>= `XXH3_SECRET_SIZE_MIN`).
+
+  However, the quality of the secret impacts the dispersion of the hash algorithm. Therefore, the secret _must_ look like a bunch of random bytes. Avoid "trivial" or structured data such as repeated sequences or a text document.
+
+  Whenever in doubt about the "randomness" of the blob of bytes,
+  consider employing `XXH3_generateSecret`() instead (see below). It will generate a proper high entropy secret derived from the blob of bytes. Another advantage of using XXH3_generateSecret() is that
+  it guarantees that all bits within the initial blob of bytes
+  will impact every bit of the output.
+
+  This is not necessarily the case when using the blob of bytes directly
+  because, when hashing _small_ inputs, only a portion of the secret is employed.
+
+  see: `single_shot_example` "Single Shot Example" for an example.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:6476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6476)
 
@@ -1807,6 +2302,26 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre:
+  The memory between `input` and `input` + `length` must be valid,
+  readable, contiguous memory. However, if `length` is `0`, `input` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  note:
+  seed == 0 produces the same results as `XXH3_64bits`().
+
+  This variant generates a custom secret on the fly based on default secret
+  altered using the `seed` value.
+
+  While this operation is decently fast, note that it's not completely free.
+
+  see: `single_shot_example` "Single Shot Example" for an example.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:6483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6483)
 
@@ -1913,6 +2428,28 @@ Choose the output size and seed or secret variant, then use the matching interfa
 
   Calling `run` yields a `XXH_errorcode` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  XXH3_128bits_reset_withSecret() and `XXH3_64bits_reset_withSecret`()
+  are part of this list. They all accept a `secret` parameter
+  which must be large enough for implementation reasons (>= `XXH3_SECRET_SIZE_MIN`)
+  _and_ feature very high entropy (consist of random-looking bytes).
+  These conditions can be a high bar to meet, so `XXH3_generateSecret`() can
+  be employed to ensure proper quality.
+
+  customSeed can be anything. It can have any size, even small ones,
+  and its content can be anything, even "poor entropy" sources such as a bunch
+  of zeroes. The resulting `secret` will nonetheless provide all required qualities.
+
+  pre:
+  - `secretSize` must be >= `XXH3_SECRET_SIZE_MIN`
+  - When `customSeedSize` > 0, supplying NULL as customSeed is undefined behavior.
+
+  Example code:
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7459)
 
   Source: [xxhash.h:1837](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1837) · [xxhash.h:1895](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1895)
@@ -1978,6 +2515,14 @@ Choose the output size and seed or secret variant, then use the matching interfa
   ```lm2
   hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is extracted to its own function because the NEON path uses a combination
+  of NEON and scalar.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:6050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6050)
 
@@ -2173,6 +2718,30 @@ This family contains algorithm steps for different input lengths and instruction
   hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The NEON code path is actually partially scalar when running on AArch64. This
+  is to optimize the pipelining and can have up to 15% speedup depending on the
+  CPU, and it also mitigates some GCC codegen issues.
+
+  see: XXH3_NEON_LANES for configuring this and details about this optimization.
+
+  NEON's 32-bit to 64-bit long multiply takes a half vector of 32-bit
+  integers instead of the other platforms which mask full 64-bit vectors,
+  so the setup is more complicated than just shifting right.
+
+  Additionally, there is an optimization for 4 lanes at once noted below.
+
+  Since, as stated, the most optimal amount of lanes for Cortexes is 6,
+  there needs to be *three* versions of the accumulate operation used
+  for the remaining 2 lanes.
+
+  WASM's SIMD128 uses SIMDe's arm_neon.h polyfill because the intrinsics overlap
+  nearly perfectly.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:5391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-5391)
 
   Source: [xxhash.h:5366](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5366) · [xxhash.h:5391](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L5391)
@@ -2291,6 +2860,13 @@ This family contains algorithm steps for different input lengths and instruction
   hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlike XXH3_hashLong_internal_loop(), this can process data that overlaps a block.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:6697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6697)
 
   Source: [xxhash.h:6679](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6679) · [xxhash.h:6697](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6697)
@@ -2342,6 +2918,14 @@ This family contains algorithm steps for different input lengths and instruction
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When the secret size is unknown, or on GCC 12 where the mix of NO_INLINE and FORCE_INLINE
+  breaks -Og, this is XXH_NO_INLINE.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:7225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7225)
 
@@ -2464,6 +3048,17 @@ This family contains algorithm steps for different input lengths and instruction
   ```lm2
   hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This operation is decently fast but nonetheless costs a little bit of time.
+  Try to avoid it whenever possible (typically when seed==0).
+
+  It's important for performance that XXH3_hashLong is not inlined. Not sure
+  why (uop cache maybe?), but the difference is large and easily measurable.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:6408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6408)
 
@@ -2599,6 +3194,23 @@ This family contains algorithm steps for different input lengths and instruction
   hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For example, extra steps are taken to mitigate the seed-dependent collisions
+  in 17-240 byte inputs (See XXH3_mix16B and XXH128_mix32B). Note that these
+  steps only mitigate, they do not eliminate the issue: see the DISCLAIMER
+  above XXH3_mix16B() for the cases that get through.
+
+  This strength naturally comes at the cost of some speed, especially on short
+  lengths. Note that longer hashes are about as fast as the 64-bit version
+  due to it using only a slight modification of the 64-bit loop.
+
+  XXH128 is also more oriented towards 64-bit machines. It is still extremely
+  fast for a _128-bit_ hash on 32-bit (it usually clears XXH64).
+
+  </details>
+
   **Implementation in header:** [xxhash.h:6914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6914)
 
   Source: [xxhash.h:6894](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6894) · [xxhash.h:6914](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L6914)
@@ -2616,6 +3228,23 @@ This family contains algorithm steps for different input lengths and instruction
   ```lm2
   hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  There is also only a limited amount of mixing we can do before significantly
+  impacting performance.
+
+  Therefore, we use different sections of the secret and always mix two secret
+  samples with an XOR. This should have no effect on performance on the
+  seedless or withSeed variants because everything _should_ be constant folded
+  by modern compilers.
+
+  The XOR mixing hides individual parts of the secret and increases entropy.
+
+  This adds an extra layer of strength for custom secrets.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:4686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-4686)
 
@@ -2699,6 +3328,58 @@ This family contains algorithm steps for different input lengths and instruction
   hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1) XXH3_mul128_fold64() does not separate complemented multiplicands.
+  Modulo 2^128, and with s = a + b + 1 :
+  (~a) * (~b) == a*b + s - (s + 1) * 2^64
+  so the low half of the product gains `s` while the high half loses `s`.
+  Since carry chains are short, both halves happen to flip the same bits
+  fairly often, leaving their xor (the "fold") unchanged with probability
+  ~2^-27, instead of the ideal 2^-64. Complementing a single multiplicand
+  behaves the same way.
+
+  Consequence for XXH3_64bits(): for any length in [32, 240], two messages
+  differing only by the complement of their first 8 (or first 16) bytes
+  collide with probability ~2^-27 over a uniformly random secret. The
+  _withSeed variant is also affected, but its collision probability depends
+  on the chosen pair because the 64-bit seed produces a structured secret.
+  A fixed pair has been measured to collide with probability ~2^-21 over
+  random seeds. This is an observed result, not a known upper bound.
+
+  Consequence for XXH128(): XXH128_mix32B() mixes each 16-byte chunk a
+  second time as a raw 64-bit sum, which normally breaks the pattern above.
+  But that sum is *also* invariant under complementation when
+  w0 + w1 == 2^64 - 1, and under that additional constraint both output
+  halves collide simultaneously, again with probability ~2^-27 over a
+  uniformly random secret. The seeded variant is also affected, and its
+  exact probability can similarly depend on the chosen pair.
+  So the 128-bit variant is _not_ immune, contrarily to what was previously
+  believed, and its effective margin here (2^-27 vs. an ideal 2^-128) is
+  even thinner than the 64-bit one.
+
+  Detailed analysis and measurements in
+  https://github.com/Cyan4973/xxHash/issues/1127 .
+
+  2) *seed-dependent* multicollisions, due to multiplication by zero: when one
+  of the two multiplicands below is zero, the whole 16-byte chunk stops
+  contributing to the hash, so all chunks sharing this property collide.
+  For random inputs, this is a 1 in 2^63 chance of 8 consecutive bytes
+  cancelling out, in a function invoked at most 16 times per hash, hence
+  essentially unreachable by accident. But it is trivially reachable by an
+  attacker who knows the secret (i.e. the unseeded variants). For
+  comparison, classic UMAC takes a 1 in 2^31 chance of 4 consecutive bytes
+  cancelling out the secret an arbitrary number of times (addressed for
+  long inputs in XXH3_accumulate_512).
+
+  None of the above can be fixed without changing XXH3_mix16B(), which would
+  change every hash value in the [17, 240] range, and XXH3 output values are
+  now frozen. Therefore, if adversarial collision resistance matters for your
+  use case, use a cryptographic hash or a MAC instead.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:4806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-4806)
 
   Source: [xxhash.h:4751](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4751) · [xxhash.h:4806](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4806)
@@ -2740,6 +3421,28 @@ This family contains algorithm steps for different input lengths and instruction
   XXH3_scrambleAcc: Scrambles the accumulators to improve mixing.
 
   **Call form `XXH3_scrambleAcc_avx512`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Multiplication isn't perfect, as explained by Google in HighwayHash:
+
+  // Multiplication mixes/scrambles bytes 0-7 of the 64-bit result to
+  // varying degrees. In descending order of goodness, bytes
+  // 3 4 2 5 1 6 0 7 have quality 228 224 164 160 100 96 36 32.
+  // As expected, the upper and lower bytes are much worse.
+
+  Source: https://github.com/google/highwayhash/blob/0aaf66b/highwayhash/hh_avx2.h#L291
+
+  Since our algorithm uses a pseudorandom secret to add some variance into the
+  mix, we don't need to (or want to) mix as often or as much as HighwayHash does.
+
+  This isn't as tight as XXH3_accumulate, but still written in SIMD to avoid
+  extraction.
+
+  Both XXH3_64bits and XXH3_128bits use this subroutine.
+
+  </details>
 
   **Implementation in header:** [xxhash.h:5089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-5089)
 
@@ -2867,6 +3570,21 @@ This family contains algorithm steps for different input lengths and instruction
 
   Calling `run` yields a `xxh_u64` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implemented as a macro.
+
+  Wraps `__emulu` on MSVC x86 because it tends to call `__allmul` when it doesn't
+  need to (but it shouldn't need to anyways, it is about 7 instructions to do
+  a 64x64 multiply...). Since we know that this will _always_ emit `MULL`, we
+  use that instead of the normal method.
+
+  If you are compiling for platforms like Thumb-1 and don't have a better option,
+  you may also want to write your own long multiply routine here.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:4450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-4450)
 
   Source: [xxhash.h:4433](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4433) · [xxhash.h:4450](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L4450)
@@ -2884,6 +3602,21 @@ This family contains algorithm steps for different input lengths and instruction
   ```lm2
   hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  While this might not seem like much, as AArch64 is a 64-bit architecture, only
+  big Cortex designs have a full 64-bit multiplier.
+
+  On the little cores, the smaller 32-bit multiplier is used, and full 64-bit
+  multiplies expand to 2-3 multiplies in microcode. This has a major penalty
+  of up to 4 latency cycles and 2 stall cycles in the multiply pipeline.
+
+  Thankfully, AArch64 still provides the 32-bit long multiply-add (UMADDL) which does
+  not have this penalty and does the mask automatically.
+
+  </details>
 
   **Implementation in header — source variants:** [xxhash.h:6027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6027) · [xxhash.h:6036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-6036)
 
@@ -2934,6 +3667,13 @@ This family contains algorithm steps for different input lengths and instruction
   ```lm2
   hash\xxhash_modern\XXH_readLE32(input_memPtr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is ideal for older compilers which don't inline memcpy.
+
+  </details>
 
   **Implementation in header — source variants:** [xxhash.h:2862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-2862) · [xxhash.h:2881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-2881)
 
@@ -3080,6 +3820,18 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   hash\xxhash_modern\XXH32(input_input input_length input_seed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre:
+  The memory between `input` and `input` + `length` must be valid,
+  readable, contiguous memory. However, if `length` is `0`, `input` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  see: `single_shot_example` "Single Shot Example" for an example.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3207)
 
   Source: [xxhash.h:628](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L628) · [xxhash.h:644](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L644)
@@ -3134,6 +3886,20 @@ This is the 32-bit xxHash variant with one-shot and streaming interfaces.
   ```
 
   Calling `run` yields a `XXH_PUREF_XXH32_hash_t` value that another method of the same input type can receive.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  Calling XXH32_digest() will not affect `statePtr`, so you can update,
+  digest, and update again.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:3305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3305)
 
@@ -3219,6 +3985,18 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   hash\xxhash_modern\XXH64(input_input input_length input_seed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre:
+  The memory between `input` and `input` + `length` must be valid,
+  readable, contiguous memory. However, if `length` is `0`, `input` may be
+  `NULL`. In C++, this also must be *TriviallyCopyable*.
+
+  see: `single_shot_example` "Single Shot Example" for an example.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3705)
 
   Source: [xxhash.h:893](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L893) · [xxhash.h:909](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L909)
@@ -3273,6 +4051,20 @@ This is the 64-bit xxHash variant; the seed and byte sequence determine the resu
   ```
 
   Calling `run` yields a `XXH_PUREF_XXH64_hash_t` value that another method of the same input type can receive.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  statePtr must not be `NULL`.
+
+  pre:
+  note:
+  Calling XXH64_digest() will not affect `statePtr`, so you can update,
+  digest, and update again.
+
+  see: `streaming_example` "Streaming Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:3800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3800)
 
@@ -3340,6 +4132,16 @@ An existing hash is converted to a stable byte representation or compared with a
   hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dst must not be `NULL`.
+
+  pre:
+  see: `canonical_representation_example` "Canonical Representation Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7422)
 
   Source: [xxhash.h:1601](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1601) · [xxhash.h:1611](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1611)
@@ -3362,6 +4164,13 @@ An existing hash is converted to a stable byte representation or compared with a
   hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This comparator is compatible with stdlib's `qsort()`/`bsearch()`.
+
+  </details>
+
   **Implementation in header:** [xxhash.h:7408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7408)
 
   Source: [xxhash.h:1582](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1582) · [xxhash.h:1594](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L1594)
@@ -3381,6 +4190,16 @@ An existing hash is converted to a stable byte representation or compared with a
   ```lm2
   hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  src must not be `NULL`.
+
+  pre:
+  see: `canonical_representation_example` "Canonical Representation Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:7435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-7435)
 
@@ -3421,6 +4240,16 @@ An existing hash is converted to a stable byte representation or compared with a
   hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dst must not be `NULL`.
+
+  pre:
+  see: `canonical_representation_example` "Canonical Representation Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3324)
 
   Source: [xxhash.h:759](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L759) · [xxhash.h:770](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L770)
@@ -3456,6 +4285,16 @@ An existing hash is converted to a stable byte representation or compared with a
 
   Calling `run` yields a `XXH_PUREF_XXH32_hash_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  src must not be `NULL`.
+
+  pre:
+  see: `canonical_representation_example` "Canonical Representation Example"
+
+  </details>
+
   **Implementation in header:** [xxhash.h:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3331)
 
   Source: [xxhash.h:772](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L772) · [xxhash.h:784](https://github.com/Cyan4973/xxHash/blob/c87183a77d67f7d37e3d2d1b7eaac5e7c695e4f0/xxhash.h#L784)
@@ -3473,6 +4312,16 @@ An existing hash is converted to a stable byte representation or compared with a
   ```lm2
   hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dst must not be `NULL`.
+
+  pre:
+  see: `canonical_representation_example` "Canonical Representation Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:3819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3819)
 
@@ -3493,6 +4342,16 @@ An existing hash is converted to a stable byte representation or compared with a
   ```lm2
   hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  src must not be `NULL`.
+
+  pre:
+  see: `canonical_representation_example` "Canonical Representation Example"
+
+  </details>
 
   **Implementation in header:** [xxhash.h:3827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=en#line-3827)
 

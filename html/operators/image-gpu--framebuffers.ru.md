@@ -46,6 +46,21 @@ Framebuffer определяет, куда попадают цвет, глуби
   image\gpu\sdl\BeginGPURenderPass(input_command_buffer input_color_target_infos input_num_color_targets input_depth_stencil_target_info)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проход рендеринга состоит из набора подресурсов texture (или срезов глубины в случае трехмерной texture), которые будут визуализированы во время прохода рендеринга, а также соответствующих значений очистки и операций загрузки/сохранения. Все операции, связанные с графическими конвейерами, должны выполняться внутри прохода рендеринга. Окно просмотра по умолчанию и состояние ножниц устанавливаются автоматически при вызове этого метода. Вы не можете начать следующий этап рендеринга, а также начать этап вычислений или копирования, пока не завершите этап рендеринга.
+
+  Использование SDL_GPU_LOADOP_LOAD до того, как какое-либо содержимое будет записано в субресурс texture, приведет к неопределенному поведению. SDL_GPU_LOADOP_CLEAR установит для содержимого подресурса texture одно значение перед выполнением рендеринга. Можно выполнить пустой проход рендеринга с использованием SDL_GPU_STOREOP_STORE для очистки texture, но в целом лучше думать об очистке не как о независимой операции, а как о чем-то, что делается в начале прохода рендеринга.
+
+  Проход рендеринга
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_EndGPURenderPass
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1784)
 
   Источник: [SDL_gpu.c:1782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/gpu/SDL_gpu.c#L1782) · [SDL_gpu.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3251)
@@ -63,6 +78,15 @@ Framebuffer определяет, куда попадают цвет, глуби
   ```lm2
   image\gpu\sdl\EndGPURenderPass(input_render_pass)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Состояние всей связанной графики в command buffer прохода рендеринга не установлено. handle прохода рендеринга теперь недействителен.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2433)
 
@@ -83,6 +107,19 @@ Framebuffer определяет, куда попадают цвет, глуби
   ```lm2
   image\gpu\sdl\GetRenderTarget(input_renderer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  render target по умолчанию является окно, для которого был создан модуль рендеринга, и здесь указывается NULL.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderTarget
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2832)
 
@@ -117,6 +154,22 @@ Framebuffer определяет, куда попадают цвет, глуби
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  render target по умолчанию является окно, для которого был создан модуль рендеринга.
+  Чтобы остановить рендеринг в texture и снова рендерить в окне, вызовите эту function с NULL `texture`.
+
+  Viewport, клипрект, масштаб и логическое представление уникальны для каждой render target. function получения и установки для этих состояний применяются к текущей render target, установленной этой function, и эти состояния сохраняются для каждой цели при изменении текущей render target.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderTarget
+
+  </details>
 
   **Реализация C:** [SDL_render.c:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-2776)
 

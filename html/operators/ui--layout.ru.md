@@ -189,6 +189,15 @@
   ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22385)
 
   Источник: [nuklear.h:2490](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2490) · [nuklear.h:2503](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2503)
@@ -245,6 +254,15 @@
   ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_layout_row(struct nk_context*, enum nk_layout_format, float height, int cols, const float *ratio);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22477)
 
   Источник: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2578) · [nuklear.h:2591](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2591)
@@ -282,6 +300,15 @@
   ```lm2
   ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_layout_row_begin(struct nk_context *ctx, enum nk_layout_format fmt, float row_height, int cols);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22405)
 
@@ -321,6 +348,15 @@
   ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_layout_row_dynamic(struct nk_context *ctx, float height, int cols);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22395)
 
   Источник: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2505) · [nuklear.h:2519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2519)
@@ -358,6 +394,15 @@
   ```lm2
   ui\nuklear\nk_layout_row_end(input_arg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_layout_row_end(struct nk_context*);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22457)
 
@@ -397,6 +442,15 @@
   ui\nuklear\nk_layout_row_push(input_arg1 input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_layout_row_push(struct nk_context*, float value);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22431)
 
   Источник: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2553) · [nuklear.h:2564](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2564)
@@ -434,6 +488,15 @@
   ```lm2
   ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_layout_row_static(struct nk_context *ctx, float height, int item_width, int cols);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22400)
 
@@ -473,6 +536,14 @@
   ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22516)
 
   Источник: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2593) · [nuklear.h:2605](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2605)
@@ -510,6 +581,14 @@
   ```lm2
   ui\nuklear\nk_layout_row_template_end(input_arg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22603)
 
@@ -549,6 +628,14 @@
   ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22543)
 
   Источник: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2607) · [nuklear.h:2619](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2619)
@@ -586,6 +673,14 @@
   ```lm2
   ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22583)
 
@@ -625,6 +720,14 @@
   ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22563)
 
   Источник: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2621) · [nuklear.h:2633](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2633)
@@ -642,6 +745,17 @@
   ```lm2
   ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: переданная высота должна включать как предпочтительную высоту строки, так и отступы. Внутреннее дополнение не добавляется.
+
+  ```c
+  void nk_layout_set_min_row_height(struct nk_context*, float height);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22258)
 
@@ -680,6 +794,14 @@
   ```lm2
   ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22654)
 
@@ -721,6 +843,14 @@
   ui\nuklear\nk_layout_space_bounds(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22714)
 
   Источник: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2705) · [nuklear.h:2718](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2718)
@@ -758,6 +888,14 @@
   ```lm2
   ui\nuklear\nk_layout_space_end(input_arg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22679)
 
@@ -797,6 +935,14 @@
   ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22698)
 
   Источник: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690)
@@ -816,6 +962,14 @@
   ```lm2
   ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22768)
 
@@ -857,6 +1011,14 @@
   ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:22752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22752)
 
   Источник: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2720) · [nuklear.h:2734](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2734)
@@ -876,6 +1038,15 @@
   ```lm2
   ui\nuklear\nk_layout_widget_bounds(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  struct nk_rect nk_layout_widget_bounds(struct nk_context*);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:22733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22733)
 
@@ -910,6 +1081,14 @@
   ```lm2
   ui\nuklear\nk_spacer(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:23012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23012)
 
@@ -1057,6 +1236,20 @@
   ui\nuklear\nk_window_get_bounds(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+  ```c
+  struct nk_rect nk_window_get_bounds(const struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21092)
 
   Источник: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1618) · [nuklear.h:1635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1635)
@@ -1078,6 +1271,20 @@
   ```lm2
   ui\nuklear\nk_window_get_content_region_size(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+  ```c
+  struct nk_vec2 nk_window_get_content_region_size(struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21159)
 
@@ -1121,6 +1328,22 @@
   ui\nuklear\nk_window_get_panel(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+  предупреждение: не сохраняйте возвращенный pointer панели, он действителен только до тех пор, пока `nk_end`.
+
+  ```c
+  struct nk_panel* nk_window_get_panel(struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21177)
 
   Источник: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1712) · [nuklear.h:1731](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1731)
@@ -1142,6 +1365,20 @@
   ```lm2
   ui\nuklear\nk_window_get_position(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+  ```c
+  struct nk_vec2 nk_window_get_position(const struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21100)
 
@@ -1180,6 +1417,20 @@
 
   При вызове `run` получим значение типа `struct_nk_vec2`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+  ```c
+  struct nk_vec2 nk_window_get_size(const struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21108)
 
   Источник: [nuklear.h:1656](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1656) · [nuklear.h:1673](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1673)
@@ -1197,6 +1448,14 @@
   ```lm2
   ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21339)
 
@@ -1216,6 +1475,14 @@
   ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21350)
 
   Источник: [nuklear.h:2006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2006) · [nuklear.h:2020](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2020)
@@ -1233,6 +1500,14 @@
   ```lm2
   ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21359)
 
@@ -1312,6 +1587,14 @@
   ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  -------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:23545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23545)
 
   Источник: [nuklear.h:2985](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2985) · [nuklear.h:2999](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2999)
@@ -1332,6 +1615,14 @@
   ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:23490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23490)
 
   Источник: [nuklear.h:2953](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2953) · [nuklear.h:2970](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2970)
@@ -1349,6 +1640,14 @@
   ```lm2
   ui\nuklear\nk_group_scrolled_end(input_arg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:23428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23428)
 
@@ -1370,6 +1669,14 @@
   ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:23379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23379)
 
   Источник: [nuklear.h:2933](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2933) · [nuklear.h:2951](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2951)
@@ -1387,6 +1694,14 @@
   ```lm2
   ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  -------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:23585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23585)
 
@@ -1418,6 +1733,17 @@
   ```
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно это значение прокрутки. Таким образом, оно не обязательно исходит от мыши, а также может исходить от шариков, дорожек, линейных направляющих или других программ.
+
+  ```c
+  void nk_input_scroll(struct nk_context *ctx, struct nk_vec2 val);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:18379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18379)
 
@@ -1469,6 +1795,20 @@
   ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+  ```c
+  void nk_window_get_scroll(struct nk_context *ctx, nk_uint *offset_x, nk_uint *offset_y);
+  ```
+
+  Parameter | Описание
+  -------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21185)
 
   Источник: [nuklear.h:1835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1835) · [nuklear.h:1851](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1851)
@@ -1486,6 +1826,20 @@
   ```lm2
   ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+  ```c
+  void nk_window_set_scroll(struct nk_context *ctx, nk_uint offset_x, nk_uint offset_y);
+  ```
+
+  Parameter | Описание
+  -------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21368)
 

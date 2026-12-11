@@ -521,6 +521,8 @@ Source: [modulator.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff7
 <a id="method-capi_45da342ff200580f"></a>
 ## `modulator_emit`
 
+modulator_emit assumes that samples is large enough to store symbol_len * samples_per_symbol samples returns number of samples written to *samples
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -535,8 +537,6 @@ Source: [modulator.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff7
 ```c
 size_t modulator_emit ( modulator * m , const float complex * symbols , size_t symbol_len , sample_t * samples )
 ```
-
-modulator_emit assumes that samples is large enough to store symbol_len * samples_per_symbol samples returns number of samples written to *samples
 
 **Native result:** `size_t`.
 
@@ -737,6 +737,8 @@ Source: [common.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_bdecd1db82e8fb92"></a>
 ## `quiet_decoder_checksum_fails`
 
+Return number of failed frames
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -748,8 +750,6 @@ Source: [common.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 unsigned int quiet_decoder_checksum_fails ( const quiet_decoder * d )
 ```
-
-Return number of failed frames
 
 **Result:** Total number of frames received with failed checksums
 
@@ -769,6 +769,8 @@ Source: [quiet.h:1074](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_fe5577b0148ecc62"></a>
 ## `quiet_decoder_close`
 
+Close decoder
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -778,8 +780,6 @@ Source: [quiet.h:1074](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 void quiet_decoder_close ( quiet_decoder * d )
 ```
-
-Close decoder
 
 **Native result:** `void`.
 
@@ -799,6 +799,8 @@ Source: [quiet.h:1060](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_c6f5cf553f50c19e"></a>
 ## `quiet_decoder_consume`
 
+Feed received sound samples to decoder
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -812,8 +814,6 @@ Source: [quiet.h:1060](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 ssize_t quiet_decoder_consume ( quiet_decoder * d , const quiet_sample_t * samplebuf , size_t sample_len )
 ```
-
-Feed received sound samples to decoder
 
 **Result:** number of samples consumed, or 0 if the decoder is closed
 
@@ -833,6 +833,8 @@ Source: [quiet.h:1008](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_db2a165a7edcd4a0"></a>
 ## `quiet_decoder_consume_stats`
 
+Fetch stats from last call to quiet_decoder_consume
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -845,8 +847,6 @@ Source: [quiet.h:1008](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 const quiet_decoder_frame_stats * quiet_decoder_consume_stats ( quiet_decoder * d , size_t * num_frames )
 ```
-
-Fetch stats from last call to quiet_decoder_consume
 
 **Result:** quiet_decoder_frame_stats which is an array of structs containing
 stats info, num_frames long
@@ -867,6 +867,8 @@ Source: [quiet.h:1085](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_ba4d7f20467a9a84"></a>
 ## `quiet_decoder_create`
 
+Create decoder
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -879,8 +881,6 @@ Source: [quiet.h:1085](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 quiet_decoder * quiet_decoder_create ( const quiet_decoder_options * opt , float sample_rate )
 ```
-
-Create decoder
 
 **Result:** pointer to new decoder object, or NULL if creation failed.
 
@@ -900,6 +900,8 @@ Source: [quiet.h:924](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_f1c752e91ae89f36"></a>
 ## `quiet_decoder_destroy`
 
+Destroy decoder
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -909,8 +911,6 @@ Source: [quiet.h:924](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 void quiet_decoder_destroy ( quiet_decoder * d )
 ```
-
-Destroy decoder
 
 **Native result:** `void`.
 
@@ -930,6 +930,8 @@ Source: [quiet.h:1137](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_c980e43f2e54ca8b"></a>
 ## `quiet_decoder_disable_stats`
 
+Disable stats collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -939,8 +941,6 @@ Source: [quiet.h:1137](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 void quiet_decoder_disable_stats ( quiet_decoder * d )
 ```
-
-Disable stats collection
 
 **Native result:** `void`.
 
@@ -960,6 +960,8 @@ Source: [quiet.h:1124](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_6fab40cb7b8d23ca"></a>
 ## `quiet_decoder_enable_stats`
 
+Enable stats collection
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -969,8 +971,6 @@ Source: [quiet.h:1124](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 void quiet_decoder_enable_stats ( quiet_decoder * d )
 ```
-
-Enable stats collection
 
 **Native result:** `void`.
 
@@ -990,6 +990,8 @@ Source: [quiet.h:1110](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_cc7c34e4bb9b11a3"></a>
 ## `quiet_decoder_flush`
 
+Flush existing state through decoder
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -999,8 +1001,6 @@ Source: [quiet.h:1110](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 void quiet_decoder_flush ( quiet_decoder * d )
 ```
-
-Flush existing state through decoder
 
 **Native result:** `void`.
 
@@ -1020,6 +1020,8 @@ Source: [quiet.h:1047](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_e38f27c7853fe360"></a>
 ## `quiet_decoder_frame_in_progress`
 
+Check if a frame is likely being received
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1031,8 +1033,6 @@ Source: [quiet.h:1047](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 bool quiet_decoder_frame_in_progress ( quiet_decoder * d )
 ```
-
-Check if a frame is likely being received
 
 **Result:** true if a frame is likely being received
 
@@ -1066,6 +1066,8 @@ Source: [quiet.h:1027](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_116906d8215329f8"></a>
 ## `quiet_decoder_profile_file`
 
+Get decoder profile from file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1078,8 +1080,6 @@ Source: [quiet.h:1027](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 quiet_decoder_options * quiet_decoder_profile_file ( FILE * f , const char * profilename )
 ```
-
-Get decoder profile from file
 
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
@@ -1100,6 +1100,8 @@ Source: [quiet.h:557](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_fce922f326d371fb"></a>
 ## `quiet_decoder_profile_filename`
 
+Get decoder profile from filename
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1112,8 +1114,6 @@ Source: [quiet.h:557](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 quiet_decoder_options * quiet_decoder_profile_filename ( const char * fname , const char * profilename )
 ```
-
-Get decoder profile from filename
 
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
@@ -1134,6 +1134,8 @@ Source: [quiet.h:581](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_cb9d5f4e8999fd09"></a>
 ## `quiet_decoder_profile_str`
 
+Get decoder profile from string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1146,8 +1148,6 @@ Source: [quiet.h:581](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 quiet_decoder_options * quiet_decoder_profile_str ( const char * input , const char * profilename )
 ```
-
-Get decoder profile from string
 
 **Result:** a pointer to an initialized quiet_decoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
@@ -1168,6 +1168,8 @@ Source: [quiet.h:597](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_25304eb5bd013e0e"></a>
 ## `quiet_decoder_recv`
 
+Try to receive a single frame
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1181,8 +1183,6 @@ Source: [quiet.h:597](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 ssize_t quiet_decoder_recv ( quiet_decoder * d , uint8_t * data , size_t len )
 ```
-
-Try to receive a single frame
 
 **Result:** number of bytes written to buffer, 0 at EOF, or -1 if no frames
 available
@@ -1233,6 +1233,8 @@ Source: [quiet.h:1108](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_a069770c8eb9942b"></a>
 ## `quiet_decoder_set_blocking`
 
+Set blocking mode of quiet_decoder_recv
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1244,8 +1246,6 @@ Source: [quiet.h:1108](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 void quiet_decoder_set_blocking ( quiet_decoder * d , time_t sec , long nano )
 ```
-
-Set blocking mode of quiet_decoder_recv
 
 **Native result:** `void`.
 
@@ -1265,6 +1265,8 @@ Source: [quiet.h:976](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_cc0dd1c4e0d9d505"></a>
 ## `quiet_decoder_set_nonblocking`
 
+Set nonblocking mode of quiet_decoder_recv
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1274,8 +1276,6 @@ Source: [quiet.h:976](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 void quiet_decoder_set_nonblocking ( quiet_decoder * d )
 ```
-
-Set nonblocking mode of quiet_decoder_recv
 
 **Native result:** `void`.
 
@@ -1353,6 +1353,8 @@ Source: [quiet.h:1135](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_bf1513a5b19bd7f6"></a>
 ## `quiet_encoder_clamp_frame_len`
 
+Clamp frame length to largest possible for sample length
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1365,8 +1367,6 @@ Source: [quiet.h:1135](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 size_t quiet_encoder_clamp_frame_len ( quiet_encoder * e , size_t sample_len )
 ```
-
-Clamp frame length to largest possible for sample length
 
 **Result:** the new frame length
 
@@ -1386,6 +1386,8 @@ Source: [quiet.h:822](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_04c6aa9866c0aebf"></a>
 ## `quiet_encoder_close`
 
+Close encoder
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1395,8 +1397,6 @@ Source: [quiet.h:822](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 void quiet_encoder_close ( quiet_encoder * e )
 ```
-
-Close encoder
 
 **Native result:** `void`.
 
@@ -1416,6 +1416,8 @@ Source: [quiet.h:895](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_0cf4aaedea334428"></a>
 ## `quiet_encoder_create`
 
+Create encoder
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1428,8 +1430,6 @@ Source: [quiet.h:895](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 quiet_encoder * quiet_encoder_create ( const quiet_encoder_options * opt , float sample_rate )
 ```
-
-Create encoder
 
 **Result:** pointer to a new encoder object, or NULL if creation failed
 
@@ -1449,6 +1449,8 @@ Source: [quiet.h:708](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_fd0caecb7e4273ca"></a>
 ## `quiet_encoder_destroy`
 
+Destroy encoder
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1458,8 +1460,6 @@ Source: [quiet.h:708](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 void quiet_encoder_destroy ( quiet_encoder * e )
 ```
-
-Destroy encoder
 
 **Native result:** `void`.
 
@@ -1479,6 +1479,8 @@ Source: [quiet.h:907](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_9cccdb2085f8c4f3"></a>
 ## `quiet_encoder_emit`
 
+Emit samples foo bar baz qux quuux
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1492,8 +1494,6 @@ Source: [quiet.h:907](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 ssize_t quiet_encoder_emit ( quiet_encoder * e , quiet_sample_t * samplebuf , size_t samplebuf_len )
 ```
-
-Emit samples foo bar baz qux quuux
 
 **Result:** the number of samples written to samplebuf, which shall never
 exceed samplebuf_len. If the returned number of samples written is less
@@ -1523,6 +1523,8 @@ Source: [quiet.h:853](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_c3ffab0581b752ae"></a>
 ## `quiet_encoder_get_frame_len`
 
+Retrieve encoder frame length
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1534,8 +1536,6 @@ Source: [quiet.h:853](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 size_t quiet_encoder_get_frame_len ( const quiet_encoder * e )
 ```
-
-Retrieve encoder frame length
 
 **Result:** encoder's maximum frame length, e.g. the largest length that can
 be passed to quiet_encoder_send
@@ -1556,6 +1556,8 @@ Source: [quiet.h:844](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_96c829dc57bc8c24"></a>
 ## `quiet_encoder_profile_file`
 
+Get encoder profile from file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1568,8 +1570,6 @@ Source: [quiet.h:844](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 quiet_encoder_options * quiet_encoder_profile_file ( FILE * f , const char * profilename )
 ```
-
-Get encoder profile from file
 
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
@@ -1590,6 +1590,8 @@ Source: [quiet.h:611](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_7b5d017764978fc6"></a>
 ## `quiet_encoder_profile_filename`
 
+Get encoder profile from filename
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1602,8 +1604,6 @@ Source: [quiet.h:611](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 quiet_encoder_options * quiet_encoder_profile_filename ( const char * fname , const char * profilename )
 ```
-
-Get encoder profile from filename
 
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
@@ -1636,6 +1636,8 @@ Source: [quiet.h:625](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_024e421095b591bb"></a>
 ## `quiet_encoder_profile_str`
 
+Get encoder profile from string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1648,8 +1650,6 @@ Source: [quiet.h:625](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 quiet_encoder_options * quiet_encoder_profile_str ( const char * input , const char * profilename )
 ```
-
-Get encoder profile from string
 
 **Result:** a pointer to an initialized quiet_encoder_options or NULL if
 decoding failed. must be freed by caller (with free()).
@@ -1701,6 +1701,8 @@ Source: [encoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 <a id="method-capi_f89c64e4ade5c11f"></a>
 ## `quiet_encoder_send`
 
+Send a single frame
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1714,8 +1716,6 @@ Source: [encoder.h:57](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777
 ```c
 ssize_t quiet_encoder_send ( quiet_encoder * e , const void * buf , size_t len )
 ```
-
-Send a single frame
 
 **Result:** the number of bytes copied from the buffer, 0 if the queue
 is closed, or -1 if sending failed
@@ -1736,6 +1736,8 @@ Source: [quiet.h:722](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_d0957d499448584d"></a>
 ## `quiet_encoder_set_blocking`
 
+Set blocking mode of quiet_encoder_send
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1747,8 +1749,6 @@ Source: [quiet.h:722](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 void quiet_encoder_set_blocking ( quiet_encoder * e , time_t sec , long nano )
 ```
-
-Set blocking mode of quiet_encoder_send
 
 **Native result:** `void`.
 
@@ -1768,6 +1768,8 @@ Source: [quiet.h:756](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_92bd1a36c7925ba7"></a>
 ## `quiet_encoder_set_emit_blocking`
 
+Set blocking mode of quiet_encoder_emit
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1779,8 +1781,6 @@ Source: [quiet.h:756](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 void quiet_encoder_set_emit_blocking ( quiet_encoder * e , time_t sec , long nano )
 ```
-
-Set blocking mode of quiet_encoder_emit
 
 **Native result:** `void`.
 
@@ -1794,6 +1794,8 @@ Source: [quiet.h:788](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_f012e4e3e11e5ee1"></a>
 ## `quiet_encoder_set_emit_nonblocking`
 
+Set nonblocking mode of quiet_encoder_emit
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1803,8 +1805,6 @@ Source: [quiet.h:788](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 void quiet_encoder_set_emit_nonblocking ( quiet_encoder * e )
 ```
-
-Set nonblocking mode of quiet_encoder_emit
 
 **Native result:** `void`.
 
@@ -1818,6 +1818,8 @@ Source: [quiet.h:811](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_8810d6f56293753f"></a>
 ## `quiet_encoder_set_nonblocking`
 
+Set nonblocking mode of quiet_encoder_send
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1827,8 +1829,6 @@ Source: [quiet.h:811](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 void quiet_encoder_set_nonblocking ( quiet_encoder * e )
 ```
-
-Set nonblocking mode of quiet_encoder_send
 
 **Native result:** `void`.
 
@@ -1848,6 +1848,8 @@ Source: [quiet.h:776](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_f56657d99d0acccc"></a>
 ## `quiet_get_last_error`
 
+Get last error set by libquiet
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -1858,15 +1860,18 @@ The C declaration does not specify an argument prototype.
 quiet_error quiet_get_last_error ( )
 ```
 
-Get last error set by libquiet
+**Native result:** `quiet_error`.
+
+**Call form `quiet_get_last_error`:** C99 f() does not establish the argument contract
+
+<details>
+<summary>Details from the library documentation</summary>
 
 quiet_get_last_error retrieves the last error set. If
 libquiet was compiled with pthread, then this error will be specific
 to the thread where this is called.
 
-**Native result:** `quiet_error`.
-
-**Call form `quiet_get_last_error`:** C99 f() does not establish the argument contract
+</details>
 
 **C implementation:** [error.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Ferror.c&lang=en#line-47)
 
@@ -1877,6 +1882,8 @@ Source: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bf
 
 <a id="method-capi_46a44a880fe38e18"></a>
 ## `quiet_profile_keys_file`
+
+Get list of profile keys from file
 
 ### Arguments
 
@@ -1890,8 +1897,6 @@ Source: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bf
 ```c
 char * * quiet_profile_keys_file ( FILE * f , size_t * numkeys )
 ```
-
-Get list of profile keys from file
 
 **Result:** an array of strings with key names or NULL if JSON parsing failed.
 must be freed by caller (with free()). the length of this array will be
@@ -1913,6 +1918,8 @@ Source: [quiet.h:655](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_8a4f9dcad6189c63"></a>
 ## `quiet_profile_keys_filename`
 
+Get list of profile keys from filename
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1925,8 +1932,6 @@ Source: [quiet.h:655](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 char * * quiet_profile_keys_filename ( const char * fname , size_t * numkeys )
 ```
-
-Get list of profile keys from filename
 
 **Result:** an array of strings with key names or NULL if JSON parsing failed.
 must be freed by caller (with free()). the length of this array will be
@@ -1960,6 +1965,8 @@ Source: [quiet.h:670](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 <a id="method-capi_69f4f83cb92fc607"></a>
 ## `quiet_profile_keys_str`
 
+Get list of profile keys from string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1972,8 +1979,6 @@ Source: [quiet.h:670](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777b
 ```c
 char * * quiet_profile_keys_str ( const char * input , size_t * numkeys )
 ```
-
-Get list of profile keys from string
 
 **Result:** an array of strings with key names or NULL if JSON parsing failed.
 must be freed by caller (with free()). the length of this array will be
@@ -2036,6 +2041,8 @@ Source: [error.h:7](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 <a id="method-capi_6a1831984dcd9879"></a>
 ## `ring_advance_reader`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2046,8 +2053,6 @@ Source: [error.h:7](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 ```c
 void ring_advance_reader ( ring * r , size_t len )
 ```
-
-must be called with lock held
 
 **Native result:** `void`.
 
@@ -2131,6 +2136,8 @@ Source: [ring.h:16](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 <a id="method-capi_82672a658ef653fe"></a>
 ## `ring_close`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2140,8 +2147,6 @@ Source: [ring.h:16](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 ```c
 void ring_close ( ring * r )
 ```
-
-must be called with lock held
 
 **Native result:** `void`.
 
@@ -2191,6 +2196,8 @@ Source: [ring.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 <a id="method-capi_7b4316fe0baabaf9"></a>
 ## `ring_destroy`
 
+pointers equal -- can write all, read none write == read - 1 -- can read all, write none
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2200,8 +2207,6 @@ Source: [ring.h:14](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 ```c
 void ring_destroy ( ring * r )
 ```
-
-pointers equal -- can write all, read none write == read - 1 -- can read all, write none
 
 **Native result:** `void`.
 
@@ -2221,6 +2226,8 @@ Source: [ring.c:19](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 <a id="method-capi_3cd48b2be2d8226b"></a>
 ## `ring_is_closed`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2232,8 +2239,6 @@ Source: [ring.c:19](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 ```c
 bool ring_is_closed ( ring * r )
 ```
-
-must be called with lock held
 
 **Native result:** `bool`.
 
@@ -2253,6 +2258,8 @@ Source: [ring_blocking.c:358](https://github.com/quiet/quiet/blob/b64a058ed40a49
 <a id="method-capi_5ad96b39223401c1"></a>
 ## `ring_read`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2266,8 +2273,6 @@ Source: [ring_blocking.c:358](https://github.com/quiet/quiet/blob/b64a058ed40a49
 ```c
 ssize_t ring_read ( ring * r , void * dst , size_t len )
 ```
-
-must be called with lock held
 
 **Native result:** `ssize_t`.
 
@@ -2287,6 +2292,8 @@ Source: [ring_blocking.c:292](https://github.com/quiet/quiet/blob/b64a058ed40a49
 <a id="method-capi_8ba6a8b3130faf4f"></a>
 ## `ring_reader_lock`
 
+there's only one mutex here, but this api allows us to mimic atomic ring
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2296,8 +2303,6 @@ Source: [ring_blocking.c:292](https://github.com/quiet/quiet/blob/b64a058ed40a49
 ```c
 void ring_reader_lock ( ring * r )
 ```
-
-there's only one mutex here, but this api allows us to mimic atomic ring
 
 **Native result:** `void`.
 
@@ -2345,6 +2350,8 @@ Source: [ring.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 <a id="method-capi_c834c70651edaae6"></a>
 ## `ring_set_reader_blocking`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2356,8 +2363,6 @@ Source: [ring.h:38](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 ```c
 void ring_set_reader_blocking ( ring * r , time_t sec , long nano )
 ```
-
-must be called with lock held
 
 **Native result:** `void`.
 
@@ -2377,6 +2382,8 @@ Source: [ring_blocking.c:106](https://github.com/quiet/quiet/blob/b64a058ed40a49
 <a id="method-capi_aed6be02968ea959"></a>
 ## `ring_set_reader_nonblocking`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2386,8 +2393,6 @@ Source: [ring_blocking.c:106](https://github.com/quiet/quiet/blob/b64a058ed40a49
 ```c
 void ring_set_reader_nonblocking ( ring * r )
 ```
-
-must be called with lock held
 
 **Native result:** `void`.
 
@@ -2407,6 +2412,8 @@ Source: [ring_blocking.c:111](https://github.com/quiet/quiet/blob/b64a058ed40a49
 <a id="method-capi_bbfd7803707643d4"></a>
 ## `ring_set_writer_blocking`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2418,8 +2425,6 @@ Source: [ring_blocking.c:111](https://github.com/quiet/quiet/blob/b64a058ed40a49
 ```c
 void ring_set_writer_blocking ( ring * r , time_t sec , long nano )
 ```
-
-must be called with lock held
 
 **Native result:** `void`.
 
@@ -2439,6 +2444,8 @@ Source: [ring_blocking.c:116](https://github.com/quiet/quiet/blob/b64a058ed40a49
 <a id="method-capi_9723e856999ee46c"></a>
 ## `ring_set_writer_nonblocking`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2448,8 +2455,6 @@ Source: [ring_blocking.c:116](https://github.com/quiet/quiet/blob/b64a058ed40a49
 ```c
 void ring_set_writer_nonblocking ( ring * r )
 ```
-
-must be called with lock held
 
 **Native result:** `void`.
 
@@ -2469,6 +2474,8 @@ Source: [ring_blocking.c:121](https://github.com/quiet/quiet/blob/b64a058ed40a49
 <a id="method-capi_ce916305adad7817"></a>
 ## `ring_write`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2482,8 +2489,6 @@ Source: [ring_blocking.c:121](https://github.com/quiet/quiet/blob/b64a058ed40a49
 ```c
 ssize_t ring_write ( ring * r , const void * buf , size_t len )
 ```
-
-must be called with lock held
 
 **Native result:** `ssize_t`.
 
@@ -2565,6 +2570,8 @@ Source: [ring.h:26](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 <a id="method-capi_3389c9d9dc929d62"></a>
 ## `ring_write_partial_init`
 
+must be called with lock held
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2577,8 +2584,6 @@ Source: [ring.h:26](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb
 ```c
 ssize_t ring_write_partial_init ( ring * r , size_t len )
 ```
-
-must be called with lock held
 
 **Native result:** `ssize_t`.
 
@@ -2598,6 +2603,8 @@ Source: [ring_blocking.c:192](https://github.com/quiet/quiet/blob/b64a058ed40a49
 <a id="method-capi_ac1e1fa6bd4b09d2"></a>
 ## `ring_writer_lock`
 
+lock functions ring_atomic supports one reader and one writer simultaneously without any locking if there will be more than 1 simultaneous writers, then every writer must use ring_writer_lock/ring_writer_unlock if there will be more than 1 simultaneous readers, then every reader must use ring_reader_lock/ring_reader_unlock
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2607,8 +2614,6 @@ Source: [ring_blocking.c:192](https://github.com/quiet/quiet/blob/b64a058ed40a49
 ```c
 void ring_writer_lock ( ring * r )
 ```
-
-lock functions ring_atomic supports one reader and one writer simultaneously without any locking if there will be more than 1 simultaneous writers, then every writer must use ring_writer_lock/ring_writer_unlock if there will be more than 1 simultaneous readers, then every reader must use ring_reader_lock/ring_reader_unlock
 
 **Native result:** `void`.
 

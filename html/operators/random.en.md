@@ -82,6 +82,23 @@ HighestBitExample:
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Reusing the seed number will cause SDL_rand() to repeat the same stream of
+  'random' numbers.
+
+  threadsafety: This should be called on the same thread that calls
+  SDL_rand()
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_rand
+  sa: SDL_rand_bits
+  sa: SDL_randf
+
+  </details>
+
   **C implementation:** [SDL_random.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=en#line-28)
 
   Source: [SDL_stdinc.h:4284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4284) · [SDL_stdinc.h:4302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4302)
@@ -519,6 +536,37 @@ HighestBitExample:
   random\sdl\rand(input_n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The method used is faster and of better quality than `rand() % n`. Odds are
+  roughly 99.9% even for n = 1 million. Evenness is better for smaller n, and
+  much worse as n gets bigger.
+
+  Example: to simulate a d6 use `SDL_rand(6) + 1` The +1 converts 0..5 to
+  1..6
+
+  If you want to generate a pseudo-random number in the full range of Sint32,
+  you should use: (Sint32)SDL_rand_bits()
+
+  If you want reproducible output, be sure to initialize with SDL_srand()
+  first.
+
+  There are no guarantees as to the quality of the random sequence produced,
+  and this should not be used for security (cryptography, passwords) or where
+  money is on the line (loot-boxes, casinos). There are many random number
+  libraries available with different characteristics and you should pick one
+  of those to meet any serious needs.
+
+  threadsafety: All calls should be made from a single thread
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_srand
+  sa: SDL_randf
+
+  </details>
+
   **C implementation:** [SDL_random.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=en#line-37)
 
   Source: [SDL_stdinc.h:4304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4304) · [SDL_stdinc.h:4336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4336)
@@ -538,6 +586,27 @@ HighestBitExample:
   ```lm2
   random\sdl\rand_bits()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You likely want to use SDL_rand() to get a psuedo-random number instead.
+
+  There are no guarantees as to the quality of the random sequence produced,
+  and this should not be used for security (cryptography, passwords) or where
+  money is on the line (loot-boxes, casinos). There are many random number
+  libraries available with different characteristics and you should pick one
+  of those to meet any serious needs.
+
+  threadsafety: All calls should be made from a single thread
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_rand
+  sa: SDL_randf
+  sa: SDL_srand
+
+  </details>
 
   **C implementation:** [SDL_random.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=en#line-55)
 
@@ -559,6 +628,27 @@ HighestBitExample:
   random\sdl\rand_bits_r(input_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You likely want to use SDL_rand_r() to get a psuedo-random number instead.
+
+  There are no guarantees as to the quality of the random sequence produced,
+  and this should not be used for security (cryptography, passwords) or where
+  money is on the line (loot-boxes, casinos). There are many random number
+  libraries available with different characteristics and you should pick one
+  of those to meet any serious needs.
+
+  threadsafety: This function is thread-safe, as long as the state pointer
+  isn't shared between threads.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_rand_r
+  sa: SDL_randf_r
+
+  </details>
+
   **C implementation:** [SDL_random.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=en#line-64)
 
   Source: [SDL_stdinc.h:4446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4446) · [SDL_stdinc.h:4469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4469)
@@ -578,6 +668,36 @@ HighestBitExample:
   ```lm2
   random\sdl\rand_r(input_state input_n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The method used is faster and of better quality than `rand() % n`. Odds are
+  roughly 99.9% even for n = 1 million. Evenness is better for smaller n, and
+  much worse as n gets bigger.
+
+  Example: to simulate a d6 use `SDL_rand_r(state, 6) + 1` The +1 converts
+  0..5 to 1..6
+
+  If you want to generate a pseudo-random number in the full range of Sint32,
+  you should use: (Sint32)SDL_rand_bits_r(state)
+
+  There are no guarantees as to the quality of the random sequence produced,
+  and this should not be used for security (cryptography, passwords) or where
+  money is on the line (loot-boxes, casinos). There are many random number
+  libraries available with different characteristics and you should pick one
+  of those to meet any serious needs.
+
+  threadsafety: This function is thread-safe, as long as the state pointer
+  isn't shared between threads.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_rand
+  sa: SDL_rand_bits_r
+  sa: SDL_randf_r
+
+  </details>
 
   **C implementation:** [SDL_random.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=en#line-91)
 
@@ -2166,6 +2286,27 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you want reproducible output, be sure to initialize with SDL_srand()
+  first.
+
+  There are no guarantees as to the quality of the random sequence produced,
+  and this should not be used for security (cryptography, passwords) or where
+  money is on the line (loot-boxes, casinos). There are many random number
+  libraries available with different characteristics and you should pick one
+  of those to meet any serious needs.
+
+  threadsafety: All calls should be made from a single thread
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_srand
+  sa: SDL_rand
+
+  </details>
+
   **C implementation:** [SDL_random.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=en#line-46)
 
   Source: [SDL_stdinc.h:4338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4338) · [SDL_stdinc.h:4359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4359)
@@ -2185,6 +2326,29 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   ```lm2
   random\sdl\randf_r(input_state)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you want reproducible output, be sure to initialize with SDL_srand()
+  first.
+
+  There are no guarantees as to the quality of the random sequence produced,
+  and this should not be used for security (cryptography, passwords) or where
+  money is on the line (loot-boxes, casinos). There are many random number
+  libraries available with different characteristics and you should pick one
+  of those to meet any serious needs.
+
+  threadsafety: This function is thread-safe, as long as the state pointer
+  isn't shared between threads.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_rand_bits_r
+  sa: SDL_rand_r
+  sa: SDL_randf
+
+  </details>
 
   **C implementation:** [SDL_random.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=en#line-110)
 
@@ -3762,6 +3926,19 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The method used here is based on Brown, "Random Number Generation
+  with Arbitrary Stride,", Transactions of the American Nuclear
+  Society (Nov. 1994).  The algorithm is very similar to fast
+  exponentiation.
+
+  Even though delta is an unsigned integer, we can pass a
+  signed integer to go backwards, it just goes "the long way round".
+
+  </details>
+
   **C implementation:** [pcg-advance-16.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-16.c&lang=en#line-44)
 
   Source: [pcg-advance-16.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/src/pcg-advance-16.c#L33) · [pcg_variants.h:392](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L392)
@@ -3779,6 +3956,19 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   ```lm2
   random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The method used here is based on Brown, "Random Number Generation
+  with Arbitrary Stride,", Transactions of the American Nuclear
+  Society (Nov. 1994).  The algorithm is very similar to fast
+  exponentiation.
+
+  Even though delta is an unsigned integer, we can pass a
+  signed integer to go backwards, it just goes "the long way round".
+
+  </details>
 
   **C implementation:** [pcg-advance-32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-32.c&lang=en#line-44)
 
@@ -3798,6 +3988,19 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The method used here is based on Brown, "Random Number Generation
+  with Arbitrary Stride,", Transactions of the American Nuclear
+  Society (Nov. 1994).  The algorithm is very similar to fast
+  exponentiation.
+
+  Even though delta is an unsigned integer, we can pass a
+  signed integer to go backwards, it just goes "the long way round".
+
+  </details>
+
   **C implementation:** [pcg-advance-64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-64.c&lang=en#line-44)
 
   Source: [pcg-advance-64.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/src/pcg-advance-64.c#L33) · [pcg_variants.h:396](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L396)
@@ -3815,6 +4018,21 @@ A bounded generator accepts a bound or distribution parameters. Use that interfa
   ```lm2
   random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Multi-step advance functions (jump-ahead, jump-back)
+
+  The method used here is based on Brown, "Random Number Generation
+  with Arbitrary Stride,", Transactions of the American Nuclear
+  Society (Nov. 1994).  The algorithm is very similar to fast
+  exponentiation.
+
+  Even though delta is an unsigned integer, we can pass a
+  signed integer to go backwards, it just goes "the long way round".
+
+  </details>
 
   **C implementation:** [pcg-advance-8.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-8.c&lang=en#line-44)
 
@@ -4758,6 +4976,13 @@ Since 1024 is two to the tenth power, the highest set bit is in position 11. Zer
   random\mbedtls\mbedtls_entropy_gather(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Thread-safe wrapper for entropy_gather_internal()
+
+  </details>
+
   **C implementation:** [entropy.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=en#line-249)
 
   Source: [entropy.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/entropy.c#L246) · [entropy.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L165)
@@ -4816,6 +5041,18 @@ Since 1024 is two to the tenth power, the highest set bit is in position 11. Zer
   random\mbedtls\mbedtls_entropy_self_test(input_verbose)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This module self-test also calls the entropy self-test,
+  mbedtls_entropy_source_self_test();
+
+  The actual entropy quality is hard to test, but we can at least
+  test that the functions don't cause errors and write the correct
+  amount of data to buffers.
+
+  </details>
+
   **C implementation:** [entropy.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=en#line-603)
 
   Source: [entropy.c:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/entropy.c#L598) · [entropy.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L242)
@@ -4835,6 +5072,29 @@ Since 1024 is two to the tenth power, the highest set bit is in position 11. Zer
   ```lm2
   random\mbedtls\mbedtls_entropy_source_self_test(input_verbose)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Verifies the integrity of the hardware entropy source
+  provided by the function 'mbedtls_hardware_poll()'.
+
+  Note this is the only hardware entropy source that is known
+  at link time, and other entropy sources configured
+  dynamically at runtime by the function
+  mbedtls_entropy_add_source() will not be tested.
+
+  A test to ensure that the entropy sources are functioning correctly
+  and there is no obvious failure. The test performs the following checks:
+  - The entropy source is not providing only 0s (all bits unset) or 1s (all
+  bits set).
+  - The entropy source is not providing values in a pattern. Because the
+  hardware could be providing data in an arbitrary length, this check polls
+  the hardware entropy source twice and compares the result to ensure they
+  are not equal.
+  - The error code returned by the entropy source is not an error.
+
+  </details>
 
   **C implementation:** [entropy.c:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=en#line-550)
 

@@ -36,6 +36,8 @@ ErrorLine:
 <a id="method-capi_a7d97347b980a1f3"></a>
 ## `ini_parse`
 
+Разобрать файл в стиле INI. Может содержать [разделы], пары имя=значение (пробелы удалены) и комментарии, начинающиеся с ';' (точка с запятой). Раздел имеет вид "", если пара имя=значение анализируется перед любым заголовком раздела. Пары имя:значение также поддерживаются в качестве уступки configparser Python.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -50,14 +52,6 @@ ErrorLine:
 INI_API int ini_parse ( const char * filename , ini_handler handler , void * user )
 ```
 
-Разобрать файл в стиле INI. Может содержать [разделы], пары имя=значение (пробелы удалены) и комментарии, начинающиеся с ';' (точка с запятой). Раздел имеет вид "", если пара имя=значение анализируется перед любым заголовком раздела. Пары имя:значение также поддерживаются в качестве уступки configparser Python.
-
-Для каждой проанализированной пары имя=значение вызовите function-обработчик с заданным pointer пользователя, а также разделом, именем и значением (данные действительны только на время вызова обработчика). Обработчик должен возвращать ненулевое значение в случае успеха и ноль в случае ошибки.
-
-Возвращает 0 в случае успеха, номер строки первой ошибки в случае ошибки синтаксического анализа (не останавливается при первой ошибке), -1 в случае ошибки открытия файла, -2 в случае ошибки memory allocation (только когда INI_USE_STACK равен нулю) или -3 в случае ошибки чтения файла.
-
-См. документацию в заголовочном файле.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ini_parse`](../document.lm2#L22729):**
@@ -65,6 +59,17 @@ INI_API int ini_parse ( const char * filename , ini_handler handler , void * use
 ```lm2
 document\config\inih\ini_parse(input_filename input_handler input_user)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Для каждой проанализированной пары имя=значение вызовите function-обработчик с заданным pointer пользователя, а также разделом, именем и значением (данные действительны только на время вызова обработчика). Обработчик должен возвращать ненулевое значение в случае успеха и ноль в случае ошибки.
+
+Возвращает 0 в случае успеха, номер строки первой ошибки в случае ошибки синтаксического анализа (не останавливается при первой ошибке), -1 в случае ошибки открытия файла, -2 в случае ошибки memory allocation (только когда INI_USE_STACK равен нулю) или -3 в случае ошибки чтения файла.
+
+См. документацию в заголовочном файле.
+
+</details>
 
 **Реализация C:** [ini.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-280)
 
@@ -75,6 +80,8 @@ document\config\inih\ini_parse(input_filename input_handler input_user)
 
 <a id="method-capi_9a260b6f922c351c"></a>
 ## `ini_parse_file`
+
+То же, что ini_parse(), но вместо имени файла принимает FILE*. Это не закрывает файл после его завершения — это должен сделать вызывающий объект.
 
 ### Аргументы
 
@@ -90,10 +97,6 @@ document\config\inih\ini_parse(input_filename input_handler input_user)
 INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 ```
 
-То же, что ini_parse(), но вместо имени файла принимает FILE*. Это не закрывает файл после его завершения — это должен сделать вызывающий объект.
-
-См. документацию в заголовочном файле.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ini_parse_file`](../document.lm2#L22796):**
@@ -101,6 +104,13 @@ INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 ```lm2
 document\config\inih\ini_parse_file(input_file input_handler input_user)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+См. документацию в заголовочном файле.
+
+</details>
 
 **Реализация C:** [ini.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-273)
 
@@ -111,6 +121,8 @@ document\config\inih\ini_parse_file(input_file input_handler input_user)
 
 <a id="method-capi_40fc52218d9c1768"></a>
 ## `ini_parse_stream`
+
+То же, что ini_parse(), но вместо имени файла принимает function pointer ini_reader. Используется для реализации пользовательского или строкового ввода-вывода (см. также ini_parse_string).
 
 ### Аргументы
 
@@ -127,10 +139,6 @@ document\config\inih\ini_parse_file(input_file input_handler input_user)
 INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler handler , void * user )
 ```
 
-То же, что ini_parse(), но вместо имени файла принимает function pointer ini_reader. Используется для реализации пользовательского или строкового ввода-вывода (см. также ini_parse_string).
-
-См. документацию в заголовочном файле.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ini_parse_stream`](../document.lm2#L22780):**
@@ -138,6 +146,13 @@ INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler h
 ```lm2
 document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+См. документацию в заголовочном файле.
+
+</details>
 
 **Реализация C:** [ini.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-95)
 
@@ -148,6 +163,8 @@ document\config\inih\ini_parse_stream(input_reader input_stream input_handler in
 
 <a id="method-capi_1117ef09b39579e4"></a>
 ## `ini_parse_string`
+
+То же, что ini_parse(), но вместо файла принимает string с нулевым завершением и данными INI. Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory.
 
 ### Аргументы
 
@@ -163,10 +180,6 @@ document\config\inih\ini_parse_stream(input_reader input_stream input_handler in
 INI_API int ini_parse_string ( const char * string , ini_handler handler , void * user )
 ```
 
-То же, что ini_parse(), но вместо файла принимает string с нулевым завершением и данными INI. Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory.
-
-См. документацию в заголовочном файле.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ini_parse_string`](../document.lm2#L22744):**
@@ -174,6 +187,13 @@ INI_API int ini_parse_string ( const char * string , ini_handler handler , void 
 ```lm2
 document\config\inih\ini_parse_string(input_string input_handler input_user)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+См. документацию в заголовочном файле.
+
+</details>
 
 **Реализация C:** [ini.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-321)
 
@@ -184,6 +204,8 @@ document\config\inih\ini_parse_string(input_string input_handler input_user)
 
 <a id="method-capi_9e33c6ee265ffd85"></a>
 ## `ini_parse_string_length`
+
+То же, что ini_parse_string(), но принимает string и ее длину, исключая strlen(). Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory, или для взаимодействия с C++ std::string_view.
 
 ### Аргументы
 
@@ -199,10 +221,6 @@ document\config\inih\ini_parse_string(input_string input_handler input_user)
 ```c
 INI_API int ini_parse_string_length ( const char * string , size_t length , ini_handler handler , void * user )
 ```
-
-То же, что ini_parse_string(), но принимает string и ее длину, исключая strlen(). Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory, или для взаимодействия с C++ std::string_view.
-
-См. документацию в заголовочном файле.
 
 **Нативный результат:** `int`.
 
@@ -225,6 +243,13 @@ if: status > 0
 ```
 
 Успешный разбор возвращает 0. Положительный код указывает строку с ошибкой. Отрицательный код описывает сбой самого чтения или обработки.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+См. документацию в заголовочном файле.
+
+</details>
 
 **Реализация C:** [ini.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-326)
 

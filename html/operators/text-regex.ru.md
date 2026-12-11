@@ -3725,6 +3725,14 @@ Substitute применяет шаблон и формирует строку з
   text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  argument:
+  preg указывает на structure для записи шаблона скомпилированного выражения шаблон для компиляции flag компиляции cflags
+
+  </details>
+
   **Реализация C:** [pcre2posix.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=ru#line-278)
 
   Источник: [pcre2posix.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.c#L267) · [pcre2posix.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pcre2/src/pcre2posix.h#L153)

@@ -397,6 +397,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  оболочка для ezxml_parse_fd, принимающая имя файла
+
+  </details>
+
   **Реализация C:** [ezxml.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-656)
 
   Источник: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L655) · [ezxml.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L67)
@@ -433,6 +440,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   document\markup\ezxml\ezxml_parse_str(input_s input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  проанализировать данную string XML и вернуть structure ezxml
+
+  </details>
+
   **Реализация C:** [ezxml.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-470)
 
   Источник: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L469) · [ezxml.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L56)
@@ -450,6 +464,13 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document\markup\gumbo\gumbo_parse(input_buffer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это не поддерживает buffer длиной более 4 гигабайт.
+
+  </details>
 
   **Реализация C:** [parser.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4066)
 
@@ -505,6 +526,17 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
   ```lm2
   document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ноль возвращается в случае успеха. Если возникает ошибка во время выполнения (например, сбой memory), возвращается -1. Если обработка прерывается из-за того, что какой-либо callback возвращает ненулевое значение, возвращается return value callback.
+
+  *****************
+  ** Публичный API ***
+  ******************
+
+  </details>
 
   **Реализация C:** [md4c.c:7339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7339)
 
@@ -1991,6 +2023,13 @@ XmlLine:
   document\markup\ezxml\ezxml_attr(input_xml input_attr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возвращает значение запрошенного атрибута тега или NULL, если не найдено
+
+  </details>
+
   **Реализация C:** [ezxml.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-76)
 
   Источник: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L75) · [ezxml.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L93)
@@ -2042,6 +2081,13 @@ XmlLine:
   document\markup\ezxml\ezxml_error(input_xml)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вернуть сообщение об ошибке parser или пустую string, если ее нет
+
+  </details>
+
   **Реализация C:** [ezxml.c:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-827)
 
   Источник: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L826) · [ezxml.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L115)
@@ -2059,6 +2105,13 @@ XmlLine:
   ```lm2
   document\markup\ezxml\ezxml_free(input_xml)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  освободить memory, выделенную для structure ezxml
+
+  </details>
 
   **Реализация C:** [ezxml.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-784)
 
@@ -2091,6 +2144,13 @@ XmlLine:
   ```lm2
   document\markup\ezxml\ezxml_idx(input_xml input_idx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возвращает N-й тег с тем же именем в том же подразделе или NULL, если не найден
+
+  </details>
 
   **Реализация C:** [ezxml.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-69)
 
@@ -2145,6 +2205,13 @@ XmlLine:
   ```lm2
   document\markup\ezxml\ezxml_pi(input_xml input_target)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возвращает array инструкций обработки с нулевым завершением для заданной цели
+
+  </details>
 
   **Реализация C:** [ezxml.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-124)
 
@@ -2255,6 +2322,22 @@ XmlLine:
   ```lm2
   document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание: генерируется только содержимое тега. Вызывающая сторона должна вручную сгенерировать верхний/нижний колонтитул HTML до/после вызова md_html().
+
+  Ввод Params и input_size определяют ввод Markdown.
+  callback process_output() вызывается с фрагментами вывода HTML.
+  (Типичная реализация может просто выводить byte в файл или добавлять их в какой-либо buffer).
+  Пользовательские данные Param просто передаются обратно в callback process_output().
+  Параметр parser_flags — это flag из md4c.h, передаваемые в md_parse().
+  Параметр render_flags — это bitmask MD_HTML_FLAG_xxxx.
+
+  Возвращает -1 в случае ошибки (если md_parse() завершается неудачно.) Возвращает 0 в случае успеха.
+
+  </details>
 
   **Реализация C:** [md4c-html.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=ru#line-618)
 
@@ -2415,13 +2498,22 @@ Gumbo различает исходное написание тега и нор�
 
 - [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
-  Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости. Возвращает тэг SVG с нормализацией регистра, если найдена замена, или NULL, если нормализация не требуется. return value — это статические данные, принадлежащие библиотеке.
+  Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости.
 
   **Форма вызова [`gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68634):**
 
   ```lm2
   document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости.
+
+  Возвращает тэг SVG с нормализацией регистра, если найдена замена, или NULL, если нормализация не требуется. return value — это статические данные, принадлежащие библиотеке.
+
+  </details>
 
   **Реализация C:** [parser.c:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-1671)
 

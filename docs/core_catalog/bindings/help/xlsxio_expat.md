@@ -361,6 +361,8 @@ Source: [expat.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_3c8b73831a16ce0a"></a>
 ## `XML_GetCurrentByteCount`
 
+DEPRECATED since Expat 2.9.0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -370,8 +372,6 @@ Source: [expat.h:797](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEAPI ( int ) XML_GetCurrentByteCount ( XML_Parser parser )
 ```
-
-DEPRECATED since Expat 2.9.0.
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) int`.
 
@@ -429,6 +429,8 @@ Source: [expat.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_2e5126f02e2cb4ea"></a>
 ## `XML_GetCurrentByteIndex`
 
+DEPRECATED since Expat 2.9.0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -438,8 +440,6 @@ Source: [expat.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEAPI ( XML_Index ) XML_GetCurrentByteIndex ( XML_Parser parser )
 ```
-
-DEPRECATED since Expat 2.9.0.
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XML_Index`.
 
@@ -485,6 +485,8 @@ Source: [expat.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_8f61b7318e3fdeca"></a>
 ## `XML_GetCurrentColumnNumber`
 
+DEPRECATED since Expat 2.9.0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -494,8 +496,6 @@ Source: [expat.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentColumnNumber ( XML_Parser parser )
 ```
-
-DEPRECATED since Expat 2.9.0.
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XML_Size`.
 
@@ -541,6 +541,8 @@ Source: [expat.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_1ad544854b5b006b"></a>
 ## `XML_GetCurrentLineNumber`
 
+DEPRECATED since Expat 2.9.0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -550,8 +552,6 @@ Source: [expat.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentLineNumber ( XML_Parser parser )
 ```
-
-DEPRECATED since Expat 2.9.0.
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XML_Size`.
 
@@ -725,6 +725,8 @@ Source: [expat.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_bac70aff323f748c"></a>
 ## `XML_GetInputContext`
 
+DEPRECATED since Expat 2.9.0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -736,8 +738,6 @@ Source: [expat.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI ( const char * ) XML_GetInputContext ( XML_Parser parser , int * offset , int * size )
 ```
-
-DEPRECATED since Expat 2.9.0.
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) const char *`.
 
@@ -2097,6 +2097,8 @@ Source: [expat.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e3adcb4782dc1a7e"></a>
 ## `XML_SetHashSalt`
 
+DEPRECATED since Expat 2.8.0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2107,8 +2109,6 @@ Source: [expat.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI ( int ) XML_SetHashSalt ( XML_Parser parser , unsigned long hash_salt )
 ```
-
-DEPRECATED since Expat 2.8.0.
 
 **Native result:** `XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) int`.
 

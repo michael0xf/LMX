@@ -105,14 +105,11 @@ RAW, DATA, TYPE, PLACE и callable сохраняют собственные р�
 
 ## Хранение, copy и merge
 
-Массив хранит элементы объявленного типа непосредственно: `[]int` — числа,
-`[]@` — указатели, `[]lmx` — значения типа lmx-link. Путь `struct[i]\[j]`
-обходит граф и не обозначает ровную многомерную сетку.
-`copy` переносит адреса, хранящиеся в storage-слотах, а не адреса самих слотов
-и не новые копии записей `{type value}`. Имена относятся к адресам слотов;
-родители адресуемых записей сохраняются. Поэтому copy не обещает независимую
-копию изменяемого состояния. Независимые поля создаются явными объявлениями;
-`merge` создаёт глубокую композицию явных источников по одной карте: внутренние ссылки, общие цели, циклы и скопированные родители сохраняют установленное отношение. Принимающий DATA не становится скрытым источником merge.
+Массив хранит элементы объявленного типа непосредственно: `[]int` — числа, `[]@` — указатели, `[]lmx` — ссылки LMX. Путь `struct[i]\[j]` последовательно выбирает вложенные данные; сам по себе он не задаёт прямоугольную многомерную сетку.
+
+`copy` переносит хранимые адреса в новые позиции. Адресуемые записи и их родители остаются прежними, поэтому изменение общей записи будет видно через обе ссылки. Если нужны независимые поля, их создают явными объявлениями или глубокой композицией `merge`.
+
+`merge` объединяет явно переданные источники по общей карте графа. Она сохраняет отношения между внутренними ссылками, общими целями, циклами и скопированными родителями. Принимающий DATA не добавляется к источникам автоматически.
 
 ## Граница сравнения и проверка
 
@@ -121,22 +118,12 @@ RAW, DATA, TYPE, PLACE и callable сохраняют собственные р�
 Message-протоколы сохраняют явные `post`, корреляцию, turn и собственную арену;
 операторная запись не превращает доставку Message в синхронный вызов.
 
-Метрики исходников и зеркал проверяются отдельно от исполнения языка.
-Новые ожидаемые результаты — спецификация для интерпретатора и native-пути;
-отсутствующее промышленное ядро не считается запущенным.
+Ожидаемые результаты рядом с примерами показывают, какое поведение должен сохранять каждый вариант записи. Правила измерения исходников приведены в [методике сравнения](COMPARISON_METHODOLOGY.ru.md).
 
 ## English note
 
-The three operator headers are `left/depth/right`, `depth/right`, and
-`left/depth`. There is one right actual, including when it is a whole group.
-Grouping selects occurrences; the selected operation consumes values, places
-or unevaluated forms. Each array keeps its group boundary inside an expression,
-including a computed result. Thus `10 * S`, with `S` containing `2 + 3`, groups
-as `10 * (2 + 3)`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` contains
-two Expressions and produces the LMX group `(6 9)`. Every group is itself LMX:
-both a structure and an array. Nested single-atom groups may reduce to that atom. Explicit `@Struct` passes a structure
-by address. `@link` has the link target address, not the address of a link cell;
-the same address value has a different TYPE/translation behavior from bare lmx.
-Argument binding fills established DATA slots; it does not select an
-overload by alternative expression readings. Duplicate same-level variables
-are rejected. `copy` retains stored pointer targets and their parents.
+An operator declares `left/depth/right`, `depth/right` or `left/depth`. A two-sided operator receives one occurrence on each side, even when an occurrence is a whole group. Grouping selects these occurrences; the operation decides whether it needs their values, writable places or unevaluated forms.
+
+An array retains its group boundary inside an expression, including when it is a computed result. Thus `10 * S`, where `S` contains `2 + 3`, groups as `10 * (2 + 3)`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` instead contains two expressions and produces `(6 9)`. Evaluation can remove redundant single-element groups; the stored graph retains the written structure.
+
+References and copying have separate rules. `@Struct` passes the structure's address, and `@link` gives the address of the link's target. `copy` retains stored pointer targets and their parents. The [grouping specification](../EXPRESSION_GROUPING.md) and [storage rules](../ARRAY_STORAGE.en.md) explain how these values are consumed.

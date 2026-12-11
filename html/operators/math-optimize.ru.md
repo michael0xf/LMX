@@ -85,6 +85,14 @@ L-BFGS минимизирует функцию нескольких переме
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function выделяет array переменных для удобства function ::lbfgs; function требует array переменных, когда libLBFGS собирается с помощью процедур оптимизации SSE/SSE2 . Пользователю не обязательно использовать эту function для libLBFGS, созданного без оптимизации SSE/SSE2
+  .
+
+  </details>
+
   **Реализация C:** [lbfgs.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-227)
 
   Источник: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L497) · [lbfgs.h:508](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
@@ -102,6 +110,13 @@ L-BFGS минимизирует функцию нескольких переме
   ```lm2
   math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту function, чтобы заполнить structure parameter значениями по умолчанию и при необходимости перезаписать значения parameter.
+
+  </details>
 
   **Реализация C:** [lbfgs.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-244)
 

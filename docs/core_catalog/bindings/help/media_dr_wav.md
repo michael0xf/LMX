@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_50ba181697b2e286"></a>
 ## `drwav_alaw_to_f32`
 
+Low-level function for converting A-law samples to IEEE 32-bit floating point samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -45,8 +47,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 DRWAV_API void drwav_alaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting A-law samples to IEEE 32-bit floating point samples.
 
 **Native result:** `void`.
 
@@ -66,6 +66,8 @@ Source: [dr_wav.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_ab16f5d45c205097"></a>
 ## `drwav_alaw_to_s16`
 
+Low-level function for converting A-law samples to signed 16-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -77,8 +79,6 @@ Source: [dr_wav.h:1193](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_alaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting A-law samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -98,6 +98,8 @@ Source: [dr_wav.h:1158](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_f88f3b8907790d75"></a>
 ## `drwav_alaw_to_s32`
 
+Low-level function for converting A-law samples to signed 32-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -109,8 +111,6 @@ Source: [dr_wav.h:1158](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_alaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting A-law samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -250,6 +250,8 @@ Source: [dr_wav.h:1336](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_2a94760335a88863"></a>
 ## `drwav_bytes_to_u16`
 
+Converts bytes from a wav stream to a sized type of native endian.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -261,8 +263,6 @@ Source: [dr_wav.h:1336](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API drwav_uint16 drwav_bytes_to_u16 ( const drwav_uint8 * data )
 ```
-
-Converts bytes from a wav stream to a sized type of native endian.
 
 **Native result:** `drwav_uint16`.
 
@@ -357,6 +357,8 @@ Source: [dr_wav.h:1335](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_5cb3d4533bf79bda"></a>
 ## `drwav_f32_to_s16`
 
+Low-level function for converting IEEE 32-bit floating point samples to signed 16-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -368,8 +370,6 @@ Source: [dr_wav.h:1335](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_f32_to_s16 ( drwav_int16 * pOut , const float * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting IEEE 32-bit floating point samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -389,6 +389,8 @@ Source: [dr_wav.h:1152](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_57774f7e9170ec67"></a>
 ## `drwav_f32_to_s32`
 
+Low-level function for converting IEEE 32-bit floating point samples to signed 32-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -400,8 +402,6 @@ Source: [dr_wav.h:1152](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_f32_to_s32 ( drwav_int32 * pOut , const float * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting IEEE 32-bit floating point samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -421,6 +421,8 @@ Source: [dr_wav.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_489b6061adc0fe7f"></a>
 ## `drwav_f64_to_f32`
 
+Low-level function for converting IEEE 64-bit floating point samples to IEEE 32-bit floating point samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -432,8 +434,6 @@ Source: [dr_wav.h:1222](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_f64_to_f32 ( float * pOut , const double * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting IEEE 64-bit floating point samples to IEEE 32-bit floating point samples.
 
 **Native result:** `void`.
 
@@ -453,6 +453,8 @@ Source: [dr_wav.h:1190](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_68c40252bc7395a7"></a>
 ## `drwav_f64_to_s16`
 
+Low-level function for converting IEEE 64-bit floating point samples to signed 16-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -464,8 +466,6 @@ Source: [dr_wav.h:1190](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_f64_to_s16 ( drwav_int16 * pOut , const double * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting IEEE 64-bit floating point samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -485,6 +485,8 @@ Source: [dr_wav.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_d1769036ef2fabe2"></a>
 ## `drwav_f64_to_s32`
 
+Low-level function for converting IEEE 64-bit floating point samples to signed 32-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -496,8 +498,6 @@ Source: [dr_wav.h:1155](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_f64_to_s32 ( drwav_int32 * pOut , const double * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting IEEE 64-bit floating point samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -547,6 +547,8 @@ Source: [dr_wav.h:381](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_001fdb51ec9c13d9"></a>
 ## `drwav_fourcc_equal`
 
+Compares a four-character-code for the purpose of checking the type of a RIFF chunk.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -559,8 +561,6 @@ Source: [dr_wav.h:381](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRWAV_API drwav_bool32 drwav_fourcc_equal ( const drwav_uint8 * a , const char * b )
 ```
-
-Compares a four-character-code for the purpose of checking the type of a RIFF chunk.
 
 **Native result:** `drwav_bool32`.
 
@@ -580,6 +580,8 @@ Source: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_4a4b1f85831acf7e"></a>
 ## `drwav_free`
 
+Frees data that was allocated internally by dr_wav.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -590,8 +592,6 @@ Source: [dr_wav.h:1342](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_free ( void * p , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Frees data that was allocated internally by dr_wav.
 
 **Native result:** `void`.
 
@@ -611,6 +611,8 @@ Source: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_68d4c98938a7aa04"></a>
 ## `drwav_get_cursor_in_pcm_frames`
 
+Retrieves the current read position in pcm frames.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -623,8 +625,6 @@ Source: [dr_wav.h:1327](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API drwav_result drwav_get_cursor_in_pcm_frames ( drwav * pWav , drwav_uint64 * pCursor )
 ```
-
-Retrieves the current read position in pcm frames.
 
 **Native result:** `drwav_result`.
 
@@ -644,6 +644,8 @@ Source: [dr_wav.h:1097](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_f215a85078f5a346"></a>
 ## `drwav_get_length_in_pcm_frames`
 
+Retrieves the length of the file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -656,8 +658,6 @@ Source: [dr_wav.h:1097](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API drwav_result drwav_get_length_in_pcm_frames ( drwav * pWav , drwav_uint64 * pLength )
 ```
-
-Retrieves the length of the file.
 
 **Native result:** `drwav_result`.
 
@@ -677,6 +677,8 @@ Source: [dr_wav.h:1102](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_38e735d69d31ee59"></a>
 ## `drwav_guid_equal`
 
+Compares a GUID for the purpose of checking the type of a Wave64 chunk.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -689,8 +691,6 @@ Source: [dr_wav.h:1102](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API drwav_bool32 drwav_guid_equal ( const drwav_uint8 a [ 16 ] , const drwav_uint8 b [ 16 ] )
 ```
-
-Compares a GUID for the purpose of checking the type of a Wave64 chunk.
 
 **Native result:** `drwav_bool32`.
 
@@ -710,6 +710,8 @@ Source: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_bf92eed806b5b001"></a>
 ## `drwav_init`
 
+Initializes a pre-allocated drwav object for reading.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -727,7 +729,16 @@ Source: [dr_wav.h:1339](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_bool32 drwav_init ( drwav * pWav , drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Initializes a pre-allocated drwav object for reading.
+**Native result:** `drwav_bool32`.
+
+**Call shape [`drwav_init`](../audio.lm2#L3725):**
+
+```lm2
+audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 pWav                         [out]          A pointer to the drwav object being initialized.
 onRead                       [in]           The function to call when data needs to be read from the client.
@@ -755,13 +766,7 @@ after the function returns.
 
 See also: drwav_init_file(), drwav_init_memory(), drwav_uninit()
 
-**Native result:** `drwav_bool32`.
-
-**Call shape [`drwav_init`](../audio.lm2#L3725):**
-
-```lm2
-audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_wav.h:4019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4019)
 
@@ -811,6 +816,8 @@ Source: [dr_wav.h:997](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_1d78958808f43284"></a>
 ## `drwav_init_file`
 
+Helper for initializing a wave file for reading using stdio.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -825,12 +832,6 @@ Source: [dr_wav.h:997](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRWAV_API drwav_bool32 drwav_init_file ( drwav * pWav , const char * filename , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Helper for initializing a wave file for reading using stdio.
-
-This holds the internal FILE object until drwav_uninit() is called. Keep this in mind if you're caching drwav
-objects because the operating system may restrict the number of file handles an application can have open at
-any given time.
-
 **Native result:** `drwav_bool32`.
 
 **Call shape [`drwav_init_file`](../audio.lm2#L3446):**
@@ -838,6 +839,15 @@ any given time.
 ```lm2
 audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This holds the internal FILE object until drwav_uninit() is called. Keep this in mind if you're caching drwav
+objects because the operating system may restrict the number of file handles an application can have open at
+any given time.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:5459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5459)
 
@@ -1017,6 +1027,8 @@ Source: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_db60c6ab041f16ff"></a>
 ## `drwav_init_file_write`
 
+Helper for initializing a wave file for writing using stdio.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1032,12 +1044,6 @@ Source: [dr_wav.h:1252](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_bool32 drwav_init_file_write ( drwav * pWav , const char * filename , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Helper for initializing a wave file for writing using stdio.
-
-This holds the internal FILE object until drwav_uninit() is called. Keep this in mind if you're caching drwav
-objects because the operating system may restrict the number of file handles an application can have open at
-any given time.
-
 **Native result:** `drwav_bool32`.
 
 **Call shape [`drwav_init_file_write`](../audio.lm2#L3498):**
@@ -1045,6 +1051,15 @@ any given time.
 ```lm2
 audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This holds the internal FILE object until drwav_uninit() is called. Keep this in mind if you're caching drwav
+objects because the operating system may restrict the number of file handles an application can have open at
+any given time.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:5581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5581)
 
@@ -1225,6 +1240,8 @@ Source: [dr_wav.h:1265](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_6ed06742887fccb8"></a>
 ## `drwav_init_memory`
 
+Helper for initializing a loader from a pre-allocated memory buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1240,13 +1257,6 @@ Source: [dr_wav.h:1265](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_bool32 drwav_init_memory ( drwav * pWav , const void * data , size_t dataSize , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Helper for initializing a loader from a pre-allocated memory buffer.
-
-This does not create a copy of the data. It is up to the application to ensure the buffer remains valid for
-the lifetime of the drwav object.
-
-The buffer should contain the contents of the entire wave file, not just the sample data.
-
 **Native result:** `drwav_bool32`.
 
 **Call shape [`drwav_init_memory`](../audio.lm2#L3555):**
@@ -1254,6 +1264,16 @@ The buffer should contain the contents of the entire wave file, not just the sam
 ```lm2
 audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This does not create a copy of the data. It is up to the application to ensure the buffer remains valid for
+the lifetime of the drwav object.
+
+The buffer should contain the contents of the entire wave file, not just the sample data.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:5759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5759)
 
@@ -1335,6 +1355,8 @@ Source: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_f98514bfe0f9373f"></a>
 ## `drwav_init_memory_write`
 
+Helper for initializing a writer which outputs data to a memory buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1351,13 +1373,6 @@ Source: [dr_wav.h:1280](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_bool32 drwav_init_memory_write ( drwav * pWav , void * * ppData , size_t * pDataSize , const drwav_data_format * pFormat , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Helper for initializing a writer which outputs data to a memory buffer.
-
-dr_wav will manage the memory allocations, however it is up to the caller to free the data with drwav_free().
-
-The buffer will remain allocated even after drwav_uninit() is called. The buffer should not be considered valid
-until after drwav_uninit() has been called.
-
 **Native result:** `drwav_bool32`.
 
 **Call shape [`drwav_init_memory_write`](../audio.lm2#L4212):**
@@ -1365,6 +1380,16 @@ until after drwav_uninit() has been called.
 ```lm2
 audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+dr_wav will manage the memory allocations, however it is up to the caller to free the data with drwav_free().
+
+The buffer will remain allocated even after drwav_uninit() is called. The buffer should not be considered valid
+until after drwav_uninit() has been called.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:5821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5821)
 
@@ -1482,6 +1507,8 @@ Source: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_1f882198d69d8dd6"></a>
 ## `drwav_init_write`
 
+Initializes a pre-allocated drwav object for writing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1499,7 +1526,16 @@ Source: [dr_wav.h:998](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRWAV_API drwav_bool32 drwav_init_write ( drwav * pWav , const drwav_data_format * pFormat , drwav_write_proc onWrite , drwav_seek_proc onSeek , void * pUserData , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Initializes a pre-allocated drwav object for writing.
+**Native result:** `drwav_bool32`.
+
+**Call shape [`drwav_init_write`](../audio.lm2#L4129):**
+
+```lm2
+audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 onWrite               [in]           The function to call when data needs to be written.
 onSeek                [in]           The function to call when the write position needs to move.
@@ -1518,13 +1554,7 @@ a post-processing step for storing the total sample count and the size of the da
 
 See also: drwav_init_file_write(), drwav_init_memory_write(), drwav_uninit()
 
-**Native result:** `drwav_bool32`.
-
-**Call shape [`drwav_init_write`](../audio.lm2#L4129):**
-
-```lm2
-audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_wav.h:4778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4778)
 
@@ -1643,6 +1673,8 @@ Source: [dr_wav.h:1023](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_d109876f7a7ed32f"></a>
 ## `drwav_mulaw_to_f32`
 
+Low-level function for converting u-law samples to IEEE 32-bit floating point samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1654,8 +1686,6 @@ Source: [dr_wav.h:1023](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_mulaw_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting u-law samples to IEEE 32-bit floating point samples.
 
 **Native result:** `void`.
 
@@ -1675,6 +1705,8 @@ Source: [dr_wav.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_76893a747d24d299"></a>
 ## `drwav_mulaw_to_s16`
 
+Low-level function for converting u-law samples to signed 16-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1686,8 +1718,6 @@ Source: [dr_wav.h:1196](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_mulaw_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting u-law samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -1707,6 +1737,8 @@ Source: [dr_wav.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_aa01665184b3d8e7"></a>
 ## `drwav_mulaw_to_s32`
 
+Low-level function for converting u-law samples to signed 32-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1718,8 +1750,6 @@ Source: [dr_wav.h:1161](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_mulaw_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting u-law samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -1776,6 +1806,8 @@ Source: [dr_wav.h:1302](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_77ff4621b798a080"></a>
 ## `drwav_open_and_read_pcm_frames_s16`
 
+Opens and reads an entire wav file in a single operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1795,10 +1827,6 @@ Source: [dr_wav.h:1302](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_int16 * drwav_open_and_read_pcm_frames_s16 ( drwav_read_proc onRead , drwav_seek_proc onSeek , drwav_tell_proc onTell , void * pUserData , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens and reads an entire wav file in a single operation.
-
-The return value is a heap-allocated buffer containing the audio data. Use drwav_free() to free the buffer.
-
 **Native result:** `drwav_int16 *`.
 
 **Call shape [`drwav_open_and_read_pcm_frames_s16`](../audio.lm2#L3352):**
@@ -1806,6 +1834,13 @@ The return value is a heap-allocated buffer containing the audio data. Use drwav
 ```lm2
 audio\dr_wav\drwav_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The return value is a heap-allocated buffer containing the audio data. Use drwav_free() to free the buffer.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:8311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8311)
 
@@ -1922,6 +1957,8 @@ Source: [dr_wav.h:1314](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_74821280f041fba7"></a>
 ## `drwav_open_file_and_read_pcm_frames_s16`
 
+Opens and decodes an entire wav file in a single operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1938,10 +1975,6 @@ Source: [dr_wav.h:1314](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_int16 * drwav_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens and decodes an entire wav file in a single operation.
-
-The return value is a heap-allocated buffer containing the audio data. Use drwav_free() to free the buffer.
-
 **Native result:** `drwav_int16 *`.
 
 **Call shape [`drwav_open_file_and_read_pcm_frames_s16`](../audio.lm2#L3153):**
@@ -1949,6 +1982,13 @@ The return value is a heap-allocated buffer containing the audio data. Use drwav
 ```lm2
 audio\dr_wav\drwav_open_file_and_read_pcm_frames_s16(input_filename input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The return value is a heap-allocated buffer containing the audio data. Use drwav_free() to free the buffer.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:8375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8375)
 
@@ -2097,6 +2137,8 @@ Source: [dr_wav.h:1323](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_117d7d0a27773e19"></a>
 ## `drwav_open_memory_and_read_pcm_frames_s16`
 
+Opens and decodes an entire wav file from a block of memory in a single operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2114,10 +2156,6 @@ Source: [dr_wav.h:1323](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_int16 * drwav_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channelsOut , unsigned int * sampleRateOut , drwav_uint64 * totalFrameCountOut , const drwav_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens and decodes an entire wav file from a block of memory in a single operation.
-
-The return value is a heap-allocated buffer containing the audio data. Use drwav_free() to free the buffer.
-
 **Native result:** `drwav_int16 *`.
 
 **Call shape [`drwav_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L3191):**
@@ -2125,6 +2163,13 @@ The return value is a heap-allocated buffer containing the audio data. Use drwav
 ```lm2
 audio\dr_wav\drwav_open_memory_and_read_pcm_frames_s16(input_data input_dataSize input_channelsOut input_sampleRateOut input_totalFrameCountOut input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The return value is a heap-allocated buffer containing the audio data. Use drwav_free() to free the buffer.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:8505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8505)
 
@@ -2171,6 +2216,8 @@ Source: [dr_wav.h:1324](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_3a67d69966095e3f"></a>
 ## `drwav_read_pcm_frames`
 
+Reads up to the specified number of PCM frames from the WAV file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2185,7 +2232,16 @@ Source: [dr_wav.h:1324](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_uint64 drwav_read_pcm_frames ( drwav * pWav , drwav_uint64 framesToRead , void * pBufferOut )
 ```
 
-Reads up to the specified number of PCM frames from the WAV file.
+**Native result:** `drwav_uint64`.
+
+**Call shape [`drwav_read_pcm_frames`](../audio.lm2#L3782):**
+
+```lm2
+audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The output data will be in the file's internal format, converted to native-endian byte order. Use
 drwav_read_pcm_frames_s16/f32/s32() to read data in a specific format.
@@ -2198,13 +2254,7 @@ using a compressed format consider using drwav_read_raw() or drwav_read_pcm_fram
 
 pBufferOut can be NULL in which case a seek will be performed.
 
-**Native result:** `drwav_uint64`.
-
-**Call shape [`drwav_read_pcm_frames`](../audio.lm2#L3782):**
-
-```lm2
-audio\dr_wav\drwav_read_pcm_frames(input_pWav input_framesToRead input_pBufferOut)
-```
+</details>
 
 **Implementation in header:** [dr_wav.h:6067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6067)
 
@@ -2248,6 +2298,8 @@ Source: [dr_wav.h:1088](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_22fbebefbef5e9eb"></a>
 ## `drwav_read_pcm_frames_f32`
 
+Reads a chunk of audio data and converts it to IEEE 32-bit floating point samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2262,14 +2314,6 @@ Source: [dr_wav.h:1088](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_f32 ( drwav * pWav , drwav_uint64 framesToRead , float * pBufferOut )
 ```
 
-Reads a chunk of audio data and converts it to IEEE 32-bit floating point samples.
-
-pBufferOut can be NULL in which case a seek will be performed.
-
-Returns the number of PCM frames actually read.
-
-If the return value is less than <framesToRead> it means the end of the file has been reached.
-
 **Native result:** `drwav_uint64`.
 
 **Call shape [`drwav_read_pcm_frames_f32`](../audio.lm2#L3869):**
@@ -2277,6 +2321,17 @@ If the return value is less than <framesToRead> it means the end of the file has
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_f32(input_pWav input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pBufferOut can be NULL in which case a seek will be performed.
+
+Returns the number of PCM frames actually read.
+
+If the return value is less than <framesToRead> it means the end of the file has been reached.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:7566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7566)
 
@@ -2384,6 +2439,8 @@ Source: [dr_wav.h:1087](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_320367d21209cd34"></a>
 ## `drwav_read_pcm_frames_s16`
 
+Reads a chunk of audio data and converts it to signed 16-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2398,14 +2455,6 @@ Source: [dr_wav.h:1087](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s16 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int16 * pBufferOut )
 ```
 
-Reads a chunk of audio data and converts it to signed 16-bit PCM samples.
-
-pBufferOut can be NULL in which case a seek will be performed.
-
-Returns the number of PCM frames actually read.
-
-If the return value is less than <framesToRead> it means the end of the file has been reached.
-
 **Native result:** `drwav_uint64`.
 
 **Call shape [`drwav_read_pcm_frames_s16`](../audio.lm2#L3811):**
@@ -2413,6 +2462,17 @@ If the return value is less than <framesToRead> it means the end of the file has
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s16(input_pWav input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pBufferOut can be NULL in which case a seek will be performed.
+
+Returns the number of PCM frames actually read.
+
+If the return value is less than <framesToRead> it means the end of the file has been reached.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:7121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-7121)
 
@@ -2488,6 +2548,8 @@ Source: [dr_wav.h:1140](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_9752ad971985c899"></a>
 ## `drwav_read_pcm_frames_s32`
 
+Reads a chunk of audio data and converts it to signed 32-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2502,14 +2564,6 @@ Source: [dr_wav.h:1140](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_uint64 drwav_read_pcm_frames_s32 ( drwav * pWav , drwav_uint64 framesToRead , drwav_int32 * pBufferOut )
 ```
 
-Reads a chunk of audio data and converts it to signed 32-bit PCM samples.
-
-pBufferOut can be NULL in which case a seek will be performed.
-
-Returns the number of PCM frames actually read.
-
-If the return value is less than <framesToRead> it means the end of the file has been reached.
-
 **Native result:** `drwav_uint64`.
 
 **Call shape [`drwav_read_pcm_frames_s32`](../audio.lm2#L3840):**
@@ -2517,6 +2571,17 @@ If the return value is less than <framesToRead> it means the end of the file has
 ```lm2
 audio\dr_wav\drwav_read_pcm_frames_s32(input_pWav input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pBufferOut can be NULL in which case a seek will be performed.
+
+Returns the number of PCM frames actually read.
+
+If the return value is less than <framesToRead> it means the end of the file has been reached.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:8005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-8005)
 
@@ -2592,6 +2657,8 @@ Source: [dr_wav.h:1210](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_9fc407beecafe0c6"></a>
 ## `drwav_read_raw`
 
+Reads raw audio data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2606,7 +2673,16 @@ Source: [dr_wav.h:1210](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API size_t drwav_read_raw ( drwav * pWav , size_t bytesToRead , void * pBufferOut )
 ```
 
-Reads raw audio data.
+**Native result:** `size_t`.
+
+**Call shape [`drwav_read_raw`](../audio.lm2#L4242):**
+
+```lm2
+audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This is the lowest level function for reading audio data. It simply reads the given number of
 bytes of the raw internal sample data.
@@ -2618,13 +2694,7 @@ pBufferOut can be NULL in which case a seek will be performed.
 
 Returns the number of bytes actually read.
 
-**Native result:** `size_t`.
-
-**Call shape [`drwav_read_raw`](../audio.lm2#L4242):**
-
-```lm2
-audio\dr_wav\drwav_read_raw(input_pWav input_bytesToRead input_pBufferOut)
-```
+</details>
 
 **Implementation in header:** [dr_wav.h:5943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5943)
 
@@ -2635,6 +2705,8 @@ Source: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_ce6ed1c6f5da1a71"></a>
 ## `drwav_s16_to_f32`
+
+Low-level function for converting signed 16-bit PCM samples to IEEE 32-bit floating point samples.
 
 ### Arguments
 
@@ -2647,8 +2719,6 @@ Source: [dr_wav.h:1057](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_s16_to_f32 ( float * pOut , const drwav_int16 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting signed 16-bit PCM samples to IEEE 32-bit floating point samples.
 
 **Native result:** `void`.
 
@@ -2668,6 +2738,8 @@ Source: [dr_wav.h:1181](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_ff26cbd7a1b69c77"></a>
 ## `drwav_s16_to_s32`
 
+Low-level function for converting signed 16-bit PCM samples to signed 32-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2679,8 +2751,6 @@ Source: [dr_wav.h:1181](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_s16_to_s32 ( drwav_int32 * pOut , const drwav_int16 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting signed 16-bit PCM samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -2700,6 +2770,8 @@ Source: [dr_wav.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_d58252c9ef3ae40e"></a>
 ## `drwav_s24_to_f32`
 
+Low-level function for converting packed signed 24-bit PCM samples in native byte order to IEEE 32-bit floating point samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2711,8 +2783,6 @@ Source: [dr_wav.h:1216](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_s24_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting packed signed 24-bit PCM samples in native byte order to IEEE 32-bit floating point samples.
 
 **Native result:** `void`.
 
@@ -2732,6 +2802,8 @@ Source: [dr_wav.h:1184](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_9ad4e033e44ef42a"></a>
 ## `drwav_s24_to_s16`
 
+Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 16-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2743,8 +2815,6 @@ Source: [dr_wav.h:1184](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_s24_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -2764,6 +2834,8 @@ Source: [dr_wav.h:1146](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_bd1512e94bf85461"></a>
 ## `drwav_s24_to_s32`
 
+Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 32-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2775,8 +2847,6 @@ Source: [dr_wav.h:1146](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_s24_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting packed signed 24-bit PCM samples in native byte order to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -2796,6 +2866,8 @@ Source: [dr_wav.h:1219](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_5455c8aeab8280ee"></a>
 ## `drwav_s32_to_f32`
 
+Low-level function for converting signed 32-bit PCM samples to IEEE 32-bit floating point samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2807,8 +2879,6 @@ Source: [dr_wav.h:1219](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_s32_to_f32 ( float * pOut , const drwav_int32 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting signed 32-bit PCM samples to IEEE 32-bit floating point samples.
 
 **Native result:** `void`.
 
@@ -2828,6 +2898,8 @@ Source: [dr_wav.h:1187](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_10f3c5c600bbb7b1"></a>
 ## `drwav_s32_to_s16`
 
+Low-level function for converting signed 32-bit PCM samples to signed 16-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2839,8 +2911,6 @@ Source: [dr_wav.h:1187](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_s32_to_s16 ( drwav_int16 * pOut , const drwav_int32 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting signed 32-bit PCM samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -2860,6 +2930,8 @@ Source: [dr_wav.h:1149](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_820ca0f0465b43c5"></a>
 ## `drwav_seek_to_pcm_frame`
 
+Seeks to the given PCM frame.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2873,10 +2945,6 @@ Source: [dr_wav.h:1149](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_bool32 drwav_seek_to_pcm_frame ( drwav * pWav , drwav_uint64 targetFrameIndex )
 ```
 
-Seeks to the given PCM frame.
-
-Returns true if successful; false otherwise.
-
 **Native result:** `drwav_bool32`.
 
 **Call shape [`drwav_seek_to_pcm_frame`](../audio.lm2#L3738):**
@@ -2884,6 +2952,13 @@ Returns true if successful; false otherwise.
 ```lm2
 audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns true if successful; false otherwise.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:6144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6144)
 
@@ -2894,6 +2969,8 @@ Source: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_4871cdaee08a9380"></a>
 ## `drwav_take_ownership_of_metadata`
+
+Take ownership of the metadata objects that were allocated via one of the init_with_metadata() function calls. The init_with_metdata functions perform a single heap allocation for this metadata.
 
 ### Arguments
 
@@ -2907,12 +2984,6 @@ Source: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_metadata * drwav_take_ownership_of_metadata ( drwav * pWav )
 ```
 
-Take ownership of the metadata objects that were allocated via one of the init_with_metadata() function calls. The init_with_metdata functions perform a single heap allocation for this metadata.
-
-Useful if you want the data to persist beyond the lifetime of the drwav object.
-
-You must free the data returned from this function using drwav_free().
-
 **Native result:** `drwav_metadata *`.
 
 **Call shape [`drwav_take_ownership_of_metadata`](../audio.lm2#L4429):**
@@ -2920,6 +2991,15 @@ You must free the data returned from this function using drwav_free().
 ```lm2
 audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Useful if you want the data to persist beyond the lifetime of the drwav object.
+
+You must free the data returned from this function using drwav_free().
+
+</details>
 
 **Implementation in header:** [dr_wav.h:4042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4042)
 
@@ -2930,6 +3010,8 @@ Source: [dr_wav.h:1040](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_e05e581e04562fc8"></a>
 ## `drwav_target_write_size_bytes`
+
+Utility function to determine the target size of the entire data to be written (including all headers and chunks).
 
 ### Arguments
 
@@ -2945,18 +3027,6 @@ Source: [dr_wav.h:1040](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API drwav_uint64 drwav_target_write_size_bytes ( const drwav_data_format * pFormat , drwav_uint64 totalFrameCount , drwav_metadata * pMetadata , drwav_uint32 metadataCount )
 ```
-
-Utility function to determine the target size of the entire data to be written (including all headers and chunks).
-
-Returns the target size in bytes.
-
-The metadata argument can be NULL meaning no metadata exists.
-
-Useful if the application needs to know the size to allocate.
-
-Only writing to the RIFF chunk and one data chunk is currently supported.
-
-See also: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
 
 **Native result:** `drwav_uint64`.
 
@@ -2984,6 +3054,21 @@ ReadDrwavTargetWriteSizeBytes:
 
 Calling `run` yields a `drwav_uint64` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns the target size in bytes.
+
+The metadata argument can be NULL meaning no metadata exists.
+
+Useful if the application needs to know the size to allocate.
+
+Only writing to the RIFF chunk and one data chunk is currently supported.
+
+See also: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
+
+</details>
+
 **Implementation in header:** [dr_wav.h:4818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4818)
 
 Source: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1025) · [dr_wav.h:1038](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1038)
@@ -2993,6 +3078,8 @@ Source: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_f698380d4dca2a05"></a>
 ## `drwav_u8_to_f32`
+
+Low-level function for converting unsigned 8-bit PCM samples to IEEE 32-bit floating point samples.
 
 ### Arguments
 
@@ -3005,8 +3092,6 @@ Source: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_u8_to_f32 ( float * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting unsigned 8-bit PCM samples to IEEE 32-bit floating point samples.
 
 **Native result:** `void`.
 
@@ -3026,6 +3111,8 @@ Source: [dr_wav.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_409274b761970e24"></a>
 ## `drwav_u8_to_s16`
 
+Low-level function for converting unsigned 8-bit PCM samples to signed 16-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3037,8 +3124,6 @@ Source: [dr_wav.h:1178](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_u8_to_s16 ( drwav_int16 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting unsigned 8-bit PCM samples to signed 16-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -3058,6 +3143,8 @@ Source: [dr_wav.h:1143](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_678a7efe1fc214b3"></a>
 ## `drwav_u8_to_s32`
 
+Low-level function for converting unsigned 8-bit PCM samples to signed 32-bit PCM samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3069,8 +3156,6 @@ Source: [dr_wav.h:1143](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_u8_to_s32 ( drwav_int32 * pOut , const drwav_uint8 * pIn , size_t sampleCount )
 ```
-
-Low-level function for converting unsigned 8-bit PCM samples to signed 32-bit PCM samples.
 
 **Native result:** `void`.
 
@@ -3090,6 +3175,8 @@ Source: [dr_wav.h:1213](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_ca3865903a08d756"></a>
 ## `drwav_uninit`
 
+Uninitializes the given drwav object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3102,10 +3189,6 @@ Source: [dr_wav.h:1213](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API drwav_result drwav_uninit ( drwav * pWav )
 ```
 
-Uninitializes the given drwav object.
-
-Use this only for objects initialized with drwav_init*() functions (drwav_init(), drwav_init_ex(), drwav_init_write(), drwav_init_write_sequential()).
-
 **Native result:** `drwav_result`.
 
 **Call shape [`drwav_uninit`](../audio.lm2#L4418):**
@@ -3113,6 +3196,13 @@ Use this only for objects initialized with drwav_init*() functions (drwav_init()
 ```lm2
 audio\dr_wav\drwav_uninit(input_pWav)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Use this only for objects initialized with drwav_init*() functions (drwav_init(), drwav_init_ex(), drwav_init_write(), drwav_init_write_sequential()).
+
+</details>
 
 **Implementation in header:** [dr_wav.h:5903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5903)
 
@@ -3123,6 +3213,8 @@ Source: [dr_wav.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 
 <a id="method-capi_4fc665aa28ce59d9"></a>
 ## `drwav_version`
+
+Flags to pass into drwav_init_ex(), etc.
 
 ### Arguments
 
@@ -3135,8 +3227,6 @@ Source: [dr_wav.h:1049](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 ```c
 DRWAV_API void drwav_version ( drwav_uint32 * pMajor , drwav_uint32 * pMinor , drwav_uint32 * pRevision )
 ```
-
-Flags to pass into drwav_init_ex(), etc.
 
 **Native result:** `void`.
 
@@ -3184,6 +3274,8 @@ Source: [dr_wav.h:295](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_0e5eff81e939f0e6"></a>
 ## `drwav_write_pcm_frames`
 
+Writes PCM frames.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3198,13 +3290,6 @@ Source: [dr_wav.h:295](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRWAV_API drwav_uint64 drwav_write_pcm_frames ( drwav * pWav , drwav_uint64 framesToWrite , const void * pData )
 ```
 
-Writes PCM frames.
-
-Returns the number of PCM frames written.
-
-Input samples need to be in native-endian byte order. On big-endian architectures the input data will be converted to
-little-endian. Use drwav_write_raw() to write raw audio data without performing any conversion.
-
 **Native result:** `drwav_uint64`.
 
 **Call shape [`drwav_write_pcm_frames`](../audio.lm2#L3753):**
@@ -3212,6 +3297,16 @@ little-endian. Use drwav_write_raw() to write raw audio data without performing 
 ```lm2
 audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns the number of PCM frames written.
+
+Input samples need to be in native-endian byte order. On big-endian architectures the input data will be converted to
+little-endian. Use drwav_write_raw() to write raw audio data without performing any conversion.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:6413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6413)
 
@@ -3287,6 +3382,8 @@ Source: [dr_wav.h:1124](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 <a id="method-capi_235f8ad2d7519af8"></a>
 ## `drwav_write_raw`
 
+Writes raw audio data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3301,10 +3398,6 @@ Source: [dr_wav.h:1124](https://github.com/mackron/dr_libs/blob/e381981afa52800b
 DRWAV_API size_t drwav_write_raw ( drwav * pWav , size_t bytesToWrite , const void * pData )
 ```
 
-Writes raw audio data.
-
-Returns the number of bytes actually written. If this differs from bytesToWrite, it indicates an error.
-
 **Native result:** `size_t`.
 
 **Call shape [`drwav_write_raw`](../audio.lm2#L4227):**
@@ -3312,6 +3405,13 @@ Returns the number of bytes actually written. If this differs from bytesToWrite,
 ```lm2
 audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns the number of bytes actually written. If this differs from bytesToWrite, it indicates an error.
+
+</details>
 
 **Implementation in header:** [dr_wav.h:6287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6287)
 

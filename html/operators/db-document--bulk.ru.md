@@ -650,6 +650,30 @@
   db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_find_and_modify --
+
+  Найти в @collection document, соответствующий @query, и обновить его с помощью
+  update document @update.
+
+  Если @reply не равен NULL, результирующий document будет записан
+  в reply; его следует освободить вызовом bson_destroy().
+
+  Если @remove равен true, соответствующие documents будут удалены.
+
+  Если @fields не равен NULL, он используется для выбора нужных
+  fields результата.
+
+  Если @_new равен true, возвращается новая версия document
+  вместо прежней.
+
+  См. дополнительную информацию:
+  https://www.mongodb.com/docs/manual/reference/command/findAndModify/
+
+  </details>
+
   **Реализация C:** [mongoc-collection.c:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2483)
 
   Источник: [mongoc-collection.c:2450](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2450) · [mongoc-collection.h:217](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L217)
@@ -675,6 +699,21 @@
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(input_collection input_query input_opts input_reply input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_collection_find_and_modify_with_opts --
+
+  Находит в @collection документ, соответствующий @query, с применением @opts.
+
+  Если @reply не NULL, результирующий документ помещается
+  в reply; его следует освободить с помощью bson_destroy().
+
+  Дополнительные сведения:
+  https://www.mongodb.com/docs/manual/reference/command/findAndModify/
+
+  </details>
 
   **Реализация C:** [mongoc-collection.c:2250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=ru#line-2250)
 
@@ -855,6 +894,13 @@
   ```lm2
   db\document\mongo_c_driver\mongoc_find_and_modify_opts_new()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте новый mongoc_find_and_modify_t.
+
+  </details>
 
   **Реализация C:** [mongoc-find-and-modify.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=ru#line-36)
 
@@ -1567,6 +1613,19 @@
   ```lm2
   db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта реализация в настоящее время является наивной.
+
+  Некоторые интересные оптимизации могут быть:
+
+  - В неупорядоченном режиме отправлять операции по мере их получения, а не ждать вызова метода выполнения(). Это могло бы спасти и нас, memcpy().
+  - Если подтверждение не требуется, подсчитайте, сколько ответов нам нужно, и попросите уровень socket пропустить это количество byte при чтении.
+  - Попробуйте использовать iovec для отправки команд записи с вложенными документами, а не для копирования их в документ команды записи.
+
+  </details>
 
   **Реализация C:** [mongoc-bulk-operation.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=ru#line-50)
 

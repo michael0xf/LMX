@@ -644,6 +644,13 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\iirdes_dzpk_lp2bp(input__zd input__pd input__n input__f0 input__zdt input__pdt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  digital z/p/k low-pass to band-pass transformation
+
+  </details>
+
   **C implementation:** [iirdes.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=en#line-546)
 
   Source: [iirdes.c:539](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/iirdes.c#L539) · [liquid.h:3094](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3094)
@@ -661,6 +668,13 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\iirdes_dzpk_lp2hp(input__zd input__pd input__n input__zdt input__pdt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  digital z/p/k low-pass to high-pass transformation
+
+  </details>
 
   **C implementation:** [iirdes.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=en#line-524)
 
@@ -692,6 +706,15 @@ Design filters and process sample sequences.
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  new IIR design
+
+  Compute frequency pre-warping factor.  See [Constantinides:1967]
+
+  </details>
+
   **C implementation:** [iirdes.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=en#line-191)
 
   Source: [iirdes.c:183](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/iirdes.c#L183) · [liquid.h:3030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3030)
@@ -709,6 +732,13 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\iirdes_isstable(input__b input__a input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  checks stability of iir filter
+
+  </details>
 
   **C implementation:** [iirdes.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=en#line-769)
 
@@ -728,6 +758,16 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\iirdes_pll_active_PI(input__w input__zeta input__K input__b input__a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  design 2nd-order IIR filter (active PI)
+  1 + t2 * s
+  F(s) = ------------
+  t1 * s
+
+  </details>
+
   **C implementation:** [iirdes.pll.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.pll.c&lang=en#line-87)
 
   Source: [iirdes.pll.c:77](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/iirdes.pll.c#L77) · [liquid.h:3155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3155)
@@ -746,6 +786,21 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\iirdes_pll_active_lag(input__w input__zeta input__K input__b input__a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  design 2nd-order IIR filter (active lag)
+  1 + t2 * s
+  F(s) = ------------
+  1 + t1 * s
+
+  design 2nd-order IIR filter (active lag)
+  1 + t2 * s
+  F(s) = ------------
+  1 + t1 * s
+
+  </details>
+
   **C implementation:** [iirdes.pll.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.pll.c&lang=en#line-46)
 
   Source: [iirdes.pll.c:36](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/iirdes.pll.c#L36) · [liquid.h:3137](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3137)
@@ -763,6 +818,14 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_arkaiser(input__k input__m input__beta input__dt input__h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design frequency-shifted root-Nyquist filter based on
+  the Kaiser-windowed sinc using approximation for rho.
+
+  </details>
 
   **C implementation:** [rkaiser.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frkaiser.c&lang=en#line-76)
 
@@ -800,6 +863,13 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\liquid_firdes_farcsech(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design farcsech Nyquist filter
+
+  </details>
+
   **C implementation:** [fnyquist.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=en#line-260)
 
   Source: [fnyquist.c:254](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/fnyquist.c#L254) · [liquid.h:2854](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2854)
@@ -818,6 +888,13 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\liquid_firdes_fexp(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design fexp Nyquist filter
+
+  </details>
+
   **C implementation:** [fnyquist.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=en#line-106)
 
   Source: [fnyquist.c:100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/fnyquist.c#L100) · [liquid.h:2846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2846)
@@ -835,6 +912,13 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_fsech(input__k input__m input__beta input__dt input__h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design fsech Nyquist filter
+
+  </details>
 
   **C implementation:** [fnyquist.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=en#line-183)
 
@@ -872,6 +956,13 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\liquid_firdes_gmsktx(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design GMSK transmit filter
+
+  </details>
+
   **C implementation:** [gmsk.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fgmsk.c&lang=en#line-40)
 
   Source: [gmsk.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/gmsk.c#L34) · [liquid.h:2842](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2842)
@@ -890,6 +981,14 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\liquid_firdes_hM3(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design root-Nyquist harris-Moerder filter using Parks-McClellan
+  algorithm
+
+  </details>
+
   **C implementation:** [hM3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2FhM3.c&lang=en#line-49)
 
   Source: [hM3.c:41](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/hM3.c#L41) · [liquid.h:2839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2839)
@@ -907,6 +1006,13 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_kaiser(input__n input__fc input__as input__mu input__h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design FIR using kaiser window
+
+  </details>
 
   **C implementation:** [firdes.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-309)
 
@@ -943,6 +1049,13 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_prototype(input__type input__k input__m input__beta input__dt input__h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design (root-)Nyquist filter from prototype
+
+  </details>
 
   **C implementation:** [firdes.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-403)
 
@@ -1034,6 +1147,14 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\liquid_firdes_rkaiser(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design frequency-shifted root-Nyquist filter based on
+  the Kaiser-windowed sinc.
+
+  </details>
+
   **C implementation:** [rkaiser.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frkaiser.c&lang=en#line-47)
 
   Source: [rkaiser.c:39](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/rkaiser.c#L39) · [liquid.h:2833](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2833)
@@ -1051,6 +1172,13 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_rrcos(input__k input__m input__beta input__dt input__h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Design root-Nyquist raised-cosine filter
+
+  </details>
 
   **C implementation:** [rrcos.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frrcos.c&lang=en#line-38)
 
@@ -1087,6 +1215,15 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdespm_halfband_as(input__m input__as input__h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  perform search to find optimal coefficients given stop-band suppression
+  NOTE: this is accurate but slow as it must iterate over the search for
+  a halfband filter design with a specific transition band
+
+  </details>
 
   **C implementation:** [firdespm_halfband.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm_halfband.c&lang=en#line-218)
 
@@ -3677,6 +3814,19 @@ Design filters and process sample sequences.
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compute auto-correlation of filter at a specific lag.
+
+  filter analysis
+
+  liquid_filter_autocorr()
+
+  Compute auto-correlation of filter at a specific lag.
+
+  </details>
+
   **C implementation:** [firdes.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-503)
 
   Source: [firdes.c:492](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L492) · [liquid.h:2879](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2879)
@@ -3694,6 +3844,17 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\liquid_filter_crosscorr(input__h input__h_len input__g input__g_len input__lag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compute cross-correlation of two filters at a specific lag.
+
+  liquid_filter_crosscorr()
+
+  Compute cross-correlation of two filters at a specific lag.
+
+  </details>
 
   **C implementation:** [firdes.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-531)
 
@@ -3713,6 +3874,13 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\liquid_filter_energy(input__h input__h_len input__fc input__nfft)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compute relative out-of-band energy
+
+  </details>
+
   **C implementation:** [firdes.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-621)
 
   Source: [firdes.c:615](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L615) · [liquid.h:2921](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2921)
@@ -3730,6 +3898,19 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\liquid_filter_isi(input__h input__k input__m input__rms input__max)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compute inter-symbol interference (ISI)--both RMS and
+  maximum--for the filter _h.
+
+  liquid_filter_isi()
+
+  Compute inter-symbol interference (ISI)--both RMS and
+  maximum--for the filter _h.
+
+  </details>
 
   **C implementation:** [firdes.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=en#line-585)
 
@@ -3785,6 +3966,20 @@ Design filters and process sample sequences.
   audio\dsp\liquid_dsp\liquid_levinson(input__r input__p input__a input__e)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTES:
+  By definition _a[0] = 1.0
+
+  solve the Yule-Walker equations using Levinson-Durbin recursion
+  for _symmetric_ autocorrelation
+
+  NOTES:
+  By definition _a[0] = 1.0
+
+  </details>
+
   **C implementation:** [lpc.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Flpc.c&lang=en#line-78)
 
   Source: [lpc.c:69](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/lpc.c#L69) · [liquid.h:3195](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3195)
@@ -3802,6 +3997,17 @@ Design filters and process sample sequences.
   ```lm2
   audio\dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compute the linear prediction coefficients for an input signal _x
+  _e      :   prediction error variance, [size: _p+1 x 1]
+
+  compute the linear prediction coefficients for an input signal _x
+  _e      :   prediction error variance [size: _p+1 x 1]
+
+  </details>
 
   **C implementation:** [lpc.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Flpc.c&lang=en#line-39)
 

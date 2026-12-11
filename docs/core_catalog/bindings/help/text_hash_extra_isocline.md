@@ -41,6 +41,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_21b85d747195a51c"></a>
 ## `ic_add_completion`
 
+In a completion callback (usually from ic_complete_word()), use this function to add a completion. (the completion string is copied by isocline and do not need to be preserved or allocated).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -54,11 +56,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
 ```
 
-In a completion callback (usually from ic_complete_word()), use this function to add a completion. (the completion string is copied by isocline and do not need to be preserved or allocated).
-
-Returns `true` if the callback should continue trying to find more possible completions.
-If `false` is returned, the callback should try to return and not add more completions (for improved latency).
-
 **Native result:** `bool`.
 
 **Call shape [`ic_add_completion`](../ui.lm2#L11827):**
@@ -66,6 +63,14 @@ If `false` is returned, the callback should try to return and not add more compl
 ```lm2
 ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns `true` if the callback should continue trying to find more possible completions.
+If `false` is returned, the callback should try to return and not add more completions (for improved latency).
+
+</details>
 
 **C implementation:** [completions.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-274)
 
@@ -76,6 +81,8 @@ Source: [isocline.h:175](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 <a id="method-capi_786036d83e0e4089"></a>
 ## `ic_add_completion_ex`
+
+In a completion callback (usually from ic_complete_word()), use this function to add a completion. The `display` is used to display the completion in the completion menu, and `help` is displayed for hints for example. Both can be `NULL` for the default. (all are copied by isocline and do not need to be preserved or allocated).
 
 ### Arguments
 
@@ -92,11 +99,6 @@ Source: [isocline.h:175](https://github.com/daanx/isocline/blob/d55a58139badbe83
 bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help )
 ```
 
-In a completion callback (usually from ic_complete_word()), use this function to add a completion. The `display` is used to display the completion in the completion menu, and `help` is displayed for hints for example. Both can be `NULL` for the default. (all are copied by isocline and do not need to be preserved or allocated).
-
-Returns `true` if the callback should continue trying to find more possible completions.
-If `false` is returned, the callback should try to return and not add more completions (for improved latency).
-
 **Native result:** `bool`.
 
 **Call shape [`ic_add_completion_ex`](../ui.lm2#L11867):**
@@ -104,6 +106,14 @@ If `false` is returned, the callback should try to return and not add more compl
 ```lm2
 ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns `true` if the callback should continue trying to find more possible completions.
+If `false` is returned, the callback should try to return and not add more completions (for improved latency).
+
+</details>
 
 **C implementation:** [completions.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-278)
 
@@ -114,6 +124,8 @@ Source: [isocline.h:182](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 <a id="method-capi_9e8bb2abb1549007"></a>
 ## `ic_add_completion_prim`
+
+Primitive completion, cannot be used with most transformers (like `ic_complete_word` and `ic_complete_qword`). When completed, `delete_before` _bytes_ are deleted before the cursor position, `delete_after` _bytes_ are deleted after the cursor, and finally `completion` is inserted. The `display` is used to display the completion in the completion menu, and `help` is displayed with hinting. Both `display` and `help` can be NULL. (all are copied by isocline and do not need to be preserved or allocated).
 
 ### Arguments
 
@@ -132,11 +144,6 @@ Source: [isocline.h:182](https://github.com/daanx/isocline/blob/d55a58139badbe83
 bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help , long delete_before , long delete_after )
 ```
 
-Primitive completion, cannot be used with most transformers (like `ic_complete_word` and `ic_complete_qword`). When completed, `delete_before` _bytes_ are deleted before the cursor position, `delete_after` _bytes_ are deleted after the cursor, and finally `completion` is inserted. The `display` is used to display the completion in the completion menu, and `help` is displayed with hinting. Both `display` and `help` can be NULL. (all are copied by isocline and do not need to be preserved or allocated).
-
-Returns `true` if the callback should continue trying to find more possible completions.
-If `false` is returned, the callback should try to return and not add more completions (for improved latency).
-
 **Native result:** `bool`.
 
 **Call shape [`ic_add_completion_prim`](../ui.lm2#L11891):**
@@ -144,6 +151,14 @@ If `false` is returned, the callback should try to return and not add more compl
 ```lm2
 ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns `true` if the callback should continue trying to find more possible completions.
+If `false` is returned, the callback should try to return and not add more completions (for improved latency).
+
+</details>
 
 **C implementation:** [completions.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-282)
 
@@ -154,6 +169,8 @@ Source: [isocline.h:427](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 <a id="method-capi_74fe044a4c08fee3"></a>
 ## `ic_add_completions`
+
+In a completion callback (usually from ic_complete_word()), use this function to add completions. The `completions` array should be terminated with a NULL element, and all elements are added as completions if they start with `prefix`.
 
 ### Arguments
 
@@ -169,7 +186,16 @@ Source: [isocline.h:427](https://github.com/daanx/isocline/blob/d55a58139badbe83
 bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , const char * * completions )
 ```
 
-In a completion callback (usually from ic_complete_word()), use this function to add completions. The `completions` array should be terminated with a NULL element, and all elements are added as completions if they start with `prefix`.
+**Native result:** `bool`.
+
+**Call shape [`ic_add_completions`](../ui.lm2#L11908):**
+
+```lm2
+ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Returns `true` if the callback should continue trying to find more possible completions.
 If `false` is returned, the callback should try to return and not add more completions (for improved latency).
@@ -178,13 +204,7 @@ If `false` is returned, the callback should try to return and not add more compl
 Completer functions
 -------------------------------------------------------------
 
-**Native result:** `bool`.
-
-**Call shape [`ic_add_completions`](../ui.lm2#L11908):**
-
-```lm2
-ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
-```
+</details>
 
 **C implementation:** [completions.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-265)
 
@@ -196,6 +216,8 @@ Source: [completions.c:261](https://github.com/daanx/isocline/blob/d55a58139badb
 <a id="method-capi_f93fe91368a8df4e"></a>
 ## `ic_async_stop`
 
+------------------------------------------------------------- Interface -------------------------------------------------------------
+
 ### Arguments
 
 No arguments.
@@ -205,8 +227,6 @@ No arguments.
 ```c
 bool ic_async_stop ( void )
 ```
-
-------------------------------------------------------------- Interface -------------------------------------------------------------
 
 **Native result:** `bool`.
 
@@ -226,6 +246,8 @@ Source: [isocline.c:149](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_431c8368cb0a34c1"></a>
 ## `ic_char_is_digit`
 
+Convenience: character class for digits (`[0-9]`).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -238,8 +260,6 @@ Source: [isocline.c:149](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_char_is_digit ( const char * s , long len )
 ```
-
-Convenience: character class for digits (`[0-9]`).
 
 **Native result:** `bool`.
 
@@ -259,6 +279,8 @@ Source: [stringbuf.c:976](https://github.com/daanx/isocline/blob/d55a58139badbe8
 <a id="method-capi_4f68658d91d0157b"></a>
 ## `ic_char_is_filename_letter`
 
+Convenience: character class for filename letters (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -272,10 +294,6 @@ Source: [stringbuf.c:976](https://github.com/daanx/isocline/blob/d55a58139badbe8
 bool ic_char_is_filename_letter ( const char * s , long len )
 ```
 
-Convenience: character class for filename letters (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
-
-Convenience: character class for filename letters (`[^ \t\r\n`@$><=;|&{(]`).
-
 **Native result:** `bool`.
 
 **Call shape [`ic_char_is_filename_letter`](../ui.lm2#L11611):**
@@ -283,6 +301,13 @@ Convenience: character class for filename letters (`[^ \t\r\n`@$><=;|&{(]`).
 ```lm2
 ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convenience: character class for filename letters (`[^ \t\r\n`@$><=;|&{(]`).
+
+</details>
 
 **C implementation:** [stringbuf.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1005)
 
@@ -293,6 +318,8 @@ Source: [stringbuf.c:1004](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 <a id="method-capi_383867abf4cdf41d"></a>
 ## `ic_char_is_hexdigit`
+
+Convenience: character class for hexadecimal digits (`[A-Fa-f0-9]`).
 
 ### Arguments
 
@@ -306,8 +333,6 @@ Source: [stringbuf.c:1004](https://github.com/daanx/isocline/blob/d55a58139badbe
 ```c
 bool ic_char_is_hexdigit ( const char * s , long len )
 ```
-
-Convenience: character class for hexadecimal digits (`[A-Fa-f0-9]`).
 
 **Native result:** `bool`.
 
@@ -327,6 +352,8 @@ Source: [stringbuf.c:983](https://github.com/daanx/isocline/blob/d55a58139badbe8
 <a id="method-capi_10c607ac1a8c31d5"></a>
 ## `ic_char_is_idletter`
 
+Convenience: character class for identifier letters (`[A-Za-z0-9_-]` and any unicode > 0x80).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -339,8 +366,6 @@ Source: [stringbuf.c:983](https://github.com/daanx/isocline/blob/d55a58139badbe8
 ```c
 bool ic_char_is_idletter ( const char * s , long len )
 ```
-
-Convenience: character class for identifier letters (`[A-Za-z0-9_-]` and any unicode > 0x80).
 
 **Native result:** `bool`.
 
@@ -360,6 +385,8 @@ Source: [stringbuf.c:997](https://github.com/daanx/isocline/blob/d55a58139badbe8
 <a id="method-capi_b92b4ce8654985ba"></a>
 ## `ic_char_is_letter`
 
+Convenience: character class for letters (`[A-Za-z]` and any unicode > 0x80).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -372,8 +399,6 @@ Source: [stringbuf.c:997](https://github.com/daanx/isocline/blob/d55a58139badbe8
 ```c
 bool ic_char_is_letter ( const char * s , long len )
 ```
-
-Convenience: character class for letters (`[A-Za-z]` and any unicode > 0x80).
 
 **Native result:** `bool`.
 
@@ -393,6 +418,8 @@ Source: [stringbuf.c:990](https://github.com/daanx/isocline/blob/d55a58139badbe8
 <a id="method-capi_e821a131fb52d595"></a>
 ## `ic_char_is_nonseparator`
 
+Convenience: character class for non-separators.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -405,8 +432,6 @@ Source: [stringbuf.c:990](https://github.com/daanx/isocline/blob/d55a58139badbe8
 ```c
 bool ic_char_is_nonseparator ( const char * s , long len )
 ```
-
-Convenience: character class for non-separators.
 
 **Native result:** `bool`.
 
@@ -426,6 +451,8 @@ Source: [stringbuf.c:970](https://github.com/daanx/isocline/blob/d55a58139badbe8
 <a id="method-capi_179df7be17a1b099"></a>
 ## `ic_char_is_nonwhite`
 
+Convenience: character class for non-whitespace `[^ \t\r\n]`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -438,8 +465,6 @@ Source: [stringbuf.c:970](https://github.com/daanx/isocline/blob/d55a58139badbe8
 ```c
 bool ic_char_is_nonwhite ( const char * s , long len )
 ```
-
-Convenience: character class for non-whitespace `[^ \t\r\n]`.
 
 **Native result:** `bool`.
 
@@ -459,6 +484,8 @@ Source: [stringbuf.c:958](https://github.com/daanx/isocline/blob/d55a58139badbe8
 <a id="method-capi_d86adefe37be8572"></a>
 ## `ic_char_is_separator`
 
+Convenience: character class for separators. (``[ \t\r\n,.;:/\\(){}\[\]]``.) This is used for word boundaries in isocline.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -472,10 +499,6 @@ Source: [stringbuf.c:958](https://github.com/daanx/isocline/blob/d55a58139badbe8
 bool ic_char_is_separator ( const char * s , long len )
 ```
 
-Convenience: character class for separators. (``[ \t\r\n,.;:/\\(){}\[\]]``.) This is used for word boundaries in isocline.
-
-Convenience: character class for separators `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
-
 **Native result:** `bool`.
 
 **Call shape [`ic_char_is_separator`](../ui.lm2#L11654):**
@@ -483,6 +506,13 @@ Convenience: character class for separators `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
 ```lm2
 ui\terminal\isocline\ic_char_is_separator(input_s input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convenience: character class for separators `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
+
+</details>
 
 **C implementation:** [stringbuf.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-964)
 
@@ -493,6 +523,8 @@ Source: [stringbuf.c:963](https://github.com/daanx/isocline/blob/d55a58139badbe8
 
 <a id="method-capi_d8ef1e0e6a226db6"></a>
 ## `ic_char_is_white`
+
+Convenience: character class for whitespace `[ \t\r\n]`.
 
 ### Arguments
 
@@ -506,8 +538,6 @@ Source: [stringbuf.c:963](https://github.com/daanx/isocline/blob/d55a58139badbe8
 ```c
 bool ic_char_is_white ( const char * s , long len )
 ```
-
-Convenience: character class for whitespace `[ \t\r\n]`.
 
 **Native result:** `bool`.
 
@@ -541,6 +571,8 @@ Source: [stringbuf.c:951](https://github.com/daanx/isocline/blob/d55a58139badbe8
 <a id="method-capi_5905a580de9b7c96"></a>
 ## `ic_complete_filename`
 
+Complete a filename.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -555,8 +587,6 @@ Source: [stringbuf.c:951](https://github.com/daanx/isocline/blob/d55a58139badbe8
 void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , char dir_separator , const char * roots , const char * extensions )
 ```
 
-Complete a filename. Complete a filename given a semi-colon separated list of root directories `roots` and semi-colon separated list of possible extensions (excluding directories). If `roots` is NULL, the current directory is the root ("."). If `extensions` is NULL, any extension will match. Each root directory should _not_ end with a directory separator. If a directory is completed, the `dir_separator` is added at the end if it is not `0`. Usually the `dir_separator` is `/` but it can be set to `\\` on Windows systems. For example: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (This already uses ic_complete_quoted_word() so do not call it from inside a word handler).
-
 **Native result:** `void`.
 
 **Call shape [`ic_complete_filename`](../ui.lm2#L11848):**
@@ -564,6 +594,13 @@ Complete a filename. Complete a filename given a semi-colon separated list of ro
 ```lm2
 ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Complete a filename. Complete a filename given a semi-colon separated list of root directories `roots` and semi-colon separated list of possible extensions (excluding directories). If `roots` is NULL, the current directory is the root ("."). If `extensions` is NULL, any extension will match. Each root directory should _not_ end with a directory separator. If a directory is completed, the `dir_separator` is added at the end if it is not `0`. Usually the `dir_separator` is `/` but it can be set to `\\` on Windows systems. For example: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (This already uses ic_complete_quoted_word() so do not call it from inside a word handler).
+
+</details>
 
 **C implementation:** [completers.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-673)
 
@@ -574,6 +611,8 @@ Source: [isocline.h:199](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 <a id="method-capi_5c5092158630d737"></a>
 ## `ic_complete_qword`
+
+Complete a quoted _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function.
 
 ### Arguments
 
@@ -588,17 +627,24 @@ Source: [isocline.h:199](https://github.com/daanx/isocline/blob/d55a58139badbe83
 void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
 ```
 
-Complete a quoted _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function. The `prefix` passed to `fun` is modified to be unquoted and unescaped, and any results from `ic_add_completion` are automatically quoted and escaped again. For example, completing `hello world`, the `fun` always just completes `hel` or `hello w` to `hello world`, but depending on user input, it will complete as: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` with proper quotes and escapes. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used.
-
 **Native result:** `void`.
-
-see: ic_complete_quoted_word() to customize the word boundary, quotes etc.
 
 **Call shape [`ic_complete_qword`](../ui.lm2#L11949):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Complete a quoted _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function.
+
+The `prefix` passed to `fun` is modified to be unquoted and unescaped, and any results from `ic_add_completion` are automatically quoted and escaped again. For example, completing `hello world`, the `fun` always just completes `hel` or `hello w` to `hello world`, but depending on user input, it will complete as: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` with proper quotes and escapes. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used.
+
+see: ic_complete_quoted_word() to customize the word boundary, quotes etc.
+
+</details>
 
 **C implementation:** [completers.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-126)
 
@@ -609,6 +655,8 @@ Source: [isocline.h:234](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 <a id="method-capi_348e806bef8cd59e"></a>
 ## `ic_complete_qword_ex`
+
+Complete a _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function. The `is_word_char` is a set of characters that are part of a "word". Use NULL for the default (`&ic_char_is_nonseparator`). The `escape_char` is the escaping character, usually `\` but use 0 to not have escape characters. The `quote_chars` define the quotes, use NULL for the default `"\'\""` quotes.
 
 ### Arguments
 
@@ -625,17 +673,20 @@ Source: [isocline.h:234](https://github.com/daanx/isocline/blob/d55a58139badbe83
 void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t fun , ic_is_char_class_fun_t * is_word_char , char escape_char , const char * quote_chars )
 ```
 
-Complete a _word_. Calls the user provided function `fun` to complete while taking care of quotes and escape characters. Almost all user provided completers should use this function. The `is_word_char` is a set of characters that are part of a "word". Use NULL for the default (`&ic_char_is_nonseparator`). The `escape_char` is the escaping character, usually `\` but use 0 to not have escape characters. The `quote_chars` define the quotes, use NULL for the default `"\'\""` quotes.
-
 **Native result:** `void`.
-
-see: ic_complete_word() which uses the default values for `non_word_chars`, `quote_chars` and `\` for escape characters.
 
 **Call shape [`ic_complete_qword_ex`](../ui.lm2#L11931):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: ic_complete_word() which uses the default values for `non_word_chars`, `quote_chars` and `\` for escape characters.
+
+</details>
 
 Source: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L255) · [isocline.h:262](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L262)
 
@@ -644,6 +695,8 @@ Source: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 <a id="method-capi_1d78493910db1d65"></a>
 ## `ic_complete_word`
+
+Complete a _word_ (i.e. _token_). Calls the user provided function `fun` to complete on the current _word_. Almost all user provided completers should use this function. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used. The `prefix` passed to `fun` is modified to only contain the current word, and any results from `ic_add_completion` are automatically adjusted to replace that part. For example, on the input "hello w", a the user `fun` only gets `w` and can just complete with "world" resulting in "hello world" without needing to consider `delete_before` etc.
 
 ### Arguments
 
@@ -658,17 +711,20 @@ Source: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83
 void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
 ```
 
-Complete a _word_ (i.e. _token_). Calls the user provided function `fun` to complete on the current _word_. Almost all user provided completers should use this function. If `is_word_char` is NULL, the default `&ic_char_is_nonseparator` is used. The `prefix` passed to `fun` is modified to only contain the current word, and any results from `ic_add_completion` are automatically adjusted to replace that part. For example, on the input "hello w", a the user `fun` only gets `w` and can just complete with "world" resulting in "hello world" without needing to consider `delete_before` etc.
-
 **Native result:** `void`.
-
-see: ic_complete_qword() for completing quoted and escaped tokens.
 
 **Call shape [`ic_complete_word`](../ui.lm2#L11961):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: ic_complete_qword() for completing quoted and escaped tokens.
+
+</details>
 
 **C implementation:** [completers.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=en#line-40)
 
@@ -679,6 +735,8 @@ Source: [isocline.h:222](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 <a id="method-capi_629408f068cd8c4f"></a>
 ## `ic_completion_arg`
+
+Get the completion argument passed to `ic_set_completer`.
 
 ### Arguments
 
@@ -691,8 +749,6 @@ Source: [isocline.h:222](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void * ic_completion_arg ( const ic_completion_env_t * cenv )
 ```
-
-Get the completion argument passed to `ic_set_completer`.
 
 **Native result:** `void *`.
 
@@ -737,6 +793,8 @@ Source: [isocline.h:415](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_8b28f10be45f8b3b"></a>
 ## `ic_enable_auto_tab`
 
+Disable or enable automatic tab completion after a completion to expand as far as possible if the completions are unique. (disabled by default). Returns the previous setting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -748,8 +806,6 @@ Source: [isocline.h:415](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_auto_tab ( bool enable )
 ```
-
-Disable or enable automatic tab completion after a completion to expand as far as possible if the completions are unique. (disabled by default). Returns the previous setting.
 
 **Native result:** `bool`.
 
@@ -769,6 +825,8 @@ Source: [isocline.h:350](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_80c8c2b51174a179"></a>
 ## `ic_enable_beep`
 
+Disable or enable sound (enabled by default). A beep is used when tab cannot find any completion for example. Returns the previous setting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -780,8 +838,6 @@ Source: [isocline.h:350](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_beep ( bool enable )
 ```
-
-Disable or enable sound (enabled by default). A beep is used when tab cannot find any completion for example. Returns the previous setting.
 
 **Native result:** `bool`.
 
@@ -801,6 +857,8 @@ Source: [isocline.h:337](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_e8b4777b3c3a90ca"></a>
 ## `ic_enable_brace_insertion`
 
+Enable automatic brace insertion (enabled by default).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -812,8 +870,6 @@ Source: [isocline.h:337](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_brace_insertion ( bool enable )
 ```
-
-Enable automatic brace insertion (enabled by default).
 
 **Native result:** `bool`.
 
@@ -833,6 +889,8 @@ Source: [isocline.h:395](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_15dd6f79bd8d6688"></a>
 ## `ic_enable_brace_matching`
 
+Enable highlighting of matching braces (and error highlight unmatched braces).`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -844,8 +902,6 @@ Source: [isocline.h:395](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_brace_matching ( bool enable )
 ```
-
-Enable highlighting of matching braces (and error highlight unmatched braces).`
 
 **Native result:** `bool`.
 
@@ -865,6 +921,8 @@ Source: [isocline.h:388](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_24d07236d0cdd56d"></a>
 ## `ic_enable_color`
 
+Disable or enable color output (enabled by default). Returns the previous setting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -876,8 +934,6 @@ Source: [isocline.h:388](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_color ( bool enable )
 ```
-
-Disable or enable color output (enabled by default). Returns the previous setting.
 
 **Native result:** `bool`.
 
@@ -911,6 +967,8 @@ Source: [isocline.h:342](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_622cbac067f022e1"></a>
 ## `ic_enable_completion_preview`
 
+Disable or enable preview of a completion selection (enabled by default) Returns the previous setting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -922,8 +980,6 @@ Source: [isocline.h:342](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_completion_preview ( bool enable )
 ```
-
-Disable or enable preview of a completion selection (enabled by default) Returns the previous setting.
 
 **Native result:** `bool`.
 
@@ -943,6 +999,8 @@ Source: [isocline.h:355](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_2a95c471382a3a05"></a>
 ## `ic_enable_highlight`
 
+Disable or enable syntax highlighting (enabled by default). This applies regardless whether a syntax highlighter callback was set (`ic_set_highlighter`) Returns the previous setting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -954,8 +1012,6 @@ Source: [isocline.h:355](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_highlight ( bool enable )
 ```
-
-Disable or enable syntax highlighting (enabled by default). This applies regardless whether a syntax highlighter callback was set (`ic_set_highlighter`) Returns the previous setting.
 
 **Native result:** `bool`.
 
@@ -975,6 +1031,8 @@ Source: [isocline.h:377](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_2322d43fc14d4e73"></a>
 ## `ic_enable_hint`
 
+Disable or enable hinting (enabled by default) Shows a hint inline when there is a single possible completion.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -986,8 +1044,6 @@ Source: [isocline.h:377](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_hint ( bool enable )
 ```
-
-Disable or enable hinting (enabled by default) Shows a hint inline when there is a single possible completion.
 
 **Result:** the previous setting.
 
@@ -1021,6 +1077,8 @@ Source: [isocline.h:369](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_a2e86ada4ec39d1c"></a>
 ## `ic_enable_history_duplicates`
 
+Disable or enable duplicate entries in the history (disabled by default). Returns the previous setting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1032,8 +1090,6 @@ Source: [isocline.h:369](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_history_duplicates ( bool enable )
 ```
-
-Disable or enable duplicate entries in the history (disabled by default). Returns the previous setting.
 
 **Native result:** `bool`.
 
@@ -1067,6 +1123,8 @@ Source: [isocline.h:346](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_dfc58e9acc2bffe6"></a>
 ## `ic_enable_inline_help`
 
+Disable or enable display of short help messages for history search etc. (full help is always dispayed when pressing F1 regardless of this setting)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1078,8 +1136,6 @@ Source: [isocline.h:346](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_inline_help ( bool enable )
 ```
-
-Disable or enable display of short help messages for history search etc. (full help is always dispayed when pressing F1 regardless of this setting)
 
 **Result:** the previous setting.
 
@@ -1099,6 +1155,8 @@ Source: [isocline.h:364](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_422d348f9b1d291d"></a>
 ## `ic_enable_multiline`
 
+Disable or enable multi-line input (enabled by default). Returns the previous setting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1110,8 +1168,6 @@ Source: [isocline.h:364](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_multiline ( bool enable )
 ```
-
-Disable or enable multi-line input (enabled by default). Returns the previous setting.
 
 **Native result:** `bool`.
 
@@ -1131,6 +1187,8 @@ Source: [isocline.h:333](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_98333dcc06c73619"></a>
 ## `ic_enable_multiline_indent`
 
+Disable or enable automatic identation of continuation lines in multiline input so it aligns with the initial prompt. Returns the previous setting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1142,8 +1200,6 @@ Source: [isocline.h:333](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_enable_multiline_indent ( bool enable )
 ```
-
-Disable or enable automatic identation of continuation lines in multiline input so it aligns with the initial prompt. Returns the previous setting.
 
 **Native result:** `bool`.
 
@@ -1163,6 +1219,8 @@ Source: [isocline.h:359](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_687bed36b02f2175"></a>
 ## `ic_free`
 
+Free a potentially custom alloc'd pointer (in particular, the result returned from `ic_readline`)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1172,8 +1230,6 @@ Source: [isocline.h:359](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_free ( void * p )
 ```
-
-Free a potentially custom alloc'd pointer (in particular, the result returned from `ic_readline`)
 
 **Native result:** `void`.
 
@@ -1206,6 +1262,8 @@ Source: [isocline.h:612](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_5f0f01bf97f0d71a"></a>
 ## `ic_get_continuation_prompt_marker`
 
+Get the current continuation prompt marker.
+
 ### Arguments
 
 No arguments.
@@ -1215,8 +1273,6 @@ No arguments.
 ```c
 const char * ic_get_continuation_prompt_marker ( void )
 ```
-
-Get the current continuation prompt marker.
 
 **Native result:** `const char *`.
 
@@ -1236,6 +1292,8 @@ Source: [isocline.h:330](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_2b0d81eabe873216"></a>
 ## `ic_get_prompt_marker`
 
+Get the current prompt marker.
+
 ### Arguments
 
 No arguments.
@@ -1245,8 +1303,6 @@ No arguments.
 ```c
 const char * ic_get_prompt_marker ( void )
 ```
-
-Get the current prompt marker.
 
 **Native result:** `const char *`.
 
@@ -1266,6 +1322,8 @@ Source: [isocline.h:327](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_997c2493e3e5d4c7"></a>
 ## `ic_has_completions`
 
+Do we have already some completions?
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1277,8 +1335,6 @@ Source: [isocline.h:327](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 bool ic_has_completions ( const ic_completion_env_t * cenv )
 ```
-
-Do we have already some completions?
 
 **Native result:** `bool`.
 
@@ -1312,6 +1368,8 @@ Source: [isocline.h:420](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_9741ce80f92e34e8"></a>
 ## `ic_highlight`
 
+Set the style of characters starting at position `pos`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1324,8 +1382,6 @@ Source: [isocline.h:420](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const char * style )
 ```
-
-Set the style of characters starting at position `pos`.
 
 **Native result:** `void`.
 
@@ -1345,6 +1401,8 @@ Source: [isocline.h:283](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_d7f50b7bf1ecd77c"></a>
 ## `ic_highlight_formatted`
 
+Experimental: Convenience function for highlighting with bbcodes. Can be called in a `ic_highlight_fun_t` callback to colorize the `input` using the the provided `formatted` input that is the styled `input` with bbcodes. The content of `formatted` without bbcode tags should match `input` exactly.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1356,8 +1414,6 @@ Source: [isocline.h:283](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , const char * formatted )
 ```
-
-Experimental: Convenience function for highlighting with bbcodes. Can be called in a `ic_highlight_fun_t` callback to colorize the `input` using the the provided `formatted` input that is the styled `input` with bbcodes. The content of `formatted` without bbcode tags should match `input` exactly.
 
 **Native result:** `void`.
 
@@ -1377,6 +1433,8 @@ Source: [isocline.h:290](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_500d39e44a73e125"></a>
 ## `ic_history_add`
 
+Add an entry to the history
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1386,8 +1444,6 @@ Source: [isocline.h:290](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_history_add ( const char * entry )
 ```
-
-Add an entry to the history
 
 **Native result:** `void`.
 
@@ -1407,6 +1463,8 @@ Source: [isocline.h:140](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_abff5f08250e384c"></a>
 ## `ic_history_clear`
 
+Clear the history.
+
 ### Arguments
 
 No arguments.
@@ -1414,8 +1472,6 @@ No arguments.
 ```c
 void ic_history_clear ( void )
 ```
-
-Clear the history.
 
 **Native result:** `void`.
 
@@ -1435,6 +1491,8 @@ Source: [isocline.h:137](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_7421b425a9a54bdf"></a>
 ## `ic_history_remove_last`
 
+Remove the last entry in the history. The last returned input from ic_readline() is automatically added to the history; this function removes it.
+
 ### Arguments
 
 No arguments.
@@ -1442,8 +1500,6 @@ No arguments.
 ```c
 void ic_history_remove_last ( void )
 ```
-
-Remove the last entry in the history. The last returned input from ic_readline() is automatically added to the history; this function removes it.
 
 **Native result:** `void`.
 
@@ -1463,6 +1519,8 @@ Source: [isocline.h:133](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_657f2b3320c8eced"></a>
 ## `ic_init_custom_alloc`
 
+Initialize with custom allocation functions. This must be called as the first function in a program!
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1475,8 +1533,6 @@ Source: [isocline.h:133](https://github.com/daanx/isocline/blob/d55a58139badbe83
 void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _realloc , ic_free_fun_t * _free )
 ```
 
-Initialize with custom allocation functions. This must be called as the first function in a program!
-
 **Native result:** `void`.
 
 **Call form `ic_init_custom_alloc`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
@@ -1488,6 +1544,8 @@ Source: [isocline.h:608](https://github.com/daanx/isocline/blob/d55a58139badbe83
 
 <a id="method-capi_bfb5c7eccd0dffdb"></a>
 ## `ic_is_token`
+
+Convenience: If this is a token start, return the length. Otherwise return 0.
 
 ### Arguments
 
@@ -1503,10 +1561,6 @@ Source: [isocline.h:608](https://github.com/daanx/isocline/blob/d55a58139badbe83
 long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char )
 ```
 
-Convenience: If this is a token start, return the length. Otherwise return 0.
-
-Convenience: If this is a token start, returns the length (or <= 0 if not found).
-
 **Native result:** `long`.
 
 **Call shape [`ic_is_token`](../ui.lm2#L11697):**
@@ -1514,6 +1568,13 @@ Convenience: If this is a token start, returns the length (or <= 0 if not found)
 ```lm2
 ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convenience: If this is a token start, returns the length (or <= 0 if not found).
+
+</details>
 
 **C implementation:** [stringbuf.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1012)
 
@@ -1524,6 +1585,8 @@ Source: [stringbuf.c:1011](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 <a id="method-capi_641e05dcd89c8be1"></a>
 ## `ic_istarts_with`
+
+Convenience: does a string `s` starts with a given `prefix` ignoring (ascii) case?
 
 ### Arguments
 
@@ -1537,8 +1600,6 @@ Source: [stringbuf.c:1011](https://github.com/daanx/isocline/blob/d55a58139badbe
 ```c
 bool ic_istarts_with ( const char * s , const char * prefix )
 ```
-
-Convenience: does a string `s` starts with a given `prefix` ignoring (ascii) case?
 
 **Native result:** `bool`.
 
@@ -1558,6 +1619,8 @@ Source: [isocline.h:458](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_5e2f6139bac65a1b"></a>
 ## `ic_malloc`
 
+Allocate using the current memory allocator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1569,8 +1632,6 @@ Source: [isocline.h:458](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void * ic_malloc ( size_t sz )
 ```
-
-Allocate using the current memory allocator.
 
 **Native result:** `void *`.
 
@@ -1602,6 +1663,8 @@ Source: [isocline.h:615](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_6ec3857fc0d04bd9"></a>
 ## `ic_match_any_token`
 
+Convenience: Do any of the specified tokens match? Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes). E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` returns 0. while `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` returns 4.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1617,13 +1680,6 @@ Source: [isocline.h:615](https://github.com/daanx/isocline/blob/d55a58139badbe83
 long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * * tokens )
 ```
 
-Convenience: Do any of the specified tokens match? Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes). E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` returns 0. while `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` returns 4.
-
-Convenience: Do any of the specified tokens match?
-Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes).
-Ensures not to match prefixes or suffixes.
-E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` returns 0.
-
 **Native result:** `long`.
 
 **Call shape [`ic_match_any_token`](../ui.lm2#L11735):**
@@ -1631,6 +1687,16 @@ E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` r
 ```lm2
 ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convenience: Do any of the specified tokens match?
+Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes).
+Ensures not to match prefixes or suffixes.
+E.g. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` returns 0.
+
+</details>
 
 **C implementation:** [stringbuf.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1045)
 
@@ -1641,6 +1707,8 @@ Source: [stringbuf.c:1041](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 <a id="method-capi_d6fdec3a5dc59fb4"></a>
 ## `ic_match_token`
+
+Convenience: Does this match the specified token? Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes). E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0. while `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` returns 3.
 
 ### Arguments
 
@@ -1657,12 +1725,6 @@ Source: [stringbuf.c:1041](https://github.com/daanx/isocline/blob/d55a58139badbe
 long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * token )
 ```
 
-Convenience: Does this match the specified token? Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes). E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0. while `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` returns 3.
-
-Convenience: Does this match the specified token?
-Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes).
-E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0.
-
 **Native result:** `long`.
 
 **Call shape [`ic_match_token`](../ui.lm2#L11716):**
@@ -1670,6 +1732,15 @@ E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0.
 ```lm2
 ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convenience: Does this match the specified token?
+Ensures not to match prefixes or suffixes, and returns the length of the match (in bytes).
+E.g. `ic_match_token("function",0,&ic_char_is_letter,"fun")` returns 0.
+
+</details>
 
 **C implementation:** [stringbuf.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-1030)
 
@@ -1680,6 +1751,8 @@ Source: [stringbuf.c:1027](https://github.com/daanx/isocline/blob/d55a58139badbe
 
 <a id="method-capi_9281e5076b28b044"></a>
 ## `ic_next_char`
+
+Convenience: return the position of the next code point in a UTF-8 string `s` from postion `pos`. Returns `-1` if `pos < 0` or `pos >= strlen(s)` (or other errors).
 
 ### Arguments
 
@@ -1693,8 +1766,6 @@ Source: [stringbuf.c:1027](https://github.com/daanx/isocline/blob/d55a58139badbe
 ```c
 long ic_next_char ( const char * s , long pos )
 ```
-
-Convenience: return the position of the next code point in a UTF-8 string `s` from postion `pos`. Returns `-1` if `pos < 0` or `pos >= strlen(s)` (or other errors).
 
 **Native result:** `long`.
 
@@ -1714,6 +1785,8 @@ Source: [isocline.h:451](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_7bf81d9788fd6f6e"></a>
 ## `ic_prev_char`
 
+------------------------------------------------------------- String helpers -------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1726,8 +1799,6 @@ Source: [isocline.h:451](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 long ic_prev_char ( const char * s , long pos )
 ```
-
-------------------------------------------------------------- String helpers -------------------------------------------------------------
 
 **Native result:** `long`.
 
@@ -1787,6 +1858,8 @@ Source: [isocline.h:92](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 <a id="method-capi_2e76b63a2d3af3e1"></a>
 ## `ic_printf`
 
+Print formatted with bbcode markup.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1800,13 +1873,16 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 void ic_printf ( const char * fmt , ... )
 ```
 
-Print formatted with bbcode markup.
-
 **Native result:** `void`.
+
+**Call form `ic_printf`:** variadic arguments require a finite typed specialization
+
+<details>
+<summary>Details from the library documentation</summary>
 
 see: ic_print()
 
-**Call form `ic_printf`:** variadic arguments require a finite typed specialization
+</details>
 
 **C implementation:** [isocline.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-111)
 
@@ -1818,6 +1894,8 @@ Source: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 <a id="method-capi_8622c71372dcb45a"></a>
 ## `ic_println`
 
+Print with bbcode markup ending with a newline.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1828,11 +1906,7 @@ Source: [isocline.h:98](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 void ic_println ( const char * s )
 ```
 
-Print with bbcode markup ending with a newline.
-
 **Native result:** `void`.
-
-see: ic_print()
 
 **Call shape [`ic_println`](../ui.lm2#L11435):**
 
@@ -1853,6 +1927,13 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+see: ic_print()
+
+</details>
+
 **C implementation:** [isocline.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-128)
 
 Source: [isocline.h:94](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L94) · [isocline.h:96](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L96)
@@ -1862,6 +1943,8 @@ Source: [isocline.h:94](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 
 <a id="method-capi_209ce23533dedb8d"></a>
 ## `ic_readline`
+
+Read input from the user using rich editing abilities.
 
 ### Arguments
 
@@ -1875,8 +1958,6 @@ Source: [isocline.h:94](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 char * ic_readline ( const char * prompt_text )
 ```
 
-Read input from the user using rich editing abilities.
-
 **Result:** the heap allocated input on succes, which should be `free`d by the caller.
 Returns NULL on error, or if the user typed ctrl+d or ctrl+c.
 
@@ -1885,8 +1966,6 @@ If the standard input (`stdin`) has no editing capability
 the input is read directly from the input stream up to the
 next line without editing capability.
 See also `ic_set_prompt_marker`(), `ic_style_def`()
-
-see: ic_set_prompt_marker(), ic_style_def()
 
 **Call shape [`ic_readline`](../ui.lm2#L11392):**
 
@@ -1906,6 +1985,13 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+see: ic_set_prompt_marker(), ic_style_def()
+
+</details>
+
 **C implementation:** [isocline.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-58)
 
 Source: [isocline.h:51](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L51) · [isocline.h:64](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L64)
@@ -1915,6 +2001,8 @@ Source: [isocline.h:51](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 
 <a id="method-capi_3452f8f3be11817e"></a>
 ## `ic_readline_ex`
+
+------------------------------------------------------------- Readline with temporary completer and highlighter -------------------------------------------------------------
 
 ### Arguments
 
@@ -1931,8 +2019,6 @@ Source: [isocline.h:51](https://github.com/daanx/isocline/blob/d55a58139badbe83d
 ```c
 char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * completer , void * completer_arg , ic_highlight_fun_t * highlighter , void * highlighter_arg )
 ```
-
-------------------------------------------------------------- Readline with temporary completer and highlighter -------------------------------------------------------------
 
 **Native result:** `char *`.
 
@@ -1952,6 +2038,8 @@ Source: [isocline.c:455](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_3393fa33dc42a126"></a>
 ## `ic_set_default_completer`
 
+Set the default completion handler.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1962,8 +2050,6 @@ Source: [isocline.c:455](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )
 ```
-
-Set the default completion handler.
 
 **Native result:** `void`.
 
@@ -1983,6 +2069,8 @@ Source: [isocline.h:167](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_8d62eb5031ab95ec"></a>
 ## `ic_set_default_highlighter`
 
+Set a syntax highlighter. There can only be one highlight function, setting it again disables the previous one.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1993,8 +2081,6 @@ Source: [isocline.h:167](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg )
 ```
-
-Set a syntax highlighter. There can only be one highlight function, setting it again disables the previous one.
 
 **Native result:** `void`.
 
@@ -2014,6 +2100,8 @@ Source: [isocline.h:279](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_92c9323cfd89adde"></a>
 ## `ic_set_hint_delay`
 
+Set millisecond delay before a hint is displayed. Can be zero. (500ms by default).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2025,8 +2113,6 @@ Source: [isocline.h:279](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 long ic_set_hint_delay ( long delay_ms )
 ```
-
-Set millisecond delay before a hint is displayed. Can be zero. (500ms by default).
 
 **Native result:** `long`.
 
@@ -2075,6 +2161,8 @@ Source: [isocline.h:131](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_a50a297a2d4013fe"></a>
 ## `ic_set_insertion_braces`
 
+Set matching brace pairs for automatic insertion. Pass `NULL` for the default `()[]{}\"\"''`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2084,8 +2172,6 @@ Source: [isocline.h:131](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_set_insertion_braces ( const char * brace_pairs )
 ```
-
-Set matching brace pairs for automatic insertion. Pass `NULL` for the default `()[]{}\"\"''`
 
 **Native result:** `void`.
 
@@ -2105,6 +2191,8 @@ Source: [isocline.h:398](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_80a212c5dc28c113"></a>
 ## `ic_set_matching_braces`
 
+Set matching brace pairs. Pass `NULL` for the default `"()[]{}"`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2114,8 +2202,6 @@ Source: [isocline.h:398](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_set_matching_braces ( const char * brace_pairs )
 ```
-
-Set matching brace pairs. Pass `NULL` for the default `"()[]{}"`.
 
 **Native result:** `void`.
 
@@ -2164,6 +2250,8 @@ Source: [isocline.h:325](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_6c5fcf7acf42bfcd"></a>
 ## `ic_set_tty_esc_delay`
 
+Set millisecond delay for reading escape sequences in order to distinguish a lone ESC from the start of a escape sequence. The defaults are 100ms and 10ms, but it may be increased if working with very slow terminals.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2174,8 +2262,6 @@ Source: [isocline.h:325](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
 ```
-
-Set millisecond delay for reading escape sequences in order to distinguish a lone ESC from the start of a escape sequence. The defaults are 100ms and 10ms, but it may be increased if working with very slow terminals.
 
 **Native result:** `void`.
 
@@ -2195,6 +2281,8 @@ Source: [isocline.h:383](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_687d1351069a49c0"></a>
 ## `ic_starts_with`
 
+Convenience: does a string `s` starts with a given `prefix` ?
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2208,12 +2296,6 @@ Source: [isocline.h:383](https://github.com/daanx/isocline/blob/d55a58139badbe83
 bool ic_starts_with ( const char * s , const char * prefix )
 ```
 
-Convenience: does a string `s` starts with a given `prefix` ?
-
--------------------------------------------------------------
-String matching
--------------------------------------------------------------
-
 **Native result:** `bool`.
 
 **Call shape [`ic_starts_with`](../ui.lm2#L11421):**
@@ -2221,6 +2303,15 @@ String matching
 ```lm2
 ui\terminal\isocline\ic_starts_with(input_s input_prefix)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+-------------------------------------------------------------
+String matching
+-------------------------------------------------------------
+
+</details>
 
 **C implementation:** [common.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-80)
 
@@ -2231,6 +2322,8 @@ Source: [common.c:76](https://github.com/daanx/isocline/blob/d55a58139badbe83d61
 
 <a id="method-capi_5c9430ea973b3a65"></a>
 ## `ic_stop_completing`
+
+Do we already have enough completions and should we return if possible? (for improved latency)
 
 ### Arguments
 
@@ -2243,8 +2336,6 @@ Source: [common.c:76](https://github.com/daanx/isocline/blob/d55a58139badbe83d61
 ```c
 bool ic_stop_completing ( const ic_completion_env_t * cenv )
 ```
-
-Do we already have enough completions and should we return if possible? (for improved latency)
 
 **Native result:** `bool`.
 
@@ -2278,6 +2369,8 @@ Source: [isocline.h:423](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_cbe84f70431e3246"></a>
 ## `ic_strdup`
 
+Duplicate a string using the current memory allocator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2289,8 +2382,6 @@ Source: [isocline.h:423](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 const char * ic_strdup ( const char * s )
 ```
-
-Duplicate a string using the current memory allocator.
 
 **Native result:** `const char *`.
 
@@ -2310,6 +2401,8 @@ Source: [isocline.h:618](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_38e0ba10921e93bd"></a>
 ## `ic_style_close`
 
+End a global style.
+
 ### Arguments
 
 No arguments.
@@ -2317,8 +2410,6 @@ No arguments.
 ```c
 void ic_style_close ( void )
 ```
-
-End a global style.
 
 **Native result:** `void`.
 
@@ -2351,6 +2442,8 @@ Source: [isocline.h:116](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_5f3f2441b053e3a5"></a>
 ## `ic_style_def`
 
+Define or redefine a style.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2361,8 +2454,6 @@ Source: [isocline.h:116](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_style_def ( const char * style_name , const char * fmt )
 ```
-
-Define or redefine a style.
 
 **Native result:** `void`.
 
@@ -2382,6 +2473,8 @@ Source: [isocline.h:106](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_b111cd99f579832a"></a>
 ## `ic_style_open`
 
+Start a global style that is only reset when calling a matching ic_style_close().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2391,8 +2484,6 @@ Source: [isocline.h:106](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_style_open ( const char * fmt )
 ```
-
-Start a global style that is only reset when calling a matching ic_style_close().
 
 **Native result:** `void`.
 
@@ -2425,6 +2516,8 @@ Source: [isocline.h:113](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_28cc46224cff211a"></a>
 ## `ic_term_bold`
 
+Set text attribute to bold.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2434,8 +2527,6 @@ Source: [isocline.h:113](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_bold ( bool enable )
 ```
-
-Set text attribute to bold.
 
 **Native result:** `void`.
 
@@ -2455,6 +2546,8 @@ Source: [isocline.h:548](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_3006fe08e240fc02"></a>
 ## `ic_term_color_ansi`
 
+Set text attribute to ansi color palette index between 0 and 255 (or 256 for the ANSI "default" color). (auto matched to smaller palette if not supported)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2465,8 +2558,6 @@ Source: [isocline.h:548](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_color_ansi ( bool foreground , int color )
 ```
-
-Set text attribute to ansi color palette index between 0 and 255 (or 256 for the ANSI "default" color). (auto matched to smaller palette if not supported)
 
 **Native result:** `void`.
 
@@ -2486,6 +2577,8 @@ Source: [isocline.h:560](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_e466eb5c034acf7b"></a>
 ## `ic_term_color_rgb`
 
+Set text attribute to 24-bit RGB color (between `0x000000` and `0xFFFFFF`). (auto matched to smaller palette if not supported)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2496,8 +2589,6 @@ Source: [isocline.h:560](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_color_rgb ( bool foreground , uint32_t color )
 ```
-
-Set text attribute to 24-bit RGB color (between `0x000000` and `0xFFFFFF`). (auto matched to smaller palette if not supported)
 
 **Native result:** `void`.
 
@@ -2517,6 +2608,8 @@ Source: [isocline.h:564](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_e446d263db9c2f4d"></a>
 ## `ic_term_done`
 
+Call this when done with the terminal functions.
+
 ### Arguments
 
 No arguments.
@@ -2524,8 +2617,6 @@ No arguments.
 ```c
 void ic_term_done ( void )
 ```
-
-Call this when done with the terminal functions.
 
 **Native result:** `void`.
 
@@ -2545,6 +2636,8 @@ Source: [isocline.h:524](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_a173d8b3151bc214"></a>
 ## `ic_term_flush`
 
+Flush the terminal output. (happens automatically on newline characters ('\n') as well).
+
 ### Arguments
 
 No arguments.
@@ -2552,8 +2645,6 @@ No arguments.
 ```c
 void ic_term_flush ( void )
 ```
-
-Flush the terminal output. (happens automatically on newline characters ('\n') as well).
 
 **Native result:** `void`.
 
@@ -2573,6 +2664,8 @@ Source: [isocline.h:527](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_fbf6ed1ab4f53088"></a>
 ## `ic_term_get_color_bits`
 
+Get the palette used by the terminal: This is usually initialized from the COLORTERM environment variable. The possible values of COLORTERM for each palette are given in parenthesis.
+
 ### Arguments
 
 No arguments.
@@ -2583,14 +2676,6 @@ No arguments.
 int ic_term_get_color_bits ( void )
 ```
 
-Get the palette used by the terminal: This is usually initialized from the COLORTERM environment variable. The possible values of COLORTERM for each palette are given in parenthesis.
-
-- 1: monochrome (`monochrome`)
-- 3: old ANSI terminal with 8 colors, using bold for bright (`8color`/`3bit`)
-- 4: regular ANSI terminal with 16 colors.     (`16color`/`4bit`)
-- 8: terminal with ANSI 256 color palette.     (`256color`/`8bit`)
-- 24: true-color terminal with full RGB colors. (`truecolor`/`24bit`/`direct`)
-
 **Native result:** `int`.
 
 **Call shape [`ic_term_get_color_bits`](../ui.lm2#L12142):**
@@ -2598,6 +2683,17 @@ Get the palette used by the terminal: This is usually initialized from the COLOR
 ```lm2
 ui\terminal\isocline\ic_term_get_color_bits()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+- 1: monochrome (`monochrome`)
+- 3: old ANSI terminal with 8 colors, using bold for bright (`8color`/`3bit`)
+- 4: regular ANSI terminal with 16 colors.     (`16color`/`4bit`)
+- 8: terminal with ANSI 256 color palette.     (`256color`/`8bit`)
+- 24: true-color terminal with full RGB colors. (`truecolor`/`24bit`/`direct`)
+
+</details>
 
 **C implementation:** [isocline.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-414)
 
@@ -2609,6 +2705,8 @@ Source: [isocline.h:571](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_3957c08faa95c2f2"></a>
 ## `ic_term_init`
 
+------------------------------------------------------------- Terminal -------------------------------------------------------------
+
 ### Arguments
 
 No arguments.
@@ -2616,8 +2714,6 @@ No arguments.
 ```c
 void ic_term_init ( void )
 ```
-
-------------------------------------------------------------- Terminal -------------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -2637,6 +2733,8 @@ Source: [isocline.c:355](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_29f3f8112c79c04e"></a>
 ## `ic_term_italic`
 
+Set text attribute to italic.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2646,8 +2744,6 @@ Source: [isocline.c:355](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_italic ( bool enable )
 ```
-
-Set text attribute to italic.
 
 **Native result:** `void`.
 
@@ -2667,6 +2763,8 @@ Source: [isocline.h:554](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_fd31b148a34a0d13"></a>
 ## `ic_term_reset`
 
+Reset the text attributes.
+
 ### Arguments
 
 No arguments.
@@ -2674,8 +2772,6 @@ No arguments.
 ```c
 void ic_term_reset ( void )
 ```
-
-Reset the text attributes.
 
 **Native result:** `void`.
 
@@ -2695,6 +2791,8 @@ Source: [isocline.h:568](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_e1e6569a5de43718"></a>
 ## `ic_term_reverse`
 
+Set text attribute to reverse video.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2704,8 +2802,6 @@ Source: [isocline.h:568](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_reverse ( bool enable )
 ```
-
-Set text attribute to reverse video.
 
 **Native result:** `void`.
 
@@ -2725,6 +2821,8 @@ Source: [isocline.h:557](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_9f547aee30db0611"></a>
 ## `ic_term_style`
 
+Set text attributes from a style.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2734,8 +2832,6 @@ Source: [isocline.h:557](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_style ( const char * style )
 ```
-
-Set text attributes from a style.
 
 **Native result:** `void`.
 
@@ -2755,6 +2851,8 @@ Source: [isocline.h:545](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_726446a333202550"></a>
 ## `ic_term_underline`
 
+Set text attribute to underline.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2764,8 +2862,6 @@ Source: [isocline.h:545](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_underline ( bool enable )
 ```
-
-Set text attribute to underline.
 
 **Native result:** `void`.
 
@@ -2785,6 +2881,8 @@ Source: [isocline.h:551](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_642ef950c2bf7970"></a>
 ## `ic_term_vwritef`
 
+Write a formatted string to the console.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2795,8 +2893,6 @@ Source: [isocline.h:551](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_vwritef ( const char * fmt , va_list args )
 ```
-
-Write a formatted string to the console.
 
 **Native result:** `void`.
 
@@ -2816,6 +2912,8 @@ Source: [isocline.h:542](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_4b36eaa0e0460bc7"></a>
 ## `ic_term_write`
 
+Write a string to the console (and process CSI escape sequences).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2825,8 +2923,6 @@ Source: [isocline.h:542](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_write ( const char * s )
 ```
-
-Write a string to the console (and process CSI escape sequences).
 
 **Native result:** `void`.
 
@@ -2846,6 +2942,8 @@ Source: [isocline.h:531](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_e01127a75d27b729"></a>
 ## `ic_term_writef`
 
+Write a formatted string to the console. (and process CSI escape sequences)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2858,8 +2956,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 ```c
 void ic_term_writef ( const char * fmt , ... )
 ```
-
-Write a formatted string to the console. (and process CSI escape sequences)
 
 **Native result:** `void`.
 
@@ -2875,6 +2971,8 @@ Source: [isocline.h:538](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_1e4f6762a2e26e9d"></a>
 ## `ic_term_writeln`
 
+Write a string to the console and end with a newline (and process CSI escape sequences).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2884,8 +2982,6 @@ Source: [isocline.h:538](https://github.com/daanx/isocline/blob/d55a58139badbe83
 ```c
 void ic_term_writeln ( const char * s )
 ```
-
-Write a string to the console and end with a newline (and process CSI escape sequences).
 
 **Native result:** `void`.
 
@@ -2905,6 +3001,8 @@ Source: [isocline.h:534](https://github.com/daanx/isocline/blob/d55a58139badbe83
 <a id="method-capi_204c76298c197590"></a>
 ## `ic_vprintf`
 
+Print formatted with bbcode markup.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2916,17 +3014,20 @@ Source: [isocline.h:534](https://github.com/daanx/isocline/blob/d55a58139badbe83
 void ic_vprintf ( const char * fmt , va_list args )
 ```
 
-Print formatted with bbcode markup.
-
 **Native result:** `void`.
-
-see: ic_print
 
 **Call shape [`ic_vprintf`](../ui.lm2#L11774):**
 
 ```lm2
 ui\terminal\isocline\ic_vprintf(input_fmt input_args)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: ic_print
+
+</details>
 
 **C implementation:** [isocline.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-118)
 

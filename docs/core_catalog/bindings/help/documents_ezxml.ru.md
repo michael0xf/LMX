@@ -35,6 +35,8 @@ OptionalIdentifier:
 <a id="method-capi_5e5993d402406093"></a>
 ## `ezxml_add_child`
 
+Добавляет дочерний тег. off — это offset дочернего тега относительно начала символьного содержимого родительского тега. Возвращает дочерний тег.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -48,8 +50,6 @@ OptionalIdentifier:
 ```c
 ezxml_t ezxml_add_child ( ezxml_t xml , const char * name , size_t off )
 ```
-
-Добавляет дочерний тег. off — это offset дочернего тега относительно начала символьного содержимого родительского тега. Возвращает дочерний тег.
 
 **Нативный результат:** `ezxml_t`.
 
@@ -69,6 +69,8 @@ document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 <a id="method-capi_d40db43917262b03"></a>
 ## `ezxml_attr`
 
+возвращает значение запрошенного атрибута тега или NULL, если не найдено
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -82,10 +84,6 @@ document\markup\ezxml\ezxml_add_child(input_xml input_name input_off)
 const char * ezxml_attr ( ezxml_t xml , const char * attr )
 ```
 
-возвращает значение запрошенного атрибута тега или NULL, если не найдено
-
-возвращает значение запрошенного атрибута тега или NULL, если не найдено
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`ezxml_attr`](../document.lm2#L68232):**
@@ -93,6 +91,13 @@ const char * ezxml_attr ( ezxml_t xml , const char * attr )
 ```lm2
 document\markup\ezxml\ezxml_attr(input_xml input_attr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+возвращает значение запрошенного атрибута тега или NULL, если не найдено
+
+</details>
 
 **Реализация C:** [ezxml.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-76)
 
@@ -103,6 +108,8 @@ document\markup\ezxml\ezxml_attr(input_xml input_attr)
 
 <a id="method-capi_992928b90745f64e"></a>
 ## `ezxml_child`
+
+возвращает первый дочерний тег (на один уровень глубже) с заданным именем или NULL, если не найден
 
 ### Аргументы
 
@@ -116,8 +123,6 @@ document\markup\ezxml\ezxml_attr(input_xml input_attr)
 ```c
 ezxml_t ezxml_child ( ezxml_t xml , const char * name )
 ```
-
-возвращает первый дочерний тег (на один уровень глубже) с заданным именем или NULL, если не найден
 
 **Нативный результат:** `ezxml_t`.
 
@@ -153,6 +158,8 @@ ReadEzxmlChild:
 <a id="method-capi_23e3cb58bf89e52b"></a>
 ## `ezxml_cut`
 
+удаляет тег вместе с его подтегами, не освобождая его memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -164,8 +171,6 @@ ReadEzxmlChild:
 ```c
 ezxml_t ezxml_cut ( ezxml_t xml )
 ```
-
-удаляет тег вместе с его подтегами, не освобождая его memory
 
 **Нативный результат:** `ezxml_t`.
 
@@ -200,6 +205,8 @@ ReadEzxmlCut:
 <a id="method-capi_faee904cba24c597"></a>
 ## `ezxml_error`
 
+возвращает сообщение об ошибке parser или пустую string, если ее нет
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -212,10 +219,6 @@ ReadEzxmlCut:
 const char * ezxml_error ( ezxml_t xml )
 ```
 
-возвращает сообщение об ошибке parser или пустую string, если ее нет
-
-вернуть сообщение об ошибке parser или пустую string, если ее нет
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`ezxml_error`](../document.lm2#L68188):**
@@ -223,6 +226,13 @@ const char * ezxml_error ( ezxml_t xml )
 ```lm2
 document\markup\ezxml\ezxml_error(input_xml)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вернуть сообщение об ошибке parser или пустую string, если ее нет
+
+</details>
 
 **Реализация C:** [ezxml.c:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-827)
 
@@ -234,6 +244,8 @@ document\markup\ezxml\ezxml_error(input_xml)
 <a id="method-capi_29727c81456c35c2"></a>
 ## `ezxml_free`
 
+освобождает memory, выделенную для structure ezxml
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -244,10 +256,6 @@ document\markup\ezxml\ezxml_error(input_xml)
 void ezxml_free ( ezxml_t xml )
 ```
 
-освобождает memory, выделенную для structure ezxml
-
-освободить memory, выделенную для structure ezxml
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ezxml_free`](../document.lm2#L68207):**
@@ -255,6 +263,13 @@ void ezxml_free ( ezxml_t xml )
 ```lm2
 document\markup\ezxml\ezxml_free(input_xml)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+освободить memory, выделенную для structure ezxml
+
+</details>
 
 **Реализация C:** [ezxml.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-784)
 
@@ -265,6 +280,8 @@ document\markup\ezxml\ezxml_free(input_xml)
 
 <a id="method-capi_e15635c914c8e95e"></a>
 ## `ezxml_get`
+
+Обходит структуру ezxml для получения определенного вложенного тега. Принимает список имен и index тегов переменной длины. Список argument должен завершаться либо index -1, либо именем пустого строкового тега. Пример: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); . Возвращает название третьей книги на первой полке библиотеки. Возвращает NULL, если не найдено.
 
 ### Аргументы
 
@@ -281,8 +298,6 @@ document\markup\ezxml\ezxml_free(input_xml)
 ezxml_t ezxml_get ( ezxml_t xml , ... )
 ```
 
-Обходит структуру ezxml для получения определенного вложенного тега. Принимает список имен и index тегов переменной длины. Список argument должен завершаться либо index -1, либо именем пустого строкового тега. Пример: title = ezxml_get(library, "shelf", 0, "book", 2, "title", -1); . Возвращает название третьей книги на первой полке библиотеки. Возвращает NULL, если не найдено.
-
 **Нативный результат:** `ezxml_t`.
 
 **Форма вызова `ezxml_get`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -297,6 +312,8 @@ ezxml_t ezxml_get ( ezxml_t xml , ... )
 <a id="method-capi_e808c9fb7010b0a3"></a>
 ## `ezxml_idx`
 
+Возвращает N-й тег с тем же именем в том же разделе на той же глубине или NULL, если он не найден. index 0 возвращает указанный тег.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -310,10 +327,6 @@ ezxml_t ezxml_get ( ezxml_t xml , ... )
 ezxml_t ezxml_idx ( ezxml_t xml , int idx )
 ```
 
-Возвращает N-й тег с тем же именем в том же разделе на той же глубине или NULL, если он не найден. index 0 возвращает указанный тег.
-
-возвращает N-й тег с тем же именем в том же подразделе или NULL, если не найден
-
 **Нативный результат:** `ezxml_t`.
 
 **Форма вызова [`ezxml_idx`](../document.lm2#L68329):**
@@ -321,6 +334,13 @@ ezxml_t ezxml_idx ( ezxml_t xml , int idx )
 ```lm2
 document\markup\ezxml\ezxml_idx(input_xml input_idx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+возвращает N-й тег с тем же именем в том же подразделе или NULL, если не найден
+
+</details>
 
 **Реализация C:** [ezxml.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-69)
 
@@ -331,6 +351,8 @@ document\markup\ezxml\ezxml_idx(input_xml input_idx)
 
 <a id="method-capi_6f2046823b043242"></a>
 ## `ezxml_insert`
+
+вставляет существующий тег в structure ezxml
 
 ### Аргументы
 
@@ -345,8 +367,6 @@ document\markup\ezxml\ezxml_idx(input_xml input_idx)
 ```c
 ezxml_t ezxml_insert ( ezxml_t xml , ezxml_t dest , size_t off )
 ```
-
-вставляет существующий тег в structure ezxml
 
 **Нативный результат:** `ezxml_t`.
 
@@ -366,6 +386,8 @@ document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
 <a id="method-capi_9bc2d779acaa09fb"></a>
 ## `ezxml_new`
 
+возвращает новую пустую structure ezxml с заданным именем корневого тега
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -377,8 +399,6 @@ document\markup\ezxml\ezxml_insert(input_xml input_dest input_off)
 ```c
 ezxml_t ezxml_new ( const char * name )
 ```
-
-возвращает новую пустую structure ezxml с заданным именем корневого тега
 
 **Нативный результат:** `ezxml_t`.
 
@@ -398,6 +418,8 @@ document\markup\ezxml\ezxml_new(input_name)
 <a id="method-capi_e05c0ef009c8dde9"></a>
 ## `ezxml_parse_fd`
 
+Обертка для ezxml_parse_str(), принимающая file descriptor. Первые попытки сопоставить файл с memory. В противном случае файл считывается в memory. Возвращает NULL в случае сбоя.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -409,8 +431,6 @@ document\markup\ezxml\ezxml_new(input_name)
 ```c
 ezxml_t ezxml_parse_fd ( int fd )
 ```
-
-Обертка для ezxml_parse_str(), принимающая file descriptor. Первые попытки сопоставить файл с memory. В противном случае файл считывается в memory. Возвращает NULL в случае сбоя.
 
 **Нативный результат:** `ezxml_t`.
 
@@ -430,6 +450,8 @@ document\markup\ezxml\ezxml_parse_fd(input_fd)
 <a id="method-capi_465a455d60beba97"></a>
 ## `ezxml_parse_file`
 
+оболочка для ezxml_parse_fd(), которая принимает имя файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -441,10 +463,6 @@ document\markup\ezxml\ezxml_parse_fd(input_fd)
 ```c
 ezxml_t ezxml_parse_file ( const char * file )
 ```
-
-оболочка для ezxml_parse_fd(), которая принимает имя файла
-
-оболочка для ezxml_parse_fd, принимающая имя файла
 
 **Нативный результат:** `ezxml_t`.
 
@@ -469,6 +487,13 @@ ReadEzxmlParseFile:
 
 При вызове `run` получим значение типа `ezxml_t`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+оболочка для ezxml_parse_fd, принимающая имя файла
+
+</details>
+
 **Реализация C:** [ezxml.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-656)
 
 Источник: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L655) · [ezxml.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L67) · [ezxml.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L68)
@@ -478,6 +503,8 @@ ReadEzxmlParseFile:
 
 <a id="method-capi_1db9d26b8a0fa878"></a>
 ## `ezxml_parse_fp`
+
+Обертка для ezxml_parse_str(), принимающая файловый stream. Считывает весь stream в memory, а затем анализирует его. Для файлов XML используйте ezxml_parse_file() или ezxml_parse_fd().
 
 ### Аргументы
 
@@ -490,8 +517,6 @@ ReadEzxmlParseFile:
 ```c
 ezxml_t ezxml_parse_fp ( FILE * fp )
 ```
-
-Обертка для ezxml_parse_str(), принимающая файловый stream. Считывает весь stream в memory, а затем анализирует его. Для файлов XML используйте ezxml_parse_file() или ezxml_parse_fd().
 
 **Нативный результат:** `ezxml_t`.
 
@@ -511,6 +536,8 @@ document\markup\ezxml\ezxml_parse_fp(input_fp)
 <a id="method-capi_fda3a8e750816438"></a>
 ## `ezxml_parse_str`
 
+Учитывая string данных XML и ее длину, анализирует ее и создает structure ezxml. Для повышения эффективности изменяет данные, добавляя нулевые терминаторы и декодируя последовательности амперсандов. Если вы этого не хотите, скопируйте данные и передайте копию. Возвращает NULL в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -524,10 +551,6 @@ document\markup\ezxml\ezxml_parse_fp(input_fp)
 ezxml_t ezxml_parse_str ( char * s , size_t len )
 ```
 
-Учитывая string данных XML и ее длину, анализирует ее и создает structure ezxml. Для повышения эффективности изменяет данные, добавляя нулевые терминаторы и декодируя последовательности амперсандов. Если вы этого не хотите, скопируйте данные и передайте копию. Возвращает NULL в случае ошибки.
-
-проанализировать данную string XML и вернуть structure ezxml
-
 **Нативный результат:** `ezxml_t`.
 
 **Форма вызова [`ezxml_parse_str`](../document.lm2#L68357):**
@@ -535,6 +558,13 @@ ezxml_t ezxml_parse_str ( char * s , size_t len )
 ```lm2
 document\markup\ezxml\ezxml_parse_str(input_s input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+проанализировать данную string XML и вернуть structure ezxml
+
+</details>
 
 **Реализация C:** [ezxml.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-470)
 
@@ -545,6 +575,8 @@ document\markup\ezxml\ezxml_parse_str(input_s input_len)
 
 <a id="method-capi_98090be0e798bf9f"></a>
 ## `ezxml_pi`
+
+возвращает завершенный array инструкций обработки NULL для заданной цели
 
 ### Аргументы
 
@@ -559,10 +591,6 @@ document\markup\ezxml\ezxml_parse_str(input_s input_len)
 const char * * ezxml_pi ( ezxml_t xml , const char * target )
 ```
 
-возвращает завершенный array инструкций обработки NULL для заданной цели
-
-возвращает array инструкций обработки с нулевым завершением для заданной цели
-
 **Нативный результат:** `const char * *`.
 
 **Форма вызова [`ezxml_pi`](../document.lm2#L68256):**
@@ -570,6 +598,13 @@ const char * * ezxml_pi ( ezxml_t xml , const char * target )
 ```lm2
 document\markup\ezxml\ezxml_pi(input_xml input_target)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+возвращает array инструкций обработки с нулевым завершением для заданной цели
+
+</details>
 
 **Реализация C:** [ezxml.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-124)
 
@@ -580,6 +615,8 @@ document\markup\ezxml\ezxml_pi(input_xml input_target)
 
 <a id="method-capi_de5b4a1fa60dd301"></a>
 ## `ezxml_set_attr`
+
+Устанавливает данный атрибут тега или добавляет новый атрибут, если он не найден. Значение NULL удалит указанный атрибут. Возвращает указанный тег.
 
 ### Аргументы
 
@@ -594,8 +631,6 @@ document\markup\ezxml\ezxml_pi(input_xml input_target)
 ```c
 ezxml_t ezxml_set_attr ( ezxml_t xml , const char * name , const char * value )
 ```
-
-Устанавливает данный атрибут тега или добавляет новый атрибут, если он не найден. Значение NULL удалит указанный атрибут. Возвращает указанный тег.
 
 **Нативный результат:** `ezxml_t`.
 
@@ -615,6 +650,8 @@ document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
 <a id="method-capi_bbe2b58e6c125af7"></a>
 ## `ezxml_set_flag`
 
+устанавливает flag для данного тега и возвращает тег
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -627,8 +664,6 @@ document\markup\ezxml\ezxml_set_attr(input_xml input_name input_value)
 ```c
 ezxml_t ezxml_set_flag ( ezxml_t xml , short flag )
 ```
-
-устанавливает flag для данного тега и возвращает тег
 
 **Нативный результат:** `ezxml_t`.
 
@@ -648,6 +683,8 @@ document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
 <a id="method-capi_d1e703225cac16c7"></a>
 ## `ezxml_set_txt`
 
+устанавливает символьное содержимое для данного тега и возвращает тег
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -660,8 +697,6 @@ document\markup\ezxml\ezxml_set_flag(input_xml input_flag)
 ```c
 ezxml_t ezxml_set_txt ( ezxml_t xml , const char * txt )
 ```
-
-устанавливает символьное содержимое для данного тега и возвращает тег
 
 **Нативный результат:** `ezxml_t`.
 
@@ -681,6 +716,8 @@ document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
 <a id="method-capi_3f78ca0b18a71760"></a>
 ## `ezxml_toxml`
 
+Преобразует structure ezxml обратно в xml. Возвращает string данных XML, которую необходимо освободить.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -692,8 +729,6 @@ document\markup\ezxml\ezxml_set_txt(input_xml input_txt)
 ```c
 char * ezxml_toxml ( ezxml_t xml )
 ```
-
-Преобразует structure ezxml обратно в xml. Возвращает string данных XML, которую необходимо освободить.
 
 **Нативный результат:** `char *`.
 

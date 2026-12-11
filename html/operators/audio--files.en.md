@@ -419,6 +419,37 @@ The file interface manages a container and read position. Audio lengths and posi
   audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pWav                         [out]          A pointer to the drwav object being initialized.
+  onRead                       [in]           The function to call when data needs to be read from the client.
+  onSeek                       [in]           The function to call when the read position of the client data needs to move.
+  onChunk                      [in, optional] The function to call when a chunk is enumerated at initialized time.
+  pUserData, pReadSeekUserData [in, optional] A pointer to application defined data that will be passed to onRead and onSeek.
+  pChunkUserData               [in, optional] A pointer to application defined data that will be passed to onChunk.
+  flags                        [in, optional] A set of flags for controlling how things are loaded.
+
+  Returns true if successful; false otherwise.
+
+  Close the loader with drwav_uninit().
+
+  This is the lowest level function for initializing a WAV file. You can also use drwav_init_file() and drwav_init_memory()
+  to open the stream from a file or from a block of memory respectively.
+
+  Possible values for flags:
+  DRWAV_SEQUENTIAL: Never perform a backwards seek while loading. This disables the chunk callback and will cause this function
+  to return as soon as the data chunk is found. Any chunks after the data chunk will be ignored.
+
+  drwav_init() is equivalent to "drwav_init_ex(pWav, onRead, onSeek, NULL, pUserData, NULL, 0);".
+
+  The onChunk callback is not called for the WAVE or FMT chunks. The contents of the FMT chunk can be read from pWav->fmt
+  after the function returns.
+
+  See also: drwav_init_file(), drwav_init_memory(), drwav_uninit()
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:4019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4019)
 
   Source: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L967) · [dr_wav.h:996](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L996)
@@ -452,6 +483,15 @@ The file interface manages a container and read position. Audio lengths and posi
   ```lm2
   audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This holds the internal FILE object until drwav_uninit() is called. Keep this in mind if you're caching drwav
+  objects because the operating system may restrict the number of file handles an application can have open at
+  any given time.
+
+  </details>
 
   **Implementation in header:** [dr_wav.h:5459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5459)
 
@@ -550,6 +590,16 @@ The file interface manages a container and read position. Audio lengths and posi
   ```lm2
   audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does not create a copy of the data. It is up to the application to ensure the buffer remains valid for
+  the lifetime of the drwav object.
+
+  The buffer should contain the contents of the entire wave file, not just the sample data.
+
+  </details>
 
   **Implementation in header:** [dr_wav.h:5759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5759)
 
@@ -797,6 +847,13 @@ The file interface manages a container and read position. Audio lengths and posi
   audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns true if successful; false otherwise.
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:6144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6144)
 
   Source: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1090) · [dr_wav.h:1095](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1095)
@@ -814,6 +871,15 @@ The file interface manages a container and read position. Audio lengths and posi
   ```lm2
   audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Useful if you want the data to persist beyond the lifetime of the drwav object.
+
+  You must free the data returned from this function using drwav_free().
+
+  </details>
 
   **Implementation in header:** [dr_wav.h:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4042)
 
@@ -886,6 +952,13 @@ The file interface manages a container and read position. Audio lengths and posi
   ```lm2
   audio\dr_wav\drwav_uninit(input_pWav)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use this only for objects initialized with drwav_init*() functions (drwav_init(), drwav_init_ex(), drwav_init_write(), drwav_init_write_sequential()).
+
+  </details>
 
   **Implementation in header:** [dr_wav.h:5903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5903)
 

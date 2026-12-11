@@ -184,6 +184,27 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  g must have been initialized with a call to geod_init().  `lat1`
+  should be in the range [−90°, 90°].  The values of `lon2`
+  and `azi2` returned are in the range [−180°, 180°].  Any of
+  the "return" arguments `plat2`, etc., may be replaced by 0, if you do not
+  need some quantities computed.
+
+  If either point is at a pole, the azimuth is defined by keeping the
+  longitude fixed, writing `lat` = ±(90° − ε), and
+  taking the limit ε → 0+.  An arc length greater that 180°
+  signifies a geodesic which is not a shortest path.  (For a prolate
+  ellipsoid, an additional condition is necessary for a shortest path: the
+  longitudinal extent must not exceed of 180°.)
+
+  Example, determine the point 10000 km NE of JFK:
+  ********************************************************************
+
+  </details>
+
   **C implementation:** [geodesic.c:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-692)
 
   Source: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L147) · [geodesic.h:183](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183)
@@ -221,6 +242,22 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   ```lm2
   geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  g must have been initialized with a call to geod_init().  `lat1`
+  should be in the range [−90°, 90°].  The function value \e
+  a12 equals `s12_a12` if `flags` & ::GEOD_ARCMODE.  Any of the "return"
+  arguments, `plat2`, etc., may be replaced by 0, if you do not need some
+  quantities computed.
+
+  With `flags` & ::GEOD_LONG_UNROLL bit set, the longitude is "unrolled" so
+  that the quantity `lon2` − `lon1` indicates how many times and in
+  what sense the geodesic encircles the ellipsoid.
+  ********************************************************************
+
+  </details>
 
   **C implementation:** [geodesic.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-668)
 
@@ -260,6 +297,17 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  g must have been initialized with a call to geod_init().  `lat1` and
+  lat2 should be in the range [−90°, 90°].  Any of the
+  "return" arguments `ps12`, etc., may be replaced by 0, if you do not need
+  some quantities computed.
+  ********************************************************************
+
+  </details>
+
   **C implementation:** [geodesic.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1054)
 
   Source: [geodesic.h:276](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L276) · [geodesic.h:303](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L303)
@@ -296,6 +344,29 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   ```lm2
   geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  l must have been initialized with a call to geod_lineinit() with \e
+  caps |= ::GEOD_DISTANCE_IN.  The value `azi2` returned is in the range
+  [−180°, 180°].  Any of the "return" arguments `plat2`,
+  etc., may be replaced by 0, if you do not need some quantities
+  computed.  Requesting a value which `l` is not capable of computing
+  is not an error; the corresponding argument will not be altered.
+
+  With `flags` & ::GEOD_LONG_UNROLL bit set, the longitude is "unrolled" so
+  that the quantity `lon2` − `lon1` indicates how many times and in
+  what sense the geodesic encircles the ellipsoid.
+
+  Example, compute way points between JFK and Singapore Changi Airport using
+  geod_genposition().  In this example, the points are evenly spaced in arc
+  length (and so only approximately equally spaced in distance).  This is
+  faster than using geod_position() and would be appropriate if drawing the
+  path on a map.
+  ********************************************************************
+
+  </details>
 
   **C implementation:** [geodesic.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-445)
 
@@ -380,6 +451,29 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  g must have been initialized with a call to geod_init().  `lat1` and
+  lat2 should be in the range [−90°, 90°].  The values of
+  azi1 and `azi2` returned are in the range [−180°, 180°].
+  Any of the "return" arguments, `ps12`, etc., may be replaced by 0, if you
+  do not need some quantities computed.
+
+  If either point is at a pole, the azimuth is defined by keeping the
+  longitude fixed, writing `lat` = ±(90° − ε), and
+  taking the limit ε → 0+.
+
+  The solution to the inverse problem is found using Newton's method.  If
+  this fails to converge (this is very unlikely in geodetic applications
+  but does occur for very eccentric ellipsoids), then the bisection method
+  is used to refine the solution.
+
+  Example, determine the distance between JFK and Singapore Changi Airport:
+  ********************************************************************
+
+  </details>
+
   **C implementation:** [geodesic.c:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1085)
 
   Source: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L233) · [geodesic.h:271](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271)
@@ -416,6 +510,37 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  g must have been initialized with a call to geod_init().  `lat1`
+  should be in the range [−90°, 90°].
+
+  The ::geod_mask values are:
+  - `caps` |= ::GEOD_LATITUDE for the latitude `lat2`; this is
+  added automatically,
+  - `caps` |= ::GEOD_LONGITUDE for the latitude `lon2`,
+  - `caps` |= ::GEOD_AZIMUTH for the latitude `azi2`; this is
+  added automatically,
+  - `caps` |= ::GEOD_DISTANCE for the distance `s12`,
+  - `caps` |= ::GEOD_REDUCEDLENGTH for the reduced length `m12`,
+  - `caps` |= ::GEOD_GEODESICSCALE for the geodesic scales `M12`
+  and `M21`,
+  - `caps` |= ::GEOD_AREA for the area `S12`,
+  - `caps` |= ::GEOD_DISTANCE_IN permits the length of the
+  geodesic to be given in terms of `s12`; without this capability the
+  length can only be specified in terms of arc length.
+  .
+  A value of `caps` = 0 is treated as ::GEOD_LATITUDE | ::GEOD_LONGITUDE |
+  ::GEOD_AZIMUTH | ::GEOD_DISTANCE_IN (to support the solution of the
+  "standard" direct problem).
+
+  When initialized by this function, point 3 is undefined (l->s13 = l->a13 =
+  NaN).
+  ********************************************************************
+
+  </details>
+
   **C implementation:** [geodesic.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-419)
 
   Source: [geodesic.h:310](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L310) · [geodesic.h:349](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L349)
@@ -433,6 +558,18 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   ```lm2
   geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  g and `p` must have been initialized with calls to geod_init() and
+  geod_polygon_init(), respectively.  The same `g` must be used for all the
+  points and edges in a polygon.  This does nothing if no points have been
+  added yet.  The `lat` and `lon` fields of `p` give the location of the
+  new vertex.
+  ********************************************************************
+
+  </details>
 
   **C implementation:** [geodesic.c:1847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1847)
 
@@ -468,6 +605,20 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   ```lm2
   geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  g and `p` must have been initialized with calls to geod_init() and
+  geod_polygon_init(), respectively.  The same `g` must be used for all the
+  points and edges in a polygon.  `lat` should be in the range
+  [−90°, 90°].
+
+  An example of the use of this function is given in the documentation for
+  geod_polygon_compute().
+  ********************************************************************
+
+  </details>
 
   **C implementation:** [geodesic.c:1826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1826)
 
@@ -530,6 +681,20 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   ```lm2
   geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pA or `pP` to zero, if you do not want the corresponding quantity
+  returned.
+
+  More points can be added to the polygon after this call.
+
+  Example, compute the perimeter and area of the geodesic triangle with
+  vertices (0°N,0°E), (0°N,90°E), (90°N,0°E).
+  ********************************************************************
+
+  </details>
 
   **C implementation:** [geodesic.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1868)
 
@@ -610,6 +775,14 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  lat should be in the range [−90°, 90°].
+  ********************************************************************
+
+  </details>
+
   **C implementation:** [geodesic.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1893)
 
   Source: [geodesic.h:707](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L707) · [geodesic.h:733](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L733)
@@ -643,6 +816,22 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  lats should be in the range [−90°, 90°].
+
+  Arbitrarily complex polygons are allowed.  In the case self-intersecting
+  of polygons the area is accumulated "algebraically", e.g., the areas of
+  the 2 loops in a figure-8 polygon will partially cancel.  There's no need
+  to "close" the polygon by repeating the first vertex.  The area returned
+  is signed with counter-clockwise traversal being treated as positive.
+
+  Example, compute the area of Antarctica:
+  ********************************************************************
+
+  </details>
+
   **C implementation:** [geodesic.c:1974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1974)
 
   Source: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L770) · [geodesic.h:803](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
@@ -674,6 +863,22 @@ Coordinate conversion, navigation-message parsing and grid-cell selection take d
   ```lm2
   geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  l must have been initialized with a call, e.g., to geod_lineinit(),
+  with `caps` |= ::GEOD_DISTANCE_IN (or `caps` = 0).  The values of \e
+  lon2 and `azi2` returned are in the range [−180°, 180°].
+  Any of the "return" arguments `plat2`, etc., may be replaced by 0, if you
+  do not need some quantities computed.
+
+  Example, compute way points between JFK and Singapore Changi Airport
+  the "obvious" way using geod_direct():
+  A faster way using geod_position():
+  ********************************************************************
+
+  </details>
 
   **C implementation:** [geodesic.c:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-662)
 
@@ -917,6 +1122,13 @@ An R-tree selects objects by intersection of their bounding rectangles. Applicat
   ```lm2
   geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returning false from the iter will stop the search.
+
+  </details>
 
   **C implementation:** [rtree.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-578)
 
@@ -1731,6 +1943,13 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   geo\rtree\rtree_clone(input_tr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This operation uses shadowing / copy-on-write.
+
+  </details>
+
   **C implementation:** [rtree.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-792)
 
   Source: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L25) · [rtree.h:28](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L28)
@@ -1781,6 +2000,17 @@ Area, length and distance use the units of the selected representation. Ellipsoi
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This searches the tree for an item that is contained within the provided
+  rectangle, and perform a binary comparison of its data to the provided
+  data. The first item that is found is deleted.
+
+  Returns false if the system is out of memory.
+
+  </details>
+
   **C implementation:** [rtree.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-778)
 
   Source: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L80) · [rtree.h:87](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
@@ -1798,6 +2028,13 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   ```lm2
   geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns false if the system is out of memory.
+
+  </details>
 
   **C implementation:** [rtree.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-784)
 
@@ -1835,6 +2072,21 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   geo\rtree\rtree_insert(input_tr input_min input_max input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This operation performs a copy of the data that is pointed to in the second
+  and third arguments. The R-tree expects a rectangle, which is two arrays of
+  doubles. The first N values as the minimum corner of the rect, and the next
+  N values as the maximum corner of the rect, where N is the number of
+  dimensions.
+
+  When inserting points, the max coordinates is optional (set to NULL).
+
+  Returns false if the system is out of memory.
+
+  </details>
+
   **C implementation:** [rtree.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-482)
 
   Source: [rtree.h:48](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L48) · [rtree.h:59](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L59)
@@ -1853,6 +2105,13 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   geo\rtree\rtree_new()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns NULL if the system is out of memory.
+
+  </details>
+
   **C implementation:** [rtree.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-470)
 
   Source: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L11) · [rtree.h:14](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L14)
@@ -1870,6 +2129,13 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   ```lm2
   geo\rtree\rtree_new_with_allocator(input_malloc input_free)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns NULL if the system is out of memory.
+
+  </details>
 
   **C implementation:** [rtree.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-457)
 
@@ -1907,6 +2173,13 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   geo\rtree\rtree_scan(input_tr input_iter input_udata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returning false from the iter will stop the scan.
+
+  </details>
+
   **C implementation:** [rtree.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-617)
 
   Source: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L70) · [rtree.h:73](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L73)
@@ -1925,6 +2198,17 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These callbacks are optional but may be needed by programs that require
+  copy-on-write support by using the rtree_clone function.
+
+  The clone function should return true if the clone succeeded or false if the
+  system is out of memory.
+
+  </details>
+
   **C implementation:** [rtree.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-474)
 
   Source: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L30) · [rtree.h:38](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L38)
@@ -1942,6 +2226,14 @@ Area, length and distance use the units of the selected representation. Ellipsoi
   ```lm2
   geo\rtree\rtree_set_udata(input_tr input_udata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called once after rtree_new() and is only used for
+  the item callbacks as defined in rtree_set_item_callbacks().
+
+  </details>
 
   **C implementation:** [rtree.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-131)
 

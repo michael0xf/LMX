@@ -50,6 +50,26 @@
   io\sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function считывает до `size` byte от позиции `offset` в источнике данных до области, на которую указывает `ptr`. Эта function может прочитать меньше byte, чем запрошено.
+
+  Эта function возвращает значение как можно быстрее; он не ждет завершения чтения. В случае успешного возвращения эта работа продолжится в фоновом режиме. Если работа начинается, даже сбой является асинхронным: неудачное return value этой function означает, что работа вообще не может начаться.
+
+  `ptr` должен оставаться доступным до завершения работы, и до этого времени система может получить к нему доступ в любое время. Не размещайте его в stack, так как это может занять больше времени, чем время жизни вызывающей function!
+
+  Необходимо указать SDL_AsyncIOQueue. Вновь созданная задача будет добавлена ​​в нее после завершения своей работы.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_WriteAsyncIO
+  са: SDL_CreateAsyncIOQueue
+
+  </details>
+
   **Реализация C:** [SDL_asyncio.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-143)
 
   Источник: [SDL_asyncio.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L243) · [SDL_asyncio.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L279)
@@ -69,6 +89,24 @@
   ```lm2
   io\sdl\ReadIO(input_context input_ptr input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function считывает byte `size` из источника данных в область, на которую указывает `ptr`. Эта function может прочитать меньше byte, чем запрошено.
+
+  Эта function вернет ноль, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается ноль и stream не равен EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Запрос нулевых byte в допустимом stream немедленно вернет ноль без доступа к stream, поэтому статус stream (EOF, err и т. д.) не изменится.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_WriteIO
+  са: SDL_GetIOStatus
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1438)
 
@@ -90,6 +128,19 @@
   io\sdl\ReadS16BE(input_src input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1602)
 
   Источник: [SDL_iostream.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L906) · [SDL_iostream.h:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L927)
@@ -109,6 +160,19 @@
   ```lm2
   io\sdl\ReadS16LE(input_src input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1583)
 
@@ -130,6 +194,19 @@
   io\sdl\ReadS32BE(input_src input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1640)
 
   Источник: [SDL_iostream.h:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L998) · [SDL_iostream.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1019)
@@ -149,6 +226,19 @@
   ```lm2
   io\sdl\ReadS32LE(input_src input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1621)
 
@@ -170,6 +260,19 @@
   io\sdl\ReadS64BE(input_src input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1678)
 
   Источник: [SDL_iostream.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1090) · [SDL_iostream.h:1111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1111)
@@ -189,6 +292,19 @@
   ```lm2
   io\sdl\ReadS64LE(input_src input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1659)
 
@@ -224,6 +340,17 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1555)
 
   Источник: [SDL_iostream.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L818) · [SDL_iostream.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L835)
@@ -243,6 +370,19 @@
   ```lm2
   io\sdl\ReadU16BE(input_src input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1588)
 
@@ -264,6 +404,19 @@
   io\sdl\ReadU16LE(input_src input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1569)
 
   Источник: [SDL_iostream.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L837) · [SDL_iostream.h:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L858)
@@ -283,6 +436,19 @@
   ```lm2
   io\sdl\ReadU32BE(input_src input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1626)
 
@@ -304,6 +470,19 @@
   io\sdl\ReadU32LE(input_src input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1607)
 
   Источник: [SDL_iostream.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L929) · [SDL_iostream.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L950)
@@ -323,6 +502,19 @@
   ```lm2
   io\sdl\ReadU64BE(input_src input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1664)
 
@@ -344,6 +536,19 @@
   io\sdl\ReadU64LE(input_src input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому возвращаемые данные будут в собственном byte order.
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1645)
 
   Источник: [SDL_iostream.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1021) · [SDL_iostream.h:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1042)
@@ -363,6 +568,19 @@
   ```lm2
   io\sdl\ReadU8(input_src input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function вернет false, когда stream данных будет полностью прочитан, а SDL_GetIOStatus() вернет SDL_IO_STATUS_EOF. Если возвращается false и stream не находится в EOF, SDL_GetIOStatus() , будет возвращено другое значение ошибки, а SDL_GetError() предложит удобочитаемое сообщение.
+
+  function для динамического чтения и записи значений с порядком байтов
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1541)
 
@@ -410,6 +628,21 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function гарантирует, что все буферизованные данные записываются в stream.
+  Обычно в этом нет необходимости, но если stream представляет собой канал или socket, это гарантирует отправку любых ожидающих данных.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenIO
+  са: SDL_WriteIO
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1519)
 
   Источник: [SDL_iostream.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L683) · [SDL_iostream.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L701)
@@ -429,6 +662,26 @@
   ```lm2
   io\sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function записывает byte `size` из позиции `offset` в источнике данных в область, на которую указывает `ptr`.
+
+  Эта function возвращает значение как можно быстрее; он не ждет завершения записи. В случае успешного возвращения эта работа продолжится в фоновом режиме. Если работа начинается, даже сбой является асинхронным: неудачное return value этой function означает, что работа вообще не может начаться.
+
+  `ptr` должен оставаться доступным до завершения работы, и до этого времени система может получить к нему доступ в любое время. Не размещайте его в stack, так как это может занять больше времени, чем время жизни вызывающей function!
+
+  Необходимо указать SDL_AsyncIOQueue. Вновь созданная задача будет добавлена ​​в нее после завершения своей работы.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ReadAsyncIO
+  са: SDL_CreateAsyncIOQueue
+
+  </details>
 
   **Реализация C:** [SDL_asyncio.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-148)
 
@@ -450,6 +703,29 @@
   io\sdl\WriteIO(input_context input_ptr input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function записывает в stream ровно `size` byte из области, на которую указывает `ptr`. Если по какой-либо причине это не удастся, он вернет значение меньше, чем `size`, чтобы продемонстрировать, насколько далеко продвинулась запись. В случае успеха возвращается `size`.
+
+  В случае ошибки эта function по-прежнему пытается записать как можно больше данных, поэтому она может вернуть положительное значение, меньшее запрошенного размера записи.
+
+  Вызывающий может использовать SDL_GetIOStatus(), чтобы определить, можно ли устранить проблему, например, неблокирующую запись, которую можно просто повторить позже, или фатальную ошибку.
+
+  Запрос нулевых byte в допустимом stream немедленно вернет ноль без доступа к stream, поэтому статус stream (EOF, err и т. д.) не изменится.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_IOprintf
+  са: SDL_ReadIO
+  са: SDL_SeekIO
+  са: SDL_FlushIO
+  са: SDL_GetIOStatus
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1461)
 
   Источник: [SDL_iostream.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L606) · [SDL_iostream.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L640)
@@ -469,6 +745,17 @@
   ```lm2
   io\sdl\WriteS16BE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записываемые данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1710)
 
@@ -490,6 +777,17 @@
   io\sdl\WriteS16LE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записанные данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1699)
 
   Источник: [SDL_iostream.h:1168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1168) · [SDL_iostream.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1185)
@@ -509,6 +807,17 @@
   ```lm2
   io\sdl\WriteS32BE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записываемые данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1732)
 
@@ -530,6 +839,17 @@
   io\sdl\WriteS32LE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записанные данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1721)
 
   Источник: [SDL_iostream.h:1242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1242) · [SDL_iostream.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1259)
@@ -549,6 +869,17 @@
   ```lm2
   io\sdl\WriteS64BE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записываемые данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1754)
 
@@ -570,6 +901,17 @@
   io\sdl\WriteS64LE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записанные данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1743)
 
   Источник: [SDL_iostream.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1316) · [SDL_iostream.h:1333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1333)
@@ -589,6 +931,15 @@
   ```lm2
   io\sdl\WriteS8(input_dst input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1688)
 
@@ -610,6 +961,17 @@
   io\sdl\WriteU16BE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записываемые данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1704)
 
   Источник: [SDL_iostream.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1187) · [SDL_iostream.h:1203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1203)
@@ -629,6 +991,17 @@
   ```lm2
   io\sdl\WriteU16LE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записанные данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1693)
 
@@ -650,6 +1023,17 @@
   io\sdl\WriteU32BE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записываемые данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1726)
 
   Источник: [SDL_iostream.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1261) · [SDL_iostream.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1277)
@@ -669,6 +1053,17 @@
   ```lm2
   io\sdl\WriteU32LE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записанные данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1715)
 
@@ -690,6 +1085,17 @@
   io\sdl\WriteU64BE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записываемые данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1748)
 
   Источник: [SDL_iostream.h:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1335) · [SDL_iostream.h:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1351)
@@ -710,6 +1116,17 @@
   io\sdl\WriteU64LE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL меняет местами данные только в случае необходимости, поэтому приложение всегда указывает собственный format, а записанные данные будут в format с прямым порядком байтов.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1737)
 
   Источник: [SDL_iostream.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1297) · [SDL_iostream.h:1314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1314)
@@ -729,6 +1146,15 @@
   ```lm2
   io\sdl\WriteU8(input_dst input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1683)
 
@@ -762,6 +1188,29 @@
   io\sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закрытие файла — это _also_ асинхронная задача! Если, например, во время процесса закрытия произошел сбой записи, результаты задачи сообщат об этом как обычно.
+
+  Закрытие файла, в который была произведена запись, не гарантирует, что данные попадут на физический носитель; он может оставаться в файловом cache операционной системы для последующей записи на диск. Это означает, что успешно закрытый файл может быть утерян в случае сбоя системы или отключения питания в этом маленьком окне. Чтобы предотвратить это, вызовите эту function, установив для parameter `flush` значение true.
+
+  Это увеличит время выполнения операции и, возможно, увеличит нагрузку на систему в целом, но успешный результат гарантирует, что данные попадут в физическое storage. Не используйте это для временных файлов, cache и неважных данных и обязательно используйте его для важных незаменимых файлов, таких как сохранения игр.
+
+  Эта function гарантирует, что закрытие произойдет после любых других ожидающих задач для `asyncio`, поэтому можно безопасно открыть файл, запустить несколько операций, немедленно закрыть файл, а затем проверить все результаты позже. Эта function не будет блокироваться до тех пор, пока задачи не будут выполнены.
+
+  Как только эта function вернет true, `asyncio` перестанет быть действительным, независимо от будущих результатов. Любые завершенные задачи могут по-прежнему содержать этот pointer в своих данных SDL_AsyncIOOutcome, если приложение использовало это значение для отслеживания информации, но его не следует использовать повторно.
+
+  Если эта function возвращает false, закрытие вообще не было начато, и можно безопасно попытаться закрыть его позже.
+
+  Необходимо указать SDL_AsyncIOQueue. Вновь созданная задача будет добавлена ​​в нее после завершения своей работы.
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, но два thread не должны пытаться закрыть один и тот же object.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_asyncio.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-153)
 
   Источник: [SDL_asyncio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L318) · [SDL_asyncio.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L365)
@@ -782,6 +1231,23 @@
   io\sdl\CloseIO(input_context)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL_CloseIO() закрывает и очищает stream SDL_IOStream. Он освобождает все ресурсы, используемые stream, и освобождает сам SDL_IOStream. Это возвращает true в случае успеха или false, если stream не удалось записать на выход (например, на диск).
+
+  Обратите внимание: если по какой-либо причине не удается очистить stream, эта function сообщает об ошибке, но SDL_IOStream по-прежнему недействителен после возврата этой function.
+
+  Этот вызов сбрасывает все буферизованные записи в операционную систему, но нет никакой гарантии, что эти записи перешли на физический носитель; они могут находиться в файловом cache OS, ожидая возможности записи на диск позже. Если абсолютно необходимо, чтобы записи поступали на диск немедленно, чтобы они обязательно сохранялись, даже если отключится питание до того, как файловый cache сработает, следует вызвать SDL_FlushIO() перед закрытием. Обратите внимание, что очистка требует времени и снижает эффективность работы системы и вашего приложения, поэтому делайте это экономно.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenIO
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1235)
 
   Источник: [SDL_iostream.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L448) · [SDL_iostream.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L478)
@@ -801,6 +1267,17 @@
   ```lm2
   io\sdl\GetAsyncIOSize(input_asyncio)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот вызов _not_ асинхронный; предполагается, что получение этой информации в большинстве разумных случаев является неблокирующей операцией.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_asyncio.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-86)
 
@@ -838,6 +1315,15 @@
 
   Поток в 8 байтов слишком короток. Если размер узнать не удалось, отрицательный код тоже не пройдёт проверку.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1397)
 
   Источник: [SDL_iostream.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L513) · [SDL_iostream.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L525)
@@ -857,6 +1343,25 @@
   ```lm2
   io\sdl\OpenIO(input_iface input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложениям не нужно использовать эту function, если они не предоставляют собственную реализацию SDL_IOStream. Если вам просто нужен SDL_IOStream для чтения/записи общего источника данных, вам следует использовать встроенные реализации в SDL, например SDL_IOFromFile() или SDL_IOFromMem() и т. д.
+
+  Эта function создает копию `iface`, и вызывающему объекту не нужно сохранять ее после этого вызова.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseIO
+  са: SDL_INIT_INTERFACE
+  са: SDL_IOFromConstMem
+  са: SDL_IOFromFile
+  са: SDL_IOFromMem
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1215)
 
@@ -878,6 +1383,27 @@
   io\sdl\SeekIO(input_context input_offset input_whence)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function ищет byte `offset`, относительно которого `whence`.
+
+  `whence`  может принимать любое из следующих значений:
+
+  - `SDL_IO_SEEK_SET`: поиск с начала данных.
+  - `SDL_IO_SEEK_CUR`: поиск относительно текущей точки чтения.
+  - `SDL_IO_SEEK_END`: поиск относительно конца данных.
+
+  Если этот stream не может искать, он вернет -1.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_TellIO
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1419)
 
   Источник: [SDL_iostream.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L527) · [SDL_iostream.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L554)
@@ -897,6 +1423,19 @@
   ```lm2
   io\sdl\TellIO(input_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL_TellIO на самом деле является function-оболочкой, которая вызывает method `seek` SDL_IOStream со offset byte 0 от `SDL_IO_SEEK_CUR`, чтобы упростить разработку приложений.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SeekIO
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1433)
 
@@ -936,6 +1475,33 @@
   io\sdl\AsyncIOFromFile(input_file input_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  string `mode` понимает следующие значения:
+
+  - "r": открыть файл только для чтения. Оно должно существовать.
+  - "w": открыть файл только для записи. Он создаст недостающие файлы или обрежет существующие.
+  - "r+": открыть файл обновления для чтения и записи. Файл должен существовать.
+  - "w+": создать пустой файл для чтения и записи. Если файл с таким именем уже существует, его содержимое удаляется, и файл рассматривается как новый пустой файл.
+
+  Режима "b" нет, так как есть только ввод-вывод в стиле "binary", и нет режима "a" для добавления, поскольку вы указываете позицию при запуске задачи.
+
+  Эта function поддерживает имена файлов в Юникоде, но они должны быть закодированы в format UTF-8
+  , независимо от базовой операционной системы.
+
+  Этот вызов _not_ асинхронный; он откроет файл перед возвратом, предполагая, что это обычно быстрая операция. Однако последующие операции чтения и записи в открытый файл будут асинхронными.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseAsyncIO
+  са: SDL_ReadAsyncIO
+  са: SDL_WriteAsyncIO
+
+  </details>
+
   **Реализация C:** [SDL_asyncio.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-46)
 
   Источник: [SDL_asyncio.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L185) · [SDL_asyncio.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L224)
@@ -955,6 +1521,38 @@
   ```lm2
   io\sdl\IOFromConstMem(input_mem input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает структуру SDL_IOStream на основе области memory определенного размера. Предполагается, что область memory недоступна для записи.
+
+  Попытка записи в этот stream SDL_IOStream сообщит об ошибке без записи в buffer memory.
+
+  Этот buffer memory не копируется SDL_IOStream; предоставленный вами pointer должен оставаться действительным до тех пор, пока вы не закроете stream.
+
+  Если вам нужно выполнить запись в buffer memory, вместо этого вам следует использовать SDL_IOFromMem() с записываемым buffer memory.
+
+  Следующие свойства будут установлены во время создания с помощью SDL:
+
+  - `SDL_PROP_IOSTREAM_MEMORY_POINTER`: . Это будет parameter `mem`, который был передан в эту function.
+  - `SDL_PROP_IOSTREAM_MEMORY_SIZE_NUMBER`: это будет parameter `size`, который был передан в эту function.
+
+  Кроме того, признаются следующие свойства:
+
+  - `SDL_PROP_IOSTREAM_MEMORY_FREE_FUNC_POINTER`: если для этого свойства установлено значение, отличное от NULL, оно будет интерпретироваться как function type SDL_free_func и вызываться с переданным pointer `mem` при закрытии stream. По умолчанию он не установлен, т. е. memory не будет освобождена.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_IOFromMem
+  са: SDL_CloseIO
+  са: SDL_ReadIO
+  са: SDL_SeekIO
+  са: SDL_TellIO
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1065)
 
@@ -976,6 +1574,26 @@
   io\sdl\IOFromDynamicMem()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это поддерживает следующие свойства для обеспечения доступа к memory и контроля над ее выделением:
+
+  - `SDL_PROP_IOSTREAM_DYNAMIC_MEMORY_POINTER`: pointer на внутреннюю memory stream. Для этого параметра можно установить NULL, чтобы передать право владения memory приложению, которое должно освободить memory с помощью SDL_free(). Если это будет сделано, следующая операция в stream должна быть SDL_CloseIO().
+  - `SDL_PROP_IOSTREAM_DYNAMIC_CHUNKSIZE_NUMBER`: . memory будет выделена кратно этому размеру, по умолчанию — 1024.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseIO
+  са: SDL_ReadIO
+  са: SDL_SeekIO
+  са: SDL_TellIO
+  са: SDL_WriteIO
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1182)
 
   Источник: [SDL_iostream.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L383) · [SDL_iostream.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L411)
@@ -995,6 +1613,55 @@
   ```lm2
   io\sdl\IOFromFile(input_file input_mode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  string `mode` обрабатывается примерно так же, как при вызове function fopen() библиотеки C, даже если SDL не использует fopen() скрыто.
+
+  Доступные string `mode`:
+
+  - "r": открыть файл для чтения. Файл должен существовать.
+  - "w": создать пустой файл для записи. Если файл с таким именем уже существует, его содержимое удаляется, и файл рассматривается как новый пустой файл.
+  - "wx": создать пустой файл для записи. Если файл с таким же именем
+  уже существует, вызов завершается неудачей.
+  - "a": добавить в файл. Операции записи добавляют данные в конец файла. Файл создается, если он не существует.
+  - "r+": открыть файл обновления для чтения и записи. Файл должен существовать.
+  - "w+": создать пустой файл для чтения и записи. Если файл с таким именем уже существует, его содержимое удаляется, и файл рассматривается как новый пустой файл.
+  - "w+x": создать пустой файл для чтения и записи. Если файл с таким именем уже существует, вызов завершается неудачно.
+  - "a+": открыть файл для чтения и добавления. Все операции записи выполняются в конце файла, защищая предыдущее содержимое от перезаписи. Вы можете переместить (fseek, перемотать) внутренний pointer в любое место файла для чтения, но операции записи вернут его обратно в конец файла. Файл создается, если он не существует.
+
+  **примечание**: чтобы открыть файл как двоичный файл, в string `mode` должен быть включен символ "b". Этот дополнительный символ "b" можно добавить в конец string (таким образом создав следующее составное выражение:
+  режимы: "rb", "wb", "ab", "r+b", "w+b", "a+b") или вставляется между буквой и знаком "+" для смешанных режимов ("rb+", "wb+", "ab+").
+  Дополнительные символы могут следовать за последовательностью, хотя они не должны иметь никакого эффекта. Например, "t" иногда добавляется, чтобы указать, что файл является текстовым.
+
+  Эта function поддерживает имена файлов в Юникоде, но они должны быть закодированы в format UTF-8
+  , независимо от базовой операционной системы.
+
+  В Android SDL_IOFromFile() можно использовать для открытия URI content://. В качестве запасного варианта SDL_IOFromFile() прозрачно откроет файл с соответствующим именем в `assets` приложения.
+
+  Закрытие SDL_IOStream приведет к закрытию внутреннего file descriptor SDL.
+
+  Следующие свойства могут быть установлены во время создания pointer SDL:
+
+  - `SDL_PROP_IOSTREAM_WINDOWS_HANDLE_POINTER`: pointer, который можно привести к win32 `HANDLE`, который этот SDL_IOStream использует для доступа к файловой системе. Если программа не работает в Windows или SDL использовал другой method доступа к файловой системе, это свойство не будет установлено.
+  - `SDL_PROP_IOSTREAM_STDIO_FILE_POINTER`: pointer, который можно привести к stdio `FILE *`, которое этот SDL_IOStream использует для доступа к файловой системе.
+  Если SDL использовал какой-либо другой method доступа к файловой системе, это свойство не будет установлено. Обратите внимание: если SDL использует среду выполнения C, отличную от среды вашего приложения, попытка использовать этот pointer почти наверняка приведет к сбою! В основном это проблема Windows; во избежание этого убедитесь, что вы собираете SDL и свое приложение с одним и тем же compiler и настройками.
+  - `SDL_PROP_IOSTREAM_FILE_DESCRIPTOR_NUMBER`: file descriptor, который SDL_IOStream использует для доступа к файловой системе.
+  - `SDL_PROP_IOSTREAM_ANDROID_AASSET_POINTER`: pointer, который можно привести к Android NDK `AAsset *`, , который этот SDL_IOStream использует для доступа к файловой системе. Если SDL использовал какой-либо другой method доступа к файловой системе, это свойство не будет установлено.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseIO
+  са: SDL_FlushIO
+  са: SDL_ReadIO
+  са: SDL_SeekIO
+  са: SDL_TellIO
+  са: SDL_WriteIO
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-873)
 
@@ -1016,6 +1683,38 @@
   io\sdl\IOFromMem(input_mem input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает структуру SDL_IOStream на основе области memory определенного размера для доступа как для чтения, так и для записи.
+
+  Этот buffer memory не копируется SDL_IOStream; предоставленный вами pointer должен оставаться действительным до тех пор, пока вы не закроете stream.
+
+  Если вам нужно убедиться, что SDL_IOStream никогда не записывает данные в buffer memory, вместо этого вам следует использовать SDL_IOFromConstMem() с buffer memory, доступным read-only.
+
+  Следующие свойства будут установлены во время создания с помощью SDL:
+
+  - `SDL_PROP_IOSTREAM_MEMORY_POINTER`: . Это будет parameter `mem`, который был передан в эту function.
+  - `SDL_PROP_IOSTREAM_MEMORY_SIZE_NUMBER`: это будет parameter `size`, который был передан в эту function.
+
+  Кроме того, признаются следующие свойства:
+
+  - `SDL_PROP_IOSTREAM_MEMORY_FREE_FUNC_POINTER`: если для этого свойства установлено значение, отличное от NULL, оно будет интерпретироваться как function type SDL_free_func и вызываться с переданным pointer `mem` при закрытии stream. По умолчанию он не установлен, т. е. memory не будет освобождена.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_IOFromConstMem
+  са: SDL_CloseIO
+  са: SDL_FlushIO
+  са: SDL_ReadIO
+  са: SDL_SeekIO
+  са: SDL_TellIO
+  са: SDL_WriteIO
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1027)
 
   Источник: [SDL_iostream.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L285) · [SDL_iostream.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L330)
@@ -1031,6 +1730,22 @@
   **Результат:** количество записанных byte или 0 в случае сбоя; позвоните SDL_GetError() для получения дополнительной информации.
 
   **Форма вызова `SDL_IOprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function выполняет форматированную печать в stream.
+
+  ... дополнительные parameter, соответствующие token % в string `fmt`, если таковые имеются.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_IOvprintf
+  са: SDL_WriteIO
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1484)
 
@@ -1052,6 +1767,20 @@
   io\sdl\IOvprintf(input_context input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function выполняет форматированную печать в stream.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_IOprintf
+  са: SDL_WriteIO
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1503)
 
   Источник: [SDL_iostream.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L663) · [SDL_iostream.h:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L681)
@@ -1071,6 +1800,22 @@
   ```lm2
   io\sdl\LoadFile(input_file input_datasize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для удобства данные выделяются нулевым byte в конце (оканчивающимся нулем). Этот дополнительный byte не включен в значение, сообщаемое через `datasize`.
+
+  Данные должны быть освобождены с помощью SDL_free().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LoadFile_IO
+  са: SDL_SaveFile
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1320)
 
@@ -1092,6 +1837,25 @@
   io\sdl\LoadFileAsync(input_file input_queue input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает значение как можно быстрее; он не ждет завершения чтения. В случае успешного возвращения эта работа продолжится в фоновом режиме. Если работа начинается, даже сбой является асинхронным: неудачное return value этой function означает, что работа вообще не может начаться.
+
+  Для удобства данные выделяются нулевым byte в конце (оканчивающимся нулем). Этот дополнительный byte не включен в значение SDL_AsyncIOOutcome bytes_transferred.
+
+  Эта function выделит buffer для хранения файла. После завершения его необходимо освободить, вызвав SDL_free() для field buffer SDL_AsyncIOOutcome.
+
+  Необходимо указать SDL_AsyncIOQueue. Вновь созданная задача будет добавлена ​​в нее после завершения своей работы.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LoadFile_IO
+
+  </details>
+
   **Реализация C:** [SDL_asyncio.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-310)
 
   Источник: [SDL_asyncio.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L510) · [SDL_asyncio.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L542)
@@ -1111,6 +1875,24 @@
   ```lm2
   io\sdl\LoadFile_IO(input_src input_datasize input_closeio)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для удобства данные выделяются нулевым byte в конце (оканчивающимся нулем). Этот дополнительный byte не включен в значение, сообщаемое через `datasize`.
+
+  Данные должны быть освобождены с помощью SDL_free().
+
+  Загрузите все данные из stream данных SDL.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LoadFile
+  са: SDL_SaveFile_IO
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1249)
 
@@ -1146,6 +1928,18 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SaveFile_IO
+  са: SDL_LoadFile
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1375)
 
   Источник: [SDL_iostream.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L773) · [SDL_iostream.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L790)
@@ -1166,6 +1960,18 @@
   io\sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SaveFile
+  са: SDL_LoadFile_IO
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1332)
 
   Источник: [SDL_iostream.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L752) · [SDL_iostream.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L771)
@@ -1183,6 +1989,21 @@
   ```lm2
   io\sdl\SignalAsyncIOQueue(input_queue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это разблокирует все thread, спящие при вызове SDL_WaitAsyncIOResult для указанной queue, и заставит их вернуться из этой function.
+
+  Это может быть полезно при уничтожении queue, чтобы убедиться, что ничто не трогает ее бесконечно. В этом случае после завершения этого вызова вызывающая сторона должна принять меры, чтобы убедиться, что все ранее заблокированные thread вернулись из ожидания и больше не касаются queue (возможно, установив flag, сообщающий thread о завершении, а затем используя SDL_WaitThread(), чтобы убедиться, что они это сделали).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_WaitAsyncIOResult
+
+  </details>
 
   **Реализация C:** [SDL_asyncio.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-277)
 
@@ -1203,6 +2024,31 @@
   ```lm2
   io\sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function переводит вызывающий thread в спящий режим до тех пор, пока в queue не завершится задача.
+
+  Если задача, назначенная в queue, завершена, это вернет true и заполнит `outcome` сведениями о задаче. Если ни одна задача в queue не завершена, эта function вернет false.
+
+  Если задача завершена, эта function освободит свои ресурсы, и pointer задачи перестанет быть действительным. Задача будет удалена из queue.
+
+  Несколько thread могут одновременно вызывать эту function в одной queue; завершенная задача перейдет только в один из thread.
+
+  Обратите внимание, что в силу особенностей различных платформ более одного ожидающего thread может проснуться для обработки одной задачи, но только один получит ее, поэтому `timeoutMS` — это timeout _maximum_, и эта function может вернуть false раньше.
+
+  Эта function может вернуть значение false, если произошла системная ошибка, OS случайно разбудил несколько thread или если была вызвана SDL_SignalAsyncIOQueue() для пробуждения всех ожидающих thread без завершения задачи.
+
+  timeout можно использовать для указания максимального timeout, но вместо опроса можно установить timeout -1, чтобы ждать вечно, и использовать SDL_SignalAsyncIOQueue(), чтобы позже разбудить ожидающие thread.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SignalAsyncIOQueue
+
+  </details>
 
   **Реализация C:** [SDL_asyncio.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-269)
 
@@ -1242,6 +2088,21 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Асинхронные операции ввода-вывода при запуске назначаются в queue. После этого queue можно проверить на наличие выполненных задач.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroyAsyncIOQueue
+  са: SDL_GetAsyncIOResult
+  са: SDL_WaitAsyncIOResult
+
+  </details>
+
   **Реализация C:** [SDL_asyncio.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-196)
 
   Источник: [SDL_asyncio.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L367) · [SDL_asyncio.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L384)
@@ -1278,6 +2139,23 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
   ```
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `DestroyAsyncIOQueue`.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если в этой queue еще есть задачи, ожидающие выполнения, этот вызов будет заблокирован до тех пор, пока эти задачи не будут завершены. Все эти задачи будут освобождены. Их результаты будут потеряны в приложении.
+
+  buffer любых ожидающих операций чтения из SDL_LoadFileAsync(), которые все еще находятся в этой queue, будут освобождены этой function, чтобы предотвратить утечку memory.
+
+  После вызова этой function queue становится недействительной и не должна использоваться, в том числе другими thread, которые могут получить к ней доступ, пока уничтожение блокируется для ожидающих задач.
+
+  Не уничтожайте queue, в которой все еще есть thread, ожидающие ее с помощью SDL_WaitAsyncIOResult(). Вы можете сначала вызвать SDL_SignalAsyncIOQueue(), чтобы разблокировать эти thread, и принять меры (например, SDL_WaitThread()), чтобы убедиться, что они завершили свое ожидание и больше не будут ждать в queue.
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, если ни один другой thread не ожидает в queue с SDL_WaitAsyncIOResult.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_asyncio.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-284)
 
@@ -1322,6 +2200,23 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если задача, назначенная в эту queue, завершена, она вернет true и заполнит `outcome` сведениями о задаче. Если ни одна задача в queue не завершена, эта function вернет false. Эта function не блокируется.
+
+  Если задача завершена, эта function освободит свои ресурсы, и pointer задачи перестанет быть действительным. Задача будет удалена из queue.
+
+  Несколько thread могут одновременно вызывать эту function в одной queue; завершенная задача перейдет только в один из thread.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_WaitAsyncIOResult
+
+  </details>
+
   **Реализация C:** [SDL_asyncio.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=ru#line-261)
 
   Источник: [SDL_asyncio.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L416) · [SDL_asyncio.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L440)
@@ -1342,6 +2237,15 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
   io\sdl\GetIOProperties(input_context)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_iostream.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1384)
 
   Источник: [SDL_iostream.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L480) · [SDL_iostream.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L491)
@@ -1361,6 +2265,19 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
   ```lm2
   io\sdl\GetIOStatus(input_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта информация может быть полезна для определения того, произошло ли короткое чтение или запись из-за ошибки, EOF или неблокирующей операции, которая еще не готова к завершению.
+
+  Ожидается, что статус SDL_IOStream изменится только после вызова SDL_ReadIO или SDL_WriteIO; не ожидайте, что это изменится, если вы просто вызовете эту function запроса в узком цикле.
+
+  Один и тот же SDL_IOStream нельзя использовать одновременно из двух потоков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_iostream.c:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=ru#line-1206)
 

@@ -138,6 +138,16 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlAllocParserInputBuffer(input_enc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте xmlNewInputFrom*.
+
+  argument кодировки устарел и должен иметь значение XML_CHAR_ENCODING_NONE. Кодировку можно изменить с помощью
+  #xmlSwitchEncoding или #xmlSwitchEncodingName позже.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1324)
 
   Источник: [xmlIO.c:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1311) · [xmlIO.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L198)
@@ -155,6 +165,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlClearParserCtxt(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте #xmlCtxtReset
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3499)
 
@@ -196,6 +213,16 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCreateFileParserCtxt(input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте context синтаксического анализатора для содержимого файла.
+  Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции.
+
+  устарел: используйте #xmlNewParserCtxt и #xmlCtxtReadFile.
+
+  </details>
+
   **Реализация C:** [parser.c:12498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12498)
 
   Источник: [parser.c:12487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12487) · [parserInternals.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L261)
@@ -215,6 +242,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCreateIOParserCtxt(input_sax input_user_data input_ioread input_ioclose input_ioctx input_enc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте context анализатора для использования анализатора XML с существующим stream ввода-вывода.
+
+  </details>
 
   **Реализация C:** [parser.c:11461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11461)
 
@@ -256,6 +290,20 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте context синтаксического анализатора для использования parser XML в режиме push.
+  См. #xmlParseChunk.
+
+  Передача начального фрагмента бесполезна и не рекомендуется.
+
+  Push-parser не поддерживает режим восстановления или опцию XML_PARSE_NOBLANKS.
+
+  `filename` используется в качестве базового URI для получения внешних объектов и отчетов об ошибках.
+
+  </details>
+
   **Реализация C:** [parser.c:11395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11395)
 
   Источник: [parser.c:11373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11373) · [parser.h:1615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1615)
@@ -276,6 +324,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCreateURLParserCtxt(input_filename input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlNewParserCtxt и #xmlCtxtReadFile.
+
+  </details>
+
   **Реализация C:** [parser.c:12462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12462)
 
   Источник: [parser.c:12450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12450) · [parserInternals.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L267)
@@ -294,6 +349,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtErrMemory(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-178)
 
   Источник: [parserInternals.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L171) · [parserInternals.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L278)
@@ -311,6 +373,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtGetDict(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3137)
 
@@ -332,6 +401,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtGetDocTypeDecl(input_ctxt input_name input_systemId input_publicId)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должен использоваться только callback SAX.
+
+  с: 2.15.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3361)
 
   Источник: [parserInternals.c:3347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3347) · [parser.h:1951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1951)
@@ -349,6 +427,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtGetDocument(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3209)
 
@@ -370,6 +455,19 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtGetInputPosition(input_ctxt input_inputIndex input_filname input_line input_col input_bytePos)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должен использоваться только обработчиками ошибок или callback SAX.
+
+  Из-за сущностей входов может быть несколько. Неотрицательные значения `inputIndex` (0, 1, 2, ...)  выбирают входы, начиная с самого внешнего входа. Отрицательные значения (-1, -2, ...) выберите входы, начиная с самого внутреннего входа.
+
+  Позиция byte учитывается в возможно декодированных UTF-8 byte, поэтому она не будет соответствовать позиции в необработанных входных данных.
+
+  с: 2.15.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3402)
 
   Источник: [parserInternals.c:3378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3378) · [parser.h:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1956)
@@ -389,6 +487,18 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtGetInputWindow(input_ctxt input_inputIndex input_startOut input_sizeInOut input_offsetOut)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должен использоваться только обработчиками ошибок или callback SAX.
+  Возвращенный pointer действителен только до тех пор, пока не вернется callback.
+
+  Из-за сущностей входов может быть несколько. Неотрицательные значения `inputIndex` (0, 1, 2, ...)  выбирают входы, начиная с самого внешнего входа. Отрицательные значения (-1, -2, ...) выберите входы, начиная с самого внутреннего входа.
+
+  с: 2.15.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3461)
 
@@ -410,6 +520,14 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtGetLastError(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что анализатор XML обычно не останавливается после обнаружения ошибки и часто сообщает о нескольких ошибках.
+  В большинстве случаев последняя ошибка бесполезна. Будущие версии вместо этого могут возвращать первую ошибку синтаксического анализатора.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-141)
 
   Источник: [parserInternals.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L129) · [xmlerror.h:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1053)
@@ -429,6 +547,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtGetNode(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это полезно только в том случае, если перехватываются callback SAX по умолчанию, которые создают дерево документа. Этот режим работы является хрупким и обескураживающим.
+
+  Возвращает текущий узел элемента или узел документа, если ни один элемент еще не анализировался.
+
+  с: 2.15.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3338)
 
@@ -450,6 +579,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtGetOptions(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parser.c:13271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13271)
 
   Источник: [parser.c:13262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13262) · [parser.h:1899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1899)
@@ -467,6 +603,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtGetPrivate(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3077)
 
@@ -486,6 +629,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtGetSaxHandler(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3173)
 
   Источник: [parserInternals.c:3165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3165) · [parser.h:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1922)
@@ -503,6 +653,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtGetStandalone(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parser.c:10356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-10356)
 
@@ -524,6 +681,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtGetStatus(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-449)
 
   Источник: [parserInternals.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L438) · [parser.h:1945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1945)
@@ -544,6 +708,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtGetUserData(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает пользовательские данные пользовательского parser SAX или сам context parser, если он не установлен.
+
+  с: 2.15.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3315)
 
   Источник: [parserInternals.c:3303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3303) · [parser.h:1947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1947)
@@ -562,6 +735,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtGetVersion(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parser.c:10342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-10342)
 
   Источник: [parser.c:10335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10335) · [parser.h:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1939)
@@ -579,6 +759,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtIsHtml(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3237)
 
@@ -600,6 +787,21 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtIsInSubset(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должен использоваться только callback SAX.
+
+  return value
+
+  - 0: нет во внутреннем подмножестве DTD
+  - 1:  DTD.
+  - 2: во внешнем подмножестве DTD
+
+  с: 2.15.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3280)
 
   Источник: [parserInternals.c:3263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3263) · [parser.h:1933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1933)
@@ -619,6 +821,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtIsStopped(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Анализатор останавливается при фатальных (неправильных) ошибках или по запросу пользователя с #xmlStopParser.
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3256)
 
@@ -640,6 +851,17 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtParseContent(input_ctxt input_input input_node input_hasTextDecl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Распознаются namespace в области `node` и объекты документа `node`. При проверке используется DTD документа `node`.
+
+  Всегда использует `input` даже в случае ошибки.
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parser.c:12043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12043)
 
   Источник: [parser.c:12026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12026) · [parser.h:2014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2014)
@@ -659,6 +881,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtParseDocument(input_ctxt input_input)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
 
   **Реализация C:** [parser.c:13363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13363)
 
@@ -720,6 +949,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `URL` используется в качестве основы для разрешения внешних объектов и для отчетов об ошибках.
+
+  </details>
+
   **Реализация C:** [parser.c:13602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13602)
 
   Источник: [parser.c:13588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13588) · [parser.h:2019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2019)
@@ -739,6 +975,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  обратите внимание, что file descriptor не будет закрыт при освобождении или сбросе context.
+
+  `URL` используется в качестве основы для разрешения внешних объектов и для отчетов об ошибках.
+
+  </details>
 
   **Реализация C:** [parser.c:13702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13702)
 
@@ -780,6 +1025,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `URL` используется в качестве основы для разрешения внешних объектов и для отчетов об ошибках.
+
+  </details>
+
   **Реализация C:** [parser.c:13737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13737)
 
   Источник: [parser.c:13720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13720) · [parser.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2043)
@@ -799,6 +1051,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `URL` используется в качестве основы для разрешения внешних объектов и для отчетов об ошибках.
+
+  </details>
 
   **Реализация C:** [parser.c:13666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13666)
 
@@ -874,6 +1133,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtSetCharEncConvImpl(input_ctxt input_impl input_vctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это обходит устаревшие функции, такие как глобальные обработчики кодирования или псевдонимы кодирования.
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1158)
 
   Источник: [parserInternals.c:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1145) · [parser.h:1977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1977)
@@ -891,6 +1159,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtSetDict(input_ctxt input_arg2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3154)
 
@@ -910,6 +1185,25 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtSetErrorHandler(input_ctxt input_handler input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вы хотите отключить вывод ошибок синтаксического анализатора в стандартный поток ошибок, используйте xmlParserOption XML_PARSE_NOERROR.
+
+  . Это рекомендуемый способ сбора ошибок из синтаксического анализатора, который имеет приоритет над всеми другими механизмами отчетов об ошибках.
+  Это (в порядке старшинства):
+
+  - структурированный обработчик для каждого context (#xmlCtxtSetErrorHandler)
+  - структурированный по context "serror" SAX handler
+  - глобальный структурированный обработчик (#xmlSetStructuredErrorFunc)
+  - универсальные обработчики "error" и "warning" SAX  для каждого context.
+  - глобальный универсальный обработчик (#xmlSetGenericErrorFunc)
+  - распечатать в stderr
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-120)
 
   Источник: [parserInternals.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L96) · [parser.h:1969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1969)
@@ -927,6 +1221,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtSetMaxAmplification(input_ctxt input_maxAmpl)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При работе с документами, в которых интенсивно используется расширение сущности, может возникнуть необходимость увеличить значение. По соображениям безопасности это следует учитывать только при обработке доверенных входных данных.
+
+  </details>
 
   **Реализация C:** [parser.c:13343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13343)
 
@@ -948,6 +1249,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtSetOptions(input_ctxt input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  поскольку: 2.13.0
+
+  В более старых версиях вы можете использовать #xmlCtxtUseOptions.
+
+  </details>
+
   **Реализация C:** [parser.c:13252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13252)
 
   Источник: [parser.c:13238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13238) · [parser.h:1901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1901)
@@ -966,6 +1276,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtSetPrivate(input_ctxt input_priv)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3093)
 
   Источник: [parserInternals.c:3084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3084) · [parser.h:1909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1909)
@@ -983,6 +1300,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtSetResourceLoader(input_ctxt input_loader input_vctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `vctxt` равен NULL, будет передан context анализатора.
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:2644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2644)
 
@@ -1004,6 +1330,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCtxtSetSaxHandler(input_ctxt input_sax)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3191)
 
   Источник: [parserInternals.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3180) · [parser.h:1924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1924)
@@ -1023,6 +1356,25 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCtxtUseOptions(input_ctxt input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  - XML_PARSE_NOERROR
+  - XML_PARSE_NOWARNING
+  - XML_PARSE_NONET
+  - XML_PARSE_NSCLEAN
+  - XML_PARSE_NOCDATA
+  - XML_PARSE_COMPACT
+  - XML_PARSE_OLD10
+  - XML_PARSE_HUGE
+  - XML_PARSE_OLDSAX
+  - XML_PARSE_IGNORE_ENC
+  - XML_PARSE_BIG_LINES
+
+  устарел: используйте #xmlCtxtSetOptions.
+
+  </details>
 
   **Реализация C:** [parser.c:13303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13303)
 
@@ -1076,6 +1428,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlInitGlobals()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: псевдоним #xmlInitParser.
+
+  </details>
+
   **Реализация C:** [globals.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-350)
 
   Источник: [globals.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L347) · [parser.h:1385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1385)
@@ -1094,6 +1453,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlInitNodeInfoSeq(input_seq)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3539)
 
   Источник: [parserInternals.c:3531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3531) · [parser.h:1657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1657)
@@ -1111,6 +1477,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlInitParser()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function инициализации parser XML.
+
+  В более старых версиях рекомендуется вызывать эту function один раз из main thread перед использованием библиотеки в многопоточных программах.
+
+  Начиная с 2.14.0,  нет различия между thread. Нет необходимости вызывать эту function.
+
+  </details>
 
   **Реализация C:** [threads.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-404)
 
@@ -1132,6 +1509,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlInitParserCtxt(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: внутренняя function, которая в будущей версии станет частной.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2933)
 
   Источник: [parserInternals.c:2922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2922) · [parser.h:1598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1598)
@@ -1149,6 +1533,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlInitThreads()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: псевдоним #xmlInitParser.
+
+  </details>
 
   **Реализация C:** [threads.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-313)
 
@@ -1170,6 +1561,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlNewParserCtxt()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделить и инициализировать новый context parser.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3032)
 
   Источник: [parserInternals.c:3025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3025) · [parser.h:1589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1589)
@@ -1189,6 +1587,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlNewSAXParserCtxt(input_sax input_userData)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  поскольку: 2.11.0
+
+  Если вы хотите поддерживать более старые версии, лучше всего вызвать #xmlNewParserCtxt и установить ctxt->sax с присвоением структуры.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3053)
 
@@ -1210,6 +1617,16 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParserInputBufferCreateFd(input_fd input_enc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlNewInputFromFd.
+
+  argument кодирования устарел и должен иметь значение XML_CHAR_ENCODING_NONE. Кодировку можно изменить с помощью
+  #xmlSwitchEncoding или #xmlSwitchEncodingName позже.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:1871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1871)
 
   Источник: [xmlIO.c:1856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1856) · [xmlIO.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L208)
@@ -1230,6 +1647,16 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParserInputBufferCreateFile(input_file input_enc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  argument кодировки устарел и должен иметь значение XML_CHAR_ENCODING_NONE. Кодировку можно изменить с помощью
+  #xmlSwitchEncoding или #xmlSwitchEncodingName позже.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:1751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1751)
 
   Источник: [xmlIO.c:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1736) · [xmlIO.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L205)
@@ -1249,6 +1676,16 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateFilename(input_URI input_enc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Позволяет переопределить фактическую function с помощью
+  #xmlParserInputBufferCreateFilenameDefault.
+
+  устарел: используйте #xmlNewInputFromUrl.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1595)
 
@@ -1285,6 +1722,13 @@ XML можно разобрать из файла, памяти или пото�
 
   При вызове `run` получим значение типа `xmlParserInputBufferCreateFilenameFunc`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте #xmlCtxtSetResourceLoader или аналогичные function.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:2174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2174)
 
   Источник: [xmlIO.c:2165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2165) · [xmlIO.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L383)
@@ -1304,6 +1748,16 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateIO(input_ioread input_ioclose input_ioctx input_enc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlNewInputFromIO.
+
+  argument кодирования устарел и должен иметь значение XML_CHAR_ENCODING_NONE. Кодировку можно изменить с помощью
+  #xmlSwitchEncoding или #xmlSwitchEncodingName позже.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:2115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2115)
 
@@ -1325,6 +1779,19 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParserInputBufferCreateMem(input_mem input_size input_enc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlNewInputFromMemory.
+
+  Эта function создает копию всего input buffer. Если вы уверены, что содержимое buffer останется действительным до тех пор, пока документ не будет проанализирован, вы можете избежать копирования, используя
+  #xmlParserInputBufferCreateStatic.
+
+  argument кодировки устарел и должен иметь значение XML_CHAR_ENCODING_NONE. Кодировку можно изменить с помощью
+  #xmlSwitchEncoding или #xmlSwitchEncodingName позже.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1997)
 
   Источник: [xmlIO.c:1977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1977) · [xmlIO.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L211)
@@ -1344,6 +1811,18 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateStatic(input_mem input_size input_enc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlNewInputFromMemory.
+
+  Эта function предполагает, что содержимое input buffer остается действительным до тех пор, пока документ не будет проанализирован. В противном случае используйте #xmlParserInputBufferCreateMem.
+
+  argument кодировки устарел и должен иметь значение XML_CHAR_ENCODING_NONE. Кодировку можно изменить с помощью
+  #xmlSwitchEncoding или #xmlSwitchEncodingName позже.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2023)
 
@@ -1365,6 +1844,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParserInputBufferGrow(input_in input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:2290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2290)
 
   Источник: [xmlIO.c:2277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2277) · [xmlIO.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L227)
@@ -1384,6 +1870,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParserInputBufferPush(input_in input_len input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2222)
 
@@ -1405,6 +1898,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParserInputBufferRead(input_in input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2377)
 
   Источник: [xmlIO.c:2366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2366) · [xmlIO.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L223)
@@ -1424,6 +1924,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParserInputGrow(input_in input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-710)
 
@@ -1461,6 +1968,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParserInputShrink(input_in)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-779)
 
   Источник: [parserInternals.c:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L771) · [parserInternals.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L539)
@@ -1480,6 +1994,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlThrDefParserInputBufferCreateFilenameDefault(input_func)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: вызовите #xmlParserInputBufferCreateFilenameDefault в каждом thread.
+
+  </details>
 
   **Реализация C:** [globals.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1117)
 
@@ -1529,6 +2050,16 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseBalancedChunkMemory(input_doc input_sax input_user_data input_depth input_string input_lst)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  [43] содержимое ::= (элемент | CharData | Ссылка | CDSect | PI |
+  Комментарий)*
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  </details>
+
   **Реализация C:** [parser.c:12019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12019)
 
   Источник: [parser.c:11996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11996) · [parser.h:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1551)
@@ -1548,6 +2079,20 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseBalancedChunkMemoryRecover(input_doc input_sax input_user_data input_depth input_string input_lst input_recover)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разрешенная последовательность для хорошо сбалансированного блока — это та, которая определяется созданием контента в грамматике XML:
+
+  [43] содержимое ::= (элемент | CharData | Ссылка | CDSect | PI |
+  Комментарий)*
+
+  Если для параметра восстановления установлено значение 1, список узлов не будет пустым, даже если анализируемый фрагмент не очень хорошо сбалансирован, при условии, что анализ в некоторой степени удался.
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  </details>
 
   **Реализация C:** [parser.c:12271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12271)
 
@@ -1569,6 +2114,20 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предполагается, что context синтаксического анализатора был инициализирован с помощью
+  #xmlCreatePushParserCtxt.
+
+  Последний чанк, который часто бывает пустым, должен быть помечен flag `terminate`. При использовании callback SAX по умолчанию результирующий документ будет доступен в ctxt->myDoc. Этот pointer не будет освобожден при вызове #xmlFreeParserCtxt и должен быть освобожден вызывающей стороной. Если документ имеет неправильный формат, он все равно будет возвращен в ctxt->myDoc.
+
+  В виде исключения #xmlCtxtResetPush освободит документ в ctxt->myDoc. Поэтому после извлечения документа для ctxt->myDoc должно быть установлено значение NULL.
+
+  Поскольку 2.14.0, #xmlCtxtGetDocument можно использовать для получения результирующего документа.
+
+  </details>
+
   **Реализация C:** [parser.c:11274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11274)
 
   Источник: [parser.c:11247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11247) · [parser.h:1625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1625)
@@ -1589,6 +2148,17 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseDoc(input_cur)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разберите документ XML в memory и постройте дерево.
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlReadDoc.
+
+  </details>
+
   **Реализация C:** [parser.c:13018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13018)
 
   Источник: [parser.c:13005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13005) · [parser.h:1401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1401)
@@ -1606,6 +2176,18 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseDocTypeDecl(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [28] doctypedecl ::= '<!DOCTYPE' S Name (S ExternalID)? S?
+  ('[' (markupdecl | PEReference | S)* ']' S?)? '>'
+
+  [ VC: type корневого элемента ] Имя в объявлении type документа должно соответствовать type элемента корневого элемента.
+
+  </details>
 
   **Реализация C:** [parser.c:7971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-7971)
 
@@ -1626,6 +2208,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseDocument(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разберите документ XML и вызовите обработчики SAX. Это полезно, если вас интересуют только пользовательские callback SAX. Если вам нужно дерево документов, используйте #xmlCtxtParseDocument.
+
+  </details>
 
   **Реализация C:** [parser.c:10418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-10418)
 
@@ -1659,6 +2248,15 @@ XML можно разобрать из файла, памяти или пото�
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlReadFile.
+
+  </details>
+
   **Реализация C:** [parser.c:12615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12615)
 
   Источник: [parser.c:12600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12600) · [parser.h:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1408)
@@ -1678,6 +2276,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseMemory(input_buffer input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlReadMemory.
+
+  </details>
 
   **Реализация C:** [parser.c:12853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12853)
 
@@ -1699,6 +2306,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #xmlCtxtReadDoc.
+
+  </details>
+
   **Реализация C:** [parser.c:13406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13406)
 
   Источник: [parser.c:13393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13393) · [parser.h:1984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1984)
@@ -1718,6 +2332,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlReadFd(input_fd input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #xmlCtxtReadFd.
+
+  обратите внимание, что file descriptor не будет закрыт при освобождении или сбросе context.
+
+  </details>
 
   **Реализация C:** [parser.c:13530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13530)
 
@@ -1739,6 +2362,16 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlReadFile(input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если передано имя файла "-", function будет читать из стандартного ввода.
+  Эта function потенциально небезопасна и может быть удалена из более поздних версий.
+
+  Подробнее см. #xmlCtxtReadFile.
+
+  </details>
+
   **Реализация C:** [parser.c:13445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13445)
 
   Источник: [parser.c:13429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13429) · [parser.h:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1989)
@@ -1759,6 +2392,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #xmlCtxtReadIO.
+
+  </details>
+
   **Реализация C:** [parser.c:13565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13565)
 
   Источник: [parser.c:13551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13551) · [parser.h:2004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2004)
@@ -1778,6 +2418,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробности см. в #xmlCtxtReadMemory.
+
+  </details>
 
   **Реализация C:** [parser.c:13489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13489)
 
@@ -1805,6 +2452,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlDefaultSAXHandlerInit()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function не используется. Вызовите #xmlInitParser, чтобы инициализировать библиотеку.
+
+  </details>
 
   **Реализация C:** [SAX2.c:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2785)
 
@@ -2270,6 +2924,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlSAX2StartElement(input_ctx input_fullname input_atts)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не вызывайте эту function напрямую.
+
+  Используется для HTML и SAX1.
+
+  </details>
+
   **Реализация C:** [SAX2.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-1713)
 
   Источник: [SAX2.c:1701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/SAX2.c#L1701) · [SAX2.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L103)
@@ -2308,6 +2971,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlSAXDefaultVersion(input_version)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте опцию parser XML_PARSE_SAX1.
+
+  </details>
+
   **Реализация C:** [SAX2.c:2694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2694)
 
   Источник: [SAX2.c:2685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/SAX2.c#L2685) · [SAX2.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L151)
@@ -2327,6 +2997,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlSAXParseDoc(input_sax input_cur input_recovery)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlNewSAXParserCtxt и #xmlCtxtReadDoc.
+
+  </details>
 
   **Реализация C:** [parser.c:12975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12975)
 
@@ -2348,6 +3027,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlSAXParseFile(input_sax input_filename input_recovery)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlNewSAXParserCtxt и #xmlCtxtReadFile.
+
+  </details>
+
   **Реализация C:** [parser.c:12576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12576)
 
   Источник: [parser.c:12557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12557) · [parser.h:1505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1505)
@@ -2367,6 +3055,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlSAXParseFileWithData(input_sax input_filename input_recovery input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlNewSAXParserCtxt и #xmlCtxtReadFile.
+
+  Пользовательские данные (void *) хранятся в context синтаксического анализатора в элементе _private context, поэтому они доступны практически везде в libxml.
+
+  </details>
 
   **Реализация C:** [parser.c:12527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12527)
 
@@ -2388,6 +3087,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlSAXParseMemory(input_sax input_buffer input_size input_recovery)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlNewSAXParserCtxt и #xmlCtxtReadMemory.
+
+  </details>
+
   **Реализация C:** [parser.c:12835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12835)
 
   Источник: [parser.c:12817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12817) · [parser.h:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1492)
@@ -2407,6 +3115,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlSAXParseMemoryWithData(input_sax input_buffer input_size input_recovery input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlNewSAXParserCtxt и #xmlCtxtReadMemory.
+
+  Пользовательские данные (void *) хранятся в context анализатора в элементе _private context, поэтому они доступны почти везде в libxml.
+
+  </details>
 
   **Реализация C:** [parser.c:12786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12786)
 
@@ -2428,6 +3147,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlSAXUserParseFile(input_sax input_user_data input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlNewSAXParserCtxt и #xmlCtxtReadFile.
+
+  </details>
+
   **Реализация C:** [parser.c:12685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12685)
 
   Источник: [parser.c:12670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12670) · [parser.h:1476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1476)
@@ -2447,6 +3175,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlSAXUserParseMemory(input_sax input_user_data input_buffer input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарел: используйте #xmlNewSAXParserCtxt и #xmlCtxtReadMemory.
+
+  </details>
 
   **Реализация C:** [parser.c:12890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12890)
 
@@ -2496,6 +3233,20 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCurrentChar(input_ctxt input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Текущее значение char, если используется UTF-8 , может фактически занимать несколько byte во input buffer. Реализовать нормализацию конца строки:
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  2.11 Обработка конечной линии
+
+  Если внешний анализируемый объект или буквальное значение объекта внутреннего анализируемого объекта содержит литеральную двухсимвольную последовательность "#xD#xA" или отдельный литерал \#xD, процессор XML должен передать приложению один символ \#xA.
+  Такое поведение можно легко реализовать, нормализуя все разрывы строк на \#xA на входе перед синтаксическим анализом.)
+
+  </details>
+
   **Реализация C:** [parserInternals.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-924)
 
   Источник: [parserInternals.c:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L903) · [parserInternals.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L523)
@@ -2513,6 +3264,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlNextChar(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-817)
 
@@ -2534,6 +3292,28 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseAttValue(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [10] AttValue ::= '"' ([^<&"] | Reference)* '"' |
+  "'" ([^<&'] | Ссылка)* "'"
+
+  3.3.3 Нормализация значения атрибута:
+
+  Прежде чем значение атрибута будет передано приложению или проверено на достоверность, процессор XML должен нормализовать его следующим образом:
+
+  - ссылка на символ обрабатывается путем добавления символа, на который указывает ссылка, к значению атрибута.
+  - ссылка на сущность обрабатывается путем рекурсивной обработки заменяющего текста сущности
+  - символ пробела (\#x20, \#xD, \#xA, \#x9) обрабатывается путем добавления \#x20 к нормализованному значению, за исключением того, что только один \#x20 добавляется для последовательности "#xD#xA", которая является частью внешнего анализируемого объекта или буквального значения объекта внутреннего анализируемого объекта.
+  - другие символы обрабатываются путем добавления их к нормализованному значению
+
+  Если объявленное значение не CDATA, то процессор XML должен дополнительно обработать нормализованное значение атрибута, отбрасывая все начальные и конечные символы пробела (\#x20) и заменяя последовательности символов пробела (\#x20) одним символом пробела (\#x20).
+  Все атрибуты, для которых не было прочитано объявление, должны обрабатываться непроверяющим анализатором так, как если бы они были объявлены CDATA.
+
+  </details>
+
   **Реализация C:** [parser.c:4333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-4333)
 
   Источник: [parser.c:4296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L4296) · [parserInternals.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L347)
@@ -2554,6 +3334,29 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseAttribute(input_ctxt input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [41] Атрибут ::= Имя Eq AttValue
+
+  [ WFC: Нет ссылок на внешние сущности ] Значения атрибутов не могут содержать прямые или косвенные ссылки на внешние сущности.
+
+  [ WFC: Нет < в значениях атрибутов ] Замещающий текст любого объекта, прямо или косвенно упомянутого в значении атрибута (кроме "<"), не должен содержать символ <.
+
+  [ VC: type значения атрибута ] Атрибут должен быть объявлен; значение должно иметь объявленный для него type.
+
+  [25] Eq ::= S? '=' С?
+
+  С namespace:
+
+  [NS 11] Attribute ::= QName Eq AttValue
+
+  Также имеет место QName == xmlns:??? обрабатывается независимо как определение namespace.
+
+  </details>
+
   **Реализация C:** [parser.c:8127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-8127)
 
   Источник: [parser.c:8093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L8093) · [parserInternals.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L438)
@@ -2571,6 +3374,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseAttributeListDecl(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [52] AttlistDecl ::= '<!ATTLIST' S Имя AttDef* S? '>'
+
+  [53] AttDef ::= S Имя S AttType S DefaultDecl
+
+  </details>
 
   **Реализация C:** [parser.c:5999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5999)
 
@@ -2592,6 +3406,37 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseAttributeType(input_ctxt input_tree)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [54] AttType ::= StringType | TokenizedType | EnumeratedType
+
+  [55] StringType ::= 'CDATA'
+
+  [56] TokenizedType ::= 'ID' | 'IDREF' | 'IDREFS' | 'ENTITY' |
+  'ENTITIES' | 'NMTOKEN' | 'NMTOKENS'
+
+  Ограничения действительности для синтаксиса значений атрибутов проверены.
+  #xmlValidateAttributeValue
+
+  [ VC: ID ]
+  Значения type ID должны соответствовать производному имени. Имя не должно появляться более одного раза в документе XML как значение этого type; т. е. значения ID должны однозначно идентифицировать элементы, которые их содержат.
+
+  [ VC: один ID для каждого type элемента ] Ни для одного type элемента не может быть указано более одного атрибута ID.
+
+  [ VC: ID Attribute Default ] Атрибут ID должен иметь объявленное значение по умолчанию \#IMPLIED или \#REQUIRED.
+
+  [ VC: IDREF ]
+  . Значения type IDREF должны соответствовать производству имени, а значения type IDREFS должны соответствовать именам; каждое Имя IDREF должно соответствовать значению атрибута ID некоторого элемента в документе XML; т. е. значения IDREF должны соответствовать значению некоторого атрибута ID.
+
+  [ VC: Имя сущности ] Значения type ENTITY должны соответствовать продукционному имени, значения type ENTITIES должны соответствовать именам; каждое имя объекта должно соответствовать имени неанализируемого объекта, объявленного в token DTD.
+
+  [ VC: Name.] Значения type NMTOKEN должны соответствовать производству Nmtoken; значения type NMTOKENS должны соответствовать Nmtokens.
+
+  </details>
+
   **Реализация C:** [parser.c:5959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5959)
 
   Источник: [parser.c:5913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5913) · [parserInternals.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L394)
@@ -2609,6 +3454,21 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseCDSect(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [18] CDSect ::= CDStart CData CDEnd
+
+  [19] CDStart ::= '<![CDATA['
+
+  [20] Данные ::= (Char* - (Char* ']]>' Char*))
+
+  [21] CDEnd ::= ']]>'
+
+  </details>
 
   **Реализация C:** [parser.c:9480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-9480)
 
@@ -2666,6 +3526,18 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseCharRef(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [66] CharRef ::= '&#' [0-9]+ ';' |
+  '&#x' [0-9a-fA-F]+ ';'
+
+  [ WFC: Legal Символ ] Символы, на которые ссылаются ссылки на символы, должны соответствовать произведению Char.
+
+  </details>
+
   **Реализация C:** [parser.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-2566)
 
   Источник: [parser.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L2550) · [parserInternals.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L422)
@@ -2683,6 +3555,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseComment(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  В спецификации сказано, что "For compatibility, the string "--" (double-дефис) не должно встречаться в комментариях. "
+
+  [15] Комментарий ::= '<!--' ((Char - '-') | ('-' (Char - '-')))* '-->'
+
+  </details>
 
   **Реализация C:** [parser.c:4969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-4969)
 
@@ -2723,6 +3606,23 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseDefaultDecl(input_ctxt input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [60] DefaultDecl ::= '#REQUIRED' | '#IMPLIED' | (('#FIXED' S)? AttValue)
+
+  [ VC: Обязательный атрибут ] Если объявлением по умолчанию является ключевое слово \#REQUIRED, то атрибут должен быть указан для всех элементов type в объявлении списка атрибутов.
+
+  [ VC: Допустимое значение атрибута по умолчанию ] Объявленное значение по умолчанию должно соответствовать лексическим ограничениям объявленного type атрибута, см. #xmlValidateAttributeDecl
+
+  [ VC: Fixed Attribute Default ] если атрибут имеет значение по умолчанию, объявленное с помощью ключевого слова \#FIXED, instance этого атрибута должны соответствовать значению по умолчанию.
+
+  [ WFC: Нет < в значениях атрибута ] обрабатывается в #xmlParseAttValue
+
+  </details>
+
   **Реализация C:** [parser.c:5699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5699)
 
   Источник: [parser.c:5669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5669) · [parserInternals.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L380)
@@ -2740,6 +3640,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseElement(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [39] element ::= EmptyElemTag | STag content ETag
+
+  [ WFC: Соответствие type элемента ] Имя в конечном теге элемента должно соответствовать type элемента в начальном теге.
+
+  </details>
 
   **Реализация C:** [parser.c:9707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-9707)
 
@@ -2761,6 +3672,24 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseElementChildrenContentDecl(input_ctxt input_inputchk)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [47] дети ::= (выбор | последовательность) ('?' | '*' | '+')?
+
+  [48] cp ::= (Имя | выбор | последовательность) ('?' | '*' | '+')?
+
+  [49] выбор ::= '(' S? cp ( S? '|' S? cp )* S? ')'
+
+  [50] seq ::= '(' S? cp ( S? ',' S? cp )* S? ')'
+
+  [ VC: Proper Group/PE Nesting ] применяется к [49] и [50]
+  TODO Текст замены объекта parameter должен быть правильно вложен в группы в скобках. То есть, если какая-либо из открывающих или закрывающих скобок в конструкции choice, seq или Mixed содержится в замещающем тексте для объекта parameter, обе они должны содержаться в одном и том же замещающем тексте. В целях совместимости, если ссылка на объект parameter появляется в конструкции choice, seq или Mixed, ее текст замены не должен быть пустым, и ни первый, ни последний непустой символ текста замены не должен быть соединителем (| или ,).
+
+  </details>
+
   **Реализация C:** [parser.c:6608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-6608)
 
   Источник: [parser.c:6577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L6577) · [parserInternals.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L406)
@@ -2780,6 +3709,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseElementContentDecl(input_ctxt input_name input_result)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [46] спецификация содержимого ::= 'EMPTY' | 'ANY' | Mixed | дети
+
+  </details>
 
   **Реализация C:** [parser.c:6628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-6628)
 
@@ -2801,6 +3739,17 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseElementDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [45] elementdecl ::= '<!ELEMENT' S Name S contentspec S? '>'
+
+  [ VC: Unique Объявление type элемента] Ни один type элемента не может быть объявлен более одного раза.
+
+  </details>
+
   **Реализация C:** [parser.c:6672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-6672)
 
   Источник: [parser.c:6658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L6658) · [parserInternals.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L416)
@@ -2820,6 +3769,20 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseElementMixedContentDecl(input_ctxt input_inputchk)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [51] Смешанный ::= '(' S? '#PCDATA' (S? '|' S? Имя)* S? ')*' |
+  '(' С? '#PCDATA' S? ')'
+
+  [ VC: Proper Group/PE Nesting ] также применимо к [51] (см. [49])
+
+  [ VC: No Dupetitive Types] Одно и то же имя не должно появляться более одного раза в одном объявлении смешанного содержимого.
+
+  </details>
 
   **Реализация C:** [parser.c:6179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-6179)
 
@@ -2841,6 +3804,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseEncName(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [81] EncName ::= [A-Za-z] ([A-Za-z0-9._] | '-')*
+
+  </details>
+
   **Реализация C:** [parser.c:10020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-10020)
 
   Источник: [parser.c:10009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10009) · [parserInternals.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L463)
@@ -2861,6 +3833,18 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseEncodingDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' |
+  "'" EncName "'")
+
+  это настраивает фильтры преобразования.
+
+  </details>
+
   **Реализация C:** [parser.c:10091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-10091)
 
   Источник: [parser.c:10076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10076) · [parserInternals.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L466)
@@ -2878,6 +3862,19 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseEndTag(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [42] ETag ::= '</' Имя S? '>'
+
+  С namespace
+
+  [NS 9] ETag ::= '</' QName S? '>'
+
+  </details>
 
   **Реализация C:** [parser.c:8405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-8405)
 
@@ -2899,6 +3896,17 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseEnumeratedType(input_ctxt input_tree)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [57] EnumeratedType ::= NotationType | Enumeration
+
+  [58] NotationType ::= 'NOTATION' S '(' S? Name (S? '|' S? Name)* S? ')'
+
+  </details>
+
   **Реализация C:** [parser.c:5896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5896)
 
   Источник: [parser.c:5881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5881) · [parserInternals.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L390)
@@ -2918,6 +3926,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseEnumerationType(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [59] Перечисление ::= '(' S? Nmtoken (S? '|' S? Nmtoken)* S? ')'
+
+  [ VC: Enumeration ] Значения этого type должны соответствовать одному из token Nmtoken в объявлении.
+
+  </details>
 
   **Реализация C:** [parser.c:5823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5823)
 
@@ -2939,6 +3958,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseExtParsedEnt(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [78] extParsedEnt ::= TextDecl? содержание
+
+  </details>
+
   **Реализация C:** [parser.c:10543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-10543)
 
   Источник: [parser.c:10528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10528) · [parser.h:1472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1472)
@@ -2959,6 +3987,20 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseExternalID(input_ctxt input_publicId input_strict)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  примечание: продукты [75] и [83] плохо взаимодействуют, поскольку [75] может генерировать `'PUBLIC' S PubidLiteral S SystemLiteral`
+
+  [75] ExternalID ::= 'SYSTEM' S SystemLiteral
+  | 'PUBLIC' S PubidLiteral S SystemLiteral
+
+  [83] PublicID ::= 'PUBLIC' S PubidLiteral
+
+  </details>
+
   **Реализация C:** [parser.c:4792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-4792)
 
   Источник: [parser.c:4769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L4769) · [parserInternals.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L360)
@@ -2976,6 +4018,18 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseExternalSubset(input_ctxt input_publicId input_systemId)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [30] extSubset ::= textDecl? extSubsetDecl
+
+  [31] extSubsetDecl ::= (markupdecl | conditionalSect |
+  PEReference | S) *
+
+  </details>
 
   **Реализация C:** [parser.c:7064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-7064)
 
@@ -2997,6 +4051,19 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseInNodeContext(input_node input_data input_datalen input_options input_lst)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разрешенной последовательностью данных является хорошо сбалансированный блок, определенный созданием контента в грамматике XML:
+
+  [43] содержимое ::= (элемент | CharData | Ссылка | CDSect | PI |
+  Комментарий)*
+
+  Эта function предполагает кодировку документа `node`, которая обычно не соответствует вашим ожиданиям. Лучшей альтернативой является
+  #xmlCtxtParseContent.
+
+  </details>
+
   **Реализация C:** [parser.c:12187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12187)
 
   Источник: [parser.c:12164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12164) · [parser.h:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1559)
@@ -3015,6 +4082,21 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseMarkupDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [29] markupdecl ::= elementdecl | AttlistDecl | EntityDecl |
+  NotationDecl | PI | Comment
+
+  [ VC: Правильное объявление/PE Вложение ] Текст замены сущности parameter должен быть правильно вложен в объявления разметки. То есть, если первый или последний символ объявления разметки (markupdecl выше) содержится в замещающем тексте для ссылки на объект parameter, оба должны содержаться в одном и том же замещающем тексте.
+
+  [ WFC: PE во внутреннем подмножестве ] Во внутреннем подмножестве DTD ссылки на объекты parameter могут встречаться только там, где могут встречаться объявления разметки, а не внутри объявлений разметки.
+  (Это не относится к ссылкам, которые встречаются во внешних объектах parameter или во внешнем подмножестве.)
+
+  </details>
+
   **Реализация C:** [parser.c:6943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-6943)
 
   Источник: [parser.c:6919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L6919) · [parserInternals.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L419)
@@ -3032,6 +4114,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseMisc(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [27] Разное ::= Комментарий | PI |  С
+
+  </details>
 
   **Реализация C:** [parser.c:10373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-10373)
 
@@ -3053,6 +4144,22 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseName(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разберите имя XML.
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [4] NameChar ::= Буква | цифра | '.' | '-' | '_' | ':' |
+  CombiningChar | Расширитель
+
+  [5] Имя ::= (Буква | '_' | ':') (NameChar)*
+
+  [6] Имена ::= Имя (#x20 Имя)*
+
+  </details>
+
   **Реализация C:** [parser.c:3187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-3187)
 
   Источник: [parser.c:3170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L3170) · [parserInternals.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L332)
@@ -3073,6 +4180,17 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseNmtoken(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [7] Nmtoken ::= (NameChar)+
+
+  [8] Nmtokens ::= Nmtoken (#x20 Nmtoken)*
+
+  </details>
+
   **Реализация C:** [parser.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-3417)
 
   Источник: [parser.c:3403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L3403) · [parserInternals.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L340)
@@ -3091,6 +4209,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParsePEReference(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [parser.c:7723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-7723)
 
   Источник: [parser.c:7715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L7715) · [parserInternals.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L431)
@@ -3108,6 +4233,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParsePI(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [16] PI ::= '<?' PITarget (S (Char* - (Char* '?>' Char*)))? '?>'
+
+  После анализа обработка передается в SAX.
+
+  </details>
 
   **Реализация C:** [parser.c:5235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5235)
 
@@ -3129,6 +4265,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParsePITarget(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [17] PITarget ::= Имя - (('X' | 'x') ('M' | 'm') ('L' | 'l'))
+
+  </details>
+
   **Реализация C:** [parser.c:5121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5121)
 
   Источник: [parser.c:5109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5109) · [parserInternals.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L368)
@@ -3149,6 +4294,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParsePubidLiteral(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [12] PubidLiteral ::= '"' PubidChar* '"' | "'" (PubidChar - "'")* "'"
+
+  </details>
+
   **Реализация C:** [parser.c:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-4422)
 
   Источник: [parser.c:4410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L4410) · [parserInternals.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L353)
@@ -3166,6 +4320,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseReference(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  Всегда поглощает '&'.
+
+  [67] Reference ::= EntityRef | CharRef
+
+  </details>
 
   **Реализация C:** [parser.c:7133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-7133)
 
@@ -3189,6 +4354,21 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseSDDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [32] SDDecl ::= S 'standalone' Eq (("'" ('yes' | 'no') "'") | ('"' ('yes' | 'no')'"'))
+
+  [ VC:  Автономное объявление документа ] TODO Автономное объявление документа должно иметь значение "no", если какие-либо внешние объявления разметки содержат объявления:
+  - атрибуты со значениями по умолчанию, если элементы, к которым применяются эти атрибуты, присутствуют в документе без указания значений этих атрибутов, или
+  - объекты (кроме amp, lt, gt, apos, quot), если ссылки на эти объекты присутствуют в документе, или
+  - атрибуты со значениями, подлежащими нормализации, когда атрибут появляется в документе со значением, которое изменится в результате нормализации, или
+  - type элементов с содержимым элемента, если пробелы встречаются непосредственно в любом instance этих type.
+
+  </details>
+
   **Реализация C:** [parser.c:10168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-10168)
 
   Источник: [parser.c:10136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10136) · [parserInternals.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L469)
@@ -3208,6 +4388,27 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseStartTag(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [40] STag ::= '<' Name (S Attribute)* S? '>'
+
+  [ WFC: Unique Att Spec ] Никакое имя атрибута не может появляться более одного раза в одном и том же начальном теге или теге пустого элемента.
+
+  [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>'
+
+  [ WFC: Уникальная спецификация атрибута ] Никакое имя атрибута не может появляться более одного раза в одном и том же начальном теге или теге пустого элемента.
+
+  С namespace:
+
+  [NS 8] STag ::= '<' QName (S Attribute)* S? '>'
+
+  [NS 10] EmptyElement ::= '<' QName (S Attribute)* S? '/>'
+
+  </details>
 
   **Реализация C:** [parser.c:8214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-8214)
 
@@ -3229,6 +4430,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseSystemLiteral(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [11] SystemLiteral ::= ('"' [^"]* '"') | ("'" [^']* "'")
+
+  </details>
+
   **Реализация C:** [parser.c:4350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-4350)
 
   Источник: [parser.c:4338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L4338) · [parserInternals.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L350)
@@ -3246,6 +4456,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseTextDecl(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [77] TextDecl ::= '<?xml' VersionInfo? EncodingDecl S? '?>'
+
+  </details>
 
   **Реализация C:** [parser.c:6990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-6990)
 
@@ -3267,6 +4486,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseURI(input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  URI-ссылка = [ absoluteURI | relativeURI ] [ "\#" фрагмент ]
+
+  </details>
+
   **Реализация C:** [uri.c:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-995)
 
   Источник: [uri.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L986) · [uri.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L69)
@@ -3286,6 +4512,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseURIRaw(input_str input_raw)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  URI-ссылка = URI / относительная-ссылка
+
+  </details>
 
   **Реализация C:** [uri.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1026)
 
@@ -3307,6 +4540,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseURIReference(input_uri input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  URI-ссылка = URI / относительная-ссылка
+
+  </details>
+
   **Реализация C:** [uri.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-1012)
 
   Источник: [uri.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L1001) · [uri.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L77)
@@ -3327,6 +4567,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseURISafe(input_str input_uri)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  URI-ссылка = [ absoluteURI | relativeURI ] [ "\#" фрагмент ]
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [uri.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=ru#line-962)
 
   Источник: [uri.c:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L949) · [uri.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L71)
@@ -3346,6 +4595,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParseVersionInfo(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [24] VersionInfo ::= S 'version' Eq (' VersionNum ' | " VersionNum ")
+
+  [25] Eq ::= S? '=' S?
+
+  </details>
 
   **Реализация C:** [parser.c:9976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-9976)
 
@@ -3379,6 +4639,17 @@ XML можно разобрать из файла, памяти или пото�
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [26] VersionNum ::= '1.' [0-9]+
+
+  На практике допускается [0-9].[0-9]+  на этом уровне
+
+  </details>
+
   **Реализация C:** [parser.c:9905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-9905)
 
   Источник: [parser.c:9892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L9892) · [parserInternals.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L457)
@@ -3397,6 +4668,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParseXMLDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [23] XMLDecl ::= '<?xml' VersionInfo EncodingDecl? SDDecl? S? '?>'
+
+  </details>
+
   **Реализация C:** [parser.c:10230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-10230)
 
   Источник: [parser.c:10220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10220) · [parserInternals.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L472)
@@ -3414,6 +4694,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3616)
 
@@ -3449,6 +4736,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParserFindNodeInfo(input_ctxt input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите информационную структуру узла синтаксического анализатора для данного узла.
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3515)
 
   Источник: [parserInternals.c:3505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3505) · [parser.h:1648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1648)
@@ -3468,6 +4764,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParserFindNodeInfoIndex(input_seq input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3576)
 
@@ -3507,6 +4810,27 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParserHandlePEReference(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [ WFC: No Recursion ] Анализируемая сущность не должна содержать рекурсивную ссылку на себя ни прямо, ни косвенно.
+
+  [ WFC: Объявленный объект ] В документе без DTD документ только с внутренним подмножеством DTD, который не содержит ссылок на объект parameter, или документ с "standalone='yes'", ... ... объявление объекта parameter должно предшествовать любой ссылке на него...
+
+  [ VC: Объект объявлен ]
+  В документе с внешним подмножеством или объектами внешних parameter с "standalone='no'", ... ... объявление объекта parameter должно предшествовать любой ссылке на него...
+
+  [ WFC: В DTD ] Ссылки на объекты parameter могут появляться только в DTD.
+  примечание: вводящее в заблуждение, но это решено.
+
+  В текущем input stream может быть обнаружен PEReference, обработка выполняется в соответствии с http://www.w3.org/TR/REC-xml#entproc, т.е.
+  - Включено в литералы значений объекта.
+  - Включено в качестве ссылки на объект parameter в DTD.
+
+  </details>
+
   **Реализация C:** [parser.c:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-2779)
 
   Источник: [parser.c:2746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L2746) · [parserInternals.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L519)
@@ -3525,6 +4849,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlParserPrintFileContext(input_input)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlFormatError.
+
+  </details>
+
   **Реализация C:** [error.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-396)
 
   Источник: [error.c:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L387) · [xmlerror.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1039)
@@ -3542,6 +4873,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlParserPrintFileInfo(input_input)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlFormatError.
+
+  </details>
 
   **Реализация C:** [error.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-339)
 
@@ -3573,6 +4911,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlPopInput(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [parser.c:2517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-2517)
 
   Источник: [parser.c:2510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L2510) · [parserInternals.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L315)
@@ -3593,6 +4938,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlPushInput(input_ctxt input_input)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [parser.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-2538)
 
   Источник: [parser.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L2528) · [parserInternals.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L311)
@@ -3612,6 +4964,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlSkipBlankChars(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пропустить пробелы во input stream.
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [parser.c:2355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-2355)
 
@@ -3658,6 +5019,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlByteConsumed(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [encoding.c:2223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-2223)
 
   Источник: [encoding.c:2208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L2208) · [parser.h:1685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1685)
@@ -3677,6 +5045,61 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCheckLanguageID(input_lang)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  примечание: это несколько устарело, эти правила грамматики были удалены из второго издания XML.
+
+  [33] LanguageID ::= Langcode ('-' Subcode)*
+  [34] Langcode ::= ISO639Code |  IanaCode |  UserCode
+  [35] ISO639Code ::= ([a-z] | [A-Z]) ([a-z] | [A-Z])
+  [36] IanaCode ::= ('i' | 'I') '-' ([a-z] | [A-Z])+
+  [37] UserCode ::= ('x' | 'X') '-' ([a-z] | [A-Z])+
+  [38] Subcode ::= ([a-z] | [A-Z])+
+
+  Текущий REC ссылается на преемников RFC 1766, , в настоящее время 5646
+
+  http://www.rfc-editor.org/rfc/rfc5646.txt
+
+  langtag       = language
+  ["-" script]
+  ["-" region]
+  *("-" variant)
+  *("-" extension)
+  ["-" privateuse]
+  language      = 2*3ALPHA            ; shortest ISO 639 code
+  ["-" extlang]       ; sometimes followed by
+  ; extended language subtags
+  / 4ALPHA              ; or reserved for future use
+  / 5*8ALPHA            ; or registered language subtag
+
+  extlang       = 3ALPHA              ; selected ISO 639 codes
+  *2("-" 3ALPHA)      ; permanently reserved
+
+  script        = 4ALPHA              ; ISO 15924 code
+
+  region        = 2ALPHA              ; ISO 3166-1 code
+  / 3DIGIT              ; UN M.49 code
+
+  variant       = 5*8alphanum         ; registered variants
+  / (DIGIT 3alphanum)
+
+  extension     = singleton 1*("-" (2*8alphanum))
+
+  ; Single alphanumerics
+  ; "x" reserved for private use
+  singleton     = DIGIT               ; 0 - 9
+  / %x41-57             ; A - W
+  / %x59-5A             ; Y - Z
+  / %x61-77             ; a - w
+  / %x79-7A             ; y - z
+
+  звучит правильно, все еще разрешать нерегулярные i-xxx IANA и коды пользователей. Анализатор ниже не пытается справиться с расширением или частным использованием, которые могут быть добавлены, но в любом случае они несовместимы.
+
+  </details>
 
   **Реализация C:** [parser.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-1303)
 
@@ -3698,6 +5121,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCheckThreadLocalStorage()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В кроссплатформенном коде, работающем в многопоточных средах, эту function следует вызывать один раз в каждом thread перед вызовом других библиотечных function, чтобы убедиться, что локальная память thread выделена правильно.
+
+  с: 2.12.0
+
+  </details>
+
   **Реализация C:** [globals.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-773)
 
   Источник: [globals.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L759) · [threads.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/threads.h#L32)
@@ -3713,6 +5145,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCleanupGlobals()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function не используется. Вызовите #xmlCleanupParser, чтобы освободить глобальное состояние, но увидите там предупреждения. #xmlCleanupParser следует вызывать только один раз при выходе из программы. В большинстве случаев у вас вообще нет function очистки вызовов.
+
+  </details>
 
   **Реализация C:** [globals.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-378)
 
@@ -3732,6 +5171,23 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlCleanupParser()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function названа несколько ошибочно. Он не очищает состояние parser, но освобождает глобальную memory, выделенную различными компонентами библиотеки.
+
+  Поскольку очистка 2.9.11,  выполняется автоматически на большинстве платформ, ручная очистка вообще не требуется. Сюда входят все compiler и платформы, поддерживающие атрибуты деструктора в стиле GCC, а также библиотеки DLL Windows.
+
+  Эту function следует использовать только во избежание ложных срабатываний от
+  средства проверки утечек memory, если автоматическая очистка невозможна, например, со статическими сборками на MSVC.
+
+  предупреждение: xmlCleanupParser не является thread-safe. Если эта function вызывается и все thread, которые могут вызывать libxml2, все еще выполняются, вероятно, произойдет повреждение memory.
+
+  После вызова этой function не должно выполняться никаких вызовов библиотеки (из любого thread). В общем, *эту function следует вызывать только непосредственно перед завершением всего процесса.* Слишком ранний вызов этой function
+  приведет к повреждению memory.
+
+  </details>
+
   **Реализация C:** [threads.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-443)
 
   Источник: [threads.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/threads.c#L417) · [parser.h:1382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1382)
@@ -3747,6 +5203,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCleanupThreads()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function не используется. Вызовите #xmlCleanupParser, чтобы освободить глобальное состояние, но увидите там предупреждения. #xmlCleanupParser следует вызывать только один раз при выходе из программы. В большинстве случаев у вас вообще нет function очистки вызовов.
+
+  </details>
 
   **Реализация C:** [threads.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-325)
 
@@ -3765,6 +5228,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlClearNodeInfoSeq(input_seq)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3556)
 
@@ -3801,6 +5271,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlCopyCharMultiByte(input_out input_val)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1086)
 
@@ -3839,6 +5316,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlDOMWrapNewCtxt()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделяет и инициализирует новый context-оболочки DOM.
+
+  </details>
 
   **Реализация C:** [tree.c:6933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6933)
 
@@ -3960,6 +5444,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlInputSetEncodingHandler(input_input input_handler)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закрывает обработчик при ошибке.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1352)
 
   Источник: [parserInternals.c:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1342) · [parser.h:2071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2071)
@@ -3980,6 +5471,17 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlIsLetter(input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  ```
+  [84] Letter ::= BaseChar | Ideographic
+  ```
+
+  </details>
+
   **Реализация C:** [parserInternals.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-584)
 
   Источник: [parserInternals.c:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L571) · [parserInternals.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L256)
@@ -3999,6 +5501,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlKeepBlanksDefault(input_val)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте современные параметры API с XML_PARSE_NOBLANKS.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3731)
 
@@ -4110,6 +5619,19 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlNewInputFromFd(input_url input_fd input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `url` используется в качестве основы для разрешения внешних объектов и для отчетов об ошибках.
+
+  `fd` закрывается после завершения анализа.
+
+  Поддерживаемые `flags` — XML_INPUT_UNZIP для автоматического распаковывания данных. Эта функция устарела и будет удалена в будущем выпуске.
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2016)
 
   Источник: [parserInternals.c:1996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1996) · [parser.h:2065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2065)
@@ -4129,6 +5651,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В отличие от внешнего loader объектов по умолчанию, эта function не использует каталоги XML.
+
+  устарел: используйте #xmlNewInputFromUrl.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2505)
 
@@ -4166,6 +5697,20 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlNewInputFromMemory(input_url input_mem input_size input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `url` используется в качестве основы для разрешения внешних объектов и для отчетов об ошибках.
+
+  Если установлен flag XML_INPUT_BUF_STATIC, область memory должна оставаться неизменной до завершения синтаксического анализа. Это позволит избежать временных копий.
+
+  Если установлен flag XML_INPUT_BUF_ZERO_TERMINATED, область memory должна содержать нулевой byte после buffer в позиции `size`.
+  Это позволит избежать временных копий.
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1891)
 
   Источник: [parserInternals.c:1868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1868) · [parser.h:2059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2059)
@@ -4185,6 +5730,17 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlNewInputFromString(input_url input_str input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `url` используется в качестве основы для разрешения внешних объектов и для отчетов об ошибках.
+
+  Если установлен flag XML_INPUT_BUF_STATIC, string должна оставаться неизменной до завершения анализа. Это позволит избежать временных копий.
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1953)
 
@@ -4206,6 +5762,28 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlNewInputFromUrl(input_url input_flags input_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте новый input stream на основе файла или URL.
+
+  flag XML_INPUT_UNZIP разрешает распаковку.
+
+  flag XML_INPUT_NETWORK разрешает доступ к сети.
+
+  Следующие loader ресурсов будут вызваны, если они были зарегистрированы (в порядке приоритета):
+
+  - набор #xmlParserInputBufferCreateFilenameFunc для каждой нити с
+  #xmlParserInputBufferCreateFilenameDefault (устарело)
+  - loader по умолчанию, который вернет
+  - результат соответствующего глобального входного callback, установленного с помощью
+  #xmlRegisterInputCallbacks (устарело)
+  - файл, открытый из файловой системы, с автоматическим обнаружением сжатых файлов, если встроена поддержка.
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2446)
 
   Источник: [parserInternals.c:2420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2420) · [parser.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2051)
@@ -4225,6 +5803,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlNewInputStream(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте #xmlNewInputFromUrl или аналогичные function.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:1789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1789)
 
@@ -4286,6 +5871,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlNewStringInputStream(input_ctxt input_buffer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте новый input stream на основе buffer memory.
+
+  устарел: используйте #xmlNewInputFromString.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2265)
 
   Источник: [parserInternals.c:2255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2255) · [parserInternals.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L294)
@@ -4305,6 +5899,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlPedanticParserDefault(input_val)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте современные параметры API с XML_PARSE_PEDANTIC.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3683)
 
@@ -4360,6 +5961,18 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlRecoverDoc(input_cur)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разберите документ XML в memory и постройте дерево.
+  В случае, если документ имеет некорректный формат, в любом случае предпринимается попытка построить дерево.
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT | XML_PARSE_RECOVER..
+
+  устарел: используйте #xmlReadDoc с XML_PARSE_RECOVER.
+
+  </details>
+
   **Реализация C:** [parser.c:12596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12596)
 
   Источник: [parser.c:12581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12581) · [parser.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1450)
@@ -4380,6 +5993,15 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlRecoverFile(input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT | XML_PARSE_RECOVER..
+
+  устарел: используйте #xmlReadFile с XML_PARSE_RECOVER.
+
+  </details>
+
   **Реализация C:** [parser.c:12635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12635)
 
   Источник: [parser.c:12619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12619) · [parser.h:1462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1462)
@@ -4399,6 +6021,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlRecoverMemory(input_buffer input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT | XML_PARSE_RECOVER..
+
+  устарел: используйте #xmlReadMemory с XML_PARSE_RECOVER.
+
+  </details>
 
   **Реализация C:** [parser.c:12872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12872)
 
@@ -4458,6 +6089,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlSetupParserForBuffer(input_ctxt input_buffer input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [parser.c:12652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12652)
 
   Источник: [parser.c:12640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12640) · [parser.h:1607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1607)
@@ -4477,6 +6115,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlSplitQName(input_ctxt input_name input_prefix)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Анализ string полного имени UTF8, закодированной XML
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [parser.c:2940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-2940)
 
@@ -4516,6 +6163,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlSwitchEncoding(input_ctxt input_enc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function также можно использовать для переопределения кодировки фрагментов, передаваемых в #xmlParseChunk.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1262)
 
   Источник: [parserInternals.c:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1250) · [parserInternals.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L280)
@@ -4535,6 +6189,15 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlSwitchEncodingName(input_ctxt input_encoding)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function также можно использовать для переопределения кодировки фрагментов, передаваемых в #xmlParseChunk.
+
+  с: 2.13.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1335)
 
@@ -4556,6 +6219,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlSwitchInputEncoding(input_ctxt input_input input_handler)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1451)
 
   Источник: [parserInternals.c:1440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1440) · [parserInternals.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L290)
@@ -4575,6 +6245,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlSwitchToEncoding(input_ctxt input_handler)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно использовать для принудительного кодирования фрагментов, передаваемых в #xmlParseChunk.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1474)
 
@@ -4596,6 +6273,13 @@ XML можно разобрать из файла, памяти или пото�
   document\xml\libxml2\xmlThrDefGetWarningsDefaultValue(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте xmlParserOption XML_PARSE_NOWARNING.
+
+  </details>
+
   **Реализация C:** [globals.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-917)
 
   Источник: [globals.c:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L909) · [parser.h:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1444)
@@ -4615,6 +6299,14 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: пробелы сохраняются по умолчанию. Используйте xmlParserOption
+  XML_PARSE_NOBLANKS , чтобы удалить пробелы.
+
+  </details>
 
   **Реализация C:** [globals.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-989)
 
@@ -4651,6 +6343,13 @@ XML можно разобрать из файла, памяти или пото�
   ```lm2
   document\xml\libxml2\xmlThrDefPedanticParserDefaultValue(input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте xmlParserOption XML_PARSE_PEDANTIC.
+
+  </details>
 
   **Реализация C:** [globals.c:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1035)
 

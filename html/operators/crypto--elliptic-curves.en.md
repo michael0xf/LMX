@@ -442,6 +442,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check if we can do the next step
+
+  </details>
+
   **C implementation:** [ecp.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-248)
 
   Source: [ecp.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L245) · [ecp.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L380)
@@ -464,6 +471,18 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check that an mbedtls_mpi is valid as a private key
+
+  note: This function uses bare components rather than an
+  ::mbedtls_ecp_keypair structure to ease use with other
+  structures, such as ::mbedtls_ecdh_context or
+  ::mbedtls_ecdsa_context.
+
+  </details>
 
   **C implementation:** [ecp.c:3022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3022)
 
@@ -511,6 +530,26 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It only checks that the point is non-zero, has
+  valid coordinates and lies on the curve. It does not verify
+  that it is indeed a multiple of `G.` This additional
+  check is computationally more expensive, is not required
+  by standards, and should not be necessary if the group
+  used has a small cofactor. In particular, it is useless for
+  the NIST groups which all have a cofactor of 1.
+
+  Check that a point is valid as a public key
+
+  note: This function uses bare components rather than an
+  ::mbedtls_ecp_keypair structure, to ease use with other
+  structures, such as ::mbedtls_ecdh_context or
+  ::mbedtls_ecdsa_context.
+
+  </details>
+
   **C implementation:** [ecp.c:2998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-2998)
 
   Source: [ecp.c:2995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2995) · [ecp.h:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1102)
@@ -532,6 +571,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_copy(input_P input_Q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Copy the contents of a point
+
+  </details>
 
   **C implementation:** [ecp.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-619)
 
@@ -574,6 +620,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the curve info for the internal identifier
+
+  </details>
+
   **C implementation:** [ecp.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-430)
 
   Source: [ecp.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L427) · [ecp.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L556)
@@ -594,6 +647,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the curve info from the name
+
+  </details>
 
   **C implementation:** [ecp.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-466)
 
@@ -616,6 +676,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the curve info from the TLS identifier
+
+  </details>
+
   **C implementation:** [ecp.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-448)
 
   Source: [ecp.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L445) · [ecp.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L567)
@@ -635,6 +702,19 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_list()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  List of supported curves and associated info
+
+  note: This function returns information about all curves
+  supported by the library. Some curves may not be
+  supported for all algorithms. Call mbedtls_ecdh_can_do()
+  or mbedtls_ecdsa_can_do() to check if a curve is
+  supported for ECDH or ECDSA.
+
+  </details>
 
   **C implementation:** [ecp.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-398)
 
@@ -680,6 +760,20 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each of the output parameters can be a null pointer
+  if you do not need that parameter.
+
+  Export generic key-pair parameters.
+
+  note: If the private key or the public key was not set in `key`,
+  the corresponding output is unspecified. Future versions
+  may return an error in that case.
+
+  </details>
+
   **C implementation:** [ecp.c:3413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3413)
 
   Source: [ecp.c:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3410) · [ecp.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1474)
@@ -724,6 +818,16 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function uses bare components rather than an
+  ::mbedtls_ecp_keypair structure to ease use with other
+  structures, such as ::mbedtls_ecdh_context or
+  ::mbedtls_ecdsa_context.
+
+  </details>
+
   **C implementation:** [ecp.c:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3149)
 
   Source: [ecp.h:1207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1207) · [ecp.h:1230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1230)
@@ -746,6 +850,16 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function uses bare components rather than an
+  ::mbedtls_ecp_keypair structure to ease use with other
+  structures, such as ::mbedtls_ecdh_context or
+  ::mbedtls_ecdsa_context.
+
+  </details>
+
   **C implementation:** [ecp.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3132)
 
   Source: [ecp.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1174) · [ecp.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1201)
@@ -767,6 +881,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if `f_rng` doesn't need a context argument.
+
+  </details>
 
   **C implementation:** [ecp.c:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3108)
 
@@ -807,6 +928,15 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function is only defined for short Weierstrass curves.
+  It may not be included in builds without any short
+  Weierstrass curve.
+
+  </details>
+
   **Implementation in header:** [ecp.h:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecp.h&lang=en#line-1011)
 
   Source: [ecp.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L996) · [ecp.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1011)
@@ -829,6 +959,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Copy the contents of a group object
+
+  </details>
+
   **C implementation:** [ecp.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-633)
 
   Source: [ecp.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L630) · [ecp.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L671)
@@ -847,6 +984,15 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL, it must point to an initialized ECP group.
+
+  Unallocate (the components of) a group
+
+  </details>
+
   **C implementation:** [ecp.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-573)
 
   Source: [ecp.c:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L570) · [ecp.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L621)
@@ -864,6 +1010,18 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_group_init(input_grp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize (the components of) a group
+
+  note: After this function is called, domain parameters
+  for various ECP groups can be loaded through the
+  mbedtls_ecp_group_load() or mbedtls_ecp_tls_read_group()
+  functions.
+
+  </details>
 
   **C implementation:** [ecp.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-514)
 
@@ -888,6 +1046,18 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_group_load(input_grp input_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a group using well-known domain parameters
+
+  note: The index should be a value of the NamedCurve enum,
+  as defined in  RFC-4492: Elliptic Curve Cryptography
+  (ECC) Cipher Suites for Transport Layer Security (TLS) ,
+  usually in the form of an `MBEDTLS_ECP_DP_XXX` macro.
+
+  </details>
+
   **C implementation:** [ecp_curves.c:4754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp_curves.c&lang=en#line-4754)
 
   Source: [ecp_curves.c:4751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp_curves.c#L4751) · [ecp.h:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L845)
@@ -908,6 +1078,19 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_grp_id_list()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  List of supported curves, group ID only
+
+  note: This function returns information about all curves
+  supported by the library. Some curves may not be
+  supported for all algorithms. Call mbedtls_ecdh_can_do()
+  or mbedtls_ecdsa_can_do() to check if a curve is
+  supported for ECDH or ECDSA.
+
+  </details>
 
   **C implementation:** [ecp.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-406)
 
@@ -942,6 +1125,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Tell if a point is zero
+
+  </details>
 
   **C implementation:** [ecp.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-655)
 
@@ -983,6 +1173,15 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_keypair_free(input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL, it must point to an initialized ECP key pair.
+
+  Unallocate (the components of) a key pair
+
+  </details>
 
   **C implementation:** [ecp.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-605)
 
@@ -1045,6 +1244,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_keypair_init(input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize (the components of) a key pair
+
+  </details>
+
   **C implementation:** [ecp.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-536)
 
   Source: [ecp.c:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L533) · [ecp.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L607)
@@ -1068,6 +1274,20 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is not thread-safe to use same group in multiple threads.
+
+  f_rng to randomize some intermediate results.
+
+  note: To prevent timing attacks, this function
+  executes the exact same sequence of base-field
+  operations for any valid `m.` It avoids any if-branch or
+  array index depending on the value of `m.` It also uses
+
+  </details>
 
   **C implementation:** [ecp.c:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-2683)
 
@@ -1095,6 +1315,17 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: mbedtls_ecp_mul()
+
+  note: This function does the same as `mbedtls_ecp_mul`(), but
+  it can return early and restart according to the limit set
+  with `mbedtls_ecp_set_max_ops`() to reduce blocking.
+
+  </details>
+
   **C implementation:** [ecp.c:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-2668)
 
   Source: [ecp.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L960) · [ecp.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L990)
@@ -1121,6 +1352,23 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is not thread-safe to use same group in multiple threads.
+
+  Linear combination
+  NOT constant-time
+
+  note: In contrast to mbedtls_ecp_mul(), this function does not
+  guarantee a constant execution flow and timing.
+
+  note: This function is only defined for short Weierstrass curves.
+  It may not be included in builds without any short
+  Weierstrass curve.
+
+  </details>
 
   **C implementation:** [ecp.c:2875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-2875)
 
@@ -1151,6 +1399,24 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Restartable linear combination
+  NOT constant-time
+
+  see: `mbedtls_ecp_muladd`()
+
+  note: This function works the same as `mbedtls_ecp_muladd`(),
+  but it can return early and restart according to the limit
+  set with `mbedtls_ecp_set_max_ops`() to reduce blocking.
+
+  note: This function is only defined for short Weierstrass curves.
+  It may not be included in builds without any short
+  Weierstrass curve.
+
+  </details>
+
   **C implementation:** [ecp.c:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-2771)
 
   Source: [ecp.c:2767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2767) · [ecp.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1055)
@@ -1171,6 +1437,16 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compare two points lazily
+
+  note: This assumes that the points are normalized. Otherwise,
+  they may compare as "not equal" even if they are.
+
+  </details>
 
   **C implementation:** [ecp.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-663)
 
@@ -1210,6 +1486,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_point_free(input_pt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unallocate (the components of) a point
+
+  </details>
+
   **C implementation:** [ecp.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-546)
 
   Source: [ecp.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L543) · [ecp.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L614)
@@ -1248,6 +1531,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_point_init(input_pt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize (the components of) a point
+
+  </details>
+
   **C implementation:** [ecp.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-504)
 
   Source: [ecp.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L501) · [ecp.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L589)
@@ -1272,6 +1562,20 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Import a point from unsigned binary data (SEC1 2.3.4 and RFC7748)
+
+  note: This function does not check that the point actually
+  belongs to the given group, see mbedtls_ecp_check_pubkey()
+  for that.
+
+  note: For compressed points, see #MBEDTLS_ECP_PF_COMPRESSED for
+  limitations.
+
+  </details>
+
   **C implementation:** [ecp.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-771)
 
   Source: [ecp.c:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L768) · [ecp.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L767)
@@ -1292,6 +1596,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Import a non-zero point from ASCII strings
+
+  </details>
 
   **C implementation:** [ecp.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-678)
 
@@ -1317,6 +1628,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Export a point into unsigned binary data (SEC1 2.3.3 and RFC7748)
+
+  </details>
 
   **C implementation:** [ecp.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-693)
 
@@ -1344,6 +1662,28 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read a private key.
+
+  note: This function does not set the public key in the
+  key pair object. Without a public key, the key pair object
+  cannot be used with operations that require the public key.
+  Call mbedtls_ecp_keypair_calc_public() to set the public
+  key from the private key. Alternatively, you can call
+  mbedtls_ecp_set_public_key() to set the public key part,
+  and then optionally mbedtls_ecp_check_pub_priv() to check
+  that the private and public parts are consistent.
+
+  note: If a public key has already been set in the key pair
+  object, this function does not check that it is consistent
+  with the private key. Call mbedtls_ecp_check_pub_priv()
+  after setting both the public key and the private key
+  to make that check.
+
+  </details>
+
   **C implementation:** [ecp.c:3196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3196)
 
   Source: [ecp.c:3193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3193) · [ecp.h:1284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1284)
@@ -1362,6 +1702,15 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_restart_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL, it must point to an initialized restart context.
+
+  Free the components of a restart context
+
+  </details>
+
   **C implementation:** [ecp.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-230)
 
   Source: [ecp.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L227) · [ecp.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L648)
@@ -1379,6 +1728,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_restart_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize a restart context
+
+  </details>
 
   **C implementation:** [ecp.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-219)
 
@@ -1401,6 +1757,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check if restart is enabled
+
+  </details>
+
   **C implementation:** [ecp.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-118)
 
   Source: [ecp.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L115) · [ecp.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L512)
@@ -1422,6 +1785,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_self_test(input_verbose)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Checkup routine
+
+  </details>
+
   **C implementation:** [ecp.c:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3548)
 
   Source: [ecp.c:3545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3545) · [ecp.h:1503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1503)
@@ -1439,6 +1809,68 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If more operations are needed to complete a computation,
+  #MBEDTLS_ERR_ECP_IN_PROGRESS will be returned by the
+  function performing the computation. It is then the
+  caller's responsibility to either call again with the same
+  parameters until it returns 0 or an error code; or to free
+  the restart context if the operation is to be aborted.
+
+  It is strictly required that all input parameters and the
+  restart context be the same on successive calls for the
+  same operation, but output parameters need not be the
+  same; they must not be used until the function finally
+  returns 0.
+
+  This only applies to functions whose documentation
+  mentions they may return #MBEDTLS_ERR_ECP_IN_PROGRESS (or
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS for functions in the
+  SSL module). For functions that accept a "restart context"
+  argument, passing NULL disables restart and makes the
+  function equivalent to the function with the same name
+  with `_restartable` removed. For functions in the ECDH
+  module, restart is disabled unless the function accepts
+  an "ECDH context" argument and
+  mbedtls_ecdh_enable_restart() was previously called on
+  that context. For function in the SSL module, restart is
+  only enabled for specific sides and key exchanges
+  (currently only for clients and ECDHE-ECDSA).
+
+  MBEDTLS_ECP_WINDOW_SIZE.  As an indication, here is the
+  lowest effective value for various curves and values of
+  that parameter (w for short):
+  w=6     w=5     w=4     w=3     w=2
+  P-256   208     208     160     136     124
+  P-384   682     416     320     272     248
+  P-521  1364     832     640     544     496
+
+  Set ecp_max_ops
+
+  warning: Using the PSA interruptible interfaces with keys in local
+  storage and no accelerator driver will also call this
+  function to set the values specified via those interfaces,
+  overwriting values previously set. Care should be taken if
+  mixing these two interfaces.
+
+  note: A "basic operation" is defined as a rough equivalent of a
+  multiplication in GF(p) for the NIST P-256 curve.
+  As an indication, with default settings, a scalar
+  multiplication (full run of `mbedtls_ecp_mul`()) is:
+  - about 3300 basic operations for P-256
+  - about 9400 basic operations for P-384
+
+  note: Very low values are not always respected: sometimes
+  functions need to block for a minimum number of
+  operations, and will do so even if max_ops is set to a
+  lower value.  That minimum depends on the curve size, and
+  can be made lower by decreasing the value of
+  note: This setting is currently ignored by Curve25519.
+
+  </details>
 
   **C implementation:** [ecp.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-110)
 
@@ -1486,6 +1918,21 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function does not check that the point actually
+  belongs to the given group. Call mbedtls_ecp_check_pubkey()
+  on `Q` before calling this function to check that.
+
+  note: This function does not check that the public key matches
+  the private key that is already in `key`, if any.
+  To check the consistency of the resulting key pair object,
+  call mbedtls_ecp_check_pub_priv() after setting both
+  the public key and the private key.
+
+  </details>
+
   **C implementation:** [ecp.c:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3172)
 
   Source: [ecp.h:1252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1252) · [ecp.h:1280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1280)
@@ -1507,6 +1954,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_set_zero(input_pt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set point to zero
+
+  </details>
 
   **C implementation:** [ecp.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-641)
 
@@ -1532,6 +1986,16 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a group from an ECParameters record (RFC 4492)
+
+  note: The read pointer `buf` is updated to point right after
+  the ECParameters record on exit.
+
+  </details>
+
   **C implementation:** [ecp.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-913)
 
   Source: [ecp.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L910) · [ecp.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L864)
@@ -1556,6 +2020,17 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read a group id from an ECParameters record (RFC 4492) and convert it to
+  mbedtls_ecp_group_id.
+
+  note: The read pointer `buf` is updated to point right after
+  the ECParameters record on exit.
+
+  </details>
+
   **C implementation:** [ecp.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-929)
 
   Source: [ecp.c:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L925) · [ecp.h:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L884)
@@ -1579,6 +2054,19 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Import a point from a TLS ECPoint record (RFC 4492)
+  struct {
+  opaque point <1..2^8-1>;
+  } ECPoint;
+
+  note: On function return, `*buf` is updated to point immediately
+  after the ECPoint record.
+
+  </details>
+
   **C implementation:** [ecp.c:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-846)
 
   Source: [ecp.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L840) · [ecp.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L796)
@@ -1601,6 +2089,13 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write the ECParameters record corresponding to a group (RFC 4492)
+
+  </details>
 
   **C implementation:** [ecp.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-966)
 
@@ -1626,6 +2121,16 @@ Load group parameters, prepare a point or key and use the matching representatio
   crypto\mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Export a point as a TLS ECPoint record (RFC 4492)
+  struct {
+  opaque point <1..2^8-1>;
+  } ECPoint;
+
+  </details>
+
   **C implementation:** [ecp.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-879)
 
   Source: [ecp.c:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L873) · [ecp.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L818)
@@ -1649,6 +2154,30 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write a private key.
+
+  deprecated: Note that although this function accepts an output
+  buffer that is smaller or larger than the key, most key
+  import interfaces require the output to have exactly
+  key's nominal length. It is generally simplest to
+  pass the key's nominal length as `buflen`, after
+  checking that the output buffer is large enough.
+  See the description of the `buflen` parameter for
+  how to calculate the nominal length.
+  To avoid this difficulty, use mbedtls_ecp_write_key_ext()
+  instead.
+  mbedtls_ecp_write_key() is deprecated and will be
+  removed in a future version of the library.
+
+  note: If the private key was not set in `key`,
+  the output is unspecified. Future versions
+  may return an error in that case.
+
+  </details>
 
   **C implementation:** [ecp.c:3277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3277)
 
@@ -1719,6 +2248,17 @@ Load group parameters, prepare a point or key and use the matching representatio
   ```lm2
   crypto\mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write a public key.
+
+  note: If the public key was not set in `key`,
+  the output is unspecified. Future versions
+  may return an error in that case.
+
+  </details>
 
   **C implementation:** [ecp.c:3344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=en#line-3344)
 

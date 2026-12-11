@@ -41,6 +41,13 @@ Raster state determines which fragments pass the tests and how their color reach
   image\gpu\sdl\SetGPUStencilReference(input_render_pass input_reference)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2012)
 
   Source: [SDL_gpu.h:3343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3343) · [SDL_gpu.h:3351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3351)
@@ -643,6 +650,27 @@ Raster state determines which fragments pass the tests and how their color reach
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The default value when the device is created is 2. This means that after
+  you have submitted 2 frames for presentation, if the GPU has not finished
+  working on the first frame, SDL_AcquireGPUSwapchainTexture() will fill the
+  swapchain texture pointer with NULL, and
+  SDL_WaitAndAcquireGPUSwapchainTexture() will block.
+
+  Higher values increase throughput at the expense of visual latency. Lower
+  values decrease visual latency at the expense of throughput.
+
+  Note that calling this function will stall and flush the command queue to
+  prevent synchronization issues.
+
+  The minimum value of allowed frames in flight is 1, and the maximum is 3.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3295)
 

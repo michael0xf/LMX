@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_3b197b4c8378747a"></a>
 ## `cute_atomic_add`
 
+Atomics implementation. Use SDL3's implementation if available, otherwise WIN32 and GCC-like compilers are supported out-of-the-box.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -47,8 +49,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )
 ```
-
-Atomics implementation. Use SDL3's implementation if available, otherwise WIN32 and GCC-like compilers are supported out-of-the-box.
 
 **Native result:** `int`.
 
@@ -68,6 +68,8 @@ Source: [cute_sync.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_9b0f17d04a998de7"></a>
 ## `cute_atomic_cas`
 
+Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of the value was set, 0 otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -81,8 +83,6 @@ Source: [cute_sync.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_atomic_cas ( cute_atomic_int_t * atomic , int expected , int value )
 ```
-
-Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of the value was set, 0 otherwise.
 
 **Native result:** `int`.
 
@@ -102,6 +102,8 @@ Source: [cute_sync.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_1485a27592554898"></a>
 ## `cute_atomic_get`
 
+Atomically fetches the value at `atomic`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -113,8 +115,6 @@ Source: [cute_sync.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_atomic_get ( cute_atomic_int_t * atomic )
 ```
-
-Atomically fetches the value at `atomic`.
 
 **Native result:** `int`.
 
@@ -134,6 +134,8 @@ Source: [cute_sync.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_9a15bfa1eda3f4fa"></a>
 ## `cute_atomic_ptr_cas`
 
+Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of the value was set, 0 otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -147,8 +149,6 @@ Source: [cute_sync.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_atomic_ptr_cas ( void * * atomic , void * expected , void * value )
 ```
-
-Atomically sets `atomic` to `value` if `expected` equals `atomic`. Returns 1 of the value was set, 0 otherwise.
 
 **Native result:** `int`.
 
@@ -168,6 +168,8 @@ Source: [cute_sync.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_0e1dd35e3e87f689"></a>
 ## `cute_atomic_ptr_get`
 
+Atomically fetches the value at `atomic`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -179,8 +181,6 @@ Source: [cute_sync.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void * cute_atomic_ptr_get ( void * * atomic )
 ```
-
-Atomically fetches the value at `atomic`.
 
 **Native result:** `void *`.
 
@@ -200,6 +200,8 @@ Source: [cute_sync.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_0110f724f313e669"></a>
 ## `cute_atomic_ptr_set`
 
+Atomically sets `value` at `atomic` and returns the old value at `atomic`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -212,8 +214,6 @@ Source: [cute_sync.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void * cute_atomic_ptr_set ( void * * atomic , void * value )
 ```
-
-Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
 **Native result:** `void *`.
 
@@ -233,6 +233,8 @@ Source: [cute_sync.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_fb5c01c55b8ba325"></a>
 ## `cute_atomic_set`
 
+Atomically sets `value` at `atomic` and returns the old value at `atomic`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -245,8 +247,6 @@ Source: [cute_sync.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_atomic_set ( cute_atomic_int_t * atomic , int value )
 ```
-
-Atomically sets `value` at `atomic` and returns the old value at `atomic`.
 
 **Native result:** `int`.
 
@@ -342,6 +342,8 @@ Eight processors give seven workers. If only one is available or the count is un
 <a id="method-capi_4db5a852c15c5a59"></a>
 ## `cute_cv_create`
 
+Constructs a condition variable, used to sleep or wake threads.
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -351,8 +353,6 @@ The C declaration does not specify an argument prototype.
 ```c
 cute_cv_t cute_cv_create ( )
 ```
-
-Constructs a condition variable, used to sleep or wake threads.
 
 **Native result:** `cute_cv_t`.
 
@@ -396,6 +396,8 @@ Source: [cute_sync.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_56735de19e06366b"></a>
 ## `cute_cv_wait`
 
+Places a thread to wait on the condition variable. Returns 1 on success, zero otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -408,8 +410,6 @@ Source: [cute_sync.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )
 ```
-
-Places a thread to wait on the condition variable. Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
@@ -429,6 +429,8 @@ Source: [cute_sync.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_bb4c907529177bf3"></a>
 ## `cute_cv_wake_all`
 
+Signals all sleeping threads to wake that are waiting on the condition variable. Returns 1 on success, zero otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -440,8 +442,6 @@ Source: [cute_sync.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_cv_wake_all ( cute_cv_t * cv )
 ```
-
-Signals all sleeping threads to wake that are waiting on the condition variable. Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
@@ -461,6 +461,8 @@ Source: [cute_sync.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_8e73aebd5dcff0d1"></a>
 ## `cute_cv_wake_one`
 
+Signals a single thread to wake that are waiting on the condition variable. Returns 1 on success, zero otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -472,8 +474,6 @@ Source: [cute_sync.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_cv_wake_one ( cute_cv_t * cv )
 ```
-
-Signals a single thread to wake that are waiting on the condition variable. Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
@@ -493,6 +493,8 @@ Source: [cute_sync.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_5f88c2dd009e6783"></a>
 ## `cute_lock`
 
+Returns 1 on success, zero otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -504,8 +506,6 @@ Source: [cute_sync.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_lock ( cute_mutex_t * mutex )
 ```
-
-Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
@@ -525,6 +525,8 @@ Source: [cute_sync.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_976e1f48c0ed3e12"></a>
 ## `cute_mutex_create`
 
+Creates an unlocked mutex.
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -534,8 +536,6 @@ The C declaration does not specify an argument prototype.
 ```c
 cute_mutex_t cute_mutex_create ( )
 ```
-
-Creates an unlocked mutex.
 
 **Native result:** `cute_mutex_t`.
 
@@ -617,6 +617,8 @@ A report of 8192 MB yields a 512 MB limit. The amount currently free may be smal
 <a id="method-capi_2f396e4c4b5f2d11"></a>
 ## `cute_read_lock`
 
+Locks for reading. Many simultaneous readers are allowed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -626,8 +628,6 @@ A report of 8192 MB yields a 512 MB limit. The amount currently free may be smal
 ```c
 void cute_read_lock ( cute_rw_lock_t * rw )
 ```
-
-Locks for reading. Many simultaneous readers are allowed.
 
 **Native result:** `void`.
 
@@ -647,6 +647,8 @@ Source: [cute_sync.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_3e88166780ee8498"></a>
 ## `cute_read_unlock`
 
+Undoes a single call to `cute_read_lock`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -656,8 +658,6 @@ Source: [cute_sync.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void cute_read_unlock ( cute_rw_lock_t * rw )
 ```
-
-Undoes a single call to `cute_read_lock`.
 
 **Native result:** `void`.
 
@@ -677,6 +677,8 @@ Source: [cute_sync.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_5c534ed27f6792c0"></a>
 ## `cute_rw_lock_create`
 
+Constructs an unlocked mutual exclusion read/write lock. The `rw` lock can safely sit on the stack.
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -686,8 +688,6 @@ The C declaration does not specify an argument prototype.
 ```c
 cute_rw_lock_t cute_rw_lock_create ( )
 ```
-
-Constructs an unlocked mutual exclusion read/write lock. The `rw` lock can safely sit on the stack.
 
 **Native result:** `cute_rw_lock_t`.
 
@@ -703,6 +703,8 @@ Source: [cute_sync.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_47bd4ab7f5be3f30"></a>
 ## `cute_rw_lock_destroy`
 
+Destroys the internal semaphores, and mutex.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -712,8 +714,6 @@ Source: [cute_sync.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
 ```
-
-Destroys the internal semaphores, and mutex.
 
 **Native result:** `void`.
 
@@ -733,6 +733,8 @@ Source: [cute_sync.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_152910621df72896"></a>
 ## `cute_semaphore_create`
 
+Creates a semaphore with an initial internal value of `initial_count`. Returns NULL on failure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -744,8 +746,6 @@ Source: [cute_sync.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 cute_semaphore_t cute_semaphore_create ( int initial_count )
 ```
-
-Creates a semaphore with an initial internal value of `initial_count`. Returns NULL on failure.
 
 **Native result:** `cute_semaphore_t`.
 
@@ -793,6 +793,8 @@ Source: [cute_sync.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_2cbf2cb43b92c277"></a>
 ## `cute_semaphore_post`
 
+Automically increments the semaphore's value and then wakes a sleeping thread. Returns 1 on success, zero otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -804,8 +806,6 @@ Source: [cute_sync.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_semaphore_post ( cute_semaphore_t * semaphore )
 ```
-
-Automically increments the semaphore's value and then wakes a sleeping thread. Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
@@ -825,6 +825,8 @@ Source: [cute_sync.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_324231e1dc372afe"></a>
 ## `cute_semaphore_try`
 
+Non-blocking version of `cute_semaphore_wait`. Returns 1 on success, zero otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -836,8 +838,6 @@ Source: [cute_sync.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_semaphore_try ( cute_semaphore_t * semaphore )
 ```
-
-Non-blocking version of `cute_semaphore_wait`. Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
@@ -887,6 +887,8 @@ Source: [cute_sync.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_f3cbf45c69d469f5"></a>
 ## `cute_semaphore_wait`
 
+Suspends the calling thread's execution unless the semaphore's value is positive. Will decrement the value atomically afterwards. Returns 1 on success, zero otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -898,8 +900,6 @@ Source: [cute_sync.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_semaphore_wait ( cute_semaphore_t * semaphore )
 ```
-
-Suspends the calling thread's execution unless the semaphore's value is positive. Will decrement the value atomically afterwards. Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
@@ -951,6 +951,8 @@ Source: [cute_sync.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_d6b36eff8e33b8ad"></a>
 ## `cute_thread_detach`
 
+An optimization, meaning the thread will never have `cute_thread_wait` called on it. Useful for certain long-lived threads. It is invalid to call `cute_thread_wait` on a detached thread. It is invalid to call `cute_thread_wait` on a thread more than once. Please see this link for a longer description: https://wiki.libsdl.org/SDL3/SDL_DetachThread
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -960,8 +962,6 @@ Source: [cute_sync.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void cute_thread_detach ( cute_thread_t * thread )
 ```
-
-An optimization, meaning the thread will never have `cute_thread_wait` called on it. Useful for certain long-lived threads. It is invalid to call `cute_thread_wait` on a detached thread. It is invalid to call `cute_thread_wait` on a thread more than once. Please see this link for a longer description: https://wiki.libsdl.org/SDL3/SDL_DetachThread
 
 **Native result:** `void`.
 
@@ -1035,6 +1035,8 @@ Source: [cute_sync.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_def9e8b0c15c1ce1"></a>
 ## `cute_thread_wait`
 
+Waits until the thread exits (unless it has already exited), and returns the thread's return code. Unless the thread was detached, this function must be used, otherwise it is considered a leak to leave an thread hanging around (even if it finished execution and returned).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1046,8 +1048,6 @@ Source: [cute_sync.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_thread_wait ( cute_thread_t * thread )
 ```
-
-Waits until the thread exits (unless it has already exited), and returns the thread's return code. Unless the thread was detached, this function must be used, otherwise it is considered a leak to leave an thread hanging around (even if it finished execution and returned).
 
 **Native result:** `int`.
 
@@ -1067,6 +1067,8 @@ Source: [cute_sync.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_5309bdba957c9aad"></a>
 ## `cute_threadpool_add_task`
 
+Atomically adds a single task to the internal task stack (FIFO order). The task is represented as a function pointer `func`, which does work. The `param` is passed to the `func` when the task is started.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1078,8 +1080,6 @@ Source: [cute_sync.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( void * ) , void * param )
 ```
-
-Atomically adds a single task to the internal task stack (FIFO order). The task is represented as a function pointer `func`, which does work. The `param` is passed to the `func` when the task is started.
 
 **Native result:** `void`.
 
@@ -1099,6 +1099,8 @@ Source: [cute_sync.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_0f6eb245efb585b9"></a>
 ## `cute_threadpool_create`
 
+Constructs a threadpool containing `thread_count`, useful for implementing job/task systems. `mem_ctx` can be NULL, and is used for custom allocation purposes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1112,14 +1114,6 @@ Source: [cute_sync.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
 ```
 
-Constructs a threadpool containing `thread_count`, useful for implementing job/task systems. `mem_ctx` can be NULL, and is used for custom allocation purposes.
-
-Returns NULL on error. Will return NULL if `CUTE_SYNC_CACHELINE_SIZE` is less than the actual
-cache line size on a given machine. `CUTE_SYNC_CACHELINE_SIZE` defaults to 128 bytes, and can
-be overidden by defining CUTE_SYNC_CACHELINE_SIZE before including cute_sync.h
-
-Makes a modest attempt at memory aligning to avoid false sharing, as an optimization.
-
 **Native result:** `cute_threadpool_t *`.
 
 **Call shape [`cute_threadpool_create`](../os.lm2#L10797):**
@@ -1127,6 +1121,17 @@ Makes a modest attempt at memory aligning to avoid false sharing, as an optimiza
 ```lm2
 os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns NULL on error. Will return NULL if `CUTE_SYNC_CACHELINE_SIZE` is less than the actual
+cache line size on a given machine. `CUTE_SYNC_CACHELINE_SIZE` defaults to 128 bytes, and can
+be overidden by defining CUTE_SYNC_CACHELINE_SIZE before including cute_sync.h
+
+Makes a modest attempt at memory aligning to avoid false sharing, as an optimization.
+
+</details>
 
 **Implementation in header:** [cute_sync.h:1285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1285)
 
@@ -1138,6 +1143,8 @@ Source: [cute_sync.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_c826adbcc3ff62e6"></a>
 ## `cute_threadpool_destroy`
 
+Cleans up all resources created from `cute_threadpool_create`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1147,8 +1154,6 @@ Source: [cute_sync.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void cute_threadpool_destroy ( cute_threadpool_t * pool )
 ```
-
-Cleans up all resources created from `cute_threadpool_create`.
 
 **Native result:** `void`.
 
@@ -1168,6 +1173,8 @@ Source: [cute_sync.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_7ca1d6785cfa4b14"></a>
 ## `cute_threadpool_kick`
 
+Wakes internal threads to perform tasks and immediately returns.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1177,8 +1184,6 @@ Source: [cute_sync.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void cute_threadpool_kick ( cute_threadpool_t * pool )
 ```
-
-Wakes internal threads to perform tasks and immediately returns.
 
 **Native result:** `void`.
 
@@ -1198,6 +1203,8 @@ Source: [cute_sync.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_892a8321564b6f4c"></a>
 ## `cute_threadpool_kick_and_wait`
 
+Wakes internal threads to perform tasks, and waits for all tasks to complete before returning. The calling thread will help perform available tasks while waiting.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1207,8 +1214,6 @@ Source: [cute_sync.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
 ```
-
-Wakes internal threads to perform tasks, and waits for all tasks to complete before returning. The calling thread will help perform available tasks while waiting.
 
 **Native result:** `void`.
 
@@ -1228,6 +1233,8 @@ Source: [cute_sync.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_54d4465b6ed2b8a7"></a>
 ## `cute_trylock`
 
+Attempts to lock the mutex without blocking. Returns one if lock was acquired, otherwise returns zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1239,8 +1246,6 @@ Source: [cute_sync.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int cute_trylock ( cute_mutex_t * mutex )
 ```
-
-Attempts to lock the mutex without blocking. Returns one if lock was acquired, otherwise returns zero.
 
 **Native result:** `int`.
 
@@ -1260,6 +1265,8 @@ Source: [cute_sync.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_8a6f831c599e07f8"></a>
 ## `cute_unlock`
 
+Returns 1 on success, zero otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1271,8 +1278,6 @@ Source: [cute_sync.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 int cute_unlock ( cute_mutex_t * mutex )
 ```
-
-Returns 1 on success, zero otherwise.
 
 **Native result:** `int`.
 
@@ -1292,6 +1297,8 @@ Source: [cute_sync.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_daaa4b874469aac3"></a>
 ## `cute_write_lock`
 
+Locks for writing. When locked for writing, only one writer can be present, and no readers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1302,11 +1309,6 @@ Source: [cute_sync.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 void cute_write_lock ( cute_rw_lock_t * rw )
 ```
 
-Locks for writing. When locked for writing, only one writer can be present, and no readers.
-
-Will wait for active readers to call `cute_read_unlock`, or for active writers to call
-`cute_write_unlock`.
-
 **Native result:** `void`.
 
 **Call shape [`cute_write_lock`](../os.lm2#L10991):**
@@ -1314,6 +1316,14 @@ Will wait for active readers to call `cute_read_unlock`, or for active writers t
 ```lm2
 os\thread\cute_sync\cute_write_lock(input_rw)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Will wait for active readers to call `cute_read_unlock`, or for active writers to call
+`cute_write_unlock`.
+
+</details>
 
 **Implementation in header:** [cute_sync.h:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1175)
 
@@ -1325,6 +1335,8 @@ Source: [cute_sync.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_99ea10d80d5e2f0a"></a>
 ## `cute_write_unlock`
 
+Undoes a single call to `cute_write_lock`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1334,8 +1346,6 @@ Source: [cute_sync.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void cute_write_unlock ( cute_rw_lock_t * rw )
 ```
-
-Undoes a single call to `cute_write_lock`.
 
 **Native result:** `void`.
 

@@ -36,6 +36,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlACatalogAdd(input_catal input_type input_orig input_replace)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
+
   **C implementation:** [catalog.c:3071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3071)
 
   Source: [catalog.c:3058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3058) · [catalog.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L89)
@@ -53,6 +60,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlACatalogDump(input_catal input_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
 
   **C implementation:** [catalog.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3043)
 
@@ -73,6 +87,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlACatalogRemove(input_catal input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
 
   **C implementation:** [catalog.c:3113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3113)
 
@@ -95,6 +116,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlACatalogResolve(input_catal input_pubID input_sysID)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
+
   **C implementation:** [catalog.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2957)
 
   Source: [catalog.c:2945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2945) · [catalog.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L99)
@@ -115,6 +143,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlACatalogResolvePublic(input_catal input_pubID)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
 
   **C implementation:** [catalog.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2918)
 
@@ -137,6 +172,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlACatalogResolveSystem(input_catal input_sysID)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
+
   **C implementation:** [catalog.c:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2880)
 
   Source: [catalog.c:2869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2869) · [catalog.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L104)
@@ -157,6 +199,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlACatalogResolveURI(input_catal input_URI)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
 
   **C implementation:** [catalog.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3006)
 
@@ -292,6 +341,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogFreeLocal(input_catalogs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free up the memory associated to the catalog list
+
+  </details>
+
   **C implementation:** [catalog.c:3689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3689)
 
   Source: [catalog.c:3683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3683) · [catalog.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L168)
@@ -311,6 +367,14 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogGetDefaults()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use XML_PARSE_NO_SYS_CATALOG and
+  XML_PARSE_CATALOG_PI.
+
+  </details>
 
   **C implementation:** [catalog.c:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3586)
 
@@ -344,6 +408,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: use #xmlCatalogResolvePublic
+
+  </details>
+
   **C implementation:** [catalog.c:3863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3863)
 
   Source: [catalog.c:3854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3854) · [catalog.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L204)
@@ -364,6 +435,15 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogGetSystem(input_sysID)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Try to lookup the catalog reference associated to a system ID
+
+  deprecated: use #xmlCatalogResolveSystem
+
+  </details>
+
   **C implementation:** [catalog.c:3818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3818)
 
   Source: [catalog.c:3809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3809) · [catalog.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L198)
@@ -383,6 +463,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogIsEmpty(input_catal)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
 
   **C implementation:** [catalog.c:3170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3170)
 
@@ -550,6 +637,14 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogSetDebug(input_level)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Used to set the debug level for catalog operation, 0 disable
+  debugging, 1 enable it
+
+  </details>
+
   **C implementation:** [catalog.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3667)
 
   Source: [catalog.c:3659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3659) · [catalog.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L184)
@@ -570,6 +665,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCatalogSetDefaultPrefer(input_prefer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This setting is global and not thread-safe.
+
+  </details>
+
   **C implementation:** [catalog.c:3635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3635)
 
   Source: [catalog.c:3624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3624) · [catalog.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L191)
@@ -587,6 +689,14 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCatalogSetDefaults(input_allow)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use XML_PARSE_NO_SYS_CATALOG and
+  XML_PARSE_CATALOG_PI.
+
+  </details>
 
   **C implementation:** [catalog.c:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3600)
 
@@ -608,6 +718,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlConvertSGMLCatalog(input_catal)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
+
   **C implementation:** [catalog.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-849)
 
   Source: [catalog.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L840) · [catalog.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L85)
@@ -625,6 +742,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCtxtGetCatalogs(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3107)
 
@@ -644,6 +768,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCtxtSetCatalogs(input_ctxt input_catalogs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3123)
 
   Source: [parserInternals.c:3114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3114) · [parser.h:1914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1914)
@@ -662,6 +793,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlFreeCatalog(input_catal)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
+
   **C implementation:** [catalog.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-486)
 
   Source: [catalog.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L478) · [catalog.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L122)
@@ -679,6 +817,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlInitializeCatalog()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Load the default system catalog.
+
+  </details>
 
   **C implementation:** [catalog.c:3221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3221)
 
@@ -699,6 +844,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlLoadACatalog(input_filename)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
 
   **C implementation:** [catalog.c:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2768)
 
@@ -758,6 +910,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlLoadSGMLSuperCatalog(input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
+
   **C implementation:** [catalog.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-2730)
 
   Source: [catalog.c:2719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2719) · [catalog.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L82)
@@ -778,6 +937,15 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlNewCatalog(input_sgml)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create a new Catalog.
+
+  deprecated: Internal function, don't use
+
+  </details>
+
   **C implementation:** [catalog.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3141)
 
   Source: [catalog.c:3132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3132) · [catalog.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L70)
@@ -797,6 +965,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlParseCatalogFile(input_filename)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use
+
+  </details>
 
   **C implementation:** [catalog.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-944)
 
@@ -825,6 +1000,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlAddDocEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  #xmlAddEntity offers better error handling.
+
+  </details>
+
   **C implementation:** [entities.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-370)
 
   Source: [entities.c:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L356) · [entities.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L113)
@@ -844,6 +1026,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlAddEntity(input_doc input_extSubset input_name input_type input_publicId input_systemId input_content input_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
 
   **C implementation:** [entities.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-186)
 
@@ -865,6 +1054,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCopyEntitiesTable(input_table)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [entities.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-665)
 
   Source: [entities.c:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L656) · [entities.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L148)
@@ -885,6 +1081,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlCreateEntitiesTable()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [entities.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-564)
 
   Source: [entities.c:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L556) · [entities.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L145)
@@ -904,6 +1107,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlCreateEntityParserCtxt(input_URL input_ID input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [parser.c:12408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12408)
 
@@ -941,6 +1151,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlDumpEntitiesTable(input_buf input_table)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [entities.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-717)
 
   Source: [entities.c:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L707) · [entities.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L155)
@@ -958,6 +1175,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlDumpEntityDecl(input_buf input_ent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [entities.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-681)
 
@@ -979,6 +1203,25 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `doc` is NULL or an XML document, replaces `<`, `>` and `&`
+  with predefined entities. Carriage return is replaced with
+  `
+  `. If `doc` or its encoding are NULL, non-ASCII
+  characters are replaced with a hexadecimal character reference.
+
+  If `doc` is an HTML document, follows the HTML serialization
+  rules.
+
+  Silently removes some invalid characters like ASCII control
+  codes.
+
+  See #xmlEncodeSpecialChars for an alternative.
+
+  </details>
+
   **C implementation:** [entities.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-522)
 
   Source: [entities.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L500) · [entities.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L138)
@@ -996,6 +1239,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlFreeEntitiesTable(input_table)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [entities.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-588)
 
@@ -1054,6 +1304,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlGetExternalEntityLoader()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: See #xmlSetExternalEntityLoader.
+
+  </details>
 
   **C implementation:** [parserInternals.c:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2628)
 
@@ -1127,6 +1384,31 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlLoadExternalEntity(input_URL input_ID input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `publicId` is an optional XML public ID, typically from a doctype
+  declaration. It is used for catalog lookups.
+
+  If catalog lookup is enabled (default is yes) and URL or ID are
+  found in system or local XML catalogs, URL is replaced with the
+  result. Then the following resource loaders will be called if
+  they were registered (in order of precedence):
+
+  - the resource loader set with #xmlCtxtSetResourceLoader
+  - the global external entity loader set with
+  #xmlSetExternalEntityLoader (without catalog resolution,
+  deprecated)
+  - the per-thread #xmlParserInputBufferCreateFilenameFunc set with
+  #xmlParserInputBufferCreateFilenameDefault (deprecated)
+  - the default loader which will return
+  - the result from a matching global input callback set with
+  #xmlRegisterInputCallbacks (deprecated)
+  - a file opened from the filesystem, with automatic detection
+  of compressed files if support is compiled in.
+
+  </details>
+
   **C implementation:** [parserInternals.c:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2743)
 
   Source: [parserInternals.c:2712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2712) · [parser.h:1679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1679)
@@ -1146,6 +1428,16 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlNewEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Like #xmlAddDocEntity, but if `doc` is NULL or has no internal
+  subset defined, an unlinked entity will be returned. It is then
+  the responsibility of the caller to link it to the document later
+  or free it when not needed anymore.
+
+  </details>
 
   **C implementation:** [entities.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-396)
 
@@ -1167,6 +1459,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlNewEntityInputStream(input_ctxt input_entity)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, do not use.
+
+  </details>
+
   **C implementation:** [parserInternals.c:2224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2224)
 
   Source: [parserInternals.c:2214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2214) · [parserInternals.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L302)
@@ -1186,6 +1485,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlNoNetExternalEntityLoader(input_URL input_ID input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use XML_PARSE_NONET.
+
+  </details>
 
   **C implementation:** [parserInternals.c:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2582)
 
@@ -1208,6 +1514,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlParseCtxtExternalEntity(input_ctx input_URL input_ID input_lst)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  [78] extParsedEnt ::= TextDecl? content
+
+  </details>
+
   **C implementation:** [parser.c:11920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11920)
 
   Source: [parser.c:11904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11904) · [parser.h:1584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1584)
@@ -1228,6 +1541,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlParseEntity(input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  [78] extParsedEnt ::= TextDecl? content
+
+  This correspond to a "Well Balanced" chunk
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [parser.c:12390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12390)
 
   Source: [parser.c:12373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12373) · [parser.h:1520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1520)
@@ -1246,6 +1573,28 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlParseEntityDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [70] EntityDecl ::= GEDecl | PEDecl
+
+  [71] GEDecl ::= '<!ENTITY' S Name S EntityDef S? '>'
+
+  [72] PEDecl ::= '<!ENTITY' S '%' S Name S PEDef S? '>'
+
+  [73] EntityDef ::= EntityValue | (ExternalID NDataDecl?)
+
+  [74] PEDef ::= EntityValue | ExternalID
+
+  [76] NDataDecl ::= S 'NDATA' S Name
+
+  [ VC: Notation Declared ]
+  The Name must match the declared name of a notation.
+
+  </details>
+
   **C implementation:** [parser.c:5447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5447)
 
   Source: [parser.c:5423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5423) · [parserInternals.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L377)
@@ -1263,6 +1612,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlParseEntityRef(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [parser.c:7530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-7530)
 
@@ -1284,6 +1640,16 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlParseEntityValue(input_ctxt input_orig)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [9] EntityValue ::= '"' ([^%&"] | PEReference | Reference)* '"' |
+  "'" ([^%&'] | PEReference | Reference)* "'"
+
+  </details>
+
   **C implementation:** [parser.c:3647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-3647)
 
   Source: [parser.c:3634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L3634) · [parserInternals.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L343)
@@ -1304,6 +1670,18 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlParseExternalEntity(input_doc input_sax input_user_data input_depth input_URL input_ID input_lst)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlParseCtxtExternalEntity.
+
+  [78] extParsedEnt ::= TextDecl? content
+
+  </details>
 
   **C implementation:** [parser.c:11973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11973)
 
@@ -1421,6 +1799,20 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlSAXParseEntity(input_sax input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  [78] extParsedEnt ::= TextDecl? content
+
+  This correspond to a "Well Balanced" chunk
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  </details>
+
   **C implementation:** [parser.c:12341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12341)
 
   Source: [parser.c:12321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12321) · [parser.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1516)
@@ -1438,6 +1830,17 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlSetExternalEntityLoader(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Changes the default external entity resolver function for the
+  application.
+
+  deprecated: This is a global setting and not thread-safe. Use
+  #xmlCtxtSetResourceLoader or similar functions.
+
+  </details>
 
   **C implementation:** [parserInternals.c:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2616)
 
@@ -1491,6 +1894,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlSubstituteEntitiesDefault(input_val)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use the modern options API with XML_PARSE_NOENT.
+
+  </details>
+
   **C implementation:** [parserInternals.c:3714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3714)
 
   Source: [parserInternals.c:3704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3704) · [parser.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1415)
@@ -1510,6 +1920,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(input_v)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use xmlParserOption XML_PARSE_NOENT.
+
+  </details>
 
   **C implementation:** [globals.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1052)
 
@@ -1552,6 +1969,15 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
 
   Calling `run` yields a `XML_DEPRECATED_xlinkNodeDetectFunc` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the default xlink detection routine
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [xlink.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-69)
 
   Source: [xlink.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xlink.c#L61) · [xlink.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xlink.h#L161)
@@ -1571,6 +1997,15 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xlinkGetDefaultHandler()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the default xlink handler.
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [xlink.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-44)
 
@@ -1593,6 +2028,19 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xlinkIsLink(input_doc input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check whether the given node carries the attributes needed
+  to be a link element (or is one of the linking elements issued
+  from the (X)HTML DtDs).
+  This routine don't try to do full checking of the link validity
+  but tries to detect and return the appropriate link type.
+
+  deprecated: The XLink code was never finished.
+
+  </details>
+
   **C implementation:** [xlink.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-107)
 
   Source: [xlink.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xlink.c#L92) · [xlink.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xlink.h#L183)
@@ -1611,6 +2059,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xlinkSetDefaultDetect(input_func)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [xlink.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-81)
 
   Source: [xlink.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xlink.c#L73) · [xlink.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xlink.h#L171)
@@ -1628,6 +2083,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xlinkSetDefaultHandler(input_handler)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [xlink.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=en#line-57)
 
@@ -1681,6 +2143,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlXIncludeGetLastError(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [xinclude.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1978)
 
   Source: [xinclude.c:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L1971) · [xinclude.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L110)
@@ -1700,6 +2169,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeNewContext(input_doc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Creates a new XInclude context
+
+  </details>
 
   **C implementation:** [xinclude.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-258)
 
@@ -1721,6 +2197,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeProcess(input_doc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implement the XInclude substitution on the XML document `doc`
+
+  </details>
 
   **C implementation:** [xinclude.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2126)
 
@@ -1866,6 +2349,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   document\xml\libxml2\xmlXIncludeSetErrorHandler(input_ctxt input_handler input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [xinclude.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-1994)
 
   Source: [xinclude.c:1984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L1984) · [xinclude.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L102)
@@ -1903,6 +2393,13 @@ XML Catalog maps public or system identifiers to resources. Entities and XInclud
   ```lm2
   document\xml\libxml2\xmlXIncludeSetResourceLoader(input_ctxt input_loader input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [xinclude.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2012)
 

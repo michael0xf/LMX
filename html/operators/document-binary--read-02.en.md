@@ -36,6 +36,32 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_map(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A number of values follow equal to twice the element count of the map,
+  alternating between keys and values. `mpack_done_map`() must be called
+  once all elements have been read.
+
+  mpack_error_type if the value is not a map.
+
+  Compound Types
+
+  note: Maps in JSON are unordered, so it is recommended not to expect
+  a specific ordering for your map values in case your data is converted
+  to/from JSON.
+
+  warning: This call is dangerous! It does not have a size limit, and it
+  does not have any way of checking whether there is enough data in the
+  message (since the data could be coming from a stream.) When looping
+  through the map's contents, you must check for errors on each iteration
+  of the loop. Otherwise an attacker could craft a message declaring a map
+  of a billion elements which would throw your parsing code into an
+  infinite loop! You should strongly consider using mpack_expect_map_max()
+  with a safe maximum size instead.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-369)
 
   Source: [mpack-expect.c:367](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L367) · [mpack-expect.h:631](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L631)
@@ -54,6 +80,22 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_map_match(input_reader input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A number of values follow equal to twice the element count of the map,
+  alternating between keys and values. `mpack_done_map`() must be called
+  once all elements have been read.
+
+  mpack_error_type if the value is not a map or if its size
+  does not match the given count.
+
+  note: Maps in JSON are unordered, so it is recommended not to expect
+  a specific ordering for your map values in case your data is converted
+  to/from JSON.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-377)
 
   Source: [mpack-expect.h:695](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L695) · [mpack-expect.h:709](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L709)
@@ -71,6 +113,24 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A number of values follow equal to twice the element count of the map,
+  alternating between keys and values. `mpack_done_map`() must be called
+  once all elements have been read.
+
+  mpack_error_type if the value is not a map or if its size is
+  greater than max_count.
+
+  note: Maps in JSON are unordered, so it is recommended not to expect
+  a specific ordering for your map values in case your data is converted
+  to/from JSON.
+
+  Zero is returned if an error occurs.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-691)
 
@@ -92,6 +152,22 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a map was read, a number of values follow equal to twice the element count
+  of the map, alternating between keys and values. `mpack_done_map`() should
+  anlso be called once all elements have been read (only if a map was read.)
+
+  mpack_error_type if the value is not a nil or map.
+
+  note: Maps in JSON are unordered, so it is recommended not to expect
+  a specific ordering for your map values in case your data is converted
+  to/from JSON. Consider using mpack_expect_key_cstr() or mpack_expect_key_uint()
+  to switch on the key; see `docs`/expect.md for examples.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-399)
 
@@ -128,6 +204,30 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a map was read, a number of values follow equal to twice the element count
+  of the map, alternating between keys and values. `mpack_done_map`() should
+  also be called once all elements have been read (only if a map was read.)
+
+  mpack_error_type if the value is not a nil or map.
+
+  note: Maps in JSON are unordered, so it is recommended not to expect
+  a specific ordering for your map values in case your data is converted
+  to/from JSON.
+
+  warning: This call is dangerous! It does not have a size limit, and it
+  does not have any way of checking whether there is enough data in the
+  message (since the data could be coming from a stream.) When looping
+  through the map's contents, you must check for errors on each iteration
+  of the loop. Otherwise an attacker could craft a message declaring a map
+  of a billion elements which would throw your parsing code into an
+  infinite loop! You should strongly consider using mpack_expect_map_max_or_nil()
+  with a safe maximum size instead.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-382)
 
   Source: [mpack-expect.h:711](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L711) · [mpack-expect.h:736](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L736)
@@ -145,6 +245,24 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A number of values follow equal to twice the element count of the map,
+  alternating between keys and values. `mpack_done_map`() must be called
+  once all elements have been read.
+
+  mpack_error_type if the value is not a map or if its size does
+  not fall within the given range.
+
+  note: Maps in JSON are unordered, so it is recommended not to expect
+  a specific ordering for your map values in case your data is converted
+  to/from JSON.
+
+  min_count is returned if an error occurs.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-303)
 
@@ -189,6 +307,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_int(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a signed int.
+
+  Returns zero if an error occurs.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-528)
 
   Source: [mpack-expect.h:520](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L520) · [mpack-expect.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L528)
@@ -206,6 +334,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_int_match(input_reader input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type is raised if the value is not representable as a signed
+  integer or if it does not exactly match the given value.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-314)
 
@@ -225,6 +361,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a signed int.
+
+  Returns 0 if an error occurs.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-456)
 
   Source: [mpack-expect.h:448](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L448) · [mpack-expect.h:456](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L456)
@@ -242,6 +388,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a signed int.
+
+  Returns min_value if an error occurs.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-388)
 
@@ -261,6 +417,27 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a helper for switching among int keys in a map. It is
+  typically used with an enum to define the key values. It should
+  be called in the expression of a switch() statement. See @ref
+  docs/expect.md for an example.
+
+  The found array must be cleared before expecting the first key. If the
+  flag for a given key is already set when found (i.e. the map contains a
+  duplicate key), mpack_error_invalid is flagged.
+
+  If the key is not a non-negative integer, or if the key is `count` or
+  larger, `count` is returned and no error is flagged. If you want an error
+  on unrecognized keys, flag an error in the default case in your switch;
+  otherwise you must call mpack_discard() to discard its content.
+
+  see: `docs`/expect.md
+
+  </details>
+
   **C implementation:** [mpack-expect.c:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-827)
 
   Source: [mpack-expect.h:1418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1418) · [mpack-expect.h:1443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1443)
@@ -278,6 +455,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_raw_double(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a double.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-250)
 
@@ -297,6 +481,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_raw_float(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-240)
 
   Source: [mpack-expect.h:196](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L196) · [mpack-expect.h:202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L202)
@@ -314,6 +505,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_u16(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 16-bit unsigned int.
+
+  Returns zero if an error occurs.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-89)
 
@@ -333,6 +534,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 16-bit unsigned int.
+
+  Returns 0 if an error occurs.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-300)
 
   Source: [mpack-expect.h:292](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L292) · [mpack-expect.h:300](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L300)
@@ -350,6 +561,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 16-bit unsigned int.
+
+  Returns min_value if an error occurs.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-287)
 
@@ -369,6 +590,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_u32(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 32-bit unsigned int.
+
+  Returns zero if an error occurs.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-102)
 
   Source: [mpack-expect.h:89](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L89) · [mpack-expect.h:97](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L97)
@@ -386,6 +617,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 32-bit unsigned int.
+
+  Returns 0 if an error occurs.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-312)
 
@@ -405,6 +646,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 32-bit unsigned int.
+
+  Returns min_value if an error occurs.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-288)
 
   Source: [mpack-expect.h:244](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L244) · [mpack-expect.h:252](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L252)
@@ -422,6 +673,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_u64(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 64-bit unsigned int.
+
+  Returns zero if an error occurs.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-115)
 
@@ -441,6 +702,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 64-bit unsigned int.
+
+  Returns 0 if an error occurs.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-324)
 
   Source: [mpack-expect.h:316](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L316) · [mpack-expect.h:324](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L324)
@@ -458,6 +729,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 64-bit unsigned int.
+
+  Returns min_value if an error occurs.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-289)
 
@@ -477,6 +758,18 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_u8(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in an 8-bit unsigned int.
+
+  Returns zero if an error occurs.
+
+  Basic Number Functions
+
+  </details>
+
   **C implementation:** [mpack-expect.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-76)
 
   Source: [mpack-expect.c:74](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L74) · [mpack-expect.h:69](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L69)
@@ -494,6 +787,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in an 8-bit unsigned int.
+
+  Returns 0 if an error occurs.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-288)
 
@@ -513,6 +816,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in an 8-bit unsigned int.
+
+  Returns min_value if an error occurs.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-286)
 
   Source: [mpack-expect.h:224](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L224) · [mpack-expect.h:232](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L232)
@@ -530,6 +843,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_uint(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in an unsigned int.
+
+  Returns zero if an error occurs.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-509)
 
@@ -549,6 +872,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type is raised if the value is not representable as an unsigned
+  integer or if it does not exactly match the given value.
+
+  Matching Number Functions
+
+  </details>
+
   **C implementation:** [mpack-expect.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-309)
 
   Source: [mpack-expect.c:307](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L307) · [mpack-expect.h:550](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L550)
@@ -567,6 +900,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in an unsigned int.
+
+  Returns 0 if an error occurs.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-336)
 
   Source: [mpack-expect.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L328) · [mpack-expect.h:336](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L336)
@@ -584,6 +927,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in an unsigned int.
+
+  Returns min_value if an error occurs.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-272)
 
@@ -683,6 +1036,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_load_u8(input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These will remain available in the public API so feel free to
+  use them for other purposes, but they are undocumented.
+
+  </details>
+
   **Implementation in header:** [mpack-common.h:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-847)
 
   Source: [mpack-common.h:838](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L838) · [mpack-common.h:847](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L847)
@@ -700,6 +1061,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_print(input_data input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_print_data_to_stdout().
+
+  </details>
 
   **Implementation in header:** [mpack-reader.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-879)
 
@@ -719,6 +1087,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the buffer does not have enough space, the result will be truncated (but
+  it is guaranteed to be null-terminated.)
+
+  This is only available in debug mode, and only if stdio is available (since
+  it uses snprintf().) It's strictly for debugging purposes.
+
+  </details>
+
   **C implementation:** [mpack-reader.c:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1221)
 
   Source: [mpack-reader.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L830) · [mpack-reader.h:840](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L840)
@@ -736,6 +1115,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  No null-terminator or trailing newline will be written.
+
+  This is only available in debug mode, and only if stdio is available (since
+  it uses snprintf().) It's strictly for debugging purposes.
+
+  </details>
 
   **C implementation:** [mpack-reader.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1240)
 
@@ -822,6 +1211,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Field decoders
+
+  </details>
 
   **C implementation:** [pb_decode.c:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1450)
 
@@ -922,6 +1318,28 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a helper for switching among string keys in a map. It is
+  typically used with an enum with names matching the strings in the
+  array to define the key indices. It should be called in the expression
+  of a switch() statement. See `docs`/expect.md for an example.
+
+  The found array must be cleared before expecting the first key. If the
+  flag for a given key is already set when found (i.e. the map contains a
+  duplicate key), mpack_error_invalid is flagged.
+
+  If the key is unrecognized, count is returned and no error is flagged. If
+  you want an error on unrecognized keys, flag an error in the default case
+  in your switch; otherwise you must call mpack_discard() to discard its content.
+
+  The maximum key length is the size of the buffer (keys are read in-place.)
+
+  see: `docs`/expect.md
+
+  </details>
+
   **C implementation:** [mpack-expect.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-863)
 
   Source: [mpack-expect.h:1445](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1445) · [mpack-expect.h:1471](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1471)
@@ -939,6 +1357,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_nil(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Other Basic Types
+
+  </details>
 
   **C implementation:** [mpack-expect.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-322)
 
@@ -958,6 +1383,21 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_str(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bytes follow and must be read separately with mpack_read_bytes()
+  or mpack_read_bytes_inplace(). mpack_done_str() must be called
+  once all bytes have been read.
+
+  NUL bytes are allowed in the string, and no encoding checks are done.
+
+  mpack_error_type is raised if the value is not a string.
+
+  Str, Bin and Ext Functions
+
+  </details>
+
   **C implementation:** [mpack-expect.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-491)
 
   Source: [mpack-expect.c:489](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.c#L489) · [mpack-expect.h:925](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L925)
@@ -975,6 +1415,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does not add a null-terminator! Use mpack_expect_cstr() to
+  add a null-terminator.
+
+  NUL bytes are allowed in the string, and no encoding checks are done.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-522)
 
@@ -994,6 +1444,18 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_str_length(input_reader input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bytes follow and must be read separately with mpack_read_bytes()
+  or mpack_read_bytes_inplace(). `mpack_done_str`() must be called
+  once all bytes have been read.
+
+  mpack_error_type is raised if the value is not a string or if its
+  length does not match.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-997)
 
   Source: [mpack-expect.h:986](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L986) · [mpack-expect.h:997](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L997)
@@ -1011,6 +1473,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Remember that maps are unordered in JSON. Don't use this for map keys
+  unless the map has only a single key!
+
+  </details>
 
   **C implementation:** [mpack-expect.c:688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-688)
 
@@ -1030,6 +1500,18 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bytes follow and must be read separately with mpack_read_bytes()
+  or mpack_read_bytes_inplace(). `mpack_done_str`() must be called
+  once all bytes have been read.
+
+  mpack_error_type If the value is not a string.
+  mpack_error_too_big If the string's length in bytes is larger than the given maximum size.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-977)
 
   Source: [mpack-expect.h:966](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L966) · [mpack-expect.h:977](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L977)
@@ -1047,6 +1529,24 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_tag(input_reader input_tag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the type is compound (i.e. is a map, array, string, binary or
+  extension type), additional reads are required to get the contained
+  data, and the corresponding done function must be called when done.
+
+  mpack_error_type if the tag does not match
+
+  see: mpack_read_bytes()
+  see: mpack_done_array()
+  see: mpack_done_map()
+  see: mpack_done_str()
+  see: mpack_done_bin()
+  see: mpack_done_ext()
+
+  </details>
 
   **C implementation:** [mpack-expect.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-710)
 
@@ -1066,6 +1566,18 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does not accept any UTF-8 variant such as Modified UTF-8, CESU-8 or
+  WTF-8. Only pure UTF-8 is allowed, but without the NUL character, since
+  it cannot be represented in a null-terminated string.
+
+  Raises mpack_error_too_big if there is not enough room for the string and null-terminator.
+  Raises mpack_error_type if the value is not a string or is not a valid UTF-8 string.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-626)
 
   Source: [mpack-expect.h:1019](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1019) · [mpack-expect.h:1030](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1030)
@@ -1083,6 +1595,27 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The length in bytes of the string, not including the null-terminator,
+  will be written to size.
+
+  This does not accept any UTF-8 variant such as Modified UTF-8, CESU-8 or
+  WTF-8. Only pure UTF-8 is allowed, but without the NUL character, since
+  it cannot be represented in a null-terminated string.
+
+  The allocated string must be freed with MPACK_FREE() (or simply free()
+  if MPack's allocator hasn't been customized.)
+  if you want a null-terminator.
+
+  mpack_error_too_big If the string plus null-terminator is larger
+  than the given maxsize.
+  mpack_error_type If the value is not a string or contains
+  invalid UTF-8 or a null byte.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-674)
 
@@ -1102,6 +1635,22 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_peek_tag(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If an error occurs, the reader is placed in an error state and a
+  nil tag is returned. If the reader is already in an error state,
+  a nil tag is returned.
+
+  note: Maps in JSON are unordered, so it is recommended not to expect
+  a specific ordering for your map values in case your data is converted
+  to/from JSON.
+
+  see: mpack_read_tag()
+  see: mpack_discard()
+
+  </details>
+
   **C implementation:** [mpack-reader.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-976)
 
   Source: [mpack-reader.h:467](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L467) · [mpack-reader.h:482](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L482)
@@ -1119,6 +1668,21 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A str, bin or ext must have been opened by a call to mpack_read_tag()
+  which yielded one of these types, or by a call to an expect function
+  such as mpack_expect_str() or mpack_expect_bin().
+
+  If an error occurs, the buffer contents are undefined.
+
+  This can be called multiple times for a single str, bin or ext
+  to read the data in chunks. The total data read must add up
+  to the size of the object.
+
+  </details>
 
   **C implementation:** [mpack-reader.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-441)
 
@@ -1149,6 +1713,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The allocated string must be freed with MPACK_FREE() (or simply free()
+  if MPack's allocator hasn't been customized.)
+
+  Returns NULL if any error occurs, or if count is zero.
+
+  </details>
 
   **Implementation in header:** [mpack-reader.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-621)
 
@@ -1186,6 +1760,37 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A str, bin or ext must have been opened by a call to mpack_read_tag()
+  which yielded one of these types, or by a call to an expect function
+  such as mpack_expect_str() or mpack_expect_bin().
+
+  If the bytes are from a string, the string is not null-terminated! Use
+  mpack_read_cstr() to copy the string into a buffer and add a null-terminator.
+
+  The returned pointer is invalidated on the next read, or when the buffer
+  is destroyed.
+
+  The reader will move data around in the buffer if needed to ensure that
+  the pointer can always be returned, so this should only be used if
+  count is very small compared to the buffer size. If you need to check
+  whether a small size is reasonable (for example you intend to handle small and
+  large sizes differently), you can call mpack_should_read_bytes_inplace().
+
+  This can be called multiple times for a single str, bin or ext
+  to read the data in chunks. The total data read must add up
+  to the size of the object.
+
+  NULL is returned if the reader is in an error state.
+
+  mpack_error_too_big if the requested size is larger than the buffer size
+
+  see: mpack_should_read_bytes_inplace()
+
+  </details>
+
   **C implementation:** [mpack-reader.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-564)
 
   Source: [mpack-reader.h:626](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L626) · [mpack-reader.h:656](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L656)
@@ -1203,6 +1808,33 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A string must have been opened by a call to mpack_read_tag() which
+  yielded a string, or by a call to an expect function such as
+  mpack_expect_str().
+
+  The given byte count must match the size of the string as returned
+  by the tag or expect function. The string will only be copied if
+  the buffer is large enough to store it.
+
+  If an error occurs, the buffer will contain an empty string.
+
+  mpack_error_too_big if the string plus null-terminator is larger than the given buffer size
+  mpack_error_type if the string contains a null byte.
+
+  note: If you know the object will be a string before reading it,
+  it is highly recommended to use mpack_expect_cstr() instead.
+  Alternatively you could use mpack_peek_tag() and call
+  mpack_expect_cstr() if it's a string.
+
+  see: mpack_peek_tag()
+  see: mpack_expect_cstr()
+  see: mpack_expect_utf8_cstr()
+
+  </details>
 
   **C implementation:** [mpack-reader.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-476)
 
@@ -1240,6 +1872,30 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_read_tag(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If an error occurs, the reader is placed in an error state and a
+  nil tag is returned. If the reader is already in an error state,
+  a nil tag is returned.
+
+  If the type is compound (i.e. is a map, array, string, binary or
+  extension type), additional reads are required to get the contained
+  data, and the corresponding done function must be called when done.
+
+  note: Maps in JSON are unordered, so it is recommended not to expect
+  a specific ordering for your map values in case your data is converted
+  to/from JSON.
+
+  see: mpack_read_bytes()
+  see: mpack_done_array()
+  see: mpack_done_map()
+  see: mpack_done_str()
+  see: mpack_done_bin()
+  see: mpack_done_ext()
+
+  </details>
+
   **C implementation:** [mpack-reader.c:933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-933)
 
   Source: [mpack-reader.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L443) · [mpack-reader.h:465](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L465)
@@ -1257,6 +1913,36 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A string must have been opened by a call to mpack_read_tag() which
+  yielded a string, or by a call to an expect function such as
+  mpack_expect_str().
+
+  The given byte count must match the size of the string as returned
+  by the tag or expect function. The string will only be copied if
+  the buffer is large enough to store it.
+
+  This does not accept any UTF-8 variant such as Modified UTF-8, CESU-8 or
+  WTF-8. Only pure UTF-8 is allowed, but without the NUL character, since
+  it cannot be represented in a null-terminated string.
+
+  If an error occurs, the buffer will contain an empty string.
+
+  mpack_error_too_big if the string plus null-terminator is larger than the given buffer size
+  mpack_error_type if the string contains invalid UTF-8 or a null byte.
+
+  note: If you know the object will be a string before reading it,
+  it is highly recommended to use mpack_expect_utf8_cstr() instead.
+  Alternatively you could use mpack_peek_tag() and call
+  mpack_expect_utf8_cstr() if it's a string.
+
+  see: mpack_peek_tag()
+  see: mpack_expect_utf8_cstr()
+
+  </details>
 
   **C implementation:** [mpack-reader.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-486)
 
@@ -1276,6 +1962,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_reader_context(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: mpack_reader_set_context
+  see: mpack_reader_set_fill
+  see: mpack_reader_set_skip
+
+  </details>
+
   **Implementation in header:** [mpack-reader.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-305)
 
   Source: [mpack-reader.h:298](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L298) · [mpack-reader.h:305](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L305)
@@ -1293,6 +1988,20 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_reader_destroy(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will assert in tracking mode if the reader is not in an error
+  state and has any incomplete reads. If you want to cancel reading
+  in the middle of a document, you need to flag an error on the reader
+  before destroying it (such as mpack_error_data).
+
+  see: mpack_read_tag()
+  see: mpack_reader_flag_error()
+  see: mpack_error_data
+
+  </details>
 
   **C implementation:** [mpack-reader.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-185)
 
@@ -1325,6 +2034,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_reader_set_context(input_reader input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: mpack_reader_context()
+
+  </details>
 
   **Implementation in header:** [mpack-reader.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-294)
 
@@ -1375,6 +2091,21 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the read will be larger than some small fraction of the buffer size,
+  this will return false to avoid shuffling too much data back and forth
+  in the buffer.
+
+  Use this if you're expecting arbitrary size data, and you want to read
+  in-place for the best performance when possible but will fall back to
+  a normal read if the data is too large.
+
+  see: mpack_read_bytes_inplace()
+
+  </details>
 
   **Implementation in header:** [mpack-reader.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-708)
 
@@ -1430,6 +2161,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  msglen should be the actual length of the message, not the full size of
+  allocated buffer.
+
+  Alternatively, you can use a custom stream that reads directly from e.g.
+  a file or a network socket.
+
+  </details>
+
   **C implementation:** [pb_decode.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-143)
 
   Source: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L143) · [pb_decode.h:151](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L151)
@@ -1447,6 +2189,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Decode string length from stream and return a substream with limited length.
+  Remember to close the substream using pb_close_string_substream().
+
+  </details>
 
   **C implementation:** [pb_decode.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-365)
 
@@ -1475,6 +2225,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_timestamp(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-345)
 
   Source: [mpack-expect.h:607](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L607) · [mpack-expect.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L612)
@@ -1492,6 +2249,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-361)
 
@@ -1528,6 +2292,22 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does not add a null-terminator! Use mpack_expect_utf8_cstr() to
+  add a null-terminator.
+
+  This does not accept any UTF-8 variant such as Modified UTF-8, CESU-8 or
+  WTF-8. Only pure UTF-8 is allowed.
+
+  NUL bytes are allowed in the string (as they are in UTF-8.)
+
+  Raises mpack_error_too_big if there is not enough room for the string.
+  Raises mpack_error_type if the value is not a string or is not a valid UTF-8 string.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-542)
 
@@ -1629,6 +2409,23 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_read_timestamp(input_reader input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  An ext object of exttype `MPACK_EXTTYPE_TIMESTAMP` must have been opened
+  by a call to e.g. mpack_read_tag() or mpack_expect_ext().
+
+  You must NOT call mpack_done_ext() after calling this. A timestamp ext
+  object can only contain a single timestamp value, so this calls
+  mpack_done_ext() automatically.
+
+  mpack_error_invalid if the size is not one of the supported
+  timestamp sizes, or if the nanoseconds are out of range.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
+
   **C implementation:** [mpack-reader.c:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1035)
 
   Source: [mpack-reader.h:713](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L713) · [mpack-reader.h:729](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L729)
@@ -1647,6 +2444,30 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A string must have been opened by a call to mpack_read_tag() which
+  yielded a string, or by a call to an expect function such as
+  mpack_expect_str().
+
+  The given byte count must match the complete size of the string as
+  returned by the tag or expect function. You must ensure that the
+  buffer fits the data.
+
+  This does not accept any UTF-8 variant such as Modified UTF-8, CESU-8 or
+  WTF-8. Only pure UTF-8 is allowed.
+
+  If an error occurs, the buffer contents are undefined.
+
+  Unlike mpack_read_bytes(), this cannot be used to read the data in
+  chunks (since this might split a character's UTF-8 bytes, and the
+  reader does not keep track of the UTF-8 decoding state between reads.)
+
+  mpack_error_type if the string contains invalid UTF-8.
+
+  </details>
+
   **C implementation:** [mpack-reader.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-447)
 
   Source: [mpack-reader.h:519](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L519) · [mpack-reader.h:542](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L542)
@@ -1664,6 +2485,41 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A string must have been opened by a call to mpack_read_tag() which
+  yielded a string, or by a call to an expect function such as
+  mpack_expect_str().
+
+  The string is not null-terminated! Use mpack_read_utf8_cstr() to
+  copy the string into a buffer and add a null-terminator.
+
+  The returned pointer is invalidated on the next read, or when the buffer
+  is destroyed.
+
+  The reader will move data around in the buffer if needed to ensure that
+  the pointer can always be returned, so this should only be used if
+  count is very small compared to the buffer size. If you need to check
+  whether a small size is reasonable (for example you intend to handle small and
+  large sizes differently), you can call mpack_should_read_bytes_inplace().
+
+  This does not accept any UTF-8 variant such as Modified UTF-8, CESU-8 or
+  WTF-8. Only pure UTF-8 is allowed.
+
+  Unlike mpack_read_bytes_inplace(), this cannot be used to read the data in
+  chunks (since this might split a character's UTF-8 bytes, and the
+  reader does not keep track of the UTF-8 decoding state between reads.)
+
+  NULL is returned if the reader is in an error state.
+
+  mpack_error_type if the string contains invalid UTF-8
+  mpack_error_too_big if the requested size is larger than the buffer size
+
+  see: mpack_should_read_bytes_inplace()
+
+  </details>
 
   **C implementation:** [mpack-reader.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-569)
 
@@ -1701,6 +2557,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_reader_error(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a reader is in an error state, you should discard all data since the
+  last time the error flag was checked. The error flag cannot be cleared.
+
+  </details>
+
   **Implementation in header:** [mpack-reader.h:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-391)
 
   Source: [mpack-reader.h:385](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L385) · [mpack-reader.h:391](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L391)
@@ -1719,6 +2583,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allows you to externally flag errors, for example if you are validating
+  data as you read it.
+
+  If the reader is already in an error state, this call is ignored and no
+  error callback is called.
+
+  </details>
+
   **C implementation:** [mpack-reader.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-213)
 
   Source: [mpack-reader.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L395) · [mpack-reader.h:405](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L405)
@@ -1736,6 +2611,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allows you to externally flag errors, for example if you are validating
+  data as you read it.
+
+  If the given error is mpack_ok or if the reader is already in an error state,
+  this call is ignored and the actual error state of the reader is returned.
+
+  </details>
 
   **Implementation in header:** [mpack-reader.h:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-417)
 
@@ -1809,6 +2695,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_reader_init_filename().
+
+  </details>
+
   **Implementation in header:** [mpack-reader.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-217)
 
   Source: [mpack-reader.h:212](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L212) · [mpack-reader.h:217](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L217)
@@ -1827,6 +2720,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The file will be automatically opened and closed by the reader.
+
+  </details>
+
   **C implementation:** [mpack-reader.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-172)
 
   Source: [mpack-reader.h:205](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L205) · [mpack-reader.h:210](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L210)
@@ -1844,6 +2744,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The reader is buffered. It will read data in advance of parsing it,
+  and it may read more data than it parsed. See mpack_reader_remaining() to
+  access the extra data.
+
+  </details>
 
   **C implementation:** [mpack-reader.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-150)
 
@@ -1865,6 +2774,22 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_reader_remaining(input_reader input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you are done reading MessagePack data but there is other interesting data
+  following it, the reader may have buffered too much data. The number of bytes
+  remaining in the buffer and a pointer to the position of those bytes can be
+  queried here.
+
+  If you know the length of the MPack chunk beforehand, it's better to instead
+  have your fill function limit the data it reads so that the reader does not
+  have extra data. In this case you can simply check that this returns zero.
+
+  Returns 0 if the reader is in an error state.
+
+  </details>
+
   **C implementation:** [mpack-reader.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-199)
 
   Source: [mpack-reader.h:423](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L423) · [mpack-reader.h:441](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L441)
@@ -1882,6 +2807,19 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should normally be used with mpack_reader_set_context() to register
+  a custom pointer to pass to the error function.
+
+  See the definition of mpack_reader_error_t for more information about
+  what you can do from an error callback.
+
+  see: mpack_reader_error_t
+
+  </details>
 
   **Implementation in header:** [mpack-reader.h:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-359)
 
@@ -1901,6 +2839,22 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If no fill function is used, truncated MessagePack data results in
+  mpack_error_invalid (since the buffer is assumed to contain a
+  complete MessagePack object.)
+
+  If a fill function is used, truncated MessagePack data usually
+  results in mpack_error_io (since the fill function fails to get
+  the missing data.)
+
+  This should normally be used with mpack_reader_set_context() to register
+  a custom pointer to pass to the fill function.
+
+  </details>
+
   **C implementation:** [mpack-reader.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-72)
 
   Source: [mpack-reader.h:309](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L309) · [mpack-reader.h:326](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L326)
@@ -1919,6 +2873,21 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It's not necessary to implement this function. If the stream is not
+  seekable, don't set a skip callback. The reader will fall back to
+  using the fill function instead.
+
+  This should normally be used with mpack_reader_set_context() to register
+  a custom pointer to pass to the skip function.
+
+  The skip function is ignored in size-optimized builds to reduce code
+  size. Data will be skipped with the fill function when necessary.
+
+  </details>
+
   **C implementation:** [mpack-reader.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-92)
 
   Source: [mpack-reader.h:328](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L328) · [mpack-reader.h:344](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L344)
@@ -1936,6 +2905,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should normally be used with mpack_reader_set_context() to register
+  a custom pointer to pass to the teardown function.
+
+  </details>
 
   **Implementation in header:** [mpack-reader.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-372)
 
@@ -1987,6 +2964,21 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Example usage:
+  MyMessage msg = {};
+  uint8_t buffer[64];
+  pb_istream_t stream;
+
+  // ... read some data into buffer ...
+
+  stream = pb_istream_from_buffer(buffer, count);
+  pb_decode(&stream, MyMessage_fields, &msg);
+
+  </details>
+
   **C implementation:** [pb_decode.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1280)
 
   Source: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L81) · [pb_decode.h:97](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L97)
@@ -2004,6 +2996,31 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PB_DECODE_NOINIT:         Do not initialize the fields to default values.
+  This is slightly faster if you do not need the default
+  values and instead initialize the structure to 0 using
+  e.g. memset(). This can also be used for merging two
+  messages, i.e. combine already existing data with new
+  values.
+
+  PB_DECODE_DELIMITED:      Input message starts with the message size as varint.
+  Corresponds to parseDelimitedFrom() in Google's
+  protobuf API.
+
+  PB_DECODE_NULLTERMINATED: Stop reading when field tag is read as 0. This allows
+  reading null terminated messages.
+  NOTE: Until nanopb-0.4.0, pb_decode() also allows
+  null-termination. This behaviour is not supported in
+  most other protobuf implementations, so PB_DECODE_DELIMITED
+  is a better option for compatibility.
+
+  Multiple flags can be combined with bitwise or (| operator)
+
+  </details>
 
   **C implementation:** [pb_decode.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1252)
 

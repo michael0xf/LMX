@@ -1003,6 +1003,13 @@
   number\decimal\mpdecimal\iseven(input_dec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Четное: Не определено для нецелых чисел!
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1042)
 
   Источник: [mpdecimal.c:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1040) · [mpdecimal.h.in:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L713)
@@ -1129,6 +1136,13 @@
   number\decimal\mpdecimal\isodd(input_dec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Нечетное десятичное число: не определено для нецелых чисел!
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1027)
 
   Источник: [mpdecimal.c:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1025) · [mpdecimal.h.in:711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L711)
@@ -1147,6 +1161,13 @@
   number\decimal\mpdecimal\isoddcoeff(input_dec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Нечетный коэффициент
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-377)
 
   Источник: [mpdecimal.c:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L375) · [mpdecimal.h.in:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L709)
@@ -1164,6 +1185,13 @@
   ```lm2
   number\decimal\mpdecimal\isoddword(input_word)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Странное слово
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-370)
 
@@ -1363,6 +1391,13 @@
   number\decimal\mpdecimal\iszerocoeff(input_dec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверка на ноль, если специальные предложения уже исключены
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-343)
 
   Источник: [mpdecimal.c:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L341) · [mpdecimal.h.in:703](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L703)
@@ -1511,6 +1546,13 @@
   number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте, является ли операнд NaN, скопируйте его в результат и верните 1, если это так. Копирование может завершиться неудачей, поскольку NaN могут иметь payload, которая не помещается в MPD_MINALLOC.
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1622)
 
   Источник: [mpdecimal.c:1616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L1616) · [mpdecimal.h.in:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L431)
@@ -1593,13 +1635,22 @@
 
 - [`number\decimal\qmax`](../../docs/core_catalog/bindings/number.lm2#L8960)
 
-  Максимум из двух операндов. Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
+  Максимум из двух операндов.
 
   **Форма вызова [`mpd_qmax`](../../docs/core_catalog/bindings/number.lm2#L8960):**
 
   ```lm2
   number\decimal\mpdecimal\qmax(input_result input_a input_b input_ctx input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Максимум из двух операндов.
+
+  Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:5416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-5416)
 
@@ -1647,13 +1698,22 @@
 
 - [`number\decimal\qmin`](../../docs/core_catalog/bindings/number.lm2#L8987)
 
-  Минимум из двух операндов. Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
+  Минимум из двух операндов.
 
   **Форма вызова [`mpd_qmin`](../../docs/core_catalog/bindings/number.lm2#L8987):**
 
   ```lm2
   number\decimal\mpdecimal\qmin(input_result input_a input_b input_ctx input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Минимум из двух операндов.
+
+  Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:5489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-5489)
 
@@ -1742,6 +1802,13 @@
   ```lm2
   number\decimal\mpdecimal\signcpy(input_result input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скопировать знак из другой десятичной дроби
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-632)
 

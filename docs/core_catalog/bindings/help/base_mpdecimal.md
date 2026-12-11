@@ -341,6 +341,8 @@ Source: [mpdecimal.h.in:293](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_5115331037ec5e03"></a>
 ## `mpd_adjexp`
 
+Adjusted exponent
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -352,8 +354,6 @@ Source: [mpdecimal.h.in:293](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 mpd_ssize_t mpd_adjexp ( const mpd_t * dec )
 ```
-
-Adjusted exponent
 
 **Native result:** `mpd_ssize_t`.
 
@@ -373,6 +373,8 @@ Source: [mpdecimal.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_5b44749eaae8e04f"></a>
 ## `mpd_alloc`
 
+malloc with overflow checking
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -385,8 +387,6 @@ Source: [mpdecimal.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void * mpd_alloc ( mpd_size_t nmemb , mpd_size_t size )
 ```
-
-malloc with overflow checking
 
 **Native result:** `void *`.
 
@@ -437,6 +437,8 @@ Source: [mpdecimal.h.in:581](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_2be2cd5f09d47060"></a>
 ## `mpd_arith_sign`
 
+1 if dec is positive, -1 if dec is negative
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -448,8 +450,6 @@ Source: [mpdecimal.h.in:581](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 int mpd_arith_sign ( const mpd_t * dec )
 ```
-
-1 if dec is positive, -1 if dec is negative
 
 **Native result:** `int`.
 
@@ -527,6 +527,8 @@ Source: [mpdecimal.h.in:273](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_c6b7d5595383d43f"></a>
 ## `mpd_calloc`
 
+calloc with overflow checking
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -539,8 +541,6 @@ Source: [mpdecimal.h.in:273](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void * mpd_calloc ( mpd_size_t nmemb , mpd_size_t size )
 ```
-
-calloc with overflow checking
 
 **Native result:** `void *`.
 
@@ -560,6 +560,8 @@ Source: [mpalloc.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_bedc06eac1fdc8ca"></a>
 ## `mpd_callocfunc_em`
 
+emulate calloc if it is not available
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -572,8 +574,6 @@ Source: [mpalloc.c:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 void * mpd_callocfunc_em ( size_t nmemb , size_t size )
 ```
-
-emulate calloc if it is not available
 
 **Native result:** `void *`.
 
@@ -718,6 +718,8 @@ Source: [mpdecimal.h.in:557](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_210e99190114787b"></a>
 ## `mpd_class`
 
+Class of an operand. Returns a pointer to the constant name.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -730,8 +732,6 @@ Source: [mpdecimal.h.in:557](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 const char * mpd_class ( const mpd_t * a , const mpd_context_t * ctx )
 ```
-
-Class of an operand. Returns a pointer to the constant name.
 
 **Native result:** `const char *`.
 
@@ -751,6 +751,8 @@ Source: [mpdecimal.c:2768](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_3ab4989bee4c367e"></a>
 ## `mpd_clear_flags`
 
+Clear flags, preserving memory attributes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -760,8 +762,6 @@ Source: [mpdecimal.c:2768](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_clear_flags ( mpd_t * result )
 ```
-
-Clear flags, preserving memory attributes.
 
 **Native result:** `void`.
 
@@ -813,6 +813,8 @@ Source: [mpdecimal.h.in:598](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_8889ab3be814e46d"></a>
 ## `mpd_cmp_total`
 
+Compare the operands using a total order.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -825,8 +827,6 @@ Source: [mpdecimal.h.in:598](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 int mpd_cmp_total ( const mpd_t * a , const mpd_t * b )
 ```
-
-Compare the operands using a total order.
 
 **Native result:** `int`.
 
@@ -846,6 +846,8 @@ Source: [mpdecimal.c:2379](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_cf962dd08bc51b90"></a>
 ## `mpd_cmp_total_mag`
 
+Compare the magnitude of the operands using a total order.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -858,8 +860,6 @@ Source: [mpdecimal.c:2379](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_cmp_total_mag ( const mpd_t * a , const mpd_t * b )
 ```
-
-Compare the magnitude of the operands using a total order.
 
 **Native result:** `int`.
 
@@ -945,6 +945,8 @@ Source: [mpdecimal.h.in:600](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_14e96d582e165003"></a>
 ## `mpd_compare_total`
 
+Compare a and b according to a total order, convert the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -958,8 +960,6 @@ Source: [mpdecimal.h.in:600](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 int mpd_compare_total ( mpd_t * result , const mpd_t * a , const mpd_t * b )
 ```
-
-Compare a and b according to a total order, convert the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned.
 
 **Native result:** `int`.
 
@@ -979,6 +979,8 @@ Source: [mpdecimal.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e6a9e9adeb873489"></a>
 ## `mpd_compare_total_mag`
 
+Compare the magnitude of a and b according to a total order, convert the the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -992,8 +994,6 @@ Source: [mpdecimal.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_compare_total_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b )
 ```
-
-Compare the magnitude of a and b according to a total order, convert the the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned.
 
 **Native result:** `int`.
 
@@ -1073,6 +1073,8 @@ Source: [mpdecimal.h.in:584](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_3e9e565af4d31c34"></a>
 ## `mpd_copy_flags`
 
+Copy flags, preserving memory attributes of result.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1083,8 +1085,6 @@ Source: [mpdecimal.h.in:584](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_copy_flags ( mpd_t * result , const mpd_t * a )
 ```
-
-Copy flags, preserving memory attributes of result.
 
 **Native result:** `void`.
 
@@ -1193,6 +1193,8 @@ Source: [mpdecimal.h.in:272](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_61aef8140fda7f80"></a>
 ## `mpd_del`
 
+Free a decimal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1202,8 +1204,6 @@ Source: [mpdecimal.h.in:272](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_del ( mpd_t * dec )
 ```
-
-Free a decimal
 
 **Native result:** `void`.
 
@@ -1251,6 +1251,8 @@ Source: [mpdecimal.h.in:266](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_d2ebf9001f6855f8"></a>
 ## `mpd_digits_to_size`
 
+coefficient size needed to store 'digits'
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1262,10 +1264,6 @@ Source: [mpdecimal.h.in:266](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 mpd_ssize_t mpd_digits_to_size ( mpd_ssize_t digits )
 ```
-
-coefficient size needed to store 'digits'
-
-Coefficient size needed to store 'digits'
 
 **Native result:** `mpd_ssize_t`.
 
@@ -1289,6 +1287,13 @@ ReadDigitsToSize:
 ```
 
 Calling `run` yields a `mpd_ssize_t` value that another method of the same input type can receive.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Coefficient size needed to store 'digits'
+
+</details>
 
 **C implementation:** [mpdecimal.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-247)
 
@@ -1580,6 +1585,8 @@ Source: [mpdecimal.h.in:616](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_4d622cdac52ff6a9"></a>
 ## `mpd_etiny`
 
+Etiny
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1591,8 +1598,6 @@ Source: [mpdecimal.h.in:616](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 mpd_ssize_t mpd_etiny ( const mpd_context_t * ctx )
 ```
-
-Etiny
 
 **Native result:** `mpd_ssize_t`.
 
@@ -1612,6 +1617,8 @@ Source: [mpdecimal.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_9af891476ec58b63"></a>
 ## `mpd_etop`
 
+Etop: used for folding down in IEEE clamping
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1623,8 +1630,6 @@ Source: [mpdecimal.c:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 mpd_ssize_t mpd_etop ( const mpd_context_t * ctx )
 ```
-
-Etop: used for folding down in IEEE clamping
 
 **Native result:** `mpd_ssize_t`.
 
@@ -1674,6 +1679,8 @@ Source: [mpdecimal.h.in:618](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_fae44d789ee3a2fa"></a>
 ## `mpd_exp_digits`
 
+number of digits in the exponent, undefined for MPD_SSIZE_MIN
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1685,10 +1692,6 @@ Source: [mpdecimal.h.in:618](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 int mpd_exp_digits ( mpd_ssize_t exp )
 ```
-
-number of digits in the exponent, undefined for MPD_SSIZE_MIN
-
-Number of digits in the exponent. Not defined for MPD_SSIZE_MIN.
 
 **Native result:** `int`.
 
@@ -1709,6 +1712,13 @@ int: matches observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Number of digits in the exponent. Not defined for MPD_SSIZE_MIN.
+
+</details>
 
 **C implementation:** [mpdecimal.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-257)
 
@@ -1879,6 +1889,8 @@ Source: [mpdecimal.h.in:619](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_7b783662234827b7"></a>
 ## `mpd_format`
 
+Signaling wrappers for the quiet functions in mpdecimal.c.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1892,8 +1904,6 @@ Source: [mpdecimal.h.in:619](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 char * mpd_format ( const mpd_t * dec , const char * fmt , mpd_context_t * ctx )
 ```
-
-Signaling wrappers for the quiet functions in mpdecimal.c.
 
 **Native result:** `char *`.
 
@@ -1913,6 +1923,8 @@ Source: [mpsignal.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_d38f4f547251826e"></a>
 ## `mpd_fprint`
 
+output to a file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1924,10 +1936,6 @@ Source: [mpsignal.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 void mpd_fprint ( FILE * file , const mpd_t * dec )
 ```
 
-output to a file
-
-The following two functions are mainly intended for debugging.
-
 **Native result:** `void`.
 
 **Call shape [`mpd_fprint`](../number.lm2#L6883):**
@@ -1935,6 +1943,13 @@ The following two functions are mainly intended for debugging.
 ```lm2
 number\decimal\mpdecimal\fprint(input_file input_dec)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The following two functions are mainly intended for debugging.
+
+</details>
 
 **C implementation:** [io.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-1583)
 
@@ -2040,6 +2055,8 @@ Source: [mpdecimal.h.in:578](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_5242fb07e1bc2329"></a>
 ## `mpd_get_ssize`
 
+convert mpd to signed integer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2052,8 +2069,6 @@ Source: [mpdecimal.h.in:578](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 mpd_ssize_t mpd_get_ssize ( const mpd_t * a , mpd_context_t * ctx )
 ```
-
-convert mpd to signed integer
 
 **Native result:** `mpd_ssize_t`.
 
@@ -2592,6 +2607,8 @@ Source: [mpdecimal.h.in:649](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_a2f12331cb3937ba"></a>
 ## `mpd_iscanonical`
 
+Canonical
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2603,8 +2620,6 @@ Source: [mpdecimal.h.in:649](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 int mpd_iscanonical ( const mpd_t * dec )
 ```
-
-Canonical
 
 **Native result:** `int`.
 
@@ -2624,6 +2639,8 @@ Source: [mpdecimal.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_71ec1312554d65d6"></a>
 ## `mpd_isconst_data`
 
+Data of decimal is const
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2635,8 +2652,6 @@ Source: [mpdecimal.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isconst_data ( const mpd_t * dec )
 ```
-
-Data of decimal is const
 
 **Native result:** `int`.
 
@@ -2656,6 +2671,8 @@ Source: [mpdecimal.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_5e5c6e384e7409b8"></a>
 ## `mpd_isdynamic`
 
+Dynamic decimal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2667,8 +2684,6 @@ Source: [mpdecimal.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isdynamic ( const mpd_t * dec )
 ```
-
-Dynamic decimal
 
 **Native result:** `int`.
 
@@ -2688,6 +2703,8 @@ Source: [mpdecimal.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_d73a84583b8f4765"></a>
 ## `mpd_isdynamic_data`
 
+Data of decimal is dynamic
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2699,8 +2716,6 @@ Source: [mpdecimal.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isdynamic_data ( const mpd_t * dec )
 ```
-
-Data of decimal is dynamic
 
 **Native result:** `int`.
 
@@ -2720,6 +2735,8 @@ Source: [mpdecimal.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_f5dd710f31057ab6"></a>
 ## `mpd_iseven`
 
+even decimal, only defined for integers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2732,10 +2749,6 @@ Source: [mpdecimal.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 int mpd_iseven ( const mpd_t * dec )
 ```
 
-even decimal, only defined for integers
-
-Even: Undefined for non-integers!
-
 **Native result:** `int`.
 
 **Call shape [`mpd_iseven`](../number.lm2#L10759):**
@@ -2743,6 +2756,13 @@ Even: Undefined for non-integers!
 ```lm2
 number\decimal\mpdecimal\iseven(input_dec)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Even: Undefined for non-integers!
+
+</details>
 
 **C implementation:** [mpdecimal.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1042)
 
@@ -2753,6 +2773,8 @@ Source: [mpdecimal.c:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_6a6b415d6a11242a"></a>
 ## `mpd_isfinite`
+
+Finite
 
 ### Arguments
 
@@ -2765,8 +2787,6 @@ Source: [mpdecimal.c:1040](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_isfinite ( const mpd_t * dec )
 ```
-
-Finite
 
 **Native result:** `int`.
 
@@ -2786,6 +2806,8 @@ Source: [mpdecimal.c:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_c7b483e2e0620cda"></a>
 ## `mpd_isinfinite`
 
+Infinite
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2797,8 +2819,6 @@ Source: [mpdecimal.c:271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isinfinite ( const mpd_t * dec )
 ```
-
-Infinite
 
 **Native result:** `int`.
 
@@ -2818,6 +2838,8 @@ Source: [mpdecimal.c:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_fd44a07c1065ed64"></a>
 ## `mpd_isinteger`
 
+Integer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2829,8 +2851,6 @@ Source: [mpdecimal.c:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isinteger ( const mpd_t * dec )
 ```
-
-Integer
 
 **Native result:** `int`.
 
@@ -2850,6 +2870,8 @@ Source: [mpdecimal.c:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_f9b9bcda6a9ed3b3"></a>
 ## `mpd_isnan`
 
+NaN
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2861,8 +2883,6 @@ Source: [mpdecimal.c:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isnan ( const mpd_t * dec )
 ```
-
-NaN
 
 **Native result:** `int`.
 
@@ -2882,6 +2902,8 @@ Source: [mpdecimal.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_592e38f9dfe2d49d"></a>
 ## `mpd_isnegative`
 
+Negative
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2893,8 +2915,6 @@ Source: [mpdecimal.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isnegative ( const mpd_t * dec )
 ```
-
-Negative
 
 **Native result:** `int`.
 
@@ -2914,6 +2934,8 @@ Source: [mpdecimal.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_0475f1eeda7df703"></a>
 ## `mpd_isnormal`
 
+Normal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2926,8 +2948,6 @@ Source: [mpdecimal.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isnormal ( const mpd_t * dec , const mpd_context_t * ctx )
 ```
-
-Normal
 
 **Native result:** `int`.
 
@@ -2947,6 +2967,8 @@ Source: [mpdecimal.c:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_e615780f3b646b67"></a>
 ## `mpd_isodd`
 
+odd decimal, only defined for integers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2959,10 +2981,6 @@ Source: [mpdecimal.c:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 int mpd_isodd ( const mpd_t * dec )
 ```
 
-odd decimal, only defined for integers
-
-Odd decimal: Undefined for non-integers!
-
 **Native result:** `int`.
 
 **Call shape [`mpd_isodd`](../number.lm2#L10795):**
@@ -2970,6 +2988,13 @@ Odd decimal: Undefined for non-integers!
 ```lm2
 number\decimal\mpdecimal\isodd(input_dec)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Odd decimal: Undefined for non-integers!
+
+</details>
 
 **C implementation:** [mpdecimal.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1027)
 
@@ -2980,6 +3005,8 @@ Source: [mpdecimal.c:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_68c290204d363445"></a>
 ## `mpd_isoddcoeff`
+
+odd coefficient
 
 ### Arguments
 
@@ -2993,10 +3020,6 @@ Source: [mpdecimal.c:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 int mpd_isoddcoeff ( const mpd_t * dec )
 ```
 
-odd coefficient
-
-Odd coefficient
-
 **Native result:** `int`.
 
 **Call shape [`mpd_isoddcoeff`](../number.lm2#L10801):**
@@ -3004,6 +3027,13 @@ Odd coefficient
 ```lm2
 number\decimal\mpdecimal\isoddcoeff(input_dec)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Odd coefficient
+
+</details>
 
 **C implementation:** [mpdecimal.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-377)
 
@@ -3014,6 +3044,8 @@ Source: [mpdecimal.c:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_c03cff54fa9a8e02"></a>
 ## `mpd_isoddword`
+
+odd word
 
 ### Arguments
 
@@ -3027,10 +3059,6 @@ Source: [mpdecimal.c:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 int mpd_isoddword ( mpd_uint_t word )
 ```
 
-odd word
-
-Odd word
-
 **Native result:** `int`.
 
 **Call shape [`mpd_isoddword`](../number.lm2#L10565):**
@@ -3038,6 +3066,13 @@ Odd word
 ```lm2
 number\decimal\mpdecimal\isoddword(input_word)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Odd word
+
+</details>
 
 **C implementation:** [mpdecimal.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-370)
 
@@ -3048,6 +3083,8 @@ Source: [mpdecimal.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_e041158fb91b2036"></a>
 ## `mpd_ispositive`
+
+Positive
 
 ### Arguments
 
@@ -3060,8 +3097,6 @@ Source: [mpdecimal.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_ispositive ( const mpd_t * dec )
 ```
-
-Positive
 
 **Native result:** `int`.
 
@@ -3081,6 +3116,8 @@ Source: [mpdecimal.c:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_8f6cb5d4c8418cfc"></a>
 ## `mpd_isqnan`
 
+qNaN
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3092,8 +3129,6 @@ Source: [mpdecimal.c:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isqnan ( const mpd_t * dec )
 ```
-
-qNaN
 
 **Native result:** `int`.
 
@@ -3113,6 +3148,8 @@ Source: [mpdecimal.c:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_1a75c510f43ce698"></a>
 ## `mpd_isshared_data`
 
+Data of decimal is shared
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3124,8 +3161,6 @@ Source: [mpdecimal.c:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isshared_data ( const mpd_t * dec )
 ```
-
-Data of decimal is shared
 
 **Native result:** `int`.
 
@@ -3145,6 +3180,8 @@ Source: [mpdecimal.c:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_358fd1cd648c302d"></a>
 ## `mpd_issigned`
 
+Signed
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3156,8 +3193,6 @@ Source: [mpdecimal.c:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_issigned ( const mpd_t * dec )
 ```
-
-Signed
 
 **Native result:** `int`.
 
@@ -3177,6 +3212,8 @@ Source: [mpdecimal.c:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_20e50fd967f98896"></a>
 ## `mpd_issnan`
 
+sNaN
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3188,8 +3225,6 @@ Source: [mpdecimal.c:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_issnan ( const mpd_t * dec )
 ```
-
-sNaN
 
 **Native result:** `int`.
 
@@ -3209,6 +3244,8 @@ Source: [mpdecimal.c:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_5061a32c3bfa2262"></a>
 ## `mpd_isspecial`
 
+Special
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3220,8 +3257,6 @@ Source: [mpdecimal.c:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isspecial ( const mpd_t * dec )
 ```
-
-Special
 
 **Native result:** `int`.
 
@@ -3241,6 +3276,8 @@ Source: [mpdecimal.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_bcc6e5530a67a0fb"></a>
 ## `mpd_isstatic`
 
+Static decimal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3252,8 +3289,6 @@ Source: [mpdecimal.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isstatic ( const mpd_t * dec )
 ```
-
-Static decimal
 
 **Native result:** `int`.
 
@@ -3273,6 +3308,8 @@ Source: [mpdecimal.c:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_262d570a2a8963ff"></a>
 ## `mpd_isstatic_data`
 
+Data of decimal is static
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3284,8 +3321,6 @@ Source: [mpdecimal.c:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_isstatic_data ( const mpd_t * dec )
 ```
-
-Data of decimal is static
 
 **Native result:** `int`.
 
@@ -3305,6 +3340,8 @@ Source: [mpdecimal.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_e046a8b57bffed16"></a>
 ## `mpd_issubnormal`
 
+Subnormal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3317,8 +3354,6 @@ Source: [mpdecimal.c:424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_issubnormal ( const mpd_t * dec , const mpd_context_t * ctx )
 ```
-
-Subnormal
 
 **Native result:** `int`.
 
@@ -3338,6 +3373,8 @@ Source: [mpdecimal.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_e851652c9faba5b2"></a>
 ## `mpd_iszero`
 
+Zero
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3349,8 +3386,6 @@ Source: [mpdecimal.c:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_iszero ( const mpd_t * dec )
 ```
-
-Zero
 
 **Native result:** `int`.
 
@@ -3370,6 +3405,8 @@ Source: [mpdecimal.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_a8f774903c308497"></a>
 ## `mpd_iszerocoeff`
 
+undefined for special numbers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3382,10 +3419,6 @@ Source: [mpdecimal.c:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 int mpd_iszerocoeff ( const mpd_t * dec )
 ```
 
-undefined for special numbers
-
-Test for zero when specials have been ruled out already
-
 **Native result:** `int`.
 
 **Call shape [`mpd_iszerocoeff`](../number.lm2#L10861):**
@@ -3393,6 +3426,13 @@ Test for zero when specials have been ruled out already
 ```lm2
 number\decimal\mpdecimal\iszerocoeff(input_dec)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Test for zero when specials have been ruled out already
+
+</details>
 
 **C implementation:** [mpdecimal.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-343)
 
@@ -3494,6 +3534,8 @@ Source: [mpdecimal.h.in:588](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_acb9bf6efca24a86"></a>
 ## `mpd_lsd`
 
+least significant digit of a word
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3506,10 +3548,6 @@ Source: [mpdecimal.h.in:588](https://github.com/michael0xf/LMX/blob/43981fc237f5
 mpd_uint_t mpd_lsd ( mpd_uint_t word )
 ```
 
-least significant digit of a word
-
-Least significant digit of a word
-
 **Native result:** `mpd_uint_t`.
 
 **Call shape [`mpd_lsd`](../number.lm2#L10549):**
@@ -3517,6 +3555,13 @@ Least significant digit of a word
 ```lm2
 number\decimal\mpdecimal\lsd(input_word)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Least significant digit of a word
+
+</details>
 
 **C implementation:** [mpdecimal.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-240)
 
@@ -3527,6 +3572,8 @@ Source: [mpdecimal.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_e760e0d7a553359f"></a>
 ## `mpd_lsnprint_flags`
+
+print conditions to buffer, in list form
 
 ### Arguments
 
@@ -3542,8 +3589,6 @@ Source: [mpdecimal.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_lsnprint_flags ( char * dest , int nmemb , uint32_t flags , const char * flag_string [ ] )
 ```
-
-print conditions to buffer, in list form
 
 **Native result:** `int`.
 
@@ -3563,6 +3608,8 @@ Source: [io.c:1501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_36313788b7d65c73"></a>
 ## `mpd_lsnprint_signals`
 
+print signals to buffer, in list form
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3577,8 +3624,6 @@ Source: [io.c:1501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 int mpd_lsnprint_signals ( char * dest , int nmemb , uint32_t flags , const char * signal_string [ ] )
 ```
-
-print signals to buffer, in list form
 
 **Native result:** `int`.
 
@@ -3779,6 +3824,8 @@ Source: [mpdecimal.h.in:625](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_992d33353bcc8903"></a>
 ## `mpd_minalloc`
 
+Reduce memory size for the coefficient to MPD_MINALLOC. In theory, realloc may fail even when reducing the memory size. But in that case the old memory area is always big enough, so checking for MPD_Malloc_error is not imperative.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3788,8 +3835,6 @@ Source: [mpdecimal.h.in:625](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_minalloc ( mpd_t * result )
 ```
-
-Reduce memory size for the coefficient to MPD_MINALLOC. In theory, realloc may fail even when reducing the memory size. But in that case the old memory area is always big enough, so checking for MPD_Malloc_error is not imperative.
 
 **Native result:** `void`.
 
@@ -3839,6 +3884,8 @@ Source: [mpdecimal.h.in:626](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_751febe7d1019078"></a>
 ## `mpd_msd`
 
+most significant digit of a word
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3851,10 +3898,6 @@ Source: [mpdecimal.h.in:626](https://github.com/michael0xf/LMX/blob/43981fc237f5
 mpd_uint_t mpd_msd ( mpd_uint_t word )
 ```
 
-most significant digit of a word
-
-Most significant digit of a word
-
 **Native result:** `mpd_uint_t`.
 
 **Call shape [`mpd_msd`](../number.lm2#L10555):**
@@ -3862,6 +3905,13 @@ Most significant digit of a word
 ```lm2
 number\decimal\mpdecimal\msd(input_word)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Most significant digit of a word
+
+</details>
 
 **C implementation:** [mpdecimal.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-230)
 
@@ -3872,6 +3922,8 @@ Source: [mpdecimal.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_e04b279200f89c9e"></a>
 ## `mpd_msword`
+
+Most significant word
 
 ### Arguments
 
@@ -3884,8 +3936,6 @@ Source: [mpdecimal.c:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 mpd_uint_t mpd_msword ( const mpd_t * dec )
 ```
-
-Most significant word
 
 **Native result:** `mpd_uint_t`.
 
@@ -4122,6 +4172,8 @@ Source: [mpdecimal.h.in:630](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_a5ecc508be7676bd"></a>
 ## `mpd_new`
 
+Allocate new decimal. Caller can check for NULL or MPD_Malloc_error. Raises on error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4133,8 +4185,6 @@ Source: [mpdecimal.h.in:630](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 mpd_t * mpd_new ( mpd_context_t * ctx )
 ```
-
-Allocate new decimal. Caller can check for NULL or MPD_Malloc_error. Raises on error.
 
 **Native result:** `mpd_t *`.
 
@@ -4429,6 +4479,8 @@ Source: [mpdecimal.h.in:387](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_b99290af41e6056e"></a>
 ## `mpd_qabs`
 
+The absolute value of a. If a is negative, the result is the same as the result of the minus operation. Otherwise, the result is the result of the plus operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4441,8 +4493,6 @@ Source: [mpdecimal.h.in:387](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qabs ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-The absolute value of a. If a is negative, the result is the same as the result of the minus operation. Otherwise, the result is the result of the plus operation.
 
 **Native result:** `void`.
 
@@ -4462,6 +4512,8 @@ Source: [mpdecimal.c:3285](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_71229a12ce10b866"></a>
 ## `mpd_qabs_uint`
 
+Same as above, but gets the absolute value, i.e. the sign is ignored.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4474,8 +4526,6 @@ Source: [mpdecimal.c:3285](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 mpd_uint_t mpd_qabs_uint ( const mpd_t * dec , uint32_t * status )
 ```
-
-Same as above, but gets the absolute value, i.e. the sign is ignored.
 
 **Native result:** `mpd_uint_t`.
 
@@ -4495,6 +4545,8 @@ Source: [mpdecimal.c:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_b79dfc9443157755"></a>
 ## `mpd_qadd`
 
+Add a and b.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4508,8 +4560,6 @@ Source: [mpdecimal.c:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qadd ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Add a and b.
 
 **Native result:** `void`.
 
@@ -4529,6 +4579,8 @@ Source: [mpdecimal.c:3491](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_606e3e1110cf4caa"></a>
 ## `mpd_qadd_i32`
 
+Add decimal and int32_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4542,8 +4594,6 @@ Source: [mpdecimal.c:3491](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qadd_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Add decimal and int32_t.
 
 **Native result:** `void`.
 
@@ -4563,6 +4613,8 @@ Source: [mpdecimal.c:3609](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_883b11bcdea005c4"></a>
 ## `mpd_qadd_i64`
 
+Add decimal and int64_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4576,8 +4628,6 @@ Source: [mpdecimal.c:3609](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qadd_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Add decimal and int64_t.
 
 **Native result:** `void`.
 
@@ -4597,6 +4647,8 @@ Source: [mpdecimal.c:3626](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e0f96347066959b0"></a>
 ## `mpd_qadd_ssize`
 
+Add decimal and mpd_ssize_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4610,8 +4662,6 @@ Source: [mpdecimal.c:3626](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qadd_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Add decimal and mpd_ssize_t.
 
 **Native result:** `void`.
 
@@ -4631,6 +4681,8 @@ Source: [mpdecimal.c:3553](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_ddd8e28f7c76f34b"></a>
 ## `mpd_qadd_u32`
 
+Add decimal and uint32_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4644,8 +4696,6 @@ Source: [mpdecimal.c:3553](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qadd_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Add decimal and uint32_t.
 
 **Native result:** `void`.
 
@@ -4665,6 +4715,8 @@ Source: [mpdecimal.c:3617](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_3ca6baf373ac8d93"></a>
 ## `mpd_qadd_u64`
 
+Add decimal and uint64_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4678,8 +4730,6 @@ Source: [mpdecimal.c:3617](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qadd_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Add decimal and uint64_t.
 
 **Native result:** `void`.
 
@@ -4699,6 +4749,8 @@ Source: [mpdecimal.c:3634](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_b0dfb4fa5a0cb834"></a>
 ## `mpd_qadd_uint`
 
+Add decimal and mpd_uint_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4712,8 +4764,6 @@ Source: [mpdecimal.c:3634](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qadd_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Add decimal and mpd_uint_t.
 
 **Native result:** `void`.
 
@@ -4733,6 +4783,8 @@ Source: [mpdecimal.c:3567](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_4f79ca6e450aac40"></a>
 ## `mpd_qand`
 
+Logical And
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4746,8 +4798,6 @@ Source: [mpdecimal.c:3567](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qand ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Logical And
 
 **Native result:** `void`.
 
@@ -4798,6 +4848,8 @@ Source: [mpdecimal.h.in:472](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_670008978d38ee2a"></a>
 ## `mpd_qcheck_nan`
 
+quiet functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4813,12 +4865,6 @@ Source: [mpdecimal.h.in:472](https://github.com/michael0xf/LMX/blob/43981fc237f5
 int mpd_qcheck_nan ( mpd_t * nanresult , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-quiet functions
-
-Check if the operand is NaN, copy to result and return 1 if this is
-the case. Copying can fail since NaNs are allowed to have a payload that
-does not fit in MPD_MINALLOC.
-
 **Native result:** `int`.
 
 **Call shape [`mpd_qcheck_nan`](../number.lm2#L8548):**
@@ -4826,6 +4872,15 @@ does not fit in MPD_MINALLOC.
 ```lm2
 number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Check if the operand is NaN, copy to result and return 1 if this is
+the case. Copying can fail since NaNs are allowed to have a payload that
+does not fit in MPD_MINALLOC.
+
+</details>
 
 **C implementation:** [mpdecimal.c:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1622)
 
@@ -4836,6 +4891,8 @@ Source: [mpdecimal.c:1616](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_bcc60070c8ec89c0"></a>
 ## `mpd_qcheck_nans`
+
+Check if either operand is NaN, copy to result and return 1 if this is the case. Copying can fail since NaNs are allowed to have a payload that does not fit in MPD_MINALLOC.
 
 ### Arguments
 
@@ -4852,8 +4909,6 @@ Source: [mpdecimal.c:1616](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qcheck_nans ( mpd_t * nanresult , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Check if either operand is NaN, copy to result and return 1 if this is the case. Copying can fail since NaNs are allowed to have a payload that does not fit in MPD_MINALLOC.
 
 **Native result:** `int`.
 
@@ -4873,6 +4928,8 @@ Source: [mpdecimal.c:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_020356dd5cf38d5f"></a>
 ## `mpd_qcmp`
 
+Compare two values and return an integer result.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4886,8 +4943,6 @@ Source: [mpdecimal.c:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qcmp ( const mpd_t * a , const mpd_t * b , uint32_t * status )
 ```
-
-Compare two values and return an integer result.
 
 **Native result:** `int`.
 
@@ -4907,6 +4962,8 @@ Source: [mpdecimal.c:2324](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_7f9ce503b5d41254"></a>
 ## `mpd_qcompare`
 
+Compare a and b, convert the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned. Comparisons involving NaNs return NaN/INT_MAX.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4922,8 +4979,6 @@ Source: [mpdecimal.c:2324](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qcompare ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Compare a and b, convert the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned. Comparisons involving NaNs return NaN/INT_MAX.
 
 **Native result:** `int`.
 
@@ -4943,6 +4998,8 @@ Source: [mpdecimal.c:2338](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_efb7fa4825a621ec"></a>
 ## `mpd_qcompare_signal`
 
+Same as mpd_compare(), but signal for all NaNs, i.e. also for quiet NaNs.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4958,8 +5015,6 @@ Source: [mpdecimal.c:2338](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qcompare_signal ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Same as mpd_compare(), but signal for all NaNs, i.e. also for quiet NaNs.
 
 **Native result:** `int`.
 
@@ -4979,6 +5034,8 @@ Source: [mpdecimal.c:2360](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_9b320d3db0ab648d"></a>
 ## `mpd_qcopy`
 
+Copy a decimal. In case of an error, status is set to MPD_Malloc_error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4992,8 +5049,6 @@ Source: [mpdecimal.c:2360](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qcopy ( mpd_t * result , const mpd_t * a , uint32_t * status )
 ```
-
-Copy a decimal. In case of an error, status is set to MPD_Malloc_error.
 
 **Native result:** `int`.
 
@@ -5013,6 +5068,8 @@ Source: [mpdecimal.c:1997](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_c5a62eca2e305b12"></a>
 ## `mpd_qcopy_abs`
 
+Copy a decimal and set the sign to positive. In case of an error, the status is set to MPD_Malloc_error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5026,8 +5083,6 @@ Source: [mpdecimal.c:1997](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qcopy_abs ( mpd_t * result , const mpd_t * a , uint32_t * status )
 ```
-
-Copy a decimal and set the sign to positive. In case of an error, the status is set to MPD_Malloc_error.
 
 **Native result:** `int`.
 
@@ -5047,6 +5102,8 @@ Source: [mpdecimal.c:2075](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_8659fee3d7ef72f3"></a>
 ## `mpd_qcopy_cxx`
 
+Same as mpd_qcopy, but do not set the result to NaN on failure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5059,8 +5116,6 @@ Source: [mpdecimal.c:2075](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qcopy_cxx ( mpd_t * result , const mpd_t * a )
 ```
-
-Same as mpd_qcopy, but do not set the result to NaN on failure.
 
 **Native result:** `int`.
 
@@ -5080,6 +5135,8 @@ Source: [mpdecimal.c:2018](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_75203af1e97af0bd"></a>
 ## `mpd_qcopy_negate`
 
+Copy a decimal and negate the sign. In case of an error, the status is set to MPD_Malloc_error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5093,8 +5150,6 @@ Source: [mpdecimal.c:2018](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qcopy_negate ( mpd_t * result , const mpd_t * a , uint32_t * status )
 ```
-
-Copy a decimal and negate the sign. In case of an error, the status is set to MPD_Malloc_error.
 
 **Native result:** `int`.
 
@@ -5114,6 +5169,8 @@ Source: [mpdecimal.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_149f4d77a49a1627"></a>
 ## `mpd_qcopy_sign`
 
+Copy a decimal, setting the sign of the first operand to the sign of the second operand. In case of an error, the status is set to MPD_Malloc_error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5128,8 +5185,6 @@ Source: [mpdecimal.c:2089](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qcopy_sign ( mpd_t * result , const mpd_t * a , const mpd_t * b , uint32_t * status )
 ```
-
-Copy a decimal, setting the sign of the first operand to the sign of the second operand. In case of an error, the status is set to MPD_Malloc_error.
 
 **Native result:** `int`.
 
@@ -5149,6 +5204,8 @@ Source: [mpdecimal.c:2103](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_675e1a28f6926ab4"></a>
 ## `mpd_qdiv`
 
+Divide a by b.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5162,8 +5219,6 @@ Source: [mpdecimal.c:2103](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qdiv ( mpd_t * q , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Divide a by b.
 
 **Native result:** `void`.
 
@@ -5183,6 +5238,8 @@ Source: [mpdecimal.c:3875](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_ff9f4e346eb8a039"></a>
 ## `mpd_qdiv_i32`
 
+Divide decimal by int32_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5196,8 +5253,6 @@ Source: [mpdecimal.c:3875](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qdiv_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Divide decimal by int32_t.
 
 **Native result:** `void`.
 
@@ -5217,6 +5272,8 @@ Source: [mpdecimal.c:4217](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_ca1392721b2366b2"></a>
 ## `mpd_qdiv_i64`
 
+Divide decimal by int64_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5230,8 +5287,6 @@ Source: [mpdecimal.c:4217](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qdiv_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Divide decimal by int64_t.
 
 **Native result:** `void`.
 
@@ -5251,6 +5306,8 @@ Source: [mpdecimal.c:4234](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_016297d8bbf3779c"></a>
 ## `mpd_qdiv_ssize`
 
+Divide decimal by mpd_ssize_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5264,8 +5321,6 @@ Source: [mpdecimal.c:4234](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qdiv_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Divide decimal by mpd_ssize_t.
 
 **Native result:** `void`.
 
@@ -5285,6 +5340,8 @@ Source: [mpdecimal.c:4189](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_db968b725c18c373"></a>
 ## `mpd_qdiv_u32`
 
+Divide decimal by uint32_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5298,8 +5355,6 @@ Source: [mpdecimal.c:4189](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qdiv_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Divide decimal by uint32_t.
 
 **Native result:** `void`.
 
@@ -5319,6 +5374,8 @@ Source: [mpdecimal.c:4225](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_efb3d7b071d5a085"></a>
 ## `mpd_qdiv_u64`
 
+Divide decimal by uint64_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5332,8 +5389,6 @@ Source: [mpdecimal.c:4225](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qdiv_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Divide decimal by uint64_t.
 
 **Native result:** `void`.
 
@@ -5353,6 +5408,8 @@ Source: [mpdecimal.c:4242](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e3cb76cb8e47cd87"></a>
 ## `mpd_qdiv_uint`
 
+Divide decimal by mpd_uint_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5366,8 +5423,6 @@ Source: [mpdecimal.c:4242](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qdiv_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Divide decimal by mpd_uint_t.
 
 **Native result:** `void`.
 
@@ -5419,6 +5474,8 @@ Source: [mpdecimal.h.in:509](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_340202c4d1e70c89"></a>
 ## `mpd_qdivmod`
 
+Integer division with remainder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5433,8 +5490,6 @@ Source: [mpdecimal.h.in:509](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qdivmod ( mpd_t * q , mpd_t * r , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Integer division with remainder.
 
 **Native result:** `void`.
 
@@ -5454,6 +5509,8 @@ Source: [mpdecimal.c:4092](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_aef3fb57ade467d9"></a>
 ## `mpd_qexp`
 
+exp(a)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5466,8 +5523,6 @@ Source: [mpdecimal.c:4092](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qexp ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-exp(a)
 
 **Native result:** `void`.
 
@@ -5487,6 +5542,8 @@ Source: [mpdecimal.c:4492](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_9647db99b3d1b28f"></a>
 ## `mpd_qexport_u16`
 
+Convert an integer mpd_t to a multiprecision integer with base <= 2**16. The least significant word of the result is (*rdata)[0].
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5503,7 +5560,17 @@ Source: [mpdecimal.c:4492](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 size_t mpd_qexport_u16 ( uint16_t * * rdata , size_t rlen , uint32_t base , const mpd_t * src , uint32_t * status )
 ```
 
-Convert an integer mpd_t to a multiprecision integer with base <= 2**16. The least significant word of the result is (*rdata)[0].
+**Result:** In case of success, the exact length of rdata, SIZE_MAX
+otherwise.
+
+**Call shape [`mpd_qexport_u16`](../number.lm2#L10352):**
+
+```lm2
+number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If rdata is NULL, space is allocated by the function and rlen is irrelevant.
 In case of an error any allocated storage is freed and rdata is set back to
@@ -5513,14 +5580,7 @@ If rdata is non-NULL, it MUST be allocated by one of libmpdec's allocation
 functions and rlen MUST be correct. If necessary, the function will resize
 rdata. In case of an error the caller must free rdata.
 
-**Result:** In case of success, the exact length of rdata, SIZE_MAX
-otherwise.
-
-**Call shape [`mpd_qexport_u16`](../number.lm2#L10352):**
-
-```lm2
-number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
-```
+</details>
 
 **C implementation:** [mpdecimal.c:8522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8522)
 
@@ -5531,6 +5591,8 @@ Source: [mpdecimal.c:8506](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_0805eaa8914e5267"></a>
 ## `mpd_qexport_u32`
+
+Convert an integer mpd_t to a multiprecision integer with base<=UINT32_MAX. The least significant word of the result is (*rdata)[0].
 
 ### Arguments
 
@@ -5548,7 +5610,17 @@ Source: [mpdecimal.c:8506](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 size_t mpd_qexport_u32 ( uint32_t * * rdata , size_t rlen , uint32_t base , const mpd_t * src , uint32_t * status )
 ```
 
-Convert an integer mpd_t to a multiprecision integer with base<=UINT32_MAX. The least significant word of the result is (*rdata)[0].
+**Result:** In case of success, the exact length of rdata, SIZE_MAX
+otherwise.
+
+**Call shape [`mpd_qexport_u32`](../number.lm2#L10392):**
+
+```lm2
+number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If rdata is NULL, space is allocated by the function and rlen is irrelevant.
 In case of an error any allocated storage is freed and rdata is set back to
@@ -5558,14 +5630,7 @@ If rdata is non-NULL, it MUST be allocated by one of libmpdec's allocation
 functions and rlen MUST be correct. If necessary, the function will resize
 rdata. In case of an error the caller must free rdata.
 
-**Result:** In case of success, the exact length of rdata, SIZE_MAX
-otherwise.
-
-**Call shape [`mpd_qexport_u32`](../number.lm2#L10392):**
-
-```lm2
-number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
-```
+</details>
 
 **C implementation:** [mpdecimal.c:8601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8601)
 
@@ -5576,6 +5641,8 @@ Source: [mpdecimal.c:8585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_b2f41b533db33542"></a>
 ## `mpd_qfinalize`
+
+Finalize all operations.
 
 ### Arguments
 
@@ -5588,8 +5655,6 @@ Source: [mpdecimal.c:8585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qfinalize ( mpd_t * result , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Finalize all operations.
 
 **Native result:** `void`.
 
@@ -5640,6 +5705,8 @@ Source: [mpdecimal.h.in:471](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_ec520e2df1f1eab2"></a>
 ## `mpd_qfma`
 
+Fused multiply-add: (a * b) + c, with a single final rounding.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5654,8 +5721,6 @@ Source: [mpdecimal.h.in:471](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qfma ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_t * c , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Fused multiply-add: (a * b) + c, with a single final rounding.
 
 **Native result:** `void`.
 
@@ -5708,6 +5773,8 @@ Source: [mpdecimal.h.in:375](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_decd3c79bbfa1a25"></a>
 ## `mpd_qformat_spec`
 
+Return the string representation of an mpd_t, formatted according to 'spec'. The format specification is assumed to be valid. Memory errors are indicated as usual. This function is quiet.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5722,8 +5789,6 @@ Source: [mpdecimal.h.in:375](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 char * mpd_qformat_spec ( const mpd_t * dec , const mpd_spec_t * spec , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Return the string representation of an mpd_t, formatted according to 'spec'. The format specification is assumed to be valid. Memory errors are indicated as usual. This function is quiet.
 
 **Native result:** `char *`.
 
@@ -5743,6 +5808,8 @@ Source: [io.c:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_9e35051f12bc7545"></a>
 ## `mpd_qget_i32`
 
+quietly get an int32_t from a decimal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5755,8 +5822,6 @@ Source: [io.c:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 int32_t mpd_qget_i32 ( const mpd_t * dec , uint32_t * status )
 ```
-
-quietly get an int32_t from a decimal
 
 **Native result:** `int32_t`.
 
@@ -5776,6 +5841,8 @@ Source: [mpdecimal.c:1555](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_41254ebc3e87e90a"></a>
 ## `mpd_qget_i64`
 
+quietly get an int64_t from a decimal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5788,8 +5855,6 @@ Source: [mpdecimal.c:1555](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int64_t mpd_qget_i64 ( const mpd_t * dec , uint32_t * status )
 ```
-
-quietly get an int64_t from a decimal
 
 **Native result:** `int64_t`.
 
@@ -5809,6 +5874,8 @@ Source: [mpdecimal.c:1529](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_17241ea38e45538a"></a>
 ## `mpd_qget_ssize`
 
+quietly get a C integer type from an mpd_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5822,10 +5889,6 @@ Source: [mpdecimal.c:1529](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 mpd_ssize_t mpd_qget_ssize ( const mpd_t * dec , uint32_t * status )
 ```
 
-quietly get a C integer type from an mpd_t
-
-quietly get an mpd_ssize_t from a decimal
-
 **Native result:** `mpd_ssize_t`.
 
 **Call shape [`mpd_qget_ssize`](../number.lm2#L7211):**
@@ -5833,6 +5896,13 @@ quietly get an mpd_ssize_t from a decimal
 ```lm2
 number\decimal\mpdecimal\qget_ssize(input_dec input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+quietly get an mpd_ssize_t from a decimal
+
+</details>
 
 **C implementation:** [mpdecimal.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1412)
 
@@ -5843,6 +5913,8 @@ Source: [mpdecimal.c:1410](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_dc79ed094fd93a9a"></a>
 ## `mpd_qget_u32`
+
+quietly get a uint32_t from a decimal
 
 ### Arguments
 
@@ -5856,8 +5928,6 @@ Source: [mpdecimal.c:1410](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 uint32_t mpd_qget_u32 ( const mpd_t * dec , uint32_t * status )
 ```
-
-quietly get a uint32_t from a decimal
 
 **Native result:** `uint32_t`.
 
@@ -5877,6 +5947,8 @@ Source: [mpdecimal.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e1fc065c9085093b"></a>
 ## `mpd_qget_u64`
 
+quietly get a uint64_t from a decimal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5889,8 +5961,6 @@ Source: [mpdecimal.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 uint64_t mpd_qget_u64 ( const mpd_t * dec , uint32_t * status )
 ```
-
-quietly get a uint64_t from a decimal
 
 **Native result:** `uint64_t`.
 
@@ -5910,6 +5980,8 @@ Source: [mpdecimal.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_d90f35955c7ddbdf"></a>
 ## `mpd_qget_uint`
 
+Sets Invalid_operation for: - specials - negative numbers (except negative zero) - non-integers - overflow
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5922,8 +5994,6 @@ Source: [mpdecimal.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 mpd_uint_t mpd_qget_uint ( const mpd_t * dec , uint32_t * status )
 ```
-
-Sets Invalid_operation for: - specials - negative numbers (except negative zero) - non-integers - overflow
 
 **Native result:** `mpd_uint_t`.
 
@@ -5943,6 +6013,8 @@ Source: [mpdecimal.c:1390](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_28e1cc46235459ac"></a>
 ## `mpd_qimport_u16`
 
+Converts a multiprecision integer with base <= UINT16_MAX+1 to an mpd_t. The least significant word of the source is srcdata[0].
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5958,8 +6030,6 @@ Source: [mpdecimal.c:1390](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qimport_u16 ( mpd_t * result , const uint16_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t srcbase , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Converts a multiprecision integer with base <= UINT16_MAX+1 to an mpd_t. The least significant word of the source is srcdata[0].
 
 **Native result:** `void`.
 
@@ -5979,6 +6049,8 @@ Source: [mpdecimal.c:8679](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_2d674b5c4eb091cc"></a>
 ## `mpd_qimport_u32`
 
+Converts a multiprecision integer with base <= UINT32_MAX to an mpd_t. The least significant word of the source is srcdata[0].
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5994,8 +6066,6 @@ Source: [mpdecimal.c:8679](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qimport_u32 ( mpd_t * result , const uint32_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t srcbase , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Converts a multiprecision integer with base <= UINT32_MAX to an mpd_t. The least significant word of the source is srcdata[0].
 
 **Native result:** `void`.
 
@@ -6015,6 +6085,8 @@ Source: [mpdecimal.c:8733](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e3ebf7c4fd9cc377"></a>
 ## `mpd_qinvert`
 
+Logical Xor
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6027,8 +6099,6 @@ Source: [mpdecimal.c:8733](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qinvert ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Logical Xor
 
 **Native result:** `void`.
 
@@ -6079,6 +6149,8 @@ Source: [mpdecimal.h.in:520](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_fabd6609c690af90"></a>
 ## `mpd_qln`
 
+ln(a)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6091,8 +6163,6 @@ Source: [mpdecimal.h.in:520](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qln ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-ln(a)
 
 **Native result:** `void`.
 
@@ -6112,6 +6182,8 @@ Source: [mpdecimal.c:5057](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_37a30720fef15926"></a>
 ## `mpd_qln10`
 
+Set 'result' to log(10). Ulp error: abs(result - log(10)) < ulp(log(10)) Relative error: abs(result - log(10)) < 5 * 10**-prec * log(10)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6124,11 +6196,6 @@ Source: [mpdecimal.c:5057](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 void mpd_qln10 ( mpd_t * result , mpd_ssize_t prec , uint32_t * status )
 ```
 
-Set 'result' to log(10). Ulp error: abs(result - log(10)) < ulp(log(10)) Relative error: abs(result - log(10)) < 5 * 10**-prec * log(10)
-
-NOTE: The relative error is not derived from the ulp error, but
-calculated separately using the fact that 23/10 < log(10) < 24/10.
-
 **Native result:** `void`.
 
 **Call shape [`mpd_qln10`](../number.lm2#L7806):**
@@ -6136,6 +6203,14 @@ calculated separately using the fact that 23/10 < log(10) < 24/10.
 ```lm2
 number\decimal\mpdecimal\qln10(input_result input_prec input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NOTE: The relative error is not derived from the ulp error, but
+calculated separately using the fact that 23/10 < log(10) < 24/10.
+
+</details>
 
 **C implementation:** [mpdecimal.c:4753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-4753)
 
@@ -6146,6 +6221,8 @@ Source: [mpdecimal.c:4744](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_8a17312f63bd317b"></a>
 ## `mpd_qlog10`
+
+log10(a)
 
 ### Arguments
 
@@ -6159,8 +6236,6 @@ Source: [mpdecimal.c:4744](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qlog10 ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-log10(a)
 
 **Native result:** `void`.
 
@@ -6180,6 +6255,8 @@ Source: [mpdecimal.c:5249](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a5f5f85a75b8edd7"></a>
 ## `mpd_qlogb`
 
+Exponent of the magnitude of the most significant digit of the operand.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6192,8 +6269,6 @@ Source: [mpdecimal.c:5249](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qlogb ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Exponent of the magnitude of the most significant digit of the operand.
 
 **Native result:** `void`.
 
@@ -6213,6 +6288,8 @@ Source: [mpdecimal.c:2848](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_9e3d6c3a1bd9eabb"></a>
 ## `mpd_qmax`
 
+Maximum of the two operands. Attention: If one operand is a quiet NaN and the other is numeric, the numeric operand is returned. This may not be what one expects.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6226,8 +6303,6 @@ Source: [mpdecimal.c:2848](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qmax ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Maximum of the two operands. Attention: If one operand is a quiet NaN and the other is numeric, the numeric operand is returned. This may not be what one expects.
 
 **Native result:** `void`.
 
@@ -6247,6 +6322,8 @@ Source: [mpdecimal.c:5410](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_0cb14819fcddb332"></a>
 ## `mpd_qmax_mag`
 
+Maximum magnitude: Same as mpd_max(), but compares the operands with their sign ignored.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6260,8 +6337,6 @@ Source: [mpdecimal.c:5410](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qmax_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Maximum magnitude: Same as mpd_max(), but compares the operands with their sign ignored.
 
 **Native result:** `void`.
 
@@ -6281,6 +6356,8 @@ Source: [mpdecimal.c:5447](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_93920f6cab7b1740"></a>
 ## `mpd_qmaxcoeff`
 
+Set the coefficient to all nines.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6292,8 +6369,6 @@ Source: [mpdecimal.c:5447](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qmaxcoeff ( mpd_t * result , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Set the coefficient to all nines.
 
 **Native result:** `void`.
 
@@ -6313,6 +6388,8 @@ Source: [mpdecimal.c:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_8a9ca3aa9ce56c3e"></a>
 ## `mpd_qmin`
 
+Minimum of the two operands. Attention: If one operand is a quiet NaN and the other is numeric, the numeric operand is returned. This may not be what one expects.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6326,8 +6403,6 @@ Source: [mpdecimal.c:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_qmin ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Minimum of the two operands. Attention: If one operand is a quiet NaN and the other is numeric, the numeric operand is returned. This may not be what one expects.
 
 **Native result:** `void`.
 
@@ -6347,6 +6422,8 @@ Source: [mpdecimal.c:5483](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_d2a60ea2ddc2db9a"></a>
 ## `mpd_qmin_mag`
 
+Minimum magnitude: Same as mpd_min(), but compares the operands with their sign ignored.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6360,8 +6437,6 @@ Source: [mpdecimal.c:5483](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qmin_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Minimum magnitude: Same as mpd_min(), but compares the operands with their sign ignored.
 
 **Native result:** `void`.
 
@@ -6381,6 +6456,8 @@ Source: [mpdecimal.c:5520](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_ef03962884862062"></a>
 ## `mpd_qminus`
 
+Like the minus operator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6393,8 +6470,6 @@ Source: [mpdecimal.c:5520](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qminus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Like the minus operator.
 
 **Native result:** `void`.
 
@@ -6414,6 +6489,8 @@ Source: [mpdecimal.c:6242](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_d863b5fe7cab85b2"></a>
 ## `mpd_qmul`
 
+Multiply a and b.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6427,8 +6504,6 @@ Source: [mpdecimal.c:6242](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qmul ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Multiply a and b.
 
 **Native result:** `void`.
 
@@ -6480,6 +6555,8 @@ Source: [mpdecimal.h.in:500](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_ac9baed4b96110e0"></a>
 ## `mpd_qmul_i64`
 
+Multiply decimal and int64_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6493,8 +6570,6 @@ Source: [mpdecimal.h.in:500](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qmul_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Multiply decimal and int64_t.
 
 **Native result:** `void`.
 
@@ -6514,6 +6589,8 @@ Source: [mpdecimal.c:6213](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_5e29d02cfcb3c6b0"></a>
 ## `mpd_qmul_ssize`
 
+Multiply decimal and mpd_ssize_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6527,8 +6604,6 @@ Source: [mpdecimal.c:6213](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qmul_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Multiply decimal and mpd_ssize_t.
 
 **Native result:** `void`.
 
@@ -6580,6 +6655,8 @@ Source: [mpdecimal.h.in:502](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_49006c534c2dcd4a"></a>
 ## `mpd_qmul_u64`
 
+Multiply decimal and uint64_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6593,8 +6670,6 @@ Source: [mpdecimal.h.in:502](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qmul_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Multiply decimal and uint64_t.
 
 **Native result:** `void`.
 
@@ -6614,6 +6689,8 @@ Source: [mpdecimal.c:6227](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_75a1678993e9aeb6"></a>
 ## `mpd_qmul_uint`
 
+Multiply decimal and mpd_uint_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6627,8 +6704,6 @@ Source: [mpdecimal.c:6227](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qmul_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Multiply decimal and mpd_uint_t.
 
 **Native result:** `void`.
 
@@ -6648,6 +6723,8 @@ Source: [mpdecimal.c:6170](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_19c3ecc32242fd28"></a>
 ## `mpd_qncopy`
 
+Return a newly allocated copy of the operand. In case of an error, status is set to MPD_Malloc_error and the return value is NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6659,8 +6736,6 @@ Source: [mpdecimal.c:6170](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 mpd_t * mpd_qncopy ( const mpd_t * a )
 ```
-
-Return a newly allocated copy of the operand. In case of an error, status is set to MPD_Malloc_error and the return value is NULL.
 
 **Native result:** `mpd_t *`.
 
@@ -6680,6 +6755,8 @@ Source: [mpdecimal.c:2054](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_b31e30c78061e850"></a>
 ## `mpd_qnew`
 
+Allocate a new decimal with a coefficient of length MPD_MINALLOC. In case of an error the return value is NULL.
+
 ### Arguments
 
 No arguments.
@@ -6689,8 +6766,6 @@ No arguments.
 ```c
 mpd_t * mpd_qnew ( void )
 ```
-
-Allocate a new decimal with a coefficient of length MPD_MINALLOC. In case of an error the return value is NULL.
 
 **Native result:** `mpd_t *`.
 
@@ -6710,6 +6785,8 @@ Source: [mpalloc.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_745e861197f94930"></a>
 ## `mpd_qnew_size`
 
+Allocate a new decimal with a coefficient of length 'nwords'. In case of an error the return value is NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6721,8 +6798,6 @@ Source: [mpalloc.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 mpd_t * mpd_qnew_size ( mpd_ssize_t nwords )
 ```
-
-Allocate a new decimal with a coefficient of length 'nwords'. In case of an error the return value is NULL.
 
 **Native result:** `mpd_t *`.
 
@@ -6754,6 +6829,8 @@ Source: [mpalloc.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_5b9fecbb7b8cfaf0"></a>
 ## `mpd_qnext_minus`
 
+The largest representable number that is smaller than the operand.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6766,8 +6843,6 @@ Source: [mpalloc.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 void mpd_qnext_minus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-The largest representable number that is smaller than the operand.
 
 **Native result:** `void`.
 
@@ -6787,6 +6862,8 @@ Source: [mpdecimal.c:6284](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_96d85cd8365ae635"></a>
 ## `mpd_qnext_plus`
 
+The smallest representable number that is larger than the operand.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6799,8 +6876,6 @@ Source: [mpdecimal.c:6284](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qnext_plus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-The smallest representable number that is larger than the operand.
 
 **Native result:** `void`.
 
@@ -6820,6 +6895,8 @@ Source: [mpdecimal.c:6331](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e26da8851357f325"></a>
 ## `mpd_qnext_toward`
 
+The number closest to the first operand that is in the direction towards the second operand.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6833,8 +6910,6 @@ Source: [mpdecimal.c:6331](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qnext_toward ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-The number closest to the first operand that is in the direction towards the second operand.
 
 **Native result:** `void`.
 
@@ -6854,6 +6929,8 @@ Source: [mpdecimal.c:6378](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_488391b1388b7c4c"></a>
 ## `mpd_qor`
 
+Logical Or
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6867,8 +6944,6 @@ Source: [mpdecimal.c:6378](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qor ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Logical Or
 
 **Native result:** `void`.
 
@@ -6888,6 +6963,8 @@ Source: [mpdecimal.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_6466e823e524dba1"></a>
 ## `mpd_qplus`
 
+Like the plus operator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6900,8 +6977,6 @@ Source: [mpdecimal.c:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qplus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Like the plus operator.
 
 **Native result:** `void`.
 
@@ -6921,6 +6996,8 @@ Source: [mpdecimal.c:6263](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_79193ceb05a901f3"></a>
 ## `mpd_qpow`
 
+The power function: base**exp
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6934,8 +7011,6 @@ Source: [mpdecimal.c:6263](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qpow ( mpd_t * result , const mpd_t * base , const mpd_t * exp , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-The power function: base**exp
 
 **Native result:** `void`.
 
@@ -6955,6 +7030,8 @@ Source: [mpdecimal.c:6849](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_af078543fe38acf7"></a>
 ## `mpd_qpowmod`
 
+The powmod function: (base**exp) % mod
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6969,8 +7046,6 @@ Source: [mpdecimal.c:6849](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qpowmod ( mpd_t * result , const mpd_t * base , const mpd_t * exp , const mpd_t * mod , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-The powmod function: (base**exp) % mod
 
 **Native result:** `void`.
 
@@ -7117,6 +7192,8 @@ Source: [mpdecimal.h.in:511](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_c04bca4415f09a4d"></a>
 ## `mpd_qrescale`
 
+Rescale a number so that it has exponent 'exp'. Does not regard context precision, emax, emin, but uses the rounding mode. Special numbers are quietly copied. Restrictions:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7131,11 +7208,6 @@ Source: [mpdecimal.h.in:511](https://github.com/michael0xf/LMX/blob/43981fc237f5
 void mpd_qrescale ( mpd_t * result , const mpd_t * a , mpd_ssize_t exp , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-Rescale a number so that it has exponent 'exp'. Does not regard context precision, emax, emin, but uses the rounding mode. Special numbers are quietly copied. Restrictions:
-
-MPD_MIN_ETINY <= exp <= MPD_MAX_EMAX+1
-result->digits <= MPD_MAX_PREC+1
-
 **Native result:** `void`.
 
 **Call shape [`mpd_qrescale`](../number.lm2#L8237):**
@@ -7143,6 +7215,14 @@ result->digits <= MPD_MAX_PREC+1
 ```lm2
 number\decimal\mpdecimal\qrescale(input_result input_a input_exp input_ctx input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+MPD_MIN_ETINY <= exp <= MPD_MAX_EMAX+1
+result->digits <= MPD_MAX_PREC+1
+
+</details>
 
 **C implementation:** [mpdecimal.c:7403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7403)
 
@@ -7153,6 +7233,8 @@ Source: [mpdecimal.c:7394](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_c39d576f5003d26d"></a>
 ## `mpd_qrescale_fmt`
+
+Same as mpd_qrescale, but with relaxed restrictions. The result of this function should only be used for formatting a number and never as input for other operations.
 
 ### Arguments
 
@@ -7168,11 +7250,6 @@ Source: [mpdecimal.c:7394](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 void mpd_qrescale_fmt ( mpd_t * result , const mpd_t * a , mpd_ssize_t exp , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-Same as mpd_qrescale, but with relaxed restrictions. The result of this function should only be used for formatting a number and never as input for other operations.
-
-MPD_MIN_ETINY-MPD_MAX_PREC <= exp <= MPD_MAX_EMAX+1
-result->digits <= MPD_MAX_PREC+1
-
 **Native result:** `void`.
 
 **Call shape [`mpd_qrescale_fmt`](../number.lm2#L8252):**
@@ -7180,6 +7257,14 @@ result->digits <= MPD_MAX_PREC+1
 ```lm2
 number\decimal\mpdecimal\qrescale_fmt(input_result input_a input_exp input_ctx input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+MPD_MIN_ETINY-MPD_MAX_PREC <= exp <= MPD_MAX_EMAX+1
+result->digits <= MPD_MAX_PREC+1
+
+</details>
 
 **C implementation:** [mpdecimal.c:7423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7423)
 
@@ -7190,6 +7275,8 @@ Source: [mpdecimal.c:7414](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_920e4c6e112d2fa5"></a>
 ## `mpd_qresize`
+
+Resize the coefficient. Existing data up to 'nwords' is left untouched. Return 1 on success, 0 otherwise.
 
 ### Arguments
 
@@ -7205,7 +7292,16 @@ Source: [mpdecimal.c:7414](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 int mpd_qresize ( mpd_t * result , mpd_ssize_t nwords , uint32_t * status )
 ```
 
-Resize the coefficient. Existing data up to 'nwords' is left untouched. Return 1 on success, 0 otherwise.
+**Native result:** `int`.
+
+**Call shape [`mpd_qresize`](../number.lm2#L7784):**
+
+```lm2
+number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Input invariant: MPD_MINALLOC <= result->alloc.
 
@@ -7226,13 +7322,7 @@ The value of result is undefined (expected). Return 1.
 
 [1] In that case the old (now oversized) area is still valid.
 
-**Native result:** `int`.
-
-**Call shape [`mpd_qresize`](../number.lm2#L7784):**
-
-```lm2
-number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
-```
+</details>
 
 **C implementation:** [mpdecimal.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-498)
 
@@ -7243,6 +7333,8 @@ Source: [mpdecimal.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_3a751992f1d4af59"></a>
 ## `mpd_qresize_zero`
+
+Same as mpd_qresize, but the complete coefficient (including the old memory area!) is initialized to zero.
 
 ### Arguments
 
@@ -7257,8 +7349,6 @@ Source: [mpdecimal.c:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int mpd_qresize_zero ( mpd_t * result , mpd_ssize_t nwords , uint32_t * status )
 ```
-
-Same as mpd_qresize, but the complete coefficient (including the old memory area!) is initialized to zero.
 
 **Native result:** `int`.
 
@@ -7278,6 +7368,8 @@ Source: [mpdecimal.c:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_c9a9330bfe182707"></a>
 ## `mpd_qrotate`
 
+Rotate the coefficient of 'a' by 'b' digits. 'b' must be an integer with exponent 0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7291,8 +7383,6 @@ Source: [mpdecimal.c:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_qrotate ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Rotate the coefficient of 'a' by 'b' digits. 'b' must be an integer with exponent 0.
 
 **Native result:** `void`.
 
@@ -7374,6 +7464,8 @@ Source: [mpdecimal.h.in:468](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_2db6aa67476e26f4"></a>
 ## `mpd_qscaleb`
 
+b must be an integer with exponent 0 and in the range +-2*(emax + prec). XXX: In my opinion +-(2*emax + prec) would be more sensible. The result is a with the value of b added to its exponent.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7387,8 +7479,6 @@ Source: [mpdecimal.h.in:468](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qscaleb ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-b must be an integer with exponent 0 and in the range +-2*(emax + prec). XXX: In my opinion +-(2*emax + prec) would be more sensible. The result is a with the value of b added to its exponent.
 
 **Native result:** `void`.
 
@@ -7408,6 +7498,8 @@ Source: [mpdecimal.c:3036](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_30a11435d6e09686"></a>
 ## `mpd_qset_i32`
 
+quietly set a decimal from an int32_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7420,8 +7512,6 @@ Source: [mpdecimal.c:3036](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qset_i32 ( mpd_t * result , int32_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a decimal from an int32_t
 
 **Native result:** `void`.
 
@@ -7441,6 +7531,8 @@ Source: [mpdecimal.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e90730f1fcd7cc7e"></a>
 ## `mpd_qset_i64`
 
+quietly set a decimal from an int64_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7453,8 +7545,6 @@ Source: [mpdecimal.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qset_i64 ( mpd_t * result , int64_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a decimal from an int64_t
 
 **Native result:** `void`.
 
@@ -7474,6 +7564,8 @@ Source: [mpdecimal.c:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_c79286b082b0cf21"></a>
 ## `mpd_qset_i64_exact`
 
+quietly set a decimal from an int64_t, use a maxcontext for conversion
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7485,8 +7577,6 @@ Source: [mpdecimal.c:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qset_i64_exact ( mpd_t * result , int64_t a , uint32_t * status )
 ```
-
-quietly set a decimal from an int64_t, use a maxcontext for conversion
 
 **Native result:** `void`.
 
@@ -7506,6 +7596,8 @@ Source: [mpdecimal.c:1272](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a477bc711ace37b5"></a>
 ## `mpd_qset_ssize`
 
+quietly assign a C integer type to an mpd_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7519,10 +7611,6 @@ Source: [mpdecimal.c:1272](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 void mpd_qset_ssize ( mpd_t * result , mpd_ssize_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-quietly assign a C integer type to an mpd_t
-
-quietly set a decimal from an mpd_ssize_t
-
 **Native result:** `void`.
 
 **Call shape [`mpd_qset_ssize`](../number.lm2#L7707):**
@@ -7530,6 +7618,13 @@ quietly set a decimal from an mpd_ssize_t
 ```lm2
 number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+quietly set a decimal from an mpd_ssize_t
+
+</details>
 
 **C implementation:** [mpdecimal.c:1165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1165)
 
@@ -7540,6 +7635,8 @@ Source: [mpdecimal.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_b790c46b3c00b5e5"></a>
 ## `mpd_qset_string`
+
+assignment from a string
 
 ### Arguments
 
@@ -7554,10 +7651,6 @@ Source: [mpdecimal.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 void mpd_qset_string ( mpd_t * dec , const char * s , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-assignment from a string
-
-convert a character string to a decimal
-
 **Native result:** `void`.
 
 **Call shape [`mpd_qset_string`](../number.lm2#L7425):**
@@ -7565,6 +7658,13 @@ convert a character string to a decimal
 ```lm2
 number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+convert a character string to a decimal
+
+</details>
 
 **C implementation:** [io.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-198)
 
@@ -7575,6 +7675,8 @@ Source: [io.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 
 <a id="method-capi_9c6a984297435eba"></a>
 ## `mpd_qset_string_exact`
+
+convert a character string to a decimal, use a maxcontext for conversion
 
 ### Arguments
 
@@ -7587,8 +7689,6 @@ Source: [io.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 void mpd_qset_string_exact ( mpd_t * dec , const char * s , uint32_t * status )
 ```
-
-convert a character string to a decimal, use a maxcontext for conversion
 
 **Native result:** `void`.
 
@@ -7608,6 +7708,8 @@ Source: [io.c:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_ac12e26543937568"></a>
 ## `mpd_qset_u32`
 
+quietly set a decimal from a uint32_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7620,8 +7722,6 @@ Source: [io.c:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 void mpd_qset_u32 ( mpd_t * result , uint32_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a decimal from a uint32_t
 
 **Native result:** `void`.
 
@@ -7641,6 +7741,8 @@ Source: [mpdecimal.c:1189](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_beabe232dc00a5ce"></a>
 ## `mpd_qset_u64`
 
+quietly set a decimal from a uint64_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7653,8 +7755,6 @@ Source: [mpdecimal.c:1189](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qset_u64 ( mpd_t * result , uint64_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a decimal from a uint64_t
 
 **Native result:** `void`.
 
@@ -7674,6 +7774,8 @@ Source: [mpdecimal.c:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_b38e775e5300a3e0"></a>
 ## `mpd_qset_u64_exact`
 
+quietly set a decimal from a uint64_t, use a maxcontext for conversion
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7685,8 +7787,6 @@ Source: [mpdecimal.c:1293](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qset_u64_exact ( mpd_t * result , uint64_t a , uint32_t * status )
 ```
-
-quietly set a decimal from a uint64_t, use a maxcontext for conversion
 
 **Native result:** `void`.
 
@@ -7706,6 +7806,8 @@ Source: [mpdecimal.c:1305](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_9e47ba39072b00e2"></a>
 ## `mpd_qset_uint`
 
+quietly set a decimal from an mpd_uint_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7718,8 +7820,6 @@ Source: [mpdecimal.c:1305](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qset_uint ( mpd_t * result , mpd_uint_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a decimal from an mpd_uint_t
 
 **Native result:** `void`.
 
@@ -7987,6 +8087,8 @@ Source: [mpdecimal.h.in:289](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_c8c308eeae705e29"></a>
 ## `mpd_qshift`
 
+Same as mpd_shiftn(), but the shift is specified by the decimal b, which must be an integer with a zero exponent. Infinities remain infinities.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8000,8 +8102,6 @@ Source: [mpdecimal.h.in:289](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qshift ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Same as mpd_shiftn(), but the shift is specified by the decimal b, which must be an integer with a zero exponent. Infinities remain infinities.
 
 **Native result:** `void`.
 
@@ -8021,6 +8121,8 @@ Source: [mpdecimal.c:3139](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_658f87de6557b09a"></a>
 ## `mpd_qshiftl`
 
+Shift the coefficient of the operand to the left, no check for specials. Both operands may be the same pointer. If the result length has to be increased, mpd_qresize() might fail with MPD_Malloc_error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8035,8 +8137,6 @@ Source: [mpdecimal.c:3139](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_qshiftl ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , uint32_t * status )
 ```
-
-Shift the coefficient of the operand to the left, no check for specials. Both operands may be the same pointer. If the result length has to be increased, mpd_qresize() might fail with MPD_Malloc_error.
 
 **Native result:** `int`.
 
@@ -8056,6 +8156,8 @@ Source: [mpdecimal.c:2497](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_8eeb727359cdd77d"></a>
 ## `mpd_qshiftn`
 
+Shift the coefficient by n digits, positive n is a left shift. In the case of a left shift, the result is decapitated to fit the context precision. If you don't want that, use mpd_shiftl().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8069,8 +8171,6 @@ Source: [mpdecimal.c:2497](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qshiftn ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Shift the coefficient by n digits, positive n is a left shift. In the case of a left shift, the result is decapitated to fit the context precision. If you don't want that, use mpd_shiftl().
 
 **Native result:** `void`.
 
@@ -8090,6 +8190,8 @@ Source: [mpdecimal.c:3106](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_4f304f75db6656d5"></a>
 ## `mpd_qshiftr`
 
+Shift the coefficient of the operand to the right, no check for specials. Both operands may be the same pointer. Returns the rounding indicator to be used by mpd_rnd_incr(). If the result length has to be increased, mpd_qcopy() or mpd_qresize() might fail with MPD_Malloc_error. In those cases, MPD_UINT_MAX is returned.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8104,8 +8206,6 @@ Source: [mpdecimal.c:3106](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 mpd_uint_t mpd_qshiftr ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , uint32_t * status )
 ```
-
-Shift the coefficient of the operand to the right, no check for specials. Both operands may be the same pointer. Returns the rounding indicator to be used by mpd_rnd_incr(). If the result length has to be increased, mpd_qcopy() or mpd_qresize() might fail with MPD_Malloc_error. In those cases, MPD_UINT_MAX is returned.
 
 **Native result:** `mpd_uint_t`.
 
@@ -8125,6 +8225,8 @@ Source: [mpdecimal.c:2622](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_749f22bbac3b28ab"></a>
 ## `mpd_qshiftr_inplace`
 
+Inplace shift of the coefficient to the right, no check for specials. Returns the rounding indicator for mpd_rnd_incr(). The function cannot fail.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8137,8 +8239,6 @@ Source: [mpdecimal.c:2622](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 mpd_uint_t mpd_qshiftr_inplace ( mpd_t * result , mpd_ssize_t n )
 ```
-
-Inplace shift of the coefficient to the right, no check for specials. Returns the rounding indicator for mpd_rnd_incr(). The function cannot fail.
 
 **Native result:** `mpd_uint_t`.
 
@@ -8205,6 +8305,8 @@ Source: [mpdecimal.h.in:519](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_e163903178c6d215"></a>
 ## `mpd_qsset_i32`
 
+quietly set a static decimal from an int32_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8217,8 +8319,6 @@ Source: [mpdecimal.h.in:519](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qsset_i32 ( mpd_t * result , int32_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a static decimal from an int32_t
 
 **Native result:** `void`.
 
@@ -8238,6 +8338,8 @@ Source: [mpdecimal.c:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_13254895d9bdcdab"></a>
 ## `mpd_qsset_i64`
 
+quietly set a static decimal from an int64_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8250,8 +8352,6 @@ Source: [mpdecimal.c:1129](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsset_i64 ( mpd_t * result , int64_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a static decimal from an int64_t
 
 **Native result:** `void`.
 
@@ -8271,6 +8371,8 @@ Source: [mpdecimal.c:1146](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_0cebec6b55f2d282"></a>
 ## `mpd_qsset_ssize`
 
+quietly assign a C integer type to an mpd_t with a static coefficient
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8284,10 +8386,6 @@ Source: [mpdecimal.c:1146](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 void mpd_qsset_ssize ( mpd_t * result , mpd_ssize_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-quietly assign a C integer type to an mpd_t with a static coefficient
-
-quietly set a static decimal from an mpd_ssize_t
-
 **Native result:** `void`.
 
 **Call shape [`mpd_qsset_ssize`](../number.lm2#L7720):**
@@ -8295,6 +8393,13 @@ quietly set a static decimal from an mpd_ssize_t
 ```lm2
 number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+quietly set a static decimal from an mpd_ssize_t
+
+</details>
 
 **C implementation:** [mpdecimal.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1097)
 
@@ -8305,6 +8410,8 @@ Source: [mpdecimal.c:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_811b08b4f675a6e2"></a>
 ## `mpd_qsset_u32`
+
+quietly set a static decimal from a uint32_t
 
 ### Arguments
 
@@ -8318,8 +8425,6 @@ Source: [mpdecimal.c:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsset_u32 ( mpd_t * result , uint32_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a static decimal from a uint32_t
 
 **Native result:** `void`.
 
@@ -8339,6 +8444,8 @@ Source: [mpdecimal.c:1137](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e942bb9198ed978d"></a>
 ## `mpd_qsset_u64`
 
+quietly set a static decimal from a uint64_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8351,8 +8458,6 @@ Source: [mpdecimal.c:1137](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsset_u64 ( mpd_t * result , uint64_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a static decimal from a uint64_t
 
 **Native result:** `void`.
 
@@ -8372,6 +8477,8 @@ Source: [mpdecimal.c:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_f37720e9e6a0f6bf"></a>
 ## `mpd_qsset_uint`
 
+quietly set a static decimal from an mpd_uint_t
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8384,8 +8491,6 @@ Source: [mpdecimal.c:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsset_uint ( mpd_t * result , mpd_uint_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-quietly set a static decimal from an mpd_uint_t
 
 **Native result:** `void`.
 
@@ -8405,6 +8510,8 @@ Source: [mpdecimal.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_5fc2e21609a0d300"></a>
 ## `mpd_qsub`
 
+Subtract b from a.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8418,8 +8525,6 @@ Source: [mpdecimal.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsub ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Subtract b from a.
 
 **Native result:** `void`.
 
@@ -8439,6 +8544,8 @@ Source: [mpdecimal.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_424ad2423d51f09d"></a>
 ## `mpd_qsub_i32`
 
+Subtract int32_t from decimal.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8452,8 +8559,6 @@ Source: [mpdecimal.c:3522](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsub_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Subtract int32_t from decimal.
 
 **Native result:** `void`.
 
@@ -8473,6 +8578,8 @@ Source: [mpdecimal.c:3671](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_bf4435d33ecb474c"></a>
 ## `mpd_qsub_i64`
 
+Subtract int64_t from decimal.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8486,8 +8593,6 @@ Source: [mpdecimal.c:3671](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsub_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Subtract int64_t from decimal.
 
 **Native result:** `void`.
 
@@ -8507,6 +8612,8 @@ Source: [mpdecimal.c:3688](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_0c89616659ab257a"></a>
 ## `mpd_qsub_ssize`
 
+Subtract mpd_ssize_t from decimal.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8520,8 +8627,6 @@ Source: [mpdecimal.c:3688](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsub_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Subtract mpd_ssize_t from decimal.
 
 **Native result:** `void`.
 
@@ -8541,6 +8646,8 @@ Source: [mpdecimal.c:3581](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_373a884711400340"></a>
 ## `mpd_qsub_u32`
 
+Subtract uint32_t from decimal.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8554,8 +8661,6 @@ Source: [mpdecimal.c:3581](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsub_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Subtract uint32_t from decimal.
 
 **Native result:** `void`.
 
@@ -8575,6 +8680,8 @@ Source: [mpdecimal.c:3679](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_4dc04436fb9438c7"></a>
 ## `mpd_qsub_u64`
 
+Subtract uint64_t from decimal.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8588,8 +8695,6 @@ Source: [mpdecimal.c:3679](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsub_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Subtract uint64_t from decimal.
 
 **Native result:** `void`.
 
@@ -8609,6 +8714,8 @@ Source: [mpdecimal.c:3696](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_1b5f3e8fdb2876bb"></a>
 ## `mpd_qsub_uint`
 
+Subtract mpd_uint_t from decimal.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8622,8 +8729,6 @@ Source: [mpdecimal.c:3696](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_qsub_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Subtract mpd_uint_t from decimal.
 
 **Native result:** `void`.
 
@@ -8705,6 +8810,8 @@ Source: [mpdecimal.h.in:638](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_cf938dd69d1ba55e"></a>
 ## `mpd_qxor`
 
+Logical Xor
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8718,8 +8825,6 @@ Source: [mpdecimal.h.in:638](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_qxor ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Logical Xor
 
 **Native result:** `void`.
 
@@ -8739,6 +8844,8 @@ Source: [mpdecimal.c:3187](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_f065b1982630f0cd"></a>
 ## `mpd_radix`
 
+Radix
+
 ### Arguments
 
 No arguments.
@@ -8748,8 +8855,6 @@ No arguments.
 ```c
 long mpd_radix ( void )
 ```
-
-Radix
 
 **Native result:** `long`.
 
@@ -8769,6 +8874,8 @@ Source: [mpdecimal.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_7432ef6918014c08"></a>
 ## `mpd_realloc`
 
+realloc with overflow checking
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8783,8 +8890,6 @@ Source: [mpdecimal.c:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void * mpd_realloc ( void * ptr , mpd_size_t nmemb , mpd_size_t size , uint8_t * err )
 ```
-
-realloc with overflow checking
 
 **Native result:** `void *`.
 
@@ -9144,6 +9249,8 @@ Source: [mpdecimal.h.in:591](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_7cdd6d59b4a78de9"></a>
 ## `mpd_set_const_data`
 
+Set data to const
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9153,8 +9260,6 @@ Source: [mpdecimal.h.in:591](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_set_const_data ( mpd_t * result )
 ```
-
-Set data to const
 
 **Native result:** `void`.
 
@@ -9174,6 +9279,8 @@ Source: [mpdecimal.c:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_696c1de3b48d09ac"></a>
 ## `mpd_set_dynamic`
 
+Set to dynamic
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9183,8 +9290,6 @@ Source: [mpdecimal.c:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_dynamic ( mpd_t * result )
 ```
-
-Set to dynamic
 
 **Native result:** `void`.
 
@@ -9204,6 +9309,8 @@ Source: [mpdecimal.c:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_7fa2e124afca33ec"></a>
 ## `mpd_set_dynamic_data`
 
+Set data to dynamic
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9213,8 +9320,6 @@ Source: [mpdecimal.c:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_dynamic_data ( mpd_t * result )
 ```
-
-Set data to dynamic
 
 **Native result:** `void`.
 
@@ -9234,6 +9339,8 @@ Source: [mpdecimal.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_4a879a9d551a11b3"></a>
 ## `mpd_set_flags`
 
+Set flags, preserving memory attributes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9244,8 +9351,6 @@ Source: [mpdecimal.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_flags ( mpd_t * result , uint8_t flags )
 ```
-
-Set flags, preserving memory attributes.
 
 **Native result:** `void`.
 
@@ -9325,6 +9430,8 @@ Source: [mpdecimal.h.in:569](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_9c9572159f27bf97"></a>
 ## `mpd_set_infinity`
 
+Set infinity
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9334,8 +9441,6 @@ Source: [mpdecimal.h.in:569](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_set_infinity ( mpd_t * result )
 ```
-
-Set infinity
 
 **Native result:** `void`.
 
@@ -9355,6 +9460,8 @@ Source: [mpdecimal.c:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_fb680819e2214c44"></a>
 ## `mpd_set_negative`
 
+Set to negative
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9364,8 +9471,6 @@ Source: [mpdecimal.c:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_negative ( mpd_t * result )
 ```
-
-Set to negative
 
 **Native result:** `void`.
 
@@ -9385,6 +9490,8 @@ Source: [mpdecimal.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_62db07bba1f38cc0"></a>
 ## `mpd_set_positive`
 
+Set to positive
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9394,8 +9501,6 @@ Source: [mpdecimal.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_positive ( mpd_t * result )
 ```
-
-Set to positive
 
 **Native result:** `void`.
 
@@ -9415,6 +9520,8 @@ Source: [mpdecimal.c:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_c2f97f04a02f75a1"></a>
 ## `mpd_set_qnan`
 
+Set qNaN
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9424,8 +9531,6 @@ Source: [mpdecimal.c:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_qnan ( mpd_t * result )
 ```
-
-Set qNaN
 
 **Native result:** `void`.
 
@@ -9445,6 +9550,8 @@ Source: [mpdecimal.c:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_845fb43957813535"></a>
 ## `mpd_set_shared_data`
 
+Set data to shared
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9454,8 +9561,6 @@ Source: [mpdecimal.c:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_shared_data ( mpd_t * result )
 ```
-
-Set data to shared
 
 **Native result:** `void`.
 
@@ -9475,6 +9580,8 @@ Source: [mpdecimal.c:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_bcabcce5036cb73e"></a>
 ## `mpd_set_sign`
 
+Set sign
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9485,8 +9592,6 @@ Source: [mpdecimal.c:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_sign ( mpd_t * result , uint8_t sign )
 ```
-
-Set sign
 
 **Native result:** `void`.
 
@@ -9506,6 +9611,8 @@ Source: [mpdecimal.c:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_6f0371a9040fc06d"></a>
 ## `mpd_set_snan`
 
+Set sNaN
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9515,8 +9622,6 @@ Source: [mpdecimal.c:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_snan ( mpd_t * result )
 ```
-
-Set sNaN
 
 **Native result:** `void`.
 
@@ -9536,6 +9641,8 @@ Source: [mpdecimal.c:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_a209d3fa84fe84a6"></a>
 ## `mpd_set_ssize`
 
+set mpd from signed integer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9547,8 +9654,6 @@ Source: [mpdecimal.c:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_ssize ( mpd_t * result , mpd_ssize_t a , mpd_context_t * ctx )
 ```
-
-set mpd from signed integer
 
 **Native result:** `void`.
 
@@ -9568,6 +9673,8 @@ Source: [mpsignal.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_fe43a77da9c31e6d"></a>
 ## `mpd_set_static`
 
+Set to static
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9577,8 +9684,6 @@ Source: [mpsignal.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 void mpd_set_static ( mpd_t * result )
 ```
-
-Set to static
 
 **Native result:** `void`.
 
@@ -9598,6 +9703,8 @@ Source: [mpdecimal.c:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_99cd67865d0c4ad2"></a>
 ## `mpd_set_static_data`
 
+Set data to static
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9607,8 +9714,6 @@ Source: [mpdecimal.c:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void mpd_set_static_data ( mpd_t * result )
 ```
-
-Set data to static
 
 **Native result:** `void`.
 
@@ -9718,6 +9823,8 @@ Source: [mpdecimal.h.in:570](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_c061783771108727"></a>
 ## `mpd_set_uint`
 
+set mpd from unsigned integer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9729,8 +9836,6 @@ Source: [mpdecimal.h.in:570](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_set_uint ( mpd_t * result , mpd_uint_t a , mpd_context_t * ctx )
 ```
-
-set mpd from unsigned integer
 
 **Native result:** `void`.
 
@@ -9750,6 +9855,8 @@ Source: [mpsignal.c:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_20c51e6173227caf"></a>
 ## `mpd_setdigits`
 
+set number of decimal digits in the coefficient
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9760,10 +9867,6 @@ Source: [mpsignal.c:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 void mpd_setdigits ( mpd_t * result )
 ```
 
-set number of decimal digits in the coefficient
-
-Set digits. Assumption: result->len is initialized and > 0.
-
 **Native result:** `void`.
 
 **Call shape [`mpd_setdigits`](../number.lm2#L11057):**
@@ -9771,6 +9874,13 @@ Set digits. Assumption: result->len is initialized and > 0.
 ```lm2
 number\decimal\mpdecimal\setdigits(input_result)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set digits. Assumption: result->len is initialized and > 0.
+
+</details>
 
 **C implementation:** [mpdecimal.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-616)
 
@@ -9781,6 +9891,8 @@ Source: [mpdecimal.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_d984798d3580c9d6"></a>
 ## `mpd_seterror`
+
+set to NaN with error flags
 
 ### Arguments
 
@@ -9794,10 +9906,6 @@ Source: [mpdecimal.c:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 void mpd_seterror ( mpd_t * result , uint32_t flags , uint32_t * status )
 ```
 
-set to NaN with error flags
-
-Set result of NaN with an error status
-
 **Native result:** `void`.
 
 **Call shape [`mpd_seterror`](../number.lm2#L10171):**
@@ -9805,6 +9913,13 @@ Set result of NaN with an error status
 ```lm2
 number\decimal\mpdecimal\seterror(input_result input_flags input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set result of NaN with an error status
+
+</details>
 
 **C implementation:** [mpdecimal.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1086)
 
@@ -9816,6 +9931,8 @@ Source: [mpdecimal.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_449b5b3db138e472"></a>
 ## `mpd_setminalloc`
 
+Set guaranteed minimum number of coefficient words. The function may be used once at program start. Setting MPD_MINALLOC to out-of-bounds values is a catastrophic error, so in that case the function exits rather than relying on the user to check a return value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9825,8 +9942,6 @@ Source: [mpdecimal.c:1084](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void mpd_setminalloc ( mpd_ssize_t n )
 ```
-
-Set guaranteed minimum number of coefficient words. The function may be used once at program start. Setting MPD_MINALLOC to out-of-bounds values is a catastrophic error, so in that case the function exits rather than relying on the user to check a return value.
 
 **Native result:** `void`.
 
@@ -9846,6 +9961,8 @@ Source: [context.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_73e9658e26b13252"></a>
 ## `mpd_setspecial`
 
+set a special with sign and type
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9858,10 +9975,6 @@ Source: [context.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 void mpd_setspecial ( mpd_t * result , uint8_t sign , uint8_t type )
 ```
 
-set a special with sign and type
-
-Set a special number from a triple
-
 **Native result:** `void`.
 
 **Call shape [`mpd_setspecial`](../number.lm2#L10279):**
@@ -9869,6 +9982,13 @@ Set a special number from a triple
 ```lm2
 number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set a special number from a triple
+
+</details>
 
 **C implementation:** [mpdecimal.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1076)
 
@@ -9879,6 +9999,8 @@ Source: [mpdecimal.c:1074](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_ff500135bebfbb6d"></a>
 ## `mpd_sh_alloc`
+
+struct hack malloc with overflow checking
 
 ### Arguments
 
@@ -9893,8 +10015,6 @@ Source: [mpdecimal.c:1074](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void * mpd_sh_alloc ( mpd_size_t struct_size , mpd_size_t nmemb , mpd_size_t size )
 ```
-
-struct hack malloc with overflow checking
 
 **Native result:** `void *`.
 
@@ -10040,6 +10160,8 @@ Source: [mpdecimal.h.in:593](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_d34a5e3ddeed4266"></a>
 ## `mpd_sign`
 
+0 if dec is positive, 1 if dec is negative
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10051,8 +10173,6 @@ Source: [mpdecimal.h.in:593](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 uint8_t mpd_sign ( const mpd_t * dec )
 ```
-
-0 if dec is positive, 1 if dec is negative
 
 **Native result:** `uint8_t`.
 
@@ -10072,6 +10192,8 @@ Source: [mpdecimal.c:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_6b30829bfd70e2c6"></a>
 ## `mpd_signcpy`
 
+copy sign from another decimal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10083,10 +10205,6 @@ Source: [mpdecimal.c:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 void mpd_signcpy ( mpd_t * result , const mpd_t * a )
 ```
 
-copy sign from another decimal
-
-Copy sign from another decimal
-
 **Native result:** `void`.
 
 **Call shape [`mpd_signcpy`](../number.lm2#L7922):**
@@ -10094,6 +10212,13 @@ Copy sign from another decimal
 ```lm2
 number\decimal\mpdecimal\signcpy(input_result input_a)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Copy sign from another decimal
+
+</details>
 
 **C implementation:** [mpdecimal.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-632)
 
@@ -10104,6 +10229,8 @@ Source: [mpdecimal.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_ec944a3a3d0217e0"></a>
 ## `mpd_sizeinbase`
+
+Space needed to represent an integer mpd_t in base 'base'.
 
 ### Arguments
 
@@ -10117,8 +10244,6 @@ Source: [mpdecimal.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 size_t mpd_sizeinbase ( const mpd_t * a , uint32_t base )
 ```
-
-Space needed to represent an integer mpd_t in base 'base'.
 
 **Native result:** `size_t`.
 
@@ -10138,6 +10263,8 @@ Source: [mpdecimal.c:8223](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_2f8fb6fa09f49f91"></a>
 ## `mpd_snprint_flags`
 
+print conditions to buffer, separated by spaces
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10151,8 +10278,6 @@ Source: [mpdecimal.c:8223](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 int mpd_snprint_flags ( char * dest , int nmemb , uint32_t flags )
 ```
-
-print conditions to buffer, separated by spaces
 
 **Native result:** `int`.
 
@@ -10262,6 +10387,8 @@ Source: [mpdecimal.h.in:669](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_3d124cfe6ed39ab2"></a>
 ## `mpd_sset_ssize`
 
+set static mpd from signed integer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10273,8 +10400,6 @@ Source: [mpdecimal.h.in:669](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_sset_ssize ( mpd_t * result , mpd_ssize_t a , mpd_context_t * ctx )
 ```
-
-set static mpd from signed integer
 
 **Native result:** `void`.
 
@@ -10354,6 +10479,8 @@ Source: [mpdecimal.h.in:670](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_c380eb506f2570ac"></a>
 ## `mpd_sset_uint`
 
+set static mpd from unsigned integer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10365,8 +10492,6 @@ Source: [mpdecimal.h.in:670](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_sset_uint ( mpd_t * result , mpd_uint_t a , mpd_context_t * ctx )
 ```
-
-set static mpd from unsigned integer
 
 **Native result:** `void`.
 
@@ -10666,6 +10791,8 @@ Source: [mpdecimal.h.in:371](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_c66a0b2cee26d33b"></a>
 ## `mpd_to_sci`
 
+output to a string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10678,8 +10805,6 @@ Source: [mpdecimal.h.in:371](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 char * mpd_to_sci ( const mpd_t * dec , int fmt )
 ```
-
-output to a string
 
 **Native result:** `char *`.
 
@@ -10731,6 +10856,8 @@ Source: [mpdecimal.h.in:370](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_d473c0bb2cc674ce"></a>
 ## `mpd_trail_zeros`
 
+Return number of trailing zeros. No errors are possible.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10742,8 +10869,6 @@ Source: [mpdecimal.h.in:370](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 mpd_ssize_t mpd_trail_zeros ( const mpd_t * dec )
 ```
-
-Return number of trailing zeros. No errors are possible.
 
 **Native result:** `mpd_ssize_t`.
 
@@ -10793,6 +10918,8 @@ Source: [mpdecimal.h.in:645](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_d88161a96035c632"></a>
 ## `mpd_uint_zero`
 
+Fill destination with zeros
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10803,8 +10930,6 @@ Source: [mpdecimal.h.in:645](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 void mpd_uint_zero ( mpd_uint_t * dest , mpd_size_t len )
 ```
-
-Fill destination with zeros
 
 **Native result:** `void`.
 
@@ -10882,6 +11007,8 @@ Source: [mpdecimal.h.in:76](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_d105d3542d797f06"></a>
 ## `mpd_word_digits`
 
+Digits in a word, primarily useful for the most significant word.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10893,8 +11020,6 @@ Source: [mpdecimal.h.in:76](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 int mpd_word_digits ( mpd_uint_t word )
 ```
-
-Digits in a word, primarily useful for the most significant word.
 
 **Native result:** `int`.
 
@@ -10945,6 +11070,8 @@ Source: [mpdecimal.h.in:596](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_535f4954735a01ca"></a>
 ## `mpd_zerocoeff`
 
+set coefficient to zero or all nines
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10955,10 +11082,6 @@ Source: [mpdecimal.h.in:596](https://github.com/michael0xf/LMX/blob/43981fc237f5
 void mpd_zerocoeff ( mpd_t * result )
 ```
 
-set coefficient to zero or all nines
-
-Set coefficient to zero
-
 **Native result:** `void`.
 
 **Call shape [`mpd_zerocoeff`](../number.lm2#L11063):**
@@ -10966,6 +11089,13 @@ Set coefficient to zero
 ```lm2
 number\decimal\mpdecimal\zerocoeff(input_result)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set coefficient to zero
+
+</details>
 
 **C implementation:** [mpdecimal.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-776)
 

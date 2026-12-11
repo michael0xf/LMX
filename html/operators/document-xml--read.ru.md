@@ -55,6 +55,13 @@ TextReader последовательно переходит по узлам XML
   document\xml\libxml2\xmlNewTextReader(input_input input_URI)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте structure xmlTextReader, наполненную `input`.
+
+  </details>
+
   **Реализация C:** [xmlreader.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-1986)
 
   Источник: [xmlreader.c:1978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L1978) · [xmlreader.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L119)
@@ -327,6 +334,13 @@ TextReader последовательно переходит по узлам XML
   document\xml\libxml2\xmlReaderWalker(input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте xmltextReader для подготовленного документа.
+
+  </details>
+
   **Реализация C:** [xmlreader.c:4958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4958)
 
   Источник: [xmlreader.c:4951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L4951) · [xmlreader.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L336)
@@ -346,6 +360,13 @@ TextReader последовательно переходит по узлам XML
   ```lm2
   document\xml\libxml2\xmlTextReaderClose(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот method освобождает все ресурсы, выделенные текущим instance, изменяет состояние на «Закрыто» и закрывает все базовые входные данные.
+
+  </details>
 
   **Реализация C:** [xmlreader.c:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2201)
 
@@ -686,6 +707,13 @@ TextReader последовательно переходит по узлам XML
   document\xml\libxml2\xmlTextReaderRead(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перемещает позицию текущего instance на следующий узел в stream, раскрывая его свойства.
+
+  </details>
+
   **Реализация C:** [xmlreader.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-1200)
 
   Источник: [xmlreader.c:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L1191) · [xmlreader.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L141)
@@ -713,6 +741,13 @@ TextReader последовательно переходит по узлам XML
   document\xml\libxml2\xmlTextReaderAttributeCount(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предоставляет количество атрибутов текущего узла.
+
+  </details>
+
   **Реализация C:** [xmlreader.c:2883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2883)
 
   Источник: [xmlreader.c:2876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L2876) · [xmlreader.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L160)
@@ -733,6 +768,13 @@ TextReader последовательно переходит по узлам XML
   document\xml\libxml2\xmlTextReaderBaseUri(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  База URI узла.
+
+  </details>
+
   **Реализация C:** [xmlreader.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3326)
 
   Источник: [xmlreader.c:3318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L3318) · [xmlreader.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L202)
@@ -752,6 +794,18 @@ TextReader последовательно переходит по узлам XML
   ```lm2
   document\xml\libxml2\xmlTextReaderByteConsumed(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function предоставляет текущий index анализатора, используемого считывателем, относительно начала текущего объекта.
+  На самом деле эта function просто оборачивает вызов #xmlByteConsumed для context синтаксического анализатора, связанного с устройством чтения.
+  См. #xmlByteConsumed для получения дополнительной информации.
+
+  устарело: возвращаемое значение в основном случайное и бесполезное.
+  Он отражает предстоящее чтение parser и никак не связан с текущим узлом.
+
+  </details>
 
   **Реализация C:** [xmlreader.c:4939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4939)
 
@@ -1049,6 +1103,13 @@ TextReader последовательно переходит по узлам XML
   document\xml\libxml2\xmlTextReaderGetLastError(input_reader)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [xmlreader.c:4916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4916)
 
   Источник: [xmlreader.c:4909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L4909) · [xmlreader.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L139)
@@ -1140,6 +1201,13 @@ TextReader последовательно переходит по узлам XML
   ```lm2
   document\xml\libxml2\xmlTextReaderGetRemainder(input_reader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализация не очень хорошая, parser определенно продвинулся дальше того, что осталось в read->input, и возникла проблема с распределением. Лучше всего было бы переписать его по-другому.
+
+  </details>
 
   **Реализация C:** [xmlreader.c:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-2436)
 
@@ -1560,6 +1628,15 @@ TextReader последовательно переходит по узлам XML
   document\xml\libxml2\xmlTextReaderSetErrorHandler(input_reader input_f input_arg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlTextReaderSetStructuredErrorHandler.
+
+  Если `f` равен NULL, восстанавливаются обработчики ошибок и предупреждений по умолчанию.
+
+  </details>
+
   **Реализация C:** [xmlreader.c:4532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4532)
 
   Источник: [xmlreader.c:4520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L4520) · [xmlreader.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L426)
@@ -1598,6 +1675,13 @@ TextReader последовательно переходит по узлам XML
   document\xml\libxml2\xmlTextReaderSetParserProp(input_reader input_prop input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Измените поведение обработки parser, изменив некоторые его внутренние свойства. Обратите внимание, что некоторые свойства можно изменить только до завершения чтения.
+
+  </details>
+
   **Реализация C:** [xmlreader.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3667)
 
   Источник: [xmlreader.c:3656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L3656) · [xmlreader.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L262)
@@ -1615,6 +1699,13 @@ TextReader последовательно переходит по узлам XML
   ```lm2
   document\xml\libxml2\xmlTextReaderSetResourceLoader(input_reader input_loader input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [xmlreader.c:4661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4661)
 
@@ -1653,6 +1744,15 @@ TextReader последовательно переходит по узлам XML
   ```lm2
   document\xml\libxml2\xmlTextReaderSetStructuredErrorHandler(input_reader input_f input_arg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях.
+
+  Если `f` равен NULL, восстанавливаются обработчики ошибок и предупреждений по умолчанию.
+
+  </details>
 
   **Реализация C:** [xmlreader.c:4589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-4589)
 

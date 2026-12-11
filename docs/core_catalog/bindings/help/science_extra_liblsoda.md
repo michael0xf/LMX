@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_beaed5e4b0c57a46"></a>
 ## `lsoda`
 
+integrate from t towards tout on context ctx.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -51,8 +53,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int lsoda ( struct lsoda_context_t * ctx , double * y , double * t , double tout )
 ```
-
-integrate from t towards tout on context ctx.
 
 **Native result:** `int`.
 
@@ -133,6 +133,8 @@ Source: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_fce998da4c5b1e9d"></a>
 ## `lsoda_free`
 
+destory a context, notice that the memory holding the context is not freed, since it may be an auto variable on the caller's stack.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -142,8 +144,6 @@ Source: [lsoda.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void lsoda_free ( struct lsoda_context_t * ctx )
 ```
-
-destory a context, notice that the memory holding the context is not freed, since it may be an auto variable on the caller's stack.
 
 **Native result:** `void`.
 
@@ -204,6 +204,8 @@ Source: [lsoda.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_a540549d3eed5b8a"></a>
 ## `lsoda_prepare`
 
+prepares a lsoda_context_t with options. use lsoda_free on the context after the context is no longer used.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -216,12 +218,6 @@ Source: [lsoda.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 int lsoda_prepare ( struct lsoda_context_t * ctx , struct lsoda_opt_t * opt )
 ```
-
-prepares a lsoda_context_t with options. use lsoda_free on the context after the context is no longer used.
-
-notice that a context can be reused to solve different problems,
-in that case call lsoda_reset before starting to solve the new problem
-with lsoda.
 
 **Native result:** `int`.
 
@@ -243,6 +239,15 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+notice that a context can be reused to solve different problems,
+in that case call lsoda_reset before starting to solve the new problem
+with lsoda.
+
+</details>
+
 **C implementation:** [lsoda.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-436)
 
 Source: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.c#L427) · [lsoda.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/liblsoda/src/lsoda.h#L37)
@@ -252,6 +257,8 @@ Source: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_d9932705793db47b"></a>
 ## `lsoda_reset`
+
+To reuse a context for a different problem (not continuing the current problem!), call lsoda_reset.
 
 ### Arguments
 
@@ -263,11 +270,6 @@ Source: [lsoda.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 void lsoda_reset ( struct lsoda_context_t * ctx )
 ```
 
-To reuse a context for a different problem (not continuing the current problem!), call lsoda_reset.
-
-All options are preserved, no new memory allocation is performed.
-this function merely resets all internal variables to their default value.
-
 **Native result:** `void`.
 
 **Call shape [`lsoda_reset`](../math.lm2#L37612):**
@@ -275,6 +277,14 @@ this function merely resets all internal variables to their default value.
 ```lm2
 math\ode\liblsoda\lsoda_reset(input_ctx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+All options are preserved, no new memory allocation is performed.
+this function merely resets all internal variables to their default value.
+
+</details>
 
 **C implementation:** [lsoda.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblsoda%2Fsrc%2Flsoda.c&lang=en#line-457)
 

@@ -32,6 +32,8 @@ CurrentColumn:
 <a id="method-capi_11a525c6caed3e82"></a>
 ## `xlsxioread_close`
 
+закрыть файл .xlsx
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -44,17 +46,20 @@ CurrentColumn:
 DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )
 ```
 
-закрыть файл .xlsx
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxioread_open()
 
 **Форма вызова [`xlsxioread_close`](../document.lm2#L106168):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_close(input_handle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_open()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-646)
 
@@ -65,6 +70,8 @@ document\sheet\xlsxio\xlsxioread_close(input_handle)
 
 <a id="method-capi_2eb5cd088f181547"></a>
 ## `xlsxioread_free`
+
+свободная memory, выделенная библиотекой
 
 ### Аргументы
 
@@ -78,18 +85,21 @@ document\sheet\xlsxio\xlsxioread_close(input_handle)
 DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )
 ```
 
-свободная memory, выделенная библиотекой
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxioread_sheet_next_cell()
-са: xlsxioread_sheet_next_cell_string()
 
 **Форма вызова [`xlsxioread_free`](../document.lm2#L106094):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_free(input_data)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_next_cell()
+са: xlsxioread_sheet_next_cell_string()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1650)
 
@@ -100,6 +110,8 @@ document\sheet\xlsxio\xlsxioread_free(input_data)
 
 <a id="method-capi_0e69d1224d59f5f8"></a>
 ## `xlsxioread_get_version`
+
+получить версию xlsxio_write
 
 ### Аргументы
 
@@ -115,17 +127,20 @@ document\sheet\xlsxio\xlsxioread_free(input_data)
 DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , int * pmicro )
 ```
 
-получить версию xlsxio_write
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxiowrite_get_version_string()
 
 **Форма вызова [`xlsxioread_get_version`](../document.lm2#L106109):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_get_version_string()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-140)
 
@@ -137,6 +152,8 @@ document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmi
 <a id="method-capi_1c4ef32bf739d583"></a>
 ## `xlsxioread_get_version_string`
 
+получить string версии xlsxio_write
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -147,13 +164,16 @@ C-объявление не задаёт прототип аргументов.
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
 ```
 
-получить string версии xlsxio_write
-
 **Результат:** string версии
+
+**Форма вызова `xlsxioread_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 са: xlsxiowrite_get_version()
 
-**Форма вызова `xlsxioread_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
+</details>
 
 **Реализация C:** [xlsxio_read.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-150)
 
@@ -164,6 +184,8 @@ DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
 
 <a id="method-capi_e87ef7dcf5091c48"></a>
 ## `xlsxioread_list_sheets`
+
+список листов в файле .xlsx
 
 ### Аргументы
 
@@ -179,19 +201,22 @@ DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
 DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread_list_sheets_callback_fn callback , void * callbackdata )
 ```
 
-список листов в файле .xlsx
-
-перечислить все рабочие листы
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxioread_list_sheets_callback_fn
 
 **Форма вызова [`xlsxioread_list_sheets`](../document.lm2#L105930):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+перечислить все рабочие листы
+
+са: xlsxioread_list_sheets_callback_fn
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-804)
 
@@ -202,6 +227,8 @@ document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_c
 
 <a id="method-capi_210bdec5f25235a8"></a>
 ## `xlsxioread_open`
+
+открыть файл .xlsx
 
 ### Аргументы
 
@@ -215,17 +242,20 @@ document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_c
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )
 ```
 
-открыть файл .xlsx
-
 **Результат:** прочитать handle object .xlsx или NULL при ошибке
-
-са: xlsxioread_close()
 
 **Форма вызова [`xlsxioread_open`](../document.lm2#L105848):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open(input_filename)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_close()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-379)
 
@@ -236,6 +266,8 @@ document\sheet\xlsxio\xlsxioread_open(input_filename)
 
 <a id="method-capi_c8d6d5641837eaad"></a>
 ## `xlsxioread_open_filehandle`
+
+открыть файл .xlsx
 
 ### Аргументы
 
@@ -249,17 +281,20 @@ document\sheet\xlsxio\xlsxioread_open(input_filename)
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_filehandle ( int filehandle )
 ```
 
-открыть файл .xlsx
-
 **Результат:** прочитать handle object .xlsx или NULL при ошибке
-
-са: xlsxioread_close()
 
 **Форма вызова [`xlsxioread_open_filehandle`](../document.lm2#L105860):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_close()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-464)
 
@@ -270,6 +305,8 @@ document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
 
 <a id="method-capi_107dec41e596c56e"></a>
 ## `xlsxioread_open_memory`
+
+открыть .xlsx из buffer memory
 
 ### Аргументы
 
@@ -285,17 +322,20 @@ document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
 DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_memory ( void * data , uint64_t datalen , int freedata )
 ```
 
-открыть .xlsx из buffer memory
-
 **Результат:** прочитать handle object .xlsx или NULL при ошибке
-
-са: xlsxioread_close()
 
 **Форма вызова [`xlsxioread_open_memory`](../document.lm2#L105877):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_close()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-605)
 
@@ -306,6 +346,8 @@ document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_free
 
 <a id="method-capi_849fdb384d78db55"></a>
 ## `xlsxioread_process`
+
+обрабатывать все строки и столбцы листа в файле .xlsx
 
 ### Аргументы
 
@@ -324,18 +366,21 @@ document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_free
 DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags , xlsxioread_process_cell_callback_fn cell_callback , xlsxioread_process_row_callback_fn row_callback , void * callbackdata )
 ```
 
-обрабатывать все строки и столбцы листа в файле .xlsx
-
 **Результат:** ноль в случае успеха, ненулевое значение в случае ошибки
-
-са: xlsxioread_process_row_callback_fn
-са: xlsxioread_process_cell_callback_fn
 
 **Форма вызова [`xlsxioread_process`](../document.lm2#L105915):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_process_row_callback_fn
+са: xlsxioread_process_cell_callback_fn
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1321)
 
@@ -346,6 +391,8 @@ document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flag
 
 <a id="method-capi_d8589d412f9b74a6"></a>
 ## `xlsxioread_sheet_close`
+
+закрыть лист
 
 ### Аргументы
 
@@ -359,17 +406,20 @@ document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flag
 DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )
 ```
 
-закрыть лист
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxioread_sheet_open()
 
 **Форма вызова [`xlsxioread_sheet_close`](../document.lm2#L106236):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1486)
 
@@ -380,6 +430,8 @@ document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
 
 <a id="method-capi_df3a4842457b8333"></a>
 ## `xlsxioread_sheet_flags`
+
+получить flag, используемые для открытия рабочего листа
 
 ### Аргументы
 
@@ -393,17 +445,20 @@ document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
 DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheethandle )
 ```
 
-получить flag, используемые для открытия рабочего листа
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO unsigned int`.
-
-са: xlsxioread_sheet_open()
 
 **Форма вызова [`xlsxioread_sheet_flags`](../document.lm2#L106226):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1316)
 
@@ -414,6 +469,8 @@ document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
 
 <a id="method-capi_85ce5360743d7f46"></a>
 ## `xlsxioread_sheet_last_column_index`
+
+получить index последнего прочитанного столбца из текущей строки на листе (возвращает 0, если столбец еще не был прочитан)
 
 ### Аргументы
 
@@ -427,17 +484,20 @@ document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet sheethandle )
 ```
 
-получить index последнего прочитанного столбца из текущей строки на листе (возвращает 0, если столбец еще не был прочитан)
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO size_t`.
-
-са: xlsxioread_sheet_open()
 
 **Форма вызова [`xlsxioread_sheet_last_column_index`](../document.lm2#L106210):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1311)
 
@@ -448,6 +508,8 @@ document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
 
 <a id="method-capi_cf1e0de7a69dedbd"></a>
 ## `xlsxioread_sheet_last_row_index`
+
+получить index последней строки, прочитанной из листа (возвращает 0, если строка еще не была прочитана)
 
 ### Аргументы
 
@@ -461,17 +523,20 @@ document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
 DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet sheethandle )
 ```
 
-получить index последней строки, прочитанной из листа (возвращает 0, если строка еще не была прочитана)
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO size_t`.
-
-са: xlsxioread_sheet_open()
 
 **Форма вызова [`xlsxioread_sheet_last_row_index`](../document.lm2#L106216):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1306)
 
@@ -482,6 +547,8 @@ document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
 
 <a id="method-capi_c33f072b8320031d"></a>
 ## `xlsxioread_sheet_next_cell`
+
+получить следующую ячейку из листа
 
 ### Аргументы
 
@@ -495,18 +562,21 @@ document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
 DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sheethandle )
 ```
 
-получить следующую ячейку из листа
-
 **Результат:** значение (вызывающий должен освободить результат с помощью xlsxioread_free()) или NULL, если в текущей строке больше нет доступных ячеек
-
-са: xlsxioread_sheet_open()
-са: xlsxioread_free()
 
 **Форма вызова [`xlsxioread_sheet_next_cell`](../document.lm2#L106248):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+са: xlsxioread_free()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1525)
 
@@ -517,6 +587,8 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
 
 <a id="method-capi_78083f17b8e27f2e"></a>
 ## `xlsxioread_sheet_next_cell_datetime`
+
+получить следующую ячейку из листа как данные даты и времени
 
 ### Аргументы
 
@@ -531,18 +603,21 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sheethandle , time_t * pvalue )
 ```
 
-получить следующую ячейку из листа как данные даты и времени
-
 **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
-
-са: xlsxioread_sheet_open()
-са: xlsxioread_sheet_next_cell()
 
 **Форма вызова [`xlsxioread_sheet_next_cell_datetime`](../document.lm2#L105987):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+са: xlsxioread_sheet_next_cell()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1634)
 
@@ -553,6 +628,8 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle inpu
 
 <a id="method-capi_f6720120dacee81d"></a>
 ## `xlsxioread_sheet_next_cell_float`
+
+получить следующую ячейку из листа как значение с плавающей запятой
 
 ### Аргументы
 
@@ -567,18 +644,21 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle inpu
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheethandle , double * pvalue )
 ```
 
-получить следующую ячейку из листа как значение с плавающей запятой
-
 **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
-
-са: xlsxioread_sheet_open()
-са: xlsxioread_sheet_next_cell()
 
 **Форма вызова [`xlsxioread_sheet_next_cell_float`](../document.lm2#L105944):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+са: xlsxioread_sheet_next_cell()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1623)
 
@@ -589,6 +669,8 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_p
 
 <a id="method-capi_c91a313c73523c8a"></a>
 ## `xlsxioread_sheet_next_cell_int`
+
+получить следующую ячейку из листа как integer
 
 ### Аргументы
 
@@ -603,18 +685,21 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_p
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheethandle , int64_t * pvalue )
 ```
 
-получить следующую ячейку из листа как integer
-
 **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
-
-са: xlsxioread_sheet_open()
-са: xlsxioread_sheet_next_cell()
 
 **Форма вызова [`xlsxioread_sheet_next_cell_int`](../document.lm2#L105958):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+са: xlsxioread_sheet_next_cell()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1607)
 
@@ -625,6 +710,8 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pva
 
 <a id="method-capi_47be77d0787c74b8"></a>
 ## `xlsxioread_sheet_next_cell_string`
+
+получить следующую ячейку из листа в виде string
 
 ### Аргументы
 
@@ -639,19 +726,22 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pva
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet sheethandle , XLSXIOCHAR * * pvalue )
 ```
 
-получить следующую ячейку из листа в виде string
-
 **Результат:** ненулевое значение, если в текущей строке была доступна новая ячейка
-
-са: xlsxioread_sheet_open()
-са: xlsxioread_sheet_next_cell()
-са: xlsxioread_free()
 
 **Форма вызова [`xlsxioread_sheet_next_cell_string`](../document.lm2#L105973):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+са: xlsxioread_sheet_next_cell()
+са: xlsxioread_free()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1595)
 
@@ -662,6 +752,8 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_
 
 <a id="method-capi_93109e54cdf2bc27"></a>
 ## `xlsxioread_sheet_next_row`
+
+получить следующую строку из листа (будет вызываться перед каждой строкой)
 
 ### Аргументы
 
@@ -675,17 +767,20 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_
 DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle )
 ```
 
-получить следующую строку из листа (будет вызываться перед каждой строкой)
-
 **Результат:** ненулевое значение, если доступна новая строка
-
-са: xlsxioread_sheet_open()
 
 **Форма вызова [`xlsxioread_sheet_next_row`](../document.lm2#L106200):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_open()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1502)
 
@@ -696,6 +791,8 @@ document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
 
 <a id="method-capi_dba8273eb57c1e31"></a>
 ## `xlsxioread_sheet_open`
+
+открыть рабочий лист
 
 ### Аргументы
 
@@ -711,18 +808,21 @@ document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
 DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle , const XLSXIOCHAR * sheetname , unsigned int flags )
 ```
 
-открыть рабочий лист
-
 **Результат:** прочитать handle object рабочего листа или NULL в случае ошибки
-
-са: xlsxioread_sheet_close()
-са: xlsxioread_open()
 
 **Форма вызова [`xlsxioread_sheet_open`](../document.lm2#L105893):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheet_close()
+са: xlsxioread_open()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1471)
 
@@ -733,6 +833,8 @@ document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_f
 
 <a id="method-capi_9d6dda828b04ad51"></a>
 ## `xlsxioread_sheetlist_close`
+
+закрыть лист
 
 ### Аргументы
 
@@ -746,17 +848,20 @@ document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_f
 DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetlisthandle )
 ```
 
-закрыть лист
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxioread_sheetlist_open()
 
 **Форма вызова [`xlsxioread_sheetlist_close`](../document.lm2#L106269):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheetlist_open()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1439)
 
@@ -767,6 +872,8 @@ document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
 
 <a id="method-capi_a10b1e417d45444b"></a>
 ## `xlsxioread_sheetlist_next`
+
+получить имя следующего листа
 
 ### Аргументы
 
@@ -780,11 +887,7 @@ document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
 DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadersheetlist sheetlisthandle )
 ```
 
-получить имя следующего листа
-
 **Результат:** имя рабочего листа или NULL, если рабочих листов больше нет
-
-са: xlsxioread_sheetlist_open()
 
 **Форма вызова [`xlsxioread_sheetlist_next`](../document.lm2#L106280):**
 
@@ -804,6 +907,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheetlist_open()
+
+</details>
+
 **Реализация C:** [xlsxio_read.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1456)
 
 Источник: [xlsxio_read.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L217) · [xlsxio_read.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L222)
@@ -813,6 +923,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_18754a1dc848a110"></a>
 ## `xlsxioread_sheetlist_open`
+
+открыть список имен рабочих листов
 
 ### Аргументы
 
@@ -826,18 +938,21 @@ int: hasAddress address != 0
 DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader handle )
 ```
 
-открыть список имен рабочих листов
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO xlsxioreadersheetlist`.
-
-са: xlsxioread_sheetlist_close()
-са: xlsxioread_open()
 
 **Форма вызова [`xlsxioread_sheetlist_open`](../document.lm2#L106178):**
 
 ```lm2
 document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxioread_sheetlist_close()
+са: xlsxioread_open()
+
+</details>
 
 **Реализация C:** [xlsxio_read.c:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-1408)
 
@@ -848,6 +963,8 @@ document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
 
 <a id="method-capi_a4b155b0a97fc12b"></a>
 ## `xlsxiowrite_add_cell_datetime`
+
+добавить ячейку с данными даты и времени
 
 ### Аргументы
 
@@ -862,17 +979,20 @@ document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , time_t value )
 ```
 
-добавить ячейку с данными даты и времени
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxiowrite_next_row()
 
 **Форма вызова [`xlsxiowrite_add_cell_datetime`](../document.lm2#L106083):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_next_row()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1054)
 
@@ -883,6 +1003,8 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
 
 <a id="method-capi_a01ed746aff697cb"></a>
 ## `xlsxiowrite_add_cell_float`
+
+добавить ячейку с данными с плавающей запятой
 
 ### Аргументы
 
@@ -897,17 +1019,20 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_float ( xlsxiowriter handle , double value )
 ```
 
-добавить ячейку с данными с плавающей запятой
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxiowrite_next_row()
 
 **Форма вызова [`xlsxiowrite_add_cell_float`](../document.lm2#L106030):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_next_row()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1049)
 
@@ -918,6 +1043,8 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
 
 <a id="method-capi_941cc99e6c74759c"></a>
 ## `xlsxiowrite_add_cell_int`
+
+добавить ячейку с integer данными
 
 ### Аргументы
 
@@ -932,17 +1059,20 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t value )
 ```
 
-добавить ячейку с integer данными
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxiowrite_next_row()
 
 **Форма вызова [`xlsxiowrite_add_cell_int`](../document.lm2#L106043):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_next_row()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:1044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1044)
 
@@ -953,6 +1083,8 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
 
 <a id="method-capi_b8cc93078719cbc4"></a>
 ## `xlsxiowrite_add_cell_string`
+
+добавить ячейку со строковыми данными
 
 ### Аргументы
 
@@ -967,17 +1099,20 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const char * value )
 ```
 
-добавить ячейку со строковыми данными
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxiowrite_next_row()
 
 **Форма вызова [`xlsxiowrite_add_cell_string`](../document.lm2#L106000):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_next_row()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1032)
 
@@ -988,6 +1123,8 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
 
 <a id="method-capi_ab90d0aeee5f2d07"></a>
 ## `xlsxiowrite_add_column`
+
+добавить ячейку столбца
 
 ### Аргументы
 
@@ -1003,18 +1140,21 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
 DLL_EXPORT_XLSXIO void xlsxiowrite_add_column ( xlsxiowriter handle , const char * name , int width )
 ```
 
-добавить ячейку столбца
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxiowrite_next_row()
-са: xlsxiowrite_set_detection_rows()
 
 **Форма вызова [`xlsxiowrite_add_column`](../document.lm2#L106017):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_next_row()
+са: xlsxiowrite_set_detection_rows()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1015)
 
@@ -1025,6 +1165,8 @@ document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width
 
 <a id="method-capi_c7dab37e1f0e013c"></a>
 ## `xlsxiowrite_close`
+
+закрыть файл .xlsx
 
 ### Аргументы
 
@@ -1038,17 +1180,20 @@ document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width
 DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )
 ```
 
-закрыть файл .xlsx
-
 **Результат:** ноль в случае успеха, ненулевое значение в случае ошибки
-
-са: xlsxiowrite_open()
 
 **Форма вызова [`xlsxiowrite_close`](../document.lm2#L106302):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_close(input_handle)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_open()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-790)
 
@@ -1059,6 +1204,8 @@ document\sheet\xlsxio\xlsxiowrite_close(input_handle)
 
 <a id="method-capi_7532dd7e7737976d"></a>
 ## `xlsxiowrite_get_version`
+
+получить версию xlsxio_write
 
 ### Аргументы
 
@@ -1074,19 +1221,22 @@ document\sheet\xlsxio\xlsxiowrite_close(input_handle)
 DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , int * pmicro )
 ```
 
-получить версию xlsxio_write
-
-#define CALCULATE_COLUMN_WIDTH(characters) ((double)characters + .75)
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxiowrite_get_version_string()
 
 **Форма вызова [`xlsxiowrite_get_version`](../document.lm2#L106117):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+#define CALCULATE_COLUMN_WIDTH(characters) ((double)characters + .75)
+
+са: xlsxiowrite_get_version_string()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-74)
 
@@ -1098,6 +1248,8 @@ document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pm
 <a id="method-capi_17dde5691e77b755"></a>
 ## `xlsxiowrite_get_version_string`
 
+получить string версии xlsxio_write
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -1108,13 +1260,16 @@ C-объявление не задаёт прототип аргументов.
 DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
 ```
 
-получить string версии xlsxio_write
-
 **Результат:** string версии
+
+**Форма вызова `xlsxiowrite_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 са: xlsxiowrite_get_version()
 
-**Форма вызова `xlsxiowrite_get_version_string`:** Объявление f() в C99 не задаёт требования к argument
+</details>
 
 **Реализация C:** [xlsxio_write.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-84)
 
@@ -1125,6 +1280,8 @@ DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
 
 <a id="method-capi_08dda6b982f5c8e4"></a>
 ## `xlsxiowrite_next_row`
+
+отметить конец строки (следующая ячейка начнется с новой строки)
 
 ### Аргументы
 
@@ -1138,7 +1295,16 @@ DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
 DLL_EXPORT_XLSXIO void xlsxiowrite_next_row ( xlsxiowriter handle )
 ```
 
-отметить конец строки (следующая ячейка начнется с новой строки)
+**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
+
+**Форма вызова [`xlsxiowrite_next_row`](../document.lm2#L106312):**
+
+```lm2
+document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Windows (и Mac Office 2011+):
 
@@ -1150,15 +1316,9 @@ MAC OS X (до Office 2011):
 timestamp Unix = (timestamp Excel - 24107) * 86400
 timestamp Excel = (timestamp Unix / 86400) + 24107
 
-**Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
 са: xlsxiowrite_add_cell_string()
 
-**Форма вызова [`xlsxiowrite_next_row`](../document.lm2#L106312):**
-
-```lm2
-document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
-```
+</details>
 
 **Реализация C:** [xlsxio_write.c:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1071)
 
@@ -1169,6 +1329,8 @@ document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
 
 <a id="method-capi_1dadf87a7cf6a4cc"></a>
 ## `xlsxiowrite_open`
+
+создать и открыть файл .xlsx
 
 ### Аргументы
 
@@ -1183,17 +1345,20 @@ document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
 DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const char * sheetname )
 ```
 
-создать и открыть файл .xlsx
-
 **Результат:** записать handle object .xlsx или NULL в случае ошибки
-
-са: xlsxiowrite_close()
 
 **Форма вызова [`xlsxiowrite_open`](../document.lm2#L105837):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_close()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-713)
 
@@ -1204,6 +1369,8 @@ document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
 
 <a id="method-capi_9607109599d02be9"></a>
 ## `xlsxiowrite_set_detection_rows`
+
+укажите, сколько начальных строк будет буферизовано в memory, чтобы определить ширину столбцов
 
 ### Аргументы
 
@@ -1218,18 +1385,21 @@ document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
 DLL_EXPORT_XLSXIO void xlsxiowrite_set_detection_rows ( xlsxiowriter handle , size_t rows )
 ```
 
-укажите, сколько начальных строк будет буферизовано в memory, чтобы определить ширину столбцов
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxiowrite_add_column()
-са: xlsxiowrite_next_row()
 
 **Форма вызова [`xlsxiowrite_set_detection_rows`](../document.lm2#L106070):**
 
 ```lm2
 document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_add_column()
+са: xlsxiowrite_next_row()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-998)
 
@@ -1240,6 +1410,8 @@ document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
 
 <a id="method-capi_4157a6593ace0f67"></a>
 ## `xlsxiowrite_set_row_height`
+
+укажите высоту строки, которая будет использоваться для текущей и следующей строк
 
 ### Аргументы
 
@@ -1254,11 +1426,7 @@ document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
 DLL_EXPORT_XLSXIO void xlsxiowrite_set_row_height ( xlsxiowriter handle , size_t height )
 ```
 
-укажите высоту строки, которая будет использоваться для текущей и следующей строк
-
 **Нативный результат:** `DLL_EXPORT_XLSXIO void`.
-
-са: xlsxiowrite_next_row()
 
 **Форма вызова [`xlsxiowrite_set_row_height`](../document.lm2#L106057):**
 
@@ -1278,6 +1446,13 @@ if: settingsChanged
 ```
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: xlsxiowrite_next_row()
+
+</details>
 
 **Реализация C:** [xlsxio_write.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1010)
 

@@ -674,6 +674,13 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\mbedtls_internal_ripemd160_process(input_ctx input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Process one block
+
+  </details>
+
   **C implementation:** [ripemd160.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=en#line-69)
 
   Source: [ripemd160.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ripemd160.c#L66) · [ripemd160.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L97)
@@ -695,6 +702,14 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\mbedtls_md(input_md_info input_input input_ilen input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The result is calculated as
+  Output = message_digest(input buffer).
+
+  </details>
 
   **C implementation:** [md.c:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-685)
 
@@ -721,6 +736,20 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\mbedtls_md_clone(input_dst input_src)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: You must call mbedtls_md_setup() on `dst` before calling
+  this function.
+
+  note: The two contexts must have the same type,
+  for example, both are SHA-256.
+
+  warning: This function clones the message-digest state, not the
+  HMAC state.
+
+  </details>
+
   **C implementation:** [md.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-334)
 
   Source: [md.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L199) · [md.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L223)
@@ -744,6 +773,14 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\mbedtls_md_file(input_md_info input_path input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The result is calculated as
+  Output = message_digest(file contents).
+
+  </details>
+
   **C implementation:** [md.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-919)
 
   Source: [md.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L389) · [md.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L407)
@@ -765,6 +802,18 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\mbedtls_md_finish(input_ctx input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function after a call to mbedtls_md_starts(),
+  followed by any number of calls to mbedtls_md_update().
+  Afterwards, you may either clear the context with
+  mbedtls_md_free(), or call mbedtls_md_starts() to reuse
+  the context for another digest operation with the same
+  algorithm.
+
+  </details>
 
   **C implementation:** [md.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-627)
 
@@ -803,6 +852,19 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\mbedtls_md_free(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you have called mbedtls_md_setup() on `ctx`, you must
+  call mbedtls_md_free() when you are no longer using the
+  context.
+  Calling this function if you have previously
+  called mbedtls_md_init() and nothing else is optional.
+  You must not call this function if you have not called
+  mbedtls_md_init().
+
+  </details>
 
   **C implementation:** [md.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-261)
 
@@ -1038,6 +1100,15 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\mbedtls_md_init(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function should always be called first. It prepares the
+  context for mbedtls_md_setup() for binding it to a
+  message-digest algorithm.
+
+  </details>
+
   **C implementation:** [md.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-255)
 
   Source: [md.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L151) · [md.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L159)
@@ -1061,6 +1132,13 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\mbedtls_md_list()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The list starts with the strongest available hashes.
+
+  </details>
+
   **C implementation:** [md.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-830)
 
   Source: [md.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L340) · [md.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L351)
@@ -1081,6 +1159,17 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: If `md_type` is `MBEDTLS_MD_NONE`, this function will
+  not return `PSA_ALG_NONE`, but an invalid algorithm.
+
+  warning: This function does not check if the algorithm is
+  supported, it always returns the corresponding identifier.
+
+  </details>
 
   **Implementation in header:** [psa_util.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=en#line-121)
 
@@ -1125,6 +1214,15 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\mbedtls_md_setup(input_ctx input_md_info input_hmac)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It should be called after mbedtls_md_init() or
+  mbedtls_md_free(). Makes it necessary to call
+  mbedtls_md_free() later.
+
+  </details>
+
   **C implementation:** [md.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-418)
 
   Source: [md.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L177) · [md.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L197)
@@ -1147,6 +1245,15 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\mbedtls_md_starts(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must call this function after setting up the context
+  with mbedtls_md_setup(), and before passing data with
+  mbedtls_md_update().
+
+  </details>
+
   **C implementation:** [md.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-510)
 
   Source: [md.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L262) · [md.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L276)
@@ -1167,6 +1274,14 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This function does not check if the algorithm is
+  supported, it always returns the corresponding identifier.
+
+  </details>
 
   **Implementation in header:** [psa_util.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=en#line-138)
 
@@ -1190,6 +1305,15 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\mbedtls_md_update(input_ctx input_input input_ilen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must call mbedtls_md_starts() before calling this
+  function. You may call this function multiple times.
+  Afterwards, call mbedtls_md_finish().
+
+  </details>
+
   **C implementation:** [md.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-571)
 
   Source: [md.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L278) · [md.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L295)
@@ -1209,6 +1333,13 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160(input_input input_ilen input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  output = RIPEMD-160( input buffer )
+
+  </details>
 
   **C implementation:** [ripemd160.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=en#line-373)
 
@@ -1283,6 +1414,15 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The RIPEMD-160 algorithm was designed by RIPE in 1996
+  http://homes.esat.kuleuven.be/~bosselae/mbedtls_ripemd160.html
+  http://ehash.iaik.tugraz.at/wiki/RIPEMD-160
+
+  </details>
 
   **C implementation:** [ripemd160.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=en#line-28)
 
@@ -1364,6 +1504,19 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\psa_can_do_hash(input_hash_alg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This means that PSA core was built with the corresponding PSA_WANT_ALG_xxx
+  set and that psa_crypto_init has already been called.
+
+  note: When using the built-in version of the PSA core (i.e.
+  #MBEDTLS_PSA_CRYPTO_C is set), for now, this function only checks
+  the state of the driver subsystem, not the algorithm.
+  This might be improved in the future.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-287)
 
   Source: [crypto_extra.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L766) · [crypto_extra.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L780)
@@ -1390,6 +1543,23 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\psa_hash_abort(input_operation)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Aborting an operation frees all associated resources except for the
+  operation structure itself. Once aborted, the operation object
+  can be reused for another operation by calling
+  psa_hash_setup() again.
+
+  You may call this function any time after the operation object has
+  been initialized by one of the methods described in #psa_hash_operation_t.
+
+  In particular, calling psa_hash_abort() after the operation has been
+  terminated by a call to psa_hash_abort(), psa_hash_finish() or
+  psa_hash_verify() is safe and has no effect.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2377)
 
@@ -1420,6 +1590,20 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\psa_hash_clone(input_source_operation input_target_operation)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function copies the state of an ongoing hash operation to
+  a new operation object. In other words, this function is equivalent
+  to calling psa_hash_setup() on `target_operation` with the same
+  algorithm that `source_operation` was set up for, then
+  psa_hash_update() on `target_operation` with the same input that
+  that was passed to `source_operation.` After this function returns, the
+  two objects are independent, i.e. subsequent calls involving one of
+  the objects do not affect the other object.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:2597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2597)
 
@@ -1455,6 +1639,14 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\psa_hash_compare(input_alg input_input input_input_length input_hash input_hash_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  alg is not supported or is not a hash algorithm.
+  input_length or `hash_length` do not match the hash size for `alg`
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2554)
 
   Source: [crypto.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L882) · [crypto.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L910)
@@ -1486,6 +1678,17 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\psa_hash_compute(input_alg input_input input_input_length input_hash input_hash_size input_hash_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  alg is not supported or is not a hash algorithm.
+  hash_size is too small
+
+  note: To verify the hash of a message against an
+  expected value, use psa_hash_compare() instead.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2527)
 
@@ -1520,6 +1723,27 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\psa_hash_finish(input_operation input_hash input_hash_size input_hash_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The application must call psa_hash_setup() before calling this function.
+  This function calculates the hash of the message formed by concatenating
+  the inputs passed to preceding calls to psa_hash_update().
+
+  When this function returns successfully, the operation becomes inactive.
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_hash_abort().
+
+  warning: Applications should not call this function if they expect
+  a specific value for the hash. Call psa_hash_verify() instead.
+  Beware that comparing integrity or authenticity data such as
+  hash values with a function such as `memcmp` is risky
+  because the time taken by the comparison may leak information
+  about the hashed data which could allow an attacker to guess
+  a valid hash and thereby bypass security controls.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:2472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2472)
 
@@ -1571,6 +1795,38 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   crypto\mbedtls\psa_hash_setup(input_operation input_alg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The sequence of operations to calculate a hash (message digest)
+  is as follows:
+  -# Allocate an operation object which will be passed to all the functions
+  listed here.
+  -# Initialize the operation object with one of the methods described in the
+  documentation for #psa_hash_operation_t, e.g. #PSA_HASH_OPERATION_INIT.
+  -# Call psa_hash_setup() to specify the algorithm.
+  -# Call psa_hash_update() zero, one or more times, passing a fragment
+  of the message each time. The hash that is calculated is the hash
+  of the concatenation of these messages in order.
+  -# To calculate the hash, call psa_hash_finish().
+  To compare the hash with an expected value, call psa_hash_verify().
+
+  If an error occurs at any step after a call to psa_hash_setup(), the
+  operation will need to be reset by a call to psa_hash_abort(). The
+  application may call psa_hash_abort() at any time after the operation
+  has been initialized.
+
+  After a successful call to psa_hash_setup(), the application must
+  eventually terminate the operation. The following events terminate an
+  operation:
+  - A successful call to psa_hash_finish() or psa_hash_verify().
+  - A call to psa_hash_abort().
+
+  alg is not a supported hash algorithm.
+  alg is not a hash algorithm.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2390)
 
   Source: [crypto.h:956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L956) · [crypto.h:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1004)
@@ -1600,6 +1856,16 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\psa_hash_update(input_operation input_input input_input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The application must call psa_hash_setup() before calling this function.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_hash_abort().
+
+  </details>
 
   **C implementation:** [psa_crypto.c:2423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2423)
 
@@ -1633,6 +1899,25 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   ```lm2
   crypto\mbedtls\psa_hash_verify(input_operation input_hash input_hash_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The application must call psa_hash_setup() before calling this function.
+  This function calculates the hash of the message formed by concatenating
+  the inputs passed to preceding calls to psa_hash_update(). It then
+  compares the calculated hash with the expected hash passed as a
+  parameter to this function.
+
+  When this function returns successfully, the operation becomes inactive.
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_hash_abort().
+
+  note: Implementations shall make the best effort to ensure that the
+  comparison between the actual hash and the expected hash is performed
+  in constant time.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2490)
 
@@ -1953,6 +2238,19 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   crypto\mbedtls\mbedtls_sha256(input_input input_ilen input_output input_is224)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function allocates the context, performs the
+  calculation, and frees the context.
+
+  The SHA-256 result is calculated as
+  output = SHA-256(input buffer).
+
+  output = SHA-256( input buffer )
+
+  </details>
+
   **C implementation:** [sha256.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-776)
 
   Source: [sha256.c:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha256.c#L773) · [sha256.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L145)
@@ -1991,6 +2289,13 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   ```lm2
   crypto\mbedtls\mbedtls_sha256_finish(input_ctx input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-256 final digest
+
+  </details>
 
   **C implementation:** [sha256.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-703)
 
@@ -2070,6 +2375,17 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   crypto\mbedtls\mbedtls_sha256_starts(input_ctx input_is224)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-256 context setup
+
+  note: is224 must be defined accordingly to the enabled
+  MBEDTLS_SHA224_C/MBEDTLS_SHA256_C symbols otherwise the
+  function will return #MBEDTLS_ERR_SHA512_BAD_INPUT_DATA.
+
+  </details>
+
   **C implementation:** [sha256.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-251)
 
   Source: [sha256.c:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha256.c#L248) · [sha256.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L80)
@@ -2090,6 +2406,13 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   ```lm2
   crypto\mbedtls\mbedtls_sha256_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-256 process buffer
+
+  </details>
 
   **C implementation:** [sha256.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-648)
 
@@ -2133,6 +2456,28 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   crypto\mbedtls\mbedtls_sha512(input_input input_ilen input_output input_is384)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function allocates the context, performs the
+  calculation, and frees the context.
+
+  The SHA-512 result is calculated as
+  output = SHA-512(input buffer).
+
+  0 for SHA-512, or `1` for SHA-384.
+
+  output = SHA-512( input buffer )
+
+  note: is384 must be defined accordingly with the supported
+  symbols in the config file. If:
+  - is384 is 0, but `MBEDTLS_SHA384_C` is not defined, or
+  - is384 is 1, but `MBEDTLS_SHA512_C` is not defined
+  then the function will return
+  #MBEDTLS_ERR_SHA512_BAD_INPUT_DATA.
+
+  </details>
+
   **C implementation:** [sha512.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-890)
 
   Source: [sha512.c:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha512.c#L887) · [sha512.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L146)
@@ -2171,6 +2516,13 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   ```lm2
   crypto\mbedtls\mbedtls_sha512_finish(input_ctx input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-512 final digest
+
+  </details>
 
   **C implementation:** [sha512.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-817)
 
@@ -2250,6 +2602,17 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   crypto\mbedtls\mbedtls_sha512_starts(input_ctx input_is384)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-512 context setup
+
+  note: is384 must be defined accordingly to the enabled
+  MBEDTLS_SHA384_C/MBEDTLS_SHA512_C symbols otherwise the
+  function will return #MBEDTLS_ERR_SHA512_BAD_INPUT_DATA.
+
+  </details>
+
   **C implementation:** [sha512.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-247)
 
   Source: [sha512.c:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha512.c#L244) · [sha512.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L81)
@@ -2270,6 +2633,13 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   ```lm2
   crypto\mbedtls\mbedtls_sha512_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-512 process buffer
+
+  </details>
 
   **C implementation:** [sha512.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-763)
 
@@ -2507,6 +2877,19 @@ This family includes operations on Keccak state and result-producing functions b
   crypto\mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_olen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function allocates the context, performs the
+  calculation, and frees the context.
+
+  The SHA-3 result is calculated as
+  output = SHA-3(id, input buffer, d).
+
+  output = SHA-3( input buffer )
+
+  </details>
+
   **C implementation:** [sha3.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=en#line-379)
 
   Source: [sha3.c:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha3.c#L376) · [sha3.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L130)
@@ -2623,6 +3006,13 @@ This family includes operations on Keccak state and result-producing functions b
   crypto\mbedtls\mbedtls_sha3_starts(input_ctx input_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-3 context setup
+
+  </details>
+
   **C implementation:** [sha3.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=en#line-270)
 
   Source: [sha3.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha3.c#L267) · [sha3.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L83)
@@ -2643,6 +3033,13 @@ This family includes operations on Keccak state and result-producing functions b
   ```lm2
   crypto\mbedtls\mbedtls_sha3_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-3 process buffer
+
+  </details>
 
   **C implementation:** [sha3.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=en#line-302)
 
@@ -3428,6 +3825,15 @@ Each algorithm has its own state, chunk processing and final result.
   crypto\mbedtls\mbedtls_internal_md5_process(input_ctx input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: MD5 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [md5.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=en#line-64)
 
   Source: [md5.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L136) · [md5.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L149)
@@ -3448,6 +3854,17 @@ Each algorithm has its own state, chunk processing and final result.
   crypto\mbedtls\mbedtls_md5(input_input input_ilen input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  output = MD5( input buffer )
+
+  warning: MD5 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [md5.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=en#line-317)
 
   Source: [md5.c:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/md5.c#L314) · [md5.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L152)
@@ -3465,6 +3882,15 @@ Each algorithm has its own state, chunk processing and final result.
   ```lm2
   crypto\mbedtls\mbedtls_md5_clone(input_dst input_src)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: MD5 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
 
   **C implementation:** [md5.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=en#line-41)
 
@@ -3486,6 +3912,15 @@ Each algorithm has its own state, chunk processing and final result.
   crypto\mbedtls\mbedtls_md5_finish(input_ctx input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: MD5 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [md5.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=en#line-255)
 
   Source: [md5.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L120) · [md5.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L133)
@@ -3504,6 +3939,15 @@ Each algorithm has its own state, chunk processing and final result.
   crypto\mbedtls\mbedtls_md5_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: MD5 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [md5.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=en#line-32)
 
   Source: [md5.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L62) · [md5.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L72)
@@ -3521,6 +3965,19 @@ Each algorithm has its own state, chunk processing and final result.
   ```lm2
   crypto\mbedtls\mbedtls_md5_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The MD5 algorithm was designed by Ron Rivest in 1991.
+
+  http://www.ietf.org/rfc/rfc1321.txt
+
+  warning: MD5 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
 
   **C implementation:** [md5.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=en#line-27)
 
@@ -3555,6 +4012,15 @@ Each algorithm has its own state, chunk processing and final result.
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: MD5 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [md5.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=en#line-385)
 
   Source: [md5.c:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/md5.c#L382) · [md5.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L172)
@@ -3575,6 +4041,15 @@ Each algorithm has its own state, chunk processing and final result.
   crypto\mbedtls\mbedtls_md5_starts(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: MD5 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [md5.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=en#line-50)
 
   Source: [md5.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L88) · [md5.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L100)
@@ -3594,6 +4069,15 @@ Each algorithm has its own state, chunk processing and final result.
   ```lm2
   crypto\mbedtls\mbedtls_md5_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: MD5 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
 
   **C implementation:** [md5.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=en#line-203)
 
@@ -3626,6 +4110,15 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   crypto\mbedtls\mbedtls_internal_sha1_process(input_ctx input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: SHA-1 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [sha1.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=en#line-65)
 
   Source: [sha1.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L153) · [sha1.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L168)
@@ -3647,6 +4140,23 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   crypto\mbedtls\mbedtls_sha1(input_input input_ilen input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function allocates the context, performs the
+  calculation, and frees the context.
+
+  The SHA-1 result is calculated as
+  output = SHA-1(input buffer).
+
+  output = SHA-1( input buffer )
+
+  warning: SHA-1 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [sha1.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=en#line-354)
 
   Source: [sha1.c:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha1.c#L351) · [sha1.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L171)
@@ -3664,6 +4174,15 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   ```lm2
   crypto\mbedtls\mbedtls_sha1_clone(input_dst input_src)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: SHA-1 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
 
   **C implementation:** [sha1.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=en#line-41)
 
@@ -3686,6 +4205,17 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   crypto\mbedtls\mbedtls_sha1_finish(input_ctx input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-1 final digest
+
+  warning: SHA-1 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [sha1.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=en#line-291)
 
   Source: [sha1.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha1.c#L288) · [sha1.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L134)
@@ -3704,6 +4234,15 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   crypto\mbedtls\mbedtls_sha1_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: SHA-1 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [sha1.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=en#line-32)
 
   Source: [sha1.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L69) · [sha1.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L82)
@@ -3721,6 +4260,19 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   ```lm2
   crypto\mbedtls\mbedtls_sha1_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The SHA-1 standard was published by NIST in 1993.
+
+  http://www.itl.nist.gov/fipspubs/fip180-1.htm
+
+  warning: SHA-1 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
 
   **C implementation:** [sha1.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=en#line-27)
 
@@ -3756,6 +4308,17 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 
   Status zero sets `passed` to 1. The original code remains available for diagnostics.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Checkup routine
+
+  warning: SHA-1 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [sha1.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=en#line-409)
 
   Source: [sha1.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha1.c#L406) · [sha1.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L200)
@@ -3777,6 +4340,17 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   crypto\mbedtls\mbedtls_sha1_starts(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-1 context setup
+
+  warning: SHA-1 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
+
   **C implementation:** [sha1.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=en#line-50)
 
   Source: [sha1.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha1.c#L47) · [sha1.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L98)
@@ -3797,6 +4371,17 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   ```lm2
   crypto\mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SHA-1 process buffer
+
+  warning: SHA-1 is considered a weak message digest and its use
+  constitutes a security risk. We recommend considering
+  stronger message digests instead.
+
+  </details>
 
   **C implementation:** [sha1.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=en#line-238)
 

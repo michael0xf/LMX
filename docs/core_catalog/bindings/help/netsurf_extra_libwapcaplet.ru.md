@@ -30,6 +30,8 @@ SharedName:
 <a id="method-capi_6ed903f5d6d05d4f"></a>
 ## `lwc_intern_string`
 
+Интернировать string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -44,22 +46,25 @@ SharedName:
 extern lwc_error lwc_intern_string ( const char * s , size_t slen , lwc_string * * ret )
 ```
 
-Интернировать string.
-
-Возьмите копию строковых данных, на которые ссылаются `s` и `slen`, и интернируйте их.  Полученный результат ::lwc_string можно использовать для простых и безрегистровых сравнений с помощью ::lwc_string_isequal и ::lwc_string_caseless_isequal соответственно.
-
 **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
-
-примечание: результат не ссылается на memory, на которую указывает `s`.
-Примечание. Если string уже присутствовала, ее reference count увеличивается, а не выделяется дополнительная memory.
-
-примечание: возвращаемая string в настоящее время завершается NULL, но это не обязательно будет иметь место в будущем.  Постарайтесь не полагаться на это.
 
 **Форма вызова [`lwc_intern_string`](../text.lm2#L3945):**
 
 ```lm2
 text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возьмите копию строковых данных, на которые ссылаются `s` и `slen`, и интернируйте их.  Полученный результат ::lwc_string можно использовать для простых и безрегистровых сравнений с помощью ::lwc_string_isequal и ::lwc_string_caseless_isequal соответственно.
+
+примечание: результат не ссылается на memory, на которую указывает `s`.
+Примечание. Если string уже присутствовала, ее reference count увеличивается, а не выделяется дополнительная memory.
+
+примечание: возвращаемая string в настоящее время завершается NULL, но это не обязательно будет иметь место в будущем.  Постарайтесь не полагаться на это.
+
+</details>
 
 **Реализация C:** [libwapcaplet.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-143)
 
@@ -70,6 +75,8 @@ text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
 
 <a id="method-capi_6572edc5705ca087"></a>
 ## `lwc_intern_substring`
+
+Интернировать подстроку.
 
 ### Аргументы
 
@@ -86,10 +93,6 @@ text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
 extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , size_t sslen , lwc_string * * ret )
 ```
 
-Интернировать подстроку.
-
-Интернировать подпоследовательность предоставленного ::lwc_string.
-
 **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 
 **Форма вызова [`lwc_intern_substring`](../text.lm2#L4019):**
@@ -97,6 +100,13 @@ extern lwc_error lwc_intern_substring ( lwc_string * str , size_t ssoffset , siz
 ```lm2
 text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Интернировать подпоследовательность предоставленного ::lwc_string.
+
+</details>
 
 **Реализация C:** [libwapcaplet.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-152)
 
@@ -107,6 +117,8 @@ text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen inpu
 
 <a id="method-capi_e1a5f51567a009c5"></a>
 ## `lwc_iterate_strings`
+
+Переберите context и верните каждую string в нем.
 
 ### Аргументы
 
@@ -119,12 +131,6 @@ text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen inpu
 extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )
 ```
 
-Переберите context и верните каждую string в нем.
-
-Если в context не найдено ни одной string, то это имеет побочный эффект удаления глобального context, что уменьшит вероятность ложных срабатываний при проверке утечек.
-
-* Итерация ***
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`lwc_iterate_strings`](../text.lm2#L3957):**
@@ -132,6 +138,15 @@ extern void lwc_iterate_strings ( lwc_iteration_callback_fn cb , void * pw )
 ```lm2
 text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если в context не найдено ни одной string, то это имеет побочный эффект удаления глобального context, что уменьшит вероятность ложных срабатываний при проверке утечек.
+
+* Итерация ***
+
+</details>
 
 **Реализация C:** [libwapcaplet.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-270)
 
@@ -142,6 +157,8 @@ text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
 
 <a id="method-capi_7995c4ac604c4f7b"></a>
 ## `lwc_string_caseless_hash_value`
+
+Получите хэш-значение для безрегистрового содержимого string.
 
 ### Аргументы
 
@@ -155,8 +172,6 @@ text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
 ```c
 static inline lwc_error lwc_string_caseless_hash_value ( lwc_string * str , lwc_hash * hash )
 ```
-
-Получите хэш-значение для безрегистрового содержимого string.
 
 **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
@@ -176,6 +191,8 @@ text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
 <a id="method-capi_f546403665630b2b"></a>
 ## `lwc_string_caseless_isequal`
 
+Проверьте, равны ли две интернированные string без учета регистра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -189,8 +206,6 @@ text\libwapcaplet\lwc_string_caseless_hash_value(input_str input_hash)
 ```c
 static inline lwc_error lwc_string_caseless_isequal ( lwc_string * str1 , lwc_string * str2 , bool * ret )
 ```
-
-Проверьте, равны ли две интернированные string без учета регистра.
 
 **Результат:** Результат операции: если не все в порядке, то значение, указанное `ret`, не будет действительным.
 
@@ -210,6 +225,8 @@ text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
 <a id="method-capi_5c3711198e4ab1eb"></a>
 ## `lwc_string_destroy`
 
+Уничтожьте необработанный lwc_string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -220,10 +237,6 @@ text\libwapcaplet\lwc_string_caseless_isequal(input_str1 input_str2 input_ret)
 extern void lwc_string_destroy ( lwc_string * str )
 ```
 
-Уничтожьте необработанный lwc_string.
-
-Это уничтожает lwc_string, reference count которого указывает, что это должно быть так.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`lwc_string_destroy`](../text.lm2#L4040):**
@@ -231,6 +244,13 @@ extern void lwc_string_destroy ( lwc_string * str )
 ```lm2
 text\libwapcaplet\lwc_string_destroy(input_str)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это уничтожает lwc_string, reference count которого указывает, что это должно быть так.
+
+</details>
 
 **Реализация C:** [libwapcaplet.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-187)
 
@@ -241,6 +261,8 @@ text\libwapcaplet\lwc_string_destroy(input_str)
 
 <a id="method-capi_2f48884dda930af0"></a>
 ## `lwc_string_ref`
+
+Увеличьте reference count на lwc_string.
 
 ### Аргументы
 
@@ -254,13 +276,7 @@ text\libwapcaplet\lwc_string_destroy(input_str)
 static inline lwc_string * lwc_string_ref ( lwc_string * str )
 ```
 
-Увеличьте reference count на lwc_string.
-
-Это увеличивает количество ссылок на данную string. Вы должны использовать это при копировании pointer string в постоянную structure данных.
-
 **Результат:** Строковый pointer, который будет использоваться в новой structure данных.
-
-Примечание. Используйте это, если копируете string и хотите, чтобы обе стороны сохранили право собственности.
 
 **Пример из документации:**
 
@@ -274,6 +290,15 @@ static inline lwc_string * lwc_string_ref ( lwc_string * str )
 text\libwapcaplet\lwc_string_ref(input_str)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это увеличивает количество ссылок на данную string. Вы должны использовать это при копировании pointer string в постоянную structure данных.
+
+Примечание. Используйте это, если копируете string и хотите, чтобы обе стороны сохранили право собственности.
+
+</details>
+
 **Реализация в заголовке:** [libwapcaplet.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-140)
 
 Источник: [libwapcaplet.h:119](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L119) · [libwapcaplet.h:140](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L140)
@@ -283,6 +308,8 @@ text\libwapcaplet\lwc_string_ref(input_str)
 
 <a id="method-capi_f0ca87d2c53bdd5c"></a>
 ## `lwc_string_tolower`
+
+Получите строчную букву lwc_string от заданного lwc_string.
 
 ### Аргументы
 
@@ -296,8 +323,6 @@ text\libwapcaplet\lwc_string_ref(input_str)
 ```c
 extern lwc_error lwc_string_tolower ( lwc_string * str , lwc_string * * ret )
 ```
-
-Получите строчную букву lwc_string от заданного lwc_string.
 
 **Результат:** Результат операции: если не OK, то значение, указанное `ret`, не будет действительным.
 

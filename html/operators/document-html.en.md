@@ -44,6 +44,18 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #htmlNewParserCtxt and #htmlCtxtReadFile.
+
+  A non-NULL encoding overrides encoding declarations in the document.
+
+  Automatic support for ZLIB/Compress compressed document is provided
+  by default if found at compile-time.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5322)
 
   Source: [HTMLparser.c:5307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5307) · [HTMLparser.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L162)
@@ -63,6 +75,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #htmlNewParserCtxt and #htmlCtxtReadMemory.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:4681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-4681)
 
@@ -85,6 +104,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a parser context for using the HTML parser in push mode.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5218)
 
   Source: [HTMLparser.c:5205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5205) · [HTMLparser.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L193)
@@ -102,6 +128,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlCtxtReset(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Same as #xmlCtxtReset.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:5491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5491)
 
@@ -124,6 +157,15 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  With older versions, you can use #htmlCtxtUseOptions.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5567)
 
   Source: [HTMLparser.c:5553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5553) · [HTMLparser.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L301)
@@ -144,6 +186,22 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #htmlCtxtSetOptions.
+
+  - HTML_PARSE_NODEFDTD
+  - HTML_PARSE_NOERROR
+  - HTML_PARSE_NOWARNING
+  - HTML_PARSE_NOIMPLIED
+  - HTML_PARSE_COMPACT
+  - HTML_PARSE_HUGE
+  - HTML_PARSE_IGNORE_ENC
+  - HTML_PARSE_BIG_LINES
+
+  </details>
 
   **C implementation:** [HTMLparser.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5593)
 
@@ -183,6 +241,20 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlNewParserCtxt()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be used to parse HTML documents into DOM trees with
+  functions like #xmlCtxtReadFile or #xmlCtxtReadMemory.
+
+  See #htmlCtxtUseOptions for parser options.
+
+  See #xmlCtxtSetErrorHandler for advanced error handling.
+
+  See #htmlNewSAXParserCtxt for custom SAX parsers.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:4603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-4603)
 
   Source: [HTMLparser.c:4588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4588) · [HTMLparser.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L141)
@@ -202,6 +274,18 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.11.0
+
+  If you want support older versions, it's best to invoke
+  #htmlNewParserCtxt and set `ctxt->sax` with struct assignment.
+
+  Also see #htmlNewParserCtxt.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:4624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-4624)
 
@@ -329,6 +413,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5622)
 
   Source: [HTMLparser.c:5612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5612) · [HTMLparser.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L334)
@@ -348,6 +439,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #htmlCtxtUseOptions for details.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:5850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5850)
 
@@ -369,6 +467,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #htmlCtxtUseOptions for details.
+
+  NOTE that the file descriptor will not be closed when the
+  context is freed or reset.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5950)
 
   Source: [HTMLparser.c:5934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5934) · [HTMLparser.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L355)
@@ -388,6 +496,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #htmlCtxtUseOptions for details.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:5882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5882)
 
@@ -409,6 +524,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #htmlCtxtUseOptions for details.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5983)
 
   Source: [HTMLparser.c:5968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5968) · [HTMLparser.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L361)
@@ -428,6 +550,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #htmlCtxtUseOptions for details.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:5915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5915)
 
@@ -449,6 +578,24 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Assumes that the parser context was initialized with
+  #htmlCreatePushParserCtxt.
+
+  The last chunk, which will often be empty, must be marked with
+  the `terminate` flag. With the default SAX callbacks, the resulting
+  document will be available in `ctxt->myDoc`. This pointer will not
+  be freed by the library.
+
+  If the document isn't well-formed, `ctxt->myDoc` is set to NULL.
+
+  Since 2.14.0, #xmlCtxtGetDocument can be used to retrieve the
+  result document.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5157)
 
   Source: [HTMLparser.c:5134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5134) · [HTMLparser.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L204)
@@ -468,6 +615,15 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlParseDoc(input_cur input_encoding)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #htmlReadDoc.
+
+  This function uses deprecated global parser options.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:5302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5302)
 
@@ -506,6 +662,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlParseElement(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:4307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-4307)
 
@@ -559,6 +722,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #htmlCtxtReadDoc for details.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5666)
 
   Source: [HTMLparser.c:5653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5653) · [HTMLparser.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L307)
@@ -578,6 +748,16 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE that the file descriptor will not be closed when the
+  context is freed or reset.
+
+  See #htmlCtxtReadFd for details.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:5778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5778)
 
@@ -599,6 +779,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlReadFile(input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #htmlCtxtReadFile for details.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5701)
 
   Source: [HTMLparser.c:5689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5689) · [HTMLparser.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L312)
@@ -619,6 +806,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #htmlCtxtReadIO for details.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5814)
 
   Source: [HTMLparser.c:5799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5799) · [HTMLparser.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L327)
@@ -638,6 +832,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #htmlCtxtReadMemory for details.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:5736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5736)
 
@@ -660,6 +861,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #htmlNewSAXParserCtxt and #htmlCtxtReadDoc.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5265)
 
   Source: [HTMLparser.c:5249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5249) · [HTMLparser.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L154)
@@ -680,6 +888,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #htmlNewSAXParserCtxt and #htmlCtxtReadFile.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:5366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5366)
 
@@ -721,6 +936,23 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This data is encoded in the input charset
+
+  Inserts the given data into the input stream ready for parsing but
+  does not cause any additional processing of the input. This is
+  useful to allow hubbub callbacks to add computed data to the input.
+
+  Insert a chunk of data into a hubbub parser input stream
+
+  Inserts the given data into the input stream ready for parsing but
+  does not cause any additional processing of the input. This is
+  useful to allow hubbub callbacks to add computed data to the input.
+
+  </details>
+
   **C implementation:** [parser.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-218)
 
   Source: [parser.c:206](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L206) · [parser.h:82](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L82)
@@ -740,6 +972,13 @@ Parse HTML as a complete input or through a chunked context. libxml2 builds a tr
   ```lm2
   document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Pass a chunk of data to a hubbub parser for parsing
+
+  </details>
 
   **C implementation:** [parser.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-235)
 
@@ -803,6 +1042,13 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   document\html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-1438)
 
   Source: [HTMLparser.c:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1424) · [HTMLparser.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L126)
@@ -858,6 +1104,13 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   document\html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Only supports HTML 4.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-2053)
 
   Source: [HTMLparser.c:2036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L2036) · [HTMLparser.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L181)
@@ -877,6 +1130,15 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   ```lm2
   document\html\libxml2\htmlEntityLookup(input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Only supports HTML 4.
+
+  TODO: the linear scan is really ugly, an hash table is really needed.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-1894)
 
@@ -910,6 +1172,15 @@ The function returns 0 and the handler receives one end-of-file token. The docum
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Only supports HTML 4.
+
+  TODO: the linear scan is really ugly, an hash table is really needed.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-1925)
 
   Source: [HTMLparser.c:1914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1914) · [HTMLparser.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L118)
@@ -930,6 +1201,13 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   document\html\libxml2\htmlHandleOmittedElem(input_val)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use HTML_PARSE_NOIMPLIED
+
+  </details>
+
   **C implementation:** [HTMLparser.c:5415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5415)
 
   Source: [HTMLparser.c:5405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5405) · [HTMLparser.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L190)
@@ -947,6 +1225,13 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   ```lm2
   document\html\libxml2\htmlInitAutoClose()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This is a no-op.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-1245)
 
@@ -968,6 +1253,13 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   document\html\libxml2\htmlIsAutoClosed(input_doc input_elem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-1464)
 
   Source: [HTMLparser.c:1452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1452) · [HTMLparser.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L122)
@@ -987,6 +1279,13 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   ```lm2
   document\html\libxml2\htmlIsScriptAttribute(input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Only supports HTML 4.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-1568)
 
@@ -1056,6 +1355,13 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   document\html\libxml2\htmlTagLookup(input_tag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Only supports HTML 4.
+
+  </details>
+
   **C implementation:** [HTMLparser.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-1265)
 
   Source: [HTMLparser.c:1256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1256) · [HTMLparser.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L112)
@@ -1078,6 +1384,13 @@ The function returns 0 and the handler receives one end-of-file token. The docum
   ```lm2
   document\html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [HTMLparser.c:1952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-1952)
 
@@ -1141,6 +1454,22 @@ Serialization writes a document or node to memory, a file or an output stream. F
   document\html\libxml2\htmlDocDump(input_f input_cur)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Uses the encoding of the document. If the document has no
+  encoding, ASCII with HTML 4.0 named character entities will
+  be used. This is inefficient compared to UTF-8 and might be
+  changed in a future version.
+
+  Enables "formatting" unconditionally which is typically
+  undesired.
+
+  Use of this function is DISCOURAGED in favor of
+  #htmlNodeDumpFileFormat.
+
+  </details>
+
   **C implementation:** [HTMLtree.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-1205)
 
   Source: [HTMLtree.c:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1186) · [HTMLtree.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L75)
@@ -1176,6 +1505,16 @@ Serialization writes a document or node to memory, a file or an output stream. F
   ```lm2
   document\html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Uses the encoding of the document. If the document has no
+  encoding, ASCII with HTML 4.0 named character entities will
+  be used. This is inefficient compared to UTF-8 and might be
+  changed in a future version.
+
+  </details>
 
   **C implementation:** [HTMLtree.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-602)
 
@@ -1295,6 +1634,17 @@ Serialization writes a document or node to memory, a file or an output stream. F
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Same as #htmlSaveFileFormat with `encoding` set to NULL and
+  `format` set to 1 which is typically undesired.
+
+  Use of this function is DISCOURAGED in favor of
+  #htmlSaveFileFormat.
+
+  </details>
+
   **C implementation:** [HTMLtree.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-1243)
 
   Source: [HTMLtree.c:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1229) · [HTMLtree.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L59)
@@ -1315,6 +1665,15 @@ Serialization writes a document or node to memory, a file or an output stream. F
   document\html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Same as #htmlSaveFileFormat with `format` set to 1 which is
+  typically undesired. Also see the warnings there. Use of this
+  function is DISCOURAGED in favor of #htmlSaveFileFormat.
+
+  </details>
+
   **C implementation:** [HTMLtree.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-1308)
 
   Source: [HTMLtree.c:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1295) · [HTMLtree.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L62)
@@ -1334,6 +1693,20 @@ Serialization writes a document or node to memory, a file or an output stream. F
   ```lm2
   document\html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `filename` is `"-"`, stdout is used. This is potentially
+  insecure and might be changed in a future version.
+
+  If encoding is NULL, ASCII with HTML 4.0 named character entities
+  will be used. This is inefficient compared to UTF-8 and might be
+  changed in a future version.
+
+  Sets or updates meta tags containing the character encoding.
+
+  </details>
 
   **C implementation:** [HTMLtree.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-1266)
 
@@ -1360,6 +1733,14 @@ A document holds HTML structure and encoding information. Helpers identify tag a
   ```lm2
   document\html\libxml2\htmlDefaultSAXHandlerInit()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is a no-op. Call #xmlInitParser to
+  initialize the library.
+
+  </details>
 
   **C implementation:** [SAX2.c:2838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2838)
 
@@ -1393,6 +1774,15 @@ A document holds HTML structure and encoding information. Helpers identify tag a
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned string points into attribute content and can contain
+  trailing garbage. It should be copied before modifying or freeing
+  nodes.
+
+  </details>
+
   **C implementation:** [HTMLtree.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-264)
 
   Source: [HTMLtree.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L253) · [HTMLtree.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L44)
@@ -1412,6 +1802,13 @@ A document holds HTML structure and encoding information. Helpers identify tag a
   ```lm2
   document\html\libxml2\htmlIsBooleanAttr(input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [HTMLtree.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-361)
 
@@ -1474,6 +1871,13 @@ A document holds HTML structure and encoding information. Helpers identify tag a
   document\html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: This will not change the document content encoding.
+
+  </details>
+
   **C implementation:** [HTMLtree.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-299)
 
   Source: [HTMLtree.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L288) · [HTMLtree.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L46)
@@ -1493,6 +1897,13 @@ A document holds HTML structure and encoding information. Helpers identify tag a
   ```lm2
   document\html\libhubbub\hubbub_error_to_string(input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convert a hubbub error code to a string
+
+  </details>
 
   **C implementation:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 

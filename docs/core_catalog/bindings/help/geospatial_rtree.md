@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_e17f29fd21dfb122"></a>
 ## `rtree_clone`
 
+rtree_clone makes an instant copy of the btree.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,10 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 struct rtree * rtree_clone ( struct rtree * tr )
 ```
 
-rtree_clone makes an instant copy of the btree.
-
-This operation uses shadowing / copy-on-write.
-
 **Native result:** `struct rtree *`.
 
 **Call shape [`rtree_clone`](../geo.lm2#L4335):**
@@ -57,6 +55,13 @@ This operation uses shadowing / copy-on-write.
 ```lm2
 geo\rtree\rtree_clone(input_tr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This operation uses shadowing / copy-on-write.
+
+</details>
 
 **C implementation:** [rtree.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-792)
 
@@ -67,6 +72,8 @@ Source: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 <a id="method-capi_d9aef1298360f406"></a>
 ## `rtree_count`
+
+rtree_count returns the number of items in the rtree.
 
 ### Arguments
 
@@ -79,8 +86,6 @@ Source: [rtree.h:25](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 ```c
 size_t rtree_count ( const struct rtree * tr )
 ```
-
-rtree_count returns the number of items in the rtree.
 
 **Native result:** `size_t`.
 
@@ -100,6 +105,8 @@ Source: [rtree.h:77](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 <a id="method-capi_7a3095ca44af00de"></a>
 ## `rtree_delete`
 
+rtree_delete deletes an item from the rtree.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -114,14 +121,6 @@ Source: [rtree.h:77](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 ```c
 bool rtree_delete ( struct rtree * tr , const double * min , const double * max , const void * data )
 ```
-
-rtree_delete deletes an item from the rtree.
-
-This searches the tree for an item that is contained within the provided
-rectangle, and perform a binary comparison of its data to the provided
-data. The first item that is found is deleted.
-
-Returns false if the system is out of memory.
 
 **Native result:** `bool`.
 
@@ -145,6 +144,17 @@ if: flag
 
 After this call the count is 1 for true and 0 for false.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This searches the tree for an item that is contained within the provided
+rectangle, and perform a binary comparison of its data to the provided
+data. The first item that is found is deleted.
+
+Returns false if the system is out of memory.
+
+</details>
+
 **C implementation:** [rtree.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-778)
 
 Source: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L80) · [rtree.h:87](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
@@ -154,6 +164,8 @@ Source: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 <a id="method-capi_884a07bfa7f092bb"></a>
 ## `rtree_delete_with_comparator`
+
+rtree_delete_with_comparator deletes an item from the rtree. This searches the tree for an item that is contained within the provided rectangle, and perform a comparison of its data to the provided data using a compare function. The first item that is found is deleted.
 
 ### Arguments
 
@@ -172,10 +184,6 @@ Source: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , const double * max , const void * data , int ( * compare ) ( const void * a , const void * b , void * udata ) , void * udata )
 ```
 
-rtree_delete_with_comparator deletes an item from the rtree. This searches the tree for an item that is contained within the provided rectangle, and perform a comparison of its data to the provided data using a compare function. The first item that is found is deleted.
-
-Returns false if the system is out of memory.
-
 **Native result:** `bool`.
 
 **Call shape [`rtree_delete_with_comparator`](../geo.lm2#L4236):**
@@ -183,6 +191,13 @@ Returns false if the system is out of memory.
 ```lm2
 geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns false if the system is out of memory.
+
+</details>
 
 **C implementation:** [rtree.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-784)
 
@@ -194,6 +209,8 @@ Source: [rtree.h:89](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 <a id="method-capi_249f3d97d609fe05"></a>
 ## `rtree_free`
 
+rtree_free frees an rtree
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -203,8 +220,6 @@ Source: [rtree.h:89](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 ```c
 void rtree_free ( struct rtree * tr )
 ```
-
-rtree_free frees an rtree
 
 **Native result:** `void`.
 
@@ -224,6 +239,8 @@ Source: [rtree.h:22](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 <a id="method-capi_4d096ee227d83779"></a>
 ## `rtree_insert`
 
+rtree_insert inserts an item into the rtree.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -239,7 +256,16 @@ Source: [rtree.h:22](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 bool rtree_insert ( struct rtree * tr , const double * min , const double * max , const void * data )
 ```
 
-rtree_insert inserts an item into the rtree.
+**Native result:** `bool`.
+
+**Call shape [`rtree_insert`](../geo.lm2#L4262):**
+
+```lm2
+geo\rtree\rtree_insert(input_tr input_min input_max input_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This operation performs a copy of the data that is pointed to in the second
 and third arguments. The R-tree expects a rectangle, which is two arrays of
@@ -251,13 +277,7 @@ When inserting points, the max coordinates is optional (set to NULL).
 
 Returns false if the system is out of memory.
 
-**Native result:** `bool`.
-
-**Call shape [`rtree_insert`](../geo.lm2#L4262):**
-
-```lm2
-geo\rtree\rtree_insert(input_tr input_min input_max input_data)
-```
+</details>
 
 **C implementation:** [rtree.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-482)
 
@@ -269,6 +289,8 @@ Source: [rtree.h:48](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 <a id="method-capi_ccc9036738a89c4a"></a>
 ## `rtree_new`
 
+rtree_new returns a new rtree
+
 ### Arguments
 
 No arguments.
@@ -279,10 +301,6 @@ No arguments.
 struct rtree * rtree_new ( void )
 ```
 
-rtree_new returns a new rtree
-
-Returns NULL if the system is out of memory.
-
 **Native result:** `struct rtree *`.
 
 **Call shape [`rtree_new`](../geo.lm2#L4313):**
@@ -290,6 +308,13 @@ Returns NULL if the system is out of memory.
 ```lm2
 geo\rtree\rtree_new()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns NULL if the system is out of memory.
+
+</details>
 
 **C implementation:** [rtree.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-470)
 
@@ -300,6 +325,8 @@ Source: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 <a id="method-capi_5fe0027fb179e342"></a>
 ## `rtree_new_with_allocator`
+
+rtree_new returns a new rtree using a custom allocator
 
 ### Arguments
 
@@ -314,10 +341,6 @@ Source: [rtree.h:11](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void ( * free ) ( void * ) )
 ```
 
-rtree_new returns a new rtree using a custom allocator
-
-Returns NULL if the system is out of memory.
-
 **Native result:** `struct rtree *`.
 
 **Call shape [`rtree_new_with_allocator`](../geo.lm2#L4181):**
@@ -325,6 +348,13 @@ Returns NULL if the system is out of memory.
 ```lm2
 geo\rtree\rtree_new_with_allocator(input_malloc input_free)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns NULL if the system is out of memory.
+
+</details>
 
 **C implementation:** [rtree.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-457)
 
@@ -336,6 +366,8 @@ Source: [rtree.h:17](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 <a id="method-capi_2a90151301899328"></a>
 ## `rtree_opt_relaxed_atomics`
 
+deprecated
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -345,8 +377,6 @@ Source: [rtree.h:17](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 ```c
 void rtree_opt_relaxed_atomics ( struct rtree * tr )
 ```
-
-deprecated
 
 **Native result:** `void`.
 
@@ -366,6 +396,8 @@ Source: [rtree.c:808](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 <a id="method-capi_2c0a805aa5987e82"></a>
 ## `rtree_rect`
 
+rtree_rect returns the MBR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -377,8 +409,6 @@ Source: [rtree.c:808](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 ```c
 void rtree_rect ( struct rtree * tr , double * min , double * max )
 ```
-
-rtree_rect returns the MBR.
 
 **Native result:** `void`.
 
@@ -398,6 +428,8 @@ Source: [rtree.h:101](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 <a id="method-capi_06279c98eef81c4c"></a>
 ## `rtree_scan`
 
+rtree_scan iterates over every item in the rtree.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -410,10 +442,6 @@ Source: [rtree.h:101](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4
 void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
 ```
 
-rtree_scan iterates over every item in the rtree.
-
-Returning false from the iter will stop the scan.
-
 **Native result:** `void`.
 
 **Call shape [`rtree_scan`](../geo.lm2#L4213):**
@@ -421,6 +449,13 @@ Returning false from the iter will stop the scan.
 ```lm2
 geo\rtree\rtree_scan(input_tr input_iter input_udata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returning false from the iter will stop the scan.
+
+</details>
 
 **C implementation:** [rtree.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-617)
 
@@ -431,6 +466,8 @@ Source: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 <a id="method-capi_56aedb6d5e9b2e25"></a>
 ## `rtree_search`
+
+rtree_search searches the rtree and iterates over each item that intersect the provided rectangle.
 
 ### Arguments
 
@@ -446,10 +483,6 @@ Source: [rtree.h:70](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 void rtree_search ( const struct rtree * tr , const double * min , const double * max , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
 ```
 
-rtree_search searches the rtree and iterates over each item that intersect the provided rectangle.
-
-Returning false from the iter will stop the search.
-
 **Native result:** `void`.
 
 **Call shape [`rtree_search`](../geo.lm2#L4199):**
@@ -457,6 +490,13 @@ Returning false from the iter will stop the search.
 ```lm2
 geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returning false from the iter will stop the search.
+
+</details>
 
 **C implementation:** [rtree.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-578)
 
@@ -467,6 +507,8 @@ Source: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 <a id="method-capi_28d05c0f42570c11"></a>
 ## `rtree_set_item_callbacks`
+
+rtree_set_item_callbacks sets the item clone and free callbacks that will be called internally by the rtree when items are inserted and removed.
 
 ### Arguments
 
@@ -480,14 +522,6 @@ Source: [rtree.h:62](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const void * item , void * * into , void * udata ) , void ( * free ) ( const void * item , void * udata ) )
 ```
 
-rtree_set_item_callbacks sets the item clone and free callbacks that will be called internally by the rtree when items are inserted and removed.
-
-These callbacks are optional but may be needed by programs that require
-copy-on-write support by using the rtree_clone function.
-
-The clone function should return true if the clone succeeded or false if the
-system is out of memory.
-
 **Native result:** `void`.
 
 **Call shape [`rtree_set_item_callbacks`](../geo.lm2#L4303):**
@@ -495,6 +529,17 @@ system is out of memory.
 ```lm2
 geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+These callbacks are optional but may be needed by programs that require
+copy-on-write support by using the rtree_clone function.
+
+The clone function should return true if the clone succeeded or false if the
+system is out of memory.
+
+</details>
 
 **C implementation:** [rtree.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-474)
 
@@ -505,6 +550,8 @@ Source: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 
 <a id="method-capi_12f5649112263d49"></a>
 ## `rtree_set_udata`
+
+rtree_set_udata sets the user-defined data.
 
 ### Arguments
 
@@ -517,11 +564,6 @@ Source: [rtree.h:30](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f40
 void rtree_set_udata ( struct rtree * tr , void * udata )
 ```
 
-rtree_set_udata sets the user-defined data.
-
-This should be called once after rtree_new() and is only used for
-the item callbacks as defined in rtree_set_item_callbacks().
-
 **Native result:** `void`.
 
 **Call shape [`rtree_set_udata`](../geo.lm2#L4274):**
@@ -529,6 +571,14 @@ the item callbacks as defined in rtree_set_item_callbacks().
 ```lm2
 geo\rtree\rtree_set_udata(input_tr input_udata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This should be called once after rtree_new() and is only used for
+the item callbacks as defined in rtree_set_item_callbacks().
+
+</details>
 
 **C implementation:** [rtree.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=en#line-131)
 

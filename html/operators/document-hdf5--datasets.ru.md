@@ -47,6 +47,26 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5DSattach_scale(input_did input_dsid input_idx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Записи создаются в #DIMENSION_LIST и
+  Атрибуты #REFERENCE_LIST, как определено в разделе `subsec_dim_scales_spec_store` документа `H5DS_UG`.
+
+  Ошибка, если:
+  - Плохие argument
+  - Если `dsid` не является масштабной шкалой
+  - Если `did` является масштабной шкалой (масштабная шкала не может иметь масштабов).
+
+  -------------------------------------------------------------------------
+  function: H5DSattach_scale
+
+  Цель: Определить масштаб измерения DSID, который будет связан с размером IDX dataset DID. Записи создаются в атрибутах DIMENSION_LIST и REFERENCE_LIST.
+
+  Примечание. Масштаб размеров `dsid` можно прикрепить к одному и тому же размеру более одного раза, что не имеет никакого эффекта.
+
+  </details>
+
   **Реализация C:** [H5DS.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-133)
 
   Источник: [H5DS.c:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L115) · [H5DSpublic.h:811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L811)
@@ -77,6 +97,24 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5DSdetach_scale(input_did input_dsid input_idx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ошибка, если:
+  - Плохие argument
+  - dataset `did` или `dsid` не существует.
+  - `dsid` не является масштабной шкалой.
+  - `dsid` не привязан к `did`
+
+  -------------------------------------------------------------------------
+  function: H5DSdetach_scale
+
+  Цель: если возможно, удаляет связь масштаба измерения DSID с измерением IDX dataset DID. При этом будут удалены записи в атрибутах DIMENSION_LIST и REFERENCE_LIST.
+
+  Примечание. Масштаб может быть связан с несколькими измерениями одного и того же dataset. Если да, то операция отсоединения удаляет только одну из ассоциаций, для `did.`.
+
+  </details>
+
   **Реализация C:** [H5DS.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-747)
 
   Источник: [H5DS.c:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L726) · [H5DSpublic.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L842)
@@ -101,6 +139,22 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5DSget_label(input_did input_idx input_label input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `did` не имеет метки, return value метки — NULL.
+
+  Ошибка, если:
+  - Плохие argument
+
+  -------------------------------------------------------------------------
+  function: H5DSget_label
+
+  Цель: прочитать метку LABEL для измерения IDX dataset DID. В 'label' хранятся символы до 'size', за которыми следует признак конца string '\0'.  Если метка длиннее 'size'-1,
+  , признак завершения string сохраняется в последней позиции buffer для правильного завершения string.
+
+  </details>
 
   **Реализация C:** [H5DS.c:1992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-1992)
 
@@ -143,6 +197,16 @@ Dataset связывает значения с типом элемента и da
 
   При вызове `run` получим значение типа `H5HL_DLL_int`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5DSget_num_scales
+
+  Цель: получить количество масштабов, связанных с измерением IDX dataset DID.
+
+  </details>
+
   **Реализация C:** [H5DS.c:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-2375)
 
   Источник: [H5DS.c:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L2363) · [H5DSpublic.h:908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L908)
@@ -167,6 +231,21 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5DSget_scale_name(input_did input_name input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В `name` возвращается до `size` символов имени шкалы; дополнительные символы, если таковые имеются, не возвращаются пользовательскому приложению.
+
+  Если длина имени, определяющая необходимое значение размера, неизвестна, можно выполнить предварительный вызов H5DSget_scale_name(), установив для `name` значение NULL. return value этого вызова будет размер имени шкалы; это значение плюс один (1) затем можно присвоить `size` для второго вызова H5DSget_scale_name(), который получит фактическое имя.  (Значение, передаваемое с parameter `size`, должно быть на единицу больше, чем размер фактического имени в byte, чтобы можно было разместить нулевой признак-терминатор; если `size` установлен на точный размер имени, последний переданный обратно byte будет содержать нулевой знак-терминатор, и последний символ будет отсутствовать в имени, переданном обратно вызывающему приложению.)
+
+  -------------------------------------------------------------------------
+  function: H5DSget_scale_name
+
+  Цель: Считать имя масштаба dataset DID в buffer NAME. В 'name' хранятся символы до 'size', за которыми следует признак конца string '\0'.  Если имя длиннее 'size'-1,
+  , признак завершения string сохраняется в последней позиции buffer для правильного завершения string.
+
+  </details>
 
   **Реализация C:** [H5DS.c:2136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-2136)
 
@@ -194,6 +273,22 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5DSis_attached(input_did input_dsid input_idx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Завершается ошибкой, если:
+  - Переданы неверные argument.
+  - `dsid` не является dimension scale.
+  - `dsid` не является dimension scale.
+  - `did` является dimension scale: к самой шкале нельзя присоединять другие шкалы.
+
+  -------------------------------------------------------------------------
+  function: H5DSis_attached
+
+  Назначение: определить, присоединена ли сейчас dimension scale DSID к измерению IDX dataset DID. Для этого проверяются pointer на DID в атрибуте REFERENCE_LIST и pointer на DSID (шкалу) в атрибуте DIMENSION_LIST.
+
+  </details>
+
   **Реализация C:** [H5DS.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-1242)
 
   Источник: [H5DS.c:1223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L1223) · [H5DSpublic.h:1089](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L1089)
@@ -218,6 +313,16 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5DSis_scale(input_did)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5DSis_scale
+
+  Цель: проверить, является ли dataset DID масштабной шкалой.
+
+  </details>
+
   **Реализация C:** [H5DS.c:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-2248)
 
   Источник: [H5DS.c:2238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L2238) · [H5DSpublic.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L1016)
@@ -228,7 +333,7 @@ Dataset связывает значения с типом элемента и da
 
 - [`document\hdf5\H5DSiterate_scales`](../../docs/core_catalog/bindings/document.lm2#L56440)
 
-  ---------------------------------------------------------- H5DSiterate_scales() выполняет итерацию по масштабам, прикрепленным к измерению `dim` dataset `did.`. Для каждого масштаба в списке `visitor_data` и некоторая дополнительная информация, указанная ниже, передаются в function `visitor`. Итерация начинается с object `idx` в группе, а следующий элемент, который будет обработан operator, возвращается в `idx.`. Если `idx` равен NULL, то iterator начинается с первого member группы; поскольку в этом случае точка остановки не возвращается, iterator не может быть перезапущен, если один из вызовов его operator возвращает ненулевое значение.
+  ---------------------------------------------------------- H5DSiterate_scales() выполняет итерацию по масштабам, прикрепленным к измерению `dim` dataset `did.`.
 
   **Результат:** Возвращает return value последнего operator, если оно ненулевое, или ноль, если были обработаны все шкалы.
 
@@ -237,6 +342,52 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5DSiterate_scales(input_did input_dim input_idx input_visitor input_visitor_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ---------------------------------------------------------- H5DSiterate_scales() выполняет итерацию по масштабам, прикрепленным к измерению `dim` dataset `did.`. Для каждого масштаба в списке `visitor_data` и некоторая дополнительная информация, указанная ниже, передаются в function `visitor`. Итерация начинается с object `idx` в группе, а следующий элемент, который будет обработан operator, возвращается в `idx.`. Если `idx` равен NULL, то iterator начинается с первого member группы; поскольку в этом случае точка остановки не возвращается, iterator не может быть перезапущен, если один из вызовов его operator возвращает ненулевое значение.
+
+  Прототип `H5DS_iterate_t`:
+  это H5DS_iterate_t_snip
+
+  Операция получает идентификатор dataset масштаба измерений `scale` и pointer на данные operator, передаваемые в H5DSiterate_scales(), `visitor_data.`
+
+  . return value operator:
+
+  - Ноль заставляет iterator продолжать работу, возвращая ноль, когда все member группы обработаны.
+  - Положительное значение заставляет iterator немедленно возвращать это положительное значение, указывая на успех короткого замыкания.
+  iterator можно перезапустить на следующем member группы.
+  - Отрицательное значение заставляет iterator немедленно возвращать это значение, указывая на ошибку. iterator можно перезапустить на следующем member группы.
+
+  H5DSiterate_scales() предполагает, что масштабы измерения, определенного `dim`, остаются неизменными в ходе итерации. Если членство изменяется во время итерации, поведение function не определено.
+
+  -------------------------------------------------------------------------
+  function: H5DSiterate_scales
+
+  Цель: H5DSiterate_scales перебирает масштабы, прикрепленные к измерению DIM dataset DID. Для каждого масштаба в списке function посетителя передается visitor_data и некоторая дополнительная информация, указанная ниже.
+  Итерация начинается с object IDX в группе, а следующий элемент, который будет обработан operator, возвращается в IDX. Если IDX равен NULL, то iterator начинается с нуля.
+
+  parameter:
+
+  hid_t DID;               IN: dataset
+  unsigned int DIM;        IN: измерение dataset
+  int *DS_IDX;             IN/OUT: на входе — index dimension scale для начала итерации,
+  на выходе — следующий index для обхода. При NULL начать с первой позиции.
+  H5DS_iterate_t VISITOR;  IN: visitor function
+  void *VISITOR_DATA;      IN: произвольные данные для передачи в visitor function.
+
+  Выполните итерацию по всем масштабам DIM, вызывая callback приложения с элементом, ключом и любыми данными operator.
+
+  callback operator получает pointer на элемент,
+  и pointer на данные operator, передаваемые в H5SL_iterate ('op_data').  . return value operator:
+  A. Ноль заставляет iterator продолжать работу, возвращая ноль, когда все узлы этого type обработаны.
+  B. Положительное значение заставляет iterator немедленно возвращать это положительное значение, указывая на успех короткого замыкания.
+  C. Отрицательное значение заставляет iterator немедленно возвращать это значение, указывая на ошибку.
+
+  -------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [H5DS.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-1608)
 
@@ -262,6 +413,19 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5DSset_label(input_did input_idx input_label)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ошибка, если:
+  - Плохие argument
+
+  -------------------------------------------------------------------------
+  function: H5DSset_label
+
+  Цель: установить метку для измерения IDX dataset DID на значение LABEL.
+
+  </details>
+
   **Реализация C:** [H5DS.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-1793)
 
   Источник: [H5DS.c:1783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L1783) · [H5DSpublic.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L929)
@@ -285,6 +449,30 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5DSset_scale(input_dsid input_dimname)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если указан `dimname`, то создается атрибут NAME со значением `dimname.`.
+
+  Ошибка, если:
+  - Плохие argument
+  - Если `dsid` уже является шкалой
+  - Если `dsid` — это dataset, который уже имеет масштабы размеров.
+
+  Если dataset был создан с помощью интерфейса «Таблица», «Изображение» или «Палитра» [9], не рекомендуется конвертировать его в масштаб измерений.
+  (Эти dataset будут иметь таблицу, изображение или палитру CLASS.)
+
+  что такое [9] после интерфейса палитры?
+
+  -------------------------------------------------------------------------
+  function: H5DSset_scale
+
+  Цель: dataset DSID преобразуется в dataset dimension scale.
+  Создает атрибут CLASS, которому присвоено значение "DIMENSION_SCALE" и пустой атрибут REFERENCE_LIST.
+  Если указан DIMNAME, создается атрибут NAME со значением DIMNAME.
+
+  </details>
 
   **Реализация C:** [H5DS.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-72)
 
@@ -310,6 +498,17 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5DSwith_new_ref(input_obj_id input_with_new_ref)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5DSwith_new_ref
+
+  Цель: определяет, используются ли новые привязки с масштабами размеров.
+  function H5DSwith_new_ref принимает любой идентификатор object и проверяет, используются ли новые ссылки для масштабов размеров. В настоящее время новые ссылки используются, когда терминальный разъем object VOL не является собственным (обратите внимание, что сквозной разъем, установленный поверх собственного разъема, все еще имеет собственный терминальный разъем и поэтому не учитывается), или когда H5_DIMENSION_SCALES_WITH_NEW_REF настроен с помощью параметра конфигурации.
+
+  </details>
+
   **Реализация C:** [H5DS.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DS.c&lang=ru#line-38)
 
   Источник: [H5DS.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DS.c#L21) · [H5DSpublic.h:789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DSpublic.h#L789)
@@ -329,6 +528,21 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dscatter(input_op input_op_data input_type_id input_dst_space_id input_dst_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  dst_space_id — это dataspace, которое определяет размер \p dst_buf и выбор внутри него для распределения данных.
+
+  type_id — это datatype, которые должны быть распределены как по исходному, так и по целевому buffer.
+
+  Размер dst_buf должен быть как минимум равен числу элементов в экстенте `dst_space_id`, умноженному на размер в byte type_id.
+
+  Чтобы получить данные, подлежащие распределению, H5Dscatter() неоднократно вызывает `op`, который должен возвращать допустимый исходный buffer, пока не будет получено достаточно данных для заполнения выборки.
+
+  с: 1.10.2
+
+  </details>
 
   **Реализация C:** [H5D.c:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1547)
 
@@ -354,6 +568,42 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dset_extent(input_dset_id input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  size — это размерный array 1 с n элементами, где `n` — это ранг текущего dataspace dataset.
+
+  Эту function можно применить к следующим dataset:
+  - Фрагментированный dataset с неограниченными размерами.
+  - Фрагментированный dataset с фиксированными размерами, если новые размеры измерений меньше максимальных размеров, установленных с помощью maxdims (см. H5Screate_simple()).
+  - Внешний dataset с неограниченными размерами.
+  - Внешний dataset с фиксированными размерами, если новые размеры размеров меньше максимальных размеров, установленных с помощью `maxdims`.
+
+  Обратите внимание, что внешние dataset всегда смежны и могут расширяться только по первому измерению.
+
+  Пространство на диске немедленно выделяется для нового экстента dataset, если для времени выделения пространства dataset установлено значение #H5D_ALLOC_TIME_EARLY.
+
+  Значения заполнения будут записаны в dataset в любой из следующих ситуаций, но не иначе:
+
+  - Если для времени заполнения dataset установлено значение #H5D_FILL_TIME_IFSET и определено значение заполнения (см. H5Pset_fill_time() и H5Pset_fill_value()).
+  - Если время заполнения dataset установлено на #H5D_FILL_TIME_ALLOC (см. H5Pset_alloc_time())
+
+  -------------------------------------------------------------------------
+  function: H5Dset_extent
+
+  Цель: Изменяет размеры dataset.
+  Можно изменить на меньший размер.
+
+  Примечание. Если размеры, указанные в array `size`, меньше текущих размеров измерений dataset, H5Dset_extent() уменьшит размеры измерений dataset до указанных значений. Пользовательское приложение несет ответственность за то, чтобы ценные данные не были потеряны, поскольку H5Dset_extent() не проверяет.
+
+  Примечание. За исключением внешних dataset, H5Dset_extent() предназначен только для фрагментированных dataset, а не для смежных dataset.
+
+  Примечание. Вызов H5Dset_extent() влияет на dataspace dataset.  Если handle dataspace был открыт для dataset до вызова H5Dset_extent(), то этот handle dataspace больше не будет отражать правильный размер dataspace dataset. H5Dget_space() должен быть вызван (после закрытия предыдущего handle), чтобы получить текущий экстент dataspace.
+
+  с: 1.8.0
+
+  </details>
+
   **Реализация C:** [H5D.c:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1991)
 
   Источник: [H5D.c:1980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1980) · [H5Dpublic.h:1496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1496)
@@ -375,6 +625,13 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dset_extent_async(input_app_file input_app_func input_app_line input_dset_id input_size input_es_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Асинхронная версия H5Dset_extent.
+
+  </details>
 
   **Реализация C:** [H5D.c:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2015)
 
@@ -412,6 +669,27 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5DOappend(input_dset_id input_dxpl_id input_axis input_extension input_memtype input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта процедура объединяет вызовы H5Dset_extent(),
+  H5Sselect_hyperslab(),  и H5Dwrite() в одну процедуру, которая упрощает разработку приложений для обычного случая добавления элементов в существующий dataset.
+
+  Для многомерного dataset добавление к одному измерению приведет к созданию смежной гиперплиты поверх других измерений.
+  Например, если dataset 3-D имеет размеры измерений (3, 5, 8),
+  , расширение 0-го измерения (в настоящее время размера 3) с помощью 3 добавит элементы 3*5*8 = 120  (на которые должен указывать parameter buffer) к dataset, создавая окончательные размеры измерений. (6, 5, 8).
+
+  Если dataset имеет более одного неограниченного измерения, к любому из этих измерений можно добавить, но только по одному измерению за один вызов H5DOappend().
+
+  -------------------------------------------------------------------------
+  function: H5DOappend()
+
+  Цель: добавить элементы в dataset.
+
+  с: 1.10.0
+
+  </details>
+
   **Реализация C:** [H5DO.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DO.c&lang=ru#line-86)
 
   Источник: [H5DO.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DO.c#L71) · [H5DOpublic.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DOpublic.h#L283)
@@ -435,6 +713,37 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5DOread_chunk(input_dset_id input_dxpl_id input_offset input_filters input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  dxpl_id — идентификатор списка свойств передачи данных.
+
+  mask `filters` указывает, какие фильтры используются с чанками при записи. Нулевое значение указывает, что к чану применяются все включенные фильтры. Фильтр пропускается, если включен bit, соответствующий положению фильтра в конвейере (<tt>0 < позиция < 32</tt>) ).
+
+  offset — это array, определяющий логическую позицию первого элемента фрагмента в dataspace dataset. Длина array offset должна равняться числу измерений или рангу dataspace. Значения в `offset` не должны превышать пределы размеров и должны указывать точку, которая попадает на границу фрагмента dataset.
+
+  buf — это buffer memory, содержащий фрагмент, прочитанный из dataset в файле.
+
+  Пример Следующий код иллюстрирует использование H5DOread_chunk() для чтения фрагмента dataset:
+  H5DO_examples.c H5DOread
+
+  1.10.3  function устарела в пользу H5Dread_chunk.
+
+  -------------------------------------------------------------------------
+  function: H5DOread_chunk
+
+  Цель: Считывает весь фрагмент файла напрямую.
+
+  Вызов H5DOread_chunk() был перенесен в H5Dread_chunk. Эта простая оболочка остается, чтобы люди могли ссылаться на библиотеку высокого уровня, не меняя свой код.
+
+  устарела: эта function была признана устаревшей в пользу function H5Dread_chunk() начиная с HDF5-1.10.3.
+  . В HDF5 1.10.3,  функциональность H5DOread_chunk() была перенесена в H5Dread_chunk().
+  устарело: для совместимости этот вызов API оставлен как заглушка, которая просто вызывает H5Dread_chunk().  Новый код должен использовать H5Dread_chunk().
+
+  с: 1.10.2, 1.8.19
+
+  </details>
 
   **Реализация C:** [H5DO.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DO.c&lang=ru#line-60)
 
@@ -460,6 +769,46 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5DOwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  dxpl_id — идентификатор списка свойств передачи данных.
+
+  фильтры — это mask, предоставляющая запись о том, какие фильтры используются с фрагментом. Значение mask по умолчанию равно нулю (`0`), что указывает на то, что применяются все включенные фильтры. Фильтр пропускается, если включен bit, соответствующий положению фильтра в конвейере (<tt>0 ≤ позиция < 32</tt>) ). Эта mask сохраняется вместе с чанком в файле.
+
+  offset — это array, определяющий логическую позицию первого элемента фрагмента в dataspace dataset. Длина array offset должна равняться количеству измерений или рангу dataspace. Значения в `offset` не должны превышать пределы размеров и должны указывать точку, которая попадает на границу фрагмента dataset.
+
+  data_size — это размер фрагмента в byte, представляющий количество byte, которые необходимо прочитать из buffer. `buf.` Если фрагмент данных был предварительно сжат, `data_size` должен соответствовать размеру сжатых данных.
+
+  buf — это buffer memory, содержащий данные, которые будут записаны в фрагмент файла.
+  Он должен кодировать весь фрагмент, включая любые элементы частичного краевого фрагмента, находящиеся за пределами dataspace; подробности см. в H5Dwrite_chunk().
+
+  Пример Следующий код иллюстрирует использование H5DOwrite_chunk для записи всего dataset, фрагмент за фрагментом:
+  H5DO_examples.c H5DOwrite
+
+  1.10.3  function устарела в пользу H5Dwrite_chunk.
+
+  -------------------------------------------------------------------------
+  function: H5DOwrite_chunk
+
+  Цель: Записывает весь фрагмент непосредственно в файл.
+
+  Вызов H5DOwrite_chunk() был перенесен в H5Dwrite_chunk. Эта простая оболочка остается, чтобы люди могли ссылаться на библиотеку высокого уровня, не меняя свой код.
+
+  устарела: эта function была признана устаревшей в пользу function H5Dwrite_chunk() из HDF5-1.10.3.
+  . Функциональность H5DOwrite_chunk() была перенесена в H5Dwrite_chunk().
+  устарело: для совместимости этот вызов API оставлен как заглушка, которая просто вызывает H5Dwrite_chunk(). Новый код должен использовать H5Dwrite_chunk().
+
+  внимание: соблюдайте осторожность при использовании H5DOread_chunk() и H5DOwrite_chunk(), поскольку они читают и записывают фрагменты данных непосредственно в файл.
+  H5DOwrite_chunk() обходит выбор гиперслоя, преобразование данных из одного datatype в другой и конвейер фильтрации для записи фрагмента.
+  Прежде чем использовать эту function, разработчики должны иметь опыт работы с этими процессами. Дополнительную информацию см. в `H5DO_UG`.
+
+  примечание: H5DOread_chunk() и H5DOwrite_chunk() не поддерживаются в параллельном режиме и не поддерживают type переменной длины.
+
+  с: 1.8.11
+
+  </details>
+
   **Реализация C:** [H5DO.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5DO.c&lang=ru#line-35)
 
   Источник: [H5DO.c:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DO.c#L21) · [H5DOpublic.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5DOpublic.h#L336)
@@ -483,6 +832,32 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dchunk_iter(input_dset_id input_dxpl_id input_cb input_op_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пример. Для каждого фрагмента выведите выделенный размер фрагмента (0 для нераспределенных фрагментов).
+  H5D_examples.c H5Dchunk_iter_cb Перебрать все фрагментированные dataset и фрагменты в файле.
+  H5D_examples.c H5Ovisit_cb
+
+  \callback_note
+
+  -------------------------------------------------------------------------
+  function: H5Dchunk_iter
+
+  Цель: перебирает все фрагменты dataset с заданным callback и пользовательскими данными.
+
+  parameter:
+  hid_t dset_id;          IN: Чанкированный dataset ID
+  hid_t dxpl_id;          IN: Список свойств передачи dataset ID
+  H5D_chunk_iter_op_t cb IN: callback пользователя, вызываемая для каждого фрагмента.
+  void *op_data           IN/OUT: Необязательные пользовательские данные, передаваемые в callback пользователя.
+
+  Примечание. До версии HDF5 1.14.4,  адрес, передаваемый callback, не учитывал блокировку пользователя.
+
+  с: 1.14.0
+
+  </details>
 
   **Реализация C:** [H5D.c:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2437)
 
@@ -520,6 +895,23 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dget_chunk_info(input_dset_id input_fspace_id input_chk_idx input_offset input_filter_mask input_addr input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  chk_idx — это index фрагмента в выборке. Значение index может иметь значение 0 вплоть до количества фрагментов, хранящихся в файле, который имеет непустое пересечение с выбранным dataspace файла.
+
+  fspace_id определяет выбор dataspace файла.  Предполагается, что #H5S_ALL будет указывать текущий выбор.
+
+  Примечание. До версии HDF5 1.14.4,  сообщаемый адрес не учитывал блокировку пользователя.
+
+  примечание: начиная с 1.10.5,  пересечение dataspace еще не поддерживается. Следовательно, index включает все записанные фрагменты.
+
+  примечание: имейте в виду, что эта function в настоящее время не поддерживает нетривиальные выборки; таким образом, `fspace_id` не имеет никакого эффекта. Кроме того, реализация неправильно обрабатывает макрос #H5S_ALL.  В качестве обходного пути приложение может получить dataspace для dataset с помощью H5Dget_space() и передать его в `fspace_id.`. Это будет исправлено в будущем выпуске.
+
+  с: 1.10.5
+
+  </details>
+
   **Реализация C:** [H5D.c:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2317)
 
   Источник: [H5Dpublic.h:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L759) · [H5Dpublic.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L808)
@@ -540,6 +932,19 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dget_chunk_info_by_coord(input_dset_id input_offset input_filter_mask input_addr input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если запрошенный фрагмент не существует в файле, для `size` будет установлено значение от 0, `addr`  до `HADDR_UNDEF`, а buffer \p filter_mask не будет изменен.
+
+  offset — это pointer на одномерный array размером, равным рангу dataset. Каждый элемент представляет собой логическую позицию первого элемента фрагмента в измерении.
+
+  Примечание. До версии HDF5 1.14.4,  сообщаемый адрес не учитывал блокировку пользователя.
+
+  с: 1.10.5
+
+  </details>
+
   **Реализация C:** [H5D.c:2386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2386)
 
   Источник: [H5Dpublic.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L691) · [H5Dpublic.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L723)
@@ -559,6 +964,13 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dget_chunk_storage_size(input_dset_id input_offset input_chunk_bytes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 1.10.2
+
+  </details>
 
   **Реализация C:** [H5D.c:2218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2218)
 
@@ -592,6 +1004,17 @@ Dataset связывает значения с типом элемента и da
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  fspace_id определяет выбор dataspace файла.  Предполагается, что #H5S_ALL будет использоваться для указания текущего выбора.
+
+  Примечание. Имейте в виду, что эта function в настоящее время не поддерживает нетривиальные выборы, поэтому `fspace_id` не имеет никакого эффекта. Кроме того, реализация неправильно обрабатывает макрос #H5S_ALL.  В качестве обходного пути приложение может получить dataspace для dataset с помощью H5Dget_space() и передать его в `fspace_id.`. Это будет исправлено в будущем выпуске.
+
+  с: 1.10.5
+
+  </details>
+
   **Реализация C:** [H5D.c:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2268)
 
   Источник: [H5Dpublic.h:657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L657) · [H5Dpublic.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L689)
@@ -619,6 +1042,24 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dopen1(input_loc_id input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  dataset, открытый с помощью этой function, должен быть закрыт с помощью H5Dclose(), когда dataset больше не нужен, чтобы не возникло утечек ресурсов.
+
+  1.8.0 function H5Dopen() переименована в H5Dopen1() и устарела в этом выпуске.
+
+  -------------------------------------------------------------------------
+  function: H5Dopen1
+
+  Цель: находит dataset с именем NAME по адресу LOC_ID, открывает его и возвращает ID. dataset должен быть закрыт, когда вызывающий объект больше не заинтересован в нем.
+
+  Примечание. Устарело в пользу H5Dopen2.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Ddeprec.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=ru#line-167)
 
   Источник: [H5Ddeprec.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ddeprec.c#L152) · [H5Dpublic.h:1891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1891)
@@ -645,6 +1086,24 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dopen2(input_loc_id input_name input_dapl_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  loc_id может указывать файл, группу, dataset, именованный datatype или атрибут.  Если указан атрибут, dataset или именованный datatype, то dataset будет открыт в том месте, где прикреплен атрибут, dataset или именованный datatype.
+
+  -------------------------------------------------------------------------
+  function: H5Dopen2
+
+  Цель: находит dataset с именем NAME по адресу LOC_ID, открывает его и возвращает ID. dataset должен быть закрыт, когда вызывающий объект больше не заинтересован в нем.
+
+  Принимает список свойств доступа к dataset.
+
+  начиная с: 1.8.0
+
+  см.: H5Dcreate2(), H5Dclose()
+
+  </details>
+
   **Реализация C:** [H5D.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-393)
 
   Источник: [H5D.c:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L377) · [H5Dpublic.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L397)
@@ -668,6 +1127,13 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_dapl_id input_es_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Асинхронная версия H5Dopen2.
+
+  </details>
+
   **Реализация C:** [H5D.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-418)
 
   Источник: [H5D.c:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L407) · [H5Dpublic.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L431)
@@ -690,6 +1156,28 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dread_chunk1(input_dset_id input_dxpl_id input_offset input_filters input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  offset — это array, определяющий логическую позицию первого элемента фрагмента в dataspace dataset. Длина array `offset` должна равняться числу измерений или рангу dataspace. Значения в `offset` не должны превышать пределы размеров и должны указывать точку, которая попадает на границу фрагмента dataset.
+
+  mask `filters` указывает, какие фильтры использовались при записи чанка. Нулевое значение (все bit 0) указывает, что к фрагменту применяются все включенные фильтры. Фильтр пропускается, если включен bit, соответствующий положению фильтра в конвейере (0 ≤ позиция < 32).
+
+  buf — это buffer memory, содержащий фрагмент, прочитанный из dataset в файле.
+
+  subsec_hldo_direct_chunk_using для получения дополнительной информации.
+
+  2.0.0 function устарела.
+
+  внимание: настоятельно рекомендуется использовать H5Dread_chunk2() вместо этой function из-за возможности повреждения memory. При типичном использовании этой function приложение не имеет возможности узнать размер фрагмента на диске или даже максимальный размер (фильтры могут увеличить размер фрагмента). Библиотека также не имеет возможности узнать размер `buf`, поэтому существует вероятность того, что библиотека сможет записать данные за пределы buffer. Единственный общий способ избежать этой проблемы, помимо обновления до H5Dread_chunk2(), — это заранее запросить размер фрагмента, что может быть дорогостоящим.
+
+  внимание: соблюдайте осторожность при использовании H5Dread_chunk1() и H5Dwrite_chunk(), поскольку они читают и записывают фрагменты данных непосредственно в файл. H5Dwrite_chunk() обходит выбор гиперслоя, преобразование данных из одного datatype в другой и конвейер фильтрации для записи фрагмента. Прежде чем использовать эту function, разработчики должны иметь опыт работы с этими процессами. Пожалуйста, посмотрите
+  примечание: H5Dread_chunk1() и H5Dwrite_chunk() в настоящее время не поддерживаются параллельным HDF5 и не поддерживают datatype переменной длины.
+
+  с: 1.10.2
+
+  </details>
+
   **Реализация C:** [H5Ddeprec.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=ru#line-352)
 
   Источник: [H5Dpublic.h:1998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1998) · [H5Dpublic.h:2065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L2065)
@@ -709,6 +1197,28 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dread_chunk2(input_dset_id input_dxpl_id input_offset input_filters input_buf input_buf_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  offset — это array, определяющий логическую позицию первого элемента фрагмента в dataspace dataset. Длина array `offset` должна равняться количеству измерений или рангу dataspace. Значения в `offset` не должны превышать пределы размеров и должны указывать точку, которая попадает на границу фрагмента dataset.
+
+  mask `filters` указывает, какие фильтры использовались при записи чанка. Нулевое значение (все bit 0) указывает, что к фрагменту применяются все включенные фильтры. Фильтр пропускается, если включен bit, соответствующий положению фильтра в конвейере (0 ≤ позиция < 32).
+
+  buf — это buffer memory, содержащий фрагмент, прочитанный из dataset в файле.
+
+  buf_size должен быть передан как pointer на переменную, содержащую выделенный размер (в byte) buffer memory. `buf.` При выходе
+  *buf_size установлен на размер buffer, необходимый для чтения фрагмента, который совпадает с размером фрагмента на диске. Если значение
+  Переданного *buf_size недостаточно для чтения всего фрагмента, данные не считываются. `buf` может быть передан как NULL, если `*buf_size` равен 0. `filters` , который всегда устанавливается этой function, даже если чанк не был прочитан.
+
+  subsec_hldo_direct_chunk_using для получения дополнительной информации.
+
+  внимание: соблюдайте осторожность при использовании H5Dread_chunk2() и H5Dwrite_chunk(), поскольку они читают и записывают фрагменты данных непосредственно в файл. H5Dwrite_chunk() обходит выбор гиперслоя, преобразование данных из одного datatype в другой и конвейер фильтрации для записи фрагмента. Прежде чем использовать эту function, разработчики должны иметь опыт работы с этими процессами. Пожалуйста, посмотрите
+  примечание: H5Dread_chunk2() и H5Dwrite_chunk() в настоящее время не поддерживаются параллельным HDF5 и не поддерживают datatype переменной длины.
+
+  с: 2.0.0
+
+  </details>
 
   **Реализация C:** [H5D.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1181)
 
@@ -734,6 +1244,40 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  фильтры — это mask, предоставляющая запись о том, какие фильтры используются с фрагментом. Значение mask по умолчанию равно нулю (0), что указывает на то, что применяются все включенные фильтры. Фильтр пропускается, если включен bit, соответствующий положению фильтра в конвейере (0 ≤ позиция < 32).
+  Эта mask сохраняется вместе с чанком в файле.
+
+  offset — это array, определяющий логическую позицию первого элемента фрагмента в dataspace dataset.
+  длина array offset должна равняться числу измерений или рангу dataspace. Значения offset не должны превышать пределы размеров и должны указывать точку, которая попадает на границу фрагмента dataset.
+
+  data_size — это размер фрагмента в byte, представляющий количество byte, которые необходимо прочитать из buffer. `buf.` Если фрагмент данных был предварительно сжат, `data_size` должен соответствовать размеру сжатых данных.
+
+  buf — buffer memory, содержащий данные для записи.
+  фрагмент в файле.
+
+  Данные в `buf` должны кодировать целый фрагмент. Перед фильтрацией чанк всегда содержит каждый элемент, охватываемый размерами чанка, поэтому его размер в byte является произведением размеров чанка и размера datatype. Это также верно для частичных краевых фрагментов, которые выходят за пределы текущего экстента dataspace: элементы вне dataspace все еще должны присутствовать, и обычно им присваивается значение заполнения.
+
+  Если нет фильтров
+  применяются к чану, `data_size` должен равняться полному размеру чанка. Если применяются фильтры, их изменение на `buf` должно привести к получению точно полного размера фрагмента. Чанк, который кодирует только элементы внутри dataspace, не является допустимым чанком.
+
+  H5Dwrite_chunk() не проверяет содержимое `buf`, поэтому ответственность за соблюдение этих требований несет вызывающий объект.
+
+  -------------------------------------------------------------------------
+  function: H5Dwrite_chunk
+
+  Цель: Записывает весь фрагмент непосредственно в файл.
+
+  внимание: соблюдайте осторожность при использовании H5Dread_chunk2() и H5Dwrite_chunk(), поскольку они читают и записывают фрагменты данных непосредственно в файл. H5Dwrite_chunk() обходит выбор гиперслоя, преобразование данных из одного datatype в другой и конвейер фильтрации для записи фрагмента. Прежде чем использовать эту function, разработчики должны иметь опыт работы с этими процессами.
+
+  примечание: H5Dread_chunk2() и H5Dwrite_chunk() в настоящее время не поддерживаются параллельным HDF5 и не поддерживают type переменной длины.
+
+  с: 1.10.2
+
+  </details>
+
   **Реализация C:** [H5D.c:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1491)
 
   Источник: [H5D.c:1481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1481) · [H5Dpublic.h:1251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1251)
@@ -757,6 +1301,16 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5dont_atexit()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: указывает, что библиотека не должна выполнять очистку после себя, когда приложение завершает работу путем вызова метода выхода() или возврата из function main().  Эту function необходимо вызывать перед использованием любой другой function или константы HDF5, иначе она не будет иметь никакого эффекта.
+
+  Если используется эта function, то определенные buffer memory не будут освобождены, а открытые файлы не будут очищены автоматически.
+  Приложение по-прежнему может явно вызывать H5close() для выполнения этих задач.
+
+  </details>
 
   **Реализация C:** [H5.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=ru#line-529)
 
@@ -789,6 +1343,31 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dfill(input_fill input_fill_type_id input_buf input_buf_type_id input_space_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  fill_type_id указывает datatype значения заполнения.
+  buf указывает buffer, в который будут записываться элементы заполнения. `buf_type_id` указывает datatype этих элементов данных.
+
+  ------------------------------------------------------------------------- Имя Цель H5Dfill Заполнить выделенную область в memory значением Использование
+  herr_t H5Dfill(fill, fill_type, space, buf, buf_type) const void *fill;       IN: pointer на значение заполнения для использования hid_t fill_type_id;     IN: Datatype значения заполнения.
+  void *buf;              IN/OUT: buffer memory для заполнения выделения внутри hid_t buf_type_id;      IN: Datatype элементов в buffer hid_t space_id;         IN: dataspace, описывающее buffer memory и содержащее выделение для использования.
+
+  Результат Неотрицательный в случае успеха и отрицательный в случае неудачи.
+  описание Используйте выделение в dataspace для заполнения элементов в buffer memory. Глобальные переменные
+  комментарии, ошибки, предположения Если parameter "fill" равен NULL, в качестве примеров заполнения используйте все нули. Версия история изменений
+  --------------------------------------------------------------------------
+
+  Примечание. Обратите внимание: если datatype значения заполнения отличается от datatype buffer memory, значение заполнения будет преобразовано в datatype buffer memory перед заполнением выделения.
+
+  Примечание. Иногда приложения записывают данные только в части выделенного dataset. В таких случаях часто бывает полезно заполнить неиспользуемое пространство известным значением заполнения.
+
+  см.: H5Pset_fill_value(), H5Pget_fill_value(), H5Pfill_value_defined(),
+  H5Pset_fill_time(), H5Pget_fill_time(), H5Pcreate(), H5Dcreate_anon()
+  с: 1.6.0
+
+  </details>
+
   **Реализация C:** [H5D.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1758)
 
   Источник: [H5D.c:1734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1734) · [H5Dpublic.h:1457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1457)
@@ -813,6 +1392,50 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Diterate(input_buf input_type_id input_space_id input_op input_operator_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Diterate
+
+  Цель: Эта процедура перебирает все элементы, выбранные в buffer memory.  callback вызывается один раз для каждого элемента, выбранного в dataspace.  Выборка в dataspace модифицируется так, что все элементы, которые уже прошли итерацию, удаляются из выборки, если итерация прерывается (с помощью function H5D_operator_t).
+  возвращает ненулевое значение) в "middle" итерации и может быть перезапущен пользователем с того места, где он был остановлен.
+
+  Примечание. Пока элементы "subtracting" из выделения не будут реализованы, выбор не изменяется.
+
+  parameter:
+  void *buf;          IN/OUT: pointer на buffer в memory, содержащий элементы для перебора.
+  hid_t type_id;      IN: Datatype ID для элементов, хранящихся в BUF.
+  hid_t space_id;     IN: Dataspace ID для BUF, также содержит выборку для перебора.
+  H5D_operator_t op; IN: pointer function на подпрограмму, которая будет вызываться для каждого повторяющегося элемента в BUF.
+  void *operator_data;    IN/OUT: pointer на любые определяемые пользователем данные, связанные с операцией.
+
+  Информация об операции:
+  H5D_operator_t определяется как:
+  typedef herr_t (*H5D_operator_t)(void *elem, hid_t type_id,
+  unsigned ndim, const hsize_t *point, void *operator_data);
+
+  H5D_operator_t parameter:
+  void *elem;         IN/OUT: pointer на элемент в memory, содержащий текущую точку.
+  hid_t type_id;      IN: datatype ID для элементов, хранящихся в ELEM.
+  unsigned NDIM;       IN: количество измерений для array POINT const hsize_t *point; IN: array, содержащий местоположение элемента в исходном dataspace.
+  void *operator_data;    IN/OUT: pointer на любые определяемые пользователем данные, связанные с операцией.
+
+  return value operator:
+  Ноль заставляет iterator продолжать работу, возвращая ноль, когда все элементы обработаны.
+  Позитивное значение заставляет iterator немедленно возвращать это положительное значение, указывая на успех короткого замыкания.  iterator можно перезапустить на следующем элементе.
+  Отрицательное значение заставляет iterator немедленно возвращать это значение, что указывает на ошибку. iterator можно перезапустить на следующем элементе.
+
+  внимание: в отличие от других iterator HDF5, эту операцию итерации нельзя перезапустить в точке выхода; второй вызов H5Diterate() всегда будет перезапускаться с самого начала.
+
+  предупреждение: изменение выбора `space_id` во время итерации приведет к неопределенному поведению.
+
+  \callback_note
+
+  с: 1.10.2
+
+  </details>
+
   **Реализация C:** [H5D.c:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1842)
 
   Источник: [H5D.c:1785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1785) · [H5Dpublic.h:1394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1394)
@@ -832,6 +1455,67 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dread(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  file_space_id используется для указания только выбора в dataspace набора файловых данных. Любое dataspace, указанное в \p file_space_id, игнорируется библиотекой, и всегда используется dataspace dataset. `file_space_id` может быть константой
+  #H5S_ALL, который указывает, что должно быть выбрано все dataspace файла, определенное текущими размерами dataset.
+
+  mem_space_id используется для указания как dataspace в memory, так и выбора внутри этого dataspace. `mem_space_id` может быть константой #H5S_ALL, и в этом случае dataspace файла используется в качестве dataspace memory, а выбор, определенный с помощью \p file_space_id, используется для выбора в этом dataspace.
+  mem_space_id также может быть константой #H5S_BLOCK, которая указывает, что предоставленный buffer представляет собой один непрерывный блок memory с тем же количеством элементов, которое указано в выборе file_space_id, что эквивалентно dataspace 1-D, содержащему это количество элементов и все выбранные элементы.
+
+  Количество элементов, выбранных в dataspace memory \Emph{должно} быть равно количеству элементов, выбранных в dataspace файла.
+
+  Описано поведение библиотеки для различных комбинаций допустимых идентификаторов dataspace #H5S_ALL и #H5S_BLOCK для parameter \p mem_space_id и `file_space_id`.
+  ниже:
+
+  <table>
+  <tr>
+  <th>mem_space_id</th>
+  <th>file_space_id</th>
+  <th>Behavior</th>
+  </tr>
+  <tr>
+  <td>действительное dataspace ID</td>
+  <td>действительное dataspace ID</td>
+  <td>`mem_space_id`  указывает dataspace в memory и выбор внутри него. `file_space_id` определяет выбор в dataspace dataset файла. </td>
+  </tr>
+  <tr>
+  <td>#H5S_ALL</td>
+  <td>действительное dataspace ID</td>
+  <td>dataspace dataset файла используется для dataspace файла, а выбор, указанный с помощью `file_space_id`, определяет выбор внутри него. Сочетание dataspace набора файловых данных и выбора из
+  file_space_id также используется для memory. </td>
+  </tr>
+  <tr>
+  <td>#H5S_BLOCK</td>
+  <td>действительное dataspace ID</td>
+  <td>dataspace dataset файла используется для dataspace файла, и выбор, указанный с помощью `file_space_id`, определяет выбор внутри него. buffer memory представляет собой pointer на непрерывный блок, состоящий из числа элементов, равного количеству элементов, выбранных в `file_space_id.`</td>
+  </tr>
+  <tr>
+  <td>действительное dataspace. ID</td>
+  <td>#H5S_ALL</td>
+  <td>`mem_space_id`  определяет dataspace memory и выбор внутри него. Для выбора в dataspace dataset файла устанавливается выбор "all". </td>
+  </tr>
+  <tr>
+  <td>#H5S_ALL</td>
+  <td>#H5S_ALL</td>
+  <td>dataspace dataset файла используется для dataspace memory, а для выбора в dataspace memory устанавливается выбор "all". Выбор в dataspace dataset файла установлен на выбор "all". </td>
+  </tr>
+  <tr>
+  <td>#H5S_BLOCK</td>
+  <td>#H5S_ALL</td>
+  <td>Выбор в dataspace dataset файла установлен на выбор "all". buffer memory — это pointer на непрерывный блок, состоящий из числа элементов, равного количеству элементов в экстенте dataspace dataset файла. </td>
+  </tr>
+  </table>
+
+  Пример H5D_examples.c, чтение
+
+  Примечание. Если для dataset не было выделено места для хранения и определено значение заполнения, возвращаемый buffer `buf` заполняется значением заполнения.
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5D.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1041)
 
@@ -859,7 +1543,7 @@ Dataset связывает значения с типом элемента и da
 
 - [`document\hdf5\H5Dread_multi`](../../docs/core_catalog/bindings/document.lm2#L58634)
 
-  ------------------------------------------------------------------------- H5Dread_multi() считывает данные из dataset `count`, идентификаторы которых указаны в array `dset_id`, из файла в несколько buffer memory приложения, перечисленных в array `buf`. Свойства передачи данных определяются argument `dxpl_id.`. datatype memory каждого dataset перечислены по идентификатору в array \p mem_type_id. Части каждого dataset для чтения перечислены по идентификатору в array `file_space_id`, а части каждого buffer memory приложения для чтения перечислены по идентификатору в array mem_space_id. Все parameter array имеют длину `count.`.
+  ------------------------------------------------------------------------- H5Dread_multi() считывает данные из dataset `count`, идентификаторы которых указаны в array `dset_id`, из файла в несколько buffer memory приложения, перечисленных в array `buf`.
 
   **Результат:** \herr_t
 
@@ -868,6 +1552,21 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dread_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------- H5Dread_multi() считывает данные из dataset `count`, идентификаторы которых указаны в array `dset_id`, из файла в несколько buffer memory приложения, перечисленных в array `buf`. Свойства передачи данных определяются argument `dxpl_id.`. datatype memory каждого dataset перечислены по идентификатору в array \p mem_type_id. Части каждого dataset для чтения перечислены по идентификатору в array `file_space_id`, а части каждого buffer memory приложения для чтения перечислены по идентификатору в array mem_space_id. Все parameter array имеют длину `count.`.
+
+  Эта function даст те же результаты, что и вызовы `count` к H5Dread(). Информация, указанная в этой function об особенностях ее поведения, применима и к H5Dread_multi(). Однако, вызывая H5Dread_multi() вместо нескольких вызовов H5Dread(), библиотека может в некоторых случаях передавать информацию обо всей операции ввода-вывода файловому драйверу, что может повысить производительность.
+
+  Все dataset должны находиться в одном файле HDF5, и каждый уникальный dataset может быть указан только один раз. Если эта function вызывается коллективно и параллельно, каждый ранг должен передавать точно такой же список dataset в dset_id, хотя другие parameter могут отличаться.
+
+  с: 1.14.0
+
+  см.: H5Dread()
+
+  </details>
 
   **Реализация C:** [H5D.c:1109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1109)
 
@@ -904,6 +1603,13 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dvlen_get_buf_size(input_dset_id input_type_id input_space_id input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 1.10.2
+
+  </details>
 
   **Реализация C:** [H5D.c:1889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1889)
 
@@ -943,6 +1649,26 @@ Dataset связывает значения с типом элемента и da
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `type_id` должен быть datatype, хранящимся в buffer. \p space_id описывает выбор buffer memory для освобождения находящихся внутри datatype VL. `dxpl_id` — это список свойств передачи dataset, который использовался для передачи ввода-вывода для создания buffer. А buf — это pointer на buffer, который нужно освободить.
+
+  structure VL (`hvl_t`) в пользовательском buffer изменяются для обнуления информации VL после освобождения memory.
+
+  Если для создания buffer использовались вложенные datatype VL, эта процедура освобождает их снизу вверх, освобождая всю memory, не создавая утечек memory.
+
+  1.12.0 function устарела.
+
+  -------------------------------------------------------------------------
+  function: H5Dvlen_reclaim
+
+  Цель: Освобождает buffer, выделенные для хранения данных переменной длины в memory.  Освобождает только данные VL в выделенной области, определенной в dataspace.  Список свойств передачи dataset необходим для поиска правильных method выделения/освобождения данных VL в buffer.
+
+  с: 1.2.0
+
+  </details>
+
   **Реализация C:** [H5Ddeprec.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=ru#line-306)
 
   Источник: [H5Ddeprec.c:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ddeprec.c#L293) · [H5Dpublic.h:1961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1961)
@@ -967,6 +1693,93 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dwrite(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `mem_type_id` представляет собой string фиксированной или переменной длины, важно установить длину string при определении datatype. Строковые datatype происходят от #H5T_C_S1 (или #H5T_FORTRAN_S1 для кодов Фортрана), размер которого по умолчанию равен 1. См. H5Tset_size() и Создание строковых datatype переменной длины.
+
+  file_space_id используется для указания только выбора в dataspace dataset файла. Любое dataspace, указанное в \p file_space_id, игнорируется библиотекой, и всегда используется dataspace dataset. `file_space_id` может быть константой
+  #H5S_ALL, который указывает, что должно быть выбрано все dataspace файла, определенное текущими размерами dataset.
+
+  mem_space_id используется для указания как dataspace в memory, так и выбора внутри этого dataspace. `mem_space_id` может быть константой #H5S_ALL, и в этом случае dataspace файла используется в качестве dataspace memory, а выбор, определенный с помощью \p file_space_id, используется для выбора в этом dataspace.
+  mem_space_id также может быть константой #H5S_BLOCK, которая указывает, что предоставленный buffer представляет собой один непрерывный блок memory с тем же количеством элементов, которое указано в выборе file_space_id, что эквивалентно dataspace 1-D, содержащему это количество элементов и все выбранные элементы.
+
+  Описано поведение библиотеки для различных комбинаций допустимых идентификаторов dataspace, #H5S_ALL и #H5S_BLOCK для parameter \p mem_space_id и `file_space_id`.
+  ниже:
+
+  <table>
+  <tr>
+  <th>`mem_space_id`</th>
+  <th>`file_space_id`</th>
+  <th>Behavior</th>
+  </tr>
+  <tr>
+  <td>действительное dataspace ID</td>
+  <td>действительное dataspace ID</td>
+  <td>`mem_space_id`  указывает dataspace в memory и выбор внутри него. `file_space_id` определяет выбор в dataspace dataset файла. </td>
+  </tr>
+  <tr>
+  <td>#H5S_ALL</td>
+  <td>действительное dataspace ID</td>
+  <td>dataspace dataset файла используется для dataspace файла и выбора, указанного с помощью `file_space_id`.
+  определяет выбор внутри него. Комбинация dataspace dataset файла и выбора из \p file_space_id также используется для memory. </td>
+  </tr>
+  <tr>
+  <td>#H5S_BLOCK</td>
+  <td>действительное dataspace ID</td>
+  <td>dataspace dataset файла используется для dataspace файла, и выбор, указанный с помощью `file_space_id`, определяет выбор внутри него. buffer memory представляет собой pointer на непрерывный блок, состоящий из числа элементов, равного числу элементов, выбранных в `file_space_id.`</td>
+  </tr>
+  <tr>
+  <td>действительное dataspace. ID</td>
+  <td>#H5S_ALL</td>
+  <td>`mem_space_id`  определяет dataspace memory и выбор внутри него. Выбор в dataspace dataset файла установлен на выбор "all". </td>
+  </tr>
+  <tr>
+  <td>#H5S_ALL</td>
+  <td>#H5S_ALL</td>
+  <td>dataspace dataset файла используется для dataspace memory, а выбор в dataspace memory установлен на выбор "all". Выбор в dataspace dataset файла установлен на выбор "all". </td>
+  </tr>
+  <tr>
+  <td>#H5S_BLOCK</td>
+  <td>#H5S_ALL</td>
+  <td>Выбор в dataspace dataset файла установлен на выбор "all". buffer memory является pointer на непрерывный блок, состоящий из количества элементов, равного числу элементов в экстенте dataspace dataset файла. </td>
+  </tr>
+  </table>
+  Установка выбора "all" указывает, что будет выбрано все dataspace, определенное текущими размерами dataspace. Количество элементов, выбранных в dataspace memory, должно совпадать с количеством элементов, выбранных в dataspace файла.
+
+  dxpl_id может быть константой #H5P_DEFAULT, и в этом случае используются свойства передачи данных по умолчанию.
+
+  Запись в dataset не удастся, если файл HDF5 не был открыт с правами доступа на запись.
+
+  Если время выделения пространства dataset установлено на
+  #H5D_ALLOC_TIME_LATE или #H5D_ALLOC_TIME_INCR и пространство для dataset еще не выделено, это пространство выделяется при записи первых необработанных данных в dataset. Неиспользуемое пространство
+  в dataset будут записаны значения заполнения одновременно, если для времени заполнения dataset установлено значение #H5D_FILL_TIME_IFSET или #H5D_FILL_TIME_ALLOC.
+
+  \par_compr_note
+
+  Пример обновления H5D_examples.c
+
+  -------------------------------------------------------------------------
+  function: H5Dwrite
+
+  Цель: Записывает (частично) DSET из memory приложения BUF в файл. Часть dataset для записи определяется argument MEM_SPACE_ID и FILE_SPACE_ID. Точки данных преобразуются из текущего type (MEM_TYPE_ID) в datatype файла. Дополнительные свойства передачи данных можно передать этой function с помощью argument PLIST_ID.
+
+  FILE_SPACE_ID может быть константой H5S_ALL, которая указывает, что необходимо обращаться ко всему dataspace файла.
+
+  MEM_SPACE_ID может быть константой H5S_ALL, и в этом случае dataspace memory совпадает с dataspace файла, определенным при создании dataset.  MEM_SPACE_ID также может быть константой H5S_BLOCK, которая указывает, что предоставленный buffer представляет собой один непрерывный блок memory с тем же количеством элементов, которое указано в выборе FILE_SPACE_ID.
+
+  Количество элементов в dataspace memory должно совпадать с количеством элементов в dataspace файла.
+
+  PLIST_ID может быть константой H5P_DEFAULT, и в этом случае используются свойства передачи данных по умолчанию.
+
+  Внимание: если схема хранения dataset — 'compact', необходимо соблюдать осторожность при параллельной записи данных в dataset. Необработанные данные компактного dataset кэшируются в memory и могут быть записаны в файл из любого параллельного процесса, поэтому параллельные приложения всегда должны пытаться записать в dataset идентичные данные из всех процессов.
+
+  с: 1.0.0
+
+  см.: H5Pset_fill_time(), H5Pset_alloc_time()
+
+  </details>
+
   **Реализация C:** [H5D.c:1350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1350)
 
   Источник: [H5D.c:1317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1317) · [H5Dpublic.h:1025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1025)
@@ -989,6 +1802,13 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dwrite_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: для асинхронного VOL с token запроса.
+
+  </details>
+
   **Реализация C:** [H5D.c:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1376)
 
   Источник: [H5D.c:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L1366) · [H5Dpublic.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1229)
@@ -999,7 +1819,7 @@ Dataset связывает значения с типом элемента и da
 
 - [`document\hdf5\H5Dwrite_multi`](../../docs/core_catalog/bindings/document.lm2#L58607)
 
-  ------------------------------------------------------------------------- H5Dwrite_multi() записывает данные в dataset `count`, идентификаторы которых указаны в array `dset_id`, из нескольких buffer memory приложения, перечисленных в array `buf`. Свойства передачи данных определяются argument `dxpl_id.`. datatype memory каждого dataset перечислены по идентификатору в array `mem_type_id`. Части каждого dataset, подлежащие записи, перечислены по идентификатору в array \p file_space_id, а части каждого buffer memory приложения, из которого осуществляется запись, перечислены по идентификатору в array `mem_space_id`. Все parameter array имеют длину `count.`.
+  ------------------------------------------------------------------------- H5Dwrite_multi() записывает данные в dataset `count`, идентификаторы которых указаны в array `dset_id`, из нескольких buffer memory приложения, перечисленных в array `buf`.
 
   **Результат:** \herr_t
 
@@ -1012,6 +1832,27 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dwrite_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------- H5Dwrite_multi() записывает данные в dataset `count`, идентификаторы которых указаны в array `dset_id`, из нескольких buffer memory приложения, перечисленных в array `buf`. Свойства передачи данных определяются argument `dxpl_id.`. datatype memory каждого dataset перечислены по идентификатору в array `mem_type_id`. Части каждого dataset, подлежащие записи, перечислены по идентификатору в array \p file_space_id, а части каждого buffer memory приложения, из которого осуществляется запись, перечислены по идентификатору в array `mem_space_id`. Все parameter array имеют длину `count.`.
+
+  Эта function даст те же результаты, что и вызовы `count` к H5Dwrite(). Информация, указанная в документации этой function об особенностях ее поведения, также применима к H5Dwrite_multi().
+  Однако, вызывая H5Dwrite_multi() вместо нескольких вызовов H5Dwrite(), библиотека может в некоторых случаях передавать информацию обо всей операции ввода-вывода файловому драйверу, что может повысить производительность.
+
+  Все dataset должны находиться в одном файле HDF5, и каждый уникальный dataset может быть указан только один раз. Если эта function вызывается коллективно и параллельно, каждый ранг должен передавать точно такой же список dataset в dset_id, хотя другие parameter могут отличаться.
+
+  -------------------------------------------------------------------------
+  function: H5Dwrite_multi
+
+  Назначение: Мультиверсия H5Dwrite(), которая записывает выборки из BUF memory приложения в несколько dataset в файле.
+
+  с: 1.14.0
+
+  см.: H5Dwrite()
+
+  </details>
 
   **Реализация C:** [H5D.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1419)
 
@@ -1034,6 +1875,13 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dwrite_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: асинхронная запись элементов dataset в несколько dataset.
+
+  </details>
 
   **Реализация C:** [H5D.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1449)
 
@@ -1069,6 +1917,13 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dclose(input_dset_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Закрывает доступ к dataset и освобождает используемые им ресурсы. Незаконно впоследствии использовать тот же dataset ID в вызовах других function dataset.
+
+  </details>
+
   **Реализация C:** [H5D.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-463)
 
   Источник: [H5D.c:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L451) · [H5Dpublic.h:1742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1742)
@@ -1090,6 +1945,13 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dclose_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Асинхронная версия H5Dclose.
+
+  </details>
 
   **Реализация C:** [H5D.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-493)
 
@@ -1119,6 +1981,42 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dcreate1(input_loc_id input_name input_type_id input_space_id input_dcpl_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  имя может быть относительным путем, основанным на `loc_id`, или абсолютным путем от корня файла. Для использования этой function необходимо, чтобы все промежуточные группы, указанные в пути, уже существовали.
+
+  datatype и dataspace dataset определяются `type_id` и space_id соответственно. Это datatype и dataspace dataset в том виде, в котором они будут существовать в файле, которые могут отличаться от datatype и dataspace в memory приложения.
+
+  Имена внутри группы уникальны: H5Dcreate1() вернет ошибку, если ссылка с именем, указанным в name, уже существует в месте, указанном в `loc_id.`.
+
+  Как и в случае с любым object в группе, длина имени dataset не ограничена.
+
+  dcpl_id — это список свойств #H5P_DATASET_CREATE, созданный с помощью \p H5Dcreate1() и инициализированный с помощью различных function списка свойств, описанных в разделе «Интерфейс списка свойств».
+
+  H5Dcreate() и H5Dcreate_anon() возвращают ошибку, если datatype dataset включает datatype переменной длины (VL), а значение заполнения не определено, т. е. в списке свойств создания dataset установлено значение `NULL`. Такой datatype VL может быть включен напрямую, косвенно включен как часть составного datatype или type array или косвенно включен как часть вложенного составного datatype или type array.
+
+  H5Dcreate() и H5Dcreate_anon() возвращают идентификатор dataset в случае успеха или отрицательное значение в случае неудачи. Идентификатор dataset в конечном итоге должен быть закрыт путем вызова H5Dclose(), чтобы освободить используемые им ресурсы.
+
+  См. H5Dcreate_anon() для обсуждения различий между H5Dcreate() и H5Dcreate_anon().
+
+  Библиотека HDF5 предоставляет гибкие средства указания значения заполнения, указания, когда пространство будет выделено для dataset, а также указания, когда значения заполнения будут записаны в dataset.
+
+  1.8.0 function H5Dcreate() переименована в H5Dcreate1() и устарела в этом выпуске.
+
+  -------------------------------------------------------------------------
+  function: H5Dcreate1
+
+  Цель: Создает новый dataset с именем NAME по адресу LOC_ID, открывает dataset для доступа и связывает с этим dataset константу и начальные постоянные свойства, включая type каждой точки данных, хранящейся в файле (TYPE_ID), размер dataset (SPACE_ID) и другие исходные разные свойства (DCPL_ID).
+
+  Все argument копируются в dataset, поэтому вызывающая сторона может получать новые type, dataspace и parameter создания из старых и повторно использовать их в вызовах для создания других dataset.
+
+  начиная с: 1.0.0
+
+  см.: H5Dopen2(), H5Dclose(), H5Tset_size()
+
+  </details>
+
   **Реализация C:** [H5Ddeprec.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=ru#line-98)
 
   Источник: [H5Ddeprec.c:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ddeprec.c#L71) · [H5Dpublic.h:1822](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1822)
@@ -1145,6 +2043,35 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dcreate2(input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  loc_id может указывать файл, группу, dataset, именованный datatype или атрибут.  Если указан атрибут, dataset или именованный datatype, то dataset будет создан в том месте, где прикреплен атрибут, dataset или именованный datatype.
+
+  name может быть либо абсолютным путем в файле, либо относительным путем от `loc_id`, именующим dataset.
+
+  Если `dtype_id` является зафиксированным datatype и если расположение файла, связанное с зафиксированным datatype, отличается от местоположения файла, в котором будет создан dataset, datatype копируется и преобразуется в временный type.
+
+  Список свойств создания ссылок, `lcpl_id`, управляет созданием ссылок, по которым осуществляется доступ к новому dataset, а также созданием любых промежуточных групп, которые могут отсутствовать.
+
+  Свойства datatype и dataspace, а также списки свойств создания и доступа к dataset прикрепляются к dataset, поэтому вызывающая сторона может получать новые datatype, dataspace, а также свойства создания и доступа из старых и повторно использовать их в вызовах для создания дополнительных dataset.  После создания dataset можно читать или записывать. Читая данные из dataset, который ранее не был записан, библиотека HDF5 вернет значения заполнения по умолчанию или определяемые пользователем.
+
+  Пример создания H5D_examples.c
+
+  -------------------------------------------------------------------------
+  function: H5Dcreate2
+
+  Цель: Создает новый dataset с именем NAME по адресу LOC_ID, открывает dataset для доступа и связывает с этим dataset константу и исходные постоянные свойства, включая type каждой точки данных, хранящейся в файле (TYPE_ID), размер dataset (SPACE_ID) и другие исходные разные свойства (DCPL_ID).
+
+  Все argument копируются в dataset, поэтому вызывающая сторона может получать новые type, dataspace и parameter создания из старых и повторно использовать их в вызовах
+  создать другие dataset.
+
+  начиная с: 1.8.0
+
+  см.: H5Dopen2(), H5Dclose(), H5Tset_size()
+
+  </details>
+
   **Реализация C:** [H5D.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-179)
 
   Источник: [H5D.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L152) · [H5Dpublic.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L281)
@@ -1169,6 +2096,28 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dcreate_anon(input_loc_id input_type_id input_space_id input_dcpl_id input_dapl_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  datatype и dataspace dataset определяются type_id и `space_id` соответственно. Это datatype и dataspace dataset в том виде, в котором они будут существовать в файле, которые могут отличаться от datatype и dataspace в memory приложения.
+
+  H5Dcreate_anon() возвращает новый идентификатор dataset. Используя этот идентификатор, новый dataset должен быть связан с файловой structure HDF5 с помощью H5Olink(), иначе он будет удален при закрытии файла.
+
+  -------------------------------------------------------------------------
+  function: H5Dcreate_anon
+
+  Цель: Создает новый dataset с именем NAME по адресу LOC_ID, открывает dataset для доступа и связывает с этим dataset константу и исходные постоянные свойства, включая type каждой точки данных, хранящейся в файле (TYPE_ID), размер dataset (SPACE_ID) и другие исходные разные свойства (DCPL_ID).
+
+  Все argument копируются в dataset, поэтому вызывающей стороне разрешено получать новые type, dataspace и parameter создания из старых и повторно использовать их в вызовах для создания других dataset.
+
+  Полученный ID должен быть связан с файлом с помощью H5Olink, иначе он будет удален при закрытии.
+
+  начиная с: 1.8.0
+
+  см.: H5Olink(), H5Dcreate()
+
+  </details>
+
   **Реализация C:** [H5D.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-273)
 
   Источник: [H5D.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L240) · [H5Dpublic.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L356)
@@ -1192,6 +2141,13 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id input_es_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Асинхронная версия H5Dcreate.
+
+  </details>
+
   **Реализация C:** [H5D.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-206)
 
   Источник: [H5D.c:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L195) · [H5Dpublic.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L348)
@@ -1213,6 +2169,16 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Ddebug(input_dset_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Ddebug
+
+  Назначение: печатает различную информацию о dataset.  В настоящее время эта function не документируется в API.
+
+  </details>
 
   **Реализация C:** [H5Ddbg.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddbg.c&lang=ru#line-63)
 
@@ -1240,6 +2206,31 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dextend(input_dset_id input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно применить к следующим dataset:
+  Любой dataset с неограниченными размерами. dataset с фиксированными размерами, если текущие размеры размеров меньше максимальных размеров, установленных с помощью `maxdims` (см. H5Screate_simple()).
+
+  Пространство на диске немедленно выделяется для нового экстента dataset, если для времени выделения пространства dataset установлено значение
+  #H5D_ALLOC_TIME_EARLY. Значения заполнения будут записаны в dataset, если для времени заполнения dataset установлено значение #H5D_FILL_TIME_IFSET или
+  #H5D_FILL_TIME_ALLOC. (См. H5Pset_fill_time() и H5Pset_alloc_time().)
+
+  Эта function гарантирует, что размеры dataset будут не меньше размеров, указанных в parameter size. function H5Dset_extent() необходимо использовать, если размеры измерений dataset необходимо уменьшить.
+
+  1.8.0 function устарела в этом выпуске. В этом выпуске синтаксис размера parameter изменен на \TText{const hsize_t size[]}.
+
+  -------------------------------------------------------------------------
+  function: H5Dextend
+
+  Цель: эта function гарантирует, что размер dataset не меньше SIZE. Размерность SIZE такая же, как dataspace изменяемого dataset.
+
+  Примечание. Устарело в пользу H5Dset_extent.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Ddeprec.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ddeprec.c&lang=ru#line-222)
 
   Источник: [H5Ddeprec.c:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ddeprec.c#L208) · [H5Dpublic.h:1921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1921)
@@ -1261,6 +2252,13 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dflush(input_dset_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Очищает все buffer, связанные с dataset.
+
+  </details>
 
   **Реализация C:** [H5D.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2055)
 
@@ -1284,6 +2282,16 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dformat_convert(input_dset_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Для фрагментированных:
+  Преобразуйте type индексации чанка в версию 1 B-tree, если нет. Для компактного/непрерывного:
+  Понизьте версию макета до 3, если она выше 3. Для виртуального:
+  Нет преобразования
+
+  </details>
+
   **Реализация C:** [H5D.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2139)
 
   Источник: [H5D.c:2124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L2124) · [H5Dpublic.h:1758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L1758)
@@ -1303,6 +2311,30 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dgather(input_src_space_id input_src_buf input_type_id input_dst_buf_size input_dst_buf input_op input_op_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  dataspace `src_space_id` описывает как размеры исходного buffer, так и выбор внутри исходного buffer для сбора данных.
+
+  src_buf должен быть не меньше размера собранных данных, то есть количество элементов в экстенте `src_space_id`, умноженное на размер в byte `type_id.`.
+
+  datatype `type_id` описывает данные как в исходном, так и в целевом buffer. Эта информация используется для расчета размера элемента.
+
+  Данные собираются в `dst_buf`, который должен быть достаточно большим, чтобы хранить все данные, если callback `op` не предусмотрена.
+
+  op — это callback, которая обрабатывает собранные данные.
+  Это необязательно, если `dst_buf` достаточно велик для хранения всех собранных данных; требуется иное.
+
+  Если callback не указана, H5Dgather() просто собирает данные в `dst_buf` и возвращает результат. Если предусмотрена callback, H5Dgather() повторно собирает до `dst_buf_size` byte для обработки сериализованных данных.
+
+  callback `op` должна обрабатывать, сохранять или иным образом использовать данные, возвращенные в `dst_buf`, перед возвратом, поскольку buffer будет перезаписан, если это не последний вызов callback. Эта function будет вызываться повторно до тех пор, пока все собранные элементы не будут переданы callback в `dst_buf.`. callback должна возвращать ноль (0), чтобы указать на успех, и отрицательное значение, чтобы указать на неудачу.
+
+  \callback_note
+
+  с: 1.10.2
+
+  </details>
 
   **Реализация C:** [H5D.c:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-1645)
 
@@ -1328,6 +2360,19 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dget_access_plist(input_dset_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Возвращает копию списка свойств доступа к dataset.
+
+  Описание: H5Dget_access_plist возвращает идентификатор списка свойств доступа к dataset для указанного dataset.
+
+  parameter cache фрагментов в возвращаемых списках свойств будут теми же, что используются dataset.  Если свойства в списке свойств доступа к файлу использовались для определения конфигурации cache фрагментов dataset, то эти свойства будут присутствовать в возвращенном списке свойств доступа к dataset.  Если dataset не использует фрагментированный макет, свойства cache фрагментов будут установлены по умолчанию.  Свойства cache фрагментов в возвращенном списке считаются «установленными», и любое использование этого списка переопределит соответствующие свойства в списке свойств доступа к файлу.
+
+  Для всех свойств доступа к ссылкам в возвращенном списке будут установлены значения по умолчанию.
+
+  </details>
+
   **Реализация C:** [H5D.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-805)
 
   Источник: [H5D.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L774) · [H5Dpublic.h:588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L588)
@@ -1351,6 +2396,13 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dget_create_plist(input_dset_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: возвращает копию списка свойств создания dataset.
+
+  </details>
 
   **Реализация C:** [H5D.c:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-747)
 
@@ -1376,6 +2428,13 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dget_offset(input_dset_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Возвращает адрес dataset в файле.
+
+  </details>
+
   **Реализация C:** [H5D.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-888)
 
   Источник: [H5D.c:876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L876) · [H5Dpublic.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L829)
@@ -1399,6 +2458,13 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dget_space(input_dset_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: возвращает копию файлового dataspace для dataset.
+
+  </details>
 
   **Реализация C:** [H5D.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-597)
 
@@ -1424,6 +2490,13 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dget_space_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Асинхронная версия H5Dget_space.
+
+  </details>
+
   **Реализация C:** [H5D.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-625)
 
   Источник: [H5D.c:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L611) · [H5Dpublic.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L471)
@@ -1443,6 +2516,17 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Dget_space_status(input_dset_id input_allocation)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: \Bold{BUG:} До выпусков HDF5 1.14.0, 1.12.2  и 1.10.9  функция H5Dget_space_status() могла возвращать неверные значения состояния распределения пространства для dataset с примененными к ним фильтрами. H5Dget_space_status() вычислил статус выделения пространства, сравнив сумму размеров всех выделенных фрагментов в dataset с общим размером данных dataset, рассчитанным как количество элементов в dataspace dataset, умноженное на размер datatype dataset.
+
+  Если к dataset были применены какие-либо фильтры сжатия и фрагменты dataset были успешно сжаты, сумма размеров выделенных фрагментов dataset обычно всегда будет меньше общего размера данных dataset, и H5Dget_space_status() никогда не вернет `H5D_SPACE_STATUS_ALLOCATED`.
+
+  с: 1.6.0
+
+  </details>
 
   **Реализация C:** [H5D.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-668)
 
@@ -1483,6 +2567,22 @@ Dataset связывает значения с типом элемента и da
 
   При вызове `run` получим значение типа `hsize_t`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Dget_storage_size
+
+  Цель: Возвращает объем памяти, необходимый для dataset. Для фрагментированных dataset это количество выделенных фрагментов, умноженное на размер фрагмента.
+
+  Примечание. Обратите внимание, что H5Dget_storage_size() обычно не является подходящей function для определения объема memory, необходимой для работы с dataset. В таких обстоятельствах вы должны определить количество точек данных в dataset и размер отдельного элемента dataset. H5Sget_simple_extent_npoints() и H5Tget_size() можно использовать для расчета этой суммы.
+
+  предупреждение: H5Dget_storage_size() не различает 0 (ноль), значение, возвращаемое для размера storage dataset без сохраненных значений, и 0 (ноль), значение, возвращаемое для указания на ошибку.
+
+  с: 1.2.0
+
+  </details>
+
   **Реализация C:** [H5D.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-848)
 
   Источник: [H5D.c:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L832) · [H5Dpublic.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L590)
@@ -1507,6 +2607,13 @@ Dataset связывает значения с типом элемента и da
   document\hdf5\hdf5\H5Dget_type(input_dset_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Возвращает копию datatype файла для dataset.
+
+  </details>
+
   **Реализация C:** [H5D.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-706)
 
   Источник: [H5D.c:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5D.c#L692) · [H5Dpublic.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Dpublic.h#L530)
@@ -1528,6 +2635,13 @@ Dataset связывает значения с типом элемента и da
   ```lm2
   document\hdf5\hdf5\H5Drefresh(input_dset_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: обновляет все buffer, связанные с dataset.
+
+  </details>
 
   **Реализация C:** [H5D.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=ru#line-2096)
 

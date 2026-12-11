@@ -36,6 +36,8 @@ QueuedItems:
 <a id="method-capi_19318b3d400c50b3"></a>
 ## `enet_address_get_host`
 
+Пытается выполнить обратный поиск field хоста в parameter адреса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -49,8 +51,6 @@ QueuedItems:
 ```c
 ENET_API int enet_address_get_host ( const ENetAddress * address , char * hostName , size_t nameLength )
 ```
-
-Пытается выполнить обратный поиск field хоста в parameter адреса.
 
 **Результат:** имя хоста, заканчивающееся нулем, в hostName в случае успеха 0 в случае успеха < 0 в случае неудачи
 
@@ -70,6 +70,8 @@ net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
 <a id="method-capi_1eef69c015e6b309"></a>
 ## `enet_address_get_host_ip`
 
+Предоставляет печатную форму адреса IP, указанного в parameter адреса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -83,8 +85,6 @@ net\enet\enet_address_get_host(input_address input_hostName input_nameLength)
 ```c
 ENET_API int enet_address_get_host_ip ( const ENetAddress * address , char * hostName , size_t nameLength )
 ```
-
-Предоставляет печатную форму адреса IP, указанного в parameter адреса.
 
 **Результат:** имя хоста, заканчивающееся нулем, в hostName в случае успеха 0 в случае успеха < 0 в случае неудачи
 
@@ -104,6 +104,8 @@ net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
 <a id="method-capi_d6f0944f0ff4b699"></a>
 ## `enet_address_set_host`
 
+Пытается разрешить хост, указанный в parameter hostName, и в случае успеха устанавливает field хоста в parameter адреса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -116,8 +118,6 @@ net\enet\enet_address_get_host_ip(input_address input_hostName input_nameLength)
 ```c
 ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostName )
 ```
-
-Пытается разрешить хост, указанный в parameter hostName, и в случае успеха устанавливает field хоста в parameter адреса.
 
 **Результат:** 0 в случае успеха < 0 в случае сбоя адрес данного hostName в адресе в случае успеха
 
@@ -137,6 +137,8 @@ net\enet\enet_address_set_host(input_address input_hostName)
 <a id="method-capi_23884bc6b11fd201"></a>
 ## `enet_address_set_host_ip`
 
+Пытается проанализировать печатную форму адреса IP в parameter hostName и в случае успеха устанавливает field хоста в parameter адреса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -149,8 +151,6 @@ net\enet\enet_address_set_host(input_address input_hostName)
 ```c
 ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hostName )
 ```
-
-Пытается проанализировать печатную форму адреса IP в parameter hostName и в случае успеха устанавливает field хоста в parameter адреса.
 
 **Результат:** 0 в случае успеха < 0 в случае сбоя адрес данного hostName в адресе в случае успеха
 
@@ -201,6 +201,8 @@ net\enet\enet_crc32(input_arg1 input_arg2)
 <a id="method-capi_d687bcd92a334e83"></a>
 ## `enet_deinitialize`
 
+Отключает ENet глобально. Должен вызываться при выходе из программы, инициализировавшей ENet.
+
 ### Аргументы
 
 Без аргументов.
@@ -208,8 +210,6 @@ net\enet\enet_crc32(input_arg1 input_arg2)
 ```c
 ENET_API void enet_deinitialize ( void )
 ```
-
-Отключает ENet глобально. Должен вызываться при выходе из программы, инициализировавшей ENet.
 
 **Нативный результат:** `void`.
 
@@ -257,6 +257,8 @@ net\enet\enet_free(input_arg1)
 <a id="method-capi_66940a52dc133bf4"></a>
 ## `enet_host_bandwidth_limit`
 
+Регулирует ограничения пропускной способности хоста. parameter входящей и исходящей полосы пропускания идентичны по function parameter, указанным в enet_host_create().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -268,8 +270,6 @@ net\enet\enet_free(input_arg1)
 ```c
 ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32 )
 ```
-
-Регулирует ограничения пропускной способности хоста. parameter входящей и исходящей полосы пропускания идентичны по function parameter, указанным в enet_host_create().
 
 **Нативный результат:** `void`.
 
@@ -317,6 +317,8 @@ net\enet\enet_host_bandwidth_throttle(input_arg1)
 <a id="method-capi_4dcc7ce8c879559e"></a>
 ## `enet_host_broadcast`
 
+Ставит packet в queue для отправки всем узлам, связанным с хостом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -328,8 +330,6 @@ net\enet\enet_host_bandwidth_throttle(input_arg1)
 ```c
 ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
 ```
-
-Ставит packet в queue для отправки всем узлам, связанным с хостом.
 
 **Нативный результат:** `void`.
 
@@ -349,6 +349,8 @@ net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_031a97569f2c730e"></a>
 ## `enet_host_channel_limit`
 
+Ограничивает максимально разрешенные каналы будущих входящих соединений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -359,8 +361,6 @@ net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
 ```c
 ENET_API void enet_host_channel_limit ( ENetHost * , size_t )
 ```
-
-Ограничивает максимально разрешенные каналы будущих входящих соединений.
 
 **Нативный результат:** `void`.
 
@@ -393,6 +393,8 @@ if: hasItem
 <a id="method-capi_9231fb418f86124f"></a>
 ## `enet_host_check_events`
 
+Проверяет наличие событий в очереди на хосте и отправляет одно из них, если оно доступно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -405,8 +407,6 @@ if: hasItem
 ```c
 ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
 ```
-
-Проверяет наличие событий в очереди на хосте и отправляет одно из них, если оно доступно.
 
 **Результат:** > 0, если событие было отправлено. 0, если событий нет. < 0 в случае сбоя.
 
@@ -426,6 +426,8 @@ net\enet\enet_host_check_events(input_arg1 input_arg2)
 <a id="method-capi_07cc1209f93ed7b7"></a>
 ## `enet_host_compress`
 
+Устанавливает компрессор packet, который хост должен использовать для сжатия и распаковки packet.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -436,8 +438,6 @@ net\enet\enet_host_check_events(input_arg1 input_arg2)
 ```c
 ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
 ```
-
-Устанавливает компрессор packet, который хост должен использовать для сжатия и распаковки packet.
 
 **Нативный результат:** `void`.
 
@@ -457,6 +457,8 @@ net\enet\enet_host_compress(input_arg1 input_arg2)
 <a id="method-capi_9c5b94a085865ed4"></a>
 ## `enet_host_compress_with_range_coder`
 
+Устанавливает компрессор packet, который должен использовать хост, в кодировщик диапазона по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -468,8 +470,6 @@ net\enet\enet_host_compress(input_arg1 input_arg2)
 ```c
 ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
 ```
-
-Устанавливает компрессор packet, который должен использовать хост, в кодировщик диапазона по умолчанию.
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
@@ -489,6 +489,8 @@ net\enet\enet_host_compress_with_range_coder(input_host)
 <a id="method-capi_cc3996afb49ea388"></a>
 ## `enet_host_connect`
 
+Инициирует соединение с внешним хостом. Возвращенный узел не завершит соединение до тех пор, пока enet_host_service() не уведомит о событии ENET_EVENT_TYPE_CONNECT для узла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -503,8 +505,6 @@ net\enet\enet_host_compress_with_range_coder(input_host)
 ```c
 ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_t , enet_uint32 )
 ```
-
-Инициирует соединение с внешним хостом. Возвращенный узел не завершит соединение до тех пор, пока enet_host_service() не уведомит о событии ENET_EVENT_TYPE_CONNECT для узла.
 
 **Результат:** одноранговый узел, представляющий внешний хост в случае успеха, NULL в случае неудачи
 
@@ -524,6 +524,8 @@ net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
 <a id="method-capi_d2bf17e64f0360d4"></a>
 ## `enet_host_create`
 
+Создает хост для общения с одноранговыми узлами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -540,10 +542,6 @@ net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
 ENET_API ENetHost * enet_host_create ( const ENetAddress * , size_t , size_t , enet_uint32 , enet_uint32 )
 ```
 
-Создает хост для общения с одноранговыми узлами.
-
-ENet будет стратегически отбрасывать packet на определенных сторонах соединения между хостами, чтобы гарантировать, что пропускная способность хоста не будет перегружена.  parameter полосы пропускания также определяют размер окна соединения, который ограничивает количество надежных packet, которые могут находиться в пути в любой момент времени.
-
 **Результат:** хост в случае успеха и NULL в случае неудачи
 
 **Форма вызова [`enet_host_create`](../net.lm2#L9162):**
@@ -551,6 +549,13 @@ ENet будет стратегически отбрасывать packet на о
 ```lm2
 net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+ENet будет стратегически отбрасывать packet на определенных сторонах соединения между хостами, чтобы гарантировать, что пропускная способность хоста не будет перегружена.  parameter полосы пропускания также определяют размер окна соединения, который ограничивает количество надежных packet, которые могут находиться в пути в любой момент времени.
+
+</details>
 
 **Реализация C:** [host.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=ru#line-29)
 
@@ -562,6 +567,8 @@ net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5
 <a id="method-capi_f2a35b058b676fe3"></a>
 ## `enet_host_destroy`
 
+Уничтожает хост и все связанные с ним ресурсы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -571,8 +578,6 @@ net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5
 ```c
 ENET_API void enet_host_destroy ( ENetHost * )
 ```
-
-Уничтожает хост и все связанные с ним ресурсы.
 
 **Нативный результат:** `void`.
 
@@ -592,6 +597,8 @@ net\enet\enet_host_destroy(input_arg1)
 <a id="method-capi_176ee1420728e47a"></a>
 ## `enet_host_flush`
 
+Отправляет все packet, находящиеся в очереди на указанном хосте, назначенным узлам.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -602,10 +609,6 @@ net\enet\enet_host_destroy(input_arg1)
 ENET_API void enet_host_flush ( ENetHost * )
 ```
 
-Отправляет все packet, находящиеся в очереди на указанном хосте, назначенным узлам.
-
-эту function необходимо использовать только в случаях, когда необходимо отправить packet в очереди раньше, чем при вызове enet_host_service().
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`enet_host_flush`](../net.lm2#L9269):**
@@ -613,6 +616,13 @@ ENET_API void enet_host_flush ( ENetHost * )
 ```lm2
 net\enet\enet_host_flush(input_arg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+эту function необходимо использовать только в случаях, когда необходимо отправить packet в очереди раньше, чем при вызове enet_host_service().
+
+</details>
 
 **Реализация C:** [protocol.c:1752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=ru#line-1752)
 
@@ -682,6 +692,8 @@ net\enet\enet_host_random_seed()
 <a id="method-capi_3153064a9e075cfd"></a>
 ## `enet_host_service`
 
+Ожидает событий на указанном хосте и передает packet между хостом и его узлами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -696,10 +708,6 @@ net\enet\enet_host_random_seed()
 ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )
 ```
 
-Ожидает событий на указанном хосте и передает packet между хостом и его узлами.
-
-enet_host_service следует вызывать достаточно регулярно для адекватной производительности.
-
 **Результат:** > 0, если событие произошло в течение указанного периода времени. 0, если событие не произошло. < 0 в случае сбоя.
 
 **Форма вызова [`enet_host_service`](../net.lm2#L8830):**
@@ -707,6 +715,13 @@ enet_host_service следует вызывать достаточно регу�
 ```lm2
 net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+enet_host_service следует вызывать достаточно регулярно для адекватной производительности.
+
+</details>
 
 **Реализация C:** [protocol.c:1794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=ru#line-1794)
 
@@ -718,6 +733,8 @@ net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_0999b4a7787886f9"></a>
 ## `enet_initialize`
 
+Инициализирует ENet глобально. Должен быть вызван перед использованием любых function в ENet.
+
 ### Аргументы
 
 Без аргументов.
@@ -727,8 +744,6 @@ net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
 ```c
 ENET_API int enet_initialize ( void )
 ```
-
-Инициализирует ENet глобально. Должен быть вызван перед использованием любых function в ENet.
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
@@ -748,6 +763,8 @@ net\enet\enet_initialize()
 <a id="method-capi_f2b4f130166b8ba7"></a>
 ## `enet_initialize_with_callbacks`
 
+Инициализирует ENet глобально и предоставляет переопределяемые пользователем callback. Должен быть вызван перед использованием любых function в ENet. Не используйте enet_initialize(), если вы используете этот вариант. Убедитесь, что structure ENetCallbacks обнулена, чтобы любые дополнительные callback, добавленные в будущих версиях, были правильно проигнорированы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -760,8 +777,6 @@ net\enet\enet_initialize()
 ```c
 ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCallbacks * inits )
 ```
-
-Инициализирует ENet глобально и предоставляет переопределяемые пользователем callback. Должен быть вызван перед использованием любых function в ENet. Не используйте enet_initialize(), если вы используете этот вариант. Убедитесь, что structure ENetCallbacks обнулена, чтобы любые дополнительные callback, добавленные в будущих версиях, были правильно проигнорированы.
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
@@ -781,6 +796,8 @@ net\enet\enet_initialize_with_callbacks(input_version input_inits)
 <a id="method-capi_e9f8f3732a9cfb93"></a>
 ## `enet_linked_version`
 
+Предоставляет связанную версию библиотеки ENet.
+
 ### Аргументы
 
 Без аргументов.
@@ -790,8 +807,6 @@ net\enet\enet_initialize_with_callbacks(input_version input_inits)
 ```c
 ENET_API ENetVersion enet_linked_version ( void )
 ```
-
-Предоставляет связанную версию библиотеки ENet.
 
 **Результат:** номер версии
 
@@ -1006,6 +1021,8 @@ net\enet\enet_malloc(input_arg1)
 <a id="method-capi_fb15a872bee1a47c"></a>
 ## `enet_packet_create`
 
+Создает packet, который может быть отправлен партнеру.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1019,8 +1036,6 @@ net\enet\enet_malloc(input_arg1)
 ```c
 ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
 ```
-
-Создает packet, который может быть отправлен партнеру.
 
 **Результат:** packet в случае успеха, NULL в случае неудачи
 
@@ -1040,6 +1055,8 @@ net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_bc4f91bd7cb1a65d"></a>
 ## `enet_packet_destroy`
 
+Уничтожает packet и освобождает его данные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1049,8 +1066,6 @@ net\enet\enet_packet_create(input_arg1 input_arg2 input_arg3)
 ```c
 ENET_API void enet_packet_destroy ( ENetPacket * )
 ```
-
-Уничтожает packet и освобождает его данные.
 
 **Нативный результат:** `void`.
 
@@ -1070,6 +1085,8 @@ net\enet\enet_packet_destroy(input_arg1)
 <a id="method-capi_f5b2ccadcaf39144"></a>
 ## `enet_packet_resize`
 
+Пытается изменить размер данных в packet до длины, указанной в parameter dataLength.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1082,8 +1099,6 @@ net\enet\enet_packet_destroy(input_arg1)
 ```c
 ENET_API int enet_packet_resize ( ENetPacket * , size_t )
 ```
-
-Пытается изменить размер данных в packet до длины, указанной в parameter dataLength.
 
 **Результат:** 0 в случае успеха, < 0 в случае неудачи.
 
@@ -1115,6 +1130,8 @@ int: succeeded status = 0
 <a id="method-capi_c325e5a3b04d492e"></a>
 ## `enet_peer_disconnect`
 
+Запросите отключение от узла. Событие ENET_EVENT_DISCONNECT будет сгенерировано функцией enet_host_service() после завершения отключения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1125,8 +1142,6 @@ int: succeeded status = 0
 ```c
 ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
 ```
-
-Запросите отключение от узла. Событие ENET_EVENT_DISCONNECT будет сгенерировано функцией enet_host_service() после завершения отключения.
 
 **Нативный результат:** `void`.
 
@@ -1146,6 +1161,8 @@ net\enet\enet_peer_disconnect(input_arg1 input_arg2)
 <a id="method-capi_1950d17151ecb8c9"></a>
 ## `enet_peer_disconnect_later`
 
+Запросите отключение от узла, но только после отправки всех стоящих в очереди исходящих packet. Событие ENET_EVENT_DISCONNECT будет сгенерировано функцией enet_host_service() после завершения отключения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1156,8 +1173,6 @@ net\enet\enet_peer_disconnect(input_arg1 input_arg2)
 ```c
 ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
 ```
-
-Запросите отключение от узла, но только после отправки всех стоящих в очереди исходящих packet. Событие ENET_EVENT_DISCONNECT будет сгенерировано функцией enet_host_service() после завершения отключения.
 
 **Нативный результат:** `void`.
 
@@ -1177,6 +1192,8 @@ net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
 <a id="method-capi_6060085453caaf07"></a>
 ## `enet_peer_disconnect_now`
 
+Принудительно отключиться от узла. Событие ENET_EVENT_DISCONNECT генерироваться не будет. Внешний узел не гарантированно получит уведомление об отключении и сбрасывается сразу после возврата из этой function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1187,8 +1204,6 @@ net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
 ```c
 ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
 ```
-
-Принудительно отключиться от узла. Событие ENET_EVENT_DISCONNECT генерироваться не будет. Внешний узел не гарантированно получит уведомление об отключении и сбрасывается сразу после возврата из этой function.
 
 **Нативный результат:** `void`.
 
@@ -1354,6 +1369,8 @@ net\enet\enet_peer_on_disconnect(input_arg1)
 <a id="method-capi_5c9e4bc633700f75"></a>
 ## `enet_peer_ping`
 
+Отправляет запрос ping партнеру. Запросы ping учитываются в среднем времени прохождения туда и обратно, как указано в field roundTripTime в structure ENetPeer. ENet автоматически проверяет все подключенные узлы через определенные промежутки времени, однако эту function можно вызывать для обеспечения более частых запросов проверки связи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1363,8 +1380,6 @@ net\enet\enet_peer_on_disconnect(input_arg1)
 ```c
 ENET_API void enet_peer_ping ( ENetPeer * )
 ```
-
-Отправляет запрос ping партнеру. Запросы ping учитываются в среднем времени прохождения туда и обратно, как указано в field roundTripTime в structure ENetPeer. ENet автоматически проверяет все подключенные узлы через определенные промежутки времени, однако эту function можно вызывать для обеспечения более частых запросов проверки связи.
 
 **Нативный результат:** `void`.
 
@@ -1384,6 +1399,8 @@ net\enet\enet_peer_ping(input_arg1)
 <a id="method-capi_3c4113e5ab3f07b0"></a>
 ## `enet_peer_ping_interval`
 
+Устанавливает интервал, с которым пинги будут отправляться одноранговому узлу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1395,10 +1412,6 @@ net\enet\enet_peer_ping(input_arg1)
 ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
 ```
 
-Устанавливает интервал, с которым пинги будут отправляться одноранговому узлу.
-
-Пинги используются как для мониторинга работоспособности соединения, так и для динамической регулировки дроссельной заслонки в периоды низкого трафика, чтобы дроссельная заслонка имела разумную реакцию во время пиков трафика.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`enet_peer_ping_interval`](../net.lm2#L8936):**
@@ -1406,6 +1419,13 @@ ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
 ```lm2
 net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Пинги используются как для мониторинга работоспособности соединения, так и для динамической регулировки дроссельной заслонки в периоды низкого трафика, чтобы дроссельная заслонка имела разумную реакцию во время пиков трафика.
+
+</details>
 
 **Реализация C:** [peer.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=ru#line-469)
 
@@ -1518,6 +1538,8 @@ net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input
 <a id="method-capi_289a493a5e43989a"></a>
 ## `enet_peer_receive`
 
+Пытается исключить из очереди любой входящий packet, поставленный в очередь.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1530,8 +1552,6 @@ net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input
 ```c
 ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
 ```
-
-Пытается исключить из очереди любой входящий packet, поставленный в очередь.
 
 **Результат:** pointer на packet или NULL, если нет доступных входящих packet в очереди
 
@@ -1563,6 +1583,8 @@ int: hasAddress address != 0
 <a id="method-capi_00573c214da3068a"></a>
 ## `enet_peer_reset`
 
+Принудительно отключает одноранговый узел. Внешний хост, представленный одноранговым узлом, не уведомляется об отключении, и при его подключении к локальному хосту истечет timeout.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1572,8 +1594,6 @@ int: hasAddress address != 0
 ```c
 ENET_API void enet_peer_reset ( ENetPeer * )
 ```
-
-Принудительно отключает одноранговый узел. Внешний хост, представленный одноранговым узлом, не уведомляется об отключении, и при его подключении к локальному хосту истечет timeout.
 
 **Нативный результат:** `void`.
 
@@ -1621,6 +1641,8 @@ net\enet\enet_peer_reset_queues(input_arg1)
 <a id="method-capi_f0b12ca441a9b669"></a>
 ## `enet_peer_send`
 
+Ставит packet в queue на отправку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1635,10 +1657,6 @@ net\enet\enet_peer_reset_queues(input_arg1)
 ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
 ```
 
-Ставит packet в queue на отправку.
-
-В случае успеха ENet примет на себя владение packet, и поэтому enet_packet_destroy в дальнейшем не следует вызывать к нему. В случае сбоя вызывающая сторона все равно должна уничтожить packet самостоятельно, поскольку ENet не поставила packet в очередь. Вызывающая сторона также может проверить field referenceCount packet после отправки, чтобы проверить, поставил ли ENet packet в очередь и, таким образом, увеличил referenceCount.
-
 **Результат:** 0 в случае успеха < 0 в случае неудачи
 
 **Форма вызова [`enet_peer_send`](../net.lm2#L8978):**
@@ -1646,6 +1664,13 @@ ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
 ```lm2
 net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В случае успеха ENet примет на себя владение packet, и поэтому enet_packet_destroy в дальнейшем не следует вызывать к нему. В случае сбоя вызывающая сторона все равно должна уничтожить packet самостоятельно, поскольку ENet не поставила packet в очередь. Вызывающая сторона также может проверить field referenceCount packet после отправки, чтобы проверить, поставил ли ENet packet в очередь и, таким образом, увеличил referenceCount.
+
+</details>
 
 **Реализация C:** [peer.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=ru#line-107)
 
@@ -1717,6 +1742,8 @@ net\enet\enet_peer_throttle(input_arg1 input_arg2)
 <a id="method-capi_d8eaace214de8a19"></a>
 ## `enet_peer_throttle_configure`
 
+Настраивает parameter дроссельной заслонки для узла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1730,11 +1757,6 @@ net\enet\enet_peer_throttle(input_arg1 input_arg2)
 ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
 ```
 
-Настраивает parameter дроссельной заслонки для узла.
-
-Ненадежные packet отбрасываются ENet в ответ на изменяющиеся условия интернет-соединения с одноранговым узлом.  Регулирование представляет собой вероятность того, что ненадежный packet не будет отброшен и, таким образом, отправлен ENet партнеру.
-Наименьшее среднее время прохождения туда и обратно от отправки надежного packet до получения его подтверждения измеряется в течение времени, заданного parameter интервала в миллисекундах.  Если измеренное время туда и обратно оказывается значительно меньше среднего времени туда и обратно, измеренного за интервал, то вероятность дросселирования увеличивается, чтобы разрешить больший трафик на величину, указанную в parameter ускорения, который является отношением к константе ENET_PEER_PACKET_THROTTLE_SCALE.  Если измеренное время туда и обратно оказывается значительно больше, чем среднее время туда и обратно, измеренное за интервал, то вероятность дросселирования уменьшается, чтобы ограничить трафик на величину, указанную в parameter замедления, который является отношением к константе ENET_PEER_PACKET_THROTTLE_SCALE.  Если дроссель имеет значение ENET_PEER_PACKET_THROTTLE_SCALE, ENet не отбрасывает ненадежные packet, поэтому будет отправлено 100% всех ненадежных packet.  Когда дроссель имеет значение 0, все ненадежные packet отбрасываются ENet, и поэтому будет отправлено 0% всех ненадежных packet.  Промежуточные значения дроссельной заслонки представляют собой промежуточные вероятности между 0% и 100% отправки ненадежных packet.  Ограничения пропускной способности локальных и зарубежных хостов принимаются во внимание для определения разумного предела вероятности дросселирования, выше которого она не должна подниматься даже в самых лучших условиях.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`enet_peer_throttle_configure`](../net.lm2#L8953):**
@@ -1742,6 +1764,19 @@ ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uin
 ```lm2
 net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Ненадежные packet отбрасываются ENet в ответ на изменяющиеся условия интернет-соединения с одноранговым узлом. Регулирование представляет собой вероятность того, что ненадежный packet не будет отброшен и, таким образом, отправлен ENet партнеру. Наименьшее среднее время прохождения туда и обратно от отправки надежного packet до получения его подтверждения измеряется в течение времени, заданного parameter интервала в миллисекундах.
+
+Если измеренное время туда и обратно оказывается значительно меньше среднего времени туда и обратно, измеренного за интервал, то вероятность дросселирования увеличивается, чтобы разрешить больший трафик на величину, указанную в parameter ускорения, который является отношением к константе ENET_PEER_PACKET_THROTTLE_SCALE.
+
+Если измеренное время туда и обратно оказывается значительно больше, чем среднее время туда и обратно, измеренное за интервал, то вероятность дросселирования уменьшается, чтобы ограничить трафик на величину, указанную в parameter замедления, который является отношением к константе ENET_PEER_PACKET_THROTTLE_SCALE. Если дроссель имеет значение ENET_PEER_PACKET_THROTTLE_SCALE, ENet не отбрасывает ненадежные packet, поэтому будет отправлено 100% всех ненадежных packet. Когда дроссель имеет значение 0, все ненадежные packet отбрасываются ENet, и поэтому будет отправлено 0% всех ненадежных packet.
+
+Промежуточные значения дроссельной заслонки представляют собой промежуточные вероятности между 0% и 100% отправки ненадежных packet. Ограничения пропускной способности локальных и зарубежных хостов принимаются во внимание для определения разумного предела вероятности дросселирования, выше которого она не должна подниматься даже в самых лучших условиях.
+
+</details>
 
 **Реализация C:** [peer.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=ru#line-43)
 
@@ -1752,6 +1787,8 @@ net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg
 
 <a id="method-capi_dab361d10782627b"></a>
 ## `enet_peer_timeout`
+
+Устанавливает parameter timeout для однорангового узла.
 
 ### Аргументы
 
@@ -1766,10 +1803,6 @@ net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg
 ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
 ```
 
-Устанавливает parameter timeout для однорангового узла.
-
-parameter timeout управляет тем, как и когда партнер истечет по timeout из-за неспособности подтвердить надежный трафик. В значениях timeout используется экспоненциальный механизм отсрочки, при котором, если надежный packet не подтверждается в пределах, кратных среднему значению RTT плюс допуск на отклонение, timeout будет удваиваться, пока не достигнет установленного предела. Если timeout достигает этого предела и надежные packet были отправлены, но не подтверждены в течение определенного минимального периода времени, партнер будет отключен. Альтернативно, если надежные packet были отправлены, но не подтверждены в течение определенного максимального периода времени, одноранговый узел будет отключен независимо от текущего предельного значения timeout.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`enet_peer_timeout`](../net.lm2#L8962):**
@@ -1777,6 +1810,15 @@ parameter timeout управляет тем, как и когда партнер
 ```lm2
 net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter timeout управляет тем, как и когда партнер истечет по timeout из-за неспособности подтвердить надежный трафик. В значениях timeout используется экспоненциальный механизм отсрочки, при котором, если надежный packet не подтверждается в пределах, кратных среднему значению RTT плюс допуск на отклонение, timeout будет удваиваться, пока не достигнет установленного предела. Если timeout достигает этого предела и надежные packet были отправлены, но не подтверждены в течение определенного минимального периода времени, партнер будет отключен.
+
+Альтернативно, если надежные packet были отправлены, но не подтверждены в течение определенного максимального периода времени, одноранговый узел будет отключен независимо от текущего предельного значения timeout.
+
+</details>
 
 **Реализация C:** [peer.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=ru#line-492)
 
@@ -2394,6 +2436,8 @@ net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
 <a id="method-capi_ba04ff619bdb43b3"></a>
 ## `enet_time_get`
 
+Возвращает время стены в миллисекундах. Его начальное значение не указано, если не установлено иное.
+
 ### Аргументы
 
 Без аргументов.
@@ -2403,8 +2447,6 @@ net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
 ```c
 ENET_API enet_uint32 enet_time_get ( void )
 ```
-
-Возвращает время стены в миллисекундах. Его начальное значение не указано, если не установлено иное.
 
 **Нативный результат:** `enet_uint32`.
 
@@ -2438,6 +2480,8 @@ ReadEnetTimeGet:
 <a id="method-capi_c7933224b6c69530"></a>
 ## `enet_time_set`
 
+Устанавливает текущее время стены в миллисекундах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2447,8 +2491,6 @@ ReadEnetTimeGet:
 ```c
 ENET_API void enet_time_set ( enet_uint32 )
 ```
-
-Устанавливает текущее время стены в миллисекундах.
 
 **Нативный результат:** `void`.
 

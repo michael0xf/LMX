@@ -31,6 +31,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_98e336c155c20086"></a>
 ## `nsgif_create`
 
+Create the NSGIF object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -45,10 +47,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_fmt_t bitmap_fmt , nsgif_t * * gif_out )
 ```
 
-Create the NSGIF object.
-
-exported function documented in nsgif.h
-
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
 **Call shape [`nsgif_create`](../image.lm2#L67336):**
@@ -56,6 +54,13 @@ exported function documented in nsgif.h
 ```lm2
 image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function documented in nsgif.h
+
+</details>
 
 **C implementation:** [gif.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1492)
 
@@ -67,6 +72,8 @@ Source: [gif.c:1491](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 <a id="method-capi_246cd58d9ad18755"></a>
 ## `nsgif_data_complete`
 
+Tell libnsgif that all the gif data has been provided.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -77,7 +84,16 @@ Source: [gif.c:1491](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 void nsgif_data_complete ( nsgif_t * gif )
 ```
 
-Tell libnsgif that all the gif data has been provided.
+**Native result:** `void`.
+
+**Call shape [`nsgif_data_complete`](../image.lm2#L67542):**
+
+```lm2
+image\libnsgif\nsgif_data_complete(input_gif)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Call this after calling `nsgif_data_scan` with the the entire GIF
 source data. You can call `nsgif_data_scan` multiple times up until
@@ -91,13 +107,7 @@ will be more frames supplied in future data).
 
 exported function documented in nsgif.h
 
-**Native result:** `void`.
-
-**Call shape [`nsgif_data_complete`](../image.lm2#L67542):**
-
-```lm2
-image\libnsgif\nsgif_data_complete(input_gif)
-```
+</details>
 
 **C implementation:** [gif.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1767)
 
@@ -108,6 +118,8 @@ Source: [gif.c:1766](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_2c56dfa10ef8b568"></a>
 ## `nsgif_data_scan`
+
+Scan the source image data.
 
 ### Arguments
 
@@ -123,7 +135,16 @@ Source: [gif.c:1766](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data )
 ```
 
-Scan the source image data.
+**Result:** NSGIF_OK on success, or appropriate error otherwise.
+
+**Call shape [`nsgif_data_scan`](../image.lm2#L67416):**
+
+```lm2
+image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This is used to feed the source data into LibNSGIF. This must be called
 before calling `nsgif_frame_decode`.
@@ -147,13 +168,7 @@ So long as at least one frame is available, you can display frames.
 
 exported function documented in nsgif.h
 
-**Result:** NSGIF_OK on success, or appropriate error otherwise.
-
-**Call shape [`nsgif_data_scan`](../image.lm2#L67416):**
-
-```lm2
-image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
-```
+</details>
 
 **C implementation:** [gif.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1612)
 
@@ -165,6 +180,8 @@ Source: [gif.c:1611](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 <a id="method-capi_f91738f806f53732"></a>
 ## `nsgif_destroy`
 
+Free a NSGIF object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -175,10 +192,6 @@ Source: [gif.c:1611](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 void nsgif_destroy ( nsgif_t * gif )
 ```
 
-Free a NSGIF object.
-
-exported function documented in nsgif.h
-
 **Native result:** `void`.
 
 **Call shape [`nsgif_destroy`](../image.lm2#L67548):**
@@ -186,6 +199,13 @@ exported function documented in nsgif.h
 ```lm2
 image\libnsgif\nsgif_destroy(input_gif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function documented in nsgif.h
+
+</details>
 
 **C implementation:** [gif.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1387)
 
@@ -196,6 +216,8 @@ Source: [gif.c:1386](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_bf297ee77f7bb39e"></a>
 ## `nsgif_frame_decode`
+
+Decodes a GIF frame.
 
 ### Arguments
 
@@ -211,10 +233,6 @@ Source: [gif.c:1386](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t * * bitmap )
 ```
 
-Decodes a GIF frame.
-
-exported function documented in nsgif.h
-
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
 **Call shape [`nsgif_frame_decode`](../image.lm2#L67447):**
@@ -222,6 +240,13 @@ exported function documented in nsgif.h
 ```lm2
 image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function documented in nsgif.h
+
+</details>
 
 **C implementation:** [gif.c:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1951)
 
@@ -232,6 +257,8 @@ Source: [gif.c:1950](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_f79d51bb6df6f93e"></a>
 ## `nsgif_frame_prepare`
+
+Prepare to show a frame.
 
 ### Arguments
 
@@ -248,7 +275,16 @@ Source: [gif.c:1950](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t * delay_cs , uint32_t * frame_new )
 ```
 
-Prepare to show a frame.
+**Result:** NSGIF_OK on success, or appropriate error otherwise.
+
+**Call shape [`nsgif_frame_prepare`](../image.lm2#L67400):**
+
+```lm2
+image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If this is the last frame of an animation with a finite loop count, the
 returned `delay_cs` will be `NSGIF_INFINITE`, indicating that the frame
@@ -260,13 +296,7 @@ NSGIF_ERR_END_OF_DATA.
 
 exported function documented in nsgif.h
 
-**Result:** NSGIF_OK on success, or appropriate error otherwise.
-
-**Call shape [`nsgif_frame_prepare`](../image.lm2#L67400):**
-
-```lm2
-image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
-```
+</details>
 
 **C implementation:** [gif.c:1877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1877)
 
@@ -277,6 +307,8 @@ Source: [gif.c:1876](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_033b2f8e2b6ab4f6"></a>
 ## `nsgif_get_frame_info`
+
+Get information about a GIF from an `nsgif_t` object.
 
 ### Arguments
 
@@ -291,10 +323,6 @@ Source: [gif.c:1876](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t frame )
 ```
 
-Get information about a GIF from an `nsgif_t` object.
-
-exported function documented in nsgif.h
-
 **Result:** The gif frame info, or NULL on error.
 
 **Call shape [`nsgif_get_frame_info`](../image.lm2#L67350):**
@@ -302,6 +330,13 @@ exported function documented in nsgif.h
 ```lm2
 image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function documented in nsgif.h
+
+</details>
 
 **C implementation:** [gif.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1994)
 
@@ -312,6 +347,8 @@ Source: [gif.c:1993](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_ee651b4a8b37800a"></a>
 ## `nsgif_get_info`
+
+Get information about a GIF from an `nsgif_t` object.
 
 ### Arguments
 
@@ -325,10 +362,6 @@ Source: [gif.c:1993](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
 ```
 
-Get information about a GIF from an `nsgif_t` object.
-
-exported function documented in nsgif.h
-
 **Result:** The gif info, or NULL on error.
 
 **Call shape [`nsgif_get_info`](../image.lm2#L67521):**
@@ -336,6 +369,13 @@ exported function documented in nsgif.h
 ```lm2
 image\libnsgif\nsgif_get_info(input_gif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function documented in nsgif.h
+
+</details>
 
 **C implementation:** [gif.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1988)
 
@@ -346,6 +386,8 @@ Source: [gif.c:1987](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_7ced7007f6340456"></a>
 ## `nsgif_global_palette`
+
+Get the global colour palette.
 
 ### Arguments
 
@@ -359,7 +401,16 @@ Source: [gif.c:1987](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
 ```
 
-Get the global colour palette.
+**Native result:** `void`.
+
+**Call shape [`nsgif_global_palette`](../image.lm2#L67364):**
+
+```lm2
+image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the GIF has no global colour table, this will return the default
 colour palette.
@@ -368,13 +419,7 @@ Colours in same pixel format as `nsgif_bitmap_t`.
 
 exported function documented in nsgif.h
 
-**Native result:** `void`.
-
-**Call shape [`nsgif_global_palette`](../image.lm2#L67364):**
-
-```lm2
-image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
-```
+</details>
 
 **C implementation:** [gif.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2006)
 
@@ -385,6 +430,8 @@ Source: [gif.c:2005](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_7824027916fd19fc"></a>
 ## `nsgif_local_palette`
+
+Get the local colour palette for a frame.
 
 ### Arguments
 
@@ -401,7 +448,16 @@ Source: [gif.c:2005](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
 ```
 
-Get the local colour palette for a frame.
+**Result:** true if a palette is returned, false otherwise.
+
+**Call shape [`nsgif_local_palette`](../image.lm2#L67382):**
+
+```lm2
+image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Frames may have no local palette. In this case they use the global palette.
 This function returns false if the frame has no local palette.
@@ -410,13 +466,7 @@ Colours in same pixel format as `nsgif_bitmap_t`.
 
 exported function documented in nsgif.h
 
-**Result:** true if a palette is returned, false otherwise.
-
-**Call shape [`nsgif_local_palette`](../image.lm2#L67382):**
-
-```lm2
-image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
-```
+</details>
 
 **C implementation:** [gif.c:2018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2018)
 
@@ -427,6 +477,8 @@ Source: [gif.c:2017](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_5acdbee38771f57c"></a>
 ## `nsgif_reset`
+
+Reset a GIF animation.
 
 ### Arguments
 
@@ -440,13 +492,6 @@ Source: [gif.c:2017](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 nsgif_error nsgif_reset ( nsgif_t * gif )
 ```
 
-Reset a GIF animation.
-
-Some animations are only meant to loop N times, and then show the
-final frame forever. This function resets the loop and frame counters,
-so that the animation can be replayed without the overhead of recreating
-the `nsgif_t` object and rescanning the raw data.
-
 **Result:** NSGIF_OK on success, or appropriate error otherwise.
 
 **Call shape [`nsgif_reset`](../image.lm2#L67533):**
@@ -454,6 +499,16 @@ the `nsgif_t` object and rescanning the raw data.
 ```lm2
 image\libnsgif\nsgif_reset(input_gif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Some animations are only meant to loop N times, and then show the
+final frame forever. This function resets the loop and frame counters,
+so that the animation can be replayed without the overhead of recreating
+the `nsgif_t` object and rescanning the raw data.
+
+</details>
 
 **C implementation:** [gif.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1867)
 
@@ -464,6 +519,8 @@ Source: [nsgif.h:363](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aad
 
 <a id="method-capi_d009b30a7b436657"></a>
 ## `nsgif_set_frame_delay_behaviour`
+
+Configure handling of small frame delays.
 
 ### Arguments
 
@@ -477,7 +534,16 @@ Source: [nsgif.h:363](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aad
 void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint16_t delay_default )
 ```
 
-Configure handling of small frame delays.
+**Native result:** `void`.
+
+**Call shape [`nsgif_set_frame_delay_behaviour`](../image.lm2#L67430):**
+
+```lm2
+image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Historically people created GIFs with a tiny frame delay, however the slow
 hardware of the time meant they actually played much slower. As computers
@@ -499,13 +565,7 @@ specified by the GIF.
 
 exported function documented in nsgif.h
 
-**Native result:** `void`.
-
-**Call shape [`nsgif_set_frame_delay_behaviour`](../image.lm2#L67430):**
-
-```lm2
-image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
-```
+</details>
 
 **C implementation:** [gif.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-1518)
 
@@ -516,6 +576,8 @@ Source: [gif.c:1517](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_2c8edb29c9478e34"></a>
 ## `nsgif_str_disposal`
+
+Convert a disposal method to a string.
 
 ### Arguments
 
@@ -529,10 +591,6 @@ Source: [gif.c:1517](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
 ```
 
-Convert a disposal method to a string.
-
-exported function documented in nsgif.h
-
 **Result:** String representation of given disposal method.
 
 **Call shape [`nsgif_str_disposal`](../image.lm2#L67320):**
@@ -540,6 +598,13 @@ exported function documented in nsgif.h
 ```lm2
 image\libnsgif\nsgif_str_disposal(input_disposal)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function documented in nsgif.h
+
+</details>
 
 **C implementation:** [gif.c:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2065)
 
@@ -550,6 +615,8 @@ Source: [gif.c:2064](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 
 <a id="method-capi_8e35f8b1b5e35732"></a>
 ## `nsgif_strerror`
+
+Convert an error code to a string.
 
 ### Arguments
 
@@ -563,10 +630,6 @@ Source: [gif.c:2064](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadc
 const char * nsgif_strerror ( nsgif_error err )
 ```
 
-Convert an error code to a string.
-
-exported function documented in nsgif.h
-
 **Result:** String representation of given error code.
 
 **Call shape [`nsgif_strerror`](../image.lm2#L67489):**
@@ -574,6 +637,13 @@ exported function documented in nsgif.h
 ```lm2
 image\libnsgif\nsgif_strerror(input_err)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported function documented in nsgif.h
+
+</details>
 
 **C implementation:** [gif.c:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=en#line-2043)
 

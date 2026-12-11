@@ -33,6 +33,8 @@ DetectWebm:
 <a id="method-capi_bf627c39be5dfc64"></a>
 ## `nestegg_destroy`
 
+Уничтожьте context гнезда и освободите связанную memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -42,8 +44,6 @@ DetectWebm:
 ```c
 void nestegg_destroy ( nestegg * context )
 ```
-
-Уничтожьте context гнезда и освободите связанную memory.
 
 **Нативный результат:** `void`.
 
@@ -63,6 +63,8 @@ video\nestegg\nestegg_destroy(input_context)
 <a id="method-capi_bf4e76c6c116bd73"></a>
 ## `nestegg_duration`
 
+Запросите продолжительность медиапотока в наносекундах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -75,8 +77,6 @@ video\nestegg\nestegg_destroy(input_context)
 ```c
 int nestegg_duration ( nestegg * context , uint64_t * duration )
 ```
-
-Запросите продолжительность медиапотока в наносекундах.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -97,6 +97,8 @@ video\nestegg\nestegg_duration(input_context input_duration)
 <a id="method-capi_143237ad0fb250a4"></a>
 ## `nestegg_free_packet`
 
+Уничтожьте nestegg_packet и освободите связанную memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -106,8 +108,6 @@ video\nestegg\nestegg_duration(input_context input_duration)
 ```c
 void nestegg_free_packet ( nestegg_packet * packet )
 ```
-
-Уничтожьте nestegg_packet и освободите связанную memory.
 
 **Нативный результат:** `void`.
 
@@ -127,6 +127,8 @@ video\nestegg\nestegg_free_packet(input_packet)
 <a id="method-capi_9d7e3bfa6b458193"></a>
 ## `nestegg_get_cue_point`
 
+Запросите начальное и конечное offset для определенного кластера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -143,8 +145,6 @@ video\nestegg\nestegg_free_packet(input_packet)
 ```c
 int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64_t max_offset , int64_t * start_pos , int64_t * end_pos , uint64_t * tstamp )
 ```
-
-Запросите начальное и конечное offset для определенного кластера.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -165,6 +165,8 @@ video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_of
 <a id="method-capi_17acc50677033048"></a>
 ## `nestegg_has_cues`
 
+Запросите наличие подсказок.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -176,8 +178,6 @@ video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_of
 ```c
 int nestegg_has_cues ( nestegg * context )
 ```
-
-Запросите наличие подсказок.
 
 **Результат:** 0 В СМИ нет никаких намеков.
 1 В СМИ есть подсказки.
@@ -198,6 +198,8 @@ video\nestegg\nestegg_has_cues(input_context)
 <a id="method-capi_e5ab1d9446f52ebb"></a>
 ## `nestegg_init`
 
+Инициализируйте context Nesteg. Во время инициализации анализатор будет считывать в stream обработки все элементы до тех пор, пока не будет достигнут первый блок мультимедиа. На этом этапе все метаданные трека обработаны.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -212,8 +214,6 @@ video\nestegg\nestegg_has_cues(input_context)
 ```c
 int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , int64_t max_offset )
 ```
-
-Инициализируйте context Nesteg. Во время инициализации анализатор будет считывать в stream обработки все элементы до тех пор, пока не будет достигнут первый блок мультимедиа. На этом этапе все метаданные трека обработаны.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -234,6 +234,8 @@ video\nestegg\nestegg_init(input_context input_io input_callback input_max_offse
 <a id="method-capi_b8c46b23489e6e1d"></a>
 ## `nestegg_offset_seek`
 
+Seek to `offset.` Stream будет искать прямое offset. Должен использоваться для поиска начала кластера; синтаксический анализатор не сможет понять другие offset.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -246,8 +248,6 @@ video\nestegg\nestegg_init(input_context input_io input_callback input_max_offse
 ```c
 int nestegg_offset_seek ( nestegg * context , uint64_t offset )
 ```
-
-Seek to `offset.` Stream будет искать прямое offset. Должен использоваться для поиска начала кластера; синтаксический анализатор не сможет понять другие offset.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -268,6 +268,8 @@ video\nestegg\nestegg_offset_seek(input_context input_offset)
 <a id="method-capi_9def6d9d2205e8dc"></a>
 ## `nestegg_packet_additional_data`
 
+Получите pointer на дополнительные данные с идентификатором `id` дополнительных пакетных данных. Если `id` отсутствует в packet, возвращается -1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -282,8 +284,6 @@ video\nestegg\nestegg_offset_seek(input_context input_offset)
 ```c
 int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id , unsigned char * * data , size_t * length )
 ```
-
-Получите pointer на дополнительные данные с идентификатором `id` дополнительных пакетных данных. Если `id` отсутствует в packet, возвращается -1.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -304,6 +304,8 @@ video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data in
 <a id="method-capi_4c74fcf8cb812ce7"></a>
 ## `nestegg_packet_count`
 
+Запрос количества фрагментов данных, содержащихся в `packet.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -316,8 +318,6 @@ video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data in
 ```c
 int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )
 ```
-
-Запрос количества фрагментов данных, содержащихся в `packet.`.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -338,6 +338,8 @@ video\nestegg\nestegg_packet_count(input_packet input_count)
 <a id="method-capi_737b85f7fb38af76"></a>
 ## `nestegg_packet_data`
 
+Получите pointer на номер фрагмента `item` пакетных данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -352,8 +354,6 @@ video\nestegg\nestegg_packet_count(input_packet input_count)
 ```c
 int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned char * * data , size_t * length )
 ```
-
-Получите pointer на номер фрагмента `item` пакетных данных.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -374,6 +374,8 @@ video\nestegg\nestegg_packet_data(input_packet input_item input_data input_lengt
 <a id="method-capi_d49d119ea0ff5c8e"></a>
 ## `nestegg_packet_discard_padding`
 
+Возвращает discard_padding для данного packet.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -386,8 +388,6 @@ video\nestegg\nestegg_packet_data(input_packet input_item input_data input_lengt
 ```c
 int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard_padding )
 ```
-
-Возвращает discard_padding для данного packet.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -408,6 +408,8 @@ video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
 <a id="method-capi_78230c810cfe533b"></a>
 ## `nestegg_packet_duration`
 
+Запрос продолжительности в наносекундах `packet.`
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -420,8 +422,6 @@ video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
 ```c
 int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )
 ```
-
-Запрос продолжительности в наносекундах `packet.`
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -442,6 +442,8 @@ video\nestegg\nestegg_packet_duration(input_packet input_duration)
 <a id="method-capi_fb7e74564808676f"></a>
 ## `nestegg_packet_encryption`
 
+Запрос, зашифрован ли packet.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -453,8 +455,6 @@ video\nestegg\nestegg_packet_duration(input_packet input_duration)
 ```c
 int nestegg_packet_encryption ( nestegg_packet * packet )
 ```
-
-Запрос, зашифрован ли packet.
 
 **Результат:** #NESTEGG_PACKET_HAS_SIGNAL_BYTE_FALSE Нет byte сигнала, информация о шифровании не считывается из packet.
 #NESTEGG_PACKET_HAS_SIGNAL_BYTE_UNENCRYPTED bit шифрования не установлен, информация о шифровании не считывается из packet.
@@ -478,6 +478,8 @@ video\nestegg\nestegg_packet_encryption(input_packet)
 <a id="method-capi_2a6d5f4302b3a832"></a>
 ## `nestegg_packet_end_offset`
 
+Запросите позицию логического stream после того, как packet будет полностью прочитан. Для packet SimpleBlock это конец блока; для packet BlockGroup это конец всей группы, включая любые элементы BlockDuration, ReferenceBlock и BlockAdditions.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -490,8 +492,6 @@ video\nestegg\nestegg_packet_encryption(input_packet)
 ```c
 int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )
 ```
-
-Запросите позицию логического stream после того, как packet будет полностью прочитан. Для packet SimpleBlock это конец блока; для packet BlockGroup это конец всей группы, включая любые элементы BlockDuration, ReferenceBlock и BlockAdditions.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -512,6 +512,8 @@ video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
 <a id="method-capi_f1fc0486dabc6791"></a>
 ## `nestegg_packet_has_keyframe`
 
+Запросить статус ключевого кадра для данного packet.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -523,8 +525,6 @@ video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
 ```c
 int nestegg_packet_has_keyframe ( nestegg_packet * packet )
 ```
-
-Запросить статус ключевого кадра для данного packet.
 
 **Результат:** #NESTEGG_PACKET_HAS_KEYFRAME_FALSE packet не содержит ключевых кадров.
 #NESTEGG_PACKET_HAS_KEYFRAME_TRUE packet содержит ключевые кадры.
@@ -547,6 +547,8 @@ video\nestegg\nestegg_packet_has_keyframe(input_packet)
 <a id="method-capi_c4695af0858ffc8b"></a>
 ## `nestegg_packet_iv`
 
+Запросите IV для получения зашифрованного packet. Ожидает packet от зашифрованной дорожки и возвращает ошибку, если получен packet, не имеющий сигнала.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -560,8 +562,6 @@ video\nestegg\nestegg_packet_has_keyframe(input_packet)
 ```c
 int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , size_t * length )
 ```
-
-Запросите IV для получения зашифрованного packet. Ожидает packet от зашифрованной дорожки и возвращает ошибку, если получен packet, не имеющий сигнала.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -582,6 +582,8 @@ video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
 <a id="method-capi_8d69ba33acb9ce16"></a>
 ## `nestegg_packet_offsets`
 
+Запросите packet на наличие offset.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -595,8 +597,6 @@ video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
 ```c
 int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partition_offsets , uint8_t * num_offsets )
 ```
-
-Запросите packet на наличие offset.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -617,6 +617,8 @@ video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_
 <a id="method-capi_423ff4390deb92b0"></a>
 ## `nestegg_packet_reference_block`
 
+Возвращает reference_block заданный packet.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -629,8 +631,6 @@ video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_
 ```c
 int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * reference_block )
 ```
-
-Возвращает reference_block заданный packet.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -651,6 +651,8 @@ video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
 <a id="method-capi_e53b4d7e411647eb"></a>
 ## `nestegg_packet_track`
 
+Запросить трек-номер `packet.`
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -663,8 +665,6 @@ video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
 ```c
 int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )
 ```
-
-Запросить трек-номер `packet.`
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -685,6 +685,8 @@ video\nestegg\nestegg_packet_track(input_packet input_track)
 <a id="method-capi_7340c45ae49c9152"></a>
 ## `nestegg_packet_tstamp`
 
+Запросите метку времени в наносекундах для `packet.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -697,8 +699,6 @@ video\nestegg\nestegg_packet_track(input_packet input_track)
 ```c
 int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )
 ```
-
-Запросите метку времени в наносекундах для `packet.`.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -719,6 +719,8 @@ video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
 <a id="method-capi_84009f994768b882"></a>
 ## `nestegg_read_last_packet`
 
+Прочитайте последний packet трека, не затрагивая текущее состояние parser.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -732,8 +734,6 @@ video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
 ```c
 int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_packet * * packet )
 ```
-
-Прочитайте последний packet трека, не затрагивая текущее состояние parser.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -754,6 +754,8 @@ video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
 <a id="method-capi_18b563ab2e1eae7f"></a>
 ## `nestegg_read_packet`
 
+Прочитайте packet медиаданных. packet состоит из одного или нескольких фрагментов данных, связанных с одной дорожкой. nestegg_read_packet следует вызывать в цикле, пока return value — 1, чтобы запустить анализатор stream вперед. @см. nestegg_free_packet
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -766,8 +768,6 @@ video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
 ```c
 int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )
 ```
-
-Прочитайте packet медиаданных. packet состоит из одного или нескольких фрагментов данных, связанных с одной дорожкой. nestegg_read_packet следует вызывать в цикле, пока return value — 1, чтобы запустить анализатор stream вперед. @см. nestegg_free_packet
 
 **Результат:** 1 Дополнительные packet могут быть прочитаны при последующих вызовах.
 0 Конец stream.
@@ -789,6 +789,8 @@ video\nestegg\nestegg_read_packet(input_context input_packet)
 <a id="method-capi_e6da36f56a9a2c5a"></a>
 ## `nestegg_read_reset`
 
+Сбросьте состояние синтаксического анализатора до последнего допустимого состояния перед сбоем nestegg_read_packet.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -800,8 +802,6 @@ video\nestegg\nestegg_read_packet(input_context input_packet)
 ```c
 int nestegg_read_reset ( nestegg * context )
 ```
-
-Сбросьте состояние синтаксического анализатора до последнего допустимого состояния перед сбоем nestegg_read_packet.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -834,6 +834,8 @@ int: matches observed = expected
 <a id="method-capi_2aefd2c70e0dc63b"></a>
 ## `nestegg_read_total_frames_count`
 
+Считайте общее количество frame для дорожки, не затрагивая текущее состояние анализатора.\ Это необходимо вызывать перед любым вызовом nestegg_read_packet!
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -846,8 +848,6 @@ int: matches observed = expected
 ```c
 int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out )
 ```
-
-Считайте общее количество frame для дорожки, не затрагивая текущее состояние анализатора.\ Это необходимо вызывать перед любым вызовом nestegg_read_packet!
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -868,6 +868,8 @@ video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
 <a id="method-capi_66f52b7e9b1664f1"></a>
 ## `nestegg_sniff_mkv`
 
+Попробуйте определить, похож ли buffer на начало файла Mkv.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -880,8 +882,6 @@ video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
 ```c
 int nestegg_sniff_mkv ( unsigned char const * buffer , size_t length )
 ```
-
-Попробуйте определить, похож ли buffer на начало файла Mkv.
 
 **Результат:** 0 Этот файл не является файлом MKV.
 1 Файл имеет формат Mkv Mkv.
@@ -902,6 +902,8 @@ video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
 <a id="method-capi_10edd758cdb5fa82"></a>
 ## `nestegg_sniff_webm`
 
+Попробуйте определить, похож ли buffer на начало файла WebM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -914,8 +916,6 @@ video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
 ```c
 int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )
 ```
-
-Попробуйте определить, похож ли buffer на начало файла WebM.
 
 **Результат:** 0 Этот файл не является файлом WebM.
 1 Это файл WebM.
@@ -936,6 +936,8 @@ video\nestegg\nestegg_sniff_webm(input_buffer input_length)
 <a id="method-capi_0d9c77ab854a72e4"></a>
 ## `nestegg_track_audio_params`
 
+Запросите parameter звука, указанные в `track.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -949,8 +951,6 @@ video\nestegg\nestegg_sniff_webm(input_buffer input_length)
 ```c
 int nestegg_track_audio_params ( nestegg * context , unsigned int track , nestegg_audio_params * params )
 ```
-
-Запросите parameter звука, указанные в `track.`.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -971,6 +971,8 @@ video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
 <a id="method-capi_0026c79e2638eb9e"></a>
 ## `nestegg_track_codec_data`
 
+Получите pointer на номер фрагмента `item` данных инициализации кодека для дорожки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -986,8 +988,6 @@ video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
 ```c
 int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned int item , unsigned char * * data , size_t * length )
 ```
-
-Получите pointer на номер фрагмента `item` данных инициализации кодека для дорожки.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -1008,6 +1008,8 @@ video\nestegg\nestegg_track_codec_data(input_context input_track input_item inpu
 <a id="method-capi_671b2b4e6b37e393"></a>
 ## `nestegg_track_codec_data_count`
 
+Запросите количество фрагментов инициализации кодека для `track.`. Каждый фрагмент данных должен быть передан function инициализации кодека в возвращенном порядке.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1021,8 +1023,6 @@ video\nestegg\nestegg_track_codec_data(input_context input_track input_item inpu
 ```c
 int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , unsigned int * count )
 ```
-
-Запросите количество фрагментов инициализации кодека для `track.`. Каждый фрагмент данных должен быть передан function инициализации кодека в возвращенном порядке.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -1043,6 +1043,8 @@ video\nestegg\nestegg_track_codec_data_count(input_context input_track input_cou
 <a id="method-capi_78dc994acee1cd41"></a>
 ## `nestegg_track_codec_id`
 
+Запросите кодек ID, указанный в `track.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1055,8 +1057,6 @@ video\nestegg\nestegg_track_codec_data_count(input_context input_track input_cou
 ```c
 int nestegg_track_codec_id ( nestegg * context , unsigned int track )
 ```
-
-Запросите кодек ID, указанный в `track.`.
 
 **Результат:** #NESTEGG_CODEC_VP8 Кодек трека: VP8.
 #NESTEGG_CODEC_VP9 Кодек трека: VP9.
@@ -1082,6 +1082,8 @@ video\nestegg\nestegg_track_codec_id(input_context input_track)
 <a id="method-capi_539a23147bacaa97"></a>
 ## `nestegg_track_content_enc_key_id`
 
+Запрос ContentEncKeyId для `track.`. Возвращает ошибку, если трек не зашифрован или не распознан.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1096,8 +1098,6 @@ video\nestegg\nestegg_track_codec_id(input_context input_track)
 ```c
 int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , unsigned char const * * content_enc_key_id , size_t * content_enc_key_id_length )
 ```
-
-Запрос ContentEncKeyId для `track.`. Возвращает ошибку, если трек не зашифрован или не распознан.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -1118,6 +1118,8 @@ video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_c
 <a id="method-capi_733291c55bf38748"></a>
 ## `nestegg_track_count`
 
+Запросите количество дорожек в медиапотоке.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1130,8 +1132,6 @@ video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_c
 ```c
 int nestegg_track_count ( nestegg * context , unsigned int * tracks )
 ```
-
-Запросите количество дорожек в медиапотоке.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -1152,6 +1152,8 @@ video\nestegg\nestegg_track_count(input_context input_tracks)
 <a id="method-capi_7822adac378c2a23"></a>
 ## `nestegg_track_default_duration`
 
+Запросите длительность frame по умолчанию для `track.`. Для видеодорожки это обычно обратная частота frame видео.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1165,8 +1167,6 @@ video\nestegg\nestegg_track_count(input_context input_tracks)
 ```c
 int nestegg_track_default_duration ( nestegg * context , unsigned int track , uint64_t * duration )
 ```
-
-Запросите длительность frame по умолчанию для `track.`. Для видеодорожки это обычно обратная частота frame видео.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -1187,6 +1187,8 @@ video\nestegg\nestegg_track_default_duration(input_context input_track input_dur
 <a id="method-capi_2841089fd82ca616"></a>
 ## `nestegg_track_encoding`
 
+Запросить статус кодировки для `track.`. Если трек имеет несколько кодировок, будет возвращена первая.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1199,8 +1201,6 @@ video\nestegg\nestegg_track_default_duration(input_context input_track input_dur
 ```c
 int nestegg_track_encoding ( nestegg * context , unsigned int track )
 ```
-
-Запросить статус кодировки для `track.`. Если трек имеет несколько кодировок, будет возвращена первая.
 
 **Результат:** #NESTEGG_ENCODING_COMPRESSION Трек сжат, но не зашифрован.
 #NESTEGG_ENCODING_ENCRYPTION Трек зашифрован и сжат.
@@ -1222,6 +1222,8 @@ video\nestegg\nestegg_track_encoding(input_context input_track)
 <a id="method-capi_3e7869317e00aff3"></a>
 ## `nestegg_track_seek`
 
+Поиск от `track` до `tstamp.` Поиск в stream завершится в самой ранней ключевой точке stream, в момент `tstamp.` или раньше. Другие дорожки в stream будут выводить packet с неуказанными, но близкими timestamp.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1235,8 +1237,6 @@ video\nestegg\nestegg_track_encoding(input_context input_track)
 ```c
 int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstamp )
 ```
-
-Поиск от `track` до `tstamp.` Поиск в stream завершится в самой ранней ключевой точке stream, в момент `tstamp.` или раньше. Другие дорожки в stream будут выводить packet с неуказанными, но близкими timestamp.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -1257,6 +1257,8 @@ video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
 <a id="method-capi_8c60cd4a03dcbfe9"></a>
 ## `nestegg_track_type`
 
+Запросите type, указанный в `track.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1269,8 +1271,6 @@ video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
 ```c
 int nestegg_track_type ( nestegg * context , unsigned int track )
 ```
-
-Запросите type, указанный в `track.`.
 
 **Результат:** #NESTEGG_TRACK_VIDEO type дорожки — видео.
 #NESTEGG_TRACK_AUDIO type дорожки — аудио.
@@ -1293,6 +1293,8 @@ video\nestegg\nestegg_track_type(input_context input_track)
 <a id="method-capi_086d87a73a2b1579"></a>
 ## `nestegg_track_video_params`
 
+Запросите parameter видео, указанные `track.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1306,8 +1308,6 @@ video\nestegg\nestegg_track_type(input_context input_track)
 ```c
 int nestegg_track_video_params ( nestegg * context , unsigned int track , nestegg_video_params * params )
 ```
-
-Запросите parameter видео, указанные `track.`.
 
 **Результат:** 0 Успех.
 Ошибка -1.
@@ -1328,6 +1328,8 @@ video\nestegg\nestegg_track_video_params(input_context input_track input_params)
 <a id="method-capi_e8192bcbe59db5ff"></a>
 ## `nestegg_tstamp_scale`
 
+Запросите масштаб tstamp медиапотока в наносекундах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1341,18 +1343,21 @@ video\nestegg\nestegg_track_video_params(input_context input_track input_params)
 int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )
 ```
 
-Запросите масштаб tstamp медиапотока в наносекундах.
-
 **Результат:** 0 Успех.
 Ошибка -1.
-
-Примечание. timestamp, представленные negtegg, масштабируются на это значение перед представлением вызывающему объекту.
 
 **Форма вызова [`nestegg_tstamp_scale`](../video.lm2#L2731):**
 
 ```lm2
 video\nestegg\nestegg_tstamp_scale(input_context input_scale)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. timestamp, представленные negtegg, масштабируются на это значение перед представлением вызывающему объекту.
+
+</details>
 
 **Реализация C:** [nestegg.c:2787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2787)
 

@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_f91225f3e3679465"></a>
 ## `codepage_decode`
 
+Convert BIFF5 string or compressed BIFF8 string to the encoding desired by the workbook. Returns a NUL-terminated string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,8 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 char * codepage_decode ( const char * s , size_t len , xlsWorkBook * pWB )
 ```
-
-Convert BIFF5 string or compressed BIFF8 string to the encoding desired by the workbook. Returns a NUL-terminated string
 
 **Native result:** `char *`.
 
@@ -69,6 +69,8 @@ Source: [xlstool.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_4d6e3214891075f1"></a>
 ## `get_string`
 
+Read and decode string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -83,8 +85,6 @@ Source: [xlstool.c:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 char * get_string ( const char * s , size_t len , BYTE is2 , xlsWorkBook * pWB )
 ```
-
-Read and decode string
 
 **Native result:** `char *`.
 
@@ -104,6 +104,8 @@ Source: [xlstool.c:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_01b131cd2962fa7a"></a>
 ## `transcode_utf16_to_utf8`
 
+Convert unicode string to UTF-8
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -116,8 +118,6 @@ Source: [xlstool.c:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 char * transcode_utf16_to_utf8 ( const char * s , size_t len )
 ```
-
-Convert unicode string to UTF-8
 
 **Native result:** `char *`.
 
@@ -137,6 +137,8 @@ Source: [xlstool.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_be2c6a85a71d6ef9"></a>
 ## `unicode_decode`
 
+Convert unicode string to the encoding desired by the workbook
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -150,8 +152,6 @@ Source: [xlstool.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 char * unicode_decode ( const char * s , size_t len , xlsWorkBook * pWB )
 ```
-
-Convert unicode string to the encoding desired by the workbook
 
 **Native result:** `char *`.
 
@@ -171,6 +171,8 @@ Source: [xlstool.c:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_7c4fafdf5f185b00"></a>
 ## `verbose`
 
+Display string if in debug mode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -180,8 +182,6 @@ Source: [xlstool.c:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 void verbose ( char * str )
 ```
-
-Display string if in debug mode
 
 **Native result:** `void`.
 
@@ -541,6 +541,8 @@ Source: [xlstool.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_522df0bb30c79432"></a>
 ## `xls_open`
 
+Historical API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -553,8 +555,6 @@ Source: [xlstool.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 xlsWorkBook * xls_open ( const char * file , const char * charset )
 ```
-
-Historical API
 
 **Native result:** `xlsWorkBook *`.
 
@@ -607,6 +607,8 @@ Source: [xls.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_c3173d4f986fb965"></a>
 ## `xls_open_file`
 
+Preferred API charset - convert 16bit strings within the spread sheet to this 8-bit encoding (UTF-8 default)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -620,8 +622,6 @@ Source: [xls.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 xlsWorkBook * xls_open_file ( const char * file , const char * charset , xls_error_t * outError )
 ```
-
-Preferred API charset - convert 16bit strings within the spread sheet to this 8-bit encoding (UTF-8 default)
 
 **Native result:** `xlsWorkBook *`.
 
@@ -701,6 +701,8 @@ Source: [xls.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_57b635c37b2d674b"></a>
 ## `xls_row`
 
+utility function
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -713,8 +715,6 @@ Source: [xls.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 xlsRow * xls_row ( xlsWorkSheet * pWS , WORD cellRow )
 ```
-
-utility function
 
 **Native result:** `xlsRow *`.
 
@@ -986,6 +986,8 @@ Source: [xlstool.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_530214781561285b"></a>
 ## `xls_summaryInfo`
 
+http://poi.apache.org/hpsf/internals.html or google "DocumentSummaryInformation and UserDefined Property Sets" and look for MSDN hits
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -997,8 +999,6 @@ Source: [xlstool.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 xlsSummaryInfo * xls_summaryInfo ( xlsWorkBook * pWB )
 ```
-
-http://poi.apache.org/hpsf/internals.html or google "DocumentSummaryInformation and UserDefined Property Sets" and look for MSDN hits
 
 **Native result:** `xlsSummaryInfo *`.
 

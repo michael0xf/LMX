@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_a84d9e26160c5561"></a>
 ## `mdns_announce_multicast`
 
+Send a variable multicast mDNS announcement (as an unsolicited answer) with variable number of records.Buffer must be 32 bit aligned. Returns 0 if success, or <0 if error. Use this on service startup to announce your instance to the local network.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -54,8 +56,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 static inline int mdns_announce_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
 ```
-
-Send a variable multicast mDNS announcement (as an unsolicited answer) with variable number of records.Buffer must be 32 bit aligned. Returns 0 if success, or <0 if error. Use this on service startup to announce your instance to the local network.
 
 **Native result:** `int`.
 
@@ -298,6 +298,8 @@ Source: [mdns.h:1427](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7b
 <a id="method-capi_da7693767397058a"></a>
 ## `mdns_discovery_recv`
 
+Recieve unicast responses to a DNS-SD sent with mdns_discovery_send. Any data will be piped to the given callback for parsing. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of responses parsed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -313,8 +315,6 @@ Source: [mdns.h:1427](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7b
 ```c
 static inline size_t mdns_discovery_recv ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data )
 ```
-
-Recieve unicast responses to a DNS-SD sent with mdns_discovery_send. Any data will be piped to the given callback for parsing. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of responses parsed.
 
 **Native result:** `size_t`.
 
@@ -334,6 +334,8 @@ Source: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_1a17c528ee5ca7a0"></a>
 ## `mdns_discovery_send`
 
+Send a multicast DNS-SD reqeuest on the given socket to discover available services. Returns 0 on success, or <0 if error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -345,8 +347,6 @@ Source: [mdns.h:228](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline int mdns_discovery_send ( int sock )
 ```
-
-Send a multicast DNS-SD reqeuest on the given socket to discover available services. Returns 0 on success, or <0 if error.
 
 **Native result:** `int`.
 
@@ -410,6 +410,8 @@ Source: [mdns.h:529](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_7d9b2d5a0eda1c06"></a>
 ## `mdns_goodbye_multicast`
 
+Send a variable multicast mDNS announcement. Use this on service end for removing the resource from the local network. The records must be identical to the according announcement.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -428,8 +430,6 @@ Source: [mdns.h:529](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline int mdns_goodbye_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
 ```
-
-Send a variable multicast mDNS announcement. Use this on service end for removing the resource from the local network. The records must be identical to the according announcement.
 
 **Native result:** `int`.
 
@@ -587,6 +587,8 @@ Source: [mdns.h:819](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_5571ffa97b189815"></a>
 ## `mdns_multiquery_send`
 
+Send a multicast mDNS query on the given socket for the given service names. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -604,8 +606,6 @@ Source: [mdns.h:819](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 static inline int mdns_multiquery_send ( int sock , const mdns_query_t * query , size_t count , void * buffer , size_t capacity , uint16_t query_id )
 ```
 
-Send a multicast mDNS query on the given socket for the given service names. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries. Each additional service name query consists of a triplet - a record type (mdns_record_type_t), a name string pointer (const char*) and a name length (size_t). The list of variable arguments should be terminated with a record type of 0. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353. Returns the used query ID, or <0 if error.
-
 **Native result:** `int`.
 
 **Call shape [`mdns_multiquery_send`](../net.lm2#L4929):**
@@ -613,6 +613,17 @@ Send a multicast mDNS query on the given socket for the given service names. The
 ```lm2
 net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Send a multicast mDNS query on the given socket for the given service names. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries.
+
+Each additional service name query consists of a triplet - a record type (mdns_record_type_t), a name string pointer (const char*) and a name length (size_t). The list of variable arguments should be terminated with a record type of 0. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353.
+
+Returns the used query ID, or <0 if error.
+
+</details>
 
 **Implementation in header:** [mdns.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1074)
 
@@ -654,6 +665,8 @@ Source: [mdns.h:366](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_37a84d2fbf02d1ca"></a>
 ## `mdns_ntohs`
 
+Implementations
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -665,8 +678,6 @@ Source: [mdns.h:366](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline uint16_t mdns_ntohs ( const void * data )
 ```
-
-Implementations
 
 **Native result:** `uint16_t`.
 
@@ -685,6 +696,8 @@ Source: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 <a id="method-capi_981c2be807c5abac"></a>
 ## `mdns_query_answer_multicast`
+
+Send a variable multicast mDNS query answer to any question with variable number of records. Use the top bit of the query class field (MDNS_UNICAST_RESPONSE) in the query recieved to determine if the answer should be sent unicast (bit set) or multicast (bit not set). Buffer must be 32 bit aligned. Returns 0 if success, or <0 if error.
 
 ### Arguments
 
@@ -705,8 +718,6 @@ Source: [mdns.h:356](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 static inline int mdns_query_answer_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
 ```
 
-Send a variable multicast mDNS query answer to any question with variable number of records. Use the top bit of the query class field (MDNS_UNICAST_RESPONSE) in the query recieved to determine if the answer should be sent unicast (bit set) or multicast (bit not set). Buffer must be 32 bit aligned. Returns 0 if success, or <0 if error.
-
 **Native result:** `int`.
 
 **Call shape [`mdns_query_answer_multicast`](../net.lm2#L4905):**
@@ -724,6 +735,8 @@ Source: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 <a id="method-capi_2cc0bd03e586fe76"></a>
 ## `mdns_query_answer_unicast`
+
+Send a variable unicast mDNS query answer to any question with variable number of records to the given address. Use the top bit of the query class field (MDNS_UNICAST_RESPONSE) in the query recieved to determine if the answer should be sent unicast (bit set) or multicast (bit not set). Buffer must be 32 bit aligned. The record type and name should match the data from the query recieved. Returns 0 if success, or <0 if error.
 
 ### Arguments
 
@@ -750,8 +763,6 @@ Source: [mdns.h:278](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 static inline int mdns_query_answer_unicast ( int sock , const void * address , size_t address_size , void * buffer , size_t capacity , uint16_t query_id , mdns_record_type_t record_type , const char * name , size_t name_length , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
 ```
 
-Send a variable unicast mDNS query answer to any question with variable number of records to the given address. Use the top bit of the query class field (MDNS_UNICAST_RESPONSE) in the query recieved to determine if the answer should be sent unicast (bit set) or multicast (bit not set). Buffer must be 32 bit aligned. The record type and name should match the data from the query recieved. Returns 0 if success, or <0 if error.
-
 **Native result:** `int`.
 
 **Call shape [`mdns_query_answer_unicast`](../net.lm2#L4737):**
@@ -770,6 +781,8 @@ Source: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_72f6900ad2547067"></a>
 ## `mdns_query_recv`
 
+Receive unicast responses to a mDNS query sent with mdns_[multi]query_send, optionally filtering out any responses not matching the given query ID. Set the query ID to 0 to parse all responses, even if it is not matching the query ID set in a specific query. Any data will be piped to the given callback for parsing. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of responses parsed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -786,8 +799,6 @@ Source: [mdns.h:266](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline size_t mdns_query_recv ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data , int query_id )
 ```
-
-Receive unicast responses to a mDNS query sent with mdns_[multi]query_send, optionally filtering out any responses not matching the given query ID. Set the query ID to 0 to parse all responses, even if it is not matching the query ID set in a specific query. Any data will be piped to the given callback for parsing. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of responses parsed.
 
 **Native result:** `size_t`.
 
@@ -807,6 +818,8 @@ Source: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_780cb7c04ca944dc"></a>
 ## `mdns_query_send`
 
+Send a multicast mDNS query on the given socket for the given service name. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353. Returns the used query ID, or <0 if error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -824,8 +837,6 @@ Source: [mdns.h:257](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline int mdns_query_send ( int sock , mdns_record_type_t type , const char * name , size_t length , void * buffer , size_t capacity , uint16_t query_id )
 ```
-
-Send a multicast mDNS query on the given socket for the given service name. The supplied buffer will be used to build the query packet and must be 32 bit aligned. The query ID can be set to non-zero to filter responses, however the RFC states that the query ID SHOULD be set to 0 for multicast queries. The query will request a unicast response if the socket is bound to an ephemeral port, or a multicast response if the socket is bound to mDNS port 5353. Returns the used query ID, or <0 if error.
 
 **Native result:** `int`.
 
@@ -845,6 +856,8 @@ Source: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_a74f2a5478d19ca2"></a>
 ## `mdns_record_parse_a`
 
+Parse an A record, returns the IPv4 address in the record
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -860,8 +873,6 @@ Source: [mdns.h:235](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline struct sockaddr_in * mdns_record_parse_a ( const void * buffer , size_t size , size_t offset , size_t length , struct sockaddr_in * addr )
 ```
-
-Parse an A record, returns the IPv4 address in the record
 
 **Native result:** `struct sockaddr_in *`.
 
@@ -893,6 +904,8 @@ Source: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_200d23e2526dfe95"></a>
 ## `mdns_record_parse_aaaa`
 
+Parse an AAAA record, returns the IPv6 address in the record
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -908,8 +921,6 @@ Source: [mdns.h:314](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline struct sockaddr_in6 * mdns_record_parse_aaaa ( const void * buffer , size_t size , size_t offset , size_t length , struct sockaddr_in6 * addr )
 ```
-
-Parse an AAAA record, returns the IPv6 address in the record
 
 **Native result:** `struct sockaddr_in6 *`.
 
@@ -929,6 +940,8 @@ Source: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_f136557c653d82f0"></a>
 ## `mdns_record_parse_ptr`
 
+Parse records functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -946,10 +959,6 @@ Source: [mdns.h:319](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 static inline mdns_string_t mdns_record_parse_ptr ( const void * buffer , size_t size , size_t offset , size_t length , char * strbuffer , size_t capacity )
 ```
 
-Parse records functions
-
-Parse a PTR record, returns the name in the record
-
 **Native result:** `mdns_string_t`.
 
 **Call shape [`mdns_record_parse_ptr`](../net.lm2#L4605):**
@@ -957,6 +966,13 @@ Parse a PTR record, returns the name in the record
 ```lm2
 net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parse a PTR record, returns the name in the record
+
+</details>
 
 **Implementation in header:** [mdns.h:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-1504)
 
@@ -967,6 +983,8 @@ Source: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 <a id="method-capi_3863965362d81c3a"></a>
 ## `mdns_record_parse_srv`
+
+Parse a SRV record, returns the priority, weight, port and name in the record
 
 ### Arguments
 
@@ -984,8 +1002,6 @@ Source: [mdns.h:302](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline mdns_record_srv_t mdns_record_parse_srv ( const void * buffer , size_t size , size_t offset , size_t length , char * strbuffer , size_t capacity )
 ```
-
-Parse a SRV record, returns the priority, weight, port and name in the record
 
 **Native result:** `mdns_record_srv_t`.
 
@@ -1005,6 +1021,8 @@ Source: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_d68661b4cf425fb7"></a>
 ## `mdns_record_parse_txt`
 
+Parse a TXT record, returns the number of key=value records parsed and stores the key-value pairs in the supplied buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1021,8 +1039,6 @@ Source: [mdns.h:309](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline size_t mdns_record_parse_txt ( const void * buffer , size_t size , size_t offset , size_t length , mdns_record_txt_t * records , size_t capacity )
 ```
-
-Parse a TXT record, returns the number of key=value records parsed and stores the key-value pairs in the supplied buffer
 
 **Native result:** `size_t`.
 
@@ -1112,6 +1128,8 @@ Source: [mdns.h:776](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_3fddaf01b5767298"></a>
 ## `mdns_socket_close`
 
+Close a socket opened with mdns_socket_open_ipv4 and mdns_socket_open_ipv6.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1121,8 +1139,6 @@ Source: [mdns.h:776](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline void mdns_socket_close ( int sock )
 ```
-
-Close a socket opened with mdns_socket_open_ipv4 and mdns_socket_open_ipv6.
 
 **Native result:** `void`.
 
@@ -1155,6 +1171,8 @@ Source: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_46072de6decf85ed"></a>
 ## `mdns_socket_listen`
 
+Listen for incoming multicast DNS-SD and mDNS query requests. The socket should have been opened on port MDNS_PORT using one of the mdns open or setup socket functions. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of queries parsed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1170,8 +1188,6 @@ Source: [mdns.h:211](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline size_t mdns_socket_listen ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data )
 ```
-
-Listen for incoming multicast DNS-SD and mDNS query requests. The socket should have been opened on port MDNS_PORT using one of the mdns open or setup socket functions. Buffer must be 32 bit aligned. Parsing is stopped when callback function returns non-zero. Returns the number of queries parsed.
 
 **Native result:** `size_t`.
 
@@ -1191,6 +1207,8 @@ Source: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_1f6234831ce23796"></a>
 ## `mdns_socket_open_ipv4`
 
+mDNS/DNS-SD public API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1203,14 +1221,6 @@ Source: [mdns.h:215](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 static inline int mdns_socket_open_ipv4 ( const struct sockaddr_in * saddr )
 ```
 
-mDNS/DNS-SD public API
-
-Open and setup a IPv4 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass
-in the appropriate socket address in saddr, otherwise pass a null pointer for INADDR_ANY. To
-send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a
-random user level ephemeral port. To run discovery service listening for incoming discoveries
-and queries, you must set MDNS_PORT as port.
-
 **Native result:** `int`.
 
 **Call shape [`mdns_socket_open_ipv4`](../net.lm2#L5189):**
@@ -1218,6 +1228,17 @@ and queries, you must set MDNS_PORT as port.
 ```lm2
 net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Open and setup a IPv4 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass
+in the appropriate socket address in saddr, otherwise pass a null pointer for INADDR_ANY. To
+send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a
+random user level ephemeral port. To run discovery service listening for incoming discoveries
+and queries, you must set MDNS_PORT as port.
+
+</details>
 
 **Implementation in header:** [mdns.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=en#line-387)
 
@@ -1228,6 +1249,8 @@ Source: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 
 <a id="method-capi_8717cb23910b640f"></a>
 ## `mdns_socket_open_ipv6`
+
+Open and setup a IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for in6addr_any. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
 
 ### Arguments
 
@@ -1240,8 +1263,6 @@ Source: [mdns.h:177](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline int mdns_socket_open_ipv6 ( const struct sockaddr_in6 * saddr )
 ```
-
-Open and setup a IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for in6addr_any. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
 
 **Native result:** `int`.
 
@@ -1261,6 +1282,8 @@ Source: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_f95f9e332768de1b"></a>
 ## `mdns_socket_setup_ipv4`
 
+Setup an already opened IPv4 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for INADDR_ANY. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1273,8 +1296,6 @@ Source: [mdns.h:195](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline int mdns_socket_setup_ipv4 ( int sock , const struct sockaddr_in * saddr )
 ```
-
-Setup an already opened IPv4 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for INADDR_ANY. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
 
 **Native result:** `int`.
 
@@ -1306,6 +1327,8 @@ Source: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_33d90b6d763b00af"></a>
 ## `mdns_socket_setup_ipv6`
 
+Setup an already opened IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for in6addr_any. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1318,8 +1341,6 @@ Source: [mdns.h:187](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline int mdns_socket_setup_ipv6 ( int sock , const struct sockaddr_in6 * saddr )
 ```
-
-Setup an already opened IPv6 socket for mDNS/DNS-SD. To bind the socket to a specific interface, pass in the appropriate socket address in saddr, otherwise pass a null pointer for in6addr_any. To send one-shot discovery requests and queries pass a null pointer or set 0 as port to assign a random user level ephemeral port. To run discovery service listening for incoming discoveries and queries, you must set MDNS_PORT as port.
 
 **Native result:** `int`.
 
@@ -1339,6 +1360,8 @@ Source: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_8e59e636acd9c41b"></a>
 ## `mdns_string_equal`
 
+Compare if two strings are equal. If the strings are equal it returns >0 and the offset variables are updated to the end of the corresponding strings. If the strings are not equal it returns 0 and the offset variables are NOT updated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1355,8 +1378,6 @@ Source: [mdns.h:203](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline int mdns_string_equal ( const void * buffer_lhs , size_t size_lhs , size_t * ofs_lhs , const void * buffer_rhs , size_t size_rhs , size_t * ofs_rhs )
 ```
-
-Compare if two strings are equal. If the strings are equal it returns >0 and the offset variables are updated to the end of the corresponding strings. If the strings are not equal it returns 0 and the offset variables are NOT updated.
 
 **Native result:** `int`.
 
@@ -1376,6 +1397,8 @@ Source: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 <a id="method-capi_642a96e44e5c447d"></a>
 ## `mdns_string_extract`
 
+Internal functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1391,8 +1414,6 @@ Source: [mdns.h:341](https://github.com/mjansson/mdns/blob/a569c4759bd47e0f2a7bf
 ```c
 static inline mdns_string_t mdns_string_extract ( const void * buffer , size_t size , size_t * offset , char * str , size_t capacity )
 ```
-
-Internal functions
 
 **Native result:** `mdns_string_t`.
 

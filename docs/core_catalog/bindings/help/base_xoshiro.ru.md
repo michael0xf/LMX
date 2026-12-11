@@ -30,6 +30,8 @@ FirstDraw:
 <a id="method-capi_f2f92e1e72142ad3"></a>
 ## `c99_gsl_rng_uniform`
 
+Включено по умолчанию в полной математической цели. При этом используются текущие разрешающие реализации, выбранные вместо GPL Cubature.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -41,8 +43,6 @@ FirstDraw:
 ```c
 static inline double c99_gsl_rng_uniform ( lmx_rng * rng )
 ```
-
-Включено по умолчанию в полной математической цели. При этом используются текущие разрешающие реализации, выбранные вместо GPL Cubature.
 
 **Нативный результат:** `double`.
 
@@ -207,6 +207,8 @@ random\xoshiro\lmx_rng_next(input_rng)
 <a id="method-capi_57e95fda36331ea3"></a>
 ## `lmx_rng_seed`
 
+Семена перед первым использованием; SplitMix64 расширяет любое начальное значение 64 до допустимого состояния.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -217,8 +219,6 @@ random\xoshiro\lmx_rng_next(input_rng)
 ```c
 void lmx_rng_seed ( lmx_rng * rng , uint64_t seed )
 ```
-
-Семена перед первым использованием; SplitMix64 расширяет любое начальное значение 64 до допустимого состояния.
 
 **Нативный результат:** `void`.
 
@@ -238,6 +238,8 @@ random\xoshiro\lmx_rng_seed(input_rng input_seed)
 <a id="method-capi_134ad63c085e06c4"></a>
 ## `lmx_rng_uniform`
 
+Равномерный двоичный double в [0, 1),  с использованием старших bit 53.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -249,8 +251,6 @@ random\xoshiro\lmx_rng_seed(input_rng input_seed)
 ```c
 double lmx_rng_uniform ( lmx_rng * rng )
 ```
-
-Равномерный двоичный double в [0, 1),  с использованием старших bit 53.
 
 **Нативный результат:** `double`.
 

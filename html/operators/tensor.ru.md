@@ -352,12 +352,12 @@
 
 - [`tensor\mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L579)
 
+  Объединение нескольких тензоров на определенной оси
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Объединение нескольких тензоров на определенной оси
 
   **Форма вызова [`mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L579):**
 
@@ -375,12 +375,12 @@
 
 - [`tensor\mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L296)
 
+  Изменение размера изображения до определенной цели с использованием билинейной интерполяции
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Изменение размера изображения до определенной цели с использованием билинейной интерполяции
 
   **Форма вызова [`mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L296):**
 
@@ -410,12 +410,12 @@
 
 - [`tensor\mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L444)
 
+  Основная function перестановки, которая выбирает подходящую реализацию
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Основная function перестановки, которая выбирает подходящую реализацию
 
   **Форма вызова [`mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L444):**
 
@@ -433,12 +433,12 @@
 
 - [`tensor\mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L463)
 
+  Измените форму тензора на месте. Старая и новая форма должны быть совместимыми.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Измените форму тензора на месте. Старая и новая форма должны быть совместимыми.
 
   **Форма вызова [`mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L463):**
 
@@ -456,12 +456,12 @@
 
 - [`tensor\mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L509)
 
+  Тензорный срез
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Тензорный срез
 
   **Форма вызова [`mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L509):**
 
@@ -479,12 +479,12 @@
 
 - [`tensor\mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L407)
 
+  Разбить тензор на части `n_split`
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Разбить тензор на части `n_split`
 
   **Форма вызова [`mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L407):**
 
@@ -502,12 +502,12 @@
 
 - [`tensor\mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L874)
 
+  Сжать тензор по заданной оси
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Сжать тензор по заданной оси
 
   **Форма вызова [`mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L874):**
 
@@ -525,12 +525,12 @@
 
 - [`tensor\mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L194)
 
+  Разжать по заданной оси
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Разжать по заданной оси
 
   **Форма вызова [`mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L194):**
 
@@ -796,12 +796,12 @@
 
 - [`tensor\mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L727)
 
+  Поэлементное сложение
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Поэлементное сложение
 
   **Форма вызова [`mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L727):**
 
@@ -819,12 +819,12 @@
 
 - [`tensor\mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L739)
 
+  Поэлементное деление
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Поэлементное деление
 
   **Форма вызова [`mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L739):**
 
@@ -842,12 +842,12 @@
 
 - [`tensor\mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L710)
 
+  Поэлементное возведение в степень
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Поэлементное возведение в степень
 
   **Форма вызова [`mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L710):**
 
@@ -877,12 +877,12 @@
 
 - [`tensor\mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L426)
 
+  Стандартизируйте изображение тензора RGB. И mu, и std должны иметь элементы 3.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Стандартизируйте изображение тензора RGB. И mu, и std должны иметь элементы 3.
 
   **Форма вызова [`mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L426):**
 
@@ -900,12 +900,12 @@
 
 - [`tensor\mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218)
 
+  Местная норма реагирования, представленная в статье AlexNet.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Местная норма реагирования, представленная в статье AlexNet.
 
   **Форма вызова [`mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218):**
 
@@ -923,12 +923,12 @@
 
 - [`tensor\mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L763)
 
+  Поэлементное умножение
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Поэлементное умножение
 
   **Форма вызова [`mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L763):**
 
@@ -946,12 +946,12 @@
 
 - [`tensor\mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L775)
 
+  Поэлементное вычитание
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Поэлементное вычитание
 
   **Форма вызова [`mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L775):**
 
@@ -969,12 +969,12 @@
 
 - [`tensor\mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L790)
 
+  Клонировать тензор. Новый тензор будет управлять собственной областью memory для своих данных.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Клонировать тензор. Новый тензор будет управлять собственной областью memory для своих данных.
 
   **Форма вызова [`mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L790):**
 
@@ -992,12 +992,12 @@
 
 - [`tensor\mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L805)
 
+  Получить количество элементов тензора
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Получить количество элементов тензора
 
   **Форма вызова [`mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L805):**
 
@@ -1015,12 +1015,12 @@
 
 - [`tensor\mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L841)
 
+  Вспомогательная function для печати сводки тензора
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Вспомогательная function для печати сводки тензора
 
   **Форма вызова [`mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L841):**
 
@@ -1038,18 +1038,25 @@
 
 - [`tensor\mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L483)
 
+  Эта function дополняет тензор размерами до 4.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Эта function дополняет тензор размерами до 4.
 
   **Форма вызова [`mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L483):**
 
   ```lm2
   tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  constant_val: значение постоянного заполнения (не используется в режиме отражения).
+
+  </details>
 
   **Реализация в заголовке:** [mint.h:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2271)
 
@@ -1061,12 +1068,12 @@
 
 - [`tensor\mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L863)
 
+  Распечатать представление тензорного содержимого
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Распечатать представление тензорного содержимого
 
   **Форма вызова [`mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L863):**
 
@@ -1084,12 +1091,12 @@
 
 - [`tensor\mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L160)
 
+  4D-тензор с повышенной дискретизацией (NCHW, пакет изображений). Режим масштабирования 0: ближайший, 1: билинейный.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  4D-тензор с повышенной дискретизацией (NCHW, пакет изображений). Режим масштабирования 0: ближайший, 1: билинейный.
 
   **Форма вызова [`mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L160):**
 
@@ -1280,12 +1287,12 @@ TensorElements:
 
 - [`tensor\mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L751)
 
+  Умножение матриц. И a, и b должны иметь размеры 2.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Умножение матриц. И a, и b должны иметь размеры 2.
 
   **Форма вызова [`mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L751):**
 
@@ -1367,12 +1374,12 @@ TensorElements:
 
 - [`tensor\mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L909)
 
+  Аффинное преобразование, т. е. matmul(x, w) + b. Тензор b должен иметь одно измерение с длиной конечного измерения результата matmul. Операция сложения будет транслировать b по первому измерению matmul(x, w).
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Аффинное преобразование, т. е. matmul(x, w) + b. Тензор b должен иметь одно измерение с длиной конечного измерения результата matmul. Операция сложения будет транслировать b по первому измерению matmul(x, w).
 
   **Форма вызова [`mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L909):**
 
@@ -1482,12 +1489,12 @@ TensorElements:
 
 - [`tensor\ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1528)
 
+  stats and update running_mean/running_var (EMA); training=false вместо этого нормализуется с текущей статистикой (оценка/вывод), что соответствует nn.BatchNorm2d.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  stats and update running_mean/running_var (EMA); training=false вместо этого нормализуется с текущей статистикой (оценка/вывод), что соответствует nn.BatchNorm2d.
 
   **Форма вызова [`ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1528):**
 
@@ -1514,12 +1521,12 @@ TensorElements:
 
 - [`tensor\mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L238)
 
+  Найдите максимальные значения по размерам
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Найдите максимальные значения по размерам
 
   **Форма вызова [`mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L238):**
 
@@ -1549,12 +1556,12 @@ TensorElements:
 
 - [`tensor\mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L251)
 
+  Найдите средние значения по измерениям
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Найдите средние значения по измерениям
 
   **Форма вызова [`mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L251):**
 
@@ -1572,12 +1579,12 @@ TensorElements:
 
 - [`tensor\mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L264)
 
+  Найдите минимальные значения по размерам
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Найдите минимальные значения по размерам
 
   **Форма вызова [`mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L264):**
 
@@ -1595,12 +1602,12 @@ TensorElements:
 
 - [`tensor\mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L384)
 
+  Общая function сокращения
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Общая function сокращения
 
   **Форма вызова [`mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L384):**
 
@@ -1618,12 +1625,12 @@ TensorElements:
 
 - [`tensor\mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L277)
 
+  Найдите значения суммы по измерениям
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Найдите значения суммы по измерениям
 
   **Форма вызова [`mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L277):**
 
@@ -1667,12 +1674,12 @@ TensorElements:
 
 - [`tensor\mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L31)
 
+  Выделить тензор без инициализации значения
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Выделить тензор без инициализации значения
 
   **Форма вызова [`mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L31):**
 
@@ -1690,12 +1697,12 @@ TensorElements:
 
 - [`tensor\mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L63)
 
+  Выделите тензор и заполните данные постоянным значением
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Выделите тензор и заполните данные постоянным значением
 
   **Форма вызова [`mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L63):**
 
@@ -1713,12 +1720,12 @@ TensorElements:
 
 - [`tensor\mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L43)
 
+  Выделите тензор и заполните данные случайными значениями в диапазоне от 0 до 1.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Выделите тензор и заполните данные случайными значениями в диапазоне от 0 до 1.
 
   **Форма вызова [`mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L43):**
 
@@ -1736,12 +1743,12 @@ TensorElements:
 
 - [`tensor\mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L83)
 
+  Выделите тензор и заполните данные указанным array значений.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Выделите тензор и заполните данные указанным array значений.
 
   **Форма вызова [`mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L83):**
 
@@ -1759,12 +1766,12 @@ TensorElements:
 
 - [`tensor\mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L852)
 
+  Свободный тензор
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Свободный тензор
 
   **Форма вызова [`mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L852):**
 
@@ -1879,12 +1886,12 @@ TensorElements:
 
 - [`tensor\mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L676)
 
+  Загрузите изображение в виде тензора формы CxHxW. C — количество каналов, H — высота изображения, W — ширина изображения.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Загрузите изображение в виде тензора формы CxHxW. C — количество каналов, H — высота изображения, W — ширина изображения.
 
   **Форма вызова [`mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L676):**
 
@@ -2160,12 +2167,12 @@ TensorElements:
 
 - [`tensor\mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L138)
 
+  Дырявое релю
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Дырявое релю
 
   **Форма вызова [`mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L138):**
 
@@ -2183,12 +2190,12 @@ TensorElements:
 
 - [`tensor\mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L819)
 
+  function активации Relu, версия на месте.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  function активации Relu, версия на месте.
 
   **Форма вызова [`mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L819):**
 
@@ -2219,12 +2226,12 @@ TensorElements:
 
 - [`tensor\mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L830)
 
+  function активации сигмовидной кишки, версия на месте.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  function активации сигмовидной кишки, версия на месте.
 
   **Форма вызова [`mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L830):**
 
@@ -2242,12 +2249,12 @@ TensorElements:
 
 - [`tensor\mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L178)
 
+  софтмакс
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  софтмакс
 
   **Форма вызова [`mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L178):**
 
@@ -2425,12 +2432,12 @@ TensorElements:
 
 - [`tensor\mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L316)
 
+  Адаптивная версия среднего пула. Обычно это позволяет использовать любой произвольный входной размер для получения согласованного размера представления промежуточного уровня.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Адаптивная версия среднего пула. Обычно это позволяет использовать любой произвольный входной размер для получения согласованного размера представления промежуточного уровня.
 
   **Форма вызова [`mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L316):**
 
@@ -2448,12 +2455,12 @@ TensorElements:
 
 - [`tensor\mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L338)
 
+  Средний пул
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Средний пул
 
   **Форма вызова [`mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L338):**
 
@@ -2471,12 +2478,12 @@ TensorElements:
 
 - [`tensor\mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L559)
 
+  Свертка 2d
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Свертка 2d
 
   **Форма вызова [`mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L559):**
 
@@ -2494,12 +2501,12 @@ TensorElements:
 
 - [`tensor\mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L889)
 
+  Объединение путем взятия среднего значения каждого канала и сведения матрицы каждого канала к одному значению, то есть к среднему значению.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Объединение путем взятия среднего значения каждого канала и сведения матрицы каждого канала к одному значению, то есть к среднему значению.
 
   **Форма вызова [`mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L889):**
 
@@ -2517,12 +2524,12 @@ TensorElements:
 
 - [`tensor\mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L360)
 
+  Эта function выполняет максимальное объединение 2D на входном тензоре 4D (format NCHW). Он перемещает ядро ​​по входным данным, выбирая максимальное значение в каждом окне.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Эта function выполняет максимальное объединение 2D на входном тензоре 4D (format NCHW). Он перемещает ядро ​​по входным данным, выбирая максимальное значение в каждом окне.
 
   **Форма вызова [`mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L360):**
 
@@ -2540,12 +2547,12 @@ TensorElements:
 
 - [`tensor\ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2034)
 
+  (заполнение считается нулевым, что соответствует count_include_pad = True по умолчанию PyTorch)
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  (заполнение считается нулевым, что соответствует count_include_pad = True по умолчанию PyTorch)
 
   **Форма вызова [`ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2034):**
 
@@ -2794,12 +2801,12 @@ TensorElements:
 
 - [`tensor\ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650)
 
+  фильтр (без межканального смешивания) — половина по глубине разделяемого по глубине преобразования; затем введите 1x1 ut_conv2d для поточечной половины.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  фильтр (без межканального смешивания) — половина по глубине разделяемого по глубине преобразования; затем введите 1x1 ut_conv2d для поточечной половины.
 
   **Форма вызова [`ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650):**
 
@@ -2838,12 +2845,12 @@ TensorElements:
 
 - [`tensor\ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2681)
 
+  ===================================================== Пулинг ====================================================
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  ===================================================== Пулинг ====================================================
 
   **Форма вызова [`ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2681):**
 
@@ -2862,6 +2869,13 @@ TensorElements:
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  нужны только H,W, которые у вызывающего объекта уже есть из собственной формы x.
+
+  </details>
 
   **Реализация в заголовке:** [utensil.h:2588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2588)
 
@@ -2946,18 +2960,25 @@ TensorElements:
 
 - [`tensor\ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1221)
 
+  ===================================================== LSTM ===================================================== Ванильный однослойный LSTM.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  ===================================================== LSTM ===================================================== Ванильный однослойный LSTM. Два больших matmuls на каждый шаг (x@W_ih, h@W_hh) проходят через ut_matmul, поэтому они выполняются на любом устройстве, на котором указаны веса/входы; Нелинейность стробирования и обновление состояния представляют собой простой цикл CPU, точно так же, как conv1d/conv2d завершают добавление смещения, а Layernorm/batchnorm2d вычисляют свою статистику. Укладка слоев или двунаправленная работа остается на усмотрение вызывающей стороны — соедините два instance ut_lstm вместе.
 
   **Форма вызова [`ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1221):**
 
   ```lm2
   tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ===================================================== LSTM ===================================================== Ванильный однослойный LSTM. Два больших matmuls на каждый шаг (x@W_ih, h@W_hh) проходят через ut_matmul, поэтому они выполняются на любом устройстве, на котором указаны веса/входы; Нелинейность стробирования и обновление состояния представляют собой простой цикл CPU, точно так же, как conv1d/conv2d завершают добавление смещения, а Layernorm/batchnorm2d вычисляют свою статистику. Укладка слоев или двунаправленная работа остается на усмотрение вызывающей стороны — соедините два instance ut_lstm вместе.
+
+  </details>
 
   **Реализация в заголовке:** [utensil.h:1787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1787)
 
@@ -2990,12 +3011,12 @@ TensorElements:
 
 - [`tensor\ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1843)
 
+  cache может быть NULL для прохода только для вывода (состояние шлюза для каждого шага не сохраняется, так же, как и передача NULL в _forward любого другого уровня в этом файле). Возвращает h_seq [T,B,скрытый]; записывает конечное состояние в *h_n/*c_n , если задано (оба новых тензора, которые вызывающий абонент должен освободить).
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  cache может быть NULL для прохода только для вывода (состояние шлюза для каждого шага не сохраняется, так же, как и передача NULL в _forward любого другого уровня в этом файле). Возвращает h_seq [T,B,скрытый]; записывает конечное состояние в *h_n/*c_n , если задано (оба новых тензора, которые вызывающий абонент должен освободить).
 
   **Форма вызова [`ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1843):**
 
@@ -3068,12 +3089,12 @@ TensorElements:
 
 - [`tensor\ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1814)
 
+  состояние в *c_out:[B,hidden] (обязательно; вызывающая сторона владеет возвращенным тензором и обычно передает его обратно как c_prev на следующем шаге).
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  состояние в *c_out:[B,hidden] (обязательно; вызывающая сторона владеет возвращенным тензором и обычно передает его обратно как c_prev на следующем шаге).
 
   **Форма вызова [`ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1814):**
 
@@ -3099,12 +3120,12 @@ TensorElements:
 
 - [`tensor\ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1707)
 
+  выход = x@W + смещение
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  выход = x@W + смещение
 
   **Форма вызова [`ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1707):**
 
@@ -3168,12 +3189,12 @@ TensorElements:
 
 - [`tensor\mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L531)
 
+  Выполнить нормализацию instance
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
   - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-  Выполнить нормализацию instance
 
   **Форма вызова [`mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L531):**
 
@@ -3443,12 +3464,12 @@ TensorElements:
 
 - [`tensor\ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1762)
 
+  обнуленный [B,hidden] тензор на последнем шаге последовательности). Накапливается в dW_ih/dW_hh/db (аккумуляторы, принадлежащие вызывающему абоненту, как и любой другой _backward в этом файле); пишет свежее *dx/*dh_prev/*dc_prev.
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  обнуленный [B,hidden] тензор на последнем шаге последовательности). Накапливается в dW_ih/dW_hh/db (аккумуляторы, принадлежащие вызывающему абоненту, как и любой другой _backward в этом файле); пишет свежее *dx/*dh_prev/*dc_prev.
 
   **Форма вызова [`ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1762):**
 
@@ -3466,12 +3487,12 @@ TensorElements:
 
 - [`tensor\ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1788)
 
+  временной шаг (ноль везде, кроме тех случаев, где фактически используется h_t — например, заполняется только последний срез для классификатора «многие к одному», который читает h_n). Накапливается в dW_ih/dW_hh/db; возвращает dx_seq [T,B,in].
+
   **Условия сборки**
 
   - Используйте проверенную сгенерированную версию utensil.h из LMX::utensil с LMX_UTENSIL_CPU_ONLY=1.
   - Заголовок содержит определения function с внешним связыванием: подключите реализацию ровно в одной native единице трансляции или используйте совместимый набор объявлений без реализаций. LMX::utensil — цель INTERFACE, а не скомпилированная библиотека.
-
-  временной шаг (ноль везде, кроме тех случаев, где фактически используется h_t — например, заполняется только последний срез для классификатора «многие к одному», который читает h_n). Накапливается в dW_ih/dW_hh/db; возвращает dx_seq [T,B,in].
 
   **Форма вызова [`ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1788):**
 

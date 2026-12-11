@@ -66,6 +66,8 @@ Source: [pb_decode.h:210](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_eacca447bf380600"></a>
 ## `pb_decode`
 
+Decode a single protocol buffers message from input stream into a C structure. Returns true on success, false on any failure. The actual struct pointed to by dest must match the description in fields. Callback fields of the destination structure must be initialized by caller. All other fields will be initialized by this function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -80,7 +82,16 @@ Source: [pb_decode.h:210](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 bool pb_decode ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct )
 ```
 
-Decode a single protocol buffers message from input stream into a C structure. Returns true on success, false on any failure. The actual struct pointed to by dest must match the description in fields. Callback fields of the destination structure must be initialized by caller. All other fields will be initialized by this function.
+**Native result:** `bool`.
+
+**Call shape [`pb_decode`](../document.lm2#L7816):**
+
+```lm2
+document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Example usage:
 MyMessage msg = {};
@@ -92,13 +103,7 @@ pb_istream_t stream;
 stream = pb_istream_from_buffer(buffer, count);
 pb_decode(&stream, MyMessage_fields, &msg);
 
-**Native result:** `bool`.
-
-**Call shape [`pb_decode`](../document.lm2#L7816):**
-
-```lm2
-document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
-```
+</details>
 
 **C implementation:** [pb_decode.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1280)
 
@@ -109,6 +114,8 @@ Source: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 <a id="method-capi_d09f8c7bad46bb3c"></a>
 ## `pb_decode_bool`
+
+Decode a bool value in varint format.
 
 ### Arguments
 
@@ -122,10 +129,6 @@ Source: [pb_decode.h:81](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
 ```
-
-Decode a bool value in varint format.
-
-Field decoders
 
 **Native result:** `bool`.
 
@@ -149,6 +152,13 @@ if: flag
 
 After this call the count is 1 for true and 0 for false.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Field decoders
+
+</details>
+
 **C implementation:** [pb_decode.c:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1450)
 
 Source: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L1448) · [pb_decode.h:182](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L182) · [pb_decode.h:183](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L183)
@@ -158,6 +168,8 @@ Source: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a
 
 <a id="method-capi_ec49aebf299e2229"></a>
 ## `pb_decode_double_as_float`
+
+Decode a double value into float variable.
 
 ### Arguments
 
@@ -171,8 +183,6 @@ Source: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a
 ```c
 bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
 ```
-
-Decode a double value into float variable.
 
 **Native result:** `bool`.
 
@@ -192,6 +202,8 @@ Source: [pb_decode.h:204](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_fa118257211c9d67"></a>
 ## `pb_decode_ex`
 
+Extended version of pb_decode, with several options to control the decoding process:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -207,7 +219,16 @@ Source: [pb_decode.h:204](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 bool pb_decode_ex ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct , unsigned int flags )
 ```
 
-Extended version of pb_decode, with several options to control the decoding process:
+**Native result:** `bool`.
+
+**Call shape [`pb_decode_ex`](../document.lm2#L7833):**
+
+```lm2
+document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 PB_DECODE_NOINIT:         Do not initialize the fields to default values.
 This is slightly faster if you do not need the default
@@ -229,13 +250,7 @@ is a better option for compatibility.
 
 Multiple flags can be combined with bitwise or (| operator)
 
-**Native result:** `bool`.
-
-**Call shape [`pb_decode_ex`](../document.lm2#L7833):**
-
-```lm2
-document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
-```
+</details>
 
 **C implementation:** [pb_decode.c:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1252)
 
@@ -246,6 +261,8 @@ Source: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 <a id="method-capi_442a0972c3731f98"></a>
 ## `pb_decode_fixed32`
+
+Decode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
 
 ### Arguments
 
@@ -259,8 +276,6 @@ Source: [pb_decode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
 ```
-
-Decode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
 
 **Native result:** `bool`.
 
@@ -280,6 +295,8 @@ Source: [pb_decode.h:193](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_840a79ecd2f52735"></a>
 ## `pb_decode_fixed64`
 
+Decode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -292,8 +309,6 @@ Source: [pb_decode.h:193](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
 ```
-
-Decode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
 
 **Native result:** `bool`.
 
@@ -313,6 +328,8 @@ Source: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_d9aadb871499d889"></a>
 ## `pb_decode_svarint`
 
+Decode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -325,8 +342,6 @@ Source: [pb_decode.h:198](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
 ```
-
-Decode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
 
 **Native result:** `bool`.
 
@@ -346,6 +361,8 @@ Source: [pb_decode.h:185](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_bc02e1b443fd3ecf"></a>
 ## `pb_decode_tag`
 
+Decode the tag for the next field in the stream. Gives the wire type and field tag. At end of the message, returns false and sets eof to true.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -360,8 +377,6 @@ Source: [pb_decode.h:185](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32_t * tag , bool * eof )
 ```
-
-Decode the tag for the next field in the stream. Gives the wire type and field tag. At end of the message, returns false and sets eof to true.
 
 **Native result:** `bool`.
 
@@ -381,6 +396,8 @@ Source: [pb_decode.h:163](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_d4b0434a59cbbe38"></a>
 ## `pb_decode_varint`
 
+Decode an integer in the varint format. This works for enum, int32, int64, uint32 and uint64 field types.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -393,8 +410,6 @@ Source: [pb_decode.h:163](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
 ```
-
-Decode an integer in the varint format. This works for enum, int32, int64, uint32 and uint64 field types.
 
 **Native result:** `bool`.
 
@@ -414,6 +429,8 @@ Source: [pb_decode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_332269acbc6c4581"></a>
 ## `pb_decode_varint32`
 
+Decode an integer in the varint format. This works for enum, int32, and uint32 field types.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -426,8 +443,6 @@ Source: [pb_decode.h:170](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
 ```
-
-Decode an integer in the varint format. This works for enum, int32, and uint32 field types.
 
 **Native result:** `bool`.
 
@@ -479,6 +494,8 @@ Source: [pb.h:438](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a1
 <a id="method-capi_33f10b4ea11fed0d"></a>
 ## `pb_encode`
 
+Encode a single protocol buffers message from C structure into a stream. Returns true on success, false on any failure. The actual struct pointed to by src_struct must match the description in fields. All required fields in the struct are assumed to have been filled in.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -493,7 +510,16 @@ Source: [pb.h:438](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a1
 bool pb_encode ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
 ```
 
-Encode a single protocol buffers message from C structure into a stream. Returns true on success, false on any failure. The actual struct pointed to by src_struct must match the description in fields. All required fields in the struct are assumed to have been filled in.
+**Native result:** `bool`.
+
+**Call shape [`pb_encode`](../document.lm2#L8069):**
+
+```lm2
+document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Example usage:
 MyMessage msg = {};
@@ -508,13 +534,7 @@ pb_encode(&stream, MyMessage_fields, &msg);
 Encode all fields *
 *******************
 
-**Native result:** `bool`.
-
-**Call shape [`pb_encode`](../document.lm2#L8069):**
-
-```lm2
-document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
-```
+</details>
 
 **C implementation:** [pb_encode.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-521)
 
@@ -525,6 +545,8 @@ Source: [pb_encode.c:517](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 <a id="method-capi_fd5681b3d8d2645f"></a>
 ## `pb_encode_ex`
+
+Extended version of pb_encode, with several options to control the encoding process:
 
 ### Arguments
 
@@ -541,7 +563,16 @@ Source: [pb_encode.c:517](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 bool pb_encode_ex ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct , unsigned int flags )
 ```
 
-Extended version of pb_encode, with several options to control the encoding process:
+**Native result:** `bool`.
+
+**Call shape [`pb_encode_ex`](../document.lm2#L8096):**
+
+```lm2
+document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 PB_ENCODE_DELIMITED:      Prepend the length of message as a varint.
 Corresponds to writeDelimitedTo() in Google's
@@ -552,13 +583,7 @@ NOTE: This behaviour is not supported in most other
 protobuf implementations, so PB_ENCODE_DELIMITED
 is a better option for compatibility.
 
-**Native result:** `bool`.
-
-**Call shape [`pb_encode_ex`](../document.lm2#L8096):**
-
-```lm2
-document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
-```
+</details>
 
 **C implementation:** [pb_encode.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-545)
 
@@ -569,6 +594,8 @@ Source: [pb_encode.h:79](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 
 <a id="method-capi_21725e27a32d82e2"></a>
 ## `pb_encode_fixed32`
+
+Encode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
 
 ### Arguments
 
@@ -582,8 +609,6 @@ Source: [pb_encode.h:79](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
 ```
-
-Encode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
 
 **Native result:** `bool`.
 
@@ -603,6 +628,8 @@ Source: [pb_encode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_88816a066ece8c87"></a>
 ## `pb_encode_fixed64`
 
+Encode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -615,8 +642,6 @@ Source: [pb_encode.h:168](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
 ```
-
-Encode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
 
 **Native result:** `bool`.
 
@@ -636,6 +661,8 @@ Source: [pb_encode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_4d8e57d91903814f"></a>
 ## `pb_encode_float_as_double`
 
+Encode a float value so that it appears like a double in the encoded message.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -648,8 +675,6 @@ Source: [pb_encode.h:173](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
 ```
-
-Encode a float value so that it appears like a double in the encoded message.
 
 **Native result:** `bool`.
 
@@ -669,6 +694,8 @@ Source: [pb_encode.h:179](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_485f0b4ddeac7324"></a>
 ## `pb_encode_string`
 
+Encode a string or bytes type field. For strings, pass strlen(s) as size.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -682,8 +709,6 @@ Source: [pb_encode.h:179](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_t size )
 ```
-
-Encode a string or bytes type field. For strings, pass strlen(s) as size.
 
 **Native result:** `bool`.
 
@@ -703,6 +728,8 @@ Source: [pb_encode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_59ee3ef668f7aa1b"></a>
 ## `pb_encode_submessage`
 
+Encode a submessage field. You need to pass the pb_field_t array and pointer to struct, just like with pb_encode(). This internally encodes the submessage twice, first to calculate message size and then to actually write it out.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -716,8 +743,6 @@ Source: [pb_encode.h:165](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
 ```
-
-Encode a submessage field. You need to pass the pb_field_t array and pointer to struct, just like with pb_encode(). This internally encodes the submessage twice, first to calculate message size and then to actually write it out.
 
 **Native result:** `bool`.
 
@@ -737,6 +762,8 @@ Source: [pb_encode.h:184](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_80b46ca6f04d3e98"></a>
 ## `pb_encode_svarint`
 
+Encode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -749,8 +776,6 @@ Source: [pb_encode.h:184](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
 ```
-
-Encode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
 
 **Native result:** `bool`.
 
@@ -770,6 +795,8 @@ Source: [pb_encode.h:157](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_a54e4a7cd9436da1"></a>
 ## `pb_encode_tag`
 
+Encode field header by manually specifying wire type. You need to use this if you want to write out packed arrays from a callback field.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -783,8 +810,6 @@ Source: [pb_encode.h:157](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t field_number )
 ```
-
-Encode field header by manually specifying wire type. You need to use this if you want to write out packed arrays from a callback field.
 
 **Native result:** `bool`.
 
@@ -804,6 +829,8 @@ Source: [pb_encode.h:145](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_cc645e2bce8325eb"></a>
 ## `pb_encode_tag_for_field`
 
+Encode field header based on type and field number defined in the field structure. Call this from the callback before writing out field contents.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -816,8 +843,6 @@ Source: [pb_encode.h:145](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * field )
 ```
-
-Encode field header based on type and field number defined in the field structure. Call this from the callback before writing out field contents.
 
 **Native result:** `bool`.
 
@@ -837,6 +862,8 @@ Source: [pb_encode.h:141](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_c147d1fb808842eb"></a>
 ## `pb_encode_varint`
 
+Encode an integer in the varint format. This works for bool, enum, int32, int64, uint32 and uint64 field types.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -849,8 +876,6 @@ Source: [pb_encode.h:141](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
 ```
-
-Encode an integer in the varint format. This works for bool, enum, int32, int64, uint32 and uint64 field types.
 
 **Native result:** `bool`.
 
@@ -870,6 +895,8 @@ Source: [pb_encode.h:149](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_eb471c4867fb7323"></a>
 ## `pb_field_iter_begin`
 
+Initialize the field iterator structure to beginning. Returns false if the message type is empty.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -883,8 +910,6 @@ Source: [pb_encode.h:149](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , void * message )
 ```
-
-Initialize the field iterator structure to beginning. Returns false if the message type is empty.
 
 **Native result:** `bool`.
 
@@ -904,6 +929,8 @@ Source: [pb_common.h:14](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 <a id="method-capi_b893e321c12cd883"></a>
 ## `pb_field_iter_begin_const`
 
+Same as pb_field_iter_begin(), but for const message pointer. Note that the pointers in pb_field_iter_t will be non-const but shouldn't be written to when using these functions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -917,8 +944,6 @@ Source: [pb_common.h:14](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , const void * message )
 ```
-
-Same as pb_field_iter_begin(), but for const message pointer. Note that the pointers in pb_field_iter_t will be non-const but shouldn't be written to when using these functions.
 
 **Native result:** `bool`.
 
@@ -938,6 +963,8 @@ Source: [pb_common.h:21](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 <a id="method-capi_578b259e10b59f75"></a>
 ## `pb_field_iter_begin_extension`
 
+Get a field iterator for extension field.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -950,8 +977,6 @@ Source: [pb_common.h:21](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * extension )
 ```
-
-Get a field iterator for extension field.
 
 **Native result:** `bool`.
 
@@ -1002,6 +1027,8 @@ Source: [pb_common.h:25](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 <a id="method-capi_9b9ee467dc069452"></a>
 ## `pb_field_iter_find`
 
+Advance the iterator until it points at a field with the given tag. Returns false if no such field exists.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1014,8 +1041,6 @@ Source: [pb_common.h:25](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
 ```
-
-Advance the iterator until it points at a field with the given tag. Returns false if no such field exists.
 
 **Native result:** `bool`.
 
@@ -1035,6 +1060,8 @@ Source: [pb_common.h:31](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 <a id="method-capi_0ce51e3e884ffe94"></a>
 ## `pb_field_iter_find_extension`
 
+Find a field with type PB_LTYPE_EXTENSION, or return false if not found. There can be only one extension range field per message.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1046,8 +1073,6 @@ Source: [pb_common.h:31](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
 ```
-
-Find a field with type PB_LTYPE_EXTENSION, or return false if not found. There can be only one extension range field per message.
 
 **Native result:** `bool`.
 
@@ -1067,6 +1092,8 @@ Source: [pb_common.h:35](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 <a id="method-capi_b1fbdf1349b110c0"></a>
 ## `pb_field_iter_next`
 
+Advance the iterator to the next field. Returns false when the iterator wraps back to the first field.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1078,8 +1105,6 @@ Source: [pb_common.h:35](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_field_iter_next ( pb_field_iter_t * iter )
 ```
-
-Advance the iterator to the next field. Returns false when the iterator wraps back to the first field.
 
 **Native result:** `bool`.
 
@@ -1099,6 +1124,8 @@ Source: [pb_common.h:27](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 <a id="method-capi_2c2de848b28f8979"></a>
 ## `pb_get_encoded_size`
 
+Encode the message to get the size of the encoded data, but do not store the data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1112,8 +1139,6 @@ Source: [pb_common.h:27](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const void * src_struct )
 ```
-
-Encode the message to get the size of the encoded data, but do not store the data.
 
 **Native result:** `bool`.
 
@@ -1133,6 +1158,8 @@ Source: [pb_encode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 <a id="method-capi_749724f6a09cbfc0"></a>
 ## `pb_istream_from_buffer`
 
+Create an input stream for reading from a memory buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1146,14 +1173,6 @@ Source: [pb_encode.h:99](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 pb_istream_t pb_istream_from_buffer ( const pb_byte_t * buf , size_t msglen )
 ```
 
-Create an input stream for reading from a memory buffer.
-
-msglen should be the actual length of the message, not the full size of
-allocated buffer.
-
-Alternatively, you can use a custom stream that reads directly from e.g.
-a file or a network socket.
-
 **Native result:** `pb_istream_t`.
 
 **Call shape [`pb_istream_from_buffer`](../document.lm2#L7669):**
@@ -1161,6 +1180,17 @@ a file or a network socket.
 ```lm2
 document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+msglen should be the actual length of the message, not the full size of
+allocated buffer.
+
+Alternatively, you can use a custom stream that reads directly from e.g.
+a file or a network socket.
+
+</details>
 
 **C implementation:** [pb_decode.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-143)
 
@@ -1171,6 +1201,8 @@ Source: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 <a id="method-capi_310818ad93097060"></a>
 ## `pb_make_string_substream`
+
+Make a limited-length substream for reading a PB_WT_STRING field.
 
 ### Arguments
 
@@ -1185,11 +1217,6 @@ Source: [pb_decode.h:143](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream )
 ```
 
-Make a limited-length substream for reading a PB_WT_STRING field.
-
-Decode string length from stream and return a substream with limited length.
-Remember to close the substream using pb_close_string_substream().
-
 **Native result:** `bool`.
 
 **Call shape [`pb_make_string_substream`](../document.lm2#L8221):**
@@ -1197,6 +1224,14 @@ Remember to close the substream using pb_close_string_substream().
 ```lm2
 document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Decode string length from stream and return a substream with limited length.
+Remember to close the substream using pb_close_string_substream().
+
+</details>
 
 **C implementation:** [pb_decode.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-365)
 
@@ -1207,6 +1242,8 @@ Source: [pb_decode.c:362](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 <a id="method-capi_8176051447849d37"></a>
 ## `pb_ostream_from_buffer`
+
+Create an output stream for writing into a memory buffer. The number of bytes written can be found in stream.bytes_written after encoding the message.
 
 ### Arguments
 
@@ -1221,11 +1258,6 @@ Source: [pb_decode.c:362](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
 ```
 
-Create an output stream for writing into a memory buffer. The number of bytes written can be found in stream.bytes_written after encoding the message.
-
-Alternatively, you can use a custom stream that writes directly to e.g.
-a file or a network socket.
-
 **Native result:** `pb_ostream_t`.
 
 **Call shape [`pb_ostream_from_buffer`](../document.lm2#L7697):**
@@ -1233,6 +1265,14 @@ a file or a network socket.
 ```lm2
 document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Alternatively, you can use a custom stream that writes directly to e.g.
+a file or a network socket.
+
+</details>
 
 **C implementation:** [pb_encode.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-72)
 
@@ -1243,6 +1283,8 @@ Source: [pb_encode.h:107](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 
 <a id="method-capi_82670cb00e26698b"></a>
 ## `pb_read`
+
+Function to read from a pb_istream_t. You can use this if you need to read some custom header data, or to read data in field callbacks.
 
 ### Arguments
 
@@ -1257,8 +1299,6 @@ Source: [pb_encode.h:107](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
 ```
-
-Function to read from a pb_istream_t. You can use this if you need to read some custom header data, or to read data in field callbacks.
 
 **Native result:** `bool`.
 
@@ -1278,6 +1318,8 @@ Source: [pb_decode.h:153](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_e214601120be9049"></a>
 ## `pb_release`
 
+Release any allocated pointer fields. If you use dynamic allocation, you should call this for any successfully decoded message when you are done with it. If pb_decode() returns with an error, the message is already released.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1288,8 +1330,6 @@ Source: [pb_decode.h:153](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
 ```
-
-Release any allocated pointer fields. If you use dynamic allocation, you should call this for any successfully decoded message when you are done with it. If pb_decode() returns with an error, the message is already released.
 
 **Native result:** `void`.
 
@@ -1309,6 +1349,8 @@ Source: [pb_decode.h:133](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_ce05218773a74065"></a>
 ## `pb_skip_field`
 
+Skip the field payload data, given the wire type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1321,8 +1363,6 @@ Source: [pb_decode.h:133](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
 ```
-
-Skip the field payload data, given the wire type.
 
 **Native result:** `bool`.
 
@@ -1356,6 +1396,8 @@ Source: [pb_decode.h:167](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 <a id="method-capi_a91b7bd7b30e865e"></a>
 ## `pb_validate_utf8`
 
+Validate UTF-8 text string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1367,8 +1409,6 @@ Source: [pb_decode.h:167](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7
 ```c
 bool pb_validate_utf8 ( const char * s )
 ```
-
-Validate UTF-8 text string
 
 **Native result:** `bool`.
 
@@ -1402,6 +1442,8 @@ Source: [pb_common.h:40](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 <a id="method-capi_7cbc287123f968c0"></a>
 ## `pb_write`
 
+Function to write into a pb_ostream_t stream. You can use this if you need to append or prepend some custom headers to the message.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1415,8 +1457,6 @@ Source: [pb_common.h:40](https://github.com/nanopb/nanopb/blob/93550bb52a6216a73
 ```c
 bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
 ```
-
-Function to write into a pb_ostream_t stream. You can use this if you need to append or prepend some custom headers to the message.
 
 **Native result:** `bool`.
 

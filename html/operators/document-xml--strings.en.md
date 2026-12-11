@@ -210,6 +210,15 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   document\xml\libxml2\xmlStrdup(input_cur)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  a strdup for array of xmlChar's. Since they are supposed to be
+  encoded in UTF-8 or an encoding with 8bit based chars, we assume
+  a termination mark of '0'.
+
+  </details>
+
   **C implementation:** [xmlstring.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-72)
 
   Source: [xmlstring.c:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlstring.c#L63) · [xmlstring.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlstring.h#L36)
@@ -231,6 +240,17 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   document\xml\libxml2\xmlStringGetNodeList(input_doc input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  The input is not validated. Syntax errors or references to
+  undeclared entities will be ignored silently with unspecified
+  results.
+
+  </details>
+
   **C implementation:** [tree.c:1283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1283)
 
   Source: [tree.c:1265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L1265) · [tree.h:1237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1237)
@@ -251,6 +271,13 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   ```lm2
   document\xml\libxml2\xmlStringLenGetNodeList(input_doc input_value input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [tree.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1257)
 
@@ -577,7 +604,7 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
 
 - [`document\xml\xmlUTF8Strsub`](../../docs/core_catalog/bindings/document.lm2#L110062)
 
-  Create a substring from a given UTF-8 string Note: positions are given in units of UTF-8 chars
+  Create a substring from a given UTF-8 string
 
   **Result:** a pointer to a newly created string or NULL if the
   start index is out of bounds or a memory allocation failed.
@@ -588,6 +615,15 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   ```lm2
   document\xml\libxml2\xmlUTF8Strsub(input_utf input_start input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a substring from a given UTF-8 string
+
+  Note: positions are given in units of UTF-8 chars
+
+  </details>
 
   **C implementation:** [xmlstring.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-1060)
 
@@ -608,6 +644,17 @@ xmlChar normally stores UTF-8 bytes. Byte length, code-point count and URI repre
   ```lm2
   document\xml\libxml2\xmlUTF8ToIsolat1(input_out input_outlen input_in input_inlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Take a block of UTF-8 chars in and try to convert it to an ISO Latin 1
+  block of chars out.
+
+  The value of `inlen` after return is the number of bytes consumed.
+  The value of `outlen` after return is the number of bytes produced.
+
+  </details>
 
   **C implementation:** [encoding.c:2478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2478)
 
@@ -651,6 +698,17 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlAddEncodingAlias(input_name input_alias)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Registers an alias `alias` for an encoding named `name`. Existing
+  aliases will be overwritten.
+
+  deprecated: This function modifies global state and is not
+  thread-safe. See #xmlCtxtSetCharEncConvImpl for an alternative.
+
+  </details>
 
   **C implementation:** [encoding.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-512)
 
@@ -752,6 +810,17 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlCharEncOutFunc(input_handler input_out input_in)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A first call with `in` set to NULL has to be made to write a BOM.
+
+  When using GNU libiconv, unsupported characters in the output
+  encoding will be automatically replaced with a numeric character
+  reference.
+
+  </details>
+
   **C implementation:** [encoding.c:2100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2100)
 
   Source: [encoding.c:2085](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L2085) · [encoding.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L305)
@@ -790,6 +859,16 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlCleanupCharEncodingHandlers()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function will be made private. Call #xmlCleanupParser
+  to free global state but see the warnings there. #xmlCleanupParser
+  should be only called once at program exit. In most cases, you don't
+  have call cleanup functions at all.
+
+  </details>
+
   **C implementation:** [encoding.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-840)
 
   Source: [encoding.c:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L829) · [encoding.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L240)
@@ -807,6 +886,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlCleanupEncodingAliases()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function modifies global state and is not
+  thread-safe. See #xmlCtxtSetCharEncConvImpl for an alternative.
+
+  </details>
 
   **C implementation:** [encoding.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-446)
 
@@ -829,6 +916,26 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlCreateCharEncodingHandler(input_name input_flags input_impl input_implCtxt input_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  - Built-in handler (UTF-8, UTF-16, ISO-8859-1, ASCII)
+  - Custom implementation if provided
+  - User-registered global handler (deprecated)
+  - iconv if enabled
+  - ICU if enabled
+
+  The handler must be closed with #xmlCharEncCloseFunc.
+
+  If the encoding is UTF-8, a NULL handler and no error code will
+  be returned.
+
+  `flags` can contain XML_ENC_INPUT, XML_ENC_OUTPUT or both.
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [encoding.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1064)
 
   Source: [encoding.c:1036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L1036) · [encoding.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L252)
@@ -849,6 +956,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlDelEncodingAlias(input_alias)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function modifies global state and is not
+  thread-safe. See #xmlCtxtSetCharEncConvImpl for an alternative.
+
+  </details>
+
   **C implementation:** [encoding.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-584)
 
   Source: [encoding.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L574) · [encoding.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L284)
@@ -868,6 +983,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlDetectCharEncoding(input_in input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Guess the encoding of the entity using the first bytes of the entity content
+  according to the non-normative appendix F of the XML-1.0 recommendation.
+
+  </details>
 
   **C implementation:** [encoding.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-390)
 
@@ -890,6 +1013,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlFindCharEncodingHandler(input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlOpenCharEncodingHandler which has better error
+  reporting.
+
+  </details>
+
   **C implementation:** [encoding.c:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1187)
 
   Source: [encoding.c:1175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L1175) · [encoding.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L260)
@@ -908,6 +1039,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlGetCharEncodingHandler(input_enc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlLookupCharEncodingHandler which has better error
+  reporting.
+
+  </details>
 
   **C implementation:** [encoding.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1029)
 
@@ -961,6 +1100,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is not thread-safe.
+
+  </details>
+
   **C implementation:** [encoding.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-473)
 
   Source: [encoding.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L464) · [encoding.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L287)
@@ -1000,6 +1146,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlInitCharEncodingHandlers()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Alias for #xmlInitParser.
+
+  </details>
+
   **C implementation:** [encoding.c:813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-813)
 
   Source: [encoding.c:809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L809) · [encoding.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L232)
@@ -1019,6 +1172,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlIsolat1ToUTF8(input_out input_outlen input_in input_inlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The value of `inlen` after return is the number of bytes consumed.
+  The value of `outlen` after return is the number of bytes produced.
+
+  </details>
 
   **C implementation:** [encoding.c:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2375)
 
@@ -1041,6 +1202,23 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  - Built-in handler (UTF-8, UTF-16, ISO-8859-1, ASCII)
+  - User-registered global handler (deprecated)
+  - iconv if enabled
+  - ICU if enabled
+
+  The handler must be closed with #xmlCharEncCloseFunc.
+
+  If the encoding is UTF-8, a NULL handler and no error code will
+  be returned.
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [encoding.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-985)
 
   Source: [encoding.c:963](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L963) · [encoding.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L245)
@@ -1060,6 +1238,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlNewCharEncodingHandler(input_name input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function modifies global state and is not
+  thread-safe. See #xmlCtxtSetCharEncConvImpl for an alternative.
+
+  </details>
 
   **C implementation:** [encoding.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-701)
 
@@ -1082,6 +1268,23 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlOpenCharEncodingHandler(input_name input_output input_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  - Built-in handler (UTF-8, UTF-16, ISO-8859-1, ASCII)
+  - User-registered global handler (deprecated)
+  - iconv if enabled
+  - ICU if enabled
+
+  The handler must be closed with #xmlCharEncCloseFunc.
+
+  If the encoding is UTF-8, a NULL handler and no error code will
+  be returned.
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [encoding.c:1168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1168)
 
   Source: [encoding.c:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L1145) · [encoding.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/encoding.h#L248)
@@ -1099,6 +1302,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlRegisterCharEncodingHandler(input_handler)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function modifies global state and is not
+  thread-safe. See #xmlCtxtSetCharEncConvImpl for an alternative.
+
+  </details>
 
   **C implementation:** [encoding.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-870)
 
@@ -1183,6 +1394,14 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\apr_util\xml_quote_string(input_p input_s input_quotes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If the string does not contain special characters, it is not
+  duplicated into the pool and the original string is returned.
+
+  </details>
+
   **C implementation:** [apr_xml.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-606)
 
   Source: [apr_xml.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xml.h#L307) · [apr_xml.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xml.h#L317)
@@ -1243,6 +1462,25 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlBuildRelativeURISafe(input_URI input_base input_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  base = "http://site1.com/docs/book1.html"
+  URI input                        URI returned
+  http://site1.com/docs/pic1.gif   pic1.gif
+  http://site2.com/docs/pic1.gif   http://site2.com/docs/pic1.gif
+
+  base = "docs/book1.html"
+  URI input                        URI returned
+  docs/pic1.gif                    pic1.gif
+  docs/img/pic1.gif                img/pic1.gif
+  img/pic1.gif                     ../img/pic1.gif
+  http://site1.com/docs/pic1.gif   http://site1.com/docs/pic1.gif
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [uri.c:2491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2491)
 
   Source: [uri.c:2466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L2466) · [uri.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L62)
@@ -1263,6 +1501,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlBuildURI(input_URI input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.2. Resolving Relative References to Absolute Form
+
+  </details>
 
   **C implementation:** [uri.c:2336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2336)
 
@@ -1285,6 +1530,15 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlBuildURISafe(input_URI input_base input_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  5.2. Resolving Relative References to Absolute Form
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [uri.c:1972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1972)
 
   Source: [uri.c:1955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L1955) · [uri.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L55)
@@ -1304,6 +1558,22 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlCanonicPath(input_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the path contains the substring "://", it is considered a
+  Legacy Extended IRI. Characters which aren't allowed in URIs are
+  escaped.
+
+  Otherwise, the path is considered a filesystem path which is
+  copied without modification.
+
+  The caller is responsible for freeing the memory occupied
+  by the returned string. If there is insufficient memory available, or the
+  argument is NULL, the function returns NULL.
+
+  </details>
 
   **C implementation:** [uri.c:2746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2746)
 
@@ -1415,6 +1685,13 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   document\xml\libxml2\xmlNormalizeURIPath(input_path)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normalization occurs directly on the string, no new allocation is done
+
+  </details>
+
   **C implementation:** [uri.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1555)
 
   Source: [uri.c:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L1545) · [uri.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L92)
@@ -1475,6 +1752,16 @@ Four letters take 5 bytes because é occupies two. The terminating zero is exclu
   ```lm2
   document\xml\libxml2\xmlURIEscape(input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  25 May 2001
+  Uses #xmlParseURI and #xmlURIEscapeStr to try to escape correctly
+  according to RFC2396.
+  - Carl Douglas
+
+  </details>
 
   **C implementation:** [uri.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1713)
 

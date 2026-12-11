@@ -87,6 +87,17 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function allocates an array of variables for the convenience of
+  ::lbfgs function; the function has a requreiemt for a variable array
+  when libLBFGS is built with SSE/SSE2 optimization routines. A user does
+  not have to use this function for libLBFGS built without SSE/SSE2
+  optimization.
+
+  </details>
+
   **C implementation:** [lbfgs.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-227)
 
   Source: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L497) · [lbfgs.h:508](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
@@ -104,6 +115,14 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
   ```lm2
   math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function to fill a parameter structure with the default values
+  and overwrite parameter values if necessary.
+
+  </details>
 
   **C implementation:** [lbfgs.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-244)
 

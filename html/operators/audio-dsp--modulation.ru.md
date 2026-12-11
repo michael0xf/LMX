@@ -39,6 +39,13 @@
   audio\dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object ampmodem
+
+  </details>
+
   **Реализация C:** [ampmodem.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-66)
 
   Источник: [ampmodem.c:62](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/ampmodem.c#L62) · [liquid.h:9398](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9398)
@@ -141,6 +148,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  method доступа
+
+  </details>
+
   **Реализация C:** [ampmodem.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-164)
 
   Источник: [ampmodem.c:163](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/ampmodem.c#L163) · [liquid.h:9415](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9415)
@@ -212,6 +226,13 @@
   ```lm2
   audio\dsp\liquid_dsp\ampmodem_reset(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить все внутренние object
+
+  </details>
 
   **Реализация C:** [ampmodem.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-153)
 
@@ -1004,6 +1025,13 @@
   audio\dsp\liquid_dsp\fskdem_copy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать object
+
+  </details>
+
   **Реализация C:** [fskdem.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=ru#line-139)
 
   Источник: [fskdem.c:138](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskdem.c#L138) · [liquid.h:9249](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9249)
@@ -1021,6 +1049,13 @@
   ```lm2
   audio\dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object fskdem (демодулятор частоты)
+
+  </details>
 
   **Реализация C:** [fskdem.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=ru#line-56)
 
@@ -1130,6 +1165,13 @@
   audio\dsp\liquid_dsp\fskdem_reset(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  состояние сброса
+
+  </details>
+
   **Реализация C:** [fskdem.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=ru#line-191)
 
   Источник: [fskdem.c:190](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskdem.c#L190) · [liquid.h:9258](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9258)
@@ -1147,6 +1189,13 @@
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  frame сборки _check: проверка достоверности данных _fec0: внутренняя прямая коррекция ошибок _fec1: внешняя прямая коррекция ошибок
+
+  </details>
 
   **Реализация C:** [fskframegen.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=ru#line-221)
 
@@ -1180,6 +1229,13 @@
   audio\dsp\liquid_dsp\fskframegen_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object fskframegen
+
+  </details>
+
   **Реализация C:** [fskframegen.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=ru#line-149)
 
   Источник: [fskframegen.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframegen.c#L148) · [liquid.h:6417](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6417)
@@ -1210,6 +1266,13 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить длину frame (количество выборок)
+
+  </details>
+
   **Реализация C:** [fskframegen.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=ru#line-270)
 
   Источник: [fskframegen.c:269](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframegen.c#L269) · [liquid.h:6436](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6436)
@@ -1228,6 +1291,13 @@
   audio\dsp\liquid_dsp\fskframegen_print(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Распечатать внутренние данные object fskframegen
+
+  </details>
+
   **Реализация C:** [fskframegen.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=ru#line-190)
 
   Источник: [fskframegen.c:189](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframegen.c#L189) · [liquid.h:6420](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6420)
@@ -1245,6 +1315,13 @@
   ```lm2
   audio\dsp\liquid_dsp\fskframegen_reset(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить object генератора frame
+
+  </details>
 
   **Реализация C:** [fskframegen.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=ru#line-174)
 
@@ -1281,6 +1358,13 @@
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать синхронизатор frame GMSK
+
+  </details>
 
   **Реализация C:** [fskframesync.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=ru#line-112)
 
@@ -1354,6 +1438,13 @@
   audio\dsp\liquid_dsp\fskframesync_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object синхронизатора frame, освободив всю внутреннюю memory
+
+  </details>
+
   **Реализация C:** [fskframesync.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=ru#line-204)
 
   Источник: [fskframesync.c:203](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframesync.c#L203) · [liquid.h:6457](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6457)
@@ -1408,6 +1499,13 @@
   audio\dsp\liquid_dsp\fskframesync_print(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать внутренности object синхронизатора frame
+
+  </details>
+
   **Реализация C:** [fskframesync.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=ru#line-247)
 
   Источник: [fskframesync.c:246](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/fskframesync.c#L246) · [liquid.h:6460](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6460)
@@ -1425,6 +1523,13 @@
   ```lm2
   audio\dsp\liquid_dsp\fskframesync_reset(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить object синхронизатора frame
+
+  </details>
 
   **Реализация C:** [fskframesync.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=ru#line-271)
 
@@ -1444,6 +1549,13 @@
   audio\dsp\liquid_dsp\fskmod_copy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать object
+
+  </details>
+
   **Реализация C:** [fskmod.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=ru#line-82)
 
   Источник: [fskmod.c:81](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskmod.c#L81) · [liquid.h:9216](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9216)
@@ -1462,6 +1574,13 @@
   audio\dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object fskmod (частотный модулятор)
+
+  </details>
+
   **Реализация C:** [fskmod.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=ru#line-48)
 
   Источник: [fskmod.c:44](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskmod.c#L44) · [liquid.h:9208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9208)
@@ -1479,6 +1598,13 @@
   ```lm2
   audio\dsp\liquid_dsp\fskmod_destroy(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object fskmod
+
+  </details>
 
   **Реализация C:** [fskmod.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=ru#line-100)
 
@@ -1516,6 +1642,13 @@
   audio\dsp\liquid_dsp\fskmod_print(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать внутренние данные object fskmod
+
+  </details>
+
   **Реализация C:** [fskmod.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=ru#line-111)
 
   Источник: [fskmod.c:110](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/fskmod.c#L110) · [liquid.h:9222](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9222)
@@ -1533,6 +1666,13 @@
   ```lm2
   audio\dsp\liquid_dsp\fskmod_reset(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  состояние сброса
+
+  </details>
 
   **Реализация C:** [fskmod.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=ru#line-122)
 
@@ -1562,6 +1702,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gmskdem_copy(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать object
+
+  </details>
 
   **Реализация C:** [gmskdem.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=ru#line-121)
 
@@ -1671,6 +1818,13 @@
   audio\dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить полосу пропускания эквалайзера
+
+  </details>
+
   **Реализация C:** [gmskdem.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=ru#line-204)
 
   Источник: [gmskdem.c:203](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/gmskdem.c#L203) · [liquid.h:9027](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9027)
@@ -1738,6 +1892,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object gmskframegen
+
+  </details>
 
   **Реализация C:** [gmskframegen.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-96)
 
@@ -1911,6 +2072,13 @@
   audio\dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать синхронизатор frame GMSK с parameter по умолчанию (k=2, m=3, bt=0.5)
+
+  </details>
+
   **Реализация C:** [gmskframesync.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-242)
 
   Источник: [gmskframesync.c:239](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/gmskframesync.c#L239) · [liquid.h:6554](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6554)
@@ -1964,6 +2132,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел
+
+  </details>
 
   **Реализация C:** [gmskframesync.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-398)
 
@@ -2105,6 +2280,13 @@
   audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить статистику данных frame
+
+  </details>
+
   **Реализация C:** [gmskframesync.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-386)
 
   Источник: [gmskframesync.c:385](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/gmskframesync.c#L385) · [liquid.h:6567](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6567)
@@ -2139,6 +2321,13 @@
   audio\dsp\liquid_dsp\gmskmod_copy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать object
+
+  </details>
+
   **Реализация C:** [gmskmod.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=ru#line-89)
 
   Источник: [gmskmod.c:88](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/gmskmod.c#L88) · [liquid.h:8984](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8984)
@@ -2156,6 +2345,13 @@
   ```lm2
   audio\dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object gmskmod
+
+  </details>
 
   **Реализация C:** [gmskmod.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=ru#line-50)
 
@@ -2365,6 +2561,13 @@
   audio\dsp\liquid_dsp\modem_create(input__scheme)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  временная прокладка для поддержки обратной совместимости между "modemcf" и "modem"
+
+  </details>
+
   **Реализация C:** [modem.shim.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-30)
 
   Источник: [modem.shim.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/modem.shim.c#L23) · [liquid.h:8869](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8869)
@@ -2393,13 +2596,20 @@
 
 - [`audio\dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17838)
 
-  Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал. Выходные данные представляют собой значение жесткого решения для входной выборки. Это эффективно достигается за счет использования преимуществ симметрии большинства type модуляции. Например, квадратурная и прямоугольная квадратурная амплитудная модуляция с кодированием Грея может использовать поиск пополам независимо от синфазного и квадратурного каналов. Однако схемы произвольной модуляции относительно медленны для больших type модуляции, поскольку демодулятор должен вычислить расстояние между полученной выборкой и всеми возможными символами, чтобы получить оптимальный символ.
+  Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал.
 
   **Форма вызова [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17838):**
 
   ```lm2
   audio\dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал. Выходные данные представляют собой значение жесткого решения для входной выборки. Это эффективно достигается за счет использования преимуществ симметрии большинства type модуляции. Например, квадратурная и прямоугольная квадратурная амплитудная модуляция с кодированием Грея может использовать поиск пополам независимо от синфазного и квадратурного каналов. Однако схемы произвольной модуляции относительно медленны для больших type модуляции, поскольку демодулятор должен вычислить расстояние между полученной выборкой и всеми возможными символами, чтобы получить оптимальный символ.
+
+  </details>
 
   **Реализация C:** [modem.shim.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-60)
 
@@ -2663,13 +2873,20 @@
 
 - [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17915)
 
-  Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал. Выходные данные представляют собой значение жесткого решения для входной выборки. Это эффективно достигается за счет использования преимуществ симметрии большинства type модуляции. Например, квадратурная и прямоугольная квадратурная амплитудная модуляция с кодированием Грея может использовать поиск пополам независимо от синфазного и квадратурного каналов. Однако схемы произвольной модуляции относительно медленны для больших type модуляции, поскольку демодулятор должен вычислить расстояние между полученной выборкой и всеми возможными символами, чтобы получить оптимальный символ.
+  Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал.
 
   **Форма вызова [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L17915):**
 
   ```lm2
   audio\dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал. Выходные данные представляют собой значение жесткого решения для входной выборки. Это эффективно достигается за счет использования преимуществ симметрии большинства type модуляции. Например, квадратурная и прямоугольная квадратурная амплитудная модуляция с кодированием Грея может использовать поиск пополам независимо от синфазного и квадратурного каналов. Однако схемы произвольной модуляции относительно медленны для больших type модуляции, поскольку демодулятор должен вычислить расстояние между полученной выборкой и всеми возможными символами, чтобы получить оптимальный символ.
+
+  </details>
 
   **Реализация C:** [modem_common.proto.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-422)
 

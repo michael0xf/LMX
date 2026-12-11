@@ -49,6 +49,13 @@
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. После очистки context можно использовать повторно, если это необходимо.
+
+  </details>
+
   **Реализация C:** [apr_crypto.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-646)
 
   Источник: [apr_crypto.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L483) · [apr_crypto.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L489)
@@ -68,6 +75,13 @@
   ```lm2
   crypto\apr_util\crypto_shutdown(input_driver)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Ожидается, что после завершения работы function инициализации можно будет вызвать снова.
+
+  </details>
 
   **Реализация C:** [apr_crypto.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-657)
 
@@ -158,6 +172,17 @@
   crypto\mbedtls\mbedtls_error_add(input_high input_low input_file input_line)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно вызвать напрямую, однако обычно она вызывается через макрос #MBEDTLS_ERROR_ADD.
+
+  Хотя нулевое значение не является отрицательным error code, оно по-прежнему является error code (что означает успех) и может сочетаться как с отрицательным error code, так и с другим нулевым значением.
+
+  Примечание. Если инвазивное тестирование включено с помощью #MBEDTLS_TEST_HOOKS, попробуйте также вызвать \link mbedtls_test_hook_error_add \endlink.
+
+  </details>
+
   **Реализация в заголовке:** [error.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Ferror.h&lang=ru#line-142)
 
   Источник: [error.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L124) · [error.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L142)
@@ -177,6 +202,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_high_level_strerr(input_error_code)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает константный pointer на неизменяемую string. Вызывающий не должен пытаться изменить string. Он предназначен для использования в основном для целей ведения журналов.
+
+  </details>
 
   **Реализация C:** [error.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-174)
 
@@ -210,6 +242,13 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает константный pointer на неизменяемую string. Вызывающий не должен пытаться изменить string. Он предназначен для использования в основном для целей ведения журналов.
+
+  </details>
+
   **Реализация C:** [error.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-537)
 
   Источник: [error.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L182) · [error.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L195)
@@ -229,6 +268,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ms_time()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: Определите MBEDTLS_PLATFORM_MS_TIME_ALT, чтобы иметь возможность предоставить альтернативную реализацию.
+
+  предупреждение: эта function возвращает монотонно возрастающее значение времени от времени запуска, которое будет отличаться от платформы к платформе и, возможно, от запуска к запуску процесса.
+
+  </details>
 
   **Реализация C — варианты исходников:** [platform_util.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-223) · [platform_util.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-245)
 
@@ -250,6 +298,18 @@
   crypto\mbedtls\mbedtls_platform_gmtime_r(input_tt input_tm_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function представляет собой thread-safe абстракцию, которая ведет себя аналогично function gmtime_r() из Unix/POSIX.
+
+  Mbed TLS попытается определить базовую платформу и использовать соответствующую базовую реализацию (например,
+  gmtime_r() для POSIX и gmtime_s() для Windows). Если это невозможно, будет использоваться gmtime(). В этом случае вызовы библиотеки к gmtime() будут защищены mutex mbedtls_threading_gmtime_mutex, если MBEDTLS_THREADING_C включен. Рекомендуется, чтобы вызовы извне библиотеки также защищались этим mutex.
+
+  Если MBEDTLS_PLATFORM_GMTIME_R_ALT определен, то Mbed TLS безоговорочно будет использовать альтернативную реализацию для mbedtls_platform_gmtime_r(), предоставленную пользователем во время компиляции.
+
+  </details>
+
   **Реализация C:** [platform_util.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-173)
 
   Источник: [platform_util.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L213) · [platform_util.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform_util.h#L239)
@@ -267,6 +327,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_platform_std_nv_seed_read(input_buf input_buf_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализации по умолчанию для независимых от платформы начальных function используют стандартные файловые function libc для чтения и записи в заранее определенное имя файла.
+
+  </details>
 
   **Реализация C:** [platform.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-293)
 
@@ -301,6 +368,19 @@
   ```lm2
   crypto\mbedtls\mbedtls_platform_teardown(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Демонтаж платформы-заполнителя, который по умолчанию ничего не делает
+
+  Примечание. Эту function следует вызывать после того, как каждый второй модуль Mbed TLS был правильно освобожден с помощью соответствующей function освобождения.
+
+  Его реализация зависит от платформы, и если не предоставлен код, специфичный для платформы, он ничего не делает.
+
+  Примечание. Использование и необходимость этой function зависят от платформы.
+
+  </details>
 
   **Реализация C:** [platform.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-396)
 
@@ -352,6 +432,13 @@
   crypto\mbedtls\mbedtls_strerror(input_errnum input_buffer input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предоставьте фиктивную реализацию, если MBEDTLS_ERROR_C не определен.
+
+  </details>
+
   **Реализация C — варианты исходников:** [error.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-792) · [error.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ferror.c&lang=ru#line-867)
 
   Источник: [error.c:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/error.c#L864) · [error.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/error.h#L156)
@@ -380,6 +467,19 @@
   ```lm2
   crypto\mbedtls\psa_register_se_driver(input_location input_methods)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function предназначена для использования только кодом драйвера, а не кодом приложения. В реализациях с разделением модуля шифрования PSA и приложений эта function должна быть доступна только вызывающим программам, которые работают в том же пространстве memory, что и модуль шифрования, и не должна быть доступна приложениям, работающим в другом пространстве memory.
+
+  Эту function можно вызвать перед psa_crypto_init(). Реализация определяет, можно ли вызывать эту function после psa_crypto_init().
+
+  location — зарезервированное значение.
+
+  Примечание. Реализации хранят метаданные о ключах, включая значение срока службы, которое содержит индикатор местоположения драйвера. Таким образом, от одного экземпляра библиотеки криптографии PSA к следующему, если в storage есть ключ с определенным сроком действия, вы всегда должны регистрировать один и тот же драйвер (или обновленную версию, которая взаимодействует с тем же элементом безопасности) с тем же значением местоположения.
+
+  </details>
 
   **Реализация C:** [psa_crypto_se.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_se.c&lang=ru#line-291)
 
@@ -449,6 +549,14 @@
   crypto\apr_util\crypto_get_driver(input_driver input_name input_params input_result input_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NSS: параметры могут иметь ключи "dir", "key3", "cert7"  и "secmod", за каждым из которых следует знак равенства и значение. Такие пары ключ/значение могут быть разделены пробелом или табуляцией. Если значение содержит пробел, заключите всю пару значений ключа в кавычки: "dir=My Directory".
+  OpenSSL: в настоящее время параметры не поддерживаются.
+
+  </details>
+
   **Реализация C:** [apr_crypto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-241)
 
   Источник: [apr_crypto.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L211) · [apr_crypto.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L229)
@@ -470,6 +578,13 @@
   crypto\mbedtls\mbedtls_timing_get_delay(input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить количество истекших задержек
+
+  </details>
+
   **Реализация C:** [timing.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-121)
 
   Источник: [timing.c:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L118) · [timing.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L65)
@@ -490,6 +605,13 @@
   crypto\mbedtls\mbedtls_timing_get_final_delay(input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите окончательную задержку.
+
+  </details>
+
   **Реализация C:** [timing.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-146)
 
   Источник: [timing.c:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L143) · [timing.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L79)
@@ -509,6 +631,19 @@
   ```lm2
   crypto\mbedtls\mbedtls_timing_get_timer(input_val input_reset)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает прошедшее время в миллисекундах
+
+  предупреждение: может быть изменено без предварительного уведомления
+
+  Примечание. Чтобы инициализировать таймер, вызовите эту function с помощью сброса = 1.
+
+  Определение прошедшего времени и сброс таймера не являются atomic на всех платформах, поэтому после последовательности `{ get_timer(1); ...; time1 = get_timer(1); ...; time2 = get_timer(0) }` значение time1+time2 представляет собой лишь приблизительную задержку с момента первого сброса.
+
+  </details>
 
   **Реализация C — варианты исходников:** [timing.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-64) · [timing.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-84)
 
@@ -542,6 +677,13 @@
   ```
 
   Ноль подтверждает наличие возможности. Код −1 означает, что её нет. При −2 сама проверка не входит в сборку.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: проверяется только соответствие определениям в разделах «Поддержка системы ", "Mbed TLS Modules" and "Mbed TLS Feature Support» в mbedtls_config.h
+
+  </details>
 
   **Реализация C:** [version_features.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fversion_features.c&lang=ru#line-829)
 
@@ -626,6 +768,13 @@
   ```lm2
   crypto\mbedtls\psa_interruptible_get_max_ops()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: это бета-версия API, поэтому она может быть изменена в любой момент. Он не связан обычными обещаниями стабильности интерфейса.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3590)
 
@@ -907,6 +1056,18 @@ MbedMajorVersion:
   crypto\mbedtls\psa_crypto_init()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложения должны вызывать эту function перед вызовом любой другой function в этом модуле.
+
+  Приложения могут вызывать эту function более одного раза. После успешного вызова последующие вызовы гарантированно будут успешными.
+
+  Если приложение вызывает другие function перед вызовом psa_crypto_init(), поведение не определено. Реализациям рекомендуется либо выполнять операцию, как если бы библиотека была инициализирована, либо возвращать
+  #PSA_ERROR_BAD_STATE или другая применимая ошибка. В частности, реализации не должны возвращать статус успеха, если отсутствие инициализации может иметь последствия для безопасности, например, из-за неправильного заполнения генератора случайных чисел.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:8611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8611)
 
   Источник: [crypto.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L78) · [crypto.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L106)
@@ -1146,6 +1307,19 @@ MbedMajorVersion:
   crypto\mbedtls\mbedtls_platform_setup(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Настройка платформы-заполнителя, которая по умолчанию ничего не делает
+
+  Примечание. Эту function следует вызывать перед любыми другими библиотечными function.
+
+  Его реализация зависит от платформы, и если не предоставлен код, специфичный для платформы, он ничего не делает.
+
+  Примечание. Использование и необходимость этой function зависят от платформы.
+
+  </details>
+
   **Реализация C:** [platform.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform.c&lang=ru#line-386)
 
   Источник: [platform.c:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/platform.c#L383) · [platform.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/platform.h#L480)
@@ -1163,6 +1337,21 @@ MbedMajorVersion:
   ```lm2
   crypto\mbedtls\mbedtls_threading_set_alt(input_mutex_init input_mutex_free input_mutex_lock input_mutex_unlock)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mutex_free должен освободить все ресурсы, связанные с mutex.
+  mutex_init уже вызывался, но mutex_free еще не вызывался.
+  Поведение не определено, если mutex не был инициализирован, если он уже уничтожен или в данный момент заблокирован вызывающим thread.
+
+  Установите pointer на function и инициализируйте глобальные mutex.
+
+  предупреждение: `mutex_init` и `mutex_free` не возвращают status code.
+  В случае сбоя `mutex_init` он должен оставить mutex в таком состоянии, чтобы `mutex_lock` надежно возвращал результат.
+  #MBEDTLS_ERR_THREADING_MUTEX_ERROR вызвал этот mutex, и `mutex_free` ничего не сделает.
+
+  </details>
 
   **Реализация C:** [threading.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fthreading.c&lang=ru#line-133)
 
@@ -1182,6 +1371,15 @@ MbedMajorVersion:
   crypto\mbedtls\mbedtls_timing_set_delay(input_data input_int_ms input_fin_ms)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите задержку для просмотра
+
+  примечание: Чтобы установить одиночную задержку, либо используйте `mbedtls_timing_set_timer` напрямую, либо используйте эту function с int_ms == fin_ms..
+
+  </details>
+
   **Реализация C:** [timing.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Ftiming.c&lang=ru#line-106)
 
   Источник: [timing.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/timing.c#L103) · [timing.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/timing.h#L49)
@@ -1199,6 +1397,33 @@ MbedMajorVersion:
   ```lm2
   crypto\mbedtls\psa_interruptible_set_max_ops(input_max_ops)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  psa_sign_interruptible_get_num_ops() и psa_verify_interruptible_get_num_ops() предназначены для помощи в настройке этого значения.
+
+  предупреждение: это бета-версия API, поэтому она может быть изменена в любой момент. Он не связан обычными обещаниями стабильности интерфейса.
+
+  Примечание. Время, необходимое для выполнения одной операции, зависит от реализации и зависит от программного обеспечения, оборудования, алгоритма, type ключа и выбранной кривой. Даже в рамках одной операции последующие операции могут занимать разное количество времени. Единственная гарантия заключается в том, что более низкие значения `max_ops` означают, что function будут блокироваться на меньшее максимальное время. function
+  Примечание. По умолчанию это значение равно
+  #PSA_INTERRUPTIBLE_MAX_OPS_UNLIMITED, что означает, что вся операция будет выполнена за один раз, независимо от количества требуемых операций.
+
+  Примечание. Если для завершения вычисления требуется больше операций, function, выполняющая вычисление, вернет #PSA_OPERATION_INCOMPLETE. В этом случае вызывающая сторона обязана либо выполнить повторный вызов с тем же context операции, пока она не вернет 0 или error code; или вызвать соответствующую function прерывания, если ответ больше не требуется.
+
+  Примечание. Интерпретация `max_ops` также определяется реализацией. В системе жесткого реального времени это может указывать на жесткий срок, поскольку системе реального времени необходима гарантия, что она не будет тратить более X времени, однако в такой реализации необходимо соблюдать осторожность, чтобы избежать ситуации, когда вызовы просто возвращаются, не имея возможности выполнить какую-либо реальную работу в течение отведенного времени.
+
+  В системе, не работающей в реальном времени, реализация может быть более мягкой, но опять же, следует ли интерпретировать это число как жесткий или мягкий предел или даже меньше или равно в отношении операций, выполняемых в одном вызове, определяется реализацией.
+
+  Примечание. Для ключей в локальном storage, когда не применяется драйвер ускорителя, см. также документацию для `mbedtls_ecp_set_max_ops`(), которая в этих случаях является внутренней реализацией.
+
+  предупреждение: в реализациях, которые интерпретируют это число как жесткое ограничение, установите это число слишком маленьким.
+  может привести к бесконечному циклу, в котором каждый вызов приводит к немедленному возврату без выполнения каких-либо операций (поскольку для их выполнения недостаточно времени), и, следовательно, никакой результат никогда не будет достигнут.
+
+  примечание: это относится только к function, в документации которых упоминается, что они могут возвращать
+  #PSA_OPERATION_INCOMPLETE.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3585)
 

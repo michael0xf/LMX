@@ -37,6 +37,8 @@ ComparePrecise:
 <a id="method-capi_87cafad4034d4a0a"></a>
 ## `mpf_abs`
 
+operator знаков
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -49,18 +51,6 @@ ComparePrecise:
 ```c
 int mpf_abs ( mp_float * a , mp_float * b )
 ```
-
-operator знаков
-
-LibTomFloat, библиотека операций с плавающей запятой многократной точности
-
-LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
-
-Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
-
-Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
-
-Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Нативный результат:** `int`.
 
@@ -82,6 +72,21 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+</details>
+
 **Реализация C:** [mpf_abs.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=ru#line-15)
 
 Источник: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_abs.c#L1) · [tomfloat.h:62](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L62) · [tomfloat.h:63](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L63)
@@ -91,6 +96,8 @@ int: matches observed = expected
 
 <a id="method-capi_688b08b1817f98c5"></a>
 ## `mpf_acos`
+
+б = акос(а)
 
 ### Аргументы
 
@@ -105,7 +112,16 @@ int: matches observed = expected
 int mpf_acos ( mp_float * a , mp_float * b )
 ```
 
-б = акос(а)
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_acos`](../number.lm2#L18109):**
+
+```lm2
+number\real\libtomfloat\mpf_acos(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -117,13 +133,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_acos`](../number.lm2#L18109):**
-
-```lm2
-number\real\libtomfloat\mpf_acos(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_acos.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=ru#line-15)
 
@@ -134,6 +144,8 @@ number\real\libtomfloat\mpf_acos(input_a input_b)
 
 <a id="method-capi_ffcea5ccf6129986"></a>
 ## `mpf_add`
+
+в = а + б
 
 ### Аргументы
 
@@ -149,7 +161,16 @@ number\real\libtomfloat\mpf_acos(input_a input_b)
 int mpf_add ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-в = а + б
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_add`](../number.lm2#L18246):**
+
+```lm2
+number\real\libtomfloat\mpf_add(input_a input_b input_c)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -161,13 +182,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_add`](../number.lm2#L18246):**
-
-```lm2
-number\real\libtomfloat\mpf_add(input_a input_b input_c)
-```
+</details>
 
 **Реализация C:** [mpf_add.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=ru#line-15)
 
@@ -178,6 +193,8 @@ number\real\libtomfloat\mpf_add(input_a input_b input_c)
 
 <a id="method-capi_f44fa6912feb2c9e"></a>
 ## `mpf_add_d`
+
+в = а + б
 
 ### Аргументы
 
@@ -193,7 +210,16 @@ number\real\libtomfloat\mpf_add(input_a input_b input_c)
 int mpf_add_d ( mp_float * a , long b , mp_float * c )
 ```
 
-в = а + б
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_add_d`](../number.lm2#L17942):**
+
+```lm2
+number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -205,13 +231,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_add_d`](../number.lm2#L17942):**
-
-```lm2
-number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
-```
+</details>
 
 **Реализация C:** [mpf_add_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=ru#line-15)
 
@@ -222,6 +242,8 @@ number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
 
 <a id="method-capi_e70f465842658115"></a>
 ## `mpf_asin`
+
+б = асин(а)
 
 ### Аргументы
 
@@ -236,7 +258,16 @@ number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
 int mpf_asin ( mp_float * a , mp_float * b )
 ```
 
-б = асин(а)
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_asin`](../number.lm2#L18116):**
+
+```lm2
+number\real\libtomfloat\mpf_asin(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -248,13 +279,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_asin`](../number.lm2#L18116):**
-
-```lm2
-number\real\libtomfloat\mpf_asin(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_asin.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=ru#line-15)
 
@@ -265,6 +290,8 @@ number\real\libtomfloat\mpf_asin(input_a input_b)
 
 <a id="method-capi_fc987d7507330bc2"></a>
 ## `mpf_atan`
+
+б = атан(а)
 
 ### Аргументы
 
@@ -279,10 +306,6 @@ number\real\libtomfloat\mpf_asin(input_a input_b)
 int mpf_atan ( mp_float * a , mp_float * b )
 ```
 
-б = атан(а)
-
-y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpf_atan`](../number.lm2#L18123):**
@@ -290,6 +313,13 @@ y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
 ```lm2
 number\real\libtomfloat\mpf_atan(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
+
+</details>
 
 **Реализация C:** [mpf_atan.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=ru#line-17)
 
@@ -301,6 +331,8 @@ number\real\libtomfloat\mpf_atan(input_a input_b)
 <a id="method-capi_20240fc501ba4d4f"></a>
 ## `mpf_clear`
 
+LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -311,7 +343,16 @@ number\real\libtomfloat\mpf_atan(input_a input_b)
 void mpf_clear ( mp_float * a )
 ```
 
-LibTomFloat, библиотека операций с плавающей запятой многократной точности
+**Нативный результат:** `void`.
+
+**Форма вызова [`mpf_clear`](../number.lm2#L18090):**
+
+```lm2
+number\real\libtomfloat\mpf_clear(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
 
@@ -321,13 +362,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`mpf_clear`](../number.lm2#L18090):**
-
-```lm2
-number\real\libtomfloat\mpf_clear(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_clear.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=ru#line-15)
 
@@ -366,6 +401,8 @@ void mpf_clear_multi ( mp_float * a , ... )
 <a id="method-capi_48095c3c0ba9665c"></a>
 ## `mpf_cmp`
 
+сравнивает
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -379,7 +416,16 @@ void mpf_clear_multi ( mp_float * a , ... )
 int mpf_cmp ( mp_float * a , mp_float * b )
 ```
 
-сравнивает
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_cmp`](../number.lm2#L18130):**
+
+```lm2
+number\real\libtomfloat\mpf_cmp(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -391,13 +437,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_cmp`](../number.lm2#L18130):**
-
-```lm2
-number\real\libtomfloat\mpf_cmp(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_cmp.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=ru#line-15)
 
@@ -408,6 +448,8 @@ number\real\libtomfloat\mpf_cmp(input_a input_b)
 
 <a id="method-capi_2f9408b56a46ad38"></a>
 ## `mpf_cmp_d`
+
+LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
 ### Аргументы
 
@@ -423,7 +465,16 @@ number\real\libtomfloat\mpf_cmp(input_a input_b)
 int mpf_cmp_d ( mp_float * a , long b , int * res )
 ```
 
-LibTomFloat, библиотека операций с плавающей запятой многократной точности
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_cmp_d`](../number.lm2#L17927):**
+
+```lm2
+number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
 
@@ -433,13 +484,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_cmp_d`](../number.lm2#L17927):**
-
-```lm2
-number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
-```
+</details>
 
 **Реализация C:** [mpf_cmp_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=ru#line-15)
 
@@ -450,6 +495,8 @@ number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
 
 <a id="method-capi_f730f5dac6fc7c4d"></a>
 ## `mpf_const_0`
+
+константы
 
 ### Аргументы
 
@@ -462,10 +509,6 @@ number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
 ```c
 int mpf_const_0 ( mp_float * a )
 ```
-
-константы
-
-ноль определяется как 0 * 2^1
 
 **Нативный результат:** `int`.
 
@@ -487,6 +530,13 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+ноль определяется как 0 * 2^1
+
+</details>
+
 **Реализация C:** [mpf_const_0.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=ru#line-16)
 
 Источник: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_0.c#L15) · [tomfloat.h:42](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L42) · [tomfloat.h:43](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L43)
@@ -496,6 +546,8 @@ int: matches observed = expected
 
 <a id="method-capi_98ca656df55090da"></a>
 ## `mpf_const_1pi`
+
+1/Пи
 
 ### Аргументы
 
@@ -509,7 +561,16 @@ int: matches observed = expected
 int mpf_const_1pi ( mp_float * a )
 ```
 
-1/Пи
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_1pi`](../number.lm2#L18003):**
+
+```lm2
+number\real\libtomfloat\mpf_const_1pi(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -521,13 +582,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_1pi`](../number.lm2#L18003):**
-
-```lm2
-number\real\libtomfloat\mpf_const_1pi(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_1pi.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=ru#line-15)
 
@@ -538,6 +593,8 @@ number\real\libtomfloat\mpf_const_1pi(input_a)
 
 <a id="method-capi_7b0ed449f1d4ffcc"></a>
 ## `mpf_const_1r2`
+
+1/кв.(2)
 
 ### Аргументы
 
@@ -551,7 +608,16 @@ number\real\libtomfloat\mpf_const_1pi(input_a)
 int mpf_const_1r2 ( mp_float * a )
 ```
 
-1/кв.(2)
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_1r2`](../number.lm2#L18009):**
+
+```lm2
+number\real\libtomfloat\mpf_const_1r2(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -563,13 +629,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_1r2`](../number.lm2#L18009):**
-
-```lm2
-number\real\libtomfloat\mpf_const_1r2(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_1r2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=ru#line-15)
 
@@ -580,6 +640,8 @@ number\real\libtomfloat\mpf_const_1r2(input_a)
 
 <a id="method-capi_7aa952d7cb6ac57f"></a>
 ## `mpf_const_2pi`
+
+2/Пи
 
 ### Аргументы
 
@@ -593,7 +655,16 @@ number\real\libtomfloat\mpf_const_1r2(input_a)
 int mpf_const_2pi ( mp_float * a )
 ```
 
-2/Пи
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_2pi`](../number.lm2#L18015):**
+
+```lm2
+number\real\libtomfloat\mpf_const_2pi(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -605,13 +676,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_2pi`](../number.lm2#L18015):**
-
-```lm2
-number\real\libtomfloat\mpf_const_2pi(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_2pi.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=ru#line-15)
 
@@ -622,6 +687,8 @@ number\real\libtomfloat\mpf_const_2pi(input_a)
 
 <a id="method-capi_c333f3df8b97b454"></a>
 ## `mpf_const_2rpi`
+
+2/кв.(Пи)
 
 ### Аргументы
 
@@ -635,7 +702,16 @@ number\real\libtomfloat\mpf_const_2pi(input_a)
 int mpf_const_2rpi ( mp_float * a )
 ```
 
-2/кв.(Пи)
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_2rpi`](../number.lm2#L18021):**
+
+```lm2
+number\real\libtomfloat\mpf_const_2rpi(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -647,13 +723,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_2rpi`](../number.lm2#L18021):**
-
-```lm2
-number\real\libtomfloat\mpf_const_2rpi(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_2rpi.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=ru#line-15)
 
@@ -664,6 +734,8 @@ number\real\libtomfloat\mpf_const_2rpi(input_a)
 
 <a id="method-capi_18a254230cc03683"></a>
 ## `mpf_const_d`
+
+действительный д
 
 ### Аргументы
 
@@ -678,7 +750,16 @@ number\real\libtomfloat\mpf_const_2rpi(input_a)
 int mpf_const_d ( mp_float * a , long d )
 ```
 
-действительный д
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_d`](../number.lm2#L17912):**
+
+```lm2
+number\real\libtomfloat\mpf_const_d(input_a input_d)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -690,13 +771,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_d`](../number.lm2#L17912):**
-
-```lm2
-number\real\libtomfloat\mpf_const_d(input_a input_d)
-```
+</details>
 
 **Реализация C:** [mpf_const_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=ru#line-15)
 
@@ -707,6 +782,8 @@ number\real\libtomfloat\mpf_const_d(input_a input_d)
 
 <a id="method-capi_a9c26559e130ddba"></a>
 ## `mpf_const_e`
+
+математические константы в том виде, в котором они представлены в math.h
 
 ### Аргументы
 
@@ -720,7 +797,16 @@ number\real\libtomfloat\mpf_const_d(input_a input_d)
 int mpf_const_e ( mp_float * a )
 ```
 
-математические константы в том виде, в котором они представлены в math.h
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_e`](../number.lm2#L18027):**
+
+```lm2
+number\real\libtomfloat\mpf_const_e(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -732,13 +818,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_e`](../number.lm2#L18027):**
-
-```lm2
-number\real\libtomfloat\mpf_const_e(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_e.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=ru#line-15)
 
@@ -749,6 +829,8 @@ number\real\libtomfloat\mpf_const_e(input_a)
 
 <a id="method-capi_d4cf5f51443d88f1"></a>
 ## `mpf_const_l10e`
+
+log_10 е
 
 ### Аргументы
 
@@ -762,7 +844,16 @@ number\real\libtomfloat\mpf_const_e(input_a)
 int mpf_const_l10e ( mp_float * a )
 ```
 
-log_10 е
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_l10e`](../number.lm2#L18033):**
+
+```lm2
+number\real\libtomfloat\mpf_const_l10e(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -774,13 +865,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_l10e`](../number.lm2#L18033):**
-
-```lm2
-number\real\libtomfloat\mpf_const_l10e(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_l10e.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=ru#line-15)
 
@@ -791,6 +876,8 @@ number\real\libtomfloat\mpf_const_l10e(input_a)
 
 <a id="method-capi_02d37ba18de7d7bc"></a>
 ## `mpf_const_l2e`
+
+log_2 е
 
 ### Аргументы
 
@@ -804,7 +891,16 @@ number\real\libtomfloat\mpf_const_l10e(input_a)
 int mpf_const_l2e ( mp_float * a )
 ```
 
-log_2 е
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_l2e`](../number.lm2#L18039):**
+
+```lm2
+number\real\libtomfloat\mpf_const_l2e(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -816,13 +912,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_l2e`](../number.lm2#L18039):**
-
-```lm2
-number\real\libtomfloat\mpf_const_l2e(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_l2e.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=ru#line-15)
 
@@ -833,6 +923,8 @@ number\real\libtomfloat\mpf_const_l2e(input_a)
 
 <a id="method-capi_007bc709b0f5f8a4"></a>
 ## `mpf_const_le2`
+
+log_e 2
 
 ### Аргументы
 
@@ -846,7 +938,16 @@ number\real\libtomfloat\mpf_const_l2e(input_a)
 int mpf_const_le2 ( mp_float * a )
 ```
 
-log_e 2
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_le2`](../number.lm2#L18045):**
+
+```lm2
+number\real\libtomfloat\mpf_const_le2(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -858,13 +959,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_le2`](../number.lm2#L18045):**
-
-```lm2
-number\real\libtomfloat\mpf_const_le2(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_le2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=ru#line-15)
 
@@ -875,6 +970,8 @@ number\real\libtomfloat\mpf_const_le2(input_a)
 
 <a id="method-capi_3fbe6e72764f71ef"></a>
 ## `mpf_const_ln_d`
+
+а = ln(б)
 
 ### Аргументы
 
@@ -889,7 +986,16 @@ number\real\libtomfloat\mpf_const_le2(input_a)
 int mpf_const_ln_d ( mp_float * a , long b )
 ```
 
-а = ln(б)
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_ln_d`](../number.lm2#L17893):**
+
+```lm2
+number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -901,13 +1007,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_ln_d`](../number.lm2#L17893):**
-
-```lm2
-number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_const_ln_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=ru#line-15)
 
@@ -918,6 +1018,8 @@ number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
 
 <a id="method-capi_84bae14db7413476"></a>
 ## `mpf_const_pi`
+
+Пи
 
 ### Аргументы
 
@@ -931,10 +1033,6 @@ number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
 int mpf_const_pi ( mp_float * a )
 ```
 
-Пи
-
-Пи = 4 Арктана(1)
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpf_const_pi`](../number.lm2#L18051):**
@@ -942,6 +1040,13 @@ int mpf_const_pi ( mp_float * a )
 ```lm2
 number\real\libtomfloat\mpf_const_pi(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Пи = 4 Арктана(1)
+
+</details>
 
 **Реализация C:** [mpf_const_pi.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=ru#line-17)
 
@@ -952,6 +1057,8 @@ number\real\libtomfloat\mpf_const_pi(input_a)
 
 <a id="method-capi_e8c0c280fa256be8"></a>
 ## `mpf_const_pi2`
+
+Пи/2
 
 ### Аргументы
 
@@ -965,7 +1072,16 @@ number\real\libtomfloat\mpf_const_pi(input_a)
 int mpf_const_pi2 ( mp_float * a )
 ```
 
-Пи/2
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_pi2`](../number.lm2#L18057):**
+
+```lm2
+number\real\libtomfloat\mpf_const_pi2(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -977,13 +1093,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_pi2`](../number.lm2#L18057):**
-
-```lm2
-number\real\libtomfloat\mpf_const_pi2(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_pi2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=ru#line-15)
 
@@ -994,6 +1104,8 @@ number\real\libtomfloat\mpf_const_pi2(input_a)
 
 <a id="method-capi_375b1c9ba8112b5c"></a>
 ## `mpf_const_pi4`
+
+Пи/4
 
 ### Аргументы
 
@@ -1007,7 +1119,16 @@ number\real\libtomfloat\mpf_const_pi2(input_a)
 int mpf_const_pi4 ( mp_float * a )
 ```
 
-Пи/4
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_pi4`](../number.lm2#L18063):**
+
+```lm2
+number\real\libtomfloat\mpf_const_pi4(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1019,13 +1140,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_pi4`](../number.lm2#L18063):**
-
-```lm2
-number\real\libtomfloat\mpf_const_pi4(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_pi4.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=ru#line-15)
 
@@ -1036,6 +1151,8 @@ number\real\libtomfloat\mpf_const_pi4(input_a)
 
 <a id="method-capi_8a841622c7c8fd55"></a>
 ## `mpf_const_r2`
+
+кврт(2)
 
 ### Аргументы
 
@@ -1049,7 +1166,16 @@ number\real\libtomfloat\mpf_const_pi4(input_a)
 int mpf_const_r2 ( mp_float * a )
 ```
 
-кврт(2)
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_r2`](../number.lm2#L18069):**
+
+```lm2
+number\real\libtomfloat\mpf_const_r2(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1061,13 +1187,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_r2`](../number.lm2#L18069):**
-
-```lm2
-number\real\libtomfloat\mpf_const_r2(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_const_r2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=ru#line-15)
 
@@ -1078,6 +1198,8 @@ number\real\libtomfloat\mpf_const_r2(input_a)
 
 <a id="method-capi_fc0c8b3f89779159"></a>
 ## `mpf_const_sqrt_d`
+
+а = sqrt(б);
 
 ### Аргументы
 
@@ -1092,7 +1214,16 @@ number\real\libtomfloat\mpf_const_r2(input_a)
 int mpf_const_sqrt_d ( mp_float * a , long b )
 ```
 
-а = sqrt(б);
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_const_sqrt_d`](../number.lm2#L17900):**
+
+```lm2
+number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1104,13 +1235,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_const_sqrt_d`](../number.lm2#L17900):**
-
-```lm2
-number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_const_sqrt_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=ru#line-15)
 
@@ -1121,6 +1246,8 @@ number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
 
 <a id="method-capi_2f421e9a36dd92d9"></a>
 ## `mpf_copy`
+
+LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
 ### Аргументы
 
@@ -1135,7 +1262,16 @@ number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
 int mpf_copy ( mp_float * src , mp_float * dest )
 ```
 
-LibTomFloat, библиотека операций с плавающей запятой многократной точности
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_copy`](../number.lm2#L18290):**
+
+```lm2
+number\real\libtomfloat\mpf_copy(input_src input_dest)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
 
@@ -1145,13 +1281,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_copy`](../number.lm2#L18290):**
-
-```lm2
-number\real\libtomfloat\mpf_copy(input_src input_dest)
-```
+</details>
 
 **Реализация C:** [mpf_copy.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=ru#line-15)
 
@@ -1162,6 +1292,8 @@ number\real\libtomfloat\mpf_copy(input_src input_dest)
 
 <a id="method-capi_d5aa6643b3cc0f87"></a>
 ## `mpf_cos`
+
+Триг
 
 ### Аргументы
 
@@ -1175,10 +1307,6 @@ number\real\libtomfloat\mpf_copy(input_src input_dest)
 ```c
 int mpf_cos ( mp_float * a , mp_float * b )
 ```
-
-Триг
-
-используя cos x == \sum_{n=0}^{\infty} ((-1)^n/(2n)) * x^2n
 
 **Нативный результат:** `int`.
 
@@ -1200,6 +1328,13 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+используя cos x == \sum_{n=0}^{\infty} ((-1)^n/(2n)) * x^2n
+
+</details>
+
 **Реализация C:** [mpf_cos.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=ru#line-16)
 
 Источник: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cos.c#L15) · [tomfloat.h:93](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L93) · [tomfloat.h:94](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L94)
@@ -1209,6 +1344,8 @@ int: matches observed = expected
 
 <a id="method-capi_03ccb17d61954630"></a>
 ## `mpf_div`
+
+с = а/б
 
 ### Аргументы
 
@@ -1224,7 +1361,16 @@ int: matches observed = expected
 int mpf_div ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-с = а/б
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_div`](../number.lm2#L18254):**
+
+```lm2
+number\real\libtomfloat\mpf_div(input_a input_b input_c)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1236,13 +1382,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_div`](../number.lm2#L18254):**
-
-```lm2
-number\real\libtomfloat\mpf_div(input_a input_b input_c)
-```
+</details>
 
 **Реализация C:** [mpf_div.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=ru#line-15)
 
@@ -1253,6 +1393,8 @@ number\real\libtomfloat\mpf_div(input_a input_b input_c)
 
 <a id="method-capi_0aa63fe908b6a181"></a>
 ## `mpf_div_2`
+
+б = а/2
 
 ### Аргументы
 
@@ -1267,7 +1409,16 @@ number\real\libtomfloat\mpf_div(input_a input_b input_c)
 int mpf_div_2 ( mp_float * a , mp_float * b )
 ```
 
-б = а/2
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_div_2`](../number.lm2#L18144):**
+
+```lm2
+number\real\libtomfloat\mpf_div_2(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1279,13 +1430,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_div_2`](../number.lm2#L18144):**
-
-```lm2
-number\real\libtomfloat\mpf_div_2(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_div_2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=ru#line-15)
 
@@ -1296,6 +1441,8 @@ number\real\libtomfloat\mpf_div_2(input_a input_b)
 
 <a id="method-capi_2744afd3163b7aa4"></a>
 ## `mpf_div_d`
+
+с = а/б
 
 ### Аргументы
 
@@ -1311,7 +1458,16 @@ number\real\libtomfloat\mpf_div_2(input_a input_b)
 int mpf_div_d ( mp_float * a , long b , mp_float * c )
 ```
 
-с = а/б
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_div_d`](../number.lm2#L17950):**
+
+```lm2
+number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1323,13 +1479,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_div_d`](../number.lm2#L17950):**
-
-```lm2
-number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
-```
+</details>
 
 **Реализация C:** [mpf_div_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=ru#line-15)
 
@@ -1340,6 +1490,8 @@ number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
 
 <a id="method-capi_8c46b35b56ad2f9b"></a>
 ## `mpf_exch`
+
+LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
 ### Аргументы
 
@@ -1352,7 +1504,16 @@ number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
 void mpf_exch ( mp_float * a , mp_float * b )
 ```
 
-LibTomFloat, библиотека операций с плавающей запятой многократной точности
+**Нативный результат:** `void`.
+
+**Форма вызова [`mpf_exch`](../number.lm2#L18232):**
+
+```lm2
+number\real\libtomfloat\mpf_exch(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
 
@@ -1362,13 +1523,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`mpf_exch`](../number.lm2#L18232):**
-
-```lm2
-number\real\libtomfloat\mpf_exch(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_exch.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=ru#line-15)
 
@@ -1379,6 +1534,8 @@ number\real\libtomfloat\mpf_exch(input_a input_b)
 
 <a id="method-capi_8cd3d17e7e95bc52"></a>
 ## `mpf_exp`
+
+Алгебра
 
 ### Аргументы
 
@@ -1393,10 +1550,6 @@ number\real\libtomfloat\mpf_exch(input_a input_b)
 int mpf_exp ( mp_float * a , mp_float * b )
 ```
 
-Алгебра
-
-вычислите b = e^a, используя e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpf_exp`](../number.lm2#L18151):**
@@ -1404,6 +1557,13 @@ int mpf_exp ( mp_float * a , mp_float * b )
 ```lm2
 number\real\libtomfloat\mpf_exp(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычислите b = e^a, используя e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
+
+</details>
 
 **Реализация C:** [mpf_exp.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=ru#line-17)
 
@@ -1441,6 +1601,8 @@ int mpf_from_string ( mp_float * a , const char * str , mp_digit radix )
 <a id="method-capi_8e03711a1c8704c5"></a>
 ## `mpf_init`
 
+инициализаторы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1454,7 +1616,16 @@ int mpf_from_string ( mp_float * a , const char * str , mp_digit radix )
 int mpf_init ( mp_float * a , long radix )
 ```
 
-инициализаторы
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_init`](../number.lm2#L17874):**
+
+```lm2
+number\real\libtomfloat\mpf_init(input_a input_radix)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1466,13 +1637,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_init`](../number.lm2#L17874):**
-
-```lm2
-number\real\libtomfloat\mpf_init(input_a input_radix)
-```
+</details>
 
 **Реализация C:** [mpf_init.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=ru#line-15)
 
@@ -1483,6 +1648,8 @@ number\real\libtomfloat\mpf_init(input_a input_radix)
 
 <a id="method-capi_7311b870ffdbb78e"></a>
 ## `mpf_init_copy`
+
+LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
 ### Аргументы
 
@@ -1497,7 +1664,16 @@ number\real\libtomfloat\mpf_init(input_a input_radix)
 int mpf_init_copy ( mp_float * a , mp_float * b )
 ```
 
-LibTomFloat, библиотека операций с плавающей запятой многократной точности
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_init_copy`](../number.lm2#L18158):**
+
+```lm2
+number\real\libtomfloat\mpf_init_copy(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
 
@@ -1507,13 +1683,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_init_copy`](../number.lm2#L18158):**
-
-```lm2
-number\real\libtomfloat\mpf_init_copy(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_init_copy.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=ru#line-15)
 
@@ -1555,6 +1725,8 @@ int mpf_init_multi ( long radix , mp_float * a , ... )
 <a id="method-capi_19dc811c7ef17da6"></a>
 ## `mpf_inv`
 
+б = 1/а
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1568,10 +1740,6 @@ int mpf_init_multi ( long radix , mp_float * a , ... )
 int mpf_inv ( mp_float * a , mp_float * b )
 ```
 
-б = 1/а
-
-вычислить 1/x по (1/sqrt(x))^2
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpf_inv`](../number.lm2#L18165):**
@@ -1579,6 +1747,13 @@ int mpf_inv ( mp_float * a , mp_float * b )
 ```lm2
 number\real\libtomfloat\mpf_inv(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычислить 1/x по (1/sqrt(x))^2
+
+</details>
 
 **Реализация C:** [mpf_inv.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=ru#line-16)
 
@@ -1589,6 +1764,8 @@ number\real\libtomfloat\mpf_inv(input_a input_b)
 
 <a id="method-capi_afce5d2174c7764a"></a>
 ## `mpf_invsqrt`
+
+б = 1/кв.(а)
 
 ### Аргументы
 
@@ -1603,10 +1780,6 @@ number\real\libtomfloat\mpf_inv(input_a input_b)
 int mpf_invsqrt ( mp_float * a , mp_float * b )
 ```
 
-б = 1/кв.(а)
-
-используя method Ньютонов, мы имеем 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpf_invsqrt`](../number.lm2#L18172):**
@@ -1614,6 +1787,13 @@ int mpf_invsqrt ( mp_float * a , mp_float * b )
 ```lm2
 number\real\libtomfloat\mpf_invsqrt(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+используя method Ньютонов, мы имеем 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
+
+</details>
 
 **Реализация C:** [mpf_invsqrt.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=ru#line-16)
 
@@ -1624,6 +1804,8 @@ number\real\libtomfloat\mpf_invsqrt(input_a input_b)
 
 <a id="method-capi_582d2cacdc5ad7c3"></a>
 ## `mpf_iterations`
+
+LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
 ### Аргументы
 
@@ -1637,7 +1819,16 @@ number\real\libtomfloat\mpf_invsqrt(input_a input_b)
 int mpf_iterations ( mp_float * a )
 ```
 
-LibTomFloat, библиотека операций с плавающей запятой многократной точности
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_iterations`](../number.lm2#L18075):**
+
+```lm2
+number\real\libtomfloat\mpf_iterations(input_a)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
 
@@ -1647,13 +1838,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_iterations`](../number.lm2#L18075):**
-
-```lm2
-number\real\libtomfloat\mpf_iterations(input_a)
-```
+</details>
 
 **Реализация C:** [mpf_iterations.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=ru#line-15)
 
@@ -1664,6 +1849,8 @@ number\real\libtomfloat\mpf_iterations(input_a)
 
 <a id="method-capi_69c7250e3bd01b34"></a>
 ## `mpf_ln`
+
+б = ln а
 
 ### Аргументы
 
@@ -1677,12 +1864,6 @@ number\real\libtomfloat\mpf_iterations(input_a)
 ```c
 int mpf_ln ( mp_float * a , mp_float * b )
 ```
-
-б = ln а
-
-Используя приближение Ньютона y1 = y - (e^y - x)/e^y
-
-Который быстро сходится, и мы можем повторно использовать e^y, поэтому вычисляем его только один раз за цикл.
 
 **Нативный результат:** `int`.
 
@@ -1704,6 +1885,15 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используя приближение Ньютона y1 = y - (e^y - x)/e^y
+
+Который быстро сходится, и мы можем повторно использовать e^y, поэтому вычисляем его только один раз за цикл.
+
+</details>
+
 **Реализация C:** [mpf_ln.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=ru#line-22)
 
 Источник: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_ln.c#L15) · [tomfloat.h:88](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
@@ -1713,6 +1903,8 @@ int: matches observed = expected
 
 <a id="method-capi_2186c8ebda070eb5"></a>
 ## `mpf_mul`
+
+в = а * б
 
 ### Аргументы
 
@@ -1728,7 +1920,16 @@ int: matches observed = expected
 int mpf_mul ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-в = а * б
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_mul`](../number.lm2#L18262):**
+
+```lm2
+number\real\libtomfloat\mpf_mul(input_a input_b input_c)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1740,13 +1941,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_mul`](../number.lm2#L18262):**
-
-```lm2
-number\real\libtomfloat\mpf_mul(input_a input_b input_c)
-```
+</details>
 
 **Реализация C:** [mpf_mul.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=ru#line-15)
 
@@ -1757,6 +1952,8 @@ number\real\libtomfloat\mpf_mul(input_a input_b input_c)
 
 <a id="method-capi_e6f12c286aebde9a"></a>
 ## `mpf_mul_2`
+
+базовая математика
 
 ### Аргументы
 
@@ -1771,7 +1968,16 @@ number\real\libtomfloat\mpf_mul(input_a input_b input_c)
 int mpf_mul_2 ( mp_float * a , mp_float * b )
 ```
 
-базовая математика
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_mul_2`](../number.lm2#L18186):**
+
+```lm2
+number\real\libtomfloat\mpf_mul_2(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1783,13 +1989,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_mul_2`](../number.lm2#L18186):**
-
-```lm2
-number\real\libtomfloat\mpf_mul_2(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_mul_2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=ru#line-15)
 
@@ -1800,6 +2000,8 @@ number\real\libtomfloat\mpf_mul_2(input_a input_b)
 
 <a id="method-capi_e6c67d24cd0d5706"></a>
 ## `mpf_mul_d`
+
+в = а * б
 
 ### Аргументы
 
@@ -1815,7 +2017,16 @@ number\real\libtomfloat\mpf_mul_2(input_a input_b)
 int mpf_mul_d ( mp_float * a , long b , mp_float * c )
 ```
 
-в = а * б
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_mul_d`](../number.lm2#L17958):**
+
+```lm2
+number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1827,13 +2038,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_mul_d`](../number.lm2#L17958):**
-
-```lm2
-number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
-```
+</details>
 
 **Реализация C:** [mpf_mul_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=ru#line-15)
 
@@ -1844,6 +2049,8 @@ number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
 
 <a id="method-capi_9df98605170586f7"></a>
 ## `mpf_neg`
+
+отрицание
 
 ### Аргументы
 
@@ -1858,7 +2065,16 @@ number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
 int mpf_neg ( mp_float * a , mp_float * b )
 ```
 
-отрицание
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_neg`](../number.lm2#L18193):**
+
+```lm2
+number\real\libtomfloat\mpf_neg(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -1870,13 +2086,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_neg`](../number.lm2#L18193):**
-
-```lm2
-number\real\libtomfloat\mpf_neg(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_neg.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=ru#line-15)
 
@@ -1887,6 +2097,8 @@ number\real\libtomfloat\mpf_neg(input_a input_b)
 
 <a id="method-capi_84d532432567cdf5"></a>
 ## `mpf_normalize`
+
+сопровождающие/разное
 
 ### Аргументы
 
@@ -1899,18 +2111,6 @@ number\real\libtomfloat\mpf_neg(input_a input_b)
 ```c
 int mpf_normalize ( mp_float * a )
 ```
-
-сопровождающие/разное
-
-LibTomFloat, библиотека операций с плавающей запятой многократной точности
-
-LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
-
-Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
-
-Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
-
-Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Нативный результат:** `int`.
 
@@ -1932,6 +2132,21 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+</details>
+
 **Реализация C:** [mpf_normalize.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=ru#line-15)
 
 Источник: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize.c#L1) · [tomfloat.h:37](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L37) · [tomfloat.h:38](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L38)
@@ -1941,6 +2156,8 @@ int: matches observed = expected
 
 <a id="method-capi_936f2bedaf895c87"></a>
 ## `mpf_normalize_to`
+
+LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
 ### Аргументы
 
@@ -1955,7 +2172,16 @@ int: matches observed = expected
 int mpf_normalize_to ( mp_float * a , long radix )
 ```
 
-LibTomFloat, библиотека операций с плавающей запятой многократной точности
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_normalize_to`](../number.lm2#L17881):**
+
+```lm2
+number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
 
@@ -1965,13 +2191,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_normalize_to`](../number.lm2#L17881):**
-
-```lm2
-number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
-```
+</details>
 
 **Реализация C:** [mpf_normalize_to.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=ru#line-15)
 
@@ -1982,6 +2202,8 @@ number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
 
 <a id="method-capi_b586c0bbce1f11e6"></a>
 ## `mpf_pow`
+
+с = а^б
 
 ### Аргументы
 
@@ -1997,10 +2219,6 @@ number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
 int mpf_pow ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-с = а^б
-
-у нас есть e^x, так почему бы не написать a^b как e^(lna * b);-) w00t w00t
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpf_pow`](../number.lm2#L18270):**
@@ -2008,6 +2226,13 @@ int mpf_pow ( mp_float * a , mp_float * b , mp_float * c )
 ```lm2
 number\real\libtomfloat\mpf_pow(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+у нас есть e^x, так почему бы не написать a^b как e^(lna * b);-) w00t w00t
+
+</details>
 
 **Реализация C:** [mpf_pow.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=ru#line-16)
 
@@ -2018,6 +2243,8 @@ number\real\libtomfloat\mpf_pow(input_a input_b input_c)
 
 <a id="method-capi_466d7935555a7392"></a>
 ## `mpf_sin`
+
+б = грех(а)
 
 ### Аргументы
 
@@ -2032,10 +2259,6 @@ number\real\libtomfloat\mpf_pow(input_a input_b input_c)
 int mpf_sin ( mp_float * a , mp_float * b )
 ```
 
-б = грех(а)
-
-используя sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)) * x^(2n+1)
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpf_sin`](../number.lm2#L18200):**
@@ -2043,6 +2266,13 @@ int mpf_sin ( mp_float * a , mp_float * b )
 ```lm2
 number\real\libtomfloat\mpf_sin(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+используя sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)) * x^(2n+1)
+
+</details>
 
 **Реализация C:** [mpf_sin.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=ru#line-16)
 
@@ -2053,6 +2283,8 @@ number\real\libtomfloat\mpf_sin(input_a input_b)
 
 <a id="method-capi_f6f51896f924bded"></a>
 ## `mpf_sqr`
+
+б = а^2
 
 ### Аргументы
 
@@ -2067,7 +2299,16 @@ number\real\libtomfloat\mpf_sin(input_a input_b)
 int mpf_sqr ( mp_float * a , mp_float * b )
 ```
 
-б = а^2
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_sqr`](../number.lm2#L18207):**
+
+```lm2
+number\real\libtomfloat\mpf_sqr(input_a input_b)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -2079,13 +2320,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_sqr`](../number.lm2#L18207):**
-
-```lm2
-number\real\libtomfloat\mpf_sqr(input_a input_b)
-```
+</details>
 
 **Реализация C:** [mpf_sqr.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=ru#line-15)
 
@@ -2096,6 +2331,8 @@ number\real\libtomfloat\mpf_sqr(input_a input_b)
 
 <a id="method-capi_82518e7ce3f7f104"></a>
 ## `mpf_sqrt`
+
+б = кврт(а)
 
 ### Аргументы
 
@@ -2110,10 +2347,6 @@ number\real\libtomfloat\mpf_sqr(input_a input_b)
 int mpf_sqrt ( mp_float * a , mp_float * b )
 ```
 
-б = кврт(а)
-
-вычислить, используя sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpf_sqrt`](../number.lm2#L18214):**
@@ -2121,6 +2354,13 @@ int mpf_sqrt ( mp_float * a , mp_float * b )
 ```lm2
 number\real\libtomfloat\mpf_sqrt(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вычислить, используя sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
+
+</details>
 
 **Реализация C:** [mpf_sqrt.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=ru#line-16)
 
@@ -2131,6 +2371,8 @@ number\real\libtomfloat\mpf_sqrt(input_a input_b)
 
 <a id="method-capi_12cbe832d8704371"></a>
 ## `mpf_sub`
+
+в = а - б
 
 ### Аргументы
 
@@ -2146,7 +2388,16 @@ number\real\libtomfloat\mpf_sqrt(input_a input_b)
 int mpf_sub ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-в = а - б
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_sub`](../number.lm2#L18278):**
+
+```lm2
+number\real\libtomfloat\mpf_sub(input_a input_b input_c)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -2158,13 +2409,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_sub`](../number.lm2#L18278):**
-
-```lm2
-number\real\libtomfloat\mpf_sub(input_a input_b input_c)
-```
+</details>
 
 **Реализация C:** [mpf_sub.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=ru#line-15)
 
@@ -2175,6 +2420,8 @@ number\real\libtomfloat\mpf_sub(input_a input_b input_c)
 
 <a id="method-capi_82f606dc7085092e"></a>
 ## `mpf_sub_d`
+
+в = а - б
 
 ### Аргументы
 
@@ -2190,7 +2437,16 @@ number\real\libtomfloat\mpf_sub(input_a input_b input_c)
 int mpf_sub_d ( mp_float * a , long b , mp_float * c )
 ```
 
-в = а - б
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpf_sub_d`](../number.lm2#L17966):**
+
+```lm2
+number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 LibTomFloat, библиотека операций с плавающей запятой многократной точности
 
@@ -2202,13 +2458,7 @@ LibTomFloat — это библиотека, которая обеспечива
 
 Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpf_sub_d`](../number.lm2#L17966):**
-
-```lm2
-number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
-```
+</details>
 
 **Реализация C:** [mpf_sub_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=ru#line-15)
 
@@ -2219,6 +2469,8 @@ number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
 
 <a id="method-capi_d08816e66a905e52"></a>
 ## `mpf_tan`
+
+б = загар(а)
 
 ### Аргументы
 
@@ -2233,10 +2485,6 @@ number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
 int mpf_tan ( mp_float * a , mp_float * b )
 ```
 
-б = загар(а)
-
-tan = sin/cos, возможно, исправим это позже
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpf_tan`](../number.lm2#L18221):**
@@ -2244,6 +2492,13 @@ tan = sin/cos, возможно, исправим это позже
 ```lm2
 number\real\libtomfloat\mpf_tan(input_a input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+tan = sin/cos, возможно, исправим это позже
+
+</details>
 
 **Реализация C:** [mpf_tan.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=ru#line-16)
 
@@ -2254,6 +2509,8 @@ number\real\libtomfloat\mpf_tan(input_a input_b)
 
 <a id="method-capi_7ddf466f5c2f9226"></a>
 ## `mpf_to_string`
+
+ASCII <=> mp_float конверсии
 
 ### Аргументы
 
@@ -2267,8 +2524,6 @@ number\real\libtomfloat\mpf_tan(input_a input_b)
 ```c
 char * mpf_to_string ( mp_float * a , mp_digit radix )
 ```
-
-ASCII <=> mp_float конверсии
 
 **Нативный результат:** `char *`.
 

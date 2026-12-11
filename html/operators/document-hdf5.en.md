@@ -57,6 +57,18 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sclose(input_space_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Sclose
+
+  Purpose:     Release access to a dataspace object.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5S.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-474)
 
   Source: [H5S.c:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L464) · [H5Spublic.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L174)
@@ -77,6 +89,46 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See H5Sselect_hyperslab() for valid operators (`op`).
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Scombine_hyperslab
+  PURPOSE
+  Specify a hyperslab to combine with the current hyperslab selection and
+  return a new dataspace with the combined selection as the selection in the
+  new dataspace.
+
+  USAGE
+  hid_t H5Scombine_hyperslab(dsid, op, start, stride, count, block)
+  hid_t dsid;             IN: Dataspace ID of selection to use
+  H5S_seloper_t op;       IN: Operation to perform on current selection
+  const hsize_t *start;        IN: Offset of start of hyperslab
+  const hsize_t *stride;       IN: Hyperslab stride
+  const hsize_t *count;        IN: Number of blocks included in hyperslab
+  const hsize_t *block;        IN: Size of block in hyperslab
+  RETURNS
+  Dataspace ID on success / H5I_INVALID_HID on failure
+  DESCRIPTION
+  Combines a hyperslab selection with the current selection for a dataspace,
+  creating a new dataspace to return the generated selection.
+
+  If the current selection is not a hyperslab, it is freed and the hyperslab
+  parameters passed in are combined with the H5S_SEL_ALL hyperslab (ie. a
+  selection composing the entire current extent). If STRIDE or BLOCK is
+  NULL, they are assumed to be set to all '1'. GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.10.6
+
+  </details>
+
   **C implementation:** [H5Shyper.c:10667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10667)
 
   Source: [H5Shyper.c:10637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L10637) · [H5Spublic.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L192)
@@ -96,6 +148,38 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See H5Sselect_hyperslab() for valid operators (`op`).
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Scombine_select
+  PURPOSE
+  Combine two hyperslab selections with an operation, returning a dataspace
+  with the resulting selection. USAGE
+  hid_t H5Scombine_select(space1, op, space2)
+  hid_t space1;           IN: First Dataspace ID
+  H5S_seloper_t op;       IN: Selection operation
+  hid_t space2;           IN: Second Dataspace ID
+  RETURNS
+  Dataspace ID on success / H5I_INVALID_HID on failure
+  DESCRIPTION
+  Combine two existing hyperslab selections with an operation, returning
+  a new dataspace with the resulting selection.
+
+  The dataspace extent from
+  space1 is copied for the dataspace extent of the newly created dataspace. GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.10.6
+
+  </details>
 
   **C implementation:** [H5Shyper.c:10787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10787)
 
@@ -121,6 +205,18 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Scopy(input_space_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Scopy
+
+  Purpose:     Copies a dataspace.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5S.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-504)
 
   Source: [H5S.c:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L492) · [H5Spublic.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L247)
@@ -141,6 +237,49 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Screate(input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Further dataspace types may be added later.
+
+  A scalar dataspace, #H5S_SCALAR, has a single element, though that
+  element may be of a composite datatype, such as a compound or array
+  datatype. By convention, the rank of a scalar dataspace is always `0`
+  (zero); think of it geometrically as a single, dimensionless point,
+  though that point can be composite.
+
+  A simple dataspace, #H5S_SIMPLE, consists of a regular array of elements.
+
+  A null dataspace, #H5S_NULL, has no data elements.
+
+  The dataspace identifier returned by this function can be released with
+  H5Sclose() so that resource leaks will not occur.
+
+  1.4.0 Fortran subroutine introduced.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Screate
+  PURPOSE
+  Create empty, typed dataspace
+  USAGE
+  hid_t  H5Screate(type)
+  H5S_type_t  type;           IN: Dataspace type to create
+  RETURNS
+  Valid dataspace ID on success, negative on failure
+  DESCRIPTION
+  Creates a new dataspace of a given type.  The extent & selection are
+  undefined
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5S.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-371)
 
   Source: [H5S.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L352) · [H5Spublic.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L266)
@@ -160,6 +299,49 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  rank is the number of dimensions used in the dataspace.
+
+  dims is a one-dimensional array of size rank specifying the
+  size of each dimension of the dataset. `maxdims` is an array of
+  the same size specifying the upper limit on the size of each
+  dimension.
+
+  Any element of `dims` can be `0` (zero). Note that no data can
+  be written to a dataset if the size of any dimension of its current
+  dataspace is `0.` This is sometimes a useful initial state for
+  a dataset.
+
+  maxdims may be the null pointer, in which case the upper limit
+  is the same as `dims.` Otherwise, no element of `maxdims`
+  should be smaller than the corresponding element of `dims.`
+
+  If an element of `maxdims` is #H5S_UNLIMITED, the maximum size of
+  the corresponding dimension is unlimited.
+
+  Any dataset with an unlimited dimension must also be chunked; see
+  H5Pset_chunk(). Similarly, a dataset must be chunked if `dims`
+  does not equal `maxdims.`
+
+  The dataspace identifier returned from this function must be
+  released with H5Sclose() or resource leaks will occur.
+
+  1.4.0 Fortran subroutine introduced.
+
+  note: Once a dataspace has been created, specific regions or elements in
+  the dataspace can be selected and selections can be removed, as well.
+  For example, H5Sselect_hyperslab() selects a region in a dataspace and
+  H5Sselect_elements() selects array elements in a dataspace. These
+  functions are used for subsetting. H5Sselect_none() removes all
+  selections from a dataspace and is used in Parallel HDF5 when a process
+  does not have or need to write data.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5S.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1335)
 
@@ -187,6 +369,19 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sdecode(input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Sdecode
+
+  Purpose:     Decode a binary object description of dataspace and
+  return a new object handle.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5S.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1532)
 
   Source: [H5S.c:1519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1519) · [H5Spublic.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L351)
@@ -211,6 +406,39 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A preliminary H5Sencode1() call can be made to find out the size
+  of the buffer needed. This value is returned as `nalloc.` That
+  value can then be assigned to `nalloc` for a second H5Sencode1()
+  call, which will retrieve the actual encoded object.
+
+  If the library finds out `nalloc` is not big enough for the
+  object, it simply returns the size of the buffer needed through
+  nalloc without encoding the provided buffer.
+
+  The types of data space addressed in this function are null,
+  scalar, and simple space. For a simple data space, the information
+  on the selection, for example, hyperslab selection, is also
+  encoded and decoded. A complex data space has not been
+  implemented in the library.
+
+  1.12.0 The function H5Sencode() was renamed H5Sencode1() and
+  deprecated.
+
+  -------------------------------------------------------------------------
+  Function:	H5Sencode1
+
+  Purpose:	Given a dataspace ID, converts the object description
+  (including selection) into binary in a buffer.
+
+  deprecated: Deprecated in favor of H5Sencode2()
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5Sdeprec.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sdeprec.c&lang=en#line-82)
 
@@ -237,6 +465,49 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A preliminary H5Sencode2() call can be made to determine the
+  size of the buffer needed. This value is returned in `nalloc.`
+  That value can then be assigned to `nalloc` for a second
+  H5Sencode2() call, which will retrieve the actual encoded object.
+
+  If the library determines that `nalloc` is not big enough for the
+  object, it simply returns the size of the buffer needed through
+  nalloc without encoding the provided buffer.
+
+  The file access property list `fapl_id` is used to control the
+  encoding via the `libver_bounds` property (see
+  H5Pset_libver_bounds()). If the `libver_bounds` property is missing,
+  H5Sencode2() proceeds as if the `libver_bounds` property were set to
+  (#H5F_LIBVER_EARLIEST, #H5F_LIBVER_LATEST). (Functionally,
+  H5Sencode1() is identical to H5Sencode2() with `libver_bounds` set to
+  (#H5F_LIBVER_EARLIEST, #H5F_LIBVER_LATEST).)
+
+  The types of data space that are addressed in this function are
+  null, scalar, and simple space. For a simple data space, the
+  information on the selection, for example, hyperslab selection,
+  is also encoded and decoded. A complex data space has not been
+  implemented in the library.
+
+  -------------------------------------------------------------------------
+  Function:    H5Sencode2
+
+  Purpose:     Given a dataspace ID, converts the object description
+  (including selection) into binary in a buffer.
+  The selection will be encoded according to the file
+  format setting in the fapl.
+
+  note: Motivation: This function was introduced in HDF5-1.12 as part of the
+  H5Sencode() format change to enable 64-bit selection encodings and
+  a dataspace selection that is tied to a file. See the `sec_rel_spec_112_feat`
+  as well as the \ref_sencode_fmt_change.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5S.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1424)
 
   Source: [H5S.c:1410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1410) · [H5Spublic.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L375)
@@ -258,6 +529,18 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Sextent_copy
+
+  Purpose:     Copies a dataspace extent.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5S.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-542)
 
@@ -283,6 +566,13 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Determines if two dataspace extents are equal.
+
+  </details>
+
   **C implementation:** [H5S.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1878)
 
   Source: [H5S.c:1866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1866) · [H5Spublic.h:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L445)
@@ -303,6 +593,27 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A regular hyperslab selection is a hyperslab selection
+  described by setting the `offset`, `stride`, `count`, and
+  block parameters to the H5Sselect_hyperslab() call. If
+  several calls to H5Sselect_hyperslab() are needed, the
+  hyperslab selection is irregular.
+
+  See H5Sselect_hyperslab() for descriptions of `offset`,
+  stride, `count`, and `block.`
+
+  note: If a hyperslab selection is originally regular, then becomes
+  irregular through selection operations, and then becomes regular
+  again, the final regular selection may be equivalent but not
+  identical to the original regular selection.
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Shyper.c:12473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-12473)
 
   Source: [H5Spublic.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L462) · [H5Spublic.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L496)
@@ -322,6 +633,30 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `start` and `end` buffers must be large enough to hold
+  the dataspace rank number of coordinates.
+
+  The bounding box exactly contains the selection. I.e., if a
+  2-dimensional element selection is currently defined as containing
+  the points (4,5), (6,8), and (10,7), then the bounding box
+  will be (4, 5), (10, 8).
+
+  The bounding box calculation includes the current offset of the
+  selection within the dataspace extent.
+
+  Calling this function on a `none` selection will fail.
+
+  1.6.0 The `start` and `end` parameters have changed from type
+  hsize_t * to `hssize_t` *.
+  1.4.0 Fortran subroutine was introduced.
+
+  since: 1.2.0
+
+  </details>
 
   **C implementation:** [H5Sselect.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-613)
 
@@ -361,6 +696,24 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The element point coordinates have the same dimensionality
+  (rank) as the dataspace they are located within. The list of
+  element points is formatted as follows:\n
+  \<coordinate\>, followed by\n
+  the next coordinate,\n
+  etc.\n
+  until all of the selected element points have been listed.
+
+  The points are returned in the order they will be iterated
+  through when the selection is read/written from/to disk.
+
+  since: 1.2.0
+
+  </details>
+
   **C implementation:** [H5Spoint.c:1649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-1649)
 
   Source: [H5Spublic.h:561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L561) · [H5Spublic.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L594)
@@ -380,6 +733,22 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The block coordinates have the same dimensionality (rank) as the
+  dataspace they are located within. The list of blocks is
+  formatted as follows:\n
+  \<"start" coordinate\>, immediately followed by\n
+  \<"opposite" corner coordinate\>, followed by\n
+  the next "start" and "opposite" coordinates,\n
+  etc. until all of the selected blocks have been listed.\n
+  No guarantee of any order of the blocks is implied.
+
+  since: 1.2.0
+
+  </details>
 
   **C implementation:** [H5Shyper.c:4864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-4864)
 
@@ -416,6 +785,31 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sget_select_npoints
+  PURPOSE
+  Get the number of elements in current selection
+  USAGE
+  hssize_t H5Sget_select_npoints(dsid)
+  hid_t dsid;             IN: Dataspace ID of selection to query
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  Returns the number of elements in current selection for dataspace.
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Sselect.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-374)
 
@@ -456,6 +850,20 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Either or both of `dims` and `maxdims` may be NULL.
+
+  If a value in the returned array `maxdims` is #H5S_UNLIMITED (-1),
+  the maximum size of that dimension is unlimited.
+
+  1.4.0 Fortran subroutine introduced.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5S.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-918)
 
   Source: [H5Spublic.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L705) · [H5Spublic.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L731)
@@ -479,6 +887,18 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Sget_simple_extent_ndims
+
+  Purpose:     Determines the dimensionality of a dataspace.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5S.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-844)
 
   Source: [H5S.c:833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L833) · [H5Spublic.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L732)
@@ -501,6 +921,18 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Sget_simple_extent_npoints
+
+  Purpose:     Determines how many data points a dataset extent has.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5S.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-755)
 
@@ -541,6 +973,18 @@ A dataspace describes dimensions and selected elements separately from values. S
 
   Calling `run` yields a `H5S_class_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Sget_simple_extent_type
+
+  Purpose:     Retrieves the type of extent for a dataspace object
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5S.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1699)
 
   Source: [H5S.c:1687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5S.c#L1687) · [H5Spublic.h:769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L769)
@@ -559,6 +1003,40 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A regular hyperslab selection is a hyperslab selection described
+  by setting the offset, stride, count, and block parameters for
+  a single H5Sselect_hyperslab() call. If several calls to
+  H5Sselect_hyperslab() are needed, then the hyperslab selection
+  is irregular.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sis_regular_hyperslab
+  PURPOSE
+  Determine if a hyperslab selection is regular
+  USAGE
+  htri_t H5Sis_regular_hyperslab(dsid)
+  hid_t dsid;             IN: Dataspace ID of hyperslab selection to query
+  RETURNS
+  true/false for hyperslab selection, FAIL on error or when querying other
+  selection types. DESCRIPTION
+  If a hyperslab can be represented as a single call to H5Sselect_hyperslab,
+  with the H5S_SELECT_SET option, it is regular.
+
+  If the hyperslab selection
+  would require multiple calls to H5Sselect_hyperslab, it is irregular. GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.10.0
+
+  </details>
+
   **C implementation:** [H5Shyper.c:12427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-12427)
 
   Source: [H5Shyper.c:12406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L12406) · [H5Spublic.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L787)
@@ -576,6 +1054,28 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sis_simple(input_space_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sis_simple
+  PURPOSE
+  Check if a dataspace is simple
+  USAGE
+  htri_t H5Sis_simple(space_id)
+  hid_t space_id;         IN: ID of dataspace object to query
+  RETURNS
+  true/false/FAIL
+  DESCRIPTION
+  This function determines the if a dataspace is "simple". ie. if it
+  has orthogonal, evenly spaced dimensions.
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5S.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1164)
 
@@ -597,6 +1097,39 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See H5Sselect_hyperslab() for valid operators (`op`).
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Smodify_select
+  PURPOSE
+  Refine a hyperslab selection with an operation using a second hyperslab
+  to modify it
+  USAGE
+  herr_t H5Smodify_select(space1, op, space2)
+  hid_t space1;           IN/OUT: First Dataspace ID
+  H5S_seloper_t op;       IN: Selection operation
+  hid_t space2;           IN: Second Dataspace ID
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  Refine an existing hyperslab selection with an operation, using a second
+  hyperslab.
+
+  The first selection is modified to contain the result of
+  space1 operated on by space2. GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.10.6
+
+  </details>
+
   **C implementation:** [H5Shyper.c:10917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10917)
 
   Source: [H5Shyper.c:10894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Shyper.c#L10894) · [H5Spublic.h:829](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L829)
@@ -616,6 +1149,40 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function allows the same shaped selection to be moved to
+  different locations within a dataspace without requiring it to
+  be redefined.
+
+  1.4.0 Fortran subroutine was introduced.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Soffset_simple
+  PURPOSE
+  Changes the offset of a selection within a simple dataspace extent
+  USAGE
+  herr_t H5Soffset_simple(space_id, offset)
+  hid_t space_id;	        IN: Dataspace object to reset
+  const hssize_t *offset; IN: Offset to position the selection at
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  This function creates an offset for the selection within an extent, allowing
+  the same shaped selection to be moved to different locations within a
+  dataspace without requiring it to be re-defined.
+  --------------------------------------------------------------------------
+
+  note: Until 1.14.4, setting the offset parameter to NULL was considered
+  an error, despite the reference manual stating that it had the
+  behavior described above.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Sselect.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-125)
 
@@ -637,6 +1204,32 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Ssel_iter_close
+  PURPOSE
+  Close a dataspace selection iterator
+  USAGE
+  herr_t H5Ssel_iter_close(sel_iter_id)
+  hid_t   sel_iter_id;  IN: ID of the dataspace selection iterator to close
+  RETURNS
+  Non-negative on success / Negative on failure
+  DESCRIPTION
+  Close a dataspace selection iterator, releasing its state.
+  PROGRAMMER
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5Sselect.c:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3152)
 
   Source: [H5Sselect.c:3133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L3133) · [H5Spublic.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L881)
@@ -656,6 +1249,33 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Ssel_iter_create
+  PURPOSE
+  Create a dataspace selection iterator for a dataspace's selection
+  USAGE
+  hid_t H5Ssel_iter_create(space,elmt_size,flags)
+  hid_t   space;     IN: ID of the dataspace with selection to iterate over
+  RETURNS
+  Valid dataspace selection iterator ID on success, H5I_INVALID_HID on failure
+  DESCRIPTION
+  Creates a selection iterator and initializes it to start at the first
+  element selected in the dataspace.
+  PROGRAMMER
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5Sselect.c:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2834)
 
@@ -677,6 +1297,35 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that the iteration order for "all" and "hyperslab"
+  selections is row-major (i.e. "C-ordered"), but the iteration
+  order for "point" selections is "in order selected", unless the
+  #H5S_SEL_ITER_GET_SEQ_LIST_SORTED flag is passed to
+  H5Ssel_iter_create() for a point selection.
+
+  maxseq and `maxelmts` specify the most sequences or elements
+  possible to place into the `off` and `len` arrays. `nseq` and
+  nelmts return the actual number of sequences and elements put
+  into the arrays.
+
+  Each call to H5Ssel_iter_get_seq_list() will retrieve the next
+  set of sequences for the selection being iterated over.
+
+  The total number of bytes possible to retrieve from a selection
+  iterator is the `elmt_size` passed to H5Ssel_iter_create()
+  multiplied by the number of elements selected in the dataspace
+  the iterator was created from (which can be retrieved with
+  H5Sget_select_npoints().  When there are no further sequences of
+  elements to retrieve, calls to this routine will set `nseq`
+  and `nelmts` to zero.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5Sselect.c:2916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2916)
 
   Source: [H5Spublic.h:915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L915) · [H5Spublic.h:961](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L961)
@@ -696,6 +1345,35 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Ssel_iter_reset
+  PURPOSE
+  Resets a dataspace selection iterator back to an initial state. USAGE
+  herr_t H5Ssel_iter_reset(sel_iter_id,space_id)
+  hid_t   sel_iter_id;  IN: ID of the dataspace selection iterator to
+  reset
+  hid_t   space_id;     IN: ID of the dataspace with selection to
+  iterate over
+  RETURNS
+  Non-negative on success / Negative on failure
+  DESCRIPTION
+  Resets a dataspace selection iterator back to an initial state so that
+  the iterator may be used for iteration once again.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.12.1
+
+  </details>
 
   **C implementation:** [H5Sselect.c:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-3047)
 
@@ -717,6 +1395,34 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sselect_adjust
+  PURPOSE
+  Adjust a selection by subtracting an offset
+  USAGE
+  herr_t H5Sselect_adjust_u(space_id, offset)
+  hid_t space_id;        IN: ID of dataspace to adjust
+  const hsize_t *offset; IN: Offset to subtract
+  RETURNS
+  Non-negative on success, negative on failure
+  DESCRIPTION
+  Moves a selection by subtracting an offset from it.
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  note: This can be useful for VOL developers to implement chunked datasets.
+
+  since: 1.10.6
+
+  </details>
+
   **C implementation:** [H5Sselect.c:1000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1000)
 
   Source: [H5Sselect.c:981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L981) · [H5Spublic.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L983)
@@ -735,6 +1441,35 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_all(input_spaceid)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  More specifically, H5Sselect_all() sets the selection type to
+  #H5S_SEL_ALL, which specifies the entire dataspace anywhere it
+  is applied.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sselect_all
+  PURPOSE
+  Specify the entire extent is selected
+  USAGE
+  herr_t H5Sselect_all(dsid)
+  hid_t dsid;             IN: Dataspace ID of selection to modify
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  This function selects the entire extent for a dataspace.
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Sall.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sall.c&lang=en#line-1159)
 
   Source: [H5Sall.c:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sall.c#L1141) · [H5Spublic.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1001)
@@ -752,6 +1487,23 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  Copies all the selection information (including offset) from the source
+  dataspace to the destination dataspace.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5Sselect.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-171)
 
@@ -773,6 +1525,125 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The number of elements selected is set in the `num_elements`
+  parameter.
+
+  The `coord` parameter is a pointer to a buffer containing a
+  serialized 2-dimensional array of size `num_elements` by the
+  rank of the dataspace. The array lists dataset elements in the
+  point selection; that is, it's a list of zero-based values
+  specifying the coordinates in the dataset of the selected
+  elements. The order of the element coordinates in the `coord`
+  array specifies the order in which the array elements are
+  iterated through when I/O is performed. Duplicate coordinate
+  locations are not checked for. See below for examples of the
+  mapping between the serialized contents of the buffer and the
+  point selection array that it represents.
+
+  The selection operator `op` determines how the new selection
+  is to be combined with the previously existing selection for
+  the dataspace. The following operators are supported:
+
+  <table>
+  <tr>
+  <td>#H5S_SELECT_SET</td>
+  <td>Replaces the existing selection with the parameters from
+  this call. Overlapping blocks are not supported with this
+  operator. Adds the new selection to the existing selection.
+  </td>
+  </tr>
+  <tr>
+  <td>#H5S_SELECT_APPEND</td>
+  <td>Adds the new selection following the last element of the
+  existing selection.</td>
+  </tr>
+  <tr>
+  <td>#H5S_SELECT_PREPEND</td>
+  <td>Adds the new selection preceding the first element of the
+  existing selection.</td>
+  </tr>
+  </table>
+
+  Mapping the serialized `coord` buffer to a 2-dimensional
+  point selection array:
+  To illustrate the construction of the contents of the `coord`
+  buffer, consider two simple examples: a selection of 5 points in
+  a 1-dimensional array and a selection of 3 points in a
+  4-dimensional array.
+
+  In the 1D case, we will be selecting five points and a 1D
+  dataspace has rank 1, so the selection will be described in a
+  5-by-1 array. To select the 1st, 14th, 17th, 23rd and 8th elements
+  of the dataset, the selection array would be as follows
+  (remembering that point coordinates are zero-based):
+  0
+  13
+  16
+  22
+  7
+
+  This point selection array will be serialized in the `coord`
+  buffer as:
+  0 13 16 22 7
+
+  In the 4D case, we will be selecting three points and a 4D
+  dataspace has rank 4, so the selection will be described in a
+  3-by-4 array. To select the points (1,1,1,1), (14,6,12,18), and
+  (8,22,30,22), the point selection array would be as follows:
+  0  0  0  0
+  13  5 11 17
+  7 21 29 21
+
+  This point selection array will be serialized in the `coord`
+  buffer as:
+  0 0 0 0 13 5 11 17 7 21 29 21
+
+  1.6.4 C coord parameter type changed to `const` hsize_t.
+  1.6.4 Fortran `coord` parameter type changed to `INTEGER`(HSIZE_T).
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sselect_elements
+  PURPOSE
+  Specify a series of elements in the dataspace to select
+  USAGE
+  herr_t H5Sselect_elements(dsid, op, num_elem, coord)
+  hid_t dsid;             IN: Dataspace ID of selection to modify
+  H5S_seloper_t op;       IN: Operation to perform on current selection
+  size_t num_elem;        IN: Number of elements in COORD array.
+  const hsize_t *coord;   IN: The location of each element selected
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  This function selects array elements to be included in the selection for
+  the dataspace.
+
+  The COORD array is a 2-D array of size <dataspace rank>
+  by NUM_ELEM (ie. a list of coordinates in the dataspace). The order of
+  the element coordinates in the COORD array specifies the order that the
+  array elements are iterated through when I/O is performed. Duplicate
+  coordinates are not checked for.
+
+  The selection operator, OP, determines
+  how the new selection is to be combined with the existing selection for
+  the dataspace. Currently, only H5S_SELECT_SET is supported, which replaces
+  the existing selection with the one defined in this call. When operators
+  other than H5S_SELECT_SET are used to combine a new selection with an
+  existing selection, the selection ordering is reset to 'C' array ordering.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Spoint.c:2458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-2458)
 
   Source: [H5Spoint.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spoint.c#L2427) · [H5Spublic.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1039)
@@ -792,6 +1663,126 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `start`, `stride`, `count`, and `block` arrays must be the
+  same size as the rank of the dataspace. For example, if the
+  dataspace is 4-dimensional, each of these parameters must be a
+  1-dimensional array of size 4.
+
+  The selection operator `op` determines how the new selection
+  is to be combined with the already existing selection for the
+  dataspace. The following operators are supported:
+
+  <table>
+  <tr>
+  <td>#H5S_SELECT_SET</td>
+  <td>Replaces the existing selection with the
+  parameters from this call. Overlapping blocks
+  are not supported with this operator.</td>
+  </tr>
+  <tr>
+  <td>#H5S_SELECT_OR</td>
+  <td>Adds the new selection to the existing selection.
+  (Binary OR)</td>
+  </tr>
+  <tr>
+  <td>#H5S_SELECT_AND</td>
+  <td>Retains only the overlapping portions of the
+  new selection and the existing selection.
+  (Binary AND)</td>
+  </tr>
+  <tr>
+  <td>#H5S_SELECT_XOR</td>
+  <td>Retains only the elements that are members of
+  the new selection or the existing selection,
+  excluding elements that are members of both
+  selections. (Binary exclusive-OR, XOR)
+  </td>
+  </tr>
+  <tr>
+  <td>#H5S_SELECT_NOTB</td>
+  <td>Retains only elements of the existing selection
+  that are not in the new selection.</td>
+  </tr>
+  <tr>
+  <td>#H5S_SELECT_NOTA</td>
+  <td>Retains only elements of the new selection that
+  are not in the existing selection.</td>
+  </tr>
+  </table>
+
+  The `start` array specifies the offset of the starting element
+  of the specified hyperslab.
+
+  The `stride` array chooses array locations from the dataspace with
+  each value in the `stride` array determining how many elements to
+  move in each dimension. Setting a value in the `stride` array to
+  1 moves to each element in that dimension of the dataspace;
+  setting a value of `2` in allocation in the `stride` array moves
+  to every other element in that dimension of the dataspace. In
+  other words, the `stride` determines the number of elements to
+  move from the `start` location in each dimension. Stride values
+  of `0` are not allowed. If the `stride` parameter is NULL, a
+  contiguous hyperslab is selected (as if each value in the `stride`
+  array were set to `1`).
+
+  The `count` array determines how many blocks to select from the
+  dataspace, in each dimension.
+
+  The `block` array determines the size of the element block
+  selected from the dataspace. If the `block` parameter is set to
+  NULL, the block size defaults to a single element in each dimension
+  (as if each value in the `block` array were set to `1`).
+
+  For example, consider a 2-dimensional dataspace with hyperslab
+  selection settings as follows: the `start` offset is specified as
+  [1,1], `stride` is [4,4], `count` is [3,7], and `block` is [2,2].
+  In C, these settings will specify a hyperslab consisting of 21
+  2x2 blocks of array elements starting with location (1,1) with the
+  selected blocks at locations (1,1), (5,1), (9,1), (1,5), (5,5), etc.;
+  in Fortran, they will specify a hyperslab consisting of 21 2x2
+  blocks of array elements starting with location (2,2), since `start`
+  is 0-based indexed, with the selected blocks at
+  locations (2,2), (6,2), (10,2), (2,6), (6,6), etc.
+
+  Regions selected with this function call default to C order
+  iteration when I/O is performed.
+
+  1.4.0 Fortran subroutine introduced in this release.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sselect_hyperslab
+  PURPOSE
+  Specify a hyperslab to combine with the current hyperslab selection
+  USAGE
+  herr_t H5Sselect_hyperslab(dsid, op, start, stride, count, block)
+  hid_t dsid;             IN: Dataspace ID of selection to modify
+  H5S_seloper_t op;       IN: Operation to perform on current selection
+  const hsize_t *start;        IN: Offset of start of hyperslab
+  const hsize_t *stride;       IN: Hyperslab stride
+  const hsize_t *count;        IN: Number of blocks included in hyperslab
+  const hsize_t *block;        IN: Size of block in hyperslab
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  Combines a hyperslab selection with the current selection for a dataspace.
+
+  If the current selection is not a hyperslab, it is freed and the hyperslab
+  parameters passed in are combined with the H5S_SEL_ALL hyperslab (ie. a
+  selection composing the entire current extent). If STRIDE or BLOCK is
+  NULL, they are assumed to be set to all '1'. GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Shyper.c:10344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-10344)
 
@@ -813,6 +1804,39 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  start == `end` value is OK.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sselect_intersect_block
+  PURPOSE
+  Check if current selection intersects with a block
+  USAGE
+  htri_t H5Sselect_intersect_block(space_id, start, end)
+  hid_t space1_id;         IN: ID of dataspace pointer to compare
+  const hsize_t *start;    IN: Starting coordinate of block
+  const hsize_t *end;      IN: Opposite ("ending") coordinate of block
+  RETURNS
+  true / false / FAIL
+  DESCRIPTION
+  Checks to see if the current selection in the dataspace intersects with
+  the block given.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  Assumes that start & end block bounds are _inclusive_, so start == end
+  value OK. EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  note: Assumes that `start` & `end` block bounds are inclusive, so
+  since: 1.10.6
+
+  </details>
+
   **C implementation:** [H5Sselect.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2006)
 
   Source: [H5Sselect.c:1983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L1983) · [H5Spublic.h:1247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1247)
@@ -830,6 +1854,31 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sselect_none(input_spaceid)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sselect_none
+  PURPOSE
+  Specify that nothing is selected in the extent
+  USAGE
+  herr_t H5Sselect_none(dsid)
+  hid_t dsid;             IN: Dataspace ID of selection to modify
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  This function de-selects the entire extent for a dataspace.
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Snone.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Snone.c&lang=en#line-1060)
 
@@ -849,6 +1898,51 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Sselect_project_intersection() computes the intersection
+  between two dataspace selections and projects that intersection
+  into a third selection.This can be useful for VOL developers to
+  implement chunked or virtual datasets.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sselect_project_intersection
+
+  PURPOSE
+  Projects the intersection of of the selections of src_space_id and
+  src_intersect_space_id within the selection of src_space_id as a
+  selection within the selection of dst_space_id.
+
+  USAGE
+  hid_t H5Sselect_project_intersection(src_space_id,dst_space_d,src_intersect_space_id)
+  hid_t src_space_id;         IN: Selection that is mapped to dst_space_id, and intersected with
+  src_intersect_space_id hid_t dst_space_id;         IN: Selection that is mapped to src_space_id hid_t
+  src_intersect_space_id; IN: Selection whose intersection with src_space_id is projected to dst_space_id to
+  obtain the result
+
+  RETURNS
+  A dataspace with a selection equal to the intersection of
+  src_intersect_space_id and src_space_id projected from src_space to
+  dst_space on success, negative on failure.
+
+  DESCRIPTION
+  Projects the intersection of of the selections of src_space and
+  src_intersect_space within the selection of src_space as a selection
+  within the selection of dst_space.  The result is placed in the
+  selection of new_space_ptr.
+
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.10.6
+
+  </details>
+
   **C implementation:** [H5Sselect.c:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-2683)
 
   Source: [H5Sselect.c:2650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L2650) · [H5Spublic.h:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1285)
@@ -859,13 +1953,20 @@ A dataspace describes dimensions and selected elements separately from values. S
 
 - [`document\hdf5\H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42704)
 
-  -------------------------------------------------------------------------- NAME H5Sselect_shape_same PURPOSE Check if two selections are the same shape USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1st Dataspace pointer to compare hid_t space2_id; IN: ID of 2nd Dataspace pointer to compare RETURNS true/false/FAIL DESCRIPTION Checks to see if the current selection in the dataspaces are the same dimensionality and shape. This is primarily used for reading the entire selection in one swoop. GLOBAL VARIABLES COMMENTS, BUGS, ASSUMPTIONS EXAMPLES REVISION LOG --------------------------------------------------------------------------
+  -------------------------------------------------------------------------- NAME H5Sselect_shape_same PURPOSE Check if two selections are the same shape USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1st Dataspace pointer to compare hid_t space2_id; IN: ID of 2nd Dataspace pointer to compare RETURNS true/false/FAIL DESCRIPTION Checks to see if the current selection in the dataspaces are the same dimensionality and shape.
 
   **Call shape [`H5Sselect_shape_same`](../../docs/core_catalog/bindings/document.lm2#L42704):**
 
   ```lm2
   document\hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------- NAME H5Sselect_shape_same PURPOSE Check if two selections are the same shape USAGE htri_t H5Sselect_shape_same(space1_id, space2_id) hid_t space1_id; IN: ID of 1st Dataspace pointer to compare hid_t space2_id; IN: ID of 2nd Dataspace pointer to compare RETURNS true/false/FAIL DESCRIPTION Checks to see if the current selection in the dataspaces are the same dimensionality and shape. This is primarily used for reading the entire selection in one swoop. GLOBAL VARIABLES COMMENTS, BUGS, ASSUMPTIONS EXAMPLES REVISION LOG --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5Sselect.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1904)
 
@@ -885,6 +1986,36 @@ A dataspace describes dimensions and selected elements separately from values. S
   document\hdf5\hdf5\H5Sselect_valid(input_spaceid)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1.4.0 Fortran subroutine introduced in this release.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sselect_valid
+  PURPOSE
+  Check whether the selection fits within the extent, with the current
+  offset defined.
+  USAGE
+  htri_t H5Sselect_valid(dsid)
+  hid_t dsid;             IN: Dataspace ID to query
+  RETURNS
+  true if the selection fits within the extent, false if it does not and
+  Negative on an error.
+  DESCRIPTION
+  Determines if the current selection at the current offset fits within the
+  extent for the dataspace.
+  GLOBAL VARIABLES
+  COMMENTS, BUGS, ASSUMPTIONS
+  EXAMPLES
+  REVISION LOG
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Sselect.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-443)
 
   Source: [H5Sselect.c:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Sselect.c#L422) · [H5Spublic.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Spublic.h#L1329)
@@ -902,6 +2033,28 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_none(input_space_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Sset_extent_none
+  PURPOSE
+  Resets the extent of a dataspace back to "none"
+  USAGE
+  herr_t H5Sset_extent_none(space_id)
+  hid_t space_id;         IN: Dataspace object to reset
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  This function resets the type of a dataspace to H5S_NULL with no
+  extent information stored for the dataspace.
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5S.c:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1731)
 
@@ -922,6 +2075,23 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dims is an array of size `rank` that contains the new size
+  of each dimension in the dataspace. `max` is an array of size
+  rank that contains the maximum size of each dimension in
+  the dataspace.
+
+  Any previous extent is removed from the dataspace, the dataspace
+  type is set to #H5S_SIMPLE, and the extent is set as specified.
+
+  1.4.0 Fortran subroutine was introduced.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5S.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5S.c&lang=en#line-1208)
 
@@ -948,6 +2118,53 @@ A dataspace describes dimensions and selected elements separately from values. S
   ```lm2
   document\hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The parameters specify global and per-list limits; for example, \p
+  reg_global_limit and `reg_list_limit` limit the accumulated size
+  of all regular free lists and the size of each individual regular
+  free list, respectively. Therefore, if an application sets a 1Mb
+  limit on each of the global lists, up to 4Mb of total storage might
+  be allocated, 1Mb for each of the regular, array, block, and
+  factory type lists.
+
+  The settings specified for block free lists are duplicated for
+  factory free lists. Therefore, increasing the global limit on block
+  free lists by x bytes will increase the potential free list memory
+  usage by 2x bytes.
+
+  Using a value of -1 for a limit means that no limit is set for the
+  specified type of free list.
+
+  1.8.3 Function changed in this release to set factory free list
+  memory limits.
+
+  -------------------------------------------------------------------------
+  Function:    H5set_free_list_limits
+
+  Purpose:    Sets limits on the different kinds of free lists.  Setting a value
+  of -1 for a limit means no limit of that type.  These limits are global
+  for the entire library.  Each "global" limit only applies to free lists
+  of that type, so if an application sets a limit of 1 MB on each of the
+  global lists, up to 3 MB of total storage might be allocated (1MB on
+  each of regular, array and block type lists).
+
+  The settings for block free lists are duplicated to factory free lists.
+  Factory free list limits cannot be set independently currently.
+
+  Parameters:
+  int reg_global_lim;  IN: The limit on all "regular" free list memory used
+  int reg_list_lim;    IN: The limit on memory used in each "regular" free list
+  int arr_global_lim;  IN: The limit on all "array" free list memory used
+  int arr_list_lim;    IN: The limit on memory used in each "array" free list
+  int blk_global_lim;  IN: The limit on all "block" free list memory used
+  int blk_list_lim;    IN: The limit on memory used in each "block" free list
+
+  since: 1.4.0
+
+  </details>
 
   **C implementation:** [H5.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-603)
 
@@ -1003,6 +2220,25 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aclose(input_attr_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Example
+  H5A_examples.c create
+
+  -------------------------------------------------------------------------
+  Function:    H5Aclose
+
+  Purpose:     Closes access to an attribute and releases resources used by
+  it. It is illegal to subsequently use that same dataset
+  ID in calls to other attribute functions.
+
+  since: 1.0.0
+
+  see: H5Acreate(), H5Aopen()
+
+  </details>
+
   **C implementation:** [H5A.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2242)
 
   Source: [H5A.c:2230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2230) · [H5Apublic.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L76)
@@ -1024,6 +2260,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Aclose
+
+  </details>
 
   **C implementation:** [H5A.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2272)
 
@@ -1048,6 +2291,51 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The attribute name, `name`, must be unique for the object.
+
+  The attribute is created with the specified datatype and dataspace,
+  type_id and `space_id.`
+
+  1.8.0 The function H5Acreate() was renamed to H5Acreate1() and
+  deprecated in this release.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Acreate1
+  PURPOSE
+  Creates an attribute on an object
+  USAGE
+  hid_t H5Acreate1(loc_id, name, type_id, space_id, acpl_id)
+  hid_t loc_id;       IN: Object (dataset or group) to be attached to
+  const char *name;   IN: Name of attribute to create
+  hid_t type_id;      IN: ID of datatype for attribute
+  hid_t space_id;     IN: ID of dataspace for attribute
+  hid_t acpl_id;      IN: ID of creation property list (currently not used)
+  RETURNS
+  Non-negative on success/H5I_INVALID_HID on failure
+
+  DESCRIPTION
+  This function creates an attribute which is attached to the object
+  specified with 'location_id'.  The name specified with 'name' for each
+  attribute for an object must be unique for that object.  The 'type_id'
+  and 'space_id' are created with the H5T and H5S interfaces respectively.
+  The attribute ID returned from this function must be released with H5Aclose
+  or resource leaks will develop.
+
+  NOTE
+  Deprecated in favor of H5Acreate2
+
+  --------------------------------------------------------------------------
+
+  since: 1.8.0
+
+  see: H5Aclose()
+
+  </details>
 
   **C implementation:** [H5Adeprec.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-103)
 
@@ -1075,6 +2363,58 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The attribute name, `attr_name`, must be unique for the object.
+
+  The attribute is created with the specified datatype and dataspace,
+  type_id and `space_id.`
+
+  \plist_unused{aapl_id}
+
+  The attribute identifier returned by this function must be released
+  with H5Aclose() or resource leaks will develop.
+
+  Example
+  H5A_examples.c create
+
+  --------------------------------------------------------------------------
+  Function:    H5Acreate2
+
+  Purpose:     Creates an attribute on an object
+
+  Usage:
+  hid_t H5Acreate2(loc_id, attr_name, type_id, space_id, acpl_id,
+  aapl_id)
+
+  Description: This function creates an attribute that is attached to the
+  object specified with 'loc_id'. The name specified with
+  'attr_name' for each attribute for an object must be unique
+  for that object. The 'type_id' and 'space_id' are created
+  with the H5T and H5S interfaces, respectively. The 'aapl_id'
+  property list is currently unused, but will be used in the
+  future for optional attribute access properties. The
+  attribute ID returned from this function must be released
+  with H5Aclose or resource leaks will develop.
+
+  Parameters:
+  hid_t loc_id;           IN: Object (dataset or group) to be attached to
+  const char *attr_name;  IN: Name of attribute to locate and open
+  hid_t type_id;          IN: ID of datatype for attribute
+  hid_t space_id;         IN: ID of dataspace for attribute
+  hid_t acpl_id;          IN: ID of creation property list
+  hid_t aapl_id;          IN: ID of Attribute access property list (currently not used)
+
+  note: If `loc_id` is a file identifier, the attribute will be attached to
+  that file's root group.
+
+  since: 1.8.0
+
+  see: H5Aclose()
+
+  </details>
+
   **C implementation:** [H5A.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-224)
 
   Source: [H5A.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L190) · [H5Apublic.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L108)
@@ -1098,6 +2438,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Acreate
+
+  </details>
+
   **C implementation:** [H5A.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-250)
 
   Source: [H5A.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L239) · [H5Apublic.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L149)
@@ -1117,6 +2464,58 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  loc_id is a location identifier; `obj_name` is the object
+  name relative to `loc_id.`
+
+  The attribute name, `attr_name`, must be unique for the object.
+
+  The attribute is created with the specified datatype and
+  dataspace, `type_id` and `space_id.`
+
+  \plist_unused{aapl_id}
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to access
+  the object, `obj_name.`
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Acreate_by_name
+  PURPOSE
+  Creates an attribute on an object
+  USAGE
+  hid_t H5Acreate_by_name(loc_id, obj_name, attr_name, type_id, space_id, acpl_id,
+  aapl_id, lapl_id)
+  hid_t loc_id;       IN: Object (dataset or group) to be attached to
+  const char *obj_name;   IN: Name of object relative to location
+  const char *attr_name;  IN: Name of attribute to locate and open
+  hid_t type_id;          IN: ID of datatype for attribute
+  hid_t space_id;         IN: ID of dataspace for attribute
+  hid_t acpl_id;          IN: ID of creation property list
+  hid_t aapl_id;          IN: ID of Attribute access property list (currently not used)
+  hid_t lapl_id;          IN: Link access property list
+  RETURNS
+  Non-negative on success/H5I_INVALID_HID on failure
+
+  DESCRIPTION
+  This function creates an attribute that is attached to the object
+  specified with 'loc_id/obj_name'.  The name specified with 'attr_name' for
+  each attribute for an object must be unique for that object.  The 'type_id'
+  and 'space_id' are created with the H5T and H5S interfaces respectively.
+  The 'aapl_id' property list is currently unused, but will be used in the
+  future for optional attribute access properties.  The attribute ID returned
+  from this function must be released with H5Aclose or resource leaks will
+  develop.
+
+  --------------------------------------------------------------------------
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5A.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-372)
 
@@ -1141,6 +2540,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Acreate_by_name
+
+  </details>
+
   **C implementation:** [H5A.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-399)
 
   Source: [H5A.c:388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L388) · [H5Apublic.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L203)
@@ -1160,6 +2566,36 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Example
+  H5A_examples.c delete
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Adelete
+  PURPOSE
+  Deletes an attribute from a location
+  USAGE
+  herr_t H5Adelete(loc_id, name)
+  hid_t loc_id;       IN: Object (dataset or group) to have attribute deleted from
+  const char *name;   IN: Name of attribute to delete
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  This function removes the named attribute from a dataset or group.
+  --------------------------------------------------------------------------
+
+  attention: This function should not be used when other attribute identifiers
+  are open on `loc_id.` This may cause the internal indexes of
+  the attributes to change and future writes to the open
+  attributes to produce incorrect results.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5A.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2047)
 
@@ -1181,6 +2617,56 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The object from which the attribute is to be removed is
+  specified by a location identifier and name, `loc_id` and
+  obj_name, respectively.
+
+  The attribute to be removed is specified by a position in an
+  index, `n.` The type of index is specified by `idx_type.`
+  The order in which the index is to be traversed is specified by
+  order. For example, if `idx_type`, `order`,
+  and `n` are set to #H5_INDEX_NAME, #H5_ITER_INC, and 5,
+  respectively, the fifth attribute in the lexicographic order of
+  attribute names will be removed.
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to access
+  the object, `obj_name.`
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Adelete_by_idx
+  PURPOSE
+  Deletes an attribute from a location, according to the order within an index
+  USAGE
+  herr_t H5Adelete_by_idx(loc_id, obj_name, idx_type, order, n, lapl_id)
+  hid_t loc_id;           IN: Base location for object
+  const char *obj_name;   IN: Name of object relative to location
+  H5_index_t idx_type;    IN: Type of index to use
+  H5_iter_order_t order;  IN: Order to iterate over index
+  hsize_t n;              IN: Offset within index
+  hid_t lapl_id;          IN: Link access property list
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  This function removes an attribute from an object, using the IDX_TYPE
+  index to delete the N'th attribute in ORDER direction in the index.
+
+  The
+  object is specified relative to the LOC_ID with the OBJ_NAME path. To
+  remove an attribute on the object specified by LOC_ID, pass in "." for
+  OBJ_NAME. The link access property list, LAPL_ID, controls aspects of
+  the group hierarchy traversal when using the OBJ_NAME to locate the final
+  object to operate on.
+  --------------------------------------------------------------------------
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5A.c:2179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2179)
 
   Source: [H5A.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2154) · [H5Apublic.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L245)
@@ -1200,6 +2686,34 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to
+  access the object, `obj_name.`
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Adelete_by_name
+  PURPOSE
+  Deletes an attribute from a location
+  USAGE
+  herr_t H5Adelete_by_name(loc_id, obj_name, attr_name, lapl_id)
+  hid_t loc_id;           IN: Base location for object
+  const char *obj_name;   IN: Name of object relative to location
+  const char *attr_name;  IN: Name of attribute to delete
+  hid_t lapl_id;          IN: Link access property list
+  RETURNS
+  Non-negative on success/Negative on failure
+  DESCRIPTION
+  This function removes the named attribute from an object.
+  --------------------------------------------------------------------------
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5A.c:2108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2108)
 
@@ -1225,6 +2739,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:	H5Aexists
+
+  Purpose:	Checks if an attribute with a given name exists on an opened
+  object.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5A.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2415)
 
@@ -1269,6 +2796,27 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  loc_id specifies a location in the file containing the object.
+  obj_name is the name of the object to which the attribute is
+  attached and can be a relative name, relative to `loc_id`,
+  or an absolute name, based on the root group of the file.
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to access
+  obj_name.
+
+  -------------------------------------------------------------------------
+  Function:	H5Aexists_by_name
+
+  Purpose:	Checks if an attribute with a given name exists on an object.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5A.c:2528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2528)
 
   Source: [H5A.c:2517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L2517) · [H5Apublic.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L342)
@@ -1305,6 +2853,19 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aget_create_plist(input_attr_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ERRORS
+
+  DESCRIPTION
+  This function returns a copy of the creation property list for
+  an attribute.  The resulting ID must be closed with H5Pclose() or
+  resource leaks will occur.
+  --------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [H5A.c:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1190)
 
   Source: [H5A.c:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1170) · [H5Apublic.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L387)
@@ -1324,6 +2885,13 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5A.c:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1423)
 
@@ -1345,6 +2913,21 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The attribute is located by means of an index type, an index
+  traversal order, and a position in the index, `idx_type`,
+  order and `n`, respectively.
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to access
+  the object, `obj_name.`
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5A.c:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1522)
 
   Source: [H5Apublic.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L427) · [H5Apublic.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L460)
@@ -1364,6 +2947,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to
+  access the object, `obj_name.`
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5A.c:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1463)
 
@@ -1387,6 +2981,15 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \details_namelen{attribute,H5Aget_name}
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5A.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1243)
 
   Source: [H5Apublic.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L492) · [H5Apublic.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L513)
@@ -1407,6 +3010,23 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The attribute is located by means of an index type, an index
+  traversal order, and a position in the index, `idx_type`,
+  order and `n`, respectively.
+
+  \details_namelen{attribute,H5Aget_name_by_idx}
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to access
+  the object, `obj_name.`
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5A.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1308)
 
@@ -1443,6 +3063,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aget_space(input_attr_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DESCRIPTION
+  This function retrieves a copy of the dataspace for an attribute.
+  The dataspace ID returned from this function must be released with H5Sclose
+  or resource leaks will develop.
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5A.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1099)
 
@@ -1485,6 +3116,14 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
 
   Calling `run` yields a `hsize_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:	Returns the amount of storage size that is required for this
+  attribute.
+
+  </details>
+
   **C implementation:** [H5A.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1384)
 
   Source: [H5A.c:1369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1369) · [H5Apublic.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L575)
@@ -1502,6 +3141,17 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aget_type(input_attr_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DESCRIPTION
+  This function retrieves a copy of the datatype for an attribute.
+  The datatype ID returned from this function must be released with H5Tclose
+  or resource leaks will develop.
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5A.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1143)
 
@@ -1524,6 +3174,21 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1.8.0 The function `H5Aiterate` was renamed to H5Aiterate1()
+  and deprecated in this release.
+
+  warning: Adding or removing attributes to the object during iteration
+  will lead to undefined behavior.
+
+  \callback_note
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Adeprec.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-387)
 
@@ -1549,6 +3214,40 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The order of the iteration and the attributes iterated over
+  are specified by three parameters: the index type,
+  idx_type; the order in which the index is to be traversed,
+  order; and the attribute's position in the index, `idx.`
+  The next attribute to be operated on is specified by `idx`,
+  a position in the index.
+
+  For example, if `idx_type`, `order`, and `idx` are set to
+  #H5_INDEX_NAME, #H5_ITER_INC, and 5, respectively, the attribute
+  in question is the fifth attribute from the beginning of the
+  alphanumeric index of attribute names. If `order` were set to
+  #H5_ITER_DEC, it would be the fifth attribute from the end of
+  the index.
+
+  The parameter `idx` is passed in on an H5Aiterate2() call with
+  one value and may be returned with another value. The value
+  passed in identifies the parameter to be operated on first;
+  the value returned identifies the parameter to be operated on
+  in the next step of the iteration.
+
+  note: This function is also available through the H5Aiterate() macro.
+
+  warning: Adding or removing attributes to the object during iteration
+  will lead to undefined behavior.
+
+  \callback_note
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5A.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1884)
 
   Source: [H5Apublic.h:615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L615) · [H5Apublic.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L671)
@@ -1573,6 +3272,40 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The order of the iteration and the attributes iterated over
+  are specified by three parameters: the index type, `idx_type`;
+  the order in which the index is to be traversed, `order`;
+  and the attribute's position in the index, `idx.`
+  The next attribute to be operated on is specified by `idx`,
+  a position in the index.
+
+  For example, if `idx_type`, `order`, and `idx` are set to
+  #H5_INDEX_NAME, #H5_ITER_INC, and 5, respectively, the attribute
+  in question is the fifth attribute from the beginning of the
+  alphanumeric index of attribute names. If `order` were set to
+  #H5_ITER_DEC, it would be the fifth attribute from the end of
+  the index.
+
+  The parameter `idx` is passed in on an H5Aiterate_by_name()
+  call with one value and may be returned with another value. The
+  value passed in identifies the parameter to be operated on first;
+  the value returned identifies the parameter to be operated on in
+  the next step of the iteration.
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to access
+  the object, `obj_name.`
+
+  warning: Adding or removing attributes to the object during iteration
+  will lead to undefined behavior.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5A.c:1976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1976)
 
   Source: [H5Apublic.h:674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L674) · [H5Apublic.h:731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L731)
@@ -1593,6 +3326,47 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \plist_unused{aapl_id}
+
+  This function, H5Aopen_by_idx() or H5Aopen_by_name() must be called
+  before the attribute can be accessed for any further purpose,
+  including reading, writing, or any modification.
+
+  The attribute identifier returned by this function must be released
+  with H5Aclose() or resource leaks will develop.
+
+  Example
+  H5A_examples.c read
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Aopen
+  PURPOSE
+  Opens an attribute for an object by looking up the attribute name
+  USAGE
+  hid_t H5Aopen(loc_id, attr_name, aapl_id)
+  hid_t loc_id;           IN: Object that attribute is attached to
+  const char *attr_name;  IN: Name of attribute to locate and open
+  hid_t aapl_id;          IN: Attribute access property list
+  RETURNS
+  ID of attribute on success, H5I_INVALID_HID on failure
+
+  DESCRIPTION
+  This function opens an existing attribute for access.  The attribute
+  name specified is used to look up the corresponding attribute for the
+  object.  The attribute ID returned from this function must be released with
+  H5Aclose or resource leaks will develop.
+  --------------------------------------------------------------------------
+
+  since: 1.8.0
+
+  see: H5Aclose(), H5Acreate()
+
+  </details>
+
   **C implementation:** [H5A.c:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-540)
 
   Source: [H5A.c:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L520) · [H5Apublic.h:735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L735)
@@ -1610,6 +3384,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RETURNS
+  ID of attribute on success, H5I_INVALID_HID on failure
+
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5A.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-565)
 
@@ -1631,6 +3415,55 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The attribute is identified by an index type, an index traversal
+  order, and a position in the index, `idx_type`, `order` and
+  n, respectively.
+
+  \plist_unused{aapl_id}
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to access
+  the object, `obj_name.`
+
+  This function, H5Aopen(), or H5Aopen_by_name() must be called
+  before an attribute can be accessed for any further purpose,
+  including reading, writing, or any modification.
+
+  The attribute identifier returned by this function must be
+  released with H5Aclose() or resource leaks will develop.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Aopen_by_idx
+  PURPOSE
+  Opens the n'th attribute for an object, according to the order within
+  an index
+  USAGE
+  hid_t H5Aopen_by_idx(loc_id, obj_ame, idx_type, order, n, aapl_id, lapl_id)
+  hid_t loc_id;           IN: Object that attribute is attached to
+  const char *obj_name;   IN: Name of the object relative to location
+  H5_index_t idx_type;    IN: Type of index to use
+  H5_iter_order_t order;  IN: Order to iterate over index
+  hsize_t n;              IN: Index (0-based) attribute to open
+  hid_t aapl_id;          IN: Attribute access property list
+  hid_t lapl_id;          IN: Link access property list
+  RETURNS
+  ID of attribute on success, H5I_INVALID_HID on failure
+
+  DESCRIPTION
+  This function opens an existing attribute for access.  The attribute
+  index specified is used to look up the corresponding attribute for the
+  object.  The attribute ID returned from this function must be released with
+  H5Aclose or resource leaks will develop.
+  --------------------------------------------------------------------------
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5A.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-807)
 
   Source: [H5A.c:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L782) · [H5Apublic.h:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L779)
@@ -1648,6 +3481,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RETURNS
+  ID of attribute on success, H5I_INVALID_HID on failure
+
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5A.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-834)
 
@@ -1669,6 +3512,52 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  loc_id specifies a location from which the target object can
+  be located and `obj_name` is an object name relative to
+  loc_id.
+
+  \plist_unused{aapl_id}
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to access
+  the object, `obj_name.`
+
+  This function, H5Aopen(), or H5Aopen_by_idx() must be called
+  before an attribute can be accessed for any further purpose,
+  including reading, writing, or any modification.
+
+  The attribute identifier returned by this function must be
+  released with H5Aclose() or resource leaks will develop.
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Aopen_by_name
+  PURPOSE
+  Opens an attribute for an object by looking up the attribute name
+  USAGE
+  hid_t H5Aopen_by_name(loc_id, obj_name, attr_name, aapl_id, lapl_id)
+  hid_t loc_id;           IN: Object that attribute is attached to
+  const char *obj_name;   IN: Name of the object relative to location
+  const char *attr_name;  IN: Name of attribute to locate and open
+  hid_t aapl_id;          IN: Attribute access property list
+  hid_t lapl_id;          IN: Link access property list
+  RETURNS
+  ID of attribute on success, H5I_INVALID_HID on failure
+
+  DESCRIPTION
+  This function opens an existing attribute for access.  The attribute
+  name specified is used to look up the corresponding attribute for the
+  object.  The attribute ID returned from this function must be released with
+  H5Aclose or resource leaks will develop.
+  --------------------------------------------------------------------------
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5A.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-669)
 
   Source: [H5A.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L647) · [H5Apublic.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L836)
@@ -1686,6 +3575,16 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RETURNS
+  ID of attribute on success, H5I_INVALID_HID on failure
+
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [H5A.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-695)
 
@@ -1709,6 +3608,36 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Aopen_idx
+  PURPOSE
+  Opens the n'th attribute for an object
+  USAGE
+  hid_t H5Aopen_idx (loc_id, idx)
+  hid_t loc_id;       IN: Object that attribute is attached to
+  unsigned idx;       IN: Index (0-based) attribute to open
+  RETURNS
+  ID of attribute on success, H5I_INVALID_HID on failure
+
+  DESCRIPTION
+  This function opens an existing attribute for access.  The attribute
+  index specified is used to look up the corresponding attribute for the
+  object.  The attribute ID returned from this function must be released with
+  H5Aclose or resource leaks will develop.
+  The location object may be either a group or a dataset, both of
+  which may have any sort of attribute.
+  NOTE
+  Deprecated in favor of H5Aopen_by_idx
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Adeprec.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-246)
 
   Source: [H5Adeprec.c:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Adeprec.c#L223) · [H5Apublic.h:1207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1207)
@@ -1731,6 +3660,36 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Aopen_name
+  PURPOSE
+  Opens an attribute for an object by looking up the attribute name
+  USAGE
+  hid_t H5Aopen_name (loc_id, name)
+  hid_t loc_id;       IN: Object (dataset or group) to be attached to
+  const char *name;   IN: Name of attribute to locate and open
+  RETURNS
+  ID of attribute on success, H5I_INVALID_HID on failure
+
+  DESCRIPTION
+  This function opens an existing attribute for access.  The attribute
+  name specified is used to look up the corresponding attribute for the
+  object.  The attribute ID returned from this function must be released with
+  H5Aclose or resource leaks will develop.
+  The location object may be either a group or a dataset, both of
+  which may have any sort of attribute.
+  NOTE
+  Deprecated in favor of H5Aopen
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Adeprec.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-179)
 
   Source: [H5Adeprec.c:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Adeprec.c#L156) · [H5Apublic.h:1233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1233)
@@ -1750,6 +3709,25 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Datatype conversion takes place at the time of a read or write and
+  is automatic.
+
+  Example
+  H5A_examples.c read
+
+  1.8.8  Fortran updated to Fortran2003.
+  1.4.2  The `dims` parameter was added to the Fortran API in this
+  release.
+
+  since: 1.0.0
+
+  see: H5Awrite()
+
+  </details>
 
   **C implementation:** [H5A.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1029)
 
@@ -1792,6 +3770,21 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The old name, `old_name`, is changed to the new name,
+  new_name.
+
+  -------------------------------------------------------------------------
+  Function:    H5Arename
+
+  Purpose:     Rename an attribute
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5A.c:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1673)
 
   Source: [H5A.c:1662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1662) · [H5Apublic.h:933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L933)
@@ -1833,6 +3826,22 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The link access property list, `lapl_id`, may provide
+  information regarding the properties of links required to
+  access the object, `obj_name.`
+
+  -------------------------------------------------------------------------
+  Function:    H5Arename_by_name
+
+  Purpose:     Rename an attribute
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5A.c:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1785)
 
   Source: [H5A.c:1774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5A.c#L1774) · [H5Apublic.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Apublic.h#L1019)
@@ -1870,6 +3879,40 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Datatype conversion takes place at the time of a read or write and
+  is automatic.
+
+  Example
+  H5A_examples.c update
+
+  1.8.8   Fortran updated to Fortran2003.
+  1.4.2   Fortran `dims` parameter added in this release
+
+  --------------------------------------------------------------------------
+  NAME
+  H5Awrite
+  PURPOSE
+  Write out data to an attribute
+  USAGE
+  herr_t H5Awrite (attr_id, dtype_id, buf)
+  hid_t attr_id;       IN: Attribute to write
+  hid_t dtype_id;       IN: Memory datatype of buffer
+  const void *buf;     IN: Buffer of data to write
+  RETURNS
+  Non-negative on success/Negative on failure
+
+  DESCRIPTION
+  This function writes a complete attribute to disk.
+  --------------------------------------------------------------------------
+
+  since: 1.0.0
+  see: H5Aread()
+
+  </details>
 
   **C implementation:** [H5A.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-923)
 
@@ -1918,6 +3961,75 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   document\hdf5\hdf5\H5allocate_memory(input_size input_clear)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The boolean `clear` parameter specifies whether the buffer should
+  be initialized. If clear is `true`, all bits in the buffer are to be
+  set to 0 (zero); if clear is `false`, the buffer will not be
+  initialized.
+
+  This function is intended to have the semantics of malloc() and
+  calloc(). However, unlike malloc() and calloc(), which allow for a
+  "special" pointer to be returned instead of NULL, this function
+  always returns NULL on failure or when size is set to 0 (zero).
+
+  -------------------------------------------------------------------------
+  Function:    H5allocate_memory
+
+  Purpose:        Allocate a memory buffer with the semantics of malloc().
+
+  NOTE: This function is intended for use with filter
+  plugins so that all allocation and free operations
+  use the same memory allocator. It is not intended for
+  use as a general memory allocator in applications.
+
+  This function is thread-safe and does not take the API
+  lock.
+
+  Parameters:
+
+  note: At this time, the only intended use for this function is to allocate
+  memory that will be returned to the library as a data buffer from a
+  third-party filter.
+
+  note: This function does not take the global thread lock and may be executed
+  concurrently.
+
+  attention: To avoid heap corruption, allocated memory should be freed using
+  the same library that initially allocated it. In most cases, the
+  HDF5 API uses resources that are allocated and freed either
+  entirely by the user or entirely by the library, so this is not a
+  problem. In rare cases, however, HDF5 API calls will free the memory
+  that the user allocated.
+
+  This function allows the user to safely
+  allocate this memory.\n
+  It is particularly important to use this function to allocate
+  memory in Microsoft Windows environments. In Windows, the C
+  standard library is implemented in dynamic link libraries (DLLs)
+  known as the C run-time (CRT).
+
+  Each version of Visual Studio
+  comes with multiple versions of the CRT DLLs (debug, release, et
+  cetera) and allocating and freeing memory across DLL boundaries
+  can cause resource leaks and subtle bugs due to heap corruption.\n
+  Even when using this function, it is best where possible to
+  ensure that all components of a C application are built with the
+  same version of Visual Studio and configuration (Debug or
+  Release), and thus linked against the same CRT.\n
+  Use this function only to allocate memory inside third-party HDF5
+  filters.
+
+  It will generally not be safe to use this function to
+  allocate memory for any other purpose.
+
+  see: H5free_memory(), H5resize_memory()
+
+  since: 1.8.15
+
+  </details>
+
   **C implementation:** [H5.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1163)
 
   Source: [H5.c:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L1134) · [H5public.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L842)
@@ -1941,6 +4053,30 @@ An attribute attaches a small typed value to an HDF5 object. Open it by name or 
   ```lm2
   document\hdf5\hdf5\H5atclose(input_func input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Registered callbacks are invoked in LIFO order, similar to the
+  Standard C 'atexit' routine.  For example, if 'func1' is registered,
+  then 'func2', when the library is closing 'func2', will
+  be invoked first, then 'func1'.
+
+  The `ctx` pointer will be passed to `func` when it's invoked.
+  NULL is allowed for `ctx.`
+
+  If the HDF5 library is initialized and closed more than once, the
+  func callback must be registered within each open/close cycle.
+
+  -------------------------------------------------------------------------
+  Function:    H5atclose
+
+  Purpose:    Register a callback for the library to invoke when it's
+  closing.  Callbacks are invoked in LIFO order.
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1083)
 
@@ -1976,6 +4112,18 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLappend(input_search_path)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5PLappend
+
+  Purpose:     Insert a plugin search path at the end of the list.
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5PL.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-134)
 
   Source: [H5PL.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L123) · [H5PLpublic.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L116)
@@ -2002,6 +4150,39 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `path_buf` is NULL, this function will simply return the number of characters required to
+  store the path name, ignoring `path_buf` and `buf_size.`
+
+  If an error occurs then the buffer pointed to by `path_buf` (NULL or non-NULL) is unchanged and
+  the function returns a negative value. If a zero is returned for the name's length, then there is
+  no path name associated with the index. and the `path_buf` buffer will be unchanged.
+
+  -------------------------------------------------------------------------
+  Function:    H5PLget
+
+  Purpose:     Query the plugin path at a specified index.
+
+  If 'path_buf' is non-NULL then up to 'buf_size' bytes will be written into
+  that buffer and the length of the path name will be returned.
+
+  If 'path_buf' is NULL, this function will simply return the number of
+  characters required to store the path name, ignoring 'path_buf' and
+  'buf_size'
+
+  If an error occurs then the buffer pointed to by 'path_buf'
+  (NULL or non-NULL) will be unchanged and the function will return a
+  negative value.
+
+  If a zero is returned for the name's length, then there is no path name
+  associated with the index and the 'path_buf' buffer will be unchanged.
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5PL.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-326)
 
   Source: [H5PL.c:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L301) · [H5PLpublic.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L185)
@@ -2021,6 +4202,16 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Bit positions allocated to date are specified in `H5PL_type_t` as follows:
+  this H5PL_type_t_snip
+
+  since: 1.8.15
+
+  </details>
 
   **C implementation:** [H5PL.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-106)
 
@@ -2077,6 +4268,19 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLinsert(input_search_path input_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5PLinsert
+
+  Purpose:     Insert a plugin search path at the specified index, moving
+  other paths after the index.
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5PL.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-237)
 
   Source: [H5PL.c:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L225) · [H5PLpublic.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L156)
@@ -2101,6 +4305,18 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5PLprepend(input_search_path)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5PLprepend
+
+  Purpose:     Insert a plugin search path at the beginning of the list.
+
+  since: 1.10.1
+
+  </details>
 
   **C implementation:** [H5PL.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-165)
 
@@ -2129,6 +4345,19 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5PLremove(input_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5PLremove
+
+  Purpose:     Remove the plugin path at the specified index and compact
+  the list.
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5PL.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-278)
 
   Source: [H5PL.c:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L264) · [H5PLpublic.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L171)
@@ -2152,6 +4381,19 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5PLreplace(input_search_path input_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5PLreplace
+
+  Purpose:     Replace the path at the specified index. The path at the
+  index must exist.
+
+  since: 1.10.1
+
+  </details>
 
   **C implementation:** [H5PL.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-196)
 
@@ -2177,6 +4419,51 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `plugin_control_mask` parameter is an encoded integer in which each bit controls a specific
+  plugin type. Bit positions allocated to date are specified in `H5PL_type_t` as follows:
+  this H5PL_type_t_snip
+
+  A plugin bit set to 0 (zero) prevents the use of the dynamic plugin type corresponding to that bit
+  position. A plugin bit set to 1 (one) allows the use of that dynamic plugin type.
+
+  All dynamic plugin types can be enabled by setting `plugin_control_mask` to a negative value. A
+  value of 0 (zero) will disable all dynamic plugin types.
+
+  The loading of external dynamic plugins can be controlled during runtime with an environment
+  variable, `HDF5_PLUGIN_PRELOAD.` H5PLset_loading_state() inspects the `HDF5_PLUGIN_PRELOAD`
+  environment variable every time it is called. If the environment variable is set to the special
+  :: string, all dynamic plugins are disabled.
+
+  -------------------------------------------------------------------------
+  Function:    H5PLset_loading_state
+
+  Purpose:     Control the loading of dynamic plugin types.
+
+  The plugin_control_mask parameter is a bitfield that controls
+  whether certain classes of plugins (e.g.: filters,
+  VOL drivers) will be loaded by the library.
+
+  plugin bit = 0, will prevent the use of that dynamic plugin type.
+  plugin bit = 1, will allow the use of that dynamic plugin type.
+
+  A list of pre-defined masks can be found in H5PLpublic.h.
+  Set the mask to 0 to disable all plugins.
+
+  This function will not allow plugin types if the pathname
+  from the HDF5_PLUGIN_PRELOAD environment variable is set to
+  the special "::" string.
+
+  warning: The environment variable `HDF5_PLUGIN_PRELOAD` controls the loading of dynamic plugin types at
+  runtime. If it is set to disable all plugin types, then it will disable them for \Emph{all}
+  running programs that access the same variable instance.
+
+  since: 1.8.15
+
+  </details>
 
   **C implementation:** [H5PL.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-75)
 
@@ -2214,6 +4501,19 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5PLsize
+
+  Purpose:     Get the number of stored plugin paths.
+  XXX: This is a terrible name. Can it be changed?
+
+  since: 1.10.1
+
+  </details>
+
   **C implementation:** [H5PL.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PL.c&lang=en#line-377)
 
   Source: [H5PL.c:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PL.c#L366) · [H5PLpublic.h:209](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5PLpublic.h#L209)
@@ -2236,6 +4536,18 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5Zfilter_avail(input_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5Zfilter_avail
+
+  Purpose:  Check if a filter is available
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Z.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-772)
 
@@ -2263,6 +4575,49 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   document\hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `filter_config_flags` is not set to NULL prior to the function
+  call, the returned parameter contains a bit field specifying the
+  available filter configuration. The configuration flag values can
+  then be determined through a series of bitwise AND operations, as
+  described below.
+
+  Valid filter configuration flags include the following:
+  <table>
+  <tr><td>#H5Z_FILTER_CONFIG_ENCODE_ENABLED</td>
+  <td>Encoding is enabled for this filter</td></tr>
+  <tr><td>#H5Z_FILTER_CONFIG_DECODE_ENABLED</td>
+  <td>Decoding is enabled for this filter</td></tr>
+  </table>
+
+  A bitwise AND of the returned `filter_config_flags` and a valid
+  filter configuration flag will reveal whether the related
+  configuration option is available. For example, if the value of
+  is true, i.e., greater than 0 (zero), the queried filter
+  is configured to encode data; if the value is `false`, i.e., equal to
+  0 (zero), the filter is not so configured.
+
+  If a filter is not encode-enabled, the corresponding `H5Pset_*`
+  function will return an error if the filter is added to a dataset
+  creation property list (which is required if the filter is to be
+  used to encode that dataset). For example, if the
+  #H5Z_FILTER_CONFIG_ENCODE_ENABLED flag is not returned for the SZIP
+  filter, #H5Z_FILTER_SZIP, a call to H5Pset_szip() will fail.
+
+  If a filter is not decode-enabled, the application will not be able
+  to read an existing file encoded with that filter.
+
+  This function should be called, and the returned \p
+  filter_config_flags should be analyzed, before calling any other function,
+  such as H5Pset_szip(), that might require a particular filter
+  configuration.
+
+  since: 1.6.0
+
+  </details>
+
   **C implementation:** [H5Z.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-2077)
 
   Source: [H5Zpublic.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zpublic.h#L310) · [H5Zpublic.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Zpublic.h#L366)
@@ -2285,6 +4640,244 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5Zregister(input_cls)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Making a new filter available to an application is a two-step
+  process. The first step is to write the three filter callback
+  functions described below: `can_apply`, `set_local`, and \c
+  filter. This call to H5Zregister(), registering the filter with the
+  library, is the second step. The can_apply and set_local fields can
+  be set to NULL if they are not required for the filter being
+  registered.
+
+  H5Zregister() accepts a single parameter, a pointer to a buffer for
+  the `cls` data structure. That data structure must conform to one
+  of the following definitions:
+  this H5Z_class1_t_snip
+  ,
+  this H5Z_class2_t_snip
+  , or
+  this H5Z_class3_t_snip
+
+  version is a library-defined value reporting the version number
+  of the #H5Z_class_t struct. This must be set to #H5Z_CLASS_T_VERS_2
+  of H5Z_CLASS_T_VERS if using H5Z_class2_t or #H5Z_CLASS_T_VERS_3 if
+  using H5Z_class3_t.
+
+  id is the identifier for the new filter. This is a user-defined
+  value between #H5Z_FILTER_RESERVED and #H5Z_FILTER_MAX. These
+  values are defined in the HDF5 source file H5Zpublic.h, but the
+  symbols #H5Z_FILTER_RESERVED and #H5Z_FILTER_MAX should always be
+  used instead of the literal values.
+
+  encoder_present is a library-defined value indicating whether
+  the filter's encoding capability is available to the application.
+
+  decoder_present is a library-defined value indicating whether
+  the filter's encoding capability is available to the application.
+
+  name is a descriptive comment used for debugging, may contain a
+  descriptive name for the filter, and may be the null pointer.
+
+  can_apply, described in detail below, is a user-defined callback
+  function that determines whether the combination of the dataset
+  creation property list values, the datatype, and the dataspace
+  represent a valid combination to apply this filter to.
+
+  set_local, described in detail below, is a user-defined callback
+  function that sets any parameters that are specific to this
+  dataset, based on the combination of the dataset creation property
+  list values, the datatype, and the dataspace.
+
+  filter, described in detail below, is a user-defined callback
+  function which performs the action of the filter.
+
+  feature_flags is a bit-flags type parameter indicating features
+  this filter supports. Available flags are:
+  #H5Z_FEAT_FILTER_THREADSAFE : This should be set if the
+  filter callback is thread-safe with respect to its own internal
+  structures.
+  #H5Z_FEAT_FILTER_NO_H5_CALLS : This should be set if the \p
+  filter callback does not make any HDF5 library calls (except
+  #H5OPEN, H5allocate_memory(), H5resize_memory(), H5free_memory(),
+  and all H5Efunctions).
+
+  All other bits will be ignored. The filter should set all other bits
+  to zero so they are not erroneously interpreted as features by a
+  future version of the library.
+
+  The statistics associated with a filter are not reset by this
+  function; they accumulate over the life of the library.
+
+  #H5Z_class_t is a macro that maps to either H5Z_class1_t,
+  H5Z_class2_t, or H5Z_class3_t, depending on the needs of the
+  application. To affect only this macro, H5Z_class_t_vers may be
+  defined as either 1, 2, or 3. Otherwise, it will behave in the same
+  manner as other API compatibility macros. See `api`-compat-macros
+  for more information. H5Z_class1_t matches the #H5Z_class_t
+  structure that is used in the 1.6.x versions of the HDF5 library,
+  while H5Z_class2_t matches the #H5Z_class_t structure used in the
+  1.8.x through 2.x.x versions of the library. H5Z_class3_t became
+  available in 2.3.0, but will not be made the default until 3.0.0.
+
+  H5Zregister() will automatically detect which structure type has
+  been passed in, regardless of the mapping of the #H5Z_class_t macro.
+  However, the application must make sure that the fields are filled
+  in according to the correct structure definition if the macro is
+  used to declare the structure.
+
+  {The callback functions:}\n Before H5Zregister() can link a
+  filter into an application, three callback functions must be
+  defined as described in the HDF5 library header file H5Zpublic.h.
+
+  When a filter is applied to the fractal heap for a group (e.g.,
+  when compressing group metadata) and if they can apply and set local
+  callback functions that have been defined for that filter, HDF5 passes
+  the value -1 for all parameters for those callback functions. This
+  is done to ensure that the filter will not be applied to groups if
+  it relies on these parameters, as they are not applicable to group
+  fractal heaps; to operate on group fractal heaps, a filter must be
+  capable of operating on an opaque block of binary data.
+
+  The \Emph{can-apply} callback function must return a positive value
+  for a valid combination, zero for an invalid combination, and a
+  negative value for an error.
+  this H5Z_can_apply_func_t_snip
+
+  Before a dataset is created, the \Emph{can apply} callbacks for any
+  filters used in the dataset creation property list are called with
+  the dataset's dataset creation property list, `dcpl_id`, the
+  dataset's datatype, `type_id`, and a dataspace describing a chunk,
+  space_id, (for chunked dataset storage).
+
+  This callback must determine whether the combination of the dataset
+  creation property list settings, the datatype, and the dataspace
+  represent a valid combination to which to apply this filter. For
+  example, an invalid combination may involve the filter not
+  operating correctly on certain datatypes, on certain datatype
+  sizes, or on certain sizes of the chunk dataspace. If this filter
+  is enabled through H5Pset_filter() as optional and the can apply
+  function returns 0, the library will skip the filter in the filter
+  pipeline.
+
+  This callback can be the NULL pointer, in which case the library
+  will assume that the filter can be applied to a dataset with any
+  combination of dataset creation property list values, datatypes,
+  and dataspaces.
+
+  The \Emph{set local} callback function is defined as follows:
+  this H5Z_set_local_func_t_snip
+
+  After the can apply callbacks are checked for a new dataset, the
+  {set local} callback functions for any filters used in the
+  dataset creation property list are called. These callbacks receive
+  dcpl_id, the dataset's private copy of the dataset creation
+  property list passed into H5Dcreate() (i.e. not the actual
+  property list passed into H5Dcreate()); `type_id`, the datatype
+  identifier passed into H5Dcreate(), which is not copied and should
+  not be modified; and `space_id`, a dataspace describing the chunk
+  (for chunked dataset storage), which should also not be modified.
+
+  The set local callback must set any filter parameters that are
+  specific to this dataset, based on the combination of the dataset
+  creation property list values, the datatype, and the dataspace. For
+  example, some filters perform different actions based on different
+  datatypes, datatype sizes, numbers of dimensions, or dataspace
+  sizes.
+
+  The \Emph{set local} callback may be the NULL pointer, in which
+  case, the library will assume that there are no dataset-specific
+  settings for this filter.
+
+  The \Emph{set local} callback function must return a non-negative
+  value on success and a negative value for an error.
+
+  The \Emph{filter operation} callback function, defining the
+  filter's operation on the data, is defined as follows:
+  this H5Z_func_t_snip
+
+  The parameters `flags`, `cd_nelmts`, and `cd_values` are the
+  same as for the function H5Pset_filter(). The one exception is that
+  an additional flag, #H5Z_FLAG_REVERSE, is set when the filter is
+  called as part of the input pipeline.
+
+  The parameter `buf` points to the input buffer which has a size of
+  buf_size bytes, `nbytes` of which are valid data.
+
+  The filter should perform the transformation in place if possible.
+  If the transformation cannot be done in place, then the filter
+  should allocate a new buffer and assign it to `buf`, assigning
+  the allocated size of that buffer to `buf_size.` The old
+  buffer should be freed by the filter.
+
+  Some care must be taken with the functions that allocate and free
+  memory. Standard C library functions like malloc(3) and free(3)
+  will work in many cases, but if there is a mismatch between the
+  memory allocators used in the library and any filter that
+  reallocates a buffer, there could be problems. This is most often
+  the case with Windows and/or when debugging memory allocators are being
+  used.
+
+  In both cases, the "state" of the memory allocator lies in
+  different libraries and will get corrupted if you allocate in one
+  library and free in another. Windows adds the C standard library
+  via dlls that can vary with Visual Studio version and debug vs.
+  release builds. Static links to the MSVC CRT can also introduce
+  a new memory allocator state.
+
+  The library does provide H5allocate_memory() and H5free_memory()
+  functions that will use the library's allocation and free functions,
+  however using these functions will require linking your filter to
+  a particular version of the library, which may be inconvenient.
+
+  If successful, the \Emph{filter operation} callback function
+  returns the number of valid bytes of data contained in `buf.` The
+  returned `*buf_size` must be large enough to hold the returned (via
+  the return value) data size. In the case of failure, the return
+  value is 0 (zero) and all pointer arguments are left unchanged.
+
+  When the filter is run in reverse mode, the \Emph{filter operation}
+  callback function must return, if successful, a data size that is
+  exactly equal to the original data size (`nbytes`) before the
+  filter was run in forward mode.
+
+  If this \Emph{filter operation} callback function is registered with
+  an H5Z_class3_t whose feature flags include
+  #H5Z_FEAT_FILTER_THREADSAFE, then the library may execute it
+  concurrently from multiple threads. Internal threading is currently
+  only used if every filter in the pipeline sets
+  #H5Z_FEAT_FILTER_NO_H5_CALLS.
+
+  2.3.0 Function now accepts a pointer to H5Z_class3_t in addition
+  to H5Z_class2_t and H5Z_class1_t.
+  1.8.6 Return type for the \Emph{can apply} callback function,
+  H5Z_can_apply_func_t, changed to `htri_t`.
+  1.8.5 Semantics of the \Emph{can apply} and \Emph{set local}
+  callback functions changed to accommodate the use of filters
+  with group fractal heaps.
+  1.8.3 #H5Z_class_t renamed to H5Z_class2_t, H5Z_class1_t structure
+  introduced for backwards compatibility with release 1.6.x,
+  and #H5Z_class_t macro introduced in this release.
+
+  Function
+  modified to accept either structure type.
+  1.8.0 The fields `version`, `encoder_present`, and
+  decoder_present were added to the #H5Z_class_t `struct`
+  in this release.
+  1.6.0 This function was substantially revised in Release 1.6.0 with
+  a new #H5Z_class_t struct and new set local and can apply
+  callback functions.
+
+  -------------------------------------------------------------------------
+  Function: H5Zregister
+
+  Purpose:  This function registers a new filter
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Z.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-223)
 
@@ -2309,6 +4902,34 @@ Plugins extend HDF5 filters and other facilities. The path list controls search 
   ```lm2
   document\hdf5\hdf5\H5Zunregister(input_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function first iterates through all opened datasets and
+  groups. If an open object that uses this filter is found, the
+  function will fail with a message indicating that an object using
+  the filter is still open. All open files are then flushed to make
+  sure that all cached data that may use this filter are written out.
+
+  If the application is a parallel program, all processes that
+  participate in collective data writing should call this function to
+  ensure that all data is flushed.
+
+  After a call to H5Zunregister(), the filter specified in filter
+  will no longer be available to the application.
+
+  1.8.12 Function modified to check for open objects using the
+  filter.
+
+  -------------------------------------------------------------------------
+  Function:    H5Zunregister
+
+  Purpose:     This function unregisters a filter.
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5Z.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Z.c&lang=en#line-425)
 
@@ -2348,6 +4969,29 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iclear_type(input_type input_force)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The identifier type's free function is first called on all of these
+  identifiers to free their memory, then they are removed from the
+  type.
+
+  If the `force` flag is set to false, only those identifiers whose
+  reference counts are equal to 1 will be deleted, and all other
+  identifiers will be entirely unchanged. If the force flag is true,
+  all identifiers of this type will be deleted.
+
+  -------------------------------------------------------------------------
+  Function:    H5Iclear_type
+
+  Purpose:     Removes all objects from the type, calling the free
+  function for each object regardless of the reference count.
+  Public interface to H5I_clear_type.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5I.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-191)
 
   Source: [H5I.c:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L179) · [H5Ipublic.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L417)
@@ -2370,6 +5014,15 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Idec_ref(input_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Decrements the number of references outstanding for an ID.
+  If the reference count for an ID reaches zero, the object
+  will be closed.
+
+  </details>
 
   **C implementation:** [H5I.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-402)
 
@@ -2396,6 +5049,36 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Idec_type_ref(input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The type parameter is the identifier for the identifier type whose
+  reference count is to be decremented. This identifier must have
+  been created by a call to H5Iregister_type().
+
+  -------------------------------------------------------------------------
+  Function:    H5Idec_type_ref
+
+  Purpose:     Decrements the reference count on an entire type of IDs.
+  If the type reference count becomes zero then the type is
+  destroyed along with all IDs in that type regardless of
+  their reference counts. Destroying IDs involves calling
+  the free-func for each ID's object and then adding the ID
+  struct to the ID free list.  Public interface to
+  H5I_dec_type_ref.
+  Returns the number of references to the type on success; a
+  return value of 0 means that the type will have to be
+  re-initialized before it can be used again (and should probably
+  be set to H5I_UNINIT).
+
+  NOTE:        Using an error type to also represent a count is semantially
+  incorrect. We should consider fixing this in a future major
+  release (DER).
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5I.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-534)
 
   Source: [H5I.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L509) · [H5Ipublic.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L489)
@@ -2419,6 +5102,30 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Idestroy_type(input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The type's free function is called on all of the identifiers which
+  are deleted by this function, freeing their memory. In addition,
+  all memory used by this type's hash table is freed.
+
+  Since the H5I_type_t values of destroyed identifier types are
+  reused when new types are registered, it is a good idea to set the
+  variable holding the value of the destroyed type to #H5I_UNINIT.
+
+  -------------------------------------------------------------------------
+  Function:    H5Idestroy_type
+
+  Purpose:     Destroys a type along with all IDs in that type
+  regardless of their reference counts. Destroying IDs
+  involves calling the free-func for each ID's object and
+  then adding the ID struct to the ID free list.  Public
+  interface to H5I__destroy_type.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5I.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-220)
 
@@ -2444,6 +5151,14 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iget_file_id(input_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Obtains the file ID given an object ID.  The user has to
+  close this ID.
+
+  </details>
+
   **C implementation:** [H5I.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-792)
 
   Source: [H5I.c:779](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L779) · [H5Ipublic.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L211)
@@ -2463,6 +5178,32 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iget_name(input_id input_name input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Up to size characters of the name are returned in `name`;
+  additional characters, if any, are not returned to the user
+  application.
+
+  \details_namelen{object,H5Iget_name}
+
+  If the object identified by `id` is an attribute, as determined
+  via H5Iget_type(), H5Iget_name() retrieves the name of the object
+  to which that attribute is attached. To retrieve the name of the
+  attribute itself, use H5Aget_name().
+
+  If there is no name associated with the object identifier or if the
+  name is NULL, H5Iget_name() returns 0 (zero).
+
+  note: Note that an object in an HDF5 file may have multiple paths if there
+  are multiple links pointing to it. This function may return any one of
+  these paths. When possible, H5Iget_name() returns the path with which
+  the object was opened.
+
+  since: 1.6.0
+
+  </details>
 
   **C implementation:** [H5I.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-852)
 
@@ -2486,6 +5227,13 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iget_ref(input_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Retrieves the number of references outstanding for an ID.
+
+  </details>
 
   **C implementation:** [H5I.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-460)
 
@@ -2512,6 +5260,30 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iget_type(input_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is of particular use in determining the type of
+  object closing function (H5Dclose(), H5Gclose(), etc.) to call
+  after a call to H5Rdereference().
+
+  -------------------------------------------------------------------------
+  Function:    H5Iget_type
+
+  Purpose:     The public version of H5I_get_type(), obtains a type number
+  when given an ID.  The ID need not be the ID of an
+  object which currently exists because the type number is
+  encoded as part of the ID.
+
+  note: Note that this function returns only the type of object that `id`
+  would identify if it were valid; it does not determine whether `id`
+  is valid identifier. Validity can be determined with a call to
+  H5Iis_valid().
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5I.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-343)
 
   Source: [H5I.c:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L327) · [H5Ipublic.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L185)
@@ -2537,6 +5309,22 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iget_type_ref(input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The type parameter is the identifier for the ID type whose
+  reference count is to be retrieved. This identifier must have been
+  created by a call to H5Iregister_type().
+
+  -------------------------------------------------------------------------
+  Function:    H5Iget_type_ref
+
+  Purpose:     Retrieves the number of references outstanding for a type.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5I.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-560)
 
   Source: [H5I.c:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L549) · [H5Ipublic.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L511)
@@ -2559,6 +5347,13 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iinc_ref(input_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Increments the number of references outstanding for an ID.
+
+  </details>
 
   **C implementation:** [H5I.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-431)
 
@@ -2585,6 +5380,22 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iinc_type_ref(input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The type parameter is the identifier for the ID type whose
+  reference count is to be incremented. This identifier must have
+  been created by a call to H5Iregister_type().
+
+  -------------------------------------------------------------------------
+  Function:    H5Iinc_type_ref
+
+  Purpose:     Increments the number of references outstanding for an ID type.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5I.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-489)
 
   Source: [H5I.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L478) · [H5Ipublic.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L468)
@@ -2606,6 +5417,24 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iis_valid(input_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Iis_valid() can be used with any type of identifier: object
+  identifier, property list identifier, attribute identifier, error
+  message identifier, etc. When necessary, a call to H5Iget_type()
+  can determine the type of object that the `id` identifies.
+
+  -------------------------------------------------------------------------
+  Function:    H5Iis_valid
+
+  Purpose:     Check if the given id is valid.  An id is valid if it is in
+  use and has an application reference count of at least 1.
+
+  since: 1.8.3
+
+  </details>
 
   **C implementation:** [H5I.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-591)
 
@@ -2631,6 +5460,41 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A positive return from op will cause the iteration to stop and
+  H5Iiterate() will return the value returned by `op.` A negative
+  return from `op` will cause the iteration to stop and H5Iiterate()
+  will return failure. A zero return from `op` will allow iteration
+  to continue, as long as there are other identifiers remaining in
+  type.
+
+  -------------------------------------------------------------------------
+  Function:    H5Iiterate
+
+  Purpose:     Call the callback function op for each member of the id
+  type type.  op takes as parameters the id and a
+  passthrough of op_data, and returns an herr_t.  A positive
+  return from op will cause the iteration to stop and
+  H5Iiterate will return the value returned by op.  A
+  negative return from op will cause the iteration to stop
+  and H5Iiterate will return failure.  A zero return from op
+  will allow iteration to continue, as long as there are
+  other ids remaining in type.
+
+  Limitation:  Currently there is no way to start searching from where a
+  previous search left off.
+
+  warning: Adding or removing members of the identifier type during iteration
+  will lead to undefined behavior.
+
+  \callback_note
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5I.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-758)
 
   Source: [H5I.c:737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L737) · [H5Ipublic.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L575)
@@ -2654,6 +5518,26 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Inmembers(input_type input_num_members)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The number of identifiers is returned in `num_members.` If no
+  identifiers of this type have been registered, the type does not
+  exist, or it has been destroyed, `num_members` is returned with
+  the value 0.
+
+  -------------------------------------------------------------------------
+  Function:    H5Inmembers
+
+  Purpose:     Returns the number of members in a type.  Public interface to
+  H5I_nmembers.  The public interface throws an error if the
+  supplied type does not exist.  This is different than the
+  private interface, which will just return 0.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5I.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-148)
 
@@ -2681,6 +5565,26 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iobject_verify(input_id input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Iobject_verify
+
+  Purpose:     Find an object pointer for the specified ID, verifying that
+  its in a particular type.  Public interface to
+  H5I_object_verify.
+
+  note: H5Iobject_verify() does not change the ID it is called on in any way
+  (as opposed to H5Iremove_verify(), which removes the ID from its
+  type's hash table).
+
+  see: H5Iregister()
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5I.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-309)
 
   Source: [H5I.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L295) · [H5Ipublic.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L128)
@@ -2705,6 +5609,26 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iregister(input_type input_object)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `type` parameter is the identifier for the ID type to which
+  this new ID will belong. This identifier must have been created by
+  a call to H5Iregister_type().
+
+  The `object` parameter is a pointer to the memory which the new ID
+  will be a reference to. This pointer will be stored by the library
+  and returned via a call to H5Iobject_verify().
+
+  -------------------------------------------------------------------------
+  Function:    H5Iregister
+
+  Purpose:     Register an object.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5I.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-246)
 
@@ -2731,6 +5655,71 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `type` parameter is the identifier for the ID type to which
+  this new future ID will belong. This identifier may have been created
+  by a call to H5Iregister_type() or may be one of the HDF5 pre-defined
+  ID classes (e.g. H5I_FILE, H5I_GROUP, H5I_DATASPACE, etc).
+
+  The `object` parameter is a pointer to the memory which the new ID
+  will be a reference to. This pointer will be stored by the library,
+  but will not be returned to a call to H5Iobject_verify() until the
+  realize_cb callback has returned the actual pointer for the object.
+
+  A  NULL value for `object` is allowed.
+
+  The `realize_cb` parameter is a function pointer that will be
+  invoked by the HDF5 library to convert a future object into an
+  actual object.   The `realize_cb` function may be invoked by
+  H5Iobject_verify() to return the actual object for a user-defined
+  ID class (i.e. an ID class registered with H5Iregister_type()) or
+  internally by the HDF5 library in order to use or get information
+  from an HDF5 pre-defined ID type.  For example, the `realize_cb`
+  for a future dataspace object will be called during the process
+  of returning information from H5Sget_simple_extent_dims().
+
+  Note that although the `realize_cb` routine returns
+  an ID (as a parameter) for the actual object, the HDF5 library
+  will swap the actual object in that ID for the future object in
+  the future ID.  This ensures that the ID value for the object
+  doesn't change for the user when the object is realized.
+
+  Note that the `realize_cb` callback could receive a NULL value
+  for a future object pointer, if one was used when H5Iregister_future()
+  was initially called.  This is permitted as a means of allowing
+  the `realize_cb` to act as a generator of new objects, without
+  requiring creation of unnecessary future objects.
+
+  It is an error to pass NULL for `realize_cb.`
+
+  The `discard_cb` parameter is a function pointer that will be
+  invoked by the HDF5 library to destroy a future object.  This
+  callback will always be invoked for _every_ future object, whether
+  the `realize_cb` is invoked on it or not.  It's possible that
+  the `discard_cb` is invoked on a future object without the
+  realize_cb being invoked, e.g. when a future ID is closed without
+  requiring the future object to be realized into an actual one.
+
+  Note that the `discard_cb` callback could receive a NULL value
+  for a future object pointer, if one was used when H5Iregister_future()
+  was initially called.
+
+  It is an error to pass NULL for `discard_cb.`
+
+  -------------------------------------------------------------------------
+  Function:    H5Iregister_future
+
+  Purpose:     Register a "future" object.
+
+  note: The H5Iregister_future() function is primarily targeted at VOL connector
+  authors and is _not_ designed for general-purpose application use.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5I.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-274)
 
   Source: [H5I.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L263) · [H5Idevelop.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Idevelop.h#L58)
@@ -2750,6 +5739,30 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `hash_size` parameter indicates the minimum size of the hash
+  table used to store IDs in the new type. This parameter is unused
+  in 1.8.13 and later, when the implementation of ID storage changed.
+
+  The `reserved` parameter indicates the number of IDs in this new
+  type to be reserved. Reserved IDs are valid IDs which are not
+  associated with any storage within the library.
+
+  The `free_func` parameter is a function pointer to a function
+  which returns an herr_t and accepts a `void*.` The purpose of this
+  function is to deallocate memory for a single ID. It will be called
+  by H5Iclear_type() and H5Idestroy_type() on each ID. This function
+  is NOT called by H5Iremove_verify(). The `void*` will be the same
+  pointer which was passed in to the H5Iregister() function. The \p
+  free_func function should return 0 on success and -1 on failure.
+
+  since: 1.8.0
+  deprecated: 2.0.0 Deprecated in favor of the function H5Iregister_type2()
+
+  </details>
 
   **C implementation:** [H5Ideprec.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Ideprec.c&lang=en#line-85)
 
@@ -2775,6 +5788,36 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `reserved` parameter indicates the number of IDs in this new
+  type to be reserved. Reserved IDs are valid IDs which are not
+  associated with any storage within the library.
+
+  The `free_func` parameter is a function pointer to a function
+  which returns an herr_t and accepts a `void*.` The purpose of this
+  function is to deallocate memory for a single ID. It will be called
+  by H5Iclear_type() and H5Idestroy_type() on each ID. This function
+  is NOT called by H5Iremove_verify(). The `void*` will be the same
+  pointer which was passed in to the H5Iregister() function. The \p
+  free_func function should return 0 on success and -1 on failure.
+
+  -------------------------------------------------------------------------
+  Function:    H5Iregister_type2
+
+  Purpose:     Public interface to H5I_register_type2.  Creates a new type
+  of ID's to give out.  A specific number (RESERVED) of type
+  entries may be reserved to enable "constant" values to be handed
+  out which are valid IDs in the type, but which do not map to any
+  data structures and are not allocated dynamically later.
+  FREE_FUNC is called with an object pointer when the object is
+  removed from the type.
+
+  since: 2.0.0
+
+  </details>
 
   **C implementation:** [H5I.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-92)
 
@@ -2803,6 +5846,30 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Iremove_verify(input_id input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `id` parameter is the ID which is to be removed from its type.
+
+  The `type` parameter is the identifier for the ID type which `id`
+  is supposed to belong to. This identifier must have been created by
+  a call to H5Iregister_type().
+
+  -------------------------------------------------------------------------
+  Function:    H5Iremove_verify
+
+  Purpose:     Removes the specified ID from its type, first checking that the
+  type of the ID and the type type are the same.  Public interface to
+  H5I__remove_verify.
+
+  note: This function does NOT deallocate the memory that `id` refers to.
+  The pointer returned by H5Iregister() must be deallocated by the user
+  to avoid memory leaks.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5I.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-373)
 
@@ -2833,6 +5900,48 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Isearch(input_type input_func input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `type` parameter is the identifier for the ID type which is to
+  be searched. This identifier must have been created by a call to
+  H5Iregister_type().
+
+  The parameter `func` is a function pointer to a function which
+  takes three parameters. The first parameter is a `void*` and will
+  be a pointer to the object to be tested. This is the same object
+  that was placed in storage using H5Iregister().
+
+  The second
+  parameter is a hid_t and is the ID of the object to be tested. The
+  last parameter is a `void*.` This is the `key` parameter and can
+  be used however the user finds helpful, or it can be ignored if it
+  is not needed. `func` returns 0 if the object it is testing does
+  not pass its criteria. A non-zero value should be returned if the
+  object does pass its criteria.
+
+  H5I_search_func_t is defined in
+  H5Ipublic.h and is shown below.
+  this H5I_search_func_t_snip
+  The `key` parameter will be passed to the search function as a
+  parameter. It can be used to further define the search at run-time.
+
+  -------------------------------------------------------------------------
+  Function:    H5Isearch
+
+  Purpose:     Apply function FUNC to each member of type TYPE and return a
+  pointer to the first object for which FUNC returns non-zero.
+  The FUNC should take a pointer to the object and the KEY as
+  arguments and return non-zero to terminate the search (zero
+  to continue).  Public interface to H5I_search.
+
+  Limitation:  Currently there is no way to start searching from where a
+  previous search left off.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5I.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-668)
 
   Source: [H5I.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L647) · [H5Ipublic.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L532)
@@ -2857,6 +5966,19 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Itype_exists(input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Itype_exists
+
+  Purpose:     Query function to inform the user if a given type is
+  currently registered with the library.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5I.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5I.c&lang=en#line-116)
 
   Source: [H5I.c:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5I.c#L105) · [H5Ipublic.h:631](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Ipublic.h#L631)
@@ -2879,6 +6001,15 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mclose(input_map_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Closes access to a map and releases resources used by it.
+  It is illegal to subsequently use that same map ID in
+  calls to other map functions.
+
+  </details>
+
   **C implementation:** [H5M.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-638)
 
   Source: [H5M.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L626) · [H5Mpublic.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L320)
@@ -2900,6 +6031,13 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Mclose
+
+  </details>
 
   **C implementation:** [H5M.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-668)
 
@@ -2926,6 +6064,24 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Mcreate
+
+  Purpose:     Creates a new map object for storing key-value pairs.  The
+  in-file datatype for keys is defined by KEY_TYPE_ID and
+  the in-file datatype for values is defined by VAL_TYPE_ID.
+  LOC_ID specifies the location to create the map object and
+  NAME specifies the name of the link to the object
+  (relative to LOC_ID).  Other options can be specified
+  through the property lists LCPL_ID, MCPL_ID, and MAPL_ID.
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5M.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-337)
 
@@ -2955,6 +6111,21 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Creates a new map object for storing key-value pairs.  The
+  in-file datatype for keys is defined by KEY_TYPE_ID and
+  the in-file datatype for values is defined by VAL_TYPE_ID.
+  LOC_ID specifies the file to create the map object, but no
+  link to the object is created.  Other options can be
+  specified through the property lists MCPL_ID and MAPL_ID.
+
+  The resulting ID should be linked into the file with
+  H5Olink or it will be deleted when closed.
+
+  </details>
+
   **C implementation:** [H5M.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-424)
 
   Source: [H5M.c:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L400) · [H5Mpublic.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L259)
@@ -2978,6 +6149,13 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Mcreate
+
+  </details>
 
   **C implementation:** [H5M.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-365)
 
@@ -3003,6 +6181,26 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Any further options can be specified through the property list `dxpl_id.`
+
+  -------------------------------------------------------------------------
+  Function:    H5Mdelete
+
+  Purpose:     H5Mdelete deletes a key-value pair from the Map
+  specified by MAP_ID. KEY_MEM_TYPE_ID specifies the
+  datatype for the provided key buffers, and if different
+  from that used to create the Map object, the key will be
+  internally converted to the datatype for the map object.
+  Any further options can be specified through the property
+  list DXPL_ID.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5M.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1449)
 
   Source: [H5M.c:1433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1433) · [H5Mpublic.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L642)
@@ -3027,6 +6225,25 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Any further options can be specified through the property list
+  dxpl_id.
+
+  -------------------------------------------------------------------------
+  Function:    H5Mexists
+
+  Purpose:     H5Mexists checks if the provided key is stored in the map
+  specified by MAP_ID. If KEY_MEM_TYPE_ID is different from
+  that used to create the map object the key will be
+  internally converted to the datatype for the map object
+  for the query.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5M.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1222)
 
   Source: [H5M.c:1208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1208) · [H5Mpublic.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L527)
@@ -3037,7 +6254,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
 - [`document\hdf5\H5Mget`](../../docs/core_catalog/bindings/document.lm2#L51146)
 
-  H5Mget() retrieves from a map object specified by `map_id`, the value associated with the provided key `key.` `key_mem_type_id` and `val_mem_type_id` specify the datatypes for the provided key and value buffers. If if the datatype specified by \p key_mem_type_id is different from that used to create the map object the key will be internally converted to the datatype for the map object for the query, and if the datatype specified by \p val_mem_type_id is different from that used to create the map object the returned value will be converted to have a datatype as specified by `val_mem_type_id` before the function returns.
+  H5Mget() retrieves from a map object specified by `map_id`, the value associated with the provided key `key.` `key_mem_type_id` and `val_mem_type_id` specify the datatypes for the provided key and value buffers.
 
   **Result:** \herr_t
 
@@ -3050,6 +6267,33 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Mget() retrieves from a map object specified by `map_id`, the value associated with the provided key `key.` `key_mem_type_id` and `val_mem_type_id` specify the datatypes for the provided key and value buffers. If if the datatype specified by \p key_mem_type_id is different from that used to create the map object the key will be internally converted to the datatype for the map object for the query, and if the datatype specified by \p val_mem_type_id is different from that used to create the map object the returned value will be converted to have a datatype as specified by `val_mem_type_id` before the function returns.
+
+  Any further options can be specified through the property list
+  dxpl_id.
+
+  -------------------------------------------------------------------------
+  Function:    H5Mget
+
+  Purpose:     H5Mget retrieves, from the Map specified by MAP_ID, the
+  value associated with the provided key.  KEY_MEM_TYPE_ID
+  and VAL_MEM_TYPE_ID specify the datatypes for the provided
+  KEY and VALUE buffers. If KEY_MEM_TYPE_ID is different
+  from that used to create the map object, the key will be
+  internally converted to the datatype for the map object
+  for the query, and if VAL_MEM_TYPE_ID is different from
+  that used to create the map object, the returned value
+  will be converted to VAL_MEM_TYPE_ID before the function
+  returns. Any further options can be specified through the
+  property list DXPL_ID.
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5M.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1150)
 
@@ -3077,6 +6321,16 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mget_access_plist(input_map_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Returns a copy of the map access property list.
+
+  Description: H5Mget_access_plist returns the map access property
+  list identifier of the specified map.
+
+  </details>
+
   **C implementation:** [H5M.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-867)
 
   Source: [H5M.c:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L850) · [H5Mpublic.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L403)
@@ -3098,6 +6352,13 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Mget
+
+  </details>
 
   **C implementation:** [H5M.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1176)
 
@@ -3131,6 +6392,13 @@ An identifier denotes an open object and its category. Reference counts control 
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5M.c:910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-910)
 
   Source: [H5Mpublic.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L419) · [H5Mpublic.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L435)
@@ -3156,6 +6424,13 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mget_create_plist(input_map_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Returns a copy of the map creation property list.
+
+  </details>
 
   **C implementation:** [H5M.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-820)
 
@@ -3183,6 +6458,13 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mget_key_type(input_map_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Returns a copy of the key datatype for a map.
+
+  </details>
+
   **C implementation:** [H5M.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-732)
 
   Source: [H5M.c:718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L718) · [H5Mpublic.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L350)
@@ -3209,6 +6491,13 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mget_val_type(input_map_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Returns a copy of the value datatype for a map.
+
+  </details>
+
   **C implementation:** [H5M.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-776)
 
   Source: [H5M.c:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L762) · [H5Mpublic.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L367)
@@ -3219,7 +6508,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
 - [`document\hdf5\H5Miterate`](../../docs/core_catalog/bindings/document.lm2#L54084)
 
-  H5Miterate() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by \p op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call. Iterate callback is defined as: this H5M_iterate_t_snip The `key` parameter is the buffer for the key for this iteration, converted to the datatype specified by `key_mem_type_id.` The \p op_data parameter is a simple pass through of the value passed to H5Miterate(), which can be used to store application-defined data for iteration. A negative return value from this function will cause H5Miterate() to issue an error, while a positive return value will cause H5Miterate() to stop iterating and return this value without issuing an error. A return value of zero allows iteration to continue.
+  H5Miterate() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by \p op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call.
 
   **Result:** \herr_t
 
@@ -3233,6 +6522,51 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Miterate() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by \p op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call.
+
+  Iterate callback is defined as: this H5M_iterate_t_snip The `key` parameter is the buffer for the key for this iteration, converted to the datatype specified by `key_mem_type_id.` The \p op_data parameter is a simple pass through of the value passed to H5Miterate(), which can be used to store application-defined data for iteration. A negative return value from this function will cause H5Miterate() to issue an error, while a positive return value will cause H5Miterate() to stop iterating and return this value without issuing an error. A return value of zero allows iteration to continue.
+
+  Any further options can be specified through the property list `dxpl_id.`
+
+  -------------------------------------------------------------------------
+  Function:    H5Miterate
+
+  Purpose:     H5Miterate iterates over all key-value pairs stored in the
+  map specified by MAP_ID, making the callback specified by
+  OP for each. The IDX parameter is an in/out parameter that
+  may be used to restart a previously interrupted iteration.
+  At the start of iteration IDX should be set to 0, and to
+  restart iteration at the same location on a subsequent
+  call to H5Miterate, IDX should be the same value as
+  returned by the previous call.
+
+  H5M_iterate_t is defined as:
+  herr_t (*H5M_iterate_t)(hid_t map_id, const void *key,
+  void *ctx)
+
+  The KEY parameter is the buffer for the key for this
+  iteration, converted to the datatype specified by
+  KEY_MEM_TYPE_ID. The OP_DATA parameter is a simple pass
+  through of the value passed to H5Miterate, which can be
+  used to store application-defined data for iteration. A
+  negative return value from this function will cause
+  H5Miterate to issue an error, while a positive return
+  value will cause H5Miterate to stop iterating and return
+  this value without issuing an error. A return value of
+  zero allows iteration to continue.
+
+  warning: Adding or removing key-value pairs to the map during iteration
+  will lead to undefined behavior.
+
+  \callback_note
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5M.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1296)
 
   Source: [H5M.c:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1264) · [H5Mpublic.h:552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L552)
@@ -3243,7 +6577,7 @@ An identifier denotes an open object and its category. Reference counts control 
 
 - [`document\hdf5\H5Miterate_by_name`](../../docs/core_catalog/bindings/document.lm2#L50396)
 
-  H5Miterate_by_name() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call. Iterate callback is defined as: this H5M_iterate_t_snip The`key` parameter is the buffer for the key for this iteration, converted to the datatype specified by `key_mem_type_id.` The \p op_data parameter is a simple pass through of the value passed to H5Miterate(), which can be used to store application-defined data for iteration. A negative return value from this function will cause H5Miterate() to issue an error, while a positive return value will cause H5Miterate() to stop iterating and return this value without issuing an error. A return value of zero allows iteration to continue.
+  H5Miterate_by_name() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call.
 
   **Result:** \herr_t
 
@@ -3256,6 +6590,51 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  H5Miterate_by_name() iterates over all key-value pairs stored in the map object specified by `map_id`, making the callback specified by op for each. The `idx` parameter is an in/out parameter that may be used to restart a previously interrupted iteration. At the start of iteration `idx` should be set to 0, and to restart iteration at the same location on a subsequent call to H5Miterate(), `idx` should be the same value as returned by the previous call.
+
+  Iterate callback is defined as: this H5M_iterate_t_snip The`key` parameter is the buffer for the key for this iteration, converted to the datatype specified by `key_mem_type_id.` The \p op_data parameter is a simple pass through of the value passed to H5Miterate(), which can be used to store application-defined data for iteration. A negative return value from this function will cause H5Miterate() to issue an error, while a positive return value will cause H5Miterate() to stop iterating and return this value without issuing an error. A return value of zero allows iteration to continue.
+
+  Any further options can be specified through the property list `dxpl_id.`
+
+  -------------------------------------------------------------------------
+  Function:    H5Miterate_by_name
+
+  Purpose:     H5Miterate_by_name iterates over all key-value pairs
+  stored in the map specified by MAP_ID, making the callback
+  specified by OP for each. The IDX parameter is an in/out
+  parameter that may be used to restart a previously
+  interrupted iteration.  At the start of iteration IDX
+  should be set to 0, and to restart iteration at the same
+  location on a subsequent call to H5Miterate, IDX should be
+  the same value as returned by the previous call.
+
+  H5M_iterate_t is defined as:
+  herr_t (*H5M_iterate_t)(hid_t map_id, const void *key,
+  void *ctx)
+
+  The KEY parameter is the buffer for the key for this
+  iteration, converted to the datatype specified by
+  KEY_MEM_TYPE_ID. The OP_DATA parameter is a simple pass
+  through of the value passed to H5Miterate, which can be
+  used to store application-defined data for iteration. A
+  negative return value from this function will cause
+  H5Miterate to issue an error, while a positive return
+  value will cause H5Miterate to stop iterating and return
+  this value without issuing an error. A return value of
+  zero allows iteration to continue.
+
+  warning: Adding or removing key-value pairs to the map during iteration
+  will lead to undefined behavior.
+
+  \callback_note
+
+  since: 1.12.0
+
+  </details>
 
   **C implementation:** [H5M.c:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1377)
 
@@ -3283,6 +6662,22 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ------------------------------------------------------------------------
+  Function:    H5Mopen
+
+  Purpose:     Finds a map named NAME at LOC_ID, opens it, and returns
+  its ID. The map should be close when the caller is no
+  longer interested in it.
+
+  Takes a map access property list
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5M.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-567)
 
   Source: [H5M.c:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L551) · [H5Mpublic.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L289)
@@ -3306,6 +6701,13 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Mopen
+
+  </details>
 
   **C implementation:** [H5M.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-593)
 
@@ -3331,6 +6733,33 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  key_mem_type_id and `val_mem_type_id` specify the datatypes for
+  the provided key and value buffers, and if different from those used
+  to create the map object, the key and value will be internally
+  converted to the datatypes for the map object.
+
+  Any further options can be specified through the property list
+  dxpl_id.
+
+  -------------------------------------------------------------------------
+  Function:    H5Mput
+
+  Purpose:     H5Mput adds a key-value pair to the Map specified by
+  MAP_ID, or updates the value for the specified key if one
+  was set previously. KEY_MEM_TYPE_ID and VAL_MEM_TYPE_ID
+  specify the datatypes for the provided KEY and VALUE
+  buffers, and if different from those used to create the
+  map object, the key and value will be internally converted
+  to the datatypes for the map object. Any further options
+  can be specified through the property list DXPL_ID.
+
+  since: 1.12.0
+
+  </details>
+
   **C implementation:** [H5M.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1018)
 
   Source: [H5M.c:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1001) · [H5Mpublic.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L437)
@@ -3353,6 +6782,13 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Asynchronous version of H5Mput
+
+  </details>
+
   **C implementation:** [H5M.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5M.c&lang=en#line-1044)
 
   Source: [H5M.c:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5M.c#L1034) · [H5Mpublic.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Mpublic.h#L473)
@@ -3372,6 +6808,45 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  majnum is the major version number of the HDF library with which
+  the application was compiled, `minnum` is the minor version
+  number, and `relnum` is the release number. Consider the following
+  example:
+
+  An official HDF5 release is labelled as follows:
+  HDF5 Release \TText{\<majnum\>.\<minnum\>.\<relnum\>}\n
+  For example, in HDF5 Release 1.8.5:
+  1 is the major version number, `majnum.`
+  8 is the minor version number, `minnum.`
+  5 is the release number, `relnum.`
+
+  As stated above, H5check_version() first verifies that the version
+  of the HDF5 library with which an application was compiled matches
+  the version of the HDF5 library against which the application is
+  currently linked. If this check fails, H5check_version() causes the
+  application to abort (by means of a standard C abort() call) and
+  prints information that is usually useful for debugging. This
+  precaution is taken to avoid the risks of data corruption or
+  segmentation faults.
+
+  The most common cause of this failure is that an application was
+  compiled with one version of HDF5 and is dynamically linked with a
+  different version different version.
+
+  If the above test passes, H5check_version() proceeds to verify the
+  consistency of additional library version information. This is
+  designed to catch source code inconsistencies that do not normally
+  cause failures; if this check reveals an inconsistency, an
+  informational warning is printed but the application is allowed to
+  run.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1034)
 
@@ -3395,6 +6870,13 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5close()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:    Terminate the library and release all resources.
+
+  </details>
+
   **C implementation:** [H5.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1120)
 
   Source: [H5.c:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5.c#L1110) · [H5public.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L567)
@@ -3415,6 +6897,13 @@ An identifier denotes an open object and its category. Reference counts control 
   document\hdf5\hdf5\H5is_library_terminating(input_is_terminating)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5.c:1291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1291)
 
   Source: [H5public.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L767) · [H5public.h:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5public.h#L782)
@@ -3434,6 +6923,13 @@ An identifier denotes an open object and its category. Reference counts control 
   ```lm2
   document\hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.10.0
+
+  </details>
 
   **C implementation:** [H5.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5.c&lang=en#line-1257)
 
@@ -3467,6 +6963,13 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5ES.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-327)
 
   Source: [H5ESpublic.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L200) · [H5ESpublic.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L216)
@@ -3488,6 +6991,17 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESclose(input_es_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Closes an event set.
+
+  Note:        Fails if active operations are present.
+
+  Note:        H5ES_NONE is a valid value for 'es_id', but functions as a no-op
+
+  </details>
 
   **C implementation:** [H5ES.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-609)
 
@@ -3511,6 +7025,13 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5EScreate()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Creates an event set.
+
+  </details>
 
   **C implementation:** [H5ES.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-80)
 
@@ -3536,6 +7057,15 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Convenience routine to free 1+ H5ES_err_info_t structs.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5ES.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-486)
 
   Source: [H5ES.c:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L476) · [H5ESpublic.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L318)
@@ -3555,6 +7085,13 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESget_count(input_es_id input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5ES.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-148)
 
@@ -3576,6 +7113,16 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function does not wait for active operations to complete, so
+  count may not include all failures.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5ES.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-404)
 
   Source: [H5ESpublic.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L274) · [H5ESpublic.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L292)
@@ -3595,6 +7142,17 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Below is the description of the `H5ES_err_info_t` structure:
+  this H5ES_err_info_t_snip
+  \click4more
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5ES.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-446)
 
@@ -3616,6 +7174,13 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5ES.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-366)
 
   Source: [H5ESpublic.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L256) · [H5ESpublic.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L272)
@@ -3635,6 +7200,17 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This is designed for wrapper libraries mainly, to use as a mechanism
+  for matching operations inserted into the event set with possible
+  errors that occur.
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5ES.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-188)
 
@@ -3674,6 +7250,16 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Insert a request from a VOL connector into an event set.
+
+  Note:        This function is primarily targeted at VOL connector
+  authors and is _not_ designed for general-purpose application use.
+
+  </details>
+
   **C implementation:** [H5ES.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-112)
 
   Source: [H5ES.c:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L99) · [H5ESdevelop.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESdevelop.h#L44)
@@ -3697,6 +7283,24 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5ESregister_complete_func
+
+  Purpose:     Registers a callback to invoke when an operation completes
+  within an event set.
+
+  Note:        Only one complete callback can be registered for each event set.
+  Registering a new callback will replace the existing one.
+
+  Note:        H5ES_NONE is a valid value for 'es_id', but functions as a no-op
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5ES.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-570)
 
@@ -3722,6 +7326,24 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5ESregister_insert_func
+
+  Purpose:     Registers a callback to invoke when a new operation is inserted
+  into an event set.
+
+  Note:        Only one insert callback can be registered for each event set.
+  Registering a new callback will replace the existing one.
+
+  Note:        H5ES_NONE is a valid value for 'es_id', but functions as a no-op
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5ES.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-529)
 
   Source: [H5ES.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ES.c#L513) · [H5ESpublic.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5ESpublic.h#L332)
@@ -3741,6 +7363,26 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Timeout value is in nanoseconds, and is for the H5ESwait() call and
+  not for each individual operation in the event set. For example, if
+  "10" is passed as a timeout value and the event set waited 4
+  nanoseconds for the first operation to complete, the remaining
+  operations would be allowed to wait for at most 6 nanoseconds more,
+  i.e., the timeout value used across all operations in the event set
+  until it reaches 0, then any remaining operations are only checked
+  for completion, not waited on.
+
+  This call will stop waiting on operations and will return
+  immediately if an operation fails. If a failure occurs, the value
+  returned for the number of operations in progress may be inaccurate.
+
+  since: 1.14.0
+
+  </details>
 
   **C implementation:** [H5ES.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-288)
 
@@ -3766,6 +7408,19 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Eappend_stack
+
+  Purpose:     Appends one error stack to another, optionally closing the
+  source stack.
+
+  since: 1.14.0
+
+  </details>
+
   **C implementation:** [H5E.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-895)
 
   Source: [H5E.c:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L884) · [H5Epublic.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L298)
@@ -3790,6 +7445,24 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `is_stack` parameter is set to 1 if the error stack conforms to
+  #H5E_auto2_t and 0 if it conforms to #H5E_auto1_t.
+
+  -------------------------------------------------------------------------
+  Function:    H5Eauto_is_v2
+
+  Purpose:     Determines if the error auto reporting function for an
+  error stack conforms to the H5E_auto_stack_t typedef
+  or the H5E_auto_t typedef.  The IS_STACK parameter is set
+  to 1 for the first case and 0 for the latter case.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5E.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-852)
 
   Source: [H5E.c:839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L839) · [H5Epublic.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L665)
@@ -3812,6 +7485,14 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eclear1()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     This function is for backward compatibility.
+  Clears the error stack for the specified error stack.
+
+  </details>
+
   **C implementation:** [H5Edeprec.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-252)
 
   Source: [H5Edeprec.c:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L241) · [H5Epublic.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L807)
@@ -3833,6 +7514,25 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eclear2(input_err_stack)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  err_stack is an error stack identifier, such as that returned by
+  H5Eget_current_stack().
+
+  The current error stack is also cleared whenever an API function is
+  called, with certain exceptions (for instance, H5Eprint1() or
+  H5Eprint2()).
+
+  -------------------------------------------------------------------------
+  Function:    H5Eclear2
+
+  Purpose:     Clears the error stack for the specified error stack.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5E.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-625)
 
@@ -3858,6 +7558,18 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eclose_msg(input_err_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Eclose_msg
+
+  Purpose:     Closes a major or minor error.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5E.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-200)
 
   Source: [H5E.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L190) · [H5Epublic.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L233)
@@ -3879,6 +7591,13 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eclose_stack(input_stack_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Closes an error stack.
+
+  </details>
 
   **C implementation:** [H5E.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-402)
 
@@ -3905,6 +7624,21 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use H5Eclose_msg() to close the message identifier returned by this
+  function.
+
+  -------------------------------------------------------------------------
+  Function:    H5Ecreate_msg
+
+  Purpose:     Creates a major or minor error, returns an ID.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5E.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-229)
 
   Source: [H5E.c:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L218) · [H5Epublic.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L248)
@@ -3928,6 +7662,13 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Ecreate_stack()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Creates a new, empty, error stack.
+
+  </details>
+
   **C implementation:** [H5E.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-300)
 
   Source: [H5E.c:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L289) · [H5Epublic.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L283)
@@ -3947,6 +7688,37 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The library initializes its default error stack traversal functions
+  to H5Eprint1() and H5Eprint2(). A call to H5Eget_auto2() returns
+  H5Eprint2() or the user-defined function passed in through
+  H5Eset_auto2(). A call to H5Eget_auto1() returns H5Eprint1() or the
+  user-defined function passed in through H5Eset_auto1(). However, if
+  the application passes in a user-defined function through
+  H5Eset_auto1(), it should call H5Eget_auto1() to query the traversal
+  function. If the application passes in a user-defined function
+  through H5Eset_auto2(), it should call H5Eget_auto2() to query the
+  traversal function.
+
+  Mixing the new style and the old style functions will cause a
+  failure. For example, if the application sets a user-defined
+  old-style traversal function through H5Eset_auto1(), a call to
+  H5Eget_auto2() will fail and will indicate that the application has
+  mixed H5Eset_auto1() and H5Eget_auto2(). On the other hand, mixing
+  H5Eset_auto2() and H5Eget_auto1() will also cause a failure. But if
+  the traversal functions are the library's default H5Eprint1() or
+  H5Eprint2(), mixing H5Eset_auto1() and H5Eget_auto2() or mixing
+  H5Eset_auto2() and H5Eget_auto1() does not fail.
+
+  deprecated: 1.8.0 Function H5Eget_auto() renamed to H5Eget_auto1() and
+  deprecated in this release.
+
+  since: 1.0.0
+
+  </details>
 
   **C implementation:** [H5Edeprec.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-349)
 
@@ -3968,6 +7740,37 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Either or both of the `func` and `client_data` arguments may be
+  NULL, in which case the value is not returned.
+
+  The library initializes its default error stack traversal functions
+  to H5Eprint1() and H5Eprint2(). A call to H5Eget_auto2() returns
+  H5Eprint2() or the user-defined function passed in through
+  H5Eset_auto2(). A call to H5Eget_auto1() returns H5Eprint1() or the
+  user-defined function passed in through H5Eset_auto1(). However, if
+  the application passes in a user-defined function through
+  H5Eset_auto1(), it should call H5Eget_auto1() to query the traversal
+  function. If the application passes in a user-defined function
+  through H5Eset_auto2(), it should call H5Eget_auto2() to query the
+  traversal function.
+
+  Mixing the new style and the old style functions will cause a
+  failure. For example, if the application sets a user-defined
+  old-style traversal function through H5Eset_auto1(), a call to
+  H5Eget_auto2() will fail and will indicate that the application has
+  mixed H5Eset_auto1() and H5Eget_auto2(). On the other hand, mixing
+  H5Eset_auto2() and H5Eget_auto1() will also cause a failure. But if
+  the traversal functions are the library's default H5Eprint1() or
+  H5Eprint2(), mixing H5Eset_auto1() and H5Eget_auto2() or mixing
+  H5Eset_auto2() and H5Eget_auto1() does not fail.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5E.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-736)
 
   Source: [H5Epublic.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L563) · [H5Epublic.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L605)
@@ -3987,6 +7790,17 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  \details_namelen{error class,H5Eget_class_name}
+
+  If zero is returned, it means the error class has no name.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5E.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-171)
 
@@ -4010,6 +7824,14 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eget_current_stack()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Registers current error stack, returns object handle for it,
+  clears it.
+
+  </details>
 
   **C implementation:** [H5E.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-334)
 
@@ -4036,6 +7858,24 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eget_major(input_maj)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Eget_major
+
+  Purpose:     Retrieves a major error message.
+
+  deprecated: 1.8.0 Function deprecated in this release.
+
+  attention: This function returns a dynamically allocated string (`char`
+  array). An application calling this function must free the memory
+  associated with the return value to prevent a memory leak.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Edeprec.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-80)
 
   Source: [H5Edeprec.c:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L69) · [H5Epublic.h:978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L978)
@@ -4061,6 +7901,26 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eget_minor(input_min)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Eget_minor
+
+  Purpose:     Retrieves a minor error message.
+
+  deprecated: 1.8.0 Function deprecated and return type changed in this release.
+
+  attention: In the Release 1.8.x series, H5Eget_minor() returns a string of
+  dynamic allocated `char` array. An application calling this
+  function from an HDF5 library of Release 1.8.0 or later must free
+  the memory associated with the return value to prevent a memory
+  leak. This is a change from the 1.6.x release series.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Edeprec.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-128)
 
   Source: [H5Edeprec.c:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L117) · [H5Epublic.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L1001)
@@ -4081,6 +7941,13 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5E.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-270)
 
@@ -4120,6 +7987,13 @@ An error stack retains details of failed operations. An event set collects async
 
   Calling `run` yields a `native_ssize_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Retrieves the number of error messages.
+
+  </details>
+
   **C implementation:** [H5E.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-436)
 
   Source: [H5E.c:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L425) · [H5Epublic.h:729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L729)
@@ -4144,6 +8018,27 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The library may pause pushing errors on the default error stack
+  when performing "speculative" operations, such as testing for the
+  existence of something that could be located at one of many
+  locations. `stack_id` is the error stack to query, and the value
+  pointed to by `is_paused` is set to TRUE/FALSE.
+
+  If an error occurs while attempting to query the status of `stack_id`,
+  the value pointed to by `is_paused` is unchanged.
+
+  -------------------------------------------------------------------------
+  Function:    H5Eis_paused
+
+  Purpose:     Check if pushing errors on an error stack is paused
+
+  since: 1.14.5
+
+  </details>
+
   **C implementation:** [H5E.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-934)
 
   Source: [H5E.c:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L924) · [H5Epublic.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L318)
@@ -4165,6 +8060,13 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Epause_stack(input_stack_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Pause pushing errors on an error stack
+
+  </details>
 
   **C implementation:** [H5E.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-977)
 
@@ -4189,6 +8091,18 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Epop(input_err_stack input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Epop
+
+  Purpose:     Deletes some error messages from the top of error stack.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5E.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-476)
 
@@ -4220,6 +8134,25 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eprint1(input_stream)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Eprint1
+
+  Purpose:     This function is for backward compatibility.
+  Prints the error stack in some default way.  This is just a
+  convenience function for H5Ewalk() with a function that
+  prints error messages.  Users are encouraged to write there
+  own more specific error handlers.
+
+  deprecated: 1.8.0 Function H5Eprint() renamed to H5Eprint1() and
+  deprecated in this release.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Edeprec.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-281)
 
   Source: [H5Edeprec.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L267) · [H5Epublic.h:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L884)
@@ -4250,6 +8183,32 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A similar line will appear before the error messages of each error
+  class stating the library name, library version number, and thread
+  identifier.
+
+  If `err_stack` is #H5E_DEFAULT, the current error stack will be
+  printed.
+
+  H5Eprint2() is a convenience function for H5Ewalk2() with a function
+  that prints error messages. Users are encouraged to write their own
+  more specific error handlers.
+
+  -------------------------------------------------------------------------
+  Function:    H5Eprint2
+
+  Purpose:     Prints the error stack in some default way. This is just a
+  convenience function for H5Ewalk() with a function that
+  prints error messages. Users are encouraged to write their
+  own more specific error handlers.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5E.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-665)
 
   Source: [H5E.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L652) · [H5Epublic.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L496)
@@ -4274,6 +8233,29 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Epush1
+
+  Purpose:     This function definition is for backward compatibility only.
+  It doesn't have error stack and error class as parameters.
+  The old definition of major and minor is casted as HID_T
+  in H5Epublic.h
+
+  Notes:       Basically a public API wrapper around the H5E_push2
+  function.  For backward compatibility, it maintains the
+  same parameter as the old function, in contrary to
+  H5Epush2.
+
+  deprecated: 1.8.0 Function H5Epush() renamed to H5Epush1() and
+  deprecated in this release.
+
+  since: 1.4.0
+
+  </details>
+
   **C implementation:** [H5Edeprec.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-183)
 
   Source: [H5Edeprec.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L165) · [H5Epublic.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L854)
@@ -4284,11 +8266,22 @@ An error stack retains details of failed operations. An event set collects async
 
 - [`document\hdf5\H5Epush2`](../../docs/core_catalog/bindings/help/scientific_formats_hdf5.md#method-capi_3b513c4d16c9b10b)
 
-  -------------------------------------------------------------------------- H5Epush2() pushes a new error record onto the error stack specified by `err_stack.`\n The error record contains the error class identifier `cls_id`, the major and minor message identifiers `maj_id` and `min_id`, the function name `func` where the error was detected, the file name \p file and line number `line` in the file where the error was detected, and an error description `msg.`\n The major and minor errors must be in the same error class.\n The function name, filename, and error description strings must be statically allocated.\n msg can be a format control string with additional arguments. This design of appending additional arguments is similar to the system and C functions printf() and fprintf().
+  -------------------------------------------------------------------------- H5Epush2() pushes a new error record onto the error stack specified by `err_stack.`\n The error record contains the error class identifier `cls_id`, the major and minor message identifiers `maj_id` and `min_id`, the function name `func` where the error was detected, the file name \p file and line number `line` in the file where the error was detected, and an error description `msg.`\n The major and minor errors must be in the same error class.\n The function name, filename, and error description strings must be statically allocated.\n msg can be a format control string with additional arguments.
 
   **Result:** \herr_t
 
   **Call form `H5Epush2`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------- H5Epush2() pushes a new error record onto the error stack specified by `err_stack.`\n The error record contains the error class identifier `cls_id`, the major and minor message identifiers `maj_id` and `min_id`, the function name `func` where the error was detected, the file name \p file and line number `line` in the file where the error was detected, and an error description `msg.`\n The major and minor errors must be in the same error class.\n The function name, filename, and error description strings must be statically allocated.\n msg can be a format control string with additional arguments.
+
+  This design of appending additional arguments is similar to the system and C functions printf() and fprintf().
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5E.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-530)
 
@@ -4315,6 +8308,18 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Eregister_class
+
+  Purpose:     Registers an error class.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5E.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-106)
 
   Source: [H5E.c:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L95) · [H5Epublic.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L195)
@@ -4336,6 +8341,13 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eresume_stack(input_stack_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Resume pushing errors on an error stack
+
+  </details>
 
   **C implementation:** [H5E.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-1011)
 
@@ -4361,6 +8373,43 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  func, a function conforming to the #H5E_auto1_t prototype, is
+  defined in the H5Epublic.h source code file as:
+  this H5E_auto1_t_snip
+
+  When the library is first initialized, the auto printing function is
+  set to H5Eprint1() (cast appropriately) and `client_data` is the
+  standard error stream pointer, `stderr.`
+
+  Automatic stack traversal is always in the #H5E_WALK_DOWNWARD
+  direction.
+
+  -------------------------------------------------------------------------
+  Function:    H5Eset_auto1
+
+  Purpose:     This function is for backward compatibility.
+  Turns on or off automatic printing of errors for certain
+  error stack.  When turned on (non-null FUNC pointer) any
+  API function which returns an error indication will first
+  call FUNC passing it CLIENT_DATA as an argument.
+
+  The default values before this function is called are
+  H5Eprint1() with client data being the standard error stream,
+  stderr.
+
+  Automatic stack traversal is always in the H5E_WALK_DOWNWARD
+  direction.
+
+  deprecated: 1.8.0 Function H5Eset_auto() renamed to H5Eset_auto1() and
+  deprecated in this release.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Edeprec.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-397)
 
   Source: [H5Edeprec.c:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L376) · [H5Epublic.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L910)
@@ -4385,6 +8434,46 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When automatic printing is turned on, by the use of a non-null `func`
+  pointer, any API function which returns an error indication will
+  first call `func`, passing it `client_data` as an argument.
+
+  func, a function compliant with the #H5E_auto2_t prototype, is
+  defined in the H5Epublic.h source code file as:
+  this H5E_auto2_t_snip
+
+  When the library is first initialized, the auto printing function is
+  set to H5Eprint2() (cast appropriately) and `client_data` is the
+  standard error stream pointer, `stderr.`
+
+  Automatic stack traversal is always in the #H5E_WALK_DOWNWARD
+  direction.
+
+  Automatic error printing is turned off with a H5Eset_auto2() call
+  with a `NULL` `func` pointer.
+
+  -------------------------------------------------------------------------
+  Function:    H5Eset_auto2
+
+  Purpose:     Turns on or off automatic printing of errors for certain
+  error stack.  When turned on (non-null FUNC pointer) any
+  API function which returns an error indication will first
+  call FUNC passing it CLIENT_DATA as an argument.
+
+  The default values before this function is called are
+  H5Eprint2() with client data being the standard error stream,
+  stderr.
+
+  Automatic stack traversal is always in the H5E_WALK_DOWNWARD
+  direction.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5E.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-794)
 
   Source: [H5E.c:774](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L774) · [H5Epublic.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L606)
@@ -4406,6 +8495,14 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Purpose:     Replaces current stack with specified stack. This closes the
+  stack ID also.
+
+  </details>
 
   **C implementation:** [H5E.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-365)
 
@@ -4431,6 +8528,18 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Eunregister_class(input_class_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function:    H5Eunregister_class
+
+  Purpose:     Closes an error class.
+
+  since: 1.8.0
+
+  </details>
+
   **C implementation:** [H5E.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-139)
 
   Source: [H5E.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5E.c#L129) · [H5Epublic.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L217)
@@ -4455,6 +8564,37 @@ An error stack retains details of failed operations. An event set collects async
   document\hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  direction specifies whether the stack is walked from the inside
+  out or the outside in. A value of #H5E_WALK_UPWARD means to begin
+  with the most specific error and end at the API; a value of
+  #H5E_WALK_DOWNWARD means to start at the API and end at the
+  innermost function where the error was first detected.
+
+  func, a function conforming to the #H5E_walk1_t prototype, will
+  be called for each error in the error stack. Its arguments will
+  include an index number `n` (beginning at zero regardless of stack
+  traversal direction), an error stack entry `err_desc`, and the \c
+  client_data pointer passed to H5Eprint(). The #H5E_walk1_t prototype
+  is as follows:
+  this H5E_walk1_t_snip
+
+  -------------------------------------------------------------------------
+  Function:    H5Ewalk1
+
+  Purpose:     This function is for backward compatibility.
+  Walks the error stack for the current thread and calls some
+  function for each error along the way.
+
+  deprecated: 1.8.0 Function H5Ewalk() renamed to H5Ewalk1() and
+  deprecated in this release.
+
+  since: 1.0.0
+
+  </details>
+
   **C implementation:** [H5Edeprec.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Edeprec.c&lang=en#line-313)
 
   Source: [H5Edeprec.c:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Edeprec.c#L301) · [H5Epublic.h:943](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Epublic.h#L943)
@@ -4478,6 +8618,36 @@ An error stack retains details of failed operations. An event set collects async
   ```lm2
   document\hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the value of `err_stack` is #H5E_DEFAULT, then H5Ewalk2() walks
+  the current error stack.
+
+  direction specifies whether the stack is walked from the inside
+  out or the outside in. A value of #H5E_WALK_UPWARD means to begin
+  with the most specific error and end at the API; a value of
+  #H5E_WALK_DOWNWARD means to start at the API and end at the
+  innermost function where the error was first detected.
+
+  func, a function conforming to the #H5E_walk2_t prototype, will
+  be called for each error in the error stack. Its arguments will
+  include an index number `n` (beginning at zero regardless of stack
+  traversal direction), an error stack entry `err_desc`, and the \c
+  client_data pointer passed to H5Eprint(). The #H5E_walk2_t prototype
+  is as follows:
+  this H5E_walk2_t_snip
+
+  -------------------------------------------------------------------------
+  Function:    H5Ewalk2
+
+  Purpose:     Walks the error stack for the current thread and calls some
+  function for each error along the way.
+
+  since: 1.8.0
+
+  </details>
 
   **C implementation:** [H5E.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5E.c&lang=en#line-691)
 

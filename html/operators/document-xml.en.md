@@ -109,6 +109,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [pattern.c:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2078)
 
   Source: [pattern.c:2065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L2065) · [pattern.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L56)
@@ -324,6 +331,19 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: If the call to #xmlPatterncompile indicated a dictionary,
+  then strings for `name` and `ns` will be expected to come from
+  the dictionary.
+
+  Both `name` and `ns` being NULL means the root of the document.
+  This can also act as a reset. Otherwise the function will act as
+  if it has been given an attribute-node.
+
+  </details>
+
   **C implementation:** [pattern.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1989)
 
   Source: [pattern.c:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L1971) · [pattern.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L91)
@@ -412,6 +432,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataCompile(input_am)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:6366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6366)
 
   Source: [xmlregexp.c:6356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6356) · [xmlautomata.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L153)
@@ -431,6 +458,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataGetInitState(input_am)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:5703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5703)
 
@@ -452,6 +486,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataIsDeterminist(input_am)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:6388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6388)
 
   Source: [xmlregexp.c:6379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6379) · [xmlautomata.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L156)
@@ -471,6 +512,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:6273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6273)
 
@@ -492,6 +540,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:6008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6008)
 
   Source: [xmlregexp.c:5990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5990) · [xmlautomata.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L86)
@@ -512,6 +567,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:5913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5913)
 
   Source: [xmlregexp.c:5894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5894) · [xmlautomata.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L95)
@@ -531,6 +593,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:6322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6322)
 
@@ -569,6 +638,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:6294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6294)
 
   Source: [xmlregexp.c:6283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6283) · [xmlautomata.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L147)
@@ -588,6 +664,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:6346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6346)
 
@@ -609,6 +692,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:6248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6248)
 
   Source: [xmlregexp.c:6235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6235) · [xmlautomata.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L130)
@@ -628,6 +718,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:5846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5846)
 
@@ -649,6 +746,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:6174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6174)
 
   Source: [xmlregexp.c:6155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6155) · [xmlautomata.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L105)
@@ -668,6 +772,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:6086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6086)
 
@@ -689,6 +800,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewState(input_am)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:6229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-6229)
 
   Source: [xmlregexp.c:6220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6220) · [xmlautomata.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L59)
@@ -708,6 +826,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `to` is NULL, this creates first a new target state in the automata
+  and then adds a transition from the `from` state to the target state
+  activated by the value of `token`
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:5743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5743)
 
@@ -729,6 +858,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:5786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5786)
 
   Source: [xmlregexp.c:5770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5770) · [xmlautomata.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L69)
@@ -749,6 +885,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:5719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5719)
 
   Source: [xmlregexp.c:5709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5709) · [xmlautomata.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L55)
@@ -766,6 +909,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlFreeAutomata(input_am)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:5673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5673)
 
@@ -786,6 +936,15 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlNewAutomata()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new automata
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:5643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5643)
 
@@ -813,6 +972,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:4456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-4456)
 
   Source: [xmlregexp.c:4436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L4436) · [xmlregexp.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L100)
@@ -832,6 +998,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:4431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-4431)
 
@@ -854,6 +1027,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:4196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-4196)
 
   Source: [xmlregexp.c:4184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L4184) · [xmlregexp.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L81)
@@ -875,6 +1055,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:4214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-4214)
 
   Source: [xmlregexp.c:4201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L4201) · [xmlregexp.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L86)
@@ -892,6 +1079,13 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlRegFreeExecCtxt(input_exec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:3674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-3674)
 
@@ -931,6 +1125,15 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   document\xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Build a context used for progressive evaluation of a regexp.
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlregexp.c:3615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-3615)
 
   Source: [xmlregexp.c:3603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L3603) · [xmlregexp.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L68)
@@ -962,6 +1165,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parses an XML Schemas regular expression.
+
+  Parses a regular expression conforming to XML Schemas Part 2 Datatype
+  Appendix F and builds an automata suitable for testing strings against
+  that regular expression.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:5486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5486)
 
@@ -1003,6 +1217,17 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DTD and XML Schemas require a deterministic content model,
+  so the automaton compiled from the regex must be a DFA.
+
+  The runtime of this function is quadratic in the number of
+  outgoing edges, causing serious worst-case performance issues.
+
+  </details>
 
   **C implementation:** [xmlregexp.c:5558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5558)
 
@@ -1060,6 +1285,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function can only return nodesets. The caller has to
+  free the object.
+
+  </details>
+
   **C implementation:** [xpointer.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpointer.c&lang=en#line-607)
 
   Source: [xpointer.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpointer.c#L595) · [xpointer.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpointer.h#L44)
@@ -1079,6 +1312,15 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   ```lm2
   document\xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new XPointer context
+
+  deprecated: Same as xmlXPathNewContext.
+
+  </details>
 
   **C implementation:** [xpointer.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpointer.c&lang=en#line-583)
 
@@ -1121,6 +1363,13 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPCleanup()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: HTTP support was removed in 2.15.
+
+  </details>
 
   **C implementation:** [nanohttp.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-28)
 
@@ -1216,6 +1465,13 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   document\xml\libxml2\xmlNanoHTTPInit()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: HTTP support was removed in 2.15.
+
+  </details>
 
   **C implementation:** [nanohttp.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-21)
 
@@ -1423,6 +1679,13 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlIO.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-635)
 
   Source: [xmlIO.c:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L625) · [xmlIO.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L337)
@@ -1475,6 +1738,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlCleanupInputCallbacks()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  clears the entire input callback table. this includes the
+  compiled-in I/O.
+
+  </details>
+
   **C implementation:** [xmlIO.c:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2851)
 
   Source: [xmlIO.c:2846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2846) · [xmlIO.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L186)
@@ -1492,6 +1763,13 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlFileClose(input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlIO.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1041)
 
@@ -1527,6 +1805,13 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlFileOpen(input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlIO.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-953)
 
   Source: [xmlIO.c:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L946) · [xmlIO.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L344)
@@ -1544,6 +1829,13 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlFileRead(input_context input_buffer input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlIO.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-969)
 
@@ -1681,6 +1973,13 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   document\xml\libxml2\xmlRegisterHTTPPostCallbacks()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: HTTP support was removed in 2.15.
+
+  </details>
+
   **C implementation:** [nanohttp.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-302)
 
   Source: [nanohttp.c:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L298) · [xmlIO.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L365)
@@ -1700,6 +1999,13 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   document\xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlCtxtSetResourceLoader or similar functions.
+
+  </details>
 
   **C implementation:** [xmlIO.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2804)
 

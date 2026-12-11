@@ -38,6 +38,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_b9ab17455496c1f0"></a>
 ## `dmtxByteListBuild`
 
+dmtxbytelist.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -50,8 +52,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 extern DmtxByteList dmtxByteListBuild ( DmtxByte * storage , int capacity )
 ```
-
-dmtxbytelist.c
 
 **Native result:** `DmtxByteList`.
 
@@ -295,6 +295,8 @@ Source: [dmtx.h:653](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_a7225e271e8875c8"></a>
 ## `dmtxDecodeCreate`
 
+dmtxdecode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -308,10 +310,6 @@ Source: [dmtx.h:653](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 extern DmtxDecode * dmtxDecodeCreate ( DmtxImage * img , int scale )
 ```
 
-dmtxdecode.c
-
-Initialize decode struct with default values
-
 **Result:** Initialized DmtxDecode struct
 
 **Call shape [`dmtxDecodeCreate`](../image.lm2#L809):**
@@ -319,6 +317,13 @@ Initialize decode struct with default values
 ```lm2
 image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Initialize decode struct with default values
+
+</details>
 
 **C implementation:** [dmtxdecode.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-28)
 
@@ -363,6 +368,8 @@ Source: [dmtx.h:580](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_d1c1dbd849b3b6ff"></a>
 ## `dmtxDecodeDestroy`
 
+Deinitialize decode struct
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -374,8 +381,6 @@ Source: [dmtx.h:580](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 ```c
 extern DmtxPassFail dmtxDecodeDestroy ( DmtxDecode * * dec )
 ```
-
-Deinitialize decode struct
 
 **Result:** void
 
@@ -395,6 +400,8 @@ Source: [dmtxdecode.c:67](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_34ad71dea0863802"></a>
 ## `dmtxDecodeGetCache`
 
+Returns xxx
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -408,8 +415,6 @@ Source: [dmtxdecode.c:67](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 ```c
 extern unsigned char * dmtxDecodeGetCache ( DmtxDecode * dec , int x , int y )
 ```
-
-Returns xxx
 
 **Result:** Scaled pixel offset
 
@@ -463,6 +468,8 @@ Source: [dmtx.h:576](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_13f85e5700306751"></a>
 ## `dmtxDecodeGetProp`
 
+Get decoding behavior property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -475,8 +482,6 @@ Source: [dmtx.h:576](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 ```c
 extern int dmtxDecodeGetProp ( DmtxDecode * dec , int prop )
 ```
-
-Get decoding behavior property
 
 **Result:** value
 
@@ -508,6 +513,8 @@ Source: [dmtxdecode.c:152](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 <a id="method-capi_eda68b000bd64755"></a>
 ## `dmtxDecodeMatrixRegion`
 
+Convert fitted Data Matrix region into a decoded message
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -521,8 +528,6 @@ Source: [dmtxdecode.c:152](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern DmtxMessage * dmtxDecodeMatrixRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )
 ```
-
-Convert fitted Data Matrix region into a decoded message
 
 **Result:** Decoded message
 
@@ -542,6 +547,8 @@ Source: [dmtxdecode.c:323](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 <a id="method-capi_1773d0f0bb1828b5"></a>
 ## `dmtxDecodeMosaicRegion`
 
+Convert fitted Data Mosaic region into a decoded message
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -555,8 +562,6 @@ Source: [dmtxdecode.c:323](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern DmtxMessage * dmtxDecodeMosaicRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )
 ```
-
-Convert fitted Data Mosaic region into a decoded message
 
 **Result:** Decoded message
 
@@ -576,6 +581,8 @@ Source: [dmtxdecode.c:420](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 <a id="method-capi_50075891edf00b90"></a>
 ## `dmtxDecodePopulatedArray`
 
+Ripped out a part of dmtxDecodeMatrixRegion function to this one to parse own array
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -590,19 +597,22 @@ Source: [dmtxdecode.c:420](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 extern DmtxMessage * dmtxDecodePopulatedArray ( int sizeIdx , DmtxMessage * msg , int fix )
 ```
 
-Ripped out a part of dmtxDecodeMatrixRegion function to this one to parse own array
-
 **Result:** Decoded message (msg pointer) or NULL in case of failure.
-
-note: You should reaffect msg with the result of this call
-since a NULL result means msg gets freed and should not be used anymore.
-ex: msg = dmtxDecodePopulatedArray(sizeidx, msg, fix);
 
 **Call shape [`dmtxDecodePopulatedArray`](../image.lm2#L445):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: You should reaffect msg with the result of this call
+since a NULL result means msg gets freed and should not be used anymore.
+ex: msg = dmtxDecodePopulatedArray(sizeidx, msg, fix);
+
+</details>
 
 **C implementation:** [dmtxdecode.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-382)
 
@@ -613,6 +623,8 @@ Source: [dmtxdecode.c:371](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 <a id="method-capi_4f66f7892ad1395e"></a>
 ## `dmtxDecodeSetProp`
+
+Set decoding behavior property
 
 ### Arguments
 
@@ -627,8 +639,6 @@ Source: [dmtxdecode.c:371](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern DmtxPassFail dmtxDecodeSetProp ( DmtxDecode * dec , int prop , int value )
 ```
-
-Set decoding behavior property
 
 **Result:** DmtxPass | DmtxFail
 
@@ -722,6 +732,8 @@ Source: [dmtx.h:619](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_45263ec6cfa2e18e"></a>
 ## `dmtxEncodeCreate`
 
+dmtxencode.c
+
 ### Arguments
 
 No arguments.
@@ -732,10 +744,6 @@ No arguments.
 extern DmtxEncode * dmtxEncodeCreate ( void )
 ```
 
-dmtxencode.c
-
-Initialize encode struct with default values
-
 **Result:** Initialized DmtxEncode struct
 
 **Call shape [`dmtxEncodeCreate`](../image.lm2#L1112):**
@@ -743,6 +751,13 @@ Initialize encode struct with default values
 ```lm2
 image\barcode\libdmtx\dmtxEncodeCreate()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Initialize encode struct with default values
+
+</details>
 
 **C implementation:** [dmtxencode.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-29)
 
@@ -785,6 +800,8 @@ Source: [dmtx.h:564](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_01b5a759f523a2c6"></a>
 ## `dmtxEncodeDataMosaic`
 
+Convert message into Data Mosaic image
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -799,7 +816,16 @@ Source: [dmtx.h:564](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 extern DmtxPassFail dmtxEncodeDataMosaic ( DmtxEncode * enc , int n , unsigned char * s )
 ```
 
-Convert message into Data Mosaic image
+**Result:** DmtxPass | DmtxFail
+
+**Call shape [`dmtxEncodeDataMosaic`](../image.lm2#L750):**
+
+```lm2
+image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 1) count how many codewords it would take to encode the whole thing
 2) take ceiling N of codeword count divided by 3
@@ -810,13 +836,7 @@ input codewords until you go one too far
 to 3 and try with next larger size
 6) take the 3 different images you created and write out a new barcode
 
-**Result:** DmtxPass | DmtxFail
-
-**Call shape [`dmtxEncodeDataMosaic`](../image.lm2#L750):**
-
-```lm2
-image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
-```
+</details>
 
 **C implementation:** [dmtxencode.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-282)
 
@@ -827,6 +847,8 @@ Source: [dmtxencode.c:263](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 <a id="method-capi_4aa440bacc989740"></a>
 ## `dmtxEncodeDestroy`
+
+Deinitialize encode struct
 
 ### Arguments
 
@@ -839,8 +861,6 @@ Source: [dmtxencode.c:263](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern DmtxPassFail dmtxEncodeDestroy ( DmtxEncode * * enc )
 ```
-
-Deinitialize encode struct
 
 **Result:** void
 
@@ -860,6 +880,8 @@ Source: [dmtxencode.c:61](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_95e595b61076b3d5"></a>
 ## `dmtxEncodeGetProp`
 
+Get encoding behavior property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -872,8 +894,6 @@ Source: [dmtxencode.c:61](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 ```c
 extern int dmtxEncodeGetProp ( DmtxEncode * enc , int prop )
 ```
-
-Get encoding behavior property
 
 **Result:** value
 
@@ -905,6 +925,8 @@ Source: [dmtxencode.c:137](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 <a id="method-capi_488b76f6bd9ac52d"></a>
 ## `dmtxEncodeSetProp`
 
+Set encoding behavior property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -918,8 +940,6 @@ Source: [dmtxencode.c:137](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern DmtxPassFail dmtxEncodeSetProp ( DmtxEncode * enc , int prop , int value )
 ```
-
-Set encoding behavior property
 
 **Result:** DmtxPass | DmtxFail
 
@@ -939,6 +959,8 @@ Source: [dmtxencode.c:88](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_1ae0e69ff7a5d2c0"></a>
 ## `dmtxGetBlockDataSize`
 
+Retrieve data size for a specific symbol size and block number
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -951,8 +973,6 @@ Source: [dmtxencode.c:88](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 ```c
 extern int dmtxGetBlockDataSize ( int sizeIdx , int blockIdx )
 ```
-
-Retrieve data size for a specific symbol size and block number
 
 **Result:** Attribute value
 
@@ -984,6 +1004,8 @@ Source: [dmtxsymbol.c:141](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 <a id="method-capi_331e3a548b20198f"></a>
 ## `dmtxGetSymbolAttribute`
 
+Retrieve property based on symbol size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -996,8 +1018,6 @@ Source: [dmtxsymbol.c:141](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern int dmtxGetSymbolAttribute ( int attribute , int sizeIdx )
 ```
-
-Retrieve property based on symbol size
 
 **Result:** Attribute value
 
@@ -1045,6 +1065,8 @@ Source: [dmtx.h:658](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_c4f56e7c95ae3a32"></a>
 ## `dmtxImageContainsFloat`
 
+Test whether image contains a coordinate expressed in floating points
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1058,8 +1080,6 @@ Source: [dmtx.h:658](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 ```c
 extern DmtxBoolean dmtxImageContainsFloat ( DmtxImage * img , double x , double y )
 ```
-
-Test whether image contains a coordinate expressed in floating points
 
 **Result:** DmtxTrue | DmtxFalse
 
@@ -1079,6 +1099,8 @@ Source: [dmtximage.c:379](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_d4821525b82c4228"></a>
 ## `dmtxImageContainsInt`
 
+Test whether image contains a coordinate expressed in integers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1093,8 +1115,6 @@ Source: [dmtximage.c:379](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 ```c
 extern DmtxBoolean dmtxImageContainsInt ( DmtxImage * img , int margin , int x , int y )
 ```
-
-Test whether image contains a coordinate expressed in integers
 
 **Result:** DmtxTrue | DmtxFalse
 
@@ -1114,6 +1134,8 @@ Source: [dmtximage.c:359](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_947bfe090bc035c0"></a>
 ## `dmtxImageCreate`
 
+dmtximage.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1129,10 +1151,6 @@ Source: [dmtximage.c:359](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 extern DmtxImage * dmtxImageCreate ( unsigned char * pxl , int width , int height , int pack )
 ```
 
-dmtximage.c
-
-XXX
-
 **Result:** XXX
 
 **Call shape [`dmtxImageCreate`](../image.lm2#L1084):**
@@ -1140,6 +1158,13 @@ XXX
 ```lm2
 image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+XXX
+
+</details>
 
 **C implementation:** [dmtximage.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-63)
 
@@ -1150,6 +1175,8 @@ Source: [dmtximage.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 
 <a id="method-capi_b4b66f24e900201d"></a>
 ## `dmtxImageDestroy`
+
+Free libdmtx image memory
 
 ### Arguments
 
@@ -1162,8 +1189,6 @@ Source: [dmtximage.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 ```c
 extern DmtxPassFail dmtxImageDestroy ( DmtxImage * * img )
 ```
-
-Free libdmtx image memory
 
 **Result:** DmtxFail | DmtxPass
 
@@ -1183,6 +1208,8 @@ Source: [dmtximage.c:145](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_a5d2a99909236144"></a>
 ## `dmtxImageGetByteOffset`
 
+Returns pixel offset for image
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1196,8 +1223,6 @@ Source: [dmtximage.c:145](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 ```c
 extern int dmtxImageGetByteOffset ( DmtxImage * img , int x , int y )
 ```
-
-Returns pixel offset for image
 
 **Result:** pixel byte offset
 
@@ -1251,6 +1276,8 @@ Source: [dmtx.h:603](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_dbf5a3fce9eee00e"></a>
 ## `dmtxImageGetProp`
 
+Get image width
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1263,8 +1290,6 @@ Source: [dmtx.h:603](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 ```c
 extern int dmtxImageGetProp ( DmtxImage * img , int prop )
 ```
-
-Get image width
 
 **Result:** image width
 
@@ -1362,6 +1387,8 @@ Source: [dmtx.h:604](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_4ca0dafc5897e3fe"></a>
 ## `dmtxImageSetProp`
 
+Set image property
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1375,8 +1402,6 @@ Source: [dmtx.h:604](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 ```c
 extern DmtxPassFail dmtxImageSetProp ( DmtxImage * img , int prop , int value )
 ```
-
-Set image property
 
 **Result:** image width
 
@@ -1396,6 +1421,8 @@ Source: [dmtximage.c:184](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_c03cec2705390606"></a>
 ## `dmtxMatrix3Copy`
 
+dmtxmatrix3.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1407,10 +1434,6 @@ Source: [dmtximage.c:184](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 extern void dmtxMatrix3Copy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 ```
 
-dmtxmatrix3.c
-
-Copy matrix contents
-
 **Result:** void
 
 **Call shape [`dmtxMatrix3Copy`](../image.lm2#L112):**
@@ -1418,6 +1441,13 @@ Copy matrix contents
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Copy matrix contents
+
+</details>
 
 **C implementation:** [dmtxmatrix3.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-24)
 
@@ -1429,6 +1459,8 @@ Source: [dmtxmatrix3.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 <a id="method-capi_63649bda649e8012"></a>
 ## `dmtxMatrix3Identity`
 
+Generate identity transformation matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1438,8 +1470,6 @@ Source: [dmtxmatrix3.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern void dmtxMatrix3Identity ( DmtxMatrix3 m )
 ```
-
-Generate identity transformation matrix
 
 **Result:** void
 
@@ -1472,6 +1502,8 @@ Source: [dmtxmatrix3.c:29](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 <a id="method-capi_15ca52e08d9342b7"></a>
 ## `dmtxMatrix3LineSkewSide`
 
+Generate side line skew transformation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1484,8 +1516,6 @@ Source: [dmtxmatrix3.c:29](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern void dmtxMatrix3LineSkewSide ( DmtxMatrix3 m , double b0 , double b1 , double sz )
 ```
-
-Generate side line skew transformation
 
 **Result:** void
 
@@ -1505,6 +1535,8 @@ Source: [dmtxmatrix3.c:223](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_f0facdc64d9636b2"></a>
 ## `dmtxMatrix3LineSkewSideInv`
 
+Generate side line skew transformation (inverse)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1517,8 +1549,6 @@ Source: [dmtxmatrix3.c:223](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern void dmtxMatrix3LineSkewSideInv ( DmtxMatrix3 m , double b0 , double b1 , double sz )
 ```
-
-Generate side line skew transformation (inverse)
 
 **Result:** void
 
@@ -1538,6 +1568,8 @@ Source: [dmtxmatrix3.c:242](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_d513c255d4a820c9"></a>
 ## `dmtxMatrix3LineSkewTop`
 
+Generate top line skew transformation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1550,8 +1582,6 @@ Source: [dmtxmatrix3.c:242](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern void dmtxMatrix3LineSkewTop ( DmtxMatrix3 m , double b0 , double b1 , double sz )
 ```
-
-Generate top line skew transformation
 
 **Result:** void
 
@@ -1588,6 +1618,8 @@ Source: [dmtxmatrix3.c:167](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_dfe68026b2ed4295"></a>
 ## `dmtxMatrix3LineSkewTopInv`
 
+Generate top line skew transformation (inverse)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1600,8 +1632,6 @@ Source: [dmtxmatrix3.c:167](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern void dmtxMatrix3LineSkewTopInv ( DmtxMatrix3 m , double b0 , double b1 , double sz )
 ```
-
-Generate top line skew transformation (inverse)
 
 **Result:** void
 
@@ -1621,6 +1651,8 @@ Source: [dmtxmatrix3.c:204](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_3af9503dcb229e93"></a>
 ## `dmtxMatrix3Multiply`
 
+Multiply two matrices to create a third
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1632,8 +1664,6 @@ Source: [dmtxmatrix3.c:204](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern void dmtxMatrix3Multiply ( DmtxMatrix3 mOut , DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 ```
-
-Multiply two matrices to create a third
 
 **Result:** void
 
@@ -1653,6 +1683,8 @@ Source: [dmtxmatrix3.c:261](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_ee11bca1f4f5cc1b"></a>
 ## `dmtxMatrix3MultiplyBy`
 
+Multiply two matrices in place
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1663,8 +1695,6 @@ Source: [dmtxmatrix3.c:261](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern void dmtxMatrix3MultiplyBy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 ```
-
-Multiply two matrices in place
 
 **Result:** void
 
@@ -1684,6 +1714,8 @@ Source: [dmtxmatrix3.c:285](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_a127f70923637aac"></a>
 ## `dmtxMatrix3Print`
 
+Print matrix contents to STDOUT
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1693,8 +1725,6 @@ Source: [dmtxmatrix3.c:285](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern void dmtxMatrix3Print ( DmtxMatrix3 m )
 ```
-
-Print matrix contents to STDOUT
 
 **Result:** void
 
@@ -1727,6 +1757,8 @@ Source: [dmtxmatrix3.c:343](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_75bcf077e25771d9"></a>
 ## `dmtxMatrix3Rotate`
 
+Generate rotate transformation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1737,8 +1769,6 @@ Source: [dmtxmatrix3.c:343](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern void dmtxMatrix3Rotate ( DmtxMatrix3 m , double angle )
 ```
-
-Generate rotate transformation
 
 **Result:** void
 
@@ -1770,6 +1800,8 @@ Source: [dmtxmatrix3.c:85](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 <a id="method-capi_43c2b81dd4cc312e"></a>
 ## `dmtxMatrix3Scale`
 
+Generate scale transformation matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1781,8 +1813,6 @@ Source: [dmtxmatrix3.c:85](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern void dmtxMatrix3Scale ( DmtxMatrix3 m , double sx , double sy )
 ```
-
-Generate scale transformation matrix
 
 **Result:** void
 
@@ -1815,6 +1845,8 @@ Source: [dmtxmatrix3.c:119](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_68ed74521f21ea13"></a>
 ## `dmtxMatrix3Shear`
 
+Generate shear transformation matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1826,8 +1858,6 @@ Source: [dmtxmatrix3.c:119](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern void dmtxMatrix3Shear ( DmtxMatrix3 m , double shx , double shy )
 ```
-
-Generate shear transformation matrix
 
 **Result:** void
 
@@ -1851,6 +1881,8 @@ Source: [dmtxmatrix3.c:148](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_36d1c3c63166b090"></a>
 ## `dmtxMatrix3Translate`
 
+Generate translate transformation matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1862,8 +1894,6 @@ Source: [dmtxmatrix3.c:148](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern void dmtxMatrix3Translate ( DmtxMatrix3 m , double tx , double ty )
 ```
-
-Generate translate transformation matrix
 
 **Result:** void
 
@@ -1896,6 +1926,8 @@ Source: [dmtxmatrix3.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 <a id="method-capi_74bde690f89d3b5b"></a>
 ## `dmtxMatrix3VMultiply`
 
+Multiply vector and matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1909,8 +1941,6 @@ Source: [dmtxmatrix3.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern int dmtxMatrix3VMultiply ( DmtxVector2 * vOut , DmtxVector2 * vIn , DmtxMatrix3 m )
 ```
-
-Multiply vector and matrix
 
 **Result:** DmtxPass | DmtxFail
 
@@ -1930,6 +1960,8 @@ Source: [dmtxmatrix3.c:300](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_f8603487c9610a5b"></a>
 ## `dmtxMatrix3VMultiplyBy`
 
+Multiply vector and matrix in place
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1942,8 +1974,6 @@ Source: [dmtxmatrix3.c:300](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern int dmtxMatrix3VMultiplyBy ( DmtxVector2 * v , DmtxMatrix3 m )
 ```
-
-Multiply vector and matrix in place
 
 **Result:** DmtxPass | DmtxFail
 
@@ -1963,6 +1993,8 @@ Source: [dmtxmatrix3.c:325](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 <a id="method-capi_c93e7f2e99869a44"></a>
 ## `dmtxMessageCreate`
 
+dmtxmessage.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1976,10 +2008,6 @@ Source: [dmtxmatrix3.c:325](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 extern DmtxMessage * dmtxMessageCreate ( int sizeIdx , int symbolFormat )
 ```
 
-dmtxmessage.c
-
-Allocate memory for message
-
 **Result:** Address of allocated memory
 
 **Call shape [`dmtxMessageCreate`](../image.lm2#L307):**
@@ -1987,6 +2015,13 @@ Allocate memory for message
 ```lm2
 image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Allocate memory for message
+
+</details>
 
 **C implementation:** [dmtxmessage.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=en#line-24)
 
@@ -1997,6 +2032,8 @@ Source: [dmtxmessage.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 
 <a id="method-capi_927a26ee470651e3"></a>
 ## `dmtxMessageDestroy`
+
+Free memory previously allocated for message
 
 ### Arguments
 
@@ -2009,8 +2046,6 @@ Source: [dmtxmessage.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f
 ```c
 extern DmtxPassFail dmtxMessageDestroy ( DmtxMessage * * msg )
 ```
-
-Free memory previously allocated for message
 
 **Result:** void
 
@@ -2094,6 +2129,8 @@ Source: [dmtx.h:621](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_d4855e518f2adc86"></a>
 ## `dmtxRegionCreate`
 
+dmtxregion.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2106,10 +2143,6 @@ Source: [dmtx.h:621](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 extern DmtxRegion * dmtxRegionCreate ( DmtxRegion * reg )
 ```
 
-dmtxregion.c
-
-Create copy of existing region struct
-
 **Result:** Initialized DmtxRegion struct
 
 **Call shape [`dmtxRegionCreate`](../image.lm2#L1154):**
@@ -2117,6 +2150,13 @@ Create copy of existing region struct
 ```lm2
 image\barcode\libdmtx\dmtxRegionCreate(input_reg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Create copy of existing region struct
+
+</details>
 
 **C implementation:** [dmtxregion.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-26)
 
@@ -2127,6 +2167,8 @@ Source: [dmtxregion.c:20](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 
 <a id="method-capi_447baded7695bb22"></a>
 ## `dmtxRegionDestroy`
+
+Destroy region struct
 
 ### Arguments
 
@@ -2139,8 +2181,6 @@ Source: [dmtxregion.c:20](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 ```c
 extern DmtxPassFail dmtxRegionDestroy ( DmtxRegion * * reg )
 ```
-
-Destroy region struct
 
 **Result:** void
 
@@ -2175,6 +2215,8 @@ Source: [dmtxregion.c:39](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_ef01c140b85f1eb8"></a>
 ## `dmtxRegionFindNext`
 
+Find next barcode region
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2187,8 +2229,6 @@ Source: [dmtxregion.c:39](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 ```c
 extern DmtxRegion * dmtxRegionFindNext ( DmtxDecode * dec , DmtxTime * timeout )
 ```
-
-Find next barcode region
 
 **Result:** Detected region (if found)
 
@@ -2208,6 +2248,8 @@ Source: [dmtxregion.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_259cd10453e5291b"></a>
 ## `dmtxRegionFindNextDeterministic`
 
+Find next barcode region
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2220,8 +2262,6 @@ Source: [dmtxregion.c:57](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 ```c
 extern DmtxRegion * dmtxRegionFindNextDeterministic ( DmtxDecode * dec , DmtxScanConstraint * constraint )
 ```
-
-Find next barcode region
 
 **Result:** Detected region (if found)
 
@@ -2241,6 +2281,8 @@ Source: [dmtxregion.c:81](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 <a id="method-capi_a9b465d6566b0973"></a>
 ## `dmtxRegionScanPixel`
 
+Scan individual pixel for presence of barcode edge
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2254,8 +2296,6 @@ Source: [dmtxregion.c:81](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6
 ```c
 extern DmtxRegion * dmtxRegionScanPixel ( DmtxDecode * dec , int x , int y )
 ```
-
-Scan individual pixel for presence of barcode edge
 
 **Result:** Detected region (if any)
 
@@ -2341,6 +2381,8 @@ Source: [dmtx.h:590](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_c04bec1efa55465d"></a>
 ## `dmtxSymbolModuleStatus`
 
+dmtxsymbol.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2356,7 +2398,16 @@ Source: [dmtx.h:590](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 extern int dmtxSymbolModuleStatus ( DmtxMessage * mapping , int sizeIdx , int row , int col )
 ```
 
-dmtxsymbol.c
+**Native result:** `int`.
+
+**Call shape [`dmtxSymbolModuleStatus`](../image.lm2#L924):**
+
+```lm2
+image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 receives symbol row and col and returns status
 DmtxModuleOn / !DmtxModuleOn (DmtxModuleOff)
@@ -2365,13 +2416,7 @@ DmtxModuleVisited
 DmtxModuleData / !DmtxModuleData (DmtxModuleAlignment)
 row and col are expressed in symbol coordinates, so (0,0) is the intersection of the "L"
 
-**Native result:** `int`.
-
-**Call shape [`dmtxSymbolModuleStatus`](../image.lm2#L924):**
-
-```lm2
-image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
-```
+</details>
 
 **C implementation:** [dmtxplacemod.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=en#line-26)
 
@@ -2382,6 +2427,8 @@ Source: [dmtxplacemod.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 
 <a id="method-capi_47222952ff8675e3"></a>
 ## `dmtxTimeAdd`
+
+Add milliseconds to time t
 
 ### Arguments
 
@@ -2395,8 +2442,6 @@ Source: [dmtxplacemod.c:17](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0
 ```c
 extern DmtxTime dmtxTimeAdd ( DmtxTime t , long msec )
 ```
-
-Add milliseconds to time t
 
 **Result:** Adjusted time
 
@@ -2416,6 +2461,8 @@ Source: [dmtxtime.c:102](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 <a id="method-capi_349fde8f40c73756"></a>
 ## `dmtxTimeExceeded`
 
+Determine whether the received timeout has been exceeded
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2427,8 +2474,6 @@ Source: [dmtxtime.c:102](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 ```c
 extern int dmtxTimeExceeded ( DmtxTime timeout )
 ```
-
-Determine whether the received timeout has been exceeded
 
 **Result:** 1 (true) | 0 (false)
 
@@ -2460,6 +2505,8 @@ Source: [dmtxtime.c:132](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d
 <a id="method-capi_df5e28a86cfddacc"></a>
 ## `dmtxTimeNow`
 
+dmtxtime.c
+
 ### Arguments
 
 No arguments.
@@ -2469,8 +2516,6 @@ No arguments.
 ```c
 extern DmtxTime dmtxTimeNow ( void )
 ```
-
-dmtxtime.c
 
 **Native result:** `DmtxTime`.
 
@@ -2522,6 +2567,8 @@ Source: [dmtx.h:610](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_91c7ef2a7ef6cfcf"></a>
 ## `dmtxVector2AddTo`
 
+dmtxvector2.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2534,8 +2581,6 @@ Source: [dmtx.h:610](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 ```c
 extern DmtxVector2 * dmtxVector2AddTo ( DmtxVector2 * v1 , const DmtxVector2 * v2 )
 ```
-
-dmtxvector2.c
 
 **Native result:** `DmtxVector2 *`.
 
@@ -2815,6 +2860,8 @@ Source: [dmtx.h:611](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2d
 <a id="method-capi_55b1ffb777e83f32"></a>
 ## `dmtxVersion`
 
+Use #include to merge the individual .c source files into a single combined file during preprocessing. This allows the project to be organized in files of like-functionality while still keeping a clean namespace. Specifically, internal functions can be static without losing the ability to access them "externally" from the other source files in this list.
+
 ### Arguments
 
 No arguments.
@@ -2824,8 +2871,6 @@ No arguments.
 ```c
 extern char * dmtxVersion ( void )
 ```
-
-Use #include to merge the individual .c source files into a single combined file during preprocessing. This allows the project to be organized in files of like-functionality while still keeping a clean namespace. Specifically, internal functions can be static without losing the ability to access them "externally" from the other source files in this list.
 
 **Native result:** `char *`.
 
@@ -2857,6 +2902,8 @@ Source: [dmtx.c:55](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2da
 <a id="method-capi_b51ca44463021d88"></a>
 ## `getSizeIdxFromSymbolDimension`
 
+Retrieve symbol index from rows and columns
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2869,8 +2916,6 @@ Source: [dmtx.c:55](https://github.com/dmtx/libdmtx/blob/55720382c55ebe0f6d5a2da
 ```c
 extern int getSizeIdxFromSymbolDimension ( int rows , int cols )
 ```
-
-Retrieve symbol index from rows and columns
 
 **Result:** sizeIdx value
 

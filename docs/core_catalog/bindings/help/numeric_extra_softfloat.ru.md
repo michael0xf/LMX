@@ -6651,6 +6651,8 @@ number\float\softfloat\i64_to_f64(input_arg1)
 <a id="method-capi_6c03e5dc42ae5b4e"></a>
 ## `softfloat_raiseFlags`
 
+---------------------------------------------------------------------------- | Вызывает исключения, указанные `flags'. Floating-point traps can be | defined here if desired. It is currently not possible for such a trap | to substitute a result value. If traps are not implemented, this routine | should be simply `softfloat_exceptionFlags |= flags;'. ----------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6660,8 +6662,6 @@ number\float\softfloat\i64_to_f64(input_arg1)
 ```c
 void softfloat_raiseFlags ( uint_fast8_t )
 ```
-
----------------------------------------------------------------------------- | Вызывает исключения, указанные `flags'. Floating-point traps can be | defined here if desired. It is currently not possible for such a trap | to substitute a result value. If traps are not implemented, this routine | should be simply `softfloat_exceptionFlags |= flags;'. ----------------------------------------------------------------------------
 
 **Нативный результат:** `void`.
 

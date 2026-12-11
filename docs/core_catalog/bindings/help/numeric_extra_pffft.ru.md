@@ -35,6 +35,8 @@ PaddingToPowerOfTwo:
 <a id="method-capi_8e7e537cd920f1cf"></a>
 ## `pffastconv_apply`
 
+Выполните быструю свертку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -51,7 +53,16 @@ PaddingToPowerOfTwo:
 PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * input , int inputLen , float * output , int applyFlush )
 ```
 
-Выполните быструю свертку.
+**Нативный результат:** `int`.
+
+**Форма вызова [`pffastconv_apply`](../math.lm2#L40765):**
+
+```lm2
+math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 'input' и 'output' не нуждаются в выравнивании - если какой-либо из PFFASTCONV_DIRECT_INP или PFFASTCONV_DIRECT_OUT не установлен в 'flags'.
 
@@ -68,13 +79,7 @@ inputLen > , разрешен выход 'blockLen' (из pffastconv_new_setup()
 return value — это количество произведенных выборок в выходных данных [].
 такое же количество выборок обрабатывается из input[]. чтобы продолжить обработку, вызывающая сторона должна сохранить/переместить оставшиеся выборки ввода[].
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`pffastconv_apply`](../math.lm2#L40765):**
-
-```lm2
-math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
-```
+</details>
 
 **Реализация C:** [pffastconv.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-142)
 
@@ -142,6 +147,8 @@ math\transform\pffft\pffastconv_free(input_arg1)
 <a id="method-capi_096bbfdadcade5ba"></a>
 ## `pffastconv_malloc`
 
+обнаружить вкус compiler
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -153,8 +160,6 @@ math\transform\pffft\pffastconv_free(input_arg1)
 ```c
 PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
 ```
-
-обнаружить вкус compiler
 
 **Нативный результат:** `void *`.
 
@@ -174,6 +179,8 @@ math\transform\pffft\pffastconv_malloc(input_nb_bytes)
 <a id="method-capi_0a335932014b1ae5"></a>
 ## `pffastconv_new_setup`
 
+подготовьтесь к выполнению быстрой свертки 'filterLen' с входными данными 'blockLen'. Выходные данные 'blockLen' могут быть больше, чтобы обеспечить быструю свертку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -189,12 +196,6 @@ math\transform\pffft\pffastconv_malloc(input_nb_bytes)
 PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filterCoeffs , int filterLen , int * blockLen , int flags )
 ```
 
-подготовьтесь к выполнению быстрой свертки 'filterLen' с входными данными 'blockLen'. Выходные данные 'blockLen' могут быть больше, чтобы обеспечить быструю свертку.
-
-'flags' — это bitmask над перечислением 'pffastconv_flags_t'.
-
-structure PFFASTCONV_Setup не может использоваться несколькими фильтрами или параллельными thread.
-
 **Нативный результат:** `PFFASTCONV_Setup *`.
 
 **Форма вызова [`pffastconv_new_setup`](../math.lm2#L40674):**
@@ -202,6 +203,15 @@ structure PFFASTCONV_Setup не может использоваться неск
 ```lm2
 math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+'flags' — это bitmask над перечислением 'pffastconv_flags_t'.
+
+structure PFFASTCONV_Setup не может использоваться несколькими фильтрами или параллельными thread.
+
+</details>
 
 **Реализация C:** [pffastconv.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=ru#line-57)
 
@@ -213,6 +223,8 @@ math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen inp
 <a id="method-capi_9c5dbab43042a659"></a>
 ## `pffastconv_simd_size`
 
+верните 4 или 1, была ли включена поддержка инструкций SSE/Altivec при сборке pffft.c
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -222,8 +234,6 @@ C-объявление не задаёт прототип аргументов.
 ```c
 PFFASTCONV_EXPORT int pffastconv_simd_size ( )
 ```
-
-верните 4 или 1, была ли включена поддержка инструкций SSE/Altivec при сборке pffft.c
 
 **Нативный результат:** `int`.
 
@@ -267,6 +277,8 @@ math\transform\pffft\pffft_aligned_free(input_arg1)
 <a id="method-capi_3c43fd9c8cec40c2"></a>
 ## `pffft_aligned_malloc`
 
+buffer float должны иметь правильное alignment (граница byte 16 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -278,8 +290,6 @@ math\transform\pffft\pffft_aligned_free(input_arg1)
 ```c
 PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )
 ```
-
-buffer float должны иметь правильное alignment (граница byte 16 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
 **Нативный результат:** `void *`.
 
@@ -327,6 +337,8 @@ math\transform\pffft\pffft_destroy_setup(input_arg1)
 <a id="method-capi_188a6ab40bb54de2"></a>
 ## `pffft_is_power_of_two`
 
+простой помощник для определения степени 2 - возвращает bool
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -338,8 +350,6 @@ math\transform\pffft\pffft_destroy_setup(input_arg1)
 ```c
 PFFFT_EXPORT int pffft_is_power_of_two ( int N )
 ```
-
-простой помощник для определения степени 2 - возвращает bool
 
 **Нативный результат:** `int`.
 
@@ -374,6 +384,8 @@ BlockLength:
 <a id="method-capi_a3e174b4f11c18dc"></a>
 ## `pffft_is_valid_size`
 
+простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5 , возвращает bool
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -386,8 +398,6 @@ BlockLength:
 ```c
 PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
 ```
-
-простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5 , возвращает bool
 
 **Нативный результат:** `int`.
 
@@ -407,6 +417,8 @@ math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
 <a id="method-capi_9e60a93b1dd3493c"></a>
 ## `pffft_min_fft_size`
 
+простой помощник для получения минимально возможного размера FFT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -418,8 +430,6 @@ math\transform\pffft\pffft_is_valid_size(input_N input_cplx)
 ```c
 PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
 ```
-
-простой помощник для получения минимально возможного размера FFT
 
 **Нативный результат:** `int`.
 
@@ -451,6 +461,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_f1cd2a169f04671b"></a>
 ## `pffft_nearest_transform_size`
 
+определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -464,8 +476,6 @@ int: atLeast16 measured >= 16
 ```c
 PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )
 ```
-
-определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
 **Нативный результат:** `int`.
 
@@ -485,6 +495,8 @@ math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_highe
 <a id="method-capi_c3302ee56493b5a8"></a>
 ## `pffft_new_setup`
 
+подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFT_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -497,8 +509,6 @@ math\transform\pffft\pffft_nearest_transform_size(input_N input_cplx input_highe
 ```c
 PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform )
 ```
-
-подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFT_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
 **Нативный результат:** `PFFFT_Setup *`.
 
@@ -518,6 +528,8 @@ math\transform\pffft\pffft_new_setup(input_N input_transform)
 <a id="method-capi_59749e9a3e6b7a49"></a>
 ## `pffft_next_power_of_two`
 
+простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -529,8 +541,6 @@ math\transform\pffft\pffft_new_setup(input_N input_transform)
 ```c
 PFFFT_EXPORT int pffft_next_power_of_two ( int N )
 ```
-
-простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
 **Нативный результат:** `int`.
 
@@ -550,6 +560,8 @@ math\transform\pffft\pffft_next_power_of_two(input_N)
 <a id="method-capi_ac88ada43f30995a"></a>
 ## `pffft_simd_arch`
 
+идентификатор возвращаемой string используемой архитектуры (SSE/NEON/Altivec/..)
+
 ### Аргументы
 
 Без аргументов.
@@ -559,8 +571,6 @@ math\transform\pffft\pffft_next_power_of_two(input_N)
 ```c
 PFFFT_EXPORT const char * pffft_simd_arch ( void )
 ```
-
-идентификатор возвращаемой string используемой архитектуры (SSE/NEON/Altivec/..)
 
 **Нативный результат:** `const char *`.
 
@@ -580,6 +590,8 @@ math\transform\pffft\pffft_simd_arch()
 <a id="method-capi_e894367463387d6e"></a>
 ## `pffft_simd_size`
 
+вернуть 4 или 1, была ли включена поддержка инструкций SSE/NEON/Altivec при сборке pffft.c
+
 ### Аргументы
 
 Без аргументов.
@@ -589,8 +601,6 @@ math\transform\pffft\pffft_simd_arch()
 ```c
 PFFFT_EXPORT int pffft_simd_size ( void )
 ```
-
-вернуть 4 или 1, была ли включена поддержка инструкций SSE/NEON/Altivec при сборке pffft.c
 
 **Нативный результат:** `int`.
 
@@ -610,6 +620,8 @@ math\transform\pffft\pffft_simd_size()
 <a id="method-capi_33ae0ce19380a7d3"></a>
 ## `pffft_transform`
 
+Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -624,7 +636,16 @@ math\transform\pffft\pffft_simd_size()
 PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
 ```
 
-Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
+**Нативный результат:** `void`.
+
+**Форма вызова [`pffft_transform`](../math.lm2#L41072):**
+
+```lm2
+math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Преобразования не масштабируются: PFFFT_BACKWARD(PFFFT_FORWARD(x)) = N*x.
 Обычно вам потребуется масштабировать обратное преобразование на 1/N.
@@ -635,17 +656,12 @@ pointer 'work' должен указывать на область из N (2*N �
 Для реального прямого преобразования (PFFFT_REAL | PFFFT_FORWARD)  с реальным входом и длиной входа (= преобразования) N выходной array представляет собой комплекс 'mostly':
 index k в 1 .. N/2 -1   соответствует частоте k * Samplerate / N index k == 0 является особым случаем:
 часть real() содержит результат для частоты DC 0, часть imag() содержит результат для частоты Найквиста Samplerate/2. Как частота 0, так и компоненты половинной частоты, которые являются действительными, собраны в первой записи как F(0)+i*F(N/2).
+
 При размере выходных комплексных значений N/2 (=N действительных/изображенных значений) очевидно, что результат для отрицательных частот не выводится, что является причиной симметрии.
 
 input и output могут ссылаться на одну область memory (alias).
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`pffft_transform`](../math.lm2#L41072):**
-
-```lm2
-math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
-```
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026)
 
@@ -656,6 +672,8 @@ math\transform\pffft\pffft_transform(input_setup input_input input_output input_
 
 <a id="method-capi_b49ad375cea68ddd"></a>
 ## `pffft_transform_ordered`
+
+Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
 
 ### Аргументы
 
@@ -671,10 +689,6 @@ math\transform\pffft\pffft_transform(input_setup input_input input_output input_
 PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
 ```
 
-Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
-
-ввод и вывод могут иметь псевдонимы.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffft_transform_ordered`](../math.lm2#L41083):**
@@ -682,6 +696,13 @@ PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const fl
 ```lm2
 math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+ввод и вывод могут иметь псевдонимы.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030)
 
@@ -692,6 +713,8 @@ math\transform\pffft\pffft_transform_ordered(input_setup input_input input_outpu
 
 <a id="method-capi_7a606ef8e29c59c0"></a>
 ## `pffft_zconvert_zp`
+
+Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffft_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
 
 ### Аргументы
 
@@ -708,7 +731,16 @@ math\transform\pffft\pffft_transform_ordered(input_setup input_input input_outpu
 PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * in , float * out , float scaling )
 ```
 
-Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffft_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
+**Нативный результат:** `int`.
+
+**Форма вызова [`pffft_zconvert_zp`](../math.lm2#L41034):**
+
+```lm2
+math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 При масштабировании == 1 конвейер Transform(x, FORWARD) ->
 pffft_zconvolve_zp() -> transform(.., BACKWARD) дает круговую свертку x с фильтром с единичным коэффициентом усиления.
@@ -718,13 +750,7 @@ pffft_zconvolve_zp() -> transform(.., BACKWARD) дает круговую све
 
 Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`pffft_zconvert_zp`](../math.lm2#L41034):**
-
-```lm2
-math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
-```
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774)
 
@@ -735,6 +761,8 @@ math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scal
 
 <a id="method-capi_db5b7a515f1cb600"></a>
 ## `pffft_zconvolve`
+
+Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
 
 ### Аргументы
 
@@ -749,12 +777,6 @@ math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scal
 PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab )
 ```
 
-Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
-
-выполняемая операция: dft_ab = dft_a * dft_b
-
-pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffft_zconvolve`](../math.lm2#L40943):**
@@ -762,6 +784,15 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 ```lm2
 math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+выполняемая операция: dft_ab = dft_a * dft_b
+
+pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723)
 
@@ -772,6 +803,8 @@ math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_d
 
 <a id="method-capi_b4aee48f806e89dc"></a>
 ## `pffft_zconvolve_accumulate`
+
+Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
 ### Аргументы
 
@@ -787,12 +820,6 @@ math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_d
 PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
 ```
 
-Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
-
-выполняемая операция: dft_ab += (dft_a * fdt_b)*масштабирование
-
-pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffft_zconvolve_accumulate`](../math.lm2#L40983):**
@@ -800,6 +827,15 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 ```lm2
 math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+выполняемая операция: dft_ab += (dft_a * fdt_b)*масштабирование
+
+pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619)
 
@@ -810,6 +846,8 @@ math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_df
 
 <a id="method-capi_0e75a16e23f8f315"></a>
 ## `pffft_zconvolve_no_accu`
+
+устаревший синоним для pffft_zconvolve_scale()
 
 ### Аргументы
 
@@ -827,10 +865,6 @@ math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_df
 PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
 ```
 
-устаревший синоним для pffft_zconvolve_scale()
-
-устаревший синоним для pffft_zconvolve_scale() — сохранен для совместимости с ABI.
-
 **Нативный результат:** `void PFFFT_DEPRECATED`.
 
 **Форма вызова [`pffft_zconvolve_no_accu`](../math.lm2#L41014):**
@@ -838,6 +872,13 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup *
 ```lm2
 math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+устаревший синоним для pffft_zconvolve_scale() — сохранен для совместимости с ABI.
+
+</details>
 
 **Реализация C:** [pffft.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=ru#line-140)
 
@@ -848,6 +889,8 @@ math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b
 
 <a id="method-capi_9a3fe418ccbf59b2"></a>
 ## `pffft_zconvolve_scale`
+
+Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
 ### Аргументы
 
@@ -863,12 +906,6 @@ math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b
 PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
 ```
 
-Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
-
-выполняемая операция: dft_ab = (dft_a * fdt_b)*масштабирование
-
-pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffft_zconvolve_scale`](../math.lm2#L40996):**
@@ -876,6 +913,15 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 ```lm2
 math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+выполняемая операция: dft_ab = (dft_a * fdt_b)*масштабирование
+
+pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671)
 
@@ -886,6 +932,8 @@ math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b i
 
 <a id="method-capi_dad96c7b27d27536"></a>
 ## `pffft_zconvolve_zp`
+
+Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. . Без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер Transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) дает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
 
 ### Аргументы
 
@@ -902,10 +950,6 @@ math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b i
 PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * dft_x , const float * dft_hzp , float * dft_ab )
 ```
 
-Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. . Без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер Transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) дает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
-
-Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`pffft_zconvolve_zp`](../math.lm2#L40962):**
@@ -913,6 +957,13 @@ PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * 
 ```lm2
 math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812)
 
@@ -923,6 +974,8 @@ math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp in
 
 <a id="method-capi_83cd2482efaad04e"></a>
 ## `pffft_zreorder`
+
+вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
 
 ### Аргументы
 
@@ -937,12 +990,6 @@ math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp in
 PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * input , float * output , pffft_direction_t direction )
 ```
 
-вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
-
-(для реальных преобразований как компоненты 0-частоты, так и компоненты половинной частоты, которые являются реальными, собираются в первой записи как F(0)+i*F(n/2+1). . Обратите внимание, что исходный fftpack действительно поместил F(n/2+1)  в конце array).
-
-ввод и вывод не должны иметь псевдонимов.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffft_zreorder`](../math.lm2#L41051):**
@@ -950,6 +997,15 @@ PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * inp
 ```lm2
 math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+(для реальных преобразований как компоненты 0-частоты, так и компоненты половинной частоты, которые являются реальными, собираются в первой записи как F(0)+i*F(n/2+1). . Обратите внимание, что исходный fftpack действительно поместил F(n/2+1)  в конце array).
+
+ввод и вывод не должны иметь псевдонимов.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243)
 
@@ -989,6 +1045,8 @@ math\transform\pffft\pffftd_aligned_free(input_arg1)
 <a id="method-capi_ba4a1fea26e1dd13"></a>
 ## `pffftd_aligned_malloc`
 
+buffer double должны иметь правильное alignment (граница byte 32 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1000,8 +1058,6 @@ math\transform\pffft\pffftd_aligned_free(input_arg1)
 ```c
 PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )
 ```
-
-buffer double должны иметь правильное alignment (граница byte 32 на Intel и PowerPC). Эту function можно использовать для получения таких правильно выровненных buffer.
 
 **Нативный результат:** `void *`.
 
@@ -1049,6 +1105,8 @@ math\transform\pffft\pffftd_destroy_setup(input_arg1)
 <a id="method-capi_a99734d03a6e4910"></a>
 ## `pffftd_is_power_of_two`
 
+простой помощник для определения степени 2 - возвращает bool
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1060,8 +1118,6 @@ math\transform\pffft\pffftd_destroy_setup(input_arg1)
 ```c
 PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
 ```
-
-простой помощник для определения степени 2 - возвращает bool
 
 **Нативный результат:** `int`.
 
@@ -1081,6 +1137,8 @@ math\transform\pffft\pffftd_is_power_of_two(input_N)
 <a id="method-capi_4829caf128e34c20"></a>
 ## `pffftd_is_valid_size`
 
+простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1093,8 +1151,6 @@ math\transform\pffft\pffftd_is_power_of_two(input_N)
 ```c
 PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
 ```
-
-простой помощник для определения допустимого размера N - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5
 
 **Нативный результат:** `int`.
 
@@ -1114,6 +1170,8 @@ math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 <a id="method-capi_cf0de83186bac8aa"></a>
 ## `pffftd_min_fft_size`
 
+простой помощник для получения минимально возможного размера FFT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1125,8 +1183,6 @@ math\transform\pffft\pffftd_is_valid_size(input_N input_cplx)
 ```c
 PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
 ```
-
-простой помощник для получения минимально возможного размера FFT
 
 **Нативный результат:** `int`.
 
@@ -1146,6 +1202,8 @@ math\transform\pffft\pffftd_min_fft_size(input_transform)
 <a id="method-capi_584b5da861efd983"></a>
 ## `pffftd_nearest_transform_size`
 
+определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1159,8 +1217,6 @@ math\transform\pffft\pffftd_min_fft_size(input_transform)
 ```c
 PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )
 ```
-
-определить ближайший действительный размер преобразования (путем грубой силы) - факторизуется в pffft_min_fft_size() с коэффициентами 2, 3, 5.
 
 **Нативный результат:** `int`.
 
@@ -1180,6 +1236,8 @@ math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_high
 <a id="method-capi_ea58aafe997c0eef"></a>
 ## `pffftd_new_setup`
 
+подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFTD_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1192,8 +1250,6 @@ math\transform\pffft\pffftd_nearest_transform_size(input_N input_cplx input_high
 ```c
 PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transform )
 ```
-
-подготовьтесь к выполнению преобразований размера N — возвращаемая structure PFFFTD_Setup доступна read-only, поэтому ее можно безопасно использовать несколькими параллельными thread.
 
 **Нативный результат:** `PFFFTD_Setup *`.
 
@@ -1213,6 +1269,8 @@ math\transform\pffft\pffftd_new_setup(input_N input_transform)
 <a id="method-capi_7485ae620a95019d"></a>
 ## `pffftd_next_power_of_two`
 
+простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1224,8 +1282,6 @@ math\transform\pffft\pffftd_new_setup(input_N input_transform)
 ```c
 PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
 ```
-
-простой помощник для определения следующей степени 2 - без неточных/округлений операций с плавающей запятой
 
 **Нативный результат:** `int`.
 
@@ -1260,6 +1316,8 @@ TransformLength:
 <a id="method-capi_781b5fb639d7cc5f"></a>
 ## `pffftd_simd_arch`
 
+идентификатор возвращаемой string используемой архитектуры (AVX/..)
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -1269,8 +1327,6 @@ C-объявление не задаёт прототип аргументов.
 ```c
 PFFFT_EXPORT const char * pffftd_simd_arch ( )
 ```
-
-идентификатор возвращаемой string используемой архитектуры (AVX/..)
 
 **Нативный результат:** `const char *`.
 
@@ -1286,6 +1342,8 @@ PFFFT_EXPORT const char * pffftd_simd_arch ( )
 <a id="method-capi_08308df63450de47"></a>
 ## `pffftd_simd_size`
 
+вернуть 4 или 1, была ли включена поддержка инструкций AVX при сборке pffft-double.c
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -1295,8 +1353,6 @@ C-объявление не задаёт прототип аргументов.
 ```c
 PFFFT_EXPORT int pffftd_simd_size ( )
 ```
-
-вернуть 4 или 1, была ли включена поддержка инструкций AVX при сборке pffft-double.c
 
 **Нативный результат:** `int`.
 
@@ -1312,6 +1368,8 @@ PFFFT_EXPORT int pffftd_simd_size ( )
 <a id="method-capi_5362253430a56a22"></a>
 ## `pffftd_transform`
 
+Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1326,7 +1384,16 @@ PFFFT_EXPORT int pffftd_simd_size ( )
 PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
 ```
 
-Выполните преобразование Фурье. Данные z-домена сохраняются в наиболее эффективном порядке для их обратного преобразования или использования для свертки. Если вам нужно отсортировать его содержимое способом "usual", то есть как array чередующихся комплексных чисел, либо используйте pffft_transform_ordered , либо вызовите pffft_zreorder после прямого БПФ и перед обратным БПФ.
+**Нативный результат:** `void`.
+
+**Форма вызова [`pffftd_transform`](../math.lm2#L40913):**
+
+```lm2
+math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Преобразования не масштабируются: PFFFT_BACKWARD(PFFFT_FORWARD(x)) = N*x.
 Обычно вам потребуется масштабировать обратное преобразование на 1/N.
@@ -1336,13 +1403,7 @@ pointer 'work' должен указывать на область из N (2*N �
 
 ввод и вывод могут иметь псевдонимы.
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`pffftd_transform`](../math.lm2#L40913):**
-
-```lm2
-math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
-```
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3026)
 
@@ -1353,6 +1414,8 @@ math\transform\pffft\pffftd_transform(input_setup input_input input_output input
 
 <a id="method-capi_a8d6ae5f8030bab3"></a>
 ## `pffftd_transform_ordered`
+
+Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
 
 ### Аргументы
 
@@ -1368,10 +1431,6 @@ math\transform\pffft\pffftd_transform(input_setup input_input input_output input
 PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
 ```
 
-Аналогично pffft_transform, но обеспечивает правильный порядок вывода (чередующиеся комплексные числа). Это похоже на вызов pffft_transform, а затем pffft_zreorder.
-
-ввод и вывод могут иметь псевдонимы.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffftd_transform_ordered`](../math.lm2#L40924):**
@@ -1379,6 +1438,13 @@ PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const 
 ```lm2
 math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+ввод и вывод могут иметь псевдонимы.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-3030)
 
@@ -1389,6 +1455,8 @@ math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_outp
 
 <a id="method-capi_cfd896b40ad5fd76"></a>
 ## `pffftd_zconvert_zp`
+
+Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffftd_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
 
 ### Аргументы
 
@@ -1405,7 +1473,16 @@ math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_outp
 PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double * in , double * out , double scaling )
 ```
 
-Преобразование неупорядоченного результата прямого преобразования PFFFT_REAL (выдаваемого pffftd_transform(.., PFFFT_FORWARD))  в форму "zero-phase": мнимые векторные полосы обнуляются, реальные полосы умножаются на 'scaling' и нормализуются на 1/N. Полезно для линейно-фазовых фильтров FIR, Импульсная характеристика сосредоточена в точке t = 0 с левыми отводами, обернутыми до конца блока преобразования: их спектр не имеет мнимых компонентов. 'in' может иметь псевдоним 'out'.
+**Нативный результат:** `int`.
+
+**Форма вызова [`pffftd_zconvert_zp`](../math.lm2#L40875):**
+
+```lm2
+math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 При масштабировании == 1 конвейер pffftd_transform(x, FORWARD) ->
 pffftd_zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивает круговую свертку x с фильтром с единичным коэффициентом усиления.
@@ -1416,13 +1493,7 @@ pffftd_zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивае�
 
 Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`pffftd_zconvert_zp`](../math.lm2#L40875):**
-
-```lm2
-math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
-```
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2774)
 
@@ -1433,6 +1504,8 @@ math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_sca
 
 <a id="method-capi_5da5784b4b91239c"></a>
 ## `pffftd_zconvolve`
+
+Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
 
 ### Аргументы
 
@@ -1447,12 +1520,6 @@ math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_sca
 PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab )
 ```
 
-Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab, без накопления и без масштабирования. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и *не* переупорядочены с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся как чередующиеся комплексные числа).
-
-выполняемая операция: dft_ab = dft_a * dft_b
-
-pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffftd_zconvolve`](../math.lm2#L40784):**
@@ -1460,6 +1527,15 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 ```lm2
 math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+выполняемая операция: dft_ab = dft_a * dft_b
+
+pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2723)
 
@@ -1470,6 +1546,8 @@ math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_
 
 <a id="method-capi_d6952572548f3dd4"></a>
 ## `pffftd_zconvolve_accumulate`
+
+Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
 ### Аргументы
 
@@ -1485,12 +1563,6 @@ math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_
 PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
 ```
 
-Выполните умножение частотных составляющих dft_a и dft_b и накопите их в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
-
-выполняемая операция: dft_ab += (dft_a * fdt_b)*масштабирование
-
-pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffftd_zconvolve_accumulate`](../math.lm2#L40824):**
@@ -1498,6 +1570,15 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 ```lm2
 math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+выполняемая операция: dft_ab += (dft_a * fdt_b)*масштабирование
+
+pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2619)
 
@@ -1508,6 +1589,8 @@ math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_d
 
 <a id="method-capi_cf0edb3ec8e6e267"></a>
 ## `pffftd_zconvolve_no_accu`
+
+устаревший синоним для pffftd_zconvolve_scale()
 
 ### Аргументы
 
@@ -1525,10 +1608,6 @@ math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_d
 PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
 ```
 
-устаревший синоним для pffftd_zconvolve_scale()
-
-устаревший синоним для pffftd_zconvolve_scale() — сохранен для совместимости с ABI.
-
 **Нативный результат:** `void PFFFT_DEPRECATED`.
 
 **Форма вызова [`pffftd_zconvolve_no_accu`](../math.lm2#L40855):**
@@ -1536,6 +1615,13 @@ PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup
 ```lm2
 math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+устаревший синоним для pffftd_zconvolve_scale() — сохранен для совместимости с ABI.
+
+</details>
 
 **Реализация C:** [pffft_double.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=ru#line-151)
 
@@ -1546,6 +1632,8 @@ math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_
 
 <a id="method-capi_abc7542406b96db3"></a>
 ## `pffftd_zconvolve_scale`
+
+Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
 
 ### Аргументы
 
@@ -1561,12 +1649,6 @@ math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_
 PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
 ```
 
-Выполните умножение частотных составляющих dft_a и dft_b и поместите результат в dft_ab. array должны были быть получены с помощью pffft_transform(.., PFFFT_FORWARD)  и не должны* переупорядочиваться с помощью pffft_zreorder (в противном случае просто выполните операцию самостоятельно, поскольку коэффициенты dft хранятся в виде чередующихся комплексных чисел).
-
-выполняемая операция: dft_ab = (dft_a * fdt_b)*масштабирование
-
-pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffftd_zconvolve_scale`](../math.lm2#L40837):**
@@ -1574,6 +1656,15 @@ pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
 ```lm2
 math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+выполняемая операция: dft_ab = (dft_a * fdt_b)*масштабирование
+
+pointer dft_a, dft_b  и dft_ab могут иметь псевдонимы.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2671)
 
@@ -1584,6 +1675,8 @@ math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b 
 
 <a id="method-capi_a1632329012c18dc"></a>
 ## `pffftd_zconvolve_zp`
+
+Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. , без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
 
 ### Аргументы
 
@@ -1600,10 +1693,6 @@ math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b 
 PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double * dft_x , const double * dft_hzp , double * dft_ab )
 ```
 
-Умножение в частотной области неупорядоченного прямого спектра PFFFT_REAL dft_x со спектром фильтра нулевой фазы dft_hzp, полученным с помощью pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. , без накопления. При преобразовании фильтра с использованием масштабирования == 1 конвейер pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD)  обеспечивает круговую свертку с единичным усилением. Все pointer могут иметь псевдонимы.
-
-Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`pffftd_zconvolve_zp`](../math.lm2#L40803):**
@@ -1611,6 +1700,13 @@ PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double
 ```lm2
 math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает 0 в случае успеха, ненулевое значение, если установка не была создана для PFFFT_REAL.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2812)
 
@@ -1621,6 +1717,8 @@ math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp i
 
 <a id="method-capi_6d8f51fef65e0cd6"></a>
 ## `pffftd_zreorder`
+
+вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
 
 ### Аргументы
 
@@ -1635,12 +1733,6 @@ math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp i
 PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * input , double * output , pffft_direction_t direction )
 ```
 
-вызовите pffft_zreorder(.., PFFFT_FORWARD)  после pffft_transform(..., PFFFT_FORWARD) , если вы хотите, чтобы частотные компоненты располагались в правильном порядке "canonical" в виде чередующихся комплексных чисел.
-
-(для реальных преобразований как компоненты 0-частоты, так и компоненты половинной частоты, которые являются реальными, собираются в первой записи как F(0)+i*F(n/2+1). . Обратите внимание, что исходный fftpack действительно поместил F(n/2+1)  в конце array).
-
-ввод и вывод не должны иметь псевдонимов.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`pffftd_zreorder`](../math.lm2#L40892):**
@@ -1648,6 +1740,15 @@ PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * 
 ```lm2
 math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+(для реальных преобразований как компоненты 0-частоты, так и компоненты половинной частоты, которые являются реальными, собираются в первой записи как F(0)+i*F(n/2+1). . Обратите внимание, что исходный fftpack действительно поместил F(n/2+1)  в конце array).
+
+ввод и вывод не должны иметь псевдонимов.
+
+</details>
 
 **Реализация в заголовке:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=ru#line-2243)
 

@@ -2864,6 +2864,13 @@ imap specifies per-axis element spacing in memory, separately from file strides.
   document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start input_edges input_stride input_imapp input_value0 input_memtype)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function only does anything for netcdf-3 files.
+
+  </details>
+
   **C implementation:** [dnotnc3.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc3.c&lang=en#line-28)
 
   Source: [dnotnc3.c:12](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc3.c#L12) · [netcdf_dispatch.h.in:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L240)
@@ -3749,6 +3756,16 @@ PnetCDF _all variants are collective; iget/iput return requests for later comple
   ```lm2
   document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep input_nelemsp input_preemptionp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the per-variable chunk cache settings from the HDF5
+  layer. These settings may be changed with nc_set_var_chunk_cache().
+
+  See nc_set_chunk_cache() for a full discussion of these settings.
+
+  </details>
 
   **C implementation:** [dvar.c:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1439)
 

@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_e09e1a54bf4a5f1f"></a>
 ## `cute_tiled_free_external_tileset`
 
+Free all dynamic memory associated with this external tileset.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -43,8 +45,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
 ```
-
-Free all dynamic memory associated with this external tileset.
 
 **Native result:** `void`.
 
@@ -64,6 +64,8 @@ Source: [cute_tiled.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_b46b2bb3d9a209b6"></a>
 ## `cute_tiled_free_map`
 
+Free all dynamic memory associated with this map.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -73,8 +75,6 @@ Source: [cute_tiled.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void cute_tiled_free_map ( cute_tiled_map_t * map )
 ```
-
-Free all dynamic memory associated with this map.
 
 **Native result:** `void`.
 
@@ -107,6 +107,8 @@ Source: [cute_tiled.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_0a9c35c8175b407f"></a>
 ## `cute_tiled_get_flags`
 
+Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Flags are stored in the GID array `data` for flipping the image. Retrieves all three flag types.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -119,8 +121,6 @@ Source: [cute_tiled.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * flip_horizontal , int * flip_vertical , int * flip_diagonal )
 ```
-
-Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Flags are stored in the GID array `data` for flipping the image. Retrieves all three flag types.
 
 **Native result:** `CUTE_TILED_INLINE void`.
 
@@ -140,6 +140,8 @@ Source: [cute_tiled.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_bacd8d415d2c5c6e"></a>
 ## `cute_tiled_load_external_tileset`
 
+Load an external tileset from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -153,12 +155,6 @@ Source: [cute_tiled.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , void * mem_ctx )
 ```
 
-Load an external tileset from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
-
-Please note this function is *entirely optional*, and only useful if you want to intentionally
-load tilesets externally from your map. If so, please also consider defining
-`CUTE_TILED_NO_EXTERNAL_TILESET_WARNING` to disable warnings about missing embedded tilesets.
-
 **Native result:** `cute_tiled_tileset_t *`.
 
 **Call shape [`cute_tiled_load_external_tileset`](../document.lm2#L66669):**
@@ -166,6 +162,15 @@ load tilesets externally from your map. If so, please also consider defining
 ```lm2
 document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Please note this function is *entirely optional*, and only useful if you want to intentionally
+load tilesets externally from your map. If so, please also consider defining
+`CUTE_TILED_NO_EXTERNAL_TILESET_WARNING` to disable warnings about missing embedded tilesets.
+
+</details>
 
 **Implementation in header:** [cute_tiled.h:3146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3146)
 
@@ -176,6 +181,8 @@ Source: [cute_tiled.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_f7d52b32b7b8e664"></a>
 ## `cute_tiled_load_external_tileset_from_memory`
+
+Load an external tileset from memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
 ### Arguments
 
@@ -191,12 +198,6 @@ Source: [cute_tiled.h:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
 ```
 
-Load an external tileset from memory. `mem_ctx` can be NULL. It is used for custom allocations.
-
-Please note this function is *entirely optional*, and only useful if you want to intentionally
-load tilesets externally from your map. If so, please also consider defining
-`CUTE_TILED_NO_EXTERNAL_TILESET_WARNING` to disable warnings about missing embedded tilesets.
-
 **Native result:** `cute_tiled_tileset_t *`.
 
 **Call shape [`cute_tiled_load_external_tileset_from_memory`](../document.lm2#L66698):**
@@ -204,6 +205,15 @@ load tilesets externally from your map. If so, please also consider defining
 ```lm2
 document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Please note this function is *entirely optional*, and only useful if you want to intentionally
+load tilesets externally from your map. If so, please also consider defining
+`CUTE_TILED_NO_EXTERNAL_TILESET_WARNING` to disable warnings about missing embedded tilesets.
+
+</details>
 
 **Implementation in header:** [cute_tiled.h:3163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-3163)
 
@@ -214,6 +224,8 @@ Source: [cute_tiled.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_30a34d217c53af01"></a>
 ## `cute_tiled_load_map_from_file`
+
+Load a map from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
 ### Arguments
 
@@ -227,8 +239,6 @@ Source: [cute_tiled.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * mem_ctx )
 ```
-
-Load a map from disk, placed into heap allocated memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
 **Native result:** `cute_tiled_map_t *`.
 
@@ -248,6 +258,8 @@ Source: [cute_tiled.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_597aeaa91faaf2d4"></a>
 ## `cute_tiled_load_map_from_memory`
 
+Load a map from memory. `mem_ctx` can be NULL. It is used for custom allocations.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -261,8 +273,6 @@ Source: [cute_tiled.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
 ```
-
-Load a map from memory. `mem_ctx` can be NULL. It is used for custom allocations.
 
 **Native result:** `cute_tiled_map_t *`.
 
@@ -282,6 +292,8 @@ Source: [cute_tiled.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_62d9235ce830da8d"></a>
 ## `cute_tiled_reverse_layers`
 
+Reverses the layers order, so they appear in reverse-order from what is shown in the Tiled editor.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -291,8 +303,6 @@ Source: [cute_tiled.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
 ```
-
-Reverses the layers order, so they appear in reverse-order from what is shown in the Tiled editor.
 
 **Native result:** `void`.
 
@@ -312,6 +322,8 @@ Source: [cute_tiled.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_1ff8f679298e1845"></a>
 ## `cute_tiled_unset_flags`
 
+Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Unsets all of the image flipping flags in the higher bit of /p `tile_data_gid`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -323,8 +335,6 @@ Source: [cute_tiled.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 static CUTE_TILED_INLINE int cute_tiled_unset_flags ( int tile_data_gid )
 ```
-
-Helper for processing tile data in /ref `cute_tiled_layer_t` `data`. Unsets all of the image flipping flags in the higher bit of /p `tile_data_gid`.
 
 **Native result:** `CUTE_TILED_INLINE int`.
 

@@ -396,6 +396,13 @@ MatrixProduct:
   math\linear\cglm\percent(input_from input_to input_current)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возможно, дробь могла бы быть альтернативным названием.
+
+  </details>
+
   **Реализация в заголовке:** [util.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-338)
 
   Источник: [util.h:327](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L327) · [util.h:338](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L338)
@@ -468,6 +475,13 @@ MatrixProduct:
   math\linear\cglm\sign(input_val)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Важно: он возвращает 0 для нулевого ввода.
+
+  </details>
+
   **Реализация в заголовке:** [util.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-50)
 
   Источник: [util.h:41](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L41) · [util.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L50)
@@ -485,6 +499,13 @@ MatrixProduct:
   ```lm2
   math\linear\cglm\signf(input_val)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Важно: он возвращает 0 для ввода нуля/NaN.
+
+  </details>
 
   **Реализация в заголовке:** [util.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-63)
 

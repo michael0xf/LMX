@@ -66,6 +66,8 @@ document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
 <a id="method-capi_9897ab74852ae1c3"></a>
 ## `cbor_encode_byte_string`
 
+Добавляет string byte `string` длиной `length` к stream CBOR, предоставленному `encoder.` CBOR . string byte представляют собой произвольные необработанные данные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -80,17 +82,20 @@ document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
 CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8_t * string , size_t length )
 ```
 
-Добавляет string byte `string` длиной `length` к stream CBOR, предоставленному `encoder.` CBOR . string byte представляют собой произвольные необработанные данные.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_encode_text_stringz, cbor_encode_text_string
 
 **Форма вызова [`cbor_encode_byte_string`](../document.lm2#L15375):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: cbor_encode_text_stringz, cbor_encode_text_string
+
+</details>
 
 **Реализация C:** [cborencoder.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-463)
 
@@ -195,6 +200,8 @@ document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_val
 <a id="method-capi_7a72603aae96a3cf"></a>
 ## `cbor_encode_floating_point`
 
+Добавляет значение с плавающей запятой type `fpType`, на которое указывает значение \a, к stream CBOR, предоставленному `encoder.`. Значение `fpType` должно быть одним из CborHalfFloatType, CborFloatType или CborDoubleType, в противном случае поведение этой function не определено.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -209,19 +216,22 @@ document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_val
 CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType fpType , const void * value )
 ```
 
-Добавляет значение с плавающей запятой type `fpType`, на которое указывает значение \a, к stream CBOR, предоставленному `encoder.`. Значение `fpType` должно быть одним из CborHalfFloatType, CborFloatType или CborDoubleType, в противном случае поведение этой function не определено.
-
-Эта function полезна для кода, который должен передавать значения с плавающей запятой, но не желает иметь фактический код с плавающей запятой.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
 
 **Форма вызова [`cbor_encode_floating_point`](../document.lm2#L15314):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function полезна для кода, который должен передавать значения с плавающей запятой, но не желает иметь фактический код с плавающей запятой.
+
+са: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
+
+</details>
 
 **Реализация C:** [cborencoder.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-409)
 
@@ -264,6 +274,8 @@ document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
 <a id="method-capi_870a3e6cf75adef5"></a>
 ## `cbor_encode_int`
 
+Добавляет подписанное битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -277,17 +289,20 @@ document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
 CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
 ```
 
-Добавляет подписанное битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_encode_negative_int, cbor_encode_uint
 
 **Форма вызова [`cbor_encode_int`](../document.lm2#L15430):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: cbor_encode_negative_int, cbor_encode_uint
+
+</details>
 
 **Реализация C:** [cborencoder.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-372)
 
@@ -298,6 +313,8 @@ document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 
 <a id="method-capi_804ef0db8e4520bf"></a>
 ## `cbor_encode_negative_int`
+
+Добавляет отрицательное integer 64, абсолютное значение которого равно \a absolute_value, к stream CBOR, предоставленному `encoder.`.
 
 ### Аргументы
 
@@ -312,19 +329,22 @@ document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
 CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t absolute_value )
 ```
 
-Добавляет отрицательное integer 64, абсолютное значение которого равно \a absolute_value, к stream CBOR, предоставленному `encoder.`.
-
-Если значение `absolute_value` равно нулю, эта function кодирует -2^64.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_encode_uint, cbor_encode_int
 
 **Форма вызова [`cbor_encode_negative_int`](../document.lm2#L15529):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если значение `absolute_value` равно нулю, эта function кодирует -2^64.
+
+са: cbor_encode_uint, cbor_encode_int
+
+</details>
 
 **Реализация C:** [cborencoder.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-361)
 
@@ -366,6 +386,8 @@ document\binary\tinycbor\cbor_encode_null(input_encoder)
 <a id="method-capi_19d3364e050caf23"></a>
 ## `cbor_encode_raw`
 
+Помещает данные длиной `length` из `raw` в buffer кодирования \a encoder. Эту function можно использовать, если вы сохранили данные в кодировке CBOR и хотите поместить их в текущий buffer кодирования. Помните, что вы несете ответственность за достоверность данных в `raw` и за то, чтобы достоверность результирующего stream после этой операции оставалась действительной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -380,17 +402,20 @@ document\binary\tinycbor\cbor_encode_null(input_encoder)
 CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw , size_t length )
 ```
 
-Помещает данные длиной `length` из `raw` в buffer кодирования \a encoder. Эту function можно использовать, если вы сохранили данные в кодировке CBOR и хотите поместить их в текущий buffer кодирования. Помните, что вы несете ответственность за достоверность данных в `raw` и за то, чтобы достоверность результирующего stream после этой операции оставалась действительной.
-
 **Нативный результат:** `CborError`.
-
-sa: CborError cbor_encode_byte_string
 
 **Форма вызова [`cbor_encode_raw`](../document.lm2#L15360):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+sa: CborError cbor_encode_byte_string
+
+</details>
 
 **Реализация C:** [cborencoder.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-489)
 
@@ -401,6 +426,8 @@ document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 
 <a id="method-capi_f09bcc52bab29783"></a>
 ## `cbor_encode_simple_value`
+
+Добавляет значение CBOR Simple Type `value` к stream CBOR, предоставленному кодировщиком.
 
 ### Аргументы
 
@@ -415,10 +442,6 @@ document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t value )
 ```
 
-Добавляет значение CBOR Simple Type `value` к stream CBOR, предоставленному кодировщиком.
-
-Эта function может вернуть ошибку CborErrorIllegalSimpleType, если переменная `value` содержит число, которое не является допустимым простым type.
-
 **Нативный результат:** `CborError`.
 
 **Форма вызова [`cbor_encode_simple_value`](../document.lm2#L15554):**
@@ -426,6 +449,13 @@ CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t va
 ```lm2
 document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function может вернуть ошибку CborErrorIllegalSimpleType, если переменная `value` содержит число, которое не является допустимым простым type.
+
+</details>
 
 **Реализация C:** [cborencoder.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-388)
 
@@ -436,6 +466,8 @@ document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 
 <a id="method-capi_3c731a0a6687cfab"></a>
 ## `cbor_encode_tag`
+
+Добавляет тег CBOR `tag` к stream CBOR, предоставленному `encoder.`.
 
 ### Аргументы
 
@@ -450,17 +482,20 @@ document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
 ```
 
-Добавляет тег CBOR `tag` к stream CBOR, предоставленному `encoder.`.
-
 **Нативный результат:** `CborError`.
-
-sa: CborTag
 
 **Форма вызова [`cbor_encode_tag`](../document.lm2#L15297):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+sa: CborTag
+
+</details>
 
 **Реализация C:** [cborencoder.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-432)
 
@@ -471,6 +506,8 @@ document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 
 <a id="method-capi_0a4e4e1df444fd28"></a>
 ## `cbor_encode_text_string`
+
+Добавляет текстовую string `string` длины `length` к stream CBOR, предоставленному `encoder.` CBOR , требуется, чтобы `string` был действительным UTF-8, , но TinyCBOR не выполняет проверку правильности.
 
 ### Аргументы
 
@@ -486,17 +523,20 @@ document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char * string , size_t length )
 ```
 
-Добавляет текстовую string `string` длины `length` к stream CBOR, предоставленному `encoder.` CBOR , требуется, чтобы `string` был действительным UTF-8, , но TinyCBOR не выполняет проверку правильности.
-
 **Нативный результат:** `CborError`.
-
-sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
 
 **Форма вызова [`cbor_encode_text_string`](../document.lm2#L15342):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
+
+</details>
 
 **Реализация C:** [cborencoder.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-475)
 
@@ -539,6 +579,8 @@ document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
 <a id="method-capi_0b001572144f2387"></a>
 ## `cbor_encode_uint`
 
+Добавляет unsigned битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -552,17 +594,20 @@ document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
 CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
 ```
 
-Добавляет unsigned битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_encode_negative_int, cbor_encode_int
 
 **Форма вызова [`cbor_encode_uint`](../document.lm2#L15541):**
 
 ```lm2
 document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: cbor_encode_negative_int, cbor_encode_int
+
+</details>
 
 **Реализация C:** [cborencoder.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-348)
 
@@ -604,6 +649,8 @@ document\binary\tinycbor\cbor_encode_undefined(input_encoder)
 <a id="method-capi_ff38cfdaaceea25a"></a>
 ## `cbor_encoder_close_container`
 
+Закрывает контейнер CBOR (array or map), предоставленный `containerEncoder`, и обновляет stream CBOR, предоставленный `encoder.`. Оба parameter должны быть такими же, как были переданы в cbor_encoder_create_array() или cbor_encoder_create_map().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -617,19 +664,22 @@ document\binary\tinycbor\cbor_encode_undefined(input_encoder)
 CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , const CborEncoder * containerEncoder )
 ```
 
-Закрывает контейнер CBOR (array or map), предоставленный `containerEncoder`, и обновляет stream CBOR, предоставленный `encoder.`. Оба parameter должны быть такими же, как были переданы в cbor_encoder_create_array() или cbor_encoder_create_map().
-
-Начиная с версии 0.5, эта function проверяет правильность количества элементов (или пар элементов, в случае карты). Вместо этого больше нет необходимости вызывать cbor_encoder_close_container_checked().
-
 **Нативный результат:** `CborError`.
-
-са: cbor_encoder_create_array(), cbor_encoder_create_map()
 
 **Форма вызова [`cbor_encoder_close_container`](../document.lm2#L15492):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Начиная с версии 0.5, эта function проверяет правильность количества элементов (или пар элементов, в случае карты). Вместо этого больше нет необходимости вызывать cbor_encoder_close_container_checked().
+
+са: cbor_encoder_create_array(), cbor_encoder_create_map()
+
+</details>
 
 **Реализация C:** [cborencoder.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-580)
 
@@ -656,6 +706,15 @@ CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEn
 
 **Нативный результат:** `CborError`.
 
+**Форма вызова [`cbor_encoder_close_container_checked`](../document.lm2#L15498):**
+
+```lm2
+document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
 устарел:
 
 Закрывает контейнер CBOR (array or map), предоставленный `containerEncoder`, и обновляет stream CBOR, предоставленный `encoder.`. Оба parameter должны быть такими же, как были переданы в cbor_encoder_create_array() или cbor_encoder_create_map().
@@ -664,11 +723,7 @@ CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEn
 
 са: cbor_encoder_create_array(), cbor_encoder_create_map()
 
-**Форма вызова [`cbor_encoder_close_container_checked`](../document.lm2#L15498):**
-
-```lm2
-document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
-```
+</details>
 
 **Реализация C:** [cborencoder_close_container_checked.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=ru#line-48)
 
@@ -679,6 +734,8 @@ document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncode
 
 <a id="method-capi_b6416bcee224a875"></a>
 ## `cbor_encoder_create_array`
+
+Создает array CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `arrayEncoder`, чтобы элементы можно было добавлять в array с помощью function CborEncoder. array необходимо завершить вызовом cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `arrayEncoder`.
 
 ### Аргументы
 
@@ -694,19 +751,22 @@ document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncode
 CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , CborEncoder * arrayEncoder , size_t length )
 ```
 
-Создает array CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `arrayEncoder`, чтобы элементы можно было добавлять в array с помощью function CborEncoder. array необходимо завершить вызовом cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `arrayEncoder`.
-
-Количество элементов, вставленных в array, должно быть ровно `length` элементов, иначе stream недействителен. Если при создании array количество элементов неизвестно, вместо длины можно передать константу `CborIndefiniteLength`, и будет создан array неопределенной длины.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_encoder_create_map
 
 **Форма вызова [`cbor_encoder_create_array`](../document.lm2#L15460):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Количество элементов, вставленных в array, должно быть ровно `length` элементов, иначе stream недействителен. Если при создании array количество элементов неизвестно, вместо длины можно передать константу `CborIndefiniteLength`, и будет создан array неопределенной длины.
+
+са: cbor_encoder_create_map
+
+</details>
 
 **Реализация C:** [cborencoder.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-537)
 
@@ -717,6 +777,8 @@ document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arr
 
 <a id="method-capi_51dca7d4afcb8b06"></a>
 ## `cbor_encoder_create_map`
+
+Создает карту CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `mapEncoder`, чтобы элементы можно было добавлять на карту с помощью function CborEncoder. Сопоставление должно быть завершено путем вызова cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `mapEncoder`.
 
 ### Аргументы
 
@@ -732,22 +794,25 @@ document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arr
 CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborEncoder * mapEncoder , size_t length )
 ```
 
-Создает карту CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `mapEncoder`, чтобы элементы можно было добавлять на карту с помощью function CborEncoder. Сопоставление должно быть завершено путем вызова cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `mapEncoder`.
-
-Количество пар элементов, вставленных в карту, должно быть ровно `length` элементов, иначе stream недействителен. Если при создании карты число неизвестно, вместо длины можно передать константу `CborIndefiniteLength`, и будет создана карта неопределенной длины.
-
-Ограничение реализации: TinyCBOR не может кодировать в stream более SIZE_MAX/2
- пар ключ-значение. Если длина `length` больше этого значения (и не равна `CborIndefiniteLength`), эта function возвращает ошибку CborErrorDataTooLarge.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_encoder_create_array
 
 **Форма вызова [`cbor_encoder_create_map`](../document.lm2#L15477):**
 
 ```lm2
 document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Количество пар элементов, вставленных в карту, должно быть ровно `length` элементов, иначе stream недействителен. Если при создании карты число неизвестно, вместо длины можно передать константу `CborIndefiniteLength`, и будет создана карта неопределенной длины.
+
+Ограничение реализации: TinyCBOR не может кодировать в stream более SIZE_MAX/2
+ пар ключ-значение. Если длина `length` больше этого значения (и не равна `CborIndefiniteLength`), эта function возвращает ошибку CborErrorDataTooLarge.
+
+са: cbor_encoder_create_array
+
+</details>
 
 **Реализация C:** [cborencoder.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-561)
 
@@ -832,6 +897,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_1cbc8a834cc08c9e"></a>
 ## `cbor_encoder_init`
 
+Инициализирует structure CborEncoder `encoder`, указывая ее на buffer \a buffer размера `size.`. field `flags` в настоящее время не используется и должно быть равно нулю.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -844,8 +911,6 @@ int: atLeast16 measured >= 16
 ```c
 CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , size_t size , int flags )
 ```
-
-Инициализирует structure CborEncoder `encoder`, указывая ее на buffer \a buffer размера `size.`. field `flags` в настоящее время не используется и должно быть равно нулю.
 
 **Нативный результат:** `void`.
 
@@ -925,6 +990,8 @@ document\binary\tinycbor\cbor_error_string(input_error)
 <a id="method-capi_7bc3525d35c88fd2"></a>
 ## `cbor_parser_init`
 
+Инициализирует анализатор CBOR для анализа byte `size`, начинающихся с buffer \a. При анализе будут использоваться flag, установленные в `flags.`. iterator для первого элемента возвращается в `it.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -941,10 +1008,6 @@ document\binary\tinycbor\cbor_error_string(input_error)
 CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uint32_t flags , CborParser * parser , CborValue * it )
 ```
 
-Инициализирует анализатор CBOR для анализа byte `size`, начинающихся с buffer \a. При анализе будут использоваться flag, установленные в `flags.`. iterator для первого элемента возвращается в `it.`.
-
-structure `parser` должна оставаться допустимой на протяжении всего процесса декодирования. Совместное использование одного CborParser несколькими thread, выполняющими итерацию одновременно, не является thread-safe, но object можно скопировать, чтобы несколько thread могли выполнять итерацию.
-
 **Нативный результат:** `CborError`.
 
 **Форма вызова [`cbor_parser_init`](../document.lm2#L15271):**
@@ -952,6 +1015,13 @@ structure `parser` должна оставаться допустимой на �
 ```lm2
 document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+structure `parser` должна оставаться допустимой на протяжении всего процесса декодирования. Совместное использование одного CborParser несколькими thread, выполняющими итерацию одновременно, не является thread-safe, но object можно скопировать, чтобы несколько thread могли выполнять итерацию.
+
+</details>
 
 **Реализация C:** [cborparser.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-336)
 
@@ -996,6 +1066,8 @@ document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it
 <a id="method-capi_2937b388cc5104b3"></a>
 ## `cbor_value_advance`
 
+Перемещает значение CBOR `it` на один элемент, пропуская контейнеры. В отличие от cbor_value_advance_fixed(), эту function можно вызвать для значения CBOR любого type. Однако, если type является контейнер (карта или array) или string с фрагментированной payload, эта function не будет выполняться за постоянное время и будет рекурсивно обращаться к самой себе (она будет выполняться за время O(n) для количества элементов или фрагментов и будет использовать memory O(n) для количества вложенных контейнеров).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1008,19 +1080,22 @@ document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it
 CBOR_API CborError cbor_value_advance ( CborValue * it )
 ```
 
-Перемещает значение CBOR `it` на один элемент, пропуская контейнеры. В отличие от cbor_value_advance_fixed(), эту function можно вызвать для значения CBOR любого type. Однако, если type является контейнер (карта или array) или string с фрагментированной payload, эта function не будет выполняться за постоянное время и будет рекурсивно обращаться к самой себе (она будет выполняться за время O(n) для количества элементов или фрагментов и будет использовать memory O(n) для количества вложенных контейнеров).
-
-Количество рекурсий может быть ограничено во время компиляции, чтобы избежать исчерпания stack в системах с ограничениями.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
 
 **Форма вызова [`cbor_value_advance`](../document.lm2#L16013):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_advance(input_it)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Количество рекурсий может быть ограничено во время компиляции, чтобы избежать исчерпания stack в системах с ограничениями.
+
+са: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
+
+</details>
 
 **Реализация C:** [cborparser.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-506)
 
@@ -1031,6 +1106,8 @@ document\binary\tinycbor\cbor_value_advance(input_it)
 
 <a id="method-capi_784ecb09187f3ec5"></a>
 ## `cbor_value_advance_fixed`
+
+Перемещает значение CBOR `it` на одну позицию фиксированного размера. К type фиксированного размера относятся: integer, теги, простые type (включая boolean, нулевые и неопределенные значения) и type с плавающей запятой.
 
 ### Аргументы
 
@@ -1044,21 +1121,24 @@ document\binary\tinycbor\cbor_value_advance(input_it)
 CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
 ```
 
-Перемещает значение CBOR `it` на одну позицию фиксированного размера. К type фиксированного размера относятся: integer, теги, простые type (включая boolean, нулевые и неопределенные значения) и type с плавающей запятой.
-
-Если type не имеет фиксированного размера, эта function имеет неопределенное поведение. Перед вызовом этой function код должен быть уверен, что текущий type является одним из type фиксированного размера. Эта function предусмотрена, поскольку она может гарантировать, что она выполняется за постоянное время (O(1)).
-
-Если вызывающая сторона не может определить, является ли type фиксированным или нет, вместо этого код может использовать function cbor_value_advance().
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
 
 **Форма вызова [`cbor_value_advance_fixed`](../document.lm2#L16020):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_advance_fixed(input_it)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если type не имеет фиксированного размера, эта function имеет неопределенное поведение. Перед вызовом этой function код должен быть уверен, что текущий type является одним из type фиксированного размера. Эта function предусмотрена, поскольку она может гарантировать, что она выполняется за постоянное время (O(1)).
+
+Если вызывающая сторона не может определить, является ли type фиксированным или нет, вместо этого код может использовать function cbor_value_advance().
+
+са: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
+
+</details>
 
 **Реализация C:** [cborparser.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-454)
 
@@ -1130,6 +1210,8 @@ document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
 <a id="method-capi_096c8c82958c03c6"></a>
 ## `cbor_value_calculate_string_length`
 
+Вычисляет длину byte или текстовой string, на которую указывает `value`, и сохраняет ее в `len.`. Если iterator `value` не указывает на текстовую string или string byte, поведение не определено, поэтому проверка осуществляется с помощью \ref cbor_value_get_type, с помощью `cbor_value_is_text_string` или \ref. Рекомендуется cbor_value_is_byte_string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1143,21 +1225,24 @@ document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
 CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value , size_t * length )
 ```
 
-Вычисляет длину byte или текстовой string, на которую указывает `value`, и сохраняет ее в `len.`. Если iterator `value` не указывает на текстовую string или string byte, поведение не определено, поэтому проверка осуществляется с помощью \ref cbor_value_get_type, с помощью `cbor_value_is_text_string` или \ref. Рекомендуется cbor_value_is_byte_string.
-
-Эта function отличается от cbor_value_get_string_length() тем, что она вычисляет длину даже для string, отправленных частями. По этой причине эта function не может выполняться за постоянное время (она будет выполняться за время O(n) в зависимости от количества фрагментов). Он использует постоянную memory (O(1)).
-
 **Нативный результат:** `CborError`.
-
-Примечание. На платформах с bit 32 эта function вернет состояние ошибки \ref CborErrorDataTooLarge, если stream указывает длину, которая слишком велика для размещения в bit 32.
-
-са: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
 
 **Форма вызова [`cbor_value_calculate_string_length`](../document.lm2#L15889):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function отличается от cbor_value_get_string_length() тем, что она вычисляет длину даже для string, отправленных частями. По этой причине эта function не может выполняться за постоянное время (она будет выполняться за время O(n) в зависимости от количества фрагментов). Он использует постоянную memory (O(1)).
+
+Примечание. На платформах с bit 32 эта function вернет состояние ошибки \ref CborErrorDataTooLarge, если stream указывает длину, которая слишком велика для размещения в bit 32.
+
+са: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
+
+</details>
 
 **Реализация C:** [cborparser.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-954)
 
@@ -1301,6 +1386,8 @@ document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer inp
 <a id="method-capi_2c632f573490ee80"></a>
 ## `cbor_value_enter_container`
 
+Создает iterator CborValue, указывающий на первый элемент контейнера, представленный `it`, и сохраняет его в `recursed.`. object контейнера `it` необходимо сохранить и снова передать в cbor_value_leave_container(), чтобы продолжить обход этого контейнера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1314,19 +1401,22 @@ document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer inp
 CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue * recursed )
 ```
 
-Создает iterator CborValue, указывающий на первый элемент контейнера, представленный `it`, и сохраняет его в `recursed.`. object контейнера `it` необходимо сохранить и снова передать в cbor_value_leave_container(), чтобы продолжить обход этого контейнера.
-
-iterator `it` CborValue должен указывать на контейнер.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
 
 **Форма вызова [`cbor_value_enter_container`](../document.lm2#L15727):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+iterator `it` CborValue должен указывать на контейнер.
+
+са: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
+
+</details>
 
 **Реализация C:** [cborparser.c:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-569)
 
@@ -1556,6 +1646,8 @@ document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
 <a id="method-capi_05129816d65d6dbc"></a>
 ## `cbor_value_get_half_float_as_float`
 
+Извлекает значение CBOR с плавающей запятой половинной точности (bit 16), на которое указывает значение \a, преобразует его в float и сохраняет в `result.`. Если iterator `value` не указывает на значение с плавающей запятой половинной точности, поведение не определено, поэтому проверка с помощью \ref Рекомендуется cbor_value_get_type или `cbor_value_is_half_float`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1569,17 +1661,20 @@ document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
 CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value , float * result )
 ```
 
-Извлекает значение CBOR с плавающей запятой половинной точности (bit 16), на которое указывает значение \a, преобразует его в float и сохраняет в `result.`. Если iterator `value` не указывает на значение с плавающей запятой половинной точности, поведение не определено, поэтому проверка с помощью \ref Рекомендуется cbor_value_get_type или `cbor_value_is_half_float`.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
 
 **Форма вызова [`cbor_value_get_half_float_as_float`](../document.lm2#L15777):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
+
+</details>
 
 **Реализация C:** [cborparser_float.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser_float.c&lang=ru#line-40)
 
@@ -1653,6 +1748,8 @@ document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
 <a id="method-capi_0a8987391e21c175"></a>
 ## `cbor_value_get_int64_checked`
 
+Извлекает integer значение CBOR, на которое указывает `value`, и сохраняет его в \a result. Если iterator `value` не указывает на integer значение, поведение не определено, поэтому рекомендуется проверить с помощью `cbor_value_get_type` или cbor_value_is_integer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1666,19 +1763,22 @@ document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
 CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int64_t * result )
 ```
 
-Извлекает integer значение CBOR, на которое указывает `value`, и сохраняет его в \a result. Если iterator `value` не указывает на integer значение, поведение не определено, поэтому рекомендуется проверить с помощью `cbor_value_get_type` или cbor_value_is_integer.
-
-В отличие от `cbor_value_get_int64`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае используйте либо cbor_value_get_uint64() (если число положительное), либо cbor_value_get_raw_integer().
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
 
 **Форма вызова [`cbor_value_get_int64_checked`](../document.lm2#L15819):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В отличие от `cbor_value_get_int64`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае используйте либо cbor_value_get_uint64() (если число положительное), либо cbor_value_get_raw_integer().
+
+са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
+
+</details>
 
 **Реализация C:** [cborparser.c:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-803)
 
@@ -1689,6 +1789,8 @@ document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
 
 <a id="method-capi_15184935148ab459"></a>
 ## `cbor_value_get_int_checked`
+
+Извлекает integer значение CBOR, на которое указывает `value`, и сохраняет его в \a result. Если iterator `value` не указывает на integer значение, поведение не определено, поэтому рекомендуется проверить с помощью `cbor_value_get_type` или cbor_value_is_integer.
 
 ### Аргументы
 
@@ -1703,20 +1805,23 @@ document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
 CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * result )
 ```
 
-Извлекает integer значение CBOR, на которое указывает `value`, и сохраняет его в \a result. Если iterator `value` не указывает на integer значение, поведение не определено, поэтому рекомендуется проверить с помощью `cbor_value_get_type` или cbor_value_is_integer.
-
-В отличие от `cbor_value_get_int`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае для получения значения используйте одну из других integer function.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
-cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
 
 **Форма вызова [`cbor_value_get_int_checked`](../document.lm2#L15798):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В отличие от `cbor_value_get_int`(), эта function проверяет, помещается ли сохраненное integer в `result` без потери данных. Если число находится за пределами допустимого диапазона для datatype, эта function возвращает исправимую ошибку CborErrorDataTooLarge. В этом случае для получения значения используйте одну из других integer function.
+
+са: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
+cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
+
+</details>
 
 **Реализация C:** [cborparser.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-843)
 
@@ -2038,6 +2143,8 @@ document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
 <a id="method-capi_8f3aa4c4a6a23c81"></a>
 ## `cbor_value_is_array`
 
+Карты и array
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2049,8 +2156,6 @@ document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
 ```c
 CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
 ```
-
-Карты и array
 
 **Нативный результат:** `bool`.
 
@@ -2070,6 +2175,8 @@ document\binary\tinycbor\cbor_value_is_array(input_value)
 <a id="method-capi_2ac31514c16c4bb6"></a>
 ## `cbor_value_is_boolean`
 
+логические значения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2081,8 +2188,6 @@ document\binary\tinycbor\cbor_value_is_array(input_value)
 ```c
 CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
 ```
-
-логические значения
 
 **Нативный результат:** `bool`.
 
@@ -2102,6 +2207,8 @@ document\binary\tinycbor\cbor_value_is_boolean(input_value)
 <a id="method-capi_a67b2cea9c83f642"></a>
 ## `cbor_value_is_byte_string`
 
+Струны
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2113,8 +2220,6 @@ document\binary\tinycbor\cbor_value_is_boolean(input_value)
 ```c
 CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
 ```
-
-Струны
 
 **Нативный результат:** `bool`.
 
@@ -2224,6 +2329,8 @@ document\binary\tinycbor\cbor_value_is_float(input_value)
 <a id="method-capi_0f41aa2e09f7fe52"></a>
 ## `cbor_value_is_half_float`
 
+floating point
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2235,8 +2342,6 @@ document\binary\tinycbor\cbor_value_is_float(input_value)
 ```c
 CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
 ```
-
-floating point
 
 **Нативный результат:** `bool`.
 
@@ -2256,6 +2361,8 @@ document\binary\tinycbor\cbor_value_is_half_float(input_value)
 <a id="method-capi_774c9801f967b7b7"></a>
 ## `cbor_value_is_integer`
 
+integer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2267,8 +2374,6 @@ document\binary\tinycbor\cbor_value_is_half_float(input_value)
 ```c
 CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
 ```
-
-integer
 
 **Нативный результат:** `bool`.
 
@@ -2378,6 +2483,8 @@ document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
 <a id="method-capi_af63011461e99dd4"></a>
 ## `cbor_value_is_null`
 
+Нулевой и неопределенный type
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2389,8 +2496,6 @@ document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
 ```c
 CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
 ```
-
-Нулевой и неопределенный type
 
 **Нативный результат:** `bool`.
 
@@ -2410,6 +2515,8 @@ document\binary\tinycbor\cbor_value_is_null(input_value)
 <a id="method-capi_ebcbf7e0173784de"></a>
 ## `cbor_value_is_simple_type`
 
+Простые type
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2421,8 +2528,6 @@ document\binary\tinycbor\cbor_value_is_null(input_value)
 ```c
 CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
 ```
-
-Простые type
 
 **Нативный результат:** `bool`.
 
@@ -2442,6 +2547,8 @@ document\binary\tinycbor\cbor_value_is_simple_type(input_value)
 <a id="method-capi_71b4abcc695ccfdd"></a>
 ## `cbor_value_is_tag`
 
+Теги
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2453,8 +2560,6 @@ document\binary\tinycbor\cbor_value_is_simple_type(input_value)
 ```c
 CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
 ```
-
-Теги
 
 **Нативный результат:** `bool`.
 
@@ -2594,6 +2699,8 @@ document\binary\tinycbor\cbor_value_is_valid(input_value)
 <a id="method-capi_76f4677539275bad"></a>
 ## `cbor_value_leave_container`
 
+Обновляет `it`, чтобы он указывал на следующий элемент после контейнера. Рекурсивный object \a должен указывать на элемент, полученный либо путем перемещения последнего элемента контейнера (через cbor_value_advance(), cbor_value_advance_fixed(), a, вложенный cbor_value_leave_container(), либо pointer \c next из cbor_value_copy_string() или cbor_value_dup_string()).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2607,19 +2714,22 @@ document\binary\tinycbor\cbor_value_is_valid(input_value)
 CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue * recursed )
 ```
 
-Обновляет `it`, чтобы он указывал на следующий элемент после контейнера. Рекурсивный object \a должен указывать на элемент, полученный либо путем перемещения последнего элемента контейнера (через cbor_value_advance(), cbor_value_advance_fixed(), a, вложенный cbor_value_leave_container(), либо pointer \c next из cbor_value_copy_string() или cbor_value_dup_string()).
-
-parameter `it` и `recursed` должны быть точно такими же, как переданные в cbor_value_enter_container().
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_enter_container(), cbor_value_at_end()
 
 **Форма вызова [`cbor_value_leave_container`](../document.lm2#L15570):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+parameter `it` и `recursed` должны быть точно такими же, как переданные в cbor_value_enter_container().
+
+са: cbor_value_enter_container(), cbor_value_at_end()
+
+</details>
 
 **Реализация C:** [cborparser.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-618)
 
@@ -2630,6 +2740,8 @@ document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
 
 <a id="method-capi_1d91494299aeb24a"></a>
 ## `cbor_value_map_find_value`
+
+Пытается найти значение в карте `map`, соответствующее записи текстовой string `string.`. Если iterator `value` не указывает на карту CBOR, поведение не определено, поэтому рекомендуется выполнить проверку с помощью `cbor_value_get_type` или \ref cbor_value_is_map.
 
 ### Аргументы
 
@@ -2645,21 +2757,24 @@ document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
 CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const char * string , CborValue * element )
 ```
 
-Пытается найти значение в карте `map`, соответствующее записи текстовой string `string.`. Если iterator `value` не указывает на карту CBOR, поведение не определено, поэтому рекомендуется выполнить проверку с помощью `cbor_value_get_type` или \ref cbor_value_is_map.
-
-Если элемент найден, он сохраняется в `element.`. Если элемент, соответствующий ключу, не найден, `element` будет содержать элемент type \ref CborInvalidType. Сопоставление выполняется с помощью cbor_value_text_string_equals(), поэтому string с тегами также будут совпадать.
-
-Эта function имеет временную сложность O(n), где n — количество элементов на карте, которые необходимо найти. Кроме того, эта function требует O(n) memory в зависимости от количества вложенных контейнеров (карт или array), найденных в качестве элементов этой карты.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
 
 **Форма вызова [`cbor_value_map_find_value`](../document.lm2#L15656):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если элемент найден, он сохраняется в `element.`. Если элемент, соответствующий ключу, не найден, `element` будет содержать элемент type \ref CborInvalidType. Сопоставление выполняется с помощью cbor_value_text_string_equals(), поэтому string с тегами также будут совпадать.
+
+Эта function имеет временную сложность O(n), где n — количество элементов на карте, которые необходимо найти. Кроме того, эта function требует O(n) memory в зависимости от количества вложенных контейнеров (карт или array), найденных в качестве элементов этой карты.
+
+са: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
+
+</details>
 
 **Реализация C:** [cborparser.c:1402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-1402)
 
@@ -2670,6 +2785,8 @@ document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_
 
 <a id="method-capi_fe7dea9d4c6a1870"></a>
 ## `cbor_value_reparse`
+
+const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
 ### Аргументы
 
@@ -2683,7 +2800,16 @@ document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_
 CBOR_API CborError cbor_value_reparse ( CborValue * it )
 ```
 
-const uint8_t *cbor_value_get_next_byte(const CborValue *it)
+**Нативный результат:** `CborError`.
+
+**Форма вызова [`cbor_value_reparse`](../document.lm2#L16026):**
+
+```lm2
+document\binary\tinycbor\cbor_value_reparse(input_it)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Возвращает pointer на следующий byte, который был бы декодирован, если бы этот object CborValue был расширен.
 
@@ -2694,15 +2820,9 @@ const uint8_t *cbor_value_get_next_byte(const CborValue *it)
 
 Эта function имеет смысл только при использовании линейного buffer (то есть, когда parser инициализируется с помощью cbor_parser_init()). При использовании внешнего источника эта function может возвращать мусор; вместо этого обратитесь к самому внешнему источнику, чтобы узнать более подробную информацию о наличии дополнительных данных.
 
-**Нативный результат:** `CborError`.
-
 са: cbor_value_at_end()
 
-**Форма вызова [`cbor_value_reparse`](../document.lm2#L16026):**
-
-```lm2
-document\binary\tinycbor\cbor_value_reparse(input_it)
-```
+</details>
 
 **Реализация C:** [cborparser.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-397)
 
@@ -2713,6 +2833,8 @@ document\binary\tinycbor\cbor_value_reparse(input_it)
 
 <a id="method-capi_87b6c7149ae690cc"></a>
 ## `cbor_value_skip_tag`
+
+Перемещает значение CBOR `it` до тех пор, пока оно не перестанет указывать на тег. Если `it` уже не указывает на тег, то эта function возвращает его без изменений.
 
 ### Аргументы
 
@@ -2726,19 +2848,22 @@ document\binary\tinycbor\cbor_value_reparse(input_it)
 CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
 ```
 
-Перемещает значение CBOR `it` до тех пор, пока оно не перестанет указывать на тег. Если `it` уже не указывает на тег, то эта function возвращает его без изменений.
-
-Эта function не работает за постоянное время: она будет работать за O(n), где n — количество тегов. Он использует постоянную memory (требования к memory O(1)).
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_advance_fixed(), cbor_value_advance()
 
 **Форма вызова [`cbor_value_skip_tag`](../document.lm2#L16033):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_skip_tag(input_it)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function не работает за постоянное время: она будет работать за O(n), где n — количество тегов. Он использует постоянную memory (требования к memory O(1)).
+
+са: cbor_value_advance_fixed(), cbor_value_advance()
+
+</details>
 
 **Реализация C:** [cborparser.c:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-542)
 
@@ -2780,6 +2905,8 @@ document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
 <a id="method-capi_71903a288229a3c0"></a>
 ## `cbor_value_text_string_equals`
 
+Сравнивает запись `value` со string `string` и сохраняет результат в `result.`. Если значение отличается от `string` `result` , будет содержать `false.`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2794,7 +2921,16 @@ document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
 CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , const char * string , bool * result )
 ```
 
-Сравнивает запись `value` со string `string` и сохраняет результат в `result.`. Если значение отличается от `string` `result` , будет содержать `false.`.
+**Нативный результат:** `CborError`.
+
+**Форма вызова [`cbor_value_text_string_equals`](../document.lm2#L15672):**
+
+```lm2
+document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Запись по адресу `value` может быть string с тегами. Если `value` не является string или string с тегами, результат сравнения будет ложным.
 
@@ -2802,15 +2938,9 @@ CBOR требует, чтобы текстовые string были закоди�
 
 Эта function не может выполняться за постоянное время (она будет выполняться за время O(n) в зависимости от количества фрагментов). Для этого требуется постоянная memory (O(1)).
 
-**Нативный результат:** `CborError`.
-
 са: cbor_value_skip_tag(), cbor_value_copy_text_string()
 
-**Форма вызова [`cbor_value_text_string_equals`](../document.lm2#L15672):**
-
-```lm2
-document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
-```
+</details>
 
 **Реализация C:** [cborparser.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-1314)
 
@@ -2853,6 +2983,8 @@ document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
 <a id="method-capi_e28bd8f6a1c33db7"></a>
 ## `cbor_value_to_pretty_advance`
 
+Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream `out`. Если возникает ошибка, эта function возвращает error code, аналогичный CborParsing.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2866,20 +2998,23 @@ document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
 CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value )
 ```
 
-Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream `out`. Если возникает ошибка, эта function возвращает error code, аналогичный CborParsing.
-
-Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
-Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
-
 **Нативный результат:** `CborError`.
-
-са: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
 
 **Форма вызова [`cbor_value_to_pretty_advance`](../document.lm2#L15584):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
+Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
+
+са: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
+
+</details>
 
 **Реализация C:** [cborpretty_stdio.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=ru#line-63)
 
@@ -2890,6 +3025,8 @@ document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 
 <a id="method-capi_4a8e7fb84e3628b4"></a>
 ## `cbor_value_to_pretty_advance_flags`
+
+Для следующего API требуется размещенная реализация C (используется FILE*).
 
 ### Аргументы
 
@@ -2905,7 +3042,16 @@ document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue * value , int flags )
 ```
 
-Для следующего API требуется размещенная реализация C (используется FILE*).
+**Нативный результат:** `CborError`.
+
+**Форма вызова [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15599):**
+
+```lm2
+document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream `out`. Если возникает ошибка, эта function возвращает error code, аналогичный CborParsing.
 
@@ -2914,15 +3060,9 @@ CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue *
 Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
 Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
 
-**Нативный результат:** `CborError`.
-
 са: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Форма вызова [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15599):**
-
-```lm2
-document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
-```
+</details>
 
 **Реализация C:** [cborpretty_stdio.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=ru#line-83)
 
@@ -2933,6 +3073,8 @@ document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_valu
 
 <a id="method-capi_2074081b3bf81f81"></a>
 ## `cbor_value_to_pretty_stream`
+
+Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream, вызывая `streamFunction.`. В случае возникновения ошибки эта function возвращает error code, аналогичный CborParsing.
 
 ### Аргументы
 
@@ -2949,7 +3091,16 @@ document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_valu
 CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFunction , void * token , CborValue * value , int flags )
 ```
 
-Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream, вызывая `streamFunction.`. В случае возникновения ошибки эта function возвращает error code, аналогичный CborParsing.
+**Нативный результат:** `CborError`.
+
+**Форма вызова [`cbor_value_to_pretty_stream`](../document.lm2#L15251):**
+
+```lm2
+document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Текстовым представлением можно управлять с помощью parameter `flags` (дополнительную информацию см. в разделе CborPrettyFlags).
 
@@ -2958,15 +3109,9 @@ CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFuncti
 
 function `streamFunction` будет вызываться со значением `token` в качестве первого parameter и string format в стиле printf в качестве второго, с переменным количеством дополнительных parameter.
 
-**Нативный результат:** `CborError`.
-
 са: cbor_value_to_pretty(), cbor_value_to_json_advance()
 
-**Форма вызова [`cbor_value_to_pretty_stream`](../document.lm2#L15251):**
-
-```lm2
-document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
-```
+</details>
 
 **Реализация C:** [cborpretty.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty.c&lang=ru#line-578)
 
@@ -2977,6 +3122,8 @@ document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_
 
 <a id="method-capi_d1d1b3736292a29c"></a>
 ## `cbor_value_validate`
+
+Выполняет полную проверку, управляемую параметрами `flags`, stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких ошибок.
 
 ### Аргументы
 
@@ -2991,21 +3138,24 @@ document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_
 CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
 ```
 
-Выполняет полную проверку, управляемую параметрами `flags`, stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких ошибок.
-
-Если `flags` — CborValidateBasic, результат должен быть таким же, как cbor_value_validate_basic().
-
-Эта function имеет те же требования к времени и memory, что и cbor_value_advance() и cbor_value_validate_basic().
-
 **Нативный результат:** `CborError`.
-
-sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
 
 **Форма вызова [`cbor_value_validate`](../document.lm2#L15968):**
 
 ```lm2
 document\binary\tinycbor\cbor_value_validate(input_it input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если `flags` — CborValidateBasic, результат должен быть таким же, как cbor_value_validate_basic().
+
+Эта function имеет те же требования к времени и memory, что и cbor_value_advance() и cbor_value_validate_basic().
+
+sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
+
+</details>
 
 **Реализация C:** [cborvalidation.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborvalidation.c&lang=ru#line-640)
 
@@ -3016,6 +3166,8 @@ document\binary\tinycbor\cbor_value_validate(input_it input_flags)
 
 <a id="method-capi_f6842a0b06e031f2"></a>
 ## `cbor_value_validate_basic`
+
+Выполняет базовую проверку stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких других ошибок.
 
 ### Аргументы
 
@@ -3029,7 +3181,16 @@ document\binary\tinycbor\cbor_value_validate(input_it input_flags)
 CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
 ```
 
-Выполняет базовую проверку stream CBOR, на который указывает `it`, и возвращает найденную ошибку. Если ошибка не обнаружена, возвращается CborNoError, и приложение может перебирать элементы с уверенностью, что во время анализа не возникнет никаких других ошибок.
+**Нативный результат:** `CborError`.
+
+**Форма вызова [`cbor_value_validate_basic`](../document.lm2#L16070):**
+
+```lm2
+document\binary\tinycbor\cbor_value_validate_basic(input_it)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Базовая проверка проверяет:
 - отсутствие неопределенных byte дополнительной информации;
@@ -3041,15 +3202,9 @@ CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
 
 Эта function имеет те же требования к времени и memory, что и cbor_value_advance().
 
-**Нативный результат:** `CborError`.
-
 са: cbor_value_validate(), cbor_value_advance()
 
-**Форма вызова [`cbor_value_validate_basic`](../document.lm2#L16070):**
-
-```lm2
-document\binary\tinycbor\cbor_value_validate_basic(input_it)
-```
+</details>
 
 **Реализация C:** [cborparser.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-433)
 

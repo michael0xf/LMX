@@ -59,6 +59,8 @@ Source: [gifdec.h:50](https://github.com/lecram/gifdec/blob/1dcbae19363597314f66
 <a id="method-capi_d4936fc32c91ea9e"></a>
 ## `gd_get_frame`
 
+Return 1 if got a frame; 0 if got GIF trailer; -1 if error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -70,8 +72,6 @@ Source: [gifdec.h:50](https://github.com/lecram/gifdec/blob/1dcbae19363597314f66
 ```c
 int gd_get_frame ( gd_GIF * gif )
 ```
-
-Return 1 if got a frame; 0 if got GIF trailer; -1 if error.
 
 **Native result:** `int`.
 

@@ -54,6 +54,32 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ts_distance(P[index], value, 1) <= fabs(epsilon)
+
+  This function is using the bisection method to determine P. Accordingly, it
+  is expected that the control points of `spline` are sorted at component
+  index either in ascending order (if `ascending` != 0) or in descending
+  order (if `ascending` == 0). If the control points of `spline` are not
+  sorted at component `index`, the behaviour of this function is undefined.
+  For the sake of fail-safeness, the distance of P[index] and `value` is
+  compared with the absolute value of `epsilon` (using fabs).
+
+  The bisection method is an iterative approach which minimizes the error
+  (`epsilon`) with each iteration step until an "optimum" was found. However,
+  there may be no point P satisfying the distance condition. Thus, the number
+  of iterations must be limited (`max_iter`). Depending on the domain of the
+  control points of `spline` at component `index` and `epsilon`,
+  max_iter ranges from 7 to 50. In most cases `max_iter` == 30 should be
+  fine though. The parameter `persnickety` allows to define the behaviour of
+  this function is case no point was found after `max_iter` iterations. If
+  enabled (!= 0), TS_NO_RESULT is returned. If disabled (== 0), the best
+  fitting point is returned.
+
+  </details>
+
   **C implementation:** [tinyspline.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1419)
 
   Source: [tinyspline.h:1817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1817) · [tinyspline.h:1873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1873)
@@ -122,6 +148,16 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is in particular useful in cases where a multitude of knots
+  need to be evaluated, because only a single instance of ::tsDeBoorNet is
+  created and reused for all evaluation tasks (therefore the memory footprint
+  is reduced to a minimum).
+
+  </details>
+
   **C implementation:** [tinyspline.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1356)
 
   Source: [tinyspline.h:1746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1746) · [tinyspline.h:1777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1777)
@@ -167,6 +203,18 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
   ```lm2
   math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For the sake of stability regarding future changes, the actual number of
+  generated knots (which only differs from `num` if `num` is 0) is stored in
+  actual_num. If `num` is 1, the point located at the minimum of the
+  domain of `spline` is evaluated.
+
+  num is 0. Must not be NULL.
+
+  </details>
 
   **C implementation:** [tinyspline.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1393)
 
@@ -222,6 +270,37 @@ Evaluation uses a parameter within the spline's domain. A single point, a parame
 
   Calling `run` yields a `tsError` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  {eqnarray*}{
+  s'(u) &=& \sum_{i=0}^{n-1} N_{i+1,p-1}(u)    *
+  (P_{i+1} - P_{i}) *
+  p / (u_{i+p+1}-u_{i+1}) \\
+  &=& \sum_{i=1}^{n} N_{i,p-1}(u)      *
+  (P_{i} - P_{i-1}) *
+  p / (u_{i+p}-u_{i})
+  }
+
+  If `s` has a clamped knot vector, it can be shown that:
+
+  {eqnarray*}{
+  s'(u) &=& \sum_{i=0}^{n-1} N_{i,p-1}(u)      *
+  (P_{i+1} - P_{i}) *
+  p / (u_{i+p+1}-u_{i+1})
+  }
+
+  where the multiplicity of the first and the last knot value `u` is `p`
+  rather than `p`+1. The derivative of a point (degree 0) is another point
+  with coordinate 0. For more details, see:
+
+  http://www.cs.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/B-spline/bspline-derv.html
+
+  If `spline` != `deriv`, the internal state of `spline` is not modified,
+  that is, `deriv` is a new, independent ::tsBSpline instance.
+
+  </details>
+
   **C implementation:** [tinyspline.c:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1988)
 
   Source: [tinyspline.h:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2175) · [tinyspline.h:2228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2228)
@@ -266,6 +345,13 @@ Knots divide the parameter domain into spans, while control points determine the
   math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  knot with multiplicity greater than the order of `spline.`
+
+  </details>
+
   **C implementation:** [tinyspline.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-368)
 
   Source: [tinyspline.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1039) · [tinyspline.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1061)
@@ -288,6 +374,15 @@ Knots divide the parameter domain into spans, while control points determine the
   ```lm2
   math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ctrlp has length ::ts_bspline_dimension.
+
+  pre:
+
+  </details>
 
   **C implementation:** [tinyspline.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-247)
 
@@ -377,6 +472,15 @@ Knots divide the parameter domain into spans, while control points determine the
   ```lm2
   math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  200 yields a quite precise mapping (subpixel accuracy). For very,
+  very high precision requirements, `500` should be sufficient. If `0`,
+  the default value `200` is used as fallback.
+
+  </details>
 
   **C implementation:** [tinyspline.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1896)
 
@@ -495,6 +599,14 @@ Knots divide the parameter domain into spans, while control points determine the
 
   **Call form `ts_bspline_new_with_control_points`:** variadic arguments require a finite typed specialization
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  [in] ...
+  The remaining components (control points).
+
+  </details>
+
   **C implementation:** [tinyspline.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-511)
 
   Source: [tinyspline.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1133) · [tinyspline.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1170)
@@ -568,6 +680,15 @@ Knots divide the parameter domain into spans, while control points determine the
   math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ctrlp has length ::ts_bspline_len_control_points.
+
+  pre:
+
+  </details>
+
   **C implementation:** [tinyspline.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-237)
 
   Source: [tinyspline.h:855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L855) · [tinyspline.h:870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L870)
@@ -593,6 +714,15 @@ Knots divide the parameter domain into spans, while control points determine the
   math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  knots has length ::ts_bspline_num_knots.
+
+  pre:
+
+  </details>
+
   **C implementation:** [tinyspline.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-303)
 
   Source: [tinyspline.h:982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L982) · [tinyspline.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1001)
@@ -615,6 +745,17 @@ Knots divide the parameter domain into spans, while control points determine the
   If there is a knot with multiplicity > order
 
   **Call form `ts_bspline_set_knots_varargs`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  [in] ...
+  The remaining knots.
+
+  pre:
+  ::ts_bspline_num_knots knots are supplied as varargs.
+
+  </details>
 
   **C implementation:** [tinyspline.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-338)
 
@@ -755,6 +896,16 @@ Knots divide the parameter domain into spans, while control points determine the
   math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  lengths is monotonically increasing and contains only non-negative
+  values (distances cannot be negative).
+
+  pre:
+
+  </details>
+
   **C implementation:** [tinyspline.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3418)
 
   Source: [tinyspline.h:3016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L3016) · [tinyspline.h:3043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L3043)
@@ -780,6 +931,22 @@ Knots divide the parameter domain into spans, while control points determine the
   math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The precision of the mapping depends on the resolution of `knots` and \p
+  lengths. That is, the more chord lengths were computed, the more precise the
+  length-to-knot-mapping becomes. Generally, `200` chord lengths yields a
+  quite precise mapping (subpixel accuracy). For very, very high precision
+  requirements, `500` chord lengths should be sufficient.
+
+  lengths is monotonically increasing and contains only non-negative
+  values (distances cannot be negative).
+
+  pre:
+
+  </details>
+
   **C implementation:** [tinyspline.c:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3336)
 
   Source: [tinyspline.h:2935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2935) · [tinyspline.h:2972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2972)
@@ -802,6 +969,16 @@ Knots divide the parameter domain into spans, while control points determine the
   ```lm2
   math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  lengths is monotonically increasing and contains only non-negative
+  values (distances cannot be negative).
+
+  pre:
+
+  </details>
 
   **C implementation:** [tinyspline.c:3399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3399)
 
@@ -1046,6 +1223,27 @@ Knots divide the parameter domain into spans, while control points determine the
   math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  https://en.wikipedia.org/wiki/Tridiagonal_matrix_algorithm
+  http://www.math.ucla.edu/~baker/149.1.02w/handouts/dd_splines.pdf
+  http://www.bakoma-tex.com/doc/generic/pst-bspline/pst-bspline-doc.pdf
+
+  The interpolated spline is a sequence of bezier curves connecting each point
+  in `points.` Each bezier curve is of degree `3` with dimensionality \p
+  dimension. The total number of control points is:
+
+  min(1, `num_points` - 1) * 4
+
+  Note: `num_points` is the number of points in `points` and not the length
+  of `points.` For instance, the following point vector has
+  num_points = 4 and `dimension` = 2:
+
+  [x0, y0, x1, y1, x2, y2, x3, y3]
+
+  </details>
+
   **C implementation:** [tinyspline.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-946)
 
   Source: [tinyspline.h:1604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1604) · [tinyspline.h:1645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1645)
@@ -1072,6 +1270,21 @@ Knots divide the parameter domain into spans, while control points determine the
   ```lm2
   math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  points. If the distance between `first` and the first control point
+  in `points` is less than or equals to `epsilon`, `first` is treated
+  as NULL. This is necessary to avoid division by zero.
+  points. If the distance between `last` and the last control point
+  in `points` is less than or equals to `epsilon`, `last` is treated
+  as NULL. This is necessary to avoid division by zero.
+  epsilon, they are considered equal. For the sake of fail-safeness,
+  the sign is removed with fabs. It is advisable to pass a value greater
+  than zero, however, it is not necessary.
+
+  </details>
 
   **C implementation:** [tinyspline.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1036)
 
@@ -1146,6 +1359,13 @@ Knots divide the parameter domain into spans, while control points determine the
   math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre: `knots` and `lengths` have length `num.`
+
+  </details>
+
   **C implementation:** [tinyspline.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1691)
 
   Source: [tinyspline.h:2005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2005) · [tinyspline.h:2037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2037)
@@ -1169,6 +1389,66 @@ Knots divide the parameter domain into spans, while control points determine the
   math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  {10.1145/1330511.1330513,
+  author =       {Wang, Wenping and J\"{u}ttler, Bert and Zheng, Dayue
+  and Liu, Yang},
+  title =        {Computation of Rotation Minimizing Frames},
+  year =         {2008},
+  issue_date =   {March 2008},
+  publisher =    {Association for Computing Machinery},
+  address =      {New York, NY, USA},
+  volume =       {27},
+  number =       {1},
+  issn =         {0730-0301},
+  url =          {https://doi.org/10.1145/1330511.1330513},
+  doi =          {10.1145/1330511.1330513},
+  abstract =     {Due to its minimal twist, the rotation minimizing
+  frame (RMF) is widely used in computer graphics,
+  including sweep or blending surface modeling, motion
+  design and control in computer animation and
+  robotics, streamline visualization, and tool path
+  planning in CAD/CAM.
+
+  We present a novel simple and
+  efficient method for accurate and stable computation
+  of RMF of a curve in 3D. This method, called the
+  double reflection method, uses two reflections to
+  compute each frame from its preceding one to yield a
+  sequence of frames to approximate an exact RMF.
+
+  The
+  double reflection method has the fourth order global
+  approximation error, thus it is much more accurate
+  than the two currently prevailing methods with the
+  second order approximation error—the projection
+  method by Klok and the rotation method by
+  Bloomenthal, while all these methods have nearly the
+  same per-frame computational cost. Furthermore, the
+  double reflection method is much simpler and faster
+  than using the standard fourth order Runge-Kutta
+  method to integrate the defining ODE of the RMF,
+  though they have the same accuracy.
+
+  We also
+  investigate further properties and extensions of the
+  double reflection method, and discuss the
+  variational principles in design moving frames with
+  boundary conditions, based on RMF.},
+  journal =      {ACM Trans. Graph.},
+  month =        mar,
+  articleno =    {2},
+  numpages =     {18},
+  keywords =     {motion design, sweep surface, motion, differential
+  geometry, Curve, rotation minimizing frame}
+  }
+
+  pre: `knots` and `frames` have `num` entries.
+
+  </details>
+
   **C implementation:** [tinyspline.c:1537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-1537)
 
   Source: [tinyspline.h:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1922) · [tinyspline.h:1998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1998)
@@ -1191,6 +1471,14 @@ Knots divide the parameter domain into spans, while control points determine the
   ```lm2
   math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: Unlike `memcpy` and `memmove`, the first parameter is the source
+  and the second parameter is the destination.
+
+  </details>
 
   **C implementation:** [tinyspline.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-544)
 
@@ -1373,6 +1661,25 @@ Knots divide the parameter domain into spans, while control points determine the
   ```lm2
   math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  tsReal t;
+  tsBSpline origin = ...
+  tsBSpline target = ...
+  tsBSpline morph = ts_bspline_init();
+  for (t = (tsReal) 0.0; t <= (tsReal) 1.0; t += (tsReal) 0.001)
+  ts_bspline_morph(&origin, &target, t, ..., &morph, ...);
+  ts_bspline_free(&morph);
+
+  It should be noted that this function, if necessary, aligns `origin` and \p
+  target using ::ts_bspline_align. In order to avoid the overhead of spline
+  alignment, `origin` and `target` should be aligned in advance.
+
+  target. Note that the value passed is clamped to the domain [0, 1].
+
+  </details>
 
   **C implementation:** [tinyspline.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2730)
 
@@ -1567,6 +1874,59 @@ Knots divide the parameter domain into spans, while control points determine the
   math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is based on:
+
+  {10.1109/TVCG.2006.147,
+  author =       {Holten, Danny},
+  journal =      {IEEE Transactions on Visualization and Computer
+  Graphics},
+  title =        {Hierarchical Edge Bundles: Visualization of
+  Adjacency Relations in Hierarchical Data},
+  year =         {2006},
+  volume =       {12},
+  number =       {5},
+  pages =        {741-748},
+  abstract =     {A compound graph is a frequently encountered type of
+  data set. Relations are given between items, and a
+  hierarchy is defined on the items as well. We
+  present a new method for visualizing such compound
+  graphs.
+
+  Our approach is based on visually bundling
+  the adjacency edges, i.e., non-hierarchical edges,
+  together. We realize this as follows. We assume that
+  the hierarchy is shown via a standard tree
+  visualization method.
+
+  Next, we bend each adjacency
+  edge, modeled as a B-spline curve, toward the
+  polyline defined by the path via the inclusion edges
+  from one node to another. This hierarchical bundling
+  reduces visual clutter and also visualizes implicit
+  adjacency edges between parent nodes that are the
+  result of explicit adjacency edges between their
+  respective child nodes. Furthermore, hierarchical
+  edge bundling is a generic method which can be used
+  in conjunction with existing tree visualization
+  techniques.
+
+  We illustrate our technique by providing
+  example visualizations and discuss the results based
+  on an informal evaluation provided by potential
+  users of such visualizations.},
+  keywords =     {},
+  doi =          {10.1109/TVCG.2006.147},
+  ISSN =         {1941-0506},
+  month =        {Sep.},
+  }
+
+  Holten calls it "straightening" (page 744, equation 1).
+
+  </details>
+
   **C implementation:** [tinyspline.c:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-2273)
 
   Source: [tinyspline.h:2300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2300) · [tinyspline.h:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2363)
@@ -1674,6 +2034,15 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  out has dimensionality `2.`
+
+  pre:
+
+  </details>
+
   **C implementation:** [tinyspline.c:3148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3148)
 
   Source: [tinyspline.h:2646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2646) · [tinyspline.h:2659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2659)
@@ -1691,6 +2060,15 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   ```lm2
   math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  out has dimensionality `2.`
+
+  pre:
+
+  </details>
 
   **C implementation:** [tinyspline.c:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3181)
 
@@ -1710,6 +2088,13 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre: `x` and `y` have dimensionality `3.`
+
+  </details>
+
   **C implementation:** [tinyspline.c:3278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3278)
 
   Source: [tinyspline.h:2854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2854) · [tinyspline.h:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2868)
@@ -1727,6 +2112,15 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   ```lm2
   math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  out has dimensionality `3.`
+
+  pre:
+
+  </details>
 
   **C implementation:** [tinyspline.c:3157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3157)
 
@@ -1746,6 +2140,15 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  out has dimensionality `3.`
+
+  pre:
+
+  </details>
+
   **C implementation:** [tinyspline.c:3192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3192)
 
   Source: [tinyspline.h:2726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2726) · [tinyspline.h:2742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2742)
@@ -1764,6 +2167,15 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  out has dimensionality `4.`
+
+  pre:
+
+  </details>
+
   **C implementation:** [tinyspline.c:3168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3168)
 
   Source: [tinyspline.h:2683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2683) · [tinyspline.h:2700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2700)
@@ -1781,6 +2193,15 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   ```lm2
   math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  out has dimensionality `4.`
+
+  pre:
+
+  </details>
 
   **C implementation:** [tinyspline.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3203)
 
@@ -1820,6 +2241,16 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  buf is either `NULL` or has length <tt>2 * dim</tt>.
+  NULL, it is expected that `x` and `y` are already normalized.
+
+  pre:
+
+  </details>
+
   **C implementation:** [tinyspline.c:3253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3253)
 
   Source: [tinyspline.h:2825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2825) · [tinyspline.h:2849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2849)
@@ -1857,6 +2288,15 @@ A cubic spline has degree 3. The order is one greater, giving 4.
 
   Calling `run` yields a `tsReal` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  0 if `dim` is `0.`
+
+  post:
+
+  </details>
+
   **C implementation:** [tinyspline.c:3241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3241)
 
   Source: [tinyspline.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2805) · [tinyspline.h:2821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2821)
@@ -1874,6 +2314,15 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   ```lm2
   math\spline\tinyspline\ts_vec_mag(input_x input_dim)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  0 if `dim` is `0.`
+
+  post:
+
+  </details>
 
   **C implementation:** [tinyspline.c:3307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3307)
 
@@ -1910,6 +2359,16 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   ```lm2
   math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  0 if the length of `x` (see ::ts_vec_mag) is less than
+  ::TS_LENGTH_ZERO.
+
+  post:
+
+  </details>
 
   **C implementation:** [tinyspline.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-3292)
 
@@ -1960,6 +2419,14 @@ A cubic spline has degree 3. The order is one greater, giving 4.
   ```lm2
   math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: Unlike `memcpy` and `memmove`, the first parameter is the source
+  and the second parameter is the destination.
+
+  </details>
 
   **C implementation:** [tinyspline.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=en#line-737)
 

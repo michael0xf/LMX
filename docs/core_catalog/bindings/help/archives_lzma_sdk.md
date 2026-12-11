@@ -187,6 +187,8 @@ Source: [Aes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_2676b74105034e19"></a>
 ## `AesCbc_Init`
 
+ivAes - 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM_IVMRK_WORDS]
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -197,8 +199,6 @@ Source: [Aes.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 void AesCbc_Init ( UInt32 * ivAes , const Byte * iv )
 ```
-
-ivAes - 16-byte aligned pointer to iv+keyMode+roundKeys sequence: UInt32[AES_NUM_IVMRK_WORDS]
 
 **Native result:** `void`.
 
@@ -306,6 +306,8 @@ Source: [Aes.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_fc7b57454c26dcce"></a>
 ## `AesGenTables`
 
+Call AesGenTables one time before other AES functions
+
 ### Arguments
 
 No arguments.
@@ -315,8 +317,6 @@ No arguments.
 ```c
 EXTERN_C_BEGIN void AesGenTables ( void )
 ```
-
-Call AesGenTables one time before other AES functions
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
@@ -564,6 +564,8 @@ Source: [Bcj2.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_3e211903061412d0"></a>
 ## `Bcj2Dec_Init`
 
+Note: Bcj2Dec_Init() sets (CBcj2Dec::ip = 0) if (ip != 0) property is required, the caller must set CBcj2Dec::ip after Bcj2Dec_Init()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -574,10 +576,6 @@ Source: [Bcj2.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 void Bcj2Dec_Init ( CBcj2Dec * p )
 ```
 
-Note: Bcj2Dec_Init() sets (CBcj2Dec::ip = 0) if (ip != 0) property is required, the caller must set CBcj2Dec::ip after Bcj2Dec_Init()
-
-UInt32 bcj2_stats[256 + 2][2];
-
 **Native result:** `void`.
 
 **Call shape [`Bcj2Dec_Init`](../archive.lm2#L6889):**
@@ -585,6 +583,13 @@ UInt32 bcj2_stats[256 + 2][2];
 ```lm2
 archive\lzma_sdk\Bcj2Dec_Init(input_p)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+UInt32 bcj2_stats[256 + 2][2];
+
+</details>
 
 **C implementation:** [Bcj2.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FBcj2.c&lang=en#line-16)
 
@@ -596,6 +601,8 @@ Source: [Bcj2.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_8059e7128a56d11b"></a>
 ## `Bcj2Enc_Encode`
 
+at exit: p->State < BCJ2_NUM_STREAMS : we need more buffer space for output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : we need more data in input src stream (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : after fully encoded stream
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -605,8 +612,6 @@ Source: [Bcj2.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 void Bcj2Enc_Encode ( CBcj2Enc * p )
 ```
-
-at exit: p->State < BCJ2_NUM_STREAMS : we need more buffer space for output stream (bufs[p->State] == lims[p->State]) p->State == BCJ2_ENC_STATE_ORIG : we need more data in input src stream (src == srcLim) p->State == BCJ2_ENC_STATE_FINISHED : after fully encoded stream
 
 **Native result:** `void`.
 
@@ -834,6 +839,8 @@ Source: [7zBuf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_63c5cf29c35b6006"></a>
 ## `Buf_Init`
 
+7zBuf.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -843,8 +850,6 @@ Source: [7zBuf.h:19](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void Buf_Init ( CBuf * p )
 ```
-
-7zBuf.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
 
 **Native result:** `void`.
 
@@ -892,6 +897,8 @@ Source: [CpuArch.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_52cfaa9f009e8a94"></a>
 ## `CPU_IsSupported_AVX`
 
+#define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
+
 ### Arguments
 
 No arguments.
@@ -901,8 +908,6 @@ No arguments.
 ```c
 BoolInt CPU_IsSupported_AVX ( void )
 ```
-
-#define MY_PF_SSSE3_INSTRUCTIONS_AVAILABLE 36 #define MY_PF_SSE4_1_INSTRUCTIONS_AVAILABLE 37 #define MY_PF_SSE4_2_INSTRUCTIONS_AVAILABLE 38 #define MY_PF_AVX_INSTRUCTIONS_AVAILABLE 39 #define MY_PF_AVX2_INSTRUCTIONS_AVAILABLE 40 #define MY_PF_AVX512F_INSTRUCTIONS_AVAILABLE 41
 
 **Native result:** `BoolInt`.
 
@@ -1146,6 +1151,8 @@ Source: [CpuArch.h:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_4a61c69e3932e676"></a>
 ## `CPU_IsSupported_SHA1`
 
+BoolInt CPU_IsSupported_SHA3(void) { return z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
+
 ### Arguments
 
 No arguments.
@@ -1155,8 +1162,6 @@ No arguments.
 ```c
 BoolInt CPU_IsSupported_SHA1 ( void )
 ```
-
-BoolInt CPU_IsSupported_SHA3(void) { return z7_sysctlbyname_Get_BoolInt("hw.optional.armv8_2_sha3"); }
 
 **Native result:** `BoolInt`.
 
@@ -1372,6 +1377,8 @@ Source: [CpuArch.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_bdf8aa0eb25c6746"></a>
 ## `Crc64GenerateTable`
 
+extern UInt64 g_Crc64Table[];
+
 ### Arguments
 
 No arguments.
@@ -1381,8 +1388,6 @@ No arguments.
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL Crc64GenerateTable ( void )
 ```
-
-extern UInt64 g_Crc64Table[];
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
@@ -1400,6 +1405,8 @@ Source: [XzCrc64.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d653177390a6a770"></a>
 ## `Crc64Update`
 
+#define CRC64_UPDATE_BYTE(crc, b) (g_Crc64Table[((crc) ^ (b)) & 0xFF] ^ ((crc) >> 8))
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1413,8 +1420,6 @@ Source: [XzCrc64.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 UInt64 Z7_FASTCALL Crc64Update ( UInt64 crc , const void * data , size_t size )
 ```
-
-#define CRC64_UPDATE_BYTE(crc, b) (g_Crc64Table[((crc) ^ (b)) & 0xFF] ^ ((crc) >> 8))
 
 **Native result:** `UInt64 Z7_FASTCALL`.
 
@@ -1463,6 +1468,8 @@ Source: [7zCrc.h:21](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_191acfa161c0b61d"></a>
 ## `CrcGenerateTable`
 
+Call CrcGenerateTable one time before other CRC functions
+
 ### Arguments
 
 No arguments.
@@ -1472,8 +1479,6 @@ No arguments.
 ```c
 void Z7_FASTCALL CrcGenerateTable ( void )
 ```
-
-Call CrcGenerateTable one time before other CRC functions
 
 **Native result:** `void Z7_FASTCALL`.
 
@@ -1704,6 +1709,8 @@ Source: [Delta.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_a5ff9fe9acfe68f4"></a>
 ## `Delta_Init`
 
+Delta.h -- Delta converter 2023-03-03 : Igor Pavlov : Public domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1716,11 +1723,6 @@ Source: [Delta.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 EXTERN_C_BEGIN void Delta_Init ( Byte * state )
 ```
 
-Delta.h -- Delta converter 2023-03-03 : Igor Pavlov : Public domain
-
-Delta.c -- Delta converter
-2021-02-09 : Igor Pavlov : Public domain
-
 **Native result:** `EXTERN_C_BEGIN void`.
 
 **Call shape [`Delta_Init`](../archive.lm2#L6844):**
@@ -1728,6 +1730,14 @@ Delta.c -- Delta converter
 ```lm2
 archive\lzma_sdk\Delta_Init(input_state)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Delta.c -- Delta converter
+2021-02-09 : Igor Pavlov : Public domain
+
+</details>
 
 **C implementation:** [Delta.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-8)
 
@@ -1739,6 +1749,8 @@ Source: [Delta.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_c48af674e304c716"></a>
 ## `DynBuf_Construct`
 
+7zBuf2.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1748,8 +1760,6 @@ Source: [Delta.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 void DynBuf_Construct ( CDynBuf * p )
 ```
-
-7zBuf2.c -- Byte Buffer 2017-04-03 : Igor Pavlov : Public domain
 
 **Native result:** `void`.
 
@@ -2085,6 +2095,8 @@ Source: [7zFile.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_cef4c69fcb86a3ed"></a>
 ## `File_Construct`
 
+ReadFile and WriteFile functions in Windows have BUG: If you Read or Write 64MB or more (probably min_failure_size = 64MB - 32KB + 1) from/to Network file, it returns ERROR_NO_SYSTEM_RESOURCES (Insufficient system resources exist to complete the requested service). Probably in some version of Windows there are problems with other sizes: for 32 MB (maybe also for 16 MB). And message can be "Network connection was lost"
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2094,8 +2106,6 @@ Source: [7zFile.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 void File_Construct ( CSzFile * p )
 ```
-
-ReadFile and WriteFile functions in Windows have BUG: If you Read or Write 64MB or more (probably min_failure_size = 64MB - 32KB + 1) from/to Network file, it returns ERROR_NO_SYSTEM_RESOURCES (Insufficient system resources exist to complete the requested service). Probably in some version of Windows there are problems with other sizes: for 32 MB (maybe also for 16 MB). And message can be "Network connection was lost"
 
 **Native result:** `void`.
 
@@ -2162,6 +2172,8 @@ Source: [7zFile.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_88b7ec68c55a7bc7"></a>
 ## `File_Read`
 
+reads max(*size, remain file's size) bytes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2175,8 +2187,6 @@ Source: [7zFile.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WRes File_Read ( CSzFile * p , void * data , size_t * size )
 ```
-
-reads max(*size, remain file's size) bytes
 
 **Native result:** `WRes`.
 
@@ -2228,6 +2238,8 @@ Source: [7zFile.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_2ac31661116890ca"></a>
 ## `File_Write`
 
+writes *size bytes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2241,8 +2253,6 @@ Source: [7zFile.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 WRes File_Write ( CSzFile * p , const void * data , size_t * size )
 ```
-
-writes *size bytes
 
 **Native result:** `WRes`.
 
@@ -2299,6 +2309,8 @@ Source: [LzFind.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_231a075e47eb45ea"></a>
 ## `HandlePtr_Close`
 
+#pragma message(" ==== _GNU_SOURCE set") we need _GNU_SOURCE for cpu_set_t, if we compile for MUSL
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2310,8 +2322,6 @@ Source: [LzFind.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes HandlePtr_Close ( HANDLE * h )
 ```
-
-#pragma message(" ==== _GNU_SOURCE set") we need _GNU_SOURCE for cpu_set_t, if we compile for MUSL
 
 **Native result:** `Z7_DIAGNOSTIC_IGNORE_BEGIN_RESERVED_MACRO_IDENTIFIER Z7_DIAGNOSTIC_IGNORE_END_RESERVED_MACRO_IDENTIFIER EXTERN_C_BEGIN WRes`.
 
@@ -2413,6 +2423,8 @@ Source: [LzFind.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c92c38cdfc7401b4"></a>
 ## `HeapSort`
 
+Sort.h -- Sort functions : Igor Pavlov : Public domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2425,8 +2437,6 @@ Source: [LzFind.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 EXTERN_C_BEGIN void Z7_FASTCALL HeapSort ( UInt32 * p , size_t size )
 ```
-
-Sort.h -- Sort functions : Igor Pavlov : Public domain
 
 **Native result:** `EXTERN_C_BEGIN void Z7_FASTCALL`.
 
@@ -2650,6 +2660,8 @@ Source: [7zTypes.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_56f634c61f74c9bb"></a>
 ## `LookInStream_Read2`
 
+reads via ILookInStream::Read
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2664,8 +2676,6 @@ Source: [7zTypes.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 SRes LookInStream_Read2 ( ILookInStreamPtr stream , void * buf , size_t size , SRes errorType )
 ```
-
-reads via ILookInStream::Read
 
 **Native result:** `SRes`.
 
@@ -2769,6 +2779,8 @@ Source: [LzFind.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_2564707aa1fc50d4"></a>
 ## `Lzma2DecMtProps_Init`
 
+init to single-thread mode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2778,8 +2790,6 @@ Source: [LzFind.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 void Lzma2DecMtProps_Init ( CLzma2DecMtProps * p )
 ```
-
-init to single-thread mode
 
 **Native result:** `void`.
 
@@ -2797,6 +2807,8 @@ Source: [Lzma2DecMt.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_74f1966981851baf"></a>
 ## `Lzma2DecMt_Create`
 
+Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2809,8 +2821,6 @@ Source: [Lzma2DecMt.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 CLzma2DecMtHandle Lzma2DecMt_Create ( ISzAllocPtr alloc , ISzAllocPtr allocMid )
 ```
-
-Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
 
 **Native result:** `CLzma2DecMtHandle`.
 
@@ -3055,6 +3065,8 @@ Source: [Lzma2Dec.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_33284b84197f5bcf"></a>
 ## `Lzma2Dec_DecodeToDic`
 
+finishMode: It has meaning only if the decoding reaches output limit (*destLen or dicLimit). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3071,8 +3083,6 @@ Source: [Lzma2Dec.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 SRes Lzma2Dec_DecodeToDic ( CLzma2Dec * p , SizeT dicLimit , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
 ```
-
-finishMode: It has meaning only if the decoding reaches output limit (*destLen or dicLimit). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding
 
 **Result:** SZ_OK
 status:
@@ -3159,6 +3169,8 @@ Source: [Lzma2Dec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_b8abfc8ac2ef4898"></a>
 ## `Lzma2Decode`
 
+finishMode: It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3177,8 +3189,6 @@ Source: [Lzma2Dec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 SRes Lzma2Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , Byte prop , ELzmaFinishMode finishMode , ELzmaStatus * status , ISzAllocPtr alloc )
 ```
-
-finishMode: It has meaning only if the decoding reaches output limit (*destLen). LZMA_FINISH_ANY - use smallest number of input bytes LZMA_FINISH_END - read EndOfStream marker after decoding
 
 **Result:** SZ_OK
 status:
@@ -3257,6 +3267,8 @@ Source: [Lzma2Enc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_756b24afadc650b9"></a>
 ## `Lzma2Enc_Create`
 
+Z7_DECLARE_HANDLE(CLzma2EncHandle)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3269,8 +3281,6 @@ Source: [Lzma2Enc.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CLzma2EncHandle Lzma2Enc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 ```
-
-Z7_DECLARE_HANDLE(CLzma2EncHandle)
 
 **Native result:** `CLzma2EncHandle`.
 
@@ -3433,6 +3443,8 @@ Source: [Lzma2Enc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_b1342c6a681d7eaa"></a>
 ## `Lzma86_Decode`
 
+Lzma86_Decode: In: dest - output data destLen - output data size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size Return code: SZ_OK - OK SZ_ERROR_DATA - Data error SZ_ERROR_MEM - Memory allocation error SZ_ERROR_UNSUPPORTED - unsupported file SZ_ERROR_INPUT_EOF - it needs more bytes in input buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3447,8 +3459,6 @@ Source: [Lzma2Enc.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 SRes Lzma86_Decode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen )
 ```
-
-Lzma86_Decode: In: dest - output data destLen - output data size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size Return code: SZ_OK - OK SZ_ERROR_DATA - Data error SZ_ERROR_MEM - Memory allocation error SZ_ERROR_UNSUPPORTED - unsupported file SZ_ERROR_INPUT_EOF - it needs more bytes in input buffer
 
 **Native result:** `SRes`.
 
@@ -3500,6 +3510,8 @@ Source: [Lzma86.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_41feba63899392cc"></a>
 ## `Lzma86_GetUnpackSize`
 
+Lzma86_GetUnpackSize: In: src - input data srcLen - input data size Out: unpackSize - size of uncompressed stream Return code: SZ_OK - OK SZ_ERROR_INPUT_EOF - Error in headers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3513,8 +3525,6 @@ Source: [Lzma86.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 SRes Lzma86_GetUnpackSize ( const Byte * src , SizeT srcLen , UInt64 * unpackSize )
 ```
-
-Lzma86_GetUnpackSize: In: src - input data srcLen - input data size Out: unpackSize - size of uncompressed stream Return code: SZ_OK - OK SZ_ERROR_INPUT_EOF - Error in headers
 
 **Native result:** `SRes`.
 
@@ -3531,6 +3541,8 @@ Source: [Lzma86.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_dbb5fe3d0f1a2708"></a>
 ## `LzmaCompress`
+
+LzmaCompress ------------
 
 ### Arguments
 
@@ -3556,7 +3568,20 @@ Source: [Lzma86.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 EXTERN_C_BEGIN Z7_STDAPI LzmaCompress ( unsigned char * dest , size_t * destLen , const unsigned char * src , size_t srcLen , unsigned char * outProps , size_t * outPropsSize , int level , unsigned dictSize , int lc , int lp , int pb , int fb , int numThreads )
 ```
 
-LzmaCompress ------------
+**Result:** SZ_OK               - OK
+SZ_ERROR_MEM        - Memory allocation error
+SZ_ERROR_PARAM      - Incorrect paramater
+SZ_ERROR_OUTPUT_EOF - output buffer overflow
+SZ_ERROR_THREAD     - errors in multithreading functions (only for Mt version)
+
+**Call shape [`LzmaCompress`](../archive.lm2#L6637):**
+
+```lm2
+archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 outPropsSize -
 In:  the pointer to the size of outProps buffer; *outPropsSize = LZMA_PROPS_SIZE = 5.
@@ -3622,17 +3647,7 @@ srcLen   - input data size
 Out:
 destLen  - processed output size
 
-**Result:** SZ_OK               - OK
-SZ_ERROR_MEM        - Memory allocation error
-SZ_ERROR_PARAM      - Incorrect paramater
-SZ_ERROR_OUTPUT_EOF - output buffer overflow
-SZ_ERROR_THREAD     - errors in multithreading functions (only for Mt version)
-
-**Call shape [`LzmaCompress`](../archive.lm2#L6637):**
-
-```lm2
-archive\lzma_sdk\LzmaCompress(input_dest input_destLen input_src input_srcLen input_outProps input_outPropsSize input_level input_dictSize input_lc input_lp input_pb input_fb input_numThreads)
-```
+</details>
 
 Source: [LzmaLib.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L28) · [LzmaLib.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L103) · [LzmaLib.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L89) · [LzmaLib.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L90) · [LzmaLib.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L59) · [LzmaLib.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L80) · [LzmaLib.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L66) · [LzmaLib.h:40](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L40) · [LzmaLib.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L70) · [LzmaLib.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L85) · [LzmaLib.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L104) · [LzmaLib.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L76) · [LzmaLib.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L91) · [LzmaLib.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/LzmaLib.h#L92)
 
@@ -3675,6 +3690,8 @@ Source: [LzmaDec.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_bfa5133ef6dbb568"></a>
 ## `LzmaDec_AllocateProbs`
 
+There are two variants to allocate state for Dictionary Interface: 1) LzmaDec_Allocate / LzmaDec_Free 2) LzmaDec_AllocateProbs / LzmaDec_FreeProbs You can use variant 2, if you set dictionary buffer manually. For Buffer Interface you must always use variant 1.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3690,13 +3707,6 @@ Source: [LzmaDec.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 SRes LzmaDec_AllocateProbs ( CLzmaDec * p , const Byte * props , unsigned propsSize , ISzAllocPtr alloc )
 ```
 
-There are two variants to allocate state for Dictionary Interface: 1) LzmaDec_Allocate / LzmaDec_Free 2) LzmaDec_AllocateProbs / LzmaDec_FreeProbs You can use variant 2, if you set dictionary buffer manually. For Buffer Interface you must always use variant 1.
-
-LzmaDec_Allocate* can return:
-SZ_OK
-SZ_ERROR_MEM         - Memory allocation error
-SZ_ERROR_UNSUPPORTED - Unsupported properties
-
 **Native result:** `SRes`.
 
 **Call shape [`LzmaDec_AllocateProbs`](../archive.lm2#L5536):**
@@ -3704,6 +3714,16 @@ SZ_ERROR_UNSUPPORTED - Unsupported properties
 ```lm2
 archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+LzmaDec_Allocate* can return:
+SZ_OK
+SZ_ERROR_MEM         - Memory allocation error
+SZ_ERROR_UNSUPPORTED - Unsupported properties
+
+</details>
 
 **C implementation:** [LzmaDec.c:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1303)
 
@@ -3714,6 +3734,8 @@ Source: [LzmaDec.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_ee6c3eba5faf4fa7"></a>
 ## `LzmaDec_DecodeToBuf`
+
+It's zlib-like interface. See LzmaDec_DecodeToDic description for information about STEPS and return results, but you must use LzmaDec_DecodeToBuf instead of LzmaDec_DecodeToDic and you don't need to work with CLzmaDec variables manually.
 
 ### Arguments
 
@@ -3733,13 +3755,6 @@ Source: [LzmaDec.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 SRes LzmaDec_DecodeToBuf ( CLzmaDec * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
 ```
 
-It's zlib-like interface. See LzmaDec_DecodeToDic description for information about STEPS and return results, but you must use LzmaDec_DecodeToBuf instead of LzmaDec_DecodeToDic and you don't need to work with CLzmaDec variables manually.
-
-finishMode:
-It has meaning only if the decoding reaches output limit (*destLen).
-LZMA_FINISH_ANY - Decode just destLen bytes.
-LZMA_FINISH_END - Stream must be finished after (*destLen).
-
 **Native result:** `SRes`.
 
 **Call shape [`LzmaDec_DecodeToBuf`](../archive.lm2#L5509):**
@@ -3747,6 +3762,16 @@ LZMA_FINISH_END - Stream must be finished after (*destLen).
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+finishMode:
+It has meaning only if the decoding reaches output limit (*destLen).
+LZMA_FINISH_ANY - Decode just destLen bytes.
+LZMA_FINISH_END - Stream must be finished after (*destLen).
+
+</details>
 
 **C implementation:** [LzmaDec.c:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1204)
 
@@ -3757,6 +3782,8 @@ Source: [LzmaDec.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_ab84a067825a1aa5"></a>
 ## `LzmaDec_DecodeToDic`
+
+LzmaDec_DecodeToDic
 
 ### Arguments
 
@@ -3775,16 +3802,6 @@ Source: [LzmaDec.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 SRes LzmaDec_DecodeToDic ( CLzmaDec * p , SizeT dicLimit , const Byte * src , SizeT * srcLen , ELzmaFinishMode finishMode , ELzmaStatus * status )
 ```
 
-LzmaDec_DecodeToDic
-
-The decoding to internal dictionary buffer (CLzmaDec::dic).
-You must manually update CLzmaDec::dicPos, if it reaches CLzmaDec::dicBufSize !!!
-
-finishMode:
-It has meaning only if the decoding reaches output limit (dicLimit).
-LZMA_FINISH_ANY - Decode just dicLimit bytes.
-LZMA_FINISH_END - Stream must be finished after dicLimit.
-
 **Result:** SZ_OK
 status:
 LZMA_STATUS_FINISHED_WITH_MARK
@@ -3799,6 +3816,19 @@ SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption
 ```lm2
 archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The decoding to internal dictionary buffer (CLzmaDec::dic).
+You must manually update CLzmaDec::dicPos, if it reaches CLzmaDec::dicBufSize !!!
+
+finishMode:
+It has meaning only if the decoding reaches output limit (dicLimit).
+LZMA_FINISH_ANY - Decode just dicLimit bytes.
+LZMA_FINISH_END - Stream must be finished after dicLimit.
+
+</details>
 
 **C implementation:** [LzmaDec.c:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-956)
 
@@ -3896,6 +3926,8 @@ Source: [LzmaDec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_10053ab7084b6456"></a>
 ## `LzmaDecode`
 
+LzmaDecode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3916,13 +3948,6 @@ Source: [LzmaDec.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 SRes LzmaDecode ( Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , const Byte * propData , unsigned propSize , ELzmaFinishMode finishMode , ELzmaStatus * status , ISzAllocPtr alloc )
 ```
 
-LzmaDecode
-
-finishMode:
-It has meaning only if the decoding reaches output limit (*destLen).
-LZMA_FINISH_ANY - Decode just destLen bytes.
-LZMA_FINISH_END - Stream must be finished after (*destLen).
-
 **Result:** SZ_OK
 status:
 LZMA_STATUS_FINISHED_WITH_MARK
@@ -3939,6 +3964,16 @@ SZ_ERROR_FAIL - Some unexpected error: internal error of code, memory corruption
 ```lm2
 archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+finishMode:
+It has meaning only if the decoding reaches output limit (*destLen).
+LZMA_FINISH_ANY - Decode just destLen bytes.
+LZMA_FINISH_END - Stream must be finished after (*destLen).
+
+</details>
 
 **C implementation:** [LzmaDec.c:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=en#line-1344)
 
@@ -4030,6 +4065,8 @@ Source: [LzmaEnc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_94339ddec32d49c6"></a>
 ## `LzmaEnc_Create`
 
+Z7_DECLARE_HANDLE(CLzmaEncHandle)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4041,8 +4078,6 @@ Source: [LzmaEnc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 CLzmaEncHandle LzmaEnc_Create ( ISzAllocPtr alloc )
 ```
-
-Z7_DECLARE_HANDLE(CLzmaEncHandle)
 
 **Native result:** `CLzmaEncHandle`.
 
@@ -4309,6 +4344,8 @@ Source: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_cba760168e78c782"></a>
 ## `LzmaProps_Decode`
 
+LzmaProps_Decode - decodes properties
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4322,8 +4359,6 @@ Source: [LzmaEnc.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 SRes LzmaProps_Decode ( CLzmaProps * p , const Byte * data , unsigned size )
 ```
-
-LzmaProps_Decode - decodes properties
 
 **Result:** SZ_OK
 SZ_ERROR_UNSUPPORTED - Unsupported properties
@@ -4344,6 +4379,8 @@ Source: [LzmaDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_2c17b07ecf284df4"></a>
 ## `LzmaUncompress`
 
+LzmaUncompress -------------- In: dest - output data buffer destLen - output data buffer size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4360,8 +4397,6 @@ Source: [LzmaDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 Z7_STDAPI LzmaUncompress ( unsigned char * dest , size_t * destLen , const unsigned char * src , SizeT * srcLen , const unsigned char * props , size_t propsSize )
 ```
-
-LzmaUncompress -------------- In: dest - output data buffer destLen - output data buffer size src - input data srcLen - input data size Out: destLen - processed output size srcLen - processed input size
 
 **Result:** SZ_OK                - OK
 SZ_ERROR_DATA        - Data error
@@ -4440,6 +4475,8 @@ Source: [Threads.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_2decd468b05e047f"></a>
 ## `MatchFinderMt_Construct`
 
+only for Mt part
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4449,8 +4486,6 @@ Source: [Threads.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 void MatchFinderMt_Construct ( CMatchFinderMt * p )
 ```
-
-only for Mt part
 
 **Native result:** `void`.
 
@@ -4555,6 +4590,8 @@ Source: [LzFindMt.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_653465804516f13d"></a>
 ## `MatchFinderMt_InitMt`
 
+call MatchFinderMt_InitMt() before IMatchFinder::Init()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4566,8 +4603,6 @@ Source: [LzFindMt.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 SRes MatchFinderMt_InitMt ( CMatchFinderMt * p )
 ```
-
-call MatchFinderMt_InitMt() before IMatchFinder::Init()
 
 **Native result:** `SRes`.
 
@@ -4724,6 +4759,8 @@ Source: [LzFind.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_c4a4fe4a12ab3a91"></a>
 ## `MatchFinder_Init`
 
+void MatchFinder_Init(CMatchFinder *p);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4733,8 +4770,6 @@ Source: [LzFind.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 void MatchFinder_Init ( void * p )
 ```
-
-void MatchFinder_Init(CMatchFinder *p);
 
 **Native result:** `void`.
 
@@ -4830,6 +4865,8 @@ Source: [LzFind.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_2f61eaf6328d196d"></a>
 ## `MatchFinder_MoveBlock`
 
+Byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4839,8 +4876,6 @@ Source: [LzFind.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 void MatchFinder_MoveBlock ( CMatchFinder * p )
 ```
-
-Byte *MatchFinder_GetPointerToCurrentPos(CMatchFinder *p);
 
 **Native result:** `void`.
 
@@ -4858,6 +4893,8 @@ Source: [LzFind.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_5101770240f841b1"></a>
 ## `MatchFinder_NeedMove`
 
+#define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4869,8 +4906,6 @@ Source: [LzFind.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int MatchFinder_NeedMove ( CMatchFinder * p )
 ```
-
-#define Inline_MatchFinder_IsFinishedOK(p) \ ((p)->streamEndWasReached \ && (p)->streamPos == (p)->pos \ && (!(p)->directInput || (p)->directInputRem == 0))
 
 **Native result:** `int`.
 
@@ -5102,6 +5137,8 @@ Source: [MtDec.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_53230e60128dc070"></a>
 ## `MtDec_Code`
 
+MtDec_Code() returns: SZ_OK - in most cases MY_SRes_HRESULT_FROM_WRes(WRes_error) - in case of unexpected error in threading function
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5113,8 +5150,6 @@ Source: [MtDec.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 SRes MtDec_Code ( CMtDec * p )
 ```
-
-MtDec_Code() returns: SZ_OK - in most cases MY_SRes_HRESULT_FROM_WRes(WRes_error) - in case of unexpected error in threading function
 
 **Native result:** `SRes`.
 
@@ -5450,6 +5485,8 @@ Source: [MtDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_fdaaec6546c064eb"></a>
 ## `MyAlloc`
 
+is allowed, as free(NULL) MyAlloc(0) : returns NULL : but malloc(0) is allowed to return NULL or non_NULL MyRealloc(NULL, 0) : returns NULL : but realloc(NULL, 0) is allowed to return NULL or non_NULL MyRealloc() is similar to realloc() for the following cases: MyRealloc(non_NULL, 0) : returns NULL and always calls MyFree(ptr) MyRealloc(NULL, non_ZERO) : returns NULL, if allocation failed MyRealloc(non_NULL, non_ZERO) : returns NULL, if reallocation failed
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5461,8 +5498,6 @@ Source: [MtDec.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERN_C_BEGIN void * MyAlloc ( size_t size )
 ```
-
-is allowed, as free(NULL) MyAlloc(0) : returns NULL : but malloc(0) is allowed to return NULL or non_NULL MyRealloc(NULL, 0) : returns NULL : but realloc(NULL, 0) is allowed to return NULL or non_NULL MyRealloc() is similar to realloc() for the following cases: MyRealloc(non_NULL, 0) : returns NULL and always calls MyFree(ptr) MyRealloc(NULL, non_ZERO) : returns NULL, if allocation failed MyRealloc(non_NULL, non_ZERO) : returns NULL, if reallocation failed
 
 **Native result:** `EXTERN_C_BEGIN void *`.
 
@@ -5535,6 +5570,8 @@ Source: [Alloc.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_e9065355e35f6e3e"></a>
 ## `My_SetDefaultDllDirectories`
 
+DllSecur.h -- DLL loading for security 2023-03-03 : Igor Pavlov : Public domain
+
 ### Arguments
 
 No arguments.
@@ -5544,8 +5581,6 @@ No arguments.
 ```c
 EXTERN_C_BEGIN void My_SetDefaultDllDirectories ( void )
 ```
-
-DllSecur.h -- DLL loading for security 2023-03-03 : Igor Pavlov : Public domain
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
@@ -5831,6 +5866,8 @@ Source: [Ppmd7.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_f4cfc7d0816c0c7f"></a>
 ## `Ppmd7_Update2`
 
+void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5840,8 +5877,6 @@ Source: [Ppmd7.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 void Ppmd7_Update2 ( CPpmd7 * p )
 ```
-
-void Ppmd7_UpdateBin(CPpmd7 *p) { unsigned freq = p->FoundState->Freq; p->FoundState->Freq = (Byte)(freq + (freq < 128)); p->PrevSuccess = 1; p->RunLength++; Ppmd7_NextContext(p); }
 
 **Native result:** `void`.
 
@@ -5889,6 +5924,8 @@ Source: [Ppmd7.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_8db2325d20765e99"></a>
 ## `Ppmd7a_RangeDec_Init`
 
+Ppmd7a_* : original PPMdH
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5900,8 +5937,6 @@ Source: [Ppmd7.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 BoolInt Ppmd7a_RangeDec_Init ( CPpmd7_RangeDec * p )
 ```
-
-Ppmd7a_* : original PPMdH
 
 **Native result:** `BoolInt`.
 
@@ -5919,6 +5954,8 @@ Source: [Ppmd7.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_85c270961063ece7"></a>
 ## `Ppmd7z_DecodeSymbol`
 
+Z7_FORCE_INLINE static
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5930,8 +5967,6 @@ Source: [Ppmd7.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int Ppmd7z_DecodeSymbol ( CPpmd7 * p )
 ```
-
-Z7_FORCE_INLINE static
 
 **Native result:** `int`.
 
@@ -5951,6 +5986,8 @@ Source: [Ppmd7Dec.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_cffad1c5bc3d1803"></a>
 ## `Ppmd7z_EncodeSymbols`
 
+void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5962,8 +5999,6 @@ Source: [Ppmd7Dec.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 void Ppmd7z_EncodeSymbols ( CPpmd7 * p , const Byte * buf , const Byte * lim )
 ```
-
-void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 
 **Native result:** `void`.
 
@@ -6033,6 +6068,8 @@ Source: [Ppmd7.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_95482de3e29f1f83"></a>
 ## `Ppmd7z_RangeDec_Init`
 
+Ppmd7z_* : modified PPMdH with 7z Range Coder
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6045,13 +6082,6 @@ Source: [Ppmd7.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 BoolInt Ppmd7z_RangeDec_Init ( CPpmd7_RangeDec * p )
 ```
 
-Ppmd7z_* : modified PPMdH with 7z Range Coder
-
-Ppmd7Dec.c -- Ppmd7z (PPMdH with 7z Range Coder) Decoder
-2023-09-07 : Igor Pavlov : Public domain
-This code is based on:
-PPMd var.H (2001): Dmitry Shkarin : Public domain
-
 **Native result:** `BoolInt`.
 
 **Call shape [`Ppmd7z_RangeDec_Init`](../archive.lm2#L7315):**
@@ -6059,6 +6089,16 @@ PPMd var.H (2001): Dmitry Shkarin : Public domain
 ```lm2
 archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Ppmd7Dec.c -- Ppmd7z (PPMdH with 7z Range Coder) Decoder
+2023-09-07 : Igor Pavlov : Public domain
+This code is based on:
+PPMd var.H (2001): Dmitry Shkarin : Public domain
+
+</details>
 
 **C implementation:** [Ppmd7Dec.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=en#line-16)
 
@@ -6299,6 +6339,8 @@ Source: [Threads.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_3af223889aafd1b0"></a>
 ## `SeqInStream_ReadByte`
 
+SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size); SRes SeqInStream_Read2(ISeqInStreamPtr stream, void *buf, size_t size, SRes errorType);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6312,7 +6354,16 @@ Source: [Threads.h:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 SRes SeqInStream_ReadByte ( ISeqInStreamPtr stream , Byte * buf )
 ```
 
-SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size); SRes SeqInStream_Read2(ISeqInStreamPtr stream, void *buf, size_t size, SRes errorType);
+**Native result:** `SRes`.
+
+**Call shape [`SeqInStream_ReadByte`](../archive.lm2#L4774):**
+
+```lm2
+archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 SRes SeqInStream_Read2(ISeqInStreamPtr stream, void *buf, size_t size, SRes errorType)
 {
@@ -6333,13 +6384,7 @@ SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size)
 return SeqInStream_Read2(stream, buf, size, SZ_ERROR_INPUT_EOF);
 }
 
-**Native result:** `SRes`.
-
-**Call shape [`SeqInStream_ReadByte`](../archive.lm2#L4774):**
-
-```lm2
-archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
-```
+</details>
 
 **C implementation:** [7zStream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-52)
 
@@ -6350,6 +6395,8 @@ Source: [7zStream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_e604efaf8baf89a2"></a>
 ## `SeqInStream_ReadMax`
+
+try to read as much as avail in stream and limited by (*processedSize)
 
 ### Arguments
 
@@ -6365,11 +6412,6 @@ Source: [7zStream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 SRes SeqInStream_ReadMax ( ISeqInStreamPtr stream , void * buf , size_t * processedSize )
 ```
 
-try to read as much as avail in stream and limited by (*processedSize)
-
-7zStream.c -- 7z Stream functions
-2023-04-02 : Igor Pavlov : Public domain
-
 **Native result:** `SRes`.
 
 **Call shape [`SeqInStream_ReadMax`](../archive.lm2#L4789):**
@@ -6377,6 +6419,14 @@ try to read as much as avail in stream and limited by (*processedSize)
 ```lm2
 archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+7zStream.c -- 7z Stream functions
+2023-04-02 : Igor Pavlov : Public domain
+
+</details>
 
 **C implementation:** [7zStream.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=en#line-11)
 
@@ -6388,6 +6438,8 @@ Source: [7zStream.c:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_6058ff26ea4d79ba"></a>
 ## `Sha256Prepare`
 
+call Sha256Prepare() once at program start. It prepares all supported implementations, and detects the fastest implementation.
+
 ### Arguments
 
 No arguments.
@@ -6395,8 +6447,6 @@ No arguments.
 ```c
 void Sha256Prepare ( void )
 ```
-
-call Sha256Prepare() once at program start. It prepares all supported implementations, and detects the fastest implementation.
 
 **Native result:** `void`.
 
@@ -6493,6 +6543,8 @@ Source: [Sha256.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_ff5051eb8ecbf20d"></a>
 ## `Sha256_SetFunction`
 
+Sha256_SetFunction()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6505,8 +6557,6 @@ Source: [Sha256.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 BoolInt Sha256_SetFunction ( CSha256 * p , unsigned algo )
 ```
-
-Sha256_SetFunction()
 
 **Result:** 0 - (algo) value is not supported, and func_UpdateBlocks was not changed
 1 - func_UpdateBlocks was set according (algo) value.
@@ -6569,6 +6619,8 @@ Source: [Sha256.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_46dd6a691edb7b39"></a>
 ## `SzAlloc`
 
+7zAlloc.h -- Allocation functions 2023-03-04 : Igor Pavlov : Public domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6581,8 +6633,6 @@ Source: [Sha256.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 EXTERN_C_BEGIN void * SzAlloc ( ISzAllocPtr p , size_t size )
 ```
-
-7zAlloc.h -- Allocation functions 2023-03-04 : Igor Pavlov : Public domain
 
 **Native result:** `EXTERN_C_BEGIN void *`.
 
@@ -6633,6 +6683,8 @@ Source: [7zAlloc.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_129fb708ed963e15"></a>
 ## `SzArEx_Extract`
 
+SzArEx_Extract extracts file from archive
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6654,7 +6706,16 @@ Source: [7zAlloc.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 SRes SzArEx_Extract ( const CSzArEx * db , ILookInStreamPtr inStream , UInt32 fileIndex , UInt32 * blockIndex , Byte * * outBuffer , size_t * outBufferSize , size_t * offset , size_t * outSizeProcessed , ISzAllocPtr allocMain , ISzAllocPtr allocTemp )
 ```
 
-SzArEx_Extract extracts file from archive
+**Native result:** `SRes`.
+
+**Call shape [`SzArEx_Extract`](../archive.lm2#L6514):**
+
+```lm2
+archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 outBuffer must be 0 before first call for each new archive.
 
@@ -6672,13 +6733,7 @@ If you use external function, you can declare these 3 cache variables
 
 Free *outBuffer and set *outBuffer to 0, if you want to flush cache.
 
-**Native result:** `SRes`.
-
-**Call shape [`SzArEx_Extract`](../archive.lm2#L6514):**
-
-```lm2
-archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
-```
+</details>
 
 **C implementation:** [7zArcIn.c:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=en#line-1603)
 
@@ -6717,6 +6772,8 @@ Source: [7z.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_7915902e2274ebd4"></a>
 ## `SzArEx_GetFileNameUtf16`
 
+if dest == NULL, the return value specifies the required size of the buffer, in 16-bit characters, including the null-terminating character. if dest != NULL, the return value specifies the number of 16-bit characters that are written to the dest, including the null-terminating character.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6730,8 +6787,6 @@ Source: [7z.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 size_t SzArEx_GetFileNameUtf16 ( const CSzArEx * p , size_t fileIndex , UInt16 * dest )
 ```
-
-if dest == NULL, the return value specifies the required size of the buffer, in 16-bit characters, including the null-terminating character. if dest != NULL, the return value specifies the number of 16-bit characters that are written to the dest, including the null-terminating character.
 
 **Native result:** `size_t`.
 
@@ -6829,6 +6884,8 @@ Source: [7z.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_095cda4e784a1bfd"></a>
 ## `SzArEx_Open`
 
+SzArEx_Open Errors: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6843,8 +6900,6 @@ Source: [7z.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 SRes SzArEx_Open ( CSzArEx * p , ILookInStreamPtr inStream , ISzAllocPtr allocMain , ISzAllocPtr allocTemp )
 ```
-
-SzArEx_Open Errors: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
 
 **Native result:** `SRes`.
 
@@ -7455,6 +7510,8 @@ Source: [Xz.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_299ee1d125f40022"></a>
 ## `XzDecMt_Decode`
 
+XzDecMt_Decode() SRes: it's combined decoding result. It also is equal to stat->CombinedRes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7475,7 +7532,16 @@ Source: [Xz.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 SRes XzDecMt_Decode ( CXzDecMtHandle p , const CXzDecMtProps * props , const UInt64 * outDataSize , int finishMode , ISeqOutStreamPtr outStream , ISeqInStreamPtr inStream , CXzStatInfo * stat , int * isMT , ICompressProgressPtr progress )
 ```
 
-XzDecMt_Decode() SRes: it's combined decoding result. It also is equal to stat->CombinedRes.
+**Native result:** `SRes`.
+
+**Call shape [`XzDecMt_Decode`](../archive.lm2#L4664):**
+
+```lm2
+archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 SZ_OK               - no error
 check also output value in (stat->DataAfterEnd)
@@ -7494,13 +7560,7 @@ SZ_ERROR_WRITE      - ISeqOutStream error
 SZ_ERROR_THREAD     - error in multi-threading functions
 MY_SRes_HRESULT_FROM_WRes(WRes_error) - error in multi-threading function
 
-**Native result:** `SRes`.
-
-**Call shape [`XzDecMt_Decode`](../archive.lm2#L4664):**
-
-```lm2
-archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
-```
+</details>
 
 Source: [Xz.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L504) · [Xz.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L527) · [Xz.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L530) · [Xz.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L536) · [Xz.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L529) · [Xz.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L455) · [Xz.h:535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L535)
 
@@ -7536,6 +7596,8 @@ Source: [Xz.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_e4e67b2a14f85836"></a>
 ## `XzEnc_Create`
 
+Z7_DECLARE_HANDLE(CXzEncHandle)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7548,8 +7610,6 @@ Source: [Xz.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 CXzEncHandle XzEnc_Create ( ISzAllocPtr alloc , ISzAllocPtr allocBig )
 ```
-
-Z7_DECLARE_HANDLE(CXzEncHandle)
 
 **Native result:** `CXzEncHandle`.
 
@@ -7786,6 +7846,8 @@ Source: [Xz.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_ac9a919122bc76ea"></a>
 ## `XzUnpacker_Code`
 
+finishMode: It has meaning only if the decoding reaches output limit (*destLen). CODER_FINISH_ANY - use smallest number of input bytes CODER_FINISH_END - read EndOfStream marker after decoding
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7804,8 +7866,6 @@ Source: [Xz.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 SRes XzUnpacker_Code ( CXzUnpacker * p , Byte * dest , SizeT * destLen , const Byte * src , SizeT * srcLen , int srcFinished , ECoderFinishMode finishMode , ECoderStatus * status )
 ```
-
-finishMode: It has meaning only if the decoding reaches output limit (*destLen). CODER_FINISH_ANY - use smallest number of input bytes CODER_FINISH_END - read EndOfStream marker after decoding
 
 **Result:** SZ_OK
 status:
@@ -7931,6 +7991,8 @@ Source: [Xz.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_cb841abc19aaeba2"></a>
 ## `XzUnpacker_GetExtraSize`
 
+XzUnpacker_GetExtraSize() returns then number of unconfirmed bytes, if it's in (XZ_STATE_STREAM_HEADER) state or in (XZ_STATE_STREAM_PADDING) state. These bytes can be some data after xz archive, or it can be start of new xz stream.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7943,13 +8005,6 @@ Source: [Xz.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 UInt64 XzUnpacker_GetExtraSize ( const CXzUnpacker * p )
 ```
 
-XzUnpacker_GetExtraSize() returns then number of unconfirmed bytes, if it's in (XZ_STATE_STREAM_HEADER) state or in (XZ_STATE_STREAM_PADDING) state. These bytes can be some data after xz archive, or it can be start of new xz stream.
-
-Call XzUnpacker_GetExtraSize() after XzUnpacker_Code() function to detect real size of
-xz stream in two cases, if XzUnpacker_Code() returns:
-res == SZ_OK && status == CODER_STATUS_NEEDS_MORE_INPUT
-res == SZ_ERROR_NO_ARCHIVE
-
 **Native result:** `UInt64`.
 
 **Call shape [`XzUnpacker_GetExtraSize`](../archive.lm2#L7578):**
@@ -7957,6 +8012,16 @@ res == SZ_ERROR_NO_ARCHIVE
 ```lm2
 archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Call XzUnpacker_GetExtraSize() after XzUnpacker_Code() function to detect real size of
+xz stream in two cases, if XzUnpacker_Code() returns:
+res == SZ_OK && status == CODER_STATUS_NEEDS_MORE_INPUT
+res == SZ_ERROR_NO_ARCHIVE
+
+</details>
 
 Source: [Xz.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L380) · [Xz.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/Xz.h#L392)
 
@@ -8020,6 +8085,8 @@ Source: [Xz.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_623bf777b5095345"></a>
 ## `XzUnpacker_IsStreamWasFinished`
 
+If you decode full xz stream(s), then you can call XzUnpacker_IsStreamWasFinished() after successful XzUnpacker_CodeFull() or after last call of XzUnpacker_Code().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8031,8 +8098,6 @@ Source: [Xz.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 BoolInt XzUnpacker_IsStreamWasFinished ( const CXzUnpacker * p )
 ```
-
-If you decode full xz stream(s), then you can call XzUnpacker_IsStreamWasFinished() after successful XzUnpacker_CodeFull() or after last call of XzUnpacker_Code().
 
 **Native result:** `BoolInt`.
 
@@ -8050,6 +8115,8 @@ Source: [Xz.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_d97732b5346d8643"></a>
 ## `XzUnpacker_PrepareToRandomBlockDecoding`
 
+for random block decoding: XzUnpacker_Init(); set CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8059,8 +8126,6 @@ Source: [Xz.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 void XzUnpacker_PrepareToRandomBlockDecoding ( CXzUnpacker * p )
 ```
-
-for random block decoding: XzUnpacker_Init(); set CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
 
 **Native result:** `void`.
 
@@ -8332,6 +8397,8 @@ Source: [Xz.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_ee478932fdf30738"></a>
 ## `Xz_ReadVarInt`
 
+Xz.h - Xz interface Igor Pavlov : Public domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8345,8 +8412,6 @@ Source: [Xz.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 EXTERN_C_BEGIN unsigned Xz_ReadVarInt ( const Byte * p , size_t maxSize , UInt64 * value )
 ```
-
-Xz.h - Xz interface Igor Pavlov : Public domain
 
 **Native result:** `EXTERN_C_BEGIN unsigned`.
 
@@ -8533,6 +8598,8 @@ Source: [Xz.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_3d5563a82d6a5a9c"></a>
 ## `Xzs_ReadBackward`
 
+Xzs_ReadBackward() must be called for empty CXzs object. Xzs_ReadBackward() can return non empty object with (p->num != 0) even in case of error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8548,8 +8615,6 @@ Source: [Xz.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 SRes Xzs_ReadBackward ( CXzs * p , ILookInStreamPtr inStream , Int64 * startOffset , ICompressProgressPtr progress , ISzAllocPtr alloc )
 ```
-
-Xzs_ReadBackward() must be called for empty CXzs object. Xzs_ReadBackward() can return non empty object with (p->num != 0) even in case of error.
 
 **Native result:** `SRes`.
 
@@ -9161,6 +9226,8 @@ Source: [Alloc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_af4a9199a63fb5ff"></a>
 ## `z7_SwapBytes2`
 
+SwapBytes.h -- Byte Swap conversion filter 2023-04-02 : Igor Pavlov : Public domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9173,8 +9240,6 @@ Source: [Alloc.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 EXTERN_C_BEGIN void z7_SwapBytes2 ( UInt16 * data , size_t numItems )
 ```
-
-SwapBytes.h -- Byte Swap conversion filter 2023-04-02 : Igor Pavlov : Public domain
 
 **Native result:** `EXTERN_C_BEGIN void`.
 
@@ -9256,6 +9321,8 @@ Source: [SwapBytes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_19e9ddf857a22d2f"></a>
 ## `z7_sysctlbyname_Get`
 
+MY_HWCAP_CHECK_FUNC (SHA3)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9269,8 +9336,6 @@ Source: [SwapBytes.h:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 int z7_sysctlbyname_Get ( const char * name , void * buf , size_t * bufSize )
 ```
-
-MY_HWCAP_CHECK_FUNC (SHA3)
 
 **Native result:** `int`.
 

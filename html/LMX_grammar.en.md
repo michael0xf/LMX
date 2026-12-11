@@ -37,7 +37,7 @@ end: heading
 return: "label"
 ```
 
-A fence of 3–80 dashes explicitly sets a structural boundary. The rules for [blank lines](#blank-line-boundary), [brackets](#bounded) and [literals](#c-strings) are described separately. Each Mix mark is parsed as a local document by the same parser; the Mix handler reads its fields under the [markup rules](#mix).
+Besides indentation, a fence of 3–80 dashes can explicitly mark a boundary. Detailed boundary rules are given in the sections on [blank lines](#blank-line-boundary), [brackets](#bounded) and [literals](#c-strings).
 
 ## One notation for data and marks
 
@@ -137,17 +137,23 @@ Models, expressions, queries and configurations follow these same rules. See [th
 
 **An atom** is an indivisible part of the notation. For example, `x` is a name and `5` is a **literal**, a value written directly.
 
-**In data**, an unquoted name can contain any character except those needed to parse the notation. The parser preserves each name in full. For example, `цена`, `$sum` and `file.txt` are each one name.
+#### Names in data
+
+An unquoted name may contain any characters except those the grammar uses for structure and expression signs. The parser preserves it whole. For example, `цена`, `$sum` and `file.txt` are each one name. Data fields can use these names independently of the restrictions on names in program code.
 
 A space, tab, line break, comma, semicolon, any bracket `( ) [ ] { }`, `#` or any of the three quote characters separates words. A name cannot contain a zero byte. A digit starts a number.
 
-The [expression signs](#expression) `= : . \ ? + - * / % ! < > & | ^ ~` are read separately, with an exception for a [dot inside a word](#foreign). The character `@` belongs to the word, so `@x` is one name and `@ x` is two.
+The signs `= : . \ ? + - * / % ! < > & | ^ ~` form structural boundaries and [operators](#operators), including compound operators. A dot inside a word remains part of its name. The character `@` also belongs to a word: `@x` is one name, while `@ x` is two. All other characters not used by the grammar are allowed, including non-ASCII characters.
 
-**In executable code**, the compiler checks ordinary variable and Structure names in the tree of methods being compiled. A name starts with an ASCII letter or underscore. Subsequent characters may also be digits. This applies to declarations in code. Access to data fields preserves their own names.
+#### Names in executable code
+
+The compiler checks ordinary variable and Structure names in the tree of methods being compiled. A name starts with an ASCII letter or underscore. Subsequent characters may also be digits. This applies to declarations in code. Access to data fields preserves their own names.
 
 ```text
 [A-Za-z_][A-Za-z0-9_]*
 ```
+
+#### Exact names
 
 Backticks delimit an **exact identifier** when a name needs spaces, punctuation or another spelling that ordinary syntax would split:
 
@@ -173,7 +179,7 @@ Case, Unicode, spaces and line breaks remain as written. A backslash inside the 
 
 The structural grammar has no reserved names: `node` is parsed in the same way as `field`. Semantics determines a name's meaning during execution; this section determines its spelling and boundaries.
 
-The index position determines what is selected. `товар\[i]цена` finds occurrence `i` among the fields named `цена`. If one field holds an array of prices, `товар\цена[i]` reads an element of that array. An expression can replace `i`.
+Name rules determine which fields can be described. The [section on paths](#field-paths-and-updates) explains how to find a field and distinguish several fields with the same name.
 
 <a id="numbers"></a>
 ### 1.3 Numbers
@@ -716,11 +722,15 @@ print: 1+2*3
 
 The body retains five fields: `1`, `+`, `2`, `*`, `3`. The exact identifier `` `1+2*3` `` is retained whole as one name. Likewise, `+` and exact `` `+` `` are different tokens: the enclosing backticks belong to the name.
 
-Composite symbols `:=`, `.:`, `**`, `::`, `->` and compound assignments are read whole. `==` is not among them: the parser reads it as two `=` atoms, so `a == b` is `a`, `=`, `=`, `b`. The translator refuses it, because LMX has no operation `==`: equality is `=`. For example, `::` does not split into two colons opening nested bodies. Inside a square the parser reads it whole as well; the reading of the square, at compile time, counts it as two slice separators ([5.7](#array-slices)).
+**The parser preserves every compound mathematical operator described by the grammar as one atom.** For example, `:=`, `**`, `<=`, `&&` and compound assignments each occupy one field. The signs `.:`, `::` and `->` are also read whole. Thus `x:=5` contains three fields — `x`, `:=`, `5` — and `::` does not open two nested Frames.
+
+An atom's boundary does not depend on the number of operands. One-sided or two-sided use is determined when the expression is processed. For example, the parser retains `1`, `+`, `2` in `1 +2`; the position and arguments determine the meaning of `+`.
 
 Prefix and suffix positions are also retained in the source form: `++counter`, `counter++`, `--counter`, `counter--`. Exact `` `++counter` `` remains one atom. When a group precedes or follows a symbol, its boundary is retained: `(a b c) op (d e f)` contains two groups around `op`.
 
 Operator matching, precedence and evaluation order are described in the [semantics of expressions](LMX_semantics.en.md#assignment-inside-expression).
+
+**More about adjacent signs.** Not every combination is a compound operator. LMX writes equality as `=`, so `==` is read as two `=` atoms and rejected when the expression is processed. Inside square brackets, `::` retains its atomic boundary; the [slice section](#array-slices) explains its use in a slice.
 
 <a id="receiver-library-syntax"></a>
 ### 3.3 Composite symbols and groups
@@ -1024,7 +1034,7 @@ Exact `` `[*: 1:0]` `` is one identifier, including its backticks; its square ch
 
 ### 6.1 Path steps
 
-A path is written with backslashes between its steps. The parser does not assemble paths: the backslash is an ordinary sign, so `struct\struct2\field` and `struct \ struct2 \ field` give the same graph, the stream of atoms `struct`, `\`, `struct2`, `\`, `field`. The translator reads the backslashes and assembles the path in the general way. A step can be a name, a square region, or a square region followed by a name:
+A path selects successive fields inside a structure. Backslashes separate its steps. For example, `struct\struct2\field` first selects `struct2` within `struct`, then `field` within the selected structure. A step can be a name, a square region, or a square region followed by a name:
 
 ```lmx
 result\harvest
@@ -1051,7 +1061,13 @@ Record\[1]x
 
 `Record` retains both `x` fields and the `y` field between them. `[0]x` and `[1]x` specify the first and second occurrences of the name `x`: the index counts fields with that name. In each path, the square region and `x` form one step for the translator.
 
-Adjacent square suffixes and backslash-separated steps have different boundaries: `s[i][j]` and `s[i]\[j]` are retained differently in the graph. The prefix forms `@x` and `\x` also differ from the path `x\field` in their position relative to the name. `@` is an ordinary word character: `@type` is one word, while `@ type` is two words, `@` and `type`. In `@struct\field\field2` the parser keeps `@struct`, `\`, `field`, `\`, `field2`; the semantic analysis joins the path and takes the address of `field2`.
+The index position determines what is selected. `товар\[i]цена` finds occurrence `i` among the fields named `цена`. If one field holds an array of prices, `товар\цена[i]` reads an element of that array. An expression can replace `i`.
+
+#### Path notation details
+
+The parser retains steps and signs, and semantic analysis assembles the path. Thus `struct\struct2\field` and `struct \ struct2 \ field` produce the same sequence: `struct`, `\`, `struct2`, `\`, `field`. Spaces around a backslash do not change its meaning.
+
+The boundary between steps remains: `s[i][j]` and `s[i]\[j]` write different structures. Prefix position also matters. In `@struct\field\field2`, `@` remains part of the initial word, and resolving the entire path obtains the address of `field2`. The spellings `@x` and `@ x` differ under the common [name rules](#identifiers).
 
 ### 6.2 Colons and operator symbols
 
@@ -1099,11 +1115,11 @@ The document end completes short and vertical forms. Open brackets, quotes, and 
 <a id="graph-records-and-execution"></a>
 #### 7.2.1 What the tree preserves
 
-**What must every reader agree on?** An LMX program and an independent tool can read the same tree. They must recognise the same values and operations. Some meaning is therefore fixed when the tree is built.
+An LMX tree can be read by the program itself or by another tool. To give both the same understanding of the data, the common language model defines its basic primitive types and mathematical operation signs. The parser and graph builder preserve this foundation when reading the source.
 
-The **parser** identifies atoms, the indivisible parts of a form. It recognises the basic operator signs. For instance, `:=` in `x := 5` is one assignment atom. A reader of the tree never has to reinterpret the adjacent colon and equals sign. No assignment has taken place yet.
+**The parser** preserves names and operation signs as [whole atoms](#operators). This applies to every compound operator in the grammar: in `x := 5`, `:=` remains one assignment atom. A tree reader receives the defined operation sign; the assignment is performed only during execution.
 
-The **graph builder** recognises primitive types. It can therefore store a value or an array of elements of a known type directly in the tree. For example, `[]int: values [1 2 3]` gives an array of three integers. What if the source supplies a name in place of a number?
+**The graph builder** recognizes primitive types so that it can store ready values and arrays of their elements directly. For example, `[]int: values [1 2 3]` describes an array of three integers. When a value still needs to be computed, the graph retains the form that will produce it:
 
 ```lmx
 Plain:
@@ -1371,7 +1387,7 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     quoted_head         ::= ordinary_string_literal | raw_quoted_literal
                           | character_literal
     // The parser takes as a head whatever its syntax does not forbid.
-    // The translator's grammar is unchanged (1.2).
+    // The compiler checks executable-code name restrictions (1.2).
 
 
     prefix_form         ::= square_prefix | attached_square_prefix

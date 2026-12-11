@@ -273,6 +273,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   seq\apr_util\brigade_split(input_b input_e)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Note that this function always allocates a new brigade
+  so memory consumption should be carefully considered.
+
+  </details>
+
   **C implementation:** [apr_brigade.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-98)
 
   Source: [apr_buckets.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L702) · [apr_buckets.h:713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L713)
@@ -292,6 +300,14 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   ```lm2
   seq\apr_util\brigade_split_ex(input_b input_e input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Note that this function allocates a new brigade if `a` is
+  NULL so memory consumption should be carefully considered.
+
+  </details>
 
   **C implementation:** [apr_brigade.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-71)
 
@@ -389,6 +405,25 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   seq\apr_util\brigade_write(input_b input_flush input_ctx input_str input_nbyte)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The apr_brigade_write function attempts to be efficient with the
+  handling of heap buckets. Regardless of the amount of data stored
+  inside a heap bucket, heap buckets are a fixed size to promote their
+  reuse.
+
+  If an attempt is made to write a string to a brigade that already
+  ends with a heap bucket, this function will attempt to pack the
+  string into the remaining space in the previous heap bucket, before
+  allocating a new heap bucket.
+
+  This function always returns APR_SUCCESS, unless a flush function is
+  passed, in which case the return value of the flush function will be
+  returned if used.
+
+  </details>
+
   **C implementation:** [apr_brigade.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_brigade.c&lang=en#line-439)
 
   Source: [apr_buckets.h:805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L805) · [apr_buckets.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L828)
@@ -472,6 +507,13 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   seq\apr_util\bucket_alloc_create(input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The allocator must never be used by more than one thread at a time.
+
+  </details>
+
   **C implementation:** [apr_buckets_alloc.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-63)
 
   Source: [apr_buckets.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L935) · [apr_buckets.h:948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_buckets.h#L948)
@@ -489,6 +531,13 @@ An APR brigade links a sequence of buckets. A bucket can represent memory, a fil
   ```lm2
   seq\apr_util\bucket_alloc_create_ex(input_allocator)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The allocator must never be used by more than one thread at a time.
+
+  </details>
 
   **C implementation:** [apr_buckets_alloc.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_alloc.c&lang=en#line-92)
 

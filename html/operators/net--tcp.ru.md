@@ -269,6 +269,14 @@ TCP предоставляет упорядоченный поток байто�
   net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
+  tpcb = tcp_listen_with_backlog(tpcb, отставание);
+
+  </details>
+
   **Реализация C:** [tcp.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=ru#line-826)
 
   Источник: [tcp.c:792](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/tcp.c#L792) · [tcp.h:465](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcp.h#L465)
@@ -286,6 +294,14 @@ TCP предоставляет упорядоченный поток байто�
   ```lm2
   net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: исходный tcp_pcb освобожден. Поэтому эту function следует вызывать следующим образом:
+  tpcb = tcp_listen_with_backlog_and_err(tpcb, отставание, &err);
+
+  </details>
 
   **Реализация C:** [tcp.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=ru#line-849)
 
@@ -636,6 +652,13 @@ TCP предоставляет упорядоченный поток байто�
   ```lm2
   net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pointer arg не используется для TCP.
+
+  </details>
 
   **Реализация C:** [altcp_tcp.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=ru#line-218)
 

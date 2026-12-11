@@ -34,6 +34,8 @@ ModbusChecksum:
 <a id="method-capi_63c99a8e5a69fb81"></a>
 ## `nmbs_callbacks_create`
 
+Создайте новую структуру nmbs_callbacks.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -43,8 +45,6 @@ ModbusChecksum:
 ```c
 void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
 ```
-
-Создайте новую структуру nmbs_callbacks.
 
 **Нативный результат:** `void`.
 
@@ -64,6 +64,8 @@ net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
 <a id="method-capi_fa0c996e9eac46f4"></a>
 ## `nmbs_client_create`
 
+Создайте нового клиента Modbus.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -76,8 +78,6 @@ net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
 ```c
 nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platform_conf )
 ```
-
-Создайте нового клиента Modbus.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
@@ -97,6 +97,8 @@ net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
 <a id="method-capi_bce7824b23c58671"></a>
 ## `nmbs_crc_calc`
 
+Рассчитайте Modbus CRC некоторых данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -110,8 +112,6 @@ net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
 ```c
 uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
 ```
-
-Рассчитайте Modbus CRC некоторых данных.
 
 **Нативный результат:** `uint16_t`.
 
@@ -131,6 +131,8 @@ net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
 <a id="method-capi_148e00fd8ed9464d"></a>
 ## `nmbs_platform_conf_create`
 
+Создайте новую структуру nmbs_platform_conf.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -140,8 +142,6 @@ net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
 ```c
 void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
 ```
-
-Создайте новую структуру nmbs_platform_conf.
 
 **Нативный результат:** `void`.
 
@@ -161,6 +161,8 @@ net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
 <a id="method-capi_6333411f696f30d9"></a>
 ## `nmbs_read_coils`
 
+Отправьте FC 01 (0x01) запрос на чтение катушек.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -175,8 +177,6 @@ net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
 ```c
 nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield coils_out )
 ```
-
-Отправьте FC 01 (0x01) запрос на чтение катушек.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -196,6 +196,8 @@ net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity in
 <a id="method-capi_16c74b04ce969c29"></a>
 ## `nmbs_read_device_identification`
 
+Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы получить одно значение идентификатора object (прочитайте код устройства ID 4)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -210,8 +212,6 @@ net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity in
 ```c
 nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id , char * buffer , uint8_t buffer_length )
 ```
-
-Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы получить одно значение идентификатора object (прочитайте код устройства ID 4)
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -231,6 +231,8 @@ net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id
 <a id="method-capi_ffb2855e26f471c4"></a>
 ## `nmbs_read_device_identification_basic`
 
+Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора базового object (прочитайте код устройства ID 1)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -246,8 +248,6 @@ net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id
 ```c
 nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor_name , char * product_code , char * major_minor_revision , uint8_t buffers_length )
 ```
-
-Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора базового object (прочитайте код устройства ID 1)
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -267,6 +267,8 @@ net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_ven
 <a id="method-capi_78416b4a0135c0fb"></a>
 ## `nmbs_read_device_identification_extended`
 
+Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения расширенного идентификатора object (прочитайте код устройства ID 3)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -284,8 +286,6 @@ net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_ven
 ```c
 nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t object_id_start , uint8_t * ids , char * * buffers , uint8_t ids_length , uint8_t buffer_length , uint8_t * objects_count_out )
 ```
-
-Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения расширенного идентификатора object (прочитайте код устройства ID 3)
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_INVALID_ARGUMENT, если buffers_count меньше количества полученных идентификаторов object, в противном случае — другие ошибки.
 
@@ -305,6 +305,8 @@ net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_
 <a id="method-capi_eaa752d188749f18"></a>
 ## `nmbs_read_device_identification_regular`
 
+Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора обычного object (прочитайте код устройства ID 2)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -321,8 +323,6 @@ net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_
 ```c
 nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vendor_url , char * product_name , char * model_name , char * user_application_name , uint8_t buffers_length )
 ```
-
-Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора обычного object (прочитайте код устройства ID 2)
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -342,6 +342,8 @@ net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_v
 <a id="method-capi_896bc9e7db416b69"></a>
 ## `nmbs_read_discrete_inputs`
 
+Отправьте запрос FC 02 (0x02) Чтение дискретных входов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -356,8 +358,6 @@ net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_v
 ```c
 nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield inputs_out )
 ```
-
-Отправьте запрос FC 02 (0x02) Чтение дискретных входов
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -377,6 +377,8 @@ net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_q
 <a id="method-capi_9e0077755d086aae"></a>
 ## `nmbs_read_file_record`
 
+Отправьте FC 20 (0x14) Чтение record файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -392,8 +394,6 @@ net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_q
 ```c
 nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , uint16_t * registers , uint16_t count )
 ```
-
-Отправьте FC 20 (0x14) Чтение record файла.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -413,6 +413,8 @@ net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_r
 <a id="method-capi_3c2112b0822b51ca"></a>
 ## `nmbs_read_holding_registers`
 
+Отправьте запрос FC 03 (0x03) на чтение регистров временного хранения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -427,8 +429,6 @@ net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_r
 ```c
 nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
 ```
-
-Отправьте запрос FC 03 (0x03) на чтение регистров временного хранения.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -448,6 +448,8 @@ net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input
 <a id="method-capi_8743e02e095efe8b"></a>
 ## `nmbs_read_input_registers`
 
+Отправьте запрос FC 04 (0x04) на чтение входных регистров.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -462,8 +464,6 @@ net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input
 ```c
 nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
 ```
-
-Отправьте запрос FC 04 (0x04) на чтение входных регистров.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -483,6 +483,8 @@ net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_q
 <a id="method-capi_14ee930cb1545d43"></a>
 ## `nmbs_read_write_registers`
 
+Отправьте FC 23 (0x17) Чтение Запись нескольких регистров
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -500,8 +502,6 @@ net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_q
 ```c
 nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , uint16_t read_quantity , uint16_t * registers_out , uint16_t write_address , uint16_t write_quantity , const uint16_t * registers )
 ```
-
-Отправьте FC 23 (0x17) Чтение Запись нескольких регистров
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -521,6 +521,8 @@ net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address in
 <a id="method-capi_c6ee27c00e06ebbe"></a>
 ## `nmbs_receive_raw_pdu_response`
 
+Получите необработанный ответ Modbus PDU.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -534,8 +536,6 @@ net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address in
 ```c
 nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , uint8_t data_out_len )
 ```
-
-Получите необработанный ответ Modbus PDU.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -572,6 +572,8 @@ ReadNmbsReceiveRawPduResponse:
 <a id="method-capi_0b3db436a56508fa"></a>
 ## `nmbs_send_raw_pdu`
 
+Отправка необработанного сигнала Modbus PDU. CRC on RTU будет рассчитана и отправлена этой function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -586,8 +588,6 @@ ReadNmbsReceiveRawPduResponse:
 ```c
 nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data , uint16_t data_len )
 ```
-
-Отправка необработанного сигнала Modbus PDU. CRC on RTU будет рассчитана и отправлена этой function.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -607,6 +607,8 @@ net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_dat
 <a id="method-capi_c00a582f5b2df6c3"></a>
 ## `nmbs_server_create`
 
+Создайте новый сервер Modbus.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -621,8 +623,6 @@ net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_dat
 ```c
 nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs_platform_conf * platform_conf , const nmbs_callbacks * callbacks )
 ```
-
-Создайте новый сервер Modbus.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, NMBS_ERROR_INVALID_ARGUMENT в противном случае.
 
@@ -642,6 +642,8 @@ net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_plat
 <a id="method-capi_346021da5466ae43"></a>
 ## `nmbs_server_poll`
 
+Обрабатывать входящие запросы к серверу. Эту function следует вызывать в цикле, чтобы обработать любой входящий запрос. Его максимальная продолжительность, в случае отсутствия полученного запроса, равна значению, установленному с помощью nmbs_set_read_timeout() (если не установлено значение < 0).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -653,8 +655,6 @@ net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_plat
 ```c
 nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
 ```
-
-Обрабатывать входящие запросы к серверу. Эту function следует вызывать в цикле, чтобы обработать любой входящий запрос. Его максимальная продолжительность, в случае отсутствия полученного запроса, равна значению, установленному с помощью nmbs_set_read_timeout() (если не установлено значение < 0).
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -674,6 +674,8 @@ net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
 <a id="method-capi_e5d2ecb1ab826809"></a>
 ## `nmbs_set_byte_timeout`
 
+Установите timeout между приемом/передачей двух последовательных byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -684,8 +686,6 @@ net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
 ```c
 void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 ```
-
-Установите timeout между приемом/передачей двух последовательных byte.
 
 **Нативный результат:** `void`.
 
@@ -705,6 +705,8 @@ net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
 <a id="method-capi_ef6d0e3a2b01d6ec"></a>
 ## `nmbs_set_callbacks_arg`
 
+Установите pointer на argument пользовательских данных, передаваемый в callback запроса сервера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -715,8 +717,6 @@ net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
 ```c
 void nmbs_set_callbacks_arg ( nmbs_t * nmbs , void * arg )
 ```
-
-Установите pointer на argument пользовательских данных, передаваемый в callback запроса сервера.
 
 **Нативный результат:** `void`.
 
@@ -736,6 +736,8 @@ net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
 <a id="method-capi_9843b2b70f975cfa"></a>
 ## `nmbs_set_destination_rtu_address`
 
+Установите адрес сервера-получателя следующего запроса на транспорте RTU.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -746,8 +748,6 @@ net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
 ```c
 void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
 ```
-
-Установите адрес сервера-получателя следующего запроса на транспорте RTU.
 
 **Нативный результат:** `void`.
 
@@ -767,6 +767,8 @@ net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
 <a id="method-capi_c0fef3744b773109"></a>
 ## `nmbs_set_platform_arg`
 
+Установите pointer на argument пользовательских данных, передаваемый function платформы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -777,8 +779,6 @@ net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
 ```c
 void nmbs_set_platform_arg ( nmbs_t * nmbs , void * arg )
 ```
-
-Установите pointer на argument пользовательских данных, передаваемый function платформы.
 
 **Нативный результат:** `void`.
 
@@ -798,6 +798,8 @@ net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
 <a id="method-capi_649c240b0b841837"></a>
 ## `nmbs_set_read_timeout`
 
+Установите timeout запроса/ответа. Если целевой instance является сервером, устанавливает timeout function nmbs_server_poll(). Если целевой instance является клиентом, устанавливает timeout ответа после отправки запроса. В случае timeout вызванный method вернет NMBS_ERROR_TIMEOUT.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -808,8 +810,6 @@ net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
 ```c
 void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 ```
-
-Установите timeout запроса/ответа. Если целевой instance является сервером, устанавливает timeout function nmbs_server_poll(). Если целевой instance является клиентом, устанавливает timeout ответа после отправки запроса. В случае timeout вызванный method вернет NMBS_ERROR_TIMEOUT.
 
 **Нативный результат:** `void`.
 
@@ -829,6 +829,8 @@ net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
 <a id="method-capi_3ba89788dff69a56"></a>
 ## `nmbs_strerror`
 
+Преобразование nmbs_error в string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -840,8 +842,6 @@ net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
 ```c
 const char * nmbs_strerror ( nmbs_error error )
 ```
-
-Преобразование nmbs_error в string
 
 **Результат:** строковое представление ошибки
 
@@ -873,6 +873,8 @@ int: hasAddress address != 0
 <a id="method-capi_79551df3b5374d3f"></a>
 ## `nmbs_write_file_record`
 
+Отправьте FC 21 (0x15) Запись файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -888,8 +890,6 @@ int: hasAddress address != 0
 ```c
 nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , const uint16_t * registers , uint16_t count )
 ```
-
-Отправьте FC 21 (0x15) Запись файла.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -909,6 +909,8 @@ net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_
 <a id="method-capi_5869c1097fc90d25"></a>
 ## `nmbs_write_multiple_coils`
 
+Отправьте FC 15 (0x0F) Запишите несколько катушек
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -923,8 +925,6 @@ net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_
 ```c
 nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const nmbs_bitfield coils )
 ```
-
-Отправьте FC 15 (0x0F) Запишите несколько катушек
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -944,6 +944,8 @@ net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_q
 <a id="method-capi_d598ed73619d0437"></a>
 ## `nmbs_write_multiple_registers`
 
+Отправьте FC 16 (0x10) Запишите несколько регистров
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -958,8 +960,6 @@ net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_q
 ```c
 nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const uint16_t * registers )
 ```
-
-Отправьте FC 16 (0x10) Запишите несколько регистров
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -979,6 +979,8 @@ net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address inp
 <a id="method-capi_429f92611ca5076b"></a>
 ## `nmbs_write_single_coil`
 
+Отправьте FC 05 (0x05) запрос на запись одной катушки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -992,8 +994,6 @@ net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address inp
 ```c
 nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool value )
 ```
-
-Отправьте FC 05 (0x05) запрос на запись одной катушки.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 
@@ -1030,6 +1030,8 @@ ReadNmbsWriteSingleCoil:
 <a id="method-capi_9660b78995c131cb"></a>
 ## `nmbs_write_single_register`
 
+Отправьте FC 06 (0x06) запрос на запись одного регистра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1043,8 +1045,6 @@ ReadNmbsWriteSingleCoil:
 ```c
 nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint16_t value )
 ```
-
-Отправьте FC 06 (0x06) запрос на запись одного регистра.
 
 **Результат:** NMBS_ERROR_NONE в случае успеха, в противном случае — другие ошибки.
 

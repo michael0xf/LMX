@@ -243,6 +243,8 @@ Source: [neural_network.h:55](https://github.com/afan0918/Neural-Network/blob/73
 <a id="method-capi_f72c89f5c15a80d2"></a>
 ## `create_network`
 
+Created by afan on 2024/7/6.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -257,8 +259,6 @@ Source: [neural_network.h:55](https://github.com/afan0918/Neural-Network/blob/73
 ```c
 NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer , ActivationFunction activation , LossFunction lossFunction )
 ```
-
-Created by afan on 2024/7/6.
 
 **Native result:** `NeuralNetwork *`.
 

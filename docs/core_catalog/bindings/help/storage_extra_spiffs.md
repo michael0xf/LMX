@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_987d276ada44983a"></a>
 ## `SPIFFS_buffer_bytes_for_cache`
 
+Returns number of bytes needed for the cache buffer given amount of cache pages.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -49,8 +51,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
 ```
-
-Returns number of bytes needed for the cache buffer given amount of cache pages.
 
 **Native result:** `u32_t`.
 
@@ -70,6 +70,8 @@ Source: [spiffs.h:811](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_cbd45b4bc8c53f12"></a>
 ## `SPIFFS_buffer_bytes_for_filedescs`
 
+Returns number of bytes needed for the filedescriptor buffer given amount of file descriptors.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -82,8 +84,6 @@ Source: [spiffs.h:811](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
 ```
-
-Returns number of bytes needed for the filedescriptor buffer given amount of file descriptors.
 
 **Native result:** `u32_t`.
 
@@ -103,6 +103,8 @@ Source: [spiffs.h:804](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_faad740fc7c28d8f"></a>
 ## `SPIFFS_bytes_to_ix_map_entries`
 
+Utility function to get number of spiffs_page_ix entries a map buffer must contain on order to map given amount of file data in bytes. See function SPIFFS_ix_map and SPIFFS_ix_map_entries_to_bytes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -115,8 +117,6 @@ Source: [spiffs.h:804](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
 ```
-
-Utility function to get number of spiffs_page_ix entries a map buffer must contain on order to map given amount of file data in bytes. See function SPIFFS_ix_map and SPIFFS_ix_map_entries_to_bytes.
 
 **Result:** needed number of elements in a spiffs_page_ix array needed to
 map given amount of bytes in a file
@@ -150,6 +150,8 @@ Source: [spiffs.h:770](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_031d6b881f475947"></a>
 ## `SPIFFS_check`
 
+Runs a consistency check on given filesystem.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -161,8 +163,6 @@ Source: [spiffs.h:770](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_check ( spiffs * fs )
 ```
-
-Runs a consistency check on given filesystem.
 
 **Native result:** `s32_t`.
 
@@ -182,6 +182,8 @@ Source: [spiffs.h:601](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_cbb5602700c22c54"></a>
 ## `SPIFFS_clearerr`
 
+Clears last error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -191,8 +193,6 @@ Source: [spiffs.h:601](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 void SPIFFS_clearerr ( spiffs * fs )
 ```
-
-Clears last error.
 
 **Native result:** `void`.
 
@@ -212,6 +212,8 @@ Source: [spiffs.h:570](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_173f1b6ea97c8787"></a>
 ## `SPIFFS_close`
 
+Closes a filehandle. If there are pending write operations, these are finalized before closing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -224,8 +226,6 @@ Source: [spiffs.h:570](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
 ```
-
-Closes a filehandle. If there are pending write operations, these are finalized before closing.
 
 **Native result:** `s32_t`.
 
@@ -245,6 +245,8 @@ Source: [spiffs.h:531](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_d1d0605692f34462"></a>
 ## `SPIFFS_closedir`
 
+Closes a directory stream
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -256,8 +258,6 @@ Source: [spiffs.h:531](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_closedir ( spiffs_DIR * d )
 ```
-
-Closes a directory stream
 
 **Native result:** `s32_t`.
 
@@ -277,6 +277,8 @@ Source: [spiffs.h:587](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_3b805087fd28709b"></a>
 ## `SPIFFS_creat`
 
+Creates a new file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -290,8 +292,6 @@ Source: [spiffs.h:587](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
 ```
-
-Creates a new file.
 
 **Native result:** `s32_t`.
 
@@ -311,6 +311,8 @@ Source: [spiffs.h:403](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_cb9acf17835425ae"></a>
 ## `SPIFFS_eof`
 
+Check if EOF reached.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -323,8 +325,6 @@ Source: [spiffs.h:403](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
 ```
-
-Check if EOF reached.
 
 **Native result:** `s32_t`.
 
@@ -344,6 +344,8 @@ Source: [spiffs.h:686](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_064dc8b54420982e"></a>
 ## `SPIFFS_errno`
 
+Returns last error of last file operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -355,8 +357,6 @@ Source: [spiffs.h:686](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_errno ( spiffs * fs )
 ```
-
-Returns last error of last file operation.
 
 **Native result:** `s32_t`.
 
@@ -376,6 +376,8 @@ Source: [spiffs.h:564](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_cbcbaa717885764c"></a>
 ## `SPIFFS_fflush`
 
+Flushes all pending write operations from cache for given file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -388,8 +390,6 @@ Source: [spiffs.h:564](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
 ```
-
-Flushes all pending write operations from cache for given file
 
 **Native result:** `s32_t`.
 
@@ -409,6 +409,8 @@ Source: [spiffs.h:524](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_dca7746b18558b3d"></a>
 ## `SPIFFS_format`
 
+Formats the entire file system. All data will be lost. The filesystem must not be mounted when calling this.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -421,7 +423,16 @@ Source: [spiffs.h:524](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 s32_t SPIFFS_format ( spiffs * fs )
 ```
 
-Formats the entire file system. All data will be lost. The filesystem must not be mounted when calling this.
+**Native result:** `s32_t`.
+
+**Call shape [`SPIFFS_format`](../fs.lm2#L4337):**
+
+```lm2
+fs\spiffs\SPIFFS_format(input_fs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 NB: formatting is awkward. Due to backwards compatibility, SPIFFS_mount
 MUST be called prior to formatting in order to configure the filesystem.
@@ -430,13 +441,7 @@ SPIFFS_format.
 If SPIFFS_mount fails, SPIFFS_format can be called directly without calling
 SPIFFS_unmount first.
 
-**Native result:** `s32_t`.
-
-**Call shape [`SPIFFS_format`](../fs.lm2#L4337):**
-
-```lm2
-fs\spiffs\SPIFFS_format(input_fs)
-```
+</details>
 
 **C implementation:** [spiffs_hydrogen.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-30)
 
@@ -447,6 +452,8 @@ Source: [spiffs.h:621](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 <a id="method-capi_b0f084af325fcfbc"></a>
 ## `SPIFFS_fremove`
+
+Removes a file by filehandle
 
 ### Arguments
 
@@ -460,8 +467,6 @@ Source: [spiffs.h:621](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
 ```
-
-Removes a file by filehandle
 
 **Native result:** `s32_t`.
 
@@ -481,6 +486,8 @@ Source: [spiffs.h:492](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_5234e69ce0b9efd2"></a>
 ## `SPIFFS_fstat`
 
+Gets file status by filehandle
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -494,8 +501,6 @@ Source: [spiffs.h:492](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
 ```
-
-Gets file status by filehandle
 
 **Native result:** `s32_t`.
 
@@ -515,6 +520,8 @@ Source: [spiffs.h:516](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_00062190d14f2844"></a>
 ## `SPIFFS_ftruncate`
 
+Truncates a file at given size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -528,8 +535,6 @@ Source: [spiffs.h:516](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
 ```
-
-Truncates a file at given size
 
 **Result:** 0 on success, error code otherwise
 
@@ -549,6 +554,8 @@ Source: [spiffs.h:499](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_460b0907e5239997"></a>
 ## `SPIFFS_fupdate_meta`
 
+Updates file's metadata
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -562,8 +569,6 @@ Source: [spiffs.h:499](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
 ```
-
-Updates file's metadata
 
 **Native result:** `s32_t`.
 
@@ -583,6 +588,8 @@ Source: [spiffs.h:555](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_0174057ca7a93fa8"></a>
 ## `SPIFFS_gc`
 
+Will try to make room for given amount of bytes in the filesystem by moving pages and erasing blocks. If it is physically impossible, err_no will be set to SPIFFS_ERR_FULL. If there already is this amount (or more) of free space, SPIFFS_gc will silently return. It is recommended to call SPIFFS_info before invoking this method in order to determine what amount of bytes to give.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -596,14 +603,6 @@ Source: [spiffs.h:555](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 s32_t SPIFFS_gc ( spiffs * fs , u32_t size )
 ```
 
-Will try to make room for given amount of bytes in the filesystem by moving pages and erasing blocks. If it is physically impossible, err_no will be set to SPIFFS_ERR_FULL. If there already is this amount (or more) of free space, SPIFFS_gc will silently return. It is recommended to call SPIFFS_info before invoking this method in order to determine what amount of bytes to give.
-
-NB: the garbage collector is automatically called when spiffs needs free
-pages. The reason for this function is to give possibility to do background
-tidying when user knows the system is idle.
-
-Use with care.
-
 **Native result:** `s32_t`.
 
 **Call shape [`SPIFFS_gc`](../fs.lm2#L4314):**
@@ -611,6 +610,17 @@ Use with care.
 ```lm2
 fs\spiffs\SPIFFS_gc(input_fs input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+NB: the garbage collector is automatically called when spiffs needs free
+pages. The reason for this function is to give possibility to do background
+tidying when user knows the system is idle.
+
+Use with care.
+
+</details>
 
 **C implementation:** [spiffs_hydrogen.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1219)
 
@@ -621,6 +631,8 @@ Source: [spiffs.h:667](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 <a id="method-capi_5c1f460d045df2e3"></a>
 ## `SPIFFS_gc_quick`
+
+Tries to find a block where most or all pages are deleted, and erase that block if found. Does not care for wear levelling. Will not move pages around. If parameter max_free_pages are set to 0, only blocks with only deleted pages will be selected.
 
 ### Arguments
 
@@ -635,7 +647,16 @@ Source: [spiffs.h:667](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 s32_t SPIFFS_gc_quick ( spiffs * fs , u16_t max_free_pages )
 ```
 
-Tries to find a block where most or all pages are deleted, and erase that block if found. Does not care for wear levelling. Will not move pages around. If parameter max_free_pages are set to 0, only blocks with only deleted pages will be selected.
+**Native result:** `s32_t`.
+
+**Call shape [`SPIFFS_gc_quick`](../fs.lm2#L4245):**
+
+```lm2
+fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 NB: the garbage collector is automatically called when spiffs needs free
 pages. The reason for this function is to give possibility to do background
@@ -650,13 +671,7 @@ Will set err_no to SPIFFS_OK if a block was found and erased,
 SPIFFS_ERR_NO_DELETED_BLOCK if no matching block was found,
 or other error.
 
-**Native result:** `s32_t`.
-
-**Call shape [`SPIFFS_gc_quick`](../fs.lm2#L4245):**
-
-```lm2
-fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
-```
+</details>
 
 **C implementation:** [spiffs_hydrogen.c:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1199)
 
@@ -667,6 +682,8 @@ Source: [spiffs.h:642](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 <a id="method-capi_2736da3112d6b159"></a>
 ## `SPIFFS_info`
+
+Returns number of total bytes available and number of used bytes. This is an estimation, and depends on if there a many files with little data or few files with much data. NB: If used number of bytes exceeds total bytes, a SPIFFS_check should run. This indicates a power loss in midst of things. In worst case (repeated powerlosses in mending or gc) you might have to delete some files.
 
 ### Arguments
 
@@ -681,8 +698,6 @@ Source: [spiffs.h:642](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
 ```
-
-Returns number of total bytes available and number of used bytes. This is an estimation, and depends on if there a many files with little data or few files with much data. NB: If used number of bytes exceeds total bytes, a SPIFFS_check should run. This indicates a power loss in midst of things. In worst case (repeated powerlosses in mending or gc) you might have to delete some files.
 
 **Native result:** `s32_t`.
 
@@ -702,6 +717,8 @@ Source: [spiffs.h:607](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_e299f66c1cbf6e30"></a>
 ## `SPIFFS_ix_map`
 
+Maps the first level index lookup to a given memory map. This will make reading big files faster, as the memory map will be used for looking up data pages instead of searching for the indices on the physical medium. When mapping, all affected indicies are found and the information is copied to the array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -719,8 +736,6 @@ Source: [spiffs.h:607](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t offset , u32_t len , spiffs_page_ix * map_buf )
 ```
 
-Maps the first level index lookup to a given memory map. This will make reading big files faster, as the memory map will be used for looking up data pages instead of searching for the indices on the physical medium. When mapping, all affected indicies are found and the information is copied to the array. Whole file or only parts of it may be mapped. The index map will cover file contents from argument offset until and including arguments (offset+len). It is valid to map a longer range than the current file size. The map will then be populated when the file grows. On garbage collections and file data page movements, the map array will be automatically updated. Do not tamper with the map array, as this contains the references to the data pages. Modifying it from outside will corrupt any future readings using this file descriptor. The map will no longer be used when the file descriptor closed or the file is unmapped. This can be useful to get faster and more deterministic timing when reading large files, or when seeking and reading a lot within a file.
-
 **Native result:** `s32_t`.
 
 **Call shape [`SPIFFS_ix_map`](../fs.lm2#L4144):**
@@ -728,6 +743,19 @@ Maps the first level index lookup to a given memory map. This will make reading 
 ```lm2
 fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Maps the first level index lookup to a given memory map. This will make reading big files faster, as the memory map will be used for looking up data pages instead of searching for the indices on the physical medium. When mapping, all affected indicies are found and the information is copied to the array.
+
+Whole file or only parts of it may be mapped. The index map will cover file contents from argument offset until and including arguments (offset+len). It is valid to map a longer range than the current file size.
+
+The map will then be populated when the file grows. On garbage collections and file data page movements, the map array will be automatically updated. Do not tamper with the map array, as this contains the references to the data pages.
+
+Modifying it from outside will corrupt any future readings using this file descriptor. The map will no longer be used when the file descriptor closed or the file is unmapped. This can be useful to get faster and more deterministic timing when reading large files, or when seeking and reading a lot within a file.
+
+</details>
 
 **C implementation:** [spiffs_hydrogen.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-1296)
 
@@ -738,6 +766,8 @@ Source: [spiffs.h:718](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 <a id="method-capi_fd36db41e0b707f7"></a>
 ## `SPIFFS_ix_map_entries_to_bytes`
+
+Utility function to amount of file data bytes that can be mapped when mapping a file with buffer having given number of spiffs_page_ix entries. See function SPIFFS_ix_map and SPIFFS_bytes_to_ix_map_entries.
 
 ### Arguments
 
@@ -751,8 +781,6 @@ Source: [spiffs.h:718](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
 ```
-
-Utility function to amount of file data bytes that can be mapped when mapping a file with buffer having given number of spiffs_page_ix entries. See function SPIFFS_ix_map and SPIFFS_bytes_to_ix_map_entries.
 
 **Result:** amount of file data in bytes that can be mapped given a map
 buffer having given amount of spiffs_page_ix entries
@@ -773,6 +801,8 @@ Source: [spiffs.h:781](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_9164d3b0c2a61b3a"></a>
 ## `SPIFFS_ix_remap`
 
+Moves the offset for the index map given in function SPIFFS_ix_map. Parts or all of the map buffer will repopulated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -786,8 +816,6 @@ Source: [spiffs.h:781](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
 ```
-
-Moves the offset for the index map given in function SPIFFS_ix_map. Parts or all of the map buffer will repopulated.
 
 **Native result:** `s32_t`.
 
@@ -807,6 +835,8 @@ Source: [spiffs.h:761](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_0a84ba82c555a96d"></a>
 ## `SPIFFS_ix_unmap`
 
+Unmaps the index lookup from this filehandle. All future readings will proceed as normal, requiring reading of the first level indices from physical media. The map and map buffer given in function SPIFFS_ix_map will no longer be referenced by spiffs. It is not strictly necessary to unmap a file before closing it, as closing a file will automatically unmap it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -819,8 +849,6 @@ Source: [spiffs.h:761](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
 ```
-
-Unmaps the index lookup from this filehandle. All future readings will proceed as normal, requiring reading of the first level indices from physical media. The map and map buffer given in function SPIFFS_ix_map will no longer be referenced by spiffs. It is not strictly necessary to unmap a file before closing it, as closing a file will automatically unmap it.
 
 **Native result:** `s32_t`.
 
@@ -840,6 +868,8 @@ Source: [spiffs.h:748](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_5cc8653fdc3557d3"></a>
 ## `SPIFFS_lseek`
 
+Moves the read/write file offset. Resulting offset is returned or negative if error. lseek(fs, fd, 0, SPIFFS_SEEK_CUR) will thus return current offset.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -854,8 +884,6 @@ Source: [spiffs.h:748](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_lseek ( spiffs * fs , spiffs_file fh , s32_t offs , int whence )
 ```
-
-Moves the read/write file offset. Resulting offset is returned or negative if error. lseek(fs, fd, 0, SPIFFS_SEEK_CUR) will thus return current offset.
 
 **Native result:** `s32_t`.
 
@@ -874,6 +902,8 @@ Source: [spiffs.h:473](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 <a id="method-capi_ba9e4ef8efb9bb83"></a>
 ## `SPIFFS_mount`
+
+Initializes the file system dynamic parameters and mounts the filesystem. If SPIFFS_USE_MAGIC is enabled the mounting may fail with SPIFFS_ERR_NOT_A_FS if the flash does not contain a recognizable file system. In this case, SPIFFS_format must be called prior to remounting.
 
 ### Arguments
 
@@ -894,8 +924,6 @@ Source: [spiffs.h:473](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t * fd_space , u32_t fd_space_size , void * cache , u32_t cache_size , spiffs_check_callback check_cb_f )
 ```
 
-Initializes the file system dynamic parameters and mounts the filesystem. If SPIFFS_USE_MAGIC is enabled the mounting may fail with SPIFFS_ERR_NOT_A_FS if the flash does not contain a recognizable file system. In this case, SPIFFS_format must be called prior to remounting.
-
 **Native result:** `s32_t`.
 
 **Call shape [`SPIFFS_mount`](../fs.lm2#L3970):**
@@ -914,6 +942,8 @@ Source: [spiffs.h:376](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_9f858b4a3277e95d"></a>
 ## `SPIFFS_mounted`
 
+Returns nonzero if spiffs is mounted, or zero if unmounted.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -925,8 +955,6 @@ Source: [spiffs.h:376](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 u8_t SPIFFS_mounted ( spiffs * fs )
 ```
-
-Returns nonzero if spiffs is mounted, or zero if unmounted.
 
 **Native result:** `u8_t`.
 
@@ -946,6 +974,8 @@ Source: [spiffs.h:636](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_7828c9983e54fee1"></a>
 ## `SPIFFS_open`
 
+Opens/creates a file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -960,8 +990,6 @@ Source: [spiffs.h:636](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags , spiffs_mode mode )
 ```
-
-Opens/creates a file.
 
 **Native result:** `spiffs_file`.
 
@@ -981,6 +1009,8 @@ Source: [spiffs.h:411](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_e73c615f884b2035"></a>
 ## `SPIFFS_open_by_dirent`
 
+Opens a file by given dir entry. Optimization purposes, when traversing a file system with SPIFFS_readdir a normal SPIFFS_open would need to traverse the filesystem again to find the file, whilst SPIFFS_open_by_dirent already knows where the file resides.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -995,8 +1025,6 @@ Source: [spiffs.h:411](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spiffs_flags flags , spiffs_mode mode )
 ```
-
-Opens a file by given dir entry. Optimization purposes, when traversing a file system with SPIFFS_readdir a normal SPIFFS_open would need to traverse the filesystem again to find the file, whilst SPIFFS_open_by_dirent already knows where the file resides.
 
 **Native result:** `spiffs_file`.
 
@@ -1016,6 +1044,8 @@ Source: [spiffs.h:422](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_6b5a3d4c7e487728"></a>
 ## `SPIFFS_open_by_page`
 
+Opens a file by given page index. Optimization purposes, opens a file by directly pointing to the page index in the spi flash. If the page index does not point to a file header SPIFFS_ERR_NOT_A_FILE is returned.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1030,8 +1060,6 @@ Source: [spiffs.h:422](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_flags flags , spiffs_mode mode )
 ```
-
-Opens a file by given page index. Optimization purposes, opens a file by directly pointing to the page index in the spi flash. If the page index does not point to a file header SPIFFS_ERR_NOT_A_FILE is returned.
 
 **Native result:** `spiffs_file`.
 
@@ -1051,6 +1079,8 @@ Source: [spiffs.h:437](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_9455808d5c3552c4"></a>
 ## `SPIFFS_opendir`
 
+Opens a directory stream corresponding to the given name. The stream is positioned at the first entry in the directory. On hydrogen builds the name argument is ignored as hydrogen builds always correspond to a flat file structure - no directories.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1064,8 +1094,6 @@ Source: [spiffs.h:437](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
 ```
-
-Opens a directory stream corresponding to the given name. The stream is positioned at the first entry in the directory. On hydrogen builds the name argument is ignored as hydrogen builds always correspond to a flat file structure - no directories.
 
 **Native result:** `spiffs_DIR *`.
 
@@ -1085,6 +1113,8 @@ Source: [spiffs.h:576](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_d2d4d784d9a22385"></a>
 ## `SPIFFS_probe_fs`
 
+Special function. This takes a spiffs config struct and returns the number of blocks this file system was formatted with. This function relies on that following info is set correctly in given config struct:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1097,7 +1127,16 @@ Source: [spiffs.h:576](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 s32_t SPIFFS_probe_fs ( spiffs_config * config )
 ```
 
-Special function. This takes a spiffs config struct and returns the number of blocks this file system was formatted with. This function relies on that following info is set correctly in given config struct:
+**Native result:** `s32_t`.
+
+**Call shape [`SPIFFS_probe_fs`](../fs.lm2#L4391):**
+
+```lm2
+fs\spiffs\SPIFFS_probe_fs(input_config)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 phys_addr, log_page_size, and log_block_size.
 
@@ -1121,13 +1160,7 @@ Note: this function is not protected with SPIFFS_LOCK and SPIFFS_UNLOCK
 macros. It returns the error code directly, instead of as read by
 SPIFFS_errno.
 
-**Native result:** `s32_t`.
-
-**Call shape [`SPIFFS_probe_fs`](../fs.lm2#L4391):**
-
-```lm2
-fs\spiffs\SPIFFS_probe_fs(input_config)
-```
+</details>
 
 **C implementation:** [spiffs_hydrogen.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=en#line-63)
 
@@ -1138,6 +1171,8 @@ Source: [spiffs.h:343](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 
 <a id="method-capi_5066c634cb8c45e1"></a>
 ## `SPIFFS_read`
+
+Reads from given filehandle.
 
 ### Arguments
 
@@ -1153,8 +1188,6 @@ Source: [spiffs.h:343](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 ```
-
-Reads from given filehandle.
 
 **Result:** number of bytes read, or -1 if error
 
@@ -1174,6 +1207,8 @@ Source: [spiffs.h:453](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_b4ad350957b1335f"></a>
 ## `SPIFFS_readdir`
 
+Reads a directory into given spifs_dirent struct.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1186,8 +1221,6 @@ Source: [spiffs.h:453](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * e )
 ```
-
-Reads a directory into given spifs_dirent struct.
 
 **Result:** null if error or end of stream, else given dirent is returned
 
@@ -1207,6 +1240,8 @@ Source: [spiffs.h:593](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_d73c4f68368b6d7d"></a>
 ## `SPIFFS_remove`
 
+Removes a file by path
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1219,8 +1254,6 @@ Source: [spiffs.h:593](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_remove ( spiffs * fs , const char * path )
 ```
-
-Removes a file by path
 
 **Native result:** `s32_t`.
 
@@ -1240,6 +1273,8 @@ Source: [spiffs.h:485](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_4fdf5f03beb3949b"></a>
 ## `SPIFFS_rename`
 
+Renames a file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1253,8 +1288,6 @@ Source: [spiffs.h:485](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
 ```
-
-Renames a file
 
 **Native result:** `s32_t`.
 
@@ -1274,6 +1307,8 @@ Source: [spiffs.h:538](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_f1174040a3d05cbb"></a>
 ## `SPIFFS_set_file_callback_func`
 
+Registers a callback function that keeps track on operations on file headers. Do note, that this callback is called from within internal spiffs mechanisms. Any operations on the actual file system being callbacked from in this callback will mess things up for sure - do not do this. This can be used to track where files are and move around during garbage collection, which in turn can be used to build location tables in ram. Used in conjuction with SPIFFS_open_by_page this may improve performance when opening a lot of files. Must be invoked after mount.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1286,8 +1321,6 @@ Source: [spiffs.h:538](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func )
 ```
-
-Registers a callback function that keeps track on operations on file headers. Do note, that this callback is called from within internal spiffs mechanisms. Any operations on the actual file system being callbacked from in this callback will mess things up for sure - do not do this. This can be used to track where files are and move around during garbage collection, which in turn can be used to build location tables in ram. Used in conjuction with SPIFFS_open_by_page this may improve performance when opening a lot of files. Must be invoked after mount.
 
 **Native result:** `s32_t`.
 
@@ -1307,6 +1340,8 @@ Source: [spiffs.h:700](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_3e398e7ee15d5ca2"></a>
 ## `SPIFFS_stat`
 
+Gets file status by path
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1320,8 +1355,6 @@ Source: [spiffs.h:700](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
 ```
-
-Gets file status by path
 
 **Native result:** `s32_t`.
 
@@ -1341,6 +1374,8 @@ Source: [spiffs.h:508](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_fd1061728c57b3a0"></a>
 ## `SPIFFS_tell`
 
+Get position in file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1353,8 +1388,6 @@ Source: [spiffs.h:508](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
 ```
-
-Get position in file.
 
 **Native result:** `s32_t`.
 
@@ -1374,6 +1407,8 @@ Source: [spiffs.h:693](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_bc3e2686f725ce0d"></a>
 ## `SPIFFS_unmount`
 
+Unmounts the file system. All file handles will be flushed of any cached writes and closed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1383,8 +1418,6 @@ Source: [spiffs.h:693](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 void SPIFFS_unmount ( spiffs * fs )
 ```
-
-Unmounts the file system. All file handles will be flushed of any cached writes and closed.
 
 **Native result:** `void`.
 
@@ -1404,6 +1437,8 @@ Source: [spiffs.h:396](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_ecabda1cb65f9601"></a>
 ## `SPIFFS_update_meta`
 
+Updates file's metadata
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1417,8 +1452,6 @@ Source: [spiffs.h:396](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
 ```
-
-Updates file's metadata
 
 **Native result:** `s32_t`.
 
@@ -1438,6 +1471,8 @@ Source: [spiffs.h:547](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_9c3719bb0e0fe071"></a>
 ## `SPIFFS_vis`
 
+Prints out a visualization of the filesystem.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1449,8 +1484,6 @@ Source: [spiffs.h:547](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_vis ( spiffs * fs )
 ```
-
-Prints out a visualization of the filesystem.
 
 **Native result:** `s32_t`.
 
@@ -1470,6 +1503,8 @@ Source: [spiffs.h:796](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 <a id="method-capi_9d3ee9e9dc17d877"></a>
 ## `SPIFFS_write`
 
+Writes to given filehandle.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1484,8 +1519,6 @@ Source: [spiffs.h:796](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867f
 ```c
 s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 ```
-
-Writes to given filehandle.
 
 **Result:** number of bytes written, or -1 if error
 

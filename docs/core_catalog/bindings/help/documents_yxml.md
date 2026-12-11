@@ -31,6 +31,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_23a6863cfadd7c26"></a>
 ## `yxml_eof`
 
+May be called after the last character has been given to yxml_parse(). Returns YXML_OK if the XML document is valid, YXML_EEOF otherwise. Using this function isn't really necessary, but can be used to detect documents that don't end correctly. In particular, an error is returned when the XML document did not contain a (complete) root element, or when the document ended while in a comment or processing instruction.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -42,8 +44,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 yxml_ret_t yxml_eof ( yxml_t * )
 ```
-
-May be called after the last character has been given to yxml_parse(). Returns YXML_OK if the XML document is valid, YXML_EEOF otherwise. Using this function isn't really necessary, but can be used to detect documents that don't end correctly. In particular, an error is returned when the XML document did not contain a (complete) root element, or when the document ended while in a comment or processing instruction.
 
 **Native result:** `yxml_ret_t`.
 
@@ -124,6 +124,8 @@ Source: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0a12629201f8dfec"></a>
 ## `yxml_symlen`
 
+Returns the length of the element name (x->elem), attribute name (x->attr), or PI name (x->pi). This function should ONLY be used directly after the YXML_ELEMSTART, YXML_ATTRSTART or YXML_PISTART (respectively) tokens have been returned by yxml_parse(), calling this at any other time may not give the correct results. This function should also NOT be used on strings other than x->elem, x->attr or x->pi.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -136,8 +138,6 @@ Source: [yxml.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 static inline size_t yxml_symlen ( yxml_t * x , const char * s )
 ```
-
-Returns the length of the element name (x->elem), attribute name (x->attr), or PI name (x->pi). This function should ONLY be used directly after the YXML_ELEMSTART, YXML_ATTRSTART or YXML_PISTART (respectively) tokens have been returned by yxml_parse(), calling this at any other time may not give the correct results. This function should also NOT be used on strings other than x->elem, x->attr or x->pi.
 
 **Native result:** `size_t`.
 

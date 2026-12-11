@@ -36,6 +36,8 @@ InitialChecksum:
 <a id="method-capi_6517eaa0e95eb228"></a>
 ## `canard_destroy`
 
+Приложение должно уничтожить все подписки, прежде чем вызывать это (это утверждается). Приложение также должно освободить все сохраненные представления frame TX, прежде чем вызывать это. queue TX будет очищена автоматически, если она не пуста.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -45,8 +47,6 @@ InitialChecksum:
 ```c
 void canard_destroy ( canard_t * const self )
 ```
-
-Приложение должно уничтожить все подписки, прежде чем вызывать это (это утверждается). Приложение также должно освободить все сохраненные представления frame TX, прежде чем вызывать это. queue TX будет очищена автоматически, если она не пуста.
 
 **Нативный результат:** `void`.
 
@@ -79,6 +79,8 @@ if: releasePending
 <a id="method-capi_73fbbec55f05cc4f"></a>
 ## `canard_find_subscription`
 
+Возвращает установленную подписку, если она найдена, в противном случае NULL. Недопустимые значения типа также возвращают NULL. Сложность — это время регистрации в наборе подписок запрошенного типа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -92,8 +94,6 @@ if: releasePending
 ```c
 canard_subscription_t * canard_find_subscription ( const canard_t * const self , const canard_kind_t kind , const uint16_t port_id )
 ```
-
-Возвращает установленную подписку, если она найдена, в противном случае NULL. Недопустимые значения типа также возвращают NULL. Сложность — это время регистрации в наборе подписок запрошенного типа.
 
 **Нативный результат:** `canard_subscription_t *`.
 
@@ -113,6 +113,8 @@ net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
 <a id="method-capi_458b5233f44f5823"></a>
 ## `canard_ingest_frame`
 
+True, если обработка прошла успешно, и false, если какой-либо из argument недействителен. О других сбоях сообщают счетчики. Эту function не следует вызывать из callback. callback подписки могут выполняться синхронно до возврата этой function. lifetime can_data может закончиться после возврата этой function. Доминирующими затратами в устойчивом состоянии являются поиск по подписке/сеансу во время регистрации; memory RX выделяется только тогда, когда требуется новое состояние, а владение payload нескольких frame передается через источник.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -128,8 +130,6 @@ net\can\libcanard\canard_find_subscription(input_self input_kind input_port_id)
 ```c
 bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp , const uint_least8_t iface_index , const uint32_t extended_can_id , const canard_bytes_t can_data )
 ```
-
-True, если обработка прошла успешно, и false, если какой-либо из argument недействителен. О других сбоях сообщают счетчики. Эту function не следует вызывать из callback. callback подписки могут выполняться синхронно до возврата этой function. lifetime can_data может закончиться после возврата этой function. Доминирующими затратами в устойчивом состоянии являются поиск по подписке/сеансу во время регистрации; memory RX выделяется только тогда, когда требуется новое состояние, а владение payload нескольких frame передается через источник.
 
 **Нативный результат:** `bool`.
 
@@ -208,6 +208,8 @@ ReadCanardKindVersion:
 <a id="method-capi_076a70152a96d111"></a>
 ## `canard_new`
 
+queue TX совместно используется всеми резервными интерфейсами с дедупликацией (каждый frame ставится в queue только один раз). Таким образом, установленная здесь мощность представляет собой общую мощность всех интерфейсов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -225,29 +227,6 @@ ReadCanardKindVersion:
 ```c
 bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable , const canard_mem_set_t memory , const uint_least8_t iface_bitmap , const size_t tx_queue_capacity , const uint64_t prng_seed , const size_t filter_count )
 ```
-
-queue TX совместно используется всеми резервными интерфейсами с дедупликацией (каждый frame ставится в queue только один раз). Таким образом, установленная здесь мощность представляет собой общую мощность всех интерфейсов.
-
-Начальное число PRNG должно быть уникальным для каждого узла в сети; это может быть постоянное значение.
-При отсутствии истинного RNG хороший способ получить начальное значение — использовать уникальный аппаратный идентификатор, хешированный до bit 64 с хорошим хэшем, например rapidhash.
-
-Локальный узел ID будет выбран случайным образом по умолчанию, и stack будет контролировать сеть на предмет занятости узла ID.
-и коллизии, и автоматически перейдет на свободный узел ID, если коллизия будет обнаружена.
-Если требуется ручное распределение, используйте соответствующую function для установки узла ID после инициализации.
-
-Счетчик фильтров — это количество приемных фильтров, которые может использовать stack. Можно передать нулевые фильтры, если фильтрация не нужна/не поддерживается. Когда количество активных подписок превышает количество
-доступные фильтры, осуществляется объединение фильтров, которое, однако, имеет высокую сложность; поэтому рекомендуется, чтобы количество фильтров было либо достаточно большим, чтобы вместить все подписки, либо достаточно небольшим, состоящим из однозначных чисел, когда нагрузка объединения остается низкой. Конфигурация фильтра пересчитывается и применяется при каждом poll() после изменения набора подписок или локального узла ID.
-
-Использование heap в устойчивом состоянии составляет O (передачи TX в очереди + frame TX в очереди + активные сеансы RX + слоты RX).
-Каждый слот RX ограничен экстентом подписки; перерасчет фильтра может доминировать только в том случае, если необходимо слияние.
-
-режим CAN FD выбран по умолчанию для исходящих frame; переопределите flag fd, чтобы изменить режим, если это необходимо.
-
-iface_bitmap — набор интерфейсов, доступных на этом узле; к каждому interface bitmap при постановке в очередь применяется побитовое AND с iface_bitmap,
-поэтому передача, предназначенная только для недоступных интерфейсов, нигде не ставится в очередь. Ноль делает узел доступным только для прослушивания (без TX).
-Он может использовать только младшие bit CANARD_IFACE_COUNT.
-
-Возвращает true в случае успеха и false, если какой-либо из parameter недействителен.
 
 **Нативный результат:** `bool`.
 
@@ -271,6 +250,32 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Начальное число PRNG должно быть уникальным для каждого узла в сети; это может быть постоянное значение.
+При отсутствии истинного RNG хороший способ получить начальное значение — использовать уникальный аппаратный идентификатор, хешированный до bit 64 с хорошим хэшем, например rapidhash.
+
+Локальный узел ID будет выбран случайным образом по умолчанию, и stack будет контролировать сеть на предмет занятости узла ID.
+и коллизии, и автоматически перейдет на свободный узел ID, если коллизия будет обнаружена.
+Если требуется ручное распределение, используйте соответствующую function для установки узла ID после инициализации.
+
+Счетчик фильтров — это количество приемных фильтров, которые может использовать stack. Можно передать нулевые фильтры, если фильтрация не нужна/не поддерживается. Когда количество активных подписок превышает количество
+доступные фильтры, осуществляется объединение фильтров, которое, однако, имеет высокую сложность; поэтому рекомендуется, чтобы количество фильтров было либо достаточно большим, чтобы вместить все подписки, либо достаточно небольшим, состоящим из однозначных чисел, когда нагрузка объединения остается низкой. Конфигурация фильтра пересчитывается и применяется при каждом poll() после изменения набора подписок или локального узла ID.
+
+Использование heap в устойчивом состоянии составляет O (передачи TX в очереди + frame TX в очереди + активные сеансы RX + слоты RX).
+Каждый слот RX ограничен экстентом подписки; перерасчет фильтра может доминировать только в том случае, если необходимо слияние.
+
+режим CAN FD выбран по умолчанию для исходящих frame; переопределите flag fd, чтобы изменить режим, если это необходимо.
+
+iface_bitmap — набор интерфейсов, доступных на этом узле; к каждому interface bitmap при постановке в очередь применяется побитовое AND с iface_bitmap,
+поэтому передача, предназначенная только для недоступных интерфейсов, нигде не ставится в очередь. Ноль делает узел доступным только для прослушивания (без TX).
+Он может использовать только младшие bit CANARD_IFACE_COUNT.
+
+Возвращает true в случае успеха и false, если какой-либо из parameter недействителен.
+
+</details>
+
 **Реализация C:** [canard.c:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1964)
 
 Источник: [canard.h:363](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L363) · [canard.h:391](https://github.com/OpenCyphal/libcanard/blob/f82291298ef19cf2ae1abee75007a5d8fae83801/libcanard/canard.h#L391) · [canard.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libcanard/libcanard/canard.h#L363)
@@ -280,6 +285,8 @@ if: flag
 
 <a id="method-capi_f2b5fba630c4bf1f"></a>
 ## `canard_pending_ifaces`
+
+Возвращает растровое изображение интерфейсов, ожидающих передачи. Это полезно для мультиплексирования IO.
 
 ### Аргументы
 
@@ -292,8 +299,6 @@ if: flag
 ```c
 uint_least8_t canard_pending_ifaces ( const canard_t * const self )
 ```
-
-Возвращает растровое изображение интерфейсов, ожидающих передачи. Это полезно для мультиплексирования IO.
 
 **Нативный результат:** `uint_least8_t`.
 
@@ -313,6 +318,8 @@ net\can\libcanard\canard_pending_ifaces(input_self)
 <a id="method-capi_0fa886432a59bebe"></a>
 ## `canard_poll`
 
+Это необходимо периодически вызывать, чтобы обеспечить живость. function должна вызываться как можно скорее, как только любой из интерфейсов, для которых имеются ожидающие исходящие передачи, станет доступным для записи, и не реже, чем раз в несколько миллисекунд. Частота вызовов определяет разрешение обработки крайнего срока. Работа пропорциональна истекшей/ожидающей работе TX; грязные фильтры RX могут привести к увеличению единовременной платы в зависимости от подписки. Здесь также предпринимаются попытки отложенной реконфигурации аппаратного фильтра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -323,8 +330,6 @@ net\can\libcanard\canard_pending_ifaces(input_self)
 ```c
 void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bitmap )
 ```
-
-Это необходимо периодически вызывать, чтобы обеспечить живость. function должна вызываться как можно скорее, как только любой из интерфейсов, для которых имеются ожидающие исходящие передачи, станет доступным для записи, и не реже, чем раз в несколько миллисекунд. Частота вызовов определяет разрешение обработки крайнего срока. Работа пропорциональна истекшей/ожидающей работе TX; грязные фильтры RX могут привести к увеличению единовременной платы в зависимости от подписки. Здесь также предпринимаются попытки отложенной реконфигурации аппаратного фильтра.
 
 **Нативный результат:** `void`.
 
@@ -381,6 +386,8 @@ net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitma
 <a id="method-capi_e58831eb81f471a7"></a>
 ## `canard_publish_16b`
 
+Поставьте в очередь передачу сообщений на указанных интерфейсах. Используйте CANARD_IFACE_BITMAP_ALL для отправки на все интерфейсы. Bitmap объединяется побитовой операцией AND с доступными интерфейсами узла, установленными в init; передача, нацеленная на отсутствие доступного интерфейса, нигде не ставится в очередь, и возвращается false. Порядок сообщений, наблюдаемый на шине, гарантируется для каждого субъекта до тех пор, пока приоритет более поздних сообщений не выше (в численном отношении не ниже), чем у более ранних сообщений. context передается в function vtable tx().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -400,14 +407,6 @@ net\can\libcanard\canard_publish_13b(input_self input_deadline input_iface_bitma
 bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Поставьте в очередь передачу сообщений на указанных интерфейсах. Используйте CANARD_IFACE_BITMAP_ALL для отправки на все интерфейсы. Bitmap объединяется побитовой операцией AND с доступными интерфейсами узла, установленными в init; передача, нацеленная на отсутствие доступного интерфейса, нигде не ставится в очередь, и возвращается false. Порядок сообщений, наблюдаемый на шине, гарантируется для каждого субъекта до тех пор, пока приоритет более поздних сообщений не выше (в численном отношении не ниже), чем у более ранних сообщений. context передается в function vtable tx().
-
-Стоимость примерно линейна в зависимости от количества отправленных frame банки плюс индексация queue во время регистрации.
-Использование memory составляет один object передачи TX плюс один общий object frame TX на каждый выпущенный frame банки.
-
-Возвращает true в случае успеха; false при недопустимых argument, исчерпании queue OOM, TX  или отсутствии доступного интерфейса.
-См. err.oom и err.tx_capacity для OOM/сбоев емкости; падение, поскольку ни один запрошенный интерфейс не доступен, не увеличивает счетчик.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`canard_publish_16b`](../net.lm2#L1645):**
@@ -415,6 +414,17 @@ bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , c
 ```lm2
 net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Стоимость примерно линейна в зависимости от количества отправленных frame банки плюс индексация queue во время регистрации.
+Использование memory составляет один object передачи TX плюс один общий object frame TX на каждый выпущенный frame банки.
+
+Возвращает true в случае успеха; false при недопустимых argument, исчерпании queue OOM, TX  или отсутствии доступного интерфейса.
+См. err.oom и err.tx_capacity для OOM/сбоев емкости; падение, поскольку ни один запрошенный интерфейс не доступен, не увеличивает счетчик.
+
+</details>
 
 **Реализация C:** [canard.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-881)
 
@@ -426,6 +436,8 @@ net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitma
 <a id="method-capi_e3ddba7cf40ddc84"></a>
 ## `canard_refcount_dec`
 
+Выпустите frame TX, сохраненный ранее. self должен владеть базовым ресурсом tx_frame. Это не применимо к представлениям payload RX.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -436,8 +448,6 @@ net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitma
 ```c
 void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
 ```
-
-Выпустите frame TX, сохраненный ранее. self должен владеть базовым ресурсом tx_frame. Это не применимо к представлениям payload RX.
 
 **Нативный результат:** `void`.
 
@@ -470,6 +480,8 @@ if: hasItem
 <a id="method-capi_e575c723ba17d47c"></a>
 ## `canard_refcount_inc`
 
+Сохраните представление frame TX, полученное из tx(), чтобы оно могло пережить callback и запись в queue TX. Сохраненное представление должно быть освобождено до вызова canard_destroy() на instance-владельце. Это не применимо к представлениям payload RX.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -479,8 +491,6 @@ if: hasItem
 ```c
 void canard_refcount_inc ( const canard_bytes_t obj )
 ```
-
-Сохраните представление frame TX, полученное из tx(), чтобы оно могло пережить callback и запись в queue TX. Сохраненное представление должно быть освобождено до вызова canard_destroy() на instance-владельце. Это не применимо к представлениям payload RX.
 
 **Нативный результат:** `void`.
 
@@ -499,6 +509,8 @@ net\can\libcanard\canard_refcount_inc(input_obj)
 
 <a id="method-capi_f80451e2c334d396"></a>
 ## `canard_request`
+
+Поставить запрос на обслуживание на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
 ### Аргументы
 
@@ -519,8 +531,6 @@ net\can\libcanard\canard_refcount_inc(input_obj)
 bool canard_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Поставить запрос на обслуживание на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`canard_request`](../net.lm2#L1528):**
@@ -538,6 +548,8 @@ net\can\libcanard\canard_request(input_self input_deadline input_priority input_
 
 <a id="method-capi_ad6fb6be0c2e7b5c"></a>
 ## `canard_respond`
+
+Поставить в очередь ответ службы на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
 
 ### Аргументы
 
@@ -558,8 +570,6 @@ net\can\libcanard\canard_request(input_self input_deadline input_priority input_
 bool canard_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Поставить в очередь ответ службы на всех ifaces; другая семантика, режимы сбоя и модель memory соответствуют canard_publish().
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`canard_respond`](../net.lm2#L1503):**
@@ -578,6 +588,8 @@ net\can\libcanard\canard_respond(input_self input_deadline input_priority input_
 <a id="method-capi_746362f4d7058aec"></a>
 ## `canard_set_node_id`
 
+Его можно вызвать после инициализации, чтобы вручную назначить нужный узел — ID. Это не отключает мониторинг занятости/столкновений; назначенный ID будет изменен, если будет обнаружено столкновение. Начатые многокадровые продолжения TX отменяются, а реконфигурация фильтра запланирована на следующий canard_poll(). Анонимный узел ID не разрешен. Ноль подходит только в том случае, если не требуется совместимость с устаревшим протоколом. Возвращает false, если какой-либо из argument недействителен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -590,8 +602,6 @@ net\can\libcanard\canard_respond(input_self input_deadline input_priority input_
 ```c
 bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )
 ```
-
-Его можно вызвать после инициализации, чтобы вручную назначить нужный узел — ID. Это не отключает мониторинг занятости/столкновений; назначенный ID будет изменен, если будет обнаружено столкновение. Начатые многокадровые продолжения TX отменяются, а реконфигурация фильтра запланирована на следующий canard_poll(). Анонимный узел ID не разрешен. Ноль подходит только в том случае, если не требуется совместимость с устаревшим протоколом. Возвращает false, если какой-либо из argument недействителен.
 
 **Нативный результат:** `bool`.
 
@@ -660,6 +670,8 @@ net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subje
 <a id="method-capi_9818ddd012a577a6"></a>
 ## `canard_subscribe_16b`
 
+Зарегистрируйте новую подписку на тему с 13-bit или 16-bit ID. На каждую тему может быть не более одной подписки — ID под каждый размер ID; Идентификаторы разных размеров не конфликтуют. instance подписки нельзя перемещать во время использования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -677,13 +689,6 @@ net\can\libcanard\canard_subscribe_13b(input_self input_subscription input_subje
 canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
 ```
 
-Зарегистрируйте новую подписку на тему с 13-bit или 16-bit ID. На каждую тему может быть не более одной подписки — ID под каждый размер ID; Идентификаторы разных размеров не конфликтуют. instance подписки нельзя перемещать во время использования.
-
-Экстент определяет максимальный размер сообщения, которое может быть получено от субъекта; более длинные сообщения будут усекаться в соответствии с неявным правилом усечения (см. Спецификацию).
-Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию.
-
-Возвращает переданную подписку в случае успеха, действующую подписку, если уже существует подписка на тот же предмет, или NULL, если какой-либо из argument недействителен. Забивает пройденную подписку при сбое.
-
 **Нативный результат:** `canard_subscription_t *`.
 
 **Форма вызова [`canard_subscribe_16b`](../net.lm2#L1371):**
@@ -691,6 +696,16 @@ canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_su
 ```lm2
 net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Экстент определяет максимальный размер сообщения, которое может быть получено от субъекта; более длинные сообщения будут усекаться в соответствии с неявным правилом усечения (см. Спецификацию).
+Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию.
+
+Возвращает переданную подписку в случае успеха, действующую подписку, если уже существует подписка на тот же предмет, или NULL, если какой-либо из argument недействителен. Забивает пройденную подписку при сбое.
+
+</details>
 
 **Реализация C:** [canard.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-1790)
 
@@ -701,6 +716,8 @@ net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subje
 
 <a id="method-capi_33b0b9606b7943bd"></a>
 ## `canard_subscribe_request`
+
+Одноадресные передачи в Cyphal/can v1.1 должны моделироваться как запросы к сервису-ID 511,  с array элементов 128 счетчиков передачи-ID, по одному на каждый удаленный компьютер. Для удовлетворения требований дедупликации требуется некоторый большой ненулевой timeout передачи-ID. Это выходит за рамки данной библиотеки, поэтому здесь не реализовано. Для каждой услуги может быть не более одной подписки по запросу — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
 ### Аргументы
 
@@ -718,8 +735,6 @@ net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subje
 ```c
 canard_subscription_t * canard_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
 ```
-
-Одноадресные передачи в Cyphal/can v1.1 должны моделироваться как запросы к сервису-ID 511,  с array элементов 128 счетчиков передачи-ID, по одному на каждый удаленный компьютер. Для удовлетворения требований дедупликации требуется некоторый большой ненулевой timeout передачи-ID. Это выходит за рамки данной библиотеки, поэтому здесь не реализовано. Для каждой услуги может быть не более одной подписки по запросу — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
 **Нативный результат:** `canard_subscription_t *`.
 
@@ -739,6 +754,8 @@ net\can\libcanard\canard_subscribe_request(input_self input_subscription input_s
 <a id="method-capi_9b821bbc59d88c26"></a>
 ## `canard_subscribe_response`
 
+На каждую услугу может быть не более одной подписки на ответ — ID. Передачи ответов обязательно имеют нулевое timeout передачи — ID: https://github.com/OpenCyphal/libcanard/issues/247. Обновления подписки записываются во время журнала; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -754,8 +771,6 @@ net\can\libcanard\canard_subscribe_request(input_self input_subscription input_s
 ```c
 canard_subscription_t * canard_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_subscription_vtable_t * const vtable )
 ```
-
-На каждую услугу может быть не более одной подписки на ответ — ID. Передачи ответов обязательно имеют нулевое timeout передачи — ID: https://github.com/OpenCyphal/libcanard/issues/247. Обновления подписки записываются во время журнала; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
 **Нативный результат:** `canard_subscription_t *`.
 
@@ -775,6 +790,8 @@ net\can\libcanard\canard_subscribe_response(input_self input_subscription input_
 <a id="method-capi_273567bd55378b53"></a>
 ## `canard_unsubscribe`
 
+Это можно использовать для отмены всех видов подписок, в т.ч. v0. Сложность зависит от времени регистрации в наборе подписок плюс линейно от количества принадлежащих ему удаленных сеансов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -785,8 +802,6 @@ net\can\libcanard\canard_subscribe_response(input_self input_subscription input_
 ```c
 void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const subscription )
 ```
-
-Это можно использовать для отмены всех видов подписок, в т.ч. v0. Сложность зависит от времени регистрации в наборе подписок плюс линейно от количества принадлежащих ему удаленных сеансов.
 
 **Нативный результат:** `void`.
 
@@ -806,6 +821,8 @@ net\can\libcanard\canard_unsubscribe(input_self input_subscription)
 <a id="method-capi_15f79afcd27ddaef"></a>
 ## `canard_v0_crc_seed_from_data_type_signature`
 
+Вычисляет контрольную сумму CRC-16/CCITT-FALSE  signature datatype в byte order с прямым byte order. Это значение затем используется для заполнения передачи CRC для передач UAVCAN v0 и DroneCAN.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -817,8 +834,6 @@ net\can\libcanard\canard_unsubscribe(input_self input_subscription)
 ```c
 uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_signature )
 ```
-
-Вычисляет контрольную сумму CRC-16/CCITT-FALSE  signature datatype в byte order с прямым byte order. Это значение затем используется для заполнения передачи CRC для передач UAVCAN v0 и DroneCAN.
 
 **Нативный результат:** `uint16_t`.
 
@@ -837,6 +852,8 @@ net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_si
 
 <a id="method-capi_27e9f985243c6dff"></a>
 ## `canard_v0_publish`
+
+--------------------------------- UAVCAN v0 и устаревшая совместимость DroneCAN API ---------------------------------
 
 ### Аргументы
 
@@ -858,7 +875,16 @@ net\can\libcanard\canard_v0_crc_seed_from_data_type_signature(input_data_type_si
 bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t data_type_id , const uint16_t crc_seed , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
---------------------------------- UAVCAN v0 и устаревшая совместимость DroneCAN API ---------------------------------
+**Нативный результат:** `bool`.
+
+**Форма вызова [`canard_v0_publish`](../net.lm2#L1673):**
+
+```lm2
+net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Внимание: из-за конструкции v0 проблема определения версии протокола для правильного анализа frame при многокадровой передаче неразрешима без наложения ограничений на конфигурацию сети.
 
@@ -885,13 +911,7 @@ Interface bitmap объединяется побитовой операцией 
 Возвращает true в случае успеха; false при недопустимых argument, исчерпании queue OOM, TX  или отсутствии доступного интерфейса.
 Требуется ненулевой локальный узел ID.
 
-**Нативный результат:** `bool`.
-
-**Форма вызова [`canard_v0_publish`](../net.lm2#L1673):**
-
-```lm2
-net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
-```
+</details>
 
 **Реализация C:** [canard.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=ru#line-986)
 
@@ -902,6 +922,8 @@ net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap
 
 <a id="method-capi_83b69a62541fde90"></a>
 ## `canard_v0_request`
+
+Поставьте в очередь запрос на обслуживание устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
 ### Аргументы
 
@@ -923,8 +945,6 @@ net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap
 bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Поставьте в очередь запрос на обслуживание устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`canard_v0_request`](../net.lm2#L1583):**
@@ -942,6 +962,8 @@ net\can\libcanard\canard_v0_request(input_self input_deadline input_priority inp
 
 <a id="method-capi_c407748969543ebf"></a>
 ## `canard_v0_respond`
+
+Поставьте в очередь ответ службы устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
 
 ### Аргументы
 
@@ -963,8 +985,6 @@ net\can\libcanard\canard_v0_request(input_self input_deadline input_priority inp
 bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Поставьте в очередь ответ службы устаревшей версии 0 на всех интерфейсах. Требуются ненулевой локальный узел ID и ненулевой целевой узел ID; другая семантика TX соответствует canard_v0_publish().
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`canard_v0_respond`](../net.lm2#L1556):**
@@ -982,6 +1002,8 @@ net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority inp
 
 <a id="method-capi_e5d59546f2ec7acf"></a>
 ## `canard_v0_subscribe`
+
+Зарегистрируйте подписку на сообщения устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b(). Анонимные сообщения v0 содержат только младшие bit datatype 2 ID, поэтому их может принимать только data_type_id в [0,3] .
 
 ### Аргументы
 
@@ -1001,8 +1023,6 @@ net\can\libcanard\canard_v0_respond(input_self input_deadline input_priority inp
 canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
 ```
 
-Зарегистрируйте подписку на сообщения устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b(). Анонимные сообщения v0 содержат только младшие bit datatype 2 ID, поэтому их может принимать только data_type_id в [0,3] .
-
 **Нативный результат:** `canard_subscription_t *`.
 
 **Форма вызова [`canard_v0_subscribe`](../net.lm2#L1396):**
@@ -1020,6 +1040,8 @@ net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_t
 
 <a id="method-capi_73faa8fb783953bc"></a>
 ## `canard_v0_subscribe_request`
+
+Зарегистрируйте подписку на запрос устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
 ### Аргументы
 
@@ -1039,8 +1061,6 @@ net\can\libcanard\canard_v0_subscribe(input_self input_subscription input_data_t
 canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
 ```
 
-Зарегистрируйте подписку на запрос устаревшей версии 0. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
-
 **Нативный результат:** `canard_subscription_t *`.
 
 **Форма вызова [`canard_v0_subscribe_request`](../net.lm2#L1441):**
@@ -1059,6 +1079,8 @@ net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription inpu
 <a id="method-capi_842d7fafd0c42c74"></a>
 ## `canard_v0_subscribe_response`
 
+Зарегистрируйте подписку на ответ устаревшей версии 0. Передачи ответов обязательно имеют нулевой timeout передачи — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1075,8 +1097,6 @@ net\can\libcanard\canard_v0_subscribe_request(input_self input_subscription inpu
 ```c
 canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_subscription_vtable_t * const vtable )
 ```
-
-Зарегистрируйте подписку на ответ устаревшей версии 0. Передачи ответов обязательно имеют нулевой timeout передачи — ID. Обновления подписки сохраняются в журнале; состояние каждого удаленного сеанса RX выделяется лениво по требованию. Семантика возврата соответствует canard_subscribe_16b().
 
 **Нативный результат:** `canard_subscription_t *`.
 

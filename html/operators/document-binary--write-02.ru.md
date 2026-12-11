@@ -100,6 +100,17 @@
   document\binary\mpack\mpack_finish_array(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его следует вызывать только после соответствующего вызова mpack_start_array() и после записи содержимого array.
+
+  В режиме отладки (или если MPACK_WRITE_TRACKING не 0) будет отслеживаться запись, чтобы гарантировать запись правильного количества элементов.
+
+  см.: mpack_start_array()
+
+  </details>
+
   **Реализация в заголовке:** [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-742)
 
   Источник: [mpack-writer.h:731](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L731) · [mpack-writer.h:742](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L742)
@@ -117,6 +128,17 @@
   ```lm2
   document\binary\mpack\mpack_finish_map(input_writer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его следует вызывать только после соответствующего вызова mpack_start_map() и после записи содержимого карты.
+
+  В режиме отладки (или если MPACK_WRITE_TRACKING не 0) будет отслеживаться запись, чтобы гарантировать запись правильного количества элементов.
+
+  см.: mpack_start_map()
+
+  </details>
 
   **Реализация в заголовке:** [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-758)
 
@@ -136,6 +158,18 @@
   document\binary\mpack\mpack_start_array(input_writer input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После этого должны следовать элементы `count`, и после завершения необходимо вызвать mpack_finish_array().
+
+  Если вы не знаете заранее количество записываемых элементов, вместо этого вызовите mpack_build_array().
+
+  см.: mpack_finish_array()
+  см.: mpack_build_array() для автоматического подсчета количества элементов.
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1143)
 
   Источник: [mpack-writer.h:676](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L676) · [mpack-writer.h:688](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L688)
@@ -153,6 +187,20 @@
   ```lm2
   document\binary\mpack\mpack_start_map(input_writer input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После этого должны следовать элементы `count * 2`, и после завершения необходимо вызвать mpack_finish_map().
+
+  Если вы не знаете заранее количество записываемых элементов, вызовите вместо этого mpack_build_map().
+
+  Помните, что хотя элементы карты в MessagePack упорядочены неявно, в JSON они не упорядочены. Если вам нужно, чтобы элементы считывались обратно в том порядке, в котором они записаны, рассмотрите возможность использования вместо этого array.
+
+  см.: mpack_finish_map()
+  см.: mpack_build_map() для автоматического подсчета количества пар ключ/значение.
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1150)
 
@@ -1160,6 +1208,18 @@ WriteCounter:
   document\binary\mpack\mpack_finish_bin(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его следует вызывать только после соответствующего вызова mpack_start_bin() и после записи двоичных byte с помощью mpack_write_bytes().
+
+  Это будет отслеживать записи, чтобы гарантировать, что записано правильное количество byte.
+
+  см.: mpack_start_bin()
+  см.: mpack_write_bytes()
+
+  </details>
+
   **Реализация в заголовке:** [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1050)
 
   Источник: [mpack-writer.h:1039](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1039) · [mpack-writer.h:1050](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1050)
@@ -1178,6 +1238,20 @@ WriteCounter:
   document\binary\mpack\mpack_finish_ext(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его следует вызывать только после соответствующего вызова mpack_start_bin() и после записи двоичных byte с помощью mpack_write_bytes().
+
+  Это будет отслеживать записи, чтобы гарантировать, что записано правильное количество byte.
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  см.: mpack_start_ext()
+  см.: mpack_write_bytes()
+
+  </details>
+
   **Реализация в заголовке:** [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1068)
 
   Источник: [mpack-writer.h:1055](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1055) · [mpack-writer.h:1068](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1068)
@@ -1195,6 +1269,18 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_finish_str(input_writer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его следует вызывать только после соответствующего вызова mpack_start_str() и после записи byte string с помощью mpack_write_bytes().
+
+  Это будет отслеживать записи, чтобы гарантировать запись правильного количества элементов.
+
+  см.: mpack_start_str()
+  см.: mpack_write_bytes()
+
+  </details>
 
   **Реализация в заголовке:** [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1035)
 
@@ -1232,6 +1318,15 @@ WriteCounter:
   document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type расширений [0, 127] a доступны для type, специфичных для приложения. type расширений [-128, -1] a зарезервированы для будущих расширений MessagePack.
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1209)
 
   Источник: [mpack-writer.h:987](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L987) · [mpack-writer.h:997](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L997)
@@ -1249,6 +1344,15 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_start_str(input_writer input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтобы записать всю string сразу, используйте вместо этого mpack_write_str() или mpack_write_cstr().
+
+  MPack не заботится о базовой кодировке, но настоятельно рекомендуется использовать UTF-8 , особенно для совместимости с JSON.
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1196)
 
@@ -1268,6 +1372,15 @@ WriteCounter:
   document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для потоковой передачи двоичного объекта по частям используйте вместо этого mpack_start_bin().
+
+  Вам не следует вызывать mpack_finish_bin() после этого вызова; это выполняет как старт, так и финиш.
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1303)
 
   Источник: [mpack-writer.h:930](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L930) · [mpack-writer.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L938)
@@ -1285,6 +1398,26 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его можно вызывать несколько раз для записи данных порциями, если общее количество записанных byte соответствует счетчику, указанному при запуске составного type.
+
+  По завершении необходимо вызвать соответствующую function mpack_finish_*().
+
+  Чтобы сразу записать целую string, двоичный объект или type расширения, используйте вместо этого одну из function mpack_write_*().
+
+  см.: mpack_write_tag()
+  см.: mpack_start_str()
+  см.: mpack_start_bin()
+  см.: mpack_start_ext()
+  см.: mpack_finish_str()
+  см.: mpack_finish_bin()
+  см.: mpack_finish_ext()
+  см.: mpack_finish_type()
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1319)
 
@@ -1304,6 +1437,15 @@ WriteCounter:
   document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MPack не заботится о базовой кодировке, но настоятельно рекомендуется использовать UTF-8 , особенно для совместимости с JSON. Вместо этого вам следует рассмотреть возможность вызова mpack_write_utf8_cstr(), особенно если вы будете читать его как UTF-8.
+
+  . Вам не следует вызывать mpack_finish_str() после этого вызова; это выполняет как старт, так и финиш.
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1325)
 
   Источник: [mpack-writer.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L874) · [mpack-writer.h:885](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L885)
@@ -1322,6 +1464,15 @@ WriteCounter:
   document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MPack не заботится о базовой кодировке, но настоятельно рекомендуется использовать UTF-8 , особенно для совместимости с JSON. Вместо этого вам следует рассмотреть возможность вызова mpack_write_utf8_cstr_or_nil(), особенно если вы будете читать его как UTF-8.
+
+  . Вам не следует вызывать mpack_finish_str() после этого вызова; это выполняет как старт, так и финиш.
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1333)
 
   Источник: [mpack-writer.h:887](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L887) · [mpack-writer.h:899](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L899)
@@ -1339,6 +1490,19 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для потоковой передачи BLOB-объекта расширения частями используйте вместо этого mpack_start_ext().
+
+  type расширений [0, 127] a доступны для type, специфичных для приложения. type расширений [-128, -1] a зарезервированы для будущих расширений MessagePack.
+
+  Вам не следует вызывать mpack_finish_ext() после этого вызова; это выполняет как старт, так и финиш.
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1311)
 
@@ -1394,6 +1558,19 @@ WriteCounter:
   document\binary\mpack\mpack_write_str(input_writer input_str input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для потоковой передачи string частями используйте вместо этого mpack_start_str().
+
+  MPack не заботится о базовой кодировке, но настоятельно рекомендуется использовать UTF-8 , особенно для совместимости с JSON. Вместо этого вам следует рассмотреть возможность вызова mpack_write_utf8(), особенно если вы будете читать его обратно как UTF-8.
+
+  . Вам не следует вызывать mpack_finish_str() после вызова этого; это выполняет как старт, так и финиш.
+
+  Составные помощники и другие function
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1248)
 
   Источник: [mpack-writer.c:1244](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.c#L1244) · [mpack-writer.h:846](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L846)
@@ -1411,6 +1588,21 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_write_tag(input_writer input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если значение представляет собой карту, array, string, двоичный type или type расширения, содержащиеся в нем элементы или byte должны быть записаны отдельно и должна быть вызвана соответствующая function завершения (как если бы была вызвана одна из function mpack_start_*().)
+
+  см.: mpack_write_bytes()
+  см.: mpack_finish_map()
+  см.: mpack_finish_array()
+  см.: mpack_finish_str()
+  см.: mpack_finish_bin()
+  см.: mpack_finish_ext()
+  см.: mpack_finish_type()
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-592)
 
@@ -1430,6 +1622,13 @@ WriteCounter:
   document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-662)
 
   Источник: [mpack-writer.h:657](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L657) · [mpack-writer.h:662](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L662)
@@ -1447,6 +1646,17 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Здесь не принимаются никакие варианты UTF-8 , такие как модифицированный UTF-8, CESU-8  или WTF-8. . Разрешается только чистый UTF-8 .
+
+  Вам не следует вызывать mpack_finish_str() после этого вызова; это выполняет как старт, так и финиш.
+
+  mpack_error_invalid, если string недействительна UTF-8
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1349)
 
@@ -1466,6 +1676,17 @@ WriteCounter:
   document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Здесь не принимаются никакие варианты UTF-8 , такие как модифицированный UTF-8, CESU-8  или WTF-8. . Разрешается только чистый UTF-8 .
+
+  Вам не следует вызывать mpack_finish_str() после этого вызова; это выполняет как старт, так и финиш.
+
+  mpack_error_invalid, если string недействительна UTF-8
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1359)
 
   Источник: [mpack-writer.h:915](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L915) · [mpack-writer.h:928](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L928)
@@ -1483,6 +1704,14 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_writer_context(input_writer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: mpack_writer_set_context
+  см.: mpack_writer_set_flush
+
+  </details>
 
   **Реализация в заголовке:** [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-400)
 
@@ -1502,6 +1731,23 @@ WriteCounter:
   document\binary\mpack\mpack_writer_destroy(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сброс не выполняется, если устройство записи находится в состоянии ошибки. Присоединенная function удаления вызывается независимо от того, находится ли записывающее устройство в состоянии ошибки.
+
+  Это будет подтверждено в режиме отслеживания, если средство записи не находится в состоянии ошибки и имеет какие-либо незакрытые составные type. Если вы хотите отменить запись в середине документа, вам необходимо пометить ошибку в записывающем устройстве перед его уничтожением (например, mpack_error_data).
+
+  Обратите внимание, что программа записи может вызвать ошибку и вызвать обработчик ошибок во время финальной очистки. Выполнять longjmp или выбрасывать этот обработчик ошибок безопасно, но если вы это сделаете, модуль записи не будет уничтожен и function удаления не будет вызвана. Вы по-прежнему можете получить состояние ошибки записи, и вам придется снова вызвать `mpack_writer_destroy`(). (Второй вызов гарантированно не приведет к повторному вызову вашего обработчика ошибок, поскольку модуль записи уже находится в состоянии ошибки.)
+
+  см.: mpack_writer_set_error_handler
+  см.: mpack_writer_set_flush
+  см.: mpack_writer_set_teardown
+  см.: mpack_writer_flag_error
+  см.: mpack_error_data
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-531)
 
   Источник: [mpack-writer.h:330](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L330) · [mpack-writer.h:356](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L356)
@@ -1519,6 +1765,13 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_writer_set_context(input_writer input_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: mpack_writer_context()
+
+  </details>
 
   **Реализация в заголовке:** [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-390)
 
@@ -1609,6 +1862,14 @@ WriteCounter:
   ```lm2
   document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В качестве альтернативы вы можете использовать собственный stream, который записывает непосредственно, например.
+  файл или сетевой socket.
+
+  </details>
 
   **Реализация C:** [pb_encode.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-72)
 
@@ -1772,6 +2033,21 @@ WriteCounter:
   document\binary\mpack\mpack_build_array(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После этого должны следовать элементы, и после завершения необходимо вызвать mpack_complete_array(). Количество элементов определяется автоматически.
+
+  Если вы заранее знаете количество элементов в array, более эффективно вместо этого вызвать mpack_start_array(), даже если вы уже находитесь в другой открытой сборке.
+
+  Контейнеры Builder могут быть вложены в обычные контейнеры (известного размера) и наоборот. Вы можете вызвать mpack_build_array(), затем внутри него mpack_start_array(), затем внутри него mpack_build_array() и так далее.
+
+  см.: mpack_complete_array() для завершения этого array.
+  см.: mpack_start_array(), если вы уже знаете размер array.
+  подробности реализации см. в mpack_build_map().
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1815)
 
   Источник: [mpack-writer.h:763](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L763) · [mpack-writer.h:781](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L781)
@@ -1789,6 +2065,29 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_build_map(input_writer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должно следовать четное количество элементов, и по завершении необходимо вызвать mpack_complete_map(). Количество элементов определяется автоматически.
+
+  Если вы заранее знаете количество элементов на карте, более эффективно вместо этого вызвать mpack_start_map(), даже если вы уже находитесь в другой открытой сборке.
+
+  Контейнеры Builder могут быть вложены в обычные контейнеры (известного размера) и наоборот. Вы можете вызвать mpack_build_map(), затем внутри него mpack_start_map(), затем внутри него mpack_build_map() и так далее.
+
+  Модуль записи в режиме сборки перенаправляет запись в buffer компоновщика, который распределяет память по мере необходимости. После завершения построения последней карты или array отложенное сообщение включает в себя вычисленные размеры array и карты в записывающее устройство.
+  Карты и array Builder кодируются точно так же, как и обычные карты и array в итоговом сообщении.
+
+  Такое косвенное кодирование является дорогостоящим, поскольку требует как минимум дополнительной копии всех данных, записанных в построителе (но не дополнительных копий для вложенных построителей). Ожидайте снижения скорости вдвое или более.
+
+  Хорошая стратегия — использовать это на ранних этапах разработки, когда ваши сообщения постоянно меняются, а затем ближе к выпуску, когда format сообщений стабилизируются, заменить все вызовы сборки вызовами запуска с заранее вычисленными размерами. Или не делайте этого, если обнаружите, что сборщик мало влияет на производительность, потому что даже со сборщиками MPack работает чрезвычайно быстро.
+
+  Примечание. Когда array или карта начинает создаваться, ничего не будет сброшено до завершения. Если вы создаете большое сообщение, которое не помещается в output stream, вы не получите сообщение об ошибке, пока все не будет записано.
+
+  см.: mpack_complete_map(), чтобы завершить эту карту.
+  см.: mpack_start_map(), если вы уже знаете размер карты.
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1811)
 
@@ -1840,6 +2139,13 @@ WriteCounter:
   document\binary\mpack\mpack_complete_array(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: mpack_build_array()
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1823)
 
   Источник: [mpack-writer.h:823](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L823) · [mpack-writer.h:828](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L828)
@@ -1858,6 +2164,13 @@ WriteCounter:
   document\binary\mpack\mpack_complete_map(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: mpack_build_map()
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1819)
 
   Источник: [mpack-writer.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L830) · [mpack-writer.h:835](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L835)
@@ -1875,6 +2188,15 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_finish_type(input_writer input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет отслеживать записи, чтобы гарантировать, что записано правильное количество элементов или byte.
+
+  Ее можно вызвать с соответствующим type вместо соответствующей function mpack_finish_*(), если вы хотите завершить динамический type.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1082)
 
@@ -1958,7 +2280,24 @@ WriteCounter:
   document\binary\mpack\mpack_write(input_writer input_value)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185) · [mpack-writer.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1189) · [mpack-writer.h:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1193) · [mpack-writer.h:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1197) · [mpack-writer.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1201) · [mpack-writer.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1205) · [mpack-writer.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1209) · [mpack-writer.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1213) · [mpack-writer.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1217) · [mpack-writer.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1221) · [mpack-writer.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1225) · [mpack-writer.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1229) · [mpack-writer.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1233)
+  <details>
+  <summary>Реализация в заголовке — варианты исходников (13)</summary>
+
+  - [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1185)
+  - [mpack-writer.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1189)
+  - [mpack-writer.h:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1193)
+  - [mpack-writer.h:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1197)
+  - [mpack-writer.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1201)
+  - [mpack-writer.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1205)
+  - [mpack-writer.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1209)
+  - [mpack-writer.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1213)
+  - [mpack-writer.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1217)
+  - [mpack-writer.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1221)
+  - [mpack-writer.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1225)
+  - [mpack-writer.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1229)
+  - [mpack-writer.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1233)
+
+  </details>
 
   Источник: [mpack-writer.h:1176](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1176) · [mpack-writer.h:1185](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1185)
 
@@ -2066,7 +2405,24 @@ WriteCounter:
   document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239) · [mpack-writer.h:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1244) · [mpack-writer.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1249) · [mpack-writer.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1254) · [mpack-writer.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1259) · [mpack-writer.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1264) · [mpack-writer.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1269) · [mpack-writer.h:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1274) · [mpack-writer.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1279) · [mpack-writer.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1284) · [mpack-writer.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1289) · [mpack-writer.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1294) · [mpack-writer.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1299)
+  <details>
+  <summary>Реализация в заголовке — варианты исходников (13)</summary>
+
+  - [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1239)
+  - [mpack-writer.h:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1244)
+  - [mpack-writer.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1249)
+  - [mpack-writer.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1254)
+  - [mpack-writer.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1259)
+  - [mpack-writer.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1264)
+  - [mpack-writer.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1269)
+  - [mpack-writer.h:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1274)
+  - [mpack-writer.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1279)
+  - [mpack-writer.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1284)
+  - [mpack-writer.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1289)
+  - [mpack-writer.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1294)
+  - [mpack-writer.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-1299)
+
+  </details>
 
   Источник: [mpack-writer.h:1237](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1237) · [mpack-writer.h:1239](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1239)
 
@@ -2083,6 +2439,13 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1096)
 
@@ -2101,6 +2464,13 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-653)
 
@@ -2137,6 +2507,17 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Здесь не принимаются никакие варианты UTF-8 , такие как модифицированный UTF-8, CESU-8  или WTF-8. . Разрешается только чистый UTF-8 .
+
+  Вам не следует вызывать mpack_finish_str() после этого вызова; это выполняет как старт, так и финиш.
+
+  mpack_error_invalid, если string недействительна UTF-8
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-1340)
 
@@ -2222,6 +2603,13 @@ WriteCounter:
   document\binary\mpack\mpack_writer_error(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если модуль записи находится в состоянии ошибки, вам следует удалить все данные с момента последней проверки flag ошибки. flag ошибки не может быть сброшен.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-528)
 
   Источник: [mpack-writer.h:522](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L522) · [mpack-writer.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L528)
@@ -2239,6 +2627,18 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это позволяет вам помечать ошибки извне, например, если вы проверяете данные во время их записи или если вы хотите отменить запись в середине документа. (Автор записи подтвердит, если вы попытаетесь уничтожить его без ошибок и с незамкнутыми составными type. В этом случае вам следует пометить mpack_error_data перед его уничтожением.)
+
+  Если средство записи уже находится в состоянии ошибки, этот вызов игнорируется и callback ошибки не вызывается.
+
+  см.: mpack_writer_destroy
+  см.: mpack_error_data
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-363)
 
@@ -2258,6 +2658,19 @@ WriteCounter:
   document\binary\mpack\mpack_writer_flush_message(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если средство записи подключено к socket и вы держите его открытым, вам нужно будет вызвать его после написания сообщения (или набора сообщений), чтобы данные действительно были отправлены.
+
+  Нет необходимости вызывать это, если впоследствии вы не оставите средство записи открытым. Вы можете просто вызвать `mpack_writer_destroy()`, и он будет очищен перед очисткой.
+
+  Это будет подтверждено, если записывающему устройству не назначена function очистки.
+
+  Если отслеживание записи включено, это приведет к прерыванию и пометке @ref mpack_error_bug, если у средства записи есть какие-либо открытые составные type, гарантируя, что ни один составной type еще не открыт. Это предотвращает появление бесконечного сообщения из-за ошибки «отсутствует завершение».
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-382)
 
   Источник: [mpack-writer.h:459](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L459) · [mpack-writer.h:477](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L477)
@@ -2275,6 +2688,13 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Попытка записи за пределы buffer приведет к ошибке mpack_error_too_big, если только с помощью mpack_writer_set_flush() не установлена function очистки. Чтобы использовать данные без очистки, вызовите mpack_writer_buffer_used(), чтобы определить количество записанных byte.
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-124)
 
@@ -2312,6 +2732,13 @@ WriteCounter:
   document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_writer_init_filename().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-287)
 
   Источник: [mpack-writer.h:282](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L282) · [mpack-writer.h:287](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L287)
@@ -2329,6 +2756,13 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_memory, если выделение не удалось. mpack_error_io, если файл невозможно открыть.
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-350)
 
@@ -2348,6 +2782,17 @@ WriteCounter:
   document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Данные помещаются в данный pointer данных, если и когда средство записи уничтожается без ошибок. pointer данных имеет вид NULL во время записи и останется NULL в случае возникновения ошибки.
+
+  Выделенные данные должны быть освобождены с помощью MPACK_FREE() (или просто free(), если allocator MPack не был настроен).
+
+  mpack_error_memory, если buffer не увеличивается при очистке.
+
+  </details>
+
   **Реализация C:** [mpack-writer.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-276)
 
   Источник: [mpack-writer.h:247](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L247) · [mpack-writer.h:264](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L264)
@@ -2365,6 +2810,15 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: запись находится в буфере. Если вы хотите записать другие данные в FILE между сообщениями, вы должны сначала очистить его.
+
+  см.: mpack_writer_flush_message
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-329)
 
@@ -2384,6 +2838,17 @@ WriteCounter:
   document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно это следует использовать с mpack_writer_set_context() для регистрации пользовательского pointer для передачи function ошибки.
+
+  См. определение mpack_writer_error_t для получения дополнительной информации о том, что можно сделать с помощью callback при ошибке.
+
+  см.: mpack_writer_error_t
+
+  </details>
+
   **Реализация в заголовке:** [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-433)
 
   Источник: [mpack-writer.h:420](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L420) · [mpack-writer.h:433](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L433)
@@ -2401,6 +2866,17 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если function очистки не используется, попытка записи за пределы buffer приведет к результату mpack_error_too_big.
+
+  Обычно это следует использовать с mpack_writer_set_context() для регистрации пользовательского pointer для передачи в function сброса.
+
+  см.: mpack_writer_context()
+
+  </details>
 
   **Реализация C:** [mpack-writer.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=ru#line-147)
 
@@ -2420,6 +2896,13 @@ WriteCounter:
   document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно это следует использовать с mpack_writer_set_context() для регистрации пользовательского pointer для передачи function удаления.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-446)
 
   Источник: [mpack-writer.h:437](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L437) · [mpack-writer.h:446](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L446)
@@ -2437,6 +2920,15 @@ WriteCounter:
   ```lm2
   document\binary\mpack\mpack_writer_set_version(input_writer input_version)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно использовать для взаимодействия со старыми библиотеками, которые не поддерживают новейшие функции MessagePack (например, type `str8`).
+
+  примечание: для этого требуется `MPACK_COMPATIBILITY`.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=ru#line-376)
 
@@ -2528,6 +3020,24 @@ WriteCounter:
   document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пример использования:
+  MyMessage msg = {};
+  uint8_t buffer[64];
+  pb_ostream_t stream;
+
+  msg.field1 = 42;
+  stream = pb_ostream_from_buffer(buffer, sizeof(buffer));
+  pb_encode(&stream, MyMessage_fields, &msg);
+
+  ******************
+  Закодировать все field *
+  *******************
+
+  </details>
+
   **Реализация C:** [pb_encode.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-521)
 
   Источник: [pb_encode.c:517](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.c#L517) · [pb_encode.h:63](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L63)
@@ -2545,6 +3055,17 @@ WriteCounter:
   ```lm2
   document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  PB_ENCODE_DELIMITED: добавьте длину сообщения в виде переменной.
+  Соответствует writeDelimitedTo() в protobuf Google API.
+
+  PB_ENCODE_NULLTERMINATED: . Добавьте к сообщению нулевой byte для завершения.
+  Примечание. Такое поведение не поддерживается в большинстве других реализаций protobuf, поэтому PB_ENCODE_DELIMITED — лучший вариант для совместимости.
+
+  </details>
 
   **Реализация C:** [pb_encode.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-545)
 

@@ -734,6 +734,18 @@ State associates the key, nonce and additional data with the encrypted message.
   crypto\mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  tag = `output` + `length`, and make sure that the
+  output buffer is at least `length` + `tag_len` wide.
+
+  note: The tag is written to a separate buffer. To concatenate
+  the `tag` with the `output`, as done in  RFC-3610:
+  Counter with CBC-MAC (CCM) , use
+
+  </details>
+
   **C implementation:** [ccm.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-572)
 
   Source: [ccm.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L137) · [ccm.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L173)
@@ -755,6 +767,26 @@ State associates the key, nonce and additional data with the encrypted message.
   crypto\mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It wraps up the CCM stream, and generates the
+  tag. The tag can have a maximum length of 16 Bytes.
+
+  ctx is in an invalid state,
+  invalid value of `tag_len`,
+  the total amount of additional data passed to
+  mbedtls_ccm_update_ad() was lower than the total length of
+  additional data `total_ad_len` passed to
+  mbedtls_ccm_set_lengths(),
+  the total amount of input data passed to
+  mbedtls_ccm_update() was lower than the plaintext length
+  plaintext_len passed to mbedtls_ccm_set_lengths().
+
+  note: This function is not implemented in Mbed TLS yet.
+
+  </details>
+
   **C implementation:** [ccm.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-474)
 
   Source: [ccm.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L478) · [ccm.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L509)
@@ -773,6 +805,13 @@ State associates the key, nonce and additional data with the encrypted message.
   crypto\mbedtls\mbedtls_ccm_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free context
+
+  </details>
+
   **C implementation:** [ccm.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-100)
 
   Source: [ccm.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ccm.c#L97) · [ccm.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L128)
@@ -790,6 +829,13 @@ State associates the key, nonce and additional data with the encrypted message.
   ```lm2
   crypto\mbedtls\mbedtls_ccm_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize context
+
+  </details>
 
   **C implementation:** [ccm.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-47)
 
@@ -846,6 +892,21 @@ State associates the key, nonce and additional data with the encrypted message.
   crypto\mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function and mbedtls_ccm_starts() must be called
+  before calling mbedtls_ccm_update_ad() or
+  mbedtls_ccm_update(). This function can be called before
+  or after mbedtls_ccm_starts().
+
+  ctx is in an invalid state,
+  total_ad_len is greater than `0xFF00.`
+
+  note: This function is not implemented in Mbed TLS yet.
+
+  </details>
+
   **C implementation:** [ccm.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-262)
 
   Source: [ccm.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L344) · [ccm.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L371)
@@ -889,6 +950,19 @@ State associates the key, nonce and additional data with the encrypted message.
   crypto\mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: When using this function in a variable tag length context,
+  the tag length has to be decoded from `iv` and passed to
+  this function as `tag_len.` (`tag` needs to be adjusted
+  accordingly.)
+
+  warning: Passing `0` as `tag_len` means that the message is nos
+  longer authenticated.
+
+  </details>
+
   **C implementation:** [ccm.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-622)
 
   Source: [ccm.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L265) · [ccm.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L305)
@@ -909,6 +983,26 @@ State associates the key, nonce and additional data with the encrypted message.
   ```lm2
   crypto\mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  tag = `output` + `length`, and make sure that the
+  output buffer is at least `length` + `tag_len` wide.
+
+  Authenticated encryption
+
+  note: The tag is written to a separate buffer. To concatenate
+  the `tag` with the `output`, as done in  RFC-3610:
+  Counter with CBC-MAC (CCM) , use
+  note: When using this function in a variable tag length context,
+  the tag length has to be encoded into the `iv` passed to
+  this function.
+
+  warning: Passing `0` as `tag_len` means that the message is no
+  longer authenticated.
+
+  </details>
 
   **C implementation:** [ccm.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-562)
 
@@ -931,6 +1025,23 @@ State associates the key, nonce and additional data with the encrypted message.
   crypto\mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function and mbedtls_ccm_set_lengths() must be called
+  before calling mbedtls_ccm_update_ad() or
+  mbedtls_ccm_update(). This function can be called before
+  or after mbedtls_ccm_set_lengths().
+
+  ctx is in an invalid state,
+  mode is invalid,
+  iv_len is invalid (lower than `7` or greater than
+  13).
+
+  note: This function is not implemented in Mbed TLS yet.
+
+  </details>
+
   **C implementation:** [ccm.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-224)
 
   Source: [ccm.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L311) · [ccm.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L339)
@@ -952,6 +1063,50 @@ State associates the key, nonce and additional data with the encrypted message.
   crypto\mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You may call this function zero, one or more times
+  to pass successive parts of the input: the plaintext to
+  encrypt, or the ciphertext (not including the tag) to
+  decrypt. After the last part of the input, call
+  mbedtls_ccm_finish(). The lengths `input_len` of the
+  data parts should eventually add up exactly to the
+  plaintext length `plaintext_len` passed to
+  mbedtls_ccm_set_lengths().
+
+  This function may produce output in one of the following
+  ways:
+  - Immediate output: the output length is always equal
+  to the input length.
+  - Buffered output: except for the last part of input data,
+  the output consists of a whole number of 16-byte blocks.
+  If the total input length so far (not including
+  associated data) is 16 \* *B* + *A* with *A* < 16 then
+  the total output length is 16 \* *B*.
+  For the last part of input data, the output length is
+  equal to the input length plus the number of bytes (*A*)
+  buffered in the previous call to the function (if any).
+  The function uses the plaintext length
+  plaintext_len passed to mbedtls_ccm_set_lengths()
+  to detect the last part of input data.
+
+  In particular:
+  - It is always correct to call this function with
+  output_size >= `input_len` + 15.
+  - If `input_len` is a multiple of 16 for all the calls
+  to this function during an operation (not necessary for
+  the last one) then it is correct to use `output_size`
+  =`input_len.`
+
+  ctx is in an invalid state,
+  total input length too long,
+  or `output_size` too small.
+
+  note: This function is not implemented in Mbed TLS yet.
+
+  </details>
+
   **C implementation:** [ccm.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-360)
 
   Source: [ccm.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L410) · [ccm.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ccm.h#L473)
@@ -972,6 +1127,26 @@ State associates the key, nonce and additional data with the encrypted message.
   ```lm2
   crypto\mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You may call this function zero, one or more times
+  to pass successive parts of the additional data. The
+  lengths `ad_len` of the data parts should eventually add
+  up exactly to the total length of additional data
+  total_ad_len passed to mbedtls_ccm_set_lengths(). You
+  may not call this function after calling
+  mbedtls_ccm_update().
+
+  ad may be `NULL.`
+
+  ctx is in an invalid state,
+  total input length too long.
+
+  note: This function is not implemented in Mbed TLS yet.
+
+  </details>
 
   **C implementation:** [ccm.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=en#line-291)
 
@@ -996,6 +1171,17 @@ State associates the key, nonce and additional data with the encrypted message.
   ```lm2
   crypto\mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The output buffer `output` can be the same as the input
+  buffer `input.` If `output` is greater than `input`, they
+  cannot overlap. Implementations which require
+  MBEDTLS_GCM_ALT to be enabled may not provide support for
+  overlapping buffers.
+
+  </details>
 
   **C implementation:** [gcm.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-738)
 
@@ -1022,6 +1208,20 @@ State associates the key, nonce and additional data with the encrypted message.
   crypto\mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The output buffer `output` can be the same as the input
+  buffer `input.` If `output` is greater than `input`, they
+  cannot overlap.
+
+  warning: When this function performs a decryption, it outputs the
+  authentication tag and does not verify that the data is
+  authentic. You should use this function to perform encryption
+  only. For decryption, use mbedtls_gcm_auth_decrypt() instead.
+
+  </details>
+
   **C implementation:** [gcm.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-703)
 
   Source: [gcm.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L115) · [gcm.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L165)
@@ -1044,6 +1244,14 @@ State associates the key, nonce and additional data with the encrypted message.
   ```lm2
   crypto\mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It wraps up the GCM stream, and generates the
+  tag. The tag can have a maximum length of 16 Bytes.
+
+  </details>
 
   **C implementation:** [gcm.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-650)
 
@@ -1080,6 +1288,17 @@ State associates the key, nonce and additional data with the encrypted message.
   ```lm2
   crypto\mbedtls\mbedtls_gcm_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function does not bind the GCM context to a particular
+  cipher, nor set the key. For this purpose, use
+  mbedtls_gcm_setkey().
+
+  Initialize a context
+
+  </details>
 
   **C implementation:** [gcm.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-53)
 
@@ -1167,6 +1386,39 @@ State associates the key, nonce and additional data with the encrypted message.
   crypto\mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You may call this function zero, one or more times
+  to pass successive parts of the input: the plaintext to
+  encrypt, or the ciphertext (not including the tag) to
+  decrypt. After the last part of the input, call
+  mbedtls_gcm_finish().
+
+  This function may produce output in one of the following
+  ways:
+  - Immediate output: the output length is always equal
+  to the input length.
+  - Buffered output: the output consists of a whole number
+  of 16-byte blocks. If the total input length so far
+  (not including associated data) is 16 \* *B* + *A*
+  with *A* < 16 then the total output length is 16 \* *B*.
+
+  In particular:
+  - It is always correct to call this function with
+  output_size >= `input_length` + 15.
+  - If `input_length` is a multiple of 16 for all the calls
+  to this function during an operation, then it is
+  correct to use `output_size` = `input_length.`
+
+  note: The output buffer `output` can be the same as the input
+  buffer `input.` If `output` is greater than `input`, they
+  cannot overlap. Implementations which require
+  MBEDTLS_GCM_ALT to be enabled may not provide support for
+  overlapping buffers.
+
+  </details>
+
   **C implementation:** [gcm.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-564)
 
   Source: [gcm.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L265) · [gcm.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/gcm.h#L318)
@@ -1186,6 +1438,34 @@ State associates the key, nonce and additional data with the encrypted message.
   ```lm2
   crypto\mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function after mbedtls_gcm_starts() to pass
+  the associated data. If the associated data is empty,
+  you do not need to call this function. You may not
+  call this function after calling mbedtls_cipher_update().
+
+  add may be `NULL.`
+
+  mbedtls_gcm_context::buf contains the partial state of the computation of
+  the authentication tag.
+  mbedtls_gcm_context::add_len and mbedtls_gcm_context::len indicate
+  different stages of the computation:
+  * len == 0 && add_len == 0:      initial state
+  * len == 0 && add_len % 16 != 0: the first `add_len % 16` bytes have
+  a partial block of AD that has been
+  xored in but not yet multiplied in.
+  * len == 0 && add_len % 16 == 0: the authentication tag is correct if
+  the data ends now.
+  * len % 16 != 0:                 the first `len % 16` bytes have
+  a partial block of ciphertext that has
+  been xored in but not yet multiplied in.
+  * len > 0 && len % 16 == 0:      the authentication tag is correct if
+  the data ends now.
+
+  </details>
 
   **C implementation:** [gcm.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=en#line-467)
 
@@ -1996,6 +2276,15 @@ Encryption and tag verification use the same selected variant and nonce format.
   crypto\mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_chachapoly_setkey().
+
+  note: Before using this function, you must set the key with
+
+  </details>
+
   **C implementation:** [chachapoly.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-300)
 
   Source: [chachapoly.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L300) · [chachapoly.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L328)
@@ -2020,6 +2309,19 @@ Encryption and tag verification use the same selected variant and nonce format.
   crypto\mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_chachapoly_setkey().
+
+  note: Before using this function, you must set the key with
+  warning: You must never use the same nonce twice with the same key.
+  This would void any confidentiality and authenticity
+  guarantees for the messages encrypted with the same nonce
+  and key.
+
+  </details>
+
   **C implementation:** [chachapoly.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-286)
 
   Source: [chachapoly.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L259) · [chachapoly.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L291)
@@ -2043,6 +2345,14 @@ Encryption and tag verification use the same selected variant and nonce format.
   ```lm2
   crypto\mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Decryption with the piecewise API is discouraged, see the
+  warning on `mbedtls_chachapoly_init`().
+
+  </details>
 
   **C implementation:** [chachapoly.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-213)
 
@@ -2079,6 +2389,49 @@ Encryption and tag verification use the same selected variant and nonce format.
   ```lm2
   crypto\mbedtls\mbedtls_chachapoly_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It must be the first API called before using
+  the context. It must be followed by a call to
+  mbedtls_chachapoly_setkey() before any operation can be
+  done, and to `mbedtls_chachapoly_free`() once all
+  operations with that context have been finished.
+
+  In order to encrypt or decrypt full messages at once, for
+  each message you should make a single call to
+  mbedtls_chachapoly_crypt_and_tag() or
+  mbedtls_chachapoly_auth_decrypt().
+
+  In order to encrypt messages piecewise, for each
+  message you should make a call to
+  mbedtls_chachapoly_starts(), then 0 or more calls to
+  mbedtls_chachapoly_update_aad(), then 0 or more calls to
+  mbedtls_chachapoly_update(), then one call to
+  mbedtls_chachapoly_finish().
+
+  mbedtls_chachapoly_update_aad() as above,
+  - call `mbedtls_chachapoly_update`() multiple times and
+  ensure its output (the plaintext) is NOT used in any other
+  way than placing it in temporary storage at this point,
+  - call `mbedtls_chachapoly_finish`() to compute the
+  authentication tag and compared it in constant time to the
+  tag received with the ciphertext.
+
+  If the tags are not equal, you must immediately discard
+  all previous outputs of `mbedtls_chachapoly_update`(),
+  otherwise you can now safely use the plaintext.
+
+  warning: Decryption with the piecewise API is discouraged! Always
+  use `mbedtls_chachapoly_auth_decrypt`() when possible!
+
+  If however this is not possible because the data is too
+  large to fit in memory, you need to:
+
+  - call `mbedtls_chachapoly_starts`() and (if needed)
+
+  </details>
 
   **C implementation:** [chachapoly.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-72)
 
@@ -2143,6 +2496,22 @@ Encryption and tag verification use the same selected variant and nonce format.
   crypto\mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: You must never use the same nonce twice with the same key.
+  This would void any confidentiality and authenticity
+  guarantees for the messages encrypted with the same nonce
+  and key.
+
+  note: If the context is being used for AAD only (no data to
+  encrypt or decrypt) then `mode` can be set to any value.
+
+  warning: Decryption with the piecewise API is discouraged, see the
+  warning on `mbedtls_chachapoly_init`().
+
+  </details>
+
   **C implementation:** [chachapoly.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-106)
 
   Source: [chachapoly.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L129) · [chachapoly.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L154)
@@ -2170,6 +2539,23 @@ Encryption and tag verification use the same selected variant and nonce format.
   crypto\mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The direction (encryption or decryption) depends on the
+  mode that was given when calling
+  mbedtls_chachapoly_starts().
+
+  You may call this function multiple times to process
+  an arbitrary amount of data. It is permitted to call
+  this function 0 times, if no data is to be encrypted
+  or decrypted.
+
+  warning: Decryption with the piecewise API is discouraged, see the
+  warning on `mbedtls_chachapoly_init`().
+
+  </details>
+
   **C implementation:** [chachapoly.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-158)
 
   Source: [chachapoly.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L201) · [chachapoly.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chachapoly.h#L235)
@@ -2194,6 +2580,32 @@ Encryption and tag verification use the same selected variant and nonce format.
   ```lm2
   crypto\mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The Additional Authenticated Data (AAD), also called
+  Associated Data (AD) is only authenticated but not
+  encrypted nor included in the encrypted output. It is
+  usually transmitted separately from the ciphertext or
+  computed locally by each party.
+
+  mbedtls_chachapoly_update().
+
+  You may call this function multiple times to process
+  an arbitrary amount of AAD. It is permitted to call
+  this function 0 times, if no AAD is used.
+
+  This function cannot be called any more if data has
+  been processed by `mbedtls_chachapoly_update`(),
+  or if the context has been finished.
+
+  note: This function is called before data is encrypted/decrypted.
+  I.e. call this function to process the AAD before calling
+  warning: Decryption with the piecewise API is discouraged, see the
+  warning on `mbedtls_chachapoly_init`().
+
+  </details>
 
   **C implementation:** [chachapoly.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=en#line-145)
 
@@ -2594,6 +3006,25 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   crypto\mbedtls\psa_aead_abort(input_operation)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Aborting an operation frees all associated resources except for the
+  operation structure itself. Once aborted, the operation object
+  can be reused for another operation by calling
+  psa_aead_encrypt_setup() or psa_aead_decrypt_setup() again.
+
+  You may call this function any time after the operation object has
+  been initialized as described in #psa_aead_operation_t.
+
+  In particular, calling psa_aead_abort() after the operation has been
+  terminated by a call to psa_aead_abort(), psa_aead_finish() or
+  psa_aead_verify() is safe and has no effect.
+
+  Abort an AEAD operation.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:5634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5634)
 
   Source: [psa_crypto.c:5633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5633) · [crypto.h:2821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2821)
@@ -2631,6 +3062,26 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   crypto\mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  alg, `ciphertext_length`) where
+  key_type is the type of `key.`
+  - #PSA_AEAD_DECRYPT_OUTPUT_MAX_SIZE(\p
+  ciphertext_length) evaluates to the maximum
+  plaintext size of any supported AEAD
+  decryption.
+  key is not compatible with `alg`, or the encrypted data length
+  is not acceptable for `alg.`
+  alg is not supported or is not an AEAD algorithm.
+  plaintext_size is too small.
+  #PSA_AEAD_DECRYPT_OUTPUT_SIZE(`key_type`, `alg`,
+  ciphertext_length) or
+  #PSA_AEAD_DECRYPT_OUTPUT_MAX_SIZE(`ciphertext_length`) can be used
+  to determine the required buffer size.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:4997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4997)
 
   Source: [crypto.h:2136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2136) · [crypto.h:2202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2202)
@@ -2666,6 +3117,46 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   crypto\mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The sequence of operations to decrypt a message with authentication
+  is as follows:
+  -# Allocate an operation object which will be passed to all the functions
+  listed here.
+  -# Initialize the operation object with one of the methods described in the
+  documentation for #psa_aead_operation_t, e.g.
+  #PSA_AEAD_OPERATION_INIT.
+  -# Call psa_aead_decrypt_setup() to specify the algorithm and key.
+  -# If needed, call psa_aead_set_lengths() to specify the length of the
+  inputs to the subsequent calls to psa_aead_update_ad() and
+  psa_aead_update(). See the documentation of psa_aead_set_lengths()
+  for details.
+  -# Call psa_aead_set_nonce() with the nonce for the decryption.
+  -# Call psa_aead_update_ad() zero, one or more times, passing a fragment
+  of the non-encrypted additional authenticated data each time.
+  -# Call psa_aead_update() zero, one or more times, passing a fragment
+  of the ciphertext to decrypt each time.
+  -# Call psa_aead_verify().
+
+  If an error occurs at any step after a call to psa_aead_decrypt_setup(),
+  the operation will need to be reset by a call to psa_aead_abort(). The
+  application may call psa_aead_abort() at any time after the operation
+  has been initialized.
+
+  After a successful call to psa_aead_decrypt_setup(), the application must
+  eventually terminate the operation. The following events terminate an
+  operation:
+  - A successful call to psa_aead_verify().
+  - A call to psa_aead_abort().
+
+  key is not compatible with `alg.`
+  alg is not supported or is not an AEAD algorithm.
+
+  Set the key for a multipart authenticated decryption operation.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:5195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5195)
 
   Source: [psa_crypto.c:5194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5194) · [crypto.h:2324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2324)
@@ -2700,6 +3191,26 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   ```lm2
   crypto\mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  alg, `plaintext_length`) where
+  key_type is the type of `key.`
+  - #PSA_AEAD_ENCRYPT_OUTPUT_MAX_SIZE(\p
+  plaintext_length) evaluates to the maximum
+  ciphertext size of any supported AEAD
+  encryption.
+  key is not compatible with `alg`, or `plaintext_length`
+  is not acceptable for `alg.`
+  alg is not supported or is not an AEAD algorithm.
+  ciphertext_size is too small.
+  #PSA_AEAD_ENCRYPT_OUTPUT_SIZE(`key_type`, `alg`,
+  plaintext_length) or
+  #PSA_AEAD_ENCRYPT_OUTPUT_MAX_SIZE(`plaintext_length`) can be used to
+  determine the required buffer size.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:4931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-4931)
 
@@ -2756,6 +3267,49 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   ```lm2
   crypto\mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The sequence of operations to encrypt a message with authentication
+  is as follows:
+  -# Allocate an operation object which will be passed to all the functions
+  listed here.
+  -# Initialize the operation object with one of the methods described in the
+  documentation for #psa_aead_operation_t, e.g.
+  #PSA_AEAD_OPERATION_INIT.
+  -# Call psa_aead_encrypt_setup() to specify the algorithm and key.
+  -# If needed, call psa_aead_set_lengths() to specify the length of the
+  inputs to the subsequent calls to psa_aead_update_ad() and
+  psa_aead_update(). See the documentation of psa_aead_set_lengths()
+  for details.
+  -# Call either psa_aead_generate_nonce() or psa_aead_set_nonce() to
+  generate or set the nonce. You should use
+  psa_aead_generate_nonce() unless the protocol you are implementing
+  requires a specific nonce value.
+  -# Call psa_aead_update_ad() zero, one or more times, passing a fragment
+  of the non-encrypted additional authenticated data each time.
+  -# Call psa_aead_update() zero, one or more times, passing a fragment
+  of the message to encrypt each time.
+  -# Call psa_aead_finish().
+
+  If an error occurs at any step after a call to psa_aead_encrypt_setup(),
+  the operation will need to be reset by a call to psa_aead_abort(). The
+  application may call psa_aead_abort() at any time after the operation
+  has been initialized.
+
+  After a successful call to psa_aead_encrypt_setup(), the application must
+  eventually terminate the operation. The following events terminate an
+  operation:
+  - A successful call to psa_aead_finish().
+  - A call to psa_aead_abort().
+
+  key is not compatible with `alg.`
+  alg is not supported or is not an AEAD algorithm.
+
+  Set the key for a multipart authenticated encryption operation.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:5187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5187)
 
@@ -2821,6 +3375,45 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   crypto\mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The operation must have been set up with psa_aead_encrypt_setup().
+
+  This function finishes the authentication of the additional data
+  formed by concatenating the inputs passed to preceding calls to
+  psa_aead_update_ad() with the plaintext formed by concatenating the
+  inputs passed to preceding calls to psa_aead_update().
+
+  This function has two output buffers:
+  - `ciphertext` contains trailing ciphertext that was buffered from
+  preceding calls to psa_aead_update().
+  - `tag` contains the authentication tag.
+
+  When this function returns successfully, the operation becomes inactive.
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_aead_abort().
+
+  alg) where `key_type` is the type of key
+  and `alg` is the algorithm that were used to
+  set up the operation.
+  - #PSA_AEAD_FINISH_OUTPUT_MAX_SIZE evaluates to
+  the maximum output size of any supported AEAD
+  algorithm.
+  key_type and `key_bits` are the type and
+  bit-size of the key, and `alg` is the
+  algorithm that were used in the call to
+  psa_aead_encrypt_setup().
+  - #PSA_AEAD_TAG_MAX_SIZE evaluates to the
+  maximum tag size of any supported AEAD
+  algorithm.
+  key_bits, `alg`) or #PSA_AEAD_TAG_MAX_SIZE can be used to
+  determine the required `tag` buffer size.
+
+  Finish encrypting a message in a multipart AEAD operation.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:5538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5538)
 
   Source: [psa_crypto.c:5537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5537) · [crypto.h:2652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2652)
@@ -2854,6 +3447,23 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   ```lm2
   crypto\mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function generates a random nonce for the authenticated encryption
+  operation with an appropriate size for the chosen algorithm, key type
+  and key size.
+
+  The application must call psa_aead_encrypt_setup() before
+  calling this function.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_aead_abort().
+
+  Generate a random nonce / IV for multipart AEAD operation
+
+  </details>
 
   **C implementation:** [psa_crypto.c:5238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5238)
 
@@ -2920,6 +3530,32 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The application must call this function before calling
+  psa_aead_update_ad() or psa_aead_update() if the algorithm for
+  the operation requires it. If the algorithm does not require it,
+  calling this function is optional, but if this function is called
+  then the implementation must enforce the lengths.
+
+  You may call this function before or after setting the nonce with
+  psa_aead_set_nonce() or psa_aead_generate_nonce().
+
+  - For #PSA_ALG_CCM, calling this function is required.
+  - For #PSA_ALG_CHACHA20_POLY1305, the plaintext length must not
+  exceed `UINT32_MAX * 64` bytes.
+  - For the other AEAD algorithms defined in this specification, calling
+  this function is not required.
+  - For vendor-defined algorithm, refer to the vendor documentation.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_aead_abort().
+
+  Declare the lengths of the message and additional data for multipart AEAD.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:5323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5323)
 
   Source: [psa_crypto.c:5322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5322) · [crypto.h:2469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2469)
@@ -2973,6 +3609,27 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   ```lm2
   crypto\mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets the nonce for the authenticated
+  encryption or decryption operation.
+
+  The application must call psa_aead_encrypt_setup() or
+  psa_aead_decrypt_setup() before calling this function.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_aead_abort().
+
+  Set the nonce for a multipart authenticated encryption or decryption
+  operation.
+
+  note: When encrypting, applications should use psa_aead_generate_nonce()
+  instead of this function, unless implementing a protocol that requires
+  a non-random IV.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:5301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5301)
 
@@ -3038,6 +3695,55 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   crypto\mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Before calling this function, you must:
+  1. Call either psa_aead_encrypt_setup() or psa_aead_decrypt_setup().
+  The choice of setup function determines whether this function
+  encrypts or decrypts its input.
+  2. Set the nonce with psa_aead_generate_nonce() or psa_aead_set_nonce().
+  3. Call psa_aead_update_ad() to pass all the additional data.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_aead_abort().
+
+  alg, `input_length`) where
+  key_type is the type of key and `alg` is
+  the algorithm that were used to set up the
+  operation.
+  - #PSA_AEAD_UPDATE_OUTPUT_MAX_SIZE(\p
+  input_length) evaluates to the maximum
+  output size of any supported AEAD
+  algorithm.
+
+  Encrypt or decrypt a message fragment in an active multipart AEAD
+  operation.
+
+  warning: When decrypting, until psa_aead_verify() has returned #PSA_SUCCESS,
+  there is no guarantee that the input is valid. Therefore, until
+  you have called psa_aead_verify() and it has returned #PSA_SUCCESS:
+  - Do not use the output in any way other than storing it in a
+  confidential location. If you take any action that depends
+  on the tentative decrypted data, this action will need to be
+  undone if the input turns out not to be valid. Furthermore,
+  if an adversary can observe that this action took place
+  (for example through timing), they may be able to use this
+  fact as an oracle to decrypt any message encrypted with the
+  same key.
+  - In particular, do not copy the output anywhere but to a
+  memory or storage space that you have exclusive access to.
+
+  This function does not require the input to be aligned to any
+  particular block boundary. If the implementation can only process
+  a whole block at a time, it must consume all the input provided, but
+  it may delay the end of the corresponding output until a subsequent
+  call to psa_aead_update(), psa_aead_finish() or psa_aead_verify()
+  provides sufficient input. The amount of data that can be delayed
+  in this way is bounded by #PSA_AEAD_UPDATE_OUTPUT_SIZE.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:5451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5451)
 
   Source: [psa_crypto.c:5449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5449) · [crypto.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2564)
@@ -3094,6 +3800,32 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   crypto\mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Additional data is authenticated, but not encrypted.
+
+  You may call this function multiple times to pass successive fragments
+  of the additional data. You may not call this function after passing
+  data to encrypt or decrypt with psa_aead_update().
+
+  Before calling this function, you must:
+  1. Call either psa_aead_encrypt_setup() or psa_aead_decrypt_setup().
+  2. Set the nonce with psa_aead_generate_nonce() or psa_aead_set_nonce().
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_aead_abort().
+
+  Pass additional data to an active multipart AEAD operation.
+
+  warning: When decrypting, until psa_aead_verify() has returned #PSA_SUCCESS,
+  there is no guarantee that the input is valid. Therefore, until
+  you have called psa_aead_verify() and it has returned #PSA_SUCCESS,
+  treat the input as untrusted and prepare to undo any action that
+  depends on the input if psa_aead_verify() returns an error status.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:5394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5394)
 
   Source: [psa_crypto.c:5393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L5393) · [crypto.h:2516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2516)
@@ -3140,6 +3872,44 @@ Set the key, nonce and lengths, then provide additional data and message chunks 
   ```lm2
   crypto\mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The operation must have been set up with psa_aead_decrypt_setup().
+
+  This function finishes the authenticated decryption of the message
+  components:
+
+  -  The additional data consisting of the concatenation of the inputs
+  passed to preceding calls to psa_aead_update_ad().
+  -  The ciphertext consisting of the concatenation of the inputs passed to
+  preceding calls to psa_aead_update().
+  -  The tag passed to this function call.
+
+  If the authentication tag is correct, this function outputs any remaining
+  plaintext and reports success. If the authentication tag is not correct,
+  this function returns #PSA_ERROR_INVALID_SIGNATURE.
+
+  When this function returns successfully, the operation becomes inactive.
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_aead_abort().
+
+  alg) where `key_type` is the type of key
+  and `alg` is the algorithm that were used to
+  set up the operation.
+  - #PSA_AEAD_VERIFY_OUTPUT_MAX_SIZE evaluates to
+  the maximum output size of any supported AEAD
+  algorithm.
+
+  Finish authenticating and decrypting a message in a multipart AEAD
+  operation.
+
+  note: Implementations shall make the best effort to ensure that the
+  comparison between the actual tag and the expected tag is performed
+  in constant time.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:5592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5592)
 

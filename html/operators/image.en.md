@@ -87,6 +87,22 @@ Pixels:
   image\sdl\CreateSurface(input_width input_height input_format)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pixels of the new surface are initialized to zero.
+
+  Create an empty surface of the appropriate depth using the given format
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateSurfaceFrom
+  sa: SDL_DestroySurface
+
+  </details>
+
   **C implementation:** [SDL_surface.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-195)
 
   Source: [SDL_surface.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L192) · [SDL_surface.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L155)
@@ -108,6 +124,30 @@ Pixels:
   image\sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  No copy is made of the pixel data. Pixel data is not managed automatically;
+  you must free the surface before you free the pixel data.
+
+  Pitch is the offset in bytes from one row of pixels to the next, e.g.
+  `width*4` for `SDL_PIXELFORMAT_RGBA8888`.
+
+  You may pass NULL for pixels and 0 for pitch to create a surface that you
+  will fill in with valid values later.
+
+  Create an RGB surface from an existing memory buffer using the given
+  enum SDL_PIXELFORMAT_* format
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateSurface
+  sa: SDL_DestroySurface
+
+  </details>
+
   **C implementation:** [SDL_surface.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-253)
 
   Source: [SDL_surface.c:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L249) · [SDL_surface.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L175)
@@ -125,6 +165,22 @@ Pixels:
   ```lm2
   image\sdl\DestroySurface(input_surface)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is safe to pass NULL to this function.
+
+  Free a surface created by the above function.
+
+  threadsafety: No other thread should be using the surface when it is freed.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateSurface
+  sa: SDL_CreateSurfaceFrom
+
+  </details>
 
   **C implementation:** [SDL_surface.c:3069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3069)
 
@@ -158,6 +214,23 @@ Pixels:
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the original surface has alternate images, the new surface will have a
+  reference to them as well.
+
+  The returned surface should be freed with SDL_DestroySurface().
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroySurface
+
+  </details>
 
   **C implementation:** [SDL_surface.c:2221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2221)
 
@@ -194,6 +267,66 @@ Pixels:
   image\sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If either `srcrect` or `dstrect` are NULL, the entire surface (`src` or
+  `dst`) is copied while ensuring clipping to `dst->clip_rect`.
+
+  The blit function should not be called on a locked surface.
+
+  The blit semantics for surfaces with and without blending and colorkey are
+  defined as follows:
+
+  ```
+  RGBA->RGB:
+  Source surface blend mode set to SDL_BLENDMODE_BLEND:
+  alpha-blend (using the source alpha-channel and per-surface alpha)
+  SDL_SRCCOLORKEY ignored.
+  Source surface blend mode set to SDL_BLENDMODE_NONE:
+  copy RGB.
+  if SDL_SRCCOLORKEY set, only copy the pixels that do not match the
+  RGB values of the source color key, ignoring alpha in the
+  comparison.
+
+  RGB->RGBA:
+  Source surface blend mode set to SDL_BLENDMODE_BLEND:
+  alpha-blend (using the source per-surface alpha)
+  Source surface blend mode set to SDL_BLENDMODE_NONE:
+  copy RGB, set destination alpha to source per-surface alpha value.
+  both:
+  if SDL_SRCCOLORKEY set, only copy the pixels that do not match the
+  source color key.
+
+  RGBA->RGBA:
+  Source surface blend mode set to SDL_BLENDMODE_BLEND:
+  alpha-blend (using the source alpha-channel and per-surface alpha)
+  SDL_SRCCOLORKEY ignored.
+  Source surface blend mode set to SDL_BLENDMODE_NONE:
+  copy all of RGBA to the destination.
+  if SDL_SRCCOLORKEY set, only copy the pixels that do not match the
+  RGB values of the source color key, ignoring alpha in the
+  comparison.
+
+  RGB->RGB:
+  Source surface blend mode set to SDL_BLENDMODE_BLEND:
+  alpha-blend (using the source per-surface alpha)
+  Source surface blend mode set to SDL_BLENDMODE_NONE:
+  copy RGB.
+  both:
+  if SDL_SRCCOLORKEY set, only copy the pixels that do not match the
+  source color key.
+  ```
+
+  threadsafety: Only one thread should be using the `src` and `dst` surfaces
+  at any given time.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_BlitSurfaceScaled
+
+  </details>
+
   **C implementation:** [SDL_surface.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1026)
 
   Source: [SDL_surface.h:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1331) · [SDL_surface.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1402)
@@ -214,6 +347,24 @@ Pixels:
   ```lm2
   image\sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pixels in the source surface are split into a 3x3 grid, using the
+  different corner sizes for each corner, and the sides and center making up
+  the remaining pixels. The corners are then scaled using `scale` and fit
+  into the corners of the destination rectangle. The sides and center are
+  then stretched into place to cover the remaining destination rectangle.
+
+  threadsafety: Only one thread should be using the `src` and `dst` surfaces
+  at any given time.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
 
   **C implementation:** [SDL_surface.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1587)
 
@@ -236,6 +387,21 @@ Pixels:
   image\sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pixels in `srcrect` will be repeated as many times as needed to
+  completely fill `dstrect`.
+
+  threadsafety: Only one thread should be using the `src` and `dst` surfaces
+  at any given time.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
+
   **C implementation:** [SDL_surface.c:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1362)
 
   Source: [SDL_surface.h:1500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1500) · [SDL_surface.h:1523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1523)
@@ -257,6 +423,31 @@ Pixels:
   image\sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a semi-private blit function and it performs low-level surface
+  blitting, assuming the input rectangles have already been clipped.
+
+  Set up a blit between two surfaces -- split into three parts:
+  The upper part, SDL_BlitSurface(), performs clipping and rectangle
+  verification.  The lower part is a pointer to a low level
+  accelerated blitting function.
+
+  These parts are separated out and each used internally by this
+  library in the optimum places.  They are exported so that if
+  you know exactly what you are doing, you can optimize your code
+  by calling the one(s) you need.
+
+  threadsafety: Only one thread should be using the `src` and `dst` surfaces
+  at any given time.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
+
   **C implementation:** [SDL_surface.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1016)
 
   Source: [SDL_surface.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1005) · [SDL_surface.h:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1404)
@@ -277,6 +468,21 @@ Pixels:
   ```lm2
   image\sdl\ClearSurface(input_surface input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function handles all surface formats, and ignores any clip rectangle.
+
+  If the surface is YUV, the color is assumed to be in the sRGB colorspace,
+  otherwise the color is assumed to be in the colorspace of the surface.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_surface.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2687)
 
@@ -313,6 +519,16 @@ Pixels:
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_surface.c:1839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1839)
 
   Source: [SDL_surface.h:1006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1006) · [SDL_surface.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1019)
@@ -333,6 +549,30 @@ Pixels:
   ```lm2
   image\sdl\RotateSurface(input_surface input_angle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The angle of rotation can be negative for counter-clockwise rotation.
+
+  When the rotation isn't a multiple of 90 degrees, the resulting surface is
+  larger than the original, with the background filled in with the colorkey,
+  if available, or RGBA 255/255/255/0 if not.
+
+  If `surface` has the SDL_PROP_SURFACE_ROTATION_FLOAT property set on it,
+  the new copy will have the adjusted value set: if the rotation property is
+  90 and `angle` was 30, the new surface will have a property value of 60
+  (that is: to be upright vs gravity, this surface needs to rotate 60 more
+  degrees). However, note that further rotations on the new surface in this
+  example will produce unexpected results, since the image will have resized
+  and padded to accommodate the not-90 degree angle.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
 
   **C implementation:** [SDL_surface.c:2181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2181)
 
@@ -482,6 +722,32 @@ Pixels:
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Between calls to SDL_LockSurface() / SDL_UnlockSurface(), you can write to
+  and read from `surface->pixels`, using the pixel format stored in
+  `surface->format`. Once you are done accessing the surface, you should use
+  SDL_UnlockSurface() to release it.
+
+  Not all surfaces require locking. If `SDL_MUSTLOCK(surface)` evaluates to
+  0, then you can read and write to the surface at any time, and the pixel
+  format of the surface will not change.
+
+  Lock a surface to directly access the pixels
+
+  threadsafety: This function can be called on different threads with
+  different surfaces. The locking referred to by this function
+  is making the pixels available for direct access, not
+  thread-safe locking.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_MUSTLOCK
+  sa: SDL_UnlockSurface
+
+  </details>
+
   **C implementation:** [SDL_surface.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1729)
 
   Source: [SDL_surface.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1726) · [SDL_surface.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L469)
@@ -499,6 +765,21 @@ Pixels:
   ```lm2
   image\sdl\UnlockSurface(input_surface)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlock a previously locked surface
+
+  threadsafety: This function is not thread safe. The locking referred to by
+  this function is making the pixels available for direct
+  access, not thread-safe locking.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LockSurface
+
+  </details>
 
   **C implementation:** [SDL_surface.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1756)
 
@@ -532,6 +813,28 @@ Pixels:
   image\sdl\AddSurfaceAlternateImage(input_surface input_image)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function adds an alternate version of this surface, usually used for
+  content with high DPI representations like cursors or icons. The size,
+  format, and content do not need to match the original surface, and these
+  alternate versions will not be updated when the original surface changes.
+
+  This function adds a reference to the alternate version, so you should call
+  SDL_DestroySurface() on the image after this call.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RemoveSurfaceAlternateImages
+  sa: SDL_GetSurfaceImages
+  sa: SDL_SurfaceHasAlternateImages
+
+  </details>
+
   **C implementation:** [SDL_surface.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-464)
 
   Source: [SDL_surface.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L378) · [SDL_surface.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L404)
@@ -552,6 +855,17 @@ Pixels:
   ```lm2
   image\sdl\GetSurfaceBlendMode(input_surface input_blendMode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetSurfaceBlendMode
+
+  </details>
 
   **C implementation:** [SDL_surface.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-927)
 
@@ -575,6 +889,27 @@ Pixels:
   image\sdl\GetSurfaceImages(input_surface input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns all versions of a surface, with the surface being queried as
+  the first element in the returned array.
+
+  Freeing the array of surfaces does not affect the surfaces in the array.
+  They are still referenced by the surface being queried and will be cleaned
+  up normally.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  sa: SDL_RemoveSurfaceAlternateImages
+  sa: SDL_SurfaceHasAlternateImages
+
+  </details>
+
   **C implementation:** [SDL_surface.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-494)
 
   Source: [SDL_surface.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L422) · [SDL_surface.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L448)
@@ -596,6 +931,42 @@ Pixels:
   image\sdl\GetSurfaceProperties(input_surface)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The following properties are understood by SDL:
+
+  - `SDL_PROP_SURFACE_SDR_WHITE_POINT_FLOAT`: for HDR10 and floating point
+  surfaces, this defines the value of 100% diffuse white, with higher
+  values being displayed in the High Dynamic Range headroom. This defaults
+  to 203 for HDR10 surfaces and 1.0 for floating point surfaces.
+  - `SDL_PROP_SURFACE_HDR_HEADROOM_FLOAT`: for HDR10 and floating point
+  surfaces, this defines the maximum dynamic range used by the content, in
+  terms of the SDR white point. This defaults to 0.0, which disables tone
+  mapping.
+  - `SDL_PROP_SURFACE_TONEMAP_OPERATOR_STRING`: the tone mapping operator
+  used when compressing from a surface with high dynamic range to another
+  with lower dynamic range. Currently this supports "chrome", which uses
+  the same tone mapping that Chrome uses for HDR content, the form "*=N",
+  where N is a floating point scale factor applied in linear space, and
+  "none", which disables tone mapping. This defaults to "chrome".
+  - `SDL_PROP_SURFACE_HOTSPOT_X_NUMBER`: the hotspot pixel offset from the
+  left edge of the image, if this surface is being used as a cursor.
+  - `SDL_PROP_SURFACE_HOTSPOT_Y_NUMBER`: the hotspot pixel offset from the
+  top edge of the image, if this surface is being used as a cursor.
+  - `SDL_PROP_SURFACE_ROTATION_FLOAT`: the number of degrees a surface's data
+  is meant to be rotated clockwise to make the image right-side up. Default
+  0. This is used by the camera API, if a mobile device is oriented
+  differently than what its camera provides (i.e. - the camera always
+  provides portrait images but the phone is being held in landscape
+  orientation). Since SDL 3.4.0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_surface.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-295)
 
   Source: [SDL_surface.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L221) · [SDL_surface.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L259)
@@ -613,6 +984,23 @@ Pixels:
   ```lm2
   image\sdl\RemoveSurfaceAlternateImages(input_surface)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function removes a reference from all the alternative versions,
+  destroying them if this is the last reference to them.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  sa: SDL_GetSurfaceImages
+  sa: SDL_SurfaceHasAlternateImages
+
+  </details>
 
   **C implementation:** [SDL_surface.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-592)
 
@@ -635,6 +1023,22 @@ Pixels:
   image\sdl\SetSurfaceBlendMode(input_surface input_blendMode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To copy a surface to another surface (or texture) without blending with the
+  existing data, the blendmode of the SOURCE surface should be set to
+  `SDL_BLENDMODE_NONE`.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetSurfaceBlendMode
+
+  </details>
+
   **C implementation:** [SDL_surface.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-879)
 
   Source: [SDL_surface.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L923) · [SDL_surface.h:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L942)
@@ -656,6 +1060,23 @@ Pixels:
   image\sdl\SetSurfaceRLE(input_surface input_enabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If RLE is enabled, color key and alpha blending blits are much faster, but
+  the surface must be locked before directly accessing the pixels.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+  sa: SDL_LockSurface
+  sa: SDL_UnlockSurface
+
+  </details>
+
   **C implementation:** [SDL_surface.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-608)
 
   Source: [SDL_surface.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L732) · [SDL_surface.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L752)
@@ -675,6 +1096,19 @@ Pixels:
   ```lm2
   image\sdl\SurfaceHasAlternateImages(input_surface)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  sa: SDL_RemoveSurfaceAlternateImages
+  sa: SDL_GetSurfaceImages
+
+  </details>
 
   **C implementation:** [SDL_surface.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-485)
 
@@ -709,6 +1143,19 @@ Pixels:
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is safe to pass a NULL `surface` here; it will return false.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetSurfaceRLE
+
+  </details>
 
   **C implementation:** [SDL_surface.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-628)
 
@@ -889,6 +1336,18 @@ Pixels:
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: Only one thread should be using the `src` and `dst` surfaces
+  at any given time.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_BlitSurfaceScaled
+
+  </details>
+
   **C implementation:** [SDL_stretch.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stretch.c&lang=en#line-28)
 
   Source: [SDL_surface.h:1477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1477) · [SDL_surface.h:1498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1498)
@@ -932,6 +1391,29 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\FillSurfaceRect(input_dst input_rect input_color)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `color` should be a pixel of the format used by the surface, and can be
+  generated by SDL_MapRGB() or SDL_MapRGBA(). If the color value contains an
+  alpha component then the destination is simply filled with that alpha
+  information, no blending takes place.
+
+  If there is a clip rectangle set on the destination (set via
+  SDL_SetSurfaceClipRect()), then this function will fill based on the
+  intersection of the clip rectangle and `rect`.
+
+  This function performs a fast fill of the given rectangle with 'color'
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_FillSurfaceRects
+
+  </details>
+
   **C implementation:** [SDL_fillrect.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=en#line-302)
 
   Source: [SDL_fillrect.c:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_fillrect.c#L299) · [SDL_surface.h:1275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1275)
@@ -953,6 +1435,27 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `color` should be a pixel of the format used by the surface, and can be
+  generated by SDL_MapRGB() or SDL_MapRGBA(). If the color value contains an
+  alpha component then the destination is simply filled with that alpha
+  information, no blending takes place.
+
+  If there is a clip rectangle set on the destination (set via
+  SDL_SetSurfaceClipRect()), then this function will fill based on the
+  intersection of the clip rectangle and `rect`.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_FillSurfaceRect
+
+  </details>
+
   **C implementation:** [SDL_fillrect.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=en#line-320)
 
   Source: [SDL_surface.h:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1303) · [SDL_surface.h:1329](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1329)
@@ -972,6 +1475,21 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is used to clip a line segment to a rectangle. A line segment
+  contained entirely within the rectangle or that does not intersect will
+  remain unchanged. A line segment that crosses the rectangle at either or
+  both ends will be clipped to the boundary of the rectangle and the new
+  coordinates saved in `X1`, `Y1`, `X2`, and/or `Y2` as necessary.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_rect_impl.h:313 (SDL_INTERSECTRECTANDLINE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-313)
 
@@ -993,6 +1511,21 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is used to clip a line segment to a rectangle. A line segment
+  contained entirely within the rectangle or that does not intersect will
+  remain unchanged. A line segment that crosses the rectangle at either or
+  both ends will be clipped to the boundary of the rectangle and the new
+  coordinates saved in `X1`, `Y1`, `X2`, and/or `Y2` as necessary.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   Source: [SDL_rect.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L499) · [SDL_rect.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L520)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_384d1eda67b1f478).
@@ -1011,6 +1544,18 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `clip` is not NULL then only points inside of the clipping rectangle are
+  considered.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_rect_impl.h:196 (SDL_ENCLOSEPOINTS)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-196)
 
@@ -1033,6 +1578,18 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `clip` is not NULL then only points inside of the clipping rectangle are
+  considered.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   Source: [SDL_rect.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L477) · [SDL_rect.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L497)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b496aa033b88de04).
@@ -1050,6 +1607,19 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\sdl\GetRectIntersection(input_A input_B input_result)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `result` is NULL then this function will return false.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasRectIntersection
+
+  </details>
 
   **Implementation in header:** [SDL_rect_impl.h:85 (SDL_INTERSECTRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-85)
 
@@ -1071,6 +1641,19 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\GetRectIntersectionFloat(input_A input_B input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `result` is NULL then this function will return false.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasRectIntersectionFloat
+
+  </details>
+
   Source: [SDL_rect.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L442) · [SDL_rect.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L459)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4aa595084225e8f0).
@@ -1089,6 +1672,15 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\sdl\GetRectUnion(input_A input_B input_result)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_rect_impl.h:137 (SDL_UNIONRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-137)
 
@@ -1111,6 +1703,15 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\GetRectUnionFloat(input_A input_B input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   Source: [SDL_rect.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L461) · [SDL_rect.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L475)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ca570da01f65227f).
@@ -1129,6 +1730,21 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\sdl\GetSurfaceClipRect(input_surface input_rect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When `surface` is the destination of a blit, only the area within the clip
+  rectangle is drawn into.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetSurfaceClipRect
+
+  </details>
 
   **C implementation:** [SDL_surface.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-990)
 
@@ -1150,6 +1766,19 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\HasRectIntersection(input_A input_B)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If either pointer is NULL the function will return false.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRectIntersection
+
+  </details>
+
   **Implementation in header:** [SDL_rect_impl.h:37 (SDL_HASINTERSECTION)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=en#line-37)
 
   Source: [SDL_rect.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L212) · [SDL_rect.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L227)
@@ -1170,6 +1799,19 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\HasRectIntersectionFloat(input_A input_B)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If either pointer is NULL the function will return false.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRectIntersectionFloat
+
+  </details>
+
   Source: [SDL_rect.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L425) · [SDL_rect.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L440)
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5dc8582802856e52).
@@ -1187,6 +1829,25 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\sdl\PointInRect(input_p input_r)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A point is considered part of a rectangle if both `p` and `r` are not NULL,
+  and `p`'s x and y coordinates are >= to the rectangle's top left corner,
+  and < the rectangle's x+w and y+h. So a 1x1 rectangle considers point (0,0)
+  as "inside" and (0,1) as not.
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_rect.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-158)
 
@@ -1207,6 +1868,25 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\sdl\PointInRectFloat(input_p input_r)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A point is considered part of a rectangle if both `p` and `r` are not NULL,
+  and `p`'s x and y coordinates are >= to the rectangle's top left corner,
+  and <= the rectangle's x+w and y+h. So a 1x1 rectangle considers point
+  (0,0) and (0,1) as "inside" and (0,2) as not.
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_rect.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-331)
 
@@ -1242,6 +1922,23 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A rectangle is considered "empty" for this function if `r` is NULL, or if
+  `r`'s width and/or height are <= 0.
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **Implementation in header:** [SDL_rect.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-182)
 
   Source: [SDL_rect.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L164) · [SDL_rect.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L182)
@@ -1262,6 +1959,23 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\RectEmptyFloat(input_r)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A rectangle is considered "empty" for this function if `r` is NULL, or if
+  `r`'s width and/or height are < 0.0f.
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **Implementation in header:** [SDL_rect.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-355)
 
   Source: [SDL_rect.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L337) · [SDL_rect.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L355)
@@ -1279,6 +1993,15 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\sdl\RectToFRect(input_rect input_frect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **Implementation in header:** [SDL_rect.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-129)
 
@@ -1300,6 +2023,23 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\RectsEqual(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rectangles are considered equal if both are not NULL and each of their x,
+  y, width and height match.
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **Implementation in header:** [SDL_rect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-206)
 
   Source: [SDL_rect.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L187) · [SDL_rect.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L206)
@@ -1320,6 +2060,27 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rectangles are considered equal if both are not NULL and each of their x,
+  y, width and height are within `epsilon` of each other. If you don't know
+  what value to use for `epsilon`, you should call the SDL_RectsEqualFloat
+  function instead.
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RectsEqualFloat
+
+  </details>
+
   **Implementation in header:** [SDL_rect.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-385)
 
   Source: [SDL_rect.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L360) · [SDL_rect.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L385)
@@ -1339,6 +2100,28 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\sdl\RectsEqualFloat(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rectangles are considered equal if both are not NULL and each of their x,
+  y, width and height are within SDL_FLT_EPSILON of each other. This is often
+  a reasonable way to compare two floating point rectangles and deal with the
+  slight precision variations in floating point calculations that tend to pop
+  up.
+
+  Note that this is a forced-inline function in a header, and not a public
+  API function available in the SDL library (which is to say, the code is
+  embedded in the calling program and the linker and dynamic loader will not
+  be able to find this function inside SDL itself).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RectsEqualEpsilon
+
+  </details>
 
   **Implementation in header:** [SDL_rect.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=en#line-420)
 
@@ -1361,6 +2144,24 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   image\sdl\SetSurfaceClipRect(input_surface input_rect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When `surface` is the destination of a blit, only the area within the clip
+  rectangle is drawn into.
+
+  Note that blits are automatically clipped to the edges of the source and
+  destination surfaces.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetSurfaceClipRect
+
+  </details>
+
   **C implementation:** [SDL_surface.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-967)
 
   Source: [SDL_surface.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L960) · [SDL_surface.h:982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L982)
@@ -1378,6 +2179,22 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Olivec_Normalized_Rect nr = {0};
+  if (olivec_normalize_rect(x, y, w, h, WIDTH, HEIGHT, &nr)) {
+  for (int x = nr.x1; x <= nr.x2; ++x) {
+  for (int y = nr.y1; y <= nr.y2; ++y) {
+  OLIVEC_PIXEL(oc, x, y) = 0x69696969;
+  }
+  }
+  } else {
+  // Rectangle is invisible cause it's completely out-of-bounds
+  }
+
+  </details>
 
   **C implementation:** [olive.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-480)
 
@@ -1498,6 +2315,13 @@ Rectangles describe image regions; drawing operations change canvas pixels. A W-
   ```lm2
   image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  TODO: AA for line
+
+  </details>
 
   **C implementation:** [olive.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-644)
 
@@ -1804,6 +2628,27 @@ Coordinates start at zero. The method confirms this is the last valid position a
   image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must call this function every time you start packing into a new target.
+
+  There is no "shutdown" function. The 'nodes' memory must stay valid for
+  the following stbrp_pack_rects() call (or calls), but can be freed after
+  the call (or calls) finish.
+
+  Note: to guarantee best results, either:
+  1. make sure 'num_nodes' >= 'width'
+  or  2. call stbrp_allow_out_of_mem() defined below with 'allow_out_of_mem = 1'
+
+  If you don't do either of the above things, widths will be quantized to multiples
+  of small integers to guarantee the algorithm doesn't run out of temporary storage.
+
+  If you do #2, then the non-quantized algorithm will be used, but the algorithm
+  may run out of temporary storage and be unable to pack some rectangles.
+
+  </details>
+
   **Implementation in header:** [stb_rect_pack.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-242)
 
   Source: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L132) · [stb_rect_pack.h:152](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L152)
@@ -1928,6 +2773,20 @@ Resizing produces an image with different dimensions. The filter determines how 
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ===============================================================
+  You can call build_samplers to prebuild all the internal data we need to resample.
+  Then, if you call resize_extended many times with the same resize, you only pay the
+  cost once.
+  If you do call build_samplers, you MUST call free_samplers eventually.
+  --------------------------------
+
+  This builds the samplers and does one allocation
+
+  </details>
+
   **Implementation in header:** [stb_image_resize2.h:10019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10019)
 
   Source: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L746) · [stb_image_resize2.h:757](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L757)
@@ -1945,6 +2804,17 @@ Resizing produces an image with different dimensions. The filter determines how 
   ```lm2
   image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will build samplers for threading.
+  You can pass in the number of threads you'd like to use (try_splits).
+  It returns the number of splits (threads) that you can call it with.
+  It might be less: when the image can't be split up that many ways, or when
+  the build's estimate says more threads wouldn't help.
+
+  </details>
 
   **Implementation in header:** [stb_image_resize2.h:10003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10003)
 
@@ -1981,6 +2851,13 @@ Resizing produces an image with different dimensions. The filter determines how 
   ```lm2
   image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  First off, you must ALWAYS call stbir_resize_init on your resize structure before any of the other calls!
+
+  </details>
 
   **Implementation in header:** [stb_image_resize2.h:9731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9731)
 
@@ -2229,6 +3106,18 @@ Resizing produces an image with different dimensions. The filter determines how 
   image\sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: Only one thread should be using the `src` and `dst` surfaces
+  at any given time.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
+
   **C implementation:** [SDL_surface.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1128)
 
   Source: [SDL_surface.h:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1428) · [SDL_surface.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1450)
@@ -2249,6 +3138,21 @@ Resizing produces an image with different dimensions. The filter determines how 
   ```lm2
   image\sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pixels in `srcrect` will be scaled and repeated as many times as needed
+  to completely fill `dstrect`.
+
+  threadsafety: Only one thread should be using the `src` and `dst` surfaces
+  at any given time.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
 
   **C implementation:** [SDL_surface.c:1469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1469)
 
@@ -2271,6 +3175,24 @@ Resizing produces an image with different dimensions. The filter determines how 
   image\sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a semi-private function and it performs low-level surface blitting,
+  assuming the input rectangles have already been clipped.
+
+  This is a semi-private blit function and it performs low-level surface
+  scaled blitting only.
+
+  threadsafety: Only one thread should be using the `src` and `dst` surfaces
+  at any given time.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_BlitSurfaceScaled
+
+  </details>
+
   **C implementation:** [SDL_surface.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-1248)
 
   Source: [SDL_surface.c:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1244) · [SDL_surface.h:1452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1452)
@@ -2291,6 +3213,20 @@ Resizing produces an image with different dimensions. The filter determines how 
   ```lm2
   image\sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned surface should be freed with SDL_DestroySurface().
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroySurface
+
+  </details>
 
   **C implementation:** [SDL_surface.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2231)
 
@@ -2424,6 +3360,19 @@ Resizing produces an image with different dimensions. The filter determines how 
   image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that you MUST call stbir_build_samplers_with_splits before stbir_resize_extended_split!
+
+  Usually, you will always call stbir_resize_extended_split with split_start as the thread_index
+  and "1" for the split_count.
+  But, if you have a weird situation where you MIGHT want 8 threads, but sometimes
+  only 4 threads, you can use 0,2,4,6 for the split_start's and use "2" for the
+  split_count each time to turn in into a 4 thread resize. (This is unusual).
+
+  </details>
+
   **Implementation in header:** [stb_image_resize2.h:10062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10062)
 
   Source: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L783) · [stb_image_resize2.h:794](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L794)
@@ -2491,6 +3440,14 @@ Resizing produces an image with different dimensions. The filter determines how 
   ```lm2
   image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If output_pixels is NULL (0), then we will allocate the buffer and return it to you.
+  --------------------------------
+
+  </details>
 
   **Implementation in header:** [stb_image_resize2.h:10166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10166)
 

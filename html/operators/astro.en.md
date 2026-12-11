@@ -4226,6 +4226,16 @@ Positions use three-component vectors; position–velocity pairs have separate o
   astro\erfa\eraVersion()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  config.h defines the version information macros;
+  it is auto-generated in the autotools build process.
+  without it, the macros have to be defined explicitly
+  in the call to the compiler.
+
+  </details>
+
   **C implementation:** [erfaversion.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-20)
 
   Source: [erfaversion.c:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaversion.c#L9) · [erfaextra.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L29)

@@ -34,6 +34,8 @@ ReadDecimal:
 <a id="method-capi_ffe28c23608dfadc"></a>
 ## `minmea_check`
 
+Проверьте валидность предложения и контрольную сумму. Возвращает true для допустимых предложений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ ReadDecimal:
 ```c
 bool minmea_check ( const char * sentence , bool strict )
 ```
-
-Проверьте валидность предложения и контрольную сумму. Возвращает true для допустимых предложений.
 
 **Нативный результат:** `bool`.
 
@@ -81,6 +81,8 @@ if: flag
 <a id="method-capi_72612dea011e4473"></a>
 ## `minmea_checksum`
 
+Вычислить контрольную сумму необработанного предложения. Не проверяет целостность предложения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -92,8 +94,6 @@ if: flag
 ```c
 uint8_t minmea_checksum ( const char * sentence )
 ```
-
-Вычислить контрольную сумму необработанного предложения. Не проверяет целостность предложения.
 
 **Нативный результат:** `uint8_t`.
 
@@ -113,6 +113,8 @@ geo\minmea\minmea_checksum(input_sentence)
 <a id="method-capi_c1d1e5a55f0feeb5"></a>
 ## `minmea_getdatetime`
 
+Преобразуйте представление даты/времени GPS UTC  в календарное время UNIX.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -126,8 +128,6 @@ geo\minmea\minmea_checksum(input_sentence)
 ```c
 int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , const struct minmea_time * time_ )
 ```
-
-Преобразуйте представление даты/времени GPS UTC  в календарное время UNIX.
 
 **Нативный результат:** `int`.
 
@@ -147,6 +147,8 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 <a id="method-capi_d2bd8ac8ffe0feae"></a>
 ## `minmea_gettime`
 
+Преобразуйте представление даты/времени GPS UTC  в метку времени UNIX.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -160,8 +162,6 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 ```c
 int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , const struct minmea_time * time_ )
 ```
-
-Преобразуйте представление даты/времени GPS UTC  в метку времени UNIX.
 
 **Нативный результат:** `int`.
 
@@ -181,6 +181,8 @@ geo\minmea\minmea_gettime(input_ts input_date input_time_)
 <a id="method-capi_a204273c8c74d68f"></a>
 ## `minmea_isfield`
 
+Проверьте, принадлежит ли символ к набору символов, разрешенному в field данных предложения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -192,8 +194,6 @@ geo\minmea\minmea_gettime(input_ts input_date input_time_)
 ```c
 static inline bool minmea_isfield ( char c )
 ```
-
-Проверьте, принадлежит ли символ к набору символов, разрешенному в field данных предложения.
 
 **Нативный результат:** `bool`.
 
@@ -213,6 +213,8 @@ geo\minmea\minmea_isfield(input_c)
 <a id="method-capi_b16e16f90adabc8f"></a>
 ## `minmea_parse_gbs`
 
+Разберите определенный type предложения. Возвращает true в случае успеха.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -225,8 +227,6 @@ geo\minmea\minmea_isfield(input_c)
 ```c
 bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * sentence )
 ```
-
-Разберите определенный type предложения. Возвращает true в случае успеха.
 
 **Нативный результат:** `bool`.
 
@@ -614,6 +614,8 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 <a id="method-capi_2c74ad8341cd0418"></a>
 ## `minmea_rescale`
 
+Измените масштаб значения с фиксированной точкой на другой масштаб. Округляет в сторону нуля.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -626,8 +628,6 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 ```c
 static inline int_least32_t minmea_rescale ( const struct minmea_float * f , int_least32_t new_scale )
 ```
-
-Измените масштаб значения с фиксированной точкой на другой масштаб. Округляет в сторону нуля.
 
 **Нативный результат:** `int_least32_t`.
 
@@ -667,6 +667,8 @@ geo\minmea\minmea_rescale(input_f input_new_scale)
 <a id="method-capi_22cb006ea8444816"></a>
 ## `minmea_scan`
 
+Scanf-подобный процессор для предложений NMEA. Поддерживает следующие format: c — одиночный символ (char *) d — направление, возвращается как 1/-1, default 0 (int *) f — дробный, возвращается как значение + масштаб (struct minmea_float *) i — десятичный, ноль по умолчанию (int *) s — string (char *) t - идентификатор и type говорящего (объединение minmea_type *) D - дата (struct minmea_date *) T - отметка времени (struct minmea_time *) _ - игнорировать это field; - следующие field являются необязательными. В случае успеха возвращается true. Подробности смотрите в исходном коде библиотеки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -683,8 +685,6 @@ geo\minmea\minmea_rescale(input_f input_new_scale)
 bool minmea_scan ( const char * sentence , const char * format , ... )
 ```
 
-Scanf-подобный процессор для предложений NMEA. Поддерживает следующие format: c — одиночный символ (char *) d — направление, возвращается как 1/-1, default 0 (int *) f — дробный, возвращается как значение + масштаб (struct minmea_float *) i — десятичный, ноль по умолчанию (int *) s — string (char *) t - идентификатор и type говорящего (объединение minmea_type *) D - дата (struct minmea_date *) T - отметка времени (struct minmea_time *) _ - игнорировать это field; - следующие field являются необязательными. В случае успеха возвращается true. Подробности смотрите в исходном коде библиотеки.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова `minmea_scan`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -699,6 +699,8 @@ Scanf-подобный процессор для предложений NMEA. П
 <a id="method-capi_268fe564b358c56c"></a>
 ## `minmea_sentence`
 
+Получите идентификатор предложения в виде string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -710,8 +712,6 @@ Scanf-подобный процессор для предложений NMEA. П
 ```c
 const char * minmea_sentence ( enum minmea_sentence_id id )
 ```
-
-Получите идентификатор предложения в виде string.
 
 **Нативный результат:** `const char *`.
 
@@ -731,6 +731,8 @@ geo\minmea\minmea_sentence(input_id)
 <a id="method-capi_a933f08abb88d77f"></a>
 ## `minmea_sentence_id`
 
+Определите идентификатор предложения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -743,8 +745,6 @@ geo\minmea\minmea_sentence(input_id)
 ```c
 enum minmea_sentence_id minmea_sentence_id ( const char * sentence , bool strict )
 ```
-
-Определите идентификатор предложения.
 
 **Нативный результат:** `enum minmea_sentence_id`.
 
@@ -784,6 +784,8 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 <a id="method-capi_567659d9bef60a12"></a>
 ## `minmea_talker_id`
 
+Определить идентификатор говорящего.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -796,8 +798,6 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 ```c
 bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
 ```
-
-Определить идентификатор говорящего.
 
 **Нативный результат:** `bool`.
 
@@ -817,6 +817,8 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 <a id="method-capi_d7ad54cddeb8a504"></a>
 ## `minmea_tocoord`
 
+Преобразуйте необработанную координату в значение DD.DDD...  с плавающей запятой. Возвращает NaN для значений "unknown".
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -828,8 +830,6 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 ```c
 static inline float minmea_tocoord ( const struct minmea_float * f )
 ```
-
-Преобразуйте необработанную координату в значение DD.DDD...  с плавающей запятой. Возвращает NaN для значений "unknown".
 
 **Нативный результат:** `float`.
 
@@ -869,6 +869,8 @@ geo\minmea\minmea_tocoord(input_f)
 <a id="method-capi_5c12e8e371fabc52"></a>
 ## `minmea_tofloat`
 
+Преобразуйте значение с фиксированной точкой в значение с плавающей запятой. Возвращает NaN для значений "unknown".
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -880,8 +882,6 @@ geo\minmea\minmea_tocoord(input_f)
 ```c
 static inline float minmea_tofloat ( const struct minmea_float * f )
 ```
-
-Преобразуйте значение с фиксированной точкой в значение с плавающей запятой. Возвращает NaN для значений "unknown".
 
 **Нативный результат:** `float`.
 

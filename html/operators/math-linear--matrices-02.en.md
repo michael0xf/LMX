@@ -60,7 +60,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Calling `run` yields a `mat4x2s` value that another method of the same input type can receive.
 
-  **Implementation in header — source variants:** [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45) · [mat4x2.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-59) · [mat4x2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-78) · [mat4x2.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-93) · [mat4x2.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-107) · [mat4x2.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-121)
+  <details>
+  <summary>Implementation in header — source variants (6)</summary>
+
+  - [mat4x2.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-45)
+  - [mat4x2.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-59)
+  - [mat4x2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-78)
+  - [mat4x2.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-93)
+  - [mat4x2.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-107)
+  - [mat4x2.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x2.h&lang=en#line-121)
+
+  </details>
 
   Source: [mat4x2.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L38) · [mat4x2.h:45](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x2.h#L45)
 
@@ -176,7 +186,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   math\linear\cglm\glms_mat4x3_(input_arg1)
   ```
 
-  **Implementation in header — source variants:** [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44) · [mat4x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-58) · [mat4x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-77) · [mat4x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-92) · [mat4x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-106) · [mat4x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-120)
+  <details>
+  <summary>Implementation in header — source variants (6)</summary>
+
+  - [mat4x3.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-44)
+  - [mat4x3.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-58)
+  - [mat4x3.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-77)
+  - [mat4x3.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-92)
+  - [mat4x3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-106)
+  - [mat4x3.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fmat4x3.h&lang=en#line-120)
+
+  </details>
 
   Source: [mat4x3.h:37](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L37) · [mat4x3.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/mat4x3.h#L44)
 
@@ -763,6 +783,28 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finds L so that L L' = A and L is lower triangular.
+
+  Any negative square roots in computation are floored to
+  zero. If they are smaller than -0.001, FIXMATRIX_NEGATIVE
+  error flag is set. Small negative values are often caused
+  by rounding errors, while large negative values indicate
+  non-positive definite matrix.
+
+  Matrix is not checked for symmetricity. Only values in
+  the lower left triangle are used.
+
+  Dest and matrix can alias.
+
+  ***********************
+  Cholesky decomposition *
+  ************************
+
+  </details>
+
   **C implementation:** [fixmatrix.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-410)
 
   Source: [fixmatrix.c:406](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c#L406) · [fixmatrix.h:125](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L125)
@@ -810,6 +852,17 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Fill all the entries with the same value, and clear error status.
+
+  *************************
+  Initialization functions *
+  **************************
+
+  </details>
+
   **C implementation:** [fixmatrix.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-8)
 
   Source: [fixmatrix.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c#L4) · [fixmatrix.h:62](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L62)
@@ -846,6 +899,25 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finds inv(A) through L, so that A inv(A) = I and I is the identitiy matrix
+  and L a lower triangular matrix such that L L' = A.
+
+  The required lower triangular matrix can be obtained through mf16_cholesky().
+
+  Matrix is not checked for symmetricity. Only values in
+  the lower left triangle are used.
+
+  Dest and matrix can alias.
+
+  ********************************
+  Lower-triangular matrix inverse *
+  ********************************
+
+  </details>
+
   **C implementation:** [fixmatrix.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-488)
 
   Source: [fixmatrix.c:484](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c#L484) · [fixmatrix.h:141](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L141)
@@ -863,6 +935,15 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   ```lm2
   math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ******************************
+  Operations between 2 matrices *
+  *******************************
+
+  </details>
 
   **C implementation:** [fixmatrix.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-39)
 
@@ -936,6 +1017,29 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finds Q and R so that QR = A and Q is orthogonal and R is upper triangular.
+
+  This function does not support rank-deficient matrices.
+  If rank(A) < cols(A), FIXMATRIX_SINGULAR is set.
+
+  Overdetermined systems of rows(A) > cols(A) are supported.
+  For them, an 'economy' factorization is returned, with q
+  being non-square. mf16_solve will then return least squares
+  solution.
+
+  Specifying reorthogonalize > 0 increases iterations and
+  improves result accuracy. Reorthogonalize = 0 is the fastest
+  and typically gives rounding error of 0.1-0.5%. Values >1
+  rarely improve precision.
+
+  In mf16_qr_decomposition, q and matrix, or alternatively, r and matrix
+  may alias i.e. point to the same memory location.
+
+  </details>
+
   **C implementation:** [fixmatrix.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-282)
 
   Source: [fixmatrix.h:93](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L93) · [fixmatrix.h:112](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L112)
@@ -987,6 +1091,15 @@ Matrix construction and transformations, matrix arithmetic and linear-system sol
   ```lm2
   math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ******************************
+  Operations on a single matrix *
+  *******************************
+
+  </details>
 
   **C implementation:** [fixmatrix.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-176)
 

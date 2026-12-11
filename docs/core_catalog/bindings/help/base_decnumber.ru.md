@@ -45,6 +45,8 @@ SavedFlag:
 <a id="method-capi_e168a2c7676bcdcf"></a>
 ## `decContextClearStatus`
 
+decContext подпрограммы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -57,8 +59,6 @@ SavedFlag:
 ```c
 extern decContext * decContextClearStatus ( decContext * , uint32_t )
 ```
-
-decContext подпрограммы
 
 **Нативный результат:** `decContext *`.
 
@@ -563,6 +563,8 @@ number\decimal\decnumber\decContextZeroStatus(input_arg1)
 <a id="method-capi_884790423f84e797"></a>
 ## `decDoubleAbs`
 
+Вычислительный (результат — decDouble)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -576,8 +578,6 @@ number\decimal\decnumber\decContextZeroStatus(input_arg1)
 ```c
 extern decDouble * decDoubleAbs ( decDouble * , const decDouble * , decContext * )
 ```
-
-Вычислительный (результат — decDouble)
 
 **Нативный результат:** `decDouble *`.
 
@@ -663,6 +663,8 @@ number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg
 <a id="method-capi_2eca16938b6c5ecc"></a>
 ## `decDoubleCanonical`
 
+Копии
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -675,8 +677,6 @@ number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg
 ```c
 extern decDouble * decDoubleCanonical ( decDouble * , const decDouble * )
 ```
-
-Копии
 
 **Нативный результат:** `decDouble *`.
 
@@ -708,6 +708,8 @@ int: hasAddress address != 0
 <a id="method-capi_ac31d07fe619328e"></a>
 ## `decDoubleClass`
 
+Невычислительный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -719,8 +721,6 @@ int: hasAddress address != 0
 ```c
 extern enum decClass decDoubleClass ( const decDouble * )
 ```
-
-Невычислительный
 
 **Нативный результат:** `enum decClass`.
 
@@ -785,6 +785,8 @@ number\decimal\decnumber\decDoubleClassString(input_arg1)
 <a id="method-capi_e80856618a2dc53b"></a>
 ## `decDoubleCompare`
 
+Сравнения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -799,8 +801,6 @@ number\decimal\decnumber\decDoubleClassString(input_arg1)
 ```c
 extern decDouble * decDoubleCompare ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
-
-Сравнения
 
 **Нативный результат:** `decDouble *`.
 
@@ -1172,6 +1172,8 @@ number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg
 <a id="method-capi_524743201b16b06f"></a>
 ## `decDoubleFromBCD`
 
+Утилиты и конвертации, экстракторы и т.д.)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1186,8 +1188,6 @@ number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg
 ```c
 extern decDouble * decDoubleFromBCD ( decDouble * , int32_t , const uint8_t * , int32_t )
 ```
-
-Утилиты и конвертации, экстракторы и т.д.)
 
 **Нативный результат:** `decDouble *`.
 
@@ -3195,6 +3195,8 @@ int: hasAddress address != 0
 <a id="method-capi_e79e3cdf0f5aa609"></a>
 ## `decNumberAbs`
 
+operator и элементарные function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3208,8 +3210,6 @@ int: hasAddress address != 0
 ```c
 decNumber * decNumberAbs ( decNumber * , const decNumber * , decContext * )
 ```
-
-operator и элементарные function
 
 **Нативный результат:** `decNumber *`.
 
@@ -3229,6 +3229,8 @@ number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_2e1fc3233e6498ba"></a>
 ## `decNumberAdd`
 
+Это просто вызывает процедуру, общую с Subtract.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3243,8 +3245,6 @@ number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
 ```c
 decNumber * decNumberAdd ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
-
-Это просто вызывает процедуру, общую с Subtract.
 
 **Нативный результат:** `decNumber *`.
 
@@ -3297,6 +3297,8 @@ number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg
 <a id="method-capi_975d5892d3a7c2ba"></a>
 ## `decNumberClass`
 
+Утилиты
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3309,8 +3311,6 @@ number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg
 ```c
 enum decClass decNumberClass ( const decNumber * , decContext * )
 ```
-
-Утилиты
 
 **Нативный результат:** `enum decClass`.
 
@@ -3765,6 +3765,8 @@ number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg
 <a id="method-capi_a11de71ff6110661"></a>
 ## `decNumberFromInt32`
 
+Конверсии
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3777,8 +3779,6 @@ number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg
 ```c
 decNumber * decNumberFromInt32 ( decNumber * , int32_t )
 ```
-
-Конверсии
 
 **Нативный результат:** `decNumber *`.
 
@@ -3924,6 +3924,8 @@ number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_406b3dd40005bc77"></a>
 ## `decNumberIsNormal`
 
+function для тестирования decNumbers (нормальность зависит от context)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3936,8 +3938,6 @@ number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
 ```c
 int32_t decNumberIsNormal ( const decNumber * , decContext * )
 ```
-
-function для тестирования decNumbers (нормальность зависит от context)
 
 **Нативный результат:** `int32_t`.
 
@@ -4378,6 +4378,8 @@ number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 in
 <a id="method-capi_54acd2e1c82beea8"></a>
 ## `decNumberNormalize`
 
+Ранее известный как Нормализовать
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4391,8 +4393,6 @@ number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 in
 ```c
 decNumber * decNumberNormalize ( decNumber * , const decNumber * , decContext * )
 ```
-
-Ранее известный как Нормализовать
 
 **Нативный результат:** `decNumber *`.
 
@@ -5205,6 +5205,8 @@ number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg
 <a id="method-capi_77e9bdf974669374"></a>
 ## `decNumberZero`
 
+Memset не используется, поскольку в некоторых средах он работает намного медленнее.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5216,8 +5218,6 @@ number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg
 ```c
 decNumber * decNumberZero ( decNumber * )
 ```
-
-Memset не используется, поскольку в некоторых средах он работает намного медленнее.
 
 **Нативный результат:** `decNumber *`.
 
@@ -5249,6 +5249,8 @@ int: hasAddress address != 0
 <a id="method-capi_695c0b8d0368871a"></a>
 ## `decPackedFromNumber`
 
+Конверсии
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5263,8 +5265,6 @@ int: hasAddress address != 0
 ```c
 uint8_t * decPackedFromNumber ( uint8_t * , int32_t , int32_t * , const decNumber * )
 ```
-
-Конверсии
 
 **Нативный результат:** `uint8_t *`.
 
@@ -5317,6 +5317,8 @@ number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 inpu
 <a id="method-capi_5262ae8b8c671a1c"></a>
 ## `decQuadAbs`
 
+Вычислительный (результат — decQuad)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5330,8 +5332,6 @@ number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 inpu
 ```c
 extern decQuad * decQuadAbs ( decQuad * , const decQuad * , decContext * )
 ```
-
-Вычислительный (результат — decQuad)
 
 **Нативный результат:** `decQuad *`.
 
@@ -5417,6 +5417,8 @@ number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 <a id="method-capi_15e59e89f85bcd92"></a>
 ## `decQuadCanonical`
 
+Копии
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5429,8 +5431,6 @@ number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```c
 extern decQuad * decQuadCanonical ( decQuad * , const decQuad * )
 ```
-
-Копии
 
 **Нативный результат:** `decQuad *`.
 
@@ -5462,6 +5462,8 @@ int: hasAddress address != 0
 <a id="method-capi_7c6b18ee2f4851bf"></a>
 ## `decQuadClass`
 
+Невычислительный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5473,8 +5475,6 @@ int: hasAddress address != 0
 ```c
 extern enum decClass decQuadClass ( const decQuad * )
 ```
-
-Невычислительный
 
 **Нативный результат:** `enum decClass`.
 
@@ -5539,6 +5539,8 @@ number\decimal\decnumber\decQuadClassString(input_arg1)
 <a id="method-capi_bfa83fae26e60a31"></a>
 ## `decQuadCompare`
 
+Сравнения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5553,8 +5555,6 @@ number\decimal\decnumber\decQuadClassString(input_arg1)
 ```c
 extern decQuad * decQuadCompare ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
-
-Сравнения
 
 **Нативный результат:** `decQuad *`.
 
@@ -5926,6 +5926,8 @@ number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 
 <a id="method-capi_72816b36f55f256d"></a>
 ## `decQuadFromBCD`
 
+Утилиты и конвертации, экстракторы и т.д.)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5940,8 +5942,6 @@ number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 
 ```c
 extern decQuad * decQuadFromBCD ( decQuad * , int32_t , const uint8_t * , int32_t )
 ```
-
-Утилиты и конвертации, экстракторы и т.д.)
 
 **Нативный результат:** `decQuad *`.
 
@@ -7886,6 +7886,8 @@ int: hasAddress address != 0
 <a id="method-capi_39c38906bbbe35dd"></a>
 ## `decShowNum`
 
+Частная универсальная (служебная) процедура
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7896,8 +7898,6 @@ int: hasAddress address != 0
 ```c
 extern void decShowNum ( const bcdnum * , const char * )
 ```
-
-Частная универсальная (служебная) процедура
 
 **Нативный результат:** `void`.
 
@@ -7917,6 +7917,8 @@ number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
 <a id="method-capi_cf976dca26a472ef"></a>
 ## `decSingleFromBCD`
 
+Утилиты (двоичные argument или результат, экстракторы и т. д.)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7931,8 +7933,6 @@ number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
 ```c
 extern decSingle * decSingleFromBCD ( decSingle * , int32_t , const uint8_t * , int32_t )
 ```
-
-Утилиты (двоичные argument или результат, экстракторы и т. д.)
 
 **Нативный результат:** `decSingle *`.
 
@@ -8141,6 +8141,8 @@ number\decimal\decnumber\decSingleGetExponent(input_arg1)
 <a id="method-capi_795af580c465a8b8"></a>
 ## `decSingleRadix`
 
+Невычислительный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8152,8 +8154,6 @@ number\decimal\decnumber\decSingleGetExponent(input_arg1)
 ```c
 extern uint32_t decSingleRadix ( const decSingle * )
 ```
-
-Невычислительный
 
 **Нативный результат:** `uint32_t`.
 
@@ -8536,6 +8536,8 @@ number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
 <a id="method-capi_95431fe9de508da7"></a>
 ## `decimal128FromNumber`
 
+Преобразования decNumber
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8549,8 +8551,6 @@ number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
 ```c
 decimal128 * decimal128FromNumber ( decimal128 * , const decNumber * , decContext * )
 ```
-
-Преобразования decNumber
 
 **Нативный результат:** `decimal128 *`.
 
@@ -8570,6 +8570,8 @@ number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_c38a5d3b10539a7b"></a>
 ## `decimal128FromString`
 
+Преобразования string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8583,8 +8585,6 @@ number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
 ```c
 decimal128 * decimal128FromString ( decimal128 * , const char * , decContext * )
 ```
-
-Преобразования string
 
 **Нативный результат:** `decimal128 *`.
 
@@ -8604,6 +8604,8 @@ number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_adc44cfb9b739ddd"></a>
 ## `decimal128IsCanonical`
 
+Утилиты, зависящие от format
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8615,8 +8617,6 @@ number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
 ```c
 uint32_t decimal128IsCanonical ( const decimal128 * )
 ```
-
-Утилиты, зависящие от format
 
 **Нативный результат:** `uint32_t`.
 
@@ -8784,6 +8784,8 @@ int: hasAddress address != 0
 <a id="method-capi_0efa4c72367f9cdb"></a>
 ## `decimal32FromNumber`
 
+Преобразования decNumber
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8797,8 +8799,6 @@ int: hasAddress address != 0
 ```c
 decimal32 * decimal32FromNumber ( decimal32 * , const decNumber * , decContext * )
 ```
-
-Преобразования decNumber
 
 **Нативный результат:** `decimal32 *`.
 
@@ -8818,6 +8818,8 @@ number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_d5a7e94343a976f3"></a>
 ## `decimal32FromString`
 
+Преобразования string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8831,8 +8833,6 @@ number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
 ```c
 decimal32 * decimal32FromString ( decimal32 * , const char * , decContext * )
 ```
-
-Преобразования string
 
 **Нативный результат:** `decimal32 *`.
 
@@ -8852,6 +8852,8 @@ number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_6a5b88abb3794986"></a>
 ## `decimal32IsCanonical`
 
+Утилиты, зависящие от format
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8863,8 +8865,6 @@ number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
 ```c
 uint32_t decimal32IsCanonical ( const decimal32 * )
 ```
-
-Утилиты, зависящие от format
 
 **Нативный результат:** `uint32_t`.
 
@@ -9034,6 +9034,8 @@ number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
 <a id="method-capi_4aafd1953b532f3b"></a>
 ## `decimal64FromNumber`
 
+Преобразования decNumber
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9047,8 +9049,6 @@ number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
 ```c
 decimal64 * decimal64FromNumber ( decimal64 * , const decNumber * , decContext * )
 ```
-
-Преобразования decNumber
 
 **Нативный результат:** `decimal64 *`.
 
@@ -9068,6 +9068,8 @@ number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_9dbe4699655c028c"></a>
 ## `decimal64FromString`
 
+Преобразования string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9081,8 +9083,6 @@ number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
 ```c
 decimal64 * decimal64FromString ( decimal64 * , const char * , decContext * )
 ```
-
-Преобразования string
 
 **Нативный результат:** `decimal64 *`.
 
@@ -9102,6 +9102,8 @@ number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_9c772766a00cc46f"></a>
 ## `decimal64IsCanonical`
 
+Утилиты, зависящие от format
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9113,8 +9115,6 @@ number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
 ```c
 uint32_t decimal64IsCanonical ( const decimal64 * )
 ```
-
-Утилиты, зависящие от format
 
 **Нативный результат:** `uint32_t`.
 

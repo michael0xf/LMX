@@ -33,6 +33,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_b0dfe54c34813926"></a>
 ## `tinyfd_beep`
 
+if you pass "tinyfd_query" as aTitle, the functions will not display the dialogs but will return 0 for console mode, 1 for graphic mode. tinyfd_response is then filled with the retain solution. possible values for tinyfd_response are (all lowercase) for graphic mode: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shellementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst for console mode: dialog whiptail basicinput no_solution
+
 ### Arguments
 
 No arguments.
@@ -40,8 +42,6 @@ No arguments.
 ```c
 void tinyfd_beep ( void )
 ```
-
-if you pass "tinyfd_query" as aTitle, the functions will not display the dialogs but will return 0 for console mode, 1 for graphic mode. tinyfd_response is then filled with the retain solution. possible values for tinyfd_response are (all lowercase) for graphic mode: windows_wchar windows applescript kdialog zenity zenity3 yad matedialog shellementary qarma shanty boxer python2-tkinter python3-tkinter python-dbus perl-dbus gxmessage gmessage xmessage xdialog gdialog dunst for console mode: dialog whiptail basicinput no_solution
 
 **Native result:** `void`.
 
@@ -81,6 +81,8 @@ Source: [tinyfiledialogs.h:120](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_e09d422fd0a1f36f"></a>
 ## `tinyfd_colorChooser`
 
+returns NULL on cancel
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -95,8 +97,6 @@ Source: [tinyfiledialogs.h:120](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 char * tinyfd_colorChooser ( char const * aTitle , char const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
 ```
-
-returns NULL on cancel
 
 **Native result:** `char *`.
 
@@ -136,6 +136,8 @@ Source: [tinyfiledialogs.h:175](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_21a08e64e3f97f8b"></a>
 ## `tinyfd_colorChooserW`
 
+windows only - utf-16 version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -150,8 +152,6 @@ Source: [tinyfiledialogs.h:175](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 wchar_t * tinyfd_colorChooserW ( wchar_t const * aTitle , wchar_t const * aDefaultHexRGB , unsigned char const aDefaultRGB [ 3 ] , unsigned char aoResultRGB [ 3 ] )
 ```
-
-windows only - utf-16 version
 
 **Native result:** `wchar_t *`.
 
@@ -191,6 +191,8 @@ Source: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_2f500e747cc363d4"></a>
 ## `tinyfd_getGlobalChar`
 
+********** 3 funtions for C# (you don't need this in C or C++) :
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -202,8 +204,6 @@ Source: [tinyfiledialogs.h:239](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
 ```
-
-********** 3 funtions for C# (you don't need this in C or C++) :
 
 **Native result:** `char const *`.
 
@@ -235,6 +235,8 @@ Source: [tinyfiledialogs.h:90](https://github.com/michael0xf/LMX/blob/43981fc237
 <a id="method-capi_5ac89950768b6cae"></a>
 ## `tinyfd_getGlobalInt`
 
+returns -1 on error
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -246,8 +248,6 @@ Source: [tinyfiledialogs.h:90](https://github.com/michael0xf/LMX/blob/43981fc237
 ```c
 int tinyfd_getGlobalInt ( char const * aIntVariableName )
 ```
-
-returns -1 on error
 
 **Native result:** `int`.
 
@@ -267,6 +267,8 @@ Source: [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237
 <a id="method-capi_bcc1bd1be52c7ed5"></a>
 ## `tinyfd_inputBox`
 
+0 for cancel/no , 1 for ok/yes , 2 for no in yesnocancel
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -280,8 +282,6 @@ Source: [tinyfiledialogs.h:92](https://github.com/michael0xf/LMX/blob/43981fc237
 ```c
 char * tinyfd_inputBox ( char const * aTitle , char const * aMessage , char const * aDefaultInput )
 ```
-
-0 for cancel/no , 1 for ok/yes , 2 for no in yesnocancel
 
 **Native result:** `char *`.
 
@@ -321,6 +321,8 @@ Source: [tinyfiledialogs.h:146](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_4353dd9aa618a7a4"></a>
 ## `tinyfd_inputBoxW`
 
+windows only - utf-16 version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -334,8 +336,6 @@ Source: [tinyfiledialogs.h:146](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 wchar_t * tinyfd_inputBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDefaultInput )
 ```
-
-windows only - utf-16 version
 
 **Native result:** `wchar_t *`.
 
@@ -435,6 +435,8 @@ Source: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237
 <a id="method-capi_02ea26d88014973f"></a>
 ## `tinyfd_messageBox`
 
+return has only meaning for tinyfd_query
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -450,8 +452,6 @@ Source: [tinyfiledialogs.h:82](https://github.com/michael0xf/LMX/blob/43981fc237
 ```c
 int tinyfd_messageBox ( char const * aTitle , char const * aMessage , char const * aDialogType , char const * aIconType , int aDefaultButton )
 ```
-
-return has only meaning for tinyfd_query
 
 **Native result:** `int`.
 
@@ -491,6 +491,8 @@ Source: [tinyfiledialogs.h:138](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_f5ec86f33f5034dc"></a>
 ## `tinyfd_messageBoxW`
 
+windows only - utf-16 version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -506,8 +508,6 @@ Source: [tinyfiledialogs.h:138](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 int tinyfd_messageBoxW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aDialogType , wchar_t const * aIconType , int aDefaultButton )
 ```
-
-windows only - utf-16 version
 
 **Native result:** `int`.
 
@@ -547,6 +547,8 @@ Source: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_e012504a5eed87b3"></a>
 ## `tinyfd_notifyPopup`
 
+"info" "warning" "error"
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -560,8 +562,6 @@ Source: [tinyfiledialogs.h:198](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 int tinyfd_notifyPopup ( char const * aTitle , char const * aMessage , char const * aIconType )
 ```
-
-"info" "warning" "error"
 
 **Native result:** `int`.
 
@@ -601,6 +601,8 @@ Source: [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_d760b37f9c1e3d0a"></a>
 ## `tinyfd_notifyPopupW`
 
+windows only - utf-16 version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -614,8 +616,6 @@ Source: [tinyfiledialogs.h:134](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 int tinyfd_notifyPopupW ( wchar_t const * aTitle , wchar_t const * aMessage , wchar_t const * aIconType )
 ```
-
-windows only - utf-16 version
 
 **Native result:** `int`.
 
@@ -655,6 +655,8 @@ Source: [tinyfiledialogs.h:192](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_41c6386fe1198ce8"></a>
 ## `tinyfd_openFileDialog`
 
+returns NULL on cancel
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -671,8 +673,6 @@ Source: [tinyfiledialogs.h:192](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 char * tinyfd_openFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription , int aAllowMultipleSelects )
 ```
-
-returns NULL on cancel
 
 **Native result:** `char *`.
 
@@ -712,6 +712,8 @@ Source: [tinyfiledialogs.h:160](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_333133fe17df35b0"></a>
 ## `tinyfd_openFileDialogW`
 
+windows only - utf-16 version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -728,8 +730,6 @@ Source: [tinyfiledialogs.h:160](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 wchar_t * tinyfd_openFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription , int aAllowMultipleSelects )
 ```
-
-windows only - utf-16 version
 
 **Native result:** `wchar_t *`.
 
@@ -769,6 +769,8 @@ Source: [tinyfiledialogs.h:222](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_e20e409a0e200ba2"></a>
 ## `tinyfd_saveFileDialog`
 
+returns NULL on cancel
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -784,8 +786,6 @@ Source: [tinyfiledialogs.h:222](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 char * tinyfd_saveFileDialog ( char const * aTitle , char const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , char const * const * aFilterPatterns , char const * aSingleFilterDescription )
 ```
-
-returns NULL on cancel
 
 **Native result:** `char *`.
 
@@ -825,6 +825,8 @@ Source: [tinyfiledialogs.h:152](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_29af67c2bc7f1e25"></a>
 ## `tinyfd_saveFileDialogW`
 
+windows only - utf-16 version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -840,8 +842,6 @@ Source: [tinyfiledialogs.h:152](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 wchar_t * tinyfd_saveFileDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPathAndOrFile , int aNumOfFilterPatterns , wchar_t const * const * aFilterPatterns , wchar_t const * aSingleFilterDescription )
 ```
-
-windows only - utf-16 version
 
 **Native result:** `wchar_t *`.
 
@@ -881,6 +881,8 @@ Source: [tinyfiledialogs.h:213](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_b64f9f1d81d3e561"></a>
 ## `tinyfd_selectFolderDialog`
 
+returns NULL on cancel
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -893,8 +895,6 @@ Source: [tinyfiledialogs.h:213](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 char * tinyfd_selectFolderDialog ( char const * aTitle , char const * aDefaultPath )
 ```
-
-returns NULL on cancel
 
 **Native result:** `char *`.
 
@@ -934,6 +934,8 @@ Source: [tinyfiledialogs.h:170](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_36a58701e7a7ff56"></a>
 ## `tinyfd_selectFolderDialogW`
 
+windows only - utf-16 version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -946,8 +948,6 @@ Source: [tinyfiledialogs.h:170](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 wchar_t * tinyfd_selectFolderDialogW ( wchar_t const * aTitle , wchar_t const * aDefaultPath )
 ```
-
-windows only - utf-16 version
 
 **Native result:** `wchar_t *`.
 
@@ -987,6 +987,8 @@ Source: [tinyfiledialogs.h:233](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_320c029b6afce95d"></a>
 ## `tinyfd_setGlobalInt`
 
+returns -1 on error
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -999,8 +1001,6 @@ Source: [tinyfiledialogs.h:233](https://github.com/michael0xf/LMX/blob/43981fc23
 ```c
 int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
 ```
-
-returns -1 on error
 
 **Native result:** `int`.
 
@@ -1142,6 +1142,8 @@ Source: [tinyfiledialogs.h:83](https://github.com/michael0xf/LMX/blob/43981fc237
 <a id="method-capi_a2874539e7fd246d"></a>
 ## `tinyfd_utf8toMbcs`
 
+Here are some functions to help you convert between UTF-16 UTF-8 MBSC
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1153,8 +1155,6 @@ Source: [tinyfiledialogs.h:83](https://github.com/michael0xf/LMX/blob/43981fc237
 ```c
 char * tinyfd_utf8toMbcs ( char const * aUtf8string )
 ```
-
-Here are some functions to help you convert between UTF-16 UTF-8 MBSC
 
 **Native result:** `char *`.
 

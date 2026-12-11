@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_8740c90190cacdde"></a>
 ## `kalman_correct`
 
+Performs the measurement update step.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,8 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm )
 ```
-
-Performs the measurement update step.
 
 **Native result:** `HOT NONNULL void`.
 
@@ -67,6 +67,8 @@ Source: [fixkalman.c:675](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_76a11ec9c25b371d"></a>
 ## `kalman_correct_uc`
 
+Performs the measurement update step.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -79,8 +81,6 @@ Source: [fixkalman.c:675](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16_observation_t * kfm )
 ```
-
-Performs the measurement update step.
 
 **Native result:** `HOT NONNULL STATIC_INLINE void`.
 
@@ -100,6 +100,8 @@ Source: [fixkalman.h:545](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_01542b26020b10d1"></a>
 ## `kalman_cpredict_P_uc`
 
+Performs the continuous-time time update / prediction step of only the state covariance matrix with integration.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -113,20 +115,23 @@ Source: [fixkalman.h:545](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
 ```
 
-Performs the continuous-time time update / prediction step of only the state covariance matrix with integration.
-
-Performs the time update / prediction step of only the state covariance matrix
-
 **Native result:** `HOT NONNULL void`.
-
-see: kalman_predict_uc
-see: kalman_predict_P_tuned_uc
 
 **Call shape [`kalman_cpredict_P_uc`](../math.lm2#L1690):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Performs the time update / prediction step of only the state covariance matrix
+
+see: kalman_predict_uc
+see: kalman_predict_P_tuned_uc
+
+</details>
 
 **C implementation:** [fixkalman.c:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-552)
 
@@ -137,6 +142,8 @@ Source: [fixkalman.c:546](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_e595a5d704518d8c"></a>
 ## `kalman_cpredict_uc`
+
+Performs the continous-time filter time update / prediction step with integration.
 
 ### Arguments
 
@@ -151,18 +158,21 @@ Source: [fixkalman.c:546](https://github.com/sunsided/libfixkalman/blob/fda184f1
 NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , register fix16_t deltaT )
 ```
 
-Performs the continous-time filter time update / prediction step with integration.
-
 **Native result:** `NONNULL EXTERN_INLINE_KALMAN void`.
-
-see: kalman_predict_x
-see: kalman_predict_P
 
 **Call shape [`kalman_cpredict_uc`](../math.lm2#L1764):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict_x
+see: kalman_predict_P
+
+</details>
 
 **Implementation in header:** [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-496)
 
@@ -173,6 +183,8 @@ Source: [fixkalman.h:485](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_faeecec4531fbf91"></a>
 ## `kalman_cpredict_x_uc`
+
+Performs the time update / prediction step of only the state vector with integration.
 
 ### Arguments
 
@@ -187,20 +199,23 @@ Source: [fixkalman.h:485](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , register fix16_t deltaT )
 ```
 
-Performs the time update / prediction step of only the state vector with integration.
-
-Performs the time update / prediction step of only the state vector
-
 **Native result:** `HOT NONNULL void`.
-
-see: kalman_predict_uc
-see: kalman_predict_tuned_uc
 
 **Call shape [`kalman_cpredict_x_uc`](../math.lm2#L1697):**
 
 ```lm2
 math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Performs the time update / prediction step of only the state vector
+
+see: kalman_predict_uc
+see: kalman_predict_tuned_uc
+
+</details>
 
 **C implementation:** [fixkalman.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-459)
 
@@ -211,6 +226,8 @@ Source: [fixkalman.c:454](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_803c25066ae04fc5"></a>
 ## `kalman_filter_initialize`
+
+Initializes the Kalman Filter
 
 ### Arguments
 
@@ -225,8 +242,6 @@ Source: [fixkalman.c:454](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_t num_states , uint_fast8_t num_inputs )
 ```
-
-Initializes the Kalman Filter
 
 **Native result:** `COLD NONNULL void`.
 
@@ -246,6 +261,8 @@ Source: [fixkalman.h:158](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_406ef932083b3559"></a>
 ## `kalman_filter_initialize_uc`
 
+Initializes the Kalman Filter
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -258,8 +275,6 @@ Source: [fixkalman.h:158](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_fast8_t num_states )
 ```
-
-Initializes the Kalman Filter
 
 **Native result:** `COLD NONNULL void`.
 
@@ -292,6 +307,8 @@ Source: [fixkalman.h:393](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_5cac032959d295bc"></a>
 ## `kalman_get_input_covariance`
 
+Gets a pointer to the input covariance matrix P.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -303,8 +320,6 @@ Source: [fixkalman.h:393](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_covariance ( kalman16_t * kf )
 ```
-
-Gets a pointer to the input covariance matrix P.
 
 **Result:** The input covariance matrix.
 
@@ -324,6 +339,8 @@ Source: [fixkalman.h:327](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_0be482e1702e9ed3"></a>
 ## `kalman_get_input_transition`
 
+Gets a pointer to the input transition matrix B.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -335,8 +352,6 @@ Source: [fixkalman.h:327](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_transition ( kalman16_t * kf )
 ```
-
-Gets a pointer to the input transition matrix B.
 
 **Result:** The input transition matrix B.
 
@@ -356,6 +371,8 @@ Source: [fixkalman.h:316](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_dc9d63e9766d5445"></a>
 ## `kalman_get_input_vector`
 
+Gets a pointer to the input vector u.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -367,8 +384,6 @@ Source: [fixkalman.h:316](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_input_vector ( kalman16_t * kf )
 ```
-
-Gets a pointer to the input vector u.
 
 **Result:** The input vector u.
 
@@ -400,6 +415,8 @@ Source: [fixkalman.h:305](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_eb3263a178f10571"></a>
 ## `kalman_get_observation_process_noise`
 
+Gets a pointer to the process noise matrix R.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -411,8 +428,6 @@ Source: [fixkalman.h:305](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_process_noise ( kalman16_observation_t * kfm )
 ```
-
-Gets a pointer to the process noise matrix R.
 
 **Result:** The process noise matrix R.
 
@@ -432,6 +447,8 @@ Source: [fixkalman.h:376](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_5db71cdc219d6f46"></a>
 ## `kalman_get_observation_transformation`
 
+Gets a pointer to the measurement transformation matrix H.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -443,8 +460,6 @@ Source: [fixkalman.h:376](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_transformation ( kalman16_observation_t * kfm )
 ```
-
-Gets a pointer to the measurement transformation matrix H.
 
 **Result:** The measurement transformation matrix H.
 
@@ -464,6 +479,8 @@ Source: [fixkalman.h:365](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_50c7ac983bcc3772"></a>
 ## `kalman_get_observation_vector`
 
+Gets a pointer to the measurement vector z.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -475,8 +492,6 @@ Source: [fixkalman.h:365](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observation_vector ( kalman16_observation_t * kfm )
 ```
-
-Gets a pointer to the measurement vector z.
 
 **Result:** The measurement vector z.
 
@@ -496,6 +511,8 @@ Source: [fixkalman.h:354](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_91cfaad17e702608"></a>
 ## `kalman_get_state_transition`
 
+Gets a pointer to the state transition matrix A.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -507,8 +524,6 @@ Source: [fixkalman.h:354](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition ( kalman16_t * kf )
 ```
-
-Gets a pointer to the state transition matrix A.
 
 **Result:** The state transition matrix A.
 
@@ -528,6 +543,8 @@ Source: [fixkalman.h:283](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_9bd284fa14da9058"></a>
 ## `kalman_get_state_transition_uc`
 
+Gets a pointer to the state transition matrix A.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -539,8 +556,6 @@ Source: [fixkalman.h:283](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_transition_uc ( kalman16_uc_t * kf )
 ```
-
-Gets a pointer to the state transition matrix A.
 
 **Result:** The state transition matrix A.
 
@@ -560,6 +575,8 @@ Source: [fixkalman.h:567](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_a9346de9013bf90a"></a>
 ## `kalman_get_state_vector`
 
+Gets a pointer to the state vector x.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -571,8 +588,6 @@ Source: [fixkalman.h:567](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector ( kalman16_t * kf )
 ```
-
-Gets a pointer to the state vector x.
 
 **Result:** The state vector x.
 
@@ -592,6 +607,8 @@ Source: [fixkalman.h:272](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_5a3c64675543ae11"></a>
 ## `kalman_get_state_vector_uc`
 
+Gets a pointer to the state vector x.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -603,8 +620,6 @@ Source: [fixkalman.h:272](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_state_vector_uc ( kalman16_uc_t * kf )
 ```
-
-Gets a pointer to the state vector x.
 
 **Result:** The state vector x.
 
@@ -624,6 +639,8 @@ Source: [fixkalman.h:556](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_d2e869bc22b8ffa1"></a>
 ## `kalman_get_system_covariance`
 
+Gets a pointer to the system covariance matrix P.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -635,8 +652,6 @@ Source: [fixkalman.h:556](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance ( kalman16_t * kf )
 ```
-
-Gets a pointer to the system covariance matrix P.
 
 **Result:** The system covariance matrix.
 
@@ -656,6 +671,8 @@ Source: [fixkalman.h:294](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_479e4bfcdc8e514b"></a>
 ## `kalman_get_system_covariance_uc`
 
+Gets a pointer to the system covariance matrix P.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -667,8 +684,6 @@ Source: [fixkalman.h:294](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_covariance_uc ( kalman16_uc_t * kf )
 ```
-
-Gets a pointer to the system covariance matrix P.
 
 **Result:** The system covariance matrix.
 
@@ -688,6 +703,8 @@ Source: [fixkalman.h:578](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_be261444cb0a1ffa"></a>
 ## `kalman_get_system_process_noise_uc`
 
+Gets a pointer to the system process noise vector.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -699,8 +716,6 @@ Source: [fixkalman.h:578](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_process_noise_uc ( kalman16_uc_t * kf )
 ```
-
-Gets a pointer to the system process noise vector.
 
 **Result:** The process noise vector.
 
@@ -720,6 +735,8 @@ Source: [fixkalman.h:589](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_56542ba728e14748"></a>
 ## `kalman_observation_initialize`
 
+Sets the measurement vector
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -733,8 +750,6 @@ Source: [fixkalman.h:589](https://github.com/sunsided/libfixkalman/blob/fda184f1
 ```c
 COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * const kfm , uint_fast8_t num_states , uint_fast8_t num_observations )
 ```
-
-Sets the measurement vector
 
 **Native result:** `COLD LEAF NONNULL void`.
 
@@ -754,6 +769,8 @@ Source: [fixkalman.h:344](https://github.com/sunsided/libfixkalman/blob/fda184f1
 <a id="method-capi_22b5f42230814278"></a>
 ## `kalman_predict`
 
+Performs the time update / prediction step.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -766,18 +783,21 @@ Source: [fixkalman.h:344](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
 ```
 
-Performs the time update / prediction step.
-
 **Native result:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
-
-see: kalman_predict_x
-see: kalman_predict_P
 
 **Call shape [`kalman_predict`](../math.lm2#L1832):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict(input_kf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict_x
+see: kalman_predict_P
+
+</details>
 
 **Implementation in header:** [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-212)
 
@@ -788,6 +808,8 @@ Source: [fixkalman.h:201](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_ec6b25e2fc8d4eb2"></a>
 ## `kalman_predict_P`
+
+Performs the time update / prediction step of only the state covariance matrix
 
 ### Arguments
 
@@ -801,18 +823,21 @@ Source: [fixkalman.h:201](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
 ```
 
-Performs the time update / prediction step of only the state covariance matrix
-
 **Native result:** `HOT NONNULL void`.
-
-see: kalman_predict
-see: kalman_predict_P_tuned
 
 **Call shape [`kalman_predict_P`](../math.lm2#L1591):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P(input_kf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict
+see: kalman_predict_P_tuned
+
+</details>
 
 **C implementation:** [fixkalman.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-489)
 
@@ -823,6 +848,8 @@ Source: [fixkalman.h:177](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_d6ec0fc5b0c5f488"></a>
 ## `kalman_predict_P_tuned`
+
+Performs the time update / prediction step of only the state covariance matrix
 
 ### Arguments
 
@@ -837,18 +864,21 @@ Source: [fixkalman.h:177](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16_t lambda )
 ```
 
-Performs the time update / prediction step of only the state covariance matrix
-
 **Native result:** `HOT NONNULL void`.
-
-see: kalman_predict_tuned
-see: kalman_predict_P
 
 **Call shape [`kalman_predict_P_tuned`](../math.lm2#L1662):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict_tuned
+see: kalman_predict_P
+
+</details>
 
 **C implementation:** [fixkalman.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-580)
 
@@ -859,6 +889,8 @@ Source: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_cdb11c268f1cc102"></a>
 ## `kalman_predict_P_tuned_uc`
+
+Performs the time update / prediction step of only the state covariance matrix
 
 ### Arguments
 
@@ -873,18 +905,21 @@ Source: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf , fix16_t lambda )
 ```
 
-Performs the time update / prediction step of only the state covariance matrix
-
 **Native result:** `HOT NONNULL void`.
-
-see: kalman_predict_tuned_uc
-see: kalman_predict_P_uc
 
 **Call shape [`kalman_predict_P_tuned_uc`](../math.lm2#L1709):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict_tuned_uc
+see: kalman_predict_P_uc
+
+</details>
 
 **C implementation:** [fixkalman.c:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-637)
 
@@ -895,6 +930,8 @@ Source: [fixkalman.c:632](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_6f6c1cb8184367ef"></a>
 ## `kalman_predict_P_uc`
+
+Performs the time update / prediction step of only the state covariance matrix
 
 ### Arguments
 
@@ -908,18 +945,21 @@ Source: [fixkalman.c:632](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
 ```
 
-Performs the time update / prediction step of only the state covariance matrix
-
 **Native result:** `HOT NONNULL void`.
-
-see: kalman_predict_uc
-see: kalman_predict_P_tuned_uc
 
 **Call shape [`kalman_predict_P_uc`](../math.lm2#L1628):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_P_uc(input_kf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict_uc
+see: kalman_predict_P_tuned_uc
+
+</details>
 
 **C implementation:** [fixkalman.c:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-529)
 
@@ -930,6 +970,8 @@ Source: [fixkalman.h:422](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_3a8b7361528ed6cb"></a>
 ## `kalman_predict_tuned`
+
+Performs the time update / prediction step.
 
 ### Arguments
 
@@ -944,18 +986,21 @@ Source: [fixkalman.h:422](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , fix16_t lambda )
 ```
 
-Performs the time update / prediction step.
-
 **Native result:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
-
-see: kalman_predict_x
-see: kalman_predict_P_tuned
 
 **Call shape [`kalman_predict_tuned`](../math.lm2#L1737):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict_x
+see: kalman_predict_P_tuned
+
+</details>
 
 **Implementation in header:** [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-242)
 
@@ -966,6 +1011,8 @@ Source: [fixkalman.h:231](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_8e2230a35053dee4"></a>
 ## `kalman_predict_tuned_uc`
+
+Performs the time update / prediction step.
 
 ### Arguments
 
@@ -980,18 +1027,21 @@ Source: [fixkalman.h:231](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * kf , fix16_t lambda )
 ```
 
-Performs the time update / prediction step.
-
 **Native result:** `HOT NONNULL EXTERN_INLINE_KALMAN void`.
-
-see: kalman_predict_x
-see: kalman_predict_P_tuned
 
 **Call shape [`kalman_predict_tuned_uc`](../math.lm2#L1778):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict_x
+see: kalman_predict_P_tuned
+
+</details>
 
 **Implementation in header:** [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-526)
 
@@ -1002,6 +1052,8 @@ Source: [fixkalman.h:515](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_c4ea6901ad8e7cbc"></a>
 ## `kalman_predict_uc`
+
+Performs the time update / prediction step.
 
 ### Arguments
 
@@ -1015,18 +1067,21 @@ Source: [fixkalman.h:515](https://github.com/sunsided/libfixkalman/blob/fda184f1
 NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
 ```
 
-Performs the time update / prediction step.
-
 **Native result:** `NONNULL EXTERN_INLINE_KALMAN void`.
-
-see: kalman_predict_x
-see: kalman_predict_P
 
 **Call shape [`kalman_predict_uc`](../math.lm2#L1893):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_uc(input_kf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict_x
+see: kalman_predict_P
+
+</details>
 
 **Implementation in header:** [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-468)
 
@@ -1037,6 +1092,8 @@ Source: [fixkalman.h:457](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_1f78aa14d54ea612"></a>
 ## `kalman_predict_x`
+
+Performs the time update / prediction step of only the state vector
 
 ### Arguments
 
@@ -1050,12 +1107,7 @@ Source: [fixkalman.h:457](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
 ```
 
-Performs the time update / prediction step of only the state vector
-
 **Native result:** `HOT NONNULL void`.
-
-see: kalman_predict
-see: kalman_predict_tuned
 
 **Call shape [`kalman_predict_x`](../math.lm2#L1597):**
 
@@ -1076,6 +1128,14 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict
+see: kalman_predict_tuned
+
+</details>
+
 **C implementation:** [fixkalman.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-406)
 
 Source: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L167) · [fixkalman.h:175](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L175)
@@ -1085,6 +1145,8 @@ Source: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f1
 
 <a id="method-capi_9b3683e32df50868"></a>
 ## `kalman_predict_x_uc`
+
+Performs the time update / prediction step of only the state vector
 
 ### Arguments
 
@@ -1098,18 +1160,21 @@ Source: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f1
 HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
 ```
 
-Performs the time update / prediction step of only the state vector
-
 **Native result:** `HOT NONNULL void`.
-
-see: kalman_predict_uc
-see: kalman_predict_tuned_uc
 
 **Call shape [`kalman_predict_x_uc`](../math.lm2#L1634):**
 
 ```lm2
 math\filter\fixkalman\kalman_predict_x_uc(input_kf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: kalman_predict_uc
+see: kalman_predict_tuned_uc
+
+</details>
 
 **C implementation:** [fixkalman.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-439)
 

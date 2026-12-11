@@ -1200,6 +1200,14 @@ A string view describes a range without copying, while a mutable string owns its
   seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ---------------------------------------------------------------
+  API functions
+
+  </details>
+
   **C implementation:** [cregex_prv.c:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=en#line-1276)
 
   Source: [cregex_prv.c:1271](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/priv/cregex_prv.c#L1271) · [cregex.h:92](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L92)
@@ -1497,6 +1505,24 @@ Two groups plus the entire match require three slots.
   ```lm2
   seq\sdl\GetStringProperty(input_props input_name input_default_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread, although
+  the data returned is not protected and could potentially be
+  freed if you call SDL_SetStringProperty() or
+  SDL_ClearProperty() on these properties from another thread.
+  If you need to avoid this, use SDL_LockProperties() and
+  SDL_UnlockProperties().
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+  sa: SDL_HasProperty
+  sa: SDL_SetStringProperty
+
+  </details>
 
   **C implementation:** [SDL_properties.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=en#line-542)
 
@@ -1911,6 +1937,15 @@ Two groups plus the entire match require three slots.
   ```lm2
   seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add a  nul terminated string to the property list.
+  Wraps ncproplistaddbytes.
+  The proplist takes control of the value => do not free.
+
+  </details>
 
   **C implementation:** [ncproplist.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=en#line-203)
 

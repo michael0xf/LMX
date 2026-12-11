@@ -401,6 +401,13 @@
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Возвращаемый размер не будет включать размер встроенных string или импортированных таблиц стилей.
+
+  </details>
+
   **Реализация C:** [stylesheet.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-596)
 
   Источник: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L586) · [stylesheet.h:161](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
@@ -1490,6 +1497,15 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если для available_px установлено отрицательное число (недопустимое), то, если для вычисления потребуется действительная доступная ширина, оно вернет CSS_WIDTH_AUTO.
+
+  Это преобразует выражения `calc()` в используемые значения.
+
+  </details>
+
   **Реализация C:** [computed.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-756)
 
   Источник: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L282) · [computed.h:298](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
@@ -2161,6 +2177,13 @@
   document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированный интерфейс, определенный в select.h
+
+  </details>
+
   **Реализация C:** [format_list_style.c:1192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=ru#line-1192)
 
   Источник: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/format_list_style.c#L1191) · [computed.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L92)
@@ -2309,6 +2332,13 @@
   document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pre: `parent` — полностью составленный стиль (поэтому не имеет наследственных свойств)
+
+  </details>
+
   **Реализация C:** [computed.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-296)
 
   Источник: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
@@ -2396,6 +2426,22 @@
   ```lm2
   document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При удалении узла DOM, если он имеет libcss_node_data, вызовите действие CSS_NODE_DELETED, чтобы гарантировать отсутствие утечки libcss_node_data.
+  Не вызывает обработчик->set_libcss_node_data.
+
+  При изменении узла DOM, если узел имеет libcss_node_data, вызовите с помощью CSS_NODE_MODIFIED.  Это приведет к вызову handler->set_libcss_node_data для узла.
+
+  При изменении предков узла DOM, если узел имеет libcss_node_data, вызовите с помощью CSS_NODE_ANCESTORS_MODIFIED.  Это приведет к вызову handler->set_libcss_node_data для узла.
+
+  Если узел DOM с libcss_node_data клонирован, а его предки также являются клонами, вызовите CSS_NODE_CLONED.  Это приведет к вызову handler->set_libcss_node_data для узла клонирования.
+
+  Экспортированная function задокументирована в общедоступном заголовке select.h.
+
+  </details>
 
   **Реализация C:** [select.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-184)
 
@@ -2678,6 +2724,13 @@ Font face описывает семейство шрифта и доступны
   document\css\libcss\css_font_face_src_get_location(input_src input_location)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. type местоположения (локальный или URL) можно получить из css_font_face_src_location_type, а format шрифта (если указан) из css_font_face_src_format.
+
+  </details>
+
   **Реализация C:** [font_face.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-194)
 
   Источник: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65)
@@ -2758,6 +2811,13 @@ Font face описывает семейство шрифта и доступны
   document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экспортированная function, описанная в libcss/unit.h.
+
+  </details>
+
   **Реализация C:** [unit.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-119)
 
   Источник: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L118) · [unit.h:106](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L106)
@@ -2778,6 +2838,13 @@ Font face описывает семейство шрифта и доступны
   document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экспортированная function, описанная в libcss/unit.h.
+
+  </details>
+
   **Реализация C:** [unit.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-338)
 
   Источник: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L337) · [unit.h:121](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L121)
@@ -2797,6 +2864,13 @@ Font face описывает семейство шрифта и доступны
   ```lm2
   document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экспортированная function, описанная в libcss/unit.h.
+
+  </details>
 
   **Реализация C:** [unit.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-358)
 
@@ -2858,6 +2932,13 @@ Font face описывает семейство шрифта и доступны
   ```lm2
   document\css\libcss\css_error_to_string(input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразование error code LibCSS в string
+
+  </details>
 
   **Реализация C:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
@@ -2941,6 +3022,13 @@ Font face описывает семейство шрифта и доступны
   ```
 
   При вызове `run` получим значение типа `css_fixed`. Его можно передать следующему методу с таким же типом входа.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Значения в пределах 0.5 от F_MAX округляются в меньшую сторону, чтобы избежать переполнения.
+
+  </details>
 
   **Реализация в заголовке:** [fpmath.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-165)
 

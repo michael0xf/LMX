@@ -33,6 +33,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_3d56ff4bdb00c6eb"></a>
 ## `qoi_decode`
 
+Decode a QOI image from memory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,14 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 void * qoi_decode ( const void * data , int size , qoi_desc * desc , int channels )
 ```
 
-Decode a QOI image from memory.
-
-The function either returns NULL on failure (invalid parameters or malloc
-failed) or a pointer to the decoded pixels. On success, the qoi_desc struct
-is filled with the description from the file header.
-
-The returned pixel data should be free()d after use.
-
 **Native result:** `void *`.
 
 **Call shape [`qoi_decode`](../image.lm2#L73883):**
@@ -63,6 +57,17 @@ The returned pixel data should be free()d after use.
 ```lm2
 image\qoi\qoi_decode(input_data input_size input_desc input_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The function either returns NULL on failure (invalid parameters or malloc
+failed) or a pointer to the decoded pixels. On success, the qoi_desc struct
+is filled with the description from the file header.
+
+The returned pixel data should be free()d after use.
+
+</details>
 
 **Implementation in header:** [qoi.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-488)
 
@@ -73,6 +78,8 @@ Source: [qoi.h:281](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21
 
 <a id="method-capi_de18374fa8b80584"></a>
 ## `qoi_encode`
+
+Encode raw RGB or RGBA pixels into a QOI image in memory.
 
 ### Arguments
 
@@ -88,14 +95,6 @@ Source: [qoi.h:281](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21
 void * qoi_encode ( const void * data , const qoi_desc * desc , int * out_len )
 ```
 
-Encode raw RGB or RGBA pixels into a QOI image in memory.
-
-The function either returns NULL on failure (invalid parameters or malloc
-failed) or a pointer to the encoded data on success. On success the out_len
-is set to the size in bytes of the encoded data.
-
-The returned qoi data should be free()d after use.
-
 **Native result:** `void *`.
 
 **Call shape [`qoi_encode`](../image.lm2#L73898):**
@@ -103,6 +102,17 @@ The returned qoi data should be free()d after use.
 ```lm2
 image\qoi\qoi_encode(input_data input_desc input_out_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The function either returns NULL on failure (invalid parameters or malloc
+failed) or a pointer to the encoded data on success. On success the out_len
+is set to the size in bytes of the encoded data.
+
+The returned qoi data should be free()d after use.
+
+</details>
 
 **Implementation in header:** [qoi.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-356)
 
@@ -113,6 +123,8 @@ Source: [qoi.h:270](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21
 
 <a id="method-capi_0f9e4e5c78e5c435"></a>
 ## `qoi_read`
+
+Read and decode a QOI image from the file system. If channels is 0, the number of channels from the file header is used. If channels is 3 or 4 the output format will be forced into this number of channels.
 
 ### Arguments
 
@@ -127,14 +139,6 @@ Source: [qoi.h:270](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21
 ```c
 void * qoi_read ( const char * filename , qoi_desc * desc , int channels )
 ```
-
-Read and decode a QOI image from the file system. If channels is 0, the number of channels from the file header is used. If channels is 3 or 4 the output format will be forced into this number of channels.
-
-The function either returns NULL on failure (invalid data, or malloc or fopen
-failed) or a pointer to the decoded pixels. On success, the qoi_desc struct
-will be filled with the description from the file header.
-
-The returned pixel data should be free()d after use.
 
 **Native result:** `void *`.
 
@@ -164,6 +168,17 @@ Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example
 image\qoi\qoi_read(input_filename input_desc input_channels)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The function either returns NULL on failure (invalid data, or malloc or fopen
+failed) or a pointer to the decoded pixels. On success, the qoi_desc struct
+will be filled with the description from the file header.
+
+The returned pixel data should be free()d after use.
+
+</details>
+
 **Implementation in header:** [qoi.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-619)
 
 Source: [qoi.h:255](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L255) · [qoi.h:265](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21b939f7209aa53e91c1/qoi.h#L265) · [qoiconv.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qoi/qoiconv.c#L60) · [qoi.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qoi/qoi.h#L265)
@@ -173,6 +188,8 @@ Source: [qoi.h:255](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21
 
 <a id="method-capi_fcd773a6b86139d2"></a>
 ## `qoi_write`
+
+Encode raw RGB or RGBA pixels into a QOI image and write it to the file system. The qoi_desc struct must be filled with the image width, height, number of channels (3 = RGB, 4 = RGBA) and the colorspace.
 
 ### Arguments
 
@@ -187,11 +204,6 @@ Source: [qoi.h:255](https://github.com/phoboslab/qoi/blob/ffb2d2cb74a1de60819b21
 ```c
 int qoi_write ( const char * filename , const void * data , const qoi_desc * desc )
 ```
-
-Encode raw RGB or RGBA pixels into a QOI image and write it to the file system. The qoi_desc struct must be filled with the image width, height, number of channels (3 = RGB, 4 = RGBA) and the colorspace.
-
-The function returns 0 on failure (invalid parameters, or fopen or malloc
-failed) or the number of bytes written on success.
 
 **Native result:** `int`.
 
@@ -220,6 +232,14 @@ Supply a PNG or QOI input and an output filename ending in .png or .qoi. Example
 ```lm2
 image\qoi\qoi_write(input_filename input_data input_desc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The function returns 0 on failure (invalid parameters, or fopen or malloc
+failed) or the number of bytes written on success.
+
+</details>
 
 **Implementation in header:** [qoi.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-595)
 

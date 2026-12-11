@@ -153,6 +153,13 @@
   document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function — см. UsefulBuf.h.
+
+  </details>
+
   **Реализация C:** [UsefulBuf.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-95)
 
   Источник: [UsefulBuf.c:92](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L92) · [UsefulBuf.h:606](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L606)
@@ -227,6 +234,13 @@
   document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function — см. UsefulBuf.h.
+
+  </details>
+
   **Реализация C:** [UsefulBuf.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-76)
 
   Источник: [UsefulBuf.c:73](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L73) · [UsefulBuf.h:502](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L502)
@@ -283,6 +297,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function — см. UsefulBuf.h.
+
+  </details>
+
   **Реализация C:** [UsefulBuf.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-137)
 
   Источник: [UsefulBuf.c:134](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L134) · [UsefulBuf.h:650](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L650)
@@ -302,6 +323,15 @@
   ```lm2
   document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  UsefulBufC.ptr указывает на string, поэтому необходимо сохранить ее lifetime.
+
+  Завершающий символ \0 (NULL)  не включается в длину.
+
+  </details>
 
   **Реализация в заголовке:** [UsefulBuf.h:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1842)
 
@@ -449,6 +479,15 @@
   document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function — см. UsefulBuf.h.
+
+  Скопируйте данные, накопленные в output buffer.
+
+  </details>
+
   **Реализация C:** [UsefulBuf.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-407)
 
   Источник: [UsefulBuf.c:402](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L402) · [UsefulBuf.h:1379](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1379)
@@ -512,6 +551,13 @@
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обнаружена structure UsefulInputBuf.
+
+  </details>
 
   **Реализация в заголовке:** [UsefulBuf.h:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2319)
 
@@ -607,6 +653,13 @@
   document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  UsefulInputBuf method, который может нарушить безопасность анализа input buffer.
+
+  </details>
+
   **Реализация в заголовке:** [UsefulBuf.h:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2550)
 
   Источник: [UsefulBuf.h:1742](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1742) · [UsefulBuf.h:1764](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1764)
@@ -647,6 +700,15 @@
   document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function — см. UsefulBuf.h.
+
+  Рецензенты кода: этот FUNCTION делает POINTER MATH
+
+  </details>
+
   **Реализация C:** [UsefulBuf.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-162)
 
   Источник: [UsefulBuf.c:157](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L157) · [UsefulBuf.h:879](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L879)
@@ -666,6 +728,19 @@
   ```lm2
   document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULLUsefulBufC, если при добавлении данных произошла ошибка.
+
+  storage возвращаемых данных является parameter `Storage`, передаваемый в UsefulOutBuf_Init(). См. также UsefulOutBuf_CopyOut().
+
+  Это можно вызывать в любое время и много раз, чтобы получить промежуточные результаты. Он не меняет данные и не сбрасывает текущую позицию, поэтому можно добавить дополнительные данные.
+
+  Открытая function — см. UsefulBuf.h.
+
+  </details>
 
   **Реализация C:** [UsefulBuf.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-387)
 
@@ -747,6 +822,15 @@
   document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function — см. UsefulBuf.h.
+
+  Рецензенты кода: этот FUNCTION делает POINTER MATH
+
+  </details>
+
   **Реализация C:** [UsefulBuf.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-422)
 
   Источник: [UsefulBuf.c:417](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L417) · [UsefulBuf.h:1395](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1395)
@@ -786,6 +870,14 @@
   ```lm2
   document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Нижеприведенное адаптировано из викибука C:
+  https://en.wikibooks.org/wiki/C_Programming/Strings
+
+  </details>
 
   **Реализация C:** [mpack-platform.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-143)
 

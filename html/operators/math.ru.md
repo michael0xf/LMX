@@ -173,6 +173,26 @@ SqrtExampleClient:
 
   Проекция скорости на ось равна −4,5 м/с.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение копиподписи заключается в том, что ``copysign(x, y) = abs(x) * sign(y)``.
+
+  Домен: `-INF <= x <= INF`, ``-INF <= y <= f``
+
+  Диапазон: `-INF <= z <= INF`
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_copysignf для чисел с плавающей запятой single precision.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_copysignf
+  са: SDL_fabs
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-137)
 
   Источник: [SDL_stdinc.h:4807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4807) · [SDL_stdinc.h:4831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4831)
@@ -192,6 +212,26 @@ SqrtExampleClient:
   ```lm2
   math\sdl\copysignf(input_x input_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение копиподписи заключается в том, что ``copysign(x, y) = abs(x) * sign(y)``.
+
+  Домен: `-INF <= x <= INF`, ``-INF <= y <= f``
+
+  Диапазон: `-INF <= z <= INF`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_copysign для чисел с плавающей запятой double.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_copysign
+  са: SDL_fabsf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-148)
 
@@ -213,6 +253,17 @@ SqrtExampleClient:
   math\sdl\isinf(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_isinff
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-269)
 
   Источник: [SDL_stdinc.h:5195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5195) · [SDL_stdinc.h:5207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5207)
@@ -232,6 +283,17 @@ SqrtExampleClient:
   ```lm2
   math\sdl\isinff(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_isinf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-278)
 
@@ -268,6 +330,17 @@ SqrtExampleClient:
 
   Функция возвращает 0. Число 0,0 можно учитывать в расчёте.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_isnanf
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-289)
 
   Источник: [SDL_stdinc.h:5223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5223) · [SDL_stdinc.h:5235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5235)
@@ -287,6 +360,17 @@ SqrtExampleClient:
   ```lm2
   math\sdl\isnanf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_isnan
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-298)
 
@@ -396,6 +480,15 @@ SqrtExampleClient:
 
   Пройдено семь этажей.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-502)
 
   Источник: [SDL_stdinc.h:2111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2111) · [SDL_stdinc.h:2121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2121)
@@ -431,6 +524,23 @@ SqrtExampleClient:
 
   Расстояние до начала координат равно 2,75 м.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `0 <= y <= INF`
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_fabsf для чисел с плавающей запятой single precision.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_fabsf
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-193)
 
   Источник: [SDL_stdinc.h:4979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4979) · [SDL_stdinc.h:4998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4998)
@@ -450,6 +560,23 @@ SqrtExampleClient:
   ```lm2
   math\sdl\fabsf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `0 <= y <= INF`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_fabs для чисел с плавающей запятой double.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_fabs
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-202)
 
@@ -487,6 +614,31 @@ SqrtExampleClient:
 
   После двух полных суток остаётся 5,5 часа, то есть половина шестого утра.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Делит `x` на `y` и возвращает остаток.
+
+  Домен: `-INF <= x <= INF`, `-INF <= y <= INF`, `y != 0`
+
+  Диапазон: `-y <= z <= y`
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_fmodf для чисел с плавающей запятой single precision.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_fmodf
+  са: SDL_modf
+  са: SDL_trunc
+  са: SDL_ceil
+  са: SDL_floor
+  са: SDL_round
+  са: SDL_lround
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-251)
 
   Источник: [SDL_stdinc.h:5135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5135) · [SDL_stdinc.h:5163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5163)
@@ -506,6 +658,31 @@ SqrtExampleClient:
   ```lm2
   math\sdl\fmodf(input_x input_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Делит `x` на `y` и возвращает остаток.
+
+  Домен: `-INF <= x <= INF`, `-INF <= y <= INF`, `y != 0`
+
+  Диапазон: `-y <= z <= y`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_fmod для чисел с плавающей запятой double.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_fmod
+  са: SDL_truncf
+  са: SDL_modff
+  са: SDL_ceilf
+  са: SDL_floorf
+  са: SDL_roundf
+  са: SDL_lroundf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-260)
 
@@ -527,6 +704,21 @@ SqrtExampleClient:
   math\sdl\modf(input_x input_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_modff для чисел с плавающей запятой single precision.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_modff
+  са: SDL_trunc
+  са: SDL_fmod
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-345)
 
   Источник: [SDL_stdinc.h:5370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5370) · [SDL_stdinc.h:5388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5388)
@@ -546,6 +738,21 @@ SqrtExampleClient:
   ```lm2
   math\sdl\modff(input_x input_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_modf для чисел с плавающей запятой double.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_modf
+  са: SDL_truncf
+  са: SDL_fmodf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-354)
 
@@ -819,6 +1026,19 @@ DistanceFromOrigin:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если не установлены bit (`x` равен нулю) или установлено более одного bit, возвращается значение false. Если какой-либо bit установлен исключительно, это возвращает true.
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация в заголовке:** [SDL_bits.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-132)
 
   Источник: [SDL_bits.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_bits.h#L114) · [SDL_bits.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_bits.h#L132)
@@ -838,6 +1058,19 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\MostSignificantBitIndex32(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту операцию также можно обозначить как "count leading zeroes" и "log base 2".
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_bits.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_bits.h&lang=ru#line-65)
 
@@ -932,6 +1165,29 @@ DistanceFromOrigin:
 
   Пятой коробки хватит для оставшейся части заказа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Потолком `x` является наименьшее integer `y`, такое, что `y >= x`, т. е. `x` округляется до ближайшего integer.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`, y integer.
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_ceilf для чисел с плавающей запятой single precision.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ceilf
+  са: SDL_floor
+  са: SDL_trunc
+  са: SDL_round
+  са: SDL_lround
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-114)
 
   Источник: [SDL_stdinc.h:4751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4751) · [SDL_stdinc.h:4777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4777)
@@ -951,6 +1207,29 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\ceilf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Потолком `x` является наименьшее integer `y`, такое, что `y >= x`, т. е. `x` округляется до ближайшего integer.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`, y integer.
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_ceil для чисел с плавающей запятой double.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ceil
+  са: SDL_floorf
+  са: SDL_truncf
+  са: SDL_roundf
+  са: SDL_lroundf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-128)
 
@@ -987,6 +1266,29 @@ DistanceFromOrigin:
 
   Полностью прошли три часа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пол `x` — это наибольшее integer `y`, такое, что `y <= x`, т. е. `x` округляется до ближайшего integer.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`, y integer.
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_floorf для чисел с плавающей запятой single precision.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_floorf
+  са: SDL_ceil
+  са: SDL_trunc
+  са: SDL_round
+  са: SDL_lround
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-211)
 
   Источник: [SDL_stdinc.h:5021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5021) · [SDL_stdinc.h:5047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5047)
@@ -1006,6 +1308,29 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\floorf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пол `x` — это наибольшее integer `y`, такое, что `y <= x`, т. е. `x` округляется до ближайшего integer.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`, y integer.
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_floor для чисел с плавающей запятой double.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_floor
+  са: SDL_ceilf
+  са: SDL_truncf
+  са: SDL_roundf
+  са: SDL_lroundf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-220)
 
@@ -1027,6 +1352,29 @@ DistanceFromOrigin:
   math\sdl\lround(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Округляет `x` до ближайшего integer. Значения, находящиеся посередине между integer, будут округлены от нуля.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `MIN_LONG <= y <= MAX_LONG`
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_lroundf для чисел с плавающей запятой single precision. Чтобы получить результат в виде type с плавающей запятой, используйте SDL_round.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_lroundf
+  са: SDL_round
+  са: SDL_floor
+  са: SDL_ceil
+  са: SDL_trunc
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-406)
 
   Источник: [SDL_stdinc.h:5532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5532) · [SDL_stdinc.h:5559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5559)
@@ -1046,6 +1394,29 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\lroundf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Округляет `x` до ближайшего integer. Значения, находящиеся посередине между integer, будут округлены от нуля.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `MIN_LONG <= y <= MAX_LONG`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_lround для чисел с плавающей запятой double. Чтобы получить результат в виде type с плавающей запятой, используйте SDL_roundf.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_lround
+  са: SDL_roundf
+  са: SDL_floorf
+  са: SDL_ceilf
+  са: SDL_truncf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-415)
 
@@ -1082,6 +1453,29 @@ DistanceFromOrigin:
 
   Ближайший узел имеет координату 13.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Округляет `x` до ближайшего integer. Значения, находящиеся посередине между integer, будут округлены от нуля.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`, y integer.
+
+  Эта function работает со значениями с плавающей запятой точности double, используйте SDL_roundf для чисел с плавающей запятой single precision. Чтобы получить результат integer type, используйте SDL_lround.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_roundf
+  са: SDL_lround
+  са: SDL_floor
+  са: SDL_ceil
+  са: SDL_trunc
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-384)
 
   Источник: [SDL_stdinc.h:5474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5474) · [SDL_stdinc.h:5501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5501)
@@ -1101,6 +1495,29 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\roundf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Округляет `x` до ближайшего integer. Значения, находящиеся посередине между integer, будут округлены от нуля.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`, y integer.
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_round для чисел с плавающей запятой double. Чтобы получить результат integer type, используйте SDL_lroundf.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_round
+  са: SDL_lroundf
+  са: SDL_floorf
+  са: SDL_ceilf
+  са: SDL_truncf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-397)
 
@@ -1138,6 +1555,26 @@ DistanceFromOrigin:
 
   Вместо 640 пикселей ширина составит 160 пикселей.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Умножает `x` на `n`-ю степень системы счисления с плавающей запятой (всегда 2).
+
+  Домен: `-INF <= x <= INF`, `n` integer
+
+  Диапазон: `-INF <= y <= INF`
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_scalbnf для чисел с плавающей запятой single precision.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_scalbnf
+  са: SDL_pow
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-424)
 
   Источник: [SDL_stdinc.h:5590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5590) · [SDL_stdinc.h:5613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5613)
@@ -1157,6 +1594,26 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\scalbnf(input_x input_n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Умножает `x` на `n`-ю степень системы счисления с плавающей запятой (всегда 2).
+
+  Домен: `-INF <= x <= INF`, `n` integer
+
+  Диапазон: `-INF <= y <= INF`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_scalbn для чисел с плавающей запятой double.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_scalbn
+  са: SDL_powf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-439)
 
@@ -1193,6 +1650,30 @@ DistanceFromOrigin:
 
   При отбрасывании дробной части получаем −3.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Округляет `x` до ближайшего к 0 integer. Это эквивалентно удалению дробной части `x`, оставляя только целую часть.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`, y integer.
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_truncf для чисел с плавающей запятой single precision.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_truncf
+  са: SDL_fmod
+  са: SDL_ceil
+  са: SDL_floor
+  са: SDL_round
+  са: SDL_lround
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-229)
 
   Источник: [SDL_stdinc.h:5077](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5077) · [SDL_stdinc.h:5104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5104)
@@ -1212,6 +1693,30 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\truncf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Округляет `x` до ближайшего к 0 integer. Это эквивалентно удалению дробной части `x`, оставляя только целую часть.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`, y integer.
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_trunc для чисел с плавающей запятой double.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_trunc
+  са: SDL_fmodf
+  са: SDL_ceilf
+  са: SDL_floorf
+  са: SDL_roundf
+  са: SDL_lroundf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-242)
 
@@ -1353,6 +1858,29 @@ DistanceFromOrigin:
 
   Получаем π/2 радиана. Направления перпендикулярны.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение `y = acos(x)` — `x = cos(y)`.
+
+  Домен: `-1 <= x <= 1`
+
+  Диапазон: `0 <= y <= Pi`
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_acosf для чисел с плавающей запятой single precision.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. то есть он может возвращать разное значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_acosf
+  са: SDL_asin
+  са: SDL_cos
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-63)
 
   Источник: [SDL_stdinc.h:4495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4495) · [SDL_stdinc.h:4523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4523)
@@ -1372,6 +1900,29 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\acosf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение `y = acos(x)` — `x = cos(y)`.
+
+  Домен: `-1 <= x <= 1`
+
+  Диапазон: `0 <= y <= Pi`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_acos для чисел с плавающей запятой double.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. то есть он может возвращать разное значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_acos
+  са: SDL_asinf
+  са: SDL_cosf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-81)
 
@@ -1408,6 +1959,29 @@ DistanceFromOrigin:
 
   Угол равен π/6 радиана, или 30°.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение `y = asin(x)` — `x = sin(y)`.
+
+  Домен: `-1 <= x <= 1`
+
+  Диапазон: `-Pi/2 <= y <= Pi/2`
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_asinf для чисел с плавающей запятой single precision.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. то есть он может возвращать разное значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_asinf
+  са: SDL_acos
+  са: SDL_sin
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-90)
 
   Источник: [SDL_stdinc.h:4555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4555) · [SDL_stdinc.h:4583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4583)
@@ -1427,6 +2001,29 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\asinf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение `y = asin(x)` — `x = sin(y)`.
+
+  Домен: `-1 <= x <= 1`
+
+  Диапазон: `-Pi/2 <= y <= Pi/2`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_asin для чисел с плавающей запятой double.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. то есть он может возвращать разное значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_asin
+  са: SDL_acosf
+  са: SDL_sinf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-105)
 
@@ -1462,6 +2059,33 @@ DistanceFromOrigin:
   ```
 
   Это π/4 радиана, или 45°.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Равенство `y = atan(x)` означает, что `x = tan(y)`.
+
+  Область определения: `-INF <= x <= INF`
+
+  Область значений: `-Pi/2 <= y <= Pi/2`
+
+  function работает со floating-point value double precision. Для single precision используйте SDL_atanf.
+
+  Для вычисления арктангенса y / x используйте SDL_atan2.
+
+  В разных версиях, на разных платформах и при разных конфигурациях function может использовать разные приближения. Поэтому при одинаковых входных данных результат может различаться на разных компьютерах и операционных системах, а также после обновления SDL.
+
+  Этот файл содержит переносимые function стандартной библиотеки для SDL.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  См. также: SDL_atanf
+  См. также: SDL_atan2
+  См. также: SDL_tan
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-27)
 
@@ -1499,6 +2123,31 @@ DistanceFromOrigin:
 
   Угол с горизонталью равен π/4, примерно 0,7854 радиана.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение `z = atan2(x, y)` — `y = x tan(z)`, где квадрант z определяется на основе знаков x и y.
+
+  Домен: `-INF <= x <= INF`, `-INF <= y <= INF`
+
+  Диапазон: `-Pi <= y <= Pi`
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_atan2f для чисел с плавающей запятой single precision.
+
+  Чтобы вычислить арктангенс одного значения, используйте SDL_atan.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_atan2f
+  са: SDL_atan
+  са: SDL_tan
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-45)
 
   Источник: [SDL_stdinc.h:4679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4679) · [SDL_stdinc.h:4713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4713)
@@ -1519,6 +2168,31 @@ DistanceFromOrigin:
   math\sdl\atan2f(input_y input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение `z = atan2(x, y)` — `y = x tan(z)`, где квадрант z определяется на основе знаков x и y.
+
+  Домен: `-INF <= x <= INF`, `-INF <= y <= INF`
+
+  Диапазон: `-Pi <= y <= Pi`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_atan2 для чисел с плавающей запятой double.
+
+  Чтобы вычислить арктангенс одного значения, используйте SDL_atanf.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_atan2
+  са: SDL_atan
+  са: SDL_tan
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-54)
 
   Источник: [SDL_stdinc.h:4715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4715) · [SDL_stdinc.h:4749](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4749)
@@ -1538,6 +2212,31 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\atanf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Равенство `y = atan(x)` означает, что `x = tan(y)`.
+
+  Область определения: `-INF <= x <= INF`
+
+  Область значений: `-Pi/2 <= y <= Pi/2`
+
+  function работает со floating-point value single precision. Для двойной точности используйте SDL_atan.
+
+  Для вычисления арктангенса y / x используйте SDL_atan2f.
+
+  В разных версиях, на разных платформах и при разных конфигурациях function может использовать разные приближения. Поэтому при одинаковых входных данных результат может различаться на разных компьютерах и операционных системах, а также после обновления SDL.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  См. также: SDL_atan
+  См. также: SDL_atan2f
+  См. также: SDL_tanf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-36)
 
@@ -1571,6 +2270,27 @@ DistanceFromOrigin:
 
   Косинус угла равен 0,5. Проекция составит 4 м.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-1 <= y <= 1`
+
+  Эта function работает со значениями с плавающей запятой точности double, используйте SDL_cosf для чисел с плавающей запятой single precision.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_cosf
+  са: SDL_acos
+  са: SDL_sin
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-157)
 
   Источник: [SDL_stdinc.h:4859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4859) · [SDL_stdinc.h:4885](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4885)
@@ -1590,6 +2310,27 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\cosf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-1 <= y <= 1`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_cos для чисел с плавающей запятой double.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_cos
+  са: SDL_acosf
+  са: SDL_sinf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-166)
 
@@ -1611,6 +2352,27 @@ DistanceFromOrigin:
   math\sdl\sin(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-1 <= y <= 1`
+
+  Эта function работает со значениями с плавающей запятой точности double, используйте SDL_sinf для чисел с плавающей запятой single precision.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_sinf
+  са: SDL_asin
+  са: SDL_cos
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-448)
 
   Источник: [SDL_stdinc.h:5640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5640) · [SDL_stdinc.h:5666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5666)
@@ -1630,6 +2392,27 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\sinf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-1 <= y <= 1`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_sin для чисел с плавающей запятой double.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_sin
+  са: SDL_asinf
+  са: SDL_cosf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-457)
 
@@ -1651,6 +2434,29 @@ DistanceFromOrigin:
   math\sdl\tan(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`
+
+  Эта function работает со значениями с плавающей запятой точности double, используйте SDL_tanf для чисел с плавающей запятой single precision.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_tanf
+  са: SDL_sin
+  са: SDL_cos
+  са: SDL_atan
+  са: SDL_atan2
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-484)
 
   Источник: [SDL_stdinc.h:5748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5748) · [SDL_stdinc.h:5776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5776)
@@ -1670,6 +2476,29 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\tanf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `-INF <= y <= INF`
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_tan для чисел с плавающей запятой double.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_tan
+  са: SDL_sinf
+  са: SDL_cosf
+  са: SDL_atanf
+  са: SDL_atan2f
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-493)
 
@@ -2131,6 +2960,30 @@ DistanceFromOrigin:
 
   Останется примерно 0,3679 исходного значения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение `y = exp(x)` — `y = e^x`, где `e` — основание натурального логарифма. Обратным является натуральный логарифм SDL_log.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `0 <= y <= INF`
+
+  Вывод будет переполнен, если `exp(x)` слишком велик для представления.
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_expf для чисел с плавающей запятой single precision.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_expf
+  са: SDL_log
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-175)
 
   Источник: [SDL_stdinc.h:4915](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4915) · [SDL_stdinc.h:4945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4945)
@@ -2150,6 +3003,30 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\expf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определение `y = exp(x)` — `y = e^x`, где `e` — основание натурального логарифма. Обратным является натуральный логарифм SDL_logf.
+
+  Домен: `-INF <= x <= INF`
+
+  Диапазон: `0 <= y <= INF`
+
+  Вывод будет переполнен, если `exp(x)` слишком велик для представления.
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_exp для чисел с плавающей запятой double.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_exp
+  са: SDL_logf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-184)
 
@@ -2186,6 +3063,29 @@ DistanceFromOrigin:
 
   Удвоение займёт примерно 0,6931 единицы времени.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `0 < x <= INF`
+
+  Диапазон: `-INF <= y <= INF`
+
+  Если `x` меньше или равен 0, это ошибка.
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_logf для чисел с плавающей запятой single precision.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_logf
+  са: SDL_log10
+  са: SDL_exp
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-309)
 
   Источник: [SDL_stdinc.h:5251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5251) · [SDL_stdinc.h:5279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5279)
@@ -2205,6 +3105,29 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\log10(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `0 < x <= INF`
+
+  Диапазон: `-INF <= y <= INF`
+
+  Если `x` меньше или равен 0, это ошибка.
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_log10f для чисел с плавающей запятой single precision.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать другое значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_log10f
+  са: SDL_log
+  са: SDL_pow
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-327)
 
@@ -2226,6 +3149,29 @@ DistanceFromOrigin:
   math\sdl\log10f(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `0 < x <= INF`
+
+  Диапазон: `-INF <= y <= INF`
+
+  Если `x` меньше или равен 0, это ошибка.
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_log10 для чисел с плавающей запятой double.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. то есть он может возвращать разное значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_log10
+  са: SDL_logf
+  са: SDL_powf
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-336)
 
   Источник: [SDL_stdinc.h:5340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5340) · [SDL_stdinc.h:5368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5368)
@@ -2245,6 +3191,28 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\logf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `0 < x <= INF`
+
+  Диапазон: `-INF <= y <= INF`
+
+  Если `x` меньше или равен 0, это ошибка.
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_log для чисел с плавающей запятой double.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. то есть он может возвращать разное значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_log
+  са: SDL_expf
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-318)
 
@@ -2282,6 +3250,29 @@ DistanceFromOrigin:
 
   Итоговое значение в 2,25 раза больше исходного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`, `-INF <= y <= INF`
+
+  Диапазон: `-INF <= z <= INF`
+
+  Если `y` является основанием натурального логарифма (e), рассмотрите возможность использования вместо него SDL_exp.
+
+  Эта function работает со значениями с плавающей запятой точностью double, используйте SDL_powf для чисел с плавающей запятой single precision.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать разное значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_powf
+  са: SDL_exp
+  са: SDL_log
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-366)
 
   Источник: [SDL_stdinc.h:5410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5410) · [SDL_stdinc.h:5440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5440)
@@ -2302,6 +3293,29 @@ DistanceFromOrigin:
   math\sdl\powf(input_x input_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Домен: `-INF <= x <= INF`, `-INF <= y <= INF`
+
+  Диапазон: `-INF <= z <= INF`
+
+  Если `y` является основанием натурального логарифма (e), рассмотрите возможность использования вместо него SDL_exp.
+
+  Эта function работает со значениями с плавающей запятой single precision, используйте SDL_pow для чисел с плавающей запятой double.
+
+  Эта function может использовать разное приближение в разных версиях, платформах и конфигурациях. т. е. он может возвращать разное значение при одних и тех же входных данных на разных машинах или в разных операционных системах, или если SDL обновлен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_pow
+  са: SDL_expf
+  са: SDL_logf
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-375)
 
   Источник: [SDL_stdinc.h:5442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5442) · [SDL_stdinc.h:5472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5472)
@@ -2321,6 +3335,19 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\size_add_check_overflow(input_a input_b input_ret)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `a + b` переполнится, верните false.
+
+  В противном случае сохраните `a + b` через ret и верните true.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_stdinc.h:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6134)
 
@@ -2359,6 +3386,19 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\size_mul_check_overflow(input_a input_b input_ret)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `a * b` переполнится, верните false.
+
+  В противном случае сохраните `a * b` через ret и верните true.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_stdinc.h:6095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_stdinc.h&lang=ru#line-6095)
 
@@ -2406,6 +3446,25 @@ DistanceFromOrigin:
   math\sdl\sqrt(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Область определения: `0 <= x <= INF`
+
+  Область значений: `0 <= y <= INF`
+
+  function работает со floating-point value double precision. Для single precision используйте SDL_sqrtf.
+
+  В разных версиях, на разных платформах и при разных конфигурациях function может использовать разные приближения. Поэтому при одинаковых входных данных результат может различаться на разных компьютерах и операционных системах, а также после обновления SDL.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  См. также: SDL_sqrtf
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-466)
 
   Источник: [SDL_stdinc.h:5696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5696) · [SDL_stdinc.h:5720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5720)
@@ -2425,6 +3484,25 @@ DistanceFromOrigin:
   ```lm2
   math\sdl\sqrtf(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Область определения: `0 <= x <= INF`
+
+  Область значений: `0 <= y <= INF`
+
+  function работает со floating-point value single precision. Для double precision используйте SDL_sqrt.
+
+  В разных версиях, на разных платформах и при разных конфигурациях function может использовать разные приближения. Поэтому при одинаковых входных данных результат может различаться на разных компьютерах и операционных системах, а также после обновления SDL.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  См. также: SDL_sqrt
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-475)
 

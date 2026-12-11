@@ -146,6 +146,13 @@
 
   Сумма равна 80, средняя температура равна 20 градусам.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: может переполниться
+
+  </details>
+
   **Реализация в заголовке:** [vec4-ext.h:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=ru#line-371)
 
   Источник: [vec4-ext.h:362](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4-ext.h#L362) · [vec4-ext.h:371](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4-ext.h#L371)
@@ -218,6 +225,13 @@
   math\linear\cglm\vec4_lerp(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + т * (до – от)
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1093)
 
   Источник: [vec4.h:1081](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1081) · [vec4.h:1093](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1093)
@@ -235,6 +249,13 @@
   ```lm2
   math\linear\cglm\vec4_lerpc(input_from input_to input_t input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + т * (до – от)
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1115)
 
@@ -290,6 +311,13 @@
   math\linear\cglm\vec4_maxadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-656)
 
   Источник: [vec4.h:645](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L645) · [vec4.h:656](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L656)
@@ -307,6 +335,13 @@
   ```lm2
   math\linear\cglm\vec4_maxsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-822)
 
@@ -362,6 +397,13 @@
   math\linear\cglm\vec4_minadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-685)
 
   Источник: [vec4.h:674](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L674) · [vec4.h:685](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L685)
@@ -379,6 +421,13 @@
   ```lm2
   math\linear\cglm\vec4_minsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-851)
 
@@ -416,6 +465,13 @@
   math\linear\cglm\vec4_mix(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + т * (до – от)
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1131)
 
   Источник: [vec4.h:1119](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1119) · [vec4.h:1131](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1131)
@@ -433,6 +489,13 @@
   ```lm2
   math\linear\cglm\vec4_mixc(input_from input_to input_t input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + т * (до – от)
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1147)
 
@@ -488,6 +551,13 @@
   math\linear\cglm\vec4_muladd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-612)
 
   Источник: [vec4.h:601](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L601) · [vec4.h:612](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L612)
@@ -505,6 +575,13 @@
   ```lm2
   math\linear\cglm\vec4_muladds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-634)
 
@@ -524,6 +601,13 @@
   math\linear\cglm\vec4_mulsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-778)
 
   Источник: [vec4.h:767](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L767) · [vec4.h:778](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L778)
@@ -541,6 +625,13 @@
   ```lm2
   math\linear\cglm\vec4_mulsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-800)
 
@@ -618,6 +709,13 @@
   math\linear\cglm\vec4_norm2(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  мы можем использовать эту function вместо вызова норма * норма, потому что она вызовет function sqrtf дважды, но с помощью этой function мы можем избежать вызова function, возможно, это не хорошее имя для этой function
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-262)
 
   Источник: [vec4.h:249](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L249) · [vec4.h:262](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L262)
@@ -638,6 +736,14 @@
   math\linear\cglm\vec4_norm_inf(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вычисляет:
+  inf норма = max(|v[0]|, |v[1]|, |v[2]|, |v[3]|)
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-325)
 
   Источник: [vec4.h:310](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L310) · [vec4.h:325](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L325)
@@ -657,6 +763,14 @@
   ```lm2
   math\linear\cglm\vec4_norm_one(input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вычисляет:
+  L1 норма = |v[0]| + |v[1]| + |v[2]| + |v[3]|
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-300)
 
@@ -766,6 +880,16 @@
   math\linear\cglm\vec4_refract(input_v input_n input_eta input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет вектор преломления на основе закона Снеллиуса. Если происходит полное внутреннее отражение (угол слишком велик для данной эта), dest устанавливается в ноль и возвращает false.
+  В противном случае вычисляет вектор преломления, сохраняет его в dest и возвращает true.
+
+  эта реализация не сохраняет явно компонент 'w' вектора инцидентов 'I' в выходных данных 'dest', пользователи, которым требуется сохранение компонента 'w', должны вручную настроить 'dest' после вызова этой function.
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1332)
 
   Источник: [vec4.h:1312](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1312) · [vec4.h:1332](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1332)
@@ -820,6 +944,13 @@
   math\linear\cglm\vec4_sign(input_v input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Важно: он возвращает 0 для ввода нуля/NaN.
+
+  </details>
+
   **Реализация в заголовке:** [vec4-ext.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=ru#line-239)
 
   Источник: [vec4-ext.h:230](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4-ext.h#L230) · [vec4-ext.h:239](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4-ext.h#L239)
@@ -838,6 +969,13 @@
   math\linear\cglm\vec4_smoothinterp(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: t^2 * (3 - 2*t)
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1213)
 
   Источник: [vec4.h:1201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1201) · [vec4.h:1213](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1213)
@@ -855,6 +993,13 @@
   ```lm2
   math\linear\cglm\vec4_smoothinterpc(input_from input_to input_t input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: t^2 * (3 - 2*t)
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1235)
 
@@ -1000,6 +1145,13 @@
   math\linear\cglm\vec4_subadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-580)
 
   Источник: [vec4.h:569](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L569) · [vec4.h:580](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L580)
@@ -1035,6 +1187,13 @@
   ```lm2
   math\linear\cglm\vec4_subsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-714)
 
@@ -1072,6 +1231,13 @@
   math\linear\cglm\vec4_swizzle(input_v input_mask input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вы можете использовать существующие mask, например. GLM_XXXX, GLM_WZYX
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-1269)
 
   Источник: [vec4.h:1258](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1258) · [vec4.h:1269](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L1269)
@@ -1089,6 +1255,13 @@
   ```lm2
   math\linear\cglm\vec4_ucopy(input_v input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  alignment не требуется
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-175)
 

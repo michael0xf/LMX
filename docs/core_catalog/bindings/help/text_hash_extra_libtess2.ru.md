@@ -34,6 +34,8 @@ TriangleCount:
 <a id="method-capi_978eb2430789b8f5"></a>
 ## `tessAddContour`
 
+tessAddContour() — добавляет контур для мозаики. type координат vertex предполагается TESSreal. parameter: tess — pointer на object тесселятора. размер - количество координат на vertex. Должен быть 2 или 3. pointer - pointer на первую координату первой vertex array. stride — определяет offset в byte между последовательными vertex. count - количество vertex в контуре.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -47,8 +49,6 @@ TriangleCount:
 ```c
 void tessAddContour ( TESStesselator * tess , int size , const void * pointer , int stride , int count )
 ```
-
-tessAddContour() — добавляет контур для мозаики. type координат vertex предполагается TESSreal. parameter: tess — pointer на object тесселятора. размер - количество координат на vertex. Должен быть 2 или 3. pointer - pointer на первую координату первой vertex array. stride — определяет offset в byte между последовательными vertex. count - количество vertex в контуре.
 
 **Нативный результат:** `void`.
 
@@ -68,6 +68,8 @@ geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer inp
 <a id="method-capi_5e43d201f0e80eea"></a>
 ## `tessDeleteTess`
 
+tessDeleteTess() — удаляет тесселятор. parameter: tess - pointer на удаляемый object тесселятора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -77,8 +79,6 @@ geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer inp
 ```c
 void tessDeleteTess ( TESStesselator * tess )
 ```
-
-tessDeleteTess() — удаляет тесселятор. parameter: tess - pointer на удаляемый object тесселятора.
 
 **Нативный результат:** `void`.
 
@@ -98,6 +98,8 @@ geo\tessellation\libtess2\tessDeleteTess(input_tess)
 <a id="method-capi_91d3e09bf582cb8b"></a>
 ## `tessGetElementCount`
 
+tessGetElementCount() — возвращает количество элементов в мозаичном выводе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -109,8 +111,6 @@ geo\tessellation\libtess2\tessDeleteTess(input_tess)
 ```c
 int tessGetElementCount ( TESStesselator * tess )
 ```
-
-tessGetElementCount() — возвращает количество элементов в мозаичном выводе.
 
 **Нативный результат:** `int`.
 
@@ -130,6 +130,8 @@ geo\tessellation\libtess2\tessGetElementCount(input_tess)
 <a id="method-capi_79947d17440aa25a"></a>
 ## `tessGetElements`
 
+tessGetElements() — возвращает pointer на первый элемент.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -141,8 +143,6 @@ geo\tessellation\libtess2\tessGetElementCount(input_tess)
 ```c
 const TESSindex * tessGetElements ( TESStesselator * tess )
 ```
-
-tessGetElements() — возвращает pointer на первый элемент.
 
 **Нативный результат:** `const TESSindex *`.
 
@@ -162,6 +162,8 @@ geo\tessellation\libtess2\tessGetElements(input_tess)
 <a id="method-capi_491fe1e976dbd214"></a>
 ## `tessGetStatus`
 
+Верните статус успеха или неудачи. Если tessTesselate дает сбой (или произойдет сбой, например, после передачи неверных данных в tessAddContour), это может более конкретно указать причину. Его также можно проверить после tessAddContour, чтобы узнать, нужно ли выходить из системы досрочно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -173,8 +175,6 @@ geo\tessellation\libtess2\tessGetElements(input_tess)
 ```c
 TESSstatus tessGetStatus ( TESStesselator * tess )
 ```
-
-Верните статус успеха или неудачи. Если tessTesselate дает сбой (или произойдет сбой, например, после передачи неверных данных в tessAddContour), это может более конкретно указать причину. Его также можно проверить после tessAddContour, чтобы узнать, нужно ли выходить из системы досрочно.
 
 **Нативный результат:** `TESSstatus`.
 
@@ -194,6 +194,8 @@ geo\tessellation\libtess2\tessGetStatus(input_tess)
 <a id="method-capi_26428dc780dcabde"></a>
 ## `tessGetVertexCount`
 
+tessGetVertexCount() — возвращает количество vertex в мозаичном выводе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -205,8 +207,6 @@ geo\tessellation\libtess2\tessGetStatus(input_tess)
 ```c
 int tessGetVertexCount ( TESStesselator * tess )
 ```
-
-tessGetVertexCount() — возвращает количество vertex в мозаичном выводе.
 
 **Нативный результат:** `int`.
 
@@ -238,6 +238,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_23b1ed6ae05fe9de"></a>
 ## `tessGetVertexIndices`
 
+tessGetVertexIndices() — возвращает pointer на index первой vertex. index vertex можно использовать для сопоставления сгенерированных vertex с исходными vertex. Каждая точка, добавленная с помощью tessAddContour(), получит новый index, начинающийся с 0. Новым vertex, сгенерированным на пересечениях отрезков, присваивается значение TESS_UNDEF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -249,8 +251,6 @@ int: atLeast16 measured >= 16
 ```c
 const TESSindex * tessGetVertexIndices ( TESStesselator * tess )
 ```
-
-tessGetVertexIndices() — возвращает pointer на index первой vertex. index vertex можно использовать для сопоставления сгенерированных vertex с исходными vertex. Каждая точка, добавленная с помощью tessAddContour(), получит новый index, начинающийся с 0. Новым vertex, сгенерированным на пересечениях отрезков, присваивается значение TESS_UNDEF.
 
 **Нативный результат:** `const TESSindex *`.
 
@@ -270,6 +270,8 @@ geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
 <a id="method-capi_837d0492d29616a5"></a>
 ## `tessGetVertices`
 
+tessGetVertices() — Возвращает pointer на первую координату первой vertex.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -281,8 +283,6 @@ geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
 ```c
 const TESSreal * tessGetVertices ( TESStesselator * tess )
 ```
-
-tessGetVertices() — Возвращает pointer на первую координату первой vertex.
 
 **Нативный результат:** `const TESSreal *`.
 
@@ -302,6 +302,8 @@ geo\tessellation\libtess2\tessGetVertices(input_tess)
 <a id="method-capi_0523c7767eee8e2b"></a>
 ## `tessNewTess`
 
+Пример использования:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -314,13 +316,6 @@ geo\tessellation\libtess2\tessGetVertices(input_tess)
 TESStesselator * tessNewTess ( TESSalloc * alloc )
 ```
 
-Пример использования:
-
-tessNewTess() — Создает новый тесселатор.
-Используйте tessDeleteTess(), чтобы удалить тесселятор.
-parameter:
-alloc — pointer на заполненную структуру TESSalloc или NULL для использования allocator на основе malloc по умолчанию.
-
 **Результат:** новый object тесселятора.
 
 **Форма вызова [`tessNewTess`](../geo.lm2#L5595):**
@@ -328,6 +323,16 @@ alloc — pointer на заполненную структуру TESSalloc ил�
 ```lm2
 geo\tessellation\libtess2\tessNewTess(input_alloc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+tessNewTess() — Создает новый тесселатор.
+Используйте tessDeleteTess(), чтобы удалить тесселятор.
+parameter:
+alloc — pointer на заполненную структуру TESSalloc или NULL для использования allocator на основе malloc по умолчанию.
+
+</details>
 
 **Реализация C:** [tess.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-601)
 
@@ -338,6 +343,8 @@ geo\tessellation\libtess2\tessNewTess(input_alloc)
 
 <a id="method-capi_62ed488404da0ee2"></a>
 ## `tessSetOption`
+
+tessSetOption() — переключает дополнительные parameter тесселяции. parameter: option — одно из значений TessOption — 1, если включено, 0, если отключено.
 
 ### Аргументы
 
@@ -350,8 +357,6 @@ geo\tessellation\libtess2\tessNewTess(input_alloc)
 ```c
 void tessSetOption ( TESStesselator * tess , int option , int value )
 ```
-
-tessSetOption() — переключает дополнительные parameter тесселяции. parameter: option — одно из значений TessOption — 1, если включено, 0, если отключено.
 
 **Нативный результат:** `void`.
 
@@ -371,6 +376,8 @@ geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
 <a id="method-capi_c8e1f5868b0f5b0f"></a>
 ## `tessTesselate`
 
+tessTesselate() — мозаичные контуры. parameter: tess — pointer на object тесселятора. windingRule — правила намотки, используемые для тесселяции, должны быть одним из TessWindingRule. elementType — определяет type элемента результата тесселяции, должен быть одним из TessElementType. polySize — определяет максимальное количество vertex на полигоны, если выходные данные представляют собой полигоны. vertexSize - определяет количество координат в vertex результата тесселяции, должно быть 2 или 3. нормальный - определяет нормаль входных контуров, при нулевом значении нормаль рассчитывается автоматически.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -388,8 +395,6 @@ geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
 int tessTesselate ( TESStesselator * tess , int windingRule , int elementType , int polySize , int vertexSize , const TESSreal * normal )
 ```
 
-tessTesselate() — мозаичные контуры. parameter: tess — pointer на object тесселятора. windingRule — правила намотки, используемые для тесселяции, должны быть одним из TessWindingRule. elementType — определяет type элемента результата тесселяции, должен быть одним из TessElementType. polySize — определяет максимальное количество vertex на полигоны, если выходные данные представляют собой полигоны. vertexSize - определяет количество координат в vertex результата тесселяции, должно быть 2 или 3. нормальный - определяет нормаль входных контуров, при нулевом значении нормаль рассчитывается автоматически.
-
 **Результат:** 1 в случае успеха, 0 в случае неудачи (tessGetStatus можно использовать после, чтобы получить более конкретный статус ошибки)
 
 **Форма вызова [`tessTesselate`](../geo.lm2#L5583):**
@@ -397,6 +402,13 @@ tessTesselate() — мозаичные контуры. parameter: tess — point
 ```lm2
 geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+tessTesselate() — мозаичные контуры. parameter: tess — pointer на object тесселятора. windingRule — правила намотки, используемые для тесселяции, должны быть одним из TessWindingRule. elementType — определяет type элемента результата тесселяции, должен быть одним из TessElementType. polySize — определяет максимальное количество vertex на полигоны, если выходные данные представляют собой полигоны. vertexSize - определяет количество координат в vertex результата тесселяции, должно быть 2 или 3. нормальный - определяет нормаль входных контуров, при нулевом значении нормаль рассчитывается автоматически.
+
+</details>
 
 **Реализация C:** [tess.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=ru#line-1013)
 

@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_9ce7ca0b18ad1db1"></a>
 ## `jsmn_init`
 
+Create JSON parser over an array of tokens
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -43,8 +45,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 JSMN_API void jsmn_init ( jsmn_parser * parser )
 ```
-
-Create JSON parser over an array of tokens
 
 **Native result:** `void`.
 
@@ -64,6 +64,8 @@ Source: [jsmn.h:89](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d
 <a id="method-capi_b68087f984a35ebb"></a>
 ## `jsmn_parse`
 
+Run JSON parser. It parses a JSON data string into and array of tokens, each describing a single JSON object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -79,8 +81,6 @@ Source: [jsmn.h:89](https://github.com/zserge/jsmn/blob/fdcef3ebf886fa210d14956d
 ```c
 JSMN_API int jsmn_parse ( jsmn_parser * parser , const char * js , const size_t len , jsmntok_t * tokens , const unsigned int num_tokens )
 ```
-
-Run JSON parser. It parses a JSON data string into and array of tokens, each describing a single JSON object.
 
 **Native result:** `int`.
 

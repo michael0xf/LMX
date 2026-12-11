@@ -34,6 +34,8 @@ ImageCentre:
 <a id="method-capi_1fe68c07d348c766"></a>
 ## `njDecode`
 
+njDecode: декодировать изображение JPEG. Декодирует дамп memory файла JPEG во внутренние buffer. parameter: jpeg = pointer на дамп memory. размер = Размер файла JPEG.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ ImageCentre:
 ```c
 nj_result_t njDecode ( const void * jpeg , const int size )
 ```
-
-njDecode: декодировать изображение JPEG. Декодирует дамп memory файла JPEG во внутренние buffer. parameter: jpeg = pointer на дамп memory. размер = Размер файла JPEG.
 
 **Результат:** error code в случае неудачи или NJ_OK (ноль) в случае успеха.
 
@@ -67,6 +67,8 @@ image\nanojpeg\njDecode(input_jpeg input_size)
 <a id="method-capi_7ebc52cc054eafed"></a>
 ## `njDone`
 
+njDone: Деинициализировать NanoJPEG. Сбрасывает внутреннее состояние NanoJPEG и освобождает всю memory, выделенную NanoJPEG во время выполнения. После вызова njDone() все еще возможно декодировать другое изображение.
+
 ### Аргументы
 
 Без аргументов.
@@ -74,8 +76,6 @@ image\nanojpeg\njDecode(input_jpeg input_size)
 ```c
 void njDone ( void )
 ```
-
-njDone: Деинициализировать NanoJPEG. Сбрасывает внутреннее состояние NanoJPEG и освобождает всю memory, выделенную NanoJPEG во время выполнения. После вызова njDone() все еще возможно декодировать другое изображение.
 
 **Нативный результат:** `void`.
 
@@ -95,6 +95,8 @@ image\nanojpeg\njDone()
 <a id="method-capi_37f50cffca86a3bb"></a>
 ## `njGetHeight`
 
+njGetHeight: Возвращает высоту (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetHeight() не определен.
+
 ### Аргументы
 
 Без аргументов.
@@ -104,8 +106,6 @@ image\nanojpeg\njDone()
 ```c
 int njGetHeight ( void )
 ```
-
-njGetHeight: Возвращает высоту (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetHeight() не определен.
 
 **Нативный результат:** `int`.
 
@@ -137,6 +137,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_837502caa5cd4d3b"></a>
 ## `njGetImage`
 
+njGetImage: возвращает декодированные данные изображения. Возвращает pointer на последнее изображение. Расположение memory побайтовое, сверху вниз, без каких-либо дополнений между строками. Пиксели цветных изображений будут храниться в виде трех последовательных byte для красного, зеленого и синего каналов. Таким образом, этот format данных совместим с format файлов PGM или PPM и texture format OpenGL GL_LUMINANCE8 или GL_RGB8. Если njDecode() завершился неудачно, результат njGetImage() не определен.
+
 ### Аргументы
 
 Без аргументов.
@@ -146,8 +148,6 @@ int: atLeast16 measured >= 16
 ```c
 unsigned char * njGetImage ( void )
 ```
-
-njGetImage: возвращает декодированные данные изображения. Возвращает pointer на последнее изображение. Расположение memory побайтовое, сверху вниз, без каких-либо дополнений между строками. Пиксели цветных изображений будут храниться в виде трех последовательных byte для красного, зеленого и синего каналов. Таким образом, этот format данных совместим с format файлов PGM или PPM и texture format OpenGL GL_LUMINANCE8 или GL_RGB8. Если njDecode() завершился неудачно, результат njGetImage() не определен.
 
 **Нативный результат:** `unsigned char *`.
 
@@ -167,6 +167,8 @@ image\nanojpeg\njGetImage()
 <a id="method-capi_6f2a7ce8bcc9359a"></a>
 ## `njGetImageSize`
 
+njGetImageSize: Возвращает размер (в byte) данных изображения, возвращаемых функцией njGetImage(). Если njDecode() завершился неудачно, результат njGetImageSize() не определен.
+
 ### Аргументы
 
 Без аргументов.
@@ -176,8 +178,6 @@ image\nanojpeg\njGetImage()
 ```c
 int njGetImageSize ( void )
 ```
-
-njGetImageSize: Возвращает размер (в byte) данных изображения, возвращаемых функцией njGetImage(). Если njDecode() завершился неудачно, результат njGetImageSize() не определен.
 
 **Нативный результат:** `int`.
 
@@ -197,6 +197,8 @@ image\nanojpeg\njGetImageSize()
 <a id="method-capi_ce856e10ad48ded1"></a>
 ## `njGetWidth`
 
+njGetWidth: Возвращает ширину (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
+
 ### Аргументы
 
 Без аргументов.
@@ -206,8 +208,6 @@ image\nanojpeg\njGetImageSize()
 ```c
 int njGetWidth ( void )
 ```
-
-njGetWidth: Возвращает ширину (в пикселях) последнего декодированного изображения. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
 **Нативный результат:** `int`.
 
@@ -227,6 +227,8 @@ image\nanojpeg\njGetWidth()
 <a id="method-capi_c0e83c8c0708b7a8"></a>
 ## `njInit`
 
+njInit: инициализировать NanoJPEG. По соображениям безопасности ее следует вызывать хотя бы один раз перед использованием любой другой function NanoJPEG.
+
 ### Аргументы
 
 Без аргументов.
@@ -234,8 +236,6 @@ image\nanojpeg\njGetWidth()
 ```c
 void njInit ( void )
 ```
-
-njInit: инициализировать NanoJPEG. По соображениям безопасности ее следует вызывать хотя бы один раз перед использованием любой другой function NanoJPEG.
 
 **Нативный результат:** `void`.
 
@@ -255,6 +255,8 @@ image\nanojpeg\njInit()
 <a id="method-capi_782971db28315e2c"></a>
 ## `njIsColor`
 
+njIsColor: Возвращает 1, если последнее декодированное изображение является цветным (RGB), или 0, если это изображение в оттенках серого. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
+
 ### Аргументы
 
 Без аргументов.
@@ -264,8 +266,6 @@ image\nanojpeg\njInit()
 ```c
 int njIsColor ( void )
 ```
-
-njIsColor: Возвращает 1, если последнее декодированное изображение является цветным (RGB), или 0, если это изображение в оттенках серого. Если njDecode() завершился неудачно, результат njGetWidth() не определен.
 
 **Нативный результат:** `int`.
 

@@ -289,6 +289,8 @@ archive\miniz\deflateEnd(input_pStream)
 <a id="method-capi_3ee4f2b0d810cc13"></a>
 ## `deflateInit`
 
+Совместимость с zlib API. См. вызываемые function для документации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -301,8 +303,6 @@ archive\miniz\deflateEnd(input_pStream)
 ```c
 static int deflateInit ( mz_streamp pStream , int level )
 ```
-
-Совместимость с zlib API. См. вызываемые function для документации.
 
 **Нативный результат:** `int`.
 
@@ -448,6 +448,8 @@ archive\miniz\inflateEnd(input_pStream)
 <a id="method-capi_3cf9c1a34b51209b"></a>
 ## `inflateInit`
 
+Совместимость с zlib API. См. вызываемые function для документации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -459,8 +461,6 @@ archive\miniz\inflateEnd(input_pStream)
 ```c
 static int inflateInit ( mz_streamp pStream )
 ```
-
-Совместимость с zlib API. См. вызываемые function для документации.
 
 **Нативный результат:** `int`.
 
@@ -635,6 +635,8 @@ archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items inpu
 <a id="method-capi_b8b4c65c54f7017d"></a>
 ## `mz_adler32`
 
+mz_adler32() возвращает исходное значение adler-32, которое будет использоваться при вызове с ptr==NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -649,10 +651,6 @@ archive\miniz\miniz_def_realloc_func(input_opaque input_address input_items inpu
 MINIZ_EXPORT mz_ulong mz_adler32 ( mz_ulong adler , const unsigned char * ptr , size_t buf_len )
 ```
 
-mz_adler32() возвращает исходное значение adler-32, которое будет использоваться при вызове с ptr==NULL.
-
-------------------- API в стиле zlib
-
 **Нативный результат:** `mz_ulong`.
 
 **Форма вызова [`mz_adler32`](../archive.lm2#L8841):**
@@ -660,6 +658,13 @@ mz_adler32() возвращает исходное значение adler-32, к
 ```lm2
 archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+------------------- API в стиле zlib
+
+</details>
 
 **Реализация C:** [miniz.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-40)
 
@@ -670,6 +675,8 @@ archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
 
 <a id="method-capi_72023918e9f80a10"></a>
 ## `mz_compress`
+
+Возвращает MZ_OK в случае успеха или один из error code из mz_deflate() в случае неудачи.
 
 ### Аргументы
 
@@ -685,8 +692,6 @@ archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
 ```c
 MINIZ_EXPORT int mz_compress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
 ```
-
-Возвращает MZ_OK в случае успеха или один из error code из mz_deflate() в случае неудачи.
 
 **Нативный результат:** `int`.
 
@@ -740,6 +745,8 @@ archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_sourc
 <a id="method-capi_f3b4f0cf04ba26ce"></a>
 ## `mz_compressBound`
 
+mz_compressBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы при вызове mz_compress().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -751,8 +758,6 @@ archive\miniz\mz_compress2(input_pDest input_pDest_len input_pSource input_sourc
 ```c
 MINIZ_EXPORT mz_ulong mz_compressBound ( mz_ulong source_len )
 ```
-
-mz_compressBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы при вызове mz_compress().
 
 **Нативный результат:** `mz_ulong`.
 
@@ -772,6 +777,8 @@ archive\miniz\mz_compressBound(input_source_len)
 <a id="method-capi_21c948acc80dbbdd"></a>
 ## `mz_crc32`
 
+mz_crc32() возвращает исходное значение CRC-32 , которое будет использоваться при вызове с ptr==NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -785,8 +792,6 @@ archive\miniz\mz_compressBound(input_source_len)
 ```c
 MINIZ_EXPORT mz_ulong mz_crc32 ( mz_ulong crc , const unsigned char * ptr , size_t buf_len )
 ```
-
-mz_crc32() возвращает исходное значение CRC-32 , которое будет использоваться при вызове с ptr==NULL.
 
 **Нативный результат:** `mz_ulong`.
 
@@ -806,6 +811,8 @@ archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
 <a id="method-capi_40d79121165e2875"></a>
 ## `mz_deflate`
 
+MZ_BUF_ERROR, если прогресс вперед невозможен, поскольку входной и/или output buffer пусты. (Заполните input buffer или освободите немного выходного пространства и повторите попытку.)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -818,8 +825,6 @@ archive\miniz\mz_crc32(input_crc input_ptr input_buf_len)
 ```c
 MINIZ_EXPORT int mz_deflate ( mz_streamp pStream , int flush )
 ```
-
-MZ_BUF_ERROR, если прогресс вперед невозможен, поскольку входной и/или output buffer пусты. (Заполните input buffer или освободите немного выходного пространства и повторите попытку.)
 
 **Нативный результат:** `int`.
 
@@ -839,6 +844,8 @@ archive\miniz\mz_deflate(input_pStream input_flush)
 <a id="method-capi_05b18431bedbddd3"></a>
 ## `mz_deflateBound`
 
+mz_deflateBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы функцией deflate(), при условии, что для параметра flash установлено только значение MZ_NO_FLUSH или MZ_FINISH.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -851,8 +858,6 @@ archive\miniz\mz_deflate(input_pStream input_flush)
 ```c
 MINIZ_EXPORT mz_ulong mz_deflateBound ( mz_streamp pStream , mz_ulong source_len )
 ```
-
-mz_deflateBound() возвращает (очень) консервативную верхнюю границу объема данных, которые могут быть сгенерированы функцией deflate(), при условии, что для параметра flash установлено только значение MZ_NO_FLUSH или MZ_FINISH.
 
 **Нативный результат:** `mz_ulong`.
 
@@ -872,6 +877,8 @@ archive\miniz\mz_deflateBound(input_pStream input_source_len)
 <a id="method-capi_fd55cfad963f3f8e"></a>
 ## `mz_deflateEnd`
 
+MZ_STREAM_ERROR, если stream фиктивный.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -883,8 +890,6 @@ archive\miniz\mz_deflateBound(input_pStream input_source_len)
 ```c
 MINIZ_EXPORT int mz_deflateEnd ( mz_streamp pStream )
 ```
-
-MZ_STREAM_ERROR, если stream фиктивный.
 
 **Нативный результат:** `int`.
 
@@ -916,6 +921,8 @@ int: matches observed = expected
 <a id="method-capi_8b160baf0bceddbb"></a>
 ## `mz_deflateInit`
 
+MZ_MEM_ERROR Недостаточно memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -928,8 +935,6 @@ int: matches observed = expected
 ```c
 MINIZ_EXPORT int mz_deflateInit ( mz_streamp pStream , int level )
 ```
-
-MZ_MEM_ERROR Недостаточно memory.
 
 **Нативный результат:** `int`.
 
@@ -949,6 +954,8 @@ archive\miniz\mz_deflateInit(input_pStream input_level)
 <a id="method-capi_09a1b5e3c4e812f4"></a>
 ## `mz_deflateInit2`
 
+mem_level должен находиться между [1, 9] (it проверено, но игнорируется miniz.c)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -965,8 +972,6 @@ archive\miniz\mz_deflateInit(input_pStream input_level)
 ```c
 MINIZ_EXPORT int mz_deflateInit2 ( mz_streamp pStream , int level , int method , int window_bits , int mem_level , int strategy )
 ```
-
-mem_level должен находиться между [1, 9] (it проверено, но игнорируется miniz.c)
 
 **Нативный результат:** `int`.
 
@@ -986,6 +991,8 @@ archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_windo
 <a id="method-capi_98558f4f5728cb97"></a>
 ## `mz_deflateReset`
 
+Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_deflateEnd() с последующим mz_deflateInit()/mz_deflateInit2()..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -997,8 +1004,6 @@ archive\miniz\mz_deflateInit2(input_pStream input_level input_method input_windo
 ```c
 MINIZ_EXPORT int mz_deflateReset ( mz_streamp pStream )
 ```
-
-Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_deflateEnd() с последующим mz_deflateInit()/mz_deflateInit2()..
 
 **Нативный результат:** `int`.
 
@@ -1018,6 +1023,8 @@ archive\miniz\mz_deflateReset(input_pStream)
 <a id="method-capi_4b26e7e3cf4f523a"></a>
 ## `mz_error`
 
+Возвращает строковое описание указанного error code или NULL, если error code недействителен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1029,8 +1036,6 @@ archive\miniz\mz_deflateReset(input_pStream)
 ```c
 MINIZ_EXPORT const char * mz_error ( int err )
 ```
-
-Возвращает строковое описание указанного error code или NULL, если error code недействителен.
 
 **Нативный результат:** `const char *`.
 
@@ -1050,6 +1055,8 @@ archive\miniz\mz_error(input_err)
 <a id="method-capi_0ec4fb639fcb5067"></a>
 ## `mz_free`
 
+mz_free() внутренне использует макрос MZ_FREE() (который по умолчанию вызывает free(), если вы не изменили макрос MZ_MALLOC) для освобождения блока, выделенного из heap.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1059,8 +1066,6 @@ archive\miniz\mz_error(input_err)
 ```c
 MINIZ_EXPORT void mz_free ( void * p )
 ```
-
-mz_free() внутренне использует макрос MZ_FREE() (который по умолчанию вызывает free(), если вы не изменили макрос MZ_MALLOC) для освобождения блока, выделенного из heap.
 
 **Нативный результат:** `void`.
 
@@ -1080,6 +1085,8 @@ archive\miniz\mz_free(input_p)
 <a id="method-capi_0a7f37cc739377f8"></a>
 ## `mz_inflate`
 
+с большим количеством входных данных или с большим количеством места в output buffer (кроме случаев использования декомпрессии однократного вызова, описанной выше).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1092,8 +1099,6 @@ archive\miniz\mz_free(input_p)
 ```c
 MINIZ_EXPORT int mz_inflate ( mz_streamp pStream , int flush )
 ```
-
-с большим количеством входных данных или с большим количеством места в output buffer (кроме случаев использования декомпрессии однократного вызова, описанной выше).
 
 **Нативный результат:** `int`.
 
@@ -1113,6 +1118,8 @@ archive\miniz\mz_inflate(input_pStream input_flush)
 <a id="method-capi_9709811cc931661c"></a>
 ## `mz_inflateEnd`
 
+Деинициализирует декомпрессор.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1124,8 +1131,6 @@ archive\miniz\mz_inflate(input_pStream input_flush)
 ```c
 MINIZ_EXPORT int mz_inflateEnd ( mz_streamp pStream )
 ```
-
-Деинициализирует декомпрессор.
 
 **Нативный результат:** `int`.
 
@@ -1157,6 +1162,8 @@ int: matches observed = expected
 <a id="method-capi_213613305d65ad73"></a>
 ## `mz_inflateInit`
 
+Инициализирует декомпрессор.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1168,8 +1175,6 @@ int: matches observed = expected
 ```c
 MINIZ_EXPORT int mz_inflateInit ( mz_streamp pStream )
 ```
-
-Инициализирует декомпрессор.
 
 **Нативный результат:** `int`.
 
@@ -1189,6 +1194,8 @@ archive\miniz\mz_inflateInit(input_pStream)
 <a id="method-capi_fbbab96256893106"></a>
 ## `mz_inflateInit2`
 
+window_bits должен быть MZ_DEFAULT_WINDOW_BITS (для анализа верхнего и нижнего колонтитула zlib) или -MZ_DEFAULT_WINDOW_BITS (необработанное выкачивание).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1201,8 +1208,6 @@ archive\miniz\mz_inflateInit(input_pStream)
 ```c
 MINIZ_EXPORT int mz_inflateInit2 ( mz_streamp pStream , int window_bits )
 ```
-
-window_bits должен быть MZ_DEFAULT_WINDOW_BITS (для анализа верхнего и нижнего колонтитула zlib) или -MZ_DEFAULT_WINDOW_BITS (необработанное выкачивание).
 
 **Нативный результат:** `int`.
 
@@ -1222,6 +1227,8 @@ archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
 <a id="method-capi_6fd6c34ea861706f"></a>
 ## `mz_inflateReset`
 
+Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_inflateEnd() с последующим mz_inflateInit()/mz_inflateInit2()..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1233,8 +1240,6 @@ archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
 ```c
 MINIZ_EXPORT int mz_inflateReset ( mz_streamp pStream )
 ```
-
-Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_inflateEnd() с последующим mz_inflateInit()/mz_inflateInit2()..
 
 **Нативный результат:** `int`.
 
@@ -1254,6 +1259,8 @@ archive\miniz\mz_inflateReset(input_pStream)
 <a id="method-capi_a6632eacde0ce3b4"></a>
 ## `mz_uncompress`
 
+Возвращает MZ_OK в случае успеха или один из error code из mz_inflate() в случае неудачи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1268,8 +1275,6 @@ archive\miniz\mz_inflateReset(input_pStream)
 ```c
 MINIZ_EXPORT int mz_uncompress ( unsigned char * pDest , mz_ulong * pDest_len , const unsigned char * pSource , mz_ulong source_len )
 ```
-
-Возвращает MZ_OK в случае успеха или один из error code из mz_inflate() в случае неудачи.
 
 **Нативный результат:** `int`.
 
@@ -1322,6 +1327,8 @@ archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSo
 <a id="method-capi_52afddc21123888e"></a>
 ## `mz_version`
 
+Возвращает string версии miniz.c.
+
 ### Аргументы
 
 Без аргументов.
@@ -1331,8 +1338,6 @@ archive\miniz\mz_uncompress2(input_pDest input_pDest_len input_pSource input_pSo
 ```c
 MINIZ_EXPORT const char * mz_version ( void )
 ```
-
-Возвращает string версии miniz.c.
 
 **Нативный результат:** `const char *`.
 
@@ -1352,6 +1357,8 @@ archive\miniz\mz_version()
 <a id="method-capi_a41c31a5fb0745bc"></a>
 ## `mz_zip_add_mem_to_archive_file_in_place`
 
+TODO: Возможно, добавить возможность оставить существующий центральный каталог на месте на случай, если дополнение закроется? Затем мы могли бы обрезать файл (чтобы старый центральный каталог был в конце), если что-то пойдет не так.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1369,8 +1376,6 @@ archive\miniz\mz_version()
 ```c
 MINIZ_EXPORT mz_bool mz_zip_add_mem_to_archive_file_in_place ( const char * pZip_filename , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )
 ```
-
-TODO: Возможно, добавить возможность оставить существующий центральный каталог на месте на случай, если дополнение закроется? Затем мы могли бы обрезать файл (чтобы старый центральный каталог был в конце), если что-то пойдет не так.
 
 **Нативный результат:** `mz_bool`.
 
@@ -1457,6 +1462,8 @@ archive\miniz\mz_zip_clear_last_error(input_pZip)
 <a id="method-capi_21edc3a5dfdb25e9"></a>
 ## `mz_zip_end`
 
+Универсальная завершающая function — вызывает либо mz_zip_reader_end(), либо mz_zip_writer_end().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1468,8 +1475,6 @@ archive\miniz\mz_zip_clear_last_error(input_pZip)
 ```c
 MINIZ_EXPORT mz_bool mz_zip_end ( mz_zip_archive * pZip )
 ```
-
-Универсальная завершающая function — вызывает либо mz_zip_reader_end(), либо mz_zip_writer_end().
 
 **Нативный результат:** `mz_bool`.
 
@@ -1489,6 +1494,8 @@ archive\miniz\mz_zip_end(input_pZip)
 <a id="method-capi_606d07360d716d0f"></a>
 ## `mz_zip_extract_archive_file_to_heap`
 
+Возвращает NULL в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1503,8 +1510,6 @@ archive\miniz\mz_zip_end(input_pZip)
 ```c
 MINIZ_EXPORT void * mz_zip_extract_archive_file_to_heap ( const char * pZip_filename , const char * pArchive_name , size_t * pSize , mz_uint flags )
 ```
-
-Возвращает NULL в случае ошибки.
 
 **Нативный результат:** `void *`.
 
@@ -1619,6 +1624,8 @@ archive\miniz\mz_zip_get_archive_size(input_pZip)
 <a id="method-capi_677316e56f9910b4"></a>
 ## `mz_zip_get_central_dir_size`
 
+Текущий максимальный поддерживаемый размер: <= MZ_UINT32_MAX.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1630,8 +1637,6 @@ archive\miniz\mz_zip_get_archive_size(input_pZip)
 ```c
 MINIZ_EXPORT size_t mz_zip_get_central_dir_size ( mz_zip_archive * pZip )
 ```
-
-Текущий максимальный поддерживаемый размер: <= MZ_UINT32_MAX.
 
 **Нативный результат:** `size_t`.
 
@@ -1753,6 +1758,8 @@ archive\miniz\mz_zip_get_last_error(input_pZip)
 <a id="method-capi_c95dbd979ed5591f"></a>
 ## `mz_zip_get_mode`
 
+------------------- Разные утилиты
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1764,8 +1771,6 @@ archive\miniz\mz_zip_get_last_error(input_pZip)
 ```c
 MINIZ_EXPORT mz_zip_mode mz_zip_get_mode ( mz_zip_archive * pZip )
 ```
-
-------------------- Разные утилиты
 
 **Нативный результат:** `mz_zip_mode`.
 
@@ -1815,6 +1820,8 @@ archive\miniz\mz_zip_get_type(input_pZip)
 <a id="method-capi_fc118c6b35ce121c"></a>
 ## `mz_zip_is_zip64`
 
+Файл считается zip64, если он содержит маркер конца центрального каталога zip64 или если он содержит какие-либо field расширенной информации о файле zip64 в центральном каталоге.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1827,10 +1834,6 @@ archive\miniz\mz_zip_get_type(input_pZip)
 MINIZ_EXPORT mz_bool mz_zip_is_zip64 ( mz_zip_archive * pZip )
 ```
 
-Файл считается zip64, если он содержит маркер конца центрального каталога zip64 или если он содержит какие-либо field расширенной информации о файле zip64 в центральном каталоге.
-
-Примечание. Тот факт, что архив не в формате zip64, не обязательно означает, что в нем нет дополнительного field расширенной информации Zip64, ага.
-
 **Нативный результат:** `mz_bool`.
 
 **Форма вызова [`mz_zip_is_zip64`](../archive.lm2#L10238):**
@@ -1838,6 +1841,13 @@ MINIZ_EXPORT mz_bool mz_zip_is_zip64 ( mz_zip_archive * pZip )
 ```lm2
 archive\miniz\mz_zip_is_zip64(input_pZip)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Тот факт, что архив не в формате zip64, не обязательно означает, что в нем нет дополнительного field расширенной информации Zip64, ага.
+
+</details>
 
 **Реализация C:** [miniz_zip.c:4800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4800)
 
@@ -1879,6 +1889,8 @@ archive\miniz\mz_zip_peek_last_error(input_pZip)
 <a id="method-capi_cfe6ba38ba6a2fd1"></a>
 ## `mz_zip_read_archive_data`
 
+Считывает n byte необработанных архивных данных, начиная со offset файла file_ofs до pBuf.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1893,8 +1905,6 @@ archive\miniz\mz_zip_peek_last_error(input_pZip)
 ```c
 MINIZ_EXPORT size_t mz_zip_read_archive_data ( mz_zip_archive * pZip , mz_uint64 file_ofs , void * pBuf , size_t n )
 ```
-
-Считывает n byte необработанных архивных данных, начиная со offset файла file_ofs до pBuf.
 
 **Нативный результат:** `size_t`.
 
@@ -1914,6 +1924,8 @@ archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf inpu
 <a id="method-capi_df964912ef8e0cf4"></a>
 ## `mz_zip_reader_end`
 
+Завершает чтение архива, освобождает все выделения и закрывает входной файл архива, если использовался mz_zip_reader_init_file().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1925,8 +1937,6 @@ archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf inpu
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_end ( mz_zip_archive * pZip )
 ```
-
-Завершает чтение архива, освобождает все выделения и закрывает входной файл архива, если использовался mz_zip_reader_init_file().
 
 **Нативный результат:** `mz_bool`.
 
@@ -2211,6 +2221,8 @@ archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
 <a id="method-capi_787cc5e02ce1c355"></a>
 ## `mz_zip_reader_extract_iter_new`
 
+Итерационное извлечение файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2224,8 +2236,6 @@ archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
 ```c
 MINIZ_EXPORT mz_zip_reader_extract_iter_state * mz_zip_reader_extract_iter_new ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )
 ```
-
-Итерационное извлечение файла
 
 **Нативный результат:** `mz_zip_reader_extract_iter_state *`.
 
@@ -2277,6 +2287,8 @@ archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf
 <a id="method-capi_a70757ed9760c2f4"></a>
 ## `mz_zip_reader_extract_to_callback`
 
+Извлекает архивный файл, используя callback для вывода данных файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2292,8 +2304,6 @@ archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_callback ( mz_zip_archive * pZip , mz_uint file_index , mz_file_write_func pCallback , void * pOpaque , mz_uint flags )
 ```
-
-Извлекает архивный файл, используя callback для вывода данных файла.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2313,6 +2323,8 @@ archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index inpu
 <a id="method-capi_c50dc4a3c9cd1dc9"></a>
 ## `mz_zip_reader_extract_to_cfile`
 
+Извлекает архивный файл, начиная с текущей позиции в целевом stream FILE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2327,8 +2339,6 @@ archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index inpu
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_cfile ( mz_zip_archive * pZip , mz_uint file_index , MZ_FILE * File , mz_uint flags )
 ```
-
-Извлекает архивный файл, начиная с текущей позиции в целевом stream FILE.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2348,6 +2358,8 @@ archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_F
 <a id="method-capi_1ef9142980cb1ef6"></a>
 ## `mz_zip_reader_extract_to_file`
 
+Эта function извлекает только файлы, а не record каталога архива.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2362,8 +2374,6 @@ archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_F
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_file ( mz_zip_archive * pZip , mz_uint file_index , const char * pDst_filename , mz_uint flags )
 ```
-
-Эта function извлекает только файлы, а не record каталога архива.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2383,6 +2393,8 @@ archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pD
 <a id="method-capi_b6d82fc62d83f0ad"></a>
 ## `mz_zip_reader_extract_to_heap`
 
+Возвращает NULL и устанавливает последнюю ошибку в случае сбоя.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2397,8 +2409,6 @@ archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pD
 ```c
 MINIZ_EXPORT void * mz_zip_reader_extract_to_heap ( mz_zip_archive * pZip , mz_uint file_index , size_t * pSize , mz_uint flags )
 ```
-
-Возвращает NULL и устанавливает последнюю ошибку в случае сбоя.
 
 **Нативный результат:** `void *`.
 
@@ -2418,6 +2428,8 @@ archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pS
 <a id="method-capi_5f7cff571d993140"></a>
 ## `mz_zip_reader_extract_to_mem`
 
+Извлекает архивный файл в buffer memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2433,8 +2445,6 @@ archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pS
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags )
 ```
-
-Извлекает архивный файл в buffer memory.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2454,6 +2464,8 @@ archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBu
 <a id="method-capi_4557f8f117573eef"></a>
 ## `mz_zip_reader_extract_to_mem_no_alloc`
 
+В stack должно быть как минимум достаточно места для хранения состояния инфлятора (~34 КБ или около того).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2471,8 +2483,6 @@ archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBu
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_extract_to_mem_no_alloc ( mz_zip_archive * pZip , mz_uint file_index , void * pBuf , size_t buf_size , mz_uint flags , void * pUser_read_buf , size_t user_read_buf_size )
 ```
-
-В stack должно быть как минимум достаточно места для хранения состояния инфлятора (~34 КБ или около того).
 
 **Нативный результат:** `mz_bool`.
 
@@ -2492,6 +2502,8 @@ archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index 
 <a id="method-capi_4eb6730c2964e017"></a>
 ## `mz_zip_reader_file_stat`
 
+Возвращает подробную информацию о записи архивного файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2505,8 +2517,6 @@ archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index 
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_file_stat ( mz_zip_archive * pZip , mz_uint file_index , mz_zip_archive_file_stat * pStat )
 ```
-
-Возвращает подробную информацию о записи архивного файла.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2526,6 +2536,8 @@ archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
 <a id="method-capi_50d8d4d64180a519"></a>
 ## `mz_zip_reader_get_filename`
 
+Возвращает количество byte, записанных в pFilename, или, если filename_buf_size равно 0, эта function возвращает количество byte, необходимое для полного сохранения имени файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2540,8 +2552,6 @@ archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
 ```c
 MINIZ_EXPORT mz_uint mz_zip_reader_get_filename ( mz_zip_archive * pZip , mz_uint file_index , char * pFilename , mz_uint filename_buf_size )
 ```
-
-Возвращает количество byte, записанных в pFilename, или, если filename_buf_size равно 0, эта function возвращает количество byte, необходимое для полного сохранения имени файла.
 
 **Нативный результат:** `mz_uint`.
 
@@ -2561,6 +2571,8 @@ archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFile
 <a id="method-capi_e7b8bf4625e1259b"></a>
 ## `mz_zip_reader_get_num_files`
 
+Возвращает общее количество файлов в архиве.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2572,8 +2584,6 @@ archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFile
 ```c
 MINIZ_EXPORT mz_uint mz_zip_reader_get_num_files ( mz_zip_archive * pZip )
 ```
-
-Возвращает общее количество файлов в архиве.
 
 **Нативный результат:** `mz_uint`.
 
@@ -2593,6 +2603,8 @@ archive\miniz\mz_zip_reader_get_num_files(input_pZip)
 <a id="method-capi_e4c7bf92a2047e04"></a>
 ## `mz_zip_reader_init`
 
+Эти function читают и проверяют центральный каталог архива.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2606,8 +2618,6 @@ archive\miniz\mz_zip_reader_get_num_files(input_pZip)
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init ( mz_zip_archive * pZip , mz_uint64 size , mz_uint flags )
 ```
-
-Эти function читают и проверяют центральный каталог архива.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2627,6 +2637,8 @@ archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
 <a id="method-capi_7636df47a151009c"></a>
 ## `mz_zip_reader_init_cfile`
 
+FILE не будет закрыт при вызове mz_zip_reader_end().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2641,8 +2653,6 @@ archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_cfile ( mz_zip_archive * pZip , MZ_FILE * pFile , mz_uint64 archive_size , mz_uint flags )
 ```
-
-FILE не будет закрыт при вызове mz_zip_reader_end().
 
 **Нативный результат:** `mz_bool`.
 
@@ -2662,6 +2672,8 @@ archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size
 <a id="method-capi_3d02419a21deb369"></a>
 ## `mz_zip_reader_init_file`
 
+actual_archive_size — это истинный общий размер архива, который может быть меньше фактического размера файла на диске. Если ноль, весь файл рассматривается как архив.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2675,8 +2687,6 @@ archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_init_file ( mz_zip_archive * pZip , const char * pFilename , mz_uint32 flags )
 ```
-
-actual_archive_size — это истинный общий размер архива, который может быть меньше фактического размера файла на диске. Если ноль, весь файл рассматривается как архив.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2763,6 +2773,8 @@ archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flag
 <a id="method-capi_32cb31bb1efc3d54"></a>
 ## `mz_zip_reader_is_file_a_directory`
 
+MZ_TRUE, если запись архивного файла является записью каталога.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2775,8 +2787,6 @@ archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flag
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_a_directory ( mz_zip_archive * pZip , mz_uint file_index )
 ```
-
-MZ_TRUE, если запись архивного файла является записью каталога.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2796,6 +2806,8 @@ archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
 <a id="method-capi_68da552852528ac2"></a>
 ## `mz_zip_reader_is_file_encrypted`
 
+MZ_TRUE, если файл зашифрован/надежно зашифрован.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2808,8 +2820,6 @@ archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_encrypted ( mz_zip_archive * pZip , mz_uint file_index )
 ```
-
-MZ_TRUE, если файл зашифрован/надежно зашифрован.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2829,6 +2839,8 @@ archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
 <a id="method-capi_cb8be476965a67ec"></a>
 ## `mz_zip_reader_is_file_supported`
 
+MZ_TRUE, если method сжатия поддерживается, файл не зашифрован и не является сжатым файлом исправления.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2841,8 +2853,6 @@ archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
 ```c
 MINIZ_EXPORT mz_bool mz_zip_reader_is_file_supported ( mz_zip_archive * pZip , mz_uint file_index )
 ```
-
-MZ_TRUE, если method сжатия поддерживается, файл не зашифрован и не является сжатым файлом исправления.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2862,6 +2872,8 @@ archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
 <a id="method-capi_84c7483c28731ef1"></a>
 ## `mz_zip_reader_locate_file`
 
+Возвращает -1, если файл не найден.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2876,8 +2888,6 @@ archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
 ```c
 MINIZ_EXPORT int mz_zip_reader_locate_file ( mz_zip_archive * pZip , const char * pName , const char * pComment , mz_uint flags )
 ```
-
-Возвращает -1, если файл не найден.
 
 **Нативный результат:** `int`.
 
@@ -2931,6 +2941,8 @@ archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment
 <a id="method-capi_77f6932b6bb735b5"></a>
 ## `mz_zip_set_last_error`
 
+Обратите внимание, что функция m_last_error не является thread-safe.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2943,8 +2955,6 @@ archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment
 ```c
 MINIZ_EXPORT mz_zip_error mz_zip_set_last_error ( mz_zip_archive * pZip , mz_zip_error err_num )
 ```
-
-Обратите внимание, что функция m_last_error не является thread-safe.
 
 **Нативный результат:** `mz_zip_error`.
 
@@ -2964,6 +2974,8 @@ archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
 <a id="method-capi_f8fbc6c1d3c1e544"></a>
 ## `mz_zip_validate_archive`
 
+Проверяет весь архив, вызывая mz_zip_validate_file() для каждого файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2976,8 +2988,6 @@ archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_archive ( mz_zip_archive * pZip , mz_uint flags )
 ```
-
-Проверяет весь архив, вызывая mz_zip_validate_file() для каждого файла.
 
 **Нативный результат:** `mz_bool`.
 
@@ -2997,6 +3007,8 @@ archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
 <a id="method-capi_40fd7c8600304036"></a>
 ## `mz_zip_validate_file`
 
+Он также проверяет, что каждый файл может быть успешно распакован, если не указан MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3010,8 +3022,6 @@ archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_file ( mz_zip_archive * pZip , mz_uint file_index , mz_uint flags )
 ```
-
-Он также проверяет, что каждый файл может быть успешно распакован, если не указан MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY.
 
 **Нативный результат:** `mz_bool`.
 
@@ -3063,6 +3073,8 @@ archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pEr
 <a id="method-capi_6149d9992cf253b7"></a>
 ## `mz_zip_validate_mem_archive`
 
+Разные утилиты/помощники, действительны для чтения или записи ZIP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3077,8 +3089,6 @@ archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pEr
 ```c
 MINIZ_EXPORT mz_bool mz_zip_validate_mem_archive ( const void * pMem , size_t size , mz_uint flags , mz_zip_error * pErr )
 ```
-
-Разные утилиты/помощники, действительны для чтения или записи ZIP.
 
 **Нативный результат:** `mz_bool`.
 
@@ -3097,6 +3107,8 @@ archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags inpu
 
 <a id="method-capi_4b395dcb01a81447"></a>
 ## `mz_zip_writer_add_cfile`
+
+Аналогично mz_zip_writer_add_file(), за исключением того, что данные файла считываются из указанного stream FILE.
 
 ### Аргументы
 
@@ -3121,8 +3133,6 @@ archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags inpu
 MINIZ_EXPORT mz_bool mz_zip_writer_add_cfile ( mz_zip_archive * pZip , const char * pArchive_name , MZ_FILE * pSrc_file , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
 ```
 
-Аналогично mz_zip_writer_add_file(), за исключением того, что данные файла считываются из указанного stream FILE.
-
 **Нативный результат:** `mz_bool`.
 
 **Форма вызова [`mz_zip_writer_add_cfile`](../archive.lm2#L9284):**
@@ -3141,6 +3151,8 @@ archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_
 <a id="method-capi_9c7988bc4af24edd"></a>
 ## `mz_zip_writer_add_file`
 
+level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3157,8 +3169,6 @@ archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_file ( mz_zip_archive * pZip , const char * pArchive_name , const char * pSrc_filename , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags )
 ```
-
-level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
 
 **Нативный результат:** `mz_bool`.
 
@@ -3178,6 +3188,8 @@ archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_f
 <a id="method-capi_f8f87816cfd0bfa6"></a>
 ## `mz_zip_writer_add_from_zip_reader`
 
+Эта function полностью клонирует сжатые данные исходного файла (без повторного сжатия), а также его полное имя файла, дополнительные данные (она может добавлять или изменять field дополнительных данных локального заголовка zip64) и необязательный descriptor, следующий за сжатыми данными.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3192,10 +3204,6 @@ archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_f
 MINIZ_EXPORT mz_bool mz_zip_writer_add_from_zip_reader ( mz_zip_archive * pZip , mz_zip_archive * pSource_zip , mz_uint src_file_index )
 ```
 
-Эта function полностью клонирует сжатые данные исходного файла (без повторного сжатия), а также его полное имя файла, дополнительные данные (она может добавлять или изменять field дополнительных данных локального заголовка zip64) и необязательный descriptor, следующий за сжатыми данными.
-
-TODO: Эта функция теперь чертовски сложна из-за zip64, разделить ее?
-
 **Нативный результат:** `mz_bool`.
 
 **Форма вызова [`mz_zip_writer_add_from_zip_reader`](../archive.lm2#L9690):**
@@ -3203,6 +3211,13 @@ TODO: Эта функция теперь чертовски сложна из-з
 ```lm2
 archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+TODO: Эта функция теперь чертовски сложна из-за zip64, разделить ее?
+
+</details>
 
 **Реализация C:** [miniz_zip.c:4044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4044)
 
@@ -3213,6 +3228,8 @@ archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip inp
 
 <a id="method-capi_ad54bcfb5a8e1925"></a>
 ## `mz_zip_writer_add_mem`
+
+level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
 
 ### Аргументы
 
@@ -3230,10 +3247,6 @@ archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip inp
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , mz_uint level_and_flags )
 ```
 
-level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
-
-TODO: pArchive_name  — это ужасное имя!
-
 **Нативный результат:** `mz_bool`.
 
 **Форма вызова [`mz_zip_writer_add_mem`](../archive.lm2#L9091):**
@@ -3241,6 +3254,13 @@ TODO: pArchive_name  — это ужасное имя!
 ```lm2
 archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+TODO: pArchive_name  — это ужасное имя!
+
+</details>
 
 **Реализация C:** [miniz_zip.c:3081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-3081)
 
@@ -3251,6 +3271,8 @@ archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf in
 
 <a id="method-capi_ef1b429c0f61b7f1"></a>
 ## `mz_zip_writer_add_mem_ex`
+
+uncomp_size/uncomp_crc32 ar используется только в том случае, если указан flag MZ_ZIP_FLAG_COMPRESSED_DATA.
 
 ### Аргументы
 
@@ -3271,8 +3293,6 @@ archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf in
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_add_mem_ex ( mz_zip_archive * pZip , const char * pArchive_name , const void * pBuf , size_t buf_size , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , mz_uint64 uncomp_size , mz_uint32 uncomp_crc32 )
 ```
-
-uncomp_size/uncomp_crc32 ar используется только в том случае, если указан flag MZ_ZIP_FLAG_COMPRESSED_DATA.
 
 **Нативный результат:** `mz_bool`.
 
@@ -3335,6 +3355,8 @@ archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_p
 <a id="method-capi_dc9aa06dd54011f6"></a>
 ## `mz_zip_writer_add_read_buf_callback`
 
+Данные файла передаются через callback чтения. Пользователь mz_zip_writer_add_(c)file для непосредственного добавления файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3359,8 +3381,6 @@ archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_p
 MINIZ_EXPORT mz_bool mz_zip_writer_add_read_buf_callback ( mz_zip_archive * pZip , const char * pArchive_name , mz_file_read_func read_callback , void * callback_opaque , mz_uint64 max_size , const MZ_TIME_T * pFile_time , const void * pComment , mz_uint16 comment_size , mz_uint level_and_flags , const char * user_extra_data_local , mz_uint user_extra_data_local_len , const char * user_extra_data_central , mz_uint user_extra_data_central_len )
 ```
 
-Данные файла передаются через callback чтения. Пользователь mz_zip_writer_add_(c)file для непосредственного добавления файла.
-
 **Нативный результат:** `mz_bool`.
 
 **Форма вызова [`mz_zip_writer_add_read_buf_callback`](../archive.lm2#L9126):**
@@ -3379,6 +3399,8 @@ archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name
 <a id="method-capi_20b479f72a9b9e72"></a>
 ## `mz_zip_writer_end`
 
+Обратите внимание, что для того, чтобы архив был действительным, он *должен* быть финализирован перед завершением (эта function не сделает это за вас).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3390,8 +3412,6 @@ archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_end ( mz_zip_archive * pZip )
 ```
-
-Обратите внимание, что для того, чтобы архив был действительным, он *должен* быть финализирован перед завершением (эта function не сделает это за вас).
 
 **Нативный результат:** `mz_bool`.
 
@@ -3411,6 +3431,8 @@ archive\miniz\mz_zip_writer_end(input_pZip)
 <a id="method-capi_70e24b1555acbb44"></a>
 ## `mz_zip_writer_finalize_archive`
 
+Архив должен быть финализирован вручную путем вызова этой function, чтобы он был действительным.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3422,8 +3444,6 @@ archive\miniz\mz_zip_writer_end(input_pZip)
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_finalize_archive ( mz_zip_archive * pZip )
 ```
-
-Архив должен быть финализирован вручную путем вызова этой function, чтобы он был действительным.
 
 **Нативный результат:** `mz_bool`.
 
@@ -3443,6 +3463,8 @@ archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
 <a id="method-capi_9aa063607a9573ca"></a>
 ## `mz_zip_writer_finalize_heap_archive`
 
+Блок heap будет выделен с использованием callback alloc/realloc mz_zip_archive.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3456,8 +3478,6 @@ archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_finalize_heap_archive ( mz_zip_archive * pZip , void * * ppBuf , size_t * pSize )
 ```
-
-Блок heap будет выделен с использованием callback alloc/realloc mz_zip_archive.
 
 **Нативный результат:** `mz_bool`.
 
@@ -3477,6 +3497,8 @@ archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_p
 <a id="method-capi_5d3c30f1d34ec896"></a>
 ## `mz_zip_writer_init`
 
+Вывод является потоковым, т. е. file_ofs в mz_file_write_func всегда увеличивается только на n.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3489,8 +3511,6 @@ archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_p
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init ( mz_zip_archive * pZip , mz_uint64 existing_size )
 ```
-
-Вывод является потоковым, т. е. file_ofs в mz_file_write_func всегда увеличивается только на n.
 
 **Нативный результат:** `mz_bool`.
 
@@ -3607,6 +3627,8 @@ archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_t
 <a id="method-capi_d5809562365996a8"></a>
 ## `mz_zip_writer_init_from_reader`
 
+архив завершен, центральный каталог файла будет удален.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3619,8 +3641,6 @@ archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_t
 ```c
 MINIZ_EXPORT mz_bool mz_zip_writer_init_from_reader ( mz_zip_archive * pZip , const char * pFilename )
 ```
-
-архив завершен, центральный каталог файла будет удален.
 
 **Нативный результат:** `mz_bool`.
 
@@ -3769,6 +3789,8 @@ archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
 <a id="method-capi_0719b95f14a76238"></a>
 ## `mz_zip_zero_struct`
 
+Важно: это необходимо сделать перед передачей структуры в любую function mz_zip.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3778,8 +3800,6 @@ archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
 ```c
 MINIZ_EXPORT void mz_zip_zero_struct ( mz_zip_archive * pZip )
 ```
-
-Важно: это необходимо сделать перед передачей структуры в любую function mz_zip.
 
 **Нативный результат:** `void`.
 
@@ -3799,6 +3819,8 @@ archive\miniz\mz_zip_zero_struct(input_pZip)
 <a id="method-capi_0b5571d1266fa001"></a>
 ## `tdefl_compress`
 
+Сжимает блок данных, используя как можно большую часть указанного input buffer и записывая как можно больше сжатых данных в указанный output buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3815,8 +3837,6 @@ archive\miniz\mz_zip_zero_struct(input_pZip)
 ```c
 MINIZ_EXPORT tdefl_status tdefl_compress ( tdefl_compressor * d , const void * pIn_buf , size_t * pIn_buf_size , void * pOut_buf , size_t * pOut_buf_size , tdefl_flush flush )
 ```
-
-Сжимает блок данных, используя как можно большую часть указанного input buffer и записывая как можно больше сжатых данных в указанный output buffer.
 
 **Нативный результат:** `tdefl_status`.
 
@@ -3836,6 +3856,8 @@ archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut
 <a id="method-capi_d0fc3ca227724ffa"></a>
 ## `tdefl_compress_buffer`
 
+tdefl_compress_buffer() всегда использует весь input buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3850,8 +3872,6 @@ archive\miniz\tdefl_compress(input_d input_pIn_buf input_pIn_buf_size input_pOut
 ```c
 MINIZ_EXPORT tdefl_status tdefl_compress_buffer ( tdefl_compressor * d , const void * pIn_buf , size_t in_buf_size , tdefl_flush flush )
 ```
-
-tdefl_compress_buffer() всегда использует весь input buffer.
 
 **Нативный результат:** `tdefl_status`.
 
@@ -3871,6 +3891,8 @@ archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size inpu
 <a id="method-capi_62a1477e58e0e8d6"></a>
 ## `tdefl_compress_mem_to_heap`
 
+Вызывающий должен free() заблокировать возвращенный блок, когда он больше не нужен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3885,8 +3907,6 @@ archive\miniz\tdefl_compress_buffer(input_d input_pIn_buf input_in_buf_size inpu
 ```c
 MINIZ_EXPORT void * tdefl_compress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )
 ```
-
-Вызывающий должен free() заблокировать возвращенный блок, когда он больше не нужен.
 
 **Нативный результат:** `void *`.
 
@@ -3906,6 +3926,8 @@ archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_
 <a id="method-capi_ac070b74ea31a6c0"></a>
 ## `tdefl_compress_mem_to_mem`
 
+Возвращает 0 в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3921,8 +3943,6 @@ archive\miniz\tdefl_compress_mem_to_heap(input_pSrc_buf input_src_buf_len input_
 ```c
 MINIZ_EXPORT size_t tdefl_compress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )
 ```
-
-Возвращает 0 в случае ошибки.
 
 **Нативный результат:** `size_t`.
 
@@ -3942,6 +3962,8 @@ archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_p
 <a id="method-capi_f3be2dd189ecc18e"></a>
 ## `tdefl_compress_mem_to_output`
 
+tdefl_compress_mem_to_output() сжимает блок в output stream. Вышеупомянутые помощники используют эту function внутренне.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3957,8 +3979,6 @@ archive\miniz\tdefl_compress_mem_to_mem(input_pOut_buf input_out_buf_len input_p
 ```c
 MINIZ_EXPORT mz_bool tdefl_compress_mem_to_output ( const void * pBuf , size_t buf_len , tdefl_put_buf_func_ptr pPut_buf_func , void * pPut_buf_user , int flags )
 ```
-
-tdefl_compress_mem_to_output() сжимает блок в output stream. Вышеупомянутые помощники используют эту function внутренне.
 
 **Нативный результат:** `mz_bool`.
 
@@ -3978,6 +3998,8 @@ archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_b
 <a id="method-capi_3322e95e25579dd6"></a>
 ## `tdefl_compressor_alloc`
 
+размер structure и механизм распределения.
+
 ### Аргументы
 
 Без аргументов.
@@ -3987,8 +4009,6 @@ archive\miniz\tdefl_compress_mem_to_output(input_pBuf input_buf_len input_pPut_b
 ```c
 MINIZ_EXPORT tdefl_compressor * tdefl_compressor_alloc ( void )
 ```
-
-размер structure и механизм распределения.
 
 **Нативный результат:** `tdefl_compressor *`.
 
@@ -4036,6 +4056,8 @@ archive\miniz\tdefl_compressor_free(input_pComp)
 <a id="method-capi_fe101b284fd175d5"></a>
 ## `tdefl_create_comp_flags_from_zip_params`
 
+стратегия может быть либо MZ_DEFAULT_STRATEGY, MZ_FILTERED, MZ_HUFFMAN_ONLY, MZ_RLE, , либо MZ_FIXED.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4050,10 +4072,6 @@ archive\miniz\tdefl_compressor_free(input_pComp)
 MINIZ_EXPORT mz_uint tdefl_create_comp_flags_from_zip_params ( int level , int window_bits , int strategy )
 ```
 
-стратегия может быть либо MZ_DEFAULT_STRATEGY, MZ_FILTERED, MZ_HUFFMAN_ONLY, MZ_RLE, , либо MZ_FIXED.
-
-уровень на самом деле может варьироваться от [0,10] (10  — это максимальный уровень "hidden", где нам нужно немного больше сжатия, и это нормально, если пропускная способность для некоторых файлов резко упадет).
-
 **Нативный результат:** `mz_uint`.
 
 **Форма вызова [`tdefl_create_comp_flags_from_zip_params`](../archive.lm2#L8450):**
@@ -4061,6 +4079,13 @@ MINIZ_EXPORT mz_uint tdefl_create_comp_flags_from_zip_params ( int level , int w
 ```lm2
 archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+уровень на самом деле может варьироваться от [0,10] (10  — это максимальный уровень "hidden", где нам нужно немного больше сжатия, и это нормально, если пропускная способность для некоторых файлов резко упадет).
+
+</details>
 
 **Реализация C:** [miniz_tdef.c:1462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=ru#line-1462)
 
@@ -4214,6 +4239,8 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input
 <a id="method-capi_cb266e447308f882"></a>
 ## `tdefl_write_image_to_png_file_in_memory_ex`
 
+Вызывающий должен mz_free() вернуть блок heap (который обычно больше *pLen_out), когда он больше не нужен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4232,10 +4259,6 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input
 MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory_ex ( const void * pImage , int w , int h , int num_chans , size_t * pLen_out , mz_uint level , mz_bool flip )
 ```
 
-Вызывающий должен mz_free() вернуть блок heap (который обычно больше *pLen_out), когда он больше не нужен.
-
-Простая function записи PNG от Алекса Эванса, 2011. Выпущено в общественное достояние: https://gist.github.com/908299,. Дополнительный context: http://altdevblogaday.org/2011/04/06/a-smaller-jpg-encoder/.. На самом деле это модификация исходного кода Алекса, поэтому файлы PNG, сгенерированные этой function, проходят проверку pngcheck.
-
 **Нативный результат:** `void *`.
 
 **Форма вызова [`tdefl_write_image_to_png_file_in_memory_ex`](../archive.lm2#L8592):**
@@ -4243,6 +4266,13 @@ MINIZ_EXPORT void * tdefl_write_image_to_png_file_in_memory_ex ( const void * pI
 ```lm2
 archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Простая function записи PNG от Алекса Эванса, 2011. Выпущено в общественное достояние: https://gist.github.com/908299,. Дополнительный context: http://altdevblogaday.org/2011/04/06/a-smaller-jpg-encoder/.. На самом деле это модификация исходного кода Алекса, поэтому файлы PNG, сгенерированные этой function, проходят проверку pngcheck.
+
+</details>
 
 **Реализация C:** [miniz_tdef.c:1490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=ru#line-1490)
 
@@ -4253,6 +4283,8 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w in
 
 <a id="method-capi_226335b40e2a1184"></a>
 ## `tinfl_decompress`
+
+Это универсальный API, т. е. его можно использовать в качестве строительного блока для создания любого желаемого более высокого уровня декомпрессии API. В предельном случае его можно вызывать один раз для каждого ввода или вывода byte.
 
 ### Аргументы
 
@@ -4271,8 +4303,6 @@ archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w in
 ```c
 MINIZ_EXPORT tinfl_status tinfl_decompress ( tinfl_decompressor * r , const mz_uint8 * pIn_buf_next , size_t * pIn_buf_size , mz_uint8 * pOut_buf_start , mz_uint8 * pOut_buf_next , size_t * pOut_buf_size , const mz_uint32 decomp_flags )
 ```
-
-Это универсальный API, т. е. его можно использовать в качестве строительного блока для создания любого желаемого более высокого уровня декомпрессии API. В предельном случае его можно вызывать один раз для каждого ввода или вывода byte.
 
 **Нативный результат:** `tinfl_status`.
 
@@ -4326,6 +4356,8 @@ archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size 
 <a id="method-capi_09ce39c7fe43d743"></a>
 ## `tinfl_decompress_mem_to_heap`
 
+Вызывающий должен вызвать mz_free() для возвращенного блока, когда он больше не нужен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4341,10 +4373,6 @@ archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size 
 MINIZ_EXPORT void * tinfl_decompress_mem_to_heap ( const void * pSrc_buf , size_t src_buf_len , size_t * pOut_len , int flags )
 ```
 
-Вызывающий должен вызвать mz_free() для возвращенного блока, когда он больше не нужен.
-
-Вспомогательные function более высокого уровня.
-
 **Нативный результат:** `void *`.
 
 **Форма вызова [`tinfl_decompress_mem_to_heap`](../archive.lm2#L8658):**
@@ -4352,6 +4380,13 @@ MINIZ_EXPORT void * tinfl_decompress_mem_to_heap ( const void * pSrc_buf , size_
 ```lm2
 archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вспомогательные function более высокого уровня.
+
+</details>
 
 **Реализация C:** [miniz_tinfl.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-682)
 
@@ -4362,6 +4397,8 @@ archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len inpu
 
 <a id="method-capi_5dc36e2519671f9d"></a>
 ## `tinfl_decompress_mem_to_mem`
+
+Возвращает TINFL_DECOMPRESS_MEM_TO_MEM_FAILED в случае неудачи или количество byte, записанных в случае успеха.
 
 ### Аргументы
 
@@ -4378,8 +4415,6 @@ archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len inpu
 ```c
 MINIZ_EXPORT size_t tinfl_decompress_mem_to_mem ( void * pOut_buf , size_t out_buf_len , const void * pSrc_buf , size_t src_buf_len , int flags )
 ```
-
-Возвращает TINFL_DECOMPRESS_MEM_TO_MEM_FAILED в случае неудачи или количество byte, записанных в случае успеха.
 
 **Нативный результат:** `size_t`.
 
@@ -4399,6 +4434,8 @@ archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input
 <a id="method-capi_1e8a58f36d12c21b"></a>
 ## `tinfl_decompressor_alloc`
 
+размер structure и механизм распределения.
+
 ### Аргументы
 
 Без аргументов.
@@ -4408,8 +4445,6 @@ archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input
 ```c
 MINIZ_EXPORT tinfl_decompressor * tinfl_decompressor_alloc ( void )
 ```
-
-размер structure и механизм распределения.
 
 **Нативный результат:** `tinfl_decompressor *`.
 

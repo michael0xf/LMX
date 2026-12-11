@@ -35,6 +35,8 @@ ReadShortFile:
 <a id="method-capi_294fd1e9db8023cd"></a>
 ## `disk_initialize`
 
+Прототипы function управления дисками
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ ReadShortFile:
 ```c
 DSTATUS disk_initialize ( BYTE pdrv )
 ```
-
-Прототипы function управления дисками
 
 **Нативный результат:** `DSTATUS`.
 
@@ -175,6 +175,8 @@ DRESULT disk_write ( BYTE pdrv , const BYTE * buff , LBA_t sector , UINT count )
 <a id="method-capi_f577d9c0633b09c8"></a>
 ## `f_chdir`
 
+Изменить текущий каталог
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -186,8 +188,6 @@ DRESULT disk_write ( BYTE pdrv , const BYTE * buff , LBA_t sector , UINT count )
 ```c
 FRESULT f_chdir ( const TCHAR * path )
 ```
-
-Изменить текущий каталог
 
 **Нативный результат:** `FRESULT`.
 
@@ -207,6 +207,8 @@ fs\fatfs\f_chdir(input_path)
 <a id="method-capi_bd2f150a1217df5d"></a>
 ## `f_chdrive`
 
+Изменить текущий диск
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -218,8 +220,6 @@ fs\fatfs\f_chdir(input_path)
 ```c
 FRESULT f_chdrive ( const TCHAR * path )
 ```
-
-Изменить текущий диск
 
 **Нативный результат:** `FRESULT`.
 
@@ -239,6 +239,8 @@ fs\fatfs\f_chdrive(input_path)
 <a id="method-capi_cede3b1efc930057"></a>
 ## `f_chmod`
 
+Изменить атрибут файла/каталога
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -252,8 +254,6 @@ fs\fatfs\f_chdrive(input_path)
 ```c
 FRESULT f_chmod ( const TCHAR * path , BYTE attr , BYTE mask )
 ```
-
-Изменить атрибут файла/каталога
 
 **Нативный результат:** `FRESULT`.
 
@@ -273,6 +273,8 @@ fs\fatfs\f_chmod(input_path input_attr input_mask)
 <a id="method-capi_40d9de916f340e83"></a>
 ## `f_close`
 
+Закрыть открытый файловый object
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -284,8 +286,6 @@ fs\fatfs\f_chmod(input_path input_attr input_mask)
 ```c
 FRESULT f_close ( FIL * fp )
 ```
-
-Закрыть открытый файловый object
 
 **Нативный результат:** `FRESULT`.
 
@@ -320,6 +320,8 @@ ReadFClose:
 <a id="method-capi_1ba4f53c16859693"></a>
 ## `f_closedir`
 
+Закрыть открытый каталог
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -331,8 +333,6 @@ ReadFClose:
 ```c
 FRESULT f_closedir ( DIR * dp )
 ```
-
-Закрыть открытый каталог
 
 **Нативный результат:** `FRESULT`.
 
@@ -352,6 +352,8 @@ fs\fatfs\f_closedir(input_dp)
 <a id="method-capi_d54c3636327add94"></a>
 ## `f_expand`
 
+Выделить файлу непрерывный блок
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -365,8 +367,6 @@ fs\fatfs\f_closedir(input_dp)
 ```c
 FRESULT f_expand ( FIL * fp , FSIZE_t fsz , BYTE opt )
 ```
-
-Выделить файлу непрерывный блок
 
 **Нативный результат:** `FRESULT`.
 
@@ -386,6 +386,8 @@ fs\fatfs\f_expand(input_fp input_fsz input_opt)
 <a id="method-capi_ac57f737ccf36558"></a>
 ## `f_fdisk`
 
+Разделите физический диск на несколько разделов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -399,8 +401,6 @@ fs\fatfs\f_expand(input_fp input_fsz input_opt)
 ```c
 FRESULT f_fdisk ( BYTE pdrv , const LBA_t ptbl [ ] , void * work )
 ```
-
-Разделите физический диск на несколько разделов
 
 **Нативный результат:** `FRESULT`.
 
@@ -420,6 +420,8 @@ fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
 <a id="method-capi_8ec1ca3dd8b399b6"></a>
 ## `f_findfirst`
 
+Найти первый файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -434,8 +436,6 @@ fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
 ```c
 FRESULT f_findfirst ( DIR * dp , FILINFO * fno , const TCHAR * path , const TCHAR * pattern )
 ```
-
-Найти первый файл
 
 **Нативный результат:** `FRESULT`.
 
@@ -455,6 +455,8 @@ fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
 <a id="method-capi_b63876a51434d249"></a>
 ## `f_findnext`
 
+Найти следующий файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -467,8 +469,6 @@ fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
 ```c
 FRESULT f_findnext ( DIR * dp , FILINFO * fno )
 ```
-
-Найти следующий файл
 
 **Нативный результат:** `FRESULT`.
 
@@ -488,6 +488,8 @@ fs\fatfs\f_findnext(input_dp input_fno)
 <a id="method-capi_b164a46a855ab0ee"></a>
 ## `f_forward`
 
+Пересылать данные в stream
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -502,8 +504,6 @@ fs\fatfs\f_findnext(input_dp input_fno)
 ```c
 FRESULT f_forward ( FIL * fp , UINT ( * func ) ( const BYTE * , UINT ) , UINT btf , UINT * bf )
 ```
-
-Пересылать данные в stream
 
 **Нативный результат:** `FRESULT`.
 
@@ -523,6 +523,8 @@ fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
 <a id="method-capi_7191cb83e00d0cab"></a>
 ## `f_getcwd`
 
+Получить текущий каталог
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -535,8 +537,6 @@ fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
 ```c
 FRESULT f_getcwd ( TCHAR * buff , UINT len )
 ```
-
-Получить текущий каталог
 
 **Нативный результат:** `FRESULT`.
 
@@ -556,6 +556,8 @@ fs\fatfs\f_getcwd(input_buff input_len)
 <a id="method-capi_161f538904957afb"></a>
 ## `f_getfree`
 
+Получить количество свободных кластеров на диске
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -569,8 +571,6 @@ fs\fatfs\f_getcwd(input_buff input_len)
 ```c
 FRESULT f_getfree ( const TCHAR * path , DWORD * nclst , FATFS * * fatfs )
 ```
-
-Получить количество свободных кластеров на диске
 
 **Нативный результат:** `FRESULT`.
 
@@ -590,6 +590,8 @@ fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
 <a id="method-capi_eeab82ac7969cd42"></a>
 ## `f_getlabel`
 
+Получить метку тома
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -603,8 +605,6 @@ fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
 ```c
 FRESULT f_getlabel ( const TCHAR * path , TCHAR * label , DWORD * vsn )
 ```
-
-Получить метку тома
 
 **Нативный результат:** `FRESULT`.
 
@@ -624,6 +624,8 @@ fs\fatfs\f_getlabel(input_path input_label input_vsn)
 <a id="method-capi_0f9485a2f0b0de64"></a>
 ## `f_gets`
 
+Получить string из файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -637,8 +639,6 @@ fs\fatfs\f_getlabel(input_path input_label input_vsn)
 ```c
 TCHAR * f_gets ( TCHAR * buff , int len , FIL * fp )
 ```
-
-Получить string из файла
 
 **Нативный результат:** `TCHAR *`.
 
@@ -658,6 +658,8 @@ fs\fatfs\f_gets(input_buff input_len input_fp)
 <a id="method-capi_52fdb19ad85e85a2"></a>
 ## `f_lseek`
 
+Переместить pointer файла файлового object
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -670,8 +672,6 @@ fs\fatfs\f_gets(input_buff input_len input_fp)
 ```c
 FRESULT f_lseek ( FIL * fp , FSIZE_t ofs )
 ```
-
-Переместить pointer файла файлового object
 
 **Нативный результат:** `FRESULT`.
 
@@ -691,6 +691,8 @@ fs\fatfs\f_lseek(input_fp input_ofs)
 <a id="method-capi_749028598b9b9a9c"></a>
 ## `f_mkdir`
 
+Создать подкаталог
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -702,8 +704,6 @@ fs\fatfs\f_lseek(input_fp input_ofs)
 ```c
 FRESULT f_mkdir ( const TCHAR * path )
 ```
-
-Создать подкаталог
 
 **Нативный результат:** `FRESULT`.
 
@@ -723,6 +723,8 @@ fs\fatfs\f_mkdir(input_path)
 <a id="method-capi_3ba4962843481532"></a>
 ## `f_mkfs`
 
+Создайте том FAT.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -737,8 +739,6 @@ fs\fatfs\f_mkdir(input_path)
 ```c
 FRESULT f_mkfs ( const TCHAR * path , const MKFS_PARM * opt , void * work , UINT len )
 ```
-
-Создайте том FAT.
 
 **Нативный результат:** `FRESULT`.
 
@@ -758,6 +758,8 @@ fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
 <a id="method-capi_3d0c9226b48a115f"></a>
 ## `f_mount`
 
+Подключить/отключить логический диск
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -771,8 +773,6 @@ fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
 ```c
 FRESULT f_mount ( FATFS * fs , const TCHAR * path , BYTE opt )
 ```
-
-Подключить/отключить логический диск
 
 **Нативный результат:** `FRESULT`.
 
@@ -792,6 +792,8 @@ fs\fatfs\f_mount(input_fs input_path input_opt)
 <a id="method-capi_9e5d0e73fde725df"></a>
 ## `f_open`
 
+Открыть или создать файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -805,8 +807,6 @@ fs\fatfs\f_mount(input_fs input_path input_opt)
 ```c
 FRESULT f_open ( FIL * fp , const TCHAR * path , BYTE mode )
 ```
-
-Открыть или создать файл
 
 **Нативный результат:** `FRESULT`.
 
@@ -826,6 +826,8 @@ fs\fatfs\f_open(input_fp input_path input_mode)
 <a id="method-capi_8f202c6ecdab47c7"></a>
 ## `f_opendir`
 
+Открыть каталог
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -838,8 +840,6 @@ fs\fatfs\f_open(input_fp input_path input_mode)
 ```c
 FRESULT f_opendir ( DIR * dp , const TCHAR * path )
 ```
-
-Открыть каталог
 
 **Нативный результат:** `FRESULT`.
 
@@ -859,6 +859,8 @@ fs\fatfs\f_opendir(input_dp input_path)
 <a id="method-capi_2dd15c3e258451ba"></a>
 ## `f_printf`
 
+Поместите форматированную string в файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -875,8 +877,6 @@ fs\fatfs\f_opendir(input_dp input_path)
 int f_printf ( FIL * fp , const TCHAR * str , ... )
 ```
 
-Поместите форматированную string в файл
-
 **Нативный результат:** `int`.
 
 **Форма вызова `f_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -891,6 +891,8 @@ int f_printf ( FIL * fp , const TCHAR * str , ... )
 <a id="method-capi_0a164f301bf89b8c"></a>
 ## `f_putc`
 
+Поместить символ в файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -903,8 +905,6 @@ int f_printf ( FIL * fp , const TCHAR * str , ... )
 ```c
 int f_putc ( TCHAR c , FIL * fp )
 ```
-
-Поместить символ в файл
 
 **Нативный результат:** `int`.
 
@@ -924,6 +924,8 @@ fs\fatfs\f_putc(input_c input_fp)
 <a id="method-capi_d1566d0689001688"></a>
 ## `f_puts`
 
+Поместите string в файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -936,8 +938,6 @@ fs\fatfs\f_putc(input_c input_fp)
 ```c
 int f_puts ( const TCHAR * str , FIL * cp )
 ```
-
-Поместите string в файл
 
 **Нативный результат:** `int`.
 
@@ -957,6 +957,8 @@ fs\fatfs\f_puts(input_str input_cp)
 <a id="method-capi_59fbb6e1ff4223b9"></a>
 ## `f_read`
 
+Чтение данных из файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -971,8 +973,6 @@ fs\fatfs\f_puts(input_str input_cp)
 ```c
 FRESULT f_read ( FIL * fp , void * buff , UINT btr , UINT * br )
 ```
-
-Чтение данных из файла
 
 **Нативный результат:** `FRESULT`.
 
@@ -992,6 +992,8 @@ fs\fatfs\f_read(input_fp input_buff input_btr input_br)
 <a id="method-capi_4d5f0efef7654c48"></a>
 ## `f_readdir`
 
+Чтение элемента каталога
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1004,8 +1006,6 @@ fs\fatfs\f_read(input_fp input_buff input_btr input_br)
 ```c
 FRESULT f_readdir ( DIR * dp , FILINFO * fno )
 ```
-
-Чтение элемента каталога
 
 **Нативный результат:** `FRESULT`.
 
@@ -1025,6 +1025,8 @@ fs\fatfs\f_readdir(input_dp input_fno)
 <a id="method-capi_88250c5e2d917287"></a>
 ## `f_rename`
 
+Переименовать/переместить файл или каталог
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1037,8 +1039,6 @@ fs\fatfs\f_readdir(input_dp input_fno)
 ```c
 FRESULT f_rename ( const TCHAR * path_old , const TCHAR * path_new )
 ```
-
-Переименовать/переместить файл или каталог
 
 **Нативный результат:** `FRESULT`.
 
@@ -1058,6 +1058,8 @@ fs\fatfs\f_rename(input_path_old input_path_new)
 <a id="method-capi_162b2d1a5b8bec64"></a>
 ## `f_setcp`
 
+Установить текущую кодовую страницу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1069,8 +1071,6 @@ fs\fatfs\f_rename(input_path_old input_path_new)
 ```c
 FRESULT f_setcp ( WORD cp )
 ```
-
-Установить текущую кодовую страницу
 
 **Нативный результат:** `FRESULT`.
 
@@ -1090,6 +1090,8 @@ fs\fatfs\f_setcp(input_cp)
 <a id="method-capi_f44ffb14ab3399f1"></a>
 ## `f_setlabel`
 
+Установить метку тома
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1101,8 +1103,6 @@ fs\fatfs\f_setcp(input_cp)
 ```c
 FRESULT f_setlabel ( const TCHAR * label )
 ```
-
-Установить метку тома
 
 **Нативный результат:** `FRESULT`.
 
@@ -1122,6 +1122,8 @@ fs\fatfs\f_setlabel(input_label)
 <a id="method-capi_04909a77c6946780"></a>
 ## `f_stat`
 
+Получить статус файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1134,8 +1136,6 @@ fs\fatfs\f_setlabel(input_label)
 ```c
 FRESULT f_stat ( const TCHAR * path , FILINFO * fno )
 ```
-
-Получить статус файла
 
 **Нативный результат:** `FRESULT`.
 
@@ -1155,6 +1155,8 @@ fs\fatfs\f_stat(input_path input_fno)
 <a id="method-capi_70c715ab40f8b4d8"></a>
 ## `f_sync`
 
+Очистить кэшированные данные записывающего файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1166,8 +1168,6 @@ fs\fatfs\f_stat(input_path input_fno)
 ```c
 FRESULT f_sync ( FIL * fp )
 ```
-
-Очистить кэшированные данные записывающего файла
 
 **Нативный результат:** `FRESULT`.
 
@@ -1187,6 +1187,8 @@ fs\fatfs\f_sync(input_fp)
 <a id="method-capi_414c58f1bb7b512d"></a>
 ## `f_truncate`
 
+Обрезать файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1198,8 +1200,6 @@ fs\fatfs\f_sync(input_fp)
 ```c
 FRESULT f_truncate ( FIL * fp )
 ```
-
-Обрезать файл
 
 **Нативный результат:** `FRESULT`.
 
@@ -1219,6 +1219,8 @@ fs\fatfs\f_truncate(input_fp)
 <a id="method-capi_cb32b6184aa1540f"></a>
 ## `f_unlink`
 
+Удалить существующий файл или каталог
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1230,8 +1232,6 @@ fs\fatfs\f_truncate(input_fp)
 ```c
 FRESULT f_unlink ( const TCHAR * path )
 ```
-
-Удалить существующий файл или каталог
 
 **Нативный результат:** `FRESULT`.
 
@@ -1251,6 +1251,8 @@ fs\fatfs\f_unlink(input_path)
 <a id="method-capi_423a51211db1ed86"></a>
 ## `f_utime`
 
+Изменить timestamp файла/каталога
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1263,8 +1265,6 @@ fs\fatfs\f_unlink(input_path)
 ```c
 FRESULT f_utime ( const TCHAR * path , const FILINFO * fno )
 ```
-
-Изменить timestamp файла/каталога
 
 **Нативный результат:** `FRESULT`.
 
@@ -1284,6 +1284,8 @@ fs\fatfs\f_utime(input_path input_fno)
 <a id="method-capi_39ebf2fc77beda30"></a>
 ## `f_write`
 
+Записать данные в файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1298,8 +1300,6 @@ fs\fatfs\f_utime(input_path input_fno)
 ```c
 FRESULT f_write ( FIL * fp , const void * buff , UINT btw , UINT * bw )
 ```
-
-Записать данные в файл
 
 **Нативный результат:** `FRESULT`.
 
@@ -1319,6 +1319,8 @@ fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
 <a id="method-capi_16f5f86e9828ccbc"></a>
 ## `ff_memalloc`
 
+Выделить блок memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1330,8 +1332,6 @@ fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
 ```c
 void * ff_memalloc ( UINT msize )
 ```
-
-Выделить блок memory
 
 **Нативный результат:** `void *`.
 
@@ -1351,6 +1351,8 @@ fs\fatfs\ff_memalloc(input_msize)
 <a id="method-capi_db041e9eb754e70b"></a>
 ## `ff_memfree`
 
+Свободный блок memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1360,8 +1362,6 @@ fs\fatfs\ff_memalloc(input_msize)
 ```c
 void ff_memfree ( void * mblock )
 ```
-
-Свободный блок memory
 
 **Нативный результат:** `void`.
 
@@ -1381,6 +1381,8 @@ fs\fatfs\ff_memfree(input_mblock)
 <a id="method-capi_70763e2c8a569165"></a>
 ## `ff_mutex_create`
 
+Создать object синхронизации
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1392,8 +1394,6 @@ fs\fatfs\ff_memfree(input_mblock)
 ```c
 int ff_mutex_create ( int vol )
 ```
-
-Создать object синхронизации
 
 **Нативный результат:** `int`.
 
@@ -1413,6 +1413,8 @@ fs\fatfs\ff_mutex_create(input_vol)
 <a id="method-capi_20112cada1e07768"></a>
 ## `ff_mutex_delete`
 
+Удаление object синхронизации
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1422,8 +1424,6 @@ fs\fatfs\ff_mutex_create(input_vol)
 ```c
 void ff_mutex_delete ( int vol )
 ```
-
-Удаление object синхронизации
 
 **Нативный результат:** `void`.
 
@@ -1443,6 +1443,8 @@ fs\fatfs\ff_mutex_delete(input_vol)
 <a id="method-capi_c9bc79d5ae9498a9"></a>
 ## `ff_mutex_give`
 
+Разблокировать object синхронизации
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1452,8 +1454,6 @@ fs\fatfs\ff_mutex_delete(input_vol)
 ```c
 void ff_mutex_give ( int vol )
 ```
-
-Разблокировать object синхронизации
 
 **Нативный результат:** `void`.
 
@@ -1473,6 +1473,8 @@ fs\fatfs\ff_mutex_give(input_vol)
 <a id="method-capi_399423854342c596"></a>
 ## `ff_mutex_take`
 
+Заблокировать object синхронизации
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1484,8 +1486,6 @@ fs\fatfs\ff_mutex_give(input_vol)
 ```c
 int ff_mutex_take ( int vol )
 ```
-
-Заблокировать object синхронизации
 
 **Нативный результат:** `int`.
 
@@ -1505,6 +1505,8 @@ fs\fatfs\ff_mutex_take(input_vol)
 <a id="method-capi_a0eb8380a2094c06"></a>
 ## `ff_oem2uni`
 
+function поддержки LFN (определены в ffunicode.c)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1517,8 +1519,6 @@ fs\fatfs\ff_mutex_take(input_vol)
 ```c
 WCHAR ff_oem2uni ( WCHAR oem , WORD cp )
 ```
-
-function поддержки LFN (определены в ffunicode.c)
 
 **Нативный результат:** `WCHAR`.
 
@@ -1538,6 +1538,8 @@ fs\fatfs\ff_oem2uni(input_oem input_cp)
 <a id="method-capi_97db878b74e3c424"></a>
 ## `ff_uni2oem`
 
+Преобразование кода Unicode в OEM
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1550,8 +1552,6 @@ fs\fatfs\ff_oem2uni(input_oem input_cp)
 ```c
 WCHAR ff_uni2oem ( DWORD uni , WORD cp )
 ```
-
-Преобразование кода Unicode в OEM
 
 **Нативный результат:** `WCHAR`.
 
@@ -1571,6 +1571,8 @@ fs\fatfs\ff_uni2oem(input_uni input_cp)
 <a id="method-capi_234f37c346faef77"></a>
 ## `ff_wtoupper`
 
+Преобразование верхнего регистра Юникода
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1582,8 +1584,6 @@ fs\fatfs\ff_uni2oem(input_uni input_cp)
 ```c
 DWORD ff_wtoupper ( DWORD uni )
 ```
-
-Преобразование верхнего регистра Юникода
 
 **Нативный результат:** `DWORD`.
 
@@ -1603,6 +1603,8 @@ fs\fatfs\ff_wtoupper(input_uni)
 <a id="method-capi_6ece739b2b358b5c"></a>
 ## `get_fattime`
 
+function RTC (предоставляется пользователем)
+
 ### Аргументы
 
 Без аргументов.
@@ -1612,8 +1614,6 @@ fs\fatfs\ff_wtoupper(input_uni)
 ```c
 DWORD get_fattime ( void )
 ```
-
-function RTC (предоставляется пользователем)
 
 **Нативный результат:** `DWORD`.
 

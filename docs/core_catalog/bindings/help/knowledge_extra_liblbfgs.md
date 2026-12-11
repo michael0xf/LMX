@@ -38,6 +38,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_3269b6dba5e31cab"></a>
 ## `lbfgs`
 
+Start a L-BFGS optimization.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -55,8 +57,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evaluate_t proc_evaluate , lbfgs_progress_t proc_progress , void * instance , lbfgs_parameter_t * param )
 ```
-
-Start a L-BFGS optimization.
 
 **Result:** int         The status code. This function returns zero if the
 minimization process terminates without an error. A
@@ -78,6 +78,8 @@ Source: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 <a id="method-capi_1dc3cc24d811870c"></a>
 ## `lbfgs_free`
 
+Free an array of variables.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -87,8 +89,6 @@ Source: [lbfgs.h:440](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 ```c
 void lbfgs_free ( lbfgsfloatval_t * x )
 ```
-
-Free an array of variables.
 
 **Native result:** `void`.
 
@@ -108,6 +108,8 @@ Source: [lbfgs.h:510](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 <a id="method-capi_8e3faacc08ad183c"></a>
 ## `lbfgs_malloc`
 
+Allocate an array for variables.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -119,14 +121,6 @@ Source: [lbfgs.h:510](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 ```c
 lbfgsfloatval_t * lbfgs_malloc ( int n )
 ```
-
-Allocate an array for variables.
-
-This function allocates an array of variables for the convenience of
-::lbfgs function; the function has a requreiemt for a variable array
-when libLBFGS is built with SSE/SSE2 optimization routines. A user does
-not have to use this function for libLBFGS built without SSE/SSE2
-optimization.
 
 **Native result:** `lbfgsfloatval_t *`.
 
@@ -148,6 +142,17 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This function allocates an array of variables for the convenience of
+::lbfgs function; the function has a requreiemt for a variable array
+when libLBFGS is built with SSE/SSE2 optimization routines. A user does
+not have to use this function for libLBFGS built without SSE/SSE2
+optimization.
+
+</details>
+
 **C implementation:** [lbfgs.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-227)
 
 Source: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L497) · [lbfgs.h:508](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
@@ -157,6 +162,8 @@ Source: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 
 <a id="method-capi_e3835af35a545eca"></a>
 ## `lbfgs_parameter_init`
+
+Initialize L-BFGS parameters to the default values.
 
 ### Arguments
 
@@ -168,11 +175,6 @@ Source: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 void lbfgs_parameter_init ( lbfgs_parameter_t * param )
 ```
 
-Initialize L-BFGS parameters to the default values.
-
-Call this function to fill a parameter structure with the default values
-and overwrite parameter values if necessary.
-
 **Native result:** `void`.
 
 **Call shape [`lbfgs_parameter_init`](../math.lm2#L37765):**
@@ -180,6 +182,14 @@ and overwrite parameter values if necessary.
 ```lm2
 math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Call this function to fill a parameter structure with the default values
+and overwrite parameter values if necessary.
+
+</details>
 
 **C implementation:** [lbfgs.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=en#line-244)
 
@@ -190,6 +200,8 @@ Source: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 
 <a id="method-capi_e8f10d24b8998dfb"></a>
 ## `lbfgs_strerror`
+
+Get string description of an lbfgs() return code.
 
 ### Arguments
 
@@ -202,8 +214,6 @@ Source: [lbfgs.h:487](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff33
 ```c
 const char * lbfgs_strerror ( int err )
 ```
-
-Get string description of an lbfgs() return code.
 
 **Native result:** `const char *`.
 

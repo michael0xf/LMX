@@ -523,6 +523,13 @@
   crypto\mbedtls\mbedtls_pk_can_do(input_ctx input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скажите, может ли PK выполнять операции данного type.
+
+  </details>
+
   **Реализация C:** [pk.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-252)
 
   Источник: [pk.c:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L249) · [pk.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L447)
@@ -543,6 +550,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_can_do_ext(input_ctx input_alg input_usage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скажите, может ли PK выполнять операции данного алгоритма PSA.
+
+  предупреждение: поскольку набор разрешенных алгоритмов и flag использования может быть расширен в будущем, return value `0` не должно учитываться для неразрешенных алгоритмов и flag использования.
+
+  </details>
 
   **Реализация C:** [pk.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-268)
 
@@ -588,6 +604,23 @@
   crypto\mbedtls\mbedtls_pk_copy_from_psa(input_key_id input_pk)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Результирующий object PK будет прозрачного type:
+  - #MBEDTLS_PK_RSA для ключей RSA или
+  - #MBEDTLS_PK_ECKEY для ключей EC.
+
+  Как только эта function вернет результат, object PK будет полностью независим от исходного ключа PSA, из которого он был сгенерирован.
+  Вызов mbedtls_pk_sign(), mbedtls_pk_verify(),
+  mbedtls_pk_encrypt(), mbedtls_pk_decrypt()  в результирующем context PK выполнит соответствующий алгоритм для этого type context PK.
+  * Для ECDSA выбор детерминированного или рандомизированного варианта будет основан на настройке времени компиляции #MBEDTLS_ECDSA_DETERMINISTIC.
+  * Для ключа RSA выходной context PK позволит как шифровать/дешифровать, так и подписывать/проверять независимо от политики исходного ключа.
+  Политика исходного ключа определяет заполнение выходного ключа.
+  режим: PCKS1 v2.1 устанавливается, если политика ключей PSA равна OAEP или PSS, в противном случае устанавливается PKCS1 v1.5.
+
+  </details>
+
   **Реализация C:** [pk.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1076)
 
   Источник: [pk.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L654) · [pk.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L688)
@@ -608,6 +641,23 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_copy_public_from_psa(input_key_id input_pk)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен быть ключом RSA или ECC. Это может быть либо public key, либо key pair, при этом копируется только public key.
+  Результирующий object PK будет прозрачного type:
+  - #MBEDTLS_PK_RSA для ключей RSA или
+  - #MBEDTLS_PK_ECKEY для ключей EC.
+
+  Как только эта function вернет результат, object PK будет полностью независим от исходного ключа PSA, из которого он был сгенерирован.
+  Вызов mbedtls_pk_verify() или mbedtls_pk_encrypt() в результирующем context PK выполнит соответствующий алгоритм для этого type context PK.
+
+  Для ключа RSA выходной context PK позволит как шифровать, так и проверять независимо от политики исходного ключа.
+  Политика исходного ключа определяет заполнение выходного ключа.
+  режим: PCKS1 v2.1 устанавливается, если политика ключей PSA равна OAEP или PSS, в противном случае устанавливается PKCS1 v1.5.
+
+  </details>
 
   **Реализация C:** [pk.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1082)
 
@@ -649,6 +699,15 @@
   crypto\mbedtls\mbedtls_pk_decrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: при использовании PKCS#1 v1.5 (см. примечание ниже) это опасная по своей сути function (CWE-242) , return value чувствительно, см. mbedtls_rsa_rsaes_pkcs1_v15_decrypt().
+
+  Примечание. Для ключей type #MBEDTLS_PK_RSA используется алгоритм шифрования PKCS#1 v1.5 или OAEP, в зависимости от режима заполнения в базовом context RSA. Для object pk, созданного путем анализа, по умолчанию это PKCS#1 v1.5.
+
+  </details>
+
   **Реализация C:** [pk.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1473)
 
   Источник: [pk.h:930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L930) · [pk.h:954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L954)
@@ -668,6 +727,16 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_ec(input_pk)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: Эту function можно использовать только в том случае, если type context, возвращаемого mbedtls_pk_get_type(), равен #MBEDTLS_PK_ECKEY,
+  #MBEDTLS_PK_ECKEY_DH или #MBEDTLS_PK_ECDSA.
+  Обеспечение этого является обязанностью вызывающего абонента.
+  Альтернативно вы можете проверить, возвращает ли эта function NULL.
+
+  </details>
 
   **Реализация в заголовке:** [pk.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1067)
 
@@ -689,6 +758,15 @@
   crypto\mbedtls\mbedtls_pk_encrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Для ключей type #MBEDTLS_PK_RSA алгоритм подписи — PKCS#1 v1.5 или OAEP, в зависимости от режима заполнения в базовом context RSA. Для object pk, созданного путем анализа, по умолчанию это PKCS#1 v1.5.
+
+  примечание: `f_rng` используется для генерации заполнения.
+
+  </details>
+
   **Реализация C:** [pk.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1493)
 
   Источник: [pk.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L959) · [pk.h:980](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L980)
@@ -706,6 +784,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_free(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Бесплатные (компоненты) mbedtls_pk_context
+
+  Примечание. Для context, настроенных с помощью mbedtls_pk_setup_opaque(), это не освобождает базовый ключ PSA, и вам все равно придется вызывать psa_destroy_key() независимо, если вы хотите уничтожить этот ключ.
+
+  </details>
 
   **Реализация C:** [pk.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-84)
 
@@ -726,6 +813,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_get_bitlen(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить размер ключа в bit
+
+  </details>
 
   **Реализация C:** [pk.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1550)
 
@@ -779,6 +873,13 @@
   crypto\mbedtls\mbedtls_pk_get_name(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Доступ к имени type PK.
+
+  </details>
+
   **Реализация C:** [pk.c:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1581)
 
   Источник: [pk.c:1578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1578) · [pk.h:1014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1014)
@@ -799,6 +900,58 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_get_psa_attributes(input_pk input_usage input_attributes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Атрибуты, определенные этой function, подходят для вызова mbedtls_pk_import_into_psa() для создания ключа PSA с тем же материалом ключа.
+
+  Типичный поток операций с использованием этой function:
+
+  ```
+  psa_key_attributes_t attributes = PSA_KEY_ATTRIBUTES_INIT;
+  int ret = mbedtls_pk_get_psa_attributes(pk, &attributes);
+  if (ret != 0) ...; // error handling omitted
+  // Tweak attributes if desired
+  psa_key_id_t key_id = 0;
+  ret = mbedtls_pk_import_into_psa(pk, &attributes, &key_id);
+  if (ret != 0) ...; // error handling omitted
+  ```
+
+  атрибуты будут содержать type public key.
+  - #PSA_KEY_USAGE_SIGN_HASH: `pk`  должен содержать key pair. Выходные данные `attributes` будут содержать type key pair, и политика использования позволит
+  #PSA_KEY_USAGE_VERIFY_HASH, а также
+  #PSA_KEY_USAGE_SIGN_HASH.
+  - #PSA_KEY_USAGE_SIGN_MESSAGE: `pk`  должен содержать key pair. Выходные данные `attributes` будут содержать type key pair, а политика использования позволит
+  #PSA_KEY_USAGE_VERIFY_MESSAGE а также
+  #PSA_KEY_USAGE_SIGN_MESSAGE.
+  - #PSA_KEY_USAGE_VERIFY_HASH: выходные атрибуты будут содержать type public key.
+  - #PSA_KEY_USAGE_VERIFY_MESSAGE: выходные атрибуты будут содержать type public key.
+  использование. Если context PK содержит public key, type ключа является type public key.
+  - Политика ключа определяется type ключа и parameter `usage`. Использование всегда разрешает использование, экспорт и копирование ключа и, возможно, другие разрешения, как описано для parameter использования.
+  Разрешенная политика алгоритма определяется следующим образом на основе type #mbedtls_pk_type_t `pk`, выбранного `usage` и других факторов:
+  - #MBEDTLS_PK_RSA, чьи базовые
+  #mbedtls_rsa_context имеет режим заполнения.
+  #MBEDTLS_RSA_PKCS_V15:
+  #PSA_ALG_RSA_PKCS1V15_SIGN(#PSA_ALG_ANY_HASH), если `usage` равен SIGN/VERIFY, and
+  #PSA_ALG_RSA_PKCS1V15_CRYPT, если `usage` — это ENCRYPT/DECRYPT.
+  - #MBEDTLS_PK_RSA, базовый актив которого
+  #mbedtls_rsa_context имеет режим заполнения.
+  #MBEDTLS_RSA_PKCS_V21 и type дайджеста, соответствующий алгоритму PSA `hash`:
+  #PSA_ALG_RSA_PSS_ANY_SALT(#PSA_ALG_ANY_HASH), если `usage` равен SIGN/VERIFY, and
+  #PSA_ALG_RSA_OAEP(`hash`)
+  если `usage` — ENCRYPT/DECRYPT.
+  - #MBEDTLS_PK_RSA_ALT: не поддерживается.
+  - #MBEDTLS_PK_ECDSA или #MBEDTLS_PK_ECKEY, если `usage` равен SIGN/VERIFY:
+  #PSA_ALG_DETERMINISTIC_ECDSA(#PSA_ALG_ANY_HASH), если #MBEDTLS_ECDSA_DETERMINISTIC включен, в противном случае #PSA_ALG_ECDSA(#PSA_ALG_ANY_HASH).
+  - #MBEDTLS_PK_ECKEY_DH или #MBEDTLS_PK_ECKEY, если `usage` равен DERIVE:
+  #PSA_ALG_ECDH.
+  - #MBEDTLS_PK_OPAQUE: тот же, что и основной алгоритм, установленный для базового ключа PSA, за исключением того, что flag подписи/расшифровки удаляются, если для type установлен type public key.
+  Базовый ключ должен разрешать `usage.`. Обратите внимание, что алгоритм регистрации, установленный с помощью psa_set_key_enrollment_algorithm(), не копируется.
+
+  Примечание. Эта function не поддерживает context RSA-alt (настраивается с помощью mbedtls_pk_setup_rsa_alt()).
+
+  </details>
 
   **Реализация C:** [pk.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-425)
 
@@ -821,6 +974,13 @@
   crypto\mbedtls\mbedtls_pk_get_type(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Доступ к type PK
+
+  </details>
+
   **Реализация C:** [pk.c:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1593)
 
   Источник: [pk.c:1590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1590) · [pk.h:1023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1023)
@@ -842,6 +1002,26 @@
   crypto\mbedtls\mbedtls_pk_import_into_psa(input_pk input_attributes input_key_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function эквивалентна вызову psa_import_key() с использованием ключа из `pk.`.
+
+  Типичный способ использования этой function:
+  -# Вызовите mbedtls_pk_get_psa_attributes(), чтобы получить атрибуты для данного ключа.
+  -# При желании измените атрибуты, например:
+  - Чтобы создать постоянный ключ, вызовите psa_set_key_identifier() и, при необходимости, psa_set_key_lifetime().
+  - Чтобы импортировать только открытую часть key pair:
+
+  psa_set_key_type(&атрибуты, PSA_KEY_TYPE_PUBLIC_KEY_OF_KEY_PAIR(
+  psa_get_key_type(&атрибуты)));
+  - При желании ограничьте использование ключа.
+  -# Вызов mbedtls_pk_import_into_psa().
+
+  Примечание. Эта function не поддерживает context RSA-alt (настраивается с помощью mbedtls_pk_setup_rsa_alt()).
+
+  </details>
+
   **Реализация C:** [pk.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-895)
 
   Источник: [pk.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L607) · [pk.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L650)
@@ -862,6 +1042,13 @@
   crypto\mbedtls\mbedtls_pk_info_from_type(input_pk_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить structure pk_info из type
+
+  </details>
+
   **Реализация C:** [pk.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-135)
 
   Источник: [pk.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L132) · [pk.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L298)
@@ -879,6 +1066,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализируйте mbedtls_pk_context
+
+  </details>
 
   **Реализация C:** [pk.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-66)
 
@@ -900,6 +1094,17 @@
   crypto\mbedtls\mbedtls_pk_parse_key(input_ctx input_key input_keylen input_pwd input_pwdlen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  Примечание. При вводе ctx должен быть пустым, либо заново инициализированным с помощью mbedtls_pk_init(), либо сброшенным с помощью mbedtls_pk_free(). Если вам нужен определенный type ключа, проверьте результат с помощью mbedtls_pk_can_do().
+
+  Примечание. Ключ также проверяется на правильность.
+
+  </details>
+
   **Реализация C:** [pkparse.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-973)
 
   Источник: [pk.h:1082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1082) · [pk.h:1116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1116)
@@ -919,6 +1124,17 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_parse_keyfile(input_ctx input_path input_password input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  Примечание. При вводе ctx должен быть пустым, либо заново инициализированным с помощью mbedtls_pk_init(), либо сброшенным с помощью mbedtls_pk_free(). Если вам нужен определенный type ключа, проверьте результат с помощью mbedtls_pk_can_do().
+
+  Примечание. Ключ также проверяется на правильность.
+
+  </details>
 
   **Реализация C:** [pkparse.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1347)
 
@@ -940,6 +1156,21 @@
   crypto\mbedtls\mbedtls_pk_parse_public_key(input_ctx input_key input_keylen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разобрать public key
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  Примечание. При вводе ctx должен быть пустым, либо заново инициализированным с помощью mbedtls_pk_init(), либо сброшенным с помощью mbedtls_pk_free(). Если вам нужен определенный type ключа, проверьте результат с помощью mbedtls_pk_can_do().
+
+  примечание: ограничения по сжатым точкам см. в #MBEDTLS_ECP_PF_COMPRESSED.
+
+  Примечание. Ключ также проверяется на правильность.
+
+  </details>
+
   **Реализация C:** [pkparse.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1180)
 
   Источник: [pkparse.c:1177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkparse.c#L1177) · [pk.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1122)
@@ -960,6 +1191,15 @@
   crypto\mbedtls\mbedtls_pk_parse_public_keyfile(input_ctx input_path)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. При вводе ctx должен быть пустым, либо заново инициализированным с помощью mbedtls_pk_init(), либо сброшенным с помощью mbedtls_pk_free(). Если вам нужен определенный type ключа, проверьте результат с помощью mbedtls_pk_can_do().
+
+  Примечание. Ключ также проверяется на правильность.
+
+  </details>
+
   **Реализация C:** [pkparse.c:1374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-1374)
 
   Источник: [pk.h:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1186) · [pk.h:1202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1202)
@@ -979,6 +1219,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_parse_subpubkey(input_p input_end input_pk)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SubjectPublicKeyInfo  ::=  SEQUENCE  {
+  algorithm            AlgorithmIdentifier,
+  subjectPublicKey     BIT STRING }
+
+  </details>
 
   **Реализация C:** [pkparse.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkparse.c&lang=ru#line-517)
 
@@ -1036,6 +1285,17 @@
   crypto\mbedtls\mbedtls_pk_setup(input_ctx input_info)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вместо этого mbedtls_pk_setup_rsa_alt().
+
+  Инициализировать context
+
+  Примечание. Для context, содержащих клавишу RSA-alt, используйте
+
+  </details>
+
   **Реализация C:** [pk.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-161)
 
   Источник: [pk.c:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L158) · [pk.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L346)
@@ -1059,6 +1319,29 @@
   crypto\mbedtls\mbedtls_pk_setup_opaque(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function создает context PK, который оборачивает ключ PSA. Завернутый ключ PSA должен представлять собой key pair EC или RSA (DH не поддерживается в модуле PK).
+
+  Под капотом function PSA будут использоваться для выполнения необходимых операций, и в зависимости от type ключа используемые алгоритмы будут следующими:
+  * EC:
+  * проверить, verify_ext, подписать, sign_ext: ECDSA.
+  * RSA:
+  * sign, расшифровать: использовать основной алгоритм в завернутом ключе PSA;
+  * sign_ext: RSA PSS , если pk_type — #MBEDTLS_PK_RSASSA_PSS, в противном случае он возвращается к случаю Sign();
+  * проверка, verify_ext, шифрование: не поддерживается.
+
+  Чтобы вышеуказанные операции завершились успешно, политика упакованного ключа PSA должна разрешать указанный алгоритм.
+
+  Непрозрачные context PK, обертывающие ключи EC, также поддерживают `mbedtls_pk_check_pair`(), а context RSA — нет.
+
+  Инициализируйте context упаковки PSA.
+
+  предупреждение: Обернутый ключ PSA должен оставаться действительным до тех пор, пока используется context обертки PK, то есть, по крайней мере, между точкой вызова этой function и точкой mbedtls_pk_free(), вызываемой в этом context.
+
+  </details>
+
   **Реализация C:** [pk.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-181)
 
   Источник: [pk.c:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L178) · [pk.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L364)
@@ -1079,6 +1362,19 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_verify(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  хэш — это structure DigestInfo, используемая шагами RFC 8017
+  §9.2 3–6. Если `md_alg` — допустимый алгоритм хеширования, то `hash` — это сам дайджест, и эта function вычисляет кодировку DigestInfo внутри себя.
+
+  Проверка подписи
+
+  Примечание. Для ключей type #MBEDTLS_PK_RSA алгоритмом подписи является либо PKCS#1 v1.5, либо PSS (принимается любая длина соли), в зависимости от режима заполнения в базовом context RSA.
+  Для object pk, созданного путем анализа, по умолчанию это PKCS#1 v1.5. Используйте mbedtls_pk_verify_ext(), чтобы явно выбрать другой алгоритм.
+
+  </details>
 
   **Реализация C:** [pk.c:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1187)
 
@@ -1102,6 +1398,20 @@
   crypto\mbedtls\mbedtls_pk_verify_ext(input_type input_options input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверка подписи с опциями
+
+  Примечание. Если hash_len равен 0, то вместо этого используется длина, связанная с md_alg, или возвращается ошибка, если она недействительна.
+
+  примечание: md_alg может быть MBEDTLS_MD_NONE, только если hash_len != 0
+
+  Примечание. Если type MBEDTLS_PK_RSASSA_PSS, параметры должны указывать на structure mbedtls_pk_rsassa_pss_options, в противном случае это должна быть NULL. Обратите внимание, что если
+  #MBEDTLS_USE_PSA_CRYPTO определен, длина соли не проверяется, поскольку используется PSA_ALG_RSA_PSS_ANY_SALT.
+
+  </details>
+
   **Реализация C:** [pk.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1198)
 
   Источник: [pk.c:1195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1195) · [pk.h:784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L784)
@@ -1123,6 +1433,17 @@
   crypto\mbedtls\mbedtls_pk_verify_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len input_rs_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ecp_set_max_ops() для уменьшения блокировки операций ECC. Для RSA то же, что и `mbedtls_pk_verify`().
+
+  Проверка подписи (перезапускаемый)
+
+  примечание: выполняет ту же работу, что и `mbedtls_pk_verify`(), но может вернуться раньше и перезапуститься в соответствии с ограничением, установленным с помощью
+
+  </details>
+
   **Реализация C:** [pk.c:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-1137)
 
   Источник: [pk.c:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pk.c#L1134) · [pk.h:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L758)
@@ -1133,7 +1454,7 @@
 
 - [`crypto\mbedtls_pk_write_key_der`](../../docs/core_catalog/bindings/crypto.lm2#L15360)
 
-  Запишите private key в structure PKCS#1 или SEC1 DER . Примечание: данные записываются в конец buffer! Используйте return value, чтобы определить, где вам следует начать использовать buffer.
+  Запишите private key в structure PKCS#1 или SEC1 DER .
 
   **Результат:** длина записываемых данных в случае успеха или конкретный error code
 
@@ -1142,6 +1463,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_key_der(input_ctx input_buf input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запишите private key в structure PKCS#1 или SEC1 DER .
+
+  Примечание: данные записываются в конец buffer! Используйте return value, чтобы определить, где вам следует начать использовать buffer.
+
+  </details>
 
   **Реализация C:** [pkwrite.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-514)
 
@@ -1173,7 +1503,7 @@
 
 - [`crypto\mbedtls_pk_write_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L22955)
 
-  Запишите данные subjectPublicKey в ASN.1 . Примечание: function работает в buffer данных в обратном направлении.
+  Запишите данные subjectPublicKey в ASN.1 .
 
   **Результат:** написанная длина или отрицательный error code
 
@@ -1182,6 +1512,18 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_pubkey(input_p input_start input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запишите данные subjectPublicKey в ASN.1 .
+
+  Примечание: function работает в buffer данных в обратном направлении.
+
+  **************************************************************************** Публичные function для записи частных/публичных ключей DER.
+  *************************************************************************
+
+  </details>
 
   **Реализация C:** [pkwrite.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-421)
 
@@ -1193,7 +1535,7 @@
 
 - [`crypto\mbedtls_pk_write_pubkey_der`](../../docs/core_catalog/bindings/crypto.lm2#L15379)
 
-  Запишите public key в structure SubjectPublicKeyInfo DER. Примечание: данные записываются в конец buffer! Используйте return value, чтобы определить, где вам следует начать использовать buffer.
+  Запишите public key в structure SubjectPublicKeyInfo DER.
 
   **Результат:** длина записываемых данных в случае успеха или конкретный error code
 
@@ -1202,6 +1544,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_write_pubkey_der(input_ctx input_buf input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запишите public key в structure SubjectPublicKeyInfo DER.
+
+  Примечание: данные записываются в конец buffer! Используйте return value, чтобы определить, где вам следует начать использовать buffer.
+
+  </details>
 
   **Реализация C:** [pkwrite.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=ru#line-447)
 
@@ -1241,6 +1592,13 @@
   crypto\mbedtls\mbedtls_pkcs7_free(input_pkcs7)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободить все данные pkcs7
+
+  </details>
+
   **Реализация C:** [pkcs7.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-761)
 
   Источник: [pkcs7.c:758](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/pkcs7.c#L758) · [pkcs7.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs7.h#L240)
@@ -1258,6 +1616,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_init(input_pkcs7)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализирует structure mbedtls_pkcs7.
+
+  </details>
 
   **Реализация C:** [pkcs7.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-35)
 
@@ -1279,6 +1644,16 @@
   ```lm2
   crypto\mbedtls\mbedtls_pkcs7_parse_der(input_pkcs7 input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  буф. В частности, `buf` может быть уничтожен или повторно использован после возврата этого вызова.
+
+  Примечание. Эта function создает внутреннюю копию buffer PKCS #7.
+  Примечание. Подписи с внутренними данными не поддерживаются.
+
+  </details>
 
   **Реализация C:** [pkcs7.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs7.c&lang=ru#line-553)
 
@@ -1315,6 +1690,15 @@
   ```lm2
   crypto\mbedtls\psa_asymmetric_decrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: если `alg` имеет значение #PSA_ALG_RSA_PKCS1V15_CRYPT, это опасная по своей сути function (CWE-242): , если только она не используется в свободном и безопасном побочном канале, вызывающий код уязвим.
+  В частности, вызывающие программы должны гарантировать, что злоумышленник не сможет различить успех, #PSA_ERROR_INVALID_PADDING и
+  #PSA_ERROR_BUFFER_TOO_SMALL. Кроме того, в последних двух случаях значения выходных byte должны игнорироваться, опять же без указания того, так ли это.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:3515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-3515)
 
@@ -1386,6 +1770,15 @@
   crypto\mbedtls\mbedtls_pk_rsa(input_pk)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: Эту function можно использовать только в том случае, если type context, возвращаемый function mbedtls_pk_get_type(), равен #MBEDTLS_PK_RSA.
+  Обеспечение этого является обязанностью вызывающего абонента.
+  Альтернативно вы можете проверить, возвращает ли эта function NULL.
+
+  </details>
+
   **Реализация в заголовке:** [pk.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpk.h&lang=ru#line-1044)
 
   Источник: [pk.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1034) · [pk.h:1044](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pk.h#L1044)
@@ -1405,6 +1798,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_pk_setup_rsa_alt(input_ctx input_key input_decrypt_func input_sign_func input_key_len_func)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: эта function заменяет `mbedtls_pk_setup`() на RSA-alt.
+
+  </details>
 
   **Реализация C:** [pk.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=ru#line-220)
 
@@ -1427,6 +1827,21 @@
   crypto\mbedtls\mbedtls_rsa_check_privkey(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте согласованность всех field в context private key RSA.
+
+  Примечание. Проверки согласованности, выполняемые этой function, не только гарантируют, что mbedtls_rsa_private() может быть успешно вызван в данном context, но и что различные parameter взаимно согласованы с высокой вероятностью, в том смысле, что mbedtls_rsa_public() и mbedtls_rsa_private() являются обратными.
+
+  предупреждение: эта function должна обнаруживать случайные неправильные настройки, такие как замена parameter, но она не может установить полную уверенность ни в качестве, ни в согласованности ключевого материала, который использовался для настройки данного context RSA:
+  <ul><li>Consistency: импортированные parameter, не имеющие отношения к реализации, могут быть автоматически удалены. В случае удаления текущая function не имеет к ним доступа и, следовательно, не может их проверить. См. mbedtls_rsa_complete().
+  Например, если вы хотите проверить согласованность всего содержимого private key PKCS1, закодированного в RSA, вам следует использовать mbedtls_rsa_validate_params() перед настройкой context RSA.
+  Кроме того, если реализация выполняет эмпирические проверки, эти проверки подтверждают, но не гарантируют согласованность. </li>
+  <li>Quality: эта function не предназначена для выполнения расширенных оценок качества, таких как проверка безопасности простых факторов. Кроме того, пользователь несет ответственность за обеспечение достоверности источника его parameter RSA, что выходит за рамки того, что может быть эффективно проверено библиотекой. </li></ul>
+
+  </details>
+
   **Реализация C:** [rsa.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1180)
 
   Источник: [rsa.c:1177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1177) · [rsa.h:488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L488)
@@ -1447,6 +1862,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_check_pub_priv(input_pub input_prv)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он проверяет каждый context и убеждается, что они совпадают.
+
+  Проверьте, совпадают ли context, содержащие открытый и private key.
+
+  </details>
 
   **Реализация C:** [rsa.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1205)
 
@@ -1469,6 +1893,15 @@
   crypto\mbedtls\mbedtls_rsa_check_pubkey(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если function выполняется успешно, гарантируется наличие достаточного количества информации для выполнения операции с public key RSA с использованием mbedtls_rsa_public().
+
+  Проверьте public key RSA
+
+  </details>
+
   **Реализация C:** [rsa.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1158)
 
   Источник: [rsa.c:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1155) · [rsa.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L472)
@@ -1490,6 +1923,24 @@
   crypto\mbedtls\mbedtls_rsa_complete(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтобы настроить public key RSA, должны быть импортированы именно `N` и `E`.
+
+  Чтобы настроить private key RSA, необходимо наличие достаточной информации для получения других parameter.
+
+  Реализация по умолчанию поддерживает следующее:
+  <ul><li>Произведите `P`, `Q`  из `N`, `D`, `E.`</li>
+  <li>Произведите `N`, `D`  из `P`, `Q`, `E.`</li></ul>
+  Альтернативные реализации не обязательно поддерживают их.
+
+  Если эта function выполняется успешно, она гарантирует, что context RSA можно использовать для операций RSA без риска сбоя или сбоя.
+
+  предупреждение: этой function не требуется выполнять проверку согласованности импортированных parameter. В частности, parameter, которые не нужны реализации, могут быть молча отброшены и оставлены непроверенными. Чтобы проверить согласованность материала ключа, см. mbedtls_rsa_check_privkey().
+
+  </details>
+
   **Реализация C:** [rsa.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-723)
 
   Источник: [rsa.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L275) · [rsa.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L307)
@@ -1510,6 +1961,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_copy(input_dst input_src)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скопируйте компоненты ключа RSA.
+
+  </details>
 
   **Реализация C:** [rsa.c:2828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2828)
 
@@ -1533,6 +1991,21 @@
   crypto\mbedtls\mbedtls_rsa_export(input_ctx input_N input_P input_Q input_D input_E)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если эта function выполняется успешно, buffer, отличные от NULL, на которые указывают `N`, `P`, `Q`, `D`,  и `E`, записываются полностью, с заполнением дополнительного неиспользуемого пространства, начиная с нуля byte.
+
+  Возможные причины возврата
+  #MBEDTLS_ERR_PLATFORM_FEATURE_UNSUPPORTED:<ul>
+  <li>Используется альтернативная реализация RSA, которая хранит ключ снаружи и не может или не должна экспортировать его в RAM.</li>
+  <li>A. Реализация SW или HW может не поддерживать определенный вывод. Например, `P`, `Q`  из `N`, `D`,
+   и `E`, если первые не являются частью реализации. </li></ul>
+
+  Если function завершается сбоем из-за неподдерживаемой операции, context RSA остается нетронутым и остается пригодным для использования.
+
+  </details>
+
   **Реализация C:** [rsa.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-873)
 
   Источник: [rsa.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L309) · [rsa.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L349)
@@ -1553,6 +2026,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_export_crt(input_ctx input_DP input_DQ input_QP)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экспорт parameter CRT Это также необходимо реализовать, если CRT не используется, для возможности записи ключей RSA в кодировке DER. В этом случае можно использовать вспомогательную function mbedtls_rsa_deduce_crt.
+
+  Примечание. Альтернативные реализации RSA, не использующие внутренние parameter CRT, могут реализовать эту function на основе mbedtls_rsa_deduce_opt().
+
+  </details>
 
   **Реализация C:** [rsa.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-916)
 
@@ -1576,6 +2058,22 @@
   crypto\mbedtls\mbedtls_rsa_export_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если эта function выполняется успешно, buffer, отличные от NULL, на которые указывают `N`, `P`, `Q`, `D`,  и `E`, записываются полностью, с заполнением дополнительного неиспользуемого пространства, начиная с нуля byte.
+
+  Возможные причины возврата
+  #MBEDTLS_ERR_PLATFORM_FEATURE_UNSUPPORTED:<ul>
+  <li>Используется альтернативная реализация RSA, которая хранит ключ снаружи и не может или не должна экспортировать его в RAM.</li>
+  <li>A. Реализация SW или HW может не поддерживать определенный вывод. Например, `P`, `Q`  из `N`, `D`,
+   и `E`, если первые не являются частью реализации. </li></ul>
+  Если function завершается сбоем из-за неподдерживаемой операции, context RSA остается нетронутым и остается пригодным для использования.
+
+  Примечание. parameter длины игнорируются, если соответствующие pointer buffer имеют вид NULL.
+
+  </details>
+
   **Реализация C:** [rsa.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-821)
 
   Источник: [rsa.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L353) · [rsa.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L400)
@@ -1593,6 +2091,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_free(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободите компоненты ключа RSA.
+
+  </details>
 
   **Реализация C:** [rsa.c:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2868)
 
@@ -1615,6 +2120,13 @@
   crypto\mbedtls\mbedtls_rsa_gen_key(input_ctx input_f_rng input_p_rng input_nbits input_exponent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание: mbedtls_rsa_init() должен быть вызван перед этой function, чтобы настроить context RSA.
+
+  </details>
+
   **Реализация C:** [rsa.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1045)
 
   Источник: [rsa.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L449) · [rsa.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L467)
@@ -1634,6 +2146,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_get_bitlen(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить длину в bit по модулю RSA.
+
+  </details>
 
   **Реализация C:** [rsa.c:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1024)
 
@@ -1667,6 +2186,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить длину в byte модуля RSA.
+
+  </details>
+
   **Реализация C:** [rsa.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1032)
 
   Источник: [rsa.c:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1029) · [rsa.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L439)
@@ -1687,6 +2213,13 @@
   crypto\mbedtls\mbedtls_rsa_get_md_alg(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить хэш-идентификатор type mbedtls_md_type_t.
+
+  </details>
+
   **Реализация C:** [rsa.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1016)
 
   Источник: [rsa.c:1013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1013) · [rsa.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L189)
@@ -1706,6 +2239,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_get_padding_mode(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить режим заполнения инициализированного context RSA
+
+  </details>
 
   **Реализация C:** [rsa.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1008)
 
@@ -1728,6 +2268,19 @@
   crypto\mbedtls\mbedtls_rsa_import(input_ctx input_N input_P input_Q input_D input_E)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эту function можно вызывать несколько раз для последовательного импорта, если parameter не присутствуют одновременно.
+
+  Любая последовательность вызовов этой function должна сопровождаться вызовом mbedtls_rsa_complete(), который проверяет и дополняет предоставленную информацию готовым к использованию открытым или закрытым ключом RSA.
+
+  Примечание. См. mbedtls_rsa_complete() для получения дополнительной информации о том, какие parameter необходимы для настройки частного или публичного ключа RSA.
+
+  Примечание. Импортированные parameter копируются, и их не нужно сохранять в течение всего времени существования настраиваемого context RSA.
+
+  </details>
+
   **Реализация C:** [rsa.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-573)
 
   Источник: [rsa.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L200) · [rsa.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L229)
@@ -1749,6 +2302,19 @@
   crypto\mbedtls\mbedtls_rsa_import_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эту function можно вызывать несколько раз для последовательного импорта, если parameter не присутствуют одновременно.
+
+  Любая последовательность вызовов этой function должна сопровождаться вызовом mbedtls_rsa_complete(), который проверяет и дополняет предоставленную информацию готовым к использованию открытым или закрытым ключом RSA.
+
+  Примечание. См. mbedtls_rsa_complete() для получения дополнительной информации о том, какие parameter необходимы для настройки частного или публичного ключа RSA.
+
+  Примечание. Импортированные parameter копируются, и их не нужно сохранять в течение всего времени существования настраиваемого context RSA.
+
+  </details>
+
   **Реализация C:** [rsa.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-595)
 
   Источник: [rsa.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L234) · [rsa.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L268)
@@ -1766,6 +2332,16 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализируйте context RSA.
+
+  Примечание. Эта function инициализирует заполнение и хеш-идентификатор соответственно #MBEDTLS_RSA_PKCS_V15 и
+  #MBEDTLS_MD_NONE. См. mbedtls_rsa_set_padding() для получения дополнительной информации об этих parameter.
+
+  </details>
 
   **Реализация C:** [rsa.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-954)
 
@@ -1788,6 +2364,20 @@
   crypto\mbedtls\mbedtls_rsa_pkcs1_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это общая оболочка для выполнения операции расшифровки PKCS#1.
+
+  NULL, если `f_rng` не требует context.
+
+  предупреждение: когда для `ctx`->padding установлено значение #MBEDTLS_RSA_PKCS_V15,
+  mbedtls_rsa_rsaes_pkcs1_v15_decrypt() , вызывается опасная function (CWE-242). ). В этом случае return value этой function является чувствительным, см. документацию mbedtls_rsa_rsaes_pkcs1_v15_decrypt().
+
+  Примечание. Длина output buffer `output_max_len` должна быть равна размеру `ctx`->len `ctx`->N (например, 128 byte, если используется RSA-1024 ), чтобы иметь возможность хранить произвольное расшифрованное сообщение. Если он недостаточно велик для расшифровки конкретного предоставленного зашифрованного текста, function возвращает `MBEDTLS_ERR_RSA_OUTPUT_TOO_LARGE.`.
+
+  </details>
+
   **Реализация C:** [rsa.c:2139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2139)
 
   Источник: [rsa.h:690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L690) · [rsa.h:727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L727)
@@ -1808,6 +2398,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_pkcs1_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это общая оболочка для выполнения операции шифрования PKCS#1.
+
+  NULL, если `f_rng` не требует argument context.
+
+  </details>
 
   **Реализация C:** [rsa.c:1942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1942)
 
@@ -1830,6 +2429,19 @@
   crypto\mbedtls\mbedtls_rsa_pkcs1_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это общая оболочка для выполнения проверки PKCS#1.
+
+  hash_id.
+
+  Выполните операцию RSA и проверьте дайджест сообщения.
+
+  примечание: для кодировки PKCS#1 v2.1 см. комментарии к mbedtls_rsa_rsassa_pss_verify() о `md_alg` и
+
+  </details>
+
   **Реализация C:** [rsa.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2797)
 
   Источник: [rsa.c:2794](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2794) · [rsa.h:1000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1000)
@@ -1850,6 +2462,18 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_private(input_ctx input_f_rng input_p_rng input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Ослепление используется тогда и только тогда, когда указан PRNG.
+
+  Примечание. Если используется ослепление, то и основание возведения в степень, и показатель степени будут скрыты, что обеспечивает защиту от некоторых атак по побочным каналам.
+
+  предупреждение: это устарело, и не указывать здесь PRNG и тем самым предотвратить использование ослепления представляет собой угрозу безопасности.
+  В будущих версиях библиотеки может быть обязательно наличие PRNG.
+
+  </details>
 
   **Реализация C:** [rsa.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1476)
 
@@ -1872,6 +2496,17 @@
   crypto\mbedtls\mbedtls_rsa_public(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполните операцию с public key RSA.
+
+  Примечание. Эта function не обрабатывает заполнение сообщений.
+
+  примечание: обязательно установите `input`[0] = 0  или убедитесь, что ввод меньше `N.`.
+
+  </details>
+
   **Реализация C:** [rsa.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1224)
 
   Источник: [rsa.c:1221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L1221) · [rsa.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L540)
@@ -1892,6 +2527,16 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsaes_oaep_decrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_olen input_input input_output input_output_max_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если `f_rng` не требует context.
+
+  Примечание. Длина output buffer `output_max_len` должна быть равна размеру `ctx`->len `ctx`->N, например, 128 Bytes, если используется RSA-1024 , чтобы иметь возможность хранить произвольное расшифрованное сообщение. Если он недостаточно велик для хранения расшифровки конкретного предоставленного зашифрованного текста, function возвращает
+  #MBEDTLS_ERR_RSA_OUTPUT_TOO_LARGE.
+
+  </details>
 
   **Реализация C:** [rsa.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1971)
 
@@ -1914,6 +2559,13 @@
   crypto\mbedtls\mbedtls_rsa_rsaes_oaep_encrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_ilen input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Размер output buffer должен быть равен размеру ctx->N. Например, 128 byte, если используется RSA-1024 .
+
+  </details>
+
   **Реализация C:** [rsa.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-1816)
 
   Источник: [rsa.h:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L655) · [rsa.h:682](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L682)
@@ -1934,6 +2586,18 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если `f_rng` не требует context.
+
+  предупреждение: это опасная по своей сути function (CWE-242). ). Если она не используется в бесплатном и безопасном побочном канале, вызывающий код уязвим.
+  В частности, вызывающие программы должны гарантировать, что злоумышленник не сможет отличить успех MBEDTLS_ERR_RSA_INVALID_PADDING от MBEDTLS_ERR_RSA_OUTPUT_TOO_LARGE. Кроме того, в последних двух случаях значения выходных byte должны игнорироваться, опять же не раскрывая, так ли это.
+
+  Примечание. Длина output buffer `output_max_len` должна быть равна размеру `ctx`->len `ctx`->N, например, 128 Bytes, если используется RSA-1024 , чтобы иметь возможность хранить произвольное расшифрованное сообщение. Если он недостаточно велик для расшифровки конкретного предоставленного зашифрованного текста, function возвращает #MBEDTLS_ERR_RSA_OUTPUT_TOO_LARGE.
+
+  </details>
 
   **Реализация C:** [rsa.c:2098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2098)
 
@@ -1977,6 +2641,13 @@
   crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализация function PKCS#1 v2.1 RSASSA-PKCS1-v1_5-VERIFY
+
+  </details>
+
   **Реализация C:** [rsa.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2730)
 
   Источник: [rsa.c:2727](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2727) · [rsa.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1032)
@@ -1997,6 +2668,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Упрощенная function PKCS#1 v2.1 RSASSA-PSS-VERIFY
+
+  Примечание. `hash_id`, установленный в `ctx` путем вызова mbedtls_rsa_set_padding(), выбирает хэш, используемый для операции кодирования и для function генерации mask (MGF1). Дополнительные сведения об операции кодирования и function генерации mask см. в RFC-3447: Cryptography Standards (PKCS) #1 v2.1: RSA Cryptography Specs. Если `hash_id`, установленный в `ctx` с помощью mbedtls_rsa_set_padding(), равен #MBEDTLS_MD_NONE, используется parameter `md_alg`.
+
+  </details>
 
   **Реализация C:** [rsa.c:2702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2702)
 
@@ -2019,6 +2699,17 @@
   crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify_ext(input_ctx input_md_alg input_hashlen input_hash input_mgf1_hash_id input_expected_salt_len input_sig)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализация function PKCS#1 v2.1 RSASSA-PSS-VERIFY
+
+  Примечание. Размер buffer `sig` должен быть равен размеру `ctx`->N. Например, 128 byte, если используется RSA-1024 .
+
+  Примечание. `hash_id`, установленный в `ctx` с помощью mbedtls_rsa_set_padding(), игнорируется.
+
+  </details>
+
   **Реализация C:** [rsa.c:2585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2585)
 
   Источник: [rsa.c:2582](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2582) · [rsa.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1092)
@@ -2040,6 +2731,13 @@
   crypto\mbedtls\mbedtls_rsa_self_test(input_verbose)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  План осмотра
+
+  </details>
+
   **Реализация C:** [rsa.c:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2972)
 
   Источник: [rsa.c:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/rsa.c#L2969) · [rsa.h:1156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/rsa.h#L1156)
@@ -2060,6 +2758,27 @@
   ```lm2
   crypto\mbedtls\mbedtls_rsa_set_padding(input_ctx input_padding input_hash_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function mbedtls_rsa_rsaes_xxx или `mbedtls_rsa_rsassa_xxx`.
+
+  заполнение или `hash_id` недействительны.
+
+  Установить дополнение для существующего context RSA.
+
+  Примечание. Установите дополнение #MBEDTLS_RSA_PKCS_V21 для схемы шифрования RSAES-OAEP
+   и схемы подписи RSASSA-PSS .
+
+  примечание: parameter `hash_id` игнорируется при использовании
+  Отступ #MBEDTLS_RSA_PKCS_V15.
+
+  Примечание. Выбор режима заполнения строго обязателен для операций с private key, поскольку при смешивании режимов заполнения могут возникнуть проблемы с безопасностью. Для операций с public key это значение по умолчанию, которое можно переопределить, вызвав специальный
+  Примечание. Хэш, выбранный в `hash_id`, всегда используется для шифрования OEAP. Для подписей PSS он всегда используется для создания подписей, но его можно переопределить для их проверки.
+  Если установлено значение #MBEDTLS_MD_NONE, оно всегда переопределяется.
+
+  </details>
 
   **Реализация C:** [rsa.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-972)
 

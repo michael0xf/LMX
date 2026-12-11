@@ -644,6 +644,13 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\iirdes_dzpk_lp2bp(input__zd input__pd input__n input__f0 input__zdt input__pdt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  цифровое преобразование нижних частот в полосовой z/p/k
+
+  </details>
+
   **Реализация C:** [iirdes.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=ru#line-546)
 
   Источник: [iirdes.c:539](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/iirdes.c#L539) · [liquid.h:3094](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3094)
@@ -661,6 +668,13 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\iirdes_dzpk_lp2hp(input__zd input__pd input__n input__zdt input__pdt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  цифровое преобразование нижних частот в высокие частоты z/p/k
+
+  </details>
 
   **Реализация C:** [iirdes.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=ru#line-524)
 
@@ -692,6 +706,15 @@ IIR-фильтр использует обратную связь и сохра�
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  новый дизайн IIR
+
+  Вычислите коэффициент предварительной деформации частоты.  См. [Константинид:1967]
+
+  </details>
+
   **Реализация C:** [iirdes.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=ru#line-191)
 
   Источник: [iirdes.c:183](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/iirdes.c#L183) · [liquid.h:3030](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3030)
@@ -709,6 +732,13 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\iirdes_isstable(input__b input__a input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  проверяет стабильность IIR-фильтра
+
+  </details>
 
   **Реализация C:** [iirdes.c:769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=ru#line-769)
 
@@ -728,6 +758,14 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\iirdes_pll_active_PI(input__w input__zeta input__K input__b input__a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  расчет фильтра 2-го порядка IIR (активный PI)
+  1 + t2 * s F(s) = ------------ t1 * s
+
+  </details>
+
   **Реализация C:** [iirdes.pll.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.pll.c&lang=ru#line-87)
 
   Источник: [iirdes.pll.c:77](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/iirdes.pll.c#L77) · [liquid.h:3155](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3155)
@@ -746,6 +784,15 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\iirdes_pll_active_lag(input__w input__zeta input__K input__b input__a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  расчет фильтра 2-го порядка IIR (активная задержка) 1 + t2 * s F(s) = ------------ 1 + t1 * s
+
+  конструкция фильтра 2-го порядка IIR (активная задержка) 1 + t2 * s F(s) = ------------ 1 + t1 * s
+
+  </details>
+
   **Реализация C:** [iirdes.pll.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.pll.c&lang=ru#line-46)
 
   Источник: [iirdes.pll.c:36](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/iirdes.pll.c#L36) · [liquid.h:3137](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3137)
@@ -763,6 +810,13 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_arkaiser(input__k input__m input__beta input__dt input__h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Спроектируйте сдвинутый по частоте корневой фильтр Найквиста на основе sinc с использованием окна Кайзера для rho.
+
+  </details>
 
   **Реализация C:** [rkaiser.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frkaiser.c&lang=ru#line-76)
 
@@ -800,6 +854,13 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\liquid_firdes_farcsech(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проектирование фаршех-фильтра Найквиста
+
+  </details>
+
   **Реализация C:** [fnyquist.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=ru#line-260)
 
   Источник: [fnyquist.c:254](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/fnyquist.c#L254) · [liquid.h:2854](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2854)
@@ -818,6 +879,13 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\liquid_firdes_fexp(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проектирование фильтра Найквиста fexp
+
+  </details>
+
   **Реализация C:** [fnyquist.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=ru#line-106)
 
   Источник: [fnyquist.c:100](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/fnyquist.c#L100) · [liquid.h:2846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2846)
@@ -835,6 +903,13 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_fsech(input__k input__m input__beta input__dt input__h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Спроектируйте фильтр Найквиста fsech
+
+  </details>
 
   **Реализация C:** [fnyquist.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffnyquist.c&lang=ru#line-183)
 
@@ -872,6 +947,13 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\liquid_firdes_gmsktx(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Конструкция передающего фильтра GMSK
+
+  </details>
+
   **Реализация C:** [gmsk.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fgmsk.c&lang=ru#line-40)
 
   Источник: [gmsk.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/gmsk.c#L34) · [liquid.h:2842](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2842)
@@ -890,6 +972,13 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\liquid_firdes_hM3(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Спроектировать root-Nyquist harris-Moerder filter с помощью алгоритма Parks-McClellan.
+
+  </details>
+
   **Реализация C:** [hM3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2FhM3.c&lang=ru#line-49)
 
   Источник: [hM3.c:41](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/hM3.c#L41) · [liquid.h:2839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2839)
@@ -907,6 +996,13 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_kaiser(input__n input__fc input__as input__mu input__h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Спроектируйте FIR с использованием окна kaiser.
+
+  </details>
 
   **Реализация C:** [firdes.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-309)
 
@@ -943,6 +1039,13 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_prototype(input__type input__k input__m input__beta input__dt input__h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Спроектируйте (корневой) фильтр Найквиста на основе прототипа.
+
+  </details>
 
   **Реализация C:** [firdes.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-403)
 
@@ -1034,6 +1137,13 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\liquid_firdes_rkaiser(input__k input__m input__beta input__dt input__h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Спроектируйте сдвинутый по частоте корневой фильтр Найквиста на основе sinc с окном Кайзера.
+
+  </details>
+
   **Реализация C:** [rkaiser.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frkaiser.c&lang=ru#line-47)
 
   Источник: [rkaiser.c:39](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/rkaiser.c#L39) · [liquid.h:2833](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2833)
@@ -1051,6 +1161,13 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdes_rrcos(input__k input__m input__beta input__dt input__h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Спроектируйте фильтр повышенного косинуса корня-Найквиста
+
+  </details>
 
   **Реализация C:** [rrcos.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frrcos.c&lang=ru#line-38)
 
@@ -1087,6 +1204,15 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\liquid_firdespm_halfband_as(input__m input__as input__h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполнить поиск, чтобы найти оптимальные коэффициенты с учетом подавления полосы задерживания
+
+  Примечание: это точный, но медленный метод, поскольку он должен выполнять итерацию по поиску конструкции полуполосного фильтра с определенной полосой перехода.
+
+  </details>
 
   **Реализация C:** [firdespm_halfband.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm_halfband.c&lang=ru#line-218)
 
@@ -3677,6 +3803,19 @@ IIR-фильтр использует обратную связь и сохра�
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет auto-correlation фильтра при заданном lag.
+
+  Анализ filter
+
+  liquid_filter_autocorr()
+
+  Вычисляет auto-correlation фильтра при заданном lag.
+
+  </details>
+
   **Реализация C:** [firdes.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-503)
 
   Источник: [firdes.c:492](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L492) · [liquid.h:2879](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2879)
@@ -3694,6 +3833,17 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\liquid_filter_crosscorr(input__h input__h_len input__g input__g_len input__lag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет cross-correlation двух filters при заданном lag.
+
+  liquid_filter_crosscorr()
+
+  Вычисляет cross-correlation двух filters при заданном lag.
+
+  </details>
 
   **Реализация C:** [firdes.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-531)
 
@@ -3713,6 +3863,13 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\liquid_filter_energy(input__h input__h_len input__fc input__nfft)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычислить относительную внеполосную энергию
+
+  </details>
+
   **Реализация C:** [firdes.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-621)
 
   Источник: [firdes.c:615](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L615) · [liquid.h:2921](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2921)
@@ -3730,6 +3887,19 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\liquid_filter_isi(input__h input__k input__m input__rms input__max)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет inter-symbol interference (ISI), как RMS,
+  так и максимальное значение, для filter _h.
+
+  liquid_filter_isi()
+
+  Вычисляет inter-symbol interference (ISI), как RMS,
+  так и максимальное значение, для filter _h.
+
+  </details>
 
   **Реализация C:** [firdes.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-585)
 
@@ -3785,6 +3955,19 @@ IIR-фильтр использует обратную связь и сохра�
   audio\dsp\liquid_dsp\liquid_levinson(input__r input__p input__a input__e)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечания:
+  По определению _a[0] = 1.0
+
+  решит уравнения Юла-Уокера, используя рекурсию Левинсона-Дурбина для автокорреляции _symmetric_
+
+  примечания:
+  По определению _a[0] = 1.0
+
+  </details>
+
   **Реализация C:** [lpc.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Flpc.c&lang=ru#line-78)
 
   Источник: [lpc.c:69](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/lpc.c#L69) · [liquid.h:3195](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3195)
@@ -3802,6 +3985,15 @@ IIR-фильтр использует обратную связь и сохра�
   ```lm2
   audio\dsp\liquid_dsp\liquid_lpc(input__x input__n input__p input__a input__g)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислить коэффициенты линейного прогнозирования для входного сигнала _x _e : дисперсия ошибки прогнозирования, [размер: _p+1 x 1]
+
+  вычислить коэффициенты линейного прогнозирования для входного сигнала _x _e : дисперсия ошибки прогнозирования [размер: _p+1 x 1]
+
+  </details>
 
   **Реализация C:** [lpc.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Flpc.c&lang=ru#line-39)
 

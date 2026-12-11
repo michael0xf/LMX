@@ -38,6 +38,8 @@ EdgeLength:
 <a id="method-capi_b9ab17455496c1f0"></a>
 ## `dmtxByteListBuild`
 
+dmtxbytelist.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -50,8 +52,6 @@ EdgeLength:
 ```c
 extern DmtxByteList dmtxByteListBuild ( DmtxByte * storage , int capacity )
 ```
-
-dmtxbytelist.c
 
 **Нативный результат:** `DmtxByteList`.
 
@@ -295,6 +295,8 @@ image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
 <a id="method-capi_a7225e271e8875c8"></a>
 ## `dmtxDecodeCreate`
 
+dmtxdecode.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -308,10 +310,6 @@ image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
 extern DmtxDecode * dmtxDecodeCreate ( DmtxImage * img , int scale )
 ```
 
-dmtxdecode.c
-
-Инициализировать структуру декодирования со значениями по умолчанию
-
 **Результат:** Инициализированная структура DmtxDecode
 
 **Форма вызова [`dmtxDecodeCreate`](../image.lm2#L809):**
@@ -319,6 +317,13 @@ dmtxdecode.c
 ```lm2
 image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Инициализировать структуру декодирования со значениями по умолчанию
+
+</details>
 
 **Реализация C:** [dmtxdecode.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-28)
 
@@ -363,6 +368,8 @@ image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes inpu
 <a id="method-capi_d1c1dbd849b3b6ff"></a>
 ## `dmtxDecodeDestroy`
 
+Деинициализация структуры декодирования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -374,8 +381,6 @@ image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes inpu
 ```c
 extern DmtxPassFail dmtxDecodeDestroy ( DmtxDecode * * dec )
 ```
-
-Деинициализация структуры декодирования
 
 **Результат:** void
 
@@ -395,6 +400,8 @@ image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
 <a id="method-capi_34ad71dea0863802"></a>
 ## `dmtxDecodeGetCache`
 
+Возвращает ххх
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -408,8 +415,6 @@ image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
 ```c
 extern unsigned char * dmtxDecodeGetCache ( DmtxDecode * dec , int x , int y )
 ```
-
-Возвращает ххх
 
 **Результат:** Масштабированное offset пикселей
 
@@ -463,6 +468,8 @@ image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_ch
 <a id="method-capi_13f85e5700306751"></a>
 ## `dmtxDecodeGetProp`
 
+Получить свойство поведения декодирования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -475,8 +482,6 @@ image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_ch
 ```c
 extern int dmtxDecodeGetProp ( DmtxDecode * dec , int prop )
 ```
-
-Получить свойство поведения декодирования
 
 **Результат:** ценность
 
@@ -508,6 +513,8 @@ int: matches observed = expected
 <a id="method-capi_eda68b000bd64755"></a>
 ## `dmtxDecodeMatrixRegion`
 
+Преобразование подходящей области Data Matrix в декодированное сообщение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -521,8 +528,6 @@ int: matches observed = expected
 ```c
 extern DmtxMessage * dmtxDecodeMatrixRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )
 ```
-
-Преобразование подходящей области Data Matrix в декодированное сообщение.
 
 **Результат:** Раскодированное сообщение
 
@@ -542,6 +547,8 @@ image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
 <a id="method-capi_1773d0f0bb1828b5"></a>
 ## `dmtxDecodeMosaicRegion`
 
+Преобразование подходящей области мозаики данных в декодированное сообщение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -555,8 +562,6 @@ image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
 ```c
 extern DmtxMessage * dmtxDecodeMosaicRegion ( DmtxDecode * dec , DmtxRegion * reg , int fix )
 ```
-
-Преобразование подходящей области мозаики данных в декодированное сообщение.
 
 **Результат:** Раскодированное сообщение
 
@@ -576,6 +581,8 @@ image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
 <a id="method-capi_50075891edf00b90"></a>
 ## `dmtxDecodePopulatedArray`
 
+Удалена часть function dmtxDecodeMatrixRegion для анализа собственного array.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -590,18 +597,21 @@ image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
 extern DmtxMessage * dmtxDecodePopulatedArray ( int sizeIdx , DmtxMessage * msg , int fix )
 ```
 
-Удалена часть function dmtxDecodeMatrixRegion для анализа собственного array.
-
 **Результат:** Декодированное сообщение (pointer msg) или NULL в случае сбоя.
-
-Примечание. Вам следует повторно воздействовать на сообщение с результатом этого вызова, поскольку результат NULL означает, что сообщение освобождается и больше не должно использоваться.
-пример: сообщение = dmtxDecodePopulatedArray (sizeidx, сообщение, исправление);
 
 **Форма вызова [`dmtxDecodePopulatedArray`](../image.lm2#L445):**
 
 ```lm2
 image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Вам следует повторно воздействовать на сообщение с результатом этого вызова, поскольку результат NULL означает, что сообщение освобождается и больше не должно использоваться.
+пример: сообщение = dmtxDecodePopulatedArray (sizeidx, сообщение, исправление);
+
+</details>
 
 **Реализация C:** [dmtxdecode.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-382)
 
@@ -612,6 +622,8 @@ image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix
 
 <a id="method-capi_4f66f7892ad1395e"></a>
 ## `dmtxDecodeSetProp`
+
+Установить свойство поведения декодирования
 
 ### Аргументы
 
@@ -626,8 +638,6 @@ image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix
 ```c
 extern DmtxPassFail dmtxDecodeSetProp ( DmtxDecode * dec , int prop , int value )
 ```
-
-Установить свойство поведения декодирования
 
 **Результат:** DmtxPass | DmtxFail
 
@@ -721,6 +731,8 @@ double: difference observed - reference
 <a id="method-capi_45263ec6cfa2e18e"></a>
 ## `dmtxEncodeCreate`
 
+dmtxencode.c
+
 ### Аргументы
 
 Без аргументов.
@@ -731,10 +743,6 @@ double: difference observed - reference
 extern DmtxEncode * dmtxEncodeCreate ( void )
 ```
 
-dmtxencode.c
-
-Инициализировать структуру кодирования со значениями по умолчанию
-
 **Результат:** Инициализированная структура DmtxEncode
 
 **Форма вызова [`dmtxEncodeCreate`](../image.lm2#L1112):**
@@ -742,6 +750,13 @@ dmtxencode.c
 ```lm2
 image\barcode\libdmtx\dmtxEncodeCreate()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Инициализировать структуру кодирования со значениями по умолчанию
+
+</details>
 
 **Реализация C:** [dmtxencode.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-29)
 
@@ -784,6 +799,8 @@ image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bRead
 <a id="method-capi_01b5a759f523a2c6"></a>
 ## `dmtxEncodeDataMosaic`
 
+Преобразование сообщения в изображение мозаики данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -798,12 +815,6 @@ image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bRead
 extern DmtxPassFail dmtxEncodeDataMosaic ( DmtxEncode * enc , int n , unsigned char * s )
 ```
 
-Преобразование сообщения в изображение мозаики данных
-
-1) подсчитайте, сколько кодовых слов потребуется для кодирования всего этого 2) возьмите максимальное количество N количества кодовых слов, разделенное на 3
-3) , используя минимальный размер символа, который может вместить N кодовых слов:
-4) создайте несколько штрих-кодов с итерациями увеличения количества входных кодовых слов, пока не зайдете слишком далеко. 5) если кодовые слова остаются после заполнения штрих-кодов R, G и B, вернитесь к 3 и попробуйте использовать следующий больший размер 6) возьмите 3 разные созданные вами изображения и запишите новый штрих-код
-
 **Результат:** DmtxPass | DmtxFail
 
 **Форма вызова [`dmtxEncodeDataMosaic`](../image.lm2#L750):**
@@ -811,6 +822,15 @@ extern DmtxPassFail dmtxEncodeDataMosaic ( DmtxEncode * enc , int n , unsigned c
 ```lm2
 image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+1) подсчитайте, сколько кодовых слов потребуется для кодирования всего этого 2) возьмите максимальное количество N количества кодовых слов, разделенное на 3
+3) , используя минимальный размер символа, который может вместить N кодовых слов:
+4) создайте несколько штрих-кодов с итерациями увеличения количества входных кодовых слов, пока не зайдете слишком далеко. 5) если кодовые слова остаются после заполнения штрих-кодов R, G и B, вернитесь к 3 и попробуйте использовать следующий больший размер 6) возьмите 3 разные созданные вами изображения и запишите новый штрих-код
+
+</details>
 
 **Реализация C:** [dmtxencode.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-282)
 
@@ -821,6 +841,8 @@ image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
 
 <a id="method-capi_4aa440bacc989740"></a>
 ## `dmtxEncodeDestroy`
+
+Деинициализация структуры кодирования
 
 ### Аргументы
 
@@ -833,8 +855,6 @@ image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
 ```c
 extern DmtxPassFail dmtxEncodeDestroy ( DmtxEncode * * enc )
 ```
-
-Деинициализация структуры кодирования
 
 **Результат:** void
 
@@ -854,6 +874,8 @@ image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
 <a id="method-capi_95e595b61076b3d5"></a>
 ## `dmtxEncodeGetProp`
 
+Получить свойство поведения кодирования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -866,8 +888,6 @@ image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
 ```c
 extern int dmtxEncodeGetProp ( DmtxEncode * enc , int prop )
 ```
-
-Получить свойство поведения кодирования
 
 **Результат:** ценность
 
@@ -899,6 +919,8 @@ int: matches observed = expected
 <a id="method-capi_488b76f6bd9ac52d"></a>
 ## `dmtxEncodeSetProp`
 
+Установить свойство поведения кодирования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -912,8 +934,6 @@ int: matches observed = expected
 ```c
 extern DmtxPassFail dmtxEncodeSetProp ( DmtxEncode * enc , int prop , int value )
 ```
-
-Установить свойство поведения кодирования
 
 **Результат:** DmtxPass | DmtxFail
 
@@ -933,6 +953,8 @@ image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
 <a id="method-capi_1ae0e69ff7a5d2c0"></a>
 ## `dmtxGetBlockDataSize`
 
+Получить размер данных для определенного размера символа и номера блока
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -945,8 +967,6 @@ image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
 ```c
 extern int dmtxGetBlockDataSize ( int sizeIdx , int blockIdx )
 ```
-
-Получить размер данных для определенного размера символа и номера блока
 
 **Результат:** Значение атрибута
 
@@ -978,6 +998,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_331e3a548b20198f"></a>
 ## `dmtxGetSymbolAttribute`
 
+Получить свойство на основе размера символа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -990,8 +1012,6 @@ int: atLeast16 measured >= 16
 ```c
 extern int dmtxGetSymbolAttribute ( int attribute , int sizeIdx )
 ```
-
-Получить свойство на основе размера символа
 
 **Результат:** Значение атрибута
 
@@ -1039,6 +1059,8 @@ image\barcode\libdmtx\dmtxHasReaderProgramming()
 <a id="method-capi_c4f56e7c95ae3a32"></a>
 ## `dmtxImageContainsFloat`
 
+Проверьте, содержит ли изображение координату, выраженную в числах с плавающей запятой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1052,8 +1074,6 @@ image\barcode\libdmtx\dmtxHasReaderProgramming()
 ```c
 extern DmtxBoolean dmtxImageContainsFloat ( DmtxImage * img , double x , double y )
 ```
-
-Проверьте, содержит ли изображение координату, выраженную в числах с плавающей запятой.
 
 **Результат:** DmtxTrue | DmtxFalse
 
@@ -1073,6 +1093,8 @@ image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
 <a id="method-capi_d4821525b82c4228"></a>
 ## `dmtxImageContainsInt`
 
+Проверьте, содержит ли изображение координату, выраженную в integer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1087,8 +1109,6 @@ image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
 ```c
 extern DmtxBoolean dmtxImageContainsInt ( DmtxImage * img , int margin , int x , int y )
 ```
-
-Проверьте, содержит ли изображение координату, выраженную в integer.
 
 **Результат:** DmtxTrue | DmtxFalse
 
@@ -1108,6 +1128,8 @@ image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_
 <a id="method-capi_947bfe090bc035c0"></a>
 ## `dmtxImageCreate`
 
+dmtximage.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1123,10 +1145,6 @@ image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_
 extern DmtxImage * dmtxImageCreate ( unsigned char * pxl , int width , int height , int pack )
 ```
 
-dmtximage.c
-
-XXX
-
 **Результат:** XXX
 
 **Форма вызова [`dmtxImageCreate`](../image.lm2#L1084):**
@@ -1134,6 +1152,13 @@ XXX
 ```lm2
 image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+XXX
+
+</details>
 
 **Реализация C:** [dmtximage.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-63)
 
@@ -1144,6 +1169,8 @@ image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_p
 
 <a id="method-capi_b4b66f24e900201d"></a>
 ## `dmtxImageDestroy`
+
+Бесплатная memory изображений libdmtx
 
 ### Аргументы
 
@@ -1156,8 +1183,6 @@ image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_p
 ```c
 extern DmtxPassFail dmtxImageDestroy ( DmtxImage * * img )
 ```
-
-Бесплатная memory изображений libdmtx
 
 **Результат:** DmtxFail | DmtxPass
 
@@ -1177,6 +1202,8 @@ image\barcode\libdmtx\dmtxImageDestroy(input_img)
 <a id="method-capi_a5d2a99909236144"></a>
 ## `dmtxImageGetByteOffset`
 
+Возвращает offset пикселей для изображения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1190,8 +1217,6 @@ image\barcode\libdmtx\dmtxImageDestroy(input_img)
 ```c
 extern int dmtxImageGetByteOffset ( DmtxImage * img , int x , int y )
 ```
-
-Возвращает offset пикселей для изображения
 
 **Результат:** offset пикселей в byte
 
@@ -1245,6 +1270,8 @@ image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_cha
 <a id="method-capi_dbf5a3fce9eee00e"></a>
 ## `dmtxImageGetProp`
 
+Получить ширину изображения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1257,8 +1284,6 @@ image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_cha
 ```c
 extern int dmtxImageGetProp ( DmtxImage * img , int prop )
 ```
-
-Получить ширину изображения
 
 **Результат:** ширина изображения
 
@@ -1356,6 +1381,8 @@ image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_cha
 <a id="method-capi_4ca0dafc5897e3fe"></a>
 ## `dmtxImageSetProp`
 
+Установить свойство изображения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1369,8 +1396,6 @@ image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_cha
 ```c
 extern DmtxPassFail dmtxImageSetProp ( DmtxImage * img , int prop , int value )
 ```
-
-Установить свойство изображения
 
 **Результат:** ширина изображения
 
@@ -1390,6 +1415,8 @@ image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
 <a id="method-capi_c03cec2705390606"></a>
 ## `dmtxMatrix3Copy`
 
+dmtxmatrix3.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1401,10 +1428,6 @@ image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
 extern void dmtxMatrix3Copy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 ```
 
-dmtxmatrix3.c
-
-Копировать содержимое матрицы
-
 **Результат:** void
 
 **Форма вызова [`dmtxMatrix3Copy`](../image.lm2#L112):**
@@ -1412,6 +1435,13 @@ dmtxmatrix3.c
 ```lm2
 image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Копировать содержимое матрицы
+
+</details>
 
 **Реализация C:** [dmtxmatrix3.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-24)
 
@@ -1423,6 +1453,8 @@ image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
 <a id="method-capi_63649bda649e8012"></a>
 ## `dmtxMatrix3Identity`
 
+Сгенерируйте матрицу преобразования идентичности
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1432,8 +1464,6 @@ image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
 ```c
 extern void dmtxMatrix3Identity ( DmtxMatrix3 m )
 ```
-
-Сгенерируйте матрицу преобразования идентичности
 
 **Результат:** void
 
@@ -1463,6 +1493,8 @@ image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
 <a id="method-capi_15ca52e08d9342b7"></a>
 ## `dmtxMatrix3LineSkewSide`
 
+Создать преобразование перекоса боковой линии
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1475,8 +1507,6 @@ image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
 ```c
 extern void dmtxMatrix3LineSkewSide ( DmtxMatrix3 m , double b0 , double b1 , double sz )
 ```
-
-Создать преобразование перекоса боковой линии
 
 **Результат:** void
 
@@ -1496,6 +1526,8 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz
 <a id="method-capi_f0facdc64d9636b2"></a>
 ## `dmtxMatrix3LineSkewSideInv`
 
+Создать преобразование перекоса боковой линии (обратное)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1508,8 +1540,6 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz
 ```c
 extern void dmtxMatrix3LineSkewSideInv ( DmtxMatrix3 m , double b0 , double b1 , double sz )
 ```
-
-Создать преобразование перекоса боковой линии (обратное)
 
 **Результат:** void
 
@@ -1529,6 +1559,8 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input
 <a id="method-capi_d513c255d4a820c9"></a>
 ## `dmtxMatrix3LineSkewTop`
 
+Создать преобразование перекоса верхней линии
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1541,8 +1573,6 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input
 ```c
 extern void dmtxMatrix3LineSkewTop ( DmtxMatrix3 m , double b0 , double b1 , double sz )
 ```
-
-Создать преобразование перекоса верхней линии
 
 **Результат:** void
 
@@ -1576,6 +1606,8 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
 <a id="method-capi_dfe68026b2ed4295"></a>
 ## `dmtxMatrix3LineSkewTopInv`
 
+Создать преобразование перекоса верхней строки (обратное)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1588,8 +1620,6 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
 ```c
 extern void dmtxMatrix3LineSkewTopInv ( DmtxMatrix3 m , double b0 , double b1 , double sz )
 ```
-
-Создать преобразование перекоса верхней строки (обратное)
 
 **Результат:** void
 
@@ -1609,6 +1639,8 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_
 <a id="method-capi_3af9503dcb229e93"></a>
 ## `dmtxMatrix3Multiply`
 
+Умножьте две матрицы, чтобы создать третью
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1620,8 +1652,6 @@ image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_
 ```c
 extern void dmtxMatrix3Multiply ( DmtxMatrix3 mOut , DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 ```
-
-Умножьте две матрицы, чтобы создать третью
 
 **Результат:** void
 
@@ -1641,6 +1671,8 @@ image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
 <a id="method-capi_ee11bca1f4f5cc1b"></a>
 ## `dmtxMatrix3MultiplyBy`
 
+Умножьте две матрицы на месте
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1651,8 +1683,6 @@ image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
 ```c
 extern void dmtxMatrix3MultiplyBy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 ```
-
-Умножьте две матрицы на месте
 
 **Результат:** void
 
@@ -1672,6 +1702,8 @@ image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
 <a id="method-capi_a127f70923637aac"></a>
 ## `dmtxMatrix3Print`
 
+Распечатать содержимое матрицы в STDOUT
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1681,8 +1713,6 @@ image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
 ```c
 extern void dmtxMatrix3Print ( DmtxMatrix3 m )
 ```
-
-Распечатать содержимое матрицы в STDOUT
 
 **Результат:** void
 
@@ -1715,6 +1745,8 @@ if: hasItem
 <a id="method-capi_75bcf077e25771d9"></a>
 ## `dmtxMatrix3Rotate`
 
+Создать преобразование поворота
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1725,8 +1757,6 @@ if: hasItem
 ```c
 extern void dmtxMatrix3Rotate ( DmtxMatrix3 m , double angle )
 ```
-
-Создать преобразование поворота
 
 **Результат:** void
 
@@ -1753,6 +1783,8 @@ image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
 <a id="method-capi_43c2b81dd4cc312e"></a>
 ## `dmtxMatrix3Scale`
 
+Сгенерируйте матрицу преобразования масштаба
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1764,8 +1796,6 @@ image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
 ```c
 extern void dmtxMatrix3Scale ( DmtxMatrix3 m , double sx , double sy )
 ```
-
-Сгенерируйте матрицу преобразования масштаба
 
 **Результат:** void
 
@@ -1796,6 +1826,8 @@ image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
 <a id="method-capi_68ed74521f21ea13"></a>
 ## `dmtxMatrix3Shear`
 
+Сгенерируйте матрицу преобразования сдвига
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1807,8 +1839,6 @@ image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
 ```c
 extern void dmtxMatrix3Shear ( DmtxMatrix3 m , double shx , double shy )
 ```
-
-Сгенерируйте матрицу преобразования сдвига
 
 **Результат:** void
 
@@ -1832,6 +1862,8 @@ image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
 <a id="method-capi_36d1c3c63166b090"></a>
 ## `dmtxMatrix3Translate`
 
+Сгенерируйте матрицу преобразования перевода
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1843,8 +1875,6 @@ image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
 ```c
 extern void dmtxMatrix3Translate ( DmtxMatrix3 m , double tx , double ty )
 ```
-
-Сгенерируйте матрицу преобразования перевода
 
 **Результат:** void
 
@@ -1875,6 +1905,8 @@ image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
 <a id="method-capi_74bde690f89d3b5b"></a>
 ## `dmtxMatrix3VMultiply`
 
+Умножьте вектор и матрицу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1888,8 +1920,6 @@ image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
 ```c
 extern int dmtxMatrix3VMultiply ( DmtxVector2 * vOut , DmtxVector2 * vIn , DmtxMatrix3 m )
 ```
-
-Умножьте вектор и матрицу
 
 **Результат:** DmtxPass | DmtxFail
 
@@ -1909,6 +1939,8 @@ image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
 <a id="method-capi_f8603487c9610a5b"></a>
 ## `dmtxMatrix3VMultiplyBy`
 
+Умножьте вектор и матрицу на месте
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1921,8 +1953,6 @@ image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
 ```c
 extern int dmtxMatrix3VMultiplyBy ( DmtxVector2 * v , DmtxMatrix3 m )
 ```
-
-Умножьте вектор и матрицу на месте
 
 **Результат:** DmtxPass | DmtxFail
 
@@ -1942,6 +1972,8 @@ image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
 <a id="method-capi_c93e7f2e99869a44"></a>
 ## `dmtxMessageCreate`
 
+dmtxmessage.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1955,10 +1987,6 @@ image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
 extern DmtxMessage * dmtxMessageCreate ( int sizeIdx , int symbolFormat )
 ```
 
-dmtxmessage.c
-
-Выделить memory для сообщения
-
 **Результат:** Адрес выделенной memory
 
 **Форма вызова [`dmtxMessageCreate`](../image.lm2#L307):**
@@ -1966,6 +1994,13 @@ dmtxmessage.c
 ```lm2
 image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Выделить memory для сообщения
+
+</details>
 
 **Реализация C:** [dmtxmessage.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-24)
 
@@ -1976,6 +2011,8 @@ image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
 
 <a id="method-capi_927a26ee470651e3"></a>
 ## `dmtxMessageDestroy`
+
+Свободная memory, ранее выделенная для сообщения
 
 ### Аргументы
 
@@ -1988,8 +2025,6 @@ image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
 ```c
 extern DmtxPassFail dmtxMessageDestroy ( DmtxMessage * * msg )
 ```
-
-Свободная memory, ранее выделенная для сообщения
 
 **Результат:** void
 
@@ -2073,6 +2108,8 @@ image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
 <a id="method-capi_d4855e518f2adc86"></a>
 ## `dmtxRegionCreate`
 
+dmtxregion.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2085,10 +2122,6 @@ image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
 extern DmtxRegion * dmtxRegionCreate ( DmtxRegion * reg )
 ```
 
-dmtxregion.c
-
-Создать копию существующей структуры региона
-
 **Результат:** Инициализированная структура DmtxRegion
 
 **Форма вызова [`dmtxRegionCreate`](../image.lm2#L1154):**
@@ -2096,6 +2129,13 @@ dmtxregion.c
 ```lm2
 image\barcode\libdmtx\dmtxRegionCreate(input_reg)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создать копию существующей структуры региона
+
+</details>
 
 **Реализация C:** [dmtxregion.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-26)
 
@@ -2106,6 +2146,8 @@ image\barcode\libdmtx\dmtxRegionCreate(input_reg)
 
 <a id="method-capi_447baded7695bb22"></a>
 ## `dmtxRegionDestroy`
+
+Уничтожить структуру региона
 
 ### Аргументы
 
@@ -2118,8 +2160,6 @@ image\barcode\libdmtx\dmtxRegionCreate(input_reg)
 ```c
 extern DmtxPassFail dmtxRegionDestroy ( DmtxRegion * * reg )
 ```
-
-Уничтожить структуру региона
 
 **Результат:** void
 
@@ -2154,6 +2194,8 @@ ReadDmtxRegionDestroy:
 <a id="method-capi_ef01c140b85f1eb8"></a>
 ## `dmtxRegionFindNext`
 
+Найти следующий регион штрих-кода
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2166,8 +2208,6 @@ ReadDmtxRegionDestroy:
 ```c
 extern DmtxRegion * dmtxRegionFindNext ( DmtxDecode * dec , DmtxTime * timeout )
 ```
-
-Найти следующий регион штрих-кода
 
 **Результат:** Обнаруженный регион (если найден)
 
@@ -2187,6 +2227,8 @@ image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
 <a id="method-capi_259cd10453e5291b"></a>
 ## `dmtxRegionFindNextDeterministic`
 
+Найти следующий регион штрих-кода
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2199,8 +2241,6 @@ image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
 ```c
 extern DmtxRegion * dmtxRegionFindNextDeterministic ( DmtxDecode * dec , DmtxScanConstraint * constraint )
 ```
-
-Найти следующий регион штрих-кода
 
 **Результат:** Обнаруженный регион (если найден)
 
@@ -2220,6 +2260,8 @@ image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint
 <a id="method-capi_a9b465d6566b0973"></a>
 ## `dmtxRegionScanPixel`
 
+Сканируйте отдельный пиксель на наличие края штрих-кода
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2233,8 +2275,6 @@ image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint
 ```c
 extern DmtxRegion * dmtxRegionScanPixel ( DmtxDecode * dec , int x , int y )
 ```
-
-Сканируйте отдельный пиксель на наличие края штрих-кода
 
 **Результат:** Обнаруженный регион (если есть)
 
@@ -2320,6 +2360,8 @@ image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
 <a id="method-capi_c04bec1efa55465d"></a>
 ## `dmtxSymbolModuleStatus`
 
+dmtxsymbol.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2335,10 +2377,6 @@ image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
 extern int dmtxSymbolModuleStatus ( DmtxMessage * mapping , int sizeIdx , int row , int col )
 ```
 
-dmtxsymbol.c
-
-получает строку символа и столбец и возвращает статус. DmtxModuleOn / !DmtxModuleOn (DmtxModuleOff) DmtxModuleAssigned DmtxModuleVisited DmtxModuleData / !DmtxModuleData (DmtxModuleAlignment) строка и столбец выражаются в координатах символа, поэтому (0,0)  — пересечение "L"
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`dmtxSymbolModuleStatus`](../image.lm2#L924):**
@@ -2346,6 +2384,13 @@ dmtxsymbol.c
 ```lm2
 image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+получает строку символа и столбец и возвращает статус. DmtxModuleOn / !DmtxModuleOn (DmtxModuleOff) DmtxModuleAssigned DmtxModuleVisited DmtxModuleData / !DmtxModuleData (DmtxModuleAlignment) строка и столбец выражаются в координатах символа, поэтому (0,0)  — пересечение "L"
+
+</details>
 
 **Реализация C:** [dmtxplacemod.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxplacemod.c&lang=ru#line-26)
 
@@ -2356,6 +2401,8 @@ image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_r
 
 <a id="method-capi_47222952ff8675e3"></a>
 ## `dmtxTimeAdd`
+
+Добавьте миллисекунды ко времени t
 
 ### Аргументы
 
@@ -2369,8 +2416,6 @@ image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_r
 ```c
 extern DmtxTime dmtxTimeAdd ( DmtxTime t , long msec )
 ```
-
-Добавьте миллисекунды ко времени t
 
 **Результат:** Скорректированное время
 
@@ -2390,6 +2435,8 @@ image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
 <a id="method-capi_349fde8f40c73756"></a>
 ## `dmtxTimeExceeded`
 
+Определить, превышен ли полученный timeout
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2401,8 +2448,6 @@ image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
 ```c
 extern int dmtxTimeExceeded ( DmtxTime timeout )
 ```
-
-Определить, превышен ли полученный timeout
 
 **Результат:** 1 (правда) | 0 (ложь)
 
@@ -2434,6 +2479,8 @@ int: matches observed = expected
 <a id="method-capi_df5e28a86cfddacc"></a>
 ## `dmtxTimeNow`
 
+dmtxtime.c
+
 ### Аргументы
 
 Без аргументов.
@@ -2443,8 +2490,6 @@ int: matches observed = expected
 ```c
 extern DmtxTime dmtxTimeNow ( void )
 ```
-
-dmtxtime.c
 
 **Нативный результат:** `DmtxTime`.
 
@@ -2496,6 +2541,8 @@ image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
 <a id="method-capi_91c7ef2a7ef6cfcf"></a>
 ## `dmtxVector2AddTo`
 
+dmtxvector2.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2508,8 +2555,6 @@ image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
 ```c
 extern DmtxVector2 * dmtxVector2AddTo ( DmtxVector2 * v1 , const DmtxVector2 * v2 )
 ```
-
-dmtxvector2.c
 
 **Нативный результат:** `DmtxVector2 *`.
 
@@ -2789,6 +2834,8 @@ image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
 <a id="method-capi_55b1ffb777e83f32"></a>
 ## `dmtxVersion`
 
+Используйте #include, чтобы объединить отдельные исходные файлы .c в один объединенный файл во время предварительной обработки. Это позволяет организовать проект в файлах с одинаковой функциональностью, сохраняя при этом чистое namespace. В частности, внутренние function могут быть статическими без потери возможности доступа к ним "externally" из других исходных файлов в этом списке.
+
 ### Аргументы
 
 Без аргументов.
@@ -2798,8 +2845,6 @@ image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
 ```c
 extern char * dmtxVersion ( void )
 ```
-
-Используйте #include, чтобы объединить отдельные исходные файлы .c в один объединенный файл во время предварительной обработки. Это позволяет организовать проект в файлах с одинаковой функциональностью, сохраняя при этом чистое namespace. В частности, внутренние function могут быть статическими без потери возможности доступа к ним "externally" из других исходных файлов в этом списке.
 
 **Нативный результат:** `char *`.
 
@@ -2831,6 +2876,8 @@ int: hasAddress address != 0
 <a id="method-capi_b51ca44463021d88"></a>
 ## `getSizeIdxFromSymbolDimension`
 
+Получить index символа из строк и столбцов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2843,8 +2890,6 @@ int: hasAddress address != 0
 ```c
 extern int getSizeIdxFromSymbolDimension ( int rows , int cols )
 ```
-
-Получить index символа из строк и столбцов
 
 **Результат:** Значение sizeIdx
 

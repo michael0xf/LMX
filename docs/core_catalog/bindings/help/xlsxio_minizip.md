@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_543c76eec78cad8d"></a>
 ## `call_zopen64`
 
+#define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -51,10 +53,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * filename , int mode )
 ```
 
-#define ZSEEK64(filefunc,filestream,pos,mode) ((*((filefunc).zseek64_file)) ((filefunc).opaque,filestream,pos,mode))
-
-In darwin and perhaps other BSD variants off_t is a 64 bit value, hence no need for specific 64 bit functions
-
 **Native result:** `voidpf`.
 
 **Call shape [`call_zopen64`](../archive.lm2#L10940):**
@@ -62,6 +60,13 @@ In darwin and perhaps other BSD variants off_t is a 64 bit value, hence no need 
 ```lm2
 archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+In darwin and perhaps other BSD variants off_t is a 64 bit value, hence no need for specific 64 bit functions
+
+</details>
 
 **C implementation:** [ioapi.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-31)
 
@@ -222,6 +227,8 @@ Source: [ioapi.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e62997b436c6391e"></a>
 ## `unzClose`
 
+Open a Zip file, like unz64Open, but provide a set of file low level API for read/write the zip file (see ioapi.h)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -233,13 +240,6 @@ Source: [ioapi.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 extern int ZEXPORT unzClose ( unzFile file )
 ```
-
-Open a Zip file, like unz64Open, but provide a set of file low level API for read/write the zip file (see ioapi.h)
-
-Close a ZipFile opened with unzOpen.
-If there is files inside the .Zip opened with unzOpenCurrentFile (see later),
-these files MUST be closed with unzCloseCurrentFile before call unzClose.
-return UNZ_OK if there is no problem.
 
 **Native result:** `int`.
 
@@ -261,6 +261,16 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Close a ZipFile opened with unzOpen.
+If there is files inside the .Zip opened with unzOpenCurrentFile (see later),
+these files MUST be closed with unzCloseCurrentFile before call unzClose.
+return UNZ_OK if there is no problem.
+
+</details>
+
 **C implementation:** [unzip.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-668)
 
 Source: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L663) · [unzip.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L194) · [unzip.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L199)
@@ -270,6 +280,8 @@ Source: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_060bf366faa7d41b"></a>
 ## `unzCloseCurrentFile`
+
+Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
 
 ### Arguments
 
@@ -283,11 +295,6 @@ Source: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
 ```
 
-Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
-
-Close the file in zip opened with unzOpenCurrentFile
-Return UNZ_CRCERROR if all the file was read but the CRC is not good
-
 **Native result:** `int`.
 
 **Call shape [`unzCloseCurrentFile`](../archive.lm2#L11707):**
@@ -295,6 +302,14 @@ Return UNZ_CRCERROR if all the file was read but the CRC is not good
 ```lm2
 archive\minizip\unzCloseCurrentFile(input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Close the file in zip opened with unzOpenCurrentFile
+Return UNZ_CRCERROR if all the file was read but the CRC is not good
+
+</details>
 
 **C implementation:** [unzip.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1867)
 
@@ -343,6 +358,8 @@ Source: [unzip.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e4570cbb5862b97d"></a>
 ## `unzGetCurrentFileInfo64`
 
+Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -362,8 +379,6 @@ Source: [unzip.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pfile_info , char * szFileName , uLong fileNameBufferSize , void * extraField , uLong extraFieldBufferSize , char * szComment , uLong commentBufferSize )
 ```
 
-Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
-
 **Native result:** `int`.
 
 **Call shape [`unzGetCurrentFileInfo64`](../archive.lm2#L11130):**
@@ -382,6 +397,8 @@ Source: [unzip.c:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_fa8be89d24bf47e5"></a>
 ## `unzGetCurrentFileZStreamPos64`
 
+Addition for GDAL : START
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -393,8 +410,6 @@ Source: [unzip.c:1003](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )
 ```
-
-Addition for GDAL : START
 
 **Native result:** `ZPOS64_T`.
 
@@ -445,6 +460,8 @@ Source: [unzip.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_96ab2e37489b222f"></a>
 ## `unzGetFilePos64`
 
+typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset in file ZPOS64_T num_of_file; // # of file } unz_file_pos;
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -457,8 +474,6 @@ Source: [unzip.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )
 ```
-
-typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset in file ZPOS64_T num_of_file; // # of file } unz_file_pos;
 
 **Native result:** `int`.
 
@@ -478,6 +493,8 @@ Source: [unzip.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_e1c12f37dd13b9a3"></a>
 ## `unzGetGlobalComment`
 
+Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -492,12 +509,6 @@ Source: [unzip.c:1178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong uSizeBuf )
 ```
 
-Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
-
-Get the global comment string of the ZipFile, in the szComment buffer.
-uSizeBuf is the size of the szComment buffer.
-return the number of byte copied or an error code <0
-
 **Native result:** `int`.
 
 **Call shape [`unzGetGlobalComment`](../archive.lm2#L11039):**
@@ -505,6 +516,15 @@ return the number of byte copied or an error code <0
 ```lm2
 archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Get the global comment string of the ZipFile, in the szComment buffer.
+uSizeBuf is the size of the szComment buffer.
+return the number of byte copied or an error code <0
+
+</details>
 
 **C implementation:** [unzip.c:1913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1913)
 
@@ -515,6 +535,8 @@ Source: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_b6d41243e73d8c91"></a>
 ## `unzGetGlobalInfo`
+
+Close a ZipFile opened with unzOpen. If there is files inside the .Zip opened with unzOpenCurrentFile (see later), these files MUST be closed with unzCloseCurrentFile before call unzClose. return UNZ_OK if there is no problem.
 
 ### Arguments
 
@@ -528,8 +550,6 @@ Source: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_info )
 ```
-
-Close a ZipFile opened with unzOpen. If there is files inside the .Zip opened with unzOpenCurrentFile (see later), these files MUST be closed with unzCloseCurrentFile before call unzClose. return UNZ_OK if there is no problem.
 
 **Native result:** `int`.
 
@@ -549,6 +569,8 @@ Source: [unzip.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_466001e5c810b993"></a>
 ## `unzGetGlobalInfo64`
 
+Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -561,8 +583,6 @@ Source: [unzip.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglobal_info )
 ```
-
-Write info about the ZipFile in the *pglobal_info structure. No preparation of the structure is needed return UNZ_OK if there is no problem.
 
 **Native result:** `int`.
 
@@ -582,6 +602,8 @@ Source: [unzip.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_0b2b96eeee1a3952"></a>
 ## `unzGetLocalExtrafield`
 
+return 1 if the end of file was reached, 0 elsewhere
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -596,7 +618,16 @@ Source: [unzip.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned len )
 ```
 
-return 1 if the end of file was reached, 0 elsewhere
+**Native result:** `int`.
+
+**Call shape [`unzGetLocalExtrafield`](../archive.lm2#L11228):**
+
+```lm2
+archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Read extra field from the current file (opened by unzOpenCurrentFile)
 This is the local-header version of the extra field (sometimes, there is
@@ -609,13 +640,7 @@ buf.
 the return value is the number of bytes copied in buf, or (if <0)
 the error code
 
-**Native result:** `int`.
-
-**Call shape [`unzGetLocalExtrafield`](../archive.lm2#L11228):**
-
-```lm2
-archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
-```
+</details>
 
 **C implementation:** [unzip.c:1820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1820)
 
@@ -657,6 +682,8 @@ Source: [unzip.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_696813c9ed34092e"></a>
 ## `unzGetOffset64`
 
+Get the current file offset
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -669,10 +696,6 @@ Source: [unzip.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
 ```
 
-Get the current file offset
-
-Additions by RX '2004
-
 **Native result:** `ZPOS64_T`.
 
 **Call shape [`unzGetOffset64`](../archive.lm2#L11683):**
@@ -680,6 +703,13 @@ Additions by RX '2004
 ```lm2
 archive\minizip\unzGetOffset64(input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Additions by RX '2004
+
+</details>
 
 **C implementation:** [unzip.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1940)
 
@@ -753,6 +783,8 @@ Source: [unzip.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_d0f4c7de13fd12e0"></a>
 ## `unzGoToFirstFile`
 
+Unzip package allow you browse the directory of the zipfile
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -765,11 +797,6 @@ Source: [unzip.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 extern int ZEXPORT unzGoToFirstFile ( unzFile file )
 ```
 
-Unzip package allow you browse the directory of the zipfile
-
-Set the current file of the zipfile to the first file.
-return UNZ_OK if there is no problem
-
 **Native result:** `int`.
 
 **Call shape [`unzGoToFirstFile`](../archive.lm2#L11713):**
@@ -777,6 +804,14 @@ return UNZ_OK if there is no problem
 ```lm2
 archive\minizip\unzGoToFirstFile(input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set the current file of the zipfile to the first file.
+return UNZ_OK if there is no problem
+
+</details>
 
 **C implementation:** [unzip.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1060)
 
@@ -787,6 +822,8 @@ Source: [unzip.c:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_a7d25b7166257f0e"></a>
 ## `unzGoToNextFile`
+
+Set the current file of the zipfile to the first file. return UNZ_OK if there is no problem
 
 ### Arguments
 
@@ -800,12 +837,6 @@ Source: [unzip.c:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 extern int ZEXPORT unzGoToNextFile ( unzFile file )
 ```
 
-Set the current file of the zipfile to the first file. return UNZ_OK if there is no problem
-
-Set the current file of the zipfile to the next file.
-return UNZ_OK if there is no problem
-return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
-
 **Native result:** `int`.
 
 **Call shape [`unzGoToNextFile`](../archive.lm2#L11719):**
@@ -813,6 +844,15 @@ return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
 ```lm2
 archive\minizip\unzGoToNextFile(input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Set the current file of the zipfile to the next file.
+return UNZ_OK if there is no problem
+return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
+
+</details>
 
 **C implementation:** [unzip.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1080)
 
@@ -823,6 +863,8 @@ Source: [unzip.c:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_66e0e9bcdded63f0"></a>
 ## `unzLocateFile`
+
+Set the current file of the zipfile to the next file. return UNZ_OK if there is no problem return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
 
 ### Arguments
 
@@ -838,11 +880,6 @@ Source: [unzip.c:1075](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 extern int ZEXPORT unzLocateFile ( unzFile file , const char * szFileName , int iCaseSensitivity )
 ```
 
-Set the current file of the zipfile to the next file. return UNZ_OK if there is no problem return UNZ_END_OF_LIST_OF_FILE if the actual file was the latest.
-
-Try locate the file szFileName in the zipfile.
-For the iCaseSensitivity signification, see unzStringFileNameCompare
-
 **Result:** UNZ_OK if the file is found. It becomes the current file.
 UNZ_END_OF_LIST_OF_FILE if the file is not found
 
@@ -851,6 +888,14 @@ UNZ_END_OF_LIST_OF_FILE if the file is not found
 ```lm2
 archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Try locate the file szFileName in the zipfile.
+For the iCaseSensitivity signification, see unzStringFileNameCompare
+
+</details>
 
 **C implementation:** [unzip.c:1112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1112)
 
@@ -861,6 +906,8 @@ Source: [unzip.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_7ffb05db4a74ddd6"></a>
 ## `unzOpen`
+
+Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
 
 ### Arguments
 
@@ -873,8 +920,6 @@ Source: [unzip.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern unzFile ZEXPORT unzOpen ( const char * path )
 ```
-
-Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
 
 **Native result:** `unzFile`.
 
@@ -894,6 +939,8 @@ Source: [unzip.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_26f05af6945b412b"></a>
 ## `unzOpen2`
 
+Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip".
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -907,8 +954,6 @@ Source: [unzip.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_filefunc_def )
 ```
 
-Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip". If the zipfile cannot be opened (file don't exist or in not valid), the return value is NULL. Else, the return value is a unzFile Handle, usable with other function of this unzip package. the "64" function take a const void* pointer, because the path is just the value passed to the open64_file_func callback. Under Windows, if UNICODE is defined, using fill_fopen64_filefunc, the path is a pointer to a wide unicode string (LPCTSTR is LPCWSTR), so const char* does not describe the reality
-
 **Native result:** `unzFile`.
 
 **Call shape [`unzOpen2`](../archive.lm2#L10852):**
@@ -916,6 +961,13 @@ Open a Zip file. path contain the full pathname (by example, on a Windows XP com
 ```lm2
 archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Open a Zip file. path contain the full pathname (by example, on a Windows XP computer "c:\\zlib\\zlib113.zip" or on an Unix computer "zlib/zlib113.zip". If the zipfile cannot be opened (file don't exist or in not valid), the return value is NULL. Else, the return value is a unzFile Handle, usable with other function of this unzip package. the "64" function take a const void* pointer, because the path is just the value passed to the open64_file_func callback. Under Windows, if UNICODE is defined, using fill_fopen64_filefunc, the path is a pointer to a wide unicode string (LPCTSTR is LPCWSTR), so const char* does not describe the reality
+
+</details>
 
 **C implementation:** [unzip.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-628)
 
@@ -926,6 +978,8 @@ Source: [unzip.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_0cef6383b6d85974"></a>
 ## `unzOpen2_64`
+
+Open a Zip file, like unzOpen, but provide a set of file low level API for read/write the zip file (see ioapi.h)
 
 ### Arguments
 
@@ -939,8 +993,6 @@ Source: [unzip.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * pzlib_filefunc_def )
 ```
-
-Open a Zip file, like unzOpen, but provide a set of file low level API for read/write the zip file (see ioapi.h)
 
 **Native result:** `unzFile`.
 
@@ -990,6 +1042,8 @@ Source: [unzip.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_92019bb2d44087d9"></a>
 ## `unzOpenCurrentFile`
 
+for reading the content of the current zipfile, you can open it, read data from it, and close it (you can close it before reading all the file)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1001,8 +1055,6 @@ Source: [unzip.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 extern int ZEXPORT unzOpenCurrentFile ( unzFile file )
 ```
-
-for reading the content of the current zipfile, you can open it, read data from it, and close it (you can close it before reading all the file)
 
 **Native result:** `int`.
 
@@ -1022,6 +1074,8 @@ Source: [unzip.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_4bb39c54ace803a6"></a>
 ## `unzOpenCurrentFile2`
 
+Open for reading data the current file in the zipfile. password is a crypting password If there is no error, the return value is UNZ_OK.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1036,8 +1090,6 @@ Source: [unzip.h:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * level , int raw )
 ```
-
-Open for reading data the current file in the zipfile. password is a crypting password If there is no error, the return value is UNZ_OK.
 
 **Native result:** `int`.
 
@@ -1057,6 +1109,8 @@ Source: [unzip.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_783ed20d27140428"></a>
 ## `unzOpenCurrentFile3`
 
+Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1073,11 +1127,6 @@ Source: [unzip.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * level , int raw , const char * password )
 ```
 
-Same than unzOpenCurrentFile, but open for read raw the file (not uncompress) if raw==1 method will receive method of compression, *level will receive level of compression note : you can set level parameter as NULL (if you did not want known level, but you CANNOT set method parameter as NULL
-
-Open for reading data the current file in the zipfile.
-If there is no error and the file is opened, the return value is UNZ_OK.
-
 **Native result:** `int`.
 
 **Call shape [`unzOpenCurrentFile3`](../archive.lm2#L11090):**
@@ -1085,6 +1134,14 @@ If there is no error and the file is opened, the return value is UNZ_OK.
 ```lm2
 archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Open for reading data the current file in the zipfile.
+If there is no error and the file is opened, the return value is UNZ_OK.
+
+</details>
 
 **C implementation:** [unzip.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1340)
 
@@ -1095,6 +1152,8 @@ Source: [unzip.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_ef97593434351b20"></a>
 ## `unzOpenCurrentFilePassword`
+
+Open for reading data the current file in the zipfile. If there is no error, the return value is UNZ_OK.
 
 ### Arguments
 
@@ -1108,8 +1167,6 @@ Source: [unzip.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * password )
 ```
-
-Open for reading data the current file in the zipfile. If there is no error, the return value is UNZ_OK.
 
 **Native result:** `int`.
 
@@ -1129,6 +1186,8 @@ Source: [unzip.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_09af489c1808d665"></a>
 ## `unzReadCurrentFile`
 
+Close the file in zip opened with unzOpenCurrentFile Return UNZ_CRCERROR if all the file was read but the CRC is not good
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1143,7 +1202,16 @@ Source: [unzip.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 extern int ZEXPORT unzReadCurrentFile ( unzFile file , voidp buf , unsigned len )
 ```
 
-Close the file in zip opened with unzOpenCurrentFile Return UNZ_CRCERROR if all the file was read but the CRC is not good
+**Native result:** `int`.
+
+**Call shape [`unzReadCurrentFile`](../archive.lm2#L11237):**
+
+```lm2
+archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Read bytes from the current file.
 buf contain buffer where data must be copied
@@ -1154,13 +1222,7 @@ return 0 if the end of file was reached
 return <0 with error code if there is an error
 (UNZ_ERRNO for IO error, or zLib error for uncompress error)
 
-**Native result:** `int`.
-
-**Call shape [`unzReadCurrentFile`](../archive.lm2#L11237):**
-
-```lm2
-archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
-```
+</details>
 
 **C implementation:** [unzip.c:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1549)
 
@@ -1171,6 +1233,8 @@ Source: [unzip.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_8eee807b56a7a573"></a>
 ## `unzRepair`
+
+Repair a ZIP file (missing central directory)
 
 ### Arguments
 
@@ -1187,8 +1251,6 @@ Source: [unzip.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const char * fileOutTmp , uLong * nRecovered , uLong * bytesRecovered )
 ```
-
-Repair a ZIP file (missing central directory)
 
 **Native result:** `int`.
 
@@ -1239,6 +1301,8 @@ Source: [unzip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_97d995308904cca8"></a>
 ## `unzSetOffset64`
 
+Set the current file offset
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1251,8 +1315,6 @@ Source: [unzip.h:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )
 ```
-
-Set the current file offset
 
 **Native result:** `int`.
 
@@ -1272,6 +1334,8 @@ Source: [unzip.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_7663e78276659375"></a>
 ## `unzStringFileNameCompare`
 
+Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1285,8 +1349,6 @@ Source: [unzip.h:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const char * fileName2 , int iCaseSensitivity )
 ```
-
-Compare two filenames (fileName1,fileName2). If iCaseSensitivity = 1, comparison is case sensitive (like strcmp) If iCaseSensitivity = 2, comparison is not case sensitive (like strcmpi or strcasecmp) If iCaseSensitivity = 0, case sensitivity is default of your operating system (like 1 on Unix, 2 on Windows)
 
 **Native result:** `int`.
 
@@ -1306,6 +1368,8 @@ Source: [unzip.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_1ee9a514ffe55428"></a>
 ## `unzeof`
 
+Give the current position in uncompressed data
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1318,10 +1382,6 @@ Source: [unzip.c:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 extern int ZEXPORT unzeof ( unzFile file )
 ```
 
-Give the current position in uncompressed data
-
-return 1 if the end of file was reached, 0 elsewhere
-
 **Native result:** `int`.
 
 **Call shape [`unzeof`](../archive.lm2#L11732):**
@@ -1329,6 +1389,13 @@ return 1 if the end of file was reached, 0 elsewhere
 ```lm2
 archive\minizip\unzeof(input_file)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+return 1 if the end of file was reached, 0 elsewhere
+
+</details>
 
 **C implementation:** [unzip.c:1789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1789)
 
@@ -1339,6 +1406,8 @@ Source: [unzip.c:1786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_77e0ca4e49272a13"></a>
 ## `unztell`
+
+Read bytes from the current file (opened by unzOpenCurrentFile) buf contain buffer where data must be copied len the size of buf.
 
 ### Arguments
 
@@ -1352,7 +1421,16 @@ Source: [unzip.c:1786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 extern z_off_t ZEXPORT unztell ( unzFile file )
 ```
 
-Read bytes from the current file (opened by unzOpenCurrentFile) buf contain buffer where data must be copied len the size of buf.
+**Native result:** `z_off_t`.
+
+**Call shape [`unztell`](../archive.lm2#L11752):**
+
+```lm2
+archive\minizip\unztell(input_file)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 return the number of byte copied if some bytes are copied
 return 0 if the end of file was reached
@@ -1361,13 +1439,7 @@ return <0 with error code if there is an error
 
 Give the current position in uncompressed data
 
-**Native result:** `z_off_t`.
-
-**Call shape [`unztell`](../archive.lm2#L11752):**
-
-```lm2
-archive\minizip\unztell(input_file)
-```
+</details>
 
 **C implementation:** [unzip.c:1756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1756)
 
@@ -1409,6 +1481,8 @@ Source: [unzip.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_117b749d313fa3eb"></a>
 ## `zipAlreadyThere`
 
+Return 0 if name is not in the central directory so far, 1 if it is, -1 if the central directory is invalid, -2 if out of memory, or ZIP_PARAMERROR if file is NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1421,8 +1495,6 @@ Source: [unzip.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )
 ```
-
-Return 0 if name is not in the central directory so far, 1 if it is, -1 if the central directory is invalid, -2 if out of memory, or ZIP_PARAMERROR if file is NULL.
 
 **Native result:** `int`.
 
@@ -1442,6 +1514,8 @@ Source: [zip.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_b6ce2a1878178583"></a>
 ## `zipClose`
 
+Close the current file in the zipfile, for file opened with parameter raw=1 in zipOpenNewFileInZip2 uncompressed_size and crc32 are value for the uncompressed size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1454,8 +1528,6 @@ Source: [zip.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )
 ```
-
-Close the current file in the zipfile, for file opened with parameter raw=1 in zipOpenNewFileInZip2 uncompressed_size and crc32 are value for the uncompressed size
 
 **Native result:** `int`.
 
@@ -1475,6 +1547,8 @@ Source: [zip.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_ba5531c475088d1b"></a>
 ## `zipCloseFileInZip`
 
+Write data in the zipfile
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1486,8 +1560,6 @@ Source: [zip.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 extern int ZEXPORT zipCloseFileInZip ( zipFile file )
 ```
-
-Write data in the zipfile
 
 **Native result:** `int`.
 
@@ -1507,6 +1579,8 @@ Source: [zip.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_33523d0cb3332d3e"></a>
 ## `zipCloseFileInZipRaw`
 
+Close the current file in the zipfile
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1520,8 +1594,6 @@ Source: [zip.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size , uLong crc32 )
 ```
-
-Close the current file in the zipfile
 
 **Native result:** `int`.
 
@@ -1604,6 +1676,8 @@ Source: [zip.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_e6d33797337cf63e"></a>
 ## `zipOpen2`
 
+Note : there is no delete function into a zipfile. If you want delete file into a zipfile, you must open a zipfile, and create another Of course, you can use RAW reading and writing to copy the file you did not want delete
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1618,8 +1692,6 @@ Source: [zip.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc * globalcomment , zlib_filefunc_def * pzlib_filefunc_def )
 ```
-
-Note : there is no delete function into a zipfile. If you want delete file into a zipfile, you must open a zipfile, and create another Of course, you can use RAW reading and writing to copy the file you did not want delete
 
 **Native result:** `zipFile`.
 
@@ -1775,6 +1847,8 @@ Source: [zip.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_84de1cc0699c54b6"></a>
 ## `zipOpenNewFileInZip2`
 
+Open a file in the ZIP for writing. zipfi contain supplemental information if extrafield_local!=NULL and size_extrafield_local>0, extrafield_local contains the extrafield data for the local header if extrafield_global!=NULL and size_extrafield_global>0, extrafield_global contains the extrafield data for the global header size_extrafield_local and size_extrafield_global are limited to 65535 by the format, or less depending on the presence of Zip64 subfields -- size_extrafield_local needs to leave room for a 20-byte Zip64 subfield if zip64 is true, and size_extrafield_global needs to leave room for a 12 to 28 byte Zip64 subfield in case the offset or length exceeds 2^32-1 if comment != NULL, comment contains the comment string method contains the compression method (0 for store, Z_DEFLATED for deflate) level contains the level of compression (can be Z_DEFAULT_COMPRESSION) zip64 is set to 1 if a zip64 extended information block should be added to the local file header. this MUST be '1' if the uncompressed size is >= 0xffffffff.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1797,8 +1871,6 @@ Source: [zip.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw )
 ```
 
-Open a file in the ZIP for writing. zipfi contain supplemental information if extrafield_local!=NULL and size_extrafield_local>0, extrafield_local contains the extrafield data for the local header if extrafield_global!=NULL and size_extrafield_global>0, extrafield_global contains the extrafield data for the global header size_extrafield_local and size_extrafield_global are limited to 65535 by the format, or less depending on the presence of Zip64 subfields -- size_extrafield_local needs to leave room for a 20-byte Zip64 subfield if zip64 is true, and size_extrafield_global needs to leave room for a 12 to 28 byte Zip64 subfield in case the offset or length exceeds 2^32-1 if comment != NULL, comment contains the comment string method contains the compression method (0 for store, Z_DEFLATED for deflate) level contains the level of compression (can be Z_DEFAULT_COMPRESSION) zip64 is set to 1 if a zip64 extended information block should be added to the local file header. this MUST be '1' if the uncompressed size is >= 0xffffffff.
-
 **Native result:** `int`.
 
 **Call shape [`zipOpenNewFileInZip2`](../archive.lm2#L11430):**
@@ -1806,6 +1878,13 @@ Open a file in the ZIP for writing. zipfi contain supplemental information if ex
 ```lm2
 archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Open a file in the ZIP for writing. zipfi contain supplemental information if extrafield_local!=NULL and size_extrafield_local>0, extrafield_local contains the extrafield data for the local header if extrafield_global!=NULL and size_extrafield_global>0, extrafield_global contains the extrafield data for the global header size_extrafield_local and size_extrafield_global are limited to 65535 by the format, or less depending on the presence of Zip64 subfields -- size_extrafield_local needs to leave room for a 20-byte Zip64 subfield if zip64 is true, and size_extrafield_global needs to leave room for a 12 to 28 byte Zip64 subfield in case the offset or length exceeds 2^32-1 if comment != NULL, comment contains the comment string method contains the compression method (0 for store, Z_DEFLATED for deflate) level contains the level of compression (can be Z_DEFAULT_COMPRESSION) zip64 is set to 1 if a zip64 extended information block should be added to the local file header. this MUST be '1' if the uncompressed size is >= 0xffffffff.
+
+</details>
 
 **C implementation:** [zip.c:1542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1542)
 
@@ -1858,6 +1937,8 @@ Source: [zip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_0a60ca66d565f827"></a>
 ## `zipOpenNewFileInZip3`
 
+Same than zipOpenNewFileInZip, except if raw=1, we write raw file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1884,8 +1965,6 @@ Source: [zip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting )
 ```
-
-Same than zipOpenNewFileInZip, except if raw=1, we write raw file
 
 **Native result:** `int`.
 
@@ -1951,6 +2030,8 @@ Source: [zip.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_1a19b90f198dc304"></a>
 ## `zipOpenNewFileInZip4`
 
+Same than zipOpenNewFileInZip2, except windowBits,memLevel,,strategy : see parameter strategy in deflateInit2
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1980,8 +2061,6 @@ Source: [zip.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase )
 ```
 
-Same than zipOpenNewFileInZip2, except windowBits,memLevel,,strategy : see parameter strategy in deflateInit2
-
 **Native result:** `int`.
 
 **Call shape [`zipOpenNewFileInZip4`](../archive.lm2#L11364):**
@@ -1999,6 +2078,8 @@ Source: [zip.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 
 <a id="method-capi_3ef6beb11dd92c2a"></a>
 ## `zipOpenNewFileInZip4_64`
+
+NOTE. When writing RAW the ZIP64 extended information in extrafield_local and extrafield_global needs to be stripped before calling this function it can be done with zipRemoveExtraInfoBlock
 
 ### Arguments
 
@@ -2030,11 +2111,6 @@ Source: [zip.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filename , const zip_fileinfo * zipfi , const void * extrafield_local , uInt size_extrafield_local , const void * extrafield_global , uInt size_extrafield_global , const char * comment , int method , int level , int raw , int windowBits , int memLevel , int strategy , const char * password , uLong crcForCrypting , uLong versionMadeBy , uLong flagBase , int zip64 )
 ```
 
-NOTE. When writing RAW the ZIP64 extended information in extrafield_local and extrafield_global needs to be stripped before calling this function it can be done with zipRemoveExtraInfoBlock
-
-It is not done here because then we need to realloc a new buffer since parameters are 'const' and I want to minimize
-unnecessary allocations.
-
 **Native result:** `int`.
 
 **Call shape [`zipOpenNewFileInZip4_64`](../archive.lm2#L11507):**
@@ -2042,6 +2118,14 @@ unnecessary allocations.
 ```lm2
 archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+It is not done here because then we need to realloc a new buffer since parameters are 'const' and I want to minimize
+unnecessary allocations.
+
+</details>
 
 **C implementation:** [zip.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1275)
 
@@ -2093,6 +2177,8 @@ Source: [zip.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_23b4d34b529f338e"></a>
 ## `zipRemoveExtraInfoBlock`
 
+Close the zipfile
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2106,8 +2192,6 @@ Source: [zip.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , short sHeader )
 ```
-
-Close the zipfile
 
 **Native result:** `int`.
 
@@ -2127,6 +2211,8 @@ Source: [zip.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_47af86519d9a5e47"></a>
 ## `zipWriteInFileInZip`
 
+Same than zipOpenNewFileInZip4, except versionMadeBy : value for Version made by field flag : value for flag field (compression level info will be added)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2140,8 +2226,6 @@ Source: [zip.h:349](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsigned len )
 ```
-
-Same than zipOpenNewFileInZip4, except versionMadeBy : value for Version made by field flag : value for flag field (compression level info will be added)
 
 **Native result:** `int`.
 

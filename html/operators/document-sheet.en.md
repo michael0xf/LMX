@@ -153,6 +153,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1311)
 
   Source: [xlsxio_read.h:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L235) · [xlsxio_read.h:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L239)
@@ -170,6 +177,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1306)
 
@@ -191,6 +205,14 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+  sa: xlsxioread_free()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1525)
 
   Source: [xlsxio_read.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L270) · [xlsxio_read.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L276)
@@ -210,6 +232,14 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+  sa: xlsxioread_sheet_next_cell()
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1634)
 
@@ -231,6 +261,14 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+  sa: xlsxioread_sheet_next_cell()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1623)
 
   Source: [xlsxio_read.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L297) · [xlsxio_read.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L304)
@@ -250,6 +288,14 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+  sa: xlsxioread_sheet_next_cell()
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1607)
 
@@ -271,6 +317,15 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+  sa: xlsxioread_sheet_next_cell()
+  sa: xlsxioread_free()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1595)
 
   Source: [xlsxio_read.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L278) · [xlsxio_read.h:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L286)
@@ -291,6 +346,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1502)
 
   Source: [xlsxio_read.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L263) · [xlsxio_read.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L268)
@@ -308,6 +370,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_next_row()
+
+  </details>
 
   **C implementation:** [xlsxio_write.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1054)
 
@@ -327,6 +396,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_next_row()
+
+  </details>
+
   **C implementation:** [xlsxio_write.c:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1049)
 
   Source: [xlsxio_write.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L140) · [xlsxio_write.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L145)
@@ -344,6 +420,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_next_row()
+
+  </details>
 
   **C implementation:** [xlsxio_write.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1044)
 
@@ -363,6 +446,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_next_row()
+
+  </details>
+
   **C implementation:** [xlsxio_write.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1032)
 
   Source: [xlsxio_write.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L126) · [xlsxio_write.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L131)
@@ -380,6 +470,14 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_next_row()
+  sa: xlsxiowrite_set_detection_rows()
+
+  </details>
 
   **C implementation:** [xlsxio_write.c:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1015)
 
@@ -399,6 +497,23 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Windows (And Mac Office 2011+):
+
+  Unix Timestamp = (Excel Timestamp - 25569) * 86400
+  Excel Timestamp = (Unix Timestamp / 86400) + 25569
+
+  MAC OS X (pre Office 2011):
+
+  Unix Timestamp = (Excel Timestamp - 24107) * 86400
+  Excel Timestamp = (Unix Timestamp / 86400) + 24107
+
+  sa: xlsxiowrite_add_cell_string()
+
+  </details>
+
   **C implementation:** [xlsxio_write.c:1071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1071)
 
   Source: [xlsxio_write.c:1059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_write.c#L1059) · [xlsxio_write.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L154)
@@ -416,6 +531,14 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_add_column()
+  sa: xlsxiowrite_next_row()
+
+  </details>
 
   **C implementation:** [xlsxio_write.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-998)
 
@@ -447,6 +570,13 @@ A cell holds a value and format; a row contains cells. XLSX I/O reports one-base
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_next_row()
+
+  </details>
 
   **C implementation:** [xlsxio_write.c:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-1010)
 
@@ -543,6 +673,15 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  list all worksheets
+
+  sa: xlsxioread_list_sheets_callback_fn
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-804)
 
   Source: [xlsxio_read.c:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_read.c#L803) · [xlsxio_read.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L136)
@@ -561,6 +700,13 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1486)
 
   Source: [xlsxio_read.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L257) · [xlsxio_read.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L261)
@@ -578,6 +724,13 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_open()
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1316)
 
@@ -599,6 +752,14 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_close()
+  sa: xlsxioread_open()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1471)
 
   Source: [xlsxio_read.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L247) · [xlsxio_read.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L255)
@@ -616,6 +777,13 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheetlist_open()
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1439)
 
@@ -649,6 +817,13 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheetlist_open()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1456)
 
   Source: [xlsxio_read.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L217) · [xlsxio_read.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L222)
@@ -666,6 +841,14 @@ A workbook contains sheets that can be listed and opened by name. Streaming read
   ```lm2
   document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheetlist_close()
+  sa: xlsxioread_open()
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:1408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1408)
 
@@ -1091,6 +1274,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxioread_close(input_handle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_open()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-646)
 
   Source: [xlsxio_read.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L120) · [xlsxio_read.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L124)
@@ -1108,6 +1298,14 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxioread_free(input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_sheet_next_cell()
+  sa: xlsxioread_sheet_next_cell_string()
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1650)
 
@@ -1127,6 +1325,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_get_version_string()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-140)
 
   Source: [xlsxio_read.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L80) · [xlsxio_read.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L86)
@@ -1142,6 +1347,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   **Result:** version string
 
   **Call form `xlsxioread_get_version_string`:** C99 f() does not establish the argument contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_get_version()
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-150)
 
@@ -1163,6 +1375,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxioread_open(input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_close()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-379)
 
   Source: [xlsxio_read.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L97) · [xlsxio_read.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L102)
@@ -1182,6 +1401,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_close()
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-464)
 
@@ -1203,6 +1429,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_close()
+
+  </details>
+
   **C implementation:** [xlsxio_read.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-605)
 
   Source: [xlsxio_read.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L111) · [xlsxio_read.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_read.h#L118)
@@ -1222,6 +1455,14 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxioread_process_row_callback_fn
+  sa: xlsxioread_process_cell_callback_fn
+
+  </details>
 
   **C implementation:** [xlsxio_read.c:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=en#line-1321)
 
@@ -1243,6 +1484,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxiowrite_close(input_handle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_open()
+
+  </details>
+
   **C implementation:** [xlsxio_write.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-790)
 
   Source: [xlsxio_write.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L90) · [xlsxio_write.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L95)
@@ -1261,6 +1509,15 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  #define CALCULATE_COLUMN_WIDTH(characters) ((double)characters + .75)
+
+  sa: xlsxiowrite_get_version_string()
+
+  </details>
+
   **C implementation:** [xlsxio_write.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-74)
 
   Source: [xlsxio_write.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/lib/xlsxio_write.c#L70) · [xlsxio_write.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/xlsxio/include/xlsxio_write.h#L65)
@@ -1276,6 +1533,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   **Result:** version string
 
   **Call form `xlsxiowrite_get_version_string`:** C99 f() does not establish the argument contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_get_version()
+
+  </details>
 
   **C implementation:** [xlsxio_write.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-84)
 
@@ -1296,6 +1560,13 @@ Opening a workbook creates a reader or writer context. XLS and XLSX use differen
   ```lm2
   document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: xlsxiowrite_close()
+
+  </details>
 
   **C implementation:** [xlsxio_write.c:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=en#line-713)
 

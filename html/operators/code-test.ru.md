@@ -97,6 +97,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразует текущее состояние проверок в результат теста.
+
+  </details>
+
   **Реализация C:** [SDL_test_assert.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-144)
 
   Источник: [SDL_test_assert.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_assert.c#L141) · [SDL_test_assert.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L86)
@@ -114,6 +121,13 @@
   ```lm2
   code\test\sdl\SDLTest_LogAssertSummary()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сводка журналов всех утверждений (всего, успешно, неудачно) с момента последнего сброса как INFO (сбой == 0) или ERROR (сбой > 0).
+
+  </details>
 
   **Реализация C:** [SDL_test_assert.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=ru#line-130)
 
@@ -239,6 +253,13 @@ Runner связывает подготовку, отдельные провер�
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В настоящее время шрифт поддерживает только символы из наборов Basic Latin и Latin-1 Supplement.
+
+  </details>
+
   **Реализация C:** [SDL_test_font.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-35)
 
   Источник: [SDL_test_font.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L59) · [SDL_test_font.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L71)
@@ -252,6 +273,17 @@ Runner связывает подготовку, отдельные провер�
   Добавить текст в окно вывода многострочного текста
 
   **Форма вызова `SDLTest_TextWindowAddText`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавляет UTF-8 text в конец текущего текста. Символ новой строки начинает новую строку текста. Символ возврата удаляет последний символ или, если строка пуста, удаляет строку и переходит к концу предыдущей строки.
+
+  ... дополнительные parameter, соответствующие token % в строке `fmt`, если таковые имеются
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_test_font.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-74)
 
@@ -271,6 +303,15 @@ Runner связывает подготовку, отдельные провер�
   code\test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавляет UTF-8 text в конец текущего текста. Символ новой строки начинает новую строку текста. Символ возврата удаляет последний символ или, если строка пуста, удаляет строку и переходит к концу предыдущей строки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_test_font.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-86)
 
   Источник: [SDL_test_font.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L125) · [SDL_test_font.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L138)
@@ -288,6 +329,13 @@ Runner связывает подготовку, отдельные провер�
   ```lm2
   code\test\sdl\SDLTest_TextWindowClear(input_textwin)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_test_font.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-135)
 
@@ -309,6 +357,13 @@ Runner связывает подготовку, отдельные провер�
   code\test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_test_font.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-40)
 
   Источник: [SDL_test_font.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L84) · [SDL_test_font.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L96)
@@ -327,6 +382,13 @@ Runner связывает подготовку, отдельные провер�
   code\test\sdl\SDLTest_TextWindowDestroy(input_textwin)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_test_font.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-148)
 
   Источник: [SDL_test_font.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L149) · [SDL_test_font.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L156)
@@ -344,6 +406,15 @@ Runner связывает подготовку, отдельные провер�
   ```lm2
   code\test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function следует вызывать в каждом frame для отображения текста.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_test_font.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=ru#line-62)
 
@@ -436,6 +507,13 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_CommonDestroyState(input_state)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перед вызовом этой function вам следует вызвать SDL_Quit().
+
+  </details>
+
   **Реализация C:** [SDL_test_common.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-779)
 
   Источник: [SDL_test_common.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L186) · [SDL_test_common.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L193)
@@ -473,6 +551,13 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это освобождает _not_ что-либо в `event`.
+
+  </details>
 
   **Реализация C:** [SDL_test_common.c:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-2284)
 
@@ -512,6 +597,14 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом регистрируются соответствующие параметры командной строки для используемых подсистем, а также другие общие параметры, а также любые параметры, специфичные для приложения.
+  При этом используется function SDL_Log() и разделяется вывод для удобства работы с символьными терминалами 80.
+
+  </details>
+
   **Реализация C:** [SDL_test_common.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-801)
 
   Источник: [SDL_test_common.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L206) · [SDL_test_common.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L218)
@@ -550,6 +643,13 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_test_compare.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=ru#line-250)
 
   Источник: [SDL_test_compare.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L57) · [SDL_test_compare.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L69)
@@ -569,6 +669,13 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сравнить поверхности
+
+  </details>
 
   **Реализация C:** [SDL_test_compare.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=ru#line-37)
 
@@ -605,6 +712,13 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Завершите расчет CRC32 на блоке memory.
+
+  </details>
 
   **Реализация C:** [SDL_test_crc32.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-68)
 
@@ -660,6 +774,13 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Начать расчет CRC
+
+  </details>
+
   **Реализация C:** [SDL_test_crc32.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-87)
 
   Источник: [SDL_test_crc32.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_crc32.c#L85) · [SDL_test_crc32.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_crc32.h#L98)
@@ -713,6 +834,16 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_Crc32Init(input_crcContext)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. function инициализирует таблицу crc, необходимую для всех вычислений crc.
+
+  Используется компонентом выполнения теста.
+  Исходный код предоставлен А. Шиффлером для проекта GSOC.
+
+  </details>
 
   **Реализация C:** [SDL_test_crc32.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=ru#line-30)
 
@@ -774,6 +905,15 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполните набор тестов, используя заданное начальное число запуска и ключ выполнения.
+
+  string фильтра сопоставляется с именем набора (полное сравнение) для выбора одного набора или, если ни один набор не соответствует, она сопоставляется с именами тестов (полное сравнение) для выбора одного теста.
+
+  </details>
+
   **Реализация C:** [SDL_test_harness.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=ru#line-357)
 
   Источник: [SDL_test_harness.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_harness.c#L347) · [SDL_test_harness.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h#L136)
@@ -825,6 +965,13 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_LogAllocations()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: это можно вызвать после SDL_Quit()
+
+  </details>
 
   **Реализация C:** [SDL_test_memory.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_memory.c&lang=ru#line-359)
 
@@ -890,6 +1037,13 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_Md5Final(input_mdContext)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Процедура MD5Final завершает вычисление дайджеста сообщения и завершается желаемым дайджестом сообщения в mdContext->digest[0...15].
+
+  </details>
+
   **Реализация C:** [SDL_test_md5.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=ru#line-186)
 
   Источник: [SDL_test_md5.c:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_md5.c#L181) · [SDL_test_md5.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h#L105)
@@ -907,6 +1061,13 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_Md5Init(input_mdContext)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Процедура MD5Init инициализирует context дайджеста сообщения mdContext. Все field установлены на ноль.
+
+  </details>
 
   **Реализация C:** [SDL_test_md5.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=ru#line-111)
 
@@ -926,6 +1087,14 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Процедура MD5Update обновляет context дайджеста сообщения, чтобы учесть присутствие каждого из символов inBuf[0..inLen-1]
+   в сообщении, дайджест которого вычисляется.
+
+  </details>
+
   **Реализация C:** [SDL_test_md5.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=ru#line-134)
 
   Источник: [SDL_test_md5.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_md5.c#L128) · [SDL_test_md5.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h#L91)
@@ -943,6 +1112,13 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_PrintEvent(input_event)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При необходимости это автоматически вызывается функцией SDLTest_CommonEvent().
+
+  </details>
 
   **Реализация C:** [SDL_test_common.c:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=ru#line-1656)
 
@@ -962,6 +1138,13 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_RandFillAllocations()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: это неявно вызывает SDLTest_TrackAllocations().
+
+  </details>
+
   **Реализация C:** [SDL_test_memory.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_memory.c&lang=ru#line-352)
 
   Источник: [SDL_test_memory.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L46) · [SDL_test_memory.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L51)
@@ -979,6 +1162,13 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_TrackAllocations()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эту function следует вызывать перед любыми другими function SDL для полного отслеживания.
+
+  </details>
 
   **Реализация C:** [SDL_test_memory.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_memory.c&lang=ru#line-289)
 
@@ -1007,6 +1197,13 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_FuzzerInit(input_execKey)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Разметка документации doxygen для function находится в заголовочном файле.
+
+  </details>
 
   **Реализация C:** [SDL_test_fuzzer.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-46)
 
@@ -1048,6 +1245,13 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_RandomAsciiString()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Возвращенную string необходимо освободить.
+
+  </details>
+
   **Реализация C:** [SDL_test_fuzzer.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-449)
 
   Источник: [SDL_test_fuzzer.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L321) · [SDL_test_fuzzer.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L330)
@@ -1080,6 +1284,13 @@ Runner задаёт начало, выполнение и завершение �
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Возвращенную string необходимо освободить.
+
+  </details>
+
   **Реализация C:** [SDL_test_fuzzer.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-470)
 
   Источник: [SDL_test_fuzzer.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L345) · [SDL_test_fuzzer.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L356)
@@ -1099,6 +1310,13 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Возвращенную string необходимо освободить.
+
+  </details>
 
   **Реализация C:** [SDL_test_fuzzer.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-454)
 
@@ -1196,6 +1414,14 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примеры использования:
+  RandomSint16BoundaryValue(-10, 20, true) возвращает -11, -10, 19 или 20 RandomSint16BoundaryValue(-100, -10, false) возвращает -101 или -9 RandomSint16BoundaryValue(SINT16_MIN, 99, false) возвращает 100 RandomSint16BoundaryValue(SINT16_MIN, SINT16_MAX, false) возвращает SINT16_MIN (== значение ошибки) с установленной ошибкой
+
+  </details>
+
   **Реализация C:** [SDL_test_fuzzer.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-374)
 
   Источник: [SDL_test_fuzzer.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L245) · [SDL_test_fuzzer.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L264)
@@ -1235,6 +1461,14 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примеры использования:
+  RandomSint32BoundaryValue(-10, 20, true) возвращает -11, -10, 19 или 20 RandomSint32BoundaryValue(-100, -10, false) возвращает -101 или -9 RandomSint32BoundaryValue(SINT32_MIN, 99, false) возвращает 100 RandomSint32BoundaryValue(SINT32_MIN, SINT32_MAX, false) возвращает SINT32_MIN (== значение ошибки)
+
+  </details>
 
   **Реализация C:** [SDL_test_fuzzer.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-384)
 
@@ -1276,6 +1510,14 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примеры использования:
+  RandomSint64BoundaryValue(-10, 20, true) возвращает -11, -10, 19 или 20 RandomSint64BoundaryValue(-100, -10, false) возвращает -101 или -9 RandomSint64BoundaryValue(SINT64_MIN, 99, false) возвращает 100 RandomSint64BoundaryValue(SINT64_MIN, SINT64_MAX, false) возвращает SINT64_MIN (== значение ошибки) и набор ошибок
+
+  </details>
+
   **Реализация C:** [SDL_test_fuzzer.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-399)
 
   Источник: [SDL_test_fuzzer.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L287) · [SDL_test_fuzzer.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L306)
@@ -1315,6 +1557,14 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примеры использования:
+  RandomSint8BoundaryValue(-10, 20, true) возвращает -11, -10, 19 или 20 RandomSint8BoundaryValue(-100, -10, false) возвращает -101 или -9 RandomSint8BoundaryValue(SINT8_MIN, 99, false) возвращает 100 RandomSint8BoundaryValue(SINT8_MIN, SINT8_MAX, false) возвращает SINT8_MIN (== значение ошибки) с установленной ошибкой
+
+  </details>
 
   **Реализация C:** [SDL_test_fuzzer.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-364)
 
@@ -1356,6 +1606,14 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примеры использования:
+  RandomUint16BoundaryValue(10, 20, true) возвращает 10, 11, 19 or 20 RandomUint16BoundaryValue(1, 20, false) возвращает 0 или 21 RandomUint16BoundaryValue(0, 99, false) возвращает 100 RandomUint16BoundaryValue(0, 0xFFFF, false) возвращает 0 (набор ошибок)
+
+  </details>
+
   **Реализация C:** [SDL_test_fuzzer.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-247)
 
   Источник: [SDL_test_fuzzer.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L161) · [SDL_test_fuzzer.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L180)
@@ -1395,6 +1653,14 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примеры использования:
+  RandomUint32BoundaryValue(10, 20, true) возвращает 10, 11, 19 or 20 RandomUint32BoundaryValue(1, 20, false) возвращает 0 или 21 RandomUint32BoundaryValue(0, 99, false) возвращает 100 RandomUint32BoundaryValue(0, 0xFFFFFFFF, false) возвращает 0 (с установленной ошибкой)
+
+  </details>
 
   **Реализация C:** [SDL_test_fuzzer.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-256)
 
@@ -1436,6 +1702,14 @@ Runner задаёт начало, выполнение и завершение �
   code\test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примеры использования:
+  RandomUint64BoundaryValue(10, 20, true) возвращает 10, 11, 19 or 20 RandomUint64BoundaryValue(1, 20, false) возвращает 0 или 21 RandomUint64BoundaryValue(0, 99, false) возвращает 100 RandomUint64BoundaryValue(0, 0xFFFFFFFFFFFFFFFF, false) возвращает 0 (с установленной ошибкой)
+
+  </details>
+
   **Реализация C:** [SDL_test_fuzzer.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-269)
 
   Источник: [SDL_test_fuzzer.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L203) · [SDL_test_fuzzer.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L222)
@@ -1475,6 +1749,14 @@ Runner задаёт начало, выполнение и завершение �
   ```lm2
   code\test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примеры использования:
+  RandomUint8BoundaryValue(10, 20, true) возвращает 10, 11, 19 or 20 RandomUint8BoundaryValue(1, 20, false) возвращает 0 или 21 RandomUint8BoundaryValue(0, 99, false) возвращает 100 RandomUint8BoundaryValue(0, 255, false) возвращает 0 (набор ошибок)
+
+  </details>
 
   **Реализация C:** [SDL_test_fuzzer.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=ru#line-238)
 

@@ -1348,6 +1348,16 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   db\document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_topology_description_destroy --
+
+  Destroy allocated resources within @description and free
+  .
+
+  </details>
+
   **C implementation:** [mongoc-topology-description.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-256)
 
   Source: [mongoc-topology-description.c:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L239) · [mongoc-topology-description.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L34)
@@ -1382,6 +1392,21 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_topology_description_has_readable_server --
+
+  SDAM Monitoring Spec:
+  "Determines if the topology has a readable server available."
+
+  NOTE: this method should only be called by user code in an SDAM
+  Monitoring callback.
+
+  --------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [mongoc-topology-description.c:2567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-2567)
 
   Source: [mongoc-topology-description.c:2553](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L2553) · [mongoc-topology-description.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L40)
@@ -1414,6 +1439,21 @@ APM callbacks receive command, connection and server-state events. Accessors ins
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_topology_description_has_writable_server --
+
+  SDAM Monitoring Spec:
+  "Determines if the topology has a writable server available."
+
+  NOTE: this method should only be called by user code in an SDAM
+  Monitoring callback.
+
+  --------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [mongoc-topology-description.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-2594)
 
   Source: [mongoc-topology-description.c:2580](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L2580) · [mongoc-topology-description.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L44)
@@ -1440,6 +1480,16 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_topology_description_new_copy --
+
+  Allocates a new topology description and deep-copies @description to it
+  using _mongoc_topology_description_copy_to.
+
+  </details>
+
   **C implementation:** [mongoc-topology-description.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-189)
 
   Source: [mongoc-topology-description.c:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L171) · [mongoc-topology-description.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L37)
@@ -1461,6 +1511,19 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   ```lm2
   db\document\mongo_c_driver\mongoc_topology_description_type(input_td)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_topology_description_type --
+
+  Get this topology's type, one of the types defined in the Server
+  Discovery And Monitoring Spec.
+
+  NOTE: this method should only be called by user code in an SDAM
+  Monitoring callback.
+
+  </details>
 
   **C implementation:** [mongoc-topology-description.c:2622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-2622)
 
@@ -2378,6 +2441,13 @@ APM callbacks receive command, connection and server-state events. Accessors ins
   Given a `bson_error_t` pointer l-value, ensure that it is non-null, and clear any error value that it might hold.
 
   **Call form `void`:** result: C type needs a resolved declaration
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This macro is not valid in C++ because it relies on C99 compound literal semantics
+
+  </details>
 
   Source: [error.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L71) · [error.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L83)
 

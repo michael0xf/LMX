@@ -38,6 +38,8 @@ WriteCaption:
 <a id="method-capi_f1bdb717b32b3dfe"></a>
 ## `vterm_build`
 
+Удобный макрос для значений по умолчанию из field компоновщика.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -49,8 +51,6 @@ WriteCaption:
 ```c
 VTerm * vterm_build ( const struct VTermBuilder * builder )
 ```
-
-Удобный макрос для значений по умолчанию из field компоновщика.
 
 **Нативный результат:** `VTerm *`.
 
@@ -99,6 +99,8 @@ ui\terminal\libvterm\vterm_check_version(input_major input_minor)
 <a id="method-capi_be609c042b02976e"></a>
 ## `vterm_color_indexed`
 
+Создайте новый instance VTermColor, представляющий индексированный цвет с заданным index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -109,8 +111,6 @@ ui\terminal\libvterm\vterm_check_version(input_major input_minor)
 ```c
 static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
 ```
-
-Создайте новый instance VTermColor, представляющий индексированный цвет с заданным index.
 
 **Нативный результат:** `void`.
 
@@ -130,6 +130,8 @@ ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
 <a id="method-capi_227a9c57f3389ea0"></a>
 ## `vterm_color_is_equal`
 
+Сравнивает два цвета. Возвращает true, если цвета равны, и false в противном случае.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -142,8 +144,6 @@ ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
 ```c
 int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
 ```
-
-Сравнивает два цвета. Возвращает true, если цвета равны, и false в противном случае.
 
 **Нативный результат:** `int`.
 
@@ -177,6 +177,8 @@ if: flag
 <a id="method-capi_83ea1f683507bbe2"></a>
 ## `vterm_color_rgb`
 
+Создает новый instance VTermColor, представляющий заданные значения RGB.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -189,8 +191,6 @@ if: flag
 ```c
 static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t green , uint8_t blue )
 ```
-
-Создает новый instance VTermColor, представляющий заданные значения RGB.
 
 **Нативный результат:** `void`.
 
@@ -648,6 +648,8 @@ ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 <a id="method-capi_89640449f9e1bbb3"></a>
 ## `vterm_new`
 
+Удобный ярлык для случаев по умолчанию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -660,8 +662,6 @@ ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
 ```c
 VTerm * vterm_new ( int rows , int cols )
 ```
-
-Удобный ярлык для случаев по умолчанию
 
 **Нативный результат:** `VTerm *`.
 
@@ -701,6 +701,8 @@ ui\terminal\libvterm\vterm_new(input_rows input_cols)
 <a id="method-capi_492ac9a7dec72247"></a>
 ## `vterm_new_with_allocator`
 
+Эти ярлыки обычно не рекомендуются в пользу простого использования vterm_build().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -715,8 +717,6 @@ ui\terminal\libvterm\vterm_new(input_rows input_cols)
 ```c
 VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions * funcs , void * allocdata )
 ```
-
-Эти ярлыки обычно не рекомендуются в пользу простого использования vterm_build().
 
 **Нативный результат:** `VTerm *`.
 
@@ -856,6 +856,8 @@ ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 <a id="method-capi_4189fea112c1b213"></a>
 ## `vterm_output_get_buffer_size`
 
+Эти буферные function работают только в том случае, если не установлен выходной callback. Они устарели и будут удалены в более поздней версии.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -867,8 +869,6 @@ ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
 ```c
 size_t vterm_output_get_buffer_size ( const VTerm * vt )
 ```
-
-Эти буферные function работают только в том случае, если не установлен выходной callback. Они устарели и будут удалены в более поздней версии.
 
 **Нативный результат:** `size_t`.
 
@@ -900,6 +900,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_2f4df65fd6cac47e"></a>
 ## `vterm_output_read`
 
+Это тоже
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -913,8 +915,6 @@ int: atLeast16 measured >= 16
 ```c
 size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
 ```
-
-Это тоже
 
 **Нативный результат:** `size_t`.
 
@@ -1057,6 +1057,8 @@ ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_u
 <a id="method-capi_4452c67a1ff86acb"></a>
 ## `vterm_parser_set_emit_nul`
 
+Обычно NUL, can, SUB и DEL игнорируются. Установка этого значения true приводит к тому, что они будут генерироваться callback 'control'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1067,8 +1069,6 @@ ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_u
 ```c
 void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )
 ```
-
-Обычно NUL, can, SUB и DEL игнорируются. Установка этого значения true приводит к тому, что они будут генерироваться callback 'control'.
 
 **Нативный результат:** `void`.
 
@@ -1108,6 +1108,8 @@ ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 <a id="method-capi_e5cf20a7d347d0f6"></a>
 ## `vterm_pos_cmp`
 
+упорядочить точки по порядку потока на экране
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1120,8 +1122,6 @@ ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
 ```c
 static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
 ```
-
-упорядочить точки по порядку потока на экране
 
 **Нативный результат:** `int`.
 
@@ -1141,6 +1141,8 @@ ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
 <a id="method-capi_eaa1e66a9ccf2476"></a>
 ## `vterm_rect_contains`
 
+true, если прямоугольник содержит точку
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1153,8 +1155,6 @@ ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
 ```c
 static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
 ```
-
-true, если прямоугольник содержит точку
 
 **Нативный результат:** `int`.
 
@@ -1174,6 +1174,8 @@ ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
 <a id="method-capi_458aa5ed4a42d0b0"></a>
 ## `vterm_rect_move`
 
+переместить прямоугольник
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1185,8 +1187,6 @@ ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
 ```c
 static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_delta )
 ```
-
-переместить прямоугольник
 
 **Нативный результат:** `void`.
 
@@ -1206,6 +1206,8 @@ ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 <a id="method-capi_045d2378cdbcc563"></a>
 ## `vterm_screen_convert_color_to_rgb`
 
+То же, что vterm_state_convert_color_to_rgb(), но вместо instance `state` принимает instance `screen`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1216,8 +1218,6 @@ ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
 ```c
 void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor * col )
 ```
-
-То же, что vterm_state_convert_color_to_rgb(), но вместо instance `state` принимает instance `screen`.
 
 **Нативный результат:** `void`.
 
@@ -1237,6 +1237,8 @@ ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 <a id="method-capi_05c683806eaffc60"></a>
 ## `vterm_screen_enable_altscreen`
 
+Псевдоним обратной совместимости на короткое время, когда он был в 0.3-RC1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1247,8 +1249,6 @@ ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
 ```c
 void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
 ```
-
-Псевдоним обратной совместимости на короткое время, когда он был в 0.3-RC1.
 
 **Нативный результат:** `void`.
 
@@ -1388,6 +1388,8 @@ ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 <a id="method-capi_785d273718067876"></a>
 ## `vterm_screen_get_cell`
 
+Копирование внутреннего представления ячейки экрана во внешнее
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1401,8 +1403,6 @@ ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
 ```c
 int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScreenCell * cell )
 ```
-
-Копирование внутреннего представления ячейки экрана во внешнее
 
 **Нативный результат:** `int`.
 
@@ -1422,6 +1422,8 @@ ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 <a id="method-capi_7fa46852b5b4ab83"></a>
 ## `vterm_screen_get_chars`
 
+Ни одна из этих function NUL-завершает buffer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1436,8 +1438,6 @@ ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
 ```c
 size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , size_t len , const VTermRect rect )
 ```
-
-Ни одна из этих function NUL-завершает buffer
 
 **Нативный результат:** `size_t`.
 
@@ -1639,6 +1639,8 @@ ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 <a id="method-capi_2cffd7d8c381b9e0"></a>
 ## `vterm_screen_set_default_colors`
 
+Аналогично vterm_state_set_default_colors(), но также сбрасывает цвета в экранном buffer(ах).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1650,8 +1652,6 @@ ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
 ```c
 void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )
 ```
-
-Аналогично vterm_state_set_default_colors(), но также сбрасывает цвета в экранном buffer(ах).
 
 **Нативный результат:** `void`.
 
@@ -1826,6 +1826,8 @@ if: settingsChanged
 <a id="method-capi_8c9ee29f273bbf0e"></a>
 ## `vterm_state_convert_color_to_rgb`
 
+Проверяет, что данный цвет `col` действительно является цветом RGB. После завершения этой function VTERM_COLOR_IS_RGB(col) вернет true, а все остальные flag, хранящиеся в `col->type`, будут сброшены.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1836,8 +1838,6 @@ if: settingsChanged
 ```c
 void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * col )
 ```
-
-Проверяет, что данный цвет `col` действительно является цветом RGB. После завершения этой function VTERM_COLOR_IS_RGB(col) вернет true, а все остальные flag, хранящиеся в `col->type`, будут сброшены.
 
 **Нативный результат:** `void`.
 

@@ -480,6 +480,8 @@ Source: [monocypher.h:147](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 <a id="method-capi_de3740ee022f0358"></a>
 ## `crypto_chacha20_djb`
 
+ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 8-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -497,17 +499,20 @@ Source: [monocypher.h:147](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 uint64_t crypto_chacha20_djb ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] , uint64_t ctr )
 ```
 
-ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 8-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.
-
 **Result:** The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.
-
-The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.
 
 **Call shape [`crypto_chacha20_djb`](../crypto.lm2#L27506):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.
+
+</details>
 
 **C implementation:** [monocypher.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-220)
 
@@ -518,6 +523,8 @@ Source: [monocypher.c:220](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 <a id="method-capi_3ad2ad99796abd31"></a>
 ## `crypto_chacha20_h`
+
+HChaCha20 derives a 32-byte output from a 32-byte key and 16-byte input. The XChaCha20 implementation uses it to obtain its subkey before calling ChaCha20.
 
 ### Arguments
 
@@ -531,17 +538,20 @@ Source: [monocypher.c:220](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 void crypto_chacha20_h ( uint8_t out [ 32 ] , const uint8_t key [ 32 ] , const uint8_t in [ 16 ] )
 ```
 
-HChaCha20 derives a 32-byte output from a 32-byte key and 16-byte input. The XChaCha20 implementation uses it to obtain its subkey before calling ChaCha20.
-
 **Result:** No C return value; the result is written to out.
-
-This is a specialized construction, not a general-purpose hash. See the [official HChaCha20 usage section](https://monocypher.org/manual/chacha20) for its intended use.
 
 **Call shape [`crypto_chacha20_h`](../crypto.lm2#L27806):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is a specialized construction, not a general-purpose hash. See the [official HChaCha20 usage section](https://monocypher.org/manual/chacha20) for its intended use.
+
+</details>
 
 **C implementation:** [monocypher.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-205)
 
@@ -552,6 +562,8 @@ Source: [monocypher.c:288](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 <a id="method-capi_bfa8ba0694e99bdb"></a>
 ## `crypto_chacha20_ietf`
+
+ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 12-byte nonce and a 32-bit block counter. A null plain_text requests the raw stream.
 
 ### Arguments
 
@@ -570,17 +582,20 @@ Source: [monocypher.c:288](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 uint32_t crypto_chacha20_ietf ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] , uint32_t ctr )
 ```
 
-ChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 12-byte nonce and a 32-bit block counter. A null plain_text requests the raw stream.
-
 **Result:** The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.
-
-The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.
 
 **Call shape [`crypto_chacha20_ietf`](../crypto.lm2#L27479):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.
+
+</details>
 
 **C implementation:** [monocypher.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-279)
 
@@ -591,6 +606,8 @@ Source: [monocypher.c:279](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 
 <a id="method-capi_013c815f79d9dcfb"></a>
 ## `crypto_chacha20_x`
+
+XChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 24-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.
 
 ### Arguments
 
@@ -609,17 +626,20 @@ Source: [monocypher.c:279](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 uint64_t crypto_chacha20_x ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , uint64_t ctr )
 ```
 
-XChaCha20 transforms text by XOR with a key/nonce-derived stream. The same operation decrypts it. This variant uses a 24-byte nonce and a 64-bit block counter. A null plain_text requests the raw stream.
-
 **Result:** The next block counter: initial ctr plus ceil(text_size / 64), in the declared unsigned counter type. It is not an authentication result.
-
-The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.
 
 **Call shape [`crypto_chacha20_x`](../crypto.lm2#L27533):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The retained header identifies this as unauthenticated encryption. The [official ChaCha20 manual](https://monocypher.org/manual/chacha20) explains nonce selection, incremental use and authentication. Native buffers must remain valid for the call.
+
+</details>
 
 **C implementation:** [monocypher.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-288)
 
@@ -726,6 +746,8 @@ Source: [monocypher-ed25519.h:132](https://github.com/LoupVaillant/Monocypher/bl
 <a id="method-capi_a587bd3d7d067776"></a>
 ## `crypto_ed25519_ph_sign`
 
+Pre-hash variants
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -737,8 +759,6 @@ Source: [monocypher-ed25519.h:132](https://github.com/LoupVaillant/Monocypher/bl
 ```c
 void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t message_hash [ 64 ] )
 ```
-
-Pre-hash variants
 
 **Native result:** `void`.
 
@@ -1004,6 +1024,8 @@ Source: [monocypher.h:222](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 <a id="method-capi_1a96c4d4019746d8"></a>
 ## `crypto_eddsa_to_x25519`
 
+Conversion to X25519
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1014,8 +1036,6 @@ Source: [monocypher.h:222](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 ```c
 void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ] )
 ```
-
-Conversion to X25519
 
 **Native result:** `void`.
 
@@ -1035,6 +1055,8 @@ Source: [monocypher.h:229](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 <a id="method-capi_afb124e58d90502c"></a>
 ## `crypto_eddsa_trim_scalar`
 
+EdDSA building blocks
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1045,8 +1067,6 @@ Source: [monocypher.h:229](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 ```c
 void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
 ```
-
-EdDSA building blocks
 
 **Native result:** `void`.
 
@@ -1066,6 +1086,8 @@ Source: [monocypher.h:232](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 <a id="method-capi_cce8dc061933a130"></a>
 ## `crypto_elligator_key_pair`
 
+Easy to use key pair generation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1077,8 +1099,6 @@ Source: [monocypher.h:232](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 ```c
 void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32 ] , uint8_t seed [ 32 ] )
 ```
-
-Easy to use key pair generation
 
 **Native result:** `void`.
 
@@ -1159,6 +1179,8 @@ Source: [monocypher.h:310](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 <a id="method-capi_e42d998e7a39d1a6"></a>
 ## `crypto_poly1305`
 
+Poly 1305 ---------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1172,14 +1194,6 @@ Source: [monocypher.h:310](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t message_size , const uint8_t key [ 32 ] )
 ```
 
-Poly 1305 ---------
-
-This is a *one time* authenticator.
-Disclosing the mac reveals the key.
-See crypto_lock() on how to use it properly.
-
-Direct interface
-
 **Native result:** `void`.
 
 **Call shape [`crypto_poly1305`](../crypto.lm2#L27666):**
@@ -1187,6 +1201,17 @@ Direct interface
 ```lm2
 crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is a *one time* authenticator.
+Disclosing the mac reveals the key.
+See crypto_lock() on how to use it properly.
+
+Direct interface
+
+</details>
 
 **C implementation:** [monocypher.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-443)
 
@@ -1534,6 +1559,8 @@ Source: [monocypher-ed25519.h:97](https://github.com/LoupVaillant/Monocypher/blo
 <a id="method-capi_485f062d722ec821"></a>
 ## `crypto_sha512_init`
 
+SHA 512 -------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1543,8 +1570,6 @@ Source: [monocypher-ed25519.h:97](https://github.com/LoupVaillant/Monocypher/blo
 ```c
 void crypto_sha512_init ( crypto_sha512_ctx * ctx )
 ```
-
-SHA 512 -------
 
 **Native result:** `void`.
 
@@ -1775,6 +1800,8 @@ Source: [monocypher.h:212](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 <a id="method-capi_bff702dac6edc445"></a>
 ## `crypto_x25519_dirty_small`
 
+"Dirty" versions of x25519_public_key(). Use with crypto_elligator_rev(). Leaks 3 bits of the private key.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1785,8 +1812,6 @@ Source: [monocypher.h:212](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 ```c
 void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 ```
-
-"Dirty" versions of x25519_public_key(). Use with crypto_elligator_rev(). Leaks 3 bits of the private key.
 
 **Native result:** `void`.
 
@@ -1806,6 +1831,8 @@ Source: [monocypher.h:208](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 <a id="method-capi_9b94762901977381"></a>
 ## `crypto_x25519_inverse`
 
+scalar "division" Used for OPRF. Be aware that exponential blinding is less secure than Diffie-Hellman key exchange.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1817,8 +1844,6 @@ Source: [monocypher.h:208](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 ```c
 void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_key [ 32 ] , const uint8_t curve_point [ 32 ] )
 ```
-
-scalar "division" Used for OPRF. Be aware that exponential blinding is less secure than Diffie-Hellman key exchange.
 
 **Native result:** `void`.
 
@@ -1838,6 +1863,8 @@ Source: [monocypher.h:201](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 <a id="method-capi_ed05323c05397ef7"></a>
 ## `crypto_x25519_public_key`
 
+Key exchange (X-25519) ----------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1849,11 +1876,6 @@ Source: [monocypher.h:201](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 void crypto_x25519_public_key ( uint8_t public_key [ 32 ] , const uint8_t secret_key [ 32 ] )
 ```
 
-Key exchange (X-25519) ----------------------
-
-Shared secrets are not quite random.
-Hash them to derive an actual shared key.
-
 **Native result:** `void`.
 
 **Call shape [`crypto_x25519_public_key`](../crypto.lm2#L27737):**
@@ -1861,6 +1883,14 @@ Hash them to derive an actual shared key.
 ```lm2
 crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Shared secrets are not quite random.
+Hash them to derive an actual shared key.
+
+</details>
 
 **C implementation:** [monocypher.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-1589)
 
@@ -1872,6 +1902,8 @@ Source: [monocypher.h:187](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 <a id="method-capi_5ded4ce4c812af2e"></a>
 ## `crypto_x25519_to_eddsa`
 
+Conversion to EdDSA
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1882,8 +1914,6 @@ Source: [monocypher.h:187](https://github.com/LoupVaillant/Monocypher/blob/ab2b1
 ```c
 void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ] )
 ```
-
-Conversion to EdDSA
 
 **Native result:** `void`.
 

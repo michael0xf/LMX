@@ -98,6 +98,13 @@
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экспоненциальный
+
+  </details>
+
   **Реализация C:** [randexp.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandexp.c&lang=ru#line-34)
 
   Источник: [randexp.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randexp.c#L33) · [liquid.h:10505](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10505)
@@ -147,6 +154,13 @@
   MODULE : случайный (генератор чисел)
 
   **Форма вызова `randf`:** Объявление f() в C99 не задаёт требования к argument
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Единый генератор случайных чисел, [0,1)
+
+  </details>
 
   **Реализация C:** [rand.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=ru#line-34)
 
@@ -202,6 +216,13 @@
   audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Гамма-распределение
+
+  </details>
+
   **Реализация C:** [randgamma.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandgamma.c&lang=ru#line-33)
 
   Источник: [randgamma.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randgamma.c#L23) · [liquid.h:10525](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10525)
@@ -256,6 +277,13 @@
   audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Распределение Накагами-м
+
+  </details>
+
   **Реализация C:** [randnakm.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandnakm.c&lang=ru#line-33)
 
   Источник: [randnakm.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randnakm.c#L23) · [liquid.h:10538](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10538)
@@ -305,6 +333,13 @@
   Генератор случайных чисел Гаусса, N(0,1) f(x) = 1/sqrt(2*pi*sigma^2) * exp{-(x-eta)^2/(2*sigma^2)}
 
   **Форма вызова `randnf`:** Объявление f() в C99 не задаёт требования к argument
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  где эта = среднее сигма = стандартное отклонение
+
+  </details>
 
   **Реализация C:** [randn.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=ru#line-34)
 
@@ -360,6 +395,13 @@
   audio\dsp\liquid_dsp\randricekf(input__K input__omega)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Рис-К
+
+  </details>
+
   **Реализация C:** [randricek.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandricek.c&lang=ru#line-34)
 
   Источник: [randricek.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/randricek.c#L33) · [liquid.h:10549](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10549)
@@ -414,6 +456,13 @@
   audio\dsp\liquid_dsp\randuf(input__a input__b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  равномерный генератор случайных чисел с произвольными границами
+
+  </details>
+
   **Реализация C:** [rand.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=ru#line-57)
 
   Источник: [rand.c:56](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/random/src/rand.c#L56) · [liquid.h:10486](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10486)
@@ -467,6 +516,13 @@
   ```lm2
   audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вейбулл
+
+  </details>
 
   **Реализация C:** [randweib.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandweib.c&lang=ru#line-34)
 

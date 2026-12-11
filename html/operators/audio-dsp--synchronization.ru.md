@@ -3001,6 +3001,15 @@
 
   Размер полного кадра учитывает и данные, и опорные символы.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить количество пилотов в frame
+
+  получить количество пилотов в frame
+
+  </details>
+
   **Реализация C:** [qpilotgen.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-34)
 
   Источник: [qpilotgen.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L33) · [liquid.h:5955](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5955)
@@ -3036,6 +3045,13 @@
   ```lm2
   audio\dsp\liquid_dsp\qpilotgen_create(input__payload_len input__pilot_spacing)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать кодировщик packet
+
+  </details>
 
   **Реализация C:** [qpilotgen.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-60)
 
@@ -3109,6 +3125,13 @@
   audio\dsp\liquid_dsp\qpilotgen_recreate(input__q input__payload_len input__pilot_spacing)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  воссоздать кодировщик packet
+
+  </details>
+
   **Реализация C:** [qpilotgen.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-106)
 
   Источник: [qpilotgen.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L105) · [liquid.h:5976](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5976)
@@ -3163,6 +3186,13 @@
   audio\dsp\liquid_dsp\qpilotsync_create(input__payload_len input__pilot_spacing)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать кодировщик packet
+
+  </details>
+
   **Реализация C:** [qpilotsync.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=ru#line-55)
 
   Источник: [qpilotsync.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L54) · [liquid.h:6008](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6008)
@@ -3216,6 +3246,13 @@
   ```lm2
   audio\dsp\liquid_dsp\qpilotsync_get_dphi(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить оценки
+
+  </details>
 
   **Реализация C:** [qpilotsync.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=ru#line-293)
 
@@ -3306,6 +3343,13 @@
   ```lm2
   audio\dsp\liquid_dsp\qpilotsync_recreate(input__q input__payload_len input__pilot_spacing)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  воссоздать кодировщик packet
+
+  </details>
 
   **Реализация C:** [qpilotsync.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=ru#line-106)
 

@@ -51,6 +51,19 @@
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Формула:
+  B(s) = P0*(1-s)^3 + 3*C0*s*(1-s)^2 + 3*C1*s^2*(1-s) + P1*s^3
+
+  аналогичный результат с использованием матрицы:
+  B(s) = glm_smc(t, GLM_BEZIER_MAT, (vec4){p0, c0, c1, p1})
+
+  glm_eq(glm_smc(...), glm_bezier(...))  должен вернуть TRUE.
+
+  </details>
+
   **Реализация в заголовке:** [bezier.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbezier.h&lang=ru#line-50)
 
   Источник: [bezier.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/bezier.h#L29) · [bezier.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/bezier.h#L50)
@@ -90,6 +103,19 @@
   ```lm2
   math\linear\cglm\hermite(input_s input_p0 input_t0 input_t1 input_p1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Формула:
+  H(s) = P0*(2*s^3 - 3*s^2 + 1) + T0*(s^3 - 2*s^2 + s) + P1*(-2*s^3 + 3*s^2) + T1*(s^3 - s^2)
+
+  аналогичный результат с использованием матрицы:
+  H(s) = glm_smc(t, GLM_HERMITE_MAT, (vec4){p0, p1, c0, c1})
+
+  glm_eq(glm_smc(...), glm_hermite(...))  должен вернуть TRUE
+
+  </details>
 
   **Реализация в заголовке:** [bezier.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbezier.h&lang=ru#line-84)
 
@@ -1201,6 +1227,13 @@ AnimatedPosition:
   math\linear\cglm\lerp(input_from input_to input_t)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + т * (до – от)
+
+  </details>
+
   **Реализация в заголовке:** [util.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-217)
 
   Источник: [util.h:206](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L206) · [util.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L217)
@@ -1218,6 +1251,13 @@ AnimatedPosition:
   ```lm2
   math\linear\cglm\lerpc(input_from input_to input_t)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + т * (до – от)
+
+  </details>
 
   **Реализация в заголовке:** [util.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-232)
 
@@ -1238,6 +1278,18 @@ AnimatedPosition:
   ```lm2
   math\linear\cglm\smc(input_s input_m input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function не побуждает вас использовать SMC, а помогает, если вы используете SMC.
+
+  если вы хотите указать S как вектор, используйте более общую function glm_mat4_rmc().
+
+  Пример использования:
+  B(s) = glm_smc(s, GLM_BEZIER_MAT, (vec4){p0, c0, c1, p1})
+
+  </details>
 
   **Реализация в заголовке:** [curve.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcurve.h&lang=ru#line-34)
 
@@ -1269,6 +1321,13 @@ AnimatedPosition:
 
   При `t = 0.5` вес равен 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: t^2 * (3-2t)
+
+  </details>
+
   **Реализация в заголовке:** [util.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-264)
 
   Источник: [util.h:255](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L255) · [util.h:264](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L264)
@@ -1286,6 +1345,13 @@ AnimatedPosition:
   ```lm2
   math\linear\cglm\smoothinterp(input_from input_to input_t)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + Smoothstep(t) * (до - от)
+
+  </details>
 
   **Реализация в заголовке:** [util.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-296)
 
@@ -1305,6 +1371,13 @@ AnimatedPosition:
   math\linear\cglm\smoothinterpc(input_from input_to input_t)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + Smoothstep(t) * (до - от)
+
+  </details>
+
   **Реализация в заголовке:** [util.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-311)
 
   Источник: [util.h:300](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L300) · [util.h:311](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L311)
@@ -1322,6 +1395,13 @@ AnimatedPosition:
   ```lm2
   math\linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: t^2 * (3-2t)
+
+  </details>
 
   **Реализация в заголовке:** [util.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-279)
 
@@ -1358,6 +1438,18 @@ AnimatedPosition:
   ```lm2
   math\linear\cglm\glms_smc(input_s input_m input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function не побуждает вас использовать SMC, а помогает, если вы используете SMC.
+
+  если вы хотите указать S как вектор, используйте более общую function glm_mat4_rmc().
+
+  Пример использования:
+  B(s) = glm_smc(s, GLM_BEZIER_MAT, (vec4){p0, c0, c1, p1})
+
+  </details>
 
   **Реализация в заголовке:** [curve.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcurve.h&lang=ru#line-36)
 

@@ -105,6 +105,14 @@
   image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------------ WebPConfig
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [config_enc.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fconfig_enc.c&lang=ru#line-27)
 
   Источник: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/config_enc.c#L23) · [encode.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L168)
@@ -159,6 +167,14 @@
   image\libwebp\WebPMemoryWriterInit(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------------
+  WebPMemoryWriter: запись в memory.
+
+  </details>
+
   **Реализация C:** [picture_enc.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-191)
 
   Источник: [picture_enc.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_enc.c#L188) · [encode.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L255)
@@ -176,6 +192,16 @@
   ```lm2
   image\libwebp\WebPPictureAlloc(input_picture)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удобство распределения/освобождения на основе изображения->ширины/высоты:
+  Выделите buffer y/u/v в соответствии со спецификацией цветового пространства/ширины/высоты.
+  Примечание! Эта function при необходимости освободит предыдущий buffer.
+  Возвращает false в случае ошибки memory.
+
+  </details>
 
   **Реализация C:** [picture_enc.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-167)
 
@@ -213,6 +239,13 @@
   image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------------ Обрезка изображения
+
+  </details>
+
   **Реализация C — варианты исходников:** [picture_rescale_enc.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=ru#line-132) · [picture_rescale_enc.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=ru#line-290)
 
   Источник: [picture_rescale_enc.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_rescale_enc.c#L129) · [encode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L429)
@@ -230,6 +263,13 @@
   ```lm2
   image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Публичный API
+
+  </details>
 
   **Реализация C:** [picture_csp_enc.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-804)
 
@@ -381,13 +421,24 @@
 
 - [`image\WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L70949)
 
-  Извлекает вид из изображения 'src' в 'dst'. Прямоугольник представления определяется координатами пикселя верхнего левого угла (слева, сверху), а также его шириной и высотой. Этот прямоугольник должен полностью находиться внутри исходного изображения 'src'. Если исходное изображение использует цветовое пространство YUV420, верхняя и левая координаты будут привязаны к четным значениям. Изображение 'src' должно пережить изображение 'dst'. Допускается самоизвлечение изображения ('src' равно 'dst') как средство быстрого кадрирования (но учтите, что при этом исходный размер будет потерян). Изображение 'dst' не нужно инициализировать с помощью WebPPictureInit(), если оно отличается от 'src', поскольку его содержимое будет перезаписано. Возвращает false в случае недопустимых parameter.
+  Извлекает вид из изображения 'src' в 'dst'. Прямоугольник представления определяется координатами пикселя верхнего левого угла (слева, сверху), а также его шириной и высотой. Этот прямоугольник должен полностью находиться внутри исходного изображения 'src'.
 
   **Форма вызова [`WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L70949):**
 
   ```lm2
   image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Извлекает вид из изображения 'src' в 'dst'. Прямоугольник представления определяется координатами пикселя верхнего левого угла (слева, сверху), а также его шириной и высотой. Этот прямоугольник должен полностью находиться внутри исходного изображения 'src'.
+
+  Если исходное изображение использует цветовое пространство YUV420, верхняя и левая координаты будут привязаны к четным значениям. Изображение 'src' должно пережить изображение 'dst'. Допускается самоизвлечение изображения ('src' равно 'dst') как средство быстрого кадрирования (но учтите, что при этом исходный размер будет потерян).
+
+  Изображение 'dst' не нужно инициализировать с помощью WebPPictureInit(), если оно отличается от 'src', поскольку его содержимое будет перезаписано. Возвращает false в случае недопустимых parameter.
+
+  </details>
 
   **Реализация C:** [picture_rescale_enc.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=ru#line-98)
 
@@ -494,7 +545,7 @@
 
 - [`image\WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L70022)
 
-  Оптимизируйте данный frame для WebP, закодируйте его и добавьте в object WebPAnimEncoder. Последний вызов 'WebPAnimEncoderAdd' должен иметь значение Frame = NULL, что указывает на то, что больше фреймы добавляться не будут. Этот вызов также используется для определения продолжительности последнего frame. parameter: enc - (входной/выходной) object, к которому должен быть добавлен frame. frame - (входящие/исходящие) данные frame в format ARGB или YUV(A). Если он имеет format YUV(A), он будет преобразован в ARGB, что приведет к небольшой потере. timestamp_ms - (in) timestamp этого frame в миллисекундах. Продолжительность frame будет рассчитываться как "timestamp of next frame - timestamp of this frame". Следовательно, timestamp должны быть в неубывающем порядке. config — parameter кодировки (in); можно передать NULL, чтобы выбрать разумные значения по умолчанию.
+  Оптимизируйте данный frame для WebP, закодируйте его и добавьте в object WebPAnimEncoder. Последний вызов 'WebPAnimEncoderAdd' должен иметь значение Frame = NULL, что указывает на то, что больше фреймы добавляться не будут. Этот вызов также используется для определения продолжительности последнего frame. parameter: enc - (входной/выходной) object, к которому должен быть добавлен frame. frame - (входящие/исходящие) данные frame в format ARGB или YUV(A).
 
   **Результат:** В случае ошибки возвращается false, и frame->error_code устанавливается соответствующим образом.
   В противном случае возвращает true.
@@ -504,6 +555,15 @@
   ```lm2
   image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Оптимизируйте данный frame для WebP, закодируйте его и добавьте в object WebPAnimEncoder. Последний вызов 'WebPAnimEncoderAdd' должен иметь значение Frame = NULL, что указывает на то, что больше фреймы добавляться не будут. Этот вызов также используется для определения продолжительности последнего frame. parameter: enc - (входной/выходной) object, к которому должен быть добавлен frame. frame - (входящие/исходящие) данные frame в format ARGB или YUV(A).
+
+  Если он имеет format YUV(A), он будет преобразован в ARGB, что приведет к небольшой потере. timestamp_ms - (in) timestamp этого frame в миллисекундах. Продолжительность frame будет рассчитываться как "timestamp of next frame - timestamp of this frame". Следовательно, timestamp должны быть в неубывающем порядке. config — parameter кодировки (in); можно передать NULL, чтобы выбрать разумные значения по умолчанию.
+
+  </details>
 
   **Реализация C:** [anim_encode.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=ru#line-1340)
 
@@ -680,6 +740,21 @@
   image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Через API фрагментов следует управлять только фрагментами, не связанными с изображениями.
+  (Часки, связанные с изображением: "ANMF", "VP8 ", "VP8L"  и "ALPH").
+
+  Добавляет чанк с идентификатором 'fourcc' и данными 'chunk_data' в object enc.
+  Любой существующий фрагмент(ы) с таким же идентификатором будет удален.
+  parameter:
+  enc - object (входной/выходной), к которому должен быть добавлен чанк fourcc - (in) array символов, содержащий fourcc данного чанка; например, "ICCP", "XMP ", "EXIF", и т. д.
+  chunk_data - (in)  данные фрагмента, которые необходимо добавить.
+  Значение copy_data - (in)  1 указывает, что данные WILL будут скопированы в object enc, а значение 0 указывает, что данные не будут скопированы. Если данные не копируются, они должны существовать до тех пор, пока не будет выполнен вызов WebPAnimEncoderAssemble().
+
+  </details>
+
   **Реализация C:** [anim_encode.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=ru#line-1595)
 
   Источник: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L534) · [mux.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L555)
@@ -715,6 +790,18 @@
   ```lm2
   image\libwebp\WebPEncode(input_config input_picture)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Основной вызов кодирования после инициализации конфигурации и изображения. Размер 'picture' должен быть меньше 16384x16384 (см. WEBP_MAX_DIMENSION), а object 'config' должен быть допустимым.
+
+  Возвращает false в случае ошибки, в противном случае — true. В случае ошибки картинка->error_code соответствующим образом обновляется.
+  'picture' может хранить исходные сэмплы как на входе YUV(A), так и на входе ARGB, в зависимости от значения 'picture->use_argb'. Настоятельно рекомендуется использовать первое для кодирования с потерями, а второе — для кодирования без потерь (когда config.lossless имеет значение true).
+
+  Обеспечивается автоматическое преобразование из одного format в другой, но оба они несут некоторые потери.
+
+  </details>
 
   **Реализация C:** [webp_enc.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fwebp_enc.c&lang=ru#line-334)
 
@@ -831,6 +918,14 @@
   ```lm2
   image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает размер сжатых данных (на который указывает *output) или 0, если произошла ошибка. Сжатые данные должны быть освобождены вызывающей стороной с помощью вызова «WebPFree(*output)».
+  Эти function сжимают с использованием format с потерями, а quality_factor может изменяться от 0 (меньший выходной файл, более низкое качество) до 100 (лучшее качество, больший выходной результат).
+
+  </details>
 
   **Реализация через макрос:** [picture_enc.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-281) · [тело макроса: picture_enc.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-275)
 
@@ -952,6 +1047,13 @@
   image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и кодирования в memory можно использовать внешний method.
+
+  </details>
+
   **Реализация C в исходном .cpp:** [lodepng.cpp:6900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6900)
 
   Источник: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L240) · [lodepng.h:244](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244)
@@ -1028,6 +1130,13 @@
   image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и кодирования в memory можно использовать внешний method.
+
+  </details>
+
   **Реализация C в исходном .cpp:** [lodepng.cpp:6896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6896)
 
   Источник: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237)
@@ -1045,6 +1154,15 @@
   ```lm2
   image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. При этом существующие файлы перезаписываются без предупреждения!
+
+  Примечание. Имена файлов с широкими символами не поддерживаются. Для обработки таких файлов и кодирования в memory можно использовать внешний method.
+
+  </details>
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:6886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-6886)
 
@@ -1119,6 +1237,15 @@
   ```lm2
   image\qoi\qoi_encode(input_data input_desc input_out_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function либо возвращает NULL в случае сбоя (неверные parameter или сбой malloc), либо pointer на закодированные данные в случае успеха. В случае успеха out_len устанавливается на размер закодированных данных в byte.
+
+  После использования возвращаемые данные qoi должны иметь вид free()d.
+
+  </details>
 
   **Реализация в заголовке:** [qoi.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-356)
 
@@ -1310,6 +1437,20 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поверхности с bit 24, bit 32 и битовым format 8 с палитрой сохраняются непосредственно в BMP. Другие format RGB с bit 8 или выше преобразуются в поверхность bit 24 или, если они имеют альфа-mask или цветовой ключ, в поверхность bit 32 перед сохранением. format YUV и палитры 1-bit и 4-bit не поддерживаются.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LoadBMP
+  са: SDL_SaveBMP_IO
+
+  </details>
+
   **Реализация C:** [SDL_bmp.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=ru#line-930)
 
   Источник: [SDL_surface.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L620) · [SDL_surface.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L642)
@@ -1329,6 +1470,20 @@
   ```lm2
   image\sdl\SaveBMP_IO(input_surface input_dst input_closeio)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поверхности с bit 24, bit 32 и битовым format 8 с палитрой сохраняются непосредственно в BMP. Другие format RGB с bit 8 или выше преобразуются в поверхность bit 24 или, если они имеют альфа-mask или цветовой ключ, в поверхность bit 32 перед сохранением. format YUV и палитры 1-bit и 4-bit не поддерживаются.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LoadBMP_IO
+  са: SDL_SaveBMP
+
+  </details>
 
   **Реализация C:** [SDL_bmp.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=ru#line-913)
 
@@ -1350,6 +1505,18 @@
   image\sdl\SavePNG(input_surface input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_LoadPNG
+  са: SDL_SavePNG_IO
+
+  </details>
+
   **Реализация C:** [SDL_stb.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=ru#line-513)
 
   Источник: [SDL_surface.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L714) · [SDL_surface.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L730)
@@ -1369,6 +1536,18 @@
   ```lm2
   image\sdl\SavePNG_IO(input_surface input_dst input_closeio)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_LoadPNG_IO
+  са: SDL_SavePNG
+
+  </details>
 
   **Реализация C:** [SDL_stb.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=ru#line-426)
 
@@ -1390,6 +1569,19 @@
   image\sdl\WriteSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function ставит правильность выше скорости: она подходит для модульных тестов, но не предназначена для использования в игровом движке.
+
+  Как и SDL_MapRGBA, здесь используется весь диапазон 0..255  при преобразовании компонентов цвета из format пикселей с количеством bit менее 8 на компонент RGB.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:2947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2947)
 
   Источник: [SDL_surface.h:1714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1714) · [SDL_surface.h:1738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1738)
@@ -1409,6 +1601,17 @@
   ```lm2
   image\sdl\WriteSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function ставит правильность выше скорости: она подходит для модульных тестов, но не предназначена для использования в игровом движке.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:3003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-3003)
 
@@ -1577,6 +1780,13 @@
   ```lm2
   image\qoi\qoi_write(input_filename input_data input_desc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function возвращает 0 в случае сбоя (неверные parameter, сбой fopen или malloc) или количество byte, записанных в случае успеха.
+
+  </details>
 
   **Реализация в заголовке:** [qoi.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=ru#line-595)
 
@@ -1990,13 +2200,22 @@
 
 - [`image\WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L70984)
 
-  Вычислите метрику искажения PSNR, SSIM  или LSIM между двумя изображениями. Результаты находятся в dB и сохраняются в result[] в порядке B/G/R/A/All. Искажение всегда выполняется с использованием сэмплов ARGB. Следовательно, если на входе YUV(A), изображение будет внутренне преобразовано в ARGB (только для измерения). Внимание: эта function довольно требовательна к CPU.
+  Вычислите метрику искажения PSNR, SSIM  или LSIM между двумя изображениями. Результаты находятся в dB и сохраняются в result[] в порядке B/G/R/A/All. Искажение всегда выполняется с использованием сэмплов ARGB. Следовательно, если на входе YUV(A), изображение будет внутренне преобразовано в ARGB (только для измерения).
 
   **Форма вызова [`WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L70984):**
 
   ```lm2
   image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычислите метрику искажения PSNR, SSIM  или LSIM между двумя изображениями. Результаты находятся в dB и сохраняются в result[] в порядке B/G/R/A/All. Искажение всегда выполняется с использованием сэмплов ARGB. Следовательно, если на входе YUV(A), изображение будет внутренне преобразовано в ARGB (только для измерения).
+
+  Внимание: эта function довольно требовательна к CPU.
+
+  </details>
 
   **Реализация C — варианты исходников:** [picture_psnr_enc.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=ru#line-180) · [picture_psnr_enc.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=ru#line-248)
 
@@ -2033,6 +2252,13 @@
   ```lm2
   image\libwebp\WebPPictureHasTransparency(input_picture)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверка наличия непрозрачной альфа.
+
+  </details>
 
   **Реализация C:** [picture_csp_enc.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-72)
 
@@ -2088,6 +2314,13 @@
   image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  для обратной совместимости
+
+  </details>
+
   **Реализация C:** [picture_csp_enc.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-665)
 
   Источник: [picture_csp_enc.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L664) · [encode.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L512)
@@ -2105,6 +2338,13 @@
   ```lm2
   image\libwebp\WebPPictureYUVAToARGB(input_picture)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------------ вызов для конвертации YUVA -> ARGB
+
+  </details>
 
   **Реализация C:** [picture_csp_enc.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-672)
 

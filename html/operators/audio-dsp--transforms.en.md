@@ -685,6 +685,13 @@ Transform signals and estimate their spectral characteristics.
   audio\dsp\liquid_dsp\liquid_fftwf_cleanup_wrapper()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  clean up fftw's static plan memory
+
+  </details>
+
   **C implementation:** [fft_utilities.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_utilities.c&lang=en#line-34)
 
   Source: [fft_utilities.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fft/src/fft_utilities.c#L33) · [liquid.h:2157](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2157)

@@ -37,7 +37,17 @@
   document\binary\sdl\Swap16(input_arg1)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [SDL_endian.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-247) · [SDL_endian.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-253) · [SDL_endian.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-259) · [SDL_endian.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-267) · [SDL_endian.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-279) · [SDL_endian.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-447)
+  <details>
+  <summary>Реализация в заголовке — варианты исходников (6)</summary>
+
+  - [SDL_endian.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-247)
+  - [SDL_endian.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-253)
+  - [SDL_endian.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-259)
+  - [SDL_endian.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-267)
+  - [SDL_endian.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-279)
+  - [SDL_endian.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-447)
+
+  </details>
 
   Источник: [SDL_endian.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L273) · [SDL_endian.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L401)
 
@@ -53,7 +63,17 @@
   document\binary\sdl\Swap32(input_arg1)
   ```
 
-  **Реализация в заголовке — варианты исходников:** [SDL_endian.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-294) · [SDL_endian.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-300) · [SDL_endian.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-306) · [SDL_endian.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-316) · [SDL_endian.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-328) · [SDL_endian.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-468)
+  <details>
+  <summary>Реализация в заголовке — варианты исходников (6)</summary>
+
+  - [SDL_endian.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-294)
+  - [SDL_endian.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-300)
+  - [SDL_endian.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-306)
+  - [SDL_endian.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-316)
+  - [SDL_endian.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-328)
+  - [SDL_endian.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-468)
+
+  </details>
 
   Источник: [SDL_endian.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L322) · [SDL_endian.h:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_endian.h#L401)
 
@@ -100,6 +120,19 @@
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом значение всегда будет меняться местами, независимо от того, находится ли оно в настоящее время в собственном порядке byte системы или нет. В большинстве случаев вместо этого следует использовать SDL_SwapFloatLE или SDL_SwapFloatBE.
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_endian.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_endian.h&lang=ru#line-408)
 
@@ -479,6 +512,15 @@
   document\binary\mpack\mpack_node_double(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является integer float, double or.
+
+  Примечание. Чтение очень большого integer с помощью этой function может привести к потере точности.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:2173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2173)
 
   Источник: [mpack-node.h:831](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L831) · [mpack-node.h:840](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L840)
@@ -496,6 +538,13 @@
   ```lm2
   document\binary\mpack\mpack_node_double_strict(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является float или double.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2205)
 
@@ -515,6 +564,15 @@
   document\binary\mpack\mpack_node_float(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является integer float, double or.
+
+  Примечание. Чтение double или большого integer с помощью этой function может привести к потере точности.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:2148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2148)
 
   Источник: [mpack-node.h:818](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L818) · [mpack-node.h:827](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L827)
@@ -532,6 +590,13 @@
   ```lm2
   document\binary\mpack\mpack_node_float_strict(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не float.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:2192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2192)
 
@@ -623,6 +688,15 @@
   document\binary\mpack\mpack_node_int(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  mpack_error_type Если узел не является integer type или не входит в диапазон int
+
+  </details>
+
   **Реализация C:** [mpack-node.c:2132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2132)
 
   Источник: [mpack-node.h:808](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L808) · [mpack-node.h:815](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L815)
@@ -641,6 +715,15 @@
   document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1884)
 
   Источник: [mpack-node.h:1408](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1408) · [mpack-node.h:1418](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1418)
@@ -658,6 +741,15 @@
   ```lm2
   document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1888)
 
@@ -679,6 +771,17 @@
   document\binary\mpack\mpack_node_map_int(input_node input_num)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен существовать на карте. Используйте mpack_node_map_int_optional() для проверки дополнительных ключей.
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел не содержит ровно одну запись с данным ключом
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1850)
 
   Источник: [mpack-node.h:1275](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1275) · [mpack-node.h:1289](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1289)
@@ -698,6 +801,17 @@
   ```lm2
   document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
+
+  см.: mpack_node_is_missing()
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1854)
 
@@ -719,6 +833,17 @@
   document\binary\mpack\mpack_node_map_uint(input_node input_num)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен существовать на карте. Используйте mpack_node_map_uint_optional() для проверки дополнительных ключей.
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел не содержит ровно одну запись с данным ключом
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1858)
 
   Источник: [mpack-node.h:1308](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1308) · [mpack-node.h:1322](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1322)
@@ -739,6 +864,17 @@
   document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
+
+  см.: mpack_node_is_missing()
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1862)
 
   Источник: [mpack-node.h:1324](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1324) · [mpack-node.h:1339](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1339)
@@ -756,6 +892,13 @@
   ```lm2
   document\binary\mpack\mpack_node_print(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_node_print_to_stdout().
+
+  </details>
 
   **Реализация в заголовке:** [mpack-node.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-680)
 
@@ -775,6 +918,15 @@
   document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если в buffer недостаточно места, результат будет усечен (но гарантированно будет иметь нулевое завершение).
+
+  Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1370)
 
   Источник: [mpack-node.h:632](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L632) · [mpack-node.h:642](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L642)
@@ -792,6 +944,15 @@
   ```lm2
   document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Никакой нуль-терминатор или конечная новая строка не будут записаны.
+
+  Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1389)
 
@@ -811,6 +972,13 @@
   document\binary\mpack\mpack_node_print_to_file(input_node input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1401)
 
   Источник: [mpack-node.h:655](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L655) · [mpack-node.h:662](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L662)
@@ -828,6 +996,13 @@
   ```lm2
   document\binary\mpack\mpack_node_print_to_stdout(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-node.h:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-671)
 
@@ -847,6 +1022,13 @@
   document\binary\mpack\mpack_node_raw_double(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является float или double.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:2233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2233)
 
   Источник: [mpack-node.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L874) · [mpack-node.h:880](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L880)
@@ -864,6 +1046,13 @@
   ```lm2
   document\binary\mpack\mpack_node_raw_float(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не float.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:2220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2220)
 
@@ -955,6 +1144,15 @@
   document\binary\mpack\mpack_node_uint(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает ноль в случае возникновения ошибки.
+
+  mpack_error_type Если узел не является integer type или не помещается в диапазон unsigned значений int
+
+  </details>
+
   **Реализация C:** [mpack-node.c:2117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2117)
 
   Источник: [mpack-node.h:799](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L799) · [mpack-node.h:806](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L806)
@@ -973,6 +1171,13 @@
   document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Мантисса усекается, а не округляется, а субнормальные числа устанавливаются в 0, поэтому это может быть не так точно, как реальное преобразование double в float.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-1007)
 
   Источник: [mpack-common.h:998](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L998) · [mpack-common.h:1007](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L1007)
@@ -988,6 +1193,13 @@
   ```lm2
   document\binary\mpack\mpack_tag_bool(input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_bool().
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-767)
 
@@ -1007,6 +1219,13 @@
   document\binary\mpack\mpack_tag_bool_value(input_tag)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_bool`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-443)
 
   Источник: [mpack-common.h:436](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L436) · [mpack-common.h:443](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L443)
@@ -1022,6 +1241,13 @@
   ```lm2
   document\binary\mpack\mpack_tag_double(input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_double().
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-800)
 
@@ -1039,6 +1265,13 @@
   document\binary\mpack\mpack_tag_float(input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_float().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-793)
 
   Источник: [mpack-common.h:792](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L792) · [mpack-common.h:793](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L793)
@@ -1054,6 +1287,13 @@
   ```lm2
   document\binary\mpack\mpack_tag_int(input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_int().
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-782)
 
@@ -1072,6 +1312,17 @@
   ```lm2
   document\binary\mpack\mpack_tag_int_value(input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_int`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  предупреждение: это не преобразует подписанные и неподписанные теги! Положительное integer может храниться в теге как `mpack_type_int` или @ref mpack_type_uint. Сначала вы должны проверить type; это можно использовать только в том случае, если type `mpack_type_int`.
+
+  см.: mpack_type_int
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-461)
 
@@ -1195,6 +1446,13 @@
   document\binary\mpack\mpack_tag_uint(input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_uint().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-787)
 
   Источник: [mpack-common.h:786](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L786) · [mpack-common.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L787)
@@ -1212,6 +1470,17 @@
   ```lm2
   document\binary\mpack\mpack_tag_uint_value(input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_uint`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  предупреждение: это не преобразует подписанные и неподписанные теги! Положительное integer может храниться в теге как `mpack_type_int` или @ref mpack_type_uint. Сначала вы должны проверить type; это можно использовать только в том случае, если type `mpack_type_uint`.
+
+  см.: mpack_type_uint
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-479)
 
@@ -1239,6 +1508,15 @@
   document\binary\tinycbor\cbor_value_advance(input_it)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Количество рекурсий может быть ограничено во время компиляции, чтобы избежать исчерпания stack в системах с ограничениями.
+
+  са: cbor_value_at_end(), cbor_value_advance_fixed(), cbor_value_enter_container(), cbor_value_leave_container()
+
+  </details>
+
   **Реализация C:** [cborparser.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-506)
 
   Источник: [cborparser.c:492](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L492) · [cbor.h:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L366)
@@ -1257,6 +1535,17 @@
   document\binary\tinycbor\cbor_value_advance_fixed(input_it)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если type не имеет фиксированного размера, эта function имеет неопределенное поведение. Перед вызовом этой function код должен быть уверен, что текущий type является одним из type фиксированного размера. Эта function предусмотрена, поскольку она может гарантировать, что она выполняется за постоянное время (O(1)).
+
+  Если вызывающая сторона не может определить, является ли type фиксированным или нет, вместо этого код может использовать function cbor_value_advance().
+
+  са: cbor_value_at_end(), cbor_value_advance(), cbor_value_enter_container(), cbor_value_leave_container()
+
+  </details>
+
   **Реализация C:** [cborparser.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-454)
 
   Источник: [cborparser.c:439](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L439) · [cbor.h:365](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L365)
@@ -1274,6 +1563,15 @@
   ```lm2
   document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  iterator `it` CborValue должен указывать на контейнер.
+
+  са: cbor_value_is_container(), cbor_value_leave_container(), cbor_value_advance()
+
+  </details>
 
   **Реализация C:** [cborparser.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-569)
 
@@ -1343,6 +1641,15 @@
   document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter `it` и `recursed` должны быть точно такими же, как переданные в cbor_value_enter_container().
+
+  са: cbor_value_enter_container(), cbor_value_at_end()
+
+  </details>
+
   **Реализация C:** [cborparser.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-618)
 
   Источник: [cborparser.c:606](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L606) · [cbor.h:370](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L370)
@@ -1360,6 +1667,17 @@
   ```lm2
   document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если элемент найден, он сохраняется в `element.`. Если элемент, соответствующий ключу, не найден, `element` будет содержать элемент type \ref CborInvalidType. Сопоставление выполняется с помощью cbor_value_text_string_equals(), поэтому string с тегами также будут совпадать.
+
+  Эта function имеет временную сложность O(n), где n — количество элементов на карте, которые необходимо найти. Кроме того, эта function требует O(n) memory в зависимости от количества вложенных контейнеров (карт или array), найденных в качестве элементов этой карты.
+
+  са: cbor_value_is_valid(), cbor_value_text_string_equals(), cbor_value_advance()
+
+  </details>
 
   **Реализация C:** [cborparser.c:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-1402)
 
@@ -1379,6 +1697,16 @@
   document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
+  Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
+
+  са: cbor_value_to_pretty(), cbor_value_to_pretty_stream(), cbor_value_to_json_advance()
+
+  </details>
+
   **Реализация C:** [cborpretty_stdio.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=ru#line-63)
 
   Источник: [cborpretty_stdio.c:51](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborpretty_stdio.c#L51) · [cbor.h:711](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L711)
@@ -1396,6 +1724,20 @@
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразует текущий type CBOR, на который указывает `value`, в его текстовое представление и записывает его в stream `out`. Если возникает ошибка, эта function возвращает error code, аналогичный CborParsing.
+
+  Текстовым представлением можно управлять с помощью parameter `flags` (дополнительную информацию см. в разделе CborPrettyFlags).
+
+  Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
+  Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
+
+  са: cbor_value_to_pretty_stream(), cbor_value_to_pretty(), cbor_value_to_json_advance()
+
+  </details>
 
   **Реализация C:** [cborpretty_stdio.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty_stdio.c&lang=ru#line-83)
 
@@ -1515,6 +1857,15 @@
   document\binary\mpack\mpack_node_bin_data(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pointer действителен, пока действительны данные, лежащие в основе дерева.
+
+  Если этот узел не является контейнером, возникает `mpack_error_type` и возвращается `NULL`.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2313)
 
   Источник: [mpack-node.h:1037](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1037) · [mpack-node.h:1045](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1045)
@@ -1545,6 +1896,15 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает ноль, если дерево находится в состоянии ошибки.
+
+  Если этот узел не является интервалом, возникает `mpack_error_type` и возвращается ноль.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:2324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2324)
 
   Источник: [mpack-node.h:974](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L974) · [mpack-node.h:981](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L981)
@@ -1563,6 +1923,20 @@
   document\binary\mpack\mpack_node_check_utf8(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если string недействительна, это сигнализирует об ошибке, которая приведет к тому, что последующие вызовы mpack_node_str() вернут NULL, а mpack_node_strlen() вернут ноль. Таким образом, вы можете проверить узел на наличие ошибок сразу после вызова этого или вы можете вызвать эти function, чтобы в любом случае использовать данные и проверить наличие ошибок позже.
+
+  mpack_error_type Если этот узел не является string или не содержит допустимых function данных UTF-8.
+
+  Node
+
+  см.: mpack_node_str()
+  см.: mpack_node_strlen()
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1488)
 
   Источник: [mpack-node.c:1484](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L1484) · [mpack-node.h:923](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L923)
@@ -1580,6 +1954,24 @@
   ```lm2
   document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом не проверяется наличие в string нулевого терминатора! Он только проверяет, может ли string быть безопасно представлена как C-string, путем добавления нулевого терминатора.
+  (Если string уже содержит нуль-терминатор, это будет сигнализировать об ошибке.)
+
+  Это выполняется автоматически другими вспомогательными function UTF-8 cstr. Вызовите это только в том случае, если вы собираетесь напрямую делать с данными что-то еще, но при этом хотите убедиться, что они будут действительными как string UTF-8 C.
+
+  mpack_error_type Если этот узел не является string, не содержит допустимого UTF-8,
+   или содержит byte NUL.
+
+  см.: mpack_node_str()
+  см.: mpack_node_strlen()
+  см.: mpack_node_copy_utf8_cstr()
+  см.: mpack_node_utf8_cstr_alloc()
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1496)
 
@@ -1615,6 +2007,15 @@
   document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если этот узел не имеет строкового type, возникает `mpack_error_type`. Если string не подходит, выдается `mpack_error_data`.
+
+  Если произойдет какая-либо ошибка, buffer будет содержать пустую string с нулевым завершением.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1555)
 
   Источник: [mpack-node.h:1077](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1077) · [mpack-node.h:1090](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1090)
@@ -1634,6 +2035,13 @@
   ```lm2
   document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type Если этот узел не является type str, bin или ext mpack_error_too_big Если string не помещается в заданный buffer
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1504)
 
@@ -1655,6 +2063,13 @@
   document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type Если этот узел не является string mpack_error_too_big Если string не помещается в заданный buffer
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1529)
 
   Источник: [mpack-node.h:1062](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1062) · [mpack-node.h:1075](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1075)
@@ -1672,6 +2087,15 @@
   ```lm2
   document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если этот узел не имеет строкового type, возникает `mpack_error_type`. Если string не подходит, выдается `mpack_error_data`.
+
+  Если произойдет какая-либо ошибка, buffer будет содержать пустую string с нулевым завершением.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1589)
 
@@ -1693,6 +2117,15 @@
   document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделенная string должна быть освобождена с помощью MPACK_FREE() (или просто free(), если allocator MPack не был настроен).
+
+  mpack_error_type Если этот узел не является string или содержит byte NUL mpack_error_too_big Если размер string плюс нулевой знак-терминатор превышает заданный максимальный размер mpack_error_memory Если произошел сбой выделения
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1654)
 
   Источник: [mpack-node.h:1127](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1127) · [mpack-node.h:1144](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1144)
@@ -1710,6 +2143,22 @@
   ```lm2
   document\binary\mpack\mpack_node_data(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL возвращается.
+
+  Примечание. string не завершаются нулем! Используйте одну из function cstr для получения string, завершающейся нулем.
+
+  pointer действителен, пока действительны данные, лежащие в основе дерева.
+
+  Если этот узел не принадлежит к str, bin или ext, возникает `mpack_error_type`, и
+  см.: mpack_node_copy_cstr()
+  см.: mpack_node_cstr_alloc()
+  см.: mpack_node_utf8_cstr_alloc()
+
+  </details>
 
   **Реализация C:** [mpack-node.c:2297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2297)
 
@@ -1731,6 +2180,15 @@
   document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделенные данные должны быть освобождены с помощью MPACK_FREE() (или просто free(), если allocator MPack не был настроен).
+
+  mpack_error_type Если этот узел не имеет type str, bin или ext mpack_error_too_big Если размер данных превышает заданный максимальный размер mpack_error_memory Если происходит сбой выделения
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1624)
 
   Источник: [mpack-node.h:1108](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1108) · [mpack-node.h:1125](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1125)
@@ -1748,6 +2206,15 @@
   ```lm2
   document\binary\mpack\mpack_node_data_len(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает ноль, если дерево находится в состоянии ошибки.
+
+  Если этот узел не является строкой, bin или ext, возникает `mpack_error_type` и возвращается ноль.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:2258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2258)
 
@@ -1778,6 +2245,17 @@
   document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если узел не соответствует ни одной из заданных string, помечается mpack_error_type. Используйте mpack_node_enum_optional(), если вы хотите разрешить значения, отличные от заданных string.
+
+  Если возникает какая-либо ошибка или дерево находится в состоянии ошибки, возвращается `count`.
+
+  Это можно использовать для быстрого анализа string в перечислении, когда значения перечисления находятся в диапазоне от 0 до `count`-1. . Если последнее значение в перечислении является специальным значением "count", его можно передать как счетчик, а return value можно привести непосредственно к type перечисления.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1927)
 
   Источник: [mpack-node.h:1167](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1167) · [mpack-node.h:1195](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1195)
@@ -1806,6 +2284,17 @@
   ```lm2
   document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если значение не является string или не соответствует ни одной из заданных string, возвращается `count` и ошибка не помечается.
+
+  Если возникает какая-либо ошибка или дерево находится в состоянии ошибки, возвращается `count`.
+
+  Это можно использовать для быстрого анализа string в перечислении, когда значения перечисления находятся в диапазоне от 0 до `count`-1. . Если последнее значение в перечислении является специальным значением "count", его можно передать как счетчик, а return value можно привести непосредственно к type перечисления.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1901)
 
@@ -1843,6 +2332,15 @@
   document\binary\mpack\mpack_node_exttype(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает ноль, если дерево находится в состоянии ошибки.
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:2246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2246)
 
   Источник: [mpack-node.h:964](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L964) · [mpack-node.h:971](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L971)
@@ -1879,6 +2377,17 @@
   document\binary\mpack\mpack_node_flag_error(input_node input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это позволяет вам помечать ошибки извне, например, если вы проверяете данные по мере их чтения.
+
+  Если дерево уже находится в состоянии ошибки, этот вызов игнорируется и callback ошибки не вызывается.
+
+  Различные function узла
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1249)
 
   Источник: [mpack-node.c:1245](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L1245) · [mpack-node.h:604](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L604)
@@ -1896,6 +2405,13 @@
   ```lm2
   document\binary\mpack\mpack_node_is_missing(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтобы убедиться, что узел отсутствует, и в противном случае отметить ошибку, используйте mpack_node_missing().
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1948)
 
@@ -1915,6 +2431,13 @@
   document\binary\mpack\mpack_node_is_nil(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтобы гарантировать, что узел равен нулю, и в противном случае пометить ошибку, используйте mpack_node_nil().
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1940)
 
   Источник: [mpack-node.h:701](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L701) · [mpack-node.h:707](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L707)
@@ -1933,6 +2456,15 @@
   document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1896)
 
   Источник: [mpack-node.h:1444](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1444) · [mpack-node.h:1454](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1454)
@@ -1950,6 +2482,15 @@
   ```lm2
   document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1892)
 
@@ -1989,6 +2530,17 @@
   document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен существовать на карте. Используйте mpack_node_map_cstr_optional() для проверки дополнительных ключей.
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел не содержит ровно одну запись с данным ключом
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1874)
 
   Источник: [mpack-node.h:1374](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1374) · [mpack-node.h:1389](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1389)
@@ -2009,6 +2561,17 @@
   document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
+
+  см.: mpack_node_is_missing()
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1879)
 
   Источник: [mpack-node.h:1391](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1391) · [mpack-node.h:1406](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1406)
@@ -2026,6 +2589,15 @@
   ```lm2
   document\binary\mpack\mpack_node_map_key_at(input_node input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае ошибки возвращается нулевой узел.
+
+  mpack_error_type, если узел не является картой. mpack_error_data, если данный index выходит за пределы.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:2394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2394)
 
@@ -2047,6 +2619,17 @@
   document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен существовать на карте. Используйте mpack_node_map_str_optional() для проверки дополнительных ключей.
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел не содержит ровно одну запись с данным ключом
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1866)
 
   Источник: [mpack-node.h:1341](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1341) · [mpack-node.h:1355](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1355)
@@ -2067,6 +2650,17 @@
   document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключ должен быть уникальным. Ошибка помечается, если узел имеет несколько записей с данным ключом.
+
+  mpack_error_type Если узел не является картой mpack_error_data Если узел содержит более одной записи с данным ключом
+
+  см.: mpack_node_is_missing()
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1870)
 
   Источник: [mpack-node.h:1357](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1357) · [mpack-node.h:1372](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1372)
@@ -2084,6 +2678,15 @@
   ```lm2
   document\binary\mpack\mpack_node_map_value_at(input_node input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае ошибки возвращается нулевой узел.
+
+  mpack_error_type, если узел не является картой. mpack_error_data, если данный index выходит за пределы.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:2398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2398)
 
@@ -2103,6 +2706,13 @@
   document\binary\mpack\mpack_node_missing(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используйте mpack_node_is_missing(), чтобы узнать, отсутствует ли узел.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1963)
 
   Источник: [mpack-node.h:725](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L725) · [mpack-node.h:731](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L731)
@@ -2120,6 +2730,13 @@
   ```lm2
   document\binary\mpack\mpack_node_nil(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используйте mpack_node_is_nil(), чтобы узнать, равен ли узел нулю.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1956)
 
@@ -2139,6 +2756,21 @@
   document\binary\mpack\mpack_node_str(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: string не завершаются нулем! Используйте одну из function cstr для получения string, завершающейся нулем.
+
+  pointer действителен, пока действительны данные, лежащие в основе дерева.
+
+  Если этот узел не является string, возникает `mpack_error_type` и возвращается `NULL`.
+
+  см.: mpack_node_copy_cstr()
+  см.: mpack_node_cstr_alloc()
+  см.: mpack_node_utf8_cstr_alloc()
+
+  </details>
+
   **Реализация C:** [mpack-node.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2285)
 
   Источник: [mpack-node.h:1003](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1003) · [mpack-node.h:1018](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1018)
@@ -2156,6 +2788,15 @@
   ```lm2
   document\binary\mpack\mpack_node_strlen(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает ноль, если дерево находится в состоянии ошибки.
+
+  Если этот узел не является строкой, возникает `mpack_error_type` и возвращается ноль.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:2274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-2274)
 
@@ -2193,6 +2834,17 @@
   document\binary\mpack\mpack_node_timestamp(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является меткой времени.
+
+  function значений узла
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1429)
 
   Источник: [mpack-node.c:1424](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L1424) · [mpack-node.h:885](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L885)
@@ -2213,6 +2865,15 @@
   document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является меткой времени.
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1477)
 
   Источник: [mpack-node.h:903](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L903) · [mpack-node.h:911](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L911)
@@ -2230,6 +2891,15 @@
   ```lm2
   document\binary\mpack\mpack_node_timestamp_seconds(input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_error_type, если базовое значение не является меткой времени.
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1473)
 
@@ -2287,6 +2957,16 @@
   document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделенная string должна быть освобождена с помощью MPACK_FREE() (или просто free(), если allocator MPack не был настроен).
+
+  mpack_error_type Если этот узел не является string, он недействителен UTF-8,
+  или содержит byte NUL mpack_error_too_big Если размер string плюс нулевой знак-терминатор превышает заданный максимальный размер mpack_error_memory Если произошел сбой выделения
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1691)
 
   Источник: [mpack-node.h:1146](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1146) · [mpack-node.h:1164](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L1164)
@@ -2302,6 +2982,13 @@
   ```lm2
   document\binary\mpack\mpack_tag_array(input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_array().
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-806)
 
@@ -2320,6 +3007,15 @@
   ```lm2
   document\binary\mpack\mpack_tag_array_count(input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_array`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  см.: mpack_type_array
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-536)
 
@@ -2373,6 +3069,13 @@
   document\binary\mpack\mpack_tag_map(input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_map().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-811)
 
   Источник: [mpack-common.h:810](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L810) · [mpack-common.h:811](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L811)
@@ -2390,6 +3093,15 @@
   ```lm2
   document\binary\mpack\mpack_tag_map_count(input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_map`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  см.: mpack_type_map
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-549)
 
@@ -2451,6 +3163,17 @@ HasThreeItems:
   ```lm2
   document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function отличается от cbor_value_get_string_length() тем, что она вычисляет длину даже для string, отправленных частями. По этой причине эта function не может выполняться за постоянное время (она будет выполняться за время O(n) в зависимости от количества фрагментов). Он использует постоянную memory (O(1)).
+
+  Примечание. На платформах с bit 32 эта function вернет состояние ошибки \ref CborErrorDataTooLarge, если stream указывает длину, которая слишком велика для размещения в bit 32.
+
+  са: cbor_value_get_string_length(), cbor_value_copy_text_string(), cbor_value_copy_byte_string(), cbor_value_is_length_known()
+
+  </details>
 
   **Реализация C:** [cborparser.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-954)
 
@@ -2584,6 +3307,19 @@ HasThreeItems:
   document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запись по адресу `value` может быть string с тегами. Если `value` не является string или string с тегами, результат сравнения будет ложным.
+
+  CBOR требует, чтобы текстовые string были закодированы в UTF-8, , но эта function не проверяет соответствие ни string в stream, ни string `string`. Более того, сравнение выполняется при строгом сравнении кодовых точек без какой-либо нормализации Unicode.
+
+  Эта function не может выполняться за постоянное время (она будет выполняться за время O(n) в зависимости от количества фрагментов). Для этого требуется постоянная memory (O(1)).
+
+  са: cbor_value_skip_tag(), cbor_value_copy_text_string()
+
+  </details>
+
   **Реализация C:** [cborparser.c:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-1314)
 
   Источник: [cborparser.c:1296](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L1296) · [cbor.h:562](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L562)
@@ -2601,6 +3337,20 @@ HasThreeItems:
   ```lm2
   document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Текстовым представлением можно управлять с помощью parameter `flags` (дополнительную информацию см. в разделе CborPrettyFlags).
+
+  Если ошибок не произошло, эта function перемещает `value` к следующему элементу.
+  Часто объединение текстового представления нескольких элементов можно выполнить путем добавления запятой к output stream между вызовами этой function.
+
+  function `streamFunction` будет вызываться со значением `token` в качестве первого parameter и string format в стиле printf в качестве второго, с переменным количеством дополнительных parameter.
+
+  са: cbor_value_to_pretty(), cbor_value_to_json_advance()
+
+  </details>
 
   **Реализация C:** [cborpretty.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborpretty.c&lang=ru#line-578)
 
@@ -2746,6 +3496,13 @@ HasThreeItems:
   document\binary\mpack\mpack_tag_bin(input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_bin().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-821)
 
   Источник: [mpack-common.h:820](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L820) · [mpack-common.h:821](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L821)
@@ -2763,6 +3520,15 @@ HasThreeItems:
   ```lm2
   document\binary\mpack\mpack_tag_bin_length(input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_bin`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  см.: mpack_type_bin
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-575)
 
@@ -2794,6 +3560,17 @@ HasThreeItems:
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_str`, @ref mpack_type_bin или `mpack_type_ext`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  см.: mpack_type_str
+  см.: mpack_type_bin
+  см.: mpack_type_ext
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-623)
 
   Источник: [mpack-common.h:612](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L612) · [mpack-common.h:623](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L623)
@@ -2809,6 +3586,13 @@ HasThreeItems:
   ```lm2
   document\binary\mpack\mpack_tag_ext(input_exttype input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_ext().
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-827)
 
@@ -2828,6 +3612,17 @@ HasThreeItems:
   document\binary\mpack\mpack_tag_ext_exttype(input_tag)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_ext`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  см.: mpack_type_ext
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-606)
 
   Источник: [mpack-common.h:596](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L596) · [mpack-common.h:606](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L606)
@@ -2845,6 +3640,17 @@ HasThreeItems:
   ```lm2
   document\binary\mpack\mpack_tag_ext_length(input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_ext`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  см.: mpack_type_ext
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-591)
 
@@ -2882,6 +3688,13 @@ HasThreeItems:
   document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: для этого требуется `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-411)
 
   Источник: [mpack-common.h:406](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L406) · [mpack-common.h:411](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L411)
@@ -2916,6 +3729,13 @@ HasThreeItems:
   document\binary\mpack\mpack_tag_str(input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_str().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-816)
 
   Источник: [mpack-common.h:815](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L815) · [mpack-common.h:816](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L816)
@@ -2933,6 +3753,15 @@ HasThreeItems:
   ```lm2
   document\binary\mpack\mpack_tag_str_length(input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это утверждает, что type тега — `mpack_type_str`. (Проверка не выполняется, если MPACK_DEBUG не установлен.)
+
+  см.: mpack_type_str
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-562)
 
@@ -2984,6 +3813,13 @@ HasThreeItems:
   ```lm2
   document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  лен 0.  Однако если при использовании `UsefulBuf` необходимо провести различие, тогда `ptr` не должен быть `NULL`, когда @ref UsefulBuf считается пустым, но не `NULL.`.
+
+  </details>
 
   **Реализация в заголовке:** [UsefulBuf.h:1794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1794)
 
@@ -3104,6 +3940,21 @@ HasThreeItems:
   ```lm2
   document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SIZE_MAX, если все byte равны `uValue.`.
+
+  Обратите внимание, что в отличие от большинства function сравнения, 0 не указывает на успешное сравнение, поэтому проверка на совпадение выглядит следующим образом:
+
+  UsefulBuf_IsValue(...) == SIZE_MAX
+
+  Если `UB` имеет значение NULL или пусто, совпадений нет и возвращается 0.
+
+  Открытая function — см. UsefulBuf.h.
+
+  </details>
 
   **Реализация C:** [UsefulBuf.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-113)
 
@@ -3263,6 +4114,22 @@ HasThreeItems:
   document\binary\tinycbor\cbor_value_reparse(input_it)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает pointer на следующий byte, который был бы декодирован, если бы этот object CborValue был расширен.
+
+  Эта function полезна, если cbor_value_at_end() возвращает true для самого внешнего значения CborValue: возвращаемый pointer представляет собой первый byte данных, оставшихся в buffer, если таковой имеется. Код может решить, начинать ли декодирование нового stream данных CBOR с этой точки или анализировать некоторые другие данные, добавленные в тот же buffer.
+
+  Эту function можно использовать даже после ошибки синтаксического анализа. Если это произошло, то эта function возвращает pointer на место, где произошла ошибка синтаксического анализа.
+  Обратите внимание, что восстановление ошибок не является точным, и pointer может не указывать точный byte, содержащий неверные данные.
+
+  Эта function имеет смысл только при использовании линейного buffer (то есть, когда parser инициализируется с помощью cbor_parser_init()). При использовании внешнего источника эта function может возвращать мусор; вместо этого обратитесь к самому внешнему источнику, чтобы узнать более подробную информацию о наличии дополнительных данных.
+
+  са: cbor_value_at_end()
+
+  </details>
+
   **Реализация C:** [cborparser.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-397)
 
   Источник: [cborparser.c:372](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L372) · [cbor.h:364](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L364)
@@ -3280,6 +4147,15 @@ HasThreeItems:
   ```lm2
   document\binary\tinycbor\cbor_value_skip_tag(input_it)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function не работает за постоянное время: она будет работать за O(n), где n — количество тегов. Он использует постоянную memory (требования к memory O(1)).
+
+  са: cbor_value_advance_fixed(), cbor_value_advance()
+
+  </details>
 
   **Реализация C:** [cborparser.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-542)
 
@@ -3315,6 +4191,17 @@ HasThreeItems:
   document\binary\tinycbor\cbor_value_validate(input_it input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `flags` — CborValidateBasic, результат должен быть таким же, как cbor_value_validate_basic().
+
+  Эта function имеет те же требования к времени и memory, что и cbor_value_advance() и cbor_value_validate_basic().
+
+  sa: CborValidationFlags, cbor_value_validate_basic(), cbor_value_advance()
+
+  </details>
+
   **Реализация C:** [cborvalidation.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborvalidation.c&lang=ru#line-640)
 
   Источник: [cborvalidation.c:626](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborvalidation.c#L626) · [cbor.h:680](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L680)
@@ -3332,6 +4219,23 @@ HasThreeItems:
   ```lm2
   document\binary\tinycbor\cbor_value_validate_basic(input_it)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Базовая проверка проверяет:
+  - отсутствие неопределенных byte дополнительной информации;
+  - правильность формирования всех чисел, длин и простых значений;
+  - содержимое string соответствует заявленным размерам;
+  - array и карты содержат количество элементов, о которых они сообщают;
+
+  Дополнительные проверки см. в cbor_value_validate().
+
+  Эта function имеет те же требования к времени и memory, что и cbor_value_advance().
+
+  са: cbor_value_validate(), cbor_value_advance()
+
+  </details>
 
   **Реализация C:** [cborparser.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-433)
 
@@ -3606,6 +4510,13 @@ HasThreeItems:
   document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
+
+  </details>
+
   **Реализация C:** [cmp.c:2773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2773)
 
   Источник: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L338) · [cmp.h:353](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L353)
@@ -3624,6 +4535,25 @@ HasThreeItems:
   document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Без allocation невозможно отслеживать depth при переходе между elements.
+  Например, array `[ [] [] [] [] [] [] [] [] [] [] ]` должен допускать пропуск
+  через `cmp_skip_object_limit(&cmp, &obj, 2)`. Но без отслеживания depth между
+  elements невозможно сбрасывать его после спуска в каждый element.
+
+  Работает подобно `cmp_skip_object`, но допускает до `limit` уровней вложенности.
+  Например, чтобы пропустить array, содержащий map, вызовите
+  `cmp_skip_object_limit(ctx, &obj, 2)`. Вызов `cmp_skip_object(ctx, &obj)`
+  действует подобно `cmp_skip_object_limit(ctx, &obj, 0)`.
+
+  `limit` задаёт depth, а не breadth. Для array, содержащего два array по 3 strings,
+  вызывается `cmp_skip_object_limit(ctx, &obj, 2)`. Для array, содержащего
+  4 arrays по 1 string, вызывается тот же `cmp_skip_object_limit(ctx, &obj, 2)`.
+
+  </details>
+
   **Реализация C:** [cmp.c:2941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2941)
 
   Источник: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L365) · [cmp.h:386](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc4e2f9a495e2ed4b3/cmp.h#L386)
@@ -3641,6 +4571,13 @@ HasThreeItems:
   ```lm2
   document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
+
+  </details>
 
   **Реализация C:** [cmp.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2864)
 
@@ -3678,6 +4615,18 @@ HasThreeItems:
   document\binary\mpack\mpack_tag_cmp(input_left input_right)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: сохранение порядка в разных версиях MPack не гарантируется; не полагайтесь на него в постоянных данных.
+
+  предупреждение: числа с плавающей запятой сравниваются побитово, без использования operator языка ==. Это означает, что NaN с совпадающим представлением будут сравниваться равными.
+  Такое поведение подлежит обсуждению; см. комментарии в определении mpack_tag_cmp().
+
+  См. mpack_tag_equal() для получения дополнительной информации о том, когда теги считаются равными.
+
+  </details>
+
   **Реализация C:** [mpack-common.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-80)
 
   Источник: [mpack-common.h:652](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L652) · [mpack-common.h:666](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L666)
@@ -3695,6 +4644,13 @@ HasThreeItems:
   ```lm2
   document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
+
+  </details>
 
   **Реализация C:** [mpack-common.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-345)
 
@@ -3714,6 +4670,15 @@ HasThreeItems:
   document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это доступно только в режиме отладки и только если доступен stdio (поскольку он использует snprintf()). Это строго для целей отладки.
+
+  Префикс используется для печати первых нескольких шестнадцатеричных byte type bin или ext. Передайте NULL, если не бин или доб.
+
+  </details>
+
   **Реализация C:** [mpack-common.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-278)
 
   Источник: [mpack-common.h:689](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L689) · [mpack-common.h:698](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L698)
@@ -3732,6 +4697,18 @@ HasThreeItems:
   document\binary\mpack\mpack_tag_equal(input_left input_right)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ширина field переменной ширины игнорируется (и фактически не сохраняется в теге), а положительные числа в integer со знаком считаются равными своим unsigned аналогам. Так, например, значение 1, сохраненное как положительный фиксинт, равно значению 1, сохраненному в 64-битном integer field без знака.
+
+  "extension type" object расширения считается частью значения и должен точно совпадать.
+
+  предупреждение: числа с плавающей запятой сравниваются побитово, без использования operator языка ==. Это означает, что NaN с совпадающим представлением будут сравниваться равными.
+  Такое поведение подлежит обсуждению; см. комментарии в определении mpack_tag_cmp().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-684)
 
   Источник: [mpack-common.h:668](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L668) · [mpack-common.h:684](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L684)
@@ -3747,6 +4724,13 @@ HasThreeItems:
   ```lm2
   document\binary\mpack\mpack_tag_false()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_false().
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-777)
 
@@ -3818,6 +4802,13 @@ HasThreeItems:
   document\binary\mpack\mpack_tag_nil()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_nil().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-common.h:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-762)
 
   Источник: [mpack-common.h:761](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L761) · [mpack-common.h:762](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-common.h#L762)
@@ -3833,6 +4824,13 @@ HasThreeItems:
   ```lm2
   document\binary\mpack\mpack_tag_true()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tag_make_true().
+
+  </details>
 
   **Реализация в заголовке:** [mpack-common.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-772)
 

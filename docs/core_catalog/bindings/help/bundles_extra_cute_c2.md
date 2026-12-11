@@ -189,6 +189,8 @@ Source: [cute_c2.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_05fcbf54452de098"></a>
 ## `c2AABBtoPolyManifold`
 
+Forms a c2Poly and uses c2PolytoPolyManifold
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -201,8 +203,6 @@ Source: [cute_c2.h:293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CUTE_C2_API void c2AABBtoPolyManifold ( c2AABB A , const c2Poly * B , const c2x * bx , c2Manifold * m )
 ```
-
-Forms a c2Poly and uses c2PolytoPolyManifold
 
 **Native result:** `void`.
 
@@ -561,6 +561,8 @@ Source: [cute_c2.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_c819d89ca70b8a41"></a>
 ## `c2CircletoCapsule`
 
+See: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Point-to-Line-Segment.html
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -573,8 +575,6 @@ Source: [cute_c2.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CUTE_C2_API int c2CircletoCapsule ( c2Circle A , c2Capsule B )
 ```
-
-See: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Point-to-Line-Segment.html
 
 **Native result:** `int`.
 
@@ -636,6 +636,8 @@ Source: [cute_c2.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_c7c06695b6a0cf60"></a>
 ## `c2CircletoCircle`
 
+boolean collision detection these versions are faster than the manifold versions, but only give a YES/NO result
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -648,8 +650,6 @@ Source: [cute_c2.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CUTE_C2_API int c2CircletoCircle ( c2Circle A , c2Circle B )
 ```
-
-boolean collision detection these versions are faster than the manifold versions, but only give a YES/NO result
 
 **Native result:** `int`.
 
@@ -669,6 +669,8 @@ Source: [cute_c2.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_61ba49f01970b4b9"></a>
 ## `c2CircletoCircleManifold`
 
+manifold generation These functions are (generally) slower than the boolean versions, but will compute one or two points that represent the plane of contact. This information is usually needed to resolve and prevent shapes from colliding. If no collision occured the count member of the manifold struct is set to 0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -680,8 +682,6 @@ Source: [cute_c2.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CUTE_C2_API void c2CircletoCircleManifold ( c2Circle A , c2Circle B , c2Manifold * m )
 ```
-
-manifold generation These functions are (generally) slower than the boolean versions, but will compute one or two points that represent the plane of contact. This information is usually needed to resolve and prevent shapes from colliding. If no collision occured the count member of the manifold struct is set to 0.
 
 **Native result:** `void`.
 
@@ -830,6 +830,8 @@ Source: [cute_c2.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_2a2e753ef9aa55f9"></a>
 ## `c2Collided`
 
+Generic collision detection routines, useful for games that want to use some poly- morphism to write more generic-styled code. Internally calls various above functions. For AABBs/Circles/Capsules ax and bx are ignored. For polys ax and bx can define model to world transformations (for polys only), or be NULL for identity transforms.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -846,8 +848,6 @@ Source: [cute_c2.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CUTE_C2_API int c2Collided ( const void * A , const c2x * ax , C2_TYPE typeA , const void * B , const c2x * bx , C2_TYPE typeB )
 ```
-
-Generic collision detection routines, useful for games that want to use some poly- morphism to write more generic-styled code. Internally calls various above functions. For AABBs/Circles/Capsules ax and bx are ignored. For polys ax and bx can define model to world transformations (for polys only), or be NULL for identity transforms.
 
 **Native result:** `int`.
 
@@ -1003,6 +1003,8 @@ Source: [cute_c2.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_7ceb1872dc84d7b0"></a>
 ## `c2GJK`
 
+This is an advanced function, intended to be used by people who know what they're doing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1025,7 +1027,16 @@ Source: [cute_c2.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 CUTE_C2_API float c2GJK ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v * outA , c2v * outB , int use_radius , int * iterations , c2GJKCache * cache )
 ```
 
-This is an advanced function, intended to be used by people who know what they're doing.
+**Native result:** `float`.
+
+**Call shape [`c2GJK`](../geo.lm2#L949):**
+
+```lm2
+geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Runs the GJK algorithm to find closest points, returns distance between closest points.
 outA and outB can be NULL, in this case only distance is returned. ax_ptr and bx_ptr
@@ -1042,13 +1053,7 @@ collision shapes are not gigantic. For example, try to keep the volume of all yo
 less than 100.0f. If you need large shapes, you should use tiny collision geometry for all
 cute c2 function, and simply render the geometry larger on-screen by scaling it up.
 
-**Native result:** `float`.
-
-**Call shape [`c2GJK`](../geo.lm2#L949):**
-
-```lm2
-geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
-```
+</details>
 
 **Implementation in header:** [cute_c2.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-901)
 
@@ -1120,6 +1125,8 @@ Source: [cute_c2.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_3e522ed6e3d77237"></a>
 ## `c2Hull`
 
+Computes 2D convex hull. Will not do anything if less than two verts supplied. If more than C2_MAX_POLYGON_VERTS are supplied extras are ignored.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1132,8 +1139,6 @@ Source: [cute_c2.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CUTE_C2_API int c2Hull ( c2v * verts , int count )
 ```
-
-Computes 2D convex hull. Will not do anything if less than two verts supplied. If more than C2_MAX_POLYGON_VERTS are supplied extras are ignored.
 
 **Native result:** `int`.
 
@@ -1153,6 +1158,8 @@ Source: [cute_c2.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_eadfeede3e68a243"></a>
 ## `c2Inflate`
 
+Inflating a shape.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1165,7 +1172,16 @@ Source: [cute_c2.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 CUTE_C2_API void c2Inflate ( void * shape , C2_TYPE type , float skin_factor )
 ```
 
-Inflating a shape.
+**Native result:** `void`.
+
+**Call shape [`c2Inflate`](../geo.lm2#L1021):**
+
+```lm2
+geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This is useful to numerically grow or shrink a polytope. For example, when calling
 a time of impact function it can be good to use a slightly smaller shape. Then, once
@@ -1178,13 +1194,7 @@ Deflating a shape can avoid this problem, but deflating a very small shape can i
 the planes and result in something that is no longer convex. Make sure to pick an
 appropriately small skin factor, for example 1.0e-6f.
 
-**Native result:** `void`.
-
-**Call shape [`c2Inflate`](../geo.lm2#L1021):**
-
-```lm2
-geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
-```
+</details>
 
 **Implementation in header:** [cute_c2.h:1326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1326)
 
@@ -1291,6 +1301,8 @@ Source: [cute_c2.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_0905d734027bce8c"></a>
 ## `c2MakePoly`
 
+runs c2Hull and c2Norms, assumes p->verts and p->count are both set to valid values
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1300,8 +1312,6 @@ Source: [cute_c2.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CUTE_C2_API void c2MakePoly ( c2Poly * p )
 ```
-
-runs c2Hull and c2Norms, assumes p->verts and p->count are both set to valid values
 
 **Native result:** `void`.
 
@@ -1969,6 +1979,8 @@ Source: [cute_c2.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_1d00b18f9f17d0a9"></a>
 ## `c2Origin`
 
+halfspace ops
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1980,8 +1992,6 @@ Source: [cute_c2.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 C2_INLINE c2v c2Origin ( c2h h )
 ```
-
-halfspace ops
 
 **Native result:** `C2_INLINE c2v`.
 
@@ -2066,6 +2076,8 @@ Source: [cute_c2.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_a31968e15b3df06d"></a>
 ## `c2PolytoPolyManifold`
 
+Please see Dirk Gregorius's 2013 GDC lecture on the Separating Axis Theorem for a full-algorithm overview. The short description is: Test A against faces of B, test B against faces of A Define the reference and incident shapes (denoted by r and i respectively) Define the reference face as the axis of minimum penetration Find the incident face, which is most anti-normal face Clip incident face to reference face side planes Keep all points behind the reference face
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2079,8 +2091,6 @@ Source: [cute_c2.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CUTE_C2_API void c2PolytoPolyManifold ( const c2Poly * A , const c2x * ax , const c2Poly * B , const c2x * bx , c2Manifold * m )
 ```
-
-Please see Dirk Gregorius's 2013 GDC lecture on the Separating Axis Theorem for a full-algorithm overview. The short description is: Test A against faces of B, test B against faces of A Define the reference and incident shapes (denoted by r and i respectively) Define the reference face as the axis of minimum penetration Find the incident face, which is most anti-normal face Clip incident face to reference face side planes Keep all points behind the reference face
 
 **Native result:** `void`.
 
@@ -2211,6 +2221,8 @@ Source: [cute_c2.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_6e06e5206151a291"></a>
 ## `c2RaytoCircle`
 
+ray operations output is placed into the c2Raycast struct, which represents the hit location of the ray. the out param contains no meaningful information if these funcs return 0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2224,8 +2236,6 @@ Source: [cute_c2.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CUTE_C2_API int c2RaytoCircle ( c2Ray A , c2Circle B , c2Raycast * out )
 ```
-
-ray operations output is placed into the c2Raycast struct, which represents the hit location of the ray. the out param contains no meaningful information if these funcs return 0
 
 **Native result:** `int`.
 
@@ -2278,6 +2288,8 @@ Source: [cute_c2.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_c8d948d0d4b2b826"></a>
 ## `c2Rot`
 
+rotation ops
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2289,8 +2301,6 @@ Source: [cute_c2.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 C2_INLINE c2r c2Rot ( float radians )
 ```
-
-rotation ops
 
 **Native result:** `C2_INLINE c2r`.
 
@@ -2519,6 +2529,8 @@ Source: [cute_c2.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_4702357cd5335eb2"></a>
 ## `c2TOI`
 
+This is an advanced function, intended to be used by people who know what they're doing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2539,14 +2551,27 @@ Source: [cute_c2.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 CUTE_C2_API c2TOIResult c2TOI ( const void * A , C2_TYPE typeA , const c2x * ax_ptr , c2v vA , const void * B , C2_TYPE typeB , const c2x * bx_ptr , c2v vB , int use_radius )
 ```
 
-This is an advanced function, intended to be used by people who know what they're doing.
+**Native result:** `c2TOIResult`.
+
+**Call shape [`c2TOI`](../geo.lm2#L918):**
+
+```lm2
+geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Computes the time of impact from shape A and shape B. The velocity of each shape is provided
-by vA and vB respectively. The shapes are *not* allowed to rotate over time. The velocity is
+by vA and vB respectively. The shapes are *not* allowed to rotate over time.
+
+The velocity is
 assumed to represent the change in motion from time 0 to time 1, and so the return value will
 be a number from 0 to 1. To move each shape to the colliding configuration, multiply vA and vB
 each by the return value. ax_ptr and bx_ptr are optional parameters to transforms for each shape,
-and are typically used for polygon shapes to transform from model to world space. Set these to
+and are typically used for polygon shapes to transform from model to world space.
+
+Set these to
 NULL to represent identity transforms. iterations is an optional parameter. use_radius
 will apply radii for capsules and circles (if set to false, spheres are treated as points and
 capsules are treated as line segments i.e. rays).
@@ -2569,13 +2594,7 @@ See the function `c2Inflate` for some more details.
 4. Compute the collision manifold between the inflated shapes (for example, use c2PolytoPolyManifold).
 5. Gently push the shapes apart. This will give the next call to c2TOI some breathing room.
 
-**Native result:** `c2TOIResult`.
-
-**Call shape [`c2TOI`](../geo.lm2#L918):**
-
-```lm2
-geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
-```
+</details>
 
 **Implementation in header:** [cute_c2.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1088)
 
@@ -2618,6 +2637,8 @@ Source: [cute_c2.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_c53f564f8928f7a7"></a>
 ## `c2V`
 
+The rest of the functions in the header-only portion are all for internal use and use the author's personal naming conventions. It is recommended to use one's own math library instead of the one embedded here in cute_c2, but for those curious or interested in trying it out here's the details:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2631,7 +2652,16 @@ Source: [cute_c2.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 C2_INLINE c2v c2V ( float x , float y )
 ```
 
-The rest of the functions in the header-only portion are all for internal use and use the author's personal naming conventions. It is recommended to use one's own math library instead of the one embedded here in cute_c2, but for those curious or interested in trying it out here's the details:
+**Native result:** `C2_INLINE c2v`.
+
+**Call shape [`c2V`](../geo.lm2#L440):**
+
+```lm2
+geo\collision\cute_c2\c2V(input_x input_y)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The Mul functions are used to perform multiplication. x stands for transform,
 v stands for vector, s stands for scalar, r stands for rotation, h stands for
@@ -2640,13 +2670,7 @@ a transform with a vector, and transpose the transform".
 
 vector ops
 
-**Native result:** `C2_INLINE c2v`.
-
-**Call shape [`c2V`](../geo.lm2#L440):**
-
-```lm2
-geo\collision\cute_c2\c2V(input_x input_y)
-```
+</details>
 
 **Implementation in header:** [cute_c2.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-461)
 
@@ -2658,6 +2682,8 @@ Source: [cute_c2.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_114e3c20083ecd0c"></a>
 ## `c2xIdentity`
 
+transform ops
+
 ### Arguments
 
 No arguments.
@@ -2667,8 +2693,6 @@ No arguments.
 ```c
 C2_INLINE c2x c2xIdentity ( void )
 ```
-
-transform ops
 
 **Native result:** `C2_INLINE c2x`.
 

@@ -31,6 +31,8 @@ HasLocalPalette:
 <a id="method-capi_98e336c155c20086"></a>
 ## `nsgif_create`
 
+Создайте object NSGIF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -45,10 +47,6 @@ HasLocalPalette:
 nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_fmt_t bitmap_fmt , nsgif_t * * gif_out )
 ```
 
-Создайте object NSGIF.
-
-экспортированная function, описанная в nsgif.h
-
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
 **Форма вызова [`nsgif_create`](../image.lm2#L67336):**
@@ -56,6 +54,13 @@ nsgif_error nsgif_create ( const nsgif_bitmap_cb_vt * bitmap_vt , nsgif_bitmap_f
 ```lm2
 image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1492)
 
@@ -67,6 +72,8 @@ image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
 <a id="method-capi_246cd58d9ad18755"></a>
 ## `nsgif_data_complete`
 
+Сообщите libnsgif, что все данные gif предоставлены.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -77,14 +84,6 @@ image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
 void nsgif_data_complete ( nsgif_t * gif )
 ```
 
-Сообщите libnsgif, что все данные gif предоставлены.
-
-Вызовите это после вызова `nsgif_data_scan` со всеми исходными данными GIF. Вы можете вызывать `nsgif_data_scan` несколько раз, пока это не будет вызвано, и после этого `nsgif_data_scan` вернет ошибку.
-
-Вы можете декодировать GIF до его вызова, однако он не сможет декодировать какие-либо усеченные данные конечного frame и не будет выполнять циклы при управлении через `nsgif_frame_prepare` (поскольку он не знает, будут ли в будущих данных предоставлены еще frame).
-
-экспортированная function, описанная в nsgif.h
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nsgif_data_complete`](../image.lm2#L67542):**
@@ -92,6 +91,17 @@ void nsgif_data_complete ( nsgif_t * gif )
 ```lm2
 image\libnsgif\nsgif_data_complete(input_gif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вызовите это после вызова `nsgif_data_scan` со всеми исходными данными GIF. Вы можете вызывать `nsgif_data_scan` несколько раз, пока это не будет вызвано, и после этого `nsgif_data_scan` вернет ошибку.
+
+Вы можете декодировать GIF до его вызова, однако он не сможет декодировать какие-либо усеченные данные конечного frame и не будет выполнять циклы при управлении через `nsgif_frame_prepare` (поскольку он не знает, будут ли в будущих данных предоставлены еще frame).
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1767)
 
@@ -102,6 +112,8 @@ image\libnsgif\nsgif_data_complete(input_gif)
 
 <a id="method-capi_2c56dfa10ef8b568"></a>
 ## `nsgif_data_scan`
+
+Сканируйте данные исходного изображения.
 
 ### Аргументы
 
@@ -117,7 +129,16 @@ image\libnsgif\nsgif_data_complete(input_gif)
 nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data )
 ```
 
-Сканируйте данные исходного изображения.
+**Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
+
+**Форма вызова [`nsgif_data_scan`](../image.lm2#L67416):**
+
+```lm2
+image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Это используется для подачи исходных данных в LibNSGIF. Это необходимо вызвать перед вызовом `nsgif_frame_decode`.
 
@@ -135,13 +156,7 @@ nsgif_error nsgif_data_scan ( nsgif_t * gif , size_t size , const uint8_t * data
 
 экспортированная function, описанная в nsgif.h
 
-**Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
-
-**Форма вызова [`nsgif_data_scan`](../image.lm2#L67416):**
-
-```lm2
-image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
-```
+</details>
 
 **Реализация C:** [gif.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1612)
 
@@ -153,6 +168,8 @@ image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
 <a id="method-capi_f91738f806f53732"></a>
 ## `nsgif_destroy`
 
+Освободите object NSGIF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -163,10 +180,6 @@ image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
 void nsgif_destroy ( nsgif_t * gif )
 ```
 
-Освободите object NSGIF.
-
-экспортированная function, описанная в nsgif.h
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nsgif_destroy`](../image.lm2#L67548):**
@@ -174,6 +187,13 @@ void nsgif_destroy ( nsgif_t * gif )
 ```lm2
 image\libnsgif\nsgif_destroy(input_gif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1387)
 
@@ -184,6 +204,8 @@ image\libnsgif\nsgif_destroy(input_gif)
 
 <a id="method-capi_bf297ee77f7bb39e"></a>
 ## `nsgif_frame_decode`
+
+Декодирует frame GIF.
 
 ### Аргументы
 
@@ -199,10 +221,6 @@ image\libnsgif\nsgif_destroy(input_gif)
 nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t * * bitmap )
 ```
 
-Декодирует frame GIF.
-
-экспортированная function, описанная в nsgif.h
-
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
 **Форма вызова [`nsgif_frame_decode`](../image.lm2#L67447):**
@@ -210,6 +228,13 @@ nsgif_error nsgif_frame_decode ( nsgif_t * gif , uint32_t frame , nsgif_bitmap_t
 ```lm2
 image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1951)
 
@@ -220,6 +245,8 @@ image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
 
 <a id="method-capi_f79d51bb6df6f93e"></a>
 ## `nsgif_frame_prepare`
+
+Приготовьтесь показать frame.
 
 ### Аргументы
 
@@ -236,14 +263,6 @@ image\libnsgif\nsgif_frame_decode(input_gif input_frame input_bitmap)
 nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t * delay_cs , uint32_t * frame_new )
 ```
 
-Приготовьтесь показать frame.
-
-Если это последний frame анимации с конечным количеством циклов, возвращаемый `delay_cs` будет `NSGIF_INFINITE`, что указывает на то, что frame должен отображаться вечно.
-
-Обратите внимание: если для этого gif-файла не был вызван `nsgif_data_complete`, анимированные GIF-файлы не будут возвращаться к началу. Вместо этого он вернет NSGIF_ERR_END_OF_DATA.
-
-экспортированная function, описанная в nsgif.h
-
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
 **Форма вызова [`nsgif_frame_prepare`](../image.lm2#L67400):**
@@ -251,6 +270,17 @@ nsgif_error nsgif_frame_prepare ( nsgif_t * gif , nsgif_rect_t * area , uint32_t
 ```lm2
 image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если это последний frame анимации с конечным количеством циклов, возвращаемый `delay_cs` будет `NSGIF_INFINITE`, что указывает на то, что frame должен отображаться вечно.
+
+Обратите внимание: если для этого gif-файла не был вызван `nsgif_data_complete`, анимированные GIF-файлы не будут возвращаться к началу. Вместо этого он вернет NSGIF_ERR_END_OF_DATA.
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:1877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1877)
 
@@ -261,6 +291,8 @@ image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_fra
 
 <a id="method-capi_033b2f8e2b6ab4f6"></a>
 ## `nsgif_get_frame_info`
+
+Получите информацию о GIF из object `nsgif_t`.
 
 ### Аргументы
 
@@ -275,10 +307,6 @@ image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_fra
 const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t frame )
 ```
 
-Получите информацию о GIF из object `nsgif_t`.
-
-экспортированная function, описанная в nsgif.h
-
 **Результат:** Информация о frame gif или NULL в случае ошибки.
 
 **Форма вызова [`nsgif_get_frame_info`](../image.lm2#L67350):**
@@ -286,6 +314,13 @@ const nsgif_frame_info_t * nsgif_get_frame_info ( const nsgif_t * gif , uint32_t
 ```lm2
 image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:1994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1994)
 
@@ -296,6 +331,8 @@ image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
 
 <a id="method-capi_ee651b4a8b37800a"></a>
 ## `nsgif_get_info`
+
+Получите информацию о GIF из object `nsgif_t`.
 
 ### Аргументы
 
@@ -309,10 +346,6 @@ image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
 const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
 ```
 
-Получите информацию о GIF из object `nsgif_t`.
-
-экспортированная function, описанная в nsgif.h
-
 **Результат:** Информация о gif или NULL в случае ошибки.
 
 **Форма вызова [`nsgif_get_info`](../image.lm2#L67521):**
@@ -320,6 +353,13 @@ const nsgif_info_t * nsgif_get_info ( const nsgif_t * gif )
 ```lm2
 image\libnsgif\nsgif_get_info(input_gif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1988)
 
@@ -330,6 +370,8 @@ image\libnsgif\nsgif_get_info(input_gif)
 
 <a id="method-capi_7ced7007f6340456"></a>
 ## `nsgif_global_palette`
+
+Получите глобальную цветовую палитру.
 
 ### Аргументы
 
@@ -343,14 +385,6 @@ image\libnsgif\nsgif_get_info(input_gif)
 void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
 ```
 
-Получите глобальную цветовую палитру.
-
-Если у GIF нет глобальной таблицы цветов, будет возвращена цветовая палитра по умолчанию.
-
-Цвета в том же format пикселей, что и `nsgif_bitmap_t`.
-
-экспортированная function, описанная в nsgif.h
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`nsgif_global_palette`](../image.lm2#L67364):**
@@ -358,6 +392,17 @@ void nsgif_global_palette ( const nsgif_t * gif , uint32_t table [ NSGIF_MAX_COL
 ```lm2
 image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если у GIF нет глобальной таблицы цветов, будет возвращена цветовая палитра по умолчанию.
+
+Цвета в том же format пикселей, что и `nsgif_bitmap_t`.
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2006)
 
@@ -368,6 +413,8 @@ image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
 
 <a id="method-capi_7824027916fd19fc"></a>
 ## `nsgif_local_palette`
+
+Получите локальную цветовую палитру для frame.
 
 ### Аргументы
 
@@ -384,7 +431,16 @@ image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
 bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table [ NSGIF_MAX_COLOURS ] , size_t * entries )
 ```
 
-Получите локальную цветовую палитру для frame.
+**Результат:** true, если возвращается палитра, в противном случае — false.
+
+**Форма вызова [`nsgif_local_palette`](../image.lm2#L67382):**
+
+```lm2
+image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Фреймы могут не иметь локальной палитры. В этом случае они используют глобальную палитру.
 Эта function возвращает false, если у фрейма нет локальной палитры.
@@ -393,13 +449,7 @@ bool nsgif_local_palette ( const nsgif_t * gif , uint32_t frame , uint32_t table
 
 экспортированная function, описанная в nsgif.h
 
-**Результат:** true, если возвращается палитра, в противном случае — false.
-
-**Форма вызова [`nsgif_local_palette`](../image.lm2#L67382):**
-
-```lm2
-image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
-```
+</details>
 
 **Реализация C:** [gif.c:2018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2018)
 
@@ -410,6 +460,8 @@ image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entri
 
 <a id="method-capi_5acdbee38771f57c"></a>
 ## `nsgif_reset`
+
+Сбросьте анимацию GIF.
 
 ### Аргументы
 
@@ -423,10 +475,6 @@ image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entri
 nsgif_error nsgif_reset ( nsgif_t * gif )
 ```
 
-Сбросьте анимацию GIF.
-
-Некоторые анимации предназначены для повторения только N раз, а затем навсегда показывают последний frame. Эта function сбрасывает счетчики циклов и frame, чтобы анимацию можно было воспроизвести без затрат на воссоздание object `nsgif_t` и повторное сканирование необработанных данных.
-
 **Результат:** NSGIF_OK в случае успеха или соответствующая ошибка в противном случае.
 
 **Форма вызова [`nsgif_reset`](../image.lm2#L67533):**
@@ -434,6 +482,13 @@ nsgif_error nsgif_reset ( nsgif_t * gif )
 ```lm2
 image\libnsgif\nsgif_reset(input_gif)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Некоторые анимации предназначены для повторения только N раз, а затем навсегда показывают последний frame. Эта function сбрасывает счетчики циклов и frame, чтобы анимацию можно было воспроизвести без затрат на воссоздание object `nsgif_t` и повторное сканирование необработанных данных.
+
+</details>
 
 **Реализация C:** [gif.c:1867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1867)
 
@@ -444,6 +499,8 @@ image\libnsgif\nsgif_reset(input_gif)
 
 <a id="method-capi_d009b30a7b436657"></a>
 ## `nsgif_set_frame_delay_behaviour`
+
+Настройте обработку небольших задержек frame.
 
 ### Аргументы
 
@@ -457,7 +514,16 @@ image\libnsgif\nsgif_reset(input_gif)
 void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint16_t delay_default )
 ```
 
-Настройте обработку небольших задержек frame.
+**Нативный результат:** `void`.
+
+**Форма вызова [`nsgif_set_frame_delay_behaviour`](../image.lm2#L67430):**
+
+```lm2
+image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Исторически люди создавали GIF-файлы с небольшой задержкой frame, однако из-за медленного оборудования того времени они фактически воспроизводились намного медленнее. По мере того, как компьютеры ускорялись, декодеры стали игнорировать слишком малые задержки frame, чтобы предотвратить воспроизведение анимации быстрее, чем предполагалось.
 
@@ -469,13 +535,7 @@ void nsgif_set_frame_delay_behaviour ( nsgif_t * gif , uint16_t delay_min , uint
 
 экспортированная function, описанная в nsgif.h
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`nsgif_set_frame_delay_behaviour`](../image.lm2#L67430):**
-
-```lm2
-image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
-```
+</details>
 
 **Реализация C:** [gif.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1518)
 
@@ -486,6 +546,8 @@ image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_d
 
 <a id="method-capi_2c8edb29c9478e34"></a>
 ## `nsgif_str_disposal`
+
+Преобразуйте method удаления в string.
 
 ### Аргументы
 
@@ -499,10 +561,6 @@ image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_d
 const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
 ```
 
-Преобразуйте method удаления в string.
-
-экспортированная function, описанная в nsgif.h
-
 **Результат:** Строковое представление данного method утилизации.
 
 **Форма вызова [`nsgif_str_disposal`](../image.lm2#L67320):**
@@ -510,6 +568,13 @@ const char * nsgif_str_disposal ( enum nsgif_disposal disposal )
 ```lm2
 image\libnsgif\nsgif_str_disposal(input_disposal)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:2065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2065)
 
@@ -520,6 +585,8 @@ image\libnsgif\nsgif_str_disposal(input_disposal)
 
 <a id="method-capi_8e35f8b1b5e35732"></a>
 ## `nsgif_strerror`
+
+Преобразуйте error code в string.
 
 ### Аргументы
 
@@ -533,10 +600,6 @@ image\libnsgif\nsgif_str_disposal(input_disposal)
 const char * nsgif_strerror ( nsgif_error err )
 ```
 
-Преобразуйте error code в string.
-
-экспортированная function, описанная в nsgif.h
-
 **Результат:** Строковое представление данного error code.
 
 **Форма вызова [`nsgif_strerror`](../image.lm2#L67489):**
@@ -544,6 +607,13 @@ const char * nsgif_strerror ( nsgif_error err )
 ```lm2
 image\libnsgif\nsgif_strerror(input_err)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+экспортированная function, описанная в nsgif.h
+
+</details>
 
 **Реализация C:** [gif.c:2043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2043)
 

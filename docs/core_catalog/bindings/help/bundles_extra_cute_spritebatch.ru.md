@@ -34,6 +34,8 @@ FlushEmptyBatch:
 <a id="method-capi_4ed153e8708e1d06"></a>
 ## `spritebatch_clear`
 
+Очищает buffer из `spritebatch_flush` на тот случай, если вам нужно отказаться от рендеринга по какой-либо причине, например, при работе с отложенными context.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -43,8 +45,6 @@ FlushEmptyBatch:
 ```c
 void spritebatch_clear ( spritebatch_t * sb )
 ```
-
-Очищает buffer из `spritebatch_flush` на тот случай, если вам нужно отказаться от рендеринга по какой-либо причине, например, при работе с отложенными context.
 
 **Нативный результат:** `void`.
 
@@ -64,6 +64,8 @@ image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
 <a id="method-capi_fecf3aa8bb805184"></a>
 ## `spritebatch_defrag`
 
+Все texture, созданные на данный момент `spritebatch_flush`, будут рассматриваться как кандидаты для создания новых внутренних атласов texture. Внутренние атласы texture сжимают изображения внутри одной texture, что значительно сокращает количество вызовов отрисовки. При создании атласа приоритет отдается последним использованным instance `image_id`, чтобы обеспечить заполнение атласов изображениями, нарисованными одновременно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -76,8 +78,6 @@ image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
 int spritebatch_defrag ( spritebatch_t * sb )
 ```
 
-Все texture, созданные на данный момент `spritebatch_flush`, будут рассматриваться как кандидаты для создания новых внутренних атласов texture. Внутренние атласы texture сжимают изображения внутри одной texture, что значительно сокращает количество вызовов отрисовки. При создании атласа приоритет отдается последним использованным instance `image_id`, чтобы обеспечить заполнение атласов изображениями, нарисованными одновременно. Поскольку некоторые texture перестают прорисовываться на экране, они со временем "decay". Как только достаточное количество изображений в атласе распадается, атлас удаляется, а любые изображения "live" в атласе используются для создания новых атласов. Может вызываться каждый 1/N раз, когда вызывается `spritebatch_flush`.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`spritebatch_defrag`](../image.lm2#L76933):**
@@ -85,6 +85,15 @@ int spritebatch_defrag ( spritebatch_t * sb )
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Все texture, созданные на данный момент `spritebatch_flush`, будут рассматриваться как кандидаты для создания новых внутренних атласов texture. Внутренние атласы texture сжимают изображения внутри одной texture, что значительно сокращает количество вызовов отрисовки. При создании атласа приоритет отдается последним использованным instance `image_id`, чтобы обеспечить заполнение атласов изображениями, нарисованными одновременно.
+
+Поскольку некоторые texture перестают прорисовываться на экране, они со временем "decay". Как только достаточное количество изображений в атласе распадается, атлас удаляется, а любые изображения "live" в атласе используются для создания новых атласов. Может вызываться каждый 1/N раз, когда вызывается `spritebatch_flush`.
+
+</details>
 
 **Реализация в заголовке:** [cute_spritebatch.h:1865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1865)
 
@@ -95,6 +104,8 @@ image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
 
 <a id="method-capi_2192b2a42c554c8c"></a>
 ## `spritebatch_fetch`
+
+Если совпадение с `image_id` найдено, идентификатор texture и UV-координаты ищутся и возвращаются в виде instance спрайта. Иногда это полезно для рендеринга спрайтов с помощью внешнего механизма, такого как Dear ImGui. Возвращаемый результат будет действителен до следующего вызова `spritebatch_defrag`.
 
 ### Аргументы
 
@@ -110,8 +121,6 @@ image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
 ```c
 spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
 ```
-
-Если совпадение с `image_id` найдено, идентификатор texture и UV-координаты ищутся и возвращаются в виде instance спрайта. Иногда это полезно для рендеринга спрайтов с помощью внешнего механизма, такого как Dear ImGui. Возвращаемый результат будет действителен до следующего вызова `spritebatch_defrag`.
 
 **Нативный результат:** `spritebatch_sprite_t`.
 
@@ -131,6 +140,8 @@ image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w 
 <a id="method-capi_edf027e54d5ea7ce"></a>
 ## `spritebatch_flush`
 
+Сортирует внутренние спрайты и очищает buffer, созданный `spritebatch_push`. Вызовет function `submit_batch_fn` для каждого пакета спрайтов и вернет их в виде array. Любой `image_id` в buffer `spritebatch_push`, который еще не имеет handle texture, будет запрашивать пиксели изображения через `get_pixels_fn` и запрашивать handle texture через `generate_texture_handle_fn`. Возвращает количество созданных и отправленных пакетов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -142,8 +153,6 @@ image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w 
 ```c
 int spritebatch_flush ( spritebatch_t * sb )
 ```
-
-Сортирует внутренние спрайты и очищает buffer, созданный `spritebatch_push`. Вызовет function `submit_batch_fn` для каждого пакета спрайтов и вернет их в виде array. Любой `image_id` в buffer `spritebatch_push`, который еще не имеет handle texture, будет запрашивать пиксели изображения через `get_pixels_fn` и запрашивать handle texture через `generate_texture_handle_fn`. Возвращает количество созданных и отправленных пакетов.
 
 **Нативный результат:** `int`.
 
@@ -195,6 +204,8 @@ image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata
 <a id="method-capi_65f09563ddaca1b9"></a>
 ## `spritebatch_invalidate`
 
+Полезно для повторной загрузки пикселей в GPU.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -206,8 +217,6 @@ image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata
 void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
 ```
 
-Полезно для повторной загрузки пикселей в GPU. Делает недействительным внутренний cache для определенного спрайта. Если этот спрайт находится в атласе texture, весь атлас перекомпилируется. Если спрайт находится в одиночном buffer, воссоздается только отдельная texture. Возможно, вы захотите усилить `lonely_buffer_count_till_flush` в конфигурации `spritebatch_config_t`, если хотите часто делать спрайты недействительными — это может помочь предотвратить постоянное признание недействительными внутренних атласов и их перекомпиляцию, а вместо этого помещать ваши динамические texture в одиночный buffer.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`spritebatch_invalidate`](../image.lm2#L76804):**
@@ -215,6 +224,13 @@ void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
 ```lm2
 image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Полезно для повторной загрузки пикселей в GPU. Делает недействительным внутренний cache для определенного спрайта. Если этот спрайт находится в атласе texture, весь атлас перекомпилируется. Если спрайт находится в одиночном buffer, воссоздается только отдельная texture. Возможно, вы захотите усилить `lonely_buffer_count_till_flush` в конфигурации `spritebatch_config_t`, если хотите часто делать спрайты недействительными — это может помочь предотвратить постоянное признание недействительными внутренних атласов и их перекомпиляцию, а вместо этого помещать ваши динамические texture в одиночный buffer.
+
+</details>
 
 **Реализация в заголовке:** [cute_spritebatch.h:1837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-1837)
 
@@ -225,6 +241,8 @@ image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 
 <a id="method-capi_30fa220f414eded9"></a>
 ## `spritebatch_prefetch`
+
+Гарантирует, что изображение, связанное с вашим уникальным `image_id`, загружается в пакет спрайтов. Эта function делает вид, что рисует спрайт, ссылающийся на `image_id`, но на самом деле вообще не рисует. Используйте эту function в качестве оптимизации для предварительной загрузки изображений, которые, как вы знаете, будут нарисованы очень скоро, например. выполнить предварительную выборку всех десяти изображений в одной анимации, как только она начнет воспроизводиться.
 
 ### Аргументы
 
@@ -238,8 +256,6 @@ image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 ```c
 void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int w , int h )
 ```
-
-Гарантирует, что изображение, связанное с вашим уникальным `image_id`, загружается в пакет спрайтов. Эта function делает вид, что рисует спрайт, ссылающийся на `image_id`, но на самом деле вообще не рисует. Используйте эту function в качестве оптимизации для предварительной загрузки изображений, которые, как вы знаете, будут нарисованы очень скоро, например. выполнить предварительную выборку всех десяти изображений в одной анимации, как только она начнет воспроизводиться.
 
 **Нативный результат:** `void`.
 
@@ -259,6 +275,8 @@ image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input
 <a id="method-capi_91dda54fc45d72ef"></a>
 ## `spritebatch_push`
 
+Помещает спрайт во внутренний buffer. Никакой другой логики.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -269,8 +287,6 @@ image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input
 ```c
 void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
 ```
-
-Помещает спрайт во внутренний buffer. Никакой другой логики.
 
 **Нативный результат:** `void`.
 
@@ -290,6 +306,8 @@ image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
 <a id="method-capi_d9a2f8c667816cf8"></a>
 ## `spritebatch_register_premade_atlas`
 
+Регистрирует готовый атлас в дозаторе спрайтов. Эта function представлена ​​здесь в основном для удобства. Иногда у вас уже есть предварительно созданный атлас и вам нужен простой способ отрисовки всех спрайтов с помощью spritebatch.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -304,11 +322,6 @@ image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
 ```c
 void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 texture_id , int w , int h , int sprite_count , spritebatch_premade_sprite_t * sprites )
 ```
-
-Регистрирует готовый атлас в дозаторе спрайтов. Эта function представлена ​​здесь в основном для удобства. Иногда у вас уже есть предварительно созданный атлас и вам нужен простой способ отрисовки всех спрайтов с помощью spritebatch.
-
-С точки зрения производительности готовые атласы предоставляют еще один способ настройки производительности пакетной обработки.
-Если вы заранее знаете, что лучше внедрить готовый атлас в пакет спрайтов вместо использования `spritebatch_push`, это может быть хорошим вариантом. Например, это имеет смысл для систем рендеринга текста, которые создают собственный атлас texture шрифтов. Понять влияние на производительность может оказаться намного проще, чем заполнять `spritebatch_push` множеством уникальных глифов, используемых вкратце.
 
 **Нативный результат:** `void`.
 
@@ -331,6 +344,14 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+С точки зрения производительности готовые атласы предоставляют еще один способ настройки производительности пакетной обработки.
+Если вы заранее знаете, что лучше внедрить готовый атлас в пакет спрайтов вместо использования `spritebatch_push`, это может быть хорошим вариантом. Например, это имеет смысл для систем рендеринга текста, которые создают собственный атлас texture шрифтов. Понять влияние на производительность может оказаться намного проще, чем заполнять `spritebatch_push` множеством уникальных глифов, используемых вкратце.
+
+</details>
+
 **Реализация в заголовке:** [cute_spritebatch.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=ru#line-990)
 
 Источник: [cute_spritebatch.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L292) · [cute_spritebatch.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cute_headers/cute_spritebatch.h#L301)
@@ -340,6 +361,8 @@ if: hasItem
 
 <a id="method-capi_a4cd6d1af5ae1d8f"></a>
 ## `spritebatch_reset_function_ptrs`
+
+Устанавливает все pointer function, первоначально определенные в структуре `config` при вызове `spritebatch_init`. Полезно, если DLL перезагружаются, заменяются местами и т. д.
 
 ### Аргументы
 
@@ -355,8 +378,6 @@ if: hasItem
 ```c
 void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * batch_callback , get_pixels_fn * get_pixels_callback , generate_texture_handle_fn * generate_texture_callback , destroy_texture_handle_fn * delete_texture_callback , sprites_sorter_fn * sprites_sorter_callback )
 ```
-
-Устанавливает все pointer function, первоначально определенные в структуре `config` при вызове `spritebatch_init`. Полезно, если DLL перезагружаются, заменяются местами и т. д.
 
 **Нативный результат:** `void`.
 
@@ -376,6 +397,8 @@ image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_bat
 <a id="method-capi_ae053d8d071335f5"></a>
 ## `spritebatch_set_default_config`
 
+Инициализирует набор хороших параметров по умолчанию. Пользователи по-прежнему должны установить четыре callback внутри `config`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -385,8 +408,6 @@ image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_bat
 ```c
 void spritebatch_set_default_config ( spritebatch_config_t * config )
 ```
-
-Инициализирует набор хороших параметров по умолчанию. Пользователи по-прежнему должны установить четыре callback внутри `config`.
 
 **Нативный результат:** `void`.
 
@@ -434,6 +455,8 @@ image\sprite\cute_spritebatch\spritebatch_term(input_sb)
 <a id="method-capi_14dc1957bc8d46f2"></a>
 ## `spritebatch_tick`
 
+Увеличивает внутренние timestamp всех texture для использования в `spritebatch_defrag`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -443,8 +466,6 @@ image\sprite\cute_spritebatch\spritebatch_term(input_sb)
 ```c
 void spritebatch_tick ( spritebatch_t * sb )
 ```
-
-Увеличивает внутренние timestamp всех texture для использования в `spritebatch_defrag`.
 
 **Нативный результат:** `void`.
 

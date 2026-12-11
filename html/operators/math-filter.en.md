@@ -116,6 +116,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_x_uc(input_kf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict_uc
+  see: kalman_predict_tuned_uc
+
+  </details>
+
   **C implementation:** [fixkalman.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-439)
 
   Source: [fixkalman.h:401](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L401) · [fixkalman.h:409](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L409)
@@ -147,6 +155,14 @@ Prediction advances the state and covariance to the next step. Correction combin
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict
+  see: kalman_predict_tuned
+
+  </details>
+
   **C implementation:** [fixkalman.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-406)
 
   Source: [fixkalman.h:167](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L167) · [fixkalman.h:175](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L175)
@@ -164,6 +180,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_predict_uc(input_kf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict_x
+  see: kalman_predict_P
+
+  </details>
 
   **Implementation in header:** [fixkalman.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-468)
 
@@ -183,6 +207,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict_x
+  see: kalman_predict_P_tuned
+
+  </details>
+
   **Implementation in header:** [fixkalman.h:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-526)
 
   Source: [fixkalman.h:515](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L515) · [fixkalman.h:526](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L526)
@@ -200,6 +232,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict_x
+  see: kalman_predict_P_tuned
+
+  </details>
 
   **Implementation in header:** [fixkalman.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-242)
 
@@ -219,6 +259,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_P_uc(input_kf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict_uc
+  see: kalman_predict_P_tuned_uc
+
+  </details>
+
   **C implementation:** [fixkalman.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-529)
 
   Source: [fixkalman.h:422](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L422) · [fixkalman.h:430](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L430)
@@ -236,6 +284,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict_tuned_uc
+  see: kalman_predict_P_uc
+
+  </details>
 
   **C implementation:** [fixkalman.c:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-637)
 
@@ -255,6 +311,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict_tuned
+  see: kalman_predict_P
+
+  </details>
+
   **C implementation:** [fixkalman.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-580)
 
   Source: [fixkalman.c:575](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.c#L575) · [fixkalman.h:189](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L189)
@@ -272,6 +336,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_predict_P(input_kf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict
+  see: kalman_predict_P_tuned
+
+  </details>
 
   **C implementation:** [fixkalman.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-489)
 
@@ -291,6 +363,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_predict(input_kf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict_x
+  see: kalman_predict_P
+
+  </details>
+
   **Implementation in header:** [fixkalman.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-212)
 
   Source: [fixkalman.h:201](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L201) · [fixkalman.h:212](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L212)
@@ -308,6 +388,16 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Performs the time update / prediction step of only the state vector
+
+  see: kalman_predict_uc
+  see: kalman_predict_tuned_uc
+
+  </details>
 
   **C implementation:** [fixkalman.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-459)
 
@@ -327,6 +417,14 @@ Prediction advances the state and covariance to the next step. Correction combin
   math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: kalman_predict_x
+  see: kalman_predict_P
+
+  </details>
+
   **Implementation in header:** [fixkalman.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=en#line-496)
 
   Source: [fixkalman.h:485](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L485) · [fixkalman.h:496](https://github.com/sunsided/libfixkalman/blob/fda184f12e4207efbdf8cea2a5deb7a5e4884b2b/fixkalman.h#L496)
@@ -344,6 +442,16 @@ Prediction advances the state and covariance to the next step. Correction combin
   ```lm2
   math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Performs the time update / prediction step of only the state covariance matrix
+
+  see: kalman_predict_uc
+  see: kalman_predict_P_tuned_uc
+
+  </details>
 
   **C implementation:** [fixkalman.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=en#line-552)
 

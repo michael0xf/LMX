@@ -37,6 +37,8 @@ LastItemIndex:
 <a id="method-capi_a07c7d30624aa936"></a>
 ## `cJSONUtils_AddPatchToArray`
 
+Утилита для создания записей array патчей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -49,8 +51,6 @@ LastItemIndex:
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const char * const operation , const char * const path , const cJSON * const value )
 ```
-
-Утилита для создания записей array патчей.
 
 **Нативный результат:** `void`.
 
@@ -70,6 +70,8 @@ document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input
 <a id="method-capi_6f3e6a0190bcb582"></a>
 ## `cJSONUtils_ApplyPatches`
 
+Возвращает 0 в случае успеха.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -82,8 +84,6 @@ document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input
 ```c
 CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSON * const patches )
 ```
-
-Возвращает 0 в случае успеха.
 
 **Нативный результат:** `int`.
 
@@ -134,6 +134,8 @@ document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patc
 <a id="method-capi_49935e5612b8f5ae"></a>
 ## `cJSONUtils_FindPointerFromObjectTo`
 
+Учитывая корневой object и целевой object, создайте pointer от одного к другому.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -146,8 +148,6 @@ document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patc
 ```c
 CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const object , const cJSON * const target )
 ```
-
-Учитывая корневой object и целевой object, создайте pointer от одного к другому.
 
 **Нативный результат:** `char *`.
 
@@ -167,6 +167,8 @@ document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target
 <a id="method-capi_fb19933555533426"></a>
 ## `cJSONUtils_GenerateMergePatch`
 
+примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -179,8 +181,6 @@ document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJSON * const to )
 ```
-
-примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
 **Нативный результат:** `cJSON *`.
 
@@ -231,6 +231,8 @@ document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_
 <a id="method-capi_da0dc2df211ea13d"></a>
 ## `cJSONUtils_GeneratePatches`
 
+примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -243,8 +245,6 @@ document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON * const to )
 ```
-
-примечание: это изменяет object в 'from' и 'to', сортируя элементы по их ключу.
 
 **Нативный результат:** `cJSON *`.
 
@@ -307,6 +307,8 @@ document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 <a id="method-capi_1489abc5688aab5d"></a>
 ## `cJSONUtils_GetPointer`
 
+Реализовать спецификацию RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -319,8 +321,6 @@ document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const char * pointer )
 ```
-
-Реализовать спецификацию RFC6901 (https://tools.ietf.org/html/rfc6901) JSON Pointer.
 
 **Нативный результат:** `cJSON *`.
 
@@ -371,6 +371,8 @@ document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointe
 <a id="method-capi_3027d21dc7dec654"></a>
 ## `cJSONUtils_MergePatch`
 
+цель будет изменена патчем. return value — новый PTR для цели.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -383,8 +385,6 @@ document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointe
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * const patch )
 ```
-
-цель будет изменена патчем. return value — новый PTR для цели.
 
 **Нативный результат:** `cJSON *`.
 
@@ -435,6 +435,8 @@ document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 <a id="method-capi_fefb9b455083d88c"></a>
 ## `cJSONUtils_SortObject`
 
+Сортирует member object в алфавитном порядке.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -444,8 +446,6 @@ document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 ```c
 CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
 ```
-
-Сортирует member object в алфавитном порядке.
 
 **Нативный результат:** `void`.
 
@@ -607,6 +607,8 @@ document\json\cjson\AddFalseToObject(input_object input_name)
 <a id="method-capi_b4e1b120b313bb47"></a>
 ## `cJSON_AddItemReferenceToArray`
 
+Добавить ссылку на элемент в указанный array/object. Используйте это, если вы хотите добавить существующий cJSON к новому cJSON, но не хотите повредить существующий cJSON.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -619,8 +621,6 @@ document\json\cjson\AddFalseToObject(input_object input_name)
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSON * item )
 ```
-
-Добавить ссылку на элемент в указанный array/object. Используйте это, если вы хотите добавить существующий cJSON к новому cJSON, но не хотите повредить существующий cJSON.
 
 **Нативный результат:** `cJSON_bool`.
 
@@ -672,6 +672,8 @@ document\json\cjson\AddItemReferenceToObject(input_object input_string input_ite
 <a id="method-capi_ef79228db58cf768"></a>
 ## `cJSON_AddItemToArray`
 
+Добавить элемент в указанный array/object.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -684,8 +686,6 @@ document\json\cjson\AddItemReferenceToObject(input_object input_string input_ite
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToArray ( cJSON * array , cJSON * item )
 ```
-
-Добавить элемент в указанный array/object.
 
 **Нативный результат:** `cJSON_bool`.
 
@@ -777,6 +777,8 @@ document\json\cjson\AddItemToObject(input_object input_string input_item)
 <a id="method-capi_8f0b8b8e2e420729"></a>
 ## `cJSON_AddItemToObjectCS`
 
+Используйте это, когда string определенно является константой (т. е. литералом или почти таким же) и определенно переживет object cJSON. предупреждение: при использовании этой function всегда проверяйте, чтобы (item->type & cJSON_StringIsConst) было равно нулю перед записью в `item->string`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -790,8 +792,6 @@ document\json\cjson\AddItemToObject(input_object input_string input_item)
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const char * string , cJSON * item )
 ```
-
-Используйте это, когда string определенно является константой (т. е. литералом или почти таким же) и определенно переживет object cJSON. предупреждение: при использовании этой function всегда проверяйте, чтобы (item->type & cJSON_StringIsConst) было равно нулю перед записью в `item->string`.
 
 **Нативный результат:** `cJSON_bool`.
 
@@ -811,6 +811,8 @@ document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 <a id="method-capi_0b051d5f7a7d4b73"></a>
 ## `cJSON_AddNullToObject`
 
+Вспомогательные function для одновременного создания и добавления элементов к object. В случае сбоя они возвращают добавленный элемент или NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -823,8 +825,6 @@ document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const char * const name )
 ```
-
-Вспомогательные function для одновременного создания и добавления элементов к object. В случае сбоя они возвращают добавленный элемент или NULL.
 
 **Нативный результат:** `cJSON *`.
 
@@ -1054,6 +1054,8 @@ document\json\cjson\AddTrueToObject(input_object input_name)
 <a id="method-capi_8f265bd96daedb57"></a>
 ## `cJSON_Compare`
 
+Рекурсивно сравнить два элемента cJSON на предмет равенства. Если a или b имеют значение NULL или недействительны, они будут считаться неравными. case_sensitive определяет, обрабатываются ли ключи object с учетом регистра (1) или без учета регистра (0).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1067,8 +1069,6 @@ document\json\cjson\AddTrueToObject(input_object input_name)
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON * const b , const cJSON_bool case_sensitive )
 ```
-
-Рекурсивно сравнить два элемента cJSON на предмет равенства. Если a или b имеют значение NULL или недействительны, они будут считаться неравными. case_sensitive определяет, обрабатываются ли ключи object с учетом регистра (1) или без учета регистра (0).
 
 **Нативный результат:** `cJSON_bool`.
 
@@ -1286,6 +1286,8 @@ document\json\cjson\CreateFloatArray(input_numbers input_count)
 <a id="method-capi_d868d9881e6c8bea"></a>
 ## `cJSON_CreateIntArray`
 
+Эти утилиты создают array элементов количества. Число parameter не может быть больше количества элементов в числовом array, иначе доступ к array будет за пределами границ.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1298,8 +1300,6 @@ document\json\cjson\CreateFloatArray(input_numbers input_count)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateIntArray ( const int * numbers , int count )
 ```
-
-Эти утилиты создают array элементов количества. Число parameter не может быть больше количества элементов в числовом array, иначе доступ к array будет за пределами границ.
 
 **Нативный результат:** `cJSON *`.
 
@@ -1339,6 +1339,8 @@ document\json\cjson\CreateIntArray(input_numbers input_count)
 <a id="method-capi_55eb6cb3082f6b16"></a>
 ## `cJSON_CreateNull`
 
+Эти вызовы создают элемент cJSON соответствующего type.
+
 ### Аргументы
 
 Без аргументов.
@@ -1348,8 +1350,6 @@ document\json\cjson\CreateIntArray(input_numbers input_count)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateNull ( void )
 ```
-
-Эти вызовы создают элемент cJSON соответствующего type.
 
 **Нативный результат:** `cJSON *`.
 
@@ -1447,6 +1447,8 @@ document\json\cjson\CreateObject()
 <a id="method-capi_4572a5afe012f72c"></a>
 ## `cJSON_CreateObjectReference`
 
+Создайте object/array, который ссылается только на его элементы, чтобы они не были освобождены cJSON_Delete.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1458,8 +1460,6 @@ document\json\cjson\CreateObject()
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
 ```
-
-Создайте object/array, который ссылается только на его элементы, чтобы они не были освобождены cJSON_Delete.
 
 **Нативный результат:** `cJSON *`.
 
@@ -1479,6 +1479,8 @@ document\json\cjson\CreateObjectReference(input_child)
 <a id="method-capi_15c90a02fae96779"></a>
 ## `cJSON_CreateRaw`
 
+необработанный JSON
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1490,8 +1492,6 @@ document\json\cjson\CreateObjectReference(input_child)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
 ```
-
-необработанный JSON
 
 **Нативный результат:** `cJSON *`.
 
@@ -1612,6 +1612,8 @@ document\json\cjson\CreateStringArray(input_strings input_count)
 <a id="method-capi_572f2d4478e81705"></a>
 ## `cJSON_CreateStringReference`
 
+Создайте string, в которой string значений ссылается на string, чтобы она не была освобождена cJSON_Delete.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1623,8 +1625,6 @@ document\json\cjson\CreateStringArray(input_strings input_count)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
 ```
-
-Создайте string, в которой string значений ссылается на string, чтобы она не была освобождена cJSON_Delete.
 
 **Нативный результат:** `cJSON *`.
 
@@ -1672,6 +1672,8 @@ document\json\cjson\CreateTrue()
 <a id="method-capi_c285911607d0ab37"></a>
 ## `cJSON_Delete`
 
+Удалите объект cJSON и все подобъекты.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1681,8 +1683,6 @@ document\json\cjson\CreateTrue()
 ```c
 CJSON_PUBLIC ( void ) cJSON_Delete ( cJSON * item )
 ```
-
-Удалите объект cJSON и все подобъекты.
 
 **Нативный результат:** `void`.
 
@@ -1902,6 +1902,8 @@ document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 <a id="method-capi_c0efa9342246610d"></a>
 ## `cJSON_DetachItemViaPointer`
 
+Удалить/отсоединить элементы из array/object.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1914,8 +1916,6 @@ document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * const item )
 ```
-
-Удалить/отсоединить элементы из array/object.
 
 **Нативный результат:** `cJSON *`.
 
@@ -1935,6 +1935,8 @@ document\json\cjson\DetachItemViaPointer(input_parent input_item)
 <a id="method-capi_bc19b8166d03b36f"></a>
 ## `cJSON_Duplicate`
 
+Дублирование элемента cJSON
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1947,8 +1949,6 @@ document\json\cjson\DetachItemViaPointer(input_parent input_item)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recurse )
 ```
-
-Дублирование элемента cJSON
 
 **Нативный результат:** `cJSON *`.
 
@@ -1968,6 +1968,8 @@ document\json\cjson\Duplicate(input_item input_recurse)
 <a id="method-capi_7ab11c51415909db"></a>
 ## `cJSON_GetArrayItem`
 
+Получите номер элемента "index" из array "array". Возвращает NULL в случае неудачи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1980,8 +1982,6 @@ document\json\cjson\Duplicate(input_item input_recurse)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
 ```
-
-Получите номер элемента "index" из array "array". Возвращает NULL в случае неудачи.
 
 **Нативный результат:** `cJSON *`.
 
@@ -2001,6 +2001,8 @@ document\json\cjson\GetArrayItem(input_array input_index)
 <a id="method-capi_7996a557560719f4"></a>
 ## `cJSON_GetArraySize`
 
+Возвращает количество элементов в array (или object).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2012,8 +2014,6 @@ document\json\cjson\GetArrayItem(input_array input_index)
 ```c
 CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
 ```
-
-Возвращает количество элементов в array (или object).
 
 **Нативный результат:** `int`.
 
@@ -2033,6 +2033,8 @@ document\json\cjson\GetArraySize(input_array)
 <a id="method-capi_34d6625128c4b72a"></a>
 ## `cJSON_GetErrorPtr`
 
+Для анализа неудачных парсов. Это возвращает pointer на ошибку синтаксического анализа. Вам, вероятно, придется просмотреть несколько символов назад, чтобы понять это. Определяется, когда cJSON_Parse() возвращает 0. 0 , когда cJSON_Parse() завершается успешно.
+
 ### Аргументы
 
 Без аргументов.
@@ -2042,8 +2044,6 @@ document\json\cjson\GetArraySize(input_array)
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )
 ```
-
-Для анализа неудачных парсов. Это возвращает pointer на ошибку синтаксического анализа. Вам, вероятно, придется просмотреть несколько символов назад, чтобы понять это. Определяется, когда cJSON_Parse() возвращает 0. 0 , когда cJSON_Parse() завершается успешно.
 
 **Нативный результат:** `const char *`.
 
@@ -2105,6 +2105,8 @@ double: total 3.0 * unitPrice
 <a id="method-capi_4fc6f4796a64735d"></a>
 ## `cJSON_GetObjectItem`
 
+Получите предмет "string" с object. Нечувствителен к регистру.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2117,8 +2119,6 @@ double: total 3.0 * unitPrice
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , const char * const string )
 ```
-
-Получите предмет "string" с object. Нечувствителен к регистру.
 
 **Нативный результат:** `cJSON *`.
 
@@ -2169,6 +2169,8 @@ document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 <a id="method-capi_262fa54ff6113e0d"></a>
 ## `cJSON_GetStringValue`
 
+Проверьте type элемента и верните его значение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2180,8 +2182,6 @@ document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 ```c
 CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
 ```
-
-Проверьте type элемента и верните его значение
 
 **Нативный результат:** `char *`.
 
@@ -2232,6 +2232,8 @@ document\json\cjson\HasObjectItem(input_object input_string)
 <a id="method-capi_df737a5add77b3f8"></a>
 ## `cJSON_InitHooks`
 
+Предоставьте function malloc, realloc и free для cJSON.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2241,8 +2243,6 @@ document\json\cjson\HasObjectItem(input_object input_string)
 ```c
 CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
 ```
-
-Предоставьте function malloc, realloc и free для cJSON.
 
 **Нативный результат:** `void`.
 
@@ -2262,6 +2262,8 @@ document\json\cjson\InitHooks(input_hooks)
 <a id="method-capi_0f91941d3da3dfc9"></a>
 ## `cJSON_InsertItemInArray`
 
+Обновить элементы array.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2275,8 +2277,6 @@ document\json\cjson\InitHooks(input_hooks)
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which , cJSON * newitem )
 ```
-
-Обновить элементы array.
 
 **Нативный результат:** `cJSON_bool`.
 
@@ -2386,6 +2386,8 @@ document\json\cjson\IsFalse(input_item)
 <a id="method-capi_f6edb7b8f71c3b58"></a>
 ## `cJSON_IsInvalid`
 
+Эти function проверяют type элемента.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2397,8 +2399,6 @@ document\json\cjson\IsFalse(input_item)
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
 ```
-
-Эти function проверяют type элемента.
 
 **Нативный результат:** `cJSON_bool`.
 
@@ -2598,6 +2598,8 @@ document\json\cjson\IsTrue(input_item)
 <a id="method-capi_b9b4174e0abfe58c"></a>
 ## `cJSON_Minify`
 
+Уменьшите string, удалите из string пустые символы (например, ' ', '\t', '\r', '\n') ). pointer ввода json не может указывать на область адреса, доступную read-only, например строковую константу, но должен указывать на область адреса, доступную для чтения и записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2607,8 +2609,6 @@ document\json\cjson\IsTrue(input_item)
 ```c
 CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
 ```
-
-Уменьшите string, удалите из string пустые символы (например, ' ', '\t', '\r', '\n') ). pointer ввода json не может указывать на область адреса, доступную read-only, например строковую константу, но должен указывать на область адреса, доступную для чтения и записи.
 
 **Нативный результат:** `void`.
 
@@ -2628,6 +2628,8 @@ document\json\cjson\Minify(input_json)
 <a id="method-capi_c222152e596a3f84"></a>
 ## `cJSON_Parse`
 
+Укажите блок JSON, и он вернет object cJSON, который вы можете запросить.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2639,8 +2641,6 @@ document\json\cjson\Minify(input_json)
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
 ```
-
-Укажите блок JSON, и он вернет object cJSON, который вы можете запросить.
 
 **Нативный результат:** `cJSON *`.
 
@@ -2736,6 +2736,8 @@ document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_re
 <a id="method-capi_dd90774df991f74c"></a>
 ## `cJSON_ParseWithOpts`
 
+Если передать pointer в return_parse_end и разбор завершится ошибкой, в return_parse_end будет записан pointer на место ошибки, совпадающий с результатом cJSON_GetErrorPtr().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2749,8 +2751,6 @@ document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_re
 ```c
 CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char * * return_parse_end , cJSON_bool require_null_terminated )
 ```
-
-Если передать pointer в return_parse_end и разбор завершится ошибкой, в return_parse_end будет записан pointer на место ошибки, совпадающий с результатом cJSON_GetErrorPtr().
 
 **Нативный результат:** `cJSON *`.
 
@@ -2770,6 +2770,8 @@ document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_requi
 <a id="method-capi_daa1ad85f1c3d335"></a>
 ## `cJSON_Print`
 
+Преобразуйте объект cJSON в текст для передачи/хранения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2781,8 +2783,6 @@ document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_requi
 ```c
 CJSON_PUBLIC ( char * ) cJSON_Print ( const cJSON * item )
 ```
-
-Преобразуйте объект cJSON в текст для передачи/хранения.
 
 **Нативный результат:** `char *`.
 
@@ -2834,6 +2834,8 @@ int: hasAddress address != 0
 <a id="method-capi_637eec934817bced"></a>
 ## `cJSON_PrintBuffered`
 
+Преобразуйте объект cJSON в текст, используя стратегию буферизации. prebuffer — это предположение об окончательном размере. хорошее угадывание уменьшает перераспределение. fmt=0 дает неформатированное значение, =1 дает отформатированное
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2847,8 +2849,6 @@ int: hasAddress address != 0
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer , cJSON_bool fmt )
 ```
-
-Преобразуйте объект cJSON в текст, используя стратегию буферизации. prebuffer — это предположение об окончательном размере. хорошее угадывание уменьшает перераспределение. fmt=0 дает неформатированное значение, =1 дает отформатированное
 
 **Нативный результат:** `char *`.
 
@@ -2868,6 +2868,8 @@ document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 <a id="method-capi_f95daf60173b78e0"></a>
 ## `cJSON_PrintPreallocated`
 
+примечание: cJSON не всегда дает 100% точную оценку объема memory, который он будет использовать, поэтому в целях безопасности выделяйте 5 byte больше, чем вам действительно нужно.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2882,8 +2884,6 @@ document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 ```c
 CJSON_PUBLIC ( cJSON_bool ) cJSON_PrintPreallocated ( cJSON * item , char * buffer , const int length , const cJSON_bool format )
 ```
-
-примечание: cJSON не всегда дает 100% точную оценку объема memory, который он будет использовать, поэтому в целях безопасности выделяйте 5 byte больше, чем вам действительно нужно.
 
 **Нативный результат:** `cJSON_bool`.
 
@@ -2923,6 +2923,8 @@ document\json\cjson\PrintPreallocated(input_item input_buffer input_length input
 <a id="method-capi_7a063f6659c8e1d6"></a>
 ## `cJSON_PrintUnformatted`
 
+Преобразуйте объект cJSON в текст для передачи/хранения без какого-либо форматирования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2934,8 +2936,6 @@ document\json\cjson\PrintPreallocated(input_item input_buffer input_length input
 ```c
 CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
 ```
-
-Преобразуйте объект cJSON в текст для передачи/хранения без какого-либо форматирования.
 
 **Нативный результат:** `char *`.
 
@@ -3083,6 +3083,8 @@ document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacem
 <a id="method-capi_64fd9ff7160b37f2"></a>
 ## `cJSON_SetNumberHelper`
 
+помощник для макроса cJSON_SetNumberValue
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3095,8 +3097,6 @@ document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacem
 ```c
 CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
 ```
-
-помощник для макроса cJSON_SetNumberValue
 
 **Нативный результат:** `double`.
 
@@ -3116,6 +3116,8 @@ document\json\cjson\SetNumberHelper(input_object input_number)
 <a id="method-capi_e0fcbbfe16a474bd"></a>
 ## `cJSON_SetValuestring`
 
+Измените строку значений object cJSON_String, вступает в силу только в том случае, если type object — cJSON_String.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3128,8 +3130,6 @@ document\json\cjson\SetNumberHelper(input_object input_number)
 ```c
 CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * valuestring )
 ```
-
-Измените строку значений object cJSON_String, вступает в силу только в том случае, если type object — cJSON_String.
 
 **Нативный результат:** `char *`.
 
@@ -3149,6 +3149,8 @@ document\json\cjson\SetValuestring(input_object input_valuestring)
 <a id="method-capi_f06f233d0a8ebb48"></a>
 ## `cJSON_Version`
 
+возвращает версию cJSON в виде string
+
 ### Аргументы
 
 Без аргументов.
@@ -3158,8 +3160,6 @@ document\json\cjson\SetValuestring(input_object input_valuestring)
 ```c
 CJSON_PUBLIC ( const char * ) cJSON_Version ( void )
 ```
-
-возвращает версию cJSON в виде string
 
 **Нативный результат:** `const char *`.
 
@@ -3238,6 +3238,8 @@ document\json\cjson\free(input_object)
 <a id="method-capi_a969b97d074e0f05"></a>
 ## `cJSON_malloc`
 
+object malloc/free, использующие function malloc/free, установленные с помощью cJSON_InitHooks.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3249,8 +3251,6 @@ document\json\cjson\free(input_object)
 ```c
 CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )
 ```
-
-object malloc/free, использующие function malloc/free, установленные с помощью cJSON_InitHooks.
 
 **Нативный результат:** `void *`.
 

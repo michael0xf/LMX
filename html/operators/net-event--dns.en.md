@@ -40,6 +40,13 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evutil_gai_strerror()
+
+  </details>
+
   **C implementation:** [bufferevent_sock.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-535)
 
   Source: [bufferevent.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L245) · [bufferevent.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L254)
@@ -78,6 +85,17 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Resolves will not necessarily be re-attempted until evdns_base_resume() is called.
+
+  exported function
+
+  see: evdns_base_resume()
+
+  </details>
+
   **C implementation:** [evdns.c:2416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2416)
 
   Source: [evdns.c:2414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2414) · [dns.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L325)
@@ -97,6 +115,17 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Attempt to configure a set of nameservers based on platform settings on
+  a win32 host.  Preferentially tries to use GetNetworkParams; if that fails,
+  looks in the registry.
+
+  see: evdns_resolv_conf_parse()
+
+  </details>
 
   **C implementation:** [evdns.c:3928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3928)
 
@@ -130,6 +159,20 @@ Settings control subsequent work; a callback connects an event to an application
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns the number of configured nameservers (not necessarily the
+  number of running nameservers).  This is useful for double-checking
+  whether our calls to the various nameserver configuration functions
+  have been successful.
+
+  exported function
+
+  see: evdns_base_nameserver_add()
+
+  </details>
+
   **C implementation:** [evdns.c:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2390)
 
   Source: [evdns.c:2388](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2388) · [dns.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L310)
@@ -147,6 +190,17 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_free(input_base input_fail_requests)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the 'fail_requests' option is enabled, all active requests will return
+  an empty result with the error flag set to DNS_ERR_SHUTDOWN. Otherwise,
+  the requests will be silently discarded.
+
+  see: evdns_base_new()
+
+  </details>
 
   **C implementation:** [evdns.c:4166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4166)
 
@@ -188,6 +242,21 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If hosts_fname is NULL, add minimal entries for localhost, and nothing
+  else.
+
+  Note that only evdns_getaddrinfo uses the /etc/hosts entries.
+
+  This function does not replace previously loaded hosts entries; to do that,
+  call evdns_base_clear_host_addresses first.
+
+  Return 0 on success, negative on failure.
+
+  </details>
+
   **C implementation:** [evdns.c:4289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4289)
 
   Source: [dns.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L498) · [dns.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L512)
@@ -208,6 +277,18 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_nameserver_add(input_base input_address)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The address should be an IPv4 address in network byte order.
+  The type of address is chosen so that it matches in_addr.s_addr.
+
+  exported function
+
+  see: evdns_base_nameserver_ip_add()
+
+  </details>
+
   **C implementation:** [evdns.c:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2605)
 
   Source: [evdns.c:2603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2603) · [dns.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L295)
@@ -227,6 +308,25 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function parses a n IPv4 or IPv6 address from a string and adds it as a
+  nameserver.  It supports the following formats:
+  - [IPv6Address]:port
+  - [IPv6Address]
+  - IPv6Address
+  - IPv4Address:port
+  - IPv4Address
+
+  If no port is specified, it defaults to 53.
+
+  exported function
+
+  see: evdns_base_nameserver_add()
+
+  </details>
 
   **C implementation:** [evdns.c:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2650)
 
@@ -266,6 +366,17 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function initializes support for non-blocking name resolution by
+  calling evdns_resolv_conf_parse() on UNIX and
+  evdns_config_windows_nameservers() on Windows.
+
+  see: evdns_base_free()
+
+  </details>
+
   **C implementation:** [evdns.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3966)
 
   Source: [dns.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L244) · [dns.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L258)
@@ -287,6 +398,26 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The 'flags' parameter determines what information is parsed from the
+  resolv.conf file. See the man page for resolv.conf for the format of this
+  file.
+
+  The following directives are not parsed from the file: sortlist, rotate,
+  no-check-names, inet6, debug.
+
+  If this function encounters an error, the possible return values are: 1 =
+  failed to open file, 2 = failed to stat file, 3 = file too large, 4 = out of
+  memory, 5 = short read from file, 6 = no nameservers listed in the file
+
+  5 short read from file
+
+  see: resolv.conf(3), evdns_config_windows_nameservers()
+
+  </details>
+
   **C implementation:** [evdns.c:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3632)
 
   Source: [evdns.c:3630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3630) · [dns.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L473)
@@ -307,6 +438,18 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_resume(input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Re-attempt resolves left in limbo after an earlier call to
+  evdns_base_clear_nameservers_and_suspend().
+
+  exported function
+
+  see: evdns_base_clear_nameservers_and_suspend()
+
+  </details>
+
   **C implementation:** [evdns.c:2489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2489)
 
   Source: [evdns.c:2487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2487) · [dns.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L338)
@@ -324,6 +467,13 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_search_add(input_base input_domain)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  </details>
 
   **C implementation:** [evdns.c:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3175)
 
@@ -343,6 +493,13 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_search_clear(input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  </details>
+
   **C implementation:** [evdns.c:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3123)
 
   Source: [evdns.c:3121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3121) · [dns.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L531)
@@ -360,6 +517,16 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sets the number of dots which, when found in a name, causes
+  the first query to be without any search domain.
+
+  exported function
+
+  </details>
 
   **C implementation:** [evdns.c:3187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3187)
 
@@ -381,6 +548,22 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_base_set_option(input_base input_option input_val)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The currently available configuration options are:
+
+  ndots, timeout, max-timeouts, max-inflight, attempts, randomize-case,
+  bind-to, initial-probe-timeout, getaddrinfo-allow-skew,
+  so-rcvbuf, so-sndbuf.
+
+  In versions before Libevent 2.0.3-alpha, the option name needed to end with
+  a colon.
+
+  exported function
+
+  </details>
+
   **C implementation:** [evdns.c:3461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3461)
 
   Source: [evdns.c:3459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L3459) · [dns.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L452)
@@ -401,6 +584,19 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_clear_nameservers_and_suspend()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Resolves will not necessarily be re-attempted until evdns_resume() is called.
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_clear_nameservers_and_suspend().
+
+  see: evdns_resume()
+
+  </details>
+
   **C implementation:** [evdns.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2481)
 
   Source: [dns_compat.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L137) · [dns_compat.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L150)
@@ -418,6 +614,13 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_close_server_port(input_port)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  </details>
 
   **C implementation:** [evdns.c:1764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1764)
 
@@ -454,6 +657,22 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_count_nameservers()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns the number of configured nameservers (not necessarily the
+  number of running nameservers).  This is useful for double-checking
+  whether our calls to the various nameserver configuration functions
+  have been successful.
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_count_nameservers().
+
+  see: evdns_nameserver_add()
+
+  </details>
 
   **C implementation:** [evdns.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2409)
 
@@ -493,6 +712,14 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_get_global_base()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated because use of the global
+  evdns_base is error-prone.
+
+  </details>
+
   **C implementation:** [evdns.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-383)
 
   Source: [dns_compat.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L74) · [dns_compat.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L82)
@@ -512,6 +739,23 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_init()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function initializes support for non-blocking name resolution by
+  calling evdns_resolv_conf_parse() on UNIX and
+  evdns_config_windows_nameservers() on Windows.
+
+  deprecated: This function is deprecated because it always uses the current
+  event base, and is easily confused by multiple calls to event_init(), and
+  so is not safe for multithreaded use.  Additionally, it allocates a global
+  structure that only one thread can use. The replacement is
+  evdns_base_new().
+
+  see: evdns_shutdown()
+
+  </details>
 
   **C implementation:** [evdns.c:4055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4055)
 
@@ -533,6 +777,20 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_nameserver_add(input_address)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The address should be an IPv4 address in network byte order.
+  The type of address is chosen so that it matches in_addr.s_addr.
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_nameserver_add().
+
+  see: evdns_nameserver_ip_add()
+
+  </details>
+
   **C implementation:** [evdns.c:2620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2620)
 
   Source: [dns_compat.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L102) · [dns_compat.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L117)
@@ -552,6 +810,20 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This wraps the evdns_nameserver_add() function by parsing a string as an IP
+  address and adds it as a nameserver.
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_nameserver_ip_add().
+
+  see: evdns_nameserver_add()
+
+  </details>
 
   **C implementation:** [evdns.c:2672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2672)
 
@@ -574,6 +846,28 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The 'flags' parameter determines what information is parsed from the
+  resolv.conf file. See the man page for resolv.conf for the format of this
+  file.
+
+  The following directives are not parsed from the file: sortlist, rotate,
+  no-check-names, inet6, debug.
+
+  If this function encounters an error, the possible return values are: 1 =
+  failed to open file, 2 = failed to stat file, 3 = file too large, 4 = out of
+  memory, 5 = short read from file, 6 = no nameservers listed in the file
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_resolv_conf_parse().
+
+  see: resolv.conf(3), evdns_config_windows_nameservers()
+
+  </details>
+
   **C implementation:** [evdns.c:3728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3728)
 
   Source: [dns_compat.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L270) · [dns_compat.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L296)
@@ -594,6 +888,20 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_resume()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Re-attempt resolves left in limbo after an earlier call to
+  evdns_clear_nameservers_and_suspend().
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_resume().
+
+  see: evdns_clear_nameservers_and_suspend()
+
+  </details>
+
   **C implementation:** [evdns.c:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2499)
 
   Source: [dns_compat.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L152) · [dns_compat.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L166)
@@ -611,6 +919,15 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_search_add(input_domain)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_search_add().
+
+  </details>
 
   **C implementation:** [evdns.c:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3181)
 
@@ -630,6 +947,15 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_search_clear()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_search_clear().
+
+  </details>
+
   **C implementation:** [evdns.c:3131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3131)
 
   Source: [dns_compat.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L298) · [dns_compat.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L306)
@@ -647,6 +973,18 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_search_ndots_set(input_ndots)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sets the number of dots which, when found in a name, causes
+  the first query to be without any search domain.
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_search_ndots_set().
+
+  </details>
 
   **C implementation:** [evdns.c:3195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3195)
 
@@ -686,6 +1024,19 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evdns_set_option(input_option input_val input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The currently available configuration options are:
+
+  ndots, timeout, max-timeouts, max-inflight, and attempts
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_set_option().
+
+  </details>
+
   **C implementation:** [evdns.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3576)
 
   Source: [dns_compat.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L251) · [dns_compat.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L268)
@@ -703,6 +1054,14 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_set_random_bytes_fn(input_fn)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: This function has no effect in Libevent 2.0.4-alpha and later,
+  since Libevent now provides its own secure RNG.
+
+  </details>
 
   **C implementation:** [evdns.c:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1327)
 
@@ -739,6 +1098,21 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evdns_shutdown(input_fail_requests)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the 'fail_requests' option is enabled, all active requests will return
+  an empty result with the error flag set to DNS_ERR_SHUTDOWN. Otherwise,
+  the requests will be silently discarded.
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_shutdown().
+
+  see: evdns_init()
+
+  </details>
 
   **C implementation:** [evdns.c:4185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4185)
 
@@ -787,6 +1161,15 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which even_base it uses.  The recommended
+  function is evdns_add_server_port_with_base().
+
+  </details>
+
   **C implementation:** [evdns.c:1757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1757)
 
   Source: [dns_compat.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L335) · [dns_compat.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L345)
@@ -807,6 +1190,13 @@ Parsing reads fields of a particular record type; server operations construct a 
   ```lm2
   net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  </details>
 
   **C implementation:** [evdns.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1726)
 
@@ -898,6 +1288,13 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  </details>
+
   **C implementation:** [evdns.c:1778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1778)
 
   Source: [evdns.c:1776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L1776) · [dns.h:666](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L666)
@@ -928,6 +1325,13 @@ Parsing reads fields of a particular record type; server operations construct a 
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  </details>
+
   **C implementation:** [evdns.c:2156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2156)
 
   Source: [evdns.c:2154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2154) · [dns.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L684)
@@ -945,6 +1349,13 @@ Parsing reads fields of a particular record type; server operations construct a 
   ```lm2
   net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  </details>
 
   **C implementation:** [evdns.c:2165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2165)
 
@@ -964,6 +1375,13 @@ Parsing reads fields of a particular record type; server operations construct a 
   net\event\libevent\evdns_server_request_respond(input_req input_err)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  </details>
+
   **C implementation:** [evdns.c:2008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2008)
 
   Source: [evdns.c:2006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2006) · [dns.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L679)
@@ -981,6 +1399,13 @@ Parsing reads fields of a particular record type; server operations construct a 
   ```lm2
   net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  </details>
 
   **C implementation:** [evdns.c:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-1902)
 
@@ -1011,6 +1436,15 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  see: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+
+  </details>
+
   **C implementation:** [evdns.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2918)
 
   Source: [evdns.c:2916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2916) · [dns.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L382)
@@ -1030,6 +1464,15 @@ A query retains the record type and callback; cancellation ends its pending resu
   ```lm2
   net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+
+  </details>
 
   **C implementation:** [evdns.c:2955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2955)
 
@@ -1051,6 +1494,13 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+
+  </details>
+
   **C implementation:** [evdns.c:2990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2990)
 
   Source: [dns.h:413](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L413) · [dns.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L425)
@@ -1071,6 +1521,13 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evdns_resolve_reverse_ipv6(), evdns_cancel_request()
+
+  </details>
+
   **C implementation:** [evdns.c:3024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3024)
 
   Source: [dns.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L428) · [dns.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L440)
@@ -1089,6 +1546,15 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_cancel_request(input_base input_req)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported function
+
+  see: evdns_base_resolve_ipv4(), evdns_base_resolve_ipv6, evdns_base_resolve_reverse
+
+  </details>
+
   **C implementation:** [evdns.c:2882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2882)
 
   Source: [evdns.c:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evdns.c#L2880) · [dns.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns.h#L442)
@@ -1106,6 +1572,26 @@ A query retains the record type and callback; cancellation ends its pending resu
   ```lm2
   net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If we can answer the request immediately (with an error or not!), then we
+  invoke cb immediately and return NULL.  Otherwise we return
+  an evdns_getaddrinfo_request and invoke cb later.
+
+  When the callback is invoked, we pass as its first argument the error code
+  that getaddrinfo would return (or 0 for no error).  As its second argument,
+  we pass the evutil_addrinfo structures we found (or NULL on error).  We
+  pass 'arg' as the third argument.
+
+  Limitations:
+
+  - The AI_V4MAPPED and AI_ALL flags are not currently implemented.
+  - For ai_socktype, we only handle SOCKTYPE_STREAM, SOCKTYPE_UDP, and 0.
+  - For ai_protocol, we only handle IPPROTO_TCP, IPPROTO_UDP, and 0.
+
+  </details>
 
   **C implementation:** [evdns.c:4704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-4704)
 
@@ -1158,6 +1644,17 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_resolve_ipv4().
+
+  see: evdns_resolve_ipv6(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
+
+  </details>
+
   **C implementation:** [evdns.c:2945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2945)
 
   Source: [dns_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L184) · [dns_compat.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L199)
@@ -1177,6 +1674,13 @@ A query retains the record type and callback; cancellation ends its pending resu
   ```lm2
   net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: evdns_resolve_ipv4(), evdns_resolve_reverse(), evdns_resolve_reverse_ipv6()
+
+  </details>
 
   **C implementation:** [evdns.c:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-2983)
 
@@ -1198,6 +1702,17 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_resolve_reverse().
+
+  see: evdns_resolve_reverse_ipv6()
+
+  </details>
+
   **C implementation:** [evdns.c:3018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3018)
 
   Source: [dns_compat.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L217) · [dns_compat.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L232)
@@ -1218,6 +1733,17 @@ A query retains the record type and callback; cancellation ends its pending resu
   net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated because it does not allow the
+  caller to specify which evdns_base it applies to.  The recommended
+  function is evdns_base_resolve_reverse_ipv6().
+
+  see: evdns_resolve_reverse_ipv6()
+
+  </details>
+
   **C implementation:** [evdns.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=en#line-3058)
 
   Source: [dns_compat.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L234) · [dns_compat.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/dns_compat.h#L249)
@@ -1235,6 +1761,18 @@ A query retains the record type and callback; cancellation ends its pending resu
   ```lm2
   net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Limitations:
+  - When the system has no getaddrinfo, we fall back to gethostbyname_r or
+  gethostbyname, with their attendant issues.
+  - The AI_V4MAPPED and AI_ALL flags are not currently implemented.
+
+  For a nonblocking variant, see evdns_getaddrinfo.
+
+  </details>
 
   **C implementation:** [evutil.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1386)
 

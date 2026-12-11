@@ -2437,6 +2437,17 @@
   ui\nuklear\nk_input_glyph(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: сохраняет до NK_INPUT_MAX byte между `nk_input_begin` и `nk_input_end`.
+
+  ```c
+  void nk_input_glyph(struct nk_context *ctx, const nk_glyph g);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:18387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18387)
 
   Источник: [nuklear.h:926](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L926) · [nuklear.h:939](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L939)

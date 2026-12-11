@@ -91,6 +91,17 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\inih\ini_parse(input_filename input_handler input_user)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для каждой проанализированной пары имя=значение вызовите function-обработчик с заданным pointer пользователя, а также разделом, именем и значением (данные действительны только на время вызова обработчика). Обработчик должен возвращать ненулевое значение в случае успеха и ноль в случае ошибки.
+
+  Возвращает 0 в случае успеха, номер строки первой ошибки в случае ошибки синтаксического анализа (не останавливается при первой ошибке), -1 в случае ошибки открытия файла, -2 в случае ошибки memory allocation (только когда INI_USE_STACK равен нулю) или -3 в случае ошибки чтения файла.
+
+  См. документацию в заголовочном файле.
+
+  </details>
+
   **Реализация C:** [ini.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-280)
 
   Источник: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L279) · [ini.h:69](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L69)
@@ -108,6 +119,13 @@ INI передаёт найденные пары обработчику. TOML в
   ```lm2
   document\config\inih\ini_parse_file(input_file input_handler input_user)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. документацию в заголовочном файле.
+
+  </details>
 
   **Реализация C:** [ini.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-273)
 
@@ -127,6 +145,13 @@ INI передаёт найденные пары обработчику. TOML в
   document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. документацию в заголовочном файле.
+
+  </details>
+
   **Реализация C:** [ini.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-95)
 
   Источник: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L94) · [ini.h:88](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L88)
@@ -144,6 +169,13 @@ INI передаёт найденные пары обработчику. TOML в
   ```lm2
   document\config\inih\ini_parse_string(input_string input_handler input_user)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. документацию в заголовочном файле.
+
+  </details>
 
   **Реализация C:** [ini.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-321)
 
@@ -176,6 +208,13 @@ INI передаёт найденные пары обработчику. TOML в
   ```
 
   Успешный разбор возвращает 0. Положительный код указывает строку с ошибкой. Отрицательный код описывает сбой самого чтения или обработки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. документацию в заголовочном файле.
+
+  </details>
 
   **Реализация C:** [ini.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=ru#line-326)
 

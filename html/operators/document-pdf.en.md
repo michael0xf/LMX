@@ -2766,7 +2766,7 @@ Select a font, size and placement settings before writing text. Width measuremen
 
 - [`document\pdf\pdf_set_font`](../../docs/core_catalog/bindings/document.lm2#L99475)
 
-  Sets the font to use for text objects. Default value is Times-Roman if this function is not called. Note: The font selection should be done before text is output, and will remain until pdf_set_font is called again.
+  Sets the font to use for text objects. Default value is Times-Roman if this function is not called.
 
   **Result:** < 0 on failure, 0 on success
 
@@ -2775,6 +2775,15 @@ Select a font, size and placement settings before writing text. Width measuremen
   ```lm2
   document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sets the font to use for text objects. Default value is Times-Roman if this function is not called.
+
+  Note: The font selection should be done before text is output, and will remain until pdf_set_font is called again.
+
+  </details>
 
   **C implementation:** [pdfgen.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.c&lang=en#line-789)
 
@@ -3537,6 +3546,13 @@ Build a path from lines and curves, then stroke or fill it. Color, line width, c
   ```lm2
   document\pdf\pdfio\pdfioArrayCreateColorFromICCObj(input_pdf input_icc_object)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Color array functions...
+
+  </details>
 
   **C implementation:** [pdfio-content.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfio%2Fpdfio-content.c&lang=en#line-200)
 

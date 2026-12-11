@@ -41,6 +41,13 @@
   image\gpu\sdl\SetGPUStencilReference(input_render_pass input_reference)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-2012)
 
   Источник: [SDL_gpu.h:3343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3343) · [SDL_gpu.h:3351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3351)
@@ -642,6 +649,21 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Значение по умолчанию при создании устройства — 2. Это означает, что после того, как вы отправили frame 2 для презентации, если GPU не завершил работу над первым frame, SDL_AcquireGPUSwapchainTexture() заполнит pointer texture цепочки обмена NULL, а SDL_WaitAndAcquireGPUSwapchainTexture() заблокируется.
+
+  Более высокие значения увеличивают пропускную способность за счет визуальной задержки. Более низкие значения уменьшают задержку зрения за счет пропускной способности.
+
+  Обратите внимание, что вызов этой function приостановит и очистит queue команд, чтобы предотвратить проблемы с синхронизацией.
+
+  Минимальное значение разрешенных frame в полете — 1, максимальное — 3.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:3295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3295)
 

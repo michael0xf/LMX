@@ -38,6 +38,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_parameters input_arg7 input_arg8)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Not allowed for read-only access.
+
+  </details>
+
   **C implementation:** [dreadonly.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=en#line-254)
 
   Source: [dreadonly.c:237](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dreadonly.c#L237) · [netcdf_dispatch.h.in:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L161)
@@ -71,6 +78,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\pnetcdf\cdl_hdr_open(input_filename input_hid)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Reads a CDL header file, parses it, and stores the metadata in an internal
+  buffer. Returns an ID for future inquiry APIs to retrieve the metadata.
+
+  </details>
 
   **C implementation:** [cdl_header_parser.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=en#line-683)
 
@@ -120,6 +135,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_chunksizehintp input_ncidp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Like nc_create(), this function creates a netCDF file.
+
+  note: This function uses the same return codes as the nc_create()
+  function.
+
+  </details>
+
   **C implementation:** [dfile.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-500)
 
   Source: [dfile.c:433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L433) · [netcdf.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L649)
@@ -139,6 +164,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz input_basepe input_chunksizehintp input_ncidp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a file with special (deprecated) Cray settings.
+
+  deprecated: This function was used in the old days with the Cray at
+  NCAR. The Cray is long gone, and this call is supported only for
+  backward compatibility. Use nc_create() instead.
+
+  </details>
 
   **C implementation:** [dfile.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-573)
 
@@ -184,6 +220,15 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chunksizehintp input_ncidp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function was used in the old days with the Cray at
+  NCAR. The Cray is long gone, and this call is supported only for
+  backward compatibility. Use nc_open() instead.
+
+  </details>
 
   **C implementation:** [dfile.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-904)
 
@@ -313,6 +358,44 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: When creating a netCDF-4 file HDF5 error reporting is turned
+  off, if it is on. This doesn't stop the HDF5 error stack from
+  recording the errors, it simply stops their display to the user
+  through stderr.
+
+  <h1>Examples</h1>
+
+  In this example we create a netCDF dataset named foo.nc; we want the
+  dataset to be created in the current directory only if a dataset with
+  that name does not already exist:
+
+  In this example we create a netCDF dataset named foo_large.nc. It will
+  be in the 64-bit offset format.
+
+  In this example we create a netCDF dataset named foo_HDF5.nc. It will
+  be in the HDF5 format.
+
+  In this example we create a netCDF dataset named
+  foo_HDF5_classic.nc. It will be in the HDF5 format, but will not allow
+  the use of any netCDF-4 advanced features. That is, it will conform to
+  the classic netCDF-3 data model.
+
+  In this example we create an in-memory netCDF classic dataset named
+  diskless.nc whose content will be lost when nc_close() is called.
+
+  In this example we create a in-memory netCDF classic dataset named
+  diskless.nc and specify that it should be made persistent
+  in a file named diskless.nc when nc_close() is called.
+
+  A variant of nc_create(), nc__create() (note the double underscore) allows
+  users to specify two tuning parameters for the file that it is
+  creating.
+
+  </details>
+
   **C implementation:** [dfile.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-428)
 
   Source: [dfile.c:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L234) · [netcdf.h:653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L653)
@@ -437,6 +520,27 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_open(input_path input_mode input_ncidp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function opens an existing netCDF dataset for access. It
+  determines the underlying file format automatically. Use the same
+  call to open a netCDF classic or netCDF-4 file.
+
+  note: When opening a netCDF-4 file HDF5 error reporting is turned
+  off, if it is on. This doesn't stop the HDF5 error stack from
+  recording the errors, it simply stops their display to the user
+  through stderr.
+
+  nc_open()returns the value NC_NOERR if no errors
+  occurred. Otherwise, the returned status indicates an
+  error. Possible causes of errors include:
+
+  Note that nc_open(path,omode,ncidp) is equivalent to the invocation
+  of nc__open(path,omode,NC_SIZEHINT_DEFAULT,NULL,ncidp).
+
+  </details>
 
   **C implementation:** [dfile.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-694)
 
@@ -1188,6 +1292,13 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Here is an example from nc_test4/tst_vars.c:
+
+  </details>
+
   **C implementation:** [dattinq.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=en#line-300)
 
   Source: [dattinq.c:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dattinq.c#L263) · [netcdf.h:1078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1078)
@@ -1231,6 +1342,18 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In a classic model netCDF file, this function returns the number of
+  defined dimensions. In a netCDF-4/HDF5 file, this function returns
+  the number of dimensions available in the group specified by ncid,
+  which may be less than the total number of dimensions in a file. In
+  a netCDF-4/HDF5 file, dimensions are in all sub-groups,
+  sub-sub-groups, etc.
+
+  </details>
 
   **C implementation:** [ddim.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-317)
 
@@ -1356,6 +1479,27 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_def_user_format(input_mode_flag input_dispatch_table input_magic_number)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  User-defined formats allow users to write a library which can read
+  their own proprietary format as if it were netCDF. This allows
+  existing netCDF codes to work on non-netCDF data formats.
+
+  User-defined formats work by specifying a netCDF dispatch
+  table. The dispatch table is a struct of (mostly) C function
+  pointers. It contains pointers to the key functions of the netCDF
+  API. Once these functions are provided, and the dispatch table is
+  specified, the netcdf-c library can read any format.
+
+  note: Unlike the public netCDF API, the dispatch table may not be
+  backward compatible between netCDF releases. Instead, it contains a
+  dispatch version number. If this number is not correct (i.e. does
+  not match the current dispatch table version), then ::NC_EINVAL
+  will be returned.
+
+  </details>
+
   **C implementation:** [dfile.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-166)
 
   Source: [dfile.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L136) · [netcdf.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L627)
@@ -1376,6 +1520,26 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_finalize()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finalize the netCDF library.
+
+  This function releases all internal resources and finalizes any
+  external libraries initialized by nc_initialize(). After calling
+  this function, the library may be re-initialized by calling
+  nc_initialize() again.
+
+  If ::NETCDF_ENABLE_ATEXIT_FINALIZE is set, this function is
+  registered with atexit() and called automatically at program exit.
+
+  It is safe to call this function more than once; subsequent calls
+  are no-ops.
+
+  see: nc_initialize
+
+  </details>
 
   **C implementation:** [nc_initialize.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=en#line-170)
 
@@ -1428,6 +1592,17 @@ Creation selects file format and mode. Define dimensions, types and variables in
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The most common case is to get the most general value for a key,
+  where most general means that the urlpath and hostport are null
+  So this function returns the value associated with the key
+  where the .rc entry has the simple form "key=value".
+  If that entry is not found, then return NULL.
+
+  </details>
+
   **C implementation:** [drc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-80)
 
   Source: [drc.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/drc.c#L67) · [netcdf.h:2169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L2169)
@@ -1448,6 +1623,14 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_rc_set(input_key input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set simple key=value in .rc table.
+  Will overwrite any existing value.
+
+  </details>
 
   **C implementation:** [drc.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=en#line-106)
 
@@ -1487,6 +1670,18 @@ Creation selects file format and mode. Define dimensions, types and variables in
   document\netcdf\netcdf\nc_set_log_level(input_new_level)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use this to set the global log level.
+
+  Set it to NC_TURN_OFF_LOGGING (-1) to turn off all logging. Set it
+  to 0 to show only errors, and to higher numbers to show more and
+  more logging details. If logging is not enabled when building
+  netCDF, this function will do nothing.
+
+  </details>
+
   **C implementation:** [nc4internal.c:1816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=en#line-1816)
 
   Source: [nc4internal.c:1802](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libsrc4/nc4internal.c#L1802) · [netcdf.h:1944](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1944)
@@ -1523,6 +1718,16 @@ Creation selects file format and mode. Define dimensions, types and variables in
   ```lm2
   document\netcdf\netcdf\nc_strerror(input_ncerr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns a static reference to an error message string
+  corresponding to an integer netCDF error status or to a system error
+  number, presumably returned by a previous call to some other netCDF
+  function. The error codes are defined in netcdf.h.
+
+  </details>
 
   **C implementation — source variants:** [tst_h_mem.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fh5_test%2Ftst_h_mem.c&lang=en#line-20) · [derror.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=en#line-87)
 

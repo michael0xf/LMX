@@ -341,6 +341,8 @@ number\decimal\mpdecimal\addstatus_raise(input_ctx input_flags)
 <a id="method-capi_5115331037ec5e03"></a>
 ## `mpd_adjexp`
 
+Скорректированный показатель
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -352,8 +354,6 @@ number\decimal\mpdecimal\addstatus_raise(input_ctx input_flags)
 ```c
 mpd_ssize_t mpd_adjexp ( const mpd_t * dec )
 ```
-
-Скорректированный показатель
 
 **Нативный результат:** `mpd_ssize_t`.
 
@@ -373,6 +373,8 @@ number\decimal\mpdecimal\adjexp(input_dec)
 <a id="method-capi_5b44749eaae8e04f"></a>
 ## `mpd_alloc`
 
+malloc с проверкой переполнения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -385,8 +387,6 @@ number\decimal\mpdecimal\adjexp(input_dec)
 ```c
 void * mpd_alloc ( mpd_size_t nmemb , mpd_size_t size )
 ```
-
-malloc с проверкой переполнения
 
 **Нативный результат:** `void *`.
 
@@ -437,6 +437,8 @@ number\decimal\mpdecimal\and(input_result input_a input_b input_ctx)
 <a id="method-capi_2be2cd5f09d47060"></a>
 ## `mpd_arith_sign`
 
+1, если десятичное число положительное, -1, если десятичное число отрицательное.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -448,8 +450,6 @@ number\decimal\mpdecimal\and(input_result input_a input_b input_ctx)
 ```c
 int mpd_arith_sign ( const mpd_t * dec )
 ```
-
-1, если десятичное число положительное, -1, если десятичное число отрицательное.
 
 **Нативный результат:** `int`.
 
@@ -527,6 +527,8 @@ number\decimal\mpdecimal\basiccontext(input_ctx)
 <a id="method-capi_c6b7d5595383d43f"></a>
 ## `mpd_calloc`
 
+calloc с проверкой переполнения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -539,8 +541,6 @@ number\decimal\mpdecimal\basiccontext(input_ctx)
 ```c
 void * mpd_calloc ( mpd_size_t nmemb , mpd_size_t size )
 ```
-
-calloc с проверкой переполнения
 
 **Нативный результат:** `void *`.
 
@@ -560,6 +560,8 @@ number\decimal\mpdecimal\calloc(input_nmemb input_size)
 <a id="method-capi_bedc06eac1fdc8ca"></a>
 ## `mpd_callocfunc_em`
 
+эмулировать calloc, если он недоступен
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -572,8 +574,6 @@ number\decimal\mpdecimal\calloc(input_nmemb input_size)
 ```c
 void * mpd_callocfunc_em ( size_t nmemb , size_t size )
 ```
-
-эмулировать calloc, если он недоступен
 
 **Нативный результат:** `void *`.
 
@@ -718,6 +718,8 @@ number\decimal\mpdecimal\check_nans(input_result input_a input_b input_ctx)
 <a id="method-capi_210e99190114787b"></a>
 ## `mpd_class`
 
+class операнда. Возвращает pointer на имя константы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -730,8 +732,6 @@ number\decimal\mpdecimal\check_nans(input_result input_a input_b input_ctx)
 ```c
 const char * mpd_class ( const mpd_t * a , const mpd_context_t * ctx )
 ```
-
-class операнда. Возвращает pointer на имя константы.
 
 **Нативный результат:** `const char *`.
 
@@ -751,6 +751,8 @@ number\decimal\mpdecimal\class(input_a input_ctx)
 <a id="method-capi_3ab4989bee4c367e"></a>
 ## `mpd_clear_flags`
 
+Очистить flag, сохранив атрибуты memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -760,8 +762,6 @@ number\decimal\mpdecimal\class(input_a input_ctx)
 ```c
 void mpd_clear_flags ( mpd_t * result )
 ```
-
-Очистить flag, сохранив атрибуты memory.
 
 **Нативный результат:** `void`.
 
@@ -813,6 +813,8 @@ number\decimal\mpdecimal\cmp(input_a input_b input_ctx)
 <a id="method-capi_8889ab3be814e46d"></a>
 ## `mpd_cmp_total`
 
+Сравните операнды, используя общий порядок.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -825,8 +827,6 @@ number\decimal\mpdecimal\cmp(input_a input_b input_ctx)
 ```c
 int mpd_cmp_total ( const mpd_t * a , const mpd_t * b )
 ```
-
-Сравните операнды, используя общий порядок.
 
 **Нативный результат:** `int`.
 
@@ -846,6 +846,8 @@ number\decimal\mpdecimal\cmp_total(input_a input_b)
 <a id="method-capi_cf962dd08bc51b90"></a>
 ## `mpd_cmp_total_mag`
 
+Сравните величину операндов, используя общий порядок.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -858,8 +860,6 @@ number\decimal\mpdecimal\cmp_total(input_a input_b)
 ```c
 int mpd_cmp_total_mag ( const mpd_t * a , const mpd_t * b )
 ```
-
-Сравните величину операндов, используя общий порядок.
 
 **Нативный результат:** `int`.
 
@@ -945,6 +945,8 @@ number\decimal\mpdecimal\compare_signal(input_result input_a input_b input_ctx)
 <a id="method-capi_14e96d582e165003"></a>
 ## `mpd_compare_total`
 
+Сравните a и b в общем порядке, преобразуйте обычный integer результат в десятичный и сохраните его в 'result'. Для удобства возвращается integer результат сравнения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -958,8 +960,6 @@ number\decimal\mpdecimal\compare_signal(input_result input_a input_b input_ctx)
 ```c
 int mpd_compare_total ( mpd_t * result , const mpd_t * a , const mpd_t * b )
 ```
-
-Сравните a и b в общем порядке, преобразуйте обычный integer результат в десятичный и сохраните его в 'result'. Для удобства возвращается integer результат сравнения.
 
 **Нативный результат:** `int`.
 
@@ -979,6 +979,8 @@ number\decimal\mpdecimal\compare_total(input_result input_a input_b)
 <a id="method-capi_e6a9e9adeb873489"></a>
 ## `mpd_compare_total_mag`
 
+Сравните величину a и b в общем порядке, преобразуйте обычный integer результат в десятичный и сохраните его в 'result'. Для удобства возвращается integer результат сравнения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -992,8 +994,6 @@ number\decimal\mpdecimal\compare_total(input_result input_a input_b)
 ```c
 int mpd_compare_total_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b )
 ```
-
-Сравните величину a и b в общем порядке, преобразуйте обычный integer результат в десятичный и сохраните его в 'result'. Для удобства возвращается integer результат сравнения.
 
 **Нативный результат:** `int`.
 
@@ -1073,6 +1073,8 @@ number\decimal\mpdecimal\copy_abs(input_result input_a input_ctx)
 <a id="method-capi_3e9e565af4d31c34"></a>
 ## `mpd_copy_flags`
 
+Копировать flag, сохраняя атрибуты результата в memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1083,8 +1085,6 @@ number\decimal\mpdecimal\copy_abs(input_result input_a input_ctx)
 ```c
 void mpd_copy_flags ( mpd_t * result , const mpd_t * a )
 ```
-
-Копировать flag, сохраняя атрибуты результата в memory.
 
 **Нативный результат:** `void`.
 
@@ -1193,6 +1193,8 @@ number\decimal\mpdecimal\defaultcontext(input_ctx)
 <a id="method-capi_61aef8140fda7f80"></a>
 ## `mpd_del`
 
+Бесплатная десятичная дробь
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1202,8 +1204,6 @@ number\decimal\mpdecimal\defaultcontext(input_ctx)
 ```c
 void mpd_del ( mpd_t * dec )
 ```
-
-Бесплатная десятичная дробь
 
 **Нативный результат:** `void`.
 
@@ -1251,6 +1251,8 @@ number\decimal\mpdecimal\dflt_traphandler(input_arg1)
 <a id="method-capi_d2ebf9001f6855f8"></a>
 ## `mpd_digits_to_size`
 
+размер коэффициента, необходимый для хранения 'digits'
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1262,10 +1264,6 @@ number\decimal\mpdecimal\dflt_traphandler(input_arg1)
 ```c
 mpd_ssize_t mpd_digits_to_size ( mpd_ssize_t digits )
 ```
-
-размер коэффициента, необходимый для хранения 'digits'
-
-Размер коэффициента, необходимый для хранения 'digits'
 
 **Нативный результат:** `mpd_ssize_t`.
 
@@ -1289,6 +1287,13 @@ ReadDigitsToSize:
 ```
 
 При вызове `run` получим значение типа `mpd_ssize_t`. Его можно передать следующему методу с таким же типом входа.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Размер коэффициента, необходимый для хранения 'digits'
+
+</details>
 
 **Реализация C:** [mpdecimal.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-247)
 
@@ -1580,6 +1585,8 @@ number\decimal\mpdecimal\divmod(input_q input_r input_a input_b input_ctx)
 <a id="method-capi_4d622cdac52ff6a9"></a>
 ## `mpd_etiny`
 
+Этини
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1591,8 +1598,6 @@ number\decimal\mpdecimal\divmod(input_q input_r input_a input_b input_ctx)
 ```c
 mpd_ssize_t mpd_etiny ( const mpd_context_t * ctx )
 ```
-
-Этини
 
 **Нативный результат:** `mpd_ssize_t`.
 
@@ -1612,6 +1617,8 @@ number\decimal\mpdecimal\etiny(input_ctx)
 <a id="method-capi_9af891476ec58b63"></a>
 ## `mpd_etop`
 
+Etop: используется для складывания с зажимом IEEE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1623,8 +1630,6 @@ number\decimal\mpdecimal\etiny(input_ctx)
 ```c
 mpd_ssize_t mpd_etop ( const mpd_context_t * ctx )
 ```
-
-Etop: используется для складывания с зажимом IEEE.
 
 **Нативный результат:** `mpd_ssize_t`.
 
@@ -1674,6 +1679,8 @@ number\decimal\mpdecimal\exp(input_result input_a input_ctx)
 <a id="method-capi_fae44d789ee3a2fa"></a>
 ## `mpd_exp_digits`
 
+количество цифр в показателе степени, неопределенное для MPD_SSIZE_MIN
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1685,10 +1692,6 @@ number\decimal\mpdecimal\exp(input_result input_a input_ctx)
 ```c
 int mpd_exp_digits ( mpd_ssize_t exp )
 ```
-
-количество цифр в показателе степени, неопределенное для MPD_SSIZE_MIN
-
-Количество цифр в показателе степени. Не определено для MPD_SSIZE_MIN.
 
 **Нативный результат:** `int`.
 
@@ -1709,6 +1712,13 @@ int: matches observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Количество цифр в показателе степени. Не определено для MPD_SSIZE_MIN.
+
+</details>
 
 **Реализация C:** [mpdecimal.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-257)
 
@@ -1879,6 +1889,8 @@ number\decimal\mpdecimal\fma(input_result input_a input_b input_c input_ctx)
 <a id="method-capi_7b783662234827b7"></a>
 ## `mpd_format`
 
+Сигнальные оболочки для тихих function в mpdecimal.c.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1892,8 +1904,6 @@ number\decimal\mpdecimal\fma(input_result input_a input_b input_c input_ctx)
 ```c
 char * mpd_format ( const mpd_t * dec , const char * fmt , mpd_context_t * ctx )
 ```
-
-Сигнальные оболочки для тихих function в mpdecimal.c.
 
 **Нативный результат:** `char *`.
 
@@ -1913,6 +1923,8 @@ number\decimal\mpdecimal\format(input_dec input_fmt input_ctx)
 <a id="method-capi_d38f4f547251826e"></a>
 ## `mpd_fprint`
 
+вывод в файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1924,10 +1936,6 @@ number\decimal\mpdecimal\format(input_dec input_fmt input_ctx)
 void mpd_fprint ( FILE * file , const mpd_t * dec )
 ```
 
-вывод в файл
-
-Следующие две function в основном предназначены для отладки.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_fprint`](../number.lm2#L6883):**
@@ -1935,6 +1943,13 @@ void mpd_fprint ( FILE * file , const mpd_t * dec )
 ```lm2
 number\decimal\mpdecimal\fprint(input_file input_dec)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Следующие две function в основном предназначены для отладки.
+
+</details>
 
 **Реализация C:** [io.c:1583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-1583)
 
@@ -2040,6 +2055,8 @@ number\decimal\mpdecimal\get_i64(input_a input_ctx)
 <a id="method-capi_5242fb07e1bc2329"></a>
 ## `mpd_get_ssize`
 
+преобразовать mpd в integer со знаком
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2052,8 +2069,6 @@ number\decimal\mpdecimal\get_i64(input_a input_ctx)
 ```c
 mpd_ssize_t mpd_get_ssize ( const mpd_t * a , mpd_context_t * ctx )
 ```
-
-преобразовать mpd в integer со знаком
 
 **Нативный результат:** `mpd_ssize_t`.
 
@@ -2592,6 +2607,8 @@ number\decimal\mpdecimal\invroot(input_result input_a input_ctx)
 <a id="method-capi_a2f12331cb3937ba"></a>
 ## `mpd_iscanonical`
 
+Канонический
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2603,8 +2620,6 @@ number\decimal\mpdecimal\invroot(input_result input_a input_ctx)
 ```c
 int mpd_iscanonical ( const mpd_t * dec )
 ```
-
-Канонический
 
 **Нативный результат:** `int`.
 
@@ -2624,6 +2639,8 @@ number\decimal\mpdecimal\iscanonical(input_dec)
 <a id="method-capi_71ec1312554d65d6"></a>
 ## `mpd_isconst_data`
 
+Данные десятичной дроби являются константой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2635,8 +2652,6 @@ number\decimal\mpdecimal\iscanonical(input_dec)
 ```c
 int mpd_isconst_data ( const mpd_t * dec )
 ```
-
-Данные десятичной дроби являются константой
 
 **Нативный результат:** `int`.
 
@@ -2656,6 +2671,8 @@ number\decimal\mpdecimal\isconst_data(input_dec)
 <a id="method-capi_5e5c6e384e7409b8"></a>
 ## `mpd_isdynamic`
 
+Динамический десятичный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2667,8 +2684,6 @@ number\decimal\mpdecimal\isconst_data(input_dec)
 ```c
 int mpd_isdynamic ( const mpd_t * dec )
 ```
-
-Динамический десятичный
 
 **Нативный результат:** `int`.
 
@@ -2688,6 +2703,8 @@ number\decimal\mpdecimal\isdynamic(input_dec)
 <a id="method-capi_d73a84583b8f4765"></a>
 ## `mpd_isdynamic_data`
 
+Данные десятичной дроби являются динамическими
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2699,8 +2716,6 @@ number\decimal\mpdecimal\isdynamic(input_dec)
 ```c
 int mpd_isdynamic_data ( const mpd_t * dec )
 ```
-
-Данные десятичной дроби являются динамическими
 
 **Нативный результат:** `int`.
 
@@ -2720,6 +2735,8 @@ number\decimal\mpdecimal\isdynamic_data(input_dec)
 <a id="method-capi_f5dd710f31057ab6"></a>
 ## `mpd_iseven`
 
+даже десятичное, определено только для целых чисел
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2732,10 +2749,6 @@ number\decimal\mpdecimal\isdynamic_data(input_dec)
 int mpd_iseven ( const mpd_t * dec )
 ```
 
-даже десятичное, определено только для целых чисел
-
-Четное: Не определено для нецелых чисел!
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpd_iseven`](../number.lm2#L10759):**
@@ -2743,6 +2756,13 @@ int mpd_iseven ( const mpd_t * dec )
 ```lm2
 number\decimal\mpdecimal\iseven(input_dec)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Четное: Не определено для нецелых чисел!
+
+</details>
 
 **Реализация C:** [mpdecimal.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1042)
 
@@ -2753,6 +2773,8 @@ number\decimal\mpdecimal\iseven(input_dec)
 
 <a id="method-capi_6a6b415d6a11242a"></a>
 ## `mpd_isfinite`
+
+Конечный
 
 ### Аргументы
 
@@ -2765,8 +2787,6 @@ number\decimal\mpdecimal\iseven(input_dec)
 ```c
 int mpd_isfinite ( const mpd_t * dec )
 ```
-
-Конечный
 
 **Нативный результат:** `int`.
 
@@ -2786,6 +2806,8 @@ number\decimal\mpdecimal\isfinite(input_dec)
 <a id="method-capi_c7b483e2e0620cda"></a>
 ## `mpd_isinfinite`
 
+бесконечный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2797,8 +2819,6 @@ number\decimal\mpdecimal\isfinite(input_dec)
 ```c
 int mpd_isinfinite ( const mpd_t * dec )
 ```
-
-бесконечный
 
 **Нативный результат:** `int`.
 
@@ -2818,6 +2838,8 @@ number\decimal\mpdecimal\isinfinite(input_dec)
 <a id="method-capi_fd44a07c1065ed64"></a>
 ## `mpd_isinteger`
 
+integer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2829,8 +2851,6 @@ number\decimal\mpdecimal\isinfinite(input_dec)
 ```c
 int mpd_isinteger ( const mpd_t * dec )
 ```
-
-integer
 
 **Нативный результат:** `int`.
 
@@ -2850,6 +2870,8 @@ number\decimal\mpdecimal\isinteger(input_dec)
 <a id="method-capi_f9b9bcda6a9ed3b3"></a>
 ## `mpd_isnan`
 
+NaN
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2861,8 +2883,6 @@ number\decimal\mpdecimal\isinteger(input_dec)
 ```c
 int mpd_isnan ( const mpd_t * dec )
 ```
-
-NaN
 
 **Нативный результат:** `int`.
 
@@ -2882,6 +2902,8 @@ number\decimal\mpdecimal\isnan(input_dec)
 <a id="method-capi_592e38f9dfe2d49d"></a>
 ## `mpd_isnegative`
 
+Отрицательный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2893,8 +2915,6 @@ number\decimal\mpdecimal\isnan(input_dec)
 ```c
 int mpd_isnegative ( const mpd_t * dec )
 ```
-
-Отрицательный
 
 **Нативный результат:** `int`.
 
@@ -2914,6 +2934,8 @@ number\decimal\mpdecimal\isnegative(input_dec)
 <a id="method-capi_0475f1eeda7df703"></a>
 ## `mpd_isnormal`
 
+Нормальный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2926,8 +2948,6 @@ number\decimal\mpdecimal\isnegative(input_dec)
 ```c
 int mpd_isnormal ( const mpd_t * dec , const mpd_context_t * ctx )
 ```
-
-Нормальный
 
 **Нативный результат:** `int`.
 
@@ -2947,6 +2967,8 @@ number\decimal\mpdecimal\isnormal(input_dec input_ctx)
 <a id="method-capi_e615780f3b646b67"></a>
 ## `mpd_isodd`
 
+нечетное десятичное число, определено только для целых чисел
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2959,10 +2981,6 @@ number\decimal\mpdecimal\isnormal(input_dec input_ctx)
 int mpd_isodd ( const mpd_t * dec )
 ```
 
-нечетное десятичное число, определено только для целых чисел
-
-Нечетное десятичное число: не определено для нецелых чисел!
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpd_isodd`](../number.lm2#L10795):**
@@ -2970,6 +2988,13 @@ int mpd_isodd ( const mpd_t * dec )
 ```lm2
 number\decimal\mpdecimal\isodd(input_dec)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Нечетное десятичное число: не определено для нецелых чисел!
+
+</details>
 
 **Реализация C:** [mpdecimal.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1027)
 
@@ -2980,6 +3005,8 @@ number\decimal\mpdecimal\isodd(input_dec)
 
 <a id="method-capi_68c290204d363445"></a>
 ## `mpd_isoddcoeff`
+
+нечетный коэффициент
 
 ### Аргументы
 
@@ -2993,10 +3020,6 @@ number\decimal\mpdecimal\isodd(input_dec)
 int mpd_isoddcoeff ( const mpd_t * dec )
 ```
 
-нечетный коэффициент
-
-Нечетный коэффициент
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpd_isoddcoeff`](../number.lm2#L10801):**
@@ -3004,6 +3027,13 @@ int mpd_isoddcoeff ( const mpd_t * dec )
 ```lm2
 number\decimal\mpdecimal\isoddcoeff(input_dec)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Нечетный коэффициент
+
+</details>
 
 **Реализация C:** [mpdecimal.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-377)
 
@@ -3014,6 +3044,8 @@ number\decimal\mpdecimal\isoddcoeff(input_dec)
 
 <a id="method-capi_c03cff54fa9a8e02"></a>
 ## `mpd_isoddword`
+
+странное слово
 
 ### Аргументы
 
@@ -3027,10 +3059,6 @@ number\decimal\mpdecimal\isoddcoeff(input_dec)
 int mpd_isoddword ( mpd_uint_t word )
 ```
 
-странное слово
-
-Странное слово
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpd_isoddword`](../number.lm2#L10565):**
@@ -3038,6 +3066,13 @@ int mpd_isoddword ( mpd_uint_t word )
 ```lm2
 number\decimal\mpdecimal\isoddword(input_word)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Странное слово
+
+</details>
 
 **Реализация C:** [mpdecimal.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-370)
 
@@ -3048,6 +3083,8 @@ number\decimal\mpdecimal\isoddword(input_word)
 
 <a id="method-capi_e041158fb91b2036"></a>
 ## `mpd_ispositive`
+
+Позитивный
 
 ### Аргументы
 
@@ -3060,8 +3097,6 @@ number\decimal\mpdecimal\isoddword(input_word)
 ```c
 int mpd_ispositive ( const mpd_t * dec )
 ```
-
-Позитивный
 
 **Нативный результат:** `int`.
 
@@ -3081,6 +3116,8 @@ number\decimal\mpdecimal\ispositive(input_dec)
 <a id="method-capi_8f6cb5d4c8418cfc"></a>
 ## `mpd_isqnan`
 
+qNaN
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3092,8 +3129,6 @@ number\decimal\mpdecimal\ispositive(input_dec)
 ```c
 int mpd_isqnan ( const mpd_t * dec )
 ```
-
-qNaN
 
 **Нативный результат:** `int`.
 
@@ -3113,6 +3148,8 @@ number\decimal\mpdecimal\isqnan(input_dec)
 <a id="method-capi_1a75c510f43ce698"></a>
 ## `mpd_isshared_data`
 
+Данные десятичной дроби являются общими
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3124,8 +3161,6 @@ number\decimal\mpdecimal\isqnan(input_dec)
 ```c
 int mpd_isshared_data ( const mpd_t * dec )
 ```
-
-Данные десятичной дроби являются общими
 
 **Нативный результат:** `int`.
 
@@ -3145,6 +3180,8 @@ number\decimal\mpdecimal\isshared_data(input_dec)
 <a id="method-capi_358fd1cd648c302d"></a>
 ## `mpd_issigned`
 
+Подписано
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3156,8 +3193,6 @@ number\decimal\mpdecimal\isshared_data(input_dec)
 ```c
 int mpd_issigned ( const mpd_t * dec )
 ```
-
-Подписано
 
 **Нативный результат:** `int`.
 
@@ -3177,6 +3212,8 @@ number\decimal\mpdecimal\issigned(input_dec)
 <a id="method-capi_20e50fd967f98896"></a>
 ## `mpd_issnan`
 
+sNaN
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3188,8 +3225,6 @@ number\decimal\mpdecimal\issigned(input_dec)
 ```c
 int mpd_issnan ( const mpd_t * dec )
 ```
-
-sNaN
 
 **Нативный результат:** `int`.
 
@@ -3209,6 +3244,8 @@ number\decimal\mpdecimal\issnan(input_dec)
 <a id="method-capi_5061a32c3bfa2262"></a>
 ## `mpd_isspecial`
 
+Специальный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3220,8 +3257,6 @@ number\decimal\mpdecimal\issnan(input_dec)
 ```c
 int mpd_isspecial ( const mpd_t * dec )
 ```
-
-Специальный
 
 **Нативный результат:** `int`.
 
@@ -3241,6 +3276,8 @@ number\decimal\mpdecimal\isspecial(input_dec)
 <a id="method-capi_bcc6e5530a67a0fb"></a>
 ## `mpd_isstatic`
 
+Статическая десятичная дробь
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3252,8 +3289,6 @@ number\decimal\mpdecimal\isspecial(input_dec)
 ```c
 int mpd_isstatic ( const mpd_t * dec )
 ```
-
-Статическая десятичная дробь
 
 **Нативный результат:** `int`.
 
@@ -3273,6 +3308,8 @@ number\decimal\mpdecimal\isstatic(input_dec)
 <a id="method-capi_262d570a2a8963ff"></a>
 ## `mpd_isstatic_data`
 
+Данные десятичной дроби являются статическими
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3284,8 +3321,6 @@ number\decimal\mpdecimal\isstatic(input_dec)
 ```c
 int mpd_isstatic_data ( const mpd_t * dec )
 ```
-
-Данные десятичной дроби являются статическими
 
 **Нативный результат:** `int`.
 
@@ -3305,6 +3340,8 @@ number\decimal\mpdecimal\isstatic_data(input_dec)
 <a id="method-capi_e046a8b57bffed16"></a>
 ## `mpd_issubnormal`
 
+Субнормальный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3317,8 +3354,6 @@ number\decimal\mpdecimal\isstatic_data(input_dec)
 ```c
 int mpd_issubnormal ( const mpd_t * dec , const mpd_context_t * ctx )
 ```
-
-Субнормальный
 
 **Нативный результат:** `int`.
 
@@ -3338,6 +3373,8 @@ number\decimal\mpdecimal\issubnormal(input_dec input_ctx)
 <a id="method-capi_e851652c9faba5b2"></a>
 ## `mpd_iszero`
 
+Ноль
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3349,8 +3386,6 @@ number\decimal\mpdecimal\issubnormal(input_dec input_ctx)
 ```c
 int mpd_iszero ( const mpd_t * dec )
 ```
-
-Ноль
 
 **Нативный результат:** `int`.
 
@@ -3370,6 +3405,8 @@ number\decimal\mpdecimal\iszero(input_dec)
 <a id="method-capi_a8f774903c308497"></a>
 ## `mpd_iszerocoeff`
 
+не определено для специальных номеров
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3382,10 +3419,6 @@ number\decimal\mpdecimal\iszero(input_dec)
 int mpd_iszerocoeff ( const mpd_t * dec )
 ```
 
-не определено для специальных номеров
-
-Проверка на ноль, если специальные предложения уже исключены
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpd_iszerocoeff`](../number.lm2#L10861):**
@@ -3393,6 +3426,13 @@ int mpd_iszerocoeff ( const mpd_t * dec )
 ```lm2
 number\decimal\mpdecimal\iszerocoeff(input_dec)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Проверка на ноль, если специальные предложения уже исключены
+
+</details>
 
 **Реализация C:** [mpdecimal.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-343)
 
@@ -3494,6 +3534,8 @@ number\decimal\mpdecimal\logb(input_result input_a input_ctx)
 <a id="method-capi_acb9bf6efca24a86"></a>
 ## `mpd_lsd`
 
+младшая значащая цифра слова
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3506,10 +3548,6 @@ number\decimal\mpdecimal\logb(input_result input_a input_ctx)
 mpd_uint_t mpd_lsd ( mpd_uint_t word )
 ```
 
-младшая значащая цифра слова
-
-Младшая значащая цифра слова
-
 **Нативный результат:** `mpd_uint_t`.
 
 **Форма вызова [`mpd_lsd`](../number.lm2#L10549):**
@@ -3517,6 +3555,13 @@ mpd_uint_t mpd_lsd ( mpd_uint_t word )
 ```lm2
 number\decimal\mpdecimal\lsd(input_word)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Младшая значащая цифра слова
+
+</details>
 
 **Реализация C:** [mpdecimal.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-240)
 
@@ -3527,6 +3572,8 @@ number\decimal\mpdecimal\lsd(input_word)
 
 <a id="method-capi_e760e0d7a553359f"></a>
 ## `mpd_lsnprint_flags`
+
+условия печати в buffer в виде списка
 
 ### Аргументы
 
@@ -3542,8 +3589,6 @@ number\decimal\mpdecimal\lsd(input_word)
 ```c
 int mpd_lsnprint_flags ( char * dest , int nmemb , uint32_t flags , const char * flag_string [ ] )
 ```
-
-условия печати в buffer в виде списка
 
 **Нативный результат:** `int`.
 
@@ -3563,6 +3608,8 @@ number\decimal\mpdecimal\lsnprint_flags(input_dest input_nmemb input_flags input
 <a id="method-capi_36313788b7d65c73"></a>
 ## `mpd_lsnprint_signals`
 
+вывести сигналы в buffer в виде списка
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3577,8 +3624,6 @@ number\decimal\mpdecimal\lsnprint_flags(input_dest input_nmemb input_flags input
 ```c
 int mpd_lsnprint_signals ( char * dest , int nmemb , uint32_t flags , const char * signal_string [ ] )
 ```
-
-вывести сигналы в buffer в виде списка
 
 **Нативный результат:** `int`.
 
@@ -3779,6 +3824,8 @@ number\decimal\mpdecimal\min_mag(input_result input_a input_b input_ctx)
 <a id="method-capi_992d33353bcc8903"></a>
 ## `mpd_minalloc`
 
+Уменьшите размер memory для коэффициента до MPD_MINALLOC. Теоретически, realloc может дать сбой даже при уменьшении размера memory. Но в этом случае старая область memory всегда достаточно велика, поэтому проверка MPD_Malloc_error не является обязательной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3788,8 +3835,6 @@ number\decimal\mpdecimal\min_mag(input_result input_a input_b input_ctx)
 ```c
 void mpd_minalloc ( mpd_t * result )
 ```
-
-Уменьшите размер memory для коэффициента до MPD_MINALLOC. Теоретически, realloc может дать сбой даже при уменьшении размера memory. Но в этом случае старая область memory всегда достаточно велика, поэтому проверка MPD_Malloc_error не является обязательной.
 
 **Нативный результат:** `void`.
 
@@ -3839,6 +3884,8 @@ number\decimal\mpdecimal\minus(input_result input_a input_ctx)
 <a id="method-capi_751febe7d1019078"></a>
 ## `mpd_msd`
 
+самая значащая цифра слова
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3851,10 +3898,6 @@ number\decimal\mpdecimal\minus(input_result input_a input_ctx)
 mpd_uint_t mpd_msd ( mpd_uint_t word )
 ```
 
-самая значащая цифра слова
-
-Самая значащая цифра слова
-
 **Нативный результат:** `mpd_uint_t`.
 
 **Форма вызова [`mpd_msd`](../number.lm2#L10555):**
@@ -3862,6 +3905,13 @@ mpd_uint_t mpd_msd ( mpd_uint_t word )
 ```lm2
 number\decimal\mpdecimal\msd(input_word)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Самая значащая цифра слова
+
+</details>
 
 **Реализация C:** [mpdecimal.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-230)
 
@@ -3872,6 +3922,8 @@ number\decimal\mpdecimal\msd(input_word)
 
 <a id="method-capi_e04b279200f89c9e"></a>
 ## `mpd_msword`
+
+Самое значимое слово
 
 ### Аргументы
 
@@ -3884,8 +3936,6 @@ number\decimal\mpdecimal\msd(input_word)
 ```c
 mpd_uint_t mpd_msword ( const mpd_t * dec )
 ```
-
-Самое значимое слово
 
 **Нативный результат:** `mpd_uint_t`.
 
@@ -4122,6 +4172,8 @@ number\decimal\mpdecimal\mul_uint(input_result input_a input_b input_ctx)
 <a id="method-capi_a5ecc508be7676bd"></a>
 ## `mpd_new`
 
+Выделите новую десятичную дробь. Вызывающий абонент может проверить NULL или MPD_Malloc_error. Вызывается при ошибке.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4133,8 +4185,6 @@ number\decimal\mpdecimal\mul_uint(input_result input_a input_b input_ctx)
 ```c
 mpd_t * mpd_new ( mpd_context_t * ctx )
 ```
-
-Выделите новую десятичную дробь. Вызывающий абонент может проверить NULL или MPD_Malloc_error. Вызывается при ошибке.
 
 **Нативный результат:** `mpd_t *`.
 
@@ -4429,6 +4479,8 @@ number\decimal\mpdecimal\print(input_dec)
 <a id="method-capi_b99290af41e6056e"></a>
 ## `mpd_qabs`
 
+Абсолютное значение А. Если a отрицательно, результат такой же, как и результат операции минус. В противном случае результат является результатом операции плюс.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4441,8 +4493,6 @@ number\decimal\mpdecimal\print(input_dec)
 ```c
 void mpd_qabs ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Абсолютное значение А. Если a отрицательно, результат такой же, как и результат операции минус. В противном случае результат является результатом операции плюс.
 
 **Нативный результат:** `void`.
 
@@ -4462,6 +4512,8 @@ number\decimal\mpdecimal\qabs(input_result input_a input_ctx input_status)
 <a id="method-capi_71229a12ce10b866"></a>
 ## `mpd_qabs_uint`
 
+То же, что и выше, но получает абсолютное значение, т. е. знак игнорируется.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4474,8 +4526,6 @@ number\decimal\mpdecimal\qabs(input_result input_a input_ctx input_status)
 ```c
 mpd_uint_t mpd_qabs_uint ( const mpd_t * dec , uint32_t * status )
 ```
-
-То же, что и выше, но получает абсолютное значение, т. е. знак игнорируется.
 
 **Нативный результат:** `mpd_uint_t`.
 
@@ -4495,6 +4545,8 @@ number\decimal\mpdecimal\qabs_uint(input_dec input_status)
 <a id="method-capi_b79dfc9443157755"></a>
 ## `mpd_qadd`
 
+Добавьте а и б.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4508,8 +4560,6 @@ number\decimal\mpdecimal\qabs_uint(input_dec input_status)
 ```c
 void mpd_qadd ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Добавьте а и б.
 
 **Нативный результат:** `void`.
 
@@ -4529,6 +4579,8 @@ number\decimal\mpdecimal\qadd(input_result input_a input_b input_ctx input_statu
 <a id="method-capi_606e3e1110cf4caa"></a>
 ## `mpd_qadd_i32`
 
+Добавьте десятичную дробь и int32_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4542,8 +4594,6 @@ number\decimal\mpdecimal\qadd(input_result input_a input_b input_ctx input_statu
 ```c
 void mpd_qadd_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Добавьте десятичную дробь и int32_t.
 
 **Нативный результат:** `void`.
 
@@ -4563,6 +4613,8 @@ number\decimal\mpdecimal\qadd_i32(input_result input_a input_b input_ctx input_s
 <a id="method-capi_883b11bcdea005c4"></a>
 ## `mpd_qadd_i64`
 
+Добавьте десятичную дробь и int64_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4576,8 +4628,6 @@ number\decimal\mpdecimal\qadd_i32(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qadd_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Добавьте десятичную дробь и int64_t.
 
 **Нативный результат:** `void`.
 
@@ -4597,6 +4647,8 @@ number\decimal\mpdecimal\qadd_i64(input_result input_a input_b input_ctx input_s
 <a id="method-capi_e0f96347066959b0"></a>
 ## `mpd_qadd_ssize`
 
+Добавьте десятичную дробь и mpd_ssize_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4610,8 +4662,6 @@ number\decimal\mpdecimal\qadd_i64(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qadd_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Добавьте десятичную дробь и mpd_ssize_t.
 
 **Нативный результат:** `void`.
 
@@ -4631,6 +4681,8 @@ number\decimal\mpdecimal\qadd_ssize(input_result input_a input_b input_ctx input
 <a id="method-capi_ddd8e28f7c76f34b"></a>
 ## `mpd_qadd_u32`
 
+Добавьте десятичную дробь и uint32_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4644,8 +4696,6 @@ number\decimal\mpdecimal\qadd_ssize(input_result input_a input_b input_ctx input
 ```c
 void mpd_qadd_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Добавьте десятичную дробь и uint32_t.
 
 **Нативный результат:** `void`.
 
@@ -4665,6 +4715,8 @@ number\decimal\mpdecimal\qadd_u32(input_result input_a input_b input_ctx input_s
 <a id="method-capi_3ca6baf373ac8d93"></a>
 ## `mpd_qadd_u64`
 
+Добавьте десятичную дробь и uint64_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4678,8 +4730,6 @@ number\decimal\mpdecimal\qadd_u32(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qadd_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Добавьте десятичную дробь и uint64_t.
 
 **Нативный результат:** `void`.
 
@@ -4699,6 +4749,8 @@ number\decimal\mpdecimal\qadd_u64(input_result input_a input_b input_ctx input_s
 <a id="method-capi_b0dfb4fa5a0cb834"></a>
 ## `mpd_qadd_uint`
 
+Добавьте десятичную дробь и mpd_uint_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4712,8 +4764,6 @@ number\decimal\mpdecimal\qadd_u64(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qadd_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Добавьте десятичную дробь и mpd_uint_t.
 
 **Нативный результат:** `void`.
 
@@ -4733,6 +4783,8 @@ number\decimal\mpdecimal\qadd_uint(input_result input_a input_b input_ctx input_
 <a id="method-capi_4f79ca6e450aac40"></a>
 ## `mpd_qand`
 
+Логическое И
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4746,8 +4798,6 @@ number\decimal\mpdecimal\qadd_uint(input_result input_a input_b input_ctx input_
 ```c
 void mpd_qand ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Логическое И
 
 **Нативный результат:** `void`.
 
@@ -4798,6 +4848,8 @@ number\decimal\mpdecimal\qceil(input_result input_a input_ctx input_status)
 <a id="method-capi_670008978d38ee2a"></a>
 ## `mpd_qcheck_nan`
 
+тихие function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4813,10 +4865,6 @@ number\decimal\mpdecimal\qceil(input_result input_a input_ctx input_status)
 int mpd_qcheck_nan ( mpd_t * nanresult , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-тихие function
-
-Проверьте, является ли операнд NaN, скопируйте его в результат и верните 1, если это так. Копирование может завершиться неудачей, поскольку NaN могут иметь payload, которая не помещается в MPD_MINALLOC.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mpd_qcheck_nan`](../number.lm2#L8548):**
@@ -4824,6 +4872,13 @@ int mpd_qcheck_nan ( mpd_t * nanresult , const mpd_t * a , const mpd_context_t *
 ```lm2
 number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Проверьте, является ли операнд NaN, скопируйте его в результат и верните 1, если это так. Копирование может завершиться неудачей, поскольку NaN могут иметь payload, которая не помещается в MPD_MINALLOC.
+
+</details>
 
 **Реализация C:** [mpdecimal.c:1622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1622)
 
@@ -4834,6 +4889,8 @@ number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_stat
 
 <a id="method-capi_bcc60070c8ec89c0"></a>
 ## `mpd_qcheck_nans`
+
+Проверьте, является ли какой-либо операнд NaN, скопируйте его в результат и верните 1, если это так. Копирование может завершиться неудачей, поскольку NaN могут иметь payload, которая не помещается в MPD_MINALLOC.
 
 ### Аргументы
 
@@ -4850,8 +4907,6 @@ number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_stat
 ```c
 int mpd_qcheck_nans ( mpd_t * nanresult , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Проверьте, является ли какой-либо операнд NaN, скопируйте его в результат и верните 1, если это так. Копирование может завершиться неудачей, поскольку NaN могут иметь payload, которая не помещается в MPD_MINALLOC.
 
 **Нативный результат:** `int`.
 
@@ -4871,6 +4926,8 @@ number\decimal\mpdecimal\qcheck_nans(input_nanresult input_a input_b input_ctx i
 <a id="method-capi_020356dd5cf38d5f"></a>
 ## `mpd_qcmp`
 
+Сравните два значения и верните integer результат.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4884,8 +4941,6 @@ number\decimal\mpdecimal\qcheck_nans(input_nanresult input_a input_b input_ctx i
 ```c
 int mpd_qcmp ( const mpd_t * a , const mpd_t * b , uint32_t * status )
 ```
-
-Сравните два значения и верните integer результат.
 
 **Нативный результат:** `int`.
 
@@ -4905,6 +4960,8 @@ number\decimal\mpdecimal\qcmp(input_a input_b input_status)
 <a id="method-capi_7f9ce503b5d41254"></a>
 ## `mpd_qcompare`
 
+Сравните a и b, преобразуйте обычный integer результат в десятичный и сохраните его в 'result'. Для удобства возвращается integer результат сравнения. Сравнения с участием NaN возвращают NaN/INT_MAX.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4920,8 +4977,6 @@ number\decimal\mpdecimal\qcmp(input_a input_b input_status)
 ```c
 int mpd_qcompare ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Сравните a и b, преобразуйте обычный integer результат в десятичный и сохраните его в 'result'. Для удобства возвращается integer результат сравнения. Сравнения с участием NaN возвращают NaN/INT_MAX.
 
 **Нативный результат:** `int`.
 
@@ -4941,6 +4996,8 @@ number\decimal\mpdecimal\qcompare(input_result input_a input_b input_ctx input_s
 <a id="method-capi_efb7fa4825a621ec"></a>
 ## `mpd_qcompare_signal`
 
+То же, что mpd_compare(), но сигнал для всех NaN, т. е. также для тихих NaN.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4956,8 +5013,6 @@ number\decimal\mpdecimal\qcompare(input_result input_a input_b input_ctx input_s
 ```c
 int mpd_qcompare_signal ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-То же, что mpd_compare(), но сигнал для всех NaN, т. е. также для тихих NaN.
 
 **Нативный результат:** `int`.
 
@@ -4977,6 +5032,8 @@ number\decimal\mpdecimal\qcompare_signal(input_result input_a input_b input_ctx 
 <a id="method-capi_9b320d3db0ab648d"></a>
 ## `mpd_qcopy`
 
+Скопируйте десятичную дробь. В случае ошибки статус устанавливается на MPD_Malloc_error.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4990,8 +5047,6 @@ number\decimal\mpdecimal\qcompare_signal(input_result input_a input_b input_ctx 
 ```c
 int mpd_qcopy ( mpd_t * result , const mpd_t * a , uint32_t * status )
 ```
-
-Скопируйте десятичную дробь. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
 **Нативный результат:** `int`.
 
@@ -5011,6 +5066,8 @@ number\decimal\mpdecimal\qcopy(input_result input_a input_status)
 <a id="method-capi_c5a62eca2e305b12"></a>
 ## `mpd_qcopy_abs`
 
+Скопируйте десятичную дробь и установите положительный знак. В случае ошибки статус устанавливается на MPD_Malloc_error.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5024,8 +5081,6 @@ number\decimal\mpdecimal\qcopy(input_result input_a input_status)
 ```c
 int mpd_qcopy_abs ( mpd_t * result , const mpd_t * a , uint32_t * status )
 ```
-
-Скопируйте десятичную дробь и установите положительный знак. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
 **Нативный результат:** `int`.
 
@@ -5045,6 +5100,8 @@ number\decimal\mpdecimal\qcopy_abs(input_result input_a input_status)
 <a id="method-capi_8659fee3d7ef72f3"></a>
 ## `mpd_qcopy_cxx`
 
+То же, что mpd_qcopy, но в случае ошибки не присваивайте результату значение NaN.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5057,8 +5114,6 @@ number\decimal\mpdecimal\qcopy_abs(input_result input_a input_status)
 ```c
 int mpd_qcopy_cxx ( mpd_t * result , const mpd_t * a )
 ```
-
-То же, что mpd_qcopy, но в случае ошибки не присваивайте результату значение NaN.
 
 **Нативный результат:** `int`.
 
@@ -5078,6 +5133,8 @@ number\decimal\mpdecimal\qcopy_cxx(input_result input_a)
 <a id="method-capi_75203af1e97af0bd"></a>
 ## `mpd_qcopy_negate`
 
+Скопируйте десятичную дробь и отмените знак. В случае ошибки статус устанавливается на MPD_Malloc_error.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5091,8 +5148,6 @@ number\decimal\mpdecimal\qcopy_cxx(input_result input_a)
 ```c
 int mpd_qcopy_negate ( mpd_t * result , const mpd_t * a , uint32_t * status )
 ```
-
-Скопируйте десятичную дробь и отмените знак. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
 **Нативный результат:** `int`.
 
@@ -5112,6 +5167,8 @@ number\decimal\mpdecimal\qcopy_negate(input_result input_a input_status)
 <a id="method-capi_149f4d77a49a1627"></a>
 ## `mpd_qcopy_sign`
 
+Скопируйте десятичную дробь, установив знак первого операнда на знак второго операнда. В случае ошибки статус устанавливается на MPD_Malloc_error.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5126,8 +5183,6 @@ number\decimal\mpdecimal\qcopy_negate(input_result input_a input_status)
 ```c
 int mpd_qcopy_sign ( mpd_t * result , const mpd_t * a , const mpd_t * b , uint32_t * status )
 ```
-
-Скопируйте десятичную дробь, установив знак первого операнда на знак второго операнда. В случае ошибки статус устанавливается на MPD_Malloc_error.
 
 **Нативный результат:** `int`.
 
@@ -5147,6 +5202,8 @@ number\decimal\mpdecimal\qcopy_sign(input_result input_a input_b input_status)
 <a id="method-capi_675e1a28f6926ab4"></a>
 ## `mpd_qdiv`
 
+Разделить а на б.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5160,8 +5217,6 @@ number\decimal\mpdecimal\qcopy_sign(input_result input_a input_b input_status)
 ```c
 void mpd_qdiv ( mpd_t * q , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Разделить а на б.
 
 **Нативный результат:** `void`.
 
@@ -5181,6 +5236,8 @@ number\decimal\mpdecimal\qdiv(input_q input_a input_b input_ctx input_status)
 <a id="method-capi_ff9f4e346eb8a039"></a>
 ## `mpd_qdiv_i32`
 
+Разделите десятичную дробь на int32_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5194,8 +5251,6 @@ number\decimal\mpdecimal\qdiv(input_q input_a input_b input_ctx input_status)
 ```c
 void mpd_qdiv_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Разделите десятичную дробь на int32_t.
 
 **Нативный результат:** `void`.
 
@@ -5215,6 +5270,8 @@ number\decimal\mpdecimal\qdiv_i32(input_result input_a input_b input_ctx input_s
 <a id="method-capi_ca1392721b2366b2"></a>
 ## `mpd_qdiv_i64`
 
+Разделите десятичную дробь на int64_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5228,8 +5285,6 @@ number\decimal\mpdecimal\qdiv_i32(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qdiv_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Разделите десятичную дробь на int64_t.
 
 **Нативный результат:** `void`.
 
@@ -5249,6 +5304,8 @@ number\decimal\mpdecimal\qdiv_i64(input_result input_a input_b input_ctx input_s
 <a id="method-capi_016297d8bbf3779c"></a>
 ## `mpd_qdiv_ssize`
 
+Разделите десятичную дробь на mpd_ssize_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5262,8 +5319,6 @@ number\decimal\mpdecimal\qdiv_i64(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qdiv_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Разделите десятичную дробь на mpd_ssize_t.
 
 **Нативный результат:** `void`.
 
@@ -5283,6 +5338,8 @@ number\decimal\mpdecimal\qdiv_ssize(input_result input_a input_b input_ctx input
 <a id="method-capi_db968b725c18c373"></a>
 ## `mpd_qdiv_u32`
 
+Разделите десятичную дробь на uint32_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5296,8 +5353,6 @@ number\decimal\mpdecimal\qdiv_ssize(input_result input_a input_b input_ctx input
 ```c
 void mpd_qdiv_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Разделите десятичную дробь на uint32_t.
 
 **Нативный результат:** `void`.
 
@@ -5317,6 +5372,8 @@ number\decimal\mpdecimal\qdiv_u32(input_result input_a input_b input_ctx input_s
 <a id="method-capi_efb3d7b071d5a085"></a>
 ## `mpd_qdiv_u64`
 
+Разделите десятичную дробь на uint64_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5330,8 +5387,6 @@ number\decimal\mpdecimal\qdiv_u32(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qdiv_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Разделите десятичную дробь на uint64_t.
 
 **Нативный результат:** `void`.
 
@@ -5351,6 +5406,8 @@ number\decimal\mpdecimal\qdiv_u64(input_result input_a input_b input_ctx input_s
 <a id="method-capi_e3cb76cb8e47cd87"></a>
 ## `mpd_qdiv_uint`
 
+Разделите десятичную дробь на mpd_uint_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5364,8 +5421,6 @@ number\decimal\mpdecimal\qdiv_u64(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qdiv_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Разделите десятичную дробь на mpd_uint_t.
 
 **Нативный результат:** `void`.
 
@@ -5417,6 +5472,8 @@ number\decimal\mpdecimal\qdivint(input_q input_a input_b input_ctx input_status)
 <a id="method-capi_340202c4d1e70c89"></a>
 ## `mpd_qdivmod`
 
+integer деление с остатком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5431,8 +5488,6 @@ number\decimal\mpdecimal\qdivint(input_q input_a input_b input_ctx input_status)
 ```c
 void mpd_qdivmod ( mpd_t * q , mpd_t * r , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-integer деление с остатком.
 
 **Нативный результат:** `void`.
 
@@ -5452,6 +5507,8 @@ number\decimal\mpdecimal\qdivmod(input_q input_r input_a input_b input_ctx input
 <a id="method-capi_aef3fb57ade467d9"></a>
 ## `mpd_qexp`
 
+опыт(а)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5464,8 +5521,6 @@ number\decimal\mpdecimal\qdivmod(input_q input_r input_a input_b input_ctx input
 ```c
 void mpd_qexp ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-опыт(а)
 
 **Нативный результат:** `void`.
 
@@ -5485,6 +5540,8 @@ number\decimal\mpdecimal\qexp(input_result input_a input_ctx input_status)
 <a id="method-capi_9647db99b3d1b28f"></a>
 ## `mpd_qexport_u16`
 
+Преобразуйте integer mpd_t в integer множественной точности с основанием <= 2**16. . Наименьшее значащее слово результата — (*rdata)[0].
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5501,13 +5558,6 @@ number\decimal\mpdecimal\qexp(input_result input_a input_ctx input_status)
 size_t mpd_qexport_u16 ( uint16_t * * rdata , size_t rlen , uint32_t base , const mpd_t * src , uint32_t * status )
 ```
 
-Преобразуйте integer mpd_t в integer множественной точности с основанием <= 2**16. . Наименьшее значащее слово результата — (*rdata)[0].
-
-Если rdata — NULL, пространство выделяется function, а rlen не имеет значения.
-В случае ошибки любое выделенное storage освобождается, а rdata возвращается к NULL.
-
-Если rdata не NULL, он должен быть выделен одной из function выделения libmpdec, и rlen должен быть правильным. При необходимости function изменит размер rdata. В случае ошибки вызывающая сторона должна освободить rdata.
-
 **Результат:** В случае успеха — точная длина rdata, в противном случае SIZE_MAX.
 
 **Форма вызова [`mpd_qexport_u16`](../number.lm2#L10352):**
@@ -5515,6 +5565,16 @@ size_t mpd_qexport_u16 ( uint16_t * * rdata , size_t rlen , uint32_t base , cons
 ```lm2
 number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если rdata — NULL, пространство выделяется function, а rlen не имеет значения.
+В случае ошибки любое выделенное storage освобождается, а rdata возвращается к NULL.
+
+Если rdata не NULL, он должен быть выделен одной из function выделения libmpdec, и rlen должен быть правильным. При необходимости function изменит размер rdata. В случае ошибки вызывающая сторона должна освободить rdata.
+
+</details>
 
 **Реализация C:** [mpdecimal.c:8522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8522)
 
@@ -5525,6 +5585,8 @@ number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src
 
 <a id="method-capi_0805eaa8914e5267"></a>
 ## `mpd_qexport_u32`
+
+Преобразуйте integer mpd_t в integer множественной точности с основанием <= UINT32_MAX. Наименее значимое слово результата — (*rdata)[0].
 
 ### Аргументы
 
@@ -5542,13 +5604,6 @@ number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src
 size_t mpd_qexport_u32 ( uint32_t * * rdata , size_t rlen , uint32_t base , const mpd_t * src , uint32_t * status )
 ```
 
-Преобразуйте integer mpd_t в integer множественной точности с основанием <= UINT32_MAX. Наименее значимое слово результата — (*rdata)[0].
-
-Если rdata — NULL, пространство выделяется function, а rlen не имеет значения.
-В случае ошибки любое выделенное storage освобождается, а rdata возвращается к NULL.
-
-Если rdata не NULL, он должен быть выделен одной из function выделения libmpdec, и rlen должен быть правильным. При необходимости function изменит размер rdata. В случае ошибки вызывающая сторона должна освободить rdata.
-
 **Результат:** В случае успеха — точная длина rdata, в противном случае SIZE_MAX.
 
 **Форма вызова [`mpd_qexport_u32`](../number.lm2#L10392):**
@@ -5556,6 +5611,16 @@ size_t mpd_qexport_u32 ( uint32_t * * rdata , size_t rlen , uint32_t base , cons
 ```lm2
 number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если rdata — NULL, пространство выделяется function, а rlen не имеет значения.
+В случае ошибки любое выделенное storage освобождается, а rdata возвращается к NULL.
+
+Если rdata не NULL, он должен быть выделен одной из function выделения libmpdec, и rlen должен быть правильным. При необходимости function изменит размер rdata. В случае ошибки вызывающая сторона должна освободить rdata.
+
+</details>
 
 **Реализация C:** [mpdecimal.c:8601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-8601)
 
@@ -5566,6 +5631,8 @@ number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src
 
 <a id="method-capi_b2f41b533db33542"></a>
 ## `mpd_qfinalize`
+
+Завершите все операции.
 
 ### Аргументы
 
@@ -5578,8 +5645,6 @@ number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src
 ```c
 void mpd_qfinalize ( mpd_t * result , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Завершите все операции.
 
 **Нативный результат:** `void`.
 
@@ -5630,6 +5695,8 @@ number\decimal\mpdecimal\qfloor(input_result input_a input_ctx input_status)
 <a id="method-capi_ec520e2df1f1eab2"></a>
 ## `mpd_qfma`
 
+Слитное умножение-сложение: (a * b) + c, с одним окончательным округлением.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5644,8 +5711,6 @@ number\decimal\mpdecimal\qfloor(input_result input_a input_ctx input_status)
 ```c
 void mpd_qfma ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_t * c , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Слитное умножение-сложение: (a * b) + c, с одним окончательным округлением.
 
 **Нативный результат:** `void`.
 
@@ -5698,6 +5763,8 @@ number\decimal\mpdecimal\qformat(input_dec input_fmt input_ctx input_status)
 <a id="method-capi_decd3c79bbfa1a25"></a>
 ## `mpd_qformat_spec`
 
+Возвращает строковое представление mpd_t, отформатированное в соответствии с 'spec'. Предполагается, что спецификация format действительна. Ошибки memory отображаются как обычно. Эта function работает тихо.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5712,8 +5779,6 @@ number\decimal\mpdecimal\qformat(input_dec input_fmt input_ctx input_status)
 ```c
 char * mpd_qformat_spec ( const mpd_t * dec , const mpd_spec_t * spec , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Возвращает строковое представление mpd_t, отформатированное в соответствии с 'spec'. Предполагается, что спецификация format действительна. Ошибки memory отображаются как обычно. Эта function работает тихо.
 
 **Нативный результат:** `char *`.
 
@@ -5733,6 +5798,8 @@ number\decimal\mpdecimal\qformat_spec(input_dec input_spec input_ctx input_statu
 <a id="method-capi_9e35051f12bc7545"></a>
 ## `mpd_qget_i32`
 
+спокойно получить int32_t из десятичной дроби
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5745,8 +5812,6 @@ number\decimal\mpdecimal\qformat_spec(input_dec input_spec input_ctx input_statu
 ```c
 int32_t mpd_qget_i32 ( const mpd_t * dec , uint32_t * status )
 ```
-
-спокойно получить int32_t из десятичной дроби
 
 **Нативный результат:** `int32_t`.
 
@@ -5766,6 +5831,8 @@ number\decimal\mpdecimal\qget_i32(input_dec input_status)
 <a id="method-capi_41254ebc3e87e90a"></a>
 ## `mpd_qget_i64`
 
+спокойно получить int64_t из десятичной дроби
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5778,8 +5845,6 @@ number\decimal\mpdecimal\qget_i32(input_dec input_status)
 ```c
 int64_t mpd_qget_i64 ( const mpd_t * dec , uint32_t * status )
 ```
-
-спокойно получить int64_t из десятичной дроби
 
 **Нативный результат:** `int64_t`.
 
@@ -5799,6 +5864,8 @@ number\decimal\mpdecimal\qget_i64(input_dec input_status)
 <a id="method-capi_17241ea38e45538a"></a>
 ## `mpd_qget_ssize`
 
+спокойно получить integer type C из mpd_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5812,10 +5879,6 @@ number\decimal\mpdecimal\qget_i64(input_dec input_status)
 mpd_ssize_t mpd_qget_ssize ( const mpd_t * dec , uint32_t * status )
 ```
 
-спокойно получить integer type C из mpd_t
-
-спокойно получить mpd_ssize_t из десятичной дроби
-
 **Нативный результат:** `mpd_ssize_t`.
 
 **Форма вызова [`mpd_qget_ssize`](../number.lm2#L7211):**
@@ -5823,6 +5886,13 @@ mpd_ssize_t mpd_qget_ssize ( const mpd_t * dec , uint32_t * status )
 ```lm2
 number\decimal\mpdecimal\qget_ssize(input_dec input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+спокойно получить mpd_ssize_t из десятичной дроби
+
+</details>
 
 **Реализация C:** [mpdecimal.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1412)
 
@@ -5833,6 +5903,8 @@ number\decimal\mpdecimal\qget_ssize(input_dec input_status)
 
 <a id="method-capi_dc79ed094fd93a9a"></a>
 ## `mpd_qget_u32`
+
+спокойно получить uint32_t из десятичной дроби
 
 ### Аргументы
 
@@ -5846,8 +5918,6 @@ number\decimal\mpdecimal\qget_ssize(input_dec input_status)
 ```c
 uint32_t mpd_qget_u32 ( const mpd_t * dec , uint32_t * status )
 ```
-
-спокойно получить uint32_t из десятичной дроби
 
 **Нативный результат:** `uint32_t`.
 
@@ -5867,6 +5937,8 @@ number\decimal\mpdecimal\qget_u32(input_dec input_status)
 <a id="method-capi_e1fc065c9085093b"></a>
 ## `mpd_qget_u64`
 
+спокойно получить uint64_t из десятичной дроби
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5879,8 +5951,6 @@ number\decimal\mpdecimal\qget_u32(input_dec input_status)
 ```c
 uint64_t mpd_qget_u64 ( const mpd_t * dec , uint32_t * status )
 ```
-
-спокойно получить uint64_t из десятичной дроби
 
 **Нативный результат:** `uint64_t`.
 
@@ -5900,6 +5970,8 @@ number\decimal\mpdecimal\qget_u64(input_dec input_status)
 <a id="method-capi_d90f35955c7ddbdf"></a>
 ## `mpd_qget_uint`
 
+Устанавливает Invalid_operation для: - специальных чисел - отрицательных чисел (кроме отрицательного нуля) - нецелых чисел - переполнения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5912,8 +5984,6 @@ number\decimal\mpdecimal\qget_u64(input_dec input_status)
 ```c
 mpd_uint_t mpd_qget_uint ( const mpd_t * dec , uint32_t * status )
 ```
-
-Устанавливает Invalid_operation для: - специальных чисел - отрицательных чисел (кроме отрицательного нуля) - нецелых чисел - переполнения
 
 **Нативный результат:** `mpd_uint_t`.
 
@@ -5933,6 +6003,8 @@ number\decimal\mpdecimal\qget_uint(input_dec input_status)
 <a id="method-capi_28e1cc46235459ac"></a>
 ## `mpd_qimport_u16`
 
+Преобразует integer множественной точности с основанием <= UINT16_MAX+1  в mpd_t. Наименее значимое слово источника — srcdata[0].
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5948,8 +6020,6 @@ number\decimal\mpdecimal\qget_uint(input_dec input_status)
 ```c
 void mpd_qimport_u16 ( mpd_t * result , const uint16_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t srcbase , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Преобразует integer множественной точности с основанием <= UINT16_MAX+1  в mpd_t. Наименее значимое слово источника — srcdata[0].
 
 **Нативный результат:** `void`.
 
@@ -5969,6 +6039,8 @@ number\decimal\mpdecimal\qimport_u16(input_result input_srcdata input_srclen inp
 <a id="method-capi_2d674b5c4eb091cc"></a>
 ## `mpd_qimport_u32`
 
+Преобразует integer множественной точности с основанием <= UINT32_MAX в mpd_t. Наименее значимое слово источника — srcdata[0].
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5984,8 +6056,6 @@ number\decimal\mpdecimal\qimport_u16(input_result input_srcdata input_srclen inp
 ```c
 void mpd_qimport_u32 ( mpd_t * result , const uint32_t * srcdata , size_t srclen , uint8_t srcsign , uint32_t srcbase , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Преобразует integer множественной точности с основанием <= UINT32_MAX в mpd_t. Наименее значимое слово источника — srcdata[0].
 
 **Нативный результат:** `void`.
 
@@ -6005,6 +6075,8 @@ number\decimal\mpdecimal\qimport_u32(input_result input_srcdata input_srclen inp
 <a id="method-capi_e3ebf7c4fd9cc377"></a>
 ## `mpd_qinvert`
 
+Логическое исключающее ИЛИ
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6017,8 +6089,6 @@ number\decimal\mpdecimal\qimport_u32(input_result input_srcdata input_srclen inp
 ```c
 void mpd_qinvert ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Логическое исключающее ИЛИ
 
 **Нативный результат:** `void`.
 
@@ -6069,6 +6139,8 @@ number\decimal\mpdecimal\qinvroot(input_result input_a input_ctx input_status)
 <a id="method-capi_fabd6609c690af90"></a>
 ## `mpd_qln`
 
+пер(а)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6081,8 +6153,6 @@ number\decimal\mpdecimal\qinvroot(input_result input_a input_ctx input_status)
 ```c
 void mpd_qln ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-пер(а)
 
 **Нативный результат:** `void`.
 
@@ -6102,6 +6172,8 @@ number\decimal\mpdecimal\qln(input_result input_a input_ctx input_status)
 <a id="method-capi_37a30720fef15926"></a>
 ## `mpd_qln10`
 
+Установите 'result' в журнал (10). Ошибка Ulp: abs(result - log(10)) < ulp(log(10)) Относительная ошибка: abs(result - log(10)) < 5 * 10**-prec * log(10)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6114,10 +6186,6 @@ number\decimal\mpdecimal\qln(input_result input_a input_ctx input_status)
 void mpd_qln10 ( mpd_t * result , mpd_ssize_t prec , uint32_t * status )
 ```
 
-Установите 'result' в журнал (10). Ошибка Ulp: abs(result - log(10)) < ulp(log(10)) Относительная ошибка: abs(result - log(10)) < 5 * 10**-prec * log(10)
-
-Примечание. Относительная ошибка не выводится из ошибки ulp, а рассчитывается отдельно с использованием того факта, что 23/10 < log(10) < 24/10.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_qln10`](../number.lm2#L7806):**
@@ -6125,6 +6193,13 @@ void mpd_qln10 ( mpd_t * result , mpd_ssize_t prec , uint32_t * status )
 ```lm2
 number\decimal\mpdecimal\qln10(input_result input_prec input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Относительная ошибка не выводится из ошибки ulp, а рассчитывается отдельно с использованием того факта, что 23/10 < log(10) < 24/10.
+
+</details>
 
 **Реализация C:** [mpdecimal.c:4753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-4753)
 
@@ -6135,6 +6210,8 @@ number\decimal\mpdecimal\qln10(input_result input_prec input_status)
 
 <a id="method-capi_8a17312f63bd317b"></a>
 ## `mpd_qlog10`
+
+log10(а)
 
 ### Аргументы
 
@@ -6148,8 +6225,6 @@ number\decimal\mpdecimal\qln10(input_result input_prec input_status)
 ```c
 void mpd_qlog10 ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-log10(а)
 
 **Нативный результат:** `void`.
 
@@ -6169,6 +6244,8 @@ number\decimal\mpdecimal\qlog10(input_result input_a input_ctx input_status)
 <a id="method-capi_a5f5f85a75b8edd7"></a>
 ## `mpd_qlogb`
 
+Экспонента величины старшей цифры операнда.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6181,8 +6258,6 @@ number\decimal\mpdecimal\qlog10(input_result input_a input_ctx input_status)
 ```c
 void mpd_qlogb ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Экспонента величины старшей цифры операнда.
 
 **Нативный результат:** `void`.
 
@@ -6202,6 +6277,8 @@ number\decimal\mpdecimal\qlogb(input_result input_a input_ctx input_status)
 <a id="method-capi_9e3d6c3a1bd9eabb"></a>
 ## `mpd_qmax`
 
+Максимум из двух операндов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6216,8 +6293,6 @@ number\decimal\mpdecimal\qlogb(input_result input_a input_ctx input_status)
 void mpd_qmax ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-Максимум из двух операндов. Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_qmax`](../number.lm2#L8960):**
@@ -6225,6 +6300,15 @@ void mpd_qmax ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_c
 ```lm2
 number\decimal\mpdecimal\qmax(input_result input_a input_b input_ctx input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Максимум из двух операндов.
+
+Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
+
+</details>
 
 **Реализация C:** [mpdecimal.c:5416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-5416)
 
@@ -6235,6 +6319,8 @@ number\decimal\mpdecimal\qmax(input_result input_a input_b input_ctx input_statu
 
 <a id="method-capi_0cb14819fcddb332"></a>
 ## `mpd_qmax_mag`
+
+Максимальная величина: То же, что и mpd_max(), но операнды сравниваются без учета их знака.
 
 ### Аргументы
 
@@ -6249,8 +6335,6 @@ number\decimal\mpdecimal\qmax(input_result input_a input_b input_ctx input_statu
 ```c
 void mpd_qmax_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Максимальная величина: То же, что и mpd_max(), но операнды сравниваются без учета их знака.
 
 **Нативный результат:** `void`.
 
@@ -6270,6 +6354,8 @@ number\decimal\mpdecimal\qmax_mag(input_result input_a input_b input_ctx input_s
 <a id="method-capi_93920f6cab7b1740"></a>
 ## `mpd_qmaxcoeff`
 
+Установите коэффициент на все девятки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6281,8 +6367,6 @@ number\decimal\mpdecimal\qmax_mag(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qmaxcoeff ( mpd_t * result , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Установите коэффициент на все девятки.
 
 **Нативный результат:** `void`.
 
@@ -6302,6 +6386,8 @@ number\decimal\mpdecimal\qmaxcoeff(input_result input_ctx input_status)
 <a id="method-capi_8a9ca3aa9ce56c3e"></a>
 ## `mpd_qmin`
 
+Минимум из двух операндов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6316,8 +6402,6 @@ number\decimal\mpdecimal\qmaxcoeff(input_result input_ctx input_status)
 void mpd_qmin ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-Минимум из двух операндов. Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_qmin`](../number.lm2#L8987):**
@@ -6325,6 +6409,15 @@ void mpd_qmin ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_c
 ```lm2
 number\decimal\mpdecimal\qmin(input_result input_a input_b input_ctx input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Минимум из двух операндов.
+
+Внимание: если один операнд является молчаливым NaN, а другой — числовым, возвращается числовой операнд. Возможно, это не то, чего можно ожидать.
+
+</details>
 
 **Реализация C:** [mpdecimal.c:5489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-5489)
 
@@ -6335,6 +6428,8 @@ number\decimal\mpdecimal\qmin(input_result input_a input_b input_ctx input_statu
 
 <a id="method-capi_d2a60ea2ddc2db9a"></a>
 ## `mpd_qmin_mag`
+
+Минимальная величина: То же, что и mpd_min(), но операнды сравниваются без учета их знака.
 
 ### Аргументы
 
@@ -6349,8 +6444,6 @@ number\decimal\mpdecimal\qmin(input_result input_a input_b input_ctx input_statu
 ```c
 void mpd_qmin_mag ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Минимальная величина: То же, что и mpd_min(), но операнды сравниваются без учета их знака.
 
 **Нативный результат:** `void`.
 
@@ -6370,6 +6463,8 @@ number\decimal\mpdecimal\qmin_mag(input_result input_a input_b input_ctx input_s
 <a id="method-capi_ef03962884862062"></a>
 ## `mpd_qminus`
 
+Как operator минус.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6382,8 +6477,6 @@ number\decimal\mpdecimal\qmin_mag(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qminus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Как operator минус.
 
 **Нативный результат:** `void`.
 
@@ -6403,6 +6496,8 @@ number\decimal\mpdecimal\qminus(input_result input_a input_ctx input_status)
 <a id="method-capi_d863b5fe7cab85b2"></a>
 ## `mpd_qmul`
 
+Умножьте а и б.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6416,8 +6511,6 @@ number\decimal\mpdecimal\qminus(input_result input_a input_ctx input_status)
 ```c
 void mpd_qmul ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Умножьте а и б.
 
 **Нативный результат:** `void`.
 
@@ -6469,6 +6562,8 @@ number\decimal\mpdecimal\qmul_i32(input_result input_a input_b input_ctx input_s
 <a id="method-capi_ac9baed4b96110e0"></a>
 ## `mpd_qmul_i64`
 
+Умножьте десятичную дробь на int64_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6482,8 +6577,6 @@ number\decimal\mpdecimal\qmul_i32(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qmul_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Умножьте десятичную дробь на int64_t.
 
 **Нативный результат:** `void`.
 
@@ -6503,6 +6596,8 @@ number\decimal\mpdecimal\qmul_i64(input_result input_a input_b input_ctx input_s
 <a id="method-capi_5e29d02cfcb3c6b0"></a>
 ## `mpd_qmul_ssize`
 
+Умножьте десятичную дробь на mpd_ssize_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6516,8 +6611,6 @@ number\decimal\mpdecimal\qmul_i64(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qmul_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Умножьте десятичную дробь на mpd_ssize_t.
 
 **Нативный результат:** `void`.
 
@@ -6569,6 +6662,8 @@ number\decimal\mpdecimal\qmul_u32(input_result input_a input_b input_ctx input_s
 <a id="method-capi_49006c534c2dcd4a"></a>
 ## `mpd_qmul_u64`
 
+Умножьте десятичную дробь на uint64_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6582,8 +6677,6 @@ number\decimal\mpdecimal\qmul_u32(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qmul_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Умножьте десятичную дробь на uint64_t.
 
 **Нативный результат:** `void`.
 
@@ -6603,6 +6696,8 @@ number\decimal\mpdecimal\qmul_u64(input_result input_a input_b input_ctx input_s
 <a id="method-capi_75a1678993e9aeb6"></a>
 ## `mpd_qmul_uint`
 
+Умножьте десятичную дробь на mpd_uint_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6616,8 +6711,6 @@ number\decimal\mpdecimal\qmul_u64(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qmul_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Умножьте десятичную дробь на mpd_uint_t.
 
 **Нативный результат:** `void`.
 
@@ -6637,6 +6730,8 @@ number\decimal\mpdecimal\qmul_uint(input_result input_a input_b input_ctx input_
 <a id="method-capi_19c3ecc32242fd28"></a>
 ## `mpd_qncopy`
 
+Верните вновь выделенную копию операнда. В случае ошибки статус устанавливается на MPD_Malloc_error, а return value — NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6648,8 +6743,6 @@ number\decimal\mpdecimal\qmul_uint(input_result input_a input_b input_ctx input_
 ```c
 mpd_t * mpd_qncopy ( const mpd_t * a )
 ```
-
-Верните вновь выделенную копию операнда. В случае ошибки статус устанавливается на MPD_Malloc_error, а return value — NULL.
 
 **Нативный результат:** `mpd_t *`.
 
@@ -6669,6 +6762,8 @@ number\decimal\mpdecimal\qncopy(input_a)
 <a id="method-capi_b31e30c78061e850"></a>
 ## `mpd_qnew`
 
+Выделите новую десятичную дробь с коэффициентом длины MPD_MINALLOC. В случае ошибки return value — NULL.
+
 ### Аргументы
 
 Без аргументов.
@@ -6678,8 +6773,6 @@ number\decimal\mpdecimal\qncopy(input_a)
 ```c
 mpd_t * mpd_qnew ( void )
 ```
-
-Выделите новую десятичную дробь с коэффициентом длины MPD_MINALLOC. В случае ошибки return value — NULL.
 
 **Нативный результат:** `mpd_t *`.
 
@@ -6699,6 +6792,8 @@ number\decimal\mpdecimal\qnew()
 <a id="method-capi_745e861197f94930"></a>
 ## `mpd_qnew_size`
 
+Выделите новую десятичную дробь с коэффициентом длины 'nwords'. В случае ошибки return value — NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6710,8 +6805,6 @@ number\decimal\mpdecimal\qnew()
 ```c
 mpd_t * mpd_qnew_size ( mpd_ssize_t nwords )
 ```
-
-Выделите новую десятичную дробь с коэффициентом длины 'nwords'. В случае ошибки return value — NULL.
 
 **Нативный результат:** `mpd_t *`.
 
@@ -6743,6 +6836,8 @@ int: hasAddress address != 0
 <a id="method-capi_5b9fecbb7b8cfaf0"></a>
 ## `mpd_qnext_minus`
 
+Наибольшее представимое число, меньшее операнда.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6755,8 +6850,6 @@ int: hasAddress address != 0
 ```c
 void mpd_qnext_minus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Наибольшее представимое число, меньшее операнда.
 
 **Нативный результат:** `void`.
 
@@ -6776,6 +6869,8 @@ number\decimal\mpdecimal\qnext_minus(input_result input_a input_ctx input_status
 <a id="method-capi_96d85cd8365ae635"></a>
 ## `mpd_qnext_plus`
 
+Наименьшее представимое число, большее операнда.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6788,8 +6883,6 @@ number\decimal\mpdecimal\qnext_minus(input_result input_a input_ctx input_status
 ```c
 void mpd_qnext_plus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Наименьшее представимое число, большее операнда.
 
 **Нативный результат:** `void`.
 
@@ -6809,6 +6902,8 @@ number\decimal\mpdecimal\qnext_plus(input_result input_a input_ctx input_status)
 <a id="method-capi_e26da8851357f325"></a>
 ## `mpd_qnext_toward`
 
+Число, ближайшее к первому операнду и направленное ко второму операнду.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6822,8 +6917,6 @@ number\decimal\mpdecimal\qnext_plus(input_result input_a input_ctx input_status)
 ```c
 void mpd_qnext_toward ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Число, ближайшее к первому операнду и направленное ко второму операнду.
 
 **Нативный результат:** `void`.
 
@@ -6843,6 +6936,8 @@ number\decimal\mpdecimal\qnext_toward(input_result input_a input_b input_ctx inp
 <a id="method-capi_488391b1388b7c4c"></a>
 ## `mpd_qor`
 
+Логическое Или
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6856,8 +6951,6 @@ number\decimal\mpdecimal\qnext_toward(input_result input_a input_b input_ctx inp
 ```c
 void mpd_qor ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Логическое Или
 
 **Нативный результат:** `void`.
 
@@ -6877,6 +6970,8 @@ number\decimal\mpdecimal\qor(input_result input_a input_b input_ctx input_status
 <a id="method-capi_6466e823e524dba1"></a>
 ## `mpd_qplus`
 
+Как operator плюс.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6889,8 +6984,6 @@ number\decimal\mpdecimal\qor(input_result input_a input_b input_ctx input_status
 ```c
 void mpd_qplus ( mpd_t * result , const mpd_t * a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Как operator плюс.
 
 **Нативный результат:** `void`.
 
@@ -6910,6 +7003,8 @@ number\decimal\mpdecimal\qplus(input_result input_a input_ctx input_status)
 <a id="method-capi_79193ceb05a901f3"></a>
 ## `mpd_qpow`
 
+Степенная function: base**exp
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6923,8 +7018,6 @@ number\decimal\mpdecimal\qplus(input_result input_a input_ctx input_status)
 ```c
 void mpd_qpow ( mpd_t * result , const mpd_t * base , const mpd_t * exp , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Степенная function: base**exp
 
 **Нативный результат:** `void`.
 
@@ -6944,6 +7037,8 @@ number\decimal\mpdecimal\qpow(input_result input_base input_exp input_ctx input_
 <a id="method-capi_af078543fe38acf7"></a>
 ## `mpd_qpowmod`
 
+function powmod: (base**exp) % mod
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6958,8 +7053,6 @@ number\decimal\mpdecimal\qpow(input_result input_base input_exp input_ctx input_
 ```c
 void mpd_qpowmod ( mpd_t * result , const mpd_t * base , const mpd_t * exp , const mpd_t * mod , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-function powmod: (base**exp) % mod
 
 **Нативный результат:** `void`.
 
@@ -7106,6 +7199,8 @@ number\decimal\mpdecimal\qrem_near(input_r input_a input_b input_ctx input_statu
 <a id="method-capi_c04bca4415f09a4d"></a>
 ## `mpd_qrescale`
 
+Измените масштаб числа так, чтобы оно имело показатель 'exp'. Не учитывает точность context, emax, emin, но использует режим округления. Специальные номера спокойно копируются. Ограничения:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7120,11 +7215,6 @@ number\decimal\mpdecimal\qrem_near(input_r input_a input_b input_ctx input_statu
 void mpd_qrescale ( mpd_t * result , const mpd_t * a , mpd_ssize_t exp , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-Измените масштаб числа так, чтобы оно имело показатель 'exp'. Не учитывает точность context, emax, emin, но использует режим округления. Специальные номера спокойно копируются. Ограничения:
-
-MPD_MIN_ETINY <= exp <= MPD_MAX_EMAX+1
-result->цифры <= MPD_MAX_PREC+1
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_qrescale`](../number.lm2#L8237):**
@@ -7132,6 +7222,14 @@ result->цифры <= MPD_MAX_PREC+1
 ```lm2
 number\decimal\mpdecimal\qrescale(input_result input_a input_exp input_ctx input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+MPD_MIN_ETINY <= exp <= MPD_MAX_EMAX+1
+result->цифры <= MPD_MAX_PREC+1
+
+</details>
 
 **Реализация C:** [mpdecimal.c:7403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-7403)
 
@@ -7142,6 +7240,8 @@ number\decimal\mpdecimal\qrescale(input_result input_a input_exp input_ctx input
 
 <a id="method-capi_c39d576f5003d26d"></a>
 ## `mpd_qrescale_fmt`
+
+То же, что mpd_qrescale, но с ослабленными ограничениями. Результат этой function следует использовать только для форматирования числа и никогда в качестве входных данных для других операций.
 
 ### Аргументы
 
@@ -7157,11 +7257,6 @@ number\decimal\mpdecimal\qrescale(input_result input_a input_exp input_ctx input
 void mpd_qrescale_fmt ( mpd_t * result , const mpd_t * a , mpd_ssize_t exp , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-То же, что mpd_qrescale, но с ослабленными ограничениями. Результат этой function следует использовать только для форматирования числа и никогда в качестве входных данных для других операций.
-
-MPD_MIN_ETINY-MPD_MAX_PREC <= exp <= MPD_MAX_EMAX+1
-result->цифры <= MPD_MAX_PREC+1
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_qrescale_fmt`](../number.lm2#L8252):**
@@ -7169,6 +7264,14 @@ result->цифры <= MPD_MAX_PREC+1
 ```lm2
 number\decimal\mpdecimal\qrescale_fmt(input_result input_a input_exp input_ctx input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+MPD_MIN_ETINY-MPD_MAX_PREC <= exp <= MPD_MAX_EMAX+1
+result->цифры <= MPD_MAX_PREC+1
+
+</details>
 
 **Реализация C:** [mpdecimal.c:7423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-7423)
 
@@ -7179,6 +7282,8 @@ number\decimal\mpdecimal\qrescale_fmt(input_result input_a input_exp input_ctx i
 
 <a id="method-capi_920e4c6e112d2fa5"></a>
 ## `mpd_qresize`
+
+Измените размер коэффициента. Существующие данные до 'nwords' остаются нетронутыми. В случае успеха верните 1, в противном случае — 0.
 
 ### Аргументы
 
@@ -7194,7 +7299,16 @@ number\decimal\mpdecimal\qrescale_fmt(input_result input_a input_exp input_ctx i
 int mpd_qresize ( mpd_t * result , mpd_ssize_t nwords , uint32_t * status )
 ```
 
-Измените размер коэффициента. Существующие данные до 'nwords' остаются нетронутыми. В случае успеха верните 1, в противном случае — 0.
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpd_qresize`](../number.lm2#L7784):**
+
+```lm2
+number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Инвариант ввода: MPD_MINALLOC <= result->alloc.
 
@@ -7215,13 +7329,7 @@ int mpd_qresize ( mpd_t * result , mpd_ssize_t nwords , uint32_t * status )
 
 [1] В этом случае старая (теперь увеличенная) область все еще действительна.
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpd_qresize`](../number.lm2#L7784):**
-
-```lm2
-number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
-```
+</details>
 
 **Реализация C:** [mpdecimal.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-498)
 
@@ -7232,6 +7340,8 @@ number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
 
 <a id="method-capi_3a751992f1d4af59"></a>
 ## `mpd_qresize_zero`
+
+То же, что mpd_qresize, но полный коэффициент (включая старую область memory!) инициализируется нулем.
 
 ### Аргументы
 
@@ -7246,8 +7356,6 @@ number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
 ```c
 int mpd_qresize_zero ( mpd_t * result , mpd_ssize_t nwords , uint32_t * status )
 ```
-
-То же, что mpd_qresize, но полный коэффициент (включая старую область memory!) инициализируется нулем.
 
 **Нативный результат:** `int`.
 
@@ -7267,6 +7375,8 @@ number\decimal\mpdecimal\qresize_zero(input_result input_nwords input_status)
 <a id="method-capi_c9a9330bfe182707"></a>
 ## `mpd_qrotate`
 
+Поверните коэффициент 'a' на цифры 'b'. 'b' должно быть integer с показателем 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7280,8 +7390,6 @@ number\decimal\mpdecimal\qresize_zero(input_result input_nwords input_status)
 ```c
 void mpd_qrotate ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Поверните коэффициент 'a' на цифры 'b'. 'b' должно быть integer с показателем 0.
 
 **Нативный результат:** `void`.
 
@@ -7363,6 +7471,8 @@ number\decimal\mpdecimal\qround_to_intx(input_result input_a input_ctx input_sta
 <a id="method-capi_2db6aa67476e26f4"></a>
 ## `mpd_qscaleb`
 
+b должно быть integer с показателем 0 и находиться в диапазоне +-2*(emax + prec). XXX: На мой взгляд +-(2*emax + prec) было бы более разумно. Результатом является a со значением b, добавленным к его показателю.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7376,8 +7486,6 @@ number\decimal\mpdecimal\qround_to_intx(input_result input_a input_ctx input_sta
 ```c
 void mpd_qscaleb ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-b должно быть integer с показателем 0 и находиться в диапазоне +-2*(emax + prec). XXX: На мой взгляд +-(2*emax + prec) было бы более разумно. Результатом является a со значением b, добавленным к его показателю.
 
 **Нативный результат:** `void`.
 
@@ -7397,6 +7505,8 @@ number\decimal\mpdecimal\qscaleb(input_result input_a input_b input_ctx input_st
 <a id="method-capi_30a11435d6e09686"></a>
 ## `mpd_qset_i32`
 
+спокойно установите десятичную дробь из int32_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7409,8 +7519,6 @@ number\decimal\mpdecimal\qscaleb(input_result input_a input_b input_ctx input_st
 ```c
 void mpd_qset_i32 ( mpd_t * result , int32_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите десятичную дробь из int32_t
 
 **Нативный результат:** `void`.
 
@@ -7430,6 +7538,8 @@ number\decimal\mpdecimal\qset_i32(input_result input_a input_ctx input_status)
 <a id="method-capi_e90730f1fcd7cc7e"></a>
 ## `mpd_qset_i64`
 
+спокойно установите десятичную дробь из int64_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7442,8 +7552,6 @@ number\decimal\mpdecimal\qset_i32(input_result input_a input_ctx input_status)
 ```c
 void mpd_qset_i64 ( mpd_t * result , int64_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите десятичную дробь из int64_t
 
 **Нативный результат:** `void`.
 
@@ -7463,6 +7571,8 @@ number\decimal\mpdecimal\qset_i64(input_result input_a input_ctx input_status)
 <a id="method-capi_c79286b082b0cf21"></a>
 ## `mpd_qset_i64_exact`
 
+спокойно установите десятичную дробь из int64_t, используйте maxcontext для преобразования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7474,8 +7584,6 @@ number\decimal\mpdecimal\qset_i64(input_result input_a input_ctx input_status)
 ```c
 void mpd_qset_i64_exact ( mpd_t * result , int64_t a , uint32_t * status )
 ```
-
-спокойно установите десятичную дробь из int64_t, используйте maxcontext для преобразования
 
 **Нативный результат:** `void`.
 
@@ -7495,6 +7603,8 @@ number\decimal\mpdecimal\qset_i64_exact(input_result input_a input_status)
 <a id="method-capi_a477bc711ace37b5"></a>
 ## `mpd_qset_ssize`
 
+спокойно присвойте integer type C mpd_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7508,10 +7618,6 @@ number\decimal\mpdecimal\qset_i64_exact(input_result input_a input_status)
 void mpd_qset_ssize ( mpd_t * result , mpd_ssize_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-спокойно присвойте integer type C mpd_t
-
-спокойно установите десятичную дробь из mpd_ssize_t
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_qset_ssize`](../number.lm2#L7707):**
@@ -7519,6 +7625,13 @@ void mpd_qset_ssize ( mpd_t * result , mpd_ssize_t a , const mpd_context_t * ctx
 ```lm2
 number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+спокойно установите десятичную дробь из mpd_ssize_t
+
+</details>
 
 **Реализация C:** [mpdecimal.c:1165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1165)
 
@@ -7529,6 +7642,8 @@ number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
 
 <a id="method-capi_b790c46b3c00b5e5"></a>
 ## `mpd_qset_string`
+
+присвоение из string
 
 ### Аргументы
 
@@ -7543,10 +7658,6 @@ number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
 void mpd_qset_string ( mpd_t * dec , const char * s , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-присвоение из string
-
-преобразовать string символов в десятичную дробь
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_qset_string`](../number.lm2#L7425):**
@@ -7554,6 +7665,13 @@ void mpd_qset_string ( mpd_t * dec , const char * s , const mpd_context_t * ctx 
 ```lm2
 number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+преобразовать string символов в десятичную дробь
+
+</details>
 
 **Реализация C:** [io.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=ru#line-198)
 
@@ -7564,6 +7682,8 @@ number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
 
 <a id="method-capi_9c6a984297435eba"></a>
 ## `mpd_qset_string_exact`
+
+преобразовать string символов в десятичную дробь, использовать maxcontext для преобразования
 
 ### Аргументы
 
@@ -7576,8 +7696,6 @@ number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
 ```c
 void mpd_qset_string_exact ( mpd_t * dec , const char * s , uint32_t * status )
 ```
-
-преобразовать string символов в десятичную дробь, использовать maxcontext для преобразования
 
 **Нативный результат:** `void`.
 
@@ -7597,6 +7715,8 @@ number\decimal\mpdecimal\qset_string_exact(input_dec input_s input_status)
 <a id="method-capi_ac12e26543937568"></a>
 ## `mpd_qset_u32`
 
+спокойно установите десятичную дробь из uint32_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7609,8 +7729,6 @@ number\decimal\mpdecimal\qset_string_exact(input_dec input_s input_status)
 ```c
 void mpd_qset_u32 ( mpd_t * result , uint32_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите десятичную дробь из uint32_t
 
 **Нативный результат:** `void`.
 
@@ -7630,6 +7748,8 @@ number\decimal\mpdecimal\qset_u32(input_result input_a input_ctx input_status)
 <a id="method-capi_beabe232dc00a5ce"></a>
 ## `mpd_qset_u64`
 
+спокойно установите десятичную дробь из uint64_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7642,8 +7762,6 @@ number\decimal\mpdecimal\qset_u32(input_result input_a input_ctx input_status)
 ```c
 void mpd_qset_u64 ( mpd_t * result , uint64_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите десятичную дробь из uint64_t
 
 **Нативный результат:** `void`.
 
@@ -7663,6 +7781,8 @@ number\decimal\mpdecimal\qset_u64(input_result input_a input_ctx input_status)
 <a id="method-capi_b38e775e5300a3e0"></a>
 ## `mpd_qset_u64_exact`
 
+спокойно установите десятичную дробь из uint64_t, используйте maxcontext для преобразования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7674,8 +7794,6 @@ number\decimal\mpdecimal\qset_u64(input_result input_a input_ctx input_status)
 ```c
 void mpd_qset_u64_exact ( mpd_t * result , uint64_t a , uint32_t * status )
 ```
-
-спокойно установите десятичную дробь из uint64_t, используйте maxcontext для преобразования
 
 **Нативный результат:** `void`.
 
@@ -7695,6 +7813,8 @@ number\decimal\mpdecimal\qset_u64_exact(input_result input_a input_status)
 <a id="method-capi_9e47ba39072b00e2"></a>
 ## `mpd_qset_uint`
 
+спокойно установите десятичную дробь из mpd_uint_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7707,8 +7827,6 @@ number\decimal\mpdecimal\qset_u64_exact(input_result input_a input_status)
 ```c
 void mpd_qset_uint ( mpd_t * result , mpd_uint_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите десятичную дробь из mpd_uint_t
 
 **Нативный результат:** `void`.
 
@@ -7976,6 +8094,8 @@ number\decimal\mpdecimal\qsettraps(input_ctx input_flags)
 <a id="method-capi_c8c308eeae705e29"></a>
 ## `mpd_qshift`
 
+То же, что и mpd_shiftn(), но сдвиг задается десятичной дробью b, которая должна быть integer с нулевым показателем степени. Бесконечность остается бесконечностью.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7989,8 +8109,6 @@ number\decimal\mpdecimal\qsettraps(input_ctx input_flags)
 ```c
 void mpd_qshift ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-То же, что и mpd_shiftn(), но сдвиг задается десятичной дробью b, которая должна быть integer с нулевым показателем степени. Бесконечность остается бесконечностью.
 
 **Нативный результат:** `void`.
 
@@ -8010,6 +8128,8 @@ number\decimal\mpdecimal\qshift(input_result input_a input_b input_ctx input_sta
 <a id="method-capi_658f87de6557b09a"></a>
 ## `mpd_qshiftl`
 
+Сдвиг коэффициента операнда влево, без проверки специальных значений. Оба операнда могут быть одним и тем же pointer. Если длину результата необходимо увеличить, mpd_qresize() может завершиться неудачей с MPD_Malloc_error.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8024,8 +8144,6 @@ number\decimal\mpdecimal\qshift(input_result input_a input_b input_ctx input_sta
 ```c
 int mpd_qshiftl ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , uint32_t * status )
 ```
-
-Сдвиг коэффициента операнда влево, без проверки специальных значений. Оба операнда могут быть одним и тем же pointer. Если длину результата необходимо увеличить, mpd_qresize() может завершиться неудачей с MPD_Malloc_error.
 
 **Нативный результат:** `int`.
 
@@ -8045,6 +8163,8 @@ number\decimal\mpdecimal\qshiftl(input_result input_a input_n input_status)
 <a id="method-capi_8eeb727359cdd77d"></a>
 ## `mpd_qshiftn`
 
+Сдвиньте коэффициент на n цифр, положительное n — сдвиг влево. В случае сдвига влево результат обезглавливается, чтобы соответствовать точности context. Если вы этого не хотите, используйте mpd_shiftl().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8058,8 +8178,6 @@ number\decimal\mpdecimal\qshiftl(input_result input_a input_n input_status)
 ```c
 void mpd_qshiftn ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Сдвиньте коэффициент на n цифр, положительное n — сдвиг влево. В случае сдвига влево результат обезглавливается, чтобы соответствовать точности context. Если вы этого не хотите, используйте mpd_shiftl().
 
 **Нативный результат:** `void`.
 
@@ -8079,6 +8197,8 @@ number\decimal\mpdecimal\qshiftn(input_result input_a input_n input_ctx input_st
 <a id="method-capi_4f304f75db6656d5"></a>
 ## `mpd_qshiftr`
 
+Сдвиг коэффициента операнда вправо, без проверки специальных значений. Оба операнда могут быть одним и тем же pointer. Возвращает индикатор округления, который будет использоваться функцией mpd_rnd_incr(). Если длину результата необходимо увеличить, mpd_qcopy() или mpd_qresize() может завершиться неудачей с MPD_Malloc_error. В этих случаях возвращается MPD_UINT_MAX.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8093,8 +8213,6 @@ number\decimal\mpdecimal\qshiftn(input_result input_a input_n input_ctx input_st
 ```c
 mpd_uint_t mpd_qshiftr ( mpd_t * result , const mpd_t * a , mpd_ssize_t n , uint32_t * status )
 ```
-
-Сдвиг коэффициента операнда вправо, без проверки специальных значений. Оба операнда могут быть одним и тем же pointer. Возвращает индикатор округления, который будет использоваться функцией mpd_rnd_incr(). Если длину результата необходимо увеличить, mpd_qcopy() или mpd_qresize() может завершиться неудачей с MPD_Malloc_error. В этих случаях возвращается MPD_UINT_MAX.
 
 **Нативный результат:** `mpd_uint_t`.
 
@@ -8114,6 +8232,8 @@ number\decimal\mpdecimal\qshiftr(input_result input_a input_n input_status)
 <a id="method-capi_749f22bbac3b28ab"></a>
 ## `mpd_qshiftr_inplace`
 
+Заместительный сдвиг коэффициента вправо, без проверки на спец. Возвращает индикатор округления для mpd_rnd_incr(). function не может дать сбой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8126,8 +8246,6 @@ number\decimal\mpdecimal\qshiftr(input_result input_a input_n input_status)
 ```c
 mpd_uint_t mpd_qshiftr_inplace ( mpd_t * result , mpd_ssize_t n )
 ```
-
-Заместительный сдвиг коэффициента вправо, без проверки на спец. Возвращает индикатор округления для mpd_rnd_incr(). function не может дать сбой.
 
 **Нативный результат:** `mpd_uint_t`.
 
@@ -8194,6 +8312,8 @@ number\decimal\mpdecimal\qsqrt(input_result input_a input_ctx input_status)
 <a id="method-capi_e163903178c6d215"></a>
 ## `mpd_qsset_i32`
 
+спокойно установите статическую десятичную дробь из int32_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8206,8 +8326,6 @@ number\decimal\mpdecimal\qsqrt(input_result input_a input_ctx input_status)
 ```c
 void mpd_qsset_i32 ( mpd_t * result , int32_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите статическую десятичную дробь из int32_t
 
 **Нативный результат:** `void`.
 
@@ -8227,6 +8345,8 @@ number\decimal\mpdecimal\qsset_i32(input_result input_a input_ctx input_status)
 <a id="method-capi_13254895d9bdcdab"></a>
 ## `mpd_qsset_i64`
 
+спокойно установите статическую десятичную дробь из int64_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8239,8 +8359,6 @@ number\decimal\mpdecimal\qsset_i32(input_result input_a input_ctx input_status)
 ```c
 void mpd_qsset_i64 ( mpd_t * result , int64_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите статическую десятичную дробь из int64_t
 
 **Нативный результат:** `void`.
 
@@ -8260,6 +8378,8 @@ number\decimal\mpdecimal\qsset_i64(input_result input_a input_ctx input_status)
 <a id="method-capi_0cebec6b55f2d282"></a>
 ## `mpd_qsset_ssize`
 
+спокойно присвойте integer type C mpd_t со статическим коэффициентом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8273,10 +8393,6 @@ number\decimal\mpdecimal\qsset_i64(input_result input_a input_ctx input_status)
 void mpd_qsset_ssize ( mpd_t * result , mpd_ssize_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
 
-спокойно присвойте integer type C mpd_t со статическим коэффициентом
-
-спокойно установите статическую десятичную дробь из mpd_ssize_t
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_qsset_ssize`](../number.lm2#L7720):**
@@ -8284,6 +8400,13 @@ void mpd_qsset_ssize ( mpd_t * result , mpd_ssize_t a , const mpd_context_t * ct
 ```lm2
 number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+спокойно установите статическую десятичную дробь из mpd_ssize_t
+
+</details>
 
 **Реализация C:** [mpdecimal.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1097)
 
@@ -8294,6 +8417,8 @@ number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status
 
 <a id="method-capi_811b08b4f675a6e2"></a>
 ## `mpd_qsset_u32`
+
+спокойно установите статическую десятичную дробь из uint32_t
 
 ### Аргументы
 
@@ -8307,8 +8432,6 @@ number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status
 ```c
 void mpd_qsset_u32 ( mpd_t * result , uint32_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите статическую десятичную дробь из uint32_t
 
 **Нативный результат:** `void`.
 
@@ -8328,6 +8451,8 @@ number\decimal\mpdecimal\qsset_u32(input_result input_a input_ctx input_status)
 <a id="method-capi_e942bb9198ed978d"></a>
 ## `mpd_qsset_u64`
 
+спокойно установите статическую десятичную дробь из uint64_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8340,8 +8465,6 @@ number\decimal\mpdecimal\qsset_u32(input_result input_a input_ctx input_status)
 ```c
 void mpd_qsset_u64 ( mpd_t * result , uint64_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите статическую десятичную дробь из uint64_t
 
 **Нативный результат:** `void`.
 
@@ -8361,6 +8484,8 @@ number\decimal\mpdecimal\qsset_u64(input_result input_a input_ctx input_status)
 <a id="method-capi_f37720e9e6a0f6bf"></a>
 ## `mpd_qsset_uint`
 
+спокойно установите статическую десятичную дробь из mpd_uint_t
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8373,8 +8498,6 @@ number\decimal\mpdecimal\qsset_u64(input_result input_a input_ctx input_status)
 ```c
 void mpd_qsset_uint ( mpd_t * result , mpd_uint_t a , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-спокойно установите статическую десятичную дробь из mpd_uint_t
 
 **Нативный результат:** `void`.
 
@@ -8394,6 +8517,8 @@ number\decimal\mpdecimal\qsset_uint(input_result input_a input_ctx input_status)
 <a id="method-capi_5fc2e21609a0d300"></a>
 ## `mpd_qsub`
 
+Вычтите б из а.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8407,8 +8532,6 @@ number\decimal\mpdecimal\qsset_uint(input_result input_a input_ctx input_status)
 ```c
 void mpd_qsub ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Вычтите б из а.
 
 **Нативный результат:** `void`.
 
@@ -8428,6 +8551,8 @@ number\decimal\mpdecimal\qsub(input_result input_a input_b input_ctx input_statu
 <a id="method-capi_424ad2423d51f09d"></a>
 ## `mpd_qsub_i32`
 
+Вычтите int32_t из десятичной дроби.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8441,8 +8566,6 @@ number\decimal\mpdecimal\qsub(input_result input_a input_b input_ctx input_statu
 ```c
 void mpd_qsub_i32 ( mpd_t * result , const mpd_t * a , int32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Вычтите int32_t из десятичной дроби.
 
 **Нативный результат:** `void`.
 
@@ -8462,6 +8585,8 @@ number\decimal\mpdecimal\qsub_i32(input_result input_a input_b input_ctx input_s
 <a id="method-capi_bf4435d33ecb474c"></a>
 ## `mpd_qsub_i64`
 
+Вычтите int64_t из десятичной дроби.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8475,8 +8600,6 @@ number\decimal\mpdecimal\qsub_i32(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qsub_i64 ( mpd_t * result , const mpd_t * a , int64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Вычтите int64_t из десятичной дроби.
 
 **Нативный результат:** `void`.
 
@@ -8496,6 +8619,8 @@ number\decimal\mpdecimal\qsub_i64(input_result input_a input_b input_ctx input_s
 <a id="method-capi_0c89616659ab257a"></a>
 ## `mpd_qsub_ssize`
 
+Вычтите mpd_ssize_t из десятичной дроби.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8509,8 +8634,6 @@ number\decimal\mpdecimal\qsub_i64(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qsub_ssize ( mpd_t * result , const mpd_t * a , mpd_ssize_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Вычтите mpd_ssize_t из десятичной дроби.
 
 **Нативный результат:** `void`.
 
@@ -8530,6 +8653,8 @@ number\decimal\mpdecimal\qsub_ssize(input_result input_a input_b input_ctx input
 <a id="method-capi_373a884711400340"></a>
 ## `mpd_qsub_u32`
 
+Вычтите uint32_t из десятичной дроби.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8543,8 +8668,6 @@ number\decimal\mpdecimal\qsub_ssize(input_result input_a input_b input_ctx input
 ```c
 void mpd_qsub_u32 ( mpd_t * result , const mpd_t * a , uint32_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Вычтите uint32_t из десятичной дроби.
 
 **Нативный результат:** `void`.
 
@@ -8564,6 +8687,8 @@ number\decimal\mpdecimal\qsub_u32(input_result input_a input_b input_ctx input_s
 <a id="method-capi_4dc04436fb9438c7"></a>
 ## `mpd_qsub_u64`
 
+Вычтите uint64_t из десятичной дроби.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8577,8 +8702,6 @@ number\decimal\mpdecimal\qsub_u32(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qsub_u64 ( mpd_t * result , const mpd_t * a , uint64_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Вычтите uint64_t из десятичной дроби.
 
 **Нативный результат:** `void`.
 
@@ -8598,6 +8721,8 @@ number\decimal\mpdecimal\qsub_u64(input_result input_a input_b input_ctx input_s
 <a id="method-capi_1b5f3e8fdb2876bb"></a>
 ## `mpd_qsub_uint`
 
+Вычтите mpd_uint_t из десятичной дроби.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8611,8 +8736,6 @@ number\decimal\mpdecimal\qsub_u64(input_result input_a input_b input_ctx input_s
 ```c
 void mpd_qsub_uint ( mpd_t * result , const mpd_t * a , mpd_uint_t b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Вычтите mpd_uint_t из десятичной дроби.
 
 **Нативный результат:** `void`.
 
@@ -8694,6 +8817,8 @@ number\decimal\mpdecimal\quantize(input_result input_a input_b input_ctx)
 <a id="method-capi_cf938dd69d1ba55e"></a>
 ## `mpd_qxor`
 
+Логическое исключающее ИЛИ
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8707,8 +8832,6 @@ number\decimal\mpdecimal\quantize(input_result input_a input_b input_ctx)
 ```c
 void mpd_qxor ( mpd_t * result , const mpd_t * a , const mpd_t * b , const mpd_context_t * ctx , uint32_t * status )
 ```
-
-Логическое исключающее ИЛИ
 
 **Нативный результат:** `void`.
 
@@ -8728,6 +8851,8 @@ number\decimal\mpdecimal\qxor(input_result input_a input_b input_ctx input_statu
 <a id="method-capi_f065b1982630f0cd"></a>
 ## `mpd_radix`
 
+Радикс
+
 ### Аргументы
 
 Без аргументов.
@@ -8737,8 +8862,6 @@ number\decimal\mpdecimal\qxor(input_result input_a input_b input_ctx input_statu
 ```c
 long mpd_radix ( void )
 ```
-
-Радикс
 
 **Нативный результат:** `long`.
 
@@ -8758,6 +8881,8 @@ number\decimal\mpdecimal\radix()
 <a id="method-capi_7432ef6918014c08"></a>
 ## `mpd_realloc`
 
+realloc с проверкой переполнения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8772,8 +8897,6 @@ number\decimal\mpdecimal\radix()
 ```c
 void * mpd_realloc ( void * ptr , mpd_size_t nmemb , mpd_size_t size , uint8_t * err )
 ```
-
-realloc с проверкой переполнения
 
 **Нативный результат:** `void *`.
 
@@ -9133,6 +9256,8 @@ number\decimal\mpdecimal\scaleb(input_result input_a input_b input_ctx)
 <a id="method-capi_7cdd6d59b4a78de9"></a>
 ## `mpd_set_const_data`
 
+Установить данные в константу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9142,8 +9267,6 @@ number\decimal\mpdecimal\scaleb(input_result input_a input_b input_ctx)
 ```c
 void mpd_set_const_data ( mpd_t * result )
 ```
-
-Установить данные в константу
 
 **Нативный результат:** `void`.
 
@@ -9163,6 +9286,8 @@ number\decimal\mpdecimal\set_const_data(input_result)
 <a id="method-capi_696c1de3b48d09ac"></a>
 ## `mpd_set_dynamic`
 
+Установить динамический
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9172,8 +9297,6 @@ number\decimal\mpdecimal\set_const_data(input_result)
 ```c
 void mpd_set_dynamic ( mpd_t * result )
 ```
-
-Установить динамический
 
 **Нативный результат:** `void`.
 
@@ -9193,6 +9316,8 @@ number\decimal\mpdecimal\set_dynamic(input_result)
 <a id="method-capi_7fa2e124afca33ec"></a>
 ## `mpd_set_dynamic_data`
 
+Установите динамические данные
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9202,8 +9327,6 @@ number\decimal\mpdecimal\set_dynamic(input_result)
 ```c
 void mpd_set_dynamic_data ( mpd_t * result )
 ```
-
-Установите динамические данные
 
 **Нативный результат:** `void`.
 
@@ -9223,6 +9346,8 @@ number\decimal\mpdecimal\set_dynamic_data(input_result)
 <a id="method-capi_4a879a9d551a11b3"></a>
 ## `mpd_set_flags`
 
+Установите flag, сохраняющие атрибуты memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9233,8 +9358,6 @@ number\decimal\mpdecimal\set_dynamic_data(input_result)
 ```c
 void mpd_set_flags ( mpd_t * result , uint8_t flags )
 ```
-
-Установите flag, сохраняющие атрибуты memory.
 
 **Нативный результат:** `void`.
 
@@ -9314,6 +9437,8 @@ number\decimal\mpdecimal\set_i64(input_result input_a input_ctx)
 <a id="method-capi_9c9572159f27bf97"></a>
 ## `mpd_set_infinity`
 
+Установить бесконечность
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9323,8 +9448,6 @@ number\decimal\mpdecimal\set_i64(input_result input_a input_ctx)
 ```c
 void mpd_set_infinity ( mpd_t * result )
 ```
-
-Установить бесконечность
 
 **Нативный результат:** `void`.
 
@@ -9344,6 +9467,8 @@ number\decimal\mpdecimal\set_infinity(input_result)
 <a id="method-capi_fb680819e2214c44"></a>
 ## `mpd_set_negative`
 
+Установить на отрицательный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9353,8 +9478,6 @@ number\decimal\mpdecimal\set_infinity(input_result)
 ```c
 void mpd_set_negative ( mpd_t * result )
 ```
-
-Установить на отрицательный
 
 **Нативный результат:** `void`.
 
@@ -9374,6 +9497,8 @@ number\decimal\mpdecimal\set_negative(input_result)
 <a id="method-capi_62db07bba1f38cc0"></a>
 ## `mpd_set_positive`
 
+Настройтесь на позитив
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9383,8 +9508,6 @@ number\decimal\mpdecimal\set_negative(input_result)
 ```c
 void mpd_set_positive ( mpd_t * result )
 ```
-
-Настройтесь на позитив
 
 **Нативный результат:** `void`.
 
@@ -9404,6 +9527,8 @@ number\decimal\mpdecimal\set_positive(input_result)
 <a id="method-capi_c2f97f04a02f75a1"></a>
 ## `mpd_set_qnan`
 
+Установить qNaN
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9413,8 +9538,6 @@ number\decimal\mpdecimal\set_positive(input_result)
 ```c
 void mpd_set_qnan ( mpd_t * result )
 ```
-
-Установить qNaN
 
 **Нативный результат:** `void`.
 
@@ -9434,6 +9557,8 @@ number\decimal\mpdecimal\set_qnan(input_result)
 <a id="method-capi_845fb43957813535"></a>
 ## `mpd_set_shared_data`
 
+Сделать данные общими
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9443,8 +9568,6 @@ number\decimal\mpdecimal\set_qnan(input_result)
 ```c
 void mpd_set_shared_data ( mpd_t * result )
 ```
-
-Сделать данные общими
 
 **Нативный результат:** `void`.
 
@@ -9464,6 +9587,8 @@ number\decimal\mpdecimal\set_shared_data(input_result)
 <a id="method-capi_bcabcce5036cb73e"></a>
 ## `mpd_set_sign`
 
+Установить знак
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9474,8 +9599,6 @@ number\decimal\mpdecimal\set_shared_data(input_result)
 ```c
 void mpd_set_sign ( mpd_t * result , uint8_t sign )
 ```
-
-Установить знак
 
 **Нативный результат:** `void`.
 
@@ -9495,6 +9618,8 @@ number\decimal\mpdecimal\set_sign(input_result input_sign)
 <a id="method-capi_6f0371a9040fc06d"></a>
 ## `mpd_set_snan`
 
+Установить sNaN
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9504,8 +9629,6 @@ number\decimal\mpdecimal\set_sign(input_result input_sign)
 ```c
 void mpd_set_snan ( mpd_t * result )
 ```
-
-Установить sNaN
 
 **Нативный результат:** `void`.
 
@@ -9525,6 +9648,8 @@ number\decimal\mpdecimal\set_snan(input_result)
 <a id="method-capi_a209d3fa84fe84a6"></a>
 ## `mpd_set_ssize`
 
+установить mpd из integer со знаком
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9536,8 +9661,6 @@ number\decimal\mpdecimal\set_snan(input_result)
 ```c
 void mpd_set_ssize ( mpd_t * result , mpd_ssize_t a , mpd_context_t * ctx )
 ```
-
-установить mpd из integer со знаком
 
 **Нативный результат:** `void`.
 
@@ -9557,6 +9680,8 @@ number\decimal\mpdecimal\set_ssize(input_result input_a input_ctx)
 <a id="method-capi_fe43a77da9c31e6d"></a>
 ## `mpd_set_static`
 
+Статический
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9566,8 +9691,6 @@ number\decimal\mpdecimal\set_ssize(input_result input_a input_ctx)
 ```c
 void mpd_set_static ( mpd_t * result )
 ```
-
-Статический
 
 **Нативный результат:** `void`.
 
@@ -9587,6 +9710,8 @@ number\decimal\mpdecimal\set_static(input_result)
 <a id="method-capi_99cd67865d0c4ad2"></a>
 ## `mpd_set_static_data`
 
+Установить статические данные
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9596,8 +9721,6 @@ number\decimal\mpdecimal\set_static(input_result)
 ```c
 void mpd_set_static_data ( mpd_t * result )
 ```
-
-Установить статические данные
 
 **Нативный результат:** `void`.
 
@@ -9707,6 +9830,8 @@ number\decimal\mpdecimal\set_u64(input_result input_a input_ctx)
 <a id="method-capi_c061783771108727"></a>
 ## `mpd_set_uint`
 
+установить mpd из unsigned integer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9718,8 +9843,6 @@ number\decimal\mpdecimal\set_u64(input_result input_a input_ctx)
 ```c
 void mpd_set_uint ( mpd_t * result , mpd_uint_t a , mpd_context_t * ctx )
 ```
-
-установить mpd из unsigned integer
 
 **Нативный результат:** `void`.
 
@@ -9739,6 +9862,8 @@ number\decimal\mpdecimal\set_uint(input_result input_a input_ctx)
 <a id="method-capi_20c51e6173227caf"></a>
 ## `mpd_setdigits`
 
+установить количество десятичных цифр в коэффициенте
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9749,10 +9874,6 @@ number\decimal\mpdecimal\set_uint(input_result input_a input_ctx)
 void mpd_setdigits ( mpd_t * result )
 ```
 
-установить количество десятичных цифр в коэффициенте
-
-Установите цифры. Предположение: result->len инициализирован и > 0.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_setdigits`](../number.lm2#L11057):**
@@ -9760,6 +9881,13 @@ void mpd_setdigits ( mpd_t * result )
 ```lm2
 number\decimal\mpdecimal\setdigits(input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите цифры. Предположение: result->len инициализирован и > 0.
+
+</details>
 
 **Реализация C:** [mpdecimal.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-616)
 
@@ -9770,6 +9898,8 @@ number\decimal\mpdecimal\setdigits(input_result)
 
 <a id="method-capi_d984798d3580c9d6"></a>
 ## `mpd_seterror`
+
+установлен в NaN с flag ошибок
 
 ### Аргументы
 
@@ -9783,10 +9913,6 @@ number\decimal\mpdecimal\setdigits(input_result)
 void mpd_seterror ( mpd_t * result , uint32_t flags , uint32_t * status )
 ```
 
-установлен в NaN с flag ошибок
-
-Установить результат NaN со статусом ошибки
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_seterror`](../number.lm2#L10171):**
@@ -9794,6 +9920,13 @@ void mpd_seterror ( mpd_t * result , uint32_t flags , uint32_t * status )
 ```lm2
 number\decimal\mpdecimal\seterror(input_result input_flags input_status)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установить результат NaN со статусом ошибки
+
+</details>
 
 **Реализация C:** [mpdecimal.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1086)
 
@@ -9805,6 +9938,8 @@ number\decimal\mpdecimal\seterror(input_result input_flags input_status)
 <a id="method-capi_449b5b3db138e472"></a>
 ## `mpd_setminalloc`
 
+Установите гарантированное минимальное количество слов-коэффициентов. function можно использовать один раз при запуске программы. Установка MPD_MINALLOC значений, выходящих за пределы допустимого диапазона, является катастрофической ошибкой, поэтому в этом случае function завершается, а не полагается на то, что пользователь проверит return value.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9814,8 +9949,6 @@ number\decimal\mpdecimal\seterror(input_result input_flags input_status)
 ```c
 void mpd_setminalloc ( mpd_ssize_t n )
 ```
-
-Установите гарантированное минимальное количество слов-коэффициентов. function можно использовать один раз при запуске программы. Установка MPD_MINALLOC значений, выходящих за пределы допустимого диапазона, является катастрофической ошибкой, поэтому в этом случае function завершается, а не полагается на то, что пользователь проверит return value.
 
 **Нативный результат:** `void`.
 
@@ -9835,6 +9968,8 @@ number\decimal\mpdecimal\setminalloc(input_n)
 <a id="method-capi_73e9658e26b13252"></a>
 ## `mpd_setspecial`
 
+установить специальное значение со знаком и type
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9847,10 +9982,6 @@ number\decimal\mpdecimal\setminalloc(input_n)
 void mpd_setspecial ( mpd_t * result , uint8_t sign , uint8_t type )
 ```
 
-установить специальное значение со знаком и type
-
-Установить специальный номер из тройки
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_setspecial`](../number.lm2#L10279):**
@@ -9858,6 +9989,13 @@ void mpd_setspecial ( mpd_t * result , uint8_t sign , uint8_t type )
 ```lm2
 number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установить специальный номер из тройки
+
+</details>
 
 **Реализация C:** [mpdecimal.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-1076)
 
@@ -9868,6 +10006,8 @@ number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
 
 <a id="method-capi_ff500135bebfbb6d"></a>
 ## `mpd_sh_alloc`
+
+struct hack malloc с проверкой переполнения
 
 ### Аргументы
 
@@ -9882,8 +10022,6 @@ number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
 ```c
 void * mpd_sh_alloc ( mpd_size_t struct_size , mpd_size_t nmemb , mpd_size_t size )
 ```
-
-struct hack malloc с проверкой переполнения
 
 **Нативный результат:** `void *`.
 
@@ -10029,6 +10167,8 @@ number\decimal\mpdecimal\shiftr(input_result input_a input_n input_ctx)
 <a id="method-capi_d34a5e3ddeed4266"></a>
 ## `mpd_sign`
 
+0, если десятичное число положительное, 1, если десятичное число отрицательное.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10040,8 +10180,6 @@ number\decimal\mpdecimal\shiftr(input_result input_a input_n input_ctx)
 ```c
 uint8_t mpd_sign ( const mpd_t * dec )
 ```
-
-0, если десятичное число положительное, 1, если десятичное число отрицательное.
 
 **Нативный результат:** `uint8_t`.
 
@@ -10061,6 +10199,8 @@ number\decimal\mpdecimal\sign(input_dec)
 <a id="method-capi_6b30829bfd70e2c6"></a>
 ## `mpd_signcpy`
 
+скопировать знак из другой десятичной дроби
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10072,10 +10212,6 @@ number\decimal\mpdecimal\sign(input_dec)
 void mpd_signcpy ( mpd_t * result , const mpd_t * a )
 ```
 
-скопировать знак из другой десятичной дроби
-
-Скопировать знак из другой десятичной дроби
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_signcpy`](../number.lm2#L7922):**
@@ -10083,6 +10219,13 @@ void mpd_signcpy ( mpd_t * result , const mpd_t * a )
 ```lm2
 number\decimal\mpdecimal\signcpy(input_result input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Скопировать знак из другой десятичной дроби
+
+</details>
 
 **Реализация C:** [mpdecimal.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-632)
 
@@ -10093,6 +10236,8 @@ number\decimal\mpdecimal\signcpy(input_result input_a)
 
 <a id="method-capi_ec944a3a3d0217e0"></a>
 ## `mpd_sizeinbase`
+
+Пространство, необходимое для представления integer mpd_t в базе 'base'.
 
 ### Аргументы
 
@@ -10106,8 +10251,6 @@ number\decimal\mpdecimal\signcpy(input_result input_a)
 ```c
 size_t mpd_sizeinbase ( const mpd_t * a , uint32_t base )
 ```
-
-Пространство, необходимое для представления integer mpd_t в базе 'base'.
 
 **Нативный результат:** `size_t`.
 
@@ -10127,6 +10270,8 @@ number\decimal\mpdecimal\sizeinbase(input_a input_base)
 <a id="method-capi_2f8fb6fa09f49f91"></a>
 ## `mpd_snprint_flags`
 
+условия печати в buffer, разделенные пробелами
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10140,8 +10285,6 @@ number\decimal\mpdecimal\sizeinbase(input_a input_base)
 ```c
 int mpd_snprint_flags ( char * dest , int nmemb , uint32_t flags )
 ```
-
-условия печати в buffer, разделенные пробелами
 
 **Нативный результат:** `int`.
 
@@ -10251,6 +10394,8 @@ number\decimal\mpdecimal\sset_i64(input_result input_a input_ctx)
 <a id="method-capi_3d124cfe6ed39ab2"></a>
 ## `mpd_sset_ssize`
 
+установить статический mpd из integer со знаком
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10262,8 +10407,6 @@ number\decimal\mpdecimal\sset_i64(input_result input_a input_ctx)
 ```c
 void mpd_sset_ssize ( mpd_t * result , mpd_ssize_t a , mpd_context_t * ctx )
 ```
-
-установить статический mpd из integer со знаком
 
 **Нативный результат:** `void`.
 
@@ -10343,6 +10486,8 @@ number\decimal\mpdecimal\sset_u64(input_result input_a input_ctx)
 <a id="method-capi_c380eb506f2570ac"></a>
 ## `mpd_sset_uint`
 
+установить статический mpd из unsigned integer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10354,8 +10499,6 @@ number\decimal\mpdecimal\sset_u64(input_result input_a input_ctx)
 ```c
 void mpd_sset_uint ( mpd_t * result , mpd_uint_t a , mpd_context_t * ctx )
 ```
-
-установить статический mpd из unsigned integer
 
 **Нативный результат:** `void`.
 
@@ -10655,6 +10798,8 @@ number\decimal\mpdecimal\to_eng_size(input_res input_dec input_fmt)
 <a id="method-capi_c66a0b2cee26d33b"></a>
 ## `mpd_to_sci`
 
+вывод в string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10667,8 +10812,6 @@ number\decimal\mpdecimal\to_eng_size(input_res input_dec input_fmt)
 ```c
 char * mpd_to_sci ( const mpd_t * dec , int fmt )
 ```
-
-вывод в string
 
 **Нативный результат:** `char *`.
 
@@ -10720,6 +10863,8 @@ number\decimal\mpdecimal\to_sci_size(input_res input_dec input_fmt)
 <a id="method-capi_d473c0bb2cc674ce"></a>
 ## `mpd_trail_zeros`
 
+Возвращает количество конечных нулей. Никакие ошибки невозможны.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10731,8 +10876,6 @@ number\decimal\mpdecimal\to_sci_size(input_res input_dec input_fmt)
 ```c
 mpd_ssize_t mpd_trail_zeros ( const mpd_t * dec )
 ```
-
-Возвращает количество конечных нулей. Никакие ошибки невозможны.
 
 **Нативный результат:** `mpd_ssize_t`.
 
@@ -10782,6 +10925,8 @@ number\decimal\mpdecimal\trunc(input_result input_a input_ctx)
 <a id="method-capi_d88161a96035c632"></a>
 ## `mpd_uint_zero`
 
+Заполните пункт назначения нулями
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10792,8 +10937,6 @@ number\decimal\mpdecimal\trunc(input_result input_a input_ctx)
 ```c
 void mpd_uint_zero ( mpd_uint_t * dest , mpd_size_t len )
 ```
-
-Заполните пункт назначения нулями
 
 **Нативный результат:** `void`.
 
@@ -10871,6 +11014,8 @@ number\decimal\mpdecimal\version()
 <a id="method-capi_d105d3542d797f06"></a>
 ## `mpd_word_digits`
 
+Цифры в слове, в первую очередь, полезны для самого значимого слова.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10882,8 +11027,6 @@ number\decimal\mpdecimal\version()
 ```c
 int mpd_word_digits ( mpd_uint_t word )
 ```
-
-Цифры в слове, в первую очередь, полезны для самого значимого слова.
 
 **Нативный результат:** `int`.
 
@@ -10934,6 +11077,8 @@ number\decimal\mpdecimal\xor(input_result input_a input_b input_ctx)
 <a id="method-capi_535f4954735a01ca"></a>
 ## `mpd_zerocoeff`
 
+установить коэффициент равным нулю или всем девяткам
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10944,10 +11089,6 @@ number\decimal\mpdecimal\xor(input_result input_a input_b input_ctx)
 void mpd_zerocoeff ( mpd_t * result )
 ```
 
-установить коэффициент равным нулю или всем девяткам
-
-Установить коэффициент равным нулю
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mpd_zerocoeff`](../number.lm2#L11063):**
@@ -10955,6 +11096,13 @@ void mpd_zerocoeff ( mpd_t * result )
 ```lm2
 number\decimal\mpdecimal\zerocoeff(input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установить коэффициент равным нулю
+
+</details>
 
 **Реализация C:** [mpdecimal.c:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-776)
 

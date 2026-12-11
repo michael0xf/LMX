@@ -175,6 +175,8 @@ os\path\tinydir\tinydir_next(input_dir)
 <a id="method-capi_a1cfc64ca51a6dae"></a>
 ## `tinydir_open`
 
+декларации
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -187,8 +189,6 @@ os\path\tinydir\tinydir_next(input_dir)
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )
 ```
-
-декларации
 
 **Нативный результат:** `int`.
 

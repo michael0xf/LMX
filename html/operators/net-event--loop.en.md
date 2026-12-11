@@ -66,13 +66,22 @@ Registration defines the observed sources; waiting returns ready events.
 
 - [`net\event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9682)
 
-  Add a socket or file descriptor to a pollcb If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollcb_poll(). Unlike the apr_pollset API, the descriptor is not copied, and users must retain the memory used by descriptor, as the same pointer will be returned to them from apr_pollcb_poll. Do not add the same socket or file descriptor to the same pollcb multiple times, even if the requested events differ for the different calls to apr_pollcb_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollcb with apr_pollcb_remove(), then add it again specifying all requested events.
+  Add a socket or file descriptor to a pollcb If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollcb_poll(). Unlike the apr_pollset API, the descriptor is not copied, and users must retain the memory used by descriptor, as the same pointer will be returned to them from apr_pollcb_poll. Do not add the same socket or file descriptor to the same pollcb multiple times, even if the requested events differ for the different calls to apr_pollcb_add().
 
   **Call shape [`apr_pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9682):**
 
   ```lm2
   net\event\apr\pollcb_add(input_pollcb input_descriptor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add a socket or file descriptor to a pollcb If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollcb_poll(). Unlike the apr_pollset API, the descriptor is not copied, and users must retain the memory used by descriptor, as the same pointer will be returned to them from apr_pollcb_poll. Do not add the same socket or file descriptor to the same pollcb multiple times, even if the requested events differ for the different calls to apr_pollcb_add().
+
+  If the events of interest for a descriptor change, you must first remove the descriptor from the pollcb with apr_pollcb_remove(), then add it again specifying all requested events.
+
+  </details>
 
   **C implementation:** [pollcb.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-192)
 
@@ -204,13 +213,24 @@ Registration defines the observed sources; waiting returns ready events.
 
 - [`net\event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9751)
 
-  Add a socket or file descriptor to a pollset If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollset_poll(). If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_add() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically include the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. If the pollset has been created with APR_POLLSET_NOCOPY, the apr_pollfd_t structure referenced by descriptor will not be copied and must have a lifetime at least as long as the pollset. Do not add the same socket or file descriptor to the same pollset multiple times, even if the requested events differ for the different calls to apr_pollset_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollset with apr_pollset_remove(), then add it again specifying all requested events.
+  Add a socket or file descriptor to a pollset If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollset_poll().
 
   **Call shape [`apr_pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9751):**
 
   ```lm2
   net\event\apr\pollset_add(input_pollset input_descriptor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add a socket or file descriptor to a pollset If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollset_poll().
+
+  If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_add() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically include the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical.
+
+  If the pollset has been created with APR_POLLSET_NOCOPY, the apr_pollfd_t structure referenced by descriptor will not be copied and must have a lifetime at least as long as the pollset. Do not add the same socket or file descriptor to the same pollset multiple times, even if the requested events differ for the different calls to apr_pollset_add(). If the events of interest for a descriptor change, you must first remove the descriptor from the pollset with apr_pollset_remove(), then add it again specifying all requested events.
+
+  </details>
 
   **C implementation — source variants:** [os2/pollset.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-118) · [unix/pollset.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-229)
 
@@ -222,13 +242,24 @@ Registration defines the observed sources; waiting returns ready events.
 
 - [`net\event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9823)
 
-  Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with an additional internal pipe object used for the apr_pollset_wakeup() call. The actual size of pollset is in that case `size` + 1. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset. Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
+  Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with an additional internal pipe object used for the apr_pollset_wakeup() call.
 
   **Call shape [`apr_pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9823):**
 
   ```lm2
   net\event\apr\pollset_create(input_pollset input_size input_p input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with an additional internal pipe object used for the apr_pollset_wakeup() call.
+
+  The actual size of pollset is in that case `size` + 1. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset.
+
+  Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
+
+  </details>
 
   **C implementation — source variants:** [os2/pollset.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-43) · [unix/pollset.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-202)
 
@@ -240,13 +271,24 @@ Registration defines the observed sources; waiting returns ready events.
 
 - [`net\event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9846)
 
-  Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with additional internal pipe object used for the apr_pollset_wakeup() call. The actual size of pollset is in that case size + 1. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset. Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
+  Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with additional internal pipe object used for the apr_pollset_wakeup() call.
 
   **Call shape [`apr_pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9846):**
 
   ```lm2
   net\event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with additional internal pipe object used for the apr_pollset_wakeup() call.
+
+  The actual size of pollset is in that case size + 1. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_NOCOPY, then the apr_pollfd_t structures passed to apr_pollset_add() are not copied and must have a lifetime at least as long as the pollset.
+
+  Some poll methods (including APR_POLLSET_KQUEUE, APR_POLLSET_PORT, and APR_POLLSET_EPOLL) do not have a fixed limit on the size of the pollset. For these methods, the size parameter controls the maximum number of descriptors that will be returned by a single call to apr_pollset_poll().
+
+  </details>
 
   **C implementation — source variants:** [os2/pollset.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-92) · [unix/pollset.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-101)
 
@@ -312,13 +354,22 @@ Registration defines the observed sources; waiting returns ready events.
 
 - [`net\event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9761)
 
-  Remove a descriptor from a pollset If the descriptor is not found, APR_NOTFOUND is returned. If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_remove() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically exclude the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR. Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. apr_pollset_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
+  Remove a descriptor from a pollset If the descriptor is not found, APR_NOTFOUND is returned. If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_remove() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically exclude the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR.
 
   **Call shape [`apr_pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9761):**
 
   ```lm2
   net\event\apr\pollset_remove(input_pollset input_descriptor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Remove a descriptor from a pollset If the descriptor is not found, APR_NOTFOUND is returned. If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_remove() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically exclude the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR.
+
+  Option (1) is recommended, but option (2) is allowed for implementations where option (1) is impossible or impractical. apr_pollset_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
+
+  </details>
 
   **C implementation — source variants:** [os2/pollset.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-138) · [unix/pollset.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-235)
 
@@ -368,6 +419,18 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\active(input_ev input_res input_ncalls)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can use this function on a pending or a non-pending event to make it
+  active, so that its callback will be run by event_base_dispatch() or
+  event_base_loop().
+
+  One common use in multithreaded programs is to wake the thread running
+  event_base_loop() from another thread.
+
+  </details>
+
   **C implementation:** [event.c:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2915)
 
   Source: [event.h:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1276) · [event.h:1291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1291)
@@ -387,6 +450,25 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\add(input_ev input_timeout)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function event_add() schedules the execution of the event 'ev' when the
+  condition specified by event_assign() or event_new() occurs, or when the time
+  specified in timeout has elapsed.  If a timeout is NULL, no timeout
+  occurs and the function will only be
+  called if a matching event occurs.  The event in the
+  ev argument must be already initialized by event_assign() or event_new()
+  and may not be used
+  in calls to event_assign() until it is no longer pending.
+
+  If the event in the ev argument already has a scheduled timeout, calling
+  event_add() replaces the old timeout with the new one if tv is non-NULL.
+
+  see: event_del(), event_assign(), event_new()
+
+  </details>
 
   **C implementation:** [event.c:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2498)
 
@@ -408,6 +490,37 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function event_assign() prepares the event structure ev to be used
+  in future calls to event_add() and event_del().  Unlike event_new(), it
+  doesn't allocate memory itself: it requires that you have already
+  allocated a struct event, probably on the heap.  Doing this will
+  typically make your code depend on the size of the event structure, and
+  thereby create incompatibility with future versions of Libevent.
+
+  The easiest way to avoid this problem is just to use event_new() and
+  event_free() instead.
+
+  A slightly harder way to future-proof your code is to use
+  event_get_struct_event_size() to determine the required size of an event
+  at runtime.
+
+  Note that it is NOT safe to call this function on an event that is
+  active or pending.  Doing so WILL corrupt internal data structures in
+  Libevent, and lead to strange, hard-to-diagnose bugs.  You _can_ use
+  event_assign to change an existing event, but only if it is not active
+  or pending!
+
+  The arguments for this function, and the behavior of the events that it
+  makes, are as for event_new().
+
+  see: event_new(), event_add(), event_del(), event_base_once(),
+  event_get_struct_event_size()
+
+  </details>
+
   **C implementation:** [event.c:2127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2127)
 
   Source: [event.h:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1093) · [event.h:1132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1132)
@@ -427,6 +540,16 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\config_avoid_method(input_cfg input_method)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be used to avoid event mechanisms that do not support certain
+  file descriptor types, or for debugging to avoid certain event
+  mechanisms.  An application can make use of multiple event bases to
+  accommodate incompatible file descriptor types.
+
+  </details>
 
   **C implementation:** [event.c:1181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1181)
 
@@ -467,6 +590,16 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\config_new()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The event configuration object can be used to change the behavior of
+  an event base.
+
+  see: event_base_new_with_config(), event_config_free(), event_config
+
+  </details>
+
   **C implementation:** [event.c:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1136)
 
   Source: [event.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L456) · [event.h:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L467)
@@ -487,6 +620,25 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\config_require_features(input_cfg input_feature)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that not every feature or combination of features is supported
+  on every platform.  Code that requests features should be prepared
+  to handle the case where event_base_new_with_config() returns NULL, as in:
+
+  event_config_require_features(cfg, EV_FEATURE_ET);
+  base = event_base_new_with_config(cfg);
+  if (base == NULL) {
+  We can't get edge-triggered behavior here.
+  event_config_require_features(cfg, 0);
+  base = event_base_new_with_config(cfg);
+  }
+
+  see: event_method_feature, event_base_new_with_config()
+
+  </details>
+
   **C implementation:** [event.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1198)
 
   Source: [event.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L586) · [event.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L609)
@@ -504,6 +656,13 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\config_set_flag(input_cfg input_flag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: event_base_config_flags, event_base_new_with_config()
+
+  </details>
 
   **C implementation:** [event.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1172)
 
@@ -524,6 +683,16 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This option can decrease the latency of high-priority events, and
+  avoid priority inversions where multiple low-priority events keep us from
+  polling for high-priority events, but at the expense of slightly decreasing
+  the throughput.  Use it with caution!
+
+  </details>
 
   **C implementation:** [event.c:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1217)
 
@@ -563,6 +732,15 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\debug_unassign(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function must only be called on a non-added event.
+
+  see: event_enable_debug_mode()
+
+  </details>
+
   **C implementation:** [event.c:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2251)
 
   Source: [event.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L324) · [event.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L334)
@@ -582,6 +760,17 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\del(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function event_del() will cancel the event in the argument ev.  If the
+  event has already executed or has never been added the call will have no
+  effect.
+
+  see: event_add()
+
+  </details>
 
   **C implementation:** [event.c:2801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2801)
 
@@ -637,6 +826,21 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\dispatch()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Like event_base_dispatch(), but uses the "current" base.
+
+  Wait continuously for events.  We exit only if no events are left.
+
+  deprecated: This function is deprecated because it is easily confused by
+  multiple calls to event_init(), and because it is not safe for
+  multithreaded use.  The replacement is event_base_dispatch().
+
+  see: event_base_dispatch(), event_init()
+
+  </details>
+
   **C implementation:** [event.c:1823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1823)
 
   Source: [event.c:1818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L1818) · [event_compat.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L77)
@@ -655,6 +859,17 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\enable_debug_logging(input_which)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a global setting; if you are going to call it, you must call this
+  before any calls that create an event-base.  You must call it before any
+  multithreaded use of Libevent.
+
+  Debug logs are verbose.
+
+  </details>
+
   **C implementation:** [log.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-76)
 
   Source: [event.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L760) · [event.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L775)
@@ -672,6 +887,24 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\enable_debug_mode()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Debug mode can currently catch the following errors:
+  An event is re-assigned while it is added
+  Any function is called on a non-assigned event
+
+  Note that debugging mode uses memory to track every event that has been
+  initialized (via event_assign, event_set, or event_new) but not yet
+  released (via event_free or event_debug_unassign).  If you want to use
+  debug mode, and you find yourself running out of memory, you will need
+  to use event_debug_unassign to explicitly stop tracking events that
+  are no longer considered set-up.
+
+  see: event_debug_unassign()
+
+  </details>
 
   **C implementation:** [event.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-570)
 
@@ -707,6 +940,14 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\free(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the event is pending or active, this function makes it non-pending
+  and non-active first.
+
+  </details>
+
   **C implementation:** [event.c:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2237)
 
   Source: [event.h:1134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1134) · [event.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1141)
@@ -740,6 +981,13 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If any of the "_out" arguments is NULL, it will be ignored.
+
+  </details>
 
   **C implementation:** [event.c:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2433)
 
@@ -849,6 +1097,20 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_method()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  No thread-safe interface needed - the information should be the same
+  for all threads.
+
+  deprecated: This function is obsolete, and has been replaced by
+  event_base_get_method(). Its use is deprecated because it relies on the
+  "current" base configured by event_init().
+
+  see: event_base_get_method()
+
+  </details>
+
   **C implementation:** [event.c:3487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3487)
 
   Source: [event.c:3481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L3481) · [event_compat.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L151)
@@ -867,6 +1129,13 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_priority(input_ev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: event_priority_init(), event_get_priority()
+
+  </details>
+
   **C implementation:** [event.c:2491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2491)
 
   Source: [event.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1372) · [event.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1377)
@@ -884,6 +1153,20 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\get_struct_event_size()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will be NO GREATER than sizeof(struct event) if you're running with
+  the same version of Libevent that your application was built with, but
+  otherwise might not.
+
+  Note that it might be SMALLER than sizeof(struct event) if some future
+  version of Libevent adds extra padding to the end of struct event.
+  We might do this to help ensure ABI-compatibility between different
+  versions of Libevent.
+
+  </details>
 
   **C implementation:** [event.c:2450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2450)
 
@@ -906,6 +1189,16 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\get_supported_methods()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions returns the event mechanism in order preferred by
+  Libevent.  Note that this list will include all backends that
+  Libevent has compiled-in support for, and will not necessarily check
+  your OS to see whether it has the required resources.
+
+  </details>
 
   **C implementation:** [event.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1104)
 
@@ -939,6 +1232,17 @@ An event associates a source with a handler and the base that services it.
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this will give you the version of the library that you're
+  currently linked against, not the version of the headers that you've
+  compiled against.
+
+  Functions for debugging
+
+  </details>
+
   **C implementation:** [event.c:3470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3470)
 
   Source: [event.c:3467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L3467) · [event.h:1407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1407)
@@ -957,6 +1261,19 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\get_version_number()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this will give you the version of the library that you're
+  currently linked against, not the version of the headers you've used to
+  compile.
+
+  The format uses one byte each for the major, minor, and patchlevel parts of
+  the version number.  The low-order byte is unused.  For example, version
+  2.0.1-alpha has a numeric representation of 0x02000100
+
+  </details>
+
   **C implementation:** [event.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3476)
 
   Source: [event.h:1419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1419) · [event.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1431)
@@ -974,6 +1291,21 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\init()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The event API needs to be initialized with event_init() before it can be
+  used.  Sets the global current base that gets used for events that have no
+  base associated with them.
+
+  deprecated: This function is deprecated because it replaces the "current"
+  event_base, and is totally unsafe for multithreaded use.  The replacement
+  is event_base_new().
+
+  see: event_base_set(), event_base_new()
+
+  </details>
 
   **C implementation:** [event.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-505)
 
@@ -996,6 +1328,19 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\initialized(input_ev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The event_initialized() function can be used to check if an event has been
+  initialized.
+
+  Warning: This function is only useful for distinguishing a zeroed-out
+  piece of memory from an initialized event, it can easily be confused by
+  uninitialized memory.  Thus, it should ONLY be used to distinguish an
+  initialized event from zero.
+
+  </details>
+
   **C implementation:** [event.c:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2424)
 
   Source: [event.h:1318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1318) · [event.h:1334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1334)
@@ -1013,6 +1358,21 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\loop(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function behaves like event_base_loop(), but uses the "current" base
+
+  not thread safe
+
+  deprecated: This function is deprecated because it uses the event base from
+  the last call to event_init, and is therefore not safe for multithreaded
+  use.  The replacement is event_base_loop().
+
+  see: event_base_loop(), event_init()
+
+  </details>
 
   **C implementation:** [event.c:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1931)
 
@@ -1032,6 +1392,20 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\loopbreak()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function behaves like event_base_loopbreakt(), except that it uses the
+  "current" base.
+
+  deprecated: This function is deprecated because it uses the event base from
+  the last call to event_init, and is therefore not safe for multithreaded
+  use.  The replacement is event_base_loopbreak().
+
+  see: event_base_loopbreak(), event_init()
+
+  </details>
+
   **C implementation:** [event.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1865)
 
   Source: [event_compat.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L122) · [event_compat.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L135)
@@ -1049,6 +1423,20 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\loopexit(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function behaves like event_base_loopexit(), except that it uses the
+  "current" base.
+
+  deprecated: This function is deprecated because it uses the event base from
+  the last call to event_init, and is therefore not safe for multithreaded
+  use.  The replacement is event_base_loopexit().
+
+  see: event_init, event_base_loopexit()
+
+  </details>
 
   **C implementation:** [event.c:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1851)
 
@@ -1071,6 +1459,47 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function event_new() returns a new event that can be used in
+  future calls to event_add() and event_del().  The fd and events
+  arguments determine which conditions will trigger the event; the
+  callback and callback_arg arguments tell Libevent what to do when the
+  event becomes active.
+
+  If events contains one of EV_READ, EV_WRITE, or EV_READ|EV_WRITE, then
+  fd is a file descriptor or socket that should get monitored for
+  readiness to read, readiness to write, or readiness for either operation
+  (respectively).  If events contains EV_SIGNAL, then fd is a signal
+  number to wait for.  If events contains none of those flags, then the
+  event can be triggered only by a timeout or by manual activation with
+  event_active(): In this case, fd must be -1.
+
+  The EV_PERSIST flag can also be passed in the events argument: it makes
+  event_add() persistent until event_del() is called.
+
+  The EV_ET flag is compatible with EV_READ and EV_WRITE, and supported
+  only by certain backends.  It tells Libevent to use edge-triggered
+  events.
+
+  The EV_TIMEOUT flag has no effect here.
+
+  It is okay to have multiple events all listening on the same fds; but
+  they must either all be edge-triggered, or all not be edge triggered.
+
+  When the event becomes active, the event loop will run the provided
+  callback function, with three arguments.  The first will be the provided
+  fd value.  The second will be a bitfield of the events that triggered:
+  EV_READ, EV_WRITE, or EV_SIGNAL.  Here the EV_TIMEOUT flag indicates
+  that a timeout occurred, and EV_ET indicates that an edge-triggered
+  event occurred.  The third event will be the callback_arg pointer that
+  you provide.
+
+  see: event_free(), event_add(), event_del(), event_assign()
+
+  </details>
+
   **C implementation:** [event.c:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2222)
 
   Source: [event.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1041) · [event.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1090)
@@ -1088,6 +1517,19 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  not threadsafe, event scheduled once.
+
+  deprecated: This function is obsolete, and has been replaced by
+  event_base_once(). Its use is deprecated because it relies on the
+  "current" base configured by event_init().
+
+  see: event_base_once()
+
+  </details>
 
   **C implementation:** [event.c:2056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2056)
 
@@ -1128,6 +1570,17 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\priority_init(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated because it is easily confused by
+  multiple calls to event_init(), and because it is not safe for
+  multithreaded use.  The replacement is event_base_priority_init().
+
+  see: event_base_priority_init()
+
+  </details>
+
   **C implementation:** [event.c:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1234)
 
   Source: [event_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L164) · [event_compat.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L174)
@@ -1148,6 +1601,16 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\priority_set(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set's the priority of an event - if an event is already scheduled
+  changing the priority is going to fail.
+
+  see: event_priority_init(), event_get_priority()
+
+  </details>
+
   **C implementation:** [event.c:2370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2370)
 
   Source: [event.c:2364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event.c#L2364) · [event.h:1481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1481)
@@ -1167,6 +1630,18 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\reinit(input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Some event mechanisms do not survive across fork.   The event base needs
+  to be reinitialized with the event_reinit() function.
+
+  reinitialize the event base after a fork
+
+  see: event_base_new()
+
+  </details>
 
   **C implementation:** [event.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-981)
 
@@ -1189,6 +1664,27 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\self_cbarg()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function event_new() takes a callback argument which is passed
+  to the event's callback function. To specify that the argument to be
+  passed to the callback function is the event that event_new() returns,
+  pass in the return value of event_self_cbarg() as the callback argument
+  for event_new().
+
+  For example:
+
+  struct event *ev = event_new(base, sock, events, callback, %event_self_cbarg());
+
+  For consistency with event_new(), it is possible to pass the return value
+  of this function as the callback argument for event_assign() – this
+  achieves the same result as passing the event in directly.
+
+  see: event_new(), event_assign()
+
+  </details>
+
   **C implementation:** [event.c:2202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2202)
 
   Source: [event.h:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1016) · [event.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1039)
@@ -1207,6 +1703,15 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: event_set() is not recommended for new code, because it requires
+  a subsequent call to event_base_set() to be safe under most circumstances.
+  Use event_assign() or event_new() instead.
+
+  </details>
+
   **C implementation:** [event.c:2193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2193)
 
   Source: [event_compat.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L176) · [event_compat.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event_compat.h#L184)
@@ -1224,6 +1729,20 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\set_fatal_callback(input_cb)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  By default, Libevent will call exit(1) if a programming error makes it
+  impossible to continue correct operation.  This function allows you to supply
+  another callback instead.  Note that if the function is ever invoked,
+  something is wrong with your program, or with Libevent: any subsequent calls
+  to Libevent may result in undefined behavior.
+
+  Libevent will (almost) always log an EVENT_LOG_ERR message before calling
+  this function; look at the last log message to see why Libevent has died.
+
+  </details>
 
   **C implementation:** [log.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-84)
 
@@ -1261,6 +1780,26 @@ An event associates a source with a handler and the base that services it.
   net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usually, Libevent uses the standard libc functions malloc, realloc, and
+  free to allocate memory.  Passing replacements for those functions to
+  event_set_mem_functions() overrides this behavior.
+
+  Note that all memory returned from Libevent will be allocated by the
+  replacement functions rather than by malloc() and realloc().  Thus, if you
+  have replaced those functions, it will not be appropriate to free() memory
+  that you get from Libevent.  Instead, you must use the free_fn replacement
+  that you provided.
+
+  Note also that if you are going to call this function, you should do so
+  before any call to any Libevent function that does allocation.
+  Otherwise, those functions will allocate their memory using malloc(), but
+  then later free it using your provided free_fn.
+
+  </details>
+
   **C implementation:** [event.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3585)
 
   Source: [event.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1516) · [event.h:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1539)
@@ -1278,6 +1817,23 @@ An event associates a source with a handler and the base that services it.
   ```lm2
   net\event\libevent\libevent_global_shutdown()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function does not free developer-controlled resources like
+  event_bases, events, bufferevents, listeners, and so on.  It only releases
+  resources like global locks that there is no other way to free.
+
+  It is not actually necessary to call this function before exit: every
+  resource that it frees would be released anyway on exit.  It mainly exists
+  so that resource-leak debugging tools don't see Libevent as holding
+  resources at exit.
+
+  You should only call this function when no other Libevent functions will
+  be invoked -- e.g., when cleanly exiting a program.
+
+  </details>
 
   **C implementation:** [event.c:3946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3946)
 
@@ -1307,6 +1863,14 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_active_by_fd(input_base input_fd input_events)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function activates pending events only.  Events which have not been
+  added will not become active.
+
+  </details>
+
   **C implementation:** [event.c:3840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3840)
 
   Source: [event.h:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1562) · [event.h:1573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1573)
@@ -1328,6 +1892,17 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_dispatch(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This loop will run the event base until either there are no more pending or
+  active, or until something calls event_base_loopbreak() or
+  event_base_loopexit().
+
+  see: event_base_loop()
+
+  </details>
+
   **C implementation:** [event.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1829)
 
   Source: [event.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L359) · [event.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L373)
@@ -1345,6 +1920,14 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_dump_events(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is intended for debugging; its format is not guaranteed to be the same
+  between libevent versions.
+
+  </details>
 
   **C implementation:** [event.c:3828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3828)
 
@@ -1367,6 +1950,26 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_foreach_event(input_base input_fn input_arg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The callback must not call any function that modifies the event base, that
+  modifies any event in the event base, or that adds or removes any event to
+  the event base.  Doing so is unsupported and will lead to undefined
+  behavior -- likely, to crashes.
+
+  event_base_foreach_event() holds a lock on the event_base() for the whole
+  time it's running: slow callbacks are not advisable.
+
+  Note that Libevent adds some events of its own to make pieces of its
+  functionality work.  You must not assume that the only events you'll
+  encounter will be the ones you added yourself.
+
+  The callback function must return 0 to continue iteration, or some other
+  integer to stop iterating.
+
+  </details>
+
   **C implementation:** [event.c:3813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3813)
 
   Source: [event.h:1592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1592) · [event.h:1618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1618)
@@ -1384,6 +1987,17 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_free(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this function will not close any fds or free any memory passed
+  to event_new as the argument to callback.
+
+  If there are any pending finalizer callbacks, this function will invoke
+  them.
+
+  </details>
 
   **C implementation:** [event.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-955)
 
@@ -1420,6 +2034,13 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_get_features(input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: event_method_feature
+
+  </details>
 
   **C implementation:** [event.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-564)
 
@@ -1481,6 +2102,13 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_get_npriorities(input_eb)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: event_base_priority_init()
+
+  </details>
+
   **C implementation:** [event.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1280)
 
   Source: [event.h:1471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1471) · [event.h:1479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1479)
@@ -1513,6 +2141,21 @@ A base retains registrations and dispatches ready events.
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Since event base has some internal events added to make some of its
+  functionalities work, EVENT_BASE_COUNT_ADDED may return more than the
+  number of events you added using event_add().
+
+  If you pass EVENT_BASE_COUNT_ACTIVE and EVENT_BASE_COUNT_ADDED together, an
+  active event will be counted twice. However, this might not be the case in
+  future libevent versions.  The return value is an indication of the work
+  load, but the user shouldn't rely on the exact value as this may change in
+  the future.
+
+  </details>
+
   **C implementation:** [event.c:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1294)
 
   Source: [event.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L422) · [event.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L441)
@@ -1531,6 +2174,14 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_get_running_event(input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The behavior of this function is not defined when called from outside the
+  callback function for an event.
+
+  </details>
+
   **C implementation:** [event.c:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2208)
 
   Source: [event.h:1309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1309) · [event.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1316)
@@ -1548,6 +2199,17 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_gettimeofday_cached(input_base input_tv)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Generally, this value will only be cached while actually
+  processing event callbacks, and may be very inaccurate if your
+  callbacks take a long time to execute.
+
+  Returns 0 on success, negative on failure.
+
+  </details>
 
   **C implementation:** [event.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-438)
 
@@ -1570,6 +2232,17 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_got_break(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will return true for an event_base at every point after
+  event_base_loopbreak() is called, until the event loop is next entered.
+
+  see: event_base_loopbreak()
+  see: event_base_got_exit()
+
+  </details>
+
   **C implementation:** [event.c:1909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1909)
 
   Source: [event.h:897](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L897) · [event.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L910)
@@ -1590,6 +2263,17 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_got_exit(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will return true for an event_base at every point after
+  event_loopexit() is called, until the event loop is next entered.
+
+  see: event_base_loopexit()
+  see: event_base_got_break()
+
+  </details>
 
   **C implementation:** [event.c:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1919)
 
@@ -1612,6 +2296,21 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_loop(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a more flexible version of event_base_dispatch().
+
+  By default, this loop will run the event base until either there are no more
+  pending or active events, or until something calls event_base_loopbreak() or
+  event_base_loopexit().  You can override this behavior with the 'flags'
+  argument.
+
+  see: event_base_loopexit(), event_base_dispatch(), EVLOOP_ONCE,
+  EVLOOP_NONBLOCK
+
+  </details>
+
   **C implementation:** [event.c:1937](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1937)
 
   Source: [event.h:807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L807) · [event.h:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L826)
@@ -1631,6 +2330,19 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_loopbreak(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  event_base_loop() will abort the loop after the next event is completed;
+  event_base_loopbreak() is typically invoked from this event's callback.
+  This behavior is analogous to the "break;" statement.
+
+  Subsequent invocations of event_base_loop() will proceed normally.
+
+  see: event_base_loopexit()
+
+  </details>
 
   **C implementation:** [event.c:1871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1871)
 
@@ -1652,6 +2364,23 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_loopcontinue(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calling this function makes the currently active event_base_loop()
+  start the loop over again (scanning for new events) after the current
+  event callback finishes.  If the event loop is not running, this
+  function has no effect.
+
+  event_base_loopbreak() is typically invoked from this event's callback.
+  This behavior is analogous to the "continue;" statement.
+
+  Subsequent invocations of event loop will proceed normally.
+
+  see: event_base_loopbreak()
+
+  </details>
+
   **C implementation:** [event.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1890)
 
   Source: [event.h:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L862) · [event.h:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L880)
@@ -1672,6 +2401,19 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_loopexit(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The next event_base_loop() iteration after the given timer expires will
+  complete normally (handling all queued events) then exit without
+  blocking for events again.
+
+  Subsequent invocations of event_base_loop() will proceed normally.
+
+  see: event_base_loopbreak()
+
+  </details>
+
   **C implementation:** [event.c:1858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1858)
 
   Source: [event.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L828) · [event.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L844)
@@ -1691,6 +2433,13 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_new()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: event_base_free(), event_base_new_with_config()
+
+  </details>
 
   **C implementation:** [event.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-520)
 
@@ -1713,6 +2462,17 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_new_with_config(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use event_base_new_with_config() to initialize a new event base, taking
+  the specified configuration under consideration.  The configuration object
+  can currently be used to avoid certain event notification mechanisms.
+
+  see: event_base_new(), event_base_free(), event_init(), event_assign()
+
+  </details>
+
   **C implementation:** [event.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-605)
 
   Source: [event.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L665) · [event.h:678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L678)
@@ -1732,6 +2492,21 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function event_base_once() is similar to event_new().  However, it
+  schedules a callback to be called exactly once, and does not require the
+  caller to prepare an event structure.
+
+  Note that in Libevent 2.0 and earlier, if the event is never triggered, the
+  internal memory used to hold it will never be freed.  In Libevent 2.1,
+  the internal memory will get freed by event_base_free() if the event
+  is never triggered.  The 'arg' value, however, will not get freed in either
+  case--you'll need to free that on your own if you want it to go away.
+
+  </details>
 
   **C implementation:** [event.c:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2065)
 
@@ -1753,6 +2528,32 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_priority_init(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  By default Libevent schedules all active events with the same priority.
+  However, some time it is desirable to process some events with a higher
+  priority than others.  For that reason, Libevent supports strict priority
+  queues.  Active events with a lower priority are always processed before
+  events with a higher priority.
+
+  The number of different priorities can be set initially with the
+  event_base_priority_init() function.  This function should be called
+  before the first call to event_base_dispatch().  The
+  event_priority_set() function can be used to assign a priority to an
+  event.  By default, Libevent assigns the middle priority to all events
+  unless their priority is explicitly set.
+
+  Note that urgent-priority events can starve less-urgent events: after
+  running all urgent-priority callbacks, Libevent checks for more urgent
+  events again, before running less-urgent events.  Less-urgent events
+  will not have their callbacks run until there are no events more urgent
+  than them that want to be active.
+
+  see: event_priority_set()
+
+  </details>
+
   **C implementation:** [event.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1240)
 
   Source: [event.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1441) · [event.h:1469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1469)
@@ -1773,6 +2574,13 @@ A base retains registrations and dispatches ready events.
   net\event\libevent\base_set(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The event to be associated must not be currently active or pending.
+
+  </details>
+
   **C implementation:** [event.c:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2178)
 
   Source: [event.h:777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L777) · [event.h:787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L787)
@@ -1792,6 +2600,19 @@ A base retains registrations and dispatches ready events.
   ```lm2
   net\event\libevent\base_update_cache_time(input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can use this function is useful for selectively increasing
+  the accuracy of the cached time value in 'base' during callbacks
+  that take a long time to execute.
+
+  This function has no effect if the base is currently not in its
+  event loop, or if timeval caching is disabled via
+  EVENT_BASE_FLAG_NO_CACHE_TIME.
+
+  </details>
 
   **C implementation:** [event.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-475)
 
@@ -1838,6 +2659,15 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evtag_encode_int(input_evbuf input_number)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  We encode integers by nybbles; the first nibble contains the number
+  of significant nibbles - 1;  this allows us to encode up to 64-bit
+  integers.  This function is byte-order independent.
+
+  </details>
 
   **C implementation:** [event_tagging.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-157)
 
@@ -1890,6 +2720,13 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  tag number: one byte; length: var bytes; payload: var bytes
+
+  </details>
 
   **C implementation:** [event_tagging.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-262)
 
@@ -2045,6 +2882,15 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns an error if the payload length is above INT_MAX.
+
+  just unmarshals the header and returns the length of the remaining data
+
+  </details>
+
   **C implementation:** [event_tagging.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-443)
 
   Source: [event_tagging.c:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/event_tagging.c#L440) · [tag.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/tag.h#L64)
@@ -2113,6 +2959,14 @@ Error codes and text describe operation outcomes; capability information helps s
   net\event\libevent\evthread_enable_lock_debugging()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you're going to call this function, you must do so before any locks are
+  allocated.
+
+  </details>
+
   **C implementation:** [evthread.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-318)
 
   Source: [thread.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L221) · [thread.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L228)
@@ -2130,6 +2984,13 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evthread_enable_lock_debuging()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  misspelled version for backward compatibility
+
+  </details>
 
   **C implementation:** [evthread.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-312)
 
@@ -2163,6 +3024,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You shouldn't need to call this by hand; configuring the base with thread
+  support should be necessary and sufficient.
+
+  </details>
+
   **C implementation:** [event.c:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-3632)
 
   Source: [thread.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L238) · [thread.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/thread.h#L247)
@@ -2180,6 +3049,15 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evthread_set_condition_callbacks(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that if you're using Windows or the Pthreads threading library, you
+  probably shouldn't call this function; instead, use
+  evthread_use_windows_threads() or evthread_use_pthreads() if you can.
+
+  </details>
 
   **C implementation:** [evthread.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-136)
 
@@ -2216,6 +3094,15 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\event\libevent\evthread_set_lock_callbacks(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that if you're using Windows or the Pthreads threading library, you
+  probably shouldn't call this function; instead, use
+  evthread_use_windows_threads() or evthread_use_posix_threads() if you can.
+
+  </details>
 
   **C implementation:** [evthread.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-93)
 
@@ -2416,6 +3303,13 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set up a struct evutil_monotonic_timer for initial use
+
+  </details>
+
   **C implementation:** [evutil_time.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-279)
 
   Source: [evutil_time.c:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L275) · [util.h:357](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L357)
@@ -2529,6 +3423,20 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Recognized formats are:
+  - [IPv6Address]:port
+  - [IPv6Address]
+  - IPv6Address
+  - IPv4Address:port
+  - IPv4Address
+
+  If no port is specified, the port in the output is set to 0.
+
+  </details>
+
   **C implementation:** [evutil.c:2141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2141)
 
   Source: [util.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L626) · [util.h:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L647)
@@ -2571,6 +3479,20 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You should almost never need to call this function; it should be
+  sufficient to invoke evutil_secure_rng_init(), or let Libevent take
+  care of calling evutil_secure_rng_init() on its own.
+
+  If you call this function as a _replacement_ for the regular
+  entropy sources, then you need to be sure that your input
+  contains a fairly large amount of strong entropy.  Doing so is
+  notoriously hard: most people who try get it wrong.  Watch out!
+
+  </details>
+
   **C implementation:** [evutil_rand.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-195)
 
   Source: [util.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L866) · [util.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L881)
@@ -2602,6 +3524,18 @@ Settings control subsequent work; a callback connects an event to an application
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Current versions of Libevent use an ARC4-based random number generator,
+  seeded using the platform's entropy source (/dev/urandom on Unix-like
+  systems; CryptGenRandom on Windows).  This is not actually as secure as it
+  should be: ARC4 is a pretty lousy cipher, and the current implementation
+  provides only rudimentary prediction- and backtracking-resistance.  Don't
+  use this for serious cryptographic applications.
+
+  </details>
+
   **C implementation:** [evutil_rand.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-188)
 
   Source: [util.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L818) · [util.h:828](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L828)
@@ -2620,6 +3554,23 @@ Settings control subsequent work; a callback connects an event to an application
   net\event\libevent\evutil_secure_rng_init()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is okay to call this function more than once; it will still return
+  0 if the RNG has been successfully seeded and -1 if it can't be
+  seeded.
+
+  Ordinarily you don't need to call this function from your own code;
+  Libevent will seed the RNG itself the first time it needs good random
+  numbers.  You only need to call it if (a) you want to double-check
+  that one of the seeding methods did succeed, or (b) you plan to drop
+  the capability to seed (by chrooting, or dropping capabilities, or
+  whatever), and you want to make sure that seeding happens before your
+  program loses the ability to do it.
+
+  </details>
+
   **C implementation — source variants:** [evutil_rand.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-53) · [evutil_rand.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-169)
 
   Source: [util.h:830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L830) · [util.h:847](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L847)
@@ -2637,6 +3588,27 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function BEFORE calling any other initialization or RNG
+  functions.
+
+  (This string will _NOT_ be copied internally. Do not free it while any
+  user of the secure RNG might be running. Don't pass anything other than a
+  real /dev/...random device file here, or you might lose security.)
+
+  This API is unstable, and might change in a future libevent version.
+
+  This file has our secure PRNG code.  On platforms that have arc4random(),
+  we just use that.  Otherwise, we include arc4random.c as a bunch of static
+  functions, and wrap it lightly.  We don't expose the arc4random*() APIs
+  because A) they aren't in our namespace, and B) it's not nice to name your
+  APIs after their implementations.  We keep them in a separate file
+  so that other people can rip it out and use it for whatever.
+
+  </details>
 
   **C implementation — source variants:** [evutil_rand.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-47) · [evutil_rand.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_rand.c&lang=en#line-158)
 

@@ -91,6 +91,21 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\inih\ini_parse(input_filename input_handler input_user)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For each name=value pair parsed, call handler function with given user
+  pointer as well as section, name, and value (data only valid for duration
+  of handler call). Handler should return nonzero on success, zero on error.
+
+  Returns 0 on success, line number of first error on parse error (doesn't
+  stop on first error), -1 on file open error, -2 on memory allocation error
+  (only when INI_USE_STACK is zero), or -3 on file read error.
+
+  See documentation in header file.
+
+  </details>
+
   **C implementation:** [ini.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-280)
 
   Source: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L279) · [ini.h:69](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L69)
@@ -108,6 +123,13 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   ```lm2
   document\config\inih\ini_parse_file(input_file input_handler input_user)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See documentation in header file.
+
+  </details>
 
   **C implementation:** [ini.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-273)
 
@@ -127,6 +149,13 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See documentation in header file.
+
+  </details>
+
   **C implementation:** [ini.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-95)
 
   Source: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.c#L94) · [ini.h:88](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176241f9da136454789/ini.h#L88)
@@ -144,6 +173,13 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   ```lm2
   document\config\inih\ini_parse_string(input_string input_handler input_user)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See documentation in header file.
+
+  </details>
 
   **C implementation:** [ini.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-321)
 
@@ -176,6 +212,13 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
   ```
 
   Success returns 0. A positive result identifies a line with an error. A negative result indicates a failure during reading or processing.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See documentation in header file.
+
+  </details>
 
   **C implementation:** [ini.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-326)
 

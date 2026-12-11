@@ -97,6 +97,13 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Converts the current assert state into a test result
+
+  </details>
+
   **C implementation:** [SDL_test_assert.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=en#line-144)
 
   Source: [SDL_test_assert.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_assert.c#L141) · [SDL_test_assert.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_assert.h#L86)
@@ -114,6 +121,14 @@ Assertions distinguish data types, precision and expected relationships; failure
   ```lm2
   code\test\sdl\SDLTest_LogAssertSummary()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Logs summary of all assertions (total, pass, fail) since last reset
+  as INFO (failed==0) or ERROR (failed > 0).
+
+  </details>
 
   **C implementation:** [SDL_test_assert.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=en#line-130)
 
@@ -239,6 +254,13 @@ Supporting methods display results and information in a test application.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The font currently only supports characters in the Basic Latin and Latin-1 Supplement sets.
+
+  </details>
+
   **C implementation:** [SDL_test_font.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=en#line-35)
 
   Source: [SDL_test_font.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L59) · [SDL_test_font.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L71)
@@ -252,6 +274,19 @@ Supporting methods display results and information in a test application.
   Add text to a multi-line text output window
 
   **Call form `SDLTest_TextWindowAddText`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Adds UTF-8 text to the end of the current text. The newline character starts a
+  new line of text. The backspace character deletes the last character or, if the
+  line is empty, deletes the line and goes to the end of the previous line.
+
+  ...  additional parameters matching % tokens in the `fmt` string, if any
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_test_font.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=en#line-74)
 
@@ -271,6 +306,17 @@ Supporting methods display results and information in a test application.
   code\test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Adds UTF-8 text to the end of the current text. The newline character starts a
+  new line of text. The backspace character deletes the last character or, if the
+  line is empty, deletes the line and goes to the end of the previous line.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_test_font.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=en#line-86)
 
   Source: [SDL_test_font.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L125) · [SDL_test_font.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L138)
@@ -288,6 +334,13 @@ Supporting methods display results and information in a test application.
   ```lm2
   code\test\sdl\SDLTest_TextWindowClear(input_textwin)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_test_font.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=en#line-135)
 
@@ -309,6 +362,13 @@ Supporting methods display results and information in a test application.
   code\test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_test_font.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=en#line-40)
 
   Source: [SDL_test_font.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L84) · [SDL_test_font.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L96)
@@ -327,6 +387,13 @@ Supporting methods display results and information in a test application.
   code\test\sdl\SDLTest_TextWindowDestroy(input_textwin)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_test_font.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=en#line-148)
 
   Source: [SDL_test_font.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L149) · [SDL_test_font.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_font.h#L156)
@@ -344,6 +411,15 @@ Supporting methods display results and information in a test application.
   ```lm2
   code\test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function should be called every frame to display the text
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_test_font.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=en#line-62)
 
@@ -436,6 +512,13 @@ A runner defines the start, execution and completion of a set of checks.
   code\test\sdl\SDLTest_CommonDestroyState(input_state)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You should call SDL_Quit() before calling this function.
+
+  </details>
+
   **C implementation:** [SDL_test_common.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-779)
 
   Source: [SDL_test_common.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L186) · [SDL_test_common.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L193)
@@ -473,6 +556,13 @@ A runner defines the start, execution and completion of a set of checks.
   ```lm2
   code\test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does _not_ free anything in `event`.
+
+  </details>
 
   **C implementation:** [SDL_test_common.c:2284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-2284)
 
@@ -512,6 +602,16 @@ A runner defines the start, execution and completion of a set of checks.
   code\test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This logs the appropriate command line options for the subsystems in use
+  plus other common options, and then any application-specific options.
+  This uses the SDL_Log() function and splits up output to be friendly to
+  80-character-wide terminals.
+
+  </details>
+
   **C implementation:** [SDL_test_common.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-801)
 
   Source: [SDL_test_common.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L206) · [SDL_test_common.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_common.h#L218)
@@ -550,6 +650,13 @@ A runner defines the start, execution and completion of a set of checks.
   code\test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_test_compare.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=en#line-250)
 
   Source: [SDL_test_compare.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L57) · [SDL_test_compare.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_compare.h#L69)
@@ -569,6 +676,13 @@ A runner defines the start, execution and completion of a set of checks.
   ```lm2
   code\test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compare surfaces
+
+  </details>
 
   **C implementation:** [SDL_test_compare.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=en#line-37)
 
@@ -606,6 +720,13 @@ A runner defines the start, execution and completion of a set of checks.
   ```lm2
   code\test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Complete CRC32 calculation on a memory block
+
+  </details>
 
   **C implementation:** [SDL_test_crc32.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=en#line-68)
 
@@ -660,6 +781,13 @@ A runner defines the start, execution and completion of a set of checks.
   ```lm2
   code\test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start crc calculation
+
+  </details>
 
   **C implementation:** [SDL_test_crc32.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=en#line-87)
 
@@ -716,6 +844,16 @@ A runner defines the start, execution and completion of a set of checks.
   ```lm2
   code\test\sdl\SDLTest_Crc32Init(input_crcContext)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: The function initializes the crc table required for all crc calculations.
+
+  Used by the test execution component.
+  Original source code contributed by A. Schiffler for GSOC project.
+
+  </details>
 
   **C implementation:** [SDL_test_crc32.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=en#line-30)
 
@@ -777,6 +915,16 @@ A runner defines the start, execution and completion of a set of checks.
   code\test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Execute a test suite using the given run seed and execution key.
+
+  The filter string is matched to the suite name (full comparison) to select a single suite,
+  or if no suite matches, it is matched to the test names (full comparison) to select a single test.
+
+  </details>
+
   **C implementation:** [SDL_test_harness.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=en#line-357)
 
   Source: [SDL_test_harness.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_harness.c#L347) · [SDL_test_harness.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_harness.h#L136)
@@ -828,6 +976,13 @@ A runner defines the start, execution and completion of a set of checks.
   ```lm2
   code\test\sdl\SDLTest_LogAllocations()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This can be called after SDL_Quit()
+
+  </details>
 
   **C implementation:** [SDL_test_memory.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_memory.c&lang=en#line-359)
 
@@ -893,6 +1048,14 @@ A runner defines the start, execution and completion of a set of checks.
   code\test\sdl\SDLTest_Md5Final(input_mdContext)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The routine MD5Final terminates the message-digest computation and
+  ends with the desired message digest in mdContext->digest[0...15].
+
+  </details>
+
   **C implementation:** [SDL_test_md5.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=en#line-186)
 
   Source: [SDL_test_md5.c:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_md5.c#L181) · [SDL_test_md5.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h#L105)
@@ -910,6 +1073,14 @@ A runner defines the start, execution and completion of a set of checks.
   ```lm2
   code\test\sdl\SDLTest_Md5Init(input_mdContext)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The routine MD5Init initializes the message-digest context
+  mdContext. All fields are set to zero.
+
+  </details>
 
   **C implementation:** [SDL_test_md5.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=en#line-111)
 
@@ -929,6 +1100,15 @@ A runner defines the start, execution and completion of a set of checks.
   code\test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The routine MD5Update updates the message-digest context to
+  account for the presence of each of the characters inBuf[0..inLen-1]
+  in the message whose digest is being computed.
+
+  </details>
+
   **C implementation:** [SDL_test_md5.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_md5.c&lang=en#line-134)
 
   Source: [SDL_test_md5.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/test/SDL_test_md5.c#L128) · [SDL_test_md5.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_md5.h#L91)
@@ -946,6 +1126,13 @@ A runner defines the start, execution and completion of a set of checks.
   ```lm2
   code\test\sdl\SDLTest_PrintEvent(input_event)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is automatically called by SDLTest_CommonEvent() as needed.
+
+  </details>
 
   **C implementation:** [SDL_test_common.c:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-1656)
 
@@ -965,6 +1152,13 @@ A runner defines the start, execution and completion of a set of checks.
   code\test\sdl\SDLTest_RandFillAllocations()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This implicitly calls SDLTest_TrackAllocations()
+
+  </details>
+
   **C implementation:** [SDL_test_memory.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_memory.c&lang=en#line-352)
 
   Source: [SDL_test_memory.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L46) · [SDL_test_memory.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_memory.h#L51)
@@ -982,6 +1176,13 @@ A runner defines the start, execution and completion of a set of checks.
   ```lm2
   code\test\sdl\SDLTest_TrackAllocations()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This should be called before any other SDL functions for complete tracking coverage
+
+  </details>
 
   **C implementation:** [SDL_test_memory.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_memory.c&lang=en#line-289)
 
@@ -1010,6 +1211,13 @@ Generators prepare assertion values and exercise different input cases.
   ```lm2
   code\test\sdl\SDLTest_FuzzerInit(input_execKey)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: doxygen documentation markup for functions is in the header file.
+
+  </details>
 
   **C implementation:** [SDL_test_fuzzer.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-46)
 
@@ -1051,6 +1259,13 @@ Generators prepare assertion values and exercise different input cases.
   code\test\sdl\SDLTest_RandomAsciiString()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: Returned string needs to be deallocated.
+
+  </details>
+
   **C implementation:** [SDL_test_fuzzer.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-449)
 
   Source: [SDL_test_fuzzer.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L321) · [SDL_test_fuzzer.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L330)
@@ -1083,6 +1298,13 @@ Generators prepare assertion values and exercise different input cases.
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: Returned string needs to be deallocated.
+
+  </details>
+
   **C implementation:** [SDL_test_fuzzer.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-470)
 
   Source: [SDL_test_fuzzer.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L345) · [SDL_test_fuzzer.h:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L356)
@@ -1102,6 +1324,13 @@ Generators prepare assertion values and exercise different input cases.
   ```lm2
   code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: Returned string needs to be deallocated.
+
+  </details>
 
   **C implementation:** [SDL_test_fuzzer.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-454)
 
@@ -1199,6 +1428,17 @@ Generators prepare assertion values and exercise different input cases.
   code\test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage examples:
+  RandomSint16BoundaryValue(-10, 20, true) returns -11, -10, 19 or 20
+  RandomSint16BoundaryValue(-100, -10, false) returns -101 or -9
+  RandomSint16BoundaryValue(SINT16_MIN, 99, false) returns 100
+  RandomSint16BoundaryValue(SINT16_MIN, SINT16_MAX, false) returns SINT16_MIN (== error value) with error set
+
+  </details>
+
   **C implementation:** [SDL_test_fuzzer.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-374)
 
   Source: [SDL_test_fuzzer.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L245) · [SDL_test_fuzzer.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L264)
@@ -1238,6 +1478,17 @@ Generators prepare assertion values and exercise different input cases.
   ```lm2
   code\test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage examples:
+  RandomSint32BoundaryValue(-10, 20, true) returns -11, -10, 19 or 20
+  RandomSint32BoundaryValue(-100, -10, false) returns -101 or -9
+  RandomSint32BoundaryValue(SINT32_MIN, 99, false) returns 100
+  RandomSint32BoundaryValue(SINT32_MIN, SINT32_MAX, false) returns SINT32_MIN (== error value)
+
+  </details>
 
   **C implementation:** [SDL_test_fuzzer.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-384)
 
@@ -1279,6 +1530,17 @@ Generators prepare assertion values and exercise different input cases.
   code\test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage examples:
+  RandomSint64BoundaryValue(-10, 20, true) returns -11, -10, 19 or 20
+  RandomSint64BoundaryValue(-100, -10, false) returns -101 or -9
+  RandomSint64BoundaryValue(SINT64_MIN, 99, false) returns 100
+  RandomSint64BoundaryValue(SINT64_MIN, SINT64_MAX, false) returns SINT64_MIN (== error value) and error set
+
+  </details>
+
   **C implementation:** [SDL_test_fuzzer.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-399)
 
   Source: [SDL_test_fuzzer.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L287) · [SDL_test_fuzzer.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L306)
@@ -1318,6 +1580,17 @@ Generators prepare assertion values and exercise different input cases.
   ```lm2
   code\test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage examples:
+  RandomSint8BoundaryValue(-10, 20, true) returns -11, -10, 19 or 20
+  RandomSint8BoundaryValue(-100, -10, false) returns -101 or -9
+  RandomSint8BoundaryValue(SINT8_MIN, 99, false) returns 100
+  RandomSint8BoundaryValue(SINT8_MIN, SINT8_MAX, false) returns SINT8_MIN (== error value) with error set
+
+  </details>
 
   **C implementation:** [SDL_test_fuzzer.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-364)
 
@@ -1359,6 +1632,17 @@ Generators prepare assertion values and exercise different input cases.
   code\test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage examples:
+  RandomUint16BoundaryValue(10, 20, true) returns 10, 11, 19 or 20
+  RandomUint16BoundaryValue(1, 20, false) returns 0 or 21
+  RandomUint16BoundaryValue(0, 99, false) returns 100
+  RandomUint16BoundaryValue(0, 0xFFFF, false) returns 0 (error set)
+
+  </details>
+
   **C implementation:** [SDL_test_fuzzer.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-247)
 
   Source: [SDL_test_fuzzer.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L161) · [SDL_test_fuzzer.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L180)
@@ -1398,6 +1682,17 @@ Generators prepare assertion values and exercise different input cases.
   ```lm2
   code\test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage examples:
+  RandomUint32BoundaryValue(10, 20, true) returns 10, 11, 19 or 20
+  RandomUint32BoundaryValue(1, 20, false) returns 0 or 21
+  RandomUint32BoundaryValue(0, 99, false) returns 100
+  RandomUint32BoundaryValue(0, 0xFFFFFFFF, false) returns 0 (with error set)
+
+  </details>
 
   **C implementation:** [SDL_test_fuzzer.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-256)
 
@@ -1439,6 +1734,17 @@ Generators prepare assertion values and exercise different input cases.
   code\test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage examples:
+  RandomUint64BoundaryValue(10, 20, true) returns 10, 11, 19 or 20
+  RandomUint64BoundaryValue(1, 20, false) returns 0 or 21
+  RandomUint64BoundaryValue(0, 99, false) returns 100
+  RandomUint64BoundaryValue(0, 0xFFFFFFFFFFFFFFFF, false) returns 0 (with error set)
+
+  </details>
+
   **C implementation:** [SDL_test_fuzzer.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-269)
 
   Source: [SDL_test_fuzzer.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L203) · [SDL_test_fuzzer.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_test_fuzzer.h#L222)
@@ -1478,6 +1784,17 @@ Generators prepare assertion values and exercise different input cases.
   ```lm2
   code\test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage examples:
+  RandomUint8BoundaryValue(10, 20, true) returns 10, 11, 19 or 20
+  RandomUint8BoundaryValue(1, 20, false) returns 0 or 21
+  RandomUint8BoundaryValue(0, 99, false) returns 100
+  RandomUint8BoundaryValue(0, 255, false) returns 0 (error set)
+
+  </details>
 
   **C implementation:** [SDL_test_fuzzer.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-238)
 

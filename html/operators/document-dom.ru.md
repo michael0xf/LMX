@@ -52,6 +52,13 @@
   document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте instance parser Hubbub
+
+  </details>
+
   **Реализация C:** [parser.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-877)
 
   Источник: [parser.c:868](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L868) · [parser.h:73](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L73)
@@ -71,6 +78,13 @@
   ```lm2
   document\dom\libdom\dom_hubbub_parser_completed(input_parser)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Уведомить parser о завершении синтаксического анализа
+
+  </details>
 
   **Реализация C:** [parser.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1039)
 
@@ -130,6 +144,13 @@
   document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить кодировку
+
+  </details>
+
   **Реализация C:** [parser.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1062)
 
   Источник: [parser.c:1055](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.c#L1055) · [parser.h:93](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/bindings/hubbub/parser.h#L93)
@@ -167,6 +188,13 @@
   ```lm2
   document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Анализ данных с помощью parser Hubbub
+
+  </details>
 
   **Реализация C:** [parser.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1019)
 
@@ -438,6 +466,26 @@
 
   При вызове `run` получим значение типа `dom_attr_type`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти API определены для того, чтобы в HTML и других модулях DOM были некоторые атрибуты, type которых не DOMString, а uint32_t или boolean. Для этих type атрибутов клиенты должны вызвать один из следующих API, чтобы установить его.
+
+  При создании узла Attr его type не задан, и его можно преобразовать в любой из четырех type. Как только type будет зафиксирован вызовом любого из четырех
+  API:
+  dom_attr_set_value
+  dom_attr_set_integer
+  dom_attr_set_short
+  dom_attr_set_bool
+  it нельзя изменить в будущем.
+
+  Для атрибутов целого/короткого type/bool мы не предоставляем их строковое представление, поэтому при вызове dom_attr_get_value для этих трех type узлов атрибутов вы всегда будете получать пустой dom_string.
+  Если вы хотите что-то сделать с узлом Attr, вы должны сначала узнать его type, вызвав dom_attr_get_type, прежде чем вы решите вызывать другие function dom_attr_get_*.
+
+  Получить type узла Attr
+
+  </details>
+
   **Реализация C:** [attr.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-193)
 
   Источник: [attr.c:187](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/attr.c#L187) · [attr.h:113](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/attr.h#L113)
@@ -487,6 +535,13 @@
   ```lm2
   document\dom\libdom\dom_attr_mark_readonly(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите узел как атрибут только для чтения.
+
+  </details>
 
   **Реализация C:** [attr.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-404)
 
@@ -583,6 +638,13 @@
   ```lm2
   document\dom\libdom\dom_namespace_finalise()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Завершение компонента namespace
+
+  </details>
 
   **Реализация C:** [namespace.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fnamespace.c&lang=ru#line-85)
 
@@ -712,6 +774,13 @@
   document\dom\libdom\dom_string_at(input_str input_index input_ch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите символ UCS4 по index позиции.
+
+  </details>
+
   **Реализация C:** [string.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-493)
 
   Источник: [string.c:486](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L486) · [string.h:81](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L81)
@@ -771,6 +840,13 @@
   ```lm2
   document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Без учета регистра сравнить string DOM с lwc_string
+
+  </details>
 
   **Реализация C:** [string.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-344)
 
@@ -962,6 +1038,13 @@
   document\dom\libdom\dom_string_intern(input_str input_lwcstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сделать dom_string интернированным
+
+  </details>
+
   **Реализация C:** [string.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-173)
 
   Источник: [string.c:166](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L166) · [string.h:49](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L49)
@@ -1035,6 +1118,13 @@
   ```lm2
   document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чувствительно к регистру сравнивайте string DOM со string lwc_string.
+
+  </details>
 
   **Реализация C:** [string.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-309)
 
@@ -1138,6 +1228,15 @@
   document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразовать данную string в нижний регистр
+
+  примечание: прямо сейчас вернет DOM_NOT_SUPPORTED_ERR, если ascii_only имеет значение false.
+
+  </details>
+
   **Реализация C:** [string.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-977)
 
   Источник: [string.c:966](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L966) · [string.h:109](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L109)
@@ -1157,6 +1256,15 @@
   ```lm2
   document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразовать данную string в верхний регистр
+
+  примечание: прямо сейчас вернет DOM_NOT_SUPPORTED_ERR, если ascii_only имеет значение false.
+
+  </details>
 
   **Реализация C:** [string.c:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-931)
 

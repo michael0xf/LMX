@@ -92,6 +92,19 @@
   text\sdl\GUIDToString(input_guid input_pszGUID input_cbGUID)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  преобразовать руководство в печатную string
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StringToGUID
+
+  </details>
+
   **Реализация C:** [SDL_guid.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=ru#line-24)
 
   Источник: [SDL_guid.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL_guid.c#L23) · [SDL_guid.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_guid.h#L67)
@@ -112,6 +125,28 @@
   text\sdl\GetPreferredLocales(input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращаемые string языка имеют format xx, где 'xx' — это спецификатор языка ISO-639
+   (например, "en" для английского языка, "de" для немецкого языка и т. д.).
+  string страны имеют format YY, где "YY" — это код страны ISO-3166  (например, "US" для США, "CA" для Канады и т. д.). Страна может быть NULL, если для них нет конкретных указаний (поэтому вы можете получить { "en", "US" } для американского английского, но { "en", NULL } означает «английский язык в общем»). Языковые string никогда не являются NULL, за исключением завершения array.
+
+  Обратите внимание, что не все эти string являются символами 2; некоторые из них три и более.
+
+  Возвращаемый список локалей находится в порядке предпочтений пользователя. Например, гражданин Германии, свободно владеющий английским языком US и знающий японский язык в достаточной степени, чтобы ориентироваться в Токио, может иметь такой список: { "de", "en_US",
+  "jp", NULL }. Кто-то из Англии может предпочесть британский английский (где "color" пишется как "colour" и т. д.), но согласится на что-нибудь вроде этого: { "en_GB", "en", NULL }.
+
+  Эта function возвращает NULL в случае ошибки, в том числе когда платформа вообще не предоставляет эту информацию.
+
+  Это может быть вызов "slow", который должен запросить операционную систему. Лучше всего запросить это один раз и сохранить результаты. Однако этот список может измениться, обычно потому, что пользователь изменил системные настройки за пределами вашей программы; В этом случае SDL отправит событие SDL_EVENT_LOCALE_CHANGED, если это возможно, и вы можете вызвать эту function еще раз, чтобы получить обновленную копию предпочтительных локалей.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_locale.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Flocale%2FSDL_locale.c&lang=ru#line-101)
 
   Источник: [SDL_locale.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_locale.h#L66) · [SDL_locale.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_locale.h#L109)
@@ -131,6 +166,21 @@
   ```lm2
   text\sdl\StringToGUID(input_pchGUID)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Не выполняет проверку ошибок. Если этой function будет передана string, содержащая недопустимый GUID, function выполнится автоматически, но сгенерированный GUID не будет полезен.
+
+  преобразовать строковую версию руководства в структуру
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GUIDToString
+
+  </details>
 
   **Реализация C:** [SDL_guid.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_guid.c&lang=ru#line-69)
 
@@ -168,6 +218,23 @@
 
   Длина текста 3 байта, размер буфера 4 байта.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подсчитывает byte в `str`, исключая нулевой терминатор.
+
+  Если вам нужна длина string UTF-8 , рассмотрите возможность использования SDL_utf8strlen().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_strnlen
+  са: SDL_utf8strlen
+  са: SDL_utf8strnlen
+
+  </details>
+
   **Реализация C:** [SDL_string.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-724)
 
   Источник: [SDL_stdinc.h:3019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3019) · [SDL_stdinc.h:3037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3037)
@@ -187,6 +254,21 @@
   ```lm2
   text\sdl\strlwr(input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, при этом будут преобразованы только значения ASCII от 'A' до 'Z' в нижний регистр.
+
+  Эта function работает с string byte с нулевым завершением - даже если она имеет неверный формат UTF-8! - и преобразует символы ASCII от 'A' до 'Z' в их эквиваленты в нижнем регистре на месте, возвращая исходный pointer `str`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_strupr
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1057)
 
@@ -208,6 +290,23 @@
   text\sdl\strnlen(input_str input_maxlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считает максимум до `maxlen` byte в `str`, исключая нулевой терминатор.
+
+  Если вам нужна длина string UTF-8 , рассмотрите возможность использования SDL_utf8strnlen().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_strlen
+  са: SDL_utf8strlen
+  са: SDL_utf8strnlen
+
+  </details>
+
   **Реализация C:** [SDL_string.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-737)
 
   Источник: [SDL_stdinc.h:3039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3039) · [SDL_stdinc.h:3061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3061)
@@ -227,6 +326,19 @@
   ```lm2
   text\sdl\strnstr(input_haystack input_needle input_maxlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поиск заканчивается, как только будет найдена запрошенная подстрока или null terminator-терминатор, завершающий string, или будут проверены byte `maxlen`. Эту function можно использовать для string без нулевого терминатора.
+
+  Обратите внимание, что при этом ищутся string _bytes_, а не _characters_, поэтому поиск неверных и неполных последовательностей UTF-8  разрешен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1105)
 
@@ -248,6 +360,15 @@
   text\sdl\strpbrk(input_str input_breakset)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:2479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-2479)
 
   Источник: [SDL_stdinc.h:3954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3954) · [SDL_stdinc.h:3970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3970)
@@ -267,6 +388,19 @@
   ```lm2
   text\sdl\strrev(input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это переворачивает string с нулевым завершением на месте. Меняется только содержимое string; null terminator-терминатор остается в конце перевернутой string.
+
+  **предупреждение**: эта function меняет местами _bytes_ string, а не кодовые точки. Если `str` представляет собой string UTF-8  с кодовыми точками Unicode > 127, это приведет к порче строковых данных. Эту function следует использовать только для string, полностью состоящих из младших символов ASCII.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1029)
 
@@ -288,6 +422,21 @@
   text\sdl\strupr(input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, при этом будут преобразованы только значения ASCII от 'A' до 'Z' в верхний регистр.
+
+  Эта function работает с string byte с нулевым завершением - даже если она имеет неверный формат UTF-8! - и преобразует символы ASCII от 'a' до 'z' в их эквиваленты в верхнем регистре на месте, возвращая исходный pointer `str`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_strlwr
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1047)
 
   Источник: [SDL_stdinc.h:3212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3212) · [SDL_stdinc.h:3231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3231)
@@ -305,6 +454,15 @@
   ```lm2
   text\apr\cstr_atoui(input_n input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В остальном поведение такое же, как описано для apr_cstr_strtoui64(), включая верхний предел APR_INT64_MAX.
+
+  с: Новое в 1.6.
+
+  </details>
 
   **Реализация C:** [apr_cstr.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-345)
 
@@ -324,6 +482,15 @@
   text\apr\cstr_atoui64(input_n input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В остальном поведение такое же, как описано для apr_cstr_strtoui64(), включая верхний предел APR_INT64_MAX.
+
+  с: Новое в 1.6.
+
+  </details>
+
   **Реализация C:** [apr_cstr.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-340)
 
   Источник: [apr_cstr.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L252) · [apr_cstr.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L262)
@@ -342,6 +509,13 @@
   text\apr\cstr_count_newlines(input_msg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: Новое в 1.6.
+
+  </details>
+
   **Реализация C:** [apr_cstr.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-150)
 
   Источник: [apr_cstr.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L127) · [apr_cstr.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L133)
@@ -359,6 +533,13 @@
   ```lm2
   text\apr\cstr_skip_prefix(input_str input_prefix)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: Новое в 1.6.
+
+  </details>
 
   **Реализация C:** [apr_cstr.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-390)
 
@@ -379,6 +560,17 @@
   ```lm2
   text\apr\filepath_name_get(input_pathname)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Например:
+  "/foo/bar/gum"    -> "gum"
+  "/foo/bar/gum/"   -> ""
+  "gum"             -> "gum"
+  "bs\\path\\stuff" -> "stuff"
+
+  </details>
 
   **Реализация C:** [apr_cpystrn.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-198)
 
@@ -794,6 +986,18 @@
   text\libwapcaplet\lwc_intern_string(input_s input_slen input_ret)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возьмите копию строковых данных, на которые ссылаются `s` и `slen`, и интернируйте их.  Полученный результат ::lwc_string можно использовать для простых и безрегистровых сравнений с помощью ::lwc_string_isequal и ::lwc_string_caseless_isequal соответственно.
+
+  примечание: результат не ссылается на memory, на которую указывает `s`.
+  Примечание. Если string уже присутствовала, ее reference count увеличивается, а не выделяется дополнительная memory.
+
+  примечание: возвращаемая string в настоящее время завершается NULL, но это не обязательно будет иметь место в будущем.  Постарайтесь не полагаться на это.
+
+  </details>
+
   **Реализация C:** [libwapcaplet.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-143)
 
   Источник: [libwapcaplet.h:67](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L67) · [libwapcaplet.h:90](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L90)
@@ -812,6 +1016,15 @@
   text\libwapcaplet\lwc_iterate_strings(input_cb input_pw)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если в context не найдено ни одной string, то это имеет побочный эффект удаления глобального context, что уменьшит вероятность ложных срабатываний при проверке утечек.
+
+  * Итерация ***
+
+  </details>
+
   **Реализация C:** [libwapcaplet.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-270)
 
   Источник: [libwapcaplet.c:267](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/src/libwapcaplet.c#L267) · [libwapcaplet.h:323](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L323)
@@ -829,6 +1042,13 @@
   ```lm2
   text\libwapcaplet\lwc_string_destroy(input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это уничтожает lwc_string, reference count которого указывает, что это должно быть так.
+
+  </details>
 
   **Реализация C:** [libwapcaplet.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-187)
 
@@ -855,6 +1075,15 @@
   ```lm2
   text\libwapcaplet\lwc_string_ref(input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это увеличивает количество ссылок на данную string. Вы должны использовать это при копировании pointer string в постоянную structure данных.
+
+  Примечание. Используйте это, если копируете string и хотите, чтобы обе стороны сохранили право собственности.
+
+  </details>
 
   **Реализация в заголовке:** [libwapcaplet.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Finclude%2Flibwapcaplet%2Flibwapcaplet.h&lang=ru#line-140)
 
@@ -921,6 +1150,17 @@ SharedName:
 
   Для 7 проверка даёт истину. Пробел в эту группу не входит.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, это будет считать истинными только значения ASCII для английского языка 'a-z', 'A-Z',  и «0-9».
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-512)
 
   Источник: [SDL_stdinc.h:2198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2198) · [SDL_stdinc.h:2211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2211)
@@ -956,6 +1196,17 @@ SharedName:
 
   Ответ равен нулю, поэтому дефис не подходит.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, это будет считать истинными только значения ASCII для английского языка 'a-z' и 'A-Z'.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-511)
 
   Источник: [SDL_stdinc.h:2183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2183) · [SDL_stdinc.h:2196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2196)
@@ -976,6 +1227,17 @@ SharedName:
   text\sdl\isblank(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, это будет считать истинными только значения ASCII 0x20 (пробел) или 0x9 (табуляция).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-524)
 
   Источник: [SDL_stdinc.h:2213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2213) · [SDL_stdinc.h:2226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2226)
@@ -995,6 +1257,17 @@ SharedName:
   ```lm2
   text\sdl\iscntrl(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, это будет считать истинными только значения ASCII от 0 до 0x1F и 0x7F.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-521)
 
@@ -1031,6 +1304,17 @@ SharedName:
 
   Это код символа `7`. Результат ненулевой.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, это будет считать истинными только значения ASCII от '0' (0x30) до '9' (0x39).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-513)
 
   Источник: [SDL_stdinc.h:2243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2243) · [SDL_stdinc.h:2256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2256)
@@ -1050,6 +1334,21 @@ SharedName:
   ```lm2
   text\sdl\isgraph(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имейте в виду, что "printable" имеет определение, которое восходит к текстовым терминалам с зарождения компьютеров, что делает эту function своего рода особым случаем, которая не подходит для управления текстом в Unicode (или для большинства других).
+
+  **предупреждение**: независимо от языкового стандарта системы это эквивалентно `(SDL_isprint(x)) && ((x) != ' ')`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_isprint
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-520)
 
@@ -1071,6 +1370,17 @@ SharedName:
   text\sdl\islower(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, это будет считать истинными только значения ASCII от 'a' до 'z'.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-518)
 
   Источник: [SDL_stdinc.h:2328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2328) · [SDL_stdinc.h:2341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2341)
@@ -1091,6 +1401,19 @@ SharedName:
   text\sdl\isprint(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имейте в виду, что "printable" имеет определение, которое восходит к текстовым терминалам с зарождения компьютеров, что делает эту function своего рода особым случаем, которая не подходит для управления текстом в Unicode (или для большинства других).
+
+  **Предупреждение**: независимо от языкового стандарта системы, это будет считать истинными только значения ASCII от ' ' (0x20) до '~' (0x7E).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-519)
 
   Источник: [SDL_stdinc.h:2343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2343) · [SDL_stdinc.h:2360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2360)
@@ -1110,6 +1433,20 @@ SharedName:
   ```lm2
   text\sdl\ispunct(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **предупреждение**: независимо от языкового стандарта системы, это эквивалентно `((SDL_isgraph(x)) && (!SDL_isalnum(x)))`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_isgraph
+  са: SDL_isalnum
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-515)
 
@@ -1146,6 +1483,24 @@ SharedName:
 
   Функция возвращает ненулевое значение. Табуляция относится к пробельным символам.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **предупреждение**: независимо от языкового стандарта системы, как истинные будут считаться только следующие значения ASCII:
+
+  - пробел (0x20)
+  - вкладка (0x09)
+  - новая строка (0x0A)
+  - вертикальная вкладка (0x0B)
+  - подача формы (0x0C)
+  - возврат (0x0D)
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-516)
 
   Источник: [SDL_stdinc.h:2291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2291) · [SDL_stdinc.h:2311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2311)
@@ -1165,6 +1520,17 @@ SharedName:
   ```lm2
   text\sdl\isupper(input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, это будет считать истинными только значения ASCII от 'A' до 'Z'.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-517)
 
@@ -1201,6 +1567,17 @@ SharedName:
 
   Ненулевой ответ подтверждает, что буква допустима.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, это будет считать истинными только значения ASCII от 'A' до 'F', 'a'  до 'f' и от '0' до '9'.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-514)
 
   Источник: [SDL_stdinc.h:2258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2258) · [SDL_stdinc.h:2271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2271)
@@ -1220,6 +1597,21 @@ SharedName:
   ```lm2
   text\sdl\strcasestr(input_haystack input_needle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет работать со string Unicode, используя метод "case-folding" для обработки подавляющего большинства человеческих языков с учетом регистра независимо от языкового стандарта системы. Он может иметь дело с расширением значений: например, немецкий символ Eszett может сравниваться с двумя символами ASCII 's'  и считаться совпадающим. Заметное исключение: он не обрабатывает турецкий символ 'i'; человеческий язык сложен!
+
+  Поскольку он обрабатывает Unicode, он ожидает, что string будут правильно сформированы UTF-8
+  , а не string произвольных byte с нулевым завершением. Недопустимые byte UTF-8 a рассматриваются как символ Юникода U+FFFD (REPLACEMENT
+  CHARACTER), , то есть две string случайных bit могут оказаться совпадающими, если они преобразуются в одинаковое количество символов замены.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1134)
 
@@ -1256,6 +1648,19 @@ SharedName:
 
   Получаем код 97, соответствующий букве `a`.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, при этом будут преобразованы только значения ASCII от 'A' до 'Z' в нижний регистр.
+
+  Эта function возвращает эквивалент `x` в нижнем регистре. Если символ невозможно преобразовать или он уже записан в нижнем регистре, эта function возвращает `x`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-523)
 
   Источник: [SDL_stdinc.h:2401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2401) · [SDL_stdinc.h:2417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2417)
@@ -1290,6 +1695,19 @@ SharedName:
   ```
 
   Результат равен 90. Это код буквы `Z`.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **Предупреждение**: независимо от языкового стандарта системы, при этом будут преобразованы только значения ASCII от 'a' до 'z' в верхний регистр.
+
+  Эта function возвращает эквивалент `x` в верхнем регистре. Если символ невозможно преобразовать или он уже записан в верхнем регистре, эта function возвращает `x`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-522)
 
@@ -1704,6 +2122,21 @@ SharedName:
   text\sdl\strcasecmp(input_str1 input_str2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет работать со string Unicode, используя метод "case-folding" для обработки подавляющего большинства человеческих языков с учетом регистра независимо от языкового стандарта системы. Он может иметь дело с расширением значений: например, немецкий символ Eszett может сравниваться с двумя символами ASCII 's'  и считаться совпадающим. Заметное исключение: он не обрабатывает турецкий символ 'i'; человеческий язык сложен!
+
+  Поскольку это обрабатывает Unicode, ожидается, что string будет правильно сформированной UTF-8
+  , а не string произвольных byte с нулевым завершением. Недопустимые byte UTF-8 a рассматриваются как символ Юникода U+FFFD (REPLACEMENT
+  CHARACTER), , то есть две string случайных bit могут оказаться совпадающими, если они преобразуются в одинаковое количество символов замены.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1381)
 
   Источник: [SDL_stdinc.h:3886](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3886) · [SDL_stdinc.h:3912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3912)
@@ -1723,6 +2156,19 @@ SharedName:
   ```lm2
   text\sdl\strchr(input_str input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поиск заканчивается, как только будет найдено запрошенное значение byte или null terminator-терминатор, завершающий string.
+
+  Обратите внимание, что это ищет _bytes_, а не _characters_, поэтому вы не можете сопоставить код Unicode > 255, независимо от кодировки символов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1067)
 
@@ -1744,6 +2190,17 @@ SharedName:
   text\sdl\strcmp(input_str1 input_str2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Из-за особенностей кодирования UTF-8 encoding это будет работать со string Unicode, поскольку по сути эта function просто сравнивает byte, пока не встретит символ, заканчивающийся нулем. Также из-за особенностей UTF-8,  это можно использовать с SDL_qsort() для размещения string (примерно) в алфавитном порядке.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1342)
 
   Источник: [SDL_stdinc.h:3836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3836) · [SDL_stdinc.h:3854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3854)
@@ -1763,6 +2220,26 @@ SharedName:
   ```lm2
   text\sdl\strncasecmp(input_str1 input_str2 input_maxlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет работать со string Unicode, используя метод "case-folding" для обработки подавляющего большинства человеческих языков с учетом регистра независимо от языкового стандарта системы. Он может иметь дело с расширением значений: например, немецкий символ Eszett может сравниваться с двумя символами ASCII 's'  и считаться совпадающим. Заметное исключение: он не обрабатывает турецкий символ 'i'; человеческий язык сложен!
+
+  Поскольку он обрабатывает Unicode, он ожидает, что string будет правильно сформированной UTF-8
+  , а не string произвольных byte с нулевым завершением. Недопустимые byte UTF-8 a рассматриваются как символ Юникода U+FFFD (REPLACEMENT
+  CHARACTER), , то есть две string случайных bit могут оказаться совпадающими, если они преобразуются в одинаковое количество символов замены.
+
+  Обратите внимание: хотя эта function предназначена для использования с UTF-8, `maxlen`
+  , указано ограничение _byte_! Если предел попадает в середину многобайтовой последовательности UTF-8 , он может преобразовать часть последнего символа в один или несколько символов Юникода U+FFFD (REPLACEMENT CHARACTER) , чтобы не переполнять buffer.
+
+  `maxlen` указывает максимальное количество byte для сравнения; если string соответствуют этому количеству byte (или обе соответствуют null terminator-терминатору до этого количества byte), они будут считаться равными.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1386)
 
@@ -1784,6 +2261,21 @@ SharedName:
   text\sdl\strncmp(input_str1 input_str2 input_maxlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Из-за особенностей кодирования UTF-8 encoding это будет работать со string Unicode, поскольку по сути эта function просто сравнивает byte, пока не встретит символ, заканчивающийся нулем. Также из-за особенностей UTF-8,  это можно использовать с SDL_qsort() для размещения string (примерно) в алфавитном порядке.
+
+  Обратите внимание: хотя эта function предназначена для использования с UTF-8, , она выполняет побайтовое сравнение, а `maxlen` задает предел _byte_! Если предел оказывается в середине многобайтовой последовательности UTF-8 , сравниваться будет только часть последнего символа.
+
+  `maxlen` указывает максимальное количество byte для сравнения; если string соответствуют этому количеству byte (или обе соответствуют null terminator-терминатору до этого количества byte), они будут считаться равными.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1361)
 
   Источник: [SDL_stdinc.h:3856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3856) · [SDL_stdinc.h:3884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3884)
@@ -1803,6 +2295,19 @@ SharedName:
   ```lm2
   text\sdl\strrchr(input_str input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поиск должен продолжаться до тех пор, пока не будет найден null terminator-терминатор, завершающий string.
+
+  Обратите внимание, что это ищет _bytes_, а не _characters_, поэтому вы не можете сопоставить код Unicode > 255, независимо от кодировки символов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1087)
 
@@ -1824,6 +2329,19 @@ SharedName:
   text\sdl\strstr(input_haystack input_needle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поиск заканчивается, как только будет найдена запрошенная подстрока или null terminator-терминатор, завершающий string.
+
+  Обратите внимание, что при этом ищутся string _bytes_, а не _characters_, поэтому поиск неверных и неполных последовательностей UTF-8  разрешен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1125)
 
   Источник: [SDL_stdinc.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3293) · [SDL_stdinc.h:3311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3311)
@@ -1841,6 +2359,15 @@ SharedName:
   ```lm2
   text\apr\cstr_casecmp(input_str1 input_str2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает integer больше, равно или меньше 0 в зависимости от того, считается ли `str1` большим, равным или меньшим, чем `str2.`.
+
+  с: Новое в 1.6.
+
+  </details>
 
   **Реализация C:** [apr_cstr.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-283)
 
@@ -1860,6 +2387,15 @@ SharedName:
   text\apr\cstr_casecmpn(input_str1 input_str2 input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает integer больше, равно или меньше 0 в зависимости от того, считается ли `str1` большим, равным или меньшим, чем `str2.`.
+
+  с: Новое в 1.6.
+
+  </details>
+
   **Реализация C:** [apr_cstr.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-300)
 
   Источник: [apr_cstr.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L163) · [apr_cstr.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L175)
@@ -1877,6 +2413,13 @@ SharedName:
   ```lm2
   text\apr\cstr_match_glob_list(input_str input_list)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: Новое в 1.6
+
+  </details>
 
   **Реализация C:** [apr_cstr.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-78)
 
@@ -1896,6 +2439,13 @@ SharedName:
   text\apr\cstr_match_list(input_str input_list)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: Новое в 1.6
+
+  </details>
+
   **Реализация C:** [apr_cstr.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-94)
 
   Источник: [apr_cstr.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L107) · [apr_cstr.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L111)
@@ -1913,6 +2463,32 @@ SharedName:
   ```lm2
   text\apr\fnmatch(input_pattern input_strings input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если все flag не установлены, шаблон интерпретируется следующим образом:
+
+  PATTERN: обратная косая черта, за которой следует любой символ, включая еще одну обратную косую черту.
+  MATCHES: Именно этот персонаж.
+
+  PATTERN: ?
+  MATCHES: Любой одиночный символ.
+
+  PATTERN: *
+  MATCHES: Любая последовательность из нуля или более символов. (Обратите внимание, что несколько
+  *s в строке эквивалентны единице.)
+
+  PATTERN: Любой символ, кроме \?*[ или \ в конце шаблона. MATCHES: Именно этот символ. (С учетом регистра.)
+
+  PATTERN: [за которым следует описание class, а затем ] MATCHES: один символ, описываемый описанием class.
+  (Никогда не совпадает, если описание class доходит до конца строки без символа ].) Если первым символом описания class является ^ или !, смысл описания меняется на противоположный. Остальная часть описания class представляет собой список отдельных символов или пар символов, разделенных знаком -. Перед любым из этих символов может стоять обратная косая черта, которая игнорируется; это позволяет вам использовать символы ] и - в class символов, а также ^ и ! в начале.
+
+  Шаблон соответствует одному символу, если он является одним из перечисленных символов или попадает в один из перечисленных диапазонов (включительно, с учетом регистра). Диапазоны, в которых первый символ больше второго, допустимы, но никогда не совпадают. Краевые случаи: [] никогда не соответствует, а [^] и [!] всегда совпадают, не потребляя символ.
+
+  Обратите внимание, что эти шаблоны пытаются найти всю строку, а не просто найти подстроку, соответствующую шаблону.
+
+  </details>
 
   **Реализация C:** [apr_fnmatch.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_fnmatch.c&lang=ru#line-194)
 
@@ -2238,6 +2814,13 @@ SharedName:
   text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Публичные function:
+
+  </details>
+
   **Реализация C:** [re.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-73)
 
   Источник: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.c#L72) · [re.h:57](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987471cdb8b70395c2460bdb/re.h#L57)
@@ -2306,6 +2889,19 @@ FindRun:
   text\sdl\strdup(input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом выделяется достаточно места для копии `str` с нулевым символом в конце, используя SDL_malloc, а затем копируется string в это пространство.
+
+  Возвращенная string принадлежит вызывающей стороне и должна быть передана SDL_free, когда она больше не нужна.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1008)
 
   Источник: [SDL_stdinc.h:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3148) · [SDL_stdinc.h:3164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3164)
@@ -2322,6 +2918,23 @@ FindRun:
 
   **Форма вызова `SDL_strlcat`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function добавляет до `maxlen` - SDL_strlen(dst) — символы 1 от `src` до конца string в `dst`, затем добавляет нулевой знак завершения.
+
+  `src` и `dst` не должны перекрываться.
+
+  Если `maxlen` - SDL_strlen(dst) - 1 меньше или равно 0, то `dst` не изменяется.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_strlcpy
+
+  </details>
+
   **Реализация C:** [SDL_string.c:994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-994)
 
   Источник: [SDL_stdinc.h:3120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3120) · [SDL_stdinc.h:3146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3146)
@@ -2337,6 +2950,24 @@ FindRun:
   **Результат:** длина (в символах, исключая нулевой знак-терминатор) `src`.
 
   **Форма вызова `SDL_strlcpy`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function копирует до `maxlen` - 1  символов из `src` в `dst`, а затем добавляет нулевой знак завершения.
+
+  Если `maxlen` равен 0, символы не копируются и нулевой знак завершения не записывается.
+
+  Если вы хотите скопировать string UTF-8 , но вам необходимо убедиться, что многобайтовые последовательности не обрезаются, рассмотрите возможность использования SDL_utf8strlcpy().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_strlcat
+  са: SDL_utf8strlcpy
+
+  </details>
 
   **Реализация C:** [SDL_string.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-926)
 
@@ -2358,6 +2989,21 @@ FindRun:
   text\sdl\strndup(input_str input_maxlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом выделяется достаточно места для копии `str` с нулевым завершением, вплоть до `maxlen` byte, с использованием SDL_malloc, а затем копируется string в это пространство.
+
+  Если длина string превышает `maxlen` byte, возвращаемая string будет иметь длину `maxlen` byte плюс null terminator-терминатор, который не включается в подсчет.
+
+  Возвращенная string принадлежит вызывающей стороне и должна быть передана SDL_free, когда она больше не нужна.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1018)
 
   Источник: [SDL_stdinc.h:3166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3166) · [SDL_stdinc.h:3189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3189)
@@ -2378,6 +3024,16 @@ FindRun:
   text\apr\cpystrn(input_dst input_src input_dst_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание на различия между этой function и strncpy():
+  1) strncpy() не всегда завершает работу NUL; apr_cpystrn() делает.
+  2) strncpy() дополняет string назначения NUL, что часто не требуется; apr_cpystrn() — нет.
+  3) strncpy() возвращает pointer на начало string dst; apr_cpystrn() возвращает pointer на терминатор NUL dst, чтобы разрешить проверку на усечение.
+
+  </details>
+
   **Реализация C:** [apr_cpystrn.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-46)
 
   Источник: [apr_strings.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L185) · [apr_strings.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_strings.h#L207)
@@ -2395,6 +3051,13 @@ FindRun:
   ```lm2
   text\apr\cstr_split_append(input_array input_input input_sep_chars input_chop_whitespace input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: Новое в 1.6
+
+  </details>
 
   **Реализация C:** [apr_cstr.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-30)
 
@@ -2767,6 +3430,13 @@ FindRun:
   text\libwapcaplet\lwc_intern_substring(input_str input_ssoffset input_sslen input_ret)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Интернировать подпоследовательность предоставленного ::lwc_string.
+
+  </details>
+
   **Реализация C:** [libwapcaplet.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwapcaplet%2Fsrc%2Flibwapcaplet.c&lang=ru#line-152)
 
   Источник: [libwapcaplet.h:93](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L93) · [libwapcaplet.h:105](https://github.com/netsurf-browser/libwapcaplet/blob/74e49210e9c56381c1e60aea309dc80074a54ede/include/libwapcaplet/libwapcaplet.h#L105)
@@ -2796,6 +3466,19 @@ FindRun:
   text\apr\cstr_split(input_input input_sep_chars input_chop_whitespace input_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает array копий этих подстрок (простая константа char*), выделяя как array, так и копии в `pool.`.
+
+  Ни один из элементов, добавленных в array, не содержит символов `sep_chars`, и ни один из новых элементов не является пустым (таким образом, возможно, что возвращаемый array будет иметь нулевую длину).
+
+  Если `chop_whitespace` равен TRUE, удалите начальные и конечные пробелы из возвращаемых string.
+
+  с: Новое в 1.6
+
+  </details>
+
   **Реализация C:** [apr_cstr.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-67)
 
   Источник: [apr_cstr.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L65) · [apr_cstr.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L81)
@@ -2813,6 +3496,15 @@ FindRun:
   ```lm2
   text\apr\cstr_tokenize(input_sep input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: содержимое `*str` может быть изменено с помощью этой function.
+
+  с: Новое в 1.6.
+
+  </details>
 
   **Реализация C:** [apr_cstr.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-110)
 
@@ -2834,6 +3526,15 @@ FindRun:
   text\apr\escape_echo(input_escaped input_str input_slen input_quote input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Любой символ, отличный от ascii, будет закодирован как «\\xHH», где HH — шестнадцатеричный код символа.
+
+  Если кавычка не равна нулю, символ кавычки double также будет экранирован.
+
+  </details>
+
   **Реализация C:** [apr_escape.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-831)
 
   Источник: [apr_escape.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L303) · [apr_escape.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L322)
@@ -2853,6 +3554,13 @@ FindRun:
   ```lm2
   text\apr\escape_entity(input_escaped input_str input_slen input_toasc input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если toasc не равен нулю, любой символ, отличный от ascii, будет закодирован как «%\#ddd;», где ddd — десятичный код символа.
+
+  </details>
 
   **Реализация C:** [apr_escape.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-526)
 
@@ -2914,6 +3622,13 @@ FindRun:
   text\apr\escape_path(input_escaped input_path input_slen input_partial input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если установлен партиал, os_escape_path() предполагает, что путь будет добавлен к чему-то, содержащему '/' (и, следовательно, не имеет префикса "./").
+
+  </details>
+
   **Реализация C:** [apr_escape.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-369)
 
   Источник: [apr_escape.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L168) · [apr_escape.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L187)
@@ -2953,6 +3668,13 @@ FindRun:
   ```lm2
   text\apr\escape_shell(input_escaped input_str input_slen input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экранирование оболочки приводит к тому, что перед символами ставится префикс «\».
+
+  </details>
 
   **Реализация C:** [apr_escape.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-41)
 
@@ -3076,6 +3798,15 @@ FindRun:
   text\apr\pescape_echo(input_p input_str input_quote)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Любой символ, отличный от ascii, будет закодирован как «\\xHH», где HH — шестнадцатеричный код символа.
+
+  Если кавычка не равна нулю, символ кавычки double также будет экранирован.
+
+  </details>
+
   **Реализация C:** [apr_escape.c:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-961)
 
   Источник: [apr_escape.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L325) · [apr_escape.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L342)
@@ -3156,6 +3887,15 @@ FindRun:
   text\apr\pescape_path(input_p input_str input_partial)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Во всех случаях, если ':' встречается перед первым '/' в URL, перед URL должен быть префикс "./" (или ':' должен быть экранирован). В случае Unix это означает оставить '/' в покое, а в остальном делать то, что делает escape_path_segment(). По соображениям эффективности мы не используем escape_path_segment(), который предоставлен для справки. Опять же, RFC 1808  — это место, где этот материал определен.
+
+  Если установлен партиал, os_escape_path() предполагает, что путь будет добавлен к чему-то, содержащему '/' (и, следовательно, не имеет префикса "./").
+
+  </details>
+
   **Реализация C:** [apr_escape.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-433)
 
   Источник: [apr_escape.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L190) · [apr_escape.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_escape.h#L208)
@@ -3195,6 +3935,15 @@ FindRun:
   ```lm2
   text\apr\pescape_shell(input_p input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экранирование оболочки приводит к тому, что перед символами ставится префикс «\».
+
+  Если ни один символ не был экранирован, возвращается исходная string.
+
+  </details>
 
   **Реализация C:** [apr_escape.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_escape.c&lang=ru#line-100)
 
@@ -3411,6 +4160,24 @@ FindRun:
 
   Получим 2750 г. Десятичный разделитель в исходной строке — точка.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Результат вызова `SDL_atof(str)` эквивалентен `SDL_strtod(str, NULL)`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_atoi
+  са: SDL_strtol
+  са: SDL_strtoul
+  са: SDL_strtoll
+  са: SDL_strtoull
+  са: SDL_strtod
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1263)
 
   Источник: [SDL_stdinc.h:3648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3648) · [SDL_stdinc.h:3668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3668)
@@ -3431,6 +4198,25 @@ FindRun:
   text\sdl\atoi(input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Результат вызова `SDL_atoi(str)` эквивалентен `(int)SDL_strtol(str, NULL, 10)`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_atof
+  са: SDL_strtol
+  са: SDL_strtoul
+  са: SDL_strtoll
+  са: SDL_strtoull
+  са: SDL_strtod
+  са: SDL_itoa
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1254)
 
   Источник: [SDL_stdinc.h:3625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3625) · [SDL_stdinc.h:3646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3646)
@@ -3446,6 +4232,19 @@ FindRun:
   **Результат:** количество элементов, соответствующих string format.
 
   **Форма вызова `SDL_sscanf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сканируйте string, сопоставляя ее со string format, преобразуя каждый элемент '%' и сохраняя его в pointer, предоставленных через переменные argument.
+
+  ... список pointer на значения, которые необходимо заполнить сканируемыми элементами.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1393)
 
@@ -3467,6 +4266,28 @@ FindRun:
   text\sdl\strtod(input_str input_endp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function дает меньше гарантий, чем среда выполнения C `strtod`:
+
+  - Гарантируется поддержка только десятичной записи. Обработка научной и шестнадцатеричной записи не определена.
+  - Можно ли разобрать INF и NAN, не уточняется.
+  - Точность результата не указана.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_atoi
+  са: SDL_atof
+  са: SDL_strtol
+  са: SDL_strtoll
+  са: SDL_strtoul
+  са: SDL_strtoull
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1328)
 
   Источник: [SDL_stdinc.h:3807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3807) · [SDL_stdinc.h:3834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3834)
@@ -3486,6 +4307,23 @@ FindRun:
   ```lm2
   text\sdl\strtok_r(input_str input_delim input_saveptr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разбейте string на серию token.
+
+  Чтобы начать токенизацию новой string, `str` должен быть адресом string, отличной от NULL, для начала токенизации. Будущие вызовы для получения следующего token из той же string должны указывать NULL.
+
+  Обратите внимание, что эта function перезапишет фрагменты `str` нулевыми символами, чтобы разделить их на token. Эту function нельзя использовать с константными string/string, доступными read-only!
+
+  `saveptr` просто должен указывать на `char *`, который можно перезаписать; SDL будет использовать это для сохранения состояния токенизации между вызовами. Он инициализируется, если `str` не является NULL, и используется для возобновления токенизации, когда `str` равен NULL.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_strtokr.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_strtokr.c&lang=ru#line-24)
 
@@ -3507,6 +4345,28 @@ FindRun:
   text\sdl\strtol(input_str input_endp input_base)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `str` начинается с пробелов, то эти пробельные символы пропускаются перед попыткой анализа числа.
+
+  Если проанализированное число не помещается в `long`, результат ограничивается минимальным и максимальным представимыми значениями `long`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_atoi
+  са: SDL_atof
+  са: SDL_strtoul
+  са: SDL_strtoll
+  са: SDL_strtoull
+  са: SDL_strtod
+  са: SDL_ltoa
+  са: SDL_wcstol
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1272)
 
   Источник: [SDL_stdinc.h:3670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3670) · [SDL_stdinc.h:3702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3702)
@@ -3526,6 +4386,27 @@ FindRun:
   ```lm2
   text\sdl\strtoll(input_str input_endp input_base)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `str` начинается с пробелов, то эти пробельные символы пропускаются перед попыткой анализа числа.
+
+  Если проанализированное число не помещается в `long long`, результат ограничивается минимальным и максимальным представимыми значениями `long long`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_atoi
+  са: SDL_atof
+  са: SDL_strtol
+  са: SDL_strtoul
+  са: SDL_strtoull
+  са: SDL_strtod
+  са: SDL_lltoa
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1300)
 
@@ -3547,6 +4428,27 @@ FindRun:
   text\sdl\strtoul(input_str input_endp input_base)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `str` начинается с пробелов, то эти пробельные символы пропускаются перед попыткой анализа числа.
+
+  Если проанализированное число не помещается в `unsigned long`, результат ограничивается максимально представимым значением `unsigned long`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_atoi
+  са: SDL_atof
+  са: SDL_strtol
+  са: SDL_strtoll
+  са: SDL_strtoull
+  са: SDL_strtod
+  са: SDL_ultoa
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1286)
 
   Источник: [SDL_stdinc.h:3704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3704) · [SDL_stdinc.h:3735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3735)
@@ -3567,6 +4469,27 @@ FindRun:
   text\sdl\strtoull(input_str input_endp input_base)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `str` начинается с пробелов, то эти пробельные символы пропускаются перед попыткой анализа числа.
+
+  Если проанализированное число не помещается в `unsigned long long`, результат ограничивается максимально представимым значением `unsigned long long`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_atoi
+  са: SDL_atof
+  са: SDL_strtol
+  са: SDL_strtoll
+  са: SDL_strtoul
+  са: SDL_strtod
+  са: SDL_ulltoa
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1314)
 
   Источник: [SDL_stdinc.h:3772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3772) · [SDL_stdinc.h:3804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3804)
@@ -3586,6 +4509,19 @@ FindRun:
   ```lm2
   text\sdl\vsscanf(input_text input_fmt input_ap)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функционирует идентично SDL_sscanf(), за исключением того, что он принимает `va_list` вместо использования переменных argument `...`.
+
+  NOLINTNEXTLINE(parameter читаемости, не являющийся константой)
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_string.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1404) · [SDL_string.c:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1443)
 
@@ -3625,6 +4561,15 @@ FindRun:
   text\apr\cstr_atoi(input_n input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В остальном поведение такое же, как описано для apr_cstr_strtoi64().
+
+  с: Новое в 1.6.
+
+  </details>
+
   **Реализация C:** [apr_cstr.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-379)
 
   Источник: [apr_cstr.h:214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L214) · [apr_cstr.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L223)
@@ -3642,6 +4587,15 @@ FindRun:
   ```lm2
   text\apr\cstr_atoi64(input_n input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В остальном поведение такое же, как описано для apr_cstr_strtoi64().
+
+  с: Новое в 1.6.
+
+  </details>
 
   **Реализация C:** [apr_cstr.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-374)
 
@@ -3661,6 +4615,19 @@ FindRun:
   text\apr\cstr_strtoi64(input_n input_str input_minval input_maxval input_base)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ведущие пробелы в `str` пропускаются в зависимости от локали.
+  После этого string может содержать необязательный символ '+' (положительный, по умолчанию) или '-' (отрицательный), за которым следует необязательный префикс «0x», если базой является 0 или 16, за которым следуют числовые цифры, соответствующие базе.
+  Если после числовых цифр есть еще символы, возвращается ошибка.
+
+  Если `base` равен нулю, то ведущий префикс «0x» или «0X» означает шестнадцатеричное число, в противном случае ведущий префикс '0' означает восьмеричное (реализовано, хотя и не документировано, в apr_strtoi64() в APR 0.9.0  через 1.5.0), , иначе используется десятичная система счисления.
+
+  с: Новое в 1.6.
+
+  </details>
+
   **Реализация C:** [apr_cstr.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-354)
 
   Источник: [apr_cstr.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L179) · [apr_cstr.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_cstr.h#L198)
@@ -3678,6 +4645,21 @@ FindRun:
   ```lm2
   text\apr\cstr_strtoui64(input_n input_str input_minval input_maxval input_base)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ведущие пробелы в `str` пропускаются в зависимости от локали.
+  После этого string может содержать необязательный символ '+' (положительный, по умолчанию) или '-' (отрицательный), за которым следует необязательный префикс «0x», если базой является 0 или 16, за которым следуют числовые цифры, соответствующие базе.
+  Если после числовых цифр есть еще символы, возвращается ошибка.
+
+  Если `base` равен нулю, то ведущий префикс «0x» или «0X» означает шестнадцатеричное число, в противном случае ведущий '0' означает восьмеричное число (как это реализовано, хотя и не документировано, в apr_strtoi64(), в противном случае используйте десятичную систему счисления.
+
+  предупреждение: реализация возвращает APR_ERANGE, если проанализированное число больше APR_INT64_MAX, даже если оно не больше `maxval.`.
+
+  с: Новое в 1.6.
+
+  </details>
 
   **Реализация C:** [apr_cstr.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cstr.c&lang=ru#line-318)
 
@@ -3736,6 +4718,13 @@ FindRun:
   ```lm2
   text\apr\strtok(input_str input_sep input_last)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: состояние 'last' указывает на завершающий NUL char  последнего token, в противном случае оно указывает на символ, следующий за текущим token (все последовательные или пустые вхождения sep пропускаются при последующем вызове apr_strtok).  Поэтому можно избежать определения strlen(), следуя следующей логике; токлен = последний - ретвал; если (*последний) --toklen;
+
+  </details>
 
   **Реализация C:** [apr_strtok.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strtok.c&lang=ru#line-27)
 
@@ -4069,6 +5058,25 @@ ScientificText:
 
   **Форма вызова `SDL_asprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функционирует идентично SDL_snprintf(), за исключением того, что он выделяет buffer, достаточно большой для хранения выходной string от имени вызывающего объекта.
+
+  В случае успеха эта function возвращает количество byte (не символов), составляющих выходную string, не считая null terminator-терминатора, и устанавливает `*strp` в вновь выделенную string.
+
+  В случае ошибки эта function возвращает отрицательное число, а значение `*strp` не определено.
+
+  Возвращенная string принадлежит вызывающей стороне и должна быть передана SDL_free, когда она больше не нужна.
+
+  ... список значений, которые будут использоваться со string format.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:2422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-2422)
 
   Источник: [SDL_stdinc.h:4236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4236) · [SDL_stdinc.h:4263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4263)
@@ -4088,6 +5096,23 @@ ScientificText:
   ```lm2
   text\sdl\itoa(input_value input_str input_radix)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для этого необходимо указать систему счисления для строкового format. При указании 10 получается десятичное число, 16 - шестнадцатеричное и т. д. Должно быть в диапазоне от 2 до 36.
+
+  Обратите внимание, что эта function переполнит buffer, если `str` недостаточно велик для хранения вывода! Возможно, безопаснее использовать SDL_snprintf для ограничения вывода или SDL_asprintf для выделения buffer. В противном случае не помешает выделить гораздо больше места, чем вы ожидаете использовать (и не забывайте о возможных отрицательных знаках, null terminator-терминаторах и т. д.).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_uitoa
+  са: SDL_ltoa
+  са: SDL_lltoa
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1161)
 
@@ -4109,6 +5134,23 @@ ScientificText:
   text\sdl\lltoa(input_value input_str input_radix)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для этого необходимо указать систему счисления для строкового format. При указании 10 получается десятичное число, 16 - шестнадцатеричное и т. д. Должно быть в диапазоне от 2 до 36.
+
+  Обратите внимание, что эта function переполнит buffer, если `str` недостаточно велик для хранения вывода! Возможно, безопаснее использовать SDL_snprintf для ограничения вывода или SDL_asprintf для выделения buffer. В противном случае не помешает выделить гораздо больше места, чем вы ожидаете использовать (и не забывайте о возможных отрицательных знаках, null terminator-терминаторах и т. д.).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ulltoa
+  са: SDL_itoa
+  са: SDL_ltoa
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1212)
 
   Источник: [SDL_stdinc.h:3568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3568) · [SDL_stdinc.h:3594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3594)
@@ -4129,6 +5171,23 @@ ScientificText:
   text\sdl\ltoa(input_value input_str input_radix)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для этого необходимо указать систему счисления для строкового format. При указании 10 получается десятичное число, 16 - шестнадцатеричное и т. д. Должно быть в диапазоне от 2 до 36.
+
+  Обратите внимание, что эта function переполнит buffer, если `str` недостаточно велик для хранения вывода! Возможно, безопаснее использовать SDL_snprintf для ограничения вывода или SDL_asprintf для выделения buffer. В противном случае не помешает выделить гораздо больше места, чем вы ожидаете использовать (и не забывайте о возможных отрицательных знаках, null terminator-терминаторах и т. д.).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ultoa
+  са: SDL_itoa
+  са: SDL_lltoa
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1170)
 
   Источник: [SDL_stdinc.h:3510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3510) · [SDL_stdinc.h:3536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3536)
@@ -4145,6 +5204,25 @@ ScientificText:
 
   **Форма вызова `SDL_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отформатируйте string размером до `maxlen`-1 bytes, преобразуя каждый элемент '%' со значениями, предоставленными через переменные argument.
+
+  Хотя некоторые среды выполнения C различаются в том, как обращаться со слишком большими string, эта function завершает вывод null terminator, рассматривая нулевой терминатор как часть счетчика `maxlen`. Обратите внимание: если `maxlen` равен нулю, byte не будут записаны вообще.
+
+  Эта function возвращает число _bytes_ (не _characters_), которое необходимо записать, исключая null terminator-терминатор. Если возвращается число >= `maxlen`, это означает, что выходная string была усечена. Отрицательное return value означает, что произошла ошибка.
+
+  Ссылка на pointer выходной string на элемент format является неопределенным поведением.
+
+  ... список значений, которые будут использоваться со string format.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1805)
 
   Источник: [SDL_stdinc.h:4128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4128) · [SDL_stdinc.h:4159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4159)
@@ -4160,6 +5238,25 @@ ScientificText:
   **Результат:** количество широких символов, которые следует записать, не считая null terminator-терминатора char или отрицательного значения в случае ошибки.
 
   **Форма вызова `SDL_swprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.; Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отформатируйте широкую string значений до `maxlen`-1 wchar_t , преобразуя каждый элемент '%' со значениями, предоставленными через переменные argument.
+
+  Хотя некоторые среды выполнения C различаются в том, как обращаться со слишком большими string, эта function завершает вывод null terminator, рассматривая нулевой терминатор как часть счетчика `maxlen`. Обратите внимание, что если `maxlen` равен нулю, широкие символы вообще не будут записаны.
+
+  Эта function возвращает количество _wide characters_ (не _codepoints_), которое должно быть записано, исключая символ нулевого терминатора. Если возвращается число >= `maxlen`, это означает, что выходная string была усечена. Отрицательное return value означает, что произошла ошибка.
+
+  Ссылка на pointer выходной string на элемент format является неопределенным поведением.
+
+  ... список значений, которые будут использоваться со string format.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1817)
 
@@ -4181,6 +5278,23 @@ ScientificText:
   text\sdl\uitoa(input_value input_str input_radix)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для этого необходимо указать систему счисления для строкового format. При указании 10 получается десятичное число, 16 - шестнадцатеричное и т. д. Должно быть в диапазоне от 2 до 36.
+
+  Обратите внимание, что эта function переполнит buffer, если `str` недостаточно велик для хранения вывода! Возможно, безопаснее использовать SDL_snprintf для ограничения вывода или SDL_asprintf для выделения buffer. В противном случае не помешает выделить гораздо больше места, чем вы ожидаете использовать (и не забывайте о null terminator-терминаторах и т. д.).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_itoa
+  са: SDL_ultoa
+  са: SDL_ulltoa
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1156)
 
   Источник: [SDL_stdinc.h:3482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3482) · [SDL_stdinc.h:3508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3508)
@@ -4200,6 +5314,23 @@ ScientificText:
   ```lm2
   text\sdl\ulltoa(input_value input_str input_radix)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для этого необходимо указать систему счисления для строкового format. При указании 10 получается десятичное число, 16 - шестнадцатеричное и т. д. Должно быть в диапазоне от 2 до 36.
+
+  Обратите внимание, что эта function переполнит buffer, если `str` недостаточно велик для хранения вывода! Возможно, безопаснее использовать SDL_snprintf для ограничения вывода или SDL_asprintf для выделения buffer. В противном случае не помешает выделить гораздо больше места, чем вы ожидаете использовать (и не забывайте о null terminator-терминаторах и т. д.).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_lltoa
+  са: SDL_uitoa
+  са: SDL_ultoa
+
+  </details>
 
   **Реализация C:** [SDL_string.c:1230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1230)
 
@@ -4221,6 +5352,23 @@ ScientificText:
   text\sdl\ultoa(input_value input_str input_radix)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для этого необходимо указать систему счисления для строкового format. При указании 10 получается десятичное число, 16 - шестнадцатеричное и т. д. Должно быть в диапазоне от 2 до 36.
+
+  Обратите внимание, что эта function переполнит buffer, если `str` недостаточно велик для хранения вывода! Возможно, безопаснее использовать SDL_snprintf для ограничения вывода или SDL_asprintf для выделения buffer. В противном случае не помешает выделить гораздо больше места, чем вы ожидаете использовать (и не забывайте о null terminator-терминаторах и т. д.).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ltoa
+  са: SDL_uitoa
+  са: SDL_ulltoa
+
+  </details>
+
   **Реализация C:** [SDL_string.c:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1188)
 
   Источник: [SDL_stdinc.h:3538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3538) · [SDL_stdinc.h:3564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3564)
@@ -4241,6 +5389,17 @@ ScientificText:
   text\sdl\vasprintf(input_strp input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функционирует идентично SDL_asprintf(), за исключением того, что он принимает `va_list` вместо использования переменных argument `...`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:2434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-2434)
 
   Источник: [SDL_stdinc.h:4265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4265) · [SDL_stdinc.h:4282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4282)
@@ -4257,6 +5416,19 @@ ScientificText:
 
   **Форма вызова `SDL_vsnprintf`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функционирует идентично SDL_snprintf(), за исключением того, что он принимает `va_list` вместо использования переменных argument `...`.
+
+  NOLINTNEXTLINE(parameter читаемости, не являющийся константой)
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_string.c:1830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-1830) · [SDL_string.c:2132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-2132)
 
   Источник: [SDL_string.c:2131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/stdlib/SDL_string.c#L2131) · [SDL_stdinc.h:4195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4195)
@@ -4272,6 +5444,17 @@ ScientificText:
   **Результат:** количество широких символов, которые следует записать, не считая null terminator-терминатора char или отрицательного значения в случае ошибки.
 
   **Форма вызова `SDL_vswprintf`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функционирует идентично SDL_swprintf(), за исключением того, что он принимает `va_list` вместо использования переменных argument `...`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:2355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-2355)
 
@@ -4393,6 +5576,44 @@ ScientificText:
   text\apr\vformatter(input_flush_func input_c input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Расширения:
+
+  - %%pA принимает структуру in_addr * и печатает ее как a.b.c.d
+  - %%pI принимает apr_sockaddr_t * и печатает его как abcd:port или \[ipv6-address\]:port
+  - %%pT принимает apr_os_thread_t * и печатает его в десятичном format ('0' печатается, если !APR_HAS_THREADS)
+  - %%pt принимает apr_os_thread_t * и печатает его в шестнадцатеричном format ('0' печатается, если !APR_HAS_THREADS)
+  - %%pm принимает apr_status_t * и печатает соответствующую string ошибки (из apr_strerror), соответствующую этому error code.
+  - %%pp принимает void * и выводит его в шестнадцатеричном виде
+  - %%pB принимает apr_uint32_t * в качестве byte и выводит apr_strfsize
+  - %%pF то же, что и выше, но принимает apr_off_t *
+  - %%pS то же, что и выше, но принимает apr_size_t *
+
+  %%pA, %%pI, %%pT, %%pp доступны начиная с APR 1.0.0  и далее (и в 0.9.x).
+  %%pt доступен только с APR 1.2.0 onwards.
+  %%pm, %%pB, %%pF и %%pS доступны только начиная с APR 1.3.0 .
+
+  Хаки %%p предназначены для того, чтобы заставить код предупреждения printf gcc пропустить argument pointer без жалоб.  Это означает, что %%p в стиле ANSI (вывод void * в шестнадцатеричном format) вообще не будет работать должным образом, но это кажется справедливым компромиссом для повышения надежности работы printf-предупреждений.
+
+  Кроме того, apr_vformatter позволяет использовать произвольные method вывода с использованием apr_vformatter_buff и flush_func.
+
+  apr_vformatter_buff имеет два элемента curpos и endpos.
+  curpos — это место, куда apr_vformatter будет записывать следующий byte вывода.
+  Он продолжает записывать выходные данные в curpos и обновлять curpos до тех пор, пока не будет достигнут конец вывода или пока curpos == endpos (т. е. buffer не заполнится).
+
+  Если достигнут конец вывода, apr_vformatter возвращает количество записанных byte.
+
+  Когда buffer заполнен, вызывается flush_func.  flush_func
+  может вернуть -1, чтобы указать, что дальнейший вывод предприниматься не должен, а apr_vformatter немедленно вернет -1.  В противном случае flush_func должен очистить buffer любым подходящим способом, заново apr_pool_t инициализировать curpos и endpos и вернуть 0.
+
+  Обратите внимание, что flush_func вызывается только в результате попытки записи другого byte в curpos, когда curpos >= endpos.  Так, например, возможно, что выходные данные точно соответствуют доступному буферному пространству, что curpos == endpos будет истинным при возврате apr_vformatter.
+
+  apr_vformatter не вызывает какой-либо другой код, он полностью автономен.  Это позволяет вызывающим сторонам делать вещи, которые в противном случае являются "unsafe".  Например, apr_psprintf использует пространство "scratch" в нераспределенном конце блока и фактически не завершает выделение до тех пор, пока не вернется apr_vformatter.  apr_psprintf был бы полностью сломан, если бы apr_vformatter вызывал что-либо, использующее этот же пул.  Аналогично, http_bprintf() использует пространство "scratch" в конце своего output buffer и фактически не замечает, что это пространство используется, пока ему не придется очистить buffer или пока apr_vformatter не вернется.
+
+  </details>
+
   **Реализация C:** [apr_snprintf.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_snprintf.c&lang=ru#line-682)
 
   Источник: [apr_lib.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_lib.h#L102) · [apr_lib.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_lib.h#L174)
@@ -4480,6 +5701,13 @@ ScientificText:
   /////////////////////////////////////////////////////////////
 
   **Форма вызова `gb_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Печать
+
+  </details>
 
   **Реализация в заголовке:** [gb.h:8188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8188)
 
@@ -5119,6 +6347,13 @@ UTF-8 представляет кодовую точку одним или не�
   text\utf8\utf8ndup(input_src input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает новую string в случае успеха, в противном случае — 0.
+
+  </details>
+
   **Реализация в заголовке:** [utf8.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-725)
 
   Источник: [utf8.h:201](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L201) · [utf8.h:205](https://github.com/sheredom/utf8.h/blob/a6cd7d4329e9336518d2e2a449d4f3cb8def54cc/utf8.h#L205)
@@ -5136,6 +6371,13 @@ UTF-8 представляет кодовую точку одним или не�
   ```lm2
   text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает новую string в случае успеха, в противном случае — 0.
+
+  </details>
 
   **Реализация в заголовке:** [utf8.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=ru#line-729)
 

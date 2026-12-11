@@ -38,6 +38,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_lnbesselif(input__nu input__z)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  log(I_v(z)) : log Modified Bessel function of the first kind
+
+  </details>
+
   **C implementation:** [math.bessel.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.bessel.c&lang=en#line-42)
 
   Source: [math.bessel.c:40](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.bessel.c#L40) · [liquid.h:7827](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7827)
@@ -110,6 +117,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_besseli0f(input__z)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  I_0(z) : Modified bessel function of the first kind (order zero)
+
+  </details>
+
   **C implementation:** [math.bessel.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.bessel.c&lang=en#line-117)
 
   Source: [math.bessel.c:116](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.bessel.c#L116) · [liquid.h:7833](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7833)
@@ -127,6 +141,15 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_MarcumQ1f(input__alpha input__beta)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Marcum Q-function (M=1)
+  TODO : check this computation
+  [Helstrom:1960], [Proakis:2001]
+
+  </details>
 
   **C implementation:** [math.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=en#line-87)
 
@@ -146,6 +169,15 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_MarcumQf(input__M input__alpha input__beta)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Marcum Q-function
+  TODO : check this computation
+  [Helstrom:1960], [Proakis:2001], [Helstrom:1992]
+
+  </details>
+
   **C implementation:** [math.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=en#line-55)
 
   Source: [math.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.c#L51) · [liquid.h:7846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7846)
@@ -163,6 +195,17 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_Qf(input__z)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  infty
+  Q(z) = 1/sqrt(2 pi) int { exp(-u^2/2) du }
+  z
+
+  Q(z) = (1/2)*(1 - erf(z/sqrt(2)))
+
+  </details>
 
   **C implementation:** [math.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=en#line-46)
 
@@ -200,6 +243,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_invgauss(input__userdata input__v input__n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  n-dimensional inverse Gauss utility function (minimum at _v = {1,1,1...}
+
+  </details>
+
   **C implementation:** [utilities.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Futilities.c&lang=en#line-55)
 
   Source: [utilities.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/utilities.c#L51) · [liquid.h:10146](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10146)
@@ -217,6 +267,23 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_lngammaf(input__z)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ln( Gamma(z) )
+
+  gamma functions
+
+  liquid_lngammaf()        :   log( Gamma(z) )
+  liquid_gammaf()          :   Gamma(z)
+  liquid_lnlowergammaf()   :   log( gamma(z,a) ), lower incomplete
+  liquid_lnuppergammaf()   :   log( Gamma(z,a) ), upper incomplete
+  liquid_lowergammaf()     :   gamma(z,a), lower incomplete
+  liquid_uppergammaf()     :   Gamma(z,a), upper incomplete
+  liquid_factorialf()      :   z!
+
+  </details>
 
   **C implementation:** [math.gamma.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.gamma.c&lang=en#line-43)
 
@@ -286,6 +353,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_logger_add_callback(input__q input__callback input__context input__level)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  add callback with context
+
+  </details>
+
   **C implementation — source variants:** [logging.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-461) · [logging.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-732)
 
   Source: [logging.c:731](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/logging.c#L731) · [liquid.h:431](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L431)
@@ -303,6 +377,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_add_file(input__q input__fid input__level)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  add file pointer for which to append logs; when file is closed, the callback
+
+  </details>
 
   **C implementation — source variants:** [logging.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-488) · [logging.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-739)
 
@@ -322,6 +403,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_logger_add_filename(input__q input__filename input__level)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  open file for appending logs, returning pointer to file handle (or NULL upon
+  error); when file is closed, the callback will cease appending to the file
+
+  </details>
+
   **C implementation — source variants:** [logging.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-496) · [logging.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-746)
 
   Source: [logging.c:744](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/logging.c#L744) · [liquid.h:450](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L450)
@@ -339,6 +428,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_close_file(input__q input__fid)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  close file and remove from callback list
+
+  </details>
 
   **C implementation — source variants:** [logging.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-512) · [logging.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-755)
 
@@ -425,6 +521,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_callbacks(input_q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get the number of callbacks currently used
+
+  </details>
 
   **C implementation — source variants:** [logging.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-571) · [logging.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-760)
 
@@ -606,6 +709,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_logger_set_config(input_q input__config)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set output configuration
+
+  </details>
+
   **C implementation — source variants:** [logging.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-356) · [logging.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-722)
 
   Source: [logging.c:355](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/logging.c#L355) · [liquid.h:412](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L412)
@@ -623,6 +733,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_config_str(input_q input__config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  configure object based on string formatting
+
+  </details>
 
   **C implementation:** [logging.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-372)
 
@@ -696,6 +813,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_triangular(input__i input__wlen input__n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Triangular window
+
+  </details>
+
   **C implementation:** [windows.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-326)
 
   Source: [windows.c:325](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L325) · [liquid.h:7943](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7943)
@@ -743,6 +867,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compute sinc(x) = sin(pi*x) / (pi*x)
+
+  </details>
 
   **C implementation:** [math.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=en#line-127)
 
@@ -801,6 +932,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
 
   Calling `run` yields a `char` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convert a raw value into a metric-scaled magnitude and return the unit prefix
+  example: 0.01397 -> 13.97 with unit 'm'
+
+  </details>
+
   **C implementation:** [utility.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Futility.c&lang=en#line-60)
 
   Source: [utility.c:58](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/utility.c#L58) · [liquid.h:11001](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11001)
@@ -837,6 +976,15 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_unwrap_phase(input__theta input__n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  unwrap phase of array (basic)
+
+  unwrap phase of array (basic)
+
+  </details>
+
   **C implementation:** [nco.utilities.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.utilities.c&lang=en#line-38)
 
   Source: [nco.utilities.c:37](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/nco/src/nco.utilities.c#L37) · [liquid.h:10022](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10022)
@@ -854,6 +1002,14 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_unwrap_phase2(input__theta input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  unwrap phase of array (advanced)
+  TODO: verify this method
+
+  </details>
 
   **C implementation:** [nco.utilities.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.utilities.c&lang=en#line-50)
 
@@ -881,6 +1037,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_factor(input__n input__factors input__num_factors)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compute number's prime factors
+
+  </details>
+
   **C implementation:** [modular_arithmetic.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=en#line-55)
 
   Source: [modular_arithmetic.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/modular_arithmetic.c#L51) · [liquid.h:8192](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8192)
@@ -898,6 +1061,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_factorialf(input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compute _n!
+
+  </details>
 
   **C implementation:** [math.gamma.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.gamma.c&lang=en#line-155)
 
@@ -946,6 +1116,15 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```
 
   Its only positive divisors are 1 and 17.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  determine if number is prime (slow, simple method)
+  https://en.ikipedia.org/wiki/Primality_test#Pseudocode
+  (thanks to K. Rosenberg for the tip)
+
+  </details>
 
   **C implementation:** [modular_arithmetic.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=en#line-34)
 
@@ -1037,6 +1216,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   audio\dsp\liquid_dsp\liquid_primitive_root_prime(input__n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  find smallest primitive root of _n (assuming _n is prime)
+
+  </details>
+
   **C implementation:** [modular_arithmetic.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=en#line-167)
 
   Source: [modular_arithmetic.c:166](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/modular_arithmetic.c#L166) · [liquid.h:8220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8220)
@@ -1072,6 +1258,13 @@ Numeric methods evaluate special functions, polynomials and supporting quantitie
   ```lm2
   audio\dsp\liquid_dsp\liquid_unique_factor(input__n input__factors input__num_factors)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compute number's unique prime factors
+
+  </details>
 
   **C implementation:** [modular_arithmetic.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=en#line-84)
 

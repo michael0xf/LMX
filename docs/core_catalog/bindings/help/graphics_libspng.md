@@ -195,6 +195,8 @@ Source: [spng.h:471](https://github.com/randy408/libspng/blob/fb768002d428859008
 <a id="method-capi_ff43f251bf1564b7"></a>
 ## `spng_decode_image`
 
+Decode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -210,8 +212,6 @@ Source: [spng.h:471](https://github.com/randy408/libspng/blob/fb768002d428859008
 ```c
 SPNG_API int spng_decode_image ( spng_ctx * ctx , void * out , size_t len , int fmt , int flags )
 ```
-
-Decode
 
 **Native result:** `int`.
 
@@ -303,6 +303,8 @@ Source: [spng.h:470](https://github.com/randy408/libspng/blob/fb768002d428859008
 <a id="method-capi_ec227e9e25325ecb"></a>
 ## `spng_decode_scanline`
 
+Progressive decode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -316,8 +318,6 @@ Source: [spng.h:470](https://github.com/randy408/libspng/blob/fb768002d428859008
 ```c
 SPNG_API int spng_decode_scanline ( spng_ctx * ctx , void * out , size_t len )
 ```
-
-Progressive decode
 
 **Native result:** `int`.
 
@@ -419,6 +419,8 @@ Source: [spng.h:482](https://github.com/randy408/libspng/blob/fb768002d428859008
 <a id="method-capi_07743c075eb49b7e"></a>
 ## `spng_encode_image`
 
+Encode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -434,8 +436,6 @@ Source: [spng.h:482](https://github.com/randy408/libspng/blob/fb768002d428859008
 ```c
 SPNG_API int spng_encode_image ( spng_ctx * ctx , const void * img , size_t len , int fmt , int flags )
 ```
-
-Encode
 
 **Native result:** `int`.
 
@@ -507,6 +507,8 @@ Source: [spng.h:481](https://github.com/randy408/libspng/blob/fb768002d428859008
 <a id="method-capi_200cb244074c7024"></a>
 ## `spng_encode_scanline`
 
+Progressive encode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -520,8 +522,6 @@ Source: [spng.h:481](https://github.com/randy408/libspng/blob/fb768002d428859008
 ```c
 SPNG_API int spng_encode_scanline ( spng_ctx * ctx , const void * scanline , size_t len )
 ```
-
-Progressive encode
 
 **Native result:** `int`.
 
@@ -916,6 +916,8 @@ Source: [spng.h:453](https://github.com/randy408/libspng/blob/fb768002d428859008
 <a id="method-capi_4215e13185174e81"></a>
 ## `spng_get_offs`
 
+Official extensions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -928,8 +930,6 @@ Source: [spng.h:453](https://github.com/randy408/libspng/blob/fb768002d428859008
 ```c
 SPNG_API int spng_get_offs ( spng_ctx * ctx , struct spng_offs * offs )
 ```
-
-Official extensions
 
 **Native result:** `int`.
 
@@ -1115,6 +1115,8 @@ Source: [spng.h:450](https://github.com/randy408/libspng/blob/fb768002d428859008
 <a id="method-capi_e04feba715e4063b"></a>
 ## `spng_get_row_info`
 
+Encode/decode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1127,8 +1129,6 @@ Source: [spng.h:450](https://github.com/randy408/libspng/blob/fb768002d428859008
 ```c
 SPNG_API int spng_get_row_info ( spng_ctx * ctx , struct spng_row_info * row_info )
 ```
-
-Encode/decode
 
 **Native result:** `int`.
 
@@ -1843,6 +1843,8 @@ Source: [spng.h:452](https://github.com/randy408/libspng/blob/fb768002d428859008
 <a id="method-capi_1faf385647f51d00"></a>
 ## `spng_set_offs`
 
+Official extensions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1855,8 +1857,6 @@ Source: [spng.h:452](https://github.com/randy408/libspng/blob/fb768002d428859008
 ```c
 SPNG_API int spng_set_offs ( spng_ctx * ctx , struct spng_offs * offs )
 ```
-
-Official extensions
 
 **Native result:** `int`.
 

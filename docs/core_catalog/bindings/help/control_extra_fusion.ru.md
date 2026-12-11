@@ -33,6 +33,8 @@ QuarterTurn:
 <a id="method-capi_42ea576fdd179681"></a>
 ## `FusionAhrsGetEarthAcceleration`
 
+Возвращает ускорение земли.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -44,8 +46,6 @@ QuarterTurn:
 ```c
 FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
 ```
-
-Возвращает ускорение земли.
 
 **Результат:** Ускорение Земли в g.
 
@@ -65,6 +65,8 @@ sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
 <a id="method-capi_8e43735e0344f0a3"></a>
 ## `FusionAhrsGetFlags`
 
+Возвращает flag.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -76,8 +78,6 @@ sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
 ```c
 FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
 ```
-
-Возвращает flag.
 
 **Результат:** flag.
 
@@ -112,6 +112,8 @@ ReadFusionAhrsGetFlags:
 <a id="method-capi_be1318cb7cc1a833"></a>
 ## `FusionAhrsGetGravity`
 
+Возвращает направление силы тяжести.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -123,8 +125,6 @@ ReadFusionAhrsGetFlags:
 ```c
 FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
 ```
-
-Возвращает направление силы тяжести.
 
 **Результат:** Направление силы тяжести как единичный вектор.
 
@@ -144,6 +144,8 @@ sensor\fusion\FusionAhrsGetGravity(input_ahrs)
 <a id="method-capi_31623832b395a578"></a>
 ## `FusionAhrsGetInternalStates`
 
+Возвращает внутренние состояния.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -155,8 +157,6 @@ sensor\fusion\FusionAhrsGetGravity(input_ahrs)
 ```c
 FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const ahrs )
 ```
-
-Возвращает внутренние состояния.
 
 **Результат:** Внутренние состояния.
 
@@ -176,6 +176,8 @@ sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
 <a id="method-capi_3271a64aea65db7a"></a>
 ## `FusionAhrsGetLinearAcceleration`
 
+Возвращает линейное ускорение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -187,8 +189,6 @@ sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
 ```c
 FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
 ```
-
-Возвращает линейное ускорение.
 
 **Результат:** Линейное ускорение в g.
 
@@ -208,6 +208,8 @@ sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
 <a id="method-capi_5e37f6e3b0ff843b"></a>
 ## `FusionAhrsGetQuaternion`
 
+Возвращает кватернион.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -219,8 +221,6 @@ sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
 ```c
 FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
 ```
-
-Возвращает кватернион.
 
 **Результат:** Кватернион.
 
@@ -240,6 +240,8 @@ sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
 <a id="method-capi_c67c71481b79fcca"></a>
 ## `FusionAhrsInitialise`
 
+Инициализирует structure AHRS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -249,8 +251,6 @@ sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
 ```c
 void FusionAhrsInitialise ( FusionAhrs * const ahrs )
 ```
-
-Инициализирует structure AHRS.
 
 **Нативный результат:** `void`.
 
@@ -270,6 +270,8 @@ sensor\fusion\FusionAhrsInitialise(input_ahrs)
 <a id="method-capi_7ff3f79cec07aebb"></a>
 ## `FusionAhrsRestart`
 
+Перезапускает алгоритм AHRS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -279,8 +281,6 @@ sensor\fusion\FusionAhrsInitialise(input_ahrs)
 ```c
 void FusionAhrsRestart ( FusionAhrs * const ahrs )
 ```
-
-Перезапускает алгоритм AHRS.
 
 **Нативный результат:** `void`.
 
@@ -300,6 +300,8 @@ sensor\fusion\FusionAhrsRestart(input_ahrs)
 <a id="method-capi_f5c7bea81bbc53e6"></a>
 ## `FusionAhrsSetHeading`
 
+Устанавливает заголовок.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -310,8 +312,6 @@ sensor\fusion\FusionAhrsRestart(input_ahrs)
 ```c
 void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
 ```
-
-Устанавливает заголовок.
 
 **Нативный результат:** `void`.
 
@@ -331,6 +331,8 @@ sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
 <a id="method-capi_9fa27daae68e38bf"></a>
 ## `FusionAhrsSetQuaternion`
 
+Устанавливает кватернион.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -341,8 +343,6 @@ sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
 ```c
 void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion quaternion )
 ```
-
-Устанавливает кватернион.
 
 **Нативный результат:** `void`.
 
@@ -362,6 +362,8 @@ sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
 <a id="method-capi_e44944b8c962200d"></a>
 ## `FusionAhrsSetSamplePeriod`
 
+Устанавливает период выборки. Период выборки должен быть примерно равен текущим настройкам. Эта function предназначена для вызова перед каждым обновлением алгоритма для компенсации ошибок тактовой частоты выборки гироскопа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -372,8 +374,6 @@ sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
 ```c
 void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePeriod )
 ```
-
-Устанавливает период выборки. Период выборки должен быть примерно равен текущим настройкам. Эта function предназначена для вызова перед каждым обновлением алгоритма для компенсации ошибок тактовой частоты выборки гироскопа.
 
 **Нативный результат:** `void`.
 
@@ -393,6 +393,8 @@ sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
 <a id="method-capi_59fca9fc6c8a3e2f"></a>
 ## `FusionAhrsSetSettings`
 
+Устанавливает настройки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -403,8 +405,6 @@ sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
 ```c
 void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings * const settings )
 ```
-
-Устанавливает настройки.
 
 **Нативный результат:** `void`.
 
@@ -424,6 +424,8 @@ sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
 <a id="method-capi_78a42c12935d4572"></a>
 ## `FusionAhrsSkipStartup`
 
+Пропускает запуск. Эта function предназначена для вызова перед первым обновлением алгоритма, когда начальная ориентация уже известна.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -433,8 +435,6 @@ sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
 ```c
 void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
 ```
-
-Пропускает запуск. Эта function предназначена для вызова перед первым обновлением алгоритма, когда начальная ориентация уже известна.
 
 **Нативный результат:** `void`.
 
@@ -454,6 +454,8 @@ sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
 <a id="method-capi_1cd9124b3ec908f2"></a>
 ## `FusionAhrsUpdate`
 
+Обновляет алгоритм AHRS с использованием гироскопа, акселерометра и магнитометра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -466,8 +468,6 @@ sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
 ```c
 void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const FusionVector magnetometer )
 ```
-
-Обновляет алгоритм AHRS с использованием гироскопа, акселерометра и магнитометра.
 
 **Нативный результат:** `void`.
 
@@ -487,6 +487,8 @@ sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer in
 <a id="method-capi_8c2330c4add6a873"></a>
 ## `FusionAhrsUpdateExternalHeading`
 
+Обновляет алгоритм AHRS с использованием гироскопа, акселерометра и внешнего измерения курса.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -499,8 +501,6 @@ sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer in
 ```c
 void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer , const float heading )
 ```
-
-Обновляет алгоритм AHRS с использованием гироскопа, акселерометра и внешнего измерения курса.
 
 **Нативный результат:** `void`.
 
@@ -520,6 +520,8 @@ sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_a
 <a id="method-capi_54055d5cdb39db85"></a>
 ## `FusionAhrsUpdateNoMagnetometer`
 
+Обновляет алгоритм AHRS с использованием гироскопа и акселерометра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -531,8 +533,6 @@ sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_a
 ```c
 void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVector gyroscope , const FusionVector accelerometer )
 ```
-
-Обновляет алгоритм AHRS с использованием гироскопа и акселерометра.
 
 **Нативный результат:** `void`.
 
@@ -552,6 +552,8 @@ sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_ac
 <a id="method-capi_b18000eeb1985988"></a>
 ## `FusionArcSin`
 
+Возвращает арксинус значения. Значения, выходящие за пределы диапазона, фиксируются, чтобы избежать результата NaN.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -563,8 +565,6 @@ sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_ac
 ```c
 static FUSION_INLINE float FusionArcSin ( const float value )
 ```
-
-Возвращает арксинус значения. Значения, выходящие за пределы диапазона, фиксируются, чтобы избежать результата NaN.
 
 **Результат:** Арксинус значения.
 
@@ -584,6 +584,8 @@ sensor\fusion\FusionArcSin(input_value)
 <a id="method-capi_be0112f7c0cc6633"></a>
 ## `FusionBiasGetOffset`
 
+Возвращает offset гироскопа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -595,8 +597,6 @@ sensor\fusion\FusionArcSin(input_value)
 ```c
 FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
 ```
-
-Возвращает offset гироскопа.
 
 **Результат:** offset гироскопа в градусах в секунду.
 
@@ -616,6 +616,8 @@ sensor\fusion\FusionBiasGetOffset(input_bias)
 <a id="method-capi_34fbc5f6932b6c23"></a>
 ## `FusionBiasInitialise`
 
+Инициализирует structure смещения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -625,8 +627,6 @@ sensor\fusion\FusionBiasGetOffset(input_bias)
 ```c
 void FusionBiasInitialise ( FusionBias * const bias )
 ```
-
-Инициализирует structure смещения.
 
 **Нативный результат:** `void`.
 
@@ -646,6 +646,8 @@ sensor\fusion\FusionBiasInitialise(input_bias)
 <a id="method-capi_9162f777b693ce80"></a>
 ## `FusionBiasSetOffset`
 
+Устанавливает offset гироскопа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -656,8 +658,6 @@ sensor\fusion\FusionBiasInitialise(input_bias)
 ```c
 void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
 ```
-
-Устанавливает offset гироскопа.
 
 **Нативный результат:** `void`.
 
@@ -677,6 +677,8 @@ sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
 <a id="method-capi_dbfb7945985828c5"></a>
 ## `FusionBiasSetSettings`
 
+Устанавливает настройки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -687,8 +689,6 @@ sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
 ```c
 void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings * const settings )
 ```
-
-Устанавливает настройки.
 
 **Нативный результат:** `void`.
 
@@ -708,6 +708,8 @@ sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
 <a id="method-capi_59c9f5d3e31cdfd0"></a>
 ## `FusionBiasUpdate`
 
+Обновляет алгоритм offset и возвращает гироскоп с коррекцией offset. Эту function необходимо вызывать для каждой выборки гироскопа с настроенной частотой выборки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -720,8 +722,6 @@ sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
 ```c
 FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope )
 ```
-
-Обновляет алгоритм offset и возвращает гироскоп с коррекцией offset. Эту function необходимо вызывать для каждой выборки гироскопа с настроенной частотой выборки.
 
 **Результат:** Гироскоп с поправкой на offset в градусах в секунду.
 
@@ -741,6 +741,8 @@ sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
 <a id="method-capi_6a728d8d6d52e9bc"></a>
 ## `FusionCompass`
 
+Вычисляет магнитный курс.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -754,8 +756,6 @@ sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
 ```c
 float FusionCompass ( const FusionVector accelerometer , const FusionVector magnetometer , const FusionConvention convention )
 ```
-
-Вычисляет магнитный курс.
 
 **Результат:** Магнитный курс в градусах.
 
@@ -775,6 +775,8 @@ sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convent
 <a id="method-capi_05764c99e17b0f39"></a>
 ## `FusionConventionToString`
 
+Возвращает строковое представление соглашения о земных осях.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -786,8 +788,6 @@ sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convent
 ```c
 const char * FusionConventionToString ( const FusionConvention convention )
 ```
-
-Возвращает строковое представление соглашения о земных осях.
 
 **Результат:** Строковое представление соглашения о земных осях.
 
@@ -819,6 +819,8 @@ int: hasAddress address != 0
 <a id="method-capi_dfee8ba25a523c7d"></a>
 ## `FusionDegreesToRadians`
 
+Преобразует градусы в радианы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -830,8 +832,6 @@ int: hasAddress address != 0
 ```c
 static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )
 ```
-
-Преобразует градусы в радианы.
 
 **Результат:** Радиан.
 
@@ -859,6 +859,8 @@ sensor\fusion\FusionDegreesToRadians(input_degrees)
 <a id="method-capi_ec8de1bb8135359f"></a>
 ## `FusionFastInverseSqrt`
 
+Вычисляет обратную величину квадратного корня. См. https://pizer.wordpress.com/2008/10/12/fast-inverse-square-root/.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -870,8 +872,6 @@ sensor\fusion\FusionDegreesToRadians(input_degrees)
 ```c
 static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
 ```
-
-Вычисляет обратную величину квадратного корня. См. https://pizer.wordpress.com/2008/10/12/fast-inverse-square-root/.
 
 **Результат:** Обратная величина квадратному корню из x.
 
@@ -891,6 +891,8 @@ sensor\fusion\FusionFastInverseSqrt(input_x)
 <a id="method-capi_759132bf635fd23f"></a>
 ## `FusionMatrixMultiply`
 
+Возвращает произведение матрицы и вектора: M * v.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -903,8 +905,6 @@ sensor\fusion\FusionFastInverseSqrt(input_x)
 ```c
 static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , const FusionVector v )
 ```
-
-Возвращает произведение матрицы и вектора: M * v.
 
 **Результат:** Умножение матрицы и вектора.
 
@@ -924,6 +924,8 @@ sensor\fusion\FusionMatrixMultiply(input_m input_v)
 <a id="method-capi_4d7830d7412f265f"></a>
 ## `FusionMatrixScale`
 
+Возвращает масштабированную матрицу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -936,8 +938,6 @@ sensor\fusion\FusionMatrixMultiply(input_m input_v)
 ```c
 static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , const float s )
 ```
-
-Возвращает масштабированную матрицу.
 
 **Результат:** Масштабированная матрица.
 
@@ -957,6 +957,8 @@ sensor\fusion\FusionMatrixScale(input_m input_s)
 <a id="method-capi_aa61c5d1e387690f"></a>
 ## `FusionModelInertial`
 
+Модель датчика гироскопа и акселерометра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -971,8 +973,6 @@ sensor\fusion\FusionMatrixScale(input_m input_s)
 ```c
 static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncalibrated , const FusionMatrix misalignment , const FusionVector sensitivity , const FusionVector offset )
 ```
-
-Модель датчика гироскопа и акселерометра.
 
 **Результат:** Калиброванный гироскоп или акселерометр.
 
@@ -992,6 +992,8 @@ sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_se
 <a id="method-capi_4771c47c4edbc4f7"></a>
 ## `FusionModelMagnetic`
 
+Модель датчика магнитометра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1005,8 +1007,6 @@ sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_se
 ```c
 static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncalibrated , const FusionMatrix softIronMatrix , const FusionVector hardIronOffset )
 ```
-
-Модель датчика магнитометра.
 
 **Результат:** Калиброванный магнитометр.
 
@@ -1026,6 +1026,8 @@ sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_
 <a id="method-capi_b4c472f1e46a1b36"></a>
 ## `FusionQuaternionAdd`
 
+Возвращает сумму двух кватернионов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1038,8 +1040,6 @@ sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaternion a , const FusionQuaternion b )
 ```
-
-Возвращает сумму двух кватернионов.
 
 **Результат:** Сумма двух кватернионов.
 
@@ -1059,6 +1059,8 @@ sensor\fusion\FusionQuaternionAdd(input_a input_b)
 <a id="method-capi_72c8501d62a919ac"></a>
 ## `FusionQuaternionHadamard`
 
+Возвращает произведение Адамара (поэлементное).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1071,8 +1073,6 @@ sensor\fusion\FusionQuaternionAdd(input_a input_b)
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQuaternion a , const FusionQuaternion b )
 ```
-
-Возвращает произведение Адамара (поэлементное).
 
 **Результат:** Произведение Адамара (поэлементное).
 
@@ -1092,6 +1092,8 @@ sensor\fusion\FusionQuaternionHadamard(input_a input_b)
 <a id="method-capi_201b67b38aa81548"></a>
 ## `FusionQuaternionNorm`
 
+Возвращает норму кватерниона.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1103,8 +1105,6 @@ sensor\fusion\FusionQuaternionHadamard(input_a input_b)
 ```c
 static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
 ```
-
-Возвращает норму кватерниона.
 
 **Результат:** Кватернионная норма.
 
@@ -1124,6 +1124,8 @@ sensor\fusion\FusionQuaternionNorm(input_q)
 <a id="method-capi_75befd6da64c69ed"></a>
 ## `FusionQuaternionNormSquared`
 
+Возвращает квадрат нормы кватерниона.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1135,8 +1137,6 @@ sensor\fusion\FusionQuaternionNorm(input_q)
 ```c
 static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion q )
 ```
-
-Возвращает квадрат нормы кватерниона.
 
 **Результат:** Норма кватерниона в квадрате.
 
@@ -1156,6 +1156,8 @@ sensor\fusion\FusionQuaternionNormSquared(input_q)
 <a id="method-capi_57cacfb8e74f78b1"></a>
 ## `FusionQuaternionNormalise`
 
+Возвращает нормализованный кватернион.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1167,8 +1169,6 @@ sensor\fusion\FusionQuaternionNormSquared(input_q)
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQuaternion q )
 ```
-
-Возвращает нормализованный кватернион.
 
 **Результат:** Нормализованный кватернион.
 
@@ -1188,6 +1188,8 @@ sensor\fusion\FusionQuaternionNormalise(input_q)
 <a id="method-capi_6ae9c3e734513099"></a>
 ## `FusionQuaternionProduct`
 
+Возвращает произведение кватернионов: a * b.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1200,8 +1202,6 @@ sensor\fusion\FusionQuaternionNormalise(input_q)
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuaternion a , const FusionQuaternion b )
 ```
-
-Возвращает произведение кватернионов: a * b.
 
 **Результат:** Кватернионное произведение.
 
@@ -1221,6 +1221,8 @@ sensor\fusion\FusionQuaternionProduct(input_a input_b)
 <a id="method-capi_9555842eeb11ffbf"></a>
 ## `FusionQuaternionScale`
 
+Возвращает масштабированный кватернион.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1233,8 +1235,6 @@ sensor\fusion\FusionQuaternionProduct(input_a input_b)
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuaternion q , const float s )
 ```
-
-Возвращает масштабированный кватернион.
 
 **Результат:** Масштабированный кватернион.
 
@@ -1254,6 +1254,8 @@ sensor\fusion\FusionQuaternionScale(input_q input_s)
 <a id="method-capi_2cf6f6c42310e9ac"></a>
 ## `FusionQuaternionSum`
 
+Возвращает сумму элементов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1265,8 +1267,6 @@ sensor\fusion\FusionQuaternionScale(input_q input_s)
 ```c
 static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
 ```
-
-Возвращает сумму элементов.
 
 **Результат:** Сумма элементов.
 
@@ -1286,6 +1286,8 @@ sensor\fusion\FusionQuaternionSum(input_q)
 <a id="method-capi_03c4e193bdcaf6ff"></a>
 ## `FusionQuaternionToEuler`
 
+Преобразует кватернион в углы Эйлера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1298,11 +1300,6 @@ sensor\fusion\FusionQuaternionSum(input_q)
 static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternion q )
 ```
 
-Преобразует кватернион в углы Эйлера.
-
-Кватернионы и последовательности вращения Джека Б. Койперса, ISBN 0-691-10298-8,
-, страница 168.
-
 **Результат:** Углы Эйлера.
 
 **Форма вызова [`FusionQuaternionToEuler`](../sensor.lm2#L310):**
@@ -1310,6 +1307,14 @@ static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternio
 ```lm2
 sensor\fusion\FusionQuaternionToEuler(input_q)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Кватернионы и последовательности вращения Джека Б. Койперса, ISBN 0-691-10298-8,
+, страница 168.
+
+</details>
 
 **Реализация в заголовке:** [FusionMath.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571)
 
@@ -1320,6 +1325,8 @@ sensor\fusion\FusionQuaternionToEuler(input_q)
 
 <a id="method-capi_e0e0ed3c0b0faf65"></a>
 ## `FusionQuaternionToMatrix`
+
+Преобразует кватернион в матрицу вращения.
 
 ### Аргументы
 
@@ -1333,11 +1340,6 @@ sensor\fusion\FusionQuaternionToEuler(input_q)
 static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuaternion q )
 ```
 
-Преобразует кватернион в матрицу вращения.
-
-Кватернионы и последовательности вращения Джека Б. Койперса, ISBN 0-691-10298-8,
-, страница 168. Матрица представляет собой транспонирование той, что показана в книге.
-
 **Результат:** Матрица вращения.
 
 **Форма вызова [`FusionQuaternionToMatrix`](../sensor.lm2#L321):**
@@ -1345,6 +1347,14 @@ static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuatern
 ```lm2
 sensor\fusion\FusionQuaternionToMatrix(input_q)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Кватернионы и последовательности вращения Джека Б. Койперса, ISBN 0-691-10298-8,
+, страница 168. Матрица представляет собой транспонирование той, что показана в книге.
+
+</details>
 
 **Реализация в заголовке:** [FusionMath.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539)
 
@@ -1355,6 +1365,8 @@ sensor\fusion\FusionQuaternionToMatrix(input_q)
 
 <a id="method-capi_be35048c3fefb59e"></a>
 ## `FusionQuaternionVectorProduct`
+
+Возвращает произведение кватерниона на вектор: q * v. Вектор рассматривается как кватернион с w = 0.
 
 ### Аргументы
 
@@ -1368,8 +1380,6 @@ sensor\fusion\FusionQuaternionToMatrix(input_q)
 ```c
 static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const FusionQuaternion q , const FusionVector v )
 ```
-
-Возвращает произведение кватерниона на вектор: q * v. Вектор рассматривается как кватернион с w = 0.
 
 **Результат:** Кватернионно-векторное произведение.
 
@@ -1389,6 +1399,8 @@ sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
 <a id="method-capi_35c7a1c25d1d4f6d"></a>
 ## `FusionRadiansToDegrees`
 
+Преобразует радианы в градусы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1400,8 +1412,6 @@ sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
 ```c
 static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
 ```
-
-Преобразует радианы в градусы.
 
 **Результат:** Степени.
 
@@ -1421,6 +1431,8 @@ sensor\fusion\FusionRadiansToDegrees(input_radians)
 <a id="method-capi_2f13d24f58d1e3fa"></a>
 ## `FusionRemap`
 
+Переназначает оси датчика на каркас тела.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1433,8 +1445,6 @@ sensor\fusion\FusionRadiansToDegrees(input_radians)
 ```c
 static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , const FusionRemapAlignment alignment )
 ```
-
-Переназначает оси датчика на каркас тела.
 
 **Результат:** Датчик переназначен на корпус кузова.
 
@@ -1454,6 +1464,8 @@ sensor\fusion\FusionRemap(input_sensor input_alignment)
 <a id="method-capi_6b842cf432c65c1e"></a>
 ## `FusionRemapAlignmentToString`
 
+Возвращает строковое представление alignment.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1465,8 +1477,6 @@ sensor\fusion\FusionRemap(input_sensor input_alignment)
 ```c
 const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment )
 ```
-
-Возвращает строковое представление alignment.
 
 **Результат:** Строковое представление alignment.
 
@@ -1486,6 +1496,8 @@ sensor\fusion\FusionRemapAlignmentToString(input_alignment)
 <a id="method-capi_c7ea014fad2437f9"></a>
 ## `FusionVectorAdd`
 
+Возвращает сумму двух векторов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1498,8 +1510,6 @@ sensor\fusion\FusionRemapAlignmentToString(input_alignment)
 ```c
 static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const FusionVector b )
 ```
-
-Возвращает сумму двух векторов.
 
 **Результат:** Сумма двух векторов.
 
@@ -1519,6 +1529,8 @@ sensor\fusion\FusionVectorAdd(input_a input_b)
 <a id="method-capi_7889087a92396a4d"></a>
 ## `FusionVectorCross`
 
+Возвращает векторное произведение: крест b.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1531,8 +1543,6 @@ sensor\fusion\FusionVectorAdd(input_a input_b)
 ```c
 static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , const FusionVector b )
 ```
-
-Возвращает векторное произведение: крест b.
 
 **Результат:** Перекрестное произведение.
 
@@ -1552,6 +1562,8 @@ sensor\fusion\FusionVectorCross(input_a input_b)
 <a id="method-capi_b6b28cbf2b9567e5"></a>
 ## `FusionVectorDot`
 
+Возвращает скалярное произведение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1564,8 +1576,6 @@ sensor\fusion\FusionVectorCross(input_a input_b)
 ```c
 static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const FusionVector b )
 ```
-
-Возвращает скалярное произведение.
 
 **Результат:** Точечное произведение.
 
@@ -1585,6 +1595,8 @@ sensor\fusion\FusionVectorDot(input_a input_b)
 <a id="method-capi_44f740c921eef6bc"></a>
 ## `FusionVectorEqual`
 
+Возвращает true, если векторы равны.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1597,8 +1609,6 @@ sensor\fusion\FusionVectorDot(input_a input_b)
 ```c
 static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const FusionVector b )
 ```
-
-Возвращает true, если векторы равны.
 
 **Результат:** Верно, если векторы равны.
 
@@ -1618,6 +1628,8 @@ sensor\fusion\FusionVectorEqual(input_a input_b)
 <a id="method-capi_20d9d586701c5734"></a>
 ## `FusionVectorHadamard`
 
+Возвращает произведение Адамара (поэлементное).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1630,8 +1642,6 @@ sensor\fusion\FusionVectorEqual(input_a input_b)
 ```c
 static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , const FusionVector b )
 ```
-
-Возвращает произведение Адамара (поэлементное).
 
 **Результат:** Произведение Адамара (поэлементное).
 
@@ -1651,6 +1661,8 @@ sensor\fusion\FusionVectorHadamard(input_a input_b)
 <a id="method-capi_dae2363464d74ddf"></a>
 ## `FusionVectorIsZero`
 
+Возвращает true, если вектор равен нулю.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1662,8 +1674,6 @@ sensor\fusion\FusionVectorHadamard(input_a input_b)
 ```c
 static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
 ```
-
-Возвращает true, если вектор равен нулю.
 
 **Результат:** Истинно, если вектор равен нулю.
 
@@ -1697,6 +1707,8 @@ if: flag
 <a id="method-capi_a9bea39014c06d51"></a>
 ## `FusionVectorNorm`
 
+Возвращает величину вектора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1708,8 +1720,6 @@ if: flag
 ```c
 static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
 ```
-
-Возвращает величину вектора.
 
 **Результат:** Величина вектора.
 
@@ -1729,6 +1739,8 @@ sensor\fusion\FusionVectorNorm(input_v)
 <a id="method-capi_a94df8d27e4f179c"></a>
 ## `FusionVectorNormSquared`
 
+Возвращает квадрат величины вектора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1740,8 +1752,6 @@ sensor\fusion\FusionVectorNorm(input_v)
 ```c
 static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
 ```
-
-Возвращает квадрат величины вектора.
 
 **Результат:** Величина вектора в квадрате.
 
@@ -1761,6 +1771,8 @@ sensor\fusion\FusionVectorNormSquared(input_v)
 <a id="method-capi_0b84d7006acb1d6e"></a>
 ## `FusionVectorNormalise`
 
+Возвращает нормализованный вектор.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1772,8 +1784,6 @@ sensor\fusion\FusionVectorNormSquared(input_v)
 ```c
 static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
 ```
-
-Возвращает нормализованный вектор.
 
 **Результат:** Нормализованный вектор.
 
@@ -1793,6 +1803,8 @@ sensor\fusion\FusionVectorNormalise(input_v)
 <a id="method-capi_be8af8241c0f719e"></a>
 ## `FusionVectorScale`
 
+Возвращает масштабированный вектор.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1805,8 +1817,6 @@ sensor\fusion\FusionVectorNormalise(input_v)
 ```c
 static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , const float s )
 ```
-
-Возвращает масштабированный вектор.
 
 **Результат:** Масштабированный вектор.
 
@@ -1826,6 +1836,8 @@ sensor\fusion\FusionVectorScale(input_v input_s)
 <a id="method-capi_76a3850b6af6b646"></a>
 ## `FusionVectorSubtract`
 
+Возвращает вычитание двух векторов: a - b.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1838,8 +1850,6 @@ sensor\fusion\FusionVectorScale(input_v input_s)
 ```c
 static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , const FusionVector b )
 ```
-
-Возвращает вычитание двух векторов: a - b.
 
 **Результат:** Вычитание двух векторов.
 
@@ -1859,6 +1869,8 @@ sensor\fusion\FusionVectorSubtract(input_a input_b)
 <a id="method-capi_c46b4c0d52f40eed"></a>
 ## `FusionVectorSum`
 
+Возвращает сумму элементов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1870,8 +1882,6 @@ sensor\fusion\FusionVectorSubtract(input_a input_b)
 ```c
 static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
 ```
-
-Возвращает сумму элементов.
 
 **Результат:** Сумма элементов.
 

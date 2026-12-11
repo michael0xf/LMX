@@ -1087,6 +1087,13 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
   audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Higher level channel based functions, set up channel parameters preset_number: preset number (alternative to preset_index) flag_mididrums: 0 for normal channels, otherwise apply MIDI drum channel rules bank: instrument bank number (alternative to preset_index) pan: stereo panning value from 0.0 (left) to 1.0 (right) (default 0.5 center) volume: linear volume scale factor (default 1.0 full) pitch_wheel: pitch wheel position 0 to 16383 (default 8192 unpitched) pitch_range: range of the pitch wheel in semitones (default 2.0, total +/- 2 semitones) tuning: tuning of all playing voices in semitones (default 0.0, standard (A440) tuning) flag_sustain: 0 to end notes that were held sustained and disable holding sustain otherwise enable it (tsf_set_preset_number and set_bank_preset return 0 if preset does not exist, otherwise 1) (tsf_channel_set_... return 0 if a new channel needed allocation and that failed, otherwise 1)
+
+  </details>
+
   **Implementation in header:** [tsf.h:1804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1804)
 
   Source: [tsf.h:198](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L198) · [tsf.h:212](https://github.com/schellingb/TinySoundFont/blob/a3621a19c6504885cd9583e6e26c35bc954fc8ec/tsf.h#L212)
@@ -1467,6 +1474,35 @@ The initial `MThd` marker is missing, so the loader returns a null pointer. Ther
   ```lm2
   audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1. Rendering / voices:
+
+  Your audio output which calls the tsf_render* functions will most likely
+  run on a different thread than where the playback tsf_note* functions
+  are called. In which case some sort of concurrency control like a
+  mutex needs to be used so they are not called at the same time.
+  Alternatively, you can pre-allocate a maximum number of voices that can
+  play simultaneously by calling tsf_set_max_voices after loading.
+  That way memory re-allocation will not happen during tsf_note_on and
+  TSF should become mostly thread safe.
+  There is a theoretical chance that ending notes would negatively influence
+  a voice that is rendering at the time but it is hard to say.
+  Also be aware, this has not been tested much.
+
+  2. Channels:
+
+  Calls to tsf_channel_set_... functions may allocate new channels
+  if no channel with that number was previously used. Make sure to
+  create all channels at the beginning as required if you call tsf_render*
+  from a different thread.
+
+  Setup the parameters for the voice render methods
+  global_gain_db: volume gain in decibels (>0 means higher, <0 means lower)
+
+  </details>
 
   **Implementation in header:** [tsf.h:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1528)
 

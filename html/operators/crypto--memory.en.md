@@ -244,6 +244,20 @@ Functions take an input length or define one in their contract; comparisons conc
   crypto\mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is equivalent to the standard memcmp function, but is likely to be
+  compiled to code using bitwise operations rather than a branch, such that
+  the time taken is constant w.r.t. the data pointed to by `a` and `b`,
+  and w.r.t. whether `a` and `b` are equal or not. It is not constant-time
+  w.r.t. `n` .
+
+  This function can be used to write constant-time code by replacing branches
+  with bit operations using masks.
+
+  </details>
+
   **C implementation:** [constant_time.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fconstant_time.c&lang=en#line-67)
 
   Source: [constant_time.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/constant_time.h#L14) · [constant_time.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/constant_time.h#L32)
@@ -297,6 +311,14 @@ Functions take an input length or define one in their contract; comparisons conc
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This code is not optimized and provides a straight-forward
+  implementation of a stack-based memory allocator.
+
+  </details>
 
   **C implementation:** [memory_buffer_alloc.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=en#line-566)
 
@@ -405,6 +427,16 @@ Functions take an input length or define one in their contract; comparisons conc
   crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Prints out first failure if MBEDTLS_MEMORY_DEBUG is defined.
+  Prints out full header information if MBEDTLS_MEMORY_DEBUG
+  is defined. (Includes stack trace information for each block if
+  MBEDTLS_MEMORY_BACKTRACE is defined as well).
+
+  </details>
+
   **C implementation:** [memory_buffer_alloc.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=en#line-490)
 
   Source: [memory_buffer_alloc.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L116) · [memory_buffer_alloc.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L127)
@@ -460,6 +492,26 @@ Functions take an input length or define one in their contract; comparisons conc
   ```lm2
   crypto\mbedtls\mbedtls_platform_zeroize(input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function is meant to wipe the data contained in a buffer so
+  that it can no longer be recovered even if the program memory
+  is later compromised. Call this function on sensitive data
+  stored on the stack before returning from a function, and on
+  sensitive data stored on the heap before freeing the heap
+  object.
+
+  It is extremely difficult to guarantee that calls to
+  mbedtls_platform_zeroize() are not removed by aggressive
+  compiler optimizations in a portable way. For this reason, Mbed
+  TLS provides the configuration option
+  MBEDTLS_PLATFORM_ZEROIZE_ALT, which allows users to configure
+  mbedtls_platform_zeroize() to use a suitable implementation for
+  their platform and needs
+
+  </details>
 
   **C implementation:** [platform_util.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=en#line-94)
 
@@ -796,6 +848,18 @@ Operations allocate, lock and protect memory; release it after use of the data i
   crypto\mbedtls\mbedtls_psa_crypto_free()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function clears all data associated with the PSA layer,
+  including the whole key store.
+  This function is not thread safe, it wipes every key slot regardless of
+  state and reader count. It should only be called when no slot is in use.
+
+  This is an Mbed TLS extension.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8403)
 
   Source: [crypto_extra.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L232) · [crypto_extra.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L242)
@@ -813,6 +877,13 @@ Operations allocate, lock and protect memory; release it after use of the data i
   ```lm2
   crypto\mbedtls\mbedtls_threading_free_alt()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free global mutexes
+
+  </details>
 
   **C implementation:** [threading.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fthreading.c&lang=en#line-159)
 
@@ -863,6 +934,41 @@ Operations allocate, lock and protect memory; release it after use of the data i
   ```lm2
   crypto\libsodium\malloc(input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  They return a pointer to a region filled with 0xd0 bytes, immediately
+  followed by a guard page. As a result, accessing a single byte after the
+  requested allocation size will intentionally trigger a segmentation fault.
+
+  A canary and an additional guard page placed before the beginning of the
+  region may also kill the process if a buffer underflow is detected.
+
+  The memory layout is:
+  [unprotected region size (read only)][guard page (no access)][unprotected pages
+  (read/write)][guard page (no access)]
+
+  The layout of the unprotected pages is:
+  [optional padding][16-bytes canary][user region]
+
+  Important limitations:
+  - These functions are significantly slower than standard allocation functions.
+  - Each allocation requires 3 or 4 additional pages.
+  - The returned address will not be aligned if the allocation size is not
+  a multiple of the required alignment. For this reason, these functions
+  are designed to store data such as secret keys and messages.
+
+  sodium_malloc() can be used to allocate any libsodium data structure.
+
+  The crypto_generichash_state structure is packed and its length is
+  either 357 or 361 bytes. When using sodium_malloc() to allocate a
+  crypto_generichash_state structure, padding must be added to ensure
+  proper alignment. Use crypto_generichash_statebytes() rather than sizeof():
+
+  state = sodium_malloc(crypto_generichash_statebytes());
+
+  </details>
 
   **C implementation:** [utils.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-647)
 

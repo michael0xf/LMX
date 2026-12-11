@@ -182,18 +182,9 @@ integer/size contract. A negative, noninteger, unavailable, or unsupported size
 is diagnosed without truncation or wraparound. An axis size may be zero;
 the positive count R in `[](R)T` or `@(R)T` has a different role.
 
-The obtained sizes belong to the complete ordinary type requirement. Reuse of
-that requirement does not reevaluate its source expressions or read later
-changes to N. Its implementation preserves those constraints through existing
-type normalization, comparison, admission, copying, and serialization; it does
-not add a new TYPE-record field or a second type registry. The canonical
-description is addressed directly by TypeRef. Runtime dimensions are obtained
-only from that written normalized requirement and length where sufficient;
-initializer boundaries are not retained as instance metadata.
-The compatible forms `[](1)[3]int` and `[][3]int` both describe two axes, the
-first unconstrained and the second of size 3. Pointer composition retains its
-order: `@[2]int` is a reference to a length-two int Array, whereas `[2]@int`
-is a length-two Array of int references.
+The obtained sizes belong to the complete ordinary type requirement. Reuse of that requirement does not reevaluate its source expressions or read later changes to N. Its implementation preserves those constraints through existing type normalization, comparison, admission, copying, and serialization; it does not add a new TYPE-record field or a second type registry. The canonical description is addressed directly by TypeRef.
+
+Runtime dimensions are obtained only from that written normalized requirement and length where sufficient; initializer boundaries are not retained as instance metadata. The compatible forms `[](1)[3]int` and `[][3]int` both describe two axes, the first unconstrained and the second of size 3. Pointer composition retains its order: `@[2]int` is a reference to a length-two int Array, whereas `[2]@int` is a length-two Array of int references.
 
 `[2]T` refines `[]T`: the more general requirement accepts the more specific
 type, not the reverse. The required extent must follow from the actual type.
@@ -521,22 +512,15 @@ when a consumer explicitly copies that link value. Array assignment copies eleme
 existing target and does not copy the descriptor; neither operation manufactures
 a descriptor for each `lmx` variable.
 
-All ordinary pointer types support admitted target operations transparently.
-For assignment, obtain RHS once and use its type and the existing conversion/
-`satisfies` contract. A pointer RHS assigns the pointer itself under its pointer
-TYPE admission. A numeric RHS is an address candidate: bare `@` accepts every
-numeric address, and a typed pointer checks that address against its target
-requirement. Addresses are stable; the TypeRef immediately before the target
-value supplies the type used by `satisfies` and the conversion table. Zero is
-admitted by this same address contract and resets the pointer; it is not a
-separate assignment rule. Failed address admission does not fall back to writing
-the numeric value into the pointee. A nonpointer, nonnumeric Array RHS instead
-copies elements into the existing target Array storage. Never dereference a
-pointer RHS to find another assignment interpretation or obtain RHS twice.
-Repeated pointer depth preserves the full receiving requirement. An absent/null
-target cannot supply a write-through place. `lmx-link` has a distinct TYPE and
-translation contract; use explicit `@link` for the target address supplied to an
-ordinary pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+All ordinary pointer types support admitted target operations transparently. For assignment, obtain RHS once and use its type and the existing conversion/ `satisfies` contract. A pointer RHS assigns the pointer itself under its pointer TYPE admission.
+
+A numeric RHS is an address candidate: bare `@` accepts every numeric address, and a typed pointer checks that address against its target requirement. Addresses are stable; the TypeRef immediately before the target value supplies the type used by `satisfies` and the conversion table.
+
+Zero is admitted by this same address contract and resets the pointer; it is not a separate assignment rule. Failed address admission does not fall back to writing the numeric value into the pointee.
+
+A nonpointer, nonnumeric Array RHS instead copies elements into the existing target Array storage. Never dereference a pointer RHS to find another assignment interpretation or obtain RHS twice.
+
+Repeated pointer depth preserves the full receiving requirement. An absent/null target cannot supply a write-through place. `lmx-link` has a distinct TYPE and translation contract; use explicit `@link` for the target address supplied to an ordinary pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 `lmx` is the distinct **lmx-link** TYPE, not the target Array and not an ordinary
 pointer TYPE. In code, link and `@link` carry the same target-Structure address;
@@ -877,7 +861,7 @@ Frame agreement and actual operator admission are checked independently.
 <a id="examples"></a>
 ## 8. Examples and verification scope
 
-The sized declarations above preserve the canonical TypeRef rule. The [Array examples](examples/array_storage/README.md), [host storage model](tools/array_storage_reference.py) and [reference checks](validation/array_storage_reference_test.py) distinguish constructor validation, declared type constraints and available runtime access shape. They model selected contracts, not production P0, the complete TypeRef ABI or runtime retention.
+The [Array examples](examples/array_storage/README.md) distinguish initializer validation, declared type constraints, and dimensions available for later indexing. The [storage model](tools/array_storage_reference.py) and [checks](validation/array_storage_reference_test.py) cover the same cases.
 
 - [Type declaration forms](TYPE_DECLARATION_FORMS.md).
 - [Array expressions](ARRAY_EXPRESSIONS.en.md).

@@ -289,6 +289,13 @@
 
   При несовпадении у нас есть оба номера версии, их можно вывести вместе.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает номер версии демультиплексной библиотеки, упакованный в шестнадцатеричном формате с использованием 8 бит для каждой основной/вспомогательной/версии. Например: v2.5.7 — 0x020507.
+
+  </details>
+
   **Реализация C:** [demux.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-105)
 
   Источник: [demux.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L73) · [demux.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/demux.h#L77)
@@ -391,6 +398,13 @@
   image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
+
   **Реализация C:** [gif.c:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1492)
 
   Источник: [gif.c:1491](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1491) · [nsgif.h:251](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L251)
@@ -408,6 +422,17 @@
   ```lm2
   image\libnsgif\nsgif_data_complete(input_gif)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите это после вызова `nsgif_data_scan` со всеми исходными данными GIF. Вы можете вызывать `nsgif_data_scan` несколько раз, пока это не будет вызвано, и после этого `nsgif_data_scan` вернет ошибку.
+
+  Вы можете декодировать GIF до его вызова, однако он не сможет декодировать какие-либо усеченные данные конечного frame и не будет выполнять циклы при управлении через `nsgif_frame_prepare` (поскольку он не знает, будут ли в будущих данных предоставлены еще frame).
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
 
   **Реализация C:** [gif.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1767)
 
@@ -429,6 +454,27 @@
   image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это используется для подачи исходных данных в LibNSGIF. Это необходимо вызвать перед вызовом `nsgif_frame_decode`.
+
+  Его можно вызывать несколько раз с увеличением размера. Если он вызывается несколько раз, поскольку доступно больше данных (например, медленная выборка по сети), каждый раз необходимо предоставлять данные, уже переданные в `nsgif_data_scan`.
+
+  Как только все данные будут предоставлены, позвоните по `nsgif_data_complete`.
+
+  Например, если вы вызываете `nsgif_data_scan` с byte данных 25, а затем извлекаете другие byte 10, вам нужно будет вызвать `nsgif_data_scan` с размером 35 byte, и все byte 35 должны находиться в непрерывной memory. Безопасно использовать `realloc` в исходном buffer между вызовами `nsgif_data_scan`.
+  (Фактический pointer данных может быть другим.)
+
+  В случае возникновения ошибки все ранее отсканированные frame сохраняются.
+
+  Обратите внимание, что ошибка, возвращаемая этой function, носит чисто информационный характер.
+  Пока доступен хотя бы один frame, вы можете отображать frame.
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
+
   **Реализация C:** [gif.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1612)
 
   Источник: [gif.c:1611](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1611) · [nsgif.h:272](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L272)
@@ -446,6 +492,13 @@
   ```lm2
   image\libnsgif\nsgif_destroy(input_gif)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
 
   **Реализация C:** [gif.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1387)
 
@@ -467,6 +520,17 @@
   image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если это последний frame анимации с конечным количеством циклов, возвращаемый `delay_cs` будет `NSGIF_INFINITE`, что указывает на то, что frame должен отображаться вечно.
+
+  Обратите внимание: если для этого gif-файла не был вызван `nsgif_data_complete`, анимированные GIF-файлы не будут возвращаться к началу. Вместо этого он вернет NSGIF_ERR_END_OF_DATA.
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
+
   **Реализация C:** [gif.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1877)
 
   Источник: [gif.c:1876](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1876) · [nsgif.h:324](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L324)
@@ -486,6 +550,13 @@
   ```lm2
   image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
 
   **Реализация C:** [gif.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1994)
 
@@ -507,6 +578,13 @@
   image\libnsgif\nsgif_get_info(input_gif)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
+
   **Реализация C:** [gif.c:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1988)
 
   Источник: [gif.c:1987](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L1987) · [nsgif.h:443](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L443)
@@ -524,6 +602,17 @@
   ```lm2
   image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если у GIF нет глобальной таблицы цветов, будет возвращена цветовая палитра по умолчанию.
+
+  Цвета в том же format пикселей, что и `nsgif_bitmap_t`.
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
 
   **Реализация C:** [gif.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2006)
 
@@ -545,6 +634,18 @@
   image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Фреймы могут не иметь локальной палитры. В этом случае они используют глобальную палитру.
+  Эта function возвращает false, если у фрейма нет локальной палитры.
+
+  Цвета в том же format пикселей, что и `nsgif_bitmap_t`.
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
+
   **Реализация C:** [gif.c:2018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2018)
 
   Источник: [gif.c:2017](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2017) · [nsgif.h:481](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L481)
@@ -565,6 +666,13 @@
   image\libnsgif\nsgif_reset(input_gif)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Некоторые анимации предназначены для повторения только N раз, а затем навсегда показывают последний frame. Эта function сбрасывает счетчики циклов и frame, чтобы анимацию можно было воспроизвести без затрат на воссоздание object `nsgif_t` и повторное сканирование необработанных данных.
+
+  </details>
+
   **Реализация C:** [gif.c:1867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1867)
 
   Источник: [nsgif.h:363](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L363) · [nsgif.h:375](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L375)
@@ -582,6 +690,21 @@
   ```lm2
   image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Исторически люди создавали GIF-файлы с небольшой задержкой frame, однако из-за медленного оборудования того времени они фактически воспроизводились намного медленнее. По мере того, как компьютеры ускорялись, декодеры стали игнорировать слишком малые задержки frame, чтобы предотвратить воспроизведение анимации быстрее, чем предполагалось.
+
+  По умолчанию управляемая анимация `nsgif_frame_prepare`() переопределяет задержки frame менее 2 сантисекунд с задержкой frame по умолчанию 10 сантисекунд. Это соответствует поведению веб-браузеров и других средств визуализации.
+
+  Как минимальные значения, так и значения по умолчанию могут быть переопределены клиентом для данного GIF. Чтобы получить задержки frame точно так, как указано в файле GIF, установите `delay_min` на ноль.
+
+  Обратите внимание, что это не влияет на задержку frame в structure информации о frame (`nsgif_frame_info_t`), которая всегда будет содержать значения, указанные в GIF.
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
 
   **Реализация C:** [gif.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-1518)
 
@@ -603,6 +726,13 @@
   image\libnsgif\nsgif_str_disposal(input_disposal)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
+
   **Реализация C:** [gif.c:2065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2065)
 
   Источник: [gif.c:2064](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/src/gif.c#L2064) · [nsgif.h:414](https://github.com/netsurf-browser/libnsgif/blob/b9e3b0aadce374cce45c34feb55ad73a3381ff98/include/nsgif.h#L414)
@@ -622,6 +752,13 @@
   ```lm2
   image\libnsgif\nsgif_strerror(input_err)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированная function, описанная в nsgif.h
+
+  </details>
 
   **Реализация C:** [gif.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Fsrc%2Fgif.c&lang=ru#line-2043)
 
@@ -751,13 +888,24 @@ HasLocalPalette:
 
 - [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109)
 
-  TO-FILE FUNCTIONS Эти function эквивалентны приведенным выше, но они записывают результаты в файл постепенно, вместо создания buffer в memory. Это может привести к снижению использования memory при сохранении больших изображений GIF, поскольку использование memory ограничено только размером одного frame и не зависит от количества frame. В настоящее время нет причин использовать их, если только вы не находитесь на платформе с ограниченным объемом memory. Если вы сомневаетесь в том, какой API использовать, сейчас вам следует использовать обычные (не файловые) function, описанные выше. Для удобства подпись MsfGifFileWriteFunc соответствует fwrite, поэтому вы можете использовать файл C API следующим образом: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&ручка); fзакрыть (фп); Если вы используете собственную function записи файла, вы должны позаботиться о том, чтобы возвращать те же значения, которые возвращает fwrite(). Обратите внимание, что все три function потенциально будут записывать данные в файл.
+  TO-FILE FUNCTIONS Эти function эквивалентны приведенным выше, но они записывают результаты в файл постепенно, вместо создания buffer в memory. Это может привести к снижению использования memory при сохранении больших изображений GIF, поскольку использование memory ограничено только размером одного frame и не зависит от количества frame. В настоящее время нет причин использовать их, если только вы не находитесь на платформе с ограниченным объемом memory.
 
   **Форма вызова [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L73109):**
 
   ```lm2
   image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  TO-FILE FUNCTIONS Эти function эквивалентны приведенным выше, но они записывают результаты в файл постепенно, вместо создания buffer в memory. Это может привести к снижению использования memory при сохранении больших изображений GIF, поскольку использование memory ограничено только размером одного frame и не зависит от количества frame. В настоящее время нет причин использовать их, если только вы не находитесь на платформе с ограниченным объемом memory.
+
+  Если вы сомневаетесь в том, какой API использовать, сейчас вам следует использовать обычные (не файловые) function, описанные выше.
+
+  Для удобства подпись MsfGifFileWriteFunc соответствует fwrite, поэтому вы можете использовать файл C API следующим образом: FILE * fp = fopen("MyGif.gif", "wb"); msf_gif_begin_to_file(&handle, width, height, (MsfGifFileWriteFunc) fwrite, (void *) fp); msf_gif_frame_to_file(...) msf_gif_end_to_file(&ручка); fзакрыть (фп); Если вы используете собственную function записи файла, вы должны позаботиться о том, чтобы возвращать те же значения, которые возвращает fwrite(). Обратите внимание, что все три function потенциально будут записывать данные в файл.
+
+  </details>
 
   **Реализация в заголовке:** [msf_gif.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-667)
 
@@ -1067,6 +1215,13 @@ StartAnimation:
   image\libwebp\WebPGetMuxVersion()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает номер версии библиотеки мультиплексирования, упакованный в шестнадцатеричном формате с использованием 8 бит для каждой основной/вспомогательной версии/версии. Например: v2.5.7 — 0x020507.
+
+  </details>
+
   **Реализация C:** [muxinternal.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxinternal.c&lang=ru#line-45)
 
   Источник: [mux.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L98) · [mux.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L102)
@@ -1248,6 +1403,13 @@ StartAnimation:
   ```lm2
   image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------------ Удалить API(s).
+
+  </details>
 
   **Реализация C:** [muxedit.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-386)
 
@@ -1575,7 +1737,7 @@ StartAnimation:
 
 - [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L70256)
 
-  Добавляет frame в конец object мультиплексирования. Примечания: (1)frame.id должен быть WEBP_CHUNK_ANMF (2) . Для установки неанимированного изображения вместо этого используйте WebPMuxSetImage(). (3) type отправляемого frame должен совпадать с type frame в мультиплексоре. (4) Поскольку WebP поддерживает только четные offset, любое нечетное offset будет привязано к четному местоположению с помощью: offset &= ~1 parameter: mux - object (входной/выходной), к которому должен быть добавлен frame frame - данные frame (in). Значение copy_data - (in)  1 указывает, что данные WILL будут скопированы в object мультиплексора, а значение 0 указывает, что данные не будут скопированы. Если данные не копируются, они должны существовать до тех пор, пока не будет выполнен вызов WebPMuxAssemble().
+  Добавляет frame в конец object мультиплексирования. Примечания: (1)frame.id должен быть WEBP_CHUNK_ANMF (2) . Для установки неанимированного изображения вместо этого используйте WebPMuxSetImage(). (3) type отправляемого frame должен совпадать с type frame в мультиплексоре. (4) Поскольку WebP поддерживает только четные offset, любое нечетное offset будет привязано к четному местоположению с помощью: offset &= ~1 parameter: mux - object (входной/выходной), к которому должен быть добавлен frame frame - данные frame (in).
 
   **Результат:** WEBP_MUX_INVALID_ARGUMENT — если мультиплексор или frame имеет значение NULL или если содержимое 'frame' недействительно.
   WEBP_MUX_MEMORY_ERROR - ошибка memory allocation.
@@ -1606,6 +1768,15 @@ StartAnimation:
   ```lm2
   image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавляет frame в конец object мультиплексирования. Примечания: (1)frame.id должен быть WEBP_CHUNK_ANMF (2) . Для установки неанимированного изображения вместо этого используйте WebPMuxSetImage(). (3) type отправляемого frame должен совпадать с type frame в мультиплексоре. (4) Поскольку WebP поддерживает только четные offset, любое нечетное offset будет привязано к четному местоположению с помощью: offset &= ~1 parameter: mux - object (входной/выходной), к которому должен быть добавлен frame frame - данные frame (in).
+
+  Значение copy_data - (in)  1 указывает, что данные WILL будут скопированы в object мультиплексора, а значение 0 указывает, что данные не будут скопированы. Если данные не копируются, они должны существовать до тех пор, пока не будет выполнен вызов WebPMuxAssemble().
+
+  </details>
 
   **Реализация C:** [muxedit.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-275)
 
@@ -1686,6 +1857,17 @@ StartAnimation:
 
   При вызове `run` получим значение типа `WebPMuxError`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устанавливает размер холста для object мультиплексирования. Ширину и высоту можно указать явно или оставить равными нулю (0, 0).
+  * . Когда ширина и высота указаны явно, эта граница frame применяется во время последующих вызовов WebPMuxAssemble(), и выдается сообщение об ошибке, если какой-либо анимированный frame не полностью помещается в холст.
+  * Если не указано (0, 0), ), построенный холст получит границы frame из ограничительной рамки для всех frame после вызова WebPMuxAssemble().
+  parameter:
+  Mux - object (in), для которого должен быть установлен размер холста width - ширина холста (in) высота - высота холста (in)
+
+  </details>
+
   **Реализация C:** [muxedit.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-357)
 
   Источник: [mux.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L323) · [mux.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L341)
@@ -1728,6 +1910,24 @@ StartAnimation:
   image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Через API фрагментов следует управлять только фрагментами, не связанными с изображениями.
+  (Часки, связанные с изображением: "ANMF", "VP8 ", "VP8L"  и "ALPH").
+  Чтобы добавлять, получать и удалять изображения, используйте WebPMuxSetImage(), WebPMuxPushFrame(), WebPMuxGetFrame() и WebPMuxDeleteFrame().
+
+  Добавляет чанк с идентификатором 'fourcc' и данными 'chunk_data' в object мультиплексирования.
+  Любой существующий фрагмент(ы) с таким же идентификатором будет удален.
+  parameter:
+  mux - object (вход/выход), к которому должен быть добавлен фрагмент
+  fourcc - (in) array символов, содержащий fourcc данного фрагмента; например, "ICCP", "XMP ", "EXIF" и т. д.
+  chunk_data - (in)  — данные фрагмента, которые необходимо добавить. copy_data - (in) Значение 1 указывает, что данные WILL будут скопированы в object мультиплексирования, а значение 0 указывает, что данные не будут скопированы. Если данные не копируются, они должны существовать до тех пор, пока не будет выполнен вызов WebPMuxAssemble().
+
+  ------------------------------------------------------------------------------ Установите API(s).
+
+  </details>
+
   **Реализация C:** [muxedit.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-189)
 
   Источник: [muxedit.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/mux/muxedit.c#L186) · [mux.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L145)
@@ -1738,7 +1938,7 @@ StartAnimation:
 
 - [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L70219)
 
-  Задаёт изображение без анимации в mux object. Примечание: все существующие изображения, включая frames, будут удалены. Parameters: mux - (in/out) object, в котором нужно задать изображение; bitstream - (in) может быть raw VP8/VP8L bitstream либо WebP-файлом с одним изображением без анимации; copy_data - (in) значение 1 означает обязательное копирование данных (WILL) в mux object, а значение 0 — отсутствие копирования. Если данные не копируются, они должны существовать до тех пор, пока не будет выполнен вызов WebPMuxAssemble().
+  Задаёт изображение без анимации в mux object.
 
   **Результат:** WEBP_MUX_INVALID_ARGUMENT — если мультиплексор — NULL или битовый поток — NULL.
   WEBP_MUX_MEMORY_ERROR - on, ошибка memory allocation.
@@ -1769,6 +1969,15 @@ StartAnimation:
   ```lm2
   image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Задаёт изображение без анимации в mux object.
+
+  Примечание: все существующие изображения, включая frames, будут удалены. Parameters: mux - (in/out) object, в котором нужно задать изображение; bitstream - (in) может быть raw VP8/VP8L bitstream либо WebP-файлом с одним изображением без анимации; copy_data - (in) значение 1 означает обязательное копирование данных (WILL) в mux object, а значение 0 — отсутствие копирования. Если данные не копируются, они должны существовать до тех пор, пока не будет выполнен вызов WebPMuxAssemble().
+
+  </details>
 
   **Реализация C:** [muxedit.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-244)
 

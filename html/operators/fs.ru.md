@@ -66,6 +66,16 @@
 
   При вызове `run` получим значение типа `Uint64`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StorageReady
+  са: SDL_WriteStorageFile
+
+  </details>
+
   **Реализация C:** [SDL_storage.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-412)
 
   Источник: [SDL_storage.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L627) · [SDL_storage.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L638)
@@ -102,6 +112,15 @@
   fs\spiffs\SPIFFS_format(input_fs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NB: форматирование неудобно. Из-за обратной совместимости перед форматированием необходимо вызвать SPIFFS_mount, чтобы настроить файловую систему.
+  Если SPIFFS_mount завершается успешно, перед вызовом SPIFFS_format необходимо вызвать SPIFFS_unmount.
+  В случае сбоя SPIFFS_mount можно вызвать SPIFFS_format напрямую, без предварительного вызова SPIFFS_unmount.
+
+  </details>
+
   **Реализация C:** [spiffs_hydrogen.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-30)
 
   Источник: [spiffs.h:621](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L621) · [spiffs.h:634](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L634)
@@ -120,6 +139,15 @@
   fs\spiffs\SPIFFS_gc(input_fs input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NB: garbage collector вызывается автоматически, когда spiffs требуются свободные страницы. Целью этой function является предоставление возможности выполнять фоновую уборку, когда пользователь знает, что система простаивает.
+
+  Используйте с осторожностью.
+
+  </details>
+
   **Реализация C:** [spiffs_hydrogen.c:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1219)
 
   Источник: [spiffs.h:667](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L667) · [spiffs.h:684](https://github.com/pellepl/spiffs/blob/3a4cf8ba5ed241867fdaeb6291bef17d2960d689/src/spiffs.h#L684)
@@ -137,6 +165,19 @@
   ```lm2
   fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NB: garbage collector вызывается автоматически, когда spiffs требуются свободные страницы. Целью этой function является предоставление возможности выполнять фоновую уборку, когда пользователь знает, что система простаивает.
+
+  Используйте с осторожностью.
+
+  Установка max_free_pages значения больше нуля в конечном итоге приведет к большему износу флэш-памяти, поскольку блок, содержащий свободные страницы, может быть удален.
+
+  Для err_no будет установлено значение SPIFFS_OK, если блок был найден и удален, SPIFFS_ERR_NO_DELETED_BLOCK, если соответствующий блок не найден или другая ошибка.
+
+  </details>
 
   **Реализация C:** [spiffs_hydrogen.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1199)
 
@@ -191,6 +232,23 @@
   ```lm2
   fs\spiffs\SPIFFS_probe_fs(input_config)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  phys_addr, log_page_size,  и log_block_size.
+
+  Кроме того, в структуре конфигурации должен быть установлен hal_read_f.
+
+  При вызове этой function необходимо быть уверенным в правильном размере страницы и правильности физического адреса в исследуемой файловой системе. Не проверяется, действительно ли phys_addr указывает на начало файловой системы, поэтому можно получить ложное срабатывание, если ввести phys_addr где-то в середине файловой системы на границе блока. Кроме того, не проверяется, правильный ли размер страницы. Если это не так, будут возвращены странные размеры файловой системы.
+
+  Если эта function обнаруживает файловую систему, она возвращает предполагаемый размер файловой системы, который можно использовать для установки phys_size.
+
+  В противном случае возвращается ошибка, указывающая, почему она не рассматривается как файловая система.
+
+  Примечание: эта function не защищена макросами SPIFFS_LOCK и SPIFFS_UNLOCK. Он возвращает error code напрямую, а не так, как читает SPIFFS_errno.
+
+  </details>
 
   **Реализация C:** [spiffs_hydrogen.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-63)
 
@@ -398,6 +456,17 @@
   fs\littlefs\lfs_format(input_lfs input_config)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Требуется object Littlefs и структура конфигурации. Это забивает object Littlefs и не оставляет файловую систему смонтированной. Структура конфигурации должна быть обнулена для значений по умолчанию и обратной совместимости.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  Публичный API
+
+  </details>
+
   **Реализация C:** [lfs.c:5980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-5980)
 
   Источник: [lfs.c:5978](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.c#L5978) · [lfs.h:477](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L477)
@@ -415,6 +484,21 @@
   ```lm2
   fs\littlefs\lfs_fs_gc(input_lfs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это на данный момент:
+  1. Вызывает mkconsistent, если он еще не согласован с 2. Сжимает метаданные > compact_thresh
+  3.  Заполняет allocator блоков
+
+  Хотя в будущем могут быть добавлены дополнительные работы по уборке.
+
+  Вызов этой function не является обязательным, но может позволить перенести дорогостоящую работу по очистке на менее критичный по времени путь кода.
+
+  Возвращает отрицательный error code в случае сбоя. Ничего не достичь – это не ошибка.
+
+  </details>
 
   **Реализация C:** [lfs.c:6497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6497)
 
@@ -434,6 +518,16 @@
   fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если определен LFS_SHRINKNONRELOCATING, эта function также примет block_counts меньшего размера, чем текущая конфигурация, после проверки того, что ни один из удаляемых блоков не используется.
+  Обратите внимание, что псевдослучайное распределение блоков в Littlefs означает, что в общем случае это вряд ли сработает.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6513)
 
   Источник: [lfs.h:767](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L767) · [lfs.h:777](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L777)
@@ -451,6 +545,15 @@
   ```lm2
   fs\littlefs\lfs_fs_mkconsistent(input_lfs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызов этой function не является обязательным, согласованность будет неявно обеспечиваться при первой операции записи в файловую систему, но эта function позволяет выполнить работу раньше и без других изменений файловой системы.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6481)
 
@@ -470,6 +573,15 @@
   fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предоставленный callback будет вызываться для каждого адреса блока, который в данный момент используется файловой системой. Это можно использовать для определения того, какие блоки используются или какой объем памяти доступен.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6465)
 
   Источник: [lfs.h:727](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L727) · [lfs.h:734](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L734)
@@ -487,6 +599,17 @@
   ```lm2
   fs\littlefs\lfs_migrate(input_lfs input_cfg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Работает аналогично function lfs_format. Пытается смонтировать предыдущую версию Littlefs и обновить файловую систему, чтобы ее можно было смонтировать с текущей версией Littlefs.
+
+  Требуется object Littlefs и структура конфигурации. Это забивает object Littlefs и не оставляет файловую систему смонтированной. Структура конфигурации должна быть обнулена для значений по умолчанию и обратной совместимости.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6529)
 
@@ -506,6 +629,15 @@
   fs\littlefs\lfs_mount(input_lfs input_config)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Требуется object Littlefs и структура конфигурации. Несколько файловых систем могут быть смонтированы одновременно с несколькими object Littlefs. И lfs, и config должны быть выделены во время монтирования. Структура конфигурации должна быть обнулена для значений по умолчанию и обратной совместимости.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6010)
 
   Источник: [lfs.h:487](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L487) · [lfs.h:495](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L495)
@@ -523,6 +655,14 @@
   ```lm2
   fs\littlefs\lfs_unmount(input_lfs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ничего не делает, кроме освобождения выделенных ресурсов.
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6039)
 
@@ -555,6 +695,37 @@
   fs\sdl\GetBasePath()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL кэширует результат этого вызова внутри себя, но первый вызов этой function не обязательно будет быстрым, поэтому планируйте соответствующим образом.
+
+  **Особые function macOS и iOS**: если приложение находится в пакете ".app", эта function возвращает каталог ресурсов (например,
+  MyApp.app/Contents/Resources/). Это поведение можно переопределить, добавив свойство в файл Info.plist. Добавление строкового ключа с именем SDL_FILESYSTEM_BASE_DIR_TYPE с поддерживаемым значением изменит поведение.
+
+  Поддерживаемые значения свойства SDL_FILESYSTEM_BASE_DIR_TYPE (для приложения в /Applications/SDLApp/MyApp.app):
+
+  - `resource`: каталог ресурсов пакета (по умолчанию). Например:
+  `/Applications/SDLApp/MyApp.app/Contents/Resources`
+  - `bundle`:  — каталог Bundle. Например:
+  `/Applications/SDLApp/MyApp.app/`
+  - `parent`:  — каталог, содержащий пакет. Например:
+  `/Applications/SDLApp/`
+
+  **Функциональность, специфичная для Android**: эта function возвращает "./", что позволяет операциям файловой системы использовать внутреннюю память и систему ресурсов.
+
+  **Специальная функциональность Nintendo 3DS**: эта function возвращает каталог "romfs" приложения, поскольку хранение ресурсов вне исполняемого файла встречается редко. Таким образом, это не доступный для записи каталог.
+
+  Возвращаемый путь гарантированно заканчивается разделителем путей ('\\' в Windows, '/' на большинстве других платформ).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPrefPath
+
+  </details>
+
   **Реализация C:** [SDL_filesystem.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-487)
 
   Источник: [SDL_filesystem.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L57) · [SDL_filesystem.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L101)
@@ -574,6 +745,17 @@
   ```lm2
   fs\sdl\GetPathInfo(input_path input_info)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Символические ссылки в файловых системах, которые их поддерживают, всегда отслеживаются, поэтому вы всегда получите информацию о том, на что в конечном итоге указывает символическая ссылка, а не о самой символической ссылке.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_filesystem.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-130)
 
@@ -595,6 +777,46 @@
   fs\sdl\GetPrefPath(input_org input_app)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите "pref dir". Это место предназначено для того, чтобы пользователи могли писать личные файлы (настройки, сохранения игр и т. д.), специфичные для вашего приложения. Этот каталог уникален для каждого пользователя и каждого приложения.
+
+  Эта function определит подходящее местоположение в собственной файловой системе, при необходимости создаст каталог и вернет string абсолютного пути к каталогу в UTF-8 encoding.
+
+  В Windows string может выглядеть так:
+
+  `C:\\Users\\bob\\AppData\\Roaming\\My Company\\My Program Name\\`
+
+  В Linux string может выглядеть так:
+
+  `/home/bob/.local/share/My Program Name/`
+
+  На macOS string может выглядеть так:
+
+  `/Users/bob/Library/Application Support/My Program Name/`
+
+  Вы должны предположить, что путь, возвращаемый этой function, является единственным безопасным местом для записи файлов (и что SDL_GetBasePath(), хотя он и может быть доступен для записи, или даже родитель возвращаемого пути, не находится там, где вам следует что-то писать).
+
+  string организации и приложения могут стать частью имени каталога, поэтому соблюдайте следующие правила:
+
+  - Попробуйте использовать одну и ту же организационную string (_включая регистр-sensitivity_) для всех приложений, использующих эту function.
+  – Всегда используйте уникальную string приложения для каждого приложения и следите за тем, чтобы она никогда не менялась для приложения после того, как вы его выбрали.
+  - Символы Юникода разрешены, если они закодированы UTF-8 , но...
+  - ...используйте только буквы, цифры и пробелы. Избегайте знаков препинания, таких как «Название игры 2: Месть плохого парня! " ... "Имя игры 2». Достаточно.
+
+  Из-за исторических ошибок `org` может быть NULL или "". В таких случаях SDL будет опускать подкаталог org, в том числе на платформах, где этого не должно быть, а также на платформах, где это может привести к тому, что ваше приложение не пройдет сертификацию для магазина приложений. Новые приложения обязательно должны указывать реальную string для `org`.
+
+  Возвращаемый путь гарантированно заканчивается разделителем путей ('\\' в Windows, '/' на большинстве других платформ).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetBasePath
+
+  </details>
+
   **Реализация C:** [SDL_filesystem.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-522)
 
   Источник: [SDL_filesystem.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L103) · [SDL_filesystem.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L164)
@@ -614,6 +836,15 @@
   ```lm2
   fs\sdl\GetStoragePathInfo(input_storage input_path input_info)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-387)
 
@@ -649,6 +880,17 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каталоги, которые не пусты, не будут работать; эта function не будет рекурсивно удалять деревья каталогов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_filesystem.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-28)
 
   Источник: [SDL_filesystem.h:371](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L371) · [SDL_filesystem.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L385)
@@ -668,6 +910,15 @@
   ```lm2
   fs\sdl\RemoveStoragePath(input_storage input_path)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-321)
 
@@ -689,6 +940,21 @@
   fs\sdl\RenamePath(input_oldpath input_newpath)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если файл `newpath` уже существует, он будет заменен.
+
+  Обратите внимание, что это не приведет к копированию файлов между файловыми системами/дисками/томами, поскольку это гораздо более сложная (и, возможно, трудоемкая) операция.
+
+  То есть, если эта function завершается сбоем, SDL_CopyFile() во временный файл в том же каталоге, что и `newpath`, затем SDL_RenamePath() из временного файла в `newpath` и SDL_RemovePath() в `oldpath` могут работать для файлов. Однако переименование непустого каталога в разных файловых системах значительно сложнее.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_filesystem.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-36)
 
   Источник: [SDL_filesystem.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L387) · [SDL_filesystem.h:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L410)
@@ -708,6 +974,15 @@
   ```lm2
   fs\sdl\RenameStoragePath(input_storage input_oldpath input_newpath)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-339)
 
@@ -809,13 +1084,24 @@
 
 - [`fs\filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L354)
 
-  Извлеките корневой путь из заданного пути к файлу при возврате, путь к файлу указывает на первый некорневой символ в данном пути к файлу. В простейшем примере при заданном пути к файлу "/foo" возвращается корневой путь "/", а путь к файлу указывает на "foo". Это гораздо сложнее на других платформах, которые канонизируют корневую форму до согласованного format с учетом flag APR_FILEPATH_TRUENAME, а также проверяют достоверность этого корня (например, что диск d:/ или сетевой ресурс //machine/foovol/). function возвращает APR_ERELATIVE, если путь к файлу не является корневым (ошибка), APR_EINCOMPLETE, если корневой путь неоднозначен (но потенциально законен, например, "/" в Windows является неполным, поскольку не указана буква диска), или APR_EBADPATH, если корень просто недействителен. APR_SUCCESS возвращается, если путь к файлу является абсолютным.
+  Извлеките корневой путь из заданного пути к файлу при возврате, путь к файлу указывает на первый некорневой символ в данном пути к файлу. В простейшем примере при заданном пути к файлу "/foo" возвращается корневой путь "/", а путь к файлу указывает на "foo".
 
   **Форма вызова [`apr_filepath_root`](../../docs/core_catalog/bindings/fs.lm2#L354):**
 
   ```lm2
   fs\apr\filepath_root(input_rootpath input_filepath input_flags input_p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Извлеките корневой путь из заданного пути к файлу при возврате, путь к файлу указывает на первый некорневой символ в данном пути к файлу. В простейшем примере при заданном пути к файлу "/foo" возвращается корневой путь "/", а путь к файлу указывает на "foo".
+
+  Это гораздо сложнее на других платформах, которые канонизируют корневую форму до согласованного format с учетом flag APR_FILEPATH_TRUENAME, а также проверяют достоверность этого корня (например, что диск d:/ или сетевой ресурс //machine/foovol/). function возвращает APR_ERELATIVE, если путь к файлу не является корневым (ошибка), APR_EINCOMPLETE, если корневой путь неоднозначен (но потенциально законен, например, "/" в Windows является неполным, поскольку не указана буква диска), или APR_EBADPATH, если корень просто недействителен.
+
+  APR_SUCCESS возвращается, если путь к файлу является абсолютным.
+
+  </details>
 
   **Реализация C — варианты исходников:** [unix/filepath.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilepath.c&lang=ru#line-64) · [win32/filepath.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilepath.c&lang=ru#line-40)
 
@@ -880,6 +1166,19 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это сообщает об успехе, если `path` уже существует как каталог.
+
+  Если родительские каталоги отсутствуют, они также будут созданы. Обратите внимание: если это не удастся, он не удалит уже созданные родительские каталоги.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_filesystem.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-58)
 
   Источник: [SDL_filesystem.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L288) · [SDL_filesystem.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L304)
@@ -899,6 +1198,15 @@
   ```lm2
   fs\sdl\CreateStorageDirectory(input_storage input_path)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-286)
 
@@ -920,6 +1228,19 @@
   fs\sdl\EnumerateDirectory(input_path input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function предоставляет каждую запись каталога посредством callback, предоставляемого приложением, который вызывается один раз для каждой записи каталога, пока не будут предоставлены все результаты или пока callback не вернет либо SDL_ENUM_SUCCESS, либо SDL_ENUM_FAILURE.
+
+  Это вернет false, если возникла системная проблема в целом или если callback возвращает SDL_ENUM_FAILURE. Успешный возврат означает, что callback вернул SDL_ENUM_SUCCESS для остановки перечисления, или все записи каталога были перечислены.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_filesystem.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-119)
 
   Источник: [SDL_filesystem.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L346) · [SDL_filesystem.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L369)
@@ -939,6 +1260,21 @@
   ```lm2
   fs\sdl\EnumerateStorageDirectory(input_storage input_path input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function предоставляет каждую запись каталога посредством callback, предоставляемого приложением, который вызывается один раз для каждой записи каталога, пока не будут предоставлены все результаты или пока callback не вернет либо SDL_ENUM_SUCCESS, либо SDL_ENUM_FAILURE.
+
+  Это вернет false, если возникла системная проблема в целом или если callback возвращает SDL_ENUM_FAILURE. Успешный возврат означает, что callback вернул SDL_ENUM_SUCCESS для остановки перечисления, или все записи каталога были перечислены.
+
+  Если `path` равен NULL, это рассматривается как запрос на перечисление корня дерева контейнера storage. Для этого также подойдет пустая string.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-304)
 
@@ -960,6 +1296,21 @@
   fs\sdl\GetCurrentDirectory()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для систем, не имеющих понятия текущего рабочего каталога, это все равно будет попыткой обеспечить что-то разумное.
+
+  SDL не предоставляет средства для _change_ текущего рабочего каталога; для платформ без этой концепции это может вызвать сюрпризы при доступе к файлам за пределами SDL.
+
+  Возвращаемый путь гарантированно заканчивается разделителем путей ('\\' в Windows, '/' на большинстве других платформ).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_filesystem.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-537)
 
   Источник: [SDL_filesystem.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L508) · [SDL_filesystem.h:529](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L529)
@@ -980,6 +1331,21 @@
   fs\sdl\GlobDirectory(input_path input_pattern input_flags input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Файлы отфильтровываются, если они не соответствуют string в `pattern`, которая может содержать подстановочные знаки `*` (соответствует всему) и `?` (соответствует одному символу). Если шаблон — NULL, фильтрация не выполняется и возвращаются все результаты. Подкаталоги разрешены и указываются с помощью разделителя пути `/`. Подстановочные знаки `*` и `?` никогда не совпадают с разделителем пути.
+
+  Для `flags` можно установить значение SDL_GLOB_CASEINSENSITIVE, чтобы сопоставление с образцом не учитывало регистр.
+
+  Возвращаемый array всегда завершается NULL для удобства итерации, но если `count` не NULL, при возврате он будет содержать количество элементов в array, не считая терминатора NULL.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_filesystem.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-478)
 
   Источник: [SDL_filesystem.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L475) · [SDL_filesystem.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L506)
@@ -999,6 +1365,23 @@
   ```lm2
   fs\sdl\GlobStorageDirectory(input_storage input_path input_pattern input_flags input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Файлы отфильтровываются, если они не соответствуют string в `pattern`, которая может содержать подстановочные знаки `*` (соответствует всему) и `?` (соответствует одному символу). Если шаблон — NULL, фильтрация не выполняется и возвращаются все результаты. Подкаталоги разрешены и указываются с помощью разделителя путей '/'. Подстановочные знаки `*` и `?` никогда не совпадают с разделителем пути.
+
+  Для `flags` можно установить значение SDL_GLOB_CASEINSENSITIVE, чтобы сопоставление с образцом не учитывало регистр.
+
+  Возвращаемый array всегда завершается NULL для удобства итерации, но если `count` не NULL, при возврате он будет содержать количество элементов в array, не считая терминатора NULL.
+
+  Если `path` равен NULL, это рассматривается как запрос на перечисление корня дерева контейнера storage. Для этого также подойдет пустая string.
+
+  thread-safe: эту function можно безопасно вызывать из любого thread, при условии, что object `storage` является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-434)
 
@@ -1108,6 +1491,13 @@
   fs\apr\dir_read(input_finfo input_wanted input_thedir)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если возвращается `APR_INCOMPLETE`, все field в `finfo` могут быть не заполнены, и вам необходимо проверить bitmask `finfo`->valid, чтобы убедиться, что там есть то, что вы ищете. Если больше нет доступных записей, возвращается APR_ENOENT.
+
+  </details>
+
   **Реализация C — варианты исходников:** [os2/dir.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=ru#line-71) · [unix/dir.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=ru#line-142) · [win32/dir.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=ru#line-112)
 
   Источник: [apr_file_info.h:254](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L254) · [apr_file_info.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_info.h#L267)
@@ -1161,6 +1551,13 @@
   ```lm2
   fs\apr\temp_dir_get(input_temp_dir input_p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует алгоритм для поиска каталога, который приложение может использовать для временного хранения.
+
+  </details>
 
   **Реализация C:** [tempdir.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ftempdir.c&lang=ru#line-40)
 
@@ -1270,6 +1667,14 @@
   fs\littlefs\lfs_dir_close(input_lfs input_dir)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освобождает все выделенные ресурсы.
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6365)
 
   Источник: [lfs.h:676](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L676) · [lfs.h:680](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L680)
@@ -1287,6 +1692,14 @@
   ```lm2
   fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После открытия каталога его можно использовать с чтением для перебора файлов.
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6350)
 
@@ -1306,6 +1719,14 @@
   fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Заполняет информационную structure на основе указанного файла или каталога.
+  Возвращает положительное значение в случае успеха, 0 в конце каталога или отрицательный error code в случае неудачи.
+
+  </details>
+
   **Реализация C:** [lfs.c:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6379)
 
   Источник: [lfs.h:682](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L682) · [lfs.h:687](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L687)
@@ -1323,6 +1744,13 @@
   ```lm2
   fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6423)
 
@@ -1342,6 +1770,15 @@
   fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Новое значение off должно быть значением, полученным ранее из команды Tell, и задает абсолютное offset при поиске в каталоге.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6394)
 
   Источник: [lfs.h:689](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L689) · [lfs.h:695](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L695)
@@ -1360,6 +1797,15 @@
   fs\littlefs\lfs_dir_tell(input_lfs input_dir)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенное offset предназначено только для использования поиском и может не иметь смысла, но указывает текущую позицию в итерации каталога.
+
+  Возвращает позицию каталога или отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6409)
 
   Источник: [lfs.h:697](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L697) · [lfs.h:703](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L703)
@@ -1377,6 +1823,13 @@
   ```lm2
   fs\littlefs\lfs_mkdir(input_lfs input_path)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6335)
 
@@ -1427,6 +1880,14 @@
   fs\apr\file_open_flags_stderr(input_thefile input_flags input_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  следует использовать flag. flag #APR_FOPEN_WRITE будет установлен безоговорочно.
+  См. примечания к apr_file_open_stderr().
+
+  </details>
+
   **Реализация C — варианты исходников:** [os2/open.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-225) · [unix/open.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-333) · [win32/open.c:679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-679)
 
   Источник: [apr_file_io.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L373) · [apr_file_io.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L390)
@@ -1444,6 +1905,14 @@
   ```lm2
   fs\apr\file_open_flags_stdin(input_thefile input_flags input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  следует использовать flag. flag #APR_FOPEN_WRITE будет установлен безоговорочно.
+  См. примечания к apr_file_open_stderr().
+
+  </details>
 
   **Реализация C — варианты исходников:** [os2/open.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-245) · [unix/open.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-351) · [win32/open.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-717)
 
@@ -1463,6 +1932,14 @@
   fs\apr\file_open_flags_stdout(input_thefile input_flags input_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  следует использовать flag. flag #APR_FOPEN_WRITE будет установлен безоговорочно.
+  См. примечания к apr_file_open_stderr().
+
+  </details>
+
   **Реализация C — варианты исходников:** [os2/open.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-235) · [unix/open.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-342) · [win32/open.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-698)
 
   Источник: [apr_file_io.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L394) · [apr_file_io.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L411)
@@ -1480,6 +1957,13 @@
   ```lm2
   fs\apr\file_open_stderr(input_thefile input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Другая проблема заключается в том, что function библиотеки C обычно работают по-разному в Windows и Unix.  Таким образом, используя function apr_file_open_std*, вы можете получить handle структуры APR, которая работает с function APR, которые должны работать одинаково на всех платформах.
+
+  </details>
 
   **Реализация C — варианты исходников:** [os2/open.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-255) · [unix/open.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-360) · [win32/open.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-736)
 
@@ -1535,6 +2019,13 @@
   fs\apr\file_pipe_create(input_in input_out input_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: @see apr_file_pipe_create_pools()
+
+  </details>
+
   **Реализация C — варианты исходников:** [netware/pipe.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-197) · [os2/pipe.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-127) · [unix/pipe.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-244) · [win32/pipe.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-66)
 
   Источник: [apr_file_io.h:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L691) · [apr_file_io.h:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L704)
@@ -1545,13 +2036,24 @@
 
 - [`fs\file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L938)
 
-  Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение. Используйте эту function вместо apr_file_pipe_create() для создания каналов, в которых на одном или обоих концах требуется неблокирующая семантика.
+  Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение.
 
   **Форма вызова [`apr_file_pipe_create_ex`](../../docs/core_catalog/bindings/fs.lm2#L938):**
 
   ```lm2
   fs\apr\file_pipe_create_ex(input_in input_out input_blocking input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение.
+
+  Используйте эту function вместо apr_file_pipe_create() для создания каналов, в которых на одном или обоих концах требуется неблокирующая семантика.
+
+  устарел: @see apr_file_pipe_create_pools()
+
+  </details>
 
   **Реализация C — варианты исходников:** [netware/pipe.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-202) · [os2/pipe.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-134) · [unix/pipe.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-250) · [win32/pipe.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-74)
 
@@ -1563,13 +2065,22 @@
 
 - [`fs\file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L960)
 
-  Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout, помещая каждую сторону канала в отдельный пул. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset(). Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение. Используйте эту function вместо apr_file_pipe_create() для создания каналов, в которых на одном или обоих концах требуется неблокирующая семантика.
+  Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout, помещая каждую сторону канала в отдельный пул. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset().
 
   **Форма вызова [`apr_file_pipe_create_pools`](../../docs/core_catalog/bindings/fs.lm2#L960):**
 
   ```lm2
   fs\apr\file_pipe_create_pools(input_in input_out input_blocking input_pool_in input_pool_out)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте анонимный канал, который переносимо поддерживает параметры асинхронного timeout, помещая каждую сторону канала в отдельный пул. #APR_FULL_BLOCK #APR_READ_BLOCK #APR_WRITE_BLOCK #APR_FULL_NONBLOCK По умолчанию возвращаемые file descriptor будут наследоваться дочерними процессами, созданными с помощью apr_proc_create(). Это можно изменить с помощью apr_file_inherit_unset().
+
+  Некоторые платформы не могут переключаться между блокировкой и неблокировкой, и при передаче канала в качестве стандартного дескриптора приложению, которое его не ожидает, неблокирующий stream будет сбивать клиентское приложение. Используйте эту function вместо apr_file_pipe_create() для создания каналов, в которых на одном или обоих концах требуется неблокирующая семантика.
+
+  </details>
 
   **Реализация C — варианты исходников:** [netware/pipe.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=ru#line-218) · [os2/pipe.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=ru#line-149) · [unix/pipe.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=ru#line-266) · [win32/pipe.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=ru#line-82)
 
@@ -1644,6 +2155,18 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_OpenFileStorage
+  са: SDL_OpenStorage
+  са: SDL_OpenTitleStorage
+  са: SDL_OpenUserStorage
+
+  </details>
+
   **Реализация C:** [SDL_storage.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-204)
 
   Источник: [SDL_storage.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L434) · [SDL_storage.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L450)
@@ -1663,6 +2186,23 @@
   ```lm2
   fs\sdl\GetUserFolder(input_folder)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Многие операционные системы предоставляют определенные стандартные папки для определенных целей, например, для хранения изображений, музыки или видео для определенного пользователя. Эта function дает путь ко многим из этих особых мест.
+
+  Эта function предназначена специально для папок _user_, которые предназначены для доступа и управления пользователем. Информацию о папках приложения, предназначенных для хранения данных, которыми приложение может управлять, см. в SDL_GetBasePath() и SDL_GetPrefPath().
+
+  Возвращаемый путь гарантированно заканчивается разделителем путей ('\\' в Windows, '/' на большинстве других платформ).
+
+  Если возвращается NULL, ошибку можно получить с помощью SDL_GetError().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_filesystem.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-498)
 
@@ -1684,6 +2224,23 @@
   fs\sdl\OpenFileStorage(input_path)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это предусмотрено для разработки и инструментов. Портативные приложения должны использовать SDL_OpenTitleStorage() для доступа к игровым данным и SDL_OpenUserStorage() для доступа к пользовательским данным.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseStorage
+  са: SDL_GetStorageFileSize
+  са: SDL_GetStorageSpaceRemaining
+  са: SDL_OpenTitleStorage
+  са: SDL_OpenUserStorage
+  са: SDL_ReadStorageFile
+  са: SDL_WriteStorageFile
+
+  </details>
+
   **Реализация C:** [SDL_storage.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-177)
 
   Источник: [SDL_storage.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L381) · [SDL_storage.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L403)
@@ -1703,6 +2260,25 @@
   ```lm2
   fs\sdl\OpenStorage(input_iface input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложениям не нужно использовать эту function, если они не предоставляют собственную реализацию SDL_Storage. Если вам просто нужен SDL_Storage, вам следует использовать встроенные реализации в SDL, например SDL_OpenTitleStorage() или SDL_OpenUserStorage().
+
+  Эта function создает копию `iface`, и вызывающему объекту не нужно сохранять ее после этого вызова.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseStorage
+  са: SDL_GetStorageFileSize
+  са: SDL_GetStorageSpaceRemaining
+  са: SDL_INIT_INTERFACE
+  са: SDL_ReadStorageFile
+  са: SDL_StorageReady
+  са: SDL_WriteStorageFile
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-182)
 
@@ -1724,6 +2300,21 @@
   fs\sdl\OpenTitleStorage(input_override input_props)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По умолчанию SDL_OpenTitleStorage использует общую реализацию storage.
+  Если переопределение пути не указано, универсальная реализация будет использовать выходные данные SDL_GetBasePath в качестве базового пути.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseStorage
+  са: SDL_GetStorageFileSize
+  са: SDL_OpenUserStorage
+  са: SDL_ReadStorageFile
+
+  </details>
+
   **Реализация C:** [SDL_storage.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-89)
 
   Источник: [SDL_storage.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L334) · [SDL_storage.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L353)
@@ -1743,6 +2334,24 @@
   ```lm2
   fs\sdl\OpenUserStorage(input_org input_app input_props)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Хотя storage титров обычно может оставаться открытым на протяжении всего времени выполнения, пользовательское storage следует открывать только тогда, когда клиент готов читать/записывать файлы.
+  Это позволяет серверной части правильно выполнять пакетные операции с файлами и сбрасывать их после закрытия контейнера; обеспечение безопасного и оптимального сохранения ввода-вывода.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CloseStorage
+  са: SDL_GetStorageFileSize
+  са: SDL_GetStorageSpaceRemaining
+  са: SDL_OpenTitleStorage
+  са: SDL_ReadStorageFile
+  са: SDL_StorageReady
+  са: SDL_WriteStorageFile
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-133)
 
@@ -1932,6 +2541,14 @@
   fs\apr\file_mktemp(input_fp input_templ input_flags input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function генерирует уникальное имя временного файла из шаблона.
+  Последние шесть символов шаблона должны быть XXXXXX, и они заменяются string, которая делает имя файла уникальным. Поскольку шаблон будет изменен, он не должен быть строковой константой, а должен быть объявлен как array символов.
+
+  </details>
+
   **Реализация C — варианты исходников:** [netware/mktemp.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fmktemp.c&lang=ru#line-26) · [unix/mktemp.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fmktemp.c&lang=ru#line-176)
 
   Источник: [apr_file_io.h:966](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L966) · [apr_file_io.h:983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L983)
@@ -1942,13 +2559,26 @@
 
 - [`fs\file_open`](../../docs/core_catalog/bindings/fs.lm2#L846)
 
-  Откройте указанный файл. #APR_FOPEN_READ открыт для чтения #APR_FOPEN_WRITE открыт для записи #APR_FOPEN_CREATE создать файл, если его нет #APR_FOPEN_APPEND ptr файла устанавливается на конец перед всеми операциями записи #APR_FOPEN_TRUNCATE установить длину в ноль, если файл существует #APR_FOPEN_BINARY не текстовый файл #APR_FOPEN_BUFFERED буферизируйте данные. По умолчанию — без буферизации #APR_FOPEN_EXCL возвращает ошибку, если #APR_FOPEN_CREATE и файл существует #APR_FOPEN_DELONCLOSE удалить файл после закрытия #APR_FOPEN_XTHREAD Платформо-зависимый тег для открытия файла для использования в нескольких thread #APR_FOPEN_SHARELOCK Платформо-зависимая поддержка для блокировки чтения/записи более высокого уровня для поддержки записи между процессом/машинами #APR_FOPEN_NOCLEANUP Не регистрировать очистку с пулом, переданным в argument `pool` (см. ниже). #APR_FOPEN_SENDFILE_ENABLED Открыть с соответствующей семантикой платформы для операции отправки файла. Только рекомендация, apr_socket_sendfile не проверяет этот flag #APR_FOPEN_LARGEFILE flag зависимости от платформы для включения поддержки больших файлов, см. предупреждение ниже #APR_FOPEN_SPARSE flag зависимости от платформы для включения поддержки разреженных файлов, см. предупреждение ниже #APR_FOPEN_NONBLOCK flag зависимости от платформы для включения неблокирующего файла io Если параметр #APR_FPROT_OS_DEFAULT и файл создается, соответствующий будут использоваться разрешения по умолчанию. По умолчанию возвращаемый file descriptor не будет наследоваться дочерними процессами, созданными apr_proc_create(). Это можно изменить с помощью apr_file_inherit_set().
+  Откройте указанный файл. #APR_FOPEN_READ открыт для чтения #APR_FOPEN_WRITE открыт для записи #APR_FOPEN_CREATE создать файл, если его нет #APR_FOPEN_APPEND ptr файла устанавливается на конец перед всеми операциями записи #APR_FOPEN_TRUNCATE установить длину в ноль, если файл существует #APR_FOPEN_BINARY не текстовый файл #APR_FOPEN_BUFFERED буферизируйте данные.
 
   **Форма вызова [`apr_file_open`](../../docs/core_catalog/bindings/fs.lm2#L846):**
 
   ```lm2
   fs\apr\file_open(input_newf input_fname input_flag input_perm input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Откройте указанный файл. #APR_FOPEN_READ открыт для чтения #APR_FOPEN_WRITE открыт для записи #APR_FOPEN_CREATE создать файл, если его нет #APR_FOPEN_APPEND ptr файла устанавливается на конец перед всеми операциями записи #APR_FOPEN_TRUNCATE установить длину в ноль, если файл существует #APR_FOPEN_BINARY не текстовый файл #APR_FOPEN_BUFFERED буферизируйте данные.
+
+  По умолчанию — без буферизации #APR_FOPEN_EXCL возвращает ошибку, если #APR_FOPEN_CREATE и файл существует #APR_FOPEN_DELONCLOSE удалить файл после закрытия #APR_FOPEN_XTHREAD Платформо-зависимый тег для открытия файла для использования в нескольких thread #APR_FOPEN_SHARELOCK Платформо-зависимая поддержка для блокировки чтения/записи более высокого уровня для поддержки записи между процессом/машинами #APR_FOPEN_NOCLEANUP Не регистрировать очистку с пулом, переданным в argument `pool` (см. ниже). #APR_FOPEN_SENDFILE_ENABLED Открыть с соответствующей семантикой платформы для операции отправки файла.
+
+  Только рекомендация, apr_socket_sendfile не проверяет этот flag #APR_FOPEN_LARGEFILE flag зависимости от платформы для включения поддержки больших файлов, см. предупреждение ниже #APR_FOPEN_SPARSE flag зависимости от платформы для включения поддержки разреженных файлов, см. предупреждение ниже #APR_FOPEN_NONBLOCK flag зависимости от платформы для включения неблокирующего файла io Если параметр #APR_FPROT_OS_DEFAULT и файл создается, соответствующий будут использоваться разрешения по умолчанию.
+
+  По умолчанию возвращаемый file descriptor не будет наследоваться дочерними процессами, созданными apr_proc_create(). Это можно изменить с помощью apr_file_inherit_set().
+
+  </details>
 
   **Реализация C — варианты исходников:** [os2/open.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-33) · [unix/open.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-90) · [win32/open.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-321)
 
@@ -2119,6 +2749,15 @@
   fs\littlefs\lfs_file_close(input_lfs input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Любые ожидающие записи записываются в storage, как если бы была вызвана синхронизация, и освобождают все выделенные ресурсы.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6187)
 
   Источник: [lfs.h:596](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L596) · [lfs.h:602](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L602)
@@ -2136,6 +2775,15 @@
   ```lm2
   fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Режим открытия файла определяется flag, которые представляют собой значения из перечисления lfs_open_flags, которые побитово суммируются.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6150)
 
@@ -2155,6 +2803,17 @@
   fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Режим открытия файла определяется flag, которые представляют собой значения из перечисления lfs_open_flags, которые побитово суммируются.
+
+  Структура конфигурации предоставляет дополнительные параметры конфигурации для каждого файла, как описано выше. Структура конфигурации должна оставаться выделенной, пока файл открыт, а структура конфигурации должна быть обнулена для значений по умолчанию и обратной совместимости.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6167)
 
   Источник: [lfs.h:582](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L582) · [lfs.h:592](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L592)
@@ -2173,13 +2832,20 @@
 
 - [`fs\SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4076)
 
-  Регистрирует callback, которая отслеживает операции с заголовками файлов. Обратите внимание, что этот callback вызывается из внутренних механизмов spiffs. Любые операции с фактической файловой системой, из которой выполняется callback в этом callback, наверняка все испортят - не делайте этого. Это можно использовать для отслеживания местонахождения файлов и их перемещения во время garbage collection, что, в свою очередь, можно использовать для построения таблиц местоположений в оперативной памяти. При использовании совместно с SPIFFS_open_by_page это может повысить производительность при открытии большого количества файлов. Должен быть вызван после монтирования.
+  Регистрирует callback, которая отслеживает операции с заголовками файлов.
 
   **Форма вызова [`SPIFFS_set_file_callback_func`](../../docs/core_catalog/bindings/fs.lm2#L4076):**
 
   ```lm2
   fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Регистрирует callback, которая отслеживает операции с заголовками файлов. Обратите внимание, что этот callback вызывается из внутренних механизмов spiffs. Любые операции с фактической файловой системой, из которой выполняется callback в этом callback, наверняка все испортят - не делайте этого. Это можно использовать для отслеживания местонахождения файлов и их перемещения во время garbage collection, что, в свою очередь, можно использовать для построения таблиц местоположений в оперативной памяти. При использовании совместно с SPIFFS_open_by_page это может повысить производительность при открытии большого количества файлов. Должен быть вызван после монтирования.
+
+  </details>
 
   **Реализация C:** [spiffs_hydrogen.c:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1286)
 
@@ -2216,6 +2882,14 @@
   ```lm2
   fs\apr\file_attrs_set(input_fname input_attributes input_attr_mask input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: платформы, которые не реализуют эту функцию, вернутся
+  #APR_ENOTIMPL.
+
+  </details>
 
   **Реализация C — варианты исходников:** [netware/filestat.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-141) · [os2/filestat.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-180) · [unix/filestat.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-184) · [win32/filestat.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-796)
 
@@ -2341,6 +3015,16 @@
   ```lm2
   fs\apr\file_perms_set(input_fname input_perms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: некоторые платформы могут быть не в состоянии применить все доступные bit разрешений; #APR_INCOMPLETE будет возвращен, если указаны некоторые разрешения, которые невозможно установить.
+
+  предупреждение: платформы, которые не реализуют эту функцию, вернутся
+  #APR_ENOTIMPL.
+
+  </details>
 
   **Реализация C — варианты исходников:** [netware/filestat.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-131) · [os2/filestat.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-128) · [unix/filestat.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-174) · [win32/filestat.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-567)
 
@@ -2542,6 +3226,19 @@
   fs\sdl\ReadStorageFile(input_storage input_path input_destination input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Значение `length` должно точно соответствовать длине файла; вызовите SDL_GetStorageFileSize(), чтобы получить это значение. Это поведение может быть смягчено в будущем выпуске.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetStorageFileSize
+  са: SDL_StorageReady
+  са: SDL_WriteStorageFile
+
+  </details>
+
   **Реализация C:** [SDL_storage.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-244)
 
   Источник: [SDL_storage.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L483) · [SDL_storage.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L504)
@@ -2575,6 +3272,15 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function следует вызывать через регулярные промежутки времени, пока она не вернет true, однако не рекомендуется ждать этого вызова, поскольку серверная часть может зависеть от синхронного цикла сообщений. Вместо этого вы можете опросить это в основном цикле игры при обработке событий и рисовании экрана загрузки.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-217)
 
@@ -2742,6 +3448,13 @@
   fs\apr\file_read(input_thefile input_buf input_nbytes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Невозможно прочитать оба byte и вернуть #APR_EOF или другую ошибку.  #APR_EINTR никогда не возвращается.
+
+  </details>
+
   **Реализация C — варианты исходников:** [os2/readwrite.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-27) · [unix/readwrite.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-85) · [win32/readwrite.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-227)
 
   Источник: [apr_file_io.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L436) · [apr_file_io.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L453)
@@ -2759,6 +3472,15 @@
   ```lm2
   fs\apr\file_read_full(input_thefile input_buf input_nbytes input_bytes_read)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возможно чтение обоих byte и возврат ошибки.  А если *bytes_read меньше нбайт, возвращается сопутствующая ошибка _always_.
+
+  #APR_EINTR никогда не возвращается.
+
+  </details>
 
   **Реализация C:** [fullrw.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=ru#line-20)
 
@@ -3016,6 +3738,14 @@
   fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Принимает buffer и размер, указывающий, где хранить считанные данные.
+  Возвращает количество прочитанных byte или отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6219)
 
   Источник: [lfs.h:610](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L610) · [lfs.h:614](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L614)
@@ -3033,6 +3763,14 @@
   ```lm2
   fs\littlefs\lfs_file_rewind(input_lfs input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эквивалент lfs_file_seek(lfs, file, 0, LFS_SEEK_SET)
+  . Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6305)
 
@@ -3052,6 +3790,14 @@
   fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Изменение позиции определяется flag offset и откуда.
+  Возвращает новую позицию файла или отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6255)
 
   Источник: [lfs.h:628](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L628) · [lfs.h:632](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L632)
@@ -3069,6 +3815,14 @@
   ```lm2
   fs\littlefs\lfs_file_tell(input_lfs input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эквивалент lfs_file_seek(lfs, file, 0, LFS_SEEK_CUR)
+  Возвращает позицию файла или отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6290)
 
@@ -3156,6 +3910,25 @@ ReadShortFile:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если файл по адресу `newpath` уже существует, он будет перезаписан содержимым файла по адресу `oldpath`.
+
+  Эта function будет блокироваться до завершения копирования, что может занять значительное время для больших файлов на медленных дисках. На некоторых платформах копия может быть передана самому OS, но на других SDL может просто открыть оба пути, читать по одному и записывать в другой.
+
+  Обратите внимание, что это не atomic операция! Если что-то попытается прочитать из `newpath` во время копирования, оно увидит неполную копию данных, а если вызывающий thread завершится (или отключится питание) во время копирования, предыдущее содержимое `newpath` исчезнет, ​​заменившись неполной копией данных. Чтобы избежать этого риска, рекомендуется скопировать приложение во временный файл в том же каталоге, что и `newpath`, и если копирование прошло успешно, используйте SDL_RenamePath(), чтобы заменить `newpath` временным файлом. Это гарантирует, что при чтении `newpath` будет либо видна полная копия данных, либо состояние перед копированием `newpath`.
+
+  Эта function пытается синхронизировать вновь скопированные данные на диск перед возвратом, если платформа это позволяет, чтобы при переименовании не возникало проблем при сбое системы или сбое питания, когда файл можно было переименовать, но его содержимое так и не попало из cache системных файлов на физический диск.
+
+  Если копирование по какой-либо причине завершается неудачно, состояние `newpath` не определено. Это может быть половина копии, это могут быть нетронутые данные того, что уже было, или это может быть нулевой файл и т. д.
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, но эта операция не является atomic, поэтому при необходимости приложению может потребоваться защитить доступ к определенным путям от других thread, если это необходимо.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_filesystem.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ffilesystem%2FSDL_filesystem.c&lang=ru#line-47)
 
   Источник: [SDL_filesystem.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L412) · [SDL_filesystem.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_filesystem.h#L454)
@@ -3176,6 +3949,15 @@ ReadShortFile:
   fs\sdl\CopyStorageFile(input_storage input_oldpath input_newpath)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_StorageReady
+
+  </details>
+
   **Реализация C:** [SDL_storage.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-363)
 
   Источник: [SDL_storage.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L596) · [SDL_storage.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_storage.h#L609)
@@ -3195,6 +3977,17 @@ ReadShortFile:
   ```lm2
   fs\sdl\WriteStorageFile(input_storage input_path input_source input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetStorageSpaceRemaining
+  са: SDL_ReadStorageFile
+  са: SDL_StorageReady
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-265)
 
@@ -3325,6 +4118,13 @@ ReadShortFile:
   ```lm2
   fs\apr\file_copy(input_from_path input_to_path input_perms input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: если новый файл уже существует, его содержимое будет перезаписано.
+
+  </details>
 
   **Реализация C:** [copy.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fcopy.c&lang=ru#line-99)
 
@@ -3468,6 +4268,13 @@ ReadShortFile:
   fs\apr\file_rename(input_from_path input_to_path input_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: если файл существует в новом месте, он будет перезаписан.  Перемещение файлов или каталогов между устройствами может оказаться невозможным.
+
+  </details>
+
   **Реализация C — варианты исходников:** [os2/open.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=ru#line-162) · [unix/open.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=ru#line-268) · [win32/open.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=ru#line-531)
 
   Источник: [apr_file_io.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L269) · [apr_file_io.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L278)
@@ -3504,6 +4311,13 @@ ReadShortFile:
   fs\apr\file_write(input_thefile input_buf input_nbytes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возможна запись как byte, так и возврат ошибки.  #APR_EINTR никогда не возвращается.
+
+  </details>
+
   **Реализация C — варианты исходников:** [os2/readwrite.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-125) · [unix/readwrite.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-147) · [win32/readwrite.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-368)
 
   Источник: [apr_file_io.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L456) · [apr_file_io.h:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L471)
@@ -3522,6 +4336,15 @@ ReadShortFile:
   fs\apr\file_write_full(input_thefile input_buf input_nbytes input_bytes_written)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возможна запись как byte, так и возврат ошибки.  А если *bytes_written меньше нбайт, возвращается сопутствующая ошибка _always_.
+
+  #APR_EINTR никогда не возвращается.
+
+  </details>
+
   **Реализация C:** [fullrw.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffullrw.c&lang=ru#line-42)
 
   Источник: [apr_file_io.h:517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L517) · [apr_file_io.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L537)
@@ -3539,6 +4362,13 @@ ReadShortFile:
   ```lm2
   fs\apr\file_writev(input_thefile input_vec input_nvec input_nbytes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  apr_file_writev() доступен, даже если базовая операционная система не поддерживает writev().
+
+  </details>
 
   **Реализация C — варианты исходников:** [os2/readwrite.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Freadwrite.c&lang=ru#line-198) · [unix/readwrite.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Freadwrite.c&lang=ru#line-227) · [win32/readwrite.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Freadwrite.c&lang=ru#line-521)
 
@@ -3848,6 +4678,14 @@ ReadShortFile:
   fs\littlefs\lfs_file_sync(input_lfs input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Любые ожидающие записи записываются в storage.
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6203)
 
   Источник: [lfs.h:604](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L604) · [lfs.h:608](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L608)
@@ -3865,6 +4703,13 @@ ReadShortFile:
   ```lm2
   fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6273)
 
@@ -3884,6 +4729,15 @@ ReadShortFile:
   fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Принимает buffer и размер, указывающие данные для записи. Фактически файл не будет обновляться в storage до тех пор, пока не будет вызвана синхронизация или закрытие.
+
+  Возвращает количество записанных byte или отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6237)
 
   Источник: [lfs.h:618](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L618) · [lfs.h:624](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L624)
@@ -3901,6 +4755,14 @@ ReadShortFile:
   ```lm2
   fs\littlefs\lfs_remove(input_lfs input_path)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При удалении каталога он должен быть пустым.
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6054)
 
@@ -3920,6 +4782,15 @@ ReadShortFile:
   fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если атрибут не найден, ничего не происходит.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6134)
 
   Источник: [lfs.h:557](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L557) · [lfs.h:562](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L562)
@@ -3937,6 +4808,16 @@ ReadShortFile:
   ```lm2
   fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если пункт назначения существует, он должен соответствовать type источника.
+  Если местом назначения является каталог, он должен быть пустым.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6070)
 
@@ -3968,6 +4849,16 @@ ReadShortFile:
   ```lm2
   fs\sdl\GetStorageFileSize(input_storage input_path input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ReadStorageFile
+  са: SDL_StorageReady
+
+  </details>
 
   **Реализация C:** [SDL_storage.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstorage%2FSDL_storage.c&lang=ru#line-227)
 
@@ -4131,6 +5022,14 @@ ReadShortFile:
   fs\apr\file_mtime_set(input_fname input_mtime input_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: платформы, которые не реализуют эту функцию, вернутся
+  #APR_ENOTIMPL.
+
+  </details>
+
   **Реализация C — варианты исходников:** [netware/filestat.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-376) · [os2/filestat.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-225) · [unix/filestat.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-240) · [win32/filestat.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-868)
 
   Источник: [apr_file_io.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L883) · [apr_file_io.h:891](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_file_io.h#L891)
@@ -4202,6 +5101,13 @@ ReadShortFile:
   ```lm2
   fs\apr\stat(input_finfo input_fname input_wanted input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если возвращается `APR_INCOMPLETE`, все field в `finfo` могут быть не заполнены, и вам необходимо проверить bitmask `finfo`->valid, чтобы убедиться, что там есть то, что вы ищете.
+
+  </details>
 
   **Реализация C — варианты исходников:** [netware/filestat.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Ffilestat.c&lang=ru#line-313) · [os2/filestat.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Ffilestat.c&lang=ru#line-134) · [unix/filestat.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Ffilestat.c&lang=ru#line-284) · [win32/filestat.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Ffilestat.c&lang=ru#line-573)
 
@@ -4341,6 +5247,14 @@ ReadShortFile:
   fs\littlefs\lfs_file_size(input_lfs input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Аналогично lfs_file_seek(lfs, file, 0, LFS_SEEK_END)
+  Возвращает размер файла или отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6319)
 
   Источник: [lfs.h:654](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L654) · [lfs.h:658](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L658)
@@ -4374,6 +5288,15 @@ ReadShortFile:
 
   При вызове `run` получим значение типа `lfs_ssize_t`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Результат — это лучшее из возможного. Если файлы имеют общую structure COW, возвращаемый размер может быть больше, чем фактический размер файловой системы.
+
+  Возвращает количество выделенных блоков или отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6451)
 
   Источник: [lfs.h:719](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L719) · [lfs.h:725](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L725)
@@ -4391,6 +5314,16 @@ ReadShortFile:
   ```lm2
   fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите на диске информацию о файловой системе
+
+  Заполняет structure fsinfo на основе файловой системы, найденной на диске.
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6437)
 
@@ -4410,6 +5343,16 @@ ReadShortFile:
   fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пользовательские атрибуты однозначно идентифицируются битовым type 8 и ограничены byte LFS_ATTR_MAX. Если при чтении сохраненный атрибут меньше buffer, он будет дополнен нулями. Если сохраненный атрибут больше, он будет автоматически усечен. Если атрибут не найден, возвращается ошибка LFS_ERR_NOATTR и buffer заполняется нулями.
+
+  Возвращает размер атрибута или отрицательный error code в случае сбоя.
+  Обратите внимание: возвращаемый размер — это размер атрибута на диске, независимо от размера buffer. Это можно использовать для динамического выделения buffer или проверки его существования.
+
+  </details>
+
   **Реализация C:** [lfs.c:6099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6099)
 
   Источник: [lfs.h:529](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L529) · [lfs.h:541](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L541)
@@ -4428,6 +5371,15 @@ ReadShortFile:
   fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пользовательские атрибуты однозначно идентифицируются битовым type 8 и ограничены byte LFS_ATTR_MAX. Если атрибут не найден, он будет создан неявно.
+
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
+
   **Реализация C:** [lfs.c:6116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6116)
 
   Источник: [lfs.h:545](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L545) · [lfs.h:552](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs.h#L552)
@@ -4445,6 +5397,14 @@ ReadShortFile:
   ```lm2
   fs\littlefs\lfs_stat(input_lfs input_path input_info)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Заполняет информационную structure на основе указанного файла или каталога.
+  Возвращает отрицательный error code в случае сбоя.
+
+  </details>
 
   **Реализация C:** [lfs.c:6085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs.c&lang=ru#line-6085)
 
@@ -4571,13 +5531,26 @@ ReadShortFile:
 
 - [`fs\SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4144)
 
-  Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array. Можно сопоставить весь файл или только его части. Карта index будет охватывать содержимое файла от offset argument до argument (offset+длина) включительно. Допустимо отображать более длинный диапазон, чем текущий размер файла. Карта будет заполняться по мере роста файла. При сборке мусора и перемещении страниц данных файла array карт будет автоматически обновляться. Не изменяйте array карты, поскольку он содержит ссылки на страницы данных. Изменение его извне приведет к повреждению любых будущих показаний с использованием этого file descriptor. Карта больше не будет использоваться, когда file descriptor закрыт или файл не сопоставлен. Это может быть полезно для получения более быстрого и более детерминированного времени при чтении больших файлов или при поиске и чтении большого количества файлов в файле.
+  Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array.
 
   **Форма вызова [`SPIFFS_ix_map`](../../docs/core_catalog/bindings/fs.lm2#L4144):**
 
   ```lm2
   fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array.
+
+  Можно сопоставить весь файл или только его части. Карта index будет охватывать содержимое файла от offset argument до argument (offset+длина) включительно. Допустимо отображать более длинный диапазон, чем текущий размер файла.
+
+  Карта будет заполняться по мере роста файла. При сборке мусора и перемещении страниц данных файла array карт будет автоматически обновляться. Не изменяйте array карты, поскольку он содержит ссылки на страницы данных.
+
+  Изменение его извне приведет к повреждению любых будущих показаний с использованием этого file descriptor. Карта больше не будет использоваться, когда file descriptor закрыт или файл не сопоставлен. Это может быть полезно для получения более быстрого и более детерминированного времени при чтении больших файлов или при поиске и чтении большого количества файлов в файле.
+
+  </details>
 
   **Реализация C:** [spiffs_hydrogen.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1296)
 
@@ -4941,6 +5914,13 @@ ReadShortFile:
   fs\littlefs\lfs_malloc(input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Littlefs current не имеет требований к alignment, поскольку он выделяет только buffer на уровне byte.
+
+  </details>
+
   **Реализация в заголовке:** [lfs_util.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245)
 
   Источник: [lfs_util.h:241](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L241) · [lfs_util.h:245](https://github.com/littlefs-project/littlefs/blob/6cb4e86540eca0d9ba62500a298385c9d863c8be/lfs_util.h#L245)
@@ -4958,6 +5938,13 @@ ReadShortFile:
   ```lm2
   fs\littlefs\lfs_max(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function мин/макс для unsigned 32-битных чисел
+
+  </details>
 
   **Реализация в заголовке:** [lfs_util.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126)
 

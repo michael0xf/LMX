@@ -330,6 +330,8 @@ random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cu
 <a id="method-capi_952fea5211ca5731"></a>
 ## `pcg_advance_lcg_16`
 
+Многоступенчатые function продвижения (переход вперед, возврат назад)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -345,12 +347,6 @@ random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cu
 extern uint16_t pcg_advance_lcg_16 ( uint16_t state , uint16_t delta , uint16_t cur_mult , uint16_t cur_plus )
 ```
 
-Многоступенчатые function продвижения (переход вперед, возврат назад)
-
-Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
-
-Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
-
 **Нативный результат:** `uint16_t`.
 
 **Форма вызова [`pcg_advance_lcg_16`](../random.lm2#L2568):**
@@ -358,6 +354,15 @@ extern uint16_t pcg_advance_lcg_16 ( uint16_t state , uint16_t delta , uint16_t 
 ```lm2
 random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
+
+Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
+
+</details>
 
 **Реализация C:** [pcg-advance-16.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-16.c&lang=ru#line-44)
 
@@ -368,6 +373,8 @@ random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur
 
 <a id="method-capi_e000c6683127fa83"></a>
 ## `pcg_advance_lcg_32`
+
+Многоступенчатые function продвижения (переход вперед, возврат назад)
 
 ### Аргументы
 
@@ -384,12 +391,6 @@ random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur
 extern uint32_t pcg_advance_lcg_32 ( uint32_t state , uint32_t delta , uint32_t cur_mult , uint32_t cur_plus )
 ```
 
-Многоступенчатые function продвижения (переход вперед, возврат назад)
-
-Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
-
-Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
-
 **Нативный результат:** `uint32_t`.
 
 **Форма вызова [`pcg_advance_lcg_32`](../random.lm2#L2625):**
@@ -397,6 +398,15 @@ extern uint32_t pcg_advance_lcg_32 ( uint32_t state , uint32_t delta , uint32_t 
 ```lm2
 random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
+
+Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
+
+</details>
 
 **Реализация C:** [pcg-advance-32.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-32.c&lang=ru#line-44)
 
@@ -407,6 +417,8 @@ random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur
 
 <a id="method-capi_ca9649cb98eec0d8"></a>
 ## `pcg_advance_lcg_64`
+
+Многоступенчатые function продвижения (переход вперед, возврат назад)
 
 ### Аргументы
 
@@ -423,12 +435,6 @@ random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur
 extern uint64_t pcg_advance_lcg_64 ( uint64_t state , uint64_t delta , uint64_t cur_mult , uint64_t cur_plus )
 ```
 
-Многоступенчатые function продвижения (переход вперед, возврат назад)
-
-Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
-
-Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
-
 **Нативный результат:** `uint64_t`.
 
 **Форма вызова [`pcg_advance_lcg_64`](../random.lm2#L2703):**
@@ -436,6 +442,15 @@ extern uint64_t pcg_advance_lcg_64 ( uint64_t state , uint64_t delta , uint64_t 
 ```lm2
 random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
+
+Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
+
+</details>
 
 **Реализация C:** [pcg-advance-64.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-64.c&lang=ru#line-44)
 
@@ -446,6 +461,8 @@ random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur
 
 <a id="method-capi_99c5fdabb60cd9ad"></a>
 ## `pcg_advance_lcg_8`
+
+Многоступенчатые function продвижения (переход вперед, возврат назад)
 
 ### Аргументы
 
@@ -462,14 +479,6 @@ random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur
 extern uint8_t pcg_advance_lcg_8 ( uint8_t state , uint8_t delta , uint8_t cur_mult , uint8_t cur_plus )
 ```
 
-Многоступенчатые function продвижения (переход вперед, возврат назад)
-
-Многоступенчатые function продвижения (переход вперед, возврат назад)
-
-Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
-
-Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
-
 **Нативный результат:** `uint8_t`.
 
 **Форма вызова [`pcg_advance_lcg_8`](../random.lm2#L2755):**
@@ -477,6 +486,17 @@ extern uint8_t pcg_advance_lcg_8 ( uint8_t state , uint8_t delta , uint8_t cur_m
 ```lm2
 random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Многоступенчатые function продвижения (переход вперед, возврат назад)
+
+Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
+
+Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
+
+</details>
 
 **Реализация C:** [pcg-advance-8.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-8.c&lang=ru#line-44)
 
@@ -2333,6 +2353,8 @@ int: matches observed = expected
 <a id="method-capi_501cd816b56f49a3"></a>
 ## `pcg_oneseq_16_rxs_m_8_random_r`
 
+function генерации для RXS M
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2344,8 +2366,6 @@ int: matches observed = expected
 ```c
 inline uint8_t pcg_oneseq_16_rxs_m_8_random_r ( struct pcg_state_16 * rng )
 ```
-
-function генерации для RXS M
 
 **Нативный результат:** `uint8_t`.
 
@@ -2526,6 +2546,8 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 <a id="method-capi_2c3feb7e0607a66a"></a>
 ## `pcg_oneseq_16_xsh_rr_8_random_r`
 
+function генерации для XSH RR
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2537,8 +2559,6 @@ random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rr_8_random_r ( struct pcg_state_16 * rng )
 ```
-
-function генерации для XSH RR
 
 **Нативный результат:** `uint8_t`.
 
@@ -2589,6 +2609,8 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 <a id="method-capi_fd3bdc617da22ae2"></a>
 ## `pcg_oneseq_16_xsh_rs_8_random_r`
 
+function генерации для XSH RS
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2600,8 +2622,6 @@ random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
 ```c
 inline uint8_t pcg_oneseq_16_xsh_rs_8_random_r ( struct pcg_state_16 * rng )
 ```
-
-function генерации для XSH RS
 
 **Нативный результат:** `uint8_t`.
 
@@ -3312,6 +3332,8 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 <a id="method-capi_0f87796dc209ed7c"></a>
 ## `pcg_oneseq_64_xsl_rr_32_random_r`
 
+function генерации для XSL RR ( определены только для type "large")
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3323,8 +3345,6 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
 ```c
 inline uint32_t pcg_oneseq_64_xsl_rr_32_random_r ( struct pcg_state_64 * rng )
 ```
-
-function генерации для XSL RR ( определены только для type "large")
 
 **Нативный результат:** `uint32_t`.
 
@@ -3375,6 +3395,8 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 <a id="method-capi_77a2737c374e2d80"></a>
 ## `pcg_oneseq_64_xsl_rr_rr_64_random_r`
 
+function генерации для XSL RR RR ( определены только для type "large")
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3386,8 +3408,6 @@ random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
 ```c
 inline uint64_t pcg_oneseq_64_xsl_rr_rr_64_random_r ( struct pcg_state_64 * rng )
 ```
-
-function генерации для XSL RR RR ( определены только для type "large")
 
 **Нативный результат:** `uint64_t`.
 
@@ -3467,6 +3487,8 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 <a id="method-capi_b2c1e9fde94e9d79"></a>
 ## `pcg_oneseq_8_rxs_m_xs_8_random_r`
 
+function генерации для RXS M XS (нет версий MCG, поскольку они не имеют смысла, если вы хотите использовать все состояние)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3478,8 +3500,6 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
 ```c
 inline uint8_t pcg_oneseq_8_rxs_m_xs_8_random_r ( struct pcg_state_8 * rng )
 ```
-
-function генерации для RXS M XS (нет версий MCG, поскольку они не имеют смысла, если вы хотите использовать все состояние)
 
 **Нативный результат:** `uint8_t`.
 
@@ -3499,6 +3519,8 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
 <a id="method-capi_93920cefc66320a8"></a>
 ## `pcg_oneseq_8_srandom_r`
 
+function для заполнения состояния RNG, по одной версии для каждого размера и каждого стиля. В отличие от пошаговых function, эти function могут и должны вызывать обычные пользователи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3509,8 +3531,6 @@ random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
 ```c
 inline void pcg_oneseq_8_srandom_r ( struct pcg_state_8 * rng , uint8_t initstate )
 ```
-
-function для заполнения состояния RNG, по одной версии для каждого размера и каждого стиля. В отличие от пошаговых function, эти function могут и должны вызывать обычные пользователи.
 
 **Нативный результат:** `void`.
 
@@ -3530,6 +3550,8 @@ random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
 <a id="method-capi_6f62801bec8a7cc0"></a>
 ## `pcg_oneseq_8_step_r`
 
+function для развития базового LCG, по одной версии для каждого размера и каждого стиля. Эти function считаются получастными. Редко есть веская причина позвонить им напрямую.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3539,8 +3561,6 @@ random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
 ```c
 inline void pcg_oneseq_8_step_r ( struct pcg_state_8 * rng )
 ```
-
-function для развития базового LCG, по одной версии для каждого размера и каждого стиля. Эти function считаются получастными. Редко есть веская причина позвонить им напрямую.
 
 **Нативный результат:** `void`.
 
@@ -3603,6 +3623,8 @@ random\pcg_c\pcg_output_rxs_m_128_64(input_state)
 <a id="method-capi_91cf6ca547688e22"></a>
 ## `pcg_output_rxs_m_16_8`
 
+RXS М
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3614,8 +3636,6 @@ random\pcg_c\pcg_output_rxs_m_128_64(input_state)
 ```c
 inline uint8_t pcg_output_rxs_m_16_8 ( uint16_t state )
 ```
-
-RXS М
 
 **Нативный результат:** `uint8_t`.
 
@@ -3827,6 +3847,8 @@ random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
 <a id="method-capi_cbf4b3b1f4a1a21c"></a>
 ## `pcg_output_rxs_m_xs_8_8`
 
+RXS М XS
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3838,8 +3860,6 @@ random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
 ```c
 inline uint8_t pcg_output_rxs_m_xs_8_8 ( uint8_t state )
 ```
-
-RXS М XS
 
 **Нативный результат:** `uint8_t`.
 
@@ -3889,6 +3909,8 @@ random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
 <a id="method-capi_8b03f2d50c489aff"></a>
 ## `pcg_output_xsh_rr_16_8`
 
+XSH RR
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3900,8 +3922,6 @@ random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
 ```c
 inline uint8_t pcg_output_xsh_rr_16_8 ( uint16_t state )
 ```
-
-XSH RR
 
 **Нативный результат:** `uint8_t`.
 
@@ -4011,6 +4031,8 @@ random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
 <a id="method-capi_da6e315c62fef63b"></a>
 ## `pcg_output_xsh_rs_16_8`
 
+XSH RS
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4022,8 +4044,6 @@ random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
 ```c
 inline uint8_t pcg_output_xsh_rs_16_8 ( uint16_t state )
 ```
-
-XSH RS
 
 **Нативный результат:** `uint8_t`.
 
@@ -4133,6 +4153,8 @@ random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
 <a id="method-capi_465cc051c3a7faf9"></a>
 ## `pcg_output_xsl_rr_64_32`
 
+XSL RR (определен только для >= bit 64)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4144,8 +4166,6 @@ random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
 ```c
 inline uint32_t pcg_output_xsl_rr_64_32 ( uint64_t state )
 ```
-
-XSL RR (определен только для >= bit 64)
 
 **Нативный результат:** `uint32_t`.
 
@@ -4195,6 +4215,8 @@ random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
 <a id="method-capi_26d668aa85cf7482"></a>
 ## `pcg_output_xsl_rr_rr_64_64`
 
+XSL RR RR (определен только для >= bit 64)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4206,8 +4228,6 @@ random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
 ```c
 inline uint64_t pcg_output_xsl_rr_rr_64_64 ( uint64_t state )
 ```
-
-XSL RR RR (определен только для >= bit 64)
 
 **Нативный результат:** `uint64_t`.
 
@@ -4351,6 +4371,8 @@ random\pcg_c\pcg_rotr_64(input_value input_rot)
 <a id="method-capi_4f1b77aa4f1093d9"></a>
 ## `pcg_rotr_8`
 
+Поворот вспомогательных function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4363,8 +4385,6 @@ random\pcg_c\pcg_rotr_64(input_value input_rot)
 ```c
 inline uint8_t pcg_rotr_8 ( uint8_t value , unsigned int rot )
 ```
-
-Поворот вспомогательных function.
 
 **Нативный результат:** `uint8_t`.
 

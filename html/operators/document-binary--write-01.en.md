@@ -1841,6 +1841,18 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_TOO_MANY_CLOSES will be returned when QCBOREncode_Finish()
+  is called.
+
+  If this is called and it is not an array that is currently open,
+  QCBOR_ERR_CLOSE_MISMATCH will be returned when
+  QCBOREncode_Finish() is called.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:4180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4180)
 
   Source: [qcbor_encode.h:1681](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1681) · [qcbor_encode.h:1703](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1703)
@@ -1929,6 +1941,18 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_TOO_MANY_CLOSES will be returned when
+  QCBOREncode_Finish() is called.
+
+  If this is called and it is not a map that is currently open,
+  QCBOR_ERR_CLOSE_MISMATCH will be returned when
+  QCBOREncode_Finish() is called.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:4213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4213)
 
   Source: [qcbor_encode.h:1749](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1749) · [qcbor_encode.h:1770](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1770)
@@ -1964,6 +1988,37 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOREncode_AddXxx() functions to add the items that go into the
+  array. Then call QCBOREncode_CloseArray() when all items have been
+  added. The data items in the array can be of any type and can be of
+  mixed types.
+
+  Nesting of arrays and maps is allowed and supported just by calling
+  QCBOREncode_OpenArray() again before calling
+  QCBOREncode_CloseArray().  While CBOR has no limit on nesting, this
+  implementation does in order to keep it smaller and simpler.  The
+  limit is `QCBOR_MAX_ARRAY_NESTING`. This is the max number of
+  times this can be called without calling
+  QCBOREncode_CloseArray(). QCBOREncode_Finish() will return
+  QCBOR_ERR_ARRAY_NESTING_TOO_DEEP when it is called as this
+  function just sets an error state and returns no value when this
+  occurs.
+
+  If you try to add more than `QCBOR_MAX_ITEMS_IN_ARRAY` items to
+  a single array or map, `QCBOR_ERR_ARRAY_TOO_LONG` will be
+  returned when QCBOREncode_Finish() is called.
+
+  An array itself must have a label if it is being added to a map.
+  Note that array elements do not have labels (but map elements do).
+
+  An array itself may be tagged by calling QCBOREncode_AddTag()
+  before this call.
+
+  </details>
 
   **Implementation in header:** [qcbor_encode.h:4153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4153)
 
@@ -2101,6 +2156,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function for opening a byte string. See qcbor/qcbor_encode.h
+
+  </details>
+
   **C implementation:** [qcbor_encode.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-998)
 
   Source: [qcbor_encode.c:994](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L994) · [qcbor_encode.h:891](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L891)
@@ -2150,6 +2212,23 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  InMap for adding items to maps with string labels and one that
+  ends with `InMapN` that is for adding with integer labels.
+
+  RFC 8949 uses the term "key" instead of "label".
+
+  If you wish to use map labels that are neither integer labels nor
+  text strings, then just call the QCBOREncode_AddXxx() function
+  explicitly to add the label. Then call it again to add the value.
+
+  See the [RFC 8949] (https://www.rfc-editor.org/rfc/rfc8949.html)
+  for a lot more information on creating maps.
+
+  </details>
 
   **Implementation in header:** [qcbor_encode.h:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4187)
 
@@ -2372,6 +2451,17 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Since version 0.5, this function verifies that the number of items (or pairs
+  of items, in the case of a map) was correct. It is no longer necessary to call
+  cbor_encoder_close_container_checked() instead.
+
+  sa: cbor_encoder_create_array(), cbor_encoder_create_map()
+
+  </details>
+
   **C implementation:** [cborencoder.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-580)
 
   Source: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L568) · [cbor.h:272](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L272)
@@ -2387,6 +2477,24 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated:
+
+  Closes the CBOR container (array or map) provided by `containerEncoder` and
+  updates the CBOR stream provided by `encoder.` Both parameters must be the
+  same as were passed to cbor_encoder_create_array() or
+  cbor_encoder_create_map().
+
+  Prior to version 0.5, cbor_encoder_close_container() did not check the
+  number of items added. Since that version, it does and now
+  cbor_encoder_close_container_checked() is no longer needed.
+
+  sa: cbor_encoder_create_array(), cbor_encoder_create_map()
+
+  </details>
 
   **C implementation:** [cborencoder_close_container_checked.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=en#line-48)
 
@@ -2682,6 +2790,25 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  INT64_MAX for both encoding and decoding (CBOR allows @c
+  -UINT64_MAX to `UINT64_MAX`, but this implementation doesn't
+  support this range to reduce code size and interface complexity a
+  little).
+
+  Preferred serialization is used when the mantissa or exponent are
+  integers, thus they will be encoded in the smallest number of bytes.
+
+  This can also be used to represent floating-point numbers in
+  environments that don't support IEEE 754.
+
+  See `expAndMantissa` for decoded representation.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3485)
 
   Source: [qcbor_encode.h:1171](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1171) · [qcbor_encode.h:1209](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1209)
@@ -2699,6 +2826,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Implementation in header:** [qcbor_encode.h:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3566)
 
@@ -2718,6 +2852,29 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  INT64_MAX for both encoding and decoding (CBOR allows
+  -UINT64_MAX to `UINT64_MAX`, but this implementation doesn't
+  support this range to reduce code size and interface complexity a
+  little).
+
+  Preferred serialization is used when the mantissa or exponent are
+  integers, thus they will be encoded in the smallest number of bytes.
+
+  See also QCBOREncode_AddTDecimalFractionBigNum() for a decimal
+  fraction with arbitrarily large precision and
+  QCBOREncode_AddTBigFloat().
+
+  There is no representation of positive or negative infinity or NaN
+  (Not a Number). Use QCBOREncode_AddDouble() to encode them.
+
+  See `expAndMantissa` for decoded representation.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3298)
 
   Source: [qcbor_encode.h:1067](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1067) · [qcbor_encode.h:1108](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1108)
@@ -2735,6 +2892,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Implementation in header:** [qcbor_encode.h:3385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3385)
 
@@ -2754,6 +2918,26 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  BigNumber makes up an aribtrary precision integer in
+  network/big-endian byte order.  The first byte is the most
+  significant.
+
+  It is encoded as CBOR major type 2, a binary string, possibly with
+  tag `CBOR_TAG_NEG_BIGNUM`. See [RFC 8949 section 3.4.3]
+  (https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.3). No
+  processing, such as removal of leading zeros or the required offset
+  of 1 for negative values, is perfomed.
+
+  RFC 8949 preferred serialization requires big numbers that
+  will fit in integers be encoded as integers. That is NOT
+  performed.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:3235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3235)
 
   Source: [qcbor_encode.h:1026](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1026) · [qcbor_encode.h:1049](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1049)
@@ -2771,6 +2955,25 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  BigNumber makes up an aribtrary precision integer in
+  network/big-endian byte order.  The first byte is the most
+  significant.
+
+  It is encoded as CBOR major type 2, a binary string, possibly with
+  tag `CBOR_TAG_POS_BIGNUM`. See [RFC 8949 section 3.4.3]
+  (https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.3). No
+  processing, such as removal of leading zeros, is perfomed.
+
+  RFC 8949 preferred serialization requires big numbers that
+  will fit in integers be encoded as integers. That is NOT
+  performed.
+
+  </details>
 
   **Implementation in header:** [qcbor_encode.h:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3175)
 
@@ -2790,6 +2993,16 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  INT64_MAX and smaller than `UINT64_MAX.` Otherwise
+  QCBOREncode_AddInt64() will work fine.
+
+  Error handling is the same as for QCBOREncode_AddInt64().
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:2709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2709)
 
   Source: [qcbor_encode.h:539](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L539) · [qcbor_encode.h:554](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L554)
@@ -2808,6 +3021,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Semi-private method to add a double using preferred encoding.
+
+  </details>
+
   **C implementation:** [qcbor_encode.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-653)
 
   Source: [qcbor_encode.c:643](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L643) · [qcbor_encode.h:2569](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2569)
@@ -2825,6 +3045,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Semi-private method to add a float using preferred encoding.
+
+  </details>
 
   **C implementation:** [qcbor_encode.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-670)
 
@@ -3088,6 +3315,16 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is useful for code that needs to pass through floating point
+  values but does not wish to have the actual floating-point code.
+
+  sa: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
+
+  </details>
+
   **C implementation:** [cborencoder.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-409)
 
   Source: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
@@ -3122,6 +3359,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: cbor_encode_negative_int, cbor_encode_uint
+
+  </details>
+
   **C implementation:** [cborencoder.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-372)
 
   Source: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
@@ -3140,6 +3384,15 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the value `absolute_value` is zero, this function encodes -2^64.
+
+  sa: cbor_encode_uint, cbor_encode_int
+
+  </details>
+
   **C implementation:** [cborencoder.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-361)
 
   Source: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
@@ -3157,6 +3410,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: cbor_encode_negative_int, cbor_encode_int
+
+  </details>
 
   **C implementation:** [cborencoder.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-348)
 
@@ -3449,6 +3709,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:3719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3719)
 
   Source: [qcbor_encode.h:1313](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1313) · [qcbor_encode.h:1328](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1328)
@@ -3466,6 +3733,15 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  CBOR_TAG_B64URL indicating the text string is a Base64url
+  encoded.
+
+  </details>
 
   **Implementation in header:** [qcbor_encode.h:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3774)
 
@@ -3485,6 +3761,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3118)
 
   Source: [qcbor_encode.h:954](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L954) · [qcbor_encode.h:970](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L970)
@@ -3502,6 +3785,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Implementation in header:** [qcbor_encode.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2953)
 
@@ -3521,6 +3811,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:3941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3941)
 
   Source: [qcbor_encode.h:1456](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1456) · [qcbor_encode.h:1480](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1480)
@@ -3538,6 +3835,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Implementation in header:** [qcbor_encode.h:3010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3010)
 
@@ -3557,6 +3861,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:3995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3995)
 
   Source: [qcbor_encode.h:1497](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1497) · [qcbor_encode.h:1523](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1523)
@@ -3575,6 +3886,28 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  CBOR_TAG_BINARY_MIME indicating the string is MIME data.  This
+  outputs tag 257, not tag 36, as it can carry any type of MIME
+  binary, 7-bit, 8-bit, quoted-printable and base64 where tag 36
+  cannot.
+
+  Previous versions of QCBOR, those before spiffy decode, output tag
+  36. Decoding supports both tag 36 and 257.  (if the old behavior
+  with tag 36 is needed, copy the inline functions below and change
+  the tag number).
+
+  See also QCBORDecode_GetMIMEMessage() and
+  QCBOR_TYPE_BINARY_MIME.
+
+  This does no translation of line endings. See QCBOREncode_AddText()
+  for a discussion of line endings in CBOR.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:3887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3887)
 
   Source: [qcbor_encode.h:1410](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1410) · [qcbor_encode.h:1439](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1439)
@@ -3592,6 +3925,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Implementation in header:** [qcbor_encode.h:3664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3664)
 
@@ -3683,6 +4023,15 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_CANNOT_CANCEL.
+
+  Public function for canceling a bstr wrap. See qcbor/qcbor_encode.h
+
+  </details>
+
   **C implementation:** [qcbor_encode.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-967)
 
   Source: [qcbor_encode.c:963](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L963) · [qcbor_encode.h:1928](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1928)
@@ -3725,6 +4074,31 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  uStart is obtained by calling QCBOREncode_Tell() before encoding
+  the first item in the substring. Then encode some data items. Then
+  call this. The substring returned contains the encoded data items.
+
+  The substring may have deeply nested arrays and maps as long as any
+  opened after the call to QCBOREncode_Tell() are closed before this
+  is called.
+
+  This will return `NULLUsefulBufC` if the encoder is in the error
+  state or if `uStart` is beyond the end of the thus-far encoded
+  data items.
+
+  If `uStart` is 0, all the thus-far-encoded CBOR will be returned.
+  Unlike QCBOREncode_Finish(), this will succeed even if some arrays
+  and maps are not closed.
+
+  See important usage WARNING in QCBOREncode_Tell()
+
+  Public function to get substring of encoded-so-far. See qcbor/qcbor_encode.h
+
+  </details>
 
   **C implementation:** [qcbor_encode.c:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1102)
 
@@ -4115,6 +4489,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: cbor_encode_text_stringz, cbor_encode_text_string
+
+  </details>
+
   **C implementation:** [cborencoder.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-463)
 
   Source: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
@@ -4149,6 +4530,14 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function may return error CborErrorIllegalSimpleType if the `value`
+  variable contains a number that is not a valid simple type.
+
+  </details>
+
   **C implementation:** [cborencoder.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-388)
 
   Source: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
@@ -4167,6 +4556,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: CborTag
+
+  </details>
+
   **C implementation:** [cborencoder.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-432)
 
   Source: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
@@ -4184,6 +4580,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
+
+  </details>
 
   **C implementation:** [cborencoder.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-475)
 
@@ -4622,6 +5025,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Implementation in header:** [qcbor_encode.h:3832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3832)
 
   Source: [qcbor_encode.h:1378](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1378) · [qcbor_encode.h:1393](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1393)
@@ -4659,6 +5069,34 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_HEAD_BUFFER_SIZE bytes in size.
+  NULLUsefulBufC if the output buffer is too small
+  or `uMinLen` is more than 8.
+
+  Callers do not to need to call this for normal CBOR encoding. Note
+  that it doesn't even take a `QCBOREncodeContext` argument.
+
+  This encodes the major type and argument part of a data item. The
+  argument is an integer that is usually either the value or the length
+  of the data item.
+
+  This is exposed in the public interface to allow hashing of some CBOR
+  data types, bstr in particular, a chunk at a time so the full CBOR
+  doesn't have to be encoded in a contiguous buffer.
+
+  For example, if you have a 100,000 byte binary blob in a buffer that
+  needs to be bstr encoded and then hashed. You could allocate a
+  100,010 byte buffer and encode it normally. Alternatively, you can
+  encode the head in a 10 byte buffer with this function, hash that and
+  then hash the 100,000 bytes using the same hash context.
+
+  Public function to encode a CBOR head. See qcbor/qcbor_encode.h
+
+  </details>
 
   **C implementation:** [qcbor_encode.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-269)
 
@@ -4720,6 +5158,35 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_ARRAY_NESTING_TOO_DEEP can be worked around by
+  encoding the CBOR in two (or more) phases and adding the CBOR from
+  the first phase to the second with `QCBOREncode_AddEncoded`().
+
+  If an error is returned, the buffer may have partially encoded
+  incorrect CBOR in it and it should not be used. Likewise, the length
+  may be incorrect and should not be used.
+
+  Note that the error could have occurred in one of the many
+  QCBOREncode_AddXxx() calls long before QCBOREncode_Finish() was
+  called. This error handling reduces the CBOR implementation size
+  but makes debugging harder.
+
+  This may be called multiple times. It will always return the
+  same. It can also be interleaved with calls to
+  QCBOREncode_FinishGetSize(). See QCBOREncode_SubString() for a
+  means to get the thus-far-encoded CBOR.
+
+  QCBOREncode_GetErrorState() can be called to get the current
+  error state in order to abort encoding early as an optimization, but
+  calling it is is never required.
+
+  Public function to finish and get the encoded result. See qcbor/qcbor_encode.h
+
+  </details>
+
   **C implementation:** [qcbor_encode.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1060)
 
   Source: [qcbor_encode.c:1056](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1056) · [qcbor_encode.h:1976](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1976)
@@ -4758,6 +5225,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```
 
   Calling `run` yields a `QCBORError` value that another method of the same input type can receive.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function to get size of the encoded result. See qcbor/qcbor_encode.h
+
+  </details>
 
   **C implementation:** [qcbor_encode.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1084)
 
@@ -4802,6 +5276,20 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  UINT32_MAX (4GB) even on 64-bit CPUs because the internal
+  offsets used to track the start of an array/map are 32 bits to
+  reduce the size of the encoding context.
+
+  A `QCBOREncodeContext` can be reused over and over as long as
+  QCBOREncode_Init() is called before each use.
+
+  Public function for initialization. See qcbor/qcbor_encode.h
+
+  </details>
 
   **C implementation:** [qcbor_encode.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-257)
 
@@ -4874,6 +5362,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Append the CBOR head, the major type and argument
+
+  </details>
 
   **C implementation:** [qcbor_encode.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-548)
 
@@ -5018,6 +5513,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  UsefulBufC.
+
+  </details>
+
   **Implementation in header:** [UsefulBuf.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1997)
 
   Source: [UsefulBuf.h:991](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L991) · [UsefulBuf.h:1003](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1003)
@@ -5035,6 +5537,73 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NewData is the pointer and length for the bytes to be added to
+  the output buffer. There must be room in the output buffer for all
+  of `NewData` or an error will occur.
+
+  The insertion point must be between 0 and the current valid
+  data. If not, an error will occur. Appending data to the output
+  buffer is achieved by inserting at the end of the valid data. This
+  can be retrieved by calling UsefulOutBuf_GetEndPosition().
+
+  When insertion is performed, the bytes between the insertion point
+  and the end of data previously added to the output buffer are slid
+  to the right to make room for the new data.
+
+  Overlapping buffers are OK. `NewData` can point to data in the
+  output buffer.
+
+  NewData.len may be 0 in which case nothing will be inserted.
+
+  If an error occurs, an error state is set in the @ref
+  UsefulOutBuf. No error is returned.  All subsequent attempts to add
+  data will do nothing.
+
+  The intended use is that all additions are made without checking
+  for an error. The error will be taken into account when
+  UsefulOutBuf_OutUBuf() returns `NullUsefulBufC.`
+  UsefulOutBuf_GetError() can also be called to check for an error.
+
+  Public function -- see UsefulBuf.h
+
+  The core of UsefulOutBuf -- put some bytes in the buffer without writing off
+  the end of it.
+
+  Code Reviewers: THIS FUNCTION DOES POINTER MATH
+
+  This function inserts the source buffer, NewData, into the destination
+  buffer, me->UB.ptr.
+
+  Destination is represented as:
+  me->UB.ptr -- start of the buffer
+  me->UB.len -- size of the buffer UB.ptr
+  me->data_len -- length of value data in UB
+
+  Source is data:
+  NewData.ptr -- start of source buffer
+  NewData.len -- length of source buffer
+
+  Insertion point:
+  uInsertionPos.
+
+  Steps:
+
+  0. Corruption checks on UsefulOutBuf
+
+  1. Figure out if the new data will fit or not
+
+  2. Is insertion position in the range of valid data?
+
+  3. If insertion point is not at the end, slide data to the right of the
+  insertion point to the right
+
+  4. Put the new data in at the insertion position.
+
+  </details>
 
   **C implementation:** [UsefulBuf.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-224)
 
@@ -5374,6 +5943,13 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: CborError cbor_encode_byte_string
+
+  </details>
+
   **C implementation:** [cborencoder.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-489)
 
   Source: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
@@ -5392,6 +5968,18 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The number of items inserted into the array must be exactly `length` items,
+  otherwise the stream is invalid. If the number of items is not known when
+  creating the array, the constant `CborIndefiniteLength` may be passed as
+  length instead, and an indefinite length array is created.
+
+  sa: cbor_encoder_create_map
+
+  </details>
+
   **C implementation:** [cborencoder.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-537)
 
   Source: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
@@ -5409,6 +5997,23 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The number of pair of items inserted into the map must be exactly `length`
+  items, otherwise the stream is invalid. If the number is not known
+  when creating the map, the constant `CborIndefiniteLength` may be passed as
+  length instead, and an indefinite length map is created.
+
+  Implementation limitation:  TinyCBOR cannot encode more than SIZE_MAX/2
+  key-value pairs in the stream. If the length `length` is larger than this
+  value (and is not `CborIndefiniteLength`), this function returns error
+  CborErrorDataTooLarge.
+
+  sa: cbor_encoder_create_array
+
+  </details>
 
   **C implementation:** [cborencoder.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=en#line-561)
 

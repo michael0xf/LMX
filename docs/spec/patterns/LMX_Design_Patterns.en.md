@@ -20,21 +20,15 @@ The order follows the companion files and serves navigation, rather than ranking
 
 ## Reading the programs
 
-**Structures group data and methods.** An executed structure uses its actual parent as DATA. Several methods can therefore share declarations of inputs, state, references, and `return`. Each method uses the fields it needs; this does not require an artificial container for `demo`. Working places belong to individual activations. A method invoked only for effects need not manufacture a numeric result merely because the group's DATA also describes the result used by another method. Its caller does not consume a result. [Calls and binding](../LMX_semantics.en.md#structural-call)
+Each example is an independent program. Its external invocation is shown beside the result. First locate the structure holding the data, then follow how its methods read and change those fields.
 
-**References are ordinary values.** `@: selected @twice` initializes a reference with the method value `twice`; it does not call it. `selected := @thrice` changes that reference. Normal call admission and the selected method's DATA still govern invocation. `Name :: Data` remains available for an explicitly requested standalone signature requirement. None of these nine programs needs that additional contract.
+A method's parent structure is its DATA; the method body is CODE. DATA contains shared fields and the `return` description. CODE locals belong to an individual call. The [binding rules](../LMX_semantics.en.md#retained-data-frame) explain how long shared data remains available.
 
-**Receiver-side dynamic binding.** An unmarked declaration uses its ordinary own or lexical context. Only a receiving `dynamic` declaration enables same-named caller fields to take precedence over lexical sources; reading and autofill need no modifier on the caller field. A dynamic write to the selected caller place additionally requires that source field to be declared `dynamic` and must satisfy the ordinary write, admission, const/immutable and lifetime rules for that selected place. This permission neither changes an own place into an alias nor adds copy-back; explicit paths/references retain ordinary access rules. `dynamic: int: x` declares a typed input or local, and `dynamic: x` is a full declaration with a computed type. There is no separate unmarked declaration form with a computed type. In a callable's DATA either form contributes an ordinary formal argument; in CODE it creates an own local place. An own place receives an explicit actual, its ready/default description, or permitted autofill without becoming an alias. An external reference to a dynamic declaration in a lexical ancestor retains the ordinary caller-place and transitive-fallback rules. Ready own defaults are retained unless explicitly replaced. These examples pass ordinary helper inputs and mutable state explicitly; Visitor deliberately demonstrates receiving contextual declarations. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
+A reference allows an action to be selected while the program runs. `@: selected @twice` stores the method, `selected := @thrice` changes the choice, and `selected(...)` invokes it. [References and signatures](../LMX_semantics.en.md#fn-signature).
 
-**DATA frames and CODE locals.** A method is a CODE Structure contained in DATA; there are no lexical function declarations inside executing CODE. A call reuses the already active frame of its exact DATA owner, including a sibling method with the same DATA and recursion; it creates a new DATA frame when none is active. CODE locals, control and result belong to the individual call. Every entry performs the full argument, binding and admission mechanism: an explicit actual updates the shared place, while omission keeps its ready retained value without restarting a default. Writes are visible directly, without restoration or copy-back on return. Active DATA frames remain available through arbitrary lexical depth; traversing inactive intermediate DATA does not activate it. Non-dynamic CODE locals are not captured, and a returned CODE reference alone does not preserve an exited frame. [Retained DATA frames](../LMX_semantics.en.md#retained-data-frame)
+Indentation establishes nesting. A blank line closes the open ordinary blocks to the root; `---` can explicitly end an inner structure while its enclosing structure continues. Blank lines in the listings therefore have meaning. [Block boundaries](../LMX_grammar.en.md#levels).
 
-**Lexical access and ordinary places.** `node\` explicitly selects lexical binding; it is not a parent operator. Unmarked receiving names already follow ordinary lexical rules. The examples use `node\` for state that must persist in the graph. Bare assignments act on the place selected for the current execution; a newly declared local has its own place. [Binding rules](../LMX_semantics.en.md#binding-places)
-
-**Syntax preserves structure.** A blank physical line, including a whitespace-only line, ends the whole ordinary syntactic block at the virtual level −1 above root. Inner `---` remains useful for closing a nested structure while retaining its enclosing root; Visitor uses it. EOF closes the final ordinary block. Protected lexical forms retain their own rules. [Block boundaries](../LMX_grammar.en.md#levels)
-
-**Declarations and imports retain their roles.** A supplied declaration form can be executed repeatedly while its body uses the resulting place, as in Iterator. `import` exposes const root declarations from DATA, including user structures; it neither imports ordinary mutable variables nor changes a method's actual parent. Factory uses it to expose `create`. [Declarations and import](../LMX_semantics.en.md#declaration-arguments)
-
-A binary operator binds one left and one right occurrence. In `(a b) op (c d)`, each side remains a separate group that the method consumes according to its contract. An array `S` retains its boundary inside an expression: `1 + 2 + S + 4` groups as `1 + 2 + (contents of S) + 4`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` contains two Expressions and produces the LMX group `(6 9)`. Every group is itself LMX: both a structure and an array. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. Grouping does not execute undemanded arguments or replay effects; the consumer determines whether to read a value, a place or an unevaluated form. The target method's DATA is established before argument binding. [Common algorithm](../EXPRESSION_GROUPING.md).
+The remaining techniques are explained beside the examples that use them.
 
 <a id="iterator"></a>
 
@@ -78,13 +72,11 @@ numbers:
 ```
 **Call:** `numbers\demo()`. **Expected result: 12.**
 
-The iterator owns its position, while `cycles\iterate` repeatedly executes a supplied declaration and body. The demonstration belongs alongside `next` in `numbers`.
+`node\position` selects the stored field of `numbers`, so successive calls to `next` observe the updated position. `demo` resets it and creates a new local `total`. Repeating the demonstration therefore gives the same result.
 
-`node\position` selects the lexical graph field, so successive calls observe the updated position. `demo` resets it and creates local `total`. Passing `int: item numbers\next()` preserves the declaration form; each `iteration()` executes it and establishes or updates the place used by `body()`.
+The loop receives the declaration `int: item numbers\next()` and a body that uses `item`. Calling `iteration()` executes that declaration; `body()` then doubles the value and adds it to the total. Each part has one role: `next` defines the sequence, `iterate` controls traversal, and the supplied body processes each item.
 
-The body doubles 1, 2, and 3 and accumulates 2 + 4 + 6. The next request raises `Stop`. `catch` covers the whole loop body, so a `Stop` raised by the processing body also ends the loop. Zero remains a possible element value; it is not an end marker.
-
-The qualified call `cycles\iterate:` avoids importing a single name. The local accumulator requires no graph publication.
+After values 1, 2 and 3, the next request raises `Stop`. The handler ends the loop. Because it covers the whole iteration, a `Stop` raised by the supplied body also ends traversal.
 
 [Eight-language comparison: 01_iterator_comparison.md](01_iterator_comparison.md).
 
@@ -117,13 +109,11 @@ strategy:
 ```
 **Call:** `strategy\demo()`. **Expected result: 25.**
 
-The Python functions `twice`, `thrice`, `apply`, and `demo` become methods of one group. Its DATA describes the numeric input, the default operation reference, and the result.
+`apply(5 selected)` fills two shared DATA fields: `value` receives 5, and `operation` receives the selected method. The call `operation(value)` passes the number to that method. Each arithmetic method uses only `value`, although the other DATA fields remain available.
 
-`@: selected @twice` initializes the driver's reference. `apply(5 selected)` explicitly fills `value` and `operation`; `operation(value)` then passes the numeric input to the chosen method. These methods reuse the same active DATA: the explicit numeric actual is processed again and updates its common value place. CODE locals remain separate.
+`@: selected @twice` stores a reference without invoking it, so the first `apply` returns 10. After `selected := @thrice`, the same call form returns 15. Their sum is 25: the chosen algorithm changes while the consumer `apply` stays the same.
 
-After `selected := @thrice`, the second call returns 15 instead of 10, giving 25 overall. On a new independent DATA activation, `apply(5)` uses the default `twice`. Inside the still-active shared DATA, omission preserves the operation most recently supplied explicitly. A same-named CODE local does not silently replace it.
-
-The reference changes, the consumer stays fixed, and no separate signature declaration is required for this concrete scenario. The group's extra fields need not be used by every arithmetic method.
+**The default operation.** A new independent `apply(5)` uses `twice`. Within an active shared DATA, omitting the argument preserves the last explicitly supplied `operation`. A same-named CODE local does not replace that field. This follows the general [argument and DATA-frame rules](../LMX_semantics.en.md#retained-data-frame).
 
 [Eight-language comparison: 02_strategy_comparison.md](02_strategy_comparison.md).
 
@@ -385,6 +375,10 @@ The number calls `on_number` for the value 3. The pair calls `on_pair` for 4 and
 
 [Compare eight solutions](09_visitor_comparison.en.md)
 
+Here the action is chosen from the caller's context. Declaring `on_number` and `on_pair` as `dynamic` allows same-named methods to be found there. The action methods use the same declaration to obtain the visited node's fields. Ordinary lexical access would instead choose names by where the method is written.
+
+A caller field needs no `dynamic` modifier to supply a value for reading. An own variable receives that value in its own place; writing directly to a caller's place follows additional rules. [Dynamic binding](../LMX_semantics.en.md#dynamic-lexical-overlay).
+
 ```lmx
 Nodes:
     return: int
@@ -429,19 +423,17 @@ Actions:
 ```
 **Call:** `Actions\demo()`. **Expected result: 12.**
 
-`Actions` directly contains `on_number`, `on_pair`, and `demo`. The method names are available in the caller's root namespace; creating extra reference variables for them is unnecessary.
+First, `Number\accept` obtains `on_number` from the context of `Actions\demo`. The selected action then uses `dynamic: value` to read the visited node and returns 3. The same two steps in `Pair\accept` select `on_pair` and provide `left = 4` and `right = 5`. The demonstration adds the results to obtain 12.
 
-`Number\accept` declares `dynamic: on_number` in CODE and selects the unmarked `Actions\on_number` supplied by its caller context. That action declares `dynamic: value` in CODE, obtains a computed-type local from `accept`, and returns 3. `Pair\accept` and its action do the same for `on_pair`, `left = 4` and `right = 5`, returning 9. These own local declarations are read only and do not add formal inputs to the nullary callbacks. The driver adds the results to obtain 12.
+The handlers' `dynamic` declarations create local values. They do not add inputs to DATA, so the handlers still take no arguments in parentheses. Reading the context here does not change the node's fields.
 
-Fallback actions remain in `Nodes`, below caller-context selection in priority. Removing `Actions\on_pair` makes the lexical fallback raise `NoAction`; the driver's handler sets the result to −1.
-
-The inner `---` keeps `Number` and `Pair` inside `Nodes`. Both fallback behavior and two-stage choice remain: node kind selects an action name, and context selects its implementation. The example visits two nodes rather than implementing general tree traversal.
+`Nodes` retains fallback actions. If `Actions\on_pair` is removed, lookup selects `Nodes\on_pair`, which raises `NoAction`; the error handler in `demo` returns −1. The example thus separates two choices: node kind supplies the action name, and the available context supplies its implementation.
 
 [Eight-language comparison: 09_visitor_comparison.md](09_visitor_comparison.md).
 
 ## Expected distinguishing checks
 
-These are expected behaviors for checking an implementation, not a report of LMX execution.
+The table helps trace repeated calls, a change of operation, and a missing handler.
 
 | Case | Expected behavior |
 |---|---|
@@ -466,7 +458,7 @@ These are expected behaviors for checking an implementation, not a report of LMX
 
 The metric is **non-whitespace characters**, calculated as `sum(not ch.isspace() for ch in code)`. Each measured program includes declarations, imports, necessary language wrappers, and its demonstration method. The separate external entry call, printing, test harness, Markdown, and runtime implementation are excluded. Whitespace is omitted only from the measurement, not from the usable source.
 
-The following figures come from all 72 programs in the nine companion files. The LMX blocks above are identical to their measured counterparts. The ratio row divides each language's combined total by 2097; a value above 1 means a longer combined listing.
+The following figures come from all 72 programs in the nine companion files. The LMX blocks above are identical to their measured counterparts. The ratio row divides each language's combined total by 2263; a value above 1 means a longer combined listing.
 
 | Pattern | LMX | Python | Java | C++ | C# | TypeScript | Go | Rust |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -486,7 +478,7 @@ These numbers describe the displayed programs. Names are not normalized, Python 
 
 Command's other versions use local callbacks or a local receiver; LMX explicitly supplies a state reference. All versions preserve the same sequence of state changes. The shortened Adapter and Decorator omit their unused callable indirection in every language. Factory inlines the once-used second result in every language.
 
-Foreign-language execution and static-review details are recorded in the individual comparisons. Source counting does not establish LMX execution or runtime performance.
+The metric compares source length for these scenarios. Runtime performance is a separate measurement.
 
 ## Sources and agreement
 
@@ -494,6 +486,6 @@ Foreign-language execution and static-review details are recorded in the individ
 - [Supplied declarations](../LMX_semantics.en.md#declaration-arguments) and [import](../LMX_semantics.en.md#import-receiver): the declaration/body behavior of `iterate` and root const imports.
 - [Blank-line block termination](../LMX_grammar.en.md#levels): complete root termination and retained inner `---` boundaries.
 
-The current examples also follow the author's lexical `node` clarification and the instruction to use the Python programs as architectural prototypes. Each section links to its full eight-language comparison. The Russian edition contains the same nine LMX programs, entry calls, expected results, and comparison figures.
+Each section links to its full eight-language comparison. The Russian edition contains the same nine LMX programs, entry calls, expected results, and comparison figures.
 
 [S]: ../LMX_semantics.en.md#merge-two-forms

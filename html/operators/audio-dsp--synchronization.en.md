@@ -3001,6 +3001,15 @@ Recover timing and phase parameters and estimate or equalize the channel.
 
   The full frame includes both payload and pilot symbols.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get number of pilots in frame
+
+  get number of pilots in frame
+
+  </details>
+
   **C implementation:** [qpilotgen.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=en#line-34)
 
   Source: [qpilotgen.c:33](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L33) · [liquid.h:5955](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5955)
@@ -3036,6 +3045,13 @@ Recover timing and phase parameters and estimate or equalize the channel.
   ```lm2
   audio\dsp\liquid_dsp\qpilotgen_create(input__payload_len input__pilot_spacing)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create packet encoder
+
+  </details>
 
   **C implementation:** [qpilotgen.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=en#line-60)
 
@@ -3109,6 +3125,13 @@ Recover timing and phase parameters and estimate or equalize the channel.
   audio\dsp\liquid_dsp\qpilotgen_recreate(input__q input__payload_len input__pilot_spacing)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  recreate packet encoder
+
+  </details>
+
   **C implementation:** [qpilotgen.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=en#line-106)
 
   Source: [qpilotgen.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L105) · [liquid.h:5976](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5976)
@@ -3163,6 +3186,13 @@ Recover timing and phase parameters and estimate or equalize the channel.
   audio\dsp\liquid_dsp\qpilotsync_create(input__payload_len input__pilot_spacing)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create packet encoder
+
+  </details>
+
   **C implementation:** [qpilotsync.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=en#line-55)
 
   Source: [qpilotsync.c:54](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotsync.c#L54) · [liquid.h:6008](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6008)
@@ -3216,6 +3246,13 @@ Recover timing and phase parameters and estimate or equalize the channel.
   ```lm2
   audio\dsp\liquid_dsp\qpilotsync_get_dphi(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get estimates
+
+  </details>
 
   **C implementation:** [qpilotsync.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=en#line-293)
 
@@ -3306,6 +3343,13 @@ Recover timing and phase parameters and estimate or equalize the channel.
   ```lm2
   audio\dsp\liquid_dsp\qpilotsync_recreate(input__q input__payload_len input__pilot_spacing)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  recreate packet encoder
+
+  </details>
 
   **C implementation:** [qpilotsync.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=en#line-106)
 

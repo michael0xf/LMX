@@ -40,7 +40,9 @@ ConsumerMessage:
         consume(payload := payload)
 ```
 
-SenderMessage and ConsumerMessage are different owners. blobs.put/get is explicit external blob storage; transport.publish(ticket) uses Message/post or the documented HTTP application/lmx. Key is a portable identifier, not an arena address. The full payload does not enter the Message. The formal parameter names of these ports are fixed in the example: atomic(body: @), save(account: @), publish(event: @) or publish(ticket: @), consume(payload: @), according to the corresponding listing. Explicit `@Struct` supplies the address of the structure or method; a named actual selects an existing DATA location and follows that location's consumption contract. TicketData has an independent root; the sender copies ready-made primitive leaves and explicitly writes key/size before publish. The recipient receives values, not an initializer referring to a sender frame that has already finished.
+`SenderMessage` and `ConsumerMessage` own separate data. `blobs\put` stores the large object and returns a portable key; `blobs\get` later reads it by that key. Only the ticket containing the key and length travels in the message.
+
+The sender writes the ready `key` and `size` values into the ticket before publishing it. The receiver therefore needs no locals from the sender's completed call. `receivePayload` checks the length of the retrieved object and passes it to `consume`.
 
 [Standalone listing](examples/lmx/057_claim_check.lm3)
 

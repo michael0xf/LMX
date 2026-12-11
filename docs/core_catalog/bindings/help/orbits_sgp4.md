@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_e5b083b5177ef7f8"></a>
 ## `dpper`
 
+-----------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -78,7 +80,16 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 void dpper ( double e3 , double ee2 , double peo , double pgho , double pho , double pinco , double plo , double se2 , double se3 , double sgh2 , double sgh3 , double sgh4 , double sh2 , double sh3 , double si2 , double si3 , double sl2 , double sl3 , double sl4 , double t , double xgh2 , double xgh3 , double xgh4 , double xh2 , double xh3 , double xi2 , double xi3 , double xl2 , double xl3 , double xl4 , double zmol , double zmos , char init , ElsetRec * rec , char opsmode )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`dpper`](../orbit.lm2#L124):**
+
+```lm2
+orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 procedure dpper
 
@@ -145,13 +156,7 @@ hoots, schumacher and glover 2004
 vallado, crawford, hujsak, kelso  2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`dpper`](../orbit.lm2#L124):**
-
-```lm2
-orbit\sgp4\dpper(input_e3 input_ee2 input_peo input_pgho input_pho input_pinco input_plo input_se2 input_se3 input_sgh2 input_sgh3 input_sgh4 input_sh2 input_sh3 input_si2 input_si3 input_sl2 input_sl3 input_sl4 input_t input_xgh2 input_xgh3 input_xgh4 input_xh2 input_xh3 input_xi2 input_xi3 input_xl2 input_xl3 input_xl4 input_zmol input_zmos input_init input_rec input_opsmode)
-```
+</details>
 
 **C implementation:** [SGP4.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-130)
 
@@ -162,6 +167,8 @@ Source: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70c
 
 <a id="method-capi_9b9904d9db6a9cfc"></a>
 ## `dscom`
+
+-----------------------------------------------------------------------------
 
 ### Arguments
 
@@ -180,7 +187,16 @@ Source: [SGP4.c:63](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70c
 void dscom ( double epoch , double ep , double argpp , double tc , double inclp , double nodep , double np , ElsetRec * rec )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`dscom`](../orbit.lm2#L148):**
+
+```lm2
+orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 procedure dscom
 
@@ -248,13 +264,7 @@ hoots, schumacher and glover 2004
 vallado, crawford, hujsak, kelso  2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`dscom`](../orbit.lm2#L148):**
-
-```lm2
-orbit\sgp4\dscom(input_epoch input_ep input_argpp input_tc input_inclp input_nodep input_np input_rec)
-```
+</details>
 
 **C implementation:** [SGP4.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-331)
 
@@ -265,6 +275,8 @@ Source: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 
 <a id="method-capi_fb4d76cc4ddbd5fc"></a>
 ## `dsinit`
+
+-----------------------------------------------------------------------------
 
 ### Arguments
 
@@ -278,7 +290,16 @@ Source: [SGP4.c:263](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 void dsinit ( double tc , double xpidot , ElsetRec * rec )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`dsinit`](../orbit.lm2#L162):**
+
+```lm2
+orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 procedure dsinit
 
@@ -359,13 +380,7 @@ hoots, schumacher and glover 2004
 vallado, crawford, hujsak, kelso  2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`dsinit`](../orbit.lm2#L162):**
-
-```lm2
-orbit\sgp4\dsinit(input_tc input_xpidot input_rec)
-```
+</details>
 
 **C implementation:** [SGP4.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-594)
 
@@ -376,6 +391,8 @@ Source: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 
 <a id="method-capi_3ed810363f5a1837"></a>
 ## `dspace`
+
+-----------------------------------------------------------------------------
 
 ### Arguments
 
@@ -388,7 +405,16 @@ Source: [SGP4.c:513](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70
 void dspace ( double tc , ElsetRec * rec )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`dspace`](../orbit.lm2#L185):**
+
+```lm2
+orbit\sgp4\dspace(input_tc input_rec)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 procedure dspace
 
@@ -461,13 +487,7 @@ hoots, schumacher and glover 2004
 vallado, crawford, hujsak, kelso  2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`dspace`](../orbit.lm2#L185):**
-
-```lm2
-orbit\sgp4\dspace(input_tc input_rec)
-```
+</details>
 
 **C implementation:** [SGP4.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-874)
 
@@ -541,6 +561,8 @@ Source: [TLE.h:32](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb
 <a id="method-capi_335838512bf0a658"></a>
 ## `getgravconst`
 
+-----------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -552,7 +574,16 @@ Source: [TLE.h:32](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb
 void getgravconst ( int whichconst , ElsetRec * rec )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`getgravconst`](../orbit.lm2#L221):**
+
+```lm2
+orbit\sgp4\getgravconst(input_whichconst input_rec)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 function getgravconst
 
@@ -582,13 +613,7 @@ norad spacetrack report #3
 vallado, crawford, hujsak, kelso  2006
 ---------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`getgravconst`](../orbit.lm2#L221):**
-
-```lm2
-orbit\sgp4\getgravconst(input_whichconst input_rec)
-```
+</details>
 
 **C implementation:** [SGP4.c:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1859)
 
@@ -599,6 +624,8 @@ Source: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 <a id="method-capi_321d925afa0ec545"></a>
 ## `gstime`
+
+-----------------------------------------------------------------------------
 
 ### Arguments
 
@@ -612,7 +639,24 @@ Source: [SGP4.c:1829](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 double gstime ( double jdut1 )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `double`.
+
+**LMX example:**
+
+```lm2
+orbit\sgp4\gstime(2451545.0)
+```
+
+Expected result — `4.894961212823059`.
+
+**Call shape [`gstime`](../orbit.lm2#L33):**
+
+```lm2
+orbit\sgp4\gstime(input_jdut1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 function gstime
 
@@ -638,21 +682,7 @@ references    :
 vallado       2013, 187, eq 3-45
 ---------------------------------------------------------------------------
 
-**Native result:** `double`.
-
-**LMX example:**
-
-```lm2
-orbit\sgp4\gstime(2451545.0)
-```
-
-Expected result — `4.894961212823059`.
-
-**Call shape [`gstime`](../orbit.lm2#L33):**
-
-```lm2
-orbit\sgp4\gstime(input_jdut1)
-```
+</details>
 
 **C implementation:** [SGP4.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1928)
 
@@ -663,6 +693,8 @@ Source: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 <a id="method-capi_c8c3fa1d86f6a2b3"></a>
 ## `initl`
+
+-----------------------------------------------------------------------------
 
 ### Arguments
 
@@ -675,7 +707,16 @@ Source: [SGP4.c:1902](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 void initl ( double epoch , ElsetRec * rec )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`initl`](../orbit.lm2#L174):**
+
+```lm2
+orbit\sgp4\initl(input_epoch input_rec)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 procedure initl
 
@@ -728,13 +769,7 @@ hoots, schumacher and glover 2004
 vallado, crawford, hujsak, kelso  2006
 ----------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`initl`](../orbit.lm2#L174):**
-
-```lm2
-orbit\sgp4\initl(input_epoch input_rec)
-```
+</details>
 
 **C implementation:** [SGP4.c:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1066)
 
@@ -745,6 +780,8 @@ Source: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 <a id="method-capi_66143cc0ee8ca1e7"></a>
 ## `jday`
+
+-----------------------------------------------------------------------------
 
 ### Arguments
 
@@ -763,7 +800,16 @@ Source: [SGP4.c:1013](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 void jday ( int year , int mon , int day , int hr , int minute , double sec , double * jd , double * jdfrac )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`jday`](../orbit.lm2#L209):**
+
+```lm2
+orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 procedure jday
 
@@ -796,13 +842,7 @@ references    :
 vallado       2013, 183, alg 14, ex 3-4
 ---------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`jday`](../orbit.lm2#L209):**
-
-```lm2
-orbit\sgp4\jday(input_year input_mon input_day input_hr input_minute input_sec input_jd input_jdfrac)
-```
+</details>
 
 **C implementation:** [SGP4.c:1977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1977)
 
@@ -887,6 +927,8 @@ Source: [TLE.h:28](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb
 <a id="method-capi_8d2e944f9c998fbb"></a>
 ## `sgp4`
 
+-----------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -902,7 +944,16 @@ Source: [TLE.h:28](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae70cb
 bool sgp4 ( ElsetRec * satrec , double tsince , double * r , double * v )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `bool`.
+
+**Call shape [`sgp4`](../orbit.lm2#L238):**
+
+```lm2
+orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 procedure sgp4
 
@@ -989,13 +1040,7 @@ hoots, schumacher and glover 2004
 vallado, crawford, hujsak, kelso  2006
 ----------------------------------------------------------------------------
 
-**Native result:** `bool`.
-
-**Call shape [`sgp4`](../orbit.lm2#L238):**
-
-```lm2
-orbit\sgp4\sgp4(input_satrec input_tsince input_r input_v)
-```
+</details>
 
 **C implementation:** [SGP4.c:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1543)
 
@@ -1006,6 +1051,8 @@ Source: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 
 <a id="method-capi_e57a6d2055f8f964"></a>
 ## `sgp4init`
+
+-----------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1020,7 +1067,30 @@ Source: [SGP4.c:1456](https://github.com/aholinch/sgp4/blob/552cb1489a52c3023ae7
 bool sgp4init ( char opsmode , ElsetRec * satrec )
 ```
 
------------------------------------------------------------------------------
+**Native result:** `bool`.
+
+**Call shape [`sgp4init`](../orbit.lm2#L46):**
+
+```lm2
+orbit\sgp4\sgp4init(input_opsmode input_satrec)
+```
+
+<a id="worked-capi_e57a6d2055f8f964"></a>
+**LMX example · `sgp4init`**
+
+Record the answer from `sgp4init` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag orbit\sgp4\sgp4init(opsmode satrec)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
+
+<details>
+<summary>Details from the library documentation</summary>
 
 procedure sgp4init
 
@@ -1102,27 +1172,7 @@ hoots, schumacher and glover 2004
 vallado, crawford, hujsak, kelso  2006
 ----------------------------------------------------------------------------
 
-**Native result:** `bool`.
-
-**Call shape [`sgp4init`](../orbit.lm2#L46):**
-
-```lm2
-orbit\sgp4\sgp4init(input_opsmode input_satrec)
-```
-
-<a id="worked-capi_e57a6d2055f8f964"></a>
-**LMX example · `sgp4init`**
-
-Record the answer from `sgp4init` and count true results.
-
-```lm2
-int: matches 0
-native_bool: flag orbit\sgp4\sgp4init(opsmode satrec)
-if: flag
-    matches += 1
-```
-
-After this call the count is 1 for true and 0 for false.
+</details>
 
 **C implementation:** [SGP4.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsgp4%2Fsrc%2Fc%2FSGP4.c&lang=en#line-1211)
 

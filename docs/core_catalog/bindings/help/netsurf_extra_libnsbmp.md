@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_8759baff11e227d5"></a>
 ## `bmp_analyse`
 
+Analyse a BMP prior to decoding.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -49,16 +51,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
 ```
-
-Analyse a BMP prior to decoding.
-
-This will scan the data provided and perform checks to ensure the data is a
-valid BMP and prepare the bitmap image structure ready for decode.
-
-This function must be called and resturn BMP_OK before bmp_decode() as it
-prepares the bmp internal state for the decode process.
-
-exported interface documented in libnsbmp.h
 
 **Result:** BMP_OK on success or error code on faliure.
 
@@ -85,6 +77,19 @@ ReadBmpAnalyse:
 
 Calling `run` yields a `bmp_result` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This will scan the data provided and perform checks to ensure the data is a
+valid BMP and prepare the bitmap image structure ready for decode.
+
+This function must be called and resturn BMP_OK before bmp_decode() as it
+prepares the bmp internal state for the decode process.
+
+exported interface documented in libnsbmp.h
+
+</details>
+
 **C implementation:** [libnsbmp.c:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1239)
 
 Source: [libnsbmp.c:1238](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1238) · [libnsbmp.h:161](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L161) · [libnsbmp.h:175](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L175)
@@ -94,6 +99,8 @@ Source: [libnsbmp.c:1238](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 <a id="method-capi_34ba4595c35d5d30"></a>
 ## `bmp_create`
+
+Initialises bitmap ready for analysing the bitmap.
 
 ### Arguments
 
@@ -108,10 +115,6 @@ Source: [libnsbmp.c:1238](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
 ```
 
-Initialises bitmap ready for analysing the bitmap.
-
-exported interface documented in libnsbmp.h
-
 **Result:** BMP_OK on success or appropriate error code.
 
 **Call shape [`bmp_create`](../image.lm2#L67133):**
@@ -119,6 +122,13 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\bmp_create(input_bmp input_callbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported interface documented in libnsbmp.h
+
+</details>
 
 **C implementation:** [libnsbmp.c:1215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1215)
 
@@ -129,6 +139,8 @@ Source: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 <a id="method-capi_61e3e1c3a25bfd45"></a>
 ## `bmp_decode`
+
+Decode a BMP
 
 ### Arguments
 
@@ -142,14 +154,6 @@ Source: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 bmp_result bmp_decode ( bmp_image * bmp )
 ```
 
-Decode a BMP
-
-This function decodes the BMP data such that bmp->bitmap is a valid
-image. The state of bmp->decoded is set to TRUE on exit such that it
-can easily be identified which BMPs are in a fully decoded state.
-
-exported interface documented in libnsbmp.h
-
 **Result:** BMP_OK on success
 
 **Call shape [`bmp_decode`](../image.lm2#L67220):**
@@ -157,6 +161,17 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\bmp_decode(input_bmp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function decodes the BMP data such that bmp->bitmap is a valid
+image. The state of bmp->decoded is set to TRUE on exit such that it
+can easily be identified which BMPs are in a fully decoded state.
+
+exported interface documented in libnsbmp.h
+
+</details>
 
 **C implementation:** [libnsbmp.c:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1276)
 
@@ -167,6 +182,8 @@ Source: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 <a id="method-capi_a70ae5a64bd1bfb3"></a>
 ## `bmp_decode_trans`
+
+Decode a BMP using "limited transparency"
 
 ### Arguments
 
@@ -181,7 +198,16 @@ Source: [libnsbmp.c:1275](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
 ```
 
-Decode a BMP using "limited transparency"
+**Result:** BMP_OK on success
+
+**Call shape [`bmp_decode_trans`](../image.lm2#L67163):**
+
+```lm2
+image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Bitmaps do not have native transparency support.  However, there is a
 "trick" that is used in some instances in which the first pixel of the
@@ -194,13 +220,7 @@ application.
 
 exported interface documented in libnsbmp.h
 
-**Result:** BMP_OK on success
-
-**Call shape [`bmp_decode_trans`](../image.lm2#L67163):**
-
-```lm2
-image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
-```
+</details>
 
 **C implementation:** [libnsbmp.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1343)
 
@@ -212,6 +232,8 @@ Source: [libnsbmp.c:1342](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 <a id="method-capi_ddb85dd0680666f7"></a>
 ## `bmp_finalise`
 
+Finalise a BMP prior to destruction.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -222,10 +244,6 @@ Source: [libnsbmp.c:1342](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 void bmp_finalise ( bmp_image * bmp )
 ```
 
-Finalise a BMP prior to destruction.
-
-exported interface documented in libnsbmp.h
-
 **Native result:** `void`.
 
 **Call shape [`bmp_finalise`](../image.lm2#L67229):**
@@ -233,6 +251,13 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\bmp_finalise(input_bmp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported interface documented in libnsbmp.h
+
+</details>
 
 **C implementation:** [libnsbmp.c:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1378)
 
@@ -243,6 +268,8 @@ Source: [libnsbmp.c:1377](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 <a id="method-capi_2baf7620b7ee73b3"></a>
 ## `ico_analyse`
+
+Analyse an ICO prior to decoding.
 
 ### Arguments
 
@@ -258,7 +285,16 @@ Source: [libnsbmp.c:1377](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
 ```
 
-Analyse an ICO prior to decoding.
+**Result:** BMP_OK on success
+
+**Call shape [`ico_analyse`](../image.lm2#L67193):**
+
+```lm2
+image\libnsbmp\ico_analyse(input_ico input_size input_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function will scan the data provided and perform checks to ensure the
 data is a valid ICO.
@@ -267,13 +303,7 @@ This function must be called before ico_find().
 
 exported interface documented in libnsbmp.h
 
-**Result:** BMP_OK on success
-
-**Call shape [`ico_analyse`](../image.lm2#L67193):**
-
-```lm2
-image\libnsbmp\ico_analyse(input_ico input_size input_data)
-```
+</details>
 
 **C implementation:** [libnsbmp.c:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1261)
 
@@ -284,6 +314,8 @@ Source: [libnsbmp.c:1260](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 <a id="method-capi_f46fc262fa2a4665"></a>
 ## `ico_collection_create`
+
+Initialises icon ready for analysing the icon
 
 ### Arguments
 
@@ -298,10 +330,6 @@ Source: [libnsbmp.c:1260](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt * callbacks )
 ```
 
-Initialises icon ready for analysing the icon
-
-exported interface documented in libnsbmp.h
-
 **Result:** BMP_OK on success or appropriate error code.
 
 **Call shape [`ico_collection_create`](../image.lm2#L67177):**
@@ -309,6 +337,13 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\ico_collection_create(input_ico input_callbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported interface documented in libnsbmp.h
+
+</details>
 
 **C implementation:** [libnsbmp.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1227)
 
@@ -320,6 +355,8 @@ Source: [libnsbmp.c:1225](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 <a id="method-capi_84657458d9a27d69"></a>
 ## `ico_finalise`
 
+Finalise an ICO prior to destruction.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -330,10 +367,6 @@ Source: [libnsbmp.c:1225](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 void ico_finalise ( ico_collection * ico )
 ```
 
-Finalise an ICO prior to destruction.
-
-exported interface documented in libnsbmp.h
-
 **Native result:** `void`.
 
 **Call shape [`ico_finalise`](../image.lm2#L67239):**
@@ -341,6 +374,13 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\ico_finalise(input_ico)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported interface documented in libnsbmp.h
+
+</details>
 
 **C implementation:** [libnsbmp.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1390)
 
@@ -351,6 +391,8 @@ Source: [libnsbmp.c:1389](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 
 <a id="method-capi_f7586062245cbde5"></a>
 ## `ico_find`
+
+Finds the closest BMP within an ICO collection
 
 ### Arguments
 
@@ -366,13 +408,6 @@ Source: [libnsbmp.c:1389](https://github.com/netsurf-browser/libnsbmp/blob/3406e
 bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
 ```
 
-Finds the closest BMP within an ICO collection
-
-This function finds the BMP with dimensions as close to a specified set
-as possible from the images in the collection.
-
-exported interface documented in libnsbmp.h
-
 **Native result:** `bmp_image *`.
 
 **Call shape [`ico_find`](../image.lm2#L67208):**
@@ -380,6 +415,16 @@ exported interface documented in libnsbmp.h
 ```lm2
 image\libnsbmp\ico_find(input_ico input_width input_height)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function finds the BMP with dimensions as close to a specified set
+as possible from the images in the collection.
+
+exported interface documented in libnsbmp.h
+
+</details>
 
 **C implementation:** [libnsbmp.c:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1352)
 

@@ -276,6 +276,15 @@
   math\linear\cglm\euler_order(input_ord)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function:
+  CGLM_INLINE glm_euler_seq glm_euler_order(int newOrder[3]);
+  CGLM_INLINE void glm_euler_angles(mat4 m, vec3 dest); CGLM_INLINE void glm_euler(vec3 углы, mat4 dest); CGLM_INLINE void glm_euler_xyz(vec3 углы, mat4 dest); CGLM_INLINE void glm_euler_zyx(vec3 углы, mat4 dest); CGLM_INLINE void glm_euler_zxy(vec3 углы, mat4 dest); CGLM_INLINE void glm_euler_xzy(vec3 углы, mat4 dest); CGLM_INLINE void glm_euler_yzx(vec3 углы, mat4 dest); CGLM_INLINE void glm_euler_yxz(vec3 углы, mat4 dest); CGLM_INLINE void glm_euler_by_order(vec3 углы, glm_euler_seq ord, mat4 dest); CGLM_INLINE void glm_euler_xyz_quat(vec3 углы, версия); CGLM_INLINE void glm_euler_xzy_quat(vec3 углы, версия); CGLM_INLINE void glm_euler_yxz_quat(vec3 углы, версия); CGLM_INLINE void glm_euler_yzx_quat(vec3 углы, версия); CGLM_INLINE void glm_euler_zxy_quat(vec3 углы, версия); CGLM_INLINE void glm_euler_zyx_quat(vec3 углы, версия);
+
+  </details>
+
   **Реализация в заголовке:** [euler.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=ru#line-88)
 
   Источник: [euler.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L16) · [euler.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L88)
@@ -402,6 +411,21 @@
   math\linear\cglm\rotate(input_m input_angle input_axis)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **❗️важно ❗️**
+
+  Если вам нужно повернуть object вокруг себя, например. центре object или в какой-то точке [object], то `glm_rotate_at()` будет лучшим выбором для этого.
+
+  Даже если преобразование модели object является идентичным, вращение может не происходить вокруг центра object, если object не располагается идеально в ORIGIN.
+
+  Использование `glm_rotate_at()` с центром ограничивающей формы ( AABB, Sphere ... ) было бы простым вариантом вращения вокруг object, если object не находится в начале координат.
+
+  Еще один вариант вращения вокруг себя в любой точке — `glm_spin()`, который идеально подходит, если требуется только вращение вокруг положения модели, например. не конкретная точка модели, например центр геометрии или центр масс, опять же, если геометрия не идеально центрирована в начале координат при тождественном преобразовании, вращение может не происходить вокруг геометрии.
+
+  </details>
+
   **Реализация в заголовке:** [affine-pre.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-236)
 
   Источник: [affine-pre.h:209](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L209) · [affine-pre.h:236](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L236)
@@ -492,6 +516,15 @@
   math\linear\cglm\rotate_atm(input_m input_pivot input_angle input_axis)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это создает матрицу вращения, предполагается, что у вас нет матрицы
+
+  это должно работать быстрее, чем glm_rotate_at, поскольку уменьшает один glm_translate.
+
+  </details>
+
   **Реализация в заголовке:** [affine-pre.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-278)
 
   Источник: [affine-pre.h:263](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L263) · [affine-pre.h:278](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L278)
@@ -509,6 +542,13 @@
   ```lm2
   math\linear\cglm\rotate_make(input_m input_angle input_axis)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ось будет нормализована, поэтому вам не нужно ее нормализовать
+
+  </details>
 
   **Реализация в заголовке:** [affine.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=ru#line-128)
 
@@ -582,6 +622,13 @@
   math\linear\cglm\rotated(input_m input_angle input_axis)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
+
   **Реализация в заголовке:** [affine-post.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-201)
 
   Источник: [affine-post.h:190](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L190) · [affine-post.h:201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L201)
@@ -599,6 +646,13 @@
   ```lm2
   math\linear\cglm\rotated2d(input_m input_angle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [affine2d-post.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=ru#line-76)
 
@@ -618,6 +672,13 @@
   math\linear\cglm\rotated_at(input_m input_pivot input_angle input_axis)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
+
   **Реализация в заголовке:** [affine-post.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-220)
 
   Источник: [affine-post.h:207](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L207) · [affine-post.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L220)
@@ -635,6 +696,13 @@
   ```lm2
   math\linear\cglm\rotated_x(input_m input_angle input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [affine-post.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-121)
 
@@ -654,6 +722,13 @@
   math\linear\cglm\rotated_y(input_m input_angle input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
+
   **Реализация в заголовке:** [affine-post.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-148)
 
   Источник: [affine-post.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L136) · [affine-post.h:148](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L148)
@@ -671,6 +746,13 @@
   ```lm2
   math\linear\cglm\rotated_z(input_m input_angle input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [affine-post.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-175)
 
@@ -707,6 +789,13 @@
   ```lm2
   math\linear\cglm\spinned(input_m input_angle input_axis)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [affine-post.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-241)
 
@@ -1359,6 +1448,13 @@
   math\linear\cglm\glms_rotate2d_make(input_angle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ось будет нормализована, поэтому вам не нужно ее нормализовать
+
+  </details>
+
   **Реализация в заголовке:** [affine2d.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=ru#line-143)
 
   Источник: [affine2d.h:133](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L133) · [affine2d.h:143](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L143)
@@ -1419,6 +1515,15 @@
   math\linear\cglm\glms_rotate_atm(input_pivot input_angle input_axis)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это создает матрицу вращения, предполагается, что у вас нет матрицы
+
+  это должно работать быстрее, чем glm_rotate_at, поскольку уменьшает один glm_translate.
+
+  </details>
+
   **Реализация в заголовке:** [affine.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=ru#line-135)
 
   Источник: [affine.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L120) · [affine.h:135](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L135)
@@ -1438,6 +1543,13 @@
   ```lm2
   math\linear\cglm\glms_rotate_make(input_angle input_axis)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ось будет нормализована, поэтому вам не нужно ее нормализовать
+
+  </details>
 
   **Реализация в заголовке:** [affine.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=ru#line-114)
 
@@ -1691,6 +1803,17 @@
   math\linear\cglm\mul(input_m1 input_m2 input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  format матрицы должен быть:
+  Р Р Р X Р Р Р Й Р Р Р Z 0  0  0  W
+
+  это уменьшает некоторые умножения. Он должен быть быстрее, чем mat4_mul.
+  если вы не уверены в format матрицы, то DON НЕ используйте это! используйте mat4_mul
+
+  </details>
+
   **Реализация в заголовке:** [affine-mat.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-mat.h&lang=ru#line-56)
 
   Источник: [affine-mat.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L38) · [affine-mat.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L56)
@@ -1708,6 +1831,18 @@
   ```lm2
   math\linear\cglm\mul_rot(input_m1 input_m2 input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Правильный format матрицы должен быть:
+  R R R 0 R R R 0 R R R 0
+  0  0  0  1
+
+  это уменьшает некоторые умножения. Он должен быть быстрее, чем mat4_mul.
+  если вы не уверены в format матрицы, то DON НЕ используйте это! используйте mat4_mul
+
+  </details>
 
   **Реализация в заголовке:** [affine-mat.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-mat.h&lang=ru#line-116)
 
@@ -1821,6 +1956,17 @@
   math\linear\cglm\glms_mul(input_m1 input_m2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  format матрицы должен быть:
+  Р Р Р X Р Р Р Й Р Р Р Z 0  0  0  W
+
+  это уменьшает некоторые умножения. Он должен быть быстрее, чем mat4_mul.
+  если вы не уверены в format матрицы, то DON НЕ используйте это! используйте mat4_mul
+
+  </details>
+
   **Реализация в заголовке:** [affine-mat.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-mat.h&lang=ru#line-43)
 
   Источник: [affine-mat.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L25) · [affine-mat.h:43](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L43)
@@ -1840,6 +1986,18 @@
   ```lm2
   math\linear\cglm\glms_mul_rot(input_m1 input_m2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Правильный format матрицы должен быть:
+  R R R 0 R R R 0 R R R 0
+  0  0  0  1
+
+  это уменьшает некоторые умножения. Он должен быть быстрее, чем mat4_mul.
+  если вы не уверены в format матрицы, то DON НЕ используйте это! используйте mat4_mul
+
+  </details>
 
   **Реализация в заголовке:** [affine-mat.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-mat.h&lang=ru#line-67)
 
@@ -2012,6 +2170,13 @@
   math\linear\cglm\scaled2d(input_m input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
+
   **Реализация в заголовке:** [affine2d-post.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=ru#line-102)
 
   Источник: [affine2d-post.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L92) · [affine2d-post.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L102)
@@ -2029,6 +2194,13 @@
   ```lm2
   math\linear\cglm\scaled2d_uni(input_m input_s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [affine2d-post.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=ru#line-122)
 
@@ -2429,6 +2601,13 @@
   math\linear\cglm\translate2d_to(input_m input_v input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  исходная матрица останется прежней
+
+  </details>
+
   **Реализация в заголовке:** [affine2d.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=ru#line-59)
 
   Источник: [affine2d.h:47](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L47) · [affine2d.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L59)
@@ -2500,6 +2679,13 @@
   ```lm2
   math\linear\cglm\translate_to(input_m input_v input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  исходная матрица останется прежней
+
+  </details>
 
   **Реализация в заголовке:** [affine-pre.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=ru#line-75)
 
@@ -2573,6 +2759,13 @@
   math\linear\cglm\translated(input_m input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
+
   **Реализация в заголовке:** [affine-post.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-44)
 
   Источник: [affine-post.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L33) · [affine-post.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L44)
@@ -2590,6 +2783,13 @@
   ```lm2
   math\linear\cglm\translated2d(input_m input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [affine2d-post.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=ru#line-34)
 
@@ -2609,6 +2809,13 @@
   math\linear\cglm\translated2d_x(input_m input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
+
   **Реализация в заголовке:** [affine2d-post.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=ru#line-48)
 
   Источник: [affine2d-post.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L38) · [affine2d-post.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L48)
@@ -2626,6 +2833,13 @@
   ```lm2
   math\linear\cglm\translated2d_y(input_m input_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [affine2d-post.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=ru#line-62)
 
@@ -2645,6 +2859,15 @@
   math\linear\cglm\translated_to(input_m input_v input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  исходная матрица останется прежней
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
+
   **Реализация в заголовке:** [affine-post.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-62)
 
   Источник: [affine-post.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L48) · [affine-post.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L62)
@@ -2662,6 +2885,13 @@
   ```lm2
   math\linear\cglm\translated_x(input_m input_x)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [affine-post.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-77)
 
@@ -2681,6 +2911,13 @@
   math\linear\cglm\translated_y(input_m input_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
+
   **Реализация в заголовке:** [affine-post.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-91)
 
   Источник: [affine-post.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L81) · [affine-post.h:91](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L91)
@@ -2698,6 +2935,13 @@
   ```lm2
   math\linear\cglm\translated_z(input_m input_z)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это преобразование POST, применяется к существующему преобразованию в качестве последнего преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [affine-post.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=ru#line-105)
 

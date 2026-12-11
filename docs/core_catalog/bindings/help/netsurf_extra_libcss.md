@@ -1884,6 +1884,8 @@ Source: [computed.h:455](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 <a id="method-capi_e25444f6455746ef"></a>
 ## `css_computed_format_list_style`
 
+Format a value into a text string controled by a list style
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1900,10 +1902,6 @@ Source: [computed.h:455](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 css_error css_computed_format_list_style ( const css_computed_style * style , int value , char * buffer , size_t buffer_length , size_t * format_length )
 ```
 
-Format a value into a text string controled by a list style
-
-exported interface defined in select.h
-
 **Result:** CSS_OK on success and the buffer and format_length updated
 
 **Call shape [`css_computed_format_list_style`](../document.lm2#L24722):**
@@ -1911,6 +1909,13 @@ exported interface defined in select.h
 ```lm2
 document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+exported interface defined in select.h
+
+</details>
 
 **C implementation:** [format_list_style.c:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1192)
 
@@ -2016,6 +2021,8 @@ Source: [computed.h:207](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 <a id="method-capi_978188605ba42988"></a>
 ## `css_computed_letter_spacing`
 
+*************************************************************************** Property accessors * ****************************************************************************
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2029,8 +2036,6 @@ Source: [computed.h:207](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 ```c
 uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
-
-*************************************************************************** Property accessors * ****************************************************************************
 
 **Native result:** `uint8_t`.
 
@@ -3049,6 +3054,8 @@ Source: [computed.h:366](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 <a id="method-capi_3ea89517dc21e917"></a>
 ## `css_computed_style_compose`
 
+Compose two computed styles
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3064,17 +3071,20 @@ Source: [computed.h:366](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 css_error css_computed_style_compose ( const css_computed_style * restrict parent , const css_computed_style * restrict child , const css_unit_ctx * unit_ctx , css_computed_style * * restrict result )
 ```
 
-Compose two computed styles
-
 **Result:** CSS_OK on success, appropriate error otherwise.
-
-pre: `parent` is a fully composed style (thus has no inherited properties)
 
 **Call shape [`css_computed_style_compose`](../document.lm2#L24701):**
 
 ```lm2
 document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pre: `parent` is a fully composed style (thus has no inherited properties)
+
+</details>
 
 **C implementation:** [computed.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-296)
 
@@ -3085,6 +3095,8 @@ Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 
 <a id="method-capi_e1188fc0ff751cdc"></a>
 ## `css_computed_style_destroy`
+
+Destroy a computed style
 
 ### Arguments
 
@@ -3097,8 +3109,6 @@ Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 ```c
 css_error css_computed_style_destroy ( css_computed_style * style )
 ```
-
-Destroy a computed style
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -3499,6 +3509,8 @@ Source: [computed.h:304](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 <a id="method-capi_e0caeb8b00940f70"></a>
 ## `css_computed_width_px`
 
+Get the width property value in device pixels.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3514,15 +3526,7 @@ Source: [computed.h:304](https://github.com/netsurf-browser/libcss/blob/0c4f5190
 uint8_t css_computed_width_px ( const css_computed_style * style , const css_unit_ctx * unit_ctx , int available_px , int * px_out )
 ```
 
-Get the width property value in device pixels.
-
 **Result:** CSS_WIDTH_SET or CSS_WIDTH_AUTO.
-
-note: If available_px is set to a negative number (invalid) then,
-if the computation would have required a valid available
-width, it will return CSS_WIDTH_AUTO.
-
-This will resolve `calc()` expressions to used values.
 
 **Call shape [`css_computed_width_px`](../document.lm2#L24790):**
 
@@ -3541,6 +3545,17 @@ int: atLeast16 measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: If available_px is set to a negative number (invalid) then,
+if the computation would have required a valid available
+width, it will return CSS_WIDTH_AUTO.
+
+This will resolve `calc()` expressions to used values.
+
+</details>
 
 **C implementation:** [computed.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-756)
 
@@ -3676,6 +3691,8 @@ Source: [fpmath.h:55](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 <a id="method-capi_2565fef9f27072d1"></a>
 ## `css_error_to_string`
 
+Convert a libcss error value to a string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3688,10 +3705,6 @@ Source: [fpmath.h:55](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 const char * css_error_to_string ( css_error error )
 ```
 
-Convert a libcss error value to a string
-
-Convert a LibCSS error code to a string
-
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
 **Call shape [`css_error_to_string`](../document.lm2#L24541):**
@@ -3699,6 +3712,13 @@ Convert a LibCSS error code to a string
 ```lm2
 document\css\libcss\css_error_to_string(input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convert a LibCSS error code to a string
+
+</details>
 
 **C implementation:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
@@ -3740,6 +3760,8 @@ Source: [fpmath.h:94](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 <a id="method-capi_fd7a9b136d1567cb"></a>
 ## `css_font_face_count_srcs`
 
+Get the number of potential src locations for a font-face
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3752,8 +3774,6 @@ Source: [fpmath.h:94](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 ```c
 css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t * count )
 ```
-
-Get the number of potential src locations for a font-face
 
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
@@ -3786,6 +3806,8 @@ Source: [font_face.c:144](https://github.com/netsurf-browser/libcss/blob/0c4f519
 <a id="method-capi_724490157bf9407c"></a>
 ## `css_font_face_font_style`
 
+Get the style of font for a font-face.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3797,8 +3819,6 @@ Source: [font_face.c:144](https://github.com/netsurf-browser/libcss/blob/0c4f519
 ```c
 uint8_t css_font_face_font_style ( const css_font_face * font_face )
 ```
-
-Get the style of font for a font-face.
 
 **Result:** The style, as a css_font_style_e
 
@@ -3818,6 +3838,8 @@ Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f519
 <a id="method-capi_da5eb3a56742f09f"></a>
 ## `css_font_face_font_weight`
 
+Get the weight of font for a font-face.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3829,8 +3851,6 @@ Source: [font_face.c:122](https://github.com/netsurf-browser/libcss/blob/0c4f519
 ```c
 uint8_t css_font_face_font_weight ( const css_font_face * font_face )
 ```
-
-Get the weight of font for a font-face.
 
 **Result:** The style, as a css_font_weight_e
 
@@ -3850,6 +3870,8 @@ Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f519
 <a id="method-capi_1371fe5a009f8cf8"></a>
 ## `css_font_face_get_font_family`
 
+Get a font-face's font-family name
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3862,8 +3884,6 @@ Source: [font_face.c:133](https://github.com/netsurf-browser/libcss/blob/0c4f519
 ```c
 css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_string * * font_family )
 ```
-
-Get a font-face's font-family name
 
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
@@ -3884,6 +3904,8 @@ Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f519
 <a id="method-capi_fc871ceb124df683"></a>
 ## `css_font_face_get_src`
 
+Get a specific src location from a font-face
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3897,8 +3919,6 @@ Source: [font_face.c:103](https://github.com/netsurf-browser/libcss/blob/0c4f519
 ```c
 css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t index , const css_font_face_src * * src )
 ```
-
-Get a specific src location from a font-face
 
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
@@ -3919,6 +3939,8 @@ Source: [font_face.c:162](https://github.com/netsurf-browser/libcss/blob/0c4f519
 <a id="method-capi_3972ad1227ba508b"></a>
 ## `css_font_face_src_format`
 
+Get the format of font for a font-face src.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3930,8 +3952,6 @@ Source: [font_face.c:162](https://github.com/netsurf-browser/libcss/blob/0c4f519
 ```c
 css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
 ```
-
-Get the format of font for a font-face src.
 
 **Result:** The format, if specified
 
@@ -3951,6 +3971,8 @@ Source: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f519
 <a id="method-capi_a9810ee4e1dd79d5"></a>
 ## `css_font_face_src_get_location`
 
+Get the location for a font-face src.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3964,20 +3986,23 @@ Source: [font_face.c:217](https://github.com/netsurf-browser/libcss/blob/0c4f519
 css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_string * * location )
 ```
 
-Get the location for a font-face src.
-
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters.
-
-note: The type of location (local or URL) can be gathered from
-css_font_face_src_location_type, and the format of font (if specified)
-from css_font_face_src_format.
 
 **Call shape [`css_font_face_src_get_location`](../document.lm2#L25361):**
 
 ```lm2
 document\css\libcss\css_font_face_src_get_location(input_src input_location)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The type of location (local or URL) can be gathered from
+css_font_face_src_location_type, and the format of font (if specified)
+from css_font_face_src_format.
+
+</details>
 
 **C implementation:** [font_face.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-194)
 
@@ -3988,6 +4013,8 @@ Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f519
 
 <a id="method-capi_b31beab700c08902"></a>
 ## `css_font_face_src_location_type`
+
+Get the location type for a font-face src.
 
 ### Arguments
 
@@ -4000,8 +4027,6 @@ Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f519
 ```c
 css_font_face_location_type css_font_face_src_location_type ( const css_font_face_src * src )
 ```
-
-Get the location type for a font-face src.
 
 **Result:** The location type
 
@@ -4051,6 +4076,8 @@ Source: [fpmath.h:81](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 <a id="method-capi_1a90a59527bc0641"></a>
 ## `css_libcss_node_data_handler`
 
+Handle libcss_node_data on DOM changes/deletion.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4068,7 +4095,16 @@ Source: [fpmath.h:81](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node_data_action action , void * pw , void * node , void * clone_node , void * libcss_node_data )
 ```
 
-Handle libcss_node_data on DOM changes/deletion.
+**Result:** CSS_OK on success, or appropriate error otherwise
+
+**Call shape [`css_libcss_node_data_handler`](../document.lm2#L25563):**
+
+```lm2
+document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 When a DOM node is deleted, if it has libcss_node_data, call with
 action CSS_NODE_DELETED, to ensure the libcss_node_data is not leaked.
@@ -4088,13 +4124,7 @@ handler->set_libcss_node_data for the clone node.
 
 Exported function documented in public select.h header.
 
-**Result:** CSS_OK on success, or appropriate error otherwise
-
-**Call shape [`css_libcss_node_data_handler`](../document.lm2#L25563):**
-
-```lm2
-document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
-```
+</details>
 
 **C implementation:** [select.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-184)
 
@@ -4137,6 +4167,8 @@ Source: [fpmath.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 <a id="method-capi_a6202453d30e45bb"></a>
 ## `css_round_fixed`
 
+Round a css_fixed value to the nearest whole number.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4148,10 +4180,6 @@ Source: [fpmath.h:68](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 ```c
 static inline css_fixed css_round_fixed ( css_fixed value )
 ```
-
-Round a css_fixed value to the nearest whole number.
-
-Values within 0.5 of F_MAX are rounded down to avoid overflow.
 
 **Result:** The value rounded to a whole number.
 
@@ -4176,6 +4204,13 @@ ReadCssRoundFixed:
 
 Calling `run` yields a `css_fixed` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Values within 0.5 of F_MAX are rounded down to avoid overflow.
+
+</details>
+
 **Implementation in header:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165)
 
 Source: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L157) · [fpmath.h:165](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L165)
@@ -4185,6 +4220,8 @@ Source: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 
 <a id="method-capi_dc9481c01608de7d"></a>
 ## `css_select_ctx_append_sheet`
+
+Append a stylesheet to a selection context
 
 ### Arguments
 
@@ -4200,8 +4237,6 @@ Source: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 ```c
 css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , css_origin origin , const char * media )
 ```
-
-Append a stylesheet to a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4221,6 +4256,8 @@ Source: [select.c:300](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 <a id="method-capi_e44b4587256a2cb8"></a>
 ## `css_select_ctx_count_sheets`
 
+Count the number of top-level sheets in a selection context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4233,8 +4270,6 @@ Source: [select.c:300](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 ```c
 css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count )
 ```
-
-Count the number of top-level sheets in a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4254,6 +4289,8 @@ Source: [select.c:421](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 <a id="method-capi_515eca50da17d0ac"></a>
 ## `css_select_ctx_create`
 
+Create a selection context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4265,8 +4302,6 @@ Source: [select.c:421](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 ```c
 css_error css_select_ctx_create ( css_select_ctx * * result )
 ```
-
-Create a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
@@ -4298,6 +4333,8 @@ Source: [select.c:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 <a id="method-capi_162b0915aa5af4bf"></a>
 ## `css_select_ctx_destroy`
 
+Destroy a selection context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4309,8 +4346,6 @@ Source: [select.c:234](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 ```c
 css_error css_select_ctx_destroy ( css_select_ctx * ctx )
 ```
-
-Destroy a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4330,6 +4365,8 @@ Source: [select.c:270](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 <a id="method-capi_68e8cb54a596970c"></a>
 ## `css_select_ctx_get_sheet`
 
+Retrieve a sheet from a selection context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4343,8 +4380,6 @@ Source: [select.c:270](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 ```c
 css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , const css_stylesheet * * sheet )
 ```
-
-Retrieve a sheet from a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4364,6 +4399,8 @@ Source: [select.c:438](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 <a id="method-capi_af5f0b8f85d20410"></a>
 ## `css_select_ctx_insert_sheet`
 
+Insert a stylesheet into a selection context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4379,8 +4416,6 @@ Source: [select.c:438](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 ```c
 css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , uint32_t index , css_origin origin , const char * media )
 ```
-
-Insert a stylesheet into a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4400,6 +4435,8 @@ Source: [select.c:320](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 <a id="method-capi_273e3251e86975fa"></a>
 ## `css_select_ctx_remove_sheet`
 
+Remove a sheet from a selection context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4412,8 +4449,6 @@ Source: [select.c:320](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 ```c
 css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet )
 ```
-
-Remove a sheet from a selection context
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4433,6 +4468,8 @@ Source: [select.c:387](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 <a id="method-capi_df18c02f84a02de1"></a>
 ## `css_select_default_style`
 
+Get a default style, e.g. for an implied element's anonymous box
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4447,8 +4484,6 @@ Source: [select.c:387](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 ```c
 css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler * handler , void * pw , css_computed_style * * style )
 ```
-
-Get a default style, e.g. for an implied element's anonymous box
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
@@ -4468,6 +4503,8 @@ Source: [select.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 <a id="method-capi_4d55caf1b0213847"></a>
 ## `css_select_font_faces`
 
+Search a selection context for defined font faces
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4483,8 +4520,6 @@ Source: [select.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51901a
 ```c
 css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media , const css_unit_ctx * unit_ctx , lwc_string * font_family , css_select_font_faces_results * * result )
 ```
-
-Search a selection context for defined font faces
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
@@ -4504,6 +4539,8 @@ Source: [select.c:1557](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 <a id="method-capi_a40eaf1db7860b35"></a>
 ## `css_select_font_faces_results_destroy`
 
+Destroy a font-face result set
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4515,8 +4552,6 @@ Source: [select.c:1557](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 ```c
 css_error css_select_font_faces_results_destroy ( css_select_font_faces_results * results )
 ```
-
-Destroy a font-face result set
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4548,6 +4583,8 @@ Source: [select.c:1670](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 <a id="method-capi_8d24c22db59b6570"></a>
 ## `css_select_results_destroy`
 
+Destroy a selection result set
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4559,8 +4596,6 @@ Source: [select.c:1670](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 ```c
 css_error css_select_results_destroy ( css_select_results * results )
 ```
-
-Destroy a selection result set
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4580,6 +4615,8 @@ Source: [select.c:1534](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 <a id="method-capi_0675c075dbb701ff"></a>
 ## `css_select_style`
 
+Select a style for the given node
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4598,8 +4635,6 @@ Source: [select.c:1534](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 ```c
 css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit_ctx * unit_ctx , const css_media * media , const css_stylesheet * inline_style , css_select_handler * handler , void * pw , css_select_results * * result )
 ```
-
-Select a style for the given node
 
 **Result:** CSS_OK on success, appropriate error otherwise.
 
@@ -4628,6 +4663,8 @@ Source: [select.c:1233](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 <a id="method-capi_c524fac499dafeeb"></a>
 ## `css_stylesheet_append_data`
 
+Append source data to a stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4641,8 +4678,6 @@ Source: [select.c:1233](https://github.com/netsurf-browser/libcss/blob/0c4f51901
 ```c
 css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * data , size_t len )
 ```
-
-Append source data to a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4662,6 +4697,8 @@ Source: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_8d68065ab8641ff8"></a>
 ## `css_stylesheet_create`
 
+Create a stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4674,8 +4711,6 @@ Source: [stylesheet.c:306](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_create ( const css_stylesheet_params * params , css_stylesheet * * stylesheet )
 ```
-
-Create a stylesheet
 
 **Result:** CSS_OK on success,
 CSS_BADPARM on bad parameters,
@@ -4697,6 +4732,8 @@ Source: [stylesheet.c:119](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_2b5b28013e80c753"></a>
 ## `css_stylesheet_data_done`
 
+Flag that the last of a stylesheet's data has been seen
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4708,8 +4745,6 @@ Source: [stylesheet.c:119](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_data_done ( css_stylesheet * sheet )
 ```
-
-Flag that the last of a stylesheet's data has been seen
 
 **Result:** CSS_OK on success,
 CSS_IMPORTS_PENDING if there are imports pending,
@@ -4731,6 +4766,8 @@ Source: [stylesheet.c:326](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_ea5c46202801267a"></a>
 ## `css_stylesheet_destroy`
 
+Destroy a stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4742,8 +4779,6 @@ Source: [stylesheet.c:326](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_destroy ( css_stylesheet * sheet )
 ```
-
-Destroy a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4763,6 +4798,8 @@ Source: [stylesheet.c:249](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_5dd3193ae10b4656"></a>
 ## `css_stylesheet_get_disabled`
 
+Get disabled status of a stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4775,8 +4812,6 @@ Source: [stylesheet.c:249](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled )
 ```
-
-Get disabled status of a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4796,6 +4831,8 @@ Source: [stylesheet.c:550](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_9715894bede9ee21"></a>
 ## `css_stylesheet_get_language_level`
 
+Retrieve the language level of a stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4808,8 +4845,6 @@ Source: [stylesheet.c:550](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_language_level * level )
 ```
-
-Retrieve the language level of a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4829,6 +4864,8 @@ Source: [stylesheet.c:463](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_48c7077751189a02"></a>
 ## `css_stylesheet_get_title`
 
+Retrieve the title associated with a stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4841,8 +4878,6 @@ Source: [stylesheet.c:463](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * title )
 ```
-
-Retrieve the title associated with a stylesheet
 
 **Result:** CSS_Ok on success, appropriate error otherwise
 
@@ -4862,6 +4897,8 @@ Source: [stylesheet.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_dcd5aaa34bbe30e6"></a>
 ## `css_stylesheet_get_url`
 
+Retrieve the URL associated with a stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4874,8 +4911,6 @@ Source: [stylesheet.c:498](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
 ```
-
-Retrieve the URL associated with a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4895,6 +4930,8 @@ Source: [stylesheet.c:481](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_bfa6e43f326a21d8"></a>
 ## `css_stylesheet_next_pending_import`
 
+Retrieve the next pending import for the parent stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4907,8 +4944,6 @@ Source: [stylesheet.c:481](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_string * * url )
 ```
-
-Retrieve the next pending import for the parent stylesheet
 
 **Result:** CSS_OK on success,
 CSS_INVALID if there are no pending imports remaining
@@ -4942,6 +4977,8 @@ Source: [stylesheet.c:378](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_e9f2366b60474298"></a>
 ## `css_stylesheet_quirks_allowed`
 
+Determine whether quirky parsing was permitted on a stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4954,8 +4991,6 @@ Source: [stylesheet.c:378](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowed )
 ```
-
-Determine whether quirky parsing was permitted on a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -4975,6 +5010,8 @@ Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_2b5c74fa3e4286fb"></a>
 ## `css_stylesheet_register_import`
 
+Register an imported stylesheet with its parent
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4987,8 +5024,6 @@ Source: [stylesheet.c:515](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesheet * child )
 ```
-
-Register an imported stylesheet with its parent
 
 **Result:** CSS_OK on success,
 CSS_INVALID if there are no outstanding imports,
@@ -5012,6 +5047,8 @@ Source: [stylesheet.c:426](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_9c46cefc8d04c715"></a>
 ## `css_stylesheet_set_disabled`
 
+Set a stylesheet's disabled state
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5024,8 +5061,6 @@ Source: [stylesheet.c:426](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
 ```
-
-Set a stylesheet's disabled state
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -5045,6 +5080,8 @@ Source: [stylesheet.c:567](https://github.com/netsurf-browser/libcss/blob/0c4f51
 <a id="method-capi_722bc72dad943bde"></a>
 ## `css_stylesheet_size`
 
+Determine the memory-resident size of a stylesheet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5058,12 +5095,7 @@ Source: [stylesheet.c:567](https://github.com/netsurf-browser/libcss/blob/0c4f51
 css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
 ```
 
-Determine the memory-resident size of a stylesheet
-
 **Result:** CSS_OK on success.
-
-note: The returned size will not include the size of interned strings
-or imported stylesheets.
 
 **Call shape [`css_stylesheet_size`](../document.lm2#L25709):**
 
@@ -5083,6 +5115,14 @@ int: matched observed = expectedStatus
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The returned size will not include the size of interned strings
+or imported stylesheets.
+
+</details>
+
 **C implementation:** [stylesheet.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-596)
 
 Source: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L586) · [stylesheet.h:161](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
@@ -5092,6 +5132,8 @@ Source: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51
 
 <a id="method-capi_8643f22bc690e4db"></a>
 ## `css_stylesheet_used_quirks`
+
+Determine whether quirky parsing was used on a stylesheet
 
 ### Arguments
 
@@ -5105,8 +5147,6 @@ Source: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51
 ```c
 css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
 ```
-
-Determine whether quirky parsing was used on a stylesheet
 
 **Result:** CSS_OK on success, appropriate error otherwise
 
@@ -5157,6 +5197,8 @@ Source: [fpmath.h:42](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 <a id="method-capi_d0b443b616874540"></a>
 ## `css_unit_css2device_px`
 
+Convert css pixels to physical pixels.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5169,8 +5211,6 @@ Source: [fpmath.h:42](https://github.com/netsurf-browser/libcss/blob/0c4f51901a1
 ```c
 static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , const css_fixed device_dpi )
 ```
-
-Convert css pixels to physical pixels.
 
 **Result:** Length in device pixels.
 
@@ -5190,6 +5230,8 @@ Source: [unit.h:78](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152
 <a id="method-capi_c3a1d57d79f9b47b"></a>
 ## `css_unit_device2css_px`
 
+Convert device pixels to css pixels.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5202,8 +5244,6 @@ Source: [unit.h:78](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152
 ```c
 static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels , const css_fixed device_dpi )
 ```
-
-Convert device pixels to css pixels.
 
 **Result:** Length in css pixels.
 
@@ -5223,6 +5263,8 @@ Source: [unit.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152
 <a id="method-capi_f95ceeafdd355ee3"></a>
 ## `css_unit_font_size_len2pt`
 
+Convert a length to points (pt).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5238,10 +5280,6 @@ Source: [unit.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152
 css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
 ```
 
-Convert a length to points (pt).
-
-Exported function, documented in libcss/unit.h.
-
 **Result:** A length in points.
 
 **Call shape [`css_unit_font_size_len2pt`](../document.lm2#L24752):**
@@ -5249,6 +5287,13 @@ Exported function, documented in libcss/unit.h.
 ```lm2
 document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Exported function, documented in libcss/unit.h.
+
+</details>
 
 **C implementation:** [unit.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-119)
 
@@ -5259,6 +5304,8 @@ Source: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a15
 
 <a id="method-capi_e74ac8ef874528e5"></a>
 ## `css_unit_len2css_px`
+
+Convert a length to CSS pixels.
 
 ### Arguments
 
@@ -5275,10 +5322,6 @@ Source: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a15
 css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
 ```
 
-Convert a length to CSS pixels.
-
-Exported function, documented in libcss/unit.h.
-
 **Result:** A length in CSS pixels.
 
 **Call shape [`css_unit_len2css_px`](../document.lm2#L24762):**
@@ -5286,6 +5329,13 @@ Exported function, documented in libcss/unit.h.
 ```lm2
 document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Exported function, documented in libcss/unit.h.
+
+</details>
 
 **C implementation:** [unit.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-338)
 
@@ -5296,6 +5346,8 @@ Source: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a15
 
 <a id="method-capi_56f39ee9b76e6ffc"></a>
 ## `css_unit_len2device_px`
+
+Convert a length to device pixels.
 
 ### Arguments
 
@@ -5312,10 +5364,6 @@ Source: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a15
 css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
 ```
 
-Convert a length to device pixels.
-
-Exported function, documented in libcss/unit.h.
-
 **Result:** A length in device pixels.
 
 **Call shape [`css_unit_len2device_px`](../document.lm2#L24772):**
@@ -5323,6 +5371,13 @@ Exported function, documented in libcss/unit.h.
 ```lm2
 document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Exported function, documented in libcss/unit.h.
+
+</details>
 
 **C implementation:** [unit.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-358)
 

@@ -93,6 +93,13 @@ Mathematical constants are computed with specified precision and rounding so the
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  zero defined as 0 * 2^1
+
+  </details>
+
   **C implementation:** [mpf_const_0.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=en#line-16)
 
   Source: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_0.c#L15) · [tomfloat.h:42](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L42)
@@ -110,6 +117,23 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libtomfloat\mpf_const_1pi(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_const_1pi.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=en#line-15)
 
@@ -129,6 +153,23 @@ Mathematical constants are computed with specified precision and rounding so the
   number\real\libtomfloat\mpf_const_1r2(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_const_1r2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=en#line-15)
 
   Source: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1r2.c#L1) · [tomfloat.h:60](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L60)
@@ -146,6 +187,23 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libtomfloat\mpf_const_2pi(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_const_2pi.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=en#line-15)
 
@@ -165,6 +223,23 @@ Mathematical constants are computed with specified precision and rounding so the
   number\real\libtomfloat\mpf_const_2rpi(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_const_2rpi.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=en#line-15)
 
   Source: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2rpi.c#L1) · [tomfloat.h:58](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L58)
@@ -182,6 +257,23 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libtomfloat\mpf_const_d(input_a input_d)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_const_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=en#line-15)
 
@@ -201,6 +293,23 @@ Mathematical constants are computed with specified precision and rounding so the
   number\real\libtomfloat\mpf_const_e(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_const_e.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=en#line-15)
 
   Source: [mpf_const_e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_e.c#L1) · [tomfloat.h:48](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L48)
@@ -218,6 +327,23 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libtomfloat\mpf_const_l10e(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_const_l10e.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=en#line-15)
 
@@ -237,6 +363,23 @@ Mathematical constants are computed with specified precision and rounding so the
   number\real\libtomfloat\mpf_const_l2e(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_const_l2e.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=en#line-15)
 
   Source: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l2e.c#L1) · [tomfloat.h:50](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L50)
@@ -254,6 +397,23 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libtomfloat\mpf_const_le2(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_const_le2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=en#line-15)
 
@@ -273,6 +433,23 @@ Mathematical constants are computed with specified precision and rounding so the
   number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_const_ln_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=en#line-15)
 
   Source: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_ln_d.c#L1) · [tomfloat.h:45](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L45)
@@ -290,6 +467,13 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libtomfloat\mpf_const_pi(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Pi = 4arctan(1)
+
+  </details>
 
   **C implementation:** [mpf_const_pi.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=en#line-17)
 
@@ -309,6 +493,23 @@ Mathematical constants are computed with specified precision and rounding so the
   number\real\libtomfloat\mpf_const_pi2(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_const_pi2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=en#line-15)
 
   Source: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi2.c#L1) · [tomfloat.h:54](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L54)
@@ -326,6 +527,23 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libtomfloat\mpf_const_pi4(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_const_pi4.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=en#line-15)
 
@@ -345,6 +563,23 @@ Mathematical constants are computed with specified precision and rounding so the
   number\real\libtomfloat\mpf_const_r2(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_const_r2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=en#line-15)
 
   Source: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_r2.c#L1) · [tomfloat.h:59](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L59)
@@ -362,6 +597,23 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_const_sqrt_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=en#line-15)
 
@@ -415,6 +667,18 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return (status, n, exp). 'status' is the floating point status. 'n'
+  is the parsed number.
+
+  If (flags & BF_ATOF_EXPONENT) and if the radix is not a power of
+  two, the parsed number is equal to r *
+  (*pexponent)^radix. Otherwise *pexponent = 0.
+
+  </details>
 
   **C implementation:** [libbf.c:3156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-3156)
 
@@ -529,6 +793,14 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libbf\get_int32(input_pres input_a input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The rounding mode is always BF_RNDZ. Return BF_ST_INVALID_OP if there
+  is an overflow and 0 otherwise.
+
+  </details>
 
   **C implementation:** [libbf.c:2552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2552)
 
@@ -1751,6 +2023,23 @@ Mathematical constants are computed with specified precision and rounding so the
   number\real\libtomfloat\mpf_cmp(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_cmp.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=en#line-15)
 
   Source: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cmp.c#L1) · [tomfloat.h:80](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L80)
@@ -1768,6 +2057,21 @@ Mathematical constants are computed with specified precision and rounding so the
   ```lm2
   number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_cmp_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=en#line-15)
 
@@ -1887,6 +2191,17 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  rnd_mode is the rounding mode for the quotient. The additional
+  rounding mode BF_RND_EUCLIDIAN is supported.
+
+  'q' is an integer. 'r' is rounded with prec and flags (prec can be
+  BF_PREC_INF).
+
+  </details>
 
   **C implementation:** [libbf.c:1751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1751)
 
@@ -2122,6 +2437,14 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See Modern Computer Arithmetic by Richard P. Brent and Paul
+  Zimmermann, algorithm 3.5
+
+  </details>
+
   **C implementation:** [libbf.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1367)
 
   Source: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1362) · [libbf.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L397)
@@ -2152,6 +2475,23 @@ The negative result −1 places the first number before the second in ascending 
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_abs.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=en#line-15)
 
   Source: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_abs.c#L1) · [tomfloat.h:62](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L62)
@@ -2169,6 +2509,23 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_add(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_add.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=en#line-15)
 
@@ -2188,6 +2545,23 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_add_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=en#line-15)
 
   Source: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add_d.c#L1) · [tomfloat.h:75](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L75)
@@ -2205,6 +2579,23 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_div(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_div.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=en#line-15)
 
@@ -2224,6 +2615,23 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_div_2(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_div_2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=en#line-15)
 
   Source: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_2.c#L1) · [tomfloat.h:68](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L68)
@@ -2241,6 +2649,23 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_div_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=en#line-15)
 
@@ -2260,6 +2685,13 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_inv(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compute 1/x by (1/sqrt(x))^2
+
+  </details>
+
   **C implementation:** [mpf_inv.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=en#line-16)
 
   Source: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_inv.c#L15) · [tomfloat.h:90](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L90)
@@ -2277,6 +2709,23 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_mul(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_mul.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=en#line-15)
 
@@ -2296,6 +2745,23 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_mul_2(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_mul_2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=en#line-15)
 
   Source: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul_2.c#L1) · [tomfloat.h:66](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L66)
@@ -2313,6 +2779,23 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_mul_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=en#line-15)
 
@@ -2332,6 +2815,23 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_neg(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_neg.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=en#line-15)
 
   Source: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_neg.c#L1) · [tomfloat.h:64](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L64)
@@ -2349,6 +2849,23 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_sqr(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_sqr.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=en#line-15)
 
@@ -2368,6 +2885,23 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_sub(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_sub.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=en#line-15)
 
   Source: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub.c#L1) · [tomfloat.h:70](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L70)
@@ -2385,6 +2919,23 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_sub_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=en#line-15)
 
@@ -2461,6 +3012,17 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  rnd_mode is the rounding mode for the quotient. The additional
+  rounding mode BF_RND_EUCLIDIAN is supported.
+
+  'q' is an integer. 'r' is rounded with prec and flags (prec can be
+  BF_PREC_INF).
+
+  </details>
 
   **C implementation:** [libbf.c:6931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6931)
 
@@ -2765,6 +3327,13 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libbf\rint(input_r input_rnd_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convert to integer (infinite precision)
+
+  </details>
+
   **C implementation:** [libbf.c:2318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2318)
 
   Source: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2317) · [libbf.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L298)
@@ -2867,6 +3436,23 @@ The negative result −1 places the first number before the second in ascending 
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_normalize.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=en#line-15)
 
   Source: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize.c#L1) · [tomfloat.h:37](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L37)
@@ -2884,6 +3470,21 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_normalize_to.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=en#line-15)
 
@@ -3024,6 +3625,23 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_acos(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_acos.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=en#line-15)
 
   Source: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_acos.c#L1) · [tomfloat.h:97](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L97)
@@ -3042,6 +3660,23 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_asin(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_asin.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=en#line-15)
 
   Source: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_asin.c#L1) · [tomfloat.h:98](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L98)
@@ -3059,6 +3694,13 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_atan(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
+
+  </details>
 
   **C implementation:** [mpf_atan.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=en#line-17)
 
@@ -3090,6 +3732,13 @@ The negative result −1 places the first number before the second in ascending 
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  using cos x == \sum_{n=0}^{\infty} ((-1)^n/(2n)!) * x^2n
+
+  </details>
+
   **C implementation:** [mpf_cos.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=en#line-16)
 
   Source: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cos.c#L15) · [tomfloat.h:93](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L93)
@@ -3108,6 +3757,13 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_sin(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  using sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)!) * x^(2n+1)
+
+  </details>
+
   **C implementation:** [mpf_sin.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=en#line-16)
 
   Source: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sin.c#L15) · [tomfloat.h:95](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L95)
@@ -3125,6 +3781,13 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_tan(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  tan = sin/cos, prolly fix this up later
+
+  </details>
 
   **C implementation:** [mpf_tan.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=en#line-16)
 
@@ -3290,6 +3953,13 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_exp(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compute b = e^a using e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
+
+  </details>
+
   **C implementation:** [mpf_exp.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=en#line-17)
 
   Source: [mpf_exp.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_exp.c#L16) · [tomfloat.h:85](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L85)
@@ -3307,6 +3977,13 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_invsqrt(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  using newtons method we have 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
+
+  </details>
 
   **C implementation:** [mpf_invsqrt.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=en#line-16)
 
@@ -3338,6 +4015,15 @@ The negative result −1 places the first number before the second in ascending 
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Using the newton approximation y1 = y - (e^y - x)/e^y
+
+  Which converges quickly and we can reuse e^y so we only calc it once per loop
+
+  </details>
+
   **C implementation:** [mpf_ln.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=en#line-22)
 
   Source: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_ln.c#L15) · [tomfloat.h:88](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
@@ -3356,6 +4042,13 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_pow(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  we have e^x, so why not write a^b as e^(lna * b) ;-) w00t w00t
+
+  </details>
+
   **C implementation:** [mpf_pow.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=en#line-16)
 
   Source: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_pow.c#L15) · [tomfloat.h:87](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L87)
@@ -3373,6 +4066,13 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_sqrt(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compute using sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
+
+  </details>
 
   **C implementation:** [mpf_sqrt.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=en#line-16)
 
@@ -3680,6 +4380,21 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_clear(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_clear.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=en#line-15)
 
   Source: [mpf_clear.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_clear.c#L1) · [tomfloat.h:27](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L27)
@@ -3710,6 +4425,21 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_copy(input_src input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_copy.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=en#line-15)
 
   Source: [mpf_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_copy.c#L1) · [tomfloat.h:34](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L34)
@@ -3727,6 +4457,21 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_exch(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_exch.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=en#line-15)
 
@@ -3746,6 +4491,23 @@ The negative result −1 places the first number before the second in ascending 
   number\real\libtomfloat\mpf_init(input_a input_radix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat, multiple-precision floating-point library
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **C implementation:** [mpf_init.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=en#line-15)
 
   Source: [mpf_init.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_init.c#L1) · [tomfloat.h:25](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L25)
@@ -3763,6 +4525,21 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_init_copy(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_init_copy.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=en#line-15)
 
@@ -3793,6 +4570,21 @@ The negative result −1 places the first number before the second in ascending 
   ```lm2
   number\real\libtomfloat\mpf_iterations(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LibTomFloat is a library that provides multiple-precision
+  floating-point artihmetic as well as trigonometric functionality.
+
+  This library requires the public domain LibTomMath to be installed.
+
+  This library is free for all purposes without any express
+  gurantee it works
+
+  Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **C implementation:** [mpf_iterations.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=en#line-15)
 

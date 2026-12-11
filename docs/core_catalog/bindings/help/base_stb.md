@@ -44,6 +44,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_9ffe55bb7492a493"></a>
 ## `hexwave_change`
 
+see docs above for description
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -60,13 +62,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 STB_HEXWAVE_DEF void hexwave_change ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
 ```
 
-see docs above for description
-
-reflect is tested as 0 or non-zero
-peak_time is clamped to 0..1
-half_height is not clamped
-zero_wait is clamped to 0..1
-
 **Native result:** `STB_HEXWAVE_DEF void`.
 
 **Call shape [`hexwave_change`](../image.lm2#L77919):**
@@ -74,6 +69,16 @@ zero_wait is clamped to 0..1
 ```lm2
 image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+reflect is tested as 0 or non-zero
+peak_time is clamped to 0..1
+half_height is not clamped
+zero_wait is clamped to 0..1
+
+</details>
 
 **Implementation in header:** [stb_hexwave.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-287)
 
@@ -84,6 +89,8 @@ Source: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 <a id="method-capi_612c5e95808b5b36"></a>
 ## `hexwave_create`
+
+user_buffer: pass in same parameter as passed to hexwave_init
 
 ### Arguments
 
@@ -100,8 +107,6 @@ Source: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 ```c
 STB_HEXWAVE_DEF void hexwave_create ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
 ```
-
-user_buffer: pass in same parameter as passed to hexwave_init
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
@@ -121,6 +126,8 @@ Source: [stb_hexwave.h:239](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 <a id="method-capi_16f4cf6b52e69e2f"></a>
 ## `hexwave_generate_samples`
 
+see docs
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -135,8 +142,6 @@ Source: [stb_hexwave.h:239](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 ```c
 STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples , HexWave * hex , float freq )
 ```
-
-see docs
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
@@ -169,6 +174,8 @@ Source: [stb_hexwave.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 <a id="method-capi_bb1dbabe2b2e2978"></a>
 ## `hexwave_init`
 
+buffer should be NULL or must be 4*(width*(oversample+1)*2 +
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -182,8 +189,6 @@ Source: [stb_hexwave.h:250](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 ```c
 STB_HEXWAVE_DEF void hexwave_init ( int width , int oversample , float * user_buffer )
 ```
-
-buffer should be NULL or must be 4*(width*(oversample+1)*2 +
 
 **Native result:** `STB_HEXWAVE_DEF void`.
 
@@ -203,6 +208,8 @@ Source: [stb_hexwave.h:556](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 <a id="method-capi_91d4e43789850ccd"></a>
 ## `hexwave_shutdown`
 
+width: size of BLEP, from 4..64, larger is slower & more memory but less aliasing oversample: 2+, number of subsample positions, larger uses more memory but less noise 16*width*(oversample+1) bytes, must stay allocated as long as library is used technically it only needs: 8*( width * (oversample + 1)) + 8*((width * oversample) + 1) bytes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -215,10 +222,6 @@ Source: [stb_hexwave.h:556](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
 ```
 
-width: size of BLEP, from 4..64, larger is slower & more memory but less aliasing oversample: 2+, number of subsample positions, larger uses more memory but less noise 16*width*(oversample+1) bytes, must stay allocated as long as library is used technically it only needs: 8*( width * (oversample + 1)) + 8*((width * oversample) + 1) bytes
-
-width can be larger than 64 if you define STB_HEXWAVE_MAX_BLEP_LENGTH to a larger value
-
 **Native result:** `STB_HEXWAVE_DEF void`.
 
 **Call shape [`hexwave_shutdown`](../image.lm2#L79616):**
@@ -226,6 +229,13 @@ width can be larger than 64 if you define STB_HEXWAVE_MAX_BLEP_LENGTH to a large
 ```lm2
 image\stb\hexwave_shutdown(input_user_buffer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+width can be larger than 64 if you define STB_HEXWAVE_MAX_BLEP_LENGTH to a larger value
+
+</details>
 
 **Implementation in header:** [stb_hexwave.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-546)
 
@@ -236,6 +246,8 @@ Source: [stb_hexwave.h:229](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 <a id="method-capi_4b76c15cc15e2fe9"></a>
 ## `stb_c_lexer_get_location`
+
+this function returns non-zero if a token is parsed, or 0 if at EOF Output: - lexer->token is the token ID, which is unicode code point for a single-char token, < 0 for a multichar or eof or error - lexer->real_number is a double constant value for CLEX_floatlit, or CLEX_intlit if STB_C_LEX_INTEGERS_AS_DOUBLES - lexer->int_number is an integer constant for CLEX_intlit if !STB_C_LEX_INTEGERS_AS_DOUBLES, or character for CLEX_charlit - lexer->string is a 0-terminated string for CLEX_dqstring or CLEX_sqstring or CLEX_id - lexer->string_len is the byte length of lexer->string
 
 ### Arguments
 
@@ -248,8 +260,6 @@ Source: [stb_hexwave.h:229](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 ```c
 extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * where , stb_lex_location * loc )
 ```
-
-this function returns non-zero if a token is parsed, or 0 if at EOF Output: - lexer->token is the token ID, which is unicode code point for a single-char token, < 0 for a multichar or eof or error - lexer->real_number is a double constant value for CLEX_floatlit, or CLEX_intlit if STB_C_LEX_INTEGERS_AS_DOUBLES - lexer->int_number is an integer constant for CLEX_intlit if !STB_C_LEX_INTEGERS_AS_DOUBLES, or character for CLEX_charlit - lexer->string is a 0-terminated string for CLEX_dqstring or CLEX_sqstring or CLEX_id - lexer->string_len is the byte length of lexer->string
 
 **Native result:** `void`.
 
@@ -269,6 +279,8 @@ Source: [stb_c_lexer.h:164](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 <a id="method-capi_1afa0594bb19df85"></a>
 ## `stb_c_lexer_get_token`
 
+this function initialize the 'lexer' structure Input: - input_stream points to the file to parse, loaded into memory - input_stream_end points to the end of the file, or NULL if you use 0-for-EOF - string_store is storage the lexer can use for storing parsed strings and identifiers - store_length is the length of that storage
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -281,13 +293,6 @@ Source: [stb_c_lexer.h:164](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 extern int stb_c_lexer_get_token ( stb_lexer * lexer )
 ```
 
-this function initialize the 'lexer' structure Input: - input_stream points to the file to parse, loaded into memory - input_stream_end points to the end of the file, or NULL if you use 0-for-EOF - string_store is storage the lexer can use for storing parsed strings and identifiers - store_length is the length of that storage
-
-Note, if input_stream_end is NULL, then the input string must be NUL-terminated,
-and it is legal to use STB_C_LEX_USE_STDLIB to parse numbers. If you want to use
-non-NULL input_stream_end, STB_C_LEX_USE_STDLIB must be set to N, otherwise the
-library will just return parse errors.
-
 **Native result:** `int`.
 
 **Call shape [`stb_c_lexer_get_token`](../image.lm2#L79629):**
@@ -295,6 +300,16 @@ library will just return parse errors.
 ```lm2
 image\stb\stb_c_lexer_get_token(input_lexer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note, if input_stream_end is NULL, then the input string must be NUL-terminated,
+and it is legal to use STB_C_LEX_USE_STDLIB to parse numbers. If you want to use
+non-NULL input_stream_end, STB_C_LEX_USE_STDLIB must be set to N, otherwise the
+library will just return parse errors.
+
+</details>
 
 **Implementation in header:** [stb_c_lexer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=en#line-599)
 
@@ -305,6 +320,8 @@ Source: [stb_c_lexer.h:151](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 
 <a id="method-capi_66dcdec71640afa6"></a>
 ## `stb_c_lexer_init`
+
+API function
 
 ### Arguments
 
@@ -319,8 +336,6 @@ Source: [stb_c_lexer.h:151](https://github.com/nothings/stb/blob/6b5799bae8a1fe3
 ```c
 extern void stb_c_lexer_init ( stb_lexer * lexer , const char * input_stream , const char * input_stream_end , char * string_store , int store_length )
 ```
-
-API function
 
 **Native result:** `void`.
 
@@ -528,6 +543,8 @@ Source: [stb_divide.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_10bb9e9335d8c255"></a>
 ## `stb_include_file`
 
+Load the file 'filename' and do include-processing on the string therein. note that 'filename' is opened directly; 'path_to_includes' is not used. To free the return value, pass it to stb_include_free()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -542,8 +559,6 @@ Source: [stb_divide.h:81](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 ```c
 char * stb_include_file ( const char * filename , const char * inject , const char * path_to_includes , char error [ 256 ] )
 ```
-
-Load the file 'filename' and do include-processing on the string therein. note that 'filename' is opened directly; 'path_to_includes' is not used. To free the return value, pass it to stb_include_free()
 
 **Native result:** `char *`.
 
@@ -563,6 +578,8 @@ Source: [stb_include.h:76](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 <a id="method-capi_2fc037672ca2e91b"></a>
 ## `stb_include_free`
 
+Free return values of stb_include_xxx
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -572,8 +589,6 @@ Source: [stb_include.h:76](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 ```c
 void stb_include_free ( char * p )
 ```
-
-Free return values of stb_include_xxx
 
 **Native result:** `void`.
 
@@ -593,6 +608,8 @@ Source: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 <a id="method-capi_c5643ba4d958ca38"></a>
 ## `stb_include_string`
 
+Do include-processing on the string 'str'. To free the return value, pass it to stb_include_free()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -608,8 +625,6 @@ Source: [stb_include.h:80](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 ```c
 char * stb_include_string ( const char * str , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
 ```
-
-Do include-processing on the string 'str'. To free the return value, pass it to stb_include_free()
 
 **Native result:** `char *`.
 
@@ -641,6 +656,8 @@ Source: [stb_include.h:70](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 <a id="method-capi_8d28245e2bee953e"></a>
 ## `stb_include_strings`
 
+Concatenate the strings 'strs' and do include-processing on the result. To free the return value, pass it to stb_include_free()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -657,8 +674,6 @@ Source: [stb_include.h:70](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 ```c
 char * stb_include_strings ( const char * * strs , int count , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
 ```
-
-Concatenate the strings 'strs' and do include-processing on the result. To free the return value, pass it to stb_include_free()
 
 **Native result:** `char *`.
 
@@ -1199,6 +1214,8 @@ Source: [stb_perlin.h:122](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 <a id="method-capi_9c40e5826bd2e1d6"></a>
 ## `stbcc_get_unique_id`
 
+get a unique id for the connected component this is in; it's not necessarily small, you'll need a hash table or something to remap it (or just use
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1212,8 +1229,6 @@ Source: [stb_perlin.h:122](https://github.com/nothings/stb/blob/6b5799bae8a1fe37
 ```c
 extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
 ```
-
-get a unique id for the connected component this is in; it's not necessarily small, you'll need a hash table or something to remap it (or just use
 
 **Native result:** `unsigned int`.
 
@@ -1233,6 +1248,8 @@ Source: [stb_connected_components.h:133](https://github.com/nothings/stb/blob/6b
 <a id="method-capi_f4f68748e9e2c5b4"></a>
 ## `stbcc_grid_sizeof`
 
+///////////////////////////////////////////////////////////////////////////////////////
+
 ### Arguments
 
 No arguments.
@@ -1242,12 +1259,6 @@ No arguments.
 ```c
 extern size_t stbcc_grid_sizeof ( void )
 ```
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-initialization
-
-you allocate the grid data structure to this size (note that it will be very big!!!)
 
 **Native result:** `size_t`.
 
@@ -1269,6 +1280,15 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+initialization
+
+you allocate the grid data structure to this size (note that it will be very big!!!)
+
+</details>
+
 **Implementation in header:** [stb_connected_components.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-583)
 
 Source: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L95) · [stb_connected_components.h:101](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L101)
@@ -1278,6 +1298,8 @@ Source: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5
 
 <a id="method-capi_467a2d02c0bdd49f"></a>
 ## `stbcc_init_grid`
+
+initialize the grid, value of map[] is 0 = traversable, non-0 is solid
 
 ### Arguments
 
@@ -1291,8 +1313,6 @@ Source: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5
 ```c
 extern void stbcc_init_grid ( stbcc_grid * g , unsigned char * map , int w , int h )
 ```
-
-initialize the grid, value of map[] is 0 = traversable, non-0 is solid
 
 **Native result:** `void`.
 
@@ -1312,6 +1332,8 @@ Source: [stb_connected_components.h:103](https://github.com/nothings/stb/blob/6b
 <a id="method-capi_10bfab31d13a94a6"></a>
 ## `stbcc_query_grid_node_connection`
 
+query if two grid squares are reachable from each other
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1327,8 +1349,6 @@ Source: [stb_connected_components.h:103](https://github.com/nothings/stb/blob/6b
 ```c
 extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 , int x2 , int y2 )
 ```
-
-query if two grid squares are reachable from each other
 
 **Native result:** `int`.
 
@@ -1348,6 +1368,8 @@ Source: [stb_connected_components.h:116](https://github.com/nothings/stb/blob/6b
 <a id="method-capi_f782f266dbbe23e2"></a>
 ## `stbcc_query_grid_open`
 
+query the grid data structure for whether a given square is open or not
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1361,8 +1383,6 @@ Source: [stb_connected_components.h:116](https://github.com/nothings/stb/blob/6b
 ```c
 extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
 ```
-
-query the grid data structure for whether a given square is open or not
 
 **Native result:** `int`.
 
@@ -1382,6 +1402,8 @@ Source: [stb_connected_components.h:130](https://github.com/nothings/stb/blob/6b
 <a id="method-capi_487151b028e10e0b"></a>
 ## `stbcc_update_batch_begin`
 
+///////////////////////////////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1392,13 +1414,6 @@ Source: [stb_connected_components.h:130](https://github.com/nothings/stb/blob/6b
 extern void stbcc_update_batch_begin ( stbcc_grid * g )
 ```
 
-///////////////////////////////////////////////////////////////////////////////////////
-
-bonus functions
-
-wrap multiple stbcc_update_grid calls in these function to compute
-multiple updates more efficiently; cannot make queries inside batch
-
 **Native result:** `void`.
 
 **Call shape [`stbcc_update_batch_begin`](../image.lm2#L79639):**
@@ -1406,6 +1421,16 @@ multiple updates more efficiently; cannot make queries inside batch
 ```lm2
 image\stb\stbcc_update_batch_begin(input_g)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+bonus functions
+
+wrap multiple stbcc_update_grid calls in these function to compute
+multiple updates more efficiently; cannot make queries inside batch
+
+</details>
 
 **Implementation in header:** [stb_connected_components.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-570)
 
@@ -1445,6 +1470,8 @@ Source: [stb_connected_components.h:128](https://github.com/nothings/stb/blob/6b
 <a id="method-capi_becf28a738447ad2"></a>
 ## `stbcc_update_grid`
 
+///////////////////////////////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1458,13 +1485,6 @@ Source: [stb_connected_components.h:128](https://github.com/nothings/stb/blob/6b
 extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
 ```
 
-///////////////////////////////////////////////////////////////////////////////////////
-
-main functionality
-
-update a grid square state, 0 = traversable, non-0 is solid
-i can add a batch-update if it's needed
-
 **Native result:** `void`.
 
 **Call shape [`stbcc_update_grid`](../image.lm2#L78378):**
@@ -1472,6 +1492,16 @@ i can add a batch-update if it's needed
 ```lm2
 image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+main functionality
+
+update a grid square state, 0 = traversable, non-0 is solid
+i can add a batch-update if it's needed
+
+</details>
 
 **Implementation in header:** [stb_connected_components.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=en#line-529)
 
@@ -1511,6 +1541,8 @@ Source: [stb_ds.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 <a id="method-capi_1c35c966fdd19f62"></a>
 ## `stbds_arrgrowf`
 
+stbds_arr implementation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1526,11 +1558,6 @@ Source: [stb_ds.h:535](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 extern void * stbds_arrgrowf ( void * a , size_t elemsize , size_t addlen , size_t min_cap )
 ```
 
-stbds_arr implementation
-
-int *prev_allocs[65536];
-int num_prev;
-
 **Native result:** `void *`.
 
 **Call shape [`stbds_arrgrowf`](../seq.lm2#L5685):**
@@ -1538,6 +1565,14 @@ int num_prev;
 ```lm2
 seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+int *prev_allocs[65536];
+int num_prev;
+
+</details>
 
 **Implementation in header:** [stb_ds.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-819)
 
@@ -1548,6 +1583,8 @@ Source: [stb_ds.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 
 <a id="method-capi_6211526ca91c9657"></a>
 ## `stbds_hash_bytes`
+
+these are the hash functions used internally if you want to test them or use them for other purposes
 
 ### Arguments
 
@@ -1562,8 +1599,6 @@ Source: [stb_ds.h:812](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 ```c
 extern size_t stbds_hash_bytes ( void * p , size_t len , size_t seed )
 ```
-
-these are the hash functions used internally if you want to test them or use them for other purposes
 
 **Native result:** `size_t`.
 
@@ -1843,6 +1878,8 @@ Source: [stb_ds.h:540](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 <a id="method-capi_5bd3b03bb8fc2135"></a>
 ## `stbds_rand_seed`
 
+for security against attackers, seed the library with a random number, at least time() but stronger is better
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1852,8 +1889,6 @@ Source: [stb_ds.h:540](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 ```c
 extern void stbds_rand_seed ( size_t seed )
 ```
-
-for security against attackers, seed the library with a random number, at least time() but stronger is better
 
 **Native result:** `void`.
 
@@ -1963,6 +1998,8 @@ Source: [stb_ds.h:524](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 <a id="method-capi_361fda3e73429a48"></a>
 ## `stbds_unit_tests`
 
+have to #define STBDS_UNIT_TESTS to call this
+
 ### Arguments
 
 No arguments.
@@ -1970,8 +2007,6 @@ No arguments.
 ```c
 extern void stbds_unit_tests ( void )
 ```
-
-have to #define STBDS_UNIT_TESTS to call this
 
 **Native result:** `void`.
 
@@ -1991,6 +2026,8 @@ Source: [stb_ds.h:526](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 <a id="method-capi_1a428404bb9918e3"></a>
 ## `stbhw_build_tileset_from_image`
 
+build a tileset from an image that conforms to a template created by this library. (you allocate storage for stbhw_tileset and function fills it out; memory for individual tiles are malloc()ed). returns non-zero on success, 0 on error
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2006,8 +2043,6 @@ Source: [stb_ds.h:526](https://github.com/nothings/stb/blob/6b5799bae8a1fe379269
 ```c
 STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned char * pixels , int stride_in_bytes , int w , int h )
 ```
-
-build a tileset from an image that conforms to a template created by this library. (you allocate storage for stbhw_tileset and function fills it out; memory for individual tiles are malloc()ed). returns non-zero on success, 0 on error
 
 **Native result:** `int`.
 
@@ -2027,6 +2062,8 @@ Source: [stb_herringbone_wang_tile.h:179](https://github.com/nothings/stb/blob/6
 <a id="method-capi_88cde5c564e536f0"></a>
 ## `stbhw_free_tileset`
 
+free a tileset built by stbhw_build_tileset_from_image
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2036,8 +2073,6 @@ Source: [stb_herringbone_wang_tile.h:179](https://github.com/nothings/stb/blob/6
 ```c
 STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
 ```
-
-free a tileset built by stbhw_build_tileset_from_image
 
 **Native result:** `void`.
 
@@ -2057,6 +2092,8 @@ Source: [stb_herringbone_wang_tile.h:186](https://github.com/nothings/stb/blob/6
 <a id="method-capi_8db19f06df79f425"></a>
 ## `stbhw_generate_image`
 
+generate a map that is w * h pixels (3-bytes each) returns non-zero on success, 0 on error not thread-safe (uses a global data structure to avoid memory management) weighting should be NULL, as non-NULL weighting is currently untested
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2073,8 +2110,6 @@ Source: [stb_herringbone_wang_tile.h:186](https://github.com/nothings/stb/blob/6
 ```c
 STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting , unsigned char * pixels , int stride_in_bytes , int w , int h )
 ```
-
-generate a map that is w * h pixels (3-bytes each) returns non-zero on success, 0 on error not thread-safe (uses a global data structure to avoid memory management) weighting should be NULL, as non-NULL weighting is currently untested
 
 **Native result:** `int`.
 
@@ -2094,6 +2129,8 @@ Source: [stb_herringbone_wang_tile.h:189](https://github.com/nothings/stb/blob/6
 <a id="method-capi_cacd7946fdd106cd"></a>
 ## `stbhw_get_last_error`
 
+returns description of last error produced by any function (not thread-safe)
+
 ### Arguments
 
 No arguments.
@@ -2103,8 +2140,6 @@ No arguments.
 ```c
 STBHW_EXTERN const char * stbhw_get_last_error ( void )
 ```
-
-returns description of last error produced by any function (not thread-safe)
 
 **Native result:** `const char *`.
 
@@ -2124,6 +2159,8 @@ Source: [stb_herringbone_wang_tile.h:176](https://github.com/nothings/stb/blob/6
 <a id="method-capi_0853a51ca9ccf512"></a>
 ## `stbhw_get_template_size`
 
+computes the size needed for the template image
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2135,8 +2172,6 @@ Source: [stb_herringbone_wang_tile.h:176](https://github.com/nothings/stb/blob/6
 ```c
 STBHW_EXTERN void stbhw_get_template_size ( stbhw_config * c , int * w , int * h )
 ```
-
-computes the size needed for the template image
 
 **Native result:** `void`.
 
@@ -2169,6 +2204,8 @@ Source: [stb_herringbone_wang_tile.h:247](https://github.com/nothings/stb/blob/6
 <a id="method-capi_d6e525df10f9f125"></a>
 ## `stbhw_make_template`
 
+generates a template image, assuming data is 3*w*h bytes long, RGB format
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2184,8 +2221,6 @@ Source: [stb_herringbone_wang_tile.h:247](https://github.com/nothings/stb/blob/6
 ```c
 STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data , int w , int h , int stride_in_bytes )
 ```
-
-generates a template image, assuming data is 3*w*h bytes long, RGB format
 
 **Native result:** `int`.
 
@@ -2205,6 +2240,8 @@ Source: [stb_herringbone_wang_tile.h:250](https://github.com/nothings/stb/blob/6
 <a id="method-capi_0648a58f911d6bc7"></a>
 ## `stbi_convert_iphone_png_to_rgb`
 
+indicate whether we should process iphone images back to canonical format, or just pass them through "as-is"
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2214,8 +2251,6 @@ Source: [stb_herringbone_wang_tile.h:250](https://github.com/nothings/stb/blob/6
 ```c
 STBIDEF void stbi_convert_iphone_png_to_rgb ( int flag_true_if_should_convert )
 ```
-
-indicate whether we should process iphone images back to canonical format, or just pass them through "as-is"
 
 **Native result:** `void`.
 
@@ -2407,6 +2442,8 @@ Source: [stb_image.h:511](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_9f0f827715e7044d"></a>
 ## `stbi_image_free`
 
+free the loaded image -- this is just free()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2416,8 +2453,6 @@ Source: [stb_image.h:511](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 ```c
 STBIDEF void stbi_image_free ( void * retval_from_stbi_load )
 ```
-
-free the loaded image -- this is just free()
 
 **Native result:** `void`.
 
@@ -2659,6 +2694,8 @@ Source: [stb_image.h:565](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_12797a4bed6a8c3c"></a>
 ## `stbi_info_from_memory`
 
+get image dimensions & components without fully decoding (old api)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2674,8 +2711,6 @@ Source: [stb_image.h:565](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 ```c
 STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * comp )
 ```
-
-get image dimensions & components without fully decoding (old api)
 
 **Native result:** `int`.
 
@@ -3112,6 +3147,8 @@ Source: [stb_image.h:488](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_1a22a48a124f22b0"></a>
 ## `stbi_load_16_from_memory`
 
+/////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3129,10 +3166,6 @@ Source: [stb_image.h:488](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-/////////////////////////////////
-
-16-bits-per-channel interface
-
 **Native result:** `stbi_us *`.
 
 **Call shape [`stbi_load_16_from_memory`](../image.lm2#L78704):**
@@ -3140,6 +3173,13 @@ STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , 
 ```lm2
 image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+16-bits-per-channel interface
+
+</details>
 
 **Implementation in header:** [stb_image.h:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1467)
 
@@ -3254,6 +3294,8 @@ Source: [stb_image.h:492](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_063ce5573bf961ee"></a>
 ## `stbi_load_from_memory`
 
+/////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3271,10 +3313,6 @@ Source: [stb_image.h:492](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-/////////////////////////////////
-
-8-bits-per-channel interface
-
 **Native result:** `stbi_uc *`.
 
 **Call shape [`stbi_load_from_memory`](../image.lm2#L78684):**
@@ -3282,6 +3320,13 @@ STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int
 ```lm2
 image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+8-bits-per-channel interface
+
+</details>
 
 **Implementation in header:** [stb_image.h:1484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1484)
 
@@ -3292,6 +3337,8 @@ Source: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 
 <a id="method-capi_b5b10c442ca2b571"></a>
 ## `stbi_load_gif_from_memory`
+
+for stbi_load_from_file, file pointer is left pointing immediately after image
 
 ### Arguments
 
@@ -3311,8 +3358,6 @@ Source: [stb_image.h:460](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 ```c
 STBIDEF stbi_uc * stbi_load_gif_from_memory ( stbi_uc const * buffer , int len , int * * delays , int * x , int * y , int * z , int * comp , int req_comp )
 ```
-
-for stbi_load_from_file, file pointer is left pointing immediately after image
 
 **Native result:** `stbi_uc *`.
 
@@ -3435,6 +3480,8 @@ Source: [stb_image.h:505](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_2ecb151984dd9342"></a>
 ## `stbi_loadf_from_memory`
 
+/////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3452,10 +3499,6 @@ Source: [stb_image.h:505](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 STBIDEF float * stbi_loadf_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-/////////////////////////////////
-
-float-per-channel interface
-
 **Native result:** `float *`.
 
 **Call shape [`stbi_loadf_from_memory`](../image.lm2#L78664):**
@@ -3463,6 +3506,13 @@ float-per-channel interface
 ```lm2
 image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+float-per-channel interface
+
+</details>
 
 **Implementation in header:** [stb_image.h:1533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1533)
 
@@ -3474,6 +3524,8 @@ Source: [stb_image.h:495](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_f6a8bf57c199493f"></a>
 ## `stbi_set_flip_vertically_on_load`
 
+flip the image vertically, so the first pixel in the output array is the bottom left
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3483,8 +3535,6 @@ Source: [stb_image.h:495](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 ```c
 STBIDEF void stbi_set_flip_vertically_on_load ( int flag_true_if_should_flip )
 ```
-
-flip the image vertically, so the first pixel in the output array is the bottom left
 
 **Native result:** `void`.
 
@@ -3532,6 +3582,8 @@ Source: [stb_image.h:589](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_fe812cfdf83974c7"></a>
 ## `stbi_set_unpremultiply_on_load`
 
+for image formats that explicitly notate that they have premultiplied alpha, we just return the colors as stored in the file. set this flag to force unpremultiplication. results are undefined if the unpremultiply overflow.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3541,8 +3593,6 @@ Source: [stb_image.h:589](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load ( int flag_true_if_should_unpremultiply )
 ```
-
-for image formats that explicitly notate that they have premultiplied alpha, we just return the colors as stored in the file. set this flag to force unpremultiplication. results are undefined if the unpremultiply overflow.
 
 **Native result:** `void`.
 
@@ -3562,6 +3612,8 @@ Source: [stb_image.h:572](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_ef438d1748b09964"></a>
 ## `stbi_set_unpremultiply_on_load_thread`
 
+as above, but only applies to images loaded on the thread that calls the function this function is only available if your compiler supports thread-local variables; calling it will fail to link if your compiler doesn't
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3571,8 +3623,6 @@ Source: [stb_image.h:572](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load_thread ( int flag_true_if_should_unpremultiply )
 ```
-
-as above, but only applies to images loaded on the thread that calls the function this function is only available if your compiler supports thread-local variables; calling it will fail to link if your compiler doesn't
 
 **Native result:** `void`.
 
@@ -4288,6 +4338,8 @@ Source: [stb_image.h:595](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_ea955e0063a4c42e"></a>
 ## `stbi_zlib_decode_malloc_guesssize`
 
+ZLIB client - used by PNG, available for other purposes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4302,8 +4354,6 @@ Source: [stb_image.h:595](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len , int initial_size , int * outlen )
 ```
-
-ZLIB client - used by PNG, available for other purposes
 
 **Native result:** `char *`.
 
@@ -4432,6 +4482,8 @@ Source: [stb_image.h:598](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 <a id="method-capi_3af6b0963c29cc16"></a>
 ## `stbir_build_samplers`
 
+===============================================================
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4443,17 +4495,6 @@ Source: [stb_image.h:598](https://github.com/nothings/stb/blob/6b5799bae8a1fe379
 ```c
 STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
 ```
-
-===============================================================
-
-===============================================================
-You can call build_samplers to prebuild all the internal data we need to resample.
-Then, if you call resize_extended many times with the same resize, you only pay the
-cost once.
-If you do call build_samplers, you MUST call free_samplers eventually.
---------------------------------
-
-This builds the samplers and does one allocation
 
 **Native result:** `int`.
 
@@ -4475,6 +4516,20 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+===============================================================
+You can call build_samplers to prebuild all the internal data we need to resample.
+Then, if you call resize_extended many times with the same resize, you only pay the
+cost once.
+If you do call build_samplers, you MUST call free_samplers eventually.
+--------------------------------
+
+This builds the samplers and does one allocation
+
+</details>
+
 **Implementation in header:** [stb_image_resize2.h:10019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10019)
 
 Source: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L746) · [stb_image_resize2.h:757](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L757)
@@ -4484,6 +4539,8 @@ Source: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae
 
 <a id="method-capi_0153428a8ff2c4e0"></a>
 ## `stbir_build_samplers_with_splits`
+
+=============================================================== Use these functions for multithreading. 1) You call stbir_build_samplers_with_splits first on the main thread 2) Then stbir_resize_extended_split on each thread 3) stbir_free_samplers when done on the main thread --------------------------------
 
 ### Arguments
 
@@ -4498,14 +4555,6 @@ Source: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae
 STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_splits )
 ```
 
-=============================================================== Use these functions for multithreading. 1) You call stbir_build_samplers_with_splits first on the main thread 2) Then stbir_resize_extended_split on each thread 3) stbir_free_samplers when done on the main thread --------------------------------
-
-This will build samplers for threading.
-You can pass in the number of threads you'd like to use (try_splits).
-It returns the number of splits (threads) that you can call it with.
-It might be less: when the image can't be split up that many ways, or when
-the build's estimate says more threads wouldn't help.
-
 **Native result:** `int`.
 
 **Call shape [`stbir_build_samplers_with_splits`](../image.lm2#L78037):**
@@ -4513,6 +4562,17 @@ the build's estimate says more threads wouldn't help.
 ```lm2
 image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This will build samplers for threading.
+You can pass in the number of threads you'd like to use (try_splits).
+It returns the number of splits (threads) that you can call it with.
+It might be less: when the image can't be split up that many ways, or when
+the build's estimate says more threads wouldn't help.
+
+</details>
 
 **Implementation in header:** [stb_image_resize2.h:10003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10003)
 
@@ -4524,6 +4584,8 @@ Source: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae
 <a id="method-capi_4aef9a118ed58a70"></a>
 ## `stbir_free_samplers`
 
+You MUST call this, if you call stbir_build_samplers or stbir_build_samplers_with_splits
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4533,8 +4595,6 @@ Source: [stb_image_resize2.h:768](https://github.com/nothings/stb/blob/6b5799bae
 ```c
 STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
 ```
-
-You MUST call this, if you call stbir_build_samplers or stbir_build_samplers_with_splits
 
 **Native result:** `void`.
 
@@ -4553,6 +4613,8 @@ Source: [stb_image_resize2.h:759](https://github.com/nothings/stb/blob/6b5799bae
 
 <a id="method-capi_b014bfb1105a2983"></a>
 ## `stbir_resize`
+
+medium api
 
 ### Arguments
 
@@ -4577,8 +4639,6 @@ Source: [stb_image_resize2.h:759](https://github.com/nothings/stb/blob/6b5799bae
 STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type , stbir_edge edge , stbir_filter filter )
 ```
 
-medium api
-
 **Native result:** `void *`.
 
 **Call shape [`stbir_resize`](../image.lm2#L77817):**
@@ -4597,6 +4657,8 @@ Source: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae
 <a id="method-capi_1188ed2139a37eec"></a>
 ## `stbir_resize_build_profile_info`
 
+use after calling stbir_resize_extended (or stbir_build_samplers or stbir_build_samplers_with_splits)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4607,8 +4669,6 @@ Source: [stb_image_resize2.h:601](https://github.com/nothings/stb/blob/6b5799bae
 ```c
 STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
 ```
-
-use after calling stbir_resize_extended (or stbir_build_samplers or stbir_build_samplers_with_splits)
 
 **Native result:** `void`.
 
@@ -4670,6 +4730,8 @@ Source: [stb_image_resize2.h:765](https://github.com/nothings/stb/blob/6b5799bae
 <a id="method-capi_815bd6999038b718"></a>
 ## `stbir_resize_extended_profile_info`
 
+use after calling stbir_resize_extended
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4680,8 +4742,6 @@ Source: [stb_image_resize2.h:765](https://github.com/nothings/stb/blob/6b5799bae
 ```c
 STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
 ```
-
-use after calling stbir_resize_extended
 
 **Native result:** `void`.
 
@@ -4701,6 +4761,8 @@ Source: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae
 <a id="method-capi_03897341e6f0702f"></a>
 ## `stbir_resize_extended_split`
 
+This function does a split of the resizing (you call this fuction for each split, on multiple threads). A split is a piece of the output resize pixel space.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4715,7 +4777,16 @@ Source: [stb_image_resize2.h:878](https://github.com/nothings/stb/blob/6b5799bae
 STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_start , int split_count )
 ```
 
-This function does a split of the resizing (you call this fuction for each split, on multiple threads). A split is a piece of the output resize pixel space.
+**Native result:** `int`.
+
+**Call shape [`stbir_resize_extended_split`](../image.lm2#L78053):**
+
+```lm2
+image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note that you MUST call stbir_build_samplers_with_splits before stbir_resize_extended_split!
 
@@ -4725,13 +4796,7 @@ But, if you have a weird situation where you MIGHT want 8 threads, but sometimes
 only 4 threads, you can use 0,2,4,6 for the split_start's and use "2" for the
 split_count each time to turn in into a 4 thread resize. (This is unusual).
 
-**Native result:** `int`.
-
-**Call shape [`stbir_resize_extended_split`](../image.lm2#L78053):**
-
-```lm2
-image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
-```
+</details>
 
 **Implementation in header:** [stb_image_resize2.h:10062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10062)
 
@@ -4781,6 +4846,8 @@ Source: [stb_image_resize2.h:549](https://github.com/nothings/stb/blob/6b5799bae
 <a id="method-capi_1fe61da615a9aed5"></a>
 ## `stbir_resize_init`
 
+extended complexity api
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4801,10 +4868,6 @@ Source: [stb_image_resize2.h:549](https://github.com/nothings/stb/blob/6b5799bae
 STBIRDEF void stbir_resize_init ( STBIR_RESIZE * resize , const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type )
 ```
 
-extended complexity api
-
-First off, you must ALWAYS call stbir_resize_init on your resize structure before any of the other calls!
-
 **Native result:** `void`.
 
 **Call shape [`stbir_resize_init`](../image.lm2#L77994):**
@@ -4812,6 +4875,13 @@ First off, you must ALWAYS call stbir_resize_init on your resize structure befor
 ```lm2
 image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+First off, you must ALWAYS call stbir_resize_init on your resize structure before any of the other calls!
+
+</details>
 
 **Implementation in header:** [stb_image_resize2.h:9731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-9731)
 
@@ -4822,6 +4892,8 @@ Source: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae
 
 <a id="method-capi_8fb79974020cb91d"></a>
 ## `stbir_resize_split_profile_info`
+
+use after calling stbir_resize_extended_split
 
 ### Arguments
 
@@ -4835,8 +4907,6 @@ Source: [stb_image_resize2.h:684](https://github.com/nothings/stb/blob/6b5799bae
 ```c
 STBIRDEF void stbir_resize_split_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize , int split_start , int split_num )
 ```
-
-use after calling stbir_resize_extended_split
 
 **Native result:** `void`.
 
@@ -4894,6 +4964,8 @@ Source: [stb_image_resize2.h:545](https://github.com/nothings/stb/blob/6b5799bae
 <a id="method-capi_3d54da49d518a8c2"></a>
 ## `stbir_resize_uint8_srgb`
 
+=============================================================== Simple-complexity API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4914,11 +4986,6 @@ Source: [stb_image_resize2.h:545](https://github.com/nothings/stb/blob/6b5799bae
 STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
 ```
 
-=============================================================== Simple-complexity API
-
-If output_pixels is NULL (0), then we will allocate the buffer and return it to you.
---------------------------------
-
 **Native result:** `unsigned char *`.
 
 **Call shape [`stbir_resize_uint8_srgb`](../image.lm2#L77784):**
@@ -4926,6 +4993,14 @@ If output_pixels is NULL (0), then we will allocate the buffer and return it to 
 ```lm2
 image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If output_pixels is NULL (0), then we will allocate the buffer and return it to you.
+--------------------------------
+
+</details>
 
 **Implementation in header:** [stb_image_resize2.h:10166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=en#line-10166)
 
@@ -5031,6 +5106,8 @@ Source: [stb_image_resize2.h:710](https://github.com/nothings/stb/blob/6b5799bae
 <a id="method-capi_807d4f994d675e39"></a>
 ## `stbir_set_filter_callbacks`
 
+Old version of the filter callbacks (for backwards compatibility) - please use stbir_set_filter_callbacks_new for new code.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5046,8 +5123,6 @@ Source: [stb_image_resize2.h:710](https://github.com/nothings/stb/blob/6b5799bae
 ```c
 STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_callback * horizontal_filter , stbir__support_callback * horizontal_support , stbir__kernel_callback * vertical_filter , stbir__support_callback * vertical_support )
 ```
-
-Old version of the filter callbacks (for backwards compatibility) - please use stbir_set_filter_callbacks_new for new code.
 
 **Native result:** `int`.
 
@@ -5435,6 +5510,8 @@ Source: [stb_rect_pack.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1f
 <a id="method-capi_7089a08a9068cff7"></a>
 ## `stbrp_pack_rects`
 
+Mostly for internal use, but this is the maximum supported coordinate value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5448,8 +5525,6 @@ Source: [stb_rect_pack.h:131](https://github.com/nothings/stb/blob/6b5799bae8a1f
 ```c
 STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , int num_rects )
 ```
-
-Mostly for internal use, but this is the maximum supported coordinate value.
 
 **Native result:** `int`.
 
@@ -5469,6 +5544,8 @@ Source: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_cc91fb9034ef88a5"></a>
 ## `stbrp_setup_allow_out_of_mem`
 
+Initialize a rectangle packer to: pack a rectangle that is 'width' by 'height' in dimensions using temporary storage provided by the array 'nodes', which is 'num_nodes' long
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5480,7 +5557,16 @@ Source: [stb_rect_pack.h:89](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBRP_DEF void stbrp_setup_allow_out_of_mem ( stbrp_context * context , int allow_out_of_mem )
 ```
 
-Initialize a rectangle packer to: pack a rectangle that is 'width' by 'height' in dimensions using temporary storage provided by the array 'nodes', which is 'num_nodes' long
+**Native result:** `void`.
+
+**Call shape [`stbrp_setup_allow_out_of_mem`](../image.lm2#L78904):**
+
+```lm2
+image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 You must call this function every time you start packing into a new target.
 
@@ -5498,13 +5584,7 @@ of small integers to guarantee the algorithm doesn't run out of temporary storag
 If you do #2, then the non-quantized algorithm will be used, but the algorithm
 may run out of temporary storage and be unable to pack some rectangles.
 
-**Native result:** `void`.
-
-**Call shape [`stbrp_setup_allow_out_of_mem`](../image.lm2#L78904):**
-
-```lm2
-image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
-```
+</details>
 
 **Implementation in header:** [stb_rect_pack.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=en#line-242)
 
@@ -5516,6 +5596,8 @@ Source: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1f
 <a id="method-capi_00aefcbf38860088"></a>
 ## `stbrp_setup_heuristic`
 
+Optionally call this function after init but before doing any packing to change the handling of the out-of-temp-memory scenario, described above. If you call init again, this will be reset to the default (false).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5526,8 +5608,6 @@ Source: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1f
 ```c
 STBRP_DEF void stbrp_setup_heuristic ( stbrp_context * context , int heuristic )
 ```
-
-Optionally call this function after init but before doing any packing to change the handling of the out-of-temp-memory scenario, described above. If you call init again, this will be reset to the default (false).
 
 **Native result:** `void`.
 
@@ -5778,6 +5858,8 @@ Source: [stb_tilemap_editor.h:438](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_dabac9fe3dccbdce"></a>
 ## `stbte_clear_map`
 
+set the dimensions of the level, overrides previous stbte_create_map() values or anything the user has changed
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5787,8 +5869,6 @@ Source: [stb_tilemap_editor.h:438](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_clear_map ( stbte_tilemap * tm )
 ```
-
-set the dimensions of the level, overrides previous stbte_create_map() values or anything the user has changed
 
 **Native result:** `void`.
 
@@ -5808,6 +5888,8 @@ Source: [stb_tilemap_editor.h:467](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_511292a4e83e5d18"></a>
 ## `stbte_create_map`
 
+/////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5825,10 +5907,6 @@ Source: [stb_tilemap_editor.h:467](https://github.com/nothings/stb/blob/6b5799ba
 extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers , int spacing_x , int spacing_y , int max_tiles )
 ```
 
-/////
-
-creation
-
 **Native result:** `stbte_tilemap *`.
 
 **Call shape [`stbte_create_map`](../image.lm2#L77320):**
@@ -5836,6 +5914,13 @@ creation
 ```lm2
 image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+creation
+
+</details>
 
 **Implementation in header:** [stb_tilemap_editor.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1007)
 
@@ -5846,6 +5931,8 @@ Source: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799ba
 
 <a id="method-capi_4fb3a4259d2c5406"></a>
 ## `stbte_define_tile`
+
+create an editable tilemap map_x : dimensions of map horizontally (user can change this in editor), <= STBTE_MAX_TILEMAP_X map_y : dimensions of map vertically (user can change this in editor) <= STBTE_MAX_TILEMAP_Y map_layers : number of layers to use (fixed), <= STBTE_MAX_LAYERS spacing_x : initial horizontal distance between left edges of map tiles in stb_tilemap_editor pixels spacing_y : initial vertical distance between top edges of map tiles in stb_tilemap_editor pixels max_tiles : maximum number of tiles that can defined
 
 ### Arguments
 
@@ -5860,10 +5947,6 @@ Source: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799ba
 extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigned int layermask , const char * category )
 ```
 
-create an editable tilemap map_x : dimensions of map horizontally (user can change this in editor), <= STBTE_MAX_TILEMAP_X map_y : dimensions of map vertically (user can change this in editor) <= STBTE_MAX_TILEMAP_Y map_layers : number of layers to use (fixed), <= STBTE_MAX_LAYERS spacing_x : initial horizontal distance between left edges of map tiles in stb_tilemap_editor pixels spacing_y : initial vertical distance between top edges of map tiles in stb_tilemap_editor pixels max_tiles : maximum number of tiles that can defined
-
-If insufficient memory, returns NULL
-
 **Native result:** `void`.
 
 **Call shape [`stbte_define_tile`](../image.lm2#L79238):**
@@ -5871,6 +5954,13 @@ If insufficient memory, returns NULL
 ```lm2
 image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If insufficient memory, returns NULL
+
+</details>
 
 **Implementation in header:** [stb_tilemap_editor.h:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1102)
 
@@ -5882,6 +5972,8 @@ Source: [stb_tilemap_editor.h:368](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_806236b1268dae8d"></a>
 ## `stbte_draw`
 
+call this once to set the size; if you resize, call it again
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5892,12 +5984,6 @@ Source: [stb_tilemap_editor.h:368](https://github.com/nothings/stb/blob/6b5799ba
 extern void stbte_draw ( stbte_tilemap * tm )
 ```
 
-call this once to set the size; if you resize, call it again
-
-//////
-
-every frame
-
 **Native result:** `void`.
 
 **Call shape [`stbte_draw`](../image.lm2#L79670):**
@@ -5905,6 +5991,15 @@ every frame
 ```lm2
 image\stb\stbte_draw(input_tm)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+//////
+
+every frame
+
+</details>
 
 **Implementation in header:** [stb_tilemap_editor.h:4053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4053)
 
@@ -5915,6 +6010,8 @@ Source: [stb_tilemap_editor.h:388](https://github.com/nothings/stb/blob/6b5799ba
 
 <a id="method-capi_a7605ed409c7cf0d"></a>
 ## `stbte_get_dimensions`
+
+/////////////
 
 ### Arguments
 
@@ -5928,7 +6025,16 @@ Source: [stb_tilemap_editor.h:388](https://github.com/nothings/stb/blob/6b5799ba
 extern void stbte_get_dimensions ( stbte_tilemap * tm , int * max_x , int * max_y )
 ```
 
-/////////////
+**Native result:** `void`.
+
+**Call shape [`stbte_get_dimensions`](../image.lm2#L79207):**
+
+```lm2
+image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 save/load
 
@@ -5937,13 +6043,7 @@ through the following functions. You can also use these functions to get the
 data to generate game-formatted levels directly. (But make sure you save
 first! You may also want to autosave to a temp file periodically, etc etc.)
 
-**Native result:** `void`.
-
-**Call shape [`stbte_get_dimensions`](../image.lm2#L79207):**
-
-```lm2
-image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
-```
+</details>
 
 **Implementation in header:** [stb_tilemap_editor.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1135)
 
@@ -5954,6 +6054,8 @@ Source: [stb_tilemap_editor.h:440](https://github.com/nothings/stb/blob/6b5799ba
 
 <a id="method-capi_af3317934b98a7f6"></a>
 ## `stbte_get_link`
+
+get the property array associated with the tile at x,y. this is an array of floats that is STBTE_MAX_PROPERTIES in length; you have to interpret the slots according to the semantics you've chosen
 
 ### Arguments
 
@@ -5968,8 +6070,6 @@ Source: [stb_tilemap_editor.h:440](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_get_link ( stbte_tilemap * tm , int x , int y , int * destx , int * desty )
 ```
-
-get the property array associated with the tile at x,y. this is an array of floats that is STBTE_MAX_PROPERTIES in length; you have to interpret the slots according to the semantics you've chosen
 
 **Native result:** `void`.
 
@@ -5989,6 +6089,8 @@ Source: [stb_tilemap_editor.h:459](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_4a0d48d8520c0ff9"></a>
 ## `stbte_get_properties`
 
+returns an array of shorts that is 'map_layers' in length. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6002,8 +6104,6 @@ Source: [stb_tilemap_editor.h:459](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
 ```
-
-returns an array of shorts that is 'map_layers' in length. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY.
 
 **Native result:** `float *`.
 
@@ -6023,6 +6123,8 @@ Source: [stb_tilemap_editor.h:455](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_2c4cadb7c10b5f9c"></a>
 ## `stbte_get_tile`
 
+get the dimensions of the level, since the user can change them
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6036,8 +6138,6 @@ Source: [stb_tilemap_editor.h:455](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
 ```
-
-get the dimensions of the level, since the user can change them
 
 **Native result:** `short *`.
 
@@ -6091,6 +6191,8 @@ Source: [stb_tilemap_editor.h:411](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_4d8c6aeb7b46cccf"></a>
 ## `stbte_mouse_move`
 
+otherwise, hook these up explicitly:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6104,8 +6206,6 @@ Source: [stb_tilemap_editor.h:411](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_mouse_move ( stbte_tilemap * tm , int x , int y , int shifted , int scrollkey )
 ```
-
-otherwise, hook these up explicitly:
 
 **Native result:** `void`.
 
@@ -6125,6 +6225,8 @@ Source: [stb_tilemap_editor.h:409](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_f6f9ee0790aaa186"></a>
 ## `stbte_mouse_sdl`
 
+/////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6140,13 +6242,6 @@ Source: [stb_tilemap_editor.h:409](https://github.com/nothings/stb/blob/6b5799ba
 extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , float xscale , float yscale , int xoffset , int yoffset )
 ```
 
-/////////
-
-user input
-
-if you're using SDL, call the next function for SDL_MOUSEMOTION, SDL_MOUSEBUTTONDOWN, SDL_MOUSEBUTTONUP, SDL_MOUSEWHEEL;
-the transformation lets you scale from SDL mouse coords to stb_tilemap_editor coords
-
 **Native result:** `void`.
 
 **Call shape [`stbte_mouse_sdl`](../image.lm2#L78968):**
@@ -6154,6 +6249,16 @@ the transformation lets you scale from SDL mouse coords to stb_tilemap_editor co
 ```lm2
 image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+user input
+
+if you're using SDL, call the next function for SDL_MOUSEMOTION, SDL_MOUSEBUTTONDOWN, SDL_MOUSEBUTTONUP, SDL_MOUSEWHEEL;
+the transformation lets you scale from SDL mouse coords to stb_tilemap_editor coords
+
+</details>
 
 **Implementation in header:** [stb_tilemap_editor.h:4114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-4114)
 
@@ -6196,6 +6301,8 @@ Source: [stb_tilemap_editor.h:412](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_9588c99fd0c14ae8"></a>
 ## `stbte_set_background_tile`
 
+set a link going from x,y to destx,desty. to force no link, use destx=desty=-1
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6207,12 +6314,6 @@ Source: [stb_tilemap_editor.h:412](https://github.com/nothings/stb/blob/6b5799ba
 extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
 ```
 
-set a link going from x,y to destx,desty. to force no link, use destx=desty=-1
-
-/////
-
-optional
-
 **Native result:** `void`.
 
 **Call shape [`stbte_set_background_tile`](../image.lm2#L79219):**
@@ -6220,6 +6321,15 @@ optional
 ```lm2
 image\stb\stbte_set_background_tile(input_tm input_id)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+/////
+
+optional
+
+</details>
 
 **Implementation in header:** [stb_tilemap_editor.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=en#line-1067)
 
@@ -6230,6 +6340,8 @@ Source: [stb_tilemap_editor.h:481](https://github.com/nothings/stb/blob/6b5799ba
 
 <a id="method-capi_ec07c5eec417aa7c"></a>
 ## `stbte_set_dimensions`
+
+returns an array of map_layers shorts. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY
 
 ### Arguments
 
@@ -6242,8 +6354,6 @@ Source: [stb_tilemap_editor.h:481](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_set_dimensions ( stbte_tilemap * tm , int max_x , int max_y )
 ```
-
-returns an array of map_layers shorts. each short is either one of the tile_id values from define_tile, or STBTE_EMPTY
 
 **Native result:** `void`.
 
@@ -6263,6 +6373,8 @@ Source: [stb_tilemap_editor.h:1200](https://github.com/nothings/stb/blob/6b5799b
 <a id="method-capi_4df59943f9f126f7"></a>
 ## `stbte_set_display`
 
+call this repeatedly for each tile to install the tile definitions into the editable tilemap tm : tilemap created by stbte_create_map id : unique identifier for each tile, 0 <= id < 32768 layermask : bitmask of which layers tile is allowed on: 1 = layer 0, 255 = layers 0..7 (note that onscreen, the editor numbers the layers from 1 not 0) layer 0 is the furthest back, layer 1 is just in front of layer 0, etc category : which category this tile is grouped in
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6275,8 +6387,6 @@ Source: [stb_tilemap_editor.h:1200](https://github.com/nothings/stb/blob/6b5799b
 ```c
 extern void stbte_set_display ( int x0 , int y0 , int x1 , int y1 )
 ```
-
-call this repeatedly for each tile to install the tile definitions into the editable tilemap tm : tilemap created by stbte_create_map id : unique identifier for each tile, 0 <= id < 32768 layermask : bitmask of which layers tile is allowed on: 1 = layer 0, 255 = layers 0..7 (note that onscreen, the editor numbers the layers from 1 not 0) layer 0 is the furthest back, layer 1 is just in front of layer 0, etc category : which category this tile is grouped in
 
 **Native result:** `void`.
 
@@ -6296,6 +6406,8 @@ Source: [stb_tilemap_editor.h:379](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_d7c89bc5cab91b33"></a>
 ## `stbte_set_layername`
 
+call this to set the spacing of map tiles and the spacing of palette tiles. if you rescale your display, call it again (e.g. you can implement map zooming yourself)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6307,8 +6419,6 @@ Source: [stb_tilemap_editor.h:379](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * layername )
 ```
-
-call this to set the spacing of map tiles and the spacing of palette tiles. if you rescale your display, call it again (e.g. you can implement map zooming yourself)
 
 **Native result:** `void`.
 
@@ -6328,6 +6438,8 @@ Source: [stb_tilemap_editor.h:498](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_1191b307ec9adde5"></a>
 ## `stbte_set_link`
 
+set the value of the n'th slot of the tile at x,y
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6341,8 +6453,6 @@ Source: [stb_tilemap_editor.h:498](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_set_link ( stbte_tilemap * tm , int x , int y , int destx , int desty )
 ```
-
-set the value of the n'th slot of the tile at x,y
 
 **Native result:** `void`.
 
@@ -6362,6 +6472,8 @@ Source: [stb_tilemap_editor.h:478](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_e09398c2769cea36"></a>
 ## `stbte_set_property`
 
+tile is your tile_id from define_tile, or STBTE_EMPTY
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6375,8 +6487,6 @@ Source: [stb_tilemap_editor.h:478](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_set_property ( stbte_tilemap * tm , int x , int y , int n , float val )
 ```
-
-tile is your tile_id from define_tile, or STBTE_EMPTY
 
 **Native result:** `void`.
 
@@ -6396,6 +6506,8 @@ Source: [stb_tilemap_editor.h:475](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_eeac7db476c9d225"></a>
 ## `stbte_set_sidewidths`
 
+selects the tile to fill the bottom layer with and used to clear bottom tiles to; should be same ID as
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6406,8 +6518,6 @@ Source: [stb_tilemap_editor.h:475](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_set_sidewidths ( int left , int right )
 ```
-
-selects the tile to fill the bottom layer with and used to clear bottom tiles to; should be same ID as
 
 **Native result:** `void`.
 
@@ -6440,6 +6550,8 @@ Source: [stb_tilemap_editor.h:490](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_05f69fb1070ac321"></a>
 ## `stbte_set_spacing`
 
+call this once to set the left & right side widths. don't call it again since the user can change it
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6453,8 +6565,6 @@ Source: [stb_tilemap_editor.h:490](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_set_spacing ( stbte_tilemap * tm , int spacing_x , int spacing_y , int palette_spacing_x , int palette_spacing_y )
 ```
-
-call this once to set the left & right side widths. don't call it again since the user can change it
 
 **Native result:** `void`.
 
@@ -6474,6 +6584,8 @@ Source: [stb_tilemap_editor.h:494](https://github.com/nothings/stb/blob/6b5799ba
 <a id="method-capi_8b7857ec52df51c1"></a>
 ## `stbte_set_tile`
 
+clears the map, including the region outside the defined region, so if the user expands the map, they won't see garbage there
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6487,8 +6599,6 @@ Source: [stb_tilemap_editor.h:494](https://github.com/nothings/stb/blob/6b5799ba
 ```c
 extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , signed short tile )
 ```
-
-clears the map, including the region outside the defined region, so if the user expands the map, they won't see garbage there
 
 **Native result:** `void`.
 
@@ -6608,6 +6718,8 @@ Source: [stb_truetype.h:1049](https://github.com/nothings/stb/blob/6b5799bae8a1f
 <a id="method-capi_7ce163514c6fa80a"></a>
 ## `stbtt_FindGlyphIndex`
 
+Given an offset into the file that defines a font, this function builds the necessary cached info for the rest of the system. You must allocate the stbtt_fontinfo yourself, and stbtt_InitFont will fill it out. You don't need to do anything special to free it, because the contents are pure value data with no additional data structures. Returns 0 on failure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6621,12 +6733,6 @@ Source: [stb_truetype.h:1049](https://github.com/nothings/stb/blob/6b5799bae8a1f
 STBTT_DEF int stbtt_FindGlyphIndex ( const stbtt_fontinfo * info , int unicode_codepoint )
 ```
 
-Given an offset into the file that defines a font, this function builds the necessary cached info for the rest of the system. You must allocate the stbtt_fontinfo yourself, and stbtt_InitFont will fill it out. You don't need to do anything special to free it, because the contents are pure value data with no additional data structures. Returns 0 on failure.
-
-///////////////////////////////////////////////////////////////////////////
-
-CHARACTER TO GLYPH-INDEX CONVERSION
-
 **Native result:** `int`.
 
 **Call shape [`stbtt_FindGlyphIndex`](../text.lm2#L2096):**
@@ -6634,6 +6740,15 @@ CHARACTER TO GLYPH-INDEX CONVERSION
 ```lm2
 text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+///////////////////////////////////////////////////////////////////////////
+
+CHARACTER TO GLYPH-INDEX CONVERSION
+
+</details>
 
 **Implementation in header:** [stb_truetype.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-1525)
 
@@ -6644,6 +6759,8 @@ Source: [stb_truetype.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_1d388d4ec20cd9ff"></a>
 ## `stbtt_FindMatchingFont`
+
+These functions compute a discretized SDF field for a single character, suitable for storing in a single-channel texture, sampling with bilinear filtering, and testing against larger than some threshold to produce scalable fonts. info -- the font scale -- controls the size of the resulting SDF bitmap, same as it would be creating a regular bitmap glyph/codepoint -- the character to generate the SDF for padding -- extra "pixels" around the character which are filled with the distance to the character (not 0), which allows effects like bit outlines onedge_value -- value 0-255 to test the SDF against to reconstruct the character (i.e. the isocontour of the character) pixel_dist_scale -- what value the SDF should increase by when moving one SDF "pixel" away from the edge (on the 0..255 scale) if positive, > onedge_value is inside; if negative, < onedge_value is inside width,height -- output height & width of the SDF bitmap (including padding) xoff,yoff -- output origin of the character return value -- a 2D array of bytes 0..255, width*height in size
 
 ### Arguments
 
@@ -6658,6 +6775,17 @@ Source: [stb_truetype.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF int stbtt_FindMatchingFont ( const unsigned char * fontdata , const char * name , int flags )
 ```
+
+**Native result:** `int`.
+
+**Call shape [`stbtt_FindMatchingFont`](../text.lm2#L1777):**
+
+```lm2
+text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 These functions compute a discretized SDF field for a single character, suitable for storing in a single-channel texture, sampling with bilinear filtering, and testing against larger than some threshold to produce scalable fonts. info -- the font scale -- controls the size of the resulting SDF bitmap, same as it would be creating a regular bitmap glyph/codepoint -- the character to generate the SDF for padding -- extra "pixels" around the character which are filled with the distance to the character (not 0), which allows effects like bit outlines onedge_value -- value 0-255 to test the SDF against to reconstruct the character (i.e. the isocontour of the character) pixel_dist_scale -- what value the SDF should increase by when moving one SDF "pixel" away from the edge (on the 0..255 scale) if positive, > onedge_value is inside; if negative, < onedge_value is inside width,height -- output height & width of the SDF bitmap (including padding) xoff,yoff -- output origin of the character return value -- a 2D array of bytes 0..255, width*height in size
 
@@ -6678,7 +6806,9 @@ is greater than or equal to 180/255. (You'll actually want to antialias,
 which is beyond the scope of this example.) Additionally, you can compute
 offset outlines (e.g. to stroke the character border inside & outside,
 or only outside). For example, to fill outside the character up to 3 SDF
-pixels, you would compare against (180-36.0*3)/255 = 72/255. The above
+pixels, you would compare against (180-36.0*3)/255 = 72/255.
+
+The above
 choice of variables maps a range from 5 pixels outside the shape to
 2 pixels inside the shape to 0..255; this is intended primarily for apply
 outside effects only (the interior range is needed to allow proper
@@ -6714,13 +6844,7 @@ stbtt_GetFontNameString() lets you get any of the various strings
 from the file yourself and do your own comparisons on them.
 You have to have called stbtt_InitFont() first.
 
-**Native result:** `int`.
-
-**Call shape [`stbtt_FindMatchingFont`](../text.lm2#L1777):**
-
-```lm2
-text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
-```
+</details>
 
 **Implementation in header:** [stb_truetype.h:5201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5201)
 
@@ -6731,6 +6855,8 @@ Source: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_34837e5b78113425"></a>
 ## `stbtt_FindSVGDoc`
+
+frees the data allocated above
 
 ### Arguments
 
@@ -6744,8 +6870,6 @@ Source: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int gl )
 ```
-
-frees the data allocated above
 
 **Native result:** `unsigned char *`.
 
@@ -6765,6 +6889,8 @@ Source: [stb_truetype.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_54f6f7d976b3da29"></a>
 ## `stbtt_FreeBitmap`
 
+fills svg with the character's SVG data. returns data size or 0 if SVG not found.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6776,12 +6902,6 @@ Source: [stb_truetype.h:875](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF void stbtt_FreeBitmap ( unsigned char * bitmap , void * userdata )
 ```
 
-fills svg with the character's SVG data. returns data size or 0 if SVG not found.
-
-///////////////////////////////////////////////////////////////////////////
-
-BITMAP RENDERING
-
 **Native result:** `void`.
 
 **Call shape [`stbtt_FreeBitmap`](../text.lm2#L2904):**
@@ -6789,6 +6909,15 @@ BITMAP RENDERING
 ```lm2
 text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+///////////////////////////////////////////////////////////////////////////
+
+BITMAP RENDERING
+
+</details>
 
 **Implementation in header:** [stb_truetype.h:3823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3823)
 
@@ -6829,6 +6958,8 @@ Source: [stb_truetype.h:962](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_a1664a7c19edeba7"></a>
 ## `stbtt_FreeShape`
 
+returns # of vertices and fills *vertices with the pointer to them these are expressed in "unscaled" coordinates
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6840,7 +6971,16 @@ Source: [stb_truetype.h:962](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * vertices )
 ```
 
-returns # of vertices and fills *vertices with the pointer to them these are expressed in "unscaled" coordinates
+**Native result:** `void`.
+
+**Call shape [`stbtt_FreeShape`](../text.lm2#L2516):**
+
+```lm2
+text\font\stb\stbtt_FreeShape(input_info input_vertices)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The shape is a series of contours. Each one starts with
 a STBTT_moveto, then consists of a series of mixed
@@ -6849,13 +6989,7 @@ draws a line from previous endpoint to its x,y; a curveto
 draws a quadratic bezier from previous endpoint to
 its x,y, using cx,cy as the bezier control point.
 
-**Native result:** `void`.
-
-**Call shape [`stbtt_FreeShape`](../text.lm2#L2516):**
-
-```lm2
-text\font\stb\stbtt_FreeShape(input_info input_vertices)
-```
+</details>
 
 **Implementation in header:** [stb_truetype.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2785)
 
@@ -6902,6 +7036,8 @@ Source: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_b2fcb8f5df8f3f61"></a>
 ## `stbtt_GetCodepointBitmap`
 
+frees the bitmap allocated below
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6921,8 +7057,6 @@ Source: [stb_truetype.h:553](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
 ```
 
-frees the bitmap allocated below
-
 **Native result:** `unsigned char *`.
 
 **Call shape [`stbtt_GetCodepointBitmap`](../text.lm2#L1977):**
@@ -6941,6 +7075,8 @@ Source: [stb_truetype.h:889](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_0fa04ae3cf9e49ac"></a>
 ## `stbtt_GetCodepointBitmapBox`
 
+same as stbtt_MakeCodepointBitmapSubpixel, but prefiltering is performed (see stbtt_PackSetOversampling)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6957,8 +7093,6 @@ Source: [stb_truetype.h:889](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF void stbtt_GetCodepointBitmapBox ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
 ```
-
-same as stbtt_MakeCodepointBitmapSubpixel, but prefiltering is performed (see stbtt_PackSetOversampling)
 
 **Native result:** `void`.
 
@@ -6977,6 +7111,8 @@ Source: [stb_truetype.h:915](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_abc6931c06e702cc"></a>
 ## `stbtt_GetCodepointBitmapBoxSubpixel`
+
+get the bbox of the bitmap centered around the glyph origin; so the bitmap width is ix1-ix0, height is iy1-iy0, and location to place the bitmap top left is (leftSideBearing*scale,iy0). (Note that the bitmap uses y-increases-down, but the shape uses y-increases-up, so CodepointBitmapBox and CodepointBox are inverted.)
 
 ### Arguments
 
@@ -6997,8 +7133,6 @@ Source: [stb_truetype.h:915](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF void stbtt_GetCodepointBitmapBoxSubpixel ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , float shift_x , float shift_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
 ```
 
-get the bbox of the bitmap centered around the glyph origin; so the bitmap width is ix1-ix0, height is iy1-iy0, and location to place the bitmap top left is (leftSideBearing*scale,iy0). (Note that the bitmap uses y-increases-down, but the shape uses y-increases-up, so CodepointBitmapBox and CodepointBox are inverted.)
-
 **Native result:** `void`.
 
 **Call shape [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2153):**
@@ -7016,6 +7150,8 @@ Source: [stb_truetype.h:919](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_45c81b55e7b4835b"></a>
 ## `stbtt_GetCodepointBitmapSubpixel`
+
+allocates a large-enough single-channel 8bpp bitmap and renders the specified character/glyph at the specified scale into it, with antialiasing. 0 is no coverage (transparent), 255 is fully covered (opaque). *width & *height are filled out with the width & height of the bitmap, which is stored left-to-right, top-to-bottom.
 
 ### Arguments
 
@@ -7038,10 +7174,6 @@ Source: [stb_truetype.h:919](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
 ```
 
-allocates a large-enough single-channel 8bpp bitmap and renders the specified character/glyph at the specified scale into it, with antialiasing. 0 is no coverage (transparent), 255 is fully covered (opaque). *width & *height are filled out with the width & height of the bitmap, which is stored left-to-right, top-to-bottom.
-
-xoff/yoff are the offset it pixel space from the glyph origin to the top-left of the bitmap
-
 **Native result:** `unsigned char *`.
 
 **Call shape [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1925):**
@@ -7049,6 +7181,13 @@ xoff/yoff are the offset it pixel space from the glyph origin to the top-left of
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+xoff/yoff are the offset it pixel space from the glyph origin to the top-left of the bitmap
+
+</details>
 
 **Implementation in header:** [stb_truetype.h:3897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3897)
 
@@ -7059,6 +7198,8 @@ Source: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_9aac3fcb8f60a71b"></a>
 ## `stbtt_GetCodepointBox`
+
+an additional amount to add to the 'advance' value between ch1 and ch2
 
 ### Arguments
 
@@ -7076,8 +7217,6 @@ Source: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoint , int * x0 , int * y0 , int * x1 , int * y1 )
 ```
-
-an additional amount to add to the 'advance' value between ch1 and ch2
 
 **Native result:** `int`.
 
@@ -7097,6 +7236,8 @@ Source: [stb_truetype.h:810](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_a9204f079e2ed5f9"></a>
 ## `stbtt_GetCodepointHMetrics`
 
+the underline position and thickness as defined in the "post" table
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7110,10 +7251,6 @@ Source: [stb_truetype.h:810](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int codepoint , int * advanceWidth , int * leftSideBearing )
 ```
 
-the underline position and thickness as defined in the "post" table
-
-Returns 1 on success (table present), 0 on failure.
-
 **Native result:** `void`.
 
 **Call shape [`stbtt_GetCodepointHMetrics`](../text.lm2#L2271):**
@@ -7121,6 +7258,13 @@ Returns 1 on success (table present), 0 on failure.
 ```lm2
 text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns 1 on success (table present), 0 on failure.
+
+</details>
 
 **Implementation in header:** [stb_truetype.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2714)
 
@@ -7131,6 +7275,8 @@ Source: [stb_truetype.h:800](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_113d407437c1314f"></a>
 ## `stbtt_GetCodepointKernAdvance`
+
+leftSideBearing is the offset from the current horizontal position to the left edge of the character advanceWidth is the offset from the current horizontal position to the next horizontal position these are expressed in unscaled coordinates
 
 ### Arguments
 
@@ -7145,8 +7291,6 @@ Source: [stb_truetype.h:800](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF int stbtt_GetCodepointKernAdvance ( const stbtt_fontinfo * info , int ch1 , int ch2 )
 ```
-
-leftSideBearing is the offset from the current horizontal position to the left edge of the character advanceWidth is the offset from the current horizontal position to the next horizontal position these are expressed in unscaled coordinates
 
 **Native result:** `int`.
 
@@ -7237,6 +7381,8 @@ Source: [stb_truetype.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_9a6724ce88b93923"></a>
 ## `stbtt_GetCodepointShape`
 
+returns non-zero if nothing is drawn for this glyph
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7250,8 +7396,6 @@ Source: [stb_truetype.h:878](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicode_codepoint , stbtt_vertex * * vertices )
 ```
-
-returns non-zero if nothing is drawn for this glyph
 
 **Native result:** `int`.
 
@@ -7271,6 +7415,8 @@ Source: [stb_truetype.h:860](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_0f3421ec8b0096aa"></a>
 ## `stbtt_GetFontBoundingBox`
 
+analogous to GetFontVMetrics, but returns the "typographic" values from the OS/2 table (specific to MS/Windows TTF files).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7285,10 +7431,6 @@ Source: [stb_truetype.h:860](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0 , int * y0 , int * x1 , int * y1 )
 ```
 
-analogous to GetFontVMetrics, but returns the "typographic" values from the OS/2 table (specific to MS/Windows TTF files).
-
-Returns 1 on success (table present), 0 on failure.
-
 **Native result:** `void`.
 
 **Call shape [`stbtt_GetFontBoundingBox`](../text.lm2#L2490):**
@@ -7296,6 +7438,13 @@ Returns 1 on success (table present), 0 on failure.
 ```lm2
 text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns 1 on success (table present), 0 on failure.
+
+</details>
 
 **Implementation in header:** [stb_truetype.h:2749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2749)
 
@@ -7306,6 +7455,8 @@ Source: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_3e5fd449fa1ed91d"></a>
 ## `stbtt_GetFontHMetrics`
+
+ascent is the coordinate above the baseline the font extends; descent is the coordinate below the baseline the font extends (i.e. it is typically negative) lineGap is the spacing between one row's descent and the next row's ascent... so you should advance the vertical position by "*ascent - *descent + *lineGap" these are expressed in unscaled coordinates, so you must multiply by the scale factor for a given size
 
 ### Arguments
 
@@ -7319,8 +7470,6 @@ Source: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF void stbtt_GetFontHMetrics ( const stbtt_fontinfo * info , int * vertTypoAscender , int * vertTypoDescender , int * vertTypoLineGap )
 ```
-
-ascent is the coordinate above the baseline the font extends; descent is the coordinate below the baseline the font extends (i.e. it is typically negative) lineGap is the spacing between one row's descent and the next row's ascent... so you should advance the vertical position by "*ascent - *descent + *lineGap" these are expressed in unscaled coordinates, so you must multiply by the scale factor for a given size
 
 **Native result:** `void`.
 
@@ -7340,6 +7489,8 @@ Source: [stb_truetype.h:780](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_b7d3d3b0e0ccc2fa"></a>
 ## `stbtt_GetFontNameDefault`
 
+returns the string (which may be big-endian double byte, e.g. for unicode) and puts the length in bytes in *length.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7354,12 +7505,6 @@ Source: [stb_truetype.h:780](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF int stbtt_GetFontNameDefault ( const stbtt_fontinfo * font , char * output_buffer , size_t output_buffer_len )
 ```
 
-returns the string (which may be big-endian double byte, e.g. for unicode) and puts the length in bytes in *length.
-
-some of the values for the IDs are below; for more see the truetype spec:
-https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6name.html
-http://www.microsoft.com/typography/otspec/name.htm
-
 **Native result:** `int`.
 
 **Call shape [`stbtt_GetFontNameDefault`](../text.lm2#L2384):**
@@ -7367,6 +7512,15 @@ http://www.microsoft.com/typography/otspec/name.htm
 ```lm2
 text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+some of the values for the IDs are below; for more see the truetype spec:
+https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6name.html
+http://www.microsoft.com/typography/otspec/name.htm
+
+</details>
 
 **Implementation in header:** [stb_truetype.h:5041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5041)
 
@@ -7377,6 +7531,8 @@ Source: [stb_truetype.h:1054](https://github.com/nothings/stb/blob/6b5799bae8a1f
 
 <a id="method-capi_a7978dd191a94fd7"></a>
 ## `stbtt_GetFontNameString`
+
+returns 1/0 whether the first string interpreted as utf8 is identical to the second string interpreted as big-endian utf16... useful for strings from next func
 
 ### Arguments
 
@@ -7394,8 +7550,6 @@ Source: [stb_truetype.h:1054](https://github.com/nothings/stb/blob/6b5799bae8a1f
 ```c
 STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , int * length , int platformID , int encodingID , int languageID , int nameID )
 ```
-
-returns 1/0 whether the first string interpreted as utf8 is identical to the second string interpreted as big-endian utf16... useful for strings from next func
 
 **Native result:** `const char *`.
 
@@ -7415,6 +7569,8 @@ Source: [stb_truetype.h:1050](https://github.com/nothings/stb/blob/6b5799bae8a1f
 <a id="method-capi_a63cb12e8e481b00"></a>
 ## `stbtt_GetFontOffsetForIndex`
 
+This function will determine the number of fonts in a font file. TrueType collection (.ttc) files may contain multiple fonts, while TrueType font (.ttf) files only contain one font. The number of fonts can be used for indexing with the previous function where the index is between zero and one less than the total fonts. If an error occurs, -1 is returned.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7427,8 +7583,6 @@ Source: [stb_truetype.h:1050](https://github.com/nothings/stb/blob/6b5799bae8a1f
 ```c
 STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int index )
 ```
-
-This function will determine the number of fonts in a font file. TrueType collection (.ttc) files may contain multiple fonts, while TrueType font (.ttf) files only contain one font. The number of fonts can be used for indexing with the previous function where the index is between zero and one less than the total fonts. If an error occurs, -1 is returned.
 
 **Native result:** `int`.
 
@@ -7448,6 +7602,8 @@ Source: [stb_truetype.h:702](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_a8c582c985c251ae"></a>
 ## `stbtt_GetFontUnderlineMetrics`
 
+the bounding box around all possible characters
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7461,8 +7617,6 @@ Source: [stb_truetype.h:702](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int * position , int * thickness )
 ```
-
-the bounding box around all possible characters
 
 **Native result:** `int`.
 
@@ -7482,6 +7636,8 @@ Source: [stb_truetype.h:797](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_b0a4056c7052fe65"></a>
 ## `stbtt_GetFontVMetrics`
 
+computes a scale factor to produce a font whose EM size is mapped to 'pixels' tall. This is probably what traditional APIs compute, but I'm not positive.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7494,8 +7650,6 @@ Source: [stb_truetype.h:797](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF void stbtt_GetFontVMetrics ( const stbtt_fontinfo * info , int * ascent , int * descent , int * lineGap )
 ```
-
-computes a scale factor to produce a font whose EM size is mapped to 'pixels' tall. This is probably what traditional APIs compute, but I'm not positive.
 
 **Native result:** `void`.
 
@@ -7548,6 +7702,8 @@ Source: [stb_truetype.h:790](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_fa89d79d6f8641eb"></a>
 ## `stbtt_GetGlyphBitmap`
 
+same as stbtt_GetCodepointBitmapBox, but you can specify a subpixel shift for the character
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7567,11 +7723,6 @@ Source: [stb_truetype.h:790](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int glyph , int * width , int * height , int * xoff , int * yoff )
 ```
 
-same as stbtt_GetCodepointBitmapBox, but you can specify a subpixel shift for the character
-
-the following functions are equivalent to the above functions, but operate
-on glyph indices instead of Unicode codepoints (for efficiency)
-
 **Native result:** `unsigned char *`.
 
 **Call shape [`stbtt_GetGlyphBitmap`](../text.lm2#L2001):**
@@ -7579,6 +7730,14 @@ on glyph indices instead of Unicode codepoints (for efficiency)
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+the following functions are equivalent to the above functions, but operate
+on glyph indices instead of Unicode codepoints (for efficiency)
+
+</details>
 
 **Implementation in header:** [stb_truetype.h:3868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3868)
 
@@ -7736,6 +7895,8 @@ Source: [stb_truetype.h:818](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_489d9036355a66ef"></a>
 ## `stbtt_GetGlyphHMetrics`
 
+Gets the bounding box of the visible part of the glyph, in unscaled coordinates
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7748,8 +7909,6 @@ Source: [stb_truetype.h:818](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF void stbtt_GetGlyphHMetrics ( const stbtt_fontinfo * info , int glyph_index , int * advanceWidth , int * leftSideBearing )
 ```
-
-Gets the bounding box of the visible part of the glyph, in unscaled coordinates
 
 **Native result:** `void`.
 
@@ -7801,6 +7960,8 @@ Source: [stb_truetype.h:817](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_46c1e3194b691975"></a>
 ## `stbtt_GetGlyphSDF`
 
+frees the SDF bitmap allocated below
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7821,8 +7982,6 @@ Source: [stb_truetype.h:817](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , float scale , int glyph , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
 ```
-
-frees the SDF bitmap allocated below
 
 **Native result:** `unsigned char *`.
 
@@ -8011,6 +8170,8 @@ Source: [stb_truetype.h:828](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_2b0769f198608214"></a>
 ## `stbtt_GetNumberOfFonts`
 
+///////////////////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8022,10 +8183,6 @@ Source: [stb_truetype.h:828](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF int stbtt_GetNumberOfFonts ( const unsigned char * data )
 ```
-
-///////////////////////////////////////////////////////////////////////////
-
-FONT LOADING
 
 **Native result:** `int`.
 
@@ -8047,6 +8204,13 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+FONT LOADING
+
+</details>
+
 **Implementation in header:** [stb_truetype.h:5191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5191)
 
 Source: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L695) · [stb_truetype.h:701](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L701) · [stb_truetype.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L701)
@@ -8056,6 +8220,8 @@ Source: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_08a4515e10f25499"></a>
 ## `stbtt_GetPackedQuad`
+
+If skip != 0, this tells stb_truetype to skip any codepoints for which there is no corresponding glyph. If skip=0, which is the default, then codepoints without a glyph received the font's "missing character" glyph, typically an empty box by convention.
 
 ### Arguments
 
@@ -8073,8 +8239,6 @@ Source: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF void stbtt_GetPackedQuad ( const stbtt_packedchar * chardata , int pw , int ph , int char_index , float * xpos , float * ypos , stbtt_aligned_quad * q , int align_to_integer )
 ```
-
-If skip != 0, this tells stb_truetype to skip any codepoints for which there is no corresponding glyph. If skip=0, which is the default, then codepoints without a glyph received the font's "missing character" glyph, typically an empty box by convention.
 
 **Native result:** `void`.
 
@@ -8190,6 +8354,8 @@ Source: [stb_truetype.h:859](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_63faa20bd83e533c"></a>
 ## `stbtt_MakeCodepointBitmap`
 
+the same as stbtt_GetCodepointBitmap, but you can specify a subpixel shift for the character
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8206,8 +8372,6 @@ Source: [stb_truetype.h:859](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmap ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , int codepoint )
 ```
-
-the same as stbtt_GetCodepointBitmap, but you can specify a subpixel shift for the character
 
 **Native result:** `void`.
 
@@ -8226,6 +8390,8 @@ Source: [stb_truetype.h:901](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_680ed38b98edbeed"></a>
 ## `stbtt_MakeCodepointBitmapSubpixel`
+
+the same as stbtt_GetCodepointBitmap, but you pass in storage for the bitmap in the form of 'output', with row spacing of 'out_stride' bytes. the bitmap is clipped to out_w/out_h bytes. Call stbtt_GetCodepointBitmapBox to get the width and height and positioning info for it first.
 
 ### Arguments
 
@@ -8246,8 +8412,6 @@ Source: [stb_truetype.h:901](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixel ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint )
 ```
 
-the same as stbtt_GetCodepointBitmap, but you pass in storage for the bitmap in the form of 'output', with row spacing of 'out_stride' bytes. the bitmap is clipped to out_w/out_h bytes. Call stbtt_GetCodepointBitmapBox to get the width and height and positioning info for it first.
-
 **Native result:** `void`.
 
 **Call shape [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L2616):**
@@ -8265,6 +8429,8 @@ Source: [stb_truetype.h:905](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_a0a81f19afa31936"></a>
 ## `stbtt_MakeCodepointBitmapSubpixelPrefilter`
+
+same as stbtt_MakeCodepointBitmap, but you can specify a subpixel shift for the character
 
 ### Arguments
 
@@ -8288,8 +8454,6 @@ Source: [stb_truetype.h:905](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int oversample_x , int oversample_y , float * sub_x , float * sub_y , int codepoint )
 ```
-
-same as stbtt_MakeCodepointBitmap, but you can specify a subpixel shift for the character
 
 **Native result:** `void`.
 
@@ -8458,6 +8622,8 @@ Source: [stb_truetype.h:592](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_f5a045ed7289a027"></a>
 ## `stbtt_PackEnd`
 
+Initializes a packing context stored in the passed-in stbtt_pack_context. Future calls using this context will pack characters into the bitmap passed in here: a 1-channel bitmap that is width * height. stride_in_bytes is the distance from one row to the next (or 0 to mean they are packed tightly together). "padding" is the amount of padding to leave between each character (normally you want '1' for bitmaps you'll use as textures with bilinear filtering).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8467,10 +8633,6 @@ Source: [stb_truetype.h:592](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
 ```
-
-Initializes a packing context stored in the passed-in stbtt_pack_context. Future calls using this context will pack characters into the bitmap passed in here: a 1-channel bitmap that is width * height. stride_in_bytes is the distance from one row to the next (or 0 to mean they are packed tightly together). "padding" is the amount of padding to leave between each character (normally you want '1' for bitmaps you'll use as textures with bilinear filtering).
-
-Returns 0 on failure, 1 on success.
 
 **Native result:** `void`.
 
@@ -8493,6 +8655,13 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns 0 on failure, 1 on success.
+
+</details>
+
 **Implementation in header:** [stb_truetype.h:4104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4104)
 
 Source: [stb_truetype.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L593) · [stb_truetype.h:603](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L603)
@@ -8502,6 +8671,8 @@ Source: [stb_truetype.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_c040ced8deb7e132"></a>
 ## `stbtt_PackFontRange`
+
+Cleans up the packing context and frees all memory.
 
 ### Arguments
 
@@ -8520,8 +8691,6 @@ Source: [stb_truetype.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , float font_size , int first_unicode_char_in_range , int num_chars_in_range , stbtt_packedchar * chardata_for_range )
 ```
-
-Cleans up the packing context and frees all memory.
 
 **Native result:** `int`.
 
@@ -8673,6 +8842,8 @@ Source: [stb_truetype.h:669](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_cf3483946d7657a4"></a>
 ## `stbtt_PackSetOversampling`
 
+Creates character bitmaps from multiple ranges of characters stored in ranges. This will usually create a better-packed bitmap than multiple calls to stbtt_PackFontRange. Note that you can call this multiple times within a single PackBegin/PackEnd.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8684,8 +8855,6 @@ Source: [stb_truetype.h:669](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned int h_oversample , unsigned int v_oversample )
 ```
-
-Creates character bitmaps from multiple ranges of characters stored in ranges. This will usually create a better-packed bitmap than multiple calls to stbtt_PackFontRange. Note that you can call this multiple times within a single PackBegin/PackEnd.
 
 **Native result:** `void`.
 
@@ -8705,6 +8874,8 @@ Source: [stb_truetype.h:634](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_ee76426260126798"></a>
 ## `stbtt_PackSetSkipMissingCodepoints`
 
+Oversampling a font increases the quality by allowing higher-quality subpixel positioning, and is especially valuable at smaller text sizes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8716,7 +8887,16 @@ Source: [stb_truetype.h:634](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , int skip )
 ```
 
-Oversampling a font increases the quality by allowing higher-quality subpixel positioning, and is especially valuable at smaller text sizes.
+**Native result:** `void`.
+
+**Call shape [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2814):**
+
+```lm2
+text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function sets the amount of oversampling for all following calls to
 stbtt_PackFontRange(s) or stbtt_PackFontRangesGatherRects for a given
@@ -8730,13 +8910,7 @@ stb/tests/oversample for information about oversampled fonts
 To use with PackFontRangesGather etc., you must set it before calls
 call to PackFontRangesGatherRects.
 
-**Native result:** `void`.
-
-**Call shape [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2814):**
-
-```lm2
-text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
-```
+</details>
 
 **Implementation in header:** [stb_truetype.h:4120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4120)
 
@@ -8747,6 +8921,8 @@ Source: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_fb7dd1bb3b3e8b53"></a>
 ## `stbtt_Rasterize`
+
+rasterize a shape with quadratic beziers into a bitmap
 
 ### Arguments
 
@@ -8769,8 +8945,6 @@ Source: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF void stbtt_Rasterize ( stbtt__bitmap * result , float flatness_in_pixels , stbtt_vertex * vertices , int num_verts , float scale_x , float scale_y , float shift_x , float shift_y , int x_off , int y_off , int invert , void * userdata )
 ```
 
-rasterize a shape with quadratic beziers into a bitmap
-
 **Native result:** `void`.
 
 **Call shape [`stbtt_Rasterize`](../text.lm2#L2746):**
@@ -8789,6 +8963,8 @@ Source: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_24bd89dac92d4325"></a>
 ## `stbtt_ScaleForMappingEmToPixels`
 
+computes a scale factor to produce a font whose width is 'pixels' wide. Width is measured as the distance from the left-side-bearing to the right-side-bearing
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8801,8 +8977,6 @@ Source: [stb_truetype.h:947](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , float pixels )
 ```
-
-computes a scale factor to produce a font whose width is 'pixels' wide. Width is measured as the distance from the left-side-bearing to the right-side-bearing
 
 **Native result:** `float`.
 
@@ -8822,6 +8996,8 @@ Source: [stb_truetype.h:771](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_949ec7b55761d7bc"></a>
 ## `stbtt_ScaleForPixelHeight`
 
+If you're going to perform multiple operations on the same character and you want a speed-up, call this function with the character you're going to process, then use glyph-based functions instead of the codepoint-based functions. Returns 0 if the character codepoint is not defined in the font.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8835,12 +9011,6 @@ Source: [stb_truetype.h:771](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 STBTT_DEF float stbtt_ScaleForPixelHeight ( const stbtt_fontinfo * info , float pixels )
 ```
 
-If you're going to perform multiple operations on the same character and you want a speed-up, call this function with the character you're going to process, then use glyph-based functions instead of the codepoint-based functions. Returns 0 if the character codepoint is not defined in the font.
-
-///////////////////////////////////////////////////////////////////////////
-
-CHARACTER PROPERTIES
-
 **Native result:** `float`.
 
 **Call shape [`stbtt_ScaleForPixelHeight`](../text.lm2#L1884):**
@@ -8848,6 +9018,15 @@ CHARACTER PROPERTIES
 ```lm2
 text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+///////////////////////////////////////////////////////////////////////////
+
+CHARACTER PROPERTIES
+
+</details>
 
 **Implementation in header:** [stb_truetype.h:2767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2767)
 
@@ -8858,6 +9037,8 @@ Source: [stb_truetype.h:750](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 
 <a id="method-capi_424663d9156b1df2"></a>
 ## `stbtt_ScaleForPixelWidth`
+
+computes a scale factor to produce a font whose "height" is 'pixels' tall. Height is measured as the distance from the highest ascender to the lowest descender; in other words, it's equivalent to calling stbtt_GetFontVMetrics and computing: scale = pixels / (ascent - descent) so if you prefer to measure height by the ascent only, use a similar calculation.
 
 ### Arguments
 
@@ -8871,8 +9052,6 @@ Source: [stb_truetype.h:750](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float pixels )
 ```
-
-computes a scale factor to produce a font whose "height" is 'pixels' tall. Height is measured as the distance from the highest ascender to the lowest descender; in other words, it's equivalent to calling stbtt_GetFontVMetrics and computing: scale = pixels / (ascent - descent) so if you prefer to measure height by the ascent only, use a similar calculation.
 
 **Native result:** `float`.
 
@@ -8892,6 +9071,8 @@ Source: [stb_truetype.h:763](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 <a id="method-capi_cb83e165e06122e7"></a>
 ## `stbvox_get_bounds`
 
+Sets the global coordinates for this chunk, such that (0,0,0) relative coordinates will be at (x,y,z) in global coordinates.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8904,8 +9085,6 @@ Source: [stb_truetype.h:763](https://github.com/nothings/stb/blob/6b5799bae8a1fe
 ```c
 STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 3 ] )
 ```
-
-Sets the global coordinates for this chunk, such that (0,0,0) relative coordinates will be at (x,y,z) in global coordinates.
 
 **Native result:** `STBVXDEC void`.
 
@@ -8938,6 +9117,8 @@ Source: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8
 <a id="method-capi_c23a3aa620f90f15"></a>
 ## `stbvox_get_buffer_count`
 
+Call this to set the buffer into which stbvox will write the mesh it creates. It can build more than one mesh in parallel (distinguished by the 'mesh' parameter), and each mesh can be made up of more than one buffer (distinguished by the 'slot' parameter).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8950,7 +9131,16 @@ Source: [stb_voxel_render.h:481](https://github.com/nothings/stb/blob/6b5799bae8
 STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
 ```
 
-Call this to set the buffer into which stbvox will write the mesh it creates. It can build more than one mesh in parallel (distinguished by the 'mesh' parameter), and each mesh can be made up of more than one buffer (distinguished by the 'slot' parameter).
+**Native result:** `STBVXDEC int`.
+
+**Call shape [`stbvox_get_buffer_count`](../image.lm2#L79683):**
+
+```lm2
+image\stb\stbvox_get_buffer_count(input_mm)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Multiple meshes are under your control; use the 'selector' input
 variable to choose which mesh each voxel's vertices are written to.
@@ -8971,13 +9161,7 @@ contains a single vertex attribute: 'attr_vertex', a single 32-bit uint.
 The second buffer contains texture buffer data (an array of 32-bit uints)
 that will be accessed through the sampler identified by STBVOX_UNIFORM_face_data.
 
-**Native result:** `STBVXDEC int`.
-
-**Call shape [`stbvox_get_buffer_count`](../image.lm2#L79683):**
-
-```lm2
-image\stb\stbvox_get_buffer_count(input_mm)
-```
+</details>
 
 **Implementation in header:** [stb_voxel_render.h:3532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3532)
 
@@ -8988,6 +9172,8 @@ Source: [stb_voxel_render.h:364](https://github.com/nothings/stb/blob/6b5799bae8
 
 <a id="method-capi_cad5b81aac518059"></a>
 ## `stbvox_get_buffer_size_per_quad`
+
+Returns the number of buffers needed per mesh as described above.
 
 ### Arguments
 
@@ -9001,8 +9187,6 @@ Source: [stb_voxel_render.h:364](https://github.com/nothings/stb/blob/6b5799bae8
 ```c
 STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot )
 ```
-
-Returns the number of buffers needed per mesh as described above.
 
 **Native result:** `STBVXDEC int`.
 
@@ -9038,6 +9222,8 @@ Source: [stb_voxel_render.h:389](https://github.com/nothings/stb/blob/6b5799bae8
 <a id="method-capi_9323da8a4d91dc5f"></a>
 ## `stbvox_get_fragment_shader`
 
+Returns the (currently GLSL-only) vertex shader.
+
 ### Arguments
 
 No arguments.
@@ -9047,8 +9233,6 @@ No arguments.
 ```c
 STBVXDEC char * stbvox_get_fragment_shader ( void )
 ```
-
-Returns the (currently GLSL-only) vertex shader.
 
 **Native result:** `STBVXDEC char *`.
 
@@ -9068,6 +9252,8 @@ Source: [stb_voxel_render.h:517](https://github.com/nothings/stb/blob/6b5799bae8
 <a id="method-capi_6e1739c7604a1c10"></a>
 ## `stbvox_get_fragment_shader_alpha_only`
 
+Returns the (currently GLSL-only) fragment shader. You can override the lighting and fogging calculations by appending data to the end of these; see the #define documentation for more information.
+
 ### Arguments
 
 No arguments.
@@ -9077,8 +9263,6 @@ No arguments.
 ```c
 STBVXDEC char * stbvox_get_fragment_shader_alpha_only ( void )
 ```
-
-Returns the (currently GLSL-only) fragment shader. You can override the lighting and fogging calculations by appending data to the end of these; see the #define documentation for more information.
 
 **Native result:** `STBVXDEC char *`.
 
@@ -9098,6 +9282,8 @@ Source: [stb_voxel_render.h:520](https://github.com/nothings/stb/blob/6b5799bae8
 <a id="method-capi_47a5add2bf4f4318"></a>
 ## `stbvox_get_input_description`
 
+Selects which mesh the mesher will output to (see previous function) if the input doesn't specify a per-voxel selector. (I doubt this is useful, but it's here just in case.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9109,8 +9295,6 @@ Source: [stb_voxel_render.h:520](https://github.com/nothings/stb/blob/6b5799bae8
 ```c
 STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_maker * mm )
 ```
-
-Selects which mesh the mesher will output to (see previous function) if the input doesn't specify a per-voxel selector. (I doubt this is useful, but it's here just in case.)
 
 **Native result:** `STBVXDEC stbvox_input_description *`.
 
@@ -9130,6 +9314,8 @@ Source: [stb_voxel_render.h:398](https://github.com/nothings/stb/blob/6b5799bae8
 <a id="method-capi_894c56fd76f583d9"></a>
 ## `stbvox_get_quad_count`
 
+Call this function to create mesh data for the currently configured set of input data. This appends to the currently configured mesh output buffer. Returns 1 on success. If there is not enough room in the buffer, it outputs as much as it can, and returns 0; you need to switch output buffers (either by calling stbvox_set_buffer to set new buffers, or by copying the data out and calling stbvox_reset_buffers), and then call this function again without changing any of the input parameters.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9143,7 +9329,16 @@ Source: [stb_voxel_render.h:398](https://github.com/nothings/stb/blob/6b5799bae8
 STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
 ```
 
-Call this function to create mesh data for the currently configured set of input data. This appends to the currently configured mesh output buffer. Returns 1 on success. If there is not enough room in the buffer, it outputs as much as it can, and returns 0; you need to switch output buffers (either by calling stbvox_set_buffer to set new buffers, or by copying the data out and calling stbvox_reset_buffers), and then call this function again without changing any of the input parameters.
+**Native result:** `STBVXDEC int`.
+
+**Call shape [`stbvox_get_quad_count`](../image.lm2#L79284):**
+
+```lm2
+image\stb\stbvox_get_quad_count(input_mm input_mesh)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note that this function appends; you can call it multiple times to
 build a single mesh. For example, caveview uses chunks that are
@@ -9154,13 +9349,7 @@ than needing 34x34x257 input buffers).
 Once you're done creating a mesh into a given buffer,
 consider the following functions:
 
-**Native result:** `STBVXDEC int`.
-
-**Call shape [`stbvox_get_quad_count`](../image.lm2#L79284):**
-
-```lm2
-image\stb\stbvox_get_quad_count(input_mm input_mesh)
-```
+</details>
 
 **Implementation in header:** [stb_voxel_render.h:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3572)
 
@@ -9171,6 +9360,8 @@ Source: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8
 
 <a id="method-capi_33173954bd4faaad"></a>
 ## `stbvox_get_transform`
+
+Returns the bounds for the mesh in global coordinates. Use this for e.g. frustum culling the mesh. @BUG: this just uses the values from stbvox_set_input_range(), so if you build by appending multiple values, this will be wrong, and you need to set stbvox_set_input_range() to the full size. Someday this will switch to tracking the actual bounds of the *mesh*, though.
 
 ### Arguments
 
@@ -9184,8 +9375,6 @@ Source: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8
 ```c
 STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 3 ] [ 3 ] )
 ```
-
-Returns the bounds for the mesh in global coordinates. Use this for e.g. frustum culling the mesh. @BUG: this just uses the values from stbvox_set_input_range(), so if you build by appending multiple values, this will be wrong, and you need to set stbvox_set_input_range() to the full size. Someday this will switch to tracking the actual bounds of the *mesh*, though.
 
 **Native result:** `STBVXDEC void`.
 
@@ -9236,6 +9425,8 @@ Source: [stb_voxel_render.h:532](https://github.com/nothings/stb/blob/6b5799bae8
 <a id="method-capi_f74867018c1588ee"></a>
 ## `stbvox_get_vertex_shader`
 
+Call this function if you're done with the current output buffer but want to reuse it (e.g. you're done appending with stbvox_make_mesh and you've copied the data out to your graphics API so can reuse the buffer).
+
 ### Arguments
 
 No arguments.
@@ -9246,12 +9437,6 @@ No arguments.
 STBVXDEC char * stbvox_get_vertex_shader ( void )
 ```
 
-Call this function if you're done with the current output buffer but want to reuse it (e.g. you're done appending with stbvox_make_mesh and you've copied the data out to your graphics API so can reuse the buffer).
-
-///////////////////////////////////////////////////////////////////////////
-
-RENDERING
-
 **Native result:** `STBVXDEC char *`.
 
 **Call shape [`stbvox_get_vertex_shader`](../image.lm2#L79509):**
@@ -9259,6 +9444,15 @@ RENDERING
 ```lm2
 image\stb\stbvox_get_vertex_shader()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+///////////////////////////////////////////////////////////////////////////
+
+RENDERING
+
+</details>
 
 **Implementation in header:** [stb_voxel_render.h:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-1971)
 
@@ -9269,6 +9463,8 @@ Source: [stb_voxel_render.h:506](https://github.com/nothings/stb/blob/6b5799bae8
 
 <a id="method-capi_96928e739589ca31"></a>
 ## `stbvox_init_mesh_maker`
+
+///////////////////////////////////////////////////////////////////////////
 
 ### Arguments
 
@@ -9282,7 +9478,16 @@ Source: [stb_voxel_render.h:506](https://github.com/nothings/stb/blob/6b5799bae8
 STBVXDEC void stbvox_init_mesh_maker ( stbvox_mesh_maker * mm )
 ```
 
-///////////////////////////////////////////////////////////////////////////
+**Native result:** `STBVXDEC void`.
+
+**Call shape [`stbvox_init_mesh_maker`](../image.lm2#L79701):**
+
+```lm2
+image\stb\stbvox_init_mesh_maker(input_mm)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 CONFIGURATION MACROS
 
@@ -9391,13 +9596,7 @@ otherwise.
 
 Input to the meshing step is documented further down
 
-**Native result:** `STBVXDEC void`.
-
-**Call shape [`stbvox_init_mesh_maker`](../image.lm2#L79701):**
-
-```lm2
-image\stb\stbvox_init_mesh_maker(input_mm)
-```
+</details>
 
 **Implementation in header:** [stb_voxel_render.h:3523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3523)
 
@@ -9408,6 +9607,8 @@ Source: [stb_voxel_render.h:247](https://github.com/nothings/stb/blob/6b5799bae8
 
 <a id="method-capi_48c07bffc0480c33"></a>
 ## `stbvox_make_mesh`
+
+This sets the range of values in the 3D array for the voxels that the mesh generator will convert. The lower values are inclusive, the higher values are exclusive, so (0,0,0) to (16,16,16) generates mesh data associated with voxels up to (15,15,15) but no higher.
 
 ### Arguments
 
@@ -9421,7 +9622,16 @@ Source: [stb_voxel_render.h:247](https://github.com/nothings/stb/blob/6b5799bae8
 STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
 ```
 
-This sets the range of values in the 3D array for the voxels that the mesh generator will convert. The lower values are inclusive, the higher values are exclusive, so (0,0,0) to (16,16,16) generates mesh data associated with voxels up to (15,15,15) but no higher.
+**Native result:** `STBVXDEC int`.
+
+**Call shape [`stbvox_make_mesh`](../image.lm2#L79691):**
+
+```lm2
+image\stb\stbvox_make_mesh(input_mm)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The mesh generate generates faces at the boundary between open space
 and solid space but associates them with the solid space, so if (15,0,0)
@@ -9448,13 +9658,7 @@ worlds with limited vertical extent, I recommend using a single
 chunk for the entire height, which limits the height to 255 blocks
 (one less than Minecraft), and only chunk the map in X & Y.
 
-**Native result:** `STBVXDEC int`.
-
-**Call shape [`stbvox_make_mesh`](../image.lm2#L79691):**
-
-```lm2
-image\stb\stbvox_make_mesh(input_mm)
-```
+</details>
 
 **Implementation in header:** [stb_voxel_render.h:3492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3492)
 
@@ -9465,6 +9669,8 @@ Source: [stb_voxel_render.h:416](https://github.com/nothings/stb/blob/6b5799bae8
 
 <a id="method-capi_352cb68408eab05c"></a>
 ## `stbvox_reset_buffers`
+
+Returns the 'transform' data for the shader uniforms.
 
 ### Arguments
 
@@ -9478,8 +9684,6 @@ Source: [stb_voxel_render.h:416](https://github.com/nothings/stb/blob/6b5799bae8
 STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
 ```
 
-Returns the 'transform' data for the shader uniforms. It is your job to set this to the shader before drawing the mesh. It is the only uniform that needs to change per-mesh. Note that it is not a 3x3 matrix, but rather a scale to decode fixed point numbers as floats, a translate from relative to global space, and a special translation for texture coordinate generation that avoids floating-point precision issues. @TODO: currently we add the global translation to the vertex, than multiply by modelview, but this means if camera location and vertex are far from the origin, we lose precision. Need to make a special modelview with the translation (or some of it) factored out to avoid this.
-
 **Native result:** `STBVXDEC void`.
 
 **Call shape [`stbvox_reset_buffers`](../image.lm2#L79710):**
@@ -9487,6 +9691,13 @@ Returns the 'transform' data for the shader uniforms. It is your job to set this
 ```lm2
 image\stb\stbvox_reset_buffers(input_mm)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns the 'transform' data for the shader uniforms. It is your job to set this to the shader before drawing the mesh. It is the only uniform that needs to change per-mesh. Note that it is not a 3x3 matrix, but rather a scale to decode fixed point numbers as floats, a translate from relative to global space, and a special translation for texture coordinate generation that avoids floating-point precision issues. @TODO: currently we add the global translation to the vertex, than multiply by modelview, but this means if camera location and vertex are far from the origin, we lose precision. Need to make a special modelview with the translation (or some of it) factored out to avoid this.
+
+</details>
 
 **Implementation in header:** [stb_voxel_render.h:3543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3543)
 
@@ -9497,6 +9708,8 @@ Source: [stb_voxel_render.h:493](https://github.com/nothings/stb/blob/6b5799bae8
 
 <a id="method-capi_1ff5891f545ded51"></a>
 ## `stbvox_set_buffer`
+
+Call this function to initialize a mesh-maker context structure used to build meshes. You should have one context per thread that's building meshes.
 
 ### Arguments
 
@@ -9513,8 +9726,6 @@ Source: [stb_voxel_render.h:493](https://github.com/nothings/stb/blob/6b5799bae8
 ```c
 STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot , void * buffer , size_t len )
 ```
-
-Call this function to initialize a mesh-maker context structure used to build meshes. You should have one context per thread that's building meshes.
 
 **Native result:** `STBVXDEC void`.
 
@@ -9534,6 +9745,8 @@ Source: [stb_voxel_render.h:359](https://github.com/nothings/stb/blob/6b5799bae8
 <a id="method-capi_e807f3f0c7e7629b"></a>
 ## `stbvox_set_default_mesh`
 
+Returns how much of a given buffer will get used per quad. This allows you to choose correct relative sizes for each buffer, although the values are fixed based on the configuration you've selected at compile time, and the details are described in stbvox_set_buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9546,8 +9759,6 @@ Source: [stb_voxel_render.h:359](https://github.com/nothings/stb/blob/6b5799bae8
 ```c
 STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
 ```
-
-Returns how much of a given buffer will get used per quad. This allows you to choose correct relative sizes for each buffer, although the values are fixed based on the configuration you've selected at compile time, and the details are described in stbvox_set_buffer.
 
 **Native result:** `STBVXDEC void`.
 
@@ -9567,6 +9778,8 @@ Source: [stb_voxel_render.h:392](https://github.com/nothings/stb/blob/6b5799bae8
 <a id="method-capi_8bb6498540afc200"></a>
 ## `stbvox_set_input_range`
 
+This sets the stride between successive elements of the 3D arrays in the stbvox_input_description. Z values are always stored consecutively. (The preferred coordinate system for stbvox is X right, Y forwards, Z up.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9584,8 +9797,6 @@ Source: [stb_voxel_render.h:392](https://github.com/nothings/stb/blob/6b5799bae8
 ```c
 STBVXDEC void stbvox_set_input_range ( stbvox_mesh_maker * mm , int x0 , int y0 , int z0 , int x1 , int y1 , int z1 )
 ```
-
-This sets the stride between successive elements of the 3D arrays in the stbvox_input_description. Z values are always stored consecutively. (The preferred coordinate system for stbvox is X right, Y forwards, Z up.)
 
 **Native result:** `STBVXDEC void`.
 
@@ -9605,6 +9816,8 @@ Source: [stb_voxel_render.h:411](https://github.com/nothings/stb/blob/6b5799bae8
 <a id="method-capi_5f1ff31e3abe52cd"></a>
 ## `stbvox_set_input_stride`
 
+This function call returns a pointer to the stbvox_input_description part of stbvox_mesh_maker (which you should otherwise treat as opaque). You zero this structure, then fill out the relevant pointers to the data describing your voxel object/world.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9619,10 +9832,6 @@ Source: [stb_voxel_render.h:411](https://github.com/nothings/stb/blob/6b5799bae8
 STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in_elements , int y_stride_in_elements )
 ```
 
-This function call returns a pointer to the stbvox_input_description part of stbvox_mesh_maker (which you should otherwise treat as opaque). You zero this structure, then fill out the relevant pointers to the data describing your voxel object/world.
-
-See further documentation at the description of stbvox_input_description below.
-
 **Native result:** `STBVXDEC void`.
 
 **Call shape [`stbvox_set_input_stride`](../image.lm2#L79327):**
@@ -9630,6 +9839,13 @@ See further documentation at the description of stbvox_input_description below.
 ```lm2
 image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+See further documentation at the description of stbvox_input_description below.
+
+</details>
 
 **Implementation in header:** [stb_voxel_render.h:3636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3636)
 
@@ -9640,6 +9856,8 @@ Source: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8
 
 <a id="method-capi_7a680001d3816fa5"></a>
 ## `stbvox_set_mesh_coordinates`
+
+Returns the number of quads in the mesh currently generated by mm. This is the sum of all consecutive stbvox_make_mesh runs appending to the same buffer. 'mesh' distinguishes between the multiple user meshes available via 'selector' or stbvox_set_default_mesh.
 
 ### Arguments
 
@@ -9656,7 +9874,16 @@ Source: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8
 STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int y , int z )
 ```
 
-Returns the number of quads in the mesh currently generated by mm. This is the sum of all consecutive stbvox_make_mesh runs appending to the same buffer. 'mesh' distinguishes between the multiple user meshes available via 'selector' or stbvox_set_default_mesh.
+**Native result:** `STBVXDEC void`.
+
+**Call shape [`stbvox_set_mesh_coordinates`](../image.lm2#L79346):**
+
+```lm2
+image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Typically you use this function when you're done building the mesh
 and want to record how to draw it.
@@ -9668,13 +9895,7 @@ draw your largest vertex buffer, and reuse it for every rendering.
 (Note that if you use 32-bit indices, you'll use 24 bytes of bandwidth
 per quad, more than the 20 bytes for the vertex/face mesh data.)
 
-**Native result:** `STBVXDEC void`.
-
-**Call shape [`stbvox_set_mesh_coordinates`](../image.lm2#L79346):**
-
-```lm2
-image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
-```
+</details>
 
 **Implementation in header:** [stb_voxel_render.h:3629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-3629)
 

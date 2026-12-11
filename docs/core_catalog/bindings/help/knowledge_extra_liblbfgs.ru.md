@@ -38,6 +38,8 @@ AtMinimum:
 <a id="method-capi_3269b6dba5e31cab"></a>
 ## `lbfgs`
 
+Запустите оптимизацию L-BFGS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -55,8 +57,6 @@ AtMinimum:
 ```c
 int lbfgs ( int n , lbfgsfloatval_t * x , lbfgsfloatval_t * ptr_fx , lbfgs_evaluate_t proc_evaluate , lbfgs_progress_t proc_progress , void * instance , lbfgs_parameter_t * param )
 ```
-
-Запустите оптимизацию L-BFGS.
 
 **Результат:** int status code. Эта function возвращает ноль, если процесс минимизации завершается без ошибки. Ненулевое значение указывает на ошибку.
 
@@ -76,6 +76,8 @@ math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate in
 <a id="method-capi_1dc3cc24d811870c"></a>
 ## `lbfgs_free`
 
+Освободите array переменных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -85,8 +87,6 @@ math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate in
 ```c
 void lbfgs_free ( lbfgsfloatval_t * x )
 ```
-
-Освободите array переменных.
 
 **Нативный результат:** `void`.
 
@@ -106,6 +106,8 @@ math\optimize\liblbfgs\lbfgs_free(input_x)
 <a id="method-capi_8e3faacc08ad183c"></a>
 ## `lbfgs_malloc`
 
+Выделите array для переменных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -117,11 +119,6 @@ math\optimize\liblbfgs\lbfgs_free(input_x)
 ```c
 lbfgsfloatval_t * lbfgs_malloc ( int n )
 ```
-
-Выделите array для переменных.
-
-Эта function выделяет array переменных для удобства function ::lbfgs; function требует array переменных, когда libLBFGS собирается с помощью процедур оптимизации SSE/SSE2 . Пользователю не обязательно использовать эту function для libLBFGS, созданного без оптимизации SSE/SSE2
-.
 
 **Нативный результат:** `lbfgsfloatval_t *`.
 
@@ -143,6 +140,14 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function выделяет array переменных для удобства function ::lbfgs; function требует array переменных, когда libLBFGS собирается с помощью процедур оптимизации SSE/SSE2 . Пользователю не обязательно использовать эту function для libLBFGS, созданного без оптимизации SSE/SSE2
+.
+
+</details>
+
 **Реализация C:** [lbfgs.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-227)
 
 Источник: [lbfgs.h:497](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L497) · [lbfgs.h:508](https://github.com/chokkan/liblbfgs/blob/5ad02fbefefdeff339ab03635e673571055a0644/include/lbfgs.h#L508)
@@ -152,6 +157,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_e3835af35a545eca"></a>
 ## `lbfgs_parameter_init`
+
+Инициализируйте parameter L-BFGS значениями по умолчанию.
 
 ### Аргументы
 
@@ -163,10 +170,6 @@ int: hasAddress address != 0
 void lbfgs_parameter_init ( lbfgs_parameter_t * param )
 ```
 
-Инициализируйте parameter L-BFGS значениями по умолчанию.
-
-Вызовите эту function, чтобы заполнить structure parameter значениями по умолчанию и при необходимости перезаписать значения parameter.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`lbfgs_parameter_init`](../math.lm2#L37765):**
@@ -174,6 +177,13 @@ void lbfgs_parameter_init ( lbfgs_parameter_t * param )
 ```lm2
 math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вызовите эту function, чтобы заполнить structure parameter значениями по умолчанию и при необходимости перезаписать значения parameter.
+
+</details>
 
 **Реализация C:** [lbfgs.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-244)
 
@@ -184,6 +194,8 @@ math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
 
 <a id="method-capi_e8f10d24b8998dfb"></a>
 ## `lbfgs_strerror`
+
+Получите строковое описание кода возврата lbfgs().
 
 ### Аргументы
 
@@ -196,8 +208,6 @@ math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
 ```c
 const char * lbfgs_strerror ( int err )
 ```
-
-Получите строковое описание кода возврата lbfgs().
 
 **Нативный результат:** `const char *`.
 

@@ -81,6 +81,8 @@ Source: [lmx_static_embeddings.h:47](https://github.com/michael0xf/LMX/blob/4398
 <a id="method-capi_1366d11eaa6d7b12"></a>
 ## `lmx_static_embeddings_encode_ids`
 
+Arithmetic mean of the rows selected by ids, optionally L2-normalized.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -98,7 +100,16 @@ Source: [lmx_static_embeddings.h:47](https://github.com/michael0xf/LMX/blob/4398
 lmx_embedding_status lmx_static_embeddings_encode_ids ( const lmx_embedding_table * table , const uint32_t * ids , size_t token_count , int normalize , float * output , size_t output_count )
 ```
 
-Arithmetic mean of the rows selected by ids, optionally L2-normalized.
+**Native result:** `lmx_embedding_status`.
+
+**Call shape [`lmx_static_embeddings_encode_ids`](../ml.lm2#L258):**
+
+```lm2
+ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 IDs are already tokenized and filtered by the caller. Repeated IDs count
 repeatedly. No unknown/special/pad token is treated specially here.
@@ -113,13 +124,7 @@ On a non-OK return, output contents are unspecified and must not be used.
 A double accumulator is used for the mean. Results are C floats,
 not a promise of bit-identical NumPy/Model2Vec inference.
 
-**Native result:** `lmx_embedding_status`.
-
-**Call shape [`lmx_static_embeddings_encode_ids`](../ml.lm2#L258):**
-
-```lm2
-ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
-```
+</details>
 
 **C implementation:** [lmx_static_embeddings.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-7)
 

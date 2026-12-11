@@ -156,6 +156,21 @@
   document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определите новую переменную.
+
+  Эта function добавляет новую переменную в открытый dataset или группу netCDF.
+  Он возвращает (в качестве argument) переменную ID, учитывая имя переменной netCDF ID,
+  , type переменной, количество измерений и список идентификаторов измерений.
+
+  nc_def_var_example Пример
+
+  Вот пример использования nc_def_var для создания переменной с именем rh type double с тремя измерениями, временем, широтой и долготой в новом dataset netCDF с именем foo.nc:
+
+  </details>
+
   **Реализация C:** [dvar.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-216)
 
   Источник: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L141) · [netcdf.h:1239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1239)
@@ -201,6 +216,13 @@
   document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вот пример использования nc_inq_var() для получения информации о переменной с именем rh в существующем dataset netCDF с именем foo.nc:
+
+  </details>
+
   **Реализация C:** [dvarinq.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-124)
 
   Источник: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L68) · [netcdf.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1246)
@@ -236,6 +258,13 @@
   ```lm2
   document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вот пример использования nc_inq_varid для определения ID переменной с именем rh в существующем dataset netCDF с именем foo.nc:
+
+  </details>
 
   **Реализация C:** [dvarinq.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-60)
 
@@ -403,6 +432,21 @@
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function изменяет имя переменной netCDF в открытом файле или группе netCDF. Вы не можете переименовать переменную, чтобы она имела имя любой существующей переменной.
+
+  Для классического format, format битового offset 64 и netCDF-4/HDF5  с классическим режимом, если новое имя длиннее старого, dataset netCDF должен находиться в режиме определения.
+
+  Для файлов netCDF-4/HDF5  переименование переменной изменяет порядок переменных в файле. Переименованная переменная становится последней переменной в файле.
+
+  nc_rename_var_example Пример
+
+  Вот пример использования nc_rename_var для переименования переменной rh в rel_hum в существующем dataset netCDF с именем foo.nc:
+
+  </details>
 
   **Реализация C:** [dvar.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-948)
 
@@ -700,6 +744,13 @@ ParallelLookup:
   document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Не реализовано в некоторых таблицах диспетчеризации.
+
+  </details>
+
   **Реализация C:** [dnotnc4.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-70)
 
   Источник: [dnotnc4.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L57) · [netcdf_dispatch.h.in:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L186)
@@ -880,6 +931,17 @@ ParallelLookup:
   document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function работает, даже если файлы имеют разные format (например, один netcdf classic, другой netcdf-4).
+
+  Если вы копируете в файл классической модели из файла netcdf-4, вы должны копировать переменную одного из шести type классической модели, и аналогично для атрибутов.
+
+  Для больших файлов netCDF-3  это может быть очень неэффективным способом копирования данных из одного файла в другой, поскольку добавление новой переменной в целевой файл может потребовать больше места в заголовке и, таким образом, привести к перемещению данных для других переменных в целевом файле. Это не проблема для файлов netCDF-4 , которые поддерживают эффективное добавление переменных без перемещения данных для других переменных.
+
+  </details>
+
   **Реализация C:** [dcopy.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=ru#line-282)
 
   Источник: [dcopy.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcopy.c#L253) · [netcdf.h:1271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1271)
@@ -899,6 +961,13 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 4.9.0
+
+  </details>
 
   **Реализация C:** [dfilter.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-390)
 
@@ -920,6 +989,15 @@ ParallelLookup:
   document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Включите сжатие bzip2 для переменной.
+
+  с: 4.9.0
+
+  </details>
+
   **Реализация C:** [dfilter.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-238)
 
   Источник: [dfilter.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L224) · [netcdf_filter.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L101)
@@ -935,8 +1013,10 @@ ParallelLookup:
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EBADID Плохой ID.
   ::NC_ENOTNC4 Это не файл netCDF-4 .
-  ::NC_ELATEDEF Эта переменная уже была предметом вызова nc_enddef.  В файлах netCDF-4  nc_enddef будет вызываться автоматически при чтении или записи любых данных. Если nc_enddef был вызван после вызова nc_def_var для переменной, невозможно установить фрагментирование для этой переменной.
-  ::NC_ENOTINDEFINE Не в режиме определения.  Это значение возвращается для файлов netCDF classic или 64-битового offset, а также для файлов netCDF-4 , когда они были созданы с flag ::NC_CLASSIC_MODEL с помощью nc_create().
+  ::NC_ELATEDEF Эта переменная уже была предметом вызова nc_enddef. В файлах netCDF-4  nc_enddef будет вызываться автоматически при чтении или записи любых данных. Если nc_enddef был вызван после вызова nc_def_var для переменной, невозможно установить фрагментирование для этой переменной.
+  ::NC_ENOTINDEFINE Не в режиме определения.
+
+  Это значение возвращается для файлов netCDF classic или 64-битового offset, а также для файлов netCDF-4 , когда они были созданы с flag ::NC_CLASSIC_MODEL с помощью nc_create().
   ::NC_EPERM Attempt создать object в файле, доступном read-only.
   ::NC_EBADCHUNK Возвращает значение, если размер фрагмента, указанный для переменной, больше длины измерений, связанных с переменной.
   ::NC_EVARSIZE Попытка компактного хранения для переменной, превышающей 64 KB.
@@ -984,6 +1064,31 @@ ParallelLookup:
   document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определите storage и, если используется фрагментированное storage, parameter фрагментирования для переменной.
+
+  В качестве storage можно установить NC_CONTIGUOUS, NC_COMPACT,  или NC_CHUNKED.
+
+  Непрерывное хранение означает, что переменная хранится в виде одного блока данных в файле. Это storage по умолчанию.
+
+  Компактное хранение означает, что переменная хранится в record заголовка файла. Это может дать большой выигрыш в производительности в системе HPC, на которой работает много процессоров. Компактное storage доступно только для переменных, данные которых имеют размер 64 KB  или меньше. Попытка включить компактное storage для слишком большой переменной приведет к ошибке ::NC_EVARSIZE.
+
+  Фрагментированное storage означает, что данные хранятся в виде блоков настраиваемого пользователем размера. Фрагментированное storage требуется для переменных с одним или несколькими неограниченными размерами, переменных, использующих сжатие, или любого другого фильтра.
+
+  Общий размер чанка должен быть меньше 4 GiB. То есть произведение всех размеров блоков и размера данных (или размера nc_vlen_t для type VLEN) должно быть меньше 4 GiB.
+
+  Эту function можно вызывать только после определения переменной, но до вызова nc_enddef. После того как parameter фрагментации установлены для переменной, их нельзя изменить.
+
+  nc_def_var_chunking_example Пример
+
+  В этом примере из libsrc4/tst_vars2.c размеры фрагментов устанавливаются с помощью nc_var_def_chunking и проверяются с помощью nc_var_inq_chunking.
+
+  Примечание. Скалярные переменные могут иметь storage NC_CONTIGUOUS или NC_COMPACT. Попытки установить фрагментацию скалярной переменной приведут к возврату ::NC_EINVAL. Только нескалярные переменные могут иметь фрагментирование.
+
+  </details>
+
   **Реализация C:** [dvar.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-732)
 
   Источник: [dvar.c:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L620) · [netcdf.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L987)
@@ -1006,7 +1111,9 @@ ParallelLookup:
   ::NC_EPERM — файл доступен read-only.
   ::NC_ESTRICTNC3 — попытка создать переменную type netCDF-4 в файле классической модели.
   ::NC_EHDFERR — уровень HDF5 вернул ошибку.
-  ::NC_EINVAL — недопустимые входные данные. Сжатие Deflate можно включить только при хранении переменной в формате NC_CHUNK.
+  ::NC_EINVAL — недопустимые входные данные.
+
+  Сжатие Deflate можно включить только при хранении переменной в формате NC_CHUNK.
 
   **Пример из документации:**
 
@@ -1054,6 +1161,40 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите параметры сжатия и перемешивания zlib для переменной в файле netCDF/HDF5 .
+
+  Эту function необходимо вызывать после nc_def_var и до nc_enddef или любых function, записывающих данные в файл.
+
+  Дефляция и перемешивание доступны только для файлов HDF5. Попытка установить их для файлов, отличных от HDF5, вернет ::NC_ENOTNC4.
+
+  Дефляция и перемешивание требуют фрагментированных данных. Если эта function вызывается для переменной со смежными данными, тогда данные изменяются на фрагментированные данные с размерами фрагментов по умолчанию. Используйте nc_def_var_chunking() для настройки производительности с помощью определяемых пользователем размеров фрагментов.
+
+  Если эта function вызывается для скалярной переменной, возвращается ::NC_EINVAL. Только фрагментированные переменные могут использовать фильтры.
+
+  Сжатие Zlib нельзя использовать со сжатием szip. Если эта function вызывается для переменной, для которой уже включено сжатие szip, возвращается ::NC_EINVAL.
+
+  nc_def_var_deflate_example Пример
+
+  Вот пример из /examples/C/simple_xy_nc4_wr.c использования nc_def_var_deflate для создания переменной, а затем включения фильтра случайного воспроизведения и сжатия.
+
+  Примечание. Параллельное чтение ввода-вывода работает со сжатыми данными. Параллельная запись ввода-вывода работает со сжатыми данными в netcdf-c-4.7.4  и более поздних версиях, используя hdf5-1.10.3  и более поздних версиях. Использование фильтра zlib, shuffle (или любого другого) требует коллективного доступа к переменной. Включение опустошения и/или перемешивания для переменной в файле, открытом для параллельного ввода-вывода, автоматически переключит доступ к этой переменной на коллективный доступ.
+
+  примечание: в руководстве HDF5 о перемешивании говорится следующее:
+
+  Фильтр перемешивания устраняет чересстрочную развертку блока данных, меняя порядок byte. Все byte из одной согласованной позиции каждого элемента данных помещаются вместе в один блок; все byte из второй согласованной позиции byte каждого элемента данных помещаются вместе во второй блок; и т. д. Например, для трех элементов данных байтового типа 4, хранящихся как 012301230123, при перетасовке данные будут переупорядочены как 000111222333. Это может быть ценным шагом в эффективном алгоритме сжатия, поскольку byte в каждой позиции byte часто тесно связаны друг с другом, и их объединение может увеличить степень сжатия.
+
+  Как подразумевалось выше, основная ценность фильтра перемешивания заключается в его скоординированном использовании с фильтром сжатия; он не обеспечивает сжатие данных при использовании отдельно. Когда фильтр перемешивания применяется к dataset непосредственно перед использованием фильтра сжатия, достигаемая степень сжатия часто превосходит коэффициент, достигнутый при использовании фильтра сжатия без фильтра перемешивания.
+
+  Примечание. flag перемешивания и сдувания неоднозначны.
+
+  В большинстве случаев, если flag перемешивания или сдувания равен нулю, это интерпретируется как означающее, что перетасовку или сдувание устанавливать не следует. Однако, если для переменной уже включено перемешивание или выкачивание, то неясно, означает ли нулевое значение flag оставить состояние как есть или это означает
+  что его следует отключить. Поскольку в настоящее время никакие другие фильтры невозможно отключить, здесь предполагается, что нулевое значение означает оставить состояние как есть.
+
+  </details>
 
   **Реализация C:** [dvar.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-463)
 
@@ -1106,6 +1247,23 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определите byte order переменной.
+
+  С помощью этой function byte order (т. е. byte order в integer) можно изменить для каждой переменной. По умолчанию byte order такой же, как byte order по умолчанию для платформы. Но с помощью nc_def_var_endianness для переменной можно явно установить byte order.
+
+  Внимание: эта function определяется только в том случае, если type переменной является atomic integer или type float.
+
+  Эту function можно вызывать только после определения переменной, но до вызова nc_enddef.
+
+  nc_def_var_endian_example Пример
+
+  В этом примере из libsrc4/tst_vars2.c создается переменная, и byte order устанавливается на ::NC_ENDIAN_BIG.
+
+  </details>
 
   **Реализация C:** [dvar.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-810)
 
@@ -1165,6 +1323,21 @@ ParallelLookup:
   document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите значение заполнения для переменной.
+
+  nc_def_var_fill_example Пример
+
+  В этом примере из libsrc4/tst_vars.c определена переменная и режим заполнения отключен. Затем nc_inq_fill() используется для проверки правильности настройки. Затем в переменную записываются некоторые данные. Поскольку записанные данные не охватывают всю переменную, пропущенные значения будут случайными. Если режим заполнения значений был включен, недостающие значения получат значение заполнения.
+
+  Примечание. Для format netCDF classic, 64-bit offset и CDF5 разрешено (но не является хорошей практикой) устанавливать значение заполнения после записи данных в переменную. В этом случае, если переменная не указана полностью (без пробелов в данных), любые существующие заполненные значения не будут распознаваться приложениями, читающими данные, как значения заполнения.
+
+  Лучше всего устанавливать значение заполнения после определения переменной, но до того, как в эту переменную будут записаны какие-либо данные. В файлах NetCDF-4 это обеспечивается библиотекой HDF5. Для файлов netCDF-4  возвращается ошибка, если пользователь пытается установить значение заполнения после записи данных в переменную.
+
+  </details>
+
   **Реализация C:** [dvar.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-311)
 
   Источник: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L229) · [netcdf.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L996)
@@ -1186,6 +1359,14 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определить новый фильтр переменных. Предполагается format HDF5 с использованием unsigned целых чисел.
+  Только переменные с фрагментированным storage могут использовать фильтры.
+
+  </details>
 
   **Реализация C:** [dfilter.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-126)
 
@@ -1212,6 +1393,20 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить контрольную сумму для переменной.
+
+  Эту function необходимо вызывать после nc_def_var и до nc_enddef или любых function, записывающих данные в файл.
+
+  Контрольные суммы требуют фрагментированных данных. Если эта function вызывается для переменной со смежными данными, тогда данные изменяются на фрагментированные данные с размерами фрагментов по умолчанию. Используйте nc_def_var_chunking() для настройки производительности с помощью определяемых пользователем размеров фрагментов.
+
+  Примечание. Параллельное чтение ввода-вывода работает с данными, закодированными fletcher32. Параллельная запись ввода-вывода работает с fletcher32 в netcdf-c-4.7.4
+   и более поздних версиях, используя hdf5-1.10.2  и более поздних версиях. Использование фильтра fletcher32 (или любого другого) требует использования коллективного доступа к переменной. Включение fletcher32 для переменной в файле, открытом для параллельного ввода-вывода, автоматически переключит доступ к этой переменной на коллективный доступ.
+
+  </details>
 
   **Реализация C:** [dvar.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-612)
 
@@ -1240,6 +1435,42 @@ ParallelLookup:
   document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Включите квантование для переменной.
+
+  Данные квантуются путем установки ненужных bit в нули или единицы, чтобы они могли хорошо сжиматься. BitGroom поочередно устанавливает bit в 1/0,
+  , в то время как BitRound и Granular BitRound (GBR) округляют (больше) bit до нуля. Квантование происходит с потерями (данные безвозвратно изменяются) и улучшает степень сжатия, обеспечиваемую последующим фильтром сжатия без потерь. Одно только квантование не уменьшит размер данных.
+  Также необходимо использовать сжатие без потерь, такое как zlib (см. nc_def_var_deflate()).
+
+  Производители больших dataset могут обнаружить, что использование квантования со сжатием приведет к значительному увеличению конечного размера данных.
+
+  Примечательной особенностью всех алгоритмов квантования является то, что данные впоследствии сохраняются в format IEEE754. Поэтому алгоритмы квантования ничего не делают при чтении данных.
+
+  Квантование доступно только для переменных type NC_FLOAT или NC_DOUBLE. Попытки установить квантование для других type переменных возвращают ошибку (NC_EINVAL).
+
+  К переменным, использующим квантование, будет добавлен атрибут с именем NC_QUANTIZE_[ALGORITHM_NAME]_ATT_NAME, , который будет содержать количество значащих цифр. Пользователи не должны удалять или изменять этот атрибут. Это единственная запись, к данным которой было применено квантование.
+
+  Квантование не применяется к значениям, равным значению атрибута _FillValue, если таковой имеется. Если атрибут _FillValue не установлен, квантование не применяется к значениям, соответствующим значению заполнения по умолчанию.
+
+  Квантование может применяться к скалярным переменным.
+
+  Когда преобразование type происходит во время записи, оно происходит до применения квантования. Например, если nc_put_var_double() вызывается для переменной type NC_FLOAT, для которой включено квантование, то данные сначала преобразуются из double в float, затем квантование применяется к значениям float.
+
+  Как и в случае с настройками сдувания, настройки квантования могут быть изменены только
+  изменено перед первым вызовом nc_enddef(). После вызова nc_enddef() для файла настройки квантования для любой переменной в файле не могут быть изменены.
+
+  Использование квантования полностью обратно совместимо с существующими версиями и пакетами, которые могут читать сжатые данные netCDF. Квантованная переменная доступна для чтения более старым версиям библиотек netCDF и netCDF-Java.
+
+  Дополнительные сведения о квантовании и фильтре BitGroom см. в `quantize`.
+
+  Примечание. Пользователям, плохо знакомым с квантованием, следует начать с Granular Bit Round, что обеспечивает наилучшее сжатие. Алгоритм Bit Groom не так эффективен при сжатии, но работает быстрее, чем Granular Bit Round. Алгоритм Bit Round принимает для обслуживания несколько bit, а не количество десятичных цифр, и предназначен для пользователей, которые уже выполняют некоторое побитовое квантование и хотят передать эту задачу библиотеке netCDF.
+
+  с: 4.9.0
+
+  </details>
+
   **Реализация C:** [dvar.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-563)
 
   Источник: [dvar.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L471) · [netcdf.h:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L949)
@@ -1266,6 +1497,27 @@ ParallelLookup:
   document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите параметры сжатия szip для переменной. Szip — это реализация расширенного алгоритма сжатия без потерь Райса; Сообщается, что он обеспечивает быстрое и эффективное сжатие. Szip доступен только для netCDF, если HDF5 был создан с поддержкой szip.
+
+  Сжатие SZIP нельзя применить к переменным любого определяемого пользователем type.
+
+  Если для переменной уже включено сжатие zlib, то эта function вернет ::NC_EINVAL.
+
+  Чтобы узнать настройки szip для переменной, используйте nc_inq_var_szip().
+
+  Примечание. parameter options_mask может быть либо ::NC_SZIP_EC (энтропийное кодирование), либо ::NC_SZIP_NN (ближайший сосед):
+  * method энтропийного кодирования лучше всего подходит для уже обработанных данных. method EC лучше всего работает для небольших чисел.
+  * method кодирования ближайшего соседа предварительно обрабатывает данные, а затем применяет method EC, как указано выше.
+
+  Дополнительные сведения о HDF5 и szip см. в https://support.hdfgroup.org/HDF5/doc/RM/RM_H5P.html#Property-SetSzip и https://support.hdfgroup.org/doc_resource/SZIP/index.html..
+
+  с: 4.0.0
+
+  </details>
+
   **Реализация C:** [dvar.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-868)
 
   Источник: [dvar.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L818) · [netcdf.h:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L970)
@@ -1285,6 +1537,15 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Включите сжатие Zstandard для переменной.
+
+  с: 4.9.0
+
+  </details>
 
   **Реализация C:** [dfilter.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-310)
 
@@ -1330,6 +1591,13 @@ ParallelLookup:
   document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 4.9.0
+
+  </details>
+
   **Реализация C:** [dfilter.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-442)
 
   Источник: [dfilter.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L419) · [netcdf_filter.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L111)
@@ -1349,6 +1617,13 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 4.9.0
+
+  </details>
 
   **Реализация C:** [dfilter.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-271)
 
@@ -1408,6 +1683,13 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  nc_inq_var_chunking_example Пример
+
+  </details>
 
   **Реализация C:** [dvarinq.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-466)
 
@@ -1499,6 +1781,14 @@ ParallelLookup:
   document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите первый фильтр (если есть), связанный с переменной.
+  Предполагается format HDF5 с использованием unsigned int.
+
+  </details>
+
   **Реализация C:** [dfilter.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-167)
 
   Источник: [dfilter.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L139) · [netcdf.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1017)
@@ -1521,6 +1811,14 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите набор фильтров (если есть), связанных с переменной.
+  Предполагается format HDF5 с использованием unsigned целых чисел.
+
+  </details>
 
   **Реализация C:** [dfilter.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-59)
 
@@ -1545,6 +1843,14 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите информацию о параметрах фильтра (если есть), связанного с переменной и с указанным идентификатором.
+  Предполагается format HDF5 с использованием unsigned целых чисел.
+
+  </details>
 
   **Реализация C:** [dfilter.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-95)
 
@@ -1589,6 +1895,13 @@ ParallelLookup:
   document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 4.9.0
+
+  </details>
+
   **Реализация C:** [dvarinq.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-546)
 
   Источник: [dvarinq.c:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L530) · [netcdf.h:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L955)
@@ -1631,6 +1944,13 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 4.9.0
+
+  </details>
 
   **Реализация C:** [dfilter.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-348)
 
@@ -1680,6 +2000,21 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Измените настройки cache для фрагментированной переменной. Эта function позволяет пользователям контролировать объем memory, используемой в cache фрагментов для каждой переменной на уровне HDF5. Изменение cache фрагментов действует только до тех пор, пока файл не будет закрыт. После повторного открытия cache переменных фрагментов возвращается к значению по умолчанию.
+
+  Текущие настройки cache для каждой переменной можно получить с помощью nc_get_var_chunk_cache().
+
+  Значения по умолчанию для этих параметров можно изменить для всего файла с помощью nc_set_chunk_cache().
+
+  nc_def_var_chunk_cache_example Example.
+
+  В этом примере из nc_test4/tst_coords.c определена переменная, и для этой переменной изменяются настройки cache фрагментов.
+
+  </details>
 
   **Реализация C:** [dvar.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1398)
 
@@ -1742,6 +2077,15 @@ ParallelLookup:
   ```lm2
   document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  nc_var_par_access_example Пример
+
+  Вот пример из example/C/parallel_vara.c, который меняет параллельный доступ к переменной и затем записывает в нее.
+
+  </details>
 
   **Реализация C:** [dparallel.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-381)
 

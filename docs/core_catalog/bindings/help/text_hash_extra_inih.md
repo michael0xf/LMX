@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_a7d97347b980a1f3"></a>
 ## `ini_parse`
 
+Parse given INI-style file. May have [section]s, name=value pairs (whitespace stripped), and comments starting with ';' (semicolon). Section is "" if name=value pair parsed before any section heading. name:value pairs are also supported as a concession to Python's configparser.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -50,7 +52,16 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 INI_API int ini_parse ( const char * filename , ini_handler handler , void * user )
 ```
 
-Parse given INI-style file. May have [section]s, name=value pairs (whitespace stripped), and comments starting with ';' (semicolon). Section is "" if name=value pair parsed before any section heading. name:value pairs are also supported as a concession to Python's configparser.
+**Native result:** `int`.
+
+**Call shape [`ini_parse`](../document.lm2#L22729):**
+
+```lm2
+document\config\inih\ini_parse(input_filename input_handler input_user)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 For each name=value pair parsed, call handler function with given user
 pointer as well as section, name, and value (data only valid for duration
@@ -62,13 +73,7 @@ stop on first error), -1 on file open error, -2 on memory allocation error
 
 See documentation in header file.
 
-**Native result:** `int`.
-
-**Call shape [`ini_parse`](../document.lm2#L22729):**
-
-```lm2
-document\config\inih\ini_parse(input_filename input_handler input_user)
-```
+</details>
 
 **C implementation:** [ini.c:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-280)
 
@@ -79,6 +84,8 @@ Source: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 
 <a id="method-capi_9a260b6f922c351c"></a>
 ## `ini_parse_file`
+
+Same as ini_parse(), but takes a FILE* instead of filename. This doesn't close the file when it's finished -- the caller must do that.
 
 ### Arguments
 
@@ -94,10 +101,6 @@ Source: [ini.c:279](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 INI_API int ini_parse_file ( FILE * file , ini_handler handler , void * user )
 ```
 
-Same as ini_parse(), but takes a FILE* instead of filename. This doesn't close the file when it's finished -- the caller must do that.
-
-See documentation in header file.
-
 **Native result:** `int`.
 
 **Call shape [`ini_parse_file`](../document.lm2#L22796):**
@@ -105,6 +108,13 @@ See documentation in header file.
 ```lm2
 document\config\inih\ini_parse_file(input_file input_handler input_user)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+See documentation in header file.
+
+</details>
 
 **C implementation:** [ini.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-273)
 
@@ -115,6 +125,8 @@ Source: [ini.c:272](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 
 <a id="method-capi_40fc52218d9c1768"></a>
 ## `ini_parse_stream`
+
+Same as ini_parse(), but takes an ini_reader function pointer instead of filename. Used for implementing custom or string-based I/O (see also ini_parse_string).
 
 ### Arguments
 
@@ -131,10 +143,6 @@ Source: [ini.c:272](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 INI_API int ini_parse_stream ( ini_reader reader , void * stream , ini_handler handler , void * user )
 ```
 
-Same as ini_parse(), but takes an ini_reader function pointer instead of filename. Used for implementing custom or string-based I/O (see also ini_parse_string).
-
-See documentation in header file.
-
 **Native result:** `int`.
 
 **Call shape [`ini_parse_stream`](../document.lm2#L22780):**
@@ -142,6 +150,13 @@ See documentation in header file.
 ```lm2
 document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+See documentation in header file.
+
+</details>
 
 **C implementation:** [ini.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-95)
 
@@ -152,6 +167,8 @@ Source: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176
 
 <a id="method-capi_1117ef09b39579e4"></a>
 ## `ini_parse_string`
+
+Same as ini_parse(), but takes a zero-terminated string with the INI data instead of a file. Useful for parsing INI data from a network socket or which is already in memory.
 
 ### Arguments
 
@@ -167,10 +184,6 @@ Source: [ini.c:94](https://github.com/benhoyt/inih/blob/18d8e283993c752731d31176
 INI_API int ini_parse_string ( const char * string , ini_handler handler , void * user )
 ```
 
-Same as ini_parse(), but takes a zero-terminated string with the INI data instead of a file. Useful for parsing INI data from a network socket or which is already in memory.
-
-See documentation in header file.
-
 **Native result:** `int`.
 
 **Call shape [`ini_parse_string`](../document.lm2#L22744):**
@@ -178,6 +191,13 @@ See documentation in header file.
 ```lm2
 document\config\inih\ini_parse_string(input_string input_handler input_user)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+See documentation in header file.
+
+</details>
 
 **C implementation:** [ini.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-321)
 
@@ -188,6 +208,8 @@ Source: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 
 <a id="method-capi_9e33c6ee265ffd85"></a>
 ## `ini_parse_string_length`
+
+Same as ini_parse_string(), but takes a string and its length, avoiding strlen(). Useful for parsing INI data from a network socket or which is already in memory, or interfacing with C++ std::string_view.
 
 ### Arguments
 
@@ -203,10 +225,6 @@ Source: [ini.c:320](https://github.com/benhoyt/inih/blob/18d8e283993c752731d3117
 ```c
 INI_API int ini_parse_string_length ( const char * string , size_t length , ini_handler handler , void * user )
 ```
-
-Same as ini_parse_string(), but takes a string and its length, avoiding strlen(). Useful for parsing INI data from a network socket or which is already in memory, or interfacing with C++ std::string_view.
-
-See documentation in header file.
 
 **Native result:** `int`.
 
@@ -229,6 +247,13 @@ if: status > 0
 ```
 
 Success returns 0. A positive result identifies a line with an error. A negative result indicates a failure during reading or processing.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+See documentation in header file.
+
+</details>
 
 **C implementation:** [ini.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.c&lang=en#line-326)
 

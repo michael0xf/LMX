@@ -4,19 +4,15 @@ Each section illustrates a way to organize a program. Follow the calls and compa
 
 ## Reading the examples
 
-Each example is an independent program. A callable's DATA is its actual parent. A method need not use every field of the group's DATA. `@: selected method` stores a method reference; `selected()` invokes it. A named `Name :: DATA` requirement is used when a separately declared positional signature is part of the task.
+Each example is an independent program. Its external invocation is shown beside the result. First locate the structure holding the data, then follow how its methods read and change those fields.
 
-**Receiver-side dynamic binding.** An unmarked declaration uses its ordinary own or lexical context. Only a receiving `dynamic` declaration enables same-named caller fields to take precedence over lexical sources; reading and autofill need no modifier on the caller field. A dynamic write to the selected caller place additionally requires that source field to be declared `dynamic` and must satisfy the ordinary write, admission, const/immutable and lifetime rules for that selected place. This permission neither changes an own place into an alias nor adds copy-back; explicit paths/references retain ordinary access rules. `dynamic: int: x` declares a typed input or local, and `dynamic: x` is a full declaration with a computed type. There is no separate unmarked declaration form with a computed type. In a callable's DATA either form contributes an ordinary formal argument; in CODE it creates an own local place. An own place receives an explicit actual, its ready/default description, or permitted autofill without becoming an alias. An external reference to a dynamic declaration in a lexical ancestor retains the ordinary caller-place and transitive-fallback rules. Ready own defaults are retained unless explicitly replaced. These examples pass ordinary helper inputs and mutable state explicitly; Visitor deliberately demonstrates receiving contextual declarations. [The common binding rule](../LMX_semantics.en.md#dynamic-lexical-overlay)
+A method's parent structure is its DATA; the method body is CODE. DATA contains shared fields and the `return` description. CODE locals belong to an individual call. The [binding rules](../LMX_semantics.en.md#retained-data-frame) explain how long shared data remains available.
 
-**DATA frames and CODE locals.** A method is a CODE Structure contained in DATA; there are no lexical function declarations inside executing CODE. A call reuses the already active frame of its exact DATA owner, including a sibling method with the same DATA and recursion; it creates a new DATA frame when none is active. CODE locals, control and result belong to the individual call. Every entry performs the full argument, binding and admission mechanism: an explicit actual updates the shared place, while omission keeps its ready retained value without restarting a default. Writes are visible directly, without restoration or copy-back on return. Active DATA frames remain available through arbitrary lexical depth; traversing inactive intermediate DATA does not activate it. Non-dynamic CODE locals are not captured, and a returned CODE reference alone does not preserve an exited frame. [Retained DATA frames](../LMX_semantics.en.md#retained-data-frame)
+A reference allows an action to be selected while the program runs. `@: selected @twice` stores the method, `selected := @thrice` changes the choice, and `selected(...)` invokes it. [References and signatures](../LMX_semantics.en.md#fn-signature).
 
-`node\` selects lexical stored data; it is not a parent operator. Explicit paths are used for state that must survive separate calls. `copy` and `merge` copy source graph material under their respective contracts. A local working value and stored graph data are distinct. Data overlays provide the settings of the copy. Activation-local values do not enter the copy automatically.
+Indentation establishes nesting. A blank line closes the open ordinary blocks to the root; `---` can explicitly end an inner structure while its enclosing structure continues. Blank lines in the listings therefore have meaning. [Block boundaries](../LMX_grammar.en.md#levels).
 
-A physical blank line closes the entire root syntax block. An inner `---` may mark an explicit boundary while the enclosing structure continues. An ordinary decrease to an established indentation level needs no closing word or fence, including a decrease through several levels. `return` acts at its written DATA or CODE position and is never a trailer. EOF can close the final block.
-
-[Binding rules](../LMX_semantics.en.md#binding-places) · [Import](../LMX_semantics.en.md#import-receiver) · [Block boundaries](../LMX_grammar.en.md#levels) · [Operand contract](../LMX_semantics.en.md#operand-receiver)
-
-A binary operator binds one left and one right occurrence. In `(a b) op (c d)`, each side remains a separate group that the method consumes according to its contract. An array `S` retains its boundary inside an expression: `1 + 2 + S + 4` groups as `1 + 2 + (contents of S) + 4`. With `S1: 3` and `S2: 5`, `1 + 2 + S1 S2 + 4` contains two Expressions and produces the LMX group `(6 9)`. Every group is itself LMX: both a structure and an array. When evaluating an Expression, the runtime removes single-element wrappers: `(((1)))` → `1`, `(((1 2 3)))` → `(1 2 3)`. The graph retains all Structures as written; nothing is unwrapped in it. Grouping does not execute undemanded arguments or replay effects; the consumer determines whether to read a value, a place or an unevaluated form. The target method's DATA is established before argument binding. [Common algorithm](../EXPRESSION_GROUPING.md).
+The remaining techniques are explained beside the examples that use them.
 
 ## Comparison table
 
@@ -64,7 +60,9 @@ Demo:
 
 Both get calls return the same Settings. The direct write through first changes its field, so second reads 7. Each demo explicitly writes 7, making repeated runs deterministic. An additional check writes through the second reference and reads through the first.
 
-Uniqueness is scoped to one provider in one serial execution context; in LMX this is one Message. The example supplies one object rather than forbidding a user from deliberately constructing or copying another object. Cross-process uniqueness and concurrent initialization are outside the scenario. Rust represents the context with thread_local; cloning Rc copies the reference, not Settings, and Cell provides the mutable scalar without locks. The other programs likewise operate in one serial context.
+This scenario provides one object within one serial execution context; in LMX, that context is one `Message`. Repeated requests to the same provider share the object. A caller can still explicitly create or copy other settings. Cross-process uniqueness and concurrent initialization need a separate design.
+
+The Rust comparison uses `thread_local` for the same scope. Cloning `Rc` creates another reference to the settings, while `Cell` permits changes to the numeric field without locking in this serial scenario.
 
 **LMX: 141** non-whitespace characters. [Eight-language comparison](19_singleton_comparison.md).
 
@@ -115,19 +113,21 @@ Client:
     demo:
         return: render(factory := @Light) + render(factory := @Dark)
 ```
-Each factory method explicitly groups its merge stream before returning one product. The factory DATA is not a source of that composition.
+`derive` creates a product from the chosen prototype and its configuration fields. The button and frame each receive their own `value`; the factory data is used to calculate these values.
 
 **Invocation:** `Client\demo()`. **Expected result: 33.**
 
 Client\render(factory := @Light) obtains button 1 and frame 10; Frame.render calls Button.render and returns 11. The same Client\render(factory := @Dark) obtains 2 and 20 and returns 22. One factory argument selects the family, and both products are created through it. Repeated factory-method calls produce independent products.
 
-Two configuration families and two product roles; the selected factory and the consumer’s workflow keep the family consistent. Products share a representation and differ in configuration, so this scenario needs no LightButton/DarkButton subclasses. No language here forbids a caller from deliberately mixing families. This does not compare GUI libraries or automatic proofs of compatibility. C++ expresses the factory interface with two function pointers, preserving the same runtime choice of family.
+The construction process keeps the family consistent: the consumer obtains both products from one factory. Buttons and frames share a representation, and the themes differ in configuration. This design does not prevent a consumer from deliberately mixing products from different factories.
+
+The comparison therefore focuses on selecting a family while the program runs. In C++, two function pointers represent the factory interface and serve the same roles as the LMX methods `button` and `frame`.
 
 **LMX: 433** non-whitespace characters. [Eight-language comparison](20_abstract_factory_comparison.md).
 
 [Refactoring.Guru — Abstract Factory](https://refactoring.guru/design-patterns/abstract-factory) · [Refactoring.Guru — Abstract Factory in Python](https://refactoring.guru/design-patterns/abstract-factory/python/example)
 
-The direct derive receiver is part of the current core and performs the same merge composition. All fields and both product families remain. The procedural form below uses the same core; the full receiver definition is linked in the comparison.
+The form below expresses the same construction through `merge`: it combines a prototype with configuration fields and groups the result into one returned product. Both families and their fields remain the same. The comparison file includes the full `derive` definition.
 
 ### Procedural equivalent — excluded from the primary count
 
@@ -323,7 +323,9 @@ operands:
 
 `calculate(2)` evaluates `(2 + 3) + 2 = 7`; `calculate(5)` evaluates `(5 + 3) + 5 = 13`; `demo` adds the results. Both methods use the nested `example` group as DATA. That group sees `add` lexically, so no separate import is needed. The DATA of `add` itself is `operands`.
 
-The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
+`sys\OPERANDS_TEMPLATE` declares the arguments of a two-sided operator: `left`, `depth` and `right`. The body of `add` reads the values `\left` and `\right` and sums them. `PRIORITY` determines grouping order, while `return` describes the result.
+
+A whole group can be an argument: in `(a b) op (c d)`, the operator receives two groups and decides how to read them. Occurrences are selected before their demanded values are evaluated. This also allows an operation to receive a writable place or an unevaluated form. [Operator rules](../EXPRESSION_GROUPING.md).
 
 ### Kernel template — explanatory code excluded from the count
 
@@ -339,8 +341,6 @@ sys:
 The template uses general `@` references rather than constraining the arguments to `int`. Inside `sys`, the priority method is available as `priority("+")`. The template supplies no `return`: the concrete result is declared once in the application's `operands` as `return: int`. No repeated DATA declaration needs overriding, and no special copy rule is introduced.
 
 The application count includes the line that uses the template. Its definition belongs to the kernel and is excluded just as Python's and other languages' standard-library internals are excluded. It is shown here to make the origins of `left`, `right`, and the settings visible.
-
-The actual DATA selects the operator: check bilateral `left`, `depth`, `right` before unilateral `depth`, `right` or `left`, `depth`. `right` is one argument, including a whole group. Grouping selects occurrences without execution; the operation consumes a value, place or unevaluated source under its own contract. `\left` and `\right` read demanded values; `sys\eval` explicitly evaluates a source occurrence. `PRIORITY` remains a ready property and the concrete operation owns its result declaration. [Current contract](../EXPRESSION_GROUPING.md).
 
 **LMX: 156** non-whitespace characters, **266** characters including whitespace/LF, **12** lines. **Python: 185** non-whitespace characters. LMX is **14.05%** shorter by the primary metric in this pair. [Eight-language comparison](23_interpreter_comparison.md).
 

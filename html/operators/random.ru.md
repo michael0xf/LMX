@@ -82,6 +82,21 @@ HighestBitExample:
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Повторное использование начального числа приведет к тому, что SDL_rand() повторит тот же stream чисел 'random'.
+
+  безопасность thread: этот вызов следует вызывать в том же thread, который вызывает SDL_rand().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_rand
+  са: SDL_rand_bits
+  са: SDL_randf
+
+  </details>
+
   **Реализация C:** [SDL_random.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=ru#line-28)
 
   Источник: [SDL_stdinc.h:4284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4284) · [SDL_stdinc.h:4302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4302)
@@ -519,6 +534,28 @@ HighestBitExample:
   random\sdl\rand(input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используемый method быстрее и качественнее, чем `rand() % n`. Шансы составляют примерно 99.9% даже для n = 1 миллиона. Равномерность лучше при меньшем n и намного хуже, когда n увеличивается.
+
+  Пример: для имитации d6 используйте `SDL_rand(6) + 1`. +1 преобразует 0..5  в 1..6
+
+  . Если вы хотите сгенерировать псевдослучайное число в полном диапазоне Sint32, вам следует использовать: (Sint32)SDL_rand_bits()
+
+  Если вам нужен воспроизводимый вывод, обязательно сначала инициализируйте с помощью SDL_srand().
+
+  Нет никаких гарантий относительно качества полученной случайной последовательности, и ее не следует использовать в целях безопасности (криптография, пароли) или там, где на кону стоят деньги (лутбоксы, казино). Существует множество библиотек случайных чисел с различными характеристиками, и вам следует выбрать одну из них, отвечающую любым серьезным потребностям.
+
+  потокобезопасность: все вызовы должны выполняться из одного thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_srand
+  са: SDL_randf
+
+  </details>
+
   **Реализация C:** [SDL_random.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=ru#line-37)
 
   Источник: [SDL_stdinc.h:4304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4304) · [SDL_stdinc.h:4336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4336)
@@ -538,6 +575,23 @@ HighestBitExample:
   ```lm2
   random\sdl\rand_bits()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вероятно, вы захотите использовать SDL_rand(), чтобы получить вместо этого псевдослучайное число.
+
+  Нет никаких гарантий относительно качества полученной случайной последовательности, и ее не следует использовать в целях безопасности (криптография, пароли) или там, где на кону стоят деньги (лутбоксы, казино). Существует множество библиотек случайных чисел с различными характеристиками, и вам следует выбрать одну из них, отвечающую любым серьезным потребностям.
+
+  потокобезопасность: все вызовы должны выполняться из одного thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_rand
+  са: SDL_randf
+  са: SDL_srand
+
+  </details>
 
   **Реализация C:** [SDL_random.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=ru#line-55)
 
@@ -559,6 +613,22 @@ HighestBitExample:
   random\sdl\rand_bits_r(input_state)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скорее всего, вы захотите использовать SDL_rand_r(), чтобы получить вместо этого псевдослучайное число.
+
+  Нет никаких гарантий относительно качества полученной случайной последовательности, и ее не следует использовать в целях безопасности (криптография, пароли) или там, где на кону стоят деньги (лутбоксы, казино). Существует множество библиотек случайных чисел с различными характеристиками, и вам следует выбрать одну из них, отвечающую любым серьезным потребностям.
+
+  thread-safe: эта function является thread-safe, пока pointer состояния не используется совместно между thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_rand_r
+  са: SDL_randf_r
+
+  </details>
+
   **Реализация C:** [SDL_random.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=ru#line-64)
 
   Источник: [SDL_stdinc.h:4446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4446) · [SDL_stdinc.h:4469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4469)
@@ -578,6 +648,27 @@ HighestBitExample:
   ```lm2
   random\sdl\rand_r(input_state input_n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используемый method быстрее и качественнее, чем `rand() % n`. Шансы составляют примерно 99.9% даже для n = 1 миллиона. Равномерность лучше при меньшем n и намного хуже при увеличении n.
+
+  Пример: для имитации d6 используйте `SDL_rand_r(state, 6) + 1`. +1 преобразует 0..5  в 1..6
+
+  . Если вы хотите сгенерировать псевдослучайное число в полном диапазоне Sint32, вам следует использовать: (Sint32)SDL_rand_bits_r(state)
+
+  Нет никаких гарантий относительно качества полученной случайной последовательности, и ее не следует использовать в целях безопасности (криптография, пароли) или там, где на кону стоят деньги (лутбоксы, казино). Существует множество библиотек случайных чисел с различными характеристиками, и вам следует выбрать одну из них, отвечающую любым серьезным потребностям.
+
+  thread-safe: эта function является thread-safe, пока pointer состояния не используется совместно между thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_rand
+  са: SDL_rand_bits_r
+  са: SDL_randf_r
+
+  </details>
 
   **Реализация C:** [SDL_random.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=ru#line-91)
 
@@ -2166,6 +2257,22 @@ FirstDraw:
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вам нужен воспроизводимый вывод, обязательно сначала инициализируйте с помощью SDL_srand().
+
+  Нет никаких гарантий относительно качества полученной случайной последовательности, и ее не следует использовать в целях безопасности (криптография, пароли) или там, где на кону стоят деньги (лутбоксы, казино). Существует множество библиотек случайных чисел с различными характеристиками, и вам следует выбрать одну из них, отвечающую любым серьезным потребностям.
+
+  потокобезопасность: все вызовы должны выполняться из одного thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_srand
+  са: SDL_rand
+
+  </details>
+
   **Реализация C:** [SDL_random.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=ru#line-46)
 
   Источник: [SDL_stdinc.h:4338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4338) · [SDL_stdinc.h:4359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4359)
@@ -2185,6 +2292,23 @@ FirstDraw:
   ```lm2
   random\sdl\randf_r(input_state)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вам нужен воспроизводимый вывод, обязательно сначала инициализируйте с помощью SDL_srand().
+
+  Нет никаких гарантий относительно качества полученной случайной последовательности, и ее не следует использовать в целях безопасности (криптография, пароли) или там, где на кону стоят деньги (лутбоксы, казино). Существует множество библиотек случайных чисел с различными характеристиками, и вам следует выбрать одну из них, отвечающую любым серьезным потребностям.
+
+  thread-safe: эта function является thread-safe, пока pointer состояния не используется совместно между thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_rand_bits_r
+  са: SDL_rand_r
+  са: SDL_randf
+
+  </details>
 
   **Реализация C:** [SDL_random.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_random.c&lang=ru#line-110)
 
@@ -3762,6 +3886,15 @@ FirstDraw:
   random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
+
+  Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
+
+  </details>
+
   **Реализация C:** [pcg-advance-16.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-16.c&lang=ru#line-44)
 
   Источник: [pcg-advance-16.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/src/pcg-advance-16.c#L33) · [pcg_variants.h:392](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L392)
@@ -3779,6 +3912,15 @@ FirstDraw:
   ```lm2
   random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
+
+  Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
+
+  </details>
 
   **Реализация C:** [pcg-advance-32.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-32.c&lang=ru#line-44)
 
@@ -3798,6 +3940,15 @@ FirstDraw:
   random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
+
+  Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
+
+  </details>
+
   **Реализация C:** [pcg-advance-64.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-64.c&lang=ru#line-44)
 
   Источник: [pcg-advance-64.c:33](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/src/pcg-advance-64.c#L33) · [pcg_variants.h:396](https://github.com/imneme/pcg-c/blob/83252d9c23df9c82ecb42210afed61a7b42402d7/include/pcg_variants.h#L396)
@@ -3815,6 +3966,17 @@ FirstDraw:
   ```lm2
   random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Многоступенчатые function продвижения (переход вперед, возврат назад)
+
+  Используемый здесь method основан на книге Брауна «Генерация случайных чисел с произвольным stride», Труды Американского ядерного общества (ноябрь 1994).  Алгоритм очень похож на быстрое возведение в степень.
+
+  Несмотря на то, что дельта — это integer без знака, мы можем передать integer со знаком, чтобы вернуться назад, оно будет просто "the long way round".
+
+  </details>
 
   **Реализация C:** [pcg-advance-8.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-advance-8.c&lang=ru#line-44)
 
@@ -4758,6 +4920,13 @@ BitWidth:
   random\mbedtls\mbedtls_entropy_gather(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  thread-safe оболочка для entropy_gather_internal()
+
+  </details>
+
   **Реализация C:** [entropy.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-249)
 
   Источник: [entropy.c:246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/entropy.c#L246) · [entropy.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L165)
@@ -4816,6 +4985,15 @@ BitWidth:
   random\mbedtls\mbedtls_entropy_self_test(input_verbose)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот модуль самотестирования также вызывает энтропийное самотестирование mbedtls_entropy_source_self_test();
+
+  Фактическое качество энтропии сложно проверить, но мы можем, по крайней мере, проверить, что function не вызывают ошибок и записывают в buffer правильный объем данных.
+
+  </details>
+
   **Реализация C:** [entropy.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-603)
 
   Источник: [entropy.c:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/entropy.c#L598) · [entropy.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/entropy.h#L242)
@@ -4835,6 +5013,20 @@ BitWidth:
   ```lm2
   random\mbedtls\mbedtls_entropy_source_self_test(input_verbose)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверяет целостность аппаратного источника энтропии, предоставляемого function «mbedtls_hardware_poll()».
+
+  Обратите внимание, что это единственный аппаратный источник энтропии, известный во время компоновки, и другие источники энтропии, настроенные динамически во время выполнения с помощью function mbedtls_entropy_add_source(), не будут проверяться.
+
+  Тест, позволяющий убедиться, что источники энтропии работают правильно и нет явного сбоя. Тест выполняет следующие проверки:
+  - Источник энтропии не предоставляет только 0 (все bit не установлены) или 1 (все bit установлены).
+  - Источник энтропии не предоставляет значения в шаблоне. Поскольку оборудование может предоставлять данные произвольной длины, эта проверка дважды опрашивает источник энтропии оборудования и сравнивает результаты, чтобы убедиться, что они не равны.
+  — error code, возвращаемый источником энтропии, не является ошибкой.
+
+  </details>
 
   **Реализация C:** [entropy.c:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-550)
 

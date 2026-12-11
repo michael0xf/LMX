@@ -53,6 +53,8 @@ OptionCount:
 <a id="method-capi_d8a3397a06caea26"></a>
 ## `lmx_sokol_compiled_backend`
 
+Скомпилированный API, доступный для запроса до того, как хост создаст context/устройство. Вместо этого восходящий sg_query_backend() описывает инициализированное состояние sg_setup.
+
 ### Аргументы
 
 Без аргументов.
@@ -62,8 +64,6 @@ OptionCount:
 ```c
 sg_backend lmx_sokol_compiled_backend ( void )
 ```
-
-Скомпилированный API, доступный для запроса до того, как хост создаст context/устройство. Вместо этого восходящий sg_query_backend() описывает инициализированное состояние sg_setup.
 
 **Нативный результат:** `sg_backend`.
 
@@ -83,6 +83,8 @@ image\gpu\sokol\lmx_sokol_compiled_backend()
 <a id="method-capi_ea5fcb05c0ab645d"></a>
 ## `sapp_acquire_swapchain`
 
+получить информацию о цепочке обмена для следующего прохода рендеринга цепочки обмена, вызывать ровно один раз за frame
+
 ### Аргументы
 
 Без аргументов.
@@ -92,8 +94,6 @@ image\gpu\sokol\lmx_sokol_compiled_backend()
 ```c
 SOKOL_APP_API_DECL sapp_swapchain sapp_acquire_swapchain ( void )
 ```
-
-получить информацию о цепочке обмена для следующего прохода рендеринга цепочки обмена, вызывать ровно один раз за frame
 
 **Нативный результат:** `sapp_swapchain`.
 
@@ -113,6 +113,8 @@ image\gpu\sokol\sapp_acquire_swapchain()
 <a id="method-capi_0dc38fbfb164aaeb"></a>
 ## `sapp_android_get_native_activity`
 
+Android: получить собственный handle активности
+
 ### Аргументы
 
 Без аргументов.
@@ -122,8 +124,6 @@ image\gpu\sokol\sapp_acquire_swapchain()
 ```c
 SOKOL_APP_API_DECL const void * sapp_android_get_native_activity ( void )
 ```
-
-Android: получить собственный handle активности
 
 **Нативный результат:** `const void *`.
 
@@ -143,6 +143,8 @@ image\gpu\sokol\sapp_android_get_native_activity()
 <a id="method-capi_1caa34253c77e7de"></a>
 ## `sapp_android_get_native_window`
 
+Android: получить собственный window handle
+
 ### Аргументы
 
 Без аргументов.
@@ -152,8 +154,6 @@ image\gpu\sokol\sapp_android_get_native_activity()
 ```c
 SOKOL_APP_API_DECL const void * sapp_android_get_native_window ( void )
 ```
-
-Android: получить собственный window handle
 
 **Нативный результат:** `const void *`.
 
@@ -173,6 +173,8 @@ image\gpu\sokol\sapp_android_get_native_window()
 <a id="method-capi_4280226fe6e1f2d1"></a>
 ## `sapp_bind_mouse_cursor_image`
 
+свяжите собственное изображение курсора мыши с записью перечисления sapp_mouse_cursor
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -185,8 +187,6 @@ image\gpu\sokol\sapp_android_get_native_window()
 ```c
 SOKOL_APP_API_DECL sapp_mouse_cursor sapp_bind_mouse_cursor_image ( sapp_mouse_cursor cursor , const sapp_image_desc * desc )
 ```
-
-свяжите собственное изображение курсора мыши с записью перечисления sapp_mouse_cursor
 
 **Нативный результат:** `sapp_mouse_cursor`.
 
@@ -206,6 +206,8 @@ image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
 <a id="method-capi_20d3718a1efdda46"></a>
 ## `sapp_cancel_quit`
 
+отменить ожидающий выход (когда получен SAPP_EVENTTYPE_QUIT_REQUESTED)
+
 ### Аргументы
 
 Без аргументов.
@@ -213,8 +215,6 @@ image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
 ```c
 SOKOL_APP_API_DECL void sapp_cancel_quit ( void )
 ```
-
-отменить ожидающий выход (когда получен SAPP_EVENTTYPE_QUIT_REQUESTED)
 
 **Нативный результат:** `void`.
 
@@ -234,6 +234,8 @@ image\gpu\sokol\sapp_cancel_quit()
 <a id="method-capi_c82c74ae38032841"></a>
 ## `sapp_color_format`
 
+получить format пикселей цветового framebuffer по умолчанию
+
 ### Аргументы
 
 Без аргументов.
@@ -243,8 +245,6 @@ image\gpu\sokol\sapp_cancel_quit()
 ```c
 SOKOL_APP_API_DECL sapp_pixel_format sapp_color_format ( void )
 ```
-
-получить format пикселей цветового framebuffer по умолчанию
 
 **Нативный результат:** `sapp_pixel_format`.
 
@@ -264,6 +264,8 @@ image\gpu\sokol\sapp_color_format()
 <a id="method-capi_80674dcc4a1400e8"></a>
 ## `sapp_consume_event`
 
+вызвать callback внутреннего события, чтобы использовать текущее событие (не пересылать на платформу)
+
 ### Аргументы
 
 Без аргументов.
@@ -271,8 +273,6 @@ image\gpu\sokol\sapp_color_format()
 ```c
 SOKOL_APP_API_DECL void sapp_consume_event ( void )
 ```
-
-вызвать callback внутреннего события, чтобы использовать текущее событие (не пересылать на платформу)
 
 **Нативный результат:** `void`.
 
@@ -292,6 +292,8 @@ image\gpu\sokol\sapp_consume_event()
 <a id="method-capi_56db0f47188acfa0"></a>
 ## `sapp_d3d11_get_swap_chain`
 
+D3D11: получить pointer на object IDXGISwapChain.
+
 ### Аргументы
 
 Без аргументов.
@@ -301,8 +303,6 @@ image\gpu\sokol\sapp_consume_event()
 ```c
 SOKOL_APP_API_DECL const void * sapp_d3d11_get_swap_chain ( void )
 ```
-
-D3D11: получить pointer на object IDXGISwapChain.
 
 **Нативный результат:** `const void *`.
 
@@ -322,6 +322,8 @@ image\gpu\sokol\sapp_d3d11_get_swap_chain()
 <a id="method-capi_fa045acd9bd93e4f"></a>
 ## `sapp_depth_format`
 
+получить format пикселей глубины framebuffer по умолчанию
+
 ### Аргументы
 
 Без аргументов.
@@ -331,8 +333,6 @@ image\gpu\sokol\sapp_d3d11_get_swap_chain()
 ```c
 SOKOL_APP_API_DECL sapp_pixel_format sapp_depth_format ( void )
 ```
-
-получить format пикселей глубины framebuffer по умолчанию
 
 **Нативный результат:** `sapp_pixel_format`.
 
@@ -352,6 +352,8 @@ image\gpu\sokol\sapp_depth_format()
 <a id="method-capi_9080c6cabed50b03"></a>
 ## `sapp_dpi_scale`
 
+возвращает коэффициент масштабирования dpi (пиксели окна в пиксели framebuffer)
+
 ### Аргументы
 
 Без аргументов.
@@ -361,8 +363,6 @@ image\gpu\sokol\sapp_depth_format()
 ```c
 SOKOL_APP_API_DECL float sapp_dpi_scale ( void )
 ```
-
-возвращает коэффициент масштабирования dpi (пиксели окна в пиксели framebuffer)
 
 **Нативный результат:** `float`.
 
@@ -382,6 +382,8 @@ image\gpu\sokol\sapp_dpi_scale()
 <a id="method-capi_88a795716111079c"></a>
 ## `sapp_egl_get_context`
 
+EGL: получить object EGLContext
+
 ### Аргументы
 
 Без аргументов.
@@ -391,8 +393,6 @@ image\gpu\sokol\sapp_dpi_scale()
 ```c
 SOKOL_APP_API_DECL const void * sapp_egl_get_context ( void )
 ```
-
-EGL: получить object EGLContext
 
 **Нативный результат:** `const void *`.
 
@@ -412,6 +412,8 @@ image\gpu\sokol\sapp_egl_get_context()
 <a id="method-capi_2e1b6fe12d0bd646"></a>
 ## `sapp_egl_get_display`
 
+EGL: получить object EGLDisplay
+
 ### Аргументы
 
 Без аргументов.
@@ -421,8 +423,6 @@ image\gpu\sokol\sapp_egl_get_context()
 ```c
 SOKOL_APP_API_DECL const void * sapp_egl_get_display ( void )
 ```
-
-EGL: получить object EGLDisplay
 
 **Нативный результат:** `const void *`.
 
@@ -442,6 +442,8 @@ image\gpu\sokol\sapp_egl_get_display()
 <a id="method-capi_8f6d09523ef35872"></a>
 ## `sapp_frame_count`
 
+получить текущий счетчик frame (для сравнения с sapp_event.frame_count)
+
 ### Аргументы
 
 Без аргументов.
@@ -451,8 +453,6 @@ image\gpu\sokol\sapp_egl_get_display()
 ```c
 SOKOL_APP_API_DECL uint64_t sapp_frame_count ( void )
 ```
-
-получить текущий счетчик frame (для сравнения с sapp_event.frame_count)
 
 **Нативный результат:** `uint64_t`.
 
@@ -472,6 +472,8 @@ image\gpu\sokol\sapp_frame_count()
 <a id="method-capi_a6411ebad487be8d"></a>
 ## `sapp_frame_duration`
 
+получить усредненную/сглаженную длительность frame в секундах
+
 ### Аргументы
 
 Без аргументов.
@@ -481,8 +483,6 @@ image\gpu\sokol\sapp_frame_count()
 ```c
 SOKOL_APP_API_DECL double sapp_frame_duration ( void )
 ```
-
-получить усредненную/сглаженную длительность frame в секундах
 
 **Нативный результат:** `double`.
 
@@ -514,6 +514,8 @@ double: milliseconds seconds * 1000.0
 <a id="method-capi_27d99a95fa7349c7"></a>
 ## `sapp_frame_duration_unfiltered`
 
+получить 'raw' длительность нефильтрованного frame в секундах
+
 ### Аргументы
 
 Без аргументов.
@@ -523,8 +525,6 @@ double: milliseconds seconds * 1000.0
 ```c
 SOKOL_APP_API_DECL double sapp_frame_duration_unfiltered ( void )
 ```
-
-получить 'raw' длительность нефильтрованного frame в секундах
 
 **Нативный результат:** `double`.
 
@@ -544,6 +544,8 @@ image\gpu\sokol\sapp_frame_duration_unfiltered()
 <a id="method-capi_f719405f94d55f13"></a>
 ## `sapp_get_clipboard_string`
 
+прочитать string из буфера обмена (обычно во время SAPP_EVENTTYPE_CLIPBOARD_PASTED)
+
 ### Аргументы
 
 Без аргументов.
@@ -553,8 +555,6 @@ image\gpu\sokol\sapp_frame_duration_unfiltered()
 ```c
 SOKOL_APP_API_DECL const char * sapp_get_clipboard_string ( void )
 ```
-
-прочитать string из буфера обмена (обычно во время SAPP_EVENTTYPE_CLIPBOARD_PASTED)
 
 **Нативный результат:** `const char *`.
 
@@ -574,6 +574,8 @@ image\gpu\sokol\sapp_get_clipboard_string()
 <a id="method-capi_f67e8a425105e334"></a>
 ## `sapp_get_dropped_file_path`
 
+получает пути к удаленным файлам
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -585,8 +587,6 @@ image\gpu\sokol\sapp_get_clipboard_string()
 ```c
 SOKOL_APP_API_DECL const char * sapp_get_dropped_file_path ( int index )
 ```
-
-получает пути к удаленным файлам
 
 **Нативный результат:** `const char *`.
 
@@ -606,6 +606,8 @@ image\gpu\sokol\sapp_get_dropped_file_path(input_index)
 <a id="method-capi_7fd7ba67608b0f7f"></a>
 ## `sapp_get_environment`
 
+получить информацию о среде выполнения
+
 ### Аргументы
 
 Без аргументов.
@@ -615,8 +617,6 @@ image\gpu\sokol\sapp_get_dropped_file_path(input_index)
 ```c
 SOKOL_APP_API_DECL sapp_environment sapp_get_environment ( void )
 ```
-
-получить информацию о среде выполнения
 
 **Нативный результат:** `sapp_environment`.
 
@@ -636,6 +636,8 @@ image\gpu\sokol\sapp_get_environment()
 <a id="method-capi_37d26a94174446af"></a>
 ## `sapp_get_mouse_cursor`
 
+получить текущий type курсора мыши
+
 ### Аргументы
 
 Без аргументов.
@@ -645,8 +647,6 @@ image\gpu\sokol\sapp_get_environment()
 ```c
 SOKOL_APP_API_DECL sapp_mouse_cursor sapp_get_mouse_cursor ( void )
 ```
-
-получить текущий type курсора мыши
 
 **Нативный результат:** `sapp_mouse_cursor`.
 
@@ -666,6 +666,8 @@ image\gpu\sokol\sapp_get_mouse_cursor()
 <a id="method-capi_4a53f0adacf3d09f"></a>
 ## `sapp_get_num_dropped_files`
 
+получает общее количество удаленных файлов (после события SAPP_EVENTTYPE_FILES_DROPPED)
+
 ### Аргументы
 
 Без аргументов.
@@ -675,8 +677,6 @@ image\gpu\sokol\sapp_get_mouse_cursor()
 ```c
 SOKOL_APP_API_DECL int sapp_get_num_dropped_files ( void )
 ```
-
-получает общее количество удаленных файлов (после события SAPP_EVENTTYPE_FILES_DROPPED)
 
 **Нативный результат:** `int`.
 
@@ -696,6 +696,8 @@ image\gpu\sokol\sapp_get_num_dropped_files()
 <a id="method-capi_c4b7cf648a223473"></a>
 ## `sapp_gl_get_major_version`
 
+GL: получить основную версию
+
 ### Аргументы
 
 Без аргументов.
@@ -705,8 +707,6 @@ image\gpu\sokol\sapp_get_num_dropped_files()
 ```c
 SOKOL_APP_API_DECL int sapp_gl_get_major_version ( void )
 ```
-
-GL: получить основную версию
 
 **Нативный результат:** `int`.
 
@@ -726,6 +726,8 @@ image\gpu\sokol\sapp_gl_get_major_version()
 <a id="method-capi_5f5665eced2a0e2a"></a>
 ## `sapp_gl_get_minor_version`
 
+GL: получить минорную версию
+
 ### Аргументы
 
 Без аргументов.
@@ -735,8 +737,6 @@ image\gpu\sokol\sapp_gl_get_major_version()
 ```c
 SOKOL_APP_API_DECL int sapp_gl_get_minor_version ( void )
 ```
-
-GL: получить минорную версию
 
 **Нативный результат:** `int`.
 
@@ -756,6 +756,8 @@ image\gpu\sokol\sapp_gl_get_minor_version()
 <a id="method-capi_e07b2847eda459da"></a>
 ## `sapp_gl_is_gles`
 
+GL: возвращает true, если context GLES.
+
 ### Аргументы
 
 Без аргументов.
@@ -765,8 +767,6 @@ image\gpu\sokol\sapp_gl_get_minor_version()
 ```c
 SOKOL_APP_API_DECL bool sapp_gl_is_gles ( void )
 ```
-
-GL: возвращает true, если context GLES.
 
 **Нативный результат:** `bool`.
 
@@ -800,6 +800,8 @@ if: flag
 <a id="method-capi_49df59d9cce996ad"></a>
 ## `sapp_height`
 
+возвращает текущую высоту фреймбуфера в пикселях
+
 ### Аргументы
 
 Без аргументов.
@@ -809,8 +811,6 @@ if: flag
 ```c
 SOKOL_APP_API_DECL int sapp_height ( void )
 ```
-
-возвращает текущую высоту фреймбуфера в пикселях
 
 **Нативный результат:** `int`.
 
@@ -830,6 +830,8 @@ image\gpu\sokol\sapp_height()
 <a id="method-capi_92c9b5f64733519e"></a>
 ## `sapp_heightf`
 
+то же, что sapp_height(), но возвращает float
+
 ### Аргументы
 
 Без аргументов.
@@ -839,8 +841,6 @@ image\gpu\sokol\sapp_height()
 ```c
 SOKOL_APP_API_DECL float sapp_heightf ( void )
 ```
-
-то же, что sapp_height(), но возвращает float
 
 **Нативный результат:** `float`.
 
@@ -872,6 +872,8 @@ float: halfHeight height / 2.0
 <a id="method-capi_61014fbc9ed4db07"></a>
 ## `sapp_high_dpi`
 
+возвращает true, когда high_dpi был запрошен и фактически выполняется в сценарии с высоким разрешением
+
 ### Аргументы
 
 Без аргументов.
@@ -881,8 +883,6 @@ float: halfHeight height / 2.0
 ```c
 SOKOL_APP_API_DECL bool sapp_high_dpi ( void )
 ```
-
-возвращает true, когда high_dpi был запрошен и фактически выполняется в сценарии с высоким разрешением
 
 **Нативный результат:** `bool`.
 
@@ -902,6 +902,8 @@ image\gpu\sokol\sapp_high_dpi()
 <a id="method-capi_115d6c5f6c6f923e"></a>
 ## `sapp_html5_ask_leave_site`
 
+HTML5: включить или отключить аппаратное диалоговое окно "Leave Site?".
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -911,8 +913,6 @@ image\gpu\sokol\sapp_high_dpi()
 ```c
 SOKOL_APP_API_DECL void sapp_html5_ask_leave_site ( bool ask )
 ```
-
-HTML5: включить или отключить аппаратное диалоговое окно "Leave Site?".
 
 **Нативный результат:** `void`.
 
@@ -932,6 +932,8 @@ image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
 <a id="method-capi_f9c702824701754a"></a>
 ## `sapp_html5_fetch_dropped_file`
 
+HTML5: асинхронно загружать содержимое переброшенного файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -941,8 +943,6 @@ image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
 ```c
 SOKOL_APP_API_DECL void sapp_html5_fetch_dropped_file ( const sapp_html5_fetch_request * request )
 ```
-
-HTML5: асинхронно загружать содержимое переброшенного файла.
 
 **Нативный результат:** `void`.
 
@@ -962,6 +962,8 @@ image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
 <a id="method-capi_083771a9cc950cc0"></a>
 ## `sapp_html5_get_dropped_file_size`
 
+HTML5: получить размер переброшенного файла в byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -973,8 +975,6 @@ image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
 ```c
 SOKOL_APP_API_DECL uint32_t sapp_html5_get_dropped_file_size ( int index )
 ```
-
-HTML5: получить размер переброшенного файла в byte.
 
 **Нативный результат:** `uint32_t`.
 
@@ -1006,6 +1006,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_c6812a963cca1085"></a>
 ## `sapp_ios_get_window`
 
+iOS: получить мостовой pointer на iOS UIWindow.
+
 ### Аргументы
 
 Без аргументов.
@@ -1015,8 +1017,6 @@ int: atLeast16 measured >= 16
 ```c
 SOKOL_APP_API_DECL const void * sapp_ios_get_window ( void )
 ```
-
-iOS: получить мостовой pointer на iOS UIWindow.
 
 **Нативный результат:** `const void *`.
 
@@ -1036,6 +1036,8 @@ image\gpu\sokol\sapp_ios_get_window()
 <a id="method-capi_a8952dcd462fe061"></a>
 ## `sapp_is_fullscreen`
 
+запросить полноэкранный режим
+
 ### Аргументы
 
 Без аргументов.
@@ -1045,8 +1047,6 @@ image\gpu\sokol\sapp_ios_get_window()
 ```c
 SOKOL_APP_API_DECL bool sapp_is_fullscreen ( void )
 ```
-
-запросить полноэкранный режим
 
 **Нативный результат:** `bool`.
 
@@ -1066,6 +1066,8 @@ image\gpu\sokol\sapp_is_fullscreen()
 <a id="method-capi_8258145ffae37235"></a>
 ## `sapp_isvalid`
 
+возвращает true после инициализации приложения sokol
+
 ### Аргументы
 
 Без аргументов.
@@ -1075,8 +1077,6 @@ image\gpu\sokol\sapp_is_fullscreen()
 ```c
 SOKOL_APP_API_DECL bool sapp_isvalid ( void )
 ```
-
-возвращает true после инициализации приложения sokol
 
 **Нативный результат:** `bool`.
 
@@ -1096,6 +1096,8 @@ image\gpu\sokol\sapp_isvalid()
 <a id="method-capi_09b7d6954ccbf63e"></a>
 ## `sapp_keyboard_shown`
 
+вернуть true, если в данный момент отображается экранная клавиатура мобильного устройства
+
 ### Аргументы
 
 Без аргументов.
@@ -1105,8 +1107,6 @@ image\gpu\sokol\sapp_isvalid()
 ```c
 SOKOL_APP_API_DECL bool sapp_keyboard_shown ( void )
 ```
-
-вернуть true, если в данный момент отображается экранная клавиатура мобильного устройства
 
 **Нативный результат:** `bool`.
 
@@ -1126,6 +1126,8 @@ image\gpu\sokol\sapp_keyboard_shown()
 <a id="method-capi_ba882ce11468e55a"></a>
 ## `sapp_lock_mouse`
 
+включить/выключить режим lock pointer мыши
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1135,8 +1137,6 @@ image\gpu\sokol\sapp_keyboard_shown()
 ```c
 SOKOL_APP_API_DECL void sapp_lock_mouse ( bool lock )
 ```
-
-включить/выключить режим lock pointer мыши
 
 **Нативный результат:** `void`.
 
@@ -1156,6 +1156,8 @@ image\gpu\sokol\sapp_lock_mouse(input_lock)
 <a id="method-capi_cb8db6d5b7fc4ce9"></a>
 ## `sapp_macos_get_window`
 
+macOS: получить мостовой pointer на macOS NSWindow.
+
 ### Аргументы
 
 Без аргументов.
@@ -1165,8 +1167,6 @@ image\gpu\sokol\sapp_lock_mouse(input_lock)
 ```c
 SOKOL_APP_API_DECL const void * sapp_macos_get_window ( void )
 ```
-
-macOS: получить мостовой pointer на macOS NSWindow.
 
 **Нативный результат:** `const void *`.
 
@@ -1186,6 +1186,8 @@ image\gpu\sokol\sapp_macos_get_window()
 <a id="method-capi_855b2eeaa5fe6064"></a>
 ## `sapp_mouse_locked`
 
+возвращает true, если находится в режиме lock pointer мыши (это может переключиться через несколько frame)
+
 ### Аргументы
 
 Без аргументов.
@@ -1195,8 +1197,6 @@ image\gpu\sokol\sapp_macos_get_window()
 ```c
 SOKOL_APP_API_DECL bool sapp_mouse_locked ( void )
 ```
-
-возвращает true, если находится в режиме lock pointer мыши (это может переключиться через несколько frame)
 
 **Нативный результат:** `bool`.
 
@@ -1216,6 +1216,8 @@ image\gpu\sokol\sapp_mouse_locked()
 <a id="method-capi_6c5c5270c1bb6cbc"></a>
 ## `sapp_mouse_shown`
 
+показать или скрыть курсор мыши
+
 ### Аргументы
 
 Без аргументов.
@@ -1225,8 +1227,6 @@ image\gpu\sokol\sapp_mouse_locked()
 ```c
 SOKOL_APP_API_DECL bool sapp_mouse_shown ( void )
 ```
-
-показать или скрыть курсор мыши
 
 **Нативный результат:** `bool`.
 
@@ -1246,6 +1246,8 @@ image\gpu\sokol\sapp_mouse_shown()
 <a id="method-capi_8357d0cbe844e672"></a>
 ## `sapp_query_desc`
 
+вернуть копию structure sapp_desc
+
 ### Аргументы
 
 Без аргументов.
@@ -1255,8 +1257,6 @@ image\gpu\sokol\sapp_mouse_shown()
 ```c
 SOKOL_APP_API_DECL sapp_desc sapp_query_desc ( void )
 ```
-
-вернуть копию structure sapp_desc
 
 **Нативный результат:** `sapp_desc`.
 
@@ -1276,6 +1276,8 @@ image\gpu\sokol\sapp_query_desc()
 <a id="method-capi_490a09576b9fb415"></a>
 ## `sapp_quit`
 
+инициировать "hard quit" (закрыть приложение без отправки SAPP_EVENTTYPE_QUIT_REQUESTED)
+
 ### Аргументы
 
 Без аргументов.
@@ -1283,8 +1285,6 @@ image\gpu\sokol\sapp_query_desc()
 ```c
 SOKOL_APP_API_DECL void sapp_quit ( void )
 ```
-
-инициировать "hard quit" (закрыть приложение без отправки SAPP_EVENTTYPE_QUIT_REQUESTED)
 
 **Нативный результат:** `void`.
 
@@ -1304,6 +1304,8 @@ image\gpu\sokol\sapp_quit()
 <a id="method-capi_da473aa61e98e4e4"></a>
 ## `sapp_request_quit`
 
+инициировать "soft quit" (отправляет SAPP_EVENTTYPE_QUIT_REQUESTED)
+
 ### Аргументы
 
 Без аргументов.
@@ -1311,8 +1313,6 @@ image\gpu\sokol\sapp_quit()
 ```c
 SOKOL_APP_API_DECL void sapp_request_quit ( void )
 ```
-
-инициировать "soft quit" (отправляет SAPP_EVENTTYPE_QUIT_REQUESTED)
 
 **Нативный результат:** `void`.
 
@@ -1332,6 +1332,8 @@ image\gpu\sokol\sapp_request_quit()
 <a id="method-capi_235e5a78a9c0715a"></a>
 ## `sapp_run`
 
+специальная function запуска для SOKOL_NO_ENTRY (в стандартном режиме это пустая заглушка)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1341,8 +1343,6 @@ image\gpu\sokol\sapp_request_quit()
 ```c
 SOKOL_APP_API_DECL void sapp_run ( const sapp_desc * desc )
 ```
-
-специальная function запуска для SOKOL_NO_ENTRY (в стандартном режиме это пустая заглушка)
 
 **Нативный результат:** `void`.
 
@@ -1362,6 +1362,8 @@ image\gpu\sokol\sapp_run(input_desc)
 <a id="method-capi_0d9435c8130395e8"></a>
 ## `sapp_sample_count`
 
+получить количество выборок framebuffer по умолчанию
+
 ### Аргументы
 
 Без аргументов.
@@ -1371,8 +1373,6 @@ image\gpu\sokol\sapp_run(input_desc)
 ```c
 SOKOL_APP_API_DECL int sapp_sample_count ( void )
 ```
-
-получить количество выборок framebuffer по умолчанию
 
 **Нативный результат:** `int`.
 
@@ -1392,6 +1392,8 @@ image\gpu\sokol\sapp_sample_count()
 <a id="method-capi_8876c61ce2715fb6"></a>
 ## `sapp_set_clipboard_string`
 
+записать string в буфер обмена
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1401,8 +1403,6 @@ image\gpu\sokol\sapp_sample_count()
 ```c
 SOKOL_APP_API_DECL void sapp_set_clipboard_string ( const char * str )
 ```
-
-записать string в буфер обмена
 
 **Нативный результат:** `void`.
 
@@ -1422,6 +1422,8 @@ image\gpu\sokol\sapp_set_clipboard_string(input_str)
 <a id="method-capi_64fc134a29f79b1f"></a>
 ## `sapp_set_icon`
 
+установить значок окна (только в Windows и Linux)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1431,8 +1433,6 @@ image\gpu\sokol\sapp_set_clipboard_string(input_str)
 ```c
 SOKOL_APP_API_DECL void sapp_set_icon ( const sapp_icon_desc * icon_desc )
 ```
-
-установить значок окна (только в Windows и Linux)
 
 **Нативный результат:** `void`.
 
@@ -1452,6 +1452,8 @@ image\gpu\sokol\sapp_set_icon(input_icon_desc)
 <a id="method-capi_4f9a788a55e2a66d"></a>
 ## `sapp_set_mouse_cursor`
 
+установить type курсора мыши
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1461,8 +1463,6 @@ image\gpu\sokol\sapp_set_icon(input_icon_desc)
 ```c
 SOKOL_APP_API_DECL void sapp_set_mouse_cursor ( sapp_mouse_cursor cursor )
 ```
-
-установить type курсора мыши
 
 **Нативный результат:** `void`.
 
@@ -1482,6 +1482,8 @@ image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
 <a id="method-capi_a16182cb1264fa3c"></a>
 ## `sapp_set_window_title`
 
+установить заголовок окна (только на настольных платформах)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1491,8 +1493,6 @@ image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
 ```c
 SOKOL_APP_API_DECL void sapp_set_window_title ( const char * str )
 ```
-
-установить заголовок окна (только на настольных платформах)
 
 **Нативный результат:** `void`.
 
@@ -1512,6 +1512,8 @@ image\gpu\sokol\sapp_set_window_title(input_str)
 <a id="method-capi_466f09151d4ab72e"></a>
 ## `sapp_show_keyboard`
 
+показать или скрыть экранную клавиатуру мобильного устройства
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1521,8 +1523,6 @@ image\gpu\sokol\sapp_set_window_title(input_str)
 ```c
 SOKOL_APP_API_DECL void sapp_show_keyboard ( bool show )
 ```
-
-показать или скрыть экранную клавиатуру мобильного устройства
 
 **Нативный результат:** `void`.
 
@@ -1542,6 +1542,8 @@ image\gpu\sokol\sapp_show_keyboard(input_show)
 <a id="method-capi_84398679bc19841f"></a>
 ## `sapp_show_mouse`
 
+показать или скрыть курсор мыши
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1551,8 +1553,6 @@ image\gpu\sokol\sapp_show_keyboard(input_show)
 ```c
 SOKOL_APP_API_DECL void sapp_show_mouse ( bool show )
 ```
-
-показать или скрыть курсор мыши
 
 **Нативный результат:** `void`.
 
@@ -1585,6 +1585,8 @@ if: hasItem
 <a id="method-capi_5cad4510bc023e6b"></a>
 ## `sapp_toggle_fullscreen`
 
+переключить полноэкранный режим
+
 ### Аргументы
 
 Без аргументов.
@@ -1592,8 +1594,6 @@ if: hasItem
 ```c
 SOKOL_APP_API_DECL void sapp_toggle_fullscreen ( void )
 ```
-
-переключить полноэкранный режим
 
 **Нативный результат:** `void`.
 
@@ -1613,6 +1613,8 @@ image\gpu\sokol\sapp_toggle_fullscreen()
 <a id="method-capi_f22c39375ce23287"></a>
 ## `sapp_unbind_mouse_cursor_image`
 
+восстановить запись перечисления sapp_mouse_cursor до системного вида по умолчанию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1622,8 +1624,6 @@ image\gpu\sokol\sapp_toggle_fullscreen()
 ```c
 SOKOL_APP_API_DECL void sapp_unbind_mouse_cursor_image ( sapp_mouse_cursor cursor )
 ```
-
-восстановить запись перечисления sapp_mouse_cursor до системного вида по умолчанию
 
 **Нативный результат:** `void`.
 
@@ -1643,6 +1643,8 @@ image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
 <a id="method-capi_57f4d59185203e75"></a>
 ## `sapp_userdata`
 
+вернуть pointer пользовательских данных, опционально предоставленный в sapp_desc
+
 ### Аргументы
 
 Без аргументов.
@@ -1652,8 +1654,6 @@ image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
 ```c
 SOKOL_APP_API_DECL void * sapp_userdata ( void )
 ```
-
-вернуть pointer пользовательских данных, опционально предоставленный в sapp_desc
 
 **Нативный результат:** `void *`.
 
@@ -1673,6 +1673,8 @@ image\gpu\sokol\sapp_userdata()
 <a id="method-capi_02bac28d5695febe"></a>
 ## `sapp_width`
 
+возвращает текущую ширину фреймбуфера в пикселях
+
 ### Аргументы
 
 Без аргументов.
@@ -1682,8 +1684,6 @@ image\gpu\sokol\sapp_userdata()
 ```c
 SOKOL_APP_API_DECL int sapp_width ( void )
 ```
-
-возвращает текущую ширину фреймбуфера в пикселях
 
 **Нативный результат:** `int`.
 
@@ -1703,6 +1703,8 @@ image\gpu\sokol\sapp_width()
 <a id="method-capi_f96bdd372983d3d9"></a>
 ## `sapp_widthf`
 
+то же, что sapp_width(), но возвращает float
+
 ### Аргументы
 
 Без аргументов.
@@ -1712,8 +1714,6 @@ image\gpu\sokol\sapp_width()
 ```c
 SOKOL_APP_API_DECL float sapp_widthf ( void )
 ```
-
-то же, что sapp_width(), но возвращает float
 
 **Нативный результат:** `float`.
 
@@ -1745,6 +1745,8 @@ float: difference observed - reference
 <a id="method-capi_25d842952495a37f"></a>
 ## `sapp_win32_get_hwnd`
 
+Win32: получите window handle HWND
+
 ### Аргументы
 
 Без аргументов.
@@ -1754,8 +1756,6 @@ float: difference observed - reference
 ```c
 SOKOL_APP_API_DECL const void * sapp_win32_get_hwnd ( void )
 ```
-
-Win32: получите window handle HWND
 
 **Нативный результат:** `const void *`.
 
@@ -1787,6 +1787,8 @@ int: hasAddress address != 0
 <a id="method-capi_d19225752bc91e1d"></a>
 ## `sapp_x11_get_display`
 
+X11: получить дисплей
+
 ### Аргументы
 
 Без аргументов.
@@ -1796,8 +1798,6 @@ int: hasAddress address != 0
 ```c
 SOKOL_APP_API_DECL const void * sapp_x11_get_display ( void )
 ```
-
-X11: получить дисплей
 
 **Нативный результат:** `const void *`.
 
@@ -1817,6 +1817,8 @@ image\gpu\sokol\sapp_x11_get_display()
 <a id="method-capi_e2b0c3a3732168e4"></a>
 ## `sapp_x11_get_window`
 
+X11: получить окно
+
 ### Аргументы
 
 Без аргументов.
@@ -1826,8 +1828,6 @@ image\gpu\sokol\sapp_x11_get_display()
 ```c
 SOKOL_APP_API_DECL const void * sapp_x11_get_window ( void )
 ```
-
-X11: получить окно
 
 **Нативный результат:** `const void *`.
 
@@ -1859,6 +1859,8 @@ int: hasAddress address != 0
 <a id="method-capi_fe8abf2eb106b130"></a>
 ## `sargs_boolean`
 
+вернуть true, если значение ключа равно "true", "yes", "on"  или существующий ключ не имеет значения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1870,8 +1872,6 @@ int: hasAddress address != 0
 ```c
 SOKOL_ARGS_API_DECL bool sargs_boolean ( const char * key )
 ```
-
-вернуть true, если значение ключа равно "true", "yes", "on"  или существующий ключ не имеет значения
 
 **Нативный результат:** `bool`.
 
@@ -1891,6 +1891,8 @@ image\gpu\sokol\sargs_boolean(input_key)
 <a id="method-capi_dee5fc551c304078"></a>
 ## `sargs_equals`
 
+вернуть true, если val arg соответствует значению, связанному с ключом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1903,8 +1905,6 @@ image\gpu\sokol\sargs_boolean(input_key)
 ```c
 SOKOL_ARGS_API_DECL bool sargs_equals ( const char * key , const char * val )
 ```
-
-вернуть true, если val arg соответствует значению, связанному с ключом
 
 **Нативный результат:** `bool`.
 
@@ -1924,6 +1924,8 @@ image\gpu\sokol\sargs_equals(input_key input_val)
 <a id="method-capi_994190245292b1f9"></a>
 ## `sargs_exists`
 
+проверить, существует ли argument по имени ключа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1935,8 +1937,6 @@ image\gpu\sokol\sargs_equals(input_key input_val)
 ```c
 SOKOL_ARGS_API_DECL bool sargs_exists ( const char * key )
 ```
-
-проверить, существует ли argument по имени ключа
 
 **Нативный результат:** `bool`.
 
@@ -1956,6 +1956,8 @@ image\gpu\sokol\sargs_exists(input_key)
 <a id="method-capi_d63dee681f910296"></a>
 ## `sargs_find`
 
+получить index аргумента по имени ключа, вернуть -1, если он не существует
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1967,8 +1969,6 @@ image\gpu\sokol\sargs_exists(input_key)
 ```c
 SOKOL_ARGS_API_DECL int sargs_find ( const char * key )
 ```
-
-получить index аргумента по имени ключа, вернуть -1, если он не существует
 
 **Нативный результат:** `int`.
 
@@ -1988,6 +1988,8 @@ image\gpu\sokol\sargs_find(input_key)
 <a id="method-capi_222b6bf6e6ff7fc2"></a>
 ## `sargs_isvalid`
 
+true между sargs_setup() и sargs_shutdown()
+
 ### Аргументы
 
 Без аргументов.
@@ -1997,8 +1999,6 @@ image\gpu\sokol\sargs_find(input_key)
 ```c
 SOKOL_ARGS_API_DECL bool sargs_isvalid ( void )
 ```
-
-true между sargs_setup() и sargs_shutdown()
 
 **Нативный результат:** `bool`.
 
@@ -2032,6 +2032,8 @@ if: flag
 <a id="method-capi_7230a82a34f47566"></a>
 ## `sargs_key_at`
 
+получить ключевое имя argument по index или пустую string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2043,8 +2045,6 @@ if: flag
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_key_at ( int index )
 ```
-
-получить ключевое имя argument по index или пустую string
 
 **Нативный результат:** `const char *`.
 
@@ -2064,6 +2064,8 @@ image\gpu\sokol\sargs_key_at(input_index)
 <a id="method-capi_e48bd3f1f2923583"></a>
 ## `sargs_num_args`
 
+получить количество проанализированных argument
+
 ### Аргументы
 
 Без аргументов.
@@ -2073,8 +2075,6 @@ image\gpu\sokol\sargs_key_at(input_index)
 ```c
 SOKOL_ARGS_API_DECL int sargs_num_args ( void )
 ```
-
-получить количество проанализированных argument
 
 **Нативный результат:** `int`.
 
@@ -2094,6 +2094,8 @@ image\gpu\sokol\sargs_num_args()
 <a id="method-capi_2571d1b93ea694fe"></a>
 ## `sargs_setup`
 
+настройка сокол-args
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2103,8 +2105,6 @@ image\gpu\sokol\sargs_num_args()
 ```c
 SOKOL_ARGS_API_DECL void sargs_setup ( const sargs_desc * desc )
 ```
-
-настройка сокол-args
 
 **Нативный результат:** `void`.
 
@@ -2124,6 +2124,8 @@ image\gpu\sokol\sargs_setup(input_desc)
 <a id="method-capi_bbb9f8b48e5a2bb7"></a>
 ## `sargs_shutdown`
 
+завершение работы sokol-args
+
 ### Аргументы
 
 Без аргументов.
@@ -2131,8 +2133,6 @@ image\gpu\sokol\sargs_setup(input_desc)
 ```c
 SOKOL_ARGS_API_DECL void sargs_shutdown ( void )
 ```
-
-завершение работы sokol-args
 
 **Нативный результат:** `void`.
 
@@ -2152,6 +2152,8 @@ image\gpu\sokol\sargs_shutdown()
 <a id="method-capi_b586ff9c91aedc3c"></a>
 ## `sargs_value`
 
+получить значение по имени ключа, вернуть пустую string, если ключ не существует или существующий ключ не имеет значения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2163,8 +2165,6 @@ image\gpu\sokol\sargs_shutdown()
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value ( const char * key )
 ```
-
-получить значение по имени ключа, вернуть пустую string, если ключ не существует или существующий ключ не имеет значения
 
 **Нативный результат:** `const char *`.
 
@@ -2184,6 +2184,8 @@ image\gpu\sokol\sargs_value(input_key)
 <a id="method-capi_bd98e08bf3880ac4"></a>
 ## `sargs_value_at`
 
+получить string значения argument по index или пустую string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2195,8 +2197,6 @@ image\gpu\sokol\sargs_value(input_key)
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_at ( int index )
 ```
-
-получить string значения argument по index или пустую string
 
 **Нативный результат:** `const char *`.
 
@@ -2216,6 +2216,8 @@ image\gpu\sokol\sargs_value_at(input_index)
 <a id="method-capi_f89beab4a60f10ac"></a>
 ## `sargs_value_def`
 
+получить значение по имени ключа, вернуть значение по умолчанию, если ключ не существует или не имеет значения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2228,8 +2230,6 @@ image\gpu\sokol\sargs_value_at(input_index)
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_def ( const char * key , const char * def )
 ```
-
-получить значение по имени ключа, вернуть значение по умолчанию, если ключ не существует или не имеет значения
 
 **Нативный результат:** `const char *`.
 
@@ -2249,6 +2249,8 @@ image\gpu\sokol\sargs_value_def(input_key input_def)
 <a id="method-capi_00feed6ad57d195a"></a>
 ## `scb_apply_bindings`
 
+записать команду применения привязок
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2259,8 +2261,6 @@ image\gpu\sokol\sargs_value_def(input_key input_def)
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_bindings ( scb_cmdbuf cb , const sg_bindings * bindings )
 ```
-
-записать команду применения привязок
 
 **Нативный результат:** `void`.
 
@@ -2280,6 +2280,8 @@ image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
 <a id="method-capi_ea490dac4c73e808"></a>
 ## `scb_apply_pipeline`
 
+записать команду применить конвейер
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2290,8 +2292,6 @@ image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_pipeline ( scb_cmdbuf cb , sg_pipeline pip )
 ```
-
-записать команду применить конвейер
 
 **Нативный результат:** `void`.
 
@@ -2311,6 +2311,8 @@ image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
 <a id="method-capi_e42221d3c491d903"></a>
 ## `scb_apply_scissor_rect`
 
+записать команду apply-scissor-rect (integer вариант)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2325,8 +2327,6 @@ image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rect ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
 ```
-
-записать команду apply-scissor-rect (integer вариант)
 
 **Нативный результат:** `void`.
 
@@ -2346,6 +2346,8 @@ image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width inpu
 <a id="method-capi_9bf32404a33fb0b5"></a>
 ## `scb_apply_scissor_rectf`
 
+записать команду apply-scissor-rect (вариант float)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2360,8 +2362,6 @@ image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width inpu
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rectf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
 ```
-
-записать команду apply-scissor-rect (вариант float)
 
 **Нативный результат:** `void`.
 
@@ -2381,6 +2381,8 @@ image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width inp
 <a id="method-capi_0b23ca2b2e7d7f79"></a>
 ## `scb_apply_uniforms`
 
+записать команду применения униформы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2392,8 +2394,6 @@ image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width inp
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_uniforms ( scb_cmdbuf cb , int ub_slot , const sg_range * data )
 ```
-
-записать команду применения униформы
 
 **Нативный результат:** `void`.
 
@@ -2413,6 +2413,8 @@ image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
 <a id="method-capi_5d0e3812176532b4"></a>
 ## `scb_apply_viewport`
 
+записать команду apply-viewport (integer вариант)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2427,8 +2429,6 @@ image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewport ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
 ```
-
-записать команду apply-viewport (integer вариант)
 
 **Нативный результат:** `void`.
 
@@ -2448,6 +2448,8 @@ image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_he
 <a id="method-capi_8f6b065fa88c7568"></a>
 ## `scb_apply_viewportf`
 
+записать команду apply-viewport (вариант float)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2462,8 +2464,6 @@ image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_he
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewportf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
 ```
-
-записать команду apply-viewport (вариант float)
 
 **Нативный результат:** `void`.
 
@@ -2483,6 +2483,8 @@ image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_h
 <a id="method-capi_62571f3d562178bd"></a>
 ## `scb_destroy_cmdbuf`
 
+уничтожить object cmdbuf
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2492,8 +2494,6 @@ image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_h
 ```c
 SOKOL_CMDBUF_API_DECL void scb_destroy_cmdbuf ( scb_cmdbuf cb )
 ```
-
-уничтожить object cmdbuf
 
 **Нативный результат:** `void`.
 
@@ -2513,6 +2513,8 @@ image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
 <a id="method-capi_5829eee1bfbab247"></a>
 ## `scb_dispatch`
 
+записать команду отправки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2525,8 +2527,6 @@ image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
 ```c
 SOKOL_CMDBUF_API_DECL void scb_dispatch ( scb_cmdbuf cb , int num_groups_x , int num_groups_y , int num_groups_z )
 ```
-
-записать команду отправки
 
 **Нативный результат:** `void`.
 
@@ -2546,6 +2546,8 @@ image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y inpu
 <a id="method-capi_861e61afa6a4304e"></a>
 ## `scb_dispatch_indirect`
 
+record косвенной команды отправки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2557,8 +2559,6 @@ image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y inpu
 ```c
 SOKOL_CMDBUF_API_DECL void scb_dispatch_indirect ( scb_cmdbuf cb , sg_buffer buf , int offset )
 ```
-
-record косвенной команды отправки
 
 **Нативный результат:** `void`.
 
@@ -2578,6 +2578,8 @@ image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
 <a id="method-capi_f90d8b9bff619402"></a>
 ## `scb_draw`
 
+команда рисования record
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2590,8 +2592,6 @@ image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
 ```c
 SOKOL_CMDBUF_API_DECL void scb_draw ( scb_cmdbuf cb , int base_element , int num_elements , int num_instances )
 ```
-
-команда рисования record
 
 **Нативный результат:** `void`.
 
@@ -2611,6 +2611,8 @@ image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_nu
 <a id="method-capi_a199630b026537eb"></a>
 ## `scb_draw_ex`
 
+записать команду draw-ex
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2625,8 +2627,6 @@ image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_nu
 ```c
 SOKOL_CMDBUF_API_DECL void scb_draw_ex ( scb_cmdbuf cb , int base_element , int num_elements , int num_instances , int base_vertex , int base_instance )
 ```
-
-записать команду draw-ex
 
 **Нативный результат:** `void`.
 
@@ -2646,6 +2646,8 @@ image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input
 <a id="method-capi_f369882713cd681c"></a>
 ## `scb_draw_indirect`
 
+record косвенной команды рисования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2657,8 +2659,6 @@ image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input
 ```c
 SOKOL_CMDBUF_API_DECL void scb_draw_indirect ( scb_cmdbuf cb , sg_buffer buf , int offset )
 ```
-
-record косвенной команды рисования
 
 **Нативный результат:** `void`.
 
@@ -2678,6 +2678,8 @@ image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
 <a id="method-capi_6dbac76ff62de967"></a>
 ## `scb_make_cmdbuf`
 
+создать object cmdbuf
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2689,8 +2691,6 @@ image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf scb_make_cmdbuf ( const scb_cmdbuf_desc * desc )
 ```
-
-создать object cmdbuf
 
 **Нативный результат:** `scb_cmdbuf`.
 
@@ -2710,6 +2710,8 @@ image\gpu\sokol\scb_make_cmdbuf(input_desc)
 <a id="method-capi_838140879eaa6e1a"></a>
 ## `scb_query_cmdbuf_info`
 
+запросить свойства текущего командного buffer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2721,8 +2723,6 @@ image\gpu\sokol\scb_make_cmdbuf(input_desc)
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf_info scb_query_cmdbuf_info ( scb_cmdbuf cb )
 ```
-
-запросить свойства текущего командного buffer
 
 **Нативный результат:** `scb_cmdbuf_info`.
 
@@ -2742,6 +2742,8 @@ image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
 <a id="method-capi_7ecd18d74d578286"></a>
 ## `scb_query_cmdbuf_state`
 
+состояние ресурса command buffer запроса (действительно, неудачно, недействительно)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2753,8 +2755,6 @@ image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
 ```c
 SOKOL_CMDBUF_API_DECL scb_resource_state scb_query_cmdbuf_state ( scb_cmdbuf cb )
 ```
-
-состояние ресурса command buffer запроса (действительно, неудачно, недействительно)
 
 **Нативный результат:** `scb_resource_state`.
 
@@ -2774,6 +2774,8 @@ image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
 <a id="method-capi_f70805c15cb5d53d"></a>
 ## `scb_reset`
 
+сбросить записанный command buffer, отбросив его содержимое
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2783,8 +2785,6 @@ image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
 ```c
 SOKOL_CMDBUF_API_DECL void scb_reset ( scb_cmdbuf cb )
 ```
-
-сбросить записанный command buffer, отбросив его содержимое
 
 **Нативный результат:** `void`.
 
@@ -2817,6 +2817,8 @@ if: settingsChanged
 <a id="method-capi_f2d045ae349cc935"></a>
 ## `scb_setup`
 
+настройка sokol-cmdbuf
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2826,8 +2828,6 @@ if: settingsChanged
 ```c
 SOKOL_CMDBUF_API_DECL void scb_setup ( const scb_desc * desc )
 ```
-
-настройка sokol-cmdbuf
 
 **Нативный результат:** `void`.
 
@@ -2847,6 +2847,8 @@ image\gpu\sokol\scb_setup(input_desc)
 <a id="method-capi_2688487161835955"></a>
 ## `scb_shutdown`
 
+завершение работы sokol-cmdbuf
+
 ### Аргументы
 
 Без аргументов.
@@ -2854,8 +2856,6 @@ image\gpu\sokol\scb_setup(input_desc)
 ```c
 SOKOL_CMDBUF_API_DECL void scb_shutdown ( void )
 ```
-
-завершение работы sokol-cmdbuf
 
 **Нативный результат:** `void`.
 
@@ -2875,6 +2875,8 @@ image\gpu\sokol\scb_shutdown()
 <a id="method-capi_9473501d55c3ffb2"></a>
 ## `scb_submit`
 
+отправить командный buffer в sokol-gfx и перемотать командный buffer (вызов внутри прохода sokol-gfx)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2884,8 +2886,6 @@ image\gpu\sokol\scb_shutdown()
 ```c
 SOKOL_CMDBUF_API_DECL void scb_submit ( scb_cmdbuf cb )
 ```
-
-отправить командный buffer в sokol-gfx и перемотать командный buffer (вызов внутри прохода sokol-gfx)
 
 **Нативный результат:** `void`.
 
@@ -2918,6 +2918,8 @@ if: hasItem
 <a id="method-capi_1b243b73f44475aa"></a>
 ## `sdtx_canvas`
 
+установить новый размер виртуального холста в пикселях экрана
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2928,8 +2930,6 @@ if: hasItem
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_canvas ( float w , float h )
 ```
-
-установить новый размер виртуального холста в пикселях экрана
 
 **Нативный результат:** `void`.
 
@@ -2977,6 +2977,8 @@ image\gpu\sokol\sdtx_color1i(input_rgba)
 <a id="method-capi_6bec9442227d3dbe"></a>
 ## `sdtx_color3b`
 
+установить текущий цвет текста
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2988,8 +2990,6 @@ image\gpu\sokol\sdtx_color1i(input_rgba)
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color3b ( uint8_t r , uint8_t g , uint8_t b )
 ```
-
-установить текущий цвет текста
 
 **Нативный результат:** `void`.
 
@@ -3240,6 +3240,8 @@ image\gpu\sokol\sdtx_destroy_context(input_ctx)
 <a id="method-capi_c338f542c7e21e39"></a>
 ## `sdtx_draw`
 
+function рисования (вызов внутри прохода рендеринга sokol-gfx)
+
 ### Аргументы
 
 Без аргументов.
@@ -3247,8 +3249,6 @@ image\gpu\sokol\sdtx_destroy_context(input_ctx)
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_draw ( void )
 ```
-
-function рисования (вызов внутри прохода рендеринга sokol-gfx)
 
 **Нативный результат:** `void`.
 
@@ -3296,6 +3296,8 @@ image\gpu\sokol\sdtx_draw_layer(input_layer_id)
 <a id="method-capi_ef0e67f19d58f34e"></a>
 ## `sdtx_font`
 
+переключиться на другой шрифт
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3305,8 +3307,6 @@ image\gpu\sokol\sdtx_draw_layer(input_layer_id)
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_font ( int font_index )
 ```
-
-переключиться на другой шрифт
 
 **Нативный результат:** `void`.
 
@@ -3382,6 +3382,8 @@ image\gpu\sokol\sdtx_font_cpc()
 <a id="method-capi_1c124ff15efc715e"></a>
 ## `sdtx_font_kc853`
 
+встроенные данные шрифта (используйте для заполнения sdtx_desc.font[])
+
 ### Аргументы
 
 Без аргументов.
@@ -3391,8 +3393,6 @@ image\gpu\sokol\sdtx_font_cpc()
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc853 ( void )
 ```
-
-встроенные данные шрифта (используйте для заполнения sdtx_desc.font[])
 
 **Нативный результат:** `sdtx_font_desc_t`.
 
@@ -3496,6 +3496,8 @@ image\gpu\sokol\sdtx_font_z1013()
 <a id="method-capi_f5daf4dc9ed8cedf"></a>
 ## `sdtx_get_cleared_fmt_buffer`
 
+Помощник по binding языка: получить внутренний buffer format printf
+
 ### Аргументы
 
 Без аргументов.
@@ -3505,8 +3507,6 @@ image\gpu\sokol\sdtx_font_z1013()
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_range sdtx_get_cleared_fmt_buffer ( void )
 ```
-
-Помощник по binding языка: получить внутренний buffer format printf
 
 **Нативный результат:** `sdtx_range`.
 
@@ -3568,6 +3568,8 @@ image\gpu\sokol\sdtx_get_context()
 <a id="method-capi_093d3a6c6fa8a54a"></a>
 ## `sdtx_home`
 
+function перемещения курсора (относительно начала координат в символьной сетке)
+
 ### Аргументы
 
 Без аргументов.
@@ -3575,8 +3577,6 @@ image\gpu\sokol\sdtx_get_context()
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_home ( void )
 ```
-
-function перемещения курсора (относительно начала координат в символьной сетке)
 
 **Нативный результат:** `void`.
 
@@ -3596,6 +3596,8 @@ image\gpu\sokol\sdtx_home()
 <a id="method-capi_a201bc2aea883220"></a>
 ## `sdtx_layer`
 
+переключить слой рендеринга
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3605,8 +3607,6 @@ image\gpu\sokol\sdtx_home()
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_layer ( int layer_id )
 ```
-
-переключить слой рендеринга
 
 **Нативный результат:** `void`.
 
@@ -3626,6 +3626,8 @@ image\gpu\sokol\sdtx_layer(input_layer_id)
 <a id="method-capi_61786012798584d1"></a>
 ## `sdtx_make_context`
 
+контекстные function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3637,8 +3639,6 @@ image\gpu\sokol\sdtx_layer(input_layer_id)
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_make_context ( const sdtx_context_desc_t * desc )
 ```
-
-контекстные function
 
 **Нативный результат:** `sdtx_context`.
 
@@ -3743,6 +3743,8 @@ image\gpu\sokol\sdtx_move_y(input_dy)
 <a id="method-capi_203dc6b697e9ade7"></a>
 ## `sdtx_origin`
 
+установить новое начало координат в сетке символов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3753,8 +3755,6 @@ image\gpu\sokol\sdtx_move_y(input_dy)
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_origin ( float x , float y )
 ```
-
-установить новое начало координат в сетке символов
 
 **Нативный результат:** `void`.
 
@@ -3888,6 +3888,8 @@ SOKOL_DEBUGTEXT_API_DECL int sdtx_printf ( const char * fmt , ... ) SOKOL_DEBUGT
 <a id="method-capi_0636c408909c897a"></a>
 ## `sdtx_putc`
 
+рендеринг текста
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3897,8 +3899,6 @@ SOKOL_DEBUGTEXT_API_DECL int sdtx_printf ( const char * fmt , ... ) SOKOL_DEBUGT
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_putc ( char c )
 ```
-
-рендеринг текста
 
 **Нативный результат:** `void`.
 
@@ -4003,6 +4003,8 @@ image\gpu\sokol\sdtx_set_context(input_ctx)
 <a id="method-capi_3a78e512e288d930"></a>
 ## `sdtx_setup`
 
+инициализация/выключение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4012,8 +4014,6 @@ image\gpu\sokol\sdtx_set_context(input_ctx)
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_setup ( const sdtx_desc_t * desc )
 ```
-
-инициализация/выключение
 
 **Нативный результат:** `void`.
 
@@ -4090,6 +4090,8 @@ image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
 <a id="method-capi_14f001ecf379b527"></a>
 ## `sfb_destroy_framebuffer`
 
+уничтожить object фреймбуфера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4099,8 +4101,6 @@ image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_destroy_framebuffer ( sfb_framebuffer fb )
 ```
-
-уничтожить object фреймбуфера
 
 **Нативный результат:** `void`.
 
@@ -4120,6 +4120,8 @@ image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
 <a id="method-capi_4bb429fb25b09e58"></a>
 ## `sfb_make_framebuffer`
 
+создать object фреймбуфера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4131,8 +4133,6 @@ image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer sfb_make_framebuffer ( const sfb_framebuffer_desc * desc )
 ```
-
-создать object фреймбуфера
 
 **Нативный результат:** `sfb_framebuffer`.
 
@@ -4167,6 +4167,8 @@ ReadSfbMakeFramebuffer:
 <a id="method-capi_46973499858fb29b"></a>
 ## `sfb_query_framebuffer_desc`
 
+запросить описание framebuffer с исправленными значениями по умолчанию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4178,8 +4180,6 @@ ReadSfbMakeFramebuffer:
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_desc sfb_query_framebuffer_desc ( sfb_framebuffer fb )
 ```
-
-запросить описание framebuffer с исправленными значениями по умолчанию
 
 **Нативный результат:** `sfb_framebuffer_desc`.
 
@@ -4199,6 +4199,8 @@ image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
 <a id="method-capi_a342b8e63fa0d465"></a>
 ## `sfb_query_framebuffer_info`
 
+запросить текущие свойства фреймбуфера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4210,8 +4212,6 @@ image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_info sfb_query_framebuffer_info ( sfb_framebuffer fb )
 ```
-
-запросить текущие свойства фреймбуфера
 
 **Нативный результат:** `sfb_framebuffer_info`.
 
@@ -4231,6 +4231,8 @@ image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
 <a id="method-capi_037e1ee040cc35cc"></a>
 ## `sfb_query_framebuffer_state`
 
+запрос состояния ресурса framebuffer (действителен или недействителен)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4242,8 +4244,6 @@ image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_resource_state sfb_query_framebuffer_state ( sfb_framebuffer fb )
 ```
-
-запрос состояния ресурса framebuffer (действителен или недействителен)
 
 **Нативный результат:** `sfb_resource_state`.
 
@@ -4263,6 +4263,8 @@ image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
 <a id="method-capi_28e1fb3c968a5a5c"></a>
 ## `sfb_render`
 
+рисовать содержимое фреймбуфера с помощью shader по умолчанию (должен вызываться внутри прохода рендеринга sokol-gfx)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4272,8 +4274,6 @@ image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render ( sfb_framebuffer fb )
 ```
-
-рисовать содержимое фреймбуфера с помощью shader по умолчанию (должен вызываться внутри прохода рендеринга sokol-gfx)
 
 **Нативный результат:** `void`.
 
@@ -4293,6 +4293,8 @@ image\gpu\sokol\sfb_render(input_fb)
 <a id="method-capi_bfc15723a39ef88a"></a>
 ## `sfb_render_ex`
 
+отрисовать содержимое фреймбуфера с помощью внедренного shader (должен вызываться внутри прохода рендеринга sokol-gfx)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4303,8 +4305,6 @@ image\gpu\sokol\sfb_render(input_fb)
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render_ex ( sfb_framebuffer fb , const sfb_render_desc * desc )
 ```
-
-отрисовать содержимое фреймбуфера с помощью внедренного shader (должен вызываться внутри прохода рендеринга sokol-gfx)
 
 **Нативный результат:** `void`.
 
@@ -4324,6 +4324,8 @@ image\gpu\sokol\sfb_render_ex(input_fb input_desc)
 <a id="method-capi_52e8da7ad0fd667e"></a>
 ## `sfb_resize`
 
+изменить размер внутренних изображений (без операций, если изменение размера не требуется), вернуть true, когда изображения необходимо создать заново
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4336,8 +4338,6 @@ image\gpu\sokol\sfb_render_ex(input_fb input_desc)
 ```c
 SOKOL_FRAMEBUFFER_API_DECL bool sfb_resize ( sfb_framebuffer fb , const sfb_resize_desc * desc )
 ```
-
-изменить размер внутренних изображений (без операций, если изменение размера не требуется), вернуть true, когда изображения необходимо создать заново
 
 **Нативный результат:** `bool`.
 
@@ -4371,6 +4371,8 @@ if: flag
 <a id="method-capi_11c4cd32053f073a"></a>
 ## `sfb_setup`
 
+настройка сокол-фреймбуфера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4380,8 +4382,6 @@ if: flag
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_setup ( const sfb_desc * desc )
 ```
-
-настройка сокол-фреймбуфера
 
 **Нативный результат:** `void`.
 
@@ -4401,6 +4401,8 @@ image\gpu\sokol\sfb_setup(input_desc)
 <a id="method-capi_277e5712b3f60aaa"></a>
 ## `sfb_shutdown`
 
+выключение sokol-framebuffer
+
 ### Аргументы
 
 Без аргументов.
@@ -4408,8 +4410,6 @@ image\gpu\sokol\sfb_setup(input_desc)
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_shutdown ( void )
 ```
-
-выключение sokol-framebuffer
 
 **Нативный результат:** `void`.
 
@@ -4429,6 +4429,8 @@ image\gpu\sokol\sfb_shutdown()
 <a id="method-capi_54a5499b232860c8"></a>
 ## `sfb_update`
 
+обновить содержимое framebuffer и/или цветовой палитры (должен вызываться вне любого прохода sokol-gfx)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4439,8 +4441,6 @@ image\gpu\sokol\sfb_shutdown()
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_update ( sfb_framebuffer fb , const sfb_update_desc * desc )
 ```
-
-обновить содержимое framebuffer и/или цветовой палитры (должен вызываться вне любого прохода sokol-gfx)
 
 **Нативный результат:** `void`.
 
@@ -4460,6 +4460,8 @@ image\gpu\sokol\sfb_update(input_fb input_desc)
 <a id="method-capi_29e32547e7c87923"></a>
 ## `sfetch_bind_buffer`
 
+привязать buffer данных к запросу (запрос в настоящее время не должен иметь привязки к buffer, должен вызываться из callback ответа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4470,8 +4472,6 @@ image\gpu\sokol\sfb_update(input_fb input_desc)
 ```c
 SOKOL_FETCH_API_DECL void sfetch_bind_buffer ( sfetch_handle_t h , sfetch_range_t buffer )
 ```
-
-привязать buffer данных к запросу (запрос в настоящее время не должен иметь привязки к buffer, должен вызываться из callback ответа
 
 **Нативный результат:** `void`.
 
@@ -4491,6 +4491,8 @@ image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
 <a id="method-capi_1d1d0999cd245bf5"></a>
 ## `sfetch_cancel`
 
+отменить запрос, который находится в стадии выполнения (вызовет callback ответа с помощью .cancelled + .finished)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4500,8 +4502,6 @@ image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
 ```c
 SOKOL_FETCH_API_DECL void sfetch_cancel ( sfetch_handle_t h )
 ```
-
-отменить запрос, который находится в стадии выполнения (вызовет callback ответа с помощью .cancelled + .finished)
 
 **Нативный результат:** `void`.
 
@@ -4521,6 +4521,8 @@ image\gpu\sokol\sfetch_cancel(input_h)
 <a id="method-capi_d57e6fa33b499ea4"></a>
 ## `sfetch_continue`
 
+продолжить приостановленный запрос
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4530,8 +4532,6 @@ image\gpu\sokol\sfetch_cancel(input_h)
 ```c
 SOKOL_FETCH_API_DECL void sfetch_continue ( sfetch_handle_t h )
 ```
-
-продолжить приостановленный запрос
 
 **Нативный результат:** `void`.
 
@@ -4551,6 +4551,8 @@ image\gpu\sokol\sfetch_continue(input_h)
 <a id="method-capi_e030d28b9a93e786"></a>
 ## `sfetch_desc`
 
+получить структуру desc, переданную в sfetch_setup()
+
 ### Аргументы
 
 Без аргументов.
@@ -4560,8 +4562,6 @@ image\gpu\sokol\sfetch_continue(input_h)
 ```c
 SOKOL_FETCH_API_DECL sfetch_desc_t sfetch_desc ( void )
 ```
-
-получить структуру desc, переданную в sfetch_setup()
 
 **Нативный результат:** `sfetch_desc_t`.
 
@@ -4581,6 +4581,8 @@ image\gpu\sokol\sfetch_desc()
 <a id="method-capi_c816a048b9fc50a1"></a>
 ## `sfetch_dowork`
 
+выполняет покадровую работу, перемещает запросы в thread IO и из них, а также вызывает callback ответов
+
 ### Аргументы
 
 Без аргументов.
@@ -4588,8 +4590,6 @@ image\gpu\sokol\sfetch_desc()
 ```c
 SOKOL_FETCH_API_DECL void sfetch_dowork ( void )
 ```
-
-выполняет покадровую работу, перемещает запросы в thread IO и из них, а также вызывает callback ответов
 
 **Нативный результат:** `void`.
 
@@ -4609,6 +4609,8 @@ image\gpu\sokol\sfetch_dowork()
 <a id="method-capi_a423a31cacd78c04"></a>
 ## `sfetch_handle_valid`
 
+вернуть true, если handle действителен *и* запрос активен
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4620,8 +4622,6 @@ image\gpu\sokol\sfetch_dowork()
 ```c
 SOKOL_FETCH_API_DECL bool sfetch_handle_valid ( sfetch_handle_t h )
 ```
-
-вернуть true, если handle действителен *и* запрос активен
 
 **Нативный результат:** `bool`.
 
@@ -4655,6 +4655,8 @@ if: flag
 <a id="method-capi_cd4725b56a252026"></a>
 ## `sfetch_max_path`
 
+вернуть значение значения конфигурации реализации SFETCH_MAX_PATH
+
 ### Аргументы
 
 Без аргументов.
@@ -4664,8 +4666,6 @@ if: flag
 ```c
 SOKOL_FETCH_API_DECL int sfetch_max_path ( void )
 ```
-
-вернуть значение значения конфигурации реализации SFETCH_MAX_PATH
 
 **Нативный результат:** `int`.
 
@@ -4685,6 +4685,8 @@ image\gpu\sokol\sfetch_max_path()
 <a id="method-capi_335889a590959b85"></a>
 ## `sfetch_max_userdata_bytes`
 
+вернуть максимальный размер пользовательских данных в byte (SFETCH_MAX_USERDATA_UINT64 * sizeof(uint64_t))
+
 ### Аргументы
 
 Без аргументов.
@@ -4694,8 +4696,6 @@ image\gpu\sokol\sfetch_max_path()
 ```c
 SOKOL_FETCH_API_DECL int sfetch_max_userdata_bytes ( void )
 ```
-
-вернуть максимальный размер пользовательских данных в byte (SFETCH_MAX_USERDATA_UINT64 * sizeof(uint64_t))
 
 **Нативный результат:** `int`.
 
@@ -4715,6 +4715,8 @@ image\gpu\sokol\sfetch_max_userdata_bytes()
 <a id="method-capi_33535e37564a56ae"></a>
 ## `sfetch_pause`
 
+приостановить запрос (будет вызывать callback ответа каждый frame с .paused)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4724,8 +4726,6 @@ image\gpu\sokol\sfetch_max_userdata_bytes()
 ```c
 SOKOL_FETCH_API_DECL void sfetch_pause ( sfetch_handle_t h )
 ```
-
-приостановить запрос (будет вызывать callback ответа каждый frame с .paused)
 
 **Нативный результат:** `void`.
 
@@ -4745,6 +4745,8 @@ image\gpu\sokol\sfetch_pause(input_h)
 <a id="method-capi_284b03b8528bb0ac"></a>
 ## `sfetch_send`
 
+отправить запрос на выборку, получить handle для обратного запроса
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4756,8 +4758,6 @@ image\gpu\sokol\sfetch_pause(input_h)
 ```c
 SOKOL_FETCH_API_DECL sfetch_handle_t sfetch_send ( const sfetch_request_t * request )
 ```
-
-отправить запрос на выборку, получить handle для обратного запроса
 
 **Нативный результат:** `sfetch_handle_t`.
 
@@ -4777,6 +4777,8 @@ image\gpu\sokol\sfetch_send(input_request)
 <a id="method-capi_4d0aa44ade260cb3"></a>
 ## `sfetch_setup`
 
+настройка sokol-fetch (может вызываться в нескольких thread)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4786,8 +4788,6 @@ image\gpu\sokol\sfetch_send(input_request)
 ```c
 SOKOL_FETCH_API_DECL void sfetch_setup ( const sfetch_desc_t * desc )
 ```
-
-настройка sokol-fetch (может вызываться в нескольких thread)
 
 **Нативный результат:** `void`.
 
@@ -4807,6 +4807,8 @@ image\gpu\sokol\sfetch_setup(input_desc)
 <a id="method-capi_6ac27dcbe143a197"></a>
 ## `sfetch_shutdown`
 
+отказаться от context sokol-fetch
+
 ### Аргументы
 
 Без аргументов.
@@ -4814,8 +4816,6 @@ image\gpu\sokol\sfetch_setup(input_desc)
 ```c
 SOKOL_FETCH_API_DECL void sfetch_shutdown ( void )
 ```
-
-отказаться от context sokol-fetch
 
 **Нативный результат:** `void`.
 
@@ -4835,6 +4835,8 @@ image\gpu\sokol\sfetch_shutdown()
 <a id="method-capi_a7de266250cd401c"></a>
 ## `sfetch_unbind_buffer`
 
+очищает «binding buffer» запроса, возвращает pointer предыдущего buffer (может быть 0), должен вызываться из callback ответа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4846,8 +4848,6 @@ image\gpu\sokol\sfetch_shutdown()
 ```c
 SOKOL_FETCH_API_DECL void * sfetch_unbind_buffer ( sfetch_handle_t h )
 ```
-
-очищает «binding buffer» запроса, возвращает pointer предыдущего buffer (может быть 0), должен вызываться из callback ответа
 
 **Нативный результат:** `void *`.
 
@@ -4867,6 +4867,8 @@ image\gpu\sokol\sfetch_unbind_buffer(input_h)
 <a id="method-capi_4d8a6f54865540f1"></a>
 ## `sfetch_valid`
 
+вернуть true, если sokol-fetch настроен
+
 ### Аргументы
 
 Без аргументов.
@@ -4876,8 +4878,6 @@ image\gpu\sokol\sfetch_unbind_buffer(input_h)
 ```c
 SOKOL_FETCH_API_DECL bool sfetch_valid ( void )
 ```
-
-вернуть true, если sokol-fetch настроен
 
 **Нативный результат:** `bool`.
 
@@ -4941,6 +4941,8 @@ if: flag
 <a id="method-capi_09738acafa7e4d1a"></a>
 ## `sg_alloc_buffer`
 
+отдельное распределение и инициализация ресурсов (для асинхронной настройки)
+
 ### Аргументы
 
 Без аргументов.
@@ -4950,8 +4952,6 @@ if: flag
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_alloc_buffer ( void )
 ```
-
-отдельное распределение и инициализация ресурсов (для асинхронной настройки)
 
 **Нативный результат:** `sg_buffer`.
 
@@ -5324,6 +5324,8 @@ image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height inpu
 <a id="method-capi_083a7f9f856384e9"></a>
 ## `sg_begin_pass`
 
+function рендеринга и вычисления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5333,8 +5335,6 @@ image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height inpu
 ```c
 SOKOL_GFX_API_DECL void sg_begin_pass ( const sg_pass * pass )
 ```
-
-function рендеринга и вычисления
 
 **Нативный результат:** `void`.
 
@@ -5559,6 +5559,8 @@ image\gpu\sokol\sg_copy_image_to_image(input_desc)
 <a id="method-capi_6327a15c0ca548e6"></a>
 ## `sg_d3d11_device`
 
+D3D11: вернуть ID3D11Device
+
 ### Аргументы
 
 Без аргументов.
@@ -5568,8 +5570,6 @@ image\gpu\sokol\sg_copy_image_to_image(input_desc)
 ```c
 SOKOL_GFX_API_DECL const void * sg_d3d11_device ( void )
 ```
-
-D3D11: вернуть ID3D11Device
 
 **Нативный результат:** `const void *`.
 
@@ -5589,6 +5589,8 @@ image\gpu\sokol\sg_d3d11_device()
 <a id="method-capi_ff2fbfe62da9a483"></a>
 ## `sg_d3d11_device_context`
 
+D3D11: вернуть ID3D11DeviceContext
+
 ### Аргументы
 
 Без аргументов.
@@ -5598,8 +5600,6 @@ image\gpu\sokol\sg_d3d11_device()
 ```c
 SOKOL_GFX_API_DECL const void * sg_d3d11_device_context ( void )
 ```
-
-D3D11: вернуть ID3D11DeviceContext
 
 **Нативный результат:** `const void *`.
 
@@ -5619,6 +5619,8 @@ image\gpu\sokol\sg_d3d11_device_context()
 <a id="method-capi_50a0653fa3bea8e9"></a>
 ## `sg_d3d11_query_buffer_info`
 
+D3D11: получить object ресурсов внутреннего buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5630,8 +5632,6 @@ image\gpu\sokol\sg_d3d11_device_context()
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_buffer_info sg_d3d11_query_buffer_info ( sg_buffer buf )
 ```
-
-D3D11: получить object ресурсов внутреннего buffer.
 
 **Нативный результат:** `sg_d3d11_buffer_info`.
 
@@ -5651,6 +5651,8 @@ image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
 <a id="method-capi_ca06fc0762145145"></a>
 ## `sg_d3d11_query_image_info`
 
+D3D11: получить внутренние object ресурсов изображения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5662,8 +5664,6 @@ image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_image_info sg_d3d11_query_image_info ( sg_image img )
 ```
-
-D3D11: получить внутренние object ресурсов изображения.
 
 **Нативный результат:** `sg_d3d11_image_info`.
 
@@ -5683,6 +5683,8 @@ image\gpu\sokol\sg_d3d11_query_image_info(input_img)
 <a id="method-capi_fc6dbc9febb90a87"></a>
 ## `sg_d3d11_query_pipeline_info`
 
+D3D11: получить object ресурсов внутреннего конвейера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5694,8 +5696,6 @@ image\gpu\sokol\sg_d3d11_query_image_info(input_img)
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_pipeline_info sg_d3d11_query_pipeline_info ( sg_pipeline pip )
 ```
-
-D3D11: получить object ресурсов внутреннего конвейера.
 
 **Нативный результат:** `sg_d3d11_pipeline_info`.
 
@@ -5715,6 +5715,8 @@ image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
 <a id="method-capi_afee6860332f9683"></a>
 ## `sg_d3d11_query_sampler_info`
 
+D3D11: получить внутренние object ресурсов сэмплера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5726,8 +5728,6 @@ image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_sampler_info sg_d3d11_query_sampler_info ( sg_sampler smp )
 ```
-
-D3D11: получить внутренние object ресурсов сэмплера.
 
 **Нативный результат:** `sg_d3d11_sampler_info`.
 
@@ -5747,6 +5747,8 @@ image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
 <a id="method-capi_fc09662a54efe2c2"></a>
 ## `sg_d3d11_query_shader_info`
 
+D3D11: получить внутренние object ресурсов shader.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5758,8 +5760,6 @@ image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_shader_info sg_d3d11_query_shader_info ( sg_shader shd )
 ```
-
-D3D11: получить внутренние object ресурсов shader.
 
 **Нативный результат:** `sg_d3d11_shader_info`.
 
@@ -5779,6 +5779,8 @@ image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
 <a id="method-capi_917a2c5203f338a0"></a>
 ## `sg_d3d11_query_view_info`
 
+D3D11: получить object ресурсов внутреннего представления.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5790,8 +5792,6 @@ image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_view_info sg_d3d11_query_view_info ( sg_view view )
 ```
-
-D3D11: получить object ресурсов внутреннего представления.
 
 **Нативный результат:** `sg_d3d11_view_info`.
 
@@ -6349,6 +6349,8 @@ if: hasItem
 <a id="method-capi_0f85543de587714e"></a>
 ## `sg_enable_stats`
 
+фрейм и общая статистика
+
 ### Аргументы
 
 Без аргументов.
@@ -6356,8 +6358,6 @@ if: hasItem
 ```c
 SOKOL_GFX_API_DECL void sg_enable_stats ( void )
 ```
-
-фрейм и общая статистика
 
 **Нативный результат:** `void`.
 
@@ -6571,6 +6571,8 @@ image\gpu\sokol\sg_fail_view(input_view)
 <a id="method-capi_40c4068eba976987"></a>
 ## `sg_gl_query_buffer_info`
 
+GL: получить object ресурсов внутреннего buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6582,8 +6584,6 @@ image\gpu\sokol\sg_fail_view(input_view)
 ```c
 SOKOL_GFX_API_DECL sg_gl_buffer_info sg_gl_query_buffer_info ( sg_buffer buf )
 ```
-
-GL: получить object ресурсов внутреннего buffer.
 
 **Нативный результат:** `sg_gl_buffer_info`.
 
@@ -6603,6 +6603,8 @@ image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
 <a id="method-capi_7638835bd159df24"></a>
 ## `sg_gl_query_image_info`
 
+GL: получить внутренние object ресурсов изображения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6614,8 +6616,6 @@ image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
 ```c
 SOKOL_GFX_API_DECL sg_gl_image_info sg_gl_query_image_info ( sg_image img )
 ```
-
-GL: получить внутренние object ресурсов изображения.
 
 **Нативный результат:** `sg_gl_image_info`.
 
@@ -6635,6 +6635,8 @@ image\gpu\sokol\sg_gl_query_image_info(input_img)
 <a id="method-capi_7f8b0113b465c04b"></a>
 ## `sg_gl_query_sampler_info`
 
+GL: получить внутренние object ресурсов сэмплера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6646,8 +6648,6 @@ image\gpu\sokol\sg_gl_query_image_info(input_img)
 ```c
 SOKOL_GFX_API_DECL sg_gl_sampler_info sg_gl_query_sampler_info ( sg_sampler smp )
 ```
-
-GL: получить внутренние object ресурсов сэмплера.
 
 **Нативный результат:** `sg_gl_sampler_info`.
 
@@ -6667,6 +6667,8 @@ image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
 <a id="method-capi_3788fdb4396a0267"></a>
 ## `sg_gl_query_shader_info`
 
+GL: получить внутренние object ресурсов shader.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6678,8 +6680,6 @@ image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
 ```c
 SOKOL_GFX_API_DECL sg_gl_shader_info sg_gl_query_shader_info ( sg_shader shd )
 ```
-
-GL: получить внутренние object ресурсов shader.
 
 **Нативный результат:** `sg_gl_shader_info`.
 
@@ -6699,6 +6699,8 @@ image\gpu\sokol\sg_gl_query_shader_info(input_shd)
 <a id="method-capi_e8b895ded74f4817"></a>
 ## `sg_gl_query_view_info`
 
+GL: получить object ресурсов внутреннего представления.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6710,8 +6712,6 @@ image\gpu\sokol\sg_gl_query_shader_info(input_shd)
 ```c
 SOKOL_GFX_API_DECL sg_gl_view_info sg_gl_query_view_info ( sg_view view )
 ```
-
-GL: получить object ресурсов внутреннего представления.
 
 **Нативный результат:** `sg_gl_view_info`.
 
@@ -6992,6 +6992,8 @@ if: flag
 <a id="method-capi_0c6947c205901ea5"></a>
 ## `sg_make_buffer`
 
+создание и уничтожение ресурсов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7003,8 +7005,6 @@ if: flag
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_make_buffer ( const sg_buffer_desc * desc )
 ```
-
-создание и уничтожение ресурсов
 
 **Нативный результат:** `sg_buffer`.
 
@@ -7315,6 +7315,8 @@ image\gpu\sokol\sg_make_view(input_desc)
 <a id="method-capi_d13017f1192edad6"></a>
 ## `sg_mtl_command_queue`
 
+Металл: вернуть __bridge, преобразованный MTLCommandQueue
+
 ### Аргументы
 
 Без аргументов.
@@ -7324,8 +7326,6 @@ image\gpu\sokol\sg_make_view(input_desc)
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_command_queue ( void )
 ```
-
-Металл: вернуть __bridge, преобразованный MTLCommandQueue
 
 **Нативный результат:** `const void *`.
 
@@ -7345,6 +7345,8 @@ image\gpu\sokol\sg_mtl_command_queue()
 <a id="method-capi_53d1e166447e156b"></a>
 ## `sg_mtl_compute_command_encoder`
 
+Metal: возвращает MTLComputeCommandEncoder, преобразованный в __bridge, при выполнении внутри прохода вычислений (в противном случае — ноль).
+
 ### Аргументы
 
 Без аргументов.
@@ -7354,8 +7356,6 @@ image\gpu\sokol\sg_mtl_command_queue()
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_compute_command_encoder ( void )
 ```
-
-Metal: возвращает MTLComputeCommandEncoder, преобразованный в __bridge, при выполнении внутри прохода вычислений (в противном случае — ноль).
 
 **Нативный результат:** `const void *`.
 
@@ -7375,6 +7375,8 @@ image\gpu\sokol\sg_mtl_compute_command_encoder()
 <a id="method-capi_e6ce67faa7eef5dc"></a>
 ## `sg_mtl_device`
 
+Металл: возврат __bridge, отлитый MTLDevice
+
 ### Аргументы
 
 Без аргументов.
@@ -7384,8 +7386,6 @@ image\gpu\sokol\sg_mtl_compute_command_encoder()
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_device ( void )
 ```
-
-Металл: возврат __bridge, отлитый MTLDevice
 
 **Нативный результат:** `const void *`.
 
@@ -7405,6 +7405,8 @@ image\gpu\sokol\sg_mtl_device()
 <a id="method-capi_922b23adc829ee28"></a>
 ## `sg_mtl_query_buffer_info`
 
+Metal: получить внутренние object ресурсов buffer, созданные с помощью __bridge.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7416,8 +7418,6 @@ image\gpu\sokol\sg_mtl_device()
 ```c
 SOKOL_GFX_API_DECL sg_mtl_buffer_info sg_mtl_query_buffer_info ( sg_buffer buf )
 ```
-
-Metal: получить внутренние object ресурсов buffer, созданные с помощью __bridge.
 
 **Нативный результат:** `sg_mtl_buffer_info`.
 
@@ -7437,6 +7437,8 @@ image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
 <a id="method-capi_62c87473198c2377"></a>
 ## `sg_mtl_query_image_info`
 
+Металл: получить внутренние object ресурсов изображения, преобразованные в __bridge.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7448,8 +7450,6 @@ image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
 ```c
 SOKOL_GFX_API_DECL sg_mtl_image_info sg_mtl_query_image_info ( sg_image img )
 ```
-
-Металл: получить внутренние object ресурсов изображения, преобразованные в __bridge.
 
 **Нативный результат:** `sg_mtl_image_info`.
 
@@ -7469,6 +7469,8 @@ image\gpu\sokol\sg_mtl_query_image_info(input_img)
 <a id="method-capi_e28a815c982cbce9"></a>
 ## `sg_mtl_query_pipeline_info`
 
+Металл: получите внутренние object ресурсов трубопровода, отлитые из __bridge.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7480,8 +7482,6 @@ image\gpu\sokol\sg_mtl_query_image_info(input_img)
 ```c
 SOKOL_GFX_API_DECL sg_mtl_pipeline_info sg_mtl_query_pipeline_info ( sg_pipeline pip )
 ```
-
-Металл: получите внутренние object ресурсов трубопровода, отлитые из __bridge.
 
 **Нативный результат:** `sg_mtl_pipeline_info`.
 
@@ -7501,6 +7501,8 @@ image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
 <a id="method-capi_162617a4eb23ea01"></a>
 ## `sg_mtl_query_sampler_info`
 
+Металл: получите внутренние object ресурсов сэмплера, созданные с помощью __bridge.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7512,8 +7514,6 @@ image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
 ```c
 SOKOL_GFX_API_DECL sg_mtl_sampler_info sg_mtl_query_sampler_info ( sg_sampler smp )
 ```
-
-Металл: получите внутренние object ресурсов сэмплера, созданные с помощью __bridge.
 
 **Нативный результат:** `sg_mtl_sampler_info`.
 
@@ -7533,6 +7533,8 @@ image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
 <a id="method-capi_e6cf78e8b5912925"></a>
 ## `sg_mtl_query_shader_info`
 
+Металл: получите внутренние object ресурсов shader, созданные с помощью __bridge.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7544,8 +7546,6 @@ image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
 ```c
 SOKOL_GFX_API_DECL sg_mtl_shader_info sg_mtl_query_shader_info ( sg_shader shd )
 ```
-
-Металл: получите внутренние object ресурсов shader, созданные с помощью __bridge.
 
 **Нативный результат:** `sg_mtl_shader_info`.
 
@@ -7565,6 +7565,8 @@ image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
 <a id="method-capi_25f96e04dc0d3def"></a>
 ## `sg_mtl_render_command_encoder`
 
+Metal: возвращает преобразованный __bridge MTLRenderCommandEncoder при внутреннем проходе рендеринга (в противном случае — ноль)
+
 ### Аргументы
 
 Без аргументов.
@@ -7574,8 +7576,6 @@ image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_render_command_encoder ( void )
 ```
-
-Metal: возвращает преобразованный __bridge MTLRenderCommandEncoder при внутреннем проходе рендеринга (в противном случае — ноль)
 
 **Нативный результат:** `const void *`.
 
@@ -7677,6 +7677,8 @@ image\gpu\sokol\sg_query_backend()
 <a id="method-capi_6e6b2b4dbcd182d7"></a>
 ## `sg_query_buffer_defaults`
 
+получить структуру описания создания ресурса с заменой их значений по умолчанию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7688,8 +7690,6 @@ image\gpu\sokol\sg_query_backend()
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_defaults ( const sg_buffer_desc * desc )
 ```
-
-получить структуру описания создания ресурса с заменой их значений по умолчанию
 
 **Нативный результат:** `sg_buffer_desc`.
 
@@ -7709,6 +7709,8 @@ image\gpu\sokol\sg_query_buffer_defaults(input_desc)
 <a id="method-capi_fa304bbf38b053dd"></a>
 ## `sg_query_buffer_desc`
 
+получить структуры desc, соответствующие конкретному ресурсу (обратите внимание, что не все атрибуты создания могут быть предоставлены)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7720,8 +7722,6 @@ image\gpu\sokol\sg_query_buffer_defaults(input_desc)
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_desc ( sg_buffer buf )
 ```
-
-получить структуры desc, соответствующие конкретному ресурсу (обратите внимание, что не все атрибуты создания могут быть предоставлены)
 
 **Нативный результат:** `sg_buffer_desc`.
 
@@ -7741,6 +7741,8 @@ image\gpu\sokol\sg_query_buffer_desc(input_buf)
 <a id="method-capi_61da51dc43fb38d9"></a>
 ## `sg_query_buffer_info`
 
+получить информацию времени выполнения о ресурсе
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7752,8 +7754,6 @@ image\gpu\sokol\sg_query_buffer_desc(input_buf)
 ```c
 SOKOL_GFX_API_DECL sg_buffer_info sg_query_buffer_info ( sg_buffer buf )
 ```
-
-получить информацию времени выполнения о ресурсе
 
 **Нативный результат:** `sg_buffer_info`.
 
@@ -7773,6 +7773,8 @@ image\gpu\sokol\sg_query_buffer_info(input_buf)
 <a id="method-capi_5c8f02a8b41b6479"></a>
 ## `sg_query_buffer_size`
 
+различные function запроса
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7784,8 +7786,6 @@ image\gpu\sokol\sg_query_buffer_info(input_buf)
 ```c
 SOKOL_GFX_API_DECL size_t sg_query_buffer_size ( sg_buffer buf )
 ```
-
-различные function запроса
 
 **Нативный результат:** `size_t`.
 
@@ -7817,6 +7817,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_4a9c4aa72e703ed4"></a>
 ## `sg_query_buffer_state`
 
+получить текущее состояние ресурса (INITIAL, ALLOC, VALID, FAILED, INVALID)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7828,8 +7830,6 @@ int: atLeast16 measured >= 16
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_buffer_state ( sg_buffer buf )
 ```
-
-получить текущее состояние ресурса (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
 **Нативный результат:** `sg_resource_state`.
 
@@ -7879,6 +7879,8 @@ image\gpu\sokol\sg_query_buffer_usage(input_buf)
 <a id="method-capi_9613dda770f3bdd6"></a>
 ## `sg_query_desc`
 
+получение информации
+
 ### Аргументы
 
 Без аргументов.
@@ -7888,8 +7890,6 @@ image\gpu\sokol\sg_query_buffer_usage(input_buf)
 ```c
 SOKOL_GFX_API_DECL sg_desc sg_query_desc ( void )
 ```
-
-получение информации
 
 **Нативный результат:** `sg_desc`.
 
@@ -9185,6 +9185,8 @@ if: hasItem
 <a id="method-capi_5ba4459c1b7e019e"></a>
 ## `sg_setup`
 
+настройки и различные function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9194,8 +9196,6 @@ if: hasItem
 ```c
 SOKOL_GFX_API_DECL void sg_setup ( const sg_desc * desc )
 ```
-
-настройки и различные function
 
 **Нативный результат:** `void`.
 
@@ -9451,6 +9451,8 @@ image\gpu\sokol\sg_uninit_view(input_view)
 <a id="method-capi_522afd885b313bbe"></a>
 ## `sg_wgpu_command_encoder`
 
+WebGPU: вернуть WGPUCommandEncoder этого frame
+
 ### Аргументы
 
 Без аргументов.
@@ -9460,8 +9462,6 @@ image\gpu\sokol\sg_uninit_view(input_view)
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_command_encoder ( void )
 ```
-
-WebGPU: вернуть WGPUCommandEncoder этого frame
 
 **Нативный результат:** `const void *`.
 
@@ -9481,6 +9481,8 @@ image\gpu\sokol\sg_wgpu_command_encoder()
 <a id="method-capi_b441dc324649bf94"></a>
 ## `sg_wgpu_compute_pass_encoder`
 
+WebGPU: возвращает WGPUComputePassEncoder текущего прохода (возвращает 0 при внешнем проходе или в проходе рендеринга)
+
 ### Аргументы
 
 Без аргументов.
@@ -9490,8 +9492,6 @@ image\gpu\sokol\sg_wgpu_command_encoder()
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_compute_pass_encoder ( void )
 ```
-
-WebGPU: возвращает WGPUComputePassEncoder текущего прохода (возвращает 0 при внешнем проходе или в проходе рендеринга)
 
 **Нативный результат:** `const void *`.
 
@@ -9511,6 +9511,8 @@ image\gpu\sokol\sg_wgpu_compute_pass_encoder()
 <a id="method-capi_02db78be69e2179a"></a>
 ## `sg_wgpu_device`
 
+WebGPU: вернуть object WGPUDevice
+
 ### Аргументы
 
 Без аргументов.
@@ -9520,8 +9522,6 @@ image\gpu\sokol\sg_wgpu_compute_pass_encoder()
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_device ( void )
 ```
-
-WebGPU: вернуть object WGPUDevice
 
 **Нативный результат:** `const void *`.
 
@@ -9541,6 +9541,8 @@ image\gpu\sokol\sg_wgpu_device()
 <a id="method-capi_18305fb882b7ad49"></a>
 ## `sg_wgpu_query_buffer_info`
 
+WebGPU: получить object ресурсов внутреннего buffer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9552,8 +9554,6 @@ image\gpu\sokol\sg_wgpu_device()
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_buffer_info sg_wgpu_query_buffer_info ( sg_buffer buf )
 ```
-
-WebGPU: получить object ресурсов внутреннего buffer
 
 **Нативный результат:** `sg_wgpu_buffer_info`.
 
@@ -9573,6 +9573,8 @@ image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
 <a id="method-capi_4b55d9ca865250f0"></a>
 ## `sg_wgpu_query_image_info`
 
+WebGPU: получить внутренние object ресурсов изображения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9584,8 +9586,6 @@ image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_image_info sg_wgpu_query_image_info ( sg_image img )
 ```
-
-WebGPU: получить внутренние object ресурсов изображения
 
 **Нативный результат:** `sg_wgpu_image_info`.
 
@@ -9605,6 +9605,8 @@ image\gpu\sokol\sg_wgpu_query_image_info(input_img)
 <a id="method-capi_c0878d80c07b28f0"></a>
 ## `sg_wgpu_query_pipeline_info`
 
+WebGPU: получение object ресурсов внутреннего конвейера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9616,8 +9618,6 @@ image\gpu\sokol\sg_wgpu_query_image_info(input_img)
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_pipeline_info sg_wgpu_query_pipeline_info ( sg_pipeline pip )
 ```
-
-WebGPU: получение object ресурсов внутреннего конвейера
 
 **Нативный результат:** `sg_wgpu_pipeline_info`.
 
@@ -9637,6 +9637,8 @@ image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
 <a id="method-capi_3943318bf9880b17"></a>
 ## `sg_wgpu_query_sampler_info`
 
+WebGPU: получить внутренние object ресурсов сэмплера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9648,8 +9650,6 @@ image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_sampler_info sg_wgpu_query_sampler_info ( sg_sampler smp )
 ```
-
-WebGPU: получить внутренние object ресурсов сэмплера
 
 **Нативный результат:** `sg_wgpu_sampler_info`.
 
@@ -9669,6 +9669,8 @@ image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
 <a id="method-capi_40f5fd03c87f1157"></a>
 ## `sg_wgpu_query_shader_info`
 
+WebGPU: получить внутренние object ресурсов shader
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9680,8 +9682,6 @@ image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_shader_info sg_wgpu_query_shader_info ( sg_shader shd )
 ```
-
-WebGPU: получить внутренние object ресурсов shader
 
 **Нативный результат:** `sg_wgpu_shader_info`.
 
@@ -9701,6 +9701,8 @@ image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
 <a id="method-capi_f0a3959dd25d13c2"></a>
 ## `sg_wgpu_query_view_info`
 
+WebGPU: получить object ресурсов внутреннего представления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9712,8 +9714,6 @@ image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_view_info sg_wgpu_query_view_info ( sg_view view )
 ```
-
-WebGPU: получить object ресурсов внутреннего представления
 
 **Нативный результат:** `sg_wgpu_view_info`.
 
@@ -9733,6 +9733,8 @@ image\gpu\sokol\sg_wgpu_query_view_info(input_view)
 <a id="method-capi_c0bac260a452ffbb"></a>
 ## `sg_wgpu_queue`
 
+WebGPU: вернуть object WGPUQueue
+
 ### Аргументы
 
 Без аргументов.
@@ -9742,8 +9744,6 @@ image\gpu\sokol\sg_wgpu_query_view_info(input_view)
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_queue ( void )
 ```
-
-WebGPU: вернуть object WGPUQueue
 
 **Нативный результат:** `const void *`.
 
@@ -9775,6 +9775,8 @@ int: hasAddress address != 0
 <a id="method-capi_a400a586145299da"></a>
 ## `sg_wgpu_render_pass_encoder`
 
+WebGPU: возвращает WGPURenderPassEncoder текущего прохода (возвращает 0 при внешнем проходе или в вычислительном проходе)
+
 ### Аргументы
 
 Без аргументов.
@@ -9784,8 +9786,6 @@ int: hasAddress address != 0
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_render_pass_encoder ( void )
 ```
-
-WebGPU: возвращает WGPURenderPassEncoder текущего прохода (возвращает 0 при внешнем проходе или в вычислительном проходе)
 
 **Нативный результат:** `const void *`.
 
@@ -9805,6 +9805,8 @@ image\gpu\sokol\sg_wgpu_render_pass_encoder()
 <a id="method-capi_e4308525245de0b6"></a>
 ## `sg_write_buffer_transient`
 
+function обновления ресурсов (wip new resource update api)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9814,8 +9816,6 @@ image\gpu\sokol\sg_wgpu_render_pass_encoder()
 ```c
 SOKOL_GFX_API_DECL void sg_write_buffer_transient ( const sg_write_buffer_desc * desc )
 ```
-
-function обновления ресурсов (wip new resource update api)
 
 **Нативный результат:** `void`.
 
@@ -9984,6 +9984,8 @@ image\gpu\sokol\sgl_begin_lines()
 <a id="method-capi_204c33df1aeea532"></a>
 ## `sgl_begin_points`
 
+определить примитивы, каждое начало/конец — это одна команда рисования
+
 ### Аргументы
 
 Без аргументов.
@@ -9991,8 +9993,6 @@ image\gpu\sokol\sgl_begin_lines()
 ```c
 SOKOL_GL_API_DECL void sgl_begin_points ( void )
 ```
-
-определить примитивы, каждое начало/конец — это одна команда рисования
 
 **Нативный результат:** `void`.
 
@@ -10399,6 +10399,8 @@ image\gpu\sokol\sgl_default_context()
 <a id="method-capi_ff35791416f95e1d"></a>
 ## `sgl_defaults`
 
+рендеринг function состояния
+
 ### Аргументы
 
 Без аргументов.
@@ -10406,8 +10408,6 @@ image\gpu\sokol\sgl_default_context()
 ```c
 SOKOL_GL_API_DECL void sgl_defaults ( void )
 ```
-
-рендеринг function состояния
 
 **Нативный результат:** `void`.
 
@@ -10551,6 +10551,8 @@ image\gpu\sokol\sgl_disable_texture()
 <a id="method-capi_5048fe8a00160d67"></a>
 ## `sgl_draw`
 
+рисовать записанные команды (вызов внутри прохода рендеринга sokol-gfx)
+
 ### Аргументы
 
 Без аргументов.
@@ -10558,8 +10560,6 @@ image\gpu\sokol\sgl_disable_texture()
 ```c
 SOKOL_GL_API_DECL void sgl_draw ( void )
 ```
-
-рисовать записанные команды (вызов внутри прохода рендеринга sokol-gfx)
 
 **Нативный результат:** `void`.
 
@@ -10776,6 +10776,8 @@ image\gpu\sokol\sgl_layer(input_layer_id)
 <a id="method-capi_42c7fa91916ee927"></a>
 ## `sgl_load_default_pipeline`
 
+function stack конвейера
+
 ### Аргументы
 
 Без аргументов.
@@ -10783,8 +10785,6 @@ image\gpu\sokol\sgl_layer(input_layer_id)
 ```c
 SOKOL_GL_API_DECL void sgl_load_default_pipeline ( void )
 ```
-
-function stack конвейера
 
 **Нативный результат:** `void`.
 
@@ -10950,6 +10950,8 @@ image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x in
 <a id="method-capi_2424232952d893dd"></a>
 ## `sgl_make_context`
 
+контекстные function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10961,8 +10963,6 @@ image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x in
 ```c
 SOKOL_GL_API_DECL sgl_context sgl_make_context ( const sgl_context_desc_t * desc )
 ```
-
-контекстные function
 
 **Нативный результат:** `sgl_context`.
 
@@ -10997,6 +10997,8 @@ ReadSglMakeContext:
 <a id="method-capi_4e0c25d81ab4eef2"></a>
 ## `sgl_make_pipeline`
 
+создавать и уничтожать object конвейера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11008,8 +11010,6 @@ ReadSglMakeContext:
 ```c
 SOKOL_GL_API_DECL sgl_pipeline sgl_make_pipeline ( const sg_pipeline_desc * desc )
 ```
-
-создавать и уничтожать object конвейера
 
 **Нативный результат:** `sgl_pipeline`.
 
@@ -11044,6 +11044,8 @@ ReadSglMakePipeline:
 <a id="method-capi_f2c03cdfe2596e14"></a>
 ## `sgl_matrix_mode_modelview`
 
+function матричного stack
+
 ### Аргументы
 
 Без аргументов.
@@ -11051,8 +11053,6 @@ ReadSglMakePipeline:
 ```c
 SOKOL_GL_API_DECL void sgl_matrix_mode_modelview ( void )
 ```
-
-function матричного stack
 
 **Нативный результат:** `void`.
 
@@ -11221,6 +11221,8 @@ image\gpu\sokol\sgl_num_commands()
 <a id="method-capi_1f329286b6de9c34"></a>
 ## `sgl_num_vertices`
 
+получить информацию о записанных vertex и командах в текущем context
+
 ### Аргументы
 
 Без аргументов.
@@ -11230,8 +11232,6 @@ image\gpu\sokol\sgl_num_commands()
 ```c
 SOKOL_GL_API_DECL int sgl_num_vertices ( void )
 ```
-
-получить информацию о записанных vertex и командах в текущем context
 
 **Нативный результат:** `int`.
 
@@ -11655,6 +11655,8 @@ image\gpu\sokol\sgl_set_context(input_ctx)
 <a id="method-capi_a220f83c6ade6f9e"></a>
 ## `sgl_setup`
 
+настройка/выключение/разное
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11664,8 +11666,6 @@ image\gpu\sokol\sgl_set_context(input_ctx)
 ```c
 SOKOL_GL_API_DECL void sgl_setup ( const sgl_desc_t * desc )
 ```
-
-настройка/выключение/разное
 
 **Нативный результат:** `void`.
 
@@ -11711,6 +11711,8 @@ image\gpu\sokol\sgl_shutdown()
 <a id="method-capi_73998d482e47d47d"></a>
 ## `sgl_t2f`
 
+эти function устанавливают только внутренний «текущий texcoord/цвет/размер точки» (действителен внутри или снаружи начала/конца)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11721,8 +11723,6 @@ image\gpu\sokol\sgl_shutdown()
 ```c
 SOKOL_GL_API_DECL void sgl_t2f ( float u , float v )
 ```
-
-эти function устанавливают только внутренний «текущий texcoord/цвет/размер точки» (действителен внутри или снаружи начала/конца)
 
 **Нативный результат:** `void`.
 
@@ -12752,6 +12752,8 @@ image\gpu\sokol\sglue_swapchain()
 <a id="method-capi_ae8f8b92a0a336f2"></a>
 ## `slbx_letterbox`
 
+вычислить viewport для содержимого с фиксированным соотношением сторон 'letterboxing' во фреймбуфере с переменным соотношением сторон
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12765,8 +12767,6 @@ image\gpu\sokol\sglue_swapchain()
 ```c
 SOKOL_LETTERBOX_API_DECL slbx_viewport slbx_letterbox ( int width , int height , const slbx_letterbox_desc * desc )
 ```
-
-вычислить viewport для содержимого с фиксированным соотношением сторон 'letterboxing' во фреймбуфере с переменным соотношением сторон
 
 **Нативный результат:** `slbx_viewport`.
 
@@ -12786,6 +12786,8 @@ image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
 <a id="method-capi_ccf8395681f46c77"></a>
 ## `slog_func`
 
+Подключите эту function к элементу структуры logger.func при инициализации любого из заголовков sokol. Например, для sokol_audio.h это будет выглядеть так:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12802,10 +12804,6 @@ image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
 SOKOL_LOG_API_DECL void slog_func ( const char * tag , uint32_t log_level , uint32_t log_item , const char * message , uint32_t line_nr , const char * filename , void * user_data )
 ```
 
-Подключите эту function к элементу структуры logger.func при инициализации любого из заголовков sokol. Например, для sokol_audio.h это будет выглядеть так:
-
-saudio_setup(&(saudio_desc){ .logger = { .func = slog_func } });
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`slog_func`](../image.lm2#L57782):**
@@ -12813,6 +12811,13 @@ saudio_setup(&(saudio_desc){ .logger = { .func = slog_func } });
 ```lm2
 image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+saudio_setup(&(saudio_desc){ .logger = { .func = slog_func } });
+
+</details>
 
 **Реализация в заголовке:** [sokol_log.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-252)
 
@@ -12926,6 +12931,8 @@ ReadSmemtrackInfo:
 <a id="method-capi_88f4db49a709e7eb"></a>
 ## `sokol_main`
 
+это всего лишь заглушка, поэтому linker не жалуется
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12938,8 +12945,6 @@ ReadSmemtrackInfo:
 ```c
 extern sapp_desc sokol_main ( int argc , char * argv [ ] )
 ```
-
-это всего лишь заглушка, поэтому linker не жалуется
 
 **Нативный результат:** `sapp_desc`.
 
@@ -13064,6 +13069,8 @@ image\gpu\sokol\sshape_build_cylinder(input_state input_params)
 <a id="method-capi_88f769846cb783ff"></a>
 ## `sshape_build_plane`
 
+function построения фигур
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13074,8 +13081,6 @@ image\gpu\sokol\sshape_build_cylinder(input_state input_params)
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_plane ( sshape_state_t * state , const sshape_plane_t * params )
 ```
-
-function построения фигур
 
 **Нативный результат:** `void`.
 
@@ -13250,6 +13255,8 @@ image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
 <a id="method-capi_e44a5a10b236f44b"></a>
 ## `sshape_color_4f`
 
+вспомогательные function для создания упакованного значения цвета из чисел с плавающей запятой или byte
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13264,8 +13271,6 @@ image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_4f ( float r , float g , float b , float a )
 ```
-
-вспомогательные function для создания упакованного значения цвета из чисел с плавающей запятой или byte
 
 **Нативный результат:** `uint32_t`.
 
@@ -13347,6 +13352,8 @@ image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_siz
 <a id="method-capi_e8fe70b4048cad60"></a>
 ## `sshape_element_range`
 
+извлечь структуры desc sokol-gfx и диапазоны примитивов из состояния сборки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13358,8 +13365,6 @@ image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_siz
 ```c
 SOKOL_SHAPE_API_DECL sshape_element_range_t sshape_element_range ( const sshape_state_t * state )
 ```
-
-извлечь структуры desc sokol-gfx и диапазоны примитивов из состояния сборки
 
 **Нативный результат:** `sshape_element_range_t`.
 
@@ -13409,6 +13414,8 @@ image\gpu\sokol\sshape_index_buffer_desc(input_state)
 <a id="method-capi_33b57831e88b8c83"></a>
 ## `sshape_mat4`
 
+function адаптера для заполнения матричной структуры из универсального float[16] array
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13420,8 +13427,6 @@ image\gpu\sokol\sshape_index_buffer_desc(input_state)
 ```c
 SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4 ( const float m [ 16 ] )
 ```
-
-function адаптера для заполнения матричной структуры из универсального float[16] array
 
 **Нативный результат:** `sshape_mat4_t`.
 
@@ -13501,6 +13506,8 @@ image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
 <a id="method-capi_54817bff2d3a6f29"></a>
 ## `sshape_plane_sizes`
 
+запросить требуемые размеры buffer vertex и index в byte
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13513,8 +13520,6 @@ image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_plane_sizes ( uint32_t tiles , size_t vertex_size )
 ```
-
-запросить требуемые размеры buffer vertex и index в byte
 
 **Нативный результат:** `sshape_sizes_t`.
 
@@ -13718,6 +13723,8 @@ image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
 <a id="method-capi_a85b158b48f1748e"></a>
 ## `sshape_vertex_size`
 
+вычислить размер vertex с учетом необязательных компонентов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13729,8 +13736,6 @@ image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
 ```c
 SOKOL_SHAPE_API_DECL size_t sshape_vertex_size ( const sshape_optional_components_t * components )
 ```
-
-вычислить размер vertex с учетом необязательных компонентов
 
 **Нативный результат:** `size_t`.
 

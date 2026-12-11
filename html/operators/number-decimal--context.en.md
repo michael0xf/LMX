@@ -625,6 +625,13 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
   number\decimal\mpdecimal\lsd(input_word)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Least significant digit of a word
+
+  </details>
+
   **C implementation:** [mpdecimal.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-240)
 
   Source: [mpdecimal.c:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L238) · [mpdecimal.h.in:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L685)
@@ -642,6 +649,13 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
   ```lm2
   number\decimal\mpdecimal\msd(input_word)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Most significant digit of a word
+
+  </details>
 
   **C implementation:** [mpdecimal.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-230)
 
@@ -852,6 +866,30 @@ The result is 1 because that flag is set. Mask 4 would check the other set bit.
   ```lm2
   number\decimal\mpdecimal\qresize(input_result input_nwords input_status)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Input invariant: MPD_MINALLOC <= result->alloc.
+
+  Case nwords == result->alloc:
+  'result' is unchanged. Return 1.
+
+  Case nwords > result->alloc:
+  Case realloc success:
+  The value of 'result' does not change. Return 1.
+  Case realloc failure:
+  'result' is NaN, status is updated with MPD_Malloc_error. Return 0.
+
+  Case nwords < result->alloc:
+  Case is_static_data or realloc failure [1]:
+  'result' is unchanged. Return 1.
+  Case realloc success:
+  The value of result is undefined (expected). Return 1.
+
+  [1] In that case the old (now oversized) area is still valid.
+
+  </details>
 
   **C implementation:** [mpdecimal.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-498)
 

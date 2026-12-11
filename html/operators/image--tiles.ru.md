@@ -117,6 +117,15 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  инициализация
+
+  вы выделяете structure данных сетки под этот размер (обратите внимание, что она будет очень большой!!!)
+
+  </details>
+
   **Реализация в заголовке:** [stb_connected_components.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-583)
 
   Источник: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L95) · [stb_connected_components.h:101](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L101)
@@ -171,6 +180,15 @@
   image\stb\stbcc_update_batch_begin(input_g)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  бонусные function
+
+  оберните несколько вызовов stbcc_update_grid в эти function, чтобы более эффективно вычислять несколько обновлений; не могу делать запросы внутри пакета
+
+  </details>
+
   **Реализация в заголовке:** [stb_connected_components.h:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-570)
 
   Источник: [stb_connected_components.h:120](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L120) · [stb_connected_components.h:127](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L127)
@@ -204,6 +222,15 @@
   ```lm2
   image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  основной функционал
+
+  обновить состояние квадрата сетки, 0 = проходимо, не-0 твердое, я могу добавить пакетное обновление, если это необходимо
+
+  </details>
 
   **Реализация в заголовке:** [stb_connected_components.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-529)
 
@@ -387,6 +414,21 @@
   image\stb\stbvox_get_buffer_count(input_mm)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Несколько сеток находятся под вашим контролем; используйте входную переменную 'selector', чтобы выбрать, в какую сетку будут записываться vertex каждого вокселя.
+  Например, вы можете использовать это для создания отдельных сеток для непрозрачных и прозрачных данных.
+
+  Вы можете узнать количество слотов, позвонив по номеру stbvox_get_buffer_count, как описано ниже. Значение buffer для каждого слота зависит от STBVOX_CONFIG_MODE.
+
+  В режиме 0 и режиме 20 имеется только один слот. Данные сетки для этого слота представляют собой два чередующихся атрибута vertex: attr_vertex, один 32-bit uint, и attr_face, одиночный 32-bit uint.
+
+  В режиме 1 и режиме 21 имеется два слота. Первый buffer должен быть в четыре раза больше второго buffer. Первый buffer содержит один атрибут vertex: 'attr_vertex', один 32-bit uint.
+  Второй buffer содержит данные buffer texture (array битовых единиц 32), доступ к которым будет осуществляться через сэмплер, идентифицируемый STBVOX_UNIFORM_face_data.
+
+  </details>
+
   **Реализация в заголовке:** [stb_voxel_render.h:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3532)
 
   Источник: [stb_voxel_render.h:364](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L364) · [stb_voxel_render.h:388](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L388)
@@ -475,6 +517,15 @@
   image\stb\stbvox_get_quad_count(input_mm input_mesh)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что эта function добавляет; вы можете вызывать его несколько раз, чтобы построить единую сетку. Например, Caveview использует фрагменты размером 32x32x255, но строит для него сетку, обрабатывая 32x32x16 за раз (это быстрее, поскольку повторно использует одни и те же input buffer 34x34x18 вместо input buffer 34x34x257).
+
+  Как только вы закончите создание сетки в заданном buffer, рассмотрите следующие function:
+
+  </details>
+
   **Реализация в заголовке:** [stb_voxel_render.h:3572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3572)
 
   Источник: [stb_voxel_render.h:447](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L447) · [stb_voxel_render.h:464](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L464)
@@ -527,6 +578,15 @@
   image\stb\stbvox_get_vertex_shader()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  RENDERING
+
+  </details>
+
   **Реализация в заголовке:** [stb_voxel_render.h:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1971)
 
   Источник: [stb_voxel_render.h:506](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L506) · [stb_voxel_render.h:516](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L516)
@@ -544,6 +604,74 @@
   ```lm2
   image\stb\stbvox_init_mesh_maker(input_mm)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  CONFIGURATION MACROS
+
+  #define STBVOX_CONFIG_MODE <integer>           // REQUIRED
+   Настраивает общее поведение stb_voxel_render. Это может повлиять на shader, информацию об униформе и другие вещи.
+  (Если вам нужно несколько режимов в одном приложении, вы можете использовать STB_VOXEL_RENDER_STATIC для создания нескольких версий в отдельных файлах, а затем обернуть их.)
+
+  Значение режима Значение 0 Текстурированные блоки, 32-четверки byte 1 Текстурированные блоки, 20-четверки byte
+  20 Нетекстурированные блоки, 32-байтовые четверки 21 Нетекстурированные блоки, 20-байтовые четверки
+
+  #define STBVOX_CONFIG_PRECISION_Z  <integer>   // OPTIONAL
+  Определяет количество bit дробной позиции для Z.
+  Действительны только 0 или 1. 1 — значение по умолчанию. Если 0, то одиночная сетка имеет вдвое больший допустимый диапазон Z; например в режимах 0,1,20,21, Z в сетке может расширяться до 511 вместо 255. Однако блоки половинной высоты использовать нельзя.
+
+  Все перечисленное ниже проверено #ifdef, поэтому значения не требуются и являются необязательными.
+
+  STBVOX_CONFIG_BLOCKTYPE_SHORT использует unsigned значения bit 16 для 'blocktype' на входе вместо значений bit 8.
+
+  STBVOX_CONFIG_OPENGL_MODELVIEW использует матрицу gl_ModelView, а не явную униформу.
+
+  STBVOX_CONFIG_HLSL, а не IMPLEMENTED! Определите shader HLSL вместо shader GLSL.
+
+  STBVOX_CONFIG_PREFER_TEXBUFFER Вместо этого многие универсальные array сохраняются в buffer texture, поэтому они могут быть больше и могут быть более эффективными на некотором оборудовании.
+
+  STBVOX_CONFIG_LIGHTING_SIMPLE Создает простой механизм освещения с одним точечным источником света в дополнение к стандартному полуламбертному окружающему свету.
+
+  STBVOX_CONFIG_LIGHTING Объявляет перехват function освещения; вы должны добавить function освещения в shader перед его компиляцией:
+  vec3 compute_lighting(vec3 pos, vec3 норма, vec3 альбедо, vec3 окружающий); 'ambient' — это полуламбертный рассеянный свет с примененной вершинной рассеянной окклюзией.
+
+  STBVOX_CONFIG_FOG_SMOOTHSTEP Определяет простую нереальную систему тумана, предназначенную для максимизации
+  беспрепятственное расстояние обзора, при этом не выглядя слишком странно, когда предметы появляются из тумана. Настраивается с использованием дополнительного элемента array в униформе STBVOX_UNIFORM_ambient.
+
+  STBVOX_CONFIG_FOG Определяет function тумана; вы должны добавить function тумана в shader перед его компиляцией:
+  vec3 compute_fog(цвет vec3, vec3 relative_pos, float fragment_alpha);
+  "color"  — входящий предварительно затуманенный цвет, fragment_alpha — значение альфа, а relative_pos — вектор от точки к камере в мировом пространстве
+
+  STBVOX_CONFIG_DISABLE_TEX2
+  Это отключает всю обработку texture 2 в shader, если вы ее не используете. В конечном итоге это можно будет заменить режимом, в котором неиспользуемые данные полностью исключаются.
+
+  STBVOX_CONFIG_TEX1_EDGE_CLAMP
+  STBVOX_CONFIG_TEX2_EDGE_CLAMP
+  Если вы хотите закрепить texture по краям, а не позволять им переворачиваться, установите этот flag. По умолчанию stb_voxel_render использует перенос texture для упрощения генерации координат texture. Этот flag заставляет его делать это правильно, хотя незначительные артефакты все равно могут быть.
+
+  STBVOX_CONFIG_ROTATION_IN_LIGHTING
+  Изменяет значение входной переменной сетки 'lighting', чтобы она также сохраняла вращение; см. дальнейшее обсуждение.
+
+  STBVOX_CONFIG_VHEIGHT_IN_LIGHTING Изменяет значение входной переменной сетки 'lighting', чтобы она также сохраняла высоту; см. дальнейшее обсуждение. Невозможно использовать одновременно эту и предыдущую переменную.
+
+  STBVOX_CONFIG_PREMULTIPLIED_ALPHA Корректирует вычисления shader исходя из предположения, что tex1.rgba, tex2.rgba и color.rgba используют предварительно умноженные значения и что выходные данные фрагментного shader должны быть предварительно умножены.
+
+  STBVOX_CONFIG_UNPREMULTIPLY
+  Имеет смысл только в том случае, если определен STBVOX_CONFIG_PREMULTIPLIED_ALPHA.
+  Изменяет описанное выше поведение так, что входные данные по-прежнему представляют собой предварительно умноженные альфа-каналы, но выходные данные фрагментного shader не являются предварительно умноженными альфа-каналами. Это необходимо, когда разрешены неединичные альфа-значения, но не выполняется альфа-смешение (например, при альфа-тестировании).
+
+  ////////////////////////////////////////////////////////////////////////////
+
+  MESHING
+
+  Сетка представляет собой (обычно) небольшой кусок большого мира.
+  Сети кодируют координаты, используя небольшие integer, поэтому эти координаты должны быть относительными к некоторому базовому местоположению.
+  Все координаты в function ниже используют эти относительные координаты, если явно не указано иное.
+
+  Входные данные для этапа создания сетки описаны ниже.
+
+  </details>
 
   **Реализация в заголовке:** [stb_voxel_render.h:3523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3523)
 
@@ -563,6 +691,23 @@
   image\stb\stbvox_make_mesh(input_mm)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Генерация сетки создает грани на границе между открытым пространством и твердым пространством, но связывает их с твердым пространством, поэтому, если (15,0,0)
+   открыт и (16,0,0)  сплошной), то сетка будет содержать границу между ними, если x0 <= 16 и x1 > 16.
+
+  Обратите внимание, что генератор сетки будет обращаться к элементам array 1 за пределами ограничений, установленных в этих parameter. Например, если вы установите ограничения (0,0,0) and (16,16,16), ), то генератор будет получать доступ ко всем вокселам между (-1,-1,-1)  и (16,16,16), ), включая (16,16,16).
+  . Возможно, вам придется выполнить pointer arithmetic, чтобы это заработало.
+
+  Например, Caveview обрабатывает фрагменты сетки размером 32x32x16, но делает это с использованием input buffer размером 34x34x18.
+
+  Нижние пределы: x0 >= 0, y0 >= 0 и z0 >= 0.
+
+  Верхние пределы зависят от режима, но все текущие method ограничены x1 < 127, y1 < 127, z1 < 255. Обратите внимание, что это не степени двойки; если вы хотите использовать фрагменты степени двойки (чтобы эффективно решать, в какой фрагмент попадает координата), вы ограничены максимум x1=64, y1=64, z1=128. Для классических миров в стиле Minecraft с ограниченной вертикальной протяженностью я рекомендую использовать один фрагмент на всю высоту, который ограничивает высоту блоками 255 (на один меньше, чем в Minecraft), и фрагментировать карту только по X и Y.
+
+  </details>
+
   **Реализация в заголовке:** [stb_voxel_render.h:3492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3492)
 
   Источник: [stb_voxel_render.h:416](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L416) · [stb_voxel_render.h:446](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L446)
@@ -573,13 +718,24 @@
 
 - [`image\stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79710)
 
-  Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки. Обратите внимание, что это не матрица 3x3, а скорее масштаб для декодирования чисел с фиксированной запятой как чисел с плавающей запятой, преобразования относительно глобального пространства и специального перевода для генерации координат texture, который позволяет избежать проблем с точностью с плавающей запятой. @ TODO: в настоящее время мы добавляем глобальный перевод к vertex, а не умножаем на вид модели, но это означает, что если местоположение камеры и vertex находятся далеко от начала координат, мы теряем точность. Чтобы избежать этого, необходимо создать специальное представление модели с вычетом перевода (или его части).
+  Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки.
 
   **Форма вызова [`stbvox_reset_buffers`](../../docs/core_catalog/bindings/image.lm2#L79710):**
 
   ```lm2
   image\stb\stbvox_reset_buffers(input_mm)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки.
+
+  Обратите внимание, что это не матрица 3x3, а скорее масштаб для декодирования чисел с фиксированной запятой как чисел с плавающей запятой, преобразования относительно глобального пространства и специального перевода для генерации координат texture, который позволяет избежать проблем с точностью с плавающей запятой. @ TODO: в настоящее время мы добавляем глобальный перевод к vertex, а не умножаем на вид модели, но это означает, что если местоположение камеры и vertex находятся далеко от начала координат, мы теряем точность.
+
+  Чтобы избежать этого, необходимо создать специальное представление модели с вычетом перевода (или его части).
+
+  </details>
 
   **Реализация в заголовке:** [stb_voxel_render.h:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3543)
 
@@ -653,6 +809,13 @@
   image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Дополнительную документацию смотрите в описании stbvox_input_description ниже.
+
+  </details>
+
   **Реализация в заголовке:** [stb_voxel_render.h:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3636)
 
   Источник: [stb_voxel_render.h:403](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L403) · [stb_voxel_render.h:410](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_voxel_render.h#L410)
@@ -670,6 +833,16 @@
   ```lm2
   image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно вы используете эту function, когда закончили построение сетки и хотите записать, как ее рисовать.
+
+  Обратите внимание, что index buffer нет; данные, хранящиеся в buffer, должны отображаться в виде четырехугольников (например, с помощью GL_QUAD); Если ваш API не поддерживает четырехугольники, вы можете создать один index buffer, достаточно большой, чтобы отрисовать самый большой vertex buffer, и повторно использовать его для каждого рендеринга.
+  (Обратите внимание, что если вы используете битовые index 32, вы будете использовать 24 byte пропускной способности на квадрат, что больше, чем byte 20 для данных сетки vertex/граней.)
+
+  </details>
 
   **Реализация в заголовке:** [stb_voxel_render.h:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3629)
 
@@ -736,6 +909,13 @@
   image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создание
+
+  </details>
+
   **Реализация в заголовке:** [stb_tilemap_editor.h:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1007)
 
   Источник: [stb_tilemap_editor.h:362](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L362) · [stb_tilemap_editor.h:367](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L367)
@@ -753,6 +933,15 @@
   ```lm2
   image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать редактируемую тайловую карту map_x : размеры карты по горизонтали (пользователь может изменить это в редакторе), <= STBTE_MAX_TILEMAP_X map_y : размеры карты по вертикали (пользователь может изменить это в редакторе) <= STBTE_MAX_TILEMAP_Y map_layers : количество слоев для использования (фиксированное), <= STBTE_MAX_LAYERS spacing_x : начальное горизонтальное расстояние между левыми краями фрагментов карты в stb_tilemap_editor пикселей spacing_y : начальное вертикальное расстояние между верхними краями фрагментов карты в пикселях stb_tilemap_editor max_tiles : максимальное количество фрагментов, которые можно определить
+
+  Если недостаточно memory, возвращается NULL.
+
+  </details>
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1102)
 
@@ -772,6 +961,15 @@
   image\stb\stbte_draw(input_tm)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  //////
+
+  каждый frame
+
+  </details>
+
   **Реализация в заголовке:** [stb_tilemap_editor.h:4053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4053)
 
   Источник: [stb_tilemap_editor.h:388](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L388) · [stb_tilemap_editor.h:396](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L396)
@@ -789,6 +987,15 @@
   ```lm2
   image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сохранить/загрузить
+
+  format файла редактора не существует. Вам придется сохранять и загружать данные самостоятельно с помощью следующих function. Вы также можете использовать эти function для получения данных для непосредственной генерации уровней в игровом format. (Но сначала обязательно сохраните! Вы также можете периодически выполнять автоматическое сохранение во временный файл и т. д. и т. п.)
+
+  </details>
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1135)
 
@@ -896,6 +1103,16 @@
   image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  пользовательский ввод
+
+  если вы используете SDL, вызовите следующую function для SDL_MOUSEMOTION, SDL_MOUSEBUTTONDOWN, SDL_MOUSEBUTTONUP, SDL_MOUSEWHEEL;
+  . Преобразование позволяет масштабировать координаты мыши SDL до координат stb_tilemap_editor.
+
+  </details>
+
   **Реализация в заголовке:** [stb_tilemap_editor.h:4114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4114)
 
   Источник: [stb_tilemap_editor.h:400](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L400) · [stb_tilemap_editor.h:407](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_tilemap_editor.h#L407)
@@ -929,6 +1146,15 @@
   ```lm2
   image\stb\stbte_set_background_tile(input_tm input_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  /////
+
+  необязательно
+
+  </details>
 
   **Реализация в заголовке:** [stb_tilemap_editor.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1067)
 

@@ -54,6 +54,15 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlNewTextWriter(input_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new xmlTextWriter structure using an xmlOutputBuffer
+  NOTE: the `out` parameter will be deallocated when the writer is closed
+  (if the call succeed.)
+
+  </details>
+
   **C implementation:** [xmlwriter.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-166)
 
   Source: [xmlwriter.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L157) · [xmlwriter.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L33)
@@ -177,6 +186,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlTextWriterClose(input_writer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
 
   **C implementation:** [xmlwriter.c:4098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4098)
 
@@ -318,6 +334,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlTextWriterFlush(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Flush the output buffer.
+
+  </details>
+
   **C implementation:** [xmlwriter.c:4074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4074)
 
   Source: [xmlwriter.c:4067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L4067) · [xmlwriter.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L477)
@@ -357,6 +380,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set indentation output. indent = 0 do not indentation. indent > 0 do indentation.
+
+  </details>
 
   **C implementation:** [xmlwriter.c:4425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4425)
 
@@ -418,6 +448,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start an xml attribute.
+
+  </details>
+
   **C implementation:** [xmlwriter.c:1694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1694)
 
   Source: [xmlwriter.c:1686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1686) · [xmlwriter.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L186)
@@ -458,6 +495,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlTextWriterStartCDATA(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start an xml CDATA section.
+
+  </details>
+
   **C implementation:** [xmlwriter.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2516)
 
   Source: [xmlwriter.c:2509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2509) · [xmlwriter.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L279)
@@ -477,6 +521,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlTextWriterStartComment(input_writer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start an xml comment.
+
+  </details>
 
   **C implementation:** [xmlwriter.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-693)
 
@@ -498,6 +549,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start a new xml document
+
+  </details>
+
   **C implementation:** [xmlwriter.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-487)
 
   Source: [xmlwriter.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L477) · [xmlwriter.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L56)
@@ -517,6 +575,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start an xml element.
+
+  </details>
 
   **C implementation:** [xmlwriter.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-914)
 
@@ -557,6 +622,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Start an xml PI.
+
+  </details>
 
   **C implementation:** [xmlwriter.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2285)
 
@@ -1228,6 +1300,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Uses the document's encoding. If the document has no encoding,
+  uses ASCII without an encoding declaration.
+
+  Note that `format` only works if the document was parsed with
+  XML_PARSE_NOBLANKS.
+
+  </details>
+
   **C implementation:** [xmlsave.c:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2237)
 
   Source: [xmlsave.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2218) · [tree.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1366)
@@ -1392,6 +1475,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlDebugDumpString(input_output input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Dumps information about the string, shorten it if necessary
+
+  </details>
+
   **C implementation:** [debugXML.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1292)
 
   Source: [debugXML.c:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1285) · [debugXML.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L28)
@@ -1412,6 +1502,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlDocDump(input_f input_cur)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Uses the document's encoding. If the document has no encoding,
+  uses ASCII without an encoding declaration.
+
+  </details>
+
   **C implementation:** [xmlsave.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2545)
 
   Source: [xmlsave.c:2534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2534) · [tree.h:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1352)
@@ -1430,6 +1528,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Same as #xmlDocDumpFormatMemoryEnc with `encoding` set to
+  NULL.
+
+  </details>
+
   **C implementation:** [xmlsave.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2484)
 
   Source: [xmlsave.c:2474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2474) · [tree.h:1324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1324)
@@ -1447,6 +1553,21 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `encoding` is NULL, uses the document's encoding. If the
+  document has no encoding, serializes as ASCII without an
+  encoding declaration.
+
+  It is up to the caller of this function to free the returned
+  memory with #xmlFree.
+
+  Note that `format` only works if the document was parsed with
+  XML_PARSE_NOBLANKS.
+
+  </details>
 
   **C implementation:** [xmlsave.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2427)
 
@@ -1504,6 +1625,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Uses the document's encoding. If the document has no encoding,
+  uses ASCII without an encoding declaration.
+
+  Note that `format` only works if the document was parsed with
+  XML_PARSE_NOBLANKS.
+
+  </details>
+
   **C implementation:** [xmlsave.c:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2519)
 
   Source: [xmlsave.c:2504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2504) · [tree.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1348)
@@ -1522,6 +1654,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlElemDump(input_f input_doc input_cur)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Uses the document's encoding. If the document has no encoding,
+  uses ASCII without an encoding declaration.
+
+  </details>
+
   **C implementation:** [xmlsave.c:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2286)
 
   Source: [xmlsave.c:2275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2275) · [tree.h:1355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1355)
@@ -1537,6 +1677,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlMemoryDump()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This feature was removed.
+
+  </details>
 
   **C implementation:** [xmlmemory.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-342)
 
@@ -1558,6 +1705,20 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Uses the document's encoding. If the document has no encoding,
+  uses ASCII without an encoding declaration.
+
+  Note that `format` only works if the document was parsed with
+  XML_PARSE_NOBLANKS.
+
+  Since this is using xmlBuffer structures it is limited to 2GB and
+  somewhat deprecated, use #xmlNodeDumpOutput instead.
+
+  </details>
+
   **C implementation:** [xmlsave.c:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2195)
 
   Source: [xmlsave.c:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2175) · [tree.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1372)
@@ -1575,6 +1736,18 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `encoding` is NULL, uses the document's encoding. If the
+  document has no encoding, serializes as ASCII without an
+  encoding declaration.
+
+  Note that `format` only works if the document was parsed with
+  XML_PARSE_NOBLANKS.
+
+  </details>
 
   **C implementation:** [xmlsave.c:2332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2332)
 
@@ -1615,6 +1788,15 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the save context has no encoding, uses the document's
+  encoding. If the document has no encoding, uses ASCII
+  without an encoding declaration.
+
+  </details>
 
   **C implementation:** [xmlsave.c:1958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1958)
 
@@ -1676,6 +1858,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  WARNING: This calls #xmlOutputBufferClose and frees `buf`.
+
+  </details>
+
   **C implementation:** [xmlsave.c:2560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2560)
 
   Source: [xmlsave.c:2549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2549) · [tree.h:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1379)
@@ -1695,6 +1884,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlSaveFinish(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
 
   **C implementation:** [xmlsave.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2073)
 
@@ -1756,6 +1952,18 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `encoding` is NULL, uses the document's encoding. If the
+  document has no encoding, serializes as ASCII without an
+  encoding declaration.
+
+  Note that `format` only works if the document was parsed with
+  XML_PARSE_NOBLANKS.
+
+  </details>
+
   **C implementation:** [xmlsave.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2619)
 
   Source: [xmlsave.c:2600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2600) · [tree.h:1396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1396)
@@ -1775,6 +1983,21 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the output buffer already uses a (non-default) encoding,
+  `encoding` is ignored. If the output buffer has no encoding
+  and `encoding` is NULL, uses the document's encoding or
+  ASCII without an encoding declaration.
+
+  Note that `format` only works if the document was parsed with
+  XML_PARSE_NOBLANKS.
+
+  WARNING: This calls #xmlOutputBufferClose and frees `buf`.
+
+  </details>
 
   **C implementation:** [xmlsave.c:2584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2584)
 
@@ -1812,6 +2035,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [xmlsave.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2102)
 
   Source: [xmlsave.c:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2091) · [xmlsave.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L132)
@@ -1831,6 +2061,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [xmlsave.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-126)
 
@@ -1852,6 +2089,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `encoding` is NULL, #xmlSaveDoc uses the document's
+  encoding and #xmlSaveTree uses UTF-8.
+
+  This function doesn't allow to distinguish unsupported
+  encoding errors from failed memory allocations.
+
+  </details>
+
   **C implementation:** [xmlsave.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1896)
 
   Source: [xmlsave.c:1879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1879) · [xmlsave.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L103)
@@ -1871,6 +2119,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `encoding` is NULL, #xmlSaveDoc uses the document's
+  encoding and #xmlSaveTree uses UTF-8.
+
+  This function doesn't allow to distinguish unsupported
+  encoding errors from failed memory allocations.
+
+  </details>
 
   **C implementation:** [xmlsave.c:1831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1831)
 
@@ -1904,6 +2163,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `encoding` is NULL, #xmlSaveDoc uses the document's
+  encoding and #xmlSaveTree uses UTF-8.
+
+  This function doesn't allow to distinguish unsupported
+  encoding errors from failed memory allocations.
+
+  </details>
+
   **C implementation:** [xmlsave.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1862)
 
   Source: [xmlsave.c:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1846) · [xmlsave.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L98)
@@ -1924,6 +2194,17 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `encoding` is NULL, #xmlSaveDoc uses the document's
+  encoding and #xmlSaveTree uses UTF-8.
+
+  This function doesn't allow to distinguish unsupported
+  encoding errors from failed memory allocations.
+
+  </details>
+
   **C implementation:** [xmlsave.c:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1929)
 
   Source: [xmlsave.c:1911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1911) · [xmlsave.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L108)
@@ -1943,6 +2224,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlSaveTree(input_ctxt input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the save context has no encoding, uses UTF-8.
+
+  </details>
 
   **C implementation:** [xmlsave.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-1978)
 
@@ -1991,6 +2279,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlAllocOutputBuffer(input_encoder)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Consumes `encoder` but not in error case.
+
+  </details>
+
   **C implementation:** [xmlIO.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1367)
 
   Source: [xmlIO.c:1358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1358) · [xmlIO.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L260)
@@ -2008,6 +2303,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlCleanupOutputCallbacks()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  clears the entire output callback table. this includes the
+  compiled-in I/O callbacks.
+
+  </details>
 
   **C implementation:** [xmlIO.c:2916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2916)
 
@@ -2050,6 +2353,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Consumes `encoder` but not in error case.
+
+  </details>
+
   **C implementation:** [xmlIO.c:1805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1805)
 
   Source: [xmlIO.c:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1795) · [xmlIO.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L272)
@@ -2070,6 +2380,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Consumes `encoder` but not in error case.
+
+  </details>
+
   **C implementation:** [xmlIO.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2072)
 
   Source: [xmlIO.c:2061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2061) · [xmlIO.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L276)
@@ -2089,6 +2406,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Consumes `encoder` but not in error case.
+
+  </details>
 
   **C implementation:** [xmlIO.c:1778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1778)
 
@@ -2146,6 +2470,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Consumes `encoder` but not in error case.
+
+  </details>
+
   **C implementation:** [xmlIO.c:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2145)
 
   Source: [xmlIO.c:2132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2132) · [xmlIO.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L280)
@@ -2185,6 +2516,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlOutputBufferGetContent(input_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Gives a pointer to the data currently held in the output buffer
+
+  </details>
 
   **C implementation:** [xmlIO.c:1826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1826)
 
@@ -2359,6 +2697,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Indenting is enabled by default. Use the xmlsave.h API
+  and xmlSaveOption XML_SAVE_NO_INDENT to disable indenting.
+
+  </details>
+
   **C implementation:** [globals.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-936)
 
   Source: [globals.c:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L927) · [xmlsave.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L141)
@@ -2378,6 +2724,14 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Call #xmlOutputBufferCreateFilenameDefault
+  in each thread.
+
+  </details>
 
   **C implementation:** [globals.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1143)
 
@@ -2399,6 +2753,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   document\xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use the xmlsave.h API and xmlSaveOption XML_SAVE_NO_EMPTY.
+
+  </details>
+
   **C implementation:** [globals.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-970)
 
   Source: [globals.c:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L962) · [xmlsave.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L147)
@@ -2418,6 +2779,13 @@ A writer opens and closes elements in sequence and writes attributes and text. S
   ```lm2
   document\xml\libxml2\xmlThrDefTreeIndentString(input_v)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use the xmlsave.h API and #xmlSaveSetIndentString.
+
+  </details>
 
   **C implementation:** [globals.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-953)
 

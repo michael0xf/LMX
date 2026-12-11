@@ -1884,6 +1884,8 @@ document\css\libcss\css_computed_font_weight(input_style)
 <a id="method-capi_e25444f6455746ef"></a>
 ## `css_computed_format_list_style`
 
+Форматирование значения в текстовую string, управляемую стилем списка.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1900,10 +1902,6 @@ document\css\libcss\css_computed_font_weight(input_style)
 css_error css_computed_format_list_style ( const css_computed_style * style , int value , char * buffer , size_t buffer_length , size_t * format_length )
 ```
 
-Форматирование значения в текстовую string, управляемую стилем списка.
-
-экспортированный интерфейс, определенный в select.h
-
 **Результат:** CSS_OK об успехе и buffer и format_length обновлены.
 
 **Форма вызова [`css_computed_format_list_style`](../document.lm2#L24722):**
@@ -1911,6 +1909,13 @@ css_error css_computed_format_list_style ( const css_computed_style * style , in
 ```lm2
 document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+экспортированный интерфейс, определенный в select.h
+
+</details>
 
 **Реализация C:** [format_list_style.c:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=ru#line-1192)
 
@@ -2016,6 +2021,8 @@ document\css\libcss\css_computed_left(input_style input_length input_unit)
 <a id="method-capi_978188605ba42988"></a>
 ## `css_computed_letter_spacing`
 
+**************************************************************************** Средства доступа к свойствам * *************************************************************************
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2029,8 +2036,6 @@ document\css\libcss\css_computed_left(input_style input_length input_unit)
 ```c
 uint8_t css_computed_letter_spacing ( const css_computed_style * style , css_fixed * length , css_unit * unit )
 ```
-
-**************************************************************************** Средства доступа к свойствам * *************************************************************************
 
 **Нативный результат:** `uint8_t`.
 
@@ -3049,6 +3054,8 @@ document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 <a id="method-capi_3ea89517dc21e917"></a>
 ## `css_computed_style_compose`
 
+Составьте два вычисляемых стиля
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3064,17 +3071,20 @@ document\css\libcss\css_computed_stroke_opacity(input_style input_stroke_opacity
 css_error css_computed_style_compose ( const css_computed_style * restrict parent , const css_computed_style * restrict child , const css_unit_ctx * unit_ctx , css_computed_style * * restrict result )
 ```
 
-Составьте два вычисляемых стиля
-
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
-
-pre: `parent` — полностью составленный стиль (поэтому не имеет наследственных свойств)
 
 **Форма вызова [`css_computed_style_compose`](../document.lm2#L24701):**
 
 ```lm2
 document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pre: `parent` — полностью составленный стиль (поэтому не имеет наследственных свойств)
+
+</details>
 
 **Реализация C:** [computed.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-296)
 
@@ -3085,6 +3095,8 @@ document\css\libcss\css_computed_style_compose(input_parent input_child input_un
 
 <a id="method-capi_e1188fc0ff751cdc"></a>
 ## `css_computed_style_destroy`
+
+Уничтожить вычисленный стиль
 
 ### Аргументы
 
@@ -3097,8 +3109,6 @@ document\css\libcss\css_computed_style_compose(input_parent input_child input_un
 ```c
 css_error css_computed_style_destroy ( css_computed_style * style )
 ```
-
-Уничтожить вычисленный стиль
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -3499,6 +3509,8 @@ document\css\libcss\css_computed_width(input_style input_length input_unit)
 <a id="method-capi_e0caeb8b00940f70"></a>
 ## `css_computed_width_px`
 
+Получите значение свойства ширины в пикселях устройства.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3514,13 +3526,7 @@ document\css\libcss\css_computed_width(input_style input_length input_unit)
 uint8_t css_computed_width_px ( const css_computed_style * style , const css_unit_ctx * unit_ctx , int available_px , int * px_out )
 ```
 
-Получите значение свойства ширины в пикселях устройства.
-
 **Результат:** CSS_WIDTH_SET или CSS_WIDTH_AUTO.
-
-Примечание. Если для available_px установлено отрицательное число (недопустимое), то, если для вычисления потребуется действительная доступная ширина, оно вернет CSS_WIDTH_AUTO.
-
-Это преобразует выражения `calc()` в используемые значения.
 
 **Форма вызова [`css_computed_width_px`](../document.lm2#L24790):**
 
@@ -3539,6 +3545,15 @@ int: atLeast16 measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Если для available_px установлено отрицательное число (недопустимое), то, если для вычисления потребуется действительная доступная ширина, оно вернет CSS_WIDTH_AUTO.
+
+Это преобразует выражения `calc()` в используемые значения.
+
+</details>
 
 **Реализация C:** [computed.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=ru#line-756)
 
@@ -3674,6 +3689,8 @@ document\css\libcss\css_divide_fixed(input_x input_y)
 <a id="method-capi_2565fef9f27072d1"></a>
 ## `css_error_to_string`
 
+Преобразование значения ошибки libcss в string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3686,10 +3703,6 @@ document\css\libcss\css_divide_fixed(input_x input_y)
 const char * css_error_to_string ( css_error error )
 ```
 
-Преобразование значения ошибки libcss в string
-
-Преобразование error code LibCSS в string
-
 **Результат:** pointer на строковое представление ошибки или NULL, если неизвестно.
 
 **Форма вызова [`css_error_to_string`](../document.lm2#L24541):**
@@ -3697,6 +3710,13 @@ const char * css_error_to_string ( css_error error )
 ```lm2
 document\css\libcss\css_error_to_string(input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразование error code LibCSS в string
+
+</details>
 
 **Реализация C:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
@@ -3738,6 +3758,8 @@ document\css\libcss\css_float_to_fixed(input_a)
 <a id="method-capi_fd7a9b136d1567cb"></a>
 ## `css_font_face_count_srcs`
 
+Получите количество потенциальных местоположений источников для шрифта.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3750,8 +3772,6 @@ document\css\libcss\css_float_to_fixed(input_a)
 ```c
 css_error css_font_face_count_srcs ( const css_font_face * font_face , uint32_t * count )
 ```
-
-Получите количество потенциальных местоположений источников для шрифта.
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
@@ -3783,6 +3803,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_724490157bf9407c"></a>
 ## `css_font_face_font_style`
 
+Получите стиль шрифта для шрифта-face.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3794,8 +3816,6 @@ int: matched observed = expectedStatus
 ```c
 uint8_t css_font_face_font_style ( const css_font_face * font_face )
 ```
-
-Получите стиль шрифта для шрифта-face.
 
 **Результат:** Стиль, как css_font_style_e
 
@@ -3815,6 +3835,8 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 <a id="method-capi_da5eb3a56742f09f"></a>
 ## `css_font_face_font_weight`
 
+Получите вес шрифта для шрифта-face.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3826,8 +3848,6 @@ document\css\libcss\css_font_face_font_style(input_font_face)
 ```c
 uint8_t css_font_face_font_weight ( const css_font_face * font_face )
 ```
-
-Получите вес шрифта для шрифта-face.
 
 **Результат:** Стиль, как css_font_weight_e
 
@@ -3847,6 +3867,8 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 <a id="method-capi_1371fe5a009f8cf8"></a>
 ## `css_font_face_get_font_family`
 
+Получить имя семейства шрифтов шрифта
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3859,8 +3881,6 @@ document\css\libcss\css_font_face_font_weight(input_font_face)
 ```c
 css_error css_font_face_get_font_family ( const css_font_face * font_face , lwc_string * * font_family )
 ```
-
-Получить имя семейства шрифтов шрифта
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
@@ -3880,6 +3900,8 @@ document\css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 <a id="method-capi_fc871ceb124df683"></a>
 ## `css_font_face_get_src`
 
+Получить определенное местоположение источника из шрифта
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3893,8 +3915,6 @@ document\css\libcss\css_font_face_get_font_family(input_font_face input_font_fam
 ```c
 css_error css_font_face_get_src ( const css_font_face * font_face , uint32_t index , const css_font_face_src * * src )
 ```
-
-Получить определенное местоположение источника из шрифта
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
 
@@ -3914,6 +3934,8 @@ document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 <a id="method-capi_3972ad1227ba508b"></a>
 ## `css_font_face_src_format`
 
+Получите format шрифта для источника Font-face.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3925,8 +3947,6 @@ document\css\libcss\css_font_face_get_src(input_font_face input_index input_src)
 ```c
 css_font_face_format css_font_face_src_format ( const css_font_face_src * src )
 ```
-
-Получите format шрифта для источника Font-face.
 
 **Результат:** format, если он указан
 
@@ -3946,6 +3966,8 @@ document\css\libcss\css_font_face_src_format(input_src)
 <a id="method-capi_a9810ee4e1dd79d5"></a>
 ## `css_font_face_src_get_location`
 
+Получите местоположение источника шрифта-face.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3959,17 +3981,20 @@ document\css\libcss\css_font_face_src_format(input_src)
 css_error css_font_face_src_get_location ( const css_font_face_src * src , lwc_string * * location )
 ```
 
-Получите местоположение источника шрифта-face.
-
 **Результат:** CSS_OK при успехе, CSS_BADPARM при плохих parameter.
-
-Примечание. type местоположения (локальный или URL) можно получить из css_font_face_src_location_type, а format шрифта (если указан) из css_font_face_src_format.
 
 **Форма вызова [`css_font_face_src_get_location`](../document.lm2#L25361):**
 
 ```lm2
 document\css\libcss\css_font_face_src_get_location(input_src input_location)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. type местоположения (локальный или URL) можно получить из css_font_face_src_location_type, а format шрифта (если указан) из css_font_face_src_format.
+
+</details>
 
 **Реализация C:** [font_face.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=ru#line-194)
 
@@ -3980,6 +4005,8 @@ document\css\libcss\css_font_face_src_get_location(input_src input_location)
 
 <a id="method-capi_b31beab700c08902"></a>
 ## `css_font_face_src_location_type`
+
+Получите type местоположения для источника шрифта-face.
 
 ### Аргументы
 
@@ -3992,8 +4019,6 @@ document\css\libcss\css_font_face_src_get_location(input_src input_location)
 ```c
 css_font_face_location_type css_font_face_src_location_type ( const css_font_face_src * src )
 ```
-
-Получите type местоположения для источника шрифта-face.
 
 **Результат:** type местоположения
 
@@ -4043,6 +4068,8 @@ document\css\libcss\css_int_to_fixed(input_a)
 <a id="method-capi_1a90a59527bc0641"></a>
 ## `css_libcss_node_data_handler`
 
+Обработка libcss_node_data при изменении/удалении DOM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4060,7 +4087,16 @@ document\css\libcss\css_int_to_fixed(input_a)
 css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node_data_action action , void * pw , void * node , void * clone_node , void * libcss_node_data )
 ```
 
-Обработка libcss_node_data при изменении/удалении DOM.
+**Результат:** CSS_OK в случае успеха или соответствующая ошибка в противном случае.
+
+**Форма вызова [`css_libcss_node_data_handler`](../document.lm2#L25563):**
+
+```lm2
+document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 При удалении узла DOM, если он имеет libcss_node_data, вызовите действие CSS_NODE_DELETED, чтобы гарантировать отсутствие утечки libcss_node_data.
 Не вызывает обработчик->set_libcss_node_data.
@@ -4073,13 +4109,7 @@ css_error css_libcss_node_data_handler ( css_select_handler * handler , css_node
 
 Экспортированная function задокументирована в общедоступном заголовке select.h.
 
-**Результат:** CSS_OK в случае успеха или соответствующая ошибка в противном случае.
-
-**Форма вызова [`css_libcss_node_data_handler`](../document.lm2#L25563):**
-
-```lm2
-document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
-```
+</details>
 
 **Реализация C:** [select.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=ru#line-184)
 
@@ -4122,6 +4152,8 @@ document\css\libcss\css_multiply_fixed(input_x input_y)
 <a id="method-capi_a6202453d30e45bb"></a>
 ## `css_round_fixed`
 
+Округлите значение css_fixed до ближайшего целого числа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4133,10 +4165,6 @@ document\css\libcss\css_multiply_fixed(input_x input_y)
 ```c
 static inline css_fixed css_round_fixed ( css_fixed value )
 ```
-
-Округлите значение css_fixed до ближайшего целого числа.
-
-Значения в пределах 0.5 от F_MAX округляются в меньшую сторону, чтобы избежать переполнения.
 
 **Результат:** Значение округляется до целого числа.
 
@@ -4161,6 +4189,13 @@ ReadCssRoundFixed:
 
 При вызове `run` получим значение типа `css_fixed`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Значения в пределах 0.5 от F_MAX округляются в меньшую сторону, чтобы избежать переполнения.
+
+</details>
+
 **Реализация в заголовке:** [fpmath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=ru#line-165)
 
 Источник: [fpmath.h:157](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L157) · [fpmath.h:165](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/fpmath.h#L165)
@@ -4170,6 +4205,8 @@ ReadCssRoundFixed:
 
 <a id="method-capi_dc9481c01608de7d"></a>
 ## `css_select_ctx_append_sheet`
+
+Добавить таблицу стилей в context выбора
 
 ### Аргументы
 
@@ -4185,8 +4222,6 @@ ReadCssRoundFixed:
 ```c
 css_error css_select_ctx_append_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , css_origin origin , const char * media )
 ```
-
-Добавить таблицу стилей в context выбора
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4206,6 +4241,8 @@ document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_orig
 <a id="method-capi_e44b4587256a2cb8"></a>
 ## `css_select_ctx_count_sheets`
 
+Подсчитайте количество листов верхнего уровня в context выбора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4218,8 +4255,6 @@ document\css\libcss\css_select_ctx_append_sheet(input_ctx input_sheet input_orig
 ```c
 css_error css_select_ctx_count_sheets ( css_select_ctx * ctx , uint32_t * count )
 ```
-
-Подсчитайте количество листов верхнего уровня в context выбора
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4239,6 +4274,8 @@ document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 <a id="method-capi_515eca50da17d0ac"></a>
 ## `css_select_ctx_create`
 
+Создайте context выбора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4250,8 +4287,6 @@ document\css\libcss\css_select_ctx_count_sheets(input_ctx input_count)
 ```c
 css_error css_select_ctx_create ( css_select_ctx * * result )
 ```
-
-Создайте context выбора
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4283,6 +4318,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_162b0915aa5af4bf"></a>
 ## `css_select_ctx_destroy`
 
+Уничтожить context выбора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4294,8 +4331,6 @@ int: matched observed = expectedStatus
 ```c
 css_error css_select_ctx_destroy ( css_select_ctx * ctx )
 ```
-
-Уничтожить context выбора
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4315,6 +4350,8 @@ document\css\libcss\css_select_ctx_destroy(input_ctx)
 <a id="method-capi_68e8cb54a596970c"></a>
 ## `css_select_ctx_get_sheet`
 
+Получить лист из context выбора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4328,8 +4365,6 @@ document\css\libcss\css_select_ctx_destroy(input_ctx)
 ```c
 css_error css_select_ctx_get_sheet ( css_select_ctx * ctx , uint32_t index , const css_stylesheet * * sheet )
 ```
-
-Получить лист из context выбора
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4349,6 +4384,8 @@ document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 <a id="method-capi_af5f0b8f85d20410"></a>
 ## `css_select_ctx_insert_sheet`
 
+Вставка таблицы стилей в context выбора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4364,8 +4401,6 @@ document\css\libcss\css_select_ctx_get_sheet(input_ctx input_index input_sheet)
 ```c
 css_error css_select_ctx_insert_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet , uint32_t index , css_origin origin , const char * media )
 ```
-
-Вставка таблицы стилей в context выбора
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4385,6 +4420,8 @@ document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_inde
 <a id="method-capi_273e3251e86975fa"></a>
 ## `css_select_ctx_remove_sheet`
 
+Удаление листа из context выбора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4397,8 +4434,6 @@ document\css\libcss\css_select_ctx_insert_sheet(input_ctx input_sheet input_inde
 ```c
 css_error css_select_ctx_remove_sheet ( css_select_ctx * ctx , const css_stylesheet * sheet )
 ```
-
-Удаление листа из context выбора
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4418,6 +4453,8 @@ document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 <a id="method-capi_df18c02f84a02de1"></a>
 ## `css_select_default_style`
 
+Получите стиль по умолчанию, например. для анонимного блока подразумеваемого элемента
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4432,8 +4469,6 @@ document\css\libcss\css_select_ctx_remove_sheet(input_ctx input_sheet)
 ```c
 css_error css_select_default_style ( css_select_ctx * ctx , css_select_handler * handler , void * pw , css_computed_style * * style )
 ```
-
-Получите стиль по умолчанию, например. для анонимного блока подразумеваемого элемента
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4453,6 +4488,8 @@ document\css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 <a id="method-capi_4d55caf1b0213847"></a>
 ## `css_select_font_faces`
 
+Поиск context выбора для определенных гарнитур шрифтов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4468,8 +4505,6 @@ document\css\libcss\css_select_default_style(input_ctx input_handler input_pw in
 ```c
 css_error css_select_font_faces ( css_select_ctx * ctx , const css_media * media , const css_unit_ctx * unit_ctx , lwc_string * font_family , css_select_font_faces_results * * result )
 ```
-
-Поиск context выбора для определенных гарнитур шрифтов
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4489,6 +4524,8 @@ document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx i
 <a id="method-capi_a40eaf1db7860b35"></a>
 ## `css_select_font_faces_results_destroy`
 
+Уничтожить набор результатов шрифта
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4500,8 +4537,6 @@ document\css\libcss\css_select_font_faces(input_ctx input_media input_unit_ctx i
 ```c
 css_error css_select_font_faces_results_destroy ( css_select_font_faces_results * results )
 ```
-
-Уничтожить набор результатов шрифта
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4533,6 +4568,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_8d24c22db59b6570"></a>
 ## `css_select_results_destroy`
 
+Уничтожить набор результатов выбора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4544,8 +4581,6 @@ int: matched observed = expectedStatus
 ```c
 css_error css_select_results_destroy ( css_select_results * results )
 ```
-
-Уничтожить набор результатов выбора
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4565,6 +4600,8 @@ document\css\libcss\css_select_results_destroy(input_results)
 <a id="method-capi_0675c075dbb701ff"></a>
 ## `css_select_style`
 
+Выберите стиль для данного узла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4583,8 +4620,6 @@ document\css\libcss\css_select_results_destroy(input_results)
 ```c
 css_error css_select_style ( css_select_ctx * ctx , void * node , const css_unit_ctx * unit_ctx , const css_media * media , const css_stylesheet * inline_style , css_select_handler * handler , void * pw , css_select_results * * result )
 ```
-
-Выберите стиль для данного узла
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4609,6 +4644,8 @@ document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_m
 <a id="method-capi_c524fac499dafeeb"></a>
 ## `css_stylesheet_append_data`
 
+Добавить исходные данные в таблицу стилей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4622,8 +4659,6 @@ document\css\libcss\css_select_style(input_ctx input_node input_unit_ctx input_m
 ```c
 css_error css_stylesheet_append_data ( css_stylesheet * sheet , const uint8_t * data , size_t len )
 ```
-
-Добавить исходные данные в таблицу стилей
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4643,6 +4678,8 @@ document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 <a id="method-capi_8d68065ab8641ff8"></a>
 ## `css_stylesheet_create`
 
+Создать таблицу стилей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4655,8 +4692,6 @@ document\css\libcss\css_stylesheet_append_data(input_sheet input_data input_len)
 ```c
 css_error css_stylesheet_create ( const css_stylesheet_params * params , css_stylesheet * * stylesheet )
 ```
-
-Создать таблицу стилей
 
 **Результат:** CSS_OK при успехе, CSS_BADPARM при неверных parameter, CSS_NOMEM при нехватке memory
 
@@ -4676,6 +4711,8 @@ document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
 <a id="method-capi_2b5b28013e80c753"></a>
 ## `css_stylesheet_data_done`
 
+Пометить, что были просмотрены последние данные таблицы стилей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4687,8 +4724,6 @@ document\css\libcss\css_stylesheet_create(input_params input_stylesheet)
 ```c
 css_error css_stylesheet_data_done ( css_stylesheet * sheet )
 ```
-
-Пометить, что были просмотрены последние данные таблицы стилей
 
 **Результат:** CSS_OK в случае успеха, CSS_IMPORTS_PENDING, если ожидается импорт, в противном случае соответствующая ошибка
 
@@ -4708,6 +4743,8 @@ document\css\libcss\css_stylesheet_data_done(input_sheet)
 <a id="method-capi_ea5c46202801267a"></a>
 ## `css_stylesheet_destroy`
 
+Уничтожить таблицу стилей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4719,8 +4756,6 @@ document\css\libcss\css_stylesheet_data_done(input_sheet)
 ```c
 css_error css_stylesheet_destroy ( css_stylesheet * sheet )
 ```
-
-Уничтожить таблицу стилей
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4740,6 +4775,8 @@ document\css\libcss\css_stylesheet_destroy(input_sheet)
 <a id="method-capi_5dd3193ae10b4656"></a>
 ## `css_stylesheet_get_disabled`
 
+Получить отключенный статус таблицы стилей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4752,8 +4789,6 @@ document\css\libcss\css_stylesheet_destroy(input_sheet)
 ```c
 css_error css_stylesheet_get_disabled ( css_stylesheet * sheet , bool * disabled )
 ```
-
-Получить отключенный статус таблицы стилей
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4773,6 +4808,8 @@ document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 <a id="method-capi_9715894bede9ee21"></a>
 ## `css_stylesheet_get_language_level`
 
+Получить уровень языка таблицы стилей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4785,8 +4822,6 @@ document\css\libcss\css_stylesheet_get_disabled(input_sheet input_disabled)
 ```c
 css_error css_stylesheet_get_language_level ( css_stylesheet * sheet , css_language_level * level )
 ```
-
-Получить уровень языка таблицы стилей
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4806,6 +4841,8 @@ document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 <a id="method-capi_48c7077751189a02"></a>
 ## `css_stylesheet_get_title`
 
+Получить заголовок, связанный с таблицей стилей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4818,8 +4855,6 @@ document\css\libcss\css_stylesheet_get_language_level(input_sheet input_level)
 ```c
 css_error css_stylesheet_get_title ( css_stylesheet * sheet , const char * * title )
 ```
-
-Получить заголовок, связанный с таблицей стилей
 
 **Результат:** CSS_Ok в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4839,6 +4874,8 @@ document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
 <a id="method-capi_dcd5aaa34bbe30e6"></a>
 ## `css_stylesheet_get_url`
 
+Получите URL, связанный с таблицей стилей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4851,8 +4888,6 @@ document\css\libcss\css_stylesheet_get_title(input_sheet input_title)
 ```c
 css_error css_stylesheet_get_url ( css_stylesheet * sheet , const char * * url )
 ```
-
-Получите URL, связанный с таблицей стилей.
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4872,6 +4907,8 @@ document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
 <a id="method-capi_bfa6e43f326a21d8"></a>
 ## `css_stylesheet_next_pending_import`
 
+Получить следующий ожидающий импорт для родительской таблицы стилей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4884,8 +4921,6 @@ document\css\libcss\css_stylesheet_get_url(input_sheet input_url)
 ```c
 css_error css_stylesheet_next_pending_import ( css_stylesheet * parent , lwc_string * * url )
 ```
-
-Получить следующий ожидающий импорт для родительской таблицы стилей.
 
 **Результат:** CSS_OK в случае успеха, CSS_INVALID, если не осталось ожидающих импорта
 
@@ -4911,6 +4946,8 @@ document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 <a id="method-capi_e9f2366b60474298"></a>
 ## `css_stylesheet_quirks_allowed`
 
+Определите, разрешен ли необычный синтаксический анализ в таблице стилей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4923,8 +4960,6 @@ document\css\libcss\css_stylesheet_next_pending_import(input_parent input_url)
 ```c
 css_error css_stylesheet_quirks_allowed ( css_stylesheet * sheet , bool * allowed )
 ```
-
-Определите, разрешен ли необычный синтаксический анализ в таблице стилей.
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -4944,6 +4979,8 @@ document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 <a id="method-capi_2b5c74fa3e4286fb"></a>
 ## `css_stylesheet_register_import`
 
+Зарегистрируйте импортированную таблицу стилей с ее родителем
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4956,8 +4993,6 @@ document\css\libcss\css_stylesheet_quirks_allowed(input_sheet input_allowed)
 ```c
 css_error css_stylesheet_register_import ( css_stylesheet * parent , css_stylesheet * child )
 ```
-
-Зарегистрируйте импортированную таблицу стилей с ее родителем
 
 **Результат:** CSS_OK в случае успеха, CSS_INVALID, если нет незавершенных импортов, в противном случае соответствующая ошибка.
 
@@ -4979,6 +5014,8 @@ document\css\libcss\css_stylesheet_register_import(input_parent input_child)
 <a id="method-capi_9c46cefc8d04c715"></a>
 ## `css_stylesheet_set_disabled`
 
+Установить отключенное состояние таблицы стилей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4991,8 +5028,6 @@ document\css\libcss\css_stylesheet_register_import(input_parent input_child)
 ```c
 css_error css_stylesheet_set_disabled ( css_stylesheet * sheet , bool disabled )
 ```
-
-Установить отключенное состояние таблицы стилей
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -5012,6 +5047,8 @@ document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 <a id="method-capi_722bc72dad943bde"></a>
 ## `css_stylesheet_size`
 
+Определить резидентный размер таблицы стилей в memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5025,11 +5062,7 @@ document\css\libcss\css_stylesheet_set_disabled(input_sheet input_disabled)
 css_error css_stylesheet_size ( css_stylesheet * sheet , size_t * size )
 ```
 
-Определить резидентный размер таблицы стилей в memory
-
 **Результат:** CSS_OK об успехе.
-
-Примечание. Возвращаемый размер не будет включать размер встроенных string или импортированных таблиц стилей.
 
 **Форма вызова [`css_stylesheet_size`](../document.lm2#L25709):**
 
@@ -5049,6 +5082,13 @@ int: matched observed = expectedStatus
 
 Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Примечание. Возвращаемый размер не будет включать размер встроенных string или импортированных таблиц стилей.
+
+</details>
+
 **Реализация C:** [stylesheet.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=ru#line-596)
 
 Источник: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L586) · [stylesheet.h:161](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
@@ -5058,6 +5098,8 @@ int: matched observed = expectedStatus
 
 <a id="method-capi_8643f22bc690e4db"></a>
 ## `css_stylesheet_used_quirks`
+
+Определите, использовался ли необычный синтаксический анализ в таблице стилей.
 
 ### Аргументы
 
@@ -5071,8 +5113,6 @@ int: matched observed = expectedStatus
 ```c
 css_error css_stylesheet_used_quirks ( css_stylesheet * sheet , bool * quirks )
 ```
-
-Определите, использовался ли необычный синтаксический анализ в таблице стилей.
 
 **Результат:** CSS_OK в случае успеха, в противном случае соответствующая ошибка.
 
@@ -5123,6 +5163,8 @@ document\css\libcss\css_subtract_fixed(input_x input_y)
 <a id="method-capi_d0b443b616874540"></a>
 ## `css_unit_css2device_px`
 
+Преобразование пикселей CSS в физические пиксели.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5135,8 +5177,6 @@ document\css\libcss\css_subtract_fixed(input_x input_y)
 ```c
 static inline css_fixed css_unit_css2device_px ( const css_fixed css_pixels , const css_fixed device_dpi )
 ```
-
-Преобразование пикселей CSS в физические пиксели.
 
 **Результат:** Длина в пикселях устройства.
 
@@ -5156,6 +5196,8 @@ document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 <a id="method-capi_c3a1d57d79f9b47b"></a>
 ## `css_unit_device2css_px`
 
+Преобразуйте пиксели устройства в пиксели CSS.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5168,8 +5210,6 @@ document\css\libcss\css_unit_css2device_px(input_css_pixels input_device_dpi)
 ```c
 static inline css_fixed css_unit_device2css_px ( const css_fixed device_pixels , const css_fixed device_dpi )
 ```
-
-Преобразуйте пиксели устройства в пиксели CSS.
 
 **Результат:** Длина в CSS-пикселях.
 
@@ -5189,6 +5229,8 @@ document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 <a id="method-capi_f95ceeafdd355ee3"></a>
 ## `css_unit_font_size_len2pt`
 
+Преобразуйте длину в точки (pt).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5204,10 +5246,6 @@ document\css\libcss\css_unit_device2css_px(input_device_pixels input_device_dpi)
 css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
 ```
 
-Преобразуйте длину в точки (pt).
-
-Экспортированная function, описанная в libcss/unit.h.
-
 **Результат:** Длина в пунктах.
 
 **Форма вызова [`css_unit_font_size_len2pt`](../document.lm2#L24752):**
@@ -5215,6 +5253,13 @@ css_fixed css_unit_font_size_len2pt ( const css_computed_style * style , const c
 ```lm2
 document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Экспортированная function, описанная в libcss/unit.h.
+
+</details>
 
 **Реализация C:** [unit.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-119)
 
@@ -5225,6 +5270,8 @@ document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length
 
 <a id="method-capi_e74ac8ef874528e5"></a>
 ## `css_unit_len2css_px`
+
+Преобразуйте длину в пиксели CSS.
 
 ### Аргументы
 
@@ -5241,10 +5288,6 @@ document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length
 css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
 ```
 
-Преобразуйте длину в пиксели CSS.
-
-Экспортированная function, описанная в libcss/unit.h.
-
 **Результат:** Длина в пикселях CSS.
 
 **Форма вызова [`css_unit_len2css_px`](../document.lm2#L24762):**
@@ -5252,6 +5295,13 @@ css_fixed css_unit_len2css_px ( const css_computed_style * style , const css_uni
 ```lm2
 document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Экспортированная function, описанная в libcss/unit.h.
+
+</details>
 
 **Реализация C:** [unit.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-338)
 
@@ -5262,6 +5312,8 @@ document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input
 
 <a id="method-capi_56f39ee9b76e6ffc"></a>
 ## `css_unit_len2device_px`
+
+Преобразуйте длину в пиксели устройства.
 
 ### Аргументы
 
@@ -5278,10 +5330,6 @@ document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input
 css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_unit_ctx * ctx , const css_fixed length , const css_unit unit )
 ```
 
-Преобразуйте длину в пиксели устройства.
-
-Экспортированная function, описанная в libcss/unit.h.
-
 **Результат:** Длина в пикселях устройства.
 
 **Форма вызова [`css_unit_len2device_px`](../document.lm2#L24772):**
@@ -5289,6 +5337,13 @@ css_fixed css_unit_len2device_px ( const css_computed_style * style , const css_
 ```lm2
 document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Экспортированная function, описанная в libcss/unit.h.
+
+</details>
 
 **Реализация C:** [unit.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=ru#line-358)
 

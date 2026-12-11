@@ -50,6 +50,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   document\table\hdf5\H5TBAget_fill(input_loc_id input_dset_name input_dset_id input_dst_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пример H5TBAget_fill.c
+
+  -------------------------------------------------------------------------
+  function: H5TBAget_fill
+
+  Цель: прочитать значения заполнения атрибутов таблицы.
+
+  </details>
+
   **Реализация C:** [H5TB.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2842)
 
   Источник: [H5TB.c:2830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2830) · [H5TBpublic.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L723)
@@ -88,6 +100,16 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5TBAget_title
+
+  Цель: Прочитать заголовок таблицы.
+
+  </details>
+
   **Реализация C:** [H5TB.c:2820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2820)
 
   Источник: [H5TB.c:2808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2808) · [H5TBpublic.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L705)
@@ -98,7 +120,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
 - [`document\table\H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L106581)
 
-  ------------------------------------------------------------------------- H5TBdelete_field() удаляет field с именем `field_name` из таблицы `dset_name.` Примечание: эта function требует, чтобы таблица была заново создана и переписана полностью, и это может привести к появлению некоторого неиспользуемого пространства в файле, а также может занять много времени, если таблица большая.
+  ------------------------------------------------------------------------- H5TBdelete_field() удаляет field с именем `field_name` из таблицы `dset_name.`
 
   **Результат:** \herr_t
 
@@ -113,6 +135,20 @@ H5TB представляет таблицу HDF5 как записи с име�
   ```lm2
   document\table\hdf5\H5TBdelete_field(input_loc_id input_dset_name input_field_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------- H5TBdelete_field() удаляет field с именем `field_name` из таблицы `dset_name.`
+
+  Примечание: эта function требует, чтобы таблица была заново создана и переписана полностью, и это может привести к появлению некоторого неиспользуемого пространства в файле, а также может занять много времени, если таблица большая.
+
+  -------------------------------------------------------------------------
+  function: H5TBdelete_field
+
+  Цель: Удаляет field
+
+  </details>
 
   **Реализация C:** [H5TB.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2362)
 
@@ -140,6 +176,16 @@ H5TB представляет таблицу HDF5 как записи с име�
   document\table\hdf5\H5TBget_field_info(input_loc_id input_dset_name input_field_names input_field_sizes input_field_offsets input_type_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5TBget_field_info
+
+  Цель: Получить информацию о field
+
+  </details>
+
   **Реализация C:** [H5TB.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2989)
 
   Источник: [H5TB.c:2977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2977) · [H5TBpublic.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L493)
@@ -166,6 +212,16 @@ H5TB представляет таблицу HDF5 как записи с име�
   document\table\hdf5\H5TBget_table_info(input_loc_id input_dset_name input_nfields input_nrecords)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5TBget_table_info
+
+  Цель: Получает количество record и field таблицы.
+
+  </details>
+
   **Реализация C:** [H5TB.c:2908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-2908)
 
   Источник: [H5TB.c:2896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2896) · [H5TBpublic.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L472)
@@ -176,7 +232,7 @@ H5TB представляет таблицу HDF5 как записи с име�
 
 - [`document\table\H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L106609)
 
-  ------------------------------------------------------------------------- H5TBinsert_field() вставляет новое field с именем `field_name` в таблицу `dset_name.` Примечание: эта function требует, чтобы таблица была заново создана и перезаписана целиком, и это может привести к появлению некоторого неиспользуемого пространства в файле, а также может занять много времени, если таблица большая.
+  ------------------------------------------------------------------------- H5TBinsert_field() вставляет новое field с именем `field_name` в таблицу `dset_name.`
 
   **Результат:** \herr_t
 
@@ -191,6 +247,20 @@ H5TB представляет таблицу HDF5 как записи с име�
   ```lm2
   document\table\hdf5\H5TBinsert_field(input_loc_id input_dset_name input_field_name input_field_type input_position input_fill_data input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ------------------------------------------------------------------------- H5TBinsert_field() вставляет новое field с именем `field_name` в таблицу `dset_name.`
+
+  Примечание: эта function требует, чтобы таблица была заново создана и перезаписана целиком, и это может привести к появлению некоторого неиспользуемого пространства в файле, а также может занять много времени, если таблица большая.
+
+  -------------------------------------------------------------------------
+  function: H5TBinsert_field
+
+  Цель: вставляет field
+
+  </details>
 
   **Реализация C:** [H5TB.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1940)
 
@@ -218,6 +288,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   document\table\hdf5\H5TBread_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type_size можно получить с помощью `sizeof`(), если данные хранятся в предопределенной структуре C. В противном случае его можно получить, вызвав H5TBget_field_info(), если он еще не известен.
+
+  -------------------------------------------------------------------------
+  function: H5TBread_fields_index
+
+  Назначение: Чтение field
+
+  </details>
+
   **Реализация C:** [H5TB.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1005)
 
   Источник: [H5TB.c:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L993) · [H5TBpublic.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L392)
@@ -243,6 +325,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   ```lm2
   document\table\hdf5\H5TBread_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type_size можно получить с помощью `sizeof`(), если данные хранятся в предопределенной структуре C. В противном случае его можно получить, вызвав H5TBget_field_info(), если он еще не известен.
+
+  -------------------------------------------------------------------------
+  function: H5TBread_fields_name
+
+  Назначение: Чтение field
+
+  </details>
 
   **Реализация C:** [H5TB.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-852)
 
@@ -270,6 +364,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   document\table\hdf5\H5TBread_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_dst_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type_size можно получить с помощью `sizeof`(), если данные хранятся в предопределенной структуре C. В противном случае его можно получить, вызвав H5TBget_field_info(), если он еще не известен.
+
+  -------------------------------------------------------------------------
+  function: H5TBread_records
+
+  Цель: Чтение record
+
+  </details>
+
   **Реализация C:** [H5TB.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-790)
 
   Источник: [H5TB.c:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L778) · [H5TBpublic.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L431)
@@ -295,6 +401,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   ```lm2
   document\table\hdf5\H5TBread_table(input_loc_id input_dset_name input_dst_size input_dst_offset input_dst_sizes input_dst_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  dst_size можно получить с помощью `sizeof`(), если данные хранятся в предопределенной структуре C. В противном случае его можно получить, вызвав H5TBget_field_info(), если он еще не известен.
+
+  -------------------------------------------------------------------------
+  function: H5TBread_table
+
+  Цель: Читает таблицу.
+
+  </details>
 
   **Реализация C:** [H5TB.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-721)
 
@@ -346,6 +464,18 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type_size можно получить с помощью `sizeof`(), если данные хранятся в предопределенной структуре C. В противном случае его можно получить, вызвав H5TBget_field_info(), если он еще не известен.
+
+  -------------------------------------------------------------------------
+  function: H5TBwrite_records
+
+  Цель: Записывает записи
+
+  </details>
+
   **Реализация C:** [H5TB.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-313)
 
   Источник: [H5TB.c:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L301) · [H5TBpublic.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L213)
@@ -372,6 +502,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   document\table\hdf5\H5TBwrite_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type_size можно получить с помощью `sizeof`(), если данные хранятся в предопределенной структуре C. В противном случае его можно получить, вызвав H5TBget_field_info(), если он еще не известен.
+
+  -------------------------------------------------------------------------
+  function: H5TBwrite_fields_index
+
+  Цель: Записывает field
+
+  </details>
+
   **Реализация C:** [H5TB.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-560)
 
   Источник: [H5TB.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L548) · [H5TBpublic.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L281)
@@ -397,6 +539,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   ```lm2
   document\table\hdf5\H5TBwrite_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type_size можно получить с помощью `sizeof`(), если данные хранятся в предопределенной структуре C. В противном случае его можно получить, вызвав H5TBget_field_info(), если он еще не известен.
+
+  -------------------------------------------------------------------------
+  function: H5TBwrite_fields_name
+
+  Цель: Записывает field
+
+  </details>
 
   **Реализация C:** [H5TB.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-401)
 
@@ -436,6 +590,16 @@ H5TB представляет таблицу HDF5 как записи с име�
   document\table\hdf5\H5TBadd_records_from(input_loc_id input_dset_name1 input_start1 input_nrecords input_dset_name2 input_start2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5TBadd_records_from
+
+  Цель: Добавить record из первой таблицы во вторую таблицу.
+
+  </details>
+
   **Реализация C:** [H5TB.c:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1463)
 
   Источник: [H5TB.c:1451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1451) · [H5TBpublic.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L590)
@@ -462,6 +626,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   document\table\hdf5\H5TBappend_records(input_loc_id input_dset_name input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type_size можно получить с помощью `sizeof`(), если данные хранятся в предопределенной структуре C. В противном случае его можно получить, вызвав H5TBget_field_info(), если он еще не известен.
+
+  -------------------------------------------------------------------------
+  function: H5TBappend_records
+
+  Цель: Добавляет record в таблицу.
+
+  </details>
+
   **Реализация C:** [H5TB.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-252)
 
   Источник: [H5TB.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L240) · [H5TBpublic.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L181)
@@ -487,6 +663,16 @@ H5TB представляет таблицу HDF5 как записи с име�
   ```lm2
   document\table\hdf5\H5TBcombine_tables(input_loc_id1 input_dset_name1 input_loc_id2 input_dset_name2 input_dset_name3)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5TBcombine_tables
+
+  Цель: Объединить record из двух таблиц в третью.
+
+  </details>
 
   **Реализация C:** [H5TB.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1588)
 
@@ -524,6 +710,16 @@ H5TB представляет таблицу HDF5 как записи с име�
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5TBdelete_record
+
+  Цель: Удалить record из середины таблицы ("pulling up" все record после нее)
+
+  </details>
+
   **Реализация C:** [H5TB.c:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1157)
 
   Источник: [H5TB.c:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1147) · [H5TBpublic.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L536)
@@ -550,6 +746,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   document\table\hdf5\H5TBinsert_record(input_loc_id input_dset_name input_start input_nrecords input_dst_size input_dst_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  dst_size можно получить с помощью `sizeof`(), если доступна предопределенная structure C, в противном случае используйте H5Tget_size() для составного datatype.
+
+  -------------------------------------------------------------------------
+  function: H5TBinsert_record
+
+  Цель: Вставляет record в середину таблицы ("pushing down" все record после нее)
+
+  </details>
+
   **Реализация C:** [H5TB.c:1315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-1315)
 
   Источник: [H5TB.c:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1303) · [H5TBpublic.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L557)
@@ -572,6 +780,18 @@ H5TB представляет таблицу HDF5 как записи с име�
   ```lm2
   document\table\hdf5\H5TBmake_table(input_table_title input_loc_id input_dset_name input_nfields input_nrecords input_type_size input_field_names input_field_offset input_field_types input_chunk_size input_fill_data input_compress input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type_size можно получить с помощью `sizeof`(), если данные хранятся в предопределенной структуре C.  В противном случае `type_size` следует рассчитывать на основе максимального offset в `field_offset`, размера соответствующего datatype в `field_types` и любых byte заполнения, необходимых после этого field.
+
+  -------------------------------------------------------------------------
+  function: H5TBmake_table
+
+  Цель: составить таблицу.
+
+  </details>
 
   **Реализация C:** [H5TB.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=ru#line-47)
 

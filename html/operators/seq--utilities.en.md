@@ -338,6 +338,37 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  #include <stdio.h>
+  #include "cbits.h"
+
+  int main(void) {
+  cbits bset = cbits_with_size(23, true);
+  cbits_reset(&bset, 9);
+  cbits_resize(&bset, 43, false);
+
+  printf("%4d: ", (int)cbits_size(&bset));
+  c_forrange (i, cbits_size(&bset))
+  printf("%d", cbits_at(&bset, i));
+  puts("");
+  cbits_set(&bset, 28);
+  cbits_resize(&bset, 77, true);
+  cbits_resize(&bset, 93, false);
+  cbits_resize(&bset, 102, true);
+  cbits_set_value(&bset, 99, false);
+
+  printf("%4d: ", (int)cbits_size(&bset));
+  c_forrange (i, cbits_size(&bset))
+  printf("%d", cbits_at(&bset, i));
+  puts("");
+
+  cbits_drop(&bset);
+  }
+
+  </details>
+
   **Implementation in header — source variants:** [cbits.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-73) · [cbits.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-75) · [cbits.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=en#line-77)
 
   Source: [cbits.h:23](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L23) · [cbits.h:73](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cbits.h#L73)
@@ -387,6 +418,14 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   ```lm2
   seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  int *prev_allocs[65536];
+  int num_prev;
+
+  </details>
 
   **Implementation in header:** [stb_ds.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=en#line-819)
 
@@ -1137,6 +1176,17 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This fuction has a similar interface to GNU's getopt_long(). Each call
+  parses one option and returns the option name.  s->arg points to the option
+  argument if present. The function returns -1 when all command-line arguments
+  are parsed. In this case, s->ind is the index of the first non-option
+  argument.
+
+  </details>
+
   **Implementation in header:** [ketopt.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=en#line-56)
 
   Source: [ketopt.h:36](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/ketopt.h#L36) · [ketopt.h:56](https://github.com/attractivechaos/klib/blob/97a0fcb790b43b9e5da8994f4671021fec036f19/ketopt.h#L56)
@@ -1240,6 +1290,15 @@ Support families serve dynamic arrays, bit sets, BGZF streams and coroutines. Ne
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Log gamma function
+  {\Gamma(z)}
+  AS245, 2nd algorithm, http://lib.stat.cmu.edu/apstat/245
+
+  </details>
 
   **C implementation:** [kmath.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=en#line-268)
 

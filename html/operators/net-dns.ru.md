@@ -196,6 +196,13 @@ DNS превращает имя в адрес и возвращает други
   net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите record DNS. Обертка ares_search_int().
+
+  </details>
+
   **Реализация C:** [ares_search.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=ru#line-478)
 
   Источник: [ares_search.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/ares_search.c#L477) · [ares.h:871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L871)
@@ -289,6 +296,13 @@ DNS превращает имя в адрес и возвращает други
   ```
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что это сделает недействительным pointer имени, возвращаемый функцией ares_dns_record_query_get().
+
+  </details>
 
   **Реализация C:** [ares_dns_record.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=ru#line-283)
 
@@ -2120,6 +2134,13 @@ Resolver хранит серверы, параметры и активные з�
   net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должно быть, уже не удерживается lock канала, только публичная function.
+
+  </details>
+
   **Реализация C:** [ares_threads.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=ru#line-551)
 
   Источник: [ares_threads.c:550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/src/lib/util/ares_threads.c#L550) · [ares.h:1211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/cares/include/ares.h#L1211)
@@ -2692,6 +2713,13 @@ Resolver хранит серверы, параметры и активные з�
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Мы все равно продолжим и будем чтить порты
+
+  </details>
 
   **Реализация C:** [ares_update_servers.c:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=ru#line-1348)
 

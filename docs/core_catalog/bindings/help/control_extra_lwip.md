@@ -76,6 +76,8 @@ Source: [acd.c:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_42f66d3a4f6f2ddd"></a>
 ## `acd_arp_reply`
 
+Handles every incoming ARP Packet, called by etharp_input().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -86,8 +88,6 @@ Source: [acd.c:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 void acd_arp_reply ( struct netif * netif , struct etharp_hdr * hdr )
 ```
-
-Handles every incoming ARP Packet, called by etharp_input().
 
 **Native result:** `void`.
 
@@ -256,6 +256,8 @@ Source: [acd.c:203](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_e1a2e1ecd5a902fc"></a>
 ## `acd_tmr`
 
+Has to be called in loop every ACD_TMR_INTERVAL milliseconds
+
 ### Arguments
 
 No arguments.
@@ -263,8 +265,6 @@ No arguments.
 ```c
 void acd_tmr ( void )
 ```
-
-Has to be called in loop every ACD_TMR_INTERVAL milliseconds
 
 **Native result:** `void`.
 
@@ -678,6 +678,8 @@ Source: [altcp.h:135](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_1680056830f5a33b"></a>
 ## `altcp_listen_with_backlog_and_err`
 
+return conn for source code compatibility to tcp callback API only
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -691,8 +693,6 @@ Source: [altcp.h:135](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 struct altcp_pcb * altcp_listen_with_backlog_and_err ( struct altcp_pcb * conn , u8_t backlog , err_t * err )
 ```
-
-return conn for source code compatibility to tcp callback API only
 
 **Native result:** `struct altcp_pcb *`.
 
@@ -1202,6 +1202,8 @@ Source: [altcp.h:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_a0d65f43bbf912e9"></a>
 ## `altcp_tcp_alloc`
 
+altcp_tcp allocator function fitting to `altcp_allocator_t` / `altcp_new`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1215,10 +1217,6 @@ Source: [altcp.h:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 struct altcp_pcb * altcp_tcp_alloc ( void * arg , u8_t ip_type )
 ```
 
-altcp_tcp allocator function fitting to `altcp_allocator_t` / `altcp_new`.
-
-arg pointer is not used for TCP.
-
 **Native result:** `struct altcp_pcb *`.
 
 **Call shape [`altcp_tcp_alloc`](../net.lm2#L20166):**
@@ -1226,6 +1224,13 @@ arg pointer is not used for TCP.
 ```lm2
 net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+arg pointer is not used for TCP.
+
+</details>
 
 **C implementation:** [altcp_tcp.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-218)
 
@@ -1297,6 +1302,8 @@ Source: [altcp_tcp.h:64](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_ccbf318900e82b72"></a>
 ## `altcp_tls_alloc`
 
+altcp_allocator_t / `altcp_new`. 'arg' must contain a struct altcp_tls_config *.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1310,11 +1317,6 @@ Source: [altcp_tcp.h:64](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 struct altcp_pcb * altcp_tls_alloc ( void * arg , u8_t ip_type )
 ```
 
-altcp_allocator_t / `altcp_new`. 'arg' must contain a struct altcp_tls_config *.
-
-This standard allocator function creates an altcp pcb for
-TLS over TCP
-
 **Native result:** `struct altcp_pcb *`.
 
 **Call shape [`altcp_tls_alloc`](../net.lm2#L20173):**
@@ -1322,6 +1324,14 @@ TLS over TCP
 ```lm2
 net\lwip\altcp_tls_alloc(input_arg input_ip_type)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This standard allocator function creates an altcp pcb for
+TLS over TCP
+
+</details>
 
 **C implementation:** [altcp_alloc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-80)
 
@@ -1516,6 +1526,8 @@ Source: [altcp_tls.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_39413472d0a59ea1"></a>
 ## `altcp_tls_create_config_server_privkey_cert`
 
+altcp_tls_config_server_add_privkey_cert)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1532,8 +1544,6 @@ Source: [altcp_tls.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 ```c
 struct altcp_tls_config * altcp_tls_create_config_server_privkey_cert ( const u8_t * privkey , size_t privkey_len , const u8_t * privkey_pass , size_t privkey_pass_len , const u8_t * cert , size_t cert_len )
 ```
-
-altcp_tls_config_server_add_privkey_cert)
 
 **Native result:** `struct altcp_tls_config *`.
 
@@ -1682,6 +1692,8 @@ Source: [altcp_tls.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b9
 <a id="method-capi_f6dab84e2a4e7cda"></a>
 ## `altcp_tls_new`
 
+This standard allocator function creates an altcp pcb for TLS over TCP
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1694,8 +1706,6 @@ Source: [altcp_tls.h:164](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b9
 ```c
 struct altcp_pcb * altcp_tls_new ( struct altcp_tls_config * config , u8_t ip_type )
 ```
-
-This standard allocator function creates an altcp pcb for TLS over TCP
 
 **Native result:** `struct altcp_pcb *`.
 
@@ -1806,6 +1816,8 @@ Source: [altcp.h:117](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_f1e41b6874cf469f"></a>
 ## `autoip_accept_packet`
 
+for lwIP internal use by ip4.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1818,8 +1830,6 @@ Source: [altcp.h:117](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 u8_t autoip_accept_packet ( struct netif * netif , const ip4_addr_t * addr )
 ```
-
-for lwIP internal use by ip4.c
 
 **Native result:** `u8_t`.
 
@@ -1839,6 +1849,8 @@ Source: [autoip.h:79](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_f66c684f6afeff86"></a>
 ## `autoip_network_changed_link_down`
 
+Handle a possible change in the network configuration: link down
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1849,12 +1861,6 @@ Source: [autoip.h:79](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 void autoip_network_changed_link_down ( struct netif * netif )
 ```
 
-Handle a possible change in the network configuration: link down
-
-If there is an AutoIP address configured and AutoIP is in cooperation
-with DHCP, then stop the autoip module. When the link goes up, we do not want
-the autoip module to start again. DHCP will initiate autoip when needed.
-
 **Native result:** `void`.
 
 **Call shape [`autoip_network_changed_link_down`](../net.lm2#L24507):**
@@ -1862,6 +1868,15 @@ the autoip module to start again. DHCP will initiate autoip when needed.
 ```lm2
 net\lwip\autoip_network_changed_link_down(input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If there is an AutoIP address configured and AutoIP is in cooperation
+with DHCP, then stop the autoip module. When the link goes up, we do not want
+the autoip module to start again. DHCP will initiate autoip when needed.
+
+</details>
 
 **C implementation:** [autoip.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-323)
 
@@ -1873,6 +1888,8 @@ Source: [autoip.c:315](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_ab92322c56f6b8b1"></a>
 ## `autoip_network_changed_link_up`
 
+Handle a possible change in the network configuration: link up
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1883,11 +1900,6 @@ Source: [autoip.c:315](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 void autoip_network_changed_link_up ( struct netif * netif )
 ```
 
-Handle a possible change in the network configuration: link up
-
-If there is an AutoIP address configured and AutoIP is not in cooperation
-with DHCP, start probing for previous address.
-
 **Native result:** `void`.
 
 **Call shape [`autoip_network_changed_link_up`](../net.lm2#L24513):**
@@ -1895,6 +1907,14 @@ with DHCP, start probing for previous address.
 ```lm2
 net\lwip\autoip_network_changed_link_up(input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If there is an AutoIP address configured and AutoIP is not in cooperation
+with DHCP, start probing for previous address.
+
+</details>
 
 **C implementation:** [autoip.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-302)
 
@@ -2023,6 +2043,8 @@ Source: [autoip.c:334](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_0973d5e144689de5"></a>
 ## `autoip_supplied_address`
 
+check if AutoIP supplied netif->ip_addr
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2034,8 +2056,6 @@ Source: [autoip.c:334](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 ```c
 u8_t autoip_supplied_address ( struct netif * netif )
 ```
-
-check if AutoIP supplied netif->ip_addr
 
 **Result:** 1 if AutoIP supplied netif->ip_addr (state BOUND),
 0 otherwise
@@ -2056,6 +2076,8 @@ Source: [autoip.c:356](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_e2da781a28557e8b"></a>
 ## `dhcp6_cleanup`
 
+Remove a struct dhcp6 previously set to the netif using dhcp6_set_struct()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2065,8 +2087,6 @@ Source: [autoip.c:356](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 ```c
 void dhcp6_cleanup ( struct netif * netif )
 ```
-
-Remove a struct dhcp6 previously set to the netif using dhcp6_set_struct()
 
 **Native result:** `void`.
 
@@ -2174,6 +2194,8 @@ Source: [dhcp6.h:82](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_46104737c1e4af67"></a>
 ## `dhcp6_nd6_ra_trigger`
 
+This function is called from nd6 module when an RA message is received It triggers DHCPv6 requests (if enabled).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2185,8 +2207,6 @@ Source: [dhcp6.h:82](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8_t other_config )
 ```
-
-This function is called from nd6 module when an RA message is received It triggers DHCPv6 requests (if enabled).
 
 **Native result:** `void`.
 
@@ -2206,6 +2226,8 @@ Source: [dhcp6.c:582](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_c68fb5f378c3c7a5"></a>
 ## `dhcp6_set_ntp_servers`
 
+This function must exist, in other to add offered NTP servers to the NTP (or SNTP) engine. See LWIP_DHCP6_MAX_NTP_SERVERS
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2216,8 +2238,6 @@ Source: [dhcp6.c:582](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 extern void dhcp6_set_ntp_servers ( u8_t num_ntp_servers , const ip_addr_t * ntp_server_addrs )
 ```
-
-This function must exist, in other to add offered NTP servers to the NTP (or SNTP) engine. See LWIP_DHCP6_MAX_NTP_SERVERS
 
 **Native result:** `void`.
 
@@ -2264,6 +2284,8 @@ Source: [dhcp6.c:176](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_e3c73f8aa70b0479"></a>
 ## `dhcp6_tmr`
 
+DHCPv6 timeout handling (this function must be called every 500ms, see `DHCP6_TIMER_MSECS`).
+
 ### Arguments
 
 No arguments.
@@ -2272,11 +2294,6 @@ No arguments.
 void dhcp6_tmr ( void )
 ```
 
-DHCPv6 timeout handling (this function must be called every 500ms, see `DHCP6_TIMER_MSECS`).
-
-A DHCPv6 server is expected to respond within a short period of time.
-This timer checks whether an outstanding DHCPv6 request is timed out.
-
 **Native result:** `void`.
 
 **Call shape [`dhcp6_tmr`](../net.lm2#L23783):**
@@ -2284,6 +2301,14 @@ This timer checks whether an outstanding DHCPv6 request is timed out.
 ```lm2
 net\lwip\dhcp6_tmr()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+A DHCPv6 server is expected to respond within a short period of time.
+This timer checks whether an outstanding DHCPv6 request is timed out.
+
+</details>
 
 **C implementation:** [dhcp6.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-799)
 
@@ -2295,6 +2320,8 @@ Source: [dhcp6.c:791](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_ed5e0240268671df"></a>
 ## `dhcp_cleanup`
 
+Remove a struct dhcp previously set to the netif using dhcp_set_struct()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2304,8 +2331,6 @@ Source: [dhcp6.c:791](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 void dhcp_cleanup ( struct netif * netif )
 ```
-
-Remove a struct dhcp previously set to the netif using dhcp_set_struct()
 
 **Native result:** `void`.
 
@@ -2325,6 +2350,8 @@ Source: [dhcp.c:772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_a53b589669814bf8"></a>
 ## `dhcp_coarse_tmr`
 
+to be called every minute
+
 ### Arguments
 
 No arguments.
@@ -2333,11 +2360,6 @@ No arguments.
 void dhcp_coarse_tmr ( void )
 ```
 
-to be called every minute
-
-The DHCP timer that checks for lease renewal/rebind timeouts.
-Must be called once a minute (see `DHCP_COARSE_TIMER_SECS`).
-
 **Native result:** `void`.
 
 **Call shape [`dhcp_coarse_tmr`](../net.lm2#L23789):**
@@ -2345,6 +2367,14 @@ Must be called once a minute (see `DHCP_COARSE_TIMER_SECS`).
 ```lm2
 net\lwip\dhcp_coarse_tmr()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The DHCP timer that checks for lease renewal/rebind timeouts.
+Must be called once a minute (see `DHCP_COARSE_TIMER_SECS`).
+
+</details>
 
 **C implementation:** [dhcp.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-510)
 
@@ -2356,6 +2386,8 @@ Source: [dhcp.c:505](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_eacd092dbb91bfee"></a>
 ## `dhcp_fine_tmr`
 
+to be called every half second
+
 ### Arguments
 
 No arguments.
@@ -2364,14 +2396,6 @@ No arguments.
 void dhcp_fine_tmr ( void )
 ```
 
-to be called every half second
-
-DHCP transaction timeout handling (this function must be called every 500ms,
-see `DHCP_FINE_TIMER_MSECS`).
-
-A DHCP server is expected to respond within a short period of time.
-This timer checks whether an outstanding DHCP request is timed out.
-
 **Native result:** `void`.
 
 **Call shape [`dhcp_fine_tmr`](../net.lm2#L23795):**
@@ -2379,6 +2403,17 @@ This timer checks whether an outstanding DHCP request is timed out.
 ```lm2
 net\lwip\dhcp_fine_tmr()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DHCP transaction timeout handling (this function must be called every 500ms,
+see `DHCP_FINE_TIMER_MSECS`).
+
+A DHCP server is expected to respond within a short period of time.
+This timer checks whether an outstanding DHCP request is timed out.
+
+</details>
 
 **C implementation:** [dhcp.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-548)
 
@@ -2418,6 +2453,8 @@ Source: [dhcp.c:884](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_f2e1406464ca804f"></a>
 ## `dhcp_network_changed_link_up`
 
+Handle a possible change in the network configuration.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2428,11 +2465,6 @@ Source: [dhcp.c:884](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 void dhcp_network_changed_link_up ( struct netif * netif )
 ```
 
-Handle a possible change in the network configuration.
-
-This enters the REBOOTING state to verify that the currently bound
-address is still valid.
-
 **Native result:** `void`.
 
 **Call shape [`dhcp_network_changed_link_up`](../net.lm2#L24546):**
@@ -2440,6 +2472,14 @@ address is still valid.
 ```lm2
 net\lwip\dhcp_network_changed_link_up(input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This enters the REBOOTING state to verify that the currently bound
+address is still valid.
+
+</details>
 
 **C implementation:** [dhcp.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-939)
 
@@ -2539,6 +2579,8 @@ Source: [dhcp.c:1151](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_07d1c8f1ff2654e2"></a>
 ## `dhcp_set_ntp_servers`
 
+This function must exist, in other to add offered NTP servers to the NTP (or SNTP) engine. See LWIP_DHCP_MAX_NTP_SERVERS
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2549,8 +2591,6 @@ Source: [dhcp.c:1151](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 extern void dhcp_set_ntp_servers ( u8_t num_ntp_servers , const ip4_addr_t * ntp_server_addrs )
 ```
-
-This function must exist, in other to add offered NTP servers to the NTP (or SNTP) engine. See LWIP_DHCP_MAX_NTP_SERVERS
 
 **Native result:** `void`.
 
@@ -2669,6 +2709,8 @@ Source: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_93dbb5f406e9aa92"></a>
 ## `dhcp_supplied_address`
 
+check if DHCP supplied netif->ip_addr
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2680,8 +2722,6 @@ Source: [dhcp.h:129](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 u8_t dhcp_supplied_address ( const struct netif * netif )
 ```
-
-check if DHCP supplied netif->ip_addr
 
 **Result:** 1 if DHCP supplied netif->ip_addr (states BOUND or RENEWING),
 0 otherwise
@@ -2812,6 +2852,8 @@ Source: [dns.c:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_f83a60215cff8134"></a>
 ## `dns_init`
 
+Initialize the resolver: set up the UDP pcb and configure the default server (if DNS_SERVER_ADDRESS is set).
+
 ### Arguments
 
 No arguments.
@@ -2819,8 +2861,6 @@ No arguments.
 ```c
 void dns_init ( void )
 ```
-
-Initialize the resolver: set up the UDP pcb and configure the default server (if DNS_SERVER_ADDRESS is set).
 
 **Native result:** `void`.
 
@@ -2994,6 +3034,8 @@ Source: [dns.c:353](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_5c79c682a6d16b91"></a>
 ## `dns_tmr`
 
+The DNS resolver client timer - handle retries and timeouts and should be called every DNS_TMR_INTERVAL milliseconds (every second by default).
+
 ### Arguments
 
 No arguments.
@@ -3001,8 +3043,6 @@ No arguments.
 ```c
 void dns_tmr ( void )
 ```
-
-The DNS resolver client timer - handle retries and timeouts and should be called every DNS_TMR_INTERVAL milliseconds (every second by default).
 
 **Native result:** `void`.
 
@@ -3050,6 +3090,8 @@ Source: [err.h:110](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_312aaa78ceaf49e7"></a>
 ## `etharp_acd_announce`
 
+Send an ARP request packet announcing an ipaddr. Used to send announce messages for address conflict detection.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3062,8 +3104,6 @@ Source: [err.h:110](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 err_t etharp_acd_announce ( struct netif * netif , const ip4_addr_t * ipaddr )
 ```
-
-Send an ARP request packet announcing an ipaddr. Used to send announce messages for address conflict detection.
 
 **Result:** ERR_OK if the request has been sent
 ERR_MEM if the ARP packet couldn't be allocated
@@ -3085,6 +3125,8 @@ Source: [etharp.c:1232](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_c351bfc9cf71538d"></a>
 ## `etharp_acd_probe`
 
+Send an ARP request packet probing for an ipaddr. Used to send probe messages for address conflict detection.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3097,8 +3139,6 @@ Source: [etharp.c:1232](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 err_t etharp_acd_probe ( struct netif * netif , const ip4_addr_t * ipaddr )
 ```
-
-Send an ARP request packet probing for an ipaddr. Used to send probe messages for address conflict detection.
 
 **Result:** ERR_OK if the request has been sent
 ERR_MEM if the ARP packet couldn't be allocated
@@ -3120,6 +3160,8 @@ Source: [etharp.c:1214](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_8f2d4eb2ab8a59ca"></a>
 ## `etharp_add_static_entry`
 
+Add a new static entry to the ARP table. If an entry exists for the specified IP address, this entry is overwritten. If packets are queued for the specified IP address, they are sent out.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3132,8 +3174,6 @@ Source: [etharp.c:1214](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 err_t etharp_add_static_entry ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr )
 ```
-
-Add a new static entry to the ARP table. If an entry exists for the specified IP address, this entry is overwritten. If packets are queued for the specified IP address, they are sent out.
 
 **Result:** See return values of etharp_add_static_entry
 
@@ -3153,6 +3193,8 @@ Source: [etharp.c:495](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_0ef08da96bd50972"></a>
 ## `etharp_cleanup_netif`
 
+For Ethernet network interfaces, we might want to send "gratuitous ARP"; this is an ARP packet sent by a node in order to spontaneously cause other nodes to update an entry in their ARP cache. From RFC 3220 "IP Mobility Support for IPv4" section 4.6.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3163,10 +3205,6 @@ Source: [etharp.c:495](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 void etharp_cleanup_netif ( struct netif * netif )
 ```
 
-For Ethernet network interfaces, we might want to send "gratuitous ARP"; this is an ARP packet sent by a node in order to spontaneously cause other nodes to update an entry in their ARP cache. From RFC 3220 "IP Mobility Support for IPv4" section 4.6.
-
-Remove all ARP table entries of the specified netif.
-
 **Native result:** `void`.
 
 **Call shape [`etharp_cleanup_netif`](../net.lm2#L24564):**
@@ -3174,6 +3212,13 @@ Remove all ARP table entries of the specified netif.
 ```lm2
 net\lwip\etharp_cleanup_netif(input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Remove all ARP table entries of the specified netif.
+
+</details>
 
 **C implementation:** [etharp.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-560)
 
@@ -3184,6 +3229,8 @@ Source: [etharp.c:554](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 <a id="method-capi_c3f08dbfcdbfa5b9"></a>
 ## `etharp_find_addr`
+
+Finds (stable) ethernet/IP address pair from ARP table using interface and IP address index.
 
 ### Arguments
 
@@ -3200,17 +3247,20 @@ Source: [etharp.c:554](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 ssize_t etharp_find_addr ( struct netif * netif , const ip4_addr_t * ipaddr , struct eth_addr * * eth_ret , const ip4_addr_t * * ip_ret )
 ```
 
-Finds (stable) ethernet/IP address pair from ARP table using interface and IP address index.
-
 **Result:** table index if found, -1 otherwise
-
-note: the addresses in the ARP table are in network order!
 
 **Call shape [`etharp_find_addr`](../net.lm2#L21367):**
 
 ```lm2
 net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: the addresses in the ARP table are in network order!
+
+</details>
 
 **C implementation:** [etharp.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-584)
 
@@ -3221,6 +3271,8 @@ Source: [etharp.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 <a id="method-capi_40aea94f9effbf16"></a>
 ## `etharp_get_entry`
+
+Possibility to iterate over stable ARP table entries
 
 ### Arguments
 
@@ -3236,8 +3288,6 @@ Source: [etharp.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 ```c
 int etharp_get_entry ( size_t i , ip4_addr_t * * ipaddr , struct netif * * netif , struct eth_addr * * eth_ret )
 ```
-
-Possibility to iterate over stable ARP table entries
 
 **Result:** 1 on valid index, 0 otherwise
 
@@ -3257,6 +3307,8 @@ Source: [etharp.c:603](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_4e88d873d0be72e8"></a>
 ## `etharp_input`
 
+Responds to ARP requests to us. Upon ARP replies to us, add entry to cache send out queued IP packets. Updates cache with snooped address pairs.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3268,20 +3320,23 @@ Source: [etharp.c:603](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 void etharp_input ( struct pbuf * p , struct netif * netif )
 ```
 
-Responds to ARP requests to us. Upon ARP replies to us, add entry to cache send out queued IP packets. Updates cache with snooped address pairs.
-
-Should be called for incoming ARP packets. The pbuf in the argument
-is freed by this function.
-
 **Native result:** `void`.
-
-see: pbuf_free()
 
 **Call shape [`etharp_input`](../net.lm2#L22234):**
 
 ```lm2
 net\lwip\etharp_input(input_p input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Should be called for incoming ARP packets. The pbuf in the argument
+is freed by this function.
+
+see: pbuf_free()
+
+</details>
 
 **C implementation:** [etharp.c:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-642)
 
@@ -3292,6 +3347,8 @@ Source: [etharp.c:629](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 <a id="method-capi_9899343a133ddb9c"></a>
 ## `etharp_output`
+
+Resolve and fill-in Ethernet address header for outgoing IP packet.
 
 ### Arguments
 
@@ -3307,15 +3364,6 @@ Source: [etharp.c:629](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 err_t etharp_output ( struct netif * netif , struct pbuf * q , const ip4_addr_t * ipaddr )
 ```
 
-Resolve and fill-in Ethernet address header for outgoing IP packet.
-
-For IP multicast and broadcast, corresponding Ethernet addresses
-are selected and the packet is transmitted on the link.
-
-For unicast addresses, the packet is submitted to etharp_query(). In
-case the IP address is outside the local network, the IP address of
-the gateway is used.
-
 **Result:** - ERR_RTE No route to destination (no gateway to external networks),
 or the return type of either etharp_query() or ethernet_output().
 
@@ -3324,6 +3372,18 @@ or the return type of either etharp_query() or ethernet_output().
 ```lm2
 net\lwip\etharp_output(input_netif input_q input_ipaddr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+For IP multicast and broadcast, corresponding Ethernet addresses
+are selected and the packet is transmitted on the link.
+
+For unicast addresses, the packet is submitted to etharp_query(). In
+case the IP address is outside the local network, the IP address of
+the gateway is used.
+
+</details>
 
 **C implementation:** [etharp.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-792)
 
@@ -3334,6 +3394,8 @@ Source: [etharp.c:773](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 <a id="method-capi_cc883c437a424632"></a>
 ## `etharp_query`
+
+Send an ARP request for the given IP address and/or queue a packet.
 
 ### Arguments
 
@@ -3349,7 +3411,21 @@ Source: [etharp.c:773](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 err_t etharp_query ( struct netif * netif , const ip4_addr_t * ipaddr , struct pbuf * q )
 ```
 
-Send an ARP request for the given IP address and/or queue a packet.
+**Result:** - ERR_BUF Could not make room for Ethernet header.
+- ERR_MEM Hardware address unknown, and no more ARP entries available
+to query for address or queue the packet.
+- ERR_MEM Could not queue packet due to memory shortage.
+- ERR_RTE No route to destination (no gateway to external networks).
+- ERR_ARG Non-unicast address given, those will not appear in ARP cache.
+
+**Call shape [`etharp_query`](../net.lm2#L21387):**
+
+```lm2
+net\lwip\etharp_query(input_netif input_ipaddr input_q)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the IP address was not yet in the cache, a pending ARP cache entry
 is added and an ARP request is sent for the given address. The packet
@@ -3364,20 +3440,9 @@ given, it is directly sent and no ARP request is sent out.
 If the IP address was already stable in the cache, and no packet is
 given, an ARP request is sent out.
 
-**Result:** - ERR_BUF Could not make room for Ethernet header.
-- ERR_MEM Hardware address unknown, and no more ARP entries available
-to query for address or queue the packet.
-- ERR_MEM Could not queue packet due to memory shortage.
-- ERR_RTE No route to destination (no gateway to external networks).
-- ERR_ARG Non-unicast address given, those will not appear in ARP cache.
-
 note: q must only be ONE packet, not a packet queue!
 
-**Call shape [`etharp_query`](../net.lm2#L21387):**
-
-```lm2
-net\lwip\etharp_query(input_netif input_ipaddr input_q)
-```
+</details>
 
 **C implementation:** [etharp.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-934)
 
@@ -3388,6 +3453,8 @@ Source: [etharp.c:900](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 <a id="method-capi_e50fe97fdd682966"></a>
 ## `etharp_remove_static_entry`
+
+Remove a static entry from the ARP table previously added with a call to etharp_add_static_entry.
 
 ### Arguments
 
@@ -3400,8 +3467,6 @@ Source: [etharp.c:900](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 ```c
 err_t etharp_remove_static_entry ( const ip4_addr_t * ipaddr )
 ```
-
-Remove a static entry from the ARP table previously added with a call to etharp_add_static_entry.
 
 **Result:** ERR_OK: entry removed
 ERR_MEM: entry wasn't found
@@ -3423,6 +3488,8 @@ Source: [etharp.c:521](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_70f8b298ed8e449f"></a>
 ## `etharp_request`
 
+Send an ARP request packet asking for ipaddr.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3435,8 +3502,6 @@ Source: [etharp.c:521](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 ```c
 err_t etharp_request ( struct netif * netif , const ip4_addr_t * ipaddr )
 ```
-
-Send an ARP request packet asking for ipaddr.
 
 **Result:** ERR_OK if the request has been sent
 ERR_MEM if the ARP packet couldn't be allocated
@@ -3458,6 +3523,8 @@ Source: [etharp.c:1197](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_4f239176f94d27ee"></a>
 ## `etharp_tmr`
 
+Clears expired entries in the ARP table.
+
 ### Arguments
 
 No arguments.
@@ -3466,11 +3533,6 @@ No arguments.
 void etharp_tmr ( void )
 ```
 
-Clears expired entries in the ARP table.
-
-This function should be called every ARP_TMR_INTERVAL milliseconds (1 second),
-in order to expire entries in the ARP table.
-
 **Native result:** `void`.
 
 **Call shape [`etharp_tmr`](../net.lm2#L23814):**
@@ -3478,6 +3540,14 @@ in order to expire entries in the ARP table.
 ```lm2
 net\lwip\etharp_tmr()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function should be called every ARP_TMR_INTERVAL milliseconds (1 second),
+in order to expire entries in the ARP table.
+
+</details>
 
 **C implementation:** [etharp.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-198)
 
@@ -3488,6 +3558,8 @@ Source: [etharp.c:191](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 <a id="method-capi_29bf98ae91968c32"></a>
 ## `ethip6_output`
+
+Resolve and fill-in Ethernet address header for outgoing IPv6 packet.
 
 ### Arguments
 
@@ -3503,7 +3575,16 @@ Source: [etharp.c:191](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr )
 ```
 
-Resolve and fill-in Ethernet address header for outgoing IPv6 packet.
+**Result:** - ERR_OK or the return value of `nd6_get_next_hop_addr_or_queue`.
+
+**Call shape [`ethip6_output`](../net.lm2#L21621):**
+
+```lm2
+net\lwip\ethip6_output(input_netif input_q input_ip6addr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 For IPv6 multicast, corresponding Ethernet addresses
 are selected and the packet is transmitted on the link.
@@ -3514,13 +3595,7 @@ an error occurs.
 
 anycast addresses
 
-**Result:** - ERR_OK or the return value of `nd6_get_next_hop_addr_or_queue`.
-
-**Call shape [`ethip6_output`](../net.lm2#L21621):**
-
-```lm2
-net\lwip\ethip6_output(input_netif input_q input_ip6addr)
-```
+</details>
 
 **C implementation:** [ethip6.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fethip6.c&lang=en#line-79)
 
@@ -3531,6 +3606,8 @@ Source: [ethip6.c:59](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 <a id="method-capi_8008d92d81012e1e"></a>
 ## `fcntl`
+
+This helps code parsers/code completion by not having the COMPAT functions as defines
 
 ### Arguments
 
@@ -3548,8 +3625,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 int fcntl ( int s , int cmd , ... )
 ```
 
-This helps code parsers/code completion by not having the COMPAT functions as defines
-
 **Native result:** `int`.
 
 **Call form `fcntl`:** variadic arguments require a finite typed specialization
@@ -3562,6 +3637,8 @@ Source: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_e0f7e133891d07de"></a>
 ## `icmp6_dest_unreach`
 
+Send an icmpv6 'destination unreachable' packet.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3573,11 +3650,6 @@ Source: [sockets.h:552](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
 ```
 
-Send an icmpv6 'destination unreachable' packet.
-
-This function must be used only in direct response to a packet that is being
-received right now. Otherwise, address zones would be lost.
-
 **Native result:** `void`.
 
 **Call shape [`icmp6_dest_unreach`](../net.lm2#L21775):**
@@ -3585,6 +3657,14 @@ received right now. Otherwise, address zones would be lost.
 ```lm2
 net\lwip\icmp6_dest_unreach(input_p input_c)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function must be used only in direct response to a packet that is being
+received right now. Otherwise, address zones would be lost.
+
+</details>
 
 **C implementation:** [icmp6.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-220)
 
@@ -3595,6 +3675,8 @@ Source: [icmp6.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 <a id="method-capi_1dbae10803df6da4"></a>
 ## `icmp6_input`
+
+Process an input ICMPv6 message. Called by ip6_input.
 
 ### Arguments
 
@@ -3607,11 +3689,6 @@ Source: [icmp6.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 void icmp6_input ( struct pbuf * p , struct netif * inp )
 ```
 
-Process an input ICMPv6 message. Called by ip6_input.
-
-Will generate a reply for echo requests. Other messages are forwarded
-to nd6_input, or mld6_input.
-
 **Native result:** `void`.
 
 **Call shape [`icmp6_input`](../net.lm2#L22194):**
@@ -3619,6 +3696,14 @@ to nd6_input, or mld6_input.
 ```lm2
 net\lwip\icmp6_input(input_p input_inp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Will generate a reply for echo requests. Other messages are forwarded
+to nd6_input, or mld6_input.
+
+</details>
 
 **C implementation:** [icmp6.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-83)
 
@@ -3629,6 +3714,8 @@ Source: [icmp6.c:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_6acc2670d11c5589"></a>
 ## `icmp6_packet_too_big`
+
+Send an icmpv6 'packet too big' packet.
 
 ### Arguments
 
@@ -3641,11 +3728,6 @@ Source: [icmp6.c:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
 ```
 
-Send an icmpv6 'packet too big' packet.
-
-This function must be used only in direct response to a packet that is being
-received right now. Otherwise, address zones would be lost.
-
 **Native result:** `void`.
 
 **Call shape [`icmp6_packet_too_big`](../net.lm2#L22446):**
@@ -3653,6 +3735,14 @@ received right now. Otherwise, address zones would be lost.
 ```lm2
 net\lwip\icmp6_packet_too_big(input_p input_mtu)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function must be used only in direct response to a packet that is being
+received right now. Otherwise, address zones would be lost.
+
+</details>
 
 **C implementation:** [icmp6.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-236)
 
@@ -3663,6 +3753,8 @@ Source: [icmp6.c:225](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 <a id="method-capi_96278acbbd4cf6d3"></a>
 ## `icmp6_param_problem`
+
+Send an icmpv6 'parameter problem' packet.
 
 ### Arguments
 
@@ -3676,12 +3768,6 @@ Source: [icmp6.c:225](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void * pointer )
 ```
 
-Send an icmpv6 'parameter problem' packet.
-
-This function must be used only in direct response to a packet that is being
-received right now. Otherwise, address zones would be lost and the calculated
-offset would be wrong (calculated against ip6_current_header()).
-
 **Native result:** `void`.
 
 **Call shape [`icmp6_param_problem`](../net.lm2#L21790):**
@@ -3689,6 +3775,15 @@ offset would be wrong (calculated against ip6_current_header()).
 ```lm2
 net\lwip\icmp6_param_problem(input_p input_c input_pointer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function must be used only in direct response to a packet that is being
+received right now. Otherwise, address zones would be lost and the calculated
+offset would be wrong (calculated against ip6_current_header()).
+
+</details>
 
 **C implementation:** [icmp6.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-292)
 
@@ -3699,6 +3794,8 @@ Source: [icmp6.c:279](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 <a id="method-capi_4cae3309a27a2b12"></a>
 ## `icmp6_time_exceeded`
+
+Send an icmpv6 'time exceeded' packet.
 
 ### Arguments
 
@@ -3711,11 +3808,6 @@ Source: [icmp6.c:279](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
 ```
 
-Send an icmpv6 'time exceeded' packet.
-
-This function must be used only in direct response to a packet that is being
-received right now. Otherwise, address zones would be lost.
-
 **Native result:** `void`.
 
 **Call shape [`icmp6_time_exceeded`](../net.lm2#L21803):**
@@ -3723,6 +3815,14 @@ received right now. Otherwise, address zones would be lost.
 ```lm2
 net\lwip\icmp6_time_exceeded(input_p input_c)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function must be used only in direct response to a packet that is being
+received right now. Otherwise, address zones would be lost.
+
+</details>
 
 **C implementation:** [icmp6.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-252)
 
@@ -3733,6 +3833,8 @@ Source: [icmp6.c:241](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 
 <a id="method-capi_76bca386e9de63b9"></a>
 ## `icmp6_time_exceeded_with_addrs`
+
+Send an icmpv6 'time exceeded' packet, with explicit source and destination addresses.
 
 ### Arguments
 
@@ -3747,12 +3849,6 @@ Source: [icmp6.c:241](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , const ip6_addr_t * src_addr , const ip6_addr_t * dest_addr )
 ```
 
-Send an icmpv6 'time exceeded' packet, with explicit source and destination addresses.
-
-This function may be used to send a response sometime after receiving the
-packet for which this response is meant. The provided source and destination
-addresses are used primarily to retain their zone information.
-
 **Native result:** `void`.
 
 **Call shape [`icmp6_time_exceeded_with_addrs`](../net.lm2#L21820):**
@@ -3760,6 +3856,15 @@ addresses are used primarily to retain their zone information.
 ```lm2
 net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function may be used to send a response sometime after receiving the
+packet for which this response is meant. The provided source and destination
+addresses are used primarily to retain their zone information.
+
+</details>
 
 **C implementation:** [icmp6.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-273)
 
@@ -3771,6 +3876,8 @@ Source: [icmp6.c:257](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_69f73d57ce8bb236"></a>
 ## `icmp_dest_unreach`
 
+Send an icmp 'destination unreachable' packet, called from ip_input() if the transport layer protocol is unknown and from udp_input() if the local port is not bound.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3781,8 +3888,6 @@ Source: [icmp6.c:257](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 void icmp_dest_unreach ( struct pbuf * p , enum icmp_dur_type t )
 ```
-
-Send an icmp 'destination unreachable' packet, called from ip_input() if the transport layer protocol is unknown and from udp_input() if the local port is not bound.
 
 **Native result:** `void`.
 
@@ -3802,6 +3907,8 @@ Source: [icmp.c:299](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_c30869c7733ea0ba"></a>
 ## `icmp_input`
 
+Processes ICMP input packets, called from ip_input().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3813,11 +3920,6 @@ Source: [icmp.c:299](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 void icmp_input ( struct pbuf * p , struct netif * inp )
 ```
 
-Processes ICMP input packets, called from ip_input().
-
-Currently only processes icmp echo requests and sends
-out the echo response.
-
 **Native result:** `void`.
 
 **Call shape [`icmp_input`](../net.lm2#L22201):**
@@ -3825,6 +3927,14 @@ out the echo response.
 ```lm2
 net\lwip\icmp_input(input_p input_inp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Currently only processes icmp echo requests and sends
+out the echo response.
+
+</details>
 
 **C implementation:** [icmp.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-80)
 
@@ -3836,6 +3946,8 @@ Source: [icmp.c:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_266640a1ab188ae2"></a>
 ## `icmp_time_exceeded`
 
+Send a 'time exceeded' packet, called from ip_forward() if TTL is 0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3846,8 +3958,6 @@ Source: [icmp.c:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 void icmp_time_exceeded ( struct pbuf * p , enum icmp_te_type t )
 ```
-
-Send a 'time exceeded' packet, called from ip_forward() if TTL is 0.
 
 **Native result:** `void`.
 
@@ -3867,6 +3977,8 @@ Source: [icmp.c:316](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_28edd3dfacc9e0c6"></a>
 ## `igmp_init`
 
+Prototypes
+
 ### Arguments
 
 No arguments.
@@ -3875,10 +3987,6 @@ No arguments.
 void igmp_init ( void )
 ```
 
-Prototypes
-
-Initialize the IGMP module
-
 **Native result:** `void`.
 
 **Call shape [`igmp_init`](../net.lm2#L23820):**
@@ -3886,6 +3994,13 @@ Initialize the IGMP module
 ```lm2
 net\lwip\igmp_init()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Initialize the IGMP module
+
+</details>
 
 **C implementation:** [igmp.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-114)
 
@@ -3896,6 +4011,8 @@ Source: [igmp.c:110](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_b2ae3fa1da364186"></a>
 ## `igmp_input`
+
+Called from ip_input() if a new IGMP packet is received.
 
 ### Arguments
 
@@ -3908,8 +4025,6 @@ Source: [igmp.c:110](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void igmp_input ( struct pbuf * p , struct netif * inp , const ip4_addr_t * dest )
 ```
-
-Called from ip_input() if a new IGMP packet is received.
 
 **Native result:** `void`.
 
@@ -4053,6 +4168,8 @@ Source: [igmp.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_54f1c6edf2a1cf79"></a>
 ## `igmp_lookfor_group`
 
+Search for a group in the netif's igmp group list
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4065,8 +4182,6 @@ Source: [igmp.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 struct igmp_group * igmp_lookfor_group ( struct netif * ifp , const ip4_addr_t * addr )
 ```
-
-Search for a group in the netif's igmp group list
 
 **Result:** a struct igmp_group* if the group has been found,
 NULL if the group wasn't found.
@@ -4099,6 +4214,8 @@ Source: [igmp.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_089bfc5f1e0f49b2"></a>
 ## `igmp_report_groups`
 
+Report IGMP memberships for this interface
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4108,8 +4225,6 @@ Source: [igmp.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void igmp_report_groups ( struct netif * netif )
 ```
-
-Report IGMP memberships for this interface
 
 **Native result:** `void`.
 
@@ -4129,6 +4244,8 @@ Source: [igmp.c:186](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_bc87f0e253f3b8aa"></a>
 ## `igmp_start`
 
+Start IGMP processing on interface
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4140,8 +4257,6 @@ Source: [igmp.c:186](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t igmp_start ( struct netif * netif )
 ```
-
-Start IGMP processing on interface
 
 **Native result:** `err_t`.
 
@@ -4161,6 +4276,8 @@ Source: [igmp.c:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_f602e99b05a8741b"></a>
 ## `igmp_stop`
 
+Stop IGMP processing on interface
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4172,8 +4289,6 @@ Source: [igmp.c:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t igmp_stop ( struct netif * netif )
 ```
-
-Stop IGMP processing on interface
 
 **Native result:** `err_t`.
 
@@ -4193,6 +4308,8 @@ Source: [igmp.c:154](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_d92ef356058a4a25"></a>
 ## `igmp_tmr`
 
+The igmp timer function (both for NO_SYS=1 and =0) Should be called every IGMP_TMR_INTERVAL milliseconds (100 ms is default).
+
 ### Arguments
 
 No arguments.
@@ -4200,8 +4317,6 @@ No arguments.
 ```c
 void igmp_tmr ( void )
 ```
-
-The igmp timer function (both for NO_SYS=1 and =0) Should be called every IGMP_TMR_INTERVAL milliseconds (100 ms is default).
 
 **Native result:** `void`.
 
@@ -4221,6 +4336,8 @@ Source: [igmp.c:636](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_222715dbd9a83724"></a>
 ## `inet_chksum`
 
+inet_chksum:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4234,11 +4351,6 @@ Source: [igmp.c:636](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 u16_t inet_chksum ( const void * dataptr , u16_t len )
 ```
 
-inet_chksum:
-
-Calculates the Internet checksum over a portion of memory. Used primarily for IP
-and ICMP.
-
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
 **Call shape [`inet_chksum`](../net.lm2#L19668):**
@@ -4246,6 +4358,14 @@ and ICMP.
 ```lm2
 net\lwip\inet_chksum(input_dataptr input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Calculates the Internet checksum over a portion of memory. Used primarily for IP
+and ICMP.
+
+</details>
 
 **C implementation:** [inet_chksum.c:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-555)
 
@@ -4256,6 +4376,8 @@ Source: [inet_chksum.c:544](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 <a id="method-capi_4b69b2d2b7f21107"></a>
 ## `inet_chksum_pbuf`
+
+Calculate a checksum over a chain of pbufs (without pseudo-header, much like inet_chksum only pbufs are used).
 
 ### Arguments
 
@@ -4268,8 +4390,6 @@ Source: [inet_chksum.c:544](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 ```c
 u16_t inet_chksum_pbuf ( struct pbuf * p )
 ```
-
-Calculate a checksum over a chain of pbufs (without pseudo-header, much like inet_chksum only pbufs are used).
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
@@ -4289,6 +4409,8 @@ Source: [inet_chksum.c:560](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 <a id="method-capi_6821539add3ce2d7"></a>
 ## `inet_chksum_pseudo`
 
+inet_chksum_pseudo:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4305,11 +4427,6 @@ Source: [inet_chksum.c:560](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 u16_t inet_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip4_addr_t * src , const ip4_addr_t * dest )
 ```
 
-inet_chksum_pseudo:
-
-Calculates the IPv4 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
-IP addresses are expected to be in network byte order.
-
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
 **Call shape [`inet_chksum_pseudo`](../net.lm2#L22466):**
@@ -4317,6 +4434,14 @@ IP addresses are expected to be in network byte order.
 ```lm2
 net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Calculates the IPv4 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
+IP addresses are expected to be in network byte order.
+
+</details>
 
 **C implementation:** [inet_chksum.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-310)
 
@@ -4327,6 +4452,8 @@ Source: [inet_chksum.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 <a id="method-capi_9ad56bd0a17e1c4e"></a>
 ## `inet_chksum_pseudo_partial`
+
+inet_chksum_pseudo_partial:
 
 ### Arguments
 
@@ -4345,11 +4472,6 @@ Source: [inet_chksum.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 u16_t inet_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip4_addr_t * src , const ip4_addr_t * dest )
 ```
 
-inet_chksum_pseudo_partial:
-
-Calculates the IPv4 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
-IP addresses are expected to be in network byte order.
-
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
 **Call shape [`inet_chksum_pseudo_partial`](../net.lm2#L22529):**
@@ -4357,6 +4479,14 @@ IP addresses are expected to be in network byte order.
 ```lm2
 net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Calculates the IPv4 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
+IP addresses are expected to be in network byte order.
+
+</details>
 
 **C implementation:** [inet_chksum.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-456)
 
@@ -4367,6 +4497,8 @@ Source: [inet_chksum.c:443](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 <a id="method-capi_b3727d2e819510fd"></a>
 ## `ip4_addr_isbroadcast_u32`
+
+Determine if an address is a broadcast address on a network interface
 
 ### Arguments
 
@@ -4381,17 +4513,20 @@ Source: [inet_chksum.c:443](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 u8_t ip4_addr_isbroadcast_u32 ( u32_t addr , const struct netif * netif )
 ```
 
-Determine if an address is a broadcast address on a network interface
-
 **Result:** returns non-zero if the address is a broadcast address
-
-deprecated: Renamed to ip4_addr_eq
 
 **Call shape [`ip4_addr_isbroadcast_u32`](../net.lm2#L23427):**
 
 ```lm2
 net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated: Renamed to ip4_addr_eq
+
+</details>
 
 **C implementation:** [ip4_addr.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-58)
 
@@ -4402,6 +4537,8 @@ Source: [ip4_addr.c:50](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 
 <a id="method-capi_d07e10ad3700a329"></a>
 ## `ip4_addr_netmask_valid`
+
+Checks if a netmask is valid (starting with ones, then only zeros)
 
 ### Arguments
 
@@ -4414,8 +4551,6 @@ Source: [ip4_addr.c:50](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 u8_t ip4_addr_netmask_valid ( u32_t netmask )
 ```
-
-Checks if a netmask is valid (starting with ones, then only zeros)
 
 **Result:** 1 if the netmask is valid, 0 if it is not
 
@@ -4435,6 +4570,8 @@ Source: [ip4_addr.c:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_db738985f2d4f373"></a>
 ## `ip4_debug_print`
 
+Print an IP header by using LWIP_DEBUGF
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4444,8 +4581,6 @@ Source: [ip4_addr.c:87](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 void ip4_debug_print ( struct pbuf * p )
 ```
-
-Print an IP header by using LWIP_DEBUGF
 
 **Native result:** `void`.
 
@@ -4465,6 +4600,8 @@ Source: [ip4.c:1133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_e46bbe349bd69fea"></a>
 ## `ip4_frag`
 
+Fragment an IP datagram if too large for the netif.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4479,11 +4616,6 @@ Source: [ip4.c:1133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * dest )
 ```
 
-Fragment an IP datagram if too large for the netif.
-
-Chop the datagram in MTU sized chunks and send them in order
-by pointing PBUF_REFs into p.
-
 **Result:** ERR_OK if sent successfully, err_t otherwise
 
 **Call shape [`ip4_frag`](../net.lm2#L22277):**
@@ -4491,6 +4623,14 @@ by pointing PBUF_REFs into p.
 ```lm2
 net\lwip\ip4_frag(input_p input_netif input_dest)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Chop the datagram in MTU sized chunks and send them in order
+by pointing PBUF_REFs into p.
+
+</details>
 
 **C implementation:** [ip4_frag.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-742)
 
@@ -4501,6 +4641,8 @@ Source: [ip4_frag.c:729](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 <a id="method-capi_be0731e205be0833"></a>
 ## `ip4_input`
+
+This function is called by the network interface device driver when an IP packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip_forward). The IP checksum is always checked.
 
 ### Arguments
 
@@ -4515,10 +4657,6 @@ Source: [ip4_frag.c:729](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 err_t ip4_input ( struct pbuf * p , struct netif * inp )
 ```
 
-This function is called by the network interface device driver when an IP packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip_forward). The IP checksum is always checked.
-
-Finally, the packet is sent to the upper layer protocol input function.
-
 **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
 processed, but currently always returns ERR_OK)
 
@@ -4527,6 +4665,13 @@ processed, but currently always returns ERR_OK)
 ```lm2
 net\lwip\ip4_input(input_p input_inp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Finally, the packet is sent to the upper layer protocol input function.
+
+</details>
 
 **C implementation:** [ip4.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-460)
 
@@ -4537,6 +4682,8 @@ Source: [ip4.c:445](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 <a id="method-capi_c38e663f33522f55"></a>
 ## `ip4_output`
+
+Simple interface to ip_output_if. It finds the outgoing network interface and calls upon ip_output_if to do the actual work.
 
 ### Arguments
 
@@ -4554,8 +4701,6 @@ Source: [ip4.c:445](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 err_t ip4_output ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto )
 ```
-
-Simple interface to ip_output_if. It finds the outgoing network interface and calls upon ip_output_if to do the actual work.
 
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
@@ -4576,6 +4721,8 @@ Source: [ip4.c:1054](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_317a2ab6699536d7"></a>
 ## `ip4_output_hinted`
 
+Like ip_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip_output_if.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4593,8 +4740,6 @@ Source: [ip4.c:1054](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t ip4_output_hinted ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif_hint * netif_hint )
 ```
-
-Like ip_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip_output_if.
 
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
@@ -4615,6 +4760,8 @@ Source: [ip4.c:1090](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_8551d02f3f812191"></a>
 ## `ip4_output_if`
 
+Sends an IP packet on a network interface. This function constructs the IP header and calculates the IP header checksum. If the source IP address is NULL, the IP address of the outgoing network interface is filled in as source address. If the destination IP address is LWIP_IP_HDRINCL, p is assumed to already include an IP header and p->payload points to it instead of the data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4633,20 +4780,23 @@ Source: [ip4.c:1090](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 err_t ip4_output_if ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
 ```
 
-Sends an IP packet on a network interface. This function constructs the IP header and calculates the IP header checksum. If the source IP address is NULL, the IP address of the outgoing network interface is filled in as source address. If the destination IP address is LWIP_IP_HDRINCL, p is assumed to already include an IP header and p->payload points to it instead of the data.
-
 **Result:** ERR_OK if the packet was sent OK
 ERR_BUF if p doesn't have enough space for IP/LINK headers
 returns errors returned by netif->output
-
-note: ip_id: RFC791 "some host may be able to simply use
-unique identifiers independent of destination"
 
 **Call shape [`ip4_output_if`](../net.lm2#L21890):**
 
 ```lm2
 net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: ip_id: RFC791 "some host may be able to simply use
+unique identifiers independent of destination"
+
+</details>
 
 **C implementation:** [ip4.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-821)
 
@@ -4657,6 +4807,8 @@ Source: [ip4.c:795](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 <a id="method-capi_5d266a91bb1b358f"></a>
 ## `ip4_output_if_opt`
+
+Same as ip_output_if() but with the possibility to include IP options:
 
 ### Arguments
 
@@ -4678,11 +4830,6 @@ Source: [ip4.c:795](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
 ```
 
-Same as ip_output_if() but with the possibility to include IP options:
-
-@ param ip_options pointer to the IP options, copied into the IP header
-@ param optlen length of ip_options
-
 **Native result:** `err_t`.
 
 **Call shape [`ip4_output_if_opt`](../net.lm2#L21929):**
@@ -4690,6 +4837,14 @@ Same as ip_output_if() but with the possibility to include IP options:
 ```lm2
 net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+@ param ip_options pointer to the IP options, copied into the IP header
+@ param optlen length of ip_options
+
+</details>
 
 **C implementation:** [ip4.c:836](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-836)
 
@@ -4700,6 +4855,8 @@ Source: [ip4.c:829](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 <a id="method-capi_000111d1f01c4315"></a>
 ## `ip4_output_if_opt_src`
+
+Same as ip_output_if_opt() but 'src' address is not replaced by netif address when it is 'any'.
 
 ### Arguments
 
@@ -4721,8 +4878,6 @@ Source: [ip4.c:829](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 err_t ip4_output_if_opt_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif , void * ip_options , u16_t optlen )
 ```
 
-Same as ip_output_if_opt() but 'src' address is not replaced by netif address when it is 'any'.
-
 **Native result:** `err_t`.
 
 **Call shape [`ip4_output_if_opt_src`](../net.lm2#L21943):**
@@ -4740,6 +4895,8 @@ Source: [ip4.c:869](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 <a id="method-capi_390703fed9889b96"></a>
 ## `ip4_output_if_src`
+
+Same as ip_output_if() but 'src' address is not replaced by netif address when it is 'any'.
 
 ### Arguments
 
@@ -4759,8 +4916,6 @@ Source: [ip4.c:869](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 err_t ip4_output_if_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_addr_t * dest , u8_t ttl , u8_t tos , u8_t proto , struct netif * netif )
 ```
 
-Same as ip_output_if() but 'src' address is not replaced by netif address when it is 'any'.
-
 **Native result:** `err_t`.
 
 **Call shape [`ip4_output_if_src`](../net.lm2#L21902):**
@@ -4779,6 +4934,8 @@ Source: [ip4.c:856](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_469e5363547d7fd6"></a>
 ## `ip4_reass`
 
+Reassembles incoming IP fragments into an IP datagram.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4790,8 +4947,6 @@ Source: [ip4.c:856](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 struct pbuf * ip4_reass ( struct pbuf * p )
 ```
-
-Reassembles incoming IP fragments into an IP datagram.
 
 **Result:** NULL if reassembly is incomplete, ? otherwise
 
@@ -4823,6 +4978,8 @@ Source: [ip4_frag.c:498](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_16d7d9553fafaa51"></a>
 ## `ip4_route`
 
+Finds the appropriate network interface for a given IP address. It searches the list of network interfaces linearly. A match is found if the masked IP address of the network interface equals the masked IP address given to the function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4834,8 +4991,6 @@ Source: [ip4_frag.c:498](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 ```c
 struct netif * ip4_route ( const ip4_addr_t * dest )
 ```
-
-Finds the appropriate network interface for a given IP address. It searches the list of network interfaces linearly. A match is found if the masked IP address of the network interface equals the masked IP address given to the function.
 
 **Result:** the netif on which to send to reach dest
 
@@ -4867,6 +5022,8 @@ Source: [ip4.c:142](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_1a66d6533ad6d85b"></a>
 ## `ip4_route_src`
 
+Source based IPv4 routing must be fully implemented in LWIP_HOOK_IP4_ROUTE_SRC(). This function only provides the parameters.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4879,8 +5036,6 @@ Source: [ip4.c:142](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 struct netif * ip4_route_src ( const ip4_addr_t * src , const ip4_addr_t * dest )
 ```
-
-Source based IPv4 routing must be fully implemented in LWIP_HOOK_IP4_ROUTE_SRC(). This function only provides the parameters.
 
 **Native result:** `struct netif *`.
 
@@ -4928,6 +5083,8 @@ Source: [ip4.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 <a id="method-capi_0810ebfd7bd991e2"></a>
 ## `ip4addr_aton`
 
+Check whether "cp" is a valid ascii representation of an Internet address and convert to a binary address. Returns 1 if the address is valid, 0 if not. This replaces inet_addr, the return value from which cannot distinguish between failure and a local broadcast address.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4940,8 +5097,6 @@ Source: [ip4.h:92](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 ```c
 int ip4addr_aton ( const char * cp , ip4_addr_t * addr )
 ```
-
-Check whether "cp" is a valid ascii representation of an Internet address and convert to a binary address. Returns 1 if the address is valid, 0 if not. This replaces inet_addr, the return value from which cannot distinguish between failure and a local broadcast address.
 
 **Result:** 1 if cp could be converted to addr, 0 on failure
 
@@ -4961,6 +5116,8 @@ Source: [ip4_addr.c:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_02c15d2561ad512e"></a>
 ## `ip4addr_ntoa`
 
+returns ptr to static buffer; not reentrant!
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4972,11 +5129,6 @@ Source: [ip4_addr.c:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 ```c
 char * ip4addr_ntoa ( const ip4_addr_t * addr )
 ```
-
-returns ptr to static buffer; not reentrant!
-
-Convert numeric IP address into decimal dotted ASCII representation.
-returns ptr to static buffer; not reentrant!
 
 **Result:** pointer to a global static (!) buffer that holds the ASCII
 representation of addr
@@ -4999,6 +5151,14 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Convert numeric IP address into decimal dotted ASCII representation.
+returns ptr to static buffer; not reentrant!
+
+</details>
+
 **C implementation:** [ip4_addr.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-269)
 
 Source: [ip4_addr.c:260](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L260) · [ip4_addr.h:215](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L215) · [ip4_addr.h:216](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L216)
@@ -5008,6 +5168,8 @@ Source: [ip4_addr.c:260](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 <a id="method-capi_af029e02368b0c3a"></a>
 ## `ip4addr_ntoa_r`
+
+Same as ip4addr_ntoa, but reentrant since a user-supplied buffer is used.
 
 ### Arguments
 
@@ -5022,8 +5184,6 @@ Source: [ip4_addr.c:260](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 ```c
 char * ip4addr_ntoa_r ( const ip4_addr_t * addr , char * buf , int buflen )
 ```
-
-Same as ip4addr_ntoa, but reentrant since a user-supplied buffer is used.
 
 **Result:** either pointer to buf which now holds the ASCII
 representation of addr or NULL if buf was too small
@@ -5044,6 +5204,8 @@ Source: [ip4_addr.c:275](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_e385a4a49b4694fc"></a>
 ## `ip6_chksum_pseudo`
 
+Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf chain. IPv6 addresses are expected to be in network byte order.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5059,8 +5221,6 @@ Source: [ip4_addr.c:275](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 ```c
 u16_t ip6_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip6_addr_t * src , const ip6_addr_t * dest )
 ```
-
-Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf chain. IPv6 addresses are expected to be in network byte order.
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
@@ -5080,6 +5240,8 @@ Source: [inet_chksum.c:331](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 <a id="method-capi_ed5b1a38749aa87e"></a>
 ## `ip6_chksum_pseudo_partial`
 
+Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf chain. IPv6 addresses are expected to be in network byte order. Will only compute for a portion of the payload.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5096,8 +5258,6 @@ Source: [inet_chksum.c:331](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 ```c
 u16_t ip6_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip6_addr_t * src , const ip6_addr_t * dest )
 ```
-
-Calculates the checksum with IPv6 pseudo header used by TCP and UDP for a pbuf chain. IPv6 addresses are expected to be in network byte order. Will only compute for a portion of the payload.
 
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
@@ -5117,6 +5277,8 @@ Source: [inet_chksum.c:477](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 <a id="method-capi_aba3b774e28f0bb9"></a>
 ## `ip6_debug_print`
 
+Print an IPv6 header by using LWIP_DEBUGF
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5126,8 +5288,6 @@ Source: [inet_chksum.c:477](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 ```c
 void ip6_debug_print ( struct pbuf * p )
 ```
-
-Print an IPv6 header by using LWIP_DEBUGF
 
 **Native result:** `void`.
 
@@ -5147,6 +5307,8 @@ Source: [ip6.c:1450](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_8cd9e199051e4723"></a>
 ## `ip6_frag`
 
+Fragment an IPv6 datagram if too large for the netif or path MTU.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5161,11 +5323,6 @@ Source: [ip6.c:1450](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * dest )
 ```
 
-Fragment an IPv6 datagram if too large for the netif or path MTU.
-
-Chop the datagram in MTU sized chunks and send them in order
-by pointing PBUF_REFs into p
-
 **Result:** ERR_OK if sent successfully, err_t otherwise
 
 **Call shape [`ip6_frag`](../net.lm2#L22293):**
@@ -5173,6 +5330,14 @@ by pointing PBUF_REFs into p
 ```lm2
 net\lwip\ip6_frag(input_p input_netif input_dest)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Chop the datagram in MTU sized chunks and send them in order
+by pointing PBUF_REFs into p
+
+</details>
 
 **C implementation:** [ip6_frag.c:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-736)
 
@@ -5183,6 +5348,8 @@ Source: [ip6_frag.c:723](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 <a id="method-capi_fd1ca293dde9fbe9"></a>
 ## `ip6_input`
+
+This function is called by the network interface device driver when an IPv6 packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip6_forward).
 
 ### Arguments
 
@@ -5197,10 +5364,6 @@ Source: [ip6_frag.c:723](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 err_t ip6_input ( struct pbuf * p , struct netif * inp )
 ```
 
-This function is called by the network interface device driver when an IPv6 packet is received. The function does the basic checks of the IP header such as packet size being at least larger than the header size etc. If the packet was not destined for us, the packet is forwarded (using ip6_forward).
-
-Finally, the packet is sent to the upper layer protocol input function.
-
 **Result:** ERR_OK if the packet was processed (could return ERR_* if it wasn't
 processed, but currently always returns ERR_OK)
 
@@ -5209,6 +5372,13 @@ processed, but currently always returns ERR_OK)
 ```lm2
 net\lwip\ip6_input(input_p input_inp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Finally, the packet is sent to the upper layer protocol input function.
+
+</details>
 
 **C implementation:** [ip6.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-509)
 
@@ -5219,6 +5389,8 @@ Source: [ip6.c:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 <a id="method-capi_c92bbe67cd0c77ae"></a>
 ## `ip6_options_add_hbh_ra`
+
+Add a hop-by-hop options header with a router alert option and padding.
 
 ### Arguments
 
@@ -5234,10 +5406,6 @@ Source: [ip6.c:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
 ```
 
-Add a hop-by-hop options header with a router alert option and padding.
-
-Used by MLD when sending a Multicast listener report/done message.
-
 **Result:** ERR_OK if hop-by-hop header was added, ERR_* otherwise
 
 **Call shape [`ip6_options_add_hbh_ra`](../net.lm2#L22590):**
@@ -5245,6 +5413,13 @@ Used by MLD when sending a Multicast listener report/done message.
 ```lm2
 net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Used by MLD when sending a Multicast listener report/done message.
+
+</details>
 
 **C implementation:** [ip6.c:1406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1406)
 
@@ -5255,6 +5430,8 @@ Source: [ip6.c:1395](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_0593b55f40901873"></a>
 ## `ip6_output`
+
+Simple interface to ip6_output_if. It finds the outgoing network interface and calls upon ip6_output_if to do the actual work.
 
 ### Arguments
 
@@ -5272,8 +5449,6 @@ Source: [ip6.c:1395](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t ip6_output ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth )
 ```
-
-Simple interface to ip6_output_if. It finds the outgoing network interface and calls upon ip6_output_if to do the actual work.
 
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
@@ -5294,6 +5469,8 @@ Source: [ip6.c:1273](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_d457ca01e73ccf10"></a>
 ## `ip6_output_hinted`
 
+Like ip6_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip6_output_if.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5311,8 +5488,6 @@ Source: [ip6.c:1273](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t ip6_output_hinted ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif_hint * netif_hint )
 ```
-
-Like ip6_output, but takes and addr_hint pointer that is passed on to netif->addr_hint before calling ip6_output_if.
 
 **Result:** ERR_RTE if no route is found
 see ip_output_if() for more return values
@@ -5333,6 +5508,8 @@ Source: [ip6.c:1331](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_1c9e7fb201a0de14"></a>
 ## `ip6_output_if`
 
+Sends an IPv6 packet on a network interface. This function constructs the IPv6 header. If the source IPv6 address is NULL, the IPv6 "ANY" address is used as source (usually during network startup). If the source IPv6 address it IP6_ADDR_ANY, the most appropriate IPv6 address of the outgoing network interface is filled in as source address. If the destination IPv6 address is LWIP_IP_HDRINCL, p is assumed to already include an IPv6 header and p->payload points to it instead of the data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5350,8 +5527,6 @@ Source: [ip6.c:1331](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t ip6_output_if ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
 ```
-
-Sends an IPv6 packet on a network interface. This function constructs the IPv6 header. If the source IPv6 address is NULL, the IPv6 "ANY" address is used as source (usually during network startup). If the source IPv6 address it IP6_ADDR_ANY, the most appropriate IPv6 address of the outgoing network interface is filled in as source address. If the destination IPv6 address is LWIP_IP_HDRINCL, p is assumed to already include an IPv6 header and p->payload points to it instead of the data.
 
 **Result:** ERR_OK if the packet was sent OK
 ERR_BUF if p doesn't have enough space for IPv6/LINK headers
@@ -5373,6 +5548,8 @@ Source: [ip6.c:1123](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_82120e17a4ac46d7"></a>
 ## `ip6_output_if_src`
 
+Same as ip6_output_if() but 'src' address is not replaced by netif address when it is 'any'.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5390,8 +5567,6 @@ Source: [ip6.c:1123](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t ip6_output_if_src ( struct pbuf * p , const ip6_addr_t * src , const ip6_addr_t * dest , u8_t hl , u8_t tc , u8_t nexth , struct netif * netif )
 ```
-
-Same as ip6_output_if() but 'src' address is not replaced by netif address when it is 'any'.
 
 **Native result:** `err_t`.
 
@@ -5411,6 +5586,8 @@ Source: [ip6.c:1169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_9cff27c3aeb9afe2"></a>
 ## `ip6_reass`
 
+Reassembles incoming IPv6 fragments into an IPv6 datagram.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5422,8 +5599,6 @@ Source: [ip6.c:1169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 struct pbuf * ip6_reass ( struct pbuf * p )
 ```
-
-Reassembles incoming IPv6 fragments into an IPv6 datagram.
 
 **Result:** NULL if reassembly is incomplete, pbuf pointing to
 IPv6 Header if reassembly is complete
@@ -5470,6 +5645,8 @@ Source: [ip6_frag.h:125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_ad155e1d9b9d3264"></a>
 ## `ip6_route`
 
+Finds the appropriate network interface for a given IPv6 address. It tries to select a netif following a sequence of heuristics: 1) if there is only 1 netif, return it 2) if the destination is a zoned address, match its zone to a netif 3) if the either the source or destination address is a scoped address, match the source address's zone (if set) or address (if not) to a netif 4) tries to match the destination subnet to a configured address 5) tries to find a router-announced route 6) tries to match the (unscoped) source address to the netif 7) returns the default netif, if configured
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5483,10 +5660,6 @@ Source: [ip6_frag.h:125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
 ```
 
-Finds the appropriate network interface for a given IPv6 address. It tries to select a netif following a sequence of heuristics: 1) if there is only 1 netif, return it 2) if the destination is a zoned address, match its zone to a netif 3) if the either the source or destination address is a scoped address, match the source address's zone (if set) or address (if not) to a netif 4) tries to match the destination subnet to a configured address 5) tries to find a router-announced route 6) tries to match the (unscoped) source address to the netif 7) returns the default netif, if configured
-
-Note that each of the two given addresses may or may not be properly zoned.
-
 **Result:** the netif on which to send to reach dest
 
 **Call shape [`ip6_route`](../net.lm2#L24145):**
@@ -5494,6 +5667,13 @@ Note that each of the two given addresses may or may not be properly zoned.
 ```lm2
 net\lwip\ip6_route(input_src input_dest)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that each of the two given addresses may or may not be properly zoned.
+
+</details>
 
 **C implementation:** [ip6.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-86)
 
@@ -5537,6 +5717,8 @@ Source: [ip6.c:257](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_ac074ebf4a5a8a4e"></a>
 ## `ip6addr_aton`
 
+Check whether "cp" is a valid ascii representation of an IPv6 address and convert to a binary address. Returns 1 if the address is valid, 0 if not.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5549,8 +5731,6 @@ Source: [ip6.c:257](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 int ip6addr_aton ( const char * cp , ip6_addr_t * addr )
 ```
-
-Check whether "cp" is a valid ascii representation of an IPv6 address and convert to a binary address. Returns 1 if the address is valid, 0 if not.
 
 **Result:** 1 if cp could be converted to addr, 0 on failure
 
@@ -5570,6 +5750,8 @@ Source: [ip6_addr.c:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_fbb2e1839d1607d5"></a>
 ## `ip6addr_ntoa`
 
+returns ptr to static buffer; not reentrant!
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5581,11 +5763,6 @@ Source: [ip6_addr.c:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 char * ip6addr_ntoa ( const ip6_addr_t * addr )
 ```
-
-returns ptr to static buffer; not reentrant!
-
-Convert numeric IPv6 address into ASCII representation.
-returns ptr to static buffer; not reentrant!
 
 **Result:** pointer to a global static (!) buffer that holds the ASCII
 representation of addr
@@ -5608,6 +5785,14 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Convert numeric IPv6 address into ASCII representation.
+returns ptr to static buffer; not reentrant!
+
+</details>
+
 **C implementation:** [ip6_addr.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-218)
 
 Source: [ip6_addr.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_addr.c#L209) · [ip6_addr.h:360](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_addr.h#L360) · [ip6_addr.h:361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_addr.h#L361)
@@ -5617,6 +5802,8 @@ Source: [ip6_addr.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 <a id="method-capi_592b33c7fe421852"></a>
 ## `ip6addr_ntoa_r`
+
+Same as ipaddr_ntoa, but reentrant since a user-supplied buffer is used.
 
 ### Arguments
 
@@ -5631,8 +5818,6 @@ Source: [ip6_addr.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 ```c
 char * ip6addr_ntoa_r ( const ip6_addr_t * addr , char * buf , int buflen )
 ```
-
-Same as ipaddr_ntoa, but reentrant since a user-supplied buffer is used.
 
 **Result:** either pointer to buf which now holds the ASCII
 representation of addr or NULL if buf was too small
@@ -5653,6 +5838,8 @@ Source: [ip6_addr.c:224](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_7a55dff495418bef"></a>
 ## `ip_chksum_pseudo`
 
+ip_chksum_pseudo:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5669,11 +5856,6 @@ Source: [ip6_addr.c:224](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 u16_t ip_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const ip_addr_t * src , const ip_addr_t * dest )
 ```
 
-ip_chksum_pseudo:
-
-Calculates the IPv4 or IPv6 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
-IP addresses are expected to be in network byte order.
-
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
 **Call shape [`ip_chksum_pseudo`](../net.lm2#L22507):**
@@ -5681,6 +5863,14 @@ IP addresses are expected to be in network byte order.
 ```lm2
 net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Calculates the IPv4 or IPv6 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
+IP addresses are expected to be in network byte order.
+
+</details>
 
 **C implementation:** [inet_chksum.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-379)
 
@@ -5691,6 +5881,8 @@ Source: [inet_chksum.c:366](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 
 <a id="method-capi_6955220926bd153e"></a>
 ## `ip_chksum_pseudo_partial`
+
+ip_chksum_pseudo_partial:
 
 ### Arguments
 
@@ -5709,10 +5901,6 @@ Source: [inet_chksum.c:366](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578
 u16_t ip_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len , u16_t chksum_len , const ip_addr_t * src , const ip_addr_t * dest )
 ```
 
-ip_chksum_pseudo_partial:
-
-Calculates the IPv4 or IPv6 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
-
 **Result:** checksum (as u16_t) to be saved directly in the protocol header
 
 **Call shape [`ip_chksum_pseudo_partial`](../net.lm2#L22574):**
@@ -5720,6 +5908,13 @@ Calculates the IPv4 or IPv6 pseudo Internet checksum used by TCP and UDP for a p
 ```lm2
 net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Calculates the IPv4 or IPv6 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
+
+</details>
 
 **C implementation:** [inet_chksum.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-526)
 
@@ -5786,6 +5981,8 @@ Source: [ip4_frag.h:70](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_08cd8ecac67f1ac8"></a>
 ## `ip_reass_tmr`
 
+Reassembly timer base function for both NO_SYS == 0 and 1 (!).
+
 ### Arguments
 
 No arguments.
@@ -5794,10 +5991,6 @@ No arguments.
 void ip_reass_tmr ( void )
 ```
 
-Reassembly timer base function for both NO_SYS == 0 and 1 (!).
-
-Should be called every 1000 msec (defined by IP_TMR_INTERVAL).
-
 **Native result:** `void`.
 
 **Call shape [`ip_reass_tmr`](../net.lm2#L23843):**
@@ -5805,6 +5998,13 @@ Should be called every 1000 msec (defined by IP_TMR_INTERVAL).
 ```lm2
 net\lwip\ip_reass_tmr()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Should be called every 1000 msec (defined by IP_TMR_INTERVAL).
+
+</details>
 
 **C implementation:** [ip4_frag.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-128)
 
@@ -5815,6 +6015,8 @@ Source: [ip4_frag.c:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 <a id="method-capi_8c66d3294d16a594"></a>
 ## `ipaddr_addr`
+
+For backwards compatibility
 
 ### Arguments
 
@@ -5828,11 +6030,6 @@ Source: [ip4_frag.c:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 u32_t ipaddr_addr ( const char * cp )
 ```
 
-For backwards compatibility
-
-Ascii internet address interpretation routine.
-The value returned is in network order.
-
 **Result:** ip address in network order
 
 **Call shape [`ipaddr_addr`](../net.lm2#L18890):**
@@ -5840,6 +6037,14 @@ The value returned is in network order.
 ```lm2
 net\lwip\ipaddr_addr(input_cp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Ascii internet address interpretation routine.
+The value returned is in network order.
+
+</details>
 
 **C implementation:** [ip4_addr.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-123)
 
@@ -6006,6 +6211,8 @@ Source: [sockets.h:596](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_1bf8dd8d9281e989"></a>
 ## `lwip_chksum_copy`
 
+Safe but slow: first call MEMCPY, then call LWIP_CHKSUM. For architectures with big caches, data might still be in cache when generating the checksum after copying.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6019,8 +6226,6 @@ Source: [sockets.h:596](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 u16_t lwip_chksum_copy ( void * dst , const void * src , u16_t len )
 ```
-
-Safe but slow: first call MEMCPY, then call LWIP_CHKSUM. For architectures with big caches, data might still be in cache when generating the checksum after copying.
 
 **Native result:** `u16_t`.
 
@@ -6098,6 +6303,8 @@ Source: [sockets.h:603](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_928f37af39f05c8d"></a>
 ## `lwip_cyclic_timer`
 
+Timer callback function that calls cyclic->handler() and reschedules itself.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6107,8 +6314,6 @@ Source: [sockets.h:603](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 void lwip_cyclic_timer ( void * arg )
 ```
-
-Timer callback function that calls cyclic->handler() and reschedules itself.
 
 **Native result:** `void`.
 
@@ -6184,6 +6389,8 @@ Source: [netdb.h:125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_9c006489c5b24766"></a>
 ## `lwip_fuzz_rand`
 
+Use a special, reproducible version of rand() for fuzz tests?
+
 ### Arguments
 
 No arguments.
@@ -6193,8 +6400,6 @@ No arguments.
 ```c
 u32_t lwip_fuzz_rand ( void )
 ```
-
-Use a special, reproducible version of rand() for fuzz tests?
 
 **Native result:** `u32_t`.
 
@@ -6396,6 +6601,8 @@ Source: [sockets.h:600](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_d95e7e07688ff430"></a>
 ## `lwip_htonl`
 
+Convert an u32_t from host- to network byte order.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6407,8 +6614,6 @@ Source: [sockets.h:600](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 u32_t lwip_htonl ( u32_t x )
 ```
-
-Convert an u32_t from host- to network byte order.
 
 **Result:** n in network byte order
 
@@ -6443,6 +6648,8 @@ Source: [def.c:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 <a id="method-capi_ca767eec311ea079"></a>
 ## `lwip_htons`
 
+Convert an u16_t from host- to network byte order.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6454,8 +6661,6 @@ Source: [def.c:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 ```c
 u16_t lwip_htons ( u16_t x )
 ```
-
-Convert an u16_t from host- to network byte order.
 
 **Result:** n in network byte order
 
@@ -6593,6 +6798,8 @@ Source: [sockets.h:628](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_7a3848ee657db89c"></a>
 ## `lwip_init`
 
+Modules initialization
+
 ### Arguments
 
 No arguments.
@@ -6600,8 +6807,6 @@ No arguments.
 ```c
 void lwip_init ( void )
 ```
-
-Modules initialization
 
 **Native result:** `void`.
 
@@ -6651,6 +6856,8 @@ Source: [sockets.h:625](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_a5ff621174d189d5"></a>
 ## `lwip_itoa`
 
+This can be #defined to itoa() or snprintf(result, bufsize, "%d", number) depending on your platform
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6662,8 +6869,6 @@ Source: [sockets.h:625](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 void lwip_itoa ( char * result , size_t bufsize , int number )
 ```
-
-This can be #defined to itoa() or snprintf(result, bufsize, "%d", number) depending on your platform
 
 **Native result:** `void`.
 
@@ -6712,6 +6917,8 @@ Source: [sockets.h:604](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_5225f3cc3b280df5"></a>
 ## `lwip_memcmp_consttime`
 
+This could be #defined to something existing on your platform The goal of this function is to compare memory with constant runtime in order to prevent timing attacks to various parts in the stack. To do that, in contrast to memcmp(), it only returns: 0: equal != 0: not equal
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6725,8 +6932,6 @@ Source: [sockets.h:604](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 int lwip_memcmp_consttime ( const void * s1 , const void * s2 , size_t len )
 ```
-
-This could be #defined to something existing on your platform The goal of this function is to compare memory with constant runtime in order to prevent timing attacks to various parts in the stack. To do that, in contrast to memcmp(), it only returns: 0: equal != 0: not equal
 
 **Native result:** `int`.
 
@@ -7147,6 +7352,8 @@ Source: [sockets.h:615](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_8ef6492aa7989f4b"></a>
 ## `lwip_socket_thread_cleanup`
 
+LWIP_NETCONN_SEM_PER_THREAD==1: destroy thread-local semaphore
+
 ### Arguments
 
 No arguments.
@@ -7154,8 +7361,6 @@ No arguments.
 ```c
 void lwip_socket_thread_cleanup ( void )
 ```
-
-LWIP_NETCONN_SEM_PER_THREAD==1: destroy thread-local semaphore
 
 **Native result:** `void`.
 
@@ -7173,6 +7378,8 @@ Source: [sockets.h:549](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_22a2ca29edd13188"></a>
 ## `lwip_socket_thread_init`
 
+LWIP_NETCONN_SEM_PER_THREAD==1: initialize thread-local semaphore
+
 ### Arguments
 
 No arguments.
@@ -7180,8 +7387,6 @@ No arguments.
 ```c
 void lwip_socket_thread_init ( void )
 ```
-
-LWIP_NETCONN_SEM_PER_THREAD==1: initialize thread-local semaphore
 
 **Native result:** `void`.
 
@@ -7227,6 +7432,8 @@ Source: [err.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_94ca03ca4947524c"></a>
 ## `lwip_stricmp`
 
+This can be #defined to stricmp() or strcasecmp() depending on your platform
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7239,8 +7446,6 @@ Source: [err.h:104](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 int lwip_stricmp ( const char * str1 , const char * str2 )
 ```
-
-This can be #defined to stricmp() or strcasecmp() depending on your platform
 
 **Native result:** `int`.
 
@@ -7272,6 +7477,8 @@ Source: [def.h:140](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_77649a155705ca9a"></a>
 ## `lwip_strnicmp`
 
+This can be #defined to strnicmp() or strncasecmp() depending on your platform
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7285,8 +7492,6 @@ Source: [def.h:140](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 int lwip_strnicmp ( const char * str1 , const char * str2 , size_t len )
 ```
-
-This can be #defined to strnicmp() or strncasecmp() depending on your platform
 
 **Native result:** `int`.
 
@@ -7306,6 +7511,8 @@ Source: [def.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_b7f012a70b2ead63"></a>
 ## `lwip_strnistr`
 
+This can be #defined to strnistr() depending on your platform
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7319,8 +7526,6 @@ Source: [def.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 char * lwip_strnistr ( const char * buffer , const char * token , size_t n )
 ```
-
-This can be #defined to strnistr() depending on your platform
 
 **Native result:** `char *`.
 
@@ -7340,6 +7545,8 @@ Source: [def.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_53dca5ee3d28554f"></a>
 ## `lwip_strnstr`
 
+This can be #defined to strnstr() depending on your platform
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7353,8 +7560,6 @@ Source: [def.h:148](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 char * lwip_strnstr ( const char * buffer , const char * token , size_t n )
 ```
-
-This can be #defined to strnstr() depending on your platform
 
 **Native result:** `char *`.
 
@@ -7467,6 +7672,8 @@ Source: [sockets.h:617](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_c6d6a60caddff84e"></a>
 ## `mem_calloc`
 
+Contiguously allocates enough space for count objects that are size bytes of memory each and returns a pointer to the allocated memory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7479,10 +7686,6 @@ Source: [sockets.h:617](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 ```c
 void * mem_calloc ( mem_size_t count , mem_size_t size )
 ```
-
-Contiguously allocates enough space for count objects that are size bytes of memory each and returns a pointer to the allocated memory.
-
-The allocated memory is filled with bytes of value zero.
 
 **Result:** pointer to allocated memory / NULL pointer if there is an error
 
@@ -7503,6 +7706,13 @@ int: hasAddress address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The allocated memory is filled with bytes of value zero.
+
+</details>
 
 **C implementation — source variants:** [mem.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-969) · [mem.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-986)
 
@@ -7657,6 +7867,8 @@ Source: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 <a id="method-capi_1ee5a71cf5d3ada7"></a>
 ## `memp_free`
 
+Put an element back into its pool.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7667,8 +7879,6 @@ Source: [mem.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 ```c
 void memp_free ( memp_t type , void * mem )
 ```
-
-Put an element back into its pool.
 
 **Native result:** `void`.
 
@@ -7688,6 +7898,8 @@ Source: [memp.c:413](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_0752c30bcd369819"></a>
 ## `memp_init`
 
+Initializes lwIP built-in pools. Related functions: memp_malloc, memp_free
+
 ### Arguments
 
 No arguments.
@@ -7696,10 +7908,6 @@ No arguments.
 void memp_init ( void )
 ```
 
-Initializes lwIP built-in pools. Related functions: memp_malloc, memp_free
-
-Carves out memp_memory into linked lists for each pool-type.
-
 **Native result:** `void`.
 
 **Call shape [`memp_init`](../net.lm2#L23872):**
@@ -7707,6 +7915,13 @@ Carves out memp_memory into linked lists for each pool-type.
 ```lm2
 net\lwip\memp_init()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Carves out memp_memory into linked lists for each pool-type.
+
+</details>
 
 **C implementation:** [memp.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-224)
 
@@ -7778,6 +7993,8 @@ Source: [memp.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_aa863d246e086e7f"></a>
 ## `mib2_add_arp_entry`
 
+ARP (for atTable and ipNetToMediaTable)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7788,8 +8005,6 @@ Source: [memp.h:144](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void mib2_add_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 ```
-
-ARP (for atTable and ipNetToMediaTable)
 
 **Native result:** `void`.
 
@@ -7807,6 +8022,8 @@ Source: [snmp.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_5203b0521c95e3d5"></a>
 ## `mib2_add_ip4`
 
+IP
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7816,8 +8033,6 @@ Source: [snmp.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void mib2_add_ip4 ( struct netif * ni )
 ```
-
-IP
 
 **Native result:** `void`.
 
@@ -7862,6 +8077,8 @@ Source: [snmp.h:162](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_90ed24bc31f6ab2f"></a>
 ## `mib2_netif_added`
 
+network interface
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7871,8 +8088,6 @@ Source: [snmp.h:162](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void mib2_netif_added ( struct netif * ni )
 ```
-
-network interface
 
 **Native result:** `void`.
 
@@ -7996,6 +8211,8 @@ Source: [snmp.h:163](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_f3cb358d030f7da6"></a>
 ## `mib2_udp_bind`
 
+UDP
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8005,8 +8222,6 @@ Source: [snmp.h:163](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void mib2_udp_bind ( struct udp_pcb * pcb )
 ```
-
-UDP
 
 **Native result:** `void`.
 
@@ -8050,6 +8265,8 @@ Source: [snmp.h:169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_33f510e43b8bd59b"></a>
 ## `mld6_input`
 
+Process an input MLD message. Called by icmp6_input.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8060,8 +8277,6 @@ Source: [snmp.h:169](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void mld6_input ( struct pbuf * p , struct netif * inp )
 ```
-
-Process an input MLD message. Called by icmp6_input.
 
 **Native result:** `void`.
 
@@ -8205,6 +8420,8 @@ Source: [mld6.c:427](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_cae7d0d9a52cc2b7"></a>
 ## `mld6_lookfor_group`
 
+Search for a group that is joined on a netif
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8217,8 +8434,6 @@ Source: [mld6.c:427](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 struct mld_group * mld6_lookfor_group ( struct netif * ifp , const ip6_addr_t * addr )
 ```
-
-Search for a group that is joined on a netif
 
 **Result:** a struct mld_group* if the group has been found,
 NULL if the group wasn't found.
@@ -8239,6 +8454,8 @@ Source: [mld6.c:135](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_ba9da664485343fd"></a>
 ## `mld6_report_groups`
 
+Report MLD memberships for this interface
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8248,8 +8465,6 @@ Source: [mld6.c:135](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void mld6_report_groups ( struct netif * netif )
 ```
-
-Report MLD memberships for this interface
 
 **Native result:** `void`.
 
@@ -8269,6 +8484,8 @@ Source: [mld6.c:119](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_f7fe6660942bc19f"></a>
 ## `mld6_stop`
 
+Stop MLD processing on interface
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8280,8 +8497,6 @@ Source: [mld6.c:119](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t mld6_stop ( struct netif * netif )
 ```
-
-Stop MLD processing on interface
 
 **Native result:** `err_t`.
 
@@ -8301,6 +8516,8 @@ Source: [mld6.c:90](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_960fc2472e5436cd"></a>
 ## `mld6_tmr`
 
+Periodic timer for mld processing. Must be called every MLD6_TMR_INTERVAL milliseconds (100).
+
 ### Arguments
 
 No arguments.
@@ -8309,10 +8526,6 @@ No arguments.
 void mld6_tmr ( void )
 ```
 
-Periodic timer for mld processing. Must be called every MLD6_TMR_INTERVAL milliseconds (100).
-
-When a delaying member expires, a membership report is sent.
-
 **Native result:** `void`.
 
 **Call shape [`mld6_tmr`](../net.lm2#L23878):**
@@ -8320,6 +8533,13 @@ When a delaying member expires, a membership report is sent.
 ```lm2
 net\lwip\mld6_tmr()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+When a delaying member expires, a membership report is sent.
+
+</details>
 
 **C implementation:** [mld6.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-496)
 
@@ -8330,6 +8550,8 @@ Source: [mld6.c:489](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_0077a721975b5bef"></a>
 ## `nd6_adjust_mld_membership`
+
+The state of a local IPv6 address entry is about to change. If needed, join or leave the solicited-node multicast group for the address.
 
 ### Arguments
 
@@ -8342,8 +8564,6 @@ Source: [mld6.c:489](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void nd6_adjust_mld_membership ( struct netif * netif , s8_t addr_idx , u8_t new_state )
 ```
-
-The state of a local IPv6 address entry is about to change. If needed, join or leave the solicited-node multicast group for the address.
 
 **Native result:** `void`.
 
@@ -8363,6 +8583,8 @@ Source: [nd6.c:2446](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_de31049dae22e6e2"></a>
 ## `nd6_cleanup_netif`
 
+Remove all prefix, neighbor_cache and router entries of the specified netif.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8372,8 +8594,6 @@ Source: [nd6.c:2446](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void nd6_cleanup_netif ( struct netif * netif )
 ```
-
-Remove all prefix, neighbor_cache and router entries of the specified netif.
 
 **Native result:** `void`.
 
@@ -8393,6 +8613,8 @@ Source: [nd6.c:2412](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_b4a0d16f3bf0ad06"></a>
 ## `nd6_clear_destination_cache`
 
+Clear the destination cache.
+
 ### Arguments
 
 No arguments.
@@ -8401,11 +8623,6 @@ No arguments.
 void nd6_clear_destination_cache ( void )
 ```
 
-Clear the destination cache.
-
-This operation may be necessary for consistency in the light of changing
-local addresses and/or use of the gateway hook.
-
 **Native result:** `void`.
 
 **Call shape [`nd6_clear_destination_cache`](../net.lm2#L23884):**
@@ -8413,6 +8630,14 @@ local addresses and/or use of the gateway hook.
 ```lm2
 net\lwip\nd6_clear_destination_cache()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This operation may be necessary for consistency in the light of changing
+local addresses and/or use of the gateway hook.
+
+</details>
 
 **C implementation:** [nd6.c:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1654)
 
@@ -8423,6 +8648,8 @@ Source: [nd6.c:1647](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_b1a9f029ea1ca89b"></a>
 ## `nd6_find_route`
+
+Find a router-announced route to the given destination. This route may be based on an on-link prefix or a default router.
 
 ### Arguments
 
@@ -8435,11 +8662,6 @@ Source: [nd6.c:1647](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 struct netif * nd6_find_route ( const ip6_addr_t * ip6addr )
 ```
-
-Find a router-announced route to the given destination. This route may be based on an on-link prefix or a default router.
-
-If a suitable route is found, the returned netif is guaranteed to be in a
-suitable state (up, link up) to be used for packet transmission.
 
 **Result:** the netif to use for the destination, or NULL if none found
 
@@ -8461,6 +8683,14 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+If a suitable route is found, the returned netif is guaranteed to be in a
+suitable state (up, link up) to be used for packet transmission.
+
+</details>
+
 **C implementation:** [nd6.c:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1783)
 
 Source: [nd6.c:1772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/nd6.c#L1772) · [nd6.h:72](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/nd6.h#L72)
@@ -8470,6 +8700,8 @@ Source: [nd6.c:1772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_dfdea0c0b621b850"></a>
 ## `nd6_get_destination_mtu`
+
+Get the Path MTU for a destination.
 
 ### Arguments
 
@@ -8483,8 +8715,6 @@ Source: [nd6.c:1772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 u16_t nd6_get_destination_mtu ( const ip6_addr_t * ip6addr , struct netif * netif )
 ```
-
-Get the Path MTU for a destination.
 
 **Result:** the Path MTU, if known, or the netif default MTU
 
@@ -8504,6 +8734,8 @@ Source: [nd6.c:2332](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_7f5410867428691d"></a>
 ## `nd6_get_next_hop_addr_or_queue`
 
+A packet is to be transmitted to a specific IPv6 destination on a specific interface. Check if we can find the hardware address of the next hop to use for the packet. If so, give the hardware address to the caller, which should use it to send the packet right away. Otherwise, enqueue the packet for later transmission while looking up the hardware address, if possible.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8519,14 +8751,6 @@ Source: [nd6.c:2332](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 err_t nd6_get_next_hop_addr_or_queue ( struct netif * netif , struct pbuf * q , const ip6_addr_t * ip6addr , const u8_t * * hwaddrp )
 ```
 
-A packet is to be transmitted to a specific IPv6 destination on a specific interface. Check if we can find the hardware address of the next hop to use for the packet. If so, give the hardware address to the caller, which should use it to send the packet right away. Otherwise, enqueue the packet for later transmission while looking up the hardware address, if possible.
-
-As such, this function returns one of three different possible results:
-
-- ERR_OK with a non-NULL 'hwaddrp': the caller should send the packet now.
-- ERR_OK with a NULL 'hwaddrp': the packet has been enqueued for later.
-- not ERR_OK: something went wrong; forward the error upward in the stack.
-
 **Result:** - ERR_OK on success, ERR_RTE if no route was found for the packet,
 or ERR_MEM if low memory conditions prohibit sending the packet at all.
 
@@ -8535,6 +8759,17 @@ or ERR_MEM if low memory conditions prohibit sending the packet at all.
 ```lm2
 net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+As such, this function returns one of three different possible results:
+
+- ERR_OK with a non-NULL 'hwaddrp': the caller should send the packet now.
+- ERR_OK with a NULL 'hwaddrp': the packet has been enqueued for later.
+- not ERR_OK: something went wrong; forward the error upward in the stack.
+
+</details>
 
 **C implementation:** [nd6.c:2299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2299)
 
@@ -8546,6 +8781,8 @@ Source: [nd6.c:2276](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_c243659f5a6a242d"></a>
 ## `nd6_input`
 
+Process an incoming neighbor discovery message
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8556,8 +8793,6 @@ Source: [nd6.c:2276](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void nd6_input ( struct pbuf * p , struct netif * inp )
 ```
-
-Process an incoming neighbor discovery message
 
 **Native result:** `void`.
 
@@ -8577,6 +8812,8 @@ Source: [nd6.c:335](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_c9410607e4a10e11"></a>
 ## `nd6_reachability_hint`
 
+Provide the Neighbor discovery process with a hint that a destination is reachable. Called by tcp_receive when ACKs are received or sent (as per RFC). This is useful to avoid sending NS messages every 30 seconds.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8586,8 +8823,6 @@ Source: [nd6.c:335](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 void nd6_reachability_hint ( const ip6_addr_t * ip6addr )
 ```
-
-Provide the Neighbor discovery process with a hint that a destination is reachable. Called by tcp_receive when ACKs are received or sent (as per RFC). This is useful to avoid sending NS messages every 30 seconds.
 
 **Native result:** `void`.
 
@@ -8607,6 +8842,8 @@ Source: [nd6.c:2362](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_42ce915fb24ba7f1"></a>
 ## `nd6_restart_netif`
 
+Netif was added, set up, or reconnected (link up)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8616,8 +8853,6 @@ Source: [nd6.c:2362](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void nd6_restart_netif ( struct netif * netif )
 ```
-
-Netif was added, set up, or reconnected (link up)
 
 **Native result:** `void`.
 
@@ -8637,6 +8872,8 @@ Source: [nd6.c:2480](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_db79dd845028272f"></a>
 ## `nd6_tmr`
 
+Periodic timer for Neighbor discovery functions:
+
 ### Arguments
 
 No arguments.
@@ -8645,7 +8882,16 @@ No arguments.
 void nd6_tmr ( void )
 ```
 
-Periodic timer for Neighbor discovery functions:
+**Native result:** `void`.
+
+**Call shape [`nd6_tmr`](../net.lm2#L23890):**
+
+```lm2
+net\lwip\nd6_tmr()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 - Update neighbor reachability states
 - Update destination cache entries age
@@ -8654,13 +8900,7 @@ Periodic timer for Neighbor discovery functions:
 - Perform duplicate address detection (DAD) for our addresses
 - Send router solicitations
 
-**Native result:** `void`.
-
-**Call shape [`nd6_tmr`](../net.lm2#L23890):**
-
-```lm2
-net\lwip\nd6_tmr()
-```
+</details>
 
 **C implementation:** [nd6.c:988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-988)
 
@@ -8836,6 +9076,8 @@ Source: [netbuf.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_f21d2c06975cb73a"></a>
 ## `netbuf_new`
 
+Network buffer functions:
+
 ### Arguments
 
 No arguments.
@@ -8845,8 +9087,6 @@ No arguments.
 ```c
 struct netbuf * netbuf_new ( void )
 ```
-
-Network buffer functions:
 
 **Native result:** `struct netbuf *`.
 
@@ -9152,6 +9392,8 @@ Source: [api.h:369](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_ec0679517a7e4df3"></a>
 ## `netconn_getaddr`
 
+Get the type of a netconn (as enum netconn_type).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9166,8 +9408,6 @@ Source: [api.h:369](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 err_t netconn_getaddr ( struct netconn * conn , ip_addr_t * addr , u16_t * port , u8_t local )
 ```
-
-Get the type of a netconn (as enum netconn_type).
 
 **Native result:** `err_t`.
 
@@ -9958,6 +10198,8 @@ Source: [netif.c:1544](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_f4b723c11549279b"></a>
 ## `netif_find`
 
+Returns a network interface given its name. The name is of the form "et0", where the first two letters are the "name" field in the netif structure, and the digit is in the num field in the same structure.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9969,8 +10211,6 @@ Source: [netif.c:1544](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 ```c
 struct netif * netif_find ( const char * name )
 ```
-
-Returns a network interface given its name. The name is of the form "et0", where the first two letters are the "name" field in the netif structure, and the digit is in the num field in the same structure.
 
 **Native result:** `struct netif *`.
 
@@ -10020,6 +10260,8 @@ Source: [netif.c:1725](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_7b60527f0073ecca"></a>
 ## `netif_get_ip6_addr_match`
 
+Checks if a specific local address is present on the netif and returns its index. Depending on its state, it may or may not be assigned to the interface (as per RFC terminology).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10033,12 +10275,6 @@ Source: [netif.c:1725](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6addr )
 ```
 
-Checks if a specific local address is present on the netif and returns its index. Depending on its state, it may or may not be assigned to the interface (as per RFC terminology).
-
-The given address may or may not be zoned (i.e., have a zone index other
-than IP6_NO_ZONE). If the address is zoned, it must have the correct zone
-for the given netif, or no match will be found.
-
 **Result:** >= 0: address found, this is its index
 -1: address not found on this netif
 
@@ -10047,6 +10283,15 @@ for the given netif, or no match will be found.
 ```lm2
 net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The given address may or may not be zoned (i.e., have a zone index other
+than IP6_NO_ZONE). If the address is zoned, it must have the correct zone
+for the given netif, or no match will be found.
+
+</details>
 
 **C implementation:** [netif.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1520)
 
@@ -10174,6 +10419,8 @@ Source: [netif.h:529](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_c8642f30d3661118"></a>
 ## `netif_invoke_ext_callback`
 
+Invoke extended netif status event
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10185,8 +10432,6 @@ Source: [netif.h:529](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 void netif_invoke_ext_callback ( struct netif * netif , netif_nsc_reason_t reason , const netif_ext_callback_args_t * args )
 ```
-
-Invoke extended netif status event
 
 **Native result:** `void`.
 
@@ -10220,13 +10465,18 @@ void netif_ip6_addr_set ( struct netif * netif , s8_t addr_idx , const ip6_addr_
 
 **Native result:** `void`.
 
-note: call netif_ip6_addr_set_state() to set the address valid/temptative
-
 **Call shape [`netif_ip6_addr_set`](../net.lm2#L21657):**
 
 ```lm2
 net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: call netif_ip6_addr_set_state() to set the address valid/temptative
+
+</details>
 
 **C implementation:** [netif.c:1370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1370)
 
@@ -10237,6 +10487,8 @@ Source: [netif.c:1359](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 
 <a id="method-capi_f165209ce296f021"></a>
 ## `netif_ip6_addr_set_parts`
+
+Change an IPv6 address of a network interface (internal version taking 4 * u32_t)
 
 ### Arguments
 
@@ -10252,8 +10504,6 @@ Source: [netif.c:1359](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 ```c
 void netif_ip6_addr_set_parts ( struct netif * netif , s8_t addr_idx , u32_t i0 , u32_t i1 , u32_t i2 , u32_t i3 )
 ```
-
-Change an IPv6 address of a network interface (internal version taking 4 * u32_t)
 
 **Native result:** `void`.
 
@@ -10365,6 +10615,8 @@ Source: [netif.c:1685](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_f575f96bfec1aa93"></a>
 ## `netif_poll`
 
+Call netif_poll() in the main loop of your application. This is to prevent reentering non-reentrant functions like tcp_input(). Packets passed to netif_loop_output() are put on a list that is passed to netif->input() by netif_poll().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10374,8 +10626,6 @@ Source: [netif.c:1685](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 ```c
 void netif_poll ( struct netif * netif )
 ```
-
-Call netif_poll() in the main loop of your application. This is to prevent reentering non-reentrant functions like tcp_input(). Packets passed to netif_loop_output() are put on a list that is passed to netif->input() by netif_poll().
 
 **Native result:** `void`.
 
@@ -10395,6 +10645,8 @@ Source: [netif.c:1247](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b4
 <a id="method-capi_522e0a31b7c9120b"></a>
 ## `netif_poll_all`
 
+Calls netif_poll() for every netif on the netif_list.
+
 ### Arguments
 
 No arguments.
@@ -10402,8 +10654,6 @@ No arguments.
 ```c
 void netif_poll_all ( void )
 ```
-
-Calls netif_poll() for every netif on the netif_list.
 
 **Native result:** `void`.
 
@@ -10579,13 +10829,18 @@ void netif_set_gw ( struct netif * netif , const ip4_addr_t * gw )
 
 **Native result:** `void`.
 
-note: call netif_set_addr() if you also want to change ip address and netmask
-
 **Call shape [`netif_set_gw`](../net.lm2#L21224):**
 
 ```lm2
 net\lwip\netif_set_gw(input_netif input_gw)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: call netif_set_addr() if you also want to change ip address and netmask
+
+</details>
 
 **C implementation:** [netif.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-644)
 
@@ -10610,14 +10865,19 @@ void netif_set_ipaddr ( struct netif * netif , const ip4_addr_t * ipaddr )
 
 **Native result:** `void`.
 
-note: call netif_set_addr() if you also want to change netmask and
-default gateway
-
 **Call shape [`netif_set_ipaddr`](../net.lm2#L21266):**
 
 ```lm2
 net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: call netif_set_addr() if you also want to change netmask and
+default gateway
+
+</details>
 
 **C implementation:** [netif.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-523)
 
@@ -10629,6 +10889,8 @@ Source: [netif.c:512](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_fe218f40c8657c6c"></a>
 ## `netif_set_link_callback`
 
+Ask if a link is up
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10639,8 +10901,6 @@ Source: [netif.c:512](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn link_callback )
 ```
-
-Ask if a link is up
 
 **Native result:** `void`.
 
@@ -10729,14 +10989,19 @@ void netif_set_netmask ( struct netif * netif , const ip4_addr_t * netmask )
 
 **Native result:** `void`.
 
-note: call netif_set_addr() if you also want to change ip address and
-default gateway
-
 **Call shape [`netif_set_netmask`](../net.lm2#L21276):**
 
 ```lm2
 net\lwip\netif_set_netmask(input_netif input_netmask)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: call netif_set_addr() if you also want to change ip address and
+default gateway
+
+</details>
 
 **C implementation:** [netif.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-583)
 
@@ -11046,6 +11311,8 @@ Source: [netifapi.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_3673f12eb7816299"></a>
 ## `pbuf_add_header`
 
+Adjusts the payload pointer to reveal headers in the payload.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11059,13 +11326,6 @@ Source: [netifapi.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 u8_t pbuf_add_header ( struct pbuf * p , size_t header_size_increment )
 ```
 
-Adjusts the payload pointer to reveal headers in the payload.
-
-Adjusts the ->payload pointer so that space for a header
-appears in the pbuf payload.
-
-The ->payload, ->tot_len and ->len fields are adjusted.
-
 **Result:** non-zero on failure, zero on success.
 
 **Call shape [`pbuf_add_header`](../net.lm2#L22336):**
@@ -11073,6 +11333,16 @@ The ->payload, ->tot_len and ->len fields are adjusted.
 ```lm2
 net\lwip\pbuf_add_header(input_p input_header_size_increment)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Adjusts the ->payload pointer so that space for a header
+appears in the pbuf payload.
+
+The ->payload, ->tot_len and ->len fields are adjusted.
+
+</details>
 
 **C implementation:** [pbuf.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-556)
 
@@ -11083,6 +11353,8 @@ Source: [pbuf.c:535](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_f8a1dfc1fd2cd4bb"></a>
 ## `pbuf_add_header_force`
+
+Same as `pbuf_add_header` but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
 ### Arguments
 
@@ -11096,8 +11368,6 @@ Source: [pbuf.c:535](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 u8_t pbuf_add_header_force ( struct pbuf * p , size_t header_size_increment )
 ```
-
-Same as `pbuf_add_header` but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
 **Native result:** `u8_t`.
 
@@ -11117,6 +11387,8 @@ Source: [pbuf.c:561](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_d27c9a6134b27af4"></a>
 ## `pbuf_alloc`
 
+Initializes the pbuf module. This call is empty for now, but may not be in future.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11130,8 +11402,6 @@ Source: [pbuf.c:561](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 struct pbuf * pbuf_alloc ( pbuf_layer l , u16_t length , pbuf_type type )
 ```
-
-Initializes the pbuf module. This call is empty for now, but may not be in future.
 
 **Result:** the allocated pbuf. If multiple pbufs where allocated, this
 is the first pbuf of a pbuf chain.
@@ -11261,6 +11531,15 @@ void pbuf_chain ( struct pbuf * head , struct pbuf * tail )
 
 **Native result:** `void`.
 
+**Call shape [`pbuf_chain`](../net.lm2#L24668):**
+
+```lm2
+net\lwip\pbuf_chain(input_head input_tail)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
 note: The pbufs MUST belong to the same packet.
 note: MAY NOT be called on a packet queue.
 
@@ -11268,11 +11547,7 @@ The ->tot_len fields of all pbufs of the head chain are adjusted.
 The ->next field of the last pbuf of the head chain is adjusted.
 The ->ref field of the first pbuf of the tail chain is adjusted.
 
-**Call shape [`pbuf_chain`](../net.lm2#L24668):**
-
-```lm2
-net\lwip\pbuf_chain(input_head input_tail)
-```
+</details>
 
 **C implementation:** [pbuf.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-900)
 
@@ -11283,6 +11558,8 @@ Source: [pbuf.c:882](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_5e9b6def63c2017b"></a>
 ## `pbuf_clen`
+
+Count number of pbufs in a chain
 
 ### Arguments
 
@@ -11295,8 +11572,6 @@ Source: [pbuf.c:882](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 u16_t pbuf_clen ( const struct pbuf * p )
 ```
-
-Count number of pbufs in a chain
 
 **Result:** the number of pbufs in a chain
 
@@ -11483,6 +11758,8 @@ Source: [pbuf.c:971](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_38cb854d2ed0a991"></a>
 ## `pbuf_dechain`
 
+Dechains the first pbuf from its succeeding pbufs in the chain.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11495,19 +11772,22 @@ Source: [pbuf.c:971](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 struct pbuf * pbuf_dechain ( struct pbuf * p )
 ```
 
-Dechains the first pbuf from its succeeding pbufs in the chain.
-
-Makes p->tot_len field equal to p->len.
-
 **Result:** remainder of the pbuf chain, or NULL if it was de-allocated.
-
-note: May not be called on a packet queue.
 
 **Call shape [`pbuf_dechain`](../net.lm2#L24693):**
 
 ```lm2
 net\lwip\pbuf_dechain(input_p)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Makes p->tot_len field equal to p->len.
+
+note: May not be called on a packet queue.
+
+</details>
 
 **C implementation:** [pbuf.c:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-917)
 
@@ -11518,6 +11798,8 @@ Source: [pbuf.c:908](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_175eba5d46b20ad3"></a>
 ## `pbuf_fill_chksum`
+
+Copies data into a single pbuf (*not* into a pbuf queue!) and updates the checksum while copying
 
 ### Arguments
 
@@ -11534,8 +11816,6 @@ Source: [pbuf.c:908](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t pbuf_fill_chksum ( struct pbuf * p , u16_t start_offset , const void * dataptr , u16_t len , u16_t * chksum )
 ```
-
-Copies data into a single pbuf (*not* into a pbuf queue!) and updates the checksum while copying
 
 **Result:** ERR_OK if successful, another error if the data does not fit
 within the (first) pbuf (no pbuf queues!)
@@ -11556,6 +11836,8 @@ Source: [pbuf.c:1361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_79485116dcb034a4"></a>
 ## `pbuf_free`
 
+examples:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11568,7 +11850,17 @@ Source: [pbuf.c:1361](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 u8_t pbuf_free ( struct pbuf * p )
 ```
 
-examples:
+**Result:** the number of pbufs that were de-allocated
+from the head of the chain.
+
+**Call shape [`pbuf_free`](../net.lm2#L24725):**
+
+```lm2
+net\lwip\pbuf_free(input_p)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Assuming existing chains a->b->c with the following reference
 counts, calling pbuf_free(a) results in:
@@ -11579,17 +11871,10 @@ counts, calling pbuf_free(a) results in:
 2->1->1 becomes 1->1->1
 1->1->1 becomes .......
 
-**Result:** the number of pbufs that were de-allocated
-from the head of the chain.
-
 note: the reference counter of a pbuf equals the number of pointers
 that refer to the pbuf (or into the pbuf).
 
-**Call shape [`pbuf_free`](../net.lm2#L24725):**
-
-```lm2
-net\lwip\pbuf_free(input_p)
-```
+</details>
 
 **C implementation:** [pbuf.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-729)
 
@@ -11600,6 +11885,8 @@ Source: [pbuf.c:695](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_4b79651837d41363"></a>
 ## `pbuf_free_callback`
+
+free pbufs or heap memory from another context without blocking
 
 ### Arguments
 
@@ -11612,8 +11899,6 @@ Source: [pbuf.c:695](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 err_t pbuf_free_callback ( struct pbuf * p )
 ```
-
-free pbufs or heap memory from another context without blocking
 
 **Native result:** `err_t`.
 
@@ -11631,6 +11916,8 @@ Source: [tcpip.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_fa7f683291442755"></a>
 ## `pbuf_free_header`
 
+Similar to pbuf_header(-size) but de-refs header pbufs for (size >= p->len)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11643,8 +11930,6 @@ Source: [tcpip.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 struct pbuf * pbuf_free_header ( struct pbuf * q , u16_t size )
 ```
-
-Similar to pbuf_header(-size) but de-refs header pbufs for (size >= p->len)
 
 **Result:** the new head pbuf
 
@@ -11664,6 +11949,8 @@ Source: [pbuf.c:666](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_74e0b0da2544998e"></a>
 ## `pbuf_free_ooseq`
 
+Attempt to reclaim some memory from queued out-of-sequence TCP segments if we run out of pool pbufs. It's better to give priority to new packets if we're running out.
+
 ### Arguments
 
 No arguments.
@@ -11672,11 +11959,6 @@ No arguments.
 void pbuf_free_ooseq ( void )
 ```
 
-Attempt to reclaim some memory from queued out-of-sequence TCP segments if we run out of pool pbufs. It's better to give priority to new packets if we're running out.
-
-This must be done in the correct thread context therefore this function
-can only be used with NO_SYS=0 and through tcpip_callback.
-
 **Native result:** `void`.
 
 **Call shape [`pbuf_free_ooseq`](../net.lm2#L23918):**
@@ -11684,6 +11966,14 @@ can only be used with NO_SYS=0 and through tcpip_callback.
 ```lm2
 net\lwip\pbuf_free_ooseq()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This must be done in the correct thread context therefore this function
+can only be used with NO_SYS=0 and through tcpip_callback.
+
+</details>
 
 **C implementation:** [pbuf.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-128)
 
@@ -11762,6 +12052,8 @@ Source: [pbuf.c:1093](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_893076b6f59346b4"></a>
 ## `pbuf_header`
 
+Adjusts the payload pointer to hide or reveal headers in the payload.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11775,13 +12067,6 @@ Source: [pbuf.c:1093](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 u8_t pbuf_header ( struct pbuf * p , s16_t header_size )
 ```
 
-Adjusts the payload pointer to hide or reveal headers in the payload.
-
-Adjusts the ->payload pointer so that space for a header
-(dis)appears in the pbuf payload.
-
-The ->payload, ->tot_len and ->len fields are adjusted.
-
 **Result:** non-zero on failure, zero on success.
 
 **Call shape [`pbuf_header`](../net.lm2#L22311):**
@@ -11789,6 +12074,16 @@ The ->payload, ->tot_len and ->len fields are adjusted.
 ```lm2
 net\lwip\pbuf_header(input_p input_header_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Adjusts the ->payload pointer so that space for a header
+(dis)appears in the pbuf payload.
+
+The ->payload, ->tot_len and ->len fields are adjusted.
+
+</details>
 
 **C implementation:** [pbuf.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-651)
 
@@ -11799,6 +12094,8 @@ Source: [pbuf.c:630](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 
 <a id="method-capi_5c1d7fd536950af0"></a>
 ## `pbuf_header_force`
+
+Same as pbuf_header but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
 ### Arguments
 
@@ -11812,8 +12109,6 @@ Source: [pbuf.c:630](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 u8_t pbuf_header_force ( struct pbuf * p , s16_t header_size )
 ```
-
-Same as pbuf_header but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
 **Native result:** `u8_t`.
 
@@ -11943,16 +12238,21 @@ void pbuf_realloc ( struct pbuf * p , u16_t size )
 
 **Native result:** `void`.
 
-note: If the pbuf is ROM/REF, only the ->tot_len and ->len fields are adjusted.
-note: May not be called on a packet queue.
-
-note: Despite its name, pbuf_realloc cannot grow the size of a pbuf (chain).
-
 **Call shape [`pbuf_realloc`](../net.lm2#L22371):**
 
 ```lm2
 net\lwip\pbuf_realloc(input_p input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: If the pbuf is ROM/REF, only the ->tot_len and ->len fields are adjusted.
+note: May not be called on a packet queue.
+
+note: Despite its name, pbuf_realloc cannot grow the size of a pbuf (chain).
+
+</details>
 
 **C implementation:** [pbuf.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-404)
 
@@ -11992,6 +12292,8 @@ Source: [pbuf.c:825](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_3ad1a9c7b5b5781c"></a>
 ## `pbuf_remove_header`
 
+Adjusts the payload pointer to hide headers in the payload.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12005,13 +12307,6 @@ Source: [pbuf.c:825](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 u8_t pbuf_remove_header ( struct pbuf * p , size_t header_size )
 ```
 
-Adjusts the payload pointer to hide headers in the payload.
-
-Adjusts the ->payload pointer so that space for a header
-disappears in the pbuf payload.
-
-The ->payload, ->tot_len and ->len fields are adjusted.
-
 **Result:** non-zero on failure, zero on success.
 
 **Call shape [`pbuf_remove_header`](../net.lm2#L22358):**
@@ -12019,6 +12314,16 @@ The ->payload, ->tot_len and ->len fields are adjusted.
 ```lm2
 net\lwip\pbuf_remove_header(input_p input_header_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Adjusts the ->payload pointer so that space for a header
+disappears in the pbuf payload.
+
+The ->payload, ->tot_len and ->len fields are adjusted.
+
+</details>
 
 **C implementation:** [pbuf.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-587)
 
@@ -12062,6 +12367,8 @@ Source: [pbuf.c:1208](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_6b24b62f7330f10c"></a>
 ## `pbuf_split_64k`
 
+This method modifies a 'pbuf chain', so that its total length is smaller than 64K. The remainder of the original pbuf chain is stored in *rest. This function never creates new pbufs, but splits an existing chain in two parts. The tot_len of the modified packet queue will likely be smaller than 64K. 'packet queues' are not supported by this function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12072,8 +12379,6 @@ Source: [pbuf.c:1208](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 void pbuf_split_64k ( struct pbuf * p , struct pbuf * * rest )
 ```
-
-This method modifies a 'pbuf chain', so that its total length is smaller than 64K. The remainder of the original pbuf chain is stored in *rest. This function never creates new pbufs, but splits an existing chain in two parts. The tot_len of the modified packet queue will likely be smaller than 64K. 'packet queues' are not supported by this function.
 
 **Native result:** `void`.
 
@@ -12093,6 +12398,8 @@ Source: [pbuf.c:1141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_7f93c6095a920279"></a>
 ## `pbuf_strstr`
 
+Find occurrence of substr with length substr_len in pbuf p, start at offset start_offset WARNING: in contrast to strstr(), this one does not stop at the first \0 in the pbuf/source string!
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12105,8 +12412,6 @@ Source: [pbuf.c:1141](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 ```c
 u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
 ```
-
-Find occurrence of substr with length substr_len in pbuf p, start at offset start_offset WARNING: in contrast to strstr(), this one does not stop at the first \0 in the pbuf/source string!
 
 **Result:** 0xFFFF if substr was not found in p or the index where it was found
 
@@ -12240,13 +12545,18 @@ err_t raw_bind ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 - ERR_USE. The specified IP address is already bound to by
 another RAW PCB.
 
-see: raw_disconnect()
-
 **Call shape [`raw_bind`](../net.lm2#L22631):**
 
 ```lm2
 net\lwip\raw_bind(input_pcb input_ipaddr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: raw_disconnect()
+
+</details>
 
 **C implementation:** [raw.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-221)
 
@@ -12271,13 +12581,18 @@ void raw_bind_netif ( struct raw_pcb * pcb , const struct netif * netif )
 
 **Native result:** `void`.
 
-see: raw_disconnect()
-
 **Call shape [`raw_bind_netif`](../net.lm2#L22649):**
 
 ```lm2
 net\lwip\raw_bind_netif(input_pcb input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: raw_disconnect()
+
+</details>
 
 **C implementation:** [raw.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-253)
 
@@ -12304,13 +12619,18 @@ err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 
 **Result:** lwIP error code
 
-see: raw_disconnect() and raw_sendto()
-
 **Call shape [`raw_connect`](../net.lm2#L22638):**
 
 ```lm2
 net\lwip\raw_connect(input_pcb input_ipaddr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: raw_disconnect() and raw_sendto()
+
+</details>
 
 **C implementation:** [raw.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-278)
 
@@ -12350,6 +12670,8 @@ Source: [raw.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_201e99688949d848"></a>
 ## `raw_new`
 
+The following functions is the application layer interface to the RAW code.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12362,17 +12684,20 @@ Source: [raw.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 struct raw_pcb * raw_new ( u8_t proto )
 ```
 
-The following functions is the application layer interface to the RAW code.
-
 **Native result:** `struct raw_pcb *`.
-
-see: raw_remove()
 
 **Call shape [`raw_new`](../net.lm2#L25640):**
 
 ```lm2
 net\lwip\raw_new(input_proto)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: raw_remove()
+
+</details>
 
 **C implementation:** [raw.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-596)
 
@@ -12399,13 +12724,18 @@ struct raw_pcb * raw_new_ip_type ( u8_t type , u8_t proto )
 
 **Native result:** `struct raw_pcb *`.
 
-see: raw_remove()
-
 **Call shape [`raw_new_ip_type`](../net.lm2#L25652):**
 
 ```lm2
 net\lwip\raw_new_ip_type(input_type input_proto)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: raw_remove()
+
+</details>
 
 **C implementation:** [raw.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-636)
 
@@ -12459,13 +12789,18 @@ void raw_remove ( struct raw_pcb * pcb )
 
 **Native result:** `void`.
 
-see: raw_new()
-
 **Call shape [`raw_remove`](../net.lm2#L24760):**
 
 ```lm2
 net\lwip\raw_remove(input_pcb)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: raw_new()
+
+</details>
 
 **C implementation:** [raw.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-562)
 
@@ -12574,6 +12909,8 @@ Source: [raw.c:407](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_66b15e08bfe085c8"></a>
 ## `sio_open`
 
+Opens a serial device for communication.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12585,8 +12922,6 @@ Source: [raw.c:407](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 sio_fd_t sio_open ( u8_t devnum )
 ```
-
-Opens a serial device for communication.
 
 **Result:** handle to serial device if successful, NULL otherwise
 
@@ -12621,6 +12956,8 @@ Source: [sio.h:55](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 <a id="method-capi_2c783adea4619989"></a>
 ## `sio_read`
 
+Reads from the serial device.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12635,18 +12972,21 @@ Source: [sio.h:55](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 u32_t sio_read ( sio_fd_t fd , u8_t * data , u32_t len )
 ```
 
-Reads from the serial device.
-
 **Result:** number of bytes actually received - may be 0 if aborted by sio_read_abort
-
-note: This function will block until data can be received. The blocking
-can be cancelled by calling sio_read_abort().
 
 **Call shape [`sio_read`](../net.lm2#L23315):**
 
 ```lm2
 net\lwip\sio_read(input_fd input_data input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: This function will block until data can be received. The blocking
+can be cancelled by calling sio_read_abort().
+
+</details>
 
 **C implementation — source variants:** [netif/sio.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-314) · [win32/sio.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-239)
 
@@ -12658,6 +12998,8 @@ Source: [sio.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 <a id="method-capi_2f33fe80f0a9b8be"></a>
 ## `sio_read_abort`
 
+Aborts a blocking sio_read() call.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12667,8 +13009,6 @@ Source: [sio.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 ```c
 void sio_read_abort ( sio_fd_t fd )
 ```
-
-Aborts a blocking sio_read() call.
 
 **Native result:** `void`.
 
@@ -12688,6 +13028,8 @@ Source: [sio.h:130](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_979622454bff387d"></a>
 ## `sio_recv`
 
+Receives a single character from the serial device.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12700,11 +13042,7 @@ Source: [sio.h:130](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 u8_t sio_recv ( sio_fd_t fd )
 ```
 
-Receives a single character from the serial device.
-
 **Native result:** `u8_t`.
-
-note: This function will block until a character is received.
 
 **Call shape [`sio_recv`](../net.lm2#L25008):**
 
@@ -12727,6 +13065,13 @@ ReadSioRecv:
 
 Calling `run` yields a `u8_t` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+note: This function will block until a character is received.
+
+</details>
+
 **C implementation — source variants:** [netif/sio.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-265) · [win32/sio.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-218)
 
 Source: [sio.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L77) · [sio.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L84)
@@ -12736,6 +13081,8 @@ Source: [sio.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 <a id="method-capi_eaff8901b85a15f4"></a>
 ## `sio_send`
+
+Sends a single character to the serial device.
 
 ### Arguments
 
@@ -12748,17 +13095,20 @@ Source: [sio.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 void sio_send ( u8_t c , sio_fd_t fd )
 ```
 
-Sends a single character to the serial device.
-
 **Native result:** `void`.
-
-note: This function will block until the character can be sent.
 
 **Call shape [`sio_send`](../net.lm2#L23556):**
 
 ```lm2
 net\lwip\sio_send(input_c input_fd)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: This function will block until the character can be sent.
+
+</details>
 
 **C implementation — source variants:** [netif/sio.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-232) · [win32/sio.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-203)
 
@@ -12769,6 +13119,8 @@ Source: [sio.h:65](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 
 <a id="method-capi_fc5fbddaf2b36286"></a>
 ## `sio_tryread`
+
+Tries to read from the serial device. Same as sio_read but returns immediately if no data is available and never blocks.
 
 ### Arguments
 
@@ -12783,8 +13135,6 @@ Source: [sio.h:65](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 ```c
 u32_t sio_tryread ( sio_fd_t fd , u8_t * data , u32_t len )
 ```
-
-Tries to read from the serial device. Same as sio_read but returns immediately if no data is available and never blocks.
 
 **Result:** number of bytes actually received
 
@@ -12804,6 +13154,8 @@ Source: [sio.h:103](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_78a1036adf8bb843"></a>
 ## `sio_write`
 
+Writes to the serial device.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12818,17 +13170,20 @@ Source: [sio.h:103](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 u32_t sio_write ( sio_fd_t fd , const u8_t * data , u32_t len )
 ```
 
-Writes to the serial device.
-
 **Result:** number of bytes actually sent
-
-note: This function will block until all data can be sent.
 
 **Call shape [`sio_write`](../net.lm2#L23299):**
 
 ```lm2
 net\lwip\sio_write(input_fd input_data input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: This function will block until all data can be sent.
+
+</details>
 
 **C implementation — source variants:** [netif/sio.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-308) · [win32/sio.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-281)
 
@@ -12840,6 +13195,8 @@ Source: [sio.h:116](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_bd7f92798e4874c1"></a>
 ## `stats_display`
 
+Display of statistics
+
 ### Arguments
 
 No arguments.
@@ -12847,8 +13204,6 @@ No arguments.
 ```c
 void stats_display ( void )
 ```
-
-Display of statistics
 
 **Native result:** `void`.
 
@@ -13012,6 +13367,8 @@ Source: [stats.h:480](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42
 <a id="method-capi_f3748e20a5b3694e"></a>
 ## `stats_init`
 
+Init statistics
+
 ### Arguments
 
 No arguments.
@@ -13019,8 +13376,6 @@ No arguments.
 ```c
 void stats_init ( void )
 ```
-
-Init statistics
 
 **Native result:** `void`.
 
@@ -13104,6 +13459,8 @@ Source: [sys.h:339](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_b01eb6845331da9e"></a>
 ## `sys_arch_protect`
 
+sys_prot_t sys_arch_protect(void)
+
 ### Arguments
 
 No arguments.
@@ -13114,7 +13471,16 @@ No arguments.
 sys_prot_t sys_arch_protect ( void )
 ```
 
-sys_prot_t sys_arch_protect(void)
+**Native result:** `sys_prot_t`.
+
+**Call shape [`sys_arch_protect`](../net.lm2#L23730):**
+
+```lm2
+net\lwip\sys_arch_protect()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This optional function does a "fast" critical region protection and returns
 the previous protection level. This function is only called during very short
@@ -13128,13 +13494,7 @@ that case the return value indicates that it is already protected.
 sys_arch_protect() is only required if your port is supporting an operating
 system.
 
-**Native result:** `sys_prot_t`.
-
-**Call shape [`sys_arch_protect`](../net.lm2#L23730):**
-
-```lm2
-net\lwip\sys_arch_protect()
-```
+</details>
 
 **C implementation — source variants:** [freertos/sys_arch.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-140) · [port/sys_arch.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-787) · [win32/sys_arch.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-164)
 
@@ -13145,6 +13505,8 @@ Source: [sys_arch.c:772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 
 <a id="method-capi_24ff033e527926f4"></a>
 ## `sys_arch_sem_wait`
+
+semaphores are 1-based because RAM is initialized as 0, which would be valid
 
 ### Arguments
 
@@ -13158,8 +13520,6 @@ Source: [sys_arch.c:772](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 ```c
 u32_t sys_arch_sem_wait ( sys_sem_t * sem , u32_t timeout )
 ```
-
-semaphores are 1-based because RAM is initialized as 0, which would be valid
 
 **Result:** SYS_ARCH_TIMEOUT on timeout, any other value on success
 
@@ -13179,6 +13539,8 @@ Source: [sys_arch.c:96](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 <a id="method-capi_5e558bcc9f8ac685"></a>
 ## `sys_arch_unprotect`
 
+void sys_arch_unprotect(sys_prot_t pval)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13189,13 +13551,6 @@ Source: [sys_arch.c:96](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b
 void sys_arch_unprotect ( sys_prot_t pval )
 ```
 
-void sys_arch_unprotect(sys_prot_t pval)
-
-This optional function does a "fast" set of critical region protection to the
-value specified by pval. See the documentation for sys_arch_protect() for
-more information. This function is only required if your port is supporting
-an operating system.
-
 **Native result:** `void`.
 
 **Call shape [`sys_arch_unprotect`](../net.lm2#L25397):**
@@ -13203,6 +13558,16 @@ an operating system.
 ```lm2
 net\lwip\sys_arch_unprotect(input_pval)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This optional function does a "fast" set of critical region protection to the
+value specified by pval. See the documentation for sys_arch_protect() for
+more information. This function is only required if your port is supporting
+an operating system.
+
+</details>
 
 **C implementation — source variants:** [freertos/sys_arch.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-165) · [port/sys_arch.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-814) · [win32/sys_arch.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-183)
 
@@ -13268,6 +13633,8 @@ Source: [sys.h:434](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_db6dc9cb9846d4fb"></a>
 ## `sys_jiffies`
 
+Ticks/jiffies since power up.
+
 ### Arguments
 
 No arguments.
@@ -13277,8 +13644,6 @@ No arguments.
 ```c
 u32_t sys_jiffies ( void )
 ```
-
-Ticks/jiffies since power up.
 
 **Native result:** `u32_t`.
 
@@ -13510,6 +13875,8 @@ Source: [sys.h:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_80bd15115e920c42"></a>
 ## `sys_msleep`
 
+Sleep for some ms. Timeouts are NOT processed while sleeping.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13519,8 +13886,6 @@ Source: [sys.h:372](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 void sys_msleep ( u32_t ms )
 ```
-
-Sleep for some ms. Timeouts are NOT processed while sleeping.
 
 **Native result:** `void`.
 
@@ -13596,6 +13961,8 @@ Source: [sys.h:138](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_99239eb2c34ee346"></a>
 ## `sys_mutex_new`
 
+Create a new mutex
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13607,8 +13974,6 @@ Source: [sys.h:138](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 err_t sys_mutex_new ( sys_mutex_t * mutex )
 ```
-
-Create a new mutex
 
 **Result:** ERR_OK if successful, another err_t otherwise
 
@@ -13722,6 +14087,8 @@ Source: [sys.h:157](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_a863350c59bb80f6"></a>
 ## `sys_now`
 
+Time
+
 ### Arguments
 
 No arguments.
@@ -13731,8 +14098,6 @@ No arguments.
 ```c
 u32_t sys_now ( void )
 ```
-
-Time
 
 **Native result:** `u32_t`.
 
@@ -13748,6 +14113,8 @@ Source: [sys_arch.c:734](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_fd04b7af1384e231"></a>
 ## `sys_restart_timeouts`
 
+Rebase the timeout times to the current time. This is necessary if sys_check_timeouts() hasn't been called for a long time (e.g. while saving energy) to prevent all timer functions of that period being called.
+
 ### Arguments
 
 No arguments.
@@ -13755,8 +14122,6 @@ No arguments.
 ```c
 void sys_restart_timeouts ( void )
 ```
-
-Rebase the timeout times to the current time. This is necessary if sys_check_timeouts() hasn't been called for a long time (e.g. while saving energy) to prevent all timer functions of that period being called.
 
 **Native result:** `void`.
 
@@ -14038,6 +14403,8 @@ Source: [timeouts.h:118](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_e561a089aebeabfd"></a>
 ## `sys_timeouts_init`
 
+Initialize this module
+
 ### Arguments
 
 No arguments.
@@ -14045,8 +14412,6 @@ No arguments.
 ```c
 void sys_timeouts_init ( void )
 ```
-
-Initialize this module
 
 **Native result:** `void`.
 
@@ -14066,6 +14431,8 @@ Source: [timeouts.c:263](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_1c1b01f223e6cbe1"></a>
 ## `sys_timeouts_sleeptime`
 
+Return the time left before the next timeout is due. If no timeouts are enqueued, returns 0xffffffff
+
 ### Arguments
 
 No arguments.
@@ -14075,8 +14442,6 @@ No arguments.
 ```c
 u32_t sys_timeouts_sleeptime ( void )
 ```
-
-Return the time left before the next timeout is due. If no timeouts are enqueued, returns 0xffffffff
 
 **Native result:** `u32_t`.
 
@@ -14096,6 +14461,8 @@ Source: [timeouts.c:427](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 <a id="method-capi_0441da45e245430f"></a>
 ## `sys_untimeout`
 
+Go through timeout list (for this task only) and remove the first matching entry (subsequent entries remain untouched), even though the timeout has not triggered yet.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14106,8 +14473,6 @@ Source: [timeouts.c:427](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97
 ```c
 void sys_untimeout ( sys_timeout_handler handler , void * arg )
 ```
-
-Go through timeout list (for this task only) and remove the first matching entry (subsequent entries remain untouched), even though the timeout has not triggered yet.
 
 **Native result:** `void`.
 
@@ -14398,6 +14763,8 @@ Source: [tcp.c:1041](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_ee8c62a023e6f0af"></a>
 ## `tcp_debug_state_str`
 
+Flags for "apiflags" parameter in tcp_write
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14409,8 +14776,6 @@ Source: [tcp.c:1041](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 const char * tcp_debug_state_str ( enum tcp_state s )
 ```
-
-Flags for "apiflags" parameter in tcp_write
 
 **Native result:** `const char *`.
 
@@ -14459,6 +14824,8 @@ Source: [tcp.c:2049](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_e0a3063fa1672ab5"></a>
 ## `tcp_ext_arg_alloc_id`
 
+for compatibility with older implementation
+
 ### Arguments
 
 No arguments.
@@ -14468,8 +14835,6 @@ No arguments.
 ```c
 u8_t tcp_ext_arg_alloc_id ( void )
 ```
-
-for compatibility with older implementation
 
 **Native result:** `u8_t`.
 
@@ -14595,15 +14960,20 @@ struct tcp_pcb * tcp_listen_with_backlog ( struct tcp_pcb * pcb , u8_t backlog )
 
 **Result:** tcp_pcb used for listening, consumes less memory.
 
-note: The original tcp_pcb is freed. This function therefore has to be
-called like this:
-tpcb = tcp_listen_with_backlog(tpcb, backlog);
-
 **Call shape [`tcp_listen_with_backlog`](../net.lm2#L22926):**
 
 ```lm2
 net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The original tcp_pcb is freed. This function therefore has to be
+called like this:
+tpcb = tcp_listen_with_backlog(tpcb, backlog);
+
+</details>
 
 **C implementation:** [tcp.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-826)
 
@@ -14631,15 +15001,20 @@ struct tcp_pcb * tcp_listen_with_backlog_and_err ( struct tcp_pcb * pcb , u8_t b
 
 **Result:** tcp_pcb used for listening, consumes less memory.
 
-note: The original tcp_pcb is freed. This function therefore has to be
-called like this:
-tpcb = tcp_listen_with_backlog_and_err(tpcb, backlog, &err);
-
 **Call shape [`tcp_listen_with_backlog_and_err`](../net.lm2#L22978):**
 
 ```lm2
 net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The original tcp_pcb is freed. This function therefore has to be
+called like this:
+tpcb = tcp_listen_with_backlog_and_err(tpcb, backlog, &err);
+
+</details>
 
 **C implementation:** [tcp.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-849)
 
@@ -14651,6 +15026,8 @@ Source: [tcp.c:832](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_ed342546807edecb"></a>
 ## `tcp_new`
 
+Application program's interface:
+
 ### Arguments
 
 No arguments.
@@ -14660,8 +15037,6 @@ No arguments.
 ```c
 struct tcp_pcb * tcp_new ( void )
 ```
-
-Application program's interface:
 
 **Result:** a new tcp_pcb that initially is in state CLOSED
 
@@ -15411,13 +15786,18 @@ err_t udp_bind ( struct udp_pcb * pcb , const ip_addr_t * ipaddr , u16_t port )
 - ERR_USE. The specified ipaddr and port are already bound to by
 another UDP PCB.
 
-see: udp_disconnect()
-
 **Call shape [`udp_bind`](../net.lm2#L22996):**
 
 ```lm2
 net\lwip\udp_bind(input_pcb input_ipaddr input_port)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: udp_disconnect()
+
+</details>
 
 **C implementation:** [udp.c:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-935)
 
@@ -15442,13 +15822,18 @@ void udp_bind_netif ( struct udp_pcb * pcb , const struct netif * netif )
 
 **Native result:** `void`.
 
-see: udp_disconnect()
-
 **Call shape [`udp_bind_netif`](../net.lm2#L23016):**
 
 ```lm2
 net\lwip\udp_bind_netif(input_pcb input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: udp_disconnect()
+
+</details>
 
 **C implementation:** [udp.c:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1049)
 
@@ -15480,13 +15865,18 @@ ipaddr & port are expected to be in the same byte order as in the pcb.
 
 The udp pcb is bound to a random local port if not already bound.
 
-see: udp_disconnect()
-
 **Call shape [`udp_connect`](../net.lm2#L23005):**
 
 ```lm2
 net\lwip\udp_connect(input_pcb input_ipaddr input_port)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: udp_disconnect()
+
+</details>
 
 **C implementation:** [udp.c:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1078)
 
@@ -15498,6 +15888,8 @@ Source: [udp.c:1060](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_2bf2071efba9a608"></a>
 ## `udp_debug_print`
 
+Print UDP header information for debug purposes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15507,8 +15899,6 @@ Source: [udp.c:1060](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 ```c
 void udp_debug_print ( struct udp_hdr * udphdr )
 ```
-
-Print UDP header information for debug purposes.
 
 **Native result:** `void`.
 
@@ -15569,6 +15959,8 @@ Source: [udp.c:1125](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_01a3a4a6f191116d"></a>
 ## `udp_init`
 
+Initialize this module.
+
 ### Arguments
 
 No arguments.
@@ -15576,8 +15968,6 @@ No arguments.
 ```c
 void udp_init ( void )
 ```
-
-Initialize this module.
 
 **Native result:** `void`.
 
@@ -15597,6 +15987,8 @@ Source: [udp.c:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 <a id="method-capi_f0d4ff27fdfa45a1"></a>
 ## `udp_input`
 
+The following functions are the lower layer interface to UDP.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15608,7 +16000,16 @@ Source: [udp.c:83](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d78
 void udp_input ( struct pbuf * p , struct netif * inp )
 ```
 
-The following functions are the lower layer interface to UDP.
+**Native result:** `void`.
+
+**Call shape [`udp_input`](../net.lm2#L22222):**
+
+```lm2
+net\lwip\udp_input(input_p input_inp)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Process an incoming UDP datagram.
 
@@ -15617,13 +16018,7 @@ finds a corresponding UDP PCB and hands over the pbuf to the pcbs
 recv function. If no pcb is found or the datagram is incorrect, the
 pbuf is freed.
 
-**Native result:** `void`.
-
-**Call shape [`udp_input`](../net.lm2#L22222):**
-
-```lm2
-net\lwip\udp_input(input_p input_inp)
-```
+</details>
 
 **C implementation:** [udp.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-194)
 
@@ -15635,6 +16030,8 @@ Source: [udp.c:181](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_4392af4e2680d76b"></a>
 ## `udp_netif_ip_addr_changed`
 
+This function is called from netif.c when address is changed
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15645,8 +16042,6 @@ Source: [udp.c:181](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 void udp_netif_ip_addr_changed ( const ip_addr_t * old_addr , const ip_addr_t * new_addr )
 ```
-
-This function is called from netif.c when address is changed
 
 **Native result:** `void`.
 
@@ -15666,6 +16061,8 @@ Source: [udp.c:1283](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d
 <a id="method-capi_2e8dccff359f2ffa"></a>
 ## `udp_new`
 
+The following functions is the application layer interface to the UDP code.
+
 ### Arguments
 
 No arguments.
@@ -15675,8 +16072,6 @@ No arguments.
 ```c
 struct udp_pcb * udp_new ( void )
 ```
-
-The following functions is the application layer interface to the UDP code.
 
 **Native result:** `struct udp_pcb *`.
 
@@ -15723,13 +16118,18 @@ struct udp_pcb * udp_new_ip_type ( u8_t type )
 **Result:** The UDP PCB which was created. NULL if the PCB data structure
 could not be allocated.
 
-see: udp_remove()
-
 **Call shape [`udp_new_ip_type`](../net.lm2#L25674):**
 
 ```lm2
 net\lwip\udp_new_ip_type(input_type)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: udp_remove()
+
+</details>
 
 **C implementation:** [udp.c:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1265)
 
@@ -15783,13 +16183,18 @@ void udp_remove ( struct udp_pcb * pcb )
 
 **Native result:** `void`.
 
-see: udp_new()
-
 **Call shape [`udp_remove`](../net.lm2#L24872):**
 
 ```lm2
 net\lwip\udp_remove(input_pcb)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: udp_new()
+
+</details>
 
 **C implementation:** [udp.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1186)
 
@@ -15821,13 +16226,18 @@ err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
 - ERR_VAL. No PCB or PCB is dual-stack
 - More errors could be returned by lower protocol layers.
 
-see: udp_disconnect() udp_sendto()
-
 **Call shape [`udp_send`](../net.lm2#L23032):**
 
 ```lm2
 net\lwip\udp_send(input_pcb input_p)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: udp_disconnect() udp_sendto()
+
+</details>
 
 **C implementation:** [udp.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-470)
 
@@ -15889,13 +16299,18 @@ err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * ds
 
 **Result:** lwIP error code (@see udp_send for possible error codes)
 
-see: udp_disconnect() udp_send()
-
 **Call shape [`udp_sendto`](../net.lm2#L23050):**
 
 ```lm2
 net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: udp_disconnect() udp_send()
+
+</details>
 
 **C implementation:** [udp.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-523)
 
@@ -15960,13 +16375,18 @@ err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t *
 
 **Result:** lwIP error code (@see udp_send for possible error codes)
 
-see: udp_disconnect() udp_send()
-
 **Call shape [`udp_sendto_if`](../net.lm2#L23138):**
 
 ```lm2
 net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+see: udp_disconnect() udp_send()
+
+</details>
 
 **C implementation:** [udp.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-627)
 
@@ -15977,6 +16397,8 @@ Source: [udp.c:606](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 
 <a id="method-capi_2d2902bc5ddf8dad"></a>
 ## `udp_sendto_if_chksum`
+
+Same as udp_sendto_if(), but with checksum
 
 ### Arguments
 
@@ -15995,8 +16417,6 @@ Source: [udp.c:606](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 err_t udp_sendto_if_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum )
 ```
-
-Same as udp_sendto_if(), but with checksum
 
 **Native result:** `err_t`.
 
@@ -16051,6 +16471,8 @@ Source: [udp.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 <a id="method-capi_e4081ea1c771b898"></a>
 ## `udp_sendto_if_src_chksum`
 
+Same as udp_sendto_if_src(), but with checksum
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16069,8 +16491,6 @@ Source: [udp.h:133](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7
 ```c
 err_t udp_sendto_if_src_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * dst_ip , u16_t dst_port , struct netif * netif , u8_t have_chksum , u16_t chksum , const ip_addr_t * src_ip )
 ```
-
-Same as udp_sendto_if_src(), but with checksum
 
 **Native result:** `err_t`.
 

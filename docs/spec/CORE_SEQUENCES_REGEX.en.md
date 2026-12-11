@@ -1,16 +1,10 @@
-# Unified types, sequences, patterns, and callable adapters
+# Shared types, sequences, patterns, and callable adapters
 
-How can the same method work with numbers, text and a sequence of references? First decide what counts as one element and how to reach the next. Then choose an operation on the sequence.
+One traversal algorithm can work with a numeric Array, text, or a sequence of references. It needs a **source profile**: rules for obtaining an element, advancing to the next position, and constructing a result. The element's type is retained throughout.
 
-An **Array** holds elements of a common type. Its descriptor records dimensions and points to storage. Assignment copies elements into that storage. Existing references continue to point to the same array.
+Sequence operations build on that access: transformation, filtering, folding, and searching. A **Pattern** describes a combination of elements to find. A callable adapter connects the common algorithm to a supplied method while retaining its arguments, result, and effects.
 
-If every axis length is specified at creation, storage for the complete fixed extent is allocated immediately; the Array has no capacity and never changes size. A zero extent is still specified. Any unspecified axis makes the Array dynamic; its reserve is proportional to the explicitly specified axes under the allocation policy. Initializer length and `capacity == length` do not turn a dynamic Array into a fixed one. Creating an Array does not promise zero values for unspecified primitive elements.
-
-Every Array TYPE occurrence, including the target type in `@[]T`, obtains the shared canonical type descriptor. Constructing a typed pointer TYPE also obtains its canonical descriptor and retains the target TypeRef. The `type` field has an actual target; this is not deferred until an Array instance exists. A pointer declaration alone does not create that target instance. The shared TYPE descriptor and the instance descriptor in `value` are distinct. [Declaration](ARRAY_STORAGE.en.md#array-declaration) · [Fixed and dynamic](ARRAY_STORAGE.en.md#fixed-and-dynamic) · [TYPE materialization](ARRAY_STORAGE.en.md#type-materialization).
-
-LMX Structures and groups are Arrays. The **lmx-link** type holds a reference to such an Array; a bare Structure mention in the graph is this reference. `@link` yields an ordinary pointer directly to the target Structure, with the same value address and no extra indirection. In an Expression, a data reference, including a computed one, is grouped within its own region under the common wrapper rule. `@link` explicitly passes the whole address; `[]lmx`, `[]@` and `[]int` retain their element layouts. [lmx-link](LMX_semantics.en.md#lmx-link).
-
-Typed pointers support their structural target's operations: field access, indexing, function calls and Array operations. Assignment has a separate pointer-place contract. A pointer-valued RHS retains its TYPE; a numeric RHS is an address candidate checked by the conversion table and `satisfies`. Zero passes that same check, bare `@` admits every numeric address, and `@int: p; p := 16384` checks address 16384 for @int rather than storing the number into the target int. Failed address admission does not permit another interpretation of the same write. An Array RHS through a pointer to Array copies into the existing target storage without replacing the descriptor. The RHS is obtained once. The lmx value follows common Expression grouping; `@link` explicitly supplies the target pointer. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+We start with types, which determine the available values and admitted operations, then move to sequences and patterns. [Array storage](ARRAY_STORAGE.en.md) covers declaration and memory layout; [lmx-link references](LMX_semantics.en.md#lmx-link) explains how to pass a whole Structure.
 
 <a id="types"></a>
 ## 1. Type expressions and declarations
@@ -150,15 +144,12 @@ int: columns 3
 [2][5]Struct: [[a b c d e] [e d c b a]]
 ```
 
-The common parser handles full expressions inside every size region. TYPE obtains
-each occurrence once in lexical order and requires a finite nonnegative integer;
-zero is a size, not removal of an axis. Explicit rows are rectangular and match all
-written constraints. One missing extent is derivable from length and a positive
-known product when the quotient is integral. Several missing extents stay unknown:
-`[][]int: [1 2 3 4 5 6]` is valid without guessing a shape. Incomplete zero shapes
-`[0][]int: []` and `[][0]int: []` are valid; `[2][0]int: []` is fully specified.
-Contradictory sizes/rows or impossible length/products fail. Unknown shape alone
-fails only when a reached operation requires unavailable dimension information.
+The common parser handles full expressions inside every size region. TYPE obtains each occurrence once in lexical order and requires a finite nonnegative integer; zero is a size, not removal of an axis.
+
+Explicit rows are rectangular and match all written constraints. One missing extent is derivable from length and a positive known product when the quotient is integral. Several missing extents stay unknown: `[][]int: [1 2 3 4 5 6]` is valid without guessing a shape. Incomplete zero shapes `[0][]int: []` and `[][0]int: []` are valid; `[2][0]int: []` is fully specified.
+
+Contradictory sizes/rows or impossible length/products fail. Unknown shape alone fails only when a reached operation requires unavailable dimension information.
+
 Without an initializer, declaration still allocates the Array instance descriptor. Fully specified axes also allocate the complete fixed storage immediately, without capacity. Incomplete axes select dynamic storage with proportional reserve for the specified axes. Allocation does not imply zero filling of primitive elements.
 
 `[](R)T` still denotes R unspecified axes; `[R]T` denotes one axis of size R.
@@ -199,16 +190,13 @@ addresses are not portable. A dynamic reserve may restore as length without chan
 Known written dimensions, values and ordinary alias/copy rules are preserved.
 [Complete representation](ARRAY_STORAGE.en.md#array-profiles).
 
-`sys\typeof(obj)` already returns the canonical system type Structure reference.
-The more specific canonical-TYPE contract of `sys\descriptor` returns that same
-reference in `sys\descriptor(sys\typeof(obj))`. It takes precedence for canonical
-TYPE descriptions, not for ordinary Structures guessed by name or fields. The
-ordinary object overload still returns its three live primary-field addresses;
-the no-argument form keeps current DATA. There is no integer lookup, copied type
-object or secondary allocation. Descriptions expose full LEFT, storage rules,
-explicit dimensions and compatibility. `sys\capacity(obj)` applies to a dynamic Array and reads its optional reserve entry, falling back to length only for such a dynamic instance. A fixed Array has no capacity to query.
-Type descriptions have a finite bootstrapped meta-description, with ordinary graph
-cycles where needed. [TYPE descriptor](ARRAY_STORAGE.en.md#type-descriptor).
+`sys\typeof(obj)` already returns the canonical system type Structure reference. The more specific canonical-TYPE contract of `sys\descriptor` returns that same reference in `sys\descriptor(sys\typeof(obj))`. It takes precedence for canonical TYPE descriptions, not for ordinary Structures guessed by name or fields.
+
+The ordinary object overload still returns its three live primary-field addresses; the no-argument form keeps current DATA. There is no integer lookup, copied type object or secondary allocation.
+
+Descriptions expose full LEFT, storage rules, explicit dimensions and compatibility. `sys\capacity(obj)` applies to a dynamic Array and reads its optional reserve entry, falling back to length only for such a dynamic instance. A fixed Array has no capacity to query.
+
+Type descriptions have a finite bootstrapped meta-description, with ordinary graph cycles where needed. [TYPE descriptor](ARRAY_STORAGE.en.md#type-descriptor).
 
 For otherwise unconstrained corresponding Array axes, the element relation remains:
 
@@ -216,18 +204,11 @@ For otherwise unconstrained corresponding Array axes, the element relation remai
 []A satisfies []B  iff  A satisfies B
 ```
 
-As a receiving requirement, `[]B` applies this element rule to a flat
-Array of any rank. Thus `[2][3]int` satisfies `[]int` and keeps its actual
-type. A receiver that specifies sizes requires those sizes to follow from
-the actual source type. `[2]T` satisfies `[]T`, but an actual `[]T` does not
-satisfy `[2]T` merely because its current length is two. Six current
-elements in `[]int` likewise do not establish `[2][3]int`. An admission
-not established by the types is ambiguous and rejected; checking runtime
-length is not an alternative route to a narrower requirement. The common
-cache retains stable type relations, while access, bounds and mutation
-operations still check current state where needed. Resize must preserve
-written fixed constraints. `[]T` never acquires the length of its first
-initializer as a type constraint. [Array admission](ARRAY_STORAGE.en.md#array-admission).
+As a receiving requirement, `[]B` applies this element rule to a flat Array of any rank. Thus `[2][3]int` satisfies `[]int` and keeps its actual type.
+
+A receiver that specifies sizes requires those sizes to follow from the actual source type. `[2]T` satisfies `[]T`, but an actual `[]T` does not satisfy `[2]T` merely because its current length is two. Six current elements in `[]int` likewise do not establish `[2][3]int`. An admission not established by the types is ambiguous and rejected; checking runtime length is not an alternative route to a narrower requirement.
+
+The common cache retains stable type relations, while access, bounds and mutation operations still check current state where needed. Resize must preserve written fixed constraints. `[]T` never acquires the length of its first initializer as a type constraint. [Array admission](ARRAY_STORAGE.en.md#array-admission).
 
 The common kernel maintains a table of completed checked type pairs, with their direction, complete requirements, and applicable conversion context. A repeated check of the same stable pair reuses its completed result, including between calls when the requirements and context remain applicable. An in-progress recursive comparison is not a proven success. Mutable value-dependent tests, concrete field maps, bounds, lifetime, and access rights are still checked where required. This table is type metadata, not a second executable graph or a persistent snapshot of namespaces.
 
@@ -236,7 +217,19 @@ Successful admission does not change actual storage or retag the Array to the re
 <a id="types-details"></a>
 ### Details of type forms
 
-A written form is processed in one order: its source form and boundaries are kept; the consumer's role for it is established (a declaration name, a type description, or an ordinary value); it is resolved by that common contract; the reached operation then executes in the established order, each once. The outer colon and the prefix type regions and the indexed-call heads are determined structurally; a fragment is never executed first and recognized afterwards, by its result or failure, as part of a head or a type description. In a standalone TYPE position `[5]type` describes an Array type without declaring a name. `type[5]` reads a physical index and `struct\[5]type` selects occurrence 5 of the field named `type`. In TYPE `@type` describes the address type, while in VALUE the same `@type` takes the address. `T[n]: args` calls the target selected by ordinary indexing; `[n]T:` starts a sized Array declaration. Missing square brackets are not guessed, and no branch is chosen by the success of an evaluation.
+A form's position and the receiving operation determine its role. Its boundaries are retained first; it is then resolved as a name, type, or value. Evaluation follows that decision. An evaluation result or failure therefore does not decide retrospectively whether the form belonged to a type or a call.
+
+| Spelling | Meaning in the stated role |
+| --- | --- |
+| `[5]type` in TYPE | Array type with length 5 |
+| `type[5]` in VALUE | Element 5 of an existing value |
+| `struct\[5]type` | Occurrence 5 of field `type` |
+| `@type` in TYPE | Pointer type |
+| `@type` in VALUE | Address of a place |
+| `T[n]: args` | Call of a target selected by an index |
+| `[n]T:` | Sized Array declaration |
+
+The outer colon and prefix boundaries belong to the grammar. Missing brackets are not inferred from an assumed intention; each reached operation executes once in the established order.
 
 An omitted Array element type means void: `[](3)` is a complete TYPE
 with three unspecified axes, and `[]([2 3])` is a complete TYPE with extents
@@ -272,7 +265,13 @@ lexical token class. Invalid TYPE candidates receive the ordinary type diagnosti
 
 The compact form exists at every depth: `@@(name)` in the position of a completed Frame is `@@: name`, and so on for `@@@(name)`. It declares a universal reference of that depth and never obtains a type from `name`.
 
-The group following a TYPE prefix is the count of that prefix: the rank or the array of axis sizes after `[]`, the depth after `@`. A group is never a description of the base: an explicit base is written after the count without parentheses, `[](axes)Struct`, and without a count `[]Struct` and `@Struct`. With no following element type, `[](3)` is a complete void Array TYPE; the count is not conditional on a following base. The axes are given by a number (axes without sizes) or by an array (axes with sizes). A more general type admits a less general one at assignment, and the types do not change; the reverse is not admitted (the author's clarification of 2026-12-01). `[]: [Name]` holds a group with one element and is not `[]: Name`. `[]: []` and `[]int: []` hold a present empty group and construct an empty value; a missing initializer still creates the Array descriptor and never means uninit:Array; it does not supply element values. Empty and one-element groups are kept in the clean graph and in roundtrip. Standalone `[]` in VALUE position constructs an ordinary empty Array; `[items]` constructs an anonymous Array as `[]@: [items]` does. The symbolic head `[]:` retains its declaration role. The declaration Frame supplies its NAME and optional initializer.
+The group following a TYPE prefix is the count of that prefix: the rank or the array of axis sizes after `[]`, the depth after `@`. A group is never a description of the base: an explicit base is written after the count without parentheses, `[](axes)Struct`, and without a count `[]Struct` and `@Struct`.
+
+With no following element type, `[](3)` is a complete void Array TYPE; the count is not conditional on a following base. The axes are given by a number (axes without sizes) or by an array (axes with sizes). A more general type admits a less general one at assignment, and the types do not change; the reverse is not admitted (the author's clarification of 2026-12-01).
+
+`[]: [Name]` holds a group with one element and is not `[]: Name`. `[]: []` and `[]int: []` hold a present empty group and construct an empty value; a missing initializer still creates the Array descriptor and never means uninit:Array; it does not supply element values. Empty and one-element groups are kept in the clean graph and in roundtrip.
+
+Standalone `[]` in VALUE position constructs an ordinary empty Array; `[items]` constructs an anonymous Array as `[]@: [items]` does. The symbolic head `[]:` retains its declaration role. The declaration Frame supplies its NAME and optional initializer.
 
 `[]@int` is an array of pointers to int, `@[]int` a pointer to an array of int, `[][]int` one flat int Array with two logical axes, `@@int` a pointer to a pointer to int, `[]@@int` an array of depth-2 pointers to int. A depth beyond the available resources is refused by the ordinary resource failure; a depth is never truncated or wrapped. The depth of a type orders no chain of objects: `@@@int: p 0` initializes one null reference and allocates no intermediate cells.
 
@@ -296,7 +295,9 @@ An anonymous constructor yields one Array value and declares no name; an ordinar
 
 Collecting a stream into a constructor follows its declared element type. copy copies the address stored in a graph storage slot; it does not copy the slot address or duplicate the addressed {type value} record. The name remains bound to the destination slot, and ordinary copying does not change the target parent. merge deeply copies the used source graph under one source-to-copy map for the operation, preserving sharing and cycles and redirecting internal references and lexical parents to their copies. It does not mutate the original targets. An empty explicit stream contributes zero elements. Obtaining a demanded initializer expression executes it once; consuming a stored record does not execute its declaration initializer.
 
-In DATA, `array(int: first 1; int: second 2)` and its vertical form `array:` with the same fields declare an ordinary named Structure, which is also an Array. Its name keeps the declaration contract of a Structure; it is not an assignable variable holding a reference. In CODE the same forms keep their ordinary role of a call. Sequence operations receive that named Structure explicitly as @array; its named fields and physical elements stay its ordinary fields and elements. Reading the graph does not execute the receiver forms stored in it, and methods in it do not create a separate callable container. Two separately written groups construct their own values. An Array declaration with `[]` creates its own descriptor and initializes its storage from the admitted source elements. A pointer declaration with `@` can retain a reference to the existing Structure. These are distinct value-copy and alias contracts; passing type admission alone does not choose one or reparent the source.
+In DATA, `array(int: first 1; int: second 2)` and its vertical form `array:` with the same fields declare an ordinary named Structure, which is also an Array. Its name keeps the declaration contract of a Structure; it is not an assignable variable holding a reference.
+
+In CODE the same forms keep their ordinary role of a call. Sequence operations receive that named Structure explicitly as @array; its named fields and physical elements stay its ordinary fields and elements. Reading the graph does not execute the receiver forms stored in it, and methods in it do not create a separate callable container. Two separately written groups construct their own values. An Array declaration with `[]` creates its own descriptor and initializes its storage from the admitted source elements. A pointer declaration with `@` can retain a reference to the existing Structure. These are distinct value-copy and alias contracts; passing type admission alone does not choose one or reparent the source.
 
 Within the common canonical type context, equal complete normalized requirements
 return the same descriptor address. The key contains constructor, element/model
@@ -318,18 +319,21 @@ The relation above keeps its direction; it is not pointer equality of the TypeRe
 
 ::, ->, record, prefix type construction and the pattern word operators use one Expression mechanism. Infix declares left/depth/right, prefix depth/right, suffix left/depth; the bilateral template is checked first. Each side is one argument. PRIORITY remains constant metadata; PASS_ARGS_AS_IS is removed. The method consumes selected occurrences according to its declared roles, without a second operand ABI or regex parser.
 
-Expression uses the ordinary graph and one [grouper](EXPRESSION_GROUPING.md), which selects occurrences without executing them. Every group is an LMX Structure and Array. A data reference is grouped within its own region: with `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)`. The space between data values S1 and S2 in `1 + 2 + S1 S2 + 4` separates two Expressions; with `S1: 3` and `S2: 5`, their results form the group `(6 9)`. During runtime Expression evaluation, the grouper removes single-element wrappers: `(((1)))` → `1`, while `(((1 2 3)))` → `(1 2 3)`. An empty or multi-field group remains one occurrence. The source graph stores every Structure as written. A group with several elements occupies one side or one actual position; the method consumes its elements. `(a b c) := (a c b)` passes two complete groups. Operator lmx values are identified by their templates; a binary operator has one left and one right. A computed result resumes the same grouping on demand without repeated effects, retaining its source context. `@Struct` explicitly passes a whole address. `::` extracts frame-variable requirements from DATA, including `int: x f()`, while ignoring names, initializers and ordinary Structure definitions.
+Expression uses the ordinary graph and one [grouper](EXPRESSION_GROUPING.md), which selects occurrences without executing them. Every group is an LMX Structure and Array.
 
-`map`, `apply`, `partial`, `compose`, `pipe`, sequence mutations and searches
-retain their real receiving contracts in both forms. The parsed role selects
-the receiver or operand representation of one published operation family,
-the target definition is explicitly selected before filling DATA. The shared translator preserves
-omissions, named actuals, source order and all non-VALUE roles; it does not
-blindly reinterpret one callable's DATA as another ABI. Built-in receivers
-already enter Expression through P0 and need semantic lowering. Square
-operation configurations use the [bracket contract](BRACKET_SUBPARSER.en.md);
-it reuses the common expression parser rather than introducing a second one. Library-built VALUE operands reuse `FxAsOperand`. See
-[operation forms](OPERATION_FORMS.md) and [publication](GENERIC_OPERATIONS.md#32-публикация-под-одним-именем-и-пересечение-перегрузок).
+A data reference is grouped within its own region: with `S: 2 + 3`, `10 * S` corresponds to `10 * (2 + 3)`. The space between data values S1 and S2 in `1 + 2 + S1 S2 + 4` separates two Expressions; with `S1: 3` and `S2: 5`, their results form the group `(6 9)`.
+
+During runtime Expression evaluation, the grouper removes single-element wrappers: `(((1)))` → `1`, while `(((1 2 3)))` → `(1 2 3)`. An empty or multi-field group remains one occurrence. The source graph stores every Structure as written. A group with several elements occupies one side or one actual position; the method consumes its elements. `(a b c) := (a c b)` passes two complete groups.
+
+Operator lmx values are identified by their templates; a binary operator has one left and one right. A computed result resumes the same grouping on demand without repeated effects, retaining its source context. `@Struct` explicitly passes a whole address.
+
+`::` extracts frame-variable requirements from DATA, including `int: x f()`, while ignoring names, initializers and ordinary Structure definitions.
+
+`map`, `apply`, `partial`, `compose`, `pipe`, sequence mutations and searches retain their real receiving contracts in both forms. The parsed role selects the receiver or operand representation of one published operation family, the target definition is explicitly selected before filling DATA.
+
+The shared translator preserves omissions, named actuals, source order and all non-VALUE roles; it does not blindly reinterpret one callable's DATA as another ABI.
+
+Built-in receivers already enter Expression through P0 and need semantic lowering. Square operation configurations use the [bracket contract](BRACKET_SUBPARSER.en.md); it reuses the common expression parser rather than introducing a second one. Library-built VALUE operands reuse `FxAsOperand`. See [operation forms](OPERATION_FORMS.md) and [publication](GENERIC_OPERATIONS.md#32-публикация-под-одним-именем-и-пересечение-перегрузок).
 
 Array presence selects the admitted Array contract; explicitly passed graph structures and ordinary Arrays participate according to their actual element types, and text remains an ordinary `[]char` Array. Ordinary `*`, `+`, `-`, `/` and comparisons are elementwise. Matrix multiplication is explicitly `A [*] B`; whole `[op]` and explicit indexed `[op rules]` retain their distinct method contracts. An absent axisRules list is not an empty list, and options alone do not create one. `:=` assigns corresponding elements, including `(a b c) := (b c a)`; `.:` is slice assignment with explicit right-aligned broadcasting to a fixed target shape.
 
@@ -403,34 +407,22 @@ state. A supplied comparator consumes two whole typed records, previous
 representative first, candidate second, and its result is admitted by the common
 predicate consumer. Source membership and length remain unchanged.
 
-`equalFields(first, second, same := 0)` checks ordered lengths/elements.
-`FxValueSame` chooses the comparator; the sole paired traversal is
-`FxSequenceDifference`, with independent first/second starts and checked count.
-Default scalar comparison uses the actual `=` contract. Two finite acyclic
-sequences recurse through that same traversal; a scalar and a sequence differ.
-Array comparison masks are not mistaken for one Boolean. Text comparison is
-exact and case-sensitive, including zero characters. Physical Structure equality
-does not infer field-name, model or lexical-parent equality. Cyclic or special
-domain values require an explicit comparator. Type errors and callback failures
-propagate rather than becoming inequality. There is no extra `sameText` loop.
-The [complete equality contract](GENERIC_EQUALITY.md) includes all failure,
-identity, numerical-profile and complexity guarantees.
+`equalFields(first, second, same := 0)` checks ordered lengths/elements. `FxValueSame` chooses the comparator; the sole paired traversal is `FxSequenceDifference`, with independent first/second starts and checked count.
 
-`range(start, stop, step := 1)` uses a step/order profile and materializes its
-finite result. The default exact-integer profile returns dense `[]int`. Positive
-steps include values below stop, negative steps values above stop; stop is
-excluded. A zero or nonprogressing step is refused with `SequenceStep`. Equal
-bounds or a step directed away from stop give an empty result. Each actual is
-evaluated once. The exact-integer profile computes count in `bigint`, checks
-maxLength and byte extent before allocation and does not evaluate a value after
-the last included element: `range(MAX_INT - 1, MAX_INT, step := 2)` has one
-element without an artificial overflow. Other admitted numeric/domain profiles
-define next-value construction, order, direction, length limits and the complete
-element requirement. Rounded arithmetic checks actual advancement; the sign of
-the written step alone is not a termination proof. The result is not a lazy
-iterator or a grammatical meaning of colon.
+Default scalar comparison uses the actual `=` contract. Two finite acyclic sequences recurse through that same traversal; a scalar and a sequence differ. Array comparison masks are not mistaken for one Boolean. Text comparison is exact and case-sensitive, including zero characters.
+
+Physical Structure equality does not infer field-name, model or lexical-parent equality. Cyclic or special domain values require an explicit comparator. Type errors and callback failures propagate rather than becoming inequality. There is no extra `sameText` loop. The [complete equality contract](GENERIC_EQUALITY.md) includes all failure, identity, numerical-profile and complexity guarantees.
+
+`range(start, stop, step := 1)` uses a step/order profile and materializes its finite result. The default exact-integer profile returns dense `[]int`. Positive steps include values below stop, negative steps values above stop; stop is excluded. A zero or nonprogressing step is refused with `SequenceStep`. Equal bounds or a step directed away from stop give an empty result.
+
+Each actual is evaluated once. The exact-integer profile computes count in `bigint`, checks maxLength and byte extent before allocation and does not evaluate a value after the last included element: `range(MAX_INT - 1, MAX_INT, step := 2)` has one element without an artificial overflow.
+
+Other admitted numeric/domain profiles define next-value construction, order, direction, length limits and the complete element requirement. Rounded arithmetic checks actual advancement; the sign of the written step alone is not a termination proof. The result is not a lazy iterator or a grammatical meaning of colon.
 
 `slice(source begin end)` returns a new container of the immediate elements with `begin <= i < end`. It requires `0 <= begin <= end <= length(source)`; an empty interval is allowed, including at the end of the array. A negative index is not counted from the end, and a bound out of range is refused with `ReceiverIndex`, not clipped. The result has the storage profile of the source. This strict three-argument profile has no step parameter; use the signed/strided `slice(source spec)` overload or `source[start:stop:step]`, which share the selection traversal, or explicitly compose `select` with `range`.
+
+<a id="strided-slice-profile"></a>
+The strict three-argument profile differs from the slice-specification form. The `slice(source spec)` overload and suffix form use [normalized signed slice bounds](TERNARY_AND_SLICES.en.md#slice-contract) and the same selection traversal. Negative slice bounds are not negative scalar Array indices.
 
 `reverse(source)` returns a new outer container in reverse physical order with the storage profile of the source. Empty and one-element sources are allowed. The source does not change; reference targets are neither copied deeply nor reparented.
 
@@ -454,29 +446,69 @@ concat(parts) takes one sequence of sequences and joins immediate elements in or
 
 These are ordinary declared failures, not a new exception mechanism. Failures of direct scalar arithmetic, of the admission of a user method, system memory limits and implicit failures keep their existing channels. A new query checks the type of the `accepts` result explicitly before consuming it as int; this neither intercepts nor renames an implicit failure raised by the call of the callback or by its return. The existing `filter` keeps its ordinary admission of the result as int. "A sequence was expected" is reported by the ordinary admission of that requirement: a reference to a number is not turned into a one-element array, and a raw address is not accepted merely because it has the machine size of a pointer.
 
-`foldl` gives the step two explicit actuals, the previous accumulator and the element, in a strictly left fold, and returns a reference `@` to the last accumulator value; for an empty input it returns the original seed without a callback. `scanl` returns the seed followed by the n later accumulators and stores references to the returned states: when a step returns the same mutable target, the history refers to that target, and no deep snapshots are made; an empty `scanl` holds the seed alone. `bind` calls `next` once per element and joins the returned sequences one level deep into a new []@ of explicitly prepared typed-record addresses; a nested array stays one element. `traverse` returns the existing Maybe and stops at the first `none`; on success it holds an ordinary sequence with its declared element contract of the results. `groupBy` uses the current whole element as key when `keyOf=0`, otherwise calls the selected `keyOf` once per element; `sameKey=0` chooses the shared default equality, and keeps a stable order of groups and members; each group has the fields `key` and `items`, and `items` is an ordinary sequence with its declared element contract. A dense source does not make these nested results dense. Empty `map`, `filter`, `zip` and `bind` give an empty result of their established kind. `zip` keeps its pair form with the fields `first` and `second`; for Structure elements the fields refer to the source values, and for dense primitives a stored value is an ordinary primitive record: an address inside dense storage is never presented as the address of an independent `{type value}`.
+`foldl` accumulates from left to right. The step receives two explicit arguments: the previous accumulator and the next element. Its result is a reference `@` to the final accumulator; an empty input returns the original `seed` without calling the step.
 
-`select`, `omit` and `reorder` accept indices through `@` as a sequence of integers: a dense `[]int` or an ordinary Structure of integers. `select` allows repeats, and the order of its result is the order of the indices. `omit` keeps the order of the remaining elements, and a repeated exclusion index removes no further element. `reorder` requires a complete permutation: the right length, valid indices and no repeats. Indices are validated completely before an observable result is built. A graph Structure storage source gives direct references to the selected values; a dense source gives the selected values in new typed storage. `transpose(rows)` takes a sequence of rows of equal length, each of them a sequence read through the same universal access, and returns a sequence of columns, each an ordinary sequence with its declared element contract. An empty outer `rows` gives an empty result, and n empty rows give zero columns. Rows of unequal length fail with `FxShape`; `transpose` is not an implicit reshape of a flat rectangular array. `list(values)` makes a new []@ of explicitly prepared, stable typed-record addresses for the values of an admitted sequence and is never required before `map`, `filter` or `foldl`.
+`scanl` retains the sequence of states: `seed`, followed by n step results. These are references to returned values. If the step repeatedly returns one mutable target, those history entries all refer to it; independent snapshots require explicitly created values. An empty `scanl` contains one `seed`.
+
+`bind` calls `next` once per element and joins the resulting sequences by one level into a new `[]@` of prepared typed-record addresses. A nested Array remains one element. `traverse` returns Maybe: the first `none` ends traversal, while success contains an `@` sequence of results.
+
+`groupBy` retains group order and member order. With `keyOf=0`, the whole element is the key; otherwise the selected `keyOf` runs once per element. `sameKey=0` selects common equality. Each group has `key` and `items` fields; `items` is an `@` sequence even for a dense source.
+
+Empty `map`, `filter`, `zip`, and `bind` return an empty result of their defined kind. Each `zip` result is a pair with `first` and `second` fields. For Structures these refer to the original values; dense primitives use ordinary primitive records. An address inside dense storage is never presented as a separate `{type value}` record.
+
+`select`, `omit`, and `reorder` accept an integer sequence through `@`: a dense `[]int` or an ordinary Structure of integers. All indices are checked before constructing an observable result.
+
+| Operation | Order and repeated indices |
+| --- | --- |
+| `select` | Output follows index order; repetitions are allowed |
+| `omit` | Remaining elements retain source order; repeating an omitted index removes nothing further |
+| `reorder` | Requires a full permutation of the correct length, with no duplicates or invalid indices |
+
+A graph Structure supplies direct references to selected values. A dense source supplies values in new typed storage.
+
+`transpose(rows)` accepts equal-length rows through the common sequence access contract. It returns a sequence of columns, each an `@` sequence. An empty outer input and any number of empty rows produce zero columns. Unequal rows fail with `FxShape`; this operation does not implicitly reshape a flat Array.
+
+`list(values)` creates a new `[]@` from prepared stable addresses of the sequence's typed values. This conversion is not required before `map`, `filter`, or `foldl`.
 
 replaceRange requires `0 <= begin <= end <= length(target)` and checked new length `oldLength - (end - begin) + length(values)`. The values sequence is supplied under its own actual type. []T receives admitted T payloads directly; []@ receives pointer values; a graph storage slot receives only an admitted address of a typed value record. Validate the entire replacement before mutation. No arbitrary []@-to-lmx narrowing is implied. append uses begin=end=length(target); insert uses begin=end=position; deleteAt supplies an empty values sequence. Names remain associated with slot addresses under the ordinary graph rules.
 
 Dense Arrays, pointer Arrays and explicitly passed graph sequences use the same declared elementwise operation mechanism. Each reached pair must admit the selected scalar action under its actual types. []@ entries are void-pointer values, not automatically unboxed arbitrary records. A graph container may expose typed values through its own validated access contract; no implicit numeric promotion or recursive pointer chasing is added. Shape and length checks precede element effects; inputs remain unchanged until an explicit assignment. Ready Array destinations keep identity, length, shape and type, and compound assignment obtains its destination once. Material groups `(2; 5; 9) * (3; 4; 2)` remain two complete operand sides consumed by the chosen method. [Array assignment](ARRAY_EXPRESSIONS.en.md#assignment).
 
-An explicit actual suppresses the initializer of its input. An omitted input with its own default keeps that default, and an unused computed default is not executed for the sake of the common transport. An omitted actual is never replaced by zero, an empty Structure, null or an artificial uninit record. Only a visible receiving dynamic declaration permits additional filling from another caller namespace. Ordinary binding to active lexical DATA needs no such modifier; plain receiving names stay lexical and explicit passing stays allowed. Traversal state uses ordinary lexical declarations and explicit arguments/paths. Adapters preserve the callback input policy without marking every input required or dynamic, and without a source export filter. A service format of already prepared actuals, such as the one of `attempt`, is internal and is not a required user format of a collection. An explicitly passed whole structural pointer is one actual. Reached lmx data retain their own group; a computed result occupies one occurrence, and adjacent Expressions are not joined. The actual DATA/parent of the callback is kept; the items container, the internal engine and the call site do not become its lexical owner. Dynamic binding follows the actual call chain: an operation that adds an ordinary call of its own does not promise to skip that level and restore an alias to an outer caller, and there is no global snapshot of the environment. During a traversal the callback does not change the membership of the traversed sequence, its length and stored elements; other objects may change, and the change is visible to later calls. No deep snapshot of the source is taken, and the rule needs no system that tracks every write. A failure on element i stops the traversal: elements i + 1 and later are not processed, no partial result of `map`, `filter` or `scanl` is returned as a success, and the effects already made remain. Generic calls keep `FxCallFailure` with the original name and payload; an implicit or system failure is not turned into `FxCallFailure`, `none`, false, a retry or a universal Result.
+### Callback arguments and effects
 
-The new receivers use ordinary input declarations, without blanket `required`. Their own data and defaults, such as `step := 1`, are kept; lexical and permitted dynamic binding follow the common rules. An explicitly chosen `required` contract would demand a new explicit actual on every call, even with a default or retained DATA value. Service places use ordinary lexical declarations. These rules do not change the input policy of a supplied callback.
+An explicit argument replaces its input's initializer. An omitted argument retains its own default; if a computed default is unused, its initializer does not run. Omission differs from zero, null, an empty Structure, and `uninit:T`.
+
+Ordinary binding to active lexical DATA is retained. Lookup in another caller namespace requires a visible receiving `dynamic`. An adapter preserves each input's policy rather than marking every input `required` or `dynamic`. Internal prepared-argument formats, such as that used by `attempt`, do not become mandatory user collection formats.
+
+An explicit pointer to a whole Structure remains one actual. Data `lmx`, including a computed result, is processed within its own group and does not join neighboring Expressions. The callback retains its actual DATA/parent; the element container and service traversal algorithm do not become its lexical owner.
+
+Dynamic lookup follows the actual call chain. If an adapter adds an ordinary call, that level participates in the chain: traversal does not promise to skip it and restore an alias to a more distant caller field. There is no global environment snapshot.
+
+During traversal, the callback retains the source's membership, length, and stored elements. It may change other objects, and later calls observe those changes. This requires neither a deep source copy nor tracking of every write.
+
+Failure at element i stops traversal before later elements are processed. A partial `map`, `filter`, or `scanl` result is not returned as success; completed external effects remain. A declared `FxCallFailure` retains its original name and payload. System and implicit failures keep their own contract rather than automatically becoming `none`, false, retry, or Result.
+
+The `required` modifier has a separate meaning: that input demands an explicit argument on every call. A same-named local, a ready default, or previously filled DATA cannot replace it. Unmarked inputs retain ordinary binding and their own defaults, such as `step := 1`. These policies apply separately to the traversal operation and its supplied callback.
 
 A zero value, a null reference, an empty sequence, void, `None` and `uninit:T` remain different cases. Moving a reference to an `uninit:T` record reads no payload; reading the value, or its admission by a particular callback, is the ordinary check of that use, not a duty of every traversal.
 
-Preserving the storage profile keeps the kind of the elements and their way of storage; it does not guess a new multidimensional shape. A linear traversal visits the immediate elements in physical order, and `length` stays the total number of elements. A new selected result has a linear description: an operation neither builds rows or a shape from one length nor rewrites external dimension descriptions, and an insertion or deletion in a flat backing does not promise to recompute an external multidimensional description.
+### Result storage and shared references
 
-A new outer container and shallow `copy` preserve the stored target addresses and the original lexical parents. Replacing an outer slot leaves its source slot unchanged; writing a shared value record remains shared. `merge` creates the deeply copied graph under one common map, and `project` uses that merge contract for its selected fields. Internal references, cycles and copied method owners are redirected consistently; collecting the emitted fields does not make the collector the method’s parent. Distinct merge operations use distinct maps. An explicit graph write changes its selected graph; a local assignment changes the activation’s place. A physical Structure-slot replacement adds no check against the former element’s requirement. Compatible native implementation references may be retained for unchanged method bodies; later graph writes neither refresh nor clear their entries automatically.
+Linear traversal visits immediate elements in physical order. `length` is their total count; retaining the profile means retaining their type and storage method. A length alone does not determine rows or a multidimensional shape. Insertions and removals in flat storage therefore do not automatically recompute an external dimension description.
+
+A new outer container and shallow `copy` preserve the stored target addresses and the original lexical parents. Replacing an outer slot leaves its source slot unchanged; writing a shared value record remains shared.
+
+`merge` creates the deeply copied graph under one common map, and `project` uses that merge contract for its selected fields. Internal references, cycles and copied method owners are redirected consistently; collecting the emitted fields does not make the collector the method’s parent. Distinct merge operations use distinct maps.
+
+An explicit graph write changes its selected graph; a local assignment changes the activation’s place. A physical Structure-slot replacement adds no check against the former element’s requirement. Compatible native implementation references may be retained for unchanged method bodies; later graph writes neither refresh nor clear their entries automatically.
 
 A char array is an array of physical char elements of exact length: an inner NUL is an ordinary element, and no terminator is added. Slicing char elements is not Unicode slicing; positions of Unicode scalar values use an explicitly selected text profile of [text patterns](#patterns).
 
 New results follow the ordinary Message and arena rules; a reference alone does not extend the life of a finished activation. A stored primitive value never points to a finished C-stack local, and moving or returning references does not authorize a hidden deep copy of the environment to repair a lifetime. A result holding source references is an independent outer container, not a promise that every reachable object is independent; independent graph construction uses the explicit deep `merge`/`project` contract. Shallow `copy` preserves shared targets.
 
-The sequence profile adds no general broadcasting of dimensions, no hidden row views, no reshape storage, no lazy pipeline, no recursive flattening and no synonyms of `foldl`, `scanl` or `each`. Multidimensional arrays, iterator/yield and the ordinary description of other algorithms by Structures remain. `each` keeps its iterator/yield/Stop rules. `compose` constructs a callable while preserving the source input policy and exact result; `pipe` applies stages to a whole typed value and returns the actual final result. `repeat` and `lazy` retain their distinct execution contracts, including lazy's cached result. [Canonical operations](GENERIC_OPERATIONS.md) distinguish construction from value application.
+A sequence provides linear access; the selected operation determines whether to create a result or use iteration. It adds no automatic dimension broadcasting, recursive flattening, or reshaping. Multidimensional Array rules are covered separately.
+
+Ordinary composition tools use the same access. `each` follows iterator/yield/Stop. `compose` constructs a callable retaining its input and result policies; `pipe` passes a whole typed value between stages. `repeat` and `lazy` retain their own contracts, including result caching for `lazy`. [Common operations](GENERIC_OPERATIONS.md) distinguish building a computation from applying it.
 
 <a id="patterns"></a>
 ## 4. Patterns over typed sources
@@ -561,7 +593,15 @@ The source must remain alive and unchanged during an operation, suspended iterat
 <a id="patterns-details"></a>
 ### Exact pattern contracts
 
-`Pattern`, `RxPreparedSource`, `ArrayView`, `TextView`, `Match` and `Span` are ordinary structural requirements and values. Their complete TYPE requirements use the common TypeRef interner; they introduce no pattern-specific C object kind, extra Lmx fields, new pointer category or instruction language. A Pattern is an ordinary callable Structure with a real DATA/parent. Applying it to an input, a position and the current state of captures gives an ordered sequence of possible continuations; a continuation holds the new position and the capture journal of its path. This describes the observable contract: an implementation may enumerate the continuations with an ordinary iterator, keep explicit continuations or use prepared native code. Builders construct ready Pattern values: they match nothing, read no future input and never call the body of a supplied Pattern. A Pattern can be stored, passed, returned and assembled from run-time values; ordinary call and admission rules apply, and no statically fixed arity of the whole Pattern is required. A string in a Pattern position is accepted by the consumer's contract as a literal sequence, and an empty string is equivalent to `emptyPattern`; this is a decision of the consumer, not a P0 transformation or a regex grammar inside the string. A number alone means no character, range or repetition count: its meaning is set by the particular parameter of a receiver. A ready name such as `anyElement` is read as a value; it is not an implicit call without arguments. A `Match` holds at least `source`, `begin`, `end` and `captures`; `source` keeps the original view and its prepared source/profile with the rule for interpreting positions.
+A **Pattern** is an ordinary callable Structure. It receives a source, a starting position, and capture state, then yields ordered possible continuations. Each continuation holds a new position and the captures of its path: it is a successful matching alternative from which the search can proceed.
+
+A Pattern builder creates this value without matching future input or invoking the body of a supplied pattern. Patterns can be stored, passed, returned, and composed at execution time. They retain their actual DATA/parent and ordinary call and admission rules; all Patterns need not share a statically fixed arity.
+
+A receiving operation may interpret a string as a literal sequence and an empty string as `emptyPattern`. This is the operation's contract, not a separate regex language inside strings. A number has the meaning of its specific parameter, such as a repetition count. A ready name such as `anyElement` is read as a value without an implicit call.
+
+A **Match** contains at least `source`, `begin`, `end`, and `captures`. Its source retains the original view and prepared profile defining the meaning of positions. A `Span` describes a source range; `ArrayView` and `TextView` describe access to its units.
+
+**Representation detail.** These values, including `RxPreparedSource`, use ordinary structural requirements and the common TypeRef mechanism. They need no separate pointer kind or additional `Lmx` fields. Continuations may be enumerated by an ordinary iterator, explicit continuation values, or prepared native code, while retaining the same observable order.
 
 Pattern operators obtain their selected arguments under their own contracts; no PASS_ARGS_AS_IS field is present.
 
@@ -576,7 +616,15 @@ Variadic prefix spellings are removed. A multi-item group is one argument and is
 
 
 
-`|` gets one new meaning, the ordered alternative of Patterns, used alike by `asciiLetter | asciiDigit` and `literal("cat") | "dog"`. Character classes are ordinary one-character Patterns; there is no separate branch that unites classes, removes coinciding paths or changes the error rules. When at least one logical argument of a `|` is a ready Pattern, every other one must be a Pattern or text accepted literally; an arbitrary Structure or a number does not become a Pattern. When there is no Pattern, the former contract of `|` holds, and an outer `wholeMatch` does not change the meaning of an operation already evaluated. An alternative of texts alone is written `literal("a") | "b"` or `choice(patterns := ("a" "b"))`. An LMX string is an array of type `[]char`, so `"a" then "b"` and `"a" times 3` have their meaning at once, without an initial Pattern marker and without touching `+` or `*`. Arithmetic `+`, `*` and the operations `&`, `-`, `~` get no Pattern meaning; there are no `or`, `and` or `xor` words. Sequence is `then`, look-ahead and look-behind have their explicit receivers, and a more complex set of characters is given by `satisfy` with an ordinary predicate. Logical `&&`, `||`, `!` and bitwise `&`, `^`, `~` keep their meanings.
+### Alternatives and composition
+
+For Patterns, `|` is an ordered alternative: try the left pattern before the right. This applies to `asciiLetter | asciiDigit` and `literal("cat") | "dog"`. Character classes are ordinary one-character Patterns, so combining them retains the same paths and errors.
+
+If either argument of `|` is a Pattern, the other must be a Pattern or admitted literal text. Without a Pattern, the ordinary `|` contract applies; a later `wholeMatch` cannot change the meaning of an already evaluated operation. Write a choice between two texts as `literal("a") | "b"` or `choice(patterns := ("a" "b"))`.
+
+An LMX string has type `[]char`. `then` and `times` accept it directly: `"a" then "b"` describes a sequence, and `"a" times 3` describes repetition. `+`, `*`, `&`, `-`, and `~` retain their arithmetic or bitwise meanings; they do not acquire Pattern meanings. There are no separate word operators `or`, `and`, or `xor`.
+
+Lookahead and lookbehind use explicit operations; a custom element class uses `satisfy` with a predicate. Logical `&&`, `||`, `!` and bitwise `&`, `^`, `~` also retain their ordinary contracts.
 
 `literal(value)` builds a Pattern for a block of source units. For a text
 profile it decodes the retained text; for an Array profile it compares whole
@@ -614,15 +662,57 @@ These domain rules do not create a second Pattern engine.
 
 then(patterns := @S) and choice(patterns := @S) accept the ready named structural sequence S as one explicit pointer. An ordinary Array or pointer-valued variable can be supplied by value under its actual type. The method reads immediate parts, admitting a Pattern or an explicit literal-source role. A nested Pattern remains one part; no recursive method-local opening is introduced. LMX data in an Expression retain their group boundary; the Pattern method itself consumes parts under the stated contract. times n sets both bounds to n, atLeast n sets the lower bound, atMost n the range 0..n, optional 0..1; all use extendFirst. atomic receives its complete chosen Pattern under the ordinary contract.
 
-`start` and `end` test the exact bounds of the whole input; a final line break is no exception for `end`. `lineStart` succeeds at the start of the input and right after a complete `lineBreak`; `lineEnd` succeeds at the end of the input and before the start of a complete `lineBreak`. Line anchors do not succeed between CR and LF. An empty line and the position after a final separator have both ordinary bounds. `wordBoundary` succeeds where the membership of the neighbouring units in `asciiWord` differs; outside the input counts as "not a word". It is a technical ASCII boundary, not a definition of a natural-language word. Another boundary is given by `boundaryOf(predicate := F)`: a pure terminating test of one unit sets membership. The receiver compares the results on the two sides of the position, takes the result outside the input as false without calling F, and does not try to prove by analysis that an arbitrary Pattern has one character.
+`start` and `end` test the exact bounds of the whole input; a final line break is no exception for `end`. `lineStart` succeeds at the start of the input and right after a complete `lineBreak`; `lineEnd` succeeds at the end of the input and before the start of a complete `lineBreak`. Line anchors do not succeed between CR and LF. An empty line and the position after a final separator have both ordinary bounds.
 
-At one start position every Pattern sets an order of candidates. `P | Q` considers the candidates of P before those of Q. `P then Q` considers, for the current candidate of P, the fitting continuations of Q; when they are exhausted, it returns for the next candidate of P. The order is kept under nesting. `extendFirst` tries one more iteration before stopping at each permitted point; `stopFirst` tries stopping before one more iteration. Stopping is forbidden before the minimum is reached, and continuing is forbidden at the maximum; inside the body its own order of alternatives is kept. This is a local order of search, not a global sorting by length or by the number of iterations: the alternatives `literal("aa") | "a"` may give one iteration `aa` before two iterations `a`, and neither the start position nor the order of the written alternatives is rearranged for a longer match. `emptyPattern times 3` succeeds, and `emptyPattern atLeast 0` creates no infinite chain: with `extendFirst` it makes one empty iteration, and with `stopFirst` it first offers zero iterations. When the body has other variants, backtracking keeps the possibility of trying them, and captures reflect exactly the chosen number of executed iterations. No rollback of the external graph follows from this: only the attempt's own data, the position and the capture journal, are discarded. The ordinary `retry` is not redefined and does not become a transaction.
+`wordBoundary` succeeds where the membership of the neighbouring units in `asciiWord` differs; outside the input counts as "not a word". It is a technical ASCII boundary, not a definition of a natural-language word. Another boundary is given by `boundaryOf(predicate := F)`: a pure terminating test of one unit sets membership. The receiver compares the results on the two sides of the position, takes the result outside the input as false without calling F, and does not try to prove by analysis that an arbitrary Pattern has one character.
 
-`capture(name pattern)` keeps the start position, runs `pattern` and adds its successful range to the history of the name. The name is an ordinary string compared by content; there is no global registry of captures. The history holds all completed captures of the successful path, repetitions included. Several occurrences of one explicit name add elements to one history, in the order of completion: an inner capture of the same name completes before the outer one. `sameAs(name)` consumes a range equal to the last completed capture of that name on the current path, using the shared two-start comparator in the selected source units. With no such capture it is an ordinary mismatch, and a later capture to the right does not count as already obtained. Captures neither write into the locals of the caller nor use them as a fallback source. `ahead(pattern := P)` tests that P has a result from the current start. `behind(pattern := P)` tests that P has a result ending exactly at the current position; its possible starts lie between 0 and that position, and no statically known width is required, although an optimization of fixed ranges is allowed. The negative forms succeed when there is no such result; the outer position does not change. Lookaround is a pure test: its inner captures are not published outward, while earlier captures can be read through `sameAs`. An error inside a test remains an error and never becomes a success of the negative form. Full compatibility with the capture behavior of Perl is not claimed.
+### Search order and repetition
 
-`find` tries start positions from 0 to the length inclusive, selecting the least successful start and, within it, the first admissible candidate. `contains` tests the presence of a `find` result and `matches` the presence of a `wholeMatch` result; neither materializes capture text to obtain the Boolean. After a nonempty result `[s,e)`, `eachMatch` searches anew from e. After an empty result `[s,s)` it first tests the same start again, excluding every zero-length candidate: a nonempty candidate there is emitted, otherwise the start advances by one unit. At the end of the input the search completes after the last empty result. `eachMatch` need not emit every zero-length variant of one start again. The capture history of each emitted match starts anew. The iterator uses the ordinary `yield` and completion by `throw: Stop`; another declared exit remains an error. `replaceFirst` uses the first result of `find`, and `replace` the sequence of `eachMatch`; both return a new value assembled by the selected source profile and do not change the source. With no match the result equals the source by value; identity of the address is not promised. When a replacement callback fails, no partial result is returned, and the external effects of callbacks already made are not rolled back. The copying cursor of source fragments and the position of the next search are different values, so advancing after an empty match loses no source element between insertions. `split` uses the same order of non-overlapping separators. It produces the source-profile values between their intervals, excludes the separators and keeps empty fields, the outer ones included; captures of a separator are not added to the result, and the parts are fresh outer arrays admitted by the source profile. With no separator the result is one element, the whole input; an empty input with no separator gives one empty element. An empty input with `emptyPattern` has one empty separator and gives two outer empty fields. There are no implicit modes that remove outer empty fields, insert captures, search with overlap or limit the number of replacements.
+At one start position, a Pattern defines candidate order. `P | Q` enumerates P's alternatives before Q's. For each candidate of P, `P then Q` enumerates suitable continuations of Q; once they are exhausted, it tries the next P candidate. Nesting retains this order.
 
-`utf8Text(source)` makes an ordinary view of valid UTF-8. Its units and all public positions are Unicode scalar values, not UTF-16 code units and not graphemes; CRLF takes two units. The source stays the original `[]char` array of exact length: no terminating NUL is added, and an inner U+0000 is an ordinary character. `byteText(source)` reads every element as a byte with the value 0 to 255, whatever the signedness of C `char`; the byte profile requires an eight-bit byte substrate, and another machine profile does not silently get another range of values. Positions are counted in bytes. Text literals in a Pattern are interpreted in the same selected profile; ASCII examples are the same in both. Invalid UTF-8, surrogate encodings and invalid sequences included, fails with `PatternEncoding`; the decoder never inserts U+FFFD. Future Unicode properties require an explicitly supplied version of their tables and a described profile, and a change of those tables must not silently change the meaning of an already prepared Pattern. A builder keeps no temporary service references `left`/`right` to records of a finished activation. Numeric parameters are kept by value; references to Patterns, texts, capture names and sequences of parts are kept in the builder's own ordinary DATA with an admissible lifetime. Referenced dependencies stay alive and unchanged until the applications of the Pattern and the accesses to results that hold them complete; independent copies are made explicitly by the caller.
+Repetition chooses between extending and stopping. `extendFirst` tries another iteration first; `stopFirst` tries to stop first. Stopping is allowed only after the minimum count, and extending only before the maximum. The body retains its own alternative order.
+
+This is a local search order, not sorting by match length or iteration count. For example, `literal("aa") | "a"` can produce one `aa` iteration before two `a` iterations. Neither the start position nor alternative order is rearranged to prefer a longer match.
+
+Empty matches do not create an infinite loop. `emptyPattern times 3` succeeds. For `emptyPattern atLeast 0`, `extendFirst` performs one empty iteration, while `stopFirst` offers zero first. Other body alternatives remain available on backtracking, and captures reflect the exact number of performed iterations.
+
+Backtracking discards only the failed attempt's own position and capture log. It does not roll back the external graph. Ordinary `retry` retains its own contract.
+
+### Captures and non-consuming checks
+
+`capture(name pattern)` retains the starting position and adds the successful range of `pattern` to that name's history. Names are ordinary strings compared by content. The history includes every completed capture on the selected path, including repetitions. If an inner and outer capture share a name, the inner capture finishes and enters the history first.
+
+`sameAs(name)` matches a range against the latest completed capture of that name on the current path, in the selected source's units. Without such a capture, it does not match; a future capture to the right is unavailable. Captures neither read nor fill caller locals.
+
+`ahead(pattern := P)` checks for a P result starting at the current position. `behind(pattern := P)` checks for one ending exactly there, with possible starts from 0 through that position. Its width need not be statically known, although fixed ranges may be optimized.
+
+Negative forms succeed when no suitable result exists. All these checks retain the outer position. Their internal captures are not published, but earlier captures remain readable through `sameAs`. An error remains an error even in a negative check. This is LMX's own contract; Perl capture behavior does not follow from it.
+
+### Finding, replacing, and splitting
+
+`find` tries starting positions from 0 through the source length. It selects the earliest successful start and the first admissible candidate there. `contains` tests for a `find` result; `matches` tests for a `wholeMatch` result. Neither materializes capture text just to obtain a Boolean.
+
+After a nonempty match `[s,e)`, `eachMatch` continues at e. After an empty match `[s,s)`, it first retries that start while excluding empty candidates. If no nonempty result remains, the start advances by one unit. At the end of input, search finishes after the last empty result; it need not enumerate every empty alternative there.
+
+Each yielded match begins with a fresh capture history. The iterator uses ordinary `yield` and `throw: Stop` for completion; other declared exits remain errors.
+
+`replaceFirst` uses the first `find` result; `replace` uses the `eachMatch` sequence. Both create a new value through the source profile while retaining the source itself. With no matches, the result equals the source by value but need not share its address. A replacement callback failure returns no partial result and does not roll back completed external effects.
+
+Replacement keeps a source-fragment copy cursor separately from the next search position. Advancing after an empty match therefore loses no source elements between insertions.
+
+`split` uses the same order of non-overlapping separators. It returns new outer Arrays for the fragments between them, excluding separators and their captures. Empty fields, including leading and trailing ones, remain present.
+
+Without a separator, the result contains one element: the entire input. An empty input therefore produces one empty element. With `emptyPattern` as separator, an empty input has one empty separator and produces two outer empty fields. There are no implicit modes for dropping these fields, inserting captures, overlapping search, or limiting replacement counts.
+
+### Text units and lifetime
+
+`utf8Text(source)` presents valid UTF-8 as Unicode scalar values. All public positions count those values, rather than UTF-16 code units or grapheme clusters. CRLF occupies two units. The original `[]char` retains its exact length: no trailing NUL is added, and an internal U+0000 remains an ordinary character.
+
+`byteText(source)` reads each element as a byte from 0 through 255 regardless of C `char` signedness. It requires an eight-bit byte basis and counts positions in bytes. Pattern text literals use the selected profile; ASCII examples agree in both profiles.
+
+Invalid UTF-8, including surrogate encodings, fails with `PatternEncoding`. The decoder does not substitute U+FFFD. A profile using Unicode property tables must identify their version explicitly: changing the tables must not change a prepared Pattern's meaning.
+
+A builder stores numeric parameters by value, and references to patterns, texts, capture names, and composition parts in its own DATA. It does not retain temporary `left`/`right` places from an ended activation. Referenced sources must stay alive and unchanged during Pattern application and use of results that depend on them. Independent copies are explicit.
 
 | Situation | Outcome |
 | --- | --- |
@@ -653,12 +743,8 @@ Adapter construction must retain the source declaration policy and a positional 
 The LMX implementation keeps adapter algorithms in LMX and isolates access to the kernel's existing call-preparation phases. These bridges do not create a persistent environment, a new VM, or automatic native compilation. See [adapter implementation](patterns/LMX_Fn_Receivers/GENERIC_IMPLEMENTATION.md), [kernel boundaries](patterns/LMX_Fn_Receivers/KERNEL_REQUIREMENTS.md), and [acceptance](patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md).
 
 <a id="acceptance"></a>
-## 6. Acceptance and publication
+## 6. Examples and observable properties
 
-The core-type scenarios, sequence scenarios, original pattern scenarios, and adapter A01–A20/B01–B11 requirements remain acceptance obligations for interpreter, native, and both transitions. Added cases cover the distinct `replaceRange`/`splice` results and both boundary predicates, including alternatives, overlap, empty boundaries, actual element profiles, and aliasing. They must be run against the actual kernel. This archive separately records source coverage, unresolved integration duties, and reproducible character counts. Neither a documentation link nor a matching source token is a runtime PASS.
+The examples cover core types, sequence operations, and patterns; adapter cases A01–A20/B01–B11 are described in [their package](patterns/LMX_Fn_Receivers/tests/ACCEPTANCE.md). Cases for `replaceRange` and `splice` check their distinct results. Boundary-predicate cases cover alternatives, overlap, and empty boundaries. Element profiles and shared-reference rules apply throughout.
 
-Examples retain genuinely different algorithms from the uploaded archive; minor one-line alternatives become notes. Syntax migrations apply to retained algorithms too. A shorter candidate is eligible only when it preserves the complete scenario, fields, effects, failure behavior, and comparable library boundary. LMX usage calls direct core functions from the [common inventory](CORE_FUNCTIONS.md); control-language usage calls actual libraries or native facilities, not our comparison implementations. Implementation comparisons retain complete stated contracts on both sides and count shared dependencies separately. Code length is not a performance measurement.
-
-
-<a id="strided-slice-profile"></a>
-The strict three-argument interval profile remains strict. The new `slice(source spec)` overload and suffix form use [normalized signed slice bounds](TERNARY_AND_SLICES.en.md#slice-contract) and the same selection traversal. Negative slice bounds are not negative scalar Array indices.
+The examples cover distinct algorithms, with short variations explained nearby. They use direct core functions from the [common inventory](CORE_FUNCTIONS.md). Cross-language comparisons match the task, results, effects, and failures, while accounting for shared dependencies separately. Code length describes how an algorithm is expressed; it does not measure execution speed.

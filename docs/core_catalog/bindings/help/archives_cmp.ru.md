@@ -35,6 +35,8 @@ MessagePackRevision:
 <a id="method-capi_3fede6602bf80f33"></a>
 ## `cmp_init`
 
+Инициализирует context CMP.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -49,14 +51,6 @@ MessagePackRevision:
 void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper skip , cmp_writer write )
 ```
 
-Инициализирует context CMP.
-
-Если вы не собираетесь читать, `read` может быть NULL, но вызов function `*read*` приведет к сбою; чека нет.
-
-`skip` может быть NULL, и в этом случае function пропуска будут использовать `read`.
-
-Если вы не собираетесь писать, `write` может быть NULL, но вызов function `*write*` приведет к сбою; чека нет.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`cmp_init`](../document.lm2#L1139):**
@@ -64,6 +58,17 @@ void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper ski
 ```lm2
 document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если вы не собираетесь читать, `read` может быть NULL, но вызов function `*read*` приведет к сбою; чека нет.
+
+`skip` может быть NULL, и в этом случае function пропуска будут использовать `read`.
+
+Если вы не собираетесь писать, `write` может быть NULL, но вызов function `*write*` приведет к сбою; чека нет.
+
+</details>
 
 **Реализация C:** [cmp.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-789)
 
@@ -75,6 +80,8 @@ document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_wri
 <a id="method-capi_08f8746b69de6589"></a>
 ## `cmp_mp_version`
 
+Возвращает версию MessagePack, используемую CMP.
+
 ### Аргументы
 
 Без аргументов.
@@ -84,8 +91,6 @@ document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_wri
 ```c
 uint32_t cmp_mp_version ( void )
 ```
-
-Возвращает версию MessagePack, используемую CMP.
 
 **Нативный результат:** `uint32_t`.
 
@@ -904,6 +909,8 @@ document\binary\cmp\cmp_object_is_int(input_obj)
 <a id="method-capi_46221a274e9be8e1"></a>
 ## `cmp_object_is_long`
 
+Проверьте тег type уже декодированного object MessagePack. Предикат принимает integer кодировки со знаком NEGATIVE_FIXNUM, SINT8, SINT16, SINT32  и SINT64. Он не считывает byte из stream и не преобразует сохраненное значение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -915,8 +922,6 @@ document\binary\cmp\cmp_object_is_int(input_obj)
 ```c
 bool cmp_object_is_long ( const cmp_object_t * obj )
 ```
-
-Проверьте тег type уже декодированного object MessagePack. Предикат принимает integer кодировки со знаком NEGATIVE_FIXNUM, SINT8, SINT16, SINT32  и SINT64. Он не считывает byte из stream и не преобразует сохраненное значение.
 
 **Результат:** true для пяти кодировок целых чисел со знаком, перечисленных выше; false для всех остальных тегов type, включая unsigned кодировки.
 
@@ -1327,6 +1332,8 @@ document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_s
 <a id="method-capi_22f8817c61e3d3ba"></a>
 ## `cmp_read_array`
 
+Считывает array из бэкэнда
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1339,8 +1346,6 @@ document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_s
 ```c
 bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )
 ```
-
-Считывает array из бэкэнда
 
 **Нативный результат:** `bool`.
 
@@ -1360,6 +1365,8 @@ document\binary\cmp\cmp_read_array(input_ctx input_size)
 <a id="method-capi_7220f2a38690864d"></a>
 ## `cmp_read_bin`
 
+Считывает упакованные двоичные данные с серверной части.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1373,8 +1380,6 @@ document\binary\cmp\cmp_read_array(input_ctx input_size)
 ```c
 bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )
 ```
-
-Считывает упакованные двоичные данные с серверной части.
 
 **Нативный результат:** `bool`.
 
@@ -1394,6 +1399,8 @@ document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
 <a id="method-capi_84ad69c964891e61"></a>
 ## `cmp_read_bin_size`
 
+Считывает размер упакованных двоичных данных с серверной части.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1406,8 +1413,6 @@ document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
 ```c
 bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )
 ```
-
-Считывает размер упакованных двоичных данных с серверной части.
 
 **Нативный результат:** `bool`.
 
@@ -1427,6 +1432,8 @@ document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
 <a id="method-capi_84d40b2abdd0f6e5"></a>
 ## `cmp_read_bool`
 
+Считывает boolean значение из бэкэнда
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1439,8 +1446,6 @@ document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
 ```c
 bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )
 ```
-
-Считывает boolean значение из бэкэнда
 
 **Нативный результат:** `bool`.
 
@@ -1460,6 +1465,8 @@ document\binary\cmp\cmp_read_bool(input_ctx input_b)
 <a id="method-capi_83de7996539440de"></a>
 ## `cmp_read_bool_as_u8`
 
+Считывает boolean значение как unsigned char из серверной части; это полезно, если ваше приложение использует другой boolean type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1472,8 +1479,6 @@ document\binary\cmp\cmp_read_bool(input_ctx input_b)
 ```c
 bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )
 ```
-
-Считывает boolean значение как unsigned char из серверной части; это полезно, если ваше приложение использует другой boolean type.
 
 **Нативный результат:** `bool`.
 
@@ -1493,6 +1498,8 @@ document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
 <a id="method-capi_10dc3be6cc15a17a"></a>
 ## `cmp_read_char`
 
+Считывает integer со знаком, которое помещается в число char со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1505,8 +1512,6 @@ document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
 ```c
 bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )
 ```
-
-Считывает integer со знаком, которое помещается в число char со знаком.
 
 **Нативный результат:** `bool`.
 
@@ -1526,6 +1531,8 @@ document\binary\cmp\cmp_read_char(input_ctx input_c)
 <a id="method-capi_cd203e526f8457d0"></a>
 ## `cmp_read_decimal`
 
+Считывает значение с плавающей запятой (одинарной или с точностью double) из серверной части.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1538,8 +1545,6 @@ document\binary\cmp\cmp_read_char(input_ctx input_c)
 ```c
 bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )
 ```
-
-Считывает значение с плавающей запятой (одинарной или с точностью double) из серверной части.
 
 **Нативный результат:** `bool`.
 
@@ -1590,6 +1595,8 @@ document\binary\cmp\cmp_read_double(input_ctx input_d)
 <a id="method-capi_8a0537806914a32c"></a>
 ## `cmp_read_ext`
 
+Считывает расширенный type из серверной части
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1604,8 +1611,6 @@ document\binary\cmp\cmp_read_double(input_ctx input_d)
 ```c
 bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
 ```
-
-Считывает расширенный type из серверной части
 
 **Нативный результат:** `bool`.
 
@@ -1820,6 +1825,8 @@ document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
 <a id="method-capi_fef7bf9cb72772a6"></a>
 ## `cmp_read_ext_marker`
 
+Считывает маркер расширенного type из серверной части.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1833,8 +1840,6 @@ document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
 ```c
 bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 ```
-
-Считывает маркер расширенного type из серверной части.
 
 **Нативный результат:** `bool`.
 
@@ -2200,6 +2205,8 @@ document\binary\cmp\cmp_read_float(input_ctx input_f)
 <a id="method-capi_3514fd0c28e1008c"></a>
 ## `cmp_read_int`
 
+Считывает integer со знаком, которое помещается в число int со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2212,8 +2219,6 @@ document\binary\cmp\cmp_read_float(input_ctx input_f)
 ```c
 bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )
 ```
-
-Считывает integer со знаком, которое помещается в число int со знаком.
 
 **Нативный результат:** `bool`.
 
@@ -2233,6 +2238,8 @@ document\binary\cmp\cmp_read_int(input_ctx input_i)
 <a id="method-capi_1b54c8c3fd10a8d6"></a>
 ## `cmp_read_integer`
 
+Читает integer со знаком
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2245,8 +2252,6 @@ document\binary\cmp\cmp_read_int(input_ctx input_i)
 ```c
 bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )
 ```
-
-Читает integer со знаком
 
 **Нативный результат:** `bool`.
 
@@ -2266,6 +2271,8 @@ document\binary\cmp\cmp_read_integer(input_ctx input_d)
 <a id="method-capi_66826444ede93677"></a>
 ## `cmp_read_long`
 
+Считывает integer со знаком, которое помещается внутри длинного числа со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2278,8 +2285,6 @@ document\binary\cmp\cmp_read_integer(input_ctx input_d)
 ```c
 bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )
 ```
-
-Считывает integer со знаком, которое помещается внутри длинного числа со знаком.
 
 **Нативный результат:** `bool`.
 
@@ -2299,6 +2304,8 @@ document\binary\cmp\cmp_read_long(input_ctx input_d)
 <a id="method-capi_2240241f04c0eaf3"></a>
 ## `cmp_read_map`
 
+Считывает карту из бэкэнда
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2311,8 +2318,6 @@ document\binary\cmp\cmp_read_long(input_ctx input_d)
 ```c
 bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )
 ```
-
-Считывает карту из бэкэнда
 
 **Нативный результат:** `bool`.
 
@@ -2363,6 +2368,8 @@ document\binary\cmp\cmp_read_nfix(input_ctx input_c)
 <a id="method-capi_3a911def11096667"></a>
 ## `cmp_read_nil`
 
+"Reads" (больше похоже на "skips") значение NULL из серверной части.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2374,8 +2381,6 @@ document\binary\cmp\cmp_read_nfix(input_ctx input_c)
 ```c
 bool cmp_read_nil ( cmp_ctx_t * ctx )
 ```
-
-"Reads" (больше похоже на "skips") значение NULL из серверной части.
 
 **Нативный результат:** `bool`.
 
@@ -2395,6 +2400,8 @@ document\binary\cmp\cmp_read_nil(input_ctx)
 <a id="method-capi_a9b0ed096c10b257"></a>
 ## `cmp_read_object`
 
+Считывает object из бэкэнда
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2407,8 +2414,6 @@ document\binary\cmp\cmp_read_nil(input_ctx)
 ```c
 bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 ```
-
-Считывает object из бэкэнда
 
 **Нативный результат:** `bool`.
 
@@ -2614,6 +2619,8 @@ document\binary\cmp\cmp_read_sfix(input_ctx input_c)
 <a id="method-capi_d523b9e2044b9340"></a>
 ## `cmp_read_short`
 
+Считывает integer со знаком, которое помещается внутри короткого числа со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2626,8 +2633,6 @@ document\binary\cmp\cmp_read_sfix(input_ctx input_c)
 ```c
 bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )
 ```
-
-Считывает integer со знаком, которое помещается внутри короткого числа со знаком.
 
 **Нативный результат:** `bool`.
 
@@ -2647,6 +2652,8 @@ document\binary\cmp\cmp_read_short(input_ctx input_s)
 <a id="method-capi_504de11b9f9bc047"></a>
 ## `cmp_read_str`
 
+Считывает string из серверной части; согласно спецификации, данные string должны быть закодированы с помощью UTF-8,.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2660,8 +2667,6 @@ document\binary\cmp\cmp_read_short(input_ctx input_s)
 ```c
 bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )
 ```
-
-Считывает string из серверной части; согласно спецификации, данные string должны быть закодированы с помощью UTF-8,.
 
 **Нативный результат:** `bool`.
 
@@ -2681,6 +2686,8 @@ document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
 <a id="method-capi_9bb4d90b6f6703fd"></a>
 ## `cmp_read_str_size`
 
+Считывает размер string из серверной части
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2693,8 +2700,6 @@ document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
 ```c
 bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )
 ```
-
-Считывает размер string из серверной части
 
 **Нативный результат:** `bool`.
 
@@ -2838,6 +2843,8 @@ document\binary\cmp\cmp_read_u8(input_ctx input_c)
 <a id="method-capi_92e1efb8f0fc47e9"></a>
 ## `cmp_read_uchar`
 
+Считывает unsigned integer, которое помещается в unsigned char.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2850,8 +2857,6 @@ document\binary\cmp\cmp_read_u8(input_ctx input_c)
 ```c
 bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )
 ```
-
-Считывает unsigned integer, которое помещается в unsigned char.
 
 **Нативный результат:** `bool`.
 
@@ -2902,6 +2907,8 @@ document\binary\cmp\cmp_read_ufix(input_ctx input_c)
 <a id="method-capi_c2464ea62f5b12dc"></a>
 ## `cmp_read_uint`
 
+Считывает unsigned integer, которое помещается в unsigned int.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2914,8 +2921,6 @@ document\binary\cmp\cmp_read_ufix(input_ctx input_c)
 ```c
 bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )
 ```
-
-Считывает unsigned integer, которое помещается в unsigned int.
 
 **Нативный результат:** `bool`.
 
@@ -2935,6 +2940,8 @@ document\binary\cmp\cmp_read_uint(input_ctx input_i)
 <a id="method-capi_2392dc9b597689fa"></a>
 ## `cmp_read_uinteger`
 
+Читает unsigned integer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2947,8 +2954,6 @@ document\binary\cmp\cmp_read_uint(input_ctx input_i)
 ```c
 bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )
 ```
-
-Читает unsigned integer
 
 **Нативный результат:** `bool`.
 
@@ -2968,6 +2973,8 @@ document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
 <a id="method-capi_ce937626b4f2408a"></a>
 ## `cmp_read_ulong`
 
+Считывает unsigned integer, которое помещается внутри unsigned длинного числа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2980,8 +2987,6 @@ document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
 ```c
 bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )
 ```
-
-Считывает unsigned integer, которое помещается внутри unsigned длинного числа.
 
 **Нативный результат:** `bool`.
 
@@ -3001,6 +3006,8 @@ document\binary\cmp\cmp_read_ulong(input_ctx input_u)
 <a id="method-capi_3565f87b8344c943"></a>
 ## `cmp_read_ushort`
 
+Считывает unsigned integer, которое помещается внутри unsigned короткого числа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3013,8 +3020,6 @@ document\binary\cmp\cmp_read_ulong(input_ctx input_u)
 ```c
 bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )
 ```
-
-Считывает unsigned integer, которое помещается внутри unsigned короткого числа.
 
 **Нативный результат:** `bool`.
 
@@ -3034,6 +3039,8 @@ document\binary\cmp\cmp_read_ushort(input_ctx input_s)
 <a id="method-capi_5b63fc542c28038f"></a>
 ## `cmp_skip_object`
 
+Пропускает следующий object из серверной части. Если этот object является array или картой, эта function: - Если `obj` не `NULL`, заполните `obj` этим object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Верните `true`
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3046,8 +3053,6 @@ document\binary\cmp\cmp_read_ushort(input_ctx input_s)
 ```c
 bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 ```
-
-Пропускает следующий object из серверной части. Если этот object является array или картой, эта function: - Если `obj` не `NULL`, заполните `obj` этим object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Верните `true`
 
 **Нативный результат:** `bool`.
 
@@ -3067,6 +3072,8 @@ document\binary\cmp\cmp_skip_object(input_ctx input_obj)
 <a id="method-capi_493d9dc6212d2306"></a>
 ## `cmp_skip_object_flat`
 
+Это похоже на `cmp_skip_object`, за исключением того, что он допускает плоские array и карты. Если при пропуске такого array или карты эта function встретит другой array/карту, она: - Если `obj` не `NULL`, заполните `obj` этим (вложенным) object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Возврат `true`
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3080,10 +3087,6 @@ document\binary\cmp\cmp_skip_object(input_ctx input_obj)
 bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
 ```
 
-Это похоже на `cmp_skip_object`, за исключением того, что он допускает плоские array и карты. Если при пропуске такого array или карты эта function встретит другой array/карту, она: - Если `obj` не `NULL`, заполните `obj` этим (вложенным) object - Установите для `ctx->error` значение `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Верните `false` В противном случае: - (Не трогайте `obj`) - Возврат `true`
-
-предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`cmp_skip_object_flat`](../document.lm2#L1201):**
@@ -3091,6 +3094,13 @@ bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
 ```lm2
 document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
+
+</details>
 
 **Реализация C:** [cmp.c:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2773)
 
@@ -3101,6 +3111,8 @@ document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
 
 <a id="method-capi_9526864fafb9fcc2"></a>
 ## `cmp_skip_object_limit`
+
+предупреждение: этот FUNCTION IS  устарел AND WILL BE REMOVED IN A FUTURE RELEASE
 
 ### Аргументы
 
@@ -3116,7 +3128,16 @@ document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
 bool cmp_skip_object_limit ( cmp_ctx_t * ctx , cmp_object_t * obj , uint32_t limit ) __attribute__ ( ( deprecated ) )
 ```
 
-предупреждение: этот FUNCTION IS  устарел AND WILL BE REMOVED IN A FUTURE RELEASE
+**Нативный результат:** `bool`.
+
+**Форма вызова [`cmp_skip_object_limit`](../document.lm2#L1216):**
+
+```lm2
+document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Без allocation невозможно отслеживать depth при переходе между elements.
 Например, array `[ [] [] [] [] [] [] [] [] [] [] ]` должен допускать пропуск
@@ -3132,13 +3153,7 @@ elements невозможно сбрасывать его после спуск�
 вызывается `cmp_skip_object_limit(ctx, &obj, 2)`. Для array, содержащего
 4 arrays по 1 string, вызывается тот же `cmp_skip_object_limit(ctx, &obj, 2)`.
 
-**Нативный результат:** `bool`.
-
-**Форма вызова [`cmp_skip_object_limit`](../document.lm2#L1216):**
-
-```lm2
-document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
-```
+</details>
 
 **Реализация C:** [cmp.c:2941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2941)
 
@@ -3149,6 +3164,8 @@ document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
 
 <a id="method-capi_0db799b62e5aa7c1"></a>
 ## `cmp_skip_object_no_limit`
+
+Это похоже на `cmp_skip_object`, за исключением того, что он постоянно пропускает вложенные structure данных.
 
 ### Аргументы
 
@@ -3162,10 +3179,6 @@ document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
 bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
 ```
 
-Это похоже на `cmp_skip_object`, за исключением того, что он постоянно пропускает вложенные structure данных.
-
-предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`cmp_skip_object_no_limit`](../document.lm2#L2190):**
@@ -3173,6 +3186,13 @@ bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
 ```lm2
 document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+предупреждение: это может привести к тому, что ваше приложение потратит неограниченное количество времени на чтение вложенных structure данных.  Если вы полностью не доверяете источнику данных, вам следует использовать `cmp_skip_object`.
+
+</details>
 
 **Реализация C:** [cmp.c:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2864)
 
@@ -3183,6 +3203,8 @@ document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
 
 <a id="method-capi_09dcba533d2ecf6b"></a>
 ## `cmp_strerror`
+
+Возвращает строковое описание ошибки context CMP.
 
 ### Аргументы
 
@@ -3195,8 +3217,6 @@ document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
 ```c
 const char * cmp_strerror ( cmp_ctx_t * ctx )
 ```
-
-Возвращает строковое описание ошибки context CMP.
 
 **Нативный результат:** `const char *`.
 
@@ -3216,6 +3236,8 @@ document\binary\cmp\cmp_strerror(input_ctx)
 <a id="method-capi_481dd9eb7c705fb6"></a>
 ## `cmp_version`
 
+Возвращает версию CMP.
+
 ### Аргументы
 
 Без аргументов.
@@ -3225,8 +3247,6 @@ document\binary\cmp\cmp_strerror(input_ctx)
 ```c
 uint32_t cmp_version ( void )
 ```
-
-Возвращает версию CMP.
 
 **Нативный результат:** `uint32_t`.
 
@@ -3246,6 +3266,8 @@ document\binary\cmp\cmp_version()
 <a id="method-capi_798f82f9d92ebb39"></a>
 ## `cmp_write_array`
 
+Записывает array на серверную часть.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3258,8 +3280,6 @@ document\binary\cmp\cmp_version()
 ```c
 bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Записывает array на серверную часть.
 
 **Нативный результат:** `bool`.
 
@@ -3341,6 +3361,8 @@ document\binary\cmp\cmp_write_array32(input_ctx input_size)
 <a id="method-capi_f7319ee4b9eb8076"></a>
 ## `cmp_write_bin`
 
+Записывает двоичные данные на серверную часть
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3354,8 +3376,6 @@ document\binary\cmp\cmp_write_array32(input_ctx input_size)
 ```c
 bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 ```
-
-Записывает двоичные данные на серверную часть
 
 **Нативный результат:** `bool`.
 
@@ -3564,6 +3584,8 @@ document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
 <a id="method-capi_47d19190a37e840b"></a>
 ## `cmp_write_bin_marker`
 
+Записывает маркер двоичных данных на серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3576,8 +3598,6 @@ document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
 ```c
 bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Записывает маркер двоичных данных на серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
 **Нативный результат:** `bool`.
 
@@ -3597,6 +3617,8 @@ document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
 <a id="method-capi_b784a2e284b05fc3"></a>
 ## `cmp_write_bool`
 
+Записывает boolean значение в серверную часть
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3609,8 +3631,6 @@ document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
 ```c
 bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )
 ```
-
-Записывает boolean значение в серверную часть
 
 **Нативный результат:** `bool`.
 
@@ -3644,6 +3664,8 @@ if: flag
 <a id="method-capi_28824b8a4487b1d1"></a>
 ## `cmp_write_decimal`
 
+Записывает значение с плавающей запятой (одинарной точности или точности double) на серверную часть.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3656,8 +3678,6 @@ if: flag
 ```c
 bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )
 ```
-
-Записывает значение с плавающей запятой (одинарной точности или точности double) на серверную часть.
 
 **Нативный результат:** `bool`.
 
@@ -3708,6 +3728,8 @@ document\binary\cmp\cmp_write_double(input_ctx input_d)
 <a id="method-capi_3831e1bf4c984107"></a>
 ## `cmp_write_ext`
 
+Записывает расширенный type в бэкэнд
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3722,8 +3744,6 @@ document\binary\cmp\cmp_write_double(input_ctx input_d)
 ```c
 bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
 ```
-
-Записывает расширенный type в бэкэнд
 
 **Нативный результат:** `bool`.
 
@@ -3938,6 +3958,8 @@ document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
 <a id="method-capi_abf4f14fe8d5eb9b"></a>
 ## `cmp_write_ext_marker`
 
+Записывает маркер расширенного type в серверную часть. Это полезно, если вы хотите записывать данные type порциями, а не по одному.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3951,8 +3973,6 @@ document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
 ```c
 bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 ```
-
-Записывает маркер расширенного type в серверную часть. Это полезно, если вы хотите записывать данные type порциями, а не по одному.
 
 **Нативный результат:** `bool`.
 
@@ -3972,6 +3992,8 @@ document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
 <a id="method-capi_a983a6e7bdc377da"></a>
 ## `cmp_write_false`
 
+Записывает false на серверную часть
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3983,8 +4005,6 @@ document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
 ```c
 bool cmp_write_false ( cmp_ctx_t * ctx )
 ```
-
-Записывает false на серверную часть
 
 **Нативный результат:** `bool`.
 
@@ -4475,6 +4495,8 @@ document\binary\cmp\cmp_write_float(input_ctx input_f)
 <a id="method-capi_c92bc0c0b3b53402"></a>
 ## `cmp_write_integer`
 
+Записывает integer со знаком в серверную часть
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4487,8 +4509,6 @@ document\binary\cmp\cmp_write_float(input_ctx input_f)
 ```c
 bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )
 ```
-
-Записывает integer со знаком в серверную часть
 
 **Нативный результат:** `bool`.
 
@@ -4522,6 +4542,8 @@ if: flag
 <a id="method-capi_587d1535266d2638"></a>
 ## `cmp_write_map`
 
+Записывает карту в бэкэнд.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4534,8 +4556,6 @@ if: flag
 ```c
 bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Записывает карту в бэкэнд.
 
 **Нативный результат:** `bool`.
 
@@ -4662,6 +4682,8 @@ document\binary\cmp\cmp_write_nfix(input_ctx input_c)
 <a id="method-capi_8a6b8dfd0594c33f"></a>
 ## `cmp_write_nil`
 
+Записывает NULL на серверную часть.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4673,8 +4695,6 @@ document\binary\cmp\cmp_write_nfix(input_ctx input_c)
 ```c
 bool cmp_write_nil ( cmp_ctx_t * ctx )
 ```
-
-Записывает NULL на серверную часть.
 
 **Нативный результат:** `bool`.
 
@@ -4708,6 +4728,8 @@ if: flag
 <a id="method-capi_d9ddecef8467c90d"></a>
 ## `cmp_write_object`
 
+Записывает object в бэкэнд
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4720,8 +4742,6 @@ if: flag
 ```c
 bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 ```
-
-Записывает object в бэкэнд
 
 **Нативный результат:** `bool`.
 
@@ -4741,6 +4761,8 @@ document\binary\cmp\cmp_write_object(input_ctx input_obj)
 <a id="method-capi_48b11c380099c404"></a>
 ## `cmp_write_object_v4`
 
+Записывает object на серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4753,8 +4775,6 @@ document\binary\cmp\cmp_write_object(input_ctx input_obj)
 ```c
 bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 ```
-
-Записывает object на серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack.
 
 **Нативный результат:** `bool`.
 
@@ -4960,6 +4980,8 @@ document\binary\cmp\cmp_write_sfix(input_ctx input_c)
 <a id="method-capi_d98cbbd83f8b4c6f"></a>
 ## `cmp_write_str`
 
+Записывает string в серверную часть; согласно спецификации MessagePack, это должно быть закодировано с использованием UTF-8, , но CMP оставляет эту работу программисту.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4973,8 +4995,6 @@ document\binary\cmp\cmp_write_sfix(input_ctx input_c)
 ```c
 bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 ```
-
-Записывает string в серверную часть; согласно спецификации MessagePack, это должно быть закодировано с использованием UTF-8, , но CMP оставляет эту работу программисту.
 
 **Нативный результат:** `bool`.
 
@@ -5183,6 +5203,8 @@ document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
 <a id="method-capi_43010949c1792447"></a>
 ## `cmp_write_str_marker`
 
+Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5195,8 +5217,6 @@ document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
 ```c
 bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
 **Нативный результат:** `bool`.
 
@@ -5216,6 +5236,8 @@ document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
 <a id="method-capi_1eeba44b5b193d99"></a>
 ## `cmp_write_str_marker_v4`
 
+Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5228,8 +5250,6 @@ document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
 ```c
 bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Записывает строковый маркер в серверную часть. Это полезно, если вы записываете данные порциями, а не по одному. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
 **Нативный результат:** `bool`.
 
@@ -5249,6 +5269,8 @@ document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
 <a id="method-capi_49aca786596f7d3c"></a>
 ## `cmp_write_str_v4`
 
+Записывает string в серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5262,8 +5284,6 @@ document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
 ```c
 bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 ```
-
-Записывает string в серверную часть. Это позволяет избежать использования маркера STR8, который не поддерживается MessagePack v4, версией, реализованной многими другими библиотеками MessagePack. В этом случае не предполагается никакого кодирования, но это не имеет значения.
 
 **Нативный результат:** `bool`.
 
@@ -5283,6 +5303,8 @@ document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
 <a id="method-capi_b8a09e70b3398efd"></a>
 ## `cmp_write_true`
 
+Пишет правду на серверную часть
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5294,8 +5316,6 @@ document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
 ```c
 bool cmp_write_true ( cmp_ctx_t * ctx )
 ```
-
-Пишет правду на серверную часть
 
 **Нативный результат:** `bool`.
 
@@ -5439,6 +5459,8 @@ document\binary\cmp\cmp_write_u8(input_ctx input_c)
 <a id="method-capi_ddda511c45fb181c"></a>
 ## `cmp_write_u8_as_bool`
 
+Записывает unsigned значение char на серверную часть как boolean значение. Это полезно, если вы используете в своем приложении другой boolean type.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5451,8 +5473,6 @@ document\binary\cmp\cmp_write_u8(input_ctx input_c)
 ```c
 bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )
 ```
-
-Записывает unsigned значение char на серверную часть как boolean значение. Это полезно, если вы используете в своем приложении другой boolean type.
 
 **Нативный результат:** `bool`.
 
@@ -5503,6 +5523,8 @@ document\binary\cmp\cmp_write_ufix(input_ctx input_c)
 <a id="method-capi_5ad8b72c153de5cf"></a>
 ## `cmp_write_uinteger`
 
+Записывает integer без знака на серверную часть
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5515,8 +5537,6 @@ document\binary\cmp\cmp_write_ufix(input_ctx input_c)
 ```c
 bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )
 ```
-
-Записывает integer без знака на серверную часть
 
 **Нативный результат:** `bool`.
 

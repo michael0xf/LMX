@@ -40,6 +40,15 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\count_bit_errors(input__s1 input__s2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  counts the number of different bits between two symbols
+
+  counts the number of different bits between two symbols
+
+  </details>
+
   **C implementation:** [byte_utilities.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-128)
 
   Source: [byte_utilities.c:127](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/byte_utilities.c#L127) · [liquid.h:8814](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8814)
@@ -57,6 +66,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\count_bit_errors_array(input__msg0 input__msg1 input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  counts the number of different bits between two arrays of symbols
+
+  </details>
 
   **C implementation:** [byte_utilities.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-138)
 
@@ -76,6 +92,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\gray_decode(input_symbol_in)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  gray decoding
+
+  </details>
+
   **C implementation:** [modem_utilities.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=en#line-252)
 
   Source: [modem_utilities.c:251](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/modem_utilities.c#L251) · [liquid.h:8831](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8831)
@@ -94,6 +117,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\gray_encode(input_symbol_in)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  gray encoding
+
+  </details>
+
   **C implementation:** [modem_utilities.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=en#line-246)
 
   Source: [modem_utilities.c:245](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/modem_utilities.c#L245) · [liquid.h:8827](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8827)
@@ -111,6 +141,14 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_leading_zeros(input__x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  count leading zeros in an integer (like leading_zeros[], but
+  extending to integer)
+
+  </details>
 
   **C implementation:** [msb_index.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmsb_index.c&lang=en#line-62)
 
@@ -142,6 +180,13 @@ Encode bit sequences and detect or correct errors.
 
   The binary spelling 00110101 has four set bits.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  count the number of ones in an integer
+
+  </details>
+
   **C implementation:** [byte_utilities.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-52)
 
   Source: [byte_utilities.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/byte_utilities.c#L51) · [liquid.h:10882](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10882)
@@ -159,6 +204,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_count_ones_mod2(input__x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  count the number of ones in an integer, modulo 2
+
+  </details>
 
   **C implementation:** [byte_utilities.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-83)
 
@@ -250,6 +302,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_hamming(input__i input__wlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Hamming window [Nuttall:1981]
+
+  </details>
+
   **C implementation:** [windows.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=en#line-234)
 
   Source: [windows.c:233](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L233) · [liquid.h:7913](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7913)
@@ -267,6 +326,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_lbcircshift(input__src input__n input__b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  circular shift array to the left _b bits
+
+  </details>
 
   **C implementation:** [bshift_array.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbshift_array.c&lang=en#line-78)
 
@@ -286,6 +352,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_lbshift(input__src input__n input__b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shift array to the left _b bits, filling in zeros
+
+  </details>
+
   **C implementation:** [bshift_array.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbshift_array.c&lang=en#line-40)
 
   Source: [bshift_array.c:36](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/bshift_array.c#L36) · [liquid.h:10812](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10812)
@@ -303,6 +376,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_lcircshift(input__src input__n input__b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  circular shift array to the left _n bytes
+
+  </details>
 
   **C implementation:** [shift_array.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fshift_array.c&lang=en#line-85)
 
@@ -322,6 +402,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_lshift(input__src input__n input__b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shift array to the left _b bytes, filling in zeros
+
+  </details>
+
   **C implementation:** [shift_array.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fshift_array.c&lang=en#line-40)
 
   Source: [shift_array.c:36](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/shift_array.c#L36) · [liquid.h:10844](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10844)
@@ -339,6 +426,39 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_msb_index(input__x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  computes the index of the most-significant bit
+
+  Examples:
+  0x00000000  :   0
+  0x00000001  :   1
+  0x00000002  :   2
+  ...
+  0x00010000  :   17
+  0x00020000  :   17
+  0x00040000  :   17
+  ...
+  0x80000000  :   32
+
+  0   0000 0000   :   0
+  1   0000 0001   :   1
+  2   0000 0010   :   2
+  3   0000 0011   :   2
+  4   0000 0100   :   3
+  ...
+  126 0111 1110   :   7
+  127 0111 1111   :   7
+  128 1000 0000   :   8
+  129 1000 0001   :   8
+  ...
+  253 1111 1101   :   8
+  254 1111 1110   :   8
+  255 1111 1111   :   8
+
+  </details>
 
   **C implementation:** [msb_index.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmsb_index.c&lang=en#line-95)
 
@@ -358,6 +478,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_pack_array(input__src input__n input__k input__b input__sym_in)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pack binary array with symbol(s)
+
+  </details>
+
   **C implementation:** [pack_bytes.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=en#line-40)
 
   Source: [pack_bytes.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/pack_bytes.c#L34) · [liquid.h:10748](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10748)
@@ -375,6 +502,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_pack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pack one-bit symbols into bytes (8-bit symbols)
+
+  </details>
 
   **C implementation:** [pack_bytes.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=en#line-182)
 
@@ -394,6 +528,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_pack_soft_bits(input__soft_bits input__bps input__sym_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pack soft bits into symbol
+
+  </details>
+
   **C implementation:** [modem_utilities.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=en#line-276)
 
   Source: [modem_utilities.c:272](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/modem/src/modem_utilities.c#L272) · [liquid.h:8834](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8834)
@@ -411,6 +552,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_rbcircshift(input__src input__n input__b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  circular shift array to the right _b bits
+
+  </details>
 
   **C implementation:** [bshift_array.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbshift_array.c&lang=en#line-121)
 
@@ -430,6 +578,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_rbshift(input__src input__n input__b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shift array to the right _b bits filling in zeros
+
+  </details>
+
   **C implementation:** [bshift_array.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbshift_array.c&lang=en#line-59)
 
   Source: [bshift_array.c:55](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/bshift_array.c#L55) · [liquid.h:10820](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10820)
@@ -447,6 +602,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_rcircshift(input__src input__n input__b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  circular shift array to the right _n bytes
+
+  </details>
 
   **C implementation:** [shift_array.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fshift_array.c&lang=en#line-122)
 
@@ -466,6 +628,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_repack_bytes(input__sym_in input__sym_in_bps input__sym_in_len input__sym_out input__sym_out_bps input__sym_out_len input__num_written)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  repack bytes with arbitrary symbol sizes
+
+  </details>
+
   **C implementation:** [pack_bytes.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=en#line-264)
 
   Source: [pack_bytes.c:256](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/pack_bytes.c#L256) · [liquid.h:10796](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10796)
@@ -483,6 +652,15 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_reverse_byte(input__x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  byte reversal
+
+  slow implementation of byte reversal
+
+  </details>
 
   **C implementation:** [byte_utilities.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-212)
 
@@ -556,6 +734,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_rshift(input__src input__n input__b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shift array to the right _b bytes, filling in zeros
+
+  </details>
+
   **C implementation:** [shift_array.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fshift_array.c&lang=en#line-62)
 
   Source: [shift_array.c:58](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/shift_array.c#L58) · [liquid.h:10852](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10852)
@@ -592,6 +777,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_unpack_array(input__src input__n input__k input__b input__sym_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  unpack symbols from binary array
+
+  </details>
+
   **C implementation:** [pack_bytes.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=en#line-114)
 
   Source: [pack_bytes.c:108](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/pack_bytes.c#L108) · [liquid.h:10760](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10760)
@@ -610,6 +802,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\liquid_unpack_bytes(input__sym_in input__sym_in_len input__sym_out input__sym_out_len input__num_written)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  unpack 8-bit symbols (full bytes) into one-bit symbols
+
+  </details>
+
   **C implementation:** [pack_bytes.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fpack_bytes.c&lang=en#line-224)
 
   Source: [pack_bytes.c:218](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/pack_bytes.c#L218) · [liquid.h:10784](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10784)
@@ -627,6 +826,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\liquid_unpack_soft_bits(input__sym_in input__bps input__soft_bits)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  unpack soft bits into symbol
+
+  </details>
 
   **C implementation:** [modem_utilities.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=en#line-298)
 
@@ -785,6 +991,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\fec_copy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy object
+
+  </details>
+
   **C implementation:** [fec.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-573)
 
   Source: [fec.c:572](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L572) · [liquid.h:1837](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1837)
@@ -802,6 +1015,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\fec_create(input__scheme input__opts)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create a fec object of a particular scheme
+
+  </details>
 
   **C implementation:** [fec.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-473)
 
@@ -821,6 +1041,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\fec_decode(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  decode a block of data using a fec scheme
+
+  </details>
+
   **C implementation:** [fec.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-682)
 
   Source: [fec.c:677](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L677) · [liquid.h:1856](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1856)
@@ -838,6 +1065,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\fec_decode_soft(input__q input__dec_msg_len input__msg_enc input__msg_dec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  decode a block of data using a fec scheme
+
+  </details>
 
   **C implementation:** [fec.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-696)
 
@@ -857,6 +1091,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\fec_destroy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy fec object
+
+  </details>
+
   **C implementation:** [fec.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-584)
 
   Source: [fec.c:583](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L583) · [liquid.h:1840](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1840)
@@ -875,6 +1116,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\fec_encode(input__q input__dec_msg_len input__msg_dec input__msg_enc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  encode a block of data using a fec scheme
+
+  </details>
+
   **C implementation:** [fec.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-668)
 
   Source: [fec.c:663](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L663) · [liquid.h:1846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1846)
@@ -892,6 +1140,14 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\fec_get_enc_msg_length(input__scheme input__msg_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  return the encoded message length using a particular error-
+  correction scheme (object-independent method)
+
+  </details>
 
   **C implementation:** [fec.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-208)
 
@@ -923,6 +1179,14 @@ Encode bit sequences and detect or correct errors.
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  get the theoretical rate of a particular forward error-
+  correction scheme (object-independent method)
+
+  </details>
+
   **C implementation:** [fec.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-400)
 
   Source: [fec.c:398](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L398) · [liquid.h:1818](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1818)
@@ -941,6 +1205,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\fec_print(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print basic fec object internals
+
+  </details>
+
   **C implementation:** [fec.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-655)
 
   Source: [fec.c:654](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/fec.c#L654) · [liquid.h:1843](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1843)
@@ -958,6 +1229,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\fec_recreate(input__q input__scheme input__opts)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  recreate a fec object
+
+  </details>
 
   **C implementation:** [fec.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Ffec.c&lang=en#line-558)
 
@@ -1002,6 +1280,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\interleaver_copy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  copy interleaver object
+
+  </details>
+
   **C implementation:** [interleaver.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=en#line-96)
 
   Source: [interleaver.c:95](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/interleaver.c#L95) · [liquid.h:1985](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1985)
@@ -1019,6 +1304,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\interleaver_create(input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  create interleaver of length _n input/output bytes
+
+  </details>
 
   **C implementation:** [interleaver.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=en#line-78)
 
@@ -1038,6 +1330,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\interleaver_decode(input__q input__msg_enc input__msg_dec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  execute reverse interleaver (decoder)
+
+  </details>
+
   **C implementation:** [interleaver.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=en#line-173)
 
   Source: [interleaver.c:169](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/interleaver.c#L169) · [liquid.h:2016](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2016)
@@ -1055,6 +1354,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\interleaver_decode_soft(input__q input__msg_enc input__msg_dec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  execute reverse interleaver (decoder) on soft bits
+
+  </details>
 
   **C implementation:** [interleaver.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=en#line-192)
 
@@ -1074,6 +1380,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\interleaver_destroy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy interleaver object
+
+  </details>
+
   **C implementation:** [interleaver.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=en#line-106)
 
   Source: [interleaver.c:105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/interleaver.c#L105) · [liquid.h:1988](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1988)
@@ -1091,6 +1404,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\interleaver_encode(input__q input__msg_dec input__msg_enc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  execute forward interleaver (encoder)
+
+  </details>
 
   **C implementation:** [interleaver.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=en#line-135)
 
@@ -1110,6 +1430,13 @@ Encode bit sequences and detect or correct errors.
   audio\dsp\liquid_dsp\interleaver_encode_soft(input__q input__msg_dec input__msg_enc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  execute forward interleaver (encoder) on soft bits
+
+  </details>
+
   **C implementation:** [interleaver.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=en#line-154)
 
   Source: [interleaver.c:150](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/interleaver.c#L150) · [liquid.h:2008](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2008)
@@ -1127,6 +1454,13 @@ Encode bit sequences and detect or correct errors.
   ```lm2
   audio\dsp\liquid_dsp\interleaver_print(input__q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print interleaver internals
+
+  </details>
 
   **C implementation:** [interleaver.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=en#line-114)
 
@@ -1157,6 +1491,13 @@ Encode bit sequences and detect or correct errors.
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set depth (number of internal iterations)
+
+  </details>
 
   **C implementation:** [interleaver.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Finterleaver.c&lang=en#line-124)
 
@@ -1193,6 +1534,13 @@ Encode bit sequences and detect or correct errors.
   ```
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  data scrambler
+
+  </details>
 
   **C implementation:** [scramble.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Fscramble.c&lang=en#line-31)
 

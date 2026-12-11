@@ -53,6 +53,32 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\zstd\ZDICT_finalizeDictionary(input_dstDictBuffer input_maxDictSize input_dictContent input_dictContentSize input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Samples must be stored concatenated in a flat buffer `samplesBuffer`,
+  supplied with an array of sizes `samplesSizes`, providing the size of each
+  sample in order. The samples are used to construct the statistics, so they
+  should be representative of what you will compress with this dictionary.
+
+  The compression level can be set in `parameters`. You should pass the
+  compression level you expect to use in production. The statistics for each
+  compression level differ, so tuning the dictionary for the compression level
+  can help quite a bit.
+
+  You can set an explicit dictionary ID in `parameters`, or allow us to pick
+  a random dictionary ID for you, but we can't guarantee no collisions.
+
+  The dstDictBuffer and the dictContent may overlap, and the content will be
+  appended to the end of the header. If the header + the content doesn't fit in
+  maxDictSize the beginning of the content is truncated to make room, since it
+  is presumed that the most profitable content is at the end of the dictionary,
+  since that is the cheapest to reference.
+
+  `maxDictSize` must be >= max(dictContentSize, ZDICT_DICTSIZE_MIN).
+
+  </details>
+
   **C implementation:** [zstd.c:53586](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-53586)
 
   Source: [zdict.h:227](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L227) · [zdict.h:262](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L262)
@@ -153,6 +179,16 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\zstd\ZDICT_optimizeTrainFromBuffer_cover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All of the parameters d, k, steps are optional.
+  If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}.
+  if steps is zero it defaults to its default value.
+  If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000].
+
+  </details>
+
   **C implementation:** [zstd.c:49839](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-49839)
 
   Source: [zdict.h:357](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L357) · [zdict.h:374](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zdict.h#L374)
@@ -163,13 +199,24 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15614)
 
-  The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations (specifically, k and d combinations) and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`. All of the parameters d, k, steps, f, and accel are optional. If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}. if steps is zero it defaults to its default value. If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000]. If f is zero, default value of 20 is used. If accel is zero, default value of 1 is used.
+  The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations (specifically, k and d combinations) and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`. All of the parameters d, k, steps, f, and accel are optional.
 
   **Call shape [`ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15614):**
 
   ```lm2
   archive\zstd\ZDICT_optimizeTrainFromBuffer_fastCover(input_dictBuffer input_dictBufferCapacity input_samplesBuffer input_samplesSizes input_nbSamples input_parameters)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The same requirements as above hold for all the parameters except `parameters`. This function tries many parameter combinations (specifically, k and d combinations) and picks the best parameters. `*parameters` is filled with the best parameters found, dictionary constructed with those parameters is stored in `dictBuffer`. All of the parameters d, k, steps, f, and accel are optional.
+
+  If d is non-zero then we don't check multiple values of d, otherwise we check d = {6, 8}. if steps is zero it defaults to its default value. If k is non-zero then we don't check multiple values of k, otherwise we check steps values in [50, 2000]. If f is zero, default value of 20 is used.
+
+  If accel is zero, default value of 1 is used.
+
+  </details>
 
   **C implementation:** [zstd.c:52573](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-52573)
 
@@ -327,7 +374,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14296)
 
-  Requires v1.4.0+ Provides the dictID required to decompressed the frame stored within `src`. If @return == 0, the dictID could not be decoded. This could for one of the following reasons : - The frame does not require a dictionary to be decoded (most common case). - The frame was built with dictID intentionally removed. Whatever dictionary is necessary is a hidden piece of information. Note : this use case also happens when using a non-conformant dictionary. - `srcSize` is too small, and as a result, the frame header could not be decoded (only possible if `srcSize < ZSTD_FRAMEHEADERSIZE_MAX`). - This is not a Zstandard frame. When identifying the exact failure cause, it's possible to use ZSTD_getFrameHeader(), which will provide a more precise error code.
+  Requires v1.4.0+ Provides the dictID required to decompressed the frame stored within `src`. If @return == 0, the dictID could not be decoded. This could for one of the following reasons : - The frame does not require a dictionary to be decoded (most common case). - The frame was built with dictID intentionally removed.
 
   **Upstream usage excerpt:**
 
@@ -354,6 +401,15 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\zstd\getDictID_fromFrame(input_src input_srcSize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Requires v1.4.0+ Provides the dictID required to decompressed the frame stored within `src`. If @return == 0, the dictID could not be decoded. This could for one of the following reasons : - The frame does not require a dictionary to be decoded (most common case). - The frame was built with dictID intentionally removed.
+
+  Whatever dictionary is necessary is a hidden piece of information. Note : this use case also happens when using a non-conformant dictionary. - `srcSize` is too small, and as a result, the frame header could not be decoded (only possible if `srcSize < ZSTD_FRAMEHEADERSIZE_MAX`). - This is not a Zstandard frame. When identifying the exact failure cause, it's possible to use ZSTD_getFrameHeader(), which will provide a more precise error code.
+
+  </details>
 
   **C implementation:** [zstd.c:44839](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44839)
 
@@ -383,6 +439,17 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LZ4F_createCDict() :
+  When compressing multiple messages / blocks with the same dictionary, it's recommended to load it just once.
+  LZ4F_createCDict() will create a digested dictionary, ready to start future compression operations without startup delay.
+  LZ4F_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only.
+  can be released after LZ4F_CDict creation, since its content is copied within CDict
+
+  </details>
 
   **C implementation:** [lz4frame.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-742)
 
@@ -436,6 +503,32 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rather than re-loading the dictionary buffer into a working context before
+  each compression, or copying a pre-loaded dictionary's LZ4_streamHC_t into a
+  working LZ4_streamHC_t, this function introduces a no-copy setup mechanism,
+  in which the working stream references the dictionary stream in-place.
+
+  Several assumptions are made about the state of the dictionary stream.
+  Currently, only streams which have been prepared by LZ4_loadDictHC() should
+  be expected to work.
+
+  Alternatively, the provided dictionary stream pointer may be NULL, in which
+  case any existing dictionary stream is unset.
+
+  A dictionary should only be attached to a stream without any history (i.e.,
+  a stream that has just been reset).
+
+  The dictionary will remain attached to the working stream only for the
+  current stream session. Calls to LZ4_resetStreamHC_fast() or LZ4_initStreamHC()
+  will remove the dictionary context association from the working stream. The dictionary
+  stream (and source buffer) must remain in-place / accessible / unchanged
+  through the lifetime of the stream session.
+
+  </details>
+
   **C implementation:** [lz4hc.c:1763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1763)
 
   Source: [lz4hc.h:191](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L191) · [lz4hc.h:216](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L216)
@@ -453,6 +546,41 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allows efficient re-use of a static dictionary multiple times.
+
+  Rather than re-loading the dictionary buffer into a working context before
+  each compression, or copying a pre-loaded dictionary's LZ4_stream_t into a
+  working LZ4_stream_t, this function introduces a no-copy setup mechanism,
+  in which the working stream references @dictionaryStream in-place.
+
+  Several assumptions are made about the state of @dictionaryStream.
+  Currently, only states which have been prepared by LZ4_loadDict() or
+  LZ4_loadDictSlow() should be expected to work.
+
+  Alternatively, the provided @dictionaryStream may be NULL,
+  in which case any existing dictionary stream is unset.
+
+  If a dictionary is provided, it replaces any pre-existing stream history.
+  The dictionary contents are the only history that can be referenced and
+  logically immediately precede the data compressed in the first subsequent
+  compression call.
+
+  The dictionary will only remain attached to the working stream through the
+  first compression call, at the end of which it is cleared.
+  stream (and source buffer) must remain in-place / accessible / unchanged
+  through the completion of the compression session.
+
+  Note: there is no equivalent LZ4_attach_*() method on the decompression side
+  because there is no initialization cost, hence no need to share the cost across multiple sessions.
+  To decompress LZ4 blocks using dictionary, attached or not,
+  just employ the regular LZ4_setStreamDecode() for streaming,
+  or the stateless LZ4_decompress_safe_usingDict() for one-shot decompression.
+
+  </details>
 
   **C implementation:** [lz4.c:1790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1790)
 
@@ -534,6 +662,17 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LZ4_saveDict() :
+  If previously compressed data block is not guaranteed to remain available at its memory location,
+  save it into a safer place (char* safeBuffer).
+  Note : no need to call LZ4_loadDict() afterwards, dictionary is immediately usable,
+  one can therefore call LZ4_compress_fast_continue() right after.
+
+  </details>
+
   **C implementation:** [lz4.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1965)
 
   Source: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1958) · [lz4.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L452)
@@ -557,6 +696,16 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LZ4_saveDictHC :
+  save history content
+  into a user-provided buffer
+  which is then used to continue compression
+
+  </details>
+
   **C implementation:** [lz4hc.c:1856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1856)
 
   Source: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1851) · [lz4hc.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L181)
@@ -569,23 +718,18 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Requires v1.4.0+ Create an internal CDict from `dict` buffer. Decompression will have to use same dictionary.
 
-  **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
-  Special: Loading a NULL (or 0-size) dictionary invalidates previous dictionary,
-  meaning "return to no-dictionary mode".
-  Note 1 : Dictionary is sticky, it will be used for all future compressed frames,
+  **Result:** : 0, or an error code (which can be tested with ZSTD_isError()). Special: Loading a NULL (or 0-size) dictionary invalidates previous dictionary,
+  meaning "return to no-dictionary mode". Note 1 : Dictionary is sticky, it will be used for all future compressed frames,
   until parameters are reset, a new dictionary is loaded, or the dictionary
   is explicitly invalidated by loading a NULL dictionary.
-  Note 2 : Loading a dictionary involves building tables.
-  It's also a CPU consuming operation, with non-negligible impact on latency.
-  Tables are dependent on compression parameters, and for this reason,
+
+  Note 2 : Loading a dictionary involves building tables. It's also a CPU consuming operation, with non-negligible impact on latency. Tables are dependent on compression parameters, and for this reason,
   compression parameters can no longer be changed after loading a dictionary.
-  Note 3 :`dict` content will be copied internally.
-  Use experimental ZSTD_CCtx_loadDictionary_byReference() to reference content instead.
-  In such a case, dictionary buffer must outlive its users.
+
+  Note 3 :`dict` content will be copied internally. Use experimental ZSTD_CCtx_loadDictionary_byReference() to reference content instead. In such a case, dictionary buffer must outlive its users.
+
   Note 4 : Use ZSTD_CCtx_loadDictionary_advanced()
-  to precisely select how dictionary content must be interpreted.
-  Note 5 : This method does not benefit from LDM (long distance mode).
-  If you want to employ LDM on some large dictionary content,
+  to precisely select how dictionary content must be interpreted. Note 5 : This method does not benefit from LDM (long distance mode). If you want to employ LDM on some large dictionary content,
   prefer employing ZSTD_CCtx_refPrefix() described below.
 
   **Call shape [`ZSTD_CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14570):**
@@ -648,16 +792,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Requires v1.4.0+ Create an internal DDict from dict buffer, to be used to decompress all future frames. The dictionary remains valid for all future frames, until explicitly invalidated, or a new dictionary is loaded.
 
-  **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
-  Special : Adding a NULL (or 0-size) dictionary invalidates any previous dictionary,
-  meaning "return to no-dictionary mode".
-  Loading any dictionary also discards the multiple-DDict reference table,
+  **Result:** : 0, or an error code (which can be tested with ZSTD_isError()). Special : Adding a NULL (or 0-size) dictionary invalidates any previous dictionary,
+  meaning "return to no-dictionary mode". Loading any dictionary also discards the multiple-DDict reference table,
   without disabling ZSTD_d_refMultipleDDicts.
+
   Note 1 : Loading a dictionary involves building tables,
-  which has a non-negligible impact on CPU usage and latency.
-  It's recommended to "load once, use many times", to amortize the cost
-  Note 2 :`dict` content will be copied internally, so `dict` can be released after loading.
-  Use ZSTD_DCtx_loadDictionary_byReference() to reference dictionary content instead.
+  which has a non-negligible impact on CPU usage and latency. It's recommended to "load once, use many times", to amortize the cost
+  Note 2 :`dict` content will be copied internally, so `dict` can be released after loading. Use ZSTD_DCtx_loadDictionary_byReference() to reference dictionary content instead.
+
   Note 3 : Use ZSTD_DCtx_loadDictionary_advanced() to take control of
   how dictionary content is loaded and interpreted.
 
@@ -707,6 +849,24 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\zstd\DCtx_refDDict(input_dctx input_ddict)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If called with ZSTD_d_refMultipleDDicts enabled, repeated calls of this function
+  will store the DDict references in a table, and the DDict used for decompression
+  will be determined at decompression time, as per the dict ID in the frame. The memory for the table is allocated on the first call to refDDict. The table is freed by ZSTD_DCtx_refDDict(dctx, NULL), by ZSTD_DCtx_reset()
+  with ZSTD_reset_parameters or ZSTD_reset_session_and_parameters, by any
+  ZSTD_DCtx_loadDictionary() or ZSTD_DCtx_refPrefix() call, by disabling
+  multiple-DDict mode, and by ZSTD_freeDCtx().
+
+  Disabling multiple-DDict mode releases all dictionary references from the set;
+  no dictionary from the set is retained for subsequent decompression. Referencing a DDict invalidates any previously loaded dictionary or prefix.
+
+  If called with ZSTD_d_refMultipleDDicts disabled (the default), only one dictionary
+  will be managed, and referencing a dictionary effectively "discards" any previous one.
+
+  </details>
+
   **C implementation:** [zstd.c:44978](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44978)
 
   Source: [zstd.h:1234](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1234) · [zstd.h:1258](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1258)
@@ -717,7 +877,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14424)
 
-  When compressing multiple messages or blocks using the same dictionary, it's recommended to digest the dictionary only once, since it's a costly operation. ZSTD_createCDict() will create a state from digesting a dictionary. The resulting state can be used for future compression operations with very limited startup cost. ZSTD_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after ZSTD_CDict creation, because its content is copied within CDict. Note 1 : Consider experimental function `ZSTD_createCDict_byReference()` if you prefer to not duplicate @dictBuffer content. Note 2 : A ZSTD_CDict can be created from an empty @dictBuffer, in which case the only thing that it transports is the @compressionLevel. This can be useful in a pipeline featuring ZSTD_compress_usingCDict() exclusively, expecting a ZSTD_CDict parameter with any data, including those without a known dictionary.
+  When compressing multiple messages or blocks using the same dictionary, it's recommended to digest the dictionary only once, since it's a costly operation. ZSTD_createCDict() will create a state from digesting a dictionary. The resulting state can be used for future compression operations with very limited startup cost.
 
   **Upstream usage excerpt:**
 
@@ -744,6 +904,17 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\zstd\createCDict(input_dictBuffer input_dictSize input_compressionLevel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When compressing multiple messages or blocks using the same dictionary, it's recommended to digest the dictionary only once, since it's a costly operation. ZSTD_createCDict() will create a state from digesting a dictionary. The resulting state can be used for future compression operations with very limited startup cost.
+
+  ZSTD_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after ZSTD_CDict creation, because its content is copied within CDict. Note 1 : Consider experimental function `ZSTD_createCDict_byReference()` if you prefer to not duplicate @dictBuffer content. Note 2 : A ZSTD_CDict can be created from an empty @dictBuffer, in which case the only thing that it transports is the @compressionLevel.
+
+  This can be useful in a pipeline featuring ZSTD_compress_usingCDict() exclusively, expecting a ZSTD_CDict parameter with any data, including those without a known dictionary.
+
+  </details>
 
   **C implementation:** [zstd.c:29307](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29307)
 
@@ -1179,7 +1350,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\LZ4F_flush`](../../docs/core_catalog/bindings/archive.lm2#L1815)
 
-  When data must be generated and sent immediately, without waiting for a block to be completely filled, it's possible to call LZ4_flush(). It will immediately compress any data buffered within cctx. Each invocation fills dstBuffer, or completes the flush (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_flush() again, with any dstCapacity. In single-threaded mode, a single invocation completes the flush when dstCapacity >= LZ4F_compressBound(0, prefsPtr). The first invocation compresses buffered input : after it returns, input is no longer read (see LZ4F_srcStableUntilFlush). LZ4F_compressUpdate() may follow an incomplete flush : remaining output comes first. `cOptPtr` is optional : it's possible to provide NULL, all options will be set to default.
+  When data must be generated and sent immediately, without waiting for a block to be completely filled, it's possible to call LZ4_flush(). It will immediately compress any data buffered within cctx. Each invocation fills dstBuffer, or completes the flush (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_flush() again, with any dstCapacity.
 
   **Result:** : nb of bytes written into dstBuffer (can be zero, when there is no data stored within cctx)
   or an error code if it fails (which can be tested using LZ4F_isError())
@@ -1191,6 +1362,26 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When data must be generated and sent immediately, without waiting for a block to be completely filled, it's possible to call LZ4_flush(). It will immediately compress any data buffered within cctx. Each invocation fills dstBuffer, or completes the flush (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_flush() again, with any dstCapacity.
+
+  In single-threaded mode, a single invocation completes the flush when dstCapacity >= LZ4F_compressBound(0, prefsPtr). The first invocation compresses buffered input : after it returns, input is no longer read (see LZ4F_srcStableUntilFlush). LZ4F_compressUpdate() may follow an incomplete flush : remaining output comes first. `cOptPtr` is optional : it's possible to provide NULL, all options will be set to default.
+
+  LZ4F_flush() :
+  When compressed data must be sent immediately, without waiting for a block to be filled,
+  invoke LZ4F_flush(), which will immediately compress any remaining data stored within LZ4F_cctx. The invocation fills @dstBuffer, or completes the flush :
+  as long as it returns @dstCapacity, output may remain : invoke LZ4F_flush() again. The first invocation sets the flush point : input retained within cctx is compressed (all jobs completed).
+
+  The result of the function is the number of bytes written into dstBuffer. It can be zero, this means there was no data left within LZ4F_cctx. The function outputs an error code if it fails (can be tested using LZ4F_isError())
+  A single invocation completes the flush when dstCapacity >= LZ4F_compressBound(0, preferencesPtr).
+  dstCapacity == 0 is rejected (dstCapacity_tooSmall) when there is something to flush, without modifying the frame.
+
+  LZ4F_compressOptions_t* is optional : NULL is a valid argument.
+
+  </details>
 
   **C implementation:** [lz4frame.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2619)
 
@@ -1240,6 +1431,56 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Extracted information will fill an existing LZ4F_frameInfo_t structure.
+  This can be useful for allocation and dictionary identification purposes.
+
+  LZ4F_getFrameInfo() can work in the following situations :
+
+  1) At the beginning of a new frame, before any invocation of LZ4F_decompress().
+  It will decode header from `srcBuffer`,
+  consuming the header and starting the decoding process.
+
+  Input size must be large enough to contain the full frame header.
+  Frame header size can be known beforehand by LZ4F_headerSize().
+  Frame header size is variable, but is guaranteed to be >= LZ4F_HEADER_SIZE_MIN bytes,
+  and not more than <= LZ4F_HEADER_SIZE_MAX bytes.
+  Hence, blindly providing LZ4F_HEADER_SIZE_MAX bytes or more will always work.
+  It's allowed to provide more input data than the header size,
+  LZ4F_getFrameInfo() will only consume the header.
+
+  If input size is not large enough,
+  aka if it's smaller than header size,
+  function will fail and return an error code.
+
+  2) After decoding has been started,
+  it's possible to invoke LZ4F_getFrameInfo() anytime
+  to extract already decoded frame parameters stored within dctx.
+
+  Note that, if decoding has barely started,
+  and not yet read enough information to decode the header,
+  LZ4F_getFrameInfo() will fail.
+
+  The number of bytes consumed from srcBuffer will be updated in *srcSizePtr (necessarily <= original value).
+  LZ4F_getFrameInfo() only consumes bytes when decoding has not yet started,
+  and when decoding the header has been successful.
+  Decompression must then resume from (srcBuffer + *srcSizePtr).
+
+  LZ4F_getFrameInfo() :
+  This function extracts frame parameters (max blockSize, frame checksum, etc.).
+  Usage is optional. Objective is to provide relevant information for allocation purposes.
+  This function works in 2 situations :
+  - At the beginning of a new frame, in which case it will decode this information from `srcBuffer`, and start the decoding process.
+  Amount of input data provided must be large enough to successfully decode the frame header.
+  A header size is variable, but is guaranteed to be <= LZ4F_HEADER_SIZE_MAX bytes. It's possible to provide more input data than this minimum.
+  - After decoding has been started. In which case, no input is read, frame parameters are extracted from dctx.
+  The number of bytes consumed from srcBuffer will be updated within *srcSizePtr (necessarily <= original value).
+  Decompression must resume from (srcBuffer + *srcSizePtr).
+
+  </details>
+
   **C implementation:** [lz4frame.c:2961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2961)
 
   Source: [lz4frame.c:2946](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2946) · [lz4frame.h:523](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L523)
@@ -1266,6 +1507,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\lz4\LZ4F_headerSize(input_src input_srcSize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LZ4F_headerSize() :
+
+  </details>
+
   **C implementation:** [lz4frame.c:2920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2920)
 
   Source: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2916) · [lz4frame.h:512](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L512)
@@ -1276,7 +1524,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1945)
 
-  v1.11.0+ Prepares @dctx to decode a frame starting from one of its blocks, instead of from its beginning. Typical use case is random access, using information recorded during a previous decoding pass. Block starts can be located by providing LZ4F_decompress() with exactly the hinted amount of input : decoding then stops right after a block header (the block starts at the beginning of this header). : frame parameters, as provided by LZ4F_getFrameInfo(). : position of the block within the frame's decoded content. , @dictSize : data the block may refer to, which must be saved during the previous decoding pass : - linked blocks : a copy of the (up to) 64 KB decoded right before the block. When less than 64 KB were decoded, they must be preceded by the end of the frame's dictionary, if any. Saving 64 KB per resume point is the cost of random access within frames using linked blocks. - independent blocks : the frame's dictionary if any, or NULL. No history needed. must remain accessible until the end of the frame. Then, provide LZ4F_decompress() with compressed data starting at the block header. Block checksums and content size remain verified, but the content checksum, which covers the whole frame, is skipped. Any decoding in progress within @dctx is abandoned.
+  v1.11.0+ Prepares @dctx to decode a frame starting from one of its blocks, instead of from its beginning. Typical use case is random access, using information recorded during a previous decoding pass.
 
   **Result:** : 0, or an error code (can be tested using LZ4F_isError())
 
@@ -1285,6 +1533,22 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  v1.11.0+ Prepares @dctx to decode a frame starting from one of its blocks, instead of from its beginning. Typical use case is random access, using information recorded during a previous decoding pass.
+
+  Block starts can be located by providing LZ4F_decompress() with exactly the hinted amount of input : decoding then stops right after a block header (the block starts at the beginning of this header). : frame parameters, as provided by LZ4F_getFrameInfo(). : position of the block within the frame's decoded content. , @dictSize : data the block may refer to, which must be saved during the previous decoding pass : - linked blocks : a copy of the (up to) 64 KB decoded right before the block. When less than 64 KB were decoded, they must be preceded by the end of the frame's dictionary, if any.
+
+  Saving 64 KB per resume point is the cost of random access within frames using linked blocks. - independent blocks : the frame's dictionary if any, or NULL. No history needed. must remain accessible until the end of the frame. Then, provide LZ4F_decompress() with compressed data starting at the block header.
+
+  Block checksums and content size remain verified, but the content checksum, which covers the whole frame, is skipped. Any decoding in progress within @dctx is abandoned.
+
+  LZ4F_resumeFrame() :
+  see lz4frame.h (static section)
+
+  </details>
 
   **C implementation:** [lz4frame.c:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3600)
 
@@ -1449,6 +1713,30 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\zstd\getFrameContentSize(input_src input_srcSize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: v1.3.0
+
+  note: The return value is not compatible with `ZSTD_isError()`.
+  note: A return value of 0 denotes a valid but empty frame. Skippable frames also report 0.
+  note: The decompressed size field is optional.
+
+  When it is absent (the function returns `ZSTD_CONTENTSIZE_UNKNOWN`),
+  the caller must rely on streaming decompression or an application-specific upper bound. `ZSTD_decompress()`
+  only requires an upper bound, so applications may enforce their own block limits (for example 16 KB).
+  note: The decompressed size is guaranteed to be present when compression was performed with single-pass APIs such as
+  `ZSTD_compress()`, `ZSTD_compressCCtx()`, `ZSTD_compress_usingDict()`, or `ZSTD_compress_usingCDict()`.
+  note: The decompressed size is a 64-bit value and may exceed the addressable space of the system.
+
+  Use streaming
+  decompression when the value is too large to materialize in contiguous memory.
+  warning: When processing untrusted input, validate the returned size against the application's limits; attackers may
+  forge an arbitrarily large value.
+  note: This function replaces `ZSTD_getDecompressedSize()`.
+
+  </details>
+
   **C implementation:** [zstd.c:43712](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43712)
 
   Source: [zstd.h:179](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L179) · [zstd.h:205](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L205)
@@ -1577,6 +1865,17 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\zstd\mergeBlockDelimiters(input_sequences input_seqsSize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  As such, the final generated result has no explicit representation of block boundaries,
+  and the final last literals segment is not represented in the sequences.
+
+  The output of this function can be fed into ZSTD_compressSequences() with CCtx
+  setting of ZSTD_c_blockDelimiters as ZSTD_sf_noBlockDelimiters
+
+  </details>
+
   **C implementation:** [zstd.c:27085](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-27085)
 
   Source: [zstd.h:1699](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1699) · [zstd.h:1710](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1710)
@@ -1597,6 +1896,17 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\zstd\readSkippableFrame(input_dst input_dstCapacity input_magicVariant input_src input_srcSize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The parameter @magicVariant will receive the magicVariant that was supplied when the frame was written,
+  i.e. magicNumber - ZSTD_MAGIC_SKIPPABLE_START.
+  This can be NULL if the caller is not interested in the magicVariant.
+
+  Returns an error if destination buffer is not large enough, or if the frame is not skippable.
+
+  </details>
+
   **C implementation:** [zstd.c:43757](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43757)
 
   Source: [zstd.h:1800](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1800) · [zstd.h:1811](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1811)
@@ -1616,6 +1926,19 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\zstd\writeSkippableFrame(input_dst input_dstCapacity input_src input_srcSize input_magicVariant)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Skippable frames begin with a 4-byte magic number. There are 16 possible choices of magic number,
+  ranging from ZSTD_MAGIC_SKIPPABLE_START to ZSTD_MAGIC_SKIPPABLE_START+15.
+  As such, the parameter magicVariant controls the exact skippable frame magic number variant used,
+  so the magic number used will be ZSTD_MAGIC_SKIPPABLE_START + magicVariant.
+
+  Returns an error if destination buffer is not large enough, if the source size is not representable
+  with a 4-byte unsigned int, or if the parameter magicVariant is greater than 15 (and therefore invalid).
+
+  </details>
 
   **C implementation:** [zstd.c:28284](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-28284)
 
@@ -1860,6 +2183,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   archive\zstd\CCtxParams_init_advanced(input_cctxParams input_params)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This declaration belongs to the advanced API selected by ZSTD_STATIC_LINKING_ONLY in the retained header. The native include/build profile must select that declaration.
+
+  </details>
+
   **C implementation:** [zstd.c:23978](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23978)
 
   Source: [zstd.c:23978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/archives/generated/zstd.c#L23978) · [zstd.h:2468](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L2468)
@@ -1931,18 +2261,15 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   Requires v1.4.0+ Reference a prefix (single-usage dictionary) for next compressed frame. A prefix is **only used once**. Tables are discarded at end of frame (ZSTD_e_end). Decompression will need same prefix to properly regenerate data. Compressing with a prefix is similar in outcome as performing a diff and compressing it, but performs much faster, especially during decompression (compression speed is tunable with compression level). This method is compatible with LDM (long distance mode).
 
-  **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
-  Special: Adding any prefix (including NULL) invalidates any previous prefix or dictionary
+  **Result:** : 0, or an error code (which can be tested with ZSTD_isError()). Special: Adding any prefix (including NULL) invalidates any previous prefix or dictionary
   Note 1 : Prefix buffer is referenced. It **must** outlive compression.
-  Its content must remain unmodified during compression.
-  Note 2 : If the intention is to diff some large src data blob with some prior version of itself,
-  ensure that the window size is large enough to contain the entire source.
-  See ZSTD_c_windowLog.
-  Note 3 : Referencing a prefix involves building tables, which are dependent on compression parameters.
-  It's a CPU consuming operation, with non-negligible impact on latency.
-  If there is a need to use the same prefix multiple times, consider loadDictionary instead.
-  Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent).
-  Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
+
+  Its content must remain unmodified during compression. Note 2 : If the intention is to diff some large src data blob with some prior version of itself,
+  ensure that the window size is large enough to contain the entire source. See ZSTD_c_windowLog.
+
+  Note 3 : Referencing a prefix involves building tables, which are dependent on compression parameters. It's a CPU consuming operation, with non-negligible impact on latency. If there is a need to use the same prefix multiple times, consider loadDictionary instead.
+
+  Note 4 : By default, the prefix is interpreted as raw content (ZSTD_dct_rawContent). Use experimental ZSTD_CCtx_refPrefix_advanced() to alter dictionary interpretation.
 
   **Call shape [`ZSTD_CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14604):**
 
@@ -2019,7 +2346,7 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14500)
 
-  Set one compression parameter, selected by enum ZSTD_cParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_cParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is generally only possible during frame initialization (before starting compression). Exception : when using multi-threading mode (nbWorkers >= 1), the following parameters can be updated _during_ compression (within same frame): => compressionLevel, hashLog, chainLog, searchLog, minMatch, targetLength and strategy. new parameters will be active for next job only (after a flush()).
+  Set one compression parameter, selected by enum ZSTD_cParameter.
 
   **Result:** : an error code (which can be tested using ZSTD_isError()).
 
@@ -2048,6 +2375,13 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\zstd\CCtx_setParameter(input_cctx input_param input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set one compression parameter, selected by enum ZSTD_cParameter. All parameters have valid bounds. Bounds can be queried using ZSTD_cParam_getBounds(). Providing a value beyond bound will either clamp it, or trigger an error (depending on parameter). Setting a parameter is generally only possible during frame initialization (before starting compression). Exception : when using multi-threading mode (nbWorkers >= 1), the following parameters can be updated _during_ compression (within same frame): => compressionLevel, hashLog, chainLog, searchLog, minMatch, targetLength and strategy. new parameters will be active for next job only (after a flush()).
+
+  </details>
 
   **C implementation:** [zstd.c:24291](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24291)
 
@@ -2117,27 +2451,43 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
 - [`archive\DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L15158)
 
-  Requires v1.4.0+ Reference a prefix (single-usage dictionary) for decompression. This is the reverse operation of ZSTD_CCtx_refPrefix(), and must use the same prefix as the one used during compression. The prefix is **only used once**: - ZSTD_decompressDCtx() uses it for exactly one call, including all frames in concatenated input. The call consumes the prefix even if the input is empty, contains only skippable frames, or produces an error. - ZSTD_decompressStream() uses it until the first frame is completely decoded and flushed, as indicated by a return value of 0. This includes empty and skippable frames, even though they produce no output. The explicit-dictionary functions ZSTD_decompress_usingDict() and ZSTD_decompress_usingDDict() use their dictionary argument instead and do not consume the prefix configured on the DCtx.
+  Requires v1.4.0+ Reference a prefix (single-usage dictionary) for decompression. This is the reverse operation of ZSTD_CCtx_refPrefix(), and must use the same prefix as the one used during compression. The prefix is **only used once**: - ZSTD_decompressDCtx() uses it for exactly one call, including all frames in concatenated input.
 
-  **Result:** : 0, or an error code (which can be tested with ZSTD_isError()).
-  Note 1 : Adding any prefix (including NULL or a zero-sized prefix) invalidates
+  **Result:** : 0, or an error code (which can be tested with ZSTD_isError()). Note 1 : Adding any prefix (including NULL or a zero-sized prefix) invalidates
   any previously set prefix or dictionary,
-  including the multiple-DDict reference table.
-  Successfully loading or referencing another dictionary, or calling
+  including the multiple-DDict reference table. Successfully loading or referencing another dictionary, or calling
   ZSTD_initDStream(), also discards the prefix.
-  Note 2 : Prefix buffer is referenced. It **must** outlive decompression.
-  It must remain unmodified until the one-shot call returns, the
+
+  Note 2 : Prefix buffer is referenced. It **must** outlive decompression. It must remain unmodified until the one-shot call returns, the
   streaming frame completes, or the prefix is explicitly discarded.
-  Note 3 : By default, the prefix is treated as raw content (ZSTD_dct_rawContent).
-  Use ZSTD_DCtx_refPrefix_advanced() to alter dictMode (Experimental section)
-  Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost.
-  A full dictionary is more costly, as it requires building tables.
+
+  Note 3 : By default, the prefix is treated as raw content (ZSTD_dct_rawContent). Use ZSTD_DCtx_refPrefix_advanced() to alter dictMode (Experimental section)
+  Note 4 : Referencing a raw content prefix has almost no cpu nor memory cost. A full dictionary is more costly, as it requires building tables.
 
   **Call shape [`ZSTD_DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L15158):**
 
   ```lm2
   archive\zstd\DCtx_refPrefix(input_dctx input_prefix input_prefixSize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Requires v1.4.0+ Reference a prefix (single-usage dictionary) for decompression. This is the reverse operation of ZSTD_CCtx_refPrefix(), and must use the same prefix as the one used during compression. The prefix is **only used once**: - ZSTD_decompressDCtx() uses it for exactly one call, including all frames in concatenated input.
+
+  The call consumes the prefix even if the input is empty, contains only skippable frames, or produces an error. - ZSTD_decompressStream() uses it until the first frame is completely decoded and flushed, as indicated by a return value of 0. This includes empty and skippable frames, even though they produce no output. The explicit-dictionary functions ZSTD_decompress_usingDict() and ZSTD_decompress_usingDDict() use their dictionary argument instead and do not consume the prefix configured on the DCtx.
+
+  ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only) preserves an unused prefix
+  if streaming decompression has not started. Once streaming has started,
+  even with an incomplete header, a session-only reset abandons the frame
+  and discards the prefix. After a streaming error the DCtx may be in an
+  undefined state and must be reset before streaming can resume. Errors
+  returned before streaming starts may leave an unused prefix installed.
+  To unconditionally discard it, use ZSTD_reset_session_and_parameters,
+  or ZSTD_reset_parameters when no frame is active. The latter can fail
+  with ZSTD_error_stage_wrong during decompression.
+
+  </details>
 
   **C implementation:** [zstd.c:44930](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44930)
 
@@ -2286,6 +2636,14 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\zstd\createCCtxParams()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be used with ZSTD_estimateCCtxSize_advanced_usingCCtxParams()
+  for static allocation of CCtx for single-threaded compression.
+
+  </details>
 
   **C implementation:** [zstd.c:23924](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23924)
 
@@ -2445,6 +2803,18 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
   ```lm2
   archive\zlib\gzsetparams(input_file input_level input_strategy)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The new buffer size also affects the maximum length for gzprintf().
+
+  gzbuffer() returns 0 on success, or -1 on failure, such as being called
+  too late.
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzwrite.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-665)
 

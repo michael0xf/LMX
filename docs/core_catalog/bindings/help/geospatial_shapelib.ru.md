@@ -787,6 +787,8 @@ geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 <a id="method-capi_5bac70c4629dca64"></a>
 ## `DBFOpen`
 
+Обычно следует использовать только символы 254. Мы терпим 255 исторически.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -799,8 +801,6 @@ geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
 ```c
 DBFHandle SHPAPI_CALL DBFOpen ( const char * pszDBFFile , const char * pszAccess )
 ```
-
-Обычно следует использовать только символы 254. Мы терпим 255 исторически.
 
 **Нативный результат:** `DBFHandle`.
 
@@ -2274,6 +2274,8 @@ geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padf
 <a id="method-capi_b18d30bf83dba872"></a>
 ## `SHPOpen`
 
+будет NULL, так как нет необходимости держать файл SHX открытым.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2286,8 +2288,6 @@ geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padf
 ```c
 SHPHandle SHPAPI_CALL SHPOpen ( const char * pszShapeFile , const char * pszAccess )
 ```
-
-будет NULL, так как нет необходимости держать файл SHX открытым.
 
 **Нативный результат:** `SHPHandle`.
 
@@ -2665,6 +2665,8 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 <a id="method-capi_a0282fee59cb9890"></a>
 ## `SHPSetFastModeReadObject`
 
+type. Запрещено освобождать под рукой любой из member-pointer structure SHPObject.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2675,8 +2677,6 @@ int SHPAPI_CALL1 ( * ) SHPSearchDiskTreeEx ( const SHPTreeDiskHandle hDiskTree ,
 ```c
 void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
 ```
-
-type. Запрещено освобождать под рукой любой из member-pointer structure SHPObject.
 
 **Нативный результат:** `void`.
 

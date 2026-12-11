@@ -109,6 +109,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [pattern.c:2078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-2078)
 
   Источник: [pattern.c:2065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L2065) · [pattern.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L56)
@@ -321,6 +328,16 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если вызов #xmlPatterncompile указывает на словарь, то ожидается, что string для `name` и `ns` будут взяты из словаря.
+
+  И `name`, и `ns`, будучи NULL, означают корень документа.
+  Это также может действовать как сброс. В противном случае function будет действовать так, как если бы ей был присвоен узел атрибута.
+
+  </details>
+
   **Реализация C:** [pattern.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-1989)
 
   Источник: [pattern.c:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/pattern.c#L1971) · [pattern.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/pattern.h#L91)
@@ -407,6 +424,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlAutomataCompile(input_am)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:6366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6366)
 
   Источник: [xmlregexp.c:6356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6356) · [xmlautomata.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L153)
@@ -426,6 +450,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlAutomataGetInitState(input_am)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:5703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5703)
 
@@ -447,6 +478,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlAutomataIsDeterminist(input_am)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:6388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6388)
 
   Источник: [xmlregexp.c:6379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6379) · [xmlautomata.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L156)
@@ -466,6 +504,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:6273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6273)
 
@@ -487,6 +532,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:6008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6008)
 
   Источник: [xmlregexp.c:5990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5990) · [xmlautomata.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L86)
@@ -507,6 +559,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:5913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5913)
 
   Источник: [xmlregexp.c:5894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5894) · [xmlautomata.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L95)
@@ -526,6 +585,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:6322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6322)
 
@@ -564,6 +630,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   При вызове `run` получим значение типа `XML_DEPRECATED_int`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:6294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6294)
 
   Источник: [xmlregexp.c:6283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6283) · [xmlautomata.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L147)
@@ -583,6 +656,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:6346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6346)
 
@@ -604,6 +684,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:6248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6248)
 
   Источник: [xmlregexp.c:6235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6235) · [xmlautomata.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L130)
@@ -623,6 +710,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:5846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5846)
 
@@ -644,6 +738,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:6174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6174)
 
   Источник: [xmlregexp.c:6155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6155) · [xmlautomata.h:105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L105)
@@ -663,6 +764,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:6086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6086)
 
@@ -684,6 +792,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlAutomataNewState(input_am)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:6229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-6229)
 
   Источник: [xmlregexp.c:6220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L6220) · [xmlautomata.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L59)
@@ -703,6 +818,15 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое значением `token`.
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:5743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5743)
 
@@ -724,6 +848,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:5786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5786)
 
   Источник: [xmlregexp.c:5770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5770) · [xmlautomata.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L69)
@@ -744,6 +875,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:5719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5719)
 
   Источник: [xmlregexp.c:5709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L5709) · [xmlautomata.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlautomata.h#L55)
@@ -761,6 +899,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlFreeAutomata(input_am)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:5673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5673)
 
@@ -781,6 +926,15 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlNewAutomata()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создать новый автомат
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:5643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5643)
 
@@ -808,6 +962,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:4456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-4456)
 
   Источник: [xmlregexp.c:4436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L4436) · [xmlregexp.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L100)
@@ -827,6 +988,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:4431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-4431)
 
@@ -848,6 +1016,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:4196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-4196)
 
   Источник: [xmlregexp.c:4184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L4184) · [xmlregexp.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L81)
@@ -868,6 +1043,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:4214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-4214)
 
   Источник: [xmlregexp.c:4201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L4201) · [xmlregexp.h:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L86)
@@ -885,6 +1067,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlRegFreeExecCtxt(input_exec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:3674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-3674)
 
@@ -924,6 +1113,15 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   document\xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте context, используемый для прогрессивной оценки регулярного выражения.
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlregexp.c:3615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-3615)
 
   Источник: [xmlregexp.c:3603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlregexp.c#L3603) · [xmlregexp.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlregexp.h#L68)
@@ -955,6 +1153,15 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Анализирует регулярное выражение XML Schemas.
+
+  Анализирует регулярное выражение, соответствующее XML Схемы, часть 2 datatype, Приложение F, и создает автомат, подходящий для проверки string на соответствие этому регулярному выражению.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:5486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5486)
 
@@ -995,6 +1202,15 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для схем DTD и XML требуется детерминированная модель контента, поэтому автомат, скомпилированный из регулярного выражения, должен быть DFA.
+
+  Время выполнения этой function квадратично по числу исходящих ребер, что приводит к серьезным проблемам с производительностью в худшем случае.
+
+  </details>
 
   **Реализация C:** [xmlregexp.c:5558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5558)
 
@@ -1051,6 +1267,13 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function может возвращать только наборы узлов. Вызывающий должен освободить object.
+
+  </details>
+
   **Реализация C:** [xpointer.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpointer.c&lang=ru#line-607)
 
   Источник: [xpointer.c:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpointer.c#L595) · [xpointer.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpointer.h#L44)
@@ -1070,6 +1293,15 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   ```lm2
   document\xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте новый context XPointer.
+
+  устарел: то же, что xmlXPathNewContext.
+
+  </details>
 
   **Реализация C:** [xpointer.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpointer.c&lang=ru#line-583)
 
@@ -1112,6 +1344,13 @@ HTTP-помощники загружают внешний ресурс и пре
   ```lm2
   document\xml\libxml2\xmlNanoHTTPCleanup()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: поддержка HTTP была удалена в 2.15.
+
+  </details>
 
   **Реализация C:** [nanohttp.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-28)
 
@@ -1207,6 +1446,13 @@ HTTP-помощники загружают внешний ресурс и пре
   ```lm2
   document\xml\libxml2\xmlNanoHTTPInit()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: поддержка HTTP была удалена в 2.15.
+
+  </details>
 
   **Реализация C:** [nanohttp.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-21)
 
@@ -1413,6 +1659,13 @@ HTTP-помощники загружают внешний ресурс и пре
 
   При вызове `run` получим значение типа `XML_DEPRECATED_int`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-635)
 
   Источник: [xmlIO.c:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L625) · [xmlIO.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L337)
@@ -1465,6 +1718,13 @@ HTTP-помощники загружают внешний ресурс и пре
   document\xml\libxml2\xmlCleanupInputCallbacks()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  очищает всю входную таблицу callback. это включает в себя встроенный ввод-вывод.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:2851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2851)
 
   Источник: [xmlIO.c:2846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2846) · [xmlIO.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L186)
@@ -1482,6 +1742,13 @@ HTTP-помощники загружают внешний ресурс и пре
   ```lm2
   document\xml\libxml2\xmlFileClose(input_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1041)
 
@@ -1517,6 +1784,13 @@ HTTP-помощники загружают внешний ресурс и пре
   document\xml\libxml2\xmlFileOpen(input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-953)
 
   Источник: [xmlIO.c:946](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L946) · [xmlIO.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L344)
@@ -1534,6 +1808,13 @@ HTTP-помощники загружают внешний ресурс и пре
   ```lm2
   document\xml\libxml2\xmlFileRead(input_context input_buffer input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-969)
 
@@ -1671,6 +1952,13 @@ HTTP-помощники загружают внешний ресурс и пре
   document\xml\libxml2\xmlRegisterHTTPPostCallbacks()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: поддержка HTTP была удалена в 2.15.
+
+  </details>
+
   **Реализация C:** [nanohttp.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-302)
 
   Источник: [nanohttp.c:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/nanohttp.c#L298) · [xmlIO.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L365)
@@ -1690,6 +1978,13 @@ HTTP-помощники загружают внешний ресурс и пре
   ```lm2
   document\xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте #xmlCtxtSetResourceLoader или аналогичные function.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2804)
 

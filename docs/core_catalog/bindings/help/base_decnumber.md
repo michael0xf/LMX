@@ -45,6 +45,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_e168a2c7676bcdcf"></a>
 ## `decContextClearStatus`
 
+decContext routines
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -57,8 +59,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 extern decContext * decContextClearStatus ( decContext * , uint32_t )
 ```
-
-decContext routines
 
 **Native result:** `decContext *`.
 
@@ -563,6 +563,8 @@ Source: [decContext.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_884790423f84e797"></a>
 ## `decDoubleAbs`
 
+Computational (result is a decDouble)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -576,8 +578,6 @@ Source: [decContext.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 extern decDouble * decDoubleAbs ( decDouble * , const decDouble * , decContext * )
 ```
-
-Computational (result is a decDouble)
 
 **Native result:** `decDouble *`.
 
@@ -663,6 +663,8 @@ Source: [decDouble.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_2eca16938b6c5ecc"></a>
 ## `decDoubleCanonical`
 
+Copies
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -675,8 +677,6 @@ Source: [decDouble.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern decDouble * decDoubleCanonical ( decDouble * , const decDouble * )
 ```
-
-Copies
 
 **Native result:** `decDouble *`.
 
@@ -708,6 +708,8 @@ Source: [decDouble.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_ac31d07fe619328e"></a>
 ## `decDoubleClass`
 
+Non-computational
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -719,8 +721,6 @@ Source: [decDouble.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern enum decClass decDoubleClass ( const decDouble * )
 ```
-
-Non-computational
 
 **Native result:** `enum decClass`.
 
@@ -785,6 +785,8 @@ Source: [decDouble.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_e80856618a2dc53b"></a>
 ## `decDoubleCompare`
 
+Comparisons
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -799,8 +801,6 @@ Source: [decDouble.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 extern decDouble * decDoubleCompare ( decDouble * , const decDouble * , const decDouble * , decContext * )
 ```
-
-Comparisons
 
 **Native result:** `decDouble *`.
 
@@ -1172,6 +1172,8 @@ Source: [decDouble.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_524743201b16b06f"></a>
 ## `decDoubleFromBCD`
 
+Utilities and conversions, extractors, etc.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1186,8 +1188,6 @@ Source: [decDouble.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern decDouble * decDoubleFromBCD ( decDouble * , int32_t , const uint8_t * , int32_t )
 ```
-
-Utilities and conversions, extractors, etc.)
 
 **Native result:** `decDouble *`.
 
@@ -3195,6 +3195,8 @@ Source: [decDouble.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_e79e3cdf0f5aa609"></a>
 ## `decNumberAbs`
 
+Operators and elementary functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3208,8 +3210,6 @@ Source: [decDouble.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 decNumber * decNumberAbs ( decNumber * , const decNumber * , decContext * )
 ```
-
-Operators and elementary functions
 
 **Native result:** `decNumber *`.
 
@@ -3229,6 +3229,8 @@ Source: [decNumber.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_2e1fc3233e6498ba"></a>
 ## `decNumberAdd`
 
+This just calls the routine shared with Subtract
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3243,8 +3245,6 @@ Source: [decNumber.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 decNumber * decNumberAdd ( decNumber * , const decNumber * , const decNumber * , decContext * )
 ```
-
-This just calls the routine shared with Subtract
 
 **Native result:** `decNumber *`.
 
@@ -3297,6 +3297,8 @@ Source: [decNumber.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_975d5892d3a7c2ba"></a>
 ## `decNumberClass`
 
+Utilities
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3309,8 +3311,6 @@ Source: [decNumber.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 enum decClass decNumberClass ( const decNumber * , decContext * )
 ```
-
-Utilities
 
 **Native result:** `enum decClass`.
 
@@ -3765,6 +3765,8 @@ Source: [decNumber.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_a11de71ff6110661"></a>
 ## `decNumberFromInt32`
 
+Conversions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3777,8 +3779,6 @@ Source: [decNumber.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 decNumber * decNumberFromInt32 ( decNumber * , int32_t )
 ```
-
-Conversions
 
 **Native result:** `decNumber *`.
 
@@ -3924,6 +3924,8 @@ Source: [decNumber.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_406b3dd40005bc77"></a>
 ## `decNumberIsNormal`
 
+Functions for testing decNumbers (normality depends on context)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3936,8 +3938,6 @@ Source: [decNumber.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 int32_t decNumberIsNormal ( const decNumber * , decContext * )
 ```
-
-Functions for testing decNumbers (normality depends on context)
 
 **Native result:** `int32_t`.
 
@@ -4378,6 +4378,8 @@ Source: [decNumber.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_54acd2e1c82beea8"></a>
 ## `decNumberNormalize`
 
+Previously known as Normalize
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4391,8 +4393,6 @@ Source: [decNumber.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 decNumber * decNumberNormalize ( decNumber * , const decNumber * , decContext * )
 ```
-
-Previously known as Normalize
 
 **Native result:** `decNumber *`.
 
@@ -5205,6 +5205,8 @@ Source: [decNumber.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_77e9bdf974669374"></a>
 ## `decNumberZero`
 
+Memset is not used as it is much slower in some environments.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5216,8 +5218,6 @@ Source: [decNumber.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 decNumber * decNumberZero ( decNumber * )
 ```
-
-Memset is not used as it is much slower in some environments.
 
 **Native result:** `decNumber *`.
 
@@ -5249,6 +5249,8 @@ Source: [decNumber.c:3585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_695c0b8d0368871a"></a>
 ## `decPackedFromNumber`
 
+Conversions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5263,8 +5265,6 @@ Source: [decNumber.c:3585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 uint8_t * decPackedFromNumber ( uint8_t * , int32_t , int32_t * , const decNumber * )
 ```
-
-Conversions
 
 **Native result:** `uint8_t *`.
 
@@ -5317,6 +5317,8 @@ Source: [decPacked.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_5262ae8b8c671a1c"></a>
 ## `decQuadAbs`
 
+Computational (result is a decQuad)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5330,8 +5332,6 @@ Source: [decPacked.h:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern decQuad * decQuadAbs ( decQuad * , const decQuad * , decContext * )
 ```
-
-Computational (result is a decQuad)
 
 **Native result:** `decQuad *`.
 
@@ -5417,6 +5417,8 @@ Source: [decQuad.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_15e59e89f85bcd92"></a>
 ## `decQuadCanonical`
 
+Copies
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5429,8 +5431,6 @@ Source: [decQuad.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 extern decQuad * decQuadCanonical ( decQuad * , const decQuad * )
 ```
-
-Copies
 
 **Native result:** `decQuad *`.
 
@@ -5462,6 +5462,8 @@ Source: [decQuad.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_7c6b18ee2f4851bf"></a>
 ## `decQuadClass`
 
+Non-computational
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5473,8 +5475,6 @@ Source: [decQuad.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 extern enum decClass decQuadClass ( const decQuad * )
 ```
-
-Non-computational
 
 **Native result:** `enum decClass`.
 
@@ -5539,6 +5539,8 @@ Source: [decQuad.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_bfa83fae26e60a31"></a>
 ## `decQuadCompare`
 
+Comparisons
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5553,8 +5555,6 @@ Source: [decQuad.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 extern decQuad * decQuadCompare ( decQuad * , const decQuad * , const decQuad * , decContext * )
 ```
-
-Comparisons
 
 **Native result:** `decQuad *`.
 
@@ -5926,6 +5926,8 @@ Source: [decQuad.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_72816b36f55f256d"></a>
 ## `decQuadFromBCD`
 
+Utilities and conversions, extractors, etc.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5940,8 +5942,6 @@ Source: [decQuad.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 extern decQuad * decQuadFromBCD ( decQuad * , int32_t , const uint8_t * , int32_t )
 ```
-
-Utilities and conversions, extractors, etc.)
 
 **Native result:** `decQuad *`.
 
@@ -7886,6 +7886,8 @@ Source: [decQuad.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_39c38906bbbe35dd"></a>
 ## `decShowNum`
 
+Private generic (utility) routine
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7896,8 +7898,6 @@ Source: [decQuad.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 extern void decShowNum ( const bcdnum * , const char * )
 ```
-
-Private generic (utility) routine
 
 **Native result:** `void`.
 
@@ -7917,6 +7917,8 @@ Source: [decNumberLocal.h:352](https://github.com/michael0xf/LMX/blob/43981fc237
 <a id="method-capi_cf976dca26a472ef"></a>
 ## `decSingleFromBCD`
 
+Utilities (binary argument(s) or result, extractors, etc.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7931,8 +7933,6 @@ Source: [decNumberLocal.h:352](https://github.com/michael0xf/LMX/blob/43981fc237
 ```c
 extern decSingle * decSingleFromBCD ( decSingle * , int32_t , const uint8_t * , int32_t )
 ```
-
-Utilities (binary argument(s) or result, extractors, etc.)
 
 **Native result:** `decSingle *`.
 
@@ -8141,6 +8141,8 @@ Source: [decSingle.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_795af580c465a8b8"></a>
 ## `decSingleRadix`
 
+Non-computational
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8152,8 +8154,6 @@ Source: [decSingle.h:63](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 extern uint32_t decSingleRadix ( const decSingle * )
 ```
-
-Non-computational
 
 **Native result:** `uint32_t`.
 
@@ -8536,6 +8536,8 @@ Source: [decimal128.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_95431fe9de508da7"></a>
 ## `decimal128FromNumber`
 
+decNumber conversions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8549,8 +8551,6 @@ Source: [decimal128.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 decimal128 * decimal128FromNumber ( decimal128 * , const decNumber * , decContext * )
 ```
-
-decNumber conversions
 
 **Native result:** `decimal128 *`.
 
@@ -8570,6 +8570,8 @@ Source: [decimal128.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_c38a5d3b10539a7b"></a>
 ## `decimal128FromString`
 
+String conversions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8583,8 +8585,6 @@ Source: [decimal128.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 decimal128 * decimal128FromString ( decimal128 * , const char * , decContext * )
 ```
-
-String conversions
 
 **Native result:** `decimal128 *`.
 
@@ -8604,6 +8604,8 @@ Source: [decimal128.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_adc44cfb9b739ddd"></a>
 ## `decimal128IsCanonical`
 
+Format-dependent utilities
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8615,8 +8617,6 @@ Source: [decimal128.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 uint32_t decimal128IsCanonical ( const decimal128 * )
 ```
-
-Format-dependent utilities
 
 **Native result:** `uint32_t`.
 
@@ -8784,6 +8784,8 @@ Source: [decimal32.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_0efa4c72367f9cdb"></a>
 ## `decimal32FromNumber`
 
+decNumber conversions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8797,8 +8799,6 @@ Source: [decimal32.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 decimal32 * decimal32FromNumber ( decimal32 * , const decNumber * , decContext * )
 ```
-
-decNumber conversions
 
 **Native result:** `decimal32 *`.
 
@@ -8818,6 +8818,8 @@ Source: [decimal32.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_d5a7e94343a976f3"></a>
 ## `decimal32FromString`
 
+String conversions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8831,8 +8833,6 @@ Source: [decimal32.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 decimal32 * decimal32FromString ( decimal32 * , const char * , decContext * )
 ```
-
-String conversions
 
 **Native result:** `decimal32 *`.
 
@@ -8852,6 +8852,8 @@ Source: [decimal32.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_6a5b88abb3794986"></a>
 ## `decimal32IsCanonical`
 
+Format-dependent utilities
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8863,8 +8865,6 @@ Source: [decimal32.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 uint32_t decimal32IsCanonical ( const decimal32 * )
 ```
-
-Format-dependent utilities
 
 **Native result:** `uint32_t`.
 
@@ -9034,6 +9034,8 @@ Source: [decimal64.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_4aafd1953b532f3b"></a>
 ## `decimal64FromNumber`
 
+decNumber conversions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9047,8 +9049,6 @@ Source: [decimal64.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 decimal64 * decimal64FromNumber ( decimal64 * , const decNumber * , decContext * )
 ```
-
-decNumber conversions
 
 **Native result:** `decimal64 *`.
 
@@ -9068,6 +9068,8 @@ Source: [decimal64.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_9dbe4699655c028c"></a>
 ## `decimal64FromString`
 
+String conversions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9081,8 +9083,6 @@ Source: [decimal64.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 decimal64 * decimal64FromString ( decimal64 * , const char * , decContext * )
 ```
-
-String conversions
 
 **Native result:** `decimal64 *`.
 
@@ -9102,6 +9102,8 @@ Source: [decimal64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_9c772766a00cc46f"></a>
 ## `decimal64IsCanonical`
 
+Format-dependent utilities
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9113,8 +9115,6 @@ Source: [decimal64.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 uint32_t decimal64IsCanonical ( const decimal64 * )
 ```
-
-Format-dependent utilities
 
 **Native result:** `uint32_t`.
 

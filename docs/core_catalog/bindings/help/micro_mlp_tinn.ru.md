@@ -154,6 +154,8 @@ ml\tinn\xtpredict(input_arg1 input_in)
 <a id="method-capi_6e5e534ece637e10"></a>
 ## `xtprint`
 
+Печатает array чисел с плавающей запятой. Полезно для печати прогнозов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -164,8 +166,6 @@ ml\tinn\xtpredict(input_arg1 input_in)
 ```c
 void xtprint ( const float * arr , const int size )
 ```
-
-Печатает array чисел с плавающей запятой. Полезно для печати прогнозов.
 
 **Нативный результат:** `void`.
 

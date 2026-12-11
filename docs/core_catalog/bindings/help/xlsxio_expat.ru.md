@@ -361,6 +361,8 @@ document\markup\expat\XML_GetBuffer64(input_parser input_len)
 <a id="method-capi_3c8b73831a16ce0a"></a>
 ## `XML_GetCurrentByteCount`
 
+устарел с Expat 2.9.0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -370,8 +372,6 @@ document\markup\expat\XML_GetBuffer64(input_parser input_len)
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) XMLPARSEAPI ( int ) XML_GetCurrentByteCount ( XML_Parser parser )
 ```
-
-устарел с Expat 2.9.0.
 
 **Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteCount64 instead" ) int`.
 
@@ -429,6 +429,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_2e5126f02e2cb4ea"></a>
 ## `XML_GetCurrentByteIndex`
 
+устарел с Expat 2.9.0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -438,8 +440,6 @@ int: atLeast16 measured >= 16
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XMLPARSEAPI ( XML_Index ) XML_GetCurrentByteIndex ( XML_Parser parser )
 ```
-
-устарел с Expat 2.9.0.
 
 **Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentByteIndex64 instead" ) XML_Index`.
 
@@ -485,6 +485,8 @@ document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
 <a id="method-capi_8f61b7318e3fdeca"></a>
 ## `XML_GetCurrentColumnNumber`
 
+устарел с Expat 2.9.0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -494,8 +496,6 @@ document\markup\expat\XML_GetCurrentByteIndex64(input_parser)
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentColumnNumber ( XML_Parser parser )
 ```
-
-устарел с Expat 2.9.0.
 
 **Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentColumnNumber64 instead" ) XML_Size`.
 
@@ -541,6 +541,8 @@ document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 <a id="method-capi_1ad544854b5b006b"></a>
 ## `XML_GetCurrentLineNumber`
 
+устарел с Expat 2.9.0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -550,8 +552,6 @@ document\markup\expat\XML_GetCurrentColumnNumber64(input_parser)
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XMLPARSEAPI ( XML_Size ) XML_GetCurrentLineNumber ( XML_Parser parser )
 ```
-
-устарел с Expat 2.9.0.
 
 **Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetCurrentLineNumber64 instead" ) XML_Size`.
 
@@ -725,6 +725,8 @@ document\markup\expat\XML_GetIdAttributeIndex(input_parser)
 <a id="method-capi_bac70aff323f748c"></a>
 ## `XML_GetInputContext`
 
+устарел с Expat 2.9.0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -736,8 +738,6 @@ document\markup\expat\XML_GetIdAttributeIndex(input_parser)
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) XMLPARSEAPI ( const char * ) XML_GetInputContext ( XML_Parser parser , int * offset , int * size )
 ```
-
-устарел с Expat 2.9.0.
 
 **Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_GetInputContext64 instead" ) const char *`.
 
@@ -2097,6 +2097,8 @@ document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 <a id="method-capi_e3adcb4782dc1a7e"></a>
 ## `XML_SetHashSalt`
 
+устарел с Expat 2.8.0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2107,8 +2109,6 @@ document\markup\expat\XML_SetExternalEntityRefHandlerArg(input_parser input_arg)
 ```c
 XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) XMLPARSEAPI ( int ) XML_SetHashSalt ( XML_Parser parser , unsigned long hash_salt )
 ```
-
-устарел с Expat 2.8.0.
 
 **Нативный результат:** `XML_ATTR_DEPRECATED ( "please use XML_SetHashSalt16Bytes instead" ) int`.
 

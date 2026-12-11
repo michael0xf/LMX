@@ -63,6 +63,8 @@ SameProtocol:
 <a id="method-capi_225046a52fbf3ea1"></a>
 ## `curl_easy_cleanup`
 
+curl_easy_cleanup() — это внешний интерфейс для очистки/освобождения данного простого handle.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -72,8 +74,6 @@ SameProtocol:
 ```c
 CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
 ```
-
-curl_easy_cleanup() — это внешний интерфейс для очистки/освобождения данного простого handle.
 
 **Нативный результат:** `void`.
 
@@ -110,6 +110,8 @@ net\curl\curl_easy_cleanup(input_curl)
 <a id="method-capi_beaf9af516f52561"></a>
 ## `curl_easy_duphandle`
 
+NAME curl_easy_duphandle()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -122,7 +124,16 @@ net\curl\curl_easy_cleanup(input_curl)
 CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
 ```
 
-NAME curl_easy_duphandle()
+**Нативный результат:** `CURL *`.
+
+**Форма вызова [`curl_easy_duphandle`](../net.lm2#L3214):**
+
+```lm2
+net\curl\curl_easy_duphandle(input_curl)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 описание
 
@@ -131,13 +142,7 @@ NAME curl_easy_duphandle()
 curl_easy_duphandle() — это внешний интерфейс, позволяющий дублировать
 данный входной простой handle. Возвращенный handle будет новым рабочим handle со всеми параметрами, установленными точно так же, как и handle источника входных данных.
 
-**Нативный результат:** `CURL *`.
-
-**Форма вызова [`curl_easy_duphandle`](../net.lm2#L3214):**
-
-```lm2
-net\curl\curl_easy_duphandle(input_curl)
-```
+</details>
 
 **Реализация C:** [easy.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1002)
 
@@ -148,6 +153,8 @@ net\curl\curl_easy_duphandle(input_curl)
 
 <a id="method-capi_d906f296f48c763b"></a>
 ## `curl_easy_escape`
+
+NAME curl_easy_escape()
 
 ### Аргументы
 
@@ -163,7 +170,16 @@ net\curl\curl_easy_duphandle(input_curl)
 CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int length )
 ```
 
-NAME curl_easy_escape()
+**Нативный результат:** `char *`.
+
+**Форма вызова [`curl_easy_escape`](../net.lm2#L2730):**
+
+```lm2
+net\curl\curl_easy_escape(input_curl input_string input_length)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 описание
 
@@ -172,13 +188,7 @@ NAME curl_easy_escape()
 Экранирует для URL заданную неэкранированную string заданной длины.
 'data' игнорируется, поскольку 7.82.0.
 
-**Нативный результат:** `char *`.
-
-**Форма вызова [`curl_easy_escape`](../net.lm2#L2730):**
-
-```lm2
-net\curl\curl_easy_escape(input_curl input_string input_length)
-```
+</details>
 
 **Реализация C:** [escape.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-156)
 
@@ -189,6 +199,8 @@ net\curl\curl_easy_escape(input_curl input_string input_length)
 
 <a id="method-capi_64e04b4d26bae66b"></a>
 ## `curl_easy_getinfo`
+
+NAME curl_easy_getinfo()
 
 ### Аргументы
 
@@ -205,13 +217,6 @@ net\curl\curl_easy_escape(input_curl input_string input_length)
 ```c
 CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )
 ```
-
-NAME curl_easy_getinfo()
-
-описание
-
-Запросите внутреннюю информацию из сеанса Curl с помощью этой function.
-Третий argument должен указывать на конкретный type используемой опции, который документирован на каждой странице руководства этой опции. Указанные данные заполняются соответствующим образом, и на них можно полагаться только в том случае, если function возвращает CURLE_OK. Эта function предназначена для использования *после* выполненной передачи; все результаты этой function не определены до завершения передачи.
 
 **Нативный результат:** `CURLcode`.
 
@@ -236,6 +241,16 @@ NAME curl_easy_getinfo()
 ```
 
 Адрес сервера задан в исходнике. Для HTTPS понадобится набор доверенных сертификатов. Лицензия примера — curl; COPYING retained.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Запросите внутреннюю информацию из сеанса Curl с помощью этой function.
+Третий argument должен указывать на конкретный type используемой опции, который документирован на каждой странице руководства этой опции. Указанные данные заполняются соответствующим образом, и на них можно полагаться только в том случае, если function возвращает CURLE_OK. Эта function предназначена для использования *после* выполненной передачи; все результаты этой function не определены до завершения передачи.
+
+</details>
 
 **Реализация C:** [easy.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
@@ -585,6 +600,8 @@ int: slow status = 0 && seconds > 0.25
 <a id="method-capi_d0c2ec1b38c6544e"></a>
 ## `curl_easy_header`
 
+общедоступный API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -601,8 +618,6 @@ int: slow status = 0 && seconds > 0.25
 ```c
 CURL_EXTERN CURLHcode curl_easy_header ( CURL * curl , const char * name , size_t nameindex , unsigned int origin , int request , struct curl_header * * hout )
 ```
-
-общедоступный API
 
 **Нативный результат:** `CURLHcode`.
 
@@ -642,6 +657,8 @@ net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin inp
 <a id="method-capi_bb3a1e7def17c747"></a>
 ## `curl_easy_init`
 
+curl_easy_init() — это внешний интерфейс для выделения, настройки и инициализации возвращаемого простого handle. Если что-то пойдет не так, возвращается NULL.
+
 ### Аргументы
 
 Без аргументов.
@@ -651,8 +668,6 @@ net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin inp
 ```c
 CURL_EXTERN CURL * curl_easy_init ( void )
 ```
-
-curl_easy_init() — это внешний интерфейс для выделения, настройки и инициализации возвращаемого простого handle. Если что-то пойдет не так, возвращается NULL.
 
 **Нативный результат:** `CURL *`.
 
@@ -692,6 +707,8 @@ net\curl\curl_easy_init()
 <a id="method-capi_2a234657cd441322"></a>
 ## `curl_easy_nextheader`
 
+общедоступный API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -706,8 +723,6 @@ net\curl\curl_easy_init()
 ```c
 CURL_EXTERN struct curl_header * curl_easy_nextheader ( CURL * curl , unsigned int origin , int request , struct curl_header * prev )
 ```
-
-общедоступный API
 
 **Нативный результат:** `struct curl_header *`.
 
@@ -807,6 +822,8 @@ net\curl\curl_easy_option_by_name(input_name)
 <a id="method-capi_3631c6d89d8fbb87"></a>
 ## `curl_easy_option_next`
 
+Перебирает доступные параметры
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -818,8 +835,6 @@ net\curl\curl_easy_option_by_name(input_name)
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct curl_easyoption * prev )
 ```
-
-Перебирает доступные параметры
 
 **Нативный результат:** `const struct curl_easyoption *`.
 
@@ -839,6 +854,8 @@ net\curl\curl_easy_option_next(input_prev)
 <a id="method-capi_ab559074f9c3151d"></a>
 ## `curl_easy_pause`
 
+NAME curl_easy_pause()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -852,7 +869,16 @@ net\curl\curl_easy_option_next(input_prev)
 CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
 ```
 
-NAME curl_easy_pause()
+**Нативный результат:** `CURLcode`.
+
+**Форма вызова [`curl_easy_pause`](../net.lm2#L2819):**
+
+```lm2
+net\curl\curl_easy_pause(input_curl input_action)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 описание
 
@@ -866,13 +892,7 @@ curl_easy_pause() позволяет приложению приостанавл
 
 Примечание. Это одна из немногих function API, которую можно вызывать из callback.
 
-**Нативный результат:** `CURLcode`.
-
-**Форма вызова [`curl_easy_pause`](../net.lm2#L2819):**
-
-```lm2
-net\curl\curl_easy_pause(input_curl input_action)
-```
+</details>
 
 **Реализация C:** [easy.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1194)
 
@@ -883,6 +903,8 @@ net\curl\curl_easy_pause(input_curl input_action)
 
 <a id="method-capi_e6f36bbff10761af"></a>
 ## `curl_easy_perform`
+
+curl_easy_perform() — это внешний интерфейс, который выполняет блокирующую передачу, как было настроено ранее.
 
 ### Аргументы
 
@@ -895,8 +917,6 @@ net\curl\curl_easy_pause(input_curl input_action)
 ```c
 CURL_EXTERN CURLcode curl_easy_perform ( CURL * curl )
 ```
-
-curl_easy_perform() — это внешний интерфейс, который выполняет блокирующую передачу, как было настроено ранее.
 
 **Нативный результат:** `CURLcode`.
 
@@ -936,6 +956,8 @@ net\curl\curl_easy_perform(input_curl)
 <a id="method-capi_92223f22e4fb4985"></a>
 ## `curl_easy_recv`
 
+NAME curl_easy_recv()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -951,12 +973,6 @@ net\curl\curl_easy_perform(input_curl)
 CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t buflen , size_t * n )
 ```
 
-NAME curl_easy_recv()
-
-описание
-
-Получает данные из подключенного socket. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_easy_recv`](../net.lm2#L2836):**
@@ -964,6 +980,15 @@ NAME curl_easy_recv()
 ```lm2
 net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Получает данные из подключенного socket. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
+
+</details>
 
 **Реализация C:** [easy.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1300)
 
@@ -975,6 +1000,8 @@ net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 <a id="method-capi_3a658951007c2916"></a>
 ## `curl_easy_reset`
 
+NAME curl_easy_reset()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -985,7 +1012,16 @@ net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 CURL_EXTERN void curl_easy_reset ( CURL * curl )
 ```
 
-NAME curl_easy_reset()
+**Нативный результат:** `void`.
+
+**Форма вызова [`curl_easy_reset`](../net.lm2#L3255):**
+
+```lm2
+net\curl\curl_easy_reset(input_curl)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 описание
 
@@ -995,13 +1031,7 @@ NAME curl_easy_reset()
 
 curl_easy_reset() — это внешний интерфейс, который позволяет приложению повторно инициализировать handle сеанса, используя значения по умолчанию.
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`curl_easy_reset`](../net.lm2#L3255):**
-
-```lm2
-net\curl\curl_easy_reset(input_curl)
-```
+</details>
 
 **Реализация C:** [easy.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1142)
 
@@ -1012,6 +1042,8 @@ net\curl\curl_easy_reset(input_curl)
 
 <a id="method-capi_b9ff88788ecc8aaf"></a>
 ## `curl_easy_send`
+
+NAME curl_easy_send()
 
 ### Аргументы
 
@@ -1028,14 +1060,6 @@ net\curl\curl_easy_reset(input_curl)
 CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t buflen , size_t * n )
 ```
 
-NAME curl_easy_send()
-
-описание
-
-Отправляет данные через подключенный socket. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
-
-Отправляет данные через подключенный socket. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_easy_send`](../net.lm2#L2785):**
@@ -1043,6 +1067,17 @@ NAME curl_easy_send()
 ```lm2
 net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Отправляет данные через подключенный socket. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
+
+Отправляет данные через подключенный socket. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
+
+</details>
 
 **Реализация C:** [easy.c:1371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1371)
 
@@ -2584,6 +2619,8 @@ int: progressReady status = 0
 <a id="method-capi_fbe67489847645ac"></a>
 ## `curl_easy_ssls_export`
 
+NAME curl_easy_ssls_export()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2598,12 +2635,6 @@ int: progressReady status = 0
 CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb * export_fn , void * userptr )
 ```
 
-NAME curl_easy_ssls_export()
-
-описание
-
-function curl_easy_ssls_export перебирает все сеансы SSL, хранящиеся в простом handle (или базовом общем ресурсе), и вызывает переданный callback.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_easy_ssls_export`](../net.lm2#L2870):**
@@ -2611,6 +2642,15 @@ function curl_easy_ssls_export перебирает все сеансы SSL, х�
 ```lm2
 net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+function curl_easy_ssls_export перебирает все сеансы SSL, хранящиеся в простом handle (или базовом общем ресурсе), и вызывает переданный callback.
+
+</details>
 
 **Реализация C:** [easy.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1437)
 
@@ -2621,6 +2661,8 @@ net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
 
 <a id="method-capi_b214fdcd95bfb5d9"></a>
 ## `curl_easy_ssls_import`
+
+NAME curl_easy_ssls_import()
 
 ### Аргументы
 
@@ -2639,12 +2681,6 @@ net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
 CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_key , const unsigned char * shmac , size_t shmac_len , const unsigned char * sdata , size_t sdata_len )
 ```
 
-NAME curl_easy_ssls_import()
-
-описание
-
-function curl_easy_ssls_import добавляет ранее экспортированный сеанс SSL в cache сеансов SSL простого handle (или базового общего ресурса).
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_easy_ssls_import`](../net.lm2#L2715):**
@@ -2652,6 +2688,15 @@ function curl_easy_ssls_import добавляет ранее экспортир�
 ```lm2
 net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+function curl_easy_ssls_import добавляет ранее экспортированный сеанс SSL в cache сеансов SSL простого handle (или базового общего ресурса).
+
+</details>
 
 **Реализация C:** [easy.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1409)
 
@@ -2662,6 +2707,8 @@ net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_sh
 
 <a id="method-capi_2f7fae68b63fb233"></a>
 ## `curl_easy_strerror`
+
+NAME curl_easy_strerror()
 
 ### Аргументы
 
@@ -2674,12 +2721,6 @@ net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_sh
 ```c
 CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
 ```
-
-NAME curl_easy_strerror()
-
-описание
-
-function curl_easy_strerror можно использовать для преобразования значения CURLcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
 
 **Нативный результат:** `const char *`.
 
@@ -2721,6 +2762,15 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+function curl_easy_strerror можно использовать для преобразования значения CURLcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
+
+</details>
+
 **Реализация C:** [strerror.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-34)
 
 Источник: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3251) · [curl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3260) · [http-post.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L56)
@@ -2730,6 +2780,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_31b6df92ceabde26"></a>
 ## `curl_easy_unescape`
+
+NAME curl_easy_unescape()
 
 ### Аргументы
 
@@ -2746,7 +2798,16 @@ int: hasAddress address != 0
 CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int inlength , int * outlength )
 ```
 
-NAME curl_easy_unescape()
+**Нативный результат:** `char *`.
+
+**Форма вызова [`curl_easy_unescape`](../net.lm2#L2747):**
+
+```lm2
+net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 описание
 
@@ -2758,13 +2819,7 @@ NAME curl_easy_unescape()
 Если olen == NULL, длина вывода не сохраняется.
 'data' игнорируется, поскольку 7.82.0.
 
-**Нативный результат:** `char *`.
-
-**Форма вызова [`curl_easy_unescape`](../net.lm2#L2747):**
-
-```lm2
-net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
-```
+</details>
 
 **Реализация C:** [escape.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-312)
 
@@ -2775,6 +2830,8 @@ net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outleng
 
 <a id="method-capi_e4c4e2223f807aab"></a>
 ## `curl_easy_upkeep`
+
+NAME curl_easy_upkeep()
 
 ### Аргументы
 
@@ -2788,14 +2845,6 @@ net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outleng
 CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
 ```
 
-NAME curl_easy_upkeep()
-
-описание
-
-Выполняет поддержку соединения для данного handle сеанса.
-
-Выполняет поддержку соединения для данного handle сеанса.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_easy_upkeep`](../net.lm2#L3230):**
@@ -2803,6 +2852,17 @@ NAME curl_easy_upkeep()
 ```lm2
 net\curl\curl_easy_upkeep(input_curl)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Выполняет поддержку соединения для данного handle сеанса.
+
+Выполняет поддержку соединения для данного handle сеанса.
+
+</details>
 
 **Реализация C:** [easy.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1396)
 
@@ -2813,6 +2873,8 @@ net\curl\curl_easy_upkeep(input_curl)
 
 <a id="method-capi_da64c0f3926c796e"></a>
 ## `curl_escape`
+
+предыдущая версия:
 
 ### Аргументы
 
@@ -2827,10 +2889,6 @@ net\curl\curl_easy_upkeep(input_curl)
 CURL_EXTERN char * curl_escape ( const char * string , int length )
 ```
 
-предыдущая версия:
-
-для ABI-совместимость с предыдущими версиями
-
 **Нативный результат:** `char *`.
 
 **Форма вызова [`curl_escape`](../net.lm2#L2381):**
@@ -2838,6 +2896,13 @@ CURL_EXTERN char * curl_escape ( const char * string , int length )
 ```lm2
 net\curl\curl_escape(input_string input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+для ABI-совместимость с предыдущими версиями
+
+</details>
 
 **Реализация C:** [escape.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-36)
 
@@ -2877,6 +2942,8 @@ CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) c
 <a id="method-capi_ca5c02049f0b8508"></a>
 ## `curl_formfree`
 
+curl_formfree() — это внешняя function, позволяющая освободить всю цепочку сообщений формы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2886,8 +2953,6 @@ CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) c
 ```c
 CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_formfree ( struct curl_httppost * form )
 ```
-
-curl_formfree() — это внешняя function, позволяющая освободить всю цепочку сообщений формы.
 
 **Нативный результат:** `void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" )`.
 
@@ -2903,6 +2968,8 @@ curl_formfree() — это внешняя function, позволяющая ос�
 <a id="method-capi_5d96da4dee86cf7b"></a>
 ## `curl_formget`
 
+curl_formget() Сериализуйте структуру curl_httppost. В случае успеха возвращает 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2914,8 +2981,6 @@ curl_formfree() — это внешняя function, позволяющая ос�
 ```c
 CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_httppost * form , void * arg , curl_formget_callback append )
 ```
-
-curl_formget() Сериализуйте структуру curl_httppost. В случае успеха возвращает 0.
 
 **Нативный результат:** `int CURL_DEPRECATED ( 7.56 . 0 , "" )`.
 
@@ -2931,6 +2996,8 @@ curl_formget() Сериализуйте структуру curl_httppost. В с�
 <a id="method-capi_570104005b07b024"></a>
 ## `curl_free`
 
+NAME curl_free()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2940,14 +3007,6 @@ curl_formget() Сериализуйте структуру curl_httppost. В с�
 ```c
 CURL_EXTERN void curl_free ( void * p )
 ```
-
-NAME curl_free()
-
-описание
-
-Предусмотрено освобождение от выделения в той же единице трансляции, которая выполнила выделение. Добавлен в libcurl 7.10.
-
-Для операционных систем/сред, которые используют разные системы malloc/free для приложения и этой библиотеки, мы предоставляем бесплатную версию, использующую систему memory библиотеки.
 
 **Нативный результат:** `void`.
 
@@ -2970,6 +3029,17 @@ if: releasePending
 
 Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `curl_free`.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Предусмотрено освобождение от выделения в той же единице трансляции, которая выполнила выделение. Добавлен в libcurl 7.10.
+
+Для операционных систем/сред, которые используют разные системы malloc/free для приложения и этой библиотеки, мы предоставляем бесплатную версию, использующую систему memory библиотеки.
+
+</details>
+
 **Реализация C:** [escape.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-339)
 
 Источник: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L336) · [curl.h:2756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2756) · [curl.h:2764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2764)
@@ -2979,6 +3049,8 @@ if: releasePending
 
 <a id="method-capi_025e62202beef778"></a>
 ## `curl_getdate`
+
+NAME curl_getdate()
 
 ### Аргументы
 
@@ -2993,12 +3065,6 @@ if: releasePending
 CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
 ```
 
-NAME curl_getdate()
-
-описание
-
-Возвращает время в секундах с момента 1 января 1970 string времени, указанной в первом argument. argument времени во втором parameter не используется и должен быть установлен на NULL.
-
 **Нативный результат:** `time_t`.
 
 **Форма вызова [`curl_getdate`](../net.lm2#L2401):**
@@ -3006,6 +3072,15 @@ NAME curl_getdate()
 ```lm2
 net\curl\curl_getdate(input_p input_unused)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Возвращает время в секундах с момента 1 января 1970 string времени, указанной в первом argument. argument времени во втором parameter не используется и должен быть установлен на NULL.
+
+</details>
 
 **Реализация C:** [parsedate.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fparsedate.c&lang=ru#line-718)
 
@@ -3016,6 +3091,8 @@ net\curl\curl_getdate(input_p input_unused)
 
 <a id="method-capi_c02ce1a818ab347d"></a>
 ## `curl_getenv`
+
+NAME curl_getenv()
 
 ### Аргументы
 
@@ -3029,12 +3106,6 @@ net\curl\curl_getdate(input_p input_unused)
 CURL_EXTERN char * curl_getenv ( const char * variable )
 ```
 
-NAME curl_getenv()
-
-описание
-
-Возвращает string с malloc(), которая должна быть обработана с помощью curl_free() после завершения использования. устарел - см. lib/README.curlx
-
 **Нативный результат:** `char *`.
 
 **Форма вызова [`curl_getenv`](../net.lm2#L2129):**
@@ -3042,6 +3113,15 @@ NAME curl_getenv()
 ```lm2
 net\curl\curl_getenv(input_variable)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Возвращает string с malloc(), которая должна быть обработана с помощью curl_free() после завершения использования. устарел - см. lib/README.curlx
+
+</details>
 
 **Реализация C:** [getenv.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fgetenv.c&lang=ru#line-26)
 
@@ -3053,6 +3133,8 @@ net\curl\curl_getenv(input_variable)
 <a id="method-capi_393d7668044fb391"></a>
 ## `curl_global_cleanup`
 
+NAME curl_global_cleanup()
+
 ### Аргументы
 
 Без аргументов.
@@ -3060,14 +3142,6 @@ net\curl\curl_getenv(input_variable)
 ```c
 CURL_EXTERN void curl_global_cleanup ( void )
 ```
-
-NAME curl_global_cleanup()
-
-описание
-
-curl_global_cleanup() следует вызывать ровно один раз для каждого приложения, использующего libcurl.
-
-curl_global_cleanup() глобально очищает завиток.
 
 **Нативный результат:** `void`.
 
@@ -3092,6 +3166,17 @@ curl_global_cleanup() глобально очищает завиток.
 net\curl\curl_global_cleanup()
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+curl_global_cleanup() следует вызывать ровно один раз для каждого приложения, использующего libcurl.
+
+curl_global_cleanup() глобально очищает завиток.
+
+</details>
+
 **Реализация C:** [easy.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-289)
 
 Источник: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L286) · [curl.h:2799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2799) · [curl.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2807) · [http-post.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L61)
@@ -3101,6 +3186,8 @@ net\curl\curl_global_cleanup()
 
 <a id="method-capi_0f3b55fc07f96b64"></a>
 ## `curl_global_init`
+
+NAME curl_global_init()
 
 ### Аргументы
 
@@ -3113,16 +3200,6 @@ net\curl\curl_global_cleanup()
 ```c
 CURL_EXTERN CURLcode curl_global_init ( long flags )
 ```
-
-NAME curl_global_init()
-
-описание
-
-curl_global_init() следует вызывать ровно один раз для каждого приложения, использующего libcurl, и перед любым вызовом других function libcurl.
-
-Эта function является thread-safe, если CURL_VERSION_THREADSAFE установлен в flag curl_version_info_data.features (выборка с помощью curl_version_info()).
-
-curl_global_init()  глобально инициализирует Curl с учетом побитового набора различных function того, что инициализировать.
 
 **Нативный результат:** `CURLcode`.
 
@@ -3152,6 +3229,19 @@ curl_global_init()  глобально инициализирует Curl с уч
 net\curl\curl_global_init(input_flags)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+curl_global_init() следует вызывать ровно один раз для каждого приложения, использующего libcurl, и перед любым вызовом других function libcurl.
+
+Эта function является thread-safe, если CURL_VERSION_THREADSAFE установлен в flag curl_version_info_data.features (выборка с помощью curl_version_info()).
+
+curl_global_init()  глобально инициализирует Curl с учетом побитового набора различных function того, что инициализировать.
+
+</details>
+
 **Реализация C:** [easy.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-233)
 
 Источник: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L229) · [curl.h:2766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2766) · [curl.h:2777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2777) · [http-post.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L38)
@@ -3161,6 +3251,8 @@ net\curl\curl_global_init(input_flags)
 
 <a id="method-capi_963668ef3b257294"></a>
 ## `curl_global_init_mem`
+
+NAME curl_global_init_mem()
 
 ### Аргументы
 
@@ -3179,14 +3271,6 @@ net\curl\curl_global_init(input_flags)
 CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m , curl_free_callback f , curl_realloc_callback r , curl_strdup_callback s , curl_calloc_callback c )
 ```
 
-NAME curl_global_init_mem()
-
-описание
-
-curl_global_init() или curl_global_init_mem() следует вызывать ровно один раз для каждого приложения, использующего libcurl. Эту function можно использовать для инициализации libcurl и установки пользовательских callback управления memory. Пользователи могут реализовать процедуры управления memory для проверки утечек memory, проверки неправильного использования библиотеки Curl и т. д. Зарегистрированные пользователем процедуры callback вызываются этой библиотекой вместо процедур управления системной memory, таких как malloc, free и т. д.
-
-curl_global_init_mem() глобально инициализирует Curl, а также регистрирует предоставленные пользователем процедуры callback.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_global_init_mem`](../net.lm2#L2476):**
@@ -3194,6 +3278,17 @@ curl_global_init_mem() глобально инициализирует Curl, а 
 ```lm2
 net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+curl_global_init() или curl_global_init_mem() следует вызывать ровно один раз для каждого приложения, использующего libcurl. Эту function можно использовать для инициализации libcurl и установки пользовательских callback управления memory. Пользователи могут реализовать процедуры управления memory для проверки утечек memory, проверки неправильного использования библиотеки Curl и т. д. Зарегистрированные пользователем процедуры callback вызываются этой библиотекой вместо процедур управления системной memory, таких как malloc, free и т. д.
+
+curl_global_init_mem() глобально инициализирует Curl, а также регистрирует предоставленные пользователем процедуры callback.
+
+</details>
 
 **Реализация C:** [easy.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-249)
 
@@ -3204,6 +3299,8 @@ net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_
 
 <a id="method-capi_a4f0df4269109bcd"></a>
 ## `curl_global_sslset`
+
+curl_global_sslset() глобально инициализирует используемый бэкэнд SSL.
 
 ### Аргументы
 
@@ -3218,8 +3315,6 @@ net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_
 ```c
 CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * name , const curl_ssl_backend * * * avail )
 ```
-
-curl_global_sslset() глобально инициализирует используемый бэкэнд SSL.
 
 **Нативный результат:** `CURLsslset`.
 
@@ -3239,6 +3334,8 @@ net\curl\curl_global_sslset(input_id input_name input_avail)
 <a id="method-capi_9b1e58ae188d4e29"></a>
 ## `curl_global_trace`
 
+NAME curl_global_trace()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3251,7 +3348,16 @@ net\curl\curl_global_sslset(input_id input_name input_avail)
 CURL_EXTERN CURLcode curl_global_trace ( const char * config )
 ```
 
-NAME curl_global_trace()
+**Нативный результат:** `CURLcode`.
+
+**Форма вызова [`curl_global_trace`](../net.lm2#L2098):**
+
+```lm2
+net\curl\curl_global_trace(input_config)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 описание
 
@@ -3261,13 +3367,7 @@ curl_global_trace() можно вызвать при запуске прилож
 
 curl_global_trace()  глобально инициализирует ведение журнала Curl.
 
-**Нативный результат:** `CURLcode`.
-
-**Форма вызова [`curl_global_trace`](../net.lm2#L2098):**
-
-```lm2
-net\curl\curl_global_trace(input_config)
-```
+</details>
 
 **Реализация C:** [easy.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-330)
 
@@ -3338,6 +3438,8 @@ CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEM
 <a id="method-capi_9b1e48e1140819a7"></a>
 ## `curl_mime_addpart`
 
+NAME curl_mime_addpart()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3350,14 +3452,6 @@ CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEM
 CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
 ```
 
-NAME curl_mime_addpart()
-
-описание
-
-Добавьте новую пустую часть в заданный context mime и верните handle созданной части.
-
-Создайте часть mime и добавьте ее в список частей handle mime.
-
 **Нативный результат:** `curl_mimepart *`.
 
 **Форма вызова [`curl_mime_addpart`](../net.lm2#L3350):**
@@ -3365,6 +3459,17 @@ NAME curl_mime_addpart()
 ```lm2
 net\curl\curl_mime_addpart(input_mime)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Добавьте новую пустую часть в заданный context mime и верните handle созданной части.
+
+Создайте часть mime и добавьте ее в список частей handle mime.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1278) · [mime.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2245)
 
@@ -3375,6 +3480,8 @@ net\curl\curl_mime_addpart(input_mime)
 
 <a id="method-capi_6cc3058b3d13ee35"></a>
 ## `curl_mime_data`
+
+NAME curl_mime_data()
 
 ### Аргументы
 
@@ -3390,14 +3497,6 @@ net\curl\curl_mime_addpart(input_mime)
 CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data , size_t datasize )
 ```
 
-NAME curl_mime_data()
-
-описание
-
-Установите источник данных части mime из данных memory,
-
-Установите содержимое части mime из данных memory.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_mime_data`](../net.lm2#L3051):**
@@ -3405,6 +3504,17 @@ NAME curl_mime_data()
 ```lm2
 net\curl\curl_mime_data(input_part input_data input_datasize)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Установите источник данных части mime из данных memory,
+
+Установите содержимое части mime из данных memory.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1337) · [mime.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2279)
 
@@ -3415,6 +3525,8 @@ net\curl\curl_mime_data(input_part input_data input_datasize)
 
 <a id="method-capi_91ae41d0baab0760"></a>
 ## `curl_mime_data_cb`
+
+NAME curl_mime_data_cb()
 
 ### Аргументы
 
@@ -3433,14 +3545,6 @@ net\curl\curl_mime_data(input_part input_data input_datasize)
 CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datasize , curl_read_callback readfunc , curl_seek_callback seekfunc , curl_free_callback freefunc , void * arg )
 ```
 
-NAME curl_mime_data_cb()
-
-описание
-
-Установите источник данных части mime из callback.
-
-Установите содержимое части mime из callback.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_mime_data_cb`](../net.lm2#L3072):**
@@ -3448,6 +3552,17 @@ NAME curl_mime_data_cb()
 ```lm2
 net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Установите источник данных части mime из callback.
+
+Установите содержимое части mime из callback.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1479) · [mime.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2294)
 
@@ -3458,6 +3573,8 @@ net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfu
 
 <a id="method-capi_930fa55d6f440a7f"></a>
 ## `curl_mime_encoder`
+
+NAME curl_mime_encoder()
 
 ### Аргументы
 
@@ -3472,14 +3589,6 @@ net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfu
 CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * encoding )
 ```
 
-NAME curl_mime_encoder()
-
-описание
-
-Установите кодер передачи mime-данных.
-
-Установите кодер передачи mime-данных.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_mime_encoder`](../net.lm2#L2993):**
@@ -3487,6 +3596,17 @@ NAME curl_mime_encoder()
 ```lm2
 net\curl\curl_mime_encoder(input_part input_encoding)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Установите кодер передачи mime-данных.
+
+Установите кодер передачи mime-данных.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1438) · [mime.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2272)
 
@@ -3497,6 +3617,8 @@ net\curl\curl_mime_encoder(input_part input_encoding)
 
 <a id="method-capi_09ee675dbb504652"></a>
 ## `curl_mime_filedata`
+
+NAME curl_mime_filedata()
 
 ### Аргументы
 
@@ -3511,14 +3633,6 @@ net\curl\curl_mime_encoder(input_part input_encoding)
 CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * filename )
 ```
 
-NAME curl_mime_filedata()
-
-описание
-
-Установите источник данных части mime из именованного файла.
-
-Установите содержимое mime-части из именованного локального файла.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_mime_filedata`](../net.lm2#L3005):**
@@ -3526,6 +3640,17 @@ NAME curl_mime_filedata()
 ```lm2
 net\curl\curl_mime_filedata(input_part input_filename)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Установите источник данных части mime из именованного файла.
+
+Установите содержимое mime-части из именованного локального файла.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1364) · [mime.c:2287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2287)
 
@@ -3536,6 +3661,8 @@ net\curl\curl_mime_filedata(input_part input_filename)
 
 <a id="method-capi_702a710aae35a2f4"></a>
 ## `curl_mime_filename`
+
+NAME curl_mime_filename()
 
 ### Аргументы
 
@@ -3549,14 +3676,6 @@ net\curl\curl_mime_filedata(input_part input_filename)
 ```c
 CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * filename )
 ```
-
-NAME curl_mime_filename()
-
-описание
-
-Установите имя удаленного файла части mime.
-
-Установите имя удаленного файла части mime.
 
 **Нативный результат:** `CURLcode`.
 
@@ -3582,6 +3701,17 @@ ReadCurlMimeFilename:
 
 При вызове `run` получим значение типа `CURLcode`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Установите имя удаленного файла части mime.
+
+Установите имя удаленного файла части mime.
+
+</details>
+
 **Реализация C — варианты исходников:** [mime.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1320) · [mime.c:2258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2258)
 
 Источник: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1319) · [curl.h:2501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2501) · [curl.h:2508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2508)
@@ -3591,6 +3721,8 @@ ReadCurlMimeFilename:
 
 <a id="method-capi_b481787d032f339a"></a>
 ## `curl_mime_free`
+
+NAME curl_mime_free()
 
 ### Аргументы
 
@@ -3602,14 +3734,6 @@ ReadCurlMimeFilename:
 CURL_EXTERN void curl_mime_free ( curl_mime * mime )
 ```
 
-NAME curl_mime_free()
-
-описание
-
-освободить handle mime и его подструктуры.
-
-Нерекурсивно удалите handle mime и его части.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`curl_mime_free`](../net.lm2#L3359):**
@@ -3617,6 +3741,17 @@ NAME curl_mime_free()
 ```lm2
 net\curl\curl_mime_free(input_mime)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+освободить handle mime и его подструктуры.
+
+Нерекурсивно удалите handle mime и его части.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1094) · [mime.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2240)
 
@@ -3627,6 +3762,8 @@ net\curl\curl_mime_free(input_mime)
 
 <a id="method-capi_830f31febd312f8f"></a>
 ## `curl_mime_headers`
+
+NAME curl_mime_headers()
 
 ### Аргументы
 
@@ -3642,14 +3779,6 @@ net\curl\curl_mime_free(input_mime)
 CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slist * headers , int take_ownership )
 ```
 
-NAME curl_mime_headers()
-
-описание
-
-Установите заголовки частей mime.
-
-Установите заголовки частей mime.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_mime_headers`](../net.lm2#L3100):**
@@ -3657,6 +3786,17 @@ NAME curl_mime_headers()
 ```lm2
 net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Установите заголовки частей mime.
+
+Установите заголовки частей mime.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1461) · [mime.c:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2316)
 
@@ -3667,6 +3807,8 @@ net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
 
 <a id="method-capi_3632f1ce8af6a479"></a>
 ## `curl_mime_init`
+
+NAME curl_mime_init()
 
 ### Аргументы
 
@@ -3680,14 +3822,6 @@ net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
 CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
 ```
 
-NAME curl_mime_init()
-
-описание
-
-Создайте context mime и верните его handle. Простой parameter — это целевой handle.
-
-Mime не скомпилирован: определите заглушки для function, на которые ссылаются извне.
-
 **Нативный результат:** `curl_mime *`.
 
 **Форма вызова [`curl_mime_init`](../net.lm2#L3265):**
@@ -3695,6 +3829,17 @@ Mime не скомпилирован: определите заглушки дл
 ```lm2
 net\curl\curl_mime_init(input_easy)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Создайте context mime и верните его handle. Простой parameter — это целевой handle.
+
+Mime не скомпилирован: определите заглушки для function, на которые ссылаются извне.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1246) · [mime.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2234)
 
@@ -3705,6 +3850,8 @@ net\curl\curl_mime_init(input_easy)
 
 <a id="method-capi_e64a5792f2125256"></a>
 ## `curl_mime_name`
+
+NAME curl_mime_name()
 
 ### Аргументы
 
@@ -3719,14 +3866,6 @@ net\curl\curl_mime_init(input_easy)
 CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
 ```
 
-NAME curl_mime_name()
-
-описание
-
-Установите имя части mime/form.
-
-Установите имя части mime.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_mime_name`](../net.lm2#L3036):**
@@ -3734,6 +3873,17 @@ NAME curl_mime_name()
 ```lm2
 net\curl\curl_mime_name(input_part input_name)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Установите имя части mime/form.
+
+Установите имя части mime.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1303) · [mime.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2251)
 
@@ -3744,6 +3894,8 @@ net\curl\curl_mime_name(input_part input_name)
 
 <a id="method-capi_af47510b16345f1c"></a>
 ## `curl_mime_subparts`
+
+NAME curl_mime_subparts()
 
 ### Аргументы
 
@@ -3758,12 +3910,6 @@ net\curl\curl_mime_name(input_part input_name)
 CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * subparts )
 ```
 
-NAME curl_mime_subparts()
-
-описание
-
-Установите источник данных части mime из подчастей.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_mime_subparts`](../net.lm2#L3085):**
@@ -3771,6 +3917,15 @@ NAME curl_mime_subparts()
 ```lm2
 net\curl\curl_mime_subparts(input_part input_subparts)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Установите источник данных части mime из подчастей.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1553) · [mime.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2309)
 
@@ -3781,6 +3936,8 @@ net\curl\curl_mime_subparts(input_part input_subparts)
 
 <a id="method-capi_09eb18e37e6575a5"></a>
 ## `curl_mime_type`
+
+NAME curl_mime_type()
 
 ### Аргументы
 
@@ -3795,14 +3952,6 @@ net\curl\curl_mime_subparts(input_part input_subparts)
 CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimetype )
 ```
 
-NAME curl_mime_type()
-
-описание
-
-Установите type части пантомимы.
-
-Установите type части пантомимы.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_mime_type`](../net.lm2#L3024):**
@@ -3810,6 +3959,17 @@ NAME curl_mime_type()
 ```lm2
 net\curl\curl_mime_type(input_part input_mimetype)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Установите type части пантомимы.
+
+Установите type части пантомимы.
+
+</details>
 
 **Реализация C — варианты исходников:** [mime.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1412) · [mime.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2265)
 
@@ -3911,6 +4071,8 @@ CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL
 <a id="method-capi_6221abd410beecac"></a>
 ## `curl_multi_add_handle`
 
+Имя: curl_multi_add_handle()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3923,10 +4085,6 @@ CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL
 ```c
 CURL_EXTERN CURLMcode curl_multi_add_handle ( CURLM * m , CURL * curl )
 ```
-
-Имя: curl_multi_add_handle()
-
-Описание: добавление стандартного handle завитка в мультистек
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
@@ -3956,6 +4114,13 @@ if(multi) {
 net\curl\curl_multi_add_handle(input_m input_curl)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: добавление стандартного handle завитка в мультистек
+
+</details>
+
 **Реализация C:** [multi.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-573)
 
 Источник: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L128) · [multi.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L135) · [multi-single.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L59)
@@ -3965,6 +4130,8 @@ net\curl\curl_multi_add_handle(input_m input_curl)
 
 <a id="method-capi_cb05bf14aa944f2f"></a>
 ## `curl_multi_assign`
+
+Имя: curl_multi_assign()
 
 ### Аргументы
 
@@ -3980,10 +4147,6 @@ net\curl\curl_multi_add_handle(input_m input_curl)
 CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , void * sockp )
 ```
 
-Имя: curl_multi_assign()
-
-Описание: Эта function устанавливает связь в мультидескрипторе между данным socket и частным pointer приложения. Это (только) полезно для использования curl_multi_socket.
-
 **Результат:** error code CURLM.
 
 **Форма вызова [`curl_multi_assign`](../net.lm2#L2524):**
@@ -3991,6 +4154,13 @@ CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , voi
 ```lm2
 net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: Эта function устанавливает связь в мультидескрипторе между данным socket и частным pointer приложения. Это (только) полезно для использования curl_multi_socket.
+
+</details>
 
 **Реализация C:** [multi.c:3835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3835)
 
@@ -4001,6 +4171,8 @@ net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
 
 <a id="method-capi_2b628589caaae459"></a>
 ## `curl_multi_cleanup`
+
+Имя: curl_multi_cleanup()
 
 ### Аргументы
 
@@ -4013,10 +4185,6 @@ net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
 ```c
 CURL_EXTERN CURLMcode curl_multi_cleanup ( CURLM * m )
 ```
-
-Имя: curl_multi_cleanup()
-
-Описание: Очищает и удаляет весь мультистек. Он никоим образом не освобождает и не затрагивает отдельные удобные ручки. Нам нужно определить, в каком состоянии будут эти handle, если эта function будет вызвана в середине передачи.
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
@@ -4046,6 +4214,13 @@ curl_global_cleanup();
 net\curl\curl_multi_cleanup(input_m)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: Очищает и удаляет весь мультистек. Он никоим образом не освобождает и не затрагивает отдельные удобные ручки. Нам нужно определить, в каком состоянии будут эти handle, если эта function будет вызвана в середине передачи.
+
+</details>
+
 **Реализация C:** [multi.c:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-2984)
 
 Источник: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L219) · [multi.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L229) · [multi-single.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L78)
@@ -4055,6 +4230,8 @@ net\curl\curl_multi_cleanup(input_m)
 
 <a id="method-capi_6894d80b99b9bf51"></a>
 ## `curl_multi_fdset`
+
+Имя: curl_multi_fdset()
 
 ### Аргументы
 
@@ -4072,10 +4249,6 @@ net\curl\curl_multi_cleanup(input_m)
 CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_set * write_fd_set , fd_set * exc_fd_set , int * max_fd )
 ```
 
-Имя: curl_multi_fdset()
-
-Описание: Спросите у Curl наборы fd_set. Приложение может использовать их для включения select() или poll(). Мы хотим, чтобы curl_multi_perform() вызывался, как только один из них будет готов.
-
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
 **Форма вызова [`curl_multi_fdset`](../net.lm2#L2566):**
@@ -4083,6 +4256,13 @@ CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_s
 ```lm2
 net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: Спросите у Curl наборы fd_set. Приложение может использовать их для включения select() или poll(). Мы хотим, чтобы curl_multi_perform() вызывался, как только один из них будет готов.
+
+</details>
 
 **Реализация C:** [multi.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1240)
 
@@ -4093,6 +4273,8 @@ net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc
 
 <a id="method-capi_8a04cab82b5f6cf5"></a>
 ## `curl_multi_get_handles`
+
+Имя: curl_multi_get_handles()
 
 ### Аргументы
 
@@ -4105,10 +4287,6 @@ net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc
 ```c
 CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
 ```
-
-Имя: curl_multi_get_handles()
-
-Описание: возвращает выделенный array всех handle, которые сейчас добавлены в handle multi. Последний элемент помечается pointer NULL. Если в multi не добавлено ни одного handle easy, function возвращает array, у которого уже первый элемент равен NULL.
 
 **Результат:** NULL при ошибке; иначе — pointer типа CURL ** на array.
 
@@ -4130,6 +4308,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: возвращает выделенный array всех handle, которые сейчас добавлены в handle multi. Последний элемент помечается pointer NULL. Если в multi не добавлено ни одного handle easy, function возвращает array, у которого уже первый элемент равен NULL.
+
+</details>
+
 **Реализация C:** [multi.c:3916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3916)
 
 Источник: [multi.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L453) · [multi.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L463)
@@ -4139,6 +4324,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_76cacf19caab702f"></a>
 ## `curl_multi_get_offt`
+
+Имя: curl_multi_get_offt()
 
 ### Аргументы
 
@@ -4154,10 +4341,6 @@ int: hasAddress address != 0
 CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , curl_off_t * pvalue )
 ```
 
-Имя: curl_multi_get_offt()
-
-Описание: извлекает числовое значение для перечислений `CURLMINFO_*`.
-
 **Результат:** CULRM_OK или ошибка, когда значение невозможно получить.
 
 **Форма вызова [`curl_multi_get_offt`](../net.lm2#L2492):**
@@ -4165,6 +4348,13 @@ CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , cu
 ```lm2
 net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: извлекает числовое значение для перечислений `CURLMINFO_*`.
+
+</details>
 
 **Реализация C:** [multi.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3946)
 
@@ -4175,6 +4365,8 @@ net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
 
 <a id="method-capi_4f4cb555673f7a53"></a>
 ## `curl_multi_info_read`
+
+Имя: curl_multi_info_read()
 
 ### Аргументы
 
@@ -4189,7 +4381,16 @@ net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
 CURL_EXTERN CURLMsg * curl_multi_info_read ( CURLM * m , int * msgs_in_queue )
 ```
 
-Имя: curl_multi_info_read()
+**Результат:** pointer на заполненную структуру или NULL, если она не удалась или структуры закончились. Он также записывает количество сообщений, оставшихся в queue (после этого чтения) в виде integer, на которое указывает второй argument.
+
+**Форма вызова [`curl_multi_info_read`](../net.lm2#L2581):**
+
+```lm2
+net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Описание: Спросите мультидескриптор, есть ли какие-либо сообщения/информация об отдельных передачах. Сообщения включают в себя такую ​​информацию, как error code передачи или факт завершения передачи. Более подробную информацию об этом также следует записать.
 
@@ -4210,13 +4411,7 @@ curl_multi_info_read()
 
 Эта function является основным способом для приложения multi/multi_socket выяснить, закончилась ли передача.
 
-**Результат:** pointer на заполненную структуру или NULL, если она не удалась или структуры закончились. Он также записывает количество сообщений, оставшихся в queue (после этого чтения) в виде integer, на которое указывает второй argument.
-
-**Форма вызова [`curl_multi_info_read`](../net.lm2#L2581):**
-
-```lm2
-net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
-```
+</details>
 
 **Реализация C:** [multi.c:3094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3094)
 
@@ -4228,6 +4423,8 @@ net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
 <a id="method-capi_75f95689eb694736"></a>
 ## `curl_multi_init`
 
+Имя: curl_multi_init()
+
 ### Аргументы
 
 Без аргументов.
@@ -4237,10 +4434,6 @@ net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
 ```c
 CURL_EXTERN CURLM * curl_multi_init ( void )
 ```
-
-Имя: curl_multi_init()
-
-Описание: инициализация использования многостилевого завитка
 
 **Результат:** новый handle CURLM для использования во всех function 'curl_multi'.
 
@@ -4269,6 +4462,13 @@ if(multi) {
 ```lm2
 net\curl\curl_multi_init()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: инициализация использования многостилевого завитка
+
+</details>
 
 **Реализация C:** [multi.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-377)
 
@@ -4342,6 +4542,8 @@ net\curl\curl_multi_notify_enable(input_m input_notification)
 <a id="method-capi_eaefb387b512de84"></a>
 ## `curl_multi_perform`
 
+Имя: curl_multi_perform()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4354,10 +4556,6 @@ net\curl\curl_multi_notify_enable(input_m input_notification)
 ```c
 CURL_EXTERN CURLMcode curl_multi_perform ( CURLM * m , int * running_handles )
 ```
-
-Имя: curl_multi_perform()
-
-Описание: Когда приложение считает, что для Curl есть данные, оно вызывает эту function для чтения/записи всего, что есть в данный момент. Это возвращается, как только чтение и запись завершены. Эта function не требует, чтобы на самом деле были данные, доступные для чтения или чтобы данные могли быть записаны, ее можно вызвать. Он возвращает количество handle, которые все еще передают данные в integer pointer второго argument.
 
 **Результат:** type CURLMcode, общий код нескольких ошибок. *обратите внимание*, что это возвращает только ошибки и т.д., касающиеся всего мультистека. Проблемы при отдельных передачах все равно могли возникнуть, даже если возвращается OK.
 
@@ -4387,6 +4585,13 @@ do {
 net\curl\curl_multi_perform(input_m input_running_handles)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: Когда приложение считает, что для Curl есть данные, оно вызывает эту function для чтения/записи всего, что есть в данный момент. Это возвращается, как только чтение и запись завершены. Эта function не требует, чтобы на самом деле были данные, доступные для чтения или чтобы данные могли быть записаны, ее можно вызвать. Он возвращает количество handle, которые все еще передают данные в integer pointer второго argument.
+
+</details>
+
 **Реализация C:** [multi.c:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-2972)
 
 Источник: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L200) · [multi.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L216) · [multi-single.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L62)
@@ -4396,6 +4601,8 @@ net\curl\curl_multi_perform(input_m input_running_handles)
 
 <a id="method-capi_d0627e579b718477"></a>
 ## `curl_multi_poll`
+
+Имя: curl_multi_poll()
 
 ### Аргументы
 
@@ -4412,10 +4619,6 @@ net\curl\curl_multi_perform(input_m input_running_handles)
 ```c
 CURL_EXTERN CURLMcode curl_multi_poll ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
 ```
-
-Имя: curl_multi_poll()
-
-Описание: Опрос всех файловых файлов в наборе CURLM, а также любых дополнительных файловых файлов, переданных function.
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
@@ -4445,6 +4648,13 @@ do {
 net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: Опрос всех файловых файлов в наборе CURLM, а также любых дополнительных файловых файлов, переданных function.
+
+</details>
+
 **Реализация C:** [multi.c:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1660)
 
 Источник: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L177) · [multi.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L185) · [multi-single.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L66)
@@ -4454,6 +4664,8 @@ net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_
 
 <a id="method-capi_834406933edd29b2"></a>
 ## `curl_multi_remove_handle`
+
+Имя: curl_multi_remove_handle()
 
 ### Аргументы
 
@@ -4467,10 +4679,6 @@ net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_
 ```c
 CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
 ```
-
-Имя: curl_multi_remove_handle()
-
-Описание: снова удаляет handle скручивания из мультистека.
 
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
@@ -4500,6 +4708,13 @@ CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
 net\curl\curl_multi_remove_handle(input_m input_curl)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: снова удаляет handle скручивания из мультистека.
+
+</details>
+
 **Реализация C:** [multi.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-884)
 
 Источник: [multi.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L138) · [multi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L145) · [multi-single.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L76)
@@ -4509,6 +4724,8 @@ net\curl\curl_multi_remove_handle(input_m input_curl)
 
 <a id="method-capi_e68ae901e3f85f95"></a>
 ## `curl_multi_setopt`
+
+Имя: curl_multi_setopt()
 
 ### Аргументы
 
@@ -4526,13 +4743,16 @@ net\curl\curl_multi_remove_handle(input_m input_curl)
 CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
 ```
 
-Имя: curl_multi_setopt()
-
-Описание: устанавливает параметры для мульти-handle.
-
 **Результат:** error code CURLM.
 
 **Форма вызова `curl_multi_setopt`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: устанавливает параметры для мульти-handle.
+
+</details>
 
 **Реализация C:** [multi.c:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
@@ -4873,6 +5093,8 @@ int: installed status = 0
 <a id="method-capi_dcd9e803d8780000"></a>
 ## `curl_multi_socket`
 
+мы определяем curl_multi_socket() в общедоступном заголовке multi.h
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4884,8 +5106,6 @@ int: installed status = 0
 ```c
 CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket ( CURLM * m , curl_socket_t s , int * running_handles )
 ```
-
-мы определяем curl_multi_socket() в общедоступном заголовке multi.h
 
 **Нативный результат:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
 
@@ -4959,6 +5179,8 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 <a id="method-capi_27f1032fcae3c447"></a>
 ## `curl_multi_strerror`
 
+Имя: curl_multi_strerror()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4971,10 +5193,6 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
 ```
 
-Имя: curl_multi_strerror()
-
-Описание: function curl_multi_strerror можно использовать для преобразования значения CURLMcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
-
 **Результат:** pointer на сообщение об ошибке, завершающееся нулем.
 
 **Форма вызова [`curl_multi_strerror`](../net.lm2#L1881):**
@@ -4982,6 +5200,13 @@ CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
 ```lm2
 net\curl\curl_multi_strerror(input_error)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: function curl_multi_strerror можно использовать для преобразования значения CURLMcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
+
+</details>
 
 **Реализация C:** [strerror.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-326)
 
@@ -4992,6 +5217,8 @@ net\curl\curl_multi_strerror(input_error)
 
 <a id="method-capi_5ce1f93c1fee37d8"></a>
 ## `curl_multi_timeout`
+
+Имя: curl_multi_timeout()
 
 ### Аргументы
 
@@ -5006,10 +5233,6 @@ net\curl\curl_multi_strerror(input_error)
 CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
 ```
 
-Имя: curl_multi_timeout()
-
-Описание: Возвращает максимальное количество миллисекунд, в течение которых приложению разрешено ждать перед вызовом curl_multi_socket() или curl_multi_perform() (чтобы разрешить выполнение синхронизированных событий libcurl).
-
 **Результат:** error code CURLM.
 
 **Форма вызова [`curl_multi_timeout`](../net.lm2#L2609):**
@@ -5017,6 +5240,13 @@ CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
 ```lm2
 net\curl\curl_multi_timeout(input_m input_timeout_ms)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: Возвращает максимальное количество миллисекунд, в течение которых приложению разрешено ждать перед вызовом curl_multi_socket() или curl_multi_perform() (чтобы разрешить выполнение синхронизированных событий libcurl).
+
+</details>
 
 **Реализация C:** [multi.c:3562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3562)
 
@@ -5027,6 +5257,8 @@ net\curl\curl_multi_timeout(input_m input_timeout_ms)
 
 <a id="method-capi_ba9e42482d3e61cd"></a>
 ## `curl_multi_wait`
+
+Имя: curl_multi_wait()
 
 ### Аргументы
 
@@ -5044,10 +5276,6 @@ net\curl\curl_multi_timeout(input_m input_timeout_ms)
 CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
 ```
 
-Имя: curl_multi_wait()
-
-Описание: Опрос всех файловых файлов в наборе CURLM, а также любых дополнительных файловых файлов, переданных function.
-
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
 **Форма вызова [`curl_multi_wait`](../net.lm2#L2658):**
@@ -5055,6 +5283,13 @@ CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds
 ```lm2
 net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: Опрос всех файловых файлов в наборе CURLM, а также любых дополнительных файловых файлов, переданных function.
+
+</details>
 
 **Реализация C:** [multi.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1644)
 
@@ -5065,6 +5300,8 @@ net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_
 
 <a id="method-capi_b5834e5ab3ef66e6"></a>
 ## `curl_multi_waitfds`
+
+Имя: curl_multi_waitfds()
 
 ### Аргументы
 
@@ -5081,11 +5318,6 @@ net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_
 CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds , unsigned int size , unsigned int * fd_count )
 ```
 
-Имя: curl_multi_waitfds()
-
-Описание: запросите у Curl fds для опроса. Приложение может использовать их для опроса.
-Мы хотим, чтобы curl_multi_perform() вызывался, как только один из них будет готов. Передача нулевого размера позволяет получить количество файловых файлов.
-
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
 **Форма вызова [`curl_multi_waitfds`](../net.lm2#L2627):**
@@ -5093,6 +5325,14 @@ CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds
 ```lm2
 net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: запросите у Curl fds для опроса. Приложение может использовать их для опроса.
+Мы хотим, чтобы curl_multi_perform() вызывался, как только один из них будет готов. Передача нулевого размера позволяет получить количество файловых файлов.
+
+</details>
 
 **Реализация C:** [multi.c:1295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1295)
 
@@ -5103,6 +5343,8 @@ net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 
 <a id="method-capi_469c91b150b07d33"></a>
 ## `curl_multi_wakeup`
+
+Имя: curl_multi_wakeup()
 
 ### Аргументы
 
@@ -5116,10 +5358,6 @@ net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
 ```
 
-Имя: curl_multi_wakeup()
-
-Описание: пробуждает спящий звонок curl_multi_poll.
-
 **Результат:** type CURLMcode, общий код нескольких ошибок.
 
 **Форма вызова [`curl_multi_wakeup`](../net.lm2#L3284):**
@@ -5127,6 +5365,13 @@ CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
 ```lm2
 net\curl\curl_multi_wakeup(input_m)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Описание: пробуждает спящий звонок curl_multi_poll.
+
+</details>
 
 **Реализация C:** [multi.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-1676)
 
@@ -5297,6 +5542,8 @@ net\curl\curl_mvsprintf(input_buffer input_format input_args)
 <a id="method-capi_3f88402d7ade763e"></a>
 ## `curl_pushheader_byname`
 
+function доступа к заголовку push. Используется только из callback push
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5309,8 +5556,6 @@ net\curl\curl_mvsprintf(input_buffer input_format input_args)
 ```c
 CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const char * name )
 ```
-
-function доступа к заголовку push. Используется только из callback push
 
 **Нативный результат:** `char *`.
 
@@ -5461,6 +5706,8 @@ CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , .
 <a id="method-capi_1696662a194137b0"></a>
 ## `curl_share_strerror`
 
+NAME curl_share_strerror()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5472,12 +5719,6 @@ CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , .
 ```c
 CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
 ```
-
-NAME curl_share_strerror()
-
-описание
-
-function curl_share_strerror можно использовать для преобразования значения CURLSHcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
 
 **Нативный результат:** `const char *`.
 
@@ -5499,6 +5740,15 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+function curl_share_strerror можно использовать для преобразования значения CURLSHcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
+
+</details>
+
 **Реализация C:** [strerror.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=ru#line-385)
 
 Источник: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3262) · [curl.h:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3271)
@@ -5508,6 +5758,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_77ed6ee7f7815598"></a>
 ## `curl_slist_append`
+
+NAME curl_slist_append()
 
 ### Аргументы
 
@@ -5521,15 +5773,6 @@ int: hasAddress address != 0
 ```c
 CURL_EXTERN struct curl_slist * curl_slist_append ( struct curl_slist * list , const char * data )
 ```
-
-NAME curl_slist_append()
-
-описание
-
-Добавляет string в связанный список. Если списка не существует, он создается первым.
-Возвращает новый список после добавления.
-
-curl_slist_append() добавляет string в связанный список. Она всегда возвращает адрес первой record, поэтому вы можете использовать эту function как function инициализации, а также function добавления. Если вас это раздражает, создайте отдельную function _init и вызывайте ее соответствующим образом из программы.
 
 **Нативный результат:** `struct curl_slist *`.
 
@@ -5559,6 +5802,18 @@ if(curl) {
 net\curl\curl_slist_append(input_list input_data)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Добавляет string в связанный список. Если списка не существует, он создается первым.
+Возвращает новый список после добавления.
+
+curl_slist_append() добавляет string в связанный список. Она всегда возвращает адрес первой record, поэтому вы можете использовать эту function как function инициализации, а также function добавления. Если вас это раздражает, создайте отдельную function _init и вызывайте ее соответствующим образом из программы.
+
+</details>
+
 **Реализация C:** [slist.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-85)
 
 Источник: [slist.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L78) · [curl.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2870) · [curl.h:2878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2878) · [httpcustomheader.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/httpcustomheader.c#L45)
@@ -5569,6 +5824,8 @@ net\curl\curl_slist_append(input_list input_data)
 <a id="method-capi_92dbb5fb8e17cde2"></a>
 ## `curl_slist_free_all`
 
+NAME curl_slist_free_all()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5578,14 +5835,6 @@ net\curl\curl_slist_append(input_list input_data)
 ```c
 CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )
 ```
-
-NAME curl_slist_free_all()
-
-описание
-
-освободите ранее созданный curl_slist.
-
-будь милым и очисти ресурсы
 
 **Нативный результат:** `void`.
 
@@ -5612,6 +5861,17 @@ NAME curl_slist_free_all()
 net\curl\curl_slist_free_all(input_list)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+освободите ранее созданный curl_slist.
+
+будь милым и очисти ресурсы
+
+</details>
+
 **Реализация C:** [slist.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-124)
 
 Источник: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L123) · [curl.h:2881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2881) · [curl.h:2888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2888) · [httpcustomheader.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/httpcustomheader.c#L73)
@@ -5621,6 +5881,8 @@ net\curl\curl_slist_free_all(input_list)
 
 <a id="method-capi_24a6fc47304e058f"></a>
 ## `curl_strequal`
+
+curl_strequal() и curl_strnequal() подлежат удалению в будущем выпуске.
 
 ### Аргументы
 
@@ -5635,10 +5897,6 @@ net\curl\curl_slist_free_all(input_list)
 CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
 ```
 
-curl_strequal() и curl_strnequal() подлежат удалению в будущем выпуске.
-
---- общественная function ---
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`curl_strequal`](../net.lm2#L2119):**
@@ -5646,6 +5904,13 @@ curl_strequal() и curl_strnequal() подлежат удалению в буд�
 ```lm2
 net\curl\curl_strequal(input_s1 input_s2)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+--- общественная function ---
+
+</details>
 
 **Реализация C:** [strequal.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-76)
 
@@ -5656,6 +5921,8 @@ net\curl\curl_strequal(input_s1 input_s2)
 
 <a id="method-capi_fbbdc53a0aa06eeb"></a>
 ## `curl_strnequal`
+
+--- общественная function ---
 
 ### Аргументы
 
@@ -5670,8 +5937,6 @@ net\curl\curl_strequal(input_s1 input_s2)
 ```c
 CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
 ```
-
---- общественная function ---
 
 **Нативный результат:** `int`.
 
@@ -5691,6 +5956,8 @@ net\curl\curl_strnequal(input_s1 input_s2 input_n)
 <a id="method-capi_9c8f34182d0750e1"></a>
 ## `curl_unescape`
 
+предыдущая версия
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5704,10 +5971,6 @@ net\curl\curl_strnequal(input_s1 input_s2 input_n)
 CURL_EXTERN char * curl_unescape ( const char * string , int length )
 ```
 
-предыдущая версия
-
-для ABI-совместимость с предыдущими версиями
-
 **Нативный результат:** `char *`.
 
 **Форма вызова [`curl_unescape`](../net.lm2#L2388):**
@@ -5715,6 +5978,13 @@ CURL_EXTERN char * curl_unescape ( const char * string , int length )
 ```lm2
 net\curl\curl_unescape(input_string input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+для ABI-совместимость с предыдущими версиями
+
+</details>
 
 **Реализация C:** [escape.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-42)
 
@@ -5726,6 +5996,8 @@ net\curl\curl_unescape(input_string input_length)
 <a id="method-capi_c6d8a63c6aafabe5"></a>
 ## `curl_url`
 
+curl_url() создает новый handle CURLU и возвращает pointer на него. Должен быть освобожден с помощью curl_url_cleanup().
+
 ### Аргументы
 
 Без аргументов.
@@ -5735,8 +6007,6 @@ net\curl\curl_unescape(input_string input_length)
 ```c
 CURL_EXTERN CURLU * curl_url ( void )
 ```
-
-curl_url() создает новый handle CURLU и возвращает pointer на него. Должен быть освобожден с помощью curl_url_cleanup().
 
 **Нативный результат:** `CURLU *`.
 
@@ -5776,6 +6046,8 @@ net\curl\curl_url()
 <a id="method-capi_4c6a748e9b425ef1"></a>
 ## `curl_url_cleanup`
 
+curl_url_cleanup() освобождает handle CURLU и связанные с ним ресурсы, используемые для анализа URL. Он не освобождает string, ранее возвращенные с помощью URL API..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5785,8 +6057,6 @@ net\curl\curl_url()
 ```c
 CURL_EXTERN void curl_url_cleanup ( CURLU * u )
 ```
-
-curl_url_cleanup() освобождает handle CURLU и связанные с ним ресурсы, используемые для анализа URL. Он не освобождает string, ранее возвращенные с помощью URL API..
 
 **Нативный результат:** `void`.
 
@@ -5823,6 +6093,8 @@ net\curl\curl_url_cleanup(input_u)
 <a id="method-capi_d77164632747734a"></a>
 ## `curl_url_dup`
 
+curl_url_dup() дублирует handle CURLU и возвращает новую копию. Новый handle также необходимо освободить с помощью curl_url_cleanup().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5834,8 +6106,6 @@ net\curl\curl_url_cleanup(input_u)
 ```c
 CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
 ```
-
-curl_url_dup() дублирует handle CURLU и возвращает новую копию. Новый handle также необходимо освободить с помощью curl_url_cleanup().
 
 **Нативный результат:** `CURLU *`.
 
@@ -5855,6 +6125,8 @@ net\curl\curl_url_dup(input_in)
 <a id="method-capi_9361f87c1683fde4"></a>
 ## `curl_url_get`
 
+curl_url_get() извлекает определенную часть URL из handle CURLU. Возвращает error code. Возвращенный pointer впоследствии необходимо освободить с помощью curl_free().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5869,8 +6141,6 @@ net\curl\curl_url_dup(input_in)
 ```c
 CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * * part , unsigned int flags )
 ```
-
-curl_url_get() извлекает определенную часть URL из handle CURLU. Возвращает error code. Возвращенный pointer впоследствии необходимо освободить с помощью curl_free().
 
 **Нативный результат:** `CURLUcode`.
 
@@ -5890,6 +6160,8 @@ net\curl\curl_url_get(input_u input_what input_part input_flags)
 <a id="method-capi_f5e5d0ca05df4fe6"></a>
 ## `curl_url_set`
 
+curl_url_set() устанавливает определенную часть URL в handle CURLU. Возвращает error code. Переданная string копируется. Передача NULL вместо string части очищает эту часть.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5904,8 +6176,6 @@ net\curl\curl_url_get(input_u input_what input_part input_flags)
 ```c
 CURL_EXTERN CURLUcode curl_url_set ( CURLU * u , CURLUPart what , const char * part , unsigned int flags )
 ```
-
-curl_url_set() устанавливает определенную часть URL в handle CURLU. Возвращает error code. Переданная string копируется. Передача NULL вместо string части очищает эту часть.
 
 **Нативный результат:** `CURLUcode`.
 
@@ -5945,6 +6215,8 @@ net\curl\curl_url_set(input_u input_what input_part input_flags)
 <a id="method-capi_f8fddac1b197a527"></a>
 ## `curl_url_strerror`
 
+curl_url_strerror() превращает значение CURLUcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5956,8 +6228,6 @@ net\curl\curl_url_set(input_u input_what input_part input_flags)
 ```c
 CURL_EXTERN const char * curl_url_strerror ( CURLUcode error )
 ```
-
-curl_url_strerror() превращает значение CURLUcode в эквивалентную удобочитаемую string ошибки. Это полезно для печати значимых сообщений об ошибках.
 
 **Нативный результат:** `const char *`.
 
@@ -5997,6 +6267,8 @@ net\curl\curl_url_strerror(input_error)
 <a id="method-capi_73b66e32017748d9"></a>
 ## `curl_version`
 
+NAME curl_version()
+
 ### Аргументы
 
 Без аргументов.
@@ -6007,7 +6279,16 @@ net\curl\curl_url_strerror(input_error)
 CURL_EXTERN char * curl_version ( void )
 ```
 
-NAME curl_version()
+**Нативный результат:** `char *`.
+
+**Форма вызова [`curl_version`](../net.lm2#L3185):**
+
+```lm2
+net\curl\curl_version()
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 описание
 
@@ -6017,13 +6298,7 @@ curl_version() возвращает pointer на статический buffer.
 
 Он реализован для многопоточной работы, гарантируя, что повторные вызовы генерируют одну и ту же string и никогда не записывают в данные временные данные, такие как нули.
 
-**Нативный результат:** `char *`.
-
-**Форма вызова [`curl_version`](../net.lm2#L3185):**
-
-```lm2
-net\curl\curl_version()
-```
+</details>
 
 **Реализация C:** [version.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-140)
 
@@ -6034,6 +6309,8 @@ net\curl\curl_version()
 
 <a id="method-capi_8de366afb6fc7876"></a>
 ## `curl_version_info`
+
+NAME curl_version_info()
 
 ### Аргументы
 
@@ -6046,12 +6323,6 @@ net\curl\curl_version()
 ```c
 CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
 ```
-
-NAME curl_version_info()
-
-описание
-
-Эта function возвращает pointer на статическую копию структуры информации о версии. См. выше.
 
 **Нативный результат:** `curl_version_info_data *`.
 
@@ -6073,6 +6344,15 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Эта function возвращает pointer на статическую копию структуры информации о версии. См. выше.
+
+</details>
+
 **Реализация C:** [version.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-574)
 
 Источник: [curl.h:3241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3241) · [curl.h:3249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3249)
@@ -6082,6 +6362,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_c968663621a573d8"></a>
 ## `curl_ws_meta`
+
+bit для bitmask CURLOPT_WS_OPTIONS:
 
 ### Аргументы
 
@@ -6094,8 +6376,6 @@ int: hasAddress address != 0
 ```c
 CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
 ```
-
-bit для bitmask CURLOPT_WS_OPTIONS:
 
 **Нативный результат:** `const struct curl_ws_frame *`.
 
@@ -6127,6 +6407,8 @@ int: hasAddress address != 0
 <a id="method-capi_7269e28ba48a2bf5"></a>
 ## `curl_ws_recv`
 
+NAME curl_ws_recv()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6143,12 +6425,6 @@ int: hasAddress address != 0
 CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen , size_t * recv , const struct curl_ws_frame * * metap )
 ```
 
-NAME curl_ws_recv()
-
-описание
-
-Получает данные от соединения через веб-сокет. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_ws_recv`](../net.lm2#L2855):**
@@ -6156,6 +6432,15 @@ NAME curl_ws_recv()
 ```lm2
 net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Получает данные от соединения через веб-сокет. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
+
+</details>
 
 **Реализация C — варианты исходников:** [ws.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1596) · [ws.c:2034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2034)
 
@@ -6166,6 +6451,8 @@ net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_meta
 
 <a id="method-capi_bf206ba5de51853b"></a>
 ## `curl_ws_send`
+
+NAME curl_ws_send()
 
 ### Аргументы
 
@@ -6184,12 +6471,6 @@ net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_meta
 CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size_t buflen , size_t * sent , curl_off_t fragsize , unsigned int flags )
 ```
 
-NAME curl_ws_send()
-
-описание
-
-Отправляет данные через соединение через веб-сокет. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_ws_send`](../net.lm2#L2806):**
@@ -6197,6 +6478,15 @@ NAME curl_ws_send()
 ```lm2
 net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Отправляет данные через соединение через веб-сокет. Используйте после успешного выполнения curl_easy_perform() с опцией CURLOPT_CONNECT_ONLY.
+
+</details>
 
 **Реализация C — варианты исходников:** [ws.c:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1855) · [ws.c:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2046)
 
@@ -6207,6 +6497,8 @@ net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_
 
 <a id="method-capi_9583a41df0c18242"></a>
 ## `curl_ws_start_frame`
+
+NAME curl_ws_start_frame()
 
 ### Аргументы
 
@@ -6222,13 +6514,6 @@ net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_
 CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , curl_off_t frame_len )
 ```
 
-NAME curl_ws_start_frame()
-
-описание
-
-Буферизирует заголовок frame веб-сокета с заданными flag и длиной.
-Ошибки, когда предыдущий frame не завершен, например. добавлена ​​не вся payload.
-
 **Нативный результат:** `CURLcode`.
 
 **Форма вызова [`curl_ws_start_frame`](../net.lm2#L2885):**
@@ -6236,6 +6521,16 @@ NAME curl_ws_start_frame()
 ```lm2
 net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+описание
+
+Буферизирует заголовок frame веб-сокета с заданными flag и длиной.
+Ошибки, когда предыдущий frame не завершен, например. добавлена ​​не вся payload.
+
+</details>
 
 **Реализация C — варианты исходников:** [ws.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-1963) · [ws.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=ru#line-2066)
 

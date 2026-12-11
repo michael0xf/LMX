@@ -192,6 +192,15 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_get_name --
+
+  Returns the name of the collection, excluding the database name.
+
+  </details>
+
   **C implementation:** [mongoc-collection.c:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2070)
 
   Source: [mongoc-collection.c:2053](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2053) · [mongoc-collection.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L251)
@@ -216,6 +225,15 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_get_read_concern --
+
+  Fetches the default read concern for the collection instance.
+
+  </details>
 
   **C implementation:** [mongoc-collection.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1956)
 
@@ -242,6 +260,15 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_get_read_prefs --
+
+  Fetch the default read preferences for the collection.
+
+  </details>
+
   **C implementation:** [mongoc-collection.c:1900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1900)
 
   Source: [mongoc-collection.c:1883](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1883) · [mongoc-collection.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L233)
@@ -267,6 +294,15 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_get_write_concern --
+
+  Fetches the default write concern for the collection instance.
+
+  </details>
+
   **C implementation:** [mongoc-collection.c:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2013)
 
   Source: [mongoc-collection.c:1996](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1996) · [mongoc-collection.h:245](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L245)
@@ -288,6 +324,25 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_rename --
+
+  Rename the collection to @new_name.
+
+  If @new_db is NULL, the same db will be used.
+
+  If @drop_target_before_rename is true, then a collection named
+  @new_name will be dropped before renaming @collection to
+  @new_name.
+
+  is set on failure.
+
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [mongoc-collection.c:2101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2101)
 
@@ -521,6 +576,18 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_find_with_opts --
+
+  Create a cursor with a query filter. All other options are
+  specified in a free-form BSON document.
+
+  Parameters:
+
+  </details>
+
   **C implementation:** [mongoc-collection.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-328)
 
   Source: [mongoc-collection.c:300](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L300) · [mongoc-collection.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L123)
@@ -684,6 +751,17 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_insert_many --
+
+  Insert documents into a MongoDB collection.
+
+  Parameters:
+
+  </details>
+
   **C implementation:** [mongoc-collection.c:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1276)
 
   Source: [mongoc-collection.c:1250](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1250) · [mongoc-collection.h:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L140)
@@ -743,6 +821,17 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_insert_one --
+
+  Insert a document into a MongoDB collection.
+
+  Parameters:
+
+  </details>
 
   **C implementation:** [mongoc-collection.c:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1184)
 
@@ -833,6 +922,15 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_set_read_concern --
+
+  Sets the default read concern for the collection instance.
+
+  </details>
+
   **C implementation:** [mongoc-collection.c:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1981)
 
   Source: [mongoc-collection.c:1964](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1964) · [mongoc-collection.h:242](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L242)
@@ -858,6 +956,15 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_set_read_prefs --
+
+  Sets the default read preferences for the collection instance.
+
+  </details>
+
   **C implementation:** [mongoc-collection.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1924)
 
   Source: [mongoc-collection.c:1907](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1907) · [mongoc-collection.h:236](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L236)
@@ -882,6 +989,15 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_collection_set_write_concern --
+
+  Sets the default write concern for the collection instance.
+
+  </details>
 
   **C implementation:** [mongoc-collection.c:2038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2038)
 
@@ -1079,6 +1195,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2412)
 
   Source: [mcd-rpc.h:679](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L679) · [mcd-rpc.h:683](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L683)
@@ -1096,6 +1219,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2436)
 
@@ -1115,6 +1245,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2354)
 
   Source: [mcd-rpc.h:642](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L642) · [mcd-rpc.h:646](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L646)
@@ -1132,6 +1269,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2378)
 
@@ -1151,6 +1295,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2183)
 
   Source: [mcd-rpc.h:524](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L524) · [mcd-rpc.h:528](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L528)
@@ -1168,6 +1319,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2216)
 
@@ -1187,6 +1345,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2245)
 
   Source: [mcd-rpc.h:565](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L565) · [mcd-rpc.h:569](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L569)
@@ -1205,6 +1370,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2253)
 
   Source: [mcd-rpc.h:571](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L571) · [mcd-rpc.h:575](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L575)
@@ -1222,6 +1394,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2269)
 
@@ -1253,6 +1432,13 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2261)
 
   Source: [mcd-rpc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L577) · [mcd-rpc.h:581](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L581)
@@ -1270,6 +1456,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2277)
 
@@ -1289,6 +1482,15 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `NULL` if the field is not set.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2285)
 
   Source: [mcd-rpc.h:595](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L595) · [mcd-rpc.h:601](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L601)
@@ -1306,6 +1508,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2293)
 
@@ -1325,6 +1534,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2302)
 
   Source: [mcd-rpc.h:609](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L609) · [mcd-rpc.h:613](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L613)
@@ -1342,6 +1558,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2326)
 
@@ -1361,6 +1584,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2317)
 
   Source: [mcd-rpc.h:615](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L615) · [mcd-rpc.h:619](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L619)
@@ -1378,6 +1608,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2335)
 
@@ -1397,6 +1634,15 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: `return_fields_selector` may be `NULL` to unset the field.
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2344)
 
   Source: [mcd-rpc.h:633](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L633) · [mcd-rpc.h:639](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L639)
@@ -1415,6 +1661,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+  </details>
+
   **C implementation:** [mcd-rpc.c:2103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2103)
 
   Source: [mcd-rpc.h:469](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L469) · [mcd-rpc.h:473](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L473)
@@ -1432,6 +1685,13 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+  </details>
 
   **C implementation:** [mcd-rpc.c:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2135)
 
@@ -1478,6 +1738,23 @@ Obtain a collection from a client or database. Queries select documents, update 
   ```lm2
   db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_get_collection --
+
+  This function returns a newly allocated collection structure.
+
+  should be the name of the database, such as "test".
+  should be the name of the collection such as "test".
+
+  The above would result in the namespace "test.test".
+
+  You should free this structure when you are done with it using
+  mongoc_collection_destroy().
+
+  </details>
 
   **C implementation:** [mongoc-client.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1430)
 

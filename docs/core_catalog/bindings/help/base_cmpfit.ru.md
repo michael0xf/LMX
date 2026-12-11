@@ -37,6 +37,8 @@ MissingResidualFunction:
 <a id="method-capi_093ab4309a828439"></a>
 ## `mpfit`
 
+Объявления прототипов внешних function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -56,7 +58,16 @@ MissingResidualFunction:
 extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * pars , mp_config * config , void * private_data , mp_result * result )
 ```
 
-Объявления прототипов внешних function
+**Нативный результат:** `int`.
+
+**Форма вызова [`mpfit`](../math.lm2#L2902):**
+
+```lm2
+math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 **********
 
@@ -65,10 +76,12 @@ extern int mpfit ( mp_func funct , int m , int npar , double * xall , mp_par * p
 Цель mpfit — минимизировать сумму квадратов m нелинейных function от n переменных путем модификации алгоритма Левенберга-Марквардта. пользователь должен предоставить подпрограмму, которая вычисляет function. затем якобиан вычисляется с помощью конечно-разностного приближения.
 
 mp_funct funct — минимизируемая function int m — количество точек данных int npar — количество подходящих parameter double *xall — array из n начальных значений parameter при возврате, содержит скорректированные значения parameter mp_par *pars — array structure npar, определяющих ограничения; или 0 (null pointer) для неограниченной подгонки [см. README и mpfit.h для определения и использования mp_par]
-mp_config *config — pointer на structure, которая определяет конфигурацию mpfit(); или 0 (null pointer), если будет использоваться конфигурация по умолчанию.
-См. README и mpfit.h для определения и использования конфигурации.
+mp_config *config — pointer на structure, которая определяет конфигурацию mpfit(); или 0 (null pointer), если будет использоваться конфигурация по умолчанию. См.
+
+README и mpfit.h для определения и использования конфигурации.
 void *private — любые личные данные пользователя, которые должны быть переданы непосредственно в function без изменения с помощью mpfit().
-mp_result *result - pointer на structure, которая при возврате содержит результаты подгонки.  Пользователь должен обнулить эту structure.  Если какое-либо из значений array должно быть возвращено, пользователь должен выделить для него память и назначить соответствующий pointer в *result.
+mp_result *result - pointer на structure, которая при возврате содержит результаты подгонки. Пользователь должен обнулить эту structure. Если какое-либо из значений array должно быть возвращено, пользователь должен выделить для него память и назначить соответствующий pointer в *result.
+
 По возвращении *result будет обновлен, и любой из ненулевых array будет заполнен.
 
 FORTRAN DOCUMENTATION BELOW
@@ -169,13 +182,7 @@ wa4 — рабочий array длиной m.
 
 **********
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`mpfit`](../math.lm2#L2902):**
-
-```lm2
-math\fit\cmpfit\mpfit(input_funct input_m input_npar input_xall input_pars input_config input_private_data input_result)
-```
+</details>
 
 **Реализация C:** [mpfit.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=ru#line-272)
 

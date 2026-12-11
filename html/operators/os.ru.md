@@ -59,6 +59,34 @@
 
   **Форма вызова `SDL_AppEvent`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложения реализуют эту function при использовании SDL_MAIN_USE_CALLBACKS. Если вы используете стандартную function "main", вам не следует ее указывать.
+
+  Эта function вызывается SDL по мере необходимости после того, как SDL_AppInit возвращает SDL_APP_CONTINUE. Он вызывается один раз для каждого нового события.
+
+  (В настоящее время) нет никакой гарантии относительно того, из какого thread это будет вызвано; любой thread, помещающий событие в queue SDL, вызовет эту function. SDL отвечает за прокачку queue событий между каждым вызовом SDL_AppIterate, поэтому при нормальной работе следует получать события только последовательным образом, но будьте осторожны, если у вас есть thread, который явно вызывает SDL_PushEvent. SDL , который сам будет помещать события в queue в main thread.
+
+  События, отправленные в эту function, не принадлежат приложению; если вам нужно сохранить данные, вам следует скопировать их.
+
+  Эта function не должна переходить в бесконечный основной цикл; он должен соответствующим образом обработать предоставленное событие и вернуться.
+
+  parameter `appstate` — это необязательный pointer, предоставляемый приложением во время SDL_AppInit(). Если приложение никогда не предоставляло pointer, это будет NULL.
+
+  Если эта function возвращает SDL_APP_CONTINUE, приложение продолжит нормальную работу, получая повторные вызовы SDL_AppIterate и SDL_AppEvent на протяжении всего срока службы программы. Если эта function возвращает значение, SDL_APP_FAILURE, SDL  вызовет SDL_AppQuit и завершит процесс с кодом завершения, который сообщает платформе об ошибке. Если он возвращает SDL_APP_SUCCESS, SDL , вызывает SDL_AppQuit и завершается кодом завершения, который сообщает платформе об успехе.
+
+  Эта function запускается при возникновении нового события (ввод мыши, нажатие клавиш и т. д.).
+
+  потокобезопасность: эта function может вызываться одновременно с SDL_AppIterate() или SDL_AppQuit() для событий, не отправленных из main thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AppInit
+  са: SDL_AppIterate
+
+  </details>
+
   Источник: [load-bitmaps.c:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L60) · [SDL_main.h:398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L398)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_16433e8a99b7f38b).
@@ -72,6 +100,33 @@
   **Результат:** SDL_APP_FAILURE для завершения с ошибкой, SDL_APP_SUCCESS для успешного завершения, SDL_APP_CONTINUE для продолжения.
 
   **Форма вызова `SDL_AppInit`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложения реализуют эту function при использовании SDL_MAIN_USE_CALLBACKS. Если вы используете стандартную function "main", вам не следует ее указывать.
+
+  Эта function вызывается SDL один раз при запуске. function должна инициализировать все необходимое, возможно, создавать окна, открывать аудиоустройства и т. д. parameter `argc` и `argv` работают так же, как и со стандартной function "main".
+
+  Эта function не должна переходить в бесконечный основной цикл; он должен выполнить любую требуемую одноразовую настройку, а затем вернуться.
+
+  Приложение может дополнительно назначить pointer на `*appstate`. Этот pointer будет предоставляться при каждом будущем вызове других точек входа, чтобы позволить сохранять состояние приложения между function без необходимости использования глобальной переменной. Если этот parameter не установлен, в будущих точках входа pointer будет NULL.
+
+  Если эта function вернет SDL_APP_CONTINUE, приложение перейдет к нормальной работе и начнет получать повторные вызовы SDL_AppIterate и SDL_AppEvent на протяжении всего срока службы программы. Если эта function вернет значение, SDL_APP_FAILURE, SDL  вызовет SDL_AppQuit и завершит процесс с кодом завершения, который сообщает платформе об ошибке. Если он возвращает SDL_APP_SUCCESS, SDL , вызывает SDL_AppQuit и завершается кодом завершения, который сообщает платформе об успехе.
+
+  Эта function вызывается SDL в main thread.
+
+  Эта function запускается один раз при запуске.
+
+  потокобезопасность: эта function вызывается SDL один раз при запуске в одном thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AppIterate
+  са: SDL_AppEvent
+  са: SDL_AppQuit
+
+  </details>
 
   Источник: [load-bitmaps.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L26) · [SDL_main.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L298)
 
@@ -87,6 +142,36 @@
 
   **Форма вызова `SDL_AppIterate`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложения реализуют эту function при использовании SDL_MAIN_USE_CALLBACKS. Если вы используете стандартную function "main", вам не следует ее указывать.
+
+  Эта function вызывается SDL повторно после того, как SDL_AppInit возвращает SDL_APP_CONTINUE. function должна работать как одна итерация основного цикла программы; обычно он должен обновлять любое необходимое состояние и рисовать новый frame видео.
+
+  На некоторых платформах эта function будет вызываться с частотой обновления дисплея (которая может меняться в течение срока службы вашего приложения!). Никаких обещаний относительно того, с какой частотой может работать эта function, не дано. Вам следует использовать function таймера SDL, если вам нужно узнать, сколько времени прошло с момента последней итерации.
+
+  Во время этой function нет необходимости обрабатывать queue событий SDL; SDL будет отправлять события по мере их поступления в SDL_AppEvent, и в большинстве случаев queue событий будет пустой, когда эта function так или иначе запускается.
+
+  Эта function не должна переходить в бесконечный основной цикл; он должен выполнить одну итерацию того, что делает программа, и вернуться.
+
+  parameter `appstate` — это необязательный pointer, предоставляемый приложением во время SDL_AppInit(). Если приложение никогда не предоставляло pointer, это будет NULL.
+
+  Если эта function возвращает SDL_APP_CONTINUE, приложение продолжит нормальную работу, получая повторные вызовы SDL_AppIterate и SDL_AppEvent на протяжении всего срока службы программы. Если эта function возвращает значение, SDL_APP_FAILURE, SDL  вызовет SDL_AppQuit и завершит процесс с кодом завершения, который сообщает платформе об ошибке. Если он возвращает SDL_APP_SUCCESS, SDL , вызывает SDL_AppQuit и завершается кодом завершения, который сообщает платформе об успехе.
+
+  Эта function вызывается SDL в main thread.
+
+  Эта function запускается один раз за frame и является сердцем программы.
+
+  безопасность thread: эта function может вызываться одновременно с SDL_AppEvent() для событий, не отправленных в main thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AppInit
+  са: SDL_AppEvent
+
+  </details>
+
   Источник: [load-bitmaps.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L70) · [SDL_main.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L347)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7f7223a500a4c7b4).
@@ -98,6 +183,33 @@
   Реализованная в приложении точка входа deinit для приложений SDL_MAIN_USE_CALLBACKS.
 
   **Форма вызова `SDL_AppQuit`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложения реализуют эту function при использовании SDL_MAIN_USE_CALLBACKS. Если вы используете стандартную function "main", вам не следует ее указывать.
+
+  Эта function вызывается SDL один раз перед завершением программы.
+
+  Эта function будет вызываться во всех случаях, даже если SDL_AppInit запрашивает завершение при запуске.
+
+  Эта function не должна переходить в бесконечный основной цикл; он должен деинициализировать все необходимые ресурсы, выполнить все действия по завершению работы и вернуться.
+
+  Вам не нужно вызывать SDL_Quit() в этой function, так как SDL вызовет ее после возврата из этой function и до завершения процесса, но это безопасно.
+
+  parameter `appstate` — это необязательный pointer, предоставляемый приложением во время SDL_AppInit(). Если приложение никогда не предоставляло pointer, это будет NULL. Этот вызов function — это последний раз, когда этот pointer предоставляется, поэтому все ресурсы, связанные с ним, должны быть очищены здесь.
+
+  Эта function вызывается SDL в main thread.
+
+  Эта function запускается один раз при выключении.
+
+  безопасность thread: SDL_AppEvent() может вызываться одновременно с этой function, если другие thread, отправляющие события, все еще активны.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AppInit
+
+  </details>
 
   Источник: [load-bitmaps.c:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/examples/asyncio/01-load-bitmaps/load-bitmaps.c#L113) · [SDL_main.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L447)
 
@@ -116,6 +228,19 @@
   ```lm2
   os\sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Как правило, вам не следует вызывать эту function напрямую. Это существует только для того, чтобы как можно скорее передать работу SDL, где у него гораздо больше контроля и функциональности, и сделать встроенный код в SDL_main.h как можно меньшим.
+
+  Не все платформы используют это, фактическое использование скрыто в волшебной библиотеке только для заголовков, и вам не следует вызывать ее напрямую, если вы _really_ не знаете, что делаете.
+
+  безопасность потоков: небезопасно вызывать это где-либо, кроме как единственного вызова function в SDL_main.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [emscripten/SDL_sysmain_callbacks.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Femscripten%2FSDL_sysmain_callbacks.c&lang=ru#line-89) · [generic/SDL_sysmain_callbacks.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fgeneric%2FSDL_sysmain_callbacks.c&lang=ru#line-54) · [ngage/SDL_sysmain_callbacks.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fngage%2FSDL_sysmain_callbacks.c&lang=ru#line-25)
 
@@ -151,6 +276,19 @@
 
   При ложном результате работу с окном нужно передать главному потоку.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  На платформах Apple main thread является thread, который запускает точку входа main() вашей программы. На других платформах main thread является тот, который вызывает SDL_Init(SDL_INIT_VIDEO), , который обычно должен запускать точку входа main() вашей программы. Если вы используете основные callback, SDL_AppInit(), SDL_AppIterate(),  и SDL_AppQuit() вызываются в main thread.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RunOnMainThread
+
+  </details>
+
   **Реализация C:** [SDL.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-272)
 
   Источник: [SDL_init.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L312) · [SDL_init.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L330)
@@ -170,6 +308,21 @@
   ```lm2
   os\sdl\RegisterApp(input_name input_style input_hInst)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его можно вызвать для установки class окна приложения при запуске. Можно безопасно вызывать это несколько раз, пока каждый вызов в конечном итоге соединяется с вызовом SDL_UnregisterApp, но вторая попытка регистрации, пока предыдущая регистрация все еще активна, будет игнорироваться, за исключением увеличения счетчика.
+
+  Большинству приложений не нужно и не следует вызывать это напрямую; SDL вызовет его при инициализации видеоподсистемы.
+
+  Если `name` — это NULL, SDL , в настоящее время для стиля используется `(CS_BYTEALIGNCLIENT | CS_OWNDC)`, независимо от того, что здесь указано.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-76) · [SDL_video_unsupported.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-29) · [SDL_windowsevents.c:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=ru#line-2807)
 
@@ -191,7 +344,33 @@
   os\sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
   ```
 
-  **Реализация C — варианты исходников:** [SDL_runapp.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2FSDL_runapp.c&lang=ru#line-34) · [emscripten/SDL_sysmain_runapp.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Femscripten%2FSDL_sysmain_runapp.c&lang=ru#line-36) · [n3ds/SDL_sysmain_runapp.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fn3ds%2FSDL_sysmain_runapp.c&lang=ru#line-30) · [ps2/SDL_sysmain_runapp.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fps2%2FSDL_sysmain_runapp.c&lang=ru#line-69) · [psp/SDL_sysmain_runapp.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fpsp%2FSDL_sysmain_runapp.c&lang=ru#line-73) · [windows/SDL_sysmain_runapp.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fwindows%2FSDL_sysmain_runapp.c&lang=ru#line-31)
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете использовать это, если хотите использовать свою собственную реализацию main() без использования SDL_main (например, при использовании SDL_MAIN_HANDLED). Используя это, вы делаете
+  *не* нужен SDL_SetMainReady().
+
+  Если `argv` — это NULL, SDL , он предоставит argument командной строки, либо запросив их у OS, если это возможно, либо предоставив array-заполнитель, если нет.
+
+  SDL_RunApp(), специфичный для Win32, который выполняет большую часть работы SDL_main, на основе SDL_windows_main.c, размещенного в открытом доступе Сэмом Лантингой 4/13/98.
+
+  безопасность thread: обычно вызывается один раз, перед запуском, из начального thread процесса.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
+  <details>
+  <summary>Реализация C — варианты исходников (6)</summary>
+
+  - [SDL_runapp.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2FSDL_runapp.c&lang=ru#line-34)
+  - [emscripten/SDL_sysmain_runapp.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Femscripten%2FSDL_sysmain_runapp.c&lang=ru#line-36)
+  - [n3ds/SDL_sysmain_runapp.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fn3ds%2FSDL_sysmain_runapp.c&lang=ru#line-30)
+  - [ps2/SDL_sysmain_runapp.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fps2%2FSDL_sysmain_runapp.c&lang=ru#line-69)
+  - [psp/SDL_sysmain_runapp.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fpsp%2FSDL_sysmain_runapp.c&lang=ru#line-73)
+  - [windows/SDL_sysmain_runapp.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmain%2Fwindows%2FSDL_sysmain_runapp.c&lang=ru#line-31)
+
+  </details>
 
   Источник: [SDL_sysmain_runapp.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/main/windows/SDL_sysmain_runapp.c#L28) · [SDL_main.h:551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L551)
 
@@ -211,6 +390,22 @@
   os\sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если это вызывается в main thread, callback выполняется немедленно.
+  Если это вызывается в другом thread, этот callback ставится в очередь для выполнения в main thread во время обработки событий.
+
+  Будьте осторожны с взаимоблокировками при использовании этой function. Вы не должны заставлять main thread ждать текущего thread, пока эта function вызывается с `wait_complete` true.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_IsMainThread
+
+  </details>
+
   **Реализация C:** [SDL_events.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=ru#line-1405)
 
   Источник: [SDL_init.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L343) · [SDL_init.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L367)
@@ -228,6 +423,19 @@
   ```lm2
   os\sdl\SetMainReady()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function определена в SDL_main.h вместе с правилом препроцессора переопределить main() как SDL_main(). Таким образом, чтобы гарантировать, что ваша function main() не будет изменена, необходимо определить SDL_MAIN_HANDLED перед включением SDL.h.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Init
+
+  </details>
 
   **Реализация C:** [SDL.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-263)
 
@@ -247,6 +455,23 @@
   os\sdl\UnregisterApp()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать для отмены эффектов SDL_RegisterApp.
+
+  Большинству приложений не нужно и не следует вызывать это напрямую; SDL будет вызывать его при деинициализации видеоподсистемы.
+
+  Можно безопасно вызывать это несколько раз, если каждый вызов в конечном итоге будет связан с предыдущим вызовом SDL_RegisterApp. Регистрация class окна будет отменена только тогда, когда счетчик регистрации в SDL_RegisterApp уменьшится до нуля посредством вызовов этой function.
+
+  Отменяет регистрацию class окна, зарегистрированного в SDL_RegisterApp выше.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-91) · [SDL_video_unsupported.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-37) · [SDL_windowsevents.c:2863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=ru#line-2863)
 
   Источник: [SDL_windowsevents.c:2862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/windows/SDL_windowsevents.c#L2862) · [SDL_main.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L643)
@@ -262,6 +487,23 @@
   **Результат:** основной код возврата ANSI-C; обычно 0 считается успешным завершением программы, а небольшие ненулевые значения считаются ошибками.
 
   **Форма вызова `SDL_main`:** Обработчик, предоставляемый приложением или платформенным переносом, требует явной реализации со стороны владельца
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложения не создают эту function напрямую; вместо этого им следует создать стандартную function ANSI-C `main`. Если SDL необходимо вставить некоторый код запуска перед запуском `main` или платформа на самом деле не поддерживает _use_, function под названием "main", SDL  совершит магическую макрос, чтобы переопределить `main` в `SDL_main` и предоставить свой собственный `main`.
+
+  Приложения должны включать `SDL_main.h` в тот же файл, что и их function `main`, и им не следует использовать этот символ для чего-либо еще в этом файле, поскольку он может быть переопределен.
+
+  Эта function предоставляется приложением только в том случае, если оно не использует SDL_MAIN_USE_CALLBACKS.
+
+  Запуск программы — удивительно сложная тема. Более подробное объяснение см. в [README-main-functions](README-main-functions) (или в docs/README-main-functions.md в дереве исходного кода).
+
+  потокобезопасность: это точка входа в программу.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_main_impl.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_main_impl.h&lang=ru#line-55)
 
@@ -293,6 +535,21 @@
   os\sdl\CreateEnvironment(input_populated)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: если `populated` имеет значение false, можно безопасно вызывать эту function из любого thread, в противном случае это безопасно, если никакие другие thread не вызывают setenv() или unsetenv().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetEnvironmentVariable
+  са: SDL_GetEnvironmentVariables
+  са: SDL_SetEnvironmentVariable
+  са: SDL_UnsetEnvironmentVariable
+  са: SDL_DestroyEnvironment
+
+  </details>
+
   **Реализация C:** [SDL_getenv.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-89)
 
   Источник: [SDL_stdinc.h:1675](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1675) · [SDL_stdinc.h:1695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1695)
@@ -310,6 +567,17 @@
   ```lm2
   os\sdl\DestroyEnvironment(input_env)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, пока среда больше не используется.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateEnvironment
+
+  </details>
 
   **Реализация C:** [SDL_getenv.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-318)
 
@@ -331,6 +599,22 @@
   os\sdl\GetEnvironment()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он инициализируется при запуске приложения и на него не влияют вызовы setenv() и unsetenv() после этого момента. Используйте SDL_SetEnvironmentVariable() и SDL_UnsetEnvironmentVariable(), если вы хотите изменить эту среду, или SDL_setenv_unsafe() или SDL_unsetenv_unsafe(), если вы хотите, чтобы изменения сохранялись в среде выполнения C после SDL_Quit().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetEnvironmentVariable
+  са: SDL_GetEnvironmentVariables
+  са: SDL_SetEnvironmentVariable
+  са: SDL_UnsetEnvironmentVariable
+
+  </details>
+
   **Реализация C:** [SDL_getenv.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-66)
 
   Источник: [SDL_stdinc.h:1652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1652) · [SDL_stdinc.h:1673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1673)
@@ -350,6 +634,21 @@
   ```lm2
   os\sdl\GetEnvironmentVariable(input_env input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetEnvironment
+  са: SDL_CreateEnvironment
+  са: SDL_GetEnvironmentVariables
+  са: SDL_SetEnvironmentVariable
+  са: SDL_UnsetEnvironmentVariable
+
+  </details>
 
   **Реализация C:** [SDL_getenv.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-155)
 
@@ -371,6 +670,21 @@
   os\sdl\GetEnvironmentVariables(input_env)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetEnvironment
+  са: SDL_CreateEnvironment
+  са: SDL_GetEnvironmentVariables
+  са: SDL_SetEnvironmentVariable
+  са: SDL_UnsetEnvironmentVariable
+
+  </details>
+
   **Реализация C:** [SDL_getenv.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-221)
 
   Источник: [SDL_stdinc.h:1717](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1717) · [SDL_stdinc.h:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1736)
@@ -390,6 +704,21 @@
   ```lm2
   os\sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetEnvironment
+  са: SDL_CreateEnvironment
+  са: SDL_GetEnvironmentVariable
+  са: SDL_GetEnvironmentVariables
+  са: SDL_UnsetEnvironmentVariable
+
+  </details>
 
   **Реализация C:** [SDL_getenv.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-252)
 
@@ -425,6 +754,22 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetEnvironment
+  са: SDL_CreateEnvironment
+  са: SDL_GetEnvironmentVariable
+  са: SDL_GetEnvironmentVariables
+  са: SDL_SetEnvironmentVariable
+  са: SDL_UnsetEnvironmentVariable
+
+  </details>
+
   **Реализация C:** [SDL_getenv.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-293)
 
   Источник: [SDL_stdinc.h:1762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1762) · [SDL_stdinc.h:1781](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1781)
@@ -444,6 +789,19 @@
   ```lm2
   os\sdl\getenv(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя переменной чувствительно к регистру на всех платформах.
+
+  Эта function использует кэшированную копию среды SDL и является thread-safe.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_getenv.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-620)
 
@@ -465,6 +823,21 @@
   os\sdl\getenv_unsafe(input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function обходит кэшированную копию среды SDL и не является thread-safe.
+
+  На некоторых платформах это может привести к совпадению без учета регистра, в то время как на других платформах регистр учитывается. Лучше всего быть точным со string, используемыми для запросов через этот интерфейс. Однако SDL_getenv всегда чувствителен к регистру.
+
+  thread-safe: эта function не является thread-safe, вместо нее рассмотрите возможность использования SDL_getenv().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_getenv
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_getenv.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-544) · [SDL_getenv.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-559) · [SDL_getenv.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-596)
 
   Источник: [SDL_stdinc.h:1814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1814) · [SDL_stdinc.h:1836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1836)
@@ -485,6 +858,17 @@
   os\sdl\setenv_unsafe(input_name input_value input_overwrite)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  thread-safe: эта function не является thread-safe, вместо нее рассмотрите возможность использования SDL_SetEnvironmentVariable().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetEnvironmentVariable
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_getenv.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-333) · [SDL_getenv.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-348) · [SDL_getenv.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-376) · [SDL_getenv.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-399)
 
   Источник: [SDL_stdinc.h:1838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1838) · [SDL_stdinc.h:1854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1854)
@@ -504,6 +888,19 @@
   ```lm2
   os\sdl\unsetenv_unsafe(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  У нас есть реальная таблица окружения, но нет unsetenv? Подделайте это с помощью putenv.
+
+  thread-safe: эта function не является thread-safe, вместо нее рассмотрите возможность использования SDL_UnsetEnvironmentVariable().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_UnsetEnvironmentVariable
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_getenv.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-466) · [SDL_getenv.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-481) · [SDL_getenv.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-497) · [SDL_getenv.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_getenv.c&lang=ru#line-514)
 
@@ -615,6 +1012,27 @@
   os\sdl\GDKSuspendComplete()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его следует вызывать из наблюдения за событиями в ответ на событие `SDL_EVENT_DID_ENTER_BACKGROUND`.
+
+  При использовании SDL_Render к вашим часам событий следует добавить _after_, создав `SDL_Renderer`; это позволяет выполнить приостановку queue команд D3D12 в правильном порядке.
+
+  При использовании SDL_GPU его следует вызывать после вызова SDL_GDKSuspendGPU.
+
+  Если вы пишете свой собственный рендерер D3D12, его следует вызывать после вызова `ID3D12CommandQueue::SuspendX`.
+
+  Эта function необходима только для поддержки Xbox GDK; все остальные платформы ничего не сделают и выдадут сообщение об ошибке "unsupported".
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddEventWatch
+
+  </details>
+
   **Реализация C:** [SDL_core_unsupported.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-54)
 
   Источник: [SDL_main.h:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L664) · [SDL_main.h:688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_main.h#L688)
@@ -646,6 +1064,25 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это JNIEnv, необходимый для доступа к виртуальной машине Java из собственного кода, а также для того, чтобы многие API Android можно было использовать из C.
+
+  Прототип function в коде SDL фактически объявляет возвращаемый type void*, даже если реализация возвращает pointer на JNIEnv. Причина в том, что заголовки SDL позволяют избежать включения jni.h.
+
+  ////////////////////////////////////////////////////////////////////////////
+
+  function, доступные приложениям SDL в SDL_system.h //////////////////////////////////////////////////////////////////////////
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetAndroidActivity
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-135) · [SDL_android.c:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2822)
 
@@ -686,7 +1123,16 @@
 
   Пусть `expectedStatus` содержит ожидаемый код того же типа. Тогда 1 означает совпадение, в том числе при проверке ожидаемой ошибки.
 
-  **Реализация C — варианты исходников:** [beos/proc_mutex.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=ru#line-202) · [netware/proc_mutex.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=ru#line-147) · [os2/proc_mutex.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=ru#line-248) · [unix/proc_mutex.c:1653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=ru#line-1653) · [win32/proc_mutex.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=ru#line-261)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/proc_mutex.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=ru#line-202)
+  - [netware/proc_mutex.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=ru#line-147)
+  - [os2/proc_mutex.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=ru#line-248)
+  - [unix/proc_mutex.c:1653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=ru#line-1653)
+  - [win32/proc_mutex.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=ru#line-261)
+
+  </details>
 
   Источник: [apr_portable.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L250) · [apr_portable.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L255)
 
@@ -704,7 +1150,16 @@
   os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
   ```
 
-  **Реализация C — варианты исходников:** [beos/proc_mutex.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=ru#line-190) · [netware/proc_mutex.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=ru#line-128) · [os2/proc_mutex.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=ru#line-237) · [unix/proc_mutex.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=ru#line-1642) · [win32/proc_mutex.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=ru#line-250)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/proc_mutex.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=ru#line-190)
+  - [netware/proc_mutex.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=ru#line-128)
+  - [os2/proc_mutex.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=ru#line-237)
+  - [unix/proc_mutex.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=ru#line-1642)
+  - [win32/proc_mutex.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=ru#line-250)
+
+  </details>
 
   Источник: [apr_portable.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L258) · [apr_portable.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L267)
 
@@ -722,7 +1177,16 @@
   os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
   ```
 
-  **Реализация C — варианты исходников:** [beos/proc_mutex.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=ru#line-235) · [netware/proc_mutex.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=ru#line-187) · [os2/proc_mutex.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=ru#line-282) · [unix/proc_mutex.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=ru#line-1690) · [win32/proc_mutex.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=ru#line-294)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/proc_mutex.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=ru#line-235)
+  - [netware/proc_mutex.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=ru#line-187)
+  - [os2/proc_mutex.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=ru#line-282)
+  - [unix/proc_mutex.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=ru#line-1690)
+  - [win32/proc_mutex.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=ru#line-294)
+
+  </details>
 
   Источник: [apr_portable.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L431) · [apr_portable.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L437)
 
@@ -740,7 +1204,16 @@
   os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
   ```
 
-  **Реализация C — варианты исходников:** [beos/proc_mutex.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=ru#line-208) · [netware/proc_mutex.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=ru#line-153) · [os2/proc_mutex.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=ru#line-254) · [unix/proc_mutex.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=ru#line-1659) · [win32/proc_mutex.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=ru#line-267)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/proc_mutex.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fbeos%2Fproc_mutex.c&lang=ru#line-208)
+  - [netware/proc_mutex.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fnetware%2Fproc_mutex.c&lang=ru#line-153)
+  - [os2/proc_mutex.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fos2%2Fproc_mutex.c&lang=ru#line-254)
+  - [unix/proc_mutex.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fproc_mutex.c&lang=ru#line-1659)
+  - [win32/proc_mutex.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Fwin32%2Fproc_mutex.c&lang=ru#line-267)
+
+  </details>
 
   Источник: [apr_portable.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L441) · [apr_portable.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L453)
 
@@ -822,6 +1295,25 @@
   os\sdl\LoadFunction(input_handle input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот pointer function больше не действителен после вызова SDL_UnloadObject().
+
+  Эта function может искать только имена function C. Другие языки могут иметь искажение имен и внутреннюю языковую поддержку, которая варьируется от compiler к compiler.
+
+  Убедитесь, что вы объявляете function pointer с тем же calling convention, что и фактическая библиотечная function. Если вы этого не сделаете, ваш код загадочным образом выйдет из строя.
+
+  Если запрошенная function не существует, возвращается NULL.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LoadObject
+
+  </details>
+
   **Реализация C — варианты исходников:** [dlopen/SDL_sysloadso.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=ru#line-55) · [dummy/SDL_sysloadso.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=ru#line-34) · [windows/SDL_sysloadso.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=ru#line-50)
 
   Источник: [SDL_loadso.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L95) · [SDL_loadso.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L121)
@@ -854,6 +1346,20 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Системно-зависимые процедуры загрузки библиотеки
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LoadFunction
+  са: SDL_UnloadObject
+
+  </details>
+
   **Реализация C — варианты исходников:** [dlopen/SDL_sysloadso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=ru#line-35) · [dummy/SDL_sysloadso.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=ru#line-28) · [windows/SDL_sysloadso.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=ru#line-30)
 
   Источник: [SDL_sysloadso.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/loadso/dlopen/SDL_sysloadso.c#L26) · [SDL_loadso.h:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_loadso.h#L79)
@@ -871,6 +1377,19 @@
   ```lm2
   os\sdl\UnloadObject(input_handle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что любые pointer этого object, просмотренные с помощью SDL_LoadFunction(), больше не будут действительными.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LoadObject
+
+  </details>
 
   **Реализация C — варианты исходников:** [dlopen/SDL_sysloadso.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdlopen%2FSDL_sysloadso.c&lang=ru#line-75) · [dummy/SDL_sysloadso.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fdummy%2FSDL_sysloadso.c&lang=ru#line-40) · [windows/SDL_sysloadso.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Floadso%2Fwindows%2FSDL_sysloadso.c&lang=ru#line-61)
 
@@ -890,7 +1409,18 @@
   os\apr\dso_error(input_dso input_buf input_bufsize)
   ```
 
-  **Реализация C — варианты исходников:** [aix/dso.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-169) · [beos/dso.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-75) · [netware/dso.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-128) · [os2/dso.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-94) · [os390/dso.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-102) · [unix/dso.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-241) · [win32/dso.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-162)
+  <details>
+  <summary>Реализация C — варианты исходников (7)</summary>
+
+  - [aix/dso.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-169)
+  - [beos/dso.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-75)
+  - [netware/dso.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-128)
+  - [os2/dso.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-94)
+  - [os390/dso.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-102)
+  - [unix/dso.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-241)
+  - [win32/dso.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-162)
+
+  </details>
 
   Источник: [apr_dso.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L78) · [apr_dso.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L84)
 
@@ -908,7 +1438,18 @@
   os\apr\dso_load(input_res_handle input_path input_ctx)
   ```
 
-  **Реализация C — варианты исходников:** [aix/dso.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-128) · [beos/dso.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-33) · [netware/dso.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-68) · [os2/dso.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-42) · [os390/dso.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-60) · [unix/dso.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-80) · [win32/dso.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-54)
+  <details>
+  <summary>Реализация C — варианты исходников (7)</summary>
+
+  - [aix/dso.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-128)
+  - [beos/dso.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-33)
+  - [netware/dso.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-68)
+  - [os2/dso.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-42)
+  - [os390/dso.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-60)
+  - [unix/dso.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-80)
+  - [win32/dso.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-54)
+
+  </details>
 
   Источник: [apr_dso.h:51](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L51) · [apr_dso.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L59)
 
@@ -926,7 +1467,18 @@
   os\apr\dso_sym(input_ressym input_handle input_symname)
   ```
 
-  **Реализация C — варианты исходников:** [aix/dso.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-154) · [beos/dso.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-58) · [netware/dso.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-106) · [os2/dso.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-73) · [os390/dso.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-83) · [unix/dso.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-172) · [win32/dso.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-134)
+  <details>
+  <summary>Реализация C — варианты исходников (7)</summary>
+
+  - [aix/dso.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-154)
+  - [beos/dso.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-58)
+  - [netware/dso.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-106)
+  - [os2/dso.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-73)
+  - [os390/dso.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-83)
+  - [unix/dso.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-172)
+  - [win32/dso.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-134)
+
+  </details>
 
   Источник: [apr_dso.h:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L68) · [apr_dso.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L74)
 
@@ -944,7 +1496,18 @@
   os\apr\dso_unload(input_handle)
   ```
 
-  **Реализация C — варианты исходников:** [aix/dso.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-149) · [beos/dso.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-53) · [netware/dso.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-101) · [os2/dso.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-66) · [os390/dso.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-78) · [unix/dso.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-167) · [win32/dso.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-129)
+  <details>
+  <summary>Реализация C — варианты исходников (7)</summary>
+
+  - [aix/dso.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-149)
+  - [beos/dso.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-53)
+  - [netware/dso.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-101)
+  - [os2/dso.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-66)
+  - [os390/dso.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-78)
+  - [unix/dso.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-167)
+  - [win32/dso.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-129)
+
+  </details>
 
   Источник: [apr_dso.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L62) · [apr_dso.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_dso.h#L66)
 
@@ -962,7 +1525,18 @@
   os\apr\os_dso_handle_get(input_dso input_aprdso)
   ```
 
-  **Реализация C — варианты исходников:** [aix/dso.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-110) · [beos/dso.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-91) · [netware/dso.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-34) · [os2/dso.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-125) · [os390/dso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-35) · [unix/dso.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-51) · [win32/dso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-35)
+  <details>
+  <summary>Реализация C — варианты исходников (7)</summary>
+
+  - [aix/dso.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-110)
+  - [beos/dso.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-91)
+  - [netware/dso.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-34)
+  - [os2/dso.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-125)
+  - [os390/dso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-35)
+  - [unix/dso.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-51)
+  - [win32/dso.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-35)
+
+  </details>
 
   Источник: [apr_portable.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L508) · [apr_portable.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L513)
 
@@ -980,7 +1554,18 @@
   os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
   ```
 
-  **Реализация C — варианты исходников:** [aix/dso.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-100) · [beos/dso.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-81) · [netware/dso.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-24) · [os2/dso.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-111) · [os390/dso.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-25) · [unix/dso.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-41) · [win32/dso.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-25)
+  <details>
+  <summary>Реализация C — варианты исходников (7)</summary>
+
+  - [aix/dso.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Faix%2Fdso.c&lang=ru#line-100)
+  - [beos/dso.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fbeos%2Fdso.c&lang=ru#line-81)
+  - [netware/dso.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fnetware%2Fdso.c&lang=ru#line-24)
+  - [os2/dso.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos2%2Fdso.c&lang=ru#line-111)
+  - [os390/dso.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fos390%2Fdso.c&lang=ru#line-25)
+  - [unix/dso.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Funix%2Fdso.c&lang=ru#line-41)
+  - [win32/dso.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fdso%2Fwin32%2Fdso.c&lang=ru#line-25)
+
+  </details>
 
   Источник: [apr_portable.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L498) · [apr_portable.h:504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L504)
 
@@ -1019,6 +1604,23 @@
   os\sdl\GetAndroidActivity()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прототип function в коде SDL фактически объявляет возвращаемый type void*, даже если реализация возвращает объект задания. Причина в том, что заголовки SDL позволяют избежать включения jni.h.
+
+  Объект задания, возвращаемый function, является локальной ссылкой и должен быть освобожден вызывающей стороной. См. function PushLocalFrame() и PopLocalFrame() или DeleteLocalRef() собственного интерфейса Java:
+
+  https://docs.oracle.com/javase/1.5.0/docs/guide/jni/spec/functions.html
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetAndroidJNIEnv
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-105) · [SDL_android.c:2827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2827)
 
   Источник: [SDL_system.h:328](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L328) · [SDL_system.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L351)
@@ -1038,6 +1640,24 @@
   ```lm2
   os\sdl\GetAndroidCachePath()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот путь уникален для вашего приложения, но является общедоступным и может быть записан другими приложениями.
+
+  Обычно ваш путь к cache: `/data/data/your.app.package/cache/`.
+
+  Это оболочка C над `android.content.Context.getCacheDir()`:
+
+  https://developer.android.com/reference/android/content/Context#getCacheDir().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetAndroidInternalStoragePath
+  са: SDL_GetAndroidExternalStoragePath
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-111) · [SDL_android.c:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-3058)
 
@@ -1059,6 +1679,26 @@
   os\sdl\GetAndroidExternalStoragePath()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот путь уникален для вашего приложения, но является общедоступным и может быть записан другими приложениями.
+
+  Путь к внешнему storage обычно следующий:
+  `/storage/sdcard0/Android/data/your.app.package/files`.
+
+  Это оболочка C над `android.content.Context.getExternalFilesDir()`:
+
+  https://developer.android.com/reference/android/content/Context#getExternalFilesDir().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetAndroidExternalStorageState
+  са: SDL_GetAndroidInternalStoragePath
+  са: SDL_GetAndroidCachePath
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-118) · [SDL_android.c:3013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-3013)
 
   Источник: [SDL_system.h:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L478) · [SDL_system.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L500)
@@ -1078,6 +1718,20 @@
   ```lm2
   os\sdl\GetAndroidExternalStorageState()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Текущее состояние внешнего storage, bitmask этих значений:
+  `SDL_ANDROID_EXTERNAL_STORAGE_READ`, `SDL_ANDROID_EXTERNAL_STORAGE_WRITE`.
+
+  Если внешнее storage в данный момент недоступно, будет возвращен 0.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetAndroidExternalStoragePath
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-124) · [SDL_android.c:2973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2973)
 
@@ -1099,6 +1753,25 @@
   os\sdl\GetAndroidInternalStoragePath()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот путь уникален для вашего приложения и не может быть записан другими приложениями.
+
+  Путь к внутреннему storage обычно следующий:
+  `/data/data/your.app.package/files`.
+
+  Это оболочка C над `android.content.Context.getFilesDir()`:
+
+  https://developer.android.com/reference/android/content/Context#getFilesDir().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetAndroidExternalStoragePath
+  са: SDL_GetAndroidCachePath
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-129) · [SDL_android.c:2919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2919)
 
   Источник: [SDL_system.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L438) · [SDL_system.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L459)
@@ -1118,6 +1791,42 @@
   ```lm2
   os\sdl\GetAndroidSDKVersion()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  - Уровень API 35: Android 15 (VANILLA_ICE_CREAM)
+  - API уровень 34: Android 14 (UPSIDE_DOWN_CAKE)
+  - API уровень 33: Android 13 (TIRAMISU)
+  - API уровень 32: Android 12L (S_V2)
+  - API уровень 31: Android 12 (S)
+  - Уровень API 30: Android 11 (R)
+  - Уровень API 29: Android 10 (Q)
+  - Уровень API 28: Android 9 (P)
+  - Уровень API 27: Android 8.1 (O_MR1)
+  - API  Уровень 26: Android 8.0 (O)
+  - Уровень API 25: Android 7.1 (N_MR1)
+  - API  Уровень 24: Android 7.0 (N)
+  - Уровень API 23: Android 6.0 (M)
+  - Уровень API 22: Android 5.1 (LOLLIPOP_MR1)
+  - API уровень 21: Android 5.0 (LOLLIPOP, L)
+  - Уровень API 20: Android 4.4W (KITKAT_WATCH)
+  - API уровень 19: Android 4.4 (KITKAT)
+  - API уровень 18: Android 4.3 (JELLY_BEAN_MR2)
+  - API уровень 17: Android 4.2 (JELLY_BEAN_MR1)
+  - API уровень 16: Android 4.1 (JELLY_BEAN)
+  - API уровень 15: Android 4.0.3 (ICE_CREAM_SANDWICH_MR1)
+  - API уровень 14: Android 4.0 (ICE_CREAM_SANDWICH)
+  - API уровень 13: Android 3.2 (HONEYCOMB_MR2)
+  - API уровень 12: Android 3.1 (HONEYCOMB_MR1)
+  - API уровень 11: Android 3.0 (HONEYCOMB)
+  - API уровень 10: Android 2.3.3 (GINGERBREAD_MR1)
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-166) · [SDL_android.c:2840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2840)
 
@@ -1139,6 +1848,17 @@
   os\sdl\GetCPUCacheLineSize()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это полезно для определения заполнения многопоточной structure или размеров предварительной выборки SIMD.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-862)
 
   Источник: [SDL_cpuinfo.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L75) · [SDL_cpuinfo.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L87)
@@ -1158,6 +1878,15 @@
   ```lm2
   os\sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  index адаптера и вывода DXGI можно передать в `EnumAdapters` и `EnumOutputs` соответственно, чтобы получить object, необходимые для создания устройства DX10 или DX11 и цепочки обмена.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_video_unsupported.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-47) · [SDL_windowsvideo.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsvideo.c&lang=ru#line-806)
 
@@ -1179,6 +1908,15 @@
   os\sdl\GetDirect3D9AdapterIndex(input_displayID)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенный index адаптера можно передать в `IDirect3D9::CreateDevice` и указать, на каком мониторе появится полноэкранное приложение.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_video_unsupported.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-55) · [SDL_video_unsupported.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-64) · [SDL_windowsvideo.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsvideo.c&lang=ru#line-767)
 
   Источник: [SDL_system.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L102) · [SDL_system.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L114)
@@ -1198,6 +1936,15 @@
   ```lm2
   os\sdl\GetGDKDefaultUser(input_outUserHandle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По сути, это синхронная версия XUserAddAsync, которая всегда отдает предпочтение пользователю по умолчанию и позволяет войти в систему UI.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_core_unsupported.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-59)
 
@@ -1233,6 +1980,15 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Как только вы закончите работу с queue задач, вам следует вызвать XTaskQueueCloseHandle, чтобы уменьшить количество ссылок и избежать утечки ресурсов.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_video_unsupported.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-75)
 
   Источник: [SDL_system.h:801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L801) · [SDL_system.h:815](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L815)
@@ -1252,6 +2008,23 @@
   ```lm2
   os\sdl\GetPowerInfo(input_seconds input_percent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Никогда не следует воспринимать состояние батареи как абсолютную истину. Аккумуляторы (особенно неисправные) представляют собой хрупкое оборудование, и приведенные здесь значения являются наилучшими оценками, основанными на том, что сообщает это оборудование. Нередко старые батареи теряют запасенную мощность намного быстрее, чем сообщается, или полностью разряжаются, когда сообщается, что у них осталось 20 процентов и т. д.
+
+  Состояние батареи может измениться в любой момент; если вас беспокоит состояние питания, вам следует часто вызывать эту function и, возможно, игнорировать изменения, пока они не станут стабильными в течение нескольких секунд.
+
+  Возможно, платформа может сообщать только о проценте заряда батареи или оставшемся времени, но не о том и другом.
+
+  На некоторых платформах получение сведений об источнике питания может оказаться дорогостоящим. Если вы хотите отображать постоянный статус, вы можете вызывать эту function примерно каждую минуту.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_power.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fpower%2FSDL_power.c&lang=ru#line-84)
 
@@ -1273,6 +2046,27 @@
   os\sdl\GetRevision()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это значение представляет собой версию кода, с которым вы связываетесь, и может отличаться от кода, который вы компилируете, который находится в константе SDL_REVISION, если вы явно включаете SDL_revision.h.
+
+  Версия представляет собой произвольную string (значение хеш-function), однозначно определяющую точную версию используемой библиотеки SDL и полезна только при сравнении с другими версиями. Это не увеличивающееся число.
+
+  Если SDL не был собран из репозитория git с помощью соответствующих инструментов, будет возвращена пустая string.
+
+  Вы не должны использовать эту function ни для чего, кроме ее регистрации в целях отладки. string ни в коем случае не должна быть надежной.
+
+  Получить версию исходного кода библиотеки
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetVersion
+
+  </details>
+
   **Реализация C:** [SDL.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-755)
 
   Источник: [SDL.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL.c#L754) · [SDL_version.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_version.h#L162)
@@ -1292,6 +2086,21 @@
   ```lm2
   os\sdl\GetSIMDAlignment()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вернет минимальное количество byte, по которому должен быть выровнен pointer, чтобы быть совместимым с инструкциями SIMD на текущей машине. Например, если машина поддерживает только SSE, она вернет 16, но если она поддерживает AVX-512F, , она вернет 64 (и т. д.). Это сообщает только значения для наборов команд, о которых знает SDL, поэтому, если ваша сборка SDL не имеет SDL_HasAVX512F(), то она может вернуть 16 для поддержки SSE, которую он видит, а не 64 для инструкций AVX-512 , которые существуют, но SDL об этом не знает.
+  Планируйте соответственно.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_aligned_alloc
+  са: SDL_aligned_free
+
+  </details>
 
   **Реализация C:** [SDL_cpuinfo.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1268)
 
@@ -1313,6 +2122,19 @@
   os\sdl\GetSystemPageSize()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разные платформы могут иметь разные размеры страниц memory. В настоящее время килобайты 4 не являются чем-то необычным, но новые системы переходят на более крупные размеры страниц, а экзотические платформы могут иметь любой неожиданный размер.
+
+  Обратите внимание, что эта function может возвращать 0, что означает, что SDL не может определить размер страницы на этой платформе. В этом случае _not_ установит string ошибки, которая будет получена с помощью SDL_GetError()! В этом случае разумным вариантом часто является использование по умолчанию 4096.
+
+  Функцию можно вызывать из любого потока.
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1212)
 
   Источник: [SDL_cpuinfo.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L347) · [SDL_cpuinfo.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L366)
@@ -1332,6 +2154,15 @@
   ```lm2
   os\sdl\GetSystemRAM()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_cpuinfo.c:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1127)
 
@@ -1353,6 +2184,23 @@
   os\sdl\GetVersion()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вы динамически ссылаетесь на SDL, возможно, текущая версия будет отличаться от версии, с которой вы скомпилировали. Эта function возвращает текущую версию, а SDL_VERSION — версию, с которой вы скомпилировали.
+
+  Эту function можно безопасно вызвать в любое время, даже до SDL_Init().
+
+  Получить номер версии библиотеки
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRevision
+
+  </details>
+
   **Реализация C:** [SDL.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-749)
 
   Источник: [SDL.c:748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/SDL.c#L748) · [SDL_version.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_version.h#L142)
@@ -1372,6 +2220,21 @@
   ```lm2
   os\sdl\HasARMSIMD()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это отличается от ARM NEON, , который представляет собой другой набор команд.
+
+  Это всегда возвращает false на процессорах, которые не используют наборы инструкций ARM.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasNEON
+
+  </details>
 
   **Реализация C:** [SDL_cpuinfo.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1105)
 
@@ -1393,6 +2256,20 @@
   os\sdl\HasAVX()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций Intel.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasAVX2
+  са: SDL_HasAVX512F
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1090)
 
   Источник: [SDL_cpuinfo.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L206) · [SDL_cpuinfo.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L220)
@@ -1412,6 +2289,20 @@
   ```lm2
   os\sdl\HasAVX2()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций Intel.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasAVX
+  са: SDL_HasAVX512F
+
+  </details>
 
   **Реализация C:** [SDL_cpuinfo.c:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1095)
 
@@ -1433,6 +2324,20 @@
   os\sdl\HasAVX512F()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций Intel.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasAVX
+  са: SDL_HasAVX2
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:1100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1100)
 
   Источник: [SDL_cpuinfo.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L238) · [SDL_cpuinfo.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L252)
@@ -1452,6 +2357,17 @@
   ```lm2
   os\sdl\HasAltiVec()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на процессорах, которые не используют наборы инструкций PowerPC.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_cpuinfo.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1055)
 
@@ -1473,6 +2389,17 @@
   os\sdl\HasLASX()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPUs, которые не используют наборы инструкций LOONGARCH.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1120)
 
   Источник: [SDL_cpuinfo.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L298) · [SDL_cpuinfo.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L310)
@@ -1492,6 +2419,17 @@
   ```lm2
   os\sdl\HasLSX()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPUs, которые не используют наборы инструкций LOONGARCH.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_cpuinfo.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1115)
 
@@ -1513,6 +2451,17 @@
   os\sdl\HasMMX()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций Intel.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1060)
 
   Источник: [SDL_cpuinfo.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L103) · [SDL_cpuinfo.h:114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L114)
@@ -1532,6 +2481,17 @@
   ```lm2
   os\sdl\HasNEON()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций ARM.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_cpuinfo.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1110)
 
@@ -1553,6 +2513,22 @@
   os\sdl\HasSSE()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций Intel.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasSSE2
+  са: SDL_HasSSE3
+  са: SDL_HasSSE41
+  са: SDL_HasSSE42
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1065)
 
   Источник: [SDL_cpuinfo.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L116) · [SDL_cpuinfo.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L132)
@@ -1572,6 +2548,22 @@
   ```lm2
   os\sdl\HasSSE2()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций Intel.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasSSE
+  са: SDL_HasSSE3
+  са: SDL_HasSSE41
+  са: SDL_HasSSE42
+
+  </details>
 
   **Реализация C:** [SDL_cpuinfo.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1070)
 
@@ -1593,6 +2585,22 @@
   os\sdl\HasSSE3()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций Intel.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasSSE
+  са: SDL_HasSSE2
+  са: SDL_HasSSE41
+  са: SDL_HasSSE42
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1075)
 
   Источник: [SDL_cpuinfo.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L152) · [SDL_cpuinfo.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L168)
@@ -1612,6 +2620,22 @@
   ```lm2
   os\sdl\HasSSE41()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций Intel.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasSSE
+  са: SDL_HasSSE2
+  са: SDL_HasSSE3
+  са: SDL_HasSSE42
+
+  </details>
 
   **Реализация C:** [SDL_cpuinfo.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1080)
 
@@ -1633,6 +2657,22 @@
   os\sdl\HasSSE42()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это всегда возвращает false на CPU, которые не используют наборы инструкций Intel.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasSSE
+  са: SDL_HasSSE2
+  са: SDL_HasSSE3
+  са: SDL_HasSSE41
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-1085)
 
   Источник: [SDL_cpuinfo.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L188) · [SDL_cpuinfo.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L204)
@@ -1653,6 +2693,26 @@
   os\sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вам не нужно вызывать это для встроенной функциональности SDL; запись с микрофона или чтение изображений с камеры с использованием стандартных API-интерфейсов SDL будет управлять запросами разрешений за вас.
+
+  Эта function никогда не блокируется. Вместо этого, когда решение будет принято, будет вызван callback, предоставляемый приложением. Этот callback может произойти в другом thread и, возможно, намного позже, поскольку он может ожидать ответа пользователя на системный диалог. Если разрешение уже получено
+  конкретное право, callback все равно сработает, возможно, в текущем thread и до того, как эта function вернет свой результат.
+
+  Если отправка запроса не удалась, эта function возвращает -1, и callback не будет вызываться, но это должно происходить только в катастрофических условиях, например, при нехватке memory. Обычно на запрос через callback будет дано или нет.
+
+  Для parameter `permission` выберите значение отсюда:
+
+  https://developer.android.com/reference/android/Manifest.permission
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-141) · [SDL_android.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-3203)
 
   Источник: [SDL_system.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L537) · [SDL_system.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L571)
@@ -1670,6 +2730,15 @@
   ```lm2
   os\sdl\SendAndroidBackButton()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-100) · [SDL_android.c:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2913)
 
@@ -1691,6 +2760,19 @@
   os\sdl\SendAndroidMessage(input_command input_param)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Переопределите "boolean onUnhandledMessage(Message msg)" для обработки сообщения.
+
+  См. константы в SDLActivity.java.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-149) · [SDL_android.c:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2684)
 
   Источник: [SDL_android.c:2681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/core/android/SDL_android.c#L2681) · [SDL_system.h:601](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L601)
@@ -1710,6 +2792,25 @@
   ```lm2
   os\sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Тосты — это своего рода легкие уведомления, уникальные для Android.
+
+  https://developer.android.com/guide/topics/ui/notifiers/toasts
+
+  Показывает тост в теме UI.
+
+  Для parameter `gravity` выберите значение отсюда или -1, если у вас нет предпочтений:
+
+  https://developer.android.com/reference/android/view/Gravity
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-156) · [SDL_android.c:3104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-3104)
 
@@ -2033,6 +3134,13 @@
   os\sdl\GetSandbox()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-884)
 
   Источник: [SDL_system.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L659) · [SDL_system.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L667)
@@ -2053,6 +3161,15 @@
   os\sdl\IsChromebook()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-171) · [SDL_android.c:2901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2901)
 
   Источник: [SDL_system.h:391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L391) · [SDL_system.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L400)
@@ -2072,6 +3189,15 @@
   ```lm2
   os\sdl\IsDeXMode()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-177) · [SDL_android.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Fandroid%2FSDL_android.c&lang=ru#line-2907)
 
@@ -2107,6 +3233,17 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если SDL не сможет это определить, он вернет false.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL.c:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-846)
 
   Источник: [SDL_system.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L632) · [SDL_system.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L643)
@@ -2126,6 +3263,17 @@
   ```lm2
   os\sdl\IsTablet()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если SDL не сможет это определить, он вернет false.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-834)
 
@@ -2147,6 +3295,17 @@
   os\sdl\SetLinuxThreadPriority(input_threadID input_priority)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом используется setpriority(), если это возможно, и RealtimeKit, если он доступен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-35) · [SDL_threadprio.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=ru#line-252)
 
   Источник: [SDL_system.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L183) · [SDL_system.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L197)
@@ -2167,6 +3326,19 @@
   os\sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом используется setpriority(), если это возможно, и RealtimeKit, если он доступен.
+
+  это общедоступный символ, поэтому он должен существовать, даже если thread отключены.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-42) · [SDL_threadprio.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2Flinux%2FSDL_threadprio.c&lang=ru#line-284)
 
   Источник: [SDL_threadprio.c:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/core/linux/SDL_threadprio.c#L283) · [SDL_system.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L199)
@@ -2185,6 +3357,20 @@
   os\sdl\SetWindowsMessageHook(input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  callback может изменить сообщение и должен возвращать true, если сообщение должно продолжать обрабатываться, или false, чтобы предотвратить дальнейшую обработку.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_WindowsMessageHook
+  са: SDL_HINT_WINDOWS_ENABLE_MESSAGELOOP
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-84) · [SDL_video_unsupported.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-41) · [SDL_windowsevents.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fwindows%2FSDL_windowsevents.c&lang=ru#line-193)
 
   Источник: [SDL_system.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L80) · [SDL_system.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L96)
@@ -2202,6 +3388,17 @@
   ```lm2
   os\sdl\SetX11EventHook(input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  callback может изменить событие и должен возвращать true, если событие должно продолжать обрабатываться, или false, чтобы предотвратить дальнейшую обработку.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_core_unsupported.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcore%2FSDL_core_unsupported.c&lang=ru#line-27) · [SDL_x11events.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2Fx11%2FSDL_x11events.c&lang=ru#line-236)
 
@@ -2223,6 +3420,37 @@
   os\sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прототип function для `callback`:
+
+  ```c
+  void callback(void *callbackParam);
+  ```
+
+  Где его parameter `callbackParam` — это то, что было передано как `callbackParam` в SDL_SetiOSAnimationCallback().
+
+  Эта function доступна только на Apple iOS.
+
+  Для получения дополнительной информации см.:
+
+  https://wiki.libsdl.org/SDL3/README-ios
+
+  Обратите внимание: если вы используете "main callbacks" вместо стандартной function C `main`, вам не обязательно использовать API, поскольку SDL сделает это за вас.
+
+  Подробности об основных callback здесь:
+
+  https://wiki.libsdl.org/SDL3/README-main-functions
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetiOSEventPump
+
+  </details>
+
   **Реализация C:** [SDL_video_unsupported.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-94)
 
   Источник: [SDL_system.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L242) · [SDL_system.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L281)
@@ -2240,6 +3468,19 @@
   ```lm2
   os\sdl\SetiOSEventPump(input_enabled)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function доступна только на Apple iOS.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetiOSAnimationCallback
+
+  </details>
 
   **Реализация C:** [SDL_video_unsupported.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-103)
 
@@ -2295,6 +3536,13 @@
   os\gb\is_power_of_two(input_x)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  memory
+
+  </details>
+
   **Реализация в заголовке:** [gb.h:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3632)
 
   Источник: [gb.h:792](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L792) · [gb.h:799](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L799)
@@ -2335,6 +3583,21 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function и SDL_Init() взаимозаменяемы.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Init
+  са: SDL_Quit
+  са: SDL_QuitSubSystem
+
+  </details>
+
   **Реализация C:** [SDL.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-329)
 
   Источник: [SDL_init.h:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L240) · [SDL_init.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L257)
@@ -2352,6 +3615,20 @@
   ```lm2
   os\sdl\QuitSubSystem(input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вам все равно придется вызывать SDL_Quit(), даже если вы закроете все открытые подсистемы с помощью SDL_QuitSubSystem().
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_InitSubSystem
+  са: SDL_Quit
+
+  </details>
 
   **Реализация C:** [SDL.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-589)
 
@@ -2377,6 +3654,17 @@
   os\sdl\OnApplicationDidChangeStatusBarOrientation()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти function позволяют приложениям iOS, имеющим собственную обработку событий, подключаться к SDL для генерации событий SDL. Это напрямую связано с событием, специфичным для iOS, но поскольку оно не делает ничего, специфичного для iOS, оно доступно на всех платформах на случай, если оно может быть полезно для какой-то конкретной парадигмы. Большинству приложений не требуется использовать это напрямую; Внутренний код событий SDL будет обрабатывать все это для окон, созданных SDL_CreateWindow!
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_video_unsupported.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video_unsupported.c&lang=ru#line-85)
 
   Источник: [SDL_system.h:776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L776) · [SDL_system.h:791](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L791)
@@ -2394,6 +3682,17 @@
   ```lm2
   os\sdl\OnApplicationDidEnterBackground()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти function позволяют приложениям iOS, имеющим собственную обработку событий, подключаться к SDL для генерации событий SDL. Это напрямую связано с событием, специфичным для iOS, но поскольку оно не делает ничего, специфичного для iOS, оно доступно на всех платформах на случай, если оно может быть полезно для какой-то конкретной парадигмы. Большинству приложений не требуется использовать это напрямую; Внутренний код событий SDL будет обрабатывать все это для окон, созданных SDL_CreateWindow!
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_video.c:6241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6241)
 
@@ -2413,6 +3712,17 @@
   os\sdl\OnApplicationDidEnterForeground()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти function позволяют приложениям iOS, имеющим собственную обработку событий, подключаться к SDL для генерации событий SDL. Это напрямую связано с событием, специфичным для iOS, но поскольку оно не делает ничего, специфичного для iOS, оно доступно на всех платформах на случай, если оно может быть полезно для какой-то конкретной парадигмы. Большинству приложений не требуется использовать это напрямую; Внутренний код событий SDL будет обрабатывать все это для окон, созданных SDL_CreateWindow!
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_video.c:6251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6251)
 
   Источник: [SDL_system.h:757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L757) · [SDL_system.h:772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L772)
@@ -2430,6 +3740,17 @@
   ```lm2
   os\sdl\OnApplicationDidReceiveMemoryWarning()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти function позволяют приложениям iOS, имеющим собственную обработку событий, подключаться к SDL для генерации событий SDL. Это напрямую связано с событием, специфичным для iOS, но поскольку оно не делает ничего, специфичного для iOS, оно доступно на всех платформах на случай, если оно может быть полезно для какой-то конкретной парадигмы. Большинству приложений не требуется использовать это напрямую; Внутренний код событий SDL будет обрабатывать все это для окон, созданных SDL_CreateWindow!
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_video.c:6218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6218)
 
@@ -2449,6 +3770,17 @@
   os\sdl\OnApplicationWillEnterBackground()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти function позволяют приложениям iOS, имеющим собственную обработку событий, подключаться к SDL для генерации событий SDL. Это напрямую связано с событием, специфичным для iOS, но поскольку оно не делает ничего, специфичного для iOS, оно доступно на всех платформах на случай, если оно может быть полезно для какой-то конкретной парадигмы. Большинству приложений не требуется использовать это напрямую; Внутренний код событий SDL будет обрабатывать все это для окон, созданных SDL_CreateWindow!
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_video.c:6223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6223)
 
   Источник: [SDL_system.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L706) · [SDL_system.h:721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_system.h#L721)
@@ -2466,6 +3798,17 @@
   ```lm2
   os\sdl\OnApplicationWillEnterForeground()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти function позволяют приложениям iOS, имеющим собственную обработку событий, подключаться к SDL для генерации событий SDL. Это напрямую связано с событием, специфичным для iOS, но поскольку оно не делает ничего, специфичного для iOS, оно доступно на всех платформах на случай, если оно может быть полезно для какой-то конкретной парадигмы. Большинству приложений не требуется использовать это напрямую; Внутренний код событий SDL будет обрабатывать все это для окон, созданных SDL_CreateWindow!
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_video.c:6246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6246)
 
@@ -2497,6 +3840,19 @@
   ```
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `OnApplicationWillTerminate`.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти function позволяют приложениям iOS, имеющим собственную обработку событий, подключаться к SDL для генерации событий SDL. Это напрямую связано с событием, специфичным для iOS, но поскольку оно не делает ничего, специфичного для iOS, оно доступно на всех платформах на случай, если оно может быть полезно для какой-то конкретной парадигмы. Большинству приложений не требуется использовать это напрямую; Внутренний код событий SDL будет обрабатывать все это для окон, созданных SDL_CreateWindow!
+
+  function, используемые делегатами приложения iOS
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_video.c:6213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6213)
 
@@ -2596,6 +3952,22 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приоритет управляет поведением при установке подсказки, которая уже имеет значение. Подсказки заменят существующие подсказки с их приоритетом и ниже.
+  Считается, что переменные среды имеют переопределяющий приоритет.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetHint
+  са: SDL_ResetHint
+  са: SDL_SetHint
+
+  </details>
 
   **Реализация C:** [SDL_hints.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-105)
 
@@ -2766,6 +4138,19 @@
   os\sdl\AddHintCallback(input_name input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  callback называется _during_. Эта function передает ей начальное значение и повторяется каждый раз при изменении значения подсказки.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RemoveHintCallback
+
+  </details>
+
   **Реализация C:** [SDL_hints.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-317)
 
   Источник: [SDL_hints.h:4996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4996) · [SDL_hints.h:5015](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L5015)
@@ -2785,6 +4170,18 @@
   ```lm2
   os\sdl\GetHint(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetHint
+  са: SDL_SetHintWithPriority
+
+  </details>
 
   **Реализация C:** [SDL_hints.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-258)
 
@@ -2820,6 +4217,18 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetHint
+  са: SDL_SetHint
+
+  </details>
+
   **Реализация C:** [SDL_hints.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-311)
 
   Источник: [SDL_hints.h:4957](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4957) · [SDL_hints.h:4972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4972)
@@ -2837,6 +4246,17 @@
   ```lm2
   os\sdl\RemoveHintCallback(input_name input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddHintCallback
+
+  </details>
 
   **Реализация C:** [SDL_hints.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-374)
 
@@ -2858,6 +4278,20 @@
   os\sdl\ResetHint(input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это сбросит подсказку на значение переменной среды или NULL, если среда не установлена. После этого изменения callback будут вызываться как обычно.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetHint
+  са: SDL_ResetHints
+
+  </details>
+
   **Реализация C:** [SDL_hints.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-166)
 
   Источник: [SDL_hints.h:4907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4907) · [SDL_hints.h:4925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4925)
@@ -2876,6 +4310,19 @@
   os\sdl\ResetHints()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это приведет к сбросу всех подсказок к значению связанной переменной среды или NULL, если среда не установлена. После этого изменения callback будут вызываться как обычно.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ResetHint
+
+  </details>
+
   **Реализация C:** [SDL_hints.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-248)
 
   Источник: [SDL_hints.h:4927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4927) · [SDL_hints.h:4940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hints.h#L4940)
@@ -2891,6 +4338,31 @@
   **Результат:** ложь.
 
   **Форма вызова `SDL_SetError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызов этой function заменит любое предыдущее сообщение об ошибке.
+
+  Эта function всегда возвращает false, поскольку SDL часто использует false для обозначения неудачного результата, что приводит к такой идиоме:
+
+  ```c
+  if (error_code) {
+  return SDL_SetError("This operation has failed: %d", error_code);
+  }
+  ```
+
+  ... дополнительные parameter, соответствующие token % в string `fmt`, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ClearError
+  са: SDL_GetError
+  са: SDL_SetErrorV
+
+  </details>
 
   **Реализация C:** [SDL_error.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=ru#line-29)
 
@@ -2912,6 +4384,21 @@
   os\sdl\SetErrorV(input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызов этой function заменит любое предыдущее сообщение об ошибке.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ClearError
+  са: SDL_GetError
+  са: SDL_SetError
+
+  </details>
+
   **Реализация C:** [SDL_error.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=ru#line-40)
 
   Источник: [SDL_error.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L91) · [SDL_error.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L108)
@@ -2931,6 +4418,21 @@
   ```lm2
   os\sdl\SetHint(input_name input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подсказки не будут установлены, если существует существующая подсказка переопределения или переменная среды, имеющая приоритет. Вместо этого вы можете использовать SDL_SetHintWithPriority(), чтобы установить подсказку с приоритетом переопределения.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetHint
+  са: SDL_ResetHint
+  са: SDL_SetHintWithPriority
+
+  </details>
 
   **Реализация C:** [SDL_hints.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_hints.c&lang=ru#line-253)
 
@@ -3022,6 +4524,13 @@
   os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: APR_OPTIONAL_HOOK
+
+  </details>
+
   **Реализация C:** [apr_hooks.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=ru#line-339)
 
   Источник: [apr_optional_hooks.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional_hooks.h#L35) · [apr_optional_hooks.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_optional_hooks.h#L48)
@@ -3089,6 +4598,20 @@
   os\sdl\GetAppMetadataProperty(input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает метаданные, ранее установленные с помощью SDL_SetAppMetadata() или SDL_SetAppMetadataProperty(). См. SDL_SetAppMetadataProperty() для получения списка доступных свойств и их значений.
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, хотя возвращаемая string не защищена и потенциально может быть освобождена, если вы вызовете SDL_SetAppMetadataProperty(), чтобы установить это свойство из другого thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetAppMetadata
+  са: SDL_SetAppMetadataProperty
+
+  </details>
+
   **Реализация C:** [SDL.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-158)
 
   Источник: [SDL_init.h:479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L479) · [SDL_init.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L500)
@@ -3122,6 +4645,30 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При желании вы можете предоставить метаданные о своем приложении для SDL. Это не обязательно, но настоятельно рекомендуется.
+
+  Существует несколько мест, где SDL может использовать метаданные (поле "About" в строке меню macOS, название приложения может отображаться на некоторых аудиомикшерах и т. д.). Любую часть метаданных можно оставить как NULL, если какая-то конкретная деталь не имеет смысла для приложения.
+
+  Эту function следует вызывать как можно раньше, до SDL_Init.
+  Разрешены множественные вызовы этой function, но различные состояния могут не измениться после того, как они были установлены при предыдущем вызове этой function.
+
+  Передача NULL удаляет все предыдущие метаданные.
+
+  Это упрощенный интерфейс для самой важной информации. Вы можете предоставить значительно более подробные метаданные с помощью SDL_SetAppMetadataProperty().
+
+  Метаданные приложения
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetAppMetadataProperty
+
+  </details>
 
   **Реализация C:** [SDL.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-123)
 
@@ -3182,6 +4729,43 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SDL_Init() просто вызывает SDL_InitSubSystem(), поэтому эти функции взаимозаменяемы. Для большей ясности кода можно предпочесть SDL_InitSubSystem().
+
+  Подсистемы файлового ввода-вывода (например, SDL_IOFromFile) и thread (SDL_CreateThread) инициализированы по умолчанию. Окна сообщений (SDL_ShowSimpleMessageBox) также пытаются работать без инициализации видеоподсистемы, чтобы можно было показать сообщение об ошибке при отказе SDL_Init. Остальные подсистемы, используемые приложением, необходимо инициализировать явно.
+
+  Журналирование (например, SDL_Log) тоже работает без инициализации.
+
+  В `flags` можно объединять следующие flag побитовой операцией ИЛИ:
+
+  - `SDL_INIT_AUDIO`: аудиоподсистема; автоматически инициализирует подсистему событий.
+  - `SDL_INIT_VIDEO`: видеоподсистема; автоматически инициализирует подсистему событий; её следует инициализировать в main thread.
+  - `SDL_INIT_JOYSTICK`: подсистема джойстиков; автоматически инициализирует подсистему событий.
+  - `SDL_INIT_HAPTIC`: подсистема тактильной обратной связи (силовой отдачи).
+  - `SDL_INIT_GAMEPAD`: подсистема геймпадов; автоматически инициализирует подсистему джойстиков.
+  - `SDL_INIT_EVENTS`: подсистема событий.
+  - `SDL_INIT_SENSOR`: подсистема датчиков; автоматически инициализирует подсистему событий.
+  - `SDL_INIT_CAMERA`: подсистема камер; автоматически инициализирует подсистему событий.
+
+  Инициализация подсистем учитывается reference count. Для корректного завершения подсистемы вручную каждому вызову SDL_InitSubSystem() должен соответствовать вызов SDL_QuitSubSystem(); для принудительного завершения можно вызвать SDL_Quit(). Если подсистема уже загружена, вызов увеличивает reference count и возвращается.
+
+  Перед вызовом SDL_Init можно сообщить основные сведения о приложении с помощью SDL_SetAppMetadata() или SDL_SetAppMetadataProperty().
+
+  thread: function следует вызывать только в main thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  См. также: SDL_SetAppMetadata
+  См. также: SDL_SetAppMetadataProperty
+  См. также: SDL_InitSubSystem
+  См. также: SDL_Quit
+  См. также: SDL_SetMainReady
+  См. также: SDL_WasInit
+
+  </details>
+
   **Реализация C:** [SDL.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-584)
 
   Источник: [SDL_init.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L181) · [SDL_init.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_init.h#L238)
@@ -3199,6 +4783,22 @@
   ```lm2
   os\sdl\Quit()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function следует вызвать, даже если вы уже завершили каждую инициализированную подсистему с помощью SDL_QuitSubSystem(). Её безопасно вызывать и после ошибок инициализации.
+
+  function можно зарегистрировать через atexit(), чтобы она выполнилась при завершении приложения. Однако делать это из библиотеки или другого динамически загружаемого кода не рекомендуется.
+
+  thread: function следует вызывать только в main thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  См. также: SDL_Init
+  См. также: SDL_QuitSubSystem
+
+  </details>
 
   **Реализация C:** [SDL.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-705)
 
@@ -3219,6 +4819,18 @@
   ```lm2
   os\sdl\WasInit(input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Init
+  са: SDL_InitSubSystem
+
+  </details>
 
   **Реализация C:** [SDL.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-675)
 
@@ -3271,6 +4883,13 @@
   ```lm2
   os\apr\terminate()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: apr_terminate2
+
+  </details>
 
   **Реализация C — варианты исходников:** [netware/start.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=ru#line-173) · [unix/start.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=ru#line-76) · [win32/start.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=ru#line-216)
 
@@ -3621,7 +5240,7 @@ Skip list хранит элементы в заданном порядке ср�
 
 - [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L733)
 
-  Установите предопределенную максимальную высоту для списка пропуска. Когда используется предварительная высота, высота каждого вставленного элемента вычисляется случайным образом до этой предварительной высоты вместо высоты текущего списка пропуска плюс высоты, используемой реализацией по умолчанию. Использование предварительной высоты, вероятно, может обеспечить большую справедливость с долгоживущими элементами (поскольку при адаптивной высоте предыдущие элементы могли быть созданы с низкой высотой, следовательно, самый длинный путь для достижения их, пока список пропуска растет). С другой стороны, поведение по умолчанию (предварительная высота <= 0) с увеличением и уменьшением максимальной высоты более адаптивно/подходит для значений с коротким сроком службы.
+  Установите предопределенную максимальную высоту для списка пропуска. Когда используется предварительная высота, высота каждого вставленного элемента вычисляется случайным образом до этой предварительной высоты вместо высоты текущего списка пропуска плюс высоты, используемой реализацией по умолчанию. Использование предварительной высоты, вероятно, может обеспечить большую справедливость с долгоживущими элементами (поскольку при адаптивной высоте предыдущие элементы могли быть созданы с низкой высотой, следовательно, самый длинный путь для достижения их, пока список пропуска растет).
 
   **Форма вызова [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L733):**
 
@@ -3641,6 +5260,17 @@ Skip list хранит элементы в заданном порядке ср�
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите предопределенную максимальную высоту для списка пропуска. Когда используется предварительная высота, высота каждого вставленного элемента вычисляется случайным образом до этой предварительной высоты вместо высоты текущего списка пропуска плюс высоты, используемой реализацией по умолчанию. Использование предварительной высоты, вероятно, может обеспечить большую справедливость с долгоживущими элементами (поскольку при адаптивной высоте предыдущие элементы могли быть созданы с низкой высотой, следовательно, самый длинный путь для достижения их, пока список пропуска растет).
+
+  С другой стороны, поведение по умолчанию (предварительная высота <= 0) с увеличением и уменьшением максимальной высоты более адаптивно/подходит для значений с коротким сроком службы.
+
+  Примечание. Должен вызываться перед любой вставкой/добавлением.
+
+  </details>
 
   **Реализация C:** [apr_skiplist.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=ru#line-815)
 
@@ -3829,6 +5459,27 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Форма вызова `SDL_Log`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... дополнительные parameter, соответствующие token % в string `fmt`, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LogCritical
+  са: SDL_LogDebug
+  са: SDL_LogError
+  са: SDL_LogInfo
+  са: SDL_LogMessage
+  са: SDL_LogMessageV
+  са: SDL_LogTrace
+  са: SDL_LogVerbose
+  са: SDL_LogWarn
+
+  </details>
+
   **Реализация C:** [SDL_log.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-493)
 
   Источник: [SDL_log.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L227) · [SDL_log.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L248)
@@ -3842,6 +5493,27 @@ Skip list хранит элементы в заданном порядке ср�
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_CRITICAL.
 
   **Форма вызова `SDL_LogCritical`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... дополнительные parameter, соответствующие token % в string **fmt**, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Log
+  са: SDL_LogDebug
+  са: SDL_LogError
+  са: SDL_LogInfo
+  са: SDL_LogMessage
+  са: SDL_LogMessageV
+  са: SDL_LogTrace
+  са: SDL_LogVerbose
+  са: SDL_LogWarn
+
+  </details>
 
   **Реализация C:** [SDL_log.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-556)
 
@@ -3857,6 +5529,27 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Форма вызова `SDL_LogDebug`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... дополнительные parameter, соответствующие token % в string **fmt**, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Log
+  са: SDL_LogCritical
+  са: SDL_LogError
+  са: SDL_LogInfo
+  са: SDL_LogMessage
+  са: SDL_LogMessageV
+  са: SDL_LogTrace
+  са: SDL_LogVerbose
+  са: SDL_LogWarn
+
+  </details>
+
   **Реализация C:** [SDL_log.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-520)
 
   Источник: [SDL_log.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L297) · [SDL_log.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L319)
@@ -3871,6 +5564,27 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Форма вызова `SDL_LogInfo`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... дополнительные parameter, соответствующие token % в string **fmt**, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Log
+  са: SDL_LogCritical
+  са: SDL_LogDebug
+  са: SDL_LogError
+  са: SDL_LogMessage
+  са: SDL_LogMessageV
+  са: SDL_LogTrace
+  са: SDL_LogVerbose
+  са: SDL_LogWarn
+
+  </details>
+
   **Реализация C:** [SDL_log.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-529)
 
   Источник: [SDL_log.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L321) · [SDL_log.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L343)
@@ -3884,6 +5598,27 @@ Skip list хранит элементы в заданном порядке ср�
   Зарегистрируйте сообщение с указанной категорией и приоритетом.
 
   **Форма вызова `SDL_LogMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... дополнительные parameter, соответствующие token % в string **fmt**, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Log
+  са: SDL_LogCritical
+  са: SDL_LogDebug
+  са: SDL_LogError
+  са: SDL_LogInfo
+  са: SDL_LogMessageV
+  са: SDL_LogTrace
+  са: SDL_LogVerbose
+  са: SDL_LogWarn
+
+  </details>
 
   **Реализация C:** [SDL_log.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-565)
 
@@ -3903,6 +5638,25 @@ Skip list хранит элементы в заданном порядке ср�
   os\sdl\LogMessageV(input_category input_priority input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Log
+  са: SDL_LogCritical
+  са: SDL_LogDebug
+  са: SDL_LogError
+  са: SDL_LogInfo
+  са: SDL_LogMessage
+  са: SDL_LogTrace
+  са: SDL_LogVerbose
+  са: SDL_LogWarn
+
+  </details>
+
   **Реализация C:** [SDL_log.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-587)
 
   Источник: [SDL_log.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L444) · [SDL_log.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L466)
@@ -3916,6 +5670,27 @@ Skip list хранит элементы в заданном порядке ср�
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_TRACE.
 
   **Форма вызова `SDL_LogTrace`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... дополнительные parameter, соответствующие token % в string **fmt**, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Log
+  са: SDL_LogCritical
+  са: SDL_LogDebug
+  са: SDL_LogError
+  са: SDL_LogInfo
+  са: SDL_LogMessage
+  са: SDL_LogMessageV
+  са: SDL_LogVerbose
+  са: SDL_LogWarn
+
+  </details>
 
   **Реализация C:** [SDL_log.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-502)
 
@@ -3931,6 +5706,26 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Форма вызова `SDL_LogVerbose`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... дополнительные parameter, соответствующие token % в string **fmt**, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Log
+  са: SDL_LogCritical
+  са: SDL_LogDebug
+  са: SDL_LogError
+  са: SDL_LogInfo
+  са: SDL_LogMessage
+  са: SDL_LogMessageV
+  са: SDL_LogWarn
+
+  </details>
+
   **Реализация C:** [SDL_log.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-511)
 
   Источник: [SDL_log.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L274) · [SDL_log.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L295)
@@ -3944,6 +5739,27 @@ Skip list хранит элементы в заданном порядке ср�
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_WARN.
 
   **Форма вызова `SDL_LogWarn`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... дополнительные parameter, соответствующие token % в string **fmt**, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Log
+  са: SDL_LogCritical
+  са: SDL_LogDebug
+  са: SDL_LogError
+  са: SDL_LogInfo
+  са: SDL_LogMessage
+  са: SDL_LogMessageV
+  са: SDL_LogTrace
+  са: SDL_LogVerbose
+
+  </details>
 
   **Реализация C:** [SDL_log.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-538)
 
@@ -3977,6 +5793,15 @@ Skip list хранит элементы в заданном порядке ср�
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_cpuinfo.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fcpuinfo%2FSDL_cpuinfo.c&lang=ru#line-633)
 
   Источник: [SDL_cpuinfo.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L62) · [SDL_cpuinfo.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_cpuinfo.h#L73)
@@ -3997,6 +5822,17 @@ Skip list хранит элементы в заданном порядке ср�
   os\sdl\GetLogPriority(input_category)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetLogPriority
+
+  </details>
+
   **Реализация C:** [SDL_log.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-238)
 
   Источник: [SDL_log.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L174) · [SDL_log.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L186)
@@ -4014,6 +5850,19 @@ Skip list хранит элементы в заданном порядке ср�
   ```lm2
   os\sdl\SetLogPriority(input_category input_priority)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetLogPriority
+  са: SDL_ResetLogPriorities
+  са: SDL_SetLogPriorities
+
+  </details>
 
   **Реализация C:** [SDL_log.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-206)
 
@@ -4035,6 +5884,23 @@ Skip list хранит элементы в заданном порядке ср�
   os\sdl\SetLogPriorityPrefix(input_priority input_prefix)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По умолчанию SDL_LOG_PRIORITY_INFO и ниже не имеют префикса, а SDL_LOG_PRIORITY_WARN и выше имеют префикс, показывающий их приоритет, например.
+  "WARNING: ".
+
+  Эта function создает копию своего строкового argument **prefix**, поэтому нет необходимости сохранять значение **prefix** живым после возврата вызова.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetLogPriorities
+  са: SDL_SetLogPriority
+
+  </details>
+
   **Реализация C:** [SDL_log.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-464)
 
   Источник: [SDL_log.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L202) · [SDL_log.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L225)
@@ -4054,6 +5920,18 @@ Skip list хранит элементы в заданном порядке ср�
   ```lm2
   os\sdl\ClearError()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetError
+  са: SDL_SetError
+
+  </details>
 
   **Реализация C:** [SDL_error.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=ru#line-102)
 
@@ -4075,6 +5953,30 @@ Skip list хранит элементы в заданном порядке ср�
   os\sdl\GetError()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перед вызовом SDL_GetError() может возникнуть несколько ошибок.
+  Возвращается только последняя ошибка.
+
+  Сообщение применимо только в том случае, если function SDL сообщила об ошибке.
+  Вы должны проверить return value вызовов function SDL, чтобы определить, когда правильно вызывать SDL_GetError(). Вам *не* следует использовать результаты SDL_GetError(), чтобы определить, произошла ли ошибка! Иногда SDL устанавливает string ошибки даже при сообщении об успехе.
+
+  SDL *не* очищает string ошибки для успешных вызовов API. Вы *должны* проверить return value на предмет сбоев, прежде чем предположить, что string ошибки применима.
+
+  string ошибок задаются для каждого thread, поэтому ошибка, установленная в другом thread, не будет мешать работе текущего thread.
+
+  return value представляет собой локальную string thread, которая будет оставаться допустимой до тех пор, пока не будет изменена string ошибки текущего thread. Вызывающий должен сделать копию, если значение потребуется после следующего вызова SDL API .
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ClearError
+  са: SDL_SetError
+
+  </details>
+
   **Реализация C:** [SDL_error.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=ru#line-83)
 
   Источник: [SDL_error.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L123) · [SDL_error.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L158)
@@ -4088,6 +5990,27 @@ Skip list хранит элементы в заданном порядке ср�
   Зарегистрируйте сообщение с помощью SDL_LOG_PRIORITY_ERROR.
 
   **Форма вызова `SDL_LogError`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ... дополнительные parameter, соответствующие token % в string **fmt**, если таковые имеются.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Log
+  са: SDL_LogCritical
+  са: SDL_LogDebug
+  са: SDL_LogInfo
+  са: SDL_LogMessage
+  са: SDL_LogMessageV
+  са: SDL_LogTrace
+  са: SDL_LogVerbose
+  са: SDL_LogWarn
+
+  </details>
 
   **Реализация C:** [SDL_log.c:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-547)
 
@@ -4109,6 +6032,17 @@ Skip list хранит элементы в заданном порядке ср�
   os\sdl\OutOfMemory()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function не распределяет memory.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_error.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_error.c&lang=ru#line-113)
 
   Источник: [SDL_error.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L110) · [SDL_error.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_error.h#L121)
@@ -4129,6 +6063,18 @@ Skip list хранит элементы в заданном порядке ср�
   os\sdl\GetDefaultLogOutputFunction()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetLogOutputFunction
+  са: SDL_GetLogOutputFunction
+
+  </details>
+
   **Реализация C:** [SDL_log.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-812)
 
   Источник: [SDL_log.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L487) · [SDL_log.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L500)
@@ -4146,6 +6092,18 @@ Skip list хранит элементы в заданном порядке ср�
   ```lm2
   os\sdl\GetLogOutputFunction(input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetDefaultLogOutputFunction
+  са: SDL_SetLogOutputFunction
+
+  </details>
 
   **Реализация C:** [SDL_log.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-817)
 
@@ -4165,6 +6123,20 @@ Skip list хранит элементы в заданном порядке ср�
   os\sdl\ResetLogPriorities()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вызывается SDL_Quit().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetLogPriorities
+  са: SDL_SetLogPriority
+
+  </details>
+
   **Реализация C:** [SDL_log.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-376)
 
   Источник: [SDL_log.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L188) · [SDL_log.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L200)
@@ -4183,6 +6155,18 @@ Skip list хранит элементы в заданном порядке ср�
   os\sdl\SetLogOutputFunction(input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetDefaultLogOutputFunction
+  са: SDL_GetLogOutputFunction
+
+  </details>
+
   **Реализация C:** [SDL_log.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-831)
 
   Источник: [SDL_log.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L519) · [SDL_log.h:532](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_log.h#L532)
@@ -4200,6 +6184,18 @@ Skip list хранит элементы в заданном порядке ср�
   ```lm2
   os\sdl\SetLogPriorities(input_priority)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ResetLogPriorities
+  са: SDL_SetLogPriority
+
+  </details>
 
   **Реализация C:** [SDL_log.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_log.c&lang=ru#line-190)
 
@@ -4359,6 +6355,13 @@ Skip list хранит элементы в заданном порядке ср�
   ```lm2
   os\gb\dll_load(input_filepath)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  DLL Обработка
+
+  </details>
 
   **Реализация в заголовке — варианты исходников:** [gb.h:8657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8657) · [gb.h:8665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8665)
 
@@ -4569,6 +6572,13 @@ Skip list хранит элементы в заданном порядке ср�
   ```lm2
   os\gb\rdtsc()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Время
+
+  </details>
 
   **Реализация в заголовке — варианты исходников:** [gb.h:8683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8683) · [gb.h:8685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8685) · [gb.h:8691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8691) · [gb.h:8697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8697)
 
@@ -4946,6 +6956,17 @@ Skip list хранит элементы в заданном порядке ср�
 
   **Форма вызова `apr_ldap_rebind_add`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function создает запись перекрестной ссылки для указанного соединения ldap. callback повторной привязки будет искать это соединение ldap, чтобы получить bindDN и bindPW для использования в любых привязках во время отслеживания рефералов.
+
+  Эта function добавит callback к переданному handle LDAP.
+
+  В пуле регистрируется очистка, позволяющая удалить эту запись при удалении пула. В качестве альтернативы можно вызвать apr_ldap_rebind_remove() для явного удаления записи по желанию.
+
+  </details>
+
   **Реализация C — варианты исходников:** [apr_ldap_rebind.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_rebind.c&lang=ru#line-98) · [apr_ldap_stub.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_stub.c&lang=ru#line-126)
 
   Источник: [apr_ldap_rebind.h:54](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L54) · [apr_ldap_rebind.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_ldap_rebind.h#L75)
@@ -4959,6 +6980,15 @@ Skip list хранит элементы в заданном порядке ср�
   APR LDAP rebind_remove function
 
   **Форма вызова `apr_ldap_rebind_remove`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function удаляет запись перекрестной ссылки повторной привязки для указанного соединения ldap.
+
+  Если эта function не удалена явно, она будет вызываться автоматически при очистке пула.
+
+  </details>
 
   **Реализация C — варианты исходников:** [apr_ldap_rebind.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_rebind.c&lang=ru#line-156) · [apr_ldap_stub.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_stub.c&lang=ru#line-135)
 
@@ -5275,7 +7305,16 @@ Skip list хранит элементы в заданном порядке ср�
   os\apr\os_thread_current()
   ```
 
-  **Реализация C — варианты исходников:** [beos/thread.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=ru#line-112) · [netware/thread.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=ru#line-142) · [os2/thread.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=ru#line-122) · [unix/thread.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=ru#line-191) · [win32/thread.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=ru#line-210)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/thread.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=ru#line-112)
+  - [netware/thread.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=ru#line-142)
+  - [os2/thread.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=ru#line-122)
+  - [unix/thread.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=ru#line-191)
+  - [win32/thread.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=ru#line-210)
+
+  </details>
 
   Источник: [apr_portable.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L335) · [apr_portable.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L338)
 
@@ -5307,7 +7346,16 @@ Skip list хранит элементы в заданном порядке ср�
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-  **Реализация C — варианты исходников:** [beos/thread.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=ru#line-117) · [netware/thread.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=ru#line-147) · [os2/thread.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=ru#line-196) · [unix/thread.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=ru#line-196) · [win32/thread.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=ru#line-271)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/thread.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=ru#line-117)
+  - [netware/thread.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=ru#line-147)
+  - [os2/thread.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=ru#line-196)
+  - [unix/thread.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=ru#line-196)
+  - [win32/thread.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=ru#line-271)
+
+  </details>
 
   Источник: [apr_portable.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L340) · [apr_portable.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L346)
 
@@ -5325,7 +7373,16 @@ Skip list хранит элементы в заданном порядке ср�
   os\apr\os_thread_get(input_thethd input_thd)
   ```
 
-  **Реализация C — варианты исходников:** [beos/thread.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=ru#line-177) · [netware/thread.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=ru#line-211) · [os2/thread.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=ru#line-175) · [unix/thread.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=ru#line-279) · [win32/thread.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=ru#line-230)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/thread.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=ru#line-177)
+  - [netware/thread.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=ru#line-211)
+  - [os2/thread.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=ru#line-175)
+  - [unix/thread.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=ru#line-279)
+  - [win32/thread.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=ru#line-230)
+
+  </details>
 
   Источник: [apr_portable.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L300) · [apr_portable.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L305)
 
@@ -5343,7 +7400,16 @@ Skip list хранит элементы в заданном порядке ср�
   os\apr\os_thread_put(input_thd input_thethd input_cont)
   ```
 
-  **Реализация C — варианты исходников:** [beos/thread.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=ru#line-183) · [netware/thread.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=ru#line-221) · [os2/thread.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=ru#line-183) · [unix/thread.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=ru#line-286) · [win32/thread.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=ru#line-240)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/thread.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthread.c&lang=ru#line-183)
+  - [netware/thread.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthread.c&lang=ru#line-221)
+  - [os2/thread.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthread.c&lang=ru#line-183)
+  - [unix/thread.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthread.c&lang=ru#line-286)
+  - [win32/thread.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthread.c&lang=ru#line-240)
+
+  </details>
 
   Источник: [apr_portable.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L316) · [apr_portable.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L322)
 
@@ -5361,7 +7427,16 @@ Skip list хранит элементы в заданном порядке ср�
   os\apr\os_threadkey_get(input_thekey input_key)
   ```
 
-  **Реализация C — варианты исходников:** [beos/threadpriv.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthreadpriv.c&lang=ru#line-162) · [netware/threadpriv.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthreadpriv.c&lang=ru#line-82) · [os2/threadpriv.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthreadpriv.c&lang=ru#line-69) · [unix/threadpriv.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthreadpriv.c&lang=ru#line-93) · [win32/threadpriv.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthreadpriv.c&lang=ru#line-80)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/threadpriv.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthreadpriv.c&lang=ru#line-162)
+  - [netware/threadpriv.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthreadpriv.c&lang=ru#line-82)
+  - [os2/threadpriv.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthreadpriv.c&lang=ru#line-69)
+  - [unix/threadpriv.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthreadpriv.c&lang=ru#line-93)
+  - [win32/threadpriv.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthreadpriv.c&lang=ru#line-80)
+
+  </details>
 
   Источник: [apr_portable.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L308) · [apr_portable.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L313)
 
@@ -5379,7 +7454,16 @@ Skip list хранит элементы в заданном порядке ср�
   os\apr\os_threadkey_put(input_key input_thekey input_cont)
   ```
 
-  **Реализация C — варианты исходников:** [beos/threadpriv.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthreadpriv.c&lang=ru#line-168) · [netware/threadpriv.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthreadpriv.c&lang=ru#line-89) · [os2/threadpriv.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthreadpriv.c&lang=ru#line-75) · [unix/threadpriv.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthreadpriv.c&lang=ru#line-100) · [win32/threadpriv.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthreadpriv.c&lang=ru#line-87)
+  <details>
+  <summary>Реализация C — варианты исходников (5)</summary>
+
+  - [beos/threadpriv.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fbeos%2Fthreadpriv.c&lang=ru#line-168)
+  - [netware/threadpriv.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fnetware%2Fthreadpriv.c&lang=ru#line-89)
+  - [os2/threadpriv.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fos2%2Fthreadpriv.c&lang=ru#line-75)
+  - [unix/threadpriv.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Funix%2Fthreadpriv.c&lang=ru#line-100)
+  - [win32/threadpriv.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fthreadproc%2Fwin32%2Fthreadpriv.c&lang=ru#line-87)
+
+  </details>
 
   Источник: [apr_portable.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L326) · [apr_portable.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_portable.h#L332)
 
@@ -6063,6 +8147,13 @@ Skip list хранит элементы в заданном порядке ср�
   os\gb\char_to_lower(input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Символьные function
+
+  </details>
+
   **Реализация в заголовке:** [gb.h:6003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6003)
 
   Источник: [gb.h:1346](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1346) · [gb.h:1352](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1352)
@@ -6192,6 +8283,13 @@ Skip list хранит элементы в заданном порядке ср�
   ```lm2
   os\apr\strcasecmp(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Следующие две процедуры были пожертвованы Андреасом Фогелем для SVR4.
+
+  </details>
 
   **Реализация C:** [apr_cpystrn.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=ru#line-248)
 

@@ -41,6 +41,15 @@
   sensor\sdl\CloseSensor(input_sensor)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закройте датчик, ранее открытый с помощью SDL_OpenSensor().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_sensor.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-495)
 
   Источник: [SDL_sensor.c:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L492) · [SDL_sensor.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L290)
@@ -73,6 +82,17 @@
 
   При успехе в буфере будут значения по осям X, Y и Z. Если `ready` ложно, использовать данные как новое измерение нельзя.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Количество значений и интерпретация данных зависят от датчика.
+
+  Получить текущее состояние этого датчика
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_sensor.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-478)
 
   Источник: [SDL_sensor.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L475) · [SDL_sensor.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L275)
@@ -92,6 +112,15 @@
   ```lm2
   sensor\sdl\GetSensorFromID(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите SDL_Sensor, которому принадлежит этот идентификатор instance.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_sensor.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-368)
 
@@ -113,6 +142,15 @@
   sensor\sdl\GetSensorID(input_sensor)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите идентификатор instance для этого открытого датчика
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_sensor.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-460)
 
   Источник: [SDL_sensor.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L457) · [SDL_sensor.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L264)
@@ -132,6 +170,15 @@
   ```lm2
   sensor\sdl\GetSensorName(input_sensor)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите понятное имя этого датчика
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_sensor.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-406)
 
@@ -153,6 +200,17 @@
   sensor\sdl\GetSensorNameForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо датчиков.
+
+  Получить зависящее от реализации имя датчика
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_sensor.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-245)
 
   Источник: [SDL_sensor.c:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L242) · [SDL_sensor.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L161)
@@ -172,6 +230,15 @@
   ```lm2
   sensor\sdl\GetSensorNonPortableType(input_sensor)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите type этого датчика, зависящий от платформы.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_sensor.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-442)
 
@@ -193,6 +260,15 @@
   sensor\sdl\GetSensorNonPortableTypeForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо датчиков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_sensor.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-275)
 
   Источник: [SDL_sensor.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L186) · [SDL_sensor.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L197)
@@ -212,6 +288,13 @@
   ```lm2
   sensor\sdl\GetSensorProperties(input_sensor)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_sensor.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-385)
 
@@ -233,6 +316,15 @@
   sensor\sdl\GetSensorType(input_sensor)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Узнать type этого датчика
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_sensor.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-424)
 
   Источник: [SDL_sensor.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L421) · [SDL_sensor.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L243)
@@ -252,6 +344,15 @@
   ```lm2
   sensor\sdl\GetSensorTypeForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно вызвать до открытия каких-либо датчиков.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_sensor.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-260)
 
@@ -273,6 +374,13 @@
   sensor\sdl\GetSensors(input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_sensor.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-177)
 
   Источник: [SDL_sensor.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L148) · [SDL_sensor.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L159)
@@ -293,6 +401,17 @@
   sensor\sdl\OpenSensor(input_instance_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Откройте датчик для использования — index, передаваемый в качестве argument, относится к N-му датчику в системе.  Этот index представляет собой значение, которое будет идентифицировать этот датчик в будущих событиях датчика.
+
+  Эта function возвращает идентификатор датчика или NULL, если произошла ошибка.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_sensor.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-297)
 
   Источник: [SDL_sensor.c:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L290) · [SDL_sensor.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L199)
@@ -310,6 +429,17 @@
   ```lm2
   sensor\sdl\UpdateSensors()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это автоматически вызывается event loop, если события датчика включены.
+
+  Это необходимо вызвать из thread, который инициализировал подсистему датчика.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_sensor.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=ru#line-602)
 
@@ -1090,6 +1220,14 @@
   sensor\fusion\FusionQuaternionToEuler(input_q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Кватернионы и последовательности вращения Джека Б. Койперса, ISBN 0-691-10298-8,
+  , страница 168.
+
+  </details>
+
   **Реализация в заголовке:** [FusionMath.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-571)
 
   Источник: [FusionMath.h:562](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L562) · [FusionMath.h:571](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L571)
@@ -1109,6 +1247,14 @@
   ```lm2
   sensor\fusion\FusionQuaternionToMatrix(input_q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Кватернионы и последовательности вращения Джека Б. Койперса, ISBN 0-691-10298-8,
+  , страница 168. Матрица представляет собой транспонирование той, что показана в книге.
+
+  </details>
 
   **Реализация в заголовке:** [FusionMath.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=ru#line-539)
 

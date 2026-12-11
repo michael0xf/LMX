@@ -42,6 +42,17 @@
   code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает количество bit, записанных в закодированные. Если это число не кратно 8, то оно занимает дополнительный byte.
+
+  сдвиг старшего bit каждый раз, один byte за раз регистр сдвига занимает последний bit справа, сдвигает влево поли записывается в том же порядке, просто & сообщение mask с поли
+
+  предположим, что закодированная длина достаточно велика?
+
+  </details>
+
   **Реализация C:** [encode.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-14)
 
   Источник: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/encode.c#L9) · [correct.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L62)
@@ -117,6 +128,17 @@
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  закодированная длина должна быть не менее msg_length + длина четности в byte
+
+  Допустимо, чтобы сообщение и закодировано были одним и тем же pointer. В этом случае byte четности будут записаны после окончания byte сообщения.
+
+  Эта function возвращает количество записанных в закодированные byte.
+
+  </details>
 
   **Реализация C:** [encode.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=ru#line-3)
 
@@ -209,6 +231,20 @@ OddBitCount:
   code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  num_encoded_bits должен содержать длину, закодированную в *bit*.
+  Это значение не обязательно должно быть кратным 8. Однако оно должно быть кратно inv_rate, использованному для создания instance conv.
+
+  Эта function записывает результат в файл msg, который должен быть достаточно большим, чтобы вместить декодированное сообщение. Хороший консервативный размер для этого buffer — это количество закодированных bit, умноженное на скорость кода, например для кода тарифа 1/2  разделите на 2. Затем это значение следует преобразовать в byte, чтобы найти правильную длину сообщения.
+
+  Эта function возвращает количество byte, записанных в msg. В случае неудачи возвращается -1.
+
+  выполнить декодирование Витерби с помощью жесткого декодера
+
+  </details>
+
   **Реализация C:** [decode.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-294)
 
   Источник: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/decode.c#L292) · [correct.h:76](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L76)
@@ -226,6 +262,18 @@ OddBitCount:
   ```lm2
   code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  num_encoded_bits должен содержать длину, закодированную в *bit*.
+  Это значение не обязательно должно быть кратным 8. Однако оно должно быть кратно inv_rate, использованному для создания instance conv.
+
+  Эта function записывает результат в файл msg, который должен быть достаточно большим, чтобы вместить декодированное сообщение. Хороший консервативный размер для этого buffer — это количество закодированных bit, умноженное на скорость кода, например для кода тарифа 1/2  разделите на 2. Затем это значение следует преобразовать в byte, чтобы найти правильную длину сообщения.
+
+  Эта function возвращает количество byte, записанных в msg. В случае неудачи возвращается -1.
+
+  </details>
 
   **Реализация C:** [decode.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-309)
 
@@ -291,6 +339,17 @@ OddBitCount:
 
   При вызове `run` получим значение типа `native_ssize_t`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В большинстве случаев, если блок слишком поврежден, эта function вернет -1 и не выполнит декодирование. Возможно, но маловероятно, что payload, записанные в msg, будут содержать ошибки, когда эта function возвращает положительное значение.
+
+  msg должно быть достаточно длинным, чтобы содержать декодированную payload для этого закодированного блока.
+
+  Эта function возвращает положительное количество byte, записанных в msg, если оно декодировано, или -1, если произошла ошибка.
+
+  </details>
+
   **Реализация C:** [decode.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-299)
 
   Источник: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L220) · [correct.h:235](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L235)
@@ -308,6 +367,22 @@ OddBitCount:
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для успешного декодирования количество (num_erasures + 2*num_errors)  должно быть меньше num_roots.
+
+  erasure_locations ) должно содержать элементы erasure_length.
+  erasure_length не должен превышать количество byte четности, закодированных в этом блоке.
+
+  В большинстве случаев, если блок слишком поврежден, эта function вернет -1 и не выполнит декодирование. Возможно, но маловероятно, что payload, записанные в msg, будут содержать ошибки, когда эта function возвращает положительное значение.
+
+  msg должно быть достаточно длинным, чтобы содержать декодированную payload для этого закодированного блока.
+
+  Эта function возвращает положительное количество byte, записанных в msg, если оно декодировалось, или -1, если произошла ошибка.
+
+  </details>
 
   **Реализация C:** [decode.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-381)
 
@@ -587,6 +662,13 @@ OddBitCount:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Курс 1/2, k = 7
+
+  </details>
+
   **Реализация C:** [fec_shim.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-162)
 
   Источник: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L161) · [fec_shim.h:39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L39)
@@ -741,6 +823,13 @@ OddBitCount:
   code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если этот вызов успешен, он возвращает pointer, отличный от NULL.
+
+  </details>
+
   **Реализация C:** [convolutional.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-34)
 
   Источник: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L36) · [correct.h:44](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L44)
@@ -774,6 +863,15 @@ OddBitCount:
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот блок может восстанавливать поврежденные byte. Он может обрабатывать до num_roots/2 byte, поврежденных, и при этом восстанавливать закодированную payload. Однако использование большего количества num_roots добавляет больше накладных расходов на четность и существенно увеличивает время вычислений для декодирования.
+
+  primitive_polynomial должно быть одним из заданных значений в этом файле. Разумные значения для first_consecutive_root и generator_root_gap — 1 и 1. Не все комбинации значений создают действительные коды.
+
+  </details>
 
   **Реализация C:** [reed-solomon.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=ru#line-14)
 

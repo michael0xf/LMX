@@ -169,7 +169,7 @@ For `[]int: nums [0 1 2 3 4 5 6]`:
 | `nums[::0]` | `SequenceStep` |
 | `nums[-1]` | Invalid scalar index; not the last element |
 
-[Complete examples](examples/expression_slices/README.md) have sources and expected outcomes. [Executable tests](validation/ternary_slices_reference_test.py) compare 7371 length/bounds/step vectors against Python, then separately check omission, effects, laziness, reference identity, overlap and colon contexts. Their [report](validation/ternary_slices_reference_report.json) distinguishes these host-model checks from LMX runtime acceptance.
+[Complete examples](examples/expression_slices/README.md) cover omitted bounds, positive and negative steps, lazy evaluation, and assignment to overlapping slices. Sources include expected results; the [checks](validation/ternary_slices_reference_test.py) and [report](validation/ternary_slices_reference_report.json) provide individual cases.
 
 <a id="receiver-algorithms"></a>
 ## 8. Receiver bodies and implementation boundaries

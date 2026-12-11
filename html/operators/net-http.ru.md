@@ -56,6 +56,18 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_execute(input_parser input_data input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если какой-либо из `llhttp_data_cb` возвращает errno, не равный `HPE_OK` - синтаксический анализ прерывается, и такая errno возвращается из `llhttp_execute()`. Если `HPE_PAUSED` использовался как ошибка, выполнение можно возобновить вызовом `llhttp_resume()`.
+
+  В особом случае запроса/ответа CONNECT/Upgrade `HPE_PAUSED_UPGRADE` возвращается после полного анализа запроса/ответа. Если пользователь желает продолжить анализ, ему необходимо вызвать `llhttp_resume_after_upgrade()`.
+
+  примечание: если эта function когда-либо вернет ошибку type, не связанную с паузой, она продолжится.
+  возвращать одну и ту же ошибку при каждом последующем вызове до тех пор, пока не будет вызван `llhttp_init()`.
+
+  </details>
+
   **Реализация C:** [api.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-125)
 
   Источник: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L662) · [llhttp.h:679](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679)
@@ -161,6 +173,15 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно `llhttp` выдает ошибку, если `Transfer-Encoding` присутствует вместе с `Content-Length`. Эта ошибка важна для предотвращения контрабанды запросов HTTP, но может быть менее желательной для небольшого количества случаев, связанных с устаревшими серверами.
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы подвергнетесь атакам с контрабандой запросов. используйте WITH осторожно!**
+
+  </details>
+
   **Реализация C:** [api.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-246)
 
   Источник: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L783) · [llhttp.h:795](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795)
@@ -178,6 +199,18 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  RFC 9110  описывает NULL, CR  и LF как 'dangerous' и говорит, что они должны быть отклонены, в то время как другие управляющие символы - это просто 'invalid' и не рекомендуются, они явно разрешены другими стандартами (например, WHATWG Fetch) и на удивление широко используются в сети.
+
+  Этот flag разрешает использовать эти «недопустимые, но распространенные» символы, стремясь максимизировать совместимость, не допуская каких-либо потенциально опасных сценариев.
+
+  В отличие от `llhttp_set_lenient_headers()`, это не включает никаких других
+  потенциально небезопасное поведение (например, допущение пробелов перед двоеточиями или после начальной строки).
+
+  </details>
 
   **Реализация C:** [api.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-319)
 
@@ -197,6 +230,15 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Мягкий синтаксический анализ отключает проверки token значений заголовков, расширяя поддержку протокола llhttp для клиентов/серверов, не соответствующих требованиям. Никакой `HPE_INVALID_HEADER_TOKEN` не будет возникать для неправильных значений заголовка, когда щадящий синтаксический анализ — "on".
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы подвергнетесь атакам с контрабандой запросов. используйте WITH осторожно!**
+
+  </details>
+
   **Реализация C:** [api.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-237)
 
   Источник: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L769) · [llhttp.h:780](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780)
@@ -214,6 +256,16 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно `llhttp` выдает ошибку, когда после данных фрагмента CRLF отсутствует перед запуском нового фрагмента.
+  С этим flag новый чанк может начаться сразу после предыдущего.
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы подвергнетесь атакам с контрабандой запросов. используйте WITH осторожно!**
+
+  </details>
 
   **Реализация C:** [api.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-295)
 
@@ -245,6 +297,16 @@ Execute продвигает разбор, а запросы состояния 
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно `llhttp` выдает ошибку, если после размера фрагмента следует один или несколько пробелов вместо CRLF или `;`.
+  С этим flag эта проверка отключена.
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы подвергнетесь атакам с контрабандой запросов. используйте WITH осторожно!**
+
+  </details>
 
   **Реализация C:** [api.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-311)
 
@@ -322,6 +384,13 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_init(input_parser input_type input_settings)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: lifetime `settings` должно быть как минимум таким же, как lifetime `parser` здесь. На практике `settings` должна быть либо статической переменной, либо быть выделена с помощью `malloc`, `new`, etc.
+
+  </details>
 
   **Реализация C:** [api.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-33)
 
@@ -447,6 +516,13 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_get_error_pos(input_parser)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание: этот method может быть полезен для подсчета количества проанализированных byte.
+
+  </details>
+
   **Реализация C:** [api.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-203)
 
   Источник: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L749) · [llhttp.h:755](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755)
@@ -465,6 +541,13 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_get_error_reason(input_parser)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. callback пользователя должен установить причину ошибки при возврате ошибки. Подробности см. в `llhttp_set_error_reason()`.
+
+  </details>
+
   **Реализация C:** [api.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-193)
 
   Источник: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L733) · [llhttp.h:739](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739)
@@ -482,6 +565,13 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. error code `HPE_USER` может быть полезен при callback пользователя.
+
+  </details>
 
   **Реализация C:** [api.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-198)
 
@@ -522,6 +612,13 @@ Execute продвигает разбор, а запросы состояния 
 
   При вызове `run` получим значение типа `llhttp_errno_t`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запросы без `Content-Length` и других сообщений могут потребовать обработки всех входящих byte как части тела, вплоть до последнего byte соединения. Этот method вызовет callback `on_message_complete()`, если запрос был безопасно завершен. В противном случае будет возвращен error code.
+
+  </details>
+
   **Реализация C:** [api.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-135)
 
   Источник: [llhttp.h:681](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L681) · [llhttp.h:690](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690)
@@ -539,6 +636,13 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_pause(input_parser)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Важно: не вызывайте это из callback пользователя! callback пользователя должны возвращать `HPE_PAUSED`, если требуется пауза.
+
+  </details>
 
   **Реализация C:** [api.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-160)
 
@@ -558,6 +662,13 @@ Execute продвигает разбор, а запросы состояния 
   net\http\llhttp\llhttp_resume(input_parser)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите это только в том случае, если `llhttp_execute()` возвращает `HPE_PAUSED`.
+
+  </details>
+
   **Реализация C:** [api.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-170)
 
   Источник: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L713) · [llhttp.h:719](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719)
@@ -575,6 +686,13 @@ Execute продвигает разбор, а запросы состояния 
   ```lm2
   net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите это, только если `llhttp_execute()` возвращает `HPE_PAUSED_UPGRADE`.
+
+  </details>
 
   **Реализация C:** [api.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-179)
 
@@ -737,6 +855,16 @@ HttpSeries:
   net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно `llhttp` выдает ошибку при получении дополнительных неожиданных данных, если сообщение содержит заголовок `Connection` со значением `close`.
+  С этим flag лишние данные будут удалены без возникновения ошибки.
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы подвергнетесь атакам с отравлением. используйте WITH осторожно!**
+
+  </details>
+
   **Реализация C:** [api.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-279)
 
   Источник: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L840) · [llhttp.h:851](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851)
@@ -754,6 +882,15 @@ HttpSeries:
   ```lm2
   net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно `llhttp` выдает ошибку (в строгом режиме) или отбрасывает (в свободном режиме) запрос/ответ HTTP после запроса/ответа с `Connection: close` и `Content-Length`. Это важно для предотвращения атак по отравлению cache, но может плохо взаимодействовать с устаревшими и небезопасными клиентами. С этим flag дополнительный запрос/ответ будет анализироваться нормально.
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы подвергнетесь атакам с отравлением. используйте WITH осторожно!**
+
+  </details>
 
   **Реализация C:** [api.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-255)
 
@@ -773,6 +910,16 @@ HttpSeries:
   net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно `llhttp` выдает ошибку, если LF не предшествует CR при завершении строки запроса, строки состояния, заголовков, заголовка фрагмента или данных фрагмента.
+  С этим flag для завершения таких разделов требуется только LF.
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы подвергнетесь атакам с контрабандой запросов. используйте WITH осторожно!**
+
+  </details>
+
   **Реализация C:** [api.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-303)
 
   Источник: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L865) · [llhttp.h:876](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876)
@@ -791,6 +938,16 @@ HttpSeries:
   net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно `llhttp` выдает ошибку, если за CR не следует LF при завершении строки запроса, строки состояния, заголовков или заголовка фрагмента.
+  С этим flag для завершения таких разделов требуется только CR.
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы подвергнетесь атакам с контрабандой запросов. используйте WITH осторожно!**
+
+  </details>
+
   **Реализация C:** [api.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-287)
 
   Источник: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L853) · [llhttp.h:863](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863)
@@ -808,6 +965,17 @@ HttpSeries:
   ```lm2
   net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно `llhttp` выдает ошибку, если `Transfer-Encoding` имеет значение `chunked` и другое значение после него (либо в одном заголовке, либо в нескольких заголовках, значения которых внутренне объединены с помощью `, `).
+  Спецификация требует, чтобы это надежно определяло размер тела запроса и, таким образом, предотвращало его контрабанду.
+  С этим flag дополнительное значение будет анализироваться нормально.
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы подвергнетесь атакам с контрабандой запросов. используйте WITH осторожно!**
+
+  </details>
 
   **Реализация C:** [api.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-263)
 
@@ -839,6 +1007,16 @@ HttpSeries:
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно `llhttp` выдает ошибку, если версия HTTP в строке запроса или состояния отличается от `0.9`, `1.0`, `1.1`  или `2.0`.
+  С этим flag недопустимое значение будет анализироваться обычным образом.
+
+  **Включение этого flag может создать проблему безопасности, поскольку вы разрешите неподдерживаемые версии HTTP. используйте WITH осторожно!**
+
+  </details>
 
   **Реализация C:** [api.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-271)
 

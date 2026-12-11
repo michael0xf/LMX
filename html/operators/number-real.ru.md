@@ -93,6 +93,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ноль определяется как 0 * 2^1
+
+  </details>
+
   **Реализация C:** [mpf_const_0.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=ru#line-16)
 
   Источник: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_0.c#L15) · [tomfloat.h:42](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L42)
@@ -110,6 +117,21 @@
   ```lm2
   number\real\libtomfloat\mpf_const_1pi(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_const_1pi.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=ru#line-15)
 
@@ -129,6 +151,21 @@
   number\real\libtomfloat\mpf_const_1r2(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_const_1r2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=ru#line-15)
 
   Источник: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_1r2.c#L1) · [tomfloat.h:60](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L60)
@@ -146,6 +183,21 @@
   ```lm2
   number\real\libtomfloat\mpf_const_2pi(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_const_2pi.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=ru#line-15)
 
@@ -165,6 +217,21 @@
   number\real\libtomfloat\mpf_const_2rpi(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_const_2rpi.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=ru#line-15)
 
   Источник: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_2rpi.c#L1) · [tomfloat.h:58](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L58)
@@ -182,6 +249,21 @@
   ```lm2
   number\real\libtomfloat\mpf_const_d(input_a input_d)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_const_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=ru#line-15)
 
@@ -201,6 +283,21 @@
   number\real\libtomfloat\mpf_const_e(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_const_e.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=ru#line-15)
 
   Источник: [mpf_const_e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_e.c#L1) · [tomfloat.h:48](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L48)
@@ -218,6 +315,21 @@
   ```lm2
   number\real\libtomfloat\mpf_const_l10e(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_const_l10e.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=ru#line-15)
 
@@ -237,6 +349,21 @@
   number\real\libtomfloat\mpf_const_l2e(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_const_l2e.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=ru#line-15)
 
   Источник: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_l2e.c#L1) · [tomfloat.h:50](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L50)
@@ -254,6 +381,21 @@
   ```lm2
   number\real\libtomfloat\mpf_const_le2(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_const_le2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=ru#line-15)
 
@@ -273,6 +415,21 @@
   number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_const_ln_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=ru#line-15)
 
   Источник: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_ln_d.c#L1) · [tomfloat.h:45](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L45)
@@ -290,6 +447,13 @@
   ```lm2
   number\real\libtomfloat\mpf_const_pi(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пи = 4 Арктана(1)
+
+  </details>
 
   **Реализация C:** [mpf_const_pi.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=ru#line-17)
 
@@ -309,6 +473,21 @@
   number\real\libtomfloat\mpf_const_pi2(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_const_pi2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=ru#line-15)
 
   Источник: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_pi2.c#L1) · [tomfloat.h:54](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L54)
@@ -326,6 +505,21 @@
   ```lm2
   number\real\libtomfloat\mpf_const_pi4(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_const_pi4.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=ru#line-15)
 
@@ -345,6 +539,21 @@
   number\real\libtomfloat\mpf_const_r2(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_const_r2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=ru#line-15)
 
   Источник: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_r2.c#L1) · [tomfloat.h:59](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L59)
@@ -362,6 +571,21 @@
   ```lm2
   number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_const_sqrt_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=ru#line-15)
 
@@ -415,6 +639,15 @@
   ```lm2
   number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возврат (статус, n, опыт). 'status' — статус с плавающей запятой. 'n' — это проанализированный номер.
+
+  Если (flags & BF_ATOF_EXPONENT) и если основание системы счисления не является степенью двойки, анализируемое число равно r * (*pexComponent)^radix. В противном случае *pexComponent = 0.
+
+  </details>
 
   **Реализация C:** [libbf.c:3156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3156)
 
@@ -529,6 +762,13 @@
   ```lm2
   number\real\libbf\get_int32(input_pres input_a input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
+
+  </details>
 
   **Реализация C:** [libbf.c:2552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2552)
 
@@ -1751,6 +1991,21 @@
   number\real\libtomfloat\mpf_cmp(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_cmp.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=ru#line-15)
 
   Источник: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cmp.c#L1) · [tomfloat.h:80](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L80)
@@ -1768,6 +2023,19 @@
   ```lm2
   number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_cmp_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=ru#line-15)
 
@@ -1887,6 +2155,15 @@ ComparePrecise:
   ```lm2
   number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  rnd_mode — режим округления частного. Поддерживается дополнительный режим округления BF_RND_EUCLIDIAN.
+
+  'q' — integer. 'r' округляется с помощью prec и flag (prec может быть BF_PREC_INF).
+
+  </details>
 
   **Реализация C:** [libbf.c:1751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1751)
 
@@ -2122,6 +2399,13 @@ ComparePrecise:
   number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. «Современная компьютерная арифметика» Ричарда П. Брента и Пола Циммермана, алгоритм 3.5.
+
+  </details>
+
   **Реализация C:** [libbf.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1367)
 
   Источник: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L1362) · [libbf.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L397)
@@ -2152,6 +2436,21 @@ ComparePrecise:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_abs.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=ru#line-15)
 
   Источник: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_abs.c#L1) · [tomfloat.h:62](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L62)
@@ -2169,6 +2468,21 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_add(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_add.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=ru#line-15)
 
@@ -2188,6 +2502,21 @@ ComparePrecise:
   number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_add_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=ru#line-15)
 
   Источник: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_add_d.c#L1) · [tomfloat.h:75](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L75)
@@ -2205,6 +2534,21 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_div(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_div.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=ru#line-15)
 
@@ -2224,6 +2568,21 @@ ComparePrecise:
   number\real\libtomfloat\mpf_div_2(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_div_2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=ru#line-15)
 
   Источник: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_div_2.c#L1) · [tomfloat.h:68](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L68)
@@ -2241,6 +2600,21 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_div_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=ru#line-15)
 
@@ -2260,6 +2634,13 @@ ComparePrecise:
   number\real\libtomfloat\mpf_inv(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислить 1/x по (1/sqrt(x))^2
+
+  </details>
+
   **Реализация C:** [mpf_inv.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=ru#line-16)
 
   Источник: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_inv.c#L15) · [tomfloat.h:90](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L90)
@@ -2277,6 +2658,21 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_mul(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_mul.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=ru#line-15)
 
@@ -2296,6 +2692,21 @@ ComparePrecise:
   number\real\libtomfloat\mpf_mul_2(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_mul_2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=ru#line-15)
 
   Источник: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_mul_2.c#L1) · [tomfloat.h:66](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L66)
@@ -2313,6 +2724,21 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_mul_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=ru#line-15)
 
@@ -2332,6 +2758,21 @@ ComparePrecise:
   number\real\libtomfloat\mpf_neg(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_neg.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=ru#line-15)
 
   Источник: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_neg.c#L1) · [tomfloat.h:64](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L64)
@@ -2349,6 +2790,21 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_sqr(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_sqr.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=ru#line-15)
 
@@ -2368,6 +2824,21 @@ ComparePrecise:
   number\real\libtomfloat\mpf_sub(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_sub.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=ru#line-15)
 
   Источник: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sub.c#L1) · [tomfloat.h:70](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L70)
@@ -2385,6 +2856,21 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_sub_d.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=ru#line-15)
 
@@ -2461,6 +2947,15 @@ ComparePrecise:
   ```lm2
   number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  rnd_mode — режим округления частного. Поддерживается дополнительный режим округления BF_RND_EUCLIDIAN.
+
+  'q' — integer. 'r' округляется с помощью prec и flag (prec может быть BF_PREC_INF).
+
+  </details>
 
   **Реализация C:** [libbf.c:6931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6931)
 
@@ -2765,6 +3260,13 @@ ComparePrecise:
   number\real\libbf\rint(input_r input_rnd_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  преобразовать в integer (бесконечная точность)
+
+  </details>
+
   **Реализация C:** [libbf.c:2318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2318)
 
   Источник: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.c#L2317) · [libbf.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libbf/libbf.h#L298)
@@ -2867,6 +3369,21 @@ ComparePrecise:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_normalize.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=ru#line-15)
 
   Источник: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize.c#L1) · [tomfloat.h:37](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L37)
@@ -2884,6 +3401,19 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_normalize_to.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=ru#line-15)
 
@@ -3024,6 +3554,21 @@ ComparePrecise:
   number\real\libtomfloat\mpf_acos(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_acos.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=ru#line-15)
 
   Источник: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_acos.c#L1) · [tomfloat.h:97](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L97)
@@ -3042,6 +3587,21 @@ ComparePrecise:
   number\real\libtomfloat\mpf_asin(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_asin.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=ru#line-15)
 
   Источник: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_asin.c#L1) · [tomfloat.h:98](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L98)
@@ -3059,6 +3619,13 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_atan(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
+
+  </details>
 
   **Реализация C:** [mpf_atan.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=ru#line-17)
 
@@ -3090,6 +3657,13 @@ ComparePrecise:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  используя cos x == \sum_{n=0}^{\infty} ((-1)^n/(2n)) * x^2n
+
+  </details>
+
   **Реализация C:** [mpf_cos.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=ru#line-16)
 
   Источник: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cos.c#L15) · [tomfloat.h:93](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L93)
@@ -3108,6 +3682,13 @@ ComparePrecise:
   number\real\libtomfloat\mpf_sin(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  используя sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)) * x^(2n+1)
+
+  </details>
+
   **Реализация C:** [mpf_sin.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=ru#line-16)
 
   Источник: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_sin.c#L15) · [tomfloat.h:95](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L95)
@@ -3125,6 +3706,13 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_tan(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  tan = sin/cos, возможно, исправим это позже
+
+  </details>
 
   **Реализация C:** [mpf_tan.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=ru#line-16)
 
@@ -3290,6 +3878,13 @@ ComparePrecise:
   number\real\libtomfloat\mpf_exp(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислите b = e^a, используя e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
+
+  </details>
+
   **Реализация C:** [mpf_exp.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=ru#line-17)
 
   Источник: [mpf_exp.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_exp.c#L16) · [tomfloat.h:85](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L85)
@@ -3307,6 +3902,13 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_invsqrt(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  используя method Ньютонов, мы имеем 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
+
+  </details>
 
   **Реализация C:** [mpf_invsqrt.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=ru#line-16)
 
@@ -3338,6 +3940,15 @@ ComparePrecise:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используя приближение Ньютона y1 = y - (e^y - x)/e^y
+
+  Который быстро сходится, и мы можем повторно использовать e^y, поэтому вычисляем его только один раз за цикл.
+
+  </details>
+
   **Реализация C:** [mpf_ln.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=ru#line-22)
 
   Источник: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_ln.c#L15) · [tomfloat.h:88](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
@@ -3356,6 +3967,13 @@ ComparePrecise:
   number\real\libtomfloat\mpf_pow(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  у нас есть e^x, так почему бы не написать a^b как e^(lna * b);-) w00t w00t
+
+  </details>
+
   **Реализация C:** [mpf_pow.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=ru#line-16)
 
   Источник: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_pow.c#L15) · [tomfloat.h:87](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L87)
@@ -3373,6 +3991,13 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_sqrt(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислить, используя sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
+
+  </details>
 
   **Реализация C:** [mpf_sqrt.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=ru#line-16)
 
@@ -3680,6 +4305,19 @@ ComparePrecise:
   number\real\libtomfloat\mpf_clear(input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_clear.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=ru#line-15)
 
   Источник: [mpf_clear.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_clear.c#L1) · [tomfloat.h:27](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L27)
@@ -3710,6 +4348,19 @@ ComparePrecise:
   number\real\libtomfloat\mpf_copy(input_src input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_copy.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=ru#line-15)
 
   Источник: [mpf_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_copy.c#L1) · [tomfloat.h:34](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L34)
@@ -3727,6 +4378,19 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_exch(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_exch.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=ru#line-15)
 
@@ -3746,6 +4410,21 @@ ComparePrecise:
   number\real\libtomfloat\mpf_init(input_a input_radix)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat, библиотека операций с плавающей запятой многократной точности
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
+
   **Реализация C:** [mpf_init.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=ru#line-15)
 
   Источник: [mpf_init.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_init.c#L1) · [tomfloat.h:25](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L25)
@@ -3763,6 +4442,19 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_init_copy(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_init_copy.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=ru#line-15)
 
@@ -3793,6 +4485,19 @@ ComparePrecise:
   ```lm2
   number\real\libtomfloat\mpf_iterations(input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LibTomFloat — это библиотека, которая обеспечивает арифметические операции с плавающей запятой многократной точности, а также тригонометрические функции.
+
+  Для этой библиотеки требуется установка общедоступной библиотеки LibTomMath.
+
+  Эта библиотека бесплатна для всех целей без каких-либо явных гарантий ее работы.
+
+  Том Сен-Дени, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+  </details>
 
   **Реализация C:** [mpf_iterations.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=ru#line-15)
 

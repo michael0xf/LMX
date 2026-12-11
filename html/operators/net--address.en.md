@@ -99,6 +99,28 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   net\apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Any of the following strings are accepted:
+  8080                  (just the port number)
+  www.apache.org        (just the hostname)
+  www.apache.org:8080   (hostname and port number)
+  [fe80::1]:80          (IPv6 numeric address string only)
+  [fe80::1%eth0]        (IPv6 numeric address string and scope id)
+
+  Invalid strings:
+  (empty string)
+  [abc]                 (not valid IPv6 numeric address string)
+  abc:65536             (invalid port number)
+
+  If scope id shouldn't be allowed, check for scope_id != NULL in
+  addition to checking the return code.  If addr/hostname should be
+  required, check for addr == NULL in addition to checking the
+  return code.
+
+  </details>
+
   **C implementation:** [sockaddr.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-250)
 
   Source: [apr_network_io.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L483) · [apr_network_io.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L513)
@@ -116,6 +138,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   ```lm2
   net\apr\sockaddr_equal(input_addr1 input_addr2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The return value will be non-zero if the addresses
+  are equivalent.
+
+  </details>
 
   **C implementation:** [sockaddr.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-949)
 
@@ -220,6 +250,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The return value will be non-zero if the address is
+  initialized and is the wildcard address.
+
+  </details>
 
   **C implementation:** [sockaddr.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=en#line-968)
 
@@ -689,6 +727,13 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: the addresses in the ARP table are in network order!
+
+  </details>
+
   **C implementation:** [etharp.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-584)
 
   Source: [etharp.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/etharp.c#L572) · [etharp.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/etharp.h#L78)
@@ -706,6 +751,15 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   ```lm2
   net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function may be used to send a response sometime after receiving the
+  packet for which this response is meant. The provided source and destination
+  addresses are used primarily to retain their zone information.
+
+  </details>
 
   **C implementation:** [icmp6.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-273)
 
@@ -726,6 +780,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   ```lm2
   net\lwip\inet_chksum(input_dataptr input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calculates the Internet checksum over a portion of memory. Used primarily for IP
+  and ICMP.
+
+  </details>
 
   **C implementation:** [inet_chksum.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-555)
 
@@ -767,6 +829,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calculates the IPv4 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
+  IP addresses are expected to be in network byte order.
+
+  </details>
+
   **C implementation:** [inet_chksum.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-310)
 
   Source: [inet_chksum.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L297) · [inet_chksum.h:81](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L81)
@@ -786,6 +856,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   ```lm2
   net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calculates the IPv4 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
+  IP addresses are expected to be in network byte order.
+
+  </details>
 
   **C implementation:** [inet_chksum.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-456)
 
@@ -807,6 +885,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calculates the IPv4 or IPv6 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
+  IP addresses are expected to be in network byte order.
+
+  </details>
+
   **C implementation:** [inet_chksum.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-379)
 
   Source: [inet_chksum.c:366](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L366) · [inet_chksum.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L95)
@@ -827,6 +913,13 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calculates the IPv4 or IPv6 pseudo Internet checksum used by TCP and UDP for a pbuf chain.
+
+  </details>
+
   **C implementation:** [inet_chksum.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-526)
 
   Source: [inet_chksum.c:514](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L514) · [inet_chksum.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L97)
@@ -846,6 +939,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   ```lm2
   net\lwip\ipaddr_addr(input_cp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Ascii internet address interpretation routine.
+  The value returned is in network order.
+
+  </details>
 
   **C implementation:** [ip4_addr.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-123)
 
@@ -998,6 +1099,17 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  As such, this function returns one of three different possible results:
+
+  - ERR_OK with a non-NULL 'hwaddrp': the caller should send the packet now.
+  - ERR_OK with a NULL 'hwaddrp': the packet has been enqueued for later.
+  - not ERR_OK: something went wrong; forward the error upward in the stack.
+
+  </details>
+
   **C implementation:** [nd6.c:2299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2299)
 
   Source: [nd6.c:2276](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/nd6.c#L2276) · [nd6.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/nd6.h#L73)
@@ -1089,6 +1201,14 @@ Conversions connect textual addresses with their fields; comparison and subnet t
   ```lm2
   net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: call netif_set_addr() if you also want to change netmask and
+  default gateway
+
+  </details>
 
   **C implementation:** [netif.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-523)
 
@@ -1326,6 +1446,13 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to ip4_addr_eq
+
+  </details>
+
   **C implementation:** [ip4_addr.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-58)
 
   Source: [ip4_addr.c:50](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L50) · [ip4_addr.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L150)
@@ -1398,6 +1525,14 @@ This family handles numeric IPv4 addresses, their text form and subnet masks.
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convert numeric IP address into decimal dotted ASCII representation.
+  returns ptr to static buffer; not reentrant!
+
+  </details>
 
   **C implementation:** [ip4_addr.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-269)
 
@@ -1560,6 +1695,14 @@ This family handles IPv6 addresses, their text form and interface state.
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convert numeric IPv6 address into ASCII representation.
+  returns ptr to static buffer; not reentrant!
+
+  </details>
+
   **C implementation:** [ip6_addr.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-218)
 
   Source: [ip6_addr.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_addr.c#L209) · [ip6_addr.h:360](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_addr.h#L360)
@@ -1634,6 +1777,15 @@ This family handles IPv6 addresses, their text form and interface state.
   net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The given address may or may not be zoned (i.e., have a zone index other
+  than IP6_NO_ZONE). If the address is zoned, it must have the correct zone
+  for the given netif, or no match will be found.
+
+  </details>
+
   **C implementation:** [netif.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1520)
 
   Source: [netif.c:1505](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L1505) · [netif.h:540](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L540)
@@ -1649,6 +1801,13 @@ This family handles IPv6 addresses, their text form and interface state.
   ```lm2
   net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: call netif_ip6_addr_set_state() to set the address valid/temptative
+
+  </details>
 
   **C implementation:** [netif.c:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1370)
 

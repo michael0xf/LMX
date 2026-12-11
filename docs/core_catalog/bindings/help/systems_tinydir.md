@@ -175,6 +175,8 @@ Source: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 <a id="method-capi_a1cfc64ca51a6dae"></a>
 ## `tinydir_open`
 
+declarations
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -187,8 +189,6 @@ Source: [tinydir.h:245](https://github.com/cxong/tinydir/blob/6ba79293a5e4ea0153
 ```c
 __attribute__ ( ( unused ) ) static int tinydir_open ( tinydir_dir * dir , const char * path )
 ```
-
-declarations
 
 **Native result:** `int`.
 

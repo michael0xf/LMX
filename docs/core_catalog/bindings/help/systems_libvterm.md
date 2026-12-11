@@ -38,6 +38,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_f1bdb717b32b3dfe"></a>
 ## `vterm_build`
 
+A handy macro for defaulting values out of builder fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -49,8 +51,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 VTerm * vterm_build ( const struct VTermBuilder * builder )
 ```
-
-A handy macro for defaulting values out of builder fields
 
 **Native result:** `VTerm *`.
 
@@ -99,6 +99,8 @@ Source: [vterm.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_be609c042b02976e"></a>
 ## `vterm_color_indexed`
 
+Construct a new VTermColor instance representing an indexed color with the given index.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -109,8 +111,6 @@ Source: [vterm.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 static inline void vterm_color_indexed ( VTermColor * col , uint8_t idx )
 ```
-
-Construct a new VTermColor instance representing an indexed color with the given index.
 
 **Native result:** `void`.
 
@@ -130,6 +130,8 @@ Source: [vterm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_227a9c57f3389ea0"></a>
 ## `vterm_color_is_equal`
 
+Compares two colours. Returns true if the colors are equal, false otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -142,8 +144,6 @@ Source: [vterm.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int vterm_color_is_equal ( const VTermColor * a , const VTermColor * b )
 ```
-
-Compares two colours. Returns true if the colors are equal, false otherwise.
 
 **Native result:** `int`.
 
@@ -177,6 +177,8 @@ Source: [vterm.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_83ea1f683507bbe2"></a>
 ## `vterm_color_rgb`
 
+Constructs a new VTermColor instance representing the given RGB values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -189,8 +191,6 @@ Source: [vterm.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 static inline void vterm_color_rgb ( VTermColor * col , uint8_t red , uint8_t green , uint8_t blue )
 ```
-
-Constructs a new VTermColor instance representing the given RGB values.
 
 **Native result:** `void`.
 
@@ -648,6 +648,8 @@ Source: [vterm.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_89640449f9e1bbb3"></a>
 ## `vterm_new`
 
+A convenient shortcut for default cases
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -660,8 +662,6 @@ Source: [vterm.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 VTerm * vterm_new ( int rows , int cols )
 ```
-
-A convenient shortcut for default cases
 
 **Native result:** `VTerm *`.
 
@@ -701,6 +701,8 @@ Source: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_492ac9a7dec72247"></a>
 ## `vterm_new_with_allocator`
 
+This shortcuts are generally discouraged in favour of just using vterm_build()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -715,8 +717,6 @@ Source: [vterm.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 VTerm * vterm_new_with_allocator ( int rows , int cols , VTermAllocatorFunctions * funcs , void * allocdata )
 ```
-
-This shortcuts are generally discouraged in favour of just using vterm_build()
 
 **Native result:** `VTerm *`.
 
@@ -856,6 +856,8 @@ Source: [vterm.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_4189fea112c1b213"></a>
 ## `vterm_output_get_buffer_size`
 
+These buffer functions only work if output callback is NOT set These are deprecated and will be removed in a later version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -867,8 +869,6 @@ Source: [vterm.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 size_t vterm_output_get_buffer_size ( const VTerm * vt )
 ```
-
-These buffer functions only work if output callback is NOT set These are deprecated and will be removed in a later version
 
 **Native result:** `size_t`.
 
@@ -900,6 +900,8 @@ Source: [vterm.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_2f4df65fd6cac47e"></a>
 ## `vterm_output_read`
 
+This too
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -913,8 +915,6 @@ Source: [vterm.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 size_t vterm_output_read ( VTerm * vt , char * buffer , size_t len )
 ```
-
-This too
 
 **Native result:** `size_t`.
 
@@ -1057,6 +1057,8 @@ Source: [vterm.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_4452c67a1ff86acb"></a>
 ## `vterm_parser_set_emit_nul`
 
+Normally NUL, CAN, SUB and DEL are ignored. Setting this true causes them to be emitted by the 'control' callback
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1067,8 +1069,6 @@ Source: [vterm.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 void vterm_parser_set_emit_nul ( VTerm * vt , bool emit )
 ```
-
-Normally NUL, CAN, SUB and DEL are ignored. Setting this true causes them to be emitted by the 'control' callback
 
 **Native result:** `void`.
 
@@ -1108,6 +1108,8 @@ Source: [vterm.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e5cf20a7d347d0f6"></a>
 ## `vterm_pos_cmp`
 
+order points by on-screen flow order
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1120,8 +1122,6 @@ Source: [vterm.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 static inline int vterm_pos_cmp ( VTermPos a , VTermPos b )
 ```
-
-order points by on-screen flow order
 
 **Native result:** `int`.
 
@@ -1141,6 +1141,8 @@ Source: [vterm.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_eaa1e66a9ccf2476"></a>
 ## `vterm_rect_contains`
 
+true if the rect contains the point
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1153,8 +1155,6 @@ Source: [vterm.h:37](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 static inline int vterm_rect_contains ( VTermRect r , VTermPos p )
 ```
-
-true if the rect contains the point
 
 **Native result:** `int`.
 
@@ -1174,6 +1174,8 @@ Source: [vterm.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_458aa5ed4a42d0b0"></a>
 ## `vterm_rect_move`
 
+move a rect
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1185,8 +1187,6 @@ Source: [vterm.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 static inline void vterm_rect_move ( VTermRect * rect , int row_delta , int col_delta )
 ```
-
-move a rect
 
 **Native result:** `void`.
 
@@ -1206,6 +1206,8 @@ Source: [vterm.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_045d2378cdbcc563"></a>
 ## `vterm_screen_convert_color_to_rgb`
 
+Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `state` instance.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1216,8 +1218,6 @@ Source: [vterm.h:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void vterm_screen_convert_color_to_rgb ( const VTermScreen * screen , VTermColor * col )
 ```
-
-Same as vterm_state_convert_color_to_rgb(), but takes a `screen` instead of a `state` instance.
 
 **Native result:** `void`.
 
@@ -1237,6 +1237,8 @@ Source: [vterm.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_05c683806eaffc60"></a>
 ## `vterm_screen_enable_altscreen`
 
+Back-compat alias for the brief time it was in 0.3-RC1
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1247,8 +1249,6 @@ Source: [vterm.h:602](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 void vterm_screen_enable_altscreen ( VTermScreen * screen , int altscreen )
 ```
-
-Back-compat alias for the brief time it was in 0.3-RC1
 
 **Native result:** `void`.
 
@@ -1388,6 +1388,8 @@ Source: [vterm.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_785d273718067876"></a>
 ## `vterm_screen_get_cell`
 
+Copy internal to external representation of a screen cell
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1401,8 +1403,6 @@ Source: [vterm.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int vterm_screen_get_cell ( const VTermScreen * screen , VTermPos pos , VTermScreenCell * cell )
 ```
-
-Copy internal to external representation of a screen cell
 
 **Native result:** `int`.
 
@@ -1422,6 +1422,8 @@ Source: [screen.c:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_7fa46852b5b4ab83"></a>
 ## `vterm_screen_get_chars`
 
+Neither of these functions NUL-terminate the buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1436,8 +1438,6 @@ Source: [screen.c:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 size_t vterm_screen_get_chars ( const VTermScreen * screen , uint32_t * chars , size_t len , const VTermRect rect )
 ```
-
-Neither of these functions NUL-terminate the buffer
 
 **Native result:** `size_t`.
 
@@ -1639,6 +1639,8 @@ Source: [vterm.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_2cffd7d8c381b9e0"></a>
 ## `vterm_screen_set_default_colors`
 
+Similar to vterm_state_set_default_colors(), but also resets colours in the screen buffer(s)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1650,8 +1652,6 @@ Source: [vterm.h:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 void vterm_screen_set_default_colors ( VTermScreen * screen , const VTermColor * default_fg , const VTermColor * default_bg )
 ```
-
-Similar to vterm_state_set_default_colors(), but also resets colours in the screen buffer(s)
 
 **Native result:** `void`.
 
@@ -1826,6 +1826,8 @@ Source: [vterm.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_8c9ee29f273bbf0e"></a>
 ## `vterm_state_convert_color_to_rgb`
 
+Makes sure that the given color `col` is indeed an RGB colour. After this function returns, VTERM_COLOR_IS_RGB(col) will return true, while all other flags stored in `col->type` will have been reset.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1836,8 +1838,6 @@ Source: [vterm.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 void vterm_state_convert_color_to_rgb ( const VTermState * state , VTermColor * col )
 ```
-
-Makes sure that the given color `col` is indeed an RGB colour. After this function returns, VTERM_COLOR_IS_RGB(col) will return true, while all other flags stored in `col->type` will have been reset.
 
 **Native result:** `void`.
 

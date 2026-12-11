@@ -105,6 +105,15 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  At least one of `ipart` and `fpart` must be non-NULL.
+  If `ipart` is NULL the integer part is discarded.
+  If `fpart` is NULL, the fractional part is discarded.
+
+  </details>
+
   **C implementation:** [imrat.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-359)
 
   Source: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L168) · [imrat.h:175](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L175)
@@ -282,6 +291,24 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  n         : integer format, e.g. "123"
+  n/d       : ratio format, e.g., "-12/5"
+  z.ffff    : decimal format, e.g., "1.627"
+
+  It returns `MP_UNDEF` if the effective denominator is zero. If `end` is not
+  NULL then `*end` is set to point to the first unconsumed character in the
+  string, after parsing.
+
+  Read a string and figure out what format it's in.  The radix may be supplied
+  as zero to use "default" behaviour.
+
+  This function will accept either a/b notation or decimal notation.
+
+  </details>
+
   **C implementation:** [imrat.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-702)
 
   Source: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.c#L697) · [imrat.h:258](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L258)
@@ -299,6 +326,15 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   ```lm2
   number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  At least one of `numer` and `denom` must be non-NULL.
+  If `numer` is NULL, the value of `r` is set to 1 / `denom`.
+  If `denom` is NULL, the value of `r` is set to `numer` / 1.
+
+  </details>
 
   **C implementation:** [imrat.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-102)
 
@@ -371,6 +407,33 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   ```lm2
   number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Ratios usually must be rounded when they are being converted for output as
+  a decimal value.  There are four rounding modes currently supported:
+
+  MP_ROUND_DOWN
+  Truncates the value toward zero.
+  Example:  12.009 to 2dp becomes 12.00
+
+  MP_ROUND_UP
+  Rounds the value away from zero:
+  Example:  12.001 to 2dp becomes 12.01, but
+  12.000 to 2dp remains 12.00
+
+  MP_ROUND_HALF_DOWN
+  Rounds the value to nearest digit, half goes toward zero.
+  Example:  12.005 to 2dp becomes 12.00, but
+  12.006 to 2dp becomes 12.01
+
+  MP_ROUND_HALF_UP
+  Rounds the value to nearest digit, half rounds upward.
+  Example:  12.005 to 2dp becomes 12.01, but
+  12.004 to 2dp becomes 12.00
+
+  </details>
 
   **C implementation:** [imrat.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-514)
 
@@ -453,6 +516,13 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   ```lm2
   number\bigint\libtommath\error_to_string(input_code)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  return a char * string for a given code
+
+  </details>
 
   **C implementation:** [bn_mp_error_to_string.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_error_to_string.c&lang=en#line-7)
 
@@ -821,6 +891,23 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Leading whitespace is ignored, and a leading `+` or `-` is interpreted as a
+  sign flag. Processing stops when a NUL or any other character out of range
+  for a digit in the given radix is encountered.
+
+  If the whole string was consumed, `MP_OK` is returned; otherwise
+  `MP_TRUNC`. is returned. If `end` is not NULL, `*end` is set to point to
+  the first unconsumed byte of the input string (the NUL byte if the whole
+  string was consumed). This emulates the behavior of the standard C
+  `strtol()` function.
+
+  Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
+  </details>
+
   **C implementation:** [imath.c:1471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1471)
 
   Source: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L350) · [imath.h:366](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L366)
@@ -838,6 +925,22 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   ```lm2
   number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Leading whitespace is ignored, and a leading `+` or `-` is interpreted as a
+  sign flag. Processing stops when a NUL or any other character out of range
+  for a digit in the given radix is encountered.
+
+  If the whole string was consumed, `MP_OK` is returned; otherwise
+  `MP_TRUNC`. is returned.
+
+  Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
+  Read zero-terminated string into z
+
+  </details>
 
   **C implementation:** [imath.c:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1467)
 
@@ -929,6 +1032,20 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The binary representation of `z` is in base-256 with digits ordered from
+  most significant to least significant (network byte ordering).  The
+  high-order bit of the first byte is set for negative values, clear for
+  non-negative values.
+
+  As a result, non-negative values will be padded with a leading zero byte if
+  the high-order byte of the base-256 magnitude is set.  This extra byte is
+  accounted for by the `mp_int_binary_len()` function.
+
+  </details>
+
   **C implementation:** [imath.c:1542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1542)
 
   Source: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L371) · [imath.h:384](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L384)
@@ -965,6 +1082,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns `MP_TRUNC` if `limit` was to small to write all of `z`.
+  Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
+  </details>
+
   **C implementation:** [imath.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1405)
 
   Source: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L322) · [imath.h:328](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L328)
@@ -1000,6 +1125,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   ```lm2
   number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The binary representation of `z` is in base-256 with digits ordered from
+  most significant to least significant (network byte ordering).
+
+  </details>
 
   **C implementation:** [imath.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1598)
 
@@ -1114,6 +1247,13 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   ```lm2
   number\bigint\libtommath\set(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  set to a digit
+
+  </details>
 
   **C implementation:** [bn_mp_set.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set.c&lang=en#line-7)
 
@@ -1313,6 +1453,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Stores upto "size - 1" chars and always a NULL byte, puts the number of characters
+  written, including the '\0', in "written".
+
+  </details>
+
   **C implementation:** [bn_mp_to_radix.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_radix.c&lang=en#line-11)
 
   Source: [bn_mp_to_radix.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_to_radix.c#L6) · [tommath.h:755](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L755)
@@ -1439,6 +1587,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  based on gmp's mpz_import.
+  see http://gmplib.org/manual/Integer-Import-and-Export.html
+
+  </details>
+
   **C implementation:** [bn_mp_unpack.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_unpack.c&lang=en#line-9)
 
   Source: [bn_mp_unpack.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_unpack.c#L6) · [tommath.h:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L382)
@@ -1482,6 +1638,18 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   number\bigint\libtommath\clamp(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  trim unused digits
+
+  This is used to ensure that leading zero digits are
+  trimed and the leading "used" digit will be non-zero
+  Typically very fast.  Also fixes the sign if there
+  are no more leading digits
+
+  </details>
+
   **C implementation:** [bn_mp_clamp.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clamp.c&lang=en#line-13)
 
   Source: [bn_mp_clamp.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_clamp.c#L6) · [tommath.h:369](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L369)
@@ -1499,6 +1667,13 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   ```lm2
   number\bigint\libtommath\cmp(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compare two ints (signed)
+
+  </details>
 
   **C implementation:** [bn_mp_cmp.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp.c&lang=en#line-7)
 
@@ -1518,6 +1693,13 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   number\bigint\libtommath\cmp_d(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compare a digit
+
+  </details>
+
   **C implementation:** [bn_mp_cmp_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_d.c&lang=en#line-7)
 
   Source: [bn_mp_cmp_d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_cmp_d.c#L6) · [tommath.h:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L509)
@@ -1535,6 +1717,13 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   ```lm2
   number\bigint\libtommath\cmp_mag(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  compare maginitude of two ints (unsigned)
+
+  </details>
 
   **C implementation:** [bn_mp_cmp_mag.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cmp_mag.c&lang=en#line-7)
 
@@ -1711,6 +1900,13 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
   ```lm2
   number\bigint\libtommath\is_square(input_arg input_ret)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Store non-zero to ret if arg is square, and zero if not
+
+  </details>
 
   **C implementation:** [bn_mp_is_square.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_is_square.c&lang=en#line-29)
 
@@ -1935,6 +2131,15 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\abs(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  b = |a|
+
+  Simple function copies the input and fixes the sign to positive
+
+  </details>
+
   **C implementation:** [bn_mp_abs.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_abs.c&lang=en#line-10)
 
   Source: [bn_mp_abs.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_abs.c#L6) · [tommath.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L474)
@@ -1953,6 +2158,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\add(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  high level addition (handles signs)
+
+  </details>
+
   **C implementation:** [bn_mp_add.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add.c&lang=en#line-7)
 
   Source: [bn_mp_add.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_add.c#L6) · [tommath.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L483)
@@ -1970,6 +2182,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\libtommath\add_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  single digit addition
+
+  </details>
 
   **C implementation:** [bn_mp_add_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_add_d.c&lang=en#line-7)
 
@@ -2076,6 +2295,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shift right by a certain bit count (store quotient in c, optional remainder in d)
+
+  </details>
+
   **C implementation:** [bn_mp_div_2d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2d.c&lang=en#line-7)
 
   Source: [bn_mp_div_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_div_2d.c#L6) · [tommath.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L399)
@@ -2107,6 +2333,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\libtommath\div_d(input_a input_b input_c input_d)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  single digit division (based on routine from MPI)
+
+  </details>
 
   **C implementation:** [bn_mp_div_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_d.c&lang=en#line-7)
 
@@ -2197,6 +2430,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Either of `q` or `r` may be NULL, but not both, and `q` and `r` may not
+  point to the same value.
+
+  </details>
 
   **C implementation:** [imath.c:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-734)
 
@@ -2450,6 +2691,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\mod(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  c = a mod b, 0 <= c < b if b > 0, b < c <= 0 if b < 0
+
+  </details>
+
   **C implementation:** [bn_mp_mod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod.c&lang=en#line-7)
 
   Source: [bn_mp_mod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mod.c#L6) · [tommath.h:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L498)
@@ -2467,6 +2715,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\libtommath\mod_2d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  calc a value mod 2**b
+
+  </details>
 
   **C implementation:** [bn_mp_mod_2d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_2d.c&lang=en#line-7)
 
@@ -2504,6 +2759,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\mul(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  high level multiplication (handles sign)
+
+  </details>
+
   **C implementation:** [bn_mp_mul.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul.c&lang=en#line-7)
 
   Source: [bn_mp_mul.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mul.c#L6) · [tommath.h:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L489)
@@ -2540,6 +2802,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\mul_2d(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shift left by a certain bit count
+
+  </details>
+
   **C implementation:** [bn_mp_mul_2d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2d.c&lang=en#line-7)
 
   Source: [bn_mp_mul_2d.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_mul_2d.c#L6) · [tommath.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L408)
@@ -2557,6 +2826,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\libtommath\mul_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  multiply by a digit
+
+  </details>
 
   **C implementation:** [bn_mp_mul_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_d.c&lang=en#line-7)
 
@@ -2612,6 +2888,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\sqr(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  computes b = a*a
+
+  </details>
+
   **C implementation:** [bn_mp_sqr.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqr.c&lang=en#line-7)
 
   Source: [bn_mp_sqr.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sqr.c#L6) · [tommath.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L492)
@@ -2630,6 +2913,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\sub(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  high level subtraction (handles signs)
+
+  </details>
+
   **C implementation:** [bn_mp_sub.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub.c&lang=en#line-7)
 
   Source: [bn_mp_sub.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_sub.c#L6) · [tommath.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L486)
@@ -2647,6 +2937,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\libtommath\sub_d(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  single digit subtraction
+
+  </details>
 
   **C implementation:** [bn_mp_sub_d.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sub_d.c&lang=en#line-7)
 
@@ -2997,6 +3294,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\complement(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  b = ~a
+
+  </details>
+
   **C implementation:** [bn_mp_complement.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_complement.c&lang=en#line-7)
 
   Source: [bn_mp_complement.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_complement.c#L6) · [tommath.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L462)
@@ -3014,6 +3318,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\libtommath\count_bits(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  returns the number of bits in an int
+
+  </details>
 
   **C implementation:** [bn_mp_count_bits.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_count_bits.c&lang=en#line-7)
 
@@ -3066,6 +3377,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\lshd(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shift left a certain amount of digits
+
+  </details>
+
   **C implementation:** [bn_mp_lshd.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lshd.c&lang=en#line-7)
 
   Source: [bn_mp_lshd.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_lshd.c#L6) · [tommath.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L396)
@@ -3101,6 +3419,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\libtommath\rshd(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shift right a certain amount of digits
+
+  </details>
 
   **C implementation:** [bn_mp_rshd.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rshd.c&lang=en#line-7)
 
@@ -3225,6 +3550,16 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\op_2expt(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  computes a = 2**b
+
+  Simple algorithm which zeroes the int, grows it then just sets one bit
+  as required.
+
+  </details>
+
   **C implementation:** [bn_mp_2expt.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_2expt.c&lang=en#line-11)
 
   Source: [bn_mp_2expt.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_2expt.c#L6) · [tommath.h:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L417)
@@ -3266,6 +3601,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\libtommath\expt_n(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  calculate c = a**b  using a square-multiply algorithm
+
+  </details>
 
   **C implementation:** [bn_mp_expt_n.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_expt_n.c&lang=en#line-7)
 
@@ -3350,6 +3692,15 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\imath\mp_int_root(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Implementation of Newton's root finding method, based loosely on a patch
+  contributed by Hal Finkel <half@halssoftware.com>
+  modified by M. J. Fromberger.
+
+  </details>
 
   **C implementation:** [imath.c:1310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1310)
 
@@ -3475,6 +3826,22 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   number\bigint\libtommath\root_n(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  returns error if a < 0 and b is even
+
+  find the n'th root of an integer
+
+  Result found such that (c)**b <= a and (c+1)**b > a
+
+  This algorithm uses Newton's approximation
+  x[i+1] = x[i] - f(x[i])/f'(x[i])
+  which will find the root in log(N) time where
+  each step involves a fair bit.
+
+  </details>
+
   **C implementation:** [bn_mp_root_n.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_root_n.c&lang=en#line-15)
 
   Source: [bn_mp_root_n.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_root_n.c#L6) · [tommath.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L563)
@@ -3504,6 +3871,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ```lm2
   number\bigint\libtommath\sqrt(input_arg input_ret)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this function is less generic than mp_n_root, simpler and faster
+
+  </details>
 
   **C implementation:** [bn_mp_sqrt.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrt.c&lang=en#line-7)
 
@@ -3539,6 +3913,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\dr_is_modulus(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  determines if a number is a valid DR modulus
+
+  </details>
+
   **C implementation:** [bn_mp_dr_is_modulus.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_is_modulus.c&lang=en#line-7)
 
   Source: [bn_mp_dr_is_modulus.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_dr_is_modulus.c#L6) · [tommath.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L608)
@@ -3556,6 +3937,25 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\dr_reduce(input_x input_n input_k)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reduce "x" in place modulo "n" using the Diminished Radix algorithm.
+
+  Based on algorithm from the paper
+
+  "Generating Efficient Primes for Discrete Log Cryptosystems"
+  Chae Hoon Lim, Pil Joong Lee,
+  POSTECH Information Research Laboratories
+
+  The modulus must be of a special format [see manual]
+
+  Has been modified to use algorithm 7.10 from the LTM book instead
+
+  Input x must be in the range 0 <= x <= (n-1)**2
+
+  </details>
 
   **C implementation:** [bn_mp_dr_reduce.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_reduce.c&lang=en#line-20)
 
@@ -3575,6 +3975,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\dr_setup(input_a input_d)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  determines the setup value
+
+  </details>
+
   **C implementation:** [bn_mp_dr_setup.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_dr_setup.c&lang=en#line-7)
 
   Source: [bn_mp_dr_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_dr_setup.c#L6) · [tommath.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L611)
@@ -3592,6 +3999,16 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is a shell function that calls either the normal or Montgomery
+  exptmod functions.  Originally the call to the montgomery code was
+  embedded in the normal function but that wasted alot of stack space
+  for nothing (since 99% of the time the Montgomery code would be called)
+
+  </details>
 
   **C implementation:** [bn_mp_exptmod.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exptmod.c&lang=en#line-11)
 
@@ -3611,6 +4028,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Extended euclidean algorithm of (a, b) produces
+  a*u1 + b*u2 = u3
+
+  </details>
+
   **C implementation:** [bn_mp_exteuclid.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exteuclid.c&lang=en#line-9)
 
   Source: [bn_mp_exteuclid.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_exteuclid.c#L6) · [tommath.h:547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L547)
@@ -3628,6 +4053,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\gcd(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Greatest Common Divisor using the binary method
+
+  </details>
 
   **C implementation:** [bn_mp_gcd.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_gcd.c&lang=en#line-7)
 
@@ -3678,6 +4110,18 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It returns `MP_UNDEF` if the GCD is undefined, such as for example if `a`
+  and `b` are both zero.
+
+  This is the binary GCD algorithm again, but this time we keep track of the
+  elementary matrix operations as we go, so we can get values x and y
+  satisfying c = ax + by.
+
+  </details>
 
   **C implementation:** [imath.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1175)
 
@@ -3751,6 +4195,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
+
+  </details>
+
   **C implementation:** [imath.c:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1048)
 
   Source: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L267) · [imath.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L272)
@@ -3768,6 +4219,16 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\imath\mp_int_gcd(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It returns `MP_UNDEF` if the GCD is undefined, such as for example if `a`
+  and `b` are both zero.
+
+  Binary GCD algorithm due to Josef Stein, 1961
+
+  </details>
 
   **C implementation:** [imath.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1114)
 
@@ -3787,6 +4248,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\imath\mp_int_invmod(input_a input_m input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It returns `MP_UNDEF` if the inverse does not exist, or `MP_RANGE` if `a ==
+  0` or `m <= 0`.
+
+  </details>
+
   **C implementation:** [imath.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1082)
 
   Source: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L278) · [imath.h:283](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imath.h#L283)
@@ -3804,6 +4273,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\imath\mp_int_lcm(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It returns `MP_UNDEF` if the LCM is undefined, such as for example if `a`
+  and `b` are both zero.
+
+  </details>
 
   **C implementation:** [imath.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1272)
 
@@ -3841,6 +4318,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\invmod(input_a input_b input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  hac 14.61, pp608
+
+  </details>
+
   **C implementation:** [bn_mp_invmod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_invmod.c&lang=en#line-7)
 
   Source: [bn_mp_invmod.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_invmod.c#L6) · [tommath.h:541](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L541)
@@ -3873,6 +4357,23 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\kronecker(input_a input_p input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Kronecker symbol (a|p)
+  Straightforward implementation of algorithm 1.4.10 in
+  Henri Cohen: "A Course in Computational Algebraic Number Theory"
+
+  {cohen2013course,
+  title={A course in computational algebraic number theory},
+  author={Cohen, Henri},
+  volume={138},
+  year={2013},
+  publisher={Springer Science \& Business Media}
+  }
+
+  </details>
+
   **C implementation:** [bn_mp_kronecker.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_kronecker.c&lang=en#line-20)
 
   Source: [bn_mp_kronecker.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_kronecker.c#L7) · [tommath.h:584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L584)
@@ -3890,6 +4391,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\lcm(input_a input_b input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  computes least common multiple as |a*b|/(a, b)
+
+  </details>
 
   **C implementation:** [bn_mp_lcm.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_lcm.c&lang=en#line-7)
 
@@ -3909,6 +4417,16 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shifts with subtractions when the result is greater than b.
+
+  The method is slightly modified to shift B unconditionally upto just under
+  the leading bit of b.  This saves alot of multiple precision shifting.
+
+  </details>
+
   **C implementation:** [bn_mp_montgomery_calc_normalization.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_calc_normalization.c&lang=en#line-12)
 
   Source: [bn_mp_montgomery_calc_normalization.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_montgomery_calc_normalization.c#L6) · [tommath.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L600)
@@ -3926,6 +4444,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  computes xR**-1 == x (mod N) via Montgomery Reduction
+
+  </details>
 
   **C implementation:** [bn_mp_montgomery_reduce.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_reduce.c&lang=en#line-7)
 
@@ -3945,6 +4470,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\montgomery_setup(input_n input_rho)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  setups the montgomery reduction stuff
+
+  </details>
+
   **C implementation:** [bn_mp_montgomery_setup.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_montgomery_setup.c&lang=en#line-7)
 
   Source: [bn_mp_montgomery_setup.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_montgomery_setup.c#L6) · [tommath.h:597](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L597)
@@ -3963,6 +4495,19 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\prime_fermat(input_a input_b input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  performs one Fermat test.
+
+  If "a" were prime then b**a == b (mod a) since the order of
+  the multiplicative sub-group would be phi(a) = a-1.  That means
+  it would be the same as b**(a mod (a-1)) == b**1 == b (mod a).
+
+  Sets result to 1 if the congruence holds, or zero otherwise.
+
+  </details>
+
   **C implementation:** [bn_mp_prime_fermat.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_fermat.c&lang=en#line-14)
 
   Source: [bn_mp_prime_fermat.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_fermat.c#L6) · [tommath.h:654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L654)
@@ -3980,6 +4525,19 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  floor of positive solution of
+  (2^16)-1 = (a+4)*(2*a+5)
+  TODO: Both values are smaller than N^(1/4), would have to use a bigint
+  for a instead but any a biger than about 120 are already so rare that
+  it is possible to ignore them and still get enough pseudoprimes.
+  But it is still a restriction of the set of available pseudoprimes
+  which makes this implementation less secure if used stand-alone.
+
+  </details>
 
   **C implementation:** [bn_mp_prime_frobenius_underwood.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_frobenius_underwood.c&lang=en#line-26)
 
@@ -4013,6 +4571,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sets result to 1 if probably prime, 0 otherwise
+
+  </details>
+
   **C implementation:** [bn_mp_prime_is_prime.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_is_prime.c&lang=en#line-17)
 
   Source: [tommath.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L679) · [tommath.h:693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L693)
@@ -4031,6 +4596,18 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Miller-Rabin test of "a" to the base of "b" as described in
+  HAC pp. 139 Algorithm 4.24
+
+  Sets result to 0 if definitely composite or 1 if probably prime.
+  Randomly the chance of error is no more than 1/4 and often
+  very much lower.
+
+  </details>
+
   **C implementation:** [bn_mp_prime_miller_rabin.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_miller_rabin.c&lang=en#line-13)
 
   Source: [bn_mp_prime_miller_rabin.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_prime_miller_rabin.c#L6) · [tommath.h:659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L659)
@@ -4048,6 +4625,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bbs_style = 1 means the prime must be congruent to 3 mod 4
+
+  </details>
 
   **C implementation:** [bn_mp_prime_next_prime.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_next_prime.c&lang=en#line-11)
 
@@ -4074,6 +4658,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\prime_rabin_miller_trials(input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  returns # of RM trials required for a given bit size
+
+  </details>
 
   **C implementation:** [bn_mp_prime_rabin_miller_trials.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rabin_miller_trials.c&lang=en#line-32)
 
@@ -4104,6 +4695,21 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   makes a truly random prime of a given size (bits),
 
   **Call form `mp_prime_random_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Flags are as follows:
+
+  MP_PRIME_BBS      - make prime congruent to 3 mod 4
+  MP_PRIME_SAFE     - make sure (p-1)/2 is prime as well (implies MP_PRIME_BBS)
+  MP_PRIME_2MSB_ON  - make the 2nd highest bit one
+
+  You have to supply a callback which fills in a buffer with random bytes.  "dat" is a parameter you can
+  have passed to the callback (e.g. a state or something).  This function doesn't use "dat" itself
+  so it can be NULL
+
+  </details>
 
   **C implementation:** [bn_deprecated.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_deprecated.c&lang=en#line-28)
 
@@ -4141,6 +4747,18 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\reduce(input_x input_m input_mu)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Assumes that 0 < x <= m*m, note if 0 > x > -(m*m) then you can merely
+  compute the reduction as -1 * mp_reduce(mp_abs(x)) [pseudo code].
+
+  reduces x mod m, assumes 0 < x < m**2, mu is
+  precomputed via mp_reduce_setup.
+  From HAC pp.604 Algorithm 14.42
+
+  </details>
+
   **C implementation:** [bn_mp_reduce.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce.c&lang=en#line-10)
 
   Source: [bn_mp_reduce.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce.c#L6) · [tommath.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L590)
@@ -4158,6 +4776,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\reduce_2k(input_a input_n input_d)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reduces a modulo n where n is of the form 2**p - d
+
+  </details>
 
   **C implementation:** [bn_mp_reduce_2k.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k.c&lang=en#line-7)
 
@@ -4177,6 +4802,15 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reduces a modulo n where n is of the form 2**p - d
+  This differs from reduce_2k since "d" can be larger
+  than a single digit.
+
+  </details>
+
   **C implementation:** [bn_mp_reduce_2k_l.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_l.c&lang=en#line-10)
 
   Source: [bn_mp_reduce_2k_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_2k_l.c#L6) · [tommath.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L632)
@@ -4194,6 +4828,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\reduce_2k_setup(input_a input_d)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  determines the setup value
+
+  </details>
 
   **C implementation:** [bn_mp_reduce_2k_setup.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup.c&lang=en#line-7)
 
@@ -4213,6 +4854,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  determines the setup value
+
+  </details>
+
   **C implementation:** [bn_mp_reduce_2k_setup_l.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_2k_setup_l.c&lang=en#line-7)
 
   Source: [bn_mp_reduce_2k_setup_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_2k_setup_l.c#L6) · [tommath.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L629)
@@ -4230,6 +4878,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\reduce_is_2k(input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  determines if mp_reduce_2k can be used
+
+  </details>
 
   **C implementation:** [bn_mp_reduce_is_2k.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k.c&lang=en#line-7)
 
@@ -4249,6 +4904,13 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   number\bigint\libtommath\reduce_is_2k_l(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  determines if reduce_2k_l can be used
+
+  </details>
+
   **C implementation:** [bn_mp_reduce_is_2k_l.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_is_2k_l.c&lang=en#line-7)
 
   Source: [bn_mp_reduce_is_2k_l.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_reduce_is_2k_l.c#L6) · [tommath.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L626)
@@ -4266,6 +4928,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\reduce_setup(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre-calculate the value required for Barrett reduction
+  For a given modulus "b" it calulates the value required in "a"
+
+  </details>
 
   **C implementation:** [bn_mp_reduce_setup.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_reduce_setup.c&lang=en#line-9)
 
@@ -4302,6 +4972,15 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   ```lm2
   number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Tonelli-Shanks algorithm
+  https://en.wikipedia.org/wiki/Tonelli%E2%80%93Shanks_algorithm
+  https://gmplib.org/list-archives/gmp-discuss/2013-April/005300.html
+
+  </details>
 
   **C implementation:** [bn_mp_sqrtmod_prime.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrtmod_prime.c&lang=en#line-12)
 
@@ -4357,6 +5036,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
   ```
 
   Calling `run` yields a `mp_result` value that another method of the same input type can receive.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Zero is represented as 0/1, one as 1/1, and signs are adjusted so that the
+  sign of the value is carried by the numerator.
+
+  </details>
 
   **C implementation:** [imrat.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-74)
 
@@ -4509,6 +5196,13 @@ The result, 6, is a round count. A separate operation performs the primality tes
   number\bigint\libtommath\clear(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  clear one (frees)
+
+  </details>
+
   **C implementation:** [bn_mp_clear.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_clear.c&lang=en#line-7)
 
   Source: [bn_mp_clear.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_clear.c#L6) · [tommath.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L270)
@@ -4559,6 +5253,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
   number\bigint\libtommath\exch(input_a input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  swap the elements of two integers, for cases where you can't simply swap the
+  mp_int pointers around
+
+  </details>
+
   **C implementation:** [bn_mp_exch.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_exch.c&lang=en#line-9)
 
   Source: [bn_mp_exch.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_exch.c#L6) · [tommath.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L279)
@@ -4576,6 +5278,13 @@ The result, 6, is a round count. A separate operation performs the primality tes
   ```lm2
   number\bigint\libtommath\grow(input_a input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  grow as required
+
+  </details>
 
   **C implementation:** [bn_mp_grow.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_grow.c&lang=en#line-7)
 
@@ -4595,6 +5304,13 @@ The result, 6, is a round count. A separate operation performs the primality tes
   number\bigint\libtommath\init(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  init a new mp_int
+
+  </details>
+
   **C implementation:** [bn_mp_init.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init.c&lang=en#line-7)
 
   Source: [bn_mp_init.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_init.c#L6) · [tommath.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L267)
@@ -4612,6 +5328,13 @@ The result, 6, is a round count. A separate operation performs the primality tes
   ```lm2
   number\bigint\libtommath\init_copy(input_a input_b)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  creates "a" then copies b into it
+
+  </details>
 
   **C implementation:** [bn_mp_init_copy.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_copy.c&lang=en#line-7)
 
@@ -4734,6 +5457,13 @@ The result, 6, is a round count. A separate operation performs the primality tes
   ```lm2
   number\bigint\libtommath\init_size(input_a input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  init an mp_init for a given size
+
+  </details>
 
   **C implementation:** [bn_mp_init_size.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_size.c&lang=en#line-7)
 
@@ -5041,6 +5771,13 @@ The result, 6, is a round count. A separate operation performs the primality tes
   number\bigint\libtommath\shrink(input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  shrink a bignum
+
+  </details>
+
   **C implementation:** [bn_mp_shrink.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_shrink.c&lang=en#line-7)
 
   Source: [bn_mp_shrink.c:6](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/bn_mp_shrink.c#L6) · [tommath.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libtommath/tommath.h#L282)
@@ -5221,6 +5958,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
   ```
 
   Calling `run` yields a `mp_result` value that another method of the same input type can receive.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If either precision is zero, the default precision is used, rounded up to
+  the nearest word size.
+
+  </details>
 
   **C implementation:** [imrat.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-76)
 

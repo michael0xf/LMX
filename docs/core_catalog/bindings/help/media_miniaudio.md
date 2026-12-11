@@ -51,6 +51,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_ea5c7820c9d13182"></a>
 ## `ma_aligned_free`
 
+Free's an aligned malloc'd buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -61,8 +63,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 MA_API void ma_aligned_free ( void * p , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Free's an aligned malloc'd buffer.
 
 **Native result:** `void`.
 
@@ -82,6 +82,8 @@ Source: [miniaudio.h:6147](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_1ae82074359cf879"></a>
 ## `ma_aligned_malloc`
 
+Performs an aligned malloc, with the assumption that the alignment is a power of 2.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -95,8 +97,6 @@ Source: [miniaudio.h:6147](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void * ma_aligned_malloc ( size_t sz , size_t alignment , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Performs an aligned malloc, with the assumption that the alignment is a power of 2.
 
 **Native result:** `void *`.
 
@@ -663,6 +663,8 @@ Source: [miniaudio.h:6295](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_6888888d346f1c09"></a>
 ## `ma_audio_buffer_alloc_and_init`
 
+Always copies the data. Doesn't make sense to use this otherwise. Use ma_audio_buffer_uninit_and_free() to uninit.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -675,8 +677,6 @@ Source: [miniaudio.h:6295](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_audio_buffer_alloc_and_init ( const ma_audio_buffer_config * pConfig , ma_audio_buffer * * ppAudioBuffer )
 ```
-
-Always copies the data. Doesn't make sense to use this otherwise. Use ma_audio_buffer_uninit_and_free() to uninit.
 
 **Native result:** `ma_result`.
 
@@ -1327,6 +1327,8 @@ Source: [miniaudio.h:5912](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_8e4a455af36e04ce"></a>
 ## `ma_audio_buffer_ref_unmap`
 
+Returns MA_AT_END if the end has been reached. This should be considered successful.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1339,8 +1341,6 @@ Source: [miniaudio.h:5912](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_audio_buffer_ref_unmap ( ma_audio_buffer_ref * pAudioBufferRef , ma_uint64 frameCount )
 ```
-
-Returns MA_AT_END if the end has been reached. This should be considered successful.
 
 **Native result:** `ma_result`.
 
@@ -1447,6 +1447,8 @@ Source: [miniaudio.h:5949](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_5d8aeb2414cfa73c"></a>
 ## `ma_audio_buffer_unmap`
 
+Returns MA_AT_END if the end has been reached. This should be considered successful.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1459,8 +1461,6 @@ Source: [miniaudio.h:5949](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_audio_buffer_unmap ( ma_audio_buffer * pAudioBuffer , ma_uint64 frameCount )
 ```
-
-Returns MA_AT_END if the end has been reached. This should be considered successful.
 
 **Native result:** `ma_result`.
 
@@ -1913,6 +1913,8 @@ Source: [miniaudio.h:4636](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_586cf5ba156efaab"></a>
 ## `ma_blend_f32`
 
+Blends two frames in floating point format.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1926,8 +1928,6 @@ Source: [miniaudio.h:4636](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_blend_f32 ( float * pOut , float * pInA , float * pInB , float factor , ma_uint32 channels )
 ```
-
-Blends two frames in floating point format.
 
 **Native result:** `void`.
 
@@ -2596,6 +2596,8 @@ Source: [miniaudio.h:4874](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_42c356f8f75c40ff"></a>
 ## `ma_calculate_buffer_size_in_frames_from_descriptor`
 
+Calculates an appropriate buffer size from a descriptor, native sample rate and performance profile.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2610,7 +2612,16 @@ Source: [miniaudio.h:4874](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_uint32 ma_calculate_buffer_size_in_frames_from_descriptor ( const ma_device_descriptor * pDescriptor , ma_uint32 nativeSampleRate , ma_performance_profile performanceProfile )
 ```
 
-Calculates an appropriate buffer size from a descriptor, native sample rate and performance profile.
+**Native result:** `ma_uint32`.
+
+**Call shape [`ma_calculate_buffer_size_in_frames_from_descriptor`](../audio.lm2#L45275):**
+
+```lm2
+audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function is used by backends for helping determine an appropriately sized buffer to use with
 the device depending on the values of `periodSizeInFrames` and `periodSizeInMilliseconds` in the
@@ -2654,13 +2665,7 @@ Remarks
 If `nativeSampleRate` is zero, this function will fall back to `pDescriptor->sampleRate`. If that
 is also zero, `MA_DEFAULT_SAMPLE_RATE` will be used instead.
 
-**Native result:** `ma_uint32`.
-
-**Call shape [`ma_calculate_buffer_size_in_frames_from_descriptor`](../audio.lm2#L45275):**
-
-```lm2
-audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44725)
 
@@ -2671,6 +2676,8 @@ Source: [miniaudio.h:9604](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_68d72b8975512aff"></a>
 ## `ma_calculate_buffer_size_in_frames_from_milliseconds`
+
+Calculates a buffer size in frames from the specified number of milliseconds and sample rate.
 
 ### Arguments
 
@@ -2684,8 +2691,6 @@ Source: [miniaudio.h:9604](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_uint32 ma_calculate_buffer_size_in_frames_from_milliseconds ( ma_uint32 bufferSizeInMilliseconds , ma_uint32 sampleRate )
 ```
-
-Calculates a buffer size in frames from the specified number of milliseconds and sample rate.
 
 **Native result:** `ma_uint32`.
 
@@ -2721,6 +2726,8 @@ Source: [miniaudio.h:9766](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_f3e144f008224a39"></a>
 ## `ma_calculate_buffer_size_in_milliseconds_from_frames`
 
+Calculates a buffer size in milliseconds (rounded up) from the specified number of frames and sample rate.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2733,8 +2740,6 @@ Source: [miniaudio.h:9766](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_uint32 ma_calculate_buffer_size_in_milliseconds_from_frames ( ma_uint32 bufferSizeInFrames , ma_uint32 sampleRate )
 ```
-
-Calculates a buffer size in milliseconds (rounded up) from the specified number of frames and sample rate.
 
 **Native result:** `ma_uint32`.
 
@@ -2754,6 +2759,8 @@ Source: [miniaudio.h:9761](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_60af6d641839866c"></a>
 ## `ma_calloc`
 
+calloc()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2766,8 +2773,6 @@ Source: [miniaudio.h:9761](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void * ma_calloc ( size_t sz , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-calloc()
 
 **Native result:** `void *`.
 
@@ -3062,6 +3067,8 @@ Source: [miniaudio.h:5585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a2fec6b1672d9413"></a>
 ## `ma_channel_map_contains_channel_position`
 
+Helper for determining whether or not a channel is present in the given channel map.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3076,10 +3083,6 @@ Source: [miniaudio.h:5585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_bool32 ma_channel_map_contains_channel_position ( ma_uint32 channels , const ma_channel * pChannelMap , ma_channel channelPosition )
 ```
 
-Helper for determining whether or not a channel is present in the given channel map.
-
-The channel map buffer must have a capacity of at least `channels`.
-
 **Native result:** `ma_bool32`.
 
 **Call shape [`ma_channel_map_contains_channel_position`](../audio.lm2#L44158):**
@@ -3087,6 +3090,13 @@ The channel map buffer must have a capacity of at least `channels`.
 ```lm2
 audio\miniaudio\ma_channel_map_contains_channel_position(input_channels input_pChannelMap input_channelPosition)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The channel map buffer must have a capacity of at least `channels`.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:58104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58104)
 
@@ -3097,6 +3107,8 @@ Source: [miniaudio.h:5782](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_efa6d241bb2f6453"></a>
 ## `ma_channel_map_copy`
+
+Copies a channel map.
 
 ### Arguments
 
@@ -3110,10 +3122,6 @@ Source: [miniaudio.h:5782](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API void ma_channel_map_copy ( ma_channel * pOut , const ma_channel * pIn , ma_uint32 channels )
 ```
 
-Copies a channel map.
-
-Both input and output channel map buffers must have a capacity of at least `channels`.
-
 **Native result:** `void`.
 
 **Call shape [`ma_channel_map_copy`](../audio.lm2#L47288):**
@@ -3121,6 +3129,13 @@ Both input and output channel map buffers must have a capacity of at least `chan
 ```lm2
 audio\miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Both input and output channel map buffers must have a capacity of at least `channels`.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:58029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58029)
 
@@ -3131,6 +3146,8 @@ Source: [miniaudio.h:5737](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_1bf02d754ff00fc6"></a>
 ## `ma_channel_map_copy_or_default`
+
+Copies a channel map if one is specified, otherwise copies the default channel map.
 
 ### Arguments
 
@@ -3145,10 +3162,6 @@ Source: [miniaudio.h:5737](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API void ma_channel_map_copy_or_default ( ma_channel * pOut , size_t channelMapCapOut , const ma_channel * pIn , ma_uint32 channels )
 ```
 
-Copies a channel map if one is specified, otherwise copies the default channel map.
-
-The output buffer must have a capacity of at least `channels`. If not NULL, the input channel map must also have a capacity of at least `channels`.
-
 **Native result:** `void`.
 
 **Call shape [`ma_channel_map_copy_or_default`](../audio.lm2#L47304):**
@@ -3156,6 +3169,13 @@ The output buffer must have a capacity of at least `channels`. If not NULL, the 
 ```lm2
 audio\miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut input_pIn input_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The output buffer must have a capacity of at least `channels`. If not NULL, the input channel map must also have a capacity of at least `channels`.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:58036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58036)
 
@@ -3166,6 +3186,8 @@ Source: [miniaudio.h:5744](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_6d8b74270b8b015f"></a>
 ## `ma_channel_map_find_channel_position`
+
+Find a channel position in the given channel map. Returns MA_TRUE if the channel is found; MA_FALSE otherwise. The index of the channel is output to `pChannelIndex`.
 
 ### Arguments
 
@@ -3182,10 +3204,6 @@ Source: [miniaudio.h:5744](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_bool32 ma_channel_map_find_channel_position ( ma_uint32 channels , const ma_channel * pChannelMap , ma_channel channelPosition , ma_uint32 * pChannelIndex )
 ```
 
-Find a channel position in the given channel map. Returns MA_TRUE if the channel is found; MA_FALSE otherwise. The index of the channel is output to `pChannelIndex`.
-
-The channel map buffer must have a capacity of at least `channels`.
-
 **Native result:** `ma_bool32`.
 
 **Call shape [`ma_channel_map_find_channel_position`](../audio.lm2#L44176):**
@@ -3193,6 +3211,13 @@ The channel map buffer must have a capacity of at least `channels`.
 ```lm2
 audio\miniaudio\ma_channel_map_find_channel_position(input_channels input_pChannelMap input_channelPosition input_pChannelIndex)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The channel map buffer must have a capacity of at least `channels`.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:58109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58109)
 
@@ -3203,6 +3228,8 @@ Source: [miniaudio.h:5789](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_edd011c5e0a69b0a"></a>
 ## `ma_channel_map_get_channel`
+
+Retrieves the channel position of the specified channel in the given channel map.
 
 ### Arguments
 
@@ -3218,10 +3245,6 @@ Source: [miniaudio.h:5789](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_channel ma_channel_map_get_channel ( const ma_channel * pChannelMap , ma_uint32 channelCount , ma_uint32 channelIndex )
 ```
 
-Retrieves the channel position of the specified channel in the given channel map.
-
-The pChannelMap parameter can be null, in which case miniaudio's default channel map will be assumed.
-
 **Native result:** `ma_channel`.
 
 **Call shape [`ma_channel_map_get_channel`](../audio.lm2#L45064):**
@@ -3229,6 +3252,13 @@ The pChannelMap parameter can be null, in which case miniaudio's default channel
 ```lm2
 audio\miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount input_channelIndex)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The pChannelMap parameter can be null, in which case miniaudio's default channel map will be assumed.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:57279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57279)
 
@@ -3239,6 +3269,8 @@ Source: [miniaudio.h:5716](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_c5564ab36c4e0f70"></a>
 ## `ma_channel_map_init_blank`
+
+Initializes a blank channel map.
 
 ### Arguments
 
@@ -3251,10 +3283,6 @@ Source: [miniaudio.h:5716](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API void ma_channel_map_init_blank ( ma_channel * pChannelMap , ma_uint32 channels )
 ```
 
-Initializes a blank channel map.
-
-When a blank channel map is specified anywhere it indicates that the native channel map should be used.
-
 **Native result:** `void`.
 
 **Call shape [`ma_channel_map_init_blank`](../audio.lm2#L47274):**
@@ -3262,6 +3290,13 @@ When a blank channel map is specified anywhere it indicates that the native chan
 ```lm2
 audio\miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+When a blank channel map is specified anywhere it indicates that the native channel map should be used.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:57292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57292)
 
@@ -3272,6 +3307,8 @@ Source: [miniaudio.h:5723](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_dca82a74f9b4fc9c"></a>
 ## `ma_channel_map_init_standard`
+
+Helper for retrieving a standard channel map.
 
 ### Arguments
 
@@ -3286,10 +3323,6 @@ Source: [miniaudio.h:5723](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API void ma_channel_map_init_standard ( ma_standard_channel_map standardChannelMap , ma_channel * pChannelMap , size_t channelMapCap , ma_uint32 channels )
 ```
 
-Helper for retrieving a standard channel map.
-
-The output channel map buffer must have a capacity of at least `channelMapCap`.
-
 **Native result:** `void`.
 
 **Call shape [`ma_channel_map_init_standard`](../audio.lm2#L43976):**
@@ -3297,6 +3330,13 @@ The output channel map buffer must have a capacity of at least `channelMapCap`.
 ```lm2
 audio\miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pChannelMap input_channelMapCap input_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The output channel map buffer must have a capacity of at least `channelMapCap`.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:58010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58010)
 
@@ -3307,6 +3347,8 @@ Source: [miniaudio.h:5730](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_305929552a68ebdb"></a>
 ## `ma_channel_map_is_blank`
+
+Helper for determining if a channel map is blank (all channels set to MA_CHANNEL_NONE).
 
 ### Arguments
 
@@ -3321,10 +3363,6 @@ Source: [miniaudio.h:5730](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_bool32 ma_channel_map_is_blank ( const ma_channel * pChannelMap , ma_uint32 channels )
 ```
 
-Helper for determining if a channel map is blank (all channels set to MA_CHANNEL_NONE).
-
-The channel map buffer must have a capacity of at least `channels`.
-
 **Native result:** `ma_bool32`.
 
 **Call shape [`ma_channel_map_is_blank`](../audio.lm2#L45042):**
@@ -3332,6 +3370,13 @@ The channel map buffer must have a capacity of at least `channels`.
 ```lm2
 audio\miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The channel map buffer must have a capacity of at least `channels`.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:58086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58086)
 
@@ -3342,6 +3387,8 @@ Source: [miniaudio.h:5775](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_a5ffd0e9ea594999"></a>
 ## `ma_channel_map_is_equal`
+
+Helper for comparing two channel maps for equality.
 
 ### Arguments
 
@@ -3357,12 +3404,6 @@ Source: [miniaudio.h:5775](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_bool32 ma_channel_map_is_equal ( const ma_channel * pChannelMapA , const ma_channel * pChannelMapB , ma_uint32 channels )
 ```
 
-Helper for comparing two channel maps for equality.
-
-This assumes the channel count is the same between the two.
-
-Both channels map buffers must have a capacity of at least `channels`.
-
 **Native result:** `ma_bool32`.
 
 **Call shape [`ma_channel_map_is_equal`](../audio.lm2#L45096):**
@@ -3370,6 +3411,15 @@ Both channels map buffers must have a capacity of at least `channels`.
 ```lm2
 audio\miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB input_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This assumes the channel count is the same between the two.
+
+Both channels map buffers must have a capacity of at least `channels`.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:58069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58069)
 
@@ -3380,6 +3430,8 @@ Source: [miniaudio.h:5766](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_ce852d3ca5f802ad"></a>
 ## `ma_channel_map_is_valid`
+
+Determines whether or not a channel map is valid.
 
 ### Arguments
 
@@ -3394,7 +3446,16 @@ Source: [miniaudio.h:5766](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_bool32 ma_channel_map_is_valid ( const ma_channel * pChannelMap , ma_uint32 channels )
 ```
 
-Determines whether or not a channel map is valid.
+**Native result:** `ma_bool32`.
+
+**Call shape [`ma_channel_map_is_valid`](../audio.lm2#L45049):**
+
+```lm2
+audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 A blank channel map is valid (all channels set to MA_CHANNEL_NONE). The way a blank channel map is handled is context specific, but
 is usually treated as a passthrough.
@@ -3405,13 +3466,7 @@ Invalid channel maps:
 
 The channel map buffer must have a capacity of at least `channels`.
 
-**Native result:** `ma_bool32`.
-
-**Call shape [`ma_channel_map_is_valid`](../audio.lm2#L45049):**
-
-```lm2
-audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:58049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58049)
 
@@ -3422,6 +3477,8 @@ Source: [miniaudio.h:5752](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_114c27d6adf6aa75"></a>
 ## `ma_channel_map_to_string`
+
+Generates a string representing the given channel map.
 
 ### Arguments
 
@@ -3438,12 +3495,6 @@ Source: [miniaudio.h:5752](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API size_t ma_channel_map_to_string ( const ma_channel * pChannelMap , ma_uint32 channels , char * pBufferOut , size_t bufferCap )
 ```
 
-Generates a string representing the given channel map.
-
-This is for printing and debugging purposes, not serialization/deserialization.
-
-Returns the length of the string, not including the null terminator.
-
 **Native result:** `size_t`.
 
 **Call shape [`ma_channel_map_to_string`](../audio.lm2#L45081):**
@@ -3451,6 +3502,15 @@ Returns the length of the string, not including the null terminator.
 ```lm2
 audio\miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_pBufferOut input_bufferCap)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is for printing and debugging purposes, not serialization/deserialization.
+
+Returns the length of the string, not including the null terminator.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:58131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58131)
 
@@ -3461,6 +3521,8 @@ Source: [miniaudio.h:5797](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_4f1541dc58a1e028"></a>
 ## `ma_channel_position_to_string`
+
+Retrieves a human readable version of a channel position.
 
 ### Arguments
 
@@ -3473,8 +3535,6 @@ Source: [miniaudio.h:5797](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API const char * ma_channel_position_to_string ( ma_channel channel )
 ```
-
-Retrieves a human readable version of a channel position.
 
 **Native result:** `const char *`.
 
@@ -3661,6 +3721,8 @@ Source: [miniaudio.h:9802](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_93e3862c9610d938"></a>
 ## `ma_clip_samples_u8`
 
+Clips samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3672,8 +3734,6 @@ Source: [miniaudio.h:9802](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_clip_samples_u8 ( ma_uint8 * pDst , const ma_int16 * pSrc , ma_uint64 count )
 ```
-
-Clips samples.
 
 **Native result:** `void`.
 
@@ -3693,6 +3753,8 @@ Source: [miniaudio.h:9796](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_9bb5b483df4261d7"></a>
 ## `ma_context_config_init`
 
+Initializes a `ma_context_config` object.
+
 ### Arguments
 
 No arguments.
@@ -3703,7 +3765,16 @@ No arguments.
 MA_API ma_context_config ma_context_config_init ( void )
 ```
 
-Initializes a `ma_context_config` object.
+**Native result:** `ma_context_config`.
+
+**Call shape [`ma_context_config_init`](../audio.lm2#L52486):**
+
+```lm2
+audio\miniaudio\ma_context_config_init()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Return Value
 ------------
@@ -3720,13 +3791,7 @@ See Also
 --------
 ma_context_init()
 
-**Native result:** `ma_context_config`.
-
-**Call shape [`ma_context_config_init`](../audio.lm2#L52486):**
-
-```lm2
-audio\miniaudio\ma_context_config_init()
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:43351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43351)
 
@@ -3737,6 +3802,8 @@ Source: [miniaudio.h:8087](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_c6060b310ac492b5"></a>
 ## `ma_context_enumerate_devices`
+
+Enumerates over every device (both playback and capture).
 
 ### Arguments
 
@@ -3752,7 +3819,16 @@ Source: [miniaudio.h:8087](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_context_enumerate_devices ( ma_context * pContext , ma_enum_devices_callback_proc callback , void * pUserData )
 ```
 
-Enumerates over every device (both playback and capture).
+**Native result:** `ma_result`.
+
+**Call shape [`ma_context_enumerate_devices`](../audio.lm2#L47338):**
+
+```lm2
+audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This is a lower-level enumeration function to the easier to use `ma_context_get_devices()`. Use `ma_context_enumerate_devices()` if you would rather not incur
 an internal heap allocation, or it simply suits your code better.
@@ -3810,13 +3886,7 @@ See Also
 --------
 ma_context_get_devices()
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_context_enumerate_devices`](../audio.lm2#L47338):**
-
-```lm2
-audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:43616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43616)
 
@@ -3827,6 +3897,8 @@ Source: [miniaudio.h:8373](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_38e917f76ff09e50"></a>
 ## `ma_context_get_device_info`
+
+Retrieves information about a device of the given type, with the specified ID and share mode.
 
 ### Arguments
 
@@ -3843,7 +3915,16 @@ Source: [miniaudio.h:8373](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_context_get_device_info ( ma_context * pContext , ma_device_type deviceType , const ma_device_id * pDeviceID , ma_device_info * pDeviceInfo )
 ```
 
-Retrieves information about a device of the given type, with the specified ID and share mode.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_context_get_device_info`](../audio.lm2#L47323):**
+
+```lm2
+audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -3878,13 +3959,7 @@ the requested share mode is unsupported.
 
 This leaves pDeviceInfo unmodified in the result of an error.
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_context_get_device_info`](../audio.lm2#L47323):**
-
-```lm2
-audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:43741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43741)
 
@@ -3895,6 +3970,8 @@ Source: [miniaudio.h:8495](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_ec1384de8c3142ef"></a>
 ## `ma_context_get_devices`
+
+Retrieves basic information about every active playback and/or capture device.
 
 ### Arguments
 
@@ -3912,7 +3989,36 @@ Source: [miniaudio.h:8495](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_context_get_devices ( ma_context * pContext , ma_device_info * * ppPlaybackDeviceInfos , ma_uint32 * pPlaybackDeviceCount , ma_device_info * * ppCaptureDeviceInfos , ma_uint32 * pCaptureDeviceCount )
 ```
 
-Retrieves basic information about every active playback and/or capture device.
+**Native result:** `ma_result`.
+
+**Upstream usage excerpt:**
+
+```c
+if (ma_context_init(NULL, 0, NULL, &context) != MA_SUCCESS) {
+    printf("Failed to initialize context.\n");
+    return -2;
+}
+
+result = ma_context_get_devices(&context, &pPlaybackDeviceInfos, &playbackDeviceCount, &pCaptureDeviceInfos, &captureDeviceCount);
+if (result != MA_SUCCESS) {
+    printf("Failed to retrieve device information.\n");
+    return -3;
+}
+
+printf("Playback Devices\n");
+for (iDevice = 0; iDevice < playbackDeviceCount; ++iDevice) {
+```
+
+The available audio interfaces depend on the system. Example license — Unlicense OR MIT-0.
+
+**Call shape [`ma_context_get_devices`](../audio.lm2#L47381):**
+
+```lm2
+audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function will allocate memory internally for the device lists and return a pointer to them through the `ppPlaybackDeviceInfos` and `ppCaptureDeviceInfos`
 parameters. If you do not want to incur the overhead of these allocations consider using `ma_context_enumerate_devices()` which will instead use a callback.
@@ -3959,33 +4065,7 @@ See Also
 --------
 ma_context_enumerate_devices()
 
-**Native result:** `ma_result`.
-
-**Upstream usage excerpt:**
-
-```c
-if (ma_context_init(NULL, 0, NULL, &context) != MA_SUCCESS) {
-    printf("Failed to initialize context.\n");
-    return -2;
-}
-
-result = ma_context_get_devices(&context, &pPlaybackDeviceInfos, &playbackDeviceCount, &pCaptureDeviceInfos, &captureDeviceCount);
-if (result != MA_SUCCESS) {
-    printf("Failed to retrieve device information.\n");
-    return -3;
-}
-
-printf("Playback Devices\n");
-for (iDevice = 0; iDevice < playbackDeviceCount; ++iDevice) {
-```
-
-The available audio interfaces depend on the system. Example license — Unlicense OR MIT-0.
-
-**Call shape [`ma_context_get_devices`](../audio.lm2#L47381):**
-
-```lm2
-audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:43686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43686)
 
@@ -3996,6 +4076,8 @@ Source: [miniaudio.h:8440](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_60d80bb2a68020ec"></a>
 ## `ma_context_get_log`
+
+Retrieves a pointer to the log object associated with this context.
 
 ### Arguments
 
@@ -4009,7 +4091,16 @@ Source: [miniaudio.h:8440](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_log * ma_context_get_log ( ma_context * pContext )
 ```
 
-Retrieves a pointer to the log object associated with this context.
+**Native result:** `ma_log *`.
+
+**Call shape [`ma_context_get_log`](../audio.lm2#L53806):**
+
+```lm2
+audio\miniaudio\ma_context_get_log(input_pContext)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Remarks
 -------
@@ -4023,13 +4114,7 @@ Return Value
 A pointer to the `ma_log` object that the context uses to post log messages. If some error occurs,
 NULL will be returned.
 
-**Native result:** `ma_log *`.
-
-**Call shape [`ma_context_get_log`](../audio.lm2#L53806):**
-
-```lm2
-audio\miniaudio\ma_context_get_log(input_pContext)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:43606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43606)
 
@@ -4040,6 +4125,8 @@ Source: [miniaudio.h:8354](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_5da0b77154ebe0fa"></a>
 ## `ma_context_init`
+
+Initializes a context.
 
 ### Arguments
 
@@ -4056,7 +4143,36 @@ Source: [miniaudio.h:8354](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_context_init ( const ma_backend backends [ ] , ma_uint32 backendCount , const ma_context_config * pConfig , ma_context * pContext )
 ```
 
-Initializes a context.
+**Native result:** `ma_result`.
+
+**Upstream usage excerpt:**
+
+```c
+ma_uint32 playbackDeviceCount;
+ma_device_info* pCaptureDeviceInfos;
+ma_uint32 captureDeviceCount;
+ma_uint32 iDevice;
+
+if (ma_context_init(NULL, 0, NULL, &context) != MA_SUCCESS) {
+    printf("Failed to initialize context.\n");
+    return -2;
+}
+
+result = ma_context_get_devices(&context, &pPlaybackDeviceInfos, &playbackDeviceCount, &pCaptureDeviceInfos, &captureDeviceCount);
+if (result != MA_SUCCESS) {
+    printf("Failed to retrieve device information.\n");
+```
+
+The available audio interfaces depend on the system. Example license — Unlicense OR MIT-0.
+
+**Call shape [`ma_context_init`](../audio.lm2#L43209):**
+
+```lm2
+audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The context is used for selecting and initializing an appropriate backend and to represent the backend at a more global level than that of an individual
 device. There is one context to many devices, and a device is created from a context. A context is required to enumerate devices.
@@ -4257,33 +4373,7 @@ See Also
 ma_context_config_init()
 ma_context_uninit()
 
-**Native result:** `ma_result`.
-
-**Upstream usage excerpt:**
-
-```c
-ma_uint32 playbackDeviceCount;
-ma_device_info* pCaptureDeviceInfos;
-ma_uint32 captureDeviceCount;
-ma_uint32 iDevice;
-
-if (ma_context_init(NULL, 0, NULL, &context) != MA_SUCCESS) {
-    printf("Failed to initialize context.\n");
-    return -2;
-}
-
-result = ma_context_get_devices(&context, &pPlaybackDeviceInfos, &playbackDeviceCount, &pCaptureDeviceInfos, &captureDeviceCount);
-if (result != MA_SUCCESS) {
-    printf("Failed to retrieve device information.\n");
-```
-
-The available audio interfaces depend on the system. Example license — Unlicense OR MIT-0.
-
-**Call shape [`ma_context_init`](../audio.lm2#L43209):**
-
-```lm2
-audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:43359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43359)
 
@@ -4294,6 +4384,8 @@ Source: [miniaudio.h:8110](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_67b82b63ddb90591"></a>
 ## `ma_context_is_loopback_supported`
+
+Determines if the given context supports loopback mode.
 
 ### Arguments
 
@@ -4307,7 +4399,16 @@ Source: [miniaudio.h:8110](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_bool32 ma_context_is_loopback_supported ( ma_context * pContext )
 ```
 
-Determines if the given context supports loopback mode.
+**Native result:** `ma_bool32`.
+
+**Call shape [`ma_context_is_loopback_supported`](../audio.lm2#L53784):**
+
+```lm2
+audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -4318,13 +4419,7 @@ Return Value
 ------------
 MA_TRUE if the context supports loopback mode; MA_FALSE otherwise.
 
-**Native result:** `ma_bool32`.
-
-**Call shape [`ma_context_is_loopback_supported`](../audio.lm2#L53784):**
-
-```lm2
-audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:43772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43772)
 
@@ -4336,6 +4431,8 @@ Source: [miniaudio.h:8537](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_796535609c793127"></a>
 ## `ma_context_sizeof`
 
+Retrieves the size of the ma_context object.
+
 ### Arguments
 
 No arguments.
@@ -4346,10 +4443,6 @@ No arguments.
 MA_API size_t ma_context_sizeof ( void )
 ```
 
-Retrieves the size of the ma_context object.
-
-This is mainly for the purpose of bindings to know how much memory to allocate.
-
 **Native result:** `size_t`.
 
 **Call shape [`ma_context_sizeof`](../audio.lm2#L52585):**
@@ -4357,6 +4450,13 @@ This is mainly for the purpose of bindings to know how much memory to allocate.
 ```lm2
 audio\miniaudio\ma_context_sizeof()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is mainly for the purpose of bindings to know how much memory to allocate.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:43600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43600)
 
@@ -4367,6 +4467,8 @@ Source: [miniaudio.h:8347](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_91de30e826d10485"></a>
 ## `ma_context_uninit`
+
+Uninitializes a context.
 
 ### Arguments
 
@@ -4379,24 +4481,6 @@ Source: [miniaudio.h:8347](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_context_uninit ( ma_context * pContext )
 ```
-
-Uninitializes a context.
-
-Return Value
-------------
-MA_SUCCESS if successful; any other error code otherwise.
-
-Thread Safety
--------------
-Unsafe. Do not call this function across multiple threads as some backends read and write to global state.
-
-Remarks
--------
-Results are undefined if you call this while any device created by this context is still active.
-
-See Also
---------
-ma_context_init()
 
 **Native result:** `ma_result`.
 
@@ -4424,6 +4508,27 @@ The available audio interfaces depend on the system. Example license — Unlicen
 audio\miniaudio\ma_context_uninit(input_pContext)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Return Value
+------------
+MA_SUCCESS if successful; any other error code otherwise.
+
+Thread Safety
+-------------
+Unsafe. Do not call this function across multiple threads as some backends read and write to global state.
+
+Remarks
+-------
+Results are undefined if you call this while any device created by this context is still active.
+
+See Also
+--------
+ma_context_init()
+
+</details>
+
 **Implementation in header:** [miniaudio.h:43578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43578)
 
 Source: [miniaudio.h:8322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8322) · [miniaudio.h:8345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L8345) · [simple_enumeration.c:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_enumeration.c#L48) · [miniaudio.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L203)
@@ -4433,6 +4538,8 @@ Source: [miniaudio.h:8322](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_5e6f1206e72fb813"></a>
 ## `ma_convert_frames`
+
+High-level helper for doing a full format conversion in one go. Returns the number of output frames. Call this with pOut set to NULL to determine the required size of the output buffer. frameCountOut should be set to the capacity of pOut. If pOut is NULL, frameCountOut is ignored.
 
 ### Arguments
 
@@ -4455,12 +4562,6 @@ Source: [miniaudio.h:8322](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_uint64 ma_convert_frames ( void * pOut , ma_uint64 frameCountOut , ma_format formatOut , ma_uint32 channelsOut , ma_uint32 sampleRateOut , const void * pIn , ma_uint64 frameCountIn , ma_format formatIn , ma_uint32 channelsIn , ma_uint32 sampleRateIn )
 ```
 
-High-level helper for doing a full format conversion in one go. Returns the number of output frames. Call this with pOut set to NULL to determine the required size of the output buffer. frameCountOut should be set to the capacity of pOut. If pOut is NULL, frameCountOut is ignored.
-
-A return value of 0 indicates an error.
-
-This function is useful for one-off bulk conversions, but if you're streaming data you should use the ma_data_converter APIs instead.
-
 **Native result:** `ma_uint64`.
 
 **Call shape [`ma_convert_frames`](../audio.lm2#L44601):**
@@ -4468,6 +4569,15 @@ This function is useful for one-off bulk conversions, but if you're streaming da
 ```lm2
 audio\miniaudio\ma_convert_frames(input_pOut input_frameCountOut input_formatOut input_channelsOut input_sampleRateOut input_pIn input_frameCountIn input_formatIn input_channelsIn input_sampleRateIn)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+A return value of 0 indicates an error.
+
+This function is useful for one-off bulk conversions, but if you're streaming data you should use the ma_data_converter APIs instead.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:58238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58238)
 
@@ -5084,6 +5194,8 @@ Source: [miniaudio.h:9814](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_8d4b1406e10d8546"></a>
 ## `ma_copy_and_apply_volume_factor_u8`
 
+Helper for applying a volume factor to samples.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5097,10 +5209,6 @@ Source: [miniaudio.h:9814](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API void ma_copy_and_apply_volume_factor_u8 ( ma_uint8 * pSamplesOut , const ma_uint8 * pSamplesIn , ma_uint64 sampleCount , float factor )
 ```
 
-Helper for applying a volume factor to samples.
-
-Note that the source and destination buffers can be the same, in which case it'll perform the operation in-place.
-
 **Native result:** `void`.
 
 **Call shape [`ma_copy_and_apply_volume_factor_u8`](../audio.lm2#L52054):**
@@ -5108,6 +5216,13 @@ Note that the source and destination buffers can be the same, in which case it'l
 ```lm2
 audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that the source and destination buffers can be the same, in which case it'll perform the operation in-place.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:44903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44903)
 
@@ -5118,6 +5233,8 @@ Source: [miniaudio.h:9806](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_fe4f16c03a247fa1"></a>
 ## `ma_copy_pcm_frames`
+
+Copies PCM frames from one buffer to another.
 
 ### Arguments
 
@@ -5132,8 +5249,6 @@ Source: [miniaudio.h:9806](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_copy_pcm_frames ( void * dst , const void * src , ma_uint64 frameCount , ma_format format , ma_uint32 channels )
 ```
-
-Copies PCM frames from one buffer to another.
 
 **Native result:** `void`.
 
@@ -5810,6 +5925,8 @@ Source: [miniaudio.h:5881](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e9c35cc6c8729b00"></a>
 ## `ma_data_source_get_length_in_pcm_frames`
 
+Returns MA_NOT_IMPLEMENTED if the length is unknown or cannot be determined. Decoders can return this.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5822,8 +5939,6 @@ Source: [miniaudio.h:5881](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_data_source_get_length_in_pcm_frames ( ma_data_source * pDataSource , ma_uint64 * pLength )
 ```
-
-Returns MA_NOT_IMPLEMENTED if the length is unknown or cannot be determined. Decoders can return this.
 
 **Native result:** `ma_result`.
 
@@ -6284,6 +6399,8 @@ Source: [miniaudio.h:10887](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_a52772972a3599e4"></a>
 ## `ma_data_source_read_pcm_frames`
 
+Must support pFramesOut = NULL in which case a forward seek should be performed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6298,8 +6415,6 @@ Source: [miniaudio.h:10887](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_data_source_read_pcm_frames ( ma_data_source * pDataSource , void * pFramesOut , ma_uint64 frameCount , ma_uint64 * pFramesRead )
 ```
-
-Must support pFramesOut = NULL in which case a forward seek should be performed.
 
 **Native result:** `ma_result`.
 
@@ -6337,6 +6452,8 @@ Source: [miniaudio.h:5876](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_eeb69a9856c5093d"></a>
 ## `ma_data_source_seek_pcm_frames`
 
+Can only seek forward. Equivalent to ma_data_source_read_pcm_frames(pDataSource, NULL, frameCount, &framesRead);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6350,8 +6467,6 @@ Source: [miniaudio.h:5876](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_data_source_seek_pcm_frames ( ma_data_source * pDataSource , ma_uint64 frameCount , ma_uint64 * pFramesSeeked )
 ```
-
-Can only seek forward. Equivalent to ma_data_source_read_pcm_frames(pDataSource, NULL, frameCount, &framesRead);
 
 **Native result:** `ma_result`.
 
@@ -6371,6 +6486,8 @@ Source: [miniaudio.h:5877](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_37acf69b316224e5"></a>
 ## `ma_data_source_seek_seconds`
 
+Can only seek forward. Abstraction to ma_data_source_seek_pcm_frames()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6384,8 +6501,6 @@ Source: [miniaudio.h:5877](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_data_source_seek_seconds ( ma_data_source * pDataSource , float secondCount , float * pSecondsSeeked )
 ```
-
-Can only seek forward. Abstraction to ma_data_source_seek_pcm_frames()
 
 **Native result:** `ma_result`.
 
@@ -6436,6 +6551,8 @@ Source: [miniaudio.h:5878](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a4ad011330c7bec1"></a>
 ## `ma_data_source_seek_to_second`
 
+Abstraction to ma_data_source_seek_to_pcm_frame()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6448,8 +6565,6 @@ Source: [miniaudio.h:5878](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_data_source_seek_to_second ( ma_data_source * pDataSource , float seekPointInSeconds )
 ```
-
-Abstraction to ma_data_source_seek_to_pcm_frame()
 
 **Native result:** `ma_result`.
 
@@ -6718,6 +6833,8 @@ Source: [miniaudio.h:10120](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_a348ed08f04d9605"></a>
 ## `ma_decode_from_vfs`
 
+Helper for opening and decoding a file into a heap allocated block of memory. Free the returned pointer with ma_free(). On input, pConfig should be set to what you want. On output it will be set to what you got.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6733,8 +6850,6 @@ Source: [miniaudio.h:10120](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_decode_from_vfs ( ma_vfs * pVFS , const char * pFilePath , ma_decoder_config * pConfig , ma_uint64 * pFrameCountOut , void * * ppPCMFramesOut )
 ```
-
-Helper for opening and decoding a file into a heap allocated block of memory. Free the returned pointer with ma_free(). On input, pConfig should be set to what you want. On output it will be set to what you got.
 
 **Native result:** `ma_result`.
 
@@ -6868,6 +6983,8 @@ Source: [miniaudio.h:10050](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_8f2313698877c114"></a>
 ## `ma_decoder_get_available_frames`
 
+Retrieves the number of frames that can be read before reaching the end.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6881,14 +6998,6 @@ Source: [miniaudio.h:10050](https://github.com/michael0xf/LMX/blob/43981fc237f54
 MA_API ma_result ma_decoder_get_available_frames ( ma_decoder * pDecoder , ma_uint64 * pAvailableFrames )
 ```
 
-Retrieves the number of frames that can be read before reaching the end.
-
-This calls `ma_decoder_get_length_in_pcm_frames()` so you need to be aware of the rules for that function, in
-particular ensuring you do not call it on streams of an undefined length, such as internet radio.
-
-If the total length of the decoder cannot be retrieved, such as with Vorbis decoders, `MA_NOT_IMPLEMENTED` will be
-returned.
-
 **Native result:** `ma_result`.
 
 **Call shape [`ma_decoder_get_available_frames`](../audio.lm2#L47741):**
@@ -6896,6 +7005,17 @@ returned.
 ```lm2
 audio\miniaudio\ma_decoder_get_available_frames(input_pDecoder input_pAvailableFrames)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This calls `ma_decoder_get_length_in_pcm_frames()` so you need to be aware of the rules for that function, in
+particular ensuring you do not call it on streams of an undefined length, such as internet radio.
+
+If the total length of the decoder cannot be retrieved, such as with Vorbis decoders, `MA_NOT_IMPLEMENTED` will be
+returned.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:67881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67881)
 
@@ -6906,6 +7026,8 @@ Source: [miniaudio.h:10104](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_f91692c53f2c7b62"></a>
 ## `ma_decoder_get_cursor_in_pcm_frames`
+
+Retrieves the current position of the read cursor in PCM frames.
 
 ### Arguments
 
@@ -6919,8 +7041,6 @@ Source: [miniaudio.h:10104](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_decoder_get_cursor_in_pcm_frames ( ma_decoder * pDecoder , ma_uint64 * pCursor )
 ```
-
-Retrieves the current position of the read cursor in PCM frames.
 
 **Native result:** `ma_result`.
 
@@ -6940,6 +7060,8 @@ Source: [miniaudio.h:10083](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_05d1a92e63d6736c"></a>
 ## `ma_decoder_get_data_format`
 
+Retrieves the decoder's output data format.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6956,8 +7078,6 @@ Source: [miniaudio.h:10083](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_decoder_get_data_format ( ma_decoder * pDecoder , ma_format * pFormat , ma_uint32 * pChannels , ma_uint32 * pSampleRate , ma_channel * pChannelMap , size_t channelMapCap )
 ```
-
-Retrieves the decoder's output data format.
 
 **Native result:** `ma_result`.
 
@@ -6977,6 +7097,8 @@ Source: [miniaudio.h:10078](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_f6ef15ef3ff2a9e5"></a>
 ## `ma_decoder_get_length_in_pcm_frames`
 
+Retrieves the length of the decoder in PCM frames.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6989,19 +7111,6 @@ Source: [miniaudio.h:10078](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_decoder_get_length_in_pcm_frames ( ma_decoder * pDecoder , ma_uint64 * pLength )
 ```
-
-Retrieves the length of the decoder in PCM frames.
-
-Do not call this on streams of an undefined length, such as internet radio.
-
-If the length is unknown or an error occurs, 0 will be returned.
-
-This will always return 0 for Vorbis decoders. This is due to a limitation with stb_vorbis in push mode which is what miniaudio
-uses internally.
-
-For MP3's, this will decode the entire file. Do not call this in time critical scenarios.
-
-This function is not thread safe without your own synchronization.
 
 **Native result:** `ma_result`.
 
@@ -7026,6 +7135,22 @@ DecodedLength:
 ```
 
 Status 0 yields 48,000 frames. Use this count to size the output array.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Do not call this on streams of an undefined length, such as internet radio.
+
+If the length is unknown or an error occurs, 0 will be returned.
+
+This will always return 0 for Vorbis decoders. This is due to a limitation with stb_vorbis in push mode which is what miniaudio
+uses internally.
+
+For MP3's, this will decode the entire file. Do not call this in time critical scenarios.
+
+This function is not thread safe without your own synchronization.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:67842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67842)
 
@@ -7254,6 +7379,8 @@ Source: [miniaudio.h:10055](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_b17b92db3bb2d1d9"></a>
 ## `ma_decoder_read_pcm_frames`
 
+Reads PCM frames from the given decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7268,10 +7395,6 @@ Source: [miniaudio.h:10055](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_decoder_read_pcm_frames ( ma_decoder * pDecoder , void * pFramesOut , ma_uint64 frameCount , ma_uint64 * pFramesRead )
 ```
-
-Reads PCM frames from the given decoder.
-
-This is not thread safe without your own synchronization.
 
 **Native result:** `ma_result`.
 
@@ -7301,6 +7424,13 @@ Supply an audio file and a playback device. Example license — Unlicense OR MIT
 audio\miniaudio\ma_decoder_read_pcm_frames(input_pDecoder input_pFramesOut input_frameCount input_pFramesRead)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This is not thread safe without your own synchronization.
+
+</details>
+
 **Implementation in header:** [miniaudio.h:67590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67590)
 
 Source: [miniaudio.h:10064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10064) · [miniaudio.h:10069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L10069) · [simple_playback.c:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/miniaudio/examples/simple_playback.c#L24) · [miniaudio.h:67590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L67590)
@@ -7310,6 +7440,8 @@ Source: [miniaudio.h:10064](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_a10f3dcaf3f9b603"></a>
 ## `ma_decoder_seek_to_pcm_frame`
+
+Seeks to a PCM frame based on its absolute index.
 
 ### Arguments
 
@@ -7324,10 +7456,6 @@ Source: [miniaudio.h:10064](https://github.com/michael0xf/LMX/blob/43981fc237f54
 MA_API ma_result ma_decoder_seek_to_pcm_frame ( ma_decoder * pDecoder , ma_uint64 frameIndex )
 ```
 
-Seeks to a PCM frame based on its absolute index.
-
-This is not thread safe without your own synchronization.
-
 **Native result:** `ma_result`.
 
 **Call shape [`ma_decoder_seek_to_pcm_frame`](../audio.lm2#L47683):**
@@ -7335,6 +7463,13 @@ This is not thread safe without your own synchronization.
 ```lm2
 audio\miniaudio\ma_decoder_seek_to_pcm_frame(input_pDecoder input_frameIndex)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is not thread safe without your own synchronization.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:67758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-67758)
 
@@ -7345,6 +7480,8 @@ Source: [miniaudio.h:10071](https://github.com/michael0xf/LMX/blob/43981fc237f54
 
 <a id="method-capi_b8ccdd0c02ce05d8"></a>
 ## `ma_decoder_uninit`
+
+Uninitializes a decoder.
 
 ### Arguments
 
@@ -7357,8 +7494,6 @@ Source: [miniaudio.h:10071](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_decoder_uninit ( ma_decoder * pDecoder )
 ```
-
-Uninitializes a decoder.
 
 **Native result:** `ma_result`.
 
@@ -7460,6 +7595,8 @@ Source: [miniaudio.h:9927](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_394b040aa097b11b"></a>
 ## `ma_deinterleave_pcm_frames`
 
+Deinterleaves an interleaved buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7473,8 +7610,6 @@ Source: [miniaudio.h:9927](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_deinterleave_pcm_frames ( ma_format format , ma_uint32 channels , ma_uint64 frameCount , const void * pInterleavedPCMFrames , void * * ppDeinterleavedPCMFrames )
 ```
-
-Deinterleaves an interleaved buffer.
 
 **Native result:** `void`.
 
@@ -8146,6 +8281,8 @@ Source: [miniaudio.h:5030](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_43db07900b25f719"></a>
 ## `ma_device_config_init`
 
+Initializes a device config with default settings.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8158,7 +8295,36 @@ Source: [miniaudio.h:5030](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_device_config ma_device_config_init ( ma_device_type deviceType )
 ```
 
-Initializes a device config with default settings.
+**Native result:** `ma_device_config`.
+
+**Upstream usage excerpt:**
+
+```c
+if (ma_encoder_init_file(argv[1], &encoderConfig, &encoder) != MA_SUCCESS) {
+    printf("Failed to initialize output file.\n");
+    return -1;
+}
+
+deviceConfig = ma_device_config_init(ma_device_type_capture);
+deviceConfig.capture.format   = encoder.config.format;
+deviceConfig.capture.channels = encoder.config.channels;
+deviceConfig.sampleRate       = encoder.config.sampleRate;
+deviceConfig.dataCallback     = data_callback;
+deviceConfig.pUserData        = &encoder;
+
+result = ma_device_init(NULL, &deviceConfig, &device);
+```
+
+Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
+
+**Call shape [`ma_device_config_init`](../audio.lm2#L41716):**
+
+```lm2
+audio\miniaudio\ma_device_config_init(input_deviceType)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -8214,33 +8380,7 @@ See Also
 ma_device_init()
 ma_device_init_ex()
 
-**Native result:** `ma_device_config`.
-
-**Upstream usage excerpt:**
-
-```c
-if (ma_encoder_init_file(argv[1], &encoderConfig, &encoder) != MA_SUCCESS) {
-    printf("Failed to initialize output file.\n");
-    return -1;
-}
-
-deviceConfig = ma_device_config_init(ma_device_type_capture);
-deviceConfig.capture.format   = encoder.config.format;
-deviceConfig.capture.channels = encoder.config.channels;
-deviceConfig.sampleRate       = encoder.config.sampleRate;
-deviceConfig.dataCallback     = data_callback;
-deviceConfig.pUserData        = &encoder;
-
-result = ma_device_init(NULL, &deviceConfig, &device);
-```
-
-Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
-
-**Call shape [`ma_device_config_init`](../audio.lm2#L41716):**
-
-```lm2
-audio\miniaudio\ma_device_config_init(input_deviceType)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:43782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43782)
 
@@ -8251,6 +8391,8 @@ Source: [miniaudio.h:8555](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_98c66b934f7b05f4"></a>
 ## `ma_device_get_context`
+
+Retrieves a pointer to the context that owns the given device.
 
 ### Arguments
 
@@ -8263,8 +8405,6 @@ Source: [miniaudio.h:8555](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_context * ma_device_get_context ( ma_device * pDevice )
 ```
-
-Retrieves a pointer to the context that owns the given device.
 
 **Native result:** `ma_context *`.
 
@@ -8284,6 +8424,8 @@ Source: [miniaudio.h:9047](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_6fb6d921517d5e48"></a>
 ## `ma_device_get_info`
 
+Retrieves information about the device.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8298,7 +8440,16 @@ Source: [miniaudio.h:9047](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_get_info ( ma_device * pDevice , ma_device_type type , ma_device_info * pDeviceInfo )
 ```
 
-Retrieves information about the device.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_get_info`](../audio.lm2#L47989):**
+
+```lm2
+audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -8326,13 +8477,7 @@ Callback Safety
 Unsafe. You should avoid calling this in the data callback because it may call into the backend
 which may or may not be safe.
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_get_info`](../audio.lm2#L47989):**
-
-```lm2
-audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44381)
 
@@ -8343,6 +8488,8 @@ Source: [miniaudio.h:9058](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_bee53da4dfd33992"></a>
 ## `ma_device_get_log`
+
+Helper function for retrieving the log object associated with the context that owns this device.
 
 ### Arguments
 
@@ -8355,8 +8502,6 @@ Source: [miniaudio.h:9058](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_log * ma_device_get_log ( ma_device * pDevice )
 ```
-
-Helper function for retrieving the log object associated with the context that owns this device.
 
 **Native result:** `ma_log *`.
 
@@ -8376,6 +8521,8 @@ Source: [miniaudio.h:9052](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a5676c87f48cec7b"></a>
 ## `ma_device_get_master_volume`
 
+Retrieves the master volume factor for the device.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8389,7 +8536,16 @@ Source: [miniaudio.h:9052](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_get_master_volume ( ma_device * pDevice , float * pVolume )
 ```
 
-Retrieves the master volume factor for the device.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_get_master_volume`](../audio.lm2#L48036):**
+
+```lm2
+audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -8423,13 +8579,7 @@ ma_device_set_master_volume()
 ma_device_set_master_volume_gain_db()
 ma_device_get_master_volume_gain_db()
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_get_master_volume`](../audio.lm2#L48036):**
-
-```lm2
-audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44631)
 
@@ -8440,6 +8590,8 @@ Source: [miniaudio.h:9422](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_9ee1f6f91f4b35d0"></a>
 ## `ma_device_get_master_volume_db`
+
+Retrieves the master gain in decibels.
 
 ### Arguments
 
@@ -8454,7 +8606,16 @@ Source: [miniaudio.h:9422](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_get_master_volume_db ( ma_device * pDevice , float * pGainDB )
 ```
 
-Retrieves the master gain in decibels.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_get_master_volume_db`](../audio.lm2#L48023):**
+
+```lm2
+audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -8488,13 +8649,7 @@ ma_device_set_master_volume_db()
 ma_device_set_master_volume()
 ma_device_get_master_volume()
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_get_master_volume_db`](../audio.lm2#L48023):**
-
-```lm2
-audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44656)
 
@@ -8505,6 +8660,8 @@ Source: [miniaudio.h:9512](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_af89ab1c2928c463"></a>
 ## `ma_device_get_name`
+
+Retrieves the name of the device.
 
 ### Arguments
 
@@ -8522,7 +8679,16 @@ Source: [miniaudio.h:9512](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_get_name ( ma_device * pDevice , ma_device_type type , char * pName , size_t nameCap , size_t * pLengthNotIncludingNullTerminator )
 ```
 
-Retrieves the name of the device.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_get_name`](../audio.lm2#L47954):**
+
+```lm2
+audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -8566,13 +8732,7 @@ most cases and will avoid the need for the inefficiency of calling this function
 
 This is implemented in terms of `ma_device_get_info()`.
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_get_name`](../audio.lm2#L47954):**
-
-```lm2
-audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44417)
 
@@ -8583,6 +8743,8 @@ Source: [miniaudio.h:9094](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_712895690acd6a43"></a>
 ## `ma_device_get_state`
+
+Retrieves the state of the device.
 
 ### Arguments
 
@@ -8596,7 +8758,16 @@ Source: [miniaudio.h:9094](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_device_state ma_device_get_state ( const ma_device * pDevice )
 ```
 
-Retrieves the state of the device.
+**Native result:** `ma_device_state`.
+
+**Call shape [`ma_device_get_state`](../audio.lm2#L52764):**
+
+```lm2
+audio\miniaudio\ma_device_get_state(input_pDevice)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -8642,13 +8813,7 @@ When the state of the device is changed with `ma_device_start()` or `ma_device_s
 value returned by this function could potentially be out of sync. If this is significant to your program you need to implement your own
 synchronization.
 
-**Native result:** `ma_device_state`.
-
-**Call shape [`ma_device_get_state`](../audio.lm2#L52764):**
-
-```lm2
-audio\miniaudio\ma_device_get_state(input_pDevice)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44607)
 
@@ -8659,6 +8824,8 @@ Source: [miniaudio.h:9270](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_0fa2b516b81f75ac"></a>
 ## `ma_device_handle_backend_data_callback`
+
+Called from the data callback of asynchronous backends to allow miniaudio to process the data and fire the miniaudio data callback.
 
 ### Arguments
 
@@ -8675,7 +8842,16 @@ Source: [miniaudio.h:9270](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_handle_backend_data_callback ( ma_device * pDevice , void * pOutput , const void * pInput , ma_uint32 frameCount )
 ```
 
-Called from the data callback of asynchronous backends to allow miniaudio to process the data and fire the miniaudio data callback.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_handle_backend_data_callback`](../audio.lm2#L48009):**
+
+```lm2
+audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -8714,13 +8890,7 @@ which case `pInput` will be processed first, followed by `pOutput`.
 If you are implementing a custom backend, and that backend uses a callback for data delivery, you'll need to call this from inside that
 callback.
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_handle_backend_data_callback`](../audio.lm2#L48009):**
-
-```lm2
-audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44677)
 
@@ -8763,6 +8933,8 @@ Source: [miniaudio.h:7072](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_7acfdb504083d35f"></a>
 ## `ma_device_init`
 
+Initializes a device.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8777,7 +8949,36 @@ Source: [miniaudio.h:7072](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_init ( ma_context * pContext , const ma_device_config * pConfig , ma_device * pDevice )
 ```
 
-Initializes a device.
+**Native result:** `ma_result`.
+
+**Upstream usage excerpt:**
+
+```c
+deviceConfig.capture.channels = encoder.config.channels;
+deviceConfig.sampleRate       = encoder.config.sampleRate;
+deviceConfig.dataCallback     = data_callback;
+deviceConfig.pUserData        = &encoder;
+
+result = ma_device_init(NULL, &deviceConfig, &device);
+if (result != MA_SUCCESS) {
+    printf("Failed to initialize capture device.\n");
+    return -2;
+}
+
+result = ma_device_start(&device);
+if (result != MA_SUCCESS) {
+```
+
+Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
+
+**Call shape [`ma_device_init`](../audio.lm2#L47358):**
+
+```lm2
+audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 A device represents a physical audio device. The idea is you send or receive audio data from the device to either play it back through a speaker, or capture it
 from a microphone. Whether or not you should send or receive data from the device (or both) depends on the type of device you are initializing which can be
@@ -8786,10 +8987,14 @@ device is done via a callback which is fired by miniaudio at periodic time inter
 
 The frequency at which data is delivered to and from a device depends on the size of its period. The size of the period can be defined in terms of PCM frames
 or milliseconds, whichever is more convenient. Generally speaking, the smaller the period, the lower the latency at the expense of higher CPU usage and
-increased risk of glitching due to the more frequent and granular data deliver intervals. The size of a period will depend on your requirements, but
+increased risk of glitching due to the more frequent and granular data deliver intervals.
+
+The size of a period will depend on your requirements, but
 miniaudio's defaults should work fine for most scenarios. If you're building a game you should leave this fairly small, whereas if you're building a simple
 media player you can make it larger. Note that the period size you request is actually just a hint - miniaudio will tell the backend what you want, but the
-backend is ultimately responsible for what it gives you. You cannot assume you will get exactly what you ask for.
+backend is ultimately responsible for what it gives you.
+
+You cannot assume you will get exactly what you ask for.
 
 When delivering data to and from a device you need to make sure it's in the correct format which you can set through the device configuration. You just set the
 format that you want to use and miniaudio will perform all of the necessary conversion for you internally. When delivering data to and from the callback you
@@ -9014,9 +9219,10 @@ If both `periodSizeInFrames` and `periodSizeInMilliseconds` are set to zero, it 
 
 If you request exclusive mode and the backend does not support it an error will be returned. For robustness, you may want to first try initializing the device
 in exclusive mode, and then fall back to shared mode if required. Alternatively you can just request shared mode (the default if you leave it unset in the
-config) which is the most reliable option. Some backends do not have a practical way of choosing whether or not the device should be exclusive or not (ALSA,
-for example) in which case it just acts as a hint. Unless you have special requirements you should try avoiding exclusive mode as it's intrusive to the user.
-Starting with Windows 10, miniaudio will use low-latency shared mode where possible which may make exclusive mode unnecessary.
+config) which is the most reliable option.
+
+Some backends do not have a practical way of choosing whether or not the device should be exclusive or not (ALSA,
+for example) in which case it just acts as a hint. Unless you have special requirements you should try avoiding exclusive mode as it's intrusive to the user. Starting with Windows 10, miniaudio will use low-latency shared mode where possible which may make exclusive mode unnecessary.
 
 When sending or receiving data to/from a device, miniaudio will internally perform a format conversion to convert between the format specified by the config
 and the format used internally by the backend. If you pass in 0 for the sample format, channel count, sample rate _and_ channel map, data transmission will run
@@ -9097,33 +9303,7 @@ ma_context_init()
 ma_context_get_devices()
 ma_context_enumerate_devices()
 
-**Native result:** `ma_result`.
-
-**Upstream usage excerpt:**
-
-```c
-deviceConfig.capture.channels = encoder.config.channels;
-deviceConfig.sampleRate       = encoder.config.sampleRate;
-deviceConfig.dataCallback     = data_callback;
-deviceConfig.pUserData        = &encoder;
-
-result = ma_device_init(NULL, &deviceConfig, &device);
-if (result != MA_SUCCESS) {
-    printf("Failed to initialize capture device.\n");
-    return -2;
-}
-
-result = ma_device_start(&device);
-if (result != MA_SUCCESS) {
-```
-
-Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
-
-**Call shape [`ma_device_init`](../audio.lm2#L47358):**
-
-```lm2
-audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:43792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-43792)
 
@@ -9134,6 +9314,8 @@ Source: [miniaudio.h:8622](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_8024296783d1dd7c"></a>
 ## `ma_device_init_ex`
+
+Initializes a device without a context, with extra parameters for controlling the configuration of the internal self-managed context.
 
 ### Arguments
 
@@ -9151,7 +9333,16 @@ Source: [miniaudio.h:8622](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_init_ex ( const ma_backend backends [ ] , ma_uint32 backendCount , const ma_context_config * pContextConfig , const ma_device_config * pConfig , ma_device * pDevice )
 ```
 
-Initializes a device without a context, with extra parameters for controlling the configuration of the internal self-managed context.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_init_ex`](../audio.lm2#L43191):**
+
+```lm2
+audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This is the same as `ma_device_init()`, only instead of a context being passed in, the parameters from `ma_context_init()` are passed in instead. This function
 allows you to configure the internally created context.
@@ -9200,13 +9391,7 @@ ma_device_uninit()
 ma_device_config_init()
 ma_context_init()
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_init_ex`](../audio.lm2#L43191):**
-
-```lm2
-audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44201)
 
@@ -9217,6 +9402,8 @@ Source: [miniaudio.h:8954](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_5119a54921c5d183"></a>
 ## `ma_device_is_started`
+
+Determines whether or not the device is started.
 
 ### Arguments
 
@@ -9230,7 +9417,16 @@ Source: [miniaudio.h:8954](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_bool32 ma_device_is_started ( const ma_device * pDevice )
 ```
 
-Determines whether or not the device is started.
+**Native result:** `ma_bool32`.
+
+**Call shape [`ma_device_is_started`](../audio.lm2#L52754):**
+
+```lm2
+audio\miniaudio\ma_device_is_started(input_pDevice)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -9255,13 +9451,7 @@ See Also
 ma_device_start()
 ma_device_stop()
 
-**Native result:** `ma_bool32`.
-
-**Call shape [`ma_device_is_started`](../audio.lm2#L52754):**
-
-```lm2
-audio\miniaudio\ma_device_is_started(input_pDevice)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44602)
 
@@ -9424,6 +9614,8 @@ Source: [miniaudio.h:6769](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_4a8e9ecbd1ac208f"></a>
 ## `ma_device_post_init`
 
+Performs post backend initialization routines for setting up internal data conversion.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9439,7 +9631,16 @@ Source: [miniaudio.h:6769](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_post_init ( ma_device * pDevice , ma_device_type deviceType , const ma_device_descriptor * pPlaybackDescriptor , const ma_device_descriptor * pCaptureDescriptor )
 ```
 
-Performs post backend initialization routines for setting up internal data conversion.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_post_init`](../audio.lm2#L47972):**
+
+```lm2
+audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This should be called whenever the backend is initialized. The only time this should be called from
 outside of miniaudio is if you're implementing a custom backend, and you would only do it if you
@@ -9479,13 +9680,7 @@ is specified as a parameter rather than deriving it from the device.
 You do not need to call this manually unless you are doing a custom backend, in which case you need
 only do it if you're manually performing rerouting or reinitialization.
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_post_init`](../audio.lm2#L47972):**
-
-```lm2
-audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:42863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-42863)
 
@@ -9496,6 +9691,8 @@ Source: [miniaudio.h:9325](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_621bf8bc0218852a"></a>
 ## `ma_device_set_master_volume`
+
+Sets the master volume factor for the device.
 
 ### Arguments
 
@@ -9510,7 +9707,16 @@ Source: [miniaudio.h:9325](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_set_master_volume ( ma_device * pDevice , float volume )
 ```
 
-Sets the master volume factor for the device.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_set_master_volume`](../audio.lm2#L47897):**
+
+```lm2
+audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The volume factor must be between 0 (silence) and 1 (full volume). Use `ma_device_set_master_volume_db()` to use decibel notation, where 0 is full volume and
 values less than 0 decreases the volume.
@@ -9549,13 +9755,7 @@ ma_device_get_master_volume()
 ma_device_set_master_volume_db()
 ma_device_get_master_volume_db()
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_set_master_volume`](../audio.lm2#L47897):**
-
-```lm2
-audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44616)
 
@@ -9566,6 +9766,8 @@ Source: [miniaudio.h:9374](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_7ff739c5279d65a5"></a>
 ## `ma_device_set_master_volume_db`
+
+Sets the master volume for the device as gain in decibels.
 
 ### Arguments
 
@@ -9580,7 +9782,16 @@ Source: [miniaudio.h:9374](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_set_master_volume_db ( ma_device * pDevice , float gainDB )
 ```
 
-Sets the master volume for the device as gain in decibels.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_set_master_volume_db`](../audio.lm2#L47885):**
+
+```lm2
+audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 A gain of 0 is full volume, whereas a gain of < 0 will decrease the volume.
 
@@ -9618,13 +9829,7 @@ ma_device_get_master_volume_gain_db()
 ma_device_set_master_volume()
 ma_device_get_master_volume()
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_set_master_volume_db`](../audio.lm2#L47885):**
-
-```lm2
-audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44647)
 
@@ -9635,6 +9840,8 @@ Source: [miniaudio.h:9465](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_8d18e05cf0140d11"></a>
 ## `ma_device_start`
+
+Starts the device. For playback devices this begins playback. For capture devices it begins recording.
 
 ### Arguments
 
@@ -9648,7 +9855,36 @@ Source: [miniaudio.h:9465](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_start ( ma_device * pDevice )
 ```
 
-Starts the device. For playback devices this begins playback. For capture devices it begins recording.
+**Native result:** `ma_result`.
+
+**Upstream usage excerpt:**
+
+```c
+if (result != MA_SUCCESS) {
+    printf("Failed to initialize capture device.\n");
+    return -2;
+}
+
+result = ma_device_start(&device);
+if (result != MA_SUCCESS) {
+    ma_device_uninit(&device);
+    printf("Failed to start device.\n");
+    return -3;
+}
+
+printf("Press Enter to stop recording...\n");
+```
+
+Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
+
+**Call shape [`ma_device_start`](../audio.lm2#L53896):**
+
+```lm2
+audio\miniaudio\ma_device_start(input_pDevice)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Use `ma_device_stop()` to stop the device.
 
@@ -9682,33 +9918,7 @@ See Also
 --------
 ma_device_stop()
 
-**Native result:** `ma_result`.
-
-**Upstream usage excerpt:**
-
-```c
-if (result != MA_SUCCESS) {
-    printf("Failed to initialize capture device.\n");
-    return -2;
-}
-
-result = ma_device_start(&device);
-if (result != MA_SUCCESS) {
-    ma_device_uninit(&device);
-    printf("Failed to start device.\n");
-    return -3;
-}
-
-printf("Press Enter to stop recording...\n");
-```
-
-Choose a recording device and an output WAV filename. Example license — Unlicense OR MIT-0.
-
-**Call shape [`ma_device_start`](../audio.lm2#L53896):**
-
-```lm2
-audio\miniaudio\ma_device_start(input_pDevice)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44456)
 
@@ -9719,6 +9929,8 @@ Source: [miniaudio.h:9147](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_30cffd2098af55ee"></a>
 ## `ma_device_stop`
+
+Stops the device. For playback devices this stops playback. For capture devices it stops recording.
 
 ### Arguments
 
@@ -9732,7 +9944,16 @@ Source: [miniaudio.h:9147](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_device_stop ( ma_device * pDevice )
 ```
 
-Stops the device. For playback devices this stops playback. For capture devices it stops recording.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_device_stop`](../audio.lm2#L53902):**
+
+```lm2
+audio\miniaudio\ma_device_stop(input_pDevice)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Use `ma_device_start()` to start the device again.
 
@@ -9769,13 +9990,7 @@ See Also
 --------
 ma_device_start()
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_device_stop`](../audio.lm2#L53902):**
-
-```lm2
-audio\miniaudio\ma_device_stop(input_pDevice)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:44525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44525)
 
@@ -9787,6 +10002,8 @@ Source: [miniaudio.h:9190](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_907875b9302d820b"></a>
 ## `ma_device_uninit`
 
+Uninitializes a device.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9796,32 +10013,6 @@ Source: [miniaudio.h:9190](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_device_uninit ( ma_device * pDevice )
 ```
-
-Uninitializes a device.
-
-This will explicitly stop the device. You do not need to call `ma_device_stop()` beforehand, but it's harmless if you do.
-
-Parameters
-----------
-pDevice (in)
-A pointer to the device to stop.
-
-Return Value
-------------
-Nothing
-
-Thread Safety
--------------
-Unsafe. As soon as this API is called the device should be considered undefined.
-
-Callback Safety
----------------
-Unsafe. It is not safe to call this inside any callback. Doing this will result in a deadlock.
-
-See Also
---------
-ma_device_init()
-ma_device_stop()
 
 **Native result:** `void`.
 
@@ -9850,6 +10041,35 @@ Choose a recording device and an output WAV filename. Example license — Unlice
 ```lm2
 audio\miniaudio\ma_device_uninit(input_pDevice)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This will explicitly stop the device. You do not need to call `ma_device_stop()` beforehand, but it's harmless if you do.
+
+Parameters
+----------
+pDevice (in)
+A pointer to the device to stop.
+
+Return Value
+------------
+Nothing
+
+Thread Safety
+-------------
+Unsafe. As soon as this API is called the device should be considered undefined.
+
+Callback Safety
+---------------
+Unsafe. It is not safe to call this inside any callback. Doing this will result in a deadlock.
+
+See Also
+--------
+ma_device_init()
+ma_device_stop()
+
+</details>
 
 **Implementation in header:** [miniaudio.h:44290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44290)
 
@@ -10624,6 +10844,8 @@ Source: [miniaudio.h:11377](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_cf9f0245cbacb3c3"></a>
 ## `ma_engine_get_time`
 
+Deprecated. Use ma_engine_get_time_in_pcm_frames(). Will be removed in version 0.12.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10635,8 +10857,6 @@ Source: [miniaudio.h:11377](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_uint64 ma_engine_get_time ( const ma_engine * pEngine )
 ```
-
-Deprecated. Use ma_engine_get_time_in_pcm_frames(). Will be removed in version 0.12.
 
 **Native result:** `ma_uint64`.
 
@@ -11330,6 +11550,8 @@ Source: [miniaudio.h:11219](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_919a857add33e6e8"></a>
 ## `ma_engine_play_sound`
 
+Fire and forget.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11343,8 +11565,6 @@ Source: [miniaudio.h:11219](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_engine_play_sound ( ma_engine * pEngine , const char * pFilePath , ma_sound_group * pGroup )
 ```
-
-Fire and forget.
 
 **Native result:** `ma_result`.
 
@@ -11481,6 +11701,8 @@ Source: [miniaudio.h:11383](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_a03bdb621a14d71d"></a>
 ## `ma_engine_set_time`
 
+Deprecated. Use ma_engine_set_time_in_pcm_frames(). Will be removed in version 0.12.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11493,8 +11715,6 @@ Source: [miniaudio.h:11383](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_engine_set_time ( ma_engine * pEngine , ma_uint64 globalTime )
 ```
-
-Deprecated. Use ma_engine_set_time_in_pcm_frames(). Will be removed in version 0.12.
 
 **Native result:** `ma_result`.
 
@@ -11711,6 +11931,8 @@ Source: [miniaudio.h:11361](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_e02146d541f2a062"></a>
 ## `ma_event_init`
 
+Initializes an auto-reset event.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11722,8 +11944,6 @@ Source: [miniaudio.h:11361](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_event_init ( ma_event * pEvent )
 ```
-
-Initializes an auto-reset event.
 
 **Native result:** `ma_result`.
 
@@ -11778,6 +11998,8 @@ Source: [miniaudio.h:6227](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_084e5f1ad934ac5d"></a>
 ## `ma_event_signal`
 
+Signals the specified auto-reset event.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11789,8 +12011,6 @@ Source: [miniaudio.h:6227](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_event_signal ( ma_event * pEvent )
 ```
-
-Signals the specified auto-reset event.
 
 **Native result:** `ma_result`.
 
@@ -11830,6 +12050,8 @@ Source: [miniaudio.h:6242](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_2bd872b9154e58bf"></a>
 ## `ma_event_uninit`
 
+Uninitializes an auto-reset event.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11839,8 +12061,6 @@ Source: [miniaudio.h:6242](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_event_uninit ( ma_event * pEvent )
 ```
-
-Uninitializes an auto-reset event.
 
 **Native result:** `void`.
 
@@ -11860,6 +12080,8 @@ Source: [miniaudio.h:6232](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_5bd7ab5bcf113319"></a>
 ## `ma_event_wait`
 
+Waits for the specified auto-reset event to become signalled.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11871,8 +12093,6 @@ Source: [miniaudio.h:6232](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_event_wait ( ma_event * pEvent )
 ```
-
-Waits for the specified auto-reset event to become signalled.
 
 **Native result:** `ma_result`.
 
@@ -12132,6 +12352,8 @@ Source: [miniaudio.h:5133](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_c71aeac282dc5568"></a>
 ## `ma_fence_acquire`
 
+Increment counter.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12143,8 +12365,6 @@ Source: [miniaudio.h:5133](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_fence_acquire ( ma_fence * pFence )
 ```
-
-Increment counter.
 
 **Native result:** `ma_result`.
 
@@ -12194,6 +12414,8 @@ Source: [miniaudio.h:6277](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_dc267795dd9778df"></a>
 ## `ma_fence_release`
 
+Decrement counter.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12205,8 +12427,6 @@ Source: [miniaudio.h:6277](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_fence_release ( ma_fence * pFence )
 ```
-
-Decrement counter.
 
 **Native result:** `ma_result`.
 
@@ -12254,6 +12474,8 @@ Source: [miniaudio.h:6278](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_fbb452a0ff6c143f"></a>
 ## `ma_fence_wait`
 
+Wait for counter to reach 0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12265,8 +12487,6 @@ Source: [miniaudio.h:6278](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_fence_wait ( ma_fence * pFence )
 ```
-
-Wait for counter to reach 0.
 
 **Native result:** `ma_result`.
 
@@ -12286,6 +12506,8 @@ Source: [miniaudio.h:6281](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e657138045e46d06"></a>
 ## `ma_free`
 
+free()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12296,8 +12518,6 @@ Source: [miniaudio.h:6281](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_free ( void * p , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-free()
 
 **Native result:** `void`.
 
@@ -12648,6 +12868,8 @@ Source: [miniaudio.h:5066](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_6b31b932c6b69d3c"></a>
 ## `ma_get_backend_from_name`
 
+Retrieves the backend enum from the given name.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12660,8 +12882,6 @@ Source: [miniaudio.h:5066](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_get_backend_from_name ( const char * pBackendName , ma_backend * pBackend )
 ```
-
-Retrieves the backend enum from the given name.
 
 **Native result:** `ma_result`.
 
@@ -12681,6 +12901,8 @@ Source: [miniaudio.h:9663](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_d841b05b7c3681f3"></a>
 ## `ma_get_backend_name`
 
+Retrieves a friendly name for a backend.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12692,8 +12914,6 @@ Source: [miniaudio.h:9663](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API const char * ma_get_backend_name ( ma_backend backend )
 ```
-
-Retrieves a friendly name for a backend.
 
 **Native result:** `const char *`.
 
@@ -12764,6 +12984,8 @@ Source: [miniaudio.h:6171](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_29630daf3106a875"></a>
 ## `ma_get_bytes_per_sample`
 
+Retrieves the size of a sample in bytes for the given format.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12776,13 +12998,6 @@ Source: [miniaudio.h:6171](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_uint32 ma_get_bytes_per_sample ( ma_format format )
 ```
 
-Retrieves the size of a sample in bytes for the given format.
-
-This API is efficient and is implemented using a lookup table.
-
-Thread Safety: SAFE
-This API is pure.
-
 **Native result:** `ma_uint32`.
 
 **Call shape [`ma_get_bytes_per_sample`](../audio.lm2#L41927):**
@@ -12790,6 +13005,16 @@ This API is pure.
 ```lm2
 audio\miniaudio\ma_get_bytes_per_sample(input_format)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This API is efficient and is implemented using a lookup table.
+
+Thread Safety: SAFE
+This API is pure.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:59307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59307)
 
@@ -12800,6 +13025,8 @@ Source: [miniaudio.h:6162](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_d629b941e73aee8e"></a>
 ## `ma_get_enabled_backends`
+
+Retrieves compile-time enabled backends.
 
 ### Arguments
 
@@ -12815,7 +13042,16 @@ Source: [miniaudio.h:6162](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_get_enabled_backends ( ma_backend * pBackends , size_t backendCap , size_t * pBackendCount )
 ```
 
-Retrieves compile-time enabled backends.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_get_enabled_backends`](../audio.lm2#L47122):**
+
+```lm2
+audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Parameters
 ----------
@@ -12878,13 +13114,7 @@ See Also
 --------
 ma_is_backend_enabled()
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_get_enabled_backends`](../audio.lm2#L47122):**
-
-```lm2
-audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:19762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-19762)
 
@@ -12895,6 +13125,8 @@ Source: [miniaudio.h:9673](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_e95fcbaa4f92c409"></a>
 ## `ma_get_format_name`
+
+Retrieves a friendly name for a format.
 
 ### Arguments
 
@@ -12907,8 +13139,6 @@ Source: [miniaudio.h:9673](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API const char * ma_get_format_name ( ma_format format )
 ```
-
-Retrieves a friendly name for a format.
 
 **Native result:** `const char *`.
 
@@ -14208,6 +14438,8 @@ Source: [miniaudio.h:4812](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_eb4349b5ce3dd0eb"></a>
 ## `ma_interleave_pcm_frames`
 
+Interleaves a group of deinterleaved buffers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14221,8 +14453,6 @@ Source: [miniaudio.h:4812](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_interleave_pcm_frames ( ma_format format , ma_uint32 channels , ma_uint64 frameCount , const void * * ppDeinterleavedPCMFrames , void * pInterleavedPCMFrames )
 ```
-
-Interleaves a group of deinterleaved buffers.
 
 **Native result:** `void`.
 
@@ -14242,6 +14472,8 @@ Source: [miniaudio.h:5700](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_50f6e010e9cfab2d"></a>
 ## `ma_is_backend_enabled`
 
+Determines whether or not the given backend is available by the compilation environment.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14253,8 +14485,6 @@ Source: [miniaudio.h:5700](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_bool32 ma_is_backend_enabled ( ma_backend backend )
 ```
-
-Determines whether or not the given backend is available by the compilation environment.
 
 **Native result:** `ma_bool32`.
 
@@ -14274,6 +14504,8 @@ Source: [miniaudio.h:9668](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_82dffdfe227b15af"></a>
 ## `ma_is_loopback_supported`
 
+Determines whether or not loopback mode is support by a backend.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14285,8 +14517,6 @@ Source: [miniaudio.h:9668](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_bool32 ma_is_loopback_supported ( ma_backend backend )
 ```
-
-Determines whether or not loopback mode is support by a backend.
 
 **Native result:** `ma_bool32`.
 
@@ -14511,6 +14741,8 @@ Source: [miniaudio.h:6585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a7b9b0d0ed299aab"></a>
 ## `ma_job_queue_next`
 
+Returns MA_CANCELLED if the next job is a quit job.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14523,8 +14755,6 @@ Source: [miniaudio.h:6585](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_job_queue_next ( ma_job_queue * pQueue , ma_job * pJob )
 ```
-
-Returns MA_CANCELLED if the next job is a quit job.
 
 **Native result:** `ma_result`.
 
@@ -15074,6 +15304,8 @@ Source: [miniaudio.h:4582](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_534e4b1a671bfdf6"></a>
 ## `ma_log_level_to_string`
 
+Converts a log level to a string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15085,8 +15317,6 @@ Source: [miniaudio.h:4582](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API const char * ma_log_level_to_string ( ma_uint32 logLevel )
 ```
-
-Converts a log level to a string.
 
 **Native result:** `const char *`.
 
@@ -16722,6 +16952,8 @@ Source: [miniaudio.h:4725](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_de71c0397be9a43b"></a>
 ## `ma_malloc`
 
+malloc()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16734,8 +16966,6 @@ Source: [miniaudio.h:4725](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void * ma_malloc ( size_t sz , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-malloc()
 
 **Native result:** `void *`.
 
@@ -16775,6 +17005,8 @@ Source: [miniaudio.h:6122](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_1bafa3db98fc3d6e"></a>
 ## `ma_mix_pcm_frames_f32`
 
+Mixes the specified number of frames in floating point format with a volume factor.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16791,10 +17023,6 @@ Source: [miniaudio.h:6122](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_mix_pcm_frames_f32 ( float * pDst , const float * pSrc , ma_uint64 frameCount , ma_uint32 channels , float volume )
 ```
 
-Mixes the specified number of frames in floating point format with a volume factor.
-
-This will run on an optimized path when the volume is equal to 1.
-
 **Native result:** `ma_result`.
 
 **Call shape [`ma_mix_pcm_frames_f32`](../audio.lm2#L46890):**
@@ -16802,6 +17030,13 @@ This will run on an optimized path when the volume is equal to 1.
 ```lm2
 audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This will run on an optimized path when the volume is equal to 1.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:45246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45246)
 
@@ -16812,6 +17047,8 @@ Source: [miniaudio.h:9859](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_1d96999e958a7627"></a>
 ## `ma_mutex_init`
+
+Creates a mutex.
 
 ### Arguments
 
@@ -16825,10 +17062,6 @@ Source: [miniaudio.h:9859](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_mutex_init ( ma_mutex * pMutex )
 ```
 
-Creates a mutex.
-
-A mutex must be created from a valid context. A mutex is initially unlocked.
-
 **Native result:** `ma_result`.
 
 **Call shape [`ma_mutex_init`](../audio.lm2#L54205):**
@@ -16836,6 +17069,13 @@ A mutex must be created from a valid context. A mutex is initially unlocked.
 ```lm2
 audio\miniaudio\ma_mutex_init(input_pMutex)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+A mutex must be created from a valid context. A mutex is initially unlocked.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:18167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-18167)
 
@@ -16847,6 +17087,8 @@ Source: [miniaudio.h:6204](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e67c79f59ad202e8"></a>
 ## `ma_mutex_lock`
 
+Locks a mutex with an infinite timeout.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16856,8 +17098,6 @@ Source: [miniaudio.h:6204](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_mutex_lock ( ma_mutex * pMutex )
 ```
-
-Locks a mutex with an infinite timeout.
 
 **Native result:** `void`.
 
@@ -16877,6 +17117,8 @@ Source: [miniaudio.h:6216](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_fcd7f6b68947f481"></a>
 ## `ma_mutex_uninit`
 
+Deletes a mutex.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16886,8 +17128,6 @@ Source: [miniaudio.h:6216](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_mutex_uninit ( ma_mutex * pMutex )
 ```
-
-Deletes a mutex.
 
 **Native result:** `void`.
 
@@ -16907,6 +17147,8 @@ Source: [miniaudio.h:6211](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_9ad45a5f62e3a7ea"></a>
 ## `ma_mutex_unlock`
 
+Unlocks a mutex.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16916,8 +17158,6 @@ Source: [miniaudio.h:6211](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_mutex_unlock ( ma_mutex * pMutex )
 ```
-
-Unlocks a mutex.
 
 **Native result:** `void`.
 
@@ -18842,6 +19082,8 @@ Source: [miniaudio.h:9793](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_9638d8363d26d36a"></a>
 ## `ma_offset_pcm_frames_ptr`
 
+Offsets a pointer by the specified number of PCM frames.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18856,8 +19098,6 @@ Source: [miniaudio.h:9793](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void * ma_offset_pcm_frames_ptr ( void * p , ma_uint64 offsetInFrames , ma_format format , ma_uint32 channels )
 ```
-
-Offsets a pointer by the specified number of PCM frames.
 
 **Native result:** `void *`.
 
@@ -19314,6 +19554,8 @@ Source: [miniaudio.h:6015](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e174c0ceb881c8ce"></a>
 ## `ma_paged_audio_buffer_read_pcm_frames`
 
+Returns MA_AT_END if no more pages available.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19328,8 +19570,6 @@ Source: [miniaudio.h:6015](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_paged_audio_buffer_read_pcm_frames ( ma_paged_audio_buffer * pPagedAudioBuffer , void * pFramesOut , ma_uint64 frameCount , ma_uint64 * pFramesRead )
 ```
-
-Returns MA_AT_END if no more pages available.
 
 **Native result:** `ma_result`.
 
@@ -20265,6 +20505,8 @@ Source: [miniaudio.h:6070](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_8209251af42d9d8c"></a>
 ## `ma_pcm_rb_pointer_distance`
 
+Return value is in frames.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20276,8 +20518,6 @@ Source: [miniaudio.h:6070](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_int32 ma_pcm_rb_pointer_distance ( ma_pcm_rb * pRB )
 ```
-
-Return value is in frames.
 
 **Native result:** `ma_int32`.
 
@@ -20847,6 +21087,8 @@ Source: [miniaudio.h:5675](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_5f42fafeb9fdcd56"></a>
 ## `ma_pcm_u8_to_s16`
 
+*********************************************************************************************************************************************************
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20860,12 +21102,6 @@ Source: [miniaudio.h:5675](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API void ma_pcm_u8_to_s16 ( void * pOut , const void * pIn , ma_uint64 count , ma_dither_mode ditherMode )
 ```
 
-*********************************************************************************************************************************************************
-
-Format Conversion
-
-**********************************************************************************************************************************************************
-
 **Native result:** `void`.
 
 **Call shape [`ma_pcm_u8_to_s16`](../audio.lm2#L44344):**
@@ -20873,6 +21109,15 @@ Format Conversion
 ```lm2
 audio\miniaudio\ma_pcm_u8_to_s16(input_pOut input_pIn input_count input_ditherMode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Format Conversion
+
+**********************************************************************************************************************************************************
+
+</details>
 
 **Implementation in header:** [miniaudio.h:45347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45347)
 
@@ -22020,6 +22265,8 @@ Source: [miniaudio.h:6042](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_453728db6b9a34c6"></a>
 ## `ma_rb_pointer_distance`
 
+Returns the distance between the write pointer and the read pointer. Should never be negative for a correct program. Will return the number of bytes that can be read before the read pointer hits the write pointer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22031,8 +22278,6 @@ Source: [miniaudio.h:6042](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_int32 ma_rb_pointer_distance ( ma_rb * pRB )
 ```
-
-Returns the distance between the write pointer and the read pointer. Should never be negative for a correct program. Will return the number of bytes that can be read before the read pointer hits the write pointer.
 
 **Native result:** `ma_int32`.
 
@@ -22170,6 +22415,8 @@ Source: [miniaudio.h:6044](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_fc1f2008d46c06d8"></a>
 ## `ma_realloc`
 
+realloc()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22183,8 +22430,6 @@ Source: [miniaudio.h:6044](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void * ma_realloc ( void * p , size_t sz , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-realloc()
 
 **Native result:** `void *`.
 
@@ -22238,6 +22483,8 @@ Source: [miniaudio.h:5422](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_67658b1c30acad7f"></a>
 ## `ma_resampler_get_expected_output_frame_count`
 
+Calculates the number of whole output frames that would be output after fully reading and consuming the specified number of input frames.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22251,8 +22498,6 @@ Source: [miniaudio.h:5422](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_resampler_get_expected_output_frame_count ( const ma_resampler * pResampler , ma_uint64 inputFrameCount , ma_uint64 * pOutputFrameCount )
 ```
-
-Calculates the number of whole output frames that would be output after fully reading and consuming the specified number of input frames.
 
 **Native result:** `ma_result`.
 
@@ -22303,6 +22548,8 @@ Source: [miniaudio.h:5443](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_ed4d83d5acaf8664"></a>
 ## `ma_resampler_get_input_latency`
 
+Retrieves the latency introduced by the resampler in input frames.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22314,8 +22561,6 @@ Source: [miniaudio.h:5443](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_uint64 ma_resampler_get_input_latency ( const ma_resampler * pResampler )
 ```
-
-Retrieves the latency introduced by the resampler in input frames.
 
 **Native result:** `ma_uint64`.
 
@@ -22335,6 +22580,8 @@ Source: [miniaudio.h:5493](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_c78ea22a24b5b883"></a>
 ## `ma_resampler_get_output_latency`
 
+Retrieves the latency introduced by the resampler in output frames.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22346,8 +22593,6 @@ Source: [miniaudio.h:5493](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_uint64 ma_resampler_get_output_latency ( const ma_resampler * pResampler )
 ```
-
-Retrieves the latency introduced by the resampler in output frames.
 
 **Native result:** `ma_uint64`.
 
@@ -22367,6 +22612,8 @@ Source: [miniaudio.h:5498](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_6f94ee09d2d4a951"></a>
 ## `ma_resampler_get_required_input_frame_count`
 
+Calculates the number of whole input frames that would need to be read from the client in order to output the specified number of output frames.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22381,11 +22628,6 @@ Source: [miniaudio.h:5498](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_resampler_get_required_input_frame_count ( const ma_resampler * pResampler , ma_uint64 outputFrameCount , ma_uint64 * pInputFrameCount )
 ```
 
-Calculates the number of whole input frames that would need to be read from the client in order to output the specified number of output frames.
-
-The returned value does not include cached input frames. It only returns the number of extra frames that would need to be
-read from the input buffer in order to output the specified number of output frames.
-
 **Native result:** `ma_result`.
 
 **Call shape [`ma_resampler_get_required_input_frame_count`](../audio.lm2#L46500):**
@@ -22393,6 +22635,14 @@ read from the input buffer in order to output the specified number of output fra
 ```lm2
 audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The returned value does not include cached input frames. It only returns the number of extra frames that would need to be
+read from the input buffer in order to output the specified number of output frames.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:54425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54425)
 
@@ -22403,6 +22653,8 @@ Source: [miniaudio.h:5503](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_3d4fa413603dc733"></a>
 ## `ma_resampler_init`
+
+Initializes a new resampler object from a config.
 
 ### Arguments
 
@@ -22417,8 +22669,6 @@ Source: [miniaudio.h:5503](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_resampler_init ( const ma_resampler_config * pConfig , const ma_allocation_callbacks * pAllocationCallbacks , ma_resampler * pResampler )
 ```
-
-Initializes a new resampler object from a config.
 
 **Native result:** `ma_result`.
 
@@ -22470,6 +22720,8 @@ Source: [miniaudio.h:5444](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_e79ef21c7cf97927"></a>
 ## `ma_resampler_process_pcm_frames`
 
+Converts the given input data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22486,7 +22738,16 @@ Source: [miniaudio.h:5444](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API ma_result ma_resampler_process_pcm_frames ( ma_resampler * pResampler , const void * pFramesIn , ma_uint64 * pFrameCountIn , void * pFramesOut , ma_uint64 * pFrameCountOut )
 ```
 
-Converts the given input data.
+**Native result:** `ma_result`.
+
+**Call shape [`ma_resampler_process_pcm_frames`](../audio.lm2#L50127):**
+
+```lm2
+audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Both the input and output frames must be in the format specified in the config when the resampler was initialized.
 
@@ -22507,13 +22768,7 @@ It is an error for [pFramesOut] to be non-NULL and [pFrameCountOut] to be NULL.
 
 It is an error for both [pFrameCountOut] and [pFrameCountIn] to be NULL.
 
-**Native result:** `ma_result`.
-
-**Call shape [`ma_resampler_process_pcm_frames`](../audio.lm2#L50127):**
-
-```lm2
-audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
-```
+</details>
 
 **Implementation in header:** [miniaudio.h:54330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54330)
 
@@ -22524,6 +22779,8 @@ Source: [miniaudio.h:5456](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_0ba31fea64839502"></a>
 ## `ma_resampler_reset`
+
+Resets the resampler's timer and clears its internal cache.
 
 ### Arguments
 
@@ -22536,8 +22793,6 @@ Source: [miniaudio.h:5456](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_resampler_reset ( ma_resampler * pResampler )
 ```
-
-Resets the resampler's timer and clears its internal cache.
 
 **Native result:** `ma_result`.
 
@@ -22557,6 +22812,8 @@ Source: [miniaudio.h:5518](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_b63a02a194b39bff"></a>
 ## `ma_resampler_set_rate`
 
+Sets the input and output sample rate.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22570,8 +22827,6 @@ Source: [miniaudio.h:5518](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_resampler_set_rate ( ma_resampler * pResampler , ma_uint32 sampleRateIn , ma_uint32 sampleRateOut )
 ```
-
-Sets the input and output sample rate.
 
 **Native result:** `ma_result`.
 
@@ -22591,6 +22846,8 @@ Source: [miniaudio.h:5481](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_7bac9f5c9d6251d3"></a>
 ## `ma_resampler_set_rate_ratio`
 
+Sets the input and output sample rate as a ratio.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22603,10 +22860,6 @@ Source: [miniaudio.h:5481](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_resampler_set_rate_ratio ( ma_resampler * pResampler , float ratio )
 ```
-
-Sets the input and output sample rate as a ratio.
-
-The ration is in/out.
 
 **Native result:** `ma_result`.
 
@@ -22632,6 +22885,13 @@ DoubleRate:
 
 The ratio is 0.5. Status 0 means the new setting was accepted.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The ration is in/out.
+
+</details>
+
 **Implementation in header:** [miniaudio.h:54374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54374)
 
 Source: [miniaudio.h:5486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5486) · [miniaudio.h:5491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5491) · [miniaudio.h:5441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5441) · [miniaudio.h:54374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L54374)
@@ -22641,6 +22901,8 @@ Source: [miniaudio.h:5486](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_ec0d827a52d55ead"></a>
 ## `ma_resampler_uninit`
+
+Uninitializes a resampler.
 
 ### Arguments
 
@@ -22652,8 +22914,6 @@ Source: [miniaudio.h:5486](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API void ma_resampler_uninit ( ma_resampler * pResampler , const ma_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Uninitializes a resampler.
 
 **Native result:** `void`.
 
@@ -22911,6 +23171,8 @@ Source: [miniaudio.h:10577](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_4a952968086da918"></a>
 ## `ma_resource_manager_data_buffer_init_ex`
 
+Data Buffers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22924,8 +23186,6 @@ Source: [miniaudio.h:10577](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_data_buffer_init_ex ( ma_resource_manager * pResourceManager , const ma_resource_manager_data_source_config * pConfig , ma_resource_manager_data_buffer * pDataBuffer )
 ```
-
-Data Buffers.
 
 **Native result:** `ma_result`.
 
@@ -23404,6 +23664,8 @@ Source: [miniaudio.h:10608](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_972e2253ec334bb5"></a>
 ## `ma_resource_manager_data_source_init_ex`
 
+Data Sources.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -23417,8 +23679,6 @@ Source: [miniaudio.h:10608](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_data_source_init_ex ( ma_resource_manager * pResourceManager , const ma_resource_manager_data_source_config * pConfig , ma_resource_manager_data_source * pDataSource )
 ```
-
-Data Sources.
 
 **Native result:** `ma_result`.
 
@@ -23819,6 +24079,8 @@ Source: [miniaudio.h:10591](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_7b61d3f476daaebf"></a>
 ## `ma_resource_manager_data_stream_init_ex`
 
+Data Streams.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -23832,8 +24094,6 @@ Source: [miniaudio.h:10591](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_data_stream_init_ex ( ma_resource_manager * pResourceManager , const ma_resource_manager_data_source_config * pConfig , ma_resource_manager_data_stream * pDataStream )
 ```
-
-Data Streams.
 
 **Native result:** `ma_result`.
 
@@ -24102,6 +24362,8 @@ Source: [miniaudio.h:10559](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_04b4f340837b9a69"></a>
 ## `ma_resource_manager_init`
 
+Init.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24114,8 +24376,6 @@ Source: [miniaudio.h:10559](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_init ( const ma_resource_manager_config * pConfig , ma_resource_manager * pResourceManager )
 ```
-
-Init.
 
 **Native result:** `ma_result`.
 
@@ -24194,6 +24454,8 @@ Source: [miniaudio.h:10355](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_3f820209b455a76b"></a>
 ## `ma_resource_manager_post_job`
 
+Job management.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24206,8 +24468,6 @@ Source: [miniaudio.h:10355](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_post_job ( ma_resource_manager * pResourceManager , const ma_job * pJob )
 ```
-
-Job management.
 
 **Native result:** `ma_result`.
 
@@ -24227,6 +24487,8 @@ Source: [miniaudio.h:10620](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_422648fd7a20aaf0"></a>
 ## `ma_resource_manager_post_job_quit`
 
+Helper for posting a quit job.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24238,8 +24500,6 @@ Source: [miniaudio.h:10620](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_post_job_quit ( ma_resource_manager * pResourceManager )
 ```
-
-Helper for posting a quit job.
 
 **Native result:** `ma_result`.
 
@@ -24259,6 +24519,8 @@ Source: [miniaudio.h:10622](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_3369cfde910de98a"></a>
 ## `ma_resource_manager_process_job`
 
+DEPRECATED. Use ma_job_process(). Will be removed in version 0.12.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24271,8 +24533,6 @@ Source: [miniaudio.h:10622](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_process_job ( ma_resource_manager * pResourceManager , ma_job * pJob )
 ```
-
-DEPRECATED. Use ma_job_process(). Will be removed in version 0.12.
 
 **Native result:** `ma_result`.
 
@@ -24292,6 +24552,8 @@ Source: [miniaudio.h:10624](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_ff164d7342f5fe3d"></a>
 ## `ma_resource_manager_process_next_job`
 
+Returns MA_CANCELLED if a MA_JOB_TYPE_QUIT job is found. In non-blocking mode, returns MA_NO_DATA_AVAILABLE if no jobs are available.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24303,8 +24565,6 @@ Source: [miniaudio.h:10624](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_process_next_job ( ma_resource_manager * pResourceManager )
 ```
-
-Returns MA_CANCELLED if a MA_JOB_TYPE_QUIT job is found. In non-blocking mode, returns MA_NO_DATA_AVAILABLE if no jobs are available.
 
 **Native result:** `ma_result`.
 
@@ -24324,6 +24584,8 @@ Source: [miniaudio.h:10625](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_ead7284cebdfbfae"></a>
 ## `ma_resource_manager_register_decoded_data`
 
+Does not copy. Increments the reference count if already exists and returns MA_SUCCESS.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24341,8 +24603,6 @@ Source: [miniaudio.h:10625](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_register_decoded_data ( ma_resource_manager * pResourceManager , const char * pName , const void * pData , ma_uint64 frameCount , ma_format format , ma_uint32 channels , ma_uint32 sampleRate )
 ```
-
-Does not copy. Increments the reference count if already exists and returns MA_SUCCESS.
 
 **Native result:** `ma_result`.
 
@@ -24398,6 +24658,8 @@ Source: [miniaudio.h:10565](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_2c544d5b2586ba60"></a>
 ## `ma_resource_manager_register_encoded_data`
 
+Does not copy. Increments the reference count if already exists and returns MA_SUCCESS.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24412,8 +24674,6 @@ Source: [miniaudio.h:10565](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_register_encoded_data ( ma_resource_manager * pResourceManager , const char * pName , const void * pData , size_t sizeInBytes )
 ```
-
-Does not copy. Increments the reference count if already exists and returns MA_SUCCESS.
 
 **Native result:** `ma_result`.
 
@@ -24466,6 +24726,8 @@ Source: [miniaudio.h:10567](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_ee14d0e7c4e4e796"></a>
 ## `ma_resource_manager_register_file`
 
+Registration.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24479,8 +24741,6 @@ Source: [miniaudio.h:10567](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_resource_manager_register_file ( ma_resource_manager * pResourceManager , const char * pFilePath , ma_uint32 flags )
 ```
-
-Registration.
 
 **Native result:** `ma_result`.
 
@@ -24684,6 +24944,8 @@ Source: [miniaudio.h:10569](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_e63ce2442e317b7c"></a>
 ## `ma_result_description`
 
+Retrieves a human readable description of the given result code.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24695,8 +24957,6 @@ Source: [miniaudio.h:10569](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API const char * ma_result_description ( ma_result result )
 ```
-
-Retrieves a human readable description of the given result code.
 
 **Native result:** `const char *`.
 
@@ -24835,6 +25095,8 @@ Source: [miniaudio.h:6250](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_04dd5e75af3c3e93"></a>
 ## `ma_silence_pcm_frames`
 
+Copies silent frames into the given buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24848,13 +25110,6 @@ Source: [miniaudio.h:6250](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 MA_API void ma_silence_pcm_frames ( void * p , ma_uint64 frameCount , ma_format format , ma_uint32 channels )
 ```
 
-Copies silent frames into the given buffer.
-
-Remarks
--------
-For all formats except `ma_format_u8`, the output buffer will be filled with 0. For `ma_format_u8` it will be filled with 128. The reason for this is that it
-makes more sense for the purpose of mixing to initialize it to the center point.
-
 **Native result:** `void`.
 
 **Call shape [`ma_silence_pcm_frames`](../audio.lm2#L44537):**
@@ -24862,6 +25117,16 @@ makes more sense for the purpose of mixing to initialize it to the center point.
 ```lm2
 audio\miniaudio\ma_silence_pcm_frames(input_p input_frameCount input_format input_channels)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Remarks
+-------
+For all formats except `ma_format_u8`, the output buffer will be filled with 0. For `ma_format_u8` it will be filled with 128. The reason for this is that it
+makes more sense for the purpose of mixing to initialize it to the center point.
+
+</details>
 
 **Implementation in header:** [miniaudio.h:44792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44792)
 
@@ -25138,6 +25403,8 @@ Source: [miniaudio.h:11480](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_27356147bc1c28a8"></a>
 ## `ma_sound_config_init`
 
+Deprecated. Will be removed in version 0.12. Use ma_sound_config_2() instead.
+
 ### Arguments
 
 No arguments.
@@ -25147,8 +25414,6 @@ No arguments.
 ```c
 MA_API ma_sound_config ma_sound_config_init ( void )
 ```
-
-Deprecated. Will be removed in version 0.12. Use ma_sound_config_2() instead.
 
 **Native result:** `ma_sound_config`.
 
@@ -25168,6 +25433,8 @@ Source: [miniaudio.h:11254](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_d8ad374bdbc6dd2c"></a>
 ## `ma_sound_config_init_2`
 
+Will be renamed to ma_sound_config_init() in version 0.12.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -25179,8 +25446,6 @@ Source: [miniaudio.h:11254](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_sound_config ma_sound_config_init_2 ( ma_engine * pEngine )
 ```
-
-Will be renamed to ma_sound_config_init() in version 0.12.
 
 **Native result:** `ma_sound_config`.
 
@@ -26110,6 +26375,8 @@ Source: [miniaudio.h:11425](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_6ad968473b50712b"></a>
 ## `ma_sound_group_config_init`
 
+Deprecated. Will be removed in version 0.12. Use ma_sound_config_2() instead.
+
 ### Arguments
 
 No arguments.
@@ -26119,8 +26386,6 @@ No arguments.
 ```c
 MA_API ma_sound_group_config ma_sound_group_config_init ( void )
 ```
-
-Deprecated. Will be removed in version 0.12. Use ma_sound_config_2() instead.
 
 **Native result:** `ma_sound_group_config`.
 
@@ -26140,6 +26405,8 @@ Source: [miniaudio.h:11292](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_0cfce4c1e172eb5d"></a>
 ## `ma_sound_group_config_init_2`
 
+Will be renamed to ma_sound_config_init() in version 0.12.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -26151,8 +26418,6 @@ Source: [miniaudio.h:11292](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_sound_group_config ma_sound_group_config_init_2 ( ma_engine * pEngine )
 ```
-
-Will be renamed to ma_sound_config_init() in version 0.12.
 
 **Native result:** `ma_sound_group_config`.
 
@@ -28157,6 +28422,8 @@ Source: [miniaudio.h:11421](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_b302df93784bc851"></a>
 ## `ma_sound_reset_stop_time_and_fade`
 
+Resets fades and scheduled stop time. Does not seek back to the start.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -28166,8 +28433,6 @@ Source: [miniaudio.h:11421](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API void ma_sound_reset_stop_time_and_fade ( ma_sound * pSound )
 ```
-
-Resets fades and scheduled stop time. Does not seek back to the start.
 
 **Native result:** `void`.
 
@@ -28187,6 +28452,8 @@ Source: [miniaudio.h:11423](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_9e2a890a97553c29"></a>
 ## `ma_sound_seek_to_pcm_frame`
 
+Just a wrapper around ma_data_source_seek_to_pcm_frame().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -28199,8 +28466,6 @@ Source: [miniaudio.h:11423](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_sound_seek_to_pcm_frame ( ma_sound * pSound , ma_uint64 frameIndex )
 ```
-
-Just a wrapper around ma_data_source_seek_to_pcm_frame().
 
 **Native result:** `ma_result`.
 
@@ -28220,6 +28485,8 @@ Source: [miniaudio.h:11481](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_9a719eec9b433701"></a>
 ## `ma_sound_seek_to_second`
 
+Abstraction to ma_sound_seek_to_pcm_frame()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -28232,8 +28499,6 @@ Source: [miniaudio.h:11481](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_sound_seek_to_second ( ma_sound * pSound , float seekPointInSeconds )
 ```
-
-Abstraction to ma_sound_seek_to_pcm_frame()
 
 **Native result:** `ma_result`.
 
@@ -29235,6 +29500,8 @@ Source: [miniaudio.h:11417](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_937c0d6f4d967263"></a>
 ## `ma_sound_stop_with_fade_in_milliseconds`
 
+Will overwrite any scheduled stop and fade. If you want to restart the sound, first reset it with `ma_sound_reset_stop_time_and_fade()`. There are plans to make this less awkward in the future.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -29247,8 +29514,6 @@ Source: [miniaudio.h:11417](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_sound_stop_with_fade_in_milliseconds ( ma_sound * pSound , ma_uint64 fadeLengthInFrames )
 ```
-
-Will overwrite any scheduled stop and fade. If you want to restart the sound, first reset it with `ma_sound_reset_stop_time_and_fade()`. There are plans to make this less awkward in the future.
 
 **Native result:** `ma_result`.
 
@@ -29268,6 +29533,8 @@ Source: [miniaudio.h:11419](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_dcf49de8ace13dd3"></a>
 ## `ma_sound_stop_with_fade_in_pcm_frames`
 
+Will overwrite any scheduled stop and fade. If you want to restart the sound, first reset it with `ma_sound_reset_stop_time_and_fade()`. There are plans to make this less awkward in the future.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -29280,8 +29547,6 @@ Source: [miniaudio.h:11419](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API ma_result ma_sound_stop_with_fade_in_pcm_frames ( ma_sound * pSound , ma_uint64 fadeLengthInFrames )
 ```
-
-Will overwrite any scheduled stop and fade. If you want to restart the sound, first reset it with `ma_sound_reset_stop_time_and_fade()`. There are plans to make this less awkward in the future.
 
 **Native result:** `ma_result`.
 
@@ -31093,6 +31358,8 @@ Source: [miniaudio.h:5282](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_b9839fbef21f26f6"></a>
 ## `ma_spinlock_lock`
 
+Locks a spinlock.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -31104,8 +31371,6 @@ Source: [miniaudio.h:5282](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_spinlock_lock ( volatile ma_spinlock * pSpinlock )
 ```
-
-Locks a spinlock.
 
 **Native result:** `ma_result`.
 
@@ -31125,6 +31390,8 @@ Source: [miniaudio.h:6186](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_787a7cc7332d57e5"></a>
 ## `ma_spinlock_lock_noyield`
 
+Locks a spinlock, but does not yield() when looping.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -31136,8 +31403,6 @@ Source: [miniaudio.h:6186](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_spinlock_lock_noyield ( volatile ma_spinlock * pSpinlock )
 ```
-
-Locks a spinlock, but does not yield() when looping.
 
 **Native result:** `ma_result`.
 
@@ -31157,6 +31422,8 @@ Source: [miniaudio.h:6191](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_956cf8c8630f013d"></a>
 ## `ma_spinlock_unlock`
 
+Unlocks a spinlock.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -31168,8 +31435,6 @@ Source: [miniaudio.h:6191](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API ma_result ma_spinlock_unlock ( volatile ma_spinlock * pSpinlock )
 ```
-
-Unlocks a spinlock.
 
 **Native result:** `ma_result`.
 
@@ -31341,6 +31606,8 @@ Source: [miniaudio.h:10909](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_32c2a09d19d3fb40"></a>
 ## `ma_version`
 
+Retrieves the version of miniaudio as separated integers. Each component can be NULL if it's not required.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -31352,8 +31619,6 @@ Source: [miniaudio.h:10909](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 MA_API void ma_version ( ma_uint32 * pMajor , ma_uint32 * pMinor , ma_uint32 * pRevision )
 ```
-
-Retrieves the version of miniaudio as separated integers. Each component can be NULL if it's not required.
 
 **Native result:** `void`.
 
@@ -31373,6 +31638,8 @@ Source: [miniaudio.h:4505](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a73a7c7974198302"></a>
 ## `ma_version_string`
 
+Retrieves the version of miniaudio as a string which can be useful for logging purposes.
+
 ### Arguments
 
 No arguments.
@@ -31382,8 +31649,6 @@ No arguments.
 ```c
 MA_API const char * ma_version_string ( void )
 ```
-
-Retrieves the version of miniaudio as a string which can be useful for logging purposes.
 
 **Native result:** `const char *`.
 
@@ -31729,6 +31994,8 @@ Source: [miniaudio.h:9915](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_9a2f8cee60c4d8f0"></a>
 ## `ma_volume_db_to_linear`
 
+Helper for converting gain in decibels to a linear factor.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -31740,8 +32007,6 @@ Source: [miniaudio.h:9915](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API float ma_volume_db_to_linear ( float gain )
 ```
-
-Helper for converting gain in decibels to a linear factor.
 
 **Native result:** `float`.
 
@@ -31761,6 +32026,8 @@ Source: [miniaudio.h:9853](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_3582f6a73d85fb13"></a>
 ## `ma_volume_linear_to_db`
 
+Helper for converting a linear factor to gain in decibels.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -31772,8 +32039,6 @@ Source: [miniaudio.h:9853](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 MA_API float ma_volume_linear_to_db ( float factor )
 ```
-
-Helper for converting a linear factor to gain in decibels.
 
 **Native result:** `float`.
 

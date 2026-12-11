@@ -64,6 +64,8 @@ Source: [tjpgd.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_2d369764c2d816c7"></a>
 ## `jd_prepare`
 
+TJpgDec API functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -79,8 +81,6 @@ Source: [tjpgd.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size_t ) , void * pool , size_t sz_pool , void * dev )
 ```
-
-TJpgDec API functions
 
 **Native result:** `JRESULT`.
 

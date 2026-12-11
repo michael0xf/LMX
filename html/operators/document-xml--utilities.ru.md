@@ -33,6 +33,13 @@
   document\xml\libxml2\xmlDictCleanup()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function не используется. Вызовите #xmlCleanupParser, чтобы освободить глобальное состояние, но увидите там предупреждения. #xmlCleanupParser следует вызывать только один раз при выходе из программы. В большинстве случаев у вас вообще нет function очистки вызовов.
+
+  </details>
+
   **Реализация C:** [dict.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-109)
 
   Источник: [dict.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/dict.c#L102) · [dict.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/dict.h#L75)
@@ -52,6 +59,13 @@
   ```lm2
   document\xml\libxml2\xmlDictCreate()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создать новый словарь
+
+  </details>
 
   **Реализация C:** [dict.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-264)
 
@@ -150,6 +164,13 @@
   ```lm2
   document\xml\libxml2\xmlDictLookup(input_dict input_name input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите string и добавьте ее в словарь, если она не найдена.
+
+  </details>
 
   **Реализация C:** [dict.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-825)
 
@@ -289,6 +310,15 @@
   document\xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте запись hash table. Если запись с этим ключом уже существует, payload не будут обновлены и будет возвращен 0. Это return value нельзя отличить от ошибок нехватки memory, поэтому эту function следует использовать с осторожностью.
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [hash.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-610)
 
   Источник: [hash.c:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L596) · [hash.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L106)
@@ -308,6 +338,15 @@
   ```lm2
   document\xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. #xmlHashAdd.
+
+  с: 2.13.0
+
+  </details>
 
   **Реализация C:** [hash.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-628)
 
@@ -329,6 +368,15 @@
   document\xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. #xmlHashAdd.
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [hash.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-648)
 
   Источник: [hash.c:633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L633) · [hash.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L139)
@@ -348,6 +396,13 @@
   ```lm2
   document\xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function не позволяет отличить ошибки malloc от существующих записей. Вместо этого используйте #xmlHashAdd.
+
+  </details>
 
   **Реализация C:** [hash.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-669)
 
@@ -369,6 +424,13 @@
   document\xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. #xmlHashAddEntry.
+
+  </details>
+
   **Реализация C:** [hash.c:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-692)
 
   Источник: [hash.c:680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L680) · [hash.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L128)
@@ -389,6 +451,13 @@
   document\xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. #xmlHashAddEntry.
+
+  </details>
+
   **Реализация C:** [hash.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-717)
 
   Источник: [hash.c:704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L704) · [hash.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L145)
@@ -406,6 +475,15 @@
   ```lm2
   document\xml\libxml2\xmlHashCopy(input_hash input_copy)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: утечка memory в случае ошибки.
+
+  Скопируйте hash table, используя `copy` для копирования payload.
+
+  </details>
 
   **Реализация C:** [hash.c:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1161)
 
@@ -427,6 +505,13 @@
   document\xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [hash.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1110)
 
   Источник: [hash.c:1098](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L1098) · [hash.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L211)
@@ -446,6 +531,13 @@
   ```lm2
   document\xml\libxml2\xmlHashCreate(input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте новую hash table. Установите размер равным нулю, если количество записей невозможно оценить.
+
+  </details>
 
   **Реализация C:** [hash.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-158)
 
@@ -520,6 +612,13 @@
   ```lm2
   document\xml\libxml2\xmlHashLookup(input_hash input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите запись, указанную `key`.
+
+  </details>
 
   **Реализация C:** [hash.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-811)
 
@@ -641,6 +740,14 @@
   document\xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите запись, указанную `key`, и удалите ее из hash table.
+  payload будет освобождена с помощью `dealloc`.
+
+  </details>
+
   **Реализация C:** [hash.c:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1188)
 
   Источник: [hash.c:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L1179) · [hash.h:158](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L158)
@@ -661,6 +768,13 @@
   document\xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. #xmlHashRemoveEntry.
+
+  </details>
+
   **Реализация C:** [hash.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1205)
 
   Источник: [hash.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L1193) · [hash.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L166)
@@ -680,6 +794,13 @@
   ```lm2
   document\xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. #xmlHashRemoveEntry.
+
+  </details>
 
   **Реализация C:** [hash.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1224)
 
@@ -825,6 +946,13 @@
   document\xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. #xmlHashUpdateEntry.
+
+  </details>
+
   **Реализация C:** [hash.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-765)
 
   Источник: [hash.c:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/hash.c#L752) · [hash.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/hash.h#L133)
@@ -844,6 +972,13 @@
   ```lm2
   document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. #xmlHashUpdateEntry.
+
+  </details>
 
   **Реализация C:** [hash.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-791)
 
@@ -869,6 +1004,13 @@
   document\xml\libxml2\xmlCleanupMemory()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function не используется. Вызовите #xmlCleanupParser, чтобы освободить глобальное состояние, но увидите там предупреждения. #xmlCleanupParser следует вызывать только один раз при выходе из программы. В большинстве случаев у вас вообще нет function очистки вызовов.
+
+  </details>
+
   **Реализация C:** [xmlmemory.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-417)
 
   Источник: [xmlmemory.c:410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L410) · [xmlmemory.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L150)
@@ -888,6 +1030,13 @@
   ```lm2
   document\xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlMemGet.
+
+  </details>
 
   **Реализация C:** [xmlmemory.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-544)
 
@@ -909,6 +1058,15 @@
   document\xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlMemSetup.
+
+  Должно ли это быть заблокировано, если какие-то выделения уже были сделаны?
+
+  </details>
+
   **Реализация C:** [xmlmemory.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-508)
 
   Источник: [xmlmemory.c:489](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L489) · [xmlmemory.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L130)
@@ -928,6 +1086,13 @@
   ```lm2
   document\xml\libxml2\xmlInitMemory()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: псевдоним #xmlInitParser.
+
+  </details>
 
   **Реализация C:** [xmlmemory.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-397)
 
@@ -1111,6 +1276,15 @@
   document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Переопределить function доступа к memory по умолчанию, добавив новый набор. Эту function необходимо вызывать перед любыми другими процедурами libxml!
+
+  Должно ли это быть заблокировано, если какие-то выделения уже были сделаны?
+
+  </details>
+
   **Реализация C:** [xmlmemory.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-452)
 
   Источник: [xmlmemory.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmemory.c#L438) · [xmlmemory.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmemory.h#L113)
@@ -1235,6 +1409,13 @@
   document\xml\libxml2\xmlModuleFree(input_module)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: будет удален.
+
+  </details>
+
   **Реализация C:** [xmlmodule.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-150)
 
   Источник: [xmlmodule.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlmodule.c#L139) · [xmlmodule.h:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlmodule.h#L52)
@@ -1296,6 +1477,15 @@
   document\xml\libxml2\xmlFormatError(input_err input_channel input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это может привести к созданию подробного многострочного отчета, включающего дополнительную информацию из context анализатора.
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [error.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-413)
 
   Источник: [error.c:401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L401) · [xmlerror.h:1041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1041)
@@ -1328,6 +1518,13 @@
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите последнюю ошибку, возникшую в этой теме.
+
+  </details>
+
   **Реализация C:** [error.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-935)
 
   Источник: [error.c:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L929) · [xmlerror.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1045)
@@ -1348,6 +1545,13 @@
   document\xml\libxml2\xmlInitializeDict()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: псевдоним #xmlInitParser.
+
+  </details>
+
   **Реализация C:** [dict.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-89)
 
   Источник: [dict.c:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/dict.c#L83) · [dict.h:31](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/dict.h#L31)
@@ -1367,6 +1571,13 @@
   ```lm2
   document\xml\libxml2\xmlModuleClose(input_module)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: будет удален.
+
+  </details>
 
   **Реализация C:** [xmlmodule.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-123)
 
@@ -1403,6 +1614,15 @@
   ```lm2
   document\xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: будет удален.
+
+  Примечание: из-за проблем с переносимостью поведение `name` можно гарантировать только с использованием ASCII. Мы не можем гарантировать, что string UTF-8  будет работать, поэтому name является константой char *, а не константой xmlChar * .
+
+  </details>
 
   **Реализация C:** [xmlmodule.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-97)
 
@@ -1458,6 +1678,27 @@
   document\xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите локальный для thread обработчик "generic" и context для сообщений об ошибках.
+
+  устарел: см. xmlSetStructuredErrorFunc().
+
+  устарел: альтернативы см. в #xmlSetStructuredErrorFunc.
+
+  Если вы хотите отключить вывод ошибок синтаксического анализатора в поток stderr, используйте xmlParserOption XML_PARSE_NOERROR.
+
+  . Общий обработчик ошибок будет получать только фрагменты сообщений об ошибках, которые должны быть объединены или напечатаны в поток.
+
+  Если `handler` — это NULL, используйте встроенный обработчик по умолчанию, который выводит на stderr.
+
+  Поскольку это локальная настройка потока, рекомендуется сбросить обработчик ошибок к значению по умолчанию после сбора интересующих вас ошибок. Чтобы получить исходные значения, вам необходимо напрямую обращаться к xmlGenericError и xmlGenericErrorContext, что делает эту function бесполезной.
+
+  Для многопоточных приложений это необходимо устанавливать отдельно для каждого потока.
+
+  </details>
+
   **Реализация C:** [error.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-272)
 
   Источник: [error.c:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L243) · [xmlerror.h:991](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L991)
@@ -1475,6 +1716,34 @@
   ```lm2
   document\xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте обработчик ошибок для каждого context.
+
+  Если вы хотите отключить вывод ошибок синтаксического анализатора в stderr, используйте xmlParserOption XML_PARSE_NOERROR.
+
+  . Вместо этого рекомендуется использовать обработчики ошибок для каждого context:
+
+  - #xmlCtxtSetErrorHandler (начиная с 2.13.0)
+  - #xmlTextReaderSetStructuredErrorHandler
+  - #xmlXPathSetErrorHandler (с 2.13.0)
+  - #xmlXIncludeSetErrorHandler (с 2.13.0)
+  - #xmlSchemaSetParserStructuredErrors)
+  - #xmlSchemaSetValidStructuredErrors
+  - #xmlRelaxNGSetParserStructuredErrors
+  - #xmlRelaxNGSetValidStructuredErrors
+
+  Если `handler` равен NULL, обработчик ошибок деактивируется.
+
+  Обработчик структурированных ошибок имеет приоритет над обработчиками "generic", даже над универсальными обработчиками для каждого context.
+
+  Поскольку это локальная настройка thread, рекомендуется сбросить обработчик ошибок к значению по умолчанию после сбора интересующих вас ошибок. Чтобы получить исходные значения, вам необходимо напрямую обращаться к xmlStructuredError и xmlStructuredErrorContext, что делает эту function бесполезной.
+
+  Для многопоточных приложений это необходимо устанавливать отдельно для каждого thread.
+
+  </details>
 
   **Реализация C:** [error.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-318)
 
@@ -1494,6 +1763,13 @@
   document\xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: вызовите #xmlSetGenericErrorFunc в каждом thread.
+
+  </details>
+
   **Реализация C:** [globals.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-866)
 
   Источник: [globals.c:857](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L857) · [xmlerror.h:1009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1009)
@@ -1511,6 +1787,13 @@
   ```lm2
   document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: вызовите #xmlSetStructuredErrorFunc в каждом thread.
+
+  </details>
 
   **Реализация C:** [globals.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-885)
 

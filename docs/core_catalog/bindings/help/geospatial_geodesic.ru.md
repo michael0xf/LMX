@@ -39,6 +39,8 @@ SamePlace:
 <a id="method-capi_0c21c2a7b33f129b"></a>
 ## `geod_direct`
 
+Решите прямую геодезическую задачу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -57,16 +59,6 @@ SamePlace:
 ```c
 void GEOD_DLL geod_direct ( const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , double s12 , double * plat2 , double * plon2 , double * pazi2 )
 ```
-
-Решите прямую геодезическую задачу.
-
-g должен быть инициализирован вызовом geod_init().  `lat1`
- и должен находиться в диапазоне [-90°, 90°].  Возвращаемые значения `lon2` и `azi2` находятся в диапазоне [-180°, 180°].  Любой из argument "return" `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
-
-Если какая-либо точка находится на полюсе, азимут определяется путем сохранения фиксированной долготы, записи `lat` = ±(90° − ε) и принятия предела ε → 0+.  Длина дуги, превышающая 180°, означает геодезическую, которая не является кратчайшим путем.  (Для вытянутого эллипсоида необходимо дополнительное условие кратчайшего пути: продольная протяженность не должна превышать 180°.)
-
-Пример определения точки 10000 км NE из JFK:
-********************************************************************
 
 **Нативный результат:** `void GEOD_DLL`.
 
@@ -103,6 +95,19 @@ g должен быть инициализирован вызовом geod_init(
 geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+g должен быть инициализирован вызовом geod_init().  `lat1`
+ и должен находиться в диапазоне [-90°, 90°].  Возвращаемые значения `lon2` и `azi2` находятся в диапазоне [-180°, 180°].  Любой из argument "return" `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+
+Если какая-либо точка находится на полюсе, азимут определяется путем сохранения фиксированной долготы, записи `lat` = ±(90° − ε) и принятия предела ε → 0+.  Длина дуги, превышающая 180°, означает геодезическую, которая не является кратчайшим путем.  (Для вытянутого эллипсоида необходимо дополнительное условие кратчайшего пути: продольная протяженность не должна превышать 180°.)
+
+Пример определения точки 10000 км NE из JFK:
+********************************************************************
+
+</details>
+
 **Реализация C:** [geodesic.c:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-692)
 
 Источник: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L147) · [geodesic.h:183](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183) · [direct.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/direct.c#L28)
@@ -112,6 +117,8 @@ geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 inpu
 
 <a id="method-capi_56093e955659ac4e"></a>
 ## `geod_directline`
+
+Инициализируйте object geod_geodesicline с точки зрения прямой геодезической задачи.
 
 ### Аргументы
 
@@ -131,8 +138,6 @@ geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 inpu
 void GEOD_DLL geod_directline ( struct geod_geodesicline * l , const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , double s12 , unsigned caps )
 ```
 
-Инициализируйте object geod_geodesicline с точки зрения прямой геодезической задачи.
-
 **Нативный результат:** `void GEOD_DLL`.
 
 **Форма вызова [`geod_directline`](../geo.lm2#L2420):**
@@ -150,6 +155,8 @@ geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 in
 
 <a id="method-capi_ff5d23aa23cd4fa2"></a>
 ## `geod_gendirect`
+
+Общая прямая геодезическая задача.
 
 ### Аргументы
 
@@ -176,14 +183,6 @@ geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 in
 double GEOD_DLL geod_gendirect ( const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , unsigned flags , double s12_a12 , double * plat2 , double * plon2 , double * pazi2 , double * ps12 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
 ```
 
-Общая прямая геодезическая задача.
-
-g должен быть инициализирован вызовом geod_init().  `lat1`
- и должен находиться в диапазоне [-90°, 90°].  Значение function \e a12 равно `s12_a12`, если `flags` &::GEOD_ARCMODE.  Любой из argument "return", `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
-
-При установленных bit `flags` и ::GEOD_LONG_UNROLL долгота равна "unrolled", так что величина `lon2` − `lon1` указывает, сколько раз и в каком смысле геодезическая окружает эллипсоид.
-********************************************************************
-
 **Результат:** `a12` Длина дуги от точки 1 до точки 2 (градусы).
 
 **Форма вызова [`geod_gendirect`](../geo.lm2#L2176):**
@@ -191,6 +190,17 @@ g должен быть инициализирован вызовом geod_init(
 ```lm2
 geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+g должен быть инициализирован вызовом geod_init().  `lat1`
+ и должен находиться в диапазоне [-90°, 90°].  Значение function \e a12 равно `s12_a12`, если `flags` &::GEOD_ARCMODE.  Любой из argument "return", `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+
+При установленных bit `flags` и ::GEOD_LONG_UNROLL долгота равна "unrolled", так что величина `lon2` − `lon1` указывает, сколько раз и в каком смысле геодезическая окружает эллипсоид.
+********************************************************************
+
+</details>
 
 **Реализация C:** [geodesic.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-668)
 
@@ -201,6 +211,8 @@ geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags
 
 <a id="method-capi_a095513452939bb2"></a>
 ## `geod_gendirectline`
+
+Инициализируйте object geod_geodesicline с точки зрения прямой геодезической задачи, заданной либо расстоянием, либо длиной дуги.
 
 ### Аргументы
 
@@ -221,8 +233,6 @@ geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags
 void GEOD_DLL geod_gendirectline ( struct geod_geodesicline * l , const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , unsigned flags , double s12_a12 , unsigned caps )
 ```
 
-Инициализируйте object geod_geodesicline с точки зрения прямой геодезической задачи, заданной либо расстоянием, либо длиной дуги.
-
 **Нативный результат:** `void GEOD_DLL`.
 
 **Форма вызова [`geod_gendirectline`](../geo.lm2#L2477):**
@@ -240,6 +250,8 @@ geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1
 
 <a id="method-capi_526003efb9fc7595"></a>
 ## `geod_geninverse`
+
+Общий обратный геодезический расчет.
 
 ### Аргументы
 
@@ -264,11 +276,6 @@ geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1
 double GEOD_DLL geod_geninverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
 ```
 
-Общий обратный геодезический расчет.
-
-g должен быть инициализирован вызовом geod_init().  `lat1` , а lat2 должен находиться в диапазоне [-90°, 90°].  Любой из argument "return" `ps12` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
-********************************************************************
-
 **Результат:** `a12` Длина дуги от точки 1 до точки 2 (градусы).
 
 **Форма вызова [`geod_geninverse`](../geo.lm2#L2136):**
@@ -276,6 +283,14 @@ g должен быть инициализирован вызовом geod_init(
 ```lm2
 geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+g должен быть инициализирован вызовом geod_init().  `lat1` , а lat2 должен находиться в диапазоне [-90°, 90°].  Любой из argument "return" `ps12` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+********************************************************************
+
+</details>
 
 **Реализация C:** [geodesic.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1054)
 
@@ -286,6 +301,8 @@ geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2
 
 <a id="method-capi_d523970b980f6516"></a>
 ## `geod_genposition`
+
+function общего положения.
 
 ### Аргументы
 
@@ -308,15 +325,6 @@ geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2
 ```c
 double GEOD_DLL geod_genposition ( const struct geod_geodesicline * l , unsigned flags , double s12_a12 , double * plat2 , double * plon2 , double * pazi2 , double * ps12 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
 ```
-
-function общего положения.
-
-l должен быть инициализирован вызовом geod_lineinit() с \e caps |= ::GEOD_DISTANCE_IN.  Возвращаемое значение `azi2` находится в диапазоне [-180°, 180°].  Любой из argument "return" `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.  Запрос значения, которое `l` не может вычислить, не является ошибкой; соответствующий argument не будет изменен.
-
-При установленных bit `flags` и ::GEOD_LONG_UNROLL долгота равна "unrolled", так что величина `lon2` − `lon1` указывает, сколько раз и в каком смысле геодезическая окружает эллипсоид.
-
-Пример: вычислите точки пути между JFK и сингапурским аэропортом Чанги с помощью geod_genposition().  В этом примере точки равномерно расположены по длине дуги (и, следовательно, только примерно одинаково по расстоянию).  Это быстрее, чем использование geod_position(), и будет уместно при рисовании пути на карте.
-********************************************************************
 
 **Результат:** `a12` Длина дуги от точки 1 до точки 2 (градусы).
 
@@ -343,6 +351,18 @@ l должен быть инициализирован вызовом geod_linei
 geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+l должен быть инициализирован вызовом geod_lineinit() с \e caps |= ::GEOD_DISTANCE_IN.  Возвращаемое значение `azi2` находится в диапазоне [-180°, 180°].  Любой из argument "return" `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.  Запрос значения, которое `l` не может вычислить, не является ошибкой; соответствующий argument не будет изменен.
+
+При установленных bit `flags` и ::GEOD_LONG_UNROLL долгота равна "unrolled", так что величина `lon2` − `lon1` указывает, сколько раз и в каком смысле геодезическая окружает эллипсоид.
+
+Пример: вычислите точки пути между JFK и сингапурским аэропортом Чанги с помощью geod_genposition().  В этом примере точки равномерно расположены по длине дуги (и, следовательно, только примерно одинаково по расстоянию).  Это быстрее, чем использование geod_position(), и будет уместно при рисовании пути на карте.
+********************************************************************
+
+</details>
+
 **Реализация C:** [geodesic.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-445)
 
 Источник: [geodesic.h:486](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L486) · [geodesic.h:550](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L550)
@@ -352,6 +372,8 @@ geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 inpu
 
 <a id="method-capi_6d51b443b7581cfe"></a>
 ## `geod_gensetdistance`
+
+Укажите положение точки 3 либо по расстоянию, либо по длине дуги.
 
 ### Аргументы
 
@@ -366,8 +388,6 @@ geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 inpu
 ```c
 void GEOD_DLL geod_gensetdistance ( struct geod_geodesicline * l , unsigned flags , double s13_a13 )
 ```
-
-Укажите положение точки 3 либо по расстоянию, либо по длине дуги.
 
 **Нативный результат:** `void GEOD_DLL`.
 
@@ -387,6 +407,8 @@ geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
 <a id="method-capi_aa25a8704ef3bb24"></a>
 ## `geod_init`
 
+Инициализируйте object geod_geodesic.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -400,8 +422,6 @@ geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
 ```c
 void GEOD_DLL geod_init ( struct geod_geodesic * g , double a , double f )
 ```
-
-Инициализируйте object geod_geodesic.
 
 **Нативный результат:** `void GEOD_DLL`.
 
@@ -440,6 +460,8 @@ geo\geodesic\geod_init(input_g input_a input_f)
 <a id="method-capi_1ddf2392ac9cac68"></a>
 ## `geod_inverse`
 
+Решите обратную геодезическую задачу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -458,18 +480,6 @@ geo\geodesic\geod_init(input_g input_a input_f)
 ```c
 void GEOD_DLL geod_inverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 )
 ```
-
-Решите обратную геодезическую задачу.
-
-g должен быть инициализирован вызовом geod_init().  `lat1` , а lat2 должен находиться в диапазоне [-90°, 90°].  Возвращаемые значения azi1 и `azi2` находятся в диапазоне [-180°, 180°].
-Любой из argument "return", `ps12` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
-
-Если какая-либо точка находится на полюсе, азимут определяется путем сохранения фиксированной долготы, записи `lat` = ±(90° − ε) и принятия предела ε → 0+.
-
-Решение обратной задачи находится method Ньютона.  Если сходиться не удается (это маловероятно в геодезических приложениях, но случается для очень эксцентричных эллипсоидов), то для уточнения решения используется method деления пополам.
-
-Пример, определим расстояние между JFK и сингапурским аэропортом Чанги:
-********************************************************************
 
 **Нативный результат:** `void GEOD_DLL`.
 
@@ -506,6 +516,21 @@ g должен быть инициализирован вызовом geod_init(
 geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+g должен быть инициализирован вызовом geod_init().  `lat1` , а lat2 должен находиться в диапазоне [-90°, 90°].  Возвращаемые значения azi1 и `azi2` находятся в диапазоне [-180°, 180°].
+Любой из argument "return", `ps12` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+
+Если какая-либо точка находится на полюсе, азимут определяется путем сохранения фиксированной долготы, записи `lat` = ±(90° − ε) и принятия предела ε → 0+.
+
+Решение обратной задачи находится method Ньютона.  Если сходиться не удается (это маловероятно в геодезических приложениях, но случается для очень эксцентричных эллипсоидов), то для уточнения решения используется method деления пополам.
+
+Пример, определим расстояние между JFK и сингапурским аэропортом Чанги:
+********************************************************************
+
+</details>
+
 **Реализация C:** [geodesic.c:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1085)
 
 Источник: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L233) · [geodesic.h:271](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271) · [inverse.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/inverse.c#L28)
@@ -515,6 +540,8 @@ geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 in
 
 <a id="method-capi_ca37107106eb5591"></a>
 ## `geod_inverseline`
+
+Инициализируйте object geod_geodesicline с точки зрения обратной геодезической задачи.
 
 ### Аргументы
 
@@ -534,8 +561,6 @@ geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 in
 void GEOD_DLL geod_inverseline ( struct geod_geodesicline * l , const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , unsigned caps )
 ```
 
-Инициализируйте object geod_geodesicline с точки зрения обратной геодезической задачи.
-
 **Нативный результат:** `void GEOD_DLL`.
 
 **Форма вызова [`geod_inverseline`](../geo.lm2#L2446):**
@@ -554,6 +579,8 @@ geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 i
 <a id="method-capi_7596259e58406e18"></a>
 ## `geod_lineinit`
 
+Инициализируйте object geod_geodesicline.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -571,7 +598,16 @@ geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 i
 void GEOD_DLL geod_lineinit ( struct geod_geodesicline * l , const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , unsigned caps )
 ```
 
-Инициализируйте object geod_geodesicline.
+**Нативный результат:** `void GEOD_DLL`.
+
+**Форма вызова [`geod_lineinit`](../geo.lm2#L2500):**
+
+```lm2
+geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 g должен быть инициализирован вызовом geod_init().  `lat1`
  и должен находиться в диапазоне [-90°, 90°].
@@ -592,13 +628,7 @@ g должен быть инициализирован вызовом geod_init(
 При инициализации этой function точка 3 не определена (l->s13 = l->a13 = NaN).
 ********************************************************************
 
-**Нативный результат:** `void GEOD_DLL`.
-
-**Форма вызова [`geod_lineinit`](../geo.lm2#L2500):**
-
-```lm2
-geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
-```
+</details>
 
 **Реализация C:** [geodesic.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-419)
 
@@ -609,6 +639,8 @@ geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 inpu
 
 <a id="method-capi_27244952222eeab7"></a>
 ## `geod_polygon_addedge`
+
+Добавьте ребро к многоугольнику или полилинии.
 
 ### Аргументы
 
@@ -625,11 +657,6 @@ geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 inpu
 void GEOD_DLL geod_polygon_addedge ( const struct geod_geodesic * g , struct geod_polygon * p , double azi , double s )
 ```
 
-Добавьте ребро к многоугольнику или полилинии.
-
-g и `p` должны быть инициализированы вызовами geod_init() и geod_polygon_init() соответственно.  Один и тот же `g` должен использоваться для всех точек и ребер многоугольника.  Это ничего не дает, если еще не добавлено ни одного балла.  field `lat` и `lon` в `p` указывают местоположение новой vertex.
-********************************************************************
-
 **Нативный результат:** `void GEOD_DLL`.
 
 **Форма вызова [`geod_polygon_addedge`](../geo.lm2#L2284):**
@@ -637,6 +664,14 @@ g и `p` должны быть инициализированы вызовами
 ```lm2
 geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+g и `p` должны быть инициализированы вызовами geod_init() и geod_polygon_init() соответственно.  Один и тот же `g` должен использоваться для всех точек и ребер многоугольника.  Это ничего не дает, если еще не добавлено ни одного балла.  field `lat` и `lon` в `p` указывают местоположение новой vertex.
+********************************************************************
+
+</details>
 
 **Реализация C:** [geodesic.c:1847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1847)
 
@@ -647,6 +682,8 @@ geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
 
 <a id="method-capi_80429e3911b491b0"></a>
 ## `geod_polygon_addpoint`
+
+Добавьте точку к многоугольнику или полилинии.
 
 ### Аргументы
 
@@ -662,13 +699,6 @@ geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
 ```c
 void GEOD_DLL geod_polygon_addpoint ( const struct geod_geodesic * g , struct geod_polygon * p , double lat , double lon )
 ```
-
-Добавьте точку к многоугольнику или полилинии.
-
-g и `p` должны быть инициализированы вызовами geod_init() и geod_polygon_init() соответственно.  Один и тот же `g` должен использоваться для всех точек и ребер многоугольника.  `lat` должен находиться в диапазоне [-90°, 90°].
-
-Пример использования этой function приведен в документации к geod_polygon_compute().
-********************************************************************
 
 **Нативный результат:** `void GEOD_DLL`.
 
@@ -695,6 +725,16 @@ g и `p` должны быть инициализированы вызовами
 geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+g и `p` должны быть инициализированы вызовами geod_init() и geod_polygon_init() соответственно.  Один и тот же `g` должен использоваться для всех точек и ребер многоугольника.  `lat` должен находиться в диапазоне [-90°, 90°].
+
+Пример использования этой function приведен в документации к geod_polygon_compute().
+********************************************************************
+
+</details>
+
 **Реализация C:** [geodesic.c:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1826)
 
 Источник: [geodesic.h:615](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L615) · [geodesic.h:633](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L633) · [planimeter.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L33)
@@ -704,6 +744,8 @@ geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
 
 <a id="method-capi_d7459d3e8916986e"></a>
 ## `geod_polygon_clear`
+
+Очистите многоугольник, позволяя начать новый многоугольник.
 
 ### Аргументы
 
@@ -716,8 +758,6 @@ geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
 ```c
 void GEOD_DLL geod_polygon_clear ( struct geod_polygon * p )
 ```
-
-Очистите многоугольник, позволяя начать новый многоугольник.
 
 **Нативный результат:** `void GEOD_DLL`.
 
@@ -737,6 +777,8 @@ geo\geodesic\geod_polygon_clear(input_p)
 <a id="method-capi_3b3aaeb3065dffda"></a>
 ## `geod_polygon_compute`
 
+Возвращает результаты для многоугольника.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -753,15 +795,6 @@ geo\geodesic\geod_polygon_clear(input_p)
 ```c
 unsigned GEOD_DLL geod_polygon_compute ( const struct geod_geodesic * g , const struct geod_polygon * p , int reverse , int sign , double * pA , double * pP )
 ```
-
-Возвращает результаты для многоугольника.
-
-pA или `pP` на ноль, если вы не хотите, чтобы возвращалось соответствующее количество.
-
-После этого вызова к многоугольнику можно добавить больше точек.
-
-Пример: вычислите периметр и площадь геодезического треугольника с vertex (0°N,0°E), (0°N,90°E), (90°N,0°E).
-********************************************************************
 
 **Результат:** количество очков.
 
@@ -807,6 +840,18 @@ pA или `pP` на ноль, если вы не хотите, чтобы воз
 geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pA или `pP` на ноль, если вы не хотите, чтобы возвращалось соответствующее количество.
+
+После этого вызова к многоугольнику можно добавить больше точек.
+
+Пример: вычислите периметр и площадь геодезического треугольника с vertex (0°N,0°E), (0°N,90°E), (90°N,0°E).
+********************************************************************
+
+</details>
+
 **Реализация C:** [geodesic.c:1868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1868)
 
 Источник: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L657) · [geodesic.h:702](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702) · [planimeter.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L34)
@@ -816,6 +861,8 @@ geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input
 
 <a id="method-capi_8080e962e56ab2a9"></a>
 ## `geod_polygon_init`
+
+Инициализируйте object geod_polygon.
 
 ### Аргументы
 
@@ -829,8 +876,6 @@ geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input
 ```c
 void GEOD_DLL geod_polygon_init ( struct geod_polygon * p , int polylinep )
 ```
-
-Инициализируйте object geod_polygon.
 
 **Нативный результат:** `void GEOD_DLL`.
 
@@ -870,6 +915,8 @@ geo\geodesic\geod_polygon_init(input_p input_polylinep)
 <a id="method-capi_9f42006a5ac78ac8"></a>
 ## `geod_polygon_testedge`
 
+Возвращает результаты, предполагая, что предварительная конечная контрольная точка добавлена через азимут и расстояние; однако данные для контрольной точки не сохраняются. Это позволяет вам сообщать о текущих результатах по периметру и площади при перемещении пользователем курсора мыши. Для накопления данных для контрольной точки используется обычная арифметика с плавающей запятой; таким образом, возвращаемые площадь и периметр менее точны, чем при использовании geod_polygon_addedge() и geod_polygon_compute().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -888,8 +935,6 @@ geo\geodesic\geod_polygon_init(input_p input_polylinep)
 ```c
 unsigned GEOD_DLL geod_polygon_testedge ( const struct geod_geodesic * g , const struct geod_polygon * p , double azi , double s , int reverse , int sign , double * pA , double * pP )
 ```
-
-Возвращает результаты, предполагая, что предварительная конечная контрольная точка добавлена через азимут и расстояние; однако данные для контрольной точки не сохраняются. Это позволяет вам сообщать о текущих результатах по периметру и площади при перемещении пользователем курсора мыши. Для накопления данных для контрольной точки используется обычная арифметика с плавающей запятой; таким образом, возвращаемые площадь и периметр менее точны, чем при использовании geod_polygon_addedge() и geod_polygon_compute().
 
 **Результат:** количество очков.
 ********************************************************************
@@ -910,6 +955,8 @@ geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_rever
 <a id="method-capi_b1ad9400e99ac427"></a>
 ## `geod_polygon_testpoint`
 
+Возвращает результаты, предполагая, что добавлена предварительная финальная контрольная точка; однако данные для контрольной точки не сохраняются. Это позволяет вам сообщать о текущих результатах по периметру и площади при перемещении пользователем курсора мыши. Для накопления данных для контрольной точки используется обычная арифметика с плавающей запятой; таким образом, возвращаемые площадь и периметр менее точны, чем при использовании geod_polygon_addpoint() и geod_polygon_compute().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -929,11 +976,6 @@ geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_rever
 unsigned GEOD_DLL geod_polygon_testpoint ( const struct geod_geodesic * g , const struct geod_polygon * p , double lat , double lon , int reverse , int sign , double * pA , double * pP )
 ```
 
-Возвращает результаты, предполагая, что добавлена предварительная финальная контрольная точка; однако данные для контрольной точки не сохраняются. Это позволяет вам сообщать о текущих результатах по периметру и площади при перемещении пользователем курсора мыши. Для накопления данных для контрольной точки используется обычная арифметика с плавающей запятой; таким образом, возвращаемые площадь и периметр менее точны, чем при использовании geod_polygon_addpoint() и geod_polygon_compute().
-
-широта должна находиться в диапазоне [−90°, 90°].
-********************************************************************
-
 **Результат:** количество очков.
 
 **Форма вызова [`geod_polygon_testpoint`](../geo.lm2#L2238):**
@@ -941,6 +983,14 @@ unsigned GEOD_DLL geod_polygon_testpoint ( const struct geod_geodesic * g , cons
 ```lm2
 geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+широта должна находиться в диапазоне [−90°, 90°].
+********************************************************************
+
+</details>
 
 **Реализация C:** [geodesic.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1893)
 
@@ -951,6 +1001,8 @@ geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_re
 
 <a id="method-capi_5d48fa951877e053"></a>
 ## `geod_polygonarea`
+
+Простой интерфейс для вычисления площади геодезического многоугольника.
 
 ### Аргументы
 
@@ -968,15 +1020,6 @@ geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_re
 ```c
 void GEOD_DLL geod_polygonarea ( const struct geod_geodesic * g , double lats [ ] , double lons [ ] , int n , double * pA , double * pP )
 ```
-
-Простой интерфейс для вычисления площади геодезического многоугольника.
-
-лат должен находиться в диапазоне [−90°, 90°].
-
-Допускаются полигоны произвольной сложности.  В случае самопересечения полигонов площадь суммируется "algebraically", например, площади петель 2 в полигоне «фигура-8» частично сокращаются.  Нет необходимости "close" многоугольника, повторяя первую vertex.  Возвращенная область подписывается, при этом обход против часовой стрелки считается положительным.
-
-Пример, вычислите площадь Антарктиды:
-********************************************************************
 
 **Нативный результат:** `void GEOD_DLL`.
 
@@ -1001,6 +1044,18 @@ void GEOD_DLL geod_polygonarea ( const struct geod_geodesic * g , double lats [ 
 geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+лат должен находиться в диапазоне [−90°, 90°].
+
+Допускаются полигоны произвольной сложности.  В случае самопересечения полигонов площадь суммируется "algebraically", например, площади петель 2 в полигоне «фигура-8» частично сокращаются.  Нет необходимости "close" многоугольника, повторяя первую vertex.  Возвращенная область подписывается, при этом обход против часовой стрелки считается положительным.
+
+Пример, вычислите площадь Антарктиды:
+********************************************************************
+
+</details>
+
 **Реализация C:** [geodesic.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1974)
 
 Источник: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L770) · [geodesic.h:803](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
@@ -1010,6 +1065,8 @@ geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA inp
 
 <a id="method-capi_d166686d72f355ea"></a>
 ## `geod_position`
+
+Вычислите положение по geod_geodesicline.
 
 ### Аргументы
 
@@ -1026,15 +1083,6 @@ geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA inp
 ```c
 void GEOD_DLL geod_position ( const struct geod_geodesicline * l , double s12 , double * plat2 , double * plon2 , double * pazi2 )
 ```
-
-Вычислите положение по geod_geodesicline.
-
-l должен быть инициализирован вызовом, например, geod_lineinit(), `caps` |= ::GEOD_DISTANCE_IN ( или `caps` = 0).  . Возвращаемые значения \e lon2 и `azi2` находятся в диапазоне [-180°, 180°].
-Любой из argument "return" `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
-
-Пример: вычислите точки пути между JFK и сингапурским аэропортом Чанги по пути "obvious" с помощью geod_direct():
-Более быстрый способ использования geod_position():
-********************************************************************
 
 **Нативный результат:** `void GEOD_DLL`.
 
@@ -1073,6 +1121,18 @@ l должен быть инициализирован вызовом, напр�
 geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+l должен быть инициализирован вызовом, например, geod_lineinit(), `caps` |= ::GEOD_DISTANCE_IN ( или `caps` = 0).  . Возвращаемые значения \e lon2 и `azi2` находятся в диапазоне [-180°, 180°].
+Любой из argument "return" `plat2` и т. д. можно заменить на 0, если вам не нужно вычислять некоторые величины.
+
+Пример: вычислите точки пути между JFK и сингапурским аэропортом Чанги по пути "obvious" с помощью geod_direct():
+Более быстрый способ использования geod_position():
+********************************************************************
+
+</details>
+
 **Реализация C:** [geodesic.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-662)
 
 Источник: [geodesic.h:438](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L438) · [geodesic.h:483](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L483)
@@ -1082,6 +1142,8 @@ geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2
 
 <a id="method-capi_9ede2e257a1b2a28"></a>
 ## `geod_setdistance`
+
+Укажите положение точки 3 с точки зрения расстояния.
 
 ### Аргументы
 
@@ -1095,8 +1157,6 @@ geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2
 ```c
 void GEOD_DLL geod_setdistance ( struct geod_geodesicline * l , double s13 )
 ```
-
-Укажите положение точки 3 с точки зрения расстояния.
 
 **Нативный результат:** `void GEOD_DLL`.
 

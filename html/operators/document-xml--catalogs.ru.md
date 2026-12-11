@@ -36,6 +36,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlACatalogAdd(input_catal input_type input_orig input_replace)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
+
   **Реализация C:** [catalog.c:3071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3071)
 
   Источник: [catalog.c:3058](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3058) · [catalog.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L89)
@@ -53,6 +60,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlACatalogDump(input_catal input_out)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
 
   **Реализация C:** [catalog.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3043)
 
@@ -74,6 +88,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlACatalogRemove(input_catal input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
+
   **Реализация C:** [catalog.c:3113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3113)
 
   Источник: [catalog.c:3103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3103) · [catalog.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L95)
@@ -93,6 +114,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlACatalogResolve(input_catal input_pubID input_sysID)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
 
   **Реализация C:** [catalog.c:2957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2957)
 
@@ -114,6 +142,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlACatalogResolvePublic(input_catal input_pubID)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
+
   **Реализация C:** [catalog.c:2918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2918)
 
   Источник: [catalog.c:2907](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2907) · [catalog.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L108)
@@ -134,6 +169,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlACatalogResolveSystem(input_catal input_sysID)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
+
   **Реализация C:** [catalog.c:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2880)
 
   Источник: [catalog.c:2869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2869) · [catalog.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L104)
@@ -153,6 +195,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlACatalogResolveURI(input_catal input_URI)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
 
   **Реализация C:** [catalog.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3006)
 
@@ -288,6 +337,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlCatalogFreeLocal(input_catalogs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободите memory, связанную со списком каталогов.
+
+  </details>
+
   **Реализация C:** [catalog.c:3689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3689)
 
   Источник: [catalog.c:3683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3683) · [catalog.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L168)
@@ -307,6 +363,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlCatalogGetDefaults()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте XML_PARSE_NO_SYS_CATALOG и XML_PARSE_CATALOG_PI.
+
+  </details>
 
   **Реализация C:** [catalog.c:3586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3586)
 
@@ -340,6 +403,13 @@ XML Catalog сопоставляет публичные или системны�
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте #xmlCatalogResolvePublic
+
+  </details>
+
   **Реализация C:** [catalog.c:3863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3863)
 
   Источник: [catalog.c:3854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3854) · [catalog.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L204)
@@ -360,6 +430,15 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlCatalogGetSystem(input_sysID)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Попробуйте найти ссылку на каталог, связанную с системой ID.
+
+  устарело: используйте #xmlCatalogResolveSystem
+
+  </details>
+
   **Реализация C:** [catalog.c:3818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3818)
 
   Источник: [catalog.c:3809](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3809) · [catalog.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L198)
@@ -379,6 +458,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlCatalogIsEmpty(input_catal)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
 
   **Реализация C:** [catalog.c:3170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3170)
 
@@ -540,6 +626,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlCatalogSetDebug(input_level)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используется для установки уровня отладки для работы с каталогом, 0 отключает отладку, 1 включает ее.
+
+  </details>
+
   **Реализация C:** [catalog.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3667)
 
   Источник: [catalog.c:3659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3659) · [catalog.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L184)
@@ -560,6 +653,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlCatalogSetDefaultPrefer(input_prefer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: этот параметр является глобальным и не является thread-safe.
+
+  </details>
+
   **Реализация C:** [catalog.c:3635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3635)
 
   Источник: [catalog.c:3624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3624) · [catalog.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L191)
@@ -577,6 +677,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlCatalogSetDefaults(input_allow)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте XML_PARSE_NO_SYS_CATALOG и XML_PARSE_CATALOG_PI.
+
+  </details>
 
   **Реализация C:** [catalog.c:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3600)
 
@@ -598,6 +705,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlConvertSGMLCatalog(input_catal)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
+
   **Реализация C:** [catalog.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-849)
 
   Источник: [catalog.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L840) · [catalog.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L85)
@@ -615,6 +729,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlCtxtGetCatalogs(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3107)
 
@@ -634,6 +755,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlCtxtSetCatalogs(input_ctxt input_catalogs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3123)
 
   Источник: [parserInternals.c:3114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3114) · [parser.h:1914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1914)
@@ -652,6 +780,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlFreeCatalog(input_catal)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
+
   **Реализация C:** [catalog.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-486)
 
   Источник: [catalog.c:478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L478) · [catalog.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L122)
@@ -669,6 +804,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlInitializeCatalog()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Загрузите системный каталог по умолчанию.
+
+  </details>
 
   **Реализация C:** [catalog.c:3221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3221)
 
@@ -689,6 +831,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlLoadACatalog(input_filename)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
 
   **Реализация C:** [catalog.c:2768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2768)
 
@@ -748,6 +897,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlLoadSGMLSuperCatalog(input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
+
   **Реализация C:** [catalog.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-2730)
 
   Источник: [catalog.c:2719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L2719) · [catalog.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L82)
@@ -768,6 +924,15 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlNewCatalog(input_sgml)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать новый каталог.
+
+  устарело: внутренняя function, не использовать
+
+  </details>
+
   **Реализация C:** [catalog.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-3141)
 
   Источник: [catalog.c:3132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/catalog.c#L3132) · [catalog.h:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/catalog.h#L70)
@@ -787,6 +952,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlParseCatalogFile(input_filename)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: внутренняя function, не использовать
+
+  </details>
 
   **Реализация C:** [catalog.c:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=ru#line-944)
 
@@ -815,6 +987,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlAddDocEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  #xmlAddEntity обеспечивает лучшую обработку ошибок.
+
+  </details>
+
   **Реализация C:** [entities.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-370)
 
   Источник: [entities.c:356](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L356) · [entities.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L113)
@@ -834,6 +1013,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlAddEntity(input_doc input_extSubset input_name input_type input_publicId input_systemId input_content input_out)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
 
   **Реализация C:** [entities.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-186)
 
@@ -855,6 +1041,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlCopyEntitiesTable(input_table)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [entities.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-665)
 
   Источник: [entities.c:656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L656) · [entities.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L148)
@@ -875,6 +1068,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlCreateEntitiesTable()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [entities.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-564)
 
   Источник: [entities.c:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L556) · [entities.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L145)
@@ -894,6 +1094,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlCreateEntityParserCtxt(input_URL input_ID input_base)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [parser.c:12408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12408)
 
@@ -931,6 +1138,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlDumpEntitiesTable(input_buf input_table)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [entities.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-717)
 
   Источник: [entities.c:707](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L707) · [entities.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L155)
@@ -948,6 +1162,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlDumpEntityDecl(input_buf input_ent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [entities.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-681)
 
@@ -969,6 +1190,24 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `doc` равен NULL или указывает на XML document, заменяет `<`, `>` и `&`
+  предопределёнными entities. Carriage return заменяется на
+  `
+  `. Если `doc` или его encoding равны NULL, non-ASCII characters
+  заменяются hexadecimal character reference.
+
+  Если `doc` — HTML document, применяются правила HTML serialization.
+
+  Без сообщения об ошибке удаляет некоторые недопустимые characters, например
+  ASCII control codes.
+
+  Альтернативный вариант — #xmlEncodeSpecialChars.
+
+  </details>
+
   **Реализация C:** [entities.c:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-522)
 
   Источник: [entities.c:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L500) · [entities.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L138)
@@ -986,6 +1225,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlFreeEntitiesTable(input_table)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [entities.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-588)
 
@@ -1044,6 +1290,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlGetExternalEntityLoader()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: см. #xmlSetExternalEntityLoader.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2628)
 
@@ -1117,6 +1370,25 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlLoadExternalEntity(input_URL input_ID input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `publicId` — это необязательный общедоступный XML ID, обычно из объявления типа документа. Используется для поиска по каталогу.
+
+  Если поиск по каталогу включен (по умолчанию — «да») и URL или ID обнаружены в системных или локальных каталогах XML, URL заменяется результатом. Затем будут вызваны следующие loader ресурсов, если они были зарегистрированы (в порядке приоритета):
+
+  - loader ресурсов установлен с #xmlCtxtSetResourceLoader
+  - глобальный loader внешних объектов, установленный с помощью
+  #xmlSetExternalEntityLoader (без разрешения каталога, устарело)
+  - набор #xmlParserInputBufferCreateFilenameFunc для каждой нити с
+  #xmlParserInputBufferCreateFilenameDefault (устарело)
+  - loader по умолчанию, который вернет
+  - результат соответствующего глобального входного callback, установленного с помощью
+  #xmlRegisterInputCallbacks (устарело)
+  - файл, открытый из файловой системы, с автоматическим обнаружением сжатых файлов, если встроена поддержка.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:2743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2743)
 
   Источник: [parserInternals.c:2712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2712) · [parser.h:1679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1679)
@@ -1136,6 +1408,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlNewEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Аналогично #xmlAddDocEntity, но если `doc` — это NULL или для него не определено внутреннее подмножество, будет возвращен несвязанный объект. В этом случае вызывающая сторона несет ответственность за то, чтобы позже связать его с документом или освободить, когда он больше не понадобится.
+
+  </details>
 
   **Реализация C:** [entities.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-396)
 
@@ -1157,6 +1436,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlNewEntityInputStream(input_ctxt input_entity)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:2224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2224)
 
   Источник: [parserInternals.c:2214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2214) · [parserInternals.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L302)
@@ -1176,6 +1462,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlNoNetExternalEntityLoader(input_URL input_ID input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте XML_PARSE_NONET.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:2582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2582)
 
@@ -1197,6 +1490,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlParseCtxtExternalEntity(input_ctx input_URL input_ID input_lst)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  [78] extParsedEnt ::= TextDecl? содержание
+
+  </details>
+
   **Реализация C:** [parser.c:11920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11920)
 
   Источник: [parser.c:11904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11904) · [parser.h:1584](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1584)
@@ -1217,6 +1517,19 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlParseEntity(input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  [78] extParsedEnt ::= TextDecl? содержание
+
+  Это соответствует чанку "Well Balanced".
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [parser.c:12390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12390)
 
   Источник: [parser.c:12373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12373) · [parser.h:1520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1520)
@@ -1235,6 +1548,27 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlParseEntityDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [70] EntityDecl ::= GEDecl | PEDecl
+
+  [71] GEDecl ::= '<!ENTITY' S Name S EntityDef S? '>'
+
+  [72] PEDecl ::= '<!ENTITY' S '%' S Name S PEDef S? '>'
+
+  [73] EntityDef ::= EntityValue | (ExternalID NDataDecl?)
+
+  [74] PEDef ::= EntityValue | ExternalID
+
+  [76] NDataDecl ::= S 'NDATA' S Name
+
+  [ VC: Объявленная нотация ] Имя должно соответствовать объявленному имени нотации.
+
+  </details>
+
   **Реализация C:** [parser.c:5447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5447)
 
   Источник: [parser.c:5423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5423) · [parserInternals.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L377)
@@ -1252,6 +1586,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlParseEntityRef(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [parser.c:7530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-7530)
 
@@ -1273,6 +1614,16 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlParseEntityValue(input_ctxt input_orig)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [9] EntityValue ::= '"' ([^%&"] | PEReference | Reference)* '"' |
+  "'" ([^%&'] | PEReference | Ссылка)* "'"
+
+  </details>
+
   **Реализация C:** [parser.c:3647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-3647)
 
   Источник: [parser.c:3634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L3634) · [parserInternals.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L343)
@@ -1292,6 +1643,17 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlParseExternalEntity(input_doc input_sax input_user_data input_depth input_URL input_ID input_lst)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  устарело: использовать #xmlParseCtxtExternalEntity.
+
+  [78] extParsedEnt ::= TextDecl? содержание
+
+  </details>
 
   **Реализация C:** [parser.c:11973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11973)
 
@@ -1409,6 +1771,19 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlSAXParseEntity(input_sax input_filename)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  [78] extParsedEnt ::= TextDecl? содержание
+
+  Это соответствует чанку "Well Balanced".
+
+  Эта function использует устаревшие глобальные переменные для установки параметров синтаксического анализатора, которые по умолчанию равны XML_PARSE_NODICT.
+
+  </details>
+
   **Реализация C:** [parser.c:12341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12341)
 
   Источник: [parser.c:12321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12321) · [parser.h:1516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1516)
@@ -1426,6 +1801,16 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlSetExternalEntityLoader(input_f)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Изменяет function разрешения внешних объектов по умолчанию для приложения.
+
+  устарел: это глобальный параметр, а не thread-safe. Использование
+  #xmlCtxtSetResourceLoader или аналогичные function.
+
+  </details>
 
   **Реализация C:** [parserInternals.c:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2616)
 
@@ -1479,6 +1864,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlSubstituteEntitiesDefault(input_val)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте современные параметры API с XML_PARSE_NOENT.
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3714)
 
   Источник: [parserInternals.c:3704](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3704) · [parser.h:1415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1415)
@@ -1498,6 +1890,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте xmlParserOption XML_PARSE_NOENT.
+
+  </details>
 
   **Реализация C:** [globals.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1052)
 
@@ -1540,6 +1939,15 @@ XML Catalog сопоставляет публичные или системны�
 
   При вызове `run` получим значение типа `XML_DEPRECATED_xlinkNodeDetectFunc`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите стандартную процедуру обнаружения xlink
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [xlink.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-69)
 
   Источник: [xlink.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xlink.c#L61) · [xlink.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xlink.h#L161)
@@ -1559,6 +1967,15 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xlinkGetDefaultHandler()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите обработчик xlink по умолчанию.
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [xlink.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-44)
 
@@ -1580,6 +1997,16 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xlinkIsLink(input_doc input_node)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте, несет ли данный узел атрибуты, необходимые для того, чтобы быть элементом связи (или является одним из элементов связи, выданных из (X)HTML DtDs).
+  Эта процедура не пытается выполнить полную проверку действительности ссылки, а пытается обнаружить и вернуть соответствующий type ссылки.
+
+  устарел: код XLink так и не был завершен.
+
+  </details>
+
   **Реализация C:** [xlink.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-107)
 
   Источник: [xlink.c:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xlink.c#L92) · [xlink.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xlink.h#L183)
@@ -1598,6 +2025,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xlinkSetDefaultDetect(input_func)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [xlink.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-81)
 
   Источник: [xlink.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xlink.c#L73) · [xlink.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xlink.h#L171)
@@ -1615,6 +2049,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xlinkSetDefaultHandler(input_handler)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [xlink.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxlink.c&lang=ru#line-57)
 
@@ -1668,6 +2109,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlXIncludeGetLastError(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [xinclude.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-1978)
 
   Источник: [xinclude.c:1971](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L1971) · [xinclude.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L110)
@@ -1688,6 +2136,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlXIncludeNewContext(input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создает новый context XInclude.
+
+  </details>
+
   **Реализация C:** [xinclude.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-258)
 
   Источник: [xinclude.c:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L251) · [xinclude.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L93)
@@ -1707,6 +2162,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlXIncludeProcess(input_doc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализуйте замену XInclude в документе XML `doc`.
+
+  </details>
 
   **Реализация C:** [xinclude.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2126)
 
@@ -1846,6 +2308,13 @@ XML Catalog сопоставляет публичные или системны�
   document\xml\libxml2\xmlXIncludeSetErrorHandler(input_ctxt input_handler input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [xinclude.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-1994)
 
   Источник: [xinclude.c:1984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xinclude.c#L1984) · [xinclude.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xinclude.h#L102)
@@ -1883,6 +2352,13 @@ XML Catalog сопоставляет публичные или системны�
   ```lm2
   document\xml\libxml2\xmlXIncludeSetResourceLoader(input_ctxt input_loader input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [xinclude.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=ru#line-2012)
 

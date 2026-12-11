@@ -349,6 +349,13 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Согласно RFC3493 и большинству дистрибутивов Linux, значением по умолчанию для socket является работа в режиме отображения IPv4. В режиме сопоставления IPv4 невозможно связать один и тот же порт с разными обработчиками IPv4 и IPv6.
+
+  </details>
+
   **Реализация C:** [evutil.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-395)
 
   Источник: [util.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L426) · [util.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L436)
@@ -369,6 +376,15 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В частности, мы хотим быть уверены, что другая программа сможет связать этот адрес сразу после того, как мы закроем прослушиватель.
+
+  Это отличается от интерпретации "reusable" в Windows, которая позволяет нескольким прослушивателям одновременно привязывать один и тот же адрес.
+
+  </details>
+
   **Реализация C:** [evutil.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-366)
 
   Источник: [util.h:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L399) · [util.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L411)
@@ -388,6 +404,15 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В частности, мы хотим быть уверены, что несколько программ, которые также устанавливают один и тот же параметр socket, смогут связываться и прослушивать одновременно.
+
+  Эта функция доступна только для Linux 3.9+.
+
+  </details>
 
   **Реализация C:** [evutil.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-381)
 
@@ -441,6 +466,13 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Не все платформы поддерживают это.  Вы не хотите делать это для каждого socket прослушивателя: только те, которые реализуют протокол, по которому клиент передает данные до того, как серверу потребуется ответить.
+
+  </details>
+
   **Реализация C:** [evutil.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-406)
 
   Источник: [util.h:458](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L458) · [util.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L470)
@@ -459,6 +491,13 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evutil_socket_error_to_string(input_errcode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эквивалентно strerror, но для ошибок socket Windows.
+
+  </details>
+
   **Реализация C:** [evutil.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1758)
 
   Источник: [evutil.c:1756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil.c#L1756) · [util.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L481)
@@ -476,6 +515,17 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В Unix это просто вызывает функцию socketpair().  В Windows используется сетевой интерфейс обратной связи на 127.0.0.1, , и поддерживается только AF_INET,SOCK_STREAM a.
+
+  (Это может привести к сбою на некоторых хостах Windows, где программное обеспечение брандмауэра хитро решило не дать 127.0.0.1  разговаривать самому с собой.)
+
+  parameter и return value такие же, как для сокетной пары().
+
+  </details>
 
   **Реализация C:** [evutil.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-203)
 
@@ -508,6 +558,13 @@ Listener следит за входящими подключениями и пе
   net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Единственный случай, когда мы не используем wait_for_io_or_timeout, — это BeOS до BONE, поэтому этой проверки должно быть достаточно и проще.
+
+  </details>
+
   **Реализация C — варианты исходников:** [waitio.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fsupport%2Funix%2Fwaitio.c&lang=ru#line-39) · [waitio.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fsupport%2Funix%2Fwaitio.c&lang=ru#line-68)
 
   Источник: [waitio.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/support/unix/waitio.c#L23) · [apr_support.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_support.h#L39)
@@ -526,6 +583,17 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\base_init_common_timeout(input_base input_duration)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Алгоритм планирования Libevent по умолчанию оптимизирован для использования большого количества timeout с более или менее случайным распределением их длительности.  Но если у вас большое количество timeout одинаковой продолжительности (например, если у вас есть большое количество соединений, у которых timeout составляет 10 секунды), то вы можете улучшить производительность Libevent, сообщив об этом Libevent.
+
+  Для этого вызовем эту function с общей длительностью.  Он вернет pointer на другое непрозрачное значение timeout.  (Не зависьте от его фактического содержимого!) Когда вы используете это значение timeout в event_add(), Libevent будет планировать событие более эффективно.
+
+  (Эта оптимизация, вероятно, не будет иметь смысла, пока у вас не будут тысячи или десятки тысяч событий с одинаковым timeout.)
+
+  </details>
+
   **Реализация C:** [event.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1501)
 
   Источник: [event.h:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1492) · [event.h:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1512)
@@ -543,6 +611,13 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\gettime_monotonic(input_base input_tp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите монотонное время для этого таймера event_base.
+
+  </details>
 
   **Реализация C:** [event.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1090)
 
@@ -575,6 +650,13 @@ Listener следит за входящими подключениями и пе
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если у события есть запланированный timeout, эта function отменяет его планирование, но в противном случае оставляет событие ожидающим.
+
+  </details>
 
   **Реализация C:** [event.c:2588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2588)
 
@@ -626,6 +708,15 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Небезопасно использовать эту функцию для одного и того же таймера из нескольких thread.
+
+  Запрос текущего монотонного времени
+
+  </details>
+
   **Реализация C:** [evutil_time.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-289)
 
   Источник: [evutil_time.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L285) · [util.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L364)
@@ -644,6 +735,13 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evutil_monotonic_timer_free(input_timer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободите структуру evutil_monotonic_timer.
+
+  </details>
+
   **Реализация C:** [evutil_time.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-268)
 
   Источник: [evutil_time.c:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evutil_time.c#L264) · [util.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/util.h#L351)
@@ -661,6 +759,13 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evutil_monotonic_timer_new()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделите новую структуру evutil_monotonic_timer.
+
+  </details>
 
   **Реализация C:** [evutil_time.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-251)
 
@@ -700,6 +805,13 @@ Listener следит за входящими подключениями и пе
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function активирует только ожидающие события.  События, которые не были добавлены, не станут активными.
+
+  </details>
+
   **Реализация C:** [event.c:3876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-3876)
 
   Источник: [event.h:1575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1575) · [event.h:1585](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/event.h#L1585)
@@ -737,6 +849,17 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если перехватчик возвращает TERMINATE, обработка прерывается. На CONTINUE запрос обрабатывается сразу после возврата перехватчика.  Если перехватчик возвращает PAUSE, обработка запроса останавливается до тех пор, пока не будет вызван evrpc_resume_request().
+
+  function добавления возвращают handle, которые можно использовать для удаления перехватчиков.
+
+  см.: evrpc_remove_hook()
+
+  </details>
+
   **Реализация C:** [evrpc.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-120)
 
   Источник: [rpc.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L496) · [rpc.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L513)
@@ -754,6 +877,15 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  evrpc_hook_add_meta() позволяет перехватчикам добавлять метаданные в запрос. для клиентского запроса метаданные могут быть вставлены с помощью ловушки исходящего запроса и получены с помощью ловушки входящего запроса.
+
+  Добавляет метаданные
+
+  </details>
 
   **Реализация C:** [evrpc.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1029)
 
@@ -774,6 +906,13 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  evrpc_hook_find_meta() можно использовать для получения метаданных, связанных с запросом предыдущего перехватчика.
+
+  </details>
 
   **Реализация C:** [evrpc.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1052)
 
@@ -806,6 +945,15 @@ Listener следит за входящими подключениями и пе
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это function низкого уровня, и ее не следует использовать напрямую, если не предоставлен пользовательский object context.  Вместо этого используйте EVRPC_MAKE_REQUEST().
+
+  см.: EVRPC_MAKE_REQUEST(), EVRPC_MAKE_CTX()
+
+  </details>
 
   **Реализация C:** [evrpc.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-800)
 
@@ -843,6 +991,15 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  object соединения должен быть создан заново.
+
+  Добавьте подключение к пулу RPC.   Запрос, запланированный в пуле, может использовать любое доступное соединение.
+
+  </details>
+
   **Реализация C:** [evrpc.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-580)
 
   Источник: [evrpc.c:574](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/evrpc.c#L574) · [rpc.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L425)
@@ -860,6 +1017,13 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  object соединения должен быть создан заново.
+
+  </details>
 
   **Реализация C:** [evrpc.c:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-613)
 
@@ -879,6 +1043,15 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Не вызывайте эту function напрямую, вместо этого используйте EVRPC_REGISTER().
+
+  см.: EVRPC_REGISTER()
+
+  </details>
+
   **Реализация C:** [evrpc.c:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1132)
 
   Источник: [rpc.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L595) · [rpc.h:603](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L603)
@@ -896,6 +1069,15 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вместо этого используйте EVRPC_REGISTER().
+
+  см.: EVRPC_REGISTER()
+
+  </details>
 
   **Реализация C:** [evrpc.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-228)
 
@@ -916,6 +1098,15 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удалите крючок, указанный в handle
+
+  см.: evrpc_add_hook()
+
+  </details>
 
   **Реализация C:** [evrpc.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-169)
 
@@ -971,6 +1162,15 @@ Listener следит за входящими подключениями и пе
   net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Не вызывайте эту function напрямую, вместо этого используйте EVRPC_MAKE_REQUEST().
+
+  см.: EVRPC_MAKE_REQUEST()
+
+  </details>
+
   **Реализация C:** [evrpc.c:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1079)
 
   Источник: [rpc.h:578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L578) · [rpc.h:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L586)
@@ -990,6 +1190,13 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evrpc_unregister_rpc(input_base input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: EVRPC_REGISTER()
+
+  </details>
 
   **Реализация C:** [evrpc.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-250)
 
@@ -1028,6 +1235,15 @@ Listener следит за входящими подключениями и пе
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `evrpc_free`.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  На данный момент вы несете ответственность за то, чтобы никакие повторные процедуры не выполнялись.
+
+  см.: evrpc_init
+
+  </details>
+
   **Реализация C:** [evrpc.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-93)
 
   Источник: [rpc.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L303) · [rpc.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L312)
@@ -1045,6 +1261,13 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evrpc_pool_free(input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evrpc_pool_new()
+
+  </details>
 
   **Реализация C:** [evrpc.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-538)
 
@@ -1174,6 +1397,13 @@ Listener следит за входящими подключениями и пе
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: evrpc_free()
+
+  </details>
+
   **Реализация C:** [evrpc.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-72)
 
   Источник: [rpc.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L294) · [rpc.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/rpc.h#L301)
@@ -1193,6 +1423,16 @@ Listener следит за входящими подключениями и пе
   ```lm2
   net\event\libevent\evrpc_pool_new(input_base)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с пулом связано несколько соединений.
+  Запросы RPC всегда выполняются через пул.
+
+  см.: evrpc_pool_free()
+
+  </details>
 
   **Реализация C:** [evrpc.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-508)
 
@@ -1233,6 +1473,13 @@ Listener следит за входящими подключениями и пе
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Любое соединение, уже находящееся в пуле, будет обновлено с использованием нового timeout.  Соединения, добавленные в пул после вызова set_timeout, получают timeout пула только в том случае, если для самого соединения не был установлен timeout.
+
+  </details>
 
   **Реализация C:** [evrpc.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-620)
 

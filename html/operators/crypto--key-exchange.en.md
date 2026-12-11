@@ -830,6 +830,16 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Hash the result with the public keys in order to compute a shared
+  secret key: H(q || client_pk || server_pk)
+
+  Or unless this is not an option, use the crypto_kx() API instead.
+
+  </details>
+
   **C implementation:** [crypto_scalarmult.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=en#line-17)
 
   Source: [crypto_scalarmult.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L29) · [crypto_scalarmult.h:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libsodium/src/libsodium/include/sodium/crypto_scalarmult.h#L38)
@@ -879,6 +889,16 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Hash the result with the public keys in order to compute a shared
+  secret key: H(q || client_pk || server_pk)
+
+  Or unless this is not an option, use the crypto_kx() API instead.
+
+  </details>
 
   **C implementation:** [scalarmult_curve25519.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=en#line-15)
 
@@ -961,6 +981,16 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Hash the result with the public keys in order to compute a shared
+  secret key: H(q || client_pk || server_pk)
+
+  Or unless this is not an option, use the crypto_kx() API instead.
+
+  </details>
 
   **C implementation:** [scalarmult_ristretto255_ref10.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=en#line-10)
 
@@ -1112,6 +1142,14 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Shared secrets are not quite random.
+  Hash them to derive an actual shared key.
+
+  </details>
+
   **C implementation:** [monocypher.c:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-1589)
 
   Source: [monocypher.h:187](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L187) · [monocypher.h:192](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L192)
@@ -1133,6 +1171,20 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_dhm_calc_secret(input_ctx input_output input_output_size input_olen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  f_rng argument.
+
+  NULL if `f_rng` doesn't need a context parameter.
+
+  note: If `f_rng` is not `NULL`, it is used to blind the input as
+  a countermeasure against timing attacks. Blinding is used
+  only if our private key `X` is re-used, and not used
+  otherwise. We recommend always passing a non-NULL
+
+  </details>
+
   **C implementation:** [dhm.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-393)
 
   Source: [dhm.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L256) · [dhm.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L282)
@@ -1150,6 +1202,13 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\mbedtls_dhm_free(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free the components of a DHM key
+
+  </details>
 
   **C implementation:** [dhm.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-446)
 
@@ -1266,6 +1325,21 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_dhm_make_params(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if `f_rng` doesn't need a context parameter.
+
+  note: This function assumes that the DHM parameters `ctx`->P
+  and `ctx`->G have already been properly set. For that, use
+  mbedtls_dhm_set_group() below in conjunction with
+  mbedtls_mpi_read_binary() and mbedtls_mpi_read_string().
+
+  note: In a TLS handshake, this is the how the server generates
+  and exports its DHM key material.
+
+  </details>
+
   **C implementation:** [dhm.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-224)
 
   Source: [dhm.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L152) · [dhm.h:184](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L184)
@@ -1286,6 +1360,16 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\mbedtls_dhm_make_public(input_ctx input_x_size input_output input_olen input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The destination buffer is always fully written
+  so as to contain a big-endian representation of G^X mod P.
+  If it is larger than `ctx`->len, it is padded accordingly
+  with zero-bytes at the beginning.
+
+  </details>
 
   **C implementation:** [dhm.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-309)
 
@@ -1309,6 +1393,13 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_dhm_parse_dhm(input_dhm input_dhmin input_dhminlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse DHM parameters
+
+  </details>
+
   **C implementation:** [dhm.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-470)
 
   Source: [dhm.c:467](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L467) · [dhm.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L334)
@@ -1331,6 +1422,13 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_dhm_parse_dhmfile(input_dhm input_path)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Load and parse DHM parameters
+
+  </details>
+
   **C implementation:** [dhm.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-615)
 
   Source: [dhm.c:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L612) · [dhm.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L352)
@@ -1351,6 +1449,17 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\mbedtls_dhm_read_params(input_ctx input_p input_end)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse the ServerKeyExchange parameters
+
+  note: In a TLS handshake, this is the how the client
+  sets up its DHM context from the server's public
+  DHM key material.
+
+  </details>
 
   **C implementation:** [dhm.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-147)
 
@@ -1373,6 +1482,16 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_dhm_read_public(input_ctx input_input input_ilen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Import the peer's public value G^Y
+
+  note: In a TLS handshake, this is the how the server imports
+  the Client's public DHM key.
+
+  </details>
+
   **C implementation:** [dhm.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-290)
 
   Source: [dhm.c:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L287) · [dhm.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L208)
@@ -1394,6 +1513,13 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_dhm_self_test(input_verbose)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Checkup routine
+
+  </details>
+
   **C implementation:** [dhm.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-666)
 
   Source: [dhm.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/dhm.c#L663) · [dhm.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/dhm.h#L370)
@@ -1414,6 +1540,16 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\mbedtls_dhm_set_group(input_ctx input_P input_G)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set prime modulus and generator
+
+  note: This function can be used to set `ctx`->P, `ctx`->G
+  in preparation for mbedtls_dhm_make_params().
+
+  </details>
 
   **C implementation:** [dhm.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdhm.c&lang=en#line-273)
 
@@ -1458,6 +1594,20 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_ecdh_calc_secret(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the last function used by both TLS client
+  and servers.
+
+  note: If `f_rng` is not NULL, it is used to implement
+  countermeasures against side-channel attacks.
+  For more information, see mbedtls_ecp_mul().
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdh.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-667)
 
   Source: [ecdh.h:400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L400) · [ecdh.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L430)
@@ -1499,6 +1649,26 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_ecdh_compute_shared(input_grp input_z input_Q input_d input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function performs the second of two core computations
+  implemented during the ECDH key exchange. The first core
+  computation is performed by mbedtls_ecdh_gen_public().
+
+  NULL if `f_rng` is `NULL` or doesn't need a
+  context argument.
+
+  MBEDTLS_MPI_XXX error code on failure.
+
+  see: ecp.h
+
+  note: If `f_rng` is not NULL, it is used to implement
+  countermeasures against side-channel attacks.
+  For more information, see mbedtls_ecp_mul().
+
+  </details>
+
   **C implementation:** [ecdh.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-124)
 
   Source: [ecdh.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L195) · [ecdh.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L226)
@@ -1516,6 +1686,19 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_enable_restart(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Enable restartable operations for context
+
+  see: `mbedtls_ecp_set_max_ops`()
+
+  note: It is not possible to safely disable restartable
+  computations once enabled, except by free-ing the context,
+  which cancels possible in-progress operations.
+
+  </details>
 
   **C implementation:** [ecdh.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-233)
 
@@ -1555,6 +1738,13 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_ecdh_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free context
+
+  </details>
+
   **C implementation:** [ecdh.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-242)
 
   Source: [ecdh.c:239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L239) · [ecdh.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L257)
@@ -1576,6 +1766,21 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_ecdh_gen_public(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function performs the first of two core computations
+  implemented during the ECDH key exchange. The second core
+  computation is performed by mbedtls_ecdh_compute_shared().
+
+  NULL in case `f_rng` doesn't need a context argument.
+
+  MBEDTLS_MPI_XXX error code on failure.
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdh.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-81)
 
   Source: [ecdh.h:166](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L166) · [ecdh.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L191)
@@ -1595,6 +1800,15 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_get_grp_id(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: To access group specific fields, users should use
+  `mbedtls_ecp_curve_info_from_grp_id` or
+  `mbedtls_ecp_group_load` on the extracted `group_id`.
+
+  </details>
 
   **C implementation:** [ecdh.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-147)
 
@@ -1616,6 +1830,19 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_get_params(input_ctx input_key input_side)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is used by clients and servers in place of the
+  ServerKeyExchange for static ECDH, and imports ECDH
+  parameters from the EC key information of a certificate.
+
+  Get parameters from a keypair
+
+  see: ecp.h
+
+  </details>
 
   **C implementation:** [ecdh.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-445)
 
@@ -1654,6 +1881,13 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize context
+
+  </details>
 
   **C implementation:** [ecdh.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-159)
 
@@ -1698,6 +1932,18 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_ecdh_make_params(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the second function used by a TLS server for ECDHE
+  ciphersuites. (It is called after mbedtls_ecdh_setup().)
+
+  NULL in case `f_rng` doesn't need a context argument.
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdh.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-337)
 
   Source: [ecdh.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L266) · [ecdh.h:291](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L291)
@@ -1741,6 +1987,18 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_ecdh_make_public(input_ctx input_olen input_buf input_blen input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the second function used by a TLS client for ECDH(E)
+  ciphersuites.
+
+  NULL in case `f_rng` doesn't need a context argument.
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdh.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-537)
 
   Source: [ecdh.h:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L347) · [ecdh.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L373)
@@ -1781,6 +2039,23 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\mbedtls_ecdh_read_params(input_ctx input_buf input_end)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read the ServerKeyExchange parameters (RFC 4492)
+  struct {
+  ECParameters    curve_params;
+  ECPoint         public;
+  } ServerECDHParams;
+
+  note: In a TLS handshake, this is the how the client
+  sets up its ECDHE context from the server's public
+  ECDHE key material.
+
+  see: ecp.h
+
+  </details>
 
   **C implementation:** [ecdh.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-385)
 
@@ -1823,6 +2098,19 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_ecdh_read_public(input_ctx input_buf input_blen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is the third function used by a TLS server for ECDH(E)
+  ciphersuites. (It is called after mbedtls_ecdh_setup() and
+  mbedtls_ecdh_make_params().)
+
+  Parse and import the client's public value
+
+  see: ecp.h
+
+  </details>
+
   **C implementation:** [ecdh.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-589)
 
   Source: [ecdh.c:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L586) · [ecdh.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L378)
@@ -1863,6 +2151,20 @@ The computation uses a local private key and a peer public key; choose group par
   crypto\mbedtls\mbedtls_ecdh_setup(input_ctx input_grp_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function should be called after mbedtls_ecdh_init() but
+  before mbedtls_ecdh_make_params(). There is no need to call
+  this function before mbedtls_ecdh_read_params().
+
+  This is the first function used by a TLS server for ECDHE
+  ciphersuites.
+
+  Setup context
+
+  </details>
+
   **C implementation:** [ecdh.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecdh.c&lang=en#line-193)
 
   Source: [ecdh.c:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecdh.c#L190) · [ecdh.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecdh.h#L238)
@@ -1897,6 +2199,25 @@ The computation uses a local private key and a peer public key; choose group par
   ```lm2
   crypto\mbedtls\psa_raw_key_agreement(input_alg input_private_key input_peer_key input_peer_key_length input_output input_output_size input_output_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  alg is not a key agreement algorithm, or
+  private_key is not compatible with `alg`,
+  or `peer_key` is not valid for `alg` or not compatible with
+  private_key.
+  output_size is too small
+  alg is not a supported key agreement algorithm.
+
+  warning: The raw result of a key agreement algorithm such as finite-field
+  Diffie-Hellman or elliptic curve Diffie-Hellman has biases and should
+  not be used directly as key material. It should instead be passed as
+  input to a key derivation algorithm. To chain a key agreement with
+  a key derivation, use psa_key_derivation_key_agreement() and other
+  functions from the key derivation interface.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:7899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-7899)
 

@@ -63,6 +63,16 @@
   video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdAllocateDpbImage
+
+  Функциональное описание:
+  function выделения memory для изображения. Эта function на самом деле не выделяет никакой memory, но резервирует одну из позиций buffer для декодирования текущего изображения.
+
+  </details>
+
   **Реализация C:** [h264bsd_dpb.c:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-878)
 
   Источник: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L863) · [h264bsd_dpb.h:120](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
@@ -84,6 +94,22 @@
   ```lm2
   video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdCheckFrameNum
+
+  Функциональное описание:
+  Взгляните на значение frame_num из заголовка среза. function не изменяет текущие позиции stream, а копирует structure данных stream в structure tmp, которая используется при доступе к данным stream.
+
+  Входы:
+  pStrmData pointer на structure данных stream maxFrameNum
+
+  Выходы:
+  Здесь хранится значение frameNum.
+
+  </details>
 
   **Реализация C:** [h264bsd_slice_header.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-791)
 
@@ -107,6 +133,22 @@
   video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdCheckGapsInFrameNum
+
+  Функциональное описание:
+  function для проверки пробелов в frame_num и создания несуществующих (краткосрочных) эталонных изображений при необходимости. Эту function следует вызывать только для изображений, отличных от IDR.
+
+  Входы:
+  pointer dpb на structure данных dpb frameNum Номер frame текущего изображения isRefPic flag, указывающий, является ли текущее изображение опорным или неэталонным изображением gapsAllowed flag, указывающий активную позицию SPS о том, разрешать ли пропуски
+
+  Выходы:
+  dpb 'buffer', возможно, изменен путем вставки несуществующих изображений с процессом маркировки скользящего окна.
+
+  </details>
+
   **Реализация C:** [h264bsd_dpb.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1245)
 
   Источник: [h264bsd_dpb.c:1216](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1216) · [h264bsd_dpb.h:140](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L140)
@@ -128,6 +170,19 @@
   ```lm2
   video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdCheckValidParamSets
+
+  Функциональное описание:
+  Проверьте, есть ли какие-либо допустимые комбинации наборов parameter (SPS/PPS) exists.
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  </details>
 
   **Реализация C:** [h264bsd_decoder.c:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-864)
 
@@ -151,6 +206,27 @@
   video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdConvertToBGRA
+
+  Функциональное описание:
+  Преобразование декодированных данных изображения в format BGRA.
+  BGRA — это цветовой format, наиболее часто используемый в Windows.
+  В format BGRA используются пиксели u32, где MSB — альфа.
+  Примечание* Хотя эта function доступна, она не сильно оптимизирована.
+  Если возможно, вам следует использовать декодированные данные изображения напрямую.
+  Эту function следует использовать только в том случае, если нет другого способа получить данные BGRA.
+
+  Входы:
+  ширина ширина изображения в пикселях высота высота изображения в пикселях данные pointer на декодированные данные изображения
+
+  Выходы:
+  pOutput pointer на buffer, куда будут записаны данные BGRA.
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1244)
 
   Источник: [h264bsd_decoder.c:1219](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1219) · [h264bsd_decoder.h:92](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L92)
@@ -172,6 +248,27 @@
   ```lm2
   video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdConvertToRGBA
+
+  Функциональное описание:
+  Преобразование декодированных данных изображения в format RGBA.
+  RGBA — это цветовой format, наиболее часто используемый OpenGL.
+  В format RGBA используются пиксели u32, где MSB — альфа.
+  Примечание* Хотя эта function доступна, она не сильно оптимизирована.
+  Если возможно, вам следует использовать непосредственно декодированные данные изображения.
+  Эту function следует использовать только в том случае, если нет другого способа получить данные RGBA.
+
+  Входы:
+  ширина ширина изображения в пикселях высота высота изображения в пикселях данные pointer на декодированные данные изображения
+
+  Выходы:
+  pOutput pointer на buffer, куда будут записаны данные RGBA.
+
+  </details>
 
   **Реализация C:** [h264bsd_decoder.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1163)
 
@@ -195,6 +292,26 @@
   video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdConvertToYCbCrA
+
+  Функциональное описание:
+  Преобразование декодированных данных изображения в format YCbCrA.
+  YCbCrA — это format 4:4:4 , в котором используются пиксели u32, где MSB — альфа.
+  Примечание* Хотя эта function доступна, она не сильно оптимизирована.
+  Если возможно, вам следует использовать декодированные данные изображения напрямую.
+  Эту function следует использовать только в том случае, если нет другого способа получить данные YCbCrA.
+
+  Входы:
+  ширина ширина изображения в пикселях высота высота изображения в пикселях данные pointer на декодированные данные изображения
+
+  Выходы:
+  pOutput pointer на buffer, куда будут записаны данные YCbCrA
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1324)
 
   Источник: [h264bsd_decoder.c:1300](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1300) · [h264bsd_decoder.h:93](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L93)
@@ -216,6 +333,22 @@
   ```lm2
   video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: hh264bsdCroppingParams
+
+  Функциональное описание:
+  Получить parameter обрезки активного SPS
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  Выходы:
+  croppingFlag flag, указывающий, присутствуют ли здесь parameter обрезки. leftOffset Здесь хранится offset обрезки влево в пикселях. Здесь хранится ширина изображения после обрезки. topOffset Здесь хранится верхнее offset обрезки в пикселях. Высота. Здесь хранится высота изображения после обрезки.
+
+  </details>
 
   **Реализация C:** [h264bsd_decoder.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-970)
 
@@ -239,6 +372,24 @@
   video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdDecode
+
+  Функциональное описание:
+  Раскодируйте модуль NAL. Эта function вызывает другие модули для выполнения таких задач, как извлечение и декодирование блока NAL из наборов parameter декодирования stream byte, декодирование заголовка среза и данных слайса, скрытие ошибок в изображении, выполнение фильтрации деблокирования.
+
+  Эта function содержит логику управления декодером верхнего уровня.
+
+  Входы:
+  pStorage pointer на structure данных storage byteStrm pointer на buffer stream, заданный приложением len длина buffer в byte picId идентификатор изображения, назначенный приложением
+
+  Выходы:
+  readBytes Здесь хранится количество byte, прочитанных из stream.
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-152)
 
   Источник: [h264bsd_decoder.c:115](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L115) · [h264bsd_decoder.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L65)
@@ -260,6 +411,22 @@
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.3 function: h264bsdDecodeExpGolombMapped
+
+  Функциональное описание:
+  Декодируйте отображенный код Экспа-Голомба. Номер кода определяется h264bsdDecodeExpGolombUnsigned, а затем сопоставляется с codedBlockPattern либо для внутреннего, либо для внешнего макроблока. Сопоставление реализуется с помощью справочных таблиц, определенных в начале файла.
+
+  Входы:
+  pStrmData pointer на structure данных stream. isIntra flag, указывающий, должно ли использоваться внутреннее или внешнее сопоставление.
+
+  Выходы:
+  здесь хранится значение декодированного кодового слова
+
+  </details>
 
   **Реализация C:** [h264bsd_vlc.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-302)
 
@@ -283,6 +450,26 @@
   video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.2 function: h264bsdDecodeExpGolombSigned
+
+  Функциональное описание:
+  Расшифруйте подписанный код Экспо-Голомба. Номер кода определяется h264bsdDecodeExpGolombUnsigned, а затем сопоставляется со signed представлением как
+
+  символ = (-1)^(codeNum+1) * (codeNum+1)/2
+
+  signed символы должны находиться в диапазоне [-2^31, 2^31 - 1]. Symbol -2^31 получается, когда codeNum 2^32, который не может быть выражен значением unsigned bit 32. Об этом сообщается как особый случай из h264bsdDecodeExpGolombUnsigned путем установки codeNum в BIG_CODE_NUM и возврата статуса HANTRO_NOK.
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  здесь хранится значение декодированного кодового слова
+
+  </details>
+
   **Реализация C:** [h264bsd_vlc.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-232)
 
   Источник: [h264bsd_vlc.c:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L203) · [h264bsd_vlc.h:55](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L55)
@@ -304,6 +491,28 @@
   ```lm2
   video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.4 function: h264bsdDecodeExpGolombTruncated
+
+  Функциональное описание:
+  Декодируйте усеченный код Экспа-Голомба. flag greaterThanOne указывает диапазон декодируемого символа следующим образом:
+  FALSE   ->  [0,1]
+  TRUE    ->  [0,2^32-1]
+
+  Если flag имеет значение false, декодирование выполняется путем чтения одного bit из stream с помощью h264bsdGetBits и сопоставления его с декодированным символом как символ = bit ? 0 : 1
+
+  В противном случае, т. е. когда flag равен TRUE, номер кода определяется h264bsdDecodeExpGolombUnsigned и используется в качестве декодированного символа.
+
+  Входы:
+  pStrmData pointer на structure потоковых данных. flag greaterThanOne, указывающий, шире ли диапазон, чем [0,1]
+
+  Outputs:
+  здесь хранится значение декодированного кодового слова
+
+  </details>
 
   **Реализация C:** [h264bsd_vlc.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-365)
 
@@ -327,6 +536,29 @@
   video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.1 function: h264bsdDecodeExpGolombUnsigned
+
+  Функциональное описание:
+  Декодируйте unsigned код Экспа-Голомба. Это то же самое, что codeNum, используемый в других сопоставлениях кода Exp-Golomb. Номер кода (т.е. декодированный символ) определяется как
+
+  codeNum = 2^leadingZeros - 1 + GetBits(leadingZeros)
+
+  Обычные декодированные символы находятся в диапазоне [0, 2^32 - 2]. Symbol 2^32-1 , указанный BIG_CODE_NUM с return value HANTRO_OK.
+  в то время как символ 2^32 обозначается BIG_CODE_NUM с return value HANTRO_NOK.  Эти два символа представляют собой особые случаи с длиной кода 65, т. е. 32 '0' bits, bit '1' и либо 0, либо 1, представленные bit 32.
+
+  Символ 2^32 находится вне диапазона unsigned bit 32, но необходим для DecodeExpGolombSigned для выражения значения -2^31.
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  Здесь хранится декодированное кодовое слово codeNum.
+
+  </details>
+
   **Реализация C:** [h264bsd_vlc.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-105)
 
   Источник: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.c#L71) · [h264bsd_vlc.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vlc.h#L53)
@@ -348,6 +580,23 @@
   ```lm2
   video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdDecodeMacroblock
+
+  Функциональное описание:
+  Декодируйте один макроблок и запишите его в выходное изображение.
+
+  Входы:
+  pMb pointer на информацию, специфичную для макроблока mbLayer pointer на текущие данные макроблока из stream currImage pointer на выходное изображение dpb pointer на buffer декодированного изображения qpY pointer на срез QP
+  mbNum         текущий номер макроблока constrainedIntraPred flag, указывающий, используются ли соседние промежуточные макроблоки во внутреннем прогнозировании
+
+  Выходы:
+  structure pMb обновляется текущим макроблоком. Декодированный макроблок currImage записывается в выходное изображение.
+
+  </details>
 
   **Реализация C:** [h264bsd_macroblock_layer.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-965)
 
@@ -371,6 +620,22 @@
   video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdDecodeMacroblockLayer
+
+  Функциональное описание:
+  Анализировать информацию, специфичную для макроблока, из битового stream.
+
+  Входы:
+  pStrmData pointer на structure данных stream pMb pointer на structure хранения макроблоков sliceType type текущего слайса numRefIdxActive максимальный опорный index
+
+  Выходы:
+  pMbLayer хранит данные макроблока, проанализированные из stream.
+
+  </details>
+
   **Реализация C:** [h264bsd_macroblock_layer.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-134)
 
   Источник: [h264bsd_macroblock_layer.c:112](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L112) · [h264bsd_macroblock_layer.h:191](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L191)
@@ -392,6 +657,22 @@
   ```lm2
   video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdDecodeNalUnit
+
+  Функциональное описание:
+  Декодирование информации заголовка модуля NAL
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  Здесь хранится информация заголовка pNalUnit        NAL unit.
+
+  </details>
 
   **Реализация C:** [h264bsd_nal_unit.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=ru#line-69)
 
@@ -415,6 +696,24 @@
   video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdDecodePicOrderCnt
+
+  Функциональное описание:
+  Вычислить количество порядков изображений для изображения. function реализует вычисление всех type POC (0, 1  и 2), type получается из sps. См. стандарт для описания type POC и того, как вычисляется POC для каждого type.
+
+  function возвращает минимальное количество порядков изображений в верхнем и нижнем field.
+
+  Входы:
+  pointer poc на предыдущие результаты pointer sps на набор parameter последовательности slicHeader pointer на заголовок текущего фрагмента, номер frame и другие parameter, необходимые для вычисления POC pNalUnit pointer на текущую структуру модуля NAL, function должна знать, является ли это изображением IDR, а также является ли это опорным изображением
+
+  Выходы:
+  Здесь хранятся результаты poc для расчета следующего POC.
+
+  </details>
+
   **Реализация C:** [h264bsd_pic_order_cnt.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=ru#line-80)
 
   Источник: [h264bsd_pic_order_cnt.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_order_cnt.c#L50) · [h264bsd_pic_order_cnt.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_pic_order_cnt.h#L65)
@@ -436,6 +735,29 @@
   ```lm2
   video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdDecodePicParamSet
+
+  Функциональное описание:
+  Декодируйте информацию о наборе parameter изображения из stream.
+
+  function выделяет memory для
+  - длины серий, если type карты группы срезов — 0
+  - верхний левый и нижний правый array, если type карты 2
+  - для идентификаторов групп срезов, если type карты 6
+
+  Достоверность некоторой информации о сопоставлении группы срезов зависит от размеров изображения, которые здесь не известны. Поэтому достоверность необходимо проверить позже, в настоящее время на этапе активации набора parameter.
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  Здесь хранится декодированная информация pPicParamSet.
+
+  </details>
 
   **Реализация C:** [h264bsd_pic_param_set.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=ru#line-90)
 
@@ -460,6 +782,22 @@
   video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: DecodeResidualBlockCavlc
+
+  Функциональное описание:
+  function для декодирования одного закодированного блока CAVLC. Это соответствует элементам синтаксиса residual_block_cavlc() в стандарте.
+
+  Входы:
+  pStrmData pointer на structure данных stream nc значение nC maxNumCoeff максимальное количество остаточных коэффициентов
+
+  Выходы:
+  coeffLevel хранит уровни декодированных коэффициентов.
+
+  </details>
+
   **Реализация C:** [h264bsd_cavlc.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=ru#line-749)
 
   Источник: [h264bsd_cavlc.c:724](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_cavlc.c#L724) · [h264bsd_cavlc.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_cavlc.h#L52)
@@ -477,6 +815,22 @@
   ```lm2
   video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdDecodeSeiMessage
+
+  Функциональное описание:
+  <++>
+  Входы:
+  <++>
+  Выходы:
+  <++>
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_sei.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=ru#line-179)
 
@@ -500,6 +854,24 @@
   video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdDecodeSeqParamSet
+
+  Функциональное описание:
+  Декодировать информацию о наборе parameter последовательности из stream.
+
+  function выделяет memory для array offsetForRefFrame, если type счетчика порядка изображений 1 и numRefFramesInPicOrderCntCycle больше нуля.
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  Здесь хранится декодированная информация pSeqParamSet.
+
+  </details>
+
   **Реализация C:** [h264bsd_seq_param_set.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-84)
 
   Источник: [h264bsd_seq_param_set.c:60](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.c#L60) · [h264bsd_seq_param_set.h:81](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.h#L81)
@@ -521,6 +893,24 @@
   ```lm2
   video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.1 Имя function: h264bsdDecodeSliceData
+
+  Функциональное описание:
+  Расшифруйте один фрагмент. function декодирует потоковые данные, т.е. макроблоки и возможные field skip_run. function h264bsdDecodeMacroblock вызывается для обработки всей остальной обработки, связанной с макроблоками.
+  Сопоставление макроблока с группой срезов учитывается, когда определен следующий макроблок для обработки (function h264bsdNextMbAddress).
+
+  Входы:
+  pStrmData pointer на structure данных stream
+  pStorage pointer на structure хранения. currImage pointer на текущее обработанное изображение, необходимое для внутреннего предсказания макроблоков. pSliceHeader pointer на заголовок слайса текущего слайса.
+
+  Выходы:
+  currImage Обработанные макроблоки записываются в текущий образ pStorage        mbStorage  Здесь обновляется structure каждого обработанного макроблока
+
+  </details>
 
   **Реализация C:** [h264bsd_slice_data.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-86)
 
@@ -544,6 +934,23 @@
   video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdDecodeSliceGroupMap
+
+  Функциональное описание:
+  function для декодирования макроблока в карту группы срезов. Создание различных type карт групп срезов осуществляется отдельными function, определенными выше. Подробную информацию о том, как вычисляются карты групп срезов, см. в стандарте.
+
+  Входы:
+  pps набор parameter активного изображения sliceGroupChangeCycle   slice_group_change_cycle
+  picWidth                 ширина изображения в макроблоках picHeight высота изображения в макроблоках
+
+  Выходы:
+  Здесь хранится карта группы фрагментов карты
+
+  </details>
+
   **Реализация C:** [h264bsd_slice_group_map.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=ru#line-504)
 
   Источник: [h264bsd_slice_group_map.c:480](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_group_map.c#L480) · [h264bsd_slice_group_map.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_group_map.h#L53)
@@ -565,6 +972,22 @@
   ```lm2
   video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdDecodeSliceHeader
+
+  Функциональное описание:
+  Декодируйте данные заголовка среза из stream.
+
+  Входы:
+  pStrmData pointer на structure данных stream pSeqParamSet pointer на активный набор parameter последовательности pPicParamSet pointer на активный набор parameter изображения pNalUnit pointer на текущую structure блока NAL
+
+  Выходы:
+  Здесь хранятся декодированные данные pSliceHeader.
+
+  </details>
 
   **Реализация C:** [h264bsd_slice_header.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-96)
 
@@ -588,6 +1011,22 @@
   video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdDecodeVuiParameters
+
+  Функциональное описание:
+  Декодируйте parameter VUI из stream. Подробности смотрите в стандарте.
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  Здесь хранится декодированная информация pVuiParameters.
+
+  </details>
+
   **Реализация C:** [h264bsd_vui.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=ru#line-82)
 
   Источник: [h264bsd_vui.c:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vui.c#L63) · [h264bsd_vui.h:127](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_vui.h#L127)
@@ -609,6 +1048,16 @@
   ```lm2
   video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdDpbOutputPicture
+
+  Функциональное описание:
+  function получения изображения следующего порядка отображения из output buffer.
+
+  </details>
 
   **Реализация C:** [h264bsd_dpb.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1473)
 
@@ -644,6 +1093,21 @@
   video\h264bsd\h264bsdFlushBuffer(input_pStorage)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdFlushBuffer
+
+  Функциональное описание:
+  Очистите buffer декодированного изображения, подробности см. в dpb.c.
+
+  Входы:
+  pStorage pointer на structure данных storage
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-834)
 
   Источник: [h264bsd_decoder.c:822](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L822) · [h264bsd_decoder.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L84)
@@ -665,6 +1129,22 @@
   ```lm2
   video\h264bsd\h264bsdFree(input_pStorage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdFree
+
+  Функциональное описание:
+  Бесплатное storage для декодера
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  Выходы:
+  нет
+
+  </details>
 
   **Реализация C:** [h264bsd_decoder.c:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1133)
 
@@ -688,6 +1168,22 @@
   video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdInit
+
+  Функциональное описание:
+  Инициализируйте декодер.
+
+  Входы:
+  flag noOutputReordering, указывающий декодеру, что ему не нужно выполнять переупорядочение отображаемых изображений.
+
+  Выходы:
+  pStorage pointer на инициализированную structure хранения
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-90)
 
   Источник: [h264bsd_decoder.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L71) · [h264bsd_decoder.h:64](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L64)
@@ -709,6 +1205,24 @@
   ```lm2
   video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdIsEndOfPicture
+
+  Функциональное описание:
+  Определите, находится ли декодер в конце изображения. Эта информация необходима для определения того, когда следует выполнять процессы деблокирующей фильтрации и маркировки опорного изображения.
+
+  Если декодер обрабатывает первичные фрагменты, return value определяется путем проверки значения numDecodedMbs в storage. С другой стороны, если декодер обрабатывает избыточные фрагменты, numDecodedMbs может не содержать достоверной информацииa, и каждый макроблок необходимо проверять отдельно.
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  Выходы:
+  нет
+
+  </details>
 
   **Реализация C:** [h264bsd_storage.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-528)
 
@@ -732,6 +1246,22 @@
   video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdIsStartOfPicture
+
+  Функциональное описание:
+  Определите, находится ли декодер в начале изображения. Эта информация необходима для принятия решения о том, следует ли вызывать function h264bsdActivateParamSets и h264bsdCheckGapsInFrameNum. function считает, что новое изображение начинается, если заголовки слайсов не были успешно декодированы для текущей единицы доступа.
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_storage.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-486)
 
   Источник: [h264bsd_storage.c:463](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L463) · [h264bsd_storage.h:160](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L160)
@@ -749,6 +1279,24 @@
   ```lm2
   video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdMatrixCoefficients
+
+  Функциональное описание:
+  Получите значение matrix_coefficients, полученное в данных VUI.
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  Выходы:
+  значение matrix_coefficients, если получено 2, в противном случае (это значение по умолчанию)
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_decoder.c:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-928)
 
@@ -772,6 +1320,22 @@
   video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNextOutputPicture
+
+  Функциональное описание:
+  Получить следующее выходное изображение в порядке отображения.
+
+  Входы:
+  pStorage pointer на structure данных storage
+
+  Выходы:
+  picId Здесь будет храниться идентификатор изображения isIdrPic    IDR Здесь будет храниться flag изображения numErrMbs Здесь будет храниться количество скрытых макроблоков в изображении
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-599)
 
   Источник: [h264bsd_decoder.c:577](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L577) · [h264bsd_decoder.h:69](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L69)
@@ -793,6 +1357,23 @@
   ```lm2
   video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNextOutputPictureRGBA
+
+  Функциональное описание:
+  Получите следующее выходное изображение в порядке отображения, преобразованное в BGRA.
+  BGRA  — цветовой format, наиболее часто используемый Windows.
+
+  Входы:
+  pStorage pointer на structure данных storage
+
+  Выходы:
+  picId Здесь будет храниться идентификатор изображения isIdrPic    IDR Здесь будет храниться flag изображения numErrMbs Здесь будет храниться количество скрытых макроблоков в изображении
+
+  </details>
 
   **Реализация C:** [h264bsd_decoder.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-690)
 
@@ -816,6 +1397,23 @@
   video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNextOutputPictureRGBA
+
+  Функциональное описание:
+  Получите следующее выходное изображение в порядке отображения, преобразованное в RGBA.
+  RGBA  — цветовой format, наиболее часто используемый OpenGL.
+
+  Входы:
+  pStorage pointer на structure данных storage
+
+  Выходы:
+  picId Здесь будет храниться идентификатор изображения isIdrPic    IDR Здесь будет храниться flag изображения numErrMbs Здесь будет храниться количество скрытых макроблоков в изображении
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-648)
 
   Источник: [h264bsd_decoder.c:626](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L626) · [h264bsd_decoder.h:70](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L70)
@@ -838,6 +1436,23 @@
   video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNextOutputPictureYCbCrA
+
+  Функциональное описание:
+  Получите следующее выходное изображение в порядке отображения, преобразованное в YCbCrA.
+  YCbCrA — это format 4:4:4 , в котором используются пиксели u32, где MSB — альфа.
+
+  Входы:
+  pStorage pointer на structure данных storage
+
+  Выходы:
+  picId Здесь будет храниться идентификатор изображения isIdrPic    IDR Здесь будет храниться flag изображения numErrMbs Здесь будет храниться количество скрытых макроблоков в изображении
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-732)
 
   Источник: [h264bsd_decoder.c:710](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L710) · [h264bsd_decoder.h:72](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L72)
@@ -859,6 +1474,22 @@
   ```lm2
   video\h264bsd\h264bsdPicHeight(input_pStorage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdPicHeight
+
+  Функциональное описание:
+  Получить высоту изображения в макроблоках
+
+  Входы:
+  pStorage pointer на structure данных storage
+
+  Выходы:
+  нет
+
+  </details>
 
   **Реализация C:** [h264bsd_decoder.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-806)
 
@@ -897,6 +1528,22 @@
 
   При вызове `run` получим значение типа `u32`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdPicWidth
+
+  Функциональное описание:
+  Получить ширину изображения в макроблоках
+
+  Входы:
+  pStorage pointer на structure данных storage
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-771)
 
   Источник: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L752) · [h264bsd_decoder.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L74)
@@ -915,6 +1562,24 @@
   video\h264bsd\h264bsdProfile(input_pStorage)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdProfile
+
+  Функциональное описание:
+  Получить информацию профиля от активного SPS
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  Выходы:
+  profile — текущий profile
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1084)
 
   Источник: [h264bsd_decoder.c:1070](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L1070) · [h264bsd_decoder.h:86](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L86)
@@ -932,6 +1597,24 @@
   ```lm2
   video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdSampleAspectRatio
+
+  Функциональное описание:
+  Получить соотношение сторон, полученное в данных VUI.
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  Выходы:
+  sarWidth образец соотношения сторон, высота sarHeight образец соотношения сторон, ширина
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_decoder.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1019)
 
@@ -954,6 +1637,22 @@
   video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.5 function: h264bsdSetCurrImageMbPointers
+
+  Функциональное описание:
+  Установите pointer яркости и цветности в image_t для текущего MB.
+
+  Входы:
+  изображение Текущее изображение mbNum номер текущего изображения MB
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_util.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-265)
 
   Источник: [h264bsd_util.c:248](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L248) · [h264bsd_util.h:176](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L176)
@@ -975,6 +1674,19 @@
   ```lm2
   video\h264bsd\h264bsdShutdown(input_pStorage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdShutdown
+
+  Функциональное описание:
+  Завершите работу instance декодера. function освобождает всю память, выделенную для instance декодера.
+
+  Входы:
+  pStorage pointer на structure данных storage
+
+  </details>
 
   **Реализация C:** [h264bsd_decoder.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-534)
 
@@ -999,6 +1711,19 @@
   video\h264bsd\h264bsdVideoRange(input_pStorage)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdVideoRange
+
+  Функциональное описание:
+  Получите значение video_full_range_flag, полученное в данных VUI.
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  </details>
+
   **Реализация C:** [h264bsd_decoder.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-893)
 
   Источник: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L877) · [h264bsd_decoder.h:76](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L76)
@@ -1021,6 +1746,22 @@
   video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdWriteMacroblock
+
+  Функциональное описание:
+  Запишите в изображение один макроблок. Компоненты яркости и цветности будут записаны одновременно.
+
+  Входы:
+  pointer данных на данные макроблока, которые необходимо записать, значения 256 для яркости, за которыми следуют значения 64 для обоих компонентов цветности
+
+  Выходы:
+  pointer изображения на изображение, куда будет записан макроблок
+
+  </details>
+
   **Реализация C:** [h264bsd_image.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-81)
 
   Источник: [h264bsd_image.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.c#L61) · [h264bsd_image.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_image.h#L61)
@@ -1042,6 +1783,22 @@
   ```lm2
   video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdWriteOutputBlocks
+
+  Функциональное описание:
+  Запишите в изображение один макроблок. Прогноз для макроблока и остатка даются отдельно и будут объединены при записи данных в изображение.
+
+  Входы:
+  pointer данных на данные прогнозирования макроблока, значения 256 для яркости, за которыми следуют значения 64 для обоих компонентов цветности. mbNum номер остаточного pointer макроблока на остаточные данные, array 16 16-element для яркости, за которыми следуют array 4 16-element для обоих компонентов цветности.
+
+  Выходы:
+  pointer изображения на изображение, куда будут записаны данные
+
+  </details>
 
   **Реализация C:** [h264bsd_image.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-172)
 
@@ -1363,13 +2120,24 @@
 
 - [`video\plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464)
 
-  Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем. Точный поиск может быть медленным, поскольку все frame до искомого должны быть декодированы поверх предыдущего внутреннего frame. Если поиск увенчается успехом, эта function вызовет video_decode_callback ровно один раз с целевым frame. Если звук включен, он также будет вызывать audio_decode_callback любое количество раз, пока audio_lead_time не будет удовлетворен. Возвращает TRUE, если поиск удался, или FALSE, если frame не найден.
+  Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем.
 
   **Форма вызова [`plm_seek`](../../docs/core_catalog/bindings/video.lm2#L3464):**
 
   ```lm2
   video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ищите указанное время, зажатое между 0 -- длительность. Это можно использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. Если seek_exact равен TRUE, будет выполнен поиск точного времени, в противном случае будет выполнен поиск последнего внутреннего frame непосредственно перед желаемым временем.
+
+  Точный поиск может быть медленным, поскольку все frame до искомого должны быть декодированы поверх предыдущего внутреннего frame. Если поиск увенчается успехом, эта function вызовет video_decode_callback ровно один раз с целевым frame. Если звук включен, он также будет вызывать audio_decode_callback любое количество раз, пока audio_lead_time не будет удовлетворен.
+
+  Возвращает TRUE, если поиск удался, или FALSE, если frame не найден.
+
+  </details>
 
   **Реализация в заголовке:** [pl_mpeg.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-1330)
 
@@ -1505,6 +2273,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  output buffer находится в рабочей области RAM.
+
+  </details>
+
   **Реализация в заголовке:** [minih264e.h:11464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11464)
 
   Источник: [minih264e.h:282](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L282) · [minih264e.h:291](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L291)
@@ -1539,6 +2314,24 @@
   video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: ExtractNalUnit
+
+  Функциональное описание:
+  Извлекает одну единицу NAL из buffer stream byte. Удаляет byte предотвращения эмуляции, если они присутствуют. Исходный buffer stream используется напрямую и поэтому модифицируется, если в stream присутствуют byte предотвращения эмуляции.
+
+  Предполагается, что buffer stream содержит либо ровно один блок NAL и ничего больше, либо один или несколько блоков NAL, встроенных в format stream byte, описанный в Приложении B стандарта. function определяет, какой из них используется, на основе первых byte в buffer.
+
+  Входы:
+  pByteStream pointer на buffer stream byte. Длина buffer stream (в byte).
+
+  Выходы:
+  Здесь хранится информация о stream pStrmData. readBytes количество byte "consumed" из buffer stream.
+
+  </details>
+
   **Реализация C:** [h264bsd_byte_stream.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=ru#line-81)
 
   Источник: [h264bsd_byte_stream.c:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_byte_stream.c#L52) · [h264bsd_byte_stream.h:51](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_byte_stream.h#L51)
@@ -1560,6 +2353,22 @@
   ```lm2
   video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdFlushBits
+
+  Функциональное описание:
+  Удалить bit из buffer stream
+
+  Ввод:
+  pStrmData pointer на structure данных stream numBits количество bit, которые нужно удалить
+
+  Выход:
+  нет
+
+  </details>
 
   **Реализация C:** [h264bsd_stream.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-189)
 
@@ -1583,6 +2392,22 @@
   video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdGetBits
+
+  Функциональное описание:
+  Чтение и удаление bit из buffer stream.
+
+  Ввод:
+  pStrmData pointer на structure потоковых данных numBits количество bit для чтения
+
+  Выход:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_stream.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-73)
 
   Источник: [h264bsd_stream.c:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L53) · [h264bsd_stream.h:59](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L59)
@@ -1605,6 +2430,22 @@
   video\h264bsd\h264bsdIsByteAligned(input_arg1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdIsByteAligned
+
+  Функциональное описание:
+  Проверьте, выровнена ли текущая позиция stream по byte.
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_stream.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-230)
 
   Источник: [h264bsd_stream.c:211](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L211) · [h264bsd_stream.h:65](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L65)
@@ -1622,6 +2463,23 @@
   ```lm2
   video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdPredictSamples
+
+  Функциональное описание:
+  Эта function восстанавливает прогноз для раздела макроблока. Прогноз либо копируется, либо интерполируется с использованием опорного frame и вектора движения. Прогнозируются как яркость, так и цветность.
+
+  Прогноз сохраняется в заданном array макроблоков (данных). Входы:
+  pointer данных на array макроблоков (byte 384) для вывода mv pointer на вектор движения, используемый для прогнозирования refPic pointer на structure опорного изображения xA координата x для текущего макроблока yA координата y для текущего макроблока partX offset x для раздела в макроблоке partY offset по оси Y для раздела в макроблоке partWidth Ширина раздела partHeight Высота раздела
+  Выходы:
+  array макроблоков данных (16x16+8x8+8x8), где прогнозируемый раздел сохраняется в правильной позиции
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_reconstruct.c:1818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1818)
 
@@ -1645,6 +2503,23 @@
   video\h264bsd\h264bsdShowBits32(input_pStrmData)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdShowBits32
+
+  Функциональное описание:
+  Считайте bit 32 из buffer stream. buffer оставляется как есть, т.е.
+  никакие bit не удаляются. Первый bit, считанный из stream, — это MSB return value. Если в buffer недостаточно bit -> bit за концом stream в return value устанавливаются в '0'.
+
+  Ввод:
+  pStrmData pointer на structure данных stream
+
+  Выход:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_stream.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-116)
 
   Источник: [h264bsd_stream.c:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.c#L94) · [h264bsd_stream.h:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_stream.h#L61)
@@ -1662,6 +2537,13 @@
   ```lm2
   video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает false в случае неудачи
+
+  </details>
 
   Источник: [jo_mpeg.cpp:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L39) · [jo_mpeg.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L44)
 
@@ -2212,6 +3094,13 @@
   ```lm2
   video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте аудиодекодер с plm_buffer в качестве источника.
+
+  </details>
 
   **Реализация в заголовке:** [pl_mpeg.h:3893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-3893)
 
@@ -3127,13 +4016,24 @@
 
 - [`video\plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563)
 
-  Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending. При использовании с buffer динамической memory декодирование размера зонда будет пропущено! Необходимый размер зонда зависит от файлов, которые вы собираетесь читать. Обычно нескольких сотен KB должно быть достаточно, чтобы найти все stream. После этого используйте plm_get_num_{audio|video}_streams(), чтобы получить количество stream в файле. Возвращает TRUE, если в пределах размера зонда обнаружены какие-либо stream.
+  Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending.
 
   **Форма вызова [`plm_probe`](../../docs/core_catalog/bindings/video.lm2#L3563):**
 
   ```lm2
   video\pl_mpeg\plm_probe(input_self input_probesize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте данные MPEG-PS , чтобы найти фактическое количество видео- и audio stream в buffer. Для некоторых файлов (например, VideoCD) это может быть более точным, чем просто чтение количества stream из заголовков. Это следует использовать только тогда, когда базовый plm_buffer доступен для поиска, то есть для файлов, фиксированных buffer memory или buffer _for_appending.
+
+  При использовании с buffer динамической memory декодирование размера зонда будет пропущено! Необходимый размер зонда зависит от файлов, которые вы собираетесь читать. Обычно нескольких сотен KB должно быть достаточно, чтобы найти все stream.
+
+  После этого используйте plm_get_num_{audio|video}_streams(), чтобы получить количество stream в файле. Возвращает TRUE, если в пределах размера зонда обнаружены какие-либо stream.
+
+  </details>
 
   **Реализация в заголовке:** [pl_mpeg.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-989)
 
@@ -3252,6 +4152,13 @@
   ```lm2
   video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте видеодекодер с plm_buffer в качестве источника.
+
+  </details>
 
   **Реализация в заголовке:** [pl_mpeg.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=ru#line-2779)
 
@@ -3560,6 +4467,13 @@ CanReadStartCode:
   video\minih264\H264E_set_vbv_state(input_enc input_vbv_size_bytes input_vbv_fullness_bytes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что уровень H.264 определяется размером VBV при инициализации.
+
+  </details>
+
   **Реализация в заголовке:** [minih264e.h:11708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminih264%2Fminih264e.h&lang=ru#line-11708)
 
   Источник: [minih264e.h:300](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L300) · [minih264e.h:308](https://github.com/lieff/minih264/blob/207dee34b6996cc51570ca3b92f2f98c76176749/minih264e.h#L308)
@@ -3645,6 +4559,25 @@ CanReadStartCode:
   video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdActivateParamSets
+
+  Функциональное описание:
+  Активируйте определенную комбинацию SPS/PPS . Эта function должна вызываться в начале каждого изображения. Набор parameter изображения можно изменить по желанию, но набор parameter последовательности можно изменить только в том случае, если начальным изображением является изображение IDR.
+
+  Когда новый SPS активирован, function выделяет memory для хранилищ макроблоков и карты групп слайсов и (повторно) инициализирует buffer декодированных изображений. Если это не первая активация, старые выделения освобождаются, и FreeDpb вызывается перед новыми выделениями.
+
+  Входы:
+  pointer pStorage на structure данных storage ppsId идентифицирует PPS, который необходимо активировать, идентификатор SPS, полученный из flag PPS
+  isIdr           , указывающий, является ли изображение изображением IDR.
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_storage.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-297)
 
   Источник: [h264bsd_storage.c:265](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L265) · [h264bsd_storage.h:164](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L164)
@@ -3666,6 +4599,32 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdCheckAccessUnitBoundary
+
+  Функциональное описание:
+  Проверьте, запускает ли следующий блок NAL новый блок доступа. Следующие условия определяют запуск новой единицы доступа:
+
+  -NAL type агрегатов 6-11, 13-18 (e.g. SPS, PPS)
+
+  Следующие условия проверены только для блоков NAL, значения сравниваются со значениями, полученными из предыдущего фрагмента:
+
+  - type устройства NAL отличается (срез / срез IDR)
+  -frame_num отличается
+  -nal_ref_idc отличается, и одно из значений — 0
+  -POC Информация отличается.
+  -оба являются фрагментами IDR, а idr_pic_id отличается
+
+  Входы:
+  strm pointer на structure потоковых данных nuNext pointer на structure модуля NAL pointer на structure хранения
+
+  Выходы:
+  accessUnitBoundaryFlag здесь сохраняется результат, TRUE для границы блока доступа, FALSE в противном случае.
+
+  </details>
 
   **Реализация C:** [h264bsd_storage.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-626)
 
@@ -3689,6 +4648,25 @@ CanReadStartCode:
   video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdCheckDeltaPicOrderCnt
+
+  Функциональное описание:
+  Просмотрите значения delta_pic_order_cnt[0]  и delta_pic_order_cnt[1]
+   из заголовка среза. function не изменяет текущие позиции stream, а копирует structure данных stream в structure tmp, которая используется при доступе к данным stream.
+
+  Входы:
+  pStrmData pointer на structure данных stream pSeqParamSet pointer на активный SPS
+  nalUnitType             type текущего модуля NAL picOrderPresentFlag flag, указывающий, присутствует ли delta_pic_order_cnt[1]
+   в stream
+
+  Выходы:
+  Здесь хранятся значения deltaPicOrderCnt.
+
+  </details>
+
   **Реализация C:** [h264bsd_slice_header.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1158)
 
   Источник: [h264bsd_slice_header.c:1132](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1132) · [h264bsd_slice_header.h:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L166)
@@ -3710,6 +4688,24 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdCheckDeltaPicOrderCntBottom
+
+  Функциональное описание:
+  Взгляните на значение delta_pic_order_cnt_bottom из заголовка среза.
+  function не изменяет текущие позиции stream, а копирует structure данных stream в structure tmp, которая используется при доступе к данным stream.
+
+  Входы:
+  pStrmData pointer на structure данных stream. pSeqParamSet pointer на активный type SPS
+  nalUnitType      текущего модуля NAL.
+
+  Выходы:
+  Здесь хранится значение deltaPicOrderCntBottom.
+
+  </details>
 
   **Реализация C:** [h264bsd_slice_header.c:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1051)
 
@@ -3733,6 +4729,23 @@ CanReadStartCode:
   video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdCheckIdrPicId
+
+  Функциональное описание:
+  Взгляните на значение idr_pic_id из заголовка среза. function не изменяет текущие позиции stream, а копирует structure данных stream в structure tmp, которая используется при доступе к данным stream.
+
+  Входы:
+  pStrmData pointer на structure данных stream maxFrameNum максимальный номер frame из активного SPS
+  nalUnitType     type текущего модуля NAL
+
+  Выходы:
+  Здесь хранится значение idrPicId.
+
+  </details>
+
   **Реализация C:** [h264bsd_slice_header.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-866)
 
   Источник: [h264bsd_slice_header.c:842](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L842) · [h264bsd_slice_header.h:148](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L148)
@@ -3755,6 +4768,23 @@ CanReadStartCode:
   video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdCheckPicOrderCntLsb
+
+  Функциональное описание:
+  Взгляните на значение pic_order_cnt_lsb из заголовка среза. function не изменяет текущие позиции stream, а копирует structure данных stream в structure tmp, которая используется при доступе к данным stream.
+
+  Входы:
+  pStrmData pointer на structure данных stream. pSeqParamSet pointer на активный type SPS
+  nalUnitType      текущего модуля NAL.
+
+  Выходы:
+  Здесь хранится значение picOrderCntLsb.
+
+  </details>
+
   **Реализация C:** [h264bsd_slice_header.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-951)
 
   Источник: [h264bsd_slice_header.c:927](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L927) · [h264bsd_slice_header.h:154](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L154)
@@ -3776,6 +4806,22 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdCheckPpsId
+
+  Функциональное описание:
+  Взгляните на значение pic_parameter_set_id из заголовка среза. function не изменяет текущие позиции stream, а копирует structure данных stream в structure tmp, которая используется при доступе к данным stream.
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  Здесь хранится значение picParamSetId.
+
+  </details>
 
   **Реализация C:** [h264bsd_slice_header.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-731)
 
@@ -3817,6 +4863,25 @@ CanReadStartCode:
   video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdCheckRedundantPicCnt
+
+  Описание:
+  Читает значение redundant_pic_cnt из заголовка среза без изменения текущей позиции stream. Для доступа к данным используется копия structure данных stream в structure tmp.
+
+  Входы:
+  pStrmData — pointer на structure данных stream.
+  pSeqParamSet — pointer на активный SPS.
+  pPicParamSet — pointer на активный PPS.
+  nalUnitType — type текущего блока NAL.
+
+  Выходы:
+  redundantPicCnt — сюда записывается значение.
+
+  </details>
+
   **Реализация C:** [h264bsd_slice_header.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1262)
 
   Источник: [h264bsd_slice_header.c:1237](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.c#L1237) · [h264bsd_slice_header.h:173](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_header.h#L173)
@@ -3849,6 +4914,24 @@ CanReadStartCode:
   video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdCompareSeqParamSets
+
+  Функциональное описание:
+  Сравните два набора parameter последовательности.
+
+  Входы:
+  pSps1 pointer на набор parameter последовательности pSps2 pointer на другой набор parameter последовательности
+
+  Выходы:
+  Наборы parameter последовательности 0 равны 1 в противном случае.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_seq_param_set.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-509)
 
   Источник: [h264bsd_seq_param_set.c:492](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.c#L492) · [h264bsd_seq_param_set.h:84](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_seq_param_set.h#L84)
@@ -3870,6 +4953,22 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdComputeSliceGroupMap
+
+  Функциональное описание:
+  Вычислить карту группы срезов. Просто вызовите h264bsdDecodeSliceGroupMap с соответствующими parameter.
+
+  Входы:
+  pStorage pointer на structure хранения sliceGroupChangeCycle
+
+  Выходы:
+  нет
+
+  </details>
 
   **Реализация C:** [h264bsd_storage.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-576)
 
@@ -3893,6 +4992,41 @@ CanReadStartCode:
   video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdConceal
+
+  Функциональное описание:
+  Выполните скрытие ошибок для изображения. Два type сокрытия выполняются на основе sliceType:
+  1) , копии предыдущего изображения для P-срезов.
+  2) сокрытие от соседних пикселей для I-срезов
+
+  Сокрытие I-type основано на идеях Ярно Тулкки.
+  Алгоритм маскирования определяет коэффициенты частотной области на основе соседних пикселей, применяет integer преобразование (то же самое преобразование, которое используется при остаточной обработке) и использует результаты в качестве значений пикселей для скрытых макроблоков. Transform создает array 4x4, и одно значение пикселя должно использоваться для блоков яркости 4x4 и блоков цветности 2x2.
+
+  Аналогичное сокрытие выполняется для всего изображения (выбор type основан на последнем успешно декодированном заголовке фрагмента изображения, но это обрабатывается вызывающей function). Понятно, что это может привести к неправильному type маскировки, когда изображение содержит оба type срезов. Однако определение type слайса макроблок за макроблоком невозможно выполнить из-за того, что невозможно узнать, какому слайсу принадлежит каждый поврежденный (не успешно декодированный) макроблок.
+
+  Маскирование ошибок начинается с поиска первого правильно декодированного макроблока и сокрытия строки, содержащей рассматриваемый макроблок. После этого все макроблоки над рассматриваемой строкой скроются. Наконец, выполняется скрытие строк ниже.
+  Порядок маскировки для изображения 4x4, где макроблок 9 является первым правильно декодированным, следующий (правильно декодированные макроблоки отмечены 'x', цифры указывают порядок маскирования):
+
+  4  6  8 10
+  3  5  7  9
+  1  x x 2
+  11 12 13 14
+
+  Если все макроблоки изображения потеряны, маскированием является копирование предыдущего изображения для P-type и установка изображения в постоянный серый цвет (значение пикселя 128) для I-type.
+
+  Скрытие устанавливает parameter квантования скрытых макроблоков на значение 40 и type макроблока на внутренний, чтобы включить фильтр деблокирования для сглаживания краев скрытых областей.
+
+  Входы:
+  pStorage pointer на structure хранения currImage pointer на текущую structure изображения sliceType type среза
+
+  Выходы:
+  Здесь будут записываться скрытые макроблоки currImage.
+
+  </details>
+
   **Реализация C:** [h264bsd_conceal.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=ru#line-124)
 
   Источник: [h264bsd_conceal.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.c#L61) · [h264bsd_conceal.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_conceal.h#L52)
@@ -3915,6 +5049,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.1 function: h264bsdCountLeadingZeros
+
+  Функциональное описание:
+  Подсчитайте ведущие нули в кодовом слове. Предполагается, что кодовое слово выровнено по правому краю, последний bit кодового слова в младшем разряде значения.
+
+  Входы:
+  значение длины кодового слова количество bit в кодовом слове
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_util.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-81)
 
   Источник: [h264bsd_util.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L61) · [h264bsd_util.h:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L166)
@@ -3932,6 +5082,22 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdFillBlock
+
+  Функциональное описание:
+  Эта function получает блок эталонных пикселей. Он определяет, необходимо ли переполнение или нет, и неоднократно вызывает соответствующую function (с помощью pointer function), которая заполняет одну строку блока.
+  Входы:
+  ref pointer на опорный frame x0 координата x для блока y0 координата y для блока ширина ширина опорного frame высота высота опорного frame blockWidth ширина блока blockHeight высота блока fillScanLength длина строки в выходном array (пиксели)
+  Выходы:
+  заполнить pointer на array, в котором записан выходной блок
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_reconstruct.c:2244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2244)
 
@@ -3951,6 +5117,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdFillRow7
+
+  Функциональное описание:
+  Эта function получает ряд эталонных пикселей, когда горизонтальная координата частично отрицательна или частично больше ширины эталонного изображения (переполнение некоторых пикселей на левом и/или правом краю).
+  Входы:
+  ref pointer для ссылки на образцы левое количество пикселей для переполнения по левому краю центральное количество пикселей для копирования нужное количество пикселей для переполнения по правому краю
+  Выходы:
+  pointer заполнения, где хранятся образцы
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_reconstruct.c:2192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2192)
 
   Источник: [h264bsd_reconstruct.c:2174](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L2174) · [h264bsd_reconstruct.h:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L203)
@@ -3969,6 +5151,18 @@ CanReadStartCode:
   video\h264bsd\h264bsdFlushDpb(input_dpb)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdFlushDpb
+
+  Функциональное описание:
+  function для очистки DPB. function помещает все изображения, необходимые для отображения, в output buffer. Эта function должна вызываться в конце stream для получения изображений, буферизованных для целей переупорядочения отображения.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_dpb.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1501)
 
   Источник: [h264bsd_dpb.c:1489](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1489) · [h264bsd_dpb.h:145](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L145)
@@ -3986,6 +5180,18 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdFreeDpb(input_dpb)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdFreeDpb
+
+  Функциональное описание:
+  function освобождения памяти, зарезервированной для DPB.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_dpb.c:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1524)
 
@@ -4009,6 +5215,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdGetNeighbourMb
+
+  Функциональное описание:
+  Получить pointer на соседний макроблок.
+
+  Входы:
+  pMb pointer на structure макроблока макроблока, сосед которого является желаемым. Сосед указывает, какой сосед требуется.
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_neighbour.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-199)
 
   Источник: [h264bsd_neighbour.c:178](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L178) · [h264bsd_neighbour.h:69](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L69)
@@ -4026,6 +5248,18 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdGetNeighbourPels
+
+  Функциональное описание:
+  Получите значения пикселей из соседних макроблоков в array 'above' и 'left'.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_intra_prediction.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-545)
 
@@ -4049,6 +5283,16 @@ CanReadStartCode:
   video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdGetRefPicData
+
+  Функциональное описание:
+  function для получения данных опорного изображения из списка опорных изображений
+
+  </details>
+
   **Реализация C:** [h264bsd_dpb.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-847)
 
   Источник: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L833) · [h264bsd_dpb.h:122](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L122)
@@ -4070,6 +5314,24 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInitDpb
+
+  Функциональное описание:
+  function для инициализации DPB. Резервирует память для buffer, списка опорных изображений и output buffer. dpbSize указывает максимальный размер DPB, указанный levelIdc в stream.
+  Если flag noReordering равен FALSE, то DPB сохраняет изображения dpbSize для целей изменения порядка отображения. С другой стороны, если flag TRUE, DPB хранит только эталонные изображения maxRefFrames.
+  и выводит все изображения сразу.
+
+  Входы:
+  picSizeInMbs размер изображения в макроблоках dpbSize размер DPB (количество изображений) maxRefFrames максимальное количество опорных frame maxFrameNum максимальное количество frame noReordering flag, указывающий, что DPB не нужно готовиться к изменению порядка frame для отображения
+
+  Выходы:
+  pointer dpb на storage данных dpb
+
+  </details>
 
   **Реализация C:** [h264bsd_dpb.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-981)
 
@@ -4093,6 +5355,23 @@ CanReadStartCode:
   video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInitMbNeighbours
+
+  Функциональное описание:
+  Инициализируйте соседей макроблока. function устанавливает pointer соседних макроблоков в structure макроблоков так, чтобы они указывали на макроблоки слева, сверху, сверху справа и сверху слева.
+  pointer устанавливаются NULL, если сосед не вписывается в картинку.
+
+  Входы:
+  picWidth ширина картинки в макроблоках picSizeInMbs уточнять не нужно
+
+  Выходы:
+  Здесь хранятся pointer соседей pMbStorage каждой structure mbStorage.
+
+  </details>
+
   **Реализация C:** [h264bsd_neighbour.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-128)
 
   Источник: [h264bsd_neighbour.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L104) · [h264bsd_neighbour.h:66](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L66)
@@ -4114,6 +5393,23 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdInitRefPicList(input_dpb)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInitRefPicList
+
+  Функциональное описание:
+  function для инициализации списка эталонных изображений. function просто устанавливает pointer в списке в соответствии с картинками в buffer.
+  Предполагается, что buffer содержит изображения, отсортированные в соответствии с тем, что стандарт H.264 говорит о исходном списке эталонных изображений.
+
+  Входы:
+  pointer dpb на structure данных dpb
+
+  Выходы:
+  field dpb 'list' инициализировано
+
+  </details>
 
   **Реализация C:** [h264bsd_dpb.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1105)
 
@@ -4137,6 +5433,21 @@ CanReadStartCode:
   video\h264bsd\h264bsdInitStorage(input_pStorage)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя function: h264bsdInitStorage
+
+  Функциональное описание:
+  Инициализируйте structure storage. Устанавливает содержимое storage в '0', за исключением идентификаторов активных наборов parameter, которые инициализируются недопустимыми значениями.
+
+  Входы:
+
+  Выходы:
+  Здесь хранятся инициализированные данные pStorage.
+
+  </details>
+
   **Реализация C:** [h264bsd_storage.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-87)
 
   Источник: [h264bsd_storage.c:68](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L68) · [h264bsd_storage.h:158](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L158)
@@ -4159,6 +5470,23 @@ CanReadStartCode:
   video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInterPrediction
+
+  Функциональное описание:
+  Обрабатывает один промежуточный макроблок. Выполняет прогнозирование вектора движения и восстанавливает макроблок прогнозирования. Записывает окончательный макроблок (прогноз + остаток) в выходное изображение (currImage).
+
+  Входы:
+  pMb pointer на информацию, специфичную для макроблока pMbLayer pointer на текущие данные макроблока из stream dpb pointer на buffer декодированного изображения mbNum текущий номер макроблока
+  currImage pointer на pointer выходных данных изображения, где будет храниться прогнозируемый макроблок
+
+  Выходы:
+  structure pMb обновляется текущим макроблоком. currImage текущий макроблок записывается в изображение. Прогноз данных сохраняется здесь.
+
+  </details>
+
   **Реализация C — варианты исходников:** [h264bsd_inter_prediction.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-198) · [h264bsd_inter_prediction.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-361)
 
   Источник: [h264bsd_inter_prediction.c:171](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_inter_prediction.c#L171) · [h264bsd_inter_prediction.h:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_inter_prediction.h#L53)
@@ -4176,6 +5504,23 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInterpolateChromaHor
+
+  Функциональное описание:
+  Эта function выполняет интерполяцию цветности в горизонтальном направлении. Перелив производится только в случае необходимости. Опорное изображение (pRef) считывается в правильной позиции, а предсказанная часть записывается в цветность макроблока (predPartChroma).
+
+  Входы:
+  pRef pointer на опорный frame Cb верхний левый угол x0 integer координата x для прогнозирования y0 integer координата y для прогнозирования ширина ширина опорного frame цветность в пикселях высота высота цветности опорного frame в пикселях xFrac горизонтальная доля для прогнозирования в 1/8 пикселях chromaPartWidth ширина прогнозируемая часть в пикселях chromaPartHeight высота прогнозируемой части в пикселях
+  Выходы:
+  predPartChroma pointer, куда записывается предсказанная часть
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_reconstruct.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-109)
 
@@ -4195,6 +5540,18 @@ CanReadStartCode:
   video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInterpolateChromaHorVer
+
+  Функциональное описание:
+  Эта function выполняет интерполяцию цветности в горизонтальном и вертикальном направлении. Перелив производится только в случае необходимости. Опорное изображение (ref) считывается в правильной позиции, а предсказанная часть записывается в цветность макроблока (predPartChroma).
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_reconstruct.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-301)
 
   Источник: [h264bsd_reconstruct.c:289](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L289) · [h264bsd_reconstruct.h:105](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L105)
@@ -4213,6 +5570,19 @@ CanReadStartCode:
   video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInterpolateChromaVer
+
+  Функциональное описание:
+  Эта function выполняет интерполяцию цветности в вертикальном направлении.
+  Перелив производится только в случае необходимости. Опорное изображение (pRef) считывается в правильной позиции, а предсказанная часть записывается в цветность макроблока (predPartChroma).
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_reconstruct.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-205)
 
   Источник: [h264bsd_reconstruct.c:193](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L193) · [h264bsd_reconstruct.h:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L94)
@@ -4230,6 +5600,18 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInterpolateHorHalf
+
+  Функциональное описание:
+  function для выполнения горизонтальной интерполяции положения пикселя 'b' для блока. Перелив производится только в случае необходимости. Опорное изображение (ref) считывается в правильной позиции, а прогнозируемая часть записывается в array макроблоков (мб).
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_reconstruct.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-742)
 
@@ -4281,6 +5663,19 @@ CanReadStartCode:
   video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInterpolateMidHalf
+
+  Функциональное описание:
+  function для выполнения горизонтальной и вертикальной интерполяции положения пикселя 'j' для блока. Перелив производится только в случае необходимости.
+  Опорное изображение (ref) считывается в правильной позиции, а прогнозируемая часть записывается в array макроблоков (мб).
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_reconstruct.c:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1209)
 
   Источник: [h264bsd_reconstruct.c:1197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L1197) · [h264bsd_reconstruct.h:170](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L170)
@@ -4331,6 +5726,18 @@ CanReadStartCode:
   video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdInterpolateVerHalf
+
+  Функциональное описание:
+  function для выполнения вертикальной интерполяции положения пикселя 'h' для блока. Перелив производится только в случае необходимости. Опорное изображение (ref) считывается в правильной позиции, а прогнозируемая часть записывается в array макроблоков (мб).
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_reconstruct.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-490)
 
   Источник: [h264bsd_reconstruct.c:478](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.c#L478) · [h264bsd_reconstruct.h:117](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_reconstruct.h#L117)
@@ -4365,6 +5772,18 @@ CanReadStartCode:
   video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: Intra16x16Prediction
+
+  Функциональное описание:
+  Выполните режим внутреннего прогнозирования 16x16 для пикселей яркости и добавьте остаток в прогноз. Полученные пиксели яркости сохраняются в array макроблоков 'data'.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_intra_prediction.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-627)
 
   Источник: [h264bsd_intra_prediction.c:616](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L616) · [h264bsd_intra_prediction.h:58](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L58)
@@ -4383,6 +5802,18 @@ CanReadStartCode:
   video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: Intra4x4Prediction
+
+  Функциональное описание:
+  Выполните внутреннее предсказание 4x4 для пикселей яркости и добавьте остаток в предсказание. Полученные пиксели яркости сохраняются в array макроблоков 'data'. Режим внутреннего прогнозирования 4x4 для каждого блока хранится в structure 'pMb'.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_intra_prediction.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-701)
 
   Источник: [h264bsd_intra_prediction.c:689](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L689) · [h264bsd_intra_prediction.h:55](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L55)
@@ -4400,6 +5831,18 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: IntraChromaPrediction
+
+  Функциональное описание:
+  Выполните внутреннее предсказание для пикселей цветности и добавьте остаток в предсказание. Полученные пиксели цветности сохраняются в 'data'.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_intra_prediction.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-845)
 
@@ -4423,6 +5866,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdIntraPrediction
+
+  Функциональное описание:
+  Обрабатывает один внутренний макроблок. Выполняет внутреннее прогнозирование, используя указанный режим прогнозирования. Записывает итоговый макроблок (прогноз + остаток) в выходное изображение (изображение)
+
+  Входы:
+  pMb pointer на информацию, специфичную для макроблока mbLayer pointer на текущие данные макроблока из изображения stream, pointer на выходное изображение mbNum текущий номер макроблока constrainedIntraPred flag, указывающий, используются ли соседние промежуточные макроблоки во внутреннем pointer данных прогнозирования, где будет храниться выходной макроблок
+
+  Выходы:
+  structure pMb обновляется с использованием текущего изображения макроблока. Текущий макроблок записывается в данные изображения. Здесь хранится текущий макроблок.
+
+  </details>
+
   **Реализация C:** [h264bsd_intra_prediction.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-478)
 
   Источник: [h264bsd_intra_prediction.c:450](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.c#L450) · [h264bsd_intra_prediction.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_intra_prediction.h#L52)
@@ -4444,6 +5903,22 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdIsNeighbourAvailable
+
+  Функциональное описание:
+  Проверьте, доступен ли соседний макроблок. Соседний макроблок считается доступным, если он находится внутри изображения и принадлежит тому же слайсу, что и текущий макроблок.
+
+  Входы:
+  pMb pointer на текущий макроблок pNeighbour pointer на соседний макроблок
+
+  Выходы:
+  нет
+
+  </details>
 
   **Реализация C:** [h264bsd_neighbour.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-370)
 
@@ -4467,6 +5942,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdMarkDecRefPic
+
+  Функциональное описание:
+  function для выполнения процесса маркировки эталонного изображения. Эту function следует вызывать как для эталонных, так и для неэталонных изображений.  Нестандартные изображения должны иметь pointer отметки, установленный на NULL.
+
+  Входы:
+  dpb pointer на structure данных DPB mark pointer на опорное изображение команды маркировки pointer изображения на текущее изображение, которое должно быть помещено в buffer frameNum номер frame текущего изображения picOrderCnt счетчик порядка изображений для текущего изображения isIdr flag, указывающий, является ли текущее изображение изображением IDR currentPicId идентификатор текущего изображения из приложения, сохраненный вместе с изображением numErrMbs количество скрытых макроблоков в текущем изображении, сохраненное вместе с изображением
+
+  Выходы:
+  dpb 'buffer' изменен, возможные выходные frame помещены в 'outBuf'.
+
+  </details>
+
   **Реализация C:** [h264bsd_dpb.c:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-629)
 
   Источник: [h264bsd_dpb.c:596](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L596) · [h264bsd_dpb.h:130](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L130)
@@ -4489,6 +5980,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.3 Имя function: h264bsdMarkSliceCorrupted
+
+  Функциональное описание:
+  Пометить макроблоки среза как поврежденные. Если в storage слайсов установлен lastMbAddr -> picWidhtInMbs (или хотя бы 10), макроблоки обратно из lastMbAddr помечаются как поврежденные. Однако, если lastMbAddr не установлен -> помечаются все макроблоки среза.
+
+  Входы:
+  pStorage pointer на structure хранения firstMbInSlice адрес первого макроблока в слайсе, он идентифицирует слайс, который должен быть помечен как поврежденный
+
+  Выходы:
+  pStorage        mbStorage  для поврежденных макроблоков обновлено
+
+  </details>
+
   **Реализация C:** [h264bsd_slice_data.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-298)
 
   Источник: [h264bsd_slice_data.c:275](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.c#L275) · [h264bsd_slice_data.h:57](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_slice_data.h#L57)
@@ -4506,6 +6013,18 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdMbPartPredMode(input_mbType)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdMbPartPredMode
+
+  Функциональное описание:
+  Возвращает режим прогнозирования type макроблока.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_macroblock_layer.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-254)
 
@@ -4529,6 +6048,24 @@ CanReadStartCode:
   video\h264bsd\h264bsdMoreRbspData(input_strmData)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.3 function: h264bsdMoreRbspData
+
+  Функциональное описание:
+  Проверьте, есть ли еще данные в текущем RBSP. Стандарт определяет эту function так, чтобы было больше данных, если
+  -осталось более 8 bit или
+  -последние bit не являются завершающими bit RBSP
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_util.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-172)
 
   Источник: [h264bsd_util.c:150](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.c#L150) · [h264bsd_util.h:172](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_util.h#L172)
@@ -4550,6 +6087,21 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNeighbour4x4BlockA
+
+  Функциональное описание:
+  Получите левый сосед блока. function возвращает pointer на таблицу, определенную в начале файла.
+
+  Входы:
+  blockIndex указывает блок, соседи которого нужны.
+
+  Выходы:
+
+  </details>
 
   **Реализация C:** [h264bsd_neighbour.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-242)
 
@@ -4573,6 +6125,21 @@ CanReadStartCode:
   video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNeighbour4x4BlockB
+
+  Функциональное описание:
+  Поднимитесь выше соседа блока. function возвращает pointer на таблицу, определенную в начале файла.
+
+  Входы:
+  blockIndex указывает блок, соседи которого нужны.
+
+  Выходы:
+
+  </details>
+
   **Реализация C:** [h264bsd_neighbour.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-273)
 
   Источник: [h264bsd_neighbour.c:255](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L255) · [h264bsd_neighbour.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L74)
@@ -4594,6 +6161,21 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNeighbour4x4BlockC
+
+  Функциональное описание:
+  Найдите правого соседа блока. function возвращает pointer на таблицу, определенную в начале файла.
+
+  Входы:
+  blockIndex указывает блок, соседи которого нужны.
+
+  Выходы:
+
+  </details>
 
   **Реализация C:** [h264bsd_neighbour.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-304)
 
@@ -4617,6 +6199,21 @@ CanReadStartCode:
   video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNeighbour4x4BlockD
+
+  Функциональное описание:
+  Получить верхнего левого соседа блока. function возвращает pointer на таблицу, определенную в начале файла.
+
+  Входы:
+  blockIndex указывает блок, соседи которого нужны.
+
+  Выходы:
+
+  </details>
+
   **Реализация C:** [h264bsd_neighbour.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-335)
 
   Источник: [h264bsd_neighbour.c:317](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.c#L317) · [h264bsd_neighbour.h:76](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_neighbour.h#L76)
@@ -4638,6 +6235,22 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.4 function: h264bsdNextMbAddress
+
+  Функциональное описание:
+  Получить адрес следующего макроблока в текущей группе слайсов.
+
+  Входы:
+  pSliceGroupMap Группа слайсов для каждого макроблока picSizeInMbs Размер изображения currMbAddr с чего начать
+
+  Выходы:
+  нет
+
+  </details>
 
   **Реализация C:** [h264bsd_util.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-219)
 
@@ -4672,6 +6285,18 @@ CanReadStartCode:
 
   При вызове `run` получим значение типа `u32`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNumMbPart
+
+  Функциональное описание:
+  Возвращает количество разделов макроблока в type макроблока.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_macroblock_layer.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-282)
 
   Источник: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L273) · [h264bsd_macroblock_layer.h:195](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L195)
@@ -4690,6 +6315,18 @@ CanReadStartCode:
   video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdNumSubMbPart
+
+  Функциональное описание:
+  Возвращает количество подразделов в type субмакроблока.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_macroblock_layer.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-318)
 
   Источник: [h264bsd_macroblock_layer.c:309](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L309) · [h264bsd_macroblock_layer.h:196](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L196)
@@ -4707,6 +6344,18 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdPredModeIntra16x16
+
+  Функциональное описание:
+  Возвращает режим прогнозирования для внутреннего макроблока 16x16.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_macroblock_layer.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-919)
 
@@ -4730,6 +6379,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdProcessBlock
+
+  Функциональное описание:
+  function выполняет обратное зигзагообразное сканирование, обратное масштабирование и обратное преобразование для остаточного блока яркости или цветности.
+
+  Входы:
+  pointer данных на данные, подлежащие обработке. parameter квантования qp. Пропустить обработку данных[0], установить ненулевое значение, если коэффициент постоянного тока обрабатывается отдельно. coeffMap        16 lsb указывает, какие коэффициенты ненулевые, bit 0 (lsb) для коэффициента 0, bit 1 для коэффициента 1 и т. д.
+
+  Выходы:
+  данные обработанные данные
+
+  </details>
+
   **Реализация C:** [h264bsd_transform.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-97)
 
   Источник: [h264bsd_transform.c:73](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L73) · [h264bsd_transform.h:50](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L50)
@@ -4751,6 +6416,22 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdProcessChromaDc
+
+  Функциональное описание:
+  function выполняет обратное преобразование и обратное масштабирование для блока коэффициентов цветности DC.
+
+  Входы:
+  pointer данных на данные, подлежащие обработке, parameter квантования qp
+
+  Выходы:
+  данные обработанные данные
+
+  </details>
 
   **Реализация C:** [h264bsd_transform.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-359)
 
@@ -4774,6 +6455,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdProcessLumaDc
+
+  Функциональное описание:
+  function выполняет обратное зигзагообразное сканирование, обратное преобразование и обратное масштабирование для блока коэффициентов яркости DC.
+
+  Входы:
+  pointer данных на данные, подлежащие обработке, parameter квантования qp
+
+  Выходы:
+  данные обработанные данные
+
+  </details>
+
   **Реализация C:** [h264bsd_transform.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-255)
 
   Источник: [h264bsd_transform.c:236](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.c#L236) · [h264bsd_transform.h:51](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_transform.h#L51)
@@ -4795,6 +6492,23 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  5.2 function: h264bsdRbspTrailingBits
+
+  Функциональное описание:
+  Проверьте конечные bit payload необработанного байтового stream (RBSP), т. е. заполнение.
+  Остальная часть текущего byte (весь byte, если byte уже выровнен) в buffer stream должна содержать bit '1', за которым следуют ноль или более bit '0'.
+
+  Входы:
+  pStrmData pointer на structure данных stream
+
+  Выходы:
+  нет
+
+  </details>
 
   **Реализация C:** [h264bsd_util.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-124)
 
@@ -4818,6 +6532,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdReorderRefPicList
+
+  Функциональное описание:
+  function для выполнения изменения порядка списка опорных изображений на основе команд изменения порядка, полученных в заголовке фрагмента. Подробности процесса см. в стандарте H.264.
+
+  Входы:
+  pointer dpb на structure хранения dpb, pointer порядка на команды изменения порядка currFrameNum номер текущего frame numRefIdxActive количество активных опорных index для текущего изображения
+
+  Выходы:
+  dpb 'list' field structure переупорядочено
+
+  </details>
+
   **Реализация C:** [h264bsd_dpb.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-225)
 
   Источник: [h264bsd_dpb.c:199](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L199) · [h264bsd_dpb.h:124](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L124)
@@ -4835,6 +6565,19 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdResetDpb
+
+  Функциональное описание:
+  function сброса DPB. Эту function следует вызывать, когда слайс IDR (кроме первого) активирует новый набор parameter последовательности.
+  function вызывает h264bsdFreeDpb для освобождения старой выделенной памяти и h264bsdInitDpb для повторной инициализации DPB. Те же входные, выходные и возвращаемые данные, что и для h264bsdInitDpb.
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_dpb.c:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1061)
 
@@ -4858,6 +6601,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdResetStorage(input_pStorage)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdResetStorage
+
+  Функциональное описание:
+  Сбросить содержимое storage. Это следует вызывать до начала обработки нового изображения.
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_storage.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-441)
 
   Источник: [h264bsd_storage.c:421](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L421) · [h264bsd_storage.h:159](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L159)
@@ -4879,6 +6638,22 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdStorePicParamSet
+
+  Функциональное описание:
+  Сохраните набор parameter изображения в storage. Если активный PPS перезаписан -> проверьте, изменяется ли активный SPS, и если да, -> установите parameter для принудительной повторной активации наборов parameter.
+
+  Входы:
+  pStorage pointer на structure хранения pPicParamSet pointer на набор parameter для сохранения
+
+  Выходы:
+  нет
+
+  </details>
 
   **Реализация C:** [h264bsd_storage.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-210)
 
@@ -4902,6 +6677,22 @@ CanReadStartCode:
   video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdStoreSeqParamSet
+
+  Функциональное описание:
+  Сохраните набор parameter последовательности в storage. Если активный SPS перезаписан -> проверьте, изменилось ли содержимое, и если да, установите parameter, чтобы принудительно повторно активировать наборы parameter.
+
+  Входы:
+  pStorage pointer на structure хранения pSeqParamSet pointer на набор parameter для сохранения
+
+  Выходы:
+  нет
+
+  </details>
+
   **Реализация C:** [h264bsd_storage.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-127)
 
   Источник: [h264bsd_storage.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L104) · [h264bsd_storage.h:162](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L162)
@@ -4920,6 +6711,18 @@ CanReadStartCode:
   video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdSubMbPartMode
+
+  Функциональное описание:
+  Возвращает режим подраздела макроблока.
+
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [h264bsd_macroblock_layer.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-1433)
 
   Источник: [h264bsd_macroblock_layer.c:1424](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L1424) · [h264bsd_macroblock_layer.h:198](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L198)
@@ -4937,6 +6740,25 @@ CanReadStartCode:
   ```lm2
   video\h264bsd\h264bsdValidParamSets(input_pStorage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function: h264bsdValidParamSets
+
+  Функциональное описание:
+  Проверьте, существует ли в storage допустимая комбинация SPS/PPS .
+  function пробует каждый PPS в buffer и проверяет, существует ли соответствующий SPS, и вызывает CheckPps, чтобы определить, соответствует ли PPS размерам изображения SPS.
+
+  Входы:
+  pStorage pointer на structure хранения
+
+  Выходы:
+  HANTRO_OK есть хотя бы одна допустимая комбинация HANTRO_NOK действительные комбинации не найдены
+
+  ------------------------------------------------------------------------------
+
+  </details>
 
   **Реализация C:** [h264bsd_storage.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-863)
 
@@ -5102,6 +6924,13 @@ CanReadStartCode:
   ```lm2
   video\nestegg\nestegg_tstamp_scale(input_context input_scale)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. timestamp, представленные negtegg, масштабируются на это значение перед представлением вызывающему объекту.
+
+  </details>
 
   **Реализация C:** [nestegg.c:2787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=ru#line-2787)
 

@@ -40,6 +40,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_57e713cb0d2363b0"></a>
 ## `Activation`
 
+Activation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -51,8 +53,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 nnom_layer_t * Activation ( nnom_activation_t * act )
 ```
-
-Activation
 
 **Native result:** `nnom_layer_t *`.
 
@@ -194,6 +194,8 @@ Source: [nnom_baselayer.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 <a id="method-capi_cd38bc96115c1273"></a>
 ## `Concat`
 
+concate method concate requires more than one input module. aux input will be allocated in model.merge()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -205,8 +207,6 @@ Source: [nnom_baselayer.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 ```c
 nnom_layer_t * Concat ( int8_t axis )
 ```
-
-concate method concate requires more than one input module. aux input will be allocated in model.merge()
 
 **Native result:** `nnom_layer_t *`.
 
@@ -238,6 +238,8 @@ Source: [nnom_concat.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_d1bac98886729aeb"></a>
 ## `Conv2D`
 
+-- NN Constructers -- conv2d
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -256,12 +258,6 @@ Source: [nnom_concat.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
 ```
 
--- NN Constructers -- conv2d
-
-Conv2D
-multiplier of (output/input channel),
-shape of kernal, shape of strides, weight struct, bias struct
-
 **Native result:** `nnom_layer_t *`.
 
 **Call shape [`Conv2D`](../ml.lm2#L6148):**
@@ -269,6 +265,15 @@ shape of kernal, shape of strides, weight struct, bias struct
 ```lm2
 ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Conv2D
+multiplier of (output/input channel),
+shape of kernal, shape of strides, weight struct, bias struct
+
+</details>
 
 **C implementation:** [nnom_conv2d.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-108)
 
@@ -279,6 +284,8 @@ Source: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 <a id="method-capi_d017fa14440f2d0e"></a>
 ## `Conv2DTrans`
+
+deconv2d
 
 ### Arguments
 
@@ -298,8 +305,6 @@ Source: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
 ```
 
-deconv2d
-
 **Native result:** `nnom_layer_t *`.
 
 **Call shape [`Conv2DTrans`](../ml.lm2#L6160):**
@@ -318,6 +323,8 @@ Source: [nnom_layers.h:110](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_774afaf17e7441c2"></a>
 ## `Cropping`
 
+Cropping layer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -329,8 +336,6 @@ Source: [nnom_layers.h:110](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_layer_t * Cropping ( nnom_border_t pad )
 ```
-
-Cropping layer
 
 **Native result:** `nnom_layer_t *`.
 
@@ -350,6 +355,8 @@ Source: [nnom_cropping.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 <a id="method-capi_84f445aaa4dd0370"></a>
 ## `DW_Conv2D`
 
+depthwise_convolution
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -367,8 +374,6 @@ Source: [nnom_cropping.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 ```c
 nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
 ```
-
-depthwise_convolution
 
 **Native result:** `nnom_layer_t *`.
 
@@ -388,6 +393,8 @@ Source: [nnom_layers.h:114](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_b5a683238367e985"></a>
 ## `Dense`
 
+fully connected, dense
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -401,8 +408,6 @@ Source: [nnom_layers.h:114](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom_bias_t * b )
 ```
-
-fully connected, dense
 
 **Native result:** `nnom_layer_t *`.
 
@@ -534,6 +539,8 @@ Source: [nnom_global_pool.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_b3305d4318f040dc"></a>
 ## `Input`
 
+Layer APIs ****** (a summary for each individual layer's files)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -547,10 +554,6 @@ Source: [nnom_global_pool.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05
 nnom_layer_t * Input ( nnom_3d_shape_t input_shape , void * p_buf )
 ```
 
-Layer APIs ****** (a summary for each individual layer's files)
-
-input/output
-
 **Native result:** `nnom_layer_t *`.
 
 **Call shape [`Input`](../ml.lm2#L4530):**
@@ -558,6 +561,13 @@ input/output
 ```lm2
 ml\nnom\Input(input_input_shape input_p_buf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+input/output
+
+</details>
 
 **C implementation:** [nnom_input.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=en#line-73)
 
@@ -568,6 +578,8 @@ Source: [nnom_layers.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 
 <a id="method-capi_777da4b86c1089c7"></a>
 ## `Lambda`
+
+Lambda Layers
 
 ### Arguments
 
@@ -584,10 +596,6 @@ Source: [nnom_layers.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status_t ( * build ) ( nnom_layer_t * ) , nnom_status_t ( * free ) ( nnom_layer_t * ) , void * parameters )
 ```
 
-Lambda Layers
-
-TODO: extended to multiple IO layer
-
 **Native result:** `nnom_layer_t *`.
 
 **Call shape [`Lambda`](../ml.lm2#L4386):**
@@ -595,6 +603,13 @@ TODO: extended to multiple IO layer
 ```lm2
 ml\nnom\Lambda(input_run input_build input_free input_parameters)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+TODO: extended to multiple IO layer
+
+</details>
 
 **C implementation:** [nnom_lambda.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=en#line-35)
 
@@ -636,6 +651,8 @@ Source: [nnom_activation.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc059
 <a id="method-capi_e883d751f3e36176"></a>
 ## `MaxPool`
 
+Pooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -649,8 +666,6 @@ Source: [nnom_activation.h:75](https://github.com/majianjia/nnom/blob/4d1d8fc059
 ```c
 nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
 ```
-
-Pooling
 
 **Native result:** `nnom_layer_t *`.
 
@@ -909,6 +924,8 @@ Source: [nnom_activation.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc059
 <a id="method-capi_26eaaf041b5be505"></a>
 ## `UpSample`
 
+padding, cropping, upsample
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -921,10 +938,6 @@ Source: [nnom_activation.h:78](https://github.com/majianjia/nnom/blob/4d1d8fc059
 nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
 ```
 
-padding, cropping, upsample
-
-up sampling layer
-
 **Native result:** `nnom_layer_t *`.
 
 **Call shape [`UpSample`](../ml.lm2#L6242):**
@@ -932,6 +945,13 @@ up sampling layer
 ```lm2
 ml\nnom\UpSample(input_kernel)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+up sampling layer
+
+</details>
 
 **C implementation:** [nnom_upsample.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-31)
 
@@ -942,6 +962,8 @@ Source: [nnom_upsample.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 
 <a id="method-capi_40274caf359f8e2e"></a>
 ## `ZeroPadding`
+
+Zero padding layer
 
 ### Arguments
 
@@ -954,8 +976,6 @@ Source: [nnom_upsample.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 ```c
 nnom_layer_t * ZeroPadding ( nnom_border_t pad )
 ```
-
-Zero padding layer
 
 **Native result:** `nnom_layer_t *`.
 
@@ -1007,6 +1027,8 @@ Source: [nnom_activation.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc059
 <a id="method-capi_3df1ce437298ca0d"></a>
 ## `act_delete`
 
+activation delete
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1016,8 +1038,6 @@ Source: [nnom_activation.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc059
 ```c
 void act_delete ( nnom_activation_t * act )
 ```
-
-activation delete
 
 **Native result:** `void`.
 
@@ -1037,6 +1057,8 @@ Source: [nnom_activation.h:65](https://github.com/majianjia/nnom/blob/4d1d8fc059
 <a id="method-capi_3a6ee1d1e020d8f3"></a>
 ## `act_get_dec_bit`
 
+utils
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1049,10 +1071,6 @@ Source: [nnom_activation.h:65](https://github.com/majianjia/nnom/blob/4d1d8fc059
 ```c
 int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
 ```
-
-utils
-
-return the decimal bit if the activation will change the q format of the layer.
 
 **Native result:** `int32_t`.
 
@@ -1073,6 +1091,13 @@ int: matches observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+return the decimal bit if the activation will change the q format of the layer.
+
+</details>
 
 **C implementation:** [nnom_activation.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-364)
 
@@ -1174,6 +1199,8 @@ Source: [nnom_activation.h:82](https://github.com/majianjia/nnom/blob/4d1d8fc059
 <a id="method-capi_50ec4b260ac8d5fc"></a>
 ## `act_relu`
 
+Activation APIs Softmax is not considered as activation in NNoM, Softmax is in layer API.
+
 ### Arguments
 
 No arguments.
@@ -1183,8 +1210,6 @@ No arguments.
 ```c
 nnom_activation_t * act_relu ( void )
 ```
-
-Activation APIs Softmax is not considered as activation in NNoM, Softmax is in layer API.
 
 **Native result:** `nnom_activation_t *`.
 
@@ -1264,6 +1289,8 @@ Source: [nnom_activation.h:84](https://github.com/majianjia/nnom/blob/4d1d8fc059
 <a id="method-capi_13f3e328c1d7bf1b"></a>
 ## `act_tensor_run`
 
+a direct api on tensor
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1277,10 +1304,6 @@ Source: [nnom_activation.h:84](https://github.com/majianjia/nnom/blob/4d1d8fc059
 nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor )
 ```
 
-a direct api on tensor
-
-a direct api to run activate a tensor
-
 **Native result:** `nnom_status_t`.
 
 **Call shape [`act_tensor_run`](../ml.lm2#L5625):**
@@ -1288,6 +1311,13 @@ a direct api to run activate a tensor
 ```lm2
 ml\nnom\act_tensor_run(input_act input_tensor)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+a direct api to run activate a tensor
+
+</details>
 
 **C implementation:** [nnom_activation.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-383)
 
@@ -1298,6 +1328,8 @@ Source: [nnom_activation.c:382](https://github.com/majianjia/nnom/blob/4d1d8fc05
 
 <a id="method-capi_b56458dbcd3aa42c"></a>
 ## `activation_free`
+
+activation takes act instance which is created. therefore, it must be free when activation is deleted. this is the callback in layer->free
 
 ### Arguments
 
@@ -1310,8 +1342,6 @@ Source: [nnom_activation.c:382](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 nnom_status_t activation_free ( nnom_layer_t * layer )
 ```
-
-activation takes act instance which is created. therefore, it must be free when activation is deleted. this is the callback in layer->free
 
 **Native result:** `nnom_status_t`.
 
@@ -1343,6 +1373,8 @@ Source: [nnom_activation.c:123](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_914f42324f2871c1"></a>
 ## `activation_run`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1354,8 +1386,6 @@ Source: [nnom_activation.c:123](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 nnom_status_t activation_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -1405,6 +1435,8 @@ Source: [nnom_matrix.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_198fe1634901afc1"></a>
 ## `add_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1416,8 +1448,6 @@ Source: [nnom_matrix.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_layer_t * add_s ( const nnom_matrix_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -1509,6 +1539,8 @@ Source: [nnom_avgpool.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_a7f1d37a6e29cf51"></a>
 ## `avgpool_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1520,8 +1552,6 @@ Source: [nnom_avgpool.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -1541,6 +1571,8 @@ Source: [nnom_avgpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_700b76a322c16251"></a>
 ## `avgpooling_build`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1552,8 +1584,6 @@ Source: [nnom_avgpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_status_t avgpooling_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -1567,6 +1597,8 @@ Source: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_85e99524301a214e"></a>
 ## `baselayer_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1579,10 +1611,6 @@ Source: [nnom_avgpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 nnom_layer_t * baselayer_s ( const nnom_layer_config_t * config )
 ```
 
-API
-
-this layer copys the input to the output
-
 **Native result:** `nnom_layer_t *`.
 
 **Call shape [`baselayer_s`](../ml.lm2#L6622):**
@@ -1590,6 +1618,13 @@ this layer copys the input to the output
 ```lm2
 ml\nnom\baselayer_s(input_config)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+this layer copys the input to the output
+
+</details>
 
 **C implementation:** [nnom_baselayer.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-24)
 
@@ -1634,6 +1669,8 @@ Source: [nnom_layers.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_b59815fbe3f89038"></a>
 ## `check_model_version`
 
+check version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1645,8 +1682,6 @@ Source: [nnom_layers.h:32](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_status_t check_model_version ( unsigned long model_version )
 ```
-
-check version
 
 **Native result:** `nnom_status_t`.
 
@@ -1678,6 +1713,8 @@ Source: [nnom.h:401](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 <a id="method-capi_53abb74e81bf1a55"></a>
 ## `chw2hwc_q7`
 
+(deprecated) change format from CHW to HWC the shape of the data, input data, output data
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1689,8 +1726,6 @@ Source: [nnom.h:401](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 ```c
 void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 ```
-
-(deprecated) change format from CHW to HWC the shape of the data, input data, output data
 
 **Native result:** `void`.
 
@@ -1710,6 +1745,8 @@ Source: [nnom_tensor.c:225](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_4e8eafbeb45ef2ef"></a>
 ## `concat_build`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1721,8 +1758,6 @@ Source: [nnom_tensor.c:225](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_status_t concat_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -1772,6 +1807,8 @@ Source: [nnom_concat.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_ad8643fc0145c62b"></a>
 ## `concat_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1783,8 +1820,6 @@ Source: [nnom_concat.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_layer_t * concat_s ( const nnom_concat_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -1876,6 +1911,8 @@ Source: [nnom_conv2d.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_a93424a245a88ca6"></a>
 ## `conv2d_run`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1887,8 +1924,6 @@ Source: [nnom_conv2d.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_status_t conv2d_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -1908,6 +1943,8 @@ Source: [nnom_conv2d.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_0d261bbe71c3ffac"></a>
 ## `conv2d_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1919,10 +1956,6 @@ Source: [nnom_conv2d.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_layer_t * conv2d_s ( const nnom_conv2d_config_t * config )
 ```
-
-API
-
-a machine friendly api, with suffix _s for structured configuration.
 
 **Native result:** `nnom_layer_t *`.
 
@@ -1943,6 +1976,13 @@ int: hasAddress address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+a machine friendly api, with suffix _s for structured configuration.
+
+</details>
 
 **C implementation:** [nnom_conv2d.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-29)
 
@@ -1984,6 +2024,8 @@ Source: [nnom_conv2d_trans.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc0
 <a id="method-capi_5c9a262844cf3f2e"></a>
 ## `conv2d_trans_run`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1995,8 +2037,6 @@ Source: [nnom_conv2d_trans.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc0
 ```c
 nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -2016,6 +2056,8 @@ Source: [nnom_conv2d_trans.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc0
 <a id="method-capi_9bd9e56452ec791a"></a>
 ## `conv2d_trans_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2027,8 +2069,6 @@ Source: [nnom_conv2d_trans.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc0
 ```c
 nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -2048,6 +2088,8 @@ Source: [nnom_conv2d_trans.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc0
 <a id="method-capi_032f6e5c78f77aff"></a>
 ## `conv_output_length`
 
+utils
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2063,11 +2105,6 @@ Source: [nnom_conv2d_trans.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc0
 ```c
 uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
 ```
-
-utils
-
-keras's implementation.
-source: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L85
 
 **Native result:** `uint32_t`.
 
@@ -2089,6 +2126,14 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+keras's implementation.
+source: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L85
+
+</details>
+
 **C implementation:** [nnom_conv2d.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-183)
 
 Source: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L181) · [nnom_conv2d.h:71](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L71) · [nnom_conv2d.h:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L72)
@@ -2098,6 +2143,8 @@ Source: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 <a id="method-capi_5effbaa04c5f3e97"></a>
 ## `conv_trans_output_length`
+
+utils
 
 ### Arguments
 
@@ -2115,12 +2162,6 @@ Source: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
 ```
 
-utils
-
-utils, keras method
-https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L114
-https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b56c315/tensorflow/python/layers/utils.py#L156
-
 **Native result:** `uint32_t`.
 
 **Call shape [`conv_trans_output_length`](../ml.lm2#L6211):**
@@ -2128,6 +2169,15 @@ https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b
 ```lm2
 ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+utils, keras method
+https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L114
+https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b56c315/tensorflow/python/layers/utils.py#L156
+
+</details>
 
 **C implementation:** [nnom_conv2d_trans.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-52)
 
@@ -2138,6 +2188,8 @@ Source: [nnom_conv2d_trans.c:49](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 <a id="method-capi_15131f2ec5ae3064"></a>
 ## `cropping_build`
+
+method
 
 ### Arguments
 
@@ -2150,8 +2202,6 @@ Source: [nnom_conv2d_trans.c:49](https://github.com/majianjia/nnom/blob/4d1d8fc0
 ```c
 nnom_status_t cropping_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -2201,6 +2251,8 @@ Source: [nnom_cropping.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 <a id="method-capi_ab820ce61400cb08"></a>
 ## `cropping_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2212,8 +2264,6 @@ Source: [nnom_cropping.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 ```c
 nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -2233,6 +2283,8 @@ Source: [nnom_cropping.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 <a id="method-capi_ec892534d84d7f2d"></a>
 ## `default_build`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2245,12 +2297,6 @@ Source: [nnom_cropping.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 nnom_status_t default_build ( nnom_layer_t * layer )
 ```
 
-method
-
-this is call while output shape is not defined.
-this will set the output shape same as input shape, and it set only the primary IO
-this cannot be used as first layer, of course...
-
 **Native result:** `nnom_status_t`.
 
 **Call shape [`default_build`](../ml.lm2#L6884):**
@@ -2258,6 +2304,15 @@ this cannot be used as first layer, of course...
 ```lm2
 ml\nnom\default_build(input_layer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+this is call while output shape is not defined.
+this will set the output shape same as input shape, and it set only the primary IO
+this cannot be used as first layer, of course...
+
+</details>
 
 **C implementation:** [nnom_baselayer.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-64)
 
@@ -2268,6 +2323,8 @@ Source: [nnom_baselayer.c:61](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 <a id="method-capi_ed2c8d1a532ba749"></a>
 ## `default_run`
+
+simply copy input to output
 
 ### Arguments
 
@@ -2280,8 +2337,6 @@ Source: [nnom_baselayer.c:61](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 ```c
 nnom_status_t default_run ( nnom_layer_t * layer )
 ```
-
-simply copy input to output
 
 **Native result:** `nnom_status_t`.
 
@@ -2359,6 +2414,8 @@ Source: [nnom_dense.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_20b4e6c59593f34b"></a>
 ## `dense_free`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2370,8 +2427,6 @@ Source: [nnom_dense.h:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 nnom_status_t dense_free ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -2433,6 +2488,8 @@ Source: [nnom_dense.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_17718a848611767f"></a>
 ## `dense_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2444,8 +2501,6 @@ Source: [nnom_dense.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 nnom_layer_t * dense_s ( const nnom_dense_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -2496,6 +2551,8 @@ Source: [nnom_layers.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_6b140c4bff2eac4a"></a>
 ## `dw_conv2d_build`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2507,8 +2564,6 @@ Source: [nnom_layers.h:31](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -2558,6 +2613,8 @@ Source: [nnom_dw_conv2d.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 <a id="method-capi_107c8e98a8918a2e"></a>
 ## `dw_conv2d_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2569,8 +2626,6 @@ Source: [nnom_dw_conv2d.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 ```c
 nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -2590,6 +2645,8 @@ Source: [nnom_dw_conv2d.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 <a id="method-capi_ec8152a0fb950fe3"></a>
 ## `flatten_build`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2601,8 +2658,6 @@ Source: [nnom_dw_conv2d.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 ```c
 nnom_status_t flatten_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -2652,6 +2707,8 @@ Source: [nnom_flatten.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_8fd626948dd258df"></a>
 ## `flatten_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2663,8 +2720,6 @@ Source: [nnom_flatten.h:36](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -2714,6 +2769,8 @@ Source: [nnom_global_pool.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_d037d947e3ca8563"></a>
 ## `global_maxpool_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2725,8 +2782,6 @@ Source: [nnom_global_pool.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -2746,6 +2801,8 @@ Source: [nnom_global_pool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_905a1895b075a791"></a>
 ## `global_pool_build`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2757,8 +2814,6 @@ Source: [nnom_global_pool.h:40](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 nnom_status_t global_pool_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -2808,6 +2863,8 @@ Source: [nnom_global_pool.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_cead04f548dd7a16"></a>
 ## `gru_cell_build`
 
+the state buffer and computational buffer shape of the cell
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2819,8 +2876,6 @@ Source: [nnom_global_pool.h:43](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )
 ```
-
-the state buffer and computational buffer shape of the cell
 
 **Native result:** `nnom_status_t`.
 
@@ -2900,6 +2955,8 @@ Source: [nnom_gru_cell.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 <a id="method-capi_2b8e9b65e34516af"></a>
 ## `gru_cell_s`
 
+gru
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2911,8 +2968,6 @@ Source: [nnom_gru_cell.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 ```c
 nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
 ```
-
-gru
 
 **Native result:** `nnom_rnn_cell_t *`.
 
@@ -2944,6 +2999,8 @@ Source: [nnom_gru_cell.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 <a id="method-capi_2509e8fcef52db6d"></a>
 ## `hwc2chw_q7`
 
+deprecated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2956,12 +3013,6 @@ Source: [nnom_gru_cell.h:49](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 ```
 
-deprecated.
-
-(deprecated by tensor_hwc2chw version)
-change format from CHW to HWC
-the shape of the data, input data, output data
-
 **Native result:** `void`.
 
 **Call shape [`hwc2chw_q7`](../ml.lm2#L4563):**
@@ -2969,6 +3020,15 @@ the shape of the data, input data, output data
 ```lm2
 ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+(deprecated by tensor_hwc2chw version)
+change format from CHW to HWC
+the shape of the data, input data, output data
+
+</details>
 
 **C implementation:** [nnom_tensor.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-210)
 
@@ -2979,6 +3039,8 @@ Source: [nnom_tensor.c:207](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 <a id="method-capi_eada87de9c55a63c"></a>
 ## `input_build`
+
+method
 
 ### Arguments
 
@@ -2991,8 +3053,6 @@ Source: [nnom_tensor.c:207](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_status_t input_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -3012,6 +3072,8 @@ Source: [nnom_input.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_365637df43c4e0d0"></a>
 ## `input_run`
 
+run
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3023,8 +3085,6 @@ Source: [nnom_input.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 nnom_status_t input_run ( nnom_layer_t * layer )
 ```
-
-run
 
 **Native result:** `nnom_status_t`.
 
@@ -3044,6 +3104,8 @@ Source: [nnom_layers.h:151](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_797ff6c24f1b6fac"></a>
 ## `input_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3055,8 +3117,6 @@ Source: [nnom_layers.h:151](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_layer_t * input_s ( const nnom_io_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -3076,6 +3136,8 @@ Source: [nnom_input.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_bb2833491776c71f"></a>
 ## `io_add_aux`
 
+this function is to add a new IO to current inited IO input, the targeted IO that the new IO will be added to output , the new IO
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3087,8 +3149,6 @@ Source: [nnom_input.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
 ```
-
-this function is to add a new IO to current inited IO input, the targeted IO that the new IO will be added to output , the new IO
 
 **Native result:** `nnom_layer_io_t *`.
 
@@ -3108,6 +3168,8 @@ Source: [nnom_layers.c:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_5b1bb39781799f1d"></a>
 ## `io_init`
 
+this function has to be used while assign a io for a layer. because the io needs to know who is its owner.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3120,8 +3182,6 @@ Source: [nnom_layers.c:67](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
 ```
-
-this function has to be used while assign a io for a layer. because the io needs to know who is its owner.
 
 **Native result:** `nnom_layer_io_t *`.
 
@@ -3172,6 +3232,8 @@ Source: [nnom_layers.h:29](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_e6e93ebbba0b6e9a"></a>
 ## `local_1_minor_z_q15`
 
+y = 1 - x
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3184,8 +3246,6 @@ Source: [nnom_layers.h:29](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32_t size )
 ```
-
-y = 1 - x
 
 **Native result:** `void`.
 
@@ -3205,6 +3265,8 @@ Source: [nnom_local_q15.c:1581](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_35ce1457cd6db1f8"></a>
 ## `local_add_q15`
 
+add
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3218,8 +3280,6 @@ Source: [nnom_local_q15.c:1581](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-add
 
 **Native result:** `void`.
 
@@ -3239,6 +3299,8 @@ Source: [nnom_local.h:873](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_25f0f68781d0f970"></a>
 ## `local_add_q7`
 
+add
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3252,8 +3314,6 @@ Source: [nnom_local.h:873](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-add
 
 **Native result:** `void`.
 
@@ -3273,6 +3333,8 @@ Source: [nnom_local.h:424](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_5662552879bc013e"></a>
 ## `local_adv_relu_q15`
 
+alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3286,8 +3348,6 @@ Source: [nnom_local.h:424](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t threshold , uint32_t size )
 ```
-
-alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
 
 **Native result:** `void`.
 
@@ -3307,6 +3367,8 @@ Source: [nnom_local_q15.c:1422](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_d6b156f6fa4bf2d5"></a>
 ## `local_adv_relu_q7`
 
+alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3320,8 +3382,6 @@ Source: [nnom_local_q15.c:1422](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , uint32_t size )
 ```
-
-alpha in q7 format with dec_bit=7 max and threshold has the same Q format with the activation
 
 **Native result:** `void`.
 
@@ -3467,6 +3527,8 @@ Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_fa7b98d5cce8863b"></a>
 ## `local_avepool_q7_HWC`
 
+Those functions/tables below are partially modifed from CMSIS-NN lib https://github.com/ARM-software/CMSIS_5
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3490,8 +3552,6 @@ Source: [nnom_local.h:83](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
 ```
-
-Those functions/tables below are partially modifed from CMSIS-NN lib https://github.com/ARM-software/CMSIS_5
 
 **Native result:** `void`.
 
@@ -4260,6 +4320,8 @@ Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_0066e4d819140266"></a>
 ## `local_dot_q7_opt`
 
+matrix dot, it takes reorderd weight as input, (see dense layer for detail. this is basiclly a dense opt without bias)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4274,8 +4336,6 @@ Source: [nnom_local.h:381](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
 ```
-
-matrix dot, it takes reorderd weight as input, (see dense layer for detail. this is basiclly a dense opt without bias)
 
 **Native result:** `void`.
 
@@ -4295,6 +4355,8 @@ Source: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_8afbdfa0d3fbb5bd"></a>
 ## `local_fully_connected_mat_q7_vec_q15`
 
+original implementation this support none bias, the it will perform like a dot. set the `bias=NULL` to work
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4312,8 +4374,6 @@ Source: [nnom_local.h:372](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
 ```
-
-original implementation this support none bias, the it will perform like a dot. set the `bias=NULL` to work
 
 **Native result:** `void`.
 
@@ -4441,6 +4501,8 @@ Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_f4e2f9cb4d15b702"></a>
 ## `local_hard_sigmoid_q15`
 
+hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4452,8 +4514,6 @@ Source: [nnom_local.h:353](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 ```
-
-hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
 **Native result:** `void`.
 
@@ -4473,6 +4533,8 @@ Source: [nnom_local_q15.c:1333](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_dcf8fd45aefc8217"></a>
 ## `local_hard_sigmoid_q7`
 
+hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4484,8 +4546,6 @@ Source: [nnom_local_q15.c:1333](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 ```
-
-hard sigmoid, y=-1 if x < -2.5 y=1 if x > 2.5 otherwise y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
 **Native result:** `void`.
 
@@ -4505,6 +4565,8 @@ Source: [nnom_local.c:1359](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_78619ad717deac22"></a>
 ## `local_hard_tanh_q15`
 
+hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4516,8 +4578,6 @@ Source: [nnom_local.c:1359](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 ```
-
-hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
 
 **Native result:** `void`.
 
@@ -4537,6 +4597,8 @@ Source: [nnom_local_q15.c:1357](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_cfb7cef443388be2"></a>
 ## `local_hard_tanh_q7`
 
+hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4548,8 +4610,6 @@ Source: [nnom_local_q15.c:1357](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 ```
-
-hard tanh y=-1 if x < -1 y=1 if x > 1 otherwise y = x
 
 **Native result:** `void`.
 
@@ -4569,6 +4629,8 @@ Source: [nnom_local.c:1383](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_b2ed661f65366bdc"></a>
 ## `local_leaky_relu_q15`
 
+alpha in q7 format with dec_bit=7
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4580,8 +4642,6 @@ Source: [nnom_local.c:1383](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
 ```
-
-alpha in q7 format with dec_bit=7
 
 **Native result:** `void`.
 
@@ -4601,6 +4661,8 @@ Source: [nnom_local_q15.c:1408](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_dc063375ee6308c8"></a>
 ## `local_leaky_relu_q7`
 
+leaky relu
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4613,10 +4675,6 @@ Source: [nnom_local_q15.c:1408](https://github.com/majianjia/nnom/blob/4d1d8fc05
 void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
 ```
 
-leaky relu
-
-alpha in q7 format with dec_bit=7
-
 **Native result:** `void`.
 
 **Call shape [`local_leaky_relu_q7`](../ml.lm2#L6004):**
@@ -4624,6 +4682,13 @@ alpha in q7 format with dec_bit=7
 ```lm2
 ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+alpha in q7 format with dec_bit=7
+
+</details>
 
 **C implementation:** [nnom_local.c:1505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1505)
 
@@ -4758,6 +4823,8 @@ Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_4adb7d56989960f2"></a>
 ## `local_maxpool_q7_HWC`
 
+modified from CMSIS-NN test_ref
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4781,8 +4848,6 @@ Source: [nnom_local.h:115](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
 ```
 
-modified from CMSIS-NN test_ref
-
 **Native result:** `void`.
 
 **Call shape [`local_maxpool_q7_HWC`](../ml.lm2#L5223):**
@@ -4801,6 +4866,8 @@ Source: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_ab994b9a68ea22f5"></a>
 ## `local_mult_q15`
 
+matrix ops q15
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4814,8 +4881,6 @@ Source: [nnom_local.h:99](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-matrix ops q15
 
 **Native result:** `void`.
 
@@ -4835,6 +4900,8 @@ Source: [nnom_local_q15.c:1480](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_12671a65615b7f43"></a>
 ## `local_mult_q7`
 
+matrix ops
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4848,8 +4915,6 @@ Source: [nnom_local_q15.c:1480](https://github.com/majianjia/nnom/blob/4d1d8fc05
 ```c
 void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-matrix ops
 
 **Native result:** `void`.
 
@@ -4869,6 +4934,8 @@ Source: [nnom_local.c:1536](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_c3de18ac2dffebc1"></a>
 ## `local_multiple_add_q15`
 
+matrix operation Q15
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4882,8 +4949,6 @@ Source: [nnom_local.c:1536](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
 ```
-
-matrix operation Q15
 
 **Native result:** `void`.
 
@@ -4903,6 +4968,8 @@ Source: [nnom_local.h:852](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_e400495a2f4b932d"></a>
 ## `local_multiple_add_q7`
 
+take multiple blocks (>2) as input
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4916,8 +4983,6 @@ Source: [nnom_local.h:852](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
 ```
-
-take multiple blocks (>2) as input
 
 **Native result:** `void`.
 
@@ -5065,6 +5130,8 @@ Source: [nnom_local.h:443](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_af565c87001dd118"></a>
 ## `local_q15_to_q7`
 
+q15 shift to q7
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5078,10 +5145,6 @@ Source: [nnom_local.h:443](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_t size )
 ```
 
-q15 shift to q7
-
-right shift q15 to q7
-
 **Native result:** `void`.
 
 **Call shape [`local_q15_to_q7`](../ml.lm2#L5112):**
@@ -5089,6 +5152,13 @@ right shift q15 to q7
 ```lm2
 ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+right shift q15 to q7
+
+</details>
 
 **C implementation:** [nnom_local.c:1680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1680)
 
@@ -5130,6 +5200,8 @@ Source: [nnom_local.h:881](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_6a90022faed36907"></a>
 ## `local_q7_to_q15_no_shift`
 
+Convert Q7 to Q15
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5141,8 +5213,6 @@ Source: [nnom_local.h:881](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
 ```
-
-Convert Q7 to Q15
 
 **Native result:** `void`.
 
@@ -5191,6 +5261,8 @@ Source: [nnom_local.h:892](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_b200530f3662577b"></a>
 ## `local_relu_q7`
 
+relu
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5201,8 +5273,6 @@ Source: [nnom_local.h:892](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_relu_q7 ( q7_t * data , uint32_t size )
 ```
-
-relu
 
 **Native result:** `void`.
 
@@ -5252,6 +5322,8 @@ Source: [nnom_local.h:895](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_adc607277fd0289a"></a>
 ## `local_sigmoid_q7`
 
+sigmoid
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5263,8 +5335,6 @@ Source: [nnom_local.h:895](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 ```
-
-sigmoid
 
 **Native result:** `void`.
 
@@ -5284,6 +5354,8 @@ Source: [nnom_local.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_542cee777b1c4e32"></a>
 ## `local_softmax_q15`
 
+This softmax is a copy from ARM CMSIS implimentation as it was efficient and written in pure-C. original implementation: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5295,8 +5367,6 @@ Source: [nnom_local.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t * p_out )
 ```
-
-This softmax is a copy from ARM CMSIS implimentation as it was efficient and written in pure-C. original implementation: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
 
 **Native result:** `void`.
 
@@ -5346,6 +5416,8 @@ Source: [nnom_local.h:391](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_194e08b040fb2252"></a>
 ## `local_sub_q15`
 
+sub
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5359,8 +5431,6 @@ Source: [nnom_local.h:391](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-sub
 
 **Native result:** `void`.
 
@@ -5380,6 +5450,8 @@ Source: [nnom_local.h:876](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_8674fc489d694411"></a>
 ## `local_sub_q7`
 
+sub
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5393,8 +5465,6 @@ Source: [nnom_local.h:876](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-sub
 
 **Native result:** `void`.
 
@@ -5610,6 +5680,8 @@ Source: [nnom_local.h:896](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_06fc2f1eed57e910"></a>
 ## `local_tanh_q7`
 
+tanh
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5621,8 +5693,6 @@ Source: [nnom_local.h:896](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 ```
-
-tanh
 
 **Native result:** `void`.
 
@@ -5753,6 +5823,8 @@ Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_681bd15372495969"></a>
 ## `local_up_sampling_q7_HWC`
 
+customised up sample pooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5771,8 +5843,6 @@ Source: [nnom_local.h:172](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
 ```
-
-customised up sample pooling
 
 **Native result:** `void`.
 
@@ -5987,6 +6057,8 @@ Source: [nnom_lstm_cell.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 <a id="method-capi_bce640b5ca2ea43a"></a>
 ## `lstm_cell_q7_q15_build`
 
+the state buffer and computational buffer shape of the cell
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5998,8 +6070,6 @@ Source: [nnom_lstm_cell.h:56](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 ```c
 nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )
 ```
-
-the state buffer and computational buffer shape of the cell
 
 **Native result:** `nnom_status_t`.
 
@@ -6019,6 +6089,8 @@ Source: [nnom_lstm_cell.c:86](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 <a id="method-capi_44b0f0afab157e7f"></a>
 ## `lstm_cell_q7_q15_run`
 
+Q7 input output Q7 weights Q15 states and intermediate buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6030,8 +6102,6 @@ Source: [nnom_lstm_cell.c:86](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 ```c
 nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )
 ```
-
-Q7 input output Q7 weights Q15 states and intermediate buffer
 
 **Native result:** `nnom_status_t`.
 
@@ -6051,6 +6121,8 @@ Source: [nnom_lstm_cell.c:118](https://github.com/majianjia/nnom/blob/4d1d8fc059
 <a id="method-capi_235e70255d7117bf"></a>
 ## `lstm_cell_s`
 
+LSTM
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6063,12 +6135,6 @@ Source: [nnom_lstm_cell.c:118](https://github.com/majianjia/nnom/blob/4d1d8fc059
 nnom_rnn_cell_t * lstm_cell_s ( const nnom_lstm_cell_config_t * config )
 ```
 
-LSTM
-
-LSTM RNN
-unit = output shape
-type of activation
-
 **Native result:** `nnom_rnn_cell_t *`.
 
 **Call shape [`lstm_cell_s`](../ml.lm2#L6633):**
@@ -6076,6 +6142,15 @@ type of activation
 ```lm2
 ml\nnom\lstm_cell_s(input_config)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+LSTM RNN
+unit = output shape
+type of activation
+
+</details>
 
 **C implementation:** [nnom_lstm_cell.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-30)
 
@@ -6086,6 +6161,8 @@ Source: [nnom_lstm_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 
 <a id="method-capi_a220b2beb5d5ba6c"></a>
 ## `maxpool_build`
+
+method
 
 ### Arguments
 
@@ -6098,8 +6175,6 @@ Source: [nnom_lstm_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc0599
 ```c
 nnom_status_t maxpool_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -6149,6 +6224,8 @@ Source: [nnom_maxpool.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_0b65c94c7823725a"></a>
 ## `maxpool_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6160,8 +6237,6 @@ Source: [nnom_maxpool.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -6181,6 +6256,8 @@ Source: [nnom_maxpool.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_6f9957fd5ab7ac5b"></a>
 ## `model_compile`
 
+compile as functional model
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6195,12 +6272,6 @@ Source: [nnom_maxpool.h:55](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_layer_t * output )
 ```
 
-compile as functional model
-
-a compiler can be use for both sequencial / functional model.
-the output layer is optional only when the model is single output model
-in this case, if output = NULL, the compile can find it by its own.
-
 **Native result:** `nnom_status_t`.
 
 **Call shape [`model_compile`](../ml.lm2#L5673):**
@@ -6208,6 +6279,15 @@ in this case, if output = NULL, the compile can find it by its own.
 ```lm2
 ml\nnom\model_compile(input_m input_input input_output)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+a compiler can be use for both sequencial / functional model.
+the output layer is optional only when the model is single output model
+in this case, if output = NULL, the compile can find it by its own.
+
+</details>
 
 **C implementation:** [nnom.c:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-923)
 
@@ -6219,6 +6299,8 @@ Source: [nnom.c:920](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 <a id="method-capi_4189e7286b35f95d"></a>
 ## `model_delete`
 
+delete model.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6228,8 +6310,6 @@ Source: [nnom.c:920](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 ```c
 void model_delete ( nnom_model_t * m )
 ```
-
-delete model.
 
 **Native result:** `void`.
 
@@ -6249,6 +6329,8 @@ Source: [nnom.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 <a id="method-capi_1c37a8f442aa98db"></a>
 ## `model_delete_callback`
 
+delete callback.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6258,8 +6340,6 @@ Source: [nnom.h:399](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 ```c
 void model_delete_callback ( nnom_model_t * m )
 ```
-
-delete callback.
 
 **Native result:** `void`.
 
@@ -6307,6 +6387,8 @@ Source: [nnom_utils.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_bfc2dba0cdc0c6c2"></a>
 ## `model_run`
 
+run a prediction
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6319,10 +6401,6 @@ Source: [nnom_utils.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 nnom_status_t model_run ( nnom_model_t * m )
 ```
 
-run a prediction
-
-run all layers.
-
 **Native result:** `nnom_status_t`.
 
 **Call shape [`model_run`](../ml.lm2#L7065):**
@@ -6330,6 +6408,13 @@ run all layers.
 ```lm2
 ml\nnom\model_run(input_m)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+run all layers.
+
+</details>
 
 **C implementation:** [nnom.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1070)
 
@@ -6340,6 +6425,8 @@ Source: [nnom.c:1069](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2
 
 <a id="method-capi_cfe9fa3a0141f2d4"></a>
 ## `model_set_callback`
+
+callback, called after each layer has finished the calculation. this callback must return NN_SUCCESS for continually run the model. otherwise, model will be returned with the ERROR code. this function return NN_LENGTH_ERROR if the callback is already set to other.
 
 ### Arguments
 
@@ -6354,10 +6441,6 @@ Source: [nnom.c:1069](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2
 nnom_status_t model_set_callback ( nnom_model_t * m , nnom_status_t ( * layer_callback ) ( nnom_model_t * m , nnom_layer_t * layer ) )
 ```
 
-callback, called after each layer has finished the calculation. this callback must return NN_SUCCESS for continually run the model. otherwise, model will be returned with the ERROR code. this function return NN_LENGTH_ERROR if the callback is already set to other.
-
-callback, called after each layer has finished the calculation.
-
 **Native result:** `nnom_status_t`.
 
 **Call shape [`model_set_callback`](../ml.lm2#L5640):**
@@ -6365,6 +6448,13 @@ callback, called after each layer has finished the calculation.
 ```lm2
 ml\nnom\model_set_callback(input_m input_layer_callback)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+callback, called after each layer has finished the calculation.
+
+</details>
 
 **C implementation:** [nnom.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1076)
 
@@ -6464,6 +6554,8 @@ Source: [nnom_matrix.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_498bf0d217341b38"></a>
 ## `new_model`
 
+Model APIs create or init a model
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6476,10 +6568,6 @@ Source: [nnom_matrix.h:54](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 nnom_model_t * new_model ( nnom_model_t * m )
 ```
 
-Model APIs create or init a model
-
-when model=NULL, it create a new sequential model
-
 **Native result:** `nnom_model_t *`.
 
 **Call shape [`new_model`](../ml.lm2#L7055):**
@@ -6487,6 +6575,13 @@ when model=NULL, it create a new sequential model
 ```lm2
 ml\nnom\new_model(input_m)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+when model=NULL, it create a new sequential model
+
+</details>
 
 **C implementation:** [nnom.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-271)
 
@@ -6497,6 +6592,8 @@ Source: [nnom.c:270](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 <a id="method-capi_a64702b7b31e4b9e"></a>
 ## `new_tensor`
+
+initialise/create new tensor
 
 ### Arguments
 
@@ -6511,8 +6608,6 @@ Source: [nnom.c:270](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 ```c
 nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num_channel )
 ```
-
-initialise/create new tensor
 
 **Native result:** `nnom_tensor_t *`.
 
@@ -6532,6 +6627,8 @@ Source: [nnom_tensor.c:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_b0bda159d97e663a"></a>
 ## `nnom_alignto`
 
+utils
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6544,8 +6641,6 @@ Source: [nnom_tensor.c:52](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 size_t nnom_alignto ( size_t value , uint32_t alignment )
 ```
-
-utils
 
 **Native result:** `size_t`.
 
@@ -6593,6 +6688,8 @@ Source: [nnom.h:337](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 <a id="method-capi_eccb218bda9e84a6"></a>
 ## `nnom_hook_length`
 
+return the length of the hook lists
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6604,8 +6701,6 @@ Source: [nnom.h:337](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 ```c
 size_t nnom_hook_length ( nnom_layer_hook_t * hook )
 ```
-
-return the length of the hook lists
 
 **Native result:** `size_t`.
 
@@ -6625,6 +6720,8 @@ Source: [nnom.c:470](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 <a id="method-capi_7a49946b58b65c95"></a>
 ## `nnom_io_length`
 
+return the length of the io lists
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6636,8 +6733,6 @@ Source: [nnom.c:470](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 ```c
 size_t nnom_io_length ( nnom_layer_io_t * io )
 ```
-
-return the length of the io lists
 
 **Native result:** `size_t`.
 
@@ -6699,6 +6794,8 @@ Source: [nnom.h:336](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 <a id="method-capi_3074294852097c20"></a>
 ## `nnom_mem`
 
+memory (malloc + memeset 0)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6710,8 +6807,6 @@ Source: [nnom.h:336](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 ```c
 void * nnom_mem ( size_t size )
 ```
-
-memory (malloc + memeset 0)
 
 **Native result:** `void *`.
 
@@ -6731,6 +6826,8 @@ Source: [nnom.h:384](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 <a id="method-capi_efba9a4bb5a511cf"></a>
 ## `nnom_mem_stat`
 
+get how much memory has been taken
+
 ### Arguments
 
 No arguments.
@@ -6740,8 +6837,6 @@ No arguments.
 ```c
 size_t nnom_mem_stat ( void )
 ```
-
-get how much memory has been taken
 
 **Native result:** `size_t`.
 
@@ -6761,6 +6856,8 @@ Source: [nnom.h:387](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 <a id="method-capi_9bb8b97fe73956c4"></a>
 ## `nnom_predict`
 
+-------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6775,7 +6872,16 @@ Source: [nnom.h:387](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob )
 ```
 
--------------------------------
+**Native result:** `nnom_status_t`.
+
+**Call shape [`nnom_predict`](../ml.lm2#L5688):**
+
+```lm2
+ml\nnom\nnom_predict(input_m input_label input_prob)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 stand alone prediction API
 this api test one set of data, return the prediction
@@ -6785,13 +6891,7 @@ return NN_ARGUMENT_ERROR if parameter error
 stand alone prediction API
 this api test one set of data, return the prediction
 
-**Native result:** `nnom_status_t`.
-
-**Call shape [`nnom_predict`](../ml.lm2#L5688):**
-
-```lm2
-ml\nnom\nnom_predict(input_m input_label input_prob)
-```
+</details>
 
 **C implementation:** [nnom_utils.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-258)
 
@@ -6803,6 +6903,8 @@ Source: [nnom_utils.c:256](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_6f2c772ed5a15183"></a>
 ## `nnom_set_static_buf`
 
+local static functions when libc is not available
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6813,8 +6915,6 @@ Source: [nnom_utils.c:256](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 void nnom_set_static_buf ( void * buf , size_t size )
 ```
-
-local static functions when libc is not available
 
 **Native result:** `void`.
 
@@ -6834,6 +6934,8 @@ Source: [nnom.h:333](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 <a id="method-capi_f75e4129521a3dce"></a>
 ## `output_build`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6845,8 +6947,6 @@ Source: [nnom.h:333](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 ```c
 nnom_status_t output_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -6890,6 +6990,8 @@ Source: [nnom_output.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_ecbc3275ff6b24d8"></a>
 ## `output_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6901,8 +7003,6 @@ Source: [nnom_output.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_layer_t * output_s ( const nnom_io_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -6922,6 +7022,8 @@ Source: [nnom_output.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_b25a2c00478f9bf8"></a>
 ## `prediction_create`
 
+create a prediction input model, the buf pointer to the softwmax output (Temporary, this can be extract from model) the size of softmax output (the num of lable) the top k that wants to record.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6936,8 +7038,6 @@ Source: [nnom_output.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction , size_t label_num , size_t top_k_size )
 ```
-
-create a prediction input model, the buf pointer to the softwmax output (Temporary, this can be extract from model) the size of softmax output (the num of lable) the top k that wants to record.
 
 **Native result:** `nnom_predict_t *`.
 
@@ -6957,6 +7057,8 @@ Source: [nnom_utils.c:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_212adfbffe9e46c0"></a>
 ## `prediction_delete`
 
+free all resources
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6966,8 +7068,6 @@ Source: [nnom_utils.c:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 void prediction_delete ( nnom_predict_t * pre )
 ```
-
-free all resources
 
 **Native result:** `void`.
 
@@ -6987,6 +7087,8 @@ Source: [nnom_utils.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_3089477e869b9d37"></a>
 ## `prediction_end`
 
+to mark prediction finished
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6996,8 +7098,6 @@ Source: [nnom_utils.h:63](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 void prediction_end ( nnom_predict_t * pre )
 ```
-
-to mark prediction finished
 
 **Native result:** `void`.
 
@@ -7017,6 +7117,8 @@ Source: [nnom_utils.h:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_184b12dbf19edc84"></a>
 ## `prediction_matrix`
 
+print matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7026,8 +7128,6 @@ Source: [nnom_utils.h:60](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 void prediction_matrix ( nnom_predict_t * pre )
 ```
-
-print matrix
 
 **Native result:** `void`.
 
@@ -7047,6 +7147,8 @@ Source: [nnom_utils.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_9d79686e9c412ecd"></a>
 ## `prediction_run`
 
+after a new data is set in input feed data to prediction input the current label, (range from 0 to total number of label -1) (the current input data should be set by user manully to the input buffer of the model.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7061,8 +7163,6 @@ Source: [nnom_utils.h:66](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint32_t * predict_label , float * prob )
 ```
-
-after a new data is set in input feed data to prediction input the current label, (range from 0 to total number of label -1) (the current input data should be set by user manully to the input buffer of the model.)
 
 **Native result:** `nnom_status_t`.
 
@@ -7082,6 +7182,8 @@ Source: [nnom_utils.c:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 <a id="method-capi_046bd9d5bc5d9112"></a>
 ## `prediction_summary`
 
+this function is to print sumarry
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7091,8 +7193,6 @@ Source: [nnom_utils.c:84](https://github.com/majianjia/nnom/blob/4d1d8fc05999e23
 ```c
 void prediction_summary ( nnom_predict_t * pre )
 ```
-
-this function is to print sumarry
 
 **Native result:** `void`.
 
@@ -7112,6 +7212,8 @@ Source: [nnom_utils.c:226](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_ab902d08ea3043b2"></a>
 ## `prediction_top_k`
 
+print top-k
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7122,10 +7224,6 @@ Source: [nnom_utils.c:226](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 void prediction_top_k ( nnom_predict_t * pre )
 ```
 
-print top-k
-
-top-k
-
 **Native result:** `void`.
 
 **Call shape [`prediction_top_k`](../ml.lm2#L7130):**
@@ -7133,6 +7231,13 @@ top-k
 ```lm2
 ml\nnom\prediction_top_k(input_pre)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+top-k
+
+</details>
 
 **C implementation:** [nnom_utils.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-209)
 
@@ -7198,6 +7303,8 @@ Source: [nnom_reshape.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_ee4259afcffc6d5c"></a>
 ## `reshape_run`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7209,8 +7316,6 @@ Source: [nnom_reshape.h:47](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_status_t reshape_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -7230,6 +7335,8 @@ Source: [nnom_reshape.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_be97084b8b6e6f7e"></a>
 ## `reshape_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7241,8 +7348,6 @@ Source: [nnom_reshape.h:44](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -7352,6 +7457,8 @@ Source: [nnom_rnn.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239c
 <a id="method-capi_3f3e7ecf1eef7dd3"></a>
 ## `rnn_s`
 
+rnn layer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7365,10 +7472,6 @@ Source: [nnom_rnn.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239c
 nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config )
 ```
 
-rnn layer
-
-RNN
-
 **Native result:** `nnom_layer_t *`.
 
 **Call shape [`rnn_s`](../ml.lm2#L5719):**
@@ -7376,6 +7479,13 @@ RNN
 ```lm2
 ml\nnom\rnn_s(input_cell input_config)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+RNN
+
+</details>
 
 **C implementation:** [nnom_rnn.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-27)
 
@@ -7386,6 +7496,8 @@ Source: [nnom_rnn.c:26](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239c
 
 <a id="method-capi_faa7662c5e79e3f4"></a>
 ## `sequencial_compile`
+
+compile as sequencial model
 
 ### Arguments
 
@@ -7399,11 +7511,6 @@ Source: [nnom_rnn.c:26](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239c
 nnom_status_t sequencial_compile ( nnom_model_t * m )
 ```
 
-compile as sequencial model
-
-This is a simplified API for compile models with sequencial model only
-this does not require specified Input / Output layers
-
 **Native result:** `nnom_status_t`.
 
 **Call shape [`sequencial_compile`](../ml.lm2#L7071):**
@@ -7411,6 +7518,14 @@ this does not require specified Input / Output layers
 ```lm2
 ml\nnom\sequencial_compile(input_m)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is a simplified API for compile models with sequencial model only
+this does not require specified Input / Output layers
+
+</details>
 
 **C implementation:** [nnom.c:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-999)
 
@@ -7421,6 +7536,8 @@ Source: [nnom.c:997](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 
 <a id="method-capi_273b1942fcbf1f15"></a>
 ## `shape`
+
+properties
 
 ### Arguments
 
@@ -7435,8 +7552,6 @@ Source: [nnom.c:997](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f
 ```c
 nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )
 ```
-
-properties
 
 **Native result:** `nnom_3d_shape_t`.
 
@@ -7473,6 +7588,8 @@ Source: [nnom_layers.h:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_dc6db9b05e593795"></a>
 ## `shape_size`
 
+nnom_qformat_t qformat(int8_t m, int8_t n);
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7484,8 +7601,6 @@ Source: [nnom_layers.h:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 size_t shape_size ( nnom_3d_shape_t * s )
 ```
-
-nnom_qformat_t qformat(int8_t m, int8_t n);
 
 **Native result:** `size_t`.
 
@@ -7505,6 +7620,8 @@ Source: [nnom_layers.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_7fcc9a41c9868f98"></a>
 ## `simple_cell_build`
 
+the state buffer and computational buffer shape of the cell
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7516,8 +7633,6 @@ Source: [nnom_layers.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )
 ```
-
-the state buffer and computational buffer shape of the cell
 
 **Native result:** `nnom_status_t`.
 
@@ -7567,6 +7682,8 @@ Source: [nnom_simple_cell.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05
 <a id="method-capi_dc6075cbe9470eea"></a>
 ## `simple_cell_run`
 
+def call(self, inputs, states, training=None): prev_output = states[0] if nest.is_sequence(states) else states
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7579,7 +7696,16 @@ Source: [nnom_simple_cell.h:77](https://github.com/majianjia/nnom/blob/4d1d8fc05
 nnom_status_t simple_cell_run ( nnom_rnn_cell_t * cell )
 ```
 
-def call(self, inputs, states, training=None): prev_output = states[0] if nest.is_sequence(states) else states
+**Native result:** `nnom_status_t`.
+
+**Call shape [`simple_cell_run`](../ml.lm2#L7185):**
+
+```lm2
+ml\nnom\simple_cell_run(input_cell)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 h = K.dot(inputs, self.kernel)
 h = K.bias_add(h, self.bias)
@@ -7591,13 +7717,7 @@ output = self.activation(output)
 new_state = [output] if nest.is_sequence(states) else output
 return output, new_state
 
-**Native result:** `nnom_status_t`.
-
-**Call shape [`simple_cell_run`](../ml.lm2#L7185):**
-
-```lm2
-ml\nnom\simple_cell_run(input_cell)
-```
+</details>
 
 **C implementation:** [nnom_simple_cell.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-115)
 
@@ -7608,6 +7728,8 @@ Source: [nnom_simple_cell.c:100](https://github.com/majianjia/nnom/blob/4d1d8fc0
 
 <a id="method-capi_a159e879889e6ce9"></a>
 ## `simple_cell_s`
+
+RNN cells The shape for RNN input is (batch, timestamp, feature), where batch is always 1.
 
 ### Arguments
 
@@ -7621,14 +7743,6 @@ Source: [nnom_simple_cell.c:100](https://github.com/majianjia/nnom/blob/4d1d8fc0
 nnom_rnn_cell_t * simple_cell_s ( const nnom_simple_cell_config_t * config )
 ```
 
-RNN cells The shape for RNN input is (batch, timestamp, feature), where batch is always 1.
-
-SimpleCell
-
-Simple RNN
-unit = output shape
-type of activation
-
 **Native result:** `nnom_rnn_cell_t *`.
 
 **Call shape [`simple_cell_s`](../ml.lm2#L6699):**
@@ -7636,6 +7750,17 @@ type of activation
 ```lm2
 ml\nnom\simple_cell_s(input_config)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+SimpleCell
+
+Simple RNN
+unit = output shape
+type of activation
+
+</details>
 
 **C implementation:** [nnom_simple_cell.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-30)
 
@@ -7677,6 +7802,8 @@ Source: [nnom_softmax.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_a726d091757f257c"></a>
 ## `softmax_run`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7688,8 +7815,6 @@ Source: [nnom_softmax.h:37](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_status_t softmax_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -7709,6 +7834,8 @@ Source: [nnom_softmax.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_894971cd637f7729"></a>
 ## `softmax_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7720,8 +7847,6 @@ Source: [nnom_softmax.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -7860,6 +7985,8 @@ Source: [nnom_matrix.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_d48fceb1a8b718ef"></a>
 ## `sumpool_build`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7871,8 +7998,6 @@ Source: [nnom_matrix.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_status_t sumpool_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -7892,6 +8017,8 @@ Source: [nnom_sumpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_fdc32026d48dbc88"></a>
 ## `sumpool_run`
 
+sum pooling, dynamic change Q format, must be used in the last layer before softmax in current version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7903,8 +8030,6 @@ Source: [nnom_sumpool.h:34](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_status_t sumpool_run ( nnom_layer_t * layer )
 ```
-
-sum pooling, dynamic change Q format, must be used in the last layer before softmax in current version
 
 **Native result:** `nnom_status_t`.
 
@@ -7924,6 +8049,8 @@ Source: [nnom_sumpool.c:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_9ef586fe6bf43d25"></a>
 ## `sumpool_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7935,8 +8062,6 @@ Source: [nnom_sumpool.c:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -7956,6 +8081,8 @@ Source: [nnom_sumpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_ab0516d24f265c71"></a>
 ## `tensor_chw2hwc_q7`
 
+change format from CHW to HWC the shape of the data, input data, output data
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7967,11 +8094,6 @@ Source: [nnom_sumpool.h:38](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 ```
 
-change format from CHW to HWC the shape of the data, input data, output data
-
-only support 3d tensor
-change format from CHW to HWC
-
 **Native result:** `void`.
 
 **Call shape [`tensor_chw2hwc_q7`](../ml.lm2#L7211):**
@@ -7979,6 +8101,14 @@ change format from CHW to HWC
 ```lm2
 ml\nnom\tensor_chw2hwc_q7(input_des input_src)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+only support 3d tensor
+change format from CHW to HWC
+
+</details>
 
 **C implementation:** [nnom_tensor.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-183)
 
@@ -7989,6 +8119,8 @@ Source: [nnom_tensor.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 <a id="method-capi_b0639746a6f726cf"></a>
 ## `tensor_cpy_attr`
+
+this method copy the attributes of a tensor to a new tensor before that, src and des tensor must already have QTYPE and NUM_OF_DIM set. Note, the tensors must have the same lenght. this method wont cpy the memory pointer data (we will assign memory later after building)
 
 ### Arguments
 
@@ -8002,8 +8134,6 @@ Source: [nnom_tensor.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
 ```
-
-this method copy the attributes of a tensor to a new tensor before that, src and des tensor must already have QTYPE and NUM_OF_DIM set. Note, the tensors must have the same lenght. this method wont cpy the memory pointer data (we will assign memory later after building)
 
 **Native result:** `nnom_tensor_t *`.
 
@@ -8053,6 +8183,8 @@ Source: [nnom_tensor.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_3c3cc09a99052b75"></a>
 ## `tensor_hwc2chw_q7`
 
+only support 3d tensor change format from CHW to HWC the shape of the data, input data, output data
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8064,11 +8196,6 @@ Source: [nnom_tensor.h:33](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 ```
 
-only support 3d tensor change format from CHW to HWC the shape of the data, input data, output data
-
-change format from CHW to HWC
-the shape of the data, input data, output data
-
 **Native result:** `void`.
 
 **Call shape [`tensor_hwc2chw_q7`](../ml.lm2#L7218):**
@@ -8076,6 +8203,14 @@ the shape of the data, input data, output data
 ```lm2
 ml\nnom\tensor_hwc2chw_q7(input_des input_src)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+change format from CHW to HWC
+the shape of the data, input data, output data
+
+</details>
 
 **C implementation:** [nnom_tensor.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-162)
 
@@ -8086,6 +8221,8 @@ Source: [nnom_tensor.c:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 
 <a id="method-capi_4038f098f9a3f9d1"></a>
 ## `tensor_set_attr`
+
+set tensor by pointer for tensor with quantized type NNOM_QTYPE_PER_AXIS
 
 ### Arguments
 
@@ -8103,8 +8240,6 @@ Source: [nnom_tensor.c:160](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec_bit , nnom_qformat_param_t * offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
 ```
-
-set tensor by pointer for tensor with quantized type NNOM_QTYPE_PER_AXIS
 
 **Native result:** `nnom_tensor_t *`.
 
@@ -8124,6 +8259,8 @@ Source: [nnom_tensor.c:109](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 <a id="method-capi_de13283095be87dd"></a>
 ## `tensor_set_attr_v`
 
+set tensor by value for tensor with quantized type NNOM_QTYPE_PER_TENSOR
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8140,8 +8277,6 @@ Source: [nnom_tensor.c:109](https://github.com/majianjia/nnom/blob/4d1d8fc05999e
 ```c
 nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec_bit , nnom_qformat_param_t offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
 ```
-
-set tensor by value for tensor with quantized type NNOM_QTYPE_PER_TENSOR
 
 **Native result:** `nnom_tensor_t *`.
 
@@ -8161,6 +8296,8 @@ Source: [nnom_tensor.c:91](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_5cf3220627d37216"></a>
 ## `tensor_size`
 
+tensor size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8172,8 +8309,6 @@ Source: [nnom_tensor.c:91](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 size_t tensor_size ( nnom_tensor_t * t )
 ```
-
-tensor size
 
 **Native result:** `size_t`.
 
@@ -8235,6 +8370,8 @@ Source: [nnom_tensor.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 <a id="method-capi_1046bf3cd132517e"></a>
 ## `upsample_build`
 
+Methods
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8246,8 +8383,6 @@ Source: [nnom_tensor.h:35](https://github.com/majianjia/nnom/blob/4d1d8fc05999e2
 ```c
 nnom_status_t upsample_build ( nnom_layer_t * layer )
 ```
-
-Methods
 
 **Native result:** `nnom_status_t`.
 
@@ -8267,6 +8402,8 @@ Source: [nnom_upsample.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 <a id="method-capi_43c8894fda28ba9b"></a>
 ## `upsample_run`
 
+up sampling, or so called unpooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8278,8 +8415,6 @@ Source: [nnom_upsample.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 ```c
 nnom_status_t upsample_run ( nnom_layer_t * layer )
 ```
-
-up sampling, or so called unpooling
 
 **Native result:** `nnom_status_t`.
 
@@ -8299,6 +8434,8 @@ Source: [nnom_upsample.c:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 <a id="method-capi_c07555b84e2f3e15"></a>
 ## `upsample_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8310,8 +8447,6 @@ Source: [nnom_upsample.c:87](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 ```c
 nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 
@@ -8331,6 +8466,8 @@ Source: [nnom_upsample.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 <a id="method-capi_d461d5fe332ab85e"></a>
 ## `zero_padding_build`
 
+method
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8342,8 +8479,6 @@ Source: [nnom_upsample.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999
 ```c
 nnom_status_t zero_padding_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Native result:** `nnom_status_t`.
 
@@ -8393,6 +8528,8 @@ Source: [nnom_zero_padding.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc0
 <a id="method-capi_7f33310a0587c26f"></a>
 ## `zeropadding_s`
 
+API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8404,8 +8541,6 @@ Source: [nnom_zero_padding.h:48](https://github.com/majianjia/nnom/blob/4d1d8fc0
 ```c
 nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )
 ```
-
-API
 
 **Native result:** `nnom_layer_t *`.
 

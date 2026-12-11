@@ -276,6 +276,31 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\euler_order(input_ord)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Functions:
+  CGLM_INLINE glm_euler_seq glm_euler_order(int newOrder[3]);
+  CGLM_INLINE void glm_euler_angles(mat4 m, vec3 dest);
+  CGLM_INLINE void glm_euler(vec3 angles, mat4 dest);
+  CGLM_INLINE void glm_euler_xyz(vec3 angles, mat4 dest);
+  CGLM_INLINE void glm_euler_zyx(vec3 angles, mat4 dest);
+  CGLM_INLINE void glm_euler_zxy(vec3 angles, mat4 dest);
+  CGLM_INLINE void glm_euler_xzy(vec3 angles, mat4 dest);
+  CGLM_INLINE void glm_euler_yzx(vec3 angles, mat4 dest);
+  CGLM_INLINE void glm_euler_yxz(vec3 angles, mat4 dest);
+  CGLM_INLINE void glm_euler_by_order(vec3         angles,
+  glm_euler_seq ord,
+  mat4         dest);
+  CGLM_INLINE void glm_euler_xyz_quat(vec3 angles, versor dest);
+  CGLM_INLINE void glm_euler_xzy_quat(vec3 angles, versor dest);
+  CGLM_INLINE void glm_euler_yxz_quat(vec3 angles, versor dest);
+  CGLM_INLINE void glm_euler_yzx_quat(vec3 angles, versor dest);
+  CGLM_INLINE void glm_euler_zxy_quat(vec3 angles, versor dest);
+  CGLM_INLINE void glm_euler_zyx_quat(vec3 angles, versor dest);
+
+  </details>
+
   **Implementation in header:** [euler.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Feuler.h&lang=en#line-88)
 
   Source: [euler.h:16](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L16) · [euler.h:88](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/euler.h#L88)
@@ -402,6 +427,28 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\rotate(input_m input_angle input_axis)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **❗️IMPORTANT ❗️**
+
+  If you need to rotate object around itself e.g. center of object or at
+  some point [of object] then `glm_rotate_at()` would be better choice to do so.
+
+  Even if object's model transform is identity, rotation may not be around
+  center of object if object does not lay out at ORIGIN perfectly.
+
+  Using `glm_rotate_at()` with center of bounding shape ( AABB, Sphere ... )
+  would be an easy option to rotate around object if object is not at origin.
+
+  One another option to rotate around itself at any point is `glm_spin()`
+  which is perfect if only rotating around model position is desired e.g. not
+  specific point on model for instance center of geometry or center of mass,
+  again if geometry is not perfectly centered at origin at identity transform,
+  rotation may not be around geometry.
+
+  </details>
+
   **Implementation in header:** [affine-pre.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-236)
 
   Source: [affine-pre.h:209](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L209) · [affine-pre.h:236](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L236)
@@ -492,6 +539,16 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\rotate_atm(input_m input_pivot input_angle input_axis)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this creates rotation matrix, it assumes you don't have a matrix
+
+  this should work faster than glm_rotate_at because it reduces
+  one glm_translate.
+
+  </details>
+
   **Implementation in header:** [affine-pre.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-278)
 
   Source: [affine-pre.h:263](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L263) · [affine-pre.h:278](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-pre.h#L278)
@@ -509,6 +566,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\rotate_make(input_m input_angle input_axis)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  axis will be normalized so you don't need to normalize it
+
+  </details>
 
   **Implementation in header:** [affine.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine.h&lang=en#line-128)
 
@@ -582,6 +646,13 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\rotated(input_m input_angle input_axis)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
+
   **Implementation in header:** [affine-post.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-201)
 
   Source: [affine-post.h:190](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L190) · [affine-post.h:201](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L201)
@@ -599,6 +670,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\rotated2d(input_m input_angle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
 
   **Implementation in header:** [affine2d-post.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=en#line-76)
 
@@ -618,6 +696,13 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\rotated_at(input_m input_pivot input_angle input_axis)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
+
   **Implementation in header:** [affine-post.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-220)
 
   Source: [affine-post.h:207](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L207) · [affine-post.h:220](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L220)
@@ -635,6 +720,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\rotated_x(input_m input_angle input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
 
   **Implementation in header:** [affine-post.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-121)
 
@@ -654,6 +746,13 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\rotated_y(input_m input_angle input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
+
   **Implementation in header:** [affine-post.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-148)
 
   Source: [affine-post.h:136](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L136) · [affine-post.h:148](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L148)
@@ -671,6 +770,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\rotated_z(input_m input_angle input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
 
   **Implementation in header:** [affine-post.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-175)
 
@@ -707,6 +813,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\spinned(input_m input_angle input_axis)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
 
   **Implementation in header:** [affine-post.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-241)
 
@@ -1359,6 +1472,13 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\glms_rotate2d_make(input_angle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  axis will be normalized so you don't need to normalize it
+
+  </details>
+
   **Implementation in header:** [affine2d.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine2d.h&lang=en#line-143)
 
   Source: [affine2d.h:133](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L133) · [affine2d.h:143](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine2d.h#L143)
@@ -1419,6 +1539,16 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\glms_rotate_atm(input_pivot input_angle input_axis)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this creates rotation matrix, it assumes you don't have a matrix
+
+  this should work faster than glm_rotate_at because it reduces
+  one glm_translate.
+
+  </details>
+
   **Implementation in header:** [affine.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=en#line-135)
 
   Source: [affine.h:120](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L120) · [affine.h:135](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine.h#L135)
@@ -1438,6 +1568,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\glms_rotate_make(input_angle input_axis)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  axis will be normalized so you don't need to normalize it
+
+  </details>
 
   **Implementation in header:** [affine.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine.h&lang=en#line-114)
 
@@ -1691,6 +1828,20 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\mul(input_m1 input_m2 input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Matrix format should be:
+  R  R  R  X
+  R  R  R  Y
+  R  R  R  Z
+  0  0  0  W
+
+  this reduces some multiplications. It should be faster than mat4_mul.
+  if you are not sure about matrix format then DON'T use this! use mat4_mul
+
+  </details>
+
   **Implementation in header:** [affine-mat.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-mat.h&lang=en#line-56)
 
   Source: [affine-mat.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L38) · [affine-mat.h:56](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-mat.h#L56)
@@ -1708,6 +1859,20 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\mul_rot(input_m1 input_m2 input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Right Matrix format should be:
+  R  R  R  0
+  R  R  R  0
+  R  R  R  0
+  0  0  0  1
+
+  this reduces some multiplications. It should be faster than mat4_mul.
+  if you are not sure about matrix format then DON'T use this! use mat4_mul
+
+  </details>
 
   **Implementation in header:** [affine-mat.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-mat.h&lang=en#line-116)
 
@@ -1821,6 +1986,20 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\glms_mul(input_m1 input_m2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Matrix format should be:
+  R  R  R  X
+  R  R  R  Y
+  R  R  R  Z
+  0  0  0  W
+
+  this reduces some multiplications. It should be faster than mat4_mul.
+  if you are not sure about matrix format then DON'T use this! use mat4_mul
+
+  </details>
+
   **Implementation in header:** [affine-mat.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-mat.h&lang=en#line-43)
 
   Source: [affine-mat.h:25](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L25) · [affine-mat.h:43](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/struct/affine-mat.h#L43)
@@ -1840,6 +2019,20 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\glms_mul_rot(input_m1 input_m2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Right Matrix format should be:
+  R  R  R  0
+  R  R  R  0
+  R  R  R  0
+  0  0  0  1
+
+  this reduces some multiplications. It should be faster than mat4_mul.
+  if you are not sure about matrix format then DON'T use this! use mat4_mul
+
+  </details>
 
   **Implementation in header:** [affine-mat.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Faffine-mat.h&lang=en#line-67)
 
@@ -2012,6 +2205,13 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\scaled2d(input_m input_v)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
+
   **Implementation in header:** [affine2d-post.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=en#line-102)
 
   Source: [affine2d-post.h:92](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L92) · [affine2d-post.h:102](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L102)
@@ -2029,6 +2229,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\scaled2d_uni(input_m input_s)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
 
   **Implementation in header:** [affine2d-post.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=en#line-122)
 
@@ -2429,6 +2636,13 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\translate2d_to(input_m input_v input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  source matrix will remain same
+
+  </details>
+
   **Implementation in header:** [affine2d.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d.h&lang=en#line-59)
 
   Source: [affine2d.h:47](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L47) · [affine2d.h:59](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d.h#L59)
@@ -2500,6 +2714,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\translate_to(input_m input_v input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  source matrix will remain same
+
+  </details>
 
   **Implementation in header:** [affine-pre.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-pre.h&lang=en#line-75)
 
@@ -2573,6 +2794,13 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\translated(input_m input_v)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
+
   **Implementation in header:** [affine-post.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-44)
 
   Source: [affine-post.h:33](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L33) · [affine-post.h:44](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L44)
@@ -2590,6 +2818,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\translated2d(input_m input_v)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
 
   **Implementation in header:** [affine2d-post.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=en#line-34)
 
@@ -2609,6 +2844,13 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\translated2d_x(input_m input_x)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
+
   **Implementation in header:** [affine2d-post.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=en#line-48)
 
   Source: [affine2d-post.h:38](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L38) · [affine2d-post.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine2d-post.h#L48)
@@ -2626,6 +2868,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\translated2d_y(input_m input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
 
   **Implementation in header:** [affine2d-post.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine2d-post.h&lang=en#line-62)
 
@@ -2645,6 +2894,15 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\translated_to(input_m input_v input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  source matrix will remain same
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
+
   **Implementation in header:** [affine-post.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-62)
 
   Source: [affine-post.h:48](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L48) · [affine-post.h:62](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L62)
@@ -2662,6 +2920,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\translated_x(input_m input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
 
   **Implementation in header:** [affine-post.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-77)
 
@@ -2681,6 +2946,13 @@ Affine transformations and their translation, rotation and scale components.
   math\linear\cglm\translated_y(input_m input_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
+
   **Implementation in header:** [affine-post.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-91)
 
   Source: [affine-post.h:81](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L81) · [affine-post.h:91](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/affine-post.h#L91)
@@ -2698,6 +2970,13 @@ Affine transformations and their translation, rotation and scale components.
   ```lm2
   math\linear\cglm\translated_z(input_m input_z)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  this is POST transform, applies to existing transform as last transform
+
+  </details>
 
   **Implementation in header:** [affine-post.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faffine-post.h&lang=en#line-105)
 

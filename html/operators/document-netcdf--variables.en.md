@@ -156,6 +156,24 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   document\netcdf\netcdf\nc_def_var(input_ncid input_name input_xtype input_ndims input_dimidsp input_varidp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Define a new variable.
+
+  This function adds a new variable to an open netCDF dataset or group.
+  It returns (as an argument) a variable ID, given the netCDF ID,
+  the variable name, the variable type, the number of dimensions, and a
+  list of the dimension IDs.
+
+  nc_def_var_example Example
+
+  Here is an example using nc_def_var to create a variable named rh of
+  type double with three dimensions, time, lat, and lon in a new netCDF
+  dataset named foo.nc:
+
+  </details>
+
   **C implementation:** [dvar.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-216)
 
   Source: [dvar.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L141) · [netcdf.h:1239](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1239)
@@ -201,6 +219,14 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep input_ndimsp input_dimidsp input_nattsp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Here is an example using nc_inq_var() to find out about a variable named
+  rh in an existing netCDF dataset named foo.nc:
+
+  </details>
+
   **C implementation:** [dvarinq.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-124)
 
   Source: [dvarinq.c:68](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L68) · [netcdf.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1246)
@@ -236,6 +262,14 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   ```lm2
   document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Here is an example using nc_inq_varid to find out the ID of a variable
+  named rh in an existing netCDF dataset named foo.nc:
+
+  </details>
 
   **C implementation:** [dvarinq.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-60)
 
@@ -403,6 +437,28 @@ Declare a variable with a name, type and dimension list. Its identifier is then 
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function changes the name of a netCDF variable in an open netCDF
+  file or group. You cannot rename a variable to have the name of any existing
+  variable.
+
+  For classic format, 64-bit offset format, and netCDF-4/HDF5 with
+  classic mode, if the new name is longer than the old name, the netCDF
+  dataset must be in define mode.
+
+  For netCDF-4/HDF5 files, renaming the variable changes the order of
+  the variables in the file. The renamed variable becomes the last
+  variable in the file.
+
+  nc_rename_var_example Example
+
+  Here is an example using nc_rename_var to rename the variable rh to
+  rel_hum in an existing netCDF dataset named foo.nc:
+
+  </details>
 
   **C implementation:** [dvar.c:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-948)
 
@@ -700,6 +756,13 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Not implemented in some dispatch tables
+
+  </details>
+
   **C implementation:** [dnotnc4.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-70)
 
   Source: [dnotnc4.c:57](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dnotnc4.c#L57) · [netcdf_dispatch.h.in:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_dispatch.h.in#L186)
@@ -880,6 +943,25 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function works even if the files are different formats,
+  (for example, one netcdf classic, the other netcdf-4).
+
+  If you're copying into a classic-model file, from a netcdf-4 file,
+  you must be copying a variable of one of the six classic-model
+  types, and similarly for the attributes.
+
+  For large netCDF-3 files, this can be a very inefficient way to
+  copy data from one file to another, because adding a new variable
+  to the target file may require more space in the header and thus
+  result in moving data for other variables in the target file. This
+  is not a problem for netCDF-4 files, which support efficient
+  addition of variables without moving data for other variables.
+
+  </details>
+
   **C implementation:** [dcopy.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=en#line-282)
 
   Source: [dcopy.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcopy.c#L253) · [netcdf.h:1271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1271)
@@ -899,6 +981,13 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompressor input_level input_blocksize input_addshuffle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 4.9.0
+
+  </details>
 
   **C implementation:** [dfilter.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-390)
 
@@ -920,6 +1009,15 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Turn on bzip2 compression for a variable.
+
+  since: 4.9.0
+
+  </details>
+
   **C implementation:** [dfilter.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-238)
 
   Source: [dfilter.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L224) · [netcdf_filter.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L101)
@@ -936,11 +1034,13 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ::NC_EBADID Bad ID.
   ::NC_ENOTNC4 Not a netCDF-4 file.
   ::NC_ELATEDEF This variable has already been the subject of
-  a nc_enddef call.  In netCDF-4 files nc_enddef will be called
+  a nc_enddef call. In netCDF-4 files nc_enddef will be called
   automatically for any data read or write. Once nc_enddef has been
   called after the nc_def_var call for a variable, it is impossible
   to set the chunking for that variable.
-  ::NC_ENOTINDEFINE Not in define mode.  This is returned for
+  ::NC_ENOTINDEFINE Not in define mode.
+
+  This is returned for
   netCDF classic or 64-bit offset files, or for netCDF-4 files, when
   they were created with ::NC_CLASSIC_MODEL flag by nc_create().
   ::NC_EPERM Attempt to create object in read-only file.
@@ -994,6 +1094,49 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_def_var_chunking(input_ncid input_varid input_storage input_chunksizesp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Define storage and, if chunked storage is used, chunking parameters
+  for a variable
+
+  The storage may be set to NC_CONTIGUOUS, NC_COMPACT, or NC_CHUNKED.
+
+  Contiguous storage means the variable is stored as one block of
+  data in the file. This is the default storage.
+
+  Compact storage means the variable is stored in the header record
+  of the file. This can have large performance benefits on HPC system
+  running many processors. Compact storage is only available for
+  variables whose data are 64 KB or less. Attempting to turn on
+  compact storage for a variable that is too large will result in the
+  ::NC_EVARSIZE error.
+
+  Chunked storage means the data are stored as chunks, of
+  user-configurable size. Chunked storage is required for variable
+  with one or more unlimited dimensions, or variable which use
+  compression, or any other filter.
+
+  The total size of a chunk must be less than 4 GiB. That is, the
+  product of all chunksizes and the size of the data (or the size of
+  nc_vlen_t for VLEN types) must be less than 4 GiB.
+
+  This function may only be called after the variable is defined, but
+  before nc_enddef is called. Once the chunking parameters are set for a
+  variable, they cannot be changed.
+
+  nc_def_var_chunking_example Example
+
+  In this example from libsrc4/tst_vars2.c, chunksizes are set with
+  nc_var_def_chunking, and checked with nc_var_inq_chunking.
+
+  note: Scalar variables may have a storage of NC_CONTIGUOUS or
+  NC_COMPACT. Attempts to set chunking on a scalar variable will
+  cause ::NC_EINVAL to be returned. Only non-scalar variables can
+  have chunking.
+
+  </details>
 
   **C implementation:** [dvar.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-732)
 
@@ -1070,6 +1213,78 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_def_var_deflate(input_ncid input_varid input_shuffle input_deflate input_deflate_level)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the zlib compression and shuffle settings for a variable in an
+  netCDF/HDF5 file.
+
+  This function must be called after nc_def_var and before nc_enddef
+  or any functions which writes data to the file.
+
+  Deflation and shuffle are only available for HDF5 files. Attempting
+  to set them on non-HDF5 files will return ::NC_ENOTNC4.
+
+  Deflation and shuffle require chunked data. If this function is
+  called on a variable with contiguous data, then the data is changed
+  to chunked data, with default chunksizes. Use nc_def_var_chunking()
+  to tune performance with user-defined chunksizes.
+
+  If this function is called on a scalar variable, ::NC_EINVAL is
+  returned. Only chunked variables may use filters.
+
+  Zlib compression cannot be used with szip compression. If this
+  function is called on a variable which already has szip compression
+  turned on, ::NC_EINVAL is returned.
+
+  nc_def_var_deflate_example Example
+
+  Here is an example from /examples/C/simple_xy_nc4_wr.c using
+  nc_def_var_deflate to create a variable and then turn on the shuffle
+  filter and compression.
+
+  note: Parallel I/O reads work with compressed data. Parallel I/O
+  writes work with compressed data in netcdf-c-4.7.4 and later
+  releases, using hdf5-1.10.3 and later releases. Using the zlib,
+  shuffle (or any other) filter requires that collective access be
+  used with the variable. Turning on deflate and/or shuffle for a
+  variable in a file opened for parallel I/O will automatically
+  switch the access for that variable to collective access.
+
+  note: The HDF5 manual has this to say about shuffle:
+
+  The shuffle filter de-interlaces a block of data by reordering
+  the bytes. All the bytes from one consistent byte position of
+  each data element are placed together in one block; all bytes
+  from a second consistent byte position of each data element are
+  placed together a second block; etc. For example, given three
+  data elements of a 4-byte datatype stored as 012301230123,
+  shuffling will re-order data as 000111222333. This can be a
+  valuable step in an effective compression algorithm because the
+  bytes in each byte position are often closely related to each
+  other and putting them together can increase the compression
+  ratio.
+
+  As implied above, the primary value of the shuffle filter lies
+  in its coordinated use with a compression filter; it does not
+  provide data compression when used alone. When the shuffle
+  filter is applied to a dataset immediately prior to the use of a
+  compression filter, the compression ratio achieved is often
+  superior to that achieved by the use of a compression filter
+  without the shuffle filter.
+
+  note: The shuffle and deflate flags are ambiguous.
+
+  In most cases, if the shuffle or deflate flag is zero, then it is interpreted
+  to mean that shuffle or deflate should not be set. However, if the variable
+  already has shuffle or deflate turned on, then it is unclear if a flag
+  value of zero means leave the state as it is, or if it means
+  that it should be turned off. Since currently no other filters can be
+  disabled, it is assumed here that a zero value means to leave the
+  state as it is.
+
+  </details>
+
   **C implementation:** [dvar.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-463)
 
   Source: [dvar.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L326) · [netcdf.h:959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L959)
@@ -1127,6 +1342,30 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_def_var_endian(input_ncid input_varid input_endian)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Define endianness of a variable.
+
+  With this function the endianness (i.e. order of bytes in integers) can
+  be changed on a per-variable basis. By default, the endianness is the
+  same as the default endianness of the platform. But with
+  nc_def_var_endianness the endianness can be explicitly set for a
+  variable.
+
+  Warning: this function is only defined if the type of the variable
+  is an atomic integer or float type.
+
+  This function may only be called after the variable is defined, but
+  before nc_enddef is called.
+
+  nc_def_var_endian_example Example
+
+  In this example from libsrc4/tst_vars2.c, a variable is created, and
+  the endianness set to ::NC_ENDIAN_BIG.
+
+  </details>
 
   **C implementation:** [dvar.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-810)
 
@@ -1191,6 +1430,35 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_def_var_fill(input_ncid input_varid input_no_fill input_fill_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the fill value for a variable.
+
+  nc_def_var_fill_example Example
+
+  In this example from libsrc4/tst_vars.c, a variable is defined, and
+  the fill mode turned off. Then nc_inq_fill() is used to check that
+  the setting is correct. Then some data are written to the
+  variable. Since the data that are written do not cover the full
+  extent of the variable, the missing values will just be random. If
+  fill value mode was turned on, the missing values would get the
+  fill value.
+
+  note: For netCDF classic, 64-bit offset, and CDF5 formats, it is
+  allowed (but not good practice) to set the fill value after data
+  have been written to the variable. In this case, unless the
+  variable has been completely specified (without gaps in the data),
+  any existing filled values will not be recognized as fill values by
+  applications reading the data. Best practice is to set the fill
+  value after the variable has been defined, but before any data have
+  been written to that variable. In NetCDF-4 files, this is enforced
+  by the HDF5 library. For netCDF-4 files, an error is returned if
+  the user attempts to set the fill value after writing data to the
+  variable.
+
+  </details>
+
   **C implementation:** [dvar.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-311)
 
   Source: [dvar.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L229) · [netcdf.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L996)
@@ -1212,6 +1480,15 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_nparams input_parms)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Define a new variable filter
+  Assumes HDF5 format using unsigned ints.
+  Only variables with chunked storage can use filters.
+
+  </details>
 
   **C implementation:** [dfilter.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-126)
 
@@ -1240,6 +1517,29 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletcher32)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set checksum for a var.
+
+  This function must be called after nc_def_var and before nc_enddef
+  or any functions which writes data to the file.
+
+  Checksums require chunked data. If this function is called on a
+  variable with contiguous data, then the data is changed to chunked
+  data, with default chunksizes. Use nc_def_var_chunking() to tune
+  performance with user-defined chunksizes.
+
+  note: Parallel I/O reads work with fletcher32 encoded
+  data. Parallel I/O writes work with fletcher32 in netcdf-c-4.7.4
+  and later releases, using hdf5-1.10.2 and later releases. Using the
+  fletcher32 (or any) filter requires that collective access be used
+  with the variable. Turning on fletcher32 for a variable in a file
+  opened for parallel I/O will automatically switch the access for
+  that variable to collective access.
+
+  </details>
 
   **C implementation:** [dvar.c:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-612)
 
@@ -1270,6 +1570,76 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize_mode input_nsd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Turn on quantization for a variable.
+
+  The data are quantized by setting unneeded bits to zeros or ones
+  so that they may compress well. BitGroom sets bits alternately to 1/0,
+  while BitRound and Granular BitRound (GBR) round (more) bits to zeros
+  Quantization is lossy (data are irretrievably altered), and it
+  improves the compression ratio provided by a subsequent lossless
+  compression filter. Quantization alone will not reduce the data size.
+  Lossless compression like zlib must also be used (see nc_def_var_deflate()).
+
+  Producers of large datasets may find that using quantize with
+  compression will result in significant improvement in the final data
+  size.
+
+  A notable feature of all the quantization algorithms is data remain
+  in IEEE754 format afterwards. Therefore quantization algorithms do
+  nothing when data are read.
+
+  Quantization is only available for variables of type NC_FLOAT or
+  NC_DOUBLE. Attempts to set quantization for other variable
+  types return an error (NC_EINVAL).
+
+  Variables that use quantize will have added an attribute with name
+  NC_QUANTIZE_[ALGORITHM_NAME]_ATT_NAME, which will contain the
+  number of significant digits. Users should not delete or change this
+  attribute. This is the only record that quantize has been applied
+  to the data.
+
+  Quantization is not applied to values equal to the value of the
+  _FillValue attribute, if any. If the _FillValue attribute is not
+  set, then quantization is not applied to values matching the
+  default fill value.
+
+  Quantization may be applied to scalar variables.
+
+  When type conversion takes place during a write, then it occurs
+  before quantization is applied. For example, if nc_put_var_double()
+  is called on a variable of type NC_FLOAT, which has quantize
+  turned on, then the data are first converted from double to float,
+  then quantization is applied to the float values.
+
+  As with the deflate settings, quantize settings may only be
+  modified before the first call to nc_enddef(). Once nc_enddef() is
+  called for the file, quantize settings for any variable in the file
+  may not be changed.
+
+  Use of quantization is fully backwards compatible with existing
+  versions and packages that can read compressed netCDF data. A
+  variable which has been quantized is readable to older versions of
+  the netCDF libraries, and to netCDF-Java.
+
+  For more information about quantization and the BitGroom filter,
+  see `quantize`.
+
+  note: Users new to quantization should start with Granular Bit
+  Round, which results in the best compression. The Bit Groom
+  algorithm is not as effective when compressing, but is faster than
+  Granular Bit Round. The Bit Round algorithm accepts a number of
+  bits to maintain, rather than a number of decimal digits, and is
+  provided for users who are already performing some bit-based
+  quantization, and wish to turn this task over to the netCDF
+  library.
+
+  since: 4.9.0
+
+  </details>
+
   **C implementation:** [dvar.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-563)
 
   Source: [dvar.c:471](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L471) · [netcdf.h:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L949)
@@ -1298,6 +1668,38 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask input_pixels_per_block)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set szip compression settings on a variable. Szip is an
+  implementation of the extended-Rice lossless compression algorithm;
+  it is reported to provide fast and effective compression. Szip is
+  only available to netCDF if HDF5 was built with szip support.
+
+  SZIP compression cannot be applied to variables with any
+  user-defined type.
+
+  If zlib compression has already be turned on for a variable, then
+  this function will return ::NC_EINVAL.
+
+  To learn the szip settings for a variable, use nc_inq_var_szip().
+
+  note: The options_mask parameter may be either ::NC_SZIP_EC (entropy
+  coding) or ::NC_SZIP_NN (nearest neighbor):
+  * The entropy coding method is best suited for data that has been
+  processed. The EC method works best for small numbers.
+  * The nearest neighbor coding method preprocesses the data then the
+  applies EC method as above.
+
+  For more information about HDF5 and szip, see
+  https://support.hdfgroup.org/HDF5/doc/RM/RM_H5P.html#Property-SetSzip
+  and
+  https://support.hdfgroup.org/doc_resource/SZIP/index.html.
+
+  since: 4.0.0
+
+  </details>
+
   **C implementation:** [dvar.c:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-868)
 
   Source: [dvar.c:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L818) · [netcdf.h:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L970)
@@ -1317,6 +1719,15 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Turn on Zstandard compression for a variable.
+
+  since: 4.9.0
+
+  </details>
 
   **C implementation:** [dfilter.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-310)
 
@@ -1364,6 +1775,13 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp input_subcompressorp input_levelp input_blocksizep input_addshufflep)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 4.9.0
+
+  </details>
+
   **C implementation:** [dfilter.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-442)
 
   Source: [dfilter.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L419) · [netcdf_filter.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L111)
@@ -1383,6 +1801,13 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp input_levelp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 4.9.0
+
+  </details>
 
   **C implementation:** [dfilter.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-271)
 
@@ -1442,6 +1867,13 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_inq_var_chunking(input_ncid input_varid input_storagep input_chunksizesp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  nc_inq_var_chunking_example Example
+
+  </details>
 
   **C implementation:** [dvarinq.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-466)
 
@@ -1533,6 +1965,14 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_nparams input_params)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find the first filter (if any) associated with a variable.
+  Assumes HDF5 format using unsigned int.
+
+  </details>
+
   **C implementation:** [dfilter.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-167)
 
   Source: [dfilter.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L139) · [netcdf.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1017)
@@ -1557,6 +1997,14 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilters input_filterids)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find the set of filters (if any) associated with a variable.
+  Assumes HDF5 format using unsigned ints.
+
+  </details>
+
   **C implementation:** [dfilter.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-59)
 
   Source: [dfilter.c:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfilter.c#L39) · [netcdf_filter.h:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L84)
@@ -1580,6 +2028,15 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id input_nparams input_params)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find the param info about filter (if any)
+  associated with a variable and with specified id.
+  Assumes HDF5 format using unsigned ints.
+
+  </details>
 
   **C implementation:** [dfilter.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-95)
 
@@ -1624,6 +2081,13 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize_modep input_nsdp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 4.9.0
+
+  </details>
+
   **C implementation:** [dvarinq.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-546)
 
   Source: [dvarinq.c:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvarinq.c#L530) · [netcdf.h:955](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L955)
@@ -1666,6 +2130,13 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilterp input_levelp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 4.9.0
+
+  </details>
 
   **C implementation:** [dfilter.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-348)
 
@@ -1716,6 +2187,28 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_set_var_chunk_cache(input_ncid input_varid input_size input_nelems input_preemption)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Change the cache settings for a chunked variable. This function allows
+  users to control the amount of memory used in the per-variable chunk
+  cache at the HDF5 level. Changing the chunk cache only has effect
+  until the file is closed. Once re-opened, the variable chunk cache
+  returns to its default value.
+
+  Current cache settings for each var may be obtained with
+  nc_get_var_chunk_cache().
+
+  Default values for these settings may be changed for the whole file
+  with nc_set_chunk_cache().
+
+  nc_def_var_chunk_cache_example Example
+
+  In this example from nc_test4/tst_coords.c, a variable is defined, and
+  the chunk cache settings are changed for that variable.
+
+  </details>
 
   **C implementation:** [dvar.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=en#line-1398)
 
@@ -1779,6 +2272,16 @@ Code −49 means `NC_ENOTVAR`. Select an existing variable name before reading d
   ```lm2
   document\netcdf\netcdf\nc_var_par_access(input_ncid input_varid input_par_access)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  nc_var_par_access_example Example
+
+  Here is an example from examples/C/parallel_vara.c which changes
+  the parallel access of a variable and then writes to it.
+
+  </details>
 
   **C implementation:** [dparallel.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-381)
 

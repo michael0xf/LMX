@@ -38,6 +38,13 @@
   audio\dsp\liquid_dsp\liquid_lnbesselif(input__nu input__z)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  log(I_v(z)) : log Модифицированная function Бесселя первого рода
+
+  </details>
+
   **Реализация C:** [math.bessel.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.bessel.c&lang=ru#line-42)
 
   Источник: [math.bessel.c:40](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.bessel.c#L40) · [liquid.h:7827](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7827)
@@ -110,6 +117,13 @@
   audio\dsp\liquid_dsp\liquid_besseli0f(input__z)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  I_0(z): Модифицированная function Бесселя первого рода (нулевой порядок).
+
+  </details>
+
   **Реализация C:** [math.bessel.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.bessel.c&lang=ru#line-117)
 
   Источник: [math.bessel.c:116](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.bessel.c#L116) · [liquid.h:7833](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7833)
@@ -127,6 +141,14 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_MarcumQ1f(input__alpha input__beta)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Q-function Маркума (M=1)
+  TODO : , проверьте это вычисление [Helstrom:1960], [Proakis:2001]
+
+  </details>
 
   **Реализация C:** [math.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=ru#line-87)
 
@@ -146,6 +168,13 @@
   audio\dsp\liquid_dsp\liquid_MarcumQf(input__M input__alpha input__beta)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Q-function Marcum TODO : проверьте это вычисление [Helstrom:1960], [Proakis:2001], [Helstrom:1992]
+
+  </details>
+
   **Реализация C:** [math.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=ru#line-55)
 
   Источник: [math.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/math.c#L51) · [liquid.h:7846](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7846)
@@ -163,6 +192,15 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_Qf(input__z)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  infty Q(z) = 1/sqrt(2 pi) int { exp(-u^2/2) du } z
+
+  Q(z) = (1/2)*(1 - erf(z/sqrt(2)))
+
+  </details>
 
   **Реализация C:** [math.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=ru#line-46)
 
@@ -200,6 +238,13 @@
   audio\dsp\liquid_dsp\liquid_invgauss(input__userdata input__v input__n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  n-мерная обратная function полезности Гаусса (минимум при _v = {1,1,1...}
+
+  </details>
+
   **Реализация C:** [utilities.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Futilities.c&lang=ru#line-55)
 
   Источник: [utilities.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/optim/src/utilities.c#L51) · [liquid.h:10146](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10146)
@@ -217,6 +262,17 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_lngammaf(input__z)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ln( Гамма(z) )
+
+  гамма-function
+
+  liquid_lngammaf() : log( Gamma(z) ) liquid_gammaf() : Gamma(z) liquid_lnlowergammaf() : log( gamma(z,a) ), нижняя неполная liquid_lnuppergammaf() : log( Gamma(z,a) ), верхняя неполная liquid_lowergammaf() : gamma(z,a), нижнее неполное liquid_uppergammaf() : Gamma(z,a), верхнее неполное liquid_factorialf() : z!
+
+  </details>
 
   **Реализация C:** [math.gamma.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.gamma.c&lang=ru#line-43)
 
@@ -286,6 +342,13 @@
   audio\dsp\liquid_dsp\liquid_logger_add_callback(input__q input__callback input__context input__level)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  добавить callback с context
+
+  </details>
+
   **Реализация C — варианты исходников:** [logging.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-461) · [logging.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-732)
 
   Источник: [logging.c:731](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/logging.c#L731) · [liquid.h:431](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L431)
@@ -303,6 +366,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_add_file(input__q input__fid input__level)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  добавить pointer файла, для которого будут добавляться журналы; когда файл закрыт, callback
+
+  </details>
 
   **Реализация C — варианты исходников:** [logging.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-488) · [logging.c:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-739)
 
@@ -322,6 +392,13 @@
   audio\dsp\liquid_dsp\liquid_logger_add_filename(input__q input__filename input__level)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  открыть файл для добавления логов, вернув pointer на file handle (или NULL в случае ошибки); когда файл закрыт, callback перестанет добавляться в файл
+
+  </details>
+
   **Реализация C — варианты исходников:** [logging.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-496) · [logging.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-746)
 
   Источник: [logging.c:744](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/logging.c#L744) · [liquid.h:450](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L450)
@@ -339,6 +416,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_close_file(input__q input__fid)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  закрыть файл и удалить из списка callback
+
+  </details>
 
   **Реализация C — варианты исходников:** [logging.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-512) · [logging.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-755)
 
@@ -425,6 +509,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_get_num_callbacks(input_q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить количество callback, используемых в настоящее время
+
+  </details>
 
   **Реализация C — варианты исходников:** [logging.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-571) · [logging.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-760)
 
@@ -606,6 +697,13 @@
   audio\dsp\liquid_dsp\liquid_logger_set_config(input_q input__config)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить конфигурацию вывода
+
+  </details>
+
   **Реализация C — варианты исходников:** [logging.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-356) · [logging.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-722)
 
   Источник: [logging.c:355](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/logging.c#L355) · [liquid.h:412](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L412)
@@ -623,6 +721,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_logger_set_config_str(input_q input__config)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  настроить object на основе форматирования string
+
+  </details>
 
   **Реализация C:** [logging.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-372)
 
@@ -696,6 +801,13 @@
   audio\dsp\liquid_dsp\liquid_triangular(input__i input__wlen input__n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Треугольное окно
+
+  </details>
+
   **Реализация C:** [windows.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-326)
 
   Источник: [windows.c:325](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L325) · [liquid.h:7943](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7943)
@@ -743,6 +855,13 @@
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислить sinc(x) = sin(pi*x) / (pi*x)
+
+  </details>
 
   **Реализация C:** [math.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.c&lang=ru#line-127)
 
@@ -801,6 +920,14 @@
 
   При вызове `run` получим значение типа `char`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  преобразовать необработанное значение в величину в метрическом масштабе и вернуть префикс единицы измерения
+  пример: 0.01397 -> 13.97  с блоком 'm'
+
+  </details>
+
   **Реализация C:** [utility.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Futility.c&lang=ru#line-60)
 
   Источник: [utility.c:58](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/utility.c#L58) · [liquid.h:11001](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11001)
@@ -837,6 +964,15 @@
   audio\dsp\liquid_dsp\liquid_unwrap_phase(input__theta input__n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  фаза разворачивания array (базовая)
+
+  фаза разворачивания array (базовая)
+
+  </details>
+
   **Реализация C:** [nco.utilities.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.utilities.c&lang=ru#line-38)
 
   Источник: [nco.utilities.c:37](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/nco/src/nco.utilities.c#L37) · [liquid.h:10022](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10022)
@@ -854,6 +990,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_unwrap_phase2(input__theta input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  фаза развертывания array (дополнительно) TODO: проверьте этот method
+
+  </details>
 
   **Реализация C:** [nco.utilities.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.utilities.c&lang=ru#line-50)
 
@@ -881,6 +1024,13 @@
   audio\dsp\liquid_dsp\liquid_factor(input__n input__factors input__num_factors)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислить простые множители числа
+
+  </details>
+
   **Реализация C:** [modular_arithmetic.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=ru#line-55)
 
   Источник: [modular_arithmetic.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/modular_arithmetic.c#L51) · [liquid.h:8192](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8192)
@@ -898,6 +1048,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_factorialf(input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислить _n!
+
+  </details>
 
   **Реализация C:** [math.gamma.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmath.gamma.c&lang=ru#line-155)
 
@@ -946,6 +1103,13 @@
   ```
 
   У 17 всего два положительных делителя, 1 и 17.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  определить, является ли число простым (медленный, простой method) https://en.ikipedia.org/wiki/Primality_test#Pseudocode (спасибо К. Розенбергу за подсказку)
+
+  </details>
 
   **Реализация C:** [modular_arithmetic.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=ru#line-34)
 
@@ -1037,6 +1201,13 @@
   audio\dsp\liquid_dsp\liquid_primitive_root_prime(input__n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  найти наименьший примитивный корень из _n (при условии, что _n — простое число)
+
+  </details>
+
   **Реализация C:** [modular_arithmetic.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=ru#line-167)
 
   Источник: [modular_arithmetic.c:166](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/modular_arithmetic.c#L166) · [liquid.h:8220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8220)
@@ -1072,6 +1243,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_unique_factor(input__n input__factors input__num_factors)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычислить уникальные простые множители числа
+
+  </details>
 
   **Реализация C:** [modular_arithmetic.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fmodular_arithmetic.c&lang=ru#line-84)
 

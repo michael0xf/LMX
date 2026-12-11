@@ -415,6 +415,14 @@ Create a stylesheet, feed its text and signal the end of data. A selection conte
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The returned size will not include the size of interned strings
+  or imported stylesheets.
+
+  </details>
+
   **C implementation:** [stylesheet.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fstylesheet.c&lang=en#line-596)
 
   Source: [stylesheet.c:586](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/stylesheet.c#L586) · [stylesheet.h:161](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/stylesheet.h#L161)
@@ -1504,6 +1512,17 @@ After style selection, computed accessors read resolved properties: sizing, layo
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If available_px is set to a negative number (invalid) then,
+  if the computation would have required a valid available
+  width, it will return CSS_WIDTH_AUTO.
+
+  This will resolve `calc()` expressions to used values.
+
+  </details>
+
   **C implementation:** [computed.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-756)
 
   Source: [computed.h:282](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L282) · [computed.h:298](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L298)
@@ -2175,6 +2194,13 @@ After style selection, computed accessors read resolved properties: sizing, layo
   document\css\libcss\css_computed_format_list_style(input_style input_value input_buffer input_buffer_length input_format_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported interface defined in select.h
+
+  </details>
+
   **C implementation:** [format_list_style.c:1192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fformat_list_style.c&lang=en#line-1192)
 
   Source: [format_list_style.c:1191](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/format_list_style.c#L1191) · [computed.h:92](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L92)
@@ -2323,6 +2349,13 @@ After style selection, computed accessors read resolved properties: sizing, layo
   document\css\libcss\css_computed_style_compose(input_parent input_child input_unit_ctx input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pre: `parent` is a fully composed style (thus has no inherited properties)
+
+  </details>
+
   **C implementation:** [computed.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fcomputed.c&lang=en#line-296)
 
   Source: [computed.c:283](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/computed.c#L283) · [computed.h:82](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/computed.h#L82)
@@ -2410,6 +2443,29 @@ After style selection, computed accessors read resolved properties: sizing, layo
   ```lm2
   document\css\libcss\css_libcss_node_data_handler(input_handler input_action input_pw input_node input_clone_node input_libcss_node_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When a DOM node is deleted, if it has libcss_node_data, call with
+  action CSS_NODE_DELETED, to ensure the libcss_node_data is not leaked.
+  Does not call handler->set_libcss_node_data.
+
+  When a DOM node is modified, if the node has libcss_node_data,
+  call with CSS_NODE_MODIFIED.  This will result in a call to
+  handler->set_libcss_node_data for the node.
+
+  When a DOM node's ancestors are modified, if the node has libcss_node_data,
+  call with CSS_NODE_ANCESTORS_MODIFIED.  This will result in a call to
+  handler->set_libcss_node_data for the node.
+
+  When a DOM node with libcss_node_data is cloned, and its ancestors are
+  also clones, call with CSS_NODE_CLONED.  This will result in a call to
+  handler->set_libcss_node_data for the clone node.
+
+  Exported function documented in public select.h header.
+
+  </details>
 
   **C implementation:** [select.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Fselect.c&lang=en#line-184)
 
@@ -2700,6 +2756,15 @@ A font face describes a font family and its available sources. Unit conversions 
   document\css\libcss\css_font_face_src_get_location(input_src input_location)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The type of location (local or URL) can be gathered from
+  css_font_face_src_location_type, and the format of font (if specified)
+  from css_font_face_src_format.
+
+  </details>
+
   **C implementation:** [font_face.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Ffont_face.c&lang=en#line-194)
 
   Source: [font_face.c:182](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/font_face.c#L182) · [font_face.h:65](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/font_face.h#L65)
@@ -2780,6 +2845,13 @@ A font face describes a font family and its available sources. Unit conversions 
   document\css\libcss\css_unit_font_size_len2pt(input_style input_ctx input_length input_unit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Exported function, documented in libcss/unit.h.
+
+  </details>
+
   **C implementation:** [unit.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-119)
 
   Source: [unit.c:118](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L118) · [unit.h:106](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L106)
@@ -2800,6 +2872,13 @@ A font face describes a font family and its available sources. Unit conversions 
   document\css\libcss\css_unit_len2css_px(input_style input_ctx input_length input_unit)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Exported function, documented in libcss/unit.h.
+
+  </details>
+
   **C implementation:** [unit.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-338)
 
   Source: [unit.c:337](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/src/select/unit.c#L337) · [unit.h:121](https://github.com/netsurf-browser/libcss/blob/0c4f51901a152ae551987aabdb7881c4f55cdc08/include/libcss/unit.h#L121)
@@ -2819,6 +2898,13 @@ A font face describes a font family and its available sources. Unit conversions 
   ```lm2
   document\css\libcss\css_unit_len2device_px(input_style input_ctx input_length input_unit)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Exported function, documented in libcss/unit.h.
+
+  </details>
 
   **C implementation:** [unit.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Fselect%2Funit.c&lang=en#line-358)
 
@@ -2880,6 +2966,13 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
   ```lm2
   document\css\libcss\css_error_to_string(input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convert a LibCSS error code to a string
+
+  </details>
 
   **C implementation:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
@@ -2963,6 +3056,13 @@ libcss numbers use fixed-point representation. Integer or float conversion creat
   ```
 
   Calling `run` yields a `css_fixed` value that another method of the same input type can receive.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Values within 0.5 of F_MAX are rounded down to avoid overflow.
+
+  </details>
 
   **Implementation in header:** [fpmath.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcss%2Finclude%2Flibcss%2Ffpmath.h&lang=en#line-165)
 

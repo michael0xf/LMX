@@ -62,6 +62,16 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   crypto\mbedtls\mbedtls_asn1_free_named_data(input_entry)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is deprecated and will be removed in a
+  future version of the library.
+  Please use mbedtls_asn1_free_named_data_list()
+  or mbedtls_asn1_free_named_data_list_shallow().
+
+  </details>
+
   **C implementation:** [asn1parse.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-420)
 
   Source: [asn1.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L599) · [asn1.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L611)
@@ -186,6 +196,13 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   crypto\mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get a bit string without unused bits
+
+  </details>
+
   **C implementation:** [asn1parse.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-271)
 
   Source: [asn1parse.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L268) · [asn1.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L332)
@@ -291,6 +308,13 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ASN.1 DER decoding routines
+
+  </details>
+
   **C implementation:** [asn1parse.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-28)
 
   Source: [asn1parse.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L25) · [asn1.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L202)
@@ -344,6 +368,28 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   crypto\mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function allocates memory for the sequence elements. You can free
+  the allocated memory with mbedtls_asn1_sequence_free().
+
+  *cur. If the sequence is valid and non-empty, this
+  function sets `cur->buf.tag` to `tag.` This allows
+  callers to distinguish between an empty sequence and
+  a one-element sequence.
+
+  Parses and splits an ASN.1 "SEQUENCE OF <tag>"
+
+  note: On error, this function may return a partial list in `cur.`
+  You must set `cur->next = NULL` before calling this function!
+  Otherwise it is impossible to distinguish a previously non-null
+  pointer from a pointer to an object allocated by this function.
+
+  note: If the sequence is empty, this function does not modify
+
+  </details>
+
   **C implementation:** [asn1parse.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-339)
 
   Source: [asn1parse.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L336) · [asn1.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L354)
@@ -387,6 +433,24 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   crypto\mbedtls\mbedtls_asn1_sequence_free(input_seq)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  There are two common ways to manage the memory used for the representation
+  of a parsed ASN.1 sequence:
+  - Allocate a head node `mbedtls_asn1_sequence *head` with mbedtls_calloc().
+  Pass this node as the `cur` argument to mbedtls_asn1_get_sequence_of().
+  When you have finished processing the sequence,
+  call mbedtls_asn1_sequence_free() on `head`.
+  - Allocate a head node `mbedtls_asn1_sequence *head` in any manner,
+  for example on the stack. Make sure that `head->next == NULL`.
+  Pass `head` as the `cur` argument to mbedtls_asn1_get_sequence_of().
+  When you have finished processing the sequence,
+  call mbedtls_asn1_sequence_free() on `head->cur`,
+  then free `head` itself in the appropriate manner.
+
+  </details>
+
   **C implementation:** [asn1parse.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-293)
 
   Source: [asn1.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L405) · [asn1.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L426)
@@ -397,7 +461,7 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
 
 - [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L22406)
 
-  Create or find a specific named_data entry for writing in a sequence or list based on the OID. If not already in there, a new entry is added to the head of the list. Warning: Destructive behaviour for the val data!
+  Create or find a specific named_data entry for writing in a sequence or list based on the OID. If not already in there, a new entry is added to the head of the list.
 
   **Result:** A pointer to the new / existing entry on success.
   `NULL` if there was a memory allocation error.
@@ -407,6 +471,15 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   ```lm2
   crypto\mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create or find a specific named_data entry for writing in a sequence or list based on the OID. If not already in there, a new entry is added to the head of the list.
+
+  Warning: Destructive behaviour for the val data!
+
+  </details>
 
   **C implementation:** [asn1write.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-376)
 
@@ -437,6 +510,50 @@ Parsing reads a tag and length followed by the value of the corresponding elemen
   ```lm2
   crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function checks that the input is a SEQUENCE of elements that
+  each have a "must" tag, and calls a callback function on the elements
+  that have a "may" tag.
+
+  For example, to validate that the input is a SEQUENCE of `tag1` and call
+  `cb` on each element, use
+  ```
+  mbedtls_asn1_traverse_sequence_of(&p, end, 0xff, tag1, 0, 0, cb, ctx);
+  ```
+
+  To validate that the input is a SEQUENCE of ANY and call `cb` on
+  each element, use
+  ```
+  mbedtls_asn1_traverse_sequence_of(&p, end, 0, 0, 0, 0, cb, ctx);
+  ```
+
+  To validate that the input is a SEQUENCE of CHOICE {NULL, OCTET STRING}
+  and call `cb` on each element that is an OCTET STRING, use
+  ```
+  mbedtls_asn1_traverse_sequence_of(&p, end, 0xfe, 0x04, 0xff, 0x04, cb, ctx);
+  ```
+
+  The callback is called on the elements with a "may" tag from left to
+  right. If the input is not a valid SEQUENCE of elements with a "must" tag,
+  the callback is called on the elements up to the leftmost point where
+  the input is invalid.
+
+  tag_may_val means that any tag will be considered,
+  while a value of `0xFF` for `tag_may_mask` means
+  that all tags with value different from `tag_may_val`
+  will be ignored.
+  cb in case the latter returns a non-zero value.
+
+  Traverse an ASN.1 "SEQUENCE OF <tag>"
+  and call a callback for each entry found.
+
+  warning: This function is still experimental and may change
+  at any time.
+
+  </details>
 
   **C implementation:** [asn1parse.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=en#line-220)
 
@@ -473,6 +590,13 @@ The result is the byte count written or a negative error code. The next call con
   crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-160)
 
   Source: [asn1write.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L138) · [asn1write.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L153)
@@ -493,6 +617,13 @@ The result is the byte count written or a negative error code. The next call con
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
 
   **C implementation:** [asn1write.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-167)
 
@@ -515,6 +646,13 @@ The result is the byte count written or a negative error code. The next call con
   crypto\mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-312)
 
   Source: [asn1write.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L302) · [asn1write.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L316)
@@ -535,6 +673,13 @@ The result is the byte count written or a negative error code. The next call con
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
 
   **C implementation:** [asn1write.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-188)
 
@@ -557,6 +702,13 @@ The result is the byte count written or a negative error code. The next call con
   crypto\mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-231)
 
   Source: [asn1write.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L211) · [asn1write.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L224)
@@ -578,6 +730,13 @@ The result is the byte count written or a negative error code. The next call con
   crypto\mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-262)
 
   Source: [asn1write.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L284) · [asn1write.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L299)
@@ -598,6 +757,13 @@ The result is the byte count written or a negative error code. The next call con
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
 
   **C implementation:** [asn1write.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-226)
 
@@ -632,6 +798,13 @@ The result is the byte count written or a negative error code. The next call con
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-24)
 
   Source: [asn1write.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L41) · [asn1write.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L53)
@@ -652,6 +825,13 @@ The result is the byte count written or a negative error code. The next call con
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
 
   **C implementation:** [asn1write.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-101)
 
@@ -674,6 +854,16 @@ The result is the byte count written or a negative error code. The next call con
   crypto\mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  As stated in RFC 5280 Appendix B, trailing zeroes are
+  omitted when encoding named bitstrings in DER.
+
+  note: This function works backwards within the data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-268)
 
   Source: [asn1write.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L319) · [asn1write.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L336)
@@ -694,6 +884,13 @@ The result is the byte count written or a negative error code. The next call con
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_null(input_p input_start)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
 
   **C implementation:** [asn1write.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-142)
 
@@ -716,6 +913,13 @@ The result is the byte count written or a negative error code. The next call con
   crypto\mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-341)
 
   Source: [asn1write.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L341) · [asn1write.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L355)
@@ -736,6 +940,13 @@ The result is the byte count written or a negative error code. The next call con
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
 
   **C implementation:** [asn1write.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-149)
 
@@ -758,6 +969,13 @@ The result is the byte count written or a negative error code. The next call con
   crypto\mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-255)
 
   Source: [asn1write.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L247) · [asn1write.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L262)
@@ -778,6 +996,13 @@ The result is the byte count written or a negative error code. The next call con
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
 
   **C implementation:** [asn1write.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-82)
 
@@ -800,6 +1025,13 @@ The result is the byte count written or a negative error code. The next call con
   crypto\mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-56)
 
   Source: [asn1write.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L55) · [asn1write.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L67)
@@ -821,6 +1053,13 @@ The result is the byte count written or a negative error code. The next call con
   crypto\mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
+
   **C implementation:** [asn1write.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-236)
 
   Source: [asn1write.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L226) · [asn1write.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L243)
@@ -841,6 +1080,13 @@ The result is the byte count written or a negative error code. The next call con
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function works backwards in data buffer.
+
+  </details>
 
   **C implementation:** [asn1write.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=en#line-249)
 
@@ -880,6 +1126,14 @@ Conversions change the byte representation; the output buffer must hold the enco
   crypto\mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Call this function with *dst = NULL or dlen = 0 to obtain
+  the required buffer size in *olen
+
+  </details>
+
   **C implementation:** [base64.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=en#line-128)
 
   Source: [base64.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L48) · [base64.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L65)
@@ -904,6 +1158,14 @@ Conversions change the byte representation; the output buffer must hold the enco
   ```lm2
   crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Call this function with dlen = 0 to obtain the
+  required buffer size in *olen
+
+  </details>
 
   **C implementation:** [base64.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=en#line-61)
 
@@ -948,6 +1210,13 @@ Conversions change the byte representation; the output buffer must hold the enco
   ```lm2
   crypto\mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the OID for the given x.y.z.... style numeric string
+
+  </details>
 
   **C implementation:** [oid.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-1042)
 
@@ -1081,6 +1350,13 @@ Conversions change the byte representation; the output buffer must hold the enco
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the x.y.z.... style numeric string for the given OID
+
+  </details>
 
   **C implementation:** [oid.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-922)
 
@@ -1300,6 +1576,14 @@ Conversions change the byte representation; the output buffer must hold the enco
   crypto\mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The returned pointer remains valid only until `ctx` is
+  modified or freed.
+
+  </details>
+
   **Implementation in header:** [pem.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=en#line-109)
 
   Source: [pem.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L97) · [pem.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L109)
@@ -1338,6 +1622,20 @@ Conversions change the byte representation; the output buffer must hold the enco
   crypto\mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_pem_read_buffer
+
+  note: Attempts to check password correctness by verifying if
+  the decrypted text starts with an ASN.1 sequence of
+  appropriate length
+
+  note: `mbedtls_pem_free` must be called on PEM context before
+  the PEM context can be reused in another call to
+
+  </details>
+
   **C implementation:** [pem.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=en#line-271)
 
   Source: [pem.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L66) · [pem.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L92)
@@ -1361,6 +1659,18 @@ Conversions change the byte representation; the output buffer must hold the enco
   ```lm2
   crypto\mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: You may pass `NULL` for `buf` and `0` for `buf_len`
+  to request the length of the resulting PEM buffer in
+  `*olen`.
+
+  note: This function may be called with overlapping `der_data`
+  and `buf` buffers.
+
+  </details>
 
   **C implementation:** [pem.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=en#line-501)
 

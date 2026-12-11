@@ -197,6 +197,19 @@ URI задаёт адреса и параметры подключения. На
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_uri_get_option_as_bool --
+
+  Проверяет, задан ли URI parameter 'option' и имеет ли он правильный type (bool).
+
+  Если parameter не задан или имеет недопустимый type, возвращается 'fallback'.
+
+  Примечание: 'option' регистронезависим (case*in*sensitive).
+
+  </details>
+
   **Реализация C:** [mongoc-uri.c:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3336)
 
   Источник: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L159)
@@ -218,6 +231,23 @@ URI задаёт адреса и параметры подключения. На
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_uri_get_option_as_int32 --
+
+  Проверяет, задан ли URI parameter 'option' и имеет ли он правильный type (int32).
+  Специальное значение '0' считается "unset".
+  Это позволяет передавать connection strings вида
+  sprintf("mongodb://localhost/?option=%d", myvalue)
+  и при этом сохранять применение default values.
+
+  Если parameter не задан или имеет недопустимый type, возвращается 'fallback'.
+
+  Примечание: 'option' регистронезависим (case*in*sensitive).
+
+  </details>
 
   **Реализация C:** [mongoc-uri.c:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2974)
 
@@ -241,6 +271,24 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_uri_get_option_as_int64 --
+
+  Проверяет, задан ли URI parameter 'option' и имеет ли он правильный type (int32 или
+  int64).
+  Специальное значение '0' считается "unset".
+  Это позволяет передавать connection strings вида
+  sprintf("mongodb://localhost/?option=%" PRId64, myvalue)
+  и при этом сохранять применение default values.
+
+  Если parameter не задан или имеет недопустимый type, возвращается 'fallback'.
+
+  Примечание: 'option' регистронезависим (case*in*sensitive).
+
+  </details>
+
   **Реализация C:** [mongoc-uri.c:3189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3189)
 
   Источник: [mongoc-uri.c:3165](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3165) · [mongoc-uri.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L156)
@@ -262,6 +310,19 @@ URI задаёт адреса и параметры подключения. На
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_uri_get_option_as_utf8 --
+
+  Проверяет, задана ли URI 'option' и имеет ли она правильный type (utf8).
+
+  Если она не задана или имеет недопустимый type, возвращается 'fallback'.
+
+  Примечание: 'option' — case*in*sensitive (без учёта регистра).
+
+  </details>
 
   **Реализация C:** [mongoc-uri.c:3423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3423)
 
@@ -605,6 +666,27 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_uri_set_option_as_bool --
+
+  Устанавливает URI option 'after the fact'. Позволяет пользователю задавать отдельные
+  URI options без передачи их в составе connection string.
+
+  Разрешена установка только известных options.
+
+  см.: mongoc_uri_option_is_bool ().
+
+  Выполняет обновление опции BSON на месте, если 'option' уже установлен.
+  В противном случае добавляет опцию в конец.
+
+  Примечание. Если 'option' уже установлен и имеет недопустимый type, эта function вернет false.
+
+  примечание: 'option' чувствителен к регистру*в*.
+
+  </details>
+
   **Реализация C:** [mongoc-uri.c:3377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3377)
 
   Источник: [mongoc-uri.c:3351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3351) · [mongoc-uri.h:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L171)
@@ -626,6 +708,27 @@ URI задаёт адреса и параметры подключения. На
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_uri_set_option_as_int32 --
+
+  Устанавливает URI option 'after the fact'. Позволяет пользователю задавать отдельные
+  URI options без передачи их в составе connection string.
+
+  Разрешена установка только известных options.
+
+  см.: mongoc_uri_option_is_int32 ().
+
+  Выполняет обновление опции BSON на месте, если 'option' уже установлен.
+  В противном случае добавляет опцию в конец.
+
+  Примечание. Если 'option' уже установлен и имеет недопустимый type, эта function вернет false.
+
+  примечание: 'option' чувствителен к регистру*в*.
+
+  </details>
 
   **Реализация C:** [mongoc-uri.c:3030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3030)
 
@@ -649,6 +752,27 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_uri_set_option_as_int64 --
+
+  Задаёт URI option 'after the fact'. Позволяет устанавливать отдельные
+  URI options без передачи через connection string.
+
+  Разрешает задавать только известные options.
+
+  см.: mongoc_uri_option_is_int64 ().
+
+  Выполняет обновление опции BSON на месте, если 'option' уже установлен.
+  В противном случае добавляет опцию в конец.
+
+  Примечание. Если 'option' уже установлен и имеет недопустимый type, эта function вернет false.
+
+  примечание: 'option' чувствителен к регистру*в*.
+
+  </details>
+
   **Реализация C:** [mongoc-uri.c:3234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3234)
 
   Источник: [mongoc-uri.c:3208](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3208) · [mongoc-uri.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L168)
@@ -670,6 +794,28 @@ URI задаёт адреса и параметры подключения. На
   ```lm2
   db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_uri_set_option_as_utf8 --
+
+  Задаёт URI option 'after the fact'. Позволяет пользователю задавать отдельные
+  URI options, не передавая их как connection string.
+
+  Разрешено задавать только известный набор options.
+
+  см.: mongoc_uri_option_is_utf8 ().
+
+  Если опция еще не установлена, эта function добавит ее в конец опции bson. Примечание. Если опция уже установлена, все параметры bson будут перезаписаны и будут содержать новое значение option=value (в той же позиции).
+
+  Примечание. Если 'option' уже установлен и имеет недопустимый type, эта function вернет false.
+
+  примечание: 'option' должен иметь действительный код utf8.
+
+  примечание: 'option' чувствителен к регистру*в*.
+
+  </details>
 
   **Реализация C:** [mongoc-uri.c:3468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-3468)
 
@@ -1036,6 +1182,20 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\mongoc_client_destroy(input_client)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_client_destroy --
+
+  Уничтожает mongoc_client_t и освобождает все resources,
+  связанные с client instance.
+
+  Уничтожается.
+
+  --------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [mongoc-client.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1201)
 
   Источник: [mongoc-client.c:1183](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1183) · [mongoc-client.h:176](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L176)
@@ -1104,6 +1264,15 @@ URI задаёт адреса и параметры подключения. На
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_client_get_uri --
+
+  Получает URI, используемый для @client.
+
+  </details>
 
   **Реализация C:** [mongoc-client.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1254)
 
@@ -1365,6 +1534,13 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pre: `*out` должен находиться в состоянии, не являющемся владельцем (например, неинициализирован или инициализирован нулем).
+
+  </details>
+
   **Реализация C:** [service-gcp.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=ru#line-220)
 
   Источник: [service-gcp.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L132) · [service-gcp.h:146](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/service-gcp.h#L146)
@@ -1530,6 +1706,15 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_server_description_compressor_id --
+
+  Получить compressor id, если использование compression было согласовано.
+
+  </details>
+
   **Реализация C:** [mongoc-server-description.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-1096)
 
   Источник: [mongoc-server-description.c:1082](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L1082) · [mongoc-server-description.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L57)
@@ -1555,6 +1740,16 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_server_description_destroy --
+
+  Уничтожает выделенные ресурсы внутри @description и освобождает
+  .
+
+  </details>
+
   **Реализация C:** [mongoc-server-description.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-170)
 
   Источник: [mongoc-server-description.c:153](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L153) · [mongoc-server-description.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L33)
@@ -1576,6 +1771,15 @@ URI задаёт адреса и параметры подключения. На
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_server_description_hello_response --
+
+  Возвращает самый последний response этого сервера на команду "hello".
+
+  </details>
 
   **Реализация C:** [mongoc-server-description.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-388)
 
@@ -1599,6 +1803,15 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\mongoc_server_description_host(input_description)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_server_description_host --
+
+  Вернуть reference на host, связанный с этим server description.
+
+  </details>
+
   **Реализация C:** [mongoc-server-description.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-298)
 
   Источник: [mongoc-server-description.c:284](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L284) · [mongoc-server-description.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L42)
@@ -1620,6 +1833,15 @@ URI задаёт адреса и параметры подключения. На
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_id(input_description)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_server_description_id --
+
+  Получает id этого server.
+
+  </details>
 
   **Реализация C:** [mongoc-server-description.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-279)
 
@@ -1655,6 +1877,17 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_server_description_new_copy --
+
+  Копия server description, которую необходимо уничтожить после использования, либо NULL.
+
+  -------------------------------------------------------------------------
+
+  </details>
+
   **Реализация C:** [mongoc-server-description.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-773)
 
   Источник: [mongoc-server-description.c:763](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L763) · [mongoc-server-description.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L36)
@@ -1677,6 +1910,16 @@ URI задаёт адреса и параметры подключения. На
   db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_server_description_round_trip_time --
+
+  Получить round trip time этого server: измеренную client
+  длительность выполнения команды "hello".
+
+  </details>
+
   **Реализация C:** [mongoc-server-description.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-324)
 
   Источник: [mongoc-server-description.c:309](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L309) · [mongoc-server-description.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L48)
@@ -1698,6 +1941,16 @@ URI задаёт адреса и параметры подключения. На
   ```lm2
   db\document\mongo_c_driver\mongoc_server_description_type(input_description)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_server_description_type --
+
+  Получить type этого server — один из types, определённых в Server
+  Discovery And Monitoring Spec.
+
+  </details>
 
   **Реализация C:** [mongoc-server-description.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-344)
 

@@ -36,6 +36,8 @@ TensorElements:
 <a id="method-capi_e7e7b4bb34eabf47"></a>
 ## `mt_adaptive_avg_pool_2d`
 
+Адаптивная версия среднего пула. Обычно это позволяет использовать любой произвольный входной размер для получения согласованного размера представления промежуточного уровня.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -55,8 +57,6 @@ static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Адаптивная версия среднего пула. Обычно это позволяет использовать любой произвольный входной размер для получения согласованного размера представления промежуточного уровня.
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L316):**
@@ -74,6 +74,8 @@ tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
 
 <a id="method-capi_fc09cdc183d52517"></a>
 ## `mt_add`
+
+Поэлементное сложение
 
 ### Аргументы
 
@@ -93,8 +95,6 @@ static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Поэлементное сложение
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_add`](../tensor.lm2#L727):**
@@ -112,6 +112,8 @@ tensor\mint\mt_add(input_a input_b)
 
 <a id="method-capi_f23a2c432d8b3834"></a>
 ## `mt_affine`
+
+Аффинное преобразование, т. е. matmul(x, w) + b. Тензор b должен иметь одно измерение с длиной конечного измерения результата matmul. Операция сложения будет транслировать b по первому измерению matmul(x, w).
 
 ### Аргументы
 
@@ -132,8 +134,6 @@ static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Аффинное преобразование, т. е. matmul(x, w) + b. Тензор b должен иметь одно измерение с длиной конечного измерения результата matmul. Операция сложения будет транслировать b по первому измерению matmul(x, w).
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_affine`](../tensor.lm2#L909):**
@@ -151,6 +151,8 @@ tensor\mint\mt_affine(input_x input_w input_b)
 
 <a id="method-capi_8766bad795ecbff4"></a>
 ## `mt_avg_pool_2d`
+
+Средний пул
 
 ### Аргументы
 
@@ -172,8 +174,6 @@ static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Средний пул
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_avg_pool_2d`](../tensor.lm2#L338):**
@@ -191,6 +191,8 @@ tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
 
 <a id="method-capi_cb788388ea32c9f6"></a>
 ## `mt_concat`
+
+Объединение нескольких тензоров на определенной оси
 
 ### Аргументы
 
@@ -211,8 +213,6 @@ static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , in
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Объединение нескольких тензоров на определенной оси
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_concat`](../tensor.lm2#L579):**
@@ -230,6 +230,8 @@ tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
 
 <a id="method-capi_6a205b43351af0cb"></a>
 ## `mt_convolve_2d`
+
+Свертка 2d
 
 ### Аргументы
 
@@ -254,8 +256,6 @@ static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_te
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Свертка 2d
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_convolve_2d`](../tensor.lm2#L559):**
@@ -273,6 +273,8 @@ tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input
 
 <a id="method-capi_68f8dd7124abbc89"></a>
 ## `mt_div`
+
+Поэлементное деление
 
 ### Аргументы
 
@@ -292,8 +294,6 @@ static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Поэлементное деление
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_div`](../tensor.lm2#L739):**
@@ -312,6 +312,8 @@ tensor\mint\mt_div(input_a input_b)
 <a id="method-capi_4587ad6c4485d03e"></a>
 ## `mt_exp`
 
+Поэлементное возведение в степень
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -328,8 +330,6 @@ static inline mt_tensor * mt_exp ( mt_tensor * a )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Поэлементное возведение в степень
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -361,6 +361,8 @@ int: hasAddress address != 0
 <a id="method-capi_c17d632f5a0cfc8f"></a>
 ## `mt_global_avg_pool_2d`
 
+Объединение путем взятия среднего значения каждого канала и сведения матрицы каждого канала к одному значению, то есть к среднему значению.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -377,8 +379,6 @@ static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Объединение путем взятия среднего значения каждого канала и сведения матрицы каждого канала к одному значению, то есть к среднему значению.
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -398,6 +398,8 @@ tensor\mint\mt_global_avg_pool_2d(input_x)
 <a id="method-capi_790bfbde82b171bc"></a>
 ## `mt_image_resize`
 
+Изменение размера изображения до определенной цели с использованием билинейной интерполяции
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -416,8 +418,6 @@ static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , 
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Изменение размера изображения до определенной цели с использованием билинейной интерполяции
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -449,6 +449,8 @@ int: hasAddress address != 0
 <a id="method-capi_1a1fc643fdb3f324"></a>
 ## `mt_image_standardize`
 
+Стандартизируйте изображение тензора RGB. И mu, и std должны иметь элементы 3.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -465,8 +467,6 @@ static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * s
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Стандартизируйте изображение тензора RGB. И mu, и std должны иметь элементы 3.
 
 **Нативный результат:** `void`.
 
@@ -485,6 +485,8 @@ tensor\mint\mt_image_standardize(input_t input_mu input_std)
 
 <a id="method-capi_5ddf7975f330e3f5"></a>
 ## `mt_instance_normalize`
+
+Выполнить нормализацию instance
 
 ### Аргументы
 
@@ -505,8 +507,6 @@ static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * sc
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Выполнить нормализацию instance
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -596,6 +596,8 @@ int: hasAddress address != 0
 <a id="method-capi_9c8d1033dfe4b583"></a>
 ## `mt_leaky_relu_inplace`
 
+Дырявое релю
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -611,8 +613,6 @@ static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Дырявое релю
 
 **Нативный результат:** `void`.
 
@@ -631,6 +631,8 @@ tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
 
 <a id="method-capi_b29a051fc5257f8b"></a>
 ## `mt_local_response_norm`
+
+Местная норма реагирования, представленная в статье AlexNet.
 
 ### Аргументы
 
@@ -653,8 +655,6 @@ static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , fl
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Местная норма реагирования, представленная в статье AlexNet.
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_local_response_norm`](../tensor.lm2#L218):**
@@ -673,6 +673,8 @@ tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta inp
 <a id="method-capi_0a4443a4477ca02f"></a>
 ## `mt_matmul`
 
+Умножение матриц. И a, и b должны иметь размеры 2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -690,8 +692,6 @@ static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Умножение матриц. И a, и b должны иметь размеры 2.
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -723,6 +723,8 @@ int: hasAddress address != 0
 <a id="method-capi_e14346718031e20b"></a>
 ## `mt_max`
 
+Найдите максимальные значения по размерам
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -741,8 +743,6 @@ static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims 
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Найдите максимальные значения по размерам
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -774,6 +774,8 @@ int: hasAddress address != 0
 <a id="method-capi_d437989e58b19361"></a>
 ## `mt_maxpool_2d`
 
+Эта function выполняет максимальное объединение 2D на входном тензоре 4D (format NCHW). Он перемещает ядро ​​по входным данным, выбирая максимальное значение в каждом окне.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -794,8 +796,6 @@ static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Эта function выполняет максимальное объединение 2D на входном тензоре 4D (format NCHW). Он перемещает ядро ​​по входным данным, выбирая максимальное значение в каждом окне.
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_maxpool_2d`](../tensor.lm2#L360):**
@@ -813,6 +813,8 @@ tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
 
 <a id="method-capi_51a4568d2922a976"></a>
 ## `mt_mean`
+
+Найдите средние значения по измерениям
 
 ### Аргументы
 
@@ -833,8 +835,6 @@ static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Найдите средние значения по измерениям
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_mean`](../tensor.lm2#L251):**
@@ -852,6 +852,8 @@ tensor\mint\mt_mean(input_input input_axis input_keep_dims)
 
 <a id="method-capi_955e8c53bd63686b"></a>
 ## `mt_min`
+
+Найдите минимальные значения по размерам
 
 ### Аргументы
 
@@ -871,8 +873,6 @@ static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims 
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Найдите минимальные значения по размерам
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -1041,6 +1041,8 @@ tensor\mint\mt_model_set_input(input_model input_name input_t)
 <a id="method-capi_450a7a5d21c3a3c2"></a>
 ## `mt_mul`
 
+Поэлементное умножение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1059,8 +1061,6 @@ static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Поэлементное умножение
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_mul`](../tensor.lm2#L763):**
@@ -1078,6 +1078,8 @@ tensor\mint\mt_mul(input_a input_b)
 
 <a id="method-capi_f06cb40a7ade7d6a"></a>
 ## `mt_reduce`
+
+Общая function сокращения
 
 ### Аргументы
 
@@ -1100,8 +1102,6 @@ static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Общая function сокращения
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_reduce`](../tensor.lm2#L384):**
@@ -1120,6 +1120,8 @@ tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_ke
 <a id="method-capi_2fee9d9ad6b51807"></a>
 ## `mt_relu_inplace`
 
+function активации Relu, версия на месте.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1134,8 +1136,6 @@ static inline void mt_relu_inplace ( mt_tensor * t )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-function активации Relu, версия на месте.
 
 **Нативный результат:** `void`.
 
@@ -1168,6 +1168,8 @@ if: hasItem
 <a id="method-capi_0adfb184da699e0c"></a>
 ## `mt_sigmoid_inplace`
 
+function активации сигмовидной кишки, версия на месте.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1182,8 +1184,6 @@ static inline void mt_sigmoid_inplace ( mt_tensor * t )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-function активации сигмовидной кишки, версия на месте.
 
 **Нативный результат:** `void`.
 
@@ -1203,6 +1203,8 @@ tensor\mint\mt_sigmoid_inplace(input_t)
 <a id="method-capi_629e7060c7e095e7"></a>
 ## `mt_softmax`
 
+софтмакс
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1220,8 +1222,6 @@ static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-софтмакс
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -1241,6 +1241,8 @@ tensor\mint\mt_softmax(input_input input_axis)
 <a id="method-capi_1fa233b5800a3352"></a>
 ## `mt_sub`
 
+Поэлементное вычитание
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1259,8 +1261,6 @@ static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Поэлементное вычитание
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_sub`](../tensor.lm2#L775):**
@@ -1278,6 +1278,8 @@ tensor\mint\mt_sub(input_a input_b)
 
 <a id="method-capi_abcf1e70168650a7"></a>
 ## `mt_sum`
+
+Найдите значения суммы по измерениям
 
 ### Аргументы
 
@@ -1298,8 +1300,6 @@ static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Найдите значения суммы по измерениям
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_sum`](../tensor.lm2#L277):**
@@ -1317,6 +1317,8 @@ tensor\mint\mt_sum(input_input input_axis input_keep_dims)
 
 <a id="method-capi_7b860fe894029519"></a>
 ## `mt_tensor_alloc`
+
+Выделить тензор без инициализации значения
 
 ### Аргументы
 
@@ -1336,8 +1338,6 @@ static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Выделить тензор без инициализации значения
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_tensor_alloc`](../tensor.lm2#L31):**
@@ -1355,6 +1355,8 @@ tensor\mint\mt_tensor_alloc(input_shape input_ndim)
 
 <a id="method-capi_3187fe68c01b575c"></a>
 ## `mt_tensor_alloc_fill`
+
+Выделите тензор и заполните данные постоянным значением
 
 ### Аргументы
 
@@ -1375,8 +1377,6 @@ static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Выделите тензор и заполните данные постоянным значением
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_tensor_alloc_fill`](../tensor.lm2#L63):**
@@ -1394,6 +1394,8 @@ tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
 
 <a id="method-capi_5b685e55776bfcfb"></a>
 ## `mt_tensor_alloc_random`
+
+Выделите тензор и заполните данные случайными значениями в диапазоне от 0 до 1.
 
 ### Аргументы
 
@@ -1413,8 +1415,6 @@ static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Выделите тензор и заполните данные случайными значениями в диапазоне от 0 до 1.
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_tensor_alloc_random`](../tensor.lm2#L43):**
@@ -1432,6 +1432,8 @@ tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
 
 <a id="method-capi_3f49313fce314214"></a>
 ## `mt_tensor_alloc_values`
+
+Выделите тензор и заполните данные указанным array значений.
 
 ### Аргументы
 
@@ -1452,8 +1454,6 @@ static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , floa
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Выделите тензор и заполните данные указанным array значений.
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_tensor_alloc_values`](../tensor.lm2#L83):**
@@ -1472,6 +1472,8 @@ tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
 <a id="method-capi_62bcc0a0d156c544"></a>
 ## `mt_tensor_clone`
 
+Клонировать тензор. Новый тензор будет управлять собственной областью memory для своих данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1488,8 +1490,6 @@ static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Клонировать тензор. Новый тензор будет управлять собственной областью memory для своих данных.
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -1509,6 +1509,8 @@ tensor\mint\mt_tensor_clone(input_t)
 <a id="method-capi_8ec8ab463f0558b0"></a>
 ## `mt_tensor_count_element`
 
+Получить количество элементов тензора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1525,8 +1527,6 @@ static inline int mt_tensor_count_element ( mt_tensor * t )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Получить количество элементов тензора
 
 **Нативный результат:** `int`.
 
@@ -1546,6 +1546,8 @@ tensor\mint\mt_tensor_count_element(input_t)
 <a id="method-capi_d3f80f258667dbd9"></a>
 ## `mt_tensor_debug_info`
 
+Вспомогательная function для печати сводки тензора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1560,8 +1562,6 @@ static inline void mt_tensor_debug_info ( mt_tensor * t )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Вспомогательная function для печати сводки тензора
 
 **Нативный результат:** `void`.
 
@@ -1581,6 +1581,8 @@ tensor\mint\mt_tensor_debug_info(input_t)
 <a id="method-capi_71ba831c07f927f5"></a>
 ## `mt_tensor_free`
 
+Свободный тензор
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1595,8 +1597,6 @@ static inline void mt_tensor_free ( mt_tensor * t )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Свободный тензор
 
 **Нативный результат:** `void`.
 
@@ -1629,6 +1629,8 @@ if: releasePending
 <a id="method-capi_2e17e0f214a978b2"></a>
 ## `mt_tensor_load_image`
 
+Загрузите изображение в виде тензора формы CxHxW. C — количество каналов, H — высота изображения, W — ширина изображения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1645,8 +1647,6 @@ mt_tensor * mt_tensor_load_image ( char * filename )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Загрузите изображение в виде тензора формы CxHxW. C — количество каналов, H — высота изображения, W — ширина изображения.
 
 **Нативный результат:** `mt_tensor *`.
 
@@ -1678,6 +1678,8 @@ int: hasAddress address != 0
 <a id="method-capi_545a72391594ef55"></a>
 ## `mt_tensor_pad`
 
+Эта function дополняет тензор размерами до 4.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1697,10 +1699,6 @@ static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mo
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Эта function дополняет тензор размерами до 4.
-
-constant_val: значение постоянного заполнения (не используется в режиме отражения).
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_tensor_pad`](../tensor.lm2#L483):**
@@ -1708,6 +1706,13 @@ constant_val: значение постоянного заполнения (не
 ```lm2
 tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+constant_val: значение постоянного заполнения (не используется в режиме отражения).
+
+</details>
 
 **Реализация в заголовке:** [mint.h:2271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2271)
 
@@ -1718,6 +1723,8 @@ tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
 
 <a id="method-capi_eb0c11df479e7466"></a>
 ## `mt_tensor_permute_dims`
+
+Основная function перестановки, которая выбирает подходящую реализацию
 
 ### Аргументы
 
@@ -1737,8 +1744,6 @@ static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Основная function перестановки, которая выбирает подходящую реализацию
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_tensor_permute_dims`](../tensor.lm2#L444):**
@@ -1757,6 +1762,8 @@ tensor\mint\mt_tensor_permute_dims(input_t input_dims)
 <a id="method-capi_927be6f2cd9bff60"></a>
 ## `mt_tensor_print`
 
+Распечатать представление тензорного содержимого
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1771,8 +1778,6 @@ static inline void mt_tensor_print ( mt_tensor * t )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Распечатать представление тензорного содержимого
 
 **Нативный результат:** `void`.
 
@@ -1792,6 +1797,8 @@ tensor\mint\mt_tensor_print(input_t)
 <a id="method-capi_73d23ad378630020"></a>
 ## `mt_tensor_reshape_inplace`
 
+Измените форму тензора на месте. Старая и новая форма должны быть совместимыми.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1808,8 +1815,6 @@ static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape ,
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Измените форму тензора на месте. Старая и новая форма должны быть совместимыми.
 
 **Нативный результат:** `void`.
 
@@ -1828,6 +1833,8 @@ tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
 
 <a id="method-capi_ad9ec8914531a3dc"></a>
 ## `mt_tensor_slice`
+
+Тензорный срез
 
 ### Аргументы
 
@@ -1851,8 +1858,6 @@ static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int *
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Тензорный срез
-
 **Нативный результат:** `mt_tensor *`.
 
 **Форма вызова [`mt_tensor_slice`](../tensor.lm2#L509):**
@@ -1870,6 +1875,8 @@ tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_ste
 
 <a id="method-capi_33e9a4129d882ff6"></a>
 ## `mt_tensor_split`
+
+Разбить тензор на части `n_split`
 
 ### Аргументы
 
@@ -1890,8 +1897,6 @@ static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , i
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
 
-Разбить тензор на части `n_split`
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`mt_tensor_split`](../tensor.lm2#L407):**
@@ -1910,6 +1915,8 @@ tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_
 <a id="method-capi_62863910810296d9"></a>
 ## `mt_tensor_squeeze_inplace`
 
+Сжать тензор по заданной оси
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1924,8 +1931,6 @@ static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Сжать тензор по заданной оси
 
 **Нативный результат:** `void`.
 
@@ -1945,6 +1950,8 @@ tensor\mint\mt_tensor_squeeze_inplace(input_t)
 <a id="method-capi_2c4717a9147186af"></a>
 ## `mt_tensor_unsqueeze_inplace`
 
+Разжать по заданной оси
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1960,8 +1967,6 @@ static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-Разжать по заданной оси
 
 **Нативный результат:** `void`.
 
@@ -1980,6 +1985,8 @@ tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
 
 <a id="method-capi_3836ad0fea24b776"></a>
 ## `mt_upsample`
+
+4D-тензор с повышенной дискретизацией (NCHW, пакет изображений). Режим масштабирования 0: ближайший, 1: билинейный.
 
 ### Аргументы
 
@@ -2000,8 +2007,6 @@ static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , floa
 
 - Используйте проверенную сгенерированную версию mint.h из LMX::mint с LMX_MINT_TENSORS_ONLY=1 и сохранённым профилем по умолчанию mt_float=float.
 - Определите MT_IMPLEMENTATION в одной совместимой native единице трансляции; выбранные method должны использовать эту реализацию и её правила связывания (по умолчанию MTDEF означает static inline). LMX::mint — цель INTERFACE, а не скомпилированная библиотека.
-
-4D-тензор с повышенной дискретизацией (NCHW, пакет изображений). Режим масштабирования 0: ближайший, 1: билинейный.
 
 **Нативный результат:** `mt_tensor *`.
 

@@ -51,6 +51,17 @@
   image\gpu\sdl\GetRenderVSync(input_renderer input_vsync)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetRenderVSync
+
+  </details>
+
   **Реализация C:** [SDL_render.c:5905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-5905)
 
   Источник: [SDL_render.h:2789](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2789) · [SDL_render.h:2804](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2804)
@@ -71,6 +82,15 @@
   image\gpu\sdl\QueryGPUFence(input_device input_fence)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:3530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3530)
 
   Источник: [SDL_gpu.h:4479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4479) · [SDL_gpu.h:4490](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4490)
@@ -88,6 +108,17 @@
   ```lm2
   image\gpu\sdl\ReleaseGPUFence(input_device input_fence)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы не должны ссылаться на ограждение после вызова этой function.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:3546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3546)
 
@@ -109,6 +140,21 @@
   image\gpu\sdl\SetRenderVSync(input_renderer input_vsync)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При создании средства визуализации vsync по умолчанию имеет значение SDL_RENDERER_VSYNC_DISABLED.
+
+  parameter `vsync` может быть 1 для синхронизации при каждом вертикальном обновлении, 2 для синхронизации при каждом втором вертикальном обновлении и т. д., SDL_RENDERER_VSYNC_ADAPTIVE для позднего разрыва подкачки (адаптивная vsync) или SDL_RENDERER_VSYNC_DISABLED для отключения. Не каждое значение поддерживается каждым драйвером, поэтому вам следует проверить return value, чтобы узнать, поддерживается ли запрошенный parameter.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRenderVSync
+
+  </details>
+
   **Реализация C:** [SDL_render.c:5865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-5865)
 
   Источник: [SDL_render.h:2761](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2761) · [SDL_render.h:2784](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2784)
@@ -129,6 +175,25 @@
   image\gpu\sdl\SubmitGPUCommandBufferAndAcquireFence(input_command_buffer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы должны освободить это ограждение, когда оно больше не нужно, иначе это приведет к протечке. Недопустимо использовать командный buffer после его вызова.
+
+  Это должно быть вызвано из thread, в котором был получен командный buffer.
+
+  Все команды в отправке гарантированно начнут выполняться до начала выполнения любой команды в последующей отправке.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AcquireGPUCommandBuffer
+  са: SDL_WaitAndAcquireGPUSwapchainTexture
+  са: SDL_AcquireGPUSwapchainTexture
+  са: SDL_SubmitGPUCommandBuffer
+  са: SDL_ReleaseGPUFence
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:3449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3449)
 
   Источник: [SDL_gpu.h:4391](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4391) · [SDL_gpu.h:4415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4415)
@@ -148,6 +213,16 @@
   ```lm2
   image\gpu\sdl\WaitForGPUFences(input_device input_wait_all input_fences input_num_fences)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+  са: SDL_WaitForGPUIdle
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:3506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3506)
 
@@ -182,6 +257,15 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_WaitForGPUFences
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:3497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-3497)
 
@@ -1231,6 +1315,25 @@ Flush отправляет накопленные команды, Finish ожи�
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вам не нужно (и, по сути, не следует) вызывать эту function, если вы не планируете напрямую вызывать OpenGL/Direct3D/Metal/что-то еще, в дополнение к использованию SDL_Renderer.
+
+  Это для очень конкретного случая: если вы используете рендер API SDL и планируете выполнять вызовы OpenGL/D3D/whatever в дополнение к вызовам SDL рендеринга API. Если это применимо, вам следует вызывать эту function между вызовами рендеринга SDL API и низкоуровневого API, который вы используете совместно.
+
+  Во всех остальных случаях вы можете игнорировать эту function.
+
+  Этот вызов заставляет SDL сбрасывать всю ожидающую работу по рендерингу, которую он поставил в очередь, чтобы выполнить позже, в одном пакете, и помечает любое внутреннее кэшированное состояние как недействительное, поэтому позже он снова подготовит все свое состояние с нуля.
+
+  Это означает, что вам не нужно сохранять состояние в коде рендеринга, чтобы защитить рендерер SDL. Однако существует множество произвольных фрагментов состояния Direct3D и OpenGL, которые могут запутать ситуацию; вам следует руководствоваться здравым смыслом и быть готовым внести изменения, если потребуется защитить конкретное состояние.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_render.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-375)
 

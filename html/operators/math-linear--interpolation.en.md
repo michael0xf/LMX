@@ -51,6 +51,19 @@ Interpolation computes a value between specified points or states. Linear varian
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Formula:
+  B(s) = P0*(1-s)^3 + 3*C0*s*(1-s)^2 + 3*C1*s^2*(1-s) + P1*s^3
+
+  similar result using matrix:
+  B(s) = glm_smc(t, GLM_BEZIER_MAT, (vec4){p0, c0, c1, p1})
+
+  glm_eq(glm_smc(...), glm_bezier(...)) should return TRUE
+
+  </details>
+
   **Implementation in header:** [bezier.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbezier.h&lang=en#line-50)
 
   Source: [bezier.h:29](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/bezier.h#L29) · [bezier.h:50](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/bezier.h#L50)
@@ -90,6 +103,20 @@ Interpolation computes a value between specified points or states. Linear varian
   ```lm2
   math\linear\cglm\hermite(input_s input_p0 input_t0 input_t1 input_p1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Formula:
+  H(s) = P0*(2*s^3 - 3*s^2 + 1) + T0*(s^3 - 2*s^2 + s)
+  + P1*(-2*s^3 + 3*s^2) + T1*(s^3 - s^2)
+
+  similar result using matrix:
+  H(s) = glm_smc(t, GLM_HERMITE_MAT, (vec4){p0, p1, c0, c1})
+
+  glm_eq(glm_smc(...), glm_hermite(...)) should return TRUE
+
+  </details>
 
   **Implementation in header:** [bezier.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbezier.h&lang=en#line-84)
 
@@ -1201,6 +1228,13 @@ At half the time it has covered a quarter of the distance, so its position is 25
   math\linear\cglm\lerp(input_from input_to input_t)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  from + t * (to - from)
+
+  </details>
+
   **Implementation in header:** [util.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-217)
 
   Source: [util.h:206](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L206) · [util.h:217](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L217)
@@ -1218,6 +1252,13 @@ At half the time it has covered a quarter of the distance, so its position is 25
   ```lm2
   math\linear\cglm\lerpc(input_from input_to input_t)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  from + t * (to - from)
+
+  </details>
 
   **Implementation in header:** [util.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-232)
 
@@ -1238,6 +1279,19 @@ At half the time it has covered a quarter of the distance, so its position is 25
   ```lm2
   math\linear\cglm\smc(input_s input_m input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function does not encourage you to use SMC,
+  instead it is a helper if you use SMC.
+
+  if you want to specify S as vector then use more generic glm_mat4_rmc() func.
+
+  Example usage:
+  B(s) = glm_smc(s, GLM_BEZIER_MAT, (vec4){p0, c0, c1, p1})
+
+  </details>
 
   **Implementation in header:** [curve.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fcurve.h&lang=en#line-34)
 
@@ -1269,6 +1323,13 @@ At half the time it has covered a quarter of the distance, so its position is 25
 
   At `t = 0.5` the weight is 0.5.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  t^2 * (3-2t)
+
+  </details>
+
   **Implementation in header:** [util.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-264)
 
   Source: [util.h:255](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L255) · [util.h:264](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L264)
@@ -1286,6 +1347,13 @@ At half the time it has covered a quarter of the distance, so its position is 25
   ```lm2
   math\linear\cglm\smoothinterp(input_from input_to input_t)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  from + smoothstep(t) * (to - from)
+
+  </details>
 
   **Implementation in header:** [util.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-296)
 
@@ -1305,6 +1373,13 @@ At half the time it has covered a quarter of the distance, so its position is 25
   math\linear\cglm\smoothinterpc(input_from input_to input_t)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  from + smoothstep(t) * (to - from)
+
+  </details>
+
   **Implementation in header:** [util.h:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-311)
 
   Source: [util.h:300](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L300) · [util.h:311](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/util.h#L311)
@@ -1322,6 +1397,13 @@ At half the time it has covered a quarter of the distance, so its position is 25
   ```lm2
   math\linear\cglm\smoothstep(input_edge0 input_edge1 input_x)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  formula:  t^2 * (3-2t)
+
+  </details>
 
   **Implementation in header:** [util.h:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=en#line-279)
 
@@ -1358,6 +1440,19 @@ At half the time it has covered a quarter of the distance, so its position is 25
   ```lm2
   math\linear\cglm\glms_smc(input_s input_m input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function does not encourage you to use SMC,
+  instead it is a helper if you use SMC.
+
+  if you want to specify S as vector then use more generic glm_mat4_rmc() func.
+
+  Example usage:
+  B(s) = glm_smc(s, GLM_BEZIER_MAT, (vec4){p0, c0, c1, p1})
+
+  </details>
 
   **Implementation in header:** [curve.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcurve.h&lang=en#line-36)
 

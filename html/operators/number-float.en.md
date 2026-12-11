@@ -1167,6 +1167,14 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
   number\float\fp16\fp16_alt_from_fp32_value(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
+  floating-point operations and bitcasts between integer and floating-point variables.
+
+  </details>
+
   **Implementation in header:** [fp16.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-494)
 
   Source: [fp16.h:487](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L487) · [fp16.h:494](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L494)
@@ -1184,6 +1192,13 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
   ```lm2
   number\float\fp16\fp16_alt_to_fp32_bits(input_h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The implementation doesn't use any floating-point operations.
+
+  </details>
 
   **Implementation in header:** [fp16.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-319)
 
@@ -1203,6 +1218,14 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
   number\float\fp16\fp16_alt_to_fp32_value(input_h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
+  floating-point operations and bitcasts between integer and floating-point variables.
+
+  </details>
+
   **Implementation in header:** [fp16.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-392)
 
   Source: [fp16.h:385](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L385) · [fp16.h:392](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L392)
@@ -1221,6 +1244,14 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
   number\float\fp16\fp16_ieee_from_fp32_value(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
+  floating-point operations and bitcasts between integer and floating-point variables.
+
+  </details>
+
   **Implementation in header:** [fp16.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-256)
 
   Source: [fp16.h:249](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L249) · [fp16.h:256](https://github.com/Maratyszcza/FP16/blob/782eea126dc5c755827be751a099eb01826175cf/include/fp16/fp16.h#L256)
@@ -1238,6 +1269,13 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
   ```lm2
   number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The implementation doesn't use any floating-point operations.
+
+  </details>
 
   **Implementation in header:** [fp16.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-33)
 
@@ -1268,6 +1306,14 @@ These operations use explicit binary formats: binary16, binary32, binary64, exte
   ```
 
   The pattern 0x3800 represents 0.5, half of full intensity.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The implementation relies on IEEE-like (no assumption about rounding mode and no operations on denormals)
+  floating-point operations and bitcasts between integer and floating-point variables.
+
+  </details>
 
   **Implementation in header:** [fp16.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=en#line-115)
 

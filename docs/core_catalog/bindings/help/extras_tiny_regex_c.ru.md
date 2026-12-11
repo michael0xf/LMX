@@ -32,6 +32,8 @@ FindRun:
 <a id="method-capi_857e86208a906625"></a>
 ## `re_compile`
 
+Скомпилируйте шаблон string регулярного выражения в array regex_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -43,8 +45,6 @@ FindRun:
 ```c
 re_t re_compile ( const char * pattern )
 ```
-
-Скомпилируйте шаблон string регулярного выражения в array regex_t.
 
 **Нативный результат:** `re_t`.
 
@@ -64,6 +64,8 @@ text\tiny_regex_c\re_compile(input_pattern)
 <a id="method-capi_25f09bf8f4ed9160"></a>
 ## `re_match`
 
+Найдите совпадения с шаблоном txt внутри текста (сначала скомпилируется автоматически).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -78,10 +80,6 @@ text\tiny_regex_c\re_compile(input_pattern)
 int re_match ( const char * pattern , const char * text , int * matchlength )
 ```
 
-Найдите совпадения с шаблоном txt внутри текста (сначала скомпилируется автоматически).
-
-Публичные function:
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`re_match`](../text.lm2#L9589):**
@@ -89,6 +87,13 @@ int re_match ( const char * pattern , const char * text , int * matchlength )
 ```lm2
 text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Публичные function:
+
+</details>
 
 **Реализация C:** [re.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=ru#line-73)
 
@@ -99,6 +104,8 @@ text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 
 <a id="method-capi_c96d28a23380a292"></a>
 ## `re_matchp`
+
+Найдите совпадения скомпилированного шаблона внутри текста.
 
 ### Аргументы
 
@@ -113,8 +120,6 @@ text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 ```c
 int re_matchp ( re_t pattern , const char * text , int * matchlength )
 ```
-
-Найдите совпадения скомпилированного шаблона внутри текста.
 
 **Нативный результат:** `int`.
 

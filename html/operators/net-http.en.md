@@ -56,6 +56,24 @@ Execute advances parsing; state queries read the parsed method or response statu
   net\http\llhttp\llhttp_execute(input_parser input_data input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If any of `llhttp_data_cb` returns errno not equal to `HPE_OK` - the parsing
+  interrupts, and such errno is returned from `llhttp_execute()`. If
+  `HPE_PAUSED` was used as a errno, the execution can be resumed with
+  `llhttp_resume()` call.
+
+  In a special case of CONNECT/Upgrade request/response `HPE_PAUSED_UPGRADE`
+  is returned after fully parsing the request/response. If the user wishes to
+  continue parsing, they need to invoke `llhttp_resume_after_upgrade()`.
+
+  NOTE: if this function ever returns a non-pause type error, it will continue
+  to return the same error upon each successive call up until `llhttp_init()`
+  is called.
+
+  </details>
+
   **C implementation:** [api.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-125)
 
   Source: [llhttp.h:662](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L662) · [llhttp.h:679](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L679)
@@ -161,6 +179,19 @@ These parameters control parser allowances for header and chunked-body formats.
   net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normally `llhttp` would error when `Transfer-Encoding` is present in
+  conjunction with `Content-Length`. This error is important to prevent HTTP
+  request smuggling, but may be less desirable for small number of cases
+  involving legacy servers.
+
+  **Enabling this flag can pose a security issue since you will be exposed to
+  request smuggling attacks. USE WITH CAUTION!**
+
+  </details>
+
   **C implementation:** [api.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-246)
 
   Source: [llhttp.h:783](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L783) · [llhttp.h:795](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L795)
@@ -178,6 +209,23 @@ These parameters control parser allowances for header and chunked-body formats.
   ```lm2
   net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RFC 9110 describes NULL, CR and LF as 'dangerous' and says they MUST be
+  rejected, while other control characters are merely 'invalid' and discouraged,
+  and are explicitly allowed by other standards (e.g. WHATWG Fetch) and
+  in surprisingly common use on the web.
+
+  This flag enables these 'invalid but common' characters, aiming to
+  maximize compatibility without enabling any potentially dangerous scenarios.
+
+  Unlike `llhttp_set_lenient_headers()`, this does NOT enable any other
+  potentially unsafe behaviors (like accepting whitespace before colons
+  or after the start line).
+
+  </details>
 
   **C implementation:** [api.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-319)
 
@@ -197,6 +245,19 @@ These parameters control parser allowances for header and chunked-body formats.
   net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Lenient parsing disables header value token checks, extending llhttp's
+  protocol support to highly non-compliant clients/server. No
+  `HPE_INVALID_HEADER_TOKEN` will be raised for incorrect header values when
+  lenient parsing is "on".
+
+  **Enabling this flag can pose a security issue since you will be exposed to
+  request smuggling attacks. USE WITH CAUTION!**
+
+  </details>
+
   **C implementation:** [api.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-237)
 
   Source: [llhttp.h:769](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L769) · [llhttp.h:780](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L780)
@@ -214,6 +275,18 @@ These parameters control parser allowances for header and chunked-body formats.
   ```lm2
   net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normally `llhttp` would error when after a chunk data a CRLF is missing before
+  starting a new chunk.
+  With this flag the new chunk can start immediately after the previous one.
+
+  **Enabling this flag can pose a security issue since you will be exposed to
+  request smuggling attacks. USE WITH CAUTION!**
+
+  </details>
 
   **C implementation:** [api.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-295)
 
@@ -245,6 +318,18 @@ These parameters control parser allowances for header and chunked-body formats.
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normally `llhttp` would error when after a chunk size is followed by one or more
+  spaces are present instead of a CRLF or `;`.
+  With this flag this check is disabled.
+
+  **Enabling this flag can pose a security issue since you will be exposed to
+  request smuggling attacks. USE WITH CAUTION!**
+
+  </details>
 
   **C implementation:** [api.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-311)
 
@@ -322,6 +407,15 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\http\llhttp\llhttp_init(input_parser input_type input_settings)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: lifetime of `settings` has to be at least the same as the lifetime of
+  the `parser` here. In practice, `settings` has to be either a static
+  variable or be allocated with `malloc`, `new`, etc.
+
+  </details>
 
   **C implementation:** [api.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-33)
 
@@ -447,6 +541,13 @@ Error codes and text describe operation outcomes; capability information helps s
   net\http\llhttp\llhttp_get_error_pos(input_parser)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: this method might be useful for counting the number of parsed bytes.
+
+  </details>
+
   **C implementation:** [api.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-203)
 
   Source: [llhttp.h:749](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L749) · [llhttp.h:755](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L755)
@@ -465,6 +566,14 @@ Error codes and text describe operation outcomes; capability information helps s
   net\http\llhttp\llhttp_get_error_reason(input_parser)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: User callback should set error reason when returning the error. See
+  `llhttp_set_error_reason()` for details.
+
+  </details>
+
   **C implementation:** [api.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-193)
 
   Source: [llhttp.h:733](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L733) · [llhttp.h:739](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L739)
@@ -482,6 +591,13 @@ Error codes and text describe operation outcomes; capability information helps s
   ```lm2
   net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: `HPE_USER` error code might be useful in user callbacks.
+
+  </details>
 
   **C implementation:** [api.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-198)
 
@@ -522,6 +638,16 @@ The parser preserves progress between input chunks and reports parsed message el
 
   Calling `run` yields a `llhttp_errno_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Requests without `Content-Length` and other messages might require treating
+  all incoming bytes as the part of the body, up to the last byte of the
+  connection. This method will invoke `on_message_complete()` callback if the
+  request was terminated safely. Otherwise a error code would be returned.
+
+  </details>
+
   **C implementation:** [api.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-135)
 
   Source: [llhttp.h:681](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L681) · [llhttp.h:690](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L690)
@@ -539,6 +665,14 @@ The parser preserves progress between input chunks and reports parsed message el
   ```lm2
   net\http\llhttp\llhttp_pause(input_parser)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Important: do not call this from user callbacks! User callbacks must return
+  `HPE_PAUSED` if pausing is required.
+
+  </details>
 
   **C implementation:** [api.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-160)
 
@@ -558,6 +692,13 @@ The parser preserves progress between input chunks and reports parsed message el
   net\http\llhttp\llhttp_resume(input_parser)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this only if `llhttp_execute()` returns `HPE_PAUSED`.
+
+  </details>
+
   **C implementation:** [api.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-170)
 
   Source: [llhttp.h:713](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L713) · [llhttp.h:719](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L719)
@@ -575,6 +716,13 @@ The parser preserves progress between input chunks and reports parsed message el
   ```lm2
   net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this only if `llhttp_execute()` returns `HPE_PAUSED_UPGRADE`
+
+  </details>
 
   **C implementation:** [api.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-179)
 
@@ -737,6 +885,18 @@ These settings allow specific deviations from the usual HTTP message format.
   net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normally `llhttp` would error when additional unexpected data is received if the message
+  contains the `Connection` header with `close` value.
+  With this flag the extra data will discarded without throwing an error.
+
+  **Enabling this flag can pose a security issue since you will be exposed to
+  poisoning attacks. USE WITH CAUTION!**
+
+  </details>
+
   **C implementation:** [api.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-279)
 
   Source: [llhttp.h:840](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L840) · [llhttp.h:851](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L851)
@@ -754,6 +914,20 @@ These settings allow specific deviations from the usual HTTP message format.
   ```lm2
   net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normally `llhttp` would error on (in strict mode) or discard (in loose mode)
+  the HTTP request/response after the request/response with `Connection: close`
+  and `Content-Length`. This is important to prevent cache poisoning attacks,
+  but might interact badly with outdated and insecure clients. With this flag
+  the extra request/response will be parsed normally.
+
+  **Enabling this flag can pose a security issue since you will be exposed to
+  poisoning attacks. USE WITH CAUTION!**
+
+  </details>
 
   **C implementation:** [api.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-255)
 
@@ -773,6 +947,18 @@ These settings allow specific deviations from the usual HTTP message format.
   net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normally `llhttp` would error when a LF is not preceded by CR when terminating the
+  request line, the status line, the headers, a chunk header or a chunk data.
+  With this flag only a LF is required to terminate such sections.
+
+  **Enabling this flag can pose a security issue since you will be exposed to
+  request smuggling attacks. USE WITH CAUTION!**
+
+  </details>
+
   **C implementation:** [api.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-303)
 
   Source: [llhttp.h:865](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L865) · [llhttp.h:876](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L876)
@@ -791,6 +977,18 @@ These settings allow specific deviations from the usual HTTP message format.
   net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normally `llhttp` would error when a CR is not followed by LF when terminating the
+  request line, the status line, the headers or a chunk header.
+  With this flag only a CR is required to terminate such sections.
+
+  **Enabling this flag can pose a security issue since you will be exposed to
+  request smuggling attacks. USE WITH CAUTION!**
+
+  </details>
+
   **C implementation:** [api.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-287)
 
   Source: [llhttp.h:853](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L853) · [llhttp.h:863](https://github.com/nodejs/llhttp/blob/816485216511b86459b2e6478190e14c38c14891/include/llhttp.h#L863)
@@ -808,6 +1006,21 @@ These settings allow specific deviations from the usual HTTP message format.
   ```lm2
   net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normally `llhttp` would error when a `Transfer-Encoding` has `chunked` value
+  and another value after it (either in a single header or in multiple
+  headers whose value are internally joined using `, `).
+  This is mandated by the spec to reliably determine request body size and thus
+  avoid request smuggling.
+  With this flag the extra value will be parsed normally.
+
+  **Enabling this flag can pose a security issue since you will be exposed to
+  request smuggling attacks. USE WITH CAUTION!**
+
+  </details>
 
   **C implementation:** [api.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-263)
 
@@ -839,6 +1052,18 @@ These settings allow specific deviations from the usual HTTP message format.
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Normally `llhttp` would error when the HTTP version in the request or status line
+  is not `0.9`, `1.0`, `1.1` or `2.0`.
+  With this flag the invalid value will be parsed normally.
+
+  **Enabling this flag can pose a security issue since you will allow unsupported
+  HTTP versions. USE WITH CAUTION!**
+
+  </details>
 
   **C implementation:** [api.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-271)
 

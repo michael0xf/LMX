@@ -50,6 +50,26 @@
   os\time\sdl\AddTimer(input_interval input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В callback передается текущий интервал таймера и предоставленный пользователем parameter из вызова SDL_AddTimer(), и она должна возвращать следующий интервал таймера. Если значение, возвращаемое callback, равно 0, таймер отменяется и будет удален.
+
+  callback выполняется в отдельном thread и в случае коротких timeout потенциально может быть вызван до возврата этой function.
+
+  Таймеры учитывают время, необходимое для выполнения callback. Например, если callback потребовал 250 мс для выполнения и вернул 1000 (мс), таймер будет ждать только еще 750 мс перед следующей итерацией.
+
+  Время может быть неточным из-за расписания OS. Обязательно запишите текущее время с помощью SDL_GetTicksNS() или SDL_GetPerformanceCounter() на случай, если вашему callback потребуется скорректировать отклонения.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddTimerNS
+  са: SDL_RemoveTimer
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_timer.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-361) · [SDL_timer.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-495)
 
   Источник: [SDL_timer.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L334) · [SDL_timer.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L368)
@@ -70,6 +90,26 @@
   os\time\sdl\AddTimerNS(input_interval input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В callback передается текущий интервал таймера и предоставленный пользователем parameter из вызова SDL_AddTimerNS(), и она должна возвращать следующий интервал таймера. Если значение, возвращаемое callback, равно 0, таймер отменяется и будет удален.
+
+  callback выполняется в отдельном thread и в случае коротких timeout потенциально может быть вызван до возврата этой function.
+
+  Таймеры учитывают время, необходимое для выполнения callback. Например, если callback потребовал для выполнения 250 нс и вернул 1000 (нс), таймер будет ждать только еще 750 нс перед следующей итерацией.
+
+  Время может быть неточным из-за расписания OS. Обязательно запишите текущее время с помощью SDL_GetTicksNS() или SDL_GetPerformanceCounter() на случай, если вашему callback потребуется скорректировать отклонения.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddTimer
+  са: SDL_RemoveTimer
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_timer.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-366) · [SDL_timer.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-500)
 
   Источник: [SDL_timer.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L396) · [SDL_timer.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L430)
@@ -87,6 +127,20 @@
   ```lm2
   os\time\sdl\Delay(input_ms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function ожидает заданное количество миллисекунд перед возвратом. Он ожидает как минимум указанное время, но возможно и дольше из-за планирования OS.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DelayNS
+  са: SDL_DelayPrecise
+
+  </details>
 
   **Реализация C:** [SDL_timer.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-676)
 
@@ -106,6 +160,20 @@
   os\time\sdl\DelayNS(input_ns)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function ожидает заданное количество наносекунд перед возвратом. Он ожидает как минимум указанное время, но возможно и дольше из-за планирования OS.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Delay
+  са: SDL_DelayPrecise
+
+  </details>
+
   **Реализация C:** [SDL_timer.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-681)
 
   Источник: [SDL_timer.h:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L265) · [SDL_timer.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L281)
@@ -123,6 +191,20 @@
   ```lm2
   os\time\sdl\DelayPrecise(input_ns)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function ожидает заданное количество наносекунд перед возвратом. Он попытается подождать как можно ближе к запрошенному времени, при необходимости занят ожиданием, но может вернуться позже из-за расписания OS.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_Delay
+  са: SDL_DelayNS
+
+  </details>
 
   **Реализация C:** [SDL_timer.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-686)
 
@@ -158,7 +240,33 @@
 
   При вызове `run` получим значение типа `Uint64`. Его можно передать следующему методу с таким же типом входа.
 
-  **Реализация C — варианты исходников:** [haiku/SDL_systimer.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fhaiku%2FSDL_systimer.c&lang=ru#line-28) · [n3ds/SDL_systimer.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fn3ds%2FSDL_systimer.c&lang=ru#line-28) · [ps2/SDL_systimer.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fps2%2FSDL_systimer.c&lang=ru#line-32) · [psp/SDL_systimer.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fpsp%2FSDL_systimer.c&lang=ru#line-33) · [unix/SDL_systimer.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Funix%2FSDL_systimer.c&lang=ru#line-87) · [vita/SDL_systimer.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fvita%2FSDL_systimer.c&lang=ru#line-32) · [windows/SDL_systimer.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fwindows%2FSDL_systimer.c&lang=ru#line-27)
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function обычно используется для профилирования.
+
+  Значения счетчика имеют смысл только относительно друг друга. Разности между значениями можно преобразовать во времена с помощью SDL_GetPerformanceFrequency().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPerformanceFrequency
+
+  </details>
+
+  <details>
+  <summary>Реализация C — варианты исходников (7)</summary>
+
+  - [haiku/SDL_systimer.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fhaiku%2FSDL_systimer.c&lang=ru#line-28)
+  - [n3ds/SDL_systimer.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fn3ds%2FSDL_systimer.c&lang=ru#line-28)
+  - [ps2/SDL_systimer.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fps2%2FSDL_systimer.c&lang=ru#line-32)
+  - [psp/SDL_systimer.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fpsp%2FSDL_systimer.c&lang=ru#line-33)
+  - [unix/SDL_systimer.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Funix%2FSDL_systimer.c&lang=ru#line-87)
+  - [vita/SDL_systimer.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fvita%2FSDL_systimer.c&lang=ru#line-32)
+  - [windows/SDL_systimer.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fwindows%2FSDL_systimer.c&lang=ru#line-27)
+
+  </details>
 
   Источник: [SDL_timer.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L215) · [SDL_timer.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L232)
 
@@ -178,7 +286,29 @@
   os\time\sdl\GetPerformanceFrequency()
   ```
 
-  **Реализация C — варианты исходников:** [haiku/SDL_systimer.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fhaiku%2FSDL_systimer.c&lang=ru#line-33) · [n3ds/SDL_systimer.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fn3ds%2FSDL_systimer.c&lang=ru#line-33) · [ps2/SDL_systimer.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fps2%2FSDL_systimer.c&lang=ru#line-37) · [psp/SDL_systimer.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fpsp%2FSDL_systimer.c&lang=ru#line-40) · [unix/SDL_systimer.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Funix%2FSDL_systimer.c&lang=ru#line-120) · [vita/SDL_systimer.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fvita%2FSDL_systimer.c&lang=ru#line-37) · [windows/SDL_systimer.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fwindows%2FSDL_systimer.c&lang=ru#line-35)
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPerformanceCounter
+
+  </details>
+
+  <details>
+  <summary>Реализация C — варианты исходников (7)</summary>
+
+  - [haiku/SDL_systimer.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fhaiku%2FSDL_systimer.c&lang=ru#line-33)
+  - [n3ds/SDL_systimer.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fn3ds%2FSDL_systimer.c&lang=ru#line-33)
+  - [ps2/SDL_systimer.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fps2%2FSDL_systimer.c&lang=ru#line-37)
+  - [psp/SDL_systimer.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fpsp%2FSDL_systimer.c&lang=ru#line-40)
+  - [unix/SDL_systimer.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Funix%2FSDL_systimer.c&lang=ru#line-120)
+  - [vita/SDL_systimer.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fvita%2FSDL_systimer.c&lang=ru#line-37)
+  - [windows/SDL_systimer.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2Fwindows%2FSDL_systimer.c&lang=ru#line-35)
+
+  </details>
 
   Источник: [SDL_timer.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L234) · [SDL_timer.h:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L245)
 
@@ -197,6 +327,17 @@
   ```lm2
   os\time\sdl\GetTicks()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTicksNS
+
+  </details>
 
   **Реализация C:** [SDL_timer.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-658)
 
@@ -218,6 +359,15 @@
   os\time\sdl\GetTicksNS()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_timer.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-640)
 
   Источник: [SDL_timer.h:203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L203) · [SDL_timer.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_timer.h#L213)
@@ -237,6 +387,17 @@
   ```lm2
   os\time\sdl\RemoveTimer(input_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddTimer
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_timer.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-371) · [SDL_timer.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftimer%2FSDL_timer.c&lang=ru#line-505)
 
@@ -326,6 +487,17 @@
   os\time\sdl\DateTimeToTime(input_dt input_ticks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function игнорирует member day_of_week структуры SDL_DateTime, поэтому он может остаться неустановленным.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_time.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-164)
 
   Источник: [SDL_time.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L147) · [SDL_time.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L162)
@@ -360,6 +532,17 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это может быть вызов "slow", который должен запросить операционную систему. Лучше всего запросить это один раз и сохранить результаты. Однако предпочтительные format могут измениться, обычно потому, что пользователь изменил системные настройки за пределами вашей программы.
+
+  thread-safe: эта function не является thread-safe.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_time.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-59)
 
   Источник: [SDL_time.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L94) · [SDL_time.h:113](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L113)
@@ -380,7 +563,26 @@
   os\time\sdl\TimeToDateTime(input_ticks input_dt input_localTime)
   ```
 
-  **Реализация C — варианты исходников:** [n3ds/SDL_systime.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fn3ds%2FSDL_systime.c&lang=ru#line-124) · [ps2/SDL_systime.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fps2%2FSDL_systime.c&lang=ru#line-46) · [psp/SDL_systime.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fpsp%2FSDL_systime.c&lang=ru#line-96) · [unix/SDL_systime.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Funix%2FSDL_systime.c&lang=ru#line-154) · [vita/SDL_systime.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fvita%2FSDL_systime.c&lang=ru#line-101) · [windows/SDL_systime.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fwindows%2FSDL_systime.c&lang=ru#line-111)
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
+  <details>
+  <summary>Реализация C — варианты исходников (6)</summary>
+
+  - [n3ds/SDL_systime.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fn3ds%2FSDL_systime.c&lang=ru#line-124)
+  - [ps2/SDL_systime.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fps2%2FSDL_systime.c&lang=ru#line-46)
+  - [psp/SDL_systime.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fpsp%2FSDL_systime.c&lang=ru#line-96)
+  - [unix/SDL_systime.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Funix%2FSDL_systime.c&lang=ru#line-154)
+  - [vita/SDL_systime.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fvita%2FSDL_systime.c&lang=ru#line-101)
+  - [windows/SDL_systime.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fwindows%2FSDL_systime.c&lang=ru#line-111)
+
+  </details>
 
   Источник: [SDL_time.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L129) · [SDL_time.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L145)
 
@@ -438,6 +640,15 @@
   os\time\apr_util\date_parse_http(input_date)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вс, 06 ноя 1994 08:49:37 GMT  ; RFC 822, обновлено RFC 1123
+  воскресенье, 06-ноябрь-94 08:49:37 GMT ; RFC 850, устарело RFC 1036
+  Sun ноя 6 08:49:37 1994       ; ANSI C's asctime() format
+
+  </details>
+
   **Реализация C:** [apr_date.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-145)
 
   Источник: [apr_date.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L62) · [apr_date.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_date.h#L73)
@@ -457,6 +668,20 @@
   ```lm2
   os\time\apr_util\date_parse_rfc(input_date)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Известная почтовая программа (или плакат, если почтовая программа неизвестна), которую видели в дикой природе, включена в неизвестные format.
+
+  Воскресенье, 06 ноябрь 1994 08:49:37 GMT  ; RFC 822, Обновлено RFC 1123
+  Воскресенье, 06-ноябрь-94 08:49:37 GMT ; RFC 850, устарело RFC 1036
+  Sun Nov 6 08:49:37 1994       ; ANSI C format asctime() Sun, 6 ноя 1994 08:49:37 GMT   ; RFC 822, обновлен RFC 1123
+  Вс, 06 ноя 94 08:49:37 GMT    ; RFC 822
+  Вс, 6 ноя 94 08:49:37 GMT     ; RFC 822
+  Вс, 06 ноя 94 08:49 GMT       ; Unknown [drtr\@ast.cam.ac.uk] Вс, 6 ноя 94 08:49 GMT        ; Unknown [drtr\@ast.cam.ac.uk] Вс, 06 ноя 94 8:49:37 GMT     ; Unknown [Elm 70.85] Вс, 6 ноя 94 8:49:37 GMT      ; Неизвестно [Вяз 70.85]
+
+  </details>
 
   **Реализация C:** [apr_date.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_date.c&lang=ru#line-319)
 
@@ -578,7 +803,26 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-  **Реализация C — варианты исходников:** [n3ds/SDL_systime.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fn3ds%2FSDL_systime.c&lang=ru#line-109) · [ps2/SDL_systime.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fps2%2FSDL_systime.c&lang=ru#line-35) · [psp/SDL_systime.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fpsp%2FSDL_systime.c&lang=ru#line-68) · [unix/SDL_systime.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Funix%2FSDL_systime.c&lang=ru#line-102) · [vita/SDL_systime.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fvita%2FSDL_systime.c&lang=ru#line-74) · [windows/SDL_systime.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fwindows%2FSDL_systime.c&lang=ru#line-78)
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
+  <details>
+  <summary>Реализация C — варианты исходников (6)</summary>
+
+  - [n3ds/SDL_systime.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fn3ds%2FSDL_systime.c&lang=ru#line-109)
+  - [ps2/SDL_systime.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fps2%2FSDL_systime.c&lang=ru#line-35)
+  - [psp/SDL_systime.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fpsp%2FSDL_systime.c&lang=ru#line-68)
+  - [unix/SDL_systime.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Funix%2FSDL_systime.c&lang=ru#line-102)
+  - [vita/SDL_systime.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fvita%2FSDL_systime.c&lang=ru#line-74)
+  - [windows/SDL_systime.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2Fwindows%2FSDL_systime.c&lang=ru#line-78)
+
+  </details>
 
   Источник: [SDL_time.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L115) · [SDL_time.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L127)
 
@@ -597,6 +841,15 @@
   ```lm2
   os\time\sdl\GetDayOfWeek(input_year input_month input_day)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_time.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-115)
 
@@ -618,6 +871,15 @@
   os\time\sdl\GetDayOfYear(input_year input_month input_day)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_time.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-98)
 
   Источник: [SDL_time.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L213) · [SDL_time.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L226)
@@ -637,6 +899,15 @@
   ```lm2
   os\time\sdl\GetDaysInMonth(input_year input_month)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_time.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-74)
 
@@ -658,6 +929,17 @@
   os\time\sdl\TimeFromWindows(input_dwLowDateTime input_dwHighDateTime)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function принимает два битовых значения 32 structure FILETIME в качестве parameter.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_time.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-210)
 
   Источник: [SDL_time.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L182) · [SDL_time.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L197)
@@ -676,6 +958,17 @@
   os\time\sdl\TimeToWindows(input_ticks input_dwLowDateTime input_dwHighDateTime)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function заполняет два битовых значения 32 structure FILETIME.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_time.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftime%2FSDL_time.c&lang=ru#line-194)
 
   Источник: [SDL_time.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L164) · [SDL_time.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_time.h#L180)
@@ -693,6 +986,13 @@
   ```lm2
   os\time\apr\sleep(input_t)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: может спать дольше указанного времени.
+
+  </details>
 
   **Реализация C — варианты исходников:** [unix/time.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=ru#line-237) · [win32/time.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=ru#line-312)
 

@@ -42,6 +42,19 @@
   audio\sdl\ConvertAudioSamples(input_src_spec input_src_data input_src_len input_dst_spec input_dst_data input_dst_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function предназначена для удобного преобразования всего объёма аудиоданных за один вызов. Не используйте её для изменения частоты дискретизации отдельных блоков: на границах блоков возникнут звуковые артефакты. Для преобразования аудио небольшими порциями используйте SDL_AudioStream, рассчитанный на такую работу.
+
+  При каждом вызове function создаёт и уничтожает SDL_AudioStream. Поэтому при многократном преобразовании она менее эффективна, чем прямое использование одного SDL_AudioStream.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_audiocvt.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audiocvt.c&lang=ru#line-1541)
 
   Источник: [SDL_audio.h:2316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2316) · [SDL_audio.h:2344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2344)
@@ -61,6 +74,15 @@
   ```lm2
   audio\sdl\GetAudioFormatName(input_format)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_audio.c:2373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2373)
 
@@ -97,6 +119,17 @@
 
   Функция возвращает 128, середину диапазона от 0 до 255. Этот байт соответствует нулевой амплитуде.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Значение, возвращаемое этой function, можно использовать в качестве второго argument memset (or SDL_memset), чтобы установить тишину аудиобуфера в определенном format.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_audio.c:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2392)
 
   Источник: [SDL_audio.h:2359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2359) · [SDL_audio.h:2373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2373)
@@ -114,6 +147,15 @@
   ```lm2
   audio\miniaudio\ma_convert_frames(input_pOut input_frameCountOut input_formatOut input_channelsOut input_sampleRateOut input_pIn input_frameCountIn input_formatIn input_channelsIn input_sampleRateIn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  return value 0 указывает на ошибку.
+
+  Эта function полезна для одноразовых массовых преобразований, но если вы передаете данные в потоковом режиме, вместо этого вам следует использовать API-интерфейсы ma_data_converter.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:58238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58238)
 
@@ -474,6 +516,15 @@
   ```lm2
   audio\miniaudio\ma_get_bytes_per_sample(input_format)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот API эффективен и реализован с использованием таблицы поиска.
+
+  Безопасность резьбы: SAFE. Этот API является чистым.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:59307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-59307)
 
@@ -883,6 +934,15 @@
   audio\miniaudio\ma_pcm_u8_to_s16(input_pOut input_pIn input_count input_ditherMode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразование format
+
+  ****************************************************************************************************************************************************
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:45347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45347)
 
   Источник: [miniaudio.h:5667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5667) · [miniaudio.h:5672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5672)
@@ -932,6 +992,14 @@
   ```lm2
   audio\miniaudio\ma_silence_pcm_frames(input_p input_frameCount input_format input_channels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечания
+  ------- Для всех format, кроме `ma_format_u8`, output buffer будет заполнен 0. Для `ma_format_u8` он будет заполнен 128. Причина этого в том, что для целей микширования имеет смысл инициализировать его центральной точкой.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:44792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44792)
 
@@ -1110,6 +1178,13 @@
   audio\miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buffer карты входных и выходных каналов должны иметь емкость не менее `channels`.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:58029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58029)
 
   Источник: [miniaudio.h:5737](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5737) · [miniaudio.h:5742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5742)
@@ -1127,6 +1202,13 @@
   ```lm2
   audio\miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut input_pIn input_channels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  output buffer должен иметь емкость не менее `channels`. Если не NULL, карта входных каналов также должна иметь емкость не менее `channels`.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:58036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58036)
 
@@ -1146,6 +1228,13 @@
   audio\miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount input_channelIndex)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter pChannelMap может иметь значение null, и в этом случае будет использоваться карта каналов miniaudio по умолчанию.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:57279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57279)
 
   Источник: [miniaudio.h:5716](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5716) · [miniaudio.h:5721](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5721)
@@ -1163,6 +1252,13 @@
   ```lm2
   audio\miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если где-либо указана пустая карта каналов, это означает, что следует использовать собственную карту каналов.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:57292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-57292)
 
@@ -1182,6 +1278,13 @@
   audio\miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pChannelMap input_channelMapCap input_channels)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buffer карты выходного канала должен иметь емкость не менее `channelMapCap`.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:58010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58010)
 
   Источник: [miniaudio.h:5730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5730) · [miniaudio.h:5735](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5735)
@@ -1199,6 +1302,13 @@
   ```lm2
   audio\miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buffer карты каналов должен иметь емкость не менее `channels`.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:58086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58086)
 
@@ -1218,6 +1328,15 @@
   audio\miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB input_channels)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это предполагает, что количество каналов у них одинаковое.
+
+  Оба buffer карты каналов должны иметь емкость не менее `channels`.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:58069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58069)
 
   Источник: [miniaudio.h:5766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5766) · [miniaudio.h:5773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5773)
@@ -1236,6 +1355,19 @@
   audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пустая карта каналов действительна (все каналы установлены на MA_CHANNEL_NONE). Способ обработки пустой карты каналов зависит от context, но обычно рассматривается как сквозная передача.
+
+  Неверные карты каналов:
+  - Карта каналов без каналов
+  - Карта каналов с более чем одним каналом и моноканалом
+
+  buffer карты каналов должен иметь емкость не менее `channels`.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:58049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58049)
 
   Источник: [miniaudio.h:5752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5752) · [miniaudio.h:5764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5764)
@@ -1253,6 +1385,15 @@
   ```lm2
   audio\miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_pBufferOut input_bufferCap)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это предназначено для печати и отладки, а не для сериализации/десериализации.
+
+  Возвращает длину string, не включая нулевой знак завершения.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:58131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-58131)
 

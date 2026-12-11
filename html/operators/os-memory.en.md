@@ -67,6 +67,15 @@ SDL_GetNumAllocations takes no arguments and returns the number of outstanding S
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_malloc.c:6442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=en#line-6442)
 
   Source: [SDL_stdinc.h:1625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1625) · [SDL_stdinc.h:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1635)
@@ -149,6 +158,26 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The memory returned by this function must be freed with SDL_aligned_free(),
+  _not_ SDL_free().
+
+  If `alignment` is less than the size of `void *`, it will be increased to
+  match that.
+
+  The returned memory address will be a multiple of the alignment value, and
+  the size of the memory allocated will be a multiple of the alignment value.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_aligned_free
+
+  </details>
+
   **C implementation:** [SDL_stdlib.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-526)
 
   Source: [SDL_stdinc.h:1583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1583) · [SDL_stdinc.h:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1605)
@@ -166,6 +195,22 @@ Tlsf_alloc_overhead and tlsf_pool_overhead take no arguments and return per-bloc
   ```lm2
   os\memory\sdl\aligned_free(input_mem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pointer is no longer valid after this call and cannot be dereferenced
+  anymore.
+
+  If `mem` is NULL, this function does nothing.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_aligned_alloc
+
+  </details>
 
   **C implementation:** [SDL_stdlib.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=en#line-560)
 
@@ -301,6 +346,27 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   **Call form `SDL_calloc`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The memory returned by this function must be freed with SDL_free().
+
+  If either of `nmemb` or `size` is 0, they will both be set to 1.
+
+  If the allocation is successful, the returned pointer is guaranteed to be
+  aligned to either the *fundamental alignment* (`alignof(max_align_t)` in
+  C11 and later) or `2 * sizeof(void *)`, whichever is smaller.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_free
+  sa: SDL_malloc
+  sa: SDL_realloc
+
+  </details>
+
   **C implementation:** [SDL_malloc.c:6469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=en#line-6469)
 
   Source: [SDL_stdinc.h:1344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1344) · [SDL_stdinc.h:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1367)
@@ -333,6 +399,31 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The allocated memory returned by this function must be freed with
+  SDL_free().
+
+  If `size` is 0, it will be set to 1.
+
+  If the allocation is successful, the returned pointer is guaranteed to be
+  aligned to either the *fundamental alignment* (`alignof(max_align_t)` in
+  C11 and later) or `2 * sizeof(void *)`, whichever is smaller. Use
+  SDL_aligned_alloc() if you need to allocate memory aligned to an alignment
+  greater than this guarantee.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_free
+  sa: SDL_calloc
+  sa: SDL_realloc
+  sa: SDL_aligned_alloc
+
+  </details>
+
   **C implementation:** [SDL_malloc.c:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=en#line-6451)
 
   Source: [SDL_stdinc.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1316) · [SDL_stdinc.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1342)
@@ -349,6 +440,41 @@ Allocation specifies block size; resizing follows the supported content-preserva
   failed.
 
   **Call form `SDL_realloc`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The memory returned by this function must be freed with SDL_free().
+
+  If `size` is 0, it will be set to 1. Note that this is unlike some other C
+  runtime `realloc` implementations, which may treat `realloc(mem, 0)` the
+  same way as `free(mem)`.
+
+  If `mem` is NULL, the behavior of this function is equivalent to
+  SDL_malloc(). Otherwise, the function can have one of three possible
+  outcomes:
+
+  - If it returns the same pointer as `mem`, it means that `mem` was resized
+  in place without freeing.
+  - If it returns a different non-NULL pointer, it means that `mem` was freed
+  and cannot be dereferenced anymore.
+  - If it returns NULL (indicating failure), then `mem` will remain valid and
+  must still be freed with SDL_free().
+
+  If the allocation is successfully resized, the returned pointer is
+  guaranteed to be aligned to either the *fundamental alignment*
+  (`alignof(max_align_t)` in C11 and later) or `2 * sizeof(void *)`,
+  whichever is smaller.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_free
+  sa: SDL_malloc
+  sa: SDL_calloc
+
+  </details>
 
   **C implementation:** [SDL_malloc.c:6488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=en#line-6488)
 
@@ -640,6 +766,24 @@ Completion operations close an exchange or release resources owned by an object.
   ```
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `free`.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pointer is no longer valid after this call and cannot be dereferenced
+  anymore.
+
+  If `mem` is NULL, this function does nothing.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_malloc
+  sa: SDL_calloc
+  sa: SDL_realloc
+
+  </details>
 
   **C implementation:** [SDL_malloc.c:6506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=en#line-6506)
 
@@ -982,6 +1126,15 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   os\memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The cleanup most recently registered with `p` having the same values of
+  data and `plain_cleanup` will have the registered child cleanup
+  function replaced with `child_cleanup.`
+
+  </details>
+
   **C implementation:** [apr_pools.c:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2629)
 
   Source: [apr_pools.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L667) · [apr_pools.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L679)
@@ -1018,6 +1171,17 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   os\memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The cleanup most recently registered with `p` having the same values of
+  data and `cleanup` will be removed.
+
+  For some strange reason only the plain_cleanup is handled by this
+  function
+
+  </details>
+
   **C implementation:** [apr_pools.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2566)
 
   Source: [apr_pools.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L651) · [apr_pools.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L663)
@@ -1035,6 +1199,13 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   ```lm2
   os\memory\apr\pool_cleanup_null(input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Passed to apr_pool_cleanup_register() when no cleanup is required.
+
+  </details>
 
   **C implementation:** [apr_pools.c:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2716)
 
@@ -1072,6 +1243,15 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   os\memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The cleanup most recently registered with `p` having the same values of
+  data and `cleanup` will be removed and `cleanup` will be called
+  with `data` as the argument.
+
+  </details>
+
   **C implementation:** [apr_pools.c:2653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2653)
 
   Source: [apr_pools.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L685) · [apr_pools.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L696)
@@ -1089,6 +1269,13 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   ```lm2
   os\memory\apr\pool_clear(input_p)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: apr_pool_destroy()
+
+  </details>
 
   **C implementation — source variants:** [apr_pools.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-920) · [apr_pools.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2914)
 
@@ -1158,6 +1345,13 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   os\memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: @see apr_pool_create_unmanaged_ex.
+
+  </details>
+
   **C implementation — source variants:** [apr_pools.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1131) · [apr_pools.c:2948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2948)
 
   Source: [apr_pools.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L202) · [apr_pools.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L206)
@@ -1175,6 +1369,13 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   ```lm2
   os\memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: @see apr_pool_create_unmanaged_ex_debug.
+
+  </details>
 
   **C implementation — source variants:** [apr_pools.c:2086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2086) · [apr_pools.c:2877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2877)
 
@@ -1243,6 +1444,16 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   ```lm2
   os\memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: Any child cleanups registered against the new pool, or
+  against sub-pools thereof, will not be executed during an
+  invocation of apr_proc_create(), so resources created in an
+  "unmanaged" pool hierarchy will leak to child processes.
+
+  </details>
 
   **C implementation — source variants:** [apr_pools.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-1138) · [apr_pools.c:2961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2961)
 
@@ -1467,6 +1678,15 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   os\memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlike apr_pool_cleanup_register which registers a cleanup
+  that is called AFTER all subpools are destroyed, this function registers
+  a function that will be called before any of the subpools are destroyed.
+
+  </details>
+
   **C implementation:** [apr_pools.c:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2536)
 
   Source: [apr_pools.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L634) · [apr_pools.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L646)
@@ -1539,6 +1759,23 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   os\memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: The data to be attached to the pool should have a life span
+  at least as long as the pool it is being attached to.
+
+  Users of APR must take EXTREME care when choosing a key to
+  use for their data.  It is possible to accidentally overwrite
+  data by choosing a key that another part of the program is using.
+  Therefore it is advised that steps are taken to ensure that unique
+  keys are used for all of the userdata objects in a particular pool
+  (the same key in two different pools or a pool and one of its
+  subpools is okay) at all times.  Careful namespace prefixing of
+  key names is a typical way to help ensure this uniqueness.
+
+  </details>
+
   **C implementation:** [apr_pools.c:2430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2430)
 
   Source: [apr_pools.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L544) · [apr_pools.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L563)
@@ -1556,6 +1793,23 @@ APR initialize/terminate/cleanup_for_exec and gb_heap_allocator take no argument
   ```lm2
   os\memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: same as apr_pool_userdata_set(), except that this version doesn't
+  make a copy of the key (this function is useful, for example, when
+  the key is a string literal)
+  warning: This should NOT be used if the key could change addresses by
+  any means between the apr_pool_userdata_setn() call and a
+  subsequent apr_pool_userdata_get() on that key, such as if a
+  static string is used as a userdata key in a DSO and the DSO could
+  be unloaded and reloaded between the _setn() and the _get().  You
+  MUST use apr_pool_userdata_set() in such cases.
+  warning: More generally, the key and the data to be attached to the
+  pool should have a life span at least as long as the pool itself.
+
+  </details>
 
   **C implementation:** [apr_pools.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=en#line-2455)
 
@@ -2032,13 +2286,24 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
 - [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941)
 
-  Create and make accessible a shared memory segment with default properties. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations. Passing a NULL 'file' parameter to this function will cause the subsystem to use anonymous shared memory segments. If such a system is not available, APR_ENOTIMPL is returned. A note about allocation sizes: On some platforms it is necessary to store some metainformation about the segment within the actual segment. In order to supply the caller with the requested size it may be necessary for the implementation to request a slightly greater segment length from the subsystem. In all cases, the apr_shm_baseaddr_get() function will return the first usable byte of memory.
+  Create and make accessible a shared memory segment with default properties. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations.
 
   **Call shape [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941):**
 
   ```lm2
   os\memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create and make accessible a shared memory segment with default properties. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations.
+
+  Passing a NULL 'file' parameter to this function will cause the subsystem to use anonymous shared memory segments. If such a system is not available, APR_ENOTIMPL is returned. A note about allocation sizes: On some platforms it is necessary to store some metainformation about the segment within the actual segment.
+
+  In order to supply the caller with the requested size it may be necessary for the implementation to request a slightly greater segment length from the subsystem. In all cases, the apr_shm_baseaddr_get() function will return the first usable byte of memory.
+
+  </details>
 
   **C implementation — source variants:** [beos/shm.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-36) · [os2/shm.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-29) · [unix/shm.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-144) · [win32/shm.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-243)
 
@@ -2050,13 +2315,24 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
 - [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963)
 
-  Create and make accessible a shared memory segment with platform- specific processing. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations. Passing a NULL 'file' parameter to this function will cause the subsystem to use anonymous shared memory segments. If such a system is not available, APR_ENOTIMPL is returned. A note about allocation sizes: On some platforms it is necessary to store some metainformation about the segment within the actual segment. In order to supply the caller with the requested size it may be necessary for the implementation to request a slightly greater segment length from the subsystem. In all cases, the apr_shm_baseaddr_get() function will return the first usable byte of memory.
+  Create and make accessible a shared memory segment with platform- specific processing. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations.
 
   **Call shape [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963):**
 
   ```lm2
   os\memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create and make accessible a shared memory segment with platform- specific processing. A note about Anonymous vs. Named shared memory segments: Not all plaforms support anonymous shared memory segments, but in some cases it is prefered over other types of shared memory implementations.
+
+  Passing a NULL 'file' parameter to this function will cause the subsystem to use anonymous shared memory segments. If such a system is not available, APR_ENOTIMPL is returned. A note about allocation sizes: On some platforms it is necessary to store some metainformation about the segment within the actual segment.
+
+  In order to supply the caller with the requested size it may be necessary for the implementation to request a slightly greater segment length from the subsystem. In all cases, the apr_shm_baseaddr_get() function will return the first usable byte of memory.
+
+  </details>
 
   **C implementation — source variants:** [beos/shm.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-74) · [os2/shm.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-59) · [unix/shm.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-424) · [win32/shm.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-117)
 
@@ -2104,13 +2380,20 @@ Tlsf_block_size_min/max takes no arguments and returns internal block-size limit
 
 - [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446)
 
-  Remove named resource associated with a shared memory segment, preventing attachments to the resource, but not destroying it. This function is only supported on platforms which support name-based shared memory segments, and will return APR_ENOTIMPL on platforms without such support. Removing the file while the shm is in use is not entirely portable, caller may use this to enhance obscurity of the resource, but be prepared for the call to fail, and for concurrent attempts to create a resource of the same name to also fail. The pool cleanup of apr_shm_create (apr_shm_destroy) also removes the named resource.
+  Remove named resource associated with a shared memory segment, preventing attachments to the resource, but not destroying it.
 
   **Call shape [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446):**
 
   ```lm2
   os\memory\apr\shm_remove(input_filename input_pool)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Remove named resource associated with a shared memory segment, preventing attachments to the resource, but not destroying it. This function is only supported on platforms which support name-based shared memory segments, and will return APR_ENOTIMPL on platforms without such support. Removing the file while the shm is in use is not entirely portable, caller may use this to enhance obscurity of the resource, but be prepared for the call to fail, and for concurrent attempts to create a resource of the same name to also fail. The pool cleanup of apr_shm_create (apr_shm_destroy) also removes the named resource.
+
+  </details>
 
   **C implementation — source variants:** [beos/shm.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-91) · [os2/shm.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-74) · [unix/shm.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-433) · [win32/shm.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-258)
 
@@ -2244,6 +2527,27 @@ Operations use specified regions with explicitly supplied lengths.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is not safe to call this function once any allocations have been made,
+  as future calls to SDL_free will use the new allocator, even if they came
+  from an SDL_malloc made with the old one!
+
+  If used, usually this needs to be the first call made into the SDL library,
+  if not the very first thing done at program startup time.
+
+  threadsafety: It is safe to call this function from any thread, but one
+  should not replace the memory functions once any allocations
+  are made!
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetMemoryFunctions
+  sa: SDL_GetOriginalMemoryFunctions
+
+  </details>
+
   **C implementation:** [SDL_malloc.c:6417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=en#line-6417)
 
   Source: [SDL_stdinc.h:1552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1552) · [SDL_stdinc.h:1578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1578)
@@ -2266,6 +2570,15 @@ Operations use specified regions with explicitly supplied lengths.
   os\memory\sdl\memcmp(input_s1 input_s2 input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-695)
 
   Source: [SDL_stdinc.h:2677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2677) · [SDL_stdinc.h:2691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2691)
@@ -2281,6 +2594,19 @@ Operations use specified regions with explicitly supplied lengths.
   **Result:** `dst`.
 
   **Call form `SDL_memcpy`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The memory regions must not overlap. If they do, use SDL_memmove() instead.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_memmove
+
+  </details>
 
   **C implementation:** [SDL_memcpy.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memcpy.c&lang=en#line-30)
 
@@ -2298,6 +2624,20 @@ Operations use specified regions with explicitly supplied lengths.
 
   **Call form `SDL_memmove`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is okay for the memory regions to overlap. If you are confident that the
+  regions never overlap, using SDL_memcpy() may improve performance.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_memcpy
+
+  </details>
+
   **C implementation:** [SDL_memmove.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memmove.c&lang=en#line-30)
 
   Source: [SDL_stdinc.h:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2544) · [SDL_stdinc.h:2561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2561)
@@ -2313,6 +2653,21 @@ Operations use specified regions with explicitly supplied lengths.
   **Result:** `dst`.
 
   **Call form `SDL_memset`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will set `len` bytes, pointed to by `dst`, to the value
+  specified in `c`.
+
+  Despite `c` being an `int` instead of a `char`, this only operates on
+  bytes; `c` must be a value between 0 and 255, inclusive.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_memset.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memset.c&lang=en#line-30)
 
@@ -2333,6 +2688,23 @@ Operations use specified regions with explicitly supplied lengths.
   ```lm2
   os\memory\sdl\memset4(input_dst input_val input_dwords)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will set a buffer of `dwords` Uint32 values, pointed to by
+  `dst`, to the value specified in `val`.
+
+  Unlike SDL_memset, this sets 32-bit values, not bytes, so it's not limited
+  to a range of 0-255.
+
+  Note that memset() is a byte assignment and this is a 32-bit assignment, so they're not directly equivalent.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_memset.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memset.c&lang=en#line-83)
 
@@ -2533,6 +2905,20 @@ Operations use an explicitly supplied memory range and size.
   os\memory\sdl\GetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This does not hold a lock, so do not call this in the
+  unlikely event of a background thread calling
+  SDL_SetMemoryFunctions simultaneously.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetMemoryFunctions
+  sa: SDL_GetOriginalMemoryFunctions
+
+  </details>
+
   **C implementation:** [SDL_malloc.c:6398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=en#line-6398)
 
   Source: [SDL_stdinc.h:1530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1530) · [SDL_stdinc.h:1547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1547)
@@ -2550,6 +2936,23 @@ Operations use an explicitly supplied memory range and size.
   ```lm2
   os\memory\sdl\GetOriginalMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is what SDL_malloc and friends will use by default, if there has been
+  no call to SDL_SetMemoryFunctions. This is not necessarily using the C
+  runtime's `malloc` functions behind the scenes! Different platforms and
+  build configurations might do any number of unexpected things.
+
+  Define this if you want to track the number of allocations active
+  #define SDL_TRACK_ALLOCATION_COUNT
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_malloc.c:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=en#line-6379)
 
@@ -2734,6 +3137,13 @@ Operations use an explicitly supplied memory range and size.
   ```lm2
   os\memory\gb\virtual_memory(input_data input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Virtual Memory
+
+  </details>
 
   **Implementation in header:** [gb.h:5181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5181)
 
@@ -3002,6 +3412,14 @@ Tlsf_align_size and tlsf_size take no arguments and return TLSF’s base alignme
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  * Size of the TLSF structures in a given memory block passed to
+  * tlsf_create, equal to the size of a control_t
+
+  </details>
 
   **C implementation:** [tlsf.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-945)
 

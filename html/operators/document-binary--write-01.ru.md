@@ -1841,6 +1841,15 @@
   document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_TOO_MANY_CLOSES будет возвращен при вызове QCBOREncode_Finish().
+
+  Если это вызывается и это не открытый в данный момент array, QCBOR_ERR_CLOSE_MISMATCH будет возвращен при вызове QCBOREncode_Finish().
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:4180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4180)
 
   Источник: [qcbor_encode.h:1681](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1681) · [qcbor_encode.h:1703](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1703)
@@ -1929,6 +1938,15 @@
   document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_TOO_MANY_CLOSES будет возвращен при вызове QCBOREncode_Finish().
+
+  Если это вызывается и это не открытая в данный момент карта, QCBOR_ERR_CLOSE_MISMATCH будет возвращен при вызове QCBOREncode_Finish().
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:4213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4213)
 
   Источник: [qcbor_encode.h:1749](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1749) · [qcbor_encode.h:1770](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1770)
@@ -1964,6 +1982,22 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOREncode_AddXxx() — для добавления элементов в array. Затем вызовите QCBOREncode_CloseArray(), когда все элементы будут добавлены. Элементы данных в array могут быть любого type или смешанного type.
+
+  Вложенность array и карт разрешена и поддерживается простым повторным вызовом QCBOREncode_OpenArray() перед вызовом QCBOREncode_CloseArray().  Хотя CBOR не имеет ограничений на вложенность, эта реализация позволяет сделать ее меньше и проще.  Предел — `QCBOR_MAX_ARRAY_NESTING`. Это максимальное количество раз, которое можно вызвать без вызова QCBOREncode_CloseArray(). QCBOREncode_Finish() , который вернет QCBOR_ERR_ARRAY_NESTING_TOO_DEEP при вызове, поскольку эта function просто устанавливает состояние ошибки и не возвращает никакого значения, когда это происходит.
+
+  Если вы попытаетесь добавить более `QCBOR_MAX_ITEMS_IN_ARRAY` элементов в один array или карту, `QCBOR_ERR_ARRAY_TOO_LONG` будет возвращен при вызове QCBOREncode_Finish().
+
+  Сам array должен иметь метку, если он добавляется на карту.
+  Обратите внимание, что элементы array не имеют меток (но элементы карты имеют).
+
+  Сам array можно пометить, вызвав QCBOREncode_AddTag() перед этим вызовом.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_encode.h:4153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4153)
 
@@ -2101,6 +2135,13 @@
   document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function для открытия байтовой string. См. qcbor/qcbor_encode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_encode.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-998)
 
   Источник: [qcbor_encode.c:994](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L994) · [qcbor_encode.h:891](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L891)
@@ -2150,6 +2191,20 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  InMap для добавления элементов на карты со строковыми метками и тот, который заканчивается на `InMapN`, предназначен для добавления integer меток.
+
+  RFC 8949  использует термин "key" вместо "label".
+
+  Если вы хотите использовать метки карты, которые не являются ни integer метками, ни текстовыми string, просто вызовите function QCBOREncode_AddXxx() явно, чтобы добавить метку. Затем вызовите его еще раз, чтобы добавить значение.
+
+  См. [RFC 8949] (https://www.rfc-editor.org/rfc/rfc8949.html)
+  ] для получения дополнительной информации о создании карт.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_encode.h:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4187)
 
@@ -2372,6 +2427,15 @@
   document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Начиная с версии 0.5, эта function проверяет правильность количества элементов (или пар элементов, в случае карты). Вместо этого больше нет необходимости вызывать cbor_encoder_close_container_checked().
+
+  са: cbor_encoder_create_array(), cbor_encoder_create_map()
+
+  </details>
+
   **Реализация C:** [cborencoder.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-580)
 
   Источник: [cborencoder.c:568](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L568) · [cbor.h:272](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L272)
@@ -2387,6 +2451,19 @@
   ```lm2
   document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел:
+
+  Закрывает контейнер CBOR (array or map), предоставленный `containerEncoder`, и обновляет stream CBOR, предоставленный `encoder.`. Оба parameter должны быть такими же, как были переданы в cbor_encoder_create_array() или cbor_encoder_create_map().
+
+  До версии 0.5, cbor_encoder_close_container()  не проверял количество добавленных элементов. Начиная с этой версии, это так, и теперь cbor_encoder_close_container_checked() больше не нужен.
+
+  са: cbor_encoder_create_array(), cbor_encoder_create_map()
+
+  </details>
 
   **Реализация C:** [cborencoder_close_container_checked.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_close_container_checked.c&lang=ru#line-48)
 
@@ -2682,6 +2759,21 @@
   document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  INT64_MAX  для кодирования и декодирования (CBOR позволяет @c
+  от -UINT64_MAX до `UINT64_MAX`, но эта реализация не поддерживает этот диапазон, чтобы немного уменьшить размер кода и сложность интерфейса).
+
+  Предпочтительная сериализация используется, когда мантисса или показатель степени являются integer, поэтому они будут закодированы наименьшим количеством byte.
+
+  Это также можно использовать для представления чисел с плавающей запятой в средах, которые не поддерживают IEEE 754.
+
+  . Декодированное представление см. в `expAndMantissa`.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:3485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3485)
 
   Источник: [qcbor_encode.h:1171](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1171) · [qcbor_encode.h:1209](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1209)
@@ -2699,6 +2791,13 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_encode.h:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3566)
 
@@ -2718,6 +2817,23 @@
   document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  INT64_MAX  для кодирования и декодирования (CBOR позволяет
+  от -UINT64_MAX до `UINT64_MAX`, но эта реализация не поддерживает этот диапазон, чтобы немного уменьшить размер кода и сложность интерфейса).
+
+  Предпочтительная сериализация используется, когда мантисса или показатель степени являются integer, поэтому они будут закодированы наименьшим количеством byte.
+
+  См. также QCBOREncode_AddTDecimalFractionBigNum() для десятичной дроби с произвольно большой точностью и QCBOREncode_AddTBigFloat().
+
+  Не существует представления положительной или отрицательной бесконечности или NaN (не числа). Используйте QCBOREncode_AddDouble() для их кодирования.
+
+  См. `expAndMantissa` для декодированного представления.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3298)
 
   Источник: [qcbor_encode.h:1067](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1067) · [qcbor_encode.h:1108](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1108)
@@ -2735,6 +2851,13 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_encode.h:3385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3385)
 
@@ -2754,6 +2877,20 @@
   document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  BigNumber представляет собой integer произвольной точности в сетевом/обратном byte order.  Первый byte является самым значимым.
+
+  Он закодирован как основной type CBOR 2, двоичная string, возможно, с тегом `CBOR_TAG_NEG_BIGNUM`. См. раздел RFC 8949  3.4.3]
+  (https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.3). . Никакая обработка, такая как удаление ведущих нулей или необходимое offset 1 для отрицательных значений, не выполняется.
+
+  RFC 8949 Предпочтительная сериализация требует больших чисел, которые
+  будет соответствовать integer и будет закодирован как integer. Это не выполняется.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:3235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3235)
 
   Источник: [qcbor_encode.h:1026](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1026) · [qcbor_encode.h:1049](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1049)
@@ -2771,6 +2908,19 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  BigNumber представляет собой integer произвольной точности в сетевом/обратном byte order.  Первый byte является самым значимым.
+
+  Он закодирован как основной type CBOR 2, двоичная string, возможно, с тегом `CBOR_TAG_POS_BIGNUM`. См. [RFC 8949 раздел 3.4.3]
+  (https://www.rfc-editor.org/rfc/rfc8949.html#section-3.4.3). . Никакая обработка, такая как удаление ведущих нулей, не выполняется.
+
+  RFC 8949 Предпочтительная сериализация требует, чтобы большие числа, которые помещаются в integer, были закодированы как integer. Это не выполняется.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_encode.h:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3175)
 
@@ -2790,6 +2940,15 @@
   document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  INT64_MAX и меньше, чем `UINT64_MAX.`. В противном случае QCBOREncode_AddInt64() будет работать нормально.
+
+  Обработка ошибок такая же, как и для QCBOREncode_AddInt64().
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:2709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2709)
 
   Источник: [qcbor_encode.h:539](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L539) · [qcbor_encode.h:554](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L554)
@@ -2808,6 +2967,13 @@
   document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Полуприватный method добавления double с использованием предпочтительной кодировки.
+
+  </details>
+
   **Реализация C:** [qcbor_encode.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-653)
 
   Источник: [qcbor_encode.c:643](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L643) · [qcbor_encode.h:2569](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2569)
@@ -2825,6 +2991,13 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Полуприватный method добавления float с использованием предпочтительной кодировки.
+
+  </details>
 
   **Реализация C:** [qcbor_encode.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-670)
 
@@ -3088,6 +3261,15 @@
   document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function полезна для кода, который должен передавать значения с плавающей запятой, но не желает иметь фактический код с плавающей запятой.
+
+  са: cbor_encode_half_float, cbor_encode_float_as_half_float, cbor_encode_float, cbor_encode_double
+
+  </details>
+
   **Реализация C:** [cborencoder.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-409)
 
   Источник: [cborencoder.c:398](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L398) · [cbor.h:252](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L252)
@@ -3122,6 +3304,13 @@
   document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: cbor_encode_negative_int, cbor_encode_uint
+
+  </details>
+
   **Реализация C:** [cborencoder.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-372)
 
   Источник: [cborencoder.c:366](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L366) · [cbor.h:244](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L244)
@@ -3140,6 +3329,15 @@
   document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если значение `absolute_value` равно нулю, эта function кодирует -2^64.
+
+  са: cbor_encode_uint, cbor_encode_int
+
+  </details>
+
   **Реализация C:** [cborencoder.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-361)
 
   Источник: [cborencoder.c:353](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L353) · [cbor.h:245](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L245)
@@ -3157,6 +3355,13 @@
   ```lm2
   document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: cbor_encode_negative_int, cbor_encode_int
+
+  </details>
 
   **Реализация C:** [cborencoder.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-348)
 
@@ -3449,6 +3654,13 @@
   document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:3719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3719)
 
   Источник: [qcbor_encode.h:1313](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1313) · [qcbor_encode.h:1328](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1328)
@@ -3466,6 +3678,14 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  CBOR_TAG_B64URL  указывает, что текстовая string имеет кодировку Base64url.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_encode.h:3774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3774)
 
@@ -3485,6 +3705,13 @@
   document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:3118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3118)
 
   Источник: [qcbor_encode.h:954](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L954) · [qcbor_encode.h:970](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L970)
@@ -3502,6 +3729,13 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_encode.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2953)
 
@@ -3521,6 +3755,13 @@
   document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:3941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3941)
 
   Источник: [qcbor_encode.h:1456](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1456) · [qcbor_encode.h:1480](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1480)
@@ -3538,6 +3779,13 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_encode.h:3010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3010)
 
@@ -3557,6 +3805,13 @@
   document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:3995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3995)
 
   Источник: [qcbor_encode.h:1497](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1497) · [qcbor_encode.h:1523](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1523)
@@ -3575,6 +3830,20 @@
   document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+  CBOR_TAG_BINARY_MIME , указывающая, что строка представляет собой данные MIME.  В результате выводится тег 257, а не тег 36, поскольку он может содержать любой type двоичного файла MIME, bit 7, bit 8, цитируемый-печатный и base64, где тег 36 не может.
+
+  Предыдущие версии QCBOR, те, что были до быстрого декодирования, выводили тег 36. Декодирование поддерживает оба тега 36 и 257.  (если необходимо старое поведение с тегом 36, скопируйте встроенные function ниже и измените номер тега).
+
+  См. также QCBORDecode_GetMIMEMessage() и QCBOR_TYPE_BINARY_MIME.
+
+  Это не переводит окончания строк. См. QCBOREncode_AddText() для обсуждения окончания строк в CBOR.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:3887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3887)
 
   Источник: [qcbor_encode.h:1410](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1410) · [qcbor_encode.h:1439](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1439)
@@ -3592,6 +3861,13 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
 
   **Реализация в заголовке:** [qcbor_encode.h:3664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3664)
 
@@ -3683,6 +3959,15 @@
   document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_CANNOT_CANCEL.
+
+  Открытая function для отмены переноса bstr. См. qcbor/qcbor_encode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_encode.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-967)
 
   Источник: [qcbor_encode.c:963](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L963) · [qcbor_encode.h:1928](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1928)
@@ -3724,6 +4009,24 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  uStart получается путем вызова QCBOREncode_Tell() перед кодированием первого элемента подстроки. Затем закодируйте некоторые элементы данных. Тогда позвони сюда. Возвращенная подстрока содержит закодированные элементы данных.
+
+  Подстрока может иметь глубоко вложенные array и карты, при условии, что все открытые после вызова QCBOREncode_Tell() закрываются до этого вызова.
+
+  Это вернет `NULLUsefulBufC`, если кодер находится в состоянии ошибки или если `uStart` находится за пределами закодированных на данный момент элементов данных.
+
+  Если `uStart` равен 0, будут возвращены все закодированные на данный момент CBOR.
+  В отличие от QCBOREncode_Finish(), это произойдет, даже если некоторые array и карты не закрыты.
+
+  См. важное предупреждение об использовании в QCBOREncode_Tell().
+
+  Открытая function для получения подстроки уже закодированной. См. qcbor/qcbor_encode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_encode.c:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-1102)
 
@@ -4075,6 +4378,13 @@
   document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  са: cbor_encode_text_stringz, cbor_encode_text_string
+
+  </details>
+
   **Реализация C:** [cborencoder.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-463)
 
   Источник: [cborencoder.c:457](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L457) · [cbor.h:251](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L251)
@@ -4109,6 +4419,13 @@
   document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function может вернуть ошибку CborErrorIllegalSimpleType, если переменная `value` содержит число, которое не является допустимым простым type.
+
+  </details>
+
   **Реализация C:** [cborencoder.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-388)
 
   Источник: [cborencoder.c:381](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L381) · [cbor.h:246](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L246)
@@ -4127,6 +4444,13 @@
   document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  sa: CborTag
+
+  </details>
+
   **Реализация C:** [cborencoder.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-432)
 
   Источник: [cborencoder.c:427](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L427) · [cbor.h:247](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L247)
@@ -4144,6 +4468,13 @@
   ```lm2
   document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  sa: CborError cbor_encode_text_stringz, cbor_encode_byte_string
+
+  </details>
 
   **Реализация C:** [cborencoder.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-475)
 
@@ -4582,6 +4913,13 @@
   document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ENCODE_AS_BORROWED.
+
+  </details>
+
   **Реализация в заголовке:** [qcbor_encode.h:3832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3832)
 
   Источник: [qcbor_encode.h:1378](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1378) · [qcbor_encode.h:1393](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1393)
@@ -4619,6 +4957,24 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Размер QCBOR_HEAD_BUFFER_SIZE byte.
+  NULLUsefulBufC, если output buffer слишком мал или `uMinLen` больше, чем 8.
+
+  Вызывающие абоненты не должны вызывать это для обычной кодировки CBOR. Обратите внимание, что он даже не принимает argument `QCBOREncodeContext`.
+
+  При этом кодируется основной type и часть argument элемента данных. argument представляет собой integer, которое обычно представляет собой либо значение, либо длину элемента данных.
+
+  Это отображается в общедоступном интерфейсе, чтобы обеспечить хеширование некоторых datatype CBOR, в частности bstr, по частям, поэтому полный CBOR не нужно кодировать в непрерывном buffer.
+
+  Например, если у вас есть двоичный объект 100,000 byte в buffer, который необходимо закодировать в формате bstr, а затем хэшировать. Вы можете выделить buffer 100,010 byte и закодировать его обычным способом. В качестве альтернативы вы можете закодировать заголовок в байтовом buffer 10 с помощью этой function, хешировать его, а затем хешировать byte 100,000 , используя тот же хэш-context.
+
+  Открытая function для кодирования головы CBOR. См. qcbor/qcbor_encode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_encode.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-269)
 
@@ -4666,6 +5022,23 @@
   document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  QCBOR_ERR_ARRAY_NESTING_TOO_DEEP можно обойти, закодировав CBOR в две (или более) фазы и добавив CBOR из первой фазы во вторую с помощью `QCBOREncode_AddEncoded`().
+
+  Если возвращается ошибка, возможно, в buffer частично закодирован неправильный CBOR, и его не следует использовать. Кроме того, длина может быть неправильной, и ее не следует использовать.
+
+  Обратите внимание, что ошибка могла возникнуть в одном из многих вызовов QCBOREncode_AddXxx() задолго до вызова QCBOREncode_Finish(). Такая обработка ошибок уменьшает размер реализации CBOR, но усложняет отладку.
+
+  Это может быть вызвано несколько раз. Он всегда будет возвращать то же самое. Его также можно чередовать с вызовами QCBOREncode_FinishGetSize(). См. QCBOREncode_SubString(), чтобы узнать, как получить закодированный на данный момент CBOR.
+
+  QCBOREncode_GetErrorState() . Можно вызвать для получения текущего состояния ошибки, чтобы прервать кодирование на раннем этапе в качестве оптимизации, но его вызов никогда не требуется.
+
+  Открытая function для завершения и получения закодированного результата. См. qcbor/qcbor_encode.h.
+
+  </details>
+
   **Реализация C:** [qcbor_encode.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-1060)
 
   Источник: [qcbor_encode.c:1056](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1056) · [qcbor_encode.h:1976](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1976)
@@ -4703,6 +5076,13 @@
   ```
 
   При вызове `run` получим значение типа `QCBORError`. Его можно передать следующему методу с таким же типом входа.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function для получения размера закодированного результата. См. qcbor/qcbor_encode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_encode.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-1084)
 
@@ -4743,6 +5123,17 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  UINT32_MAX (4 ГБ) даже на 64-битных CPUs, поскольку внутренние offset, используемые для отслеживания начала array/карты, представляют собой bit 32 для уменьшения размера context кодирования.
+
+  `QCBOREncodeContext` можно использовать повторно снова и снова, если перед каждым использованием вызывается QCBOREncode_Init().
+
+  Открытая function для инициализации. См. qcbor/qcbor_encode.h.
+
+  </details>
 
   **Реализация C:** [qcbor_encode.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-257)
 
@@ -4815,6 +5206,13 @@
   ```lm2
   document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте заголовок CBOR, основной type и argument.
+
+  </details>
 
   **Реализация C:** [qcbor_encode.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-548)
 
@@ -4943,6 +5341,13 @@
   document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  UsefulBufC.
+
+  </details>
+
   **Реализация в заголовке:** [UsefulBuf.h:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1997)
 
   Источник: [UsefulBuf.h:991](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L991) · [UsefulBuf.h:1003](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1003)
@@ -4960,6 +5365,58 @@
   ```lm2
   document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NewData — это pointer и длина byte, добавляемых в output buffer. В output buffer должно быть место для всех `NewData`, иначе произойдет ошибка.
+
+  Точка вставки должна находиться между 0 и текущими действительными данными. В противном случае произойдет ошибка. Добавление данных в output buffer достигается путем вставки в конец допустимых данных. Это можно получить, вызвав UsefulOutBuf_GetEndPosition().
+
+  При выполнении вставки byte между точкой вставки
+  и конец данных, ранее добавленных в output buffer, сдвигаются вправо, чтобы освободить место для новых данных.
+
+  Перекрывающиеся buffer OK. `NewData`  могут указывать на данные в output buffer.
+
+  NewData.len может быть 0, и в этом случае ничего не будет вставлено.
+
+  В случае возникновения ошибки состояние ошибки устанавливается в @ref UsefulOutBuf. Никакая ошибка не возвращается.  Все последующие попытки добавить данные ничего не дадут.
+
+  Предполагаемое использование заключается в том, что все добавления выполняются без проверки на наличие ошибок. Ошибка будет учтена, когда UsefulOutBuf_OutUBuf() вернет `NullUsefulBufC.`
+  UsefulOutBuf_GetError() , также можно вызвать для проверки наличия ошибки.
+
+  Открытая function — см. UsefulBuf.h.
+
+  Ядро UsefulOutBuf — помещает в buffer несколько byte, не списывая его конец.
+
+  Рецензенты кода: эта FUNCTION выполняет POINTER MATH
+
+  Эта function вставляет исходный buffer NewData в целевой buffer me->UB.ptr.
+
+  Пункт назначения представлен как:
+  me->UB.ptr -- начало buffer
+  me->UB.len -- размер buffer UB.ptr me->data_len -- длина значений данных в UB
+
+  Источник - данные:
+  NewData.ptr — начало исходного buffer NewData.len — длина исходного buffer
+
+  Точка вставки:
+  uInsertionPos.
+
+  Шаги:
+
+  0. Проверка на наличие повреждений в UsefulOutBuf
+
+  1. Выясните, подойдут ли новые данные или нет.
+
+  2. Находится ли позиция вставки в диапазоне допустимых данных?
+
+  3. Если точка вставки не в конце, переместите данные справа от
+  точка вставки справа
+
+  4. Поместите новые данные в позицию вставки.
+
+  </details>
 
   **Реализация C:** [UsefulBuf.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-224)
 
@@ -5259,6 +5716,13 @@
   document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  sa: CborError cbor_encode_byte_string
+
+  </details>
+
   **Реализация C:** [cborencoder.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-489)
 
   Источник: [cborencoder.c:480](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L480) · [cbor.h:253](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L253)
@@ -5277,6 +5741,15 @@
   document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Количество элементов, вставленных в array, должно быть ровно `length` элементов, иначе stream недействителен. Если при создании array количество элементов неизвестно, вместо длины можно передать константу `CborIndefiniteLength`, и будет создан array неопределенной длины.
+
+  са: cbor_encoder_create_map
+
+  </details>
+
   **Реализация C:** [cborencoder.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-537)
 
   Источник: [cborencoder.c:523](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborencoder.c#L523) · [cbor.h:270](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L270)
@@ -5294,6 +5767,18 @@
   ```lm2
   document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Количество пар элементов, вставленных в карту, должно быть ровно `length` элементов, иначе stream недействителен. Если при создании карты число неизвестно, вместо длины можно передать константу `CborIndefiniteLength`, и будет создана карта неопределенной длины.
+
+  Ограничение реализации: TinyCBOR не может кодировать в stream более SIZE_MAX/2
+   пар ключ-значение. Если длина `length` больше этого значения (и не равна `CborIndefiniteLength`), эта function возвращает ошибку CborErrorDataTooLarge.
+
+  са: cbor_encoder_create_array
+
+  </details>
 
   **Реализация C:** [cborencoder.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-561)
 

@@ -33,6 +33,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_8ac385023df4bdf0"></a>
 ## `zip_close`
 
+Closes the zip archive, releases resources - always finalize.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -42,8 +44,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 extern ZIP_EXPORT void zip_close ( struct zip_t * zip )
 ```
-
-Closes the zip archive, releases resources - always finalize.
 
 **Native result:** `void`.
 
@@ -83,6 +83,8 @@ Source: [zip.h:211](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_cd79a07b71af3108"></a>
 ## `zip_create`
 
+Creates a new archive and puts files into a single zip archive.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -96,8 +98,6 @@ Source: [zip.h:211](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_create ( const char * zipname , const char * filenames [ ] , size_t len )
 ```
-
-Creates a new archive and puts files into a single zip archive.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
@@ -117,6 +117,8 @@ Source: [zip.h:690](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_51d14c89a1023d41"></a>
 ## `zip_cstream_close`
 
+Closes the zip archive, releases resources - always finalize. This function is an alias for zip_close function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -126,8 +128,6 @@ Source: [zip.h:690](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )
 ```
-
-Closes the zip archive, releases resources - always finalize. This function is an alias for zip_close function.
 
 **Native result:** `void`.
 
@@ -147,6 +147,8 @@ Source: [zip.h:680](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_605708a1f79615e9"></a>
 ## `zip_cstream_open`
 
+Opens zip archive from existing FILE stream with compression level using the given mode. The stream will not be closed when calling zip_close.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -160,8 +162,6 @@ Source: [zip.h:680](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT struct zip_t * zip_cstream_open ( FILE * stream , int level , char mode )
 ```
-
-Opens zip archive from existing FILE stream with compression level using the given mode. The stream will not be closed when calling zip_close.
 
 **Result:** the zip archive handler or NULL on error
 
@@ -181,6 +181,8 @@ Source: [zip.h:645](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_e02077be556131c7"></a>
 ## `zip_cstream_openwitherror`
 
+Opens zip archive from existing FILE stream with compression level using the given mode. The function additionally returns @param errnum - The stream will not be closed when calling zip_close.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -195,8 +197,6 @@ Source: [zip.h:645](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int level , char mode , int * errnum )
 ```
-
-Opens zip archive from existing FILE stream with compression level using the given mode. The function additionally returns @param errnum - The stream will not be closed when calling zip_close.
 
 **Result:** the zip archive handler or NULL on error
 
@@ -216,6 +216,8 @@ Source: [zip.h:662](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_58c22a1bf46c20dd"></a>
 ## `zip_entries_delete`
 
+Deletes zip archive entries.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -229,8 +231,6 @@ Source: [zip.h:662](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_delete ( struct zip_t * zip , char * const entries [ ] , size_t len )
 ```
-
-Deletes zip archive entries.
 
 **Result:** the number of deleted entries, or negative number (< 0) on error.
 
@@ -267,6 +267,8 @@ Source: [zip.h:518](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_7310ee83d2f9a8a6"></a>
 ## `zip_entries_deletebyindex`
 
+Deletes zip archive entries.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -280,8 +282,6 @@ Source: [zip.h:518](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_deletebyindex ( struct zip_t * zip , size_t entries [ ] , size_t len )
 ```
-
-Deletes zip archive entries.
 
 **Result:** the number of deleted entries, or negative number (< 0) on error.
 
@@ -301,6 +301,8 @@ Source: [zip.h:529](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_cafd60720e1ee524"></a>
 ## `zip_entries_total`
 
+Returns the number of all entries (files and directories) in the zip archive.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -312,8 +314,6 @@ Source: [zip.h:529](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT ssize_t zip_entries_total ( struct zip_t * zip )
 ```
-
-Returns the number of all entries (files and directories) in the zip archive.
 
 **Result:** the return code - the number of entries on success, negative number
 (< 0) on error.
@@ -354,6 +354,8 @@ Source: [zip.h:505](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_a9d9a36d16d6e7df"></a>
 ## `zip_entry_close`
 
+Closes a zip entry, flushes buffer and releases resources.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -365,8 +367,6 @@ Source: [zip.h:505](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )
 ```
-
-Closes a zip entry, flushes buffer and releases resources.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
@@ -418,6 +418,8 @@ Source: [zip.h:280](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_00c60ebb8e58b467"></a>
 ## `zip_entry_comp_size`
 
+Returns the compressed size of the current zip entry.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -429,8 +431,6 @@ Source: [zip.h:280](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_comp_size ( struct zip_t * zip )
 ```
-
-Returns the compressed size of the current zip entry.
 
 **Result:** the compressed size in bytes.
 
@@ -482,6 +482,8 @@ Source: [zip.h:353](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_f38e3feb24123668"></a>
 ## `zip_entry_crc32`
 
+Returns CRC-32 checksum of the current zip entry.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -493,8 +495,6 @@ Source: [zip.h:353](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT unsigned int zip_entry_crc32 ( struct zip_t * zip )
 ```
-
-Returns CRC-32 checksum of the current zip entry.
 
 **Result:** the CRC-32 checksum.
 
@@ -534,6 +534,8 @@ Source: [zip.h:362](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_2beb7545f08ce267"></a>
 ## `zip_entry_dir_offset`
 
+Returns byte offset of the current zip entry in the archive's central directory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -545,8 +547,6 @@ Source: [zip.h:362](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )
 ```
-
-Returns byte offset of the current zip entry in the archive's central directory.
 
 **Result:** the offset in bytes.
 
@@ -566,6 +566,8 @@ Source: [zip.h:371](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_2c6db1713f7cb10c"></a>
 ## `zip_entry_extract`
 
+Extracts the current zip entry using a callback function (on_extract).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -579,8 +581,6 @@ Source: [zip.h:371](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_extract ) ( void * arg , uint64_t offset , const void * data , size_t size ) , void * arg )
 ```
-
-Extracts the current zip entry using a callback function (on_extract).
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
@@ -600,6 +600,8 @@ Source: [zip.h:487](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_a5c7a6280c53f37b"></a>
 ## `zip_entry_fread`
 
+Extracts the current zip entry into output file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -612,8 +614,6 @@ Source: [zip.h:487](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_entry_fread ( struct zip_t * zip , const char * filename )
 ```
-
-Extracts the current zip entry into output file.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
@@ -653,6 +653,8 @@ Source: [zip.h:477](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_53802a76bc6d0a84"></a>
 ## `zip_entry_fwrite`
 
+Compresses a file for the current zip entry.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -665,8 +667,6 @@ Source: [zip.h:477](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_entry_fwrite ( struct zip_t * zip , const char * filename )
 ```
-
-Compresses a file for the current zip entry.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
@@ -706,6 +706,8 @@ Source: [zip.h:404](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_2e8ec1f70a1f0c9b"></a>
 ## `zip_entry_header_offset`
 
+Returns the current zip entry's local header file offset in bytes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -717,8 +719,6 @@ Source: [zip.h:404](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zip )
 ```
-
-Returns the current zip entry's local header file offset in bytes.
 
 **Result:** the entry's local header file offset in bytes.
 
@@ -738,6 +738,8 @@ Source: [zip.h:381](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_a6c3caf17c7afbd3"></a>
 ## `zip_entry_index`
 
+Returns an index of the current zip entry.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -749,8 +751,6 @@ Source: [zip.h:381](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )
 ```
-
-Returns an index of the current zip entry.
 
 **Result:** the index on success, negative number (< 0) on error.
 
@@ -770,6 +770,8 @@ Source: [zip.h:305](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_912de4f45cdab70e"></a>
 ## `zip_entry_isdir`
 
+Determines if the current zip entry is a directory entry.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -781,8 +783,6 @@ Source: [zip.h:305](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_entry_isdir ( struct zip_t * zip )
 ```
-
-Determines if the current zip entry is a directory entry.
 
 **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
 error.
@@ -823,6 +823,8 @@ Source: [zip.h:314](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_24fc15f4a09683db"></a>
 ## `zip_entry_issymlink`
 
+Determines if the current zip entry is a symlink.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -834,8 +836,6 @@ Source: [zip.h:314](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )
 ```
-
-Determines if the current zip entry is a symlink.
 
 **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
 error.
@@ -856,6 +856,8 @@ Source: [zip.h:324](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_3b5826a9745bb4f1"></a>
 ## `zip_entry_name`
 
+Returns a local name of the current zip entry.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -867,15 +869,6 @@ Source: [zip.h:324](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT const char * zip_entry_name ( struct zip_t * zip )
 ```
-
-Returns a local name of the current zip entry.
-
-The main difference between user's entry name and local entry name
-is optional relative path.
-Following .ZIP File Format Specification - the path stored MUST not contain
-a drive or device letter, or a leading slash.
-All slashes MUST be forward slashes '/' as opposed to backwards slashes '\'
-for compatibility with Amiga and UNIX file systems etc.
 
 **Result:** the pointer to the current zip entry name, or NULL on error.
 
@@ -905,6 +898,18 @@ Specify files, archive name and operation as command arguments. Example license 
 archive\kuba_zip\zip_entry_name(input_zip)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The main difference between user's entry name and local entry name
+is optional relative path.
+Following .ZIP File Format Specification - the path stored MUST not contain
+a drive or device letter, or a leading slash.
+All slashes MUST be forward slashes '/' as opposed to backwards slashes '\'
+for compatibility with Amiga and UNIX file systems etc.
+
+</details>
+
 **C implementation:** [zip.c:2326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2326)
 
 Source: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L289) · [zip.h:303](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L303) · [unzipcli.c:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L141)
@@ -914,6 +919,8 @@ Source: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 <a id="method-capi_2f6646e260c16e97"></a>
 ## `zip_entry_noallocread`
+
+Extracts the current zip entry into a memory buffer using no memory allocation.
 
 ### Arguments
 
@@ -929,22 +936,25 @@ Source: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 extern ZIP_EXPORT ssize_t zip_entry_noallocread ( struct zip_t * zip , void * buf , size_t bufsize )
 ```
 
-Extracts the current zip entry into a memory buffer using no memory allocation.
-
 **Result:** the return code - the number of bytes actually read on success.
 Otherwise a negative number (< 0) on error (e.g. bufsize is not
 large enough).
-
-note: ensure supplied output buffer is large enough.
-zip_entry_size function (returns uncompressed size for the current
-entry) can be handy to estimate how big buffer is needed.
-For large entries, please take a look at zip_entry_extract function.
 
 **Call shape [`zip_entry_noallocread`](../archive.lm2#L602):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: ensure supplied output buffer is large enough.
+zip_entry_size function (returns uncompressed size for the current
+entry) can be handy to estimate how big buffer is needed.
+For large entries, please take a look at zip_entry_extract function.
+
+</details>
 
 **C implementation:** [zip.c:2713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2713)
 
@@ -955,6 +965,8 @@ Source: [zip.h:436](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 <a id="method-capi_365c13157eb57695"></a>
 ## `zip_entry_noallocreadwithoffset`
+
+Extracts the part of the current zip entry into a memory buffer using no memory allocation for the buffer.
 
 ### Arguments
 
@@ -971,20 +983,23 @@ Source: [zip.h:436](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip , size_t offset , size_t size , void * buf )
 ```
 
-Extracts the part of the current zip entry into a memory buffer using no memory allocation for the buffer.
-
 **Result:** the return code - the number of bytes actually read on success.
 Otherwise a negative number (< 0) on error (e.g. offset is too
 large).
-
-note: the iterator api uses an allocation to create its state
-note: each call will iterate from the start of the entry
 
 **Call shape [`zip_entry_noallocreadwithoffset`](../archive.lm2#L691):**
 
 ```lm2
 archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: the iterator api uses an allocation to create its state
+note: each call will iterate from the start of the entry
+
+</details>
 
 **C implementation:** [zip.c:2758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2758)
 
@@ -995,6 +1010,8 @@ Source: [zip.h:456](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 <a id="method-capi_6b944e7fb95e80e3"></a>
 ## `zip_entry_open`
+
+Opens an entry by name in the zip archive.
 
 ### Arguments
 
@@ -1008,12 +1025,6 @@ Source: [zip.h:456](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_entry_open ( struct zip_t * zip , const char * entryname )
 ```
-
-Opens an entry by name in the zip archive.
-
-For zip archive opened in 'w' or 'a' mode the function will append
-a new entry. In readonly mode the function tries to locate the entry
-in global dictionary.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
@@ -1043,6 +1054,15 @@ Specify files, archive name and operation as command arguments. Example license 
 archive\kuba_zip\zip_entry_open(input_zip input_entryname)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+For zip archive opened in 'w' or 'a' mode the function will append
+a new entry. In readonly mode the function tries to locate the entry
+in global dictionary.
+
+</details>
+
 **C implementation:** [zip.c:2011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2011)
 
 Source: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L238) · [zip.h:250](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L250) · [zipcli.c:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/zipcli.c#L116)
@@ -1052,6 +1072,8 @@ Source: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 <a id="method-capi_2395e31527190e2f"></a>
 ## `zip_entry_openbyindex`
+
+Opens a new entry by index in the zip archive.
 
 ### Arguments
 
@@ -1065,11 +1087,6 @@ Source: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_entry_openbyindex ( struct zip_t * zip , size_t index )
 ```
-
-Opens a new entry by index in the zip archive.
-
-This function is only valid if zip archive was opened in 'r' (readonly)
-mode.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
@@ -1099,6 +1116,14 @@ Specify files, archive name and operation as command arguments. Example license 
 archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This function is only valid if zip archive was opened in 'r' (readonly)
+mode.
+
+</details>
+
 **C implementation:** [zip.c:2019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2019)
 
 Source: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L267) · [zip.h:278](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L278) · [unzipcli.c:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L138)
@@ -1108,6 +1133,8 @@ Source: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 <a id="method-capi_b9101252565df1f9"></a>
 ## `zip_entry_opencasesensitive`
+
+Opens an entry by name in the zip archive.
 
 ### Arguments
 
@@ -1122,12 +1149,6 @@ Source: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const char * entryname )
 ```
 
-Opens an entry by name in the zip archive.
-
-For zip archive opened in 'w' or 'a' mode the function will append
-a new entry. In readonly mode the function tries to locate the entry
-in global dictionary (case sensitive).
-
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
 **Call shape [`zip_entry_opencasesensitive`](../archive.lm2#L548):**
@@ -1135,6 +1156,15 @@ in global dictionary (case sensitive).
 ```lm2
 archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+For zip archive opened in 'w' or 'a' mode the function will append
+a new entry. In readonly mode the function tries to locate the entry
+in global dictionary (case sensitive).
+
+</details>
 
 **C implementation:** [zip.c:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2015)
 
@@ -1145,6 +1175,8 @@ Source: [zip.h:252](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 <a id="method-capi_4f17861b68c605b4"></a>
 ## `zip_entry_read`
+
+Extracts the current zip entry into output buffer.
 
 ### Arguments
 
@@ -1160,15 +1192,8 @@ Source: [zip.h:252](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 extern ZIP_EXPORT ssize_t zip_entry_read ( struct zip_t * zip , void * * buf , size_t * bufsize )
 ```
 
-Extracts the current zip entry into output buffer.
-
-The function allocates sufficient memory for a output buffer.
-
 **Result:** the return code - the number of bytes actually read on success.
 Otherwise a negative number (< 0) on error.
-
-note: remember to release memory allocated for a output buffer.
-for large entries, please take a look at zip_entry_extract function.
 
 **Upstream usage excerpt:**
 
@@ -1196,6 +1221,16 @@ Specify files, archive name and operation as command arguments. Example license 
 archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The function allocates sufficient memory for a output buffer.
+
+note: remember to release memory allocated for a output buffer.
+for large entries, please take a look at zip_entry_extract function.
+
+</details>
+
 **C implementation:** [zip.c:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-2679)
 
 Source: [zip.h:418](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L418) · [zip.h:433](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L433) · [unzipcli.c:235](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/kuba_zip/cmd/unzipcli.c#L235)
@@ -1205,6 +1240,8 @@ Source: [zip.h:418](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 <a id="method-capi_f65ca532064869ff"></a>
 ## `zip_entry_size`
+
+Returns the uncompressed size of the current zip entry. Alias for zip_entry_uncomp_size (for backward compatibility).
 
 ### Arguments
 
@@ -1217,8 +1254,6 @@ Source: [zip.h:418](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_size ( struct zip_t * zip )
 ```
-
-Returns the uncompressed size of the current zip entry. Alias for zip_entry_uncomp_size (for backward compatibility).
 
 **Result:** the uncompressed size in bytes.
 
@@ -1258,6 +1293,8 @@ Source: [zip.h:334](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_229c88073ab9303c"></a>
 ## `zip_entry_uncomp_size`
 
+Returns the uncompressed size of the current zip entry.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1269,8 +1306,6 @@ Source: [zip.h:334](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip )
 ```
-
-Returns the uncompressed size of the current zip entry.
 
 **Result:** the uncompressed size in bytes.
 
@@ -1290,6 +1325,8 @@ Source: [zip.h:344](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_7a31ad0555924465"></a>
 ## `zip_entry_write`
 
+Compresses an input buffer for the current zip entry.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1303,8 +1340,6 @@ Source: [zip.h:344](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_entry_write ( struct zip_t * zip , const void * buf , size_t bufsize )
 ```
-
-Compresses an input buffer for the current zip entry.
 
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
@@ -1324,6 +1359,8 @@ Source: [zip.h:392](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_d77a201e748c0329"></a>
 ## `zip_extract`
 
+Extracts a zip archive file into directory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1339,14 +1376,6 @@ Source: [zip.h:392](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , int ( * on_extract_entry ) ( const char * filename , void * arg ) , void * arg )
 ```
 
-Extracts a zip archive file into directory.
-
-If on_extract_entry is not NULL, the callback will be called after
-successfully extracted each zip entry.
-Returning a negative value from the callback will cause abort and return an
-error. The last argument (void *arg) is optional, which you can use to pass
-data to the on_extract_entry callback.
-
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
 **Call shape [`zip_extract`](../archive.lm2#L313):**
@@ -1354,6 +1383,17 @@ data to the on_extract_entry callback.
 ```lm2
 archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If on_extract_entry is not NULL, the callback will be called after
+successfully extracted each zip entry.
+Returning a negative value from the callback will cause abort and return an
+error. The last argument (void *arg) is optional, which you can use to pass
+data to the on_extract_entry callback.
+
+</details>
 
 **C implementation:** [zip.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3382)
 
@@ -1364,6 +1404,8 @@ Source: [zip.h:706](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 <a id="method-capi_530dcb56943e3feb"></a>
 ## `zip_is64`
+
+Determines if the archive has a zip64 end of central directory headers.
 
 ### Arguments
 
@@ -1376,8 +1418,6 @@ Source: [zip.h:706](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )
 ```
-
-Determines if the archive has a zip64 end of central directory headers.
 
 **Result:** the return code - 1 (true), 0 (false), negative number (< 0) on
 error.
@@ -1398,6 +1438,8 @@ Source: [zip.h:218](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_9d75fc1847b88a41"></a>
 ## `zip_offset`
 
+Returns the offset in the stream where the zip header is located.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1410,8 +1452,6 @@ Source: [zip.h:218](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )
 ```
-
-Returns the offset in the stream where the zip header is located.
 
 **Result:** the return code - 0 if successful, negative number (< 0) on error.
 
@@ -1431,6 +1471,8 @@ Source: [zip.h:228](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_04eb4cc70b84b6f0"></a>
 ## `zip_open`
 
+Opens zip archive with compression level using the given mode.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1444,8 +1486,6 @@ Source: [zip.h:228](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open ( const char * zipname , int level , char mode )
 ```
-
-Opens zip archive with compression level using the given mode.
 
 **Result:** the zip archive handler or NULL on error
 
@@ -1485,6 +1525,8 @@ Source: [zip.h:147](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_91cecfc8b91873e3"></a>
 ## `zip_open_with_password`
 
+Opens zip archive with a password for encryption/decryption using Traditional PKWARE Encryption.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1499,8 +1541,6 @@ Source: [zip.h:147](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open_with_password ( const char * zipname , int level , char mode , const char * password )
 ```
-
-Opens zip archive with a password for encryption/decryption using Traditional PKWARE Encryption.
 
 **Result:** the zip archive handler or NULL on error
 
@@ -1540,6 +1580,8 @@ Source: [zip.h:179](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_4c9bd5bcf68436db"></a>
 ## `zip_open_with_password_and_error`
 
+Opens zip archive with a password, additionally returning an error code.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1555,8 +1597,6 @@ Source: [zip.h:179](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT struct zip_t * zip_open_with_password_and_error ( const char * zipname , int level , char mode , const char * password , int * errnum )
 ```
-
-Opens zip archive with a password, additionally returning an error code.
 
 **Result:** the zip archive handler or NULL on error
 
@@ -1596,6 +1636,8 @@ Source: [zip.h:195](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_91d8527519970d95"></a>
 ## `zip_openwitherror`
 
+Opens zip archive with compression level using the given mode. The function additionally returns @param errnum -
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1610,8 +1652,6 @@ Source: [zip.h:195](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT struct zip_t * zip_openwitherror ( const char * zipname , int level , char mode , int * errnum )
 ```
-
-Opens zip archive with compression level using the given mode. The function additionally returns @param errnum -
 
 **Result:** the zip archive handler or NULL on error
 
@@ -1651,6 +1691,8 @@ Source: [zip.h:162](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_852d4628b1e51572"></a>
 ## `zip_stream_close`
 
+Close zip archive releases resources.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1660,8 +1702,6 @@ Source: [zip.h:162](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )
 ```
-
-Close zip archive releases resources.
 
 **Native result:** `void`.
 
@@ -1681,6 +1721,8 @@ Source: [zip.h:636](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_3e8e7542a5e49038"></a>
 ## `zip_stream_copy`
 
+Copy zip archive stream output buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1694,8 +1736,6 @@ Source: [zip.h:636](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , size_t * bufsize )
 ```
-
-Copy zip archive stream output buffer.
 
 **Result:** copy size
 
@@ -1715,6 +1755,8 @@ Source: [zip.h:624](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_4fa962875eff8aa2"></a>
 ## `zip_stream_extract`
 
+Extracts a zip archive stream into directory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1731,14 +1773,6 @@ Source: [zip.h:624](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , const char * dir , int ( * on_extract ) ( const char * filename , void * arg ) , void * arg )
 ```
 
-Extracts a zip archive stream into directory.
-
-If on_extract is not NULL, the callback will be called after
-successfully extracted each zip entry.
-Returning a negative value from the callback will cause abort and return an
-error. The last argument (void *arg) is optional, which you can use to pass
-data to the on_extract callback.
-
 **Result:** the return code - 0 on success, negative number (< 0) on error.
 
 **Call shape [`zip_stream_extract`](../archive.lm2#L409):**
@@ -1746,6 +1780,17 @@ data to the on_extract callback.
 ```lm2
 archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If on_extract is not NULL, the callback will be called after
+successfully extracted each zip entry.
+Returning a negative value from the callback will cause abort and return an
+error. The last argument (void *arg) is optional, which you can use to pass
+data to the on_extract callback.
+
+</details>
 
 **C implementation:** [zip.c:3039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=en#line-3039)
 
@@ -1756,6 +1801,8 @@ Source: [zip.h:545](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 
 <a id="method-capi_6cf5f7a2e65c7a2d"></a>
 ## `zip_stream_open`
+
+Opens zip archive stream into memory.
 
 ### Arguments
 
@@ -1771,8 +1818,6 @@ Source: [zip.h:545](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_open ( const char * stream , size_t size , int level , char mode )
 ```
-
-Opens zip archive stream into memory.
 
 **Result:** the zip archive handler or NULL on error
 
@@ -1792,6 +1837,8 @@ Source: [zip.h:569](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_f55c5dab39ed07d4"></a>
 ## `zip_stream_open_with_password`
 
+Opens zip archive stream into memory with a password.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1807,8 +1854,6 @@ Source: [zip.h:569](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * stream , size_t size , int level , char mode , const char * password )
 ```
-
-Opens zip archive stream into memory with a password.
 
 **Result:** the zip archive handler or NULL on error
 
@@ -1828,6 +1873,8 @@ Source: [zip.h:587](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_954666ac4401e4b1"></a>
 ## `zip_stream_openwitherror`
 
+Opens zip archive stream into memory. The function additionally returns @param errnum -
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1843,8 +1890,6 @@ Source: [zip.h:587](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream , size_t size , int level , char mode , int * errnum )
 ```
-
-Opens zip archive stream into memory. The function additionally returns @param errnum -
 
 **Result:** the zip archive handler or NULL on error
 
@@ -1864,6 +1909,8 @@ Source: [zip.h:602](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 <a id="method-capi_28d1d364fc475166"></a>
 ## `zip_strerror`
 
+Looks up the error message string corresponding to an error number.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1875,8 +1922,6 @@ Source: [zip.h:602](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de
 ```c
 extern ZIP_EXPORT const char * zip_strerror ( int errnum )
 ```
-
-Looks up the error message string corresponding to an error number.
 
 **Result:** error message string corresponding to errnum or NULL if error is
 not found.

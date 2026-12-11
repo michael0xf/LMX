@@ -1548,6 +1548,13 @@
   document\dom\libdom\dom_html_options_collection_ref(input_col)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  col object коллекции
+
+  </details>
+
   **Реализация C:** [html_options_collection.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=ru#line-219)
 
   Источник: [html_options_collection.c:214](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/html/html_options_collection.c#L214) · [html_options_collection.h:29](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/html/html_options_collection.h#L29)
@@ -1585,6 +1592,13 @@
   ```lm2
   document\dom\libdom\dom_html_options_collection_unref(input_col)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  col object коллекции
+
+  </details>
 
   **Реализация C:** [html_options_collection.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=ru#line-232)
 

@@ -44,6 +44,8 @@ PositiveRemainder:
 <a id="method-capi_9ffe55bb7492a493"></a>
 ## `hexwave_change`
 
+описание см. в документации выше
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -60,11 +62,6 @@ PositiveRemainder:
 STB_HEXWAVE_DEF void hexwave_change ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
 ```
 
-описание см. в документации выше
-
-Reflection тестируется как 0 или ненулевой peak_time привязан к 0..1
-half_height  не закреплен zero_wait зафиксирован к 0..1
-
 **Нативный результат:** `STB_HEXWAVE_DEF void`.
 
 **Форма вызова [`hexwave_change`](../image.lm2#L77919):**
@@ -72,6 +69,14 @@ half_height  не закреплен zero_wait зафиксирован к 0..1
 ```lm2
 image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Reflection тестируется как 0 или ненулевой peak_time привязан к 0..1
+half_height  не закреплен zero_wait зафиксирован к 0..1
+
+</details>
 
 **Реализация в заголовке:** [stb_hexwave.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-287)
 
@@ -82,6 +87,8 @@ image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_heig
 
 <a id="method-capi_612c5e95808b5b36"></a>
 ## `hexwave_create`
+
+user_buffer: передать тот же parameter, что и в hexwave_init.
 
 ### Аргументы
 
@@ -98,8 +105,6 @@ image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_heig
 ```c
 STB_HEXWAVE_DEF void hexwave_create ( HexWave * hex , int reflect , float peak_time , float half_height , float zero_wait )
 ```
-
-user_buffer: передать тот же parameter, что и в hexwave_init.
 
 **Нативный результат:** `STB_HEXWAVE_DEF void`.
 
@@ -119,6 +124,8 @@ image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_heig
 <a id="method-capi_16f4cf6b52e69e2f"></a>
 ## `hexwave_generate_samples`
 
+см. документы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -133,8 +140,6 @@ image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_heig
 ```c
 STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples , HexWave * hex , float freq )
 ```
-
-см. документы
 
 **Нативный результат:** `STB_HEXWAVE_DEF void`.
 
@@ -167,6 +172,8 @@ if: hasItem
 <a id="method-capi_bb1dbabe2b2e2978"></a>
 ## `hexwave_init`
 
+buffer должен быть NULL или 4*(ширина*(oversample+1)*2 +
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -180,8 +187,6 @@ if: hasItem
 ```c
 STB_HEXWAVE_DEF void hexwave_init ( int width , int oversample , float * user_buffer )
 ```
-
-buffer должен быть NULL или 4*(ширина*(oversample+1)*2 +
 
 **Нативный результат:** `STB_HEXWAVE_DEF void`.
 
@@ -201,6 +206,8 @@ image\stb\hexwave_init(input_width input_oversample input_user_buffer)
 <a id="method-capi_91d4e43789850ccd"></a>
 ## `hexwave_shutdown`
 
+ширина: размер BLEP, из 4..64, больше работает медленнее и больше memory, но меньше псевдонимов. Передискретизация: 2+, количество позиций подвыборки, больший размер использует больше memory, но меньше шума 16*width*(oversample+1) byte, должен оставаться выделенным, пока библиотека технически, для этого требуется только: 8*( ширина * (передискретизация + 1)) + 8*((ширина * передискретизация) + 1) byte
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -213,10 +220,6 @@ image\stb\hexwave_init(input_width input_oversample input_user_buffer)
 STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
 ```
 
-ширина: размер BLEP, из 4..64, больше работает медленнее и больше memory, но меньше псевдонимов. Передискретизация: 2+, количество позиций подвыборки, больший размер использует больше memory, но меньше шума 16*width*(oversample+1) byte, должен оставаться выделенным, пока библиотека технически, для этого требуется только: 8*( ширина * (передискретизация + 1)) + 8*((ширина * передискретизация) + 1) byte
-
-ширина может быть больше, чем 64, если вы зададите для STB_HEXWAVE_MAX_BLEP_LENGTH большее значение.
-
 **Нативный результат:** `STB_HEXWAVE_DEF void`.
 
 **Форма вызова [`hexwave_shutdown`](../image.lm2#L79616):**
@@ -224,6 +227,13 @@ STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
 ```lm2
 image\stb\hexwave_shutdown(input_user_buffer)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+ширина может быть больше, чем 64, если вы зададите для STB_HEXWAVE_MAX_BLEP_LENGTH большее значение.
+
+</details>
 
 **Реализация в заголовке:** [stb_hexwave.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-546)
 
@@ -234,6 +244,8 @@ image\stb\hexwave_shutdown(input_user_buffer)
 
 <a id="method-capi_4b76c15cc15e2fe9"></a>
 ## `stb_c_lexer_get_location`
+
+эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF.
 
 ### Аргументы
 
@@ -247,8 +259,6 @@ image\stb\hexwave_shutdown(input_user_buffer)
 extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * where , stb_lex_location * loc )
 ```
 
-эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF. Вывод: - lexer->token - это token ID, который является code point Unicode для одного token char, < 0 для многосимвольного или eof или ошибки - lexer->real_number — это константа double для CLEX_floatlit или CLEX_intlit, если STB_C_LEX_INTEGERS_AS_DOUBLES — lexer->int_number — integer константа для CLEX_intlit, если !STB_C_LEX_INTEGERS_AS_DOUBLES, или символ для CLEX_charlit - lexer->string — это string, завершающаяся 0, для CLEX_dqstring или CLEX_sqstring или CLEX_id — lexer->string_len — длина lexer->string в byte
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stb_c_lexer_get_location`](../image.lm2#L78297):**
@@ -256,6 +266,13 @@ extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * wh
 ```lm2
 image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+эта function возвращает ненулевое значение, если token анализируется, или 0, если он находится в EOF. Вывод: - lexer->token - это token ID, который является code point Unicode для одного token char, < 0 для многосимвольного или eof или ошибки - lexer->real_number — это константа double для CLEX_floatlit или CLEX_intlit, если STB_C_LEX_INTEGERS_AS_DOUBLES — lexer->int_number — integer константа для CLEX_intlit, если !STB_C_LEX_INTEGERS_AS_DOUBLES, или символ для CLEX_charlit - lexer->string — это string, завершающаяся 0, для CLEX_dqstring или CLEX_sqstring или CLEX_id — lexer->string_len — длина lexer->string в byte
+
+</details>
 
 **Реализация в заголовке:** [stb_c_lexer.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-308)
 
@@ -266,6 +283,8 @@ image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 
 <a id="method-capi_1afa0594bb19df85"></a>
 ## `stb_c_lexer_get_token`
+
+эта function инициализирует structure 'lexer'. Входные данные: - input_stream указывает на файл для анализа, загруженный в memory - input_stream_end указывает на конец файла или NULL, если вы используете 0-for-EOF - string_store  - storage, которое лексер может использовать для хранения проанализированных string. и идентификаторы — store_length — длина этого storage
 
 ### Аргументы
 
@@ -279,10 +298,6 @@ image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 extern int stb_c_lexer_get_token ( stb_lexer * lexer )
 ```
 
-эта function инициализирует structure 'lexer'. Входные данные: - input_stream указывает на файл для анализа, загруженный в memory - input_stream_end указывает на конец файла или NULL, если вы используете 0-for-EOF - string_store  - storage, которое лексер может использовать для хранения проанализированных string. и идентификаторы — store_length — длина этого storage
-
-Обратите внимание: если input_stream_end — это NULL, то входная string должна заканчиваться NUL, и разрешено использовать STB_C_LEX_USE_STDLIB для анализа чисел. Если вы хотите использовать не-NULL input_stream_end, STB_C_LEX_USE_STDLIB , необходимо установить значение N, иначе библиотека просто вернет ошибки синтаксического анализа.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`stb_c_lexer_get_token`](../image.lm2#L79629):**
@@ -290,6 +305,13 @@ extern int stb_c_lexer_get_token ( stb_lexer * lexer )
 ```lm2
 image\stb\stb_c_lexer_get_token(input_lexer)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание: если input_stream_end — это NULL, то входная string должна заканчиваться NUL, и разрешено использовать STB_C_LEX_USE_STDLIB для анализа чисел. Если вы хотите использовать не-NULL input_stream_end, STB_C_LEX_USE_STDLIB , необходимо установить значение N, иначе библиотека просто вернет ошибки синтаксического анализа.
+
+</details>
 
 **Реализация в заголовке:** [stb_c_lexer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-599)
 
@@ -300,6 +322,8 @@ image\stb\stb_c_lexer_get_token(input_lexer)
 
 <a id="method-capi_66dcdec71640afa6"></a>
 ## `stb_c_lexer_init`
+
+function API
 
 ### Аргументы
 
@@ -314,8 +338,6 @@ image\stb\stb_c_lexer_get_token(input_lexer)
 ```c
 extern void stb_c_lexer_init ( stb_lexer * lexer , const char * input_stream , const char * input_stream_end , char * string_store , int store_length )
 ```
-
-function API
 
 **Нативный результат:** `void`.
 
@@ -523,6 +545,8 @@ image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
 <a id="method-capi_10bb9e9335d8c255"></a>
 ## `stb_include_file`
 
+Загрузите файл 'filename' и выполните обработку включения string в нем. обратите внимание, что 'filename' открывается напрямую; 'path_to_includes' не используется. Чтобы освободить return value, передайте его в stb_include_free().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -537,8 +561,6 @@ image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
 ```c
 char * stb_include_file ( const char * filename , const char * inject , const char * path_to_includes , char error [ 256 ] )
 ```
-
-Загрузите файл 'filename' и выполните обработку включения string в нем. обратите внимание, что 'filename' открывается напрямую; 'path_to_includes' не используется. Чтобы освободить return value, передайте его в stb_include_free().
 
 **Нативный результат:** `char *`.
 
@@ -558,6 +580,8 @@ image\stb\stb_include_file(input_filename input_inject input_path_to_includes in
 <a id="method-capi_2fc037672ca2e91b"></a>
 ## `stb_include_free`
 
+Бесплатные возвратные значения stb_include_xxx
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -567,8 +591,6 @@ image\stb\stb_include_file(input_filename input_inject input_path_to_includes in
 ```c
 void stb_include_free ( char * p )
 ```
-
-Бесплатные возвратные значения stb_include_xxx
 
 **Нативный результат:** `void`.
 
@@ -588,6 +610,8 @@ image\stb\stb_include_free(input_p)
 <a id="method-capi_c5643ba4d958ca38"></a>
 ## `stb_include_string`
 
+Выполните обработку включения string 'str'. Чтобы освободить return value, передайте его в stb_include_free().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -603,8 +627,6 @@ image\stb\stb_include_free(input_p)
 ```c
 char * stb_include_string ( const char * str , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
 ```
-
-Выполните обработку включения string 'str'. Чтобы освободить return value, передайте его в stb_include_free().
 
 **Нативный результат:** `char *`.
 
@@ -636,6 +658,8 @@ int: hasAddress address != 0
 <a id="method-capi_8d28245e2bee953e"></a>
 ## `stb_include_strings`
 
+Объедините string 'strs' и выполните обработку включения результата. Чтобы освободить return value, передайте его в stb_include_free().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -652,8 +676,6 @@ int: hasAddress address != 0
 ```c
 char * stb_include_strings ( const char * * strs , int count , const char * inject , const char * path_to_includes , const char * filename_for_line_directive , char error [ 256 ] )
 ```
-
-Объедините string 'strs' и выполните обработку включения результата. Чтобы освободить return value, передайте его в stb_include_free().
 
 **Нативный результат:** `char *`.
 
@@ -1194,6 +1216,8 @@ float: difference observed - reference
 <a id="method-capi_9c40e5826bd2e1d6"></a>
 ## `stbcc_get_unique_id`
 
+получить уникальный идентификатор подключенного компонента, в котором он находится; он не обязательно маленький, вам понадобится hash table или что-то еще, чтобы переназначить его (или просто используйте
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1207,8 +1231,6 @@ float: difference observed - reference
 ```c
 extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
 ```
-
-получить уникальный идентификатор подключенного компонента, в котором он находится; он не обязательно маленький, вам понадобится hash table или что-то еще, чтобы переназначить его (или просто используйте
 
 **Нативный результат:** `unsigned int`.
 
@@ -1228,6 +1250,8 @@ image\stb\stbcc_get_unique_id(input_g input_x input_y)
 <a id="method-capi_f4f68748e9e2c5b4"></a>
 ## `stbcc_grid_sizeof`
 
+///////////////////////////////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 Без аргументов.
@@ -1237,12 +1261,6 @@ image\stb\stbcc_get_unique_id(input_g input_x input_y)
 ```c
 extern size_t stbcc_grid_sizeof ( void )
 ```
-
-///////////////////////////////////////////////////////////////////////////////////////
-
-инициализация
-
-вы выделяете structure данных сетки под этот размер (обратите внимание, что она будет очень большой!!!)
 
 **Нативный результат:** `size_t`.
 
@@ -1264,6 +1282,15 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+инициализация
+
+вы выделяете structure данных сетки под этот размер (обратите внимание, что она будет очень большой!!!)
+
+</details>
+
 **Реализация в заголовке:** [stb_connected_components.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-583)
 
 Источник: [stb_connected_components.h:95](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L95) · [stb_connected_components.h:101](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_connected_components.h#L101)
@@ -1273,6 +1300,8 @@ int: atLeast16 measured >= 16
 
 <a id="method-capi_467a2d02c0bdd49f"></a>
 ## `stbcc_init_grid`
+
+инициализировать сетку, значение карты [] равно 0 = проходимо, не-0 является сплошным
 
 ### Аргументы
 
@@ -1286,8 +1315,6 @@ int: atLeast16 measured >= 16
 ```c
 extern void stbcc_init_grid ( stbcc_grid * g , unsigned char * map , int w , int h )
 ```
-
-инициализировать сетку, значение карты [] равно 0 = проходимо, не-0 является сплошным
 
 **Нативный результат:** `void`.
 
@@ -1307,6 +1334,8 @@ image\stb\stbcc_init_grid(input_g input_map input_w input_h)
 <a id="method-capi_10bfab31d13a94a6"></a>
 ## `stbcc_query_grid_node_connection`
 
+запрос, достижимы ли два квадрата сетки друг от друга
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1322,8 +1351,6 @@ image\stb\stbcc_init_grid(input_g input_map input_w input_h)
 ```c
 extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 , int x2 , int y2 )
 ```
-
-запрос, достижимы ли два квадрата сетки друг от друга
 
 **Нативный результат:** `int`.
 
@@ -1343,6 +1370,8 @@ image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 in
 <a id="method-capi_f782f266dbbe23e2"></a>
 ## `stbcc_query_grid_open`
 
+запросить structure данных сетки, является ли данный квадрат открытым или нет
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1356,8 +1385,6 @@ image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 in
 ```c
 extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
 ```
-
-запросить structure данных сетки, является ли данный квадрат открытым или нет
 
 **Нативный результат:** `int`.
 
@@ -1377,6 +1404,8 @@ image\stb\stbcc_query_grid_open(input_g input_x input_y)
 <a id="method-capi_487151b028e10e0b"></a>
 ## `stbcc_update_batch_begin`
 
+///////////////////////////////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1387,12 +1416,6 @@ image\stb\stbcc_query_grid_open(input_g input_x input_y)
 extern void stbcc_update_batch_begin ( stbcc_grid * g )
 ```
 
-///////////////////////////////////////////////////////////////////////////////////////
-
-бонусные function
-
-оберните несколько вызовов stbcc_update_grid в эти function, чтобы более эффективно вычислять несколько обновлений; не могу делать запросы внутри пакета
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbcc_update_batch_begin`](../image.lm2#L79639):**
@@ -1400,6 +1423,15 @@ extern void stbcc_update_batch_begin ( stbcc_grid * g )
 ```lm2
 image\stb\stbcc_update_batch_begin(input_g)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+бонусные function
+
+оберните несколько вызовов stbcc_update_grid в эти function, чтобы более эффективно вычислять несколько обновлений; не могу делать запросы внутри пакета
+
+</details>
 
 **Реализация в заголовке:** [stb_connected_components.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-570)
 
@@ -1439,6 +1471,8 @@ image\stb\stbcc_update_batch_end(input_g)
 <a id="method-capi_becf28a738447ad2"></a>
 ## `stbcc_update_grid`
 
+///////////////////////////////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1452,12 +1486,6 @@ image\stb\stbcc_update_batch_end(input_g)
 extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
 ```
 
-///////////////////////////////////////////////////////////////////////////////////////
-
-основной функционал
-
-обновить состояние квадрата сетки, 0 = проходимо, не-0 твердое, я могу добавить пакетное обновление, если это необходимо
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbcc_update_grid`](../image.lm2#L78378):**
@@ -1465,6 +1493,15 @@ extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
 ```lm2
 image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+основной функционал
+
+обновить состояние квадрата сетки, 0 = проходимо, не-0 твердое, я могу добавить пакетное обновление, если это необходимо
+
+</details>
 
 **Реализация в заголовке:** [stb_connected_components.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-529)
 
@@ -1504,6 +1541,8 @@ seq\stb\stbds_arrfreef(input_a)
 <a id="method-capi_1c35c966fdd19f62"></a>
 ## `stbds_arrgrowf`
 
+Реализация stbds_arr
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1519,11 +1558,6 @@ seq\stb\stbds_arrfreef(input_a)
 extern void * stbds_arrgrowf ( void * a , size_t elemsize , size_t addlen , size_t min_cap )
 ```
 
-Реализация stbds_arr
-
-int *prev_allocs[65536];
-int num_prev;
-
 **Нативный результат:** `void *`.
 
 **Форма вызова [`stbds_arrgrowf`](../seq.lm2#L5685):**
@@ -1531,6 +1565,14 @@ int num_prev;
 ```lm2
 seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+int *prev_allocs[65536];
+int num_prev;
+
+</details>
 
 **Реализация в заголовке:** [stb_ds.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-819)
 
@@ -1541,6 +1583,8 @@ seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 
 <a id="method-capi_6211526ca91c9657"></a>
 ## `stbds_hash_bytes`
+
+это хеш-function, используемые внутри, если вы хотите их протестировать или использовать для других целей.
 
 ### Аргументы
 
@@ -1555,8 +1599,6 @@ seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 ```c
 extern size_t stbds_hash_bytes ( void * p , size_t len , size_t seed )
 ```
-
-это хеш-function, используемые внутри, если вы хотите их протестировать или использовать для других целей.
 
 **Нативный результат:** `size_t`.
 
@@ -1836,6 +1878,8 @@ seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mod
 <a id="method-capi_5bd3b03bb8fc2135"></a>
 ## `stbds_rand_seed`
 
+для защиты от злоумышленников задайте в библиотеке случайное число, хотя бы time(), но лучше чем сильнее
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1845,8 +1889,6 @@ seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mod
 ```c
 extern void stbds_rand_seed ( size_t seed )
 ```
-
-для защиты от злоумышленников задайте в библиотеке случайное число, хотя бы time(), но лучше чем сильнее
 
 **Нативный результат:** `void`.
 
@@ -1956,6 +1998,8 @@ seq\stb\stbds_strreset(input_a)
 <a id="method-capi_361fda3e73429a48"></a>
 ## `stbds_unit_tests`
 
+нужно #define STBDS_UNIT_TESTS, чтобы вызвать это
+
 ### Аргументы
 
 Без аргументов.
@@ -1963,8 +2007,6 @@ seq\stb\stbds_strreset(input_a)
 ```c
 extern void stbds_unit_tests ( void )
 ```
-
-нужно #define STBDS_UNIT_TESTS, чтобы вызвать это
 
 **Нативный результат:** `void`.
 
@@ -1984,6 +2026,8 @@ seq\stb\stbds_unit_tests()
 <a id="method-capi_1a428404bb9918e3"></a>
 ## `stbhw_build_tileset_from_image`
 
+создайте набор плиток из изображения, соответствующего шаблону, созданному этой библиотекой. (вы выделяете memory для stbhw_tileset, и function заполняет ее; memory для отдельных плиток — malloc()ed). возвращает ненулевое значение в случае успеха, 0 в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1999,8 +2043,6 @@ seq\stb\stbds_unit_tests()
 ```c
 STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned char * pixels , int stride_in_bytes , int w , int h )
 ```
-
-создайте набор плиток из изображения, соответствующего шаблону, созданному этой библиотекой. (вы выделяете memory для stbhw_tileset, и function заполняет ее; memory для отдельных плиток — malloc()ed). возвращает ненулевое значение в случае успеха, 0 в случае ошибки.
 
 **Нативный результат:** `int`.
 
@@ -2020,6 +2062,8 @@ image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_b
 <a id="method-capi_88cde5c564e536f0"></a>
 ## `stbhw_free_tileset`
 
+бесплатно набор тайлов, созданный stbhw_build_tileset_from_image
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2029,8 +2073,6 @@ image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_b
 ```c
 STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
 ```
-
-бесплатно набор тайлов, созданный stbhw_build_tileset_from_image
 
 **Нативный результат:** `void`.
 
@@ -2050,6 +2092,8 @@ image\stb\stbhw_free_tileset(input_ts)
 <a id="method-capi_8db19f06df79f425"></a>
 ## `stbhw_generate_image`
 
+создать карту размером w * h пикселей (3-byte каждый) возвращает ненулевое значение в случае успеха, 0 в случае ошибки не является thread-safe (использует глобальную structure данных, чтобы избежать управления memory) взвешивание должно быть NULL, поскольку взвешивание, отличное от NULL, в настоящее время не проверено
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2066,8 +2110,6 @@ image\stb\stbhw_free_tileset(input_ts)
 ```c
 STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting , unsigned char * pixels , int stride_in_bytes , int w , int h )
 ```
-
-создать карту размером w * h пикселей (3-byte каждый) возвращает ненулевое значение в случае успеха, 0 в случае ошибки не является thread-safe (использует глобальную structure данных, чтобы избежать управления memory) взвешивание должно быть NULL, поскольку взвешивание, отличное от NULL, в настоящее время не проверено
 
 **Нативный результат:** `int`.
 
@@ -2087,6 +2129,8 @@ image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_strid
 <a id="method-capi_cacd7946fdd106cd"></a>
 ## `stbhw_get_last_error`
 
+возвращает описание последней ошибки, вызванной любой function (не thread-safe)
+
 ### Аргументы
 
 Без аргументов.
@@ -2096,8 +2140,6 @@ image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_strid
 ```c
 STBHW_EXTERN const char * stbhw_get_last_error ( void )
 ```
-
-возвращает описание последней ошибки, вызванной любой function (не thread-safe)
 
 **Нативный результат:** `const char *`.
 
@@ -2117,6 +2159,8 @@ image\stb\stbhw_get_last_error()
 <a id="method-capi_0853a51ca9ccf512"></a>
 ## `stbhw_get_template_size`
 
+вычисляет размер, необходимый для изображения шаблона
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2128,8 +2172,6 @@ image\stb\stbhw_get_last_error()
 ```c
 STBHW_EXTERN void stbhw_get_template_size ( stbhw_config * c , int * w , int * h )
 ```
-
-вычисляет размер, необходимый для изображения шаблона
 
 **Нативный результат:** `void`.
 
@@ -2162,6 +2204,8 @@ if: hasItem
 <a id="method-capi_d6e525df10f9f125"></a>
 ## `stbhw_make_template`
 
+генерирует изображение шаблона, предполагая, что данные имеют длину 3*w*h byte, format RGB
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2177,8 +2221,6 @@ if: hasItem
 ```c
 STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data , int w , int h , int stride_in_bytes )
 ```
-
-генерирует изображение шаблона, предполагая, что данные имеют длину 3*w*h byte, format RGB
 
 **Нативный результат:** `int`.
 
@@ -2198,6 +2240,8 @@ image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in
 <a id="method-capi_0648a58f911d6bc7"></a>
 ## `stbi_convert_iphone_png_to_rgb`
 
+указать, следует ли нам обрабатывать изображения iPhone обратно в канонический format или просто передавать их через "as-is"
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2207,8 +2251,6 @@ image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in
 ```c
 STBIDEF void stbi_convert_iphone_png_to_rgb ( int flag_true_if_should_convert )
 ```
-
-указать, следует ли нам обрабатывать изображения iPhone обратно в канонический format или просто передавать их через "as-is"
 
 **Нативный результат:** `void`.
 
@@ -2400,6 +2442,8 @@ image\stb\stbi_hdr_to_ldr_scale(input_scale)
 <a id="method-capi_9f0f827715e7044d"></a>
 ## `stbi_image_free`
 
+освободите загруженное изображение -- это всего лишь free()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2409,8 +2453,6 @@ image\stb\stbi_hdr_to_ldr_scale(input_scale)
 ```c
 STBIDEF void stbi_image_free ( void * retval_from_stbi_load )
 ```
-
-освободите загруженное изображение -- это всего лишь free()
 
 **Нативный результат:** `void`.
 
@@ -2652,6 +2694,8 @@ image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
 <a id="method-capi_12797a4bed6a8c3c"></a>
 ## `stbi_info_from_memory`
 
+получить размеры и компоненты изображения без полного декодирования (старый API)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2667,8 +2711,6 @@ image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
 ```c
 STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * comp )
 ```
-
-получить размеры и компоненты изображения без полного декодирования (старый API)
 
 **Нативный результат:** `int`.
 
@@ -3105,6 +3147,8 @@ image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y inpu
 <a id="method-capi_1a22a48a124f22b0"></a>
 ## `stbi_load_16_from_memory`
 
+/////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3122,10 +3166,6 @@ image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y inpu
 STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-/////////////////////////////////
-
-16-bit на канал интерфейс
-
 **Нативный результат:** `stbi_us *`.
 
 **Форма вызова [`stbi_load_16_from_memory`](../image.lm2#L78704):**
@@ -3133,6 +3173,13 @@ STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , 
 ```lm2
 image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+16-bit на канал интерфейс
+
+</details>
 
 **Реализация в заголовке:** [stb_image.h:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1467)
 
@@ -3247,6 +3294,8 @@ image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file 
 <a id="method-capi_063ce5573bf961ee"></a>
 ## `stbi_load_from_memory`
 
+/////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3264,10 +3313,6 @@ image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file 
 STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-/////////////////////////////////
-
-8-bit на канал интерфейс
-
 **Нативный результат:** `stbi_uc *`.
 
 **Форма вызова [`stbi_load_from_memory`](../image.lm2#L78684):**
@@ -3275,6 +3320,13 @@ STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int
 ```lm2
 image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+8-bit на канал интерфейс
+
+</details>
 
 **Реализация в заголовке:** [stb_image.h:1484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1484)
 
@@ -3285,6 +3337,8 @@ image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_cha
 
 <a id="method-capi_b5b10c442ca2b571"></a>
 ## `stbi_load_gif_from_memory`
+
+для stbi_load_from_file pointer файла остается сразу после изображения
 
 ### Аргументы
 
@@ -3304,8 +3358,6 @@ image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_cha
 ```c
 STBIDEF stbi_uc * stbi_load_gif_from_memory ( stbi_uc const * buffer , int len , int * * delays , int * x , int * y , int * z , int * comp , int req_comp )
 ```
-
-для stbi_load_from_file pointer файла остается сразу после изображения
 
 **Нативный результат:** `stbi_uc *`.
 
@@ -3428,6 +3480,8 @@ image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file in
 <a id="method-capi_2ecb151984dd9342"></a>
 ## `stbi_loadf_from_memory`
 
+/////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3445,10 +3499,6 @@ image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file in
 STBIDEF float * stbi_loadf_from_memory ( stbi_uc const * buffer , int len , int * x , int * y , int * channels_in_file , int desired_channels )
 ```
 
-/////////////////////////////////
-
-float-поканальный интерфейс
-
 **Нативный результат:** `float *`.
 
 **Форма вызова [`stbi_loadf_from_memory`](../image.lm2#L78664):**
@@ -3456,6 +3506,13 @@ float-поканальный интерфейс
 ```lm2
 image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+float-поканальный интерфейс
+
+</details>
 
 **Реализация в заголовке:** [stb_image.h:1533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1533)
 
@@ -3467,6 +3524,8 @@ image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_ch
 <a id="method-capi_f6a8bf57c199493f"></a>
 ## `stbi_set_flip_vertically_on_load`
 
+переверните изображение по вертикали, чтобы первый пиксель в выходном array был внизу слева
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3476,8 +3535,6 @@ image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_ch
 ```c
 STBIDEF void stbi_set_flip_vertically_on_load ( int flag_true_if_should_flip )
 ```
-
-переверните изображение по вертикали, чтобы первый пиксель в выходном array был внизу слева
 
 **Нативный результат:** `void`.
 
@@ -3525,6 +3582,8 @@ image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip
 <a id="method-capi_fe812cfdf83974c7"></a>
 ## `stbi_set_unpremultiply_on_load`
 
+для format изображений, в которых явно указано, что у них предварительно умножена альфа, мы просто возвращаем цвета, хранящиеся в файле. установите этот flag, чтобы принудительно отменить предварительное умножение. результаты не определены, если переполнение без предварительного умножения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3534,8 +3593,6 @@ image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load ( int flag_true_if_should_unpremultiply )
 ```
-
-для format изображений, в которых явно указано, что у них предварительно умножена альфа, мы просто возвращаем цвета, хранящиеся в файле. установите этот flag, чтобы принудительно отменить предварительное умножение. результаты не определены, если переполнение без предварительного умножения.
 
 **Нативный результат:** `void`.
 
@@ -3555,6 +3612,8 @@ image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply
 <a id="method-capi_ef438d1748b09964"></a>
 ## `stbi_set_unpremultiply_on_load_thread`
 
+как указано выше, но применяется только к изображениям, загруженным в thread, вызывающий function. Эта function доступна только в том случае, если ваш compiler поддерживает локальные переменные thread; вызов его не сможет связать, если ваш compiler этого не сделает
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3564,8 +3623,6 @@ image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply
 ```c
 STBIDEF void stbi_set_unpremultiply_on_load_thread ( int flag_true_if_should_unpremultiply )
 ```
-
-как указано выше, но применяется только к изображениям, загруженным в thread, вызывающий function. Эта function доступна только в том случае, если ваш compiler поддерживает локальные переменные thread; вызов его не сможет связать, если ваш compiler этого не сделает
 
 **Нативный результат:** `void`.
 
@@ -4281,6 +4338,8 @@ image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 <a id="method-capi_ea955e0063a4c42e"></a>
 ## `stbi_zlib_decode_malloc_guesssize`
 
+Клиент ZLIB — используется PNG, доступен для других целей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4295,8 +4354,6 @@ image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 ```c
 STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len , int initial_size , int * outlen )
 ```
-
-Клиент ZLIB — используется PNG, доступен для других целей.
 
 **Нативный результат:** `char *`.
 
@@ -4425,6 +4482,8 @@ image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
 <a id="method-capi_3af6b0963c29cc16"></a>
 ## `stbir_build_samplers`
 
+===============================================================
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4436,15 +4495,6 @@ image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
 ```c
 STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
 ```
-
-===============================================================
-
-=========================================================== Вы можете вызвать build_samplers, чтобы предварительно построить все внутренние данные, которые нам нужны для повторной выборки.
-Затем, если вы вызовете resize_extended много раз с одним и тем же размером, вы заплатите стоимость только один раз.
-Если вы позвоните build_samplers, в конечном итоге вам придется позвонить free_samplers.
---------------------------------
-
-При этом создаются сэмплеры и выполняется одно распределение.
 
 **Нативный результат:** `int`.
 
@@ -4466,6 +4516,18 @@ int: matches observed = expected
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+=========================================================== Вы можете вызвать build_samplers, чтобы предварительно построить все внутренние данные, которые нам нужны для повторной выборки.
+Затем, если вы вызовете resize_extended много раз с одним и тем же размером, вы заплатите стоимость только один раз.
+Если вы позвоните build_samplers, в конечном итоге вам придется позвонить free_samplers.
+--------------------------------
+
+При этом создаются сэмплеры и выполняется одно распределение.
+
+</details>
+
 **Реализация в заголовке:** [stb_image_resize2.h:10019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10019)
 
 Источник: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L746) · [stb_image_resize2.h:757](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L757)
@@ -4475,6 +4537,8 @@ int: matches observed = expected
 
 <a id="method-capi_0153428a8ff2c4e0"></a>
 ## `stbir_build_samplers_with_splits`
+
+=========================================================== Используйте эти function для многопоточности. 1) Сначала вы вызываете stbir_build_samplers_with_splits в main thread 2) Затем stbir_resize_extended_split в каждом thread 3) stbir_free_samplers , когда это делается в main thread --------------------------------
 
 ### Аргументы
 
@@ -4489,13 +4553,6 @@ int: matches observed = expected
 STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_splits )
 ```
 
-=========================================================== Используйте эти function для многопоточности. 1) Сначала вы вызываете stbir_build_samplers_with_splits в main thread 2) Затем stbir_resize_extended_split в каждом thread 3) stbir_free_samplers , когда это делается в main thread --------------------------------
-
-Это создаст сэмплеры для потоковой обработки.
-Вы можете указать количество thread, которые хотите использовать (try_splits).
-Он возвращает количество разбиений (thread), с помощью которых вы можете его вызвать.
-Это может быть меньше: когда изображение не может быть разделено таким количеством способов или когда оценка сборки говорит, что большее количество thread не поможет.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`stbir_build_samplers_with_splits`](../image.lm2#L78037):**
@@ -4503,6 +4560,16 @@ STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_
 ```lm2
 image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это создаст сэмплеры для потоковой обработки.
+Вы можете указать количество thread, которые хотите использовать (try_splits).
+Он возвращает количество разбиений (thread), с помощью которых вы можете его вызвать.
+Это может быть меньше: когда изображение не может быть разделено таким количеством способов или когда оценка сборки говорит, что большее количество thread не поможет.
+
+</details>
 
 **Реализация в заголовке:** [stb_image_resize2.h:10003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10003)
 
@@ -4514,6 +4581,8 @@ image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 <a id="method-capi_4aef9a118ed58a70"></a>
 ## `stbir_free_samplers`
 
+Вы должны позвонить сюда, если вы звоните stbir_build_samplers или stbir_build_samplers_with_splits.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4523,8 +4592,6 @@ image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 ```c
 STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
 ```
-
-Вы должны позвонить сюда, если вы звоните stbir_build_samplers или stbir_build_samplers_with_splits.
 
 **Нативный результат:** `void`.
 
@@ -4543,6 +4610,8 @@ image\stb\stbir_free_samplers(input_resize)
 
 <a id="method-capi_b014bfb1105a2983"></a>
 ## `stbir_resize`
+
+средний API
 
 ### Аргументы
 
@@ -4567,8 +4636,6 @@ image\stb\stbir_free_samplers(input_resize)
 STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type , stbir_edge edge , stbir_filter filter )
 ```
 
-средний API
-
 **Нативный результат:** `void *`.
 
 **Форма вызова [`stbir_resize`](../image.lm2#L77817):**
@@ -4587,6 +4654,8 @@ image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_inpu
 <a id="method-capi_1188ed2139a37eec"></a>
 ## `stbir_resize_build_profile_info`
 
+используйте после вызова stbir_resize_extended (или stbir_build_samplers или stbir_build_samplers_with_splits)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4597,8 +4666,6 @@ image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_inpu
 ```c
 STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
 ```
-
-используйте после вызова stbir_resize_extended (или stbir_build_samplers или stbir_build_samplers_with_splits)
 
 **Нативный результат:** `void`.
 
@@ -4660,6 +4727,8 @@ int: matches observed = expected
 <a id="method-capi_815bd6999038b718"></a>
 ## `stbir_resize_extended_profile_info`
 
+использовать после вызова stbir_resize_extended
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4670,8 +4739,6 @@ int: matches observed = expected
 ```c
 STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize )
 ```
-
-использовать после вызова stbir_resize_extended
 
 **Нативный результат:** `void`.
 
@@ -4691,6 +4758,8 @@ image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 <a id="method-capi_03897341e6f0702f"></a>
 ## `stbir_resize_extended_split`
 
+Эта function выполняет разделение изменения размера (вы вызываете эту function для каждого разделения в нескольких thread). Разделение — это часть выходного пиксельного пространства изменения размера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4705,13 +4774,6 @@ image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_start , int split_count )
 ```
 
-Эта function выполняет разделение изменения размера (вы вызываете эту function для каждого разделения в нескольких thread). Разделение — это часть выходного пиксельного пространства изменения размера.
-
-Обратите внимание, что вы должны вызвать stbir_build_samplers_with_splits перед stbir_resize_extended_split!
-
-Обычно вы всегда будете называть stbir_resize_extended_split с split_start как thread_index и "1" для split_count.
-Но если у вас возникла странная ситуация, когда вам MIGHT нужны thread 8, а иногда только thread 4, вы можете использовать 0,2,4,6  для split_start и использовать "2" для split_count каждый раз, чтобы превратиться в Изменение размера резьбы 4. (Это необычно).
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`stbir_resize_extended_split`](../image.lm2#L78053):**
@@ -4719,6 +4781,16 @@ STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_sta
 ```lm2
 image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что вы должны вызвать stbir_build_samplers_with_splits перед stbir_resize_extended_split!
+
+Обычно вы всегда будете называть stbir_resize_extended_split с split_start как thread_index и "1" для split_count.
+Но если у вас возникла странная ситуация, когда вам MIGHT нужны thread 8, а иногда только thread 4, вы можете использовать 0,2,4,6  для split_start и использовать "2" для split_count каждый раз, чтобы превратиться в Изменение размера резьбы 4. (Это необычно).
+
+</details>
 
 **Реализация в заголовке:** [stb_image_resize2.h:10062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10062)
 
@@ -4768,6 +4840,8 @@ image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input
 <a id="method-capi_1fe61da615a9aed5"></a>
 ## `stbir_resize_init`
 
+API расширенной сложности
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4788,10 +4862,6 @@ image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input
 STBIRDEF void stbir_resize_init ( STBIR_RESIZE * resize , const void * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , void * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_layout , stbir_datatype data_type )
 ```
 
-API расширенной сложности
-
-Во-первых, вы всегда должны вызывать stbir_resize_init в structure изменения размера перед любыми другими вызовами!
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbir_resize_init`](../image.lm2#L77994):**
@@ -4799,6 +4869,13 @@ API расширенной сложности
 ```lm2
 image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Во-первых, вы всегда должны вызывать stbir_resize_init в structure изменения размера перед любыми другими вызовами!
+
+</details>
 
 **Реализация в заголовке:** [stb_image_resize2.h:9731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9731)
 
@@ -4809,6 +4886,8 @@ image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_
 
 <a id="method-capi_8fb79974020cb91d"></a>
 ## `stbir_resize_split_profile_info`
+
+использовать после вызова stbir_resize_extended_split
 
 ### Аргументы
 
@@ -4822,8 +4901,6 @@ image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_
 ```c
 STBIRDEF void stbir_resize_split_profile_info ( STBIR_PROFILE_INFO * out_info , STBIR_RESIZE const * resize , int split_start , int split_num )
 ```
-
-использовать после вызова stbir_resize_extended_split
 
 **Нативный результат:** `void`.
 
@@ -4881,6 +4958,8 @@ image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input
 <a id="method-capi_3d54da49d518a8c2"></a>
 ## `stbir_resize_uint8_srgb`
 
+=========================================================== Простое-сложное API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4901,11 +4980,6 @@ image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input
 STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_pixels , int input_w , int input_h , stbir_int64 input_stride_in_bytes , unsigned char * output_pixels , int output_w , int output_h , stbir_int64 output_stride_in_bytes , stbir_pixel_layout pixel_type )
 ```
 
-=========================================================== Простое-сложное API
-
-Если output_pixels равен NULL (0), , то мы выделим buffer и вернем его вам.
---------------------------------
-
 **Нативный результат:** `unsigned char *`.
 
 **Форма вызова [`stbir_resize_uint8_srgb`](../image.lm2#L77784):**
@@ -4913,6 +4987,14 @@ STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_p
 ```lm2
 image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если output_pixels равен NULL (0), , то мы выделим buffer и вернем его вам.
+--------------------------------
+
+</details>
 
 **Реализация в заголовке:** [stb_image_resize2.h:10166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10166)
 
@@ -5018,6 +5100,8 @@ image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_
 <a id="method-capi_807d4f994d675e39"></a>
 ## `stbir_set_filter_callbacks`
 
+Старая версия callback фильтра (для обратной совместимости) — для нового кода используйте stbir_set_filter_callbacks_new.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5033,8 +5117,6 @@ image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_
 ```c
 STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_callback * horizontal_filter , stbir__support_callback * horizontal_support , stbir__kernel_callback * vertical_filter , stbir__support_callback * vertical_support )
 ```
-
-Старая версия callback фильтра (для обратной совместимости) — для нового кода используйте stbir_set_filter_callbacks_new.
 
 **Нативный результат:** `int`.
 
@@ -5422,6 +5504,8 @@ image\stb\stbrp_init_target(input_context input_width input_height input_nodes i
 <a id="method-capi_7089a08a9068cff7"></a>
 ## `stbrp_pack_rects`
 
+В основном для внутреннего использования, но это максимальное поддерживаемое значение координат.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5435,8 +5519,6 @@ image\stb\stbrp_init_target(input_context input_width input_height input_nodes i
 ```c
 STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , int num_rects )
 ```
-
-В основном для внутреннего использования, но это максимальное поддерживаемое значение координат.
 
 **Нативный результат:** `int`.
 
@@ -5456,6 +5538,8 @@ image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 <a id="method-capi_cc91fb9034ef88a5"></a>
 ## `stbrp_setup_allow_out_of_mem`
 
+Инициализировать упаковщик прямоугольников, чтобы: упаковать прямоугольник размером 'width' на 'height' по размерам, используя временное storage, предоставляемое array 'nodes' длиной 'num_nodes'.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5467,7 +5551,16 @@ image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 STBRP_DEF void stbrp_setup_allow_out_of_mem ( stbrp_context * context , int allow_out_of_mem )
 ```
 
-Инициализировать упаковщик прямоугольников, чтобы: упаковать прямоугольник размером 'width' на 'height' по размерам, используя временное storage, предоставляемое array 'nodes' длиной 'num_nodes'.
+**Нативный результат:** `void`.
+
+**Форма вызова [`stbrp_setup_allow_out_of_mem`](../image.lm2#L78904):**
+
+```lm2
+image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Вы должны вызывать эту function каждый раз, когда начинаете упаковывать новую цель.
 
@@ -5481,13 +5574,7 @@ function "shutdown" нет. memory 'nodes' должна оставаться д�
 
 Если вы сделаете #2, то будет использоваться неквантованный алгоритм, но у алгоритма может не хватить временной memory, и он не сможет упаковать некоторые прямоугольники.
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`stbrp_setup_allow_out_of_mem`](../image.lm2#L78904):**
-
-```lm2
-image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
-```
+</details>
 
 **Реализация в заголовке:** [stb_rect_pack.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-242)
 
@@ -5499,6 +5586,8 @@ image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
 <a id="method-capi_00aefcbf38860088"></a>
 ## `stbrp_setup_heuristic`
 
+При необходимости вызовите эту function после инициализации, но перед выполнением какой-либо упаковки, чтобы изменить обработку сценария нехватки временной memory, описанного выше. Если вы снова вызовете init, оно будет сброшено до значения по умолчанию (false).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5509,8 +5598,6 @@ image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
 ```c
 STBRP_DEF void stbrp_setup_heuristic ( stbrp_context * context , int heuristic )
 ```
-
-При необходимости вызовите эту function после инициализации, но перед выполнением какой-либо упаковки, чтобы изменить обработку сценария нехватки временной memory, описанного выше. Если вы снова вызовете init, оно будет сброшено до значения по умолчанию (false).
 
 **Нативный результат:** `void`.
 
@@ -5761,6 +5848,8 @@ image\stb\stbte_action(input_tm input_act)
 <a id="method-capi_dabac9fe3dccbdce"></a>
 ## `stbte_clear_map`
 
+устанавливает размеры уровня, переопределяет предыдущие значения stbte_create_map() или все, что изменил пользователь
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5770,8 +5859,6 @@ image\stb\stbte_action(input_tm input_act)
 ```c
 extern void stbte_clear_map ( stbte_tilemap * tm )
 ```
-
-устанавливает размеры уровня, переопределяет предыдущие значения stbte_create_map() или все, что изменил пользователь
 
 **Нативный результат:** `void`.
 
@@ -5791,6 +5878,8 @@ image\stb\stbte_clear_map(input_tm)
 <a id="method-capi_511292a4e83e5d18"></a>
 ## `stbte_create_map`
 
+/////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5808,10 +5897,6 @@ image\stb\stbte_clear_map(input_tm)
 extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers , int spacing_x , int spacing_y , int max_tiles )
 ```
 
-/////
-
-создание
-
 **Нативный результат:** `stbte_tilemap *`.
 
 **Форма вызова [`stbte_create_map`](../image.lm2#L77320):**
@@ -5819,6 +5904,13 @@ extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers
 ```lm2
 image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+создание
+
+</details>
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1007)
 
@@ -5829,6 +5921,8 @@ image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacin
 
 <a id="method-capi_4fb3a4259d2c5406"></a>
 ## `stbte_define_tile`
+
+создать редактируемую тайловую карту map_x : размеры карты по горизонтали (пользователь может изменить это в редакторе), <= STBTE_MAX_TILEMAP_X map_y : размеры карты по вертикали (пользователь может изменить это в редакторе) <= STBTE_MAX_TILEMAP_Y map_layers : количество слоев для использования (фиксированное), <= STBTE_MAX_LAYERS spacing_x : начальное горизонтальное расстояние между левыми краями фрагментов карты в stb_tilemap_editor пикселей spacing_y : начальное вертикальное расстояние между верхними краями фрагментов карты в пикселях stb_tilemap_editor max_tiles : максимальное количество фрагментов, которые можно определить
 
 ### Аргументы
 
@@ -5843,10 +5937,6 @@ image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacin
 extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigned int layermask , const char * category )
 ```
 
-создать редактируемую тайловую карту map_x : размеры карты по горизонтали (пользователь может изменить это в редакторе), <= STBTE_MAX_TILEMAP_X map_y : размеры карты по вертикали (пользователь может изменить это в редакторе) <= STBTE_MAX_TILEMAP_Y map_layers : количество слоев для использования (фиксированное), <= STBTE_MAX_LAYERS spacing_x : начальное горизонтальное расстояние между левыми краями фрагментов карты в stb_tilemap_editor пикселей spacing_y : начальное вертикальное расстояние между верхними краями фрагментов карты в пикселях stb_tilemap_editor max_tiles : максимальное количество фрагментов, которые можно определить
-
-Если недостаточно memory, возвращается NULL.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbte_define_tile`](../image.lm2#L79238):**
@@ -5854,6 +5944,15 @@ extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigne
 ```lm2
 image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+создать редактируемую тайловую карту map_x : размеры карты по горизонтали (пользователь может изменить это в редакторе), <= STBTE_MAX_TILEMAP_X map_y : размеры карты по вертикали (пользователь может изменить это в редакторе) <= STBTE_MAX_TILEMAP_Y map_layers : количество слоев для использования (фиксированное), <= STBTE_MAX_LAYERS spacing_x : начальное горизонтальное расстояние между левыми краями фрагментов карты в stb_tilemap_editor пикселей spacing_y : начальное вертикальное расстояние между верхними краями фрагментов карты в пикселях stb_tilemap_editor max_tiles : максимальное количество фрагментов, которые можно определить
+
+Если недостаточно memory, возвращается NULL.
+
+</details>
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1102)
 
@@ -5865,6 +5964,8 @@ image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 <a id="method-capi_806236b1268dae8d"></a>
 ## `stbte_draw`
 
+вызовите это один раз, чтобы установить размер; если вы измените размер, вызовите его снова
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5875,12 +5976,6 @@ image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 extern void stbte_draw ( stbte_tilemap * tm )
 ```
 
-вызовите это один раз, чтобы установить размер; если вы измените размер, вызовите его снова
-
-//////
-
-каждый frame
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbte_draw`](../image.lm2#L79670):**
@@ -5888,6 +5983,15 @@ extern void stbte_draw ( stbte_tilemap * tm )
 ```lm2
 image\stb\stbte_draw(input_tm)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+//////
+
+каждый frame
+
+</details>
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:4053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4053)
 
@@ -5898,6 +6002,8 @@ image\stb\stbte_draw(input_tm)
 
 <a id="method-capi_a7605ed409c7cf0d"></a>
 ## `stbte_get_dimensions`
+
+/////////////
 
 ### Аргументы
 
@@ -5911,12 +6017,6 @@ image\stb\stbte_draw(input_tm)
 extern void stbte_get_dimensions ( stbte_tilemap * tm , int * max_x , int * max_y )
 ```
 
-/////////////
-
-сохранить/загрузить
-
-format файла редактора не существует. Вам придется сохранять и загружать данные самостоятельно с помощью следующих function. Вы также можете использовать эти function для получения данных для непосредственной генерации уровней в игровом format. (Но сначала обязательно сохраните! Вы также можете периодически выполнять автоматическое сохранение во временный файл и т. д. и т. п.)
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbte_get_dimensions`](../image.lm2#L79207):**
@@ -5924,6 +6024,15 @@ format файла редактора не существует. Вам прид�
 ```lm2
 image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сохранить/загрузить
+
+format файла редактора не существует. Вам придется сохранять и загружать данные самостоятельно с помощью следующих function. Вы также можете использовать эти function для получения данных для непосредственной генерации уровней в игровом format. (Но сначала обязательно сохраните! Вы также можете периодически выполнять автоматическое сохранение во временный файл и т. д. и т. п.)
+
+</details>
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1135)
 
@@ -5934,6 +6043,8 @@ image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 
 <a id="method-capi_af3317934b98a7f6"></a>
 ## `stbte_get_link`
+
+получить array свойств, связанный с плиткой по координатам x,y. это array чисел с плавающей запятой длиной STBTE_MAX_PROPERTIES; вам нужно интерпретировать слоты в соответствии с выбранной вами семантикой
 
 ### Аргументы
 
@@ -5948,8 +6059,6 @@ image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 ```c
 extern void stbte_get_link ( stbte_tilemap * tm , int x , int y , int * destx , int * desty )
 ```
-
-получить array свойств, связанный с плиткой по координатам x,y. это array чисел с плавающей запятой длиной STBTE_MAX_PROPERTIES; вам нужно интерпретировать слоты в соответствии с выбранной вами семантикой
 
 **Нативный результат:** `void`.
 
@@ -5969,6 +6078,8 @@ image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 <a id="method-capi_4a0d48d8520c0ff9"></a>
 ## `stbte_get_properties`
 
+возвращает array коротких фрагментов длиной 'map_layers'. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5982,8 +6093,6 @@ image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 ```c
 extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
 ```
-
-возвращает array коротких фрагментов длиной 'map_layers'. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
 **Нативный результат:** `float *`.
 
@@ -6003,6 +6112,8 @@ image\stb\stbte_get_properties(input_tm input_x input_y)
 <a id="method-capi_2c4cadb7c10b5f9c"></a>
 ## `stbte_get_tile`
 
+получить размеры уровня, так как пользователь может их менять
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6016,8 +6127,6 @@ image\stb\stbte_get_properties(input_tm input_x input_y)
 ```c
 extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
 ```
-
-получить размеры уровня, так как пользователь может их менять
 
 **Нативный результат:** `short *`.
 
@@ -6071,6 +6180,8 @@ image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down inp
 <a id="method-capi_4d8c6aeb7b46cccf"></a>
 ## `stbte_mouse_move`
 
+в противном случае подключите их явно:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6084,8 +6195,6 @@ image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down inp
 ```c
 extern void stbte_mouse_move ( stbte_tilemap * tm , int x , int y , int shifted , int scrollkey )
 ```
-
-в противном случае подключите их явно:
 
 **Нативный результат:** `void`.
 
@@ -6105,6 +6214,8 @@ image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollke
 <a id="method-capi_f6f9ee0790aaa186"></a>
 ## `stbte_mouse_sdl`
 
+/////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6120,13 +6231,6 @@ image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollke
 extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , float xscale , float yscale , int xoffset , int yoffset )
 ```
 
-/////////
-
-пользовательский ввод
-
-если вы используете SDL, вызовите следующую function для SDL_MOUSEMOTION, SDL_MOUSEBUTTONDOWN, SDL_MOUSEBUTTONUP, SDL_MOUSEWHEEL;
-. Преобразование позволяет масштабировать координаты мыши SDL до координат stb_tilemap_editor.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbte_mouse_sdl`](../image.lm2#L78968):**
@@ -6134,6 +6238,16 @@ extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , floa
 ```lm2
 image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+пользовательский ввод
+
+если вы используете SDL, вызовите следующую function для SDL_MOUSEMOTION, SDL_MOUSEBUTTONDOWN, SDL_MOUSEBUTTONUP, SDL_MOUSEWHEEL;
+. Преобразование позволяет масштабировать координаты мыши SDL до координат stb_tilemap_editor.
+
+</details>
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:4114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4114)
 
@@ -6176,6 +6290,8 @@ image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 <a id="method-capi_9588c99fd0c14ae8"></a>
 ## `stbte_set_background_tile`
 
+установить ссылку, идущую от x,y к destx,desty. чтобы принудительно отключить ссылку, используйте destx=desty=-1
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6187,12 +6303,6 @@ image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
 ```
 
-установить ссылку, идущую от x,y к destx,desty. чтобы принудительно отключить ссылку, используйте destx=desty=-1
-
-/////
-
-необязательно
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbte_set_background_tile`](../image.lm2#L79219):**
@@ -6200,6 +6310,15 @@ extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
 ```lm2
 image\stb\stbte_set_background_tile(input_tm input_id)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+/////
+
+необязательно
+
+</details>
 
 **Реализация в заголовке:** [stb_tilemap_editor.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1067)
 
@@ -6210,6 +6329,8 @@ image\stb\stbte_set_background_tile(input_tm input_id)
 
 <a id="method-capi_ec07c5eec417aa7c"></a>
 ## `stbte_set_dimensions`
+
+возвращает array шорт map_layers. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
 ### Аргументы
 
@@ -6222,8 +6343,6 @@ image\stb\stbte_set_background_tile(input_tm input_id)
 ```c
 extern void stbte_set_dimensions ( stbte_tilemap * tm , int max_x , int max_y )
 ```
-
-возвращает array шорт map_layers. каждое короткое замыкание представляет собой одно из значений tile_id из define_tile или STBTE_EMPTY.
 
 **Нативный результат:** `void`.
 
@@ -6243,6 +6362,8 @@ image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 <a id="method-capi_4df59943f9f126f7"></a>
 ## `stbte_set_display`
 
+вызовите это несколько раз для каждого тайла, чтобы установить определения тайла в редактируемую карту тайлов tm : карта тайлов, созданная stbte_create_map id : уникальный идентификатор для каждого тайла, 0 <= id < 32768 Layermask : bitmask, на каких слоях разрешена плитка: 1 = слой 0, 255 = Слои 0..7 (Обратите внимание, что на экране редактор нумерует слои от 1, а не от 0) слой 0 — самый дальний назад, слой 1 — прямо перед слоем 0 и т. д. Категория: к какой категории относится эта плитка сгруппированы в
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6255,8 +6376,6 @@ image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 ```c
 extern void stbte_set_display ( int x0 , int y0 , int x1 , int y1 )
 ```
-
-вызовите это несколько раз для каждого тайла, чтобы установить определения тайла в редактируемую карту тайлов tm : карта тайлов, созданная stbte_create_map id : уникальный идентификатор для каждого тайла, 0 <= id < 32768 Layermask : bitmask, на каких слоях разрешена плитка: 1 = слой 0, 255 = Слои 0..7 (Обратите внимание, что на экране редактор нумерует слои от 1, а не от 0) слой 0 — самый дальний назад, слой 1 — прямо перед слоем 0 и т. д. Категория: к какой категории относится эта плитка сгруппированы в
 
 **Нативный результат:** `void`.
 
@@ -6276,6 +6395,8 @@ image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 <a id="method-capi_d7c89bc5cab91b33"></a>
 ## `stbte_set_layername`
 
+вызовите это, чтобы установить интервал между фрагментами карты и интервал между фрагментами палитры. если вы измените масштаб отображения, вызовите его еще раз (например, вы можете реализовать масштабирование карты самостоятельно)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6287,8 +6408,6 @@ image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 ```c
 extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * layername )
 ```
-
-вызовите это, чтобы установить интервал между фрагментами карты и интервал между фрагментами палитры. если вы измените масштаб отображения, вызовите его еще раз (например, вы можете реализовать масштабирование карты самостоятельно)
 
 **Нативный результат:** `void`.
 
@@ -6308,6 +6427,8 @@ image\stb\stbte_set_layername(input_tm input_layer input_layername)
 <a id="method-capi_1191b307ec9adde5"></a>
 ## `stbte_set_link`
 
+установите значение n-го слота плитки в координатах x,y
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6321,8 +6442,6 @@ image\stb\stbte_set_layername(input_tm input_layer input_layername)
 ```c
 extern void stbte_set_link ( stbte_tilemap * tm , int x , int y , int destx , int desty )
 ```
-
-установите значение n-го слота плитки в координатах x,y
 
 **Нативный результат:** `void`.
 
@@ -6342,6 +6461,8 @@ image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 <a id="method-capi_e09398c2769cea36"></a>
 ## `stbte_set_property`
 
+плитка — это ваш tile_id из define_tile или STBTE_EMPTY
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6355,8 +6476,6 @@ image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 ```c
 extern void stbte_set_property ( stbte_tilemap * tm , int x , int y , int n , float val )
 ```
-
-плитка — это ваш tile_id из define_tile или STBTE_EMPTY
 
 **Нативный результат:** `void`.
 
@@ -6376,6 +6495,8 @@ image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 <a id="method-capi_eeac7db476c9d225"></a>
 ## `stbte_set_sidewidths`
 
+выбирает плитку для заполнения нижнего слоя и используется для очистки нижних плиток; должен быть таким же ID, что и
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6386,8 +6507,6 @@ image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 ```c
 extern void stbte_set_sidewidths ( int left , int right )
 ```
-
-выбирает плитку для заполнения нижнего слоя и используется для очистки нижних плиток; должен быть таким же ID, что и
 
 **Нативный результат:** `void`.
 
@@ -6420,6 +6539,8 @@ if: settingsChanged
 <a id="method-capi_05f69fb1070ac321"></a>
 ## `stbte_set_spacing`
 
+вызовите это один раз, чтобы установить ширину левой и правой стороны. не вызывайте его снова, поскольку пользователь может его изменить
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6433,8 +6554,6 @@ if: settingsChanged
 ```c
 extern void stbte_set_spacing ( stbte_tilemap * tm , int spacing_x , int spacing_y , int palette_spacing_x , int palette_spacing_y )
 ```
-
-вызовите это один раз, чтобы установить ширину левой и правой стороны. не вызывайте его снова, поскольку пользователь может его изменить
 
 **Нативный результат:** `void`.
 
@@ -6454,6 +6573,8 @@ image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palet
 <a id="method-capi_8b7857ec52df51c1"></a>
 ## `stbte_set_tile`
 
+очищает карту, включая регион за пределами определенного региона, поэтому, если пользователь развернет карту, он не увидит там мусора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6467,8 +6588,6 @@ image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palet
 ```c
 extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , signed short tile )
 ```
-
-очищает карту, включая регион за пределами определенного региона, поэтому, если пользователь развернет карту, он не увидит там мусора
 
 **Нативный результат:** `void`.
 
@@ -6588,6 +6707,8 @@ text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 in
 <a id="method-capi_7ce163514c6fa80a"></a>
 ## `stbtt_FindGlyphIndex`
 
+Учитывая offset в файле, определяющем шрифт, эта function создает необходимую кэшированную информацию для остальной части системы. Вы должны выделить stbtt_fontinfo самостоятельно, а stbtt_InitFont заполнит его. Вам не нужно делать ничего особенного, чтобы освободить его, поскольку содержимое представляет собой чистые данные без каких-либо дополнительных structure данных. Возвращает 0 в случае сбоя.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6601,12 +6722,6 @@ text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 in
 STBTT_DEF int stbtt_FindGlyphIndex ( const stbtt_fontinfo * info , int unicode_codepoint )
 ```
 
-Учитывая offset в файле, определяющем шрифт, эта function создает необходимую кэшированную информацию для остальной части системы. Вы должны выделить stbtt_fontinfo самостоятельно, а stbtt_InitFont заполнит его. Вам не нужно делать ничего особенного, чтобы освободить его, поскольку содержимое представляет собой чистые данные без каких-либо дополнительных structure данных. Возвращает 0 в случае сбоя.
-
-///////////////////////////////////////////////////////////////////////////
-
-CHARACTER TO GLYPH-INDEX CONVERSION
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`stbtt_FindGlyphIndex`](../text.lm2#L2096):**
@@ -6614,6 +6729,15 @@ CHARACTER TO GLYPH-INDEX CONVERSION
 ```lm2
 text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+///////////////////////////////////////////////////////////////////////////
+
+CHARACTER TO GLYPH-INDEX CONVERSION
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1525)
 
@@ -6624,6 +6748,8 @@ text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 
 <a id="method-capi_1d388d4ec20cd9ff"></a>
 ## `stbtt_FindMatchingFont`
+
+Эти function вычисляют дискретизированное field SDF для одного символа, подходящее для хранения в одноканальной texture, выборки с билинейной фильтрацией и тестирования на соответствие значению, превышающему некоторый порог, для создания масштабируемых шрифтов. info -- масштаб шрифта -- управляет размером результирующего растрового изображения SDF так же, как при создании обычного растрового глифа/кодовой точки -- символ для создания SDF для заполнения -- дополнительные "pixels" вокруг символа, которые заполняются расстоянием до символа (не 0), что позволяет использовать такие эффекты, как битовые контуры onedge_value -- значение 0-255  для проверки SDF для восстановления символа (т.е. изоконтура символа) pixel_dist_scale -- на какое значение должен увеличиться SDF при перемещении на один SDF "pixel"  от края (на 0..255 scale), если положительный, > onedge_value находится внутри; если отрицательное значение, < onedge_value находится внутри width,height -- выходная высота и ширина растрового изображения SDF (включая заполнение) xoff,yoff -- выходное начало символа, return value -- двумерный array byte 0..255, width*высота в размере
 
 ### Аргументы
 
@@ -6639,6 +6765,17 @@ text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 STBTT_DEF int stbtt_FindMatchingFont ( const unsigned char * fontdata , const char * name , int flags )
 ```
 
+**Нативный результат:** `int`.
+
+**Форма вызова [`stbtt_FindMatchingFont`](../text.lm2#L1777):**
+
+```lm2
+text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
 Эти function вычисляют дискретизированное field SDF для одного символа, подходящее для хранения в одноканальной texture, выборки с билинейной фильтрацией и тестирования на соответствие значению, превышающему некоторый порог, для создания масштабируемых шрифтов. info -- масштаб шрифта -- управляет размером результирующего растрового изображения SDF так же, как при создании обычного растрового глифа/кодовой точки -- символ для создания SDF для заполнения -- дополнительные "pixels" вокруг символа, которые заполняются расстоянием до символа (не 0), что позволяет использовать такие эффекты, как битовые контуры onedge_value -- значение 0-255  для проверки SDF для восстановления символа (т.е. изоконтура символа) pixel_dist_scale -- на какое значение должен увеличиться SDF при перемещении на один SDF "pixel"  от края (на 0..255 scale), если положительный, > onedge_value находится внутри; если отрицательное значение, < onedge_value находится внутри width,height -- выходная высота и ширина растрового изображения SDF (включая заполнение) xoff,yoff -- выходное начало символа, return value -- двумерный array byte 0..255, width*высота в размере
 
 pixel_dist_scale и onedge_value — это масштаб и offset, которые позволяют оптимально использовать ограниченный 0..255  для вашего приложения, жертвуя точностью и спецэффектами. Значения SDF вне диапазона 0..255 a ограничиваются значением 0..255.
@@ -6649,7 +6786,9 @@ padding = 5
 onedge_value = 180
 pixel_dist_scale = 180/5.0 = 36.0
 
-Это создаст растровое изображение SDF, в котором высота символа составляет около 22 пикселей, а высота всего растрового изображения — около 22+5+5=32  пикселей. Чтобы создать фигуру с заливкой, выберите SDF в каждом пикселе и заполните пиксель, если значение SDF больше или равно 180/255. (. На самом деле вам понадобится сглаживание, что выходит за рамки этого примера.) Кроме того, вы можете вычислить контуры offset (например, для обводки границы символа внутри и снаружи или только снаружи). Например, чтобы заполнить вне символа до пикселей 3 SDF
+Это создаст растровое изображение SDF, в котором высота символа составляет около 22 пикселей, а высота всего растрового изображения — около 22+5+5=32  пикселей. Чтобы создать фигуру с заливкой, выберите SDF в каждом пикселе и заполните пиксель, если значение SDF больше или равно 180/255. (. На самом деле вам понадобится сглаживание, что выходит за рамки этого примера.) Кроме того, вы можете вычислить контуры offset (например, для обводки границы символа внутри и снаружи или только снаружи).
+
+Например, чтобы заполнить вне символа до пикселей 3 SDF
 , вы должны сравнить его с (180-36.0*3)/255 = 72/255. . Вышеуказанный выбор переменных отображает диапазон от пикселей 5 вне формы до пикселей 2 внутри формы до 0..255; . Это предназначено в первую очередь только для применения внешних эффектов (внутренний диапазон необходим для обеспечения правильного сглаживание шрифта *меньших* размеров)
 
 function вычисляет SDF аналитически для каждого пикселя SDF, а не, например,
@@ -6671,13 +6810,7 @@ stbtt_FindMatchingFont() будет использовать *чувствите
 stbtt_GetFontNameString() , что позволит вам самостоятельно получить любые string из файла и выполнить их собственные сравнения.
 Сначала вам нужно было вызвать stbtt_InitFont().
 
-**Нативный результат:** `int`.
-
-**Форма вызова [`stbtt_FindMatchingFont`](../text.lm2#L1777):**
-
-```lm2
-text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
-```
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:5201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5201)
 
@@ -6688,6 +6821,8 @@ text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
 
 <a id="method-capi_34837e5b78113425"></a>
 ## `stbtt_FindSVGDoc`
+
+освобождает данные, выделенные выше
 
 ### Аргументы
 
@@ -6701,8 +6836,6 @@ text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
 ```c
 STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int gl )
 ```
-
-освобождает данные, выделенные выше
 
 **Нативный результат:** `unsigned char *`.
 
@@ -6722,6 +6855,8 @@ text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
 <a id="method-capi_54f6f7d976b3da29"></a>
 ## `stbtt_FreeBitmap`
 
+заполняет svg данными SVG персонажа. возвращает размер данных или 0, если SVG не найден.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6733,12 +6868,6 @@ text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
 STBTT_DEF void stbtt_FreeBitmap ( unsigned char * bitmap , void * userdata )
 ```
 
-заполняет svg данными SVG персонажа. возвращает размер данных или 0, если SVG не найден.
-
-///////////////////////////////////////////////////////////////////////////
-
-BITMAP RENDERING
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbtt_FreeBitmap`](../text.lm2#L2904):**
@@ -6746,6 +6875,15 @@ BITMAP RENDERING
 ```lm2
 text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+///////////////////////////////////////////////////////////////////////////
+
+BITMAP RENDERING
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:3823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3823)
 
@@ -6786,6 +6924,8 @@ text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 <a id="method-capi_a1664a7c19edeba7"></a>
 ## `stbtt_FreeShape`
 
+возвращает количество vertex и заполняет *vertices pointer на них, они выражены в координатах "unscaled"
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6797,10 +6937,6 @@ text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * vertices )
 ```
 
-возвращает количество vertex и заполняет *vertices pointer на них, они выражены в координатах "unscaled"
-
-Форма представляет собой серию контуров. Каждый из них начинается с STBTT_moveto, затем состоит из серии смешанных сегментов STBTT_lineto и STBTT_curveto. Lineto рисует линию от предыдущей конечной точки до ее x,y; кривая to рисует квадратичную кривую Безье от предыдущей конечной точки до ее x,y, используя cx,cy в качестве контрольной точки Безье.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbtt_FreeShape`](../text.lm2#L2516):**
@@ -6808,6 +6944,13 @@ STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * ve
 ```lm2
 text\font\stb\stbtt_FreeShape(input_info input_vertices)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Форма представляет собой серию контуров. Каждый из них начинается с STBTT_moveto, затем состоит из серии смешанных сегментов STBTT_lineto и STBTT_curveto. Lineto рисует линию от предыдущей конечной точки до ее x,y; кривая to рисует квадратичную кривую Безье от предыдущей конечной точки до ее x,y, используя cx,cy в качестве контрольной точки Безье.
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2785)
 
@@ -6854,6 +6997,8 @@ text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_ind
 <a id="method-capi_b2fcb8f5df8f3f61"></a>
 ## `stbtt_GetCodepointBitmap`
 
+освобождает растровое изображение, расположенное ниже
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6873,8 +7018,6 @@ text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_ind
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
 ```
 
-освобождает растровое изображение, расположенное ниже
-
 **Нативный результат:** `unsigned char *`.
 
 **Форма вызова [`stbtt_GetCodepointBitmap`](../text.lm2#L1977):**
@@ -6893,6 +7036,8 @@ text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y in
 <a id="method-capi_0fa04ae3cf9e49ac"></a>
 ## `stbtt_GetCodepointBitmapBox`
 
+то же, что stbtt_MakeCodepointBitmapSubpixel, но выполняется предварительная фильтрация (см. stbtt_PackSetOversampling)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6909,8 +7054,6 @@ text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y in
 ```c
 STBTT_DEF void stbtt_GetCodepointBitmapBox ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
 ```
-
-то же, что stbtt_MakeCodepointBitmapSubpixel, но выполняется предварительная фильтрация (см. stbtt_PackSetOversampling)
 
 **Нативный результат:** `void`.
 
@@ -6929,6 +7072,8 @@ text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale
 
 <a id="method-capi_abc6931c06e702cc"></a>
 ## `stbtt_GetCodepointBitmapBoxSubpixel`
+
+получить bbox растрового изображения, центрированный вокруг начала координат глифа; поэтому ширина растрового изображения равна ix1-ix0, высота — iy1-iy0, а место для размещения растрового изображения в левом верхнем углу — (leftSideBearing*scale,iy0). (Обратите внимание, что растровое изображение использует y-увеличение вниз, а фигура использует y-увеличение вверх, поэтому CodepointBitmapBox и CodepointBox инвертируются.)
 
 ### Аргументы
 
@@ -6949,8 +7094,6 @@ text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale
 STBTT_DEF void stbtt_GetCodepointBitmapBoxSubpixel ( const stbtt_fontinfo * font , int codepoint , float scale_x , float scale_y , float shift_x , float shift_y , int * ix0 , int * iy0 , int * ix1 , int * iy1 )
 ```
 
-получить bbox растрового изображения, центрированный вокруг начала координат глифа; поэтому ширина растрового изображения равна ix1-ix0, высота — iy1-iy0, а место для размещения растрового изображения в левом верхнем углу — (leftSideBearing*scale,iy0). (Обратите внимание, что растровое изображение использует y-увеличение вниз, а фигура использует y-увеличение вверх, поэтому CodepointBitmapBox и CodepointBox инвертируются.)
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2153):**
@@ -6968,6 +7111,8 @@ text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint inp
 
 <a id="method-capi_45c81b55e7b4835b"></a>
 ## `stbtt_GetCodepointBitmapSubpixel`
+
+выделяет достаточно большое одноканальное растровое изображение с разрешением 8 бит на пиксель и отображает в нем указанный символ/глиф в указанном масштабе со сглаживанием. 0 — без покрытия (прозрачный), 255 — полностью закрытый (непрозрачный). *width и *height заполняются шириной и высотой растрового изображения, которые хранятся слева направо и сверху вниз.
 
 ### Аргументы
 
@@ -6990,10 +7135,6 @@ text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint inp
 STBTT_DEF unsigned char * stbtt_GetCodepointBitmapSubpixel ( const stbtt_fontinfo * info , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint , int * width , int * height , int * xoff , int * yoff )
 ```
 
-выделяет достаточно большое одноканальное растровое изображение с разрешением 8 бит на пиксель и отображает в нем указанный символ/глиф в указанном масштабе со сглаживанием. 0 — без покрытия (прозрачный), 255 — полностью закрытый (непрозрачный). *width и *height заполняются шириной и высотой растрового изображения, которые хранятся слева направо и сверху вниз.
-
-xoff/yoff — это offset в пикселях от начала координат глифа до верхнего левого угла растрового изображения.
-
 **Нативный результат:** `unsigned char *`.
 
 **Форма вызова [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1925):**
@@ -7001,6 +7142,13 @@ xoff/yoff — это offset в пикселях от начала координ
 ```lm2
 text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+xoff/yoff — это offset в пикселях от начала координат глифа до верхнего левого угла растрового изображения.
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:3897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3897)
 
@@ -7011,6 +7159,8 @@ text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_sc
 
 <a id="method-capi_9aac3fcb8f60a71b"></a>
 ## `stbtt_GetCodepointBox`
+
+дополнительная сумма для добавления к значению 'advance' между ch1 и ch2
 
 ### Аргументы
 
@@ -7028,8 +7178,6 @@ text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_sc
 ```c
 STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoint , int * x0 , int * y0 , int * x1 , int * y1 )
 ```
-
-дополнительная сумма для добавления к значению 'advance' между ch1 и ch2
 
 **Нативный результат:** `int`.
 
@@ -7049,6 +7197,8 @@ text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0
 <a id="method-capi_a9204f079e2ed5f9"></a>
 ## `stbtt_GetCodepointHMetrics`
 
+положение и толщина подчеркивания, как определено в таблице "post".
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7062,10 +7212,6 @@ text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0
 STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int codepoint , int * advanceWidth , int * leftSideBearing )
 ```
 
-положение и толщина подчеркивания, как определено в таблице "post".
-
-Возвращает 1 в случае успеха (таблица присутствует), 0 в случае неудачи.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbtt_GetCodepointHMetrics`](../text.lm2#L2271):**
@@ -7073,6 +7219,13 @@ STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int co
 ```lm2
 text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает 1 в случае успеха (таблица присутствует), 0 в случае неудачи.
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2714)
 
@@ -7083,6 +7236,8 @@ text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanc
 
 <a id="method-capi_113d407437c1314f"></a>
 ## `stbtt_GetCodepointKernAdvance`
+
+leftSideBearing — это offset от текущего горизонтального положения до левого края символа. advanceWidth — это offset от текущего горизонтального положения до следующего горизонтального положения. Они выражаются в немасштабированных координатах.
 
 ### Аргументы
 
@@ -7097,8 +7252,6 @@ text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanc
 ```c
 STBTT_DEF int stbtt_GetCodepointKernAdvance ( const stbtt_fontinfo * info , int ch1 , int ch2 )
 ```
-
-leftSideBearing — это offset от текущего горизонтального положения до левого края символа. advanceWidth — это offset от текущего горизонтального положения до следующего горизонтального положения. Они выражаются в немасштабированных координатах.
 
 **Нативный результат:** `int`.
 
@@ -7189,6 +7342,8 @@ text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg
 <a id="method-capi_9a6724ce88b93923"></a>
 ## `stbtt_GetCodepointShape`
 
+возвращает ненулевое значение, если для этого глифа ничего не нарисовано
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7202,8 +7357,6 @@ text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg
 ```c
 STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicode_codepoint , stbtt_vertex * * vertices )
 ```
-
-возвращает ненулевое значение, если для этого глифа ничего не нарисовано
 
 **Нативный результат:** `int`.
 
@@ -7223,6 +7376,8 @@ text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_v
 <a id="method-capi_0f3421ec8b0096aa"></a>
 ## `stbtt_GetFontBoundingBox`
 
+аналогичен GetFontVMetrics, но возвращает значения "typographic" из таблицы OS/2  (специфично для файлов MS/Windows TTF).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7237,10 +7392,6 @@ text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_v
 STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0 , int * y0 , int * x1 , int * y1 )
 ```
 
-аналогичен GetFontVMetrics, но возвращает значения "typographic" из таблицы OS/2  (специфично для файлов MS/Windows TTF).
-
-Возвращает 1 в случае успеха (таблица присутствует), 0 в случае неудачи.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbtt_GetFontBoundingBox`](../text.lm2#L2490):**
@@ -7248,6 +7399,13 @@ STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0
 ```lm2
 text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает 1 в случае успеха (таблица присутствует), 0 в случае неудачи.
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:2749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2749)
 
@@ -7258,6 +7416,8 @@ text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 inp
 
 <a id="method-capi_3e5fd449fa1ed91d"></a>
 ## `stbtt_GetFontHMetrics`
+
+восхождение — это координата над базовой линией, на которую простирается шрифт; спуск — это координата ниже базовой линии, на которую расширяется шрифт (т. е. обычно она отрицательна) lineGap — это расстояние между спуском одной строки и подъемом следующей строки... поэтому вам следует увеличить вертикальное положение на "*ascent - *descent + *lineGap", они выражены в немасштабированных координатах, поэтому вы должны умножить на коэффициент масштабирования для данного размера
 
 ### Аргументы
 
@@ -7271,8 +7431,6 @@ text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 inp
 ```c
 STBTT_DEF void stbtt_GetFontHMetrics ( const stbtt_fontinfo * info , int * vertTypoAscender , int * vertTypoDescender , int * vertTypoLineGap )
 ```
-
-восхождение — это координата над базовой линией, на которую простирается шрифт; спуск — это координата ниже базовой линии, на которую расширяется шрифт (т. е. обычно она отрицательна) lineGap — это расстояние между спуском одной строки и подъемом следующей строки... поэтому вам следует увеличить вертикальное положение на "*ascent - *descent + *lineGap", они выражены в немасштабированных координатах, поэтому вы должны умножить на коэффициент масштабирования для данного размера
 
 **Нативный результат:** `void`.
 
@@ -7292,6 +7450,8 @@ text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vert
 <a id="method-capi_b7d3d3b0e0ccc2fa"></a>
 ## `stbtt_GetFontNameDefault`
 
+возвращает string (которая может быть byte double с обратным порядком byte, например, для Юникода) и помещает длину в byte в *length.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7306,12 +7466,6 @@ text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vert
 STBTT_DEF int stbtt_GetFontNameDefault ( const stbtt_fontinfo * font , char * output_buffer , size_t output_buffer_len )
 ```
 
-возвращает string (которая может быть byte double с обратным порядком byte, например, для Юникода) и помещает длину в byte в *length.
-
-некоторые значения идентификаторов приведены ниже; подробнее см. спецификацию truetype:
-https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6name.html
-http://www.microsoft.com/typography/otspec/name.htm
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`stbtt_GetFontNameDefault`](../text.lm2#L2384):**
@@ -7319,6 +7473,15 @@ http://www.microsoft.com/typography/otspec/name.htm
 ```lm2
 text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+некоторые значения идентификаторов приведены ниже; подробнее см. спецификацию truetype:
+https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6name.html
+http://www.microsoft.com/typography/otspec/name.htm
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:5041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5041)
 
@@ -7329,6 +7492,8 @@ text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_outp
 
 <a id="method-capi_a7978dd191a94fd7"></a>
 ## `stbtt_GetFontNameString`
+
+возвращает 1/0 , идентична ли первая string, интерпретируемая как utf8, второй string, интерпретируемой как utf16 с прямым порядком байтов... полезно для string из следующей функции
 
 ### Аргументы
 
@@ -7346,8 +7511,6 @@ text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_outp
 ```c
 STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , int * length , int platformID , int encodingID , int languageID , int nameID )
 ```
-
-возвращает 1/0 , идентична ли первая string, интерпретируемая как utf8, второй string, интерпретируемой как utf16 с прямым порядком байтов... полезно для string из следующей функции
 
 **Нативный результат:** `const char *`.
 
@@ -7367,6 +7530,8 @@ text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID i
 <a id="method-capi_a63cb12e8e481b00"></a>
 ## `stbtt_GetFontOffsetForIndex`
 
+Эта function определит количество шрифтов в файле шрифтов. Файлы коллекции TrueType (.ttc) могут содержать несколько шрифтов, а файлы шрифтов TrueType (.ttf) содержат только один шрифт. Количество шрифтов можно использовать для индексации с помощью предыдущей function, где index находится в диапазоне от нуля до одного меньше, чем общее количество шрифтов. В случае возникновения ошибки возвращается -1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7379,8 +7544,6 @@ text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID i
 ```c
 STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int index )
 ```
-
-Эта function определит количество шрифтов в файле шрифтов. Файлы коллекции TrueType (.ttc) могут содержать несколько шрифтов, а файлы шрифтов TrueType (.ttf) содержат только один шрифт. Количество шрифтов можно использовать для индексации с помощью предыдущей function, где index находится в диапазоне от нуля до одного меньше, чем общее количество шрифтов. В случае возникновения ошибки возвращается -1.
 
 **Нативный результат:** `int`.
 
@@ -7400,6 +7563,8 @@ text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 <a id="method-capi_a8c582c985c251ae"></a>
 ## `stbtt_GetFontUnderlineMetrics`
 
+ограничивающая рамка вокруг всех возможных символов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7413,8 +7578,6 @@ text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 ```c
 STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int * position , int * thickness )
 ```
-
-ограничивающая рамка вокруг всех возможных символов
 
 **Нативный результат:** `int`.
 
@@ -7434,6 +7597,8 @@ text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thic
 <a id="method-capi_b0a4056c7052fe65"></a>
 ## `stbtt_GetFontVMetrics`
 
+вычисляет коэффициент масштабирования для создания шрифта, размер EM которого сопоставлен с высотой 'pixels'. Вероятно, это то, что вычисляют традиционные API, но я не уверен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7446,8 +7611,6 @@ text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thic
 ```c
 STBTT_DEF void stbtt_GetFontVMetrics ( const stbtt_fontinfo * info , int * ascent , int * descent , int * lineGap )
 ```
-
-вычисляет коэффициент масштабирования для создания шрифта, размер EM которого сопоставлен с высотой 'pixels'. Вероятно, это то, что вычисляют традиционные API, но я не уверен.
 
 **Нативный результат:** `void`.
 
@@ -7500,6 +7663,8 @@ text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDes
 <a id="method-capi_fa89d79d6f8641eb"></a>
 ## `stbtt_GetGlyphBitmap`
 
+то же, что stbtt_GetCodepointBitmapBox, но для персонажа можно указать субпиксельный сдвиг
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7519,10 +7684,6 @@ text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDes
 STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , float scale_x , float scale_y , int glyph , int * width , int * height , int * xoff , int * yoff )
 ```
 
-то же, что stbtt_GetCodepointBitmapBox, но для персонажа можно указать субпиксельный сдвиг
-
-Следующие function эквивалентны вышеуказанным function, но работают с index глифов вместо кодовых точек Unicode (для эффективности)
-
 **Нативный результат:** `unsigned char *`.
 
 **Форма вызова [`stbtt_GetGlyphBitmap`](../text.lm2#L2001):**
@@ -7530,6 +7691,13 @@ STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , f
 ```lm2
 text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Следующие function эквивалентны вышеуказанным function, но работают с index глифов вместо кодовых точек Unicode (для эффективности)
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:3868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3868)
 
@@ -7687,6 +7855,8 @@ text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 i
 <a id="method-capi_489d9036355a66ef"></a>
 ## `stbtt_GetGlyphHMetrics`
 
+Получает ограничивающую рамку видимой части глифа в немасштабированных координатах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7699,8 +7869,6 @@ text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 i
 ```c
 STBTT_DEF void stbtt_GetGlyphHMetrics ( const stbtt_fontinfo * info , int glyph_index , int * advanceWidth , int * leftSideBearing )
 ```
-
-Получает ограничивающую рамку видимой части глифа в немасштабированных координатах.
 
 **Нативный результат:** `void`.
 
@@ -7752,6 +7920,8 @@ text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 <a id="method-capi_46c1e3194b691975"></a>
 ## `stbtt_GetGlyphSDF`
 
+освобождает растровое изображение SDF, расположенное ниже
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7772,8 +7942,6 @@ text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 ```c
 STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , float scale , int glyph , int padding , unsigned char onedge_value , float pixel_dist_scale , int * width , int * height , int * xoff , int * yoff )
 ```
-
-освобождает растровое изображение SDF, расположенное ниже
 
 **Нативный результат:** `unsigned char *`.
 
@@ -7962,6 +8130,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_2b0769f198608214"></a>
 ## `stbtt_GetNumberOfFonts`
 
+///////////////////////////////////////////////////////////////////////////
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7973,10 +8143,6 @@ int: atLeast16 measured >= 16
 ```c
 STBTT_DEF int stbtt_GetNumberOfFonts ( const unsigned char * data )
 ```
-
-///////////////////////////////////////////////////////////////////////////
-
-FONT LOADING
 
 **Нативный результат:** `int`.
 
@@ -7998,6 +8164,13 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+FONT LOADING
+
+</details>
+
 **Реализация в заголовке:** [stb_truetype.h:5191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5191)
 
 Источник: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L695) · [stb_truetype.h:701](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L701) · [stb_truetype.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/stb/stb_truetype.h#L701)
@@ -8007,6 +8180,8 @@ int: atLeast16 measured >= 16
 
 <a id="method-capi_08a4515e10f25499"></a>
 ## `stbtt_GetPackedQuad`
+
+Если пропустить != 0, это указывает stb_truetype пропустить любые кодовые точки, для которых нет соответствующего глифа. Если Skip=0, что является значением по умолчанию, то кодовые точки без глифа получают глиф "missing character" шрифта, который по соглашению обычно представляет собой пустое поле.
 
 ### Аргументы
 
@@ -8024,8 +8199,6 @@ int: atLeast16 measured >= 16
 ```c
 STBTT_DEF void stbtt_GetPackedQuad ( const stbtt_packedchar * chardata , int pw , int ph , int char_index , float * xpos , float * ypos , stbtt_aligned_quad * q , int align_to_integer )
 ```
-
-Если пропустить != 0, это указывает stb_truetype пропустить любые кодовые точки, для которых нет соответствующего глифа. Если Skip=0, что является значением по умолчанию, то кодовые точки без глифа получают глиф "missing character" шрифта, который по соглашению обычно представляет собой пустое поле.
 
 **Нативный результат:** `void`.
 
@@ -8141,6 +8314,8 @@ text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
 <a id="method-capi_63faa20bd83e533c"></a>
 ## `stbtt_MakeCodepointBitmap`
 
+то же, что stbtt_GetCodepointBitmap, но для персонажа можно указать субпиксельный сдвиг
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8157,8 +8332,6 @@ text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmap ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , int codepoint )
 ```
-
-то же, что stbtt_GetCodepointBitmap, но для персонажа можно указать субпиксельный сдвиг
 
 **Нативный результат:** `void`.
 
@@ -8177,6 +8350,8 @@ text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w inpu
 
 <a id="method-capi_680ed38b98edbeed"></a>
 ## `stbtt_MakeCodepointBitmapSubpixel`
+
+то же самое, что stbtt_GetCodepointBitmap, но вы передаете в storage растровое изображение в виде 'output', с интервалом между строками 'out_stride' byte. растровое изображение обрезается до out_w/out_h bytes. Вызовите stbtt_GetCodepointBitmapBox, чтобы сначала получить информацию о ширине, высоте и расположении.
 
 ### Аргументы
 
@@ -8197,8 +8372,6 @@ text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w inpu
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixel ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int codepoint )
 ```
 
-то же самое, что stbtt_GetCodepointBitmap, но вы передаете в storage растровое изображение в виде 'output', с интервалом между строками 'out_stride' byte. растровое изображение обрезается до out_w/out_h bytes. Вызовите stbtt_GetCodepointBitmapBox, чтобы сначала получить информацию о ширине, высоте и расположении.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L2616):**
@@ -8216,6 +8389,8 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_ou
 
 <a id="method-capi_a0a81f19afa31936"></a>
 ## `stbtt_MakeCodepointBitmapSubpixelPrefilter`
+
+то же, что stbtt_MakeCodepointBitmap, но для персонажа можно указать субпиксельный сдвиг
 
 ### Аргументы
 
@@ -8239,8 +8414,6 @@ text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_ou
 ```c
 STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter ( const stbtt_fontinfo * info , unsigned char * output , int out_w , int out_h , int out_stride , float scale_x , float scale_y , float shift_x , float shift_y , int oversample_x , int oversample_y , float * sub_x , float * sub_y , int codepoint )
 ```
-
-то же, что stbtt_MakeCodepointBitmap, но для персонажа можно указать субпиксельный сдвиг
 
 **Нативный результат:** `void`.
 
@@ -8409,6 +8582,8 @@ text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height in
 <a id="method-capi_f5a045ed7289a027"></a>
 ## `stbtt_PackEnd`
 
+Инициализирует context упаковки, хранящийся в переданном stbtt_pack_context. Будущие вызовы, использующие этот context, будут упаковывать символы в переданное здесь растровое изображение: растровое изображение канала 1, имеющее ширину * высоту. stride_in_bytes — это расстояние от одной строки до другой (или 0, что означает, что они плотно прилегают друг к другу). "padding" — это величина заполнения между каждым символом (обычно вам нужен '1' для растровых изображений, которые вы будете использовать в качестве texture с билинейной фильтрацией).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8418,10 +8593,6 @@ text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height in
 ```c
 STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
 ```
-
-Инициализирует context упаковки, хранящийся в переданном stbtt_pack_context. Будущие вызовы, использующие этот context, будут упаковывать символы в переданное здесь растровое изображение: растровое изображение канала 1, имеющее ширину * высоту. stride_in_bytes — это расстояние от одной строки до другой (или 0, что означает, что они плотно прилегают друг к другу). "padding" — это величина заполнения между каждым символом (обычно вам нужен '1' для растровых изображений, которые вы будете использовать в качестве texture с билинейной фильтрацией).
-
-Возвращает 0 в случае неудачи и 1 в случае успеха.
 
 **Нативный результат:** `void`.
 
@@ -8444,6 +8615,13 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает 0 в случае неудачи и 1 в случае успеха.
+
+</details>
+
 **Реализация в заголовке:** [stb_truetype.h:4104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4104)
 
 Источник: [stb_truetype.h:593](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L593) · [stb_truetype.h:603](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L603)
@@ -8453,6 +8631,8 @@ if: hasItem
 
 <a id="method-capi_c040ced8deb7e132"></a>
 ## `stbtt_PackFontRange`
+
+Очищает context упаковки и освобождает всю memory.
 
 ### Аргументы
 
@@ -8471,8 +8651,6 @@ if: hasItem
 ```c
 STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned char * fontdata , int font_index , float font_size , int first_unicode_char_in_range , int num_chars_in_range , stbtt_packedchar * chardata_for_range )
 ```
-
-Очищает context упаковки и освобождает всю memory.
 
 **Нативный результат:** `int`.
 
@@ -8624,6 +8802,8 @@ text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ran
 <a id="method-capi_cf3483946d7657a4"></a>
 ## `stbtt_PackSetOversampling`
 
+Создает растровые изображения символов из нескольких диапазонов символов, хранящихся в диапазонах. Обычно это создает более упакованное растровое изображение, чем несколько вызовов stbtt_PackFontRange. Обратите внимание, что вы можете вызывать это несколько раз в пределах одного PackBegin/PackEnd.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8635,8 +8815,6 @@ text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ran
 ```c
 STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned int h_oversample , unsigned int v_oversample )
 ```
-
-Создает растровые изображения символов из нескольких диапазонов символов, хранящихся в диапазонах. Обычно это создает более упакованное растровое изображение, чем несколько вызовов stbtt_PackFontRange. Обратите внимание, что вы можете вызывать это несколько раз в пределах одного PackBegin/PackEnd.
 
 **Нативный результат:** `void`.
 
@@ -8656,6 +8834,8 @@ text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_ove
 <a id="method-capi_ee76426260126798"></a>
 ## `stbtt_PackSetSkipMissingCodepoints`
 
+Передискретизация шрифта повышает качество за счет более качественного позиционирования субпикселей и особенно ценна при меньших размерах текста.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8667,13 +8847,6 @@ text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_ove
 STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , int skip )
 ```
 
-Передискретизация шрифта повышает качество за счет более качественного позиционирования субпикселей и особенно ценна при меньших размерах текста.
-
-Эта function устанавливает величину передискретизации для всех последующих вызовов stbtt_PackFontRange(s) или stbtt_PackFontRangesGatherRects для данного context пакета. Значение по умолчанию (без передискретизации) достигается с помощью h_oversample=1
- и v_oversample=1. . Общее количество необходимых пикселей h_oversample*v_oversample  больше, чем значение по умолчанию; например, передискретизация 2x2 требует в 4 раза больше памяти, чем 1x1. Для достижения наилучших результатов визуализируйте texture с передискретизацией с помощью билинейной фильтрации. Посмотрите файл readme в stb/tests/oversample для получения информации о шрифтах с избыточной выборкой.
-
-Для использования с PackFontRangesGather и т. д. необходимо установить его перед вызовом PackFontRangesGatherRects.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2814):**
@@ -8681,6 +8854,16 @@ STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , i
 ```lm2
 text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function устанавливает величину передискретизации для всех последующих вызовов stbtt_PackFontRange(s) или stbtt_PackFontRangesGatherRects для данного context пакета. Значение по умолчанию (без передискретизации) достигается с помощью h_oversample=1
+ и v_oversample=1. . Общее количество необходимых пикселей h_oversample*v_oversample  больше, чем значение по умолчанию; например, передискретизация 2x2 требует в 4 раза больше памяти, чем 1x1. Для достижения наилучших результатов визуализируйте texture с передискретизацией с помощью билинейной фильтрации. Посмотрите файл readme в stb/tests/oversample для получения информации о шрифтах с избыточной выборкой.
+
+Для использования с PackFontRangesGather и т. д. необходимо установить его перед вызовом PackFontRangesGatherRects.
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:4120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4120)
 
@@ -8691,6 +8874,8 @@ text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 
 <a id="method-capi_fb7dd1bb3b3e8b53"></a>
 ## `stbtt_Rasterize`
+
+растрировать фигуру с помощью квадратичного Безье в растровое изображение
 
 ### Аргументы
 
@@ -8713,8 +8898,6 @@ text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 STBTT_DEF void stbtt_Rasterize ( stbtt__bitmap * result , float flatness_in_pixels , stbtt_vertex * vertices , int num_verts , float scale_x , float scale_y , float shift_x , float shift_y , int x_off , int y_off , int invert , void * userdata )
 ```
 
-растрировать фигуру с помощью квадратичного Безье в растровое изображение
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`stbtt_Rasterize`](../text.lm2#L2746):**
@@ -8733,6 +8916,8 @@ text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertic
 <a id="method-capi_24bd89dac92d4325"></a>
 ## `stbtt_ScaleForMappingEmToPixels`
 
+вычисляет коэффициент масштабирования для создания шрифта шириной 'pixels'. Ширина измеряется как расстояние от левого подшипника до правого подшипника.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8745,8 +8930,6 @@ text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertic
 ```c
 STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , float pixels )
 ```
-
-вычисляет коэффициент масштабирования для создания шрифта шириной 'pixels'. Ширина измеряется как расстояние от левого подшипника до правого подшипника.
 
 **Нативный результат:** `float`.
 
@@ -8766,6 +8949,8 @@ text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 <a id="method-capi_949ec7b55761d7bc"></a>
 ## `stbtt_ScaleForPixelHeight`
 
+Если вы собираетесь выполнить несколько операций над одним и тем же символом и хотите ускорить процесс, вызовите эту function с символом, который собираетесь обрабатывать, а затем используйте function на основе глифов вместо function на основе кодовых точек. Возвращает 0, если код символа не определен в шрифте.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8779,12 +8964,6 @@ text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 STBTT_DEF float stbtt_ScaleForPixelHeight ( const stbtt_fontinfo * info , float pixels )
 ```
 
-Если вы собираетесь выполнить несколько операций над одним и тем же символом и хотите ускорить процесс, вызовите эту function с символом, который собираетесь обрабатывать, а затем используйте function на основе глифов вместо function на основе кодовых точек. Возвращает 0, если код символа не определен в шрифте.
-
-///////////////////////////////////////////////////////////////////////////
-
-CHARACTER PROPERTIES
-
 **Нативный результат:** `float`.
 
 **Форма вызова [`stbtt_ScaleForPixelHeight`](../text.lm2#L1884):**
@@ -8792,6 +8971,15 @@ CHARACTER PROPERTIES
 ```lm2
 text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+///////////////////////////////////////////////////////////////////////////
+
+CHARACTER PROPERTIES
+
+</details>
 
 **Реализация в заголовке:** [stb_truetype.h:2767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2767)
 
@@ -8802,6 +8990,8 @@ text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 
 <a id="method-capi_424663d9156b1df2"></a>
 ## `stbtt_ScaleForPixelWidth`
+
+вычисляет коэффициент масштабирования для создания шрифта, высота "height" которого равна 'pixels'. Высота измеряется как расстояние от самого высокого верха до самого нижнего спускового устройства; другими словами, это эквивалентно вызову stbtt_GetFontVMetrics и вычислению: масштаб = пикселей / (подъем - спуск), поэтому, если вы предпочитаете измерять высоту только по подъему, используйте аналогичный расчет.
 
 ### Аргументы
 
@@ -8815,8 +9005,6 @@ text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 ```c
 STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float pixels )
 ```
-
-вычисляет коэффициент масштабирования для создания шрифта, высота "height" которого равна 'pixels'. Высота измеряется как расстояние от самого высокого верха до самого нижнего спускового устройства; другими словами, это эквивалентно вызову stbtt_GetFontVMetrics и вычислению: масштаб = пикселей / (подъем - спуск), поэтому, если вы предпочитаете измерять высоту только по подъему, используйте аналогичный расчет.
 
 **Нативный результат:** `float`.
 
@@ -8836,6 +9024,8 @@ text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 <a id="method-capi_cb83e165e06122e7"></a>
 ## `stbvox_get_bounds`
 
+Устанавливает глобальные координаты для этого фрагмента, например, (0,0,0) относительные координаты будут в (x,y,z) в глобальных координатах.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8848,8 +9038,6 @@ text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 ```c
 STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 3 ] )
 ```
-
-Устанавливает глобальные координаты для этого фрагмента, например, (0,0,0) относительные координаты будут в (x,y,z) в глобальных координатах.
 
 **Нативный результат:** `STBVXDEC void`.
 
@@ -8882,6 +9070,8 @@ if: hasItem
 <a id="method-capi_c23a3aa620f90f15"></a>
 ## `stbvox_get_buffer_count`
 
+Вызовите это, чтобы установить buffer, в который stbvox будет записывать созданную им сетку. Он может строить более одной сетки параллельно (отличается parameter 'mesh'), и каждая сетка может состоять из более чем одного buffer (отличается parameter 'slot').
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8894,7 +9084,16 @@ if: hasItem
 STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
 ```
 
-Вызовите это, чтобы установить buffer, в который stbvox будет записывать созданную им сетку. Он может строить более одной сетки параллельно (отличается parameter 'mesh'), и каждая сетка может состоять из более чем одного buffer (отличается parameter 'slot').
+**Нативный результат:** `STBVXDEC int`.
+
+**Форма вызова [`stbvox_get_buffer_count`](../image.lm2#L79683):**
+
+```lm2
+image\stb\stbvox_get_buffer_count(input_mm)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Несколько сеток находятся под вашим контролем; используйте входную переменную 'selector', чтобы выбрать, в какую сетку будут записываться vertex каждого вокселя.
 Например, вы можете использовать это для создания отдельных сеток для непрозрачных и прозрачных данных.
@@ -8906,13 +9105,7 @@ STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
 В режиме 1 и режиме 21 имеется два слота. Первый buffer должен быть в четыре раза больше второго buffer. Первый buffer содержит один атрибут vertex: 'attr_vertex', один 32-bit uint.
 Второй buffer содержит данные buffer texture (array битовых единиц 32), доступ к которым будет осуществляться через сэмплер, идентифицируемый STBVOX_UNIFORM_face_data.
 
-**Нативный результат:** `STBVXDEC int`.
-
-**Форма вызова [`stbvox_get_buffer_count`](../image.lm2#L79683):**
-
-```lm2
-image\stb\stbvox_get_buffer_count(input_mm)
-```
+</details>
 
 **Реализация в заголовке:** [stb_voxel_render.h:3532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3532)
 
@@ -8923,6 +9116,8 @@ image\stb\stbvox_get_buffer_count(input_mm)
 
 <a id="method-capi_cad5b81aac518059"></a>
 ## `stbvox_get_buffer_size_per_quad`
+
+Возвращает количество buffer, необходимых для каждой сетки, как описано выше.
 
 ### Аргументы
 
@@ -8936,8 +9131,6 @@ image\stb\stbvox_get_buffer_count(input_mm)
 ```c
 STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot )
 ```
-
-Возвращает количество buffer, необходимых для каждой сетки, как описано выше.
 
 **Нативный результат:** `STBVXDEC int`.
 
@@ -8973,6 +9166,8 @@ ReadStbvoxGetBufferSizePerQuad:
 <a id="method-capi_9323da8a4d91dc5f"></a>
 ## `stbvox_get_fragment_shader`
 
+Возвращает вершинный shader (в настоящее время только для GLSL).
+
 ### Аргументы
 
 Без аргументов.
@@ -8982,8 +9177,6 @@ ReadStbvoxGetBufferSizePerQuad:
 ```c
 STBVXDEC char * stbvox_get_fragment_shader ( void )
 ```
-
-Возвращает вершинный shader (в настоящее время только для GLSL).
 
 **Нативный результат:** `STBVXDEC char *`.
 
@@ -9003,6 +9196,8 @@ image\stb\stbvox_get_fragment_shader()
 <a id="method-capi_6e1739c7604a1c10"></a>
 ## `stbvox_get_fragment_shader_alpha_only`
 
+Возвращает фрагментный shader (в настоящее время только для GLSL). Вы можете переопределить расчеты освещения и запотевания, добавив данные в конец этих расчетов; дополнительную информацию см. в документации #define.
+
 ### Аргументы
 
 Без аргументов.
@@ -9012,8 +9207,6 @@ image\stb\stbvox_get_fragment_shader()
 ```c
 STBVXDEC char * stbvox_get_fragment_shader_alpha_only ( void )
 ```
-
-Возвращает фрагментный shader (в настоящее время только для GLSL). Вы можете переопределить расчеты освещения и запотевания, добавив данные в конец этих расчетов; дополнительную информацию см. в документации #define.
 
 **Нативный результат:** `STBVXDEC char *`.
 
@@ -9033,6 +9226,8 @@ image\stb\stbvox_get_fragment_shader_alpha_only()
 <a id="method-capi_47a5add2bf4f4318"></a>
 ## `stbvox_get_input_description`
 
+Выбирает, в какую сетку будет выводить сетка (см. предыдущую function), если на входе не указан селектор для каждого воксела. (Сомневаюсь, что это полезно, но на всякий случай это здесь.)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9044,8 +9239,6 @@ image\stb\stbvox_get_fragment_shader_alpha_only()
 ```c
 STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_maker * mm )
 ```
-
-Выбирает, в какую сетку будет выводить сетка (см. предыдущую function), если на входе не указан селектор для каждого воксела. (Сомневаюсь, что это полезно, но на всякий случай это здесь.)
 
 **Нативный результат:** `STBVXDEC stbvox_input_description *`.
 
@@ -9065,6 +9258,8 @@ image\stb\stbvox_get_input_description(input_mm)
 <a id="method-capi_894c56fd76f583d9"></a>
 ## `stbvox_get_quad_count`
 
+Вызовите эту function, чтобы создать данные сетки для текущего настроенного набора входных данных. Это добавляется к текущему настроенному output buffer сетки. В случае успеха возвращает 1. Если в buffer недостаточно места, он выводит столько, сколько может, и возвращает 0; вам необходимо переключить output buffer (либо вызвав stbvox_set_buffer для установки новых buffer, либо скопировав данные и вызвав stbvox_reset_buffers), а затем снова вызвать эту function, не меняя никаких входных parameter.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9078,12 +9273,6 @@ image\stb\stbvox_get_input_description(input_mm)
 STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
 ```
 
-Вызовите эту function, чтобы создать данные сетки для текущего настроенного набора входных данных. Это добавляется к текущему настроенному output buffer сетки. В случае успеха возвращает 1. Если в buffer недостаточно места, он выводит столько, сколько может, и возвращает 0; вам необходимо переключить output buffer (либо вызвав stbvox_set_buffer для установки новых buffer, либо скопировав данные и вызвав stbvox_reset_buffers), а затем снова вызвать эту function, не меняя никаких входных parameter.
-
-Обратите внимание, что эта function добавляет; вы можете вызывать его несколько раз, чтобы построить единую сетку. Например, Caveview использует фрагменты размером 32x32x255, но строит для него сетку, обрабатывая 32x32x16 за раз (это быстрее, поскольку повторно использует одни и те же input buffer 34x34x18 вместо input buffer 34x34x257).
-
-Как только вы закончите создание сетки в заданном buffer, рассмотрите следующие function:
-
 **Нативный результат:** `STBVXDEC int`.
 
 **Форма вызова [`stbvox_get_quad_count`](../image.lm2#L79284):**
@@ -9091,6 +9280,15 @@ STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
 ```lm2
 image\stb\stbvox_get_quad_count(input_mm input_mesh)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что эта function добавляет; вы можете вызывать его несколько раз, чтобы построить единую сетку. Например, Caveview использует фрагменты размером 32x32x255, но строит для него сетку, обрабатывая 32x32x16 за раз (это быстрее, поскольку повторно использует одни и те же input buffer 34x34x18 вместо input buffer 34x34x257).
+
+Как только вы закончите создание сетки в заданном buffer, рассмотрите следующие function:
+
+</details>
 
 **Реализация в заголовке:** [stb_voxel_render.h:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3572)
 
@@ -9101,6 +9299,8 @@ image\stb\stbvox_get_quad_count(input_mm input_mesh)
 
 <a id="method-capi_33173954bd4faaad"></a>
 ## `stbvox_get_transform`
+
+Возвращает границы сетки в глобальных координатах. Используйте это, например. усеченная пирамида, отбраковывающая сетку. @BUG: здесь просто используются значения из stbvox_set_input_range(), поэтому, если вы строите путем добавления нескольких значений, это будет неправильно, и вам нужно установить stbvox_set_input_range() в полный размер. Однако когда-нибудь это переключится на отслеживание фактических границ *меша*.
 
 ### Аргументы
 
@@ -9114,8 +9314,6 @@ image\stb\stbvox_get_quad_count(input_mm input_mesh)
 ```c
 STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 3 ] [ 3 ] )
 ```
-
-Возвращает границы сетки в глобальных координатах. Используйте это, например. усеченная пирамида, отбраковывающая сетку. @BUG: здесь просто используются значения из stbvox_set_input_range(), поэтому, если вы строите путем добавления нескольких значений, это будет неправильно, и вам нужно установить stbvox_set_input_range() в полный размер. Однако когда-нибудь это переключится на отслеживание фактических границ *меша*.
 
 **Нативный результат:** `STBVXDEC void`.
 
@@ -9166,6 +9364,8 @@ image\stb\stbvox_get_uniform_info(input_info input_uniform)
 <a id="method-capi_f74867018c1588ee"></a>
 ## `stbvox_get_vertex_shader`
 
+Вызовите эту function, если вы закончили работу с текущим output buffer, но хотите использовать его повторно (например, вы закончили добавление с помощью stbvox_make_mesh и скопировали данные в графический API, поэтому можете повторно использовать buffer).
+
 ### Аргументы
 
 Без аргументов.
@@ -9176,12 +9376,6 @@ image\stb\stbvox_get_uniform_info(input_info input_uniform)
 STBVXDEC char * stbvox_get_vertex_shader ( void )
 ```
 
-Вызовите эту function, если вы закончили работу с текущим output buffer, но хотите использовать его повторно (например, вы закончили добавление с помощью stbvox_make_mesh и скопировали данные в графический API, поэтому можете повторно использовать buffer).
-
-///////////////////////////////////////////////////////////////////////////
-
-RENDERING
-
 **Нативный результат:** `STBVXDEC char *`.
 
 **Форма вызова [`stbvox_get_vertex_shader`](../image.lm2#L79509):**
@@ -9189,6 +9383,15 @@ RENDERING
 ```lm2
 image\stb\stbvox_get_vertex_shader()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+///////////////////////////////////////////////////////////////////////////
+
+RENDERING
+
+</details>
 
 **Реализация в заголовке:** [stb_voxel_render.h:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1971)
 
@@ -9199,6 +9402,8 @@ image\stb\stbvox_get_vertex_shader()
 
 <a id="method-capi_96928e739589ca31"></a>
 ## `stbvox_init_mesh_maker`
+
+///////////////////////////////////////////////////////////////////////////
 
 ### Аргументы
 
@@ -9212,7 +9417,16 @@ image\stb\stbvox_get_vertex_shader()
 STBVXDEC void stbvox_init_mesh_maker ( stbvox_mesh_maker * mm )
 ```
 
-///////////////////////////////////////////////////////////////////////////
+**Нативный результат:** `STBVXDEC void`.
+
+**Форма вызова [`stbvox_init_mesh_maker`](../image.lm2#L79701):**
+
+```lm2
+image\stb\stbvox_init_mesh_maker(input_mm)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 CONFIGURATION MACROS
 
@@ -9277,13 +9491,7 @@ MESHING
 
 Входные данные для этапа создания сетки описаны ниже.
 
-**Нативный результат:** `STBVXDEC void`.
-
-**Форма вызова [`stbvox_init_mesh_maker`](../image.lm2#L79701):**
-
-```lm2
-image\stb\stbvox_init_mesh_maker(input_mm)
-```
+</details>
 
 **Реализация в заголовке:** [stb_voxel_render.h:3523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3523)
 
@@ -9294,6 +9502,8 @@ image\stb\stbvox_init_mesh_maker(input_mm)
 
 <a id="method-capi_48c07bffc0480c33"></a>
 ## `stbvox_make_mesh`
+
+Это устанавливает диапазон значений в 3D-array для вокселей, которые преобразует генератор сетки. Нижние значения являются включенными, более высокие значения являются исключительными, поэтому (0,0,0) to (16,16,16)  генерирует данные сетки, связанные с вокселами, до (15,15,15) , но не выше.
 
 ### Аргументы
 
@@ -9307,7 +9517,16 @@ image\stb\stbvox_init_mesh_maker(input_mm)
 STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
 ```
 
-Это устанавливает диапазон значений в 3D-array для вокселей, которые преобразует генератор сетки. Нижние значения являются включенными, более высокие значения являются исключительными, поэтому (0,0,0) to (16,16,16)  генерирует данные сетки, связанные с вокселами, до (15,15,15) , но не выше.
+**Нативный результат:** `STBVXDEC int`.
+
+**Форма вызова [`stbvox_make_mesh`](../image.lm2#L79691):**
+
+```lm2
+image\stb\stbvox_make_mesh(input_mm)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Генерация сетки создает грани на границе между открытым пространством и твердым пространством, но связывает их с твердым пространством, поэтому, если (15,0,0)
  открыт и (16,0,0)  сплошной), то сетка будет содержать границу между ними, если x0 <= 16 и x1 > 16.
@@ -9321,13 +9540,7 @@ STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
 
 Верхние пределы зависят от режима, но все текущие method ограничены x1 < 127, y1 < 127, z1 < 255. Обратите внимание, что это не степени двойки; если вы хотите использовать фрагменты степени двойки (чтобы эффективно решать, в какой фрагмент попадает координата), вы ограничены максимум x1=64, y1=64, z1=128. Для классических миров в стиле Minecraft с ограниченной вертикальной протяженностью я рекомендую использовать один фрагмент на всю высоту, который ограничивает высоту блоками 255 (на один меньше, чем в Minecraft), и фрагментировать карту только по X и Y.
 
-**Нативный результат:** `STBVXDEC int`.
-
-**Форма вызова [`stbvox_make_mesh`](../image.lm2#L79691):**
-
-```lm2
-image\stb\stbvox_make_mesh(input_mm)
-```
+</details>
 
 **Реализация в заголовке:** [stb_voxel_render.h:3492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3492)
 
@@ -9338,6 +9551,8 @@ image\stb\stbvox_make_mesh(input_mm)
 
 <a id="method-capi_352cb68408eab05c"></a>
 ## `stbvox_reset_buffers`
+
+Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки.
 
 ### Аргументы
 
@@ -9351,8 +9566,6 @@ image\stb\stbvox_make_mesh(input_mm)
 STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
 ```
 
-Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки. Обратите внимание, что это не матрица 3x3, а скорее масштаб для декодирования чисел с фиксированной запятой как чисел с плавающей запятой, преобразования относительно глобального пространства и специального перевода для генерации координат texture, который позволяет избежать проблем с точностью с плавающей запятой. @ TODO: в настоящее время мы добавляем глобальный перевод к vertex, а не умножаем на вид модели, но это означает, что если местоположение камеры и vertex находятся далеко от начала координат, мы теряем точность. Чтобы избежать этого, необходимо создать специальное представление модели с вычетом перевода (или его части).
-
 **Нативный результат:** `STBVXDEC void`.
 
 **Форма вызова [`stbvox_reset_buffers`](../image.lm2#L79710):**
@@ -9360,6 +9573,17 @@ STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
 ```lm2
 image\stb\stbvox_reset_buffers(input_mm)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает данные 'transform' для форм shader. Ваша задача — установить это значение в shader перед рисованием сетки. Это единственная униформа, которую необходимо менять для каждой сетки.
+
+Обратите внимание, что это не матрица 3x3, а скорее масштаб для декодирования чисел с фиксированной запятой как чисел с плавающей запятой, преобразования относительно глобального пространства и специального перевода для генерации координат texture, который позволяет избежать проблем с точностью с плавающей запятой. @ TODO: в настоящее время мы добавляем глобальный перевод к vertex, а не умножаем на вид модели, но это означает, что если местоположение камеры и vertex находятся далеко от начала координат, мы теряем точность.
+
+Чтобы избежать этого, необходимо создать специальное представление модели с вычетом перевода (или его части).
+
+</details>
 
 **Реализация в заголовке:** [stb_voxel_render.h:3543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3543)
 
@@ -9370,6 +9594,8 @@ image\stb\stbvox_reset_buffers(input_mm)
 
 <a id="method-capi_1ff5891f545ded51"></a>
 ## `stbvox_set_buffer`
+
+Вызовите эту function, чтобы инициализировать контекстную structure создателя сетки, используемую для построения сеток. У вас должен быть один context для каждого thread, создающего сетки.
 
 ### Аргументы
 
@@ -9386,8 +9612,6 @@ image\stb\stbvox_reset_buffers(input_mm)
 ```c
 STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot , void * buffer , size_t len )
 ```
-
-Вызовите эту function, чтобы инициализировать контекстную structure создателя сетки, используемую для построения сеток. У вас должен быть один context для каждого thread, создающего сетки.
 
 **Нативный результат:** `STBVXDEC void`.
 
@@ -9407,6 +9631,8 @@ image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_le
 <a id="method-capi_e807f3f0c7e7629b"></a>
 ## `stbvox_set_default_mesh`
 
+Возвращает, какая часть заданного buffer будет использована для каждого квадрата. Это позволяет вам выбирать правильные относительные размеры для каждого buffer, хотя значения фиксированы в зависимости от конфигурации, выбранной вами во время компиляции, а подробности описаны в stbvox_set_buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9419,8 +9645,6 @@ image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_le
 ```c
 STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
 ```
-
-Возвращает, какая часть заданного buffer будет использована для каждого квадрата. Это позволяет вам выбирать правильные относительные размеры для каждого buffer, хотя значения фиксированы в зависимости от конфигурации, выбранной вами во время компиляции, а подробности описаны в stbvox_set_buffer.
 
 **Нативный результат:** `STBVXDEC void`.
 
@@ -9440,6 +9664,8 @@ image\stb\stbvox_set_default_mesh(input_mm input_mesh)
 <a id="method-capi_8bb6498540afc200"></a>
 ## `stbvox_set_input_range`
 
+Это устанавливает stride между последовательными элементами 3D-array в stbvox_input_description. Значения Z всегда сохраняются последовательно. (Предпочтительная система координат для stbvox — X вправо, Y вперед, Z вверх.)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9457,8 +9683,6 @@ image\stb\stbvox_set_default_mesh(input_mm input_mesh)
 ```c
 STBVXDEC void stbvox_set_input_range ( stbvox_mesh_maker * mm , int x0 , int y0 , int z0 , int x1 , int y1 , int z1 )
 ```
-
-Это устанавливает stride между последовательными элементами 3D-array в stbvox_input_description. Значения Z всегда сохраняются последовательно. (Предпочтительная система координат для stbvox — X вправо, Y вперед, Z вверх.)
 
 **Нативный результат:** `STBVXDEC void`.
 
@@ -9478,6 +9702,8 @@ image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 in
 <a id="method-capi_5f1ff31e3abe52cd"></a>
 ## `stbvox_set_input_stride`
 
+Этот вызов function возвращает pointer на часть stbvox_input_description stbvox_mesh_maker (которую в противном случае следует рассматривать как непрозрачную). Вы обнуляете эту structure, затем заполняете соответствующие pointer на данные, описывающие ваш воксельный object/мир.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9492,10 +9718,6 @@ image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 in
 STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in_elements , int y_stride_in_elements )
 ```
 
-Этот вызов function возвращает pointer на часть stbvox_input_description stbvox_mesh_maker (которую в противном случае следует рассматривать как непрозрачную). Вы обнуляете эту structure, затем заполняете соответствующие pointer на данные, описывающие ваш воксельный object/мир.
-
-Дополнительную документацию смотрите в описании stbvox_input_description ниже.
-
 **Нативный результат:** `STBVXDEC void`.
 
 **Форма вызова [`stbvox_set_input_stride`](../image.lm2#L79327):**
@@ -9503,6 +9725,13 @@ STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in
 ```lm2
 image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Дополнительную документацию смотрите в описании stbvox_input_description ниже.
+
+</details>
 
 **Реализация в заголовке:** [stb_voxel_render.h:3636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3636)
 
@@ -9513,6 +9742,8 @@ image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_st
 
 <a id="method-capi_7a680001d3816fa5"></a>
 ## `stbvox_set_mesh_coordinates`
+
+Возвращает количество квадратов в сетке, сгенерированной в данный момент, в мм. Это сумма всех последовательных запусков stbvox_make_mesh, добавляющихся в один и тот же buffer. 'mesh' различает несколько пользовательских сеток, доступных через 'selector' или stbvox_set_default_mesh.
 
 ### Аргументы
 
@@ -9529,13 +9760,6 @@ image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_st
 STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int y , int z )
 ```
 
-Возвращает количество квадратов в сетке, сгенерированной в данный момент, в мм. Это сумма всех последовательных запусков stbvox_make_mesh, добавляющихся в один и тот же buffer. 'mesh' различает несколько пользовательских сеток, доступных через 'selector' или stbvox_set_default_mesh.
-
-Обычно вы используете эту function, когда закончили построение сетки и хотите записать, как ее рисовать.
-
-Обратите внимание, что index buffer нет; данные, хранящиеся в buffer, должны отображаться в виде четырехугольников (например, с помощью GL_QUAD); Если ваш API не поддерживает четырехугольники, вы можете создать один index buffer, достаточно большой, чтобы отрисовать самый большой vertex buffer, и повторно использовать его для каждого рендеринга.
-(Обратите внимание, что если вы используете битовые index 32, вы будете использовать 24 byte пропускной способности на квадрат, что больше, чем byte 20 для данных сетки vertex/граней.)
-
 **Нативный результат:** `STBVXDEC void`.
 
 **Форма вызова [`stbvox_set_mesh_coordinates`](../image.lm2#L79346):**
@@ -9543,6 +9767,16 @@ STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int
 ```lm2
 image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обычно вы используете эту function, когда закончили построение сетки и хотите записать, как ее рисовать.
+
+Обратите внимание, что index buffer нет; данные, хранящиеся в buffer, должны отображаться в виде четырехугольников (например, с помощью GL_QUAD); Если ваш API не поддерживает четырехугольники, вы можете создать один index buffer, достаточно большой, чтобы отрисовать самый большой vertex buffer, и повторно использовать его для каждого рендеринга.
+(Обратите внимание, что если вы используете битовые index 32, вы будете использовать 24 byte пропускной способности на квадрат, что больше, чем byte 20 для данных сетки vertex/граней.)
+
+</details>
 
 **Реализация в заголовке:** [stb_voxel_render.h:3629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3629)
 

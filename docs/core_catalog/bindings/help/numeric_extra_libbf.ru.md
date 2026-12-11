@@ -239,6 +239,8 @@ number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
 <a id="method-capi_9f888009c89e55f5"></a>
 ## `bf_atof`
 
+вернуть показатель степени отдельно
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -255,8 +257,6 @@ number\real\libbf\atan2(input_r input_y input_x input_prec input_flags)
 ```c
 int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
 ```
-
-вернуть показатель степени отдельно
 
 **Нативный результат:** `int`.
 
@@ -276,6 +276,8 @@ number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec inpu
 <a id="method-capi_9b76c8a8c91e5e13"></a>
 ## `bf_atof2`
 
+эта версия принимает prec = BF_PREC_INF и возвращает показатель системы счисления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -294,12 +296,6 @@ number\real\libbf\atof(input_a input_str input_pnext input_radix input_prec inpu
 int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
 ```
 
-эта версия принимает prec = BF_PREC_INF и возвращает показатель системы счисления
-
-Возврат (статус, n, опыт). 'status' — статус с плавающей запятой. 'n' — это проанализированный номер.
-
-Если (flags & BF_ATOF_EXPONENT) и если основание системы счисления не является степенью двойки, анализируемое число равно r * (*pexComponent)^radix. В противном случае *pexComponent = 0.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`bf_atof2`](../number.lm2#L16713):**
@@ -307,6 +303,15 @@ int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * 
 ```lm2
 number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возврат (статус, n, опыт). 'status' — статус с плавающей запятой. 'n' — это проанализированный номер.
+
+Если (flags & BF_ATOF_EXPONENT) и если основание системы счисления не является степенью двойки, анализируемое число равно r * (*pexComponent)^radix. В противном случае *pexComponent = 0.
+
+</details>
 
 **Реализация C:** [libbf.c:3156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-3156)
 
@@ -317,6 +322,8 @@ number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radi
 
 <a id="method-capi_1f94194f44ff425d"></a>
 ## `bf_can_round`
+
+XXX: проверьте случай, когда показатель степени будет увеличиваться за счет округления.
 
 ### Аргументы
 
@@ -332,8 +339,6 @@ number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radi
 ```c
 int bf_can_round ( const bf_t * a , slimb_t prec , bf_rnd_t rnd_mode , slimb_t k )
 ```
-
-XXX: проверьте случай, когда показатель степени будет увеличиваться за счет округления.
 
 **Нативный результат:** `int`.
 
@@ -353,6 +358,8 @@ number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
 <a id="method-capi_47bbd9dc90a56774"></a>
 ## `bf_clear_cache`
 
+свободная memory, выделенная для данных cache bf
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -362,8 +369,6 @@ number\real\libbf\can_round(input_a input_prec input_rnd_mode input_k)
 ```c
 void bf_clear_cache ( bf_context_t * s )
 ```
-
-свободная memory, выделенная для данных cache bf
 
 **Нативный результат:** `void`.
 
@@ -383,6 +388,8 @@ number\real\libbf\clear_cache(input_s)
 <a id="method-capi_da0b7b16007e4fd2"></a>
 ## `bf_cmp`
 
+Стандартное сравнение с плавающей запятой: возвращает 2, если один из операндов имеет значение NaN (неупорядоченный) или -1, 0, 1 , в зависимости от порядка, предполагающего -0 == +0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -395,8 +402,6 @@ number\real\libbf\clear_cache(input_s)
 ```c
 int bf_cmp ( const bf_t * a , const bf_t * b )
 ```
-
-Стандартное сравнение с плавающей запятой: возвращает 2, если один из операндов имеет значение NaN (неупорядоченный) или -1, 0, 1 , в зависимости от порядка, предполагающего -0 == +0.
 
 **Нативный результат:** `int`.
 
@@ -447,6 +452,8 @@ number\real\libbf\cmp_eq(input_a input_b)
 <a id="method-capi_6e56743d98b2dc2f"></a>
 ## `bf_cmp_full`
 
+Полный порядок: -0 < 0, NaN == NaN и NaN больше всех остальных чисел.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -459,8 +466,6 @@ number\real\libbf\cmp_eq(input_a input_b)
 ```c
 int bf_cmp_full ( const bf_t * a , const bf_t * b )
 ```
-
-Полный порядок: -0 < 0, NaN == NaN и NaN больше всех остальных чисел.
 
 **Нативный результат:** `int`.
 
@@ -542,6 +547,8 @@ number\real\libbf\cmp_lt(input_a input_b)
 <a id="method-capi_d932f4d8cc7c673e"></a>
 ## `bf_cmpu`
 
+сравните абсолютное значение 'a' и 'b'. Верните < 0, если a < b, 0, если a = b, и > 0 в противном случае.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -554,8 +561,6 @@ number\real\libbf\cmp_lt(input_a input_b)
 ```c
 int bf_cmpu ( const bf_t * a , const bf_t * b )
 ```
-
-сравните абсолютное значение 'a' и 'b'. Верните < 0, если a < b, 0, если a = b, и > 0 в противном случае.
 
 **Нативный результат:** `int`.
 
@@ -575,6 +580,8 @@ number\real\libbf\cmpu(input_a input_b)
 <a id="method-capi_276b1f570ec2f057"></a>
 ## `bf_const_log2`
 
+трансцендентные function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -588,8 +595,6 @@ number\real\libbf\cmpu(input_a input_b)
 ```c
 int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )
 ```
-
-трансцендентные function
 
 **Нативный результат:** `int`.
 
@@ -794,6 +799,8 @@ number\real\libbf\div(input_r input_a input_b input_prec input_flags)
 <a id="method-capi_1035c68376448cbb"></a>
 ## `bf_divrem`
 
+деление и остаток.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -812,12 +819,6 @@ number\real\libbf\div(input_r input_a input_b input_prec input_flags)
 int bf_divrem ( bf_t * q , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
 ```
 
-деление и остаток.
-
-rnd_mode — режим округления частного. Поддерживается дополнительный режим округления BF_RND_EUCLIDIAN.
-
-'q' — integer. 'r' округляется с помощью prec и flag (prec может быть BF_PREC_INF).
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`bf_divrem`](../number.lm2#L16373):**
@@ -825,6 +826,15 @@ rnd_mode — режим округления частного. Поддержи�
 ```lm2
 number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+rnd_mode — режим округления частного. Поддерживается дополнительный режим округления BF_RND_EUCLIDIAN.
+
+'q' — integer. 'r' округляется с помощью prec и flag (prec может быть BF_PREC_INF).
+
+</details>
 
 **Реализация C:** [libbf.c:1751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1751)
 
@@ -898,6 +908,8 @@ number\real\libbf\free(input_s input_ptr)
 <a id="method-capi_0572138ef2b679cb"></a>
 ## `bf_ftoa`
 
+верните "Infinity" вместо "Inf" и добавьте "+" для положительных показателей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -913,8 +925,6 @@ number\real\libbf\free(input_s input_ptr)
 ```c
 char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_flags_t flags )
 ```
-
-верните "Infinity" вместо "Inf" и добавьте "+" для положительных показателей
 
 **Нативный результат:** `char *`.
 
@@ -964,6 +974,8 @@ number\real\libbf\get_exp_bits(input_flags)
 <a id="method-capi_db382467ffe60684"></a>
 ## `bf_get_exp_min`
 
+Возвращает e, например a=m*2^e с m нечетным integer. верните 0, если a равно нулю, бесконечно или Nan.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -975,8 +987,6 @@ number\real\libbf\get_exp_bits(input_flags)
 ```c
 slimb_t bf_get_exp_min ( const bf_t * a )
 ```
-
-Возвращает e, например a=m*2^e с m нечетным integer. верните 0, если a равно нулю, бесконечно или Nan.
 
 **Нативный результат:** `slimb_t`.
 
@@ -1072,6 +1082,8 @@ number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
 <a id="method-capi_b9755024318ed55b"></a>
 ## `bf_get_int32`
 
+по модулю 2^n вместо насыщения. NaN и возврат бесконечности 0
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1086,10 +1098,6 @@ number\real\libbf\get_float64(input_a input_pres input_rnd_mode)
 int bf_get_int32 ( int * pres , const bf_t * a , int flags )
 ```
 
-по модулю 2^n вместо насыщения. NaN и возврат бесконечности 0
-
-Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`bf_get_int32`](../number.lm2#L17128):**
@@ -1097,6 +1105,13 @@ int bf_get_int32 ( int * pres , const bf_t * a , int flags )
 ```lm2
 number\real\libbf\get_int32(input_pres input_a input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
+
+</details>
 
 **Реализация C:** [libbf.c:2552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2552)
 
@@ -1107,6 +1122,8 @@ number\real\libbf\get_int32(input_pres input_a input_flags)
 
 <a id="method-capi_26de958ce1107171"></a>
 ## `bf_get_int64`
+
+Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае.
 
 ### Аргументы
 
@@ -1121,8 +1138,6 @@ number\real\libbf\get_int32(input_pres input_a input_flags)
 ```c
 int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )
 ```
-
-Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае.
 
 **Нативный результат:** `int`.
 
@@ -1142,6 +1157,8 @@ number\real\libbf\get_int64(input_pres input_a input_flags)
 <a id="method-capi_b8dfab4e78b286c6"></a>
 ## `bf_get_uint64`
 
+Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1154,8 +1171,6 @@ number\real\libbf\get_int64(input_pres input_a input_flags)
 ```c
 int bf_get_uint64 ( uint64_t * pres , const bf_t * a )
 ```
-
-Режим округления всегда BF_RNDZ. Верните BF_ST_INVALID_OP, если произошло переполнение, и 0 в противном случае.
 
 **Нативный результат:** `int`.
 
@@ -1306,6 +1321,8 @@ number\real\libbf\is_zero(input_a)
 <a id="method-capi_345ed07460974413"></a>
 ## `bf_isqrt`
 
+возвратный этаж(кв.(а))
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1317,8 +1334,6 @@ number\real\libbf\is_zero(input_a)
 ```c
 limb_t bf_isqrt ( limb_t a )
 ```
-
-возвратный этаж(кв.(а))
 
 **Нативный результат:** `limb_t`.
 
@@ -1371,6 +1386,8 @@ number\real\libbf\log(input_r input_a input_prec input_flags)
 <a id="method-capi_6cba8d131c3a6d77"></a>
 ## `bf_logic_and`
 
+'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1384,8 +1401,6 @@ number\real\libbf\log(input_r input_a input_prec input_flags)
 ```c
 int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
 ```
-
-'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
 **Нативный результат:** `int`.
 
@@ -1405,6 +1420,8 @@ number\real\libbf\logic_and(input_r input_a input_b)
 <a id="method-capi_bb593c1ff96d9cfd"></a>
 ## `bf_logic_or`
 
+'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1418,8 +1435,6 @@ number\real\libbf\logic_and(input_r input_a input_b)
 ```c
 int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
 ```
-
-'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
 **Нативный результат:** `int`.
 
@@ -1439,6 +1454,8 @@ number\real\libbf\logic_or(input_r input_a input_b)
 <a id="method-capi_a4d27fb2ccb12955"></a>
 ## `bf_logic_xor`
 
+'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1452,8 +1469,6 @@ number\real\libbf\logic_or(input_r input_a input_b)
 ```c
 int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
 ```
-
-'a' и 'b' должны быть integer. Верните 0 или BF_ST_MEM_ERROR.
 
 **Нативный результат:** `int`.
 
@@ -1473,6 +1488,8 @@ number\real\libbf\logic_xor(input_r input_a input_b)
 <a id="method-capi_a9cb5a4804cd5372"></a>
 ## `bf_malloc`
 
+'size' должно быть != 0
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1485,8 +1502,6 @@ number\real\libbf\logic_xor(input_r input_a input_b)
 ```c
 static inline void * bf_malloc ( bf_context_t * s , size_t size )
 ```
-
-'size' должно быть != 0
 
 **Нативный результат:** `void *`.
 
@@ -1597,6 +1612,8 @@ number\real\libbf\min(input_a input_b)
 <a id="method-capi_adc5f17dcd68908d"></a>
 ## `bf_move`
 
+эквивалент bf_set(r, a); bf_delete(а)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1607,8 +1624,6 @@ number\real\libbf\min(input_a input_b)
 ```c
 void bf_move ( bf_t * r , bf_t * a )
 ```
-
-эквивалент bf_set(r, a); bf_delete(а)
 
 **Нативный результат:** `void`.
 
@@ -1662,6 +1677,8 @@ number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
 <a id="method-capi_30083e3c852a611f"></a>
 ## `bf_mul_2exp`
 
+умножьте 'r' на 2^e
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1676,8 +1693,6 @@ number\real\libbf\mul(input_r input_a input_b input_prec input_flags)
 ```c
 int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )
 ```
-
-умножьте 'r' на 2^e
 
 **Нативный результат:** `int`.
 
@@ -1697,6 +1712,8 @@ number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
 <a id="method-capi_20ae7197e6d55e04"></a>
 ## `bf_mul_log2_radix`
 
+вычислить пол(a*b) или потолок(a*b) с b = log2(основание) или b=1/log2(основание). Для is_inv = 0, строгая точность не гарантируется, если основание системы счисления не является степенью двойки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1711,8 +1728,6 @@ number\real\libbf\mul_2exp(input_r input_e input_prec input_flags)
 ```c
 slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int is_ceil1 )
 ```
-
-вычислить пол(a*b) или потолок(a*b) с b = log2(основание) или b=1/log2(основание). Для is_inv = 0, строгая точность не гарантируется, если основание системы счисления не является степенью двойки.
 
 **Нативный результат:** `slimb_t`.
 
@@ -1732,6 +1747,8 @@ number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil
 <a id="method-capi_f8d9dbe3a5deb830"></a>
 ## `bf_mul_pow_radix`
 
+вычислить и округлить T * radix^expn.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1748,8 +1765,6 @@ number\real\libbf\mul_log2_radix(input_a1 input_radix input_is_inv input_is_ceil
 ```c
 int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn , limb_t prec , bf_flags_t flags )
 ```
-
-вычислить и округлить T * radix^expn.
 
 **Нативный результат:** `int`.
 
@@ -1865,6 +1880,8 @@ number\real\libbf\neg(input_r)
 <a id="method-capi_af2ec6c129d47d06"></a>
 ## `bf_normalize_and_round`
 
+'r' должно быть конечным числом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1878,8 +1895,6 @@ number\real\libbf\neg(input_r)
 ```c
 int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
 ```
-
-'r' должно быть конечным числом.
 
 **Нативный результат:** `int`.
 
@@ -1899,6 +1914,8 @@ number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
 <a id="method-capi_0182f6ab12e9f336"></a>
 ## `bf_pow`
 
+prec = BF_PREC_INF принимается для целых чисел x и y и y >= 0
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1914,8 +1931,6 @@ number\real\libbf\normalize_and_round(input_r input_prec1 input_flags)
 ```c
 int bf_pow ( bf_t * r , const bf_t * x , const bf_t * y , limb_t prec , bf_flags_t flags )
 ```
-
-prec = BF_PREC_INF принимается для целых чисел x и y и y >= 0
 
 **Нативный результат:** `int`.
 
@@ -1935,6 +1950,8 @@ number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
 <a id="method-capi_e0f2b0069ed0f28b"></a>
 ## `bf_print_str`
 
+для отладки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1945,8 +1962,6 @@ number\real\libbf\pow(input_r input_x input_y input_prec input_flags)
 ```c
 void bf_print_str ( const char * str , const bf_t * a )
 ```
-
-для отладки
 
 **Нативный результат:** `void`.
 
@@ -2069,6 +2084,8 @@ number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags
 <a id="method-capi_0817dbcfc406c738"></a>
 ## `bf_resize`
 
+верните 0, если OK, -1 если ошибка распределения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2081,8 +2098,6 @@ number\real\libbf\remquo(input_pq input_r input_a input_b input_prec input_flags
 ```c
 int bf_resize ( bf_t * r , limb_t len )
 ```
-
-верните 0, если OK, -1 если ошибка распределения
 
 **Нативный результат:** `int`.
 
@@ -2114,6 +2129,8 @@ int: matches observed = expected
 <a id="method-capi_75fbac45f1fa7937"></a>
 ## `bf_rint`
 
+округление до integer с бесконечной точностью
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2127,10 +2144,6 @@ int: matches observed = expected
 int bf_rint ( bf_t * r , int rnd_mode )
 ```
 
-округление до integer с бесконечной точностью
-
-преобразовать в integer (бесконечная точность)
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`bf_rint`](../number.lm2#L16258):**
@@ -2138,6 +2151,13 @@ int bf_rint ( bf_t * r , int rnd_mode )
 ```lm2
 number\real\libbf\rint(input_r input_rnd_mode)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+преобразовать в integer (бесконечная точность)
+
+</details>
 
 **Реализация C:** [libbf.c:2318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-2318)
 
@@ -2148,6 +2168,8 @@ number\real\libbf\rint(input_r input_rnd_mode)
 
 <a id="method-capi_91408160fff3fef6"></a>
 ## `bf_round`
+
+Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
 ### Аргументы
 
@@ -2162,8 +2184,6 @@ number\real\libbf\rint(input_r input_rnd_mode)
 ```c
 int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )
 ```
-
-Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
 **Нативный результат:** `int`.
 
@@ -2183,6 +2203,8 @@ number\real\libbf\round(input_r input_prec input_flags)
 <a id="method-capi_543d821aaf9341eb"></a>
 ## `bf_set`
 
+вернуть 0 или BF_ST_MEM_ERROR
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2195,8 +2217,6 @@ number\real\libbf\round(input_r input_prec input_flags)
 ```c
 int bf_set ( bf_t * r , const bf_t * a )
 ```
-
-вернуть 0 или BF_ST_MEM_ERROR
 
 **Нативный результат:** `int`.
 
@@ -2334,6 +2354,8 @@ number\real\libbf\set_nan(input_r)
 <a id="method-capi_ebccf2b4e5b03801"></a>
 ## `bf_set_si`
 
+вернуть 0 или BF_ST_MEM_ERROR
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2346,8 +2368,6 @@ number\real\libbf\set_nan(input_r)
 ```c
 int bf_set_si ( bf_t * r , int64_t a )
 ```
-
-вернуть 0 или BF_ST_MEM_ERROR
 
 **Нативный результат:** `int`.
 
@@ -2367,6 +2387,8 @@ number\real\libbf\set_si(input_r input_a)
 <a id="method-capi_e05ec20c7410f2ac"></a>
 ## `bf_set_ui`
 
+вернуть 0 или BF_ST_MEM_ERROR
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2379,8 +2401,6 @@ number\real\libbf\set_si(input_r input_a)
 ```c
 int bf_set_ui ( bf_t * r , uint64_t a )
 ```
-
-вернуть 0 или BF_ST_MEM_ERROR
 
 **Нативный результат:** `int`.
 
@@ -2495,6 +2515,8 @@ number\real\libbf\sqrt(input_r input_a input_prec input_flags)
 <a id="method-capi_959def0550091688"></a>
 ## `bf_sqrtrem`
 
+Целый квадратный корень с остатком. 'a' должно быть integer. r = Floor(sqrt(a)) и rem = a - r^2. BF_ST_INEXACT  устанавливается, если результат неточный. 'rem' может быть NULL, если остаток не нужен.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2508,8 +2530,6 @@ number\real\libbf\sqrt(input_r input_a input_prec input_flags)
 ```c
 int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )
 ```
-
-Целый квадратный корень с остатком. 'a' должно быть integer. r = Floor(sqrt(a)) и rem = a - r^2. BF_ST_INEXACT  устанавливается, если результат неточный. 'rem' может быть NULL, если остаток не нужен.
 
 **Нативный результат:** `int`.
 
@@ -2946,6 +2966,8 @@ number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
 <a id="method-capi_edd2de0aa5e8c2c8"></a>
 ## `bfdec_divrem`
 
+деление и остаток.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2964,12 +2986,6 @@ number\real\libbf\bfdec_div(input_r input_a input_b input_prec input_flags)
 int bfdec_divrem ( bfdec_t * q , bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
 ```
 
-деление и остаток.
-
-rnd_mode — режим округления частного. Поддерживается дополнительный режим округления BF_RND_EUCLIDIAN.
-
-'q' — integer. 'r' округляется с помощью prec и flag (prec может быть BF_PREC_INF).
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`bfdec_divrem`](../number.lm2#L16866):**
@@ -2977,6 +2993,15 @@ rnd_mode — режим округления частного. Поддержи�
 ```lm2
 number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+rnd_mode — режим округления частного. Поддерживается дополнительный режим округления BF_RND_EUCLIDIAN.
+
+'q' — integer. 'r' округляется с помощью prec и flag (prec может быть BF_PREC_INF).
+
+</details>
 
 **Реализация C:** [libbf.c:6931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-6931)
 
@@ -2987,6 +3012,8 @@ number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_
 
 <a id="method-capi_8cde6e90baae9fd4"></a>
 ## `bfdec_from_f`
+
+преобразовать двоичное число float в десятичное float.
 
 ### Аргументы
 
@@ -3002,8 +3029,6 @@ number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_
 ```c
 int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
-
-преобразовать двоичное число float в десятичное float.
 
 **Нативный результат:** `int`.
 
@@ -3056,6 +3081,8 @@ number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
 <a id="method-capi_bbefd6dc01cb1250"></a>
 ## `bfdec_get_int32`
 
+Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае. Ошибка memory невозможна.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3068,8 +3095,6 @@ number\real\libbf\bfdec_ftoa(input_plen input_a input_prec input_flags)
 ```c
 int bfdec_get_int32 ( int * pres , const bfdec_t * a )
 ```
-
-Режим округления всегда BF_RNDZ. Верните BF_ST_OVERFLOW, если произошло переполнение, и 0 в противном случае. Ошибка memory невозможна.
 
 **Нативный результат:** `int`.
 
@@ -3101,6 +3126,8 @@ int: matches observed = expected
 <a id="method-capi_260405adae2be8c3"></a>
 ## `bfdec_init`
 
+десятичная с плавающей запятой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3111,8 +3138,6 @@ int: matches observed = expected
 ```c
 static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
 ```
-
-десятичная с плавающей запятой
 
 **Нативный результат:** `void`.
 
@@ -3389,6 +3414,8 @@ if: hasItem
 <a id="method-capi_2b573dc88d5868fd"></a>
 ## `bfdec_normalize_and_round`
 
+'r' должно быть конечным числом. Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3402,8 +3429,6 @@ if: hasItem
 ```c
 int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
 ```
-
-'r' должно быть конечным числом. Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
 **Нативный результат:** `int`.
 
@@ -3423,6 +3448,8 @@ number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
 <a id="method-capi_e451b242b811ff66"></a>
 ## `bfdec_pow_ui`
 
+степень до integer с бесконечной точностью
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3436,8 +3463,6 @@ number\real\libbf\bfdec_normalize_and_round(input_r input_prec1 input_flags)
 ```c
 int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )
 ```
-
-степень до integer с бесконечной точностью
 
 **Нативный результат:** `int`.
 
@@ -3457,6 +3482,8 @@ number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
 <a id="method-capi_d518c77c391450a3"></a>
 ## `bfdec_print_str`
 
+для отладки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3467,8 +3494,6 @@ number\real\libbf\bfdec_pow_ui(input_r input_a input_b)
 ```c
 void bfdec_print_str ( const char * str , const bfdec_t * a )
 ```
-
-для отладки
 
 **Нативный результат:** `void`.
 
@@ -3554,6 +3579,8 @@ number\real\libbf\bfdec_resize(input_r input_len)
 <a id="method-capi_a50ce035e8b8625f"></a>
 ## `bfdec_rint`
 
+преобразовать в integer (бесконечная точность)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3566,8 +3593,6 @@ number\real\libbf\bfdec_resize(input_r input_len)
 ```c
 int bfdec_rint ( bfdec_t * r , int rnd_mode )
 ```
-
-преобразовать в integer (бесконечная точность)
 
 **Нативный результат:** `int`.
 
@@ -3587,6 +3612,8 @@ number\real\libbf\bfdec_rint(input_r input_rnd_mode)
 <a id="method-capi_4e67051435674471"></a>
 ## `bfdec_round`
 
+Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3600,8 +3627,6 @@ number\real\libbf\bfdec_rint(input_r input_rnd_mode)
 ```c
 int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )
 ```
-
-Невозможно выполнить ошибку с BF_ST_MEM_ERROR.
 
 **Нативный результат:** `int`.
 
@@ -3867,6 +3892,8 @@ number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
 <a id="method-capi_4fba6d3872f296b5"></a>
 ## `bfdec_to_f`
 
+преобразовать десятичное число float в двоичное float.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3881,8 +3908,6 @@ number\real\libbf\bfdec_sub(input_r input_a input_b input_prec input_flags)
 ```c
 int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
 ```
-
-преобразовать десятичное число float в двоичное float.
 
 **Нативный результат:** `int`.
 
@@ -3934,6 +3959,8 @@ number\real\libbf\clamp_int(input_val input_min_val input_max_val)
 <a id="method-capi_a78e57fb2a55e230"></a>
 ## `clz32`
 
+предупреждение: не определено, если a = 0
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3945,8 +3972,6 @@ number\real\libbf\clamp_int(input_val input_min_val input_max_val)
 ```c
 static inline int clz32 ( unsigned int a )
 ```
-
-предупреждение: не определено, если a = 0
 
 **Нативный результат:** `int`.
 
@@ -3978,6 +4003,8 @@ int: digits 32 - number\real\libbf\clz32(value)
 <a id="method-capi_94c0b73bb37c7b47"></a>
 ## `clz64`
 
+предупреждение: не определено, если a = 0
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3989,8 +4016,6 @@ int: digits 32 - number\real\libbf\clz32(value)
 ```c
 static inline int clz64 ( uint64_t a )
 ```
-
-предупреждение: не определено, если a = 0
 
 **Нативный результат:** `int`.
 
@@ -4010,6 +4035,8 @@ number\real\libbf\clz64(input_a)
 <a id="method-capi_aa932435fa2a5e51"></a>
 ## `ctz32`
 
+предупреждение: не определено, если a = 0
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4021,8 +4048,6 @@ number\real\libbf\clz64(input_a)
 ```c
 static inline int ctz32 ( unsigned int a )
 ```
-
-предупреждение: не определено, если a = 0
 
 **Нативный результат:** `int`.
 
@@ -4042,6 +4067,8 @@ number\real\libbf\ctz32(input_a)
 <a id="method-capi_94c5bffbfa030b78"></a>
 ## `ctz64`
 
+предупреждение: не определено, если a = 0
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4053,8 +4080,6 @@ number\real\libbf\ctz32(input_a)
 ```c
 static inline int ctz64 ( uint64_t a )
 ```
-
-предупреждение: не определено, если a = 0
 
 **Нативный результат:** `int`.
 
@@ -4374,6 +4399,8 @@ number\real\libbf\dbuf_putstr(input_s input_str)
 <a id="method-capi_ba894702a7d1b1cf"></a>
 ## `dbuf_realloc`
 
+вернуть < 0, если ошибка
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4386,8 +4413,6 @@ number\real\libbf\dbuf_putstr(input_s input_str)
 ```c
 int dbuf_realloc ( DynBuf * s , size_t new_size )
 ```
-
-вернуть < 0, если ошибка
 
 **Нативный результат:** `int`.
 
@@ -4628,6 +4653,8 @@ number\real\libbf\mp_add_ui(input_tab input_b input_n)
 <a id="method-capi_cdfa10d0667a4a68"></a>
 ## `mp_mul`
 
+XXX: измените API, чтобы можно было распределить результат.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4644,8 +4671,6 @@ number\real\libbf\mp_add_ui(input_tab input_b input_n)
 ```c
 int mp_mul ( bf_context_t * s , limb_t * result , const limb_t * op1 , limb_t op1_size , const limb_t * op2 , limb_t op2_size )
 ```
-
-XXX: измените API, чтобы можно было распределить результат.
 
 **Нативный результат:** `int`.
 
@@ -4665,6 +4690,8 @@ number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2
 <a id="method-capi_5bbfe1a319d1ffab"></a>
 ## `mp_print_str`
 
+следующие function экспортируются только для тестирования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4676,8 +4703,6 @@ number\real\libbf\mp_mul(input_s input_result input_op1 input_op1_size input_op2
 ```c
 void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
 ```
-
-следующие function экспортируются только для тестирования.
 
 **Нативный результат:** `void`.
 
@@ -4697,6 +4722,8 @@ number\real\libbf\mp_print_str(input_str input_tab input_n)
 <a id="method-capi_e648f88c0ca0576a"></a>
 ## `mp_recip`
 
+вычислите r=B^(2*n)/a, например a*r < B^(2*n) < a*r + 2 с n >= 1. 'a' has n конечностей с a[n-1] >= B/2 и 'r' имеет n+1 ветвей с r[n] = 1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4712,10 +4739,6 @@ number\real\libbf\mp_print_str(input_str input_tab input_n)
 int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n )
 ```
 
-вычислите r=B^(2*n)/a, например a*r < B^(2*n) < a*r + 2 с n >= 1. 'a' has n конечностей с a[n-1] >= B/2 и 'r' имеет n+1 ветвей с r[n] = 1.
-
-См. «Современная компьютерная арифметика» Ричарда П. Брента и Пола Циммермана, алгоритм 3.5.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mp_recip`](../number.lm2#L16145):**
@@ -4723,6 +4746,13 @@ int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n
 ```lm2
 number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+См. «Современная компьютерная арифметика» Ричарда П. Брента и Пола Циммермана, алгоритм 3.5.
+
+</details>
 
 **Реализация C:** [libbf.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=ru#line-1367)
 
@@ -4733,6 +4763,8 @@ number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
 
 <a id="method-capi_f9f1ec93d6bc034e"></a>
 ## `mp_sqrtrem`
+
+Алгоритм из статьи "Karatsuba Square Root" Пола Циммермана, вдохновленный его реализацией GMP.
 
 ### Аргументы
 
@@ -4748,8 +4780,6 @@ number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
 ```c
 int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )
 ```
-
-Алгоритм из статьи "Karatsuba Square Root" Пола Циммермана, вдохновленный его реализацией GMP.
 
 **Нативный результат:** `int`.
 
@@ -4769,6 +4799,8 @@ number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
 <a id="method-capi_4700be90f5073a78"></a>
 ## `pstrcat`
 
+strcat и обрезать.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4782,8 +4814,6 @@ number\real\libbf\mp_sqrtrem(input_s input_tabs input_taba input_n)
 ```c
 char * pstrcat ( char * buf , int buf_size , const char * s )
 ```
-
-strcat и обрезать.
 
 **Нативный результат:** `char *`.
 
@@ -4923,6 +4953,8 @@ number\real\libbf\strstart(input_str input_val input_ptr)
 <a id="method-capi_d828f607eb066697"></a>
 ## `unicode_from_utf8`
 
+верните -1 в случае ошибки. *pp в этом случае не обновляется. max_len должен быть >= 1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4936,8 +4968,6 @@ number\real\libbf\strstart(input_str input_val input_ptr)
 ```c
 int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )
 ```
-
-верните -1 в случае ошибки. *pp в этом случае не обновляется. max_len должен быть >= 1.
 
 **Нативный результат:** `int`.
 
@@ -4957,6 +4987,8 @@ number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
 <a id="method-capi_d7e23a9e8940c7b4"></a>
 ## `unicode_to_utf8`
 
+Примечание. Закодировано не более bit 21. Выводится не более UTF8_CHAR_LEN_MAX byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4969,8 +5001,6 @@ number\real\libbf\unicode_from_utf8(input_p input_max_len input_pp)
 ```c
 int unicode_to_utf8 ( uint8_t * buf , unsigned int c )
 ```
-
-Примечание. Закодировано не более bit 21. Выводится не более UTF8_CHAR_LEN_MAX byte.
 
 **Нативный результат:** `int`.
 

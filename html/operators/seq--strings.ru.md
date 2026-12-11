@@ -1200,6 +1200,13 @@
   seq\stc\cregex_compile_pro(input_re input_pattern input_cflags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------- API function
+
+  </details>
+
   **Реализация C:** [cregex_prv.c:1276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fpriv%2Fcregex_prv.c&lang=ru#line-1276)
 
   Источник: [cregex_prv.c:1271](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/priv/cregex_prv.c#L1271) · [cregex.h:92](https://github.com/stclib/STC/blob/0ccf9c3d6e114d99fc698a0200b7ecec995d5ad2/include/stc/cregex.h#L92)
@@ -1496,6 +1503,20 @@ MatchSlots:
   ```lm2
   seq\sdl\GetStringProperty(input_props input_name input_default_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, хотя возвращаемые данные не защищены и потенциально могут быть освобождены, если вы вызовете SDL_SetStringProperty() или SDL_ClearProperty() для этих свойств из другого thread.
+  Если вам нужно избежать этого, используйте SDL_LockProperties() и SDL_UnlockProperties().
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPropertyType
+  са: SDL_HasProperty
+  са: SDL_SetStringProperty
+
+  </details>
 
   **Реализация C:** [SDL_properties.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_properties.c&lang=ru#line-542)
 
@@ -1910,6 +1931,15 @@ MatchSlots:
   ```lm2
   seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте string, завершающуюся нулем, в список свойств.
+  Обертывает ncproplistaddbytes.
+  Проплист берет на себя управление значением => не освобождать.
+
+  </details>
 
   **Реализация C:** [ncproplist.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-203)
 

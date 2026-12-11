@@ -212,6 +212,14 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   archive\zlib\crc32_combine_op(input_crc1 input_crc2 input_op)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the operator corresponding to length len2, to be used with
+  crc32_combine_op(). len2 must be non-negative, otherwise zero is returned.
+
+  </details>
+
   **C implementation:** [crc32.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-969)
 
   Source: [zlib.h:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1893) · [zlib.h:1900](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1900)
@@ -229,6 +237,20 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   ```lm2
   archive\zlib\crc32_z(input_crc input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage example:
+
+  uLong crc = crc32(0L, Z_NULL, 0);
+
+  while (read_buffer(buffer, length) != EOF) {
+  crc = crc32(crc, buffer, length);
+  }
+  if (crc != original_crc) error();
+
+  </details>
 
   **C implementation — source variants:** [crc32.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-508) · [crc32.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-626)
 
@@ -356,6 +378,18 @@ A one-shot function checks a whole buffer. Incremental variants update state ove
   archive\zlib\crc32(input_crc input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Combine two Adler-32 checksums into one.  For two sequences of bytes, seq1
+  and seq2 with lengths len1 and len2, Adler-32 checksums were calculated for
+  each, adler1 and adler2.  adler32_combine() returns the Adler-32 checksum of
+  seq1 and seq2 concatenated, requiring only adler1, adler2, and len2.  Note
+  that the z_off_t type (like off_t) is a signed integer.  If len2 is
+  negative, the result has no meaning or utility.
+
+  </details>
+
   **C implementation:** [crc32.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcrc32.c&lang=en#line-946)
 
   Source: [zlib.h:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1846) · [zlib.h:1858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1858)
@@ -451,6 +485,23 @@ The checksum is 3421780262. Including a trailing terminator would change the inp
   archive\zlib\adler32_z(input_adler input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  An Adler-32 checksum is almost as reliable as a CRC-32 but can be computed
+  much faster.
+
+  Usage example:
+
+  uLong adler = adler32(0L, Z_NULL, 0);
+
+  while (read_buffer(buffer, length) != EOF) {
+  adler = adler32(adler, buffer, length);
+  }
+  if (adler != original_adler) error();
+
+  </details>
+
   **C implementation:** [adler32.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fadler32.c&lang=en#line-61)
 
   Source: [zlib.h:1820](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1820) · [zlib.h:1839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1839)
@@ -484,6 +535,13 @@ The checksum is 3421780262. Including a trailing terminator would change the inp
   ```lm2
   archive\miniz\mz_adler32(input_adler input_ptr input_buf_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ------------------- zlib-style API's
+
+  </details>
 
   **C implementation:** [miniz.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=en#line-40)
 

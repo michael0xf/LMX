@@ -1406,6 +1406,13 @@ ReadJsonObject:
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вернитесь к потокобезопасной версии
+
+  </details>
+
   **Реализация C — варианты исходников:** [hashtable_seed.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-199) · [hashtable_seed.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-220) · [hashtable_seed.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-247) · [hashtable_seed.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=ru#line-267)
 
   Источник: [hashtable_seed.c:266](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/hashtable_seed.c#L266) · [jansson.h:185](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L185)
@@ -2089,6 +2096,13 @@ JSON различает числа, строки, логические знач�
   ```lm2
   document\json\netcdf\NCJinsertstring(input_object input_key input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вставьте пару ключ-значение в object dict. ключ будет передан по стрдупу
+
+  </details>
 
   **Реализация C:** [ncjson.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1016)
 
@@ -2849,6 +2863,14 @@ JSON различает числа, строки, логические знач�
   document\json\netcdf\NCJoverwrite(input_object input_key input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перезаписать пару ключ-значение в object dict.
+  Если ключ не существует, действуйте как NCJinsert().
+
+  </details>
+
   **Реализация C:** [ncjson.c:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1108)
 
   Источник: [ncjson.c:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1104) · [ncjson.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L116)
@@ -3166,6 +3188,13 @@ JSON различает числа, строки, логические знач�
   document\json\netcdf\NCJappendint(input_object input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте значение int в object array/диктанта.
+
+  </details>
+
   **Реализация C:** [ncjson.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1090)
 
   Источник: [ncjson.c:1088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1088) · [ncjson.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L107)
@@ -3201,6 +3230,13 @@ JSON различает числа, строки, логические знач�
   ```lm2
   document\json\netcdf\NCJcvt(input_value input_outsort input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразование значения JSON в эквивалентное значение указанного типа.
+
+  </details>
 
   **Реализация C:** [ncjson.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-731)
 
@@ -3274,6 +3310,14 @@ JSON различает числа, строки, логические знач�
   document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вставьте пару ключ-значение в object dict. ключ будет strdup, jvalue будет использоваться без копирования.
+  Если ключ уже существует, его значение перезаписывается.
+
+  </details>
+
   **Реализация C:** [ncjson.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-977)
 
   Источник: [ncjson.c:973](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L973) · [ncjson.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L110)
@@ -3292,6 +3336,13 @@ JSON различает числа, строки, логические знач�
   document\json\netcdf\NCJinsertint(input_object input_key input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вставьте пару ключ-значение в object dict. ключ будет передан по стрдупу
+
+  </details>
+
   **Реализация C:** [ncjson.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1033)
 
   Источник: [ncjson.c:1031](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ncjson.c#L1031) · [ncjson.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/ncjson.h#L119)
@@ -3309,6 +3360,13 @@ JSON различает числа, строки, логические знач�
   ```lm2
   document\json\netcdf\NCJnew(input_sort input_objectp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function сборки
+
+  </details>
 
   **Реализация C:** [ncjson.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-569)
 
@@ -3568,6 +3626,13 @@ JSON различает числа, строки, логические знач�
   document\json\jansson\copy(input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копирование **
+
+  </details>
+
   **Реализация C:** [value.c:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1058)
 
   Источник: [value.c:1056](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/value.c#L1056) · [jansson.h:351](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccfce4cd215de752779bd6971/src/jansson.h#L351)
@@ -3601,6 +3666,13 @@ JSON различает числа, строки, логические знач�
   ```lm2
   document\json\jansson\equal(input_value1 input_value2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  равенство **
+
+  </details>
 
   **Реализация C:** [value.c:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-1022)
 
@@ -3945,6 +4017,13 @@ JSON различает числа, строки, логические знач�
   ```lm2
   document\json\jansson\delete(input_json)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  удаление **
+
+  </details>
 
   **Реализация C:** [value.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=ru#line-993)
 

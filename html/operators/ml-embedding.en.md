@@ -65,6 +65,24 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
   ml\embedding\static_embeddings\lmx_static_embeddings_encode_ids(input_table input_ids input_token_count input_normalize input_output input_output_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  IDs are already tokenized and filtered by the caller. Repeated IDs count
+  repeatedly. No unknown/special/pad token is treated specially here.
+  normalize must be 0 or 1. An empty sequence returns a zero vector and OK;
+  ids may be NULL only when token_count is zero. A zero mean stays zero.
+  output_count must be at least table->dimensions; extra elements untouched.
+
+  The output must not overlap the table, table->values or ids. All buffers
+  must actually contain the declared number of elements. The table is read
+  only; no global state, allocation, file access or model download is used.
+  On a non-OK return, output contents are unspecified and must not be used.
+  A double accumulator is used for the mean. Results are C floats,
+  not a promise of bit-identical NumPy/Model2Vec inference.
+
+  </details>
+
   **C implementation:** [lmx_static_embeddings.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fembeddings%2Fsrc%2Flmx_static_embeddings.c&lang=en#line-7)
 
   Source: [lmx_static_embeddings.h:27](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L27) · [lmx_static_embeddings.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/embeddings/include/lmx_static_embeddings.h#L42)

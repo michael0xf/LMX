@@ -172,6 +172,14 @@ A tree node or header expands a nested widget region.
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:23207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23207)
 
   Source: [nuklear.h:3219](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3219) · [nuklear.h:3230](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3230)
@@ -192,6 +200,14 @@ A tree node or header expands a nested widget region.
   ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:23193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23193)
 
   Source: [nuklear.h:3129](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3129) · [nuklear.h:3149](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3149)
@@ -209,6 +225,14 @@ A tree node or header expands a nested widget region.
   ```lm2
   ui\nuklear\nk_tree_state_pop(input_arg1)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:23174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23174)
 
@@ -249,6 +273,14 @@ A tree node or header expands a nested widget region.
   ```lm2
   ui\nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parameter   | Description
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:23162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23162)
 
@@ -428,6 +460,15 @@ A button reports activation, while a toggle edits selection state.
   ```lm2
   ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ```c
+  void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, nk_bool down);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:18352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18352)
 
@@ -684,6 +725,21 @@ A widget defines the range and step for editing a value.
   ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: To generate a unique property ID using the same label make sure to insert
+  a `#` at the beginning. It will not be shown but guarantees correct behavior.
+
+  ```c
+  nk_bool nk_property_double(struct nk_context *ctx, const char *name, double min, double *val, double max, double step, double inc_per_pixel);
+  ```
+
+  Parameter           | Description
+  --------------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:29722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29722)
 
   Source: [nuklear.h:3630](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3630) · [nuklear.h:3652](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3652)
@@ -723,6 +779,21 @@ A widget defines the range and step for editing a value.
   ```lm2
   ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: To generate a unique property ID using the same label make sure to insert
+  a `#` at the beginning. It will not be shown but guarantees correct behavior.
+
+  ```c
+  nk_bool nk_property_float(struct nk_context *ctx, const char *name, float min, float *val, float max, float step, float inc_per_pixel);
+  ```
+
+  Parameter           | Description
+  --------------------|-----------------------------------------------------------
+
+  </details>
 
   **Implementation in header:** [nuklear.h:29705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29705)
 
@@ -764,6 +835,89 @@ A widget defines the range and step for editing a value.
   ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  # Usage
+  Each property requires a unique name for identification that is also used for
+  displaying a label. If you want to use the same name multiple times make sure
+  add a '#' before your name. The '#' will not be shown but will generate a
+  unique ID. Each property also takes in a minimum and maximum value. If you want
+  to make use of the complete number range of a type just use the provided
+  type limits from `limits.h`. For example `INT_MIN` and `INT_MAX` for
+  `nk_property_int` and `nk_propertyi`. In additional each property takes in
+  a increment value that will be added or subtracted if either the increment
+  decrement button is clicked. Finally there is a value for increment per pixel
+  dragged that is added or subtracted from the value.
+
+  ```c
+  int value = 0;
+  struct nk_context ctx;
+  nk_init_xxx(&ctx, ...);
+  while (1) {
+  // Input
+  Event evt;
+  nk_input_begin(&ctx);
+  while (GetEvent(&evt)) {
+  if (evt.type == MOUSE_MOVE)
+  nk_input_motion(&ctx, evt.motion.x, evt.motion.y);
+  else if (evt.type == [...]) {
+  nk_input_xxx(...);
+  }
+  }
+  nk_input_end(&ctx);
+  //
+  // Window
+  if (nk_begin_xxx(...) {
+  // Property
+  nk_layout_row_dynamic(...);
+  nk_property_int(ctx, "ID", INT_MIN, &value, INT_MAX, 1, 1);
+  }
+  nk_end(ctx);
+  //
+  // Draw
+  const struct nk_command *cmd = 0;
+  nk_foreach(cmd, &ctx) {
+  switch (cmd->type) {
+  case NK_COMMAND_LINE:
+  your_draw_line_function(...)
+  break;
+  case NK_COMMAND_RECT
+  your_draw_rect_function(...)
+  break;
+  case ...:
+  // [...]
+  }
+  nk_clear(&ctx);
+  }
+  nk_free(&ctx);
+  ```
+
+  # Reference
+  Function            | Description
+  --------------------|-------------------------------------------
+  nk_property_int     | Integer property directly modifying a passed in value
+  nk_property_float   | Float property directly modifying a passed in value
+  nk_property_double  | Double property directly modifying a passed in value
+  nk_propertyi        | Integer property returning the modified int value
+  nk_propertyf        | Float property returning the modified float value
+  nk_propertyd        | Double property returning the modified double value
+
+  # # nk_property_int
+  Integer property directly modifying a passed in value
+
+  warning: To generate a unique property ID using the same label make sure to insert
+  a `#` at the beginning. It will not be shown but guarantees correct behavior.
+
+  ```c
+  nk_bool nk_property_int(struct nk_context *ctx, const char *name, int min, int *val, int max, int step, float inc_per_pixel);
+  ```
+
+  Parameter           | Description
+  --------------------|-----------------------------------------------------------
+
+  </details>
+
   **Implementation in header:** [nuklear.h:29688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29688)
 
   Source: [nuklear.h:3511](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3511) · [nuklear.h:3604](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3604)
@@ -783,6 +937,18 @@ A widget defines the range and step for editing a value.
   ```lm2
   ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: To generate a unique property ID using the same label make sure to insert
+  a `#` at the beginning. It will not be shown but guarantees correct behavior.
+
+  ```c
+  float nk_propertyd(struct nk_context *ctx, const char *name, double min, double val, double max, double step, double inc_per_pixel);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:29767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29767)
 
@@ -824,6 +990,18 @@ A widget defines the range and step for editing a value.
   ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: To generate a unique property ID using the same label make sure to insert
+  a `#` at the beginning. It will not be shown but guarantees correct behavior.
+
+  ```c
+  float nk_propertyf(struct nk_context *ctx, const char *name, float min, float val, float max, float step, float inc_per_pixel);
+  ```
+
+  </details>
+
   **Implementation in header:** [nuklear.h:29753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29753)
 
   Source: [nuklear.h:3676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3676) · [nuklear.h:3696](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3696)
@@ -863,6 +1041,18 @@ A widget defines the range and step for editing a value.
   ```lm2
   ui\nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: To generate a unique property ID using the same label make sure to insert
+  a `#` at the beginning. It will not be shown but guarantees correct behavior.
+
+  ```c
+  int nk_propertyi(struct nk_context *ctx, const char *name, int min, int val, int max, int step, float inc_per_pixel);
+  ```
+
+  </details>
 
   **Implementation in header:** [nuklear.h:29739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29739)
 

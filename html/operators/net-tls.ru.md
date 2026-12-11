@@ -103,6 +103,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  f_async_sign и `f_async_decrypt` — это NULL.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3121)
 
   Источник: [ssl.h:2976](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2976) · [ssl.h:3006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3006)
@@ -121,6 +128,31 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот API позволяет регистрировать набор доверенных сертификатов посредством callback вместо связанного списка, настроенного mbedtls_ssl_conf_ca_chain().
+
+  Это полезно, например, в context, где используется большое количество CAs и недопустима неэффективность их поддержания в связанном списке. Это также полезно, когда набор доверенных CAs необходимо часто изменять.
+
+  Дополнительную информацию см. в документации `mbedtls_x509_crt_ca_cb_t`.
+
+  примечание: этот API несовместим с mbedtls_ssl_conf_ca_chain():
+  Любой вызов этой function перезаписывает значения, установленные предыдущими вызовами mbedtls_ssl_conf_ca_chain() или mbedtls_ssl_conf_ca_cb().
+
+  Примечание. Этот API несовместим с указанием CA в сообщениях CertificateRequest: серверный context SSL, привязанный к конфигурации SSL, которая использует callback CA, настроенный через mbedtls_ssl_conf_ca_cb() и требующий аутентификации клиента, отправит пустое сообщение. Список CA в соответствующем сообщении CertificateRequest.
+
+  примечание: этот API несовместим с mbedtls_ssl_set_hs_ca_chain():
+  Если context SSL привязан к конфигурации SSL, которая использует callback CA, настроенные с помощью mbedtls_ssl_conf_ca_cb(), то вызовы mbedtls_ssl_set_hs_ca_chain() не имеют никакого эффекта.
+
+  Примечание. Использование этого API отключает использование перезапускаемого ECC во время проверки подписи X.509 CRT  (но не влияет на другие виды использования).
+
+  предупреждение: этот API несовместим с использованием CRL. Любой вызов mbedtls_ssl_conf_ca_cb() сбрасывает CRL, настроенные с помощью предыдущих вызовов mbedtls_ssl_conf_ca_chain().
+
+  предупреждение: в многопоточных средах callback `f_ca_cb` должен быть thread-safe, и ответственность за это лежит на пользователе (например, с помощью mutex, содержащегося в context callback, на который указывает `p_ca_cb`).
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1910)
 
   Источник: [ssl.h:3641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3641) · [ssl.h:3692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3692)
@@ -138,6 +170,13 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. См. `mbedtls_x509_crt_verify`() для примечаний относительно parameter ca_chain (сопоставляется с trust_ca для этой function) и ca_crl.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1894)
 
@@ -160,6 +199,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По умолчанию для длины CID установлено значение `0`, а неожиданные CID игнорируются.
+
+  Соединение верхнего уровня ID API
+
+  Примечание. Спецификация CID позволяет реализациям либо использовать общую длину для всех идентификаторов входящих соединений, либо разрешать входящие идентификаторы переменной длины. В настоящее время для Mbed TLS требуется общая длина для всех соединений, использующих одну и ту же конфигурацию SSL; это позволяет упростить анализ заголовков record.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-82)
 
   Источник: [ssl_tls.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L80) · [ssl.h:3555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3555)
@@ -177,6 +227,27 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для TLS 1.2,  понятие набора шифров определяет как механизм key exchange, так и набор симметричных алгоритмов, которые будут использоваться во время и после рукопожатия.
+
+  Для разработки TLS 1.3 (in понятие набора шифров определяет только набор симметричных алгоритмов, которые будут использоваться во время и после рукопожатия, тогда как механизмы key exchange настраиваются отдельно.
+
+  В Mbed TLS наборы шифров для TLS 1.2  и TLS 1.3
+  настраиваются с помощью этой function. Для пользователей TLS 1.3,
+   будет отдельный API для настройки механизмов key exchange.
+
+  Список наборов шифров, передаваемый этой function, может содержать смесь идентификаторов набора шифров TLS 1.2  и TLS 1.3 . Это полезно, если необходимо попытаться согласовать TLS 1.3
+  , но допускается откат к TLS 1.2 .
+
+  Примечание. По умолчанию сервер выбирает предпочтительный набор шифров среди тех, которые поддерживает клиент. Если mbedtls_ssl_conf_preference_order() вызывается для предпочтения предпочтений клиента, сервер вместо этого выбирает предпочтительный набор шифров клиента среди тех, которые поддерживает сервер.
+
+  предупреждение: array ciphersuites `ciphersuites` не копируется.
+  Он должен оставаться действительным в течение всего срока действия конфигурации SSL `conf.`.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1800)
 
@@ -196,6 +267,35 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  На сервере: это влияет только на выбор кривой ECDHE; вместо этого кривые, используемые для ECDH и ECDSA, определяются списком доступных сертификатов.
+
+  На клиенте: это влияет на список кривых, предлагаемых для любого использования. Сервер может переопределить наш порядок предпочтений.
+
+  Обе стороны: ограничивает набор кривых, принятых для использования в ECDHE и в сертификате конечного объекта партнера.
+
+  Установите разрешенные эллиптические кривые
+
+  mbedtls_ssl_setup() принимает предоставленный список и преобразует его в список идентификаторов группы IANA TLS , хранящийся в ssl->handshake->group_list.
+
+  устарел: заменен на mbedtls_ssl_conf_groups().
+
+  Примечание. Это не влияет на то, какие кривые разрешены внутри цепочек сертификатов, для этого см. `mbedtls_ssl_conf_cert_profile`(). Однако для сертификата конечного объекта ключ будет принят только в том случае, если он разрешен как этим списком, так и профилем сертификата.
+
+  Примечание. Этот список следует упорядочить по убыванию предпочтений (сначала предпочтительная кривая).
+
+  Примечание. Список по умолчанию представляет собой тот же набор кривых, что и
+  #mbedtls_x509_crt_profile_default позволяет, а также кривые только для ECDHE, выбранные в соответствии с теми же критериями.
+  В этом порядке отдаются предпочтение кривым с наименьшим использованием ресурсов.
+
+  Примечание. Новые второстепенные версии Mbed TLS могут расширить этот список, например, если в библиотеку будут добавлены новые кривые.
+  Новые второстепенные версии Mbed TLS не будут удалять элементы из этого списка, если этого не потребуют серьезные проблемы безопасности.
+  В новых второстепенных версиях Mbed TLS порядок может быть изменен в соответствии с общим принципом минимального использования ресурсов.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:2765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2765)
 
   Источник: [ssl_tls.c:2757](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2757) · [ssl.h:3954](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3954)
@@ -213,6 +313,14 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  callback имеет следующий argument:
+  void * непрозрачный context для callback int уровень отладки const char * имя файла int номер строки const char * сообщение
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1692)
 
@@ -272,6 +380,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите минимальную длину для parameter Диффи-Хеллмана.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2725)
 
   Источник: [ssl_tls.c:2722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2722) · [ssl.h:3940](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3940)
@@ -289,6 +404,13 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: если не установлено, отличительные имена субъектов (DN) берутся из `mbedtls_ssl_conf_ca_chain`() или `mbedtls_ssl_set_hs_ca_chain`())
+
+  </details>
 
   **Реализация в заголовке:** [ssl.h:3633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-3633)
 
@@ -308,6 +430,14 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: отключение этого параметра представляет угрозу безопасности, если протокол приложения не обрабатывает дублированные packet безопасным способом. Не следует отключать это без тщательного рассмотрения.
+  Однако если ваше приложение уже обнаруживает дублированные packet и нуждается в информации о них для корректировки стратегии передачи, вам следует отключить эту функцию.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1642)
 
   Источник: [ssl.h:3149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3149) · [ssl.h:3164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3164)
@@ -326,6 +456,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если предел равен N, то соединение разрывается при обнаружении N-й недостоверной record.
+
+  Примечание. record с неверным заголовком не учитываются, а только те, которые проходят этап аутентификации-расшифровки.
+
+  Примечание. Это компромисс с точки зрения безопасности, связанный с тем фактом, что активному злоумышленнику часто относительно легко внедрить датаграммы UDP. С одной стороны, установка здесь низкого предела позволяет злоумышленнику принудительно разорвать соединение. С другой стороны, высокий лимит или отсутствие лимита может привести к тому, что мы будем тратить ресурсы на проверку аутентификации во многих фиктивных packet.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1648)
 
   Источник: [ssl.h:3167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3167) · [ssl.h:3190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3190)
@@ -343,6 +484,22 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По умолчанию: фиктивные callback, которые не работают, чтобы заставить вас зарегистрировать рабочие callback (и инициализировать их context).
+
+  Чтобы отключить HelloVerifyRequest, зарегистрируйте callback NULL.
+
+  предупреждение: отключение проверки приветствия позволяет использовать ваш сервер для усиления DoS-атак на другие хосты.
+  Отключайте только в том случае, если вы знаете, что это не может произойти в вашей конкретной среде.
+
+  Примечание. См. комментарии к `mbedtls_ssl_handshake`() об обработке MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED, который ожидается при первой попытке установления связи, когда эта функция включена.
+
+  Примечание. Это также необходимо для обработки повторного подключения клиента с того же порта, как описано в разделе RFC 6347  4.2.8 (, в настоящее время поддерживается только вариант с файлами cookie). Подробности смотрите в комментариях к `mbedtls_ssl_read`().
+
+  </details>
 
   **Реализация C:** [ssl_tls12_server.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=ru#line-68)
 
@@ -401,6 +558,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SSL набор аксессуаров
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1631)
 
   Источник: [ssl_tls.c:1628](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1628) · [ssl.h:2108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2108)
@@ -419,6 +583,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: это всегда должно быть включено, это исправление безопасности протокола и не должно вызывать проблем с совместимостью (используется только в том случае, если партнер тоже его поддерживает).
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3026)
 
   Источник: [ssl.h:4539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4539) · [ssl.h:4550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4550)
@@ -436,6 +607,31 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  На сервере: это влияет только на выбор механизма соглашения о ключах.
+
+  На клиенте: это влияет на список групп, предлагаемых для любого использования. Сервер может переопределить наш порядок предпочтений.
+
+  Обе стороны: ограничивает набор групп, принимаемых для использования при совместном использовании ключей.
+
+  Установите разрешенные группы
+
+  Примечание. Эта function заменяет устаревшую function mbedtls_ssl_conf_curves(), которая позволяет настраивать только кривые ECP.
+
+  Примечание. Самый последний вызов mbedtls_ssl_conf_curves() или mbedtls_ssl_conf_groups() аннулирует все предыдущие вызовы обоих.
+
+  Примечание. Этот список следует упорядочить по убыванию предпочтения (сначала предпочтительная группа).
+
+  Примечание. Когда эта function не вызывается, используется список по умолчанию, состоящий из всех поддерживаемых кривых с bit 255 и выше, а также всех поддерживаемых конечных field с bit 2048 и выше.
+  В этом порядке отдаются предпочтение группам с наименьшим использованием ресурсов.
+
+  Примечание. Новые второстепенные версии Mbed TLS не будут удалять элементы из списка по умолчанию, если этого не требуют серьезные проблемы безопасности.
+  В новых второстепенных версиях Mbed TLS порядок может быть изменен в соответствии с общим принципом минимального использования ресурсов.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:2777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2777)
 
@@ -468,6 +664,26 @@ TLS защищает уже выбранное транспортное соед
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ssl_get_record_expansion().
+
+  Примечание. На стороне клиента максимальное расширение длины фрагмента
+  *не* будет использоваться, если с помощью этой function для максимальной длины фрагмента не установлено значение, отличное от
+  #MBEDTLS_SSL_MAX_FRAG_LEN_NONE.
+
+  Примечание. При использовании TLS в настоящее время это влияет только на ApplicationData (отправленные с помощью `mbedtls_ssl_read`()), а не на сообщения handshake.
+  В случае с DTLS это влияет как на ApplicationData, так и на handshake.
+
+  Примечание. Дефрагментация сообщений подтверждения TLS поддерживается с некоторыми ограничениями. См. документацию
+  mbedtls_ssl_handshake() для получения подробной информации.
+
+  Примечание. Это устанавливает максимальную длину payload record, исключая служебные данные record, которые будут добавлены к ней, см.
+  Примечание. Для DTLS также можно установить ограничение на общий размер датаграмм, передаваемых на транспортный уровень, включая служебные данные record, см. `mbedtls_ssl_set_mtu`().
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3033)
 
@@ -505,6 +721,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. callback с его parameter должен оставаться действительным до тех пор, пока существует context SSL, использующий конфигурацию SSL.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1684)
 
   Источник: [ssl.h:2255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2255) · [ssl.h:2266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2266)
@@ -522,6 +745,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Настройка разрешенных алгоритмов подписи для рукопожатия
+
+  Примечание. Здесь рассматриваются только алгоритмы подписи, используемые при key exchange. Чтобы также обеспечить соблюдение ограничений при проверке сертификата, обратитесь к `mbedtls_ssl_conf_cert_profile`().
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:2745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2745)
 
@@ -541,6 +773,25 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите разрешенные/предпочтительные хеши для подписей рукопожатия
+
+  Примечание. Это влияет только на то, какие хэши предлагаются и могут использоваться для подписей во время рукопожатия. Хэши для аутентификации сообщений и TLS PRF a контролируются набором шифров, см. `mbedtls_ssl_conf_ciphersuites`(). Хэши, используемые для подписи сертификата, контролируются профилем проверки, см. `mbedtls_ssl_conf_cert_profile`().
+
+  устарел: заменен на mbedtls_ssl_conf_sig_algs().
+
+  Примечание. Этот список следует упорядочить по убыванию предпочтений (сначала предпочтителен хэш).
+
+  Примечание. По умолчанию разрешены все поддерживаемые хеши длиной не менее 256 bit. Это тот же набор, что и для проверки сертификата по умолчанию (#mbedtls_x509_crt_profile_default).
+  Порядок предпочтений в настоящее время не указан и может измениться в будущих версиях.
+
+  Примечание. Новые второстепенные версии Mbed TLS могут расширить этот список, например, если в библиотеку будут добавлены новые кривые.
+  Новые второстепенные версии Mbed TLS не будут удалять элементы из этого списка, если этого не потребуют серьезные проблемы безопасности.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:2737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2737)
 
   Источник: [ssl_tls.c:2734](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L2734) · [ssl.h:4042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4042)
@@ -558,6 +809,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ssl_set_bio(). Вам также необходимо предоставить callback таймера с помощью `mbedtls_ssl_set_timer_cb`().
+
+  Примечание. Для DTLS необходимо либо предоставить callback Recv, который не блокируется, либо тот, который обрабатывает timeout, см.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1636)
 
@@ -582,6 +842,39 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Десериализация context: общедоступная оболочка для очистки ошибок
+
+  см.: mbedtls_ssl_context_save()
+
+  предупреждение: одни и те же сериализованные данные никогда не должны загружаться более чем в один context. Чтобы гарантировать, что после успешной загрузки сериализованных данных в context SSL, вам следует немедленно уничтожить или сделать недействительными все копии сериализованных данных, которые были загружены. Загрузка одних и тех же данных в более чем одном context может привести к серьезным нарушениям безопасности, включая, помимо прочего, потерю конфиденциальности.
+
+  предупреждение: сериализованные данные содержат очень конфиденциальный материал, включая главный секрет, из которого извлекаются ключи трафика сеанса.
+
+  Сериализованные данные не защищены криптографически.
+  Пользователь API mbedtls_ssl_context_save() и mbedtls_ssl_context_load() несет ответственность за обеспечение конфиденциальности и целостности при хранении или транспортировке.
+
+  Нарушение конфиденциальности может привести к полной компрометации связанного сеанса TLS, включая потерю конфиденциальности и целостности прошлых и будущих данных приложения, защищенных в рамках этого сеанса.
+
+  Нарушение целостности может позволить изменить сериализованные данные перед восстановлением. Поскольку он представляет собой доверенный внутренний context, его несанкционированное вмешательство потенциально может привести к выполнению произвольного кода или другой серьезной компрометации процесса размещения.
+
+  Примечание. Перед вызовом этой function context SSL должен быть подготовлен одним из двух следующих способов. Первый способ — взять context, только что инициализированный с помощью mbedtls_ssl_init(), и вызвать для него mbedtls_ssl_setup() с той же structure ::mbedtls_ssl_config, которая использовалась в исходном соединении.
+
+  Второй способ — вызвать mbedtls_ssl_session_reset() в context, который был предварительно подготовлен, как указано выше, но тем временем использовался. В любом случае вы не должны использовать context для установления связи между вызовом mbedtls_ssl_setup() или mbedtls_ssl_session_reset() и вызовом этой function. Однако в этот период времени вы можете вызвать другие function установки, как указано в примечании ниже.
+
+  Примечание. До или после успешного вызова этой function вам также необходимо настроить некоторые callback и настройки для конкретного соединения, прежде чем вы сможете снова использовать соединение (если только они не были уже установлены перед вызовом mbedtls_ssl_session_reset() и значения подходят для текущего соединения). В частности, вы хотите вызвать как минимум mbedtls_ssl_set_bio(),
+  mbedtls_ssl_set_timer_cb(),  и mbedtls_ssl_set_user_data_n() или mbedtls_ssl_set_user_data_p(), если они были установлены изначально.
+
+  Все остальные function установки SSL вызывать не обязательно, либо потому, что они используются только при рукопожатиях, либо потому, что настройка уже сохранена. Вы можете в любом случае вызвать их, например, чтобы разделить код между случаями установления нового соединения и случаями загрузки уже установленного соединения.
+
+  Примечание. Если у вас есть новая информация о пути MTU, вы хотите вызвать mbedtls_ssl_set_mtu() после вызова этой function, иначе эта function перезапишет ваше вновь настроенное значение значением, которое было активным при сохранении context.
+
+  Примечание. Когда эта function возвращает error code, она вызывает mbedtls_ssl_free() для `ssl.`. В этом случае вам необходимо подготовить context с помощью обычной последовательности, начиная с вызова mbedtls_ssl_init(), если вы хотите использовать его снова.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:5599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5599)
 
   Источник: [ssl_tls.c:5596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5596) · [ssl.h:5678](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5678)
@@ -604,6 +897,48 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  0. Если return value отличается, значение olen не определено.
+
+  Сериализуйте полный context SSL.
+
+  format сериализованных данных:
+  (на языке представления TLS, RFC 8446 раздела 3)
+
+  // непрозрачный заголовок mbedtls_version[3];   // major, минор, патч непрозрачный context_format[5];    //  field, специфичное для версии, определяющее // format остальных // сериализованных данных.
+  Примечание. При обновлении format не забудьте сохранить эти byte версия+format. (Мы можем сделать их размер частью API.)
+
+  // непрозрачная подструктура сеанса session<1..2^32-1>;  // see mbedtls_ssl_session_save() // преобразующая подструктура uint8 random[64];           // ServerHello.random+ClientHello.random uint8 in_cid<0..2^8-1>      // Connection ID: ожидаемое входящее значение uint8 out_cid<0..2^8-1>     // Connection ID: исходящее значение для использования // field из ssl_context uint32 badmac_seen_or_in_hsfraglen;         // DTLS: количество record с ошибкой MAC uint64 in_window_top;       // DTLS: последняя проверенная record seq_num uint64 in_window;           // DTLS: bitmask для защиты от повтора uint8 disable_datagram_packing; // DTLS: только одна record на datagram uint64 cur_out_ctr;         // Уровень record: исходящий порядковый номер uint16 mtu;                 // DTLS: путь mtu (максимальный размер исходящего фрагмента) uint8 alpn_chosen<0..2^8-1> // ALPN: согласованный протокол приложения
+
+  Обратите внимание, что многие field ssl_context или подструктур не сериализуются, поскольку они попадают в одну из следующих категорий:
+
+  1. принудительное значение (например, in_left должно быть 0)
+  2. pointer на динамически выделяемую memory (например, сеанс, преобразование) 3. значение может быть повторно получено из других данных (например, session key из MS)
+  4. , значение было временным (например, содержимое input buffer) 5. значение будет предоставлено пользователем снова (например, callback ввода-вывода и context)
+
+  см.: mbedtls_ssl_context_load()
+
+  предупреждение: сериализованные данные содержат очень конфиденциальный материал, включая главный секрет, из которого извлекаются ключи трафика сеанса.
+
+  Сериализованные данные не защищены криптографически.
+  Пользователь API mbedtls_ssl_context_save() и mbedtls_ssl_context_load() несет ответственность за обеспечение конфиденциальности и целостности при хранении или транспортировке.
+
+  Дополнительную информацию смотрите в документации mbedtls_ssl_context_load().
+
+  Примечание. Сериализованные данные содержат только те данные, которые необходимы для возобновления соединения: параметры согласованного протокола, идентификатор сеанса, ключи и т. д.
+  Загрузка сохраненного context SSL не восстанавливает настройки и состояние, связанные с тем, как приложение обращается к context, например настроенные callback, пользовательские данные, ожидающие входящие или исходящие данные и т. д.
+
+  Примечание. В настоящее время эта function доступна только при определенных условиях, см. документацию по return value.
+  #MBEDTLS_ERR_SSL_BAD_INPUT_DATA для подробностей.
+
+  Примечание. Когда эта function завершается успешно, она вызывает mbedtls_ssl_session_reset() для `ssl`, который в результате больше не связан с сериализованным соединением. Это позволяет избежать создания копий состояния соединения. Затем вы можете либо повторно использовать structure context для другого соединения, либо вызвать для нее mbedtls_ssl_free(). Дополнительную информацию см. в документации mbedtls_ssl_session_reset().
+
+  примечание: `olen` обновляется до правильного значения независимо от того, был ли `buf_len` достаточно большим. Это позволяет определить необходимый размер, вызвав эту function с `buf`, установленным в `NULL` и `buf_len` в `0.`. Однако значение `olen` гарантированно будет правильным только тогда, когда function возвращает #MBEDTLS_ERR_SSL_BUFFER_TOO_SMALL или
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:5127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5127)
 
@@ -744,6 +1079,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это значение, установленное последним с помощью mbedtls_ssl_conf_set_user_data_n() или 0, если mbedtls_ssl_conf_set_user_data_n() ранее не вызывалась. Значение не определено, если mbedtls_ssl_conf_set_user_data_p() был вызван без последующего вызова mbedtls_ssl_conf_set_user_data_n().
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2906)
 
   Источник: [ssl.h:2896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2896) · [ssl.h:2906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2906)
@@ -764,6 +1106,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это значение, установленное последним с помощью mbedtls_ssl_conf_set_user_data_p() или NULL, если mbedtls_ssl_conf_set_user_data_p() ранее не вызывалась. Значение не определено, если mbedtls_ssl_conf_set_user_data_n() был вызван без последующего вызова mbedtls_ssl_conf_set_user_data_p().
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:2890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2890)
 
   Источник: [ssl.h:2880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2880) · [ssl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2890)
@@ -781,6 +1130,20 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает значение field max_early_data_size расширения индикации ранних данных, включенного в сообщения NewSessionTicket, которые может отправлять сервер.
+
+  Значение определяет максимальный объем данных 0-RTT  в byte, который клиенту будет разрешено отправлять при использовании одного из билетов, определенных сообщениями NewSessionTicket.
+
+  Примечание. Если при возобновлении сеанса с использованием билета сервер получает больше ранних данных, чем разрешено для билета, он разрывает соединение.
+  Таким образом, максимальный объем данных 0-RTT  должен быть достаточно большим, чтобы обеспечить обмен минимумом ранних данных.
+
+  предупреждение: этот интерфейс не влияет и не ограничивает объем ранних данных, которые могут быть получены через ранее созданные и выданные билеты, которые могут быть сохранены клиентами.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1821)
 
@@ -800,6 +1163,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. После рукопожатия вы можете вызвать mbedtls_ssl_get_version_number(), чтобы узнать, какая версия была согласована.
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:4460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4460)
 
   Источник: [ssl.h:4448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4448) · [ssl.h:4460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4460)
@@ -817,6 +1187,19 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  См. также документацию mbedtls_ssl_conf_min_version().
+
+  mbedtls_ssl_conf_max_tls_version()..
+
+  Примечание. При этом игнорируются наборы шифров из более высоких версий.
+
+  Примечание. Эта function устарела и заменена на
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2999)
 
@@ -836,6 +1219,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. После рукопожатия вы можете вызвать mbedtls_ssl_get_version_number(), чтобы узнать, какая версия была согласована.
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:4517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4517)
 
   Источник: [ssl.h:4505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4505) · [ssl.h:4517](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4517)
@@ -853,6 +1243,29 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  второстепенный = #MBEDTLS_SSL_MINOR_VERSION_3
+  - TLS 1.3: `major` = #MBEDTLS_SSL_MAJOR_VERSION_3, второстепенный = #MBEDTLS_SSL_MINOR_VERSION_4
+
+  Обратите внимание, что цифры в именах констант — это номера внутренних протоколов TLS, а минорные версии отличаются на единицу от удобочитаемых версий!
+
+  mbedtls_ssl_conf_min_tls_version().
+
+  Примечание. По умолчанию принимаются все поддерживаемые версии.
+  Будущие версии библиотеки могут по умолчанию отключать старые версии протокола, если они устаревают.
+
+  Примечание. Поддерживаются следующие версии (если они включены во время компиляции):
+  - (Д)TLS 1.2: `major` = #MBEDTLS_SSL_MAJOR_VERSION_3,
+  Примечание. Ввод за пределами диапазона SSL_MAX_XXXXX_VERSION и SSL_MIN_XXXXX_VERSION игнорируется.
+
+  Примечание. После рукопожатия вы можете вызвать mbedtls_ssl_get_version_number(), чтобы узнать, какая версия была согласована.
+
+  Примечание. Эта function устарела и заменена на
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:3004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3004)
 
@@ -892,6 +1305,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. pointer, возвращаемый этой function, гарантированно останется действительным до тех пор, пока context не будет освобожден.
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2298)
 
   Источник: [ssl.h:2288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2288) · [ssl.h:2298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2298)
@@ -913,6 +1333,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function актуальна только на стороне клиента.
+  Сервер обнаруживает значение mki во время установления связи.
+  Значение mki, установленное на стороне сервера с помощью этой function, игнорируется.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:2935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2935)
 
@@ -954,6 +1383,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL.
+
+  Примечание. Эту function можно вызывать только во время процесса установления связи.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3141)
 
   Источник: [ssl.h:3023](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3023) · [ssl.h:3037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3037)
@@ -973,6 +1411,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SSL получить аксессуары
+
+  Примечание. При работе с транспортировкой datagram это полезно для определения границы текущей datagram в случае, если `mbedtls_ssl_read` записал максимальный объем данных, помещающийся во input buffer.
+
+  </details>
 
   **Реализация C:** [ssl_msg.c:5588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5588)
 
@@ -1103,6 +1550,16 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL на случай, если значение нашего CID не понадобится. Если это не `NULL`, `own_cid_len` , то и `NULL.`
+  NULL,  тоже не должно быть.
+
+  Примечание. Если мы запрашиваем пустой CID, эта function устанавливает для `*enabled` значение #MBEDTLS_SSL_CID_DISABLED (обоснование этого заключается в том, что конечный результат такой же, как если бы расширения CID не запрашивались).
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-132)
 
   Источник: [ssl.h:2434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2434) · [ssl.h:2463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2463)
@@ -1139,6 +1596,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это значение, установленное последним с помощью mbedtls_ssl_set_user_data_n() или 0, если mbedtls_ssl_set_user_data_n() ранее не вызывалась. Значение не определено, если mbedtls_ssl_set_user_data_p() был вызван без последующего вызова mbedtls_ssl_set_user_data_n().
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2969)
 
   Источник: [ssl.h:2959](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2959) · [ssl.h:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2969)
@@ -1158,6 +1622,13 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это значение, установленное последним с помощью mbedtls_ssl_set_user_data_p() или NULL, если mbedtls_ssl_set_user_data_p() ранее не вызывалась. Значение не определено, если mbedtls_ssl_set_user_data_n() был вызван без последующего вызова mbedtls_ssl_set_user_data_p().
+
+  </details>
 
   **Реализация в заголовке:** [ssl.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2953)
 
@@ -1211,6 +1682,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если вы вызовете эту function слишком рано во время первоначального установления связи, прежде чем обе стороны согласуют версию, эта function вернет #MBEDTLS_SSL_VERSION_UNKNOWN.
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:4913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4913)
 
   Источник: [ssl.h:4902](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4902) · [ssl.h:4913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4913)
@@ -1242,6 +1720,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете получить это значение позже с помощью mbedtls_ssl_conf_get_user_data_n().
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:2873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2873)
 
   Источник: [ssl.h:2866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2866) · [ssl.h:2873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2873)
@@ -1259,6 +1744,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете получить это значение позже с помощью mbedtls_ssl_conf_get_user_data_p().
+
+  примечание: библиотека хранит `p` без доступа к нему. Ответственность за то, чтобы pointer оставался действительным, лежит на вызывающей стороне.
+
+  </details>
 
   **Реализация в заголовке:** [ssl.h:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2859)
 
@@ -1279,6 +1773,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Загрузить по умолчанию в mbedtls_ssl_config
+
+  примечание: см. `mbedtls_ssl_conf_transport`() для примечаний по DTLS.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:5927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5927)
 
@@ -1334,6 +1837,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эту function можно вызывать только во время процесса установления связи.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3150)
 
   Источник: [ssl.h:3039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3039) · [ssl.h:3050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3050)
@@ -1351,6 +1861,29 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ssl_recv_t и `mbedtls_ssl_recv_timeout_t` — соглашения, которым должны следовать эти callback.
+
+  mbedtls_net_send(), `mbedtls_net_recv`()  и mbedtls_net_recv_timeout(), которые подходят для использования здесь.
+
+  Примечание: один из f_recv или f_recv_timeout может быть NULL; в этом случае
+  используется другой. Если оба non-NULL, используется f_recv_timeout,
+  а f_recv игнорируется, как если бы он был NULL.
+
+  Примечание: два наиболее распространённых варианта использования:
+  - non-blocking I/O, f_recv != NULL, f_recv_timeout == NULL
+  - blocking I/O, f_recv == NULL, f_recv_timeout != NULL
+
+  Примечание: для DTLS необходимо предоставить либо non-NULL
+  callback f_recv_timeout, либо f_recv, который не блокируется.
+
+  Примечание: см. документацию `mbedtls_ssl_send_t`,
+  примечание: на некоторых платформах net_sockets.c предоставляет
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1700)
 
@@ -1373,6 +1906,34 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ссылка: RFC 9146 ( или Draft-ietf-tls-dtls-connection-id-05
+  https://tools.ietf.org/html/draft-ietf-tls-dtls-connection-id-05
+   для устаревшей версии)
+
+  Расширение DTLS CID  обеспечивает надежную связь записей DTLS с соединениями DTLS при изменениях базового транспорта (измененные метаданные IP и порта) путем добавления явных идентификаторов соединений (CID) в заголовки зашифрованных записей DTLS. Желаемые CID настраиваются на уровне приложения и передаются в новых расширениях `ClientHello` / `ServerHello`  во время рукопожатия, где каждая сторона указывает CID, который она хочет, чтобы партнер использовал при написании зашифрованных сообщений.
+
+  Идентификаторы CID используются после шифрования записей: stack отбрасывает все входящие записи, которые не содержат настроенный CID в своем заголовке, и добавляет запрошенный партнером CID в заголовки исходящих сообщений.
+
+  Этот API включает или отключает использование расширения CID в последующих рукопожатиях и устанавливает значение CID, которое будет использоваться для входящих сообщений.
+
+  parameter len передается в mbedtls_ssl_conf_cid() при настройке ::mbedtls_ssl_config, к которому привязан `ssl`.
+
+  примечание: значение `own_cid_len` должно совпадать со значением
+  Примечание. Эта конфигурация CID применяется к последующим подтверждениям связи, выполняемым в context SSL `ssl`, но не запускает их. Вам все равно придется вызвать `mbedtls_ssl_handshake()` (для первоначального подтверждения связи) или `mbedtls_ssl_renegotiate()` (для повторного подтверждения связи) явно после успешного вызова этой function, чтобы запустить подтверждение связи.
+
+  Примечание. Этот вызов не может гарантировать, что использование CID будет успешно согласовано в последующих рукопожатиях, поскольку партнер может его не поддерживать. В частности:
+  - На клиенте включение использования CID посредством этого вызова означает, что `ClientHello` в последующих рукопожатиях будет включать расширение CID, тем самым предлагая серверу использование CID. Только если `ServerHello` также содержит расширение CID, расширение CID действительно будет использоваться.
+  - На сервере включение использования CID посредством этого вызова означает, что сервер будет искать расширение CID в `ClientHello` от клиента и, если оно присутствует, ответит расширением CID в своем `ServerHello`.
+
+  Примечание. Чтобы проверить, было ли использование CID согласовано после завершения последующего рукопожатия, используйте API mbedtls_ssl_get_peer_cid().
+
+  . Предупреждение: если в этом вызове включено использование расширения CID и последующее рукопожатие согласовывает его использование, Mbed TLS автоматически отбросит каждый packet, CID которого не соответствует CID настроен в `own_cid.`. Пользователь несет ответственность за адаптацию базового транспорта для обеспечения демультиплексирования на основе CID перед передачей датаграмм в Mbed TLS.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-100)
 
   Источник: [ssl.h:2345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2345) · [ssl.h:2429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2429)
@@ -1393,6 +1954,16 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно это адрес IP (и порт), но может быть что угодно, идентифицирующее клиента, в зависимости от базового сетевого stack. Используется для HelloVerifyRequest с DTLS.
+  Это *не* используется для маршрутизации реальных packet.
+
+  Примечание. Создается внутренняя копия, поэтому информационный buffer можно использовать повторно.
+
+  </details>
+
   **Реализация C:** [ssl_tls12_server.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=ru#line-48)
 
   Источник: [ssl.h:3123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3123) · [ssl.h:3142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3142)
@@ -1410,6 +1981,17 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта функция включена по умолчанию, и ее следует отключать только в целях тестирования или если упаковка datagram вызывает проблемы взаимодействия с узлами, которые ее не поддерживают.
+
+  Примечание. Разрешение упаковки datagram снижает нагрузку на сеть, поскольку снижается накладная нагрузка, если несколько сообщений используют одну и ту же datagram. Кроме того, это увеличивает эффективность установления связи, поскольку сообщения, принадлежащие одной datagram, не будут переупорядочиваться при передаче, и поэтому будущая буферизация сообщений или повторная передача полета (если буферизация не используется) в качестве средства борьбы с переупорядочением требуются реже.
+
+  Примечание. Эта опция не влияет на record приложений, и в настоящее время они всегда отправляются в отдельных датаграммах.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1655)
 
@@ -1429,6 +2011,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. То же, что и `mbedtls_ssl_conf_ca_chain`(), но для использования в callback SNI или callback выбора сертификата.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1941)
 
   Источник: [ssl.h:4189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4189) · [ssl.h:4200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4200)
@@ -1446,6 +2035,13 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. То же, что и `mbedtls_ssl_conf_dn_hints`(), но для использования в callback SNI или callback выбора сертификата.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1950)
 
@@ -1466,6 +2062,18 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ssl_reset() и `mbedtls_ssl_handshake`().
+  Пароль не может быть пустым (см. RFC 8236).
+
+  Примечание. Создается внутренняя копия, которая уничтожается сразу после завершения рукопожатия или при сбросе или освобождении context SSL.
+
+  Примечание. context SSL должен быть уже настроен. Правильное место для вызова этой function — между `mbedtls_ssl_setup`() или
+
+  </details>
 
   **Реализация C — варианты исходников:** [ssl_tls.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2034) · [ssl_tls.c:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2093)
 
@@ -1499,6 +2107,17 @@ TLS защищает уже выбранное транспортное соед
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ssl_reset() и `mbedtls_ssl_handshake`().
+
+  Примечание. Ключ должен оставаться действительным до завершения рукопожатия.
+
+  Примечание. context SSL должен быть уже настроен. Правильное место для вызова этой function — между `mbedtls_ssl_setup`() или
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:2071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2071)
 
   Источник: [ssl.h:4283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4283) · [ssl.h:4297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4297)
@@ -1516,6 +2135,23 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Ограничение размера датаграммы преобразуется в ограничение payload record путем вычитания текущих затрат на инкапсуляцию и шифрование/аутентификацию, если таковые имеются.
+
+  Примечание. Это можно вызвать в любой момент во время соединения, например, когда оценка максимальной единицы передачи пути (PMTU) становится доступной из других источников, таких как нижние (или более высокие) уровни протокола.
+
+  Примечание. Этот параметр контролирует только размер отправляемых нами packet и не ограничивает размер датаграмм, которые мы готовы получать. На стороне клиента вы можете запросить сервер использовать record меньшего размера с помощью \c mbedtls_ssl_conf_max_frag_len().
+
+  Примечание. Если и MTU, и максимальная длина фрагмента были настроены (или согласованы с партнером), используется полученный нижний предел payload record (см. первое примечание).
+
+  Примечание. Это можно использовать только для уменьшения максимального размера отправляемых датаграмм (следовательно, record, см. первое примечание). Его нельзя использовать для увеличения максимального размера record сверх ограничения, установленного #MBEDTLS_SSL_OUT_CONTENT_LEN.
+
+  Примечание. Значения ниже текущего расширения уровня record приведут к ошибке при попытке отправить данные.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1713)
 
@@ -1535,6 +2171,20 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ssl_get_timer_t — соглашения, которым должна следовать эта пара callback.
+
+  mbedtls_timing_set_delay() и mbedtls_timing_get_delay(), которые подходят для использования здесь, за исключением случая использования стиля, управляемого событиями.
+
+  примечание: см. документацию `mbedtls_ssl_set_timer_t` и
+  примечание: на некоторых платформах Timing.c предоставляет
+  Примечание. См. также статью "DTLS tutorial" в нашей базе знаний.
+  https://mbed-tls.readthedocs.io/en/latest/kb/how-to/dtls-tutorial
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1724)
 
   Источник: [ssl.h:2644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2644) · [ssl.h:2664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2664)
@@ -1553,6 +2203,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете получить это значение позже с помощью mbedtls_ssl_get_user_data_n().
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:2936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2936)
 
   Источник: [ssl.h:2929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2929) · [ssl.h:2936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2936)
@@ -1570,6 +2227,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы можете получить это значение позже с помощью mbedtls_ssl_get_user_data_p().
+
+  примечание: библиотека хранит `p` без доступа к нему. Ответственность за то, чтобы pointer оставался действительным, лежит на вызывающей стороне.
+
+  </details>
 
   **Реализация в заголовке:** [ssl.h:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2922)
 
@@ -1590,6 +2256,26 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Настройте context SSL.
+
+  примечание: копия context конфигурации не создается, она может использоваться многими structure mbedtls_ssl_context.
+
+  предупреждение: доступ к structure conf будет возможен во время сеанса.
+  Его нельзя изменять или освобождать, пока активен сеанс.
+
+  предупреждение: Эту function необходимо вызывать ровно один раз для каждого context.
+  Повторный вызов mbedtls_ssl_setup не поддерживается, даже если ни один сеанс не активен.
+
+  предупреждение: после настройки context клиента, если включена аутентификация на основе сертификатов, вам следует вызвать mbedtls_ssl_set_hostname(), чтобы указать ожидаемое имя сервера. Без этого в большинстве сценариев соединение TLS будет небезопасным. См.
+  #MBEDTLS_ERR_SSL_CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME для получения дополнительной информации.
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1384)
 
@@ -1614,6 +2300,13 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освобождает mbedtls_ssl_config
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:6156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-6156)
 
@@ -1664,6 +2357,13 @@ TLS защищает уже выбранное транспортное соед
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mbedtls_ssl_free`.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободите context SSL
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:5616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5616)
 
   Источник: [ssl_tls.c:5613](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5613) · [ssl.h:5596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5596)
@@ -1688,6 +2388,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать mbedtls_ssl_config
+
+  Примечание. Вам необходимо вызвать mbedtls_ssl_config_defaults(), если только вы вручную не задали все соответствующие field.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:5691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5691)
 
   Источник: [ssl_tls.c:5688](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L5688) · [ssl.h:5772](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5772)
@@ -1705,6 +2414,13 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Файлы cookie состоят из отметки времени 4 (или серийного номера) и отметки времени HMAC и клиента ID.
+
+  </details>
 
   **Реализация C:** [ssl_cookie.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-61)
 
@@ -1736,6 +2452,13 @@ TLS защищает уже выбранное транспортное соед
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализируйте context SSL.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1316)
 
@@ -1846,6 +2569,16 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Для однократной проверки сертификата узла во время рукопожатия рассмотрите возможность регистрации callback проверки X.509 CRT  через mbedtls_ssl_conf_verify() вместо вызова этой function. Использование mbedtls_ssl_conf_verify() также позволяет вам влиять на процесс проверки, например, маскируя ожидаемые и допустимые ошибки проверки.
+
+  предупреждение: вы не должны использовать pointer, возвращаемый этой function, после любого дальнейшего вызова SSL API, , включая mbedtls_ssl_read() и mbedtls_ssl_write(); это связано с тем, что pointer может измениться во время повторного согласования, которое происходит незаметно для пользователя.
+  Если вы хотите использовать сертификат для вызовов API, вам необходимо сделать копию.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3407)
 
   Источник: [ssl.h:4986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4986) · [ssl.h:5016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5016)
@@ -1866,6 +2599,17 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL тоже.
+
+  Примечание. Это относится к состоянию CID, согласованному при последнем полном рукопожатии. Если происходит рукопожатие, эта function сначала попытается завершить рукопожатие.
+
+  Примечание. Если были заменены расширения CID, но и клиент, и сервер решили использовать пустой CID, эта function устанавливает для `*enabled` значение #MBEDTLS_SSL_CID_DISABLED (обоснование этого заключается в том, что конечный результат обмена данными такой же, как если бы расширения CID не использовались).
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-162)
 
@@ -1888,6 +2632,13 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SSL получить аксессуары
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:3162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3162)
 
@@ -1918,6 +2669,14 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. На клиенте рекомендуемым режимом является MBEDTLS_SSL_VERIFY_REQUIRED.
+  При использовании MBEDTLS_SSL_VERIFY_OPTIONAL пользователю необходимо вызвать mbedtls_ssl_get_verify_result() в нужное время, что может быть неочевидно, в то время как REQUIRED всегда выполняет проверку как можно скорее. Например, REQUIRED защищал от атаки "triple handshake" еще до того, как был обнаружен.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1669)
 
   Источник: [ssl.h:2145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2145) · [ssl.h:2171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2171)
@@ -1936,6 +2695,13 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если установлено, callback всегда вызывается при каждом рукопожатии после завершения обработки `ClientHello`.
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:2680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2680)
 
   Источник: [ssl.h:2670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2670) · [ssl.h:2680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2680)
@@ -1953,6 +2719,13 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Ограничения применяются ко всем сертификатам в цепочке. Однако подписи в рукопожатии регулируются не этим параметром, а `mbedtls_ssl_conf_sig_hashes`().
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1832)
 
@@ -1992,6 +2765,20 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. own_cert должен содержать цепочку сертификатов по порядку снизу вверх. Верхний сертификат (самозаверяющий) можно опустить.
+
+  Примечание. На сервере эту function можно вызывать несколько раз для предоставления более одной пары сертификат/ключ (например, один ECDSA, один RSA с SHA-256, one RSA с SHA-1). . Соответствующий сертификат будет выбран в соответствии с заявленными возможностями клиента. В случае, если достаточно нескольких сертификатов, предпочтение отдается тому, который установлен первый вызов этой function, затем второй и т.д.
+
+  Примечание. На клиенте эффект имеет только первый вызов. То есть можно предоставить только один сертификат клиента. Предпочтения сервера в сообщении CertificateRequest будут игнорироваться, и наш единственный сертификат будет отправлен независимо от того, соответствует ли он этим предпочтениям — тогда сервер может решить, что он хочет с ним делать.
+
+  Примечание. Предоставленный `pk_key` должен соответствовать public key в первом сертификате в `own_cert`, иначе все рукопожатия с использованием этого сертификата завершится неудачно. Вы несете ответственность за это; эта function не будет выполнять никаких проверок.
+  Вы можете использовать mbedtls_pk_check_pair(), чтобы выполнить эту проверку самостоятельно, но имейте в виду, что эта function может быть дорогостоящей в вычислительном отношении для некоторых type ключей.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1887)
 
   Источник: [ssl.h:3697](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3697) · [ssl.h:3733](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3733)
@@ -2014,6 +2801,20 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Можно зарегистрировать только один PSK с помощью mbedtls_ssl_conf_psk() или mbedtls_ssl_conf_psk_opaque().
+  Если вы попытаетесь зарегистрировать более одного PSK, эта function завершится неудачей, хотя это может измениться в будущих версиях, которые могут добавить поддержку нескольких PSK.
+
+  Примечание. Это в основном полезно для клиентов. Вместо этого серверы обычно предпочитают использовать `mbedtls_ssl_conf_psk_cb`().
+
+  Примечание: PSK, установленный `mbedtls_ssl_set_hs_psk`() в callback PSK, имеет приоритет над PSK, настроенным этой function.
+
+  Примечание. PSK и его идентификатор копируются внутри системы и, следовательно, не должны сохраняться вызывающей стороной в течение всего срока службы конфигурации SSL.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2196)
 
   Источник: [ssl.h:3739](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3739) · [ssl.h:3771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3771)
@@ -2031,6 +2832,28 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если установлено, callback PSK вызывается для каждого рукопожатия, при котором согласовывался набор шифров на основе PSK.
+  Вызывающая сторона предоставляет полученный идентификатор и хочет получить фактические данные и длину PSK.
+
+  callback имеет следующие parameter:
+  - `void*`: непрозрачный pointer `p_psk.`
+  - `mbedtls_ssl_context*`: . context SSL, к которому применяется операция.
+  - `const` без знака char*: идентификатор PSK, выбранный клиентом.
+  - `size_t`: длина идентификатора PSK, выбранного клиентом.
+
+  Если найден действительный идентификатор PSK, callback должен использовать mbedtls_ssl_set_hs_psk() или mbedtls_ssl_set_hs_psk_opaque() в context SSL, чтобы установить правильный PSK и вернуть `0.`. Любое другое return value приведет к отклонению идентификатора PSK.
+
+  mbedtls_ssl_conf_psk() или mbedtls_ssl_conf_psk_opaque()).
+  Это означает, что если вы устанавливаете callback PSK с помощью этой function, вам не нужно устанавливать PSK с помощью mbedtls_ssl_conf_psk() или mbedtls_ssl_conf_psk_opaque()).
+
+  Примечание: dynamic PSK, то есть заданный callback PSK, имеет
+  приоритет над static PSK, то есть заданным с помощью
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2362)
 
@@ -2066,6 +2889,20 @@ TLS защищает уже выбранное транспортное соед
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Можно зарегистрировать только один PSK с помощью mbedtls_ssl_conf_psk() или mbedtls_ssl_conf_psk_opaque().
+  Если вы попытаетесь зарегистрировать более одного PSK, эта function завершится неудачей, хотя это может измениться в будущих версиях, которые могут добавить поддержку нескольких PSK.
+
+  Примечание. Это в основном полезно для клиентов. Вместо этого серверы обычно предпочитают использовать `mbedtls_ssl_conf_psk_cb`().
+
+  примечание: непрозрачный PSK, установленный `mbedtls_ssl_set_hs_psk_opaque`() в callback PSK, имеет приоритет над непрозрачным PSK, настроенным этой function.
+
+  Примечание. Подсказка идентификации PSK копируется внутри системы и, следовательно, не должна сохраняться вызывающей стороной в течение всего срока службы конфигурации SSL.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:2319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2319)
 
   Источник: [ssl.h:3776](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3776) · [ssl.h:3813](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3813)
@@ -2083,6 +2920,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если установлено, callback ServerName вызывается всякий раз, когда сервер получает расширение ServerName TLS от клиента во время рукопожатия. callback ServerName имеет следующие parameter: (void *parameter, mbedtls_ssl_context *ssl, const без знака char *hostname, size_t len).
+
+  Если подходящий сертификат найден, callback должен установить сертификат(ы) и ключ(и) для использования с \c mbedtls_ssl_set_hs_own_cert() (может вызываться повторно) и может дополнительно настроить CA и связанный CRL с \c mbedtls_ssl_set_hs_ca_chain(), а также режим аутентификации клиента с помощью `mbedtls_ssl_set_hs_authmode`(), а затем должен вернуться 0. Если подходящее имя не найдено, callback может вернуть ненулевое значение, чтобы прервать рукопожатие.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:2884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2884)
 
@@ -2102,6 +2948,19 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В отличие от TLS 1.2,  концепция набора шифров в TLS 1.3  не включает в себя выбор механизма key exchange. Поэтому он не охвачен API mbedtls_ssl_conf_ciphersuites(). . Дополнительную информацию о концепции набора шифров в TLS 1.2  и TLS 1.3.
+
+  см. в документации mbedtls_ssl_conf_ciphersuites(). Данная function специфична для TLS 1.3  и позволяет пользователям настраивать набор поддерживаемых механизмов key exchange в TLS 1.3..
+
+  Примечание. Если должен поддерживаться режим key exchange на основе PSK, приложения также должны использовать API mbedtls_ssl_conf_psk(), mbedtls_ssl_conf_psk_cb() или mbedtls_ssl_conf_psk_opaque() для настройки используемых PSK.
+
+  Примечание. Если должен поддерживаться режим обмена чисто эфемерными ключами, серверные приложения также должны предоставить сертификат через mbedtls_ssl_conf_own_cert().
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1807)
 
   Источник: [ssl.h:3506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3506) · [ssl.h:3548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3548)
@@ -2119,6 +2978,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если установлено, предоставленный callback проверки вызывается для каждого сертификата в цепочке CRT узла, включая доверенный корень. Для получения дополнительной информации см. документацию mbedtls_x509_crt_verify().
+
+  Примечание. Для callback и context для каждого context вместо этого используйте mbedtls_ssl_set_verify().
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1675)
 
@@ -2141,6 +3009,14 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: TLS 1.2  проводит различие между context длины 0 и отсутствием context.
+  Вот почему существует argument use_context. TLS 1.3  не делает этого различия. Если use_context — это 0 и используется TLS 1.3 , context и context_len игнорируются и используется context длиной 0.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:10190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-10190)
 
@@ -2170,6 +3046,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот API можно использовать для двух целей:
+  - Отладка: используйте этот API, например. создайте файл NSSKeylog и используйте его для проверки зашифрованного трафика с помощью таких инструментов, как Wireshark.
+  - Экспорт для конкретного приложения: используйте этот API для реализации ключевых экспортеров, например. для EAP-TLS  или DTLS-SRTP.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3112)
 
   Источник: [ssl.h:2827](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2827) · [ssl.h:2845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2845)
@@ -2193,6 +3078,17 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: максимальная длина имени хоста #MBEDTLS_SSL_MAX_HOST_NAME_LEN.
+
+  Примечание. Если имя хоста на клиенте — `NULL`, то сервер не аутентифицируется: ему нужен только действительный сертификат, а не сертификат, соответствующий его имени.
+  Поэтому вам всегда следует вызывать эту function на клиенте, если только соединение не настроено на разрешение только общих ключей или в сценариях, где олицетворение сервера не является проблемой. См. документацию
+  #MBEDTLS_ERR_SSL_CERTIFICATE_VERIFICATION_WITHOUT_HOSTNAME для более подробной информации.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:2839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2839)
 
   Источник: [ssl.h:4099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4099) · [ssl.h:4130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4130)
@@ -2210,6 +3106,13 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. То же, что и `mbedtls_ssl_conf_authmode`(), но для использования в callback SNI или callback выбора сертификата.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1957)
 
@@ -2231,6 +3134,15 @@ TLS защищает уже выбранное транспортное соед
   net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. То же, что и `mbedtls_ssl_conf_own_cert`(), но для использования в callback SNI или callback выбора сертификата.
+
+  Примечание. При передаче нулевого значения `own_cert` список сертификатов для текущего рукопожатия очищается.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1933)
 
   Источник: [ssl.h:4170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4170) · [ssl.h:4185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4185)
@@ -2251,6 +3163,15 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Это следует вызывать только внутри callback PSK, т. е. function, передаваемой в `mbedtls_ssl_conf_psk_cb`().
+
+  Примечание. PSK, установленный этой function, имеет приоритет над PSK, настроенным с помощью `mbedtls_ssl_conf_psk`().
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2255)
 
@@ -2285,6 +3206,15 @@ TLS защищает уже выбранное транспортное соед
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Это следует вызывать только внутри callback PSK, т. е. function, передаваемой в `mbedtls_ssl_conf_psk_cb`().
+
+  Примечание. Непрозрачный PSK, установленный этой function, имеет приоритет над непрозрачным PSK, настроенным с помощью `mbedtls_ssl_conf_psk_opaque`().
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2347)
 
   Источник: [ssl.h:3839](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3839) · [ssl.h:3859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3859)
@@ -2302,6 +3232,16 @@ TLS защищает уже выбранное транспортное соед
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если установлено, предоставленный callback проверки вызывается для каждого сертификата в цепочке CRT узла, включая доверенный корень. Для получения дополнительной информации см. документацию mbedtls_x509_crt_verify().
+
+  Примечание. Этот вызов аналогичен mbedtls_ssl_conf_verify(), но привязывает callback проверки и context к context SSL, а не к конфигурации SSL.
+  Если используются оба mbedtls_ssl_conf_verify() и mbedtls_ssl_set_verify(), mbedtls_ssl_set_verify() имеет приоритет.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1965)
 
@@ -2332,6 +3272,21 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Значения по умолчанию взяты из раздела RFC 6347  4.2.4.1.
+
+  . Примечание. Значение 'min' обычно должно быть немного больше ожидаемого времени прохождения туда и обратно до вашего узла плюс время, необходимое узлу для обработки сообщения. Например, если ваш RTT составляет около 600 мс, а вашему партнеру требуется до 1 с для выполнения криптографических операций при рукопожатии, вам следует установить 'min' немного выше 1600. Меньшие значения 'min' могут вызвать ложные повторные отправки, которые приводят к потере сетевых ресурсов, а большее значение 'min' приведет к увеличению общей задержки на ненадежных сетевых каналах.
+
+  Примечание. Чем более ненадежно ваше сетевое соединение, тем больше должно быть соотношение макс/мин для достижения надежных рукопожатий.
+
+  Примечание. Сообщения передаются повторно до log2(ceil(max/min)) раз.
+  Например, если min = 1 с и max = 5 с, план повторной передачи
+  идет: отправить... 1с -> отправить повторно... 2с -> отправить повторно... 4с -> отправить повторно... 5с -> сдаться и вернуть ошибку timeout.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1661)
 
   Источник: [ssl.h:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3225) · [ssl.h:3256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3256)
@@ -2349,6 +3304,20 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION позволяет устанавливать соединения, даже если партнер не поддерживает безопасное повторное согласование, но не позволяет выполнять повторное согласование, если оно небезопасно.
+  (Взаимодействующая и безопасная опция)
+
+  MBEDTLS_SSL_LEGACY_ALLOW_RENEGOTIATION позволяет повторное согласование с необновленными узлами. Разрешение устаревшего повторного согласования делает соединение уязвимым для атак конкретного человека посередине. (См. RFC 5746)
+  (. Самый совместимый и наименее безопасный вариант)
+
+  MBEDTLS_SSL_LEGACY_BREAK_HANDSHAKE разрывает соединения, если одноранговый узел не поддерживает безопасное повторное согласование. Приводит к проблемам совместимости с необновленными узлами, которые вообще не поддерживают повторное согласование.
+  (Наиболее безопасный вариант, проблемы совместимости)
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:3046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3046)
 
@@ -2368,6 +3337,15 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: рекомендуется всегда отключать повторное согласование, если вы не уверены, что оно вам нужно, и не знаете, что делаете. В прошлом было несколько проблем, связанных с пересмотром условий или плохим пониманием их свойств.
+
+  Примечание. Включение повторного согласования на стороне сервера также делает сервер уязвимым для DoS-атак со стороны злонамеренного клиента.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3052)
 
   Источник: [ssl.h:4694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4694) · [ssl.h:4711](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4711)
@@ -2385,6 +3363,24 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Когда мы запрашиваем повторное согласование, партнер может выполнить или проигнорировать запрос. Эта function позволяет нам решить, следует ли принудительно выполнять наши запросы на повторное согласование путем закрытия соединения, если партнер не выполняет требования.
+
+  Однако record могут уже находиться в пути от узла на момент отправки запроса. Чтобы повысить надежность, мы можем принять несколько record до ожидаемых record рукопожатия.
+
+  Оптимальное значение сильно зависит от конкретного сценария использования.
+
+  Примечание. При использовании DTLS и повторного согласования, инициируемого сервером, HelloRequest передается повторно каждый раз, когда mbedtls_ssl_read() истекает время или получает данные приложения, до тех пор, пока:
+  - Обнаружены записи max_records, если они >= 0, или
+  - достигнуто количество повторных передач, которое могло бы произойти во время фактического рукопожатия.
+  Помните, что запрос может быть потерян несколько раз, если вы решите установить для max_records действительно низкое значение.
+
+  предупреждение: на клиенте льготный период может произойти только во время mbedtls_ssl_read(), в отличие от mbedtls_ssl_write() и mbedtls_ssl_renegotiate(), которые всегда ведут себя так, как если бы max_record был 0. Причина в том, что если мы получаем данные приложения с сервера, нам нужно место для их записи, что происходит только во время mbedtls_ssl_read().
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3057)
 
@@ -2404,6 +3400,19 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Повторное согласование запускается автоматически, когда счетчик record (исходящих или входящих) пересекает определенный порог. Значение по умолчанию предназначено для предотвращения закрытия соединения, когда счетчик приближается к максимальному значению (перенос не допускается).
+
+  Меньшие значения можно использовать для реализации таких политик, как «ключи должны обновляться каждые N packet с шифром X».
+
+  Период повторного согласования можно отключить, установив для conf->disable_renegotiation значение MBEDTLS_SSL_RENEGOTIATION_DISABLED.
+
+  примечание: если настроен транспорт MBEDTLS_SSL_TRANSPORT_DATAGRAM, максимальный период повторного согласования составляет 2^48 - 1, , а для MBEDTLS_SSL_TRANSPORT_STREAM максимальный период повторного согласования составляет 2^64 - 1..
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3062)
 
   Источник: [ssl.h:4783](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4783) · [ssl.h:4808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4808)
@@ -2421,6 +3430,13 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: эту function необходимо вызывать после завершения рукопожатия. Значение, возвращаемое этой function, не должно вызывать доверия или действовать до завершения рукопожатия.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2983)
 
@@ -2450,6 +3466,39 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  0,
+  #MBEDTLS_ERR_SSL_WANT_READ,
+  #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS или
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS или
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET или
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA,
+  необходимо прекратить использование SSL context для чтения и записи,
+  а перед повторным использованием для нового connection либо освободить его,
+  либо вызвать для него `mbedtls_ssl_session_reset`(); текущий
+  connection необходимо закрыть.
+
+  Выполнить SSL handshake
+
+  предупреждение: если эта function возвращает что-то отличное от
+  примечание: если используется DTLS, вы можете выбрать обработку
+  #MBEDTLS_ERR_SSL_HELLO_VERIFY_REQUIRED специально для целей ведения журнала, поскольку это ожидаемое return value, а не фактическая ошибка, но вам все равно необходимо сбросить/освободить context.
+
+  примечание: Замечания относительно управляемого событиями DTLS:
+  Если function возвращает #MBEDTLS_ERR_SSL_WANT_READ, ни одна datagram базового транспортного уровня в настоящее время не обрабатывается, и можно безопасно простаивать до тех пор, пока таймер или базовый транспортный уровень не сигнализируют о новом событии. Это не относится к успешному подтверждению связи, и в этом случае datagram базового транспорта, обрабатываемая в данный момент, может содержать или не содержать дополнительные record DTLS.
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+  В противном случае рукопожатие может вызвать psa_crypto_init(), если происходит согласование с участием TLS 1.3  (это может иметь место, даже если TLS 1.3  предлагается, но в конечном итоге не выбран).
+
+  примечание: в TLS прием фрагментированных сообщений подтверждения поддерживается с некоторыми ограничениями (эти ограничения не распространяются на DTLS, где дефрагментация поддерживается полностью):
+  - Длина первого фрагмента сообщения установления связи должна быть не менее 4 byte.
+  - record, не связанные с квитированием, не должны чередоваться между фрагментами сообщения квитирования. (Это разрешено в TLS 1.2 , но не в TLS 1.3, , но Mbed TLS отклоняет это даже в TLS 1.2.).
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:4677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4677)
 
   Источник: [ssl_tls.c:4674](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4674) · [ssl.h:5051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5051)
@@ -2469,6 +3518,22 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Состояние context (ssl->state) будет следующим после того, как эта function вернет `0.`. Не вызывайте эту function, если mbedtls_ssl_is_handshake_over() возвращает `1.`.
+
+  предупреждение: хотя в прошлом вы могли использовать прямой доступ к состоянию context (ssl->state), чтобы определить, когда следует прекратить вызов этой function, и хотя вы все еще можете сделать это с помощью чего-то вроде ssl->MBEDTLS_PRIVATE(state) или путем определения MBEDTLS_ALLOW_PRIVATE_ACCESS, теперь это считается устаревшим и может быть сломано в любом будущем выпуске. Если вы по-прежнему считаете, что у вас есть веская причина для такого прямого доступа, пожалуйста, свяжитесь с командой, чтобы объяснить это (поднять проблему или опубликовать сообщение в списке рассылки), чтобы мы могли добавить решение вашей проблемы, которое гарантированно будет работать в будущем.
+
+  предупреждение: если эта function возвращает что-то отличное от `0`,
+  #MBEDTLS_ERR_SSL_WANT_READ, #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS,
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS или
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET или
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, вы должны прекратить использовать context SSL для чтения или записи и либо освободить его, либо вызвать для него `mbedtls_ssl_session_reset`(), прежде чем повторно использовать его для нового соединения; текущее соединение должно быть закрыто.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4588)
 
@@ -2523,6 +3588,18 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пересогласуйте текущее соединение на клиенте или запросите повторное согласование на сервере.
+
+  предупреждение: если эта function возвращает что-то отличное от `0`,
+  #MBEDTLS_ERR_SSL_WANT_READ, #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS или
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS, вы должны прекратить использовать context SSL для чтения или записи и либо освободить его, либо вызвать для него `mbedtls_ssl_session_reset`(), прежде чем повторно использовать его для нового соединения; текущее соединение должно быть закрыто.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:4788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4788)
 
@@ -2584,6 +3661,13 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. object сеанса можно освободить, даже если context SSL, который использовался для получения сеанса, все еще используется.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:5011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-5011)
 
   Источник: [ssl.h:5816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5816) · [ssl.h:5825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5825)
@@ -2601,6 +3685,13 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Свободный context
+
+  </details>
 
   **Реализация C:** [ssl_ticket.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=ru#line-535)
 
@@ -2652,6 +3743,13 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  timeout 0 указывает на отсутствие timeout.
+
+  </details>
+
   **Реализация в заголовке:** [ssl_cache.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_cache.h&lang=ru#line-161)
 
   Источник: [ssl_cache.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L152) · [ssl_cache.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L161)
@@ -2672,6 +3770,19 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function может обрабатывать различные механизмы сеанса.
+  возобновление: для TLS 1.2,  будет рассматриваться как возобновление сеанса ID, так и возобновление на основе билета. Сеансы TLS 1.3,
+   приравниваются к билетам, и если билеты сеанса включены (см. параметр конфигурации #MBEDTLS_SSL_SESSION_TICKETS), эта function экспортирует последний полученный билет, и экспортированный сеанс можно использовать для возобновления сеанса TLS 1.3
+  . Если билеты сеанса отключены, экспортированные сеансы нельзя использовать для возобновления сеанса TLS 1.3 .
+
+  са: mbedtls_ssl_set_session()
+  са: mbedtls_ssl_session_save()
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3422)
 
@@ -2745,6 +3856,13 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: информацию о предполагаемом использовании этой function см. в документации `ticket_creation_time`.
+
+  </details>
+
   **Реализация в заголовке:** [ssl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2775)
 
   Источник: [ssl.h:2762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2762) · [ssl.h:2775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2775)
@@ -2772,6 +3890,13 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти callback сеанса используют простой связанный список для хранения и получения информации о сеансе.
+
+  </details>
+
   **Реализация C:** [ssl_cache.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-24)
 
   Источник: [ssl_cache.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_cache.c#L7) · [ssl_cache.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L76)
@@ -2790,6 +3915,17 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MBEDTLS_SSL_TLS1_3_DEFAULT_NEW_SESSION_TICKETS.
+
+  Примечание. Значение по умолчанию:
+  Примечание. В случае возобновления сеанса этот параметр применяется лишь частично.
+  В этом случае отправляется не более одного билета, чтобы просто обновить пул билетов клиента. Обоснование состоит в том, чтобы избежать быстрого выхода количества билетов на сервер из-под контроля, когда сервер имеет одинаковую конфигурацию для всех instance подключений.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3093)
 
   Источник: [ssl.h:4670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4670) · [ssl.h:4687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4687)
@@ -2807,6 +3943,19 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обработка сообщений TLS 1.3 NewSessionTicket отключена по умолчанию.
+
+  В TLS 1.3, серверы могут отправлять сообщение NewSessionTicket в любое время и могут отправлять несколько сообщений NewSessionTicket. По умолчанию клиенты TLS 1.3
+   игнорируют сообщения NewSessionTicket.
+
+  Для поддержки билетов сеанса в клиентах TLS 1.3  вызовите эту function с #MBEDTLS_SSL_TLS1_3_SIGNAL_NEW_SESSION_TICKETS_ENABLED. Когда это включено, когда клиент получает сообщение NewSessionTicket, следующий вызов function обработки сообщений (в частности, mbedtls_ssl_handshake() и mbedtls_ssl_read()) вернет
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET. Затем клиент должен вызвать mbedtls_ssl_get_session(), чтобы получить билет сеанса, прежде чем снова вызывать ту же function обработки сообщения.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:3080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3080)
 
@@ -2858,6 +4007,13 @@ Handshake согласует параметры и проверяет сторо
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сбросьте инициализированный и используемый context SSL для повторного использования, сохранив при этом все заданные приложением переменные, pointer function и данные.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1623)
 
   Источник: [ssl_tls.c:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L1619) · [ssl.h:2097](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2097)
@@ -2875,6 +4031,13 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать context
+
+  </details>
 
   **Реализация C:** [ssl_ticket.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=ru#line-36)
 
@@ -2938,6 +4101,20 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  cache сеанса отвечает за проверку устаревших записей на основе timeout. Рекомендации см. в RFC 5246 .
+
+  Внимание: файл session.peer_cert очищается слоем SSL/TLS  при завершении соединения, поэтому не кэшируйте pointer! Либо установите для него значение NULL, либо сделайте полную копию сертификата.
+
+  callback get вызывается один раз во время первоначального рукопожатия, чтобы разрешить возобновление сеанса. function get имеет следующие parameter: (void *parameter, mbedtls_ssl_session *session). Если найдена допустимая запись, она должна заполнить мастер object сеанса кэшированными значениями и вернуть 0, в противном случае вернуть 1. При желании также можно установить peer_cert, если он правильно присутствует в записи cache.
+
+  callback set вызывается один раз во время первоначального рукопожатия, чтобы обеспечить возобновление сеанса после завершения всего рукопожатия. function set имеет следующие parameter:
+  (void *parameter, константа mbedtls_ssl_session *сессия). function должна создать запись в cache для будущего извлечения на основе данных в structure сеанса и учитывать, что представленный object mbedtls_ssl_session (и все его ссылочные данные) очищается слоем SSL/TLS  при разрыве соединения. Рекомендуется добавить метаданные, чтобы определить, действительна ли запись в будущем. Верните 0 в случае успешного кэширования, в противном случае верните 1.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1738)
 
   Источник: [ssl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3260) · [ssl.h:3297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3297)
@@ -2956,6 +4133,13 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: на сервере используйте `mbedtls_ssl_conf_session_tickets_cb`().
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3072)
 
   Источник: [ssl.h:4623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4623) · [ssl.h:4633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4633)
@@ -2973,6 +4157,15 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. На сервере билеты сеанса активируются путем предоставления callback, отличных от NULL.
+
+  примечание: на клиенте используйте `mbedtls_ssl_conf_session_tickets`().
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:3100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3100)
 
@@ -2998,6 +4191,27 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сеанс десериализации: общедоступная оболочка для очистки ошибок
+
+  предупреждение: сериализованные данные содержат очень конфиденциальный материал, включая ключ возобновления (TLS 1.3)  или главный секрет (TLS 1.2) , из которого извлекаются ключи трафика сеанса).
+
+  Сериализованные данные не защищены криптографически.
+  Пользователь API mbedtls_ssl_session_save() и mbedtls_ssl_session_load() несет ответственность за обеспечение конфиденциальности и целостности при хранении или транспортировке.
+
+  Нарушение конфиденциальности может привести к полной компрометации связанного сеанса TLS, включая потерю конфиденциальности и целостности прошлых и будущих данных приложения, защищенных в рамках этого сеанса.
+
+  Нарушение целостности может позволить изменить сериализованные данные перед восстановлением. Поскольку он представляет собой доверенный внутренний context, его несанкционированное вмешательство потенциально может привести к выполнению произвольного кода или другой серьезной компрометации процесса размещения.
+
+  предупреждение: если с сеансом связана цепочка сертификатов однорангового узла, сериализованное состояние будет содержать только сертификат конечного объекта однорангового узла и результат проверки цепочки (если проверка не была отключена), но не остальную часть цепочки.
+
+  см.: mbedtls_ssl_session_save()
+  см.: mbedtls_ssl_set_session()
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:4536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4536)
 
   Источник: [ssl_tls.c:4533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4533) · [ssl.h:3353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3353)
@@ -3020,6 +4234,26 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Публичная оболочка для ssl_session_save()
+
+  см.: mbedtls_ssl_session_load()
+
+  предупреждение: сериализованные данные содержат очень конфиденциальный материал, включая ключ возобновления (TLS 1.3)  или главный секрет (TLS 1.2) , из которого извлекаются ключи трафика сеанса).
+
+  Сериализованные данные не защищены криптографически.
+  Пользователь API mbedtls_ssl_session_save() и mbedtls_ssl_session_load() несет ответственность за обеспечение конфиденциальности и целостности при хранении или транспортировке.
+
+  Дополнительную информацию смотрите в документации mbedtls_ssl_session_load().
+
+  примечание: `olen` обновляется до правильного значения независимо от того, был ли `buf_len` достаточно большим. Это позволяет определить необходимый размер, вызвав эту function с `buf`, установленным в `NULL` и `buf_len` в `0.`.
+
+  Примечание. Для сеансов TLS 1.3  эта function поддерживается только в том случае, если включен параметр конфигурации MBEDTLS_SSL_SESSION_TICKETS, поскольку в сеансе TLS 1.3  возобновление сеанса возможно только с помощью билетов.
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:4459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-4459)
 
   Источник: [ssl_tls.c:4456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_tls.c#L4456) · [ssl.h:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3410)
@@ -3039,6 +4273,23 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ротация cryptographic key билета активного сеанса
+
+  Примечание. Рекомендуется, чтобы `name` и `k` были криптографически случайными данными.
+
+  примечание: `nlength` должен соответствовать sizeof( ctx->name ).
+
+  примечание: `klength` должно быть достаточно для использования шифра, указанного в `mbedtls_ssl_ticket_setup`.
+
+  Примечание. Рекомендуется выбрать разумный срок действия, чтобы не свести на нет преимущества прямой секретности.
+
+  Примечание. В спецификации TLS 1.3  указано, что срок действия билета должен быть менее семи дней. Если в этом модуле для срока действия билета установлено значение, превышающее семь дней, то, если TLS 1.3  настроен на отправку билетов после подтверждения связи, при попытке отправить первый билет произойдет сбой соединения.
+
+  </details>
 
   **Реализация C:** [ssl_ticket.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=ru#line-154)
 
@@ -3107,6 +4358,13 @@ Handshake согласует параметры и проверяет сторо
   net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  timeout 0 указывает на отсутствие timeout.
+
+  </details>
+
   **Реализация C:** [ssl_cache.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-371)
 
   Источник: [ssl_cache.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L141) · [ssl_cache.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl_cache.h#L150)
@@ -3141,6 +4399,24 @@ Handshake согласует параметры и проверяет сторо
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сеансы, загруженные посредством этого вызова, будут рассматриваться для возобновления сеанса при следующем рукопожатии.
+
+  Примечание. Даже если этот вызов будет успешным, не гарантируется, что следующее рукопожатие действительно будет сокращено за счет возобновления сеанса: сервер всегда может отклонить любую попытку возобновления и вернуться к полному рукопожатию.
+
+  Примечание. Эта function может обрабатывать различные механизмы сеанса.
+  возобновление: для TLS 1.2,  будет рассматриваться как возобновление сеанса ID, так и возобновление на основе билета. Для TLS 1.3,
+   сеансы приравниваются к билетам, и загрузка одного сеанса путем вызова этой function приведет к тому, что соответствующий билет будет объявлен клиентом как возобновление PSK. Это зависит от того, включены ли билеты сеанса (см.
+  Параметр конфигурации #MBEDTLS_SSL_SESSION_TICKETS).
+  Если билеты сеанса отключены, вызов этой function с сеансом TLS 1.3  не окажет никакого влияния на следующее рукопожатие для context SSL `ssl.`.
+
+  са: mbedtls_ssl_get_session()
+  са: mbedtls_ssl_session_load()
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:1750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1750)
 
   Источник: [ssl.h:3304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3304) · [ssl.h:3350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L3350)
@@ -3160,6 +4436,17 @@ Handshake согласует параметры и проверяет сторо
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Настоятельно рекомендуется выбирать шифр, который по крайней мере столь же надежен, как и самый стойкий поддерживаемый набор шифров. Обычно это означает битовый ключ 256.
+
+  Примечание. Рекомендуется выбрать разумный срок действия, чтобы не свести на нет преимущества прямой секретности.
+
+  Примечание. В спецификации TLS 1.3  указано, что срок действия билета должен быть менее семи дней. Если в этом модуле для срока действия билета установлено значение, превышающее семь дней, то, если TLS 1.3  настроен на отправку билетов после подтверждения связи, при попытке отправить первый билет произойдет сбой соединения.
+
+  </details>
 
   **Реализация C:** [ssl_ticket.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ticket.c&lang=ru#line-214)
 
@@ -3204,6 +4491,24 @@ Read и write обрабатывают прикладные байты чере�
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ssl_get_bytes_avail тем, что он учитывает любые необработанные данные, а не только непрочитанные данные приложения. Если `mbedtls_ssl_get_bytes` возвращает ненулевое значение, эта function также будет сигнализировать об ожидающих данных, но обратное не выполняется. Например, в DTLS могут быть дополнительные record, ожидающие обработки из текущей базовой транспортной datagram.
+
+  mbedtls_ssl_read предоставит любые данные; например, необработанные данные могут оказаться предупреждением или сообщением установления связи.
+
+  Примечание. По назначению и поведению это отличается от
+  Примечание. Если эта function возвращает 1 (ожидание данных), это не означает, что последующий вызов
+  Примечание.
+
+  Эта function полезна в следующей ситуации:
+  Если модуль SSL/TLS  успешно возвращается из операции - например. рукопожатие или чтение record приложения - и вы ожидаете входящие данные, вы не должны немедленно простаивать на базовом транспорте, чтобы данные были готовы, но вам нужно сначала проверить значение этой function. Причина в том, что нужные данные могут уже быть прочитаны, но еще не обработаны.
+
+  Если, напротив, предыдущий вызов модуля SSL/TLS  вернул MBEDTLS_ERR_SSL_WANT_READ, нет необходимости вызывать эту function, поскольку последний error code влечет за собой обработку всех внутренних данных.
+
+  </details>
+
   **Реализация C:** [ssl_msg.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5593)
 
   Источник: [ssl.h:4812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4812) · [ssl.h:4850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4850)
@@ -3229,6 +4534,19 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function не меняет видимое пользователю состояние context SSL. Его единственная цель — обеспечить указание на легитимность входящей record.
+
+  Это может быть полезно, например. в распределенных серверных средах с использованием function DTLS Connection ID, в которой может потребоваться передача соединений между instance службы при изменении однорангового адреса, но где такие разрушительные операции должны происходить только после подтверждения действительности входящих record.
+
+  Примечание. Эта процедура только проверяет, начинается ли предоставленный buffer с действительной и аутентичной record, которая ранее не наблюдалась, но не проверяет потенциальные данные, следующие за исходной record. В частности, можно передавать датаграммы DTLS, содержащие несколько record, и в этом случае проверяется только первая record.
+
+  примечание: эта function изменяет input buffer `buf.`. Если вам нужно сохранить исходную record, вам необходимо сохранить копию.
+
+  </details>
+
   **Реализация C:** [ssl_msg.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-320)
 
   Источник: [ssl.h:2596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2596) · [ssl.h:2640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L2640)
@@ -3249,6 +4567,13 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: если эта function возвращает что-то отличное от 0 или MBEDTLS_ERR_SSL_WANT_READ/WRITE, , вы должны прекратить использовать context SSL для чтения или записи и либо освободить его, либо вызвать для него `mbedtls_ssl_session_reset`(), прежде чем повторно использовать его для нового соединения; текущее соединение должно быть закрыто.
+
+  </details>
+
   **Реализация C:** [ssl_msg.c:6394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-6394)
 
   Источник: [ssl.h:5408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5408) · [ssl.h:5421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5421)
@@ -3267,6 +4592,13 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: это всегда должно быть включено, это улучшение безопасности и не должно вызывать проблем с совместимостью (используется только в том случае, если партнер тоже поддерживает это).
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3019)
 
   Источник: [ssl.h:4524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4524) · [ssl.h:4535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4535)
@@ -3284,6 +4616,17 @@ Read и write обрабатывают прикладные байты чере�
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  f_recv_timeout был установлен с помощью `mbedtls_ssl_set_bio`().
+  При неблокирующем вводе-выводе это будет работать только в том случае, если callback таймера были установлены с помощью `mbedtls_ssl_set_timer_cb`().
+
+  Примечание. При блокировке ввода-вывода это будет работать только в том случае, если не NULL.
+  Примечание. При неблокирующем вводе-выводе вы также можете вообще пропустить эту function и обрабатывать timeout на уровне приложения.
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1719)
 
@@ -3305,6 +4648,17 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Логика определения максимальной payload входящей record зависит от версии. Он учитывает различные факторы, такие как параметр mbedtls_config.h `MBEDTLS_SSL_IN_CONTENT_LEN`, расширения, такие как расширение максимальной длины фрагмента или расширение ограничения размера record, если оно используется, а также текущее расширение record.
+
+  са: mbedtls_ssl_set_mtu()
+  са: mbedtls_ssl_get_max_in_record_payload()
+  са: mbedtls_ssl_get_record_expansion()
+
+  </details>
+
   **Реализация C:** [ssl_tls.c:3387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3387)
 
   Источник: [ssl.h:4965](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4965) · [ssl.h:4983](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L4983)
@@ -3324,6 +4678,19 @@ Read и write обрабатывают прикладные байты чере�
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Логика определения максимальной payload исходящей записи зависит от версии. Он учитывает различные факторы, такие как параметр mbedtls_config.h `MBEDTLS_SSL_OUT_CONTENT_LEN`, расширения, такие как максимальная длина фрагмента или расширение ограничения размера записи, если оно используется, а для DTLS путь MTU в соответствии с настройками и текущее расширение записи.
+
+  примечание: DTLS, `mbedtls_ssl_write`()  вернет ошибку, если вызвать с большим значением длины.
+  С помощью TLS, `mbedtls_ssl_write`()  при необходимости фрагментирует входные данные и вернет количество записанных byte; вызывающая сторона должна снова вызвать `mbedtls_ssl_write`(), чтобы отправить оставшиеся byte, если таковые имеются.
+
+  са: mbedtls_ssl_get_max_out_record_payload()
+  са: mbedtls_ssl_get_record_expansion()
+
+  </details>
 
   **Реализация C:** [ssl_tls.c:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3315)
 
@@ -3374,6 +4741,32 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ssl_check_pending для проверки оставшихся record.
+
+  Получить данные приложения, расшифрованные на уровне SSL.
+
+  Предупреждение: если function вернула что-либо, кроме положительного значения,
+  #MBEDTLS_ERR_SSL_WANT_READ,
+  #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS,
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS,
+  #MBEDTLS_ERR_SSL_CLIENT_RECONNECT,
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET или
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA,
+  необходимо прекратить чтение и запись через этот context SSL. Перед повторным использованием для нового соединения context нужно либо освободить, либо сбросить вызовом `mbedtls_ssl_session_reset`(). Текущее соединение необходимо закрыть.
+
+  Примечание: возврат #MBEDTLS_ERR_SSL_CLIENT_RECONNECT, возможный только на сервере, означает, что клиент начинает новое соединение с того же исходного порта. Можно считать прежнее соединение закрытым и ждать повторной отправки ClientHello либо сразу продолжить вызовом `mbedtls_ssl_handshake`() с тем же context, поскольку он уже сброшен внутри библиотеки. В любом случае приложение должно считать соединение новым: состояние приложения, если оно есть, нужно сбросить, а подлинность клиента — проверить заново. ПРЕДУПРЕЖДЕНИЕ: если не проверить подлинность клиента повторно или не передать сведения о новом клиенте на уровень приложения, станет возможен обход проверки подлинности!
+
+  Примечание о DTLS с обработкой по событиям:
+  - Если function вернула #MBEDTLS_ERR_SSL_WANT_READ, сейчас не обрабатывается ни одна datagram нижележащего транспорта. Можно безопасно ждать нового события от таймера или транспорта.
+  - function может вернуть MBEDTLS_ERR_SSL_WANT_READ, даже если первоначально в нижележащем транспорте были данные: это могли быть, например, только повторные сообщения или запрос повторного согласования. Поэтому необходимо быть готовым к MBEDTLS_ERR_SSL_WANT_READ даже при обработке события о поступлении данных от транспорта.
+  - При успешном чтении обрабатываемая datagram нижележащего транспорта может содержать дополнительные записи DTLS. Следует вызвать
+
+  </details>
+
   **Реализация C:** [ssl_msg.c:5989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5989)
 
   Источник: [ssl_msg.c:5986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L5986) · [ssl.h:5215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5215)
@@ -3398,6 +4791,29 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Этот API зависит от сервера.
+
+  предупреждение: ранние данные определены в спецификации TLS 1.3 , RFC 8446.
+  . Важное примечание из раздела 2.3 спецификации:
+
+  Свойства безопасности данных 0-RTT  слабее, чем у других типов данных TLS. В частности:
+  - Эти данные не являются секретными, поскольку они зашифрованы исключительно ключами, полученными с использованием предлагаемого PSK.
+  - Гарантий неповторения между соединениями нет.
+  Защита от повтора для обычных данных TLS 1.3 1-RTT  обеспечивается посредством значения Random сервера, но данные 0-RTT  не зависят от ServerHello и поэтому имеют более слабые гарантии. Это особенно актуально, если данные аутентифицируются либо с помощью аутентификации клиента TLS, либо внутри протокола приложения. Те же предупреждения применимы к любому использованию early_exporter_master_secret.
+
+  предупреждение: Mbed TLS не реализует никакой защиты от повторного воспроизведения
+  определено в разделе 8 спецификации TLS 1.3 :
+  однократное использование билетов или запись ClientHello в течение заданного временного окна.
+
+  Примечание. Эта function используется вместе с mbedtls_ssl_handshake(), mbedtls_ssl_handshake_step(),
+  mbedtls_ssl_read()  и mbedtls_ssl_write() для чтения ранних данных, когда эти function возвращают значение.
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA.
+
+  </details>
+
   **Реализация C:** [ssl_msg.c:6163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-6163)
 
   Источник: [ssl.h:5426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5426) · [ssl.h:5473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5473)
@@ -3417,6 +4833,13 @@ Read и write обрабатывают прикладные байты чере�
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: если эта function возвращает что-то отличное от 0 или MBEDTLS_ERR_SSL_WANT_READ/WRITE, , вы должны прекратить использовать context SSL для чтения или записи и либо освободить его, либо вызвать для него `mbedtls_ssl_session_reset`(), прежде чем повторно использовать его для нового соединения; текущее соединение должно быть закрыто.
+
+  </details>
 
   **Реализация C:** [ssl_msg.c:5344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5344)
 
@@ -3445,6 +4868,34 @@ Read и write обрабатывают прикладные байты чере�
   net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_ssl_get_max_out_record_payload() может использоваться для запроса максимальной длины активного фрагмента.
+
+  Запись данных приложения (общедоступная оболочка)
+
+  предупреждение: в некоторых случаях эта function будет выполнять частичную запись. Если return value неотрицательно, но меньше длины, function необходимо вызвать снова с обновленными argument:
+  buf + ret, len – ret (если ret — return value), пока не вернет значение, равное последнему argument 'len'.
+
+  предупреждение: если эта function возвращает нечто отличное от неотрицательного значения,
+  #MBEDTLS_ERR_SSL_WANT_READ,
+  #MBEDTLS_ERR_SSL_WANT_WRITE,
+  #MBEDTLS_ERR_SSL_ASYNC_IN_PROGRESS,
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS или
+  #MBEDTLS_ERR_SSL_RECEIVED_NEW_SESSION_TICKET или
+  #MBEDTLS_ERR_SSL_RECEIVED_EARLY_DATA, вы должны прекратить использовать context SSL для чтения или записи и либо освободить его, либо вызвать для него `mbedtls_ssl_session_reset`(), прежде чем повторно использовать его для нового соединения; текущее соединение должно быть закрыто.
+
+  Примечание. Когда эта function возвращает #MBEDTLS_ERR_SSL_WANT_WRITE/READ,
+  , ее необходимо вызывать позже с *те же* argument, пока она не вернет значение, большее или равное 0. Когда function возвращает #MBEDTLS_ERR_SSL_WANT_WRITE, в output buffer могут быть частичные данные, однако они еще не отправлены.
+
+  Примечание. Если запрошенная длина превышает максимальную длину фрагмента (либо встроенный предел, либо тот, который установлен или согласован с партнером), то:
+  - при TLS записывается меньше byte, чем запрошено.
+  - с DTLS, MBEDTLS_ERR_SSL_BAD_INPUT_DATA  возвращается.
+  Примечание. Попытка записи byte 0 приведет к отправке пустой записи приложения TLS.
+
+  </details>
+
   **Реализация C:** [ssl_msg.c:6255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-6255)
 
   Источник: [ssl_msg.c:6252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ssl_msg.c#L6252) · [ssl.h:5314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ssl.h#L5314)
@@ -3469,6 +4920,40 @@ Read и write обрабатывают прикладные байты чере�
   ```lm2
   net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SSL.
+
+  Это могло быть возможно, но больше невозможно, потому что клиент получил сообщение сервера «Завершено», сервер отклонил ранние данные или было достигнуто максимальное количество разрешенных ранних данных для используемого PSK.
+
+  Возможно, это никогда не было возможно и никогда не будет возможно для context SSL `ssl`, поскольку использование ранних данных отключено для этого context или, в более общем смысле, context неправильно настроен для включения ранних данных или первый вызов function был выполнен, когда рукопожатие уже было завершено.
+
+  Невозможно записать ранние данные для SSL context SSL, и любой последующий вызов этого API вернет этот error code. Но это не мешает использовать его с mbedtls_ssl_write(), mbedtls_ssl_read()  или mbedtls_ssl_handshake(), и рукопожатие можно завершить, вызвав один из этих API.
+
+  предупреждение: ранние данные определены в спецификации TLS 1.3 , RFC 8446.
+  . Важное примечание из раздела 2.3 спецификации:
+
+  Свойства безопасности данных 0-RTT  слабее, чем у других типов данных TLS. В частности:
+  - Эти данные не являются секретными, поскольку они зашифрованы исключительно ключами, полученными с использованием предлагаемого PSK.
+  - Гарантий неповторения между соединениями нет.
+  Защита от повтора для обычных TLS 1.3 1-RTT данных
+  предоставляется через случайное значение сервера, но данные 0-RTT data не зависят от ServerHello и поэтому имеют более слабые гарантии. Это особенно актуально, если данные аутентифицируются либо с помощью аутентификации клиента TLS, либо внутри протокола приложения. Те же предупреждения применимы к любому использованию early_exporter_master_secret.
+
+  Примечание. Эта function в основном ведет себя как mbedtls_ssl_write().
+  спецификация mbedtls_ssl_write(), относящаяся к TLS 1.3
+  (, поэтому к этой function не применимы части, специфичные для (D)TLS1.2) , и настоящая документация в основном ограничивается различиями с mbedtls_ssl_write(). Однако одно заметное отличие заключается в том, что mbedtls_ssl_write() стремится завершить рукопожатие перед записью данных приложения, а mbedtls_ssl_write_early() стремится провести рукопожатие сразу после того момента, когда уже невозможно отправлять ранние данные.
+
+  Примечание. Эта function может записывать ранние данные только в том случае, если context SSL настроен для подтверждения связи с PSK, для которого разрешены ранние данные.
+
+  Примечание. Чтобы максимизировать количество ранних данных, которые могут быть записаны в ходе рукопожатия, ожидается, что эта function запускает рукопожатие для context SSL `ssl.`. Но это не обязательно.
+
+  Примечание. Эта function не предоставляет никакой информации о том,
+  сервер принял или примет ранние данные или нет.
+  Когда он возвращает положительное значение, это просто означает, что он записал на сервер ранние данные. Чтобы узнать, принял ли сервер ранние данные или нет, вы должны вызвать mbedtls_ssl_get_early_data_status() после завершения рукопожатия.
+
+  </details>
 
   **Реализация C:** [ssl_msg.c:6287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-6287)
 

@@ -926,6 +926,15 @@
   document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить именованный родительский узел
+
+  Вызывающая сторона несет ответственность за отмену возврата возвращаемого узла.
+
+  </details>
+
   **Реализация C:** [element.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=ru#line-1242)
 
   Источник: [element.c:1232](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1232) · [element.h:349](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L349)
@@ -946,6 +955,13 @@
   document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывающая сторона несет ответственность за отмену возврата возвращаемого узла.
+
+  </details>
+
   **Реализация C:** [element.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=ru#line-1274)
 
   Источник: [element.c:1264](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/element.c#L1264) · [element.h:355](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/element.h#L355)
@@ -965,6 +981,13 @@
   ```lm2
   document\dom\libdom\dom_element_parent_node(input_element input_parent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывающая сторона несет ответственность за отмену возврата возвращаемого узла.
+
+  </details>
 
   **Реализация C:** [element.c:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=ru#line-1306)
 
@@ -2623,6 +2646,13 @@
   ```lm2
   document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  экспортированный интерфейс описан в include/dom/walk.h
+
+  </details>
 
   **Реализация C:** [walk.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fwalk.c&lang=ru#line-50)
 

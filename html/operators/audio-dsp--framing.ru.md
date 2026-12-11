@@ -77,6 +77,13 @@
   audio\dsp\liquid_dsp\bpacketgen_encode(input__q input__msg_dec input__packet)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  кодировать packet
+
+  </details>
+
   **Реализация C:** [bpacketgen.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-221)
 
   Источник: [bpacketgen.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/bpacketgen.c#L220) · [liquid.h:6350](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6350)
@@ -124,6 +131,13 @@
   ```lm2
   audio\dsp\liquid_dsp\bpacketgen_print(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать внутренние данные bpacketgen
+
+  </details>
 
   **Реализация C:** [bpacketgen.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=ru#line-199)
 
@@ -196,6 +210,13 @@
   ```lm2
   audio\dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  запустить синхронизатор для array входных byte
+
+  </details>
 
   **Реализация C:** [bpacketsync.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=ru#line-216)
 
@@ -305,6 +326,13 @@
   audio\dsp\liquid_dsp\packetizer_compute_dec_msg_len(input__k input__crc input__fec0 input__fec1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет количество декодированных byte перед пакетизацией
+
+  </details>
+
   **Реализация C:** [packetizer.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-85)
 
   Источник: [packetizer.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L79) · [liquid.h:1891](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1891)
@@ -322,6 +350,13 @@
   ```lm2
   audio\dsp\liquid_dsp\packetizer_compute_enc_msg_len(input__n input__crc input__fec0 input__fec1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет количество закодированных byte после пакетирования
+
+  </details>
 
   **Реализация C:** [packetizer.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-67)
 
@@ -341,6 +376,13 @@
   audio\dsp\liquid_dsp\packetizer_copy(input__p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object пакетизатора
+
+  </details>
+
   **Реализация C:** [packetizer.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-202)
 
   Источник: [packetizer.c:201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L201) · [liquid.h:1923](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1923)
@@ -358,6 +400,15 @@
   ```lm2
   audio\dsp\liquid_dsp\packetizer_create(input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object пакетизатора
+
+  _n: количество некодированных входных byte
+
+  </details>
 
   **Реализация C:** [packetizer.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-118)
 
@@ -413,6 +464,13 @@
   audio\dsp\liquid_dsp\packetizer_destroy(input__p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object пакетизатора
+
+  </details>
+
   **Реализация C:** [packetizer.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-218)
 
   Источник: [packetizer.c:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L217) · [liquid.h:1926](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1926)
@@ -467,6 +525,13 @@
   audio\dsp\liquid_dsp\packetizer_get_dec_msg_len(input__p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить длину декодированного сообщения
+
+  </details>
+
   **Реализация C:** [packetizer.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-262)
 
   Источник: [packetizer.c:261](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L261) · [liquid.h:1932](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1932)
@@ -484,6 +549,13 @@
   ```lm2
   audio\dsp\liquid_dsp\packetizer_get_enc_msg_len(input__p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить длину закодированного сообщения
+
+  </details>
 
   **Реализация C:** [packetizer.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-268)
 
@@ -539,6 +611,13 @@
   audio\dsp\liquid_dsp\packetizer_print(input__p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать внутренние данные object пакетизатора
+
+  </details>
+
   **Реализация C:** [packetizer.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-243)
 
   Источник: [packetizer.c:242](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/fec/src/packetizer.c#L242) · [liquid.h:1929](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1929)
@@ -556,6 +635,15 @@
   ```lm2
   audio\dsp\liquid_dsp\packetizer_recreate(input__p input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  воссоздать object пакетизатора
+
+  _n: количество некодированных входных byte
+
+  </details>
 
   **Реализация C:** [packetizer.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=ru#line-174)
 
@@ -654,6 +742,13 @@
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64gen_get_frame_len(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить полную длину frame [примеры]
+
+  </details>
 
   **Реализация C:** [dsssframe64gen.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=ru#line-133)
 
@@ -780,6 +875,13 @@
   ```lm2
   audio\dsp\liquid_dsp\dsssframe64sync_get_range(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить порог обнаружения
+
+  </details>
 
   **Реализация C:** [dsssframe64sync.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=ru#line-259)
 
@@ -1377,6 +1479,13 @@
   audio\dsp\liquid_dsp\flexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполнить генератор frame (создать frame) _payload_dec_len: длина payload
+
+  </details>
+
   **Реализация C:** [flexframegen.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-343)
 
   Источник: [flexframegen.c:338](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L338) · [liquid.h:6229](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6229)
@@ -1443,6 +1552,13 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить длину frame (количество выборок)
+
+  </details>
+
   **Реализация C:** [flexframegen.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-323)
 
   Источник: [flexframegen.c:322](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L322) · [liquid.h:6226](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6226)
@@ -1461,6 +1577,13 @@
   audio\dsp\liquid_dsp\flexframegen_getprops(input__q input__props)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить свойства flexframegen
+
+  </details>
+
   **Реализация C:** [flexframegen.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-223)
 
   Источник: [flexframegen.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L220) · [liquid.h:6213](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6213)
@@ -1478,6 +1601,13 @@
   ```lm2
   audio\dsp\liquid_dsp\flexframegen_is_assembled(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  рама собрана?
+
+  </details>
 
   **Реализация C:** [flexframegen.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-215)
 
@@ -1569,6 +1699,13 @@
   audio\dsp\liquid_dsp\flexframegen_setprops(input__q input__props)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить свойства flexframegen
+
+  </details>
+
   **Реализация C:** [flexframegen.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=ru#line-234)
 
   Источник: [flexframegen.c:231](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframegen.c#L231) · [liquid.h:6216](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6216)
@@ -1621,6 +1758,13 @@
   audio\dsp\liquid_dsp\flexframesync_create(input__callback input__userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object flexframesync
+
+  </details>
+
   **Реализация C:** [flexframesync.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-156)
 
   Источник: [flexframesync.c:153](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L153) · [liquid.h:6253](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6253)
@@ -1638,6 +1782,13 @@
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_disable(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  отключить отладку
+
+  </details>
 
   **Реализация C:** [flexframesync.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-855)
 
@@ -1657,6 +1808,13 @@
   audio\dsp\liquid_dsp\flexframesync_debug_enable(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  включить отладку
+
+  </details>
+
   **Реализация C:** [flexframesync.c:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-835)
 
   Источник: [flexframesync.c:834](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L834) · [liquid.h:6301](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6301)
@@ -1674,6 +1832,13 @@
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать отладочную информацию
+
+  </details>
 
   **Реализация C:** [flexframesync.c:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-867)
 
@@ -1729,6 +1894,13 @@
   audio\dsp\liquid_dsp\flexframesync_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object синхронизатора frame, освободив всю внутреннюю memory
+
+  </details>
+
   **Реализация C:** [flexframesync.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-244)
 
   Источник: [flexframesync.c:243](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L243) · [liquid.h:6259](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6259)
@@ -1764,6 +1936,13 @@
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_get_framedatastats(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить статистику данных frame
+
+  </details>
 
   **Реализация C:** [flexframesync.c:829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-829)
 
@@ -1801,6 +1980,13 @@
   audio\dsp\liquid_dsp\flexframesync_print(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать внутренности object синхронизатора frame
+
+  </details>
+
   **Реализация C:** [flexframesync.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-280)
 
   Источник: [flexframesync.c:279](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L279) · [liquid.h:6262](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6262)
@@ -1819,6 +2005,13 @@
   audio\dsp\liquid_dsp\flexframesync_reset(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить object синхронизатора frame
+
+  </details>
+
   **Реализация C:** [flexframesync.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-287)
 
   Источник: [flexframesync.c:286](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/flexframesync.c#L286) · [liquid.h:6265](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6265)
@@ -1836,6 +2029,13 @@
   ```lm2
   audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить статистику данных frame
+
+  </details>
 
   **Реализация C:** [flexframesync.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=ru#line-823)
 
@@ -1927,6 +2127,13 @@
   audio\dsp\liquid_dsp\framegen64_copy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать object
+
+  </details>
+
   **Реализация C:** [framegen64.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-90)
 
   Источник: [framegen64.c:89](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framegen64.c#L89) · [liquid.h:6067](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6067)
@@ -1958,6 +2165,13 @@
   ```lm2
   audio\dsp\liquid_dsp\framegen64_destroy(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object framegen64
+
+  </details>
 
   **Реализация C:** [framegen64.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-101)
 
@@ -1995,6 +2209,13 @@
   audio\dsp\liquid_dsp\framegen64_print(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Распечатать внутренности object framegen64
+
+  </details>
+
   **Реализация C:** [framegen64.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=ru#line-114)
 
   Источник: [framegen64.c:113](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framegen64.c#L113) · [liquid.h:6073](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6073)
@@ -2013,6 +2234,13 @@
   audio\dsp\liquid_dsp\framesync64_copy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать object
+
+  </details>
+
   **Реализация C:** [framesync64.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-138)
 
   Источник: [framesync64.c:137](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L137) · [liquid.h:6096](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6096)
@@ -2030,6 +2258,13 @@
   ```lm2
   audio\dsp\liquid_dsp\framesync64_create(input__callback input__userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object framesync64
+
+  </details>
 
   **Реализация C:** [framesync64.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-79)
 
@@ -2103,6 +2338,13 @@
   audio\dsp\liquid_dsp\framesync64_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object синхронизатора frame, освободив всю внутреннюю memory
+
+  </details>
+
   **Реализация C:** [framesync64.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-173)
 
   Источник: [framesync64.c:172](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L172) · [liquid.h:6099](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6099)
@@ -2139,6 +2381,13 @@
   audio\dsp\liquid_dsp\framesync64_get_filename(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить имя последнего записанного файла отладки
+
+  </details>
+
   **Реализация C:** [framesync64.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-368)
 
   Источник: [framesync64.c:367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L367) · [liquid.h:6146](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6146)
@@ -2156,6 +2405,13 @@
   ```lm2
   audio\dsp\liquid_dsp\framesync64_get_framedatastats(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить статистику данных frame
+
+  </details>
 
   **Реализация C:** [framesync64.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-380)
 
@@ -2211,6 +2467,13 @@
   audio\dsp\liquid_dsp\framesync64_get_threshold(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить порог обнаружения
+
+  </details>
+
   **Реализация C:** [framesync64.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-313)
 
   Источник: [framesync64.c:312](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L312) · [liquid.h:6149](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6149)
@@ -2228,6 +2491,13 @@
   ```lm2
   audio\dsp\liquid_dsp\framesync64_print(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать внутренности object синхронизатора frame
+
+  </details>
 
   **Реализация C:** [framesync64.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-191)
 
@@ -2247,6 +2517,13 @@
   audio\dsp\liquid_dsp\framesync64_reset(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить object синхронизатора frame
+
+  </details>
+
   **Реализация C:** [framesync64.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-202)
 
   Источник: [framesync64.c:201](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L201) · [liquid.h:6105](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6105)
@@ -2265,6 +2542,13 @@
   audio\dsp\liquid_dsp\framesync64_reset_framedatastats(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить статистику данных frame
+
+  </details>
+
   **Реализация C:** [framesync64.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-374)
 
   Источник: [framesync64.c:373](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L373) · [liquid.h:6165](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6165)
@@ -2282,6 +2566,13 @@
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_callback(input__q input__callback)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить callback
+
+  </details>
 
   **Реализация C:** [framesync64.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-210)
 
@@ -2319,6 +2610,13 @@
   audio\dsp\liquid_dsp\framesync64_set_range(input__q input__range)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить дальность обнаружения
+
+  </details>
+
   **Реализация C:** [framesync64.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-326)
 
   Источник: [framesync64.c:325](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L325) · [liquid.h:6157](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6157)
@@ -2337,6 +2635,13 @@
   audio\dsp\liquid_dsp\framesync64_set_threshold(input__q input__threshold)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить порог обнаружения
+
+  </details>
+
   **Реализация C:** [framesync64.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-319)
 
   Источник: [framesync64.c:318](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/framesync64.c#L318) · [liquid.h:6152](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6152)
@@ -2354,6 +2659,13 @@
   ```lm2
   audio\dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить пользовательское field данных (context)
+
+  </details>
 
   **Реализация C:** [framesync64.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=ru#line-218)
 
@@ -2421,6 +2733,13 @@
   audio\dsp\liquid_dsp\ofdmflexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  собрать frame из array данных (pointer NULL будут использовать случайные данные)
+
+  </details>
+
   **Реализация C:** [ofdmflexframegen.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-392)
 
   Источник: [ofdmflexframegen.c:387](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L387) · [liquid.h:6775](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6775)
@@ -2438,6 +2757,13 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_create(input__M input__cp_len input__taper_len input__p input__fgprops)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object генератора гибкого кадрирования OFDM
+
+  </details>
 
   **Реализация C:** [ofdmflexframegen.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-148)
 
@@ -2487,6 +2813,13 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить длину frame (символы)
+
+  </details>
+
   **Реализация C:** [ofdmflexframegen.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-375)
 
   Источник: [ofdmflexframegen.c:373](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L373) · [liquid.h:6772](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6772)
@@ -2505,6 +2838,13 @@
   audio\dsp\liquid_dsp\ofdmflexframegen_getprops(input__q input__props)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить свойства ofdmflexframegen
+
+  </details>
+
   **Реализация C:** [ofdmflexframegen.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-285)
 
   Источник: [ofdmflexframegen.c:282](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframegen.c#L282) · [liquid.h:6756](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6756)
@@ -2522,6 +2862,13 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframegen_is_assembled(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  рама собрана?
+
+  </details>
 
   **Реализация C:** [ofdmflexframegen.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=ru#line-264)
 
@@ -2665,6 +3012,13 @@
   audio\dsp\liquid_dsp\ofdmflexframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object ofdmflexframesync
+
+  </details>
+
   **Реализация C:** [ofdmflexframesync.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-139)
 
   Источник: [ofdmflexframesync.c:132](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L132) · [liquid.h:6797](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6797)
@@ -2682,6 +3036,13 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_disable(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  отключить отладку для внутреннего синхронизатора frame OFDM
+
+  </details>
 
   **Реализация C:** [ofdmflexframesync.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-422)
 
@@ -2701,6 +3062,15 @@
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_enable(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  method отладки
+
+  включить отладку для внутреннего синхронизатора frame OFDM
+
+  </details>
+
   **Реализация C:** [ofdmflexframesync.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-416)
 
   Источник: [ofdmflexframesync.c:411](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L411) · [liquid.h:6865](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6865)
@@ -2718,6 +3088,13 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать файл отладки для внутреннего синхронизатора frame OFDM
+
+  </details>
 
   **Реализация C:** [ofdmflexframesync.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-428)
 
@@ -2809,6 +3186,13 @@
   audio\dsp\liquid_dsp\ofdmflexframesync_get_cfo(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  полученное offset несущей частоты
+
+  </details>
+
   **Реализация C:** [ofdmflexframesync.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-384)
 
   Источник: [ofdmflexframesync.c:383](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L383) · [liquid.h:6853](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6853)
@@ -2827,6 +3211,13 @@
   audio\dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить статистику данных frame
+
+  </details>
+
   **Реализация C:** [ofdmflexframesync.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-396)
 
   Источник: [ofdmflexframesync.c:395](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L395) · [liquid.h:6859](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6859)
@@ -2844,6 +3235,15 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_get_rssi(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  method запроса
+
+  индикация уровня принимаемого сигнала
+
+  </details>
 
   **Реализация C:** [ofdmflexframesync.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-378)
 
@@ -2917,6 +3317,13 @@
   audio\dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить статистику данных frame
+
+  </details>
+
   **Реализация C:** [ofdmflexframesync.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-390)
 
   Источник: [ofdmflexframesync.c:389](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L389) · [liquid.h:6856](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6856)
@@ -2935,6 +3342,13 @@
   audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить callback
+
+  </details>
+
   **Реализация C:** [ofdmflexframesync.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-344)
 
   Источник: [ofdmflexframesync.c:343](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L343) · [liquid.h:6836](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6836)
@@ -2952,6 +3366,15 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить method
+
+  полученное offset несущей частоты
+
+  </details>
 
   **Реализация C:** [ofdmflexframesync.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-406)
 
@@ -3007,6 +3430,13 @@
   audio\dsp\liquid_dsp\ofdmflexframesync_set_userdata(input__q input__userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить пользовательское field данных (context)
+
+  </details>
+
   **Реализация C:** [ofdmflexframesync.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=ru#line-352)
 
   Источник: [ofdmflexframesync.c:351](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/ofdmflexframesync.c#L351) · [liquid.h:6839](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L6839)
@@ -3024,6 +3454,15 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmframe_init_default_sctype(input__M input__p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  инициализировать распределение поднесущих по умолчанию
+
+  ключ: '.' (нулевой), 'P' (пилотный), '+' (данные).+++P++++++++P.........P++++++P+++
+
+  </details>
 
   **Реализация C:** [ofdmframe.common.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-174)
 
@@ -3061,6 +3500,15 @@
   audio\dsp\liquid_dsp\ofdmframe_print_sctype(input__p input__M)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вывести распределение поднесущих на экран
+
+  ключ: '.' (нулевой), 'P' (пилотный), '+' (данные).+++P++++++++P.........P++++++P+++
+
+  </details>
+
   **Реализация C:** [ofdmframe.common.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=ru#line-317)
 
   Источник: [ofdmframe.common.c:312](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframe.common.c#L312) · [liquid.h:9735](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9735)
@@ -3097,6 +3545,13 @@
   audio\dsp\liquid_dsp\ofdmframegen_create(input__M input__cp_len input__taper_len input__p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object генератора кадров OFDM
+
+  </details>
+
   **Реализация C:** [ofdmframegen.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-84)
 
   Источник: [ofdmframegen.c:79](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframegen.c#L79) · [liquid.h:9745](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9745)
@@ -3114,6 +3569,13 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmframegen_destroy(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  свободное преобразование memory object
+
+  </details>
 
   **Реализация C:** [ofdmframegen.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=ru#line-159)
 
@@ -3259,6 +3721,13 @@
   audio\dsp\liquid_dsp\ofdmframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object синхронизатора кадрирования OFDM
+
+  </details>
+
   **Реализация C:** [ofdmframesync.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-179)
 
   Источник: [ofdmframesync.c:172](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframesync.c#L172) · [liquid.h:9795](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9795)
@@ -3294,6 +3763,13 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_debug_enable(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  включить отладку
+
+  </details>
 
   **Реализация C:** [ofdmframesync.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-1138)
 
@@ -3366,6 +3842,13 @@
   ```lm2
   audio\dsp\liquid_dsp\ofdmframesync_get_cfo(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить оценку offset несущей частоты приемника
+
+  </details>
 
   **Реализация C:** [ofdmframesync.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-451)
 
@@ -3457,6 +3940,13 @@
   audio\dsp\liquid_dsp\ofdmframesync_set_cfo(input__q input__cfo)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить оценку offset несущей частоты приемника
+
+  </details>
+
   **Реализация C:** [ofdmframesync.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=ru#line-457)
 
   Источник: [ofdmframesync.c:456](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/multichannel/src/ofdmframesync.c#L456) · [liquid.h:9832](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L9832)
@@ -3513,6 +4003,13 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить длину frame в символах
+
+  </details>
+
   **Реализация C:** [qpilotgen.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=ru#line-151)
 
   Источник: [qpilotgen.c:150](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/framing/src/qpilotgen.c#L150) · [liquid.h:5993](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L5993)
@@ -3530,6 +4027,13 @@
   ```lm2
   audio\dsp\liquid_dsp\qpilotsync_get_frame_len(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить длину frame в символах
+
+  </details>
 
   **Реализация C:** [qpilotsync.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotsync.c&lang=ru#line-168)
 

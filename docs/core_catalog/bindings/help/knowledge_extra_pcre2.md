@@ -3919,6 +3919,8 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_de314a25f8f512ed"></a>
 ## `pcre2_regcomp`
 
+The functions. The actual code is in functions with pcre2_xxx names for uniqueness. POSIX names are provided as macros for API compatibility with POSIX regex functions. It's done this way to ensure to they are always linked from the PCRE2 library and not by accident from elsewhere (regex_t differs in size elsewhere).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3933,13 +3935,6 @@ Source: [pcre2.h.in:1022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 PCRE2POSIX_EXP_DECL int PCRE2_CALL_CONVENTION pcre2_regcomp ( regex_t * , const char * , int )
 ```
 
-The functions. The actual code is in functions with pcre2_xxx names for uniqueness. POSIX names are provided as macros for API compatibility with POSIX regex functions. It's done this way to ensure to they are always linked from the PCRE2 library and not by accident from elsewhere (regex_t differs in size elsewhere).
-
-Arguments:
-preg        points to a structure for recording the compiled expression
-pattern     the pattern to compile
-cflags      compilation flags
-
 **Result:** 0 on success
 various non-zero codes on failure
 
@@ -3948,6 +3943,16 @@ various non-zero codes on failure
 ```lm2
 text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Arguments:
+preg        points to a structure for recording the compiled expression
+pattern     the pattern to compile
+cflags      compilation flags
+
+</details>
 
 **C implementation:** [pcre2posix.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=en#line-278)
 
@@ -3958,6 +3963,8 @@ Source: [pcre2posix.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 
 <a id="method-capi_a9a9caa5d244430e"></a>
 ## `pcre2_regerror`
+
+********************************************** Translate error code to string * ***********************************************
 
 ### Arguments
 
@@ -3973,8 +3980,6 @@ Source: [pcre2posix.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 PCRE2POSIX_EXP_DECL size_t PCRE2_CALL_CONVENTION pcre2_regerror ( int , const regex_t * , char * , size_t )
 ```
-
-********************************************** Translate error code to string * ***********************************************
 
 **Native result:** `size_t PCRE2_CALL_CONVENTION`.
 
@@ -4028,6 +4033,8 @@ Source: [pcre2posix.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_3243759cbdf7a8ec"></a>
 ## `pcre2_regfree`
 
+********************************************** Free store held by a regex * ***********************************************
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4039,8 +4046,6 @@ Source: [pcre2posix.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 PCRE2POSIX_EXP_DECL void PCRE2_CALL_CONVENTION pcre2_regfree ( regex_t * )
 ```
-
-********************************************** Free store held by a regex * ***********************************************
 
 **Native result:** `void PCRE2_CALL_CONVENTION`.
 

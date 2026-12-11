@@ -35,6 +35,8 @@ RestartFlac:
 <a id="method-capi_fd74c21c47a41fe2"></a>
 ## `drflac_close`
 
+Закрывает данный декодер FLAC.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -45,7 +47,16 @@ RestartFlac:
 DRFLAC_API void drflac_close ( drflac * pFlac )
 ```
 
-Закрывает данный декодер FLAC.
+**Нативный результат:** `void`.
+
+**Форма вызова [`drflac_close`](../audio.lm2#L2156):**
+
+```lm2
+audio\dr_flac\drflac_close(input_pFlac)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pFlac (in)
@@ -64,13 +75,7 @@ drflac_open_file_with_metadata_w()
 drflac_open_memory()
 drflac_open_memory_with_metadata()
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`drflac_close`](../audio.lm2#L2156):**
-
-```lm2
-audio\dr_flac\drflac_close(input_pFlac)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:9587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9587)
 
@@ -81,6 +86,8 @@ audio\dr_flac\drflac_close(input_pFlac)
 
 <a id="method-capi_b8ac4e94f7c1f22e"></a>
 ## `drflac_free`
+
+Освобождает memory, выделенную внутри dr_flac.
 
 ### Аргументы
 
@@ -93,10 +100,6 @@ audio\dr_flac\drflac_close(input_pFlac)
 DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Освобождает memory, выделенную внутри dr_flac.
-
-Установите для pAllocationCallbacks тот же object, который был передан в drflac_open_*_and_read_pcm_frames_*(). . Если вы изначально передали NULL, передайте для этого NULL.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`drflac_free`](../audio.lm2#L2021):**
@@ -104,6 +107,13 @@ DRFLAC_API void drflac_free ( void * p , const drflac_allocation_callbacks * pAl
 ```lm2
 audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите для pAllocationCallbacks тот же object, который был передан в drflac_open_*_and_read_pcm_frames_*(). . Если вы изначально передали NULL, передайте для этого NULL.
+
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:12946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12946)
 
@@ -114,6 +124,8 @@ audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 
 <a id="method-capi_9a30ab5a82f773fb"></a>
 ## `drflac_init_cuesheet_track_iterator`
+
+Инициализирует iterator дорожки таблицы меток. Это можно использовать для перебора дорожек таблицы меток в блоке метаданных CUESHEET.
 
 ### Аргументы
 
@@ -126,8 +138,6 @@ audio\dr_flac\drflac_free(input_p input_pAllocationCallbacks)
 ```c
 DRFLAC_API void drflac_init_cuesheet_track_iterator ( drflac_cuesheet_track_iterator * pIter , drflac_uint32 trackCount , const void * pTrackData )
 ```
-
-Инициализирует iterator дорожки таблицы меток. Это можно использовать для перебора дорожек таблицы меток в блоке метаданных CUESHEET.
 
 **Нативный результат:** `void`.
 
@@ -147,6 +157,8 @@ audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount i
 <a id="method-capi_af1c823c0d985232"></a>
 ## `drflac_init_vorbis_comment_iterator`
 
+Инициализирует iterator комментариев vorbis. Это можно использовать для перебора комментариев vorbis в блоке метаданных VORBIS_COMMENT.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -158,8 +170,6 @@ audio\dr_flac\drflac_init_cuesheet_track_iterator(input_pIter input_trackCount i
 ```c
 DRFLAC_API void drflac_init_vorbis_comment_iterator ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 commentCount , const void * pComments )
 ```
-
-Инициализирует iterator комментариев vorbis. Это можно использовать для перебора комментариев vorbis в блоке метаданных VORBIS_COMMENT.
 
 **Нативный результат:** `void`.
 
@@ -179,6 +189,8 @@ audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount
 <a id="method-capi_a992fafae4402adf"></a>
 ## `drflac_next_cuesheet_track`
 
+Переходит к следующей дорожке таблицы Cue в данном iterator. Если возвращается DRFLAC_FALSE, это означает, что комментариев больше нет.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -191,8 +203,6 @@ audio\dr_flac\drflac_init_vorbis_comment_iterator(input_pIter input_commentCount
 ```c
 DRFLAC_API drflac_bool32 drflac_next_cuesheet_track ( drflac_cuesheet_track_iterator * pIter , drflac_cuesheet_track * pCuesheetTrack )
 ```
-
-Переходит к следующей дорожке таблицы Cue в данном iterator. Если возвращается DRFLAC_FALSE, это означает, что комментариев больше нет.
 
 **Нативный результат:** `drflac_bool32`.
 
@@ -212,6 +222,8 @@ audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 <a id="method-capi_f8b08c531ffee621"></a>
 ## `drflac_next_vorbis_comment`
 
+Переходит к следующему комментарию vorbis в данном iterator. Если возвращается ноль, это означает, что комментариев больше нет. Возвращенная string не завершается нулем.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -224,8 +236,6 @@ audio\dr_flac\drflac_next_cuesheet_track(input_pIter input_pCuesheetTrack)
 ```c
 DRFLAC_API const char * drflac_next_vorbis_comment ( drflac_vorbis_comment_iterator * pIter , drflac_uint32 * pCommentLengthOut )
 ```
-
-Переходит к следующему комментарию vorbis в данном iterator. Если возвращается ноль, это означает, что комментариев больше нет. Возвращенная string не завершается нулем.
 
 **Нативный результат:** `const char *`.
 
@@ -245,6 +255,8 @@ audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
 <a id="method-capi_e55c01161d8af916"></a>
 ## `drflac_open`
 
+Открывает декодер FLAC.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -261,7 +273,16 @@ audio\dr_flac\drflac_next_vorbis_comment(input_pIter input_pCommentLengthOut)
 DRFLAC_API drflac * drflac_open ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает декодер FLAC.
+**Нативный результат:** `drflac *`.
+
+**Форма вызова [`drflac_open`](../audio.lm2#L1935):**
+
+```lm2
+audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- onRead (in)
@@ -299,13 +320,7 @@ drflac_open_memory()
 drflac_open_with_metadata()
 drflac_close()
 
-**Нативный результат:** `drflac *`.
-
-**Форма вызова [`drflac_open`](../audio.lm2#L1935):**
-
-```lm2
-audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:9569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9569)
 
@@ -316,6 +331,8 @@ audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData
 
 <a id="method-capi_89b4dc8f781f88b4"></a>
 ## `drflac_open_and_read_pcm_frames_f32`
+
+То же, что и drflac_open_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
 ### Аргументы
 
@@ -336,8 +353,6 @@ audio\dr_flac\drflac_open(input_onRead input_onSeek input_onTell input_pUserData
 DRFLAC_API float * drflac_open_and_read_pcm_frames_f32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-То же, что и drflac_open_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
-
 **Нативный результат:** `float *`.
 
 **Форма вызова [`drflac_open_and_read_pcm_frames_f32`](../audio.lm2#L2009):**
@@ -355,6 +370,8 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek inpu
 
 <a id="method-capi_1100b14cd28755b1"></a>
 ## `drflac_open_and_read_pcm_frames_s16`
+
+То же, что и drflac_open_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
 
 ### Аргументы
 
@@ -375,8 +392,6 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_f32(input_onRead input_onSeek inpu
 DRFLAC_API drflac_int16 * drflac_open_and_read_pcm_frames_s16 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-То же, что и drflac_open_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
-
 **Нативный результат:** `drflac_int16 *`.
 
 **Форма вызова [`drflac_open_and_read_pcm_frames_s16`](../audio.lm2#L1960):**
@@ -394,6 +409,8 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek inpu
 
 <a id="method-capi_d0eded0a34f584ee"></a>
 ## `drflac_open_and_read_pcm_frames_s32`
+
+Открывает stream FLAC из заданных callback и полностью декодирует его за одну операцию. return value представляет собой pointer на выборку данных в виде чередующихся signed 32-bit PCM. Возвращенные данные необходимо освободить с помощью drflac_free().
 
 ### Аргументы
 
@@ -414,14 +431,6 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s16(input_onRead input_onSeek inpu
 DRFLAC_API drflac_int32 * drflac_open_and_read_pcm_frames_s32 ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , void * pUserData , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает stream FLAC из заданных callback и полностью декодирует его за одну операцию. return value представляет собой pointer на выборку данных в виде чередующихся signed 32-bit PCM. Возвращенные данные необходимо освободить с помощью drflac_free().
-
-Вы можете передать собственные callback memory allocation через parameter pAllocationCallbacks. Это может быть NULL, и в этом случае будут использоваться DRFLAC_MALLOC, DRFLAC_REALLOC  и DRFLAC_FREE.
-
-Иногда файл FLAC не отслеживает общее количество образцов. В этой ситуации function будет непрерывно считывать выборки в buffer динамического размера в heap до тех пор, пока не останется образцов.
-
-Не вызывайте эту function для stream широковещательного type (например, stream интернет-радио и т. д.).
-
 **Нативный результат:** `drflac_int32 *`.
 
 **Форма вызова [`drflac_open_and_read_pcm_frames_s32`](../audio.lm2#L1985):**
@@ -429,6 +438,17 @@ DRFLAC_API drflac_int32 * drflac_open_and_read_pcm_frames_s32 ( drflac_read_proc
 ```lm2
 audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek input_onTell input_pUserData input_channels input_sampleRate input_totalPCMFrameCount input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вы можете передать собственные callback memory allocation через parameter pAllocationCallbacks. Это может быть NULL, и в этом случае будут использоваться DRFLAC_MALLOC, DRFLAC_REALLOC  и DRFLAC_FREE.
+
+Иногда файл FLAC не отслеживает общее количество образцов. В этой ситуации function будет непрерывно считывать выборки в buffer динамического размера в heap до тех пор, пока не останется образцов.
+
+Не вызывайте эту function для stream широковещательного type (например, stream интернет-радио и т. д.).
+
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:12745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12745)
 
@@ -439,6 +459,8 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek inpu
 
 <a id="method-capi_541b7bb70ab5f213"></a>
 ## `drflac_open_file`
+
+Открывает декодер FLAC из файла по указанному пути.
 
 ### Аргументы
 
@@ -453,7 +475,16 @@ audio\dr_flac\drflac_open_and_read_pcm_frames_s32(input_onRead input_onSeek inpu
 DRFLAC_API drflac * drflac_open_file ( const char * pFileName , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает декодер FLAC из файла по указанному пути.
+**Нативный результат:** `drflac *`.
+
+**Форма вызова [`drflac_open_file`](../audio.lm2#L1664):**
+
+```lm2
+audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pFileName (in)
@@ -475,13 +506,7 @@ return value
 drflac_open()
 drflac_close()
 
-**Нативный результат:** `drflac *`.
-
-**Форма вызова [`drflac_open_file`](../audio.lm2#L1664):**
-
-```lm2
-audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:9364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9364)
 
@@ -492,6 +517,8 @@ audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
 
 <a id="method-capi_7aaf991770aa51a3"></a>
 ## `drflac_open_file_and_read_pcm_frames_f32`
+
+То же, что и drflac_open_file_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
 ### Аргументы
 
@@ -508,8 +535,6 @@ audio\dr_flac\drflac_open_file(input_pFileName input_pAllocationCallbacks)
 ```c
 DRFLAC_API float * drflac_open_file_and_read_pcm_frames_f32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-То же, что и drflac_open_file_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
 **Нативный результат:** `float *`.
 
@@ -529,6 +554,8 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_chan
 <a id="method-capi_154eaa19d93be1fa"></a>
 ## `drflac_open_file_and_read_pcm_frames_s16`
 
+То же, что и drflac_open_file_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -544,8 +571,6 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_f32(input_filename input_chan
 ```c
 DRFLAC_API drflac_int16 * drflac_open_file_and_read_pcm_frames_s16 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-То же, что и drflac_open_file_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
 
 **Нативный результат:** `drflac_int16 *`.
 
@@ -565,6 +590,8 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_chan
 <a id="method-capi_494f31faa603ddb6"></a>
 ## `drflac_open_file_and_read_pcm_frames_s32`
 
+То же, что drflac_open_and_read_pcm_frames_s32(), но открывает декодер из файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -580,8 +607,6 @@ audio\dr_flac\drflac_open_file_and_read_pcm_frames_s16(input_filename input_chan
 ```c
 DRFLAC_API drflac_int32 * drflac_open_file_and_read_pcm_frames_s32 ( const char * filename , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-То же, что drflac_open_and_read_pcm_frames_s32(), но открывает декодер из файла.
 
 **Нативный результат:** `drflac_int32 *`.
 
@@ -632,6 +657,8 @@ audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 <a id="method-capi_c8ef8cb4e9b58217"></a>
 ## `drflac_open_file_with_metadata`
 
+Открывает декодер FLAC из файла по заданному пути и уведомляет вызывающую сторону о фрагментах метаданных (обложка альбома и т. д.).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -647,7 +674,16 @@ audio\dr_flac\drflac_open_file_w(input_pFileName input_pAllocationCallbacks)
 DRFLAC_API drflac * drflac_open_file_with_metadata ( const char * pFileName , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает декодер FLAC из файла по заданному пути и уведомляет вызывающую сторону о фрагментах метаданных (обложка альбома и т. д.).
+**Нативный результат:** `drflac *`.
+
+**Форма вызова [`drflac_open_file_with_metadata`](../audio.lm2#L1649):**
+
+```lm2
+audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pFileName (in)
@@ -672,13 +708,7 @@ A pointer на определенные приложением callback для �
 drflac_open()
 drflac_close()
 
-**Нативный результат:** `drflac *`.
-
-**Форма вызова [`drflac_open_file_with_metadata`](../audio.lm2#L1649):**
-
-```lm2
-audio\dr_flac\drflac_open_file_with_metadata(input_pFileName input_onMeta input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:9402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9402)
 
@@ -723,6 +753,8 @@ audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta inpu
 <a id="method-capi_69054cdaa7adc713"></a>
 ## `drflac_open_memory`
 
+Открывает декодер FLAC из заранее выделенного блока memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -737,7 +769,16 @@ audio\dr_flac\drflac_open_file_with_metadata_w(input_pFileName input_onMeta inpu
 DRFLAC_API drflac * drflac_open_memory ( const void * pData , size_t dataSize , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает декодер FLAC из заранее выделенного блока memory.
+**Нативный результат:** `drflac *`.
+
+**Форма вызова [`drflac_open_memory`](../audio.lm2#L1756):**
+
+```lm2
+audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pData (in)
@@ -759,13 +800,7 @@ return value
 -------- drflac_open()
 drflac_close()
 
-**Нативный результат:** `drflac *`.
-
-**Форма вызова [`drflac_open_memory`](../audio.lm2#L1756):**
-
-```lm2
-audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:9505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9505)
 
@@ -776,6 +811,8 @@ audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCal
 
 <a id="method-capi_0aaa806ba95cd1a4"></a>
 ## `drflac_open_memory_and_read_pcm_frames_f32`
+
+То же, что и drflac_open_memory_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
 ### Аргументы
 
@@ -793,8 +830,6 @@ audio\dr_flac\drflac_open_memory(input_pData input_dataSize input_pAllocationCal
 ```c
 DRFLAC_API float * drflac_open_memory_and_read_pcm_frames_f32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-То же, что и drflac_open_memory_and_read_pcm_frames_s32(), за исключением того, что возвращает 32-битные выборки с плавающей запятой.
 
 **Нативный результат:** `float *`.
 
@@ -814,6 +849,8 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSi
 <a id="method-capi_379b9e7fbd87a999"></a>
 ## `drflac_open_memory_and_read_pcm_frames_s16`
 
+То же, что и drflac_open_memory_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -830,8 +867,6 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_f32(input_data input_dataSi
 ```c
 DRFLAC_API drflac_int16 * drflac_open_memory_and_read_pcm_frames_s16 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-То же, что и drflac_open_memory_and_read_pcm_frames_s32(), за исключением того, что возвращает integer со знаком 16-bit.
 
 **Нативный результат:** `drflac_int16 *`.
 
@@ -851,6 +886,8 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSi
 <a id="method-capi_4675971f7bda25b4"></a>
 ## `drflac_open_memory_and_read_pcm_frames_s32`
 
+То же, что drflac_open_and_read_pcm_frames_s32(), но открывает декодер из блока memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -867,8 +904,6 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s16(input_data input_dataSi
 ```c
 DRFLAC_API drflac_int32 * drflac_open_memory_and_read_pcm_frames_s32 ( const void * data , size_t dataSize , unsigned int * channels , unsigned int * sampleRate , drflac_uint64 * totalPCMFrameCount , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
-
-То же, что drflac_open_and_read_pcm_frames_s32(), но открывает декодер из блока memory.
 
 **Нативный результат:** `drflac_int32 *`.
 
@@ -888,6 +923,8 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSi
 <a id="method-capi_5d7ff0d83c29226a"></a>
 ## `drflac_open_memory_with_metadata`
 
+Открывает декодер FLAC из заранее выделенного блока memory и уведомляет вызывающую сторону о фрагментах метаданных (обложки альбомов и т. д.).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -904,7 +941,16 @@ audio\dr_flac\drflac_open_memory_and_read_pcm_frames_s32(input_data input_dataSi
 DRFLAC_API drflac * drflac_open_memory_with_metadata ( const void * pData , size_t dataSize , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает декодер FLAC из заранее выделенного блока memory и уведомляет вызывающую сторону о фрагментах метаданных (обложки альбомов и т. д.).
+**Нативный результат:** `drflac *`.
+
+**Форма вызова [`drflac_open_memory_with_metadata`](../audio.lm2#L1740):**
+
+```lm2
+audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pData (in)
@@ -930,13 +976,7 @@ A pointer на определенные приложением callback для �
 drflac_open()
 drflac_close()
 
-**Нативный результат:** `drflac *`.
-
-**Форма вызова [`drflac_open_memory_with_metadata`](../audio.lm2#L1740):**
-
-```lm2
-audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_onMeta input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:9536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9536)
 
@@ -947,6 +987,8 @@ audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_
 
 <a id="method-capi_c6d3b855e5f36436"></a>
 ## `drflac_open_relaxed`
+
+Открывает stream FLAC с упрощенной проверкой блока заголовка.
 
 ### Аргументы
 
@@ -965,7 +1007,16 @@ audio\dr_flac\drflac_open_memory_with_metadata(input_pData input_dataSize input_
 DRFLAC_API drflac * drflac_open_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает stream FLAC с упрощенной проверкой блока заголовка.
+**Нативный результат:** `drflac *`.
+
+**Форма вызова [`drflac_open_relaxed`](../audio.lm2#L1868):**
+
+```lm2
+audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- onRead (in)
@@ -995,13 +1046,7 @@ return value
 
 Используйте `drflac_open_with_metadata_relaxed()`, если вам нужен доступ к метаданным.
 
-**Нативный результат:** `drflac *`.
-
-**Форма вызова [`drflac_open_relaxed`](../audio.lm2#L1868):**
-
-```lm2
-audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_container input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:9573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9573)
 
@@ -1012,6 +1057,8 @@ audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_c
 
 <a id="method-capi_9705b14678078375"></a>
 ## `drflac_open_with_metadata`
+
+Открывает декодер FLAC и уведомляет вызывающую сторону о фрагментах метаданных (обложке альбома и т. д.).
 
 ### Аргументы
 
@@ -1030,7 +1077,16 @@ audio\dr_flac\drflac_open_relaxed(input_onRead input_onSeek input_onTell input_c
 DRFLAC_API drflac * drflac_open_with_metadata ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает декодер FLAC и уведомляет вызывающую сторону о фрагментах метаданных (обложке альбома и т. д.).
+**Нативный результат:** `drflac *`.
+
+**Форма вызова [`drflac_open_with_metadata`](../audio.lm2#L1891):**
+
+```lm2
+audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- onRead (in)
@@ -1072,13 +1128,7 @@ drflac_open_memory_with_metadata()
 drflac_open()
 drflac_close()
 
-**Нативный результат:** `drflac *`.
-
-**Форма вызова [`drflac_open_with_metadata`](../audio.lm2#L1891):**
-
-```lm2
-audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:9578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9578)
 
@@ -1089,6 +1139,8 @@ audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell i
 
 <a id="method-capi_5c14b0e462217f26"></a>
 ## `drflac_open_with_metadata_relaxed`
+
+То же, что drflac_open_with_metadata(), за исключением попыток открыть stream, даже если блок заголовка отсутствует.
 
 ### Аргументы
 
@@ -1108,12 +1160,6 @@ audio\dr_flac\drflac_open_with_metadata(input_onRead input_onSeek input_onTell i
 DRFLAC_API drflac * drflac_open_with_metadata_relaxed ( drflac_read_proc onRead , drflac_seek_proc onSeek , drflac_tell_proc onTell , drflac_meta_proc onMeta , drflac_container container , void * pUserData , const drflac_allocation_callbacks * pAllocationCallbacks )
 ```
 
-То же, что drflac_open_with_metadata(), за исключением попыток открыть stream, даже если блок заголовка отсутствует.
-
-См. также
--------- drflac_open_with_metadata()
-drflac_open_relaxed()
-
 **Нативный результат:** `drflac *`.
 
 **Форма вызова [`drflac_open_with_metadata_relaxed`](../audio.lm2#L1915):**
@@ -1121,6 +1167,15 @@ drflac_open_relaxed()
 ```lm2
 audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_onTell input_onMeta input_container input_pUserData input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+См. также
+-------- drflac_open_with_metadata()
+drflac_open_relaxed()
+
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:9582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-9582)
 
@@ -1131,6 +1186,8 @@ audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_
 
 <a id="method-capi_3be7058dbe806c2e"></a>
 ## `drflac_read_pcm_frames_f32`
+
+Считывает выборочные данные из заданного декодера FLAC, выводит их в виде чередующихся bit 32 с плавающей запятой PCM.
 
 ### Аргументы
 
@@ -1146,7 +1203,16 @@ audio\dr_flac\drflac_open_with_metadata_relaxed(input_onRead input_onSeek input_
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_f32 ( drflac * pFlac , drflac_uint64 framesToRead , float * pBufferOut )
 ```
 
-Считывает выборочные данные из заданного декодера FLAC, выводит их в виде чередующихся bit 32 с плавающей запятой PCM.
+**Нативный результат:** `drflac_uint64`.
+
+**Форма вызова [`drflac_read_pcm_frames_f32`](../audio.lm2#L2108):**
+
+```lm2
+audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pFlac (in)
@@ -1165,13 +1231,7 @@ return value
 
 Обратите внимание, что это следует считать потерей из-за того, что числа с плавающей запятой не могут точно представлять все возможные числа.
 
-**Нативный результат:** `drflac_uint64`.
-
-**Форма вызова [`drflac_read_pcm_frames_f32`](../audio.lm2#L2108):**
-
-```lm2
-audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pBufferOut)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:12530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12530)
 
@@ -1182,6 +1242,8 @@ audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pB
 
 <a id="method-capi_155ab251e562252f"></a>
 ## `drflac_read_pcm_frames_s16`
+
+Считывает выборочные данные из данного декодера FLAC, выводит их в виде чередующихся signed bit 16 PCM.
 
 ### Аргументы
 
@@ -1197,7 +1259,16 @@ audio\dr_flac\drflac_read_pcm_frames_f32(input_pFlac input_framesToRead input_pB
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s16 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int16 * pBufferOut )
 ```
 
-Считывает выборочные данные из данного декодера FLAC, выводит их в виде чередующихся signed bit 16 PCM.
+**Нативный результат:** `drflac_uint64`.
+
+**Форма вызова [`drflac_read_pcm_frames_s16`](../audio.lm2#L2078):**
+
+```lm2
+audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pFlac (in)
@@ -1216,13 +1287,7 @@ return value
 
 Обратите внимание, что это приводит к потерям для stream, где количество bit на выборку превышает 16.
 
-**Нативный результат:** `drflac_uint64`.
-
-**Форма вызова [`drflac_read_pcm_frames_s16`](../audio.lm2#L2078):**
-
-```lm2
-audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pBufferOut)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:11584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-11584)
 
@@ -1233,6 +1298,8 @@ audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pB
 
 <a id="method-capi_693467a90ba19824"></a>
 ## `drflac_read_pcm_frames_s32`
+
+Считывает выборочные данные из данного декодера FLAC, выводит их в виде чередующихся signed bit 32 PCM.
 
 ### Аргументы
 
@@ -1248,7 +1315,16 @@ audio\dr_flac\drflac_read_pcm_frames_s16(input_pFlac input_framesToRead input_pB
 DRFLAC_API drflac_uint64 drflac_read_pcm_frames_s32 ( drflac * pFlac , drflac_uint64 framesToRead , drflac_int32 * pBufferOut )
 ```
 
-Считывает выборочные данные из данного декодера FLAC, выводит их в виде чередующихся signed bit 32 PCM.
+**Нативный результат:** `drflac_uint64`.
+
+**Форма вызова [`drflac_read_pcm_frames_s32`](../audio.lm2#L2093):**
+
+```lm2
+audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pFlac (in)
@@ -1265,13 +1341,7 @@ return value
 Примечания
 ------- pBufferOut может иметь значение null, в этом случае вызов будет действовать как поиск, а return value будет количество искомых frame.
 
-**Нативный результат:** `drflac_uint64`.
-
-**Форма вызова [`drflac_read_pcm_frames_s32`](../audio.lm2#L2093):**
-
-```lm2
-audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pBufferOut)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:10610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-10610)
 
@@ -1282,6 +1352,8 @@ audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pB
 
 <a id="method-capi_f08afdc52770e901"></a>
 ## `drflac_seek_to_pcm_frame`
+
+Ищет frame PCM по заданному index.
 
 ### Аргументы
 
@@ -1296,7 +1368,16 @@ audio\dr_flac\drflac_read_pcm_frames_s32(input_pFlac input_framesToRead input_pB
 DRFLAC_API drflac_bool32 drflac_seek_to_pcm_frame ( drflac * pFlac , drflac_uint64 pcmFrameIndex )
 ```
 
-Ищет frame PCM по заданному index.
+**Нативный результат:** `drflac_bool32`.
+
+**Форма вызова [`drflac_seek_to_pcm_frame`](../audio.lm2#L2063):**
+
+```lm2
+audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 parameter
 ---------- pFlac (in)
@@ -1308,13 +1389,7 @@ index frame PCM, который необходимо найти. См. прим�
 return value
 ------------- `DRFLAC_TRUE` в случае успеха; `DRFLAC_FALSE` иначе.
 
-**Нативный результат:** `drflac_bool32`.
-
-**Форма вызова [`drflac_seek_to_pcm_frame`](../audio.lm2#L2063):**
-
-```lm2
-audio\dr_flac\drflac_seek_to_pcm_frame(input_pFlac input_pcmFrameIndex)
-```
+</details>
 
 **Реализация в заголовке:** [dr_flac.h:12578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_flac.h&lang=ru#line-12578)
 

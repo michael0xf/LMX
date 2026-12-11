@@ -27,7 +27,9 @@ AmbassadorMessage:
         return: retry(@read, @Http503\retryOn, 2)
 ```
 
-retry uses the shared algorithm with Http503 as an explicit policy and two attempts. Endpoint and route remain in read; the absence of a delay is expressed by simply omitting the argument. read obtains the installed provider through node\http, so intermediate calls do not replace it. The result retains the client's actual int profile. The asynchronous retryPost remains a different operation with a Message job and a separate lifecycle.
+`read` holds the service address and request path. It accesses the installed HTTP provider through `node\http`, so intermediate calls use the same dependency.
+
+`catalog` selects the policy: at most two attempts, retrying only after 503. No delay is supplied. The client therefore chooses the service and policy, while the shared `retry` performs the loop.
 
 [Standalone listing](examples/lmx/045_ambassador.lm3)
 
@@ -41,7 +43,7 @@ func Ambassador(post func(string, string) int) int {
 }
 ```
 
-http.post(endpoint,route): int is a supplied HTTPS provider with a fixed idempotent application/lmx read body. The return value is the status of the semantic reply. The Ambassador is deployed separately from the client on the same host; this is stated in the shared deployment profile. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding. RetryLibrary is a custom application library from the accompanying implementation example, not a native builtin or a new Message guarantee. The client count includes the import and usage, while the full shared library code is counted separately and once for the two users. The module path example/retryhelper is the build-defined name of the displayed retryhelper package; it is not an external hidden dependency. The application retains endpoint/route in read and selects two attempts with no delay. The library calls read; the remote operation remains a synchronous semantic HTTP reply, not a wait for its own mailbox.
+The `read` closure retains the service address and request path. `example/retryhelper` receives this action, a two-attempt limit and `nil` for the delay. The supplied `post` function performs a safe synchronous HTTPS read and returns its response status.
 
 [Standalone listing](examples/go/045_ambassador.go)
 
@@ -55,13 +57,15 @@ static int Ambassador(System.Func<string,string,int> post) {
 }
 ```
 
-http.post(endpoint,route): int is a supplied HTTPS provider with a fixed idempotent application/lmx read body. The return value is the status of the semantic reply. The Ambassador is deployed separately from the client on the same host; this is stated in the shared deployment profile. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding. RetryLibrary is a custom application library from the accompanying implementation example, not a native builtin or a new Message guarantee. The client count includes the import and usage, while the full shared library code is counted separately and once for the two users. The PatternHelpers namespace contains the static RetryLibrary shown alongside it; the client application includes this implementation. The application retains endpoint/route in read and selects two attempts with no delay. The library calls read; the remote operation remains a synchronous semantic HTTP reply, not a wait for its own mailbox.
+The local `Read` method retains the service address and request path. `RetryLibrary` in `PatternHelpers` calls it at most twice. The supplied `post` delegate performs a safe synchronous HTTPS read and returns its response status.
 
 [Standalone listing](examples/csharp/045_ambassador.cs)
 
 ## Comparison
 
-The synchronous contract: callbacks that complete in finite time, with retries only for status 503. All three clients use the fully displayed helper 097. Its implementation is counted separately once. The asynchronous retryPost/Polly/backoff examples from are retained separately and are not mixed with this contract. [Asynchronous counterpart](extended_comparisons/045_ambassador_async_comparision.md). The LMX implementation is shared and generic; the reference client retains the stated application profile. This does not assert equal full coverage of the standard libraries.
+All three clients use the shared component [097](097_retry_library_implementation_comparision.en.md). Each call completes synchronously; only status 503 permits a retry. The complete component is shown and counted separately once.
+
+A later reply message is covered by the [asynchronous example](extended_comparisons/045_ambassador_async_comparision.md).
 
 ## Separate extended contract
 

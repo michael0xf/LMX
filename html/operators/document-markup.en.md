@@ -397,6 +397,13 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   Calling `run` yields a `ezxml_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  a wrapper for ezxml_parse_fd that accepts a file name
+
+  </details>
+
   **C implementation:** [ezxml.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-656)
 
   Source: [ezxml.c:655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L655) · [ezxml.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L67)
@@ -433,6 +440,13 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   document\markup\ezxml\ezxml_parse_str(input_s input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  parse the given xml string and return an ezxml structure
+
+  </details>
+
   **C implementation:** [ezxml.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-470)
 
   Source: [ezxml.c:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L469) · [ezxml.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L56)
@@ -450,6 +464,13 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   document\markup\gumbo\gumbo_parse(input_buffer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This doesn't support buffers longer than 4 gigabytes.
+
+  </details>
 
   **C implementation:** [parser.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4066)
 
@@ -505,6 +526,19 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
   ```lm2
   document\markup\md4c\md_parse(input_text input_size input_parser input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Zero is returned on success. If a runtime error occurs (e.g. a memory
+  fails), -1 is returned. If the processing is aborted due any callback
+  returning non-zero, the return value of the callback is returned.
+
+  *****************
+  **  Public API  ***
+  ******************
+
+  </details>
 
   **C implementation:** [md4c.c:7339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=en#line-7339)
 
@@ -1991,6 +2025,13 @@ Line numbering starts at one. The current line after the closing tag is 3.
   document\markup\ezxml\ezxml_attr(input_xml input_attr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  returns the value of the requested tag attribute or NULL if not found
+
+  </details>
+
   **C implementation:** [ezxml.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-76)
 
   Source: [ezxml.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L75) · [ezxml.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L93)
@@ -2042,6 +2083,13 @@ Line numbering starts at one. The current line after the closing tag is 3.
   document\markup\ezxml\ezxml_error(input_xml)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  return parser error message or empty string if none
+
+  </details>
+
   **C implementation:** [ezxml.c:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-827)
 
   Source: [ezxml.c:826](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.c#L826) · [ezxml.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/ezxml/ezxml.h#L115)
@@ -2059,6 +2107,13 @@ Line numbering starts at one. The current line after the closing tag is 3.
   ```lm2
   document\markup\ezxml\ezxml_free(input_xml)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  free the memory allocated for the ezxml structure
+
+  </details>
 
   **C implementation:** [ezxml.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-784)
 
@@ -2091,6 +2146,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
   ```lm2
   document\markup\ezxml\ezxml_idx(input_xml input_idx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  returns the Nth tag with the same name in the same subsection or NULL if not
+  found
+
+  </details>
 
   **C implementation:** [ezxml.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-69)
 
@@ -2145,6 +2208,14 @@ Line numbering starts at one. The current line after the closing tag is 3.
   ```lm2
   document\markup\ezxml\ezxml_pi(input_xml input_target)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  returns a null terminated array of processing instructions for the given
+  target
+
+  </details>
 
   **C implementation:** [ezxml.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=en#line-124)
 
@@ -2255,6 +2326,25 @@ Line numbering starts at one. The current line after the closing tag is 3.
   ```lm2
   document\markup\md4c\md_html(input_input input_input_size input_process_output input_userdata input_parser_flags input_renderer_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note only contents of   tag is generated. Caller must generate
+  HTML header/footer manually before/after calling md_html().
+
+  Params input and input_size specify the Markdown input.
+  Callback process_output() gets called with chunks of HTML output.
+  (Typical implementation may just output the bytes to a file or append to
+  some buffer).
+  Param userdata is just propagated back to process_output() callback.
+  Param parser_flags are flags from md4c.h propagated to md_parse().
+  Param render_flags is bitmask of MD_HTML_FLAG_xxxx.
+
+  Returns -1 on error (if md_parse() fails.)
+  Returns 0 on success.
+
+  </details>
 
   **C implementation:** [md4c-html.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=en#line-618)
 
@@ -2415,13 +2505,20 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
 - [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
-  Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer. Instead, we provide this helper function that clients can use to rename SVG tags as appropriate. Returns the case-normalized SVG tagname if a replacement is found, or NULL if no normalization is called for. The return value is static data and owned by the library.
+  Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer.
 
   **Call shape [`gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68634):**
 
   ```lm2
   document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer. Instead, we provide this helper function that clients can use to rename SVG tags as appropriate. Returns the case-normalized SVG tagname if a replacement is found, or NULL if no normalization is called for. The return value is static data and owned by the library.
+
+  </details>
 
   **C implementation:** [parser.c:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-1671)
 

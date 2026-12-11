@@ -44,6 +44,17 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #htmlNewParserCtxt и #htmlCtxtReadFile.
+
+  Кодировка, отличная от NULL, переопределяет объявления кодировки в документе.
+
+  Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5322)
 
   Источник: [HTMLparser.c:5307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5307) · [HTMLparser.h:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L162)
@@ -63,6 +74,13 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #htmlNewParserCtxt и #htmlCtxtReadMemory.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:4681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4681)
 
@@ -84,6 +102,13 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте context синтаксического анализатора для использования parser HTML в режиме push.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5218)
 
   Источник: [HTMLparser.c:5205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5205) · [HTMLparser.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L193)
@@ -101,6 +126,13 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCtxtReset(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  То же, что #xmlCtxtReset.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:5491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5491)
 
@@ -122,6 +154,15 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  поскольку: 2.14.0
+
+  В более старых версиях вы можете использовать #htmlCtxtUseOptions.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5567)
 
   Источник: [HTMLparser.c:5553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5553) · [HTMLparser.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L301)
@@ -141,6 +182,22 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #htmlCtxtSetOptions.
+
+  - HTML_PARSE_NODEFDTD
+  - HTML_PARSE_NOERROR
+  - HTML_PARSE_NOWARNING
+  - HTML_PARSE_NOIMPLIED
+  - HTML_PARSE_COMPACT
+  - HTML_PARSE_HUGE
+  - HTML_PARSE_IGNORE_ENC
+  - HTML_PARSE_BIG_LINES
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5593)
 
@@ -180,6 +237,19 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlNewParserCtxt()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно использовать для анализа документов HTML в деревья DOM с такими function, как #xmlCtxtReadFile или #xmlCtxtReadMemory.
+
+  См. #htmlCtxtUseOptions для опций синтаксического анализатора.
+
+  См. #xmlCtxtSetErrorHandler для расширенной обработки ошибок.
+
+  См. #htmlNewSAXParserCtxt для пользовательских parser SAX.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:4603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4603)
 
   Источник: [HTMLparser.c:4588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L4588) · [HTMLparser.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L141)
@@ -199,6 +269,18 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  поскольку: 2.11.0
+
+  Если вы хотите поддерживать более старые версии, лучше всего вызвать
+  #htmlNewParserCtxt и установите `ctxt->sax` с присвоением структуры.
+
+  См. также #htmlNewParserCtxt.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:4624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4624)
 
@@ -323,6 +405,13 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5622)
 
   Источник: [HTMLparser.c:5612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5612) · [HTMLparser.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L334)
@@ -342,6 +431,13 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #htmlCtxtUseOptions.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:5850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5850)
 
@@ -363,6 +459,15 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #htmlCtxtUseOptions.
+
+  обратите внимание, что file descriptor не будет закрыт при освобождении или сбросе context.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5950)
 
   Источник: [HTMLparser.c:5934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5934) · [HTMLparser.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L355)
@@ -382,6 +487,13 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #htmlCtxtUseOptions.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:5882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5882)
 
@@ -403,6 +515,13 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #htmlCtxtUseOptions.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5983)
 
   Источник: [HTMLparser.c:5968](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5968) · [HTMLparser.h:361](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L361)
@@ -422,6 +541,13 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #htmlCtxtUseOptions.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:5915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5915)
 
@@ -443,6 +569,20 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предполагается, что context синтаксического анализатора был инициализирован с помощью
+  #htmlCreatePushParserCtxt.
+
+  Последний чанк, который часто бывает пустым, должен быть помечен flag `terminate`. При использовании callback SAX по умолчанию результирующий документ будет доступен в `ctxt->myDoc`. Этот pointer не будет освобожден библиотекой.
+
+  Если документ имеет неправильный формат, для `ctxt->myDoc` устанавливается значение NULL.
+
+  Поскольку 2.14.0, #xmlCtxtGetDocument можно использовать для получения результирующего документа.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5157)
 
   Источник: [HTMLparser.c:5134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5134) · [HTMLparser.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L204)
@@ -462,6 +602,15 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlParseDoc(input_cur input_encoding)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #htmlReadDoc.
+
+  Эта function использует устаревшие параметры глобального синтаксического анализатора.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:5302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5302)
 
@@ -500,6 +649,13 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlParseElement(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:4307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4307)
 
@@ -553,6 +709,13 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #htmlCtxtReadDoc.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5666)
 
   Источник: [HTMLparser.c:5653](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5653) · [HTMLparser.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L307)
@@ -572,6 +735,15 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  обратите внимание, что file descriptor не будет закрыт при освобождении или сбросе context.
+
+  Подробнее см. #htmlCtxtReadFd.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:5778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5778)
 
@@ -593,6 +765,13 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlReadFile(input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #htmlCtxtReadFile.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5701)
 
   Источник: [HTMLparser.c:5689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5689) · [HTMLparser.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L312)
@@ -612,6 +791,13 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #htmlCtxtReadIO.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:5814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5814)
 
@@ -633,6 +819,13 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подробнее см. #htmlCtxtReadMemory.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5736)
 
   Источник: [HTMLparser.c:5722](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5722) · [HTMLparser.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L316)
@@ -653,6 +846,13 @@ HTML разбирают целиком или порциями через кон
   document\html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #htmlNewSAXParserCtxt и #htmlCtxtReadDoc.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5265)
 
   Источник: [HTMLparser.c:5249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5249) · [HTMLparser.h:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L154)
@@ -672,6 +872,13 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #htmlNewSAXParserCtxt и #htmlCtxtReadFile.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:5366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5366)
 
@@ -713,6 +920,19 @@ HTML разбирают целиком или порциями через кон
   document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эти данные закодированы во входной кодировке
+
+  Вставляет заданные данные во input stream, готовые к анализу, но не вызывает никакой дополнительной обработки входных данных. Это полезно, чтобы позволить callback Hubub добавлять вычисленные данные к входным данным.
+
+  Вставьте фрагмент данных во input stream parser шума.
+
+  Вставляет заданные данные во input stream, готовые к анализу, но не вызывает никакой дополнительной обработки входных данных. Это полезно, чтобы позволить callback Hubub добавлять вычисленные данные к входным данным.
+
+  </details>
+
   **Реализация C:** [parser.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-218)
 
   Источник: [parser.c:206](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/src/parser.c#L206) · [parser.h:82](https://github.com/netsurf-browser/libhubbub/blob/68989e60c786f1ee490db95c44769c368d135262/include/hubbub/parser.h#L82)
@@ -732,6 +952,13 @@ HTML разбирают целиком или порциями через кон
   ```lm2
   document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Передать фрагмент данных в анализатор шума для анализа.
+
+  </details>
 
   **Реализация C:** [parser.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-235)
 
@@ -795,6 +1022,13 @@ FinishParagraph:
   document\html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1438)
 
   Источник: [HTMLparser.c:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1424) · [HTMLparser.h:126](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L126)
@@ -848,6 +1082,13 @@ FinishParagraph:
   document\html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: поддерживает только HTML 4.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2053)
 
   Источник: [HTMLparser.c:2036](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L2036) · [HTMLparser.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L181)
@@ -867,6 +1108,15 @@ FinishParagraph:
   ```lm2
   document\html\libxml2\htmlEntityLookup(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: поддерживает только HTML 4.
+
+  TODO: , линейное сканирование действительно уродливо, действительно нужна hash table.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1894)
 
@@ -900,6 +1150,15 @@ FinishParagraph:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: поддерживает только HTML 4.
+
+  TODO: , линейное сканирование действительно уродливо, действительно нужна hash table.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1925)
 
   Источник: [HTMLparser.c:1914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1914) · [HTMLparser.h:118](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L118)
@@ -920,6 +1179,13 @@ FinishParagraph:
   document\html\libxml2\htmlHandleOmittedElem(input_val)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте HTML_PARSE_NOIMPLIED
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:5415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5415)
 
   Источник: [HTMLparser.c:5405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L5405) · [HTMLparser.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L190)
@@ -937,6 +1203,13 @@ FinishParagraph:
   ```lm2
   document\html\libxml2\htmlInitAutoClose()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: это недопустимо.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1245)
 
@@ -958,6 +1231,13 @@ FinishParagraph:
   document\html\libxml2\htmlIsAutoClosed(input_doc input_elem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1464)
 
   Источник: [HTMLparser.c:1452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1452) · [HTMLparser.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L122)
@@ -977,6 +1257,13 @@ FinishParagraph:
   ```lm2
   document\html\libxml2\htmlIsScriptAttribute(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: поддерживает только HTML 4.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1568)
 
@@ -1046,6 +1333,13 @@ FinishParagraph:
   document\html\libxml2\htmlTagLookup(input_tag)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: поддерживает только HTML 4.
+
+  </details>
+
   **Реализация C:** [HTMLparser.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1265)
 
   Источник: [HTMLparser.c:1256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLparser.c#L1256) · [HTMLparser.h:112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLparser.h#L112)
@@ -1066,6 +1360,13 @@ FinishParagraph:
   ```lm2
   document\html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [HTMLparser.c:1952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1952)
 
@@ -1129,6 +1430,18 @@ FinishParagraph:
   document\html\libxml2\htmlDocDump(input_f input_cur)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использует кодировку документа. Если документ не имеет кодировки, будут использоваться ASCII с именованными символьными объектами HTML 4.0 . Это неэффективно по сравнению с UTF-8  и может быть изменено в будущей версии.
+
+  Включает "formatting" безоговорочно, что обычно нежелательно.
+
+  Использование этой function DISCOURAGED в пользу
+  #htmlNodeDumpFileFormat.
+
+  </details>
+
   **Реализация C:** [HTMLtree.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1205)
 
   Источник: [HTMLtree.c:1186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1186) · [HTMLtree.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L75)
@@ -1164,6 +1477,13 @@ FinishParagraph:
   ```lm2
   document\html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использует кодировку документа. Если документ не имеет кодировки, будут использоваться ASCII с именованными символьными объектами HTML 4.0 . Это неэффективно по сравнению с UTF-8  и может быть изменено в будущей версии.
+
+  </details>
 
   **Реализация C:** [HTMLtree.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-602)
 
@@ -1283,6 +1603,16 @@ FinishParagraph:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  То же, что #htmlSaveFileFormat, где для `encoding` установлено значение NULL, а для `format` установлено значение 1, что обычно нежелательно.
+
+  Использование этой function DISCOURAGED в пользу
+  #htmlSaveFileFormat.
+
+  </details>
+
   **Реализация C:** [HTMLtree.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1243)
 
   Источник: [HTMLtree.c:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1229) · [HTMLtree.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L59)
@@ -1303,6 +1633,13 @@ FinishParagraph:
   document\html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  То же, что #htmlSaveFileFormat с `format`, установленным на 1, что обычно нежелательно. Также посмотрите предупреждения там. Использование этой function — DISCOURAGED в пользу #htmlSaveFileFormat.
+
+  </details>
+
   **Реализация C:** [HTMLtree.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1308)
 
   Источник: [HTMLtree.c:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L1295) · [HTMLtree.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L62)
@@ -1322,6 +1659,17 @@ FinishParagraph:
   ```lm2
   document\html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `filename` равен `"-"`, используется стандартный вывод. Это потенциально небезопасно и может быть изменено в будущей версии.
+
+  Если кодировка NULL, ASCII , то будут использоваться именованные символы HTML 4.0 . Это неэффективно по сравнению с UTF-8  и может быть изменено в будущей версии.
+
+  Устанавливает или обновляет метатеги, содержащие кодировку символов.
+
+  </details>
 
   **Реализация C:** [HTMLtree.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1266)
 
@@ -1348,6 +1696,13 @@ FinishParagraph:
   ```lm2
   document\html\libxml2\htmlDefaultSAXHandlerInit()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function не используется. Вызовите #xmlInitParser, чтобы инициализировать библиотеку.
+
+  </details>
 
   **Реализация C:** [SAX2.c:2838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2838)
 
@@ -1381,6 +1736,13 @@ FinishParagraph:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенная string указывает на содержимое атрибута и может содержать конечный мусор. Его следует скопировать перед изменением или освобождением узлов.
+
+  </details>
+
   **Реализация C:** [HTMLtree.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-264)
 
   Источник: [HTMLtree.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L253) · [HTMLtree.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L44)
@@ -1400,6 +1762,13 @@ FinishParagraph:
   ```lm2
   document\html\libxml2\htmlIsBooleanAttr(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [HTMLtree.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-361)
 
@@ -1461,6 +1830,13 @@ FinishParagraph:
   document\html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Это не изменит кодировку содержимого документа.
+
+  </details>
+
   **Реализация C:** [HTMLtree.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-299)
 
   Источник: [HTMLtree.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/HTMLtree.c#L288) · [HTMLtree.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/HTMLtree.h#L46)
@@ -1480,6 +1856,13 @@ FinishParagraph:
   ```lm2
   document\html\libhubbub\hubbub_error_to_string(input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразование error code гомона в string
+
+  </details>
 
   **Реализация C:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 

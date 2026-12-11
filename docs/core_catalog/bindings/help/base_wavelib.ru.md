@@ -389,6 +389,8 @@ math\transform\wavelib\dwt2(input_wt input_inp)
 <a id="method-capi_f17cead4809255ae"></a>
 ## `fft_init`
 
+hsfft.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -402,11 +404,6 @@ math\transform\wavelib\dwt2(input_wt input_inp)
 fft_object fft_init ( int N , int sgn )
 ```
 
-hsfft.c
-
-Создано: апрель 14, 2013
-Автор: Рафат Хусейн
-
 **Нативный результат:** `fft_object`.
 
 **Форма вызова [`fft_init`](../math.lm2#L41403):**
@@ -414,6 +411,14 @@ hsfft.c
 ```lm2
 math\transform\wavelib\fft_init(input_N input_sgn)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создано: апрель 14, 2013
+Автор: Рафат Хусейн
+
+</details>
 
 **Реализация C:** [hsfft.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=ru#line-11)
 
@@ -424,6 +429,8 @@ math\transform\wavelib\fft_init(input_N input_sgn)
 
 <a id="method-capi_f9816f5992956126"></a>
 ## `fft_real_init`
+
+реальный.с
 
 ### Аргументы
 
@@ -438,11 +445,6 @@ math\transform\wavelib\fft_init(input_N input_sgn)
 fft_real_object fft_real_init ( int N , int sgn )
 ```
 
-реальный.с
-
-Создано: апрель 20, 2013
-Автор: Рафат Хусейн
-
 **Нативный результат:** `fft_real_object`.
 
 **Форма вызова [`fft_real_init`](../math.lm2#L41415):**
@@ -450,6 +452,14 @@ fft_real_object fft_real_init ( int N , int sgn )
 ```lm2
 math\transform\wavelib\fft_real_init(input_N input_sgn)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создано: апрель 20, 2013
+Автор: Рафат Хусейн
+
+</details>
 
 **Реализация C:** [real.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=ru#line-10)
 

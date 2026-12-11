@@ -31,6 +31,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_99508543c44899a0"></a>
 ## `kfc_cleanup`
 
+free all cached objects
+
 ### Arguments
 
 No arguments.
@@ -38,8 +40,6 @@ No arguments.
 ```c
 void KISS_FFT_API kfc_cleanup ( void )
 ```
-
-free all cached objects
 
 **Native result:** `void`.
 
@@ -59,6 +59,8 @@ Source: [kfc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_efbe456a765fdfa1"></a>
 ## `kfc_fft`
 
+forward complex FFT
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -70,8 +72,6 @@ Source: [kfc.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 void KISS_FFT_API kfc_fft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
 ```
-
-forward complex FFT
 
 **Native result:** `void`.
 
@@ -91,6 +91,8 @@ Source: [kfc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_4d486dcd91cde067"></a>
 ## `kfc_ifft`
 
+reverse complex FFT
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -102,8 +104,6 @@ Source: [kfc.h:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 ```c
 void KISS_FFT_API kfc_ifft ( int nfft , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
 ```
-
-reverse complex FFT
 
 **Native result:** `void`.
 
@@ -123,6 +123,8 @@ Source: [kfc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 <a id="method-capi_fe71bec71a4ba0fb"></a>
 ## `kiss_fft`
 
+kiss_fft(cfg,in_out_buf)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -135,7 +137,16 @@ Source: [kfc.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba67
 void KISS_FFT_API kiss_fft ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
 ```
 
-kiss_fft(cfg,in_out_buf)
+**Native result:** `void`.
+
+**Call shape [`kiss_fft`](../math.lm2#L40443):**
+
+```lm2
+math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Perform an FFT on a complex input buffer.
 for a forward FFT,
@@ -144,13 +155,7 @@ fout will be   F[0] , F[1] , ... ,F[nfft-1]
 Note that each element is complex and can be accessed like
 f[k].r and f[k].i
 
-**Native result:** `void`.
-
-**Call shape [`kiss_fft`](../math.lm2#L40443):**
-
-```lm2
-math\transform\kissfft\kiss_fft(input_cfg input_fin input_fout)
-```
+</details>
 
 **C implementation:** [kiss_fft.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-397)
 
@@ -161,6 +166,8 @@ Source: [kiss_fft.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 
 <a id="method-capi_8318dc5908d4364d"></a>
 ## `kiss_fft_alloc`
+
+kiss_fft_alloc
 
 ### Arguments
 
@@ -177,7 +184,16 @@ Source: [kiss_fft.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 kiss_fft_cfg KISS_FFT_API kiss_fft_alloc ( int nfft , int inverse_fft , void * mem , size_t * lenmem )
 ```
 
-kiss_fft_alloc
+**Native result:** `kiss_fft_cfg`.
+
+**Call shape [`kiss_fft_alloc`](../math.lm2#L40392):**
+
+```lm2
+math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Initialize a FFT (or IFFT) algorithm's cfg/state buffer.
 
@@ -203,13 +219,7 @@ User-callable function to allocate all necessary storage space for the fft.
 The return value is a contiguous block of memory, allocated with malloc.  As such,
 It can be freed with free(), rather than a kiss_fft-specific function.
 
-**Native result:** `kiss_fft_cfg`.
-
-**Call shape [`kiss_fft_alloc`](../math.lm2#L40392):**
-
-```lm2
-math\transform\kissfft\kiss_fft_alloc(input_nfft input_inverse_fft input_mem input_lenmem)
-```
+</details>
 
 **C implementation:** [kiss_fft.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fft.c&lang=en#line-337)
 
@@ -221,6 +231,8 @@ Source: [kiss_fft.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_6b5e51bf4cb6ae9f"></a>
 ## `kiss_fft_cleanup`
 
+Cleans up some memory that gets managed internally. Not necessary to call, but it might clean up your compiler output to call this before you exit.
+
 ### Arguments
 
 No arguments.
@@ -228,8 +240,6 @@ No arguments.
 ```c
 void KISS_FFT_API kiss_fft_cleanup ( void )
 ```
-
-Cleans up some memory that gets managed internally. Not necessary to call, but it might clean up your compiler output to call this before you exit.
 
 **Native result:** `void`.
 
@@ -249,6 +259,8 @@ Source: [kiss_fft.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_4488a19c73e22051"></a>
 ## `kiss_fft_next_fast_size`
 
+Returns the smallest integer k, such that k>=n and k has only "fast" factors (2,3,5)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -260,8 +272,6 @@ Source: [kiss_fft.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 int KISS_FFT_API kiss_fft_next_fast_size ( int n )
 ```
-
-Returns the smallest integer k, such that k>=n and k has only "fast" factors (2,3,5)
 
 **Native result:** `int`.
 
@@ -289,6 +299,8 @@ Source: [kiss_fft.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_55a4d7c587d73fca"></a>
 ## `kiss_fft_stride`
 
+A more generic version of the above function. It reads its input from every Nth sample.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -301,8 +313,6 @@ Source: [kiss_fft.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 void KISS_FFT_API kiss_fft_stride ( kiss_fft_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout , int fin_stride )
 ```
-
-A more generic version of the above function. It reads its input from every Nth sample.
 
 **Native result:** `void`.
 
@@ -322,6 +332,8 @@ Source: [kiss_fft.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_c4861bb39d1b570d"></a>
 ## `kiss_fftnd`
 
+This works by tackling one dimension at a time.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -334,7 +346,16 @@ Source: [kiss_fft.h:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 void KISS_FFT_API kiss_fftnd ( kiss_fftnd_cfg cfg , const kiss_fft_cpx * fin , kiss_fft_cpx * fout )
 ```
 
-This works by tackling one dimension at a time.
+**Native result:** `void`.
+
+**Call shape [`kiss_fftnd`](../math.lm2#L40473):**
+
+```lm2
+math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 In effect,
 Each stage starts out by reshaping the matrix into a DixSi 2d matrix.
@@ -394,13 +415,7 @@ stage's output (DC term) is
 sum( [ sum(ap) sum(bp) sum(cp) sum(dp) ] )
 , i.e. the summation of all 24 input elements.
 
-**Native result:** `void`.
-
-**Call shape [`kiss_fftnd`](../math.lm2#L40473):**
-
-```lm2
-math\transform\kissfft\kiss_fftnd(input_cfg input_fin input_fout)
-```
+</details>
 
 **C implementation:** [kiss_fftnd.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftnd.c&lang=en#line-156)
 
@@ -446,6 +461,8 @@ Source: [kiss_fftnd.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_4ca8e1bfccf3006f"></a>
 ## `kiss_fftndr`
 
+dims[0] must be even
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -458,10 +475,6 @@ Source: [kiss_fftnd.h:20](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 void KISS_FFT_API kiss_fftndr ( kiss_fftndr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
 ```
 
-dims[0] must be even
-
-If you don't care to allocate space, use mem = lenmem = NULL
-
 **Native result:** `void`.
 
 **Call shape [`kiss_fftndr`](../math.lm2#L40502):**
@@ -469,6 +482,13 @@ If you don't care to allocate space, use mem = lenmem = NULL
 ```lm2
 math\transform\kissfft\kiss_fftndr(input_cfg input_timedata input_freqdata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If you don't care to allocate space, use mem = lenmem = NULL
+
+</details>
 
 **C implementation:** [kiss_fftndr.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftndr.c&lang=en#line-74)
 
@@ -514,6 +534,8 @@ Source: [kiss_fftndr.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_4214401cc8fa50ce"></a>
 ## `kiss_fftndri`
 
+input timedata has dims[0] X dims[1] X ... X dims[ndims-1] scalar points output freqdata has dims[0] X dims[1] X ... X dims[ndims-1]/2+1 complex points
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -525,8 +547,6 @@ Source: [kiss_fftndr.h:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 void KISS_FFT_API kiss_fftndri ( kiss_fftndr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
 ```
-
-input timedata has dims[0] X dims[1] X ... X dims[ndims-1] scalar points output freqdata has dims[0] X dims[1] X ... X dims[ndims-1]/2+1 complex points
 
 **Native result:** `void`.
 
@@ -546,6 +566,8 @@ Source: [kiss_fftndr.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_a3e765d3dfc10e81"></a>
 ## `kiss_fftr`
 
+nfft must be even
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -558,10 +580,6 @@ Source: [kiss_fftndr.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 void KISS_FFT_API kiss_fftr ( kiss_fftr_cfg cfg , const kiss_fft_scalar * timedata , kiss_fft_cpx * freqdata )
 ```
 
-nfft must be even
-
-If you don't care to allocate space, use mem = lenmem = NULL
-
 **Native result:** `void`.
 
 **Call shape [`kiss_fftr`](../math.lm2#L40530):**
@@ -569,6 +587,13 @@ If you don't care to allocate space, use mem = lenmem = NULL
 ```lm2
 math\transform\kissfft\kiss_fftr(input_cfg input_timedata input_freqdata)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If you don't care to allocate space, use mem = lenmem = NULL
+
+</details>
 
 **C implementation:** [kiss_fftr.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkissfft%2Fkiss_fftr.c&lang=en#line-63)
 
@@ -613,6 +638,8 @@ Source: [kiss_fftr.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_f184bbf783bbdf1e"></a>
 ## `kiss_fftri`
 
+input timedata has nfft scalar points output freqdata has nfft/2+1 complex points
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -624,8 +651,6 @@ Source: [kiss_fftr.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 void KISS_FFT_API kiss_fftri ( kiss_fftr_cfg cfg , const kiss_fft_cpx * freqdata , kiss_fft_scalar * timedata )
 ```
-
-input timedata has nfft scalar points output freqdata has nfft/2+1 complex points
 
 **Native result:** `void`.
 

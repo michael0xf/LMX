@@ -51,6 +51,34 @@ Reading returns data and the length actually received; handle end of input and e
   io\sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function reads up to `size` bytes from `offset` position in the data
+  source to the area pointed at by `ptr`. This function may read less bytes
+  than requested.
+
+  This function returns as quickly as possible; it does not wait for the read
+  to complete. On a successful return, this work will continue in the
+  background. If the work begins, even failure is asynchronous: a failing
+  return value from this function only means the work couldn't start at all.
+
+  `ptr` must remain available until the work is done, and may be accessed by
+  the system at any time until then. Do not allocate it on the stack, as this
+  might take longer than the life of the calling function to complete!
+
+  An SDL_AsyncIOQueue must be specified. The newly-created task will be added
+  to it when it completes its work.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WriteAsyncIO
+  sa: SDL_CreateAsyncIOQueue
+
+  </details>
+
   **C implementation:** [SDL_asyncio.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-143)
 
   Source: [SDL_asyncio.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L243) · [SDL_asyncio.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L279)
@@ -71,6 +99,30 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\sdl\ReadIO(input_context input_ptr input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function reads up `size` bytes from the data source to the area
+  pointed at by `ptr`. This function may read less bytes than requested.
+
+  This function will return zero when the data stream is completely read, and
+  SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If zero is returned and
+  the stream is not at EOF, SDL_GetIOStatus() will return a different error
+  value and SDL_GetError() will offer a human-readable message.
+
+  A request for zero bytes on a valid stream will return zero immediately
+  without accessing the stream, so the stream status (EOF, err, etc) will not
+  change.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WriteIO
+  sa: SDL_GetIOStatus
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1438)
 
@@ -93,6 +145,23 @@ Reading returns data and the length actually received; handle end of input and e
   io\sdl\ReadS16BE(input_src input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1602)
 
   Source: [SDL_iostream.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L906) · [SDL_iostream.h:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L927)
@@ -113,6 +182,23 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\sdl\ReadS16LE(input_src input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1583)
 
@@ -135,6 +221,23 @@ Reading returns data and the length actually received; handle end of input and e
   io\sdl\ReadS32BE(input_src input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1640)
 
   Source: [SDL_iostream.h:998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L998) · [SDL_iostream.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1019)
@@ -155,6 +258,23 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\sdl\ReadS32LE(input_src input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1621)
 
@@ -177,6 +297,23 @@ Reading returns data and the length actually received; handle end of input and e
   io\sdl\ReadS64BE(input_src input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1678)
 
   Source: [SDL_iostream.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1090) · [SDL_iostream.h:1111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1111)
@@ -197,6 +334,23 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\sdl\ReadS64LE(input_src input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1659)
 
@@ -233,6 +387,20 @@ Reading returns data and the length actually received; handle end of input and e
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1555)
 
   Source: [SDL_iostream.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L818) · [SDL_iostream.h:835](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L835)
@@ -253,6 +421,23 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\sdl\ReadU16BE(input_src input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1588)
 
@@ -275,6 +460,23 @@ Reading returns data and the length actually received; handle end of input and e
   io\sdl\ReadU16LE(input_src input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1569)
 
   Source: [SDL_iostream.h:837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L837) · [SDL_iostream.h:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L858)
@@ -295,6 +497,23 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\sdl\ReadU32BE(input_src input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1626)
 
@@ -317,6 +536,23 @@ Reading returns data and the length actually received; handle end of input and e
   io\sdl\ReadU32LE(input_src input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1607)
 
   Source: [SDL_iostream.h:929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L929) · [SDL_iostream.h:950](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L950)
@@ -337,6 +573,23 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\sdl\ReadU64BE(input_src input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1664)
 
@@ -359,6 +612,23 @@ Reading returns data and the length actually received; handle end of input and e
   io\sdl\ReadU64LE(input_src input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the data returned will be in
+  the native byte order.
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1645)
 
   Source: [SDL_iostream.h:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1021) · [SDL_iostream.h:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1042)
@@ -379,6 +649,22 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\sdl\ReadU8(input_src input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will return false when the data stream is completely read,
+  and SDL_GetIOStatus() will return SDL_IO_STATUS_EOF. If false is returned
+  and the stream is not at EOF, SDL_GetIOStatus() will return a different
+  error value and SDL_GetError() will offer a human-readable message.
+
+  Functions for dynamically reading and writing endian-specific values
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1541)
 
@@ -427,6 +713,22 @@ Writing sends prepared data and reports how much of the operation completed.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function makes sure that any buffered data is written to the stream.
+  Normally this isn't necessary but if the stream is a pipe or socket it
+  guarantees that any pending data is sent.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenIO
+  sa: SDL_WriteIO
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1519)
 
   Source: [SDL_iostream.h:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L683) · [SDL_iostream.h:701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L701)
@@ -447,6 +749,33 @@ Writing sends prepared data and reports how much of the operation completed.
   ```lm2
   io\sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function writes `size` bytes from `offset` position in the data source
+  to the area pointed at by `ptr`.
+
+  This function returns as quickly as possible; it does not wait for the
+  write to complete. On a successful return, this work will continue in the
+  background. If the work begins, even failure is asynchronous: a failing
+  return value from this function only means the work couldn't start at all.
+
+  `ptr` must remain available until the work is done, and may be accessed by
+  the system at any time until then. Do not allocate it on the stack, as this
+  might take longer than the life of the calling function to complete!
+
+  An SDL_AsyncIOQueue must be specified. The newly-created task will be added
+  to it when it completes its work.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ReadAsyncIO
+  sa: SDL_CreateAsyncIOQueue
+
+  </details>
 
   **C implementation:** [SDL_asyncio.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-148)
 
@@ -469,6 +798,36 @@ Writing sends prepared data and reports how much of the operation completed.
   io\sdl\WriteIO(input_context input_ptr input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function writes exactly `size` bytes from the area pointed at by `ptr`
+  to the stream. If this fails for any reason, it'll return less than `size`
+  to demonstrate how far the write progressed. On success, it returns `size`.
+
+  On error, this function still attempts to write as much as possible, so it
+  might return a positive value less than the requested write size.
+
+  The caller can use SDL_GetIOStatus() to determine if the problem is
+  recoverable, such as a non-blocking write that can simply be retried later,
+  or a fatal error.
+
+  A request for zero bytes on a valid stream will return zero immediately
+  without accessing the stream, so the stream status (EOF, err, etc) will not
+  change.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_IOprintf
+  sa: SDL_ReadIO
+  sa: SDL_SeekIO
+  sa: SDL_FlushIO
+  sa: SDL_GetIOStatus
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1461)
 
   Source: [SDL_iostream.h:606](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L606) · [SDL_iostream.h:640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L640)
@@ -489,6 +848,18 @@ Writing sends prepared data and reports how much of the operation completed.
   ```lm2
   io\sdl\WriteS16BE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in big-endian format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1710)
 
@@ -511,6 +882,19 @@ Writing sends prepared data and reports how much of the operation completed.
   io\sdl\WriteS16LE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in little-endian
+  format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1699)
 
   Source: [SDL_iostream.h:1168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1168) · [SDL_iostream.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1185)
@@ -531,6 +915,18 @@ Writing sends prepared data and reports how much of the operation completed.
   ```lm2
   io\sdl\WriteS32BE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in big-endian format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1732)
 
@@ -553,6 +949,19 @@ Writing sends prepared data and reports how much of the operation completed.
   io\sdl\WriteS32LE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in little-endian
+  format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1721)
 
   Source: [SDL_iostream.h:1242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1242) · [SDL_iostream.h:1259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1259)
@@ -573,6 +982,18 @@ Writing sends prepared data and reports how much of the operation completed.
   ```lm2
   io\sdl\WriteS64BE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in big-endian format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1754)
 
@@ -595,6 +1016,19 @@ Writing sends prepared data and reports how much of the operation completed.
   io\sdl\WriteS64LE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in little-endian
+  format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1743)
 
   Source: [SDL_iostream.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1316) · [SDL_iostream.h:1333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1333)
@@ -615,6 +1049,15 @@ Writing sends prepared data and reports how much of the operation completed.
   ```lm2
   io\sdl\WriteS8(input_dst input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1688)
 
@@ -637,6 +1080,18 @@ Writing sends prepared data and reports how much of the operation completed.
   io\sdl\WriteU16BE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in big-endian format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1704)
 
   Source: [SDL_iostream.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1187) · [SDL_iostream.h:1203](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1203)
@@ -657,6 +1112,19 @@ Writing sends prepared data and reports how much of the operation completed.
   ```lm2
   io\sdl\WriteU16LE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in little-endian
+  format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1693)
 
@@ -679,6 +1147,18 @@ Writing sends prepared data and reports how much of the operation completed.
   io\sdl\WriteU32BE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in big-endian format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1726)
 
   Source: [SDL_iostream.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1261) · [SDL_iostream.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1277)
@@ -699,6 +1179,19 @@ Writing sends prepared data and reports how much of the operation completed.
   ```lm2
   io\sdl\WriteU32LE(input_dst input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in little-endian
+  format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1715)
 
@@ -721,6 +1214,18 @@ Writing sends prepared data and reports how much of the operation completed.
   io\sdl\WriteU64BE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in big-endian format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1748)
 
   Source: [SDL_iostream.h:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1335) · [SDL_iostream.h:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1351)
@@ -742,6 +1247,19 @@ Writing sends prepared data and reports how much of the operation completed.
   io\sdl\WriteU64LE(input_dst input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL byteswaps the data only if necessary, so the application always
+  specifies native format, and the data written will be in little-endian
+  format.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1737)
 
   Source: [SDL_iostream.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1297) · [SDL_iostream.h:1314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L1314)
@@ -762,6 +1280,15 @@ Writing sends prepared data and reports how much of the operation completed.
   ```lm2
   io\sdl\WriteU8(input_dst input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1683)
 
@@ -796,6 +1323,47 @@ Opening selects a source or destination and creates state for subsequent operati
   io\sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Closing a file is _also_ an asynchronous task! If a write failure were to
+  happen during the closing process, for example, the task results will
+  report it as usual.
+
+  Closing a file that has been written to does not guarantee the data has
+  made it to physical media; it may remain in the operating system's file
+  cache, for later writing to disk. This means that a successfully-closed
+  file can be lost if the system crashes or loses power in this small window.
+  To prevent this, call this function with the `flush` parameter set to true.
+  This will make the operation take longer, and perhaps increase system load
+  in general, but a successful result guarantees that the data has made it to
+  physical storage. Don't use this for temporary files, caches, and
+  unimportant data, and definitely use it for crucial irreplaceable files,
+  like game saves.
+
+  This function guarantees that the close will happen after any other pending
+  tasks to `asyncio`, so it's safe to open a file, start several operations,
+  close the file immediately, then check for all results later. This function
+  will not block until the tasks have completed.
+
+  Once this function returns true, `asyncio` is no longer valid, regardless
+  of any future outcomes. Any completed tasks might still contain this
+  pointer in their SDL_AsyncIOOutcome data, in case the app was using this
+  value to track information, but it should not be used again.
+
+  If this function returns false, the close wasn't started at all, and it's
+  safe to attempt to close again later.
+
+  An SDL_AsyncIOQueue must be specified. The newly-created task will be added
+  to it when it completes its work.
+
+  threadsafety: It is safe to call this function from any thread, but two
+  threads should not attempt to close the same object.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_asyncio.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-153)
 
   Source: [SDL_asyncio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L318) · [SDL_asyncio.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L365)
@@ -816,6 +1384,34 @@ Opening selects a source or destination and creates state for subsequent operati
   ```lm2
   io\sdl\CloseIO(input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL_CloseIO() closes and cleans up the SDL_IOStream stream. It releases any
+  resources used by the stream and frees the SDL_IOStream itself. This
+  returns true on success, or false if the stream failed to flush to its
+  output (e.g. to disk).
+
+  Note that if this fails to flush the stream for any reason, this function
+  reports an error, but the SDL_IOStream is still invalid once this function
+  returns.
+
+  This call flushes any buffered writes to the operating system, but there
+  are no guarantees that those writes have gone to physical media; they might
+  be in the OS's file cache, waiting to go to disk later. If it's absolutely
+  crucial that writes go to disk immediately, so they are definitely stored
+  even if the power fails before the file cache would have caught up, one
+  should call SDL_FlushIO() before closing. Note that flushing takes time and
+  makes the system and your app operate less efficiently, so do so sparingly.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenIO
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1235)
 
@@ -838,6 +1434,18 @@ Opening selects a source or destination and creates state for subsequent operati
   ```lm2
   io\sdl\GetAsyncIOSize(input_asyncio)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This call is _not_ asynchronous; it assumes that obtaining this info is a
+  non-blocking operation in most reasonable cases.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_asyncio.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-86)
 
@@ -877,6 +1485,15 @@ Opening selects a source or destination and creates state for subsequent operati
 
   An eight-byte stream is too short. A negative error result also fails this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1397)
 
   Source: [SDL_iostream.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L513) · [SDL_iostream.h:525](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L525)
@@ -897,6 +1514,29 @@ Opening selects a source or destination and creates state for subsequent operati
   ```lm2
   io\sdl\OpenIO(input_iface input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Applications do not need to use this function unless they are providing
+  their own SDL_IOStream implementation. If you just need an SDL_IOStream to
+  read/write a common data source, you should use the built-in
+  implementations in SDL, like SDL_IOFromFile() or SDL_IOFromMem(), etc.
+
+  This function makes a copy of `iface` and the caller does not need to keep
+  it around after this call.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseIO
+  sa: SDL_INIT_INTERFACE
+  sa: SDL_IOFromConstMem
+  sa: SDL_IOFromFile
+  sa: SDL_IOFromMem
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1215)
 
@@ -919,6 +1559,27 @@ Opening selects a source or destination and creates state for subsequent operati
   io\sdl\SeekIO(input_context input_offset input_whence)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function seeks to byte `offset`, relative to `whence`.
+
+  `whence` may be any of the following values:
+
+  - `SDL_IO_SEEK_SET`: seek from the beginning of data
+  - `SDL_IO_SEEK_CUR`: seek relative to current read point
+  - `SDL_IO_SEEK_END`: seek relative to the end of data
+
+  If this stream can not seek, it will return -1.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_TellIO
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1419)
 
   Source: [SDL_iostream.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L527) · [SDL_iostream.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L554)
@@ -939,6 +1600,21 @@ Opening selects a source or destination and creates state for subsequent operati
   ```lm2
   io\sdl\TellIO(input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL_TellIO is actually a wrapper function that calls the SDL_IOStream's
+  `seek` method, with an offset of 0 bytes from `SDL_IO_SEEK_CUR`, to
+  simplify application development.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SeekIO
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1433)
 
@@ -979,6 +1655,40 @@ The following methods operate on the selected family’s state and data.
   io\sdl\AsyncIOFromFile(input_file input_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `mode` string understands the following values:
+
+  - "r": Open a file for reading only. It must exist.
+  - "w": Open a file for writing only. It will create missing files or
+  truncate existing ones.
+  - "r+": Open a file for update both reading and writing. The file must
+  exist.
+  - "w+": Create an empty file for both reading and writing. If a file with
+  the same name already exists its content is erased and the file is
+  treated as a new empty file.
+
+  There is no "b" mode, as there is only "binary" style I/O, and no "a" mode
+  for appending, since you specify the position when starting a task.
+
+  This function supports Unicode filenames, but they must be encoded in UTF-8
+  format, regardless of the underlying operating system.
+
+  This call is _not_ asynchronous; it will open the file before returning,
+  under the assumption that doing so is generally a fast operation. Future
+  reads and writes to the opened file will be async, however.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseAsyncIO
+  sa: SDL_ReadAsyncIO
+  sa: SDL_WriteAsyncIO
+
+  </details>
+
   **C implementation:** [SDL_asyncio.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-46)
 
   Source: [SDL_asyncio.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L185) · [SDL_asyncio.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L224)
@@ -999,6 +1709,47 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\sdl\IOFromConstMem(input_mem input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets up an SDL_IOStream struct based on a memory area of a
+  certain size. It assumes the memory area is not writable.
+
+  Attempting to write to this SDL_IOStream stream will report an error
+  without writing to the memory buffer.
+
+  This memory buffer is not copied by the SDL_IOStream; the pointer you
+  provide must remain valid until you close the stream.
+
+  If you need to write to a memory buffer, you should use SDL_IOFromMem()
+  with a writable buffer of memory instead.
+
+  The following properties will be set at creation time by SDL:
+
+  - `SDL_PROP_IOSTREAM_MEMORY_POINTER`: this will be the `mem` parameter that
+  was passed to this function.
+  - `SDL_PROP_IOSTREAM_MEMORY_SIZE_NUMBER`: this will be the `size` parameter
+  that was passed to this function.
+
+  Additionally, the following properties are recognized:
+
+  - `SDL_PROP_IOSTREAM_MEMORY_FREE_FUNC_POINTER`: if this property is set to
+  a non-NULL value it will be interpreted as a function of SDL_free_func
+  type and called with the passed `mem` pointer when closing the stream. By
+  default it is unset, i.e., the memory will not be freed.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_IOFromMem
+  sa: SDL_CloseIO
+  sa: SDL_ReadIO
+  sa: SDL_SeekIO
+  sa: SDL_TellIO
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1065)
 
@@ -1021,6 +1772,32 @@ The following methods operate on the selected family’s state and data.
   io\sdl\IOFromDynamicMem()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This supports the following properties to provide access to the memory and
+  control over allocations:
+
+  - `SDL_PROP_IOSTREAM_DYNAMIC_MEMORY_POINTER`: a pointer to the internal
+  memory of the stream. This can be set to NULL to transfer ownership of
+  the memory to the application, which should free the memory with
+  SDL_free(). If this is done, the next operation on the stream must be
+  SDL_CloseIO().
+  - `SDL_PROP_IOSTREAM_DYNAMIC_CHUNKSIZE_NUMBER`: memory will be allocated in
+  multiples of this size, defaulting to 1024.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseIO
+  sa: SDL_ReadIO
+  sa: SDL_SeekIO
+  sa: SDL_TellIO
+  sa: SDL_WriteIO
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1182)
 
   Source: [SDL_iostream.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L383) · [SDL_iostream.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L411)
@@ -1041,6 +1818,87 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\sdl\IOFromFile(input_file input_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `mode` string is treated roughly the same as in a call to the C
+  library's fopen(), even if SDL doesn't happen to use fopen() behind the
+  scenes.
+
+  Available `mode` strings:
+
+  - "r": Open a file for reading. The file must exist.
+  - "w": Create an empty file for writing. If a file with the same name
+  already exists its content is erased and the file is treated as a new
+  empty file.
+  - "wx": Create an empty file for writing. If a file with the same name
+  already exists, the call fails.
+  - "a": Append to a file. Writing operations append data at the end of the
+  file. The file is created if it does not exist.
+  - "r+": Open a file for update both reading and writing. The file must
+  exist.
+  - "w+": Create an empty file for both reading and writing. If a file with
+  the same name already exists its content is erased and the file is
+  treated as a new empty file.
+  - "w+x": Create an empty file for both reading and writing. If a file with
+  the same name already exists, the call fails.
+  - "a+": Open a file for reading and appending. All writing operations are
+  performed at the end of the file, protecting the previous content to be
+  overwritten. You can reposition (fseek, rewind) the internal pointer to
+  anywhere in the file for reading, but writing operations will move it
+  back to the end of file. The file is created if it does not exist.
+
+  **NOTE**: In order to open a file as a binary file, a "b" character has to
+  be included in the `mode` string. This additional "b" character can either
+  be appended at the end of the string (thus making the following compound
+  modes: "rb", "wb", "ab", "r+b", "w+b", "a+b") or be inserted between the
+  letter and the "+" sign for the mixed modes ("rb+", "wb+", "ab+").
+  Additional characters may follow the sequence, although they should have no
+  effect. For example, "t" is sometimes appended to make explicit the file is
+  a text file.
+
+  This function supports Unicode filenames, but they must be encoded in UTF-8
+  format, regardless of the underlying operating system.
+
+  In Android, SDL_IOFromFile() can be used to open content:// URIs. As a
+  fallback, SDL_IOFromFile() will transparently open a matching filename in
+  the app's `assets`.
+
+  Closing the SDL_IOStream will close SDL's internal file handle.
+
+  The following properties may be set at creation time by SDL:
+
+  - `SDL_PROP_IOSTREAM_WINDOWS_HANDLE_POINTER`: a pointer, that can be cast
+  to a win32 `HANDLE`, that this SDL_IOStream is using to access the
+  filesystem. If the program isn't running on Windows, or SDL used some
+  other method to access the filesystem, this property will not be set.
+  - `SDL_PROP_IOSTREAM_STDIO_FILE_POINTER`: a pointer, that can be cast to a
+  stdio `FILE *`, that this SDL_IOStream is using to access the filesystem.
+  If SDL used some other method to access the filesystem, this property
+  will not be set. PLEASE NOTE that if SDL is using a different C runtime
+  than your app, trying to use this pointer will almost certainly result in
+  a crash! This is mostly a problem on Windows; make sure you build SDL and
+  your app with the same compiler and settings to avoid it.
+  - `SDL_PROP_IOSTREAM_FILE_DESCRIPTOR_NUMBER`: a file descriptor that this
+  SDL_IOStream is using to access the filesystem.
+  - `SDL_PROP_IOSTREAM_ANDROID_AASSET_POINTER`: a pointer, that can be cast
+  to an Android NDK `AAsset *`, that this SDL_IOStream is using to access
+  the filesystem. If SDL used some other method to access the filesystem,
+  this property will not be set.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseIO
+  sa: SDL_FlushIO
+  sa: SDL_ReadIO
+  sa: SDL_SeekIO
+  sa: SDL_TellIO
+  sa: SDL_WriteIO
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-873)
 
@@ -1063,6 +1921,47 @@ The following methods operate on the selected family’s state and data.
   io\sdl\IOFromMem(input_mem input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets up an SDL_IOStream struct based on a memory area of a
+  certain size, for both read and write access.
+
+  This memory buffer is not copied by the SDL_IOStream; the pointer you
+  provide must remain valid until you close the stream.
+
+  If you need to make sure the SDL_IOStream never writes to the memory
+  buffer, you should use SDL_IOFromConstMem() with a read-only buffer of
+  memory instead.
+
+  The following properties will be set at creation time by SDL:
+
+  - `SDL_PROP_IOSTREAM_MEMORY_POINTER`: this will be the `mem` parameter that
+  was passed to this function.
+  - `SDL_PROP_IOSTREAM_MEMORY_SIZE_NUMBER`: this will be the `size` parameter
+  that was passed to this function.
+
+  Additionally, the following properties are recognized:
+
+  - `SDL_PROP_IOSTREAM_MEMORY_FREE_FUNC_POINTER`: if this property is set to
+  a non-NULL value it will be interpreted as a function of SDL_free_func
+  type and called with the passed `mem` pointer when closing the stream. By
+  default it is unset, i.e., the memory will not be freed.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_IOFromConstMem
+  sa: SDL_CloseIO
+  sa: SDL_FlushIO
+  sa: SDL_ReadIO
+  sa: SDL_SeekIO
+  sa: SDL_TellIO
+  sa: SDL_WriteIO
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1027)
 
   Source: [SDL_iostream.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L285) · [SDL_iostream.h:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L330)
@@ -1079,6 +1978,23 @@ The following methods operate on the selected family’s state and data.
   for more information.
 
   **Call form `SDL_IOprintf`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function does formatted printing to the stream.
+
+  ... additional parameters matching % tokens in the `fmt` string, if
+  any.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_IOvprintf
+  sa: SDL_WriteIO
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1484)
 
@@ -1101,6 +2017,20 @@ The following methods operate on the selected family’s state and data.
   io\sdl\IOvprintf(input_context input_fmt input_ap)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function does formatted printing to the stream.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_IOprintf
+  sa: SDL_WriteIO
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1503)
 
   Source: [SDL_iostream.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L663) · [SDL_iostream.h:681](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L681)
@@ -1121,6 +2051,24 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\sdl\LoadFile(input_file input_datasize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The data is allocated with a zero byte at the end (null terminated) for
+  convenience. This extra byte is not included in the value reported via
+  `datasize`.
+
+  The data should be freed with SDL_free().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LoadFile_IO
+  sa: SDL_SaveFile
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1320)
 
@@ -1143,6 +2091,33 @@ The following methods operate on the selected family’s state and data.
   io\sdl\LoadFileAsync(input_file input_queue input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns as quickly as possible; it does not wait for the read
+  to complete. On a successful return, this work will continue in the
+  background. If the work begins, even failure is asynchronous: a failing
+  return value from this function only means the work couldn't start at all.
+
+  The data is allocated with a zero byte at the end (null terminated) for
+  convenience. This extra byte is not included in SDL_AsyncIOOutcome's
+  bytes_transferred value.
+
+  This function will allocate the buffer to contain the file. It must be
+  deallocated by calling SDL_free() on SDL_AsyncIOOutcome's buffer field
+  after completion.
+
+  An SDL_AsyncIOQueue must be specified. The newly-created task will be added
+  to it when it completes its work.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LoadFile_IO
+
+  </details>
+
   **C implementation:** [SDL_asyncio.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-310)
 
   Source: [SDL_asyncio.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L510) · [SDL_asyncio.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L542)
@@ -1163,6 +2138,26 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\sdl\LoadFile_IO(input_src input_datasize input_closeio)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The data is allocated with a zero byte at the end (null terminated) for
+  convenience. This extra byte is not included in the value reported via
+  `datasize`.
+
+  The data should be freed with SDL_free().
+
+  Load all the data from an SDL data stream
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LoadFile
+  sa: SDL_SaveFile_IO
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1249)
 
@@ -1199,6 +2194,18 @@ The following methods operate on the selected family’s state and data.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SaveFile_IO
+  sa: SDL_LoadFile
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1375)
 
   Source: [SDL_iostream.h:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L773) · [SDL_iostream.h:790](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L790)
@@ -1220,6 +2227,18 @@ The following methods operate on the selected family’s state and data.
   io\sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SaveFile
+  sa: SDL_LoadFile_IO
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1332)
 
   Source: [SDL_iostream.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L752) · [SDL_iostream.h:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L771)
@@ -1237,6 +2256,28 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\sdl\SignalAsyncIOQueue(input_queue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will unblock any threads that are sleeping in a call to
+  SDL_WaitAsyncIOResult for the specified queue, and cause them to return
+  from that function.
+
+  This can be useful when destroying a queue to make sure nothing is touching
+  it indefinitely. In this case, once this call completes, the caller should
+  take measures to make sure any previously-blocked threads have returned
+  from their wait and will not touch the queue again (perhaps by setting a
+  flag to tell the threads to terminate and then using SDL_WaitThread() to
+  make sure they've done so).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WaitAsyncIOResult
+
+  </details>
 
   **C implementation:** [SDL_asyncio.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-277)
 
@@ -1257,6 +2298,43 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function puts the calling thread to sleep until there a task assigned
+  to the queue that has finished.
+
+  If a task assigned to the queue has finished, this will return true and
+  fill in `outcome` with the details of the task. If no task in the queue has
+  finished, this function will return false.
+
+  If a task has completed, this function will free its resources and the task
+  pointer will no longer be valid. The task will be removed from the queue.
+
+  It is safe for multiple threads to call this function on the same queue at
+  once; a completed task will only go to one of the threads.
+
+  Note that by the nature of various platforms, more than one waiting thread
+  may wake to handle a single task, but only one will obtain it, so
+  `timeoutMS` is a _maximum_ wait time, and this function may return false
+  sooner.
+
+  This function may return false if there was a system error, the OS
+  inadvertently awoke multiple threads, or if SDL_SignalAsyncIOQueue() was
+  called to wake up all waiting threads without a finished task.
+
+  A timeout can be used to specify a maximum wait time, but rather than
+  polling, it is possible to have a timeout of -1 to wait forever, and use
+  SDL_SignalAsyncIOQueue() to wake up the waiting threads later.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SignalAsyncIOQueue
+
+  </details>
 
   **C implementation:** [SDL_asyncio.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-269)
 
@@ -1297,6 +2375,22 @@ No arguments. Creates an AsyncIO queue for submitting operations and receiving t
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Async I/O operations are assigned to a queue when started. The queue can be
+  checked for completed tasks thereafter.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroyAsyncIOQueue
+  sa: SDL_GetAsyncIOResult
+  sa: SDL_WaitAsyncIOResult
+
+  </details>
+
   **C implementation:** [SDL_asyncio.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-196)
 
   Source: [SDL_asyncio.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L367) · [SDL_asyncio.h:384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L384)
@@ -1333,6 +2427,34 @@ Queue is a queue created by SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue releases
   ```
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `DestroyAsyncIOQueue`.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If there are still tasks pending for this queue, this call will block until
+  those tasks are finished. All those tasks will be deallocated. Their
+  results will be lost to the app.
+
+  Any pending reads from SDL_LoadFileAsync() that are still in this queue
+  will have their buffers deallocated by this function, to prevent a memory
+  leak.
+
+  Once this function is called, the queue is no longer valid and should not
+  be used, including by other threads that might access it while destruction
+  is blocking on pending tasks.
+
+  Do not destroy a queue that still has threads waiting on it through
+  SDL_WaitAsyncIOResult(). You can call SDL_SignalAsyncIOQueue() first to
+  unblock those threads, and take measures (such as SDL_WaitThread()) to make
+  sure they have finished their wait and won't wait on the queue again.
+
+  threadsafety: It is safe to call this function from any thread, so long as
+  no other thread is waiting on the queue with
+  SDL_WaitAsyncIOResult.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_asyncio.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-284)
 
@@ -1377,6 +2499,27 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a task assigned to this queue has finished, this will return true and
+  fill in `outcome` with the details of the task. If no task in the queue has
+  finished, this function will return false. This function does not block.
+
+  If a task has completed, this function will free its resources and the task
+  pointer will no longer be valid. The task will be removed from the queue.
+
+  It is safe for multiple threads to call this function on the same queue at
+  once; a completed task will only go to one of the threads.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WaitAsyncIOResult
+
+  </details>
+
   **C implementation:** [SDL_asyncio.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_asyncio.c&lang=en#line-261)
 
   Source: [SDL_asyncio.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L416) · [SDL_asyncio.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_asyncio.h#L440)
@@ -1398,6 +2541,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   io\sdl\GetIOProperties(input_context)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_iostream.c:1384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1384)
 
   Source: [SDL_iostream.h:480](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L480) · [SDL_iostream.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_iostream.h#L491)
@@ -1417,6 +2569,23 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   io\sdl\GetIOStatus(input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This information can be useful to decide if a short read or write was due
+  to an error, an EOF, or a non-blocking operation that isn't yet ready to
+  complete.
+
+  An SDL_IOStream's status is only expected to change after a SDL_ReadIO or
+  SDL_WriteIO call; don't expect it to change if you just call this query
+  function in a tight loop.
+
+  threadsafety: Do not use the same SDL_IOStream from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_iostream.c:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fio%2FSDL_iostream.c&lang=en#line-1206)
 

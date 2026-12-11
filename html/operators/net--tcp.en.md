@@ -274,6 +274,15 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The original tcp_pcb is freed. This function therefore has to be
+  called like this:
+  tpcb = tcp_listen_with_backlog(tpcb, backlog);
+
+  </details>
+
   **C implementation:** [tcp.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-826)
 
   Source: [tcp.c:792](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/tcp.c#L792) · [tcp.h:465](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/tcp.h#L465)
@@ -291,6 +300,15 @@ Creation, address binding and connect or listen prepare a connection for communi
   ```lm2
   net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The original tcp_pcb is freed. This function therefore has to be
+  called like this:
+  tpcb = tcp_listen_with_backlog_and_err(tpcb, backlog, &err);
+
+  </details>
 
   **C implementation:** [tcp.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-849)
 
@@ -641,6 +659,13 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   ```lm2
   net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  arg pointer is not used for TCP.
+
+  </details>
 
   **C implementation:** [altcp_tcp.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-218)
 

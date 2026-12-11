@@ -436,6 +436,13 @@
   crypto\mbedtls\mbedtls_ecp_check_budget(input_grp input_rs_ctx input_ops)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте, сможем ли мы сделать следующий шаг
+
+  </details>
+
   **Реализация C:** [ecp.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-248)
 
   Источник: [ecp.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L245) · [ecp.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L380)
@@ -457,6 +464,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_check_privkey(input_grp input_d)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Убедитесь, что mbedtls_mpi действителен в качестве private key.
+
+  Примечание. Эта function использует голые компоненты, а не structure ::mbedtls_ecp_keypair, чтобы упростить использование с другими structure, такими как ::mbedtls_ecdh_context или ::mbedtls_ecdsa_context.
+
+  </details>
 
   **Реализация C:** [ecp.c:3022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3022)
 
@@ -502,6 +518,17 @@
   crypto\mbedtls\mbedtls_ecp_check_pubkey(input_grp input_pt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он только проверяет, что точка не равна нулю, имеет действительные координаты и лежит на кривой. Он не проверяет, действительно ли оно кратно `G.`. Эта дополнительная проверка требует больше вычислительных затрат, не требуется стандартами и не должна быть необходимой, если используемая группа имеет небольшой кофактор. В частности, он бесполезен для групп NIST, все из которых имеют кофактор 1.
+
+  Убедитесь, что точка действительна в качестве public key.
+
+  Примечание. Эта function использует голые компоненты, а не structure ::mbedtls_ecp_keypair, чтобы упростить использование с другими structure, такими как ::mbedtls_ecdh_context или ::mbedtls_ecdsa_context.
+
+  </details>
+
   **Реализация C:** [ecp.c:2998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2998)
 
   Источник: [ecp.c:2995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2995) · [ecp.h:1102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1102)
@@ -523,6 +550,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_copy(input_P input_Q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Копирование содержимого точки
+
+  </details>
 
   **Реализация C:** [ecp.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-619)
 
@@ -565,6 +599,13 @@
   crypto\mbedtls\mbedtls_ecp_curve_info_from_grp_id(input_grp_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить информацию о кривой для внутреннего идентификатора
+
+  </details>
+
   **Реализация C:** [ecp.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-430)
 
   Источник: [ecp.c:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L427) · [ecp.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L556)
@@ -585,6 +626,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_info_from_name(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить информацию о кривой из имени
+
+  </details>
 
   **Реализация C:** [ecp.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-466)
 
@@ -607,6 +655,13 @@
   crypto\mbedtls\mbedtls_ecp_curve_info_from_tls_id(input_tls_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите информацию о кривой из идентификатора TLS.
+
+  </details>
+
   **Реализация C:** [ecp.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-448)
 
   Источник: [ecp.c:445](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L445) · [ecp.h:567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L567)
@@ -626,6 +681,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_curve_list()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Список поддерживаемых кривых и связанная информация
+
+  Примечание. Эта function возвращает информацию обо всех кривых, поддерживаемых библиотекой. Некоторые кривые могут поддерживаться не всеми алгоритмами. Вызовите mbedtls_ecdh_can_do() или mbedtls_ecdsa_can_do(), чтобы проверить, поддерживается ли кривая для ECDH или ECDSA.
+
+  </details>
 
   **Реализация C:** [ecp.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-398)
 
@@ -670,6 +734,17 @@
   crypto\mbedtls\mbedtls_ecp_export(input_key input_grp input_d input_Q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Каждый из выходных parameter может быть null pointer, если этот parameter вам не нужен.
+
+  Экспортируйте общие parameter пары ключей.
+
+  Примечание. Если закрытый или public key не был установлен в `key`, соответствующий вывод не указан. В этом случае будущие версии могут возвращать ошибку.
+
+  </details>
+
   **Реализация C:** [ecp.c:3413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3413)
 
   Источник: [ecp.c:3410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3410) · [ecp.h:1474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1474)
@@ -712,6 +787,13 @@
   crypto\mbedtls\mbedtls_ecp_gen_keypair(input_grp input_d input_Q input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function использует голые компоненты, а не structure ::mbedtls_ecp_keypair, чтобы упростить использование с другими structure, такими как ::mbedtls_ecdh_context или ::mbedtls_ecdsa_context.
+
+  </details>
+
   **Реализация C:** [ecp.c:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3149)
 
   Источник: [ecp.h:1207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1207) · [ecp.h:1230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1230)
@@ -733,6 +815,13 @@
   crypto\mbedtls\mbedtls_ecp_gen_keypair_base(input_grp input_G input_d input_Q input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function использует голые компоненты, а не structure ::mbedtls_ecp_keypair, чтобы упростить использование с другими structure, такими как ::mbedtls_ecdh_context или ::mbedtls_ecdsa_context.
+
+  </details>
+
   **Реализация C:** [ecp.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3132)
 
   Источник: [ecp.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1174) · [ecp.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1201)
@@ -753,6 +842,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_gen_privkey(input_grp input_d input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, если `f_rng` не требует argument context.
+
+  </details>
 
   **Реализация C:** [ecp.c:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3108)
 
@@ -793,6 +889,14 @@
   crypto\mbedtls\mbedtls_ecp_group_a_is_minus_3(input_grp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function определена только для коротких кривых Вейерштрасса.
+  Его нельзя включать в сборки без короткой кривой Вейерштрасса.
+
+  </details>
+
   **Реализация в заголовке:** [ecp.h:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecp.h&lang=ru#line-1011)
 
   Источник: [ecp.h:996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L996) · [ecp.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1011)
@@ -815,6 +919,13 @@
   crypto\mbedtls\mbedtls_ecp_group_copy(input_dst input_src)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Копирование содержимого группового object
+
+  </details>
+
   **Реализация C:** [ecp.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-633)
 
   Источник: [ecp.c:630](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L630) · [ecp.h:671](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L671)
@@ -833,6 +944,15 @@
   crypto\mbedtls\mbedtls_ecp_group_free(input_grp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, он должен указывать на инициализированную группу ECP.
+
+  Освободить (компоненты) группы
+
+  </details>
+
   **Реализация C:** [ecp.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-573)
 
   Источник: [ecp.c:570](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L570) · [ecp.h:621](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L621)
@@ -850,6 +970,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_group_init(input_grp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать (компоненты) группы
+
+  Примечание. После вызова этой function parameter домена для различных групп ECP можно загрузить с помощью function mbedtls_ecp_group_load() или mbedtls_ecp_tls_read_group().
+
+  </details>
 
   **Реализация C:** [ecp.c:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-514)
 
@@ -873,6 +1002,15 @@
   crypto\mbedtls\mbedtls_ecp_group_load(input_grp input_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите группу, используя известные parameter домена
+
+  Примечание. index должен быть значением перечисления NamedCurve, как определено в RFC-4492: Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS), обычно в форме макроса `MBEDTLS_ECP_DP_XXX`.
+
+  </details>
+
   **Реализация C:** [ecp_curves.c:4754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp_curves.c&lang=ru#line-4754)
 
   Источник: [ecp_curves.c:4751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp_curves.c#L4751) · [ecp.h:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L845)
@@ -892,6 +1030,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_grp_id_list()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Список поддерживаемых кривых, только группа ID
+
+  Примечание. Эта function возвращает информацию обо всех кривых, поддерживаемых библиотекой. Некоторые кривые могут поддерживаться не всеми алгоритмами. Вызовите mbedtls_ecdh_can_do() или mbedtls_ecdsa_can_do(), чтобы проверить, поддерживается ли кривая для ECDH или ECDSA.
+
+  </details>
 
   **Реализация C:** [ecp.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-406)
 
@@ -926,6 +1073,13 @@
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скажите, равна ли точка нулю
+
+  </details>
 
   **Реализация C:** [ecp.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-655)
 
@@ -965,6 +1119,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_keypair_free(input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, он должен указывать на инициализированную key pair ECP.
+
+  Освободить (компоненты) key pair
+
+  </details>
 
   **Реализация C:** [ecp.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-605)
 
@@ -1025,6 +1188,13 @@
   crypto\mbedtls\mbedtls_ecp_keypair_init(input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать (компоненты) key pair
+
+  </details>
+
   **Реализация C:** [ecp.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-536)
 
   Источник: [ecp.c:533](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L533) · [ecp.h:607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L607)
@@ -1047,6 +1217,17 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_mul(input_grp input_R input_m input_P input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использование одной и той же группы в нескольких thread не является thread-safe.
+
+  f_rng для рандомизации некоторых промежуточных результатов.
+
+  Примечание. Чтобы предотвратить атаки по времени, эта function выполняет одну и ту же последовательность операций с базовыми field для любого допустимого `m.`. Она избегает любых index ветвей if или array в зависимости от значения `m.`. Она также использует
+
+  </details>
 
   **Реализация C:** [ecp.c:2683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2683)
 
@@ -1072,6 +1253,15 @@
   crypto\mbedtls\mbedtls_ecp_mul_restartable(input_grp input_R input_m input_P input_f_rng input_p_rng input_rs_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: mbedtls_ecp_mul()
+
+  Примечание. Эта function делает то же самое, что и `mbedtls_ecp_mul`(), но она может завершить работу раньше и перезапуститься в соответствии с ограничением, установленным с помощью `mbedtls_ecp_set_max_ops`(), чтобы уменьшить блокировку.
+
+  </details>
+
   **Реализация C:** [ecp.c:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2668)
 
   Источник: [ecp.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L960) · [ecp.h:990](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L990)
@@ -1095,6 +1285,20 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_muladd(input_grp input_R input_m input_P input_n input_Q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использование одной и той же группы в нескольких thread не является thread-safe.
+
+  Линейная комбинация, не постоянная по времени
+
+  Примечание. В отличие от mbedtls_ecp_mul(), эта function не гарантирует постоянство потока и времени выполнения.
+
+  Примечание. Эта function определена только для коротких кривых Вейерштрасса.
+  Его нельзя включать в сборки без короткой кривой Вейерштрасса.
+
+  </details>
 
   **Реализация C:** [ecp.c:2875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2875)
 
@@ -1121,6 +1325,20 @@
   crypto\mbedtls\mbedtls_ecp_muladd_restartable(input_grp input_R input_m input_P input_n input_Q input_rs_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перезапускаемая линейная комбинация, не постоянное время
+
+  см.: `mbedtls_ecp_muladd`()
+
+  Примечание. Эта function работает так же, как `mbedtls_ecp_muladd`(), но она может завершить работу раньше и перезапуститься в соответствии с ограничением, установленным с помощью `mbedtls_ecp_set_max_ops`(), чтобы уменьшить блокировку.
+
+  Примечание. Эта function определена только для коротких кривых Вейерштрасса.
+  Его нельзя включать в сборки без короткой кривой Вейерштрасса.
+
+  </details>
+
   **Реализация C:** [ecp.c:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-2771)
 
   Источник: [ecp.c:2767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L2767) · [ecp.h:1055](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1055)
@@ -1141,6 +1359,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_cmp(input_P input_Q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сравнить два пункта лениво
+
+  Примечание. Предполагается, что точки нормализованы. В противном случае они могут сравниваться как "not equal", даже если это так.
+
+  </details>
 
   **Реализация C:** [ecp.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-663)
 
@@ -1180,6 +1407,13 @@
   crypto\mbedtls\mbedtls_ecp_point_free(input_pt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Отменить распределение (компонентов) точки
+
+  </details>
+
   **Реализация C:** [ecp.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-546)
 
   Источник: [ecp.c:543](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L543) · [ecp.h:614](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L614)
@@ -1218,6 +1452,13 @@
   crypto\mbedtls\mbedtls_ecp_point_init(input_pt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать (компоненты) точки
+
+  </details>
+
   **Реализация C:** [ecp.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-504)
 
   Источник: [ecp.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L501) · [ecp.h:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L589)
@@ -1241,6 +1482,17 @@
   crypto\mbedtls\mbedtls_ecp_point_read_binary(input_grp input_P input_buf input_ilen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Импортировать точку из unsigned двоичных данных (SEC1 2.3.4  и RFC7748).
+
+  Примечание. Эта function не проверяет, действительно ли точка принадлежит данной группе, для этого см. mbedtls_ecp_check_pubkey().
+
+  примечание: информацию об ограничениях для сжатых точек см. в #MBEDTLS_ECP_PF_COMPRESSED.
+
+  </details>
+
   **Реализация C:** [ecp.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-771)
 
   Источник: [ecp.c:768](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L768) · [ecp.h:767](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L767)
@@ -1261,6 +1513,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_read_string(input_P input_radix input_x input_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Импортируйте ненулевую точку из string ASCII.
+
+  </details>
 
   **Реализация C:** [ecp.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-678)
 
@@ -1284,6 +1543,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_point_write_binary(input_grp input_P input_format input_olen input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экспортировать точку в unsigned двоичные данные (SEC1 2.3.3  и RFC7748).
+
+  </details>
 
   **Реализация C:** [ecp.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-693)
 
@@ -1309,6 +1575,18 @@
   crypto\mbedtls\mbedtls_ecp_read_key(input_grp_id input_key input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прочтите private key.
+
+  Примечание. Эта function не устанавливает public key в object key pair. Без public key object key pair нельзя использовать в операциях, требующих public key.
+  Вызовите mbedtls_ecp_keypair_calc_public(), чтобы установить public key из private key. В качестве альтернативы вы можете вызвать mbedtls_ecp_set_public_key(), чтобы установить часть public key, а затем (необязательно) mbedtls_ecp_check_pub_priv(), чтобы проверить согласованность частной и открытой частей.
+
+  Примечание. Если public key уже установлен в object key pair, эта function не проверяет его соответствие private key. Вызовите mbedtls_ecp_check_pub_priv() после установки открытого и private key, чтобы выполнить эту проверку.
+
+  </details>
+
   **Реализация C:** [ecp.c:3196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3196)
 
   Источник: [ecp.c:3193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3193) · [ecp.h:1284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1284)
@@ -1327,6 +1605,15 @@
   crypto\mbedtls\mbedtls_ecp_restart_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, он должен указывать на инициализированный context перезапуска.
+
+  Освободите компоненты context перезапуска.
+
+  </details>
+
   **Реализация C:** [ecp.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-230)
 
   Источник: [ecp.c:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L227) · [ecp.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L648)
@@ -1344,6 +1631,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_restart_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать context перезапуска
+
+  </details>
 
   **Реализация C:** [ecp.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-219)
 
@@ -1364,6 +1658,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_restart_is_enabled()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте, включен ли перезапуск
+
+  </details>
 
   **Реализация C:** [ecp.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-118)
 
@@ -1386,6 +1687,13 @@
   crypto\mbedtls\mbedtls_ecp_self_test(input_verbose)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  План осмотра
+
+  </details>
+
   **Реализация C:** [ecp.c:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3548)
 
   Источник: [ecp.c:3545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L3545) · [ecp.h:1503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1503)
@@ -1403,6 +1711,36 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_set_max_ops(input_max_ops)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если для завершения вычисления требуется больше операций,
+  #MBEDTLS_ERR_ECP_IN_PROGRESS будет возвращен function, выполняющей вычисления. В этом случае вызывающая сторона обязана либо выполнить повторный вызов с теми же parameter, пока она не вернет 0 или error code; или освободить context перезапуска, если операцию необходимо прервать.
+
+  Строго требуется, чтобы все входные parameter и context перезапуска были одинаковыми при последовательных вызовах одной и той же операции, но выходные parameter не обязательно должны быть одинаковыми; их нельзя использовать до тех пор, пока function наконец не вернет 0.
+
+  Это применимо только к function, в документации которых упоминается, что они могут возвращать #MBEDTLS_ERR_ECP_IN_PROGRESS (или
+  #MBEDTLS_ERR_SSL_CRYPTO_IN_PROGRESS для function модуля SSL). Для function, которые принимают argument "restart context", передача NULL отключает перезапуск и делает function эквивалентной function с тем же именем с удаленным `_restartable`. Для function в модуле ECDH перезапуск отключен, если только function не принимает argument "ECDH context" и mbedtls_ecdh_enable_restart() ранее не вызывалась в этом context. Для function в модуле SSL перезапуск включен только для определенных сторон и обменов ключами (в настоящее время только для клиентов и ECDHE-ECDSA).
+
+  MBEDTLS_ECP_WINDOW_SIZE.  . В качестве ориентира здесь указано наименьшее эффективное значение для различных кривых и значений этого parameter (w для краткости):
+  w=6 w=5 w=4 w=3 w=2 P-256   208     208     160     136     124
+  P-384   682     416     320     272     248
+  P-521  1364     832     640     544     496
+
+  Set ecp_max_ops
+
+  предупреждение: использование прерываемых интерфейсов PSA с ключами в локальном storage и без драйвера ускорителя также вызовет эту function для установки значений, указанных через эти интерфейсы, перезаписывая ранее установленные значения. Следует соблюдать осторожность при смешивании этих двух интерфейсов.
+
+  Примечание. "basic operation" определяется как грубый эквивалент умножения в GF(p) для кривой NIST P-256.
+  Для справки: с настройками по умолчанию скалярное умножение (полный запуск `mbedtls_ecp_mul`()):
+  - об основных операциях 3300 для P-256
+  - об основных операциях 9400 для P-384
+
+  Примечание. Очень низкие значения не всегда учитываются: иногда function необходимо блокировать минимальное количество операций, и это будет происходить, даже если для max_ops установлено меньшее значение.  Этот минимум зависит от размера кривой и может быть уменьшен за счет уменьшения значения
+  примечание: этот параметр в настоящее время игнорируется Curve25519.
+
+  </details>
 
   **Реализация C:** [ecp.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-110)
 
@@ -1448,6 +1786,16 @@
   crypto\mbedtls\mbedtls_ecp_set_public_key(input_grp_id input_key input_Q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function не проверяет, действительно ли точка принадлежит данной группе. Вызовите mbedtls_ecp_check_pubkey() для `Q` перед вызовом этой function, чтобы проверить это.
+
+  Примечание. Эта function не проверяет, соответствует ли public key секретному ключу, который уже находится в `key`, если таковой имеется.
+  Чтобы проверить согласованность результирующего object key pair, вызовите mbedtls_ecp_check_pub_priv() после установки открытого и private key.
+
+  </details>
+
   **Реализация C:** [ecp.c:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3172)
 
   Источник: [ecp.h:1252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1252) · [ecp.h:1280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L1280)
@@ -1469,6 +1817,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_set_zero(input_pt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить точку на ноль
+
+  </details>
 
   **Реализация C:** [ecp.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-641)
 
@@ -1493,6 +1848,15 @@
   crypto\mbedtls\mbedtls_ecp_tls_read_group(input_grp input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите группу из record ECParameters (RFC 4492)
+
+  Примечание. pointer чтения `buf` обновляется и указывает сразу после record ECParameters при выходе.
+
+  </details>
+
   **Реализация C:** [ecp.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-913)
 
   Источник: [ecp.c:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L910) · [ecp.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L864)
@@ -1516,6 +1880,15 @@
   crypto\mbedtls\mbedtls_ecp_tls_read_group_id(input_grp input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считайте идентификатор группы из record ECParameters (RFC 4492) ) и преобразуйте его в mbedtls_ecp_group_id.
+
+  Примечание. pointer чтения `buf` обновляется и указывает сразу после record ECParameters при выходе.
+
+  </details>
+
   **Реализация C:** [ecp.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-929)
 
   Источник: [ecp.c:925](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L925) · [ecp.h:884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L884)
@@ -1538,6 +1911,17 @@
   crypto\mbedtls\mbedtls_ecp_tls_read_point(input_grp input_pt input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Импортируйте точку из record TLS ECPoint (RFC 4492)
+  struct { непрозрачная точка <1..2^8-1>;
+  } ECPoint;
+
+  Примечание. При возврате из function `*buf` обновляется и указывает сразу после record ECPoint.
+
+  </details>
+
   **Реализация C:** [ecp.c:846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-846)
 
   Источник: [ecp.c:840](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L840) · [ecp.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L796)
@@ -1559,6 +1943,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_tls_write_group(input_grp input_olen input_buf input_blen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запишите запись ECParameters, соответствующую группе (RFC 4492)
+
+  </details>
 
   **Реализация C:** [ecp.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-966)
 
@@ -1583,6 +1974,15 @@
   crypto\mbedtls\mbedtls_ecp_tls_write_point(input_grp input_pt input_format input_olen input_buf input_blen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Экспортируйте точку как record TLS ECPoint (RFC 4492)
+  struct { непрозрачная точка <1..2^8-1>;
+  } ECPoint;
+
+  </details>
+
   **Реализация C:** [ecp.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-879)
 
   Источник: [ecp.c:873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecp.c#L873) · [ecp.h:818](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecp.h#L818)
@@ -1604,6 +2004,20 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_write_key(input_key input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Напишите private key.
+
+  устарело: обратите внимание: хотя эта function принимает output buffer, который меньше или больше ключа, большинство интерфейсов импорта ключей требуют, чтобы выходные данные имели именно номинальную длину ключа. Обычно проще всего передать номинальную длину ключа как `buflen`, предварительно проверив, что output buffer достаточно велик.
+  Порядок расчета номинальной длины см. в описании parameter `buflen`.
+  Чтобы избежать этой трудности, используйте вместо этого mbedtls_ecp_write_key_ext().
+  mbedtls_ecp_write_key() устарел и будет удален в будущей версии библиотеки.
+
+  Примечание. Если private key не был установлен в `key`, выходные данные не указаны. В этом случае будущие версии могут возвращать ошибку.
+
+  </details>
 
   **Реализация C:** [ecp.c:3277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3277)
 
@@ -1669,6 +2083,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ecp_write_public_key(input_key input_format input_olen input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Напишите public key.
+
+  Примечание. Если public key не был установлен в `key`, выходные данные не указаны. В этом случае будущие версии могут возвращать ошибку.
+
+  </details>
 
   **Реализация C:** [ecp.c:3344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecp.c&lang=ru#line-3344)
 

@@ -42,6 +42,51 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_NO_MORE_ITEMS. Other methods like QCBORDecode_GetInt64(),
+  QCBORDecode_GetBignum() and such may also called until
+  QCBORDecode_GetError() doesn't return QCBOR_SUCCESS.
+
+  Another option is to get the array item count from
+  pItem->val.uCount, but note that that will not work with
+  indefinte-length arrays, where as QCBORDecode_GetError() will.
+
+  Nested decoding of arrays may be handled by calling
+  QCBORDecode_EnterArray() or by using QCBORDecode_VGetNext() to
+  descend into and back out of the nested array.
+
+  QCBORDecode_Rewind() can be called to restart decoding from the
+  first item in the array.
+
+  When all decoding in an array is complete, QCBORDecode_ExitArray() must
+  be called. It is a decoding error to not have a corresponding call
+  to QCBORDecode_ExitArray() for every call to QCBORDecode_EnterArray().
+  If not, `QCBOR_ERR_ARRAY_OR_MAP_STILL_OPEN` will be returned when
+  QCBORDecode_Finish() is called.
+
+  After QCBORDecode_ExitArray() is called the traversal cusor is at
+  the item right after the array. This is true whether or not all
+  items in the array were consumed. QCBORDecode_ExitArray() can even
+  be called right after QCBORDecode_EnterArray() as a way to skip
+  over an array and all its contents.
+
+  This works the same for definite and indefinite length arrays.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  If attempting to enter a data item that is not an array
+  QCBOR_ERR_UNEXPECTED_TYPE wil be set.
+
+  Nested arrays and maps may be entered to a depth of
+  QCBOR_MAX_ARRAY_NESTING.
+
+  See also QCBORDecode_ExitArray(), QCBORDecode_EnterMap(),
+  QCBORDecode_EnterBstrWrapped() and QCBORDecode_GetArray().
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2256)
 
   Source: [qcbor_spiffy_decode.h:650](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L650) · [qcbor_spiffy_decode.h:705](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L705)
@@ -217,6 +262,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:4499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4499)
 
@@ -936,6 +988,38 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_MAP_NOT_ENTERED is set.
+
+  The map is searched for an item of the requested label and type.
+  QCBOR_TYPE_ANY can be given to search for the label without
+  matching the type.
+
+  This will always search the entire map. This will always perform
+  duplicate label detection, setting `QCBOR_ERR_DUPLICATE_LABEL`
+  if there is more than one occurance of the label being searched
+  for.
+
+  Duplicate label detection is performed for the item being sought
+  and only for the item being sought.
+
+  This performs a full decode of every item in the map being
+  searched which involves a full traversal of every item. For maps
+  with little nesting, this is of little consequence, but may be of
+  consequence for large deeply nested CBOR structures on slow CPUs.
+
+  The position of the traversal cursor is not changed.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  See also QCBORDecode_GetItemsInMap() for error discussion.
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:3535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3535)
 
   Source: [qcbor_decode.c:3531](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3531) · [qcbor_spiffy_decode.h:966](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L966)
@@ -972,6 +1056,64 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pItemList is an array of up to `QCBOR_DECODE_MAX_GET_ITEMS` items,
+  terminated by an item with `uLabelType` == `QCBOR_TYPE_NONE`.
+
+  On input, each item in `pItemList` specifies:
+  - A label to search for (`uLabelType` and `label` fields).
+  - An expected CBOR type (`uDataType`).
+  - To match any type regardless of its CBOR type, set `uDataType` to
+  QCBOR_TYPE_ANY.
+
+  On output, each item in `pItemList` may contain a found item:
+  - `uDataType` is the data type for found items or `QCBOR_TYPE_NONE`
+  if the label was not matched.
+  - `value` is the value of the found item.
+
+  This is CPU-efficient because the map is traversed only once,
+  rather than scanning for each label individually.
+
+  This function returns maps and arrays contained within the map, but
+  does not provide a way to descend into or decode them. To process
+  nested maps and arrays, use functions like
+  QCBORDecode_EnterMapFromMapN(), QCBORDecode_EnterArrayFromMapN(),
+  and similar.
+
+  The cursor position in the decoder is preserved; it is not advanced
+  by this function.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  This function may set the following errors:
+
+  - `QCBOR_ERR_MAP_NOT_ENTERED` --- called before entering a map
+  with QCBORDecode_EnterMap() or similar.
+
+  - `QCBOR_ERR_DUPLICATE_LABEL` --- One of the labels being
+  searched for is duplicated in the input CBOR.
+
+  - `QCBOR_ERR_HIT_END` --- and other well-formedness errors as
+  per QCBORDecode_IsNotWellFormedError().
+
+  - `QCBOR_ERR_UNEXPECTED_TYPE` --- The type of a found item does
+  not match the expected `uDataType.`
+
+  - `QCBOR_ERR_ARRAY_NESTING_TOO_DEEP` --- and other QCBOR implementation
+  Limitations errors.
+
+  Because the entire map is traversed, these errors can occur on
+  unrelated items—not just those being searched for.
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  sa: QCBORDecode_GetItemInMapN(), QCBORDecode_GetItemInMapSZ() and
+  QCBORDecode_GetItemsInMapWithCallback().
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:3986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3986)
 
   Source: [qcbor_decode.c:3982](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3982) · [qcbor_spiffy_decode.h:1013](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1013)
@@ -989,6 +1131,29 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBORItemCallback
+  QCBORItemCallback that is called on
+  unmatched items.
+
+  This searchs a map like QCBORDecode_GetItemsInMap(), but calls a
+  callback on items not matched rather than ignoring them. If @c
+  pItemList is empty, the call back will be called on every item in the
+  map.
+
+  Like QCBORDecode_GetItemsInMap(), this only matches and calls back on
+  the items at the top level of the map entered. Items in nested
+  maps and arrays are skipped over and not candidate for matching or the
+  callback.
+
+  See QCBORItemCallback() for error handling.
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:3996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3996)
 
@@ -1436,6 +1601,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Almost-public method to decode a number and convert to int64_t (semi-private).
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5617)
 
   Source: [qcbor_decode.c:5605](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L5605) · [qcbor_spiffy_decode.h:2087](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L2087)
@@ -1453,6 +1625,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Almost-public method to decode a number and convert to int64_t (semi-private).
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:5645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5645)
 
@@ -1580,6 +1759,23 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_array(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A number of values follow equal to the element count of the array.
+  mpack_done_array() must be called once all elements have been read.
+
+  warning: This call is dangerous! It does not have a size limit, and it
+  does not have any way of checking whether there is enough data in the
+  message (since the data could be coming from a stream.) When looping
+  through the array's contents, you must check for errors on each iteration
+  of the loop. Otherwise an attacker could craft a message declaring an array
+  of a billion elements which would throw your parsing code into an
+  infinite loop! You should strongly consider using mpack_expect_array_max()
+  with a safe maximum size instead.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-411)
 
   Source: [mpack-expect.h:758](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L758) · [mpack-expect.h:773](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L773)
@@ -1614,6 +1810,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_array_match(input_reader input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A number of values follow equal to the element count of the array.
+  mpack_done_array() must be called once all elements have been read.
+
+  mpack_error_type if the value is not an array or if its size does
+  not match the given count.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-419)
 
   Source: [mpack-expect.h:805](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L805) · [mpack-expect.h:814](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L814)
@@ -1631,6 +1838,19 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A number of values follow equal to the element count of the array.
+  mpack_done_array() must be called once all elements have been read.
+
+  Zero is returned if an error occurs.
+
+  mpack_error_type if the value is not an array or if its size is
+  greater than max_count.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-801)
 
@@ -1652,6 +1872,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If an array was read, a number of values follow equal to the element count
+  of the array. `mpack_done_array`() should also be called once all elements
+  have been read (only if an array was read.)
+
+  mpack_error_type if the value is not a nil or array.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-441)
 
@@ -1688,6 +1919,26 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If an array was read, a number of values follow equal to the element count
+  of the array. `mpack_done_array`() should also be called once all elements
+  have been read (only if an array was read.)
+
+  mpack_error_type if the value is not a nil or array.
+
+  warning: This call is dangerous! It does not have a size limit, and it
+  does not have any way of checking whether there is enough data in the
+  message (since the data could be coming from a stream.) When looping
+  through the array's contents, you must check for errors on each iteration
+  of the loop. Otherwise an attacker could craft a message declaring an array
+  of a billion elements which would throw your parsing code into an
+  infinite loop! You should strongly consider using mpack_expect_array_max_or_nil()
+  with a safe maximum size instead.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-424)
 
   Source: [mpack-expect.h:816](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L816) · [mpack-expect.h:837](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L837)
@@ -1705,6 +1956,19 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A number of values follow equal to the element count of the array.
+  mpack_done_array() must be called once all elements have been read.
+
+  min_count is returned if an error occurs.
+
+  mpack_error_type if the value is not an array or if its size does
+  not fall within the given range.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-304)
 
@@ -1752,6 +2016,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TYPE_BIGFLOAT and QCBORDecode_GetBigFloat().
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:7277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7277)
 
   Source: [qcbor_spiffy_decode.h:1660](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1660) · [qcbor_spiffy_decode.h:1686](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1686)
@@ -1769,6 +2040,51 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TAG_REQUIREMENT_TAG.
+
+  This decodes a standard CBOR big number, integer tag number of 2 or
+  3, or encoded CBOR that is not a tag, but borrows the content
+  format.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  The big number is in network byte order. The first byte in @c
+  pValue is the most significant byte. There may be leading zeros.
+
+  The negative value is computed as -1 - n, where n is the postive
+  big number in `pValue.` There is no standard representation for
+  big numbers, positive or negative in C, so this implementation
+  leaves it up to the caller to apply this computation for negative
+  big numbers.
+
+  RFC 8949 preferred serialization requires that big numbers
+  that fit into integers be encoded as integers. This function
+  will error if the input CBOR is a type 0 or 1 integers. A
+  future version of QCBOR fixes this, but in the mean time
+  the application must handle this manually.
+
+  See `Tag`-Usage for discussion on tag requirements.
+
+  Determination of the sign of the big number depends on the tag
+  requirement of the protocol using the big number. If the protocol
+  requires tagging, `QCBOR_TAG_REQUIREMENT_TAG`, then the sign
+  indication is in the protocol and `pbIsNegative` indicates the
+  sign. If the protocol doesn't use a tag, `QCBOR_TAG_REQUIREMENT_NOT_A_TAG`,
+  then the protocol design must have some way of indicating the sign.
+
+  See also QCBORDecode_GetInt64ConvertAll(),
+  QCBORDecode_GetUInt64ConvertAll() and
+  QCBORDecode_GetDoubleConvertAll() which can convert big numbers.
+
+  See also `CBOR_TAG_POS_BIGNUM`, `CBOR_TAG_NEG_BIGNUM`,
+  QCBOREncode_AddTPositiveBignum(), QCBOREncode_AddTNegativeBignum(),
+  QCBOR_TYPE_POSBIGNUM and `QCBOR_TYPE_NEGBIGNUM`.
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:4957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4957)
 
@@ -1788,6 +2104,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:4567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4567)
 
   Source: [qcbor_decode.c:4563](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4563) · [qcbor_spiffy_decode.h:1127](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1127)
@@ -1805,6 +2128,31 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  INT64_MAX while CBOR allows the range of @c -UINT64_MAX to
+  UINT64_MAX.
+
+  Various format and type issues will result in
+  QCBOR_ERR_BAD_EXP_AND_MANTISSA being set.
+
+  See `Tag`-Usage for discussion on tag requirements.
+
+  See also QCBORDecode_GetInt64ConvertAll(),
+  QCBORDecode_GetUInt64ConvertAll() and
+  QCBORDecode_GetDoubleConvertAll() which can convert big numbers.
+
+  See also `CBOR_TAG_DECIMAL_FRACTION`,
+  QCBOREncode_AddTDecimalFraction(), `QCBOR_TYPE_DECIMAL_FRACTION`
+  and QCBORDecode_GetDecimalFractionBig().
+
+  If QCBOR_DISABLE_TAGS is set, the only input this will decode is an
+  array of two integers. It will set an error if the the array is
+  preceded by by a tag number or if the mantissa is a big number.
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:7006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7006)
 
@@ -1842,6 +2190,24 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_UNEXPECTED_TYPE is set.
+
+  If floating-point HW use is disabled this will set
+  QCBOR_ERR_HW_FLOAT_DISABLED if a single-precision number is
+  encountered. If half-precision support is disabled, this will set
+  QCBOR_ERR_HALF_PRECISION_DISABLED if a half-precision number
+  is encountered.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  See also QCBORDecode_GetDoubleConvert() and
+  QCBORDecode_GetDoubleConvertAll().
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2494)
 
   Source: [qcbor_spiffy_decode.h:521](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L521) · [qcbor_spiffy_decode.h:543](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L543)
@@ -1859,6 +2225,33 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_CONVERT_TYPE_XINT64 and `QCBOR_CONVERT_TYPE_FLOAT`
+  conversions. If the encoded CBOR is not one of the requested types
+  or a type not supported by this function, `QCBOR_ERR_UNEXPECTED_TYPE`
+  is set.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  If floating-point HW use is disabled this will set
+  QCBOR_ERR_HW_FLOAT_DISABLED if a single-precision number is
+  encountered. If half-precision support is disabled, this will set
+  QCBOR_ERR_HALF_PRECISION_DISABLED if a half-precision number is
+  encountered.
+
+  Positive and negative integers can always be converted to
+  floating-point, so this will never error on CBOR major type 0 or 1.
+
+  Note that a large 64-bit integer can have more precision (64 bits)
+  than even a double floating-point (52 bits) value, so there is loss
+  of precision in some conversions.
+
+  See also QCBORDecode_GetDouble() and QCBORDecode_GetDoubleConvertAll().
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2457)
 
@@ -1878,6 +2271,24 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_CONVERT_TYPE_FLOAT, `QCBOR_CONVERT_TYPE_BIG_NUM`,
+  QCBOR_CONVERT_TYPE_DECIMAL_FRACTION and
+  QCBOR_CONVERT_TYPE_BIGFLOAT.
+
+  Big numbers, decimal fractions and big floats that are too small or
+  too large to be reprented as a double floating-point number will be
+  returned as plus or minus zero or infinity rather than setting an
+  under or overflow error.
+
+  There is often loss of precision in the conversion.
+
+  See also QCBORDecode_GetDoubleConvert() and QCBORDecode_GetDoubleConvert().
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:6606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6606)
 
   Source: [qcbor_spiffy_decode.h:606](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L606) · [qcbor_spiffy_decode.h:630](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L630)
@@ -1895,6 +2306,21 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW is set.  Note that type 0
+  unsigned integers can be larger than will fit in an int64_t and
+  type 1 negative integers can be smaller than will fit in an
+  int64_t.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  See also QCBORDecode_GetUInt64(), QCBORDecode_GetInt64Convert(),
+  QCBORDecode_GetInt64ConvertAll() and QCBORDecode_GetDoubleConvert()
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2424)
 
@@ -1914,6 +2340,41 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  uConvertTypes controls what conversions this will perform and
+  thus what CBOR types will be decoded.  `uConvertType` is a bit map
+  listing the conversions to be allowed. This function supports
+  QCBOR_CONVERT_TYPE_XINT64 and `QCBOR_CONVERT_TYPE_FLOAT`
+  conversions.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  If the CBOR data type can never be convered by this function or the
+  conversion was not selected in `uConversionTypes`
+  QCBOR_ERR_UNEXPECTED_TYPE is set.
+
+  When converting floating-point values, the integer is rounded to
+  the nearest integer using llround(). By default, floating-point
+  suport is enabled for QCBOR.
+
+  If floating-point HW use is disabled this will set
+  QCBOR_ERR_HW_FLOAT_DISABLED if a single-precision number is
+  encountered. If half-precision support is disabled, this will set
+  QCBOR_ERR_HALF_PRECISION_DISABLED if a half-precision number
+  is encountered.
+
+  If floating-point usage is disabled this will set
+  QCBOR_ERR_ALL_FLOAT_DISABLED if a floating point value is
+  encountered.
+
+  See also QCBORDecode_GetInt64ConvertAll() which will perform the
+  same conversions as this and a lot more at the cost of adding more
+  object code to your executable.
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2387)
 
   Source: [qcbor_spiffy_decode.h:245](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L245) · [qcbor_spiffy_decode.h:283](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L283)
@@ -1931,6 +2392,37 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_CONVERT_TYPE_XINT64, `QCBOR_CONVERT_TYPE_FLOAT`,
+  QCBOR_CONVERT_TYPE_BIG_NUM,
+  QCBOR_CONVERT_TYPE_DECIMAL_FRACTION and
+  QCBOR_CONVERT_TYPE_BIGFLOAT.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  Note that most these types can support numbers much larger that can
+  be represented by in a 64-bit integer, so
+  QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW may often be encountered.
+
+  When converting bignums and decimal fractions,
+  QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW will be set if the result
+  is below 1, unless the mantissa is zero, in which case the
+  coversion is successful and the value of 0 is returned.
+
+  See also QCBORDecode_GetInt64ConvertAll() which does some of these
+  conversions, but links in much less object code. See also
+  QCBORDecode_GetUInt64ConvertAll().
+
+  This relies on CBOR tags to identify big numbers, decimal fractions
+  and big floats. It will not attempt to decode non-tag CBOR that might
+  be one of these.  (If QCBOR_DISABLE_TAGS is set, this is effectively
+  the same as QCBORDecode_GetInt64Convert() because all the additional
+  number types this decodes are tags).
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:5800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5800)
 
@@ -1950,6 +2442,18 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_NUMBER_SIGN_CONVERSION is set if the input is a negative
+  integer.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  See also QCBORDecode_GetUInt64Convert() and QCBORDecode_GetUInt64ConvertAll().
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2222)
 
   Source: [qcbor_spiffy_decode.h:355](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L355) · [qcbor_spiffy_decode.h:371](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L371)
@@ -1967,6 +2471,23 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_HW_FLOAT_DISABLED if a single-precision number is
+  encountered. If half-precision support is disabled, this will set
+  QCBOR_ERR_HALF_PRECISION_DISABLED if a half-precision number
+  is encountered.
+
+  If floating-point usage is disabled this will set
+  QCBOR_ERR_ALL_FLOAT_DISABLED if a floating point value is
+  encountered.
+
+  See also QCBORDecode_GetUInt64Convert() and
+  QCBORDecode_GetUInt64ConvertAll().
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2185)
 
@@ -2021,6 +2542,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Almost-public method to decode a number and convert to int64_t (semi-private).
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:5590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5590)
 
@@ -2078,6 +2606,44 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  UINT64_MAX. That is, unless the value is so large that it can only be
+  represented as a `uint64_t`, it will be an `int64_t.`
+
+  CBOR itself doesn't size the individual integers it carries at
+  all. The only limits it puts on the major integer types is that they
+  are 8 bytes or less in length. Then encoders like this one use the
+  smallest number of 1, 2, 4 or 8 bytes to represent the integer based
+  on its value. There is thus no notion that one data item in CBOR is
+  a 1-byte integer and another is a 4-byte integer.
+
+  The interface to this CBOR encoder only uses 64-bit integers. Some
+  CBOR protocols or implementations of CBOR protocols may not want to
+  work with something smaller than a 64-bit integer.  Perhaps an array
+  of 1,000 integers needs to be sent and none has a value larger than
+  50,000 and are represented as `uint16_t.`
+
+  The sending / encoding side is easy. Integers are temporarily widened
+  to 64-bits as a parameter passing through QCBOREncode_AddInt64() and
+  encoded in the smallest way possible for their value, possibly in
+  less than an `uint16_t.`
+
+  On the decoding side the integers will be returned at `int64_t` even if
+  they are small and were represented by only 1 or 2 bytes in the
+  encoded CBOR. The functions here will convert integers to a small
+  representation with an overflow check.
+
+  (The decoder could have support 8 different integer types and
+  represented the integer with the smallest type automatically, but
+  this would have made the decoder more complex and code calling the
+  decoder more complex in most use cases.  In most use cases on 64-bit
+  machines it is no burden to carry around even small integers as
+  64-bit values).
+
+  </details>
 
   **Implementation in header:** [qcbor_decode.h:1420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1420)
 
@@ -2368,6 +2934,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_half_float(), cbor_value_get_half_float(), cbor_value_get_float()
+
+  </details>
+
   **C implementation:** [cborparser_float.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser_float.c&lang=en#line-40)
 
   Source: [cborparser_float.c:32](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser_float.c#L32) · [cbor.h:601](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L601)
@@ -2418,6 +2991,20 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlike `cbor_value_get_int64`(), this function performs a check to see if the
+  stored integer fits in `result` without data loss. If the number is outside
+  the valid range for the data type, this function returns the recoverable
+  error CborErrorDataTooLarge. In that case, use either
+  cbor_value_get_uint64() (if the number is positive) or
+  cbor_value_get_raw_integer().
+
+  sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64()
+
+  </details>
+
   **C implementation:** [cborparser.c:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-803)
 
   Source: [cborparser.c:788](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L788) · [cbor.h:450](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L450)
@@ -2435,6 +3022,20 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlike `cbor_value_get_int`(), this function performs a check to see if the
+  stored integer fits in `result` without data loss. If the number is outside
+  the valid range for the data type, this function returns the recoverable
+  error CborErrorDataTooLarge. In that case, use one of the other integer
+  functions to obtain the value.
+
+  sa: cbor_value_get_type(), cbor_value_is_valid(), cbor_value_is_integer(), cbor_value_get_int64(),
+  cbor_value_get_uint64(), cbor_value_get_int64_checked(), cbor_value_get_raw_integer()
+
+  </details>
 
   **C implementation:** [cborparser.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=en#line-843)
 
@@ -2786,6 +3387,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: Integers will raise mpack_error_type; the value must be strictly a boolean.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-327)
 
   Source: [mpack-expect.h:580](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L580) · [mpack-expect.h:585](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L585)
@@ -2803,6 +3411,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_double(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float, double or integer.
+
+  note: Reading a very large integer with this function can incur a
+  loss of precision.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-202)
 
@@ -2822,6 +3440,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float, double or integer.
+
+  note: Reading a very large integer with this function can incur a
+  loss of precision.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-300)
 
   Source: [mpack-expect.h:475](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L475) · [mpack-expect.h:485](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L485)
@@ -2839,6 +3467,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_double_strict(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float or double.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-228)
 
@@ -2858,6 +3493,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_float(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float, double or integer.
+
+  note: Reading a double or a large integer with this function can incur a
+  loss of precision.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-179)
 
   Source: [mpack-expect.h:150](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L150) · [mpack-expect.h:159](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L159)
@@ -2876,6 +3521,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float, double or integer.
+
+  note: Reading a double or a large integer with this function can incur a
+  loss of precision.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-297)
 
   Source: [mpack-expect.h:461](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L461) · [mpack-expect.h:471](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L471)
@@ -2893,6 +3548,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_float_strict(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type if the underlying value is not a float.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-218)
 
@@ -2922,6 +3584,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TYPE_UUID.
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-3021)
 
   Source: [qcbor_spiffy_decode.h:1913](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1913) · [qcbor_spiffy_decode.h:1932](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1932)
@@ -2939,6 +3608,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_UNEXPECTED_TYPE error is set.
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2527)
 
@@ -2958,6 +3634,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TYPE_DATE_STRING.
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2673)
 
   Source: [qcbor_spiffy_decode.h:1230](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1230) · [qcbor_spiffy_decode.h:1249](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1249)
@@ -2975,6 +3658,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TYPE_DAYS_STRING.
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2720)
 
@@ -2994,6 +3684,27 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_FLOAT_DATE_DISABLED in some, but not all, cases when
+  floating-point decoding was disabled.
+
+  Floating-point dates that are plus infinity, minus infinity or NaN
+  (not-a-number) will result in the `QCBOR_ERR_DATE_OVERFLOW`
+  error.
+
+  Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+  See `Tag`-Usage for discussion on tag requirements.
+
+  See also `CBOR_TAG_DATE_EPOCH`, QCBOREncode_AddTDateEpoch() and
+  QCBOR_TYPE_DATE_EPOCH.
+
+  Public function, see header qcbor/qcbor_spiffy_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:4747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4747)
 
   Source: [qcbor_decode.c:4743](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4743) · [qcbor_spiffy_decode.h:1302](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1302)
@@ -3012,6 +3723,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TYPE_DAYS_EPOCH.
+
+  Public function, see header qcbor/qcbor_decode.h
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:4843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4843)
 
   Source: [qcbor_decode.c:4839](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4839) · [qcbor_spiffy_decode.h:1363](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1363)
@@ -3029,6 +3749,23 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  true. The difference between the two is that tag 36 is utf8 and
+  tag 257 is a byte string that can carry binary MIME. QCBOR
+  processes them exactly the same. Possibly the difference can be
+  ignored.  NULL can be passed to have no value returned.
+
+  See also `CBOR_TAG_MIME`, `CBOR_TAG_BINARY_MIME`,
+  QCBOREncode_AddTMIMEData(), `QCBOR_TYPE_MIME` and
+  QCBOR_TYPE_BINARY_MIME.
+
+  This does no translation of line endings. See QCBOREncode_AddText()
+  for a discussion of line endings in CBOR.
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2960)
 
@@ -3053,6 +3790,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2705)
 
@@ -3097,6 +3841,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBORTagListOut.
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2783)
 
   Source: [qcbor_decode.c:2779](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2779) · [qcbor_decode.h:1587](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1587)
@@ -3126,6 +3879,29 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_MAX_TAGS_PER_ITEM on nesting and returns @ref
+  QCBOR_ERR_TOO_MANY_TAGS if there are more. This is a limit of this
+  implementation, not of CBOR. (To be able to handle deeper
+  nesting, the constant can be increased and the library
+  recompiled. It will use more memory).
+
+  See also `CBORTags`, `Tag`-Usage and `Tags`-Overview.
+
+  To reduce memory used by a QCBORItem, tag numbers larger than
+  UINT16_MAX are mapped so the tag numbers in `uTags` should be
+  accessed with this function rather than directly.
+
+  This returns `CBOR_TAG_INVALID64` if any error occurred when
+  getting the item. This is also returned if there are no tags on the
+  item or no tag at `uIndex.`
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2902)
 
   Source: [qcbor_decode.c:2898](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2898) · [qcbor_decode.h:1129](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1129)
@@ -3154,6 +3930,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBORItem, so it is not necessary.
+
+  If a decoding error is set, then this returns CBOR_TAG_INVALID64.
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2929)
 
   Source: [qcbor_decode.c:2925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2925) · [qcbor_decode.h:1166](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1166)
@@ -3171,6 +3958,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  null. The reason to call this is to see if an error is returned
+  or not indicating whether the item is a CBOR null. If it is not
+  then the `QCBOR_ERR_UNEXPECTED_TYPE` error is set.
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2617)
 
@@ -3190,6 +3986,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:4657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4657)
 
   Source: [qcbor_decode.c:4653](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L4653) · [qcbor_spiffy_decode.h:1199](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1199)
@@ -3207,6 +4010,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_UNEXPECTED_TYPE error is set.
+
+  This does no translation of line endings. See QCBOREncode_AddText()
+  for a discussion of line endings in CBOR.
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2571)
 
@@ -3226,6 +4039,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TYPE_URI.
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2769)
 
   Source: [qcbor_spiffy_decode.h:1715](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1715) · [qcbor_spiffy_decode.h:1734](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1734)
@@ -3243,6 +4063,16 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  undefined. The reason to call this is to see if an error is
+  returned or not indicating whether the item is a CBOR undefed
+  item. If it is not then the `QCBOR_ERR_UNEXPECTED_TYPE` error is
+  set.
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2644)
 
@@ -3279,6 +4109,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:2826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2826)
 
   Source: [qcbor_decode.c:2822](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2822) · [qcbor_decode.h:1556](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1556)
@@ -3296,6 +4133,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:2721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2721)
 
@@ -3351,6 +4195,13 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Deprecated public function, see header file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-698)
 
   Source: [qcbor_decode.c:694](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L694) · [qcbor_decode.h:1542](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1542)
@@ -3377,6 +4228,162 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pDecodedItem is filled from the decoded item. Generally, the
+  following data is returned in the structure:
+
+  - `uDataType` which indicates which member of the `val` union the
+  data is in. This decoder figures out the type based on the CBOR
+  major type, the CBOR "additionalInfo", the CBOR optional tags and
+  the value of the integer.
+
+  - The value of the item, which might be an integer, a pointer and a
+  length, the count of items in an array, a floating-point number or
+  other.
+
+  - The nesting level for maps and arrays.
+
+  - The label for an item in a map, which may be a text or byte string
+  or an integer.
+
+  - The unprocessed tag numbers for which the item is the tag content.
+
+  See `QCBORItem` for all the details about what is returned.
+
+  This function handles arrays and maps. When an array or map is
+  first encountered a `QCBORItem` will be returned with major type
+  QCBOR_TYPE_ARRAY or `QCBOR_TYPE_MAP`.  @c
+  QCBORItem.val.uNestLevel gives the nesting level of the opening of
+  the array or map. When the next item is fetched, it will be the
+  first one in the array or map and its `QCBORItem.val.uNestLevel`
+  will be one more than that of the opening of the array or map.
+
+  Nesting level 0 is the top-most nesting level. The first item
+  decoded always has nesting level 0. A map or array at the top level
+  has nesting level 0 and the members of the array or map have
+  nesting level 1.
+
+  Here is an example of how the nesting level is reported for a CBOR
+  sequence with no arrays or maps at all.
+
+  Here is an example of how the nesting level is reported for a CBOR
+  sequence with a simple array and some top-level items.
+
+  Here's a more complex example that is not a CBOR sequence
+
+  In `QCBORItem`, `uNextNestLevel` is the nesting level for the
+  next call to QCBORDecode_VGetNext(). It indicates if any maps or
+  arrays were closed out during the processing of the just-fetched
+  QCBORItem. This processing includes a look-ahead for any
+  breaks that close out indefinite-length arrays or maps.
+
+  This value
+  is needed to be able to understand the hierarchical structure. If
+  uNextNestLevel is not equal to `uNestLevel` the end of the
+  current map or array has been encountered. This works for both
+  definite and indefinite-length arrays so it is the best way to find the
+  end of a map or array.
+
+  Alternatively, for definite-length arrays,
+  QCBORItem.val.uCount contains the number of items in the
+  array. For indefinite-length arrays, `QCBORItem.val.uCount`
+  is `UINT16_MAX.`
+
+  All tags defined in RFC 8949 are automatically fully decoded. There
+  are QCBOR_TYPES and members in `QCBORItem` for them. For
+  example, the tag 9 will show up in the `QCBORItem` as type
+  QCBOR_TYPE_POSBIGNUM with the value in
+  QCBORItem.val.bignum. There is also support for
+  some of the tags in the IANA tag registry.
+
+  Most tags with a CBOR_TAG_XXX define in qcbor_common.h like @ref
+  CBOR_TAG_DATE_STRING are automaticlly decoded by QCBOR. Those that
+  are defined but not decoded are so noted.
+
+  Tags that are not decoded by QCBOR will be identified and recorded
+  in `QCBORItem`. Use QCBORDecode_GetNthTag() to get them. Only
+  QCBOR_MAX_TAGS_PER_ITEM tags are recorded per item and an
+  error is returned if there are more than that.
+
+  Previous versions of QCBOR handled tags in a more complex way using
+  QCBORDecode_SetCallerConfiguredTagList() and
+  QCBORDecode_GetNextWithTags().  This version is largely compatible, but
+  imposes the limit of `QCBOR_MAX_TAGS_PER_ITEM` tags per item.
+
+  See `Tags`-Overview for a description of how to go about
+  creating custom tags.
+
+  This tag decoding design is to be open-ended and flexible to be
+  able to handle newly defined tags, while using very little memory,
+  in particular keeping `QCBORItem` as small as possible.
+
+  See [Decode Error Overview](#Decode-Errors-Overview).
+
+  If a decoding error occurs or previously occured, `uDataType` and
+  uLabelType will be set to `QCBOR_TYPE_NONE`. If there is no
+  need to know the specific error, it is sufficient to check for @ref
+  QCBOR_TYPE_NONE.
+
+  Errors fall in several categories:
+
+  - Not well-formed errors are those where there is something
+  syntactically and fundamentally wrong with the CBOR being
+  decoded. Decoding should stop completely.
+
+  - Invalid CBOR is well-formed, but still not correct. It is
+  probably best to stop decoding, but not necessary.
+
+  - This implementation has some size limits. They should rarely be
+  encountered. If they are it may because something is wrong with
+  the CBOR, for example an array size is incorrect.
+
+  - There are a few CBOR constructs that are not handled without some
+  extra configuration. These are indefinite length strings and maps
+  with labels that are not strings or integers. See
+  QCBORDecode_Init().  Also, the QCBOR library may have been
+  compiled with some features disabled to reduce code size and this
+  can result in some errors.
+
+  - Resource exhaustion. This only occurs when a string allocator is
+  configured to handle indefinite-length strings as other than
+  that, this implementation does no dynamic memory allocation.
+
+  | Error | Description |
+  | ---- | ---- |
+  | __Not well-formed errors__  ||
+  | `QCBOR_ERR_HIT_END`                 | Partial data item; need more input bytes to complete decoding |
+  | `QCBOR_ERR_UNSUPPORTED`             | Input contains CBOR with reserved additional info values |
+  | `QCBOR_ERR_BAD_TYPE_7`              | Simple value encoded as two-byte integer rather than one |
+  | `QCBOR_ERR_BAD_BREAK`               | Break occured outside an indefinite-length map or such |
+  | `QCBOR_ERR_BAD_INT`                 | Length of integer is bad |
+  | `QCBOR_ERR_INDEFINITE_STRING_CHUNK` | One of the chunks in indefinite-length string is the wrong type |
+  | __Invalid CBOR__  ||
+  | `QCBOR_ERR_NO_MORE_ITEMS`        | Need more input data items to decode |
+  | `QCBOR_ERR_BAD_EXP_AND_MANTISSA` | The structure of a big float or big number is invalid |
+  | `QCBOR_ERR_UNRECOVERABLE_TAG_CONTENT` | The content of a tag is of the wrong type |
+  | __Implementation Limits__  ||
+  | `QCBOR_ERR_INT_OVERFLOW`                  | Input integer smaller than INT64_MIN |
+  | `QCBOR_ERR_ARRAY_DECODE_TOO_LONG`         | Array or map has more elements than can be handled |
+  | `QCBOR_ERR_DATE_OVERFLOW`                 | Date larger than can be handled |
+  | `QCBOR_ERR_ARRAY_DECODE_NESTING_TOO_DEEP` | Nesting deeper than can be handled |
+  | `QCBOR_ERR_STRING_TOO_LONG`               | Encountered a string longer than size_t can hold less 4 bytes |
+  | `QCBOR_ERR_TOO_MANY_TAGS`                 | Tag nesting deeper than limit, typically 4 |
+  | __Configuration errors__  ||
+  | `QCBOR_ERR_NO_STRING_ALLOCATOR`        | Encountered indefinite-length string with no allocator configured |
+  | `QCBOR_ERR_MAP_LABEL_TYPE`             | A map label that is not a string on an integer |
+  | `QCBOR_ERR_HALF_PRECISION_DISABLED`    | Half-precision input, but disabled in QCBOR library |
+  | `QCBOR_ERR_INDEF_LEN_ARRAYS_DISABLED`  | Indefinite-length input, but disabled in QCBOR library |
+  | `QCBOR_ERR_INDEF_LEN_STRINGS_DISABLED` | Indefinite-length input, but disabled in QCBOR library |
+  | `QCBOR_ERR_ALL_FLOAT_DISABLED`             | Library compiled with floating-point support turned off. |
+  | __Resource exhaustion errors__  ||
+  | `QCBOR_ERR_STRING_ALLOCATE` | The string allocator is unable to allocate more memory |
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2766)
 
   Source: [qcbor_decode.c:2762](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2762) · [qcbor_decode.h:799](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L799)
@@ -3395,6 +4402,29 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pItem returned is the same as QCBORDecode_VGetNext(). If the
+  item is an array or map, the entire contents of the array or map
+  will be consumed leaving the cursor after the array or map.
+
+  If an array or map is being consumed by this, an error will occur
+  if any of the items in the array or map are in error.
+
+  If the item is a tag the contents of which is an array or map, like
+  a big float, `pItem` will identify it as such and the contents
+  will be consumed, but the validity of the tag won't be checked
+  other than for being well-formed.
+
+  In order to go back to decode the contents of an array or map
+  consumed by this, the decoder must be rewound using
+  QCBORDecode_Rewind().
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3203)
 
   Source: [qcbor_decode.c:3199](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3199) · [qcbor_decode.h:999](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L999)
@@ -3412,6 +4442,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pDecodedItem.
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:2739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2739)
 
@@ -3484,6 +4523,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function -- see UsefulBuf.h
+
+  The core of UsefulInputBuf -- consume bytes without going off end of buffer.
+
+  Code Reviewers: THIS FUNCTION DOES POINTER MATH
+
+  </details>
 
   **C implementation:** [UsefulBuf.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-455)
 
@@ -4017,6 +5067,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_done_bin(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finishes reading a binary data blob.
+
+  This will track reads to ensure that the correct number of bytes are read.
+
+  </details>
+
   **Implementation in header:** [mpack-reader.h:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-794)
 
   Source: [mpack-reader.h:787](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L787) · [mpack-reader.h:794](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L794)
@@ -4034,6 +5093,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_done_ext(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finishes reading an extended type binary data blob.
+
+  This will track reads to ensure that the correct number of bytes are read.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
 
   **Implementation in header:** [mpack-reader.h:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-808)
 
@@ -4053,6 +5123,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_done_str(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finishes reading a string.
+
+  This will track reads to ensure that the correct number of bytes are read.
+
+  </details>
+
   **Implementation in header:** [mpack-reader.h:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-783)
 
   Source: [mpack-reader.h:776](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L776) · [mpack-reader.h:783](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L783)
@@ -4070,6 +5149,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_bin(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bytes follow and must be read separately with mpack_read_bytes()
+  or mpack_read_bytes_inplace(). `mpack_done_bin`() must be called
+  once all bytes have been read.
+
+  mpack_error_type is raised if the value is not a binary blob.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-555)
 
@@ -4107,6 +5197,15 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For compatibility, this will accept if the underlying type is string or
+  binary (since in MessagePack 1.0, strings and binary data were combined
+  under the "raw" type which became string in 1.1.)
+
+  </details>
+
   **C implementation:** [mpack-expect.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-563)
 
   Source: [mpack-expect.h:1140](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1140) · [mpack-expect.h:1147](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1147)
@@ -4124,6 +5223,18 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bytes follow and must be read separately with mpack_read_bytes()
+  or mpack_read_bytes_inplace(). `mpack_done_bin`() must be called
+  once all bytes have been read.
+
+  mpack_error_type is raised if the value is not a binary blob or if its
+  length does not match.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1115)
 
@@ -4143,6 +5254,18 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bytes follow and must be read separately with mpack_read_bytes()
+  or mpack_read_bytes_inplace(). `mpack_done_bin`() must be called
+  once all bytes have been read.
+
+  mpack_error_type if the value is not a binary blob or if its size
+  does not match.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1135)
 
   Source: [mpack-expect.h:1124](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1124) · [mpack-expect.h:1135](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1135)
@@ -4160,6 +5283,18 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For compatibility, this will accept if the underlying type is string or
+  binary (since in MessagePack 1.0, strings and binary data were combined
+  under the "raw" type which became string in 1.1.)
+
+  mpack_error_type if the value is not a binary blob or if its size
+  does not match.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-580)
 
@@ -4179,6 +5314,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Raises mpack_error_too_big if there is not enough room for the string and null-terminator.
+  Raises mpack_error_type if the value is not a string or contains a null byte.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-620)
 
   Source: [mpack-expect.h:1010](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1010) · [mpack-expect.h:1017](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1017)
@@ -4196,6 +5339,17 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The allocated string must be freed with MPACK_FREE() (or simply free()
+  if MPack's allocator hasn't been customized.)
+
+  mpack_error_too_big If the string plus null-terminator is larger than the given maxsize.
+  mpack_error_type If the value is not a string or contains a null byte.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-661)
 
@@ -4215,6 +5369,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Remember that maps are unordered in JSON. Don't use this for map keys
+  unless the map has only a single key!
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:1079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1079)
 
   Source: [mpack-expect.h:1072](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1072) · [mpack-expect.h:1079](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1079)
@@ -4232,6 +5394,31 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_ext(input_reader input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bytes follow and must be read separately with mpack_read_bytes()
+  or mpack_read_bytes_inplace(). `mpack_done_ext`() must be called
+  once all bytes have been read.
+
+  type will be a user-defined type in the range [0,127] or a reserved type
+  in the range [-128,-2].
+
+  mpack_error_type is raised if the value is not an extension blob. The @p
+  type value is zero if an error occurs.
+
+  note: This cannot be used to match a timestamp. `mpack_error_type` will
+  be flagged if the value is a timestamp. Use mpack_expect_timestamp() or
+  mpack_expect_timestamp_truncate() instead.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  warning: Be careful when using reserved types. They may no longer be ext
+  types in the future, and previously valid data containing reserved types may
+  become invalid in the future.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-588)
 
@@ -4251,6 +5438,29 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type is raised if the value is not an extension blob or if its
+  length does not match. The `type` value is zero if an error is raised.
+
+  type will be a user-defined type in the range [0,127] or a reserved type
+  in the range [-128,-2].
+
+  note: This cannot be used to match a timestamp. `mpack_error_type` will
+  be flagged if the value is a timestamp. Use mpack_expect_timestamp() or
+  mpack_expect_timestamp_truncate() instead.
+
+  warning: Be careful when using reserved types. They may no longer be ext
+  types in the future, and previously valid data containing reserved types may
+  become invalid in the future.
+
+  note: This requires `MPACK_EXTENSIONS` and `MPACK_MALLOC`.
+
+  see: mpack_expect_ext()
+
+  </details>
+
   **C implementation:** [mpack-expect.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-743)
 
   Source: [mpack-expect.h:1296](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1296) · [mpack-expect.h:1318](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1318)
@@ -4268,6 +5478,29 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_type is raised if the value is not an extension blob or if its
+  length does not match. The `type` value is zero if an error is raised.
+
+  type will be a user-defined type in the range [0,127] or a reserved type
+  in the range [-128,-2].
+
+  note: This cannot be used to match a timestamp. `mpack_error_type` will
+  be flagged if the value is a timestamp. Use mpack_expect_timestamp() or
+  mpack_expect_timestamp_truncate() instead.
+
+  warning: Be careful when using reserved types. They may no longer be ext
+  types in the future, and previously valid data containing reserved types may
+  become invalid in the future.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  see: mpack_expect_ext()
+
+  </details>
 
   **C implementation:** [mpack-expect.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-599)
 
@@ -4287,6 +5520,33 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bytes follow and must be read separately with mpack_read_bytes()
+  or mpack_read_bytes_inplace(). `mpack_done_ext`() must be called
+  once all bytes have been read.
+
+  mpack_error_type is raised if the value is not an extension blob or if its
+  length does not match. The `type` value is zero if an error is raised.
+
+  type will be a user-defined type in the range [0,127] or a reserved type
+  in the range [-128,-2].
+
+  note: This cannot be used to match a timestamp. `mpack_error_type` will
+  be flagged if the value is a timestamp. Use mpack_expect_timestamp() or
+  mpack_expect_timestamp_truncate() instead.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  warning: Be careful when using reserved types. They may no longer be ext
+  types in the future, and previously valid data containing reserved types may
+  become invalid in the future.
+
+  see: mpack_expect_ext()
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:1228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1228)
 
   Source: [mpack-expect.h:1202](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1202) · [mpack-expect.h:1228](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1228)
@@ -4304,6 +5564,33 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   ```lm2
   document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bytes follow and must be read separately with mpack_read_bytes()
+  or mpack_read_bytes_inplace(). `mpack_done_ext`() must be called
+  once all bytes have been read.
+
+  mpack_error_type is raised if the value is not an extension blob or if its
+  length does not match. The `type` value is zero if an error is raised.
+
+  type will be a user-defined type in the range [0,127] or a reserved type
+  in the range [-128,-2].
+
+  note: This cannot be used to match a timestamp. `mpack_error_type` will
+  be flagged if the value is a timestamp. Use mpack_expect_timestamp() or
+  mpack_expect_timestamp_truncate() instead.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  warning: Be careful when using reserved types. They may no longer be ext
+  types in the future, and previously valid data containing reserved types may
+  become invalid in the future.
+
+  see: mpack_expect_ext()
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:1263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-1263)
 
@@ -4359,6 +5646,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:3218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3218)
 
   Source: [qcbor_decode.c:3214](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3214) · [qcbor_decode.h:1113](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1113)
@@ -4400,6 +5694,41 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pItem will have the label and tags for the array. It is filled
+  in the same as if QCBORDecode_GetNext() were called on the array item. In
+  particular, the array count will be filled in for definite-length
+  arrays and set to `UINT16_MAX` for indefinite-length arrays.
+
+  This works on both definite and indefinite length arrays (unless
+  indefinite length array decoding has been disabled).
+
+  The pointer returned is to the data item that opens the array. The
+  length in bytes includes it and all the member data items. If the array
+  occurs in another map and thus has a label, the label is not included
+  in what is returned.
+
+  If the array is preceeded by tags, those encoded tags are included
+  in the encoded CBOR that is returned.
+
+  QCBORDecode_GetArray() consumes the entire array and leaves the
+  traversal cursor at the item after the array.
+  QCBORDecode_GetArrayFromMapN() and QCBORDecode_GetArrayFromMapSZ()
+  don't affect the traversal cursor.
+
+  This traverses the whole array and every subordinate array or map in
+  it. This is necessary to determine the length of the array.
+
+  This will fail if any item in the array is not well-formed.
+
+  This uses a few hundred bytes of stack, more than most methods.
+
+  See also QCBORDecode_EnterArray().
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2291)
 
   Source: [qcbor_spiffy_decode.h:736](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L736) · [qcbor_spiffy_decode.h:779](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L779)
@@ -4418,6 +5747,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TYPE_BASE64.
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2817)
 
   Source: [qcbor_spiffy_decode.h:1751](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1751) · [qcbor_spiffy_decode.h:1772](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1772)
@@ -4435,6 +5771,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TYPE_BASE64URL.
+
+  </details>
 
   **Implementation in header:** [qcbor_spiffy_decode.h:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2864)
 
@@ -4495,6 +5838,42 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pItem will have the label and tags for the array. It is filled
+  in the same as if QCBORDecode_GetNext() were called on the map item. In
+  particular, the map count will be filled in for definite-length
+  maps and set to `UINT16_MAX` for indefinite-length maps.
+
+  This works on both definite and indefinite length maps (unless
+  indefinite length map decoding has been disabled).
+
+  The pointer returned is to the data item that opens the map. The
+  length in bytes includes it and all the member data items. If the map
+  occurs in another map and thus has a label, the label is not included
+  in what is returned.
+
+  If the map is preceeded by tags, those encoded tags are included in
+  the encoded CBOR that is returned.
+
+  QCBORDecode_GetMap() consumes the entire array and leaves the
+  traversal cursor at the item after the map.
+  QCBORDecode_GetMapFromMapN() and QCBORDecode_GetMapFromMapSZ()
+  don't affect the traversal cursor.
+
+  This traverses the whole map and every subordinate array or map in
+  it. This is necessary to determine the length of the map. The
+  traversal cursor is left at the first item after the map.
+
+  This will fail if any item in the map is not well-formed.
+
+  This uses a few hundred bytes of stack, more than most methods.
+
+  See also QCBORDecode_EnterMap().
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2338)
 
   Source: [qcbor_spiffy_decode.h:881](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L881) · [qcbor_spiffy_decode.h:925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L925)
@@ -4513,6 +5892,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_TYPE_REGEX.
+
+  </details>
+
   **Implementation in header:** [qcbor_spiffy_decode.h:2912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2912)
 
   Source: [qcbor_spiffy_decode.h:1825](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1825) · [qcbor_spiffy_decode.h:1844](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L1844)
@@ -4530,6 +5916,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header file
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-656)
 
@@ -4583,6 +5976,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBORError.
+
+  </details>
+
   **Implementation in header:** [qcbor_decode.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1681)
 
   Source: [qcbor_decode.h:1327](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1327) · [qcbor_decode.h:1347](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1347)
@@ -4618,6 +6018,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Semi-private. Get pointer, length and item count of an array or map.
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3736)
 
@@ -4659,6 +6066,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:3263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3263)
 
   Source: [qcbor_decode.c:3259](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3259) · [qcbor_spiffy_decode.h:942](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_spiffy_decode.h#L942)
@@ -4676,6 +6090,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_LAST_USER_DEFINED, but it is OK to set QCBOR-defined
+  error codes too.
+
+  </details>
 
   **Implementation in header:** [qcbor_decode.h:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1693)
 
@@ -4732,6 +6154,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
+
   **C implementation:** [qcbor_decode.c:3105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3105)
 
   Source: [qcbor_decode.c:3101](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3101) · [qcbor_decode.h:707](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L707)
@@ -4749,6 +6178,20 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBORDecode_MakeMallocStringAllocator(). It will return a
+  function and pointer that can be given here as `pAllocatorFunction`
+  and `pAllocatorContext.` It uses standard `malloc`() so `free`()
+  must be called on all strings marked by `uDataAlloc` @c == `1` or
+  uLabelAlloc @c == `1` in `QCBORItem`. Note this is in a
+  separate GitHub repository.
+
+  Public function, see header file
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-680)
 
@@ -4777,6 +6220,39 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  UINT32_MAX is returned.
+
+  When decoding map items, the position returned is always of the
+  label, never the value.
+
+  For indefinite-length arrays and maps, the break byte is consumed
+  when the last item in the array or map is consumed so the cursor is
+  at the next item to be decoded as expected.
+
+  There are some special rules for the traversal cursor when fetching
+  map items by label. See the description of `SpiffyDecode`.
+
+  When traversal is bounded because an array or map has been entered
+  (e.g., QCBORDecode_EnterMap()) and all items in the array or map
+  have been consumed, the position returned will be of the item
+  outside of the array or map. The array or map must be exited before
+  QCBORDecode_VGetNext() will decode it.
+
+  In many cases the position returned will be in the middle of
+  an array or map. It will not be possible to start decoding at
+  that location with another instance of the decoder and go to
+  the end. It is not valid CBOR. If the input is a CBOR sequence
+  and the position is not in the moddle of an array or map
+  then it is possible to decode to the end.
+
+  There is no corresponding seek method because it is too complicated
+  to restore the internal decoder state that tracks nesting.
+
+  </details>
 
   **Implementation in header:** [qcbor_decode.h:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1639)
 
@@ -4853,6 +6329,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if the error state has been entered. (The others can't stand
+  in because they don't return a clearly distinct error value.)
+
+  </details>
+
   **Implementation in header:** [UsefulBuf.h:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2544)
 
   Source: [UsefulBuf.h:1697](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1697) · [UsefulBuf.h:1726](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1726)
@@ -4876,6 +6360,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  uNum bytes.
+
+  If there are not `uNum` bytes in the input buffer, @ref
+  NULLUsefulBufC will be returned and the error state is entered.
+
+  </details>
 
   **Implementation in header:** [UsefulBuf.h:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2363)
 
@@ -5325,6 +6819,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\mpack\mpack_done_array(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will track reads to ensure that the correct number of elements are read.
+
+  </details>
+
   **Implementation in header:** [mpack-reader.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-761)
 
   Source: [mpack-reader.h:756](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L756) · [mpack-reader.h:761](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L761)
@@ -5343,6 +6844,15 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\mpack\mpack_done_map(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finishes reading a map.
+
+  This will track reads to ensure that the correct number of elements are read.
+
+  </details>
+
   **Implementation in header:** [mpack-reader.h:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-772)
 
   Source: [mpack-reader.h:765](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L765) · [mpack-reader.h:772](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-reader.h#L772)
@@ -5360,6 +6870,14 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\mpack\mpack_done_type(input_reader input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will track reads to ensure that the correct number of elements
+  or bytes are read.
+
+  </details>
 
   **C implementation:** [mpack-reader.c:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1082)
 
@@ -5392,6 +6910,27 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the value does not match any of the given strings,
+  mpack_error_type is flagged. Use mpack_expect_enum_optional()
+  if you want to allow other values than the given strings.
+
+  If any error occurs or the reader is in an error state, `count`
+  is returned.
+
+  This can be used to quickly parse a string into an enum when the
+  enum values range from 0 to `count`-1. If the last value in the
+  enum is a special "count" value, it can be passed as the count,
+  and the return value can be cast directly to the enum type.
+
+  See `docs`/expect.md for more examples.
+
+  The maximum string length is the size of the buffer (strings are read in-place.)
+
+  </details>
+
   **C implementation:** [mpack-expect.c:771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-771)
 
   Source: [mpack-expect.h:1349](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1349) · [mpack-expect.h:1381](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L1381)
@@ -5421,6 +6960,26 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the value is not a string, or it does not match any of the
+  given strings, `count` is returned and no error is flagged.
+
+  If any error occurs or the reader is in an error state, `count`
+  is returned.
+
+  This can be used to quickly parse a string into an enum when the
+  enum values range from 0 to `count`-1. If the last value in the
+  enum is a special "count" value, it can be passed as the count,
+  and the return value can be cast directly to the enum type.
+
+  See `docs`/expect.md for more examples.
+
+  The maximum string length is the size of the buffer (strings are read in-place.)
+
+  </details>
 
   **C implementation:** [mpack-expect.c:794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-794)
 
@@ -5458,6 +7017,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\mpack\mpack_expect_i16(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 16-bit signed int.
+
+  Returns zero if an error occurs.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-140)
 
   Source: [mpack-expect.h:119](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L119) · [mpack-expect.h:127](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L127)
@@ -5475,6 +7044,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 16-bit signed int.
+
+  Returns 0 if an error occurs.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-418)
 
@@ -5494,6 +7073,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 16-bit signed int.
+
+  Returns min_value if an error occurs.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-292)
 
   Source: [mpack-expect.h:350](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L350) · [mpack-expect.h:358](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L358)
@@ -5511,6 +7100,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\mpack\mpack_expect_i32(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 32-bit signed int.
+
+  Returns zero if an error occurs.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-153)
 
@@ -5530,6 +7129,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 32-bit signed int.
+
+  Returns 0 if an error occurs.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-431)
 
   Source: [mpack-expect.h:422](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L422) · [mpack-expect.h:431](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L431)
@@ -5547,6 +7156,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 32-bit signed int.
+
+  Returns min_value if an error occurs.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-293)
 
@@ -5566,6 +7185,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\mpack\mpack_expect_i64(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 64-bit signed int.
+
+  Returns zero if an error occurs.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-166)
 
   Source: [mpack-expect.h:139](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L139) · [mpack-expect.h:147](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L147)
@@ -5583,6 +7212,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 64-bit signed int.
+
+  Returns 0 if an error occurs.
+
+  </details>
 
   **Implementation in header:** [mpack-expect.h:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-444)
 
@@ -5602,6 +7241,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in a 64-bit signed int.
+
+  Returns min_value if an error occurs.
+
+  </details>
+
   **C implementation:** [mpack-expect.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-294)
 
   Source: [mpack-expect.h:370](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L370) · [mpack-expect.h:378](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L378)
@@ -5619,6 +7268,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\mpack\mpack_expect_i8(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in an 8-bit signed int.
+
+  Returns zero if an error occurs.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-127)
 
@@ -5638,6 +7297,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in an 8-bit signed int.
+
+  Returns 0 if an error occurs.
+
+  </details>
+
   **Implementation in header:** [mpack-expect.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.h&lang=en#line-405)
 
   Source: [mpack-expect.h:396](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L396) · [mpack-expect.h:405](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-expect.h#L405)
@@ -5655,6 +7324,16 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The underlying type may be an integer type of any size and signedness,
+  as long as the value can be represented in an 8-bit signed int.
+
+  Returns min_value if an error occurs.
+
+  </details>
 
   **C implementation:** [mpack-expect.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-291)
 
@@ -5685,6 +7364,35 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  QCBOR_ERR_ARRAY_OR_MAP_STILL_OPEN
+  or `QCBOR_ERR_EXTRA_BYTES`.
+
+  This calls the destructor for the string allocator, if one is in
+  use. Because of this, It can't be called multiple times like
+  QCBORDecode_PartialFinish().
+
+  Some CBOR protocols use a CBOR sequence defined in [RFC 8742]
+  (https://tools.ietf.org/html/rfc8742). A CBOR sequence typically
+  doesn't start out with a map or an array. The end of the CBOR is
+  determined in some other way, perhaps by external framing, or by
+  the occurrence of some particular CBOR data item or such. The
+  buffer given to decode must start out with valid CBOR, but it can
+  have extra bytes at the end that are not CBOR or CBOR that is to be
+  ignored.
+
+  QCBORDecode_Finish() should still be called when decoding CBOR
+  sequences to check that the input decoded was well-formed. If the
+  input was well-formed and there are extra bytes at the end @ref
+  QCBOR_ERR_EXTRA_BYTES will be returned.  This can be considered a
+  successful decode.  See also QCBORDecode_PartialFinish().
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:2885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2885)
 
@@ -5721,6 +7429,13 @@ The tag number is 1000. An application can use the tag to decide how to interpre
   ```lm2
   document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public function, see header qcbor/qcbor_decode.h file
+
+  </details>
 
   **C implementation:** [qcbor_decode.c:2853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2853)
 

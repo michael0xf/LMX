@@ -1346,6 +1346,15 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   **Call form `quiet_get_last_error`:** C99 f() does not establish the argument contract
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  quiet_get_last_error retrieves the last error set. If
+  libquiet was compiled with pthread, then this error will be specific
+  to the thread where this is called.
+
+  </details>
+
   **C implementation:** [error.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Ferror.c&lang=en#line-47)
 
   Source: [quiet.h:32](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L32) · [quiet.h:39](https://github.com/quiet/quiet/blob/b64a058ed40a49a8ff777bfb526f2989480eb1ec/include/quiet.h#L39)

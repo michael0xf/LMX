@@ -38,6 +38,16 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Буферное событие может одновременно принадлежать не более чем к одной группе ограничения скорости.
+  Если 'bev' уже является member группы, он будет удален из старой группы перед добавлением в 'g'.
+
+  Возвращайте 0 в случае успеха и -1 в случае неудачи.
+
+  </details>
+
   **Реализация C:** [bufferevent_ratelim.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-735)
 
   Источник: [bufferevent.h:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L869) · [bufferevent.h:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L880)
@@ -241,6 +251,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите для переменной, на которую указывает total_read_out, общее количество byte, когда-либо прочитанных в grp, а для переменной, на которую указывает total_written_out, — общее количество byte, когда-либо записанных в grp.
+
+  </details>
+
   **Реализация C:** [bufferevent_ratelim.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1065)
 
   Источник: [bufferevent.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L999) · [bufferevent.h:1006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L1006)
@@ -295,6 +312,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сбросьте количество byte, прочитанных или записанных в grp, как указано в bufferevent_rate_limit_group_reset_totals().
+
+  </details>
+
   **Реализация C:** [bufferevent_ratelim.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1076)
 
   Источник: [bufferevent.h:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L1010) · [bufferevent.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L1017)
@@ -313,6 +337,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает 0 в случае успеха и -1 в случае неудачи.
+
+  </details>
+
   **Реализация C:** [bufferevent_ratelim.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-672)
 
   Источник: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L832) · [bufferevent.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L838)
@@ -330,6 +361,17 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обоснование заключается в том, что из-за накладных расходов протокола TCP/IP  и поведения ядра, если группа ограничения скорости настолько ограничена в пропускной способности, что вы готовы отправлять только 1 byte за такт на каждое буферное событие, вы можете вместо этого захотеть группировать операции чтения и записи, чтобы вы отправляли N byte на 1/N буферных событий (выбранных случайно) каждый такт, поэтому вы по-прежнему отправляете в среднем byte 1 за такт на одно буферное событие, но вы не отправляете так много крошечных packet.
+
+  Минимальная доля по умолчанию в настоящее время составляет 64 byte.
+
+  Возвращает 0 в случае успеха, -1 в случае неудачи.
+
+  </details>
 
   **Реализация C:** [bufferevent_ratelim.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-703)
 
@@ -367,6 +409,16 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что только некоторые type буферных событий в настоящее время поддерживают ограничение скорости.
+  Это: буферные события на основе socket (обычные и на основе IOCP) и буферные события на основе SSL.
+
+  Возвращает 0 в случае успеха и -1 в случае неудачи.
+
+  </details>
+
   **Реализация C:** [bufferevent_ratelim.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-560)
 
   Источник: [bufferevent.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L796) · [bufferevent.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L808)
@@ -385,6 +437,18 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При вводе буферное событие не вызывает callback чтения пользователя, если в buffer нет данных хотя бы с нижним водяным знаком.	Если buffer чтения выходит за верхнюю границу, событие buffer прекращает чтение из сети.
+  Но имейте в виду, что buffer ввода/чтения bufferevent может превысить верхний предел водяного знака (типичный пример — openssl bufferevent), поэтому вам не следует ретранслировать это.
+
+  На выходе callback пользовательской записи вызывается всякий раз, когда буферизованные данные падают ниже нижнего уровня.  Фильтры, записывающие в этот buffer, будут стараться не записывать в этот buffer больше byte, чем позволяет верхний водяной знак, за исключением случаев очистки.
+
+  Устанавливает водяные знаки
+
+  </details>
+
   **Реализация C:** [bufferevent.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-594)
 
   Источник: [bufferevent.c:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent.c#L589) · [bufferevent.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L515)
@@ -402,6 +466,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. 'cfg' в настоящее время не учитывает ссылки; освобождать его небезопасно, пока ни одно буферное событие не использует его.
+
+  </details>
 
   **Реализация C:** [bufferevent_ratelim.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-176)
 
@@ -455,6 +526,17 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_base_set(input_base input_bufev)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  обратите внимание, что эту function поддерживают только события буфера socket.
+
+  XXXX Должны ли это поддерживать события, не относящиеся к socket буфера?
+
+  см.: bufferevent_new()
+
+  </details>
+
   **Реализация C:** [bufferevent_sock.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-678)
 
   Источник: [bufferevent_sock.c:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_sock.c#L676) · [bufferevent.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L256)
@@ -474,6 +556,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_decref(input_bufev)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предупреждение: убедитесь, что вы знаете, что делаете. В основном используется вместе с bufferevent_incref(). Это освободит все данные, связанные с событием буфера, если reference count достигнет 0.
+
+  </details>
 
   **Реализация C:** [bufferevent.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-799)
 
@@ -495,6 +584,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_disable(input_bufev input_event)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: bufferevent_enable()
+
+  </details>
+
   **Реализация C:** [bufferevent.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-573)
 
   Источник: [bufferevent.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L465) · [bufferevent.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L474)
@@ -514,6 +610,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_enable(input_bufev input_event)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: bufferevent_disable()
+
+  </details>
 
   **Реализация C:** [bufferevent.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-482)
 
@@ -570,6 +673,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_free(input_bufev)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если в буфере события есть ожидающие записи данные, они, вероятно, не будут сброшены до освобождения буферного события.
+
+  </details>
 
   **Реализация C:** [bufferevent.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-806)
 
@@ -640,6 +750,13 @@ evbuffer хранит последовательность байтов, а buff
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пользователь не должен устанавливать callback для этого buffer.
+
+  </details>
 
   **Реализация C:** [bufferevent.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-424)
 
@@ -745,6 +862,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_get_output(input_bufev)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пользователь не должен устанавливать callback для этого buffer.
+
+  При использовании фильтров их необходимо запускать вручную, если были манипуляции с output buffer.
+
+  </details>
+
   **Реализация C:** [bufferevent.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-430)
 
   Источник: [bufferevent.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L439) · [bufferevent.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L452)
@@ -762,6 +888,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_get_priority(input_bufev)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поддерживается только для событий буфера socket.
+
+  </details>
 
   **Реализация C:** [bufferevent.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-442)
 
@@ -798,6 +931,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: buffervent_setcb()
+
+  </details>
 
   **Реализация C:** [bufferevent.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-404)
 
@@ -853,6 +993,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_lock(input_bufev)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Только для использования пользовательскими программами; внутри мы должны вызывать либо bufferevent_incref_and_lock_(), либо BEV_LOCK.
+
+  </details>
+
   **Реализация C:** [bufferevent.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-1027)
 
   Источник: [bufferevent.c:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent.c#L1024) · [bufferevent.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L554)
@@ -872,6 +1019,27 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устарела.  Вместо этого используйте bufferevent_socket_new и bufferevent_set_callbacks.
+
+  Libevent предоставляет абстракцию поверх обычных callback событий.
+  Эта абстракция называется буферизованным событием.  Буферизованное событие предоставляет входные и output buffer, которые автоматически заполняются и опустошаются.  Пользователь буферизованного события больше не имеет дело непосредственно с вводом-выводом, а вместо этого читает входные данные и записывает в output buffer.
+
+  После инициализации structure bufferevent можно повторно использовать с помощью bufferevent_enable() и bufferevent_disable().
+
+  Если чтение включено, событие bufferevent попытается прочитать file descriptor и вызвать callback чтения.  callback записи выполняется всякий раз, когда output buffer опустошается ниже нижней границы записи, которая по умолчанию равна 0.
+
+  Если используются несколько баз, перед первым включением события buffer необходимо вызвать bufferevent_base_set().
+
+  устарела: эта function устарела, поскольку она использует текущую базу событий и поэтому может быть подвержена ошибкам в многопоточных программах.
+  Вместо этого используйте bufferevent_socket_new().
+
+  см.: bufferevent_base_set(), bufferevent_free()
+
+  </details>
 
   **Реализация C:** [bufferevent_sock.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-559)
 
@@ -908,6 +1076,18 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если партнер (или сеть, или злоумышленник) закрывает соединение TCP до закрытия канала SSL, а протокол SSL >= v3, это означает отключение "dirty".  Если allow_dirty_shutdown — 0 (по умолчанию), это отображается как BEV_EVENT_ERROR.
+
+  Если вместо allow_dirty_shutdown=1, a о грязном отключении сообщается как BEV_EVENT_EOF.
+
+  (Обратите внимание, что если протокол < SSLv3, вы всегда получите BEV_EVENT_EOF, поскольку SSL 2  и более ранние версии не могут распознать безопасный
+  соединение близко от грязного.  Это одна из причин (среди многих) не использовать SSL 2.).
+
+  </details>
 
   Источник: [bufferevent_ssl.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L93) · [bufferevent_ssl.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L110)
 
@@ -1013,6 +1193,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поддерживается только для событий буфера socket.
+
+  XXXX Должны ли это поддерживать события, не относящиеся к socket буфера?
+
+  </details>
+
   **Реализация C:** [bufferevent_sock.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-654)
 
   Источник: [bufferevent_sock.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_sock.c#L652) · [bufferevent.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L276)
@@ -1032,6 +1221,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_read(input_bufev input_data input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function bufferevent_read() используется для чтения данных из input buffer.
+
+  </details>
 
   **Реализация C:** [bufferevent.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-470)
 
@@ -1071,6 +1267,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите значение 0 для разумного значения по умолчанию.
+
+  Возвращайте 0 в случае успеха и -1 в случае неудачи.
+
+  </details>
+
   **Реализация C:** [bufferevent_ratelim.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-855)
 
   Источник: [bufferevent.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L887) · [bufferevent.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L895)
@@ -1088,6 +1293,15 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите значение 0 для разумного значения по умолчанию.
+
+  Возвращайте 0 в случае успеха и -1 в случае неудачи.
+
+  </details>
 
   **Реализация C:** [bufferevent_ratelim.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-869)
 
@@ -1107,6 +1321,19 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  timeout буферного события сработает в первый раз, когда пройдет указанное количество времени с момента успешной операции чтения или записи, во время которой буферное событие пыталось выполнить чтение или запись.
+
+  (Другими словами, если чтение или запись отключены или если операция чтения или записи буферного события была приостановлена из-за отсутствия данных для записи, недостаточной пропускной способности и т. д., timeout не активен. timeout становится активным только тогда, когда мы действительно хотим читать или писать.)
+
+  Вызов bufferevent_enable или установка timeout для буферного события, timeout которого уже ожидает, сбрасывает его timeout.
+
+  По истечении timeout соответствующая операция (EV_READ или EV_WRITE) становится неактивной до тех пор, пока вы не включите ее снова.  callback события буферного события вызывается с помощью BEV_EVENT_TIMEOUT|BEV_EVENT_READING  или BEV_EVENT_TIMEOUT|BEV_EVENT_WRITING..
+
+  </details>
+
   **Реализация C:** [bufferevent.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-506)
 
   Источник: [bufferevent.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L485) · [bufferevent.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L512)
@@ -1124,6 +1351,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: bufferevent_new()
+
+  </details>
 
   **Реализация C:** [bufferevent.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-389)
 
@@ -1161,6 +1395,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устарело; используйте bufferevent_set_timeouts
+
+  </details>
+
   **Реализация C:** [bufferevent.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-533)
 
   Источник: [bufferevent.c:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent.c#L531) · [bufferevent_compat.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_compat.h#L82)
@@ -1180,6 +1421,17 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При успешном подключении будет вызван eventcb с установленным BEV_EVENT_CONNECTED.
+
+  Если для буферного события еще не установлен socket, мы выделяем здесь новый socket и делаем его неблокирующим, прежде чем начать.
+
+  Если адрес не указан, мы предполагаем, что socket уже подключается, и настраиваем событие буфера так, чтобы после завершения соединения было получено событие BEV_EVENT_CONNECTED.
+
+  </details>
 
   **Реализация C:** [bufferevent_sock.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-384)
 
@@ -1230,6 +1482,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: bufferevent_free()
+
+  </details>
+
   **Реализация C:** [bufferevent_sock.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-348)
 
   Источник: [bufferevent.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L176) · [bufferevent.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L190)
@@ -1264,6 +1523,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function будет учитывать водяные знаки, если параметры не содержат BEV_TRIG_IGNORE_WATERMARKS. Если параметры содержат BEV_OPT_DEFER_CALLBACKS, callback откладываются.
+
+  </details>
+
   **Реализация C:** [bufferevent.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-277)
 
   Источник: [bufferevent.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L637) · [bufferevent.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L649)
@@ -1281,6 +1547,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если параметры содержат BEV_OPT_DEFER_CALLBACKS, callback откладываются.
+
+  </details>
 
   **Реализация C:** [bufferevent.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-301)
 
@@ -1320,6 +1593,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\bufferevent_write(input_bufev input_data input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function bufferevent_write() можно использовать для записи данных в file descriptor.  Данные добавляются в output buffer и автоматически записываются в descriptor, когда он становится доступным для записи.
+
+  см.: bufferevent_write_buffer()
+
+  </details>
+
   **Реализация C:** [bufferevent.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-452)
 
   Источник: [bufferevent.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L372) · [bufferevent.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L386)
@@ -1339,6 +1621,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: bufferevent_write()
+
+  </details>
 
   **Реализация C:** [bufferevent.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-461)
 
@@ -1374,6 +1663,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавляет данные в buffer событий
+
+  </details>
+
   **Реализация C:** [buffer.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1735)
 
   Источник: [buffer.c:1732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L1732) · [buffer.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L327)
@@ -1393,6 +1689,15 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это деструктивное дополнение.  Данные из одного buffer перемещаются в другой buffer.  Однако ненужных копий memory не происходит.
+
+  см.: evbuffer_remove_buffer()
+
+  </details>
 
   **Реализация C:** [buffer.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-966)
 
@@ -1414,6 +1719,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это неразрушающее дополнение.  Данные из одного buffer копируются в другой buffer.  Однако ненужных копий memory не происходит.
+
+  Обратите внимание, что buffer, уже содержащие ссылки на buffer, не могут быть добавлены к другим buffer.
+
+  </details>
+
   **Реализация C:** [buffer.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1012)
 
   Источник: [buffer.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L456) · [buffer.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L470)
@@ -1433,6 +1747,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последующие вызовы evbuffer_add_cb() добавляют новые callback.  Чтобы удалить этот callback, позвоните evbuffer_remove_cb или evbuffer_remove_cb_entry.
+
+  </details>
 
   **Реализация C:** [buffer.c:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3339)
 
@@ -1454,6 +1775,19 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function позволяет избежать ненужного копирования данных между пользовательской областью и ядром.  Если файл отправки доступен и установлен flag EVBUFFER_FLAG_DRAINS_TO_FD, он использует эти function.  В противном случае он пытается использовать mmap (или CreateFileMapping в Windows).
+
+  function владеет полученным file descriptor и закроет его после завершения передачи данных.
+
+  Результаты использования evbuffer_remove() или evbuffer_pullup() для evbuffers, данные которых были добавлены с помощью этой function, не определены.
+
+  Для более детального управления используйте evbuffer_add_file_segment.
+
+  </details>
+
   **Реализация C:** [buffer.c:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3301)
 
   Источник: [buffer.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L502) · [buffer.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L527)
@@ -1473,6 +1807,15 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что parameter offset и длины этой function имеют значение, отличное от значений, предоставленных evbuffer_file_segment_new: при создании сегмента offset — это offset _внутри file_, а длина — это длина _segment_, тогда как при добавлении сегмента в evbuffer offset равно _внутри segment_, а длина — длина _part сегмента, который вы хотите использовать.
+
+  Другими словами, если у вас есть KiB-файл 10 и вы создаете для него evbuffer_file_segment со offset 20 и длиной 1000, он будет ссылаться на byte 20..1019  включительно.  Если вы затем передадите этот сегмент в evbuffer_add_file_segment и укажете offset 20 и длину 50, вы добавите byte 40..99  включительно.
+
+  </details>
 
   **Реализация C:** [buffer.c:3199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3199)
 
@@ -1494,6 +1837,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет количество byte, необходимых для structure iovec, и гарантирует, что все данные поместятся в одну цепочку. Может использоваться вместо функции, которая постоянно вызывает evbuffer_add() перед использованием для повышения производительности.
+
+  </details>
+
   **Реализация C:** [buffer.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-635)
 
   Источник: [buffer.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1057) · [buffer.h:1071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1071)
@@ -1509,6 +1859,17 @@ evbuffer хранит последовательность байтов, а buff
   **Результат:** Количество добавленных byte в случае успеха или -1 в случае возникновения ошибки.
 
   **Форма вызова `evbuffer_add_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  string имеет формат printf.
+
+  ... argument, которые будут переданы в printf(3)
+
+  см.: evutil_printf(), evbuffer_add_vprintf()
+
+  </details>
 
   **Реализация C:** [buffer.c:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2913)
 
@@ -1529,6 +1890,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  memory должна оставаться действительной до тех пор, пока все добавленные данные не будут прочитаны.  Эта function сохраняет только ссылку на memory, фактически не создавая накладных расходов на копирование.
+
+  </details>
 
   **Реализация C:** [buffer.c:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2926)
 
@@ -1630,6 +1998,19 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Фиксирует часть пространства, ранее зарезервированного с помощью evbuffer_reserve_space().  После этого он становится доступен для чтения.
+
+  Эта function может вернуть ошибку, если pointer в экстентах не совпадает с pointer, возвращаемым из evbuffer_reserve_space, или если данные были добавлены в buffer после того, как место было зарезервировано.
+
+  Если вы хотите зафиксировать меньше данных, чем у вас есть зарезервированное пространство, измените pointer iov_len соответствующего экстента на меньшее значение.  Обратите внимание, что вы могли бы получить больше места, чем запрашивали, если бы оно было доступно!
+
+  см.: evbuffer_reserve_space()
+
+  </details>
+
   **Реализация C:** [buffer.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-724)
 
   Источник: [buffer.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L302) · [buffer.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L324)
@@ -1649,6 +2030,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если запрошено больше byte, чем доступно в evbuffer, мы извлекаем только столько byte, сколько доступно.
+
+  </details>
 
   **Реализация C:** [buffer.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1189)
 
@@ -1670,6 +2058,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если запрошено больше byte, чем доступно в evbuffer, мы извлекаем только столько byte, сколько доступно.
+
+  </details>
+
   **Реализация C:** [buffer.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1195)
 
   Источник: [buffer.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L367) · [buffer.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L380)
@@ -1687,6 +2082,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это можно использовать для сериализации всех callback в один thread выполнения.
+
+  </details>
 
   **Реализация C:** [buffer.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-411)
 
@@ -1728,6 +2130,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: если lock включена, lock будет удерживаться при вызове callback.  Если вы не будете осторожны, это может привести к тупику.  Планируйте соответственно!
+
+  </details>
+
   **Реализация C:** [buffer.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-424)
 
   Источник: [buffer.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L161) · [buffer.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L174)
@@ -1748,6 +2157,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_expand(input_buf input_datlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Расширяет доступное пространство в evbuffer как минимум до datlen, так что добавление дополнительных byte datlen не потребует каких-либо новых выделений.
+
+  </details>
+
   **Реализация C:** [buffer.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2166)
 
   Источник: [buffer.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L251) · [buffer.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L262)
@@ -1766,6 +2182,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  callback очистки будет вызван, когда больше не будет ссылок на evbuffer_file_segment.
+
+  </details>
+
   **Реализация C:** [buffer.c:3151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3151)
 
   Источник: [buffer.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L612) · [buffer.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L620)
@@ -1783,6 +2206,13 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_file_segment_free(input_seg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно безопасно вызывать, даже если сегмент был добавлен в один или несколько evbuffers.  evbuffer_file_segment не будет освобожден до тех пор, пока на него больше не останется ссылок.
+
+  </details>
 
   **Реализация C:** [buffer.c:3160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3160)
 
@@ -1803,6 +2233,19 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function позволяет избежать ненужного копирования данных между пользовательской областью и ядром.  Там, где это возможно, он использует файл отправки или соединение.
+
+  file descriptor не должен закрываться, пока какой-либо evbuffer использует этот сегмент.
+
+  Результаты использования evbuffer_remove() или evbuffer_pullup() или любой другой function, которая считывает byte из evbuffer в любом evbuffer, содержащем вновь возвращенный сегмент, не определены, если вы не передадите flag EVBUF_FS_DISABLE_SENDFILE этой function.
+
+  TODO(niels): мы можем добавить автоматическое преобразование в mmap, если используются evbuffer_remove() или evbuffer_pullup().
+
+  </details>
 
   **Реализация C:** [buffer.c:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2969)
 
@@ -1862,6 +2305,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_freeze(input_buf input_at_front)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если передняя часть buffer заморожена, операции, которые сливают данные из передней части buffer или добавляют данные в buffer, завершатся неудачно, пока он не будет разморожен.   Если задний buffer заморожен, операции по добавлению данных из buffer завершатся неудачно, пока он не будет разморожен.
+
+  </details>
+
   **Реализация C:** [buffer.c:3406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3406)
 
   Источник: [buffer.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1019) · [buffer.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1034)
@@ -1893,6 +2343,13 @@ evbuffer хранит последовательность байтов, а buff
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это полезно при обработке данных, которые могут быть разделены на несколько цепочек или все они могут находиться в первой цепочке.  Таким образом, можно избежать вызовов evbuffer_pullup(), которые вызывают перераспределение и копирование данных.
+
+  </details>
 
   **Реализация C:** [buffer.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-621)
 
@@ -1972,6 +2429,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pointer на данные возвращаются путем заполнения array 'vec_out' pointer на один или несколько экстентов данных внутри buffer.
+
+  Общий объем данных в экстентах, которые вы получаете обратно, может быть больше, чем вы запрашивали (если в последнем экстенте данных больше, чем вы запросили) или меньше (если вы не предоставили достаточное количество evbuffer_iovecs или если в buffer не так много данных, как вы просили).
+
+  </details>
+
   **Реализация C:** [buffer.c:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2790)
 
   Источник: [buffer.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L825) · [buffer.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L854)
@@ -2032,6 +2498,17 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Есть два способа использовать эту function: вы можете вызвать evbuffer_ptr_set(buf, &pos, N, EVBUFFER_PTR_SET), чтобы переместить 'pos' на позицию 'N' byte после начала buffer, или evbuffer_ptr_set(buf, &pos, N, EVBUFFER_PTR_ADD), чтобы переместить 'pos' вперед на 'N' byte.
+
+  Если evbuffer_ptr не инициализирован, эту function можно вызвать только с помощью EVBUFFER_PTR_SET.
+
+  evbuffer_ptr может представлять любую позицию от начала buffer до позиции сразу после конца buffer.
+
+  </details>
+
   **Реализация C:** [buffer.c:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2628)
 
   Источник: [buffer.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L780) · [buffer.h:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L803)
@@ -2072,6 +2549,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  TODO(niels): должна ли эта function возвращать ev_ssize_t и сколько принимать ev_ssize_t?
+
+  см.: evbuffer_write()
+
+  </details>
+
   **Реализация C:** [buffer.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2289)
 
   Источник: [buffer.c:2286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L2286) · [buffer.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L724)
@@ -2091,6 +2577,16 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_readline(input_buffer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает строку, оканчивающуюся либо '\r\n', '\n\r', либо '\r', либо '\n'.
+  Возвращенный buffer должен быть освобожден вызываемым объектом.
+
+  устарела: эта function признана устаревшей, поскольку ее поведение некорректно практически для любого протокола, а также потому, что она полностью включена в состав evbuffer_readln().
+
+  </details>
 
   **Реализация C:** [buffer.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1473)
 
@@ -2112,6 +2608,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает строку, оканчивающуюся EOL, как определено argument evbuffer_eol_style.  Возвращает вновь выделенную строку, завершающуюся нулем; вызывающая сторона должна освободить возвращаемое значение.  EOL не включен в возвращаемую строку.
+
+  </details>
+
   **Реализация C:** [buffer.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1692)
 
   Источник: [buffer.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L423) · [buffer.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L438)
@@ -2132,6 +2635,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если запрошено больше byte, чем доступно в evbuffer, мы извлекаем только столько byte, сколько доступно.
+
+  Считывает данные из buffer событий и сливает прочитанные byte.
+
+  </details>
+
   **Реализация C:** [buffer.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1175)
 
   Источник: [buffer.c:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L1173) · [buffer.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L339)
@@ -2151,6 +2663,15 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если запрошено больше byte, чем доступно в src, buffer src полностью опорожняется.
+
+  XXXX должен вернуть ev_ssize_t.
+
+  </details>
 
   **Реализация C:** [buffer.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1265)
 
@@ -2192,6 +2713,13 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызов этой function делает handle недействительным.
+
+  </details>
+
   **Реализация C:** [buffer.c:3354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3354)
 
   Источник: [buffer.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L909) · [buffer.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L918)
@@ -2211,6 +2739,24 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предоставляет пространство в последней цепочке или цепочках evbuffer, куда пользователь может произвольно записывать.  Пространство не станет доступным для чтения, пока оно не будет зафиксировано с помощью evbuffer_commit_space().
+
+  Пространство доступно в виде одного или нескольких экстентов, представленных начальным pointer и длиной.  Вы можете сделать memory доступной только в одном экстенте.  Однако разрешение большего количества экстентов делает function более эффективной.
+
+  Несколько последующих вызовов этой function сделают одно и то же пространство доступным до тех пор, пока не будет вызван evbuffer_commit_space().
+
+  Делать что-либо, что перемещается по structure внутренней memory buffer, прежде чем зафиксировать пространство, является ошибкой.
+
+  Примечание. В настоящее время код не использует более двух экстентов.
+  Это может измениться в будущих версиях.
+
+  см.: evbuffer_commit_space()
+
+  </details>
 
   **Реализация C:** [buffer.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-671)
 
@@ -2312,6 +2858,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последующие вызовы evbuffer_setcb() заменяют callback, установленные предыдущими вызовами.  Установка callback на NULL удаляет любой ранее установленный callback.
+
+  устарела: эта function устарела, поскольку она очищает все предыдущие callback, установленные в evbuffer, что может привести к путанице в поведении, если несколько частей кода хотят добавить свои собственные callback в buffer.  Вместо этого используйте evbuffer_add(), evbuffer_del(),  и evbuffer_setflags() для управления собственными callback evbuffer, не мешая callback, установленным другими.
+
+  </details>
+
   **Реализация C:** [buffer.c:3317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3317)
 
   Источник: [buffer_compat.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L75) · [buffer_compat.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L96)
@@ -2370,6 +2925,15 @@ evbuffer хранит последовательность байтов, а buff
   net\event\libevent\evbuffer_write(input_buffer input_fd)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Евбуфер будет опустошен после успешной записи byte.
+
+  см.: evbuffer_read()
+
+  </details>
+
   **Реализация C:** [buffer.c:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2577)
 
   Источник: [buffer.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L695) · [buffer.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L706)
@@ -2389,6 +2953,15 @@ evbuffer хранит последовательность байтов, а buff
   ```lm2
   net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Евбуфер будет опустошен после успешной записи byte.
+
+  см.: evbuffer_read()
+
+  </details>
 
   **Реализация C:** [buffer.c:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2529)
 

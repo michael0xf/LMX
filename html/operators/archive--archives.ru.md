@@ -479,6 +479,13 @@
   archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  TODO: Эта функция теперь чертовски сложна из-за zip64, разделить ее?
+
+  </details>
+
   **Реализация C:** [miniz_zip.c:4044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4044)
 
   Источник: [miniz_zip.c:4043](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4043) · [miniz_zip.h:415](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L415)
@@ -496,6 +503,13 @@
   ```lm2
   archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  TODO: pArchive_name  — это ужасное имя!
+
+  </details>
 
   **Реализация C:** [miniz_zip.c:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-3081)
 
@@ -559,13 +573,24 @@
 
 - [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11707)
 
-  То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия. Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
+  То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
 
   **Форма вызова [`unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11707):**
 
   ```lm2
   archive\minizip\unzCloseCurrentFile(input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
+
+  Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
+
+  Закройте файл в zip-архиве, открытый с помощью unzOpenCurrentFile. Верните UNZ_CRCERROR, если весь файл был прочитан, но CRC не подходит.
+
+  </details>
 
   **Реализация C:** [unzip.c:1867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1867)
 
@@ -613,13 +638,25 @@
 
 - [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L11090)
 
-  То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия. Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
+  То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
 
   **Форма вызова [`unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L11090):**
 
   ```lm2
   archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
+
+  Примечание: вы можете установить parameter уровня как NULL (если вам не нужен известный уровень, но вы CANNOT установите parameter method как NULL
+
+  Открыть для чтения данных текущий файл в zip-архиве.
+  Если ошибок нет и файл открыт, return value — UNZ_OK.
+
+  </details>
 
   **Реализация C:** [unzip.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1340)
 
@@ -657,6 +694,16 @@
   archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтение byte из текущего файла.
+  buf содержит buffer, в который должны быть скопированы данные, размером с buf.
+
+  вернуть количество скопированных byte, если скопированы некоторые byte, вернуть 0, если был достигнут конец файла, вернуть <0 с error code, если есть ошибка (UNZ_ERRNO для ошибки IO или ошибка zLib для ошибки распаковки)
+
+  </details>
+
   **Реализация C:** [unzip.c:1549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1549)
 
   Источник: [unzip.c:1539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1539) · [unzip.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L380)
@@ -683,13 +730,22 @@
 
 - [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11430)
 
-  Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION). Для zip64 устанавливается значение 1, если в заголовок локального файла необходимо добавить блок расширенной информации zip64. это должен быть '1', если несжатый размер >= 0xffffffff.
+  Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION).
 
   **Форма вызова [`zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11430):**
 
   ```lm2
   archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION).
+
+  Для zip64 устанавливается значение 1, если в заголовок локального файла необходимо добавить блок расширенной информации zip64. это должен быть '1', если несжатый размер >= 0xffffffff.
+
+  </details>
 
   **Реализация C:** [zip.c:1542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1542)
 
@@ -776,6 +832,13 @@
   ```lm2
   archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Здесь это не делается, потому что тогда нам нужно перераспределить новый buffer, поскольку parameter являются 'const', и я хочу свести к минимуму ненужные выделения.
+
+  </details>
 
   **Реализация C:** [zip.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1275)
 
@@ -966,6 +1029,15 @@
   archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: убедитесь, что предоставленный output buffer достаточно велик.
+  function zip_entry_size (возвращает несжатый размер текущей записи) может быть полезна для оценки необходимого размера buffer.
+  Для больших записей используйте function zip_entry_extract.
+
+  </details>
+
   **Реализация C:** [zip.c:2713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2713)
 
   Источник: [zip.h:436](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L436) · [zip.h:453](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L453)
@@ -986,6 +1058,14 @@
   ```lm2
   archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: API-интерфейс iterator использует выделение для создания своего состояния
+  примечание: каждый вызов будет повторяться с начала записи
+
+  </details>
 
   **Реализация C:** [zip.c:2758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2758)
 
@@ -1027,6 +1107,13 @@
   archive\kuba_zip\zip_entry_open(input_zip input_entryname)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для zip-архива, открытого в режиме 'w' или 'a', function добавит новую запись. В режиме только для чтения function пытается найти запись в глобальном словаре.
+
+  </details>
+
   **Реализация C:** [zip.c:2011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2011)
 
   Источник: [zip.h:238](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L238) · [zip.h:250](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L250)
@@ -1067,6 +1154,13 @@
   archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function действительна только в том случае, если zip-архив был открыт в режиме 'r' (только чтение).
+
+  </details>
+
   **Реализация C:** [zip.c:2019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2019)
 
   Источник: [zip.h:267](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L267) · [zip.h:278](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L278)
@@ -1086,6 +1180,13 @@
   ```lm2
   archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для zip-архива, открытого в режиме 'w' или 'a', function добавит новую запись. В режиме только для чтения function пытается найти запись в глобальном словаре (с учетом регистра).
+
+  </details>
 
   **Реализация C:** [zip.c:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2015)
 
@@ -1127,6 +1228,16 @@
   ```lm2
   archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function выделяет достаточно memory для output buffer.
+
+  примечание: не забудьте освободить memory, выделенную для output buffer.
+  для больших записей обратите внимание на function zip_entry_extract.
+
+  </details>
 
   **Реализация C:** [zip.c:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2679)
 
@@ -1546,6 +1657,13 @@ EndOfArchive:
   archive\minizip\unzGetOffset64(input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Дополнения RX '2004
+
+  </details>
+
   **Реализация C:** [unzip.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1940)
 
   Источник: [unzip.c:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1939) · [unzip.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L429)
@@ -1596,6 +1714,14 @@ EndOfArchive:
   archive\minizip\unzGoToFirstFile(input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите текущий файл zip-файла в качестве первого файла.
+  верните UNZ_OK, если проблем нет.
+
+  </details>
+
   **Реализация C:** [unzip.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1060)
 
   Источник: [unzip.c:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1056) · [unzip.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L228)
@@ -1613,6 +1739,14 @@ EndOfArchive:
   ```lm2
   archive\minizip\unzGoToNextFile(input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите текущий файл zip-файла на следующий файл.
+  верните UNZ_OK, если проблем нет, верните UNZ_END_OF_LIST_OF_FILE, если фактический файл был самым последним.
+
+  </details>
 
   **Реализация C:** [unzip.c:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1080)
 
@@ -1634,6 +1768,14 @@ EndOfArchive:
   ```lm2
   archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Попробуйте найти файл szFileName в zip-файле.
+  Значение iCaseSensitivity см. в unzStringFileNameCompare.
+
+  </details>
 
   **Реализация C:** [unzip.c:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1112)
 
@@ -1899,6 +2041,15 @@ EndOfArchive:
   archive\kuba_zip\zip_entry_name(input_zip)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Основное различие между именем пользовательской записи и именем локальной записи — это необязательный относительный путь.
+  В соответствии со спецификацией format файла .ZIP — сохраненный путь не должен содержать букву диска или устройства или косую черту в начале.
+  Все косые черты должны быть прямыми '/', а не обратными косыми чертами '\' для совместимости с файловыми системами Amiga, UNIX и т. д.
+
+  </details>
+
   **Реализация C:** [zip.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2326)
 
   Источник: [zip.h:289](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L289) · [zip.h:303](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L303)
@@ -2044,6 +2195,13 @@ EntryFitsBuffer:
   ```lm2
   archive\zlib\gzerror(input_file input_errnum)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzlib.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-517)
 
@@ -2223,6 +2381,13 @@ EntryFitsBuffer:
   archive\miniz\mz_zip_is_zip64(input_pZip)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Тот факт, что архив не в формате zip64, не обязательно означает, что в нем нет дополнительного field расширенной информации Zip64, ага.
+
+  </details>
+
   **Реализация C:** [miniz_zip.c:4800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4800)
 
   Источник: [miniz_zip.c:4799](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.c#L4799) · [miniz_zip.h:285](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_zip.h#L285)
@@ -2293,6 +2458,15 @@ EntryFitsBuffer:
   archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите глобальную string комментария ZipFile в buffer szComment.
+  uSizeBuf — размер buffer szComment.
+  вернуть количество скопированных byte или error code <0
+
+  </details>
+
   **Реализация C:** [unzip.c:1913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1913)
 
   Источник: [unzip.c:1908](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1908) · [unzip.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L211)
@@ -2310,6 +2484,18 @@ EntryFitsBuffer:
   ```lm2
   archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прочитать дополнительное field из текущего файла (открытого unzOpenCurrentFile). Это версия дополнительного field с локальным заголовком (иногда в версии с локальным заголовком содержится больше информации, чем в центральном заголовке).
+
+  если buf==NULL, он возвращает размер локального дополнительного field, которое можно прочитать
+
+  если buf!=NULL, len — размер buffer, дополнительный заголовок копируется в buf.
+  return value — это количество byte, скопированных в buf, или (если <0) error code.
+
+  </details>
 
   **Реализация C:** [unzip.c:1820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1820)
 
@@ -2329,6 +2515,13 @@ EntryFitsBuffer:
   archive\minizip\unzeof(input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вернуть 1, если был достигнут конец файла, 0 в другом месте
+
+  </details>
+
   **Реализация C:** [unzip.c:1789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1789)
 
   Источник: [unzip.c:1786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L1786) · [unzip.h:402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L402)
@@ -2346,6 +2539,15 @@ EntryFitsBuffer:
   ```lm2
   archive\minizip\unztell(input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вернуть количество скопированных byte, если скопированы некоторые byte, вернуть 0, если был достигнут конец файла, вернуть <0 с error code, если есть ошибка (UNZ_ERRNO для ошибки IO или ошибка zLib для ошибки распаковки)
+
+  Укажите текущую позицию в несжатых данных
+
+  </details>
 
   **Реализация C:** [unzip.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1756)
 
@@ -2613,6 +2815,24 @@ EntryFitsBuffer:
   archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  outBuffer должен быть 0 перед первым вызовом для каждого нового архива.
+
+  Извлечение cache:
+  Если вам нужно распаковать более одного файла, вы можете отправить эти значения из предыдущего вызова:
+  blockIndex,
+  outBuffer,
+  outBufferSize
+  Вы можете рассматривать "*outBuffer" как cache сплошного блока. Если ваш архив надежный, это увеличит скорость распаковки.
+
+  Если вы используете внешнюю function, вы можете объявить эти переменные cache 3 (blockIndex, outBuffer, outBufferSize) as static в этой внешней function.
+
+  Освободите *outBuffer и установите для *outBuffer значение 0, если вы хотите очистить cache.
+
+  </details>
+
   **Реализация C:** [7zArcIn.c:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-1603)
 
   Источник: [7z.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L155) · [7z.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7z.h#L175)
@@ -2758,6 +2978,14 @@ EntryFitsBuffer:
   archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если on_extract_entry не NULL, callback будет вызван после успешного извлечения каждой записи zip.
+  Возврат отрицательного значения из callback приведет к прерыванию и возврату ошибки. Последний argument (void *arg) является необязательным, его можно использовать для передачи данных в callback on_extract_entry.
+
+  </details>
+
   **Реализация C:** [zip.c:3382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3382)
 
   Источник: [zip.h:706](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L706) · [zip.h:722](https://github.com/kuba--/zip/blob/5f68005531b1505129baa27de2dfbf26c0d4172a/src/zip.h#L722)
@@ -2777,6 +3005,14 @@ EntryFitsBuffer:
   ```lm2
   archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если on_extract не NULL, callback будет вызван после успешного извлечения каждой записи zip.
+  Возврат отрицательного значения из callback приведет к прерыванию и возврату ошибки. Последний argument (void *arg) является необязательным, его можно использовать для передачи данных в callback on_extract.
+
+  </details>
 
   **Реализация C:** [zip.c:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3039)
 
@@ -3339,6 +3575,15 @@ EntryFitsBuffer:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закройте ZipFile, открытый с помощью unzOpen.
+  Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose.
+  верните UNZ_OK, если проблем нет.
+
+  </details>
+
   **Реализация C:** [unzip.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-668)
 
   Источник: [unzip.c:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.c#L663) · [unzip.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/unzip.h#L194)
@@ -3367,13 +3612,20 @@ EntryFitsBuffer:
 
 - [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10852)
 
-  Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip". Если zip-файл не может быть открыт (файл не существует или недействителен), return value является NULL. В противном случае return value является handle unzFile, который можно использовать с другой function этот пакет распаковки "64" принимает константный pointer void*, поскольку путь — это просто значение, передаваемое callback open64_file_func. В Windows, если UNICODE определен с использованием fill_fopen64_filefunc, путь представляет собой pointer на широкую string в Юникоде (LPCTSTR). LPCWSTR), поэтому const char* не описывает реальность
+  Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip".
 
   **Форма вызова [`unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10852):**
 
   ```lm2
   archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip". Если zip-файл не может быть открыт (файл не существует или недействителен), return value является NULL. В противном случае return value является handle unzFile, который можно использовать с другой function этот пакет распаковки "64" принимает константный pointer void*, поскольку путь — это просто значение, передаваемое callback open64_file_func. В Windows, если UNICODE определен с использованием fill_fopen64_filefunc, путь представляет собой pointer на широкую string в Юникоде (LPCTSTR). LPCWSTR), поэтому const char* не описывает реальность
+
+  </details>
 
   **Реализация C:** [unzip.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-628)
 
@@ -4004,6 +4256,30 @@ EntryFitsBuffer:
   archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SRes SeqInStream_Read2(ISeqInStreamPtr stream, void *buf, size_t size, SRes errorType)
+  {
+  while (size != 0)
+  {
+  size_t processed = size;
+  RINOK(ISeqInStream_Read(stream, buf, &processed))
+  if (processed == 0)
+  return errorType;
+  buf = (void *)((Byte *)buf + processed);
+  size -= processed;
+  }
+  return SZ_OK;
+  }
+
+  SRes SeqInStream_Read(ISeqInStreamPtr stream, void *buf, size_t size)
+  {
+  return SeqInStream_Read2(stream, buf, size, SZ_ERROR_INPUT_EOF);
+  }
+
+  </details>
+
   **Реализация C:** [7zStream.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-52)
 
   Источник: [7zStream.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zStream.c#L30) · [7zTypes.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/lzma_sdk/C/7zTypes.h#L353)
@@ -4021,6 +4297,13 @@ EntryFitsBuffer:
   ```lm2
   archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  7zStream.c -- 7z Потоковые function 2023-04-02 : Игорь Павлов : Общественное достояние
+
+  </details>
 
   **Реализация C:** [7zStream.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-11)
 
@@ -4040,6 +4323,17 @@ EntryFitsBuffer:
   archive\zlib\gzclearerr(input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложение не должно изменять возвращаемую string.  Будущие вызовы этой function могут сделать недействительной ранее возвращенную string.  Если файл закрыт, string, ранее возвращенная gzerror, больше не будет доступна.
+
+  gzerror() следует использовать для различения ошибок от конца файла для тех function, которые указаны выше, которые не различают эти случаи в своих return value.
+
+  -- см. zlib.h --
+
+  </details>
+
   **Реализация C:** [gzlib.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-535)
 
   Источник: [gzlib.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L534) · [zlib.h:1785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1785)
@@ -4058,6 +4352,21 @@ EntryFitsBuffer:
   archive\zlib\gzclose(input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если входной файл пуст, gzdirect() вернет true, поскольку входные данные не содержат stream gzip.
+
+  Если gzdirect() используется сразу после gzopen() или gzdopen(), это приведет к выделению buffer, позволяющих прочитать файл и определить, является ли он файлом gzip. Поэтому, если используется gzbuffer(), его следует вызывать перед gzdirect(). Если входные данные записываются одновременно или устройство неблокируется, то gzdirect() может дать другой ответ после того, как будут накоплены четыре byte входных данных, что необходимо для подтверждения или отклонения заголовка gzip. До этого gzdirect() вернет true (1).
+
+  При записи gzdirect() возвращает true (1), если была запрошена прозрачная запись ("wT" для режима gzopen()), или false (0) в противном случае.  (Примечание:
+  gzdirect() не требуется при записи.  Прозрачная запись должна быть явно запрошена, чтобы приложение уже знало ответ.  При статическом связывании использование gzdirect() будет включать весь код zlib для чтения и распаковки файлов gzip, что может быть нежелательно.)
+
+  gzclose() находится в отдельном файле, поэтому он подключается только в том случае, если он используется.
+  Таким образом, вместо этого можно использовать другие function gzclose, чтобы избежать связывания ненужных процедур сжатия или распаковки.
+
+  </details>
+
   **Реализация C:** [gzclose.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzclose.c&lang=ru#line-11)
 
   Источник: [gzclose.c:8](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzclose.c#L8) · [zlib.h:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1736)
@@ -4075,6 +4384,15 @@ EntryFitsBuffer:
   ```lm2
   archive\zlib\gzclose_r(input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  gzclose вернет Z_STREAM_ERROR, если файл недействителен, Z_ERRNO при ошибке операции с файлом, Z_MEM_ERROR, если недостаточно memory, Z_BUF_ERROR, если последнее чтение завершилось в середине stream gzip, или Z_OK в случае успеха.
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzread.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=ru#line-704)
 
@@ -4112,6 +4430,15 @@ EntryFitsBuffer:
   archive\zlib\gzeof(input_file)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает текущее сжатое (фактическое) offset чтения или записи файла.  Это offset включает в себя количество byte, предшествующих stream gzip, например, при добавлении или при использовании gzdopen() для чтения.  При чтении offset не включает еще неиспользованный буферизованный ввод.  Эту информацию можно использовать для индикатора прогресса.  В случае ошибки gzoffset() возвращает -1.
+
+  -- см. zlib.h --
+
+  </details>
+
   **Реализация C:** [gzlib.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-502)
 
   Источник: [gzlib.c:501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L501) · [zlib.h:1710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1710)
@@ -4130,6 +4457,16 @@ EntryFitsBuffer:
   archive\zlib\gzflush(input_file input_flush)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  gzungetc(-1, file) заставит выполнить любой ожидающий поиск. Затем gztell() сообщит о позиции, даже если запрошенный поиск достиг конца файла.
+  Это можно использовать для определения количества несжатых byte в файле gzip без необходимости чтения его в buffer.
+
+  -- см. zlib.h --
+
+  </details>
+
   **Реализация C:** [gzwrite.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=ru#line-638)
 
   Источник: [gzwrite.c:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L637) · [zlib.h:1638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1638)
@@ -4147,6 +4484,13 @@ EntryFitsBuffer:
   ```lm2
   archive\zlib\gzgetc(input_file)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzread.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=ru#line-515)
 
@@ -4202,6 +4546,13 @@ EntryFitsBuffer:
   archive\zlib\gzopen64(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -- см. zlib.h --
+
+  </details>
+
   **Реализация C:** [gzlib.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-298)
 
   Источник: [gzlib.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L297) · [zlib.h:1981](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1981)
@@ -4234,6 +4585,15 @@ EntryFitsBuffer:
 
   **Форма вызова `gzprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  gzfwrite() возвращает количество полных записанных элементов размера size или ноль, если произошла ошибка.  Если произведение размера и нитемов переполняется, т.е. товар не помещается в z_size_t, то ничего не записывается, возвращается ноль и устанавливается состояние ошибки Z_STREAM_ERROR.
+
+  При записи одновременно читаемого файла или неблокируемого файла размером != 1 может быть записан частичный элемент без возможности узнать, какая его часть не была записана, что приведет к потере данных.  В этом случае вместо этого используйте size == 1 или gzwrite().
+
+  </details>
+
   **Реализация C:** [gzwrite.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=ru#line-513)
 
   Источник: [zlib.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1538) · [zlib.h:1556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1556)
@@ -4251,6 +4611,17 @@ EntryFitsBuffer:
   ```lm2
   archive\zlib\gzputc(input_file input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  gzgets возвращает buf, который представляет собой строку с нулевым завершением, или возвращает NULL для конца файла или в случае ошибки. Если какие-то данные были прочитаны до ошибки, то эти данные возвращаются до тех пор, пока не будут исчерпаны, после чего следующий вызов вернет NULL, чтобы сигнализировать об ошибке.
+
+  gzgets можно использовать как для одновременно записываемого файла, так и для неблокирующего устройства, как для gzread(). Однако строки могут быть разбиты посередине, и при необходимости приложение сможет собрать их заново.
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzwrite.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=ru#line-322)
 
@@ -4270,6 +4641,17 @@ EntryFitsBuffer:
   archive\zlib\gzputs(input_file input_s)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В последнем случае также может произойти переполнение buffer с непредсказуемыми последствиями, что возможно только в том случае, если zlib был скомпилирован с небезопасными function sprintf() или vsprintf(), поскольку безопасные function snprintf() и vsnprintf() были недоступны. Это справедливо только для compiler C, отличного от ANSI. Возможно, zlib был создан без gzprintf(), поскольку безопасные function были недоступны, а небезопасный вариант gzprintf() был невозможен, и в этом случае gzprintf() возвращает Z_STREAM_ERROR. Все эти возможности можно определить с помощью zlibCompileFlags().
+
+  Если возвращается Z_BUF_ERROR, значит ничего не было записано из-за остановки в неблокируемом пункте назначения записи. Операцию можно повторить.
+
+  -- см. zlib.h --
+
+  </details>
+
   **Реализация C:** [gzwrite.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=ru#line-365)
 
   Источник: [gzwrite.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L364) · [zlib.h:1560](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1560)
@@ -4287,6 +4669,15 @@ EntryFitsBuffer:
   ```lm2
   archive\zlib\gzread(input_file input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  gzsetparams возвращает Z_OK в случае успеха, Z_STREAM_ERROR, если файл не был открыт для записи, Z_ERRNO, если произошла ошибка при записи сброшенных данных, или Z_MEM_ERROR, если возникла ошибка memory allocation.
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzread.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=ru#line-425)
 
@@ -4377,6 +4768,17 @@ EntryFitsBuffer:
   ```lm2
   archive\zlib\gzwrite(input_file input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  gzfread() возвращает количество прочитанных полных элементов размера size или ноль, если был достигнут конец файла и полный элемент не удалось прочитать, или если произошла ошибка.  Если возвращается ноль, необходимо обратиться к gzerror(), чтобы определить, произошла ли ошибка.  Если какие-то данные были прочитаны до ошибки, то эти данные возвращаются до тех пор, пока не будут исчерпаны, после чего следующий вызов вернет ноль, а gzerror() сообщит об ошибке.  Если умножение размера и числа переполняется, т. е. товар не помещается в z_size_t, то ничего не считывается, возвращается ноль и устанавливается состояние ошибки Z_STREAM_ERROR.
+
+  В случае, если достигнут конец файла и в конце доступен только частичный элемент, т. е. оставшаяся длина несжатых данных не кратна размеру, тогда последний частичный элемент все равно считывается в buf и устанавливается flag конца файла.  Длина прочитанного частичного элемента не указывается, но ее можно определить по результату gztell().  Это поведение такое же, как и у реализаций fread() в обычных библиотеках. Это может привести к потере данных, если использовать размер != 1 при чтении одновременно записываемого файла или неблокирующего файла. В этом случае вместо этого используйте size == 1 или gzread().
+
+  -- см. zlib.h --
+
+  </details>
 
   **Реализация C:** [gzwrite.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=ru#line-270)
 
@@ -4639,6 +5041,13 @@ EntryFitsBuffer:
   archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: после завершения необходимо закрыть с помощью LZ4F_readClose().
+
+  </details>
+
   **Реализация C:** [lz4file.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-222)
 
   Источник: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L51) · [lz4file.h:66](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4file.h#L66)
@@ -4667,7 +5076,7 @@ EntryFitsBuffer:
 
 - [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1965)
 
-  v1.11.0+ Перемещает позицию чтения в декодированных данных, например fseek(). : SEEK_SET (с начала) или SEEK_CUR (с текущей позиции). SEEK_END не поддерживается. Поиск вперед декодирует и отбрасывает данные до запрошенной позиции. Для поиска назад требуется, чтобы FILE* был доступным для поиска: декодирование возобновляется с ближайшей предыдущей точки возобновления, записываемой автоматически во время чтения: начинается frame, и блок начинается внутри frame с использованием независимых блоков. Внутри frame, использующих связанные блоки, декодирование возобновляется с начала frame: отдавайте предпочтение независимым блокам для файлов, предназначенных для произвольного доступа.
+  v1.11.0+ Перемещает позицию чтения в декодированных данных, например fseek(). : SEEK_SET (с начала) или SEEK_CUR (с текущей позиции).
 
   **Результат:** : 0 в случае успеха или error code (можно проверить с помощью LZ4F_isError()).
   Поиск за пределами декодированных данных останавливается в конце и возвращает ошибку.
@@ -4677,6 +5086,13 @@ EntryFitsBuffer:
   ```lm2
   archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  v1.11.0+ Перемещает позицию чтения в декодированных данных, например fseek(). : SEEK_SET (с начала) или SEEK_CUR (с текущей позиции). SEEK_END не поддерживается. Поиск вперед декодирует и отбрасывает данные до запрошенной позиции. Для поиска назад требуется, чтобы FILE* был доступным для поиска: декодирование возобновляется с ближайшей предыдущей точки возобновления, записываемой автоматически во время чтения: начинается frame, и блок начинается внутри frame с использованием независимых блоков. Внутри frame, использующих связанные блоки, декодирование возобновляется с начала frame: отдавайте предпочтение независимым блокам для файлов, предназначенных для произвольного доступа.
+
+  </details>
 
   **Реализация C:** [lz4file.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-397)
 
@@ -4769,6 +5185,13 @@ EntryFitsBuffer:
   ```lm2
   archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: после завершения необходимо закрыть с помощью LZ4F_writeClose().
+
+  </details>
 
   **Реализация C:** [lz4file.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-553)
 
@@ -5028,6 +5451,13 @@ EntryFitsBuffer:
   archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уровень на самом деле может варьироваться от [0,10] (10  — это максимальный уровень "hidden", где нам нужно немного больше сжатия, и это нормально, если пропускная способность для некоторых файлов резко упадет).
+
+  </details>
+
   **Реализация C:** [miniz_tdef.c:1462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=ru#line-1462)
 
   Источник: [miniz_tdef.c:1461](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.c#L1461) · [miniz_tdef.h:184](https://github.com/richgel999/miniz/blob/77d0dce8627735138c51770d1799a1ef48f2117d/miniz_tdef.h#L184)
@@ -5061,6 +5491,13 @@ EntryFitsBuffer:
   ```lm2
   archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Простая function записи PNG от Алекса Эванса, 2011. Выпущено в общественное достояние: https://gist.github.com/908299,. Дополнительный context: http://altdevblogaday.org/2011/04/06/a-smaller-jpg-encoder/.. На самом деле это модификация исходного кода Алекса, поэтому файлы PNG, сгенерированные этой function, проходят проверку pngcheck.
+
+  </details>
 
   **Реализация C:** [miniz_tdef.c:1490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=ru#line-1490)
 

@@ -36,6 +36,8 @@ RecordChecksum:
 <a id="method-capi_4a16a46d0f1341e9"></a>
 ## `fdb_blob_make`
 
+капля API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -50,10 +52,6 @@ RecordChecksum:
 fdb_blob_t fdb_blob_make ( fdb_blob_t blob , const void * value_buf , size_t buf_len )
 ```
 
-капля API
-
-Создайте object blob.
-
 **Результат:** новый object BLOB-object
 
 **Форма вызова [`fdb_blob_make`](../db.lm2#L16139):**
@@ -61,6 +59,13 @@ fdb_blob_t fdb_blob_make ( fdb_blob_t blob , const void * value_buf , size_t buf
 ```lm2
 db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте object blob.
+
+</details>
 
 **Реализация C:** [fdb_utils.c:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=ru#line-221)
 
@@ -71,6 +76,8 @@ db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
 
 <a id="method-capi_3d736e02188a006b"></a>
 ## `fdb_blob_read`
+
+Считайте object BLOB-object в базе данных.
 
 ### Аргументы
 
@@ -84,8 +91,6 @@ db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
 ```c
 size_t fdb_blob_read ( fdb_db_t db , fdb_blob_t blob )
 ```
-
-Считайте object BLOB-object в базе данных.
 
 **Результат:** длина чтения
 
@@ -105,6 +110,8 @@ db\flash\flashdb\fdb_blob_read(input_db input_blob)
 <a id="method-capi_53cb14645e095a52"></a>
 ## `fdb_calc_crc32`
 
+fdb_utils.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -119,10 +126,6 @@ db\flash\flashdb\fdb_blob_read(input_db input_blob)
 uint32_t fdb_calc_crc32 ( uint32_t crc , const void * buf , size_t size )
 ```
 
-fdb_utils.c
-
-Вычислите значение CRC32 buffer memory.
-
 **Результат:** расчетное значение CRC32
 
 **Форма вызова [`fdb_calc_crc32`](../db.lm2#L16502):**
@@ -130,6 +133,13 @@ fdb_utils.c
 ```lm2
 db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вычислите значение CRC32 buffer memory.
+
+</details>
 
 **Реализация C:** [fdb_utils.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=ru#line-77)
 
@@ -140,6 +150,8 @@ db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
 
 <a id="method-capi_98e496e51cb69bb3"></a>
 ## `fdb_kv_del`
+
+Удалите KV.
 
 ### Аргументы
 
@@ -153,8 +165,6 @@ db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
 ```c
 fdb_err_t fdb_kv_del ( fdb_kvdb_t db , const char * key )
 ```
-
-Удалите KV.
 
 **Результат:** результат
 
@@ -174,6 +184,8 @@ db\flash\flashdb\fdb_kv_del(input_db input_key)
 <a id="method-capi_3fc2f12d82f1df10"></a>
 ## `fdb_kv_get`
 
+Получите значение KV по имени ключа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -187,18 +199,22 @@ db\flash\flashdb\fdb_kv_del(input_db input_key)
 char * fdb_kv_get ( fdb_kvdb_t db , const char * key )
 ```
 
-Получите значение KV по имени ключа.
-
 **Результат:** ценность
-
-примечание: эта function не поддерживается реентерабельно
-Примечание: эта function устарела
 
 **Форма вызова [`fdb_kv_get`](../db.lm2#L16208):**
 
 ```lm2
 db\flash\flashdb\fdb_kv_get(input_db input_key)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: эта function не поддерживается реентерабельно
+
+Примечание: эта function устарела
+
+</details>
 
 **Реализация C:** [fdb_kvdb.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-792)
 
@@ -209,6 +225,8 @@ db\flash\flashdb\fdb_kv_get(input_db input_key)
 
 <a id="method-capi_1b5fc2e51410825f"></a>
 ## `fdb_kv_get_blob`
+
+Получите значение большого двоичного объекта KV по имени ключа.
 
 ### Аргументы
 
@@ -223,8 +241,6 @@ db\flash\flashdb\fdb_kv_get(input_db input_key)
 ```c
 size_t fdb_kv_get_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
 ```
-
-Получите значение большого двоичного объекта KV по имени ключа.
 
 **Результат:** на самом деле получить размер при успешном
 
@@ -244,6 +260,8 @@ db\flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
 <a id="method-capi_35b1e5bc84f6024a"></a>
 ## `fdb_kv_get_obj`
 
+Получите object KV по имени ключа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -257,8 +275,6 @@ db\flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
 ```c
 fdb_kv_t fdb_kv_get_obj ( fdb_kvdb_t db , const char * key , fdb_kv_t kv )
 ```
-
-Получите object KV по имени ключа.
 
 **Результат:** object KV, если он не NULL
 
@@ -278,6 +294,8 @@ db\flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
 <a id="method-capi_2ad149b4b16779bc"></a>
 ## `fdb_kv_iterate`
 
+iterator базы данных KV.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -290,8 +308,6 @@ db\flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
 ```c
 bool fdb_kv_iterate ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
 ```
-
-iterator базы данных KV.
 
 **Результат:** false, если итерация завершена, true, если итерация не завершена.
 
@@ -324,6 +340,8 @@ while: db\flash\flashdb\fdb_kv_iterate(store iterator)
 <a id="method-capi_815edbea5ceb9f87"></a>
 ## `fdb_kv_iterator_init`
 
+Инициализация базы данных KV.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -336,8 +354,6 @@ while: db\flash\flashdb\fdb_kv_iterate(store iterator)
 ```c
 fdb_kv_iterator_t fdb_kv_iterator_init ( fdb_kvdb_t db , fdb_kv_iterator_t itr )
 ```
-
-Инициализация базы данных KV.
 
 **Результат:** pointer на инициализированный iterator.
 
@@ -357,6 +373,8 @@ db\flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
 <a id="method-capi_d2bff7ccd8c25c97"></a>
 ## `fdb_kv_print`
 
+Распечатайте все KV.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -366,8 +384,6 @@ db\flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
 ```c
 void fdb_kv_print ( fdb_kvdb_t db )
 ```
-
-Распечатайте все KV.
 
 **Нативный результат:** `void`.
 
@@ -387,6 +403,8 @@ db\flash\flashdb\fdb_kv_print(input_db)
 <a id="method-capi_06c2c98d9b511577"></a>
 ## `fdb_kv_set`
 
+Ключ-значение API как KV DB
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -401,11 +419,6 @@ db\flash\flashdb\fdb_kv_print(input_db)
 fdb_err_t fdb_kv_set ( fdb_kvdb_t db , const char * key , const char * value )
 ```
 
-Ключ-значение API как KV DB
-
-Установите string KV. Если это значение NULL, удалите его.
-Если не найдете его во флеше, то создайте.
-
 **Результат:** результат
 
 **Форма вызова [`fdb_kv_set`](../db.lm2#L16224):**
@@ -413,6 +426,14 @@ fdb_err_t fdb_kv_set ( fdb_kvdb_t db , const char * key , const char * value )
 ```lm2
 db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите string KV. Если это значение NULL, удалите его.
+Если не найдете его во флеше, то создайте.
+
+</details>
 
 **Реализация C:** [fdb_kvdb.c:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1431)
 
@@ -423,6 +444,8 @@ db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
 
 <a id="method-capi_70bb472b684b63b9"></a>
 ## `fdb_kv_set_blob`
+
+Установите большой двоичный объект KV. Если значение BLOB-объекта равно NULL, удалите его. Если не найдете его во флеше, то создайте.
 
 ### Аргументы
 
@@ -437,8 +460,6 @@ db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
 ```c
 fdb_err_t fdb_kv_set_blob ( fdb_kvdb_t db , const char * key , fdb_blob_t blob )
 ```
-
-Установите большой двоичный объект KV. Если значение BLOB-объекта равно NULL, удалите его. Если не найдете его во флеше, то создайте.
 
 **Результат:** результат
 
@@ -458,6 +479,8 @@ db\flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
 <a id="method-capi_628fca2eb651acab"></a>
 ## `fdb_kv_set_default`
 
+восстановление всех KV по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -469,8 +492,6 @@ db\flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
 ```c
 fdb_err_t fdb_kv_set_default ( fdb_kvdb_t db )
 ```
-
-восстановление всех KV по умолчанию.
 
 **Результат:** результат
 
@@ -502,6 +523,8 @@ int: restored status = 0
 <a id="method-capi_c205c0f8b5997740"></a>
 ## `fdb_kv_to_blob`
 
+Преобразуйте object KV в object blob.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -514,8 +537,6 @@ int: restored status = 0
 ```c
 fdb_blob_t fdb_kv_to_blob ( fdb_kv_t kv , fdb_blob_t blob )
 ```
-
-Преобразуйте object KV в object blob.
 
 **Результат:** новый object BLOB-object
 
@@ -535,6 +556,8 @@ db\flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
 <a id="method-capi_779431ee1686438b"></a>
 ## `fdb_kvdb_check`
 
+Проверка целостности базы данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -546,8 +569,6 @@ db\flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
 ```c
 fdb_err_t fdb_kvdb_check ( fdb_kvdb_t db )
 ```
-
-Проверка целостности базы данных
 
 **Результат:** результат, FDB_NO_ERR: проверьте OK
 
@@ -567,6 +588,8 @@ db\flash\flashdb\fdb_kvdb_check(input_db)
 <a id="method-capi_a5f7f34f4267829a"></a>
 ## `fdb_kvdb_control`
 
+Эта function получит или установит некоторые параметры базы данных.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -578,8 +601,6 @@ db\flash\flashdb\fdb_kvdb_check(input_db)
 ```c
 void fdb_kvdb_control ( fdb_kvdb_t db , int cmd , void * arg )
 ```
-
-Эта function получит или установит некоторые параметры базы данных.
 
 **Нативный результат:** `void`.
 
@@ -599,6 +620,8 @@ db\flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
 <a id="method-capi_6806010c766cf349"></a>
 ## `fdb_kvdb_deinit`
 
+Инициализация базы данных KV.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -610,8 +633,6 @@ db\flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
 ```c
 fdb_err_t fdb_kvdb_deinit ( fdb_kvdb_t db )
 ```
-
-Инициализация базы данных KV.
 
 **Результат:** результат
 
@@ -631,6 +652,8 @@ db\flash\flashdb\fdb_kvdb_deinit(input_db)
 <a id="method-capi_8a77e48d180e5fbd"></a>
 ## `fdb_kvdb_init`
 
+База данных FlashDB API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -647,10 +670,6 @@ db\flash\flashdb\fdb_kvdb_deinit(input_db)
 fdb_err_t fdb_kvdb_init ( fdb_kvdb_t db , const char * name , const char * path , struct fdb_default_kv * default_kv , void * user_data )
 ```
 
-База данных FlashDB API
-
-Инициализация базы данных KV.
-
 **Результат:** результат
 
 **Форма вызова [`fdb_kvdb_init`](../db.lm2#L16244):**
@@ -658,6 +677,13 @@ fdb_err_t fdb_kvdb_init ( fdb_kvdb_t db , const char * name , const char * path 
 ```lm2
 db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Инициализация базы данных KV.
+
+</details>
 
 **Реализация C:** [fdb_kvdb.c:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1811)
 
@@ -668,6 +694,8 @@ db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv i
 
 <a id="method-capi_53d690312f4cd225"></a>
 ## `fdb_tsdb_control`
+
+Эта function получит или установит некоторые параметры базы данных.
 
 ### Аргументы
 
@@ -680,8 +708,6 @@ db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv i
 ```c
 void fdb_tsdb_control ( fdb_tsdb_t db , int cmd , void * arg )
 ```
-
-Эта function получит или установит некоторые параметры базы данных.
 
 **Нативный результат:** `void`.
 
@@ -701,6 +727,8 @@ db\flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
 <a id="method-capi_f2202867f1de65bf"></a>
 ## `fdb_tsdb_deinit`
 
+Деинициализация базы данных временных рядов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -712,8 +740,6 @@ db\flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
 ```c
 fdb_err_t fdb_tsdb_deinit ( fdb_tsdb_t db )
 ```
-
-Деинициализация базы данных временных рядов.
 
 **Результат:** результат
 
@@ -733,6 +759,8 @@ db\flash\flashdb\fdb_tsdb_deinit(input_db)
 <a id="method-capi_ca803d6e3eef0857"></a>
 ## `fdb_tsdb_init`
 
+Инициализация базы данных временных рядов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -749,8 +777,6 @@ db\flash\flashdb\fdb_tsdb_deinit(input_db)
 ```c
 fdb_err_t fdb_tsdb_init ( fdb_tsdb_t db , const char * name , const char * path , fdb_get_time get_time , size_t max_len , void * user_data )
 ```
-
-Инициализация базы данных временных рядов.
 
 **Результат:** результат
 
@@ -770,6 +796,8 @@ db\flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time inp
 <a id="method-capi_623cac68d2242bb3"></a>
 ## `fdb_tsl_append`
 
+Журнал временных рядов API как TSDB
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -783,10 +811,6 @@ db\flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time inp
 fdb_err_t fdb_tsl_append ( fdb_tsdb_t db , fdb_blob_t blob )
 ```
 
-Журнал временных рядов API как TSDB
-
-Добавьте новый журнал в TSDB.
-
 **Результат:** результат
 
 **Форма вызова [`fdb_tsl_append`](../db.lm2#L16368):**
@@ -794,6 +818,13 @@ fdb_err_t fdb_tsl_append ( fdb_tsdb_t db , fdb_blob_t blob )
 ```lm2
 db\flash\flashdb\fdb_tsl_append(input_db input_blob)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Добавьте новый журнал в TSDB.
+
+</details>
 
 **Реализация C:** [fdb_tsdb.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-509)
 
@@ -804,6 +835,8 @@ db\flash\flashdb\fdb_tsl_append(input_db input_blob)
 
 <a id="method-capi_6bd71d10c64285be"></a>
 ## `fdb_tsl_append_with_ts`
+
+Добавьте новый журнал в TSDB с определенной отметкой времени.
 
 ### Аргументы
 
@@ -818,8 +851,6 @@ db\flash\flashdb\fdb_tsl_append(input_db input_blob)
 ```c
 fdb_err_t fdb_tsl_append_with_ts ( fdb_tsdb_t db , fdb_blob_t blob , fdb_time_t timestamp )
 ```
-
-Добавьте новый журнал в TSDB с определенной отметкой времени.
 
 **Результат:** результат
 
@@ -839,6 +870,8 @@ db\flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
 <a id="method-capi_ab0d367b26e8894d"></a>
 ## `fdb_tsl_clean`
 
+Очистите все данные в TSDB.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -849,17 +882,20 @@ db\flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
 void fdb_tsl_clean ( fdb_tsdb_t db )
 ```
 
-Очистите все данные в TSDB.
-
 **Нативный результат:** `void`.
-
-примечание: это DANGEROUS. Эта операция необратима.
 
 **Форма вызова [`fdb_tsl_clean`](../db.lm2#L16083):**
 
 ```lm2
 db\flash\flashdb\fdb_tsl_clean(input_db)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+примечание: это DANGEROUS. Эта операция необратима.
+
+</details>
 
 **Реализация C:** [fdb_tsdb.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-926)
 
@@ -870,6 +906,8 @@ db\flash\flashdb\fdb_tsl_clean(input_db)
 
 <a id="method-capi_6895792beda91572"></a>
 ## `fdb_tsl_iter`
+
+iterator TSDB для каждого TSL.
 
 ### Аргументы
 
@@ -882,8 +920,6 @@ db\flash\flashdb\fdb_tsl_clean(input_db)
 ```c
 void fdb_tsl_iter ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
 ```
-
-iterator TSDB для каждого TSL.
 
 **Нативный результат:** `void`.
 
@@ -903,6 +939,8 @@ db\flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
 <a id="method-capi_7079b27bf2efbd99"></a>
 ## `fdb_tsl_iter_by_time`
 
+iterator TSDB для каждого TSL по timestamp.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -916,8 +954,6 @@ db\flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
 ```c
 void fdb_tsl_iter_by_time ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_cb cb , void * cb_arg )
 ```
-
-iterator TSDB для каждого TSL по timestamp.
 
 **Нативный результат:** `void`.
 
@@ -937,6 +973,8 @@ db\flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb inpu
 <a id="method-capi_6eb072a33ab15218"></a>
 ## `fdb_tsl_iter_reverse`
 
+iterator TSDB для каждого TSL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -948,8 +986,6 @@ db\flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb inpu
 ```c
 void fdb_tsl_iter_reverse ( fdb_tsdb_t db , fdb_tsl_cb cb , void * cb_arg )
 ```
-
-iterator TSDB для каждого TSL.
 
 **Нативный результат:** `void`.
 
@@ -969,6 +1005,8 @@ db\flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
 <a id="method-capi_f546146fef060058"></a>
 ## `fdb_tsl_max_blob_count`
 
+Получите максимальное количество больших двоичных объектов, которые может содержать TSL, предполагая, что все большие двоичные объекты имеют номер max_len (или FDB_TSDB_FIXED_BLOB_SIZE, если определено).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -980,8 +1018,6 @@ db\flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
 ```c
 size_t fdb_tsl_max_blob_count ( fdb_tsdb_t db )
 ```
-
-Получите максимальное количество больших двоичных объектов, которые может содержать TSL, предполагая, что все большие двоичные объекты имеют номер max_len (или FDB_TSDB_FIXED_BLOB_SIZE, если определено).
 
 **Результат:** емкость базы данных
 
@@ -1014,6 +1050,8 @@ int: fullDay capacity >= minutes
 <a id="method-capi_bd98824c7c76f034"></a>
 ## `fdb_tsl_query_count`
 
+Запросите количество TSL по timestamp и статусу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1028,8 +1066,6 @@ int: fullDay capacity >= minutes
 ```c
 size_t fdb_tsl_query_count ( fdb_tsdb_t db , fdb_time_t from , fdb_time_t to , fdb_tsl_status_t status )
 ```
-
-Запросите количество TSL по timestamp и статусу.
 
 **Нативный результат:** `size_t`.
 
@@ -1049,6 +1085,8 @@ db\flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
 <a id="method-capi_42139e95233cfaf0"></a>
 ## `fdb_tsl_set_status`
 
+Установите статус TSL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1062,8 +1100,6 @@ db\flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
 ```c
 fdb_err_t fdb_tsl_set_status ( fdb_tsdb_t db , fdb_tsl_t tsl , fdb_tsl_status_t status )
 ```
-
-Установите статус TSL.
 
 **Результат:** результат
 
@@ -1083,6 +1119,8 @@ db\flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
 <a id="method-capi_b78d80e43a83c1f6"></a>
 ## `fdb_tsl_to_blob`
 
+Преобразуйте object TSL в object blob.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1095,8 +1133,6 @@ db\flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
 ```c
 fdb_blob_t fdb_tsl_to_blob ( fdb_tsl_t tsl , fdb_blob_t blob )
 ```
-
-Преобразуйте object TSL в object blob.
 
 **Результат:** новый object BLOB-object
 
@@ -1116,6 +1152,8 @@ db\flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
 <a id="method-capi_7623fd8e8d7d9abc"></a>
 ## `lmx_fdb_set_callbacks`
 
+Устанавливается перед инициализацией; используйте собственные типизированные field, а не void
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1127,8 +1165,6 @@ db\flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
 ```c
 static inline void lmx_fdb_set_callbacks ( fdb_db_t db , lmx_fdb_callback lock , lmx_fdb_callback unlock )
 ```
-
-Устанавливается перед инициализацией; используйте собственные типизированные field, а не void
 
 **Нативный результат:** `void`.
 

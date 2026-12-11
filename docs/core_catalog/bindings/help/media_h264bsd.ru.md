@@ -93,6 +93,8 @@ video\h264bsd\clip(input_x input_y input_z)
 <a id="method-capi_30389ad9f77b4304"></a>
 ## `h264bsdActivateParamSets`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -107,7 +109,18 @@ video\h264bsd\clip(input_x input_y input_z)
 u32 h264bsdActivateParamSets ( storage_t * pStorage , u32 ppsId , u32 isIdr )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK несуществующая или неверная комбинация наборов параметров, попытка изменить SPS с изображением, отличным от IDR MEMORY_ALLOCATION_ERROR сбой при memory allocation
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdActivateParamSets`](../video.lm2#L838):**
+
+```lm2
+video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdActivateParamSets
 
@@ -123,15 +136,7 @@ isIdr           , указывающий, является ли изображе
 Выходы:
 нет
 
-**Результат:** HANTRO_OK успех HANTRO_NOK несуществующая или неверная комбинация наборов параметров, попытка изменить SPS с изображением, отличным от IDR MEMORY_ALLOCATION_ERROR сбой при memory allocation
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdActivateParamSets`](../video.lm2#L838):**
-
-```lm2
-video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
-```
+</details>
 
 **Реализация C:** [h264bsd_storage.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-297)
 
@@ -167,6 +172,8 @@ storage_t * h264bsdAlloc ( )
 <a id="method-capi_c493a317820c48d2"></a>
 ## `h264bsdAllocateDpbImage`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -179,13 +186,6 @@ storage_t * h264bsdAlloc ( )
 u8 * h264bsdAllocateDpbImage ( dpbStorage_t * dpb )
 ```
 
-------------------------------------------------------------------------------
-
-function: h264bsdAllocateDpbImage
-
-Функциональное описание:
-function выделения memory для изображения. Эта function на самом деле не выделяет никакой memory, но резервирует одну из позиций buffer для декодирования текущего изображения.
-
 **Результат:** pointer на область memory для изображения
 
 ------------------------------------------------------------------------------
@@ -196,6 +196,16 @@ function выделения memory для изображения. Эта functio
 video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdAllocateDpbImage
+
+Функциональное описание:
+function выделения memory для изображения. Эта function на самом деле не выделяет никакой memory, но резервирует одну из позиций buffer для декодирования текущего изображения.
+
+</details>
+
 **Реализация C:** [h264bsd_dpb.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-878)
 
 Источник: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L863) · [h264bsd_dpb.h:120](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
@@ -205,6 +215,8 @@ video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
 
 <a id="method-capi_579f9a88f15a1e05"></a>
 ## `h264bsdCheckAccessUnitBoundary`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -221,7 +233,18 @@ video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
 u32 h264bsdCheckAccessUnitBoundary ( strmData_t * strm , nalUnit_t * nuNext , storage_t * storage , u32 * accessUnitBoundaryFlag )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, неверные данные stream PARAM_SET_ERROR использование неверного набора параметров
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L928):**
+
+```lm2
+video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdCheckAccessUnitBoundary
 
@@ -244,15 +267,7 @@ strm pointer на structure потоковых данных nuNext pointer на 
 Выходы:
 accessUnitBoundaryFlag здесь сохраняется результат, TRUE для границы блока доступа, FALSE в противном случае.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, неверные данные stream PARAM_SET_ERROR использование неверного набора параметров
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L928):**
-
-```lm2
-video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
-```
+</details>
 
 **Реализация C:** [h264bsd_storage.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-626)
 
@@ -263,6 +278,8 @@ video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_stora
 
 <a id="method-capi_0db8ed298694531d"></a>
 ## `h264bsdCheckDeltaPicOrderCnt`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -280,7 +297,18 @@ video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_stora
 u32 h264bsdCheckDeltaPicOrderCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 picOrderPresentFlag , i32 * deltaPicOrderCnt )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L1017):**
+
+```lm2
+video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdCheckDeltaPicOrderCnt
 
@@ -296,15 +324,7 @@ nalUnitType             type текущего модуля NAL picOrderPresentFl
 Выходы:
 Здесь хранятся значения deltaPicOrderCnt.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L1017):**
-
-```lm2
-video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_header.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1158)
 
@@ -315,6 +335,8 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet in
 
 <a id="method-capi_1174148e5fbc6891"></a>
 ## `h264bsdCheckDeltaPicOrderCntBottom`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -331,7 +353,18 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet in
 u32 h264bsdCheckDeltaPicOrderCntBottom ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , i32 * deltaPicOrderCntBottom )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L977):**
+
+```lm2
+video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdCheckDeltaPicOrderCntBottom
 
@@ -346,15 +379,7 @@ nalUnitType      текущего модуля NAL.
 Выходы:
 Здесь хранится значение deltaPicOrderCntBottom.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L977):**
-
-```lm2
-video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_header.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1051)
 
@@ -365,6 +390,8 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParam
 
 <a id="method-capi_81591d8beefe24c3"></a>
 ## `h264bsdCheckFrameNum`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -380,7 +407,18 @@ video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParam
 u32 h264bsdCheckFrameNum ( strmData_t * pStrmData , u32 maxFrameNum , u32 * frameNum )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCheckFrameNum`](../video.lm2#L1232):**
+
+```lm2
+video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdCheckFrameNum
 
@@ -393,15 +431,7 @@ pStrmData pointer на structure данных stream maxFrameNum
 Выходы:
 Здесь хранится значение frameNum.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCheckFrameNum`](../video.lm2#L1232):**
-
-```lm2
-video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_header.c:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-791)
 
@@ -412,6 +442,8 @@ video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frame
 
 <a id="method-capi_854002bebf34e96e"></a>
 ## `h264bsdCheckGapsInFrameNum`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -428,7 +460,18 @@ video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frame
 u32 h264bsdCheckGapsInFrameNum ( dpbStorage_t * dpb , u32 frameNum , u32 isRefPic , u32 gapsAllowed )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка в маркировке эталонного изображения скользящего окна или frameNum, равное предыдущему опорному frame, использованному для эталонного изображения
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCheckGapsInFrameNum`](../video.lm2#L277):**
+
+```lm2
+video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdCheckGapsInFrameNum
 
@@ -441,15 +484,7 @@ pointer dpb на structure данных dpb frameNum Номер frame текущ
 Выходы:
 dpb 'buffer', возможно, изменен путем вставки несуществующих изображений с процессом маркировки скользящего окна.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка в маркировке эталонного изображения скользящего окна или frameNum, равное предыдущему опорному frame, использованному для эталонного изображения
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCheckGapsInFrameNum`](../video.lm2#L277):**
-
-```lm2
-video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
-```
+</details>
 
 **Реализация C:** [h264bsd_dpb.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1245)
 
@@ -460,6 +495,8 @@ video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic
 
 <a id="method-capi_6db9ea50442da3cf"></a>
 ## `h264bsdCheckIdrPicId`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -476,7 +513,18 @@ video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic
 u32 h264bsdCheckIdrPicId ( strmData_t * pStrmData , u32 maxFrameNum , nalUnitType_e nalUnitType , u32 * idrPicId )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCheckIdrPicId`](../video.lm2#L1215):**
+
+```lm2
+video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdCheckIdrPicId
 
@@ -490,15 +538,7 @@ nalUnitType     type текущего модуля NAL
 Выходы:
 Здесь хранится значение idrPicId.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCheckIdrPicId`](../video.lm2#L1215):**
-
-```lm2
-video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_header.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-866)
 
@@ -509,6 +549,8 @@ video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUn
 
 <a id="method-capi_e9dd66b725dd4ab7"></a>
 ## `h264bsdCheckPicOrderCntLsb`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -525,7 +567,18 @@ video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUn
 u32 h264bsdCheckPicOrderCntLsb ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 * picOrderCntLsb )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L996):**
+
+```lm2
+video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdCheckPicOrderCntLsb
 
@@ -539,15 +592,7 @@ nalUnitType      текущего модуля NAL.
 Выходы:
 Здесь хранится значение picOrderCntLsb.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L996):**
-
-```lm2
-video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_header.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-951)
 
@@ -558,6 +603,8 @@ video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet inpu
 
 <a id="method-capi_cf139f0a061b16fd"></a>
 ## `h264bsdCheckPpsId`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -572,7 +619,18 @@ video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet inpu
 u32 h264bsdCheckPpsId ( strmData_t * pStrmData , u32 * ppsId )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCheckPpsId`](../video.lm2#L1110):**
+
+```lm2
+video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdCheckPpsId
 
@@ -585,15 +643,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 Здесь хранится значение picParamSetId.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCheckPpsId`](../video.lm2#L1110):**
-
-```lm2
-video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_header.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-731)
 
@@ -604,6 +654,8 @@ video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
 
 <a id="method-capi_fefd7a42662d0e33"></a>
 ## `h264bsdCheckPriorPicsFlag`
+
+lint -e715 отключить информацию о lint nalUnitType не упоминается
 
 ### Аргументы
 
@@ -620,8 +672,6 @@ video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
 ```c
 u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t * pStrmData , const seqParamSet_t * pSeqParamSet , const picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType )
 ```
-
-lint -e715 отключить информацию о lint nalUnitType не упоминается
 
 **Нативный результат:** `u32`.
 
@@ -641,6 +691,8 @@ video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 <a id="method-capi_7b562c93a5e8138e"></a>
 ## `h264bsdCheckRedundantPicCnt`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -657,7 +709,18 @@ video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 u32 h264bsdCheckRedundantPicCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType , u32 * redundantPicCnt )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCheckRedundantPicCnt`](../video.lm2#L1038):**
+
+```lm2
+video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdCheckRedundantPicCnt
 
@@ -673,15 +736,7 @@ nalUnitType — type текущего блока NAL.
 Выходы:
 redundantPicCnt — сюда записывается значение.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCheckRedundantPicCnt`](../video.lm2#L1038):**
-
-```lm2
-video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_header.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1262)
 
@@ -692,6 +747,8 @@ video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet inp
 
 <a id="method-capi_90e7a9011b0c9f94"></a>
 ## `h264bsdCheckValidParamSets`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -705,16 +762,6 @@ video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet inp
 u32 h264bsdCheckValidParamSets ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
-
-function: h264bsdCheckValidParamSets
-
-Функциональное описание:
-Проверьте, есть ли какие-либо допустимые комбинации наборов parameter (SPS/PPS) exists.
-
-Входы:
-pStorage pointer на structure хранения
-
 **Результат:** 1 найдена хотя бы одна допустимая комбинация SPS/PPS  0 не найдено допустимых комбинаций наборов параметров
 
 ------------------------------------------------------------------------------
@@ -724,6 +771,19 @@ pStorage pointer на structure хранения
 ```lm2
 video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdCheckValidParamSets
+
+Функциональное описание:
+Проверьте, есть ли какие-либо допустимые комбинации наборов parameter (SPS/PPS) exists.
+
+Входы:
+pStorage pointer на structure хранения
+
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-864)
 
@@ -764,6 +824,8 @@ video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 <a id="method-capi_6bc174804c2ab2a4"></a>
 ## `h264bsdCompareSeqParamSets`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -777,7 +839,16 @@ video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 u32 h264bsdCompareSeqParamSets ( seqParamSet_t * pSps1 , seqParamSet_t * pSps2 )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdCompareSeqParamSets`](../video.lm2#L1784):**
+
+```lm2
+video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdCompareSeqParamSets
 
@@ -792,13 +863,7 @@ pSps1 pointer на набор parameter последовательности pSp
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdCompareSeqParamSets`](../video.lm2#L1784):**
-
-```lm2
-video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
-```
+</details>
 
 **Реализация C:** [h264bsd_seq_param_set.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-509)
 
@@ -809,6 +874,8 @@ video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
 
 <a id="method-capi_c7d4a661db36e98d"></a>
 ## `h264bsdComputeSliceGroupMap`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -821,7 +888,18 @@ video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
 void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCycle )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdComputeSliceGroupMap`](../video.lm2#L820):**
+
+```lm2
+video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdComputeSliceGroupMap
 
@@ -834,15 +912,7 @@ pStorage pointer на structure хранения sliceGroupChangeCycle
 Выходы:
 нет
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdComputeSliceGroupMap`](../video.lm2#L820):**
-
-```lm2
-video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
-```
+</details>
 
 **Реализация C:** [h264bsd_storage.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-576)
 
@@ -853,6 +923,8 @@ video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeC
 
 <a id="method-capi_01075c0dd3ed3069"></a>
 ## `h264bsdConceal`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -868,7 +940,18 @@ video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeC
 u32 h264bsdConceal ( storage_t * pStorage , image_t * currImage , u32 sliceType )
 ```
 
+**Результат:** HANTRO_OK
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdConceal`](../video.lm2#L635):**
+
+```lm2
+video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdConceal
 
@@ -900,15 +983,7 @@ pStorage pointer на structure хранения currImage pointer на теку
 Выходы:
 Здесь будут записываться скрытые макроблоки currImage.
 
-**Результат:** HANTRO_OK
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdConceal`](../video.lm2#L635):**
-
-```lm2
-video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
-```
+</details>
 
 **Реализация C:** [h264bsd_conceal.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=ru#line-124)
 
@@ -919,6 +994,8 @@ video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
 
 <a id="method-capi_98a5337727438e35"></a>
 ## `h264bsdConvertToBGRA`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -933,7 +1010,18 @@ video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
 void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdConvertToBGRA`](../video.lm2#L1619):**
+
+```lm2
+video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdConvertToBGRA
 
@@ -951,15 +1039,7 @@ BGRA — это цветовой format, наиболее часто испол�
 Выходы:
 pOutput pointer на buffer, куда будут записаны данные BGRA.
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdConvertToBGRA`](../video.lm2#L1619):**
-
-```lm2
-video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1244)
 
@@ -970,6 +1050,8 @@ video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOu
 
 <a id="method-capi_264231cb63c00539"></a>
 ## `h264bsdConvertToRGBA`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -984,7 +1066,18 @@ video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOu
 void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdConvertToRGBA`](../video.lm2#L1629):**
+
+```lm2
+video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdConvertToRGBA
 
@@ -1002,15 +1095,7 @@ RGBA — это цветовой format, наиболее часто испол�
 Выходы:
 pOutput pointer на buffer, куда будут записаны данные RGBA.
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdConvertToRGBA`](../video.lm2#L1629):**
-
-```lm2
-video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1163)
 
@@ -1021,6 +1106,8 @@ video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOu
 
 <a id="method-capi_29584b41e7b9e2a0"></a>
 ## `h264bsdConvertToYCbCrA`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1035,7 +1122,18 @@ video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOu
 void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdConvertToYCbCrA`](../video.lm2#L1639):**
+
+```lm2
+video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdConvertToYCbCrA
 
@@ -1052,15 +1150,7 @@ YCbCrA — это format 4:4:4 , в котором используются пи
 Выходы:
 pOutput pointer на buffer, куда будут записаны данные YCbCrA
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdConvertToYCbCrA`](../video.lm2#L1639):**
-
-```lm2
-video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1324)
 
@@ -1071,6 +1161,8 @@ video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_p
 
 <a id="method-capi_d95083c99fbd0633"></a>
 ## `h264bsdCountLeadingZeros`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1085,7 +1177,18 @@ video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_p
 u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
 ```
 
+**Результат:** количество ведущих нулей в кодовом слове
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCountLeadingZeros`](../video.lm2#L2088):**
+
+```lm2
+video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.1 function: h264bsdCountLeadingZeros
 
@@ -1098,15 +1201,7 @@ u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
 Выходы:
 нет
 
-**Результат:** количество ведущих нулей в кодовом слове
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCountLeadingZeros`](../video.lm2#L2088):**
-
-```lm2
-video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
-```
+</details>
 
 **Реализация C:** [h264bsd_util.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-81)
 
@@ -1117,6 +1212,8 @@ video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 
 <a id="method-capi_439d7a02394763d4"></a>
 ## `h264bsdCroppingParams`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1133,7 +1230,18 @@ video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * left , u32 * width , u32 * top , u32 * height )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdCroppingParams`](../video.lm2#L759):**
+
+```lm2
+video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: hh264bsdCroppingParams
 
@@ -1146,15 +1254,7 @@ pStorage pointer на structure хранения
 Выходы:
 croppingFlag flag, указывающий, присутствуют ли здесь parameter обрезки. leftOffset Здесь хранится offset обрезки влево в пикселях. Здесь хранится ширина изображения после обрезки. topOffset Здесь хранится верхнее offset обрезки в пикселях. Высота. Здесь хранится высота изображения после обрезки.
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdCroppingParams`](../video.lm2#L759):**
-
-```lm2
-video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-970)
 
@@ -1165,6 +1265,8 @@ video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left
 
 <a id="method-capi_c1b625c2f0adf553"></a>
 ## `h264bsdDecode`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1182,7 +1284,18 @@ video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left
 u32 h264bsdDecode ( storage_t * pStorage , u8 * byteStrm , u32 len , u32 picId , u32 * readBytes )
 ```
 
+**Результат:** H264BSD_RDY декодирование завершено, ничего особенного H264BSD_PIC_RDY декодирование изображения завершено H264BSD_HDRS_RDY активированы наборы параметров, можно прочитать такую информацию, как размеры изображения и т. д. H264BSD_ERROR ошибка при декодировании H264BSD_PARAM_SET_ERROR серьезная ошибка при декодировании, не удалось активировать наборы параметров
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecode`](../video.lm2#L782):**
+
+```lm2
+video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdDecode
 
@@ -1197,15 +1310,7 @@ pStorage pointer на structure данных storage byteStrm pointer на buffe
 Выходы:
 readBytes Здесь хранится количество byte, прочитанных из stream.
 
-**Результат:** H264BSD_RDY декодирование завершено, ничего особенного H264BSD_PIC_RDY декодирование изображения завершено H264BSD_HDRS_RDY активированы наборы параметров, можно прочитать такую информацию, как размеры изображения и т. д. H264BSD_ERROR ошибка при декодировании H264BSD_PARAM_SET_ERROR серьезная ошибка при декодировании, не удалось активировать наборы параметров
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecode`](../video.lm2#L782):**
-
-```lm2
-video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-152)
 
@@ -1216,6 +1321,8 @@ video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId 
 
 <a id="method-capi_178837f759e78f26"></a>
 ## `h264bsdDecodeExpGolombMapped`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1231,7 +1338,18 @@ video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId 
 u32 h264bsdDecodeExpGolombMapped ( strmData_t * pStrmData , u32 * value , u32 isIntra )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, не найдено допустимое кодовое слово
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1157):**
+
+```lm2
+video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.3 function: h264bsdDecodeExpGolombMapped
 
@@ -1244,15 +1362,7 @@ pStrmData pointer на structure данных stream. isIntra flag, указыв
 Выходы:
 здесь хранится значение декодированного кодового слова
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, не найдено допустимое кодовое слово
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1157):**
-
-```lm2
-video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
-```
+</details>
 
 **Реализация C:** [h264bsd_vlc.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-302)
 
@@ -1263,6 +1373,8 @@ video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isI
 
 <a id="method-capi_a0d615548b14b32e"></a>
 ## `h264bsdDecodeExpGolombSigned`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1277,7 +1389,18 @@ video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isI
 u32 h264bsdDecodeExpGolombSigned ( strmData_t * pStrmData , i32 * value )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, не найдено допустимое кодовое слово
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeExpGolombSigned`](../video.lm2#L853):**
+
+```lm2
+video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.2 function: h264bsdDecodeExpGolombSigned
 
@@ -1294,15 +1417,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 здесь хранится значение декодированного кодового слова
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, не найдено допустимое кодовое слово
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeExpGolombSigned`](../video.lm2#L853):**
-
-```lm2
-video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
-```
+</details>
 
 **Реализация C:** [h264bsd_vlc.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-232)
 
@@ -1313,6 +1428,8 @@ video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
 
 <a id="method-capi_79617c18407b9545"></a>
 ## `h264bsdDecodeExpGolombTruncated`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1328,7 +1445,18 @@ video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
 u32 h264bsdDecodeExpGolombTruncated ( strmData_t * pStrmData , u32 * value , u32 greaterThanOne )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, не найдено допустимое кодовое слово
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L1141):**
+
+```lm2
+video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.4 function: h264bsdDecodeExpGolombTruncated
 
@@ -1347,15 +1475,7 @@ pStrmData pointer на structure потоковых данных. flag greaterTh
 Outputs:
 здесь хранится значение декодированного кодового слова
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, не найдено допустимое кодовое слово
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L1141):**
-
-```lm2
-video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
-```
+</details>
 
 **Реализация C:** [h264bsd_vlc.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-365)
 
@@ -1366,6 +1486,8 @@ video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_
 
 <a id="method-capi_a886825cfffaf152"></a>
 ## `h264bsdDecodeExpGolombUnsigned`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1380,7 +1502,18 @@ video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_
 u32 h264bsdDecodeExpGolombUnsigned ( strmData_t * pStrmData , u32 * value )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, не найдено допустимое кодовое слово, обратите внимание на исключение с BIG_CODE_NUM
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L1124):**
+
+```lm2
+video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.1 function: h264bsdDecodeExpGolombUnsigned
 
@@ -1400,15 +1533,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 Здесь хранится декодированное кодовое слово codeNum.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка, не найдено допустимое кодовое слово, обратите внимание на исключение с BIG_CODE_NUM
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L1124):**
-
-```lm2
-video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
-```
+</details>
 
 **Реализация C:** [h264bsd_vlc.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-105)
 
@@ -1419,6 +1544,8 @@ video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
 
 <a id="method-capi_f127c7289ff61b3f"></a>
 ## `h264bsdDecodeMacroblock`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1439,7 +1566,18 @@ video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
 u32 h264bsdDecodeMacroblock ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , image_t * currImage , dpbStorage_t * dpb , i32 * qpY , u32 mbNum , u32 constrainedIntraPredFlag , u8 * data )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка при декодировании макроблока
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeMacroblock`](../video.lm2#L498):**
+
+```lm2
+video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdDecodeMacroblock
 
@@ -1453,15 +1591,7 @@ mbNum         текущий номер макроблока constrainedIntraPre
 Выходы:
 structure pMb обновляется текущим макроблоком. Декодированный макроблок currImage записывается в выходное изображение.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка при декодировании макроблока
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeMacroblock`](../video.lm2#L498):**
-
-```lm2
-video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
-```
+</details>
 
 **Реализация C:** [h264bsd_macroblock_layer.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-965)
 
@@ -1472,6 +1602,8 @@ video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage i
 
 <a id="method-capi_1d8d36d391e6dd1d"></a>
 ## `h264bsdDecodeMacroblockLayer`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1489,7 +1621,18 @@ video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage i
 u32 h264bsdDecodeMacroblockLayer ( strmData_t * pStrmData , macroblockLayer_t * pMbLayer , mbStorage_t * pMb , u32 sliceType , u32 numRefIdxActive )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK конец stream или ошибка в stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeMacroblockLayer`](../video.lm2#L894):**
+
+```lm2
+video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdDecodeMacroblockLayer
 
@@ -1502,15 +1645,7 @@ pStrmData pointer на structure данных stream pMb pointer на structure 
 Выходы:
 pMbLayer хранит данные макроблока, проанализированные из stream.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK конец stream или ошибка в stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeMacroblockLayer`](../video.lm2#L894):**
-
-```lm2
-video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
-```
+</details>
 
 **Реализация C:** [h264bsd_macroblock_layer.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-134)
 
@@ -1521,6 +1656,8 @@ video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_
 
 <a id="method-capi_6f60c16618fc31a5"></a>
 ## `h264bsdDecodeNalUnit`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1535,7 +1672,18 @@ video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_
 u32 h264bsdDecodeNalUnit ( strmData_t * pStrmData , nalUnit_t * pNalUnit )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверная информация заголовка модуля NAL
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeNalUnit`](../video.lm2#L909):**
+
+```lm2
+video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdDecodeNalUnit
 
@@ -1548,15 +1696,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 Здесь хранится информация заголовка pNalUnit        NAL unit.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверная информация заголовка модуля NAL
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeNalUnit`](../video.lm2#L909):**
-
-```lm2
-video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
-```
+</details>
 
 **Реализация C:** [h264bsd_nal_unit.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=ru#line-69)
 
@@ -1567,6 +1707,8 @@ video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
 
 <a id="method-capi_f39c65f309ebcf44"></a>
 ## `h264bsdDecodePicOrderCnt`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1583,7 +1725,18 @@ video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
 i32 h264bsdDecodePicOrderCnt ( pocStorage_t * poc , seqParamSet_t * sps , sliceHeader_t * sliceHeader , nalUnit_t * pNalUnit )
 ```
 
+**Результат:** количество заказов фотографий
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodePicOrderCnt`](../video.lm2#L619):**
+
+```lm2
+video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdDecodePicOrderCnt
 
@@ -1598,15 +1751,7 @@ pointer poc на предыдущие результаты pointer sps на на
 Выходы:
 Здесь хранятся результаты poc для расчета следующего POC.
 
-**Результат:** количество заказов фотографий
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodePicOrderCnt`](../video.lm2#L619):**
-
-```lm2
-video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
-```
+</details>
 
 **Реализация C:** [h264bsd_pic_order_cnt.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=ru#line-80)
 
@@ -1617,6 +1762,8 @@ video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader inp
 
 <a id="method-capi_be94eaeff1db64dd"></a>
 ## `h264bsdDecodePicParamSet`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1631,7 +1778,18 @@ video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader inp
 u32 h264bsdDecodePicParamSet ( strmData_t * pStrmData , picParamSet_t * pPicParamSet )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK сбой, неверная информация или конец stream MEMORY_ALLOCATION_ERROR для сбоя memory allocation
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodePicParamSet`](../video.lm2#L943):**
+
+```lm2
+video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdDecodePicParamSet
 
@@ -1651,15 +1809,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 Здесь хранится декодированная информация pPicParamSet.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK сбой, неверная информация или конец stream MEMORY_ALLOCATION_ERROR для сбоя memory allocation
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodePicParamSet`](../video.lm2#L943):**
-
-```lm2
-video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
-```
+</details>
 
 **Реализация C:** [h264bsd_pic_param_set.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=ru#line-90)
 
@@ -1670,6 +1820,8 @@ video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
 
 <a id="method-capi_020e9d6074e0b5d6"></a>
 ## `h264bsdDecodeResidualBlockCavlc`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1686,7 +1838,19 @@ video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
 u32 h264bsdDecodeResidualBlockCavlc ( strmData_t * pStrmData , i32 * coeffLevel , i32 nc , u32 maxNumCoeff )
 ```
 
+**Результат:** numCoeffs по bit [4,11]  в случае успеха coeffMap по bit [16,31]  в случае успеха, это битовая карта, где каждый bit указывает, был ли соответствующий коэффициент нулевым (0) или ненулевым (1)
+HANTRO_NOK            end stream или ошибкой в stream)
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L873):**
+
+```lm2
+video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: DecodeResidualBlockCavlc
 
@@ -1699,16 +1863,7 @@ pStrmData pointer на structure данных stream nc значение nC maxN
 Выходы:
 coeffLevel хранит уровни декодированных коэффициентов.
 
-**Результат:** numCoeffs по bit [4,11]  в случае успеха coeffMap по bit [16,31]  в случае успеха, это битовая карта, где каждый bit указывает, был ли соответствующий коэффициент нулевым (0) или ненулевым (1)
-HANTRO_NOK            end stream или ошибкой в stream)
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L873):**
-
-```lm2
-video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
-```
+</details>
 
 **Реализация C:** [h264bsd_cavlc.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=ru#line-749)
 
@@ -1719,6 +1874,8 @@ video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel i
 
 <a id="method-capi_797ef26fa893361f"></a>
 ## `h264bsdDecodeSeiMessage`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1735,7 +1892,16 @@ video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel i
 u32 h264bsdDecodeSeiMessage ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , seiMessage_t * pSeiMessage , u32 numSliceGroups )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdDecodeSeiMessage`](../video.lm2#L1055):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdDecodeSeiMessage
 
@@ -1748,13 +1914,7 @@ function: h264bsdDecodeSeiMessage
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdDecodeSeiMessage`](../video.lm2#L1055):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
-```
+</details>
 
 **Реализация C:** [h264bsd_sei.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=ru#line-179)
 
@@ -1765,6 +1925,8 @@ video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_p
 
 <a id="method-capi_e90b532a937a7790"></a>
 ## `h264bsdDecodeSeqParamSet`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1779,7 +1941,18 @@ video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_p
 u32 h264bsdDecodeSeqParamSet ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK сбой, неверная информация или конец stream MEMORY_ALLOCATION_ERROR для сбоя memory allocation
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeSeqParamSet`](../video.lm2#L958):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdDecodeSeqParamSet
 
@@ -1794,15 +1967,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 Здесь хранится декодированная информация pSeqParamSet.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK сбой, неверная информация или конец stream MEMORY_ALLOCATION_ERROR для сбоя memory allocation
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeSeqParamSet`](../video.lm2#L958):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
-```
+</details>
 
 **Реализация C:** [h264bsd_seq_param_set.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-84)
 
@@ -1813,6 +1978,8 @@ video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
 
 <a id="method-capi_9ba2b212d6e708d9"></a>
 ## `h264bsdDecodeSliceData`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1829,7 +1996,18 @@ video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
 u32 h264bsdDecodeSliceData ( strmData_t * pStrmData , storage_t * pStorage , image_t * currImage , sliceHeader_t * pSliceHeader )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeSliceData`](../video.lm2#L1095):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.1 Имя function: h264bsdDecodeSliceData
 
@@ -1844,15 +2022,7 @@ pStorage pointer на structure хранения. currImage pointer на тек�
 Выходы:
 currImage Обработанные макроблоки записываются в текущий образ pStorage        mbStorage  Здесь обновляется structure каждого обработанного макроблока
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeSliceData`](../video.lm2#L1095):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_data.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-86)
 
@@ -1863,6 +2033,8 @@ video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currIm
 
 <a id="method-capi_b543ee9a4291dc61"></a>
 ## `h264bsdDecodeSliceGroupMap`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1878,7 +2050,18 @@ video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currIm
 void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGroupChangeCycle , u32 picWidth , u32 picHeight )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1270):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdDecodeSliceGroupMap
 
@@ -1892,15 +2075,7 @@ picWidth                 ширина изображения в макробло
 Выходы:
 Здесь хранится карта группы фрагментов карты
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1270):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_group_map.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=ru#line-504)
 
@@ -1911,6 +2086,8 @@ video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupCha
 
 <a id="method-capi_c50b0b5fcf92f1b4"></a>
 ## `h264bsdDecodeSliceHeader`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1928,7 +2105,18 @@ video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupCha
 u32 h264bsdDecodeSliceHeader ( strmData_t * pStrmData , sliceHeader_t * pSliceHeader , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnit_t * pNalUnit )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream или конец stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeSliceHeader`](../video.lm2#L1076):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdDecodeSliceHeader
 
@@ -1941,15 +2129,7 @@ pStrmData pointer на structure данных stream pSeqParamSet pointer на �
 Выходы:
 Здесь хранятся декодированные данные pSliceHeader.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream или конец stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeSliceHeader`](../video.lm2#L1076):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_header.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-96)
 
@@ -1960,6 +2140,8 @@ video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_
 
 <a id="method-capi_1617ef3ec9108f8f"></a>
 ## `h264bsdDecodeVuiParameters`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -1974,7 +2156,18 @@ video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_
 u32 h264bsdDecodeVuiParameters ( strmData_t * pStrmData , vuiParameters_t * pVuiParameters )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream или конец stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdDecodeVuiParameters`](../video.lm2#L1172):**
+
+```lm2
+video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdDecodeVuiParameters
 
@@ -1987,15 +2180,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 Здесь хранится декодированная информация pVuiParameters.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неверные данные stream или конец stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdDecodeVuiParameters`](../video.lm2#L1172):**
-
-```lm2
-video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
-```
+</details>
 
 **Реализация C:** [h264bsd_vui.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=ru#line-82)
 
@@ -2006,6 +2191,8 @@ video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
 
 <a id="method-capi_56edf3d82b3b6999"></a>
 ## `h264bsdDpbOutputPicture`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2019,13 +2206,6 @@ video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
 dpbOutPicture_t * h264bsdDpbOutputPicture ( dpbStorage_t * dpb )
 ```
 
-------------------------------------------------------------------------------
-
-function: h264bsdDpbOutputPicture
-
-Функциональное описание:
-function получения изображения следующего порядка отображения из output buffer.
-
 **Результат:** pointer на structure выходного изображения, NULL, если нет изображений для отображения
 
 ------------------------------------------------------------------------------
@@ -2036,6 +2216,16 @@ function получения изображения следующего поря
 video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdDpbOutputPicture
+
+Функциональное описание:
+function получения изображения следующего порядка отображения из output buffer.
+
+</details>
+
 **Реализация C:** [h264bsd_dpb.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1473)
 
 Источник: [h264bsd_dpb.c:1460](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1460) · [h264bsd_dpb.h:143](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L143)
@@ -2045,6 +2235,8 @@ video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
 
 <a id="method-capi_425f413b59555bf9"></a>
 ## `h264bsdExtractNalUnit`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2061,7 +2253,18 @@ video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
 u32 h264bsdExtractNalUnit ( u8 * pByteStream , u32 len , strmData_t * pStrmData , u32 * readBytes )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка в stream byte
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdExtractNalUnit`](../video.lm2#L1602):**
+
+```lm2
+video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: ExtractNalUnit
 
@@ -2076,15 +2279,7 @@ pByteStream pointer на buffer stream byte. Длина buffer stream (в byte).
 Выходы:
 Здесь хранится информация о stream pStrmData. readBytes количество byte "consumed" из buffer stream.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка в stream byte
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdExtractNalUnit`](../video.lm2#L1602):**
-
-```lm2
-video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
-```
+</details>
 
 **Реализация C:** [h264bsd_byte_stream.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=ru#line-81)
 
@@ -2095,6 +2290,8 @@ video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData 
 
 <a id="method-capi_7a04e6c7054e3e58"></a>
 ## `h264bsdFillBlock`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2114,7 +2311,16 @@ video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData 
 void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32 height , u32 blockWidth , u32 blockHeight , u32 fillScanLength )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdFillBlock`](../video.lm2#L1457):**
+
+```lm2
+video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdFillBlock
 
@@ -2127,13 +2333,7 @@ ref pointer на опорный frame x0 координата x для блок�
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdFillBlock`](../video.lm2#L1457):**
-
-```lm2
-video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
-```
+</details>
 
 **Реализация C:** [h264bsd_reconstruct.c:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2244)
 
@@ -2144,6 +2344,8 @@ video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_widt
 
 <a id="method-capi_69a14b56f2011420"></a>
 ## `h264bsdFillRow7`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2159,7 +2361,16 @@ video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_widt
 void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdFillRow7`](../video.lm2#L1331):**
+
+```lm2
+video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdFillRow7
 
@@ -2172,13 +2383,7 @@ pointer заполнения, где хранятся образцы
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdFillRow7`](../video.lm2#L1331):**
-
-```lm2
-video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
-```
+</details>
 
 **Реализация C:** [h264bsd_reconstruct.c:2192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2192)
 
@@ -2219,6 +2424,8 @@ video\h264bsd\h264bsdFilterPicture(input_image input_mb)
 <a id="method-capi_8868a3288054e45a"></a>
 ## `h264bsdFlushBits`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2232,7 +2439,18 @@ video\h264bsd\h264bsdFilterPicture(input_image input_mb)
 u32 h264bsdFlushBits ( strmData_t * pStrmData , u32 numBits )
 ```
 
+**Результат:** HANTRO_OK успех END_OF_STREAM осталось недостаточно bit
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdFlushBits`](../video.lm2#L1187):**
+
+```lm2
+video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdFlushBits
 
@@ -2245,15 +2463,7 @@ pStrmData pointer на structure данных stream numBits количеств�
 Выход:
 нет
 
-**Результат:** HANTRO_OK успех END_OF_STREAM осталось недостаточно bit
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdFlushBits`](../video.lm2#L1187):**
-
-```lm2
-video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
-```
+</details>
 
 **Реализация C:** [h264bsd_stream.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-189)
 
@@ -2265,6 +2475,8 @@ video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
 <a id="method-capi_3f1b68bc2b3b62eb"></a>
 ## `h264bsdFlushBuffer`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2275,7 +2487,16 @@ video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
 void h264bsdFlushBuffer ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdFlushBuffer`](../video.lm2#L1864):**
+
+```lm2
+video\h264bsd\h264bsdFlushBuffer(input_pStorage)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdFlushBuffer
 
@@ -2287,13 +2508,7 @@ pStorage pointer на structure данных storage
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdFlushBuffer`](../video.lm2#L1864):**
-
-```lm2
-video\h264bsd\h264bsdFlushBuffer(input_pStorage)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-834)
 
@@ -2305,6 +2520,8 @@ video\h264bsd\h264bsdFlushBuffer(input_pStorage)
 <a id="method-capi_acc63da2101fb572"></a>
 ## `h264bsdFlushDpb`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2315,7 +2532,16 @@ video\h264bsd\h264bsdFlushBuffer(input_pStorage)
 void h264bsdFlushDpb ( dpbStorage_t * dpb )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdFlushDpb`](../video.lm2#L1743):**
+
+```lm2
+video\h264bsd\h264bsdFlushDpb(input_dpb)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdFlushDpb
 
@@ -2324,13 +2550,7 @@ function для очистки DPB. function помещает все изобр�
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdFlushDpb`](../video.lm2#L1743):**
-
-```lm2
-video\h264bsd\h264bsdFlushDpb(input_dpb)
-```
+</details>
 
 **Реализация C:** [h264bsd_dpb.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1501)
 
@@ -2342,6 +2562,8 @@ video\h264bsd\h264bsdFlushDpb(input_dpb)
 <a id="method-capi_c7c21b60f0282daa"></a>
 ## `h264bsdFree`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2352,7 +2574,18 @@ video\h264bsd\h264bsdFlushDpb(input_dpb)
 void h264bsdFree ( storage_t * pStorage )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdFree`](../video.lm2#L1871):**
+
+```lm2
+video\h264bsd\h264bsdFree(input_pStorage)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdFree
 
@@ -2365,15 +2598,7 @@ pStorage pointer на structure хранения
 Выходы:
 нет
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdFree`](../video.lm2#L1871):**
-
-```lm2
-video\h264bsd\h264bsdFree(input_pStorage)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1133)
 
@@ -2385,6 +2610,8 @@ video\h264bsd\h264bsdFree(input_pStorage)
 <a id="method-capi_6c972a1f804afe88"></a>
 ## `h264bsdFreeDpb`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2395,7 +2622,16 @@ video\h264bsd\h264bsdFree(input_pStorage)
 void h264bsdFreeDpb ( dpbStorage_t * dpb )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdFreeDpb`](../video.lm2#L1749):**
+
+```lm2
+video\h264bsd\h264bsdFreeDpb(input_dpb)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdFreeDpb
 
@@ -2404,13 +2640,7 @@ function освобождения памяти, зарезервированно
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdFreeDpb`](../video.lm2#L1749):**
-
-```lm2
-video\h264bsd\h264bsdFreeDpb(input_dpb)
-```
+</details>
 
 **Реализация C:** [h264bsd_dpb.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1524)
 
@@ -2421,6 +2651,8 @@ video\h264bsd\h264bsdFreeDpb(input_dpb)
 
 <a id="method-capi_d9def4e63af4b46b"></a>
 ## `h264bsdGetBits`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2435,7 +2667,18 @@ video\h264bsd\h264bsdFreeDpb(input_dpb)
 u32 h264bsdGetBits ( strmData_t * pStrmData , u32 numBits )
 ```
 
+**Результат:** bit читаются из stream END_OF_STREAM, если осталось недостаточно bit
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdGetBits`](../video.lm2#L1196):**
+
+```lm2
+video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdGetBits
 
@@ -2448,15 +2691,7 @@ pStrmData pointer на structure потоковых данных numBits кол�
 Выход:
 нет
 
-**Результат:** bit читаются из stream END_OF_STREAM, если осталось недостаточно bit
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdGetBits`](../video.lm2#L1196):**
-
-```lm2
-video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
-```
+</details>
 
 **Реализация C:** [h264bsd_stream.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-73)
 
@@ -2467,6 +2702,8 @@ video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
 
 <a id="method-capi_fdbe85514e459fad"></a>
 ## `h264bsdGetNeighbourMb`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2481,7 +2718,18 @@ video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
 mbStorage_t * h264bsdGetNeighbourMb ( mbStorage_t * pMb , neighbourMb_e neighbour )
 ```
 
+**Результат:** pointer на соседний макроблок NULL, если недоступен
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdGetNeighbourMb`](../video.lm2#L448):**
+
+```lm2
+video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdGetNeighbourMb
 
@@ -2494,15 +2742,7 @@ pMb pointer на structure макроблока макроблока, сосед
 Выходы:
 нет
 
-**Результат:** pointer на соседний макроблок NULL, если недоступен
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdGetNeighbourMb`](../video.lm2#L448):**
-
-```lm2
-video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
-```
+</details>
 
 **Реализация C:** [h264bsd_neighbour.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-199)
 
@@ -2513,6 +2753,8 @@ video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
 
 <a id="method-capi_687c36def289e346"></a>
 ## `h264bsdGetNeighbourPels`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2527,7 +2769,16 @@ video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
 void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mbNum )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdGetNeighbourPels`](../video.lm2#L391):**
+
+```lm2
+video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdGetNeighbourPels
 
@@ -2536,13 +2787,7 @@ function: h264bsdGetNeighbourPels
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdGetNeighbourPels`](../video.lm2#L391):**
-
-```lm2
-video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
-```
+</details>
 
 **Реализация C:** [h264bsd_intra_prediction.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-545)
 
@@ -2553,6 +2798,8 @@ video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_m
 
 <a id="method-capi_dfcb44ba833de815"></a>
 ## `h264bsdGetRefPicData`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2567,13 +2814,6 @@ video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_m
 u8 * h264bsdGetRefPicData ( dpbStorage_t * dpb , u32 index )
 ```
 
-------------------------------------------------------------------------------
-
-function: h264bsdGetRefPicData
-
-Функциональное описание:
-function для получения данных опорного изображения из списка опорных изображений
-
 **Результат:** pointer на желаемые данные эталонного изображения NULL, если указан неверный index или несуществующее изображение
 
 ------------------------------------------------------------------------------
@@ -2584,6 +2824,16 @@ function для получения данных опорного изображ�
 video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdGetRefPicData
+
+Функциональное описание:
+function для получения данных опорного изображения из списка опорных изображений
+
+</details>
+
 **Реализация C:** [h264bsd_dpb.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-847)
 
 Источник: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L833) · [h264bsd_dpb.h:122](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L122)
@@ -2593,6 +2843,8 @@ video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
 
 <a id="method-capi_e999410b22010c2b"></a>
 ## `h264bsdInit`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2607,7 +2859,18 @@ video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
 u32 h264bsdInit ( storage_t * pStorage , u32 noOutputReordering )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdInit`](../video.lm2#L808):**
+
+```lm2
+video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Имя function: h264bsdInit
 
@@ -2620,15 +2883,7 @@ flag noOutputReordering, указывающий декодеру, что ему 
 Выходы:
 pStorage pointer на инициализированную structure хранения
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdInit`](../video.lm2#L808):**
-
-```lm2
-video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-90)
 
@@ -2639,6 +2894,8 @@ video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
 
 <a id="method-capi_ad7b814ea506c5d5"></a>
 ## `h264bsdInitDpb`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2657,7 +2914,18 @@ video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
 u32 h264bsdInitDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
 ```
 
+**Результат:** HANTRO_OK успех MEMORY_ALLOCATION_ERROR, если memory allocation не удалось
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdInitDpb`](../video.lm2#L300):**
+
+```lm2
+video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdInitDpb
 
@@ -2672,15 +2940,7 @@ picSizeInMbs размер изображения в макроблоках dpbSi
 Выходы:
 pointer dpb на storage данных dpb
 
-**Результат:** HANTRO_OK успех MEMORY_ALLOCATION_ERROR, если memory allocation не удалось
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdInitDpb`](../video.lm2#L300):**
-
-```lm2
-video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
-```
+</details>
 
 **Реализация C:** [h264bsd_dpb.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-981)
 
@@ -2691,6 +2951,8 @@ video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_nu
 
 <a id="method-capi_22238c7504f53c6d"></a>
 ## `h264bsdInitMbNeighbours`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2704,7 +2966,18 @@ video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_nu
 void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 picSizeInMbs )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdInitMbNeighbours`](../video.lm2#L601):**
+
+```lm2
+video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdInitMbNeighbours
 
@@ -2718,15 +2991,7 @@ picWidth ширина картинки в макроблоках picSizeInMbs у
 Выходы:
 Здесь хранятся pointer соседей pMbStorage каждой structure mbStorage.
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdInitMbNeighbours`](../video.lm2#L601):**
-
-```lm2
-video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
-```
+</details>
 
 **Реализация C:** [h264bsd_neighbour.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-128)
 
@@ -2738,6 +3003,8 @@ video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picS
 <a id="method-capi_72a3187b4728ae36"></a>
 ## `h264bsdInitRefPicList`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2748,7 +3015,18 @@ video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picS
 void h264bsdInitRefPicList ( dpbStorage_t * dpb )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdInitRefPicList`](../video.lm2#L1756):**
+
+```lm2
+video\h264bsd\h264bsdInitRefPicList(input_dpb)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdInitRefPicList
 
@@ -2762,15 +3040,7 @@ pointer dpb на structure данных dpb
 Выходы:
 field dpb 'list' инициализировано
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdInitRefPicList`](../video.lm2#L1756):**
-
-```lm2
-video\h264bsd\h264bsdInitRefPicList(input_dpb)
-```
+</details>
 
 **Реализация C:** [h264bsd_dpb.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1105)
 
@@ -2782,6 +3052,8 @@ video\h264bsd\h264bsdInitRefPicList(input_dpb)
 <a id="method-capi_43ea02b036cd194e"></a>
 ## `h264bsdInitStorage`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2791,18 +3063,6 @@ video\h264bsd\h264bsdInitRefPicList(input_dpb)
 ```c
 void h264bsdInitStorage ( storage_t * pStorage )
 ```
-
-------------------------------------------------------------------------------
-
-Имя function: h264bsdInitStorage
-
-Функциональное описание:
-Инициализируйте structure storage. Устанавливает содержимое storage в '0', за исключением идентификаторов активных наборов parameter, которые инициализируются недопустимыми значениями.
-
-Входы:
-
-Выходы:
-Здесь хранятся инициализированные данные pStorage.
 
 **Результат:** нет
 
@@ -2814,6 +3074,21 @@ void h264bsdInitStorage ( storage_t * pStorage )
 video\h264bsd\h264bsdInitStorage(input_pStorage)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Имя function: h264bsdInitStorage
+
+Функциональное описание:
+Инициализируйте structure storage. Устанавливает содержимое storage в '0', за исключением идентификаторов активных наборов parameter, которые инициализируются недопустимыми значениями.
+
+Входы:
+
+Выходы:
+Здесь хранятся инициализированные данные pStorage.
+
+</details>
+
 **Реализация C:** [h264bsd_storage.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-87)
 
 Источник: [h264bsd_storage.c:68](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.c#L68) · [h264bsd_storage.h:158](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_storage.h#L158)
@@ -2823,6 +3098,8 @@ video\h264bsd\h264bsdInitStorage(input_pStorage)
 
 <a id="method-capi_28e37bd1f0987b97"></a>
 ## `h264bsdInterPrediction`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2841,7 +3118,18 @@ video\h264bsd\h264bsdInitStorage(input_pStorage)
 u32 h264bsdInterPrediction ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , dpbStorage_t * dpb , u32 mbNum , image_t * image , u8 * data )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка в прогнозировании вектора движения
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdInterPrediction`](../video.lm2#L471):**
+
+```lm2
+video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdInterPrediction
 
@@ -2855,15 +3143,7 @@ currImage pointer на pointer выходных данных изображен�
 Выходы:
 structure pMb обновляется текущим макроблоком. currImage текущий макроблок записывается в изображение. Прогноз данных сохраняется здесь.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка в прогнозировании вектора движения
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdInterPrediction`](../video.lm2#L471):**
-
-```lm2
-video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
-```
+</details>
 
 **Реализация C — варианты исходников:** [h264bsd_inter_prediction.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-198) · [h264bsd_inter_prediction.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-361)
 
@@ -2874,6 +3154,8 @@ video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mb
 
 <a id="method-capi_292820b9aef5ab22"></a>
 ## `h264bsdInterpolateChromaHor`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2893,20 +3175,6 @@ video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mb
 void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 chromaPartWidth , u32 chromaPartHeight )
 ```
 
-------------------------------------------------------------------------------
-
-function: h264bsdInterpolateChromaHor
-
-Функциональное описание:
-Эта function выполняет интерполяцию цветности в горизонтальном направлении.
-Перелив производится только в случае необходимости. Опорное изображение (pRef) считывается в правильной позиции, а предсказанная часть записывается в цветность макроблока (predPartChroma).
-Входы:
-pRef pointer на опорный frame Cb верхний левый угол x0 integer координата x для прогнозирования y0 integer координата y для прогнозирования ширина ширина опорного frame цветность в пикселях высота высота цветности опорного frame в пикселях xFrac горизонтальная доля для прогнозирования в 1/8 пикселях chromaPartWidth ширина прогнозируемая часть в пикселях chromaPartHeight высота прогнозируемой части в пикселях
-Выходы:
-predPartChroma pointer, куда записывается предсказанная часть
-
-------------------------------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`h264bsdInterpolateChromaHor`](../video.lm2#L1407):**
@@ -2914,6 +3182,23 @@ predPartChroma pointer, куда записывается предсказанн
 ```lm2
 video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdInterpolateChromaHor
+
+Функциональное описание:
+Эта function выполняет интерполяцию цветности в горизонтальном направлении. Перелив производится только в случае необходимости. Опорное изображение (pRef) считывается в правильной позиции, а предсказанная часть записывается в цветность макроблока (predPartChroma).
+
+Входы:
+pRef pointer на опорный frame Cb верхний левый угол x0 integer координата x для прогнозирования y0 integer координата y для прогнозирования ширина ширина опорного frame цветность в пикселях высота высота цветности опорного frame в пикселях xFrac горизонтальная доля для прогнозирования в 1/8 пикселях chromaPartWidth ширина прогнозируемая часть в пикселях chromaPartHeight высота прогнозируемой части в пикселях
+Выходы:
+predPartChroma pointer, куда записывается предсказанная часть
+
+------------------------------------------------------------------------------
+
+</details>
 
 **Реализация C:** [h264bsd_reconstruct.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-109)
 
@@ -2924,6 +3209,8 @@ video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_
 
 <a id="method-capi_8a07b90eb85010f2"></a>
 ## `h264bsdInterpolateChromaHorVer`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2944,7 +3231,16 @@ video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_
 void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1583):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdInterpolateChromaHorVer
 
@@ -2953,13 +3249,7 @@ function: h264bsdInterpolateChromaHorVer
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1583):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
-```
+</details>
 
 **Реализация C:** [h264bsd_reconstruct.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-301)
 
@@ -2970,6 +3260,8 @@ video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma inpu
 
 <a id="method-capi_abc96977cdd27008"></a>
 ## `h264bsdInterpolateChromaVer`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -2989,7 +3281,16 @@ video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma inpu
 void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdInterpolateChromaVer`](../video.lm2#L1432):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdInterpolateChromaVer
 
@@ -2999,13 +3300,7 @@ function: h264bsdInterpolateChromaVer
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdInterpolateChromaVer`](../video.lm2#L1432):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
-```
+</details>
 
 **Реализация C:** [h264bsd_reconstruct.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-205)
 
@@ -3016,6 +3311,8 @@ video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_
 
 <a id="method-capi_329ffed4f5c73b8b"></a>
 ## `h264bsdInterpolateHorHalf`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3034,7 +3331,16 @@ video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_
 void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdInterpolateHorHalf`](../video.lm2#L1355):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdInterpolateHorHalf
 
@@ -3043,13 +3349,7 @@ function для выполнения горизонтальной интерпо
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdInterpolateHorHalf`](../video.lm2#L1355):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
-```
+</details>
 
 **Реализация C:** [h264bsd_reconstruct.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-742)
 
@@ -3133,6 +3433,8 @@ video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_
 <a id="method-capi_20e234fad4438fd9"></a>
 ## `h264bsdInterpolateMidHalf`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3150,7 +3452,16 @@ video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_
 void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdInterpolateMidHalf`](../video.lm2#L1368):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdInterpolateMidHalf
 
@@ -3160,13 +3471,7 @@ function для выполнения горизонтальной и верти�
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdInterpolateMidHalf`](../video.lm2#L1368):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
-```
+</details>
 
 **Реализация C:** [h264bsd_reconstruct.c:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1209)
 
@@ -3250,6 +3555,8 @@ video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_
 <a id="method-capi_b712f13b26b16e2b"></a>
 ## `h264bsdInterpolateVerHalf`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3267,7 +3574,16 @@ video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_
 void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdInterpolateVerHalf`](../video.lm2#L1381):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdInterpolateVerHalf
 
@@ -3276,13 +3592,7 @@ function для выполнения вертикальной интерполя
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdInterpolateVerHalf`](../video.lm2#L1381):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
-```
+</details>
 
 **Реализация C:** [h264bsd_reconstruct.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-490)
 
@@ -3330,6 +3640,8 @@ video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 <a id="method-capi_446275260a8f3a01"></a>
 ## `h264bsdIntra16x16Prediction`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3347,7 +3659,16 @@ video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 u32 h264bsdIntra16x16Prediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 constrainedIntraPred )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdIntra16x16Prediction`](../video.lm2#L542):**
+
+```lm2
+video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: Intra16x16Prediction
 
@@ -3356,13 +3677,7 @@ function: Intra16x16Prediction
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdIntra16x16Prediction`](../video.lm2#L542):**
-
-```lm2
-video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
-```
+</details>
 
 **Реализация C:** [h264bsd_intra_prediction.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-627)
 
@@ -3373,6 +3688,8 @@ video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual in
 
 <a id="method-capi_3ba0fd1fdcdb8fbf"></a>
 ## `h264bsdIntra4x4Prediction`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3391,7 +3708,16 @@ video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual in
 u32 h264bsdIntra4x4Prediction ( mbStorage_t * pMb , u8 * data , macroblockLayer_t * mbLayer , u8 * above , u8 * left , u32 constrainedIntraPred )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdIntra4x4Prediction`](../video.lm2#L586):**
+
+```lm2
+video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: Intra4x4Prediction
 
@@ -3400,13 +3726,7 @@ function: Intra4x4Prediction
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdIntra4x4Prediction`](../video.lm2#L586):**
-
-```lm2
-video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
-```
+</details>
 
 **Реализация C:** [h264bsd_intra_prediction.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-701)
 
@@ -3417,6 +3737,8 @@ video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input
 
 <a id="method-capi_4b894d0350c67b9c"></a>
 ## `h264bsdIntraChromaPrediction`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3436,7 +3758,16 @@ video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input
 u32 h264bsdIntraChromaPrediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 predMode , u32 constrainedIntraPred )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdIntraChromaPrediction`](../video.lm2#L565):**
+
+```lm2
+video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: IntraChromaPrediction
 
@@ -3445,13 +3776,7 @@ function: IntraChromaPrediction
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdIntraChromaPrediction`](../video.lm2#L565):**
-
-```lm2
-video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
-```
+</details>
 
 **Реализация C:** [h264bsd_intra_prediction.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-845)
 
@@ -3462,6 +3787,8 @@ video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual i
 
 <a id="method-capi_d905bc8433842a0e"></a>
 ## `h264bsdIntraPrediction`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3480,7 +3807,18 @@ video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual i
 u32 h264bsdIntraPrediction ( mbStorage_t * pMb , macroblockLayer_t * mbLayer , image_t * image , u32 mbNum , u32 constrainedIntraPred , u8 * data )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK ошибка во внутреннем прогнозировании
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdIntraPrediction`](../video.lm2#L521):**
+
+```lm2
+video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdIntraPrediction
 
@@ -3493,15 +3831,7 @@ pMb pointer на информацию, специфичную для макро�
 Выходы:
 structure pMb обновляется с использованием текущего изображения макроблока. Текущий макроблок записывается в данные изображения. Здесь хранится текущий макроблок.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK ошибка во внутреннем прогнозировании
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdIntraPrediction`](../video.lm2#L521):**
-
-```lm2
-video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
-```
+</details>
 
 **Реализация C:** [h264bsd_intra_prediction.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-478)
 
@@ -3512,6 +3842,8 @@ video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_m
 
 <a id="method-capi_9d64f73680fc2cfa"></a>
 ## `h264bsdIsByteAligned`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3525,7 +3857,18 @@ video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_m
 u32 h264bsdIsByteAligned ( strmData_t * )
 ```
 
+**Результат:** stream TRUE выровнен по byte. stream FALSE не выровнен по byte.
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdIsByteAligned`](../video.lm2#L1905):**
+
+```lm2
+video\h264bsd\h264bsdIsByteAligned(input_arg1)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdIsByteAligned
 
@@ -3538,15 +3881,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 нет
 
-**Результат:** stream TRUE выровнен по byte. stream FALSE не выровнен по byte.
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdIsByteAligned`](../video.lm2#L1905):**
-
-```lm2
-video\h264bsd\h264bsdIsByteAligned(input_arg1)
-```
+</details>
 
 **Реализация C:** [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-230)
 
@@ -3557,6 +3892,8 @@ video\h264bsd\h264bsdIsByteAligned(input_arg1)
 
 <a id="method-capi_244dbf9ddb9f073f"></a>
 ## `h264bsdIsEndOfPicture`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3570,7 +3907,18 @@ video\h264bsd\h264bsdIsByteAligned(input_arg1)
 u32 h264bsdIsEndOfPicture ( storage_t * pStorage )
 ```
 
+**Результат:** HANTRO_TRUE конец изображения HANTRO_FALSE нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdIsEndOfPicture`](../video.lm2#L1805):**
+
+```lm2
+video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdIsEndOfPicture
 
@@ -3585,15 +3933,7 @@ pStorage pointer на structure хранения
 Выходы:
 нет
 
-**Результат:** HANTRO_TRUE конец изображения HANTRO_FALSE нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdIsEndOfPicture`](../video.lm2#L1805):**
-
-```lm2
-video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
-```
+</details>
 
 **Реализация C:** [h264bsd_storage.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-528)
 
@@ -3604,6 +3944,8 @@ video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
 
 <a id="method-capi_4ca6aeee957e07bd"></a>
 ## `h264bsdIsNeighbourAvailable`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3618,7 +3960,18 @@ video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
 u32 h264bsdIsNeighbourAvailable ( mbStorage_t * pMb , mbStorage_t * pNeighbour )
 ```
 
+**Результат:** Сосед TRUE доступен Сосед FALSE недоступен
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdIsNeighbourAvailable`](../video.lm2#L1771):**
+
+```lm2
+video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdIsNeighbourAvailable
 
@@ -3631,15 +3984,7 @@ pMb pointer на текущий макроблок pNeighbour pointer на со�
 Выходы:
 нет
 
-**Результат:** Сосед TRUE доступен Сосед FALSE недоступен
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdIsNeighbourAvailable`](../video.lm2#L1771):**
-
-```lm2
-video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
-```
+</details>
 
 **Реализация C:** [h264bsd_neighbour.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-370)
 
@@ -3650,6 +3995,8 @@ video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
 
 <a id="method-capi_4f267c23a1fa8cd7"></a>
 ## `h264bsdIsStartOfPicture`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3663,7 +4010,18 @@ video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
 u32 h264bsdIsStartOfPicture ( storage_t * pStorage )
 ```
 
+**Результат:** HANTRO_TRUE новое изображение запускается HANTRO_FALSE не запускается
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdIsStartOfPicture`](../video.lm2#L1813):**
+
+```lm2
+video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdIsStartOfPicture
 
@@ -3676,15 +4034,7 @@ pStorage pointer на structure хранения
 Выходы:
 нет
 
-**Результат:** HANTRO_TRUE новое изображение запускается HANTRO_FALSE не запускается
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdIsStartOfPicture`](../video.lm2#L1813):**
-
-```lm2
-video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
-```
+</details>
 
 **Реализация C:** [h264bsd_storage.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-486)
 
@@ -3695,6 +4045,8 @@ video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
 
 <a id="method-capi_d0a5348bd356ca82"></a>
 ## `h264bsdMarkDecRefPic`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3715,7 +4067,18 @@ video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
 u32 h264bsdMarkDecRefPic ( dpbStorage_t * dpb , decRefPicMarking_t * mark , image_t * image , u32 frameNum , i32 picOrderCnt , u32 isIdr , u32 picId , u32 numErrMbs )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK неудача
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdMarkDecRefPic`](../video.lm2#L223):**
+
+```lm2
+video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdMarkDecRefPic
 
@@ -3728,15 +4091,7 @@ dpb pointer на structure данных DPB mark pointer на опорное и�
 Выходы:
 dpb 'buffer' изменен, возможные выходные frame помещены в 'outBuf'.
 
-**Результат:** HANTRO_OK успех HANTRO_NOK неудача
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdMarkDecRefPic`](../video.lm2#L223):**
-
-```lm2
-video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
-```
+</details>
 
 **Реализация C:** [h264bsd_dpb.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-629)
 
@@ -3747,6 +4102,8 @@ video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameN
 
 <a id="method-capi_4def623b1bb73491"></a>
 ## `h264bsdMarkSliceCorrupted`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3759,7 +4116,18 @@ video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameN
 void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdMarkSliceCorrupted`](../video.lm2#L795):**
+
+```lm2
+video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.3 Имя function: h264bsdMarkSliceCorrupted
 
@@ -3772,15 +4140,7 @@ pStorage pointer на structure хранения firstMbInSlice адрес пе�
 Выходы:
 pStorage        mbStorage  для поврежденных макроблоков обновлено
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdMarkSliceCorrupted`](../video.lm2#L795):**
-
-```lm2
-video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
-```
+</details>
 
 **Реализация C:** [h264bsd_slice_data.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-298)
 
@@ -3791,6 +4151,8 @@ video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
 
 <a id="method-capi_18db15f107ca08ac"></a>
 ## `h264bsdMatrixCoefficients`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3804,7 +4166,16 @@ video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
 u32 h264bsdMatrixCoefficients ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdMatrixCoefficients`](../video.lm2#L1819):**
+
+```lm2
+video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdMatrixCoefficients
 
@@ -3819,13 +4190,7 @@ pStorage pointer на structure хранения
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdMatrixCoefficients`](../video.lm2#L1819):**
-
-```lm2
-video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-928)
 
@@ -3836,6 +4201,8 @@ video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
 
 <a id="method-capi_a460881b55ccd7a0"></a>
 ## `h264bsdMbPartPredMode`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3849,7 +4216,16 @@ video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
 mbPartPredMode_e h264bsdMbPartPredMode ( mbType_e mbType )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `mbPartPredMode_e`.
+
+**Форма вызова [`h264bsdMbPartPredMode`](../video.lm2#L180):**
+
+```lm2
+video\h264bsd\h264bsdMbPartPredMode(input_mbType)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdMbPartPredMode
 
@@ -3858,13 +4234,7 @@ function: h264bsdMbPartPredMode
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `mbPartPredMode_e`.
-
-**Форма вызова [`h264bsdMbPartPredMode`](../video.lm2#L180):**
-
-```lm2
-video\h264bsd\h264bsdMbPartPredMode(input_mbType)
-```
+</details>
 
 **Реализация C:** [h264bsd_macroblock_layer.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-254)
 
@@ -3875,6 +4245,8 @@ video\h264bsd\h264bsdMbPartPredMode(input_mbType)
 
 <a id="method-capi_2e010c3bc7e85ca7"></a>
 ## `h264bsdMoreRbspData`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3888,7 +4260,18 @@ video\h264bsd\h264bsdMbPartPredMode(input_mbType)
 u32 h264bsdMoreRbspData ( strmData_t * strmData )
 ```
 
+**Результат:** HANTRO_TRUE данных больше HANTRO_FALSE данных больше нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdMoreRbspData`](../video.lm2#L1928):**
+
+```lm2
+video\h264bsd\h264bsdMoreRbspData(input_strmData)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.3 function: h264bsdMoreRbspData
 
@@ -3903,15 +4286,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 нет
 
-**Результат:** HANTRO_TRUE данных больше HANTRO_FALSE данных больше нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdMoreRbspData`](../video.lm2#L1928):**
-
-```lm2
-video\h264bsd\h264bsdMoreRbspData(input_strmData)
-```
+</details>
 
 **Реализация C:** [h264bsd_util.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-172)
 
@@ -3922,6 +4297,8 @@ video\h264bsd\h264bsdMoreRbspData(input_strmData)
 
 <a id="method-capi_7077fa7d821a036d"></a>
 ## `h264bsdNeighbour4x4BlockA`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3935,7 +4312,18 @@ video\h264bsd\h264bsdMoreRbspData(input_strmData)
 const neighbour_t * h264bsdNeighbour4x4BlockA ( u32 blockIndex )
 ```
 
+**Результат:** pointer на соседнюю structure
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdNeighbour4x4BlockA`](../video.lm2#L2050):**
+
+```lm2
+video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdNeighbour4x4BlockA
 
@@ -3947,15 +4335,7 @@ blockIndex указывает блок, соседи которого нужны
 
 Выходы:
 
-**Результат:** pointer на соседнюю structure
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdNeighbour4x4BlockA`](../video.lm2#L2050):**
-
-```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
-```
+</details>
 
 **Реализация C:** [h264bsd_neighbour.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-242)
 
@@ -3966,6 +4346,8 @@ video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
 
 <a id="method-capi_441e5a3b61c0859f"></a>
 ## `h264bsdNeighbour4x4BlockB`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -3979,7 +4361,18 @@ video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
 const neighbour_t * h264bsdNeighbour4x4BlockB ( u32 blockIndex )
 ```
 
+**Результат:** pointer на соседнюю structure
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdNeighbour4x4BlockB`](../video.lm2#L2058):**
+
+```lm2
+video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdNeighbour4x4BlockB
 
@@ -3991,15 +4384,7 @@ blockIndex указывает блок, соседи которого нужны
 
 Выходы:
 
-**Результат:** pointer на соседнюю structure
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdNeighbour4x4BlockB`](../video.lm2#L2058):**
-
-```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
-```
+</details>
 
 **Реализация C:** [h264bsd_neighbour.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-273)
 
@@ -4010,6 +4395,8 @@ video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
 
 <a id="method-capi_da7708e07403da08"></a>
 ## `h264bsdNeighbour4x4BlockC`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4023,7 +4410,18 @@ video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
 const neighbour_t * h264bsdNeighbour4x4BlockC ( u32 blockIndex )
 ```
 
+**Результат:** pointer на соседнюю structure
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdNeighbour4x4BlockC`](../video.lm2#L2066):**
+
+```lm2
+video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdNeighbour4x4BlockC
 
@@ -4035,15 +4433,7 @@ blockIndex указывает блок, соседи которого нужны
 
 Выходы:
 
-**Результат:** pointer на соседнюю structure
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdNeighbour4x4BlockC`](../video.lm2#L2066):**
-
-```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
-```
+</details>
 
 **Реализация C:** [h264bsd_neighbour.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-304)
 
@@ -4054,6 +4444,8 @@ video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
 
 <a id="method-capi_7d5e1c50547e4214"></a>
 ## `h264bsdNeighbour4x4BlockD`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4067,7 +4459,18 @@ video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
 const neighbour_t * h264bsdNeighbour4x4BlockD ( u32 blockIndex )
 ```
 
+**Результат:** pointer на соседнюю structure
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdNeighbour4x4BlockD`](../video.lm2#L2074):**
+
+```lm2
+video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdNeighbour4x4BlockD
 
@@ -4079,15 +4482,7 @@ blockIndex указывает блок, соседи которого нужны
 
 Выходы:
 
-**Результат:** pointer на соседнюю structure
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdNeighbour4x4BlockD`](../video.lm2#L2074):**
-
-```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
-```
+</details>
 
 **Реализация C:** [h264bsd_neighbour.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-335)
 
@@ -4098,6 +4493,8 @@ video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
 
 <a id="method-capi_5126d8296006af97"></a>
 ## `h264bsdNextMbAddress`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4113,7 +4510,18 @@ video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
 u32 h264bsdNextMbAddress ( u32 * pSliceGroupMap , u32 picSizeInMbs , u32 currMbAddr )
 ```
 
+**Результат:** адрес следующего макроблока 0, если ни один из следующих макроблоков не принадлежит той же группе слайсов, что и currMbAddr
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdNextMbAddress`](../video.lm2#L1287):**
+
+```lm2
+video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.4 function: h264bsdNextMbAddress
 
@@ -4126,15 +4534,7 @@ pSliceGroupMap Группа слайсов для каждого макробл�
 Выходы:
 нет
 
-**Результат:** адрес следующего макроблока 0, если ни один из следующих макроблоков не принадлежит той же группе слайсов, что и currMbAddr
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdNextMbAddress`](../video.lm2#L1287):**
-
-```lm2
-video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
-```
+</details>
 
 **Реализация C:** [h264bsd_util.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-219)
 
@@ -4145,6 +4545,8 @@ video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input
 
 <a id="method-capi_c063a63c80af8cae"></a>
 ## `h264bsdNextOutputPicture`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4161,7 +4563,18 @@ video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input
 u8 * h264bsdNextOutputPicture ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
 ```
 
+**Результат:** pointer на данные изображения NULL, если нет доступных изображений для отображения
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdNextOutputPicture`](../video.lm2#L738):**
+
+```lm2
+video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdNextOutputPicture
 
@@ -4174,15 +4587,7 @@ pStorage pointer на structure данных storage
 Выходы:
 picId Здесь будет храниться идентификатор изображения isIdrPic    IDR Здесь будет храниться flag изображения numErrMbs Здесь будет храниться количество скрытых макроблоков в изображении
 
-**Результат:** pointer на данные изображения NULL, если нет доступных изображений для отображения
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdNextOutputPicture`](../video.lm2#L738):**
-
-```lm2
-video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-599)
 
@@ -4193,6 +4598,8 @@ video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic
 
 <a id="method-capi_bf0a65bd2bc1c67e"></a>
 ## `h264bsdNextOutputPictureBGRA`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4209,7 +4616,18 @@ video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic
 u32 * h264bsdNextOutputPictureBGRA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
 ```
 
+**Результат:** pointer на данные изображения NULL, если нет доступных изображений для отображения
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdNextOutputPictureBGRA`](../video.lm2#L698):**
+
+```lm2
+video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdNextOutputPictureRGBA
 
@@ -4223,15 +4641,7 @@ pStorage pointer на structure данных storage
 Выходы:
 picId Здесь будет храниться идентификатор изображения isIdrPic    IDR Здесь будет храниться flag изображения numErrMbs Здесь будет храниться количество скрытых макроблоков в изображении
 
-**Результат:** pointer на данные изображения NULL, если нет доступных изображений для отображения
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdNextOutputPictureBGRA`](../video.lm2#L698):**
-
-```lm2
-video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-690)
 
@@ -4242,6 +4652,8 @@ video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isId
 
 <a id="method-capi_f7978bacba2f298c"></a>
 ## `h264bsdNextOutputPictureRGBA`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4258,7 +4670,18 @@ video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isId
 u32 * h264bsdNextOutputPictureRGBA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
 ```
 
+**Результат:** pointer на данные изображения NULL, если нет доступных изображений для отображения
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdNextOutputPictureRGBA`](../video.lm2#L709):**
+
+```lm2
+video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdNextOutputPictureRGBA
 
@@ -4272,15 +4695,7 @@ pStorage pointer на structure данных storage
 Выходы:
 picId Здесь будет храниться идентификатор изображения isIdrPic    IDR Здесь будет храниться flag изображения numErrMbs Здесь будет храниться количество скрытых макроблоков в изображении
 
-**Результат:** pointer на данные изображения NULL, если нет доступных изображений для отображения
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdNextOutputPictureRGBA`](../video.lm2#L709):**
-
-```lm2
-video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-648)
 
@@ -4291,6 +4706,8 @@ video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isId
 
 <a id="method-capi_15de9c4d105ffd52"></a>
 ## `h264bsdNextOutputPictureYCbCrA`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4307,7 +4724,18 @@ video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isId
 u32 * h264bsdNextOutputPictureYCbCrA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
 ```
 
+**Результат:** pointer на данные изображения NULL, если нет доступных изображений для отображения
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L720):**
+
+```lm2
+video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdNextOutputPictureYCbCrA
 
@@ -4321,15 +4749,7 @@ pStorage pointer на structure данных storage
 Выходы:
 picId Здесь будет храниться идентификатор изображения isIdrPic    IDR Здесь будет храниться flag изображения numErrMbs Здесь будет храниться количество скрытых макроблоков в изображении
 
-**Результат:** pointer на данные изображения NULL, если нет доступных изображений для отображения
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L720):**
-
-```lm2
-video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-732)
 
@@ -4340,6 +4760,8 @@ video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_is
 
 <a id="method-capi_8c122af9a1d95035"></a>
 ## `h264bsdNumMbPart`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4352,15 +4774,6 @@ video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_is
 ```c
 u32 h264bsdNumMbPart ( mbType_e mbType )
 ```
-
-------------------------------------------------------------------------------
-
-function: h264bsdNumMbPart
-
-Функциональное описание:
-Возвращает количество разделов макроблока в type макроблока.
-
-------------------------------------------------------------------------------
 
 **Нативный результат:** `u32`.
 
@@ -4385,6 +4798,18 @@ ReadH264bsdNumMbPart:
 
 При вызове `run` получим значение типа `u32`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdNumMbPart
+
+Функциональное описание:
+Возвращает количество разделов макроблока в type макроблока.
+
+------------------------------------------------------------------------------
+
+</details>
+
 **Реализация C:** [h264bsd_macroblock_layer.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-282)
 
 Источник: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L273) · [h264bsd_macroblock_layer.h:195](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L195)
@@ -4394,6 +4819,8 @@ ReadH264bsdNumMbPart:
 
 <a id="method-capi_4d9d9dcc53e87aab"></a>
 ## `h264bsdNumSubMbPart`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4407,7 +4834,16 @@ ReadH264bsdNumMbPart:
 u32 h264bsdNumSubMbPart ( subMbType_e subMbType )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdNumSubMbPart`](../video.lm2#L2027):**
+
+```lm2
+video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdNumSubMbPart
 
@@ -4416,13 +4852,7 @@ function: h264bsdNumSubMbPart
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdNumSubMbPart`](../video.lm2#L2027):**
-
-```lm2
-video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
-```
+</details>
 
 **Реализация C:** [h264bsd_macroblock_layer.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-318)
 
@@ -4433,6 +4863,8 @@ video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
 
 <a id="method-capi_286216f5492e4d39"></a>
 ## `h264bsdPicHeight`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4446,7 +4878,18 @@ video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
 u32 h264bsdPicHeight ( storage_t * pStorage )
 ```
 
+**Результат:** ширина изображения 0, если наборы parameter еще не активированы
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdPicHeight`](../video.lm2#L1827):**
+
+```lm2
+video\h264bsd\h264bsdPicHeight(input_pStorage)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdPicHeight
 
@@ -4459,15 +4902,7 @@ pStorage pointer на structure данных storage
 Выходы:
 нет
 
-**Результат:** ширина изображения 0, если наборы parameter еще не активированы
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdPicHeight`](../video.lm2#L1827):**
-
-```lm2
-video\h264bsd\h264bsdPicHeight(input_pStorage)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-806)
 
@@ -4478,6 +4913,8 @@ video\h264bsd\h264bsdPicHeight(input_pStorage)
 
 <a id="method-capi_6d5be7998ad2af01"></a>
 ## `h264bsdPicWidth`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4490,19 +4927,6 @@ video\h264bsd\h264bsdPicHeight(input_pStorage)
 ```c
 u32 h264bsdPicWidth ( storage_t * pStorage )
 ```
-
-------------------------------------------------------------------------------
-
-function: h264bsdPicWidth
-
-Функциональное описание:
-Получить ширину изображения в макроблоках
-
-Входы:
-pStorage pointer на structure данных storage
-
-Выходы:
-нет
 
 **Результат:** ширина изображения 0, если наборы parameter еще не активированы
 
@@ -4529,6 +4953,22 @@ ReadH264bsdPicWidth:
 
 При вызове `run` получим значение типа `u32`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdPicWidth
+
+Функциональное описание:
+Получить ширину изображения в макроблоках
+
+Входы:
+pStorage pointer на structure данных storage
+
+Выходы:
+нет
+
+</details>
+
 **Реализация C:** [h264bsd_decoder.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-771)
 
 Источник: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L752) · [h264bsd_decoder.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L74)
@@ -4538,6 +4978,8 @@ ReadH264bsdPicWidth:
 
 <a id="method-capi_dc0ed52d2cdfae7c"></a>
 ## `h264bsdPredModeIntra16x16`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4551,7 +4993,16 @@ ReadH264bsdPicWidth:
 u32 h264bsdPredModeIntra16x16 ( mbType_e mbType )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdPredModeIntra16x16`](../video.lm2#L196):**
+
+```lm2
+video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdPredModeIntra16x16
 
@@ -4560,13 +5011,7 @@ function: h264bsdPredModeIntra16x16
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdPredModeIntra16x16`](../video.lm2#L196):**
-
-```lm2
-video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
-```
+</details>
 
 **Реализация C:** [h264bsd_macroblock_layer.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-919)
 
@@ -4577,6 +5022,8 @@ video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
 
 <a id="method-capi_e25035e4e205a74f"></a>
 ## `h264bsdPredictSamples`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4596,20 +5043,6 @@ video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
 void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA , u32 yA , u32 partX , u32 partY , u32 partWidth , u32 partHeight )
 ```
 
-------------------------------------------------------------------------------
-
-function: h264bsdPredictSamples
-
-Функциональное описание:
-Эта function восстанавливает прогноз для раздела макроблока.
-Прогноз либо копируется, либо интерполируется с использованием опорного frame и вектора движения. Прогнозируются как яркость, так и цветность. Прогноз сохраняется в заданном array макроблоков (данных).
-Входы:
-pointer данных на array макроблоков (byte 384) для вывода mv pointer на вектор движения, используемый для прогнозирования refPic pointer на structure опорного изображения xA координата x для текущего макроблока yA координата y для текущего макроблока partX offset x для раздела в макроблоке partY offset по оси Y для раздела в макроблоке partWidth Ширина раздела partHeight Высота раздела
-Выходы:
-array макроблоков данных (16x16+8x8+8x8), где прогнозируемый раздел сохраняется в правильной позиции
-
-------------------------------------------------------------------------------
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`h264bsdPredictSamples`](../video.lm2#L1313):**
@@ -4617,6 +5050,23 @@ array макроблоков данных (16x16+8x8+8x8), где прогноз
 ```lm2
 video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdPredictSamples
+
+Функциональное описание:
+Эта function восстанавливает прогноз для раздела макроблока. Прогноз либо копируется, либо интерполируется с использованием опорного frame и вектора движения. Прогнозируются как яркость, так и цветность.
+
+Прогноз сохраняется в заданном array макроблоков (данных). Входы:
+pointer данных на array макроблоков (byte 384) для вывода mv pointer на вектор движения, используемый для прогнозирования refPic pointer на structure опорного изображения xA координата x для текущего макроблока yA координата y для текущего макроблока partX offset x для раздела в макроблоке partY offset по оси Y для раздела в макроблоке partWidth Ширина раздела partHeight Высота раздела
+Выходы:
+array макроблоков данных (16x16+8x8+8x8), где прогнозируемый раздел сохраняется в правильной позиции
+
+------------------------------------------------------------------------------
+
+</details>
 
 **Реализация C:** [h264bsd_reconstruct.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1818)
 
@@ -4627,6 +5077,8 @@ video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA in
 
 <a id="method-capi_7601d609de7ec625"></a>
 ## `h264bsdProcessBlock`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4643,7 +5095,18 @@ video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA in
 u32 h264bsdProcessBlock ( i32 * data , u32 qp , u32 skip , u32 coeffMap )
 ```
 
+**Результат:** HANTRO_OK успешно обработанные данные HANTRO_NOK находятся за пределами допустимого диапазона [-512, 511]
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdProcessBlock`](../video.lm2#L351):**
+
+```lm2
+video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdProcessBlock
 
@@ -4656,15 +5119,7 @@ pointer данных на данные, подлежащие обработке.
 Выходы:
 данные обработанные данные
 
-**Результат:** HANTRO_OK успешно обработанные данные HANTRO_NOK находятся за пределами допустимого диапазона [-512, 511]
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdProcessBlock`](../video.lm2#L351):**
-
-```lm2
-video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
-```
+</details>
 
 **Реализация C:** [h264bsd_transform.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-97)
 
@@ -4675,6 +5130,8 @@ video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
 
 <a id="method-capi_3d41c472e7d9f2f5"></a>
 ## `h264bsdProcessChromaDc`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4687,7 +5144,18 @@ video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
 void h264bsdProcessChromaDc ( i32 * data , u32 qp )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdProcessChromaDc`](../video.lm2#L324):**
+
+```lm2
+video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdProcessChromaDc
 
@@ -4700,15 +5168,7 @@ pointer данных на данные, подлежащие обработке,
 Выходы:
 данные обработанные данные
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdProcessChromaDc`](../video.lm2#L324):**
-
-```lm2
-video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
-```
+</details>
 
 **Реализация C:** [h264bsd_transform.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-359)
 
@@ -4719,6 +5179,8 @@ video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
 
 <a id="method-capi_c41a555846e8967f"></a>
 ## `h264bsdProcessLumaDc`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4731,7 +5193,18 @@ video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
 void h264bsdProcessLumaDc ( i32 * data , u32 qp )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdProcessLumaDc`](../video.lm2#L332):**
+
+```lm2
+video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdProcessLumaDc
 
@@ -4744,15 +5217,7 @@ pointer данных на данные, подлежащие обработке,
 Выходы:
 данные обработанные данные
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdProcessLumaDc`](../video.lm2#L332):**
-
-```lm2
-video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
-```
+</details>
 
 **Реализация C:** [h264bsd_transform.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-255)
 
@@ -4763,6 +5228,8 @@ video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
 
 <a id="method-capi_615725e872c3fa2a"></a>
 ## `h264bsdProfile`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4776,7 +5243,16 @@ video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
 u32 h264bsdProfile ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdProfile`](../video.lm2#L1841):**
+
+```lm2
+video\h264bsd\h264bsdProfile(input_pStorage)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdProfile
 
@@ -4791,13 +5267,7 @@ profile — текущий profile
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdProfile`](../video.lm2#L1841):**
-
-```lm2
-video\h264bsd\h264bsdProfile(input_pStorage)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1084)
 
@@ -4808,6 +5278,8 @@ video\h264bsd\h264bsdProfile(input_pStorage)
 
 <a id="method-capi_caa7d5da9a81d948"></a>
 ## `h264bsdRbspTrailingBits`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4821,7 +5293,18 @@ video\h264bsd\h264bsdProfile(input_pStorage)
 u32 h264bsdRbspTrailingBits ( strmData_t * strmData )
 ```
 
+**Результат:** HANTRO_OK      RBSP обнаружены конечные bit HANTRO_NOK в противном случае
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdRbspTrailingBits`](../video.lm2#L1936):**
+
+```lm2
+video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.2 function: h264bsdRbspTrailingBits
 
@@ -4835,15 +5318,7 @@ pStrmData pointer на structure данных stream
 Выходы:
 нет
 
-**Результат:** HANTRO_OK      RBSP обнаружены конечные bit HANTRO_NOK в противном случае
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdRbspTrailingBits`](../video.lm2#L1936):**
-
-```lm2
-video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
-```
+</details>
 
 **Реализация C:** [h264bsd_util.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-124)
 
@@ -4854,6 +5329,8 @@ video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
 
 <a id="method-capi_72f3c6d65475bb8e"></a>
 ## `h264bsdReorderRefPicList`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4870,7 +5347,18 @@ video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
 u32 h264bsdReorderRefPicList ( dpbStorage_t * dpb , refPicListReordering_t * order , u32 currFrameNum , u32 numRefIdxActive )
 ```
 
+**Результат:** HANTRO_OK успех HANTRO_NOK, если в командах изменения порядка указаны несуществующие изображения.
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdReorderRefPicList`](../video.lm2#L242):**
+
+```lm2
+video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdReorderRefPicList
 
@@ -4883,15 +5371,7 @@ pointer dpb на structure хранения dpb, pointer порядка на к�
 Выходы:
 dpb 'list' field structure переупорядочено
 
-**Результат:** HANTRO_OK успех HANTRO_NOK, если в командах изменения порядка указаны несуществующие изображения.
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdReorderRefPicList`](../video.lm2#L242):**
-
-```lm2
-video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
-```
+</details>
 
 **Реализация C:** [h264bsd_dpb.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-225)
 
@@ -4902,6 +5382,8 @@ video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum 
 
 <a id="method-capi_c1d16e32da79d3d5"></a>
 ## `h264bsdResetDpb`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -4920,7 +5402,16 @@ video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum 
 u32 h264bsdResetDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdResetDpb`](../video.lm2#L311):**
+
+```lm2
+video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdResetDpb
 
@@ -4930,13 +5421,7 @@ function вызывает h264bsdFreeDpb для освобождения ста�
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdResetDpb`](../video.lm2#L311):**
-
-```lm2
-video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
-```
+</details>
 
 **Реализация C:** [h264bsd_dpb.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1061)
 
@@ -4948,6 +5433,8 @@ video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_n
 <a id="method-capi_6045a21513f85652"></a>
 ## `h264bsdResetStorage`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4958,7 +5445,18 @@ video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_n
 void h264bsdResetStorage ( storage_t * pStorage )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdResetStorage`](../video.lm2#L1885):**
+
+```lm2
+video\h264bsd\h264bsdResetStorage(input_pStorage)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdResetStorage
 
@@ -4971,15 +5469,7 @@ pStorage pointer на structure хранения
 Выходы:
 нет
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdResetStorage`](../video.lm2#L1885):**
-
-```lm2
-video\h264bsd\h264bsdResetStorage(input_pStorage)
-```
+</details>
 
 **Реализация C:** [h264bsd_storage.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-441)
 
@@ -4990,6 +5480,8 @@ video\h264bsd\h264bsdResetStorage(input_pStorage)
 
 <a id="method-capi_183b82f896aae20d"></a>
 ## `h264bsdSampleAspectRatio`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5003,7 +5495,16 @@ video\h264bsd\h264bsdResetStorage(input_pStorage)
 void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sarHeight )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `void`.
+
+**Форма вызова [`h264bsdSampleAspectRatio`](../video.lm2#L679):**
+
+```lm2
+video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdSampleAspectRatio
 
@@ -5018,13 +5519,7 @@ sarWidth образец соотношения сторон, высота sarHei
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `void`.
-
-**Форма вызова [`h264bsdSampleAspectRatio`](../video.lm2#L679):**
-
-```lm2
-video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
-```
+</details>
 
 **Реализация C:** [h264bsd_decoder.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1019)
 
@@ -5035,6 +5530,8 @@ video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHe
 
 <a id="method-capi_01bb584f85f220df"></a>
 ## `h264bsdSetCurrImageMbPointers`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5047,7 +5544,17 @@ video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHe
 void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
 ```
 
+**Результат:** нет
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdSetCurrImageMbPointers`](../video.lm2#L404):**
+
+```lm2
+video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 5.5 function: h264bsdSetCurrImageMbPointers
 
@@ -5060,14 +5567,7 @@ void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
 Выходы:
 нет
 
-**Результат:** нет
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdSetCurrImageMbPointers`](../video.lm2#L404):**
-
-```lm2
-video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
-```
+</details>
 
 **Реализация C:** [h264bsd_util.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-265)
 
@@ -5078,6 +5578,8 @@ video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 
 <a id="method-capi_8e743eec98933d86"></a>
 ## `h264bsdShowBits32`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5091,7 +5593,18 @@ video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 u32 h264bsdShowBits32 ( strmData_t * pStrmData )
 ```
 
+**Результат:** bit, считанные из stream
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdShowBits32`](../video.lm2#L1916):**
+
+```lm2
+video\h264bsd\h264bsdShowBits32(input_pStrmData)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdShowBits32
 
@@ -5105,15 +5618,7 @@ pStrmData pointer на structure данных stream
 Выход:
 нет
 
-**Результат:** bit, считанные из stream
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdShowBits32`](../video.lm2#L1916):**
-
-```lm2
-video\h264bsd\h264bsdShowBits32(input_pStrmData)
-```
+</details>
 
 **Реализация C:** [h264bsd_stream.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-116)
 
@@ -5125,6 +5630,8 @@ video\h264bsd\h264bsdShowBits32(input_pStrmData)
 <a id="method-capi_f9ff8ff378b7025d"></a>
 ## `h264bsdShutdown`
 
+------------------------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5134,16 +5641,6 @@ video\h264bsd\h264bsdShowBits32(input_pStrmData)
 ```c
 void h264bsdShutdown ( storage_t * pStorage )
 ```
-
-------------------------------------------------------------------------------
-
-function: h264bsdShutdown
-
-Функциональное описание:
-Завершите работу instance декодера. function освобождает всю память, выделенную для instance декодера.
-
-Входы:
-pStorage pointer на structure данных storage
 
 **Результат:** нет
 
@@ -5155,6 +5652,19 @@ pStorage pointer на structure данных storage
 video\h264bsd\h264bsdShutdown(input_pStorage)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdShutdown
+
+Функциональное описание:
+Завершите работу instance декодера. function освобождает всю память, выделенную для instance декодера.
+
+Входы:
+pStorage pointer на structure данных storage
+
+</details>
+
 **Реализация C:** [h264bsd_decoder.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-534)
 
 Источник: [h264bsd_decoder.c:517](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L517) · [h264bsd_decoder.h:67](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L67)
@@ -5164,6 +5674,8 @@ video\h264bsd\h264bsdShutdown(input_pStorage)
 
 <a id="method-capi_4c539e78770fd624"></a>
 ## `h264bsdStorePicParamSet`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5178,7 +5690,18 @@ video\h264bsd\h264bsdShutdown(input_pStorage)
 u32 h264bsdStorePicParamSet ( storage_t * pStorage , picParamSet_t * pPicParamSet )
 ```
 
+**Результат:** HANTRO_OK успех MEMORY_ALLOCATION_ERROR ошибка при memory allocation
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdStorePicParamSet`](../video.lm2#L650):**
+
+```lm2
+video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdStorePicParamSet
 
@@ -5191,15 +5714,7 @@ pStorage pointer на structure хранения pPicParamSet pointer на на�
 Выходы:
 нет
 
-**Результат:** HANTRO_OK успех MEMORY_ALLOCATION_ERROR ошибка при memory allocation
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdStorePicParamSet`](../video.lm2#L650):**
-
-```lm2
-video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
-```
+</details>
 
 **Реализация C:** [h264bsd_storage.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-210)
 
@@ -5210,6 +5725,8 @@ video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
 
 <a id="method-capi_09fdf163378b50fa"></a>
 ## `h264bsdStoreSeqParamSet`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5224,7 +5741,18 @@ video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
 u32 h264bsdStoreSeqParamSet ( storage_t * pStorage , seqParamSet_t * pSeqParamSet )
 ```
 
+**Результат:** HANTRO_OK успех MEMORY_ALLOCATION_ERROR ошибка при memory allocation
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdStoreSeqParamSet`](../video.lm2#L665):**
+
+```lm2
+video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdStoreSeqParamSet
 
@@ -5237,15 +5765,7 @@ pStorage pointer на structure хранения pSeqParamSet pointer на на�
 Выходы:
 нет
 
-**Результат:** HANTRO_OK успех MEMORY_ALLOCATION_ERROR ошибка при memory allocation
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdStoreSeqParamSet`](../video.lm2#L665):**
-
-```lm2
-video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
-```
+</details>
 
 **Реализация C:** [h264bsd_storage.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-127)
 
@@ -5256,6 +5776,8 @@ video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
 
 <a id="method-capi_e48290d94100ed56"></a>
 ## `h264bsdSubMbPartMode`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5269,7 +5791,16 @@ video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
 subMbPartMode_e h264bsdSubMbPartMode ( subMbType_e subMbType )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `subMbPartMode_e`.
+
+**Форма вызова [`h264bsdSubMbPartMode`](../video.lm2#L2017):**
+
+```lm2
+video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdSubMbPartMode
 
@@ -5278,13 +5809,7 @@ function: h264bsdSubMbPartMode
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `subMbPartMode_e`.
-
-**Форма вызова [`h264bsdSubMbPartMode`](../video.lm2#L2017):**
-
-```lm2
-video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
-```
+</details>
 
 **Реализация C:** [h264bsd_macroblock_layer.c:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-1433)
 
@@ -5295,6 +5820,8 @@ video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
 
 <a id="method-capi_88a711d626c8030a"></a>
 ## `h264bsdValidParamSets`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5308,7 +5835,16 @@ video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
 u32 h264bsdValidParamSets ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
+**Нативный результат:** `u32`.
+
+**Форма вызова [`h264bsdValidParamSets`](../video.lm2#L1847):**
+
+```lm2
+video\h264bsd\h264bsdValidParamSets(input_pStorage)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdValidParamSets
 
@@ -5324,13 +5860,7 @@ HANTRO_OK есть хотя бы одна допустимая комбинац�
 
 ------------------------------------------------------------------------------
 
-**Нативный результат:** `u32`.
-
-**Форма вызова [`h264bsdValidParamSets`](../video.lm2#L1847):**
-
-```lm2
-video\h264bsd\h264bsdValidParamSets(input_pStorage)
-```
+</details>
 
 **Реализация C:** [h264bsd_storage.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-863)
 
@@ -5341,6 +5871,8 @@ video\h264bsd\h264bsdValidParamSets(input_pStorage)
 
 <a id="method-capi_2dfffe7cd461e528"></a>
 ## `h264bsdVideoRange`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5354,16 +5886,6 @@ video\h264bsd\h264bsdValidParamSets(input_pStorage)
 u32 h264bsdVideoRange ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
-
-function: h264bsdVideoRange
-
-Функциональное описание:
-Получите значение video_full_range_flag, полученное в данных VUI.
-
-Входы:
-pStorage pointer на structure хранения
-
 **Результат:** 1   video_full_range_flag получен и значение 1
 0   в противном случае
 
@@ -5375,6 +5897,19 @@ pStorage pointer на structure хранения
 video\h264bsd\h264bsdVideoRange(input_pStorage)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function: h264bsdVideoRange
+
+Функциональное описание:
+Получите значение video_full_range_flag, полученное в данных VUI.
+
+Входы:
+pStorage pointer на structure хранения
+
+</details>
+
 **Реализация C:** [h264bsd_decoder.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-893)
 
 Источник: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L877) · [h264bsd_decoder.h:76](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L76)
@@ -5384,6 +5919,8 @@ video\h264bsd\h264bsdVideoRange(input_pStorage)
 
 <a id="method-capi_d31a2e527fceba26"></a>
 ## `h264bsdWriteMacroblock`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5396,7 +5933,18 @@ video\h264bsd\h264bsdVideoRange(input_pStorage)
 void h264bsdWriteMacroblock ( image_t * image , u8 * data )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdWriteMacroblock`](../video.lm2#L375):**
+
+```lm2
+video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdWriteMacroblock
 
@@ -5409,15 +5957,7 @@ pointer данных на данные макроблока, которые не
 Выходы:
 pointer изображения на изображение, куда будет записан макроблок
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdWriteMacroblock`](../video.lm2#L375):**
-
-```lm2
-video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
-```
+</details>
 
 **Реализация C:** [h264bsd_image.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-81)
 
@@ -5428,6 +5968,8 @@ video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
 
 <a id="method-capi_15865c2a605ca3ba"></a>
 ## `h264bsdWriteOutputBlocks`
+
+------------------------------------------------------------------------------
 
 ### Аргументы
 
@@ -5442,7 +5984,18 @@ video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
 void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 residual [ ] [ 16 ] )
 ```
 
+**Результат:** нет
+
 ------------------------------------------------------------------------------
+
+**Форма вызова [`h264bsdWriteOutputBlocks`](../video.lm2#L421):**
+
+```lm2
+video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 function: h264bsdWriteOutputBlocks
 
@@ -5455,15 +6008,7 @@ pointer данных на данные прогнозирования макро
 Выходы:
 pointer изображения на изображение, куда будут записаны данные
 
-**Результат:** нет
-
-------------------------------------------------------------------------------
-
-**Форма вызова [`h264bsdWriteOutputBlocks`](../video.lm2#L421):**
-
-```lm2
-video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
-```
+</details>
 
 **Реализация C:** [h264bsd_image.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-172)
 

@@ -195,6 +195,8 @@ image\libspng\spng_decode_chunks(input_ctx)
 <a id="method-capi_ff43f251bf1564b7"></a>
 ## `spng_decode_image`
 
+Декодировать
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -210,8 +212,6 @@ image\libspng\spng_decode_chunks(input_ctx)
 ```c
 SPNG_API int spng_decode_image ( spng_ctx * ctx , void * out , size_t len , int fmt , int flags )
 ```
-
-Декодировать
 
 **Нативный результат:** `int`.
 
@@ -303,6 +303,8 @@ image\libspng\spng_decode_row(input_ctx input_out input_len)
 <a id="method-capi_ec227e9e25325ecb"></a>
 ## `spng_decode_scanline`
 
+Прогрессивное декодирование
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -316,8 +318,6 @@ image\libspng\spng_decode_row(input_ctx input_out input_len)
 ```c
 SPNG_API int spng_decode_scanline ( spng_ctx * ctx , void * out , size_t len )
 ```
-
-Прогрессивное декодирование
 
 **Нативный результат:** `int`.
 
@@ -419,6 +419,8 @@ image\libspng\spng_encode_chunks(input_ctx)
 <a id="method-capi_07743c075eb49b7e"></a>
 ## `spng_encode_image`
 
+Кодировать
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -434,8 +436,6 @@ image\libspng\spng_encode_chunks(input_ctx)
 ```c
 SPNG_API int spng_encode_image ( spng_ctx * ctx , const void * img , size_t len , int fmt , int flags )
 ```
-
-Кодировать
 
 **Нативный результат:** `int`.
 
@@ -507,6 +507,8 @@ image\libspng\spng_encode_row(input_ctx input_row input_len)
 <a id="method-capi_200cb244074c7024"></a>
 ## `spng_encode_scanline`
 
+Прогрессивное кодирование
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -520,8 +522,6 @@ image\libspng\spng_encode_row(input_ctx input_row input_len)
 ```c
 SPNG_API int spng_encode_scanline ( spng_ctx * ctx , const void * scanline , size_t len )
 ```
-
-Прогрессивное кодирование
 
 **Нативный результат:** `int`.
 
@@ -916,6 +916,8 @@ image\libspng\spng_get_image_limits(input_ctx input_width input_height)
 <a id="method-capi_4215e13185174e81"></a>
 ## `spng_get_offs`
 
+Официальные расширения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -928,8 +930,6 @@ image\libspng\spng_get_image_limits(input_ctx input_width input_height)
 ```c
 SPNG_API int spng_get_offs ( spng_ctx * ctx , struct spng_offs * offs )
 ```
-
-Официальные расширения
 
 **Нативный результат:** `int`.
 
@@ -1115,6 +1115,8 @@ image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
 <a id="method-capi_e04feba715e4063b"></a>
 ## `spng_get_row_info`
 
+Кодировать/декодировать
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1127,8 +1129,6 @@ image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
 ```c
 SPNG_API int spng_get_row_info ( spng_ctx * ctx , struct spng_row_info * row_info )
 ```
-
-Кодировать/декодировать
 
 **Нативный результат:** `int`.
 
@@ -1843,6 +1843,8 @@ image\libspng\spng_set_image_limits(input_ctx input_width input_height)
 <a id="method-capi_1faf385647f51d00"></a>
 ## `spng_set_offs`
 
+Официальные расширения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1855,8 +1857,6 @@ image\libspng\spng_set_image_limits(input_ctx input_width input_height)
 ```c
 SPNG_API int spng_set_offs ( spng_ctx * ctx , struct spng_offs * offs )
 ```
-
-Официальные расширения
 
 **Нативный результат:** `int`.
 

@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_8e7e537cd920f1cf"></a>
 ## `pffastconv_apply`
 
+Perform the fast convolution.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -51,7 +53,16 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 PFFASTCONV_EXPORT int pffastconv_apply ( PFFASTCONV_Setup * s , const float * input , int inputLen , float * output , int applyFlush )
 ```
 
-Perform the fast convolution.
+**Native result:** `int`.
+
+**Call shape [`pffastconv_apply`](../math.lm2#L40765):**
+
+```lm2
+math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 'input' and 'output' don't need to be aligned - unless any of
 PFFASTCONV_DIRECT_INP or PFFASTCONV_DIRECT_OUT is set in 'flags'.
@@ -74,13 +85,7 @@ the same amount of samples is processed from input[]. to continue
 processing, the caller must save/move the remaining samples of
 input[].
 
-**Native result:** `int`.
-
-**Call shape [`pffastconv_apply`](../math.lm2#L40765):**
-
-```lm2
-math\transform\pffft\pffastconv_apply(input_s input_input input_inputLen input_output input_applyFlush)
-```
+</details>
 
 **C implementation:** [pffastconv.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-142)
 
@@ -148,6 +153,8 @@ Source: [pffastconv.h:177](https://github.com/marton78/pffft/blob/bffd965c3b07ac
 <a id="method-capi_096bbfdadcade5ba"></a>
 ## `pffastconv_malloc`
 
+detect compiler flavour
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -159,8 +166,6 @@ Source: [pffastconv.h:177](https://github.com/marton78/pffft/blob/bffd965c3b07ac
 ```c
 PFFASTCONV_EXPORT void * pffastconv_malloc ( size_t nb_bytes )
 ```
-
-detect compiler flavour
 
 **Native result:** `void *`.
 
@@ -180,6 +185,8 @@ Source: [pffastconv.c:18](https://github.com/marton78/pffft/blob/bffd965c3b07acf
 <a id="method-capi_0a335932014b1ae5"></a>
 ## `pffastconv_new_setup`
 
+prepare for performing fast convolution(s) of 'filterLen' with input 'blockLen'. The output 'blockLen' might be bigger to allow the fast convolution.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -195,13 +202,6 @@ Source: [pffastconv.c:18](https://github.com/marton78/pffft/blob/bffd965c3b07acf
 PFFASTCONV_EXPORT PFFASTCONV_Setup * pffastconv_new_setup ( const float * filterCoeffs , int filterLen , int * blockLen , int flags )
 ```
 
-prepare for performing fast convolution(s) of 'filterLen' with input 'blockLen'. The output 'blockLen' might be bigger to allow the fast convolution.
-
-'flags' are bitmask over the 'pffastconv_flags_t' enum.
-
-PFFASTCONV_Setup structure can't be shared accross multiple filters
-or concurrent threads.
-
 **Native result:** `PFFASTCONV_Setup *`.
 
 **Call shape [`pffastconv_new_setup`](../math.lm2#L40674):**
@@ -209,6 +209,16 @@ or concurrent threads.
 ```lm2
 math\transform\pffft\pffastconv_new_setup(input_filterCoeffs input_filterLen input_blockLen input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+'flags' are bitmask over the 'pffastconv_flags_t' enum.
+
+PFFASTCONV_Setup structure can't be shared accross multiple filters
+or concurrent threads.
+
+</details>
 
 **C implementation:** [pffastconv.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffastconv.c&lang=en#line-57)
 
@@ -220,6 +230,8 @@ Source: [pffastconv.h:136](https://github.com/marton78/pffft/blob/bffd965c3b07ac
 <a id="method-capi_9c5dbab43042a659"></a>
 ## `pffastconv_simd_size`
 
+return 4 or 1 wether support SSE/Altivec instructions was enabled when building pffft.c
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -229,8 +241,6 @@ The C declaration does not specify an argument prototype.
 ```c
 PFFASTCONV_EXPORT int pffastconv_simd_size ( )
 ```
-
-return 4 or 1 wether support SSE/Altivec instructions was enabled when building pffft.c
 
 **Native result:** `int`.
 
@@ -274,6 +284,8 @@ Source: [pffft.h:320](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_3c43fd9c8cec40c2"></a>
 ## `pffft_aligned_malloc`
 
+the float buffers must have the correct alignment (16-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -285,8 +297,6 @@ Source: [pffft.h:320](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 ```c
 PFFFT_EXPORT void * pffft_aligned_malloc ( size_t nb_bytes )
 ```
-
-the float buffers must have the correct alignment (16-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
 
 **Native result:** `void *`.
 
@@ -334,6 +344,8 @@ Source: [pffft.h:135](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_188a6ab40bb54de2"></a>
 ## `pffft_is_power_of_two`
 
+simple helper to determine if power of 2 - returns bool
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -345,8 +357,6 @@ Source: [pffft.h:135](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 ```c
 PFFFT_EXPORT int pffft_is_power_of_two ( int N )
 ```
-
-simple helper to determine if power of 2 - returns bool
 
 **Native result:** `int`.
 
@@ -381,6 +391,8 @@ Source: [pffft.h:299](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_a3e174b4f11c18dc"></a>
 ## `pffft_is_valid_size`
 
+simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5 returns bool
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -393,8 +405,6 @@ Source: [pffft.h:299](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 ```c
 PFFFT_EXPORT int pffft_is_valid_size ( int N , pffft_transform_t cplx )
 ```
-
-simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5 returns bool
 
 **Native result:** `int`.
 
@@ -414,6 +424,8 @@ Source: [pffft.h:302](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_9e60a93b1dd3493c"></a>
 ## `pffft_min_fft_size`
 
+simple helper to get minimum possible fft size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -425,8 +437,6 @@ Source: [pffft.h:302](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 ```c
 PFFFT_EXPORT int pffft_min_fft_size ( pffft_transform_t transform )
 ```
-
-simple helper to get minimum possible fft size
 
 **Native result:** `int`.
 
@@ -458,6 +468,8 @@ Source: [pffft.h:291](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_f1cd2a169f04671b"></a>
 ## `pffft_nearest_transform_size`
 
+determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -471,8 +483,6 @@ Source: [pffft.h:291](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 ```c
 PFFFT_EXPORT int pffft_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )
 ```
-
-determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
 
 **Native result:** `int`.
 
@@ -492,6 +502,8 @@ Source: [pffft.h:308](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_c3302ee56493b5a8"></a>
 ## `pffft_new_setup`
 
+prepare for performing transforms of size N -- the returned PFFFT_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -504,8 +516,6 @@ Source: [pffft.h:308](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 ```c
 PFFFT_EXPORT PFFFT_Setup * pffft_new_setup ( int N , pffft_transform_t transform )
 ```
-
-prepare for performing transforms of size N -- the returned PFFFT_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
 
 **Native result:** `PFFFT_Setup *`.
 
@@ -525,6 +535,8 @@ Source: [pffft.h:129](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_59749e9a3e6b7a49"></a>
 ## `pffft_next_power_of_two`
 
+simple helper to determine next power of 2 - without inexact/rounding floating point operations
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -536,8 +548,6 @@ Source: [pffft.h:129](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 ```c
 PFFFT_EXPORT int pffft_next_power_of_two ( int N )
 ```
-
-simple helper to determine next power of 2 - without inexact/rounding floating point operations
 
 **Native result:** `int`.
 
@@ -557,6 +567,8 @@ Source: [pffft.h:294](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_ac88ada43f30995a"></a>
 ## `pffft_simd_arch`
 
+return string identifier of used architecture (SSE/NEON/Altivec/..)
+
 ### Arguments
 
 No arguments.
@@ -566,8 +578,6 @@ No arguments.
 ```c
 PFFFT_EXPORT const char * pffft_simd_arch ( void )
 ```
-
-return string identifier of used architecture (SSE/NEON/Altivec/..)
 
 **Native result:** `const char *`.
 
@@ -587,6 +597,8 @@ Source: [pffft.h:285](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_e894367463387d6e"></a>
 ## `pffft_simd_size`
 
+return 4 or 1 wether support SSE/NEON/Altivec instructions was enabled when building pffft.c
+
 ### Arguments
 
 No arguments.
@@ -596,8 +608,6 @@ No arguments.
 ```c
 PFFFT_EXPORT int pffft_simd_size ( void )
 ```
-
-return 4 or 1 wether support SSE/NEON/Altivec instructions was enabled when building pffft.c
 
 **Native result:** `int`.
 
@@ -617,6 +627,8 @@ Source: [pffft.h:282](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 <a id="method-capi_33ae0ce19380a7d3"></a>
 ## `pffft_transform`
 
+Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -631,7 +643,16 @@ Source: [pffft.h:282](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 PFFFT_EXPORT void pffft_transform ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
 ```
 
-Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
+**Native result:** `void`.
+
+**Call shape [`pffft_transform`](../math.lm2#L41072):**
+
+```lm2
+math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Transforms are not scaled: PFFFT_BACKWARD(PFFFT_FORWARD(x)) = N*x.
 Typically you will want to scale the backward transform by 1/N.
@@ -658,13 +679,7 @@ cause of symmetry.
 
 input and output may alias.
 
-**Native result:** `void`.
-
-**Call shape [`pffft_transform`](../math.lm2#L41072):**
-
-```lm2
-math\transform\pffft\pffft_transform(input_setup input_input input_output input_work input_direction)
-```
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3026)
 
@@ -675,6 +690,8 @@ Source: [pffft.h:136](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 <a id="method-capi_b49ad375cea68ddd"></a>
 ## `pffft_transform_ordered`
+
+Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
 
 ### Arguments
 
@@ -690,10 +707,6 @@ Source: [pffft.h:136](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 PFFFT_EXPORT void pffft_transform_ordered ( const PFFFT_Setup * setup , const float * input , float * output , float * work , pffft_direction_t direction )
 ```
 
-Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
-
-input and output may alias.
-
 **Native result:** `void`.
 
 **Call shape [`pffft_transform_ordered`](../math.lm2#L41083):**
@@ -701,6 +714,13 @@ input and output may alias.
 ```lm2
 math\transform\pffft\pffft_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+input and output may alias.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3030)
 
@@ -711,6 +731,8 @@ Source: [pffft.h:171](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 <a id="method-capi_7a606ef8e29c59c0"></a>
 ## `pffft_zconvert_zp`
+
+Convert an unordered PFFFT_REAL forward-transform result (as produced by pffft_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
 
 ### Arguments
 
@@ -727,7 +749,16 @@ Source: [pffft.h:171](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 PFFFT_EXPORT int pffft_zconvert_zp ( const PFFFT_Setup * setup , const float * in , float * out , float scaling )
 ```
 
-Convert an unordered PFFFT_REAL forward-transform result (as produced by pffft_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
+**Native result:** `int`.
+
+**Call shape [`pffft_zconvert_zp`](../math.lm2#L41034):**
+
+```lm2
+math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 With scaling == 1 the pipeline transform(x, FORWARD) ->
 pffft_zconvolve_zp() -> transform(.., BACKWARD) yields the
@@ -745,13 +776,7 @@ would cross-multiply the DC and Nyquist lanes.
 Returns 0 on success, nonzero if setup was not created for
 PFFFT_REAL.
 
-**Native result:** `int`.
-
-**Call shape [`pffft_zconvert_zp`](../math.lm2#L41034):**
-
-```lm2
-math\transform\pffft\pffft_zconvert_zp(input_setup input_in input_out input_scaling)
-```
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2774)
 
@@ -762,6 +787,8 @@ Source: [pffft.h:236](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 <a id="method-capi_db5b7a515f1cb600"></a>
 ## `pffft_zconvolve`
+
+Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
 ### Arguments
 
@@ -776,12 +803,6 @@ Source: [pffft.h:236](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 PFFFT_EXPORT void pffft_zconvolve ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab )
 ```
 
-Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
-
-the operation performed is: dft_ab = dft_a * dft_b
-
-The dft_a, dft_b and dft_ab pointers may alias.
-
 **Native result:** `void`.
 
 **Call shape [`pffft_zconvolve`](../math.lm2#L40943):**
@@ -789,6 +810,15 @@ The dft_a, dft_b and dft_ab pointers may alias.
 ```lm2
 math\transform\pffft\pffft_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+the operation performed is: dft_ab = dft_a * dft_b
+
+The dft_a, dft_b and dft_ab pointers may alias.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2723)
 
@@ -799,6 +829,8 @@ Source: [pffft.h:222](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 <a id="method-capi_b4aee48f806e89dc"></a>
 ## `pffft_zconvolve_accumulate`
+
+Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
 ### Arguments
 
@@ -814,12 +846,6 @@ Source: [pffft.h:222](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 PFFFT_EXPORT void pffft_zconvolve_accumulate ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
 ```
 
-Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
-
-the operation performed is: dft_ab += (dft_a * fdt_b)*scaling
-
-The dft_a, dft_b and dft_ab pointers may alias.
-
 **Native result:** `void`.
 
 **Call shape [`pffft_zconvolve_accumulate`](../math.lm2#L40983):**
@@ -827,6 +853,15 @@ The dft_a, dft_b and dft_ab pointers may alias.
 ```lm2
 math\transform\pffft\pffft_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+the operation performed is: dft_ab += (dft_a * fdt_b)*scaling
+
+The dft_a, dft_b and dft_ab pointers may alias.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2619)
 
@@ -837,6 +872,8 @@ Source: [pffft.h:194](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 <a id="method-capi_0e75a16e23f8f315"></a>
 ## `pffft_zconvolve_no_accu`
+
+deprecated synonym for pffft_zconvolve_scale()
 
 ### Arguments
 
@@ -854,10 +891,6 @@ Source: [pffft.h:194](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 PFFFT_EXPORT void PFFFT_DEPRECATED pffft_zconvolve_no_accu ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
 ```
 
-deprecated synonym for pffft_zconvolve_scale()
-
-deprecated synonym for pffft_zconvolve_scale() -- kept for ABI compatibility
-
 **Native result:** `void PFFFT_DEPRECATED`.
 
 **Call shape [`pffft_zconvolve_no_accu`](../math.lm2#L41014):**
@@ -865,6 +898,13 @@ deprecated synonym for pffft_zconvolve_scale() -- kept for ABI compatibility
 ```lm2
 math\transform\pffft\pffft_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated synonym for pffft_zconvolve_scale() -- kept for ABI compatibility
+
+</details>
 
 **C implementation:** [pffft.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft.c&lang=en#line-140)
 
@@ -875,6 +915,8 @@ Source: [pffft.c:139](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 <a id="method-capi_9a3fe418ccbf59b2"></a>
 ## `pffft_zconvolve_scale`
+
+Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
 ### Arguments
 
@@ -890,12 +932,6 @@ Source: [pffft.c:139](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 PFFFT_EXPORT void pffft_zconvolve_scale ( const PFFFT_Setup * setup , const float * dft_a , const float * dft_b , float * dft_ab , float scaling )
 ```
 
-Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
-
-the operation performed is: dft_ab = (dft_a * fdt_b)*scaling
-
-The dft_a, dft_b and dft_ab pointers may alias.
-
 **Native result:** `void`.
 
 **Call shape [`pffft_zconvolve_scale`](../math.lm2#L40996):**
@@ -903,6 +939,15 @@ The dft_a, dft_b and dft_ab pointers may alias.
 ```lm2
 math\transform\pffft\pffft_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+the operation performed is: dft_ab = (dft_a * fdt_b)*scaling
+
+The dft_a, dft_b and dft_ab pointers may alias.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2671)
 
@@ -913,6 +958,8 @@ Source: [pffft.h:208](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 <a id="method-capi_dad96c7b27d27536"></a>
 ## `pffft_zconvolve_zp`
+
+Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
 
 ### Arguments
 
@@ -929,11 +976,6 @@ Source: [pffft.h:208](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 PFFFT_EXPORT int pffft_zconvolve_zp ( const PFFFT_Setup * setup , const float * dft_x , const float * dft_hzp , float * dft_ab )
 ```
 
-Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffft_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline transform(x, FORWARD) -> zconvolve_zp() -> transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
-
-Returns 0 on success, nonzero if setup was not created for
-PFFFT_REAL.
-
 **Native result:** `int`.
 
 **Call shape [`pffft_zconvolve_zp`](../math.lm2#L40962):**
@@ -941,6 +983,14 @@ PFFFT_REAL.
 ```lm2
 math\transform\pffft\pffft_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns 0 on success, nonzero if setup was not created for
+PFFFT_REAL.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2812)
 
@@ -951,6 +1001,8 @@ Source: [pffft.h:263](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 
 <a id="method-capi_83cd2482efaad04e"></a>
 ## `pffft_zreorder`
+
+call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
 
 ### Arguments
 
@@ -965,7 +1017,16 @@ Source: [pffft.h:263](https://github.com/marton78/pffft/blob/bffd965c3b07acff8c2
 PFFFT_EXPORT void pffft_zreorder ( const PFFFT_Setup * setup , const float * input , float * output , pffft_direction_t direction )
 ```
 
-call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
+**Native result:** `void`.
+
+**Call shape [`pffft_zreorder`](../math.lm2#L41051):**
+
+```lm2
+math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 (for real transforms, both 0-frequency and half frequency
 components, which are real, are assembled in the first entry as
@@ -974,13 +1035,7 @@ F(n/2+1) at the end of the arrays).
 
 input and output should not alias.
 
-**Native result:** `void`.
-
-**Call shape [`pffft_zreorder`](../math.lm2#L41051):**
-
-```lm2
-math\transform\pffft\pffft_zreorder(input_setup input_input input_output input_direction)
-```
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2243)
 
@@ -1020,6 +1075,8 @@ Source: [pffft_double.h:314](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_ba4a1fea26e1dd13"></a>
 ## `pffftd_aligned_malloc`
 
+the double buffers must have the correct alignment (32-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1031,8 +1088,6 @@ Source: [pffft_double.h:314](https://github.com/marton78/pffft/blob/bffd965c3b07
 ```c
 PFFFT_EXPORT void * pffftd_aligned_malloc ( size_t nb_bytes )
 ```
-
-the double buffers must have the correct alignment (32-byte boundary on intel and powerpc). This function may be used to obtain such correctly aligned buffers.
 
 **Native result:** `void *`.
 
@@ -1080,6 +1135,8 @@ Source: [pffft_double.h:140](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_a99734d03a6e4910"></a>
 ## `pffftd_is_power_of_two`
 
+simple helper to determine if power of 2 - returns bool
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1091,8 +1148,6 @@ Source: [pffft_double.h:140](https://github.com/marton78/pffft/blob/bffd965c3b07
 ```c
 PFFFT_EXPORT int pffftd_is_power_of_two ( int N )
 ```
-
-simple helper to determine if power of 2 - returns bool
 
 **Native result:** `int`.
 
@@ -1112,6 +1167,8 @@ Source: [pffft_double.h:303](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_4829caf128e34c20"></a>
 ## `pffftd_is_valid_size`
 
+simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1124,8 +1181,6 @@ Source: [pffft_double.h:303](https://github.com/marton78/pffft/blob/bffd965c3b07
 ```c
 PFFFT_EXPORT int pffftd_is_valid_size ( int N , pffft_transform_t cplx )
 ```
-
-simple helper to determine size N is valid - factorizable to pffft_min_fft_size() with factors 2, 3, 5
 
 **Native result:** `int`.
 
@@ -1145,6 +1200,8 @@ Source: [pffft_double.h:283](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_cf0de83186bac8aa"></a>
 ## `pffftd_min_fft_size`
 
+simple helper to get minimum possible fft size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1156,8 +1213,6 @@ Source: [pffft_double.h:283](https://github.com/marton78/pffft/blob/bffd965c3b07
 ```c
 PFFFT_EXPORT int pffftd_min_fft_size ( pffft_transform_t transform )
 ```
-
-simple helper to get minimum possible fft size
 
 **Native result:** `int`.
 
@@ -1177,6 +1232,8 @@ Source: [pffft_double.h:280](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_584b5da861efd983"></a>
 ## `pffftd_nearest_transform_size`
 
+determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1190,8 +1247,6 @@ Source: [pffft_double.h:280](https://github.com/marton78/pffft/blob/bffd965c3b07
 ```c
 PFFFT_EXPORT int pffftd_nearest_transform_size ( int N , pffft_transform_t cplx , int higher )
 ```
-
-determine nearest valid transform size (by brute-force testing) - factorizable to pffft_min_fft_size() with factors 2, 3, 5.
 
 **Native result:** `int`.
 
@@ -1211,6 +1266,8 @@ Source: [pffft_double.h:288](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_ea58aafe997c0eef"></a>
 ## `pffftd_new_setup`
 
+prepare for performing transforms of size N -- the returned PFFFTD_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1223,8 +1280,6 @@ Source: [pffft_double.h:288](https://github.com/marton78/pffft/blob/bffd965c3b07
 ```c
 PFFFT_EXPORT PFFFTD_Setup * pffftd_new_setup ( int N , pffft_transform_t transform )
 ```
-
-prepare for performing transforms of size N -- the returned PFFFTD_Setup structure is read-only so it can safely be shared by multiple concurrent threads.
 
 **Native result:** `PFFFTD_Setup *`.
 
@@ -1244,6 +1299,8 @@ Source: [pffft_double.h:134](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_7485ae620a95019d"></a>
 ## `pffftd_next_power_of_two`
 
+simple helper to determine next power of 2 - without inexact/rounding floating point operations
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1255,8 +1312,6 @@ Source: [pffft_double.h:134](https://github.com/marton78/pffft/blob/bffd965c3b07
 ```c
 PFFFT_EXPORT int pffftd_next_power_of_two ( int N )
 ```
-
-simple helper to determine next power of 2 - without inexact/rounding floating point operations
 
 **Native result:** `int`.
 
@@ -1291,6 +1346,8 @@ Source: [pffft_double.h:297](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_781b5fb639d7cc5f"></a>
 ## `pffftd_simd_arch`
 
+return string identifier of used architecture (AVX/..)
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -1300,8 +1357,6 @@ The C declaration does not specify an argument prototype.
 ```c
 PFFFT_EXPORT const char * pffftd_simd_arch ( )
 ```
-
-return string identifier of used architecture (AVX/..)
 
 **Native result:** `const char *`.
 
@@ -1317,6 +1372,8 @@ Source: [pffft_double.h:277](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_08308df63450de47"></a>
 ## `pffftd_simd_size`
 
+return 4 or 1 wether support AVX instructions was enabled when building pffft-double.c
+
 ### Arguments
 
 The C declaration does not specify an argument prototype.
@@ -1326,8 +1383,6 @@ The C declaration does not specify an argument prototype.
 ```c
 PFFFT_EXPORT int pffftd_simd_size ( )
 ```
-
-return 4 or 1 wether support AVX instructions was enabled when building pffft-double.c
 
 **Native result:** `int`.
 
@@ -1343,6 +1398,8 @@ Source: [pffft_double.h:274](https://github.com/marton78/pffft/blob/bffd965c3b07
 <a id="method-capi_5362253430a56a22"></a>
 ## `pffftd_transform`
 
+Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1357,7 +1414,16 @@ Source: [pffft_double.h:274](https://github.com/marton78/pffft/blob/bffd965c3b07
 PFFFT_EXPORT void pffftd_transform ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
 ```
 
-Perform a Fourier transform , The z-domain data is stored in the most efficient order for transforming it back, or using it for convolution. If you need to have its content sorted in the "usual" way, that is as an array of interleaved complex numbers, either use pffft_transform_ordered , or call pffft_zreorder after the forward fft, and before the backward fft.
+**Native result:** `void`.
+
+**Call shape [`pffftd_transform`](../math.lm2#L40913):**
+
+```lm2
+math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Transforms are not scaled: PFFFT_BACKWARD(PFFFT_FORWARD(x)) = N*x.
 Typically you will want to scale the backward transform by 1/N.
@@ -1371,13 +1437,7 @@ Use the heap with pffft_aligned_malloc() in this case.
 
 input and output may alias.
 
-**Native result:** `void`.
-
-**Call shape [`pffftd_transform`](../math.lm2#L40913):**
-
-```lm2
-math\transform\pffft\pffftd_transform(input_setup input_input input_output input_work input_direction)
-```
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:3026 (FUNC_TRANSFORM_UNORDRD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3026)
 
@@ -1388,6 +1448,8 @@ Source: [pffft_double.h:141](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 <a id="method-capi_a8d6ae5f8030bab3"></a>
 ## `pffftd_transform_ordered`
+
+Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
 
 ### Arguments
 
@@ -1403,10 +1465,6 @@ Source: [pffft_double.h:141](https://github.com/marton78/pffft/blob/bffd965c3b07
 PFFFT_EXPORT void pffftd_transform_ordered ( const PFFFTD_Setup * setup , const double * input , double * output , double * work , pffft_direction_t direction )
 ```
 
-Similar to pffft_transform, but makes sure that the output is ordered as expected (interleaved complex numbers). This is similar to calling pffft_transform and then pffft_zreorder.
-
-input and output may alias.
-
 **Native result:** `void`.
 
 **Call shape [`pffftd_transform_ordered`](../math.lm2#L40924):**
@@ -1414,6 +1472,13 @@ input and output may alias.
 ```lm2
 math\transform\pffft\pffftd_transform_ordered(input_setup input_input input_output input_work input_direction)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+input and output may alias.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:3030 (FUNC_TRANSFORM_ORDERED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-3030)
 
@@ -1424,6 +1489,8 @@ Source: [pffft_double.h:163](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 <a id="method-capi_cfd896b40ad5fd76"></a>
 ## `pffftd_zconvert_zp`
+
+Convert an unordered PFFFT_REAL forward-transform result (as produced by pffftd_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
 
 ### Arguments
 
@@ -1440,7 +1507,16 @@ Source: [pffft_double.h:163](https://github.com/marton78/pffft/blob/bffd965c3b07
 PFFFT_EXPORT int pffftd_zconvert_zp ( const PFFFTD_Setup * setup , const double * in , double * out , double scaling )
 ```
 
-Convert an unordered PFFFT_REAL forward-transform result (as produced by pffftd_transform(.., PFFFT_FORWARD)) into "zero-phase" form: imaginary vector lanes are zeroed, real lanes are multiplied by 'scaling' and normalized by 1/N. Useful for linear-phase FIR filters whose impulse response is centered at t = 0 with the left-hand taps wrapped around to the end of the transform block: their spectrum has no imaginary components. 'in' may alias 'out'.
+**Native result:** `int`.
+
+**Call shape [`pffftd_zconvert_zp`](../math.lm2#L40875):**
+
+```lm2
+math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 With scaling == 1 the pipeline pffftd_transform(x, FORWARD) ->
 pffftd_zconvolve_zp() -> pffftd_transform(.., BACKWARD) yields
@@ -1458,13 +1534,7 @@ would cross-multiply the DC and Nyquist lanes.
 Returns 0 on success, nonzero if setup was not created for
 PFFFT_REAL.
 
-**Native result:** `int`.
-
-**Call shape [`pffftd_zconvert_zp`](../math.lm2#L40875):**
-
-```lm2
-math\transform\pffft\pffftd_zconvert_zp(input_setup input_in input_out input_scaling)
-```
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2774 (FUNC_ZCONVERT_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2774)
 
@@ -1475,6 +1545,8 @@ Source: [pffft_double.h:228](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 <a id="method-capi_5da5784b4b91239c"></a>
 ## `pffftd_zconvolve`
+
+Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
 ### Arguments
 
@@ -1489,12 +1561,6 @@ Source: [pffft_double.h:228](https://github.com/marton78/pffft/blob/bffd965c3b07
 PFFFT_EXPORT void pffftd_zconvolve ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab )
 ```
 
-Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab, without accumulation and without scaling. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should *not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
-
-the operation performed is: dft_ab = dft_a * dft_b
-
-The dft_a, dft_b and dft_ab pointers may alias.
-
 **Native result:** `void`.
 
 **Call shape [`pffftd_zconvolve`](../math.lm2#L40784):**
@@ -1502,6 +1568,15 @@ The dft_a, dft_b and dft_ab pointers may alias.
 ```lm2
 math\transform\pffft\pffftd_zconvolve(input_setup input_dft_a input_dft_b input_dft_ab)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+the operation performed is: dft_ab = dft_a * dft_b
+
+The dft_a, dft_b and dft_ab pointers may alias.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2723 (FUNC_ZCONVOLVE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2723)
 
@@ -1512,6 +1587,8 @@ Source: [pffft_double.h:214](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 <a id="method-capi_d6952572548f3dd4"></a>
 ## `pffftd_zconvolve_accumulate`
+
+Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
 ### Arguments
 
@@ -1527,12 +1604,6 @@ Source: [pffft_double.h:214](https://github.com/marton78/pffft/blob/bffd965c3b07
 PFFFT_EXPORT void pffftd_zconvolve_accumulate ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
 ```
 
-Perform a multiplication of the frequency components of dft_a and dft_b and accumulate them into dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
-
-the operation performed is: dft_ab += (dft_a * fdt_b)*scaling
-
-The dft_a, dft_b and dft_ab pointers may alias.
-
 **Native result:** `void`.
 
 **Call shape [`pffftd_zconvolve_accumulate`](../math.lm2#L40824):**
@@ -1540,6 +1611,15 @@ The dft_a, dft_b and dft_ab pointers may alias.
 ```lm2
 math\transform\pffft\pffftd_zconvolve_accumulate(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+the operation performed is: dft_ab += (dft_a * fdt_b)*scaling
+
+The dft_a, dft_b and dft_ab pointers may alias.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2619 (FUNC_ZCONVOLVE_ACCUMULATE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2619)
 
@@ -1550,6 +1630,8 @@ Source: [pffft_double.h:186](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 <a id="method-capi_cf0edb3ec8e6e267"></a>
 ## `pffftd_zconvolve_no_accu`
+
+deprecated synonym for pffftd_zconvolve_scale()
 
 ### Arguments
 
@@ -1567,10 +1649,6 @@ Source: [pffft_double.h:186](https://github.com/marton78/pffft/blob/bffd965c3b07
 PFFFT_EXPORT void PFFFT_DEPRECATED pffftd_zconvolve_no_accu ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
 ```
 
-deprecated synonym for pffftd_zconvolve_scale()
-
-deprecated synonym for pffftd_zconvolve_scale() -- kept for ABI compatibility
-
 **Native result:** `void PFFFT_DEPRECATED`.
 
 **Call shape [`pffftd_zconvolve_no_accu`](../math.lm2#L40855):**
@@ -1578,6 +1656,13 @@ deprecated synonym for pffftd_zconvolve_scale() -- kept for ABI compatibility
 ```lm2
 math\transform\pffft\pffftd_zconvolve_no_accu(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deprecated synonym for pffftd_zconvolve_scale() -- kept for ABI compatibility
+
+</details>
 
 **C implementation:** [pffft_double.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_double.c&lang=en#line-151)
 
@@ -1588,6 +1673,8 @@ Source: [pffft_double.c:150](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 <a id="method-capi_abc7542406b96db3"></a>
 ## `pffftd_zconvolve_scale`
+
+Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
 
 ### Arguments
 
@@ -1603,12 +1690,6 @@ Source: [pffft_double.c:150](https://github.com/marton78/pffft/blob/bffd965c3b07
 PFFFT_EXPORT void pffftd_zconvolve_scale ( const PFFFTD_Setup * setup , const double * dft_a , const double * dft_b , double * dft_ab , double scaling )
 ```
 
-Perform a multiplication of the frequency components of dft_a and dft_b and put result in dft_ab. The arrays should have been obtained with pffft_transform(.., PFFFT_FORWARD) and should not* have been reordered with pffft_zreorder (otherwise just perform the operation yourself as the dft coefs are stored as interleaved complex numbers).
-
-the operation performed is: dft_ab = (dft_a * fdt_b)*scaling
-
-The dft_a, dft_b and dft_ab pointers may alias.
-
 **Native result:** `void`.
 
 **Call shape [`pffftd_zconvolve_scale`](../math.lm2#L40837):**
@@ -1616,6 +1697,15 @@ The dft_a, dft_b and dft_ab pointers may alias.
 ```lm2
 math\transform\pffft\pffftd_zconvolve_scale(input_setup input_dft_a input_dft_b input_dft_ab input_scaling)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+the operation performed is: dft_ab = (dft_a * fdt_b)*scaling
+
+The dft_a, dft_b and dft_ab pointers may alias.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2671 (FUNC_ZCONVOLVE_SCALE)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2671)
 
@@ -1626,6 +1716,8 @@ Source: [pffft_double.h:200](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 <a id="method-capi_a1632329012c18dc"></a>
 ## `pffftd_zconvolve_zp`
+
+Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
 
 ### Arguments
 
@@ -1642,11 +1734,6 @@ Source: [pffft_double.h:200](https://github.com/marton78/pffft/blob/bffd965c3b07
 PFFFT_EXPORT int pffftd_zconvolve_zp ( const PFFFTD_Setup * setup , const double * dft_x , const double * dft_hzp , double * dft_ab )
 ```
 
-Frequency-domain multiply of an unordered PFFFT_REAL forward spectrum dft_x with a zero-phase filter spectrum dft_hzp produced by pffftd_zconvert_zp(): dft_ab = dft_x * dft_hzp. No accumulation. With a filter converted using scaling == 1, the pipeline pffftd_transform(x, FORWARD) -> zconvolve_zp() -> pffftd_transform(.., BACKWARD) yields the circular convolution at unit gain. All pointers may alias.
-
-Returns 0 on success, nonzero if setup was not created for
-PFFFT_REAL.
-
 **Native result:** `int`.
 
 **Call shape [`pffftd_zconvolve_zp`](../math.lm2#L40803):**
@@ -1654,6 +1741,14 @@ PFFFT_REAL.
 ```lm2
 math\transform\pffft\pffftd_zconvolve_zp(input_setup input_dft_x input_dft_hzp input_dft_ab)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns 0 on success, nonzero if setup was not created for
+PFFFT_REAL.
+
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2812 (FUNC_ZCONVOLVE_ZP)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2812)
 
@@ -1664,6 +1759,8 @@ Source: [pffft_double.h:255](https://github.com/marton78/pffft/blob/bffd965c3b07
 
 <a id="method-capi_6d8f51fef65e0cd6"></a>
 ## `pffftd_zreorder`
+
+call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
 
 ### Arguments
 
@@ -1678,7 +1775,16 @@ Source: [pffft_double.h:255](https://github.com/marton78/pffft/blob/bffd965c3b07
 PFFFT_EXPORT void pffftd_zreorder ( const PFFFTD_Setup * setup , const double * input , double * output , pffft_direction_t direction )
 ```
 
-call pffft_zreorder(.., PFFFT_FORWARD) after pffft_transform(..., PFFFT_FORWARD) if you want to have the frequency components in the correct "canonical" order, as interleaved complex numbers.
+**Native result:** `void`.
+
+**Call shape [`pffftd_zreorder`](../math.lm2#L40892):**
+
+```lm2
+math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 (for real transforms, both 0-frequency and half frequency
 components, which are real, are assembled in the first entry as
@@ -1687,13 +1793,7 @@ F(n/2+1) at the end of the arrays).
 
 input and output should not alias.
 
-**Native result:** `void`.
-
-**Call shape [`pffftd_zreorder`](../math.lm2#L40892):**
-
-```lm2
-math\transform\pffft\pffftd_zreorder(input_setup input_input input_output input_direction)
-```
+</details>
 
 **Implementation in header:** [pffft_priv_impl.h:2243 (FUNC_ZREORDER)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpffft%2Fsrc%2Fpffft_priv_impl.h&lang=en#line-2243)
 

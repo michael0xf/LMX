@@ -153,6 +153,15 @@ Configuration and conflict detection coordinate an interface address with its ne
   net\lwip\autoip_network_changed_link_down(input_netif)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If there is an AutoIP address configured and AutoIP is in cooperation
+  with DHCP, then stop the autoip module. When the link goes up, we do not want
+  the autoip module to start again. DHCP will initiate autoip when needed.
+
+  </details>
+
   **C implementation:** [autoip.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-323)
 
   Source: [autoip.c:315](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/autoip.c#L315) · [autoip.h:76](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/autoip.h#L76)
@@ -170,6 +179,14 @@ Configuration and conflict detection coordinate an interface address with its ne
   ```lm2
   net\lwip\autoip_network_changed_link_up(input_netif)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If there is an AutoIP address configured and AutoIP is not in cooperation
+  with DHCP, start probing for previous address.
+
+  </details>
 
   **C implementation:** [autoip.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-302)
 
@@ -351,6 +368,14 @@ Configuration and conflict detection coordinate an interface address with its ne
   net\lwip\dhcp6_tmr()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A DHCPv6 server is expected to respond within a short period of time.
+  This timer checks whether an outstanding DHCPv6 request is timed out.
+
+  </details>
+
   **C implementation:** [dhcp6.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-799)
 
   Source: [dhcp6.c:791](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/dhcp6.c#L791) · [dhcp6.h:85](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp6.h#L85)
@@ -387,6 +412,14 @@ Configuration and conflict detection coordinate an interface address with its ne
   net\lwip\dhcp_coarse_tmr()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The DHCP timer that checks for lease renewal/rebind timeouts.
+  Must be called once a minute (see `DHCP_COARSE_TIMER_SECS`).
+
+  </details>
+
   **C implementation:** [dhcp.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-510)
 
   Source: [dhcp.c:505](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/dhcp.c#L505) · [dhcp.h:135](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/dhcp.h#L135)
@@ -404,6 +437,17 @@ Configuration and conflict detection coordinate an interface address with its ne
   ```lm2
   net\lwip\dhcp_fine_tmr()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DHCP transaction timeout handling (this function must be called every 500ms,
+  see `DHCP_FINE_TIMER_MSECS`).
+
+  A DHCP server is expected to respond within a short period of time.
+  This timer checks whether an outstanding DHCP request is timed out.
+
+  </details>
 
   **C implementation:** [dhcp.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-548)
 
@@ -438,6 +482,14 @@ Configuration and conflict detection coordinate an interface address with its ne
   ```lm2
   net\lwip\dhcp_network_changed_link_up(input_netif)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This enters the REBOOTING state to verify that the currently bound
+  address is still valid.
+
+  </details>
 
   **C implementation:** [dhcp.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-939)
 
@@ -696,6 +748,13 @@ These protocols maintain information about neighboring nodes and link-layer addr
   net\lwip\etharp_cleanup_netif(input_netif)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Remove all ARP table entries of the specified netif.
+
+  </details>
+
   **C implementation:** [etharp.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-560)
 
   Source: [etharp.c:554](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/etharp.c#L554) · [etharp.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/etharp.h#L84)
@@ -734,6 +793,16 @@ These protocols maintain information about neighboring nodes and link-layer addr
   net\lwip\etharp_input(input_p input_netif)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Should be called for incoming ARP packets. The pbuf in the argument
+  is freed by this function.
+
+  see: pbuf_free()
+
+  </details>
+
   **C implementation:** [etharp.c:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-642)
 
   Source: [etharp.c:629](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/etharp.c#L629) · [etharp.h:101](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/etharp.h#L101)
@@ -754,6 +823,18 @@ These protocols maintain information about neighboring nodes and link-layer addr
   ```lm2
   net\lwip\etharp_output(input_netif input_q input_ipaddr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For IP multicast and broadcast, corresponding Ethernet addresses
+  are selected and the packet is transmitted on the link.
+
+  For unicast addresses, the packet is submitted to etharp_query(). In
+  case the IP address is outside the local network, the IP address of
+  the gateway is used.
+
+  </details>
 
   **C implementation:** [etharp.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-792)
 
@@ -779,6 +860,26 @@ These protocols maintain information about neighboring nodes and link-layer addr
   ```lm2
   net\lwip\etharp_query(input_netif input_ipaddr input_q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the IP address was not yet in the cache, a pending ARP cache entry
+  is added and an ARP request is sent for the given address. The packet
+  is queued on this entry.
+
+  If the IP address was already pending in the cache, a new ARP request
+  is sent for the given address. The packet is queued on this entry.
+
+  If the IP address was already stable in the cache, and a packet is
+  given, it is directly sent and no ARP request is sent out.
+
+  If the IP address was already stable in the cache, and no packet is
+  given, an ARP request is sent out.
+
+  note: q must only be ONE packet, not a packet queue!
+
+  </details>
 
   **C implementation:** [etharp.c:934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-934)
 
@@ -841,6 +942,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
   ```lm2
   net\lwip\etharp_tmr()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function should be called every ARP_TMR_INTERVAL milliseconds (1 second),
+  in order to expire entries in the ARP table.
+
+  </details>
 
   **C implementation:** [etharp.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-198)
 
@@ -926,6 +1035,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
   net\lwip\nd6_clear_destination_cache()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This operation may be necessary for consistency in the light of changing
+  local addresses and/or use of the gateway hook.
+
+  </details>
+
   **C implementation:** [nd6.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1654)
 
   Source: [nd6.c:1647](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/nd6.c#L1647) · [nd6.h:71](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/nd6.h#L71)
@@ -957,6 +1074,14 @@ These protocols maintain information about neighboring nodes and link-layer addr
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a suitable route is found, the returned netif is guaranteed to be in a
+  suitable state (up, link up) to be used for packet transmission.
+
+  </details>
 
   **C implementation:** [nd6.c:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-1783)
 
@@ -1050,6 +1175,18 @@ These protocols maintain information about neighboring nodes and link-layer addr
   net\lwip\nd6_tmr()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  - Update neighbor reachability states
+  - Update destination cache entries age
+  - Update invalidation timers of default routers and on-link prefixes
+  - Update lifetimes of our addresses
+  - Perform duplicate address detection (DAD) for our addresses
+  - Send router solicitations
+
+  </details>
+
   **C implementation:** [nd6.c:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-988)
 
   Source: [nd6.c:977](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/nd6.c#L977) · [nd6.h:69](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/nd6.h#L69)
@@ -1109,6 +1246,20 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   ```lm2
   net\lwip\ethip6_output(input_netif input_q input_ip6addr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For IPv6 multicast, corresponding Ethernet addresses
+  are selected and the packet is transmitted on the link.
+
+  For unicast addresses, ask the ND6 module what to do. It will either let us
+  send the the packet right away, or queue the packet for later itself, unless
+  an error occurs.
+
+  anycast addresses
+
+  </details>
 
   **C implementation:** [ethip6.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fethip6.c&lang=en#line-79)
 
@@ -1195,6 +1346,13 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   ```lm2
   net\lwip\ip6_route(input_src input_dest)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that each of the two given addresses may or may not be properly zoned.
+
+  </details>
 
   **C implementation:** [ip6.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-86)
 
@@ -1629,6 +1787,13 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   net\lwip\netif_set_gw(input_netif input_gw)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: call netif_set_addr() if you also want to change ip address and netmask
+
+  </details>
+
   **C implementation:** [netif.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-644)
 
   Source: [netif.c:634](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L634) · [netif.h:455](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L455)
@@ -1694,6 +1859,14 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   ```lm2
   net\lwip\netif_set_netmask(input_netif input_netmask)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: call netif_set_addr() if you also want to change ip address and
+  default gateway
+
+  </details>
 
   **C implementation:** [netif.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-583)
 
@@ -1815,6 +1988,13 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   net\lwip\raw_bind_netif(input_pcb input_netif)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: raw_disconnect()
+
+  </details>
+
   **C implementation:** [raw.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-253)
 
   Source: [raw.c:240](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/raw.c#L240) · [raw.h:108](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/raw.h#L108)
@@ -1847,6 +2027,13 @@ An interface stores addresses and attachment state; routes select an outgoing pa
   net\lwip\udp_bind_netif(input_pcb input_netif)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: udp_disconnect()
+
+  </details>
+
   **C implementation:** [udp.c:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1049)
 
   Source: [udp.c:1036](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1036) · [udp.h:124](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L124)
@@ -1874,6 +2061,13 @@ Joining or leaving a group changes the multicast messages received by an interfa
   ```lm2
   net\lwip\igmp_init()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize the IGMP module
+
+  </details>
 
   **C implementation:** [igmp.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-114)
 
@@ -2234,6 +2428,13 @@ Joining or leaving a group changes the multicast messages received by an interfa
   ```lm2
   net\lwip\mld6_tmr()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When a delaying member expires, a membership report is sent.
+
+  </details>
 
   **C implementation:** [mld6.c:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-496)
 

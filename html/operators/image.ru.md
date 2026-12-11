@@ -86,6 +86,22 @@ Pixels:
   image\sdl\CreateSurface(input_width input_height input_format)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пиксели новой поверхности инициализируются нулями.
+
+  Создайте пустую поверхность соответствующей глубины, используя заданный format.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateSurfaceFrom
+  са: SDL_DestroySurface
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-195)
 
   Источник: [SDL_surface.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L192) · [SDL_surface.h:155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L155)
@@ -106,6 +122,27 @@ Pixels:
   image\sdl\CreateSurfaceFrom(input_width input_height input_format input_pixels input_pitch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Копирование данных пикселей не производится. Данные пикселей не управляются автоматически; вы должны освободить поверхность, прежде чем освобождать данные пикселей.
+
+  Шаг — это offset в byte от одного ряда пикселей к другому, например.
+  `width*4` для `SDL_PIXELFORMAT_RGBA8888`.
+
+  Вы можете передать NULL для пикселей и 0 для шага, чтобы создать поверхность, которую вы позже заполните допустимыми значениями.
+
+  Создайте поверхность RGB из существующего buffer memory, используя заданный format перечисления SDL_PIXELFORMAT_*.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateSurface
+  са: SDL_DestroySurface
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-253)
 
   Источник: [SDL_surface.c:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L249) · [SDL_surface.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L175)
@@ -123,6 +160,22 @@ Pixels:
   ```lm2
   image\sdl\DestroySurface(input_surface)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этой function можно безопасно передать NULL.
+
+  Освободите поверхность, созданную вышеуказанной function.
+
+  потокобезопасность: никакой другой thread не должен использовать поверхность, когда она освобождена.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateSurface
+  са: SDL_CreateSurfaceFrom
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:3069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-3069)
 
@@ -155,6 +208,21 @@ Pixels:
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если исходная поверхность имеет альтернативные изображения, новая поверхность также будет иметь ссылку на них.
+
+  Возвращенную поверхность следует освободить с помощью SDL_DestroySurface().
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroySurface
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:2221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2221)
 
@@ -190,6 +258,63 @@ Pixels:
   image\sdl\BlitSurface(input_src input_srcrect input_dst input_dstrect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `srcrect` или `dstrect` — это NULL, вся поверхность (`src` или `dst`) копируется с обеспечением отсечения до `dst->clip_rect`.
+
+  function blit не следует вызывать на заблокированной поверхности.
+
+  Семантика блита для поверхностей со смешением и без него и цветовым ключом определяется следующим образом:
+
+  ```
+  RGBA->RGB:
+  Source surface blend mode set to SDL_BLENDMODE_BLEND:
+  alpha-blend (using the source alpha-channel and per-surface alpha)
+  SDL_SRCCOLORKEY ignored.
+  Source surface blend mode set to SDL_BLENDMODE_NONE:
+  copy RGB.
+  if SDL_SRCCOLORKEY set, only copy the pixels that do not match the
+  RGB values of the source color key, ignoring alpha in the
+  comparison.
+
+  RGB->RGBA:
+  Source surface blend mode set to SDL_BLENDMODE_BLEND:
+  alpha-blend (using the source per-surface alpha)
+  Source surface blend mode set to SDL_BLENDMODE_NONE:
+  copy RGB, set destination alpha to source per-surface alpha value.
+  both:
+  if SDL_SRCCOLORKEY set, only copy the pixels that do not match the
+  source color key.
+
+  RGBA->RGBA:
+  Source surface blend mode set to SDL_BLENDMODE_BLEND:
+  alpha-blend (using the source alpha-channel and per-surface alpha)
+  SDL_SRCCOLORKEY ignored.
+  Source surface blend mode set to SDL_BLENDMODE_NONE:
+  copy all of RGBA to the destination.
+  if SDL_SRCCOLORKEY set, only copy the pixels that do not match the
+  RGB values of the source color key, ignoring alpha in the
+  comparison.
+
+  RGB->RGB:
+  Source surface blend mode set to SDL_BLENDMODE_BLEND:
+  alpha-blend (using the source per-surface alpha)
+  Source surface blend mode set to SDL_BLENDMODE_NONE:
+  copy RGB.
+  both:
+  if SDL_SRCCOLORKEY set, only copy the pixels that do not match the
+  source color key.
+  ```
+
+  Потокобезопасность: только один thread должен использовать поверхности `src` и `dst` в любой момент времени.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BlitSurfaceScaled
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1026)
 
   Источник: [SDL_surface.h:1331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1331) · [SDL_surface.h:1402](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1402)
@@ -209,6 +334,19 @@ Pixels:
   ```lm2
   image\sdl\BlitSurface9Grid(input_src input_srcrect input_left_width input_right_width input_top_height input_bottom_height input_scale input_scaleMode input_dst input_dstrect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пиксели исходной поверхности разбиваются на сетку 3x3, используя разные размеры углов для каждого угла, а стороны и центр составляют оставшиеся пиксели. Затем углы масштабируются с помощью `scale` и вписываются в углы целевого прямоугольника. Затем стороны и центр растягиваются на место, чтобы покрыть оставшийся целевой прямоугольник.
+
+  Потокобезопасность: только один thread должен использовать поверхности `src` и `dst` в любой момент времени.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1587)
 
@@ -230,6 +368,19 @@ Pixels:
   image\sdl\BlitSurfaceTiled(input_src input_srcrect input_dst input_dstrect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пиксели в `srcrect` будут повторяться столько раз, сколько необходимо для полного заполнения `dstrect`.
+
+  Потокобезопасность: только один thread должен использовать поверхности `src` и `dst` в любой момент времени.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1362)
 
   Источник: [SDL_surface.h:1500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1500) · [SDL_surface.h:1523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1523)
@@ -250,6 +401,24 @@ Pixels:
   image\sdl\BlitSurfaceUnchecked(input_src input_srcrect input_dst input_dstrect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это полуприватная function копирования, которая выполняет низкоуровневое копирование поверхности, предполагая, что входные прямоугольники уже были обрезаны.
+
+  Настройте размытие между двумя поверхностями — разделите его на три части:
+  Верхняя часть, SDL_BlitSurface(), выполняет обрезку и проверку прямоугольника.  Нижняя часть является pointer на function ускоренного блитинга низкого уровня.
+
+  Эти части разделены и каждая используется внутри библиотеки в оптимальных местах.  Они экспортируются, поэтому, если вы точно знаете, что делаете, вы можете оптимизировать свой код, вызвав тот, который вам нужен.
+
+  Потокобезопасность: только один thread должен использовать поверхности `src` и `dst` в любой момент времени.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1016)
 
   Источник: [SDL_surface.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1005) · [SDL_surface.h:1404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1404)
@@ -269,6 +438,19 @@ Pixels:
   ```lm2
   image\sdl\ClearSurface(input_surface input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function обрабатывает все format поверхностей и игнорирует любой прямоугольник обрезки.
+
+  Если поверхность имеет вид YUV, предполагается, что цвет находится в цветовом пространстве sRGB, в противном случае предполагается, что цвет находится в цветовом пространстве поверхности.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:2687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2687)
 
@@ -304,6 +486,15 @@ Pixels:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:1839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1839)
 
   Источник: [SDL_surface.h:1006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1006) · [SDL_surface.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1019)
@@ -323,6 +514,21 @@ Pixels:
   ```lm2
   image\sdl\RotateSurface(input_surface input_angle)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Угол поворота может быть отрицательным при вращении против часовой стрелки.
+
+  Если поворот не кратен 90 градусам, полученная поверхность будет больше исходной, а фон будет заполнен цветовой клавишей, если она доступна, или RGBA 255/255/255/0 , если нет.
+
+  Если для `surface` установлено свойство SDL_PROP_SURFACE_ROTATION_FLOAT, новая копия будет иметь установленное скорректированное значение: если свойство вращения — 90, а `angle` — 30, новая поверхность будет иметь значение свойства 60 (то есть: чтобы быть вертикальной по отношению к гравитации, эта поверхность должна вращаться). 60 больше градусов). Однако обратите внимание, что дальнейшее вращение новой поверхности в этом примере приведет к неожиданным результатам, поскольку размер изображения будет изменен и дополнен, чтобы соответствовать углу в градусах, отличному от 90.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  с: Эта function доступна с SDL 3.4.0..
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:2181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2181)
 
@@ -471,6 +677,24 @@ Pixels:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Между вызовами SDL_LockSurface() / SDL_UnlockSurface(),  вы можете писать и читать `surface->pixels`, используя format пикселей, хранящийся в `surface->format`. Как только вы закончите доступ к поверхности, вам следует использовать SDL_UnlockSurface(), чтобы освободить ее.
+
+  Не все поверхности требуют фиксации. Если `SDL_MUSTLOCK(surface)` оценивается как 0, то вы можете читать и писать на поверхность в любое время, и format пикселей поверхности не изменится.
+
+  Заблокируйте поверхность для прямого доступа к пикселям
+
+  thread-safe: эту function можно вызывать в разных thread с разными поверхностями. Блокировка, упомянутая этой function, делает пиксели доступными для прямого доступа, а не thread-safe блокировкой.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_MUSTLOCK
+  са: SDL_UnlockSurface
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1729)
 
   Источник: [SDL_surface.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1726) · [SDL_surface.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L469)
@@ -488,6 +712,19 @@ Pixels:
   ```lm2
   image\sdl\UnlockSurface(input_surface)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разблокировать ранее заблокированную поверхность
+
+  thread-safe: эта function не является thread-safe. Блокировка, упомянутая этой function, делает пиксели доступными для прямого доступа, а не thread-safe блокировкой.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_LockSurface
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1756)
 
@@ -520,6 +757,23 @@ Pixels:
   image\sdl\AddSurfaceAlternateImage(input_surface input_image)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function добавляет альтернативную версию этой поверхности, обычно используемую для контента с высокими представлениями DPI, такими как курсоры или значки. Размер, format и содержимое не обязательно должны совпадать с исходной поверхностью, и эти альтернативные версии не будут обновляться при изменении исходной поверхности.
+
+  Эта function добавляет ссылку на альтернативную версию, поэтому вам следует вызвать SDL_DestroySurface() для изображения после этого вызова.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RemoveSurfaceAlternateImages
+  са: SDL_GetSurfaceImages
+  са: SDL_SurfaceHasAlternateImages
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-464)
 
   Источник: [SDL_surface.h:378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L378) · [SDL_surface.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L404)
@@ -539,6 +793,17 @@ Pixels:
   ```lm2
   image\sdl\GetSurfaceBlendMode(input_surface input_blendMode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetSurfaceBlendMode
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-927)
 
@@ -560,6 +825,24 @@ Pixels:
   image\sdl\GetSurfaceImages(input_surface input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает все версии поверхности, причем поверхность запрашивается как первый элемент в возвращаемом array.
+
+  Освобождение array поверхностей не влияет на поверхности в array.
+  На них по-прежнему ссылается запрашиваемая поверхность, и они будут очищены обычным способом.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  са: SDL_RemoveSurfaceAlternateImages
+  са: SDL_SurfaceHasAlternateImages
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-494)
 
   Источник: [SDL_surface.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L422) · [SDL_surface.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L448)
@@ -580,6 +863,24 @@ Pixels:
   image\sdl\GetSurfaceProperties(input_surface)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Следующие свойства понимаются SDL:
+
+  - `SDL_PROP_SURFACE_SDR_WHITE_POINT_FLOAT`:  для HDR10 и поверхностей с плавающей запятой, это определяет значение 100% диффузного белого, при этом более высокие значения отображаются в запасе расширенного динамического диапазона. По умолчанию это 203 для поверхностей HDR10 и 1.0 для поверхностей с плавающей запятой.
+  - `SDL_PROP_SURFACE_HDR_HEADROOM_FLOAT`: для HDR10 и поверхностей с плавающей запятой определяет максимальный динамический диапазон, используемый содержимым, с точки зрения точки белого SDR. По умолчанию это 0.0, что отключает отображение тонов.
+  - `SDL_PROP_SURFACE_TONEMAP_OPERATOR_STRING`: operator тонального отображения, используемый при сжатии поверхности с высоким динамическим диапазоном на другую с более низким динамическим диапазоном. В настоящее время поддерживается "chrome", который использует то же отображение тонов, которое Chrome использует для содержимого HDR, форму "*=N", где N — масштабный коэффициент с плавающей запятой, применяемый в линейном пространстве, и "none", который отключает отображение тонов. По умолчанию это "chrome".
+  - `SDL_PROP_SURFACE_HOTSPOT_X_NUMBER`:  — offset пикселей горячей точки от левого края изображения, если эта поверхность используется в качестве курсора.
+  - `SDL_PROP_SURFACE_HOTSPOT_Y_NUMBER`: offset пикселя активной точки от верхнего края изображения, если эта поверхность используется в качестве курсора.
+  - `SDL_PROP_SURFACE_ROTATION_FLOAT`: на сколько градусов данные поверхности должны быть повернуты по часовой стрелке, чтобы изображение было перевернуто. По умолчанию 0. Используется камерой API, если мобильное устройство ориентировано иначе, чем обеспечивает его камера (т. е. камера всегда обеспечивает портретные изображения, но телефон удерживается в альбомной ориентации). Начиная с SDL 3.4.0.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-295)
 
   Источник: [SDL_surface.h:221](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L221) · [SDL_surface.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L259)
@@ -597,6 +898,21 @@ Pixels:
   ```lm2
   image\sdl\RemoveSurfaceAlternateImages(input_surface)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function удаляет ссылку из всех альтернативных версий, уничтожая их, если это последняя ссылка на них.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  са: SDL_GetSurfaceImages
+  са: SDL_SurfaceHasAlternateImages
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-592)
 
@@ -618,6 +934,19 @@ Pixels:
   image\sdl\SetSurfaceBlendMode(input_surface input_blendMode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтобы скопировать поверхность на другую поверхность (или texture) без смешивания с существующими данными, режим наложения поверхности SOURCE должен быть установлен на `SDL_BLENDMODE_NONE`.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetSurfaceBlendMode
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-879)
 
   Источник: [SDL_surface.h:923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L923) · [SDL_surface.h:942](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L942)
@@ -638,6 +967,21 @@ Pixels:
   image\sdl\SetSurfaceRLE(input_surface input_enabled)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если включен RLE, цветной ключ и альфа-смешение выполняются намного быстрее, но перед прямым доступом к пикселям поверхность должна быть заблокирована.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+  са: SDL_LockSurface
+  са: SDL_UnlockSurface
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-608)
 
   Источник: [SDL_surface.h:732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L732) · [SDL_surface.h:752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L752)
@@ -657,6 +1001,19 @@ Pixels:
   ```lm2
   image\sdl\SurfaceHasAlternateImages(input_surface)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  са: SDL_RemoveSurfaceAlternateImages
+  са: SDL_GetSurfaceImages
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-485)
 
@@ -691,6 +1048,19 @@ Pixels:
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Безопасно передать NULL `surface` here; он вернет ложь.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetSurfaceRLE
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-628)
 
@@ -870,6 +1240,17 @@ Pixels:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Потокобезопасность: только один thread должен использовать поверхности `src` и `dst` в любой момент времени.
+
+  с: Эта function доступна с SDL 3.4.0.
+
+  sa: SDL_BlitSurfaceScaled
+
+  </details>
+
   **Реализация C:** [SDL_stretch.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stretch.c&lang=ru#line-28)
 
   Источник: [SDL_surface.h:1477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1477) · [SDL_surface.h:1498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1498)
@@ -912,6 +1293,23 @@ Pixels:
   image\sdl\FillSurfaceRect(input_dst input_rect input_color)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `color` должен быть пикселем format, используемого поверхностью, и может быть сгенерирован с помощью SDL_MapRGB() или SDL_MapRGBA(). Если значение цвета содержит альфа-компонент, то место назначения просто заполняется этой альфа-информацией, смешивание не происходит.
+
+  Если в месте назначения установлен прямоугольник клипа (установлен с помощью SDL_SetSurfaceClipRect()), то эта function будет заполняться на основе пересечения прямоугольника клипа и `rect`.
+
+  Эта function выполняет быстрое заполнение данного прямоугольника 'color'.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_FillSurfaceRects
+
+  </details>
+
   **Реализация C:** [SDL_fillrect.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=ru#line-302)
 
   Источник: [SDL_fillrect.c:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_fillrect.c#L299) · [SDL_surface.h:1275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1275)
@@ -931,6 +1329,21 @@ Pixels:
   ```lm2
   image\sdl\FillSurfaceRects(input_dst input_rects input_count input_color)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `color` должен быть пикселем format, используемого поверхностью, и может быть сгенерирован с помощью SDL_MapRGB() или SDL_MapRGBA(). Если значение цвета содержит альфа-компонент, то место назначения просто заполняется этой альфа-информацией, смешивание не происходит.
+
+  Если в месте назначения установлен прямоугольник клипа (установлен с помощью SDL_SetSurfaceClipRect()), то эта function будет заполняться на основе пересечения прямоугольника клипа и `rect`.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_FillSurfaceRect
+
+  </details>
 
   **Реализация C:** [SDL_fillrect.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_fillrect.c&lang=ru#line-320)
 
@@ -952,6 +1365,17 @@ Pixels:
   image\sdl\GetRectAndLineIntersection(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function используется для обрезки сегмента линии в прямоугольник. Сегмент линии, полностью находящийся внутри прямоугольника или не пересекающийся, останется неизменным. Сегмент линии, пересекающий прямоугольник с одного или обоих концов, будет обрезан до границы прямоугольника, а новые координаты будут сохранены в `X1`, `Y1`, `X2`,  и/или `Y2` при необходимости.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация в заголовке:** [SDL_rect_impl.h:313 (SDL_INTERSECTRECTANDLINE)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-313)
 
   Источник: [SDL_rect.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L285) · [SDL_rect.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L305)
@@ -972,6 +1396,17 @@ Pixels:
   image\sdl\GetRectAndLineIntersectionFloat(input_rect input_X1 input_Y1 input_X2 input_Y2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function используется для обрезки сегмента линии в прямоугольник. Сегмент линии, полностью находящийся внутри прямоугольника или не пересекающийся, останется неизменным. Сегмент линии, пересекающий прямоугольник с одного или обоих концов, будет обрезан до границы прямоугольника, а новые координаты будут сохранены в `X1`, `Y1`, `X2`,  и/или `Y2` при необходимости.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   Источник: [SDL_rect.h:499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L499) · [SDL_rect.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L520)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_384d1eda67b1f478).
@@ -989,6 +1424,17 @@ Pixels:
   ```lm2
   image\sdl\GetRectEnclosingPoints(input_points input_count input_clip input_result)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `clip` не NULL, то учитываются только точки внутри прямоугольника отсечения.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_rect_impl.h:196 (SDL_ENCLOSEPOINTS)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-196)
 
@@ -1010,6 +1456,17 @@ Pixels:
   image\sdl\GetRectEnclosingPointsFloat(input_points input_count input_clip input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `clip` не NULL, то учитываются только точки внутри прямоугольника отсечения.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   Источник: [SDL_rect.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L477) · [SDL_rect.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L497)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b496aa033b88de04).
@@ -1027,6 +1484,19 @@ Pixels:
   ```lm2
   image\sdl\GetRectIntersection(input_A input_B input_result)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `result` равен NULL, эта function вернет false.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasRectIntersection
+
+  </details>
 
   **Реализация в заголовке:** [SDL_rect_impl.h:85 (SDL_INTERSECTRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-85)
 
@@ -1048,6 +1518,19 @@ Pixels:
   image\sdl\GetRectIntersectionFloat(input_A input_B input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `result` равен NULL, эта function вернет false.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasRectIntersectionFloat
+
+  </details>
+
   Источник: [SDL_rect.h:442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L442) · [SDL_rect.h:459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L459)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_4aa595084225e8f0).
@@ -1065,6 +1548,15 @@ Pixels:
   ```lm2
   image\sdl\GetRectUnion(input_A input_B input_result)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_rect_impl.h:137 (SDL_UNIONRECT)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-137)
 
@@ -1086,6 +1578,15 @@ Pixels:
   image\sdl\GetRectUnionFloat(input_A input_B input_result)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   Источник: [SDL_rect.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L461) · [SDL_rect.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L475)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ca570da01f65227f).
@@ -1103,6 +1604,19 @@ Pixels:
   ```lm2
   image\sdl\GetSurfaceClipRect(input_surface input_rect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Когда `surface` является местом назначения блита, рисуется только область внутри прямоугольника клипа.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetSurfaceClipRect
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-990)
 
@@ -1124,6 +1638,19 @@ Pixels:
   image\sdl\HasRectIntersection(input_A input_B)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если любой pointer равен NULL, function вернет false.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRectIntersection
+
+  </details>
+
   **Реализация в заголовке:** [SDL_rect_impl.h:37 (SDL_HASINTERSECTION)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_rect_impl.h&lang=ru#line-37)
 
   Источник: [SDL_rect.h:212](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L212) · [SDL_rect.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L227)
@@ -1144,6 +1671,19 @@ Pixels:
   image\sdl\HasRectIntersectionFloat(input_A input_B)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если любой pointer равен NULL, function вернет false.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetRectIntersectionFloat
+
+  </details>
+
   Источник: [SDL_rect.h:425](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L425) · [SDL_rect.h:440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L440)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5dc8582802856e52).
@@ -1161,6 +1701,20 @@ Pixels:
   ```lm2
   image\sdl\PointInRect(input_p input_r)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Точка считается частью прямоугольника, если `p` и `r` не являются NULL, а координаты x и y `p` находятся >= в верхнем левом углу прямоугольника и < x+w и y+h прямоугольника. Таким образом, прямоугольник 1x1 рассматривает точку (0,0)
+   как "inside", а (0,1) ) как нет.
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_rect.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-158)
 
@@ -1181,6 +1735,19 @@ Pixels:
   ```lm2
   image\sdl\PointInRectFloat(input_p input_r)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Точка считается частью прямоугольника, если `p` и `r` не являются NULL, а координаты x и y `p` находятся >= в верхнем левом углу прямоугольника и <= x+w и y+h прямоугольника. Таким образом, прямоугольник 1x1 учитывает точки (0,0)  и (0,1) as "inside" и (0,2) ) - нет.
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_rect.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-331)
 
@@ -1216,6 +1783,19 @@ Pixels:
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для этой function прямоугольник считается "empty", если `r` равен NULL или если ширина и/или высота `r` <= 0.
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация в заголовке:** [SDL_rect.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-182)
 
   Источник: [SDL_rect.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L164) · [SDL_rect.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L182)
@@ -1236,6 +1816,19 @@ Pixels:
   image\sdl\RectEmptyFloat(input_r)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для этой function прямоугольник считается "empty", если `r` равен NULL или если ширина и/или высота `r` < 0.0f.
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация в заголовке:** [SDL_rect.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-355)
 
   Источник: [SDL_rect.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L337) · [SDL_rect.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L355)
@@ -1253,6 +1846,15 @@ Pixels:
   ```lm2
   image\sdl\RectToFRect(input_rect input_frect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация в заголовке:** [SDL_rect.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-129)
 
@@ -1274,6 +1876,19 @@ Pixels:
   image\sdl\RectsEqual(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прямоугольники считаются равными, если оба они не NULL и все их x, y, ширина и высота совпадают.
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация в заголовке:** [SDL_rect.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-206)
 
   Источник: [SDL_rect.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L187) · [SDL_rect.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L206)
@@ -1293,6 +1908,21 @@ Pixels:
   ```lm2
   image\sdl\RectsEqualEpsilon(input_a input_b input_epsilon)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прямоугольники считаются равными, если оба они не равны NULL и каждый из их x, y, ширины и высоты находится в пределах `epsilon` друг от друга. Если вы не знаете, какое значение использовать для `epsilon`, вместо этого вам следует вызвать function SDL_RectsEqualFloat.
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RectsEqualFloat
+
+  </details>
 
   **Реализация в заголовке:** [SDL_rect.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-385)
 
@@ -1314,6 +1944,21 @@ Pixels:
   image\sdl\RectsEqualFloat(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прямоугольники считаются равными, если оба они не равны NULL и каждый из их x, y, ширины и высоты находится в пределах SDL_FLT_EPSILON друг от друга. Часто это разумный способ сравнить два прямоугольника с плавающей запятой и справиться с небольшими различиями в точности вычислений с плавающей запятой, которые имеют тенденцию всплывать.
+
+  Обратите внимание, что это принудительно встраиваемая function в заголовке, а не общедоступная function API, доступная в библиотеке SDL (то есть код встроен в вызывающую программу, и linker и динамический loader не смогут найти эту function внутри самого SDL).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RectsEqualEpsilon
+
+  </details>
+
   **Реализация в заголовке:** [SDL_rect.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_rect.h&lang=ru#line-420)
 
   Источник: [SDL_rect.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L395) · [SDL_rect.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_rect.h#L420)
@@ -1334,6 +1979,21 @@ Pixels:
   image\sdl\SetSurfaceClipRect(input_surface input_rect)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Когда `surface` является местом назначения блита, рисуется только область внутри прямоугольника клипа.
+
+  Обратите внимание, что блики автоматически обрезаются по краям исходной и целевой поверхностей.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetSurfaceClipRect
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-967)
 
   Источник: [SDL_surface.h:960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L960) · [SDL_surface.h:982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L982)
@@ -1351,6 +2011,13 @@ Pixels:
   ```lm2
   image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Olivec_Normalized_Rect номер = {0}; if (olivec_normalize_rect(x, y, w, h, WIDTH, HEIGHT, &nr)) { for (int x = nr.x1; x <= nr.x2; ++x) { for (int y = nr.y1; y <= nr.y2; ++y) { OLIVEC_PIXEL(oc, x, y) = 0x69696969; } } } else { // Прямоугольник невидим, потому что он полностью находится за пределами границ }
+
+  </details>
 
   **Реализация C:** [olive.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-480)
 
@@ -1471,6 +2138,13 @@ Pixels:
   ```lm2
   image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  TODO: AA для линии
+
+  </details>
 
   **Реализация C:** [olive.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-644)
 
@@ -1777,6 +2451,23 @@ LastPixel:
   image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы должны вызывать эту function каждый раз, когда начинаете упаковывать новую цель.
+
+  function "shutdown" нет. memory 'nodes' должна оставаться действительной для следующего вызова (или вызовов) stbrp_pack_rects(), но может быть освобождена после завершения вызова (или вызовов).
+
+  Примечание. Чтобы гарантировать наилучшие результаты, выполните одно из следующих действий:
+  1. убедитесь, что 'num_nodes' >= 'width'
+   или 2. вызовите stbrp_allow_out_of_mem(), определенный ниже с помощью 'allow_out_of_mem = 1'
+
+  Если вы не выполните ни одно из вышеперечисленных действий, ширина будет квантована до кратных малых целых чисел, чтобы гарантировать, что алгоритму не исчерпается временная memory.
+
+  Если вы сделаете #2, то будет использоваться неквантованный алгоритм, но у алгоритма может не хватить временной memory, и он не сможет упаковать некоторые прямоугольники.
+
+  </details>
+
   **Реализация в заголовке:** [stb_rect_pack.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-242)
 
   Источник: [stb_rect_pack.h:132](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L132) · [stb_rect_pack.h:152](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_rect_pack.h#L152)
@@ -1901,6 +2592,18 @@ LastPixel:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  =========================================================== Вы можете вызвать build_samplers, чтобы предварительно построить все внутренние данные, которые нам нужны для повторной выборки.
+  Затем, если вы вызовете resize_extended много раз с одним и тем же размером, вы заплатите стоимость только один раз.
+  Если вы позвоните build_samplers, в конечном итоге вам придется позвонить free_samplers.
+  --------------------------------
+
+  При этом создаются сэмплеры и выполняется одно распределение.
+
+  </details>
+
   **Реализация в заголовке:** [stb_image_resize2.h:10019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10019)
 
   Источник: [stb_image_resize2.h:746](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L746) · [stb_image_resize2.h:757](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L757)
@@ -1918,6 +2621,16 @@ LastPixel:
   ```lm2
   image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это создаст сэмплеры для потоковой обработки.
+  Вы можете указать количество thread, которые хотите использовать (try_splits).
+  Он возвращает количество разбиений (thread), с помощью которых вы можете его вызвать.
+  Это может быть меньше: когда изображение не может быть разделено таким количеством способов или когда оценка сборки говорит, что большее количество thread не поможет.
+
+  </details>
 
   **Реализация в заголовке:** [stb_image_resize2.h:10003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10003)
 
@@ -1954,6 +2667,13 @@ LastPixel:
   ```lm2
   image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Во-первых, вы всегда должны вызывать stbir_resize_init в structure изменения размера перед любыми другими вызовами!
+
+  </details>
 
   **Реализация в заголовке:** [stb_image_resize2.h:9731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9731)
 
@@ -2201,6 +2921,17 @@ LastPixel:
   image\sdl\BlitSurfaceScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Потокобезопасность: только один thread должен использовать поверхности `src` и `dst` в любой момент времени.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1128)
 
   Источник: [SDL_surface.h:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1428) · [SDL_surface.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1450)
@@ -2220,6 +2951,19 @@ LastPixel:
   ```lm2
   image\sdl\BlitSurfaceTiledWithScale(input_src input_srcrect input_scale input_scaleMode input_dst input_dstrect)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пиксели в `srcrect` будут масштабироваться и повторяться столько раз, сколько необходимо для полного заполнения `dstrect`.
+
+  Потокобезопасность: только один thread должен использовать поверхности `src` и `dst` в любой момент времени.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BlitSurface
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:1469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1469)
 
@@ -2241,6 +2985,21 @@ LastPixel:
   image\sdl\BlitSurfaceUncheckedScaled(input_src input_srcrect input_dst input_dstrect input_scaleMode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это получастная function, которая выполняет низкоуровневое копирование поверхности, предполагая, что входные прямоугольники уже обрезаны.
+
+  Это получастная function копирования, которая выполняет только низкоуровневое копирование с поверхностным масштабированием.
+
+  Потокобезопасность: только один thread должен использовать поверхности `src` и `dst` в любой момент времени.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_BlitSurfaceScaled
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-1248)
 
   Источник: [SDL_surface.c:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_surface.c#L1244) · [SDL_surface.h:1452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1452)
@@ -2260,6 +3019,19 @@ LastPixel:
   ```lm2
   image\sdl\ScaleSurface(input_surface input_width input_height input_scaleMode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращенную поверхность следует освободить с помощью SDL_DestroySurface().
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroySurface
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2231)
 
@@ -2393,6 +3165,16 @@ LastPixel:
   image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что вы должны вызвать stbir_build_samplers_with_splits перед stbir_resize_extended_split!
+
+  Обычно вы всегда будете называть stbir_resize_extended_split с split_start как thread_index и "1" для split_count.
+  Но если у вас возникла странная ситуация, когда вам MIGHT нужны thread 8, а иногда только thread 4, вы можете использовать 0,2,4,6  для split_start и использовать "2" для split_count каждый раз, чтобы превратиться в Изменение размера резьбы 4. (Это необычно).
+
+  </details>
+
   **Реализация в заголовке:** [stb_image_resize2.h:10062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10062)
 
   Источник: [stb_image_resize2.h:783](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L783) · [stb_image_resize2.h:794](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_image_resize2.h#L794)
@@ -2460,6 +3242,14 @@ LastPixel:
   ```lm2
   image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если output_pixels равен NULL (0), , то мы выделим buffer и вернем его вам.
+  --------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [stb_image_resize2.h:10166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10166)
 

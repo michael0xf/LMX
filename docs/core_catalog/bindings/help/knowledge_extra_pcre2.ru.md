@@ -3919,6 +3919,8 @@ text\regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
 <a id="method-capi_de314a25f8f512ed"></a>
 ## `pcre2_regcomp`
 
+function. Фактический код находится в function с именами pcre2_xxx для уникальности. Имена POSIX предоставляются в виде макросов для совместимости API с function регулярных выражений POSIX. Это сделано для того, чтобы гарантировать, что они всегда связаны с библиотекой PCRE2, а не случайно откуда-то еще (regex_t в других местах отличается по размеру).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3933,11 +3935,6 @@ text\regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
 PCRE2POSIX_EXP_DECL int PCRE2_CALL_CONVENTION pcre2_regcomp ( regex_t * , const char * , int )
 ```
 
-function. Фактический код находится в function с именами pcre2_xxx для уникальности. Имена POSIX предоставляются в виде макросов для совместимости API с function регулярных выражений POSIX. Это сделано для того, чтобы гарантировать, что они всегда связаны с библиотекой PCRE2, а не случайно откуда-то еще (regex_t в других местах отличается по размеру).
-
-argument:
-preg указывает на structure для записи шаблона скомпилированного выражения шаблон для компиляции flag компиляции cflags
-
 **Результат:** 0 в случае успеха различные ненулевые коды в случае неудачи
 
 **Форма вызова [`pcre2_regcomp`](../text.lm2#L6099):**
@@ -3945,6 +3942,14 @@ preg указывает на structure для записи шаблона ско
 ```lm2
 text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+argument:
+preg указывает на structure для записи шаблона скомпилированного выражения шаблон для компиляции flag компиляции cflags
+
+</details>
 
 **Реализация C:** [pcre2posix.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=ru#line-278)
 
@@ -3955,6 +3960,8 @@ text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
 
 <a id="method-capi_a9a9caa5d244430e"></a>
 ## `pcre2_regerror`
+
+********************************************** Перевести error code в string * ***********************************************
 
 ### Аргументы
 
@@ -3970,8 +3977,6 @@ text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
 ```c
 PCRE2POSIX_EXP_DECL size_t PCRE2_CALL_CONVENTION pcre2_regerror ( int , const regex_t * , char * , size_t )
 ```
-
-********************************************** Перевести error code в string * ***********************************************
 
 **Нативный результат:** `size_t PCRE2_CALL_CONVENTION`.
 
@@ -4025,6 +4030,8 @@ text\regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input
 <a id="method-capi_3243759cbdf7a8ec"></a>
 ## `pcre2_regfree`
 
+********************************************** Свободное хранилище, хранимое с помощью регулярного выражения * ***********************************************
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4036,8 +4043,6 @@ text\regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input
 ```c
 PCRE2POSIX_EXP_DECL void PCRE2_CALL_CONVENTION pcre2_regfree ( regex_t * )
 ```
-
-********************************************** Свободное хранилище, хранимое с помощью регулярного выражения * ***********************************************
 
 **Нативный результат:** `void PCRE2_CALL_CONVENTION`.
 

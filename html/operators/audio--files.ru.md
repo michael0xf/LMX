@@ -419,6 +419,34 @@
   audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pWav                         [out]          A pointer на инициализируемый object drwav.
+  onRead                       [in]           function, вызываемая, когда данные необходимо прочитать с клиента.
+  onSeek                       [in]           function, вызываемая при необходимости перемещения позиции чтения клиентских данных.
+  onChunk [in, необязательно] function, вызываемая при перечислении фрагмента в момент инициализации.
+  pUserData, pReadSeekUserData [in, необязательно] pointer на данные, определенные приложением, которые будут переданы в onRead и onSeek.
+  pChunkUserData               [in, необязательно] pointer на данные, определенные приложением, которые будут переданы в onChunk.
+  flags [in, необязательный] Набор flag для управления загрузкой.
+
+  Возвращает true в случае успеха; ложь в противном случае.
+
+  Закройте loader с помощью drwav_uninit().
+
+  Это function самого низкого уровня для инициализации файла WAV. Вы также можете использовать drwav_init_file() и drwav_init_memory(), чтобы открыть stream из файла или из блока memory соответственно.
+
+  Возможные значения flag:
+  DRWAV_SEQUENTIAL: Никогда не выполняйте поиск назад во время загрузки. Это отключает callback фрагмента и приведет к тому, что эта function вернется, как только фрагмент данных будет найден. Любые фрагменты после фрагмента данных будут игнорироваться.
+
+  drwav_init() эквивалентен "drwav_init_ex(pWav, onRead, onSeek, NULL, pUserData, NULL, 0);".
+
+  callback onChunk не вызывается для фрагментов WAVE или FMT. Содержимое чанка FMT можно прочитать из pWav->fmt после завершения function.
+
+  См. также: drwav_init_file(), drwav_init_memory(), drwav_uninit()
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:4019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4019)
 
   Источник: [dr_wav.h:967](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L967) · [dr_wav.h:996](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L996)
@@ -452,6 +480,13 @@
   ```lm2
   audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он удерживает внутренний object FILE до вызова drwav_uninit(). Имейте это в виду, если вы кэшируете object drwav, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
+
+  </details>
 
   **Реализация в заголовке:** [dr_wav.h:5459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5459)
 
@@ -550,6 +585,15 @@
   ```lm2
   audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это не создает копию данных. Приложение должно гарантировать, что buffer остается действительным в течение всего времени существования object drwav.
+
+  buffer должен содержать содержимое всего волнового файла, а не только данные выборки.
+
+  </details>
 
   **Реализация в заголовке:** [dr_wav.h:5759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5759)
 
@@ -797,6 +841,13 @@
   audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает true в случае успеха; ложь в противном случае.
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:6144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6144)
 
   Источник: [dr_wav.h:1090](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1090) · [dr_wav.h:1095](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1095)
@@ -814,6 +865,15 @@
   ```lm2
   audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Полезно, если вы хотите, чтобы данные сохранялись после срока существования object drwav.
+
+  Вы должны освободить данные, возвращаемые этой function, с помощью drwav_free().
+
+  </details>
 
   **Реализация в заголовке:** [dr_wav.h:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4042)
 
@@ -886,6 +946,13 @@
   ```lm2
   audio\dr_wav\drwav_uninit(input_pWav)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используйте это только для object, инициализированных с помощью function drwav_init*() (drwav_init(), drwav_init_ex(), drwav_init_write(), drwav_init_write_sequential()).
+
+  </details>
 
   **Реализация в заголовке:** [dr_wav.h:5903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5903)
 

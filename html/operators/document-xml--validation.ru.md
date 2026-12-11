@@ -129,6 +129,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запустите XML-файл DTD.
+
+  </details>
+
   **Реализация C:** [xmlwriter.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2720)
 
   Источник: [xmlwriter.c:2710](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2710) · [xmlwriter.h:300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L300)
@@ -148,6 +155,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запустите XML-файл DTD ATTLIST..
+
+  </details>
 
   **Реализация C:** [xmlwriter.c:3259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3259)
 
@@ -169,6 +183,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запустите элемент xml DTD.
+
+  </details>
+
   **Реализация C:** [xmlwriter.c:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3032)
 
   Источник: [xmlwriter.c:3024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L3024) · [xmlwriter.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L339)
@@ -188,6 +209,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запустите XML-файл DTD ATTLIST..
+
+  </details>
 
   **Реализация C:** [xmlwriter.c:3487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3487)
 
@@ -348,6 +376,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Напишите сущность DTD.
+
+  </details>
 
   **Реализация C:** [xmlwriter.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-3956)
 
@@ -511,6 +546,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [parserInternals.c:3295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3295)
 
   Источник: [parserInternals.c:3288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3288) · [parser.h:1936](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1936)
@@ -531,6 +573,17 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Аналогично #xmlValidateDocument, но использует обработчик ошибок context анализатора.
+
+  Опцию XML_PARSE_DTDLOAD следует включить в context синтаксического анализатора, чтобы внешние объекты работали.
+
+  с: 2.14.0
+
+  </details>
+
   **Реализация C:** [valid.c:6380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-6380)
 
   Источник: [valid.c:6365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L6365) · [parser.h:1530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1530)
@@ -550,6 +603,15 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Аналогично #xmlValidateDtd, но использует обработчик ошибок context анализатора.
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [valid.c:6118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-6118)
 
@@ -587,6 +649,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlIsBaseChar(input_ch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlIsBaseChar_ch или #xmlIsBaseCharQ.
+
+  </details>
+
   **Реализация C:** [chvalid.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=ru#line-87)
 
   Источник: [chvalid.c:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L80) · [chvalid.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L192)
@@ -604,6 +673,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlIsBlank(input_ch)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlIsBlank_ch или #xmlIsBlankQ.
+
+  </details>
 
   **Реализация C:** [chvalid.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=ru#line-99)
 
@@ -623,6 +699,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlIsChar(input_ch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlIsChar_ch или #xmlIsCharQ.
+
+  </details>
+
   **Реализация C:** [chvalid.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=ru#line-111)
 
   Источник: [chvalid.c:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L104) · [chvalid.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L198)
@@ -640,6 +723,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlIsCombining(input_ch)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlIsCombiningQ.
+
+  </details>
 
   **Реализация C:** [chvalid.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=ru#line-123)
 
@@ -659,6 +749,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlIsDigit(input_ch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlIsDigit_ch или #xmlIsDigitQ.
+
+  </details>
+
   **Реализация C:** [chvalid.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=ru#line-135)
 
   Источник: [chvalid.c:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L128) · [chvalid.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L204)
@@ -676,6 +773,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlIsExtender(input_ch)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlIsExtender_ch или #xmlIsExtenderQ.
+
+  </details>
 
   **Реализация C:** [chvalid.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=ru#line-147)
 
@@ -715,6 +819,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlIsIdeographic(input_ch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlIsIdeographicQ.
+
+  </details>
+
   **Реализация C:** [chvalid.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=ru#line-159)
 
   Источник: [chvalid.c:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/chvalid.c#L152) · [chvalid.h:210](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/chvalid.h#L210)
@@ -735,6 +846,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlIsMixedElement(input_doc input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:3031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3031)
 
   Источник: [valid.c:3018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3018) · [valid.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L374)
@@ -752,6 +870,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlIsPubidChar(input_ch)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlIsPubidChar_ch или #xmlIsPubidCharQ.
+
+  </details>
 
   **Реализация C:** [chvalid.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=ru#line-171)
 
@@ -773,6 +898,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать. Эта function будет удалена из публичного API.
+
+  </details>
+
   **Реализация C:** [valid.c:2658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2658)
 
   Источник: [valid.c:2644](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2644) · [valid.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L268)
@@ -792,6 +924,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlNewValidCtxt()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделите structure context проверки.
+
+  </details>
 
   **Реализация C:** [valid.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-664)
 
@@ -893,6 +1032,17 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  Если объявленное значение не CDATA, то процессор XML должен дополнительно обработать нормализованное значение атрибута, отбрасывая все начальные и конечные символы пробела (\#x20) и заменяя последовательности символов пробела (\#x20) одним символом пробела (\#x20).
+
+  Также проверьте VC: Автономная декларация документа в P32 и обновите `ctxt->valid` соответствующим образом.
+
+  </details>
+
   **Реализация C:** [valid.c:3483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3483)
 
   Источник: [valid.c:3459](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3459) · [valid.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L307)
@@ -912,6 +1062,19 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  - [ VC: Допустимый атрибут по умолчанию ]
+  - [ VC: Перечисление ]
+  - [ VC: ID Атрибут по умолчанию ]
+
+  Уникальность ID/IDREF  и сопоставление выполняются отдельно.
+
+  </details>
 
   **Реализация C:** [valid.c:3640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3640)
 
@@ -933,6 +1096,23 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidateAttributeValue(input_type input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [ VC: ID ]
+  Значения type ID должны соответствовать производному имени....
+
+  [ VC: IDREF ]
+  Значения type IDREF должны соответствовать продукции Name, а значения type IDREFS должны соответствовать Names...
+
+  [ VC: Имя сущности ] Значения type ENTITY должны соответствовать продукции Name, значения type ENTITIES должны соответствовать Именам...
+
+  [ VC: Name Token ] Значения type NMTOKEN должны соответствовать производству Nmtoken; значения type NMTOKENS должны соответствовать Nmtokens.
+
+  </details>
+
   **Реализация C:** [valid.c:3334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3334)
 
   Источник: [valid.c:3309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3309) · [valid.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L319)
@@ -952,6 +1132,16 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: эта function не может сообщать о malloc или других сбоях.
+  Используйте #xmlCtxtValidateDocument.
+
+  Выполняет все проверки, описанные в XML Rec, т. е. проверяет внутреннее и внешнее подмножество (если оно присутствует) и проверяет дерево документа.
+
+  </details>
 
   **Реализация C:** [valid.c:6361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-6361)
 
@@ -973,6 +1163,17 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  Выполняет следующие проверки, описанные в XML Rec:
+
+  - Проверьте все определения IDREF/IDREFS attributes на достоверность.
+
+  </details>
+
   **Реализация C:** [valid.c:6004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-6004)
 
   Источник: [valid.c:5988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5988) · [valid.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L363)
@@ -993,6 +1194,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что внутреннее подмножество (если оно присутствует) отделено (т. е. не используется), что может вызвать проблемы, если присутствуют атрибуты ID или IDREF.
+
+  </details>
+
   **Реализация C:** [valid.c:6061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-6061)
 
   Источник: [valid.c:6047](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L6047) · [valid.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L327)
@@ -1012,6 +1220,18 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  Выполняет следующие проверки, описанные в XML Rec:
+
+  - проверьте, что атрибуты type ENTITY и ENTITIES по умолчанию или возможные значения соответствуют одному из определенных объектов.
+  - проверьте, что атрибуты type NOTATION по умолчанию или возможные значения соответствуют одному из определенных обозначений.
+
+  </details>
 
   **Реализация C:** [valid.c:6223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-6223)
 
@@ -1053,6 +1273,17 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  - [ VC: один ID для каждого type элемента ]
+  - [ VC: Нет повторяющихся type ]
+  - [ VC: Объявление уникального type элемента ]
+
+  </details>
+
   **Реализация C:** [valid.c:3768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3768)
 
   Источник: [valid.c:3750](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3750) · [valid.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L296)
@@ -1072,6 +1303,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidateNCName(input_value input_space)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Убедитесь, что значение соответствует лексическому пространству NCName.
+
+  </details>
 
   **Реализация C:** [tree.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-355)
 
@@ -1185,6 +1423,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidateNmtokenValue(input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  [ VC: token имени ]
+
+  </details>
+
   **Реализация C:** [valid.c:3190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3190)
 
   Источник: [valid.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L3180) · [valid.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L415)
@@ -1204,6 +1449,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidateNmtokensValue(input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  [ VC: token имени ]
+
+  </details>
 
   **Реализация C:** [valid.c:3246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3246)
 
@@ -1241,6 +1493,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:2998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2998)
 
   Источник: [valid.c:2985](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2985) · [valid.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L367)
@@ -1260,6 +1519,24 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  - [ VC: type значения атрибута ]
+  - [ VC: фиксированный атрибут по умолчанию ]
+  - [ VC: Имя сущности ]
+  - [ VC: жетон имени ]
+  - [ VC: ID ]
+  - [ VC: IDREF ]
+  - [ VC: Имя объекта ]
+  - [ VC: Атрибуты обозначений ]
+
+  ID/IDREF  Уникальность и соответствие обрабатываются отдельно.
+
+  </details>
 
   **Реализация C:** [valid.c:3895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3895)
 
@@ -1281,6 +1558,20 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  - [ VC: Элемент действителен ]
+  - [ VC: Обязательный атрибут ]
+
+  Затем вызывает #xmlValidateOneAttribute для каждого присутствующего атрибута.
+
+  Проверки ID/IDREF  обрабатываются отдельно.
+
+  </details>
+
   **Реализация C:** [valid.c:5457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-5457)
 
   Источник: [valid.c:5436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5436) · [valid.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L343)
@@ -1300,6 +1591,24 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  - [ VC: type значения атрибута ]
+  - [ VC: фиксированный атрибут по умолчанию ]
+  - [ VC: Имя сущности ]
+  - [ VC: жетон имени ]
+  - [ VC: ID ]
+  - [ VC: IDREF ]
+  - [ VC: Имя объекта ]
+  - [ VC: Атрибуты обозначений ]
+
+  ID/IDREF  Уникальность и соответствие обрабатываются отдельно.
+
+  </details>
 
   **Реализация C:** [valid.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-4066)
 
@@ -1337,6 +1646,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:5318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-5318)
 
   Источник: [valid.c:5307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5307) · [valid.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L436)
@@ -1356,6 +1672,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [valid.c:5221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-5221)
 
@@ -1397,6 +1720,17 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  - [ VC: type корневого элемента ]
+
+  Он не пытается выполнить рекурсию или применить к элементу другие проверки.
+
+  </details>
+
   **Реализация C:** [valid.c:5747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-5747)
 
   Источник: [valid.c:5730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L5730) · [valid.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L292)
@@ -1424,6 +1758,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Зарегистрируйте новое объявление атрибута.
+
+  </details>
+
   **Реализация C:** [valid.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1568)
 
   Источник: [valid.c:1553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1553) · [valid.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L206)
@@ -1444,6 +1785,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  #xmlAddEntity обеспечивает лучшую обработку ошибок.
+
+  </details>
+
   **Реализация C:** [entities.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=ru#line-347)
 
   Источник: [entities.c:333](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/entities.c#L333) · [entities.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/entities.h#L120)
@@ -1463,6 +1811,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Зарегистрируйте новое объявление элемента.
+
+  </details>
 
   **Реализация C:** [valid.c:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1103)
 
@@ -1504,6 +1859,15 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlAddIDSafe(input_attr input_value)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавьте атрибут в таблицу ID документа.
+
+  с: 2.13.0
+
+  </details>
+
   **Реализация C:** [valid.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2259)
 
   Источник: [valid.c:2248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2248) · [valid.h:234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L234)
@@ -1523,6 +1887,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Зарегистрируйте новое объявление нотации.
+
+  </details>
 
   **Реализация C:** [valid.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1925)
 
@@ -1544,6 +1915,15 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Зарегистрируйте новую декларацию ref.
+
+  устарело: не использовать. Эта function будет удалена из публичного API.
+
+  </details>
+
   **Реализация C:** [valid.c:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2544)
 
   Источник: [valid.c:2531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2531) · [valid.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L256)
@@ -1563,6 +1943,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlCharInRange(input_val input_group)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполняет двоичный поиск таблицы диапазонов, чтобы определить, действителен ли char.
+
+  </details>
 
   **Реализация C:** [chvalid.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fchvalid.c&lang=ru#line-32)
 
@@ -1584,6 +1971,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlCopyAttributeTable(input_table)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:1826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1826)
 
   Источник: [valid.c:1817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1817) · [valid.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L219)
@@ -1603,6 +1997,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [valid.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-778)
 
@@ -1644,6 +2045,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlCopyElementContent(input_content)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-872)
 
   Источник: [valid.c:862](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L862) · [valid.h:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L140)
@@ -1663,6 +2071,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlCopyElementTable(input_table)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [valid.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1339)
 
@@ -1696,6 +2111,13 @@ DTD задаёт объявления элементов, атрибутов и 
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1459)
 
   Источник: [valid.c:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1449) · [valid.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L204)
@@ -1715,6 +2137,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlCopyNotationTable(input_table)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [valid.c:2066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2066)
 
@@ -1736,6 +2165,15 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlCreateEnumeration(input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте и инициализируйте узел атрибута перечисления.
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1413)
 
   Источник: [valid.c:1403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1403) · [valid.h:195](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L195)
@@ -1753,6 +2191,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parserInternals.c:1727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1727)
 
@@ -1774,6 +2219,15 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Опцию XML_PARSE_DTDLOAD следует включить в context синтаксического анализатора, чтобы внешние объекты работали.
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [parser.c:11512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11512)
 
@@ -1811,6 +2265,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlSaveTree.
+
+  </details>
+
   **Реализация C:** [valid.c:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1842)
 
   Источник: [valid.c:1832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1832) · [valid.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L230)
@@ -1828,6 +2289,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [valid.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1878)
 
@@ -1847,6 +2315,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlSaveTree.
+
+  </details>
+
   **Реализация C:** [valid.c:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1354)
 
   Источник: [valid.c:1344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1344) · [valid.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L191)
@@ -1864,6 +2339,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlDumpElementTable(input_buf input_table)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [valid.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1390)
 
@@ -1883,6 +2365,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [valid.c:2081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2081)
 
   Источник: [valid.c:2071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2071) · [valid.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L125)
@@ -1900,6 +2389,16 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlDumpNotationTable(input_buf input_table)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом содержимое таблицы обозначений будет выгружено как определение XML
+  DTD .
+
+  устарело: не использовать.
+
+  </details>
 
   **Реализация C:** [valid.c:2103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2103)
 
@@ -1919,6 +2418,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlFreeAttributeTable(input_table)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1762)
 
   Источник: [valid.c:1754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1754) · [valid.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L222)
@@ -1936,6 +2442,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [valid.c:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-885)
 
@@ -1973,6 +2486,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlFreeElementContent(input_cur)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-940)
 
   Источник: [valid.c:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L931) · [valid.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L143)
@@ -1991,6 +2511,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlFreeElementTable(input_table)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1284)
 
   Источник: [valid.c:1276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L1276) · [valid.h:183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L183)
@@ -2008,6 +2535,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlFreeEnumeration(input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освободите узел атрибута перечисления (рекурсивно).
+
+  </details>
 
   **Реализация C:** [valid.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-1438)
 
@@ -2045,6 +2579,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlFreeNotationTable(input_table)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [valid.c:2015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2015)
 
   Источник: [valid.c:2007](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2007) · [valid.h:121](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L121)
@@ -2062,6 +2603,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlFreeRefTable(input_table)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать. Эта function будет удалена из публичного API.
+
+  </details>
 
   **Реализация C:** [valid.c:2640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2640)
 
@@ -2102,6 +2650,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. return value NULL также может означать, что memory allocation не удалось.
+
+  </details>
 
   **Реализация C:** [valid.c:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2794)
 
@@ -2223,6 +2778,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlGetRefs(input_doc input_ID)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать. Эта function будет удалена из публичного API.
+
+  </details>
+
   **Реализация C:** [valid.c:2759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2759)
 
   Источник: [valid.c:2748](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2748) · [valid.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L277)
@@ -2244,6 +2806,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlCtxtParseDtd.
+
+  </details>
+
   **Реализация C:** [parser.c:11586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11586)
 
   Источник: [parser.c:11573](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11573) · [parser.h:1545](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1545)
@@ -2263,6 +2832,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [valid.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-707)
 
@@ -2284,6 +2860,15 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если документ предоставлен, это ошибка, если у него уже есть внешнее подмножество. Если документ не имеет внешнего подмножества, ему будет присвоен созданный DTD.
+
+  Чтобы создать внутреннее подмножество, используйте #xmlCreateIntSubset.
+
+  </details>
+
   **Реализация C:** [tree.c:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-639)
 
   Источник: [tree.c:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/tree.c#L622) · [tree.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L977)
@@ -2303,6 +2888,16 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlNewElementContent(input_name input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделите structure содержимого элемента.
+  Устарело в пользу #xmlNewDocElementContent.
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [valid.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-764)
 
@@ -2342,6 +2937,21 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlParseNotationDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  [82] NotationDecl ::= '<!NOTATION' S Имя S (ExternalID | PublicID) S? '>'
+
+  Следовательно, на самом деле есть варианты 3:
+
+  'PUBLIC' S PubidLiteral 'PUBLIC' S PubidLiteral S SystemLiteral 'SYSTEM' S SystemLiteral
+
+  См. примечание к #xmlParseExternalID.
+
+  </details>
+
   **Реализация C:** [parser.c:5359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5359)
 
   Источник: [parser.c:5339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5339) · [parserInternals.h:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L374)
@@ -2361,6 +2971,19 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlParseNotationType(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  Примечание: ведущая часть 'NOTATION' S уже разобрана...
+
+  [58] NotationType ::= 'NOTATION' S '(' S? Name (S? '|' S? Name)* S? ')'
+
+  [ VC: Notation Attributes ] Значения этого type должны соответствовать одному из имен нотации, включенных в объявление; все имена нотаций в объявлении должны быть объявлены.
+
+  </details>
 
   **Реализация C:** [parser.c:5748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-5748)
 
@@ -2426,6 +3049,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlRemoveRef(input_doc input_attr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать. Эта function будет удалена из публичного API.
+
+  </details>
+
   **Реализация C:** [valid.c:2702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-2702)
 
   Источник: [valid.c:2691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L2691) · [valid.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L273)
@@ -2464,6 +3094,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте #xmlCtxtParseDtd.
+
+  </details>
+
   **Реализация C:** [parser.c:11634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11634)
 
   Источник: [parser.c:11622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11622) · [parser.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1538)
@@ -2481,6 +3118,13 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [valid.c:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-973)
 
@@ -2538,6 +3182,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте xmlParserOption XML_PARSE_DTDVALID.
+
+  </details>
+
   **Реализация C:** [globals.c:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-900)
 
   Источник: [globals.c:892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L892) · [parser.h:1441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1441)
@@ -2558,6 +3209,13 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте xmlParserOption XML_PARSE_DTDLOAD.
+
+  </details>
+
   **Реализация C:** [globals.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1018)
 
   Источник: [globals.c:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L1010) · [parser.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1447)
@@ -2577,6 +3235,15 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  (Повторно) Постройте автоматы, связанные с моделью контента этого элемента.
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
 
   **Реализация C:** [valid.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-597)
 
@@ -2618,6 +3285,21 @@ DTD задаёт объявления элементов, атрибутов и 
   document\xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает список разрешенных дочерних элементов для вставки в существующее дерево, соблюдая при этом ограничения достоверности, налагаемые Dtd. Точка вставки определяется с помощью `prev` и `next` следующими способами:
+  вставить перед 'node': xmlValidGetValidElements(node->prev, node, ...
+  чтобы вставить следующий узел 'node': xmlValidGetValidElements(, узел->следующий, ...
+  заменить 'node': xmlValidGetValidElements(node->предыдущий, узел->следующий, ...
+  добавить дочерний элемент к 'node': xmlValidGetValidElements(NULL, node->childs, добавить дочерний элемент к 'node': xmlValidGetValidElements(node->last, NULL, ...
+
+  pointer на имена элементов вставляются в начало array и их не нужно освобождать.
+
+  устарела: эта функция будет удалена.
+
+  </details>
+
   **Реализация C:** [valid.c:6472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-6472)
 
   Источник: [valid.c:6446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/valid.c#L6446) · [valid.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/valid.h#L404)
@@ -2637,6 +3319,15 @@ DTD задаёт объявления элементов, атрибутов и 
   ```lm2
   document\xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  Если объявленное значение не CDATA, то процессор XML должен дополнительно обработать нормализованное значение атрибута, отбрасывая все начальные и конечные символы пробела (\#x20) и заменяя последовательности символов пробела (\#x20) одним символом пробела (\#x20).
+
+  </details>
 
   **Реализация C:** [valid.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=ru#line-3576)
 

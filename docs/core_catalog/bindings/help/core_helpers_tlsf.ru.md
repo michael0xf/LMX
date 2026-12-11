@@ -33,6 +33,8 @@ PoolAlignment:
 <a id="method-capi_a4a44249e1e80267"></a>
 ## `tlsf_add_pool`
 
+Добавить/удалить пулы memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ PoolAlignment:
 ```c
 pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
 ```
-
-Добавить/удалить пулы memory.
 
 **Нативный результат:** `pool_t`.
 
@@ -131,6 +131,8 @@ os\memory\tlsf\tlsf_alloc_overhead()
 <a id="method-capi_f0d9f2e58c0cf353"></a>
 ## `tlsf_block_size`
 
+Возвращает внутренний размер блока, а не исходный размер запроса
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -142,8 +144,6 @@ os\memory\tlsf\tlsf_alloc_overhead()
 ```c
 size_t tlsf_block_size ( void * ptr )
 ```
-
-Возвращает внутренний размер блока, а не исходный размер запроса
 
 **Нативный результат:** `size_t`.
 
@@ -219,6 +219,8 @@ os\memory\tlsf\tlsf_block_size_min()
 <a id="method-capi_6cd6e0531a558856"></a>
 ## `tlsf_check`
 
+Возвращает ненулевое значение, если какая-либо проверка внутренней согласованности не удалась.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -230,8 +232,6 @@ os\memory\tlsf\tlsf_block_size_min()
 ```c
 int tlsf_check ( tlsf_t tlsf )
 ```
-
-Возвращает ненулевое значение, если какая-либо проверка внутренней согласованности не удалась.
 
 **Нативный результат:** `int`.
 
@@ -293,6 +293,8 @@ os\memory\tlsf\tlsf_check_pool(input_pool)
 <a id="method-capi_1ee0a5cb384c014b"></a>
 ## `tlsf_create`
 
+Создать/уничтожить пул memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -304,8 +306,6 @@ os\memory\tlsf\tlsf_check_pool(input_pool)
 ```c
 tlsf_t tlsf_create ( void * mem )
 ```
-
-Создать/уничтожить пул memory.
 
 **Нативный результат:** `tlsf_t`.
 
@@ -443,6 +443,8 @@ os\memory\tlsf\tlsf_get_pool(input_tlsf)
 <a id="method-capi_461df9bc6b916efa"></a>
 ## `tlsf_malloc`
 
+malloc/memalign/realloc/free замены.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -455,8 +457,6 @@ os\memory\tlsf\tlsf_get_pool(input_tlsf)
 ```c
 void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
 ```
-
-malloc/memalign/realloc/free замены.
 
 **Нативный результат:** `void *`.
 
@@ -508,6 +508,8 @@ os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 <a id="method-capi_2bbccca5cf0ba6e6"></a>
 ## `tlsf_pool_overhead`
 
+* Накладные расходы structure TLSF в данном блоке memory, передаваемые на * tlsf_add_pool, равные накладным расходам свободного блока и * дозорного блока.
+
 ### Аргументы
 
 Без аргументов.
@@ -517,8 +519,6 @@ os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 ```c
 size_t tlsf_pool_overhead ( void )
 ```
-
-* Накладные расходы structure TLSF в данном блоке memory, передаваемые на * tlsf_add_pool, равные накладным расходам свободного блока и * дозорного блока.
 
 **Нативный результат:** `size_t`.
 
@@ -538,6 +538,8 @@ os\memory\tlsf\tlsf_pool_overhead()
 <a id="method-capi_c81c88dc3c771f71"></a>
 ## `tlsf_realloc`
 
+Сведения о блоке TLSF позволяют реализовать realloc с увеличением или уменьшением уже выделенного блока по мере необходимости.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -552,6 +554,17 @@ os\memory\tlsf\tlsf_pool_overhead()
 void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 ```
 
+**Нативный результат:** `void *`.
+
+**Форма вызова [`tlsf_realloc`](../os.lm2#L5653):**
+
+```lm2
+os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
 Сведения о блоке TLSF позволяют реализовать realloc с увеличением или уменьшением уже выделенного блока по мере необходимости.
 
 Функция обрабатывает следующие особые случаи realloc:
@@ -560,13 +573,7 @@ void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 - Если запрос невозможно удовлетворить, исходный buffer остаётся нетронутым.
 - При увеличении buffer содержимое дополнительно выделенной области не определено.
 
-**Нативный результат:** `void *`.
-
-**Форма вызова [`tlsf_realloc`](../os.lm2#L5653):**
-
-```lm2
-os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
-```
+</details>
 
 **Реализация C:** [tlsf.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1208)
 
@@ -607,6 +614,8 @@ os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 <a id="method-capi_3d226a183b34852d"></a>
 ## `tlsf_size`
 
+Накладные расходы/ограничения внутренних structure.
+
 ### Аргументы
 
 Без аргументов.
@@ -616,11 +625,6 @@ os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 ```c
 size_t tlsf_size ( void )
 ```
-
-Накладные расходы/ограничения внутренних structure.
-
-* Размер structure TLSF в данном блоке memory, передаваемом в
-* tlsf_create, соответствует размеру control_t.
 
 **Нативный результат:** `size_t`.
 
@@ -641,6 +645,14 @@ int: atLeast16 measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+* Размер structure TLSF в данном блоке memory, передаваемом в
+* tlsf_create, соответствует размеру control_t.
+
+</details>
 
 **Реализация C:** [tlsf.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-945)
 

@@ -221,6 +221,8 @@ Source: [genann.h:100](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3
 <a id="method-capi_2abeb2ab6b304ac7"></a>
 ## `genann_copy`
 
+Returns a new copy of ann.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -232,8 +234,6 @@ Source: [genann.h:100](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3
 ```c
 genann * genann_copy ( genann const * ann )
 ```
-
-Returns a new copy of ann.
 
 **Native result:** `genann *`.
 
@@ -253,6 +253,8 @@ Source: [genann.h:82](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 <a id="method-capi_beec36282fb8680b"></a>
 ## `genann_free`
 
+Frees the memory used by an ann.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -262,8 +264,6 @@ Source: [genann.h:82](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 ```c
 void genann_free ( genann * ann )
 ```
-
-Frees the memory used by an ann.
 
 **Native result:** `void`.
 
@@ -296,6 +296,8 @@ Source: [genann.h:85](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 <a id="method-capi_43af6dcbdac5233e"></a>
 ## `genann_init`
 
+Creates and returns a new ann.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -310,8 +312,6 @@ Source: [genann.h:85](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 ```c
 genann * genann_init ( int inputs , int hidden_layers , int hidden , int outputs )
 ```
-
-Creates and returns a new ann.
 
 **Native result:** `genann *`.
 
@@ -359,6 +359,8 @@ Source: [genann.h:97](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 <a id="method-capi_2b9e20c496f495a8"></a>
 ## `genann_randomize`
 
+Sets weights randomly. Called by init.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -368,8 +370,6 @@ Source: [genann.h:97](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 ```c
 void genann_randomize ( genann * ann )
 ```
-
-Sets weights randomly. Called by init.
 
 **Native result:** `void`.
 
@@ -389,6 +389,8 @@ Source: [genann.h:79](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 <a id="method-capi_1065de2c0e707572"></a>
 ## `genann_read`
 
+Creates ANN from file saved with genann_write.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -400,8 +402,6 @@ Source: [genann.h:79](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 ```c
 genann * genann_read ( FILE * in )
 ```
-
-Creates ANN from file saved with genann_write.
 
 **Native result:** `genann *`.
 
@@ -433,6 +433,8 @@ Source: [genann.h:76](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 <a id="method-capi_572c79736224574c"></a>
 ## `genann_run`
 
+Runs the feedforward algorithm to calculate the ann's output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -445,8 +447,6 @@ Source: [genann.h:76](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 ```c
 double const * genann_run ( genann const * ann , double const * inputs )
 ```
-
-Runs the feedforward algorithm to calculate the ann's output.
 
 **Native result:** `double const *`.
 
@@ -466,6 +466,8 @@ Source: [genann.h:88](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 <a id="method-capi_eccad1895adfca02"></a>
 ## `genann_train`
 
+Does a single backprop update.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -478,8 +480,6 @@ Source: [genann.h:88](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 ```c
 void genann_train ( genann const * ann , double const * inputs , double const * desired_outputs , double learning_rate )
 ```
-
-Does a single backprop update.
 
 **Native result:** `void`.
 
@@ -499,6 +499,8 @@ Source: [genann.h:91](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 <a id="method-capi_00abdf2bd40c96b0"></a>
 ## `genann_write`
 
+Saves the ann.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -509,8 +511,6 @@ Source: [genann.h:91](https://github.com/codeplea/genann/blob/cd0f1b67ea8042bb3f
 ```c
 void genann_write ( genann const * ann , FILE * out )
 ```
-
-Saves the ann.
 
 **Native result:** `void`.
 

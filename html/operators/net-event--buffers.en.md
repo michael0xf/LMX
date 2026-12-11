@@ -38,6 +38,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
   net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A bufferevent may belong to no more than one rate-limit group at a time.
+  If 'bev' is already a member of a group, it will be removed from its old
+  group before being added to 'g'.
+
+  Return 0 on success and -1 on failure.
+
+  </details>
+
   **C implementation:** [bufferevent_ratelim.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-735)
 
   Source: [bufferevent.h:869](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L869) · [bufferevent.h:880](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L880)
@@ -241,6 +252,15 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
   net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the variable pointed to by total_read_out to the total number of bytes
+  ever read on grp, and the variable pointed to by total_written_out to the
+  total number of bytes ever written on grp.
+
+  </details>
+
   **C implementation:** [bufferevent_ratelim.c:1065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1065)
 
   Source: [bufferevent.h:999](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L999) · [bufferevent.h:1006](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L1006)
@@ -295,6 +315,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
   net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Reset the number of bytes read or written on grp as given by
+  bufferevent_rate_limit_group_reset_totals().
+
+  </details>
+
   **C implementation:** [bufferevent_ratelim.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-1076)
 
   Source: [bufferevent.h:1010](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L1010) · [bufferevent.h:1017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L1017)
@@ -313,6 +341,13 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
   net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return 0 on success, -1 on failure.
+
+  </details>
+
   **C implementation:** [bufferevent_ratelim.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-672)
 
   Source: [bufferevent.h:832](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L832) · [bufferevent.h:838](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L838)
@@ -330,6 +365,23 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
   ```lm2
   net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The rationale is that, because of TCP/IP protocol overheads and kernel
+  behavior, if a rate-limiting group is so tight on bandwidth that you're
+  only willing to send 1 byte per tick per bufferevent, you might instead
+  want to batch up the reads and writes so that you send N bytes per
+  1/N of the bufferevents (chosen at random) each tick, so you still wind
+  up send 1 byte per tick per bufferevent on average, but you don't send
+  so many tiny packets.
+
+  The default min-share is currently 64 bytes.
+
+  Returns 0 on success, -1 on failure.
+
+  </details>
 
   **C implementation:** [bufferevent_ratelim.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-703)
 
@@ -367,6 +419,17 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
   net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that only some bufferevent types currently respect rate-limiting.
+  They are: socket-based bufferevents (normal and IOCP-based), and SSL-based
+  bufferevents.
+
+  Return 0 on success, -1 on failure.
+
+  </details>
+
   **C implementation:** [bufferevent_ratelim.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-560)
 
   Source: [bufferevent.h:796](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L796) · [bufferevent.h:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L808)
@@ -385,6 +448,25 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
   net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On input, a bufferevent does not invoke the user read callback unless
+  there is at least low watermark data in the buffer.	If the read buffer
+  is beyond the high watermark, the bufferevent stops reading from the network.
+  But be aware that bufferevent input/read buffer can overrun high watermark
+  limit (typical example is openssl bufferevent), so you should not relay in
+  this.
+
+  On output, the user write callback is invoked whenever the buffered data
+  falls below the low watermark.  Filters that write to this bufev will try
+  not to write more bytes to this buffer than the high watermark would allow,
+  except when flushing.
+
+  Sets the water marks
+
+  </details>
+
   **C implementation:** [bufferevent.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-594)
 
   Source: [bufferevent.c:589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent.c#L589) · [bufferevent.h:515](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L515)
@@ -402,6 +484,14 @@ A watermark controls when notification occurs; a rate limit controls transfer vo
   ```lm2
   net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: 'cfg' is not currently reference-counted; it is not safe to free it
+  until no bufferevent is using it.
+
+  </details>
 
   **C implementation:** [bufferevent_ratelim.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-176)
 
@@ -455,6 +545,17 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_base_set(input_base input_bufev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE that only socket bufferevents support this function.
+
+  XXXX Should non-socket bufferevents support this?
+
+  see: bufferevent_new()
+
+  </details>
+
   **C implementation:** [bufferevent_sock.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-678)
 
   Source: [bufferevent_sock.c:676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_sock.c#L676) · [bufferevent.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L256)
@@ -474,6 +575,15 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_decref(input_bufev)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Warning: make sure you know what you're doing. This is mainly used in
+  conjunction with bufferevent_incref(). This will free up all data associated
+  with a bufferevent if the reference count hits 0.
+
+  </details>
 
   **C implementation:** [bufferevent.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-799)
 
@@ -495,6 +605,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_disable(input_bufev input_event)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: bufferevent_enable()
+
+  </details>
+
   **C implementation:** [bufferevent.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-573)
 
   Source: [bufferevent.h:465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L465) · [bufferevent.h:474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L474)
@@ -514,6 +631,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_enable(input_bufev input_event)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: bufferevent_disable()
+
+  </details>
 
   **C implementation:** [bufferevent.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-482)
 
@@ -570,6 +694,14 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_free(input_bufev)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If there is pending data to write on the bufferevent, it probably won't be
+  flushed before the bufferevent is freed.
+
+  </details>
 
   **C implementation:** [bufferevent.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-806)
 
@@ -640,6 +772,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The user MUST NOT set the callback on this buffer.
+
+  </details>
 
   **C implementation:** [bufferevent.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-424)
 
@@ -745,6 +884,16 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_get_output(input_bufev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The user MUST NOT set the callback on this buffer.
+
+  When filters are being used, the filters need to be manually
+  triggered if the output buffer was manipulated.
+
+  </details>
+
   **C implementation:** [bufferevent.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-430)
 
   Source: [bufferevent.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L439) · [bufferevent.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L452)
@@ -762,6 +911,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_get_priority(input_bufev)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Only supported for socket bufferevents
+
+  </details>
 
   **C implementation:** [bufferevent.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-442)
 
@@ -798,6 +954,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: buffervent_setcb()
+
+  </details>
 
   **C implementation:** [bufferevent.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-404)
 
@@ -853,6 +1016,14 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_lock(input_bufev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For use by user programs only; internally, we should be calling
+  either bufferevent_incref_and_lock_(), or BEV_LOCK.
+
+  </details>
+
   **C implementation:** [bufferevent.c:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-1027)
 
   Source: [bufferevent.c:1024](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent.c#L1024) · [bufferevent.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L554)
@@ -873,6 +1044,37 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is deprecated.  Use bufferevent_socket_new and
+  bufferevent_set_callbacks instead.
+
+  Libevent provides an abstraction on top of the regular event callbacks.
+  This abstraction is called a buffered event.  A buffered event provides
+  input and output buffers that get filled and drained automatically.  The
+  user of a buffered event no longer deals directly with the I/O, but
+  instead is reading from input and writing to output buffers.
+
+  Once initialized, the bufferevent structure can be used repeatedly with
+  bufferevent_enable() and bufferevent_disable().
+
+  When read enabled the bufferevent will try to read from the file descriptor
+  and call the read callback.  The write callback is executed whenever the
+  output buffer is drained below the write low watermark, which is 0 by
+  default.
+
+  If multiple bases are in use, bufferevent_base_set() must be called before
+  enabling the bufferevent for the first time.
+
+  deprecated: This function is deprecated because it uses the current
+  event base, and as such can be error prone for multithreaded programs.
+  Use bufferevent_socket_new() instead.
+
+  see: bufferevent_base_set(), bufferevent_free()
+
+  </details>
 
   **C implementation:** [bufferevent_sock.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-559)
 
@@ -909,6 +1111,24 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the peer (or the network, or an attacker) closes the TCP
+  connection before closing the SSL channel, and the protocol is SSL >= v3,
+  this is a "dirty" shutdown.  If allow_dirty_shutdown is 0 (default),
+  this is reported as BEV_EVENT_ERROR.
+
+  If instead allow_dirty_shutdown=1, a dirty shutdown is reported as
+  BEV_EVENT_EOF.
+
+  (Note that if the protocol is < SSLv3, you will always receive
+  BEV_EVENT_EOF, since SSL 2 and earlier cannot distinguish a secure
+  connection close from a dirty one.  This is one reason (among many)
+  not to use SSL 2.)
+
+  </details>
 
   Source: [bufferevent_ssl.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L93) · [bufferevent_ssl.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_ssl.h#L110)
 
@@ -1014,6 +1234,15 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Only supported for socket bufferevents.
+
+  XXXX Should non-socket bufferevents support this?
+
+  </details>
+
   **C implementation:** [bufferevent_sock.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-654)
 
   Source: [bufferevent_sock.c:652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent_sock.c#L652) · [bufferevent.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L276)
@@ -1033,6 +1262,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_read(input_bufev input_data input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bufferevent_read() function is used to read data from the input buffer.
+
+  </details>
 
   **C implementation:** [bufferevent.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-470)
 
@@ -1072,6 +1308,15 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set to 0 for a reasonable default.
+
+  Return 0 on success and -1 on failure.
+
+  </details>
+
   **C implementation:** [bufferevent_ratelim.c:855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-855)
 
   Source: [bufferevent.h:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L887) · [bufferevent.h:895](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L895)
@@ -1089,6 +1334,15 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set to 0 for a reasonable default.
+
+  Return 0 on success and -1 on failure.
+
+  </details>
 
   **C implementation:** [bufferevent_ratelim.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=en#line-869)
 
@@ -1108,6 +1362,30 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A bufferevent's timeout will fire the first time that the indicated
+  amount of time has elapsed since a successful read or write operation,
+  during which the bufferevent was trying to read or write.
+
+  (In other words, if reading or writing is disabled, or if the
+  bufferevent's read or write operation has been suspended because
+  there's no data to write, or not enough bandwidth, or so on, the
+  timeout isn't active.  The timeout only becomes active when we we're
+  willing to actually read or write.)
+
+  Calling bufferevent_enable or setting a timeout for a bufferevent
+  whose timeout is already pending resets its timeout.
+
+  If the timeout elapses, the corresponding operation (EV_READ or
+  EV_WRITE) becomes disabled until you re-enable it again.  The
+  bufferevent's event callback is called with the
+  BEV_EVENT_TIMEOUT|BEV_EVENT_READING or
+  BEV_EVENT_TIMEOUT|BEV_EVENT_WRITING.
+
+  </details>
+
   **C implementation:** [bufferevent.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-506)
 
   Source: [bufferevent.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L485) · [bufferevent.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L512)
@@ -1125,6 +1403,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: bufferevent_new()
+
+  </details>
 
   **C implementation:** [bufferevent.c:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-389)
 
@@ -1162,6 +1447,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Obsolete; use bufferevent_set_timeouts
+
+  </details>
+
   **C implementation:** [bufferevent.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-533)
 
   Source: [bufferevent.c:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/bufferevent.c#L531) · [bufferevent_compat.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent_compat.h#L82)
@@ -1181,6 +1473,21 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When the connect succeeds, the eventcb will be invoked with
+  BEV_EVENT_CONNECTED set.
+
+  If the bufferevent does not already have a socket set, we allocate a new
+  socket here and make it nonblocking before we begin.
+
+  If no address is provided, we assume that the socket is already connecting,
+  and configure the bufferevent so that a BEV_EVENT_CONNECTED event will be
+  yielded when it is done connecting.
+
+  </details>
 
   **C implementation:** [bufferevent_sock.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-384)
 
@@ -1234,6 +1541,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: bufferevent_free()
+
+  </details>
+
   **C implementation:** [bufferevent_sock.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=en#line-348)
 
   Source: [bufferevent.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L176) · [bufferevent.h:190](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L190)
@@ -1268,6 +1582,15 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function will honor watermarks unless options contain
+  BEV_TRIG_IGNORE_WATERMARKS. If the options contain BEV_OPT_DEFER_CALLBACKS,
+  the callbacks are deferred.
+
+  </details>
+
   **C implementation:** [bufferevent.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-277)
 
   Source: [bufferevent.h:637](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L637) · [bufferevent.h:649](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L649)
@@ -1285,6 +1608,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the options contain BEV_OPT_DEFER_CALLBACKS, the callbacks are deferred.
+
+  </details>
 
   **C implementation:** [bufferevent.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-301)
 
@@ -1324,6 +1654,17 @@ Input and output buffers are serviced through readiness events and callbacks.
   net\event\libevent\bufferevent_write(input_bufev input_data input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The bufferevent_write() function can be used to write data to the file
+  descriptor.  The data is appended to the output buffer and written to the
+  descriptor automatically as it becomes available for writing.
+
+  see: bufferevent_write_buffer()
+
+  </details>
+
   **C implementation:** [bufferevent.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-452)
 
   Source: [bufferevent.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L372) · [bufferevent.h:386](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/bufferevent.h#L386)
@@ -1343,6 +1684,13 @@ Input and output buffers are serviced through readiness events and callbacks.
   ```lm2
   net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: bufferevent_write()
+
+  </details>
 
   **C implementation:** [bufferevent.c:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=en#line-461)
 
@@ -1378,6 +1726,13 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Adds data to an event buffer
+
+  </details>
+
   **C implementation:** [buffer.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1735)
 
   Source: [buffer.c:1732](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L1732) · [buffer.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L327)
@@ -1397,6 +1752,16 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a destructive add.  The data from one buffer moves into
+  the other buffer.  However, no unnecessary memory copies occur.
+
+  see: evbuffer_remove_buffer()
+
+  </details>
 
   **C implementation:** [buffer.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-966)
 
@@ -1418,6 +1783,17 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a non-destructive add.  The data from one buffer is copied
+  into the other buffer.  However, no unnecessary memory copies occur.
+
+  Note that buffers already containing buffer references can't be added
+  to other buffers.
+
+  </details>
+
   **C implementation:** [buffer.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1012)
 
   Source: [buffer.h:456](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L456) · [buffer.h:470](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L470)
@@ -1437,6 +1813,14 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Subsequent calls to evbuffer_add_cb() add new callbacks.  To remove this
+  callback, call evbuffer_remove_cb or evbuffer_remove_cb_entry.
+
+  </details>
 
   **C implementation:** [buffer.c:3339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3339)
 
@@ -1458,6 +1842,24 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function avoids unnecessary data copies between userland and
+  kernel.  If sendfile is available and the EVBUFFER_FLAG_DRAINS_TO_FD
+  flag is set, it uses those functions.  Otherwise, it tries to use
+  mmap (or CreateFileMapping on Windows).
+
+  The function owns the resulting file descriptor and will close it
+  when finished transferring data.
+
+  The results of using evbuffer_remove() or evbuffer_pullup() on
+  evbuffers whose data was added using this function are undefined.
+
+  For more fine-grained control, use evbuffer_add_file_segment.
+
+  </details>
+
   **C implementation:** [buffer.c:3301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3301)
 
   Source: [buffer.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L502) · [buffer.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L527)
@@ -1477,6 +1879,24 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that the offset and length parameters of this function have a
+  different meaning from those provided to evbuffer_file_segment_new: When
+  you create the segment, the offset is the offset _within the file_, and
+  the length is the length _of the segment_, whereas when you add a
+  segment to an evbuffer, the offset is _within the segment_ and the
+  length is the length of the _part of the segment you want to use.
+
+  In other words, if you have a 10 KiB file, and you create an
+  evbuffer_file_segment for it with offset 20 and length 1000, it will
+  refer to bytes 20..1019 inclusive.  If you then pass this segment to
+  evbuffer_add_file_segment and specify an offset of 20 and a length of
+  50, you will be adding bytes 40..99 inclusive.
+
+  </details>
 
   **C implementation:** [buffer.c:3199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3199)
 
@@ -1498,6 +1918,16 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calculates the number of bytes needed for an iovec structure and guarantees
+  all data will fit into a single chain. Can be used in lieu of functionality
+  which calls evbuffer_add() constantly before being used to increase
+  performance.
+
+  </details>
+
   **C implementation:** [buffer.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-635)
 
   Source: [buffer.h:1057](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1057) · [buffer.h:1071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1071)
@@ -1513,6 +1943,17 @@ Data is appended and consumed from the front; some operations use accessible reg
   **Result:** The number of bytes added if successful, or -1 if an error occurred.
 
   **Call form `evbuffer_add_printf`:** variadic arguments require a finite typed specialization
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The string is formated as printf.
+
+  ... arguments that will be passed to printf(3)
+
+  see: evutil_printf(), evbuffer_add_vprintf()
+
+  </details>
 
   **C implementation:** [buffer.c:2913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2913)
 
@@ -1533,6 +1974,15 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The memory needs to remain valid until all the added data has been
+  read.  This function keeps just a reference to the memory without
+  actually incurring the overhead of a copy.
+
+  </details>
 
   **C implementation:** [buffer.c:2926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2926)
 
@@ -1634,6 +2084,25 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Commits some of the space previously reserved with
+  evbuffer_reserve_space().  It then becomes available for reading.
+
+  This function may return an error if the pointer in the extents do
+  not match those returned from evbuffer_reserve_space, or if data
+  has been added to the buffer since the space was reserved.
+
+  If you want to commit less data than you got reserved space for,
+  modify the iov_len pointer of the appropriate extent to a smaller
+  value.  Note that you may have received more space than you
+  requested if it was available!
+
+  see: evbuffer_reserve_space()
+
+  </details>
+
   **C implementation:** [buffer.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-724)
 
   Source: [buffer.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L302) · [buffer.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L324)
@@ -1653,6 +2122,14 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If more bytes are requested than are available in the evbuffer, we
+  only extract as many bytes as were available.
+
+  </details>
 
   **C implementation:** [buffer.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1189)
 
@@ -1674,6 +2151,14 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If more bytes are requested than are available in the evbuffer, we
+  only extract as many bytes as were available.
+
+  </details>
+
   **C implementation:** [buffer.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1195)
 
   Source: [buffer.h:367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L367) · [buffer.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L380)
@@ -1691,6 +2176,14 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be used to serialize all the callbacks to a single thread
+  of execution.
+
+  </details>
 
   **C implementation:** [buffer.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-411)
 
@@ -1732,6 +2225,15 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: when locking is enabled, the lock will be held when callbacks are
+  invoked.  This could result in deadlock if you aren't careful.  Plan
+  accordingly!
+
+  </details>
+
   **C implementation:** [buffer.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-424)
 
   Source: [buffer.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L161) · [buffer.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L174)
@@ -1752,6 +2254,14 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_expand(input_buf input_datlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Expands the available space in the evbuffer to at least datlen, so that
+  appending datlen additional bytes will not require any new allocations.
+
+  </details>
+
   **C implementation:** [buffer.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2166)
 
   Source: [buffer.h:251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L251) · [buffer.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L262)
@@ -1770,6 +2280,14 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The cleanup callback will be invoked when no more references to the
+  evbuffer_file_segment exist.
+
+  </details>
+
   **C implementation:** [buffer.c:3151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3151)
 
   Source: [buffer.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L612) · [buffer.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L620)
@@ -1787,6 +2305,15 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_file_segment_free(input_seg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It is safe to call this function even if the segment has been added to
+  one or more evbuffers.  The evbuffer_file_segment will not be freed
+  until no more references to it exist.
+
+  </details>
 
   **C implementation:** [buffer.c:3160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3160)
 
@@ -1807,6 +2334,25 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function avoids unnecessary data copies between userland and
+  kernel.  Where available, it uses sendfile or splice.
+
+  The file descriptor must not be closed so long as any evbuffer is using
+  this segment.
+
+  The results of using evbuffer_remove() or evbuffer_pullup() or any other
+  function that reads bytes from an evbuffer on any evbuffer containing
+  the newly returned segment are undefined, unless you pass the
+  EVBUF_FS_DISABLE_SENDFILE flag to this function.
+
+  TODO(niels): we may want to add to automagically convert to mmap, in
+  case evbuffer_remove() or evbuffer_pullup() are being used.
+
+  </details>
 
   **C implementation:** [buffer.c:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2969)
 
@@ -1866,6 +2412,16 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_freeze(input_buf input_at_front)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the front of a buffer is frozen, operations that drain data from
+  the front of the buffer, or that prepend data to the buffer, will
+  fail until it is unfrozen.   If the back a buffer is frozen, operations
+  that append data from the buffer will fail until it is unfrozen.
+
+  </details>
+
   **C implementation:** [buffer.c:3406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3406)
 
   Source: [buffer.h:1019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1019) · [buffer.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L1034)
@@ -1898,6 +2454,16 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is useful when processing data that might be split into multiple
+  chains, or that might all be in the first chain.  Calls to
+  evbuffer_pullup() that cause reallocation and copying of data can thus be
+  avoided.
+
+  </details>
 
   **C implementation:** [buffer.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-621)
 
@@ -1981,6 +2547,19 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Pointers to the data are returned by filling the 'vec_out' array
+  with pointers to one or more extents of data inside the buffer.
+
+  The total data in the extents that you get back may be more than
+  you requested (if there is more data last extent than you asked
+  for), or less (if you do not provide enough evbuffer_iovecs, or if
+  the buffer does not have as much data as you asked to see).
+
+  </details>
+
   **C implementation:** [buffer.c:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2790)
 
   Source: [buffer.h:825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L825) · [buffer.h:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L854)
@@ -2041,6 +2620,23 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  There are two ways to use this function: you can call
+  evbuffer_ptr_set(buf, &pos, N, EVBUFFER_PTR_SET)
+  to move 'pos' to a position 'N' bytes after the start of the buffer, or
+  evbuffer_ptr_set(buf, &pos, N, EVBUFFER_PTR_ADD)
+  to move 'pos' forward by 'N' bytes.
+
+  If evbuffer_ptr is not initialized, this function can only be called
+  with EVBUFFER_PTR_SET.
+
+  An evbuffer_ptr can represent any position from the start of the buffer to
+  a position immediately after the end of the buffer.
+
+  </details>
+
   **C implementation:** [buffer.c:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2628)
 
   Source: [buffer.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L780) · [buffer.h:803](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L803)
@@ -2082,6 +2678,16 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  TODO(niels): should this function return ev_ssize_t and take ev_ssize_t
+  as howmuch?
+
+  see: evbuffer_write()
+
+  </details>
+
   **C implementation:** [buffer.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2289)
 
   Source: [buffer.c:2286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L2286) · [buffer.h:724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L724)
@@ -2101,6 +2707,18 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_readline(input_buffer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Reads a line terminated by either '\r\n', '\n\r' or '\r' or '\n'.
+  The returned buffer needs to be freed by the called.
+
+  deprecated: This function is deprecated because its behavior is not correct
+  for almost any protocol, and also because it's wholly subsumed by
+  evbuffer_readln().
+
+  </details>
 
   **C implementation:** [buffer.c:1473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1473)
 
@@ -2122,6 +2740,15 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Reads a line terminated by an EOL as determined by the evbuffer_eol_style
+  argument.  Returns a newly allocated nul-terminated string; the caller must
+  free the returned value.  The EOL is not included in the returned string.
+
+  </details>
+
   **C implementation:** [buffer.c:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1692)
 
   Source: [buffer.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L423) · [buffer.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L438)
@@ -2142,6 +2769,16 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If more bytes are requested than are available in the evbuffer, we
+  only extract as many bytes as were available.
+
+  Reads data from an event buffer and drains the bytes read
+
+  </details>
+
   **C implementation:** [buffer.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1175)
 
   Source: [buffer.c:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/buffer.c#L1173) · [buffer.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L339)
@@ -2161,6 +2798,16 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If more bytes are requested than are available in src, the src
+  buffer is drained completely.
+
+  XXXX should return ev_ssize_t
+
+  </details>
 
   **C implementation:** [buffer.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-1265)
 
@@ -2204,6 +2851,13 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Calling this function invalidates the handle.
+
+  </details>
+
   **C implementation:** [buffer.c:3354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3354)
 
   Source: [buffer.h:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L909) · [buffer.h:918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L918)
@@ -2223,6 +2877,32 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Makes space available in the last chain or chains of an evbuffer that can
+  be arbitrarily written to by a user.  The space does not become
+  available for reading until it has been committed with
+  evbuffer_commit_space().
+
+  The space is made available as one or more extents, represented by
+  an initial pointer and a length.  You can force the memory to be
+  available as only one extent.  Allowing more extents, however, makes the
+  function more efficient.
+
+  Multiple subsequent calls to this function will make the same space
+  available until evbuffer_commit_space() has been called.
+
+  It is an error to do anything that moves around the buffer's internal
+  memory structures before committing the space.
+
+  NOTE: The code currently does not ever use more than two extents.
+  This may change in future versions.
+
+  see: evbuffer_commit_space()
+
+  </details>
 
   **C implementation:** [buffer.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-671)
 
@@ -2330,6 +3010,21 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Subsequent calls to evbuffer_setcb() replace callbacks set by previous
+  calls.  Setting the callback to NULL removes any previously set callback.
+
+  deprecated: This function is deprecated because it clears all previous
+  callbacks set on the evbuffer, which can cause confusing behavior if
+  multiple parts of the code all want to add their own callbacks on a
+  buffer.  Instead, use evbuffer_add(), evbuffer_del(), and
+  evbuffer_setflags() to manage your own evbuffer callbacks without
+  interfering with callbacks set by others.
+
+  </details>
+
   **C implementation:** [buffer.c:3317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-3317)
 
   Source: [buffer_compat.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L75) · [buffer_compat.h:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer_compat.h#L96)
@@ -2388,6 +3083,15 @@ Data is appended and consumed from the front; some operations use accessible reg
   net\event\libevent\evbuffer_write(input_buffer input_fd)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The evbuffer will be drained after the bytes have been successfully written.
+
+  see: evbuffer_read()
+
+  </details>
+
   **C implementation:** [buffer.c:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2577)
 
   Source: [buffer.h:695](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L695) · [buffer.h:706](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libevent/include/event2/buffer.h#L706)
@@ -2407,6 +3111,15 @@ Data is appended and consumed from the front; some operations use accessible reg
   ```lm2
   net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The evbuffer will be drained after the bytes have been successfully written.
+
+  see: evbuffer_read()
+
+  </details>
 
   **C implementation:** [buffer.c:2529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=en#line-2529)
 

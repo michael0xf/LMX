@@ -38,6 +38,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_dc9af2074fe5918f"></a>
 ## `gb_adler32`
 
+/////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -51,10 +53,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 GB_EXTERN u32 gb_adler32 ( void const * data , isize len )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Hashing and Checksum Functions
-
 **Native result:** `u32`.
 
 **Call shape [`gb_adler32`](../hash.lm2#L554):**
@@ -62,6 +60,13 @@ Hashing and Checksum Functions
 ```lm2
 hash\gb\adler32(input_data input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Hashing and Checksum Functions
+
+</details>
 
 **Implementation in header:** [gb.h:7052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-7052)
 
@@ -114,6 +119,8 @@ Source: [gb.h:1050](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_1322e1ba75833e44"></a>
 ## `gb_affinity_init`
 
+IMPORTANT TODO(bill): This gbAffinity stuff for linux needs be improved a lot! NOTE(zangent): I have to read /proc/cpuinfo to get the number of threads per core.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -123,8 +130,6 @@ Source: [gb.h:1050](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF void gb_affinity_init ( gbAffinity * a )
 ```
-
-IMPORTANT TODO(bill): This gbAffinity stuff for linux needs be improved a lot! NOTE(zangent): I have to read /proc/cpuinfo to get the number of threads per core.
 
 **Native result:** `void`.
 
@@ -269,6 +274,8 @@ Source: [gb.h:1118](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_84885a0d3159e4fc"></a>
 ## `gb_alloc_align`
 
+Is this a decent default alignment?
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -282,8 +289,6 @@ Source: [gb.h:1118](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF void * gb_alloc_align ( gbAllocator a , isize size , isize alignment )
 ```
-
-Is this a decent default alignment?
 
 **Native result:** `void *`.
 
@@ -303,6 +308,8 @@ Source: [gb.h:1108](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_e7517c7da0606cd9"></a>
 ## `gb_alloc_copy`
 
+For gb_resize, should the use need to pass the old_size or only the new_size?
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -316,8 +323,6 @@ Source: [gb.h:1108](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF void * gb_alloc_copy ( gbAllocator a , void const * src , isize size )
 ```
-
-For gb_resize, should the use need to pass the old_size or only the new_size?
 
 **Native result:** `void *`.
 
@@ -524,6 +529,8 @@ Source: [gb.h:1171](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_9cdd0166cb081bb6"></a>
 ## `gb_arena_allocator`
 
+Allocation Types: alloc, free_all, resize
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -535,8 +542,6 @@ Source: [gb.h:1171](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF gbAllocator gb_arena_allocator ( gbArena * arena )
 ```
-
-Allocation Types: alloc, free_all, resize
 
 **Native result:** `gbAllocator`.
 
@@ -1710,6 +1715,8 @@ Source: [gb.h:910](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 <a id="method-capi_b1663dc2275477d1"></a>
 ## `gb_binary_search`
 
+Returns index or -1 if not found
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1725,8 +1732,6 @@ Source: [gb.h:910](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 ```c
 GB_DEF isize gb_binary_search ( void const * base , isize count , isize size , void const * key , gbCompareProc compare_proc )
 ```
-
-Returns index or -1 if not found
 
 **Native result:** `isize`.
 
@@ -2033,6 +2038,8 @@ Source: [gb.h:1382](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_c74dca6e262e96e0"></a>
 ## `gb_char_to_lower`
 
+/////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2045,10 +2052,6 @@ Source: [gb.h:1382](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 GB_DEF char gb_char_to_lower ( char c )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Char Functions
-
 **Native result:** `char`.
 
 **Call shape [`gb_char_to_lower`](../os.lm2#L2033):**
@@ -2056,6 +2059,13 @@ Char Functions
 ```lm2
 os\gb\char_to_lower(input_c)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Char Functions
+
+</details>
 
 **Implementation in header:** [gb.h:6003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6003)
 
@@ -2204,6 +2214,8 @@ Source: [gb.h:1759](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_2c2bc6dfc6efea98"></a>
 ## `gb_default_resize_align`
 
+Use this if you don't need a "fancy" resize allocation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2219,8 +2231,6 @@ Source: [gb.h:1759](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF void * gb_default_resize_align ( gbAllocator a , void * ptr , isize old_size , isize new_size , isize alignment )
 ```
-
-Use this if you don't need a "fancy" resize allocation
 
 **Native result:** `void *`.
 
@@ -2270,6 +2280,8 @@ Source: [gb.h:1359](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_d88fd549525bfec7"></a>
 ## `gb_dll_load`
 
+/////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2282,10 +2294,6 @@ Source: [gb.h:1359](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 GB_DEF gbDllHandle gb_dll_load ( char const * filepath )
 ```
 
-/////////////////////////////////////////////////////////////
-
-DLL Handling
-
 **Native result:** `gbDllHandle`.
 
 **Call shape [`gb_dll_load`](../os.lm2#L2092):**
@@ -2293,6 +2301,13 @@ DLL Handling
 ```lm2
 os\gb\dll_load(input_filepath)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DLL Handling
+
+</details>
 
 **Implementation in header — source variants:** [gb.h:8657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8657) · [gb.h:8665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8665)
 
@@ -2587,6 +2602,8 @@ Source: [gb.h:2022](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_3a32827dc94ed59b"></a>
 ## `gb_file_exists`
 
+Should these have different na,es as they do not take in a gbFile * ???
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2598,8 +2615,6 @@ Source: [gb.h:2022](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF b32 gb_file_exists ( char const * filepath )
 ```
-
-Should these have different na,es as they do not take in a gbFile * ???
 
 **Native result:** `b32`.
 
@@ -3595,6 +3610,8 @@ Source: [gb.h:1120](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_aef628cdfdcea739"></a>
 ## `gb_free_list_allocator`
 
+Allocation Types: alloc, free, free_all, resize
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3606,8 +3623,6 @@ Source: [gb.h:1120](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF gbAllocator gb_free_list_allocator ( gbFreeList * fl )
 ```
-
-Allocation Types: alloc, free, free_all, resize
 
 **Native result:** `gbAllocator`.
 
@@ -3721,6 +3736,8 @@ Source: [gb.h:1264](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_37586b9166e0c1d4"></a>
 ## `gb_heap_allocator`
 
+Probably use a custom heap allocator system that doesn't depend on malloc/free Base it off TCMalloc or something else? Or something entirely custom?
+
 ### Arguments
 
 No arguments.
@@ -3730,8 +3747,6 @@ No arguments.
 ```c
 GB_DEF gbAllocator gb_heap_allocator ( void )
 ```
-
-Probably use a custom heap allocator system that doesn't depend on malloc/free Base it off TCMalloc or something else? Or something entirely custom?
 
 **Native result:** `gbAllocator`.
 
@@ -3939,6 +3954,8 @@ Source: [gb_ini.h:243](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541
 <a id="method-capi_9969bf89bc7a0aef"></a>
 ## `gb_is_power_of_two`
 
+/////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3951,10 +3968,6 @@ Source: [gb_ini.h:243](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541
 GB_DEF b32 gb_is_power_of_two ( isize x )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Memory
-
 **Native result:** `b32`.
 
 **Call shape [`gb_is_power_of_two`](../os.lm2#L2360):**
@@ -3962,6 +3975,13 @@ Memory
 ```lm2
 os\gb\is_power_of_two(input_x)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Memory
+
+</details>
 
 **Implementation in header:** [gb.h:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3632)
 
@@ -4276,6 +4296,8 @@ Source: [gb.h:915](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 <a id="method-capi_ea445baed02fcc86"></a>
 ## `gb_murmur32`
 
+Default seed of 0x9747b28c NOTE(bill): I prefer using murmur64 for most hashes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4288,8 +4310,6 @@ Source: [gb.h:915](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 ```c
 GB_EXTERN u32 gb_murmur32 ( void const * data , isize len )
 ```
-
-Default seed of 0x9747b28c NOTE(bill): I prefer using murmur64 for most hashes
 
 **Native result:** `u32`.
 
@@ -4783,6 +4803,8 @@ Source: [gb.h:2508](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_0dcd4905f95fa95e"></a>
 ## `gb_platform_get_clipboard_text`
 
+Handle UTF-8
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4795,8 +4817,6 @@ Source: [gb.h:2508](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF char * gb_platform_get_clipboard_text ( gbPlatform * p , gbAllocator a )
 ```
-
-Handle UTF-8
 
 **Native result:** `char *`.
 
@@ -4874,6 +4894,8 @@ Source: [gb.h:2522](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_e1e5e145624e3aff"></a>
 ## `gb_platform_init_with_opengl`
 
+OpenGL Rendering
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4894,8 +4916,6 @@ Source: [gb.h:2522](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 GB_DEF b32 gb_platform_init_with_opengl ( gbPlatform * p , char const * window_title , i32 width , i32 height , u32 window_flags , i32 major , i32 minor , b32 core , b32 compatible )
 ```
 
-OpenGL Rendering
-
 **Native result:** `b32`.
 
 **Call shape [`gb_platform_init_with_opengl`](../os.lm2#L2681):**
@@ -4914,6 +4934,8 @@ Source: [gb.h:2505](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_299576d7081d5a85"></a>
 ## `gb_platform_init_with_software`
 
+Software rendering
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4929,8 +4951,6 @@ Source: [gb.h:2505](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF b32 gb_platform_init_with_software ( gbPlatform * p , char const * window_title , i32 width , i32 height , u32 window_flags )
 ```
-
-Software rendering
 
 **Native result:** `b32`.
 
@@ -4978,6 +4998,8 @@ Source: [gb.h:2520](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_7b3588b522889912"></a>
 ## `gb_platform_set_clipboard_text`
 
+Handle UTF-8
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4988,8 +5010,6 @@ Source: [gb.h:2520](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF void gb_platform_set_clipboard_text ( gbPlatform * p , char const * str )
 ```
-
-Handle UTF-8
 
 **Native result:** `void`.
 
@@ -5425,6 +5445,8 @@ Source: [gb.h:806](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 <a id="method-capi_2e7399b32ed5df54"></a>
 ## `gb_pool_allocator`
 
+Allocation Types: alloc, free
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5436,8 +5458,6 @@ Source: [gb.h:806](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d508
 ```c
 GB_DEF gbAllocator gb_pool_allocator ( gbPool * pool )
 ```
-
-Allocation Types: alloc, free
 
 **Native result:** `gbAllocator`.
 
@@ -5582,6 +5602,8 @@ Source: [gb.h:1211](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_fe8b9f640540bb87"></a>
 ## `gb_printf`
 
+/////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5597,13 +5619,16 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 GB_DEF isize gb_printf ( char const * fmt , ... ) GB_PRINTF_ARGS ( 1 )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Printing
-
 **Native result:** `isize`.
 
 **Call form `gb_printf`:** variadic arguments require a finite typed specialization
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Printing
+
+</details>
 
 **Implementation in header:** [gb.h:8188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8188)
 
@@ -5953,6 +5978,8 @@ Source: [gb.h:2139](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_f6763c5bd52734f8"></a>
 ## `gb_random_init`
 
+Generates from numerous sources to produce a decent pseudo-random seed
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5962,8 +5989,6 @@ Source: [gb.h:2139](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF void gb_random_init ( gbRandom * r )
 ```
-
-Generates from numerous sources to produce a decent pseudo-random seed
 
 **Native result:** `void`.
 
@@ -6079,6 +6104,8 @@ Source: [gb.h:2142](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_7dd6c36530deb284"></a>
 ## `gb_rdtsc`
 
+/////////////////////////////////////////////////////////////
+
 ### Arguments
 
 No arguments.
@@ -6089,10 +6116,6 @@ No arguments.
 GB_DEF u64 gb_rdtsc ( void )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Time
-
 **Native result:** `u64`.
 
 **Call shape [`gb_rdtsc`](../os.lm2#L2811):**
@@ -6100,6 +6123,13 @@ Time
 ```lm2
 os\gb\rdtsc()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Time
+
+</details>
 
 **Implementation in header — source variants:** [gb.h:8683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8683) · [gb.h:8685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8685) · [gb.h:8691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8691) · [gb.h:8697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8697)
 
@@ -6208,6 +6238,8 @@ Source: [gb.h:1344](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_9ae8f54c876bbf9a"></a>
 ## `gb_scratch_allocator`
 
+Allocation Types: alloc, free, free_all, resize
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6219,8 +6251,6 @@ Source: [gb.h:1344](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF gbAllocator gb_scratch_allocator ( gbScratchMemory * s )
 ```
-
-Allocation Types: alloc, free, free_all, resize
 
 **Native result:** `gbAllocator`.
 
@@ -6681,6 +6711,8 @@ Source: [gb.h:2096](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_3010a1a4b04d877e"></a>
 ## `gb_sort`
 
+Better sorting algorithms NOTE(bill): Uses quick sort for large arrays but insertion sort for small
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6693,8 +6725,6 @@ Source: [gb.h:2096](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF void gb_sort ( void * base , isize count , isize size , gbCompareProc compare_proc )
 ```
-
-Better sorting algorithms NOTE(bill): Uses quick sort for large arrays but insertion sort for small
 
 **Native result:** `void`.
 
@@ -6903,6 +6933,8 @@ Source: [gb.h:1389](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_ae75548ca9d4ef6b"></a>
 ## `gb_str_to_lower`
 
+ASCII only
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6912,8 +6944,6 @@ Source: [gb.h:1389](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF void gb_str_to_lower ( char * str )
 ```
-
-ASCII only
 
 **Native result:** `void`.
 
@@ -6933,6 +6963,8 @@ Source: [gb.h:1362](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_33bbfba2dc5ca20f"></a>
 ## `gb_str_to_u64`
 
+Make better
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6946,8 +6978,6 @@ Source: [gb.h:1362](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 ```c
 GB_DEF u64 gb_str_to_u64 ( char const * str , char * * end_ptr , i32 base )
 ```
-
-Make better
 
 **Native result:** `u64`.
 
@@ -8647,6 +8677,8 @@ Source: [gb.h:1415](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_842915c2c0b900ee"></a>
 ## `gb_utf8_strlen`
 
+/////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8659,12 +8691,6 @@ Source: [gb.h:1415](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 GB_DEF isize gb_utf8_strlen ( u8 const * str )
 ```
 
-/////////////////////////////////////////////////////////////
-
-UTF-8 Handling
-
-NOTE(bill): Does not check if utf-8 string is valid
-
 **Native result:** `isize`.
 
 **Call shape [`gb_utf8_strlen`](../text.lm2#L10023):**
@@ -8672,6 +8698,15 @@ NOTE(bill): Does not check if utf-8 string is valid
 ```lm2
 text\unicode\gb\utf8_strlen(input_str)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+UTF-8 Handling
+
+NOTE(bill): Does not check if utf-8 string is valid
+
+</details>
 
 **Implementation in header:** [gb.h:6115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6115)
 
@@ -8714,6 +8749,8 @@ Source: [gb.h:1404](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_06ef0a0dbb1f479c"></a>
 ## `gb_utf8_to_ucs2`
 
+/////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8728,10 +8765,6 @@ Source: [gb.h:1404](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 GB_DEF u16 * gb_utf8_to_ucs2 ( u16 * buffer , isize len , u8 const * str )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Windows UTF-8 Handling
-
 **Native result:** `u16 *`.
 
 **Call shape [`gb_utf8_to_ucs2`](../text.lm2#L9963):**
@@ -8739,6 +8772,13 @@ Windows UTF-8 Handling
 ```lm2
 text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Windows UTF-8 Handling
+
+</details>
 
 **Implementation in header:** [gb.h:6746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6746)
 
@@ -8930,6 +8970,8 @@ Source: [gb.h:2496](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_513f092ec8b81038"></a>
 ## `gb_virtual_memory`
 
+/////////////////////////////////////////////////////////////
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8943,10 +8985,6 @@ Source: [gb.h:2496](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 GB_DEF gbVirtualMemory gb_virtual_memory ( void * data , isize size )
 ```
 
-/////////////////////////////////////////////////////////////
-
-Virtual Memory
-
 **Native result:** `gbVirtualMemory`.
 
 **Call shape [`gb_virtual_memory`](../os.lm2#L5031):**
@@ -8954,6 +8992,13 @@ Virtual Memory
 ```lm2
 os\memory\gb\virtual_memory(input_data input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Virtual Memory
+
+</details>
 
 **Implementation in header:** [gb.h:5181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5181)
 
@@ -9144,6 +9189,8 @@ Source: [gb.h:2149](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d50
 <a id="method-capi_b8d5d5bcb3d52dc2"></a>
 ## `gb_yield_thread`
 
+Fences
+
 ### Arguments
 
 No arguments.
@@ -9151,8 +9198,6 @@ No arguments.
 ```c
 GB_DEF void gb_yield_thread ( void )
 ```
-
-Fences
 
 **Native result:** `void`.
 

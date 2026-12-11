@@ -40,6 +40,8 @@ ImageElements:
 <a id="method-capi_57e713cb0d2363b0"></a>
 ## `Activation`
 
+Активация
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -51,8 +53,6 @@ ImageElements:
 ```c
 nnom_layer_t * Activation ( nnom_activation_t * act )
 ```
-
-Активация
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -194,6 +194,8 @@ ml\nnom\BaseLayer()
 <a id="method-capi_cd38bc96115c1273"></a>
 ## `Concat`
 
+Для method concate требуется более одного входного модуля. дополнительный вход будет выделен в model.merge()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -205,8 +207,6 @@ ml\nnom\BaseLayer()
 ```c
 nnom_layer_t * Concat ( int8_t axis )
 ```
-
-Для method concate требуется более одного входного модуля. дополнительный вход будет выделен в model.merge()
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -238,6 +238,8 @@ int: hasAddress address != 0
 <a id="method-capi_d1bac98886729aeb"></a>
 ## `Conv2D`
 
+-- NN Конструкторы -- conv2d
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -256,10 +258,6 @@ int: hasAddress address != 0
 nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
 ```
 
--- NN Конструкторы -- conv2d
-
-Множитель Conv2D (выходной/входной канал), форма ядра, форма stride, структура веса, структура смещения
-
 **Нативный результат:** `nnom_layer_t *`.
 
 **Форма вызова [`Conv2D`](../ml.lm2#L6148):**
@@ -267,6 +265,13 @@ nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s
 ```lm2
 ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Множитель Conv2D (выходной/входной канал), форма ядра, форма stride, структура веса, структура смещения
+
+</details>
 
 **Реализация C:** [nnom_conv2d.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-108)
 
@@ -277,6 +282,8 @@ ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w inpu
 
 <a id="method-capi_d017fa14440f2d0e"></a>
 ## `Conv2DTrans`
+
+deconv2d
 
 ### Аргументы
 
@@ -296,8 +303,6 @@ ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w inpu
 nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
 ```
 
-deconv2d
-
 **Нативный результат:** `nnom_layer_t *`.
 
 **Форма вызова [`Conv2DTrans`](../ml.lm2#L6160):**
@@ -316,6 +321,8 @@ ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w
 <a id="method-capi_774afaf17e7441c2"></a>
 ## `Cropping`
 
+Слой обрезки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -327,8 +334,6 @@ ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w
 ```c
 nnom_layer_t * Cropping ( nnom_border_t pad )
 ```
-
-Слой обрезки
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -348,6 +353,8 @@ ml\nnom\Cropping(input_pad)
 <a id="method-capi_84f445aaa4dd0370"></a>
 ## `DW_Conv2D`
 
+depthwise_convolution
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -365,8 +372,6 @@ ml\nnom\Cropping(input_pad)
 ```c
 nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_3d_shape_t d , nnom_padding_t pad_type , const nnom_weight_t * w , const nnom_bias_t * b )
 ```
-
-depthwise_convolution
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -386,6 +391,8 @@ ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_
 <a id="method-capi_b5a683238367e985"></a>
 ## `Dense`
 
+полностью связный, плотный
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -399,8 +406,6 @@ ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_
 ```c
 nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom_bias_t * b )
 ```
-
-полностью связный, плотный
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -532,6 +537,8 @@ ml\nnom\GlobalSumPool()
 <a id="method-capi_b3305d4318f040dc"></a>
 ## `Input`
 
+API слоев ****** (сводка по файлам каждого отдельного слоя)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -545,10 +552,6 @@ ml\nnom\GlobalSumPool()
 nnom_layer_t * Input ( nnom_3d_shape_t input_shape , void * p_buf )
 ```
 
-API слоев ****** (сводка по файлам каждого отдельного слоя)
-
-ввод/вывод
-
 **Нативный результат:** `nnom_layer_t *`.
 
 **Форма вызова [`Input`](../ml.lm2#L4530):**
@@ -556,6 +559,13 @@ API слоев ****** (сводка по файлам каждого отдел�
 ```lm2
 ml\nnom\Input(input_input_shape input_p_buf)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+ввод/вывод
+
+</details>
 
 **Реализация C:** [nnom_input.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=ru#line-73)
 
@@ -566,6 +576,8 @@ ml\nnom\Input(input_input_shape input_p_buf)
 
 <a id="method-capi_777da4b86c1089c7"></a>
 ## `Lambda`
+
+Лямбда-слои
 
 ### Аргументы
 
@@ -582,10 +594,6 @@ ml\nnom\Input(input_input_shape input_p_buf)
 nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status_t ( * build ) ( nnom_layer_t * ) , nnom_status_t ( * free ) ( nnom_layer_t * ) , void * parameters )
 ```
 
-Лямбда-слои
-
-TODO: расширено до нескольких слоев IO.
-
 **Нативный результат:** `nnom_layer_t *`.
 
 **Форма вызова [`Lambda`](../ml.lm2#L4386):**
@@ -593,6 +601,13 @@ TODO: расширено до нескольких слоев IO.
 ```lm2
 ml\nnom\Lambda(input_run input_build input_free input_parameters)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+TODO: расширено до нескольких слоев IO.
+
+</details>
 
 **Реализация C:** [nnom_lambda.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=ru#line-35)
 
@@ -634,6 +649,8 @@ ml\nnom\LeakyReLU(input_alpha)
 <a id="method-capi_e883d751f3e36176"></a>
 ## `MaxPool`
 
+Объединение
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -647,8 +664,6 @@ ml\nnom\LeakyReLU(input_alpha)
 ```c
 nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t pad_type )
 ```
-
-Объединение
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -907,6 +922,8 @@ ml\nnom\TanH(input_dec_bit)
 <a id="method-capi_26eaaf041b5be505"></a>
 ## `UpSample`
 
+отступы, обрезка, повышение разрешения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -919,10 +936,6 @@ ml\nnom\TanH(input_dec_bit)
 nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
 ```
 
-отступы, обрезка, повышение разрешения
-
-верхний слой выборки
-
 **Нативный результат:** `nnom_layer_t *`.
 
 **Форма вызова [`UpSample`](../ml.lm2#L6242):**
@@ -930,6 +943,13 @@ nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
 ```lm2
 ml\nnom\UpSample(input_kernel)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+верхний слой выборки
+
+</details>
 
 **Реализация C:** [nnom_upsample.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-31)
 
@@ -940,6 +960,8 @@ ml\nnom\UpSample(input_kernel)
 
 <a id="method-capi_40274caf359f8e2e"></a>
 ## `ZeroPadding`
+
+Нулевой слой заполнения
 
 ### Аргументы
 
@@ -952,8 +974,6 @@ ml\nnom\UpSample(input_kernel)
 ```c
 nnom_layer_t * ZeroPadding ( nnom_border_t pad )
 ```
-
-Нулевой слой заполнения
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -1005,6 +1025,8 @@ ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 <a id="method-capi_3df1ce437298ca0d"></a>
 ## `act_delete`
 
+активация удаление
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1014,8 +1036,6 @@ ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 ```c
 void act_delete ( nnom_activation_t * act )
 ```
-
-активация удаление
 
 **Нативный результат:** `void`.
 
@@ -1035,6 +1055,8 @@ ml\nnom\act_delete(input_act)
 <a id="method-capi_3a6ee1d1e020d8f3"></a>
 ## `act_get_dec_bit`
 
+утилиты
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1047,10 +1069,6 @@ ml\nnom\act_delete(input_act)
 ```c
 int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
 ```
-
-утилиты
-
-вернуть десятичный bit, если активация изменит format q слоя.
 
 **Нативный результат:** `int32_t`.
 
@@ -1071,6 +1089,13 @@ int: matches observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+вернуть десятичный bit, если активация изменит format q слоя.
+
+</details>
 
 **Реализация C:** [nnom_activation.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-364)
 
@@ -1172,6 +1197,8 @@ ml\nnom\act_leaky_relu(input_alpha)
 <a id="method-capi_50ec4b260ac8d5fc"></a>
 ## `act_relu`
 
+API активации Softmax не считается активацией в NNoM, Softmax находится на уровне API.
+
 ### Аргументы
 
 Без аргументов.
@@ -1181,8 +1208,6 @@ ml\nnom\act_leaky_relu(input_alpha)
 ```c
 nnom_activation_t * act_relu ( void )
 ```
-
-API активации Softmax не считается активацией в NNoM, Softmax находится на уровне API.
 
 **Нативный результат:** `nnom_activation_t *`.
 
@@ -1262,6 +1287,8 @@ ml\nnom\act_tanh(input_dec_bit)
 <a id="method-capi_13f3e328c1d7bf1b"></a>
 ## `act_tensor_run`
 
+прямой API на тензоре
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1275,10 +1302,6 @@ ml\nnom\act_tanh(input_dec_bit)
 nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor )
 ```
 
-прямой API на тензоре
-
-прямой API для запуска активации тензора
-
 **Нативный результат:** `nnom_status_t`.
 
 **Форма вызова [`act_tensor_run`](../ml.lm2#L5625):**
@@ -1286,6 +1309,13 @@ nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor 
 ```lm2
 ml\nnom\act_tensor_run(input_act input_tensor)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+прямой API для запуска активации тензора
+
+</details>
 
 **Реализация C:** [nnom_activation.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-383)
 
@@ -1296,6 +1326,8 @@ ml\nnom\act_tensor_run(input_act input_tensor)
 
 <a id="method-capi_b56458dbcd3aa42c"></a>
 ## `activation_free`
+
+активация принимает instance действия, который создается. поэтому он должен быть бесплатным при удалении активации. это callback в Layer->free
 
 ### Аргументы
 
@@ -1308,8 +1340,6 @@ ml\nnom\act_tensor_run(input_act input_tensor)
 ```c
 nnom_status_t activation_free ( nnom_layer_t * layer )
 ```
-
-активация принимает instance действия, который создается. поэтому он должен быть бесплатным при удалении активации. это callback в Layer->free
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -1341,6 +1371,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_914f42324f2871c1"></a>
 ## `activation_run`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1352,8 +1384,6 @@ int: matched observed = expectedStatus
 ```c
 nnom_status_t activation_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -1403,6 +1433,8 @@ ml\nnom\add_run(input_layer)
 <a id="method-capi_198fe1634901afc1"></a>
 ## `add_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1414,8 +1446,6 @@ ml\nnom\add_run(input_layer)
 ```c
 nnom_layer_t * add_s ( const nnom_matrix_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -1507,6 +1537,8 @@ ml\nnom\avgpool_run(input_layer)
 <a id="method-capi_a7f1d37a6e29cf51"></a>
 ## `avgpool_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1518,8 +1550,6 @@ ml\nnom\avgpool_run(input_layer)
 ```c
 nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -1539,6 +1569,8 @@ ml\nnom\avgpool_s(input_config)
 <a id="method-capi_700b76a322c16251"></a>
 ## `avgpooling_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1550,8 +1582,6 @@ ml\nnom\avgpool_s(input_config)
 ```c
 nnom_status_t avgpooling_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -1565,6 +1595,8 @@ method
 <a id="method-capi_85e99524301a214e"></a>
 ## `baselayer_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1577,10 +1609,6 @@ method
 nnom_layer_t * baselayer_s ( const nnom_layer_config_t * config )
 ```
 
-API
-
-этот слой копирует входные данные на выходные
-
 **Нативный результат:** `nnom_layer_t *`.
 
 **Форма вызова [`baselayer_s`](../ml.lm2#L6622):**
@@ -1588,6 +1616,13 @@ API
 ```lm2
 ml\nnom\baselayer_s(input_config)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+этот слой копирует входные данные на выходные
+
+</details>
 
 **Реализация C:** [nnom_baselayer.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-24)
 
@@ -1632,6 +1667,8 @@ ml\nnom\border(input_top input_bottom input_left input_right)
 <a id="method-capi_b59815fbe3f89038"></a>
 ## `check_model_version`
 
+проверить версию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1643,8 +1680,6 @@ ml\nnom\border(input_top input_bottom input_left input_right)
 ```c
 nnom_status_t check_model_version ( unsigned long model_version )
 ```
-
-проверить версию
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -1676,6 +1711,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_53abb74e81bf1a55"></a>
 ## `chw2hwc_q7`
 
+(устарело) изменить format с CHW на HWC форму данных, входные данные, выходные данные
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1687,8 +1724,6 @@ int: matched observed = expectedStatus
 ```c
 void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 ```
-
-(устарело) изменить format с CHW на HWC форму данных, входные данные, выходные данные
 
 **Нативный результат:** `void`.
 
@@ -1708,6 +1743,8 @@ ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
 <a id="method-capi_4e8eafbeb45ef2ef"></a>
 ## `concat_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1719,8 +1756,6 @@ ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
 ```c
 nnom_status_t concat_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -1770,6 +1805,8 @@ ml\nnom\concat_run(input_layer)
 <a id="method-capi_ad8643fc0145c62b"></a>
 ## `concat_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1781,8 +1818,6 @@ ml\nnom\concat_run(input_layer)
 ```c
 nnom_layer_t * concat_s ( const nnom_concat_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -1874,6 +1909,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_a93424a245a88ca6"></a>
 ## `conv2d_run`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1885,8 +1922,6 @@ int: matched observed = expectedStatus
 ```c
 nnom_status_t conv2d_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -1906,6 +1941,8 @@ ml\nnom\conv2d_run(input_layer)
 <a id="method-capi_0d261bbe71c3ffac"></a>
 ## `conv2d_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1917,10 +1954,6 @@ ml\nnom\conv2d_run(input_layer)
 ```c
 nnom_layer_t * conv2d_s ( const nnom_conv2d_config_t * config )
 ```
-
-API
-
-машинно-дружественный API с суффиксом _s для структурированной конфигурации.
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -1941,6 +1974,13 @@ int: hasAddress address != 0
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+машинно-дружественный API с суффиксом _s для структурированной конфигурации.
+
+</details>
 
 **Реализация C:** [nnom_conv2d.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-29)
 
@@ -1982,6 +2022,8 @@ ml\nnom\conv2d_trans_build(input_layer)
 <a id="method-capi_5c9a262844cf3f2e"></a>
 ## `conv2d_trans_run`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1993,8 +2035,6 @@ ml\nnom\conv2d_trans_build(input_layer)
 ```c
 nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -2014,6 +2054,8 @@ ml\nnom\conv2d_trans_run(input_layer)
 <a id="method-capi_9bd9e56452ec791a"></a>
 ## `conv2d_trans_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2025,8 +2067,6 @@ ml\nnom\conv2d_trans_run(input_layer)
 ```c
 nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -2046,6 +2086,8 @@ ml\nnom\conv2d_trans_s(input_config)
 <a id="method-capi_032f6e5c78f77aff"></a>
 ## `conv_output_length`
 
+утилиты
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2061,11 +2103,6 @@ ml\nnom\conv2d_trans_s(input_config)
 ```c
 uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
 ```
-
-утилиты
-
-реализация кераса.
-источник: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L85
 
 **Нативный результат:** `uint32_t`.
 
@@ -2087,6 +2124,14 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+реализация кераса.
+источник: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L85
+
+</details>
+
 **Реализация C:** [nnom_conv2d.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-183)
 
 Источник: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L181) · [nnom_conv2d.h:71](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L71) · [nnom_conv2d.h:72](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L72)
@@ -2096,6 +2141,8 @@ int: atLeast16 measured >= 16
 
 <a id="method-capi_5effbaa04c5f3e97"></a>
 ## `conv_trans_output_length`
+
+утилиты
 
 ### Аргументы
 
@@ -2113,11 +2160,6 @@ int: atLeast16 measured >= 16
 uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size , nnom_padding_t padding , uint32_t stride , uint32_t dilation )
 ```
 
-утилиты
-
-утилиты, method кераса https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L114
-https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b56c315/tensorflow/python/layers/utils.py#L156
-
 **Нативный результат:** `uint32_t`.
 
 **Форма вызова [`conv_trans_output_length`](../ml.lm2#L6211):**
@@ -2125,6 +2167,14 @@ https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b
 ```lm2
 ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+утилиты, method кераса https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L114
+https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b56c315/tensorflow/python/layers/utils.py#L156
+
+</details>
 
 **Реализация C:** [nnom_conv2d_trans.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-52)
 
@@ -2135,6 +2185,8 @@ ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padd
 
 <a id="method-capi_15131f2ec5ae3064"></a>
 ## `cropping_build`
+
+method
 
 ### Аргументы
 
@@ -2147,8 +2199,6 @@ ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padd
 ```c
 nnom_status_t cropping_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -2198,6 +2248,8 @@ ml\nnom\cropping_run(input_layer)
 <a id="method-capi_ab820ce61400cb08"></a>
 ## `cropping_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2209,8 +2261,6 @@ ml\nnom\cropping_run(input_layer)
 ```c
 nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -2230,6 +2280,8 @@ ml\nnom\cropping_s(input_config)
 <a id="method-capi_ec892534d84d7f2d"></a>
 ## `default_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2242,11 +2294,6 @@ ml\nnom\cropping_s(input_config)
 nnom_status_t default_build ( nnom_layer_t * layer )
 ```
 
-method
-
-это вызов, пока форма вывода не определена.
-это установит выходную форму так же, как и входную форму, и установит только основной IO, его, конечно, нельзя использовать в качестве первого слоя...
-
 **Нативный результат:** `nnom_status_t`.
 
 **Форма вызова [`default_build`](../ml.lm2#L6884):**
@@ -2254,6 +2301,14 @@ method
 ```lm2
 ml\nnom\default_build(input_layer)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+это вызов, пока форма вывода не определена.
+это установит выходную форму так же, как и входную форму, и установит только основной IO, его, конечно, нельзя использовать в качестве первого слоя...
+
+</details>
 
 **Реализация C:** [nnom_baselayer.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-64)
 
@@ -2264,6 +2319,8 @@ ml\nnom\default_build(input_layer)
 
 <a id="method-capi_ed2c8d1a532ba749"></a>
 ## `default_run`
+
+просто скопируйте ввод в вывод
 
 ### Аргументы
 
@@ -2276,8 +2333,6 @@ ml\nnom\default_build(input_layer)
 ```c
 nnom_status_t default_run ( nnom_layer_t * layer )
 ```
-
-просто скопируйте ввод в вывод
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -2355,6 +2410,8 @@ ml\nnom\dense_build(input_layer)
 <a id="method-capi_20b4e6c59593f34b"></a>
 ## `dense_free`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2366,8 +2423,6 @@ ml\nnom\dense_build(input_layer)
 ```c
 nnom_status_t dense_free ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -2429,6 +2484,8 @@ ml\nnom\dense_run(input_layer)
 <a id="method-capi_17718a848611767f"></a>
 ## `dense_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2440,8 +2497,6 @@ ml\nnom\dense_run(input_layer)
 ```c
 nnom_layer_t * dense_s ( const nnom_dense_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -2492,6 +2547,8 @@ ml\nnom\dilation(input_h input_w)
 <a id="method-capi_6b140c4bff2eac4a"></a>
 ## `dw_conv2d_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2503,8 +2560,6 @@ ml\nnom\dilation(input_h input_w)
 ```c
 nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -2554,6 +2609,8 @@ ml\nnom\dw_conv2d_run(input_layer)
 <a id="method-capi_107c8e98a8918a2e"></a>
 ## `dw_conv2d_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2565,8 +2622,6 @@ ml\nnom\dw_conv2d_run(input_layer)
 ```c
 nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -2586,6 +2641,8 @@ ml\nnom\dw_conv2d_s(input_config)
 <a id="method-capi_ec8152a0fb950fe3"></a>
 ## `flatten_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2597,8 +2654,6 @@ ml\nnom\dw_conv2d_s(input_config)
 ```c
 nnom_status_t flatten_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -2648,6 +2703,8 @@ ml\nnom\flatten_run(input_layer)
 <a id="method-capi_8fd626948dd258df"></a>
 ## `flatten_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2659,8 +2716,6 @@ ml\nnom\flatten_run(input_layer)
 ```c
 nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -2710,6 +2765,8 @@ ml\nnom\global_avgpool_s(input_config)
 <a id="method-capi_d037d947e3ca8563"></a>
 ## `global_maxpool_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2721,8 +2778,6 @@ ml\nnom\global_avgpool_s(input_config)
 ```c
 nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -2742,6 +2797,8 @@ ml\nnom\global_maxpool_s(input_config)
 <a id="method-capi_905a1895b075a791"></a>
 ## `global_pool_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2753,8 +2810,6 @@ ml\nnom\global_maxpool_s(input_config)
 ```c
 nnom_status_t global_pool_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -2804,6 +2859,8 @@ ml\nnom\global_sumpool_s(input_config)
 <a id="method-capi_cead04f548dd7a16"></a>
 ## `gru_cell_build`
 
+buffer состояния и форма вычислительного buffer ячейки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2815,8 +2872,6 @@ ml\nnom\global_sumpool_s(input_config)
 ```c
 nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )
 ```
-
-buffer состояния и форма вычислительного buffer ячейки
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -2896,6 +2951,8 @@ ml\nnom\gru_cell_run(input_cell)
 <a id="method-capi_2b8e9b65e34516af"></a>
 ## `gru_cell_s`
 
+грю
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2907,8 +2964,6 @@ ml\nnom\gru_cell_run(input_cell)
 ```c
 nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
 ```
-
-грю
 
 **Нативный результат:** `nnom_rnn_cell_t *`.
 
@@ -2940,6 +2995,8 @@ int: hasAddress address != 0
 <a id="method-capi_2509e8fcef52db6d"></a>
 ## `hwc2chw_q7`
 
+устарел.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2952,10 +3009,6 @@ int: hasAddress address != 0
 void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 ```
 
-устарел.
-
-(устарело в версии tensor_hwc2chw) изменить format с CHW на HWC форму данных, входные данные, выходные данные
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`hwc2chw_q7`](../ml.lm2#L4563):**
@@ -2963,6 +3016,13 @@ void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 ```lm2
 ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+(устарело в версии tensor_hwc2chw) изменить format с CHW на HWC форму данных, входные данные, выходные данные
+
+</details>
 
 **Реализация C:** [nnom_tensor.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-210)
 
@@ -2973,6 +3033,8 @@ ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
 
 <a id="method-capi_eada87de9c55a63c"></a>
 ## `input_build`
+
+method
 
 ### Аргументы
 
@@ -2985,8 +3047,6 @@ ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
 ```c
 nnom_status_t input_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -3006,6 +3066,8 @@ ml\nnom\input_build(input_layer)
 <a id="method-capi_365637df43c4e0d0"></a>
 ## `input_run`
 
+бежать
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3017,8 +3079,6 @@ ml\nnom\input_build(input_layer)
 ```c
 nnom_status_t input_run ( nnom_layer_t * layer )
 ```
-
-бежать
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -3038,6 +3098,8 @@ ml\nnom\input_run(input_layer)
 <a id="method-capi_797ff6c24f1b6fac"></a>
 ## `input_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3049,8 +3111,6 @@ ml\nnom\input_run(input_layer)
 ```c
 nnom_layer_t * input_s ( const nnom_io_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -3070,6 +3130,8 @@ ml\nnom\input_s(input_config)
 <a id="method-capi_bb2833491776c71f"></a>
 ## `io_add_aux`
 
+эта function предназначена для добавления нового IO к текущему инициированному входу IO, целевому IO, к выходу которого будет добавлен новый IO, новому IO.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3081,8 +3143,6 @@ ml\nnom\input_s(input_config)
 ```c
 nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
 ```
-
-эта function предназначена для добавления нового IO к текущему инициированному входу IO, целевому IO, к выходу которого будет добавлен новый IO, новому IO.
 
 **Нативный результат:** `nnom_layer_io_t *`.
 
@@ -3102,6 +3162,8 @@ ml\nnom\io_add_aux(input_targeted_io)
 <a id="method-capi_5b1bb39781799f1d"></a>
 ## `io_init`
 
+эту function необходимо использовать при назначении ввода-вывода для слоя. потому что io должен знать, кто его владелец.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3114,8 +3176,6 @@ ml\nnom\io_add_aux(input_targeted_io)
 ```c
 nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
 ```
-
-эту function необходимо использовать при назначении ввода-вывода для слоя. потому что io должен знать, кто его владелец.
 
 **Нативный результат:** `nnom_layer_io_t *`.
 
@@ -3166,6 +3226,8 @@ ml\nnom\kernel(input_h input_w)
 <a id="method-capi_e6e93ebbba0b6e9a"></a>
 ## `local_1_minor_z_q15`
 
+у = 1 - х
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3178,8 +3240,6 @@ ml\nnom\kernel(input_h input_w)
 ```c
 void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32_t size )
 ```
-
-у = 1 - х
 
 **Нативный результат:** `void`.
 
@@ -3199,6 +3259,8 @@ ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
 <a id="method-capi_35ce1457cd6db1f8"></a>
 ## `local_add_q15`
 
+добавить
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3212,8 +3274,6 @@ ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
 ```c
 void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-добавить
 
 **Нативный результат:** `void`.
 
@@ -3233,6 +3293,8 @@ ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 <a id="method-capi_25f0f68781d0f970"></a>
 ## `local_add_q7`
 
+добавить
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3246,8 +3308,6 @@ ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 ```c
 void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-добавить
 
 **Нативный результат:** `void`.
 
@@ -3267,6 +3327,8 @@ ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 <a id="method-capi_5662552879bc013e"></a>
 ## `local_adv_relu_q15`
 
+альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3280,8 +3342,6 @@ ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 ```c
 void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t threshold , uint32_t size )
 ```
-
-альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
 **Нативный результат:** `void`.
 
@@ -3301,6 +3361,8 @@ ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_thres
 <a id="method-capi_d6b156f6fa4bf2d5"></a>
 ## `local_adv_relu_q7`
 
+альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3314,8 +3376,6 @@ ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_thres
 ```c
 void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , uint32_t size )
 ```
-
-альфа в format q7 с dec_bit=7 max и порогом имеет тот же format Q с активацией
 
 **Нативный результат:** `void`.
 
@@ -3461,6 +3521,8 @@ ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 <a id="method-capi_fa7b98d5cce8863b"></a>
 ## `local_avepool_q7_HWC`
 
+Приведенные ниже function/таблицы частично изменены из CMSIS-NN lib https://github.com/ARM-software/CMSIS_5.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3484,8 +3546,6 @@ ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 ```c
 void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , const uint16_t output_shift , q7_t * bufferA , q7_t * Im_out )
 ```
-
-Приведенные ниже function/таблицы частично изменены из CMSIS-NN lib https://github.com/ARM-software/CMSIS_5.
 
 **Нативный результат:** `void`.
 
@@ -4254,6 +4314,8 @@ ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out
 <a id="method-capi_0066e4d819140266"></a>
 ## `local_dot_q7_opt`
 
+матрица точка, в качестве входных данных принимает переупорядоченный вес (подробнее см. Плотный слой. По сути, это плотный выбор без смещения)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4268,8 +4330,6 @@ ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out
 ```c
 void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t out_shift , q7_t * pOut )
 ```
-
-матрица точка, в качестве входных данных принимает переупорядоченный вес (подробнее см. Плотный слой. По сути, это плотный выбор без смещения)
 
 **Нативный результат:** `void`.
 
@@ -4289,6 +4349,8 @@ ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input
 <a id="method-capi_8afbdfa0d3fbb5bd"></a>
 ## `local_fully_connected_mat_q7_vec_q15`
 
+оригинальная реализация не поддерживает никаких предвзятостей, она будет работать как точка. настроить `bias=NULL` на работу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4306,8 +4368,6 @@ ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input
 ```c
 void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM , const uint16_t dim_vec , const uint16_t num_of_rows , const uint16_t bias_shift , const uint16_t out_shift , const q7_t * bias , q15_t * pOut , q15_t * vec_buffer )
 ```
-
-оригинальная реализация не поддерживает никаких предвзятостей, она будет работать как точка. настроить `bias=NULL` на работу
 
 **Нативный результат:** `void`.
 
@@ -4435,6 +4495,8 @@ ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_o
 <a id="method-capi_f4e2f9cb4d15b702"></a>
 ## `local_hard_sigmoid_q15`
 
+жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4446,8 +4508,6 @@ ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_o
 ```c
 void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 ```
-
-жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
 **Нативный результат:** `void`.
 
@@ -4467,6 +4527,8 @@ ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
 <a id="method-capi_dcf8fd45aefc8217"></a>
 ## `local_hard_sigmoid_q7`
 
+жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4478,8 +4540,6 @@ ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
 ```c
 void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 ```
-
-жесткая сигмовидная, y=-1, если x < -2.5 y=1, если x > 2.5 в противном случае y = 0.2 * x + 0.5 (y=0.20315 * x + 0.5)
 
 **Нативный результат:** `void`.
 
@@ -4499,6 +4559,8 @@ ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
 <a id="method-capi_78619ad717deac22"></a>
 ## `local_hard_tanh_q15`
 
+жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4510,8 +4572,6 @@ ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
 ```c
 void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 ```
-
-жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
 **Нативный результат:** `void`.
 
@@ -4531,6 +4591,8 @@ ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
 <a id="method-capi_cfb7cef443388be2"></a>
 ## `local_hard_tanh_q7`
 
+жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4542,8 +4604,6 @@ ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
 ```c
 void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 ```
-
-жесткий tanh y=-1, если x < -1 y=1, если x > 1, в противном случае y = x
 
 **Нативный результат:** `void`.
 
@@ -4563,6 +4623,8 @@ ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
 <a id="method-capi_b2ed661f65366bdc"></a>
 ## `local_leaky_relu_q15`
 
+альфа в format q7 с dec_bit=7
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4574,8 +4636,6 @@ ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
 ```c
 void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
 ```
-
-альфа в format q7 с dec_bit=7
 
 **Нативный результат:** `void`.
 
@@ -4595,6 +4655,8 @@ ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
 <a id="method-capi_dc063375ee6308c8"></a>
 ## `local_leaky_relu_q7`
 
+дырявый релу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4607,10 +4669,6 @@ ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
 void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
 ```
 
-дырявый релу
-
-альфа в format q7 с dec_bit=7
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`local_leaky_relu_q7`](../ml.lm2#L6004):**
@@ -4618,6 +4676,13 @@ void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
 ```lm2
 ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+альфа в format q7 с dec_bit=7
+
+</details>
 
 **Реализация C:** [nnom_local.c:1505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1505)
 
@@ -4752,6 +4817,8 @@ ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 <a id="method-capi_4adb7d56989960f2"></a>
 ## `local_maxpool_q7_HWC`
 
+изменено из CMSIS-NN test_ref
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4775,8 +4842,6 @@ ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t padding_x , const uint16_t padding_y , const uint16_t stride_x , const uint16_t stride_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
 ```
 
-изменено из CMSIS-NN test_ref
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`local_maxpool_q7_HWC`](../ml.lm2#L5223):**
@@ -4795,6 +4860,8 @@ ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 <a id="method-capi_ab994b9a68ea22f5"></a>
 ## `local_mult_q15`
 
+матричные операции q15
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4808,8 +4875,6 @@ ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 ```c
 void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-матричные операции q15
 
 **Нативный результат:** `void`.
 
@@ -4829,6 +4894,8 @@ ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_
 <a id="method-capi_12671a65615b7f43"></a>
 ## `local_mult_q7`
 
+матричные операции
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4842,8 +4909,6 @@ ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_
 ```c
 void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-матричные операции
 
 **Нативный результат:** `void`.
 
@@ -4863,6 +4928,8 @@ ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 <a id="method-capi_c3de18ac2dffebc1"></a>
 ## `local_multiple_add_q15`
 
+матричная операция Q15
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4876,8 +4943,6 @@ ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 ```c
 void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q15_t * * p_src )
 ```
-
-матричная операция Q15
 
 **Нативный результат:** `void`.
 
@@ -4897,6 +4962,8 @@ ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size inpu
 <a id="method-capi_e400495a2f4b932d"></a>
 ## `local_multiple_add_q7`
 
+принять несколько блоков (>2) в качестве входных данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4910,8 +4977,6 @@ ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size inpu
 ```c
 void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t block_size , uint32_t num_block , q7_t * * p_src )
 ```
-
-принять несколько блоков (>2) в качестве входных данных
 
 **Нативный результат:** `void`.
 
@@ -5059,6 +5124,8 @@ ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input
 <a id="method-capi_af565c87001dd118"></a>
 ## `local_q15_to_q7`
 
+q15 сдвигается на q7
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5072,10 +5139,6 @@ ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input
 void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_t size )
 ```
 
-q15 сдвигается на q7
-
-сдвиг вправо с q15 на q7
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`local_q15_to_q7`](../ml.lm2#L5112):**
@@ -5083,6 +5146,13 @@ q15 сдвигается на q7
 ```lm2
 ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+сдвиг вправо с q15 на q7
+
+</details>
 
 **Реализация C:** [nnom_local.c:1680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1680)
 
@@ -5124,6 +5194,8 @@ ml\nnom\local_q7_to_q15(input_src input_des input_size)
 <a id="method-capi_6a90022faed36907"></a>
 ## `local_q7_to_q15_no_shift`
 
+Конвертировать Q7 в Q15
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5135,8 +5207,6 @@ ml\nnom\local_q7_to_q15(input_src input_des input_size)
 ```c
 void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
 ```
-
-Конвертировать Q7 в Q15
 
 **Нативный результат:** `void`.
 
@@ -5185,6 +5255,8 @@ ml\nnom\local_relu_q15(input_data input_size)
 <a id="method-capi_b200530f3662577b"></a>
 ## `local_relu_q7`
 
+релю
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5195,8 +5267,6 @@ ml\nnom\local_relu_q15(input_data input_size)
 ```c
 void local_relu_q7 ( q7_t * data , uint32_t size )
 ```
-
-релю
 
 **Нативный результат:** `void`.
 
@@ -5246,6 +5316,8 @@ ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
 <a id="method-capi_adc607277fd0289a"></a>
 ## `local_sigmoid_q7`
 
+сигмовидная
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5257,8 +5329,6 @@ ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
 ```c
 void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 ```
-
-сигмовидная
 
 **Нативный результат:** `void`.
 
@@ -5278,6 +5348,8 @@ ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
 <a id="method-capi_542cee777b1c4e32"></a>
 ## `local_softmax_q15`
 
+Этот softmax является копией реализации ARM CMSIS , поскольку он эффективен и написан на чистом C. исходная реализация: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5289,8 +5361,6 @@ ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
 ```c
 void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t * p_out )
 ```
-
-Этот softmax является копией реализации ARM CMSIS , поскольку он эффективен и написан на чистом C. исходная реализация: https://github.com/ARM-software/CMSIS_5/blob/develop/CMSIS/NN/Source/SoftmaxFunctions/arm_softmax_q15.c
 
 **Нативный результат:** `void`.
 
@@ -5340,6 +5410,8 @@ ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 <a id="method-capi_194e08b040fb2252"></a>
 ## `local_sub_q15`
 
+суб
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5353,8 +5425,6 @@ ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 ```c
 void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-суб
 
 **Нативный результат:** `void`.
 
@@ -5374,6 +5444,8 @@ ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 <a id="method-capi_8674fc489d694411"></a>
 ## `local_sub_q7`
 
+суб
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5387,8 +5459,6 @@ ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 ```c
 void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t out_shift , uint32_t blockSize )
 ```
-
-суб
 
 **Нативный результат:** `void`.
 
@@ -5604,6 +5674,8 @@ ml\nnom\local_tanh_q15(input_data input_size input_int_width)
 <a id="method-capi_06fc2f1eed57e910"></a>
 ## `local_tanh_q7`
 
+Тань
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5615,8 +5687,6 @@ ml\nnom\local_tanh_q15(input_data input_size input_int_width)
 ```c
 void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 ```
-
-Тань
 
 **Нативный результат:** `void`.
 
@@ -5747,6 +5817,8 @@ ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y
 <a id="method-capi_681bd15372495969"></a>
 ## `local_up_sampling_q7_HWC`
 
+настроенное объединение образцов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5765,8 +5837,6 @@ ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y
 ```c
 void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , const uint16_t dim_im_in_y , const uint16_t ch_im_in , const uint16_t dim_kernel_x , const uint16_t dim_kernel_y , const uint16_t dim_im_out_x , const uint16_t dim_im_out_y , q7_t * bufferA , q7_t * Im_out )
 ```
-
-настроенное объединение образцов
 
 **Нативный результат:** `void`.
 
@@ -5981,6 +6051,8 @@ ml\nnom\lstm_cell_free(input_cell)
 <a id="method-capi_bce640b5ca2ea43a"></a>
 ## `lstm_cell_q7_q15_build`
 
+buffer состояния и форма вычислительного buffer ячейки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5992,8 +6064,6 @@ ml\nnom\lstm_cell_free(input_cell)
 ```c
 nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )
 ```
-
-buffer состояния и форма вычислительного buffer ячейки
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -6013,6 +6083,8 @@ ml\nnom\lstm_cell_q7_q15_build(input_cell)
 <a id="method-capi_44b0f0afab157e7f"></a>
 ## `lstm_cell_q7_q15_run`
 
+Q7 ввод-вывод Q7 веса Q15 состояния и промежуточный buffer
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6024,8 +6096,6 @@ ml\nnom\lstm_cell_q7_q15_build(input_cell)
 ```c
 nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )
 ```
-
-Q7 ввод-вывод Q7 веса Q15 состояния и промежуточный buffer
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -6045,6 +6115,8 @@ ml\nnom\lstm_cell_q7_q15_run(input_cell)
 <a id="method-capi_235e70255d7117bf"></a>
 ## `lstm_cell_s`
 
+LSTM
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6057,11 +6129,6 @@ ml\nnom\lstm_cell_q7_q15_run(input_cell)
 nnom_rnn_cell_t * lstm_cell_s ( const nnom_lstm_cell_config_t * config )
 ```
 
-LSTM
-
-LSTM RNN
-unit = форма вывода, type активации
-
 **Нативный результат:** `nnom_rnn_cell_t *`.
 
 **Форма вызова [`lstm_cell_s`](../ml.lm2#L6633):**
@@ -6069,6 +6136,14 @@ unit = форма вывода, type активации
 ```lm2
 ml\nnom\lstm_cell_s(input_config)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+LSTM RNN
+unit = форма вывода, type активации
+
+</details>
 
 **Реализация C:** [nnom_lstm_cell.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-30)
 
@@ -6079,6 +6154,8 @@ ml\nnom\lstm_cell_s(input_config)
 
 <a id="method-capi_a220b2beb5d5ba6c"></a>
 ## `maxpool_build`
+
+method
 
 ### Аргументы
 
@@ -6091,8 +6168,6 @@ ml\nnom\lstm_cell_s(input_config)
 ```c
 nnom_status_t maxpool_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -6142,6 +6217,8 @@ ml\nnom\maxpool_run(input_layer)
 <a id="method-capi_0b65c94c7823725a"></a>
 ## `maxpool_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6153,8 +6230,6 @@ ml\nnom\maxpool_run(input_layer)
 ```c
 nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -6174,6 +6249,8 @@ ml\nnom\maxpool_s(input_config)
 <a id="method-capi_6f9957fd5ab7ac5b"></a>
 ## `model_compile`
 
+скомпилировать как функциональную модель
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6188,11 +6265,6 @@ ml\nnom\maxpool_s(input_config)
 nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_layer_t * output )
 ```
 
-скомпилировать как функциональную модель
-
-compiler можно использовать как для последовательной, так и для функциональной модели.
-выходной слой является необязательным только тогда, когда модель представляет собой одну выходную модель. В этом случае, если выход = NULL, компиляция сможет найти его самостоятельно.
-
 **Нативный результат:** `nnom_status_t`.
 
 **Форма вызова [`model_compile`](../ml.lm2#L5673):**
@@ -6200,6 +6272,14 @@ compiler можно использовать как для последоват�
 ```lm2
 ml\nnom\model_compile(input_m input_input input_output)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+compiler можно использовать как для последовательной, так и для функциональной модели.
+выходной слой является необязательным только тогда, когда модель представляет собой одну выходную модель. В этом случае, если выход = NULL, компиляция сможет найти его самостоятельно.
+
+</details>
 
 **Реализация C:** [nnom.c:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-923)
 
@@ -6211,6 +6291,8 @@ ml\nnom\model_compile(input_m input_input input_output)
 <a id="method-capi_4189e7286b35f95d"></a>
 ## `model_delete`
 
+удалить модель.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6220,8 +6302,6 @@ ml\nnom\model_compile(input_m input_input input_output)
 ```c
 void model_delete ( nnom_model_t * m )
 ```
-
-удалить модель.
 
 **Нативный результат:** `void`.
 
@@ -6241,6 +6321,8 @@ ml\nnom\model_delete(input_m)
 <a id="method-capi_1c37a8f442aa98db"></a>
 ## `model_delete_callback`
 
+удалить обратный звонок.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6250,8 +6332,6 @@ ml\nnom\model_delete(input_m)
 ```c
 void model_delete_callback ( nnom_model_t * m )
 ```
-
-удалить обратный звонок.
 
 **Нативный результат:** `void`.
 
@@ -6299,6 +6379,8 @@ ml\nnom\model_io_format(input_m)
 <a id="method-capi_bfc2dba0cdc0c6c2"></a>
 ## `model_run`
 
+сделать прогноз
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6311,10 +6393,6 @@ ml\nnom\model_io_format(input_m)
 nnom_status_t model_run ( nnom_model_t * m )
 ```
 
-сделать прогноз
-
-запустить все слои.
-
 **Нативный результат:** `nnom_status_t`.
 
 **Форма вызова [`model_run`](../ml.lm2#L7065):**
@@ -6322,6 +6400,13 @@ nnom_status_t model_run ( nnom_model_t * m )
 ```lm2
 ml\nnom\model_run(input_m)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+запустить все слои.
+
+</details>
 
 **Реализация C:** [nnom.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1070)
 
@@ -6332,6 +6417,8 @@ ml\nnom\model_run(input_m)
 
 <a id="method-capi_cfe9fa3a0141f2d4"></a>
 ## `model_set_callback`
+
+callback, вызываемый после завершения вычислений каждого слоя. этот callback должен возвращать NN_SUCCESS для непрерывного запуска модели. в противном случае модель будет возвращена с кодом ERROR. эта function возвращает NN_LENGTH_ERROR, если callback уже установлен на другое.
 
 ### Аргументы
 
@@ -6346,10 +6433,6 @@ ml\nnom\model_run(input_m)
 nnom_status_t model_set_callback ( nnom_model_t * m , nnom_status_t ( * layer_callback ) ( nnom_model_t * m , nnom_layer_t * layer ) )
 ```
 
-callback, вызываемый после завершения вычислений каждого слоя. этот callback должен возвращать NN_SUCCESS для непрерывного запуска модели. в противном случае модель будет возвращена с кодом ERROR. эта function возвращает NN_LENGTH_ERROR, если callback уже установлен на другое.
-
-callback, вызываемый после завершения вычислений каждого слоя.
-
 **Нативный результат:** `nnom_status_t`.
 
 **Форма вызова [`model_set_callback`](../ml.lm2#L5640):**
@@ -6357,6 +6440,13 @@ callback, вызываемый после завершения вычислен�
 ```lm2
 ml\nnom\model_set_callback(input_m input_layer_callback)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+callback, вызываемый после завершения вычислений каждого слоя.
+
+</details>
 
 **Реализация C:** [nnom.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1076)
 
@@ -6456,6 +6546,8 @@ ml\nnom\mult_s(input_config)
 <a id="method-capi_498bf0d217341b38"></a>
 ## `new_model`
 
+API модели создают или инициализируют модель
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6468,10 +6560,6 @@ ml\nnom\mult_s(input_config)
 nnom_model_t * new_model ( nnom_model_t * m )
 ```
 
-API модели создают или инициализируют модель
-
-когда model=NULL, создается новая последовательная модель.
-
 **Нативный результат:** `nnom_model_t *`.
 
 **Форма вызова [`new_model`](../ml.lm2#L7055):**
@@ -6479,6 +6567,13 @@ API модели создают или инициализируют модель
 ```lm2
 ml\nnom\new_model(input_m)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+когда model=NULL, создается новая последовательная модель.
+
+</details>
 
 **Реализация C:** [nnom.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-271)
 
@@ -6489,6 +6584,8 @@ ml\nnom\new_model(input_m)
 
 <a id="method-capi_a64702b7b31e4b9e"></a>
 ## `new_tensor`
+
+инициализировать/создать новый тензор
 
 ### Аргументы
 
@@ -6503,8 +6600,6 @@ ml\nnom\new_model(input_m)
 ```c
 nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num_channel )
 ```
-
-инициализировать/создать новый тензор
 
 **Нативный результат:** `nnom_tensor_t *`.
 
@@ -6524,6 +6619,8 @@ ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
 <a id="method-capi_b0bda159d97e663a"></a>
 ## `nnom_alignto`
 
+утилиты
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6536,8 +6633,6 @@ ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
 ```c
 size_t nnom_alignto ( size_t value , uint32_t alignment )
 ```
-
-утилиты
 
 **Нативный результат:** `size_t`.
 
@@ -6585,6 +6680,8 @@ ml\nnom\nnom_free(input_p)
 <a id="method-capi_eccb218bda9e84a6"></a>
 ## `nnom_hook_length`
 
+вернуть длину списков крючков
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6596,8 +6693,6 @@ ml\nnom\nnom_free(input_p)
 ```c
 size_t nnom_hook_length ( nnom_layer_hook_t * hook )
 ```
-
-вернуть длину списков крючков
 
 **Нативный результат:** `size_t`.
 
@@ -6617,6 +6712,8 @@ ml\nnom\nnom_hook_length(input_hook)
 <a id="method-capi_7a49946b58b65c95"></a>
 ## `nnom_io_length`
 
+вернуть длину списков ввода-вывода
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6628,8 +6725,6 @@ ml\nnom\nnom_hook_length(input_hook)
 ```c
 size_t nnom_io_length ( nnom_layer_io_t * io )
 ```
-
-вернуть длину списков ввода-вывода
 
 **Нативный результат:** `size_t`.
 
@@ -6691,6 +6786,8 @@ ml\nnom\nnom_malloc(input_size)
 <a id="method-capi_3074294852097c20"></a>
 ## `nnom_mem`
 
+memory (malloc + memeset 0)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6702,8 +6799,6 @@ ml\nnom\nnom_malloc(input_size)
 ```c
 void * nnom_mem ( size_t size )
 ```
-
-memory (malloc + memeset 0)
 
 **Нативный результат:** `void *`.
 
@@ -6723,6 +6818,8 @@ ml\nnom\nnom_mem(input_size)
 <a id="method-capi_efba9a4bb5a511cf"></a>
 ## `nnom_mem_stat`
 
+узнать, сколько memory занято
+
 ### Аргументы
 
 Без аргументов.
@@ -6732,8 +6829,6 @@ ml\nnom\nnom_mem(input_size)
 ```c
 size_t nnom_mem_stat ( void )
 ```
-
-узнать, сколько memory занято
 
 **Нативный результат:** `size_t`.
 
@@ -6753,6 +6848,8 @@ ml\nnom\nnom_mem_stat()
 <a id="method-capi_9bb8b97fe73956c4"></a>
 ## `nnom_predict`
 
+-------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6767,12 +6864,6 @@ ml\nnom\nnom_mem_stat()
 nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob )
 ```
 
--------------------------------
-
-автономное прогнозирование API, этот API проверяет один набор данных, возвращает прогноз, возвращает прогнозируемую метку, возвращает NN_ARGUMENT_ERROR, если ошибка parameter
-
-автономный прогноз API этот API проверяет один набор данных, возвращает прогноз
-
 **Нативный результат:** `nnom_status_t`.
 
 **Форма вызова [`nnom_predict`](../ml.lm2#L5688):**
@@ -6780,6 +6871,15 @@ nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob 
 ```lm2
 ml\nnom\nnom_predict(input_m input_label input_prob)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+автономное прогнозирование API, этот API проверяет один набор данных, возвращает прогноз, возвращает прогнозируемую метку, возвращает NN_ARGUMENT_ERROR, если ошибка parameter
+
+автономный прогноз API этот API проверяет один набор данных, возвращает прогноз
+
+</details>
 
 **Реализация C:** [nnom_utils.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-258)
 
@@ -6791,6 +6891,8 @@ ml\nnom\nnom_predict(input_m input_label input_prob)
 <a id="method-capi_6f2c772ed5a15183"></a>
 ## `nnom_set_static_buf`
 
+локальные статические function, когда libc недоступна
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6801,8 +6903,6 @@ ml\nnom\nnom_predict(input_m input_label input_prob)
 ```c
 void nnom_set_static_buf ( void * buf , size_t size )
 ```
-
-локальные статические function, когда libc недоступна
 
 **Нативный результат:** `void`.
 
@@ -6822,6 +6922,8 @@ ml\nnom\nnom_set_static_buf(input_buf input_size)
 <a id="method-capi_f75e4129521a3dce"></a>
 ## `output_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6833,8 +6935,6 @@ ml\nnom\nnom_set_static_buf(input_buf input_size)
 ```c
 nnom_status_t output_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -6878,6 +6978,8 @@ ml\nnom\output_run(input_layer)
 <a id="method-capi_ecbc3275ff6b24d8"></a>
 ## `output_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6889,8 +6991,6 @@ ml\nnom\output_run(input_layer)
 ```c
 nnom_layer_t * output_s ( const nnom_io_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -6910,6 +7010,8 @@ ml\nnom\output_s(input_config)
 <a id="method-capi_b25a2c00478f9bf8"></a>
 ## `prediction_create`
 
+создать модель входных данных прогнозирования, pointer buf на выходные данные softwmax (временно, это можно извлечь из модели), размер выходных данных softmax (количество меток), верхний k, который необходимо записать.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6924,8 +7026,6 @@ ml\nnom\output_s(input_config)
 ```c
 nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction , size_t label_num , size_t top_k_size )
 ```
-
-создать модель входных данных прогнозирования, pointer buf на выходные данные softwmax (временно, это можно извлечь из модели), размер выходных данных softmax (количество меток), верхний k, который необходимо записать.
 
 **Нативный результат:** `nnom_predict_t *`.
 
@@ -6945,6 +7045,8 @@ ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top
 <a id="method-capi_212adfbffe9e46c0"></a>
 ## `prediction_delete`
 
+освободить все ресурсы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6954,8 +7056,6 @@ ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top
 ```c
 void prediction_delete ( nnom_predict_t * pre )
 ```
-
-освободить все ресурсы
 
 **Нативный результат:** `void`.
 
@@ -6975,6 +7075,8 @@ ml\nnom\prediction_delete(input_pre)
 <a id="method-capi_3089477e869b9d37"></a>
 ## `prediction_end`
 
+отметить завершение прогноза
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6984,8 +7086,6 @@ ml\nnom\prediction_delete(input_pre)
 ```c
 void prediction_end ( nnom_predict_t * pre )
 ```
-
-отметить завершение прогноза
 
 **Нативный результат:** `void`.
 
@@ -7005,6 +7105,8 @@ ml\nnom\prediction_end(input_pre)
 <a id="method-capi_184b12dbf19edc84"></a>
 ## `prediction_matrix`
 
+распечатать матрицу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7014,8 +7116,6 @@ ml\nnom\prediction_end(input_pre)
 ```c
 void prediction_matrix ( nnom_predict_t * pre )
 ```
-
-распечатать матрицу
 
 **Нативный результат:** `void`.
 
@@ -7035,6 +7135,8 @@ ml\nnom\prediction_matrix(input_pre)
 <a id="method-capi_9d79686e9c412ecd"></a>
 ## `prediction_run`
 
+после того, как новые данные установлены во входных данных канала для прогнозирования, введите текущую метку (диапазон от 0 до общего количества меток -1) (текущие входные данные должны быть установлены пользователем вручную во input buffer модели.)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7049,8 +7151,6 @@ ml\nnom\prediction_matrix(input_pre)
 ```c
 nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint32_t * predict_label , float * prob )
 ```
-
-после того, как новые данные установлены во входных данных канала для прогнозирования, введите текущую метку (диапазон от 0 до общего количества меток -1) (текущие входные данные должны быть установлены пользователем вручную во input buffer модели.)
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -7070,6 +7170,8 @@ ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob
 <a id="method-capi_046bd9d5bc5d9112"></a>
 ## `prediction_summary`
 
+эта function предназначена для печати сводки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7079,8 +7181,6 @@ ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob
 ```c
 void prediction_summary ( nnom_predict_t * pre )
 ```
-
-эта function предназначена для печати сводки
 
 **Нативный результат:** `void`.
 
@@ -7100,6 +7200,8 @@ ml\nnom\prediction_summary(input_pre)
 <a id="method-capi_ab902d08ea3043b2"></a>
 ## `prediction_top_k`
 
+распечатать топ-к
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7110,10 +7212,6 @@ ml\nnom\prediction_summary(input_pre)
 void prediction_top_k ( nnom_predict_t * pre )
 ```
 
-распечатать топ-к
-
-топ-к
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`prediction_top_k`](../ml.lm2#L7130):**
@@ -7121,6 +7219,13 @@ void prediction_top_k ( nnom_predict_t * pre )
 ```lm2
 ml\nnom\prediction_top_k(input_pre)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+топ-к
+
+</details>
 
 **Реализация C:** [nnom_utils.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-209)
 
@@ -7186,6 +7291,8 @@ nnom_status_t reshape_free ( nnom_layer_t * layer )
 <a id="method-capi_ee4259afcffc6d5c"></a>
 ## `reshape_run`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7197,8 +7304,6 @@ nnom_status_t reshape_free ( nnom_layer_t * layer )
 ```c
 nnom_status_t reshape_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -7218,6 +7323,8 @@ ml\nnom\reshape_run(input_layer)
 <a id="method-capi_be97084b8b6e6f7e"></a>
 ## `reshape_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7229,8 +7336,6 @@ ml\nnom\reshape_run(input_layer)
 ```c
 nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -7340,6 +7445,8 @@ ml\nnom\rnn_run(input_layer)
 <a id="method-capi_3f3e7ecf1eef7dd3"></a>
 ## `rnn_s`
 
+слой рнн
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7353,10 +7460,6 @@ ml\nnom\rnn_run(input_layer)
 nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config )
 ```
 
-слой рнн
-
-RNN
-
 **Нативный результат:** `nnom_layer_t *`.
 
 **Форма вызова [`rnn_s`](../ml.lm2#L5719):**
@@ -7364,6 +7467,13 @@ RNN
 ```lm2
 ml\nnom\rnn_s(input_cell input_config)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+RNN
+
+</details>
 
 **Реализация C:** [nnom_rnn.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-27)
 
@@ -7374,6 +7484,8 @@ ml\nnom\rnn_s(input_cell input_config)
 
 <a id="method-capi_faa7662c5e79e3f4"></a>
 ## `sequencial_compile`
+
+скомпилировать как последовательную модель
 
 ### Аргументы
 
@@ -7387,10 +7499,6 @@ ml\nnom\rnn_s(input_cell input_config)
 nnom_status_t sequencial_compile ( nnom_model_t * m )
 ```
 
-скомпилировать как последовательную модель
-
-Это упрощенный API для компиляции моделей с последовательной моделью, только для этого не требуются определенные слои ввода/вывода.
-
 **Нативный результат:** `nnom_status_t`.
 
 **Форма вызова [`sequencial_compile`](../ml.lm2#L7071):**
@@ -7398,6 +7506,13 @@ nnom_status_t sequencial_compile ( nnom_model_t * m )
 ```lm2
 ml\nnom\sequencial_compile(input_m)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это упрощенный API для компиляции моделей с последовательной моделью, только для этого не требуются определенные слои ввода/вывода.
+
+</details>
 
 **Реализация C:** [nnom.c:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-999)
 
@@ -7408,6 +7523,8 @@ ml\nnom\sequencial_compile(input_m)
 
 <a id="method-capi_273b1942fcbf1f15"></a>
 ## `shape`
+
+недвижимость
 
 ### Аргументы
 
@@ -7422,8 +7539,6 @@ ml\nnom\sequencial_compile(input_m)
 ```c
 nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )
 ```
-
-недвижимость
 
 **Нативный результат:** `nnom_3d_shape_t`.
 
@@ -7460,6 +7575,8 @@ ReadShape:
 <a id="method-capi_dc6db9b05e593795"></a>
 ## `shape_size`
 
+nnom_qformat_t qformat(int8_t m, int8_t n);
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7471,8 +7588,6 @@ ReadShape:
 ```c
 size_t shape_size ( nnom_3d_shape_t * s )
 ```
-
-nnom_qformat_t qformat(int8_t m, int8_t n);
 
 **Нативный результат:** `size_t`.
 
@@ -7492,6 +7607,8 @@ ml\nnom\shape_size(input_s)
 <a id="method-capi_7fcc9a41c9868f98"></a>
 ## `simple_cell_build`
 
+buffer состояния и форма вычислительного buffer ячейки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7503,8 +7620,6 @@ ml\nnom\shape_size(input_s)
 ```c
 nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )
 ```
-
-buffer состояния и форма вычислительного buffer ячейки
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -7554,6 +7669,8 @@ ml\nnom\simple_cell_free(input_cell)
 <a id="method-capi_dc6075cbe9470eea"></a>
 ## `simple_cell_run`
 
+def call(self, inputs,states,training=None): prev_output =states[0], если гнездо.is_sequence(states) else
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7566,14 +7683,6 @@ ml\nnom\simple_cell_free(input_cell)
 nnom_status_t simple_cell_run ( nnom_rnn_cell_t * cell )
 ```
 
-def call(self, inputs,states,training=None): prev_output =states[0], если гнездо.is_sequence(states) else
-
-h = K.dot(входные данные, self.kernel) h = K.bias_add(h, self.bias)
-
-h2 = K.dot(prev_output, self.recurrent_kernel) вывод = h + H2 вывод = self.activation(выход)
-
-new_state = [вывод], если гнездо.is_sequence(составляет) иначе вывод, возврат вывода, new_state
-
 **Нативный результат:** `nnom_status_t`.
 
 **Форма вызова [`simple_cell_run`](../ml.lm2#L7185):**
@@ -7581,6 +7690,17 @@ new_state = [вывод], если гнездо.is_sequence(составляет
 ```lm2
 ml\nnom\simple_cell_run(input_cell)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+h = K.dot(входные данные, self.kernel) h = K.bias_add(h, self.bias)
+
+h2 = K.dot(prev_output, self.recurrent_kernel) вывод = h + H2 вывод = self.activation(выход)
+
+new_state = [вывод], если гнездо.is_sequence(составляет) иначе вывод, возврат вывода, new_state
+
+</details>
 
 **Реализация C:** [nnom_simple_cell.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-115)
 
@@ -7591,6 +7711,8 @@ ml\nnom\simple_cell_run(input_cell)
 
 <a id="method-capi_a159e879889e6ce9"></a>
 ## `simple_cell_s`
+
+Ячейки RNN Форма ввода RNN: (пакет, метка времени, объект), где пакет всегда имеет вид 1.
 
 ### Аргументы
 
@@ -7604,12 +7726,6 @@ ml\nnom\simple_cell_run(input_cell)
 nnom_rnn_cell_t * simple_cell_s ( const nnom_simple_cell_config_t * config )
 ```
 
-Ячейки RNN Форма ввода RNN: (пакет, метка времени, объект), где пакет всегда имеет вид 1.
-
-SimpleCell
-
-Простой блок RNN = форма вывода, type активации
-
 **Нативный результат:** `nnom_rnn_cell_t *`.
 
 **Форма вызова [`simple_cell_s`](../ml.lm2#L6699):**
@@ -7617,6 +7733,15 @@ SimpleCell
 ```lm2
 ml\nnom\simple_cell_s(input_config)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+SimpleCell
+
+Простой блок RNN = форма вывода, type активации
+
+</details>
 
 **Реализация C:** [nnom_simple_cell.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-30)
 
@@ -7658,6 +7783,8 @@ ml\nnom\softmax_build(input_layer)
 <a id="method-capi_a726d091757f257c"></a>
 ## `softmax_run`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7669,8 +7796,6 @@ ml\nnom\softmax_build(input_layer)
 ```c
 nnom_status_t softmax_run ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -7690,6 +7815,8 @@ ml\nnom\softmax_run(input_layer)
 <a id="method-capi_894971cd637f7729"></a>
 ## `softmax_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7701,8 +7828,6 @@ ml\nnom\softmax_run(input_layer)
 ```c
 nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -7841,6 +7966,8 @@ ml\nnom\sub_s(input_config)
 <a id="method-capi_d48fceb1a8b718ef"></a>
 ## `sumpool_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7852,8 +7979,6 @@ ml\nnom\sub_s(input_config)
 ```c
 nnom_status_t sumpool_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -7873,6 +7998,8 @@ ml\nnom\sumpool_build(input_layer)
 <a id="method-capi_fdc32026d48dbc88"></a>
 ## `sumpool_run`
 
+объединение сумм, format Q с динамическим изменением, должен использоваться на последнем уровне перед softmax в текущей версии
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7884,8 +8011,6 @@ ml\nnom\sumpool_build(input_layer)
 ```c
 nnom_status_t sumpool_run ( nnom_layer_t * layer )
 ```
-
-объединение сумм, format Q с динамическим изменением, должен использоваться на последнем уровне перед softmax в текущей версии
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -7905,6 +8030,8 @@ ml\nnom\sumpool_run(input_layer)
 <a id="method-capi_9ef586fe6bf43d25"></a>
 ## `sumpool_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7916,8 +8043,6 @@ ml\nnom\sumpool_run(input_layer)
 ```c
 nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -7937,6 +8062,8 @@ ml\nnom\sumpool_s(input_config)
 <a id="method-capi_ab0516d24f265c71"></a>
 ## `tensor_chw2hwc_q7`
 
+изменить format с CHW на HWC форму данных, входные данные, выходные данные
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7948,10 +8075,6 @@ ml\nnom\sumpool_s(input_config)
 void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 ```
 
-изменить format с CHW на HWC форму данных, входные данные, выходные данные
-
-поддерживает только format изменения 3D-тензора с CHW на HWC
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`tensor_chw2hwc_q7`](../ml.lm2#L7211):**
@@ -7959,6 +8082,13 @@ void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 ```lm2
 ml\nnom\tensor_chw2hwc_q7(input_des input_src)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+поддерживает только format изменения 3D-тензора с CHW на HWC
+
+</details>
 
 **Реализация C:** [nnom_tensor.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-183)
 
@@ -7969,6 +8099,8 @@ ml\nnom\tensor_chw2hwc_q7(input_des input_src)
 
 <a id="method-capi_b0639746a6f726cf"></a>
 ## `tensor_cpy_attr`
+
+перед этим этот method копирует атрибуты тензора в новый тензор, для src и des tensor уже должны быть установлены QTYPE и NUM_OF_DIM. Обратите внимание: тензоры должны иметь одинаковую длину. этот method не копирует данные pointer memory (мы назначим memory позже после сборки)
 
 ### Аргументы
 
@@ -7982,8 +8114,6 @@ ml\nnom\tensor_chw2hwc_q7(input_des input_src)
 ```c
 nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
 ```
-
-перед этим этот method копирует атрибуты тензора в новый тензор, для src и des tensor уже должны быть установлены QTYPE и NUM_OF_DIM. Обратите внимание: тензоры должны иметь одинаковую длину. этот method не копирует данные pointer memory (мы назначим memory позже после сборки)
 
 **Нативный результат:** `nnom_tensor_t *`.
 
@@ -8033,6 +8163,8 @@ ml\nnom\tensor_get_num_channel(input_t)
 <a id="method-capi_3c3cc09a99052b75"></a>
 ## `tensor_hwc2chw_q7`
 
+поддерживает только format изменения 3D-тензора с CHW на HWC форму данных, входные данные, выходные данные
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8044,10 +8176,6 @@ ml\nnom\tensor_get_num_channel(input_t)
 void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 ```
 
-поддерживает только format изменения 3D-тензора с CHW на HWC форму данных, входные данные, выходные данные
-
-изменить format с CHW на HWC форму данных, входные данные, выходные данные
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`tensor_hwc2chw_q7`](../ml.lm2#L7218):**
@@ -8055,6 +8183,13 @@ void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 ```lm2
 ml\nnom\tensor_hwc2chw_q7(input_des input_src)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+изменить format с CHW на HWC форму данных, входные данные, выходные данные
+
+</details>
 
 **Реализация C:** [nnom_tensor.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-162)
 
@@ -8065,6 +8200,8 @@ ml\nnom\tensor_hwc2chw_q7(input_des input_src)
 
 <a id="method-capi_4038f098f9a3f9d1"></a>
 ## `tensor_set_attr`
+
+установить тензор по pointer для тензора с квантованным type NNOM_QTYPE_PER_AXIS
 
 ### Аргументы
 
@@ -8082,8 +8219,6 @@ ml\nnom\tensor_hwc2chw_q7(input_des input_src)
 ```c
 nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec_bit , nnom_qformat_param_t * offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
 ```
-
-установить тензор по pointer для тензора с квантованным type NNOM_QTYPE_PER_AXIS
 
 **Нативный результат:** `nnom_tensor_t *`.
 
@@ -8103,6 +8238,8 @@ ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_d
 <a id="method-capi_de13283095be87dd"></a>
 ## `tensor_set_attr_v`
 
+установить тензор по значению для тензора с квантованным type NNOM_QTYPE_PER_TENSOR
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8119,8 +8256,6 @@ ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_d
 ```c
 nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec_bit , nnom_qformat_param_t offset , nnom_shape_data_t * dim , uint32_t num_dim , uint8_t bitwidth )
 ```
-
-установить тензор по значению для тензора с квантованным type NNOM_QTYPE_PER_TENSOR
 
 **Нативный результат:** `nnom_tensor_t *`.
 
@@ -8140,6 +8275,8 @@ ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num
 <a id="method-capi_5cf3220627d37216"></a>
 ## `tensor_size`
 
+размер тензора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8151,8 +8288,6 @@ ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num
 ```c
 size_t tensor_size ( nnom_tensor_t * t )
 ```
-
-размер тензора
 
 **Нативный результат:** `size_t`.
 
@@ -8214,6 +8349,8 @@ ml\nnom\tensor_size_byte(input_t)
 <a id="method-capi_1046bf3cd132517e"></a>
 ## `upsample_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8225,8 +8362,6 @@ ml\nnom\tensor_size_byte(input_t)
 ```c
 nnom_status_t upsample_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -8246,6 +8381,8 @@ ml\nnom\upsample_build(input_layer)
 <a id="method-capi_43c8894fda28ba9b"></a>
 ## `upsample_run`
 
+выборка, или так называемая развязка
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8257,8 +8394,6 @@ ml\nnom\upsample_build(input_layer)
 ```c
 nnom_status_t upsample_run ( nnom_layer_t * layer )
 ```
-
-выборка, или так называемая развязка
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -8278,6 +8413,8 @@ ml\nnom\upsample_run(input_layer)
 <a id="method-capi_c07555b84e2f3e15"></a>
 ## `upsample_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8289,8 +8426,6 @@ ml\nnom\upsample_run(input_layer)
 ```c
 nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 
@@ -8310,6 +8445,8 @@ ml\nnom\upsample_s(input_config)
 <a id="method-capi_d461d5fe332ab85e"></a>
 ## `zero_padding_build`
 
+method
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8321,8 +8458,6 @@ ml\nnom\upsample_s(input_config)
 ```c
 nnom_status_t zero_padding_build ( nnom_layer_t * layer )
 ```
-
-method
 
 **Нативный результат:** `nnom_status_t`.
 
@@ -8372,6 +8507,8 @@ ml\nnom\zero_padding_run(input_layer)
 <a id="method-capi_7f33310a0587c26f"></a>
 ## `zeropadding_s`
 
+API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8383,8 +8520,6 @@ ml\nnom\zero_padding_run(input_layer)
 ```c
 nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )
 ```
-
-API
 
 **Нативный результат:** `nnom_layer_t *`.
 

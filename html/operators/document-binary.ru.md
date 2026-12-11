@@ -70,6 +70,13 @@
   document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  structure `parser` должна оставаться допустимой на протяжении всего процесса декодирования. Совместное использование одного CborParser несколькими thread, выполняющими итерацию одновременно, не является thread-safe, но object можно скопировать, чтобы несколько thread могли выполнять итерацию.
+
+  </details>
+
   **Реализация C:** [cborparser.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-336)
 
   Источник: [cborparser.c:326](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cborparser.c#L326) · [cbor.h:355](https://github.com/intel/tinycbor/blob/56d325f6ed8f40d2ef136afcdf9183510a524549/src/cbor.h#L355)
@@ -87,6 +94,17 @@
   ```lm2
   document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вы не собираетесь читать, `read` может быть NULL, но вызов function `*read*` приведет к сбою; чека нет.
+
+  `skip` может быть NULL, и в этом случае function пропуска будут использовать `read`.
+
+  Если вы не собираетесь писать, `write` может быть NULL, но вызов function `*write*` приведет к сбою; чека нет.
+
+  </details>
 
   **Реализация C:** [cmp.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-789)
 
@@ -160,6 +178,17 @@
   document\binary\mpack\mpack_assert_fail(input_message)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function не должна возвращать значение. Если это так, MPack выполнит `abort`().
+
+  Если вы используете C++, обязательно включите `mpack.h` туда, где вы определяете это, чтобы получить правильную связь (или определите его extern "C" .)
+
+  Утверждения используются только тогда, когда включен `MPACK_DEBUG`, и могут быть вызваны ошибками в MPack или ошибками из-за неправильного использования MPack.
+
+  </details>
+
   **Реализация C:** [mpack-platform.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-59)
 
   Источник: [mpack-platform.h:891](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L891) · [mpack-platform.h:903](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-platform.h#L903)
@@ -177,6 +206,13 @@
   ```lm2
   document\binary\mpack\mpack_break_hit(input_message)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MPACK_CUSTOM_BREAK доступен для определения отдельного обработчика прерывания (который необходим для набора модульных тестов), но для простоты он не предлагается в mpack-config.h.
+
+  </details>
 
   **Реализация C — варианты исходников:** [mpack-platform.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-112) · [mpack-platform.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=ru#line-116)
 
@@ -409,6 +445,13 @@ MPack может разобрать сообщение в дерево и пре
   document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Открытая function для увеличения длины данных. См. qcbor/UsefulBuf.h.
+
+  </details>
+
   **Реализация C:** [UsefulBuf.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=ru#line-329)
 
   Источник: [UsefulBuf.c:326](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L326) · [UsefulBuf.h:1343](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1343)
@@ -442,6 +485,14 @@ MPack может разобрать сообщение в дерево и пре
   ```lm2
   document\binary\mpack\mpack_tree_context(input_tree)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: mpack_tree_set_context
+  см.: mpack_tree_init_stream
+
+  </details>
 
   **Реализация в заголовке:** [mpack-node.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-549)
 
@@ -497,6 +548,15 @@ MPack может разобрать сообщение в дерево и пре
   document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это позволяет вам помечать ошибки извне, например, если вы проверяете данные по мере их чтения.
+
+  Если дерево уже находится в состоянии ошибки, этот вызов игнорируется и callback ошибки не вызывается.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1233)
 
   Источник: [mpack-node.h:583](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L583) · [mpack-node.h:593](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L593)
@@ -515,6 +575,13 @@ MPack может разобрать сообщение в дерево и пре
   document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tree_init_data().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-node.h:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-325)
 
   Источник: [mpack-node.h:320](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L320) · [mpack-node.h:325](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L325)
@@ -532,6 +599,17 @@ MPack может разобрать сообщение в дерево и пре
   ```lm2
   document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При необходимости настройте дерево, затем вызовите mpack_tree_parse() для его анализа. Дерево будет выделять страницы узлов по мере необходимости и освобождать их при уничтожении.
+
+  Дерево необходимо уничтожить с помощью mpack_tree_destroy().
+
+  Любые datatype string или blob ссылаются на исходные данные, поэтому данный pointer данных должен оставаться действительным до тех пор, пока дерево не будет уничтожено.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1019)
 
@@ -569,6 +647,13 @@ MPack может разобрать сообщение в дерево и пре
   document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в mpack_tree_init_filename().
+
+  </details>
+
   **Реализация в заголовке:** [mpack-node.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-400)
 
   Источник: [mpack-node.h:395](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L395) · [mpack-node.h:400](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L400)
@@ -586,6 +671,13 @@ MPack может разобрать сообщение в дерево и пре
   ```lm2
   document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Файл открывается, полностью загружается в memory и закрывается до возврата этого вызова.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1203)
 
@@ -605,6 +697,17 @@ MPack может разобрать сообщение в дерево и пре
   document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При необходимости настройте дерево, затем вызовите mpack_tree_parse() для его анализа.
+
+  Если данные не помещаются в пул, в дереве будет помечен флаг `mpack_error_too_big`.
+
+  Дерево должно быть уничтожено с помощью mpack_tree_destroy(), даже если анализ не удался.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1039)
 
   Источник: [mpack-node.h:360](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L360) · [mpack-node.h:371](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L371)
@@ -622,6 +725,17 @@ MPack может разобрать сообщение в дерево и пре
   ```lm2
   document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Дерево должно быть уничтожено с помощью mpack_tree_destroy(), даже если анализ не удался.
+
+  FILE полностью загружается в memory (и закрывается, если требуется) до возврата этого вызова.
+
+  предупреждение: дерево прочитает все данные в FILE перед их анализом. Если это используется на стандартном вводе, parser будет блокироваться до тех пор, пока не закроется, даже если в него было записано полное сообщение!
+
+  </details>
 
   **Реализация C:** [mpack-node.c:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1193)
 
@@ -641,6 +755,22 @@ MPack может разобрать сообщение в дерево и пре
   document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Анализатор можно использовать для чтения одного сообщения из stream неизвестной длины или нескольких сообщений из неограниченного stream, что позволяет использовать его для связи RPC. Вызовите `mpack_tree_parse`() для анализа сообщения из блокирующего stream или `mpack_tree_try_parse`() для неблокирующего stream.
+
+  stream будет использовать расширяемый внутренний buffer для хранения самого последнего сообщения, а также выделенные страницы узлов для дерева синтаксического анализа.
+
+  В этой function должны быть указаны максимальные допуски на размер сообщения и количество узлов (поскольку stream не ограничен). Их можно изменить позже с помощью mpack_tree_set_limits().
+
+  mpack_node_data_t  для размера узлов.
+
+  см.: mpack_tree_read_t
+  см.: mpack_reader_context()
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1072)
 
   Источник: [mpack-node.h:329](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L329) · [mpack-node.h:356](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L356)
@@ -658,6 +788,20 @@ MPack может разобрать сообщение в дерево и пре
   ```lm2
   document\binary\mpack\mpack_tree_parse(input_tree)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае успеха корневой узел будет доступен под именем `mpack_tree_root`().
+  В противном случае будет отмечена соответствующая ошибка.
+
+  Его можно вызывать повторно для анализа серии сообщений из источника данных. При этом все предыдущие узлы этого дерева и их содержимое (включая корневой узел) становятся недействительными.
+
+  Если это вызывается с stream (см. `mpack_tree_init_stream`()), stream должен блокироваться до тех пор, пока данные не станут доступны. (В противном случае, если это вызывается в неблокирующем stream, синтаксический анализ завершится с ошибкой `mpack_error_io`, когда function заполнения вернет 0.)
+
+  Невозможно восстановить дерево в состоянии ошибки. Его необходимо уничтожить.
+
+  </details>
 
   **Реализация C:** [mpack-node.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-939)
 
@@ -677,6 +821,17 @@ MPack может разобрать сообщение в дерево и пре
   document\binary\mpack\mpack_tree_root(input_tree)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mpack_tree_parse() никогда не вызывался, дерево подтвердит.
+
+  Древовидные function
+
+  предупреждение: перед вызовом этого метода необходимо вызвать mpack_tree_parse(). Если
+
+  </details>
+
   **Реализация C:** [mpack-node.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-993)
 
   Источник: [mpack-node.c:989](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.c#L989) · [mpack-node.h:496](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L496)
@@ -694,6 +849,13 @@ MPack может разобрать сообщение в дерево и пре
   ```lm2
   document\binary\mpack\mpack_tree_set_context(input_tree input_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: mpack_reader_context()
+
+  </details>
 
   **Реализация в заголовке:** [mpack-node.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-539)
 
@@ -713,6 +875,17 @@ MPack может разобрать сообщение в дерево и пре
   document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно это следует использовать с mpack_tree_set_context() для регистрации пользовательского pointer для передачи function ошибки.
+
+  См. определение mpack_tree_error_t для получения дополнительной информации о том, что вы можете сделать с помощью callback при ошибке.
+
+  см.: mpack_tree_error_t
+
+  </details>
+
   **Реализация в заголовке:** [mpack-node.h:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-566)
 
   Источник: [mpack-node.h:553](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L553) · [mpack-node.h:566](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L566)
@@ -731,6 +904,17 @@ MPack может разобрать сообщение в дерево и пре
   document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По умолчанию используется SIZE_MAX (без ограничений), если не вызывается `mpack_tree_init_stream`() (где требуются максимальные значения).
+
+  Если используется пул узлов, предел узлов равен меньшему из этого предела и размера пула.
+
+  mpack_node_data_t для размера узлов.
+
+  </details>
+
   **Реализация C:** [mpack-node.c:1089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1089)
 
   Источник: [mpack-node.h:436](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L436) · [mpack-node.h:450](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L450)
@@ -748,6 +932,13 @@ MPack может разобрать сообщение в дерево и пре
   ```lm2
   document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обычно это следует использовать с mpack_tree_set_context() для регистрации пользовательского pointer для передачи function удаления.
+
+  </details>
 
   **Реализация в заголовке:** [mpack-node.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-579)
 
@@ -779,6 +970,15 @@ MPack может разобрать сообщение в дерево и пре
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если в buffer есть что-то после object MessagePack, это можно использовать для его поиска.
+
+  Это значение равно нулю, если во время анализа дерева произошла ошибка (поскольку часть данных, которую занимает первый полный object, не может быть определена, если данные недействительны или повреждены).
+
+  </details>
+
   **Реализация в заголовке:** [mpack-node.h:522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-522)
 
   Источник: [mpack-node.h:512](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L512) · [mpack-node.h:522](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-node.h#L522)
@@ -796,6 +996,21 @@ MPack может разобрать сообщение в дерево и пре
   ```lm2
   document\binary\mpack\mpack_tree_try_parse(input_tree)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В дерево в mpack_tree_init_stream() должна быть передана неблокирующая function чтения.
+
+  Если это возвращает true, сообщение доступно в mpack_tree_root(). Узлы дерева и данные будут действительны до следующего запуска анализа.
+
+  Если это возвращает false, сообщение недоступно, поскольку либо еще недостаточно данных, либо произошла ошибка. Вы должны проверять дерево на наличие ошибок всякий раз, когда это возвращает false. Если ошибки нет, попробуйте еще раз позже, когда будет доступно больше данных. (Вам потребуется выбрать()/poll() для базового socket или использовать какой-либо другой асинхронный механизм, чтобы определить, когда у него есть данные.)
+
+  Невозможно восстановить дерево в состоянии ошибки. Его необходимо уничтожить.
+
+  см.: mpack_tree_init_stream()
+
+  </details>
 
   **Реализация C:** [mpack-node.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-970)
 

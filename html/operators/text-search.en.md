@@ -224,6 +224,13 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Burrows-Wheeler transform.
+
+  </details>
+
   **C implementation:** [utils.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-53)
 
   Source: [utils.c:51](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L51) · [divsufsort.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L101)
@@ -303,6 +310,13 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   ```lm2
   text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  - Function -
+
+  </details>
 
   **C implementation:** [divsufsort.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=en#line-332)
 
@@ -396,6 +410,13 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Inverse Burrows-Wheeler transform.
+
+  </details>
+
   **C implementation:** [utils.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-112)
 
   Source: [utils.c:110](https://github.com/y-256/libdivsufsort/blob/5f60d6f026c30fb4ac296f696b3c8b0eb71bd428/lib/utils.c#L110) · [divsufsort.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/extensions/text_hash_extra/include/divsufsort.h#L116)
@@ -435,6 +456,13 @@ A suffix array orders suffix starting positions. The Burrows–Wheeler transform
   ```lm2
   text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Checks the suffix array SA of the string T.
+
+  </details>
 
   **C implementation:** [utils.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=en#line-161)
 

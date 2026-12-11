@@ -33,6 +33,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_bf627c39be5dfc64"></a>
 ## `nestegg_destroy`
 
+Destroy a nestegg context and free associated memory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -42,8 +44,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 void nestegg_destroy ( nestegg * context )
 ```
-
-Destroy a nestegg context and free associated memory.
 
 **Native result:** `void`.
 
@@ -63,6 +63,8 @@ Source: [nestegg.h:231](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_bf4e76c6c116bd73"></a>
 ## `nestegg_duration`
 
+Query the duration of the media stream in nanoseconds.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -75,8 +77,6 @@ Source: [nestegg.h:231](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_duration ( nestegg * context , uint64_t * duration )
 ```
-
-Query the duration of the media stream in nanoseconds.
 
 **Result:** 0 Success.
 -1 Error.
@@ -97,6 +97,8 @@ Source: [nestegg.h:235](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_143237ad0fb250a4"></a>
 ## `nestegg_free_packet`
 
+Destroy a nestegg_packet and free associated memory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -106,8 +108,6 @@ Source: [nestegg.h:235](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 void nestegg_free_packet ( nestegg_packet * packet )
 ```
-
-Destroy a nestegg_packet and free associated memory.
 
 **Native result:** `void`.
 
@@ -127,6 +127,8 @@ Source: [nestegg.h:421](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_9d7e3bfa6b458193"></a>
 ## `nestegg_get_cue_point`
 
+Query the start and end offset for a particular cluster.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -143,8 +145,6 @@ Source: [nestegg.h:421](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_get_cue_point ( nestegg * context , unsigned int cluster_num , int64_t max_offset , int64_t * start_pos , int64_t * end_pos , uint64_t * tstamp )
 ```
-
-Query the start and end offset for a particular cluster.
 
 **Result:** 0 Success.
 -1 Error.
@@ -165,6 +165,8 @@ Source: [nestegg.h:258](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_17acc50677033048"></a>
 ## `nestegg_has_cues`
 
+Query the presence of cues.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -176,8 +178,6 @@ Source: [nestegg.h:258](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_has_cues ( nestegg * context )
 ```
-
-Query the presence of cues.
 
 **Result:** 0 The media has no cues.
 1 The media has cues.
@@ -198,6 +198,8 @@ Source: [nestegg.h:548](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_e5ab1d9446f52ebb"></a>
 ## `nestegg_init`
 
+Initialize a nestegg context. During initialization the parser will read forward in the stream processing all elements until the first block of media is reached. All track metadata has been processed at this point.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -212,8 +214,6 @@ Source: [nestegg.h:548](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_init ( nestegg * * context , nestegg_io io , nestegg_log callback , int64_t max_offset )
 ```
-
-Initialize a nestegg context. During initialization the parser will read forward in the stream processing all elements until the first block of media is reached. All track metadata has been processed at this point.
 
 **Result:** 0 Success.
 -1 Error.
@@ -234,6 +234,8 @@ Source: [nestegg.h:220](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_b8c46b23489e6e1d"></a>
 ## `nestegg_offset_seek`
 
+Seek to `offset.` Stream will seek directly to offset. Must be used to seek to the start of a cluster; the parser will not be able to understand other offsets.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -246,8 +248,6 @@ Source: [nestegg.h:220](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_offset_seek ( nestegg * context , uint64_t offset )
 ```
-
-Seek to `offset.` Stream will seek directly to offset. Must be used to seek to the start of a cluster; the parser will not be able to understand other offsets.
 
 **Result:** 0 Success.
 -1 Error.
@@ -268,6 +268,8 @@ Source: [nestegg.h:272](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_9def6d9d2205e8dc"></a>
 ## `nestegg_packet_additional_data`
 
+Get a pointer to additional data with identifier `id` of additional packet data. If `id` isn't present in the packet, returns -1.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -282,8 +284,6 @@ Source: [nestegg.h:272](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_additional_data ( nestegg_packet * packet , unsigned int id , unsigned char * * data , size_t * length )
 ```
-
-Get a pointer to additional data with identifier `id` of additional packet data. If `id` isn't present in the packet, returns -1.
 
 **Result:** 0 Success.
 -1 Error.
@@ -304,6 +304,8 @@ Source: [nestegg.h:472](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_4c74fcf8cb812ce7"></a>
 ## `nestegg_packet_count`
 
+Query the number of data chunks contained in `packet.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -316,8 +318,6 @@ Source: [nestegg.h:472](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_count ( nestegg_packet * packet , unsigned int * count )
 ```
-
-Query the number of data chunks contained in `packet.`
 
 **Result:** 0 Success.
 -1 Error.
@@ -338,6 +338,8 @@ Source: [nestegg.h:454](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_737b85f7fb38af76"></a>
 ## `nestegg_packet_data`
 
+Get a pointer to chunk number `item` of packet data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -352,8 +354,6 @@ Source: [nestegg.h:454](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_data ( nestegg_packet * packet , unsigned int item , unsigned char * * data , size_t * length )
 ```
-
-Get a pointer to chunk number `item` of packet data.
 
 **Result:** 0 Success.
 -1 Error.
@@ -374,6 +374,8 @@ Source: [nestegg.h:461](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_d49d119ea0ff5c8e"></a>
 ## `nestegg_packet_discard_padding`
 
+Returns discard_padding for given packet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -386,8 +388,6 @@ Source: [nestegg.h:461](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_discard_padding ( nestegg_packet * packet , int64_t * discard_padding )
 ```
-
-Returns discard_padding for given packet
 
 **Result:** 0 Success.
 -1 Error.
@@ -408,6 +408,8 @@ Source: [nestegg.h:485](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_78230c810cfe533b"></a>
 ## `nestegg_packet_duration`
 
+Query the duration in nanoseconds of `packet.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -420,8 +422,6 @@ Source: [nestegg.h:485](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_duration ( nestegg_packet * packet , uint64_t * duration )
 ```
-
-Query the duration in nanoseconds of `packet.`
 
 **Result:** 0 Success.
 -1 Error.
@@ -442,6 +442,8 @@ Source: [nestegg.h:447](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_fb7e74564808676f"></a>
 ## `nestegg_packet_encryption`
 
+Query if a packet is encrypted.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -453,8 +455,6 @@ Source: [nestegg.h:447](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_encryption ( nestegg_packet * packet )
 ```
-
-Query if a packet is encrypted.
 
 **Result:** #NESTEGG_PACKET_HAS_SIGNAL_BYTE_FALSE No signal byte, encryption
 information not read from packet.
@@ -482,6 +482,8 @@ Source: [nestegg.h:493](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_2a6d5f4302b3a832"></a>
 ## `nestegg_packet_end_offset`
 
+Query the logical stream position after a packet has been fully read. For SimpleBlock packets this is the end of the block; for BlockGroup packets this is the end of the entire group including any BlockDuration, ReferenceBlock, and BlockAdditions elements.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -494,8 +496,6 @@ Source: [nestegg.h:493](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_end_offset ( nestegg_packet * packet , int64_t * end_offset )
 ```
-
-Query the logical stream position after a packet has been fully read. For SimpleBlock packets this is the end of the block; for BlockGroup packets this is the end of the entire group including any BlockDuration, ReferenceBlock, and BlockAdditions elements.
 
 **Result:** 0 Success.
 -1 Error.
@@ -516,6 +516,8 @@ Source: [nestegg.h:538](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_f1fc0486dabc6791"></a>
 ## `nestegg_packet_has_keyframe`
 
+Query the keyframe status for a given packet.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -527,8 +529,6 @@ Source: [nestegg.h:538](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_has_keyframe ( nestegg_packet * packet )
 ```
-
-Query the keyframe status for a given packet.
 
 **Result:** #NESTEGG_PACKET_HAS_KEYFRAME_FALSE   Packet contains no keyframes.
 #NESTEGG_PACKET_HAS_KEYFRAME_TRUE    Packet contains keyframes.
@@ -551,6 +551,8 @@ Source: [nestegg.h:425](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_c4695af0858ffc8b"></a>
 ## `nestegg_packet_iv`
 
+Query the IV for an encrypted packet. Expects a packet from an encrypted track, and will return error if given a packet that has no signal btye.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -564,8 +566,6 @@ Source: [nestegg.h:425](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_iv ( nestegg_packet * packet , unsigned char const * * iv , size_t * length )
 ```
-
-Query the IV for an encrypted packet. Expects a packet from an encrypted track, and will return error if given a packet that has no signal btye.
 
 **Result:** 0 Success.
 -1 Error.
@@ -586,6 +586,8 @@ Source: [nestegg.h:506](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_8d69ba33acb9ce16"></a>
 ## `nestegg_packet_offsets`
 
+Query the packet for offsets.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -599,8 +601,6 @@ Source: [nestegg.h:506](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_offsets ( nestegg_packet * packet , uint32_t const * * partition_offsets , uint8_t * num_offsets )
 ```
-
-Query the packet for offsets.
 
 **Result:** 0 Success.
 -1 Error.
@@ -621,6 +621,8 @@ Source: [nestegg.h:518](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_423ff4390deb92b0"></a>
 ## `nestegg_packet_reference_block`
 
+Returns reference_block given packet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -633,8 +635,6 @@ Source: [nestegg.h:518](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_reference_block ( nestegg_packet * packet , int64_t * reference_block )
 ```
-
-Returns reference_block given packet
 
 **Result:** 0 Success.
 -1 Error.
@@ -655,6 +655,8 @@ Source: [nestegg.h:530](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_e53b4d7e411647eb"></a>
 ## `nestegg_packet_track`
 
+Query the track number of `packet.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -667,8 +669,6 @@ Source: [nestegg.h:530](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_track ( nestegg_packet * packet , unsigned int * track )
 ```
-
-Query the track number of `packet.`
 
 **Result:** 0 Success.
 -1 Error.
@@ -689,6 +689,8 @@ Source: [nestegg.h:433](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_7340c45ae49c9152"></a>
 ## `nestegg_packet_tstamp`
 
+Query the timestamp in nanoseconds of `packet.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -701,8 +703,6 @@ Source: [nestegg.h:433](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_packet_tstamp ( nestegg_packet * packet , uint64_t * tstamp )
 ```
-
-Query the timestamp in nanoseconds of `packet.`
 
 **Result:** 0 Success.
 -1 Error.
@@ -723,6 +723,8 @@ Source: [nestegg.h:440](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_84009f994768b882"></a>
 ## `nestegg_read_last_packet`
 
+Read the last packet for a track without affecting current parser state.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -736,8 +738,6 @@ Source: [nestegg.h:440](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_read_last_packet ( nestegg * context , unsigned int track , nestegg_packet * * packet )
 ```
-
-Read the last packet for a track without affecting current parser state.
 
 **Result:** 0       Success.
 -1      Error.
@@ -758,6 +758,8 @@ Source: [nestegg.h:403](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_18b563ab2e1eae7f"></a>
 ## `nestegg_read_packet`
 
+Read a packet of media data. A packet consists of one or more chunks of data associated with a single track. nestegg_read_packet should be called in a loop while the return value is 1 to drive the stream parser forward. @see nestegg_free_packet
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -770,8 +772,6 @@ Source: [nestegg.h:403](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_read_packet ( nestegg * context , nestegg_packet * * packet )
 ```
-
-Read a packet of media data. A packet consists of one or more chunks of data associated with a single track. nestegg_read_packet should be called in a loop while the return value is 1 to drive the stream parser forward. @see nestegg_free_packet
 
 **Result:** 1 Additional packets may be read in subsequent calls.
 0 End of stream.
@@ -793,6 +793,8 @@ Source: [nestegg.h:392](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_e6da36f56a9a2c5a"></a>
 ## `nestegg_read_reset`
 
+Reset parser state to the last valid state before nestegg_read_packet failed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -804,8 +806,6 @@ Source: [nestegg.h:392](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_read_reset ( nestegg * context )
 ```
-
-Reset parser state to the last valid state before nestegg_read_packet failed.
 
 **Result:** 0 Success.
 -1 Error.
@@ -838,6 +838,8 @@ Source: [nestegg.h:386](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_2aefd2c70e0dc63b"></a>
 ## `nestegg_read_total_frames_count`
 
+Read total frame count for a track without affecting current parser state.\ This MUST be called before any call to nestegg_read_packet!
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -850,8 +852,6 @@ Source: [nestegg.h:386](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_read_total_frames_count ( nestegg * context , uint64_t * frames_out )
 ```
-
-Read total frame count for a track without affecting current parser state.\ This MUST be called before any call to nestegg_read_packet!
 
 **Result:** 0         Success.
 -1        Error.
@@ -872,6 +872,8 @@ Source: [nestegg.h:413](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_66f52b7e9b1664f1"></a>
 ## `nestegg_sniff_mkv`
 
+Try to determine if the buffer looks like the beginning of a Mkv file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -884,8 +886,6 @@ Source: [nestegg.h:413](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_sniff_mkv ( unsigned char const * buffer , size_t length )
 ```
-
-Try to determine if the buffer looks like the beginning of a Mkv file.
 
 **Result:** 0 The file is not a Mkv file.
 1 The file is a Mkv Mkv.
@@ -906,6 +906,8 @@ Source: [nestegg.h:561](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_10edd758cdb5fa82"></a>
 ## `nestegg_sniff_webm`
 
+Try to determine if the buffer looks like the beginning of a WebM file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -918,8 +920,6 @@ Source: [nestegg.h:561](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_sniff_webm ( unsigned char const * buffer , size_t length )
 ```
-
-Try to determine if the buffer looks like the beginning of a WebM file.
 
 **Result:** 0 The file is not a WebM file.
 1 The file is a WebM file.
@@ -940,6 +940,8 @@ Source: [nestegg.h:554](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_0d9c77ab854a72e4"></a>
 ## `nestegg_track_audio_params`
 
+Query the audio parameters specified by `track.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -953,8 +955,6 @@ Source: [nestegg.h:554](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_audio_params ( nestegg * context , unsigned int track , nestegg_audio_params * params )
 ```
-
-Query the audio parameters specified by `track.`
 
 **Result:** 0 Success.
 -1 Error.
@@ -975,6 +975,8 @@ Source: [nestegg.h:345](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_0026c79e2638eb9e"></a>
 ## `nestegg_track_codec_data`
 
+Get a pointer to chunk number `item` of codec initialization data for track.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -990,8 +992,6 @@ Source: [nestegg.h:345](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_codec_data ( nestegg * context , unsigned int track , unsigned int item , unsigned char * * data , size_t * length )
 ```
-
-Get a pointer to chunk number `item` of codec initialization data for track.
 
 **Result:** 0 Success.
 -1 Error.
@@ -1012,6 +1012,8 @@ Source: [nestegg.h:323](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_671b2b4e6b37e393"></a>
 ## `nestegg_track_codec_data_count`
 
+Query the number of codec initialization chunks for `track.` Each chunk of data should be passed to the codec initialization functions in the order returned.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1025,8 +1027,6 @@ Source: [nestegg.h:323](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_codec_data_count ( nestegg * context , unsigned int track , unsigned int * count )
 ```
-
-Query the number of codec initialization chunks for `track.` Each chunk of data should be passed to the codec initialization functions in the order returned.
 
 **Result:** 0 Success.
 -1 Error.
@@ -1047,6 +1047,8 @@ Source: [nestegg.h:312](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_78dc994acee1cd41"></a>
 ## `nestegg_track_codec_id`
 
+Query the codec ID specified by `track.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1059,8 +1061,6 @@ Source: [nestegg.h:312](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_codec_id ( nestegg * context , unsigned int track )
 ```
-
-Query the codec ID specified by `track.`
 
 **Result:** #NESTEGG_CODEC_VP8     Track codec is VP8.
 #NESTEGG_CODEC_VP9     Track codec is VP9.
@@ -1086,6 +1086,8 @@ Source: [nestegg.h:300](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_539a23147bacaa97"></a>
 ## `nestegg_track_content_enc_key_id`
 
+Query the ContentEncKeyId for `track.` Will return an error if the track in not encrypted, or is not recognized.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1100,8 +1102,6 @@ Source: [nestegg.h:300](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_content_enc_key_id ( nestegg * context , unsigned int track , unsigned char const * * content_enc_key_id , size_t * content_enc_key_id_length )
 ```
-
-Query the ContentEncKeyId for `track.` Will return an error if the track in not encrypted, or is not recognized.
 
 **Result:** 0 Success.
 -1 Error.
@@ -1122,6 +1122,8 @@ Source: [nestegg.h:363](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_733291c55bf38748"></a>
 ## `nestegg_track_count`
 
+Query the number of tracks in the media stream.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1134,8 +1136,6 @@ Source: [nestegg.h:363](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_count ( nestegg * context , unsigned int * tracks )
 ```
-
-Query the number of tracks in the media stream.
 
 **Result:** 0 Success.
 -1 Error.
@@ -1156,6 +1156,8 @@ Source: [nestegg.h:251](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_7822adac378c2a23"></a>
 ## `nestegg_track_default_duration`
 
+Query the default frame duration for `track.` For a video track, this is typically the inverse of the video frame rate.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1169,8 +1171,6 @@ Source: [nestegg.h:251](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_default_duration ( nestegg * context , unsigned int track , uint64_t * duration )
 ```
-
-Query the default frame duration for `track.` For a video track, this is typically the inverse of the video frame rate.
 
 **Result:** 0 Success.
 -1 Error.
@@ -1191,6 +1191,8 @@ Source: [nestegg.h:376](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_2841089fd82ca616"></a>
 ## `nestegg_track_encoding`
 
+Query the encoding status for `track.` If a track has multiple encodings the first will be returned.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1203,8 +1205,6 @@ Source: [nestegg.h:376](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_encoding ( nestegg * context , unsigned int track )
 ```
-
-Query the encoding status for `track.` If a track has multiple encodings the first will be returned.
 
 **Result:** #NESTEGG_ENCODING_COMPRESSION The track is compressed, but not encrypted.
 #NESTEGG_ENCODING_ENCRYPTION The track is encrypted and compressed.
@@ -1226,6 +1226,8 @@ Source: [nestegg.h:354](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_3e7869317e00aff3"></a>
 ## `nestegg_track_seek`
 
+Seek `track` to `tstamp.` Stream seek will terminate at the earliest key point in the stream at or before `tstamp.` Other tracks in the stream will output packets with unspecified but nearby timestamps.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1239,8 +1241,6 @@ Source: [nestegg.h:354](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_seek ( nestegg * context , unsigned int track , uint64_t tstamp )
 ```
-
-Seek `track` to `tstamp.` Stream seek will terminate at the earliest key point in the stream at or before `tstamp.` Other tracks in the stream will output packets with unspecified but nearby timestamps.
 
 **Result:** 0 Success.
 -1 Error.
@@ -1261,6 +1261,8 @@ Source: [nestegg.h:281](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_8c60cd4a03dcbfe9"></a>
 ## `nestegg_track_type`
 
+Query the type specified by `track.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1273,8 +1275,6 @@ Source: [nestegg.h:281](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_type ( nestegg * context , unsigned int track )
 ```
-
-Query the type specified by `track.`
 
 **Result:** #NESTEGG_TRACK_VIDEO   Track type is video.
 #NESTEGG_TRACK_AUDIO   Track type is audio.
@@ -1297,6 +1297,8 @@ Source: [nestegg.h:291](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_086d87a73a2b1579"></a>
 ## `nestegg_track_video_params`
 
+Query the video parameters specified by `track.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1310,8 +1312,6 @@ Source: [nestegg.h:291](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 ```c
 int nestegg_track_video_params ( nestegg * context , unsigned int track , nestegg_video_params * params )
 ```
-
-Query the video parameters specified by `track.`
 
 **Result:** 0 Success.
 -1 Error.
@@ -1332,6 +1332,8 @@ Source: [nestegg.h:336](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 <a id="method-capi_e8192bcbe59db5ff"></a>
 ## `nestegg_tstamp_scale`
 
+Query the tstamp scale of the media stream in nanoseconds.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1345,19 +1347,22 @@ Source: [nestegg.h:336](https://github.com/kinetiknz/nestegg/blob/767aab25013ace
 int nestegg_tstamp_scale ( nestegg * context , uint64_t * scale )
 ```
 
-Query the tstamp scale of the media stream in nanoseconds.
-
 **Result:** 0 Success.
 -1 Error.
-
-note: Timestamps presented by nestegg have been scaled by this value
-before presentation to the caller.
 
 **Call shape [`nestegg_tstamp_scale`](../video.lm2#L2731):**
 
 ```lm2
 video\nestegg\nestegg_tstamp_scale(input_context input_scale)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: Timestamps presented by nestegg have been scaled by this value
+before presentation to the caller.
+
+</details>
 
 **C implementation:** [nestegg.c:2787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Fsrc%2Fnestegg.c&lang=en#line-2787)
 

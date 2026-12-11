@@ -39,6 +39,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_0c21c2a7b33f129b"></a>
 ## `geod_direct`
 
+Solve the direct geodesic problem.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -57,24 +59,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 void GEOD_DLL geod_direct ( const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , double s12 , double * plat2 , double * plon2 , double * pazi2 )
 ```
-
-Solve the direct geodesic problem.
-
-g must have been initialized with a call to geod_init().  `lat1`
-should be in the range [−90°, 90°].  The values of `lon2`
-and `azi2` returned are in the range [−180°, 180°].  Any of
-the "return" arguments `plat2`, etc., may be replaced by 0, if you do not
-need some quantities computed.
-
-If either point is at a pole, the azimuth is defined by keeping the
-longitude fixed, writing `lat` = ±(90° − ε), and
-taking the limit ε → 0+.  An arc length greater that 180°
-signifies a geodesic which is not a shortest path.  (For a prolate
-ellipsoid, an additional condition is necessary for a shortest path: the
-longitudinal extent must not exceed of 180°.)
-
-Example, determine the point 10000 km NE of JFK:
-********************************************************************
 
 **Native result:** `void GEOD_DLL`.
 
@@ -111,6 +95,27 @@ Supply numeric strings on standard input. The source comment lists supported for
 geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+g must have been initialized with a call to geod_init().  `lat1`
+should be in the range [−90°, 90°].  The values of `lon2`
+and `azi2` returned are in the range [−180°, 180°].  Any of
+the "return" arguments `plat2`, etc., may be replaced by 0, if you do not
+need some quantities computed.
+
+If either point is at a pole, the azimuth is defined by keeping the
+longitude fixed, writing `lat` = ±(90° − ε), and
+taking the limit ε → 0+.  An arc length greater that 180°
+signifies a geodesic which is not a shortest path.  (For a prolate
+ellipsoid, an additional condition is necessary for a shortest path: the
+longitudinal extent must not exceed of 180°.)
+
+Example, determine the point 10000 km NE of JFK:
+********************************************************************
+
+</details>
+
 **C implementation:** [geodesic.c:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-692)
 
 Source: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L147) · [geodesic.h:183](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L183) · [direct.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/direct.c#L28)
@@ -120,6 +125,8 @@ Source: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_56093e955659ac4e"></a>
 ## `geod_directline`
+
+Initialize a geod_geodesicline object in terms of the direct geodesic problem.
 
 ### Arguments
 
@@ -139,8 +146,6 @@ Source: [geodesic.h:147](https://github.com/geographiclib/geographiclib-c/blob/3
 void GEOD_DLL geod_directline ( struct geod_geodesicline * l , const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , double s12 , unsigned caps )
 ```
 
-Initialize a geod_geodesicline object in terms of the direct geodesic problem.
-
 **Native result:** `void GEOD_DLL`.
 
 **Call shape [`geod_directline`](../geo.lm2#L2420):**
@@ -158,6 +163,8 @@ Source: [geodesic.h:354](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_ff5d23aa23cd4fa2"></a>
 ## `geod_gendirect`
+
+The general direct geodesic problem.
 
 ### Arguments
 
@@ -184,7 +191,16 @@ Source: [geodesic.h:354](https://github.com/geographiclib/geographiclib-c/blob/3
 double GEOD_DLL geod_gendirect ( const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , unsigned flags , double s12_a12 , double * plat2 , double * plon2 , double * pazi2 , double * ps12 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
 ```
 
-The general direct geodesic problem.
+**Result:** `a12` arc length from point 1 to point 2 (degrees).
+
+**Call shape [`geod_gendirect`](../geo.lm2#L2176):**
+
+```lm2
+geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 g must have been initialized with a call to geod_init().  `lat1`
 should be in the range [−90°, 90°].  The function value \e
@@ -197,13 +213,7 @@ that the quantity `lon2` − `lon1` indicates how many times and in
 what sense the geodesic encircles the ellipsoid.
 ********************************************************************
 
-**Result:** `a12` arc length from point 1 to point 2 (degrees).
-
-**Call shape [`geod_gendirect`](../geo.lm2#L2176):**
-
-```lm2
-geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
-```
+</details>
 
 **C implementation:** [geodesic.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-668)
 
@@ -214,6 +224,8 @@ Source: [geodesic.h:187](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_a095513452939bb2"></a>
 ## `geod_gendirectline`
+
+Initialize a geod_geodesicline object in terms of the direct geodesic problem specified in terms of either distance or arc length.
 
 ### Arguments
 
@@ -234,8 +246,6 @@ Source: [geodesic.h:187](https://github.com/geographiclib/geographiclib-c/blob/3
 void GEOD_DLL geod_gendirectline ( struct geod_geodesicline * l , const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , unsigned flags , double s12_a12 , unsigned caps )
 ```
 
-Initialize a geod_geodesicline object in terms of the direct geodesic problem specified in terms of either distance or arc length.
-
 **Native result:** `void GEOD_DLL`.
 
 **Call shape [`geod_gendirectline`](../geo.lm2#L2477):**
@@ -253,6 +263,8 @@ Source: [geodesic.h:381](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_526003efb9fc7595"></a>
 ## `geod_geninverse`
+
+The general inverse geodesic calculation.
 
 ### Arguments
 
@@ -277,14 +289,6 @@ Source: [geodesic.h:381](https://github.com/geographiclib/geographiclib-c/blob/3
 double GEOD_DLL geod_geninverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
 ```
 
-The general inverse geodesic calculation.
-
-g must have been initialized with a call to geod_init().  `lat1` and
-lat2 should be in the range [−90°, 90°].  Any of the
-"return" arguments `ps12`, etc., may be replaced by 0, if you do not need
-some quantities computed.
-********************************************************************
-
 **Result:** `a12` arc length from point 1 to point 2 (degrees).
 
 **Call shape [`geod_geninverse`](../geo.lm2#L2136):**
@@ -292,6 +296,17 @@ some quantities computed.
 ```lm2
 geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+g must have been initialized with a call to geod_init().  `lat1` and
+lat2 should be in the range [−90°, 90°].  Any of the
+"return" arguments `ps12`, etc., may be replaced by 0, if you do not need
+some quantities computed.
+********************************************************************
+
+</details>
 
 **C implementation:** [geodesic.c:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1054)
 
@@ -302,6 +317,8 @@ Source: [geodesic.h:276](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_d523970b980f6516"></a>
 ## `geod_genposition`
+
+The general position function.
 
 ### Arguments
 
@@ -324,26 +341,6 @@ Source: [geodesic.h:276](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 double GEOD_DLL geod_genposition ( const struct geod_geodesicline * l , unsigned flags , double s12_a12 , double * plat2 , double * plon2 , double * pazi2 , double * ps12 , double * pm12 , double * pM12 , double * pM21 , double * pS12 )
 ```
-
-The general position function.
-
-l must have been initialized with a call to geod_lineinit() with \e
-caps |= ::GEOD_DISTANCE_IN.  The value `azi2` returned is in the range
-[−180°, 180°].  Any of the "return" arguments `plat2`,
-etc., may be replaced by 0, if you do not need some quantities
-computed.  Requesting a value which `l` is not capable of computing
-is not an error; the corresponding argument will not be altered.
-
-With `flags` & ::GEOD_LONG_UNROLL bit set, the longitude is "unrolled" so
-that the quantity `lon2` − `lon1` indicates how many times and in
-what sense the geodesic encircles the ellipsoid.
-
-Example, compute way points between JFK and Singapore Changi Airport using
-geod_genposition().  In this example, the points are evenly spaced in arc
-length (and so only approximately equally spaced in distance).  This is
-faster than using geod_position() and would be appropriate if drawing the
-path on a map.
-********************************************************************
 
 **Result:** `a12` arc length from point 1 to point 2 (degrees).
 
@@ -370,6 +367,29 @@ path on a map.
 geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+l must have been initialized with a call to geod_lineinit() with \e
+caps |= ::GEOD_DISTANCE_IN.  The value `azi2` returned is in the range
+[−180°, 180°].  Any of the "return" arguments `plat2`,
+etc., may be replaced by 0, if you do not need some quantities
+computed.  Requesting a value which `l` is not capable of computing
+is not an error; the corresponding argument will not be altered.
+
+With `flags` & ::GEOD_LONG_UNROLL bit set, the longitude is "unrolled" so
+that the quantity `lon2` − `lon1` indicates how many times and in
+what sense the geodesic encircles the ellipsoid.
+
+Example, compute way points between JFK and Singapore Changi Airport using
+geod_genposition().  In this example, the points are evenly spaced in arc
+length (and so only approximately equally spaced in distance).  This is
+faster than using geod_position() and would be appropriate if drawing the
+path on a map.
+********************************************************************
+
+</details>
+
 **C implementation:** [geodesic.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-445)
 
 Source: [geodesic.h:486](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L486) · [geodesic.h:550](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L550)
@@ -379,6 +399,8 @@ Source: [geodesic.h:486](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_6d51b443b7581cfe"></a>
 ## `geod_gensetdistance`
+
+Specify position of point 3 in terms of either distance or arc length.
 
 ### Arguments
 
@@ -393,8 +415,6 @@ Source: [geodesic.h:486](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 void GEOD_DLL geod_gensetdistance ( struct geod_geodesicline * l , unsigned flags , double s13_a13 )
 ```
-
-Specify position of point 3 in terms of either distance or arc length.
 
 **Native result:** `void GEOD_DLL`.
 
@@ -414,6 +434,8 @@ Source: [geodesic.h:569](https://github.com/geographiclib/geographiclib-c/blob/3
 <a id="method-capi_aa25a8704ef3bb24"></a>
 ## `geod_init`
 
+Initialize a geod_geodesic object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -427,8 +449,6 @@ Source: [geodesic.h:569](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 void GEOD_DLL geod_init ( struct geod_geodesic * g , double a , double f )
 ```
-
-Initialize a geod_geodesic object.
 
 **Native result:** `void GEOD_DLL`.
 
@@ -467,6 +487,8 @@ Source: [geodesic.h:138](https://github.com/geographiclib/geographiclib-c/blob/3
 <a id="method-capi_1ddf2392ac9cac68"></a>
 ## `geod_inverse`
 
+Solve the inverse geodesic problem.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -485,26 +507,6 @@ Source: [geodesic.h:138](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 void GEOD_DLL geod_inverse ( const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , double * ps12 , double * pazi1 , double * pazi2 )
 ```
-
-Solve the inverse geodesic problem.
-
-g must have been initialized with a call to geod_init().  `lat1` and
-lat2 should be in the range [−90°, 90°].  The values of
-azi1 and `azi2` returned are in the range [−180°, 180°].
-Any of the "return" arguments, `ps12`, etc., may be replaced by 0, if you
-do not need some quantities computed.
-
-If either point is at a pole, the azimuth is defined by keeping the
-longitude fixed, writing `lat` = ±(90° − ε), and
-taking the limit ε → 0+.
-
-The solution to the inverse problem is found using Newton's method.  If
-this fails to converge (this is very unlikely in geodetic applications
-but does occur for very eccentric ellipsoids), then the bisection method
-is used to refine the solution.
-
-Example, determine the distance between JFK and Singapore Changi Airport:
-********************************************************************
 
 **Native result:** `void GEOD_DLL`.
 
@@ -541,6 +543,29 @@ Supply numeric strings on standard input. The source comment lists supported for
 geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+g must have been initialized with a call to geod_init().  `lat1` and
+lat2 should be in the range [−90°, 90°].  The values of
+azi1 and `azi2` returned are in the range [−180°, 180°].
+Any of the "return" arguments, `ps12`, etc., may be replaced by 0, if you
+do not need some quantities computed.
+
+If either point is at a pole, the azimuth is defined by keeping the
+longitude fixed, writing `lat` = ±(90° − ε), and
+taking the limit ε → 0+.
+
+The solution to the inverse problem is found using Newton's method.  If
+this fails to converge (this is very unlikely in geodetic applications
+but does occur for very eccentric ellipsoids), then the bisection method
+is used to refine the solution.
+
+Example, determine the distance between JFK and Singapore Changi Airport:
+********************************************************************
+
+</details>
+
 **C implementation:** [geodesic.c:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1085)
 
 Source: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L233) · [geodesic.h:271](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L271) · [inverse.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/inverse.c#L28)
@@ -550,6 +575,8 @@ Source: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_ca37107106eb5591"></a>
 ## `geod_inverseline`
+
+Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
 
 ### Arguments
 
@@ -569,8 +596,6 @@ Source: [geodesic.h:233](https://github.com/geographiclib/geographiclib-c/blob/3
 void GEOD_DLL geod_inverseline ( struct geod_geodesicline * l , const struct geod_geodesic * g , double lat1 , double lon1 , double lat2 , double lon2 , unsigned caps )
 ```
 
-Initialize a geod_geodesicline object in terms of the inverse geodesic problem.
-
 **Native result:** `void GEOD_DLL`.
 
 **Call shape [`geod_inverseline`](../geo.lm2#L2446):**
@@ -589,6 +614,8 @@ Source: [geodesic.h:412](https://github.com/geographiclib/geographiclib-c/blob/3
 <a id="method-capi_7596259e58406e18"></a>
 ## `geod_lineinit`
 
+Initialize a geod_geodesicline object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -606,7 +633,16 @@ Source: [geodesic.h:412](https://github.com/geographiclib/geographiclib-c/blob/3
 void GEOD_DLL geod_lineinit ( struct geod_geodesicline * l , const struct geod_geodesic * g , double lat1 , double lon1 , double azi1 , unsigned caps )
 ```
 
-Initialize a geod_geodesicline object.
+**Native result:** `void GEOD_DLL`.
+
+**Call shape [`geod_lineinit`](../geo.lm2#L2500):**
+
+```lm2
+geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 g must have been initialized with a call to geod_init().  `lat1`
 should be in the range [−90°, 90°].
@@ -634,13 +670,7 @@ When initialized by this function, point 3 is undefined (l->s13 = l->a13 =
 NaN).
 ********************************************************************
 
-**Native result:** `void GEOD_DLL`.
-
-**Call shape [`geod_lineinit`](../geo.lm2#L2500):**
-
-```lm2
-geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
-```
+</details>
 
 **C implementation:** [geodesic.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-419)
 
@@ -651,6 +681,8 @@ Source: [geodesic.h:310](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_27244952222eeab7"></a>
 ## `geod_polygon_addedge`
+
+Add an edge to the polygon or polyline.
 
 ### Arguments
 
@@ -667,7 +699,16 @@ Source: [geodesic.h:310](https://github.com/geographiclib/geographiclib-c/blob/3
 void GEOD_DLL geod_polygon_addedge ( const struct geod_geodesic * g , struct geod_polygon * p , double azi , double s )
 ```
 
-Add an edge to the polygon or polyline.
+**Native result:** `void GEOD_DLL`.
+
+**Call shape [`geod_polygon_addedge`](../geo.lm2#L2284):**
+
+```lm2
+geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 g and `p` must have been initialized with calls to geod_init() and
 geod_polygon_init(), respectively.  The same `g` must be used for all the
@@ -676,13 +717,7 @@ added yet.  The `lat` and `lon` fields of `p` give the location of the
 new vertex.
 ********************************************************************
 
-**Native result:** `void GEOD_DLL`.
-
-**Call shape [`geod_polygon_addedge`](../geo.lm2#L2284):**
-
-```lm2
-geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
-```
+</details>
 
 **C implementation:** [geodesic.c:1847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1847)
 
@@ -693,6 +728,8 @@ Source: [geodesic.h:637](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_80429e3911b491b0"></a>
 ## `geod_polygon_addpoint`
+
+Add a point to the polygon or polyline.
 
 ### Arguments
 
@@ -708,17 +745,6 @@ Source: [geodesic.h:637](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 void GEOD_DLL geod_polygon_addpoint ( const struct geod_geodesic * g , struct geod_polygon * p , double lat , double lon )
 ```
-
-Add a point to the polygon or polyline.
-
-g and `p` must have been initialized with calls to geod_init() and
-geod_polygon_init(), respectively.  The same `g` must be used for all the
-points and edges in a polygon.  `lat` should be in the range
-[−90°, 90°].
-
-An example of the use of this function is given in the documentation for
-geod_polygon_compute().
-********************************************************************
 
 **Native result:** `void GEOD_DLL`.
 
@@ -745,6 +771,20 @@ Supply numeric strings on standard input. The source comment lists supported for
 geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+g and `p` must have been initialized with calls to geod_init() and
+geod_polygon_init(), respectively.  The same `g` must be used for all the
+points and edges in a polygon.  `lat` should be in the range
+[−90°, 90°].
+
+An example of the use of this function is given in the documentation for
+geod_polygon_compute().
+********************************************************************
+
+</details>
+
 **C implementation:** [geodesic.c:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1826)
 
 Source: [geodesic.h:615](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L615) · [geodesic.h:633](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L633) · [planimeter.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L33)
@@ -754,6 +794,8 @@ Source: [geodesic.h:615](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_d7459d3e8916986e"></a>
 ## `geod_polygon_clear`
+
+Clear the polygon, allowing a new polygon to be started.
 
 ### Arguments
 
@@ -766,8 +808,6 @@ Source: [geodesic.h:615](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 void GEOD_DLL geod_polygon_clear ( struct geod_polygon * p )
 ```
-
-Clear the polygon, allowing a new polygon to be started.
 
 **Native result:** `void GEOD_DLL`.
 
@@ -787,6 +827,8 @@ Source: [geodesic.h:608](https://github.com/geographiclib/geographiclib-c/blob/3
 <a id="method-capi_3b3aaeb3065dffda"></a>
 ## `geod_polygon_compute`
 
+Return the results for a polygon.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -803,17 +845,6 @@ Source: [geodesic.h:608](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 unsigned GEOD_DLL geod_polygon_compute ( const struct geod_geodesic * g , const struct geod_polygon * p , int reverse , int sign , double * pA , double * pP )
 ```
-
-Return the results for a polygon.
-
-pA or `pP` to zero, if you do not want the corresponding quantity
-returned.
-
-More points can be added to the polygon after this call.
-
-Example, compute the perimeter and area of the geodesic triangle with
-vertices (0°N,0°E), (0°N,90°E), (90°N,0°E).
-********************************************************************
 
 **Result:** the number of points.
 
@@ -863,6 +894,20 @@ Supply numeric strings on standard input. The source comment lists supported for
 geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+pA or `pP` to zero, if you do not want the corresponding quantity
+returned.
+
+More points can be added to the polygon after this call.
+
+Example, compute the perimeter and area of the geodesic triangle with
+vertices (0°N,0°E), (0°N,90°E), (90°N,0°E).
+********************************************************************
+
+</details>
+
 **C implementation:** [geodesic.c:1868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1868)
 
 Source: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L657) · [geodesic.h:702](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L702) · [planimeter.c:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/geodesic/tools/planimeter.c#L34)
@@ -872,6 +917,8 @@ Source: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_8080e962e56ab2a9"></a>
 ## `geod_polygon_init`
+
+Initialize a geod_polygon object.
 
 ### Arguments
 
@@ -885,8 +932,6 @@ Source: [geodesic.h:657](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 void GEOD_DLL geod_polygon_init ( struct geod_polygon * p , int polylinep )
 ```
-
-Initialize a geod_polygon object.
 
 **Native result:** `void GEOD_DLL`.
 
@@ -926,6 +971,8 @@ Source: [geodesic.h:587](https://github.com/geographiclib/geographiclib-c/blob/3
 <a id="method-capi_9f42006a5ac78ac8"></a>
 ## `geod_polygon_testedge`
 
+Return the results assuming a tentative final test point is added via an azimuth and distance; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addedge() and geod_polygon_compute() are used.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -944,8 +991,6 @@ Source: [geodesic.h:587](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 unsigned GEOD_DLL geod_polygon_testedge ( const struct geod_geodesic * g , const struct geod_polygon * p , double azi , double s , int reverse , int sign , double * pA , double * pP )
 ```
-
-Return the results assuming a tentative final test point is added via an azimuth and distance; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addedge() and geod_polygon_compute() are used.
 
 **Result:** the number of points.
 ********************************************************************
@@ -966,6 +1011,8 @@ Source: [geodesic.h:739](https://github.com/geographiclib/geographiclib-c/blob/3
 <a id="method-capi_b1ad9400e99ac427"></a>
 ## `geod_polygon_testpoint`
 
+Return the results assuming a tentative final test point is added; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addpoint() and geod_polygon_compute() are used.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -985,11 +1032,6 @@ Source: [geodesic.h:739](https://github.com/geographiclib/geographiclib-c/blob/3
 unsigned GEOD_DLL geod_polygon_testpoint ( const struct geod_geodesic * g , const struct geod_polygon * p , double lat , double lon , int reverse , int sign , double * pA , double * pP )
 ```
 
-Return the results assuming a tentative final test point is added; however, the data for the test point is not saved. This lets you report a running result for the perimeter and area as the user moves the mouse cursor. Ordinary floating point arithmetic is used to accumulate the data for the test point; thus the area and perimeter returned are less accurate than if geod_polygon_addpoint() and geod_polygon_compute() are used.
-
-lat should be in the range [−90°, 90°].
-********************************************************************
-
 **Result:** the number of points.
 
 **Call shape [`geod_polygon_testpoint`](../geo.lm2#L2238):**
@@ -997,6 +1039,14 @@ lat should be in the range [−90°, 90°].
 ```lm2
 geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+lat should be in the range [−90°, 90°].
+********************************************************************
+
+</details>
 
 **C implementation:** [geodesic.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1893)
 
@@ -1007,6 +1057,8 @@ Source: [geodesic.h:707](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_5d48fa951877e053"></a>
 ## `geod_polygonarea`
+
+A simple interface for computing the area of a geodesic polygon.
 
 ### Arguments
 
@@ -1024,19 +1076,6 @@ Source: [geodesic.h:707](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 void GEOD_DLL geod_polygonarea ( const struct geod_geodesic * g , double lats [ ] , double lons [ ] , int n , double * pA , double * pP )
 ```
-
-A simple interface for computing the area of a geodesic polygon.
-
-lats should be in the range [−90°, 90°].
-
-Arbitrarily complex polygons are allowed.  In the case self-intersecting
-of polygons the area is accumulated "algebraically", e.g., the areas of
-the 2 loops in a figure-8 polygon will partially cancel.  There's no need
-to "close" the polygon by repeating the first vertex.  The area returned
-is signed with counter-clockwise traversal being treated as positive.
-
-Example, compute the area of Antarctica:
-********************************************************************
 
 **Native result:** `void GEOD_DLL`.
 
@@ -1061,6 +1100,22 @@ Example, compute the area of Antarctica:
 geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+lats should be in the range [−90°, 90°].
+
+Arbitrarily complex polygons are allowed.  In the case self-intersecting
+of polygons the area is accumulated "algebraically", e.g., the areas of
+the 2 loops in a figure-8 polygon will partially cancel.  There's no need
+to "close" the polygon by repeating the first vertex.  The area returned
+is signed with counter-clockwise traversal being treated as positive.
+
+Example, compute the area of Antarctica:
+********************************************************************
+
+</details>
+
 **C implementation:** [geodesic.c:1974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-1974)
 
 Source: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L770) · [geodesic.h:803](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L803)
@@ -1070,6 +1125,8 @@ Source: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_d166686d72f355ea"></a>
 ## `geod_position`
+
+Compute the position along a geod_geodesicline.
 
 ### Arguments
 
@@ -1086,19 +1143,6 @@ Source: [geodesic.h:770](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 void GEOD_DLL geod_position ( const struct geod_geodesicline * l , double s12 , double * plat2 , double * plon2 , double * pazi2 )
 ```
-
-Compute the position along a geod_geodesicline.
-
-l must have been initialized with a call, e.g., to geod_lineinit(),
-with `caps` |= ::GEOD_DISTANCE_IN (or `caps` = 0).  The values of \e
-lon2 and `azi2` returned are in the range [−180°, 180°].
-Any of the "return" arguments `plat2`, etc., may be replaced by 0, if you
-do not need some quantities computed.
-
-Example, compute way points between JFK and Singapore Changi Airport
-the "obvious" way using geod_direct():
-A faster way using geod_position():
-********************************************************************
 
 **Native result:** `void GEOD_DLL`.
 
@@ -1137,6 +1181,22 @@ A faster way using geod_position():
 geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+l must have been initialized with a call, e.g., to geod_lineinit(),
+with `caps` |= ::GEOD_DISTANCE_IN (or `caps` = 0).  The values of \e
+lon2 and `azi2` returned are in the range [−180°, 180°].
+Any of the "return" arguments `plat2`, etc., may be replaced by 0, if you
+do not need some quantities computed.
+
+Example, compute way points between JFK and Singapore Changi Airport
+the "obvious" way using geod_direct():
+A faster way using geod_position():
+********************************************************************
+
+</details>
+
 **C implementation:** [geodesic.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=en#line-662)
 
 Source: [geodesic.h:438](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L438) · [geodesic.h:483](https://github.com/geographiclib/geographiclib-c/blob/321c9a61359661fc2afa650dc888f5b1f5652443/src/geodesic.h#L483)
@@ -1146,6 +1206,8 @@ Source: [geodesic.h:438](https://github.com/geographiclib/geographiclib-c/blob/3
 
 <a id="method-capi_9ede2e257a1b2a28"></a>
 ## `geod_setdistance`
+
+Specify position of point 3 in terms of distance.
 
 ### Arguments
 
@@ -1159,8 +1221,6 @@ Source: [geodesic.h:438](https://github.com/geographiclib/geographiclib-c/blob/3
 ```c
 void GEOD_DLL geod_setdistance ( struct geod_geodesicline * l , double s13 )
 ```
-
-Specify position of point 3 in terms of distance.
 
 **Native result:** `void GEOD_DLL`.
 

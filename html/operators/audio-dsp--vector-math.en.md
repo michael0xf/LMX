@@ -336,6 +336,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   audio\dsp\liquid_dsp\dotprod_crcf_destroy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy the structured dotprod object
+
+  </details>
+
   **C implementation:** [dotprod_crcf.av.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=en#line-164)
 
   Source: [dotprod_crcf.av.c:163](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L163) · [liquid.h:1381](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1381)
@@ -372,6 +379,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   audio\dsp\liquid_dsp\dotprod_crcf_print(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print the dotprod object
+
+  </details>
+
   **C implementation:** [dotprod_crcf.av.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=en#line-177)
 
   Source: [dotprod_crcf.av.c:176](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L176) · [liquid.h:1384](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1384)
@@ -390,6 +404,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   audio\dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  re-create the structured dotprod object
+
+  </details>
+
   **C implementation:** [dotprod_crcf.av.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=en#line-144)
 
   Source: [dotprod_crcf.av.c:143](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L143) · [liquid.h:1357](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1357)
@@ -407,6 +428,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(input__q input__v input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  re-create the structured dotprod object
+
+  </details>
 
   **C implementation:** [dotprod_crcf.av.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=en#line-154)
 
@@ -534,6 +562,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   audio\dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  destroy the structured dotprod object
+
+  </details>
+
   **C implementation:** [dotprod_rrrf.av.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=en#line-159)
 
   Source: [dotprod_rrrf.av.c:158](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L158) · [liquid.h:1381](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1381)
@@ -551,6 +586,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_execute(input__q input__x input__y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  execute vectorized structured inner dot product
+
+  </details>
 
   **C implementation:** [dotprod_rrrf.av.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=en#line-182)
 
@@ -570,6 +612,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   audio\dsp\liquid_dsp\dotprod_rrrf_print(input__q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  print the dotprod object
+
+  </details>
+
   **C implementation:** [dotprod_rrrf.av.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=en#line-172)
 
   Source: [dotprod_rrrf.av.c:171](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L171) · [liquid.h:1384](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1384)
@@ -587,6 +636,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  re-create the structured dotprod object
+
+  </details>
 
   **C implementation:** [dotprod_rrrf.av.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=en#line-139)
 
@@ -606,6 +662,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(input__q input__v input__n)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  re-create the structured dotprod object
+
+  </details>
+
   **C implementation:** [dotprod_rrrf.av.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=en#line-149)
 
   Source: [dotprod_rrrf.av.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L148) · [liquid.h:1367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1367)
@@ -624,6 +687,16 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   audio\dsp\liquid_dsp\dotprod_rrrf_run(input__v input__x input__n input__y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  basic dot product
+
+  basic dot product
+  _h      :   coefficients array [size: 1 x _n]
+
+  </details>
+
   **C implementation:** [dotprod_rrrf.av.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=en#line-41)
 
   Source: [dotprod_rrrf.av.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L34) · [liquid.h:1318](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1318)
@@ -641,6 +714,14 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_run4(input__v input__x input__n input__y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  basic dot product, unrolling loop
+  _h      :   coefficients array [size: 1 x _n]
+
+  </details>
 
   **C implementation:** [dotprod_rrrf.av.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=en#line-59)
 
@@ -677,6 +758,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ```lm2
   audio\dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  count the binary dot-product between two integers
+
+  </details>
 
   **C implementation:** [byte_utilities.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=en#line-102)
 
@@ -1124,6 +1212,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   audio\dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  vector multiplication (AVX)
+
+  </details>
+
   **C implementation:** [vectorf_mul.avx.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvectorf_mul.avx.c&lang=en#line-30)
 
   Source: [vectorf_mul.avx.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/vector/src/vectorf_mul.avx.c#L23) · [liquid.h:11047](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11047)
@@ -1141,6 +1236,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  basic vector scalar multiplication, unrolling loop
+
+  </details>
 
   **C implementation:** [vectorf_mul.avx.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvectorf_mul.avx.c&lang=en#line-63)
 
@@ -1239,6 +1341,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  append a log message with variable arguments
+
+  </details>
 
   **C implementation — source variants:** [logging.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-635) · [logging.c:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=en#line-780)
 
@@ -4156,6 +4265,19 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   audio\dsp\liquid_dsp\smatrixb_mulf(input__A input__x input__mx input__nx input__y input__my input__ny)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  multiply sparse binary matrix by floating-point matrix
+  _q  :   sparse matrix, [size: A->M x A->N]
+
+  smatrix cross methods
+
+  multiply sparse binary matrix by floating-point matrix
+  _q  :   sparse matrix [size: A->M x A->N]
+
+  </details>
+
   **C implementation:** [smatrixb.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrixb.c&lang=en#line-59)
 
   Source: [smatrixb.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/matrix/src/smatrixb.c#L51) · [liquid.h:8703](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8703)
@@ -4277,6 +4399,13 @@ For example, a 2 × 3 matrix multiplied by a 3 × 4 matrix gives a 2 × 4 matrix
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_vmulf(input__q input__x input__y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  multiply sparse binary matrix by floating-point vector
+
+  </details>
 
   **C implementation:** [smatrixb.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrixb.c&lang=en#line-96)
 

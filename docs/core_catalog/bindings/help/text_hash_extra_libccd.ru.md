@@ -36,6 +36,8 @@ IntersectingCubes:
 <a id="method-capi_18caf5ebfbf9e9b5"></a>
 ## `ccdEq`
 
+Возвращает true, если a и b равны. *
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -48,8 +50,6 @@ IntersectingCubes:
 ```c
 _ccd_inline int ccdEq ( ccd_real_t a , ccd_real_t b )
 ```
-
-Возвращает true, если a и b равны. *
 
 **Нативный результат:** `_ccd_inline int`.
 
@@ -69,6 +69,8 @@ geo\collision\libccd\ccdEq(input_a input_b)
 <a id="method-capi_918d28002d0c9ea3"></a>
 ## `ccdFirstDirDefault`
 
+Первое направление по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -80,8 +82,6 @@ geo\collision\libccd\ccdEq(input_a input_b)
 ```c
 CCD_EXPORT void ccdFirstDirDefault ( const void * o1 , const void * o2 , ccd_vec3_t * dir )
 ```
-
-Первое направление по умолчанию.
 
 **Нативный результат:** `void`.
 
@@ -101,6 +101,8 @@ geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
 <a id="method-capi_6bc0a889cada71cd"></a>
 ## `ccdGJKIntersect`
 
+Возвращает true, если интересуют два заданных object.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -114,8 +116,6 @@ geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
 ```c
 CCD_EXPORT int ccdGJKIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
 ```
-
-Возвращает true, если интересуют два заданных object.
 
 **Нативный результат:** `int`.
 
@@ -135,6 +135,8 @@ geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
 <a id="method-capi_644b2984617de276"></a>
 ## `ccdGJKPenetration`
 
+Вычисляет проникновение obj2 в obj1. Возвращается глубина проникновения, направление и положение. Это значит, что если obj2 переводится на глубину расстояния в направлении dir, то object будут иметь соприкасающийся контакт, pos должна быть позицией в глобальных координатах, где должна иметь место сила.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -152,14 +154,6 @@ geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
 CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
 ```
 
-Вычисляет проникновение obj2 в obj1. Возвращается глубина проникновения, направление и положение. Это значит, что если obj2 переводится на глубину расстояния в направлении dir, то object будут иметь соприкасающийся контакт, pos должна быть позицией в глобальных координатах, где должна иметь место сила.
-
-Используется CCD+EPA алгоритм.
-
-Возвращает 0, если obj1 и obj2 пересекаются, а глубина, dir и pos заполняются, если заданы pointer, отличные от NULL.
-Если obj1 и obj2 не пересекаются, возвращается -1.
-Если memory allocation не удалось, возвращается -2.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ccdGJKPenetration`](../geo.lm2#L1445):**
@@ -167,6 +161,17 @@ CCD_EXPORT int ccdGJKPenetration ( const void * obj1 , const void * obj2 , const
 ```lm2
 geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используется CCD+EPA алгоритм.
+
+Возвращает 0, если obj1 и obj2 пересекаются, а глубина, dir и pos заполняются, если заданы pointer, отличные от NULL.
+Если obj1 и obj2 не пересекаются, возвращается -1.
+Если memory allocation не удалось, возвращается -2.
+
+</details>
 
 **Реализация C:** [ccd.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=ru#line-175)
 
@@ -177,6 +182,8 @@ geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_dep
 
 <a id="method-capi_0eed090aaae55860"></a>
 ## `ccdGJKSeparate`
+
+Эта function вычисляет вектор разделения двух object. Вектор разделения — это минимальный перевод obj2 для разделения obj1 и obj2 (без пересечения). Возвращает 0, если obj1 и obj2 пересекаются и sep заполнен вектором перевода. Если obj1 и obj2 не пересекаются, возвращается -1. Если memory allocation не удалось, возвращается -2.
 
 ### Аргументы
 
@@ -192,8 +199,6 @@ geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_dep
 ```c
 CCD_EXPORT int ccdGJKSeparate ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_vec3_t * sep )
 ```
-
-Эта function вычисляет вектор разделения двух object. Вектор разделения — это минимальный перевод obj2 для разделения obj1 и obj2 (без пересечения). Возвращает 0, если obj1 и obj2 пересекаются и sep заполнен вектором перевода. Если obj1 и obj2 не пересекаются, возвращается -1. Если memory allocation не удалось, возвращается -2.
 
 **Нативный результат:** `int`.
 
@@ -225,6 +230,8 @@ int: hasDisplacement status = 0
 <a id="method-capi_ffea12cdf4f1104c"></a>
 ## `ccdIsZero`
 
+Возвращает true, если val равно нулю. *
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -236,8 +243,6 @@ int: hasDisplacement status = 0
 ```c
 _ccd_inline int ccdIsZero ( ccd_real_t val )
 ```
-
-Возвращает true, если val равно нулю. *
 
 **Нативный результат:** `_ccd_inline int`.
 
@@ -257,6 +262,8 @@ geo\collision\libccd\ccdIsZero(input_val)
 <a id="method-capi_ebb31df8d0febb52"></a>
 ## `ccdMPRIntersect`
 
+Возвращает true, если два заданных object пересекаются — используется алгоритм MPR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -270,8 +277,6 @@ geo\collision\libccd\ccdIsZero(input_val)
 ```c
 CCD_EXPORT int ccdMPRIntersect ( const void * obj1 , const void * obj2 , const ccd_t * ccd )
 ```
-
-Возвращает true, если два заданных object пересекаются — используется алгоритм MPR.
 
 **Нативный результат:** `int`.
 
@@ -291,6 +296,8 @@ geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
 <a id="method-capi_4c3090e68d08eb34"></a>
 ## `ccdMPRPenetration`
 
+Вычисляет проникновение obj2 в obj1. Возвращаются глубина проникновения, направление и положение, т. е. если obj2 перемещается по вычисленной глубине в результирующем направлении, obj1 и obj2 будут иметь соприкасающийся контакт. Позиция — это точка в глобальных координатах, где должна иметь место сила.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -308,12 +315,6 @@ geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
 CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const ccd_t * ccd , ccd_real_t * depth , ccd_vec3_t * dir , ccd_vec3_t * pos )
 ```
 
-Вычисляет проникновение obj2 в obj1. Возвращаются глубина проникновения, направление и положение, т. е. если obj2 перемещается по вычисленной глубине в результирующем направлении, obj1 и obj2 будут иметь соприкасающийся контакт. Позиция — это точка в глобальных координатах, где должна иметь место сила.
-
-Используется алгоритм уточнения портала Минковского (MPR, он же XenoCollide, см. Game Programming Gem 7).
-
-Возвращает 0, если obj1 и obj2 пересекаются, в противном случае возвращается -1.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ccdMPRPenetration`](../geo.lm2#L1458):**
@@ -321,6 +322,15 @@ CCD_EXPORT int ccdMPRPenetration ( const void * obj1 , const void * obj2 , const
 ```lm2
 geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Используется алгоритм уточнения портала Минковского (MPR, он же XenoCollide, см. Game Programming Gem 7).
+
+Возвращает 0, если obj1 и obj2 пересекаются, в противном случае возвращается -1.
+
+</details>
 
 **Реализация C:** [mpr.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fmpr.c&lang=ru#line-117)
 
@@ -363,6 +373,8 @@ geo\collision\libccd\ccdQuatCopy(input_dest input_src)
 <a id="method-capi_7b9683dbd9ca0f47"></a>
 ## `ccdQuatInvert`
 
+Инвертирует кватернион. В случае успеха возвращает 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -374,8 +386,6 @@ geo\collision\libccd\ccdQuatCopy(input_dest input_src)
 ```c
 _ccd_inline int ccdQuatInvert ( ccd_quat_t * q )
 ```
-
-Инвертирует кватернион. В случае успеха возвращает 0.
 
 **Нативный результат:** `_ccd_inline int`.
 
@@ -456,6 +466,8 @@ geo\collision\libccd\ccdQuatLen(input_q)
 <a id="method-capi_e203008ee5d99d0c"></a>
 ## `ccdQuatLen2`
 
+* INLINES ***
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -467,8 +479,6 @@ geo\collision\libccd\ccdQuatLen(input_q)
 ```c
 _ccd_inline ccd_real_t ccdQuatLen2 ( const ccd_quat_t * q )
 ```
-
-* INLINES ***
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
@@ -503,6 +513,8 @@ ReadCcdQuatLen2:
 <a id="method-capi_f253d37051c5c50e"></a>
 ## `ccdQuatMul`
 
+q = q * q2
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -515,8 +527,6 @@ ReadCcdQuatLen2:
 ```c
 _ccd_inline void ccdQuatMul ( ccd_quat_t * q , const ccd_quat_t * q2 )
 ```
-
-q = q * q2
 
 **Нативный результат:** `_ccd_inline void`.
 
@@ -536,6 +546,8 @@ geo\collision\libccd\ccdQuatMul(input_q input_q2)
 <a id="method-capi_42616380d128f77b"></a>
 ## `ccdQuatMul2`
 
+д = а * б
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -549,8 +561,6 @@ geo\collision\libccd\ccdQuatMul(input_q input_q2)
 ```c
 _ccd_inline void ccdQuatMul2 ( ccd_quat_t * q , const ccd_quat_t * a , const ccd_quat_t * b )
 ```
-
-д = а * б
 
 **Нативный результат:** `_ccd_inline void`.
 
@@ -600,6 +610,8 @@ geo\collision\libccd\ccdQuatNormalize(input_q)
 <a id="method-capi_8bc38776e0e76ce2"></a>
 ## `ccdQuatRotVec`
 
+Поворот вектора v на кватернион q.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -612,8 +624,6 @@ geo\collision\libccd\ccdQuatNormalize(input_q)
 ```c
 _ccd_inline void ccdQuatRotVec ( ccd_vec3_t * v , const ccd_quat_t * q )
 ```
-
-Поворот вектора v на кватернион q.
 
 **Нативный результат:** `_ccd_inline void`.
 
@@ -730,6 +740,8 @@ geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
 <a id="method-capi_2c82d3cdedfa1202"></a>
 ## `ccdSign`
 
+Возвращает знак значения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -741,8 +753,6 @@ geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
 ```c
 _ccd_inline int ccdSign ( ccd_real_t val )
 ```
-
-Возвращает знак значения.
 
 **Нативный результат:** `_ccd_inline int`.
 
@@ -762,6 +772,8 @@ geo\collision\libccd\ccdSign(input_val)
 <a id="method-capi_65a3968744a01d79"></a>
 ## `ccdVec3Add`
 
+Добавляет координаты вектора w к вектору v. v = v + w
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -774,8 +786,6 @@ geo\collision\libccd\ccdSign(input_val)
 ```c
 _ccd_inline void ccdVec3Add ( ccd_vec3_t * v , const ccd_vec3_t * w )
 ```
-
-Добавляет координаты вектора w к вектору v. v = v + w
 
 **Нативный результат:** `_ccd_inline void`.
 
@@ -795,6 +805,8 @@ geo\collision\libccd\ccdVec3Add(input_v input_w)
 <a id="method-capi_61e04c44a0b49cee"></a>
 ## `ccdVec3Copy`
 
+v = ш
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -807,8 +819,6 @@ geo\collision\libccd\ccdVec3Add(input_v input_w)
 ```c
 _ccd_inline void ccdVec3Copy ( ccd_vec3_t * v , const ccd_vec3_t * w )
 ```
-
-v = ш
 
 **Нативный результат:** `_ccd_inline void`.
 
@@ -828,6 +838,8 @@ geo\collision\libccd\ccdVec3Copy(input_v input_w)
 <a id="method-capi_c4ca968e6236c1df"></a>
 ## `ccdVec3Cross`
 
+Перекрестное произведение: d = a x b.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -841,8 +853,6 @@ geo\collision\libccd\ccdVec3Copy(input_v input_w)
 ```c
 _ccd_inline void ccdVec3Cross ( ccd_vec3_t * d , const ccd_vec3_t * a , const ccd_vec3_t * b )
 ```
-
-Перекрестное произведение: d = a x b.
 
 **Нативный результат:** `_ccd_inline void`.
 
@@ -862,6 +872,8 @@ geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
 <a id="method-capi_327f50326bad13d0"></a>
 ## `ccdVec3Dist2`
 
+Возвращает расстояние между a и b.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -874,8 +886,6 @@ geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
 ```c
 _ccd_inline ccd_real_t ccdVec3Dist2 ( const ccd_vec3_t * a , const ccd_vec3_t * b )
 ```
-
-Возвращает расстояние между a и b.
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
@@ -895,6 +905,8 @@ geo\collision\libccd\ccdVec3Dist2(input_a input_b)
 <a id="method-capi_9ba547e077fffd17"></a>
 ## `ccdVec3Dot`
 
+Скалярное произведение двух векторов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -907,8 +919,6 @@ geo\collision\libccd\ccdVec3Dist2(input_a input_b)
 ```c
 _ccd_inline ccd_real_t ccdVec3Dot ( const ccd_vec3_t * a , const ccd_vec3_t * b )
 ```
-
-Скалярное произведение двух векторов.
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
@@ -928,6 +938,8 @@ geo\collision\libccd\ccdVec3Dot(input_a input_b)
 <a id="method-capi_9fc95c637d97b8f2"></a>
 ## `ccdVec3Eq`
 
+Возвращает true, если a и b равны.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -940,8 +952,6 @@ geo\collision\libccd\ccdVec3Dot(input_a input_b)
 ```c
 _ccd_inline int ccdVec3Eq ( const ccd_vec3_t * a , const ccd_vec3_t * b )
 ```
-
-Возвращает true, если a и b равны.
 
 **Нативный результат:** `_ccd_inline int`.
 
@@ -961,6 +971,8 @@ geo\collision\libccd\ccdVec3Eq(input_a input_b)
 <a id="method-capi_5109b193bd6148bd"></a>
 ## `ccdVec3Len2`
 
+Возвращает квадрат длины вектора.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -972,8 +984,6 @@ geo\collision\libccd\ccdVec3Eq(input_a input_b)
 ```c
 _ccd_inline ccd_real_t ccdVec3Len2 ( const ccd_vec3_t * v )
 ```
-
-Возвращает квадрат длины вектора.
 
 **Нативный результат:** `_ccd_inline ccd_real_t`.
 
@@ -993,6 +1003,8 @@ geo\collision\libccd\ccdVec3Len2(input_v)
 <a id="method-capi_37658ec0b8f4e19a"></a>
 ## `ccdVec3Normalize`
 
+Нормализует заданный вектор к единичной длине.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1004,8 +1016,6 @@ geo\collision\libccd\ccdVec3Len2(input_v)
 ```c
 _ccd_inline void ccdVec3Normalize ( ccd_vec3_t * d )
 ```
-
-Нормализует заданный вектор к единичной длине.
 
 **Нативный результат:** `_ccd_inline void`.
 
@@ -1025,6 +1035,8 @@ geo\collision\libccd\ccdVec3Normalize(input_d)
 <a id="method-capi_3a8687f038a297c4"></a>
 ## `ccdVec3PointSegmentDist2`
 
+Возвращает расстояние^2 от точки P до сегмента ab. Если свидетель не NULL, он заполняется координатами точки, от которой было вычислено расстояние до точки P.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1039,8 +1051,6 @@ geo\collision\libccd\ccdVec3Normalize(input_d)
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointSegmentDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , ccd_vec3_t * witness )
 ```
-
-Возвращает расстояние^2 от точки P до сегмента ab. Если свидетель не NULL, он заполняется координатами точки, от которой было вычислено расстояние до точки P.
 
 **Нативный результат:** `ccd_real_t`.
 
@@ -1060,6 +1070,8 @@ geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witn
 <a id="method-capi_ebb5b32ca7e38679"></a>
 ## `ccdVec3PointTriDist2`
 
+Возвращает расстояние^2 точки P от треугольника, образованного тройкой a, b, c. Если указан вектор-свидетель, он заполняется координатами точки, от которой было вычислено расстояние до точки P.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1075,8 +1087,6 @@ geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witn
 ```c
 CCD_EXPORT ccd_real_t ccdVec3PointTriDist2 ( const ccd_vec3_t * P , const ccd_vec3_t * a , const ccd_vec3_t * b , const ccd_vec3_t * c , ccd_vec3_t * witness )
 ```
-
-Возвращает расстояние^2 точки P от треугольника, образованного тройкой a, b, c. Если указан вектор-свидетель, он заполняется координатами точки, от которой было вычислено расстояние до точки P.
 
 **Нативный результат:** `ccd_real_t`.
 
@@ -1096,6 +1106,8 @@ geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_
 <a id="method-capi_01c6a315019a2b31"></a>
 ## `ccdVec3Scale`
 
+д = д*к;
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1108,8 +1120,6 @@ geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_
 ```c
 _ccd_inline void ccdVec3Scale ( ccd_vec3_t * d , ccd_real_t k )
 ```
-
-д = д*к;
 
 **Нативный результат:** `_ccd_inline void`.
 
@@ -1162,6 +1172,8 @@ geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
 <a id="method-capi_4bbf79f8cdcee0c5"></a>
 ## `ccdVec3Sub`
 
+Вычитает координаты вектора w из вектора v. v = v - w
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1174,8 +1186,6 @@ geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
 ```c
 _ccd_inline void ccdVec3Sub ( ccd_vec3_t * v , const ccd_vec3_t * w )
 ```
-
-Вычитает координаты вектора w из вектора v. v = v - w
 
 **Нативный результат:** `_ccd_inline void`.
 
@@ -1195,6 +1205,8 @@ geo\collision\libccd\ccdVec3Sub(input_v input_w)
 <a id="method-capi_f885b45c72994398"></a>
 ## `ccdVec3Sub2`
 
+д = v - ш
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1208,8 +1220,6 @@ geo\collision\libccd\ccdVec3Sub(input_v input_w)
 ```c
 _ccd_inline void ccdVec3Sub2 ( ccd_vec3_t * d , const ccd_vec3_t * v , const ccd_vec3_t * w )
 ```
-
-д = v - ш
 
 **Нативный результат:** `_ccd_inline void`.
 

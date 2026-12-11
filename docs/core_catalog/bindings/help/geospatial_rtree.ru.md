@@ -34,6 +34,8 @@ IndexedObjects:
 <a id="method-capi_e17f29fd21dfb122"></a>
 ## `rtree_clone`
 
+rtree_clone мгновенно копирует btree.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,10 +48,6 @@ IndexedObjects:
 struct rtree * rtree_clone ( struct rtree * tr )
 ```
 
-rtree_clone мгновенно копирует btree.
-
-Эта операция использует затенение/копирование при записи.
-
 **Нативный результат:** `struct rtree *`.
 
 **Форма вызова [`rtree_clone`](../geo.lm2#L4335):**
@@ -57,6 +55,13 @@ rtree_clone мгновенно копирует btree.
 ```lm2
 geo\rtree\rtree_clone(input_tr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта операция использует затенение/копирование при записи.
+
+</details>
 
 **Реализация C:** [rtree.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-792)
 
@@ -67,6 +72,8 @@ geo\rtree\rtree_clone(input_tr)
 
 <a id="method-capi_d9aef1298360f406"></a>
 ## `rtree_count`
+
+rtree_count возвращает количество элементов в дереве.
 
 ### Аргументы
 
@@ -79,8 +86,6 @@ geo\rtree\rtree_clone(input_tr)
 ```c
 size_t rtree_count ( const struct rtree * tr )
 ```
-
-rtree_count возвращает количество элементов в дереве.
 
 **Нативный результат:** `size_t`.
 
@@ -100,6 +105,8 @@ geo\rtree\rtree_count(input_tr)
 <a id="method-capi_7a3095ca44af00de"></a>
 ## `rtree_delete`
 
+rtree_delete удаляет элемент из дерева.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -114,12 +121,6 @@ geo\rtree\rtree_count(input_tr)
 ```c
 bool rtree_delete ( struct rtree * tr , const double * min , const double * max , const void * data )
 ```
-
-rtree_delete удаляет элемент из дерева.
-
-При этом в дереве выполняется поиск элемента, содержащегося в предоставленном прямоугольнике, и выполняется двоичное сравнение его данных с предоставленными данными. Первый найденный элемент удаляется.
-
-Возвращает false, если системе не хватает memory.
 
 **Нативный результат:** `bool`.
 
@@ -143,6 +144,15 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+При этом в дереве выполняется поиск элемента, содержащегося в предоставленном прямоугольнике, и выполняется двоичное сравнение его данных с предоставленными данными. Первый найденный элемент удаляется.
+
+Возвращает false, если системе не хватает memory.
+
+</details>
+
 **Реализация C:** [rtree.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-778)
 
 Источник: [rtree.h:80](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L80) · [rtree.h:87](https://github.com/tidwall/rtree.c/blob/eebc774929f89fd5f4095f7c8835a87f2d2fb73f/rtree.h#L87)
@@ -152,6 +162,8 @@ if: flag
 
 <a id="method-capi_884a07bfa7f092bb"></a>
 ## `rtree_delete_with_comparator`
+
+rtree_delete_with_comparator удаляет элемент из дерева. При этом в дереве выполняется поиск элемента, содержащегося в предоставленном прямоугольнике, и выполняется сравнение его данных с предоставленными данными с помощью function сравнения. Первый найденный элемент удаляется.
 
 ### Аргументы
 
@@ -170,10 +182,6 @@ if: flag
 bool rtree_delete_with_comparator ( struct rtree * tr , const double * min , const double * max , const void * data , int ( * compare ) ( const void * a , const void * b , void * udata ) , void * udata )
 ```
 
-rtree_delete_with_comparator удаляет элемент из дерева. При этом в дереве выполняется поиск элемента, содержащегося в предоставленном прямоугольнике, и выполняется сравнение его данных с предоставленными данными с помощью function сравнения. Первый найденный элемент удаляется.
-
-Возвращает false, если системе не хватает memory.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`rtree_delete_with_comparator`](../geo.lm2#L4236):**
@@ -181,6 +189,13 @@ rtree_delete_with_comparator удаляет элемент из дерева. П
 ```lm2
 geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает false, если системе не хватает memory.
+
+</details>
 
 **Реализация C:** [rtree.c:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-784)
 
@@ -192,6 +207,8 @@ geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data i
 <a id="method-capi_249f3d97d609fe05"></a>
 ## `rtree_free`
 
+rtree_free освобождает rtree
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -201,8 +218,6 @@ geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data i
 ```c
 void rtree_free ( struct rtree * tr )
 ```
-
-rtree_free освобождает rtree
 
 **Нативный результат:** `void`.
 
@@ -222,6 +237,8 @@ geo\rtree\rtree_free(input_tr)
 <a id="method-capi_4d096ee227d83779"></a>
 ## `rtree_insert`
 
+rtree_insert вставляет элемент в дерево.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -237,14 +254,6 @@ geo\rtree\rtree_free(input_tr)
 bool rtree_insert ( struct rtree * tr , const double * min , const double * max , const void * data )
 ```
 
-rtree_insert вставляет элемент в дерево.
-
-Эта операция выполняет копию данных, на которые указывают второй и третий argument. R-дерево ожидает прямоугольник, который представляет собой два array двойных значений. Первые значения N соответствуют минимальному углу прямоугольника, а следующие значения N — максимальному углу прямоугольника, где N — количество измерений.
-
-При вставке точек максимальные координаты не являются обязательными (устанавливаются на NULL).
-
-Возвращает false, если системе не хватает memory.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`rtree_insert`](../geo.lm2#L4262):**
@@ -252,6 +261,17 @@ rtree_insert вставляет элемент в дерево.
 ```lm2
 geo\rtree\rtree_insert(input_tr input_min input_max input_data)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта операция выполняет копию данных, на которые указывают второй и третий argument. R-дерево ожидает прямоугольник, который представляет собой два array двойных значений. Первые значения N соответствуют минимальному углу прямоугольника, а следующие значения N — максимальному углу прямоугольника, где N — количество измерений.
+
+При вставке точек максимальные координаты не являются обязательными (устанавливаются на NULL).
+
+Возвращает false, если системе не хватает memory.
+
+</details>
 
 **Реализация C:** [rtree.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-482)
 
@@ -263,6 +283,8 @@ geo\rtree\rtree_insert(input_tr input_min input_max input_data)
 <a id="method-capi_ccc9036738a89c4a"></a>
 ## `rtree_new`
 
+rtree_new возвращает новое дерево.
+
 ### Аргументы
 
 Без аргументов.
@@ -273,10 +295,6 @@ geo\rtree\rtree_insert(input_tr input_min input_max input_data)
 struct rtree * rtree_new ( void )
 ```
 
-rtree_new возвращает новое дерево.
-
-Возвращает NULL, если в системе недостаточно memory.
-
 **Нативный результат:** `struct rtree *`.
 
 **Форма вызова [`rtree_new`](../geo.lm2#L4313):**
@@ -284,6 +302,13 @@ rtree_new возвращает новое дерево.
 ```lm2
 geo\rtree\rtree_new()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает NULL, если в системе недостаточно memory.
+
+</details>
 
 **Реализация C:** [rtree.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-470)
 
@@ -294,6 +319,8 @@ geo\rtree\rtree_new()
 
 <a id="method-capi_5fe0027fb179e342"></a>
 ## `rtree_new_with_allocator`
+
+rtree_new возвращает новое дерево с использованием специального allocator.
 
 ### Аргументы
 
@@ -308,10 +335,6 @@ geo\rtree\rtree_new()
 struct rtree * rtree_new_with_allocator ( void * ( * malloc ) ( size_t ) , void ( * free ) ( void * ) )
 ```
 
-rtree_new возвращает новое дерево с использованием специального allocator.
-
-Возвращает NULL, если в системе недостаточно memory.
-
 **Нативный результат:** `struct rtree *`.
 
 **Форма вызова [`rtree_new_with_allocator`](../geo.lm2#L4181):**
@@ -319,6 +342,13 @@ rtree_new возвращает новое дерево с использован
 ```lm2
 geo\rtree\rtree_new_with_allocator(input_malloc input_free)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает NULL, если в системе недостаточно memory.
+
+</details>
 
 **Реализация C:** [rtree.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-457)
 
@@ -330,6 +360,8 @@ geo\rtree\rtree_new_with_allocator(input_malloc input_free)
 <a id="method-capi_2a90151301899328"></a>
 ## `rtree_opt_relaxed_atomics`
 
+устарел
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -339,8 +371,6 @@ geo\rtree\rtree_new_with_allocator(input_malloc input_free)
 ```c
 void rtree_opt_relaxed_atomics ( struct rtree * tr )
 ```
-
-устарел
 
 **Нативный результат:** `void`.
 
@@ -360,6 +390,8 @@ geo\rtree\rtree_opt_relaxed_atomics(input_tr)
 <a id="method-capi_2c0a805aa5987e82"></a>
 ## `rtree_rect`
 
+rtree_rect возвращает MBR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -371,8 +403,6 @@ geo\rtree\rtree_opt_relaxed_atomics(input_tr)
 ```c
 void rtree_rect ( struct rtree * tr , double * min , double * max )
 ```
-
-rtree_rect возвращает MBR.
 
 **Нативный результат:** `void`.
 
@@ -392,6 +422,8 @@ geo\rtree\rtree_rect(input_tr input_min input_max)
 <a id="method-capi_06279c98eef81c4c"></a>
 ## `rtree_scan`
 
+rtree_scan перебирает каждый элемент в дереве.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -404,10 +436,6 @@ geo\rtree\rtree_rect(input_tr input_min input_max)
 void rtree_scan ( const struct rtree * tr , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
 ```
 
-rtree_scan перебирает каждый элемент в дереве.
-
-Возврат false из iter остановит сканирование.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`rtree_scan`](../geo.lm2#L4213):**
@@ -415,6 +443,13 @@ rtree_scan перебирает каждый элемент в дереве.
 ```lm2
 geo\rtree\rtree_scan(input_tr input_iter input_udata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возврат false из iter остановит сканирование.
+
+</details>
 
 **Реализация C:** [rtree.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-617)
 
@@ -425,6 +460,8 @@ geo\rtree\rtree_scan(input_tr input_iter input_udata)
 
 <a id="method-capi_56aedb6d5e9b2e25"></a>
 ## `rtree_search`
+
+rtree_search выполняет поиск в дереве и перебирает каждый элемент, пересекающий предоставленный прямоугольник.
 
 ### Аргументы
 
@@ -440,10 +477,6 @@ geo\rtree\rtree_scan(input_tr input_iter input_udata)
 void rtree_search ( const struct rtree * tr , const double * min , const double * max , bool ( * iter ) ( const double * min , const double * max , const void * data , void * udata ) , void * udata )
 ```
 
-rtree_search выполняет поиск в дереве и перебирает каждый элемент, пересекающий предоставленный прямоугольник.
-
-Возврат false из iter остановит поиск.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`rtree_search`](../geo.lm2#L4199):**
@@ -451,6 +484,13 @@ rtree_search выполняет поиск в дереве и перебирае
 ```lm2
 geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возврат false из iter остановит поиск.
+
+</details>
 
 **Реализация C:** [rtree.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-578)
 
@@ -461,6 +501,8 @@ geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 
 <a id="method-capi_28d05c0f42570c11"></a>
 ## `rtree_set_item_callbacks`
+
+rtree_set_item_callbacks устанавливает клон элемента и бесплатные callback, которые будут вызываться внутри rtree при вставке и удалении элементов.
 
 ### Аргументы
 
@@ -474,12 +516,6 @@ geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
 void rtree_set_item_callbacks ( struct rtree * tr , bool ( * clone ) ( const void * item , void * * into , void * udata ) , void ( * free ) ( const void * item , void * udata ) )
 ```
 
-rtree_set_item_callbacks устанавливает клон элемента и бесплатные callback, которые будут вызываться внутри rtree при вставке и удалении элементов.
-
-Эти callback не являются обязательными, но могут потребоваться программам, которым требуется поддержка копирования при записи с помощью function rtree_clone.
-
-function клонирования должна возвращать true, если клонирование удалось, или false, если в системе недостаточно memory.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`rtree_set_item_callbacks`](../geo.lm2#L4303):**
@@ -487,6 +523,15 @@ function клонирования должна возвращать true, есл
 ```lm2
 geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эти callback не являются обязательными, но могут потребоваться программам, которым требуется поддержка копирования при записи с помощью function rtree_clone.
+
+function клонирования должна возвращать true, если клонирование удалось, или false, если в системе недостаточно memory.
+
+</details>
 
 **Реализация C:** [rtree.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-474)
 
@@ -497,6 +542,8 @@ geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
 
 <a id="method-capi_12f5649112263d49"></a>
 ## `rtree_set_udata`
+
+rtree_set_udata устанавливает пользовательские данные.
 
 ### Аргументы
 
@@ -509,10 +556,6 @@ geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
 void rtree_set_udata ( struct rtree * tr , void * udata )
 ```
 
-rtree_set_udata устанавливает пользовательские данные.
-
-Его следует вызывать один раз после rtree_new() и использовать только для callback элементов, как определено в rtree_set_item_callbacks().
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`rtree_set_udata`](../geo.lm2#L4274):**
@@ -520,6 +563,13 @@ rtree_set_udata устанавливает пользовательские да
 ```lm2
 geo\rtree\rtree_set_udata(input_tr input_udata)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Его следует вызывать один раз после rtree_new() и использовать только для callback элементов, как определено в rtree_set_item_callbacks().
+
+</details>
 
 **Реализация C:** [rtree.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-131)
 

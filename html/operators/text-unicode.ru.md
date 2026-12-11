@@ -76,6 +76,13 @@
   text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Windows UTF-8 Обработка
+
+  </details>
+
   **Реализация в заголовке:** [gb.h:6746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6746)
 
   Источник: [gb.h:6739](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L6739) · [gb.h:1407](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1407)
@@ -178,6 +185,13 @@
   text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Кодирование значений UCS вне плоскости UTF-16  было удалено из RFC3629. Однако эта function соответствует RFC2279.
+
+  </details>
+
   **Реализация C:** [utf8.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-51)
 
   Источник: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L39) · [utf8.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L24)
@@ -209,6 +223,13 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Чтобы начать итерацию, значение, указанное `ctx`, должно быть равно нулю.
+
+  </details>
 
   **Реализация C:** [vector.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=ru#line-198)
 
@@ -252,6 +273,20 @@
 
   Строки равны по этому правилу. Команда будет распознана.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет работать со string Unicode, используя метод "case-folding" для обработки подавляющего большинства человеческих языков с учетом регистра независимо от языкового стандарта системы. Он может иметь дело с расширением значений: например, немецкий символ Eszett может сравниваться с двумя символами ASCII 's'  и считаться совпадающим. Заметное исключение: он не обрабатывает турецкий символ 'i'; человеческий язык сложен!
+
+  В зависимости от вашей платформы "wchar_t" может быть byte 2 и, как ожидается, будет закодирован UTF-16  (как в Windows) или byte 4 в format UTF-32 . Поскольку этот метод обрабатывает Unicode, он ожидает, что string будет правильно сформированной, а не string произвольных byte с нулевым завершением. Недопустимые символы UTF-16 ( или UTF-32)  рассматриваются как символ Юникода U+FFFD (REPLACEMENT
+  CHARACTER), , то есть две string случайных bit могут оказаться совпадающими, если они преобразуются в одинаковое количество замещающих символов.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-877)
 
   Источник: [SDL_stdinc.h:2920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2920) · [SDL_stdinc.h:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2948)
@@ -271,6 +306,24 @@
   ```lm2
   text\unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет работать со string Unicode, используя метод "case-folding" для обработки подавляющего большинства человеческих языков с учетом регистра независимо от языкового стандарта системы. Он может работать с расширением значений: например, немецкий символ Eszett может сравниваться с двумя символами ASCII 's'  и считаться совпадающим. Заметное исключение: он не обрабатывает турецкий символ 'i'; человеческий язык сложен!
+
+  В зависимости от вашей платформы "wchar_t" может быть byte 2 и, как ожидается, будет закодирован UTF-16  (как в Windows) или byte 4 в format UTF-32 . Поскольку этот метод обрабатывает Unicode, он ожидает, что string будет правильно сформированной, а не string произвольных byte с нулевым завершением. Недопустимые символы UTF-16 ( или UTF-32)  обрабатываются как символ Юникода U+FFFD (REPLACEMENT
+  CHARACTER), , то есть две string случайных bit могут оказаться совпадающими, если они преобразуются в одинаковое количество замещающих символов.
+
+  Обратите внимание: хотя эта function может работать с символами переменного размера, `maxlen` задает ограничение _wchar_! Если предел попадает в середину многобайтовой последовательности UTF-16 , он может преобразовать часть последнего символа в один или несколько символов Юникода U+FFFD (REPLACEMENT CHARACTER) , чтобы не переполнять buffer.
+
+  `maxlen` указывает максимальное количество значений wchar_t для сравнения; если string соответствуют этому числу wchar_t (или обе string соответствуют null terminator-терминатору до этого количества byte), они будут считаться равными.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-893)
 
@@ -536,6 +589,13 @@
   text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Очистить состояние кодировки кодека кодировки
+
+  </details>
+
   **Реализация C:** [codec.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=ru#line-182)
 
   Источник: [codec.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L176) · [codec.h:116](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L116)
@@ -576,6 +636,13 @@
   text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите значение перечисления MIB, присвоенное имени кодировки.
+
+  </details>
+
   **Реализация C:** [aliases.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-107)
 
   Источник: [aliases.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L100) · [mibenum.h:22](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L22)
@@ -595,6 +662,13 @@
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определить, является ли parserutils_charset Unicode
+
+  </details>
 
   **Реализация C:** [aliases.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-147)
 
@@ -627,6 +701,13 @@
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите каноническое имя кодировки из перечисления MIB.
+
+  </details>
 
   **Реализация C:** [aliases.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=ru#line-127)
 
@@ -788,6 +869,13 @@
   text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Кодирование значений UCS вне плоскости UTF-16  было удалено из RFC3629. Однако эта function соответствует RFC2279.
+
+  </details>
+
   **Реализация C:** [utf8.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=ru#line-72)
 
   Источник: [utf8.c:61](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L61) · [utf8.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L26)
@@ -888,6 +976,13 @@
   text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Измените исходную кодировку input stream
+
+  </details>
+
   **Реализация C:** [inputstream.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-321)
 
   Источник: [inputstream.c:309](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L309) · [inputstream.h:174](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L174)
@@ -907,6 +1002,13 @@
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прочитайте исходную кодировку input stream.
+
+  </details>
 
   **Реализация C:** [inputstream.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-292)
 
@@ -1025,6 +1127,13 @@
   text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получает следующий символ Юникода в последовательности UTF-8 .  index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине последовательности UTF-8 .
+
+  </details>
+
   **Реализация C:** [unibreakdef.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-50)
 
   Источник: [unibreakdef.c:39](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L39) · [unibreakdef.h:60](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L60)
@@ -1076,6 +1185,25 @@ CharsetNumber:
   text\unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buffer, на который указывает `dst`, должен иметь длину не менее 4 byte, поскольку эта function может генерировать выходные данные между 1 и 4 byte.
+
+  Эта function возвращает первый byte _after_ недавно написанной последовательности UTF-8
+  , что полезно для кодирования нескольких кодовых точек в цикле или для определения того, где записать символ-терминатор NULL для завершения string (в любом случае планируйте иметь buffer размером _more_, а не 4 byte!).
+
+  Если `codepoint` является недопустимым значением (вне диапазона Юникода или суррогатного значения UTF-16
+   и т. д.), вместо этого для кодовой точки будет использоваться U+FFFD (REPLACEMENT CHARACTER) , а не будет установлена ​​ошибка.
+
+  Если `dst` равен NULL, это возвращает NULL немедленно, без записи в pointer и без установки ошибки.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-47)
 
   Источник: [SDL_stdinc.h:4063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4063) · [SDL_stdinc.h:4090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4090)
@@ -1095,6 +1223,28 @@ CharsetNumber:
   ```lm2
   text\unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он возвращает количество успешных конверсий в случае успеха. В случае ошибки возвращается SDL_ICONV_E2BIG, если output buffer слишком мал, или SDL_ICONV_EILSEQ возвращается, когда встречается недопустимая входная последовательность, или SDL_ICONV_EINVAL возвращается, когда встречается неполная входная последовательность.
+
+  На выходе:
+
+  - inbuf укажет на начало следующей многобайтовой последовательности. В случае ошибки это расположение проблемной входной последовательности. В случае успеха это конец входной последовательности.
+  - inbytesleft будет установлено на количество byte, оставшихся для преобразования, которое в случае успеха будет равно 0.
+  — outbuf укажет место, где будет храниться следующий выходной byte.
+  - outbytesleft будет установлен на количество byte, оставшихся в output buffer.
+
+  потокобезопасность: не используйте один и тот же SDL_iconv_t из двух thread одновременно.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_iconv_open
+  са: SDL_iconv_close
+  са: SDL_iconv_string
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_iconv.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=ru#line-48) · [SDL_iconv.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=ru#line-234)
 
@@ -1128,6 +1278,19 @@ CharsetNumber:
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_iconv
+  са: SDL_iconv_open
+  са: SDL_iconv_string
+
+  </details>
+
   **Реализация C — варианты исходников:** [SDL_iconv.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=ru#line-40) · [SDL_iconv.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=ru#line-779)
 
   Источник: [SDL_stdinc.h:5837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5837) · [SDL_stdinc.h:5851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5851)
@@ -1147,6 +1310,19 @@ CharsetNumber:
   ```lm2
   text\unicode\sdl\iconv_open(input_tocode input_fromcode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_iconv
+  са: SDL_iconv_close
+  са: SDL_iconv_string
+
+  </details>
 
   **Реализация C — варианты исходников:** [SDL_iconv.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=ru#line-35) · [SDL_iconv.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=ru#line-195)
 
@@ -1168,6 +1344,25 @@ CharsetNumber:
   text\unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function преобразует buffer или string между кодировками за один проход.
+
+  string не обязательно должна заканчиваться символом NULL; эта function работает с количеством byte, указанным в `inbytesleft`, независимо от того, есть ли где-нибудь в buffer символ NULL.
+
+  Возвращенная string принадлежит вызывающей стороне и должна быть передана SDL_free, когда она больше не нужна.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_iconv_open
+  са: SDL_iconv_close
+  са: SDL_iconv
+
+  </details>
+
   **Реализация C:** [SDL_iconv.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=ru#line-790)
 
   Источник: [SDL_stdinc.h:5901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5901) · [SDL_stdinc.h:5928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5928)
@@ -1186,6 +1381,16 @@ CharsetNumber:
   text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
+  Возвращает APR_INCOMPLETE, если input buffer заканчивается неполным многобайтовым символом.
+
+  Чтобы правильно завершить output buffer для некоторых кодировок многобайтового набора символов, необходимо выполнить окончательный вызов этой function после преобразования всей входной string, передав parameter inbuf и inbytes_left как NULL.  (Обратите внимание, что этот режим работает только начиная с версии 1.1.0 onward)
+
+  </details>
+
   **Реализация C — варианты исходников:** [xlate.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-283) · [xlate.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-446)
 
   Источник: [apr_xlate.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L95) · [apr_xlate.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L117)
@@ -1203,6 +1408,14 @@ CharsetNumber:
   ```lm2
   text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: это работает только при преобразовании однобайтовых наборов символов.
+  -1 будет возвращен, если преобразование невозможно выполнить.
+
+  </details>
 
   **Реализация C — варианты исходников:** [xlate.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-409) · [xlate.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-440)
 
@@ -1232,6 +1445,26 @@ CharsetNumber:
   text\unicode\sdl\StepBackUTF8(input_start input_pstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это приведет к началу предыдущего кодового знака Юникода в string, переместит `*pstr` в это место и вернет этот кодовый знак.
+
+  Если `*pstr` уже находится в начале string), он вообще не будет продвигать `*pstr`.
+
+  Обычно эта function вызывается в цикле до тех пор, пока не вернет ноль, корректируя свой parameter на каждой итерации.
+
+  Если встречается недопустимая последовательность UTF-8 , эта function возвращает SDL_INVALID_UNICODE_CODEPOINT.
+
+  Некоторые вещи могут генерировать недопустимые последовательности UTF-8 , включая слишком длинные кодировки, использование суррогатных значений UTF-16  и усеченные данные. Подробности см. в [RFC3629](https://www.ietf.org/rfc/rfc3629.txt)
+  ].
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-270)
 
   Источник: [SDL_stdinc.h:4032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4032) · [SDL_stdinc.h:4061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4061)
@@ -1252,6 +1485,33 @@ CharsetNumber:
   text\unicode\sdl\StepUTF8(input_pstr input_pslen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вернет первый код Unicode в закодированной string UTF-8  в `*pstr`, а затем продвинет `*pstr` за все использованные byte перед возвратом.
+
+  Он не сможет получить доступ к более чем `*pslen` byte из string. `*pslen` также будет скорректирован за вычетом количества использованных byte.
+
+  `pslen` может быть NULL, и в этом случае string _must_ завершается NULL, поскольку function будет читать вслепую, пока не увидит NULL
+  char.
+
+  . Если `*pslen` равен нулю, она предполагает, что конец string достигнут, и возвращает нулевую кодовую точку независимо от содержимого строковый buffer.
+
+  Если результирующий код равен нулю (терминатор NULL) или `*pslen` равен нулю, он вообще не будет продвигать `*pstr` или `*pslen`.
+
+  Обычно эта function вызывается в цикле до тех пор, пока не вернет ноль, корректируя свои parameter на каждой итерации.
+
+  Если встречается недопустимая последовательность UTF-8 , эта function возвращает SDL_INVALID_UNICODE_CODEPOINT и увеличивает string/длину на один byte (то есть, многобайтовая последовательность может выдать несколько возвратов SDL_INVALID_UNICODE_CODEPOINT, прежде чем она синхронизируется со следующей допустимой последовательностью UTF-8 ).
+
+  Недопустимые последовательности UTF-8  могут генерироваться несколькими причинами, включая слишком длинные кодировки, использование суррогатных значений UTF-16  и усеченные данные. Подробную информацию см. в [RFC3629](https://www.ietf.org/rfc/rfc3629.txt)
+  ].
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-259)
 
   Источник: [SDL_stdinc.h:3987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3987) · [SDL_stdinc.h:4030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4030)
@@ -1267,6 +1527,23 @@ CharsetNumber:
   **Результат:** количество записанных byte, исключая нулевой терминатор.
 
   **Форма вызова `SDL_utf8strlcpy`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function копирует до `dst_bytes` - 1 byte из `src` в `dst`, а также гарантирует, что string, записанная в `dst`, не заканчивается усеченной многобайтовой последовательностью. Наконец, он добавляет нулевой терминатор.
+
+  `src` и `dst` не должны перекрываться.
+
+  Обратите внимание, что в отличие от SDL_strlcpy(), эта function возвращает количество записанных byte, а не длину `src`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_strlcpy
+
+  </details>
 
   **Реализация C:** [SDL_string.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-941)
 
@@ -1288,6 +1565,26 @@ CharsetNumber:
   text\unicode\sdl\utf8strlen(input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считает _codepoints_, а не _bytes_, в `str`, исключая нулевой терминатор.
+
+  Если вместо этого вам нужно подсчитать byte в string, рассмотрите возможность использования SDL_strlen().
+
+  Поскольку он обрабатывает Unicode, он ожидает, что string будут правильно сформированы UTF-8
+  , а не string произвольных byte с нулевым завершением. Недопустимые byte UTF-8 a обрабатываются как символ Юникода U+FFFD (REPLACEMENT
+  CHARACTER), , поэтому неправильно сформированная или неполная последовательность UTF-8  может увеличить счетчик на несколько символов замены.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_utf8strnlen
+  са: SDL_strlen
+
+  </details>
+
   **Реализация C:** [SDL_string.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-976)
 
   Источник: [SDL_stdinc.h:3393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3393) · [SDL_stdinc.h:3419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3419)
@@ -1307,6 +1604,28 @@ CharsetNumber:
   ```lm2
   text\unicode\sdl\utf8strnlen(input_str input_bytes)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считает _codepoints_, а не _bytes_, в `str`, исключая нулевой терминатор.
+
+  Если вместо этого вам нужно подсчитать byte в string, рассмотрите возможность использования SDL_strnlen().
+
+  Счет останавливается на byte `bytes` (не кодовых точках!). Это кажется нелогичным, но позволяет легко выразить общий размер buffer string.
+
+  Поскольку он обрабатывает Unicode, он ожидает, что string будут правильно сформированы UTF-8
+  , а не string произвольных byte с нулевым завершением. Недопустимые byte UTF-8 a обрабатываются как символ Юникода U+FFFD (REPLACEMENT
+  CHARACTER), , поэтому неправильно сформированная или неполная последовательность UTF-8  может увеличить счетчик на несколько символов замены.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_utf8strlen
+  са: SDL_strnlen
+
+  </details>
 
   **Реализация C:** [SDL_string.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-985)
 
@@ -1340,6 +1659,25 @@ CharsetNumber:
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Подсчитывает количество значений wchar_t в `wstr`, исключая нулевой терминатор.
+
+  Подобно SDL_strlen, учитываются только byte, а не кодовые точки в string UTF-8 , при этом учитываются значения wchar_t в string, даже если кодировка string имеет переменную ширину, например UTF-16.
+
+  . Также имейте в виду, что wchar_t имеет разные размеры на разных платформах (4 byte). в Linux, 2 в Windows и т. д.).
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_wcsnlen
+  са: SDL_utf8strlen
+  са: SDL_utf8strnlen
+
+  </details>
+
   **Реализация C:** [SDL_string.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-750)
 
   Источник: [SDL_stdinc.h:2693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2693) · [SDL_stdinc.h:2718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2718)
@@ -1359,6 +1697,27 @@ CharsetNumber:
   ```lm2
   text\unicode\sdl\wcsnlen(input_wstr input_maxlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считает максимум до значений `maxlen` wchar_t  в `wstr`, исключая нулевой терминатор.
+
+  Подобно SDL_strnlen, учитываются только byte, а не кодовые точки в string UTF-8 , при этом учитываются значения wchar_t в string, даже если кодировка string имеет переменную ширину, например UTF-16.
+
+  . Также имейте в виду, что wchar_t имеет разные размеры на разных платформах (4 byte). в Linux, 2 в Windows и т. д.).
+
+  Кроме того, `maxlen` — это количество широких символов, а не byte!
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_wcslen
+  са: SDL_utf8strlen
+  са: SDL_utf8strnlen
+
+  </details>
 
   **Реализация C:** [SDL_string.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-763)
 
@@ -1394,6 +1753,15 @@ CharsetNumber:
   text\unicode\gb\utf8_strlen(input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  UTF-8 Обработка
+
+  примечание (счет): не проверяет, действительна ли string utf-8.
+
+  </details>
+
   **Реализация в заголовке:** [gb.h:6115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-6115)
 
   Источник: [gb.h:1396](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1396) · [gb.h:1403](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1403)
@@ -1428,6 +1796,13 @@ CharsetNumber:
   text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: #set_linebreaks для примечания о `lang.`.
+
+  </details>
+
   **Реализация C:** [linebreak.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1545)
 
   Источник: [linebreak.c:1534](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1534) · [linebreak.h:66](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L66)
@@ -1447,6 +1822,13 @@ CharsetNumber:
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: #set_linebreaks для примечания о `lang.`.
+
+  </details>
 
   **Реализация C:** [linebreak.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1568)
 
@@ -1774,6 +2156,13 @@ CharsetNumber:
   text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Посмотрите на символ в stream, который начинается со offset byte от курсора (медленная версия).
+
+  </details>
+
   **Реализация C:** [inputstream.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=ru#line-232)
 
   Источник: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L211) · [inputstream.h:65](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L65)
@@ -1958,6 +2347,18 @@ CharsetNumber:
   text\unicode\sdl\wcscmp(input_str1 input_str2)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом значения wchar_t сравниваются только до тех пор, пока не встретится нулевой завершающий символ; его не волнует, имеет ли string правильный формат UTF-16 ( или UTF-32,
+   в зависимости от размера wchar_t вашей платформы) или использует ли допустимые значения Unicode.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-840)
 
   Источник: [SDL_stdinc.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2870) · [SDL_stdinc.h:2887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2887)
@@ -1978,6 +2379,19 @@ CharsetNumber:
   text\unicode\sdl\wcsdup(input_wstr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом выделяется достаточно места для копии `wstr` с нулевым символом в конце, используя SDL_malloc, а затем копируется string в это пространство.
+
+  Возвращенная string принадлежит вызывающей стороне и должна быть передана SDL_free, когда она больше не нужна.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-805)
 
   Источник: [SDL_stdinc.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2807) · [SDL_stdinc.h:2823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2823)
@@ -1994,6 +2408,23 @@ CharsetNumber:
 
   **Форма вызова `SDL_wcslcat`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function добавляет до `maxlen` - SDL_wcslen(dst) — широкие символы 1 от `src` до конца широкой string в `dst`, затем добавляет нулевой знак завершения.
+
+  `src` и `dst` не должны перекрываться.
+
+  Если `maxlen` - SDL_wcslen(dst) - 1 меньше или равно 0, то `dst` не изменяется.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_wcslcpy
+
+  </details>
+
   **Реализация C:** [SDL_string.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-791)
 
   Источник: [SDL_stdinc.h:2778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2778) · [SDL_stdinc.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2805)
@@ -2009,6 +2440,23 @@ CharsetNumber:
   **Результат:** длина (широкими символами, исключая нулевой терминатор) `src`.
 
   **Форма вызова `SDL_wcslcpy`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function копирует широкие символы `maxlen` - 1  из `src` в `dst`, а затем добавляет нулевой знак завершения.
+
+  `src` и `dst` не должны перекрываться.
+
+  Если `maxlen` равен 0, широкие символы не копируются и нулевой знак завершения не записывается.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_wcslcat
+
+  </details>
 
   **Реализация C:** [SDL_string.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-776)
 
@@ -2030,6 +2478,22 @@ CharsetNumber:
   text\unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом сравниваются только значения wchar_t; его не волнует, имеет ли string правильный формат UTF-16 ( или UTF-32,  в зависимости от размера wchar_t вашей платформы) или использует ли допустимые значения Unicode.
+
+  Обратите внимание: хотя эта function предназначена для использования с UTF-16 ( или UTF-32, , в зависимости от определения wchar_t вашей платформы), она сравнивает необработанные значения wchar_t, а не кодовые точки Unicode: `maxlen` задает ограничение wchar_t! Если предел оказывается в середине последовательности UTF-16
+  , состоящей из нескольких символов, сравнивается только часть последнего символа.
+
+  `maxlen` указывает максимальное количество wchar_t для сравнения; если string соответствуют этому количеству широких символов (или оба соответствуют null terminator-терминатору до этого счетчика), они будут считаться равными.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-856)
 
   Источник: [SDL_stdinc.h:2889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2889) · [SDL_stdinc.h:2918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2918)
@@ -2049,6 +2513,19 @@ CharsetNumber:
   ```lm2
   text\unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поиск заканчивается, как только будет найдена запрошенная подстрока или нулевое значение признака конца string, или будет проверен широкий символ `maxlen`. Эту function можно использовать для широкой string без нулевого терминатора.
+
+  Обратите внимание, что при этом ищутся string _wide characters_, а не _codepoints_, поэтому поиск неверных и неполных последовательностей UTF-16  разрешен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_string.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-815)
 
@@ -2070,6 +2547,19 @@ CharsetNumber:
   text\unicode\sdl\wcsstr(input_haystack input_needle)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поиск заканчивается, как только будет найдена запрошенная подстрока или null terminator-терминатор, завершающий string.
+
+  Обратите внимание, что при этом ищутся string _wide characters_, а не _codepoints_, поэтому поиск неверных и неполных последовательностей UTF-16  разрешен.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-831)
 
   Источник: [SDL_stdinc.h:2825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2825) · [SDL_stdinc.h:2843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2843)
@@ -2090,6 +2580,21 @@ CharsetNumber:
   text\unicode\sdl\wcstol(input_str input_endp input_base)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `str` начинается с пробелов, то эти пробельные символы пропускаются перед попыткой анализа числа.
+
+  Если проанализированное число не помещается в `long`, результат ограничивается минимальным и максимальным представимыми значениями `long`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_strtol
+
+  </details>
+
   **Реализация C:** [SDL_string.c:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-912)
 
   Источник: [SDL_stdinc.h:2992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2992) · [SDL_stdinc.h:3017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3017)
@@ -2107,6 +2612,13 @@ CharsetNumber:
   ```lm2
   text\unicode\apr_util\xlate_close(input_convset)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Верните APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
+
+  </details>
 
   **Реализация C — варианты исходников:** [xlate.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-420) · [xlate.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-455)
 
@@ -2126,6 +2638,18 @@ CharsetNumber:
   text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Укажите APR_DEFAULT_CHARSET для одного из имен кодировки, чтобы указать кодировку исходного кода во время компиляции.  Это полезно, если в исходном коде есть литеральные string, которые необходимо перевести в соответствии с кодировкой исходного кода.
+  APR_DEFAULT_CHARSET бесполезен, если исходный код вызывающего объекта не был закодирован в той же кодировке, что и APR во время компиляции.
+
+  Укажите APR_LOCALE_CHARSET для одного из имен кодировки, чтобы указать кодировку текущей локали.
+
+  Возвращайте APR_EINVAL, если не удается получить конверт, или APR_ENOTIMPL, если перекодирование кодировки вообще недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
+
+  </details>
+
   **Реализация C — варианты исходников:** [xlate.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-198) · [xlate.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-427)
 
   Источник: [apr_xlate.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L41) · [apr_xlate.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L66)
@@ -2143,6 +2667,13 @@ CharsetNumber:
   ```lm2
   text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Верните APR_ENOTIMPL, если перекодирование кодировки недоступно в этом instance apr-util (т. е. APR_HAS_XLATE не определено).
+
+  </details>
 
   **Реализация C — варианты исходников:** [xlate.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-277) · [xlate.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=ru#line-435)
 
@@ -2330,6 +2861,13 @@ CharsetNumber:
   text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразование строкового представления имени ошибки в error code parserutils.
+
+  </details>
+
   **Реализация C:** [errors.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-59)
 
   Источник: [errors.c:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L52) · [errors.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L32)
@@ -2349,6 +2887,13 @@ CharsetNumber:
   ```lm2
   text\unicode\libparserutils\parserutils_error_to_string(input_error)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразование error code parserutils в string
+
+  </details>
 
   **Реализация C:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
@@ -2468,6 +3013,13 @@ CharsetNumber:
   text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: #set_linebreaks для примечания о `lang.`.
+
+  </details>
+
   **Реализация C:** [linebreak.c:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1589)
 
   Источник: [linebreak.c:1578](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1578) · [linebreak.h:68](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L68)
@@ -2488,6 +3040,13 @@ CharsetNumber:
   text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: #set_linebreaks для примечания о `lang.`.
+
+  </details>
+
   **Реализация C:** [linebreak.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1612)
 
   Источник: [linebreak.c:1599](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1599) · [linebreak.h:74](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L74)
@@ -2505,6 +3064,13 @@ CharsetNumber:
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: #set_linebreaks для примечания о `lang.`.
+
+  </details>
 
   **Реализация C:** [linebreak.c:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1633)
 

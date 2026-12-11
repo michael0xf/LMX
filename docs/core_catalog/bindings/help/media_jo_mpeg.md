@@ -33,6 +33,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_4b1df25f0240a045"></a>
 ## `jo_write_mpeg`
 
+To get a header file for this, either cut and paste the header, or create jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, and then include jo_mpeg.c from it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -47,10 +49,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 extern void jo_write_mpeg ( FILE * fp , const unsigned char * rgbx , int width , int height , int fps )
 ```
 
-To get a header file for this, either cut and paste the header, or create jo_mpeg.h, #define JO_MPEG_HEADER_FILE_ONLY, and then include jo_mpeg.c from it.
-
-Returns false on failure
-
 **Native result:** `void`.
 
 **Call shape [`jo_write_mpeg`](../video.lm2#L2336):**
@@ -58,6 +56,13 @@ Returns false on failure
 ```lm2
 video\jo_mpeg\jo_write_mpeg(input_fp input_rgbx input_width input_height input_fps)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns false on failure
+
+</details>
 
 Source: [jo_mpeg.cpp:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L39) · [jo_mpeg.cpp:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mpeg/jo_mpeg.cpp#L44)
 

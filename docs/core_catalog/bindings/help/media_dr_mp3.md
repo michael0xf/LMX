@@ -38,6 +38,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_ffb82c47e638cc0a"></a>
 ## `drmp3_bind_seek_table`
 
+Binds a seek table to the decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -52,13 +54,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekPointCount , drmp3_seek_point * pSeekPoints )
 ```
 
-Binds a seek table to the decoder.
-
-This does _not_ make a copy of pSeekPoints - it only references it. It is up to the application to ensure this
-remains valid while it is bound to the decoder.
-
-Use drmp3_calculate_seek_points() to calculate the seek points.
-
 **Native result:** `drmp3_bool32`.
 
 **Call shape [`drmp3_bind_seek_table`](../audio.lm2#L2658):**
@@ -66,6 +61,16 @@ Use drmp3_calculate_seek_points() to calculate the seek points.
 ```lm2
 audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This does _not_ make a copy of pSeekPoints - it only references it. It is up to the application to ensure this
+remains valid while it is bound to the decoder.
+
+Use drmp3_calculate_seek_points() to calculate the seek points.
+
+</details>
 
 **Implementation in header:** [dr_mp3.h:4927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4927)
 
@@ -76,6 +81,8 @@ Source: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 <a id="method-capi_02b6cd57bf5d28c2"></a>
 ## `drmp3_calculate_seek_points`
+
+Calculates the seekpoints based on PCM frames. This is slow.
 
 ### Arguments
 
@@ -91,14 +98,6 @@ Source: [dr_mp3.h:544](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRMP3_API drmp3_bool32 drmp3_calculate_seek_points ( drmp3 * pMP3 , drmp3_uint32 * pSeekPointCount , drmp3_seek_point * pSeekPoints )
 ```
 
-Calculates the seekpoints based on PCM frames. This is slow.
-
-pSeekpoint count is a pointer to a uint32 containing the seekpoint count. On input it contains the desired count.
-On output it contains the actual count. The reason for this design is that the client may request too many
-seekpoints, in which case dr_mp3 will return a corrected count.
-
-Note that seektable seeking is not quite sample exact when the MP3 stream contains inconsistent sample rates.
-
 **Native result:** `drmp3_bool32`.
 
 **Call shape [`drmp3_calculate_seek_points`](../audio.lm2#L2716):**
@@ -106,6 +105,17 @@ Note that seektable seeking is not quite sample exact when the MP3 stream contai
 ```lm2
 audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pSeekpoint count is a pointer to a uint32 containing the seekpoint count. On input it contains the desired count.
+On output it contains the actual count. The reason for this design is that the client may request too many
+seekpoints, in which case dr_mp3 will return a corrected count.
+
+Note that seektable seeking is not quite sample exact when the MP3 stream contains inconsistent sample rates.
+
+</details>
 
 **Implementation in header:** [dr_mp3.h:4817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4817)
 
@@ -117,6 +127,8 @@ Source: [dr_mp3.h:533](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_dca02f86a9ac18f9"></a>
 ## `drmp3_free`
 
+Frees any memory that was allocated by a public drmp3 API.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -127,8 +139,6 @@ Source: [dr_mp3.h:533](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Frees any memory that was allocated by a public drmp3 API.
 
 **Native result:** `void`.
 
@@ -148,6 +158,8 @@ Source: [dr_mp3.h:578](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_5b23779478a1ccfb"></a>
 ## `drmp3_get_mp3_and_pcm_frame_count`
 
+Calculates the total number of MP3 and PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Runs in linear time. Returns 0 on error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -162,10 +174,6 @@ Source: [dr_mp3.h:578](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_uint64 * pMP3FrameCount , drmp3_uint64 * pPCMFrameCount )
 ```
 
-Calculates the total number of MP3 and PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Runs in linear time. Returns 0 on error.
-
-This is equivalent to calling drmp3_get_mp3_frame_count() and drmp3_get_pcm_frame_count() except that it's more efficient.
-
 **Native result:** `drmp3_bool32`.
 
 **Call shape [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2732):**
@@ -173,6 +181,13 @@ This is equivalent to calling drmp3_get_mp3_frame_count() and drmp3_get_pcm_fram
 ```lm2
 audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is equivalent to calling drmp3_get_mp3_frame_count() and drmp3_get_pcm_frame_count() except that it's more efficient.
+
+</details>
 
 **Implementation in header:** [dr_mp3.h:4690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4690)
 
@@ -183,6 +198,8 @@ Source: [dr_mp3.h:525](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 <a id="method-capi_3af2fcdadc405762"></a>
 ## `drmp3_get_mp3_frame_count`
+
+Calculates the total number of MP3 frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Runs in linear time. Returns 0 on error.
 
 ### Arguments
 
@@ -195,8 +212,6 @@ Source: [dr_mp3.h:525](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
 ```
-
-Calculates the total number of MP3 frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Runs in linear time. Returns 0 on error.
 
 **Native result:** `drmp3_uint64`.
 
@@ -231,6 +246,8 @@ Source: [dr_mp3.h:519](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_d184673810071299"></a>
 ## `drmp3_get_pcm_frame_count`
 
+Calculates the total number of PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Should be considered a hint. Unreliable for malformed streams. Runs in linear time. Returns 0 on error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -242,8 +259,6 @@ Source: [dr_mp3.h:519](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
 ```
-
-Calculates the total number of PCM frames in the MP3 stream. Cannot be used for infinite streams such as internet radio. Should be considered a hint. Unreliable for malformed streams. Runs in linear time. Returns 0 on error.
 
 **Native result:** `drmp3_uint64`.
 
@@ -263,6 +278,8 @@ Source: [dr_mp3.h:513](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_e085bfdfad662f72"></a>
 ## `drmp3_init`
 
+Initializes an MP3 decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -281,7 +298,16 @@ Source: [dr_mp3.h:513](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRMP3_API drmp3_bool32 drmp3_init ( drmp3 * pMP3 , drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , drmp3_meta_proc onMeta , void * pUserData , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Initializes an MP3 decoder.
+**Native result:** `drmp3_bool32`.
+
+**Call shape [`drmp3_init`](../audio.lm2#L2643):**
+
+```lm2
+audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 onRead    [in]           The function to call when data needs to be read from the client.
 onSeek    [in]           The function to call when the read position of the client data needs to move.
@@ -294,13 +320,7 @@ Close the loader with drmp3_uninit().
 
 See also: drmp3_init_file(), drmp3_init_memory(), drmp3_uninit()
 
-**Native result:** `drmp3_bool32`.
-
-**Call shape [`drmp3_init`](../audio.lm2#L2643):**
-
-```lm2
-audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Implementation in header:** [dr_mp3.h:3463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3463)
 
@@ -376,6 +396,8 @@ Source: [dr_mp3.h:484](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_3c59bd94c51fe71e"></a>
 ## `drmp3_init_file_with_metadata`
 
+Initializes an MP3 decoder from a file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -392,12 +414,6 @@ Source: [dr_mp3.h:484](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Initializes an MP3 decoder from a file.
-
-This holds the internal FILE object until drmp3_uninit() is called. Keep this in mind if you're caching drmp3
-objects because the operating system may restrict the number of file handles an application can have open at
-any given time.
-
 **Native result:** `drmp3_bool32`.
 
 **Call shape [`drmp3_init_file_with_metadata`](../audio.lm2#L2537):**
@@ -405,6 +421,15 @@ any given time.
 ```lm2
 audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This holds the internal FILE object until drmp3_uninit() is called. Keep this in mind if you're caching drmp3
+objects because the operating system may restrict the number of file handles an application can have open at
+any given time.
+
+</details>
 
 **Implementation in header:** [dr_mp3.h:4189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4189)
 
@@ -483,6 +508,8 @@ Source: [dr_mp3.h:470](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_dbbf5f7627f74072"></a>
 ## `drmp3_init_memory_with_metadata`
 
+Initializes an MP3 decoder from a block of memory.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -500,13 +527,6 @@ Source: [dr_mp3.h:470](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const void * pData , size_t dataSize , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Initializes an MP3 decoder from a block of memory.
-
-This does not create a copy of the data. It is up to the application to ensure the buffer remains valid for
-the lifetime of the drmp3 object.
-
-The buffer should contain the contents of the entire MP3 file.
-
 **Native result:** `drmp3_bool32`.
 
 **Call shape [`drmp3_init_memory_with_metadata`](../audio.lm2#L2572):**
@@ -514,6 +534,16 @@ The buffer should contain the contents of the entire MP3 file.
 ```lm2
 audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This does not create a copy of the data. It is up to the application to ensure the buffer remains valid for
+the lifetime of the drmp3 object.
+
+The buffer should contain the contents of the entire MP3 file.
+
+</details>
 
 **Implementation in header:** [dr_mp3.h:3538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3538)
 
@@ -524,6 +554,8 @@ Source: [dr_mp3.h:461](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 <a id="method-capi_72b8288581f542a9"></a>
 ## `drmp3_malloc`
+
+Allocates a block of memory on the heap.
 
 ### Arguments
 
@@ -537,8 +569,6 @@ Source: [dr_mp3.h:461](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Allocates a block of memory on the heap.
 
 **Native result:** `void *`.
 
@@ -558,6 +588,8 @@ Source: [dr_mp3.h:573](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_a73287fd983ed9d4"></a>
 ## `drmp3_open_and_read_pcm_frames_f32`
 
+Opens an decodes an entire MP3 stream as a single operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -576,12 +608,6 @@ Source: [dr_mp3.h:573](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Opens an decodes an entire MP3 stream as a single operation.
-
-On output pConfig will receive the channel count and sample rate of the stream.
-
-Free the returned pointer with drmp3_free().
-
 **Native result:** `float *`.
 
 **Call shape [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L2506):**
@@ -589,6 +615,15 @@ Free the returned pointer with drmp3_free().
 ```lm2
 audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+On output pConfig will receive the channel count and sample rate of the stream.
+
+Free the returned pointer with drmp3_free().
+
+</details>
 
 **Implementation in header:** [dr_mp3.h:5086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5086)
 
@@ -770,6 +805,8 @@ Source: [dr_mp3.h:566](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_fceecda4040169b4"></a>
 ## `drmp3_read_pcm_frames_f32`
 
+Reads PCM frames as interleaved 32-bit IEEE floating point PCM.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -784,10 +821,6 @@ Source: [dr_mp3.h:566](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , float * pBufferOut )
 ```
 
-Reads PCM frames as interleaved 32-bit IEEE floating point PCM.
-
-Note that framesToRead specifies the number of PCM frames to read, _not_ the number of MP3 frames.
-
 **Native result:** `drmp3_uint64`.
 
 **Call shape [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2701):**
@@ -795,6 +828,13 @@ Note that framesToRead specifies the number of PCM frames to read, _not_ the num
 ```lm2
 audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that framesToRead specifies the number of PCM frames to read, _not_ the number of MP3 frames.
+
+</details>
 
 **Implementation in header:** [dr_mp3.h:4404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4404)
 
@@ -805,6 +845,8 @@ Source: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 <a id="method-capi_3ebdcf0c906fed1a"></a>
 ## `drmp3_read_pcm_frames_s16`
+
+Reads PCM frames as interleaved signed 16-bit integer PCM.
 
 ### Arguments
 
@@ -820,10 +862,6 @@ Source: [dr_mp3.h:492](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , drmp3_int16 * pBufferOut )
 ```
 
-Reads PCM frames as interleaved signed 16-bit integer PCM.
-
-Note that framesToRead specifies the number of PCM frames to read, _not_ the number of MP3 frames.
-
 **Native result:** `drmp3_uint64`.
 
 **Call shape [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2686):**
@@ -831,6 +869,13 @@ Note that framesToRead specifies the number of PCM frames to read, _not_ the num
 ```lm2
 audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that framesToRead specifies the number of PCM frames to read, _not_ the number of MP3 frames.
+
+</details>
 
 **Implementation in header:** [dr_mp3.h:4441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4441)
 
@@ -841,6 +886,8 @@ Source: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 
 <a id="method-capi_1b35f3dee35d54f1"></a>
 ## `drmp3_seek_to_pcm_frame`
+
+Seeks to a specific frame.
 
 ### Arguments
 
@@ -855,10 +902,6 @@ Source: [dr_mp3.h:499](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 frameIndex )
 ```
 
-Seeks to a specific frame.
-
-Note that this is _not_ an MP3 frame, but rather a PCM frame.
-
 **Native result:** `drmp3_bool32`.
 
 **Call shape [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2671):**
@@ -866,6 +909,13 @@ Note that this is _not_ an MP3 frame, but rather a PCM frame.
 ```lm2
 audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that this is _not_ an MP3 frame, but rather a PCM frame.
+
+</details>
 
 **Implementation in header:** [dr_mp3.h:4672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4672)
 
@@ -877,6 +927,8 @@ Source: [dr_mp3.h:506](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_a101fa4df106c49e"></a>
 ## `drmp3_uninit`
 
+Uninitializes an MP3 decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -886,8 +938,6 @@ Source: [dr_mp3.h:506](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
 ```
-
-Uninitializes an MP3 decoder.
 
 **Native result:** `void`.
 
@@ -907,6 +957,8 @@ Source: [dr_mp3.h:487](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_9d5683221e476793"></a>
 ## `drmp3_version`
 
+End Inline
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -918,8 +970,6 @@ Source: [dr_mp3.h:487](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , drmp3_uint32 * pRevision )
 ```
-
-End Inline
 
 **Native result:** `void`.
 
@@ -967,6 +1017,8 @@ Source: [dr_mp3.h:242](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_decf731eafcbadf0"></a>
 ## `drmp3dec_decode_frame`
 
+Reads a frame from a low level decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -982,8 +1034,6 @@ Source: [dr_mp3.h:242](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 , int mp3_bytes , void * pcm , drmp3dec_frame_info * info )
 ```
-
-Reads a frame from a low level decoder.
 
 **Native result:** `int`.
 
@@ -1003,6 +1053,8 @@ Source: [dr_mp3.h:308](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_bca8f284b0f812cd"></a>
 ## `drmp3dec_f32_to_s16`
 
+Helper for converting between f32 and s16.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1014,8 +1066,6 @@ Source: [dr_mp3.h:308](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size_t num_samples )
 ```
-
-Helper for converting between f32 and s16.
 
 **Native result:** `void`.
 
@@ -1035,6 +1085,8 @@ Source: [dr_mp3.h:311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 <a id="method-capi_bd4b77ae672c761d"></a>
 ## `drmp3dec_init`
 
+Initializes a low level decoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1044,8 +1096,6 @@ Source: [dr_mp3.h:311](https://github.com/mackron/dr_libs/blob/e381981afa52800b9
 ```c
 DRMP3_API void drmp3dec_init ( drmp3dec * dec )
 ```
-
-Initializes a low level decoder.
 
 **Native result:** `void`.
 

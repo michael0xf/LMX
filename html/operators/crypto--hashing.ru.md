@@ -674,6 +674,13 @@
   crypto\mbedtls\mbedtls_internal_ripemd160_process(input_ctx input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обработать один блок
+
+  </details>
+
   **Реализация C:** [ripemd160.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-69)
 
   Источник: [ripemd160.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ripemd160.c#L66) · [ripemd160.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ripemd160.h#L97)
@@ -694,6 +701,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_md(input_md_info input_input input_ilen input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Результат рассчитывается как Выход = message_digest (input buffer).
+
+  </details>
 
   **Реализация C:** [md.c:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-685)
 
@@ -717,6 +731,17 @@
   crypto\mbedtls\mbedtls_md_clone(input_dst input_src)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Перед вызовом этой function необходимо вызвать mbedtls_md_setup() для `dst`.
+
+  Примечание. Два context должны иметь один и тот же type, например, оба — SHA-256.
+
+  . Предупреждение: эта function клонирует состояние дайджеста сообщения, а не состояние HMAC.
+
+  </details>
+
   **Реализация C:** [md.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-334)
 
   Источник: [md.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L199) · [md.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L223)
@@ -739,6 +764,13 @@
   crypto\mbedtls\mbedtls_md_file(input_md_info input_path input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Результат рассчитывается как Выход = message_digest(содержимое файла).
+
+  </details>
+
   **Реализация C:** [md.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-919)
 
   Источник: [md.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L389) · [md.h:407](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L407)
@@ -759,6 +791,14 @@
   ```lm2
   crypto\mbedtls\mbedtls_md_finish(input_ctx input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту function после вызова mbedtls_md_starts(), за которым последует любое количество вызовов mbedtls_md_update().
+  После этого вы можете либо очистить context с помощью mbedtls_md_free(), либо вызвать mbedtls_md_starts(), чтобы повторно использовать context для другой операции дайджеста с тем же алгоритмом.
+
+  </details>
 
   **Реализация C:** [md.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-627)
 
@@ -797,6 +837,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_md_free(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если вы вызвали mbedtls_md_setup() для `ctx`, вы должны вызвать mbedtls_md_free(), когда вы больше не используете context.
+  Вызов этой function, если вы ранее вызывали mbedtls_md_init() и ничего больше, не является обязательным.
+  Вы не должны вызывать эту function, если вы не вызывали mbedtls_md_init().
+
+  </details>
 
   **Реализация C:** [md.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-261)
 
@@ -1031,6 +1080,13 @@
   crypto\mbedtls\mbedtls_md_init(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function всегда следует вызывать первой. Он подготавливает context для mbedtls_md_setup() для binding его к алгоритму дайджеста сообщений.
+
+  </details>
+
   **Реализация C:** [md.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-255)
 
   Источник: [md.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L151) · [md.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L159)
@@ -1052,6 +1108,13 @@
   crypto\mbedtls\mbedtls_md_list()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Список начинается с самых сильных доступных хэшей.
+
+  </details>
+
   **Реализация C:** [md.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-830)
 
   Источник: [md.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L340) · [md.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L351)
@@ -1071,6 +1134,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: если `md_type` равен `MBEDTLS_MD_NONE`, эта function вернет не `PSA_ALG_NONE`, а неверный алгоритм.
+
+  предупреждение: эта function не проверяет, поддерживается ли алгоритм, она всегда возвращает соответствующий идентификатор.
+
+  </details>
 
   **Реализация в заголовке:** [psa_util.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-121)
 
@@ -1114,6 +1186,13 @@
   crypto\mbedtls\mbedtls_md_setup(input_ctx input_md_info input_hmac)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Его следует вызывать после mbedtls_md_init() или mbedtls_md_free(). Делает необходимым вызвать mbedtls_md_free() позже.
+
+  </details>
+
   **Реализация C:** [md.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-418)
 
   Источник: [md.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L177) · [md.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L197)
@@ -1135,6 +1214,13 @@
   crypto\mbedtls\mbedtls_md_starts(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы должны вызвать эту function после настройки context с помощью mbedtls_md_setup() и перед передачей данных с помощью mbedtls_md_update().
+
+  </details>
+
   **Реализация C:** [md.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-510)
 
   Источник: [md.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L262) · [md.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L276)
@@ -1154,6 +1240,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: эта function не проверяет, поддерживается ли алгоритм, она всегда возвращает соответствующий идентификатор.
+
+  </details>
 
   **Реализация в заголовке:** [psa_util.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpsa_util.h&lang=ru#line-138)
 
@@ -1176,6 +1269,14 @@
   crypto\mbedtls\mbedtls_md_update(input_ctx input_input input_ilen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вы должны вызвать mbedtls_md_starts() перед вызовом этой function. Вы можете вызывать эту function несколько раз.
+  После этого вызовите mbedtls_md_finish().
+
+  </details>
+
   **Реализация C:** [md.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-571)
 
   Источник: [md.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L278) · [md.h:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md.h#L295)
@@ -1195,6 +1296,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160(input_input input_ilen input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вывод = RIPEMD-160( input buffer)
+
+  </details>
 
   **Реализация C:** [ripemd160.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-373)
 
@@ -1269,6 +1377,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_ripemd160_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  RIPEMD-160 algorithm был разработан RIPE в 1996
+  http://homes.esat.kuleuven.be/~bosselae/mbedtls_ripemd160.html
+  http://ehash.iaik.tugraz.at/wiki/RIPEMD-160.
+
+  </details>
 
   **Реализация C:** [ripemd160.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=ru#line-28)
 
@@ -1350,6 +1467,17 @@
   crypto\mbedtls\psa_can_do_hash(input_hash_alg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это означает, что ядро PSA было построено с использованием соответствующего набора PSA_WANT_ALG_xxx и что psa_crypto_init уже был вызван.
+
+  примечание: При использовании встроенной версии ядра PSA (т.е.
+  #MBEDTLS_PSA_CRYPTO_C установлен), на данный момент эта function проверяет только состояние подсистемы драйвера, а не алгоритма.
+  Это может быть улучшено в будущем.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-287)
 
   Источник: [crypto_extra.h:766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L766) · [crypto_extra.h:780](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L780)
@@ -1374,6 +1502,17 @@
   ```lm2
   crypto\mbedtls\psa_hash_abort(input_operation)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прерывание операции освобождает все связанные ресурсы, за исключением самой structure операции. После прерывания object операции можно повторно использовать для другой операции, снова вызвав psa_hash_setup().
+
+  Вы можете вызвать эту function в любое время после инициализации object операции одним из method, описанных в #psa_hash_operation_t.
+
+  В частности, вызов psa_hash_abort() после завершения операции вызовом psa_hash_abort(), psa_hash_finish()  или psa_hash_verify() безопасен и не имеет никакого эффекта.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2377)
 
@@ -1400,6 +1539,13 @@
   ```lm2
   crypto\mbedtls\psa_hash_clone(input_source_operation input_target_operation)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function копирует состояние текущей операции хеширования в новый object операции. Другими словами, эта function эквивалентна вызову psa_hash_setup() для `target_operation` с тем же алгоритмом, для которого был настроен `source_operation`, а затем psa_hash_update() для `target_operation` с теми же входными данными, которые были переданы в `source_operation.`. После возврата этой function два object становятся независимыми, т.е. последующие вызовы участие одного из object не влияет на другой object.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:2597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2597)
 
@@ -1430,6 +1576,14 @@
   crypto\mbedtls\psa_hash_compare(input_alg input_input input_input_length input_hash input_hash_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  alg не поддерживается или не является алгоритмом хеширования.
+  input_length или `hash_length` не соответствуют размеру хеша для `alg`.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2554)
 
   Источник: [crypto.h:882](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L882) · [crypto.h:910](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L910)
@@ -1459,6 +1613,16 @@
   crypto\mbedtls\psa_hash_compute(input_alg input_input input_input_length input_hash input_hash_size input_hash_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  alg не поддерживается или не является алгоритмом хеширования.
+  hash_size слишком мал.
+
+  Примечание. Чтобы проверить хэш сообщения на соответствие ожидаемому значению, вместо этого используйте psa_hash_compare().
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2527)
 
   Источник: [crypto.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L844) · [crypto.h:875](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L875)
@@ -1486,6 +1650,20 @@
   ```lm2
   crypto\mbedtls\psa_hash_finish(input_operation input_hash input_hash_size input_hash_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложение должно вызвать psa_hash_setup() перед вызовом этой function.
+  Эта function вычисляет хеш сообщения, сформированного путем объединения входных данных, переданных предыдущим вызовам psa_hash_update().
+
+  Когда эта function завершается успешно, операция становится неактивной.
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_hash_abort().
+
+  предупреждение: приложения не должны вызывать эту function, если они ожидают определенного значения хеша. Вместо этого вызовите psa_hash_verify().
+  Помните, что сравнение данных целостности или подлинности, таких как хеш-значения, с такой function, как `memcmp`, рискованно, поскольку время, затраченное на сравнение, может привести к утечке информации о хешированных данных, что может позволить злоумышленнику угадать действительный хэш и тем самым обойти меры безопасности.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:2472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2472)
 
@@ -1533,6 +1711,29 @@
   crypto\mbedtls\psa_hash_setup(input_operation input_alg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последовательность операций по вычислению хеша (дайджеста сообщения) следующая:
+  -# Выделить object операции, который будет передан всем перечисленным здесь function.
+  -# Инициализировать object операции одним из method, описанных в документации для #psa_hash_operation_t, например. #PSA_HASH_OPERATION_INIT.
+  -# Вызовите psa_hash_setup(), чтобы указать алгоритм.
+  -# Вызовите psa_hash_update() ноль, один или несколько раз, каждый раз передавая фрагмент сообщения. Вычисляемый хэш представляет собой хеш объединения этих сообщений по порядку.
+  -# Чтобы вычислить хеш, вызовите psa_hash_finish().
+  Чтобы сравнить хэш с ожидаемым значением, вызовите psa_hash_verify().
+
+  Если ошибка возникает на любом этапе после вызова psa_hash_setup(), операцию необходимо будет сбросить вызовом psa_hash_abort(). Приложение может вызвать psa_hash_abort() в любое время после инициализации операции.
+
+  После успешного вызова psa_hash_setup() приложение должно в конечном итоге завершить операцию. Следующие события прекращают
+  операция:
+  - Успешный вызов psa_hash_finish() или psa_hash_verify().
+  - Вызов psa_hash_abort().
+
+  alg не является поддерживаемым алгоритмом хеширования.
+  alg не является алгоритмом хеширования.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2390)
 
   Источник: [crypto.h:956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L956) · [crypto.h:1004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1004)
@@ -1558,6 +1759,15 @@
   ```lm2
   crypto\mbedtls\psa_hash_update(input_operation input_input input_input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложение должно вызвать psa_hash_setup() перед вызовом этой function.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_hash_abort().
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:2423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2423)
 
@@ -1585,6 +1795,19 @@
   ```lm2
   crypto\mbedtls\psa_hash_verify(input_operation input_hash input_hash_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложение должно вызвать psa_hash_setup() перед вызовом этой function.
+  Эта function вычисляет хеш сообщения, сформированного путем объединения входных данных, переданных предыдущим вызовам psa_hash_update(). Затем он сравнивает вычисленный хэш с ожидаемым хешем, переданным в качестве parameter этой function.
+
+  Когда эта function завершается успешно, операция становится неактивной.
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_hash_abort().
+
+  Примечание. Реализации должны приложить все усилия, чтобы гарантировать, что сравнение фактического хэша и ожидаемого хэша выполняется за постоянное время.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2490)
 
@@ -1905,6 +2128,17 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha256(input_input input_ilen input_output input_is224)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function выделяет context, выполняет вычисления и освобождает context.
+
+  Результат SHA-256  рассчитывается как выход = input buffer SHA-256().
+
+  вывод = SHA-256( input buffer)
+
+  </details>
+
   **Реализация C:** [sha256.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-776)
 
   Источник: [sha256.c:773](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha256.c#L773) · [sha256.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L145)
@@ -1943,6 +2177,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_sha256_finish(input_ctx input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-256 финальный дайджест
+
+  </details>
 
   **Реализация C:** [sha256.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-703)
 
@@ -2022,6 +2263,15 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha256_starts(input_ctx input_is224)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-256  Настройка context
+
+  примечание: is224 должен быть определен в соответствии с включенными символами MBEDTLS_SHA224_C/MBEDTLS_SHA256_C , иначе function вернет #MBEDTLS_ERR_SHA512_BAD_INPUT_DATA.
+
+  </details>
+
   **Реализация C:** [sha256.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-251)
 
   Источник: [sha256.c:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha256.c#L248) · [sha256.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha256.h#L80)
@@ -2042,6 +2292,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_sha256_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-256 buffer процесса
+
+  </details>
 
   **Реализация C:** [sha256.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=ru#line-648)
 
@@ -2085,6 +2342,24 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha512(input_input input_ilen input_output input_is384)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function выделяет context, выполняет вычисления и освобождает context.
+
+  Результат SHA-512  рассчитывается как выход = input buffer SHA-512().
+
+  0 для SHA-512,  или `1` для SHA-384.
+
+  output = SHA-512( input buffer)
+
+  примечание: is384 должен быть определен соответствующим образом с помощью поддерживаемых символов в файле конфигурации. Если:
+  - is384 — это 0, но `MBEDTLS_SHA384_C` не определен, или
+  - is384 — это 1, но `MBEDTLS_SHA512_C` не определен, тогда function вернет значение
+  #MBEDTLS_ERR_SHA512_BAD_INPUT_DATA.
+
+  </details>
+
   **Реализация C:** [sha512.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-890)
 
   Источник: [sha512.c:887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha512.c#L887) · [sha512.h:146](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L146)
@@ -2123,6 +2398,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_sha512_finish(input_ctx input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-512 финальный дайджест
+
+  </details>
 
   **Реализация C:** [sha512.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-817)
 
@@ -2202,6 +2484,15 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha512_starts(input_ctx input_is384)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-512  Настройка context
+
+  примечание: is384 должен быть определен в соответствии с включенными символами MBEDTLS_SHA384_C/MBEDTLS_SHA512_C , иначе function вернет #MBEDTLS_ERR_SHA512_BAD_INPUT_DATA.
+
+  </details>
+
   **Реализация C:** [sha512.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-247)
 
   Источник: [sha512.c:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha512.c#L244) · [sha512.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha512.h#L81)
@@ -2222,6 +2513,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_sha512_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-512 buffer процесса
+
+  </details>
 
   **Реализация C:** [sha512.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=ru#line-763)
 
@@ -2459,6 +2757,17 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_olen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function выделяет context, выполняет вычисления и освобождает context.
+
+  Результат SHA-3  рассчитывается как выход = SHA-3(id, input buffer, d).
+
+  вывод = SHA-3( input buffer)
+
+  </details>
+
   **Реализация C:** [sha3.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-379)
 
   Источник: [sha3.c:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha3.c#L376) · [sha3.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L130)
@@ -2575,6 +2884,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha3_starts(input_ctx input_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-3  Настройка context
+
+  </details>
+
   **Реализация C:** [sha3.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-270)
 
   Источник: [sha3.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha3.c#L267) · [sha3.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha3.h#L83)
@@ -2595,6 +2911,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_sha3_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-3 buffer процесса
+
+  </details>
 
   **Реализация C:** [sha3.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=ru#line-302)
 
@@ -3380,6 +3703,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_internal_md5_process(input_ctx input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: MD5 считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [md5.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-64)
 
   Источник: [md5.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L136) · [md5.h:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L149)
@@ -3400,6 +3730,15 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_md5(input_input input_ilen input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вывод = MD5(input buffer)
+
+  предупреждение: MD5 считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [md5.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-317)
 
   Источник: [md5.c:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/md5.c#L314) · [md5.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L152)
@@ -3417,6 +3756,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_md5_clone(input_dst input_src)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: MD5 считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
 
   **Реализация C:** [md5.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-41)
 
@@ -3438,6 +3784,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_md5_finish(input_ctx input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: MD5 считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [md5.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-255)
 
   Источник: [md5.h:120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L120) · [md5.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L133)
@@ -3456,6 +3809,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_md5_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: MD5 считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [md5.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-32)
 
   Источник: [md5.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L62) · [md5.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L72)
@@ -3473,6 +3833,17 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_md5_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Алгоритм MD5 был разработан Роном Ривестом в 1991.
+
+  http://www.ietf.org/rfc/rfc1321.txt.
+
+  предупреждение: MD5 считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
 
   **Реализация C:** [md5.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-27)
 
@@ -3507,6 +3878,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: MD5 считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [md5.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-385)
 
   Источник: [md5.c:382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/md5.c#L382) · [md5.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L172)
@@ -3527,6 +3905,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_md5_starts(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: MD5 считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [md5.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-50)
 
   Источник: [md5.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L88) · [md5.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/md5.h#L100)
@@ -3546,6 +3931,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_md5_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: MD5 считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
 
   **Реализация C:** [md5.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd5.c&lang=ru#line-203)
 
@@ -3578,6 +3970,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_internal_sha1_process(input_ctx input_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [sha1.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-65)
 
   Источник: [sha1.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L153) · [sha1.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L168)
@@ -3599,6 +3998,19 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha1(input_input input_ilen input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function выделяет context, выполняет вычисления и освобождает context.
+
+  Результат SHA-1  рассчитывается как выход = input buffer SHA-1().
+
+  вывод = SHA-1( input buffer)
+
+  предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [sha1.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-354)
 
   Источник: [sha1.c:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha1.c#L351) · [sha1.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L171)
@@ -3616,6 +4028,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_sha1_clone(input_dst input_src)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
 
   **Реализация C:** [sha1.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-41)
 
@@ -3638,6 +4057,15 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha1_finish(input_ctx input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-1 финальный дайджест
+
+  предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [sha1.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-291)
 
   Источник: [sha1.c:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha1.c#L288) · [sha1.h:134](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L134)
@@ -3656,6 +4084,13 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha1_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [sha1.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-32)
 
   Источник: [sha1.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L69) · [sha1.h:82](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L82)
@@ -3673,6 +4108,17 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_sha1_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Стандарт SHA-1  был опубликован NIST в 1993.
+
+  http://www.itl.nist.gov/fipspubs/fip180-1.htm.
+
+  предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
 
   **Реализация C:** [sha1.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-27)
 
@@ -3708,6 +4154,15 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  План осмотра
+
+  предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [sha1.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-409)
 
   Источник: [sha1.c:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha1.c#L406) · [sha1.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L200)
@@ -3729,6 +4184,15 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   crypto\mbedtls\mbedtls_sha1_starts(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-1  Настройка context
+
+  предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
+
   **Реализация C:** [sha1.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-50)
 
   Источник: [sha1.c:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/sha1.c#L47) · [sha1.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/sha1.h#L98)
@@ -3749,6 +4213,15 @@ SHA-256 и SHA-512 имеют отдельные состояния и разм�
   ```lm2
   crypto\mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SHA-1 buffer процесса
+
+  предупреждение: SHA-1  считается слабым дайджестом сообщения, и его использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более строгие дайджесты сообщений.
+
+  </details>
 
   **Реализация C:** [sha1.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha1.c&lang=ru#line-238)
 

@@ -787,6 +787,8 @@ Source: [shapefil.h:563](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 <a id="method-capi_5bac70c4629dca64"></a>
 ## `DBFOpen`
 
+Normally only 254 characters should be used. We tolerate 255 historically
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -799,8 +801,6 @@ Source: [shapefil.h:563](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 ```c
 DBFHandle SHPAPI_CALL DBFOpen ( const char * pszDBFFile , const char * pszAccess )
 ```
-
-Normally only 254 characters should be used. We tolerate 255 historically
 
 **Native result:** `DBFHandle`.
 
@@ -2274,6 +2274,8 @@ Source: [shapefil.h:295](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 <a id="method-capi_b18d30bf83dba872"></a>
 ## `SHPOpen`
 
+will be NULL as it is not necessary to keep the SHX file open
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2286,8 +2288,6 @@ Source: [shapefil.h:295](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 ```c
 SHPHandle SHPAPI_CALL SHPOpen ( const char * pszShapeFile , const char * pszAccess )
 ```
-
-will be NULL as it is not necessary to keep the SHX file open
 
 **Native result:** `SHPHandle`.
 
@@ -2665,6 +2665,8 @@ Source: [shapefil.h:389](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 <a id="method-capi_a0282fee59cb9890"></a>
 ## `SHPSetFastModeReadObject`
 
+type. It is illegal to free at hand any of the pointer members of the SHPObject structure
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2675,8 +2677,6 @@ Source: [shapefil.h:389](https://github.com/OSGeo/shapelib/blob/d9052c867616295d
 ```c
 void SHPAPI_CALL SHPSetFastModeReadObject ( SHPHandle hSHP , int bFastMode )
 ```
-
-type. It is illegal to free at hand any of the pointer members of the SHPObject structure
 
 **Native result:** `void`.
 

@@ -69,6 +69,8 @@ Source: [imath.h:67](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_6c029f92d5d97c0f"></a>
 ## `MP_DENOM_P`
 
+Return a pointer to the denominator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -80,8 +82,6 @@ Source: [imath.h:67](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 static inline mp_int MP_DENOM_P ( mp_rat Q )
 ```
-
-Return a pointer to the denominator.
 
 **Native result:** `mp_int`.
 
@@ -131,6 +131,8 @@ Source: [imath.h:66](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_2066ad8a01c5a038"></a>
 ## `MP_NUMER_P`
 
+Return a pointer to the numerator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -142,8 +144,6 @@ Source: [imath.h:66](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 static inline mp_int MP_NUMER_P ( mp_rat Q )
 ```
-
-Return a pointer to the numerator.
 
 **Native result:** `mp_int`.
 
@@ -223,6 +223,8 @@ Source: [imath.h:68](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_61613ec43d1f13c1"></a>
 ## `mp_error_string`
 
+Returns a pointer to a brief, human-readable, zero-terminated string describing `res`. The returned string is statically allocated and must not be freed by the caller.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -234,8 +236,6 @@ Source: [imath.h:68](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 const char * mp_error_string ( mp_result res )
 ```
-
-Returns a pointer to a brief, human-readable, zero-terminated string describing `res`. The returned string is statically allocated and must not be freed by the caller.
 
 **Native result:** `const char *`.
 
@@ -255,6 +255,8 @@ Source: [imath.h:414](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_31a805f6f25f2a2e"></a>
 ## `mp_int_abs`
 
+Sets `c` to the absolute value of `a`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -267,8 +269,6 @@ Source: [imath.h:414](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_abs ( mp_int a , mp_int c )
 ```
-
-Sets `c` to the absolute value of `a`.
 
 **Native result:** `mp_result`.
 
@@ -288,6 +288,8 @@ Source: [imath.h:159](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_8c73713c543b2e41"></a>
 ## `mp_int_add`
 
+Sets `c` to the sum of `a` and `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -301,8 +303,6 @@ Source: [imath.h:159](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )
 ```
-
-Sets `c` to the sum of `a` and `b`.
 
 **Native result:** `mp_result`.
 
@@ -322,6 +322,8 @@ Source: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_6c32e66a4cd2e18c"></a>
 ## `mp_int_add_value`
 
+Sets `c` to the sum of `a` and `value`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -335,8 +337,6 @@ Source: [imath.h:165](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )
 ```
-
-Sets `c` to the sum of `a` and `value`.
 
 **Native result:** `mp_result`.
 
@@ -356,6 +356,8 @@ Source: [imath.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_5d2ffadd6783e2b3"></a>
 ## `mp_int_alloc`
 
+Allocates a fresh zero-valued `mpz_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
+
 ### Arguments
 
 No arguments.
@@ -365,8 +367,6 @@ No arguments.
 ```c
 mp_int mp_int_alloc ( void )
 ```
-
-Allocates a fresh zero-valued `mpz_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
 
 **Native result:** `mp_int`.
 
@@ -386,6 +386,8 @@ Source: [imath.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_4d775b35e5bd191f"></a>
 ## `mp_int_binary_len`
 
+Returns the number of bytes to represent `z` in 2's complement binary.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -397,8 +399,6 @@ Source: [imath.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_size mp_int_binary_len ( mp_int z )
 ```
-
-Returns the number of bytes to represent `z` in 2's complement binary.
 
 **Native result:** `mp_size`.
 
@@ -433,6 +433,8 @@ Source: [imath.h:391](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_f6555e5f00705415"></a>
 ## `mp_int_clear`
 
+Releases the storage used by `z`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -442,8 +444,6 @@ Source: [imath.h:391](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 void mp_int_clear ( mp_int z )
 ```
-
-Releases the storage used by `z`.
 
 **Native result:** `void`.
 
@@ -463,6 +463,8 @@ Source: [imath.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_28ef9e3874b200d0"></a>
 ## `mp_int_compare`
 
+Returns the comparator of `a` and `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -475,8 +477,6 @@ Source: [imath.h:142](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 int mp_int_compare ( mp_int a , mp_int b )
 ```
-
-Returns the comparator of `a` and `b`.
 
 **Native result:** `int`.
 
@@ -496,6 +496,8 @@ Source: [imath.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_58741ae668a8c73a"></a>
 ## `mp_int_compare_unsigned`
 
+Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -508,8 +510,6 @@ Source: [imath.h:232](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 int mp_int_compare_unsigned ( mp_int a , mp_int b )
 ```
-
-Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
 
 **Native result:** `int`.
 
@@ -529,6 +529,8 @@ Source: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_ed591dcb02fc1dd1"></a>
 ## `mp_int_compare_uvalue`
 
+Returns the comparator of `z` and the unsigned value `uv`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -541,8 +543,6 @@ Source: [imath.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )
 ```
-
-Returns the comparator of `z` and the unsigned value `uv`.
 
 **Native result:** `int`.
 
@@ -562,6 +562,8 @@ Source: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_49f432690079a7f5"></a>
 ## `mp_int_compare_value`
 
+Returns the comparator of `z` and the signed value `v`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -574,8 +576,6 @@ Source: [imath.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 int mp_int_compare_value ( mp_int z , mp_small v )
 ```
-
-Returns the comparator of `z` and the signed value `v`.
 
 **Native result:** `int`.
 
@@ -595,6 +595,8 @@ Source: [imath.h:242](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_c005a5e48cc4df6e"></a>
 ## `mp_int_compare_zero`
 
+Returns the comparator of `z` and zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -606,8 +608,6 @@ Source: [imath.h:242](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 int mp_int_compare_zero ( mp_int z )
 ```
-
-Returns the comparator of `z` and zero.
 
 **Native result:** `int`.
 
@@ -627,6 +627,8 @@ Source: [imath.h:239](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_d243b2a5a275e3e0"></a>
 ## `mp_int_copy`
 
+Replaces the value of `c` with a copy of the value of `a`. No new memory is allocated unless `a` has more significant digits than `c` has allocated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -639,8 +641,6 @@ Source: [imath.h:239](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_copy ( mp_int a , mp_int c )
 ```
-
-Replaces the value of `c` with a copy of the value of `a`. No new memory is allocated unless `a` has more significant digits than `c` has allocated.
 
 **Native result:** `mp_result`.
 
@@ -660,6 +660,8 @@ Source: [imath.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_4035b2b0b90684c3"></a>
 ## `mp_int_count_bits`
 
+Returns the number of significant bits in `z`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -671,8 +673,6 @@ Source: [imath.h:149](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_size mp_int_count_bits ( mp_int z )
 ```
-
-Returns the number of significant bits in `z`.
 
 **Native result:** `mp_size`.
 
@@ -707,6 +707,8 @@ Source: [imath.h:368](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_c4a5d88c5d657b33"></a>
 ## `mp_int_default_precision`
 
+Sets the default number of digits allocated to an `mp_int` constructed by `mp_int_init_size()` with `prec == 0`. Allocations are rounded up to multiples of this value. `MP_DEFAULT_PREC` is the default value. Requires `ndigits > 0`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -716,8 +718,6 @@ Source: [imath.h:368](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 void mp_int_default_precision ( mp_size ndigits )
 ```
-
-Sets the default number of digits allocated to an `mp_int` constructed by `mp_int_init_size()` with `prec == 0`. Allocations are rounded up to multiples of this value. `MP_DEFAULT_PREC` is the default value. Requires `ndigits > 0`.
 
 **Native result:** `void`.
 
@@ -750,6 +750,8 @@ Source: [imath.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_31417285b56fcab7"></a>
 ## `mp_int_div`
 
+Sets `q` and `r` to the quotient and remainder of `a / b`, so that the equation `a == b*q + r` is satisfied and `0 <= |r| < |b|`. Division by powers of 2 is detected and handled efficiently.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -765,11 +767,6 @@ Source: [imath.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07
 mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )
 ```
 
-Sets `q` and `r` to the quotient and remainder of `a / b`, so that the equation `a == b*q + r` is satisfied and `0 <= |r| < |b|`. Division by powers of 2 is detected and handled efficiently.
-
-Either of `q` or `r` may be NULL, but not both, and `q` and `r` may not
-point to the same value.
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_int_div`](../number.lm2#L936):**
@@ -777,6 +774,14 @@ point to the same value.
 ```lm2
 number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Either of `q` or `r` may be NULL, but not both, and `q` and `r` may not
+point to the same value.
+
+</details>
 
 **C implementation:** [imath.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-734)
 
@@ -787,6 +792,8 @@ Source: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_3f3907bcb31b2ee0"></a>
 ## `mp_int_div_pow2`
+
+Sets `q` and `r` to the quotient and remainder of `a / 2^p2`. This is a special case for division by powers of two that is more efficient than using ordinary division. Note that `mp_int_div()` will automatically handle this case, this function is for cases where you have only the exponent.
 
 ### Arguments
 
@@ -802,8 +809,6 @@ Source: [imath.h:189](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )
 ```
-
-Sets `q` and `r` to the quotient and remainder of `a / 2^p2`. This is a special case for division by powers of two that is more efficient than using ordinary division. Note that `mp_int_div()` will automatically handle this case, this function is for cases where you have only the exponent.
 
 **Native result:** `mp_result`.
 
@@ -823,6 +828,8 @@ Source: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_226aaceb3fbbdfe0"></a>
 ## `mp_int_div_value`
 
+Sets `q` and `*r` to the quotient and remainder of `a / value`. Division by powers of 2 is detected and handled efficiently. The remainder is pinned to `0 <= *r < b`. Either of `q` or `r` may be NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -837,8 +844,6 @@ Source: [imath.h:202](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r )
 ```
-
-Sets `q` and `*r` to the quotient and remainder of `a / value`. Division by powers of 2 is detected and handled efficiently. The remainder is pinned to `0 <= *r < b`. Either of `q` or `r` may be NULL.
 
 **Native result:** `mp_result`.
 
@@ -858,6 +863,8 @@ Source: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_931e35ff38e82c55"></a>
 ## `mp_int_divisible_value`
 
+Reports whether `a` is divisible by `v`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -870,8 +877,6 @@ Source: [imath.h:197](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 bool mp_int_divisible_value ( mp_int a , mp_small v )
 ```
-
-Reports whether `a` is divisible by `v`.
 
 **Native result:** `bool`.
 
@@ -905,6 +910,8 @@ Source: [imath.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_0cd46d6c9fb571c6"></a>
 ## `mp_int_egcd`
 
+Sets `c` to the greatest common divisor of `a` and `b`, and sets `x` and `y` to values satisfying Bezout's identity `gcd(a, b) = ax + by`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -921,7 +928,16 @@ Source: [imath.h:248](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )
 ```
 
-Sets `c` to the greatest common divisor of `a` and `b`, and sets `x` and `y` to values satisfying Bezout's identity `gcd(a, b) = ax + by`.
+**Native result:** `mp_result`.
+
+**Call shape [`mp_int_egcd`](../number.lm2#L902):**
+
+```lm2
+number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 It returns `MP_UNDEF` if the GCD is undefined, such as for example if `a`
 and `b` are both zero.
@@ -930,13 +946,7 @@ This is the binary GCD algorithm again, but this time we keep track of the
 elementary matrix operations as we go, so we can get values x and y
 satisfying c = ax + by.
 
-**Native result:** `mp_result`.
-
-**Call shape [`mp_int_egcd`](../number.lm2#L902):**
-
-```lm2
-number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
-```
+</details>
 
 **C implementation:** [imath.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1175)
 
@@ -947,6 +957,8 @@ Source: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 <a id="method-capi_f662a9524940e68c"></a>
 ## `mp_int_expt`
+
+Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
 ### Arguments
 
@@ -961,8 +973,6 @@ Source: [imath.c:1171](https://github.com/creachadair/imath/blob/b7271d04621449a
 ```c
 mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )
 ```
-
-Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
 **Native result:** `mp_result`.
 
@@ -982,6 +992,8 @@ Source: [imath.h:213](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_c1beb035c3b8a404"></a>
 ## `mp_int_expt_full`
 
+Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE`) if `b < 0`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -995,8 +1007,6 @@ Source: [imath.h:213](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )
 ```
-
-Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE`) if `b < 0`.
 
 **Native result:** `mp_result`.
 
@@ -1016,6 +1026,8 @@ Source: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_3797a1aa9e1d36b9"></a>
 ## `mp_int_expt_value`
 
+Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1029,8 +1041,6 @@ Source: [imath.h:221](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )
 ```
-
-Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
 **Native result:** `mp_result`.
 
@@ -1050,6 +1060,8 @@ Source: [imath.h:217](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_e364ac30c62b8c42"></a>
 ## `mp_int_exptmod`
 
+Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1064,8 +1076,6 @@ Source: [imath.h:217](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )
 ```
-
-Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
 **Native result:** `mp_result`.
 
@@ -1085,6 +1095,8 @@ Source: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_b2ba632e27016e7a"></a>
 ## `mp_int_exptmod_bvalue`
 
+Sets `c` to the value of `value` raised to the `b` power, modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1099,8 +1111,6 @@ Source: [imath.h:255](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int c )
 ```
-
-Sets `c` to the value of `value` raised to the `b` power, modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
 **Native result:** `mp_result`.
 
@@ -1120,6 +1130,8 @@ Source: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_1310bc4b8815a33e"></a>
 ## `mp_int_exptmod_evalue`
 
+Sets `c` to the value of `a` raised to the `value` power, modulo `m`. It returns `MP_RANGE` if `value < 0` or `MP_UNDEF` if `m == 0`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1134,8 +1146,6 @@ Source: [imath.h:263](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int c )
 ```
-
-Sets `c` to the value of `a` raised to the `value` power, modulo `m`. It returns `MP_RANGE` if `value < 0` or `MP_UNDEF` if `m == 0`.
 
 **Native result:** `mp_result`.
 
@@ -1155,6 +1165,8 @@ Source: [imath.h:259](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_fea09f096e2b1d49"></a>
 ## `mp_int_exptmod_known`
 
+Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`, given a precomputed reduction constant `mu` defined for Barrett's modular reduction algorithm.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1171,10 +1183,6 @@ Source: [imath.h:259](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp_int c )
 ```
 
-Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`, given a precomputed reduction constant `mu` defined for Barrett's modular reduction algorithm.
-
-It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_int_exptmod_known`](../number.lm2#L809):**
@@ -1182,6 +1190,13 @@ It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 ```lm2
 number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
+
+</details>
 
 **C implementation:** [imath.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1048)
 
@@ -1193,6 +1208,8 @@ Source: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_1c6d156e5ad62687"></a>
 ## `mp_int_free`
 
+Releases the storage used by `z` and also `z` itself. This should only be used for `z` allocated by `mp_int_alloc()`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1202,8 +1219,6 @@ Source: [imath.h:267](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 void mp_int_free ( mp_int z )
 ```
-
-Releases the storage used by `z` and also `z` itself. This should only be used for `z` allocated by `mp_int_alloc()`.
 
 **Native result:** `void`.
 
@@ -1223,6 +1238,8 @@ Source: [imath.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_f23ac49ce2bca728"></a>
 ## `mp_int_gcd`
 
+Sets `c` to the greatest common divisor of `a` and `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1237,13 +1254,6 @@ Source: [imath.h:145](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )
 ```
 
-Sets `c` to the greatest common divisor of `a` and `b`.
-
-It returns `MP_UNDEF` if the GCD is undefined, such as for example if `a`
-and `b` are both zero.
-
-Binary GCD algorithm due to Josef Stein, 1961
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_int_gcd`](../number.lm2#L859):**
@@ -1251,6 +1261,16 @@ Binary GCD algorithm due to Josef Stein, 1961
 ```lm2
 number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+It returns `MP_UNDEF` if the GCD is undefined, such as for example if `a`
+and `b` are both zero.
+
+Binary GCD algorithm due to Josef Stein, 1961
+
+</details>
 
 **C implementation:** [imath.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1114)
 
@@ -1261,6 +1281,8 @@ Source: [imath.c:1113](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 <a id="method-capi_9cd02ab70e1ad721"></a>
 ## `mp_int_init`
+
+Initializes `z` with 1-digit precision and sets it to zero. This function cannot fail unless `z == NULL`.
 
 ### Arguments
 
@@ -1273,8 +1295,6 @@ Source: [imath.c:1113](https://github.com/creachadair/imath/blob/b7271d04621449a
 ```c
 mp_result mp_int_init ( mp_int z )
 ```
-
-Initializes `z` with 1-digit precision and sets it to zero. This function cannot fail unless `z == NULL`.
 
 **Native result:** `mp_result`.
 
@@ -1294,6 +1314,8 @@ Source: [imath.h:113](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_70ec603aec211b81"></a>
 ## `mp_int_init_copy`
 
+Initializes `z` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1306,8 +1328,6 @@ Source: [imath.h:113](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_init_copy ( mp_int z , mp_int old )
 ```
-
-Initializes `z` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
 
 **Native result:** `mp_result`.
 
@@ -1327,6 +1347,8 @@ Source: [imath.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_59bd4bcdd34f3bda"></a>
 ## `mp_int_init_size`
 
+Initializes `z` with at least `prec` digits of storage, and sets it to zero. If `prec` is zero, the default precision is used. In either case the size is rounded up to the nearest multiple of the word size.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1339,8 +1361,6 @@ Source: [imath.h:126](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_init_size ( mp_int z , mp_size prec )
 ```
-
-Initializes `z` with at least `prec` digits of storage, and sets it to zero. If `prec` is zero, the default precision is used. In either case the size is rounded up to the nearest multiple of the word size.
 
 **Native result:** `mp_result`.
 
@@ -1360,6 +1380,8 @@ Source: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_5508fc498619a890"></a>
 ## `mp_int_init_uvalue`
 
+Initializes `z` to the specified unsigned `value` at default precision.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1372,8 +1394,6 @@ Source: [imath.h:121](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )
 ```
-
-Initializes `z` to the specified unsigned `value` at default precision.
 
 **Native result:** `mp_result`.
 
@@ -1393,6 +1413,8 @@ Source: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_b56e9ea04452b660"></a>
 ## `mp_int_init_value`
 
+Initializes `z` to the specified signed `value` at default precision.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1405,8 +1427,6 @@ Source: [imath.h:133](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_init_value ( mp_int z , mp_small value )
 ```
-
-Initializes `z` to the specified signed `value` at default precision.
 
 **Native result:** `mp_result`.
 
@@ -1426,6 +1446,8 @@ Source: [imath.h:130](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_bfef9b59978f030f"></a>
 ## `mp_int_invmod`
 
+Sets `c` to the multiplicative inverse of `a` modulo `m`, if it exists. The least non-negative representative of the congruence class is computed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1440,11 +1462,6 @@ Source: [imath.h:130](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )
 ```
 
-Sets `c` to the multiplicative inverse of `a` modulo `m`, if it exists. The least non-negative representative of the congruence class is computed.
-
-It returns `MP_UNDEF` if the inverse does not exist, or `MP_RANGE` if `a ==
-0` or `m <= 0`.
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_int_invmod`](../number.lm2#L1004):**
@@ -1452,6 +1469,14 @@ It returns `MP_UNDEF` if the inverse does not exist, or `MP_RANGE` if `a ==
 ```lm2
 number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+It returns `MP_UNDEF` if the inverse does not exist, or `MP_RANGE` if `a ==
+0` or `m <= 0`.
+
+</details>
 
 **C implementation:** [imath.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1082)
 
@@ -1462,6 +1487,8 @@ Source: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_c2a6fddac5e7cdd7"></a>
 ## `mp_int_is_even`
+
+Reports whether `z` is even, having remainder 0 when divided by 2.
 
 ### Arguments
 
@@ -1474,8 +1501,6 @@ Source: [imath.h:278](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 static inline bool mp_int_is_even ( mp_int z )
 ```
-
-Reports whether `z` is even, having remainder 0 when divided by 2.
 
 **Native result:** `bool`.
 
@@ -1495,6 +1520,8 @@ Source: [imath.h:110](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_dfac7ebaa3ab30bf"></a>
 ## `mp_int_is_odd`
 
+Reports whether `z` is odd, having remainder 1 when divided by 2.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1506,8 +1533,6 @@ Source: [imath.h:110](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 static inline bool mp_int_is_odd ( mp_int z )
 ```
-
-Reports whether `z` is odd, having remainder 1 when divided by 2.
 
 **Native result:** `bool`.
 
@@ -1541,6 +1566,8 @@ Source: [imath.h:107](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_c6478bccac6c5fc4"></a>
 ## `mp_int_is_pow2`
 
+Returns `k >= 0` such that `z` is `2^k`, if such a `k` exists. If no such `k` exists, the function returns -1.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1552,8 +1579,6 @@ Source: [imath.h:107](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 int mp_int_is_pow2 ( mp_int z )
 ```
-
-Returns `k >= 0` such that `z` is `2^k`, if such a `k` exists. If no such `k` exists, the function returns -1.
 
 **Native result:** `int`.
 
@@ -1573,6 +1598,8 @@ Source: [imath.h:251](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_24fc9dc031de6058"></a>
 ## `mp_int_lcm`
 
+Sets `c` to the least common multiple of `a` and `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1587,11 +1614,6 @@ Source: [imath.h:251](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )
 ```
 
-Sets `c` to the least common multiple of `a` and `b`.
-
-It returns `MP_UNDEF` if the LCM is undefined, such as for example if `a`
-and `b` are both zero.
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_int_lcm`](../number.lm2#L867):**
@@ -1599,6 +1621,14 @@ and `b` are both zero.
 ```lm2
 number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+It returns `MP_UNDEF` if the LCM is undefined, such as for example if `a`
+and `b` are both zero.
+
+</details>
 
 **C implementation:** [imath.c:1272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1272)
 
@@ -1609,6 +1639,8 @@ Source: [imath.h:298](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_f872e5d5283e216b"></a>
 ## `mp_int_mod`
+
+Sets `c` to the remainder of `a / m`. It returns `MP_UNDEF` if `m == 0`, or `MP_RANGE` if `m < 0` . Otherwise the remainder is pinned to `0 <= c < m`.
 
 ### Arguments
 
@@ -1623,8 +1655,6 @@ Source: [imath.h:298](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )
 ```
-
-Sets `c` to the remainder of `a / m`. It returns `MP_UNDEF` if `m == 0`, or `MP_RANGE` if `m < 0` . Otherwise the remainder is pinned to `0 <= c < m`.
 
 **Native result:** `mp_result`.
 
@@ -1644,6 +1674,8 @@ Source: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_17ed5bf29462926b"></a>
 ## `mp_int_mod_value`
 
+Sets `*r` to the remainder of `a / value`. The remainder is pinned to `0 <= r < value`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1657,8 +1689,6 @@ Source: [imath.h:208](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small * r )
 ```
-
-Sets `*r` to the remainder of `a / value`. The remainder is pinned to `0 <= r < value`.
 
 **Native result:** `mp_result`.
 
@@ -1678,6 +1708,8 @@ Source: [imath.h:225](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_d66396d4601772dd"></a>
 ## `mp_int_mul`
 
+Sets `c` to the product of `a` and `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1691,8 +1723,6 @@ Source: [imath.h:225](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )
 ```
-
-Sets `c` to the product of `a` and `b`.
 
 **Native result:** `mp_result`.
 
@@ -1712,6 +1742,8 @@ Source: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_e60f0ab22992d195"></a>
 ## `mp_int_mul_pow2`
 
+Sets `c` to the product of `a` and `2^p2`. Requires `p2 >= 0`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1725,8 +1757,6 @@ Source: [imath.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )
 ```
-
-Sets `c` to the product of `a` and `2^p2`. Requires `p2 >= 0`.
 
 **Native result:** `mp_result`.
 
@@ -1746,6 +1776,8 @@ Source: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_8d09e862e98daecd"></a>
 ## `mp_int_mul_value`
 
+Sets `c` to the product of `a` and `value`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1759,8 +1791,6 @@ Source: [imath.h:183](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )
 ```
-
-Sets `c` to the product of `a` and `value`.
 
 **Native result:** `mp_result`.
 
@@ -1780,6 +1810,8 @@ Source: [imath.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_b52ac918d1653fb7"></a>
 ## `mp_int_multiply_threshold`
 
+Sets the number of digits below which multiplication will use the standard quadratic "schoolbook" multiplication algorithm rather than Karatsuba-Ofman. Requires `ndigits >= sizeof(mp_word)`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1789,8 +1821,6 @@ Source: [imath.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 void mp_int_multiply_threshold ( mp_size ndigits )
 ```
-
-Sets the number of digits below which multiplication will use the standard quadratic "schoolbook" multiplication algorithm rather than Karatsuba-Ofman. Requires `ndigits >= sizeof(mp_word)`.
 
 **Native result:** `void`.
 
@@ -1810,6 +1840,8 @@ Source: [imath.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_ba2bc2199161c812"></a>
 ## `mp_int_neg`
 
+Sets `c` to the additive inverse (negation) of `a`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1822,8 +1854,6 @@ Source: [imath.h:96](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 mp_result mp_int_neg ( mp_int a , mp_int c )
 ```
-
-Sets `c` to the additive inverse (negation) of `a`.
 
 **Native result:** `mp_result`.
 
@@ -1843,6 +1873,8 @@ Source: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_d847595ac8c9ac00"></a>
 ## `mp_int_read_binary`
 
+Reads a 2's complement binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` may be overwritten during processing, although they will be restored when the function returns.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1856,8 +1888,6 @@ Source: [imath.h:162](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )
 ```
-
-Reads a 2's complement binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` may be overwritten during processing, although they will be restored when the function returns.
 
 **Native result:** `mp_result`.
 
@@ -1877,6 +1907,8 @@ Source: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_d6d75c8af1de6e1a"></a>
 ## `mp_int_read_cstring`
 
+Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1892,7 +1924,16 @@ Source: [imath.h:386](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , char * * end )
 ```
 
-Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
+**Native result:** `mp_result`.
+
+**Call shape [`mp_int_read_cstring`](../number.lm2#L74):**
+
+```lm2
+number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Leading whitespace is ignored, and a leading `+` or `-` is interpreted as a
 sign flag. Processing stops when a NUL or any other character out of range
@@ -1906,13 +1947,7 @@ string was consumed). This emulates the behavior of the standard C
 
 Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
-**Native result:** `mp_result`.
-
-**Call shape [`mp_int_read_cstring`](../number.lm2#L74):**
-
-```lm2
-number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
-```
+</details>
 
 **C implementation:** [imath.c:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1471)
 
@@ -1923,6 +1958,8 @@ Source: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_84623b25606c0555"></a>
 ## `mp_int_read_string`
+
+Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
 
 ### Arguments
 
@@ -1938,7 +1975,16 @@ Source: [imath.h:350](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )
 ```
 
-Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
+**Native result:** `mp_result`.
+
+**Call shape [`mp_int_read_string`](../number.lm2#L55):**
+
+```lm2
+number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Leading whitespace is ignored, and a leading `+` or `-` is interpreted as a
 sign flag. Processing stops when a NUL or any other character out of range
@@ -1951,13 +1997,7 @@ Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 Read zero-terminated string into z
 
-**Native result:** `mp_result`.
-
-**Call shape [`mp_int_read_string`](../number.lm2#L55):**
-
-```lm2
-number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
-```
+</details>
 
 **C implementation:** [imath.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1467)
 
@@ -1968,6 +2008,8 @@ Source: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 <a id="method-capi_0ed53a411b8f7a17"></a>
 ## `mp_int_read_unsigned`
+
+Reads an unsigned binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` are not modified during processing.
 
 ### Arguments
 
@@ -1982,8 +2024,6 @@ Source: [imath.c:1466](https://github.com/creachadair/imath/blob/b7271d04621449a
 ```c
 mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )
 ```
-
-Reads an unsigned binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` are not modified during processing.
 
 **Native result:** `mp_result`.
 
@@ -2003,6 +2043,8 @@ Source: [imath.h:405](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_9bfc475f99818b9b"></a>
 ## `mp_int_redux_const`
 
+Sets `c` to the reduction constant for Barrett reduction by modulus `m`. Requires that `c` and `m` point to distinct locations.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2015,8 +2057,6 @@ Source: [imath.h:405](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_redux_const ( mp_int m , mp_int c )
 ```
-
-Sets `c` to the reduction constant for Barrett reduction by modulus `m`. Requires that `c` and `m` point to distinct locations.
 
 **Native result:** `mp_result`.
 
@@ -2036,6 +2076,8 @@ Source: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_d4756115fe9df6f5"></a>
 ## `mp_int_root`
 
+Sets `c` to the greatest integer not less than the `b`th root of `a`, using Newton's root-finding algorithm. It returns `MP_UNDEF` if `a < 0` and `b` is even.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2050,12 +2092,6 @@ Source: [imath.h:274](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )
 ```
 
-Sets `c` to the greatest integer not less than the `b`th root of `a`, using Newton's root-finding algorithm. It returns `MP_UNDEF` if `a < 0` and `b` is even.
-
-Implementation of Newton's root finding method, based loosely on a patch
-contributed by Hal Finkel <half@halssoftware.com>
-modified by M. J. Fromberger.
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_int_root`](../number.lm2#L204):**
@@ -2063,6 +2099,15 @@ modified by M. J. Fromberger.
 ```lm2
 number\bigint\imath\mp_int_root(input_a input_b input_c)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Implementation of Newton's root finding method, based loosely on a patch
+contributed by Hal Finkel <half@halssoftware.com>
+modified by M. J. Fromberger.
+
+</details>
 
 **C implementation:** [imath.c:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1310)
 
@@ -2073,6 +2118,8 @@ Source: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a
 
 <a id="method-capi_f9108b91d68b06c1"></a>
 ## `mp_int_set_uvalue`
+
+Sets `z` to the value of the specified unsigned `value`.
 
 ### Arguments
 
@@ -2086,8 +2133,6 @@ Source: [imath.c:1306](https://github.com/creachadair/imath/blob/b7271d04621449a
 ```c
 mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )
 ```
-
-Sets `z` to the value of the specified unsigned `value`.
 
 **Native result:** `mp_result`.
 
@@ -2107,6 +2152,8 @@ Source: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_2717fa8493ff6241"></a>
 ## `mp_int_set_value`
 
+Sets `z` to the value of the specified signed `value`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2119,8 +2166,6 @@ Source: [imath.h:139](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_set_value ( mp_int z , mp_small value )
 ```
-
-Sets `z` to the value of the specified signed `value`.
 
 **Native result:** `mp_result`.
 
@@ -2140,6 +2185,8 @@ Source: [imath.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_b82de3fe9268837b"></a>
 ## `mp_int_sqr`
 
+Sets `c` to the square of `a`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2152,8 +2199,6 @@ Source: [imath.h:136](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_sqr ( mp_int a , mp_int c )
 ```
-
-Sets `c` to the square of `a`.
 
 **Native result:** `mp_result`.
 
@@ -2173,6 +2218,8 @@ Source: [imath.h:186](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_329d8178587c8d73"></a>
 ## `mp_int_sqrt`
 
+Sets `c` to the greatest integer not less than the square root of `a`. This is a special case of `mp_int_root()`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2185,8 +2232,6 @@ Source: [imath.h:186](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )
 ```
-
-Sets `c` to the greatest integer not less than the square root of `a`. This is a special case of `mp_int_root()`.
 
 **Native result:** `mp_result`.
 
@@ -2222,6 +2267,8 @@ Source: [imath.h:309](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_b80bee1c7d2efbfd"></a>
 ## `mp_int_string_len`
 
+Reports the minimum number of characters required to represent `z` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2234,8 +2281,6 @@ Source: [imath.h:309](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_size mp_int_string_len ( mp_int z , mp_size radix )
 ```
-
-Reports the minimum number of characters required to represent `z` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 **Native result:** `mp_size`.
 
@@ -2255,6 +2300,8 @@ Source: [imath.h:330](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_e6f519e77770ae96"></a>
 ## `mp_int_sub`
 
+Sets `c` to the difference of `a` less `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2268,8 +2315,6 @@ Source: [imath.h:330](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )
 ```
-
-Sets `c` to the difference of `a` less `b`.
 
 **Native result:** `mp_result`.
 
@@ -2289,6 +2334,8 @@ Source: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_d3be7e16a782a2e5"></a>
 ## `mp_int_sub_value`
 
+Sets `c` to the difference of `a` less `value`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2302,8 +2349,6 @@ Source: [imath.h:171](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )
 ```
-
-Sets `c` to the difference of `a` less `value`.
 
 **Native result:** `mp_result`.
 
@@ -2323,6 +2368,8 @@ Source: [imath.h:174](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_eb88df08dc4c6244"></a>
 ## `mp_int_swap`
 
+Swaps the values and storage between `a` and `c`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2333,8 +2380,6 @@ Source: [imath.h:174](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 void mp_int_swap ( mp_int a , mp_int c )
 ```
-
-Swaps the values and storage between `a` and `c`.
 
 **Native result:** `void`.
 
@@ -2354,6 +2399,8 @@ Source: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_286a280fb38ca646"></a>
 ## `mp_int_to_binary`
 
+Converts `z` to 2's complement binary, writing at most `limit` bytes into the given `buf`. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of buf will be effectively garbage, as the function uses the buffer as scratch space.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2368,7 +2415,16 @@ Source: [imath.h:153](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )
 ```
 
-Converts `z` to 2's complement binary, writing at most `limit` bytes into the given `buf`. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of buf will be effectively garbage, as the function uses the buffer as scratch space.
+**Native result:** `mp_result`.
+
+**Call shape [`mp_int_to_binary`](../number.lm2#L374):**
+
+```lm2
+number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The binary representation of `z` is in base-256 with digits ordered from
 most significant to least significant (network byte ordering).  The
@@ -2379,13 +2435,7 @@ As a result, non-negative values will be padded with a leading zero byte if
 the high-order byte of the base-256 magnitude is set.  This extra byte is
 accounted for by the `mp_int_binary_len()` function.
 
-**Native result:** `mp_result`.
-
-**Call shape [`mp_int_to_binary`](../number.lm2#L374):**
-
-```lm2
-number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
-```
+</details>
 
 **C implementation:** [imath.c:1542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1542)
 
@@ -2396,6 +2446,8 @@ Source: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_473f2adc8e8f2f24"></a>
 ## `mp_int_to_int`
+
+Returns `MP_OK` if `z` is representable as `mp_small`, else `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
 ### Arguments
 
@@ -2409,8 +2461,6 @@ Source: [imath.h:371](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_to_int ( mp_int z , mp_small * out )
 ```
-
-Returns `MP_OK` if `z` is representable as `mp_small`, else `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
 **Native result:** `mp_result`.
 
@@ -2430,6 +2480,8 @@ Source: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_68fcae8ec425509c"></a>
 ## `mp_int_to_string`
 
+Converts `z` to a zero-terminated string of characters in the specified `radix`, writing at most `limit` characters to `str` including the terminating NUL value. A leading `-` is used to indicate a negative value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2445,11 +2497,6 @@ Source: [imath.h:314](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )
 ```
 
-Converts `z` to a zero-terminated string of characters in the specified `radix`, writing at most `limit` characters to `str` including the terminating NUL value. A leading `-` is used to indicate a negative value.
-
-Returns `MP_TRUNC` if `limit` was to small to write all of `z`.
-Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_int_to_string`](../number.lm2#L92):**
@@ -2457,6 +2504,14 @@ Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 ```lm2
 number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns `MP_TRUNC` if `limit` was to small to write all of `z`.
+Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
+</details>
 
 **C implementation:** [imath.c:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1405)
 
@@ -2467,6 +2522,8 @@ Source: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_369b5a6d6e82f4f4"></a>
 ## `mp_int_to_uint`
+
+Returns `MP_OK` if `z` is representable as `mp_usmall`, or `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
 ### Arguments
 
@@ -2480,8 +2537,6 @@ Source: [imath.h:322](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )
 ```
-
-Returns `MP_OK` if `z` is representable as `mp_usmall`, or `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
 **Native result:** `mp_result`.
 
@@ -2501,6 +2556,8 @@ Source: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_46528c690621ca17"></a>
 ## `mp_int_to_unsigned`
 
+Converts the magnitude of `z` to unsigned binary, writing at most `limit` bytes into the given `buf`. The sign of `z` is ignored, but `z` is not modified. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of `buf` will be effectively garbage, as the function uses the buffer as scratch space during conversion.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2515,11 +2572,6 @@ Source: [imath.h:318](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )
 ```
 
-Converts the magnitude of `z` to unsigned binary, writing at most `limit` bytes into the given `buf`. The sign of `z` is ignored, but `z` is not modified. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of `buf` will be effectively garbage, as the function uses the buffer as scratch space during conversion.
-
-The binary representation of `z` is in base-256 with digits ordered from
-most significant to least significant (network byte ordering).
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_int_to_unsigned`](../number.lm2#L385):**
@@ -2527,6 +2579,14 @@ most significant to least significant (network byte ordering).
 ```lm2
 number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The binary representation of `z` is in base-256 with digits ordered from
+most significant to least significant (network byte ordering).
+
+</details>
 
 **C implementation:** [imath.c:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1598)
 
@@ -2537,6 +2597,8 @@ Source: [imath.h:394](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_c824387efddb610e"></a>
 ## `mp_int_unsigned_len`
+
+Returns the number of bytes required to represent `z` as an unsigned binary value in base 256.
 
 ### Arguments
 
@@ -2549,8 +2611,6 @@ Source: [imath.h:394](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_size mp_int_unsigned_len ( mp_int z )
 ```
-
-Returns the number of bytes required to represent `z` as an unsigned binary value in base 256.
 
 **Native result:** `mp_size`.
 
@@ -2570,6 +2630,8 @@ Source: [imath.h:410](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_b795f89fa70a50ac"></a>
 ## `mp_int_zero`
 
+Sets `z` to zero. The allocated storage of `z` is not changed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2579,8 +2641,6 @@ Source: [imath.h:410](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 void mp_int_zero ( mp_int z )
 ```
-
-Sets `z` to zero. The allocated storage of `z` is not changed.
 
 **Native result:** `void`.
 
@@ -2600,6 +2660,8 @@ Source: [imath.h:156](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_f07f86521bc86108"></a>
 ## `mp_rat_abs`
 
+Sets `c` to the absolute value of `a`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2612,8 +2674,6 @@ Source: [imath.h:156](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_abs ( mp_rat a , mp_rat c )
 ```
-
-Sets `c` to the absolute value of `a`.
 
 **Native result:** `mp_result`.
 
@@ -2633,6 +2693,8 @@ Source: [imrat.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_c4eb05351ba24690"></a>
 ## `mp_rat_add`
 
+Sets `c` to the sum of `a` and `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2646,8 +2708,6 @@ Source: [imrat.h:128](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )
 ```
-
-Sets `c` to the sum of `a` and `b`.
 
 **Native result:** `mp_result`.
 
@@ -2667,6 +2727,8 @@ Source: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_b23fb5c0f7f1da01"></a>
 ## `mp_rat_add_int`
 
+Sets `c` to the sum of `a` and integer `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2680,8 +2742,6 @@ Source: [imrat.h:138](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )
 ```
-
-Sets `c` to the sum of `a` and integer `b`.
 
 **Native result:** `mp_result`.
 
@@ -2701,6 +2761,8 @@ Source: [imrat.h:151](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_6f86228b28f84d07"></a>
 ## `mp_rat_alloc`
 
+Allocates a fresh zero-valued `mpq_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
+
 ### Arguments
 
 No arguments.
@@ -2710,8 +2772,6 @@ No arguments.
 ```c
 mp_rat mp_rat_alloc ( void )
 ```
-
-Allocates a fresh zero-valued `mpq_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
 
 **Native result:** `mp_rat`.
 
@@ -2731,6 +2791,8 @@ Source: [imrat.h:61](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_30bff19178cfebf1"></a>
 ## `mp_rat_clear`
 
+Releases the storage used by `r`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2740,8 +2802,6 @@ Source: [imrat.h:61](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 void mp_rat_clear ( mp_rat r )
 ```
-
-Releases the storage used by `r`.
 
 **Native result:** `void`.
 
@@ -2761,6 +2821,8 @@ Source: [imrat.h:98](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_6f1c6f444a15142b"></a>
 ## `mp_rat_compare`
 
+Returns the comparator of `a` and `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2773,8 +2835,6 @@ Source: [imrat.h:98](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 int mp_rat_compare ( mp_rat a , mp_rat b )
 ```
-
-Returns the comparator of `a` and `b`.
 
 **Native result:** `int`.
 
@@ -2794,6 +2854,8 @@ Source: [imrat.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_24fed9fa4d24941e"></a>
 ## `mp_rat_compare_unsigned`
 
+Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2806,8 +2868,6 @@ Source: [imrat.h:177](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )
 ```
-
-Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
 
 **Native result:** `int`.
 
@@ -2827,6 +2887,8 @@ Source: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_a1086fd046ebdd7c"></a>
 ## `mp_rat_compare_value`
 
+Returns the comparator of `r` and the signed ratio `n / d`. It returns `MP_UNDEF` if `d` is zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2840,8 +2902,6 @@ Source: [imrat.h:180](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )
 ```
-
-Returns the comparator of `r` and the signed ratio `n / d`. It returns `MP_UNDEF` if `d` is zero.
 
 **Native result:** `int`.
 
@@ -2861,6 +2921,8 @@ Source: [imrat.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_2cd1b46b20b44186"></a>
 ## `mp_rat_compare_zero`
 
+Returns the comparator of `r` and zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2872,8 +2934,6 @@ Source: [imrat.h:187](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 int mp_rat_compare_zero ( mp_rat r )
 ```
-
-Returns the comparator of `r` and zero.
 
 **Native result:** `int`.
 
@@ -2893,6 +2953,8 @@ Source: [imrat.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_7a4fc3b0b31d2e1c"></a>
 ## `mp_rat_copy`
 
+Sets `c` to a copy of the value of `a`. No new memory is allocated unless a term of `a` has more significant digits than the corresponding term of `c` has allocated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2905,8 +2967,6 @@ Source: [imrat.h:184](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_copy ( mp_rat a , mp_rat c )
 ```
-
-Sets `c` to a copy of the value of `a`. No new memory is allocated unless a term of `a` has more significant digits than the corresponding term of `c` has allocated.
 
 **Native result:** `mp_result`.
 
@@ -2926,6 +2986,8 @@ Source: [imrat.h:120](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_936f8596980e70a6"></a>
 ## `mp_rat_decimal_len`
 
+Reports the length in bytes of the buffer needed to convert `r` using the `mp_rat_to_decimal()` function with the specified `radix` and `prec`. The buffer size estimate may slightly exceed the actual required capacity.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2939,8 +3001,6 @@ Source: [imrat.h:120](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )
 ```
-
-Reports the length in bytes of the buffer needed to convert `r` using the `mp_rat_to_decimal()` function with the specified `radix` and `prec`. The buffer size estimate may slightly exceed the actual required capacity.
 
 **Native result:** `mp_size`.
 
@@ -2960,6 +3020,8 @@ Source: [imrat.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_895d13f9d2c85fec"></a>
 ## `mp_rat_decompose`
 
+Sets `ipart` to the integer part of `r` and `fpart` to the difference of `r - ipart`. If `r < 0` then the signs of `ipart` and `fpart` will also be negative, unless they are zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2974,12 +3036,6 @@ Source: [imrat.h:240](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )
 ```
 
-Sets `ipart` to the integer part of `r` and `fpart` to the difference of `r - ipart`. If `r < 0` then the signs of `ipart` and `fpart` will also be negative, unless they are zero.
-
-At least one of `ipart` and `fpart` must be non-NULL.
-If `ipart` is NULL the integer part is discarded.
-If `fpart` is NULL, the fractional part is discarded.
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_rat_decompose`](../number.lm2#L475):**
@@ -2987,6 +3043,15 @@ If `fpart` is NULL, the fractional part is discarded.
 ```lm2
 number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+At least one of `ipart` and `fpart` must be non-NULL.
+If `ipart` is NULL the integer part is discarded.
+If `fpart` is NULL, the fractional part is discarded.
+
+</details>
 
 **C implementation:** [imrat.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-359)
 
@@ -2997,6 +3062,8 @@ Source: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_b8554b551bafdefc"></a>
 ## `mp_rat_denom`
+
+Sets `z` to a copy of the denominator of `r`.
 
 ### Arguments
 
@@ -3010,8 +3077,6 @@ Source: [imrat.h:168](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_denom ( mp_rat r , mp_int z )
 ```
-
-Sets `z` to a copy of the denominator of `r`.
 
 **Native result:** `mp_result`.
 
@@ -3031,6 +3096,8 @@ Source: [imrat.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_da4c46ca09d72adc"></a>
 ## `mp_rat_denom_ref`
 
+Returns a pointer to the denominator of `r`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3042,8 +3109,6 @@ Source: [imrat.h:111](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_int mp_rat_denom_ref ( mp_rat r )
 ```
-
-Returns a pointer to the denominator of `r`.
 
 **Native result:** `mp_int`.
 
@@ -3063,6 +3128,8 @@ Source: [imrat.h:114](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_2b90c0fcb939a8b5"></a>
 ## `mp_rat_div`
 
+Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3076,8 +3143,6 @@ Source: [imrat.h:114](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )
 ```
-
-Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
 
 **Native result:** `mp_result`.
 
@@ -3097,6 +3162,8 @@ Source: [imrat.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_7756f6525637e8ac"></a>
 ## `mp_rat_div_int`
 
+Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3110,8 +3177,6 @@ Source: [imrat.h:147](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )
 ```
-
-Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
 
 **Native result:** `mp_result`.
 
@@ -3131,6 +3196,8 @@ Source: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_6f728d6bf0d2ed23"></a>
 ## `mp_rat_expt`
 
+Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3144,8 +3211,6 @@ Source: [imrat.h:160](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )
 ```
-
-Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
 **Native result:** `mp_result`.
 
@@ -3165,6 +3230,8 @@ Source: [imrat.h:164](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_3b6f7a46509d55ae"></a>
 ## `mp_rat_free`
 
+Releases the storage used by `r` and also `r` itself. This should only be used for `r` allocated by `mp_rat_alloc()`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3174,8 +3241,6 @@ Source: [imrat.h:164](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 void mp_rat_free ( mp_rat r )
 ```
-
-Releases the storage used by `r` and also `r` itself. This should only be used for `r` allocated by `mp_rat_alloc()`.
 
 **Native result:** `void`.
 
@@ -3195,6 +3260,8 @@ Source: [imrat.h:101](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_207f48dc405c5b5b"></a>
 ## `mp_rat_init`
 
+Initializes `r` with 1-digit precision and sets it to zero. This function cannot fail unless `r` is NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3206,8 +3273,6 @@ Source: [imrat.h:101](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_init ( mp_rat r )
 ```
-
-Initializes `r` with 1-digit precision and sets it to zero. This function cannot fail unless `r` is NULL.
 
 **Native result:** `mp_result`.
 
@@ -3227,6 +3292,8 @@ Source: [imrat.h:57](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_b8a62edcae53a666"></a>
 ## `mp_rat_init_copy`
 
+Initializes `r` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3239,8 +3306,6 @@ Source: [imrat.h:57](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )
 ```
-
-Initializes `r` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
 
 **Native result:** `mp_result`.
 
@@ -3260,6 +3325,8 @@ Source: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_99022c396b0b89b3"></a>
 ## `mp_rat_init_size`
 
+Initializes `r` with at least `n_prec` digits of storage for the numerator and `d_prec` digits of storage for the denominator, and value zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3273,11 +3340,6 @@ Source: [imrat.h:78](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )
 ```
-
-Initializes `r` with at least `n_prec` digits of storage for the numerator and `d_prec` digits of storage for the denominator, and value zero.
-
-If either precision is zero, the default precision is used, rounded up to
-the nearest word size.
 
 **Native result:** `mp_result`.
 
@@ -3304,6 +3366,14 @@ ReadMpRatInitSize:
 
 Calling `run` yields a `mp_result` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+If either precision is zero, the default precision is used, rounded up to
+the nearest word size.
+
+</details>
+
 **C implementation:** [imrat.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-76)
 
 Source: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L71) · [imrat.h:76](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L76) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
@@ -3313,6 +3383,8 @@ Source: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 <a id="method-capi_18774102c75c9d7c"></a>
 ## `mp_rat_is_integer`
+
+Reports whether `r` is an integer, having canonical denominator 1.
 
 ### Arguments
 
@@ -3325,8 +3397,6 @@ Source: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 bool mp_rat_is_integer ( mp_rat r )
 ```
-
-Reports whether `r` is an integer, having canonical denominator 1.
 
 **Native result:** `bool`.
 
@@ -3346,6 +3416,8 @@ Source: [imrat.h:191](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_a803704972e074a1"></a>
 ## `mp_rat_mul`
 
+Sets `c` to the product of `a` and `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3359,8 +3431,6 @@ Source: [imrat.h:191](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )
 ```
-
-Sets `c` to the product of `a` and `b`.
 
 **Native result:** `mp_result`.
 
@@ -3380,6 +3450,8 @@ Source: [imrat.h:144](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_9105874e25186fd0"></a>
 ## `mp_rat_mul_int`
 
+Sets `c` to the product of `a` and integer `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3393,8 +3465,6 @@ Source: [imrat.h:144](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )
 ```
-
-Sets `c` to the product of `a` and integer `b`.
 
 **Native result:** `mp_result`.
 
@@ -3414,6 +3484,8 @@ Source: [imrat.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_00a85e93572b2406"></a>
 ## `mp_rat_neg`
 
+Sets `c` to the absolute value of `a`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3426,8 +3498,6 @@ Source: [imrat.h:157](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_neg ( mp_rat a , mp_rat c )
 ```
-
-Sets `c` to the absolute value of `a`.
 
 **Native result:** `mp_result`.
 
@@ -3447,6 +3517,8 @@ Source: [imrat.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_e08e388871cc6a1d"></a>
 ## `mp_rat_numer`
 
+Sets `z` to a copy of the numerator of `r`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3459,8 +3531,6 @@ Source: [imrat.h:131](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_numer ( mp_rat r , mp_int z )
 ```
-
-Sets `z` to a copy of the numerator of `r`.
 
 **Native result:** `mp_result`.
 
@@ -3480,6 +3550,8 @@ Source: [imrat.h:105](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_34578fcb3935d52c"></a>
 ## `mp_rat_numer_ref`
 
+Returns a pointer to the numerator of `r`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3491,8 +3563,6 @@ Source: [imrat.h:105](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_int mp_rat_numer_ref ( mp_rat r )
 ```
-
-Returns a pointer to the numerator of `r`.
 
 **Native result:** `mp_int`.
 
@@ -3527,6 +3597,8 @@ Source: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_6324c619a1c48b7e"></a>
 ## `mp_rat_read_cdecimal`
 
+Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3541,8 +3613,6 @@ Source: [imrat.h:108](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , char * * end )
 ```
-
-Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
 
 **Native result:** `mp_result`.
 
@@ -3562,6 +3632,8 @@ Source: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_f1a0b5ecc56967b4"></a>
 ## `mp_rat_read_cstring`
 
+Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3576,8 +3648,6 @@ Source: [imrat.h:277](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , char * * end )
 ```
-
-Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
 
 **Native result:** `mp_result`.
 
@@ -3597,6 +3667,8 @@ Source: [imrat.h:250](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_b693b785233c4072"></a>
 ## `mp_rat_read_decimal`
 
+Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3610,8 +3682,6 @@ Source: [imrat.h:250](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )
 ```
-
-Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero.
 
 **Native result:** `mp_result`.
 
@@ -3631,6 +3701,8 @@ Source: [imrat.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_5e217f5e6e1ed70a"></a>
 ## `mp_rat_read_string`
 
+Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3644,8 +3716,6 @@ Source: [imrat.h:272](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )
 ```
-
-Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero.
 
 **Native result:** `mp_result`.
 
@@ -3665,6 +3735,8 @@ Source: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_c21089cb931a2c21"></a>
 ## `mp_rat_read_ustring`
 
+Sets `r` to the value represented by a zero-terminated string `str` having one of the following formats, each with an optional leading sign flag:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3680,7 +3752,16 @@ Source: [imrat.h:245](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_rat_read_ustring ( mp_rat r , mp_size radix , const char * str , char * * end )
 ```
 
-Sets `r` to the value represented by a zero-terminated string `str` having one of the following formats, each with an optional leading sign flag:
+**Native result:** `mp_result`.
+
+**Call shape [`mp_rat_read_ustring`](../number.lm2#L554):**
+
+```lm2
+number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 n         : integer format, e.g. "123"
 n/d       : ratio format, e.g., "-12/5"
@@ -3695,13 +3776,7 @@ as zero to use "default" behaviour.
 
 This function will accept either a/b notation or decimal notation.
 
-**Native result:** `mp_result`.
-
-**Call shape [`mp_rat_read_ustring`](../number.lm2#L554):**
-
-```lm2
-number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
-```
+</details>
 
 **C implementation:** [imrat.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-702)
 
@@ -3712,6 +3787,8 @@ Source: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_093edffecb5608ac"></a>
 ## `mp_rat_recip`
+
+Sets `c` to the reciprocal of `a` if the reciprocal is defined. It returns `MP_UNDEF` if `a` is zero.
 
 ### Arguments
 
@@ -3725,8 +3802,6 @@ Source: [imrat.c:697](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_recip ( mp_rat a , mp_rat c )
 ```
-
-Sets `c` to the reciprocal of `a` if the reciprocal is defined. It returns `MP_UNDEF` if `a` is zero.
 
 **Native result:** `mp_result`.
 
@@ -3746,6 +3821,8 @@ Source: [imrat.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_6729cd18774009a5"></a>
 ## `mp_rat_reduce`
 
+Reduces `r` in-place to lowest terms and canonical form.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3757,11 +3834,6 @@ Source: [imrat.h:134](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_reduce ( mp_rat r )
 ```
-
-Reduces `r` in-place to lowest terms and canonical form.
-
-Zero is represented as 0/1, one as 1/1, and signs are adjusted so that the
-sign of the value is carried by the numerator.
 
 **Native result:** `mp_result`.
 
@@ -3786,6 +3858,14 @@ ReadMpRatReduce:
 
 Calling `run` yields a `mp_result` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Zero is represented as 0/1, one as 1/1, and signs are adjusted so that the
+sign of the value is carried by the numerator.
+
+</details>
+
 **C implementation:** [imrat.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-74)
 
 Source: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L65) · [imrat.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L69) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
@@ -3795,6 +3875,8 @@ Source: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 <a id="method-capi_1c8f971181dceefa"></a>
 ## `mp_rat_set`
+
+Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
 ### Arguments
 
@@ -3810,12 +3892,6 @@ Source: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07
 mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )
 ```
 
-Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
-
-At least one of `numer` and `denom` must be non-NULL.
-If `numer` is NULL, the value of `r` is set to 1 / `denom`.
-If `denom` is NULL, the value of `r` is set to `numer` / 1.
-
 **Native result:** `mp_result`.
 
 **Call shape [`mp_rat_set`](../number.lm2#L421):**
@@ -3823,6 +3899,15 @@ If `denom` is NULL, the value of `r` is set to `numer` / 1.
 ```lm2
 number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+At least one of `numer` and `denom` must be non-NULL.
+If `numer` is NULL, the value of `r` is set to 1 / `denom`.
+If `denom` is NULL, the value of `r` is set to `numer` / 1.
+
+</details>
 
 **C implementation:** [imrat.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-102)
 
@@ -3833,6 +3918,8 @@ Source: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07
 
 <a id="method-capi_3b166587f8914a12"></a>
 ## `mp_rat_set_uvalue`
+
+Sets the value of `r` to the ratio of unsigned `numer` to unsigned `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
 ### Arguments
 
@@ -3847,8 +3934,6 @@ Source: [imrat.h:82](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )
 ```
-
-Sets the value of `r` to the ratio of unsigned `numer` to unsigned `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
 **Native result:** `mp_result`.
 
@@ -3868,6 +3953,8 @@ Source: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_bb4bf10c19d0be68"></a>
 ## `mp_rat_set_value`
 
+Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3881,8 +3968,6 @@ Source: [imrat.h:94](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )
 ```
-
-Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
 **Native result:** `mp_result`.
 
@@ -3902,6 +3987,8 @@ Source: [imrat.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07
 <a id="method-capi_a4bd8d6caacebd86"></a>
 ## `mp_rat_sign`
 
+Reports the sign of `r`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3913,8 +4000,6 @@ Source: [imrat.h:90](https://github.com/creachadair/imath/blob/b7271d04621449a07
 ```c
 mp_sign mp_rat_sign ( mp_rat r )
 ```
-
-Reports the sign of `r`.
 
 **Native result:** `mp_sign`.
 
@@ -3934,6 +4019,8 @@ Source: [imrat.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_399cc43d1c10239e"></a>
 ## `mp_rat_string_len`
 
+Reports the minimum number of characters required to represent `r` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3946,8 +4033,6 @@ Source: [imrat.h:117](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_size mp_rat_string_len ( mp_rat r , mp_size radix )
 ```
-
-Reports the minimum number of characters required to represent `r` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 **Native result:** `mp_size`.
 
@@ -3967,6 +4052,8 @@ Source: [imrat.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_9c2acb0d119e956d"></a>
 ## `mp_rat_sub`
 
+Sets `c` to the difference of `a` less `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3980,8 +4067,6 @@ Source: [imrat.h:235](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )
 ```
-
-Sets `c` to the difference of `a` less `b`.
 
 **Native result:** `mp_result`.
 
@@ -4001,6 +4086,8 @@ Source: [imrat.h:141](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_46f5bce4b1b8dd63"></a>
 ## `mp_rat_sub_int`
 
+Sets `c` to the difference of `a` less integer `b`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4014,8 +4101,6 @@ Source: [imrat.h:141](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )
 ```
-
-Sets `c` to the difference of `a` less integer `b`.
 
 **Native result:** `mp_result`.
 
@@ -4035,6 +4120,8 @@ Source: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_d9b61b5273142beb"></a>
 ## `mp_rat_to_decimal`
 
+Converts the value of `r` to a string in decimal-point notation with the specified radix, writing no more than `limit` bytes of data to the given output buffer. It generates `prec` digits of precision, and requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4052,7 +4139,16 @@ Source: [imrat.h:154](https://github.com/creachadair/imath/blob/b7271d04621449a0
 mp_result mp_rat_to_decimal ( mp_rat r , mp_size radix , mp_size prec , mp_round_mode round , char * str , int limit )
 ```
 
-Converts the value of `r` to a string in decimal-point notation with the specified radix, writing no more than `limit` bytes of data to the given output buffer. It generates `prec` digits of precision, and requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+**Native result:** `mp_result`.
+
+**Call shape [`mp_rat_to_decimal`](../number.lm2#L608):**
+
+```lm2
+number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Ratios usually must be rounded when they are being converted for output as
 a decimal value.  There are four rounding modes currently supported:
@@ -4076,13 +4172,7 @@ Rounds the value to nearest digit, half rounds upward.
 Example:  12.005 to 2dp becomes 12.01, but
 12.004 to 2dp becomes 12.00
 
-**Native result:** `mp_result`.
-
-**Call shape [`mp_rat_to_decimal`](../number.lm2#L608):**
-
-```lm2
-number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
-```
+</details>
 
 **C implementation:** [imrat.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-514)
 
@@ -4093,6 +4183,8 @@ Source: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a0
 
 <a id="method-capi_70ad8bb14b39f78a"></a>
 ## `mp_rat_to_ints`
+
+Reports whether the numerator and denominator of `r` can be represented as small signed integers, and if so stores the corresponding values to `num` and `den`. It returns `MP_RANGE` if either cannot be so represented.
 
 ### Arguments
 
@@ -4107,8 +4199,6 @@ Source: [imrat.h:205](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )
 ```
-
-Reports whether the numerator and denominator of `r` can be represented as small signed integers, and if so stores the corresponding values to `num` and `den`. It returns `MP_RANGE` if either cannot be so represented.
 
 **Native result:** `mp_result`.
 
@@ -4128,6 +4218,8 @@ Source: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_b1d2133d4906fdef"></a>
 ## `mp_rat_to_string`
 
+Converts `r` to a zero-terminated string of the format `"n/d"` with `n` and `d` in the specified radix and writing no more than `limit` bytes to the given output buffer `str`. The output of the numerator includes a sign flag if `r` is negative. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4142,8 +4234,6 @@ Source: [imrat.h:194](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )
 ```
-
-Converts `r` to a zero-terminated string of the format `"n/d"` with `n` and `d` in the specified radix and writing no more than `limit` bytes to the given output buffer `str`. The output of the numerator includes a sign flag if `r` is negative. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 **Native result:** `mp_result`.
 
@@ -4163,6 +4253,8 @@ Source: [imrat.h:199](https://github.com/creachadair/imath/blob/b7271d04621449a0
 <a id="method-capi_6b770423b24a6e73"></a>
 ## `mp_rat_zero`
 
+Sets `r` to zero. The allocated storage of `r` is not changed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4172,8 +4264,6 @@ Source: [imrat.h:199](https://github.com/creachadair/imath/blob/b7271d04621449a0
 ```c
 void mp_rat_zero ( mp_rat r )
 ```
-
-Sets `r` to zero. The allocated storage of `r` is not changed.
 
 **Native result:** `void`.
 

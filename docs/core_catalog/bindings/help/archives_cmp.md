@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_3fede6602bf80f33"></a>
 ## `cmp_init`
 
+Initializes a CMP context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -49,7 +51,16 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper skip , cmp_writer write )
 ```
 
-Initializes a CMP context
+**Native result:** `void`.
+
+**Call shape [`cmp_init`](../document.lm2#L1139):**
+
+```lm2
+document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If you don't intend to read, `read` may be NULL, but calling `*read*`
 functions will crash; there is no check.
@@ -59,13 +70,7 @@ functions will crash; there is no check.
 If you don't intend to write, `write` may be NULL, but calling `*write*`
 functions will crash; there is no check.
 
-**Native result:** `void`.
-
-**Call shape [`cmp_init`](../document.lm2#L1139):**
-
-```lm2
-document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
-```
+</details>
 
 **C implementation:** [cmp.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-789)
 
@@ -77,6 +82,8 @@ Source: [cmp.h:126](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_08f8746b69de6589"></a>
 ## `cmp_mp_version`
 
+Returns the MessagePack version employed by CMP
+
 ### Arguments
 
 No arguments.
@@ -86,8 +93,6 @@ No arguments.
 ```c
 uint32_t cmp_mp_version ( void )
 ```
-
-Returns the MessagePack version employed by CMP
 
 **Native result:** `uint32_t`.
 
@@ -906,6 +911,8 @@ Source: [cmp.h:513](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_46221a274e9be8e1"></a>
 ## `cmp_object_is_long`
 
+Inspect the type tag of an already decoded MessagePack object. The predicate accepts the signed integer encodings NEGATIVE_FIXNUM, SINT8, SINT16, SINT32 and SINT64. It does not read bytes from a stream or convert the stored value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -917,8 +924,6 @@ Source: [cmp.h:513](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_object_is_long ( const cmp_object_t * obj )
 ```
-
-Inspect the type tag of an already decoded MessagePack object. The predicate accepts the signed integer encodings NEGATIVE_FIXNUM, SINT8, SINT16, SINT32 and SINT64. It does not read bytes from a stream or convert the stored value.
 
 **Result:** true for the five signed integer encodings listed above; false for every other type tag, including unsigned encodings.
 
@@ -1329,6 +1334,8 @@ Source: [cmp.h:550](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_22f8817c61e3d3ba"></a>
 ## `cmp_read_array`
 
+Reads an array from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1341,8 +1348,6 @@ Source: [cmp.h:550](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )
 ```
-
-Reads an array from the backend
 
 **Native result:** `bool`.
 
@@ -1362,6 +1367,8 @@ Source: [cmp.h:311](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_7220f2a38690864d"></a>
 ## `cmp_read_bin`
 
+Reads packed binary data from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1375,8 +1382,6 @@ Source: [cmp.h:311](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )
 ```
-
-Reads packed binary data from the backend
 
 **Native result:** `bool`.
 
@@ -1396,6 +1401,8 @@ Source: [cmp.h:308](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_84ad69c964891e61"></a>
 ## `cmp_read_bin_size`
 
+Reads the size of packed binary data from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1408,8 +1415,6 @@ Source: [cmp.h:308](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )
 ```
-
-Reads the size of packed binary data from the backend
 
 **Native result:** `bool`.
 
@@ -1429,6 +1434,8 @@ Source: [cmp.h:305](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_84d40b2abdd0f6e5"></a>
 ## `cmp_read_bool`
 
+Reads a boolean from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1441,8 +1448,6 @@ Source: [cmp.h:305](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )
 ```
-
-Reads a boolean from the backend
 
 **Native result:** `bool`.
 
@@ -1462,6 +1467,8 @@ Source: [cmp.h:287](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_83de7996539440de"></a>
 ## `cmp_read_bool_as_u8`
 
+Reads a boolean as an unsigned char from the backend; this is useful if your application uses a different boolean type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1474,8 +1481,6 @@ Source: [cmp.h:287](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )
 ```
-
-Reads a boolean as an unsigned char from the backend; this is useful if your application uses a different boolean type.
 
 **Native result:** `bool`.
 
@@ -1495,6 +1500,8 @@ Source: [cmp.h:290](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_10dc3be6cc15a17a"></a>
 ## `cmp_read_char`
 
+Reads a signed integer that fits inside a signed char
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1507,8 +1514,6 @@ Source: [cmp.h:290](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )
 ```
-
-Reads a signed integer that fits inside a signed char
 
 **Native result:** `bool`.
 
@@ -1528,6 +1533,8 @@ Source: [cmp.h:246](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_cd203e526f8457d0"></a>
 ## `cmp_read_decimal`
 
+Reads a floating point value (either single or double-precision) from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1540,8 +1547,6 @@ Source: [cmp.h:246](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )
 ```
-
-Reads a floating point value (either single or double-precision) from the backend
 
 **Native result:** `bool`.
 
@@ -1592,6 +1597,8 @@ Source: [cmp.h:484](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_8a0537806914a32c"></a>
 ## `cmp_read_ext`
 
+Reads an extended type from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1606,8 +1613,6 @@ Source: [cmp.h:484](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * data )
 ```
-
-Reads an extended type from the backend
 
 **Native result:** `bool`.
 
@@ -1822,6 +1827,8 @@ Source: [cmp.h:498](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_fef7bf9cb72772a6"></a>
 ## `cmp_read_ext_marker`
 
+Reads the extended type's marker from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1835,8 +1842,6 @@ Source: [cmp.h:498](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 ```
-
-Reads the extended type's marker from the backend
 
 **Native result:** `bool`.
 
@@ -2202,6 +2207,8 @@ Source: [cmp.h:483](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_3514fd0c28e1008c"></a>
 ## `cmp_read_int`
 
+Reads a signed integer that fits inside a signed int
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2214,8 +2221,6 @@ Source: [cmp.h:483](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )
 ```
-
-Reads a signed integer that fits inside a signed int
 
 **Native result:** `bool`.
 
@@ -2235,6 +2240,8 @@ Source: [cmp.h:252](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_1b54c8c3fd10a8d6"></a>
 ## `cmp_read_integer`
 
+Reads a signed integer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2247,8 +2254,6 @@ Source: [cmp.h:252](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )
 ```
-
-Reads a signed integer
 
 **Native result:** `bool`.
 
@@ -2268,6 +2273,8 @@ Source: [cmp.h:258](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_66826444ede93677"></a>
 ## `cmp_read_long`
 
+Reads a signed integer that fits inside a signed long
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2280,8 +2287,6 @@ Source: [cmp.h:258](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )
 ```
-
-Reads a signed integer that fits inside a signed long
 
 **Native result:** `bool`.
 
@@ -2301,6 +2306,8 @@ Source: [cmp.h:255](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_2240241f04c0eaf3"></a>
 ## `cmp_read_map`
 
+Reads a map from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2313,8 +2320,6 @@ Source: [cmp.h:255](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )
 ```
-
-Reads a map from the backend
 
 **Native result:** `bool`.
 
@@ -2365,6 +2370,8 @@ Source: [cmp.h:468](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_3a911def11096667"></a>
 ## `cmp_read_nil`
 
+"Reads" (more like "skips") a NULL value from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2376,8 +2383,6 @@ Source: [cmp.h:468](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_nil ( cmp_ctx_t * ctx )
 ```
-
-"Reads" (more like "skips") a NULL value from the backend
 
 **Native result:** `bool`.
 
@@ -2397,6 +2402,8 @@ Source: [cmp.h:284](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_a9b0ed096c10b257"></a>
 ## `cmp_read_object`
 
+Reads an object from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2409,8 +2416,6 @@ Source: [cmp.h:284](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 ```
-
-Reads an object from the backend
 
 **Native result:** `bool`.
 
@@ -2616,6 +2621,8 @@ Source: [cmp.h:470](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_d523b9e2044b9340"></a>
 ## `cmp_read_short`
 
+Reads a signed integer that fits inside a signed short
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2628,8 +2635,6 @@ Source: [cmp.h:470](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )
 ```
-
-Reads a signed integer that fits inside a signed short
 
 **Native result:** `bool`.
 
@@ -2649,6 +2654,8 @@ Source: [cmp.h:249](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_504de11b9f9bc047"></a>
 ## `cmp_read_str`
 
+Reads a string from the backend; according to the spec, the string's data ought to be encoded using UTF-8,
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2662,8 +2669,6 @@ Source: [cmp.h:249](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )
 ```
-
-Reads a string from the backend; according to the spec, the string's data ought to be encoded using UTF-8,
 
 **Native result:** `bool`.
 
@@ -2683,6 +2688,8 @@ Source: [cmp.h:299](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_9bb4d90b6f6703fd"></a>
 ## `cmp_read_str_size`
 
+Reads a string's size from the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2695,8 +2702,6 @@ Source: [cmp.h:299](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )
 ```
-
-Reads a string's size from the backend
 
 **Native result:** `bool`.
 
@@ -2840,6 +2845,8 @@ Source: [cmp.h:477](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_92e1efb8f0fc47e9"></a>
 ## `cmp_read_uchar`
 
+Reads an unsigned integer that fits inside an unsigned char
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2852,8 +2859,6 @@ Source: [cmp.h:477](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )
 ```
-
-Reads an unsigned integer that fits inside an unsigned char
 
 **Native result:** `bool`.
 
@@ -2904,6 +2909,8 @@ Source: [cmp.h:476](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_c2464ea62f5b12dc"></a>
 ## `cmp_read_uint`
 
+Reads an unsigned integer that fits inside an unsigned int
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2916,8 +2923,6 @@ Source: [cmp.h:476](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )
 ```
-
-Reads an unsigned integer that fits inside an unsigned int
 
 **Native result:** `bool`.
 
@@ -2937,6 +2942,8 @@ Source: [cmp.h:267](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_2392dc9b597689fa"></a>
 ## `cmp_read_uinteger`
 
+Reads an unsigned integer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2949,8 +2956,6 @@ Source: [cmp.h:267](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )
 ```
-
-Reads an unsigned integer
 
 **Native result:** `bool`.
 
@@ -2970,6 +2975,8 @@ Source: [cmp.h:273](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_ce937626b4f2408a"></a>
 ## `cmp_read_ulong`
 
+Reads an unsigned integer that fits inside an unsigned long
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2982,8 +2989,6 @@ Source: [cmp.h:273](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )
 ```
-
-Reads an unsigned integer that fits inside an unsigned long
 
 **Native result:** `bool`.
 
@@ -3003,6 +3008,8 @@ Source: [cmp.h:270](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_3565f87b8344c943"></a>
 ## `cmp_read_ushort`
 
+Reads an unsigned integer that fits inside an unsigned short
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3015,8 +3022,6 @@ Source: [cmp.h:270](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )
 ```
-
-Reads an unsigned integer that fits inside an unsigned short
 
 **Native result:** `bool`.
 
@@ -3036,6 +3041,8 @@ Source: [cmp.h:264](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_5b63fc542c28038f"></a>
 ## `cmp_skip_object`
 
+Skips the next object from the backend. If that object is an array or map, this function will: - If `obj` is not `NULL`, fill in `obj` with that object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3048,8 +3055,6 @@ Source: [cmp.h:264](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 ```
-
-Skips the next object from the backend. If that object is an array or map, this function will: - If `obj` is not `NULL`, fill in `obj` with that object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
 
 **Native result:** `bool`.
 
@@ -3069,6 +3074,8 @@ Source: [cmp.h:326](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_493d9dc6212d2306"></a>
 ## `cmp_skip_object_flat`
 
+This is similar to `cmp_skip_object`, except it tolerates flat arrays and maps. If when skipping such an array or map this function encounters another array/map, it will: - If `obj` is not `NULL`, fill in `obj` with that (nested) object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3082,12 +3089,6 @@ Source: [cmp.h:326](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
 ```
 
-This is similar to `cmp_skip_object`, except it tolerates flat arrays and maps. If when skipping such an array or map this function encounters another array/map, it will: - If `obj` is not `NULL`, fill in `obj` with that (nested) object - Set `ctx->error` to `SKIP_DEPTH_LIMIT_EXCEEDED_ERROR` - Return `false` Otherwise: - (Don't touch `obj`) - Return `true`
-
-WARNING: This can cause your application to spend an unbounded amount of
-time reading nested data structures.  Unless you completely trust
-the data source, you should use `cmp_skip_object`.
-
 **Native result:** `bool`.
 
 **Call shape [`cmp_skip_object_flat`](../document.lm2#L1201):**
@@ -3095,6 +3096,15 @@ the data source, you should use `cmp_skip_object`.
 ```lm2
 document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+WARNING: This can cause your application to spend an unbounded amount of
+time reading nested data structures.  Unless you completely trust
+the data source, you should use `cmp_skip_object`.
+
+</details>
 
 **C implementation:** [cmp.c:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2773)
 
@@ -3105,6 +3115,8 @@ Source: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 <a id="method-capi_9526864fafb9fcc2"></a>
 ## `cmp_skip_object_limit`
+
+WARNING: THIS FUNCTION IS DEPRECATED AND WILL BE REMOVED IN A FUTURE RELEASE
 
 ### Arguments
 
@@ -3120,7 +3132,16 @@ Source: [cmp.h:338](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 bool cmp_skip_object_limit ( cmp_ctx_t * ctx , cmp_object_t * obj , uint32_t limit ) __attribute__ ( ( deprecated ) )
 ```
 
-WARNING: THIS FUNCTION IS DEPRECATED AND WILL BE REMOVED IN A FUTURE RELEASE
+**Native result:** `bool`.
+
+**Call shape [`cmp_skip_object_limit`](../document.lm2#L1216):**
+
+```lm2
+document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 There is no way to track depths across elements without allocation.  For
 example, an array constructed as: `[ [] [] [] [] [] [] [] [] [] [] ]`
@@ -3140,13 +3161,7 @@ array that contains two arrays that each contain 3 strings, you would call
 contains 4 arrays that each contain 1 string, you would still call
 `cmp_skip_object_limit(ctx, &obj, 2).
 
-**Native result:** `bool`.
-
-**Call shape [`cmp_skip_object_limit`](../document.lm2#L1216):**
-
-```lm2
-document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
-```
+</details>
 
 **C implementation:** [cmp.c:2941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2941)
 
@@ -3157,6 +3172,8 @@ Source: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 <a id="method-capi_0db799b62e5aa7c1"></a>
 ## `cmp_skip_object_no_limit`
+
+This is similar to `cmp_skip_object`, except it will continually skip nested data structures.
 
 ### Arguments
 
@@ -3170,12 +3187,6 @@ Source: [cmp.h:365](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
 ```
 
-This is similar to `cmp_skip_object`, except it will continually skip nested data structures.
-
-WARNING: This can cause your application to spend an unbounded amount of
-time reading nested data structures.  Unless you completely trust
-the data source, you should use `cmp_skip_object`.
-
 **Native result:** `bool`.
 
 **Call shape [`cmp_skip_object_no_limit`](../document.lm2#L2190):**
@@ -3183,6 +3194,15 @@ the data source, you should use `cmp_skip_object`.
 ```lm2
 document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+WARNING: This can cause your application to spend an unbounded amount of
+time reading nested data structures.  Unless you completely trust
+the data source, you should use `cmp_skip_object`.
+
+</details>
 
 **C implementation:** [cmp.c:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=en#line-2864)
 
@@ -3193,6 +3213,8 @@ Source: [cmp.h:355](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 
 <a id="method-capi_09dcba533d2ecf6b"></a>
 ## `cmp_strerror`
+
+Returns a string description of a CMP context's error
 
 ### Arguments
 
@@ -3205,8 +3227,6 @@ Source: [cmp.h:355](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 const char * cmp_strerror ( cmp_ctx_t * ctx )
 ```
-
-Returns a string description of a CMP context's error
 
 **Native result:** `const char *`.
 
@@ -3226,6 +3246,8 @@ Source: [cmp.h:147](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_481dd9eb7c705fb6"></a>
 ## `cmp_version`
 
+Returns CMP's version
+
 ### Arguments
 
 No arguments.
@@ -3235,8 +3257,6 @@ No arguments.
 ```c
 uint32_t cmp_version ( void )
 ```
-
-Returns CMP's version
 
 **Native result:** `uint32_t`.
 
@@ -3256,6 +3276,8 @@ Source: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_798f82f9d92ebb39"></a>
 ## `cmp_write_array`
 
+Writes an array to the backend.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3268,8 +3290,6 @@ Source: [cmp.h:141](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Writes an array to the backend.
 
 **Native result:** `bool`.
 
@@ -3351,6 +3371,8 @@ Source: [cmp.h:440](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_f7319ee4b9eb8076"></a>
 ## `cmp_write_bin`
 
+Writes binary data to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3364,8 +3386,6 @@ Source: [cmp.h:440](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 ```
-
-Writes binary data to the backend
 
 **Native result:** `bool`.
 
@@ -3574,6 +3594,8 @@ Source: [cmp.h:431](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_47d19190a37e840b"></a>
 ## `cmp_write_bin_marker`
 
+Writes the binary data marker to the backend. This is useful if you are writing data in chunks instead of a single shot.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3586,8 +3608,6 @@ Source: [cmp.h:431](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Writes the binary data marker to the backend. This is useful if you are writing data in chunks instead of a single shot.
 
 **Native result:** `bool`.
 
@@ -3607,6 +3627,8 @@ Source: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_b784a2e284b05fc3"></a>
 ## `cmp_write_bool`
 
+Writes a boolean value to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3619,8 +3641,6 @@ Source: [cmp.h:214](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )
 ```
-
-Writes a boolean value to the backend
 
 **Native result:** `bool`.
 
@@ -3654,6 +3674,8 @@ Source: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_28824b8a4487b1d1"></a>
 ## `cmp_write_decimal`
 
+Writes a floating-point value (either single or double-precision) to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3666,8 +3688,6 @@ Source: [cmp.h:173](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )
 ```
-
-Writes a floating-point value (either single or double-precision) to the backend
 
 **Native result:** `bool`.
 
@@ -3718,6 +3738,8 @@ Source: [cmp.h:419](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_3831e1bf4c984107"></a>
 ## `cmp_write_ext`
 
+Writes an extended type to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3732,8 +3754,6 @@ Source: [cmp.h:419](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void * data )
 ```
-
-Writes an extended type to the backend
 
 **Native result:** `bool`.
 
@@ -3948,6 +3968,8 @@ Source: [cmp.h:457](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_abf4f14fe8d5eb9b"></a>
 ## `cmp_write_ext_marker`
 
+Writes the extended type marker to the backend. This is useful if you want to write the type's data in chunks instead of a single shot.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3961,8 +3983,6 @@ Source: [cmp.h:457](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 ```
-
-Writes the extended type marker to the backend. This is useful if you want to write the type's data in chunks instead of a single shot.
 
 **Native result:** `bool`.
 
@@ -3982,6 +4002,8 @@ Source: [cmp.h:230](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_a983a6e7bdc377da"></a>
 ## `cmp_write_false`
 
+Writes false to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3993,8 +4015,6 @@ Source: [cmp.h:230](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_false ( cmp_ctx_t * ctx )
 ```
-
-Writes false to the backend
 
 **Native result:** `bool`.
 
@@ -4485,6 +4505,8 @@ Source: [cmp.h:418](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_c92bc0c0b3b53402"></a>
 ## `cmp_write_integer`
 
+Writes a signed integer to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4497,8 +4519,6 @@ Source: [cmp.h:418](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )
 ```
-
-Writes a signed integer to the backend
 
 **Native result:** `bool`.
 
@@ -4532,6 +4552,8 @@ Source: [cmp.h:150](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_587d1535266d2638"></a>
 ## `cmp_write_map`
 
+Writes a map to the backend.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4544,8 +4566,6 @@ Source: [cmp.h:150](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Writes a map to the backend.
 
 **Native result:** `bool`.
 
@@ -4672,6 +4692,8 @@ Source: [cmp.h:403](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_8a6b8dfd0594c33f"></a>
 ## `cmp_write_nil`
 
+Writes NULL to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4683,8 +4705,6 @@ Source: [cmp.h:403](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_nil ( cmp_ctx_t * ctx )
 ```
-
-Writes NULL to the backend
 
 **Native result:** `bool`.
 
@@ -4718,6 +4738,8 @@ Source: [cmp.h:164](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_d9ddecef8467c90d"></a>
 ## `cmp_write_object`
 
+Writes an object to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4730,8 +4752,6 @@ Source: [cmp.h:164](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 ```
-
-Writes an object to the backend
 
 **Native result:** `bool`.
 
@@ -4751,6 +4771,8 @@ Source: [cmp.h:236](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_48b11c380099c404"></a>
 ## `cmp_write_object_v4`
 
+Writes an object to the backend. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4763,8 +4785,6 @@ Source: [cmp.h:236](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 ```
-
-Writes an object to the backend. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries.
 
 **Native result:** `bool`.
 
@@ -4970,6 +4990,8 @@ Source: [cmp.h:405](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_d98cbbd83f8b4c6f"></a>
 ## `cmp_write_str`
 
+Writes a string to the backend; according to the MessagePack spec, this must be encoded using UTF-8, but CMP leaves that job up to the programmer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4983,8 +5005,6 @@ Source: [cmp.h:405](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 ```
-
-Writes a string to the backend; according to the MessagePack spec, this must be encoded using UTF-8, but CMP leaves that job up to the programmer.
 
 **Native result:** `bool`.
 
@@ -5193,6 +5213,8 @@ Source: [cmp.h:424](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_43010949c1792447"></a>
 ## `cmp_write_str_marker`
 
+Writes the string marker to the backend. This is useful if you are writing data in chunks instead of a single shot.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5205,8 +5227,6 @@ Source: [cmp.h:424](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Writes the string marker to the backend. This is useful if you are writing data in chunks instead of a single shot.
 
 **Native result:** `bool`.
 
@@ -5226,6 +5246,8 @@ Source: [cmp.h:196](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_1eeba44b5b193d99"></a>
 ## `cmp_write_str_marker_v4`
 
+Writes the string marker to the backend. This is useful if you are writing data in chunks instead of a single shot. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries. No encoding is assumed in this case, not that it matters.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5238,8 +5260,6 @@ Source: [cmp.h:196](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )
 ```
-
-Writes the string marker to the backend. This is useful if you are writing data in chunks instead of a single shot. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries. No encoding is assumed in this case, not that it matters.
 
 **Native result:** `bool`.
 
@@ -5259,6 +5279,8 @@ Source: [cmp.h:202](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_49aca786596f7d3c"></a>
 ## `cmp_write_str_v4`
 
+Writes a string to the backend. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries. No encoding is assumed in this case, not that it matters.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5272,8 +5294,6 @@ Source: [cmp.h:202](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 ```
-
-Writes a string to the backend. This avoids using the STR8 marker, which is unsupported by MessagePack v4, the version implemented by many other MessagePack libraries. No encoding is assumed in this case, not that it matters.
 
 **Native result:** `bool`.
 
@@ -5293,6 +5313,8 @@ Source: [cmp.h:188](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_b8a09e70b3398efd"></a>
 ## `cmp_write_true`
 
+Writes true to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5304,8 +5326,6 @@ Source: [cmp.h:188](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_true ( cmp_ctx_t * ctx )
 ```
-
-Writes true to the backend
 
 **Native result:** `bool`.
 
@@ -5449,6 +5469,8 @@ Source: [cmp.h:412](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_ddda511c45fb181c"></a>
 ## `cmp_write_u8_as_bool`
 
+Writes an unsigned char's value to the backend as a boolean. This is useful if you are using a different boolean type in your application.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5461,8 +5483,6 @@ Source: [cmp.h:412](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )
 ```
-
-Writes an unsigned char's value to the backend as a boolean. This is useful if you are using a different boolean type in your application.
 
 **Native result:** `bool`.
 
@@ -5513,6 +5533,8 @@ Source: [cmp.h:411](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 <a id="method-capi_5ad8b72c153de5cf"></a>
 ## `cmp_write_uinteger`
 
+Writes an unsigned integer to the backend
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5525,8 +5547,6 @@ Source: [cmp.h:411](https://github.com/camgunz/cmp/blob/fba1ac1121434ad480d62ebc
 ```c
 bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )
 ```
-
-Writes an unsigned integer to the backend
 
 **Native result:** `bool`.
 

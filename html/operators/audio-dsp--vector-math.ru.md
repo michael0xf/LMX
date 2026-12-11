@@ -336,6 +336,13 @@ MatrixProduct:
   audio\dsp\liquid_dsp\dotprod_crcf_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить структурированный object dotprod
+
+  </details>
+
   **Реализация C:** [dotprod_crcf.av.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=ru#line-164)
 
   Источник: [dotprod_crcf.av.c:163](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L163) · [liquid.h:1381](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1381)
@@ -372,6 +379,13 @@ MatrixProduct:
   audio\dsp\liquid_dsp\dotprod_crcf_print(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать object dotprod
+
+  </details>
+
   **Реализация C:** [dotprod_crcf.av.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=ru#line-177)
 
   Источник: [dotprod_crcf.av.c:176](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L176) · [liquid.h:1384](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1384)
@@ -390,6 +404,13 @@ MatrixProduct:
   audio\dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  воссоздать структурированный object dotprod
+
+  </details>
+
   **Реализация C:** [dotprod_crcf.av.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=ru#line-144)
 
   Источник: [dotprod_crcf.av.c:143](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_crcf.av.c#L143) · [liquid.h:1357](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1357)
@@ -407,6 +428,13 @@ MatrixProduct:
   ```lm2
   audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(input__q input__v input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  воссоздать структурированный object dotprod
+
+  </details>
 
   **Реализация C:** [dotprod_crcf.av.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=ru#line-154)
 
@@ -534,6 +562,13 @@ MatrixProduct:
   audio\dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить структурированный object dotprod
+
+  </details>
+
   **Реализация C:** [dotprod_rrrf.av.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=ru#line-159)
 
   Источник: [dotprod_rrrf.av.c:158](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L158) · [liquid.h:1381](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1381)
@@ -551,6 +586,13 @@ MatrixProduct:
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_execute(input__q input__x input__y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выполнить векторизованное структурированное внутреннее скалярное произведение
+
+  </details>
 
   **Реализация C:** [dotprod_rrrf.av.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=ru#line-182)
 
@@ -570,6 +612,13 @@ MatrixProduct:
   audio\dsp\liquid_dsp\dotprod_rrrf_print(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать object dotprod
+
+  </details>
+
   **Реализация C:** [dotprod_rrrf.av.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=ru#line-172)
 
   Источник: [dotprod_rrrf.av.c:171](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L171) · [liquid.h:1384](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1384)
@@ -587,6 +636,13 @@ MatrixProduct:
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  воссоздать структурированный object dotprod
+
+  </details>
 
   **Реализация C:** [dotprod_rrrf.av.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=ru#line-139)
 
@@ -606,6 +662,13 @@ MatrixProduct:
   audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(input__q input__v input__n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  воссоздать структурированный object dotprod
+
+  </details>
+
   **Реализация C:** [dotprod_rrrf.av.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=ru#line-149)
 
   Источник: [dotprod_rrrf.av.c:148](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L148) · [liquid.h:1367](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1367)
@@ -624,6 +687,15 @@ MatrixProduct:
   audio\dsp\liquid_dsp\dotprod_rrrf_run(input__v input__x input__n input__y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  базовое скалярное произведение
+
+  базовое скалярное произведение _h: array коэффициентов [размер: 1 x _n]
+
+  </details>
+
   **Реализация C:** [dotprod_rrrf.av.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=ru#line-41)
 
   Источник: [dotprod_rrrf.av.c:34](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/dotprod/src/dotprod_rrrf.av.c#L34) · [liquid.h:1318](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L1318)
@@ -641,6 +713,13 @@ MatrixProduct:
   ```lm2
   audio\dsp\liquid_dsp\dotprod_rrrf_run4(input__v input__x input__n input__y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  базовое скалярное произведение, цикл развертки _h: array коэффициентов [размер: 1 x _n]
+
+  </details>
 
   **Реализация C:** [dotprod_rrrf.av.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=ru#line-59)
 
@@ -677,6 +756,13 @@ MatrixProduct:
   ```lm2
   audio\dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  подсчитать двоичное скалярное произведение двух целых чисел
+
+  </details>
 
   **Реализация C:** [byte_utilities.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-102)
 
@@ -1124,6 +1210,13 @@ MatrixProduct:
   audio\dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  векторное умножение (AVX)
+
+  </details>
+
   **Реализация C:** [vectorf_mul.avx.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvectorf_mul.avx.c&lang=ru#line-30)
 
   Источник: [vectorf_mul.avx.c:23](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/vector/src/vectorf_mul.avx.c#L23) · [liquid.h:11047](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L11047)
@@ -1141,6 +1234,13 @@ MatrixProduct:
   ```lm2
   audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  базовое векторное скалярное умножение, разворачивающийся цикл
+
+  </details>
 
   **Реализация C:** [vectorf_mul.avx.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvectorf_mul.avx.c&lang=ru#line-63)
 
@@ -1239,6 +1339,13 @@ MatrixProduct:
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  добавить сообщение журнала с переменными argument
+
+  </details>
 
   **Реализация C — варианты исходников:** [logging.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-635) · [logging.c:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Flogging.c&lang=ru#line-780)
 
@@ -1674,13 +1781,22 @@ MatrixProduct:
 
 - [`audio\dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20064)
 
-  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
+  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
 
   **Форма вызова [`matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20064):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
+
+  Примечание: все матрицы квадратные.
+
+  </details>
 
   **Реализация C:** [matrix.qrdecomp.proto.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.qrdecomp.proto.c&lang=ru#line-33)
 
@@ -2209,13 +2325,22 @@ MatrixProduct:
 
 - [`audio\dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21890)
 
-  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
+  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
 
   **Форма вызова [`matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21890):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
+
+  Примечание: все матрицы квадратные.
+
+  </details>
 
   **Реализация C:** [matrix.qrdecomp.proto.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.qrdecomp.proto.c&lang=ru#line-33)
 
@@ -2731,13 +2856,22 @@ MatrixProduct:
 
 - [`audio\dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21221)
 
-  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
+  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
 
   **Форма вызова [`matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21221):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
+
+  Примечание: все матрицы квадратные.
+
+  </details>
 
   **Реализация C:** [matrix.qrdecomp.proto.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.qrdecomp.proto.c&lang=ru#line-33)
 
@@ -3263,13 +3397,22 @@ MatrixProduct:
 
 - [`audio\dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L22975)
 
-  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей. Примечание: все матрицы квадратные.
+  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
 
   **Форма вызова [`matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L22975):**
 
   ```lm2
   audio\dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
+
+  Примечание: все матрицы квадратные.
+
+  </details>
 
   **Реализация C:** [matrix.qrdecomp.proto.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.qrdecomp.proto.c&lang=ru#line-33)
 
@@ -4156,6 +4299,17 @@ MatrixProduct:
   audio\dsp\liquid_dsp\smatrixb_mulf(input__A input__x input__mx input__nx input__y input__my input__ny)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  умножить разреженную двоичную матрицу на матрицу с плавающей запятой _q : разреженная матрица, [размер: A->M x A->N]
+
+  матричные перекрестные method
+
+  умножить разреженную двоичную матрицу на матрицу с плавающей запятой _q : разреженная матрица [размер: A->M x A->N]
+
+  </details>
+
   **Реализация C:** [smatrixb.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrixb.c&lang=ru#line-59)
 
   Источник: [smatrixb.c:51](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/matrix/src/smatrixb.c#L51) · [liquid.h:8703](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L8703)
@@ -4277,6 +4431,13 @@ MatrixProduct:
   ```lm2
   audio\dsp\liquid_dsp\smatrixb_vmulf(input__q input__x input__y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  умножить разреженную двоичную матрицу на вектор с плавающей запятой
+
+  </details>
 
   **Реализация C:** [smatrixb.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrixb.c&lang=ru#line-96)
 

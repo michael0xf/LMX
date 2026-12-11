@@ -61,6 +61,18 @@ Window selects the window whose unfinished IME composition is cleared.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StartTextInput
+  sa: SDL_StopTextInput
+
+  </details>
+
   **C implementation:** [SDL_video.c:5913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5913)
 
   Source: [SDL_keyboard.h:520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L520) · [SDL_keyboard.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L534)
@@ -87,6 +99,19 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
   ```lm2
   io\input\sdl\GetKeyFromName(input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyFromScancode
+  sa: SDL_GetKeyName
+  sa: SDL_GetScancodeFromName
+
+  </details>
 
   **C implementation:** [SDL_keymap.c:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1163)
 
@@ -120,6 +145,23 @@ Name is the textual key name for GetKeyFromName; key is an SDL_Keycode for the r
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the key doesn't have a name, this function returns an empty string ("").
+
+  Letters will be presented in their uppercase form, if applicable.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyFromName
+  sa: SDL_GetKeyFromScancode
+  sa: SDL_GetScancodeFromKey
+
+  </details>
+
   **C implementation:** [SDL_keymap.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1105)
 
   Source: [SDL_keyboard.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L322) · [SDL_keyboard.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L340)
@@ -152,6 +194,23 @@ Key codes and text input have separate representations; use the form matching th
   io\input\sdl\GetKeyFromScancode(input_scancode input_modstate input_key_event)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you want to get the keycode as it would be delivered in key events,
+  including options specified in SDL_HINT_KEYCODE_OPTIONS, then you should
+  pass `key_event` as true. Otherwise this function simply translates the
+  scancode based on the given modifier state.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyName
+  sa: SDL_GetScancodeFromKey
+
+  </details>
+
   **C implementation:** [SDL_keyboard.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-491)
 
   Source: [SDL_keyboard.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L216) · [SDL_keyboard.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L238)
@@ -171,6 +230,15 @@ Key codes and text input have separate representations; use the form matching th
   ```lm2
   io\input\sdl\GetKeyboardFocus()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_keyboard.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-327)
 
@@ -193,6 +261,19 @@ Key codes and text input have separate representations; use the form matching th
   io\input\sdl\GetKeyboardNameForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns "" if the keyboard doesn't have a name.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyboards
+
+  </details>
+
   **C implementation:** [SDL_keyboard.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-201)
 
   Source: [SDL_keyboard.h:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L100) · [SDL_keyboard.h:115](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L115)
@@ -212,6 +293,43 @@ Key codes and text input have separate representations; use the form matching th
   ```lm2
   io\input\sdl\GetKeyboardState(input_numkeys)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pointer returned is a pointer to an internal SDL array. It will be
+  valid for the whole lifetime of the application and should not be freed by
+  the caller.
+
+  A array element with a value of true means that the key is pressed and a
+  value of false means that it is not. Indexes into this array are obtained
+  by using SDL_Scancode values.
+
+  Use SDL_PumpEvents() to update the state array.
+
+  This function gives you the current state after all events have been
+  processed, so if a key or button has been pressed and released before you
+  process events, then the pressed state will never show up in the
+  SDL_GetKeyboardState() calls.
+
+  Note: This function doesn't take into account whether shift has been
+  pressed or not.
+
+  Note that this function is "thread safe," in that calling it from two
+  threads at once will return the same array and that it won't be reallocated
+  or free'd without warning, as more events arrive, the contents of this
+  array may change without warning or any sort of thread synchronization. For
+  apps that need precision, it is better to use the key events in the SDL
+  event queue.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PumpEvents
+  sa: SDL_ResetKeyboard
+
+  </details>
 
   **C implementation:** [SDL_keyboard.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-935)
 
@@ -235,6 +353,23 @@ Key codes and text input have separate representations; use the form matching th
   io\input\sdl\GetKeyboards(input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this will include any device or virtual driver that includes
+  keyboard functionality, including some mice, KVM switches, motherboard
+  power buttons, etc. You should wait for input from a device before you
+  consider it actively in use.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyboardNameForID
+  sa: SDL_HasKeyboard
+
+  </details>
+
   **C implementation:** [SDL_keyboard.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-177)
 
   Source: [SDL_keyboard.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L77) · [SDL_keyboard.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L98)
@@ -254,6 +389,21 @@ Key codes and text input have separate representations; use the form matching th
   ```lm2
   io\input\sdl\GetScancodeFromKey(input_key input_modstate)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that there may be multiple scancode+modifier states that can generate
+  this keycode, this will just return the first one found.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyFromScancode
+  sa: SDL_GetScancodeName
+
+  </details>
 
   **C implementation:** [SDL_keyboard.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-521)
 
@@ -276,6 +426,19 @@ Key codes and text input have separate representations; use the form matching th
   io\input\sdl\GetScancodeFromName(input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyFromName
+  sa: SDL_GetScancodeFromKey
+  sa: SDL_GetScancodeName
+
+  </details>
+
   **C implementation:** [SDL_keymap.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1083)
 
   Source: [SDL_keyboard.h:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L305) · [SDL_keyboard.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L320)
@@ -297,6 +460,28 @@ Key codes and text input have separate representations; use the form matching th
   io\input\sdl\GetScancodeName(input_scancode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  **Warning**: The returned name is by design not stable across platforms,
+  e.g. the name for `SDL_SCANCODE_LGUI` is "Left GUI" under Linux but "Left
+  Windows" under Microsoft Windows, and some scancodes like
+  `SDL_SCANCODE_NONUSBACKSLASH` don't have any name at all. There are even
+  scancodes that share names, e.g. `SDL_SCANCODE_RETURN` and
+  `SDL_SCANCODE_RETURN2` (both called "Return"). This function is therefore
+  unsuitable for creating a stable cross-platform two-way mapping between
+  strings and scancodes.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetScancodeFromKey
+  sa: SDL_GetScancodeFromName
+  sa: SDL_SetScancodeName
+
+  </details>
+
   **C implementation:** [SDL_keymap.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1066)
 
   Source: [SDL_keyboard.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L279) · [SDL_keyboard.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L303)
@@ -317,6 +502,19 @@ Key codes and text input have separate representations; use the form matching th
   ```lm2
   io\input\sdl\GetTextInputArea(input_window input_rect input_cursor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This returns the values previously set by SDL_SetTextInputArea().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetTextInputArea
+
+  </details>
 
   **C implementation:** [SDL_video.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5900)
 
@@ -352,6 +550,17 @@ Key codes and text input have separate representations; use the form matching th
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyboards
+
+  </details>
+
   **C implementation:** [SDL_keyboard.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-172)
 
   Source: [SDL_keyboard.h:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L64) · [SDL_keyboard.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L75)
@@ -373,6 +582,18 @@ Key codes and text input have separate representations; use the form matching th
   io\input\sdl\HasScreenKeyboardSupport()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StartTextInput
+  sa: SDL_ScreenKeyboardShown
+
+  </details>
+
   **C implementation:** [SDL_video.c:5923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5923)
 
   Source: [SDL_keyboard.h:580](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L580) · [SDL_keyboard.h:593](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L593)
@@ -390,6 +611,19 @@ Key codes and text input have separate representations; use the form matching th
   ```lm2
   io\input\sdl\ResetKeyboard()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will generate key up events for all pressed keys.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyboardState
+
+  </details>
 
   **C implementation:** [SDL_keyboard.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-224)
 
@@ -410,6 +644,17 @@ Key codes and text input have separate representations; use the form matching th
   ```lm2
   io\input\sdl\ScreenKeyboardShown(input_window)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasScreenKeyboardSupport
+
+  </details>
 
   **C implementation:** [SDL_video.c:5931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5931)
 
@@ -432,6 +677,17 @@ Key codes and text input have separate representations; use the form matching th
   io\input\sdl\SetScancodeName(input_scancode input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetScancodeName
+
+  </details>
+
   **C implementation:** [SDL_keymap.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keymap.c&lang=en#line-1056)
 
   Source: [SDL_keyboard.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L261) · [SDL_keyboard.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L277)
@@ -452,6 +708,21 @@ Key codes and text input have separate representations; use the form matching th
   ```lm2
   io\input\sdl\SetTextInputArea(input_window input_rect input_cursor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Native input methods may place a window with word suggestions near the
+  cursor, without covering the text being entered.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetTextInputArea
+  sa: SDL_StartTextInput
+
+  </details>
 
   **C implementation:** [SDL_video.c:5880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5880)
 
@@ -474,6 +745,30 @@ Key codes and text input have separate representations; use the form matching th
   io\input\sdl\StartTextInput(input_window)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will enable text input (SDL_EVENT_TEXT_INPUT and
+  SDL_EVENT_TEXT_EDITING events) in the specified window. Please use this
+  function paired with SDL_StopTextInput().
+
+  Text input events are not received by default.
+
+  On some platforms using this function shows the screen keyboard and/or
+  activates an IME, which can prevent some key press events from being passed
+  through.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetTextInputArea
+  sa: SDL_StartTextInputWithProperties
+  sa: SDL_StopTextInput
+  sa: SDL_TextInputActive
+
+  </details>
+
   **C implementation:** [SDL_video.c:5805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5805)
 
   Source: [SDL_keyboard.h:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L359) · [SDL_keyboard.h:385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L385)
@@ -494,6 +789,52 @@ Key codes and text input have separate representations; use the form matching th
   ```lm2
   io\input\sdl\StartTextInputWithProperties(input_window input_props)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will enable text input (SDL_EVENT_TEXT_INPUT and
+  SDL_EVENT_TEXT_EDITING events) in the specified window. Please use this
+  function paired with SDL_StopTextInput().
+
+  Text input events are not received by default.
+
+  On some platforms using this function shows the screen keyboard and/or
+  activates an IME, which can prevent some key press events from being passed
+  through.
+
+  These are the supported properties:
+
+  - `SDL_PROP_TEXTINPUT_TYPE_NUMBER` - an SDL_TextInputType value that
+  describes text being input, defaults to SDL_TEXTINPUT_TYPE_TEXT.
+  - `SDL_PROP_TEXTINPUT_CAPITALIZATION_NUMBER` - an SDL_Capitalization value
+  that describes how text should be capitalized, defaults to
+  SDL_CAPITALIZE_SENTENCES for normal text entry, SDL_CAPITALIZE_WORDS for
+  SDL_TEXTINPUT_TYPE_TEXT_NAME, and SDL_CAPITALIZE_NONE for e-mail
+  addresses, usernames, and passwords.
+  - `SDL_PROP_TEXTINPUT_AUTOCORRECT_BOOLEAN` - true to enable auto completion
+  and auto correction, defaults to true.
+  - `SDL_PROP_TEXTINPUT_MULTILINE_BOOLEAN` - true if multiple lines of text
+  are allowed. This defaults to true if SDL_HINT_RETURN_KEY_HIDES_IME is
+  "0" or is not set, and defaults to false if SDL_HINT_RETURN_KEY_HIDES_IME
+  is "1".
+
+  On Android you can directly specify the input type:
+
+  - `SDL_PROP_TEXTINPUT_ANDROID_INPUTTYPE_NUMBER` - the text input type to
+  use, overriding other properties. This is documented at
+  https://developer.android.com/reference/android/text/InputType
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetTextInputArea
+  sa: SDL_StartTextInput
+  sa: SDL_StopTextInput
+  sa: SDL_TextInputActive
+
+  </details>
 
   **C implementation:** [SDL_video.c:5810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5810)
 
@@ -516,6 +857,20 @@ Key codes and text input have separate representations; use the form matching th
   io\input\sdl\StopTextInput(input_window)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If SDL_StartTextInput() showed the screen keyboard, this function will hide
+  it.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StartTextInput
+
+  </details>
+
   **C implementation:** [SDL_video.c:5859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5859)
 
   Source: [SDL_keyboard.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L502) · [SDL_keyboard.h:518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L518)
@@ -535,6 +890,17 @@ Key codes and text input have separate representations; use the form matching th
   ```lm2
   io\input\sdl\TextInputActive(input_window)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_StartTextInput
+
+  </details>
 
   **C implementation:** [SDL_video.c:5852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-5852)
 
@@ -576,6 +942,18 @@ No arguments. Returns the current SDL_Keymod keyboard-modifier mask.
 
   Calling `run` yields a `SDL_Keymod` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetKeyboardState
+  sa: SDL_SetModState
+
+  </details>
+
   **C implementation:** [SDL_keyboard.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-945)
 
   Source: [SDL_keyboard.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L181) · [SDL_keyboard.h:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_keyboard.h#L193)
@@ -612,6 +990,25 @@ Modstate is the new SDL_Keymod mask to store as current modifier state.
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The inverse of SDL_GetModState(), SDL_SetModState() allows you to impose
+  modifier key states on your application. Simply pass your desired modifier
+  states into `modstate`. This value may be a bitwise, OR'd combination of
+  SDL_Keymod values.
+
+  This does not change the keyboard state, only the key modifier flags that
+  SDL reports.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetModState
+
+  </details>
 
   **C implementation:** [SDL_keyboard.c:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_keyboard.c&lang=en#line-952)
 
@@ -650,6 +1047,50 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   io\input\sdl\CaptureMouse(input_enabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Capturing enables your app to obtain mouse events globally, instead of just
+  within your window. Not all video targets support this function. When
+  capturing is enabled, the current window will get all mouse events, but
+  unlike relative mode, no change is made to the cursor and it is not
+  restrained to your window.
+
+  This function may also deny mouse input to other windows--both those in
+  your application and others on the system--so you should use this function
+  sparingly, and in small bursts. For example, you might want to track the
+  mouse while the user is dragging something, until the user releases a mouse
+  button. It is not recommended that you capture the mouse for long periods
+  of time, such as the entire time your app is running. For that, you should
+  probably use SDL_SetWindowRelativeMouseMode() or SDL_SetWindowMouseGrab(),
+  depending on your goals.
+
+  While captured, mouse events still report coordinates relative to the
+  current (foreground) window, but those coordinates may be outside the
+  bounds of the window (including negative values). Capturing is only allowed
+  for the foreground window. If the window loses focus while capturing, the
+  capture will be disabled automatically.
+
+  While capturing is enabled, the current window will have the
+  `SDL_WINDOW_MOUSE_CAPTURE` flag set.
+
+  Please note that SDL will attempt to "auto capture" the mouse while the
+  user is pressing a button; this is to try and make mouse behavior more
+  consistent between platforms, and deal with the common case of a user
+  dragging the mouse outside of the window. This means that if you are
+  calling SDL_CaptureMouse() only to deal with this situation, you do not
+  have to (although it is safe to do so). If this causes problems for your
+  app, you can disable auto capture by setting the
+  `SDL_HINT_MOUSE_AUTO_CAPTURE` hint to zero.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGlobalMouseState
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1482)
 
   Source: [SDL_mouse.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L492) · [SDL_mouse.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L538)
@@ -670,6 +1111,18 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   ```lm2
   io\input\sdl\CursorVisible()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HideCursor
+  sa: SDL_ShowCursor
+
+  </details>
 
   **C implementation:** [SDL_mouse.c:1951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1951)
 
@@ -705,6 +1158,17 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetMice
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-393)
 
   Source: [SDL_mouse.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L215) · [SDL_mouse.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L226)
@@ -725,6 +1189,18 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   ```lm2
   io\input\sdl\HideCursor()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CursorVisible
+  sa: SDL_ShowCursor
+
+  </details>
 
   **C implementation:** [SDL_mouse.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1940)
 
@@ -747,6 +1223,18 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   io\input\sdl\ShowCursor()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CursorVisible
+  sa: SDL_HideCursor
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1924)
 
   Source: [SDL_mouse.h:762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L762) · [SDL_mouse.h:775](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L775)
@@ -768,6 +1256,25 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   io\input\sdl\WarpMouseGlobal(input_x input_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function generates a mouse motion event.
+
+  A failure of this function usually means that it is unsupported by a
+  platform.
+
+  Note that this function will appear to succeed, but not actually move the
+  mouse when used over Microsoft Remote Desktop.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WarpMouseInWindow
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1347)
 
   Source: [SDL_mouse.h:408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L408) · [SDL_mouse.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L430)
@@ -785,6 +1292,24 @@ ShowCursor/HideCursor change visibility without arguments; CursorVisible and Has
   ```lm2
   io\input\sdl\WarpMouseInWindow(input_window input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function generates a mouse motion event if relative mode is not
+  enabled. If relative mode is enabled, you can force mouse events for the
+  warp by setting the SDL_HINT_MOUSE_RELATIVE_WARP_MOTION hint.
+
+  Note that this function will appear to succeed, but not actually move the
+  mouse when used over Microsoft Remote Desktop.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WarpMouseGlobal
+
+  </details>
 
   **C implementation:** [SDL_mouse.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1339)
 
@@ -818,6 +1343,47 @@ Creation and initialization prepare working state; reset returns it to the start
   io\input\sdl\CreateAnimatedCursor(input_frames input_frame_count input_hot_x input_hot_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Animated cursors are composed of a sequential array of frames, specified as
+  surfaces and durations in an array of SDL_CursorFrameInfo structs. The hot
+  spot coordinates are universal to all frames, and all frames must have the
+  same dimensions.
+
+  Frame durations are specified in milliseconds. A duration of 0 implies an
+  infinite frame time, and the animation will stop on that frame. To create a
+  one-shot animation, set the duration of the last frame in the sequence to
+  0.
+
+  If this function is passed surfaces with alternate representations added
+  with SDL_AddSurfaceAlternateImage(), the surfaces will be interpreted as
+  the content to be used for 100% display scale, and the alternate
+  representations will be used for high DPI situations. For example, if the
+  original surfaces are 32x32, then on a 2x macOS display or 200% display
+  scale on Windows, a 64x64 version of the image will be used, if available.
+  If a matching version of the image isn't available, the closest larger size
+  image will be downscaled to the appropriate size and be used instead, if
+  available. Otherwise, the closest smaller image will be upscaled and be
+  used instead.
+
+  If the underlying platform does not support animated cursors, this function
+  will fall back to creating a static color cursor using the first frame in
+  the sequence.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  sa: SDL_CreateCursor
+  sa: SDL_CreateColorCursor
+  sa: SDL_CreateSystemCursor
+  sa: SDL_DestroyCursor
+  sa: SDL_SetCursor
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1631)
 
   Source: [SDL_mouse.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L626) · [SDL_mouse.h:672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L672)
@@ -839,6 +1405,36 @@ Creation and initialization prepare working state; reset returns it to the start
   io\input\sdl\CreateColorCursor(input_surface input_hot_x input_hot_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If this function is passed a surface with alternate representations added
+  with SDL_AddSurfaceAlternateImage(), the surface will be interpreted as the
+  content to be used for 100% display scale, and the alternate
+  representations will be used for high DPI situations if
+  SDL_HINT_MOUSE_DPI_SCALE_CURSORS is enabled. For example, if the original
+  surface is 32x32, then on a 2x macOS display or 200% display scale on
+  Windows, a 64x64 version of the image will be used, if available.
+
+  If a
+  matching version of the image isn't available, the closest larger size
+  image will be downscaled to the appropriate size and be used instead, if
+  available. Otherwise, the closest smaller image will be upscaled and be
+  used instead.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddSurfaceAlternateImage
+  sa: SDL_CreateAnimatedCursor
+  sa: SDL_CreateCursor
+  sa: SDL_CreateSystemCursor
+  sa: SDL_DestroyCursor
+  sa: SDL_SetCursor
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1735)
 
   Source: [SDL_mouse.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L590) · [SDL_mouse.h:622](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L622)
@@ -859,6 +1455,42 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   io\input\sdl\CreateCursor(input_data input_mask input_w input_h input_hot_x input_hot_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `mask` has to be in MSB (Most Significant Bit) format.
+
+  The cursor width (`w`) must be a multiple of 8 bits.
+
+  The cursor is created in black and white according to the following:
+
+  - data=0, mask=1: white
+  - data=1, mask=1: black
+  - data=0, mask=0: transparent
+  - data=1, mask=0: inverted color if possible, black if not.
+
+  Cursors created with this function must be freed with SDL_DestroyCursor().
+
+  If you want to have a color cursor, or create your cursor from an
+  SDL_Surface, you should use SDL_CreateColorCursor(). Alternately, you can
+  hide the cursor and draw your own as part of your game's rendering, but it
+  will be bound to the framerate.
+
+  Also, SDL_CreateSystemCursor() is available, which provides several
+  readily-available system cursors to pick from.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateAnimatedCursor
+  sa: SDL_CreateColorCursor
+  sa: SDL_CreateSystemCursor
+  sa: SDL_DestroyCursor
+  sa: SDL_SetCursor
+
+  </details>
 
   **C implementation:** [SDL_mouse.c:1509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1509)
 
@@ -892,6 +1524,17 @@ Creation and initialization prepare working state; reset returns it to the start
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroyCursor
+
+  </details>
 
   **C implementation:** [SDL_mouse.c:1781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1781)
 
@@ -930,6 +1573,23 @@ Cursor is the created SDL cursor to release.
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `DestroyCursor`.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use this function to free cursor resources created with SDL_CreateCursor(),
+  SDL_CreateColorCursor() or SDL_CreateSystemCursor().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateAnimatedCursor
+  sa: SDL_CreateColorCursor
+  sa: SDL_CreateCursor
+  sa: SDL_CreateSystemCursor
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1885)
 
   Source: [SDL_mouse.h:743](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L743) · [SDL_mouse.h:760](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L760)
@@ -962,6 +1622,20 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   io\input\sdl\GetCursor()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns a pointer to the current cursor which is owned by the
+  library. It is not necessary to free the cursor with SDL_DestroyCursor().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetCursor
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1865)
 
   Source: [SDL_mouse.h:712](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L712) · [SDL_mouse.h:726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L726)
@@ -983,6 +1657,18 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   io\input\sdl\GetDefaultCursor()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You do not have to call SDL_DestroyCursor() on the return value, but it is
+  safe to do so.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1875)
 
   Source: [SDL_mouse.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L728) · [SDL_mouse.h:741](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L741)
@@ -1003,6 +1689,35 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   ```lm2
   io\input\sdl\GetGlobalMouseState(input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function immediately queries the platform for the most recent
+  asynchronous state, more costly than retrieving SDL's cached state in
+  SDL_GetMouseState().
+
+  Passing non-NULL pointers to `x` or `y` will write the destination with
+  respective x or y coordinates relative to the desktop.
+
+  In Relative Mode, the platform-cursor's position usually contradicts the
+  SDL-cursor's position as manually calculated from SDL_GetMouseState() and
+  SDL_GetWindowPosition.
+
+  This function can be useful if you need to track the mouse outside of a
+  specific window and SDL_CaptureMouse() doesn't fit your needs. For example,
+  it could be useful if you need to track the mouse while dragging a window,
+  where coordinates relative to a window might not be in sync at all times.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CaptureMouse
+  sa: SDL_GetMouseState
+  sa: SDL_GetGlobalMouseState
+
+  </details>
 
   **C implementation:** [SDL_mouse.c:1228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1228)
 
@@ -1026,6 +1741,23 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   io\input\sdl\GetMice(input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this will include any device or virtual driver that includes
+  mouse functionality, including some game controllers, KVM switches, etc.
+  You should wait for input from a device before you consider it actively in
+  use.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetMouseNameForID
+  sa: SDL_HasMouse
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-398)
 
   Source: [SDL_mouse.h:228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L228) · [SDL_mouse.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L249)
@@ -1045,6 +1777,15 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   ```lm2
   io\input\sdl\GetMouseFocus()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_mouse.c:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-543)
 
@@ -1067,6 +1808,31 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   io\input\sdl\GetMouseState(input_x input_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns the cached synchronous state as SDL understands it
+  from the last pump of the event queue.
+
+  To query the platform for immediate asynchronous state, use
+  SDL_GetGlobalMouseState.
+
+  Passing non-NULL pointers to `x` or `y` will write the destination with
+  respective x or y coordinates relative to the focused window.
+
+  In Relative Mode, the SDL-cursor's position usually contradicts the
+  platform-cursor's position as manually calculated from
+  SDL_GetGlobalMouseState() and SDL_GetWindowPosition.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGlobalMouseState
+  sa: SDL_GetRelativeMouseState
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1200)
 
   Source: [SDL_mouse.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L279) · [SDL_mouse.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L310)
@@ -1087,6 +1853,33 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   ```lm2
   io\input\sdl\GetRelativeMouseState(input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns the cached synchronous state as SDL understands it
+  from the last pump of the event queue.
+
+  To query the platform for immediate asynchronous state, use
+  SDL_GetGlobalMouseState.
+
+  Passing non-NULL pointers to `x` or `y` will write the destination with
+  respective x or y deltas accumulated since the last call to this function
+  (or since event initialization).
+
+  This function is useful for reducing overhead by processing relative mouse
+  inputs in one go per-frame instead of individually per-event, at the
+  expense of losing the order between events within the frame (e.g. quickly
+  pressing and releasing a button within the same frame).
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetMouseState
+  sa: SDL_GetGlobalMouseState
+
+  </details>
 
   **C implementation:** [SDL_mouse.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1213)
 
@@ -1121,6 +1914,17 @@ GetCursor/GetDefaultCursor/GetMouseFocus take no arguments and return the curren
   ```
 
   After this call the count is 1 for true and 0 for false.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetWindowRelativeMouseMode
+
+  </details>
 
   **C implementation:** [SDL_video.c:4165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4165)
 
@@ -1160,6 +1964,19 @@ Instance_id is the SDL_MouseID of the mouse whose name is requested.
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns "" if the mouse doesn't have a name.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetMice
+
+  </details>
 
   **C implementation:** [SDL_mouse.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-422)
 
@@ -1201,6 +2018,15 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenHapticFromMouse
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-281)
 
   Source: [SDL_haptic.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1056) · [SDL_haptic.h:1065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1065)
@@ -1221,6 +2047,16 @@ No arguments. IsMouseHaptic checks haptic support; OpenHapticFromMouse opens the
   ```lm2
   io\input\sdl\OpenHapticFromMouse()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseHaptic
+  sa: SDL_IsMouseHaptic
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-289)
 
@@ -1267,6 +2103,26 @@ Settings control subsequent work; a callback connects an event to an application
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets the currently active cursor to the specified one. If the
+  cursor is currently visible, the change will be immediately represented on
+  the display. SDL_SetCursor(NULL) can be used to force cursor redraw, if
+  this is desired for any reason.
+
+  SDL_SetCursor(NULL) can be used to force the cursor redraw,
+  if this is desired for any reason.  This is used when setting
+  the video mode and when the SDL window gains the mouse focus.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetCursor
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1829)
 
   Source: [SDL_mouse.c:1825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_mouse.c#L1825) · [SDL_mouse.h:692](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L692)
@@ -1288,6 +2144,18 @@ Settings control subsequent work; a callback connects an event to an application
   io\input\sdl\SetRelativeMouseTransform(input_callback input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This overrides the relative system scale and relative speed scale hints.
+  Should be called prior to enabling relative mouse mode, fails otherwise.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
+
   **C implementation:** [SDL_mouse.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_mouse.c&lang=en#line-1189)
 
   Source: [SDL_mouse.h:432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L432) · [SDL_mouse.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_mouse.h#L448)
@@ -1308,6 +2176,29 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   io\input\sdl\SetWindowRelativeMouseMode(input_window input_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  While the window has focus and relative mouse mode is enabled, the cursor
+  is hidden, the mouse position is constrained to the window, and SDL will
+  report continuous relative mouse motion even if the mouse is at the edge of
+  the window.
+
+  If you'd like to keep the mouse position fixed while in relative mode you
+  can use SDL_SetWindowMouseRect(). If you'd like the cursor to be at a
+  specific location when relative mode ends, you should use
+  SDL_WarpMouseInWindow() before disabling relative mode.
+
+  This function will flush any pending mouse motion for this window.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetWindowRelativeMouseMode
+
+  </details>
 
   **C implementation:** [SDL_video.c:4134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-4134)
 
@@ -1345,6 +2236,46 @@ Mappings associate controls on a particular device with standard gamepad control
   io\input\sdl\AddGamepadMapping(input_mapping)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The mapping string has the format "GUID,name,mapping", where GUID is the
+  string value from SDL_GUIDToString(), name is the human readable string for
+  the device and mappings are gamepad mappings to joystick ones. Under
+  Windows there is a reserved GUID of "xinput" that covers all XInput
+  devices. The mapping format for joystick is:
+
+  - `bX`: a joystick button, index X
+  - `hX.Y`: hat X with value Y
+  - `aX`: axis X of the joystick
+
+  Buttons can be used as a gamepad axes and vice versa.
+
+  If a device with this GUID is already plugged in, SDL will generate an
+  SDL_EVENT_GAMEPAD_ADDED event.
+
+  This string shows an example of a valid mapping for a gamepad:
+
+  ```c
+  "341a3608000000000000504944564944,Afterglow PS3 Controller,a:b1,b:b2,y:b3,x:b0,start:b9,guide:b12,back:b8,dpup:h0.1,dpleft:h0.8,dpdown:h0.4,dpright:h0.2,leftshoulder:b4,rightshoulder:b5,leftstick:b10,rightstick:b11,leftx:a0,lefty:a1,rightx:a2,righty:a3,lefttrigger:b6,righttrigger:b7"
+  ```
+
+  Add or update an entry into the Mappings Database
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddGamepadMappingsFromFile
+  sa: SDL_AddGamepadMappingsFromIO
+  sa: SDL_GetGamepadMapping
+  sa: SDL_GetGamepadMappingForGUID
+  sa: SDL_HINT_GAMECONTROLLERCONFIG
+  sa: SDL_HINT_GAMECONTROLLERCONFIG_FILE
+  sa: SDL_EVENT_GAMEPAD_ADDED
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2727)
 
   Source: [SDL_gamepad.c:2724](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2724) · [SDL_gamepad.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L306)
@@ -1366,6 +2297,36 @@ Mappings associate controls on a particular device with standard gamepad control
   io\input\sdl\AddGamepadMappingsFromFile(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can call this function several times, if needed, to load different
+  database files.
+
+  If a new mapping is loaded for an already known gamepad GUID, the later
+  version will overwrite the one currently loaded.
+
+  Any new mappings for already plugged in controllers will generate
+  SDL_EVENT_GAMEPAD_ADDED events.
+
+  Mappings not belonging to the current platform or with no platform field
+  specified will be ignored (i.e. mappings for Linux will be ignored in
+  Windows, etc).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddGamepadMapping
+  sa: SDL_AddGamepadMappingsFromIO
+  sa: SDL_GetGamepadMapping
+  sa: SDL_GetGamepadMappingForGUID
+  sa: SDL_HINT_GAMECONTROLLERCONFIG
+  sa: SDL_HINT_GAMECONTROLLERCONFIG_FILE
+  sa: SDL_EVENT_GAMEPAD_ADDED
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2461)
 
   Source: [SDL_gamepad.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L389) · [SDL_gamepad.h:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L421)
@@ -1386,6 +2347,42 @@ Mappings associate controls on a particular device with standard gamepad control
   ```lm2
   io\input\sdl\AddGamepadMappingsFromIO(input_src input_closeio)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You can call this function several times, if needed, to load different
+  database files.
+
+  If a new mapping is loaded for an already known gamepad GUID, the later
+  version will overwrite the one currently loaded.
+
+  Any new mappings for already plugged in controllers will generate
+  SDL_EVENT_GAMEPAD_ADDED events.
+
+  Mappings not belonging to the current platform or with no platform field
+  specified will be ignored (i.e. mappings for Linux will be ignored in
+  Windows, etc).
+
+  This function will load the text database entirely in memory before
+  processing it, so take this into consideration if you are in a memory
+  constrained environment.
+
+  Add or update an entry into the Mappings Database
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddGamepadMapping
+  sa: SDL_AddGamepadMappingsFromFile
+  sa: SDL_GetGamepadMapping
+  sa: SDL_GetGamepadMappingForGUID
+  sa: SDL_HINT_GAMECONTROLLERCONFIG
+  sa: SDL_HINT_GAMECONTROLLERCONFIG_FILE
+  sa: SDL_EVENT_GAMEPAD_ADDED
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:2409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2409)
 
@@ -1410,6 +2407,17 @@ Mappings associate controls on a particular device with standard gamepad control
   io\input\sdl\GetGamepadBindings(input_gamepad input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the SDL joystick layer bindings for this gamepad
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4229)
 
   Source: [SDL_gamepad.c:4226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4226) · [SDL_gamepad.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1125)
@@ -1431,6 +2439,24 @@ Mappings associate controls on a particular device with standard gamepad control
   ```lm2
   io\input\sdl\GetGamepadMapping(input_gamepad)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Details about mappings are discussed with SDL_AddGamepadMapping().
+
+  Get the mapping string for this device
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddGamepadMapping
+  sa: SDL_GetGamepadMappingForID
+  sa: SDL_GetGamepadMappingForGUID
+  sa: SDL_SetGamepadMapping
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:2896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2896)
 
@@ -1454,6 +2480,20 @@ Mappings associate controls on a particular device with standard gamepad control
   io\input\sdl\GetGamepadMappingForGUID(input_guid)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the mapping string for this GUID
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickGUIDForID
+  sa: SDL_GetJoystickGUID
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:2874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2874)
 
   Source: [SDL_gamepad.c:2871](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2871) · [SDL_gamepad.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L453)
@@ -1474,6 +2514,20 @@ Mappings associate controls on a particular device with standard gamepad control
   ```lm2
   io\input\sdl\GetGamepadMappingForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepads
+  sa: SDL_GetGamepadMapping
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3186)
 
@@ -1498,6 +2552,15 @@ Mappings associate controls on a particular device with standard gamepad control
   io\input\sdl\GetGamepadMappings(input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:2795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2795)
 
   Source: [SDL_gamepad.h:437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L437) · [SDL_gamepad.h:451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L451)
@@ -1518,6 +2581,17 @@ Mappings associate controls on a particular device with standard gamepad control
   ```lm2
   io\input\sdl\ReloadGamepadMappings()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will generate gamepad events as needed if device mappings change.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2470)
 
@@ -1554,6 +2628,22 @@ Mappings associate controls on a particular device with standard gamepad control
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Details about mappings are discussed with SDL_AddGamepadMapping().
+
+  Set the mapping string for this device
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddGamepadMapping
+  sa: SDL_GetGamepadMapping
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-2914)
 
   Source: [SDL_gamepad.c:2911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L2911) · [SDL_gamepad.h:491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L491)
@@ -1587,6 +2677,35 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   io\input\sdl\AttachVirtualJoystick(input_desc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Apps can create virtual joysticks, that exist without hardware directly
+  backing them, and have program-supplied inputs. Once attached, a virtual
+  joystick looks like any other joystick that SDL can access. These can be
+  used to make other things look like joysticks, or provide pre-recorded
+  input, etc.
+
+  Once attached, the app can send joystick inputs to the new virtual joystick
+  using SDL_SetJoystickVirtualAxis(), etc.
+
+  When no longer needed, the virtual joystick can be removed by calling
+  SDL_DetachVirtualJoystick().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DetachVirtualJoystick
+  sa: SDL_SetJoystickVirtualAxis
+  sa: SDL_SetJoystickVirtualButton
+  sa: SDL_SetJoystickVirtualBall
+  sa: SDL_SetJoystickVirtualHat
+  sa: SDL_SetJoystickVirtualTouchpad
+  sa: SDL_SetJoystickVirtualSensorData
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1478)
 
   Source: [SDL_joystick.h:508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L508) · [SDL_joystick.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L539)
@@ -1607,6 +2726,17 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```lm2
   io\input\sdl\DetachVirtualJoystick(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AttachVirtualJoystick
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1493)
 
@@ -1631,6 +2761,17 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   io\input\sdl\GamepadConnected(input_gamepad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return if the gamepad in question is currently attached to the system,
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4159)
 
   Source: [SDL_gamepad.c:4155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4155) · [SDL_gamepad.h:1056](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1056)
@@ -1650,6 +2791,20 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```lm2
   io\input\sdl\GamepadEventsEnabled()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If gamepad events are disabled, you must call SDL_UpdateGamepads() yourself
+  and check the state of the gamepad when you want gamepad information.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetGamepadEventsEnabled
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4485)
 
@@ -1685,6 +2840,17 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepads
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3055)
 
   Source: [SDL_gamepad.h:511](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L511) · [SDL_gamepad.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L522)
@@ -1704,6 +2870,17 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```lm2
   io\input\sdl\HasJoystick()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoysticks
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-923)
 
@@ -1726,6 +2903,20 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   io\input\sdl\IsGamepad(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return true if the joystick at this device index is a supported gamepad
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoysticks
+  sa: SDL_OpenGamepad
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3228)
 
   Source: [SDL_gamepad.c:3225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3225) · [SDL_gamepad.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L542)
@@ -1745,6 +2936,15 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```lm2
   io\input\sdl\IsJoystickVirtual(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1507)
 
@@ -1769,6 +2969,17 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   io\input\sdl\JoystickConnected(input_joystick)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return if the joystick in question is currently attached to the system,
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1872)
 
   Source: [SDL_joystick.c:1868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1868) · [SDL_joystick.h:974](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L974)
@@ -1789,6 +3000,21 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   io\input\sdl\JoystickEventsEnabled()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If joystick events are disabled, you must call SDL_UpdateJoysticks()
+  yourself and check the state of the joystick when you want joystick
+  information.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetJoystickEventsEnabled
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:2846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2846)
 
   Source: [SDL_joystick.h:1099](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1099) · [SDL_joystick.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1114)
@@ -1806,6 +3032,19 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```lm2
   io\input\sdl\LockJoysticks()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The SDL joystick functions are thread-safe, however you can lock the
+  joysticks while processing to guarantee that the joystick list won't change
+  and joystick and gamepad events will not be delivered.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-657)
 
@@ -1825,6 +3064,16 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   io\input\sdl\UnlockJoysticks()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This should be called from the same thread that called
+  SDL_LockJoysticks().
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-666)
 
   Source: [SDL_joystick.h:191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L191) · [SDL_joystick.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L199)
@@ -1843,6 +3092,21 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   io\input\sdl\UpdateGamepads()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is called automatically by the event loop if events are
+  enabled. Under such circumstances, it will not be necessary to call this
+  function.
+
+  Manually pump for gamepad updates.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3408)
 
   Source: [SDL_gamepad.c:3405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3405) · [SDL_gamepad.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1141)
@@ -1860,6 +3124,18 @@ Has*/EventsEnabled query device presence and event enablement; Update* refreshes
   ```lm2
   io\input\sdl\UpdateJoysticks()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is called automatically by the event loop if any joystick events are
+  enabled.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:2741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2741)
 
@@ -1898,6 +3174,17 @@ Gamepad or joystick is the open device closed by the corresponding function.
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `CloseGamepad`.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenGamepad
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4303)
 
   Source: [SDL_gamepad.h:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1605) · [SDL_gamepad.h:1617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1617)
@@ -1915,6 +3202,19 @@ Gamepad or joystick is the open device closed by the corresponding function.
   ```lm2
   io\input\sdl\CloseJoystick(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Close a joystick previously opened with SDL_OpenJoystick()
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenJoystick
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:2178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2178)
 
@@ -1947,6 +3247,23 @@ An axis, ball or hat value describes the current position of that input control.
   io\input\sdl\GamepadHasAxis(input_gamepad input_axis)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This merely reports whether the gamepad's mapping defined this axis, as
+  that is all the information SDL has about the physical device.
+
+  Return whether a gamepad has a given axis
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GamepadHasButton
+  sa: SDL_GetGamepadAxis
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3417)
 
   Source: [SDL_gamepad.c:3414](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3414) · [SDL_gamepad.h:1230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1230)
@@ -1966,6 +3283,17 @@ An axis, ball or hat value describes the current position of that input control.
   ```lm2
   io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(input_gamepad input_axis)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadAppleSFSymbolsNameForButton
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4535)
 
@@ -1987,6 +3315,32 @@ An axis, ball or hat value describes the current position of that input control.
   io\input\sdl\GetGamepadAxis(input_gamepad input_axis)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The axis indices start at index 0.
+
+  For thumbsticks, the state is a value ranging from -32768 (up/left) to
+  32767 (down/right).
+
+  Triggers range from 0 when released to 32767 when fully pressed, and never
+  return a negative value. Note that this differs from the value reported by
+  the lower-level SDL_GetJoystickAxis(), which normally uses the full range.
+
+  Note that for invalid gamepads or axes, this will return 0. Zero is also a
+  valid value in normal operation; usually it means a centered axis.
+
+  Get the current state of an axis control on a gamepad
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GamepadHasAxis
+  sa: SDL_GetGamepadButton
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3443)
 
   Source: [SDL_gamepad.c:3440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3440) · [SDL_gamepad.h:1249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1249)
@@ -2007,6 +3361,28 @@ An axis, ball or hat value describes the current position of that input control.
   ```lm2
   io\input\sdl\GetGamepadAxisFromString(input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is called internally to translate SDL_Gamepad mapping strings
+  for the underlying joystick device into the consistent SDL_Gamepad mapping.
+  You do not normally need to call this function unless you are parsing
+  SDL_Gamepad mappings in your own code.
+
+  Note specially that "righttrigger" and "lefttrigger" map to
+  `SDL_GAMEPAD_AXIS_RIGHT_TRIGGER` and `SDL_GAMEPAD_AXIS_LEFT_TRIGGER`,
+  respectively.
+
+  convert a string to its enum equivalent
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadStringForAxis
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:1546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1546)
 
@@ -2030,6 +3406,19 @@ An axis, ball or hat value describes the current position of that input control.
   io\input\sdl\GetGamepadStringForAxis(input_axis)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convert an enum to its string equivalent
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadAxisFromString
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1569)
 
   Source: [SDL_gamepad.c:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1566) · [SDL_gamepad.h:1214](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1214)
@@ -2051,6 +3440,29 @@ An axis, ball or hat value describes the current position of that input control.
   io\input\sdl\GetJoystickAxis(input_joystick input_axis)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL makes no promises about what part of the joystick any given axis refers
+  to. Your game should have some sort of configuration UI to let users
+  specify what each axis should be bound to. Alternately, SDL's higher-level
+  Game Controller API makes a great effort to apply order to this lower-level
+  interface, so you know that a specific axis is the "left thumb stick," etc.
+
+  The value returned by SDL_GetJoystickAxis() is a signed integer (-32768 to
+  32767) representing the current position of the axis. It may be necessary
+  to impose certain tolerances on these values to account for jitter.
+
+  Get the current state of an axis control on a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumJoystickAxes
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1747)
 
   Source: [SDL_joystick.c:1744](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1744) · [SDL_joystick.h:1128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1128)
@@ -2070,6 +3482,21 @@ An axis, ball or hat value describes the current position of that input control.
   ```lm2
   io\input\sdl\GetJoystickAxisInitialState(input_joystick input_axis input_state)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The state is a value ranging from -32768 to 32767.
+
+  The axis indices start at index 0.
+
+  Get the initial state of an axis control on a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1770)
 
@@ -2092,6 +3519,24 @@ An axis, ball or hat value describes the current position of that input control.
   io\input\sdl\GetJoystickBall(input_joystick input_ball input_dx input_dy)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Trackballs can only return relative motion since the last call to
+  SDL_GetJoystickBall(), these motion deltas are placed into `dx` and `dy`.
+
+  Most joysticks do not have trackballs.
+
+  Get the ball axis change since the last poll
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumJoystickBalls
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1819)
 
   Source: [SDL_joystick.c:1816](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1816) · [SDL_joystick.h:1172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1172)
@@ -2111,6 +3556,21 @@ An axis, ball or hat value describes the current position of that input control.
   ```lm2
   io\input\sdl\GetJoystickHat(input_joystick input_hat)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned value will be one of the `SDL_HAT_*` values.
+
+  Get the current state of a hat on a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumJoystickHats
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1796)
 
@@ -2132,6 +3592,27 @@ An axis, ball or hat value describes the current position of that input control.
   ```lm2
   io\input\sdl\GetNumJoystickBalls(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Joystick trackballs have only relative motion events associated with them
+  and their state cannot be polled.
+
+  Most joysticks do not have trackballs.
+
+  Get the number of trackballs on a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickBall
+  sa: SDL_GetNumJoystickAxes
+  sa: SDL_GetNumJoystickButtons
+  sa: SDL_GetNumJoystickHats
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1711)
 
@@ -2166,6 +3647,22 @@ An axis, ball or hat value describes the current position of that input control.
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the number of hats on a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickHat
+  sa: SDL_GetNumJoystickAxes
+  sa: SDL_GetNumJoystickBalls
+  sa: SDL_GetNumJoystickButtons
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1693)
 
   Source: [SDL_joystick.c:1690](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1690) · [SDL_joystick.h:1045](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1045)
@@ -2186,6 +3683,31 @@ An axis, ball or hat value describes the current position of that input control.
   ```lm2
   io\input\sdl\SetJoystickVirtualAxis(input_joystick input_axis input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Please note that values set here will not be applied until the next call to
+  SDL_UpdateJoysticks, which can either be called directly, or can be called
+  indirectly through various other SDL APIs, including, but not limited to
+  the following: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  Note that when sending trigger axes, you should scale the value to the full
+  range of Sint16. For example, a trigger at rest would have the value of
+  `SDL_JOYSTICK_AXIS_MIN`.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualButton
+  sa: SDL_SetJoystickVirtualBall
+  sa: SDL_SetJoystickVirtualHat
+  sa: SDL_SetJoystickVirtualTouchpad
+  sa: SDL_SetJoystickVirtualSensorData
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1528)
 
@@ -2208,6 +3730,27 @@ An axis, ball or hat value describes the current position of that input control.
   io\input\sdl\SetJoystickVirtualBall(input_joystick input_ball input_xrel input_yrel)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Please note that values set here will not be applied until the next call to
+  SDL_UpdateJoysticks, which can either be called directly, or can be called
+  indirectly through various other SDL APIs, including, but not limited to
+  the following: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  sa: SDL_SetJoystickVirtualButton
+  sa: SDL_SetJoystickVirtualHat
+  sa: SDL_SetJoystickVirtualTouchpad
+  sa: SDL_SetJoystickVirtualSensorData
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1548)
 
   Source: [SDL_joystick.h:600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L600) · [SDL_joystick.h:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L626)
@@ -2228,6 +3771,27 @@ An axis, ball or hat value describes the current position of that input control.
   ```lm2
   io\input\sdl\SetJoystickVirtualHat(input_joystick input_hat input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Please note that values set here will not be applied until the next call to
+  SDL_UpdateJoysticks, which can either be called directly, or can be called
+  indirectly through various other SDL APIs, including, but not limited to
+  the following: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  sa: SDL_SetJoystickVirtualButton
+  sa: SDL_SetJoystickVirtualBall
+  sa: SDL_SetJoystickVirtualTouchpad
+  sa: SDL_SetJoystickVirtualSensorData
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1588)
 
@@ -2259,6 +3823,22 @@ Functions read button states and associate identifiers with labels.
   io\input\sdl\GamepadHasButton(input_gamepad input_button)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This merely reports whether the gamepad's mapping defined this button, as
+  that is all the information SDL has about the physical device.
+
+  Return whether a gamepad has a given button
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GamepadHasAxis
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3512)
 
   Source: [SDL_gamepad.c:3509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3509) · [SDL_gamepad.h:1313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1313)
@@ -2279,6 +3859,17 @@ Functions read button states and associate identifiers with labels.
   io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(input_gamepad input_button)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadAppleSFSymbolsNameForAxis
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4518)
 
   Source: [SDL_gamepad.h:1619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1619) · [SDL_gamepad.h:1633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1633)
@@ -2298,6 +3889,20 @@ Functions read button states and associate identifiers with labels.
   ```lm2
   io\input\sdl\GetGamepadButton(input_gamepad input_button)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the current state of a button on a gamepad
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GamepadHasButton
+  sa: SDL_GetGamepadAxis
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3538)
 
@@ -2320,6 +3925,22 @@ Functions read button states and associate identifiers with labels.
   io\input\sdl\GetGamepadButtonFromString(input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is called internally to translate SDL_Gamepad mapping strings
+  for the underlying joystick device into the consistent SDL_Gamepad mapping.
+  You do not normally need to call this function unless you are parsing
+  SDL_Gamepad mappings in your own code.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadStringForButton
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1650)
 
   Source: [SDL_gamepad.h:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1277) · [SDL_gamepad.h:1295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1295)
@@ -2340,6 +3961,17 @@ Functions read button states and associate identifiers with labels.
   io\input\sdl\GetGamepadButtonLabel(input_gamepad input_button)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadButtonLabelForType
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3678)
 
   Source: [SDL_gamepad.h:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1362) · [SDL_gamepad.h:1375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1375)
@@ -2359,6 +3991,17 @@ Functions read button states and associate identifiers with labels.
   ```lm2
   io\input\sdl\GetGamepadButtonLabelForType(input_type input_button)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadButtonLabel
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3670)
 
@@ -2382,6 +4025,19 @@ Functions read button states and associate identifiers with labels.
   io\input\sdl\GetGamepadStringForButton(input_button)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convert an enum to its string equivalent
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadButtonFromString
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:1658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1658)
 
   Source: [SDL_gamepad.c:1655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1655) · [SDL_gamepad.h:1297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1297)
@@ -2401,6 +4057,19 @@ Functions read button states and associate identifiers with labels.
   ```lm2
   io\input\sdl\GetJoystickButton(input_joystick input_button)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the current state of a button on a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumJoystickButtons
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1849)
 
@@ -2435,6 +4104,22 @@ Functions read button states and associate identifiers with labels.
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the number of buttons on a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickButton
+  sa: SDL_GetNumJoystickAxes
+  sa: SDL_GetNumJoystickBalls
+  sa: SDL_GetNumJoystickHats
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1729)
 
   Source: [SDL_joystick.c:1726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1726) · [SDL_joystick.h:1063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1063)
@@ -2455,6 +4140,27 @@ Functions read button states and associate identifiers with labels.
   ```lm2
   io\input\sdl\SetJoystickVirtualButton(input_joystick input_button input_down)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Please note that values set here will not be applied until the next call to
+  SDL_UpdateJoysticks, which can either be called directly, or can be called
+  indirectly through various other SDL APIs, including, but not limited to
+  the following: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  sa: SDL_SetJoystickVirtualBall
+  sa: SDL_SetJoystickVirtualHat
+  sa: SDL_SetJoystickVirtualTouchpad
+  sa: SDL_SetJoystickVirtualSensorData
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1568)
 
@@ -2489,6 +4195,19 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   io\input\sdl\GamepadHasSensor(input_gamepad input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadSensorData
+  sa: SDL_GetGamepadSensorDataRate
+  sa: SDL_SetGamepadSensorEnabled
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3778)
 
   Source: [SDL_gamepad.h:1432](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1432) · [SDL_gamepad.h:1447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1447)
@@ -2508,6 +4227,19 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   ```lm2
   io\input\sdl\GamepadSensorEnabled(input_gamepad input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Query whether sensor data reporting is enabled for a gamepad
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetGamepadSensorEnabled
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3880)
 
@@ -2530,6 +4262,20 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   io\input\sdl\GetGamepadSensorData(input_gamepad input_type input_data input_num_values)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The number of values and interpretation of the data is sensor dependent.
+  See the remarks in SDL_SensorType for details for each type of sensor.
+
+  Get the current state of a gamepad sensor.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3932)
 
   Source: [SDL_gamepad.c:3929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3929) · [SDL_gamepad.h:1495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1495)
@@ -2549,6 +4295,17 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   ```lm2
   io\input\sdl\GetGamepadSensorDataRate(input_gamepad input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the data rate of a gamepad sensor.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3905)
 
@@ -2571,6 +4328,17 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   io\input\sdl\GetGamepadTouchpadFinger(input_gamepad input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumGamepadTouchpadFingers
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3736)
 
   Source: [SDL_gamepad.h:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1408) · [SDL_gamepad.h:1430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1430)
@@ -2590,6 +4358,20 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   ```lm2
   io\input\sdl\GetNumGamepadTouchpadFingers(input_gamepad input_touchpad)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the number of supported simultaneous fingers on a touchpad on a gamepad.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadTouchpadFinger
+  sa: SDL_GetNumGamepadTouchpads
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3715)
 
@@ -2623,6 +4405,17 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetNumGamepadTouchpadFingers
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3696)
 
   Source: [SDL_gamepad.h:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1377) · [SDL_gamepad.h:1389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1389)
@@ -2643,6 +4436,27 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   ```lm2
   io\input\sdl\SendJoystickVirtualSensorData(input_joystick input_type input_sensor_timestamp input_data input_num_values)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Please note that values set here will not be applied until the next call to
+  SDL_UpdateJoysticks, which can either be called directly, or can be called
+  indirectly through various other SDL APIs, including, but not limited to
+  the following: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  sa: SDL_SetJoystickVirtualButton
+  sa: SDL_SetJoystickVirtualBall
+  sa: SDL_SetJoystickVirtualHat
+  sa: SDL_SetJoystickVirtualTouchpad
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1628)
 
@@ -2665,6 +4479,20 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   io\input\sdl\SetGamepadSensorEnabled(input_gamepad input_type input_enabled)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set whether data reporting for a gamepad sensor is enabled
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GamepadHasSensor
+  sa: SDL_GamepadSensorEnabled
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3803)
 
   Source: [SDL_gamepad.c:3800](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3800) · [SDL_gamepad.h:1449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1449)
@@ -2685,6 +4513,27 @@ GetGamepadSensorDataRate returns the sensor update frequency in hertz.
   ```lm2
   io\input\sdl\SetJoystickVirtualTouchpad(input_joystick input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Please note that values set here will not be applied until the next call to
+  SDL_UpdateJoysticks, which can either be called directly, or can be called
+  indirectly through various other SDL APIs, including, but not limited to
+  the following: SDL_PollEvent, SDL_PumpEvents, SDL_WaitEventTimeout,
+  SDL_WaitEvent.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetJoystickVirtualAxis
+  sa: SDL_SetJoystickVirtualButton
+  sa: SDL_SetJoystickVirtualBall
+  sa: SDL_SetJoystickVirtualHat
+  sa: SDL_SetJoystickVirtualSensorData
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1608)
 
@@ -2718,6 +4567,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   io\input\sdl\GetGamepadConnectionState(input_gamepad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4132)
 
   Source: [SDL_gamepad.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1020) · [SDL_gamepad.h:1032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1032)
@@ -2739,6 +4597,26 @@ Queries return properties of an existing object, sizes and results of earlier wo
   io\input\sdl\GetGamepadJoystick(input_gamepad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will give you a SDL_Joystick object, which allows you to use
+  the SDL_Joystick functions with a SDL_Gamepad object. This would be useful
+  for getting a joystick's position at any given time, even if it hasn't
+  moved (moving it would produce an event, which would have the axis' value).
+
+  The pointer returned is owned by the SDL_Gamepad. You should not call
+  SDL_CloseJoystick() on it, for example, since doing so will likely cause
+  SDL to crash.
+
+  Get the joystick for this gamepad
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4172)
 
   Source: [SDL_gamepad.c:4169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4169) · [SDL_gamepad.h:1070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1070)
@@ -2759,6 +4637,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
   io\input\sdl\GetGamepadPowerInfo(input_gamepad input_percent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You should never take a battery status as absolute truth. Batteries
+  (especially failing batteries) are delicate hardware, and the values
+  reported here are best estimates based on what that hardware reports. It's
+  not uncommon for older batteries to lose stored power much faster than it
+  reports, or completely drain when reporting it has 20 percent left, etc.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4142)
 
   Source: [SDL_gamepad.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1034) · [SDL_gamepad.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1054)
@@ -2778,6 +4671,18 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   io\input\sdl\GetGamepadSteamHandle(input_gamepad)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns an InputHandle_t for the gamepad that can be used with Steam Input
+  API: https://partner.steamgames.com/doc/api/ISteamInput
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4117)
 
@@ -2813,6 +4718,18 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasGamepad
+  sa: SDL_OpenGamepad
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3075)
 
   Source: [SDL_gamepad.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L524) · [SDL_gamepad.h:540](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L540)
@@ -2835,6 +4752,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   io\input\sdl\GetJoystickConnectionState(input_joystick)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:3708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3708)
 
   Source: [SDL_joystick.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1342) · [SDL_joystick.h:1354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1354)
@@ -2855,6 +4781,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   io\input\sdl\GetJoystickPowerInfo(input_joystick input_percent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You should never take a battery status as absolute truth. Batteries
+  (especially failing batteries) are delicate hardware, and the values
+  reported here are best estimates based on what that hardware reports. It's
+  not uncommon for older batteries to lose stored power much faster than it
+  reports, or completely drain when reporting it has 20 percent left, etc.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:3723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3723)
 
@@ -2877,6 +4818,18 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   io\input\sdl\GetJoysticks(input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasJoystick
+  sa: SDL_OpenJoystick
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-942)
 
@@ -2909,6 +4862,17 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadFirmwareVersion(input_gamepad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the firmware version isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4096)
 
   Source: [SDL_gamepad.h:977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L977) · [SDL_gamepad.h:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L989)
@@ -2930,6 +4894,17 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadFromID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the SDL_Gamepad associated with an instance id.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4190)
 
   Source: [SDL_gamepad.c:4187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4187) · [SDL_gamepad.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L756)
@@ -2949,6 +4924,20 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetGamepadFromPlayerIndex(input_player_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the SDL_Gamepad associated with a player index.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadPlayerIndex
+  sa: SDL_SetGamepadPlayerIndex
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4210)
 
@@ -2971,6 +4960,20 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadGUIDForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GUIDToString
+  sa: SDL_GetGamepads
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3117)
 
   Source: [SDL_gamepad.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L611) · [SDL_gamepad.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L627)
@@ -2991,6 +4994,15 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetGamepadID(input_gamepad)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3956)
 
@@ -3013,6 +5025,17 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadName(input_gamepad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadNameForID
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3981)
 
   Source: [SDL_gamepad.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L834) · [SDL_gamepad.h:848](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L848)
@@ -3033,6 +5056,20 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetGamepadNameForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadName
+  sa: SDL_GetGamepads
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3096)
 
@@ -3055,6 +5092,17 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadPath(input_gamepad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadPathForID
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4001)
 
   Source: [SDL_gamepad.h:850](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L850) · [SDL_gamepad.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L864)
@@ -3076,6 +5124,20 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadPathForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadPath
+  sa: SDL_GetGamepads
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3107)
 
   Source: [SDL_gamepad.h:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L576) · [SDL_gamepad.h:592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L592)
@@ -3095,6 +5157,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetGamepadPlayerIndex(input_gamepad)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For XInput gamepads this returns the XInput user index.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetGamepadPlayerIndex
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4042)
 
@@ -3116,6 +5191,20 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadPlayerIndexForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadPlayerIndex
+  sa: SDL_GetGamepads
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3112)
 
   Source: [SDL_gamepad.h:594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L594) · [SDL_gamepad.h:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L609)
@@ -3135,6 +5224,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetGamepadProduct(input_gamepad)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the product ID isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadProductForID
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4076)
 
@@ -3157,6 +5259,21 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadProductForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened. If the product ID isn't
+  available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadProduct
+  sa: SDL_GetGamepads
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3127)
 
   Source: [SDL_gamepad.h:648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L648) · [SDL_gamepad.h:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L665)
@@ -3176,6 +5293,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetGamepadProductVersion(input_gamepad)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the product version isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadProductVersionForID
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4086)
 
@@ -3213,6 +5343,21 @@ Names, identifiers and properties help select a device and inspect its character
 
   Calling `run` yields a `Uint16` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened. If the product version
+  isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadProductVersion
+  sa: SDL_GetGamepads
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3132)
 
   Source: [SDL_gamepad.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L667) · [SDL_gamepad.h:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L684)
@@ -3234,6 +5379,30 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadProperties(input_gamepad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These properties are shared with the underlying joystick object.
+
+  The following read-only properties are provided by SDL:
+
+  - `SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN`: true if this gamepad has an LED
+  that has adjustable brightness
+  - `SDL_PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN`: true if this gamepad has an LED
+  that has adjustable color
+  - `SDL_PROP_GAMEPAD_CAP_PLAYER_LED_BOOLEAN`: true if this gamepad has a
+  player LED
+  - `SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN`: true if this gamepad has
+  left/right rumble
+  - `SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN`: true if this gamepad has
+  simple trigger rumble
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3966)
 
   Source: [SDL_gamepad.h:785](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L785) · [SDL_gamepad.h:812](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L812)
@@ -3253,6 +5422,17 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetGamepadSerial(input_gamepad)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the serial number of the gamepad, or NULL if it is not available.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4106)
 
@@ -3276,6 +5456,19 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadStringForType(input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  convert an enum to its string equivalent
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadTypeFromString
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1525)
 
   Source: [SDL_gamepad.c:1522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1522) · [SDL_gamepad.h:1174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1174)
@@ -3297,6 +5490,17 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadType(input_gamepad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadTypeForID
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4011)
 
   Source: [SDL_gamepad.h:866](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L866) · [SDL_gamepad.h:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L879)
@@ -3316,6 +5520,21 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetGamepadTypeForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadType
+  sa: SDL_GetGamepads
+  sa: SDL_GetRealGamepadTypeForID
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3137)
 
@@ -3338,6 +5557,24 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadTypeFromString(input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is called internally to translate SDL_Gamepad mapping strings
+  for the underlying joystick device into the consistent SDL_Gamepad mapping.
+  You do not normally need to call this function unless you are parsing
+  SDL_Gamepad mappings in your own code.
+
+  convert a string to its enum equivalent
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadStringForType
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-1502)
 
   Source: [SDL_gamepad.c:1499](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L1499) · [SDL_gamepad.h:1154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1154)
@@ -3357,6 +5594,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetGamepadVendor(input_gamepad)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the vendor ID isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadVendorForID
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4066)
 
@@ -3379,6 +5629,21 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetGamepadVendorForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened. If the vendor ID isn't
+  available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadVendor
+  sa: SDL_GetGamepads
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3122)
 
   Source: [SDL_gamepad.h:629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L629) · [SDL_gamepad.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L646)
@@ -3399,6 +5664,17 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickFirmwareVersion(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the firmware version isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3638)
 
@@ -3421,6 +5697,17 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickFromID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the SDL_Joystick associated with an instance id.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1908)
 
   Source: [SDL_joystick.c:1905](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1905) · [SDL_joystick.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L397)
@@ -3441,6 +5728,20 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickFromPlayerIndex(input_player_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the SDL_Joystick associated with a player index.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickPlayerIndex
+  sa: SDL_SetJoystickPlayerIndex
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1925)
 
@@ -3464,6 +5765,20 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickGUID(input_joystick)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function requires an open joystick.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickGUIDForID
+  sa: SDL_GUIDToString
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:3566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3566)
 
   Source: [SDL_joystick.h:842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L842) · [SDL_joystick.h:859](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L859)
@@ -3485,6 +5800,22 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickGUIDForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any joysticks are opened.
+
+  return the guid for this index
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickGUID
+  sa: SDL_GUIDToString
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:3488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3488)
 
   Source: [SDL_joystick.c:3487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L3487) · [SDL_joystick.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L285)
@@ -3502,6 +5833,17 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickGUIDInfo(input_guid input_vendor input_product input_version input_crc16)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickGUIDForID
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:2860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2860)
 
@@ -3524,6 +5866,17 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickID(input_joystick)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the instance id for this opened joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1890)
 
   Source: [SDL_joystick.c:1887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1887) · [SDL_joystick.h:987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L987)
@@ -3544,6 +5897,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickName(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the friendly name of this joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickNameForID
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1965)
 
@@ -3566,6 +5932,20 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickNameForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any joysticks are opened.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickName
+  sa: SDL_GetJoysticks
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1040)
 
   Source: [SDL_joystick.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L232) · [SDL_joystick.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L248)
@@ -3586,6 +5966,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickPath(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the implementation dependent path of this joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickPathForID
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1989)
 
@@ -3608,6 +6001,22 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickPathForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any joysticks are opened.
+
+  Get the implementation dependent path of a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickPath
+  sa: SDL_GetJoysticks
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1054)
 
   Source: [SDL_joystick.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1051) · [SDL_joystick.h:250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L250)
@@ -3627,6 +6036,22 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickPlayerIndex(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  For XInput controllers this returns the XInput user index. Many joysticks
+  will not be able to supply this information.
+
+  Get the player index of an opened joystick, or -1 if it's not available
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetJoystickPlayerIndex
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:2012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2012)
 
@@ -3648,6 +6073,22 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickPlayerIndexForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any joysticks are opened.
+
+  Get the player index of a joystick, or -1 if it's not available
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickPlayerIndex
+  sa: SDL_GetJoysticks
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1075)
 
   Source: [SDL_joystick.c:1072](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_joystick.c#L1072) · [SDL_joystick.h:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L268)
@@ -3667,6 +6108,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickProduct(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the product ID isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickProductForID
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:3606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3606)
 
@@ -3689,6 +6143,21 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickProductForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any joysticks are opened. If the product ID isn't
+  available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickProduct
+  sa: SDL_GetJoysticks
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:3524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3524)
 
   Source: [SDL_joystick.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L322) · [SDL_joystick.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L339)
@@ -3708,6 +6177,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickProductVersion(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the product version isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickProductVersionForID
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:3629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3629)
 
@@ -3730,6 +6212,21 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickProductVersionForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any joysticks are opened. If the product version
+  isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickProductVersion
+  sa: SDL_GetJoysticks
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:3543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3543)
 
   Source: [SDL_joystick.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L341) · [SDL_joystick.h:358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L358)
@@ -3750,6 +6247,30 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickProperties(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The following read-only properties are provided by SDL:
+
+  - `SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN`: true if this joystick has an
+  LED that has adjustable brightness
+  - `SDL_PROP_JOYSTICK_CAP_RGB_LED_BOOLEAN`: true if this joystick has an LED
+  that has adjustable color
+  - `SDL_PROP_JOYSTICK_CAP_PLAYER_LED_BOOLEAN`: true if this joystick has a
+  player LED
+  - `SDL_PROP_JOYSTICK_CAP_RUMBLE_BOOLEAN`: true if this joystick has
+  left/right rumble
+  - `SDL_PROP_JOYSTICK_CAP_TRIGGER_RUMBLE_BOOLEAN`: true if this joystick has
+  simple trigger rumble
+
+  Get the properties associated with a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1944)
 
@@ -3772,6 +6293,17 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickSerial(input_joystick)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the serial number of the joystick, or NULL if it is not available.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3653)
 
   Source: [SDL_joystick.h:924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L924) · [SDL_joystick.h:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L937)
@@ -3791,6 +6323,17 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickType(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickTypeForID
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:3668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3668)
 
@@ -3814,6 +6357,20 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickTypeForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any joysticks are opened.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickType
+  sa: SDL_GetJoysticks
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3552)
 
   Source: [SDL_joystick.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L360) · [SDL_joystick.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L377)
@@ -3833,6 +6390,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetJoystickVendor(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the vendor ID isn't available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickVendorForID
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:3583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3583)
 
@@ -3855,6 +6425,21 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetJoystickVendorForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any joysticks are opened. If the vendor ID isn't
+  available this function returns 0.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickVendor
+  sa: SDL_GetJoysticks
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-3505)
 
   Source: [SDL_joystick.h:303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L303) · [SDL_joystick.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L320)
@@ -3875,6 +6460,26 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetNumJoystickAxes(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Often, the directional pad on a game controller will either look like 4
+  separate buttons or a POV hat, and not axes, but all of this is up to the
+  device and platform.
+
+  Get the number of multi-dimensional axis controls on a joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickAxis
+  sa: SDL_GetNumJoystickBalls
+  sa: SDL_GetNumJoystickButtons
+  sa: SDL_GetNumJoystickHats
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1675)
 
@@ -3897,6 +6502,17 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\GetRealGamepadType(input_gamepad)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRealGamepadTypeForID
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4032)
 
   Source: [SDL_gamepad.h:881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L881) · [SDL_gamepad.h:894](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L894)
@@ -3916,6 +6532,21 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\GetRealGamepadTypeForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any gamepads are opened.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadTypeForID
+  sa: SDL_GetGamepads
+  sa: SDL_GetRealGamepadType
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:3167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3167)
 
@@ -3938,6 +6569,19 @@ Names, identifiers and properties help select a device and inspect its character
   io\input\sdl\SetGamepadPlayerIndex(input_gamepad input_player_index)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the player index of an opened gamepad
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGamepadPlayerIndex
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4055)
 
   Source: [SDL_gamepad.c:4052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L4052) · [SDL_gamepad.h:912](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L912)
@@ -3958,6 +6602,19 @@ Names, identifiers and properties help select a device and inspect its character
   ```lm2
   io\input\sdl\SetJoystickPlayerIndex(input_joystick input_player_index)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the player index of an opened joystick
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetJoystickPlayerIndex
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2030)
 
@@ -4004,6 +6661,15 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenHapticFromJoystick
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-303)
 
   Source: [SDL_haptic.h:1080](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1080) · [SDL_haptic.h:1090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1090)
@@ -4024,6 +6690,24 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\OpenHapticFromJoystick(input_joystick)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must still close the haptic device separately. It will not be closed
+  with the joystick.
+
+  When opened from a joystick you should first close the haptic device before
+  closing the joystick device. If not, on some implementations the haptic
+  device will also get unallocated and you'll be unable to use force feedback
+  on that device.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseHaptic
+  sa: SDL_IsJoystickHaptic
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-324)
 
@@ -4046,6 +6730,21 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\RumbleGamepad(input_gamepad input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each call to this function cancels any previous rumble effect, and calling
+  it with 0 intensity stops any rumbling.
+
+  This function requires you to process SDL events or call
+  SDL_UpdateJoysticks() to update rumble state.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4263)
 
   Source: [SDL_gamepad.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1514) · [SDL_gamepad.h:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1536)
@@ -4067,6 +6766,27 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\RumbleGamepadTriggers(input_gamepad input_left_rumble input_right_rumble input_duration_ms)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each call to this function cancels any previous trigger rumble effect, and
+  calling it with 0 intensity stops any rumbling.
+
+  Note that this is rumbling of the _triggers_ and not the gamepad as a
+  whole. This is currently only supported on Xbox One gamepads. If you want
+  the (more common) whole-gamepad rumble, use SDL_RumbleGamepad() instead.
+
+  This function requires you to process SDL events or call
+  SDL_UpdateJoysticks() to update rumble state.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RumbleGamepad
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4273)
 
   Source: [SDL_gamepad.h:1538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1538) · [SDL_gamepad.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1566)
@@ -4086,6 +6806,21 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\RumbleJoystick(input_joystick input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each call to this function cancels any previous rumble effect, and calling
+  it with 0 intensity stops any rumbling.
+
+  This function requires you to process SDL events or call
+  SDL_UpdateJoysticks() to update rumble state.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2045)
 
@@ -4108,6 +6843,28 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\RumbleJoystickTriggers(input_joystick input_left_rumble input_right_rumble input_duration_ms)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Each call to this function cancels any previous trigger rumble effect, and
+  calling it with 0 intensity stops any rumbling.
+
+  Note that this is rumbling of the _triggers_ and not the game controller as
+  a whole. This is currently only supported on Xbox One controllers. If you
+  want the (more common) whole-controller rumble, use SDL_RumbleJoystick()
+  instead.
+
+  This function requires you to process SDL events or call
+  SDL_UpdateJoysticks() to update rumble state.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RumbleJoystick
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2089)
 
   Source: [SDL_joystick.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1261) · [SDL_joystick.h:1290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1290)
@@ -4128,6 +6885,15 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\SendGamepadEffect(input_gamepad input_data input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gamepad.c:4293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4293)
 
@@ -4150,6 +6916,15 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\SendJoystickEffect(input_joystick input_data input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_joystick.c:2160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2160)
 
   Source: [SDL_joystick.h:1314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1314) · [SDL_joystick.h:1327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_joystick.h#L1327)
@@ -4171,6 +6946,21 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\SetGamepadLED(input_gamepad input_red input_green input_blue)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  An example of a joystick LED is the light on the back of a PlayStation 4's
+  DualShock 4 controller.
+
+  For gamepads with a single color LED, the maximum of the RGB values will be
+  used as the LED brightness.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4283)
 
   Source: [SDL_gamepad.h:1568](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1568) · [SDL_gamepad.h:1588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1588)
@@ -4191,6 +6981,21 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\SetJoystickLED(input_joystick input_red input_green input_blue)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  An example of a joystick LED is the light on the back of a PlayStation 4's
+  DualShock 4 controller.
+
+  For joysticks with a single color LED, the maximum of the RGB values will
+  be used as the LED brightness.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2129)
 
@@ -4231,6 +7036,22 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open a gamepad for use
+
+  This function returns a gamepad identifier, or NULL if an error occurred.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseGamepad
+  sa: SDL_IsGamepad
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-3326)
 
   Source: [SDL_gamepad.c:3321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/joystick/SDL_gamepad.c#L3321) · [SDL_gamepad.h:740](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L740)
@@ -4251,6 +7072,26 @@ Instance_id is the device SDL_JoystickID; Open returns an open gamepad or joysti
   ```lm2
   io\input\sdl\OpenJoystick(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The joystick subsystem must be initialized before a joystick can be opened
+  for use.
+
+  Open a joystick for use - the index passed as an argument refers to
+  the N'th joystick on the system.  This index is the value which will
+  identify this joystick in future joystick events.
+
+  This function returns a joystick identifier, or NULL if an error occurred.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseJoystick
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-1330)
 
@@ -4289,6 +7130,21 @@ Enabled switches gamepad or joystick events on or off.
 
   The next pass skips the call. Set the flag again when the settings change.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If gamepad events are disabled, you must call SDL_UpdateGamepads() yourself
+  and check the state of the gamepad when you want gamepad information.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GamepadEventsEnabled
+  sa: SDL_UpdateGamepads
+
+  </details>
+
   **C implementation:** [SDL_gamepad.c:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_gamepad.c&lang=en#line-4476)
 
   Source: [SDL_gamepad.h:1092](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1092) · [SDL_gamepad.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gamepad.h#L1107)
@@ -4306,6 +7162,22 @@ Enabled switches gamepad or joystick events on or off.
   ```lm2
   io\input\sdl\SetJoystickEventsEnabled(input_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If joystick events are disabled, you must call SDL_UpdateJoysticks()
+  yourself and check the state of the joystick when you want joystick
+  information.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_JoystickEventsEnabled
+  sa: SDL_UpdateJoysticks
+
+  </details>
 
   **C implementation:** [SDL_joystick.c:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fjoystick%2FSDL_joystick.c&lang=en#line-2837)
 
@@ -4354,6 +7226,18 @@ A touch contact or pen has an identifier and coordinates; additional properties 
 
   Calling `run` yields a `SDL_PenDeviceType` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Many platforms do not supply this information, so an app must always be
+  prepared to get an SDL_PEN_DEVICE_TYPE_UNKNOWN result.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
+
   **C implementation:** [SDL_pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_pen.c&lang=en#line-231)
 
   Source: [SDL_pen.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L175) · [SDL_pen.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pen.h#L189)
@@ -4375,6 +7259,13 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   io\input\sdl\GetTouchDeviceName(input_touchID)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_touch.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-148)
 
   Source: [SDL_touch.h:142](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L142) · [SDL_touch.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L151)
@@ -4394,6 +7285,13 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   ```lm2
   io\input\sdl\GetTouchDeviceType(input_touchID)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_touch.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-164)
 
@@ -4416,6 +7314,17 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   ```lm2
   io\input\sdl\GetTouchDevices(input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On some platforms SDL first sees the touch device if it was actually used.
+  Therefore the returned list might be empty, although devices are available.
+  After using all devices at least once the number will be correct.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_touch.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-86)
 
@@ -4440,6 +7349,13 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   io\input\sdl\GetTouchFingers(input_touchID input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_touch.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_touch.c&lang=en#line-204)
 
   Source: [SDL_touch.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L163) · [SDL_touch.h:176](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_touch.h#L176)
@@ -4460,6 +7376,27 @@ A touch contact or pen has an identifier and coordinates; additional properties 
   ```lm2
   io\input\sdl\OpenHaptic(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The index passed as an argument refers to the N'th haptic device on this
+  system.
+
+  When opening a haptic device, its gain will be set to maximum and
+  autocenter will be disabled. To modify these values use SDL_SetHapticGain()
+  and SDL_SetHapticAutocenter().
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CloseHaptic
+  sa: SDL_GetHaptics
+  sa: SDL_OpenHapticFromJoystick
+  sa: SDL_OpenHapticFromMouse
+  sa: SDL_SetHapticAutocenter
+  sa: SDL_SetHapticGain
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-190)
 
@@ -4494,6 +7431,15 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\CloseHaptic(input_haptic)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenHaptic
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-419)
 
   Source: [SDL_haptic.h:1114](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1114) · [SDL_haptic.h:1123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1123)
@@ -4515,6 +7461,17 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\CreateHapticEffect(input_haptic input_effect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_DestroyHapticEffect
+  sa: SDL_RunHapticEffect
+  sa: SDL_UpdateHapticEffect
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-525)
 
   Source: [SDL_haptic.h:1201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1201) · [SDL_haptic.h:1216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1216)
@@ -4532,6 +7489,18 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\DestroyHapticEffect(input_haptic input_effect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will stop the effect if it's running. Effects are automatically
+  destroyed when the device is closed.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateHapticEffect
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-653)
 
@@ -4554,6 +7523,17 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\GetHapticEffectStatus(input_haptic input_effect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Device must support the SDL_HAPTIC_STATUS feature.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetHapticFeatures
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-676)
 
   Source: [SDL_haptic.h:1294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1294) · [SDL_haptic.h:1308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1308)
@@ -4574,6 +7554,16 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\GetHapticFeatures(input_haptic)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HapticEffectSupported
+  sa: SDL_GetMaxHapticEffects
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-497)
 
@@ -4596,6 +7586,13 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\GetHapticFromID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-255)
 
   Source: [SDL_haptic.h:1020](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1020) · [SDL_haptic.h:1029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1029)
@@ -4616,6 +7613,13 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\GetHapticID(input_haptic)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-267)
 
@@ -4639,6 +7643,15 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\GetHapticName(input_haptic)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetHapticNameForID
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-274)
 
   Source: [SDL_haptic.h:1042](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1042) · [SDL_haptic.h:1054](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1054)
@@ -4660,6 +7673,18 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\GetHapticNameForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any haptic devices are opened.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetHapticName
+  sa: SDL_OpenHaptic
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-179)
 
@@ -4683,6 +7708,15 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\GetHaptics(input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_OpenHaptic
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-150)
 
   Source: [SDL_haptic.h:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L962) · [SDL_haptic.h:975](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L975)
@@ -4704,6 +7738,20 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\GetMaxHapticEffects(input_haptic)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On some platforms this isn't fully supported, and therefore is an
+  approximation. Always check to see if your created effect was actually
+  created and do not rely solely on SDL_GetMaxHapticEffects().
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetMaxHapticEffectsPlaying
+  sa: SDL_GetHapticFeatures
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-483)
 
   Source: [SDL_haptic.h:1125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1125) · [SDL_haptic.h:1141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1141)
@@ -4724,6 +7772,18 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\GetMaxHapticEffectsPlaying(input_haptic)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is not supported on all platforms, but will always return a value.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetMaxHapticEffects
+  sa: SDL_GetHapticFeatures
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-490)
 
@@ -4759,6 +7819,16 @@ The device receives vibration, haptic-effect or light-indicator settings.
 
   A result of 0 or 1 means too few axes. A result of −1 means the query failed and the axis count is unknown.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The number of haptic axes might be useful if working with the
+  SDL_HapticDirection effect.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-504)
 
   Source: [SDL_haptic.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1173) · [SDL_haptic.h:1185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1185)
@@ -4779,6 +7849,16 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\HapticEffectSupported(input_haptic input_effect)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateHapticEffect
+  sa: SDL_GetHapticFeatures
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-511)
 
   Source: [SDL_haptic.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1187) · [SDL_haptic.h:1199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1199)
@@ -4798,6 +7878,15 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\HapticRumbleSupported(input_haptic)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_InitHapticRumble
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-809)
 
@@ -4820,6 +7909,17 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\InitHapticRumble(input_haptic)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PlayHapticRumble
+  sa: SDL_StopHapticRumble
+  sa: SDL_HapticRumbleSupported
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-817)
 
   Source: [SDL_haptic.h:1411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1411) · [SDL_haptic.h:1424](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1424)
@@ -4840,6 +7940,21 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\PauseHaptic(input_haptic)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Device must support the `SDL_HAPTIC_PAUSE` feature. Call SDL_ResumeHaptic()
+  to resume playback.
+
+  Do not modify the effects nor add new ones while the device is paused. That
+  can cause all sorts of weird errors.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ResumeHaptic
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-762)
 
@@ -4862,6 +7977,16 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\PlayHapticRumble(input_haptic input_strength input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_InitHapticRumble
+  sa: SDL_StopHapticRumble
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-853)
 
   Source: [SDL_haptic.h:1426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1426) · [SDL_haptic.h:1440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1440)
@@ -4882,6 +8007,17 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\ResumeHaptic(input_haptic)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call to unpause after SDL_PauseHaptic().
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PauseHaptic
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-779)
 
@@ -4904,6 +8040,23 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\RunHapticEffect(input_haptic input_effect input_iterations)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To repeat the effect over and over indefinitely, set `iterations` to
+  `SDL_HAPTIC_INFINITY`. (Repeats the envelope - attack and fade.) To make
+  one instance of the effect last indefinitely (so the effect does not fade),
+  set the effect's `length` in its structure/union to `SDL_HAPTIC_INFINITY`
+  instead.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetHapticEffectStatus
+  sa: SDL_StopHapticEffect
+  sa: SDL_StopHapticEffects
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-609)
 
   Source: [SDL_haptic.h:1240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1240) · [SDL_haptic.h:1262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1262)
@@ -4924,6 +8077,20 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\SetHapticAutocenter(input_haptic input_autocenter)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Autocenter should be between 0 and 100. Setting it to 0 will disable
+  autocentering.
+
+  Device must support the SDL_HAPTIC_AUTOCENTER feature.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetHapticFeatures
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-741)
 
@@ -4946,6 +8113,22 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\SetHapticGain(input_haptic input_gain)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Device must support the SDL_HAPTIC_GAIN feature.
+
+  The user may specify the maximum gain by setting the environment variable
+  `SDL_HAPTIC_GAIN_MAX` which should be between 0 and 100. All calls to
+  SDL_SetHapticGain() will scale linearly using `SDL_HAPTIC_GAIN_MAX` as the
+  maximum.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetHapticFeatures
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-699)
 
   Source: [SDL_haptic.h:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1310) · [SDL_haptic.h:1330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1330)
@@ -4966,6 +8149,16 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\StopHapticEffect(input_haptic input_effect)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RunHapticEffect
+  sa: SDL_StopHapticEffects
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-631)
 
@@ -4988,6 +8181,16 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\StopHapticEffects(input_haptic)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RunHapticEffect
+  sa: SDL_StopHapticEffect
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-796)
 
   Source: [SDL_haptic.h:1385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1385) · [SDL_haptic.h:1397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1397)
@@ -5009,6 +8212,15 @@ The device receives vibration, haptic-effect or light-indicator settings.
   io\input\sdl\StopHapticRumble(input_haptic)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PlayHapticRumble
+
+  </details>
+
   **C implementation:** [SDL_haptic.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-890)
 
   Source: [SDL_haptic.h:1442](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1442) · [SDL_haptic.h:1453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_haptic.h#L1453)
@@ -5029,6 +8241,21 @@ The device receives vibration, haptic-effect or light-indicator settings.
   ```lm2
   io\input\sdl\UpdateHapticEffect(input_haptic input_effect input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Can be used dynamically, although behavior when dynamically changing
+  direction may be strange. Specifically the effect may re-upload itself and
+  start playing from the start. You also cannot change the type either when
+  running SDL_UpdateHapticEffect().
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateHapticEffect
+  sa: SDL_RunHapticEffect
+
+  </details>
 
   **C implementation:** [SDL_haptic.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhaptic%2FSDL_haptic.c&lang=en#line-576)
 
@@ -5068,6 +8295,33 @@ The following methods operate on the selected family’s state and data.
   io\input\sdl\AddEventWatch(input_filter input_userdata)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `filter` will be called when an event happens, and its return value is
+  ignored.
+
+  **WARNING**: Be very careful of what you do in the event filter function,
+  as it may run in a different thread!
+
+  If the quit event is generated by a signal (e.g. SIGINT), it will bypass
+  the internal queue and be delivered to the watch callback immediately, and
+  arrive at the next event poll.
+
+  Note: the callback is called for events posted by the user through
+  SDL_PushEvent(), but not for disabled events, nor for events by a filter
+  callback set with SDL_SetEventFilter(), nor for events posted by the user
+  through SDL_PeepEvents().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_RemoveEventWatch
+  sa: SDL_SetEventFilter
+
+  </details>
+
   **C implementation:** [SDL_events.c:1868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1868)
 
   Source: [SDL_events.h:1484](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1484) · [SDL_events.h:1514](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1514)
@@ -5088,6 +8342,17 @@ The following methods operate on the selected family’s state and data.
   io\input\sdl\EventEnabled(input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetEventEnabled
+
+  </details>
+
   **C implementation:** [SDL_events.c:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1953)
 
   Source: [SDL_events.h:1567](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1567) · [SDL_events.h:1579](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1579)
@@ -5105,6 +8370,22 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\input\sdl\FilterEvents(input_filter input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See SDL_SetEventFilter() for more information. Unlike SDL_SetEventFilter(),
+  this function does not change the filter permanently, it only uses the
+  supplied filter until this function returns.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetEventFilter
+  sa: SDL_SetEventFilter
+
+  </details>
 
   **C implementation:** [SDL_events.c:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1878)
 
@@ -5124,6 +8405,32 @@ The following methods operate on the selected family’s state and data.
   io\input\sdl\FlushEvent(input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will unconditionally remove any events from the queue that match
+  `type`. If you need to remove a range of event types, use SDL_FlushEvents()
+  instead.
+
+  It's also normal to just ignore events you don't care about in your event
+  loop without calling this function.
+
+  This function only affects currently queued events. If you want to make
+  sure that all pending OS events are flushed, you can call SDL_PumpEvents()
+  on the main thread immediately before the flush call.
+
+  If you have user events with custom data that needs to be freed, you should
+  use SDL_PeepEvents() to remove and clean up those events before calling
+  this function.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_FlushEvents
+
+  </details>
+
   **C implementation:** [SDL_events.c:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1250)
 
   Source: [SDL_events.h:1206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1206) · [SDL_events.h:1232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1232)
@@ -5141,6 +8448,28 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\input\sdl\FlushEvents(input_minType input_maxType)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will unconditionally remove any events from the queue that are in the
+  range of `minType` to `maxType`, inclusive. If you need to remove a single
+  event type, use SDL_FlushEvent() instead.
+
+  It's also normal to just ignore events you don't care about in your event
+  loop without calling this function.
+
+  This function only affects currently queued events. If you want to make
+  sure that all pending OS events are flushed, you can call SDL_PumpEvents()
+  on the main thread immediately before the flush call.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_FlushEvent
+
+  </details>
 
   **C implementation:** [SDL_events.c:1255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1255)
 
@@ -5177,6 +8506,20 @@ The following methods operate on the selected family’s state and data.
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you need to check for a range of event types, use SDL_HasEvents()
+  instead.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasEvents
+
+  </details>
+
   **C implementation:** [SDL_events.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1224)
 
   Source: [SDL_events.h:1167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1167) · [SDL_events.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1183)
@@ -5197,6 +8540,19 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\input\sdl\HasEvents(input_minType input_maxType)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you need to check for a single event type, use SDL_HasEvent() instead.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_HasEvents
+
+  </details>
 
   **C implementation:** [SDL_events.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1229)
 
@@ -5219,6 +8575,36 @@ The following methods operate on the selected family’s state and data.
   io\input\sdl\PeepEvents(input_events input_numevents input_action input_minType input_maxType)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `action` may be any of the following:
+
+  - `SDL_ADDEVENT`: up to `numevents` events will be added to the back of the
+  event queue.
+  - `SDL_PEEKEVENT`: `numevents` events at the front of the event queue,
+  within the specified minimum and maximum type, will be returned to the
+  caller and will _not_ be removed from the queue. If you pass NULL for
+  `events`, then `numevents` is ignored and the total number of matching
+  events will be returned.
+  - `SDL_GETEVENT`: up to `numevents` events at the front of the event queue,
+  within the specified minimum and maximum type, will be returned to the
+  caller and will be removed from the queue.
+
+  You may have to call SDL_PumpEvents() before calling this function.
+  Otherwise, the events may not be ready to be filtered when you call
+  SDL_PeepEvents().
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  sa: SDL_PumpEvents
+  sa: SDL_PushEvent
+
+  </details>
+
   **C implementation:** [SDL_events.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1218)
 
   Source: [SDL_events.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1122) · [SDL_events.h:1164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1164)
@@ -5239,6 +8625,55 @@ The following methods operate on the selected family’s state and data.
   io\input\sdl\PollEvent(input_event)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `event` is not NULL, the next event is removed from the queue and stored
+  in the SDL_Event structure pointed to by `event`.
+
+  If `event` is NULL, it simply returns true if there is an event in the
+  queue, but will not remove it from the queue.
+
+  As this function may implicitly call SDL_PumpEvents(), you can only call
+  this function in the thread that initialized the video subsystem.
+
+  SDL_PollEvent() is the favored way of receiving system events since it can
+  be done from the main loop and does not suspend the main loop while waiting
+  on an event to be posted.
+
+  The common practice is to fully process the event queue once every frame,
+  usually as a first step before updating the game's state:
+
+  ```c
+  while (game_is_still_running) {
+  SDL_Event event;
+  while (SDL_PollEvent(&event)) {  // poll until all events are handled!
+  // decide what to do with this event.
+  }
+
+  // update game state, draw the current frame
+  }
+  ```
+
+  Note that Windows (and possibly other platforms) has a quirk about how it
+  handles events while dragging/resizing a window, which can cause this
+  function to block for significant amounts of time. Technical explanations
+  and solutions are discussed on the wiki:
+
+  https://wiki.libsdl.org/SDL3/AppFreezeDuringDrag
+
+  Public functions
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PushEvent
+  sa: SDL_WaitEvent
+  sa: SDL_WaitEventTimeout
+
+  </details>
+
   **C implementation:** [SDL_events.c:1550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1550)
 
   Source: [SDL_events.c:1548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/events/SDL_events.c#L1548) · [SDL_events.h:1261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1261)
@@ -5256,6 +8691,28 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\input\sdl\PumpEvents()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function updates the event queue and internal input device state.
+
+  SDL_PumpEvents() gathers all the pending input information from devices and
+  places it in the event queue. Without calls to SDL_PumpEvents() no events
+  would ever be placed on the queue. Often the need for calls to
+  SDL_PumpEvents() is hidden from the user since SDL_PollEvent() and
+  SDL_WaitEvent() implicitly call SDL_PumpEvents(). However, if you are not
+  polling or waiting for events (e.g. you are filtering them), then you must
+  call SDL_PumpEvents() to force an event queue update.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  sa: SDL_WaitEvent
+
+  </details>
 
   **C implementation:** [SDL_events.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1543)
 
@@ -5279,6 +8736,35 @@ The following methods operate on the selected family’s state and data.
   io\input\sdl\PushEvent(input_event)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The event queue can actually be used as a two way communication channel.
+  Not only can events be read from the queue, but the user can also push
+  their own events onto it. `event` is a pointer to the event structure you
+  wish to push onto the queue. The event is copied into the queue, and the
+  caller may dispose of the memory pointed to after SDL_PushEvent() returns.
+
+  Note: Pushing device input events onto the queue doesn't modify the state
+  of the device within SDL.
+
+  Note: Events pushed onto the queue with SDL_PushEvent() get passed through
+  the event filter but events added with SDL_PeepEvents() do not.
+
+  For pushing application-specific events, please use SDL_RegisterEvents() to
+  get an event type that does not conflict with other code that also wants
+  its own custom event types.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PeepEvents
+  sa: SDL_PollEvent
+  sa: SDL_RegisterEvents
+
+  </details>
+
   **C implementation:** [SDL_events.c:1806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1806)
 
   Source: [SDL_events.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1366) · [SDL_events.h:1398](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1398)
@@ -5300,6 +8786,17 @@ The following methods operate on the selected family’s state and data.
   io\input\sdl\RegisterEvents(input_numevents)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PushEvent
+
+  </details>
+
   **C implementation:** [SDL_events.c:1966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1966)
 
   Source: [SDL_events.h:1581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1581) · [SDL_events.h:1595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1595)
@@ -5317,6 +8814,20 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\input\sdl\RemoveEventWatch(input_filter input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function takes the same input as SDL_AddEventWatch() to identify and
+  delete the corresponding callback.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddEventWatch
+
+  </details>
 
   **C implementation:** [SDL_events.c:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1873)
 
@@ -5339,6 +8850,25 @@ The following methods operate on the selected family’s state and data.
   io\input\sdl\WaitEvent(input_event)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `event` is not NULL, the next event is removed from the queue and stored
+  in the SDL_Event structure pointed to by `event`.
+
+  As this function may implicitly call SDL_PumpEvents(), you can only call
+  this function in the thread that initialized the video subsystem.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  sa: SDL_PushEvent
+  sa: SDL_WaitEventTimeout
+
+  </details>
+
   **C implementation:** [SDL_events.c:1663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1663)
 
   Source: [SDL_events.h:1312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1312) · [SDL_events.h:1334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1334)
@@ -5359,6 +8889,28 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   io\input\sdl\WaitEventTimeout(input_event input_timeoutMS)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `event` is not NULL, the next event is removed from the queue and stored
+  in the SDL_Event structure pointed to by `event`.
+
+  As this function may implicitly call SDL_PumpEvents(), you can only call
+  this function in the thread that initialized the video subsystem.
+
+  The timeout is not guaranteed, the actual wait time could be longer due to
+  system scheduling.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  sa: SDL_PushEvent
+  sa: SDL_WaitEvent
+
+  </details>
 
   **C implementation:** [SDL_events.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1668)
 
@@ -5389,6 +8941,32 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   io\input\sdl\GetEventDescription(input_event input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will fill `buf` with a null-terminated string that might look
+  something like this:
+
+  ```
+  SDL_EVENT_MOUSE_MOTION (timestamp=1140256324 windowid=2 which=0 state=0 x=492.99 y=139.09 xrel=52 yrel=6)
+  ```
+
+  The exact format of the string is not guaranteed; it is intended for
+  logging purposes, to be read by a human, and not parsed by a computer.
+
+  The returned value follows the same rules as SDL_snprintf(): `buf` will
+  always be NULL-terminated (unless `buflen` is zero), and will be truncated
+  if `buflen` is too small. The return code is the number of bytes needed for
+  the complete string, not counting the NULL-terminator, whether the string
+  was truncated or not. Unlike SDL_snprintf(), though, this function never
+  returns -1.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
 
   **C implementation:** [SDL_events.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-447)
 
@@ -5424,6 +9002,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function can be used to "chain" filters, by saving the existing filter
+  before replacing it with a function that will call that saved filter.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetEventFilter
+
+  </details>
+
   **C implementation:** [SDL_events.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1849)
 
   Source: [SDL_events.h:1465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1465) · [SDL_events.h:1482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1482)
@@ -5443,6 +9035,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   io\input\sdl\GetWindowFromEvent(input_event)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_PollEvent
+  sa: SDL_WaitEvent
+  sa: SDL_WaitEventTimeout
+
+  </details>
 
   **C implementation:** [SDL_categories.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_categories.c&lang=en#line-192)
 
@@ -5484,6 +9089,17 @@ Settings control subsequent work; a callback connects an event to an application
 
   The next pass skips the call. Set the flag again when the settings change.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_EventEnabled
+
+  </details>
+
   **C implementation:** [SDL_events.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1893)
 
   Source: [SDL_events.h:1553](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1553) · [SDL_events.h:1565](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_events.h#L1565)
@@ -5501,6 +9117,46 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   io\input\sdl\SetEventFilter(input_filter input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you just want to see events without modifying them or preventing them
+  from being queued, you should use SDL_AddEventWatch() instead.
+
+  If the filter function returns true when called, then the event will be
+  added to the internal queue. If it returns false, then the event will be
+  dropped from the queue, but the internal state will still be updated. This
+  allows selective filtering of dynamically arriving events.
+
+  **WARNING**: Be very careful of what you do in the event filter function,
+  as it may run in a different thread! The exception is handling of
+  SDL_EVENT_WINDOW_EXPOSED, which is guaranteed to be sent from the OS on the
+  main thread and you are expected to redraw your window in response to this
+  event.
+
+  On platforms that support it, if the quit event is generated by an
+  interrupt signal (e.g. pressing Ctrl-C), it will be delivered to the
+  application at the next event poll.
+
+  Note: Disabled events never make it to the event filter function; see
+  SDL_SetEventEnabled().
+
+  Note: Events pushed onto the queue with SDL_PushEvent() get passed through
+  the event filter, but events pushed onto the queue with SDL_PeepEvents() do
+  not.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AddEventWatch
+  sa: SDL_SetEventEnabled
+  sa: SDL_GetEventFilter
+  sa: SDL_PeepEvents
+  sa: SDL_PushEvent
+
+  </details>
 
   **C implementation:** [SDL_events.c:1824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fevents%2FSDL_events.c&lang=en#line-1824)
 

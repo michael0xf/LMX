@@ -62,6 +62,14 @@
   crypto\mbedtls\mbedtls_asn1_free_named_data(input_entry)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function устарела и будет удалена в будущей версии библиотеки.
+  Пожалуйста, используйте mbedtls_asn1_free_named_data_list() или mbedtls_asn1_free_named_data_list_shallow().
+
+  </details>
+
   **Реализация C:** [asn1parse.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-420)
 
   Источник: [asn1.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L599) · [asn1.h:611](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L611)
@@ -182,6 +190,13 @@
   crypto\mbedtls\mbedtls_asn1_get_bitstring_null(input_p input_end input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить битовую string без неиспользуемых bit
+
+  </details>
+
   **Реализация C:** [asn1parse.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-271)
 
   Источник: [asn1parse.c:268](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L268) · [asn1.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L332)
@@ -281,6 +296,13 @@
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ASN.1 DER  процедуры декодирования
+
+  </details>
+
   **Реализация C:** [asn1parse.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-28)
 
   Источник: [asn1parse.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L25) · [asn1.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L202)
@@ -327,6 +349,22 @@
   crypto\mbedtls\mbedtls_asn1_get_sequence_of(input_p input_end input_cur input_tag)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function выделяет memory для элементов последовательности. Вы можете освободить выделенную memory с помощью mbedtls_asn1_sequence_free().
+
+  *кур. Если последовательность действительна и непуста, эта function устанавливает для `cur->buf.tag` значение `tag.`. Это позволяет вызывающим сторонам различать пустую последовательность и последовательность из одного элемента.
+
+  Разбирает и разбивает ASN.1 "SEQUENCE OF <tag>"
+
+  примечание: в случае ошибки эта function может вернуть частичный список в `cur.`. Перед вызовом этой function необходимо установить `cur->next = NULL`!
+  В противном случае невозможно отличить ранее ненулевой pointer от pointer на object, выделенный этой function.
+
+  Примечание. Если последовательность пуста, эта function не изменяет
+
+  </details>
+
   **Реализация C:** [asn1parse.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-339)
 
   Источник: [asn1parse.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/asn1parse.c#L336) · [asn1.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L354)
@@ -368,6 +406,19 @@
   crypto\mbedtls\mbedtls_asn1_sequence_free(input_seq)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Существует два распространенных способа управления memory, используемой для представления анализируемой последовательности ASN.1 :
+  - Выделите головной узел `mbedtls_asn1_sequence *head` с помощью mbedtls_calloc().
+  Передайте этот узел в качестве argument `cur` в mbedtls_asn1_get_sequence_of().
+  Когда вы закончите обработку последовательности, вызовите mbedtls_asn1_sequence_free() для `head`.
+  — Выделите головной узел `mbedtls_asn1_sequence *head` любым способом, например в stack. Убедитесь, что `head->next == NULL`.
+  Передайте `head` в качестве argument `cur` в mbedtls_asn1_get_sequence_of().
+  Когда вы закончите обработку последовательности, вызовите mbedtls_asn1_sequence_free() для `head->cur`, а затем освободите `head` соответствующим образом.
+
+  </details>
+
   **Реализация C:** [asn1parse.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-293)
 
   Источник: [asn1.h:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L405) · [asn1.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1.h#L426)
@@ -378,7 +429,7 @@
 
 - [`crypto\mbedtls_asn1_store_named_data`](../../docs/core_catalog/bindings/crypto.lm2#L22406)
 
-  Создайте или найдите конкретную запись named_data для записи в последовательность или список на основе OID. Если его там еще нет, в начало списка добавляется новая запись. Внимание: разрушительное поведение для данных val!
+  Создайте или найдите конкретную запись named_data для записи в последовательность или список на основе OID. Если его там еще нет, в начало списка добавляется новая запись.
 
   **Результат:** pointer на новую/существующую запись об успехе.
   `NULL`, если произошла ошибка memory allocation.
@@ -388,6 +439,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_store_named_data(input_list input_oid input_oid_len input_val input_val_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте или найдите конкретную запись named_data для записи в последовательность или список на основе OID. Если его там еще нет, в начало списка добавляется новая запись.
+
+  Внимание: разрушительное поведение для данных val!
+
+  </details>
 
   **Реализация C:** [asn1write.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-376)
 
@@ -413,6 +473,41 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_traverse_sequence_of(input_p input_end input_tag_must_mask input_tag_must_val input_tag_may_mask input_tag_may_val input_cb input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function проверяет, что входные данные представляют собой SEQUENCE элементов, каждый из которых имеет тег "must", и вызывает callback для элементов, имеющих тег "may".
+
+  Например, чтобы проверить, что входные данные являются SEQUENCE из `tag1`, и вызвать `cb` для каждого элемента, используйте
+
+  ```
+  mbedtls_asn1_traverse_sequence_of(&p, end, 0xff, tag1, 0, 0, cb, ctx);
+  ```
+
+  Чтобы проверить, что входные данные являются SEQUENCE из ANY, и вызвать `cb` для каждого элемента, используйте
+
+  ```
+  mbedtls_asn1_traverse_sequence_of(&p, end, 0, 0, 0, 0, cb, ctx);
+  ```
+
+  Чтобы проверить, что входные данные являются SEQUENCE CHOICE {NULL, OCTET STRING}, и вызвать `cb` для каждого элемента, который является OCTET STRING, используйте
+
+  ```
+  mbedtls_asn1_traverse_sequence_of(&p, end, 0xfe, 0x04, 0xff, 0x04, cb, ctx);
+  ```
+
+  callback вызывается для элементов с тегом "may" слева направо. Если ввод не является допустимым SEQUENCE элементов с тегом "must", callback вызывается для элементов до крайней левой точки, где ввод недействителен.
+
+  tag_may_val означает, что будет учитываться любой тег, а значение `0xFF` для `tag_may_mask` означает, что все теги со значением, отличным от `tag_may_val`, будут игнорироваться.
+  cb в случае, если последний возвращает ненулевое значение.
+
+  Перейдите по ASN.1 "SEQUENCE OF <tag>"
+   и вызовите callback для каждой найденной записи.
+
+  предупреждение: эта function все еще является экспериментальной и может измениться в любое время.
+
+  </details>
 
   **Реализация C:** [asn1parse.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1parse.c&lang=ru#line-220)
 
@@ -449,6 +544,13 @@
   crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier(input_p input_start input_oid input_oid_len input_par_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
+
   **Реализация C:** [asn1write.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-160)
 
   Источник: [asn1write.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L138) · [asn1write.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L153)
@@ -469,6 +571,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_algorithm_identifier_ext(input_p input_start input_oid input_oid_len input_par_len input_has_par)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
 
   **Реализация C:** [asn1write.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-167)
 
@@ -491,6 +600,13 @@
   crypto\mbedtls\mbedtls_asn1_write_bitstring(input_p input_start input_buf input_bits)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
+
   **Реализация C:** [asn1write.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-312)
 
   Источник: [asn1write.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L302) · [asn1write.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L316)
@@ -511,6 +627,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_bool(input_p input_start input_boolean)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
 
   **Реализация C:** [asn1write.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-188)
 
@@ -533,6 +656,13 @@
   crypto\mbedtls\mbedtls_asn1_write_enum(input_p input_start input_val)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
+
   **Реализация C:** [asn1write.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-231)
 
   Источник: [asn1write.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L211) · [asn1write.h:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L224)
@@ -554,6 +684,13 @@
   crypto\mbedtls\mbedtls_asn1_write_ia5_string(input_p input_start input_text input_text_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
+
   **Реализация C:** [asn1write.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-262)
 
   Источник: [asn1write.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L284) · [asn1write.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L299)
@@ -574,6 +711,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_int(input_p input_start input_val)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
 
   **Реализация C:** [asn1write.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-226)
 
@@ -608,6 +752,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
+
   **Реализация C:** [asn1write.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-24)
 
   Источник: [asn1write.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L41) · [asn1write.h:53](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L53)
@@ -628,6 +779,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_mpi(input_p input_start input_X)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
 
   **Реализация C:** [asn1write.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-101)
 
@@ -650,6 +808,15 @@
   crypto\mbedtls\mbedtls_asn1_write_named_bitstring(input_p input_start input_buf input_bits)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Как указано в RFC 5280 Приложении B, конечные нули опускаются при кодировании именованных битовых строк в DER.
+
+  Примечание. Эта function работает в обратном направлении внутри buffer данных.
+
+  </details>
+
   **Реализация C:** [asn1write.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-268)
 
   Источник: [asn1write.h:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L319) · [asn1write.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L336)
@@ -670,6 +837,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_null(input_p input_start)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
 
   **Реализация C:** [asn1write.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-142)
 
@@ -692,6 +866,13 @@
   crypto\mbedtls\mbedtls_asn1_write_octet_string(input_p input_start input_buf input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
+
   **Реализация C:** [asn1write.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-341)
 
   Источник: [asn1write.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L341) · [asn1write.h:355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L355)
@@ -712,6 +893,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_oid(input_p input_start input_oid input_oid_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
 
   **Реализация C:** [asn1write.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-149)
 
@@ -734,6 +922,13 @@
   crypto\mbedtls\mbedtls_asn1_write_printable_string(input_p input_start input_text input_text_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
+
   **Реализация C:** [asn1write.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-255)
 
   Источник: [asn1write.h:247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L247) · [asn1write.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L262)
@@ -754,6 +949,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_raw_buffer(input_p input_start input_buf input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
 
   **Реализация C:** [asn1write.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-82)
 
@@ -776,6 +978,13 @@
   crypto\mbedtls\mbedtls_asn1_write_tag(input_p input_start input_tag)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
+
   **Реализация C:** [asn1write.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-56)
 
   Источник: [asn1write.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L55) · [asn1write.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L67)
@@ -797,6 +1006,13 @@
   crypto\mbedtls\mbedtls_asn1_write_tagged_string(input_p input_start input_tag input_text input_text_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
+
   **Реализация C:** [asn1write.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-236)
 
   Источник: [asn1write.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L226) · [asn1write.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/asn1write.h#L243)
@@ -817,6 +1033,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_asn1_write_utf8_string(input_p input_start input_text input_text_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function работает в buffer данных в обратном направлении.
+
+  </details>
 
   **Реализация C:** [asn1write.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fasn1write.c&lang=ru#line-249)
 
@@ -853,6 +1076,13 @@
   crypto\mbedtls\mbedtls_base64_decode(input_dst input_dlen input_olen input_src input_slen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Вызовите эту function с помощью *dst = NULL или dlen = 0, чтобы получить требуемый размер buffer в *olen.
+
+  </details>
+
   **Реализация C:** [base64.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=ru#line-128)
 
   Источник: [base64.h:48](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L48) · [base64.h:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/base64.h#L65)
@@ -874,6 +1104,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_base64_encode(input_dst input_dlen input_olen input_src input_slen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Вызовите эту function с dlen = 0, чтобы получить требуемый размер buffer в *olen.
+
+  </details>
 
   **Реализация C:** [base64.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbase64.c&lang=ru#line-61)
 
@@ -916,6 +1153,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_oid_from_numeric_string(input_oid input_oid_str input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает OID для заданной числовой string стиля x.y.z....
+
+  </details>
 
   **Реализация C:** [oid.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-1042)
 
@@ -1048,6 +1292,13 @@
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает числовую string стиля x.y.z.... для заданного OID.
+
+  </details>
 
   **Реализация C:** [oid.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-922)
 
@@ -1267,6 +1518,13 @@
   crypto\mbedtls\mbedtls_pem_get_buffer(input_ctx input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Возвращенный pointer остается действительным только до тех пор, пока `ctx` не будет изменен или освобожден.
+
+  </details>
+
   **Реализация в заголовке:** [pem.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpem.h&lang=ru#line-109)
 
   Источник: [pem.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L97) · [pem.h:109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L109)
@@ -1305,6 +1563,17 @@
   crypto\mbedtls\mbedtls_pem_read_buffer(input_ctx input_header input_footer input_data input_pwd input_pwdlen input_use_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_pem_read_buffer
+
+  Примечание. Пытается проверить правильность пароля, проверяя, начинается ли расшифрованный текст с последовательности ASN.1  соответствующей длины.
+
+  примечание: `mbedtls_pem_free` должен быть вызван в context PEM, прежде чем context PEM можно будет повторно использовать в другом вызове
+
+  </details>
+
   **Реализация C:** [pem.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-271)
 
   Источник: [pem.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L66) · [pem.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pem.h#L92)
@@ -1325,6 +1594,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_pem_write_buffer(input_header input_footer input_der_data input_der_len input_buf input_buf_len input_olen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Вы можете передать `NULL` для `buf` и `0` для `buf_len`, чтобы запросить длину результирующего buffer PEM в `*olen`.
+
+  Примечание. Эту function можно вызывать с перекрывающимися buffer `der_data` и `buf`.
+
+  </details>
 
   **Реализация C:** [pem.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpem.c&lang=ru#line-501)
 

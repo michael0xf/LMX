@@ -748,6 +748,8 @@ Source: [crypto_aead_aes256gcm.h:51](https://github.com/michael0xf/LMX/blob/4398
 <a id="method-capi_f1a782b1d1592e1a"></a>
 ## `crypto_aead_aes256gcm_beforenm`
 
+-- Precomputation interface --
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -760,8 +762,6 @@ Source: [crypto_aead_aes256gcm.h:51](https://github.com/michael0xf/LMX/blob/4398
 ```c
 SODIUM_EXPORT int crypto_aead_aes256gcm_beforenm ( crypto_aead_aes256gcm_state * ctx_ , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
-
--- Precomputation interface --
 
 **Native result:** `int`.
 
@@ -1645,6 +1645,8 @@ Source: [crypto_aead_chacha20poly1305.h:64](https://github.com/michael0xf/LMX/bl
 <a id="method-capi_4760d4992a0c11b3"></a>
 ## `crypto_aead_chacha20poly1305_ietf_keybytes`
 
+-- IETF ChaCha20-Poly1305 construction with a 96-bit nonce and a 32-bit internal counter --
+
 ### Arguments
 
 No arguments.
@@ -1654,8 +1656,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_ietf_keybytes ( void )
 ```
-
--- IETF ChaCha20-Poly1305 construction with a 96-bit nonce and a 32-bit internal counter --
 
 **Native result:** `size_t`.
 
@@ -1787,6 +1787,8 @@ Source: [crypto_aead_chacha20poly1305.h:22](https://github.com/michael0xf/LMX/bl
 <a id="method-capi_aba3d3ddede0c026"></a>
 ## `crypto_aead_chacha20poly1305_keybytes`
 
+-- Original ChaCha20-Poly1305 construction with a 64-bit nonce and a 64-bit internal counter --
+
 ### Arguments
 
 No arguments.
@@ -1796,8 +1798,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_aead_chacha20poly1305_keybytes ( void )
 ```
-
--- Original ChaCha20-Poly1305 construction with a 64-bit nonce and a 64-bit internal counter --
 
 **Native result:** `size_t`.
 
@@ -3360,6 +3360,8 @@ Source: [crypto_box.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_96a8fd1c9797f2dc"></a>
 ## `crypto_box_beforenmbytes`
 
+-- Precomputation interface --
+
 ### Arguments
 
 No arguments.
@@ -3369,8 +3371,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_box_beforenmbytes ( void )
 ```
-
--- Precomputation interface --
 
 **Native result:** `size_t`.
 
@@ -3418,6 +3418,8 @@ Source: [crypto_box.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_41dcaa3eab80c653"></a>
 ## `crypto_box_curve25519xchacha20poly1305_beforenm`
 
+-- Precomputation interface --
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3431,8 +3433,6 @@ Source: [crypto_box.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 ```c
 SODIUM_EXPORT int crypto_box_curve25519xchacha20poly1305_beforenm ( unsigned char * k , const unsigned char * pk , const unsigned char * sk ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
-
--- Precomputation interface --
 
 **Native result:** `int`.
 
@@ -4215,6 +4215,8 @@ Source: [crypto_box_curve25519xsalsa20poly1305.h:29](https://github.com/michael0
 <a id="method-capi_d6adce4a84795977"></a>
 ## `crypto_box_curve25519xsalsa20poly1305_boxzerobytes`
 
+-- NaCl compatibility interface ; Requires padding --
+
 ### Arguments
 
 No arguments.
@@ -4224,8 +4226,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_box_curve25519xsalsa20poly1305_boxzerobytes ( void )
 ```
-
--- NaCl compatibility interface ; Requires padding --
 
 **Native result:** `size_t`.
 
@@ -5172,6 +5172,8 @@ Source: [crypto_box.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a
 <a id="method-capi_39d9f51ab3f8ce99"></a>
 ## `crypto_box_sealbytes`
 
+-- Ephemeral SK interface --
+
 ### Arguments
 
 No arguments.
@@ -5181,8 +5183,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_box_sealbytes ( void )
 ```
-
--- Ephemeral SK interface --
 
 **Native result:** `size_t`.
 
@@ -5302,6 +5302,8 @@ Source: [crypto_box.h:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_91a7712d6e64cd44"></a>
 ## `crypto_box_zerobytes`
 
+-- NaCl compatibility interface ; Requires padding --
+
 ### Arguments
 
 No arguments.
@@ -5311,8 +5313,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_box_zerobytes ( void )
 ```
-
--- NaCl compatibility interface ; Requires padding --
 
 **Native result:** `size_t`.
 
@@ -5392,6 +5392,8 @@ Source: [crypto_core_ed25519.h:13](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_6e339f142f3fe12b"></a>
 ## `crypto_core_ed25519_from_hash`
 
+LCOV_EXCL_START
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5404,8 +5406,6 @@ Source: [crypto_core_ed25519.h:13](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_from_hash ( unsigned char * p , const unsigned char * h ) __attribute__ ( ( nonnull ) ) __attribute__ ( ( deprecated ) )
 ```
-
-LCOV_EXCL_START
 
 **Native result:** `int`.
 
@@ -5425,6 +5425,8 @@ Source: [core_ed25519.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54
 <a id="method-capi_9566338db6c46a1d"></a>
 ## `crypto_core_ed25519_from_uniform`
 
+Removal notice: this function is undocumented and has been marked as deprecated since 2019. It will be removed. Bindings should not refer to it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5437,8 +5439,6 @@ Source: [core_ed25519.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54
 ```c
 SODIUM_EXPORT int crypto_core_ed25519_from_uniform ( unsigned char * p , const unsigned char * r ) __attribute__ ( ( nonnull ) )
 ```
-
-Removal notice: this function is undocumented and has been marked as deprecated since 2019. It will be removed. Bindings should not refer to it.
 
 **Native result:** `int`.
 
@@ -5558,6 +5558,8 @@ Source: [crypto_core_ed25519.h:29](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_8985f5e5fc4263ad"></a>
 ## `crypto_core_ed25519_random`
 
+LCOV_EXCL_STOP
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5567,8 +5569,6 @@ Source: [crypto_core_ed25519.h:29](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_random ( unsigned char * p ) __attribute__ ( ( nonnull ) )
 ```
-
-LCOV_EXCL_STOP
 
 **Native result:** `void`.
 
@@ -5765,6 +5765,8 @@ Source: [crypto_core_ed25519.h:62](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_00db3485b0d7759e"></a>
 ## `crypto_core_ed25519_scalar_reduce`
 
+The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5775,8 +5777,6 @@ Source: [crypto_core_ed25519.h:62](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 SODIUM_EXPORT void crypto_core_ed25519_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
-
-The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
 
 **Native result:** `void`.
 
@@ -6059,6 +6059,8 @@ Source: [crypto_core_hchacha20.h:13](https://github.com/michael0xf/LMX/blob/4398
 <a id="method-capi_1a9a5444b7022c9a"></a>
 ## `crypto_core_hsalsa20`
 
+version 20080912 D. J. Bernstein Public domain.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6073,8 +6075,6 @@ Source: [crypto_core_hchacha20.h:13](https://github.com/michael0xf/LMX/blob/4398
 ```c
 SODIUM_EXPORT int crypto_core_hsalsa20 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
 ```
-
-version 20080912 D. J. Bernstein Public domain.
 
 **Native result:** `int`.
 
@@ -6788,6 +6788,8 @@ Source: [crypto_core_ristretto255.h:51](https://github.com/michael0xf/LMX/blob/4
 <a id="method-capi_9d11dfc02f116f33"></a>
 ## `crypto_core_ristretto255_scalar_reduce`
 
+The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6798,8 +6800,6 @@ Source: [crypto_core_ristretto255.h:51](https://github.com/michael0xf/LMX/blob/4
 ```c
 SODIUM_EXPORT void crypto_core_ristretto255_scalar_reduce ( unsigned char * r , const unsigned char * s ) __attribute__ ( ( nonnull ) )
 ```
-
-The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
 
 **Native result:** `void`.
 
@@ -6942,6 +6942,8 @@ Source: [crypto_core_salsa20.h:28](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_9d136b21fcc90c73"></a>
 ## `crypto_core_salsa2012`
 
+LCOV_EXCL_START
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6956,8 +6958,6 @@ Source: [crypto_core_salsa20.h:28](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 SODIUM_EXPORT int crypto_core_salsa2012 ( unsigned char * out , const unsigned char * in , const unsigned char * k , const unsigned char * c ) __attribute__ ( ( nonnull ( 1 , 2 , 3 ) ) )
 ```
-
-LCOV_EXCL_START
 
 **Native result:** `int`.
 
@@ -12492,6 +12492,8 @@ Source: [crypto_onetimeauth.h:39](https://github.com/michael0xf/LMX/blob/43981fc
 <a id="method-capi_3e0d22a24ca60e8b"></a>
 ## `crypto_pwhash`
 
+With this function, do not forget to store all parameters, including the algorithm identifier in order to produce deterministic output. The crypto_pwhash_* definitions, including crypto_pwhash_ALG_DEFAULT, may change.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12510,8 +12512,6 @@ Source: [crypto_onetimeauth.h:39](https://github.com/michael0xf/LMX/blob/43981fc
 ```c
 SODIUM_EXPORT int crypto_pwhash ( unsigned char * const out , unsigned long long outlen , const char * const passwd , unsigned long long passwdlen , const unsigned char * const salt , unsigned long long opslimit , size_t memlimit , int alg ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
-
-With this function, do not forget to store all parameters, including the algorithm identifier in order to produce deterministic output. The crypto_pwhash_* definitions, including crypto_pwhash_ALG_DEFAULT, may change.
 
 **Native result:** `int`.
 
@@ -14957,6 +14957,8 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:44](https://github.com/michael0xf/
 <a id="method-capi_fa4a2d7eb34af807"></a>
 ## `crypto_pwhash_str`
 
+The output string already includes all the required parameters, including the algorithm identifier. The string is all that has to be stored in order to verify a password.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14972,8 +14974,6 @@ Source: [crypto_pwhash_scryptsalsa208sha256.h:44](https://github.com/michael0xf/
 ```c
 SODIUM_EXPORT int crypto_pwhash_str ( char out [ crypto_pwhash_STRBYTES ] , const char * const passwd , unsigned long long passwdlen , unsigned long long opslimit , size_t memlimit ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
-
-The output string already includes all the required parameters, including the algorithm identifier. The string is all that has to be stored in order to verify a password.
 
 **Native result:** `int`.
 
@@ -15160,6 +15160,8 @@ Source: [crypto_pwhash.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_5c4ccb01e98572c3"></a>
 ## `crypto_scalarmult`
 
+NOTE: Do not use the result of this function directly for key exchange.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15174,13 +15176,6 @@ Source: [crypto_pwhash.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f5
 SODIUM_EXPORT int crypto_scalarmult ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-NOTE: Do not use the result of this function directly for key exchange.
-
-Hash the result with the public keys in order to compute a shared
-secret key: H(q || client_pk || server_pk)
-
-Or unless this is not an option, use the crypto_kx() API instead.
-
 **Native result:** `int`.
 
 **Call shape [`crypto_scalarmult`](../crypto.lm2#L4416):**
@@ -15188,6 +15183,16 @@ Or unless this is not an option, use the crypto_kx() API instead.
 ```lm2
 crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Hash the result with the public keys in order to compute a shared
+secret key: H(q || client_pk || server_pk)
+
+Or unless this is not an option, use the crypto_kx() API instead.
+
+</details>
 
 **C implementation:** [crypto_scalarmult.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=en#line-17)
 
@@ -15258,6 +15263,8 @@ Source: [crypto_scalarmult.h:15](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_81ff33abd79bf195"></a>
 ## `crypto_scalarmult_curve25519`
 
+NOTE: Do not use the result of this function directly for key exchange.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15272,13 +15279,6 @@ Source: [crypto_scalarmult.h:15](https://github.com/michael0xf/LMX/blob/43981fc2
 SODIUM_EXPORT int crypto_scalarmult_curve25519 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-NOTE: Do not use the result of this function directly for key exchange.
-
-Hash the result with the public keys in order to compute a shared
-secret key: H(q || client_pk || server_pk)
-
-Or unless this is not an option, use the crypto_kx() API instead.
-
 **Native result:** `int`.
 
 **Call shape [`crypto_scalarmult_curve25519`](../crypto.lm2#L4424):**
@@ -15286,6 +15286,16 @@ Or unless this is not an option, use the crypto_kx() API instead.
 ```lm2
 crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Hash the result with the public keys in order to compute a shared
+secret key: H(q || client_pk || server_pk)
+
+Or unless this is not an option, use the crypto_kx() API instead.
+
+</details>
 
 **C implementation:** [scalarmult_curve25519.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=en#line-15)
 
@@ -15384,6 +15394,8 @@ Source: [crypto_scalarmult_curve25519.h:18](https://github.com/michael0xf/LMX/bl
 <a id="method-capi_a8be56e6988ce8d9"></a>
 ## `crypto_scalarmult_ed25519`
 
+NOTE: Do not use the result of this function directly for key exchange.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15398,13 +15410,6 @@ Source: [crypto_scalarmult_curve25519.h:18](https://github.com/michael0xf/LMX/bl
 SODIUM_EXPORT int crypto_scalarmult_ed25519 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-NOTE: Do not use the result of this function directly for key exchange.
-
-Hash the result with the public keys in order to compute a shared
-secret key: H(q || client_pk || server_pk)
-
-Or unless this is not an option, use the crypto_kx() API instead.
-
 **Native result:** `int`.
 
 **Call shape [`crypto_scalarmult_ed25519`](../crypto.lm2#L4432):**
@@ -15412,6 +15417,16 @@ Or unless this is not an option, use the crypto_kx() API instead.
 ```lm2
 crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Hash the result with the public keys in order to compute a shared
+secret key: H(q || client_pk || server_pk)
+
+Or unless this is not an option, use the crypto_kx() API instead.
+
+</details>
 
 **C implementation:** [scalarmult_ed25519_ref10.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=en#line-60)
 
@@ -15613,6 +15628,8 @@ Source: [crypto_scalarmult.h:23](https://github.com/michael0xf/LMX/blob/43981fc2
 <a id="method-capi_eb11abe146ab3a3b"></a>
 ## `crypto_scalarmult_ristretto255`
 
+NOTE: Do not use the result of this function directly for key exchange.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15627,13 +15644,6 @@ Source: [crypto_scalarmult.h:23](https://github.com/michael0xf/LMX/blob/43981fc2
 SODIUM_EXPORT int crypto_scalarmult_ristretto255 ( unsigned char * q , const unsigned char * n , const unsigned char * p ) __attribute__ ( ( warn_unused_result ) ) __attribute__ ( ( nonnull ) )
 ```
 
-NOTE: Do not use the result of this function directly for key exchange.
-
-Hash the result with the public keys in order to compute a shared
-secret key: H(q || client_pk || server_pk)
-
-Or unless this is not an option, use the crypto_kx() API instead.
-
 **Native result:** `int`.
 
 **Call shape [`crypto_scalarmult_ristretto255`](../crypto.lm2#L4447):**
@@ -15641,6 +15651,16 @@ Or unless this is not an option, use the crypto_kx() API instead.
 ```lm2
 crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Hash the result with the public keys in order to compute a shared
+secret key: H(q || client_pk || server_pk)
+
+Or unless this is not an option, use the crypto_kx() API instead.
+
+</details>
 
 **C implementation:** [scalarmult_ristretto255_ref10.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=en#line-10)
 
@@ -16453,6 +16473,8 @@ Source: [crypto_secretbox_xsalsa20poly1305.h:34](https://github.com/michael0xf/L
 <a id="method-capi_2a00a65d01672793"></a>
 ## `crypto_secretbox_xsalsa20poly1305_boxzerobytes`
 
+-- NaCl compatibility interface ; Requires padding --
+
 ### Arguments
 
 No arguments.
@@ -16462,8 +16484,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_xsalsa20poly1305_boxzerobytes ( void )
 ```
-
--- NaCl compatibility interface ; Requires padding --
 
 **Native result:** `size_t`.
 
@@ -16685,6 +16705,8 @@ Source: [crypto_secretbox_xsalsa20poly1305.h:63](https://github.com/michael0xf/L
 <a id="method-capi_dee361a7066b698f"></a>
 ## `crypto_secretbox_zerobytes`
 
+-- NaCl compatibility interface ; Requires padding --
+
 ### Arguments
 
 No arguments.
@@ -16694,8 +16716,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_secretbox_zerobytes ( void )
 ```
-
--- NaCl compatibility interface ; Requires padding --
 
 **Native result:** `size_t`.
 
@@ -17351,6 +17371,8 @@ Source: [crypto_shorthash_siphash24.h:25](https://github.com/michael0xf/LMX/blob
 <a id="method-capi_22acf1124dc20a15"></a>
 ## `crypto_shorthash_siphash24_bytes`
 
+-- 64-bit output --
+
 ### Arguments
 
 No arguments.
@@ -17360,8 +17382,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphash24_bytes ( void )
 ```
-
--- 64-bit output --
 
 **Native result:** `size_t`.
 
@@ -17454,6 +17474,8 @@ Source: [crypto_shorthash_siphash24.h:41](https://github.com/michael0xf/LMX/blob
 <a id="method-capi_61db3ef0fcc848b9"></a>
 ## `crypto_shorthash_siphashx24_bytes`
 
+-- 128-bit output --
+
 ### Arguments
 
 No arguments.
@@ -17463,8 +17485,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_shorthash_siphashx24_bytes ( void )
 ```
-
--- 128-bit output --
 
 **Native result:** `size_t`.
 
@@ -18271,6 +18291,8 @@ Source: [crypto_sign_edwards25519sha512batch.h:31](https://github.com/michael0xf
 <a id="method-capi_809d4cb687597562"></a>
 ## `crypto_sign_edwards25519sha512batch_keypair`
 
+LCOV_EXCL_START
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18283,8 +18305,6 @@ Source: [crypto_sign_edwards25519sha512batch.h:31](https://github.com/michael0xf
 ```c
 SODIUM_EXPORT int crypto_sign_edwards25519sha512batch_keypair ( unsigned char * pk , unsigned char * sk ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
 ```
-
-LCOV_EXCL_START
 
 **Native result:** `int`.
 
@@ -18796,6 +18816,8 @@ Source: [crypto_stream.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f5
 <a id="method-capi_bc64b56d7f4d306c"></a>
 ## `crypto_stream_chacha20`
 
+ChaCha20 with a 64-bit nonce and a 64-bit counter, as originally designed
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18810,8 +18832,6 @@ Source: [crypto_stream.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f5
 ```c
 SODIUM_EXPORT int crypto_stream_chacha20 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
-
-ChaCha20 with a 64-bit nonce and a 64-bit counter, as originally designed
 
 **Native result:** `int`.
 
@@ -18864,6 +18884,8 @@ Source: [crypto_stream_chacha20.h:75](https://github.com/michael0xf/LMX/blob/439
 <a id="method-capi_04fb3d65982a0ea6"></a>
 ## `crypto_stream_chacha20_ietf_keybytes`
 
+ChaCha20 with a 96-bit nonce and a 32-bit counter (IETF)
+
 ### Arguments
 
 No arguments.
@@ -18873,8 +18895,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_stream_chacha20_ietf_keybytes ( void )
 ```
-
-ChaCha20 with a 96-bit nonce and a 32-bit counter (IETF)
 
 **Native result:** `size_t`.
 
@@ -19425,6 +19445,8 @@ Source: [crypto_stream_salsa20.h:36](https://github.com/michael0xf/LMX/blob/4398
 <a id="method-capi_72b7f4ea5564347c"></a>
 ## `crypto_stream_salsa2012`
 
+version 20140420 D. J. Bernstein Public domain.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19439,8 +19461,6 @@ Source: [crypto_stream_salsa20.h:36](https://github.com/michael0xf/LMX/blob/4398
 ```c
 SODIUM_EXPORT int crypto_stream_salsa2012 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( nonnull ) )
 ```
-
-version 20140420 D. J. Bernstein Public domain.
 
 **Native result:** `int`.
 
@@ -19606,6 +19626,8 @@ Source: [crypto_stream_salsa2012.h:40](https://github.com/michael0xf/LMX/blob/43
 <a id="method-capi_7906d9610e000348"></a>
 ## `crypto_stream_salsa208`
 
+LCOV_EXCL_START
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19620,8 +19642,6 @@ Source: [crypto_stream_salsa2012.h:40](https://github.com/michael0xf/LMX/blob/43
 ```c
 SODIUM_EXPORT int crypto_stream_salsa208 ( unsigned char * c , unsigned long long clen , const unsigned char * n , const unsigned char * k ) __attribute__ ( ( deprecated ) ) __attribute__ ( ( nonnull ) )
 ```
-
-LCOV_EXCL_START
 
 **Native result:** `int`.
 
@@ -19641,6 +19661,8 @@ Source: [stream_salsa208_ref.c:13](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_47edd2f31d67d4c3"></a>
 ## `crypto_stream_salsa208_keybytes`
 
+LCOV_EXCL_START
+
 ### Arguments
 
 No arguments.
@@ -19650,8 +19672,6 @@ No arguments.
 ```c
 SODIUM_EXPORT size_t crypto_stream_salsa208_keybytes ( void ) __attribute__ ( ( deprecated ) )
 ```
-
-LCOV_EXCL_START
 
 **Native result:** `size_t`.
 
@@ -20875,6 +20895,8 @@ Source: [crypto_xof_shake128.h:43](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_3783f8d2f82e4bd6"></a>
 ## `crypto_xof_shake256`
 
+One-shot API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20889,8 +20911,6 @@ Source: [crypto_xof_shake128.h:43](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 SODIUM_EXPORT int crypto_xof_shake256 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
-
-One-shot API
 
 **Native result:** `int`.
 
@@ -20966,6 +20986,8 @@ Source: [crypto_xof_shake256.h:21](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_8264828249d86d9f"></a>
 ## `crypto_xof_shake256_init`
 
+Streaming API with standard domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20977,8 +20999,6 @@ Source: [crypto_xof_shake256.h:21](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_init ( crypto_xof_shake256_state * state ) __attribute__ ( ( nonnull ) )
 ```
-
-Streaming API with standard domain
 
 **Native result:** `int`.
 
@@ -20998,6 +21018,8 @@ Source: [crypto_xof_shake256.h:32](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_a5d959876c1caa51"></a>
 ## `crypto_xof_shake256_init_with_domain`
 
+Streaming API with custom domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21010,8 +21032,6 @@ Source: [crypto_xof_shake256.h:32](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 SODIUM_EXPORT int crypto_xof_shake256_init_with_domain ( crypto_xof_shake256_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
 ```
-
-Streaming API with custom domain
 
 **Native result:** `int`.
 
@@ -21123,6 +21143,8 @@ Source: [crypto_xof_shake256.h:42](https://github.com/michael0xf/LMX/blob/43981f
 <a id="method-capi_e908d5477c3661cf"></a>
 ## `crypto_xof_turboshake128`
 
+One-shot API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21137,8 +21159,6 @@ Source: [crypto_xof_shake256.h:42](https://github.com/michael0xf/LMX/blob/43981f
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
-
-One-shot API
 
 **Native result:** `int`.
 
@@ -21214,6 +21234,8 @@ Source: [crypto_xof_turboshake128.h:21](https://github.com/michael0xf/LMX/blob/4
 <a id="method-capi_326fdb0e88f76312"></a>
 ## `crypto_xof_turboshake128_init`
 
+Streaming API with standard domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21225,8 +21247,6 @@ Source: [crypto_xof_turboshake128.h:21](https://github.com/michael0xf/LMX/blob/4
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_init ( crypto_xof_turboshake128_state * state ) __attribute__ ( ( nonnull ) )
 ```
-
-Streaming API with standard domain
 
 **Native result:** `int`.
 
@@ -21246,6 +21266,8 @@ Source: [crypto_xof_turboshake128.h:32](https://github.com/michael0xf/LMX/blob/4
 <a id="method-capi_8d21f64eb02fb234"></a>
 ## `crypto_xof_turboshake128_init_with_domain`
 
+Streaming API with custom domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21258,8 +21280,6 @@ Source: [crypto_xof_turboshake128.h:32](https://github.com/michael0xf/LMX/blob/4
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake128_init_with_domain ( crypto_xof_turboshake128_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
 ```
-
-Streaming API with custom domain
 
 **Native result:** `int`.
 
@@ -21371,6 +21391,8 @@ Source: [crypto_xof_turboshake128.h:42](https://github.com/michael0xf/LMX/blob/4
 <a id="method-capi_38fe4972efe96d07"></a>
 ## `crypto_xof_turboshake256`
 
+One-shot API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21385,8 +21407,6 @@ Source: [crypto_xof_turboshake128.h:42](https://github.com/michael0xf/LMX/blob/4
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256 ( unsigned char * out , size_t outlen , const unsigned char * in , unsigned long long inlen ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
-
-One-shot API
 
 **Native result:** `int`.
 
@@ -21462,6 +21482,8 @@ Source: [crypto_xof_turboshake256.h:21](https://github.com/michael0xf/LMX/blob/4
 <a id="method-capi_6fcaf065b23f19f7"></a>
 ## `crypto_xof_turboshake256_init`
 
+Streaming API with standard domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21473,8 +21495,6 @@ Source: [crypto_xof_turboshake256.h:21](https://github.com/michael0xf/LMX/blob/4
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_init ( crypto_xof_turboshake256_state * state ) __attribute__ ( ( nonnull ) )
 ```
-
-Streaming API with standard domain
 
 **Native result:** `int`.
 
@@ -21494,6 +21514,8 @@ Source: [crypto_xof_turboshake256.h:32](https://github.com/michael0xf/LMX/blob/4
 <a id="method-capi_51dde345cd220eb3"></a>
 ## `crypto_xof_turboshake256_init_with_domain`
 
+Streaming API with custom domain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21506,8 +21528,6 @@ Source: [crypto_xof_turboshake256.h:32](https://github.com/michael0xf/LMX/blob/4
 ```c
 SODIUM_EXPORT int crypto_xof_turboshake256_init_with_domain ( crypto_xof_turboshake256_state * state , unsigned char domain ) __attribute__ ( ( nonnull ) )
 ```
-
-Streaming API with custom domain
 
 **Native result:** `int`.
 
@@ -21619,6 +21639,8 @@ Source: [crypto_xof_turboshake256.h:42](https://github.com/michael0xf/LMX/blob/4
 <a id="method-capi_7b510d3d3aada5a0"></a>
 ## `randombytes`
 
+-- NaCl compatibility interface --
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21629,8 +21651,6 @@ Source: [crypto_xof_turboshake256.h:42](https://github.com/michael0xf/LMX/blob/4
 ```c
 SODIUM_EXPORT void randombytes ( unsigned char * const buf , const unsigned long long buf_len ) __attribute__ ( ( nonnull ) )
 ```
-
--- NaCl compatibility interface --
 
 **Native result:** `void`.
 
@@ -22083,6 +22103,8 @@ Source: [utils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_7ee23b0a0163d6d9"></a>
 ## `sodium_bin2hex`
 
+Derived from original code by CodesInChaos
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22097,8 +22119,6 @@ Source: [utils.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 SODIUM_EXPORT char * sodium_bin2hex ( char * const hex , const size_t hex_maxlen , const unsigned char * const bin , const size_t bin_len ) __attribute__ ( ( nonnull ( 1 ) ) )
 ```
-
-Derived from original code by CodesInChaos
 
 **Native result:** `char *`.
 
@@ -22150,6 +22170,8 @@ Source: [utils.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e3048d654678ee29"></a>
 ## `sodium_compare`
 
+sodium_compare() returns -1 if b1_ < b2_, 1 if b1_ > b2_ and 0 if b1_ == b2_ It is suitable for lexicographical comparisons, or to compare nonces and counters stored in little-endian format. However, it is slower than sodium_memcmp().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22163,8 +22185,6 @@ Source: [utils.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 SODIUM_EXPORT int sodium_compare ( const unsigned char * b1_ , const unsigned char * b2_ , size_t len ) __attribute__ ( ( warn_unused_result ) )
 ```
-
-sodium_compare() returns -1 if b1_ < b2_, 1 if b1_ > b2_ and 0 if b1_ == b2_ It is suitable for lexicographical comparisons, or to compare nonces and counters stored in little-endian format. However, it is slower than sodium_memcmp().
 
 **Native result:** `int`.
 
@@ -22368,6 +22388,8 @@ Source: [utils.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_b457e144ef0bce0e"></a>
 ## `sodium_malloc`
 
+WARNING: sodium_malloc() and sodium_allocarray() are not general-purpose allocation functions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22380,7 +22402,16 @@ Source: [utils.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 SODIUM_EXPORT void * sodium_malloc ( const size_t size ) __attribute__ ( ( malloc ) )
 ```
 
-WARNING: sodium_malloc() and sodium_allocarray() are not general-purpose allocation functions.
+**Native result:** `void *`.
+
+**Call shape [`sodium_malloc`](../crypto.lm2#L2311):**
+
+```lm2
+crypto\libsodium\malloc(input_size)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 They return a pointer to a region filled with 0xd0 bytes, immediately
 followed by a guard page. As a result, accessing a single byte after the
@@ -22412,13 +22443,7 @@ proper alignment. Use crypto_generichash_statebytes() rather than sizeof():
 
 state = sodium_malloc(crypto_generichash_statebytes());
 
-**Native result:** `void *`.
-
-**Call shape [`sodium_malloc`](../crypto.lm2#L2311):**
-
-```lm2
-crypto\libsodium\malloc(input_size)
-```
+</details>
 
 **C implementation:** [utils.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=en#line-647)
 
@@ -22429,6 +22454,8 @@ Source: [utils.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_e4ae2c1100fa775e"></a>
 ## `sodium_memcmp`
+
+WARNING: sodium_memcmp() must be used to verify if two secret keys are equal, in constant time. It returns 0 if the keys are equal, and -1 if they differ. This function is not designed for lexicographical comparisons.
 
 ### Arguments
 
@@ -22443,8 +22470,6 @@ Source: [utils.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 SODIUM_EXPORT int sodium_memcmp ( const void * const b1_ , const void * const b2_ , size_t len ) __attribute__ ( ( warn_unused_result ) )
 ```
-
-WARNING: sodium_memcmp() must be used to verify if two secret keys are equal, in constant time. It returns 0 if the keys are equal, and -1 if they differ. This function is not designed for lexicographical comparisons.
 
 **Native result:** `int`.
 
@@ -22464,6 +22489,8 @@ Source: [utils.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_389c19e5a11ae6ca"></a>
 ## `sodium_memzero`
 
+LCOV_EXCL_STOP
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22474,8 +22501,6 @@ Source: [utils.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 SODIUM_EXPORT void sodium_memzero ( void * const pnt , const size_t len )
 ```
-
-LCOV_EXCL_STOP
 
 **Native result:** `void`.
 
@@ -23056,6 +23081,8 @@ Source: [runtime.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_39977212e73887f4"></a>
 ## `sodium_set_misuse_handler`
 
+LCOV_EXCL_STOP
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -23067,8 +23094,6 @@ Source: [runtime.h:24](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 SODIUM_EXPORT int sodium_set_misuse_handler ( void ( * handler ) ( void ) )
 ```
-
-LCOV_EXCL_STOP
 
 **Native result:** `int`.
 

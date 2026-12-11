@@ -2,7 +2,11 @@
 
 Java contributes explicit service interfaces and transactional application conventions; Go contributes compact service handlers and explicit errors. Each comparison fixes the same protocol and external guarantees instead of comparing frameworks with different scope.
 
-Original IDs 11,12,41,48,50,51,55,57 remain; 86 is added. LMX handlers run in executing Messages with one writing lane and owned arenas. Owners communicate through post/send/receive and the existing §32 HTTP profile: endpoint+route, application/lmx, intake/admission and synchronous reply or replyTo/correlation. transport/db/store/coordinator are explicit adapter contracts, not invented builtins; their implementations are excluded equally from all listings and code counts. A serial turn does not provide database transactions, consensus, durability or deduplication. All code is newly authored; sources establish pattern meaning and limits. The LMX fixture installs dependencies and initial state in the actual owner DATA before calls; potentially ambiguous actual positions are named explicitly, for example account\debit(amount := 30). Applicable control baselines are Python 3.10+, C# 12, Java 17 and Go 1.18+.
+In a distributed program, a change may become visible to different participants at different times. These examples show who owns the state, how it is shared and which conditions make the result consistent.
+
+Each executing LMX Message owns its data and handles requests sequentially. Owners communicate through `post` or HTTP. A sequential handler alone does not provide a database transaction, durable storage or duplicate-delivery protection; each example states the guarantees it needs.
+
+The names `transport`, `db`, `store` and `coordinator` identify external interfaces. Their behavior is the same for all languages in a comparison. The owner's DATA holds its dependencies and initial state, while named arguments make each receiving field explicit.
 
 ## Files
 

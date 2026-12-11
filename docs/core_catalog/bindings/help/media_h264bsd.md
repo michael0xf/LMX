@@ -93,6 +93,8 @@ Source: [h264bsd_util.h:179](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 <a id="method-capi_30389ad9f77b4304"></a>
 ## `h264bsdActivateParamSets`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -107,7 +109,21 @@ Source: [h264bsd_util.h:179](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 u32 h264bsdActivateParamSets ( storage_t * pStorage , u32 ppsId , u32 isIdr )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      non-existing or invalid param set combination,
+trying to change SPS with non-IDR picture
+MEMORY_ALLOCATION_ERROR     failure in memory allocation
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdActivateParamSets`](../video.lm2#L838):**
+
+```lm2
+video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdActivateParamSets
 
@@ -131,18 +147,7 @@ isIdr           flag to indicate if the picture is an IDR picture
 Outputs:
 none
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      non-existing or invalid param set combination,
-trying to change SPS with non-IDR picture
-MEMORY_ALLOCATION_ERROR     failure in memory allocation
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdActivateParamSets`](../video.lm2#L838):**
-
-```lm2
-video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-297)
 
@@ -178,6 +183,8 @@ Source: [h264bsd_decoder.h:88](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 <a id="method-capi_c493a317820c48d2"></a>
 ## `h264bsdAllocateDpbImage`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -190,15 +197,6 @@ Source: [h264bsd_decoder.h:88](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 u8 * h264bsdAllocateDpbImage ( dpbStorage_t * dpb )
 ```
 
-------------------------------------------------------------------------------
-
-Function: h264bsdAllocateDpbImage
-
-Functional description:
-function to allocate memory for a image. This function does not
-really allocate any memory but reserves one of the buffer
-positions for decoding of current picture
-
 **Result:** pointer to memory area for the image
 
 ------------------------------------------------------------------------------
@@ -209,6 +207,18 @@ positions for decoding of current picture
 video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Function: h264bsdAllocateDpbImage
+
+Functional description:
+function to allocate memory for a image. This function does not
+really allocate any memory but reserves one of the buffer
+positions for decoding of current picture
+
+</details>
+
 **C implementation:** [h264bsd_dpb.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-878)
 
 Source: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L863) · [h264bsd_dpb.h:120](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L120)
@@ -218,6 +228,8 @@ Source: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_579f9a88f15a1e05"></a>
 ## `h264bsdCheckAccessUnitBoundary`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -234,7 +246,20 @@ Source: [h264bsd_dpb.c:863](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 u32 h264bsdCheckAccessUnitBoundary ( strmData_t * strm , nalUnit_t * nuNext , storage_t * storage , u32 * accessUnitBoundaryFlag )
 ```
 
+**Result:** HANTRO_OK           success
+HANTRO_NOK          failure, invalid stream data
+PARAM_SET_ERROR     invalid param set usage
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L928):**
+
+```lm2
+video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdCheckAccessUnitBoundary
 
@@ -262,17 +287,7 @@ Outputs:
 accessUnitBoundaryFlag  the result is stored here, TRUE for
 access unit boundary, FALSE otherwise
 
-**Result:** HANTRO_OK           success
-HANTRO_NOK          failure, invalid stream data
-PARAM_SET_ERROR     invalid param set usage
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L928):**
-
-```lm2
-video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-626)
 
@@ -283,6 +298,8 @@ Source: [h264bsd_storage.c:591](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_0db8ed298694531d"></a>
 ## `h264bsdCheckDeltaPicOrderCnt`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -300,7 +317,19 @@ Source: [h264bsd_storage.c:591](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdCheckDeltaPicOrderCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 picOrderPresentFlag , i32 * deltaPicOrderCnt )
 ```
 
+**Result:** HANTRO_OK               success
+HANTRO_NOK              invalid stream data
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L1017):**
+
+```lm2
+video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdCheckDeltaPicOrderCnt
 
@@ -320,16 +349,7 @@ is present in the stream
 Outputs:
 deltaPicOrderCnt        values are stored here
 
-**Result:** HANTRO_OK               success
-HANTRO_NOK              invalid stream data
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L1017):**
-
-```lm2
-video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_header.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1158)
 
@@ -340,6 +360,8 @@ Source: [h264bsd_slice_header.c:1132](https://github.com/oneam/h264bsd/blob/42bc
 
 <a id="method-capi_1174148e5fbc6891"></a>
 ## `h264bsdCheckDeltaPicOrderCntBottom`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -356,7 +378,19 @@ Source: [h264bsd_slice_header.c:1132](https://github.com/oneam/h264bsd/blob/42bc
 u32 h264bsdCheckDeltaPicOrderCntBottom ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , i32 * deltaPicOrderCntBottom )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid stream data
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L977):**
+
+```lm2
+video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdCheckDeltaPicOrderCntBottom
 
@@ -374,16 +408,7 @@ nalUnitType     type of the current NAL unit
 Outputs:
 deltaPicOrderCntBottom  value is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid stream data
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L977):**
-
-```lm2
-video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_header.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1051)
 
@@ -394,6 +419,8 @@ Source: [h264bsd_slice_header.c:1027](https://github.com/oneam/h264bsd/blob/42bc
 
 <a id="method-capi_81591d8beefe24c3"></a>
 ## `h264bsdCheckFrameNum`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -409,7 +436,19 @@ Source: [h264bsd_slice_header.c:1027](https://github.com/oneam/h264bsd/blob/42bc
 u32 h264bsdCheckFrameNum ( strmData_t * pStrmData , u32 maxFrameNum , u32 * frameNum )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid stream data
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCheckFrameNum`](../video.lm2#L1232):**
+
+```lm2
+video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdCheckFrameNum
 
@@ -426,16 +465,7 @@ maxFrameNum
 Outputs:
 frameNum        value is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid stream data
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCheckFrameNum`](../video.lm2#L1232):**
-
-```lm2
-video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_header.c:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-791)
 
@@ -446,6 +476,8 @@ Source: [h264bsd_slice_header.c:768](https://github.com/oneam/h264bsd/blob/42bcb
 
 <a id="method-capi_854002bebf34e96e"></a>
 ## `h264bsdCheckGapsInFrameNum`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -462,7 +494,21 @@ Source: [h264bsd_slice_header.c:768](https://github.com/oneam/h264bsd/blob/42bcb
 u32 h264bsdCheckGapsInFrameNum ( dpbStorage_t * dpb , u32 frameNum , u32 isRefPic , u32 gapsAllowed )
 ```
 
+**Result:** HANTRO_OK   success
+HANTRO_NOK  error in sliding window reference picture marking or
+frameNum equal to previous reference frame used for
+a reference picture
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCheckGapsInFrameNum`](../video.lm2#L277):**
+
+```lm2
+video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdCheckGapsInFrameNum
 
@@ -483,18 +529,7 @@ Outputs:
 dpb         'buffer' possibly modified by inserting non-existing
 pictures with sliding window marking process
 
-**Result:** HANTRO_OK   success
-HANTRO_NOK  error in sliding window reference picture marking or
-frameNum equal to previous reference frame used for
-a reference picture
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCheckGapsInFrameNum`](../video.lm2#L277):**
-
-```lm2
-video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
-```
+</details>
 
 **C implementation:** [h264bsd_dpb.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1245)
 
@@ -505,6 +540,8 @@ Source: [h264bsd_dpb.c:1216](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 <a id="method-capi_6db9ea50442da3cf"></a>
 ## `h264bsdCheckIdrPicId`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -521,7 +558,19 @@ Source: [h264bsd_dpb.c:1216](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 u32 h264bsdCheckIdrPicId ( strmData_t * pStrmData , u32 maxFrameNum , nalUnitType_e nalUnitType , u32 * idrPicId )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid stream data
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCheckIdrPicId`](../video.lm2#L1215):**
+
+```lm2
+video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdCheckIdrPicId
 
@@ -539,16 +588,7 @@ nalUnitType     type of the current NAL unit
 Outputs:
 idrPicId        value is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid stream data
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCheckIdrPicId`](../video.lm2#L1215):**
-
-```lm2
-video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_header.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-866)
 
@@ -559,6 +599,8 @@ Source: [h264bsd_slice_header.c:842](https://github.com/oneam/h264bsd/blob/42bcb
 
 <a id="method-capi_e9dd66b725dd4ab7"></a>
 ## `h264bsdCheckPicOrderCntLsb`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -575,7 +617,19 @@ Source: [h264bsd_slice_header.c:842](https://github.com/oneam/h264bsd/blob/42bcb
 u32 h264bsdCheckPicOrderCntLsb ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , nalUnitType_e nalUnitType , u32 * picOrderCntLsb )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid stream data
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L996):**
+
+```lm2
+video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdCheckPicOrderCntLsb
 
@@ -593,16 +647,7 @@ nalUnitType     type of the current NAL unit
 Outputs:
 picOrderCntLsb  value is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid stream data
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L996):**
-
-```lm2
-video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_header.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-951)
 
@@ -613,6 +658,8 @@ Source: [h264bsd_slice_header.c:927](https://github.com/oneam/h264bsd/blob/42bcb
 
 <a id="method-capi_cf139f0a061b16fd"></a>
 ## `h264bsdCheckPpsId`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -627,7 +674,19 @@ Source: [h264bsd_slice_header.c:927](https://github.com/oneam/h264bsd/blob/42bcb
 u32 h264bsdCheckPpsId ( strmData_t * pStrmData , u32 * ppsId )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid stream data
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCheckPpsId`](../video.lm2#L1110):**
+
+```lm2
+video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdCheckPpsId
 
@@ -643,16 +702,7 @@ pStrmData       pointer to stream data structure
 Outputs:
 picParamSetId   value is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid stream data
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCheckPpsId`](../video.lm2#L1110):**
-
-```lm2
-video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_header.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-731)
 
@@ -663,6 +713,8 @@ Source: [h264bsd_slice_header.c:709](https://github.com/oneam/h264bsd/blob/42bcb
 
 <a id="method-capi_fefd7a42662d0e33"></a>
 ## `h264bsdCheckPriorPicsFlag`
+
+lint -e715 disable lint info nalUnitType not referenced
 
 ### Arguments
 
@@ -679,8 +731,6 @@ Source: [h264bsd_slice_header.c:709](https://github.com/oneam/h264bsd/blob/42bcb
 ```c
 u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t * pStrmData , const seqParamSet_t * pSeqParamSet , const picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType )
 ```
-
-lint -e715 disable lint info nalUnitType not referenced
 
 **Native result:** `u32`.
 
@@ -700,6 +750,8 @@ Source: [h264bsd_slice_header.c:1399](https://github.com/oneam/h264bsd/blob/42bc
 <a id="method-capi_7b562c93a5e8138e"></a>
 ## `h264bsdCheckRedundantPicCnt`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -716,7 +768,19 @@ Source: [h264bsd_slice_header.c:1399](https://github.com/oneam/h264bsd/blob/42bc
 u32 h264bsdCheckRedundantPicCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnitType_e nalUnitType , u32 * redundantPicCnt )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid stream data
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCheckRedundantPicCnt`](../video.lm2#L1038):**
+
+```lm2
+video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdCheckRedundantPicCnt
 
@@ -735,16 +799,7 @@ nalUnitType     type of the current NAL unit
 Outputs:
 redundantPicCnt value is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid stream data
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCheckRedundantPicCnt`](../video.lm2#L1038):**
-
-```lm2
-video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_header.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-1262)
 
@@ -755,6 +810,8 @@ Source: [h264bsd_slice_header.c:1237](https://github.com/oneam/h264bsd/blob/42bc
 
 <a id="method-capi_90e7a9011b0c9f94"></a>
 ## `h264bsdCheckValidParamSets`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -768,16 +825,6 @@ Source: [h264bsd_slice_header.c:1237](https://github.com/oneam/h264bsd/blob/42bc
 u32 h264bsdCheckValidParamSets ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
-
-Function: h264bsdCheckValidParamSets
-
-Functional description:
-Check if any valid parameter set combinations (SPS/PPS) exists.
-
-Inputs:
-pStorage    pointer to storage structure
-
 **Result:** 1       at least one valid SPS/PPS combination found
 0       no valid param set combinations found
 
@@ -788,6 +835,19 @@ pStorage    pointer to storage structure
 ```lm2
 video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Function: h264bsdCheckValidParamSets
+
+Functional description:
+Check if any valid parameter set combinations (SPS/PPS) exists.
+
+Inputs:
+pStorage    pointer to storage structure
+
+</details>
 
 **C implementation:** [h264bsd_decoder.c:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-864)
 
@@ -828,6 +888,8 @@ Source: [h264bsd_macroblock_layer.h:208](https://github.com/oneam/h264bsd/blob/4
 <a id="method-capi_6bc174804c2ab2a4"></a>
 ## `h264bsdCompareSeqParamSets`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -841,7 +903,16 @@ Source: [h264bsd_macroblock_layer.h:208](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdCompareSeqParamSets ( seqParamSet_t * pSps1 , seqParamSet_t * pSps2 )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdCompareSeqParamSets`](../video.lm2#L1784):**
+
+```lm2
+video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdCompareSeqParamSets
 
@@ -858,13 +929,7 @@ Outputs:
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdCompareSeqParamSets`](../video.lm2#L1784):**
-
-```lm2
-video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
-```
+</details>
 
 **C implementation:** [h264bsd_seq_param_set.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-509)
 
@@ -875,6 +940,8 @@ Source: [h264bsd_seq_param_set.c:492](https://github.com/oneam/h264bsd/blob/42bc
 
 <a id="method-capi_c7d4a661db36e98d"></a>
 ## `h264bsdComputeSliceGroupMap`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -887,7 +954,18 @@ Source: [h264bsd_seq_param_set.c:492](https://github.com/oneam/h264bsd/blob/42bc
 void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCycle )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdComputeSliceGroupMap`](../video.lm2#L820):**
+
+```lm2
+video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdComputeSliceGroupMap
 
@@ -902,15 +980,7 @@ sliceGroupChangeCycle
 Outputs:
 none
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdComputeSliceGroupMap`](../video.lm2#L820):**
-
-```lm2
-video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-576)
 
@@ -921,6 +991,8 @@ Source: [h264bsd_storage.c:556](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_01075c0dd3ed3069"></a>
 ## `h264bsdConceal`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -936,7 +1008,18 @@ Source: [h264bsd_storage.c:556](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdConceal ( storage_t * pStorage , image_t * currImage , u32 sliceType )
 ```
 
+**Result:** HANTRO_OK
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdConceal`](../video.lm2#L635):**
+
+```lm2
+video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdConceal
 
@@ -994,15 +1077,7 @@ sliceType       type of the slice
 Outputs:
 currImage       concealed macroblocks will be written here
 
-**Result:** HANTRO_OK
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdConceal`](../video.lm2#L635):**
-
-```lm2
-video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
-```
+</details>
 
 **C implementation:** [h264bsd_conceal.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=en#line-124)
 
@@ -1013,6 +1088,8 @@ Source: [h264bsd_conceal.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 <a id="method-capi_98a5337727438e35"></a>
 ## `h264bsdConvertToBGRA`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1027,7 +1104,18 @@ Source: [h264bsd_conceal.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdConvertToBGRA`](../video.lm2#L1619):**
+
+```lm2
+video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdConvertToBGRA
 
@@ -1047,15 +1135,7 @@ data        pointer to decoded image data
 Outputs:
 pOutput     pointer to the buffer where the BGRA data will be written
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdConvertToBGRA`](../video.lm2#L1619):**
-
-```lm2
-video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1244)
 
@@ -1066,6 +1146,8 @@ Source: [h264bsd_decoder.c:1219](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 <a id="method-capi_264231cb63c00539"></a>
 ## `h264bsdConvertToRGBA`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1080,7 +1162,18 @@ Source: [h264bsd_decoder.c:1219](https://github.com/oneam/h264bsd/blob/42bcb5d75
 void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdConvertToRGBA`](../video.lm2#L1629):**
+
+```lm2
+video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdConvertToRGBA
 
@@ -1100,15 +1193,7 @@ data        pointer to decoded image data
 Outputs:
 pOutput     pointer to the buffer where the RGBA data will be written
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdConvertToRGBA`](../video.lm2#L1629):**
-
-```lm2
-video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1163)
 
@@ -1119,6 +1204,8 @@ Source: [h264bsd_decoder.c:1138](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 <a id="method-capi_29584b41e7b9e2a0"></a>
 ## `h264bsdConvertToYCbCrA`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1133,7 +1220,18 @@ Source: [h264bsd_decoder.c:1138](https://github.com/oneam/h264bsd/blob/42bcb5d75
 void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdConvertToYCbCrA`](../video.lm2#L1639):**
+
+```lm2
+video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdConvertToYCbCrA
 
@@ -1152,15 +1250,7 @@ data        pointer to decoded image data
 Outputs:
 pOutput     pointer to the buffer where the YCbCrA data will be written
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdConvertToYCbCrA`](../video.lm2#L1639):**
-
-```lm2
-video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1324)
 
@@ -1171,6 +1261,8 @@ Source: [h264bsd_decoder.c:1300](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 <a id="method-capi_d95083c99fbd0633"></a>
 ## `h264bsdCountLeadingZeros`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1185,7 +1277,18 @@ Source: [h264bsd_decoder.c:1300](https://github.com/oneam/h264bsd/blob/42bcb5d75
 u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
 ```
 
+**Result:** number of leading zeros in the code word
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCountLeadingZeros`](../video.lm2#L2088):**
+
+```lm2
+video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.1  Function: h264bsdCountLeadingZeros
 
@@ -1200,15 +1303,7 @@ length  number of bits in the code word
 Outputs:
 none
 
-**Result:** number of leading zeros in the code word
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCountLeadingZeros`](../video.lm2#L2088):**
-
-```lm2
-video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
-```
+</details>
 
 **C implementation:** [h264bsd_util.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-81)
 
@@ -1219,6 +1314,8 @@ Source: [h264bsd_util.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_439d7a02394763d4"></a>
 ## `h264bsdCroppingParams`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1235,7 +1332,18 @@ Source: [h264bsd_util.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * left , u32 * width , u32 * top , u32 * height )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdCroppingParams`](../video.lm2#L759):**
+
+```lm2
+video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: hh264bsdCroppingParams
 
@@ -1253,15 +1361,7 @@ width           width of the image after cropping is stored here
 topOffset       cropping top offset in pixels is stored here
 height          height of the image after cropping is stored here
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdCroppingParams`](../video.lm2#L759):**
-
-```lm2
-video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-970)
 
@@ -1272,6 +1372,8 @@ Source: [h264bsd_decoder.c:947](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_c1b625c2f0adf553"></a>
 ## `h264bsdDecode`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1289,7 +1391,24 @@ Source: [h264bsd_decoder.c:947](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdDecode ( storage_t * pStorage , u8 * byteStrm , u32 len , u32 picId , u32 * readBytes )
 ```
 
+**Result:** H264BSD_RDY             decoding finished, nothing special
+H264BSD_PIC_RDY         decoding of a picture finished
+H264BSD_HDRS_RDY        param sets activated, information like
+picture dimensions etc can be read
+H264BSD_ERROR           error in decoding
+H264BSD_PARAM_SET_ERROR serius error in decoding, failed to
+activate param sets
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecode`](../video.lm2#L782):**
+
+```lm2
+video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdDecode
 
@@ -1315,21 +1434,7 @@ Outputs:
 readBytes       number of bytes read from the stream is stored
 here
 
-**Result:** H264BSD_RDY             decoding finished, nothing special
-H264BSD_PIC_RDY         decoding of a picture finished
-H264BSD_HDRS_RDY        param sets activated, information like
-picture dimensions etc can be read
-H264BSD_ERROR           error in decoding
-H264BSD_PARAM_SET_ERROR serius error in decoding, failed to
-activate param sets
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecode`](../video.lm2#L782):**
-
-```lm2
-video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-152)
 
@@ -1340,6 +1445,8 @@ Source: [h264bsd_decoder.c:115](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_178837f759e78f26"></a>
 ## `h264bsdDecodeExpGolombMapped`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1355,7 +1462,19 @@ Source: [h264bsd_decoder.c:115](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdDecodeExpGolombMapped ( strmData_t * pStrmData , u32 * value , u32 isIntra )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      failure, no valid code word found
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1157):**
+
+```lm2
+video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.3  Function: h264bsdDecodeExpGolombMapped
 
@@ -1373,16 +1492,7 @@ be used
 Outputs:
 value           decoded code word is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      failure, no valid code word found
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1157):**
-
-```lm2
-video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
-```
+</details>
 
 **C implementation:** [h264bsd_vlc.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-302)
 
@@ -1393,6 +1503,8 @@ Source: [h264bsd_vlc.c:278](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_a0d615548b14b32e"></a>
 ## `h264bsdDecodeExpGolombSigned`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1407,7 +1519,19 @@ Source: [h264bsd_vlc.c:278](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 u32 h264bsdDecodeExpGolombSigned ( strmData_t * pStrmData , i32 * value )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      failure, no valid code word found
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeExpGolombSigned`](../video.lm2#L853):**
+
+```lm2
+video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.2  Function: h264bsdDecodeExpGolombSigned
 
@@ -1430,16 +1554,7 @@ pStrmData       pointer to stream data structure
 Outputs:
 value           decoded code word is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      failure, no valid code word found
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeExpGolombSigned`](../video.lm2#L853):**
-
-```lm2
-video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
-```
+</details>
 
 **C implementation:** [h264bsd_vlc.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-232)
 
@@ -1450,6 +1565,8 @@ Source: [h264bsd_vlc.c:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_79617c18407b9545"></a>
 ## `h264bsdDecodeExpGolombTruncated`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1465,7 +1582,19 @@ Source: [h264bsd_vlc.c:203](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 u32 h264bsdDecodeExpGolombTruncated ( strmData_t * pStrmData , u32 * value , u32 greaterThanOne )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      failure, no valid code word found
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L1141):**
+
+```lm2
+video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.4  Function: h264bsdDecodeExpGolombTruncated
 
@@ -1491,16 +1620,7 @@ greaterThanOne  flag to indicate if range is wider than [0,1]
 Outputs:
 value           decoded code word is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      failure, no valid code word found
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L1141):**
-
-```lm2
-video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
-```
+</details>
 
 **C implementation:** [h264bsd_vlc.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-365)
 
@@ -1511,6 +1631,8 @@ Source: [h264bsd_vlc.c:333](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_a886825cfffaf152"></a>
 ## `h264bsdDecodeExpGolombUnsigned`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1525,7 +1647,20 @@ Source: [h264bsd_vlc.c:333](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 u32 h264bsdDecodeExpGolombUnsigned ( strmData_t * pStrmData , u32 * value )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      failure, no valid code word found, note exception
+with BIG_CODE_NUM
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L1124):**
+
+```lm2
+video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.1  Function: h264bsdDecodeExpGolombUnsigned
 
@@ -1552,17 +1687,7 @@ pStrmData       pointer to stream data structure
 Outputs:
 codeNum         decoded code word is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      failure, no valid code word found, note exception
-with BIG_CODE_NUM
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L1124):**
-
-```lm2
-video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
-```
+</details>
 
 **C implementation:** [h264bsd_vlc.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=en#line-105)
 
@@ -1573,6 +1698,8 @@ Source: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d
 
 <a id="method-capi_f127c7289ff61b3f"></a>
 ## `h264bsdDecodeMacroblock`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1593,7 +1720,19 @@ Source: [h264bsd_vlc.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d
 u32 h264bsdDecodeMacroblock ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , image_t * currImage , dpbStorage_t * dpb , i32 * qpY , u32 mbNum , u32 constrainedIntraPredFlag , u8 * data )
 ```
 
+**Result:** HANTRO_OK     success
+HANTRO_NOK    error in macroblock decoding
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeMacroblock`](../video.lm2#L498):**
+
+```lm2
+video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdDecodeMacroblock
 
@@ -1614,16 +1753,7 @@ Outputs:
 pMb           structure is updated with current macroblock
 currImage     decoded macroblock is written into output image
 
-**Result:** HANTRO_OK     success
-HANTRO_NOK    error in macroblock decoding
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeMacroblock`](../video.lm2#L498):**
-
-```lm2
-video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
-```
+</details>
 
 **C implementation:** [h264bsd_macroblock_layer.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-965)
 
@@ -1634,6 +1764,8 @@ Source: [h264bsd_macroblock_layer.c:938](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_1d8d36d391e6dd1d"></a>
 ## `h264bsdDecodeMacroblockLayer`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1651,7 +1783,19 @@ Source: [h264bsd_macroblock_layer.c:938](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdDecodeMacroblockLayer ( strmData_t * pStrmData , macroblockLayer_t * pMbLayer , mbStorage_t * pMb , u32 sliceType , u32 numRefIdxActive )
 ```
 
+**Result:** HANTRO_OK         success
+HANTRO_NOK        end of stream or error in stream
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeMacroblockLayer`](../video.lm2#L894):**
+
+```lm2
+video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdDecodeMacroblockLayer
 
@@ -1667,16 +1811,7 @@ numRefIdxActive   maximum reference index
 Outputs:
 pMbLayer          stores the macroblock data parsed from stream
 
-**Result:** HANTRO_OK         success
-HANTRO_NOK        end of stream or error in stream
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeMacroblockLayer`](../video.lm2#L894):**
-
-```lm2
-video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
-```
+</details>
 
 **C implementation:** [h264bsd_macroblock_layer.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-134)
 
@@ -1687,6 +1822,8 @@ Source: [h264bsd_macroblock_layer.c:112](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_6f60c16618fc31a5"></a>
 ## `h264bsdDecodeNalUnit`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1701,7 +1838,19 @@ Source: [h264bsd_macroblock_layer.c:112](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdDecodeNalUnit ( strmData_t * pStrmData , nalUnit_t * pNalUnit )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid NAL unit header information
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeNalUnit`](../video.lm2#L909):**
+
+```lm2
+video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdDecodeNalUnit
 
@@ -1714,16 +1863,7 @@ pStrmData       pointer to stream data structure
 Outputs:
 pNalUnit        NAL unit header information is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid NAL unit header information
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeNalUnit`](../video.lm2#L909):**
-
-```lm2
-video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
-```
+</details>
 
 **C implementation:** [h264bsd_nal_unit.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=en#line-69)
 
@@ -1734,6 +1874,8 @@ Source: [h264bsd_nal_unit.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_f39c65f309ebcf44"></a>
 ## `h264bsdDecodePicOrderCnt`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1750,7 +1892,18 @@ Source: [h264bsd_nal_unit.c:50](https://github.com/oneam/h264bsd/blob/42bcb5d753
 i32 h264bsdDecodePicOrderCnt ( pocStorage_t * poc , seqParamSet_t * sps , sliceHeader_t * sliceHeader , nalUnit_t * pNalUnit )
 ```
 
+**Result:** picture order count
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodePicOrderCnt`](../video.lm2#L619):**
+
+```lm2
+video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdDecodePicOrderCnt
 
@@ -1775,15 +1928,7 @@ a reference picture
 Outputs:
 poc         results stored here for computation of next POC
 
-**Result:** picture order count
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodePicOrderCnt`](../video.lm2#L619):**
-
-```lm2
-video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
-```
+</details>
 
 **C implementation:** [h264bsd_pic_order_cnt.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=en#line-80)
 
@@ -1794,6 +1939,8 @@ Source: [h264bsd_pic_order_cnt.c:50](https://github.com/oneam/h264bsd/blob/42bcb
 
 <a id="method-capi_be94eaeff1db64dd"></a>
 ## `h264bsdDecodePicParamSet`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1808,7 +1955,20 @@ Source: [h264bsd_pic_order_cnt.c:50](https://github.com/oneam/h264bsd/blob/42bcb
 u32 h264bsdDecodePicParamSet ( strmData_t * pStrmData , picParamSet_t * pPicParamSet )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      failure, invalid information or end of stream
+MEMORY_ALLOCATION_ERROR for memory allocation failure
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodePicParamSet`](../video.lm2#L943):**
+
+```lm2
+video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdDecodePicParamSet
 
@@ -1831,17 +1991,7 @@ pStrmData       pointer to stream data structure
 Outputs:
 pPicParamSet    decoded information is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      failure, invalid information or end of stream
-MEMORY_ALLOCATION_ERROR for memory allocation failure
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodePicParamSet`](../video.lm2#L943):**
-
-```lm2
-video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
-```
+</details>
 
 **C implementation:** [h264bsd_pic_param_set.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=en#line-90)
 
@@ -1852,6 +2002,8 @@ Source: [h264bsd_pic_param_set.c:59](https://github.com/oneam/h264bsd/blob/42bcb
 
 <a id="method-capi_020e9d6074e0b5d6"></a>
 ## `h264bsdDecodeResidualBlockCavlc`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1868,7 +2020,22 @@ Source: [h264bsd_pic_param_set.c:59](https://github.com/oneam/h264bsd/blob/42bcb
 u32 h264bsdDecodeResidualBlockCavlc ( strmData_t * pStrmData , i32 * coeffLevel , i32 nc , u32 maxNumCoeff )
 ```
 
+**Result:** numCoeffs             on bits [4,11] if successful
+coeffMap              on bits [16,31] if successful, this is bit map
+where each bit indicates if the corresponding
+coefficient was zero (0) or non-zero (1)
+HANTRO_NOK            end of stream or error in stream
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L873):**
+
+```lm2
+video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: DecodeResidualBlockCavlc
 
@@ -1884,19 +2051,7 @@ maxNumCoeff           maximum number of residual coefficients
 Outputs:
 coeffLevel            stores decoded coefficient levels
 
-**Result:** numCoeffs             on bits [4,11] if successful
-coeffMap              on bits [16,31] if successful, this is bit map
-where each bit indicates if the corresponding
-coefficient was zero (0) or non-zero (1)
-HANTRO_NOK            end of stream or error in stream
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L873):**
-
-```lm2
-video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
-```
+</details>
 
 **C implementation:** [h264bsd_cavlc.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=en#line-749)
 
@@ -1907,6 +2062,8 @@ Source: [h264bsd_cavlc.c:724](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 
 <a id="method-capi_797ef26fa893361f"></a>
 ## `h264bsdDecodeSeiMessage`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1923,7 +2080,16 @@ Source: [h264bsd_cavlc.c:724](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 u32 h264bsdDecodeSeiMessage ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet , seiMessage_t * pSeiMessage , u32 numSliceGroups )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdDecodeSeiMessage`](../video.lm2#L1055):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdDecodeSeiMessage
 
@@ -1936,13 +2102,7 @@ Outputs:
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdDecodeSeiMessage`](../video.lm2#L1055):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
-```
+</details>
 
 **C implementation:** [h264bsd_sei.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=en#line-179)
 
@@ -1953,6 +2113,8 @@ Source: [h264bsd_sei.c:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_e90b532a937a7790"></a>
 ## `h264bsdDecodeSeqParamSet`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -1967,7 +2129,20 @@ Source: [h264bsd_sei.c:166](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 u32 h264bsdDecodeSeqParamSet ( strmData_t * pStrmData , seqParamSet_t * pSeqParamSet )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      failure, invalid information or end of stream
+MEMORY_ALLOCATION_ERROR for memory allocation failure
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeSeqParamSet`](../video.lm2#L958):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdDecodeSeqParamSet
 
@@ -1984,17 +2159,7 @@ pStrmData       pointer to stream data structure
 Outputs:
 pSeqParamSet    decoded information is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      failure, invalid information or end of stream
-MEMORY_ALLOCATION_ERROR for memory allocation failure
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeSeqParamSet`](../video.lm2#L958):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
-```
+</details>
 
 **C implementation:** [h264bsd_seq_param_set.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=en#line-84)
 
@@ -2005,6 +2170,8 @@ Source: [h264bsd_seq_param_set.c:60](https://github.com/oneam/h264bsd/blob/42bcb
 
 <a id="method-capi_9ba2b212d6e708d9"></a>
 ## `h264bsdDecodeSliceData`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2021,7 +2188,19 @@ Source: [h264bsd_seq_param_set.c:60](https://github.com/oneam/h264bsd/blob/42bcb
 u32 h264bsdDecodeSliceData ( strmData_t * pStrmData , storage_t * pStorage , image_t * currImage , sliceHeader_t * pSliceHeader )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid stream data
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeSliceData`](../video.lm2#L1095):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.1  Function name: h264bsdDecodeSliceData
 
@@ -2045,16 +2224,7 @@ currImage       processed macroblocks are written to current image
 pStorage        mbStorage structure of each processed macroblock
 is updated here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid stream data
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeSliceData`](../video.lm2#L1095):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_data.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-86)
 
@@ -2065,6 +2235,8 @@ Source: [h264bsd_slice_data.c:56](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 <a id="method-capi_b543ee9a4291dc61"></a>
 ## `h264bsdDecodeSliceGroupMap`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2080,7 +2252,18 @@ Source: [h264bsd_slice_data.c:56](https://github.com/oneam/h264bsd/blob/42bcb5d7
 void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGroupChangeCycle , u32 picWidth , u32 picHeight )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1270):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdDecodeSliceGroupMap
 
@@ -2099,15 +2282,7 @@ picHeight               picture height in macroblocks
 Outputs:
 map                     slice group map is stored here
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1270):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_group_map.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=en#line-504)
 
@@ -2118,6 +2293,8 @@ Source: [h264bsd_slice_group_map.c:480](https://github.com/oneam/h264bsd/blob/42
 
 <a id="method-capi_c50b0b5fcf92f1b4"></a>
 ## `h264bsdDecodeSliceHeader`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2135,7 +2312,19 @@ Source: [h264bsd_slice_group_map.c:480](https://github.com/oneam/h264bsd/blob/42
 u32 h264bsdDecodeSliceHeader ( strmData_t * pStrmData , sliceHeader_t * pSliceHeader , seqParamSet_t * pSeqParamSet , picParamSet_t * pPicParamSet , nalUnit_t * pNalUnit )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid stream data or end of stream
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeSliceHeader`](../video.lm2#L1076):**
+
+```lm2
+video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdDecodeSliceHeader
 
@@ -2151,16 +2340,7 @@ pNalUnit        pointer to current NAL unit structure
 Outputs:
 pSliceHeader    decoded data is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid stream data or end of stream
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeSliceHeader`](../video.lm2#L1076):**
-
-```lm2
-video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_header.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=en#line-96)
 
@@ -2171,6 +2351,8 @@ Source: [h264bsd_slice_header.c:74](https://github.com/oneam/h264bsd/blob/42bcb5
 
 <a id="method-capi_1617ef3ec9108f8f"></a>
 ## `h264bsdDecodeVuiParameters`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2185,7 +2367,19 @@ Source: [h264bsd_slice_header.c:74](https://github.com/oneam/h264bsd/blob/42bcb5
 u32 h264bsdDecodeVuiParameters ( strmData_t * pStrmData , vuiParameters_t * pVuiParameters )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      invalid stream data or end of stream
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdDecodeVuiParameters`](../video.lm2#L1172):**
+
+```lm2
+video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdDecodeVuiParameters
 
@@ -2198,16 +2392,7 @@ pStrmData       pointer to stream data structure
 Outputs:
 pVuiParameters  decoded information is stored here
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      invalid stream data or end of stream
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdDecodeVuiParameters`](../video.lm2#L1172):**
-
-```lm2
-video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
-```
+</details>
 
 **C implementation:** [h264bsd_vui.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=en#line-82)
 
@@ -2218,6 +2403,8 @@ Source: [h264bsd_vui.c:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d
 
 <a id="method-capi_56edf3d82b3b6999"></a>
 ## `h264bsdDpbOutputPicture`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2231,13 +2418,6 @@ Source: [h264bsd_vui.c:63](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d
 dpbOutPicture_t * h264bsdDpbOutputPicture ( dpbStorage_t * dpb )
 ```
 
-------------------------------------------------------------------------------
-
-Function: h264bsdDpbOutputPicture
-
-Functional description:
-Function to get next display order picture from the output buffer.
-
 **Result:** pointer to output picture structure, NULL if no pictures to
 display
 
@@ -2249,6 +2429,16 @@ display
 video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Function: h264bsdDpbOutputPicture
+
+Functional description:
+Function to get next display order picture from the output buffer.
+
+</details>
+
 **C implementation:** [h264bsd_dpb.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1473)
 
 Source: [h264bsd_dpb.c:1460](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L1460) · [h264bsd_dpb.h:143](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L143)
@@ -2258,6 +2448,8 @@ Source: [h264bsd_dpb.c:1460](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 <a id="method-capi_425f413b59555bf9"></a>
 ## `h264bsdExtractNalUnit`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2274,7 +2466,19 @@ Source: [h264bsd_dpb.c:1460](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 u32 h264bsdExtractNalUnit ( u8 * pByteStream , u32 len , strmData_t * pStrmData , u32 * readBytes )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      error in byte stream
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdExtractNalUnit`](../video.lm2#L1602):**
+
+```lm2
+video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: ExtractNalUnit
 
@@ -2297,16 +2501,7 @@ Outputs:
 pStrmData       stream information is stored here
 readBytes       number of bytes "consumed" from the stream buffer
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      error in byte stream
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdExtractNalUnit`](../video.lm2#L1602):**
-
-```lm2
-video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
-```
+</details>
 
 **C implementation:** [h264bsd_byte_stream.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=en#line-81)
 
@@ -2317,6 +2512,8 @@ Source: [h264bsd_byte_stream.c:52](https://github.com/oneam/h264bsd/blob/42bcb5d
 
 <a id="method-capi_7a04e6c7054e3e58"></a>
 ## `h264bsdFillBlock`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2336,7 +2533,16 @@ Source: [h264bsd_byte_stream.c:52](https://github.com/oneam/h264bsd/blob/42bcb5d
 void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32 height , u32 blockWidth , u32 blockHeight , u32 fillScanLength )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdFillBlock`](../video.lm2#L1457):**
+
+```lm2
+video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdFillBlock
 
@@ -2358,13 +2564,7 @@ fill              pointer to array where output block is written
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdFillBlock`](../video.lm2#L1457):**
-
-```lm2
-video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
-```
+</details>
 
 **C implementation:** [h264bsd_reconstruct.c:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2244)
 
@@ -2375,6 +2575,8 @@ Source: [h264bsd_reconstruct.c:2222](https://github.com/oneam/h264bsd/blob/42bcb
 
 <a id="method-capi_69a14b56f2011420"></a>
 ## `h264bsdFillRow7`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2390,7 +2592,16 @@ Source: [h264bsd_reconstruct.c:2222](https://github.com/oneam/h264bsd/blob/42bcb
 void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdFillRow7`](../video.lm2#L1331):**
+
+```lm2
+video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdFillRow7
 
@@ -2408,13 +2619,7 @@ fill      pointer where samples are stored
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdFillRow7`](../video.lm2#L1331):**
-
-```lm2
-video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
-```
+</details>
 
 **C implementation:** [h264bsd_reconstruct.c:2192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-2192)
 
@@ -2455,6 +2660,8 @@ Source: [h264bsd_deblocking.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d7
 <a id="method-capi_8868a3288054e45a"></a>
 ## `h264bsdFlushBits`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2468,7 +2675,19 @@ Source: [h264bsd_deblocking.h:52](https://github.com/oneam/h264bsd/blob/42bcb5d7
 u32 h264bsdFlushBits ( strmData_t * pStrmData , u32 numBits )
 ```
 
+**Result:** HANTRO_OK       success
+END_OF_STREAM   not enough bits left
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdFlushBits`](../video.lm2#L1187):**
+
+```lm2
+video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdFlushBits
 
@@ -2482,16 +2701,7 @@ numBits         number of bits to remove
 Output:
 none
 
-**Result:** HANTRO_OK       success
-END_OF_STREAM   not enough bits left
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdFlushBits`](../video.lm2#L1187):**
-
-```lm2
-video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
-```
+</details>
 
 **C implementation:** [h264bsd_stream.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-189)
 
@@ -2503,6 +2713,8 @@ Source: [h264bsd_stream.c:169](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 <a id="method-capi_3f1b68bc2b3b62eb"></a>
 ## `h264bsdFlushBuffer`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2513,7 +2725,16 @@ Source: [h264bsd_stream.c:169](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 void h264bsdFlushBuffer ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdFlushBuffer`](../video.lm2#L1864):**
+
+```lm2
+video\h264bsd\h264bsdFlushBuffer(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdFlushBuffer
 
@@ -2525,13 +2746,7 @@ pStorage    pointer to storage data structure
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdFlushBuffer`](../video.lm2#L1864):**
-
-```lm2
-video\h264bsd\h264bsdFlushBuffer(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-834)
 
@@ -2543,6 +2758,8 @@ Source: [h264bsd_decoder.c:822](https://github.com/oneam/h264bsd/blob/42bcb5d753
 <a id="method-capi_acc63da2101fb572"></a>
 ## `h264bsdFlushDpb`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2553,7 +2770,16 @@ Source: [h264bsd_decoder.c:822](https://github.com/oneam/h264bsd/blob/42bcb5d753
 void h264bsdFlushDpb ( dpbStorage_t * dpb )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdFlushDpb`](../video.lm2#L1743):**
+
+```lm2
+video\h264bsd\h264bsdFlushDpb(input_dpb)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdFlushDpb
 
@@ -2565,13 +2791,7 @@ re-ordering purposes.
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdFlushDpb`](../video.lm2#L1743):**
-
-```lm2
-video\h264bsd\h264bsdFlushDpb(input_dpb)
-```
+</details>
 
 **C implementation:** [h264bsd_dpb.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1501)
 
@@ -2583,6 +2803,8 @@ Source: [h264bsd_dpb.c:1489](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 <a id="method-capi_c7c21b60f0282daa"></a>
 ## `h264bsdFree`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2593,7 +2815,18 @@ Source: [h264bsd_dpb.c:1489](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 void h264bsdFree ( storage_t * pStorage )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdFree`](../video.lm2#L1871):**
+
+```lm2
+video\h264bsd\h264bsdFree(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdFree
 
@@ -2606,15 +2839,7 @@ pStorage            pointer to storage structure
 Outputs:
 none
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdFree`](../video.lm2#L1871):**
-
-```lm2
-video\h264bsd\h264bsdFree(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1133)
 
@@ -2626,6 +2851,8 @@ Source: [h264bsd_decoder.c:1115](https://github.com/oneam/h264bsd/blob/42bcb5d75
 <a id="method-capi_6c972a1f804afe88"></a>
 ## `h264bsdFreeDpb`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2636,7 +2863,16 @@ Source: [h264bsd_decoder.c:1115](https://github.com/oneam/h264bsd/blob/42bcb5d75
 void h264bsdFreeDpb ( dpbStorage_t * dpb )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdFreeDpb`](../video.lm2#L1749):**
+
+```lm2
+video\h264bsd\h264bsdFreeDpb(input_dpb)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdFreeDpb
 
@@ -2645,13 +2881,7 @@ Function to free memories reserved for the DPB.
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdFreeDpb`](../video.lm2#L1749):**
-
-```lm2
-video\h264bsd\h264bsdFreeDpb(input_dpb)
-```
+</details>
 
 **C implementation:** [h264bsd_dpb.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1524)
 
@@ -2662,6 +2892,8 @@ Source: [h264bsd_dpb.c:1515](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 <a id="method-capi_d9def4e63af4b46b"></a>
 ## `h264bsdGetBits`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2676,7 +2908,19 @@ Source: [h264bsd_dpb.c:1515](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 u32 h264bsdGetBits ( strmData_t * pStrmData , u32 numBits )
 ```
 
+**Result:** bits read from stream
+END_OF_STREAM if not enough bits left
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdGetBits`](../video.lm2#L1196):**
+
+```lm2
+video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdGetBits
 
@@ -2690,16 +2934,7 @@ numBits     number of bits to read
 Output:
 none
 
-**Result:** bits read from stream
-END_OF_STREAM if not enough bits left
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdGetBits`](../video.lm2#L1196):**
-
-```lm2
-video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
-```
+</details>
 
 **C implementation:** [h264bsd_stream.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-73)
 
@@ -2710,6 +2945,8 @@ Source: [h264bsd_stream.c:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 
 <a id="method-capi_fdbe85514e459fad"></a>
 ## `h264bsdGetNeighbourMb`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2724,7 +2961,19 @@ Source: [h264bsd_stream.c:53](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 mbStorage_t * h264bsdGetNeighbourMb ( mbStorage_t * pMb , neighbourMb_e neighbour )
 ```
 
+**Result:** pointer to neighbour macroblock
+NULL if not available
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdGetNeighbourMb`](../video.lm2#L448):**
+
+```lm2
+video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdGetNeighbourMb
 
@@ -2739,16 +2988,7 @@ neighbour   indicates which neighbour is wanted
 Outputs:
 none
 
-**Result:** pointer to neighbour macroblock
-NULL if not available
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdGetNeighbourMb`](../video.lm2#L448):**
-
-```lm2
-video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
-```
+</details>
 
 **C implementation:** [h264bsd_neighbour.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-199)
 
@@ -2759,6 +2999,8 @@ Source: [h264bsd_neighbour.c:178](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 <a id="method-capi_687c36def289e346"></a>
 ## `h264bsdGetNeighbourPels`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2773,7 +3015,16 @@ Source: [h264bsd_neighbour.c:178](https://github.com/oneam/h264bsd/blob/42bcb5d7
 void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mbNum )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdGetNeighbourPels`](../video.lm2#L391):**
+
+```lm2
+video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdGetNeighbourPels
 
@@ -2783,13 +3034,7 @@ and 'left' arrays.
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdGetNeighbourPels`](../video.lm2#L391):**
-
-```lm2
-video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
-```
+</details>
 
 **C implementation:** [h264bsd_intra_prediction.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-545)
 
@@ -2800,6 +3045,8 @@ Source: [h264bsd_intra_prediction.c:535](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_dfcb44ba833de815"></a>
 ## `h264bsdGetRefPicData`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2814,14 +3061,6 @@ Source: [h264bsd_intra_prediction.c:535](https://github.com/oneam/h264bsd/blob/4
 u8 * h264bsdGetRefPicData ( dpbStorage_t * dpb , u32 index )
 ```
 
-------------------------------------------------------------------------------
-
-Function: h264bsdGetRefPicData
-
-Functional description:
-Function to get reference picture data from the reference picture
-list
-
 **Result:** pointer to desired reference picture data
 NULL if invalid index or non-existing picture referred
 
@@ -2833,6 +3072,17 @@ NULL if invalid index or non-existing picture referred
 video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Function: h264bsdGetRefPicData
+
+Functional description:
+Function to get reference picture data from the reference picture
+list
+
+</details>
+
 **C implementation:** [h264bsd_dpb.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-847)
 
 Source: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.c#L833) · [h264bsd_dpb.h:122](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_dpb.h#L122)
@@ -2842,6 +3092,8 @@ Source: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_e999410b22010c2b"></a>
 ## `h264bsdInit`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2856,7 +3108,18 @@ Source: [h264bsd_dpb.c:833](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 u32 h264bsdInit ( storage_t * pStorage , u32 noOutputReordering )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdInit`](../video.lm2#L808):**
+
+```lm2
+video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdInit
 
@@ -2870,15 +3133,7 @@ have to perform reordering of display images.
 Outputs:
 pStorage            pointer to initialized storage structure
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdInit`](../video.lm2#L808):**
-
-```lm2
-video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-90)
 
@@ -2889,6 +3144,8 @@ Source: [h264bsd_decoder.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 <a id="method-capi_ad7b814ea506c5d5"></a>
 ## `h264bsdInitDpb`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2907,7 +3164,19 @@ Source: [h264bsd_decoder.c:71](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 u32 h264bsdInitDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
 ```
 
+**Result:** HANTRO_OK       success
+MEMORY_ALLOCATION_ERROR if memory allocation failed
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdInitDpb`](../video.lm2#L300):**
+
+```lm2
+video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInitDpb
 
@@ -2931,16 +3200,7 @@ prepare to reorder frames for display
 Outputs:
 dpb             pointer to dpb data storage
 
-**Result:** HANTRO_OK       success
-MEMORY_ALLOCATION_ERROR if memory allocation failed
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdInitDpb`](../video.lm2#L300):**
-
-```lm2
-video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
-```
+</details>
 
 **C implementation:** [h264bsd_dpb.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-981)
 
@@ -2951,6 +3211,8 @@ Source: [h264bsd_dpb.c:951](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_22238c7504f53c6d"></a>
 ## `h264bsdInitMbNeighbours`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -2964,7 +3226,18 @@ Source: [h264bsd_dpb.c:951](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 picSizeInMbs )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdInitMbNeighbours`](../video.lm2#L601):**
+
+```lm2
+video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInitMbNeighbours
 
@@ -2983,15 +3256,7 @@ Outputs:
 pMbStorage      neighbour pointers of each mbStorage structure
 stored here
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdInitMbNeighbours`](../video.lm2#L601):**
-
-```lm2
-video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
-```
+</details>
 
 **C implementation:** [h264bsd_neighbour.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-128)
 
@@ -3003,6 +3268,8 @@ Source: [h264bsd_neighbour.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d7
 <a id="method-capi_72a3187b4728ae36"></a>
 ## `h264bsdInitRefPicList`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3013,7 +3280,18 @@ Source: [h264bsd_neighbour.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d7
 void h264bsdInitRefPicList ( dpbStorage_t * dpb )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdInitRefPicList`](../video.lm2#L1756):**
+
+```lm2
+video\h264bsd\h264bsdInitRefPicList(input_dpb)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInitRefPicList
 
@@ -3029,15 +3307,7 @@ dpb     pointer to dpb data structure
 Outputs:
 dpb     'list' field initialized
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdInitRefPicList`](../video.lm2#L1756):**
-
-```lm2
-video\h264bsd\h264bsdInitRefPicList(input_dpb)
-```
+</details>
 
 **C implementation:** [h264bsd_dpb.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1105)
 
@@ -3049,6 +3319,8 @@ Source: [h264bsd_dpb.c:1084](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 <a id="method-capi_43ea02b036cd194e"></a>
 ## `h264bsdInitStorage`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3059,7 +3331,18 @@ Source: [h264bsd_dpb.c:1084](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 void h264bsdInitStorage ( storage_t * pStorage )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdInitStorage`](../video.lm2#L1878):**
+
+```lm2
+video\h264bsd\h264bsdInitStorage(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function name: h264bsdInitStorage
 
@@ -3073,15 +3356,7 @@ Inputs:
 Outputs:
 pStorage    initialized data stored here
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdInitStorage`](../video.lm2#L1878):**
-
-```lm2
-video\h264bsd\h264bsdInitStorage(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-87)
 
@@ -3092,6 +3367,8 @@ Source: [h264bsd_storage.c:68](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 <a id="method-capi_28e37bd1f0987b97"></a>
 ## `h264bsdInterPrediction`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3110,7 +3387,19 @@ Source: [h264bsd_storage.c:68](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 u32 h264bsdInterPrediction ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , dpbStorage_t * dpb , u32 mbNum , image_t * image , u8 * data )
 ```
 
+**Result:** HANTRO_OK     success
+HANTRO_NOK    error in motion vector prediction
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdInterPrediction`](../video.lm2#L471):**
+
+```lm2
+video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInterPrediction
 
@@ -3132,16 +3421,7 @@ pMb           structure is updated with current macroblock
 currImage     current macroblock is written into image
 data          prediction is stored here
 
-**Result:** HANTRO_OK     success
-HANTRO_NOK    error in motion vector prediction
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdInterPrediction`](../video.lm2#L471):**
-
-```lm2
-video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
-```
+</details>
 
 **C implementation — source variants:** [h264bsd_inter_prediction.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-198) · [h264bsd_inter_prediction.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=en#line-361)
 
@@ -3152,6 +3432,8 @@ Source: [h264bsd_inter_prediction.c:171](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_292820b9aef5ab22"></a>
 ## `h264bsdInterpolateChromaHor`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3171,13 +3453,23 @@ Source: [h264bsd_inter_prediction.c:171](https://github.com/oneam/h264bsd/blob/4
 void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 chromaPartWidth , u32 chromaPartHeight )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdInterpolateChromaHor`](../video.lm2#L1407):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInterpolateChromaHor
 
 Functional description:
-This function performs chroma interpolation in horizontal direction.
-Overfilling is done only if needed. Reference image (pRef) is
+This function performs chroma interpolation in horizontal direction. Overfilling is done only if needed.
+
+Reference image (pRef) is
 read at correct position and the predicted part is written to
 macroblock's chrominance (predPartChroma)
 Inputs:
@@ -3194,13 +3486,7 @@ predPartChroma    pointer where predicted part is written
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdInterpolateChromaHor`](../video.lm2#L1407):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
-```
+</details>
 
 **C implementation:** [h264bsd_reconstruct.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-109)
 
@@ -3211,6 +3497,8 @@ Source: [h264bsd_reconstruct.c:86](https://github.com/oneam/h264bsd/blob/42bcb5d
 
 <a id="method-capi_8a07b90eb85010f2"></a>
 ## `h264bsdInterpolateChromaHorVer`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3231,7 +3519,16 @@ Source: [h264bsd_reconstruct.c:86](https://github.com/oneam/h264bsd/blob/42bcb5d
 void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 xFrac , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1583):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInterpolateChromaHorVer
 
@@ -3243,13 +3540,7 @@ is written to macroblock's chrominance (predPartChroma)
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1583):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
-```
+</details>
 
 **C implementation:** [h264bsd_reconstruct.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-301)
 
@@ -3260,6 +3551,8 @@ Source: [h264bsd_reconstruct.c:289](https://github.com/oneam/h264bsd/blob/42bcb5
 
 <a id="method-capi_abc96977cdd27008"></a>
 ## `h264bsdInterpolateChromaVer`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3279,7 +3572,16 @@ Source: [h264bsd_reconstruct.c:289](https://github.com/oneam/h264bsd/blob/42bcb5
 void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i32 y0 , u32 width , u32 height , u32 yFrac , u32 chromaPartWidth , u32 chromaPartHeight )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdInterpolateChromaVer`](../video.lm2#L1432):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInterpolateChromaVer
 
@@ -3291,13 +3593,7 @@ macroblock's chrominance (predPartChroma)
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdInterpolateChromaVer`](../video.lm2#L1432):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
-```
+</details>
 
 **C implementation:** [h264bsd_reconstruct.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-205)
 
@@ -3308,6 +3604,8 @@ Source: [h264bsd_reconstruct.c:193](https://github.com/oneam/h264bsd/blob/42bcb5
 
 <a id="method-capi_329ffed4f5c73b8b"></a>
 ## `h264bsdInterpolateHorHalf`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3326,7 +3624,16 @@ Source: [h264bsd_reconstruct.c:193](https://github.com/oneam/h264bsd/blob/42bcb5
 void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdInterpolateHorHalf`](../video.lm2#L1355):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInterpolateHorHalf
 
@@ -3338,13 +3645,7 @@ is written to macroblock array (mb)
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdInterpolateHorHalf`](../video.lm2#L1355):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
-```
+</details>
 
 **C implementation:** [h264bsd_reconstruct.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-742)
 
@@ -3428,6 +3729,8 @@ Source: [h264bsd_reconstruct.h:159](https://github.com/oneam/h264bsd/blob/42bcb5
 <a id="method-capi_20e234fad4438fd9"></a>
 ## `h264bsdInterpolateMidHalf`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3445,7 +3748,16 @@ Source: [h264bsd_reconstruct.h:159](https://github.com/oneam/h264bsd/blob/42bcb5
 void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdInterpolateMidHalf`](../video.lm2#L1368):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInterpolateMidHalf
 
@@ -3457,13 +3769,7 @@ part is written to macroblock array (mb)
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdInterpolateMidHalf`](../video.lm2#L1368):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
-```
+</details>
 
 **C implementation:** [h264bsd_reconstruct.c:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1209)
 
@@ -3547,6 +3853,8 @@ Source: [h264bsd_reconstruct.h:180](https://github.com/oneam/h264bsd/blob/42bcb5
 <a id="method-capi_b712f13b26b16e2b"></a>
 ## `h264bsdInterpolateVerHalf`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3564,7 +3872,16 @@ Source: [h264bsd_reconstruct.h:180](https://github.com/oneam/h264bsd/blob/42bcb5
 void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 width , u32 height , u32 partWidth , u32 partHeight )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdInterpolateVerHalf`](../video.lm2#L1381):**
+
+```lm2
+video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdInterpolateVerHalf
 
@@ -3576,13 +3893,7 @@ is written to macroblock array (mb)
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdInterpolateVerHalf`](../video.lm2#L1381):**
-
-```lm2
-video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
-```
+</details>
 
 **C implementation:** [h264bsd_reconstruct.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-490)
 
@@ -3630,6 +3941,8 @@ Source: [h264bsd_reconstruct.h:127](https://github.com/oneam/h264bsd/blob/42bcb5
 <a id="method-capi_446275260a8f3a01"></a>
 ## `h264bsdIntra16x16Prediction`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3647,7 +3960,16 @@ Source: [h264bsd_reconstruct.h:127](https://github.com/oneam/h264bsd/blob/42bcb5
 u32 h264bsdIntra16x16Prediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 constrainedIntraPred )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdIntra16x16Prediction`](../video.lm2#L542):**
+
+```lm2
+video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: Intra16x16Prediction
 
@@ -3658,13 +3980,7 @@ stored in macroblock array 'data'.
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdIntra16x16Prediction`](../video.lm2#L542):**
-
-```lm2
-video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
-```
+</details>
 
 **C implementation:** [h264bsd_intra_prediction.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-627)
 
@@ -3675,6 +3991,8 @@ Source: [h264bsd_intra_prediction.c:616](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_3ba0fd1fdcdb8fbf"></a>
 ## `h264bsdIntra4x4Prediction`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3693,7 +4011,16 @@ Source: [h264bsd_intra_prediction.c:616](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdIntra4x4Prediction ( mbStorage_t * pMb , u8 * data , macroblockLayer_t * mbLayer , u8 * above , u8 * left , u32 constrainedIntraPred )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdIntra4x4Prediction`](../video.lm2#L586):**
+
+```lm2
+video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: Intra4x4Prediction
 
@@ -3705,13 +4032,7 @@ block is stored in 'pMb' structure.
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdIntra4x4Prediction`](../video.lm2#L586):**
-
-```lm2
-video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
-```
+</details>
 
 **C implementation:** [h264bsd_intra_prediction.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-701)
 
@@ -3722,6 +4043,8 @@ Source: [h264bsd_intra_prediction.c:689](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_4b894d0350c67b9c"></a>
 ## `h264bsdIntraChromaPrediction`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3741,7 +4064,16 @@ Source: [h264bsd_intra_prediction.c:689](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdIntraChromaPrediction ( mbStorage_t * pMb , u8 * data , i32 residual [ ] [ 16 ] , u8 * above , u8 * left , u32 predMode , u32 constrainedIntraPred )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdIntraChromaPrediction`](../video.lm2#L565):**
+
+```lm2
+video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: IntraChromaPrediction
 
@@ -3751,13 +4083,7 @@ into prediction. The resulting chroma pixels are stored in 'data'.
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdIntraChromaPrediction`](../video.lm2#L565):**
-
-```lm2
-video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
-```
+</details>
 
 **C implementation:** [h264bsd_intra_prediction.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-845)
 
@@ -3768,6 +4094,8 @@ Source: [h264bsd_intra_prediction.c:835](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_d905bc8433842a0e"></a>
 ## `h264bsdIntraPrediction`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3786,7 +4114,19 @@ Source: [h264bsd_intra_prediction.c:835](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdIntraPrediction ( mbStorage_t * pMb , macroblockLayer_t * mbLayer , image_t * image , u32 mbNum , u32 constrainedIntraPred , u8 * data )
 ```
 
+**Result:** HANTRO_OK     success
+HANTRO_NOK    error in intra prediction
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdIntraPrediction`](../video.lm2#L521):**
+
+```lm2
+video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdIntraPrediction
 
@@ -3809,16 +4149,7 @@ pMb           structure is updated with current macroblock
 image         current macroblock is written into image
 data          current macroblock is stored here
 
-**Result:** HANTRO_OK     success
-HANTRO_NOK    error in intra prediction
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdIntraPrediction`](../video.lm2#L521):**
-
-```lm2
-video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
-```
+</details>
 
 **C implementation:** [h264bsd_intra_prediction.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=en#line-478)
 
@@ -3829,6 +4160,8 @@ Source: [h264bsd_intra_prediction.c:450](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_9d64f73680fc2cfa"></a>
 ## `h264bsdIsByteAligned`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3842,7 +4175,19 @@ Source: [h264bsd_intra_prediction.c:450](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdIsByteAligned ( strmData_t * )
 ```
 
+**Result:** TRUE        stream is byte aligned
+FALSE       stream is not byte aligned
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdIsByteAligned`](../video.lm2#L1905):**
+
+```lm2
+video\h264bsd\h264bsdIsByteAligned(input_arg1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdIsByteAligned
 
@@ -3855,16 +4200,7 @@ pStrmData   pointer to stream data structure
 Outputs:
 none
 
-**Result:** TRUE        stream is byte aligned
-FALSE       stream is not byte aligned
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdIsByteAligned`](../video.lm2#L1905):**
-
-```lm2
-video\h264bsd\h264bsdIsByteAligned(input_arg1)
-```
+</details>
 
 **C implementation:** [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-230)
 
@@ -3875,6 +4211,8 @@ Source: [h264bsd_stream.c:211](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 
 <a id="method-capi_244dbf9ddb9f073f"></a>
 ## `h264bsdIsEndOfPicture`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3888,7 +4226,19 @@ Source: [h264bsd_stream.c:211](https://github.com/oneam/h264bsd/blob/42bcb5d753a
 u32 h264bsdIsEndOfPicture ( storage_t * pStorage )
 ```
 
+**Result:** HANTRO_TRUE        end of picture
+HANTRO_FALSE       noup
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdIsEndOfPicture`](../video.lm2#L1805):**
+
+```lm2
+video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdIsEndOfPicture
 
@@ -3909,16 +4259,7 @@ pStorage    pointer to storage structure
 Outputs:
 none
 
-**Result:** HANTRO_TRUE        end of picture
-HANTRO_FALSE       noup
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdIsEndOfPicture`](../video.lm2#L1805):**
-
-```lm2
-video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-528)
 
@@ -3929,6 +4270,8 @@ Source: [h264bsd_storage.c:501](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_4ca6aeee957e07bd"></a>
 ## `h264bsdIsNeighbourAvailable`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3943,7 +4286,19 @@ Source: [h264bsd_storage.c:501](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdIsNeighbourAvailable ( mbStorage_t * pMb , mbStorage_t * pNeighbour )
 ```
 
+**Result:** TRUE    neighbour is available
+FALSE   neighbour is not available
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdIsNeighbourAvailable`](../video.lm2#L1771):**
+
+```lm2
+video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdIsNeighbourAvailable
 
@@ -3959,16 +4314,7 @@ pNeighbour  pointer to the neighbour macroblock
 Outputs:
 none
 
-**Result:** TRUE    neighbour is available
-FALSE   neighbour is not available
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdIsNeighbourAvailable`](../video.lm2#L1771):**
-
-```lm2
-video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
-```
+</details>
 
 **C implementation:** [h264bsd_neighbour.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-370)
 
@@ -3979,6 +4325,8 @@ Source: [h264bsd_neighbour.c:348](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 <a id="method-capi_4f267c23a1fa8cd7"></a>
 ## `h264bsdIsStartOfPicture`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -3992,7 +4340,19 @@ Source: [h264bsd_neighbour.c:348](https://github.com/oneam/h264bsd/blob/42bcb5d7
 u32 h264bsdIsStartOfPicture ( storage_t * pStorage )
 ```
 
+**Result:** HANTRO_TRUE        new picture is starting
+HANTRO_FALSE       not starting
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdIsStartOfPicture`](../video.lm2#L1813):**
+
+```lm2
+video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdIsStartOfPicture
 
@@ -4009,16 +4369,7 @@ pStorage    pointer to storage structure
 Outputs:
 none
 
-**Result:** HANTRO_TRUE        new picture is starting
-HANTRO_FALSE       not starting
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdIsStartOfPicture`](../video.lm2#L1813):**
-
-```lm2
-video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-486)
 
@@ -4029,6 +4380,8 @@ Source: [h264bsd_storage.c:463](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_d0a5348bd356ca82"></a>
 ## `h264bsdMarkDecRefPic`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4049,7 +4402,19 @@ Source: [h264bsd_storage.c:463](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdMarkDecRefPic ( dpbStorage_t * dpb , decRefPicMarking_t * mark , image_t * image , u32 frameNum , i32 picOrderCnt , u32 isIdr , u32 picId , u32 numErrMbs )
 ```
 
+**Result:** HANTRO_OK   success
+HANTRO_NOK  failure
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdMarkDecRefPic`](../video.lm2#L223):**
+
+```lm2
+video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdMarkDecRefPic
 
@@ -4076,16 +4441,7 @@ Outputs:
 dpb         'buffer' modified, possible output frames placed into
 'outBuf'
 
-**Result:** HANTRO_OK   success
-HANTRO_NOK  failure
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdMarkDecRefPic`](../video.lm2#L223):**
-
-```lm2
-video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
-```
+</details>
 
 **C implementation:** [h264bsd_dpb.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-629)
 
@@ -4096,6 +4452,8 @@ Source: [h264bsd_dpb.c:596](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_4def623b1bb73491"></a>
 ## `h264bsdMarkSliceCorrupted`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4108,7 +4466,18 @@ Source: [h264bsd_dpb.c:596](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdMarkSliceCorrupted`](../video.lm2#L795):**
+
+```lm2
+video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.3  Function name: h264bsdMarkSliceCorrupted
 
@@ -4126,15 +4495,7 @@ identifies the slice to be marked corrupted
 Outputs:
 pStorage        mbStorage for the corrupted macroblocks updated
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdMarkSliceCorrupted`](../video.lm2#L795):**
-
-```lm2
-video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
-```
+</details>
 
 **C implementation:** [h264bsd_slice_data.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=en#line-298)
 
@@ -4145,6 +4506,8 @@ Source: [h264bsd_slice_data.c:275](https://github.com/oneam/h264bsd/blob/42bcb5d
 
 <a id="method-capi_18db15f107ca08ac"></a>
 ## `h264bsdMatrixCoefficients`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4158,7 +4521,16 @@ Source: [h264bsd_slice_data.c:275](https://github.com/oneam/h264bsd/blob/42bcb5d
 u32 h264bsdMatrixCoefficients ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdMatrixCoefficients`](../video.lm2#L1819):**
+
+```lm2
+video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdMatrixCoefficients
 
@@ -4174,13 +4546,7 @@ value of matrix_coefficients if received
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdMatrixCoefficients`](../video.lm2#L1819):**
-
-```lm2
-video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-928)
 
@@ -4191,6 +4557,8 @@ Source: [h264bsd_decoder.c:912](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_a460881b55ccd7a0"></a>
 ## `h264bsdMbPartPredMode`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4204,7 +4572,16 @@ Source: [h264bsd_decoder.c:912](https://github.com/oneam/h264bsd/blob/42bcb5d753
 mbPartPredMode_e h264bsdMbPartPredMode ( mbType_e mbType )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `mbPartPredMode_e`.
+
+**Call shape [`h264bsdMbPartPredMode`](../video.lm2#L180):**
+
+```lm2
+video\h264bsd\h264bsdMbPartPredMode(input_mbType)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdMbPartPredMode
 
@@ -4213,13 +4590,7 @@ Returns the prediction mode of a macroblock type
 
 ------------------------------------------------------------------------------
 
-**Native result:** `mbPartPredMode_e`.
-
-**Call shape [`h264bsdMbPartPredMode`](../video.lm2#L180):**
-
-```lm2
-video\h264bsd\h264bsdMbPartPredMode(input_mbType)
-```
+</details>
 
 **C implementation:** [h264bsd_macroblock_layer.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-254)
 
@@ -4230,6 +4601,8 @@ Source: [h264bsd_macroblock_layer.c:245](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_2e010c3bc7e85ca7"></a>
 ## `h264bsdMoreRbspData`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4243,7 +4616,19 @@ Source: [h264bsd_macroblock_layer.c:245](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdMoreRbspData ( strmData_t * strmData )
 ```
 
+**Result:** HANTRO_TRUE    there is more data
+HANTRO_FALSE   no more data
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdMoreRbspData`](../video.lm2#L1928):**
+
+```lm2
+video\h264bsd\h264bsdMoreRbspData(input_strmData)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.3  Function: h264bsdMoreRbspData
 
@@ -4259,16 +4644,7 @@ pStrmData   pointer to stream data structure
 Outputs:
 none
 
-**Result:** HANTRO_TRUE    there is more data
-HANTRO_FALSE   no more data
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdMoreRbspData`](../video.lm2#L1928):**
-
-```lm2
-video\h264bsd\h264bsdMoreRbspData(input_strmData)
-```
+</details>
 
 **C implementation:** [h264bsd_util.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-172)
 
@@ -4279,6 +4655,8 @@ Source: [h264bsd_util.c:150](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 <a id="method-capi_7077fa7d821a036d"></a>
 ## `h264bsdNeighbour4x4BlockA`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4292,7 +4670,18 @@ Source: [h264bsd_util.c:150](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 const neighbour_t * h264bsdNeighbour4x4BlockA ( u32 blockIndex )
 ```
 
+**Result:** pointer to neighbour structure
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdNeighbour4x4BlockA`](../video.lm2#L2050):**
+
+```lm2
+video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdNeighbour4x4BlockA
 
@@ -4305,15 +4694,7 @@ blockIndex  indicates the block whose neighbours are wanted
 
 Outputs:
 
-**Result:** pointer to neighbour structure
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdNeighbour4x4BlockA`](../video.lm2#L2050):**
-
-```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
-```
+</details>
 
 **C implementation:** [h264bsd_neighbour.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-242)
 
@@ -4324,6 +4705,8 @@ Source: [h264bsd_neighbour.c:224](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 <a id="method-capi_441e5a3b61c0859f"></a>
 ## `h264bsdNeighbour4x4BlockB`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4337,7 +4720,18 @@ Source: [h264bsd_neighbour.c:224](https://github.com/oneam/h264bsd/blob/42bcb5d7
 const neighbour_t * h264bsdNeighbour4x4BlockB ( u32 blockIndex )
 ```
 
+**Result:** pointer to neighbour structure
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdNeighbour4x4BlockB`](../video.lm2#L2058):**
+
+```lm2
+video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdNeighbour4x4BlockB
 
@@ -4350,15 +4744,7 @@ blockIndex  indicates the block whose neighbours are wanted
 
 Outputs:
 
-**Result:** pointer to neighbour structure
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdNeighbour4x4BlockB`](../video.lm2#L2058):**
-
-```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
-```
+</details>
 
 **C implementation:** [h264bsd_neighbour.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-273)
 
@@ -4369,6 +4755,8 @@ Source: [h264bsd_neighbour.c:255](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 <a id="method-capi_da7708e07403da08"></a>
 ## `h264bsdNeighbour4x4BlockC`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4382,7 +4770,18 @@ Source: [h264bsd_neighbour.c:255](https://github.com/oneam/h264bsd/blob/42bcb5d7
 const neighbour_t * h264bsdNeighbour4x4BlockC ( u32 blockIndex )
 ```
 
+**Result:** pointer to neighbour structure
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdNeighbour4x4BlockC`](../video.lm2#L2066):**
+
+```lm2
+video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdNeighbour4x4BlockC
 
@@ -4395,15 +4794,7 @@ blockIndex  indicates the block whose neighbours are wanted
 
 Outputs:
 
-**Result:** pointer to neighbour structure
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdNeighbour4x4BlockC`](../video.lm2#L2066):**
-
-```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
-```
+</details>
 
 **C implementation:** [h264bsd_neighbour.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-304)
 
@@ -4414,6 +4805,8 @@ Source: [h264bsd_neighbour.c:286](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 <a id="method-capi_7d5e1c50547e4214"></a>
 ## `h264bsdNeighbour4x4BlockD`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4427,7 +4820,18 @@ Source: [h264bsd_neighbour.c:286](https://github.com/oneam/h264bsd/blob/42bcb5d7
 const neighbour_t * h264bsdNeighbour4x4BlockD ( u32 blockIndex )
 ```
 
+**Result:** pointer to neighbour structure
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdNeighbour4x4BlockD`](../video.lm2#L2074):**
+
+```lm2
+video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdNeighbour4x4BlockD
 
@@ -4440,15 +4844,7 @@ blockIndex  indicates the block whose neighbours are wanted
 
 Outputs:
 
-**Result:** pointer to neighbour structure
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdNeighbour4x4BlockD`](../video.lm2#L2074):**
-
-```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
-```
+</details>
 
 **C implementation:** [h264bsd_neighbour.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=en#line-335)
 
@@ -4459,6 +4855,8 @@ Source: [h264bsd_neighbour.c:317](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 <a id="method-capi_5126d8296006af97"></a>
 ## `h264bsdNextMbAddress`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4474,7 +4872,20 @@ Source: [h264bsd_neighbour.c:317](https://github.com/oneam/h264bsd/blob/42bcb5d7
 u32 h264bsdNextMbAddress ( u32 * pSliceGroupMap , u32 picSizeInMbs , u32 currMbAddr )
 ```
 
+**Result:** address of the next macroblock
+0   if none of the following macroblocks belong to same slice
+group as currMbAddr
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdNextMbAddress`](../video.lm2#L1287):**
+
+```lm2
+video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.4  Function: h264bsdNextMbAddress
 
@@ -4489,17 +4900,7 @@ currMbAddr          where to start
 Outputs:
 none
 
-**Result:** address of the next macroblock
-0   if none of the following macroblocks belong to same slice
-group as currMbAddr
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdNextMbAddress`](../video.lm2#L1287):**
-
-```lm2
-video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
-```
+</details>
 
 **C implementation:** [h264bsd_util.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-219)
 
@@ -4510,6 +4911,8 @@ Source: [h264bsd_util.c:197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 <a id="method-capi_c063a63c80af8cae"></a>
 ## `h264bsdNextOutputPicture`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4526,7 +4929,19 @@ Source: [h264bsd_util.c:197](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 u8 * h264bsdNextOutputPicture ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
 ```
 
+**Result:** pointer to the picture data
+NULL if no pictures available for display
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdNextOutputPicture`](../video.lm2#L738):**
+
+```lm2
+video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdNextOutputPicture
 
@@ -4542,16 +4957,7 @@ isIdrPic    IDR flag of the picture will be stored here
 numErrMbs   number of concealed macroblocks in the picture
 will be stored here
 
-**Result:** pointer to the picture data
-NULL if no pictures available for display
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdNextOutputPicture`](../video.lm2#L738):**
-
-```lm2
-video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-599)
 
@@ -4562,6 +4968,8 @@ Source: [h264bsd_decoder.c:577](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_bf0a65bd2bc1c67e"></a>
 ## `h264bsdNextOutputPictureBGRA`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4578,7 +4986,19 @@ Source: [h264bsd_decoder.c:577](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 * h264bsdNextOutputPictureBGRA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
 ```
 
+**Result:** pointer to the picture data
+NULL if no pictures available for display
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdNextOutputPictureBGRA`](../video.lm2#L698):**
+
+```lm2
+video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdNextOutputPictureRGBA
 
@@ -4595,16 +5015,7 @@ isIdrPic    IDR flag of the picture will be stored here
 numErrMbs   number of concealed macroblocks in the picture
 will be stored here
 
-**Result:** pointer to the picture data
-NULL if no pictures available for display
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdNextOutputPictureBGRA`](../video.lm2#L698):**
-
-```lm2
-video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-690)
 
@@ -4615,6 +5026,8 @@ Source: [h264bsd_decoder.c:668](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_f7978bacba2f298c"></a>
 ## `h264bsdNextOutputPictureRGBA`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4631,7 +5044,19 @@ Source: [h264bsd_decoder.c:668](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 * h264bsdNextOutputPictureRGBA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
 ```
 
+**Result:** pointer to the picture data
+NULL if no pictures available for display
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdNextOutputPictureRGBA`](../video.lm2#L709):**
+
+```lm2
+video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdNextOutputPictureRGBA
 
@@ -4648,16 +5073,7 @@ isIdrPic    IDR flag of the picture will be stored here
 numErrMbs   number of concealed macroblocks in the picture
 will be stored here
 
-**Result:** pointer to the picture data
-NULL if no pictures available for display
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdNextOutputPictureRGBA`](../video.lm2#L709):**
-
-```lm2
-video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-648)
 
@@ -4668,6 +5084,8 @@ Source: [h264bsd_decoder.c:626](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_15de9c4d105ffd52"></a>
 ## `h264bsdNextOutputPictureYCbCrA`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4684,7 +5102,19 @@ Source: [h264bsd_decoder.c:626](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 * h264bsdNextOutputPictureYCbCrA ( storage_t * pStorage , u32 * picId , u32 * isIdrPic , u32 * numErrMbs )
 ```
 
+**Result:** pointer to the picture data
+NULL if no pictures available for display
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L720):**
+
+```lm2
+video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdNextOutputPictureYCbCrA
 
@@ -4701,16 +5131,7 @@ isIdrPic    IDR flag of the picture will be stored here
 numErrMbs   number of concealed macroblocks in the picture
 will be stored here
 
-**Result:** pointer to the picture data
-NULL if no pictures available for display
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L720):**
-
-```lm2
-video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-732)
 
@@ -4721,6 +5142,8 @@ Source: [h264bsd_decoder.c:710](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_8c122af9a1d95035"></a>
 ## `h264bsdNumMbPart`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4733,15 +5156,6 @@ Source: [h264bsd_decoder.c:710](https://github.com/oneam/h264bsd/blob/42bcb5d753
 ```c
 u32 h264bsdNumMbPart ( mbType_e mbType )
 ```
-
-------------------------------------------------------------------------------
-
-Function: h264bsdNumMbPart
-
-Functional description:
-Returns the amount of macroblock partitions in a macroblock type
-
-------------------------------------------------------------------------------
 
 **Native result:** `u32`.
 
@@ -4766,6 +5180,18 @@ ReadH264bsdNumMbPart:
 
 Calling `run` yields a `u32` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Function: h264bsdNumMbPart
+
+Functional description:
+Returns the amount of macroblock partitions in a macroblock type
+
+------------------------------------------------------------------------------
+
+</details>
+
 **C implementation:** [h264bsd_macroblock_layer.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-282)
 
 Source: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.c#L273) · [h264bsd_macroblock_layer.h:195](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_macroblock_layer.h#L195)
@@ -4775,6 +5201,8 @@ Source: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_4d9d9dcc53e87aab"></a>
 ## `h264bsdNumSubMbPart`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4788,7 +5216,16 @@ Source: [h264bsd_macroblock_layer.c:273](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdNumSubMbPart ( subMbType_e subMbType )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdNumSubMbPart`](../video.lm2#L2027):**
+
+```lm2
+video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdNumSubMbPart
 
@@ -4797,13 +5234,7 @@ Returns the amount of sub-partitions in a sub-macroblock type
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdNumSubMbPart`](../video.lm2#L2027):**
-
-```lm2
-video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
-```
+</details>
 
 **C implementation:** [h264bsd_macroblock_layer.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-318)
 
@@ -4814,6 +5245,8 @@ Source: [h264bsd_macroblock_layer.c:309](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_286216f5492e4d39"></a>
 ## `h264bsdPicHeight`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4827,7 +5260,19 @@ Source: [h264bsd_macroblock_layer.c:309](https://github.com/oneam/h264bsd/blob/4
 u32 h264bsdPicHeight ( storage_t * pStorage )
 ```
 
+**Result:** picture width
+0 if parameters sets not yet activated
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdPicHeight`](../video.lm2#L1827):**
+
+```lm2
+video\h264bsd\h264bsdPicHeight(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdPicHeight
 
@@ -4840,16 +5285,7 @@ pStorage    pointer to storage data structure
 Outputs:
 none
 
-**Result:** picture width
-0 if parameters sets not yet activated
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdPicHeight`](../video.lm2#L1827):**
-
-```lm2
-video\h264bsd\h264bsdPicHeight(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-806)
 
@@ -4860,6 +5296,8 @@ Source: [h264bsd_decoder.c:787](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_6d5be7998ad2af01"></a>
 ## `h264bsdPicWidth`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4872,19 +5310,6 @@ Source: [h264bsd_decoder.c:787](https://github.com/oneam/h264bsd/blob/42bcb5d753
 ```c
 u32 h264bsdPicWidth ( storage_t * pStorage )
 ```
-
-------------------------------------------------------------------------------
-
-Function: h264bsdPicWidth
-
-Functional description:
-Get width of the picture in macroblocks
-
-Inputs:
-pStorage    pointer to storage data structure
-
-Outputs:
-none
 
 **Result:** picture width
 0 if parameters sets not yet activated
@@ -4912,6 +5337,22 @@ ReadH264bsdPicWidth:
 
 Calling `run` yields a `u32` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Function: h264bsdPicWidth
+
+Functional description:
+Get width of the picture in macroblocks
+
+Inputs:
+pStorage    pointer to storage data structure
+
+Outputs:
+none
+
+</details>
+
 **C implementation:** [h264bsd_decoder.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-771)
 
 Source: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L752) · [h264bsd_decoder.h:74](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L74)
@@ -4921,6 +5362,8 @@ Source: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_dc0ed52d2cdfae7c"></a>
 ## `h264bsdPredModeIntra16x16`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4934,7 +5377,16 @@ Source: [h264bsd_decoder.c:752](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdPredModeIntra16x16 ( mbType_e mbType )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdPredModeIntra16x16`](../video.lm2#L196):**
+
+```lm2
+video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdPredModeIntra16x16
 
@@ -4943,13 +5395,7 @@ Returns the prediction mode for intra 16x16 macroblock.
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdPredModeIntra16x16`](../video.lm2#L196):**
-
-```lm2
-video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
-```
+</details>
 
 **C implementation:** [h264bsd_macroblock_layer.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-919)
 
@@ -4960,6 +5406,8 @@ Source: [h264bsd_macroblock_layer.c:910](https://github.com/oneam/h264bsd/blob/4
 
 <a id="method-capi_e25035e4e205a74f"></a>
 ## `h264bsdPredictSamples`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -4979,15 +5427,26 @@ Source: [h264bsd_macroblock_layer.c:910](https://github.com/oneam/h264bsd/blob/4
 void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA , u32 yA , u32 partX , u32 partY , u32 partWidth , u32 partHeight )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdPredictSamples`](../video.lm2#L1313):**
+
+```lm2
+video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdPredictSamples
 
 Functional description:
-This function reconstructs a prediction for a macroblock partition.
-The prediction is either copied or interpolated using the reference
+This function reconstructs a prediction for a macroblock partition. The prediction is either copied or interpolated using the reference
 frame and the motion vector. Both luminance and chrominance parts are
-predicted. The prediction is stored in given macroblock array (data).
+predicted.
+
+The prediction is stored in given macroblock array (data).
+
 Inputs:
 data          pointer to macroblock array (384 bytes) for output
 mv            pointer to motion vector used for prediction
@@ -5004,13 +5463,7 @@ partition is stored at correct position
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdPredictSamples`](../video.lm2#L1313):**
-
-```lm2
-video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
-```
+</details>
 
 **C implementation:** [h264bsd_reconstruct.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=en#line-1818)
 
@@ -5021,6 +5474,8 @@ Source: [h264bsd_reconstruct.c:1793](https://github.com/oneam/h264bsd/blob/42bcb
 
 <a id="method-capi_7601d609de7ec625"></a>
 ## `h264bsdProcessBlock`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5037,7 +5492,19 @@ Source: [h264bsd_reconstruct.c:1793](https://github.com/oneam/h264bsd/blob/42bcb
 u32 h264bsdProcessBlock ( i32 * data , u32 qp , u32 skip , u32 coeffMap )
 ```
 
+**Result:** HANTRO_OK       success
+HANTRO_NOK      processed data not in valid range [-512, 511]
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdProcessBlock`](../video.lm2#L351):**
+
+```lm2
+video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdProcessBlock
 
@@ -5056,16 +5523,7 @@ bit 0 (lsb) for coeff 0, bit 1 for coeff 1 etc.
 Outputs:
 data            processed data
 
-**Result:** HANTRO_OK       success
-HANTRO_NOK      processed data not in valid range [-512, 511]
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdProcessBlock`](../video.lm2#L351):**
-
-```lm2
-video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
-```
+</details>
 
 **C implementation:** [h264bsd_transform.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-97)
 
@@ -5076,6 +5534,8 @@ Source: [h264bsd_transform.c:73](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 <a id="method-capi_3d41c472e7d9f2f5"></a>
 ## `h264bsdProcessChromaDc`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5088,7 +5548,18 @@ Source: [h264bsd_transform.c:73](https://github.com/oneam/h264bsd/blob/42bcb5d75
 void h264bsdProcessChromaDc ( i32 * data , u32 qp )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdProcessChromaDc`](../video.lm2#L324):**
+
+```lm2
+video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdProcessChromaDc
 
@@ -5103,15 +5574,7 @@ qp              quantization parameter
 Outputs:
 data            processed data
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdProcessChromaDc`](../video.lm2#L324):**
-
-```lm2
-video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
-```
+</details>
 
 **C implementation:** [h264bsd_transform.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-359)
 
@@ -5122,6 +5585,8 @@ Source: [h264bsd_transform.c:340](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 <a id="method-capi_c41a555846e8967f"></a>
 ## `h264bsdProcessLumaDc`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5134,7 +5599,18 @@ Source: [h264bsd_transform.c:340](https://github.com/oneam/h264bsd/blob/42bcb5d7
 void h264bsdProcessLumaDc ( i32 * data , u32 qp )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdProcessLumaDc`](../video.lm2#L332):**
+
+```lm2
+video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdProcessLumaDc
 
@@ -5149,15 +5625,7 @@ qp              quantization parameter
 Outputs:
 data            processed data
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdProcessLumaDc`](../video.lm2#L332):**
-
-```lm2
-video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
-```
+</details>
 
 **C implementation:** [h264bsd_transform.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=en#line-255)
 
@@ -5168,6 +5636,8 @@ Source: [h264bsd_transform.c:236](https://github.com/oneam/h264bsd/blob/42bcb5d7
 
 <a id="method-capi_615725e872c3fa2a"></a>
 ## `h264bsdProfile`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5181,7 +5651,16 @@ Source: [h264bsd_transform.c:236](https://github.com/oneam/h264bsd/blob/42bcb5d7
 u32 h264bsdProfile ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdProfile`](../video.lm2#L1841):**
+
+```lm2
+video\h264bsd\h264bsdProfile(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdProfile
 
@@ -5196,13 +5675,7 @@ profile   current profile
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdProfile`](../video.lm2#L1841):**
-
-```lm2
-video\h264bsd\h264bsdProfile(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1084)
 
@@ -5213,6 +5686,8 @@ Source: [h264bsd_decoder.c:1070](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 <a id="method-capi_caa7d5da9a81d948"></a>
 ## `h264bsdRbspTrailingBits`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5226,7 +5701,19 @@ Source: [h264bsd_decoder.c:1070](https://github.com/oneam/h264bsd/blob/42bcb5d75
 u32 h264bsdRbspTrailingBits ( strmData_t * strmData )
 ```
 
+**Result:** HANTRO_OK      RBSP trailing bits found
+HANTRO_NOK     otherwise
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdRbspTrailingBits`](../video.lm2#L1936):**
+
+```lm2
+video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.2  Function: h264bsdRbspTrailingBits
 
@@ -5242,16 +5729,7 @@ pStrmData   pointer to stream data structure
 Outputs:
 none
 
-**Result:** HANTRO_OK      RBSP trailing bits found
-HANTRO_NOK     otherwise
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdRbspTrailingBits`](../video.lm2#L1936):**
-
-```lm2
-video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
-```
+</details>
 
 **C implementation:** [h264bsd_util.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-124)
 
@@ -5262,6 +5740,8 @@ Source: [h264bsd_util.c:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 <a id="method-capi_72f3c6d65475bb8e"></a>
 ## `h264bsdReorderRefPicList`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5278,7 +5758,20 @@ Source: [h264bsd_util.c:102](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 u32 h264bsdReorderRefPicList ( dpbStorage_t * dpb , refPicListReordering_t * order , u32 currFrameNum , u32 numRefIdxActive )
 ```
 
+**Result:** HANTRO_OK      success
+HANTRO_NOK     if non-existing pictures referred to in the
+reordering commands
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdReorderRefPicList`](../video.lm2#L242):**
+
+```lm2
+video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdReorderRefPicList
 
@@ -5297,17 +5790,7 @@ picture
 Outputs:
 dpb             'list' field of the structure reordered
 
-**Result:** HANTRO_OK      success
-HANTRO_NOK     if non-existing pictures referred to in the
-reordering commands
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdReorderRefPicList`](../video.lm2#L242):**
-
-```lm2
-video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
-```
+</details>
 
 **C implementation:** [h264bsd_dpb.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-225)
 
@@ -5318,6 +5801,8 @@ Source: [h264bsd_dpb.c:199](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 
 <a id="method-capi_c1d16e32da79d3d5"></a>
 ## `h264bsdResetDpb`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5336,7 +5821,16 @@ Source: [h264bsd_dpb.c:199](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86
 u32 h264bsdResetDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 numRefFrames , u32 maxFrameNum , u32 noReordering )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdResetDpb`](../video.lm2#L311):**
+
+```lm2
+video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdResetDpb
 
@@ -5349,13 +5843,7 @@ returns as for h264bsdInitDpb.
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdResetDpb`](../video.lm2#L311):**
-
-```lm2
-video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
-```
+</details>
 
 **C implementation:** [h264bsd_dpb.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=en#line-1061)
 
@@ -5367,6 +5855,8 @@ Source: [h264bsd_dpb.c:1048](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 <a id="method-capi_6045a21513f85652"></a>
 ## `h264bsdResetStorage`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5377,7 +5867,18 @@ Source: [h264bsd_dpb.c:1048](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 void h264bsdResetStorage ( storage_t * pStorage )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdResetStorage`](../video.lm2#L1885):**
+
+```lm2
+video\h264bsd\h264bsdResetStorage(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdResetStorage
 
@@ -5391,15 +5892,7 @@ pStorage    pointer to storage structure
 Outputs:
 none
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdResetStorage`](../video.lm2#L1885):**
-
-```lm2
-video\h264bsd\h264bsdResetStorage(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-441)
 
@@ -5410,6 +5903,8 @@ Source: [h264bsd_storage.c:421](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_183b82f896aae20d"></a>
 ## `h264bsdSampleAspectRatio`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5423,7 +5918,16 @@ Source: [h264bsd_storage.c:421](https://github.com/oneam/h264bsd/blob/42bcb5d753
 void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sarHeight )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`h264bsdSampleAspectRatio`](../video.lm2#L679):**
+
+```lm2
+video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdSampleAspectRatio
 
@@ -5439,13 +5943,7 @@ sarHeight   sample aspect ratio width
 
 ------------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`h264bsdSampleAspectRatio`](../video.lm2#L679):**
-
-```lm2
-video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
-```
+</details>
 
 **C implementation:** [h264bsd_decoder.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-1019)
 
@@ -5456,6 +5954,8 @@ Source: [h264bsd_decoder.c:1003](https://github.com/oneam/h264bsd/blob/42bcb5d75
 
 <a id="method-capi_01bb584f85f220df"></a>
 ## `h264bsdSetCurrImageMbPointers`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5468,7 +5968,17 @@ Source: [h264bsd_decoder.c:1003](https://github.com/oneam/h264bsd/blob/42bcb5d75
 void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
 ```
 
+**Result:** none
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdSetCurrImageMbPointers`](../video.lm2#L404):**
+
+```lm2
+video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 5.5  Function: h264bsdSetCurrImageMbPointers
 
@@ -5482,14 +5992,7 @@ mbNum       number of current MB
 Outputs:
 none
 
-**Result:** none
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdSetCurrImageMbPointers`](../video.lm2#L404):**
-
-```lm2
-video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
-```
+</details>
 
 **C implementation:** [h264bsd_util.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=en#line-265)
 
@@ -5500,6 +6003,8 @@ Source: [h264bsd_util.c:248](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 <a id="method-capi_8e743eec98933d86"></a>
 ## `h264bsdShowBits32`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5513,7 +6018,18 @@ Source: [h264bsd_util.c:248](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 u32 h264bsdShowBits32 ( strmData_t * pStrmData )
 ```
 
+**Result:** bits read from stream
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdShowBits32`](../video.lm2#L1916):**
+
+```lm2
+video\h264bsd\h264bsdShowBits32(input_pStrmData)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdShowBits32
 
@@ -5530,15 +6046,7 @@ pStrmData   pointer to stream data structure
 Output:
 none
 
-**Result:** bits read from stream
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdShowBits32`](../video.lm2#L1916):**
-
-```lm2
-video\h264bsd\h264bsdShowBits32(input_pStrmData)
-```
+</details>
 
 **C implementation:** [h264bsd_stream.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=en#line-116)
 
@@ -5550,6 +6058,8 @@ Source: [h264bsd_stream.c:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 <a id="method-capi_f9ff8ff378b7025d"></a>
 ## `h264bsdShutdown`
 
+------------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5559,17 +6069,6 @@ Source: [h264bsd_stream.c:94](https://github.com/oneam/h264bsd/blob/42bcb5d753ad
 ```c
 void h264bsdShutdown ( storage_t * pStorage )
 ```
-
-------------------------------------------------------------------------------
-
-Function: h264bsdShutdown
-
-Functional description:
-Shutdown a decoder instance. Function frees all the memories
-allocated for the decoder instance.
-
-Inputs:
-pStorage    pointer to storage data structure
 
 **Result:** none
 
@@ -5581,6 +6080,20 @@ pStorage    pointer to storage data structure
 video\h264bsd\h264bsdShutdown(input_pStorage)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Function: h264bsdShutdown
+
+Functional description:
+Shutdown a decoder instance. Function frees all the memories
+allocated for the decoder instance.
+
+Inputs:
+pStorage    pointer to storage data structure
+
+</details>
+
 **C implementation:** [h264bsd_decoder.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-534)
 
 Source: [h264bsd_decoder.c:517](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L517) · [h264bsd_decoder.h:67](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L67)
@@ -5590,6 +6103,8 @@ Source: [h264bsd_decoder.c:517](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_4c539e78770fd624"></a>
 ## `h264bsdStorePicParamSet`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5604,7 +6119,19 @@ Source: [h264bsd_decoder.c:517](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdStorePicParamSet ( storage_t * pStorage , picParamSet_t * pPicParamSet )
 ```
 
+**Result:** HANTRO_OK                success
+MEMORY_ALLOCATION_ERROR  failure in memory allocation
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdStorePicParamSet`](../video.lm2#L650):**
+
+```lm2
+video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdStorePicParamSet
 
@@ -5620,16 +6147,7 @@ pPicParamSet    pointer to param set to be stored
 Outputs:
 none
 
-**Result:** HANTRO_OK                success
-MEMORY_ALLOCATION_ERROR  failure in memory allocation
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdStorePicParamSet`](../video.lm2#L650):**
-
-```lm2
-video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-210)
 
@@ -5640,6 +6158,8 @@ Source: [h264bsd_storage.c:188](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_09fdf163378b50fa"></a>
 ## `h264bsdStoreSeqParamSet`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5654,7 +6174,19 @@ Source: [h264bsd_storage.c:188](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdStoreSeqParamSet ( storage_t * pStorage , seqParamSet_t * pSeqParamSet )
 ```
 
+**Result:** HANTRO_OK                success
+MEMORY_ALLOCATION_ERROR  failure in memory allocation
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdStoreSeqParamSet`](../video.lm2#L665):**
+
+```lm2
+video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdStoreSeqParamSet
 
@@ -5670,16 +6202,7 @@ pSeqParamSet    pointer to param set to be stored
 Outputs:
 none
 
-**Result:** HANTRO_OK                success
-MEMORY_ALLOCATION_ERROR  failure in memory allocation
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdStoreSeqParamSet`](../video.lm2#L665):**
-
-```lm2
-video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-127)
 
@@ -5690,6 +6213,8 @@ Source: [h264bsd_storage.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_e48290d94100ed56"></a>
 ## `h264bsdSubMbPartMode`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5703,7 +6228,16 @@ Source: [h264bsd_storage.c:104](https://github.com/oneam/h264bsd/blob/42bcb5d753
 subMbPartMode_e h264bsdSubMbPartMode ( subMbType_e subMbType )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `subMbPartMode_e`.
+
+**Call shape [`h264bsdSubMbPartMode`](../video.lm2#L2017):**
+
+```lm2
+video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdSubMbPartMode
 
@@ -5712,13 +6246,7 @@ Returns the macroblock's sub-partition mode.
 
 ------------------------------------------------------------------------------
 
-**Native result:** `subMbPartMode_e`.
-
-**Call shape [`h264bsdSubMbPartMode`](../video.lm2#L2017):**
-
-```lm2
-video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
-```
+</details>
 
 **C implementation:** [h264bsd_macroblock_layer.c:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=en#line-1433)
 
@@ -5729,6 +6257,8 @@ Source: [h264bsd_macroblock_layer.c:1424](https://github.com/oneam/h264bsd/blob/
 
 <a id="method-capi_88a711d626c8030a"></a>
 ## `h264bsdValidParamSets`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5742,7 +6272,16 @@ Source: [h264bsd_macroblock_layer.c:1424](https://github.com/oneam/h264bsd/blob/
 u32 h264bsdValidParamSets ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
+**Native result:** `u32`.
+
+**Call shape [`h264bsdValidParamSets`](../video.lm2#L1847):**
+
+```lm2
+video\h264bsd\h264bsdValidParamSets(input_pStorage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdValidParamSets
 
@@ -5761,13 +6300,7 @@ HANTRO_NOK  no valid combinations found
 
 ------------------------------------------------------------------------------
 
-**Native result:** `u32`.
-
-**Call shape [`h264bsdValidParamSets`](../video.lm2#L1847):**
-
-```lm2
-video\h264bsd\h264bsdValidParamSets(input_pStorage)
-```
+</details>
 
 **C implementation:** [h264bsd_storage.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=en#line-863)
 
@@ -5778,6 +6311,8 @@ Source: [h264bsd_storage.c:843](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_2dfffe7cd461e528"></a>
 ## `h264bsdVideoRange`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5791,16 +6326,6 @@ Source: [h264bsd_storage.c:843](https://github.com/oneam/h264bsd/blob/42bcb5d753
 u32 h264bsdVideoRange ( storage_t * pStorage )
 ```
 
-------------------------------------------------------------------------------
-
-Function: h264bsdVideoRange
-
-Functional description:
-Get value of video_full_range_flag received in the VUI data.
-
-Inputs:
-pStorage    pointer to storage structure
-
 **Result:** 1   video_full_range_flag received and value is 1
 0   otherwise
 
@@ -5812,6 +6337,19 @@ pStorage    pointer to storage structure
 video\h264bsd\h264bsdVideoRange(input_pStorage)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Function: h264bsdVideoRange
+
+Functional description:
+Get value of video_full_range_flag received in the VUI data.
+
+Inputs:
+pStorage    pointer to storage structure
+
+</details>
+
 **C implementation:** [h264bsd_decoder.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=en#line-893)
 
 Source: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.c#L877) · [h264bsd_decoder.h:76](https://github.com/oneam/h264bsd/blob/42bcb5d753ad86d84903354bf3c68423c28adb7b/src/h264bsd_decoder.h#L76)
@@ -5821,6 +6359,8 @@ Source: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753
 
 <a id="method-capi_d31a2e527fceba26"></a>
 ## `h264bsdWriteMacroblock`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5833,7 +6373,18 @@ Source: [h264bsd_decoder.c:877](https://github.com/oneam/h264bsd/blob/42bcb5d753
 void h264bsdWriteMacroblock ( image_t * image , u8 * data )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdWriteMacroblock`](../video.lm2#L375):**
+
+```lm2
+video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdWriteMacroblock
 
@@ -5848,15 +6399,7 @@ luma followed by 64 values for both chroma components
 Outputs:
 image   pointer to the image where the macroblock will be written
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdWriteMacroblock`](../video.lm2#L375):**
-
-```lm2
-video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
-```
+</details>
 
 **C implementation:** [h264bsd_image.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-81)
 
@@ -5867,6 +6410,8 @@ Source: [h264bsd_image.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 
 <a id="method-capi_15865c2a605ca3ba"></a>
 ## `h264bsdWriteOutputBlocks`
+
+------------------------------------------------------------------------------
 
 ### Arguments
 
@@ -5881,7 +6426,18 @@ Source: [h264bsd_image.c:61](https://github.com/oneam/h264bsd/blob/42bcb5d753ad8
 void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 residual [ ] [ 16 ] )
 ```
 
+**Result:** none
+
 ------------------------------------------------------------------------------
+
+**Call shape [`h264bsdWriteOutputBlocks`](../video.lm2#L421):**
+
+```lm2
+video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Function: h264bsdWriteOutputBlocks
 
@@ -5901,15 +6457,7 @@ components
 Outputs:
 image       pointer to the image where the data will be written
 
-**Result:** none
-
-------------------------------------------------------------------------------
-
-**Call shape [`h264bsdWriteOutputBlocks`](../video.lm2#L421):**
-
-```lm2
-video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
-```
+</details>
 
 **C implementation:** [h264bsd_image.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=en#line-172)
 

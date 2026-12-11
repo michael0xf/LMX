@@ -6651,6 +6651,8 @@ Source: [softfloat.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_6c03e5dc42ae5b4e"></a>
 ## `softfloat_raiseFlags`
 
+---------------------------------------------------------------------------- | Raises the exceptions specified by `flags'. Floating-point traps can be | defined here if desired. It is currently not possible for such a trap | to substitute a result value. If traps are not implemented, this routine | should be simply `softfloat_exceptionFlags |= flags;'. ----------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6660,8 +6662,6 @@ Source: [softfloat.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 ```c
 void softfloat_raiseFlags ( uint_fast8_t )
 ```
-
----------------------------------------------------------------------------- | Raises the exceptions specified by `flags'. Floating-point traps can be | defined here if desired. It is currently not possible for such a trap | to substitute a result value. If traps are not implemented, this routine | should be simply `softfloat_exceptionFlags |= flags;'. ----------------------------------------------------------------------------
 
 **Native result:** `void`.
 

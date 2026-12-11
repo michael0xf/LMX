@@ -39,6 +39,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_90399fc52058e896"></a>
 ## `LZ4F_cctx_size`
 
+Context size inspection : v1.11.0+ These functions return the total memory footprint of the provided context.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -50,8 +52,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_cctx_size ( const LZ4F_cctx * cctx )
 ```
-
-Context size inspection : v1.11.0+ These functions return the total memory footprint of the provided context.
 
 **Native result:** `size_t`.
 
@@ -83,6 +83,8 @@ Source: [lz4frame.h:902](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_2e464b35b2defd0e"></a>
 ## `LZ4F_compressBegin`
 
+will write the frame header into dstBuffer. Success is guaranteed when dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes. Actual header size is between LZ4F_HEADER_SIZE_MIN and LZ4F_HEADER_SIZE_MAX, depending on preferences, and only this size is required. Arguments are validated first : rejecting them (ex: dstCapacity too small) doesn't modify `cctx`, so that a frame in progress continues. Other failures (ex: allocation) invalidate it (see LZ4F_compressUpdate()). `prefsPtr` is optional : NULL can be provided to set all preferences to default.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -97,8 +99,6 @@ Source: [lz4frame.h:902](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_preferences_t * prefsPtr )
 ```
-
-will write the frame header into dstBuffer. Success is guaranteed when dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes. Actual header size is between LZ4F_HEADER_SIZE_MIN and LZ4F_HEADER_SIZE_MAX, depending on preferences, and only this size is required. Arguments are validated first : rejecting them (ex: dstCapacity too small) doesn't modify `cctx`, so that a frame in progress continues. Other failures (ex: allocation) invalidate it (see LZ4F_compressUpdate()). `prefsPtr` is optional : NULL can be provided to set all preferences to default.
 
 **Result:** : number of bytes written into dstBuffer for the header
 or an error code (which can be tested using LZ4F_isError())
@@ -119,6 +119,8 @@ Source: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_6e734cddaa8451e5"></a>
 ## `LZ4F_compressBegin_usingCDict`
 
+stable since v1.10 Inits streaming dictionary compression, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, note however that it's the only way to insert a @dictID in the frame header. must outlive the compression session.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -134,8 +136,6 @@ Source: [lz4frame.h:375](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingCDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_CDict * cdict , const LZ4F_preferences_t * prefsPtr )
 ```
-
-stable since v1.10 Inits streaming dictionary compression, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, note however that it's the only way to insert a @dictID in the frame header. must outlive the compression session.
 
 **Result:** : number of bytes written into dstBuffer for the header,
 or an error code, which can be tested using LZ4F_isError().
@@ -156,6 +156,8 @@ Source: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_bf973f07b73f3eb5"></a>
 ## `LZ4F_compressBegin_usingDict`
 
+stable since v1.10 Inits dictionary compression streaming, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, however, it's the only way to provide dictID in the frame header. must outlive the compression session.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -172,8 +174,6 @@ Source: [lz4frame.h:731](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_API size_t LZ4F_compressBegin_usingDict ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * dictBuffer , size_t dictSize , const LZ4F_preferences_t * prefsPtr )
 ```
-
-stable since v1.10 Inits dictionary compression streaming, and writes the frame header into dstBuffer. Success is guaranteed when @dstCapacity >= LZ4F_HEADER_SIZE_MAX bytes (see LZ4F_compressBegin()). is optional : one may provide NULL as argument, however, it's the only way to provide dictID in the frame header. must outlive the compression session.
 
 **Result:** : number of bytes written into dstBuffer for the header,
 or an error code (which can be tested using LZ4F_isError())
@@ -200,6 +200,8 @@ Source: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_6d7e0d1c4c02c5e9"></a>
 ## `LZ4F_compressBound`
 
+Provides minimum dstCapacity required to guarantee success of LZ4F_compressUpdate(), given a srcSize and preferences, for a worst case scenario. Smaller capacities are allowed, but then the operation may fail. When srcSize==0, LZ4F_compressBound() provides a dstCapacity for LZ4F_flush() and LZ4F_compressEnd() instead : in single-threaded mode, their output remains strictly below it, so that a single invocation completes them ; with nbWorkers >= 1, each invocation emits at least one job, see LZ4F_preferences_t.nbWorkers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -213,19 +215,15 @@ Source: [lz4frame.h:656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 LZ4FLIB_API size_t LZ4F_compressBound ( size_t srcSize , const LZ4F_preferences_t * prefsPtr )
 ```
 
-Provides minimum dstCapacity required to guarantee success of LZ4F_compressUpdate(), given a srcSize and preferences, for a worst case scenario. Smaller capacities are allowed, but then the operation may fail. When srcSize==0, LZ4F_compressBound() provides a dstCapacity for LZ4F_flush() and LZ4F_compressEnd() instead : in single-threaded mode, their output remains strictly below it, so that a single invocation completes them ; with nbWorkers >= 1, each invocation emits at least one job, see LZ4F_preferences_t.nbWorkers. Note that the result is only valid for a single invocation of LZ4F_compressUpdate(). When invoking LZ4F_compressUpdate() multiple times, if the output buffer is gradually filled up instead of emptied and re-used from its start, one must check if there is enough remaining capacity before each invocation, using LZ4F_compressBound().
-
-LZ4F_compressBound() :
-
 **Result:** is always the same for a srcSize and prefsPtr.
 prefsPtr is optional : when NULL is provided, preferences will be set to cover worst case scenario.
 tech details :
 if automatic flushing is not enabled, counts (srcSize / blockSize + 1) blocks, stored uncompressed :
 internal buffer might already be filled by up to (blockSize-1) bytes, emitted as a separate partial block
 when switching between compressed and uncompressed input, or remaining from an incomplete LZ4F_flush().
+
 With nbWorkers >= 1 (and no autoFlush), jobs replace blocks : it counts ceil(srcSize / jobSize) jobs (1 job if srcSize == 0),
-see LZ4F_preferences_t.nbWorkers.
-It also includes frame footer (ending + checksum), since it might be generated by LZ4F_compressEnd().
+see LZ4F_preferences_t.nbWorkers. It also includes frame footer (ending + checksum), since it might be generated by LZ4F_compressEnd().
 doesn't include frame header, as it was already generated by LZ4F_compressBegin().
 
 minimum capacity of dstBuffer for a given srcSize to handle worst case scenario.
@@ -238,6 +236,17 @@ This function cannot fail.
 archive\lz4\LZ4F_compressBound(input_srcSize input_prefsPtr)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Provides minimum dstCapacity required to guarantee success of LZ4F_compressUpdate(), given a srcSize and preferences, for a worst case scenario. Smaller capacities are allowed, but then the operation may fail. When srcSize==0, LZ4F_compressBound() provides a dstCapacity for LZ4F_flush() and LZ4F_compressEnd() instead : in single-threaded mode, their output remains strictly below it, so that a single invocation completes them ; with nbWorkers >= 1, each invocation emits at least one job, see LZ4F_preferences_t.nbWorkers.
+
+Note that the result is only valid for a single invocation of LZ4F_compressUpdate(). When invoking LZ4F_compressUpdate() multiple times, if the output buffer is gradually filled up instead of emptied and re-used from its start, one must check if there is enough remaining capacity before each invocation, using LZ4F_compressBound().
+
+LZ4F_compressBound() :
+
+</details>
+
 **C implementation:** [lz4frame.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-1128)
 
 Source: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L1123) · [lz4frame.h:390](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L390) · [lz4frame.h:412](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L412)
@@ -247,6 +256,8 @@ Source: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 <a id="method-capi_956619cc8a84e6e8"></a>
 ## `LZ4F_compressEnd`
+
+To properly finish an LZ4 frame, invoke LZ4F_compressEnd().
 
 ### Arguments
 
@@ -263,16 +274,6 @@ Source: [lz4frame.c:1123](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 LZ4FLIB_API size_t LZ4F_compressEnd ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
 ```
 
-To properly finish an LZ4 frame, invoke LZ4F_compressEnd(). It will flush whatever data remained within `cctx` (like LZ4_flush()) and properly finalize the frame, with an endMark and a checksum. Each invocation fills dstBuffer, or completes the frame (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_compressEnd() again, with any dstCapacity. In single-threaded mode, a single invocation completes the frame when dstCapacity >= LZ4F_compressBound(0, prefsPtr). Until completion, only LZ4F_compressEnd() can continue the frame (LZ4F_compressBegin() abandons it). `cOptPtr` is optional : NULL can be provided, in which case all options will be set to default.
-
-LZ4F_compressEnd() :
-When you want to properly finish the compressed frame, just call LZ4F_compressEnd().
-It will flush whatever data remained within compressionContext (like LZ4_flush())
-but also properly finalize the frame, with an endMark and an (optional) checksum.
-The invocation fills @dstBuffer, or completes the frame :
-as long as it returns @dstCapacity, output may remain : invoke LZ4F_compressEnd() again.
-LZ4F_compressOptions_t structure is optional : you can provide NULL as argument.
-
 **Result:** : nb of bytes written into dstBuffer,
 or an error code if it fails (which can be tested using LZ4F_isError())
 dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall), without modifying the frame.
@@ -284,6 +285,21 @@ Once completed, or after an error, `cctx` is available again for another compres
 archive\lz4\LZ4F_compressEnd(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+To properly finish an LZ4 frame, invoke LZ4F_compressEnd(). It will flush whatever data remained within `cctx` (like LZ4_flush()) and properly finalize the frame, with an endMark and a checksum. Each invocation fills dstBuffer, or completes the frame (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_compressEnd() again, with any dstCapacity. In single-threaded mode, a single invocation completes the frame when dstCapacity >= LZ4F_compressBound(0, prefsPtr). Until completion, only LZ4F_compressEnd() can continue the frame (LZ4F_compressBegin() abandons it). `cOptPtr` is optional : NULL can be provided, in which case all options will be set to default.
+
+LZ4F_compressEnd() :
+When you want to properly finish the compressed frame, just call LZ4F_compressEnd().
+It will flush whatever data remained within compressionContext (like LZ4_flush())
+but also properly finalize the frame, with an endMark and an (optional) checksum.
+The invocation fills @dstBuffer, or completes the frame :
+as long as it returns @dstCapacity, output may remain : invoke LZ4F_compressEnd() again.
+LZ4F_compressOptions_t structure is optional : you can provide NULL as argument.
+
+</details>
+
 **C implementation:** [lz4frame.c:2656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2656)
 
 Source: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2645) · [lz4frame.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L452) · [lz4frame.h:466](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L466)
@@ -293,6 +309,8 @@ Source: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 <a id="method-capi_4c9e983d4377eba2"></a>
 ## `LZ4F_compressFrame`
+
+Compress srcBuffer content into an LZ4-compressed frame. It's a one shot operation, all input content is consumed, and all output is generated.
 
 ### Arguments
 
@@ -310,7 +328,17 @@ Source: [lz4frame.c:2645](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 LZ4FLIB_API size_t LZ4F_compressFrame ( void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
 ```
 
-Compress srcBuffer content into an LZ4-compressed frame. It's a one shot operation, all input content is consumed, and all output is generated.
+**Result:** : number of bytes written into dstBuffer.
+or an error code if it fails (can be tested using LZ4F_isError())
+
+**Call shape [`LZ4F_compressFrame`](../archive.lm2#L2540):**
+
+```lm2
+archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note : it's a stateless operation (no LZ4F_cctx state needed).
 In order to reduce load on the allocator, LZ4F_compressFrame(), by default,
@@ -332,14 +360,7 @@ Success is guaranteed when dstCapacity >= LZ4F_compressFrameBound(srcSize, prefe
 Otherwise, compression fails with dstCapacity_tooSmall if the frame doesn't fit.
 The LZ4F_preferences_t structure is optional : you can provide NULL as argument. All preferences will be set to default.
 
-**Result:** : number of bytes written into dstBuffer.
-or an error code if it fails (can be tested using LZ4F_isError())
-
-**Call shape [`LZ4F_compressFrame`](../archive.lm2#L2540):**
-
-```lm2
-archive\lz4\LZ4F_compressFrame(input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_preferencesPtr)
-```
+</details>
 
 **C implementation:** [lz4frame.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-649)
 
@@ -350,6 +371,8 @@ Source: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 <a id="method-capi_edec6f0d099544d1"></a>
 ## `LZ4F_compressFrameBound`
+
+Returns the maximum possible compressed size with LZ4F_compressFrame() given srcSize and preferences. `preferencesPtr` is optional. It can be replaced by NULL, in which case, the function will assume default preferences. Note : this result is only usable with LZ4F_compressFrame(). It may also be relevant to LZ4F_compressUpdate() _only if_ no flush() operation is ever performed.
 
 ### Arguments
 
@@ -363,8 +386,6 @@ Source: [lz4frame.c:641](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_API size_t LZ4F_compressFrameBound ( size_t srcSize , const LZ4F_preferences_t * preferencesPtr )
 ```
-
-Returns the maximum possible compressed size with LZ4F_compressFrame() given srcSize and preferences. `preferencesPtr` is optional. It can be replaced by NULL, in which case, the function will assume default preferences. Note : this result is only usable with LZ4F_compressFrame(). It may also be relevant to LZ4F_compressUpdate() _only if_ no flush() operation is ever performed.
 
 **Native result:** `size_t`.
 
@@ -384,6 +405,8 @@ Source: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_315fd6294166b280"></a>
 ## `LZ4F_compressFrame_usingCDict`
 
+stable since v1.10 Compress an entire srcBuffer into a valid LZ4 frame using a digested Dictionary. must point to a context created by LZ4F_createCompressionContext().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -402,18 +425,9 @@ Source: [lz4frame.h:288](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 LZ4FLIB_API size_t LZ4F_compressFrame_usingCDict ( LZ4F_cctx * cctx , void * dst , size_t dstCapacity , const void * src , size_t srcSize , const LZ4F_CDict * cdict , const LZ4F_preferences_t * preferencesPtr )
 ```
 
-stable since v1.10 Compress an entire srcBuffer into a valid LZ4 frame using a digested Dictionary. must point to a context created by LZ4F_createCompressionContext(). If @cdict==NULL, compress without a dictionary. Success is guaranteed when @dstCapacity >= LZ4F_compressFrameBound(srcSize, preferencesPtr). A smaller @dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the frame doesn't fit. The LZ4F_preferences_t structure is optional : one may provide NULL as argument, but it's not recommended, as it's the only way to provide @dictID in the frame header.
-
-LZ4F_compressFrame_usingCDict() :
-Compress srcBuffer using a dictionary, in a single step.
-cdict can be NULL, in which case, no dictionary is used.
-Success is guaranteed when dstCapacity >= LZ4F_compressFrameBound(srcSize, preferencesPtr).
-Otherwise, compression fails with dstCapacity_tooSmall if the frame doesn't fit.
-The LZ4F_preferences_t structure is optional : you may provide NULL as argument,
-however, it's the only way to provide a dictID, so it's not recommended.
-
 **Result:** : number of bytes written into dstBuffer.
 or an error code if it fails (can be tested using LZ4F_isError())
+
 Note: for larger inputs generating multiple independent blocks,
 this entry point uses the dictionary for each block.
 
@@ -426,6 +440,21 @@ or an error code if it fails (can be tested using LZ4F_isError())
 archive\lz4\LZ4F_compressFrame_usingCDict(input_cctx input_dst input_dstCapacity input_src input_srcSize input_cdict input_preferencesPtr)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+stable since v1.10 Compress an entire srcBuffer into a valid LZ4 frame using a digested Dictionary. must point to a context created by LZ4F_createCompressionContext(). If @cdict==NULL, compress without a dictionary. Success is guaranteed when @dstCapacity >= LZ4F_compressFrameBound(srcSize, preferencesPtr). A smaller @dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the frame doesn't fit. The LZ4F_preferences_t structure is optional : one may provide NULL as argument, but it's not recommended, as it's the only way to provide @dictID in the frame header.
+
+LZ4F_compressFrame_usingCDict() :
+Compress srcBuffer using a dictionary, in a single step.
+cdict can be NULL, in which case, no dictionary is used.
+Success is guaranteed when dstCapacity >= LZ4F_compressFrameBound(srcSize, preferencesPtr).
+Otherwise, compression fails with dstCapacity_tooSmall if the frame doesn't fit.
+The LZ4F_preferences_t structure is optional : you may provide NULL as argument,
+however, it's the only way to provide a dictID, so it's not recommended.
+
+</details>
+
 **C implementation:** [lz4frame.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-580)
 
 Source: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L570) · [lz4frame.h:711](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L711) · [lz4frame.h:725](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L725)
@@ -435,6 +464,8 @@ Source: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 <a id="method-capi_5b4eef8c2c74fc46"></a>
 ## `LZ4F_compressUpdate`
+
+LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary. Success is guaranteed when dstCapacity >= LZ4F_compressBound(srcSize, prefsPtr). A smaller dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the output doesn't fit.
 
 ### Arguments
 
@@ -453,20 +484,6 @@ Source: [lz4frame.c:570](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 LZ4FLIB_API size_t LZ4F_compressUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
 ```
 
-LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary. Success is guaranteed when dstCapacity >= LZ4F_compressBound(srcSize, prefsPtr). A smaller dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the output doesn't fit. After an error, the frame is invalidated : it can't be continued, and subsequent operations fail, until a new frame is started with LZ4F_compressBegin(). With cOptPtr->uncompressed == 1 (v1.11.0+), src is stored as uncompressed blocks instead. A switch between compressed and uncompressed input first flushes buffered data, as a separate block. With linked blocks, in single-threaded mode, blocks compressed after uncompressed input don't reference anything before them (compression ratio can be slightly lower). `cOptPtr` is optional : NULL can be provided, in which case all options are set to default.
-
-LZ4F_compressUpdate() :
-LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary.
-When successful, the function always entirely consumes @srcBuffer.
-src data is either buffered or compressed into @dstBuffer.
-With @compressOptionsPtr->uncompressed == 1, src data is stored as uncompressed blocks instead.
-With linked blocks, blocks compressed next don't reference data preceding them (single-threaded mode),
-or reference the uncompressed data (multi-threaded mode, see LZ4F_compressJob()).
-A switch between compressed and uncompressed input first flushes buffered data.
-Success is guaranteed when @dstCapacity >= LZ4F_compressBound(srcSize, preferencesPtr).
-Otherwise, the operation fails with dstCapacity_tooSmall if its output doesn't fit.
-is optional : provide NULL to mean "default".
-
 **Result:** : number of bytes written into `dstBuffer` (it can be zero, meaning input data was just buffered).
 or an error code if it fails (which can be tested using LZ4F_isError())
 
@@ -479,6 +496,27 @@ After an error, the frame is invalidated, and must be restarted with LZ4F_compre
 ```lm2
 archive\lz4\LZ4F_compressUpdate(input_cctx input_dstBuffer input_dstCapacity input_srcBuffer input_srcSize input_cOptPtr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary. Success is guaranteed when dstCapacity >= LZ4F_compressBound(srcSize, prefsPtr). A smaller dstCapacity is allowed : compression is attempted, and fails with LZ4F_ERROR_dstCapacity_tooSmall if the output doesn't fit.
+
+After an error, the frame is invalidated : it can't be continued, and subsequent operations fail, until a new frame is started with LZ4F_compressBegin(). With cOptPtr->uncompressed == 1 (v1.11.0+), src is stored as uncompressed blocks instead. A switch between compressed and uncompressed input first flushes buffered data, as a separate block.
+
+With linked blocks, in single-threaded mode, blocks compressed after uncompressed input don't reference anything before them (compression ratio can be slightly lower). `cOptPtr` is optional : NULL can be provided, in which case all options are set to default.
+
+LZ4F_compressUpdate() :
+LZ4F_compressUpdate() can be called repetitively to compress as much data as necessary. When successful, the function always entirely consumes @srcBuffer.
+src data is either buffered or compressed into @dstBuffer. With @compressOptionsPtr->uncompressed == 1, src data is stored as uncompressed blocks instead.
+
+With linked blocks, blocks compressed next don't reference data preceding them (single-threaded mode),
+or reference the uncompressed data (multi-threaded mode, see LZ4F_compressJob()). A switch between compressed and uncompressed input first flushes buffered data. Success is guaranteed when @dstCapacity >= LZ4F_compressBound(srcSize, preferencesPtr).
+
+Otherwise, the operation fails with dstCapacity_tooSmall if its output doesn't fit.
+is optional : provide NULL to mean "default".
+
+</details>
 
 **C implementation:** [lz4frame.c:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2538)
 
@@ -530,6 +568,8 @@ Source: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_3f7c1ab22daa31ba"></a>
 ## `LZ4F_createCDict`
 
+stable since v1.10 When compressing multiple messages / blocks using the same dictionary, it's recommended to initialize it just once. LZ4_createCDict() will create a digested dictionary, ready to start future compression operations without startup delay. LZ4_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after LZ4_CDict creation, since its content is copied within CDict.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -543,14 +583,6 @@ Source: [lz4frame.h:297](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 LZ4FLIB_API LZ4F_CDict * LZ4F_createCDict ( const void * dictBuffer , size_t dictSize )
 ```
 
-stable since v1.10 When compressing multiple messages / blocks using the same dictionary, it's recommended to initialize it just once. LZ4_createCDict() will create a digested dictionary, ready to start future compression operations without startup delay. LZ4_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only. can be released after LZ4_CDict creation, since its content is copied within CDict.
-
-LZ4F_createCDict() :
-When compressing multiple messages / blocks with the same dictionary, it's recommended to load it just once.
-LZ4F_createCDict() will create a digested dictionary, ready to start future compression operations without startup delay.
-LZ4F_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only.
-can be released after LZ4F_CDict creation, since its content is copied within CDict
-
 **Result:** : digested dictionary for compression, or NULL if failed
 
 **Call shape [`LZ4F_createCDict`](../archive.lm2#L1616):**
@@ -558,6 +590,17 @@ can be released after LZ4F_CDict creation, since its content is copied within CD
 ```lm2
 archive\lz4\LZ4F_createCDict(input_dictBuffer input_dictSize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+LZ4F_createCDict() :
+When compressing multiple messages / blocks with the same dictionary, it's recommended to load it just once.
+LZ4F_createCDict() will create a digested dictionary, ready to start future compression operations without startup delay.
+LZ4F_CDict can be created once and shared by multiple threads concurrently, since its usage is read-only.
+can be released after LZ4F_CDict creation, since its content is copied within CDict
+
+</details>
 
 **C implementation:** [lz4frame.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-742)
 
@@ -568,6 +611,8 @@ Source: [lz4frame.c:736](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 <a id="method-capi_2189444d6c02c9db"></a>
 ## `LZ4F_createCDict_advanced`
+
+-*************************************************** Dictionary compression ***************************************************
 
 ### Arguments
 
@@ -582,8 +627,6 @@ Source: [lz4frame.c:736](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_STATIC_API LZ4F_CDict * LZ4F_createCDict_advanced ( LZ4F_CustomMem customMem , const void * dictBuffer , size_t dictSize )
 ```
-
--*************************************************** Dictionary compression ***************************************************
 
 **Native result:** `LZ4F_CDict *`.
 
@@ -603,6 +646,8 @@ Source: [lz4frame.c:694](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_5f4bfc960aab214d"></a>
 ## `LZ4F_createCompressionContext`
 
+The first thing to do is to create a compressionContext object, which will keep track of operation state during streaming compression. This is achieved using LZ4F_createCompressionContext(), which takes as argument a version, and a pointer to LZ4F_cctx*, to write the resulting pointer into. provided MUST be LZ4F_VERSION. It is intended to track potential version mismatch, notably when using DLL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -616,7 +661,24 @@ Source: [lz4frame.c:694](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createCompressionContext ( LZ4F_cctx * * cctxPtr , unsigned version )
 ```
 
-The first thing to do is to create a compressionContext object, which will keep track of operation state during streaming compression. This is achieved using LZ4F_createCompressionContext(), which takes as argument a version, and a pointer to LZ4F_cctx*, to write the resulting pointer into. provided MUST be LZ4F_VERSION. It is intended to track potential version mismatch, notably when using DLL. The function provides a pointer to a fully allocated LZ4F_cctx object. MUST be != NULL. If @return != zero, context creation failed. A created compression context can be employed multiple times for consecutive streaming operations. Once all streaming compression jobs are completed, the state object can be released using LZ4F_freeCompressionContext(). Note1 : LZ4F_freeCompressionContext() is always successful. Its return value can be ignored. Note2 : LZ4F_freeCompressionContext() works fine with NULL input pointers (do nothing).
+**Native result:** `LZ4F_errorCode_t`.
+
+**Call shape [`LZ4F_createCompressionContext`](../archive.lm2#L2556):**
+
+```lm2
+archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The first thing to do is to create a compressionContext object, which will keep track of operation state during streaming compression. This is achieved using LZ4F_createCompressionContext(), which takes as argument a version, and a pointer to LZ4F_cctx*, to write the resulting pointer into. provided MUST be LZ4F_VERSION. It is intended to track potential version mismatch, notably when using DLL.
+
+The function provides a pointer to a fully allocated LZ4F_cctx object. MUST be != NULL. If @return != zero, context creation failed.
+
+A created compression context can be employed multiple times for consecutive streaming operations. Once all streaming compression jobs are completed, the state object can be released using LZ4F_freeCompressionContext(). Note1 : LZ4F_freeCompressionContext() is always successful.
+
+Its return value can be ignored. Note2 : LZ4F_freeCompressionContext() works fine with NULL input pointers (do nothing).
 
 LZ4F_createCompressionContext() :
 The first thing to do is to create a compressionContext object, which will be used in all compression operations.
@@ -626,13 +688,7 @@ The function will provide a pointer to an allocated LZ4F_compressionContext_t ob
 If the result LZ4F_errorCode_t is not OK_NoError, there was an error during context creation.
 Object can release its memory using LZ4F_freeCompressionContext();
 
-**Native result:** `LZ4F_errorCode_t`.
-
-**Call shape [`LZ4F_createCompressionContext`](../archive.lm2#L2556):**
-
-```lm2
-archive\lz4\LZ4F_createCompressionContext(input_cctxPtr input_version)
-```
+</details>
 
 **C implementation:** [lz4frame.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-785)
 
@@ -643,6 +699,8 @@ Source: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 
 <a id="method-capi_cc52dedfe58be919"></a>
 ## `LZ4F_createCompressionContext_advanced`
+
+-********************************* Advanced compression functions *********************************
 
 ### Arguments
 
@@ -656,8 +714,6 @@ Source: [lz4frame.c:776](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_STATIC_API LZ4F_cctx * LZ4F_createCompressionContext_advanced ( LZ4F_CustomMem customMem , unsigned version )
 ```
-
--********************************* Advanced compression functions *********************************
 
 **Native result:** `LZ4F_cctx *`.
 
@@ -677,6 +733,8 @@ Source: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_8b2d0118f6b5ca8a"></a>
 ## `LZ4F_createDecompressionContext`
 
+Create an LZ4F_dctx object, to track all decompression operations. provided MUST be LZ4F_VERSION. MUST be valid. The function fills @dctxPtr with the value of a pointer to an allocated and initialized LZ4F_dctx object. The @return is an errorCode, which can be tested using LZ4F_isError(). dctx memory can be released using LZ4F_freeDecompressionContext(); Result of LZ4F_freeDecompressionContext() indicates current state of decompressionContext when being released. That is, it should be == 0 if decompression has been completed fully and correctly.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -690,13 +748,6 @@ Source: [lz4frame.c:758](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 LZ4FLIB_API LZ4F_errorCode_t LZ4F_createDecompressionContext ( LZ4F_dctx * * dctxPtr , unsigned version )
 ```
 
-Create an LZ4F_dctx object, to track all decompression operations. provided MUST be LZ4F_VERSION. MUST be valid. The function fills @dctxPtr with the value of a pointer to an allocated and initialized LZ4F_dctx object. The @return is an errorCode, which can be tested using LZ4F_isError(). dctx memory can be released using LZ4F_freeDecompressionContext(); Result of LZ4F_freeDecompressionContext() indicates current state of decompressionContext when being released. That is, it should be == 0 if decompression has been completed fully and correctly.
-
-LZ4F_createDecompressionContext() :
-Create a decompressionContext object, which will track all decompression operations.
-Provides a pointer to a fully allocated and initialized LZ4F_decompressionContext object.
-Object can later be released using LZ4F_freeDecompressionContext().
-
 **Result:** : if != 0, there was an error during context creation.
 
 **Call shape [`LZ4F_createDecompressionContext`](../archive.lm2#L2572):**
@@ -704,6 +755,16 @@ Object can later be released using LZ4F_freeDecompressionContext().
 ```lm2
 archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+LZ4F_createDecompressionContext() :
+Create a decompressionContext object, which will track all decompression operations.
+Provides a pointer to a fully allocated and initialized LZ4F_decompressionContext object.
+Object can later be released using LZ4F_freeDecompressionContext().
+
+</details>
 
 **C implementation:** [lz4frame.c:2771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2771)
 
@@ -776,6 +837,8 @@ Source: [lz4frame.h:906](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_682724a25a80e59f"></a>
 ## `LZ4F_decompress`
 
+Incrementally decompresses an LZ4 frame into user-provided buffers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -793,7 +856,29 @@ Source: [lz4frame.h:906](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 LZ4FLIB_API size_t LZ4F_decompress ( LZ4F_dctx * dctx , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const LZ4F_decompressOptions_t * dOptPtr )
 ```
 
-Incrementally decompresses an LZ4 frame into user-provided buffers.
+**Result:** See @retval cases.
+>0  Hint (in bytes) for how many source bytes are ideal to provide on the next call. This also indicates the current frame is not yet complete: the decompressor
+expects more input, or may require additional output space to make progress. User can always pass any amount of input; this value is only a performance hint.
+
+The hint always extends up to the end of next block header (endMark included),
+or up to the end of frame once endMark is consumed. Hence, providing exactly the hinted
+amount of input stops decoding right after a block header, which locates block starts
+(see LZ4F_resumeFrame() in the static section).
+0   The current frame is fully decoded. If *srcSizePtr is less than the provided value,
+the unconsumed tail is the start of another frame (if any).
+error  An error code; test with LZ4F_isError(ret).
+
+The size pointers still report
+the bytes consumed and produced before the error, but produced bytes may be invalid. After an error, dctx is not resumable: call LZ4F_resetDecompressionContext() before reusing it.
+
+**Call shape [`LZ4F_decompress`](../archive.lm2#L1922):**
+
+```lm2
+archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Call repeatedly until the return value is 0 (frame fully decoded) or an error is reported.
 On each call, the function consumes up to *srcSizePtr bytes from `srcBuffer` and
@@ -826,21 +911,6 @@ Note that this is just a hint, and it's always possible to any srcSize value.
 When a frame is fully decoded, @return will be 0.
 If decompression failed, @return is an error code which can be tested using LZ4F_isError().
 
-**Result:** See @retval cases.
->0  Hint (in bytes) for how many source bytes are ideal to provide on the next call.
-This also indicates the current frame is not yet complete: the decompressor
-expects more input, or may require additional output space to make progress.
-User can always pass any amount of input; this value is only a performance hint.
-The hint always extends up to the end of next block header (endMark included),
-or up to the end of frame once endMark is consumed. Hence, providing exactly the hinted
-amount of input stops decoding right after a block header, which locates block starts
-(see LZ4F_resumeFrame() in the static section).
-0   The current frame is fully decoded. If *srcSizePtr is less than the provided value,
-the unconsumed tail is the start of another frame (if any).
-error  An error code; test with LZ4F_isError(ret). The size pointers still report
-the bytes consumed and produced before the error, but produced bytes may be invalid.
-After an error, dctx is not resumable: call LZ4F_resetDecompressionContext() before reusing it.
-
 pre: `dctx` is a valid state created by LZ4F_createDecompressionContext().
 post: *srcSizePtr and *dstSizePtr are updated with the actual bytes consumed/produced.
 note: The function may not consume all provided input on each call. Always check *srcSizePtr.
@@ -856,11 +926,7 @@ to do so can cause decompression failure or, worse, silent corruption.
 see: LZ4F_getFrameInfo(), LZ4F_isError(), LZ4F_resetDecompressionContext(),
 LZ4F_createDecompressionContext(), LZ4F_freeDecompressionContext()
 
-**Call shape [`LZ4F_decompress`](../archive.lm2#L1922):**
-
-```lm2
-archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
-```
+</details>
 
 **C implementation:** [lz4frame.c:3170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3170)
 
@@ -871,6 +937,8 @@ Source: [lz4frame.c:3152](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 <a id="method-capi_06a5c94488ccffbb"></a>
 ## `LZ4F_decompress_usingDict`
+
+stable since v1.10 Same as LZ4F_decompress(), using a predefined dictionary. Dictionary is used "in place", without any preprocessing. * It must remain accessible throughout the entire frame decoding.
 
 ### Arguments
 
@@ -891,13 +959,6 @@ Source: [lz4frame.c:3152](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 LZ4FLIB_API size_t LZ4F_decompress_usingDict ( LZ4F_dctx * dctxPtr , void * dstBuffer , size_t * dstSizePtr , const void * srcBuffer , size_t * srcSizePtr , const void * dict , size_t dictSize , const LZ4F_decompressOptions_t * decompressOptionsPtr )
 ```
 
-stable since v1.10 Same as LZ4F_decompress(), using a predefined dictionary. Dictionary is used "in place", without any preprocessing. * It must remain accessible throughout the entire frame decoding.
-
-LZ4F_decompress_usingDict() :
-Same as LZ4F_decompress(), using a predefined dictionary.
-Dictionary is used "in place", without any preprocessing.
-It must remain accessible throughout the entire frame decoding.
-
 **Native result:** `size_t`.
 
 **Call shape [`LZ4F_decompress_usingDict`](../archive.lm2#L1888):**
@@ -905,6 +966,16 @@ It must remain accessible throughout the entire frame decoding.
 ```lm2
 archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+LZ4F_decompress_usingDict() :
+Same as LZ4F_decompress(), using a predefined dictionary.
+Dictionary is used "in place", without any preprocessing.
+It must remain accessible throughout the entire frame decoding.
+
+</details>
 
 **C implementation:** [lz4frame.c:3583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3583)
 
@@ -915,6 +986,8 @@ Source: [lz4frame.c:3578](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 <a id="method-capi_ec3c95732054f619"></a>
 ## `LZ4F_flush`
+
+When data must be generated and sent immediately, without waiting for a block to be completely filled, it's possible to call LZ4_flush(). It will immediately compress any data buffered within cctx. Each invocation fills dstBuffer, or completes the flush (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_flush() again, with any dstCapacity.
 
 ### Arguments
 
@@ -931,21 +1004,6 @@ Source: [lz4frame.c:3578](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 LZ4FLIB_API size_t LZ4F_flush ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const LZ4F_compressOptions_t * cOptPtr )
 ```
 
-When data must be generated and sent immediately, without waiting for a block to be completely filled, it's possible to call LZ4_flush(). It will immediately compress any data buffered within cctx. Each invocation fills dstBuffer, or completes the flush (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_flush() again, with any dstCapacity. In single-threaded mode, a single invocation completes the flush when dstCapacity >= LZ4F_compressBound(0, prefsPtr). The first invocation compresses buffered input : after it returns, input is no longer read (see LZ4F_srcStableUntilFlush). LZ4F_compressUpdate() may follow an incomplete flush : remaining output comes first. `cOptPtr` is optional : it's possible to provide NULL, all options will be set to default.
-
-LZ4F_flush() :
-When compressed data must be sent immediately, without waiting for a block to be filled,
-invoke LZ4F_flush(), which will immediately compress any remaining data stored within LZ4F_cctx.
-The invocation fills @dstBuffer, or completes the flush :
-as long as it returns @dstCapacity, output may remain : invoke LZ4F_flush() again.
-The first invocation sets the flush point : input retained within cctx is compressed (all jobs completed).
-The result of the function is the number of bytes written into dstBuffer.
-It can be zero, this means there was no data left within LZ4F_cctx.
-The function outputs an error code if it fails (can be tested using LZ4F_isError())
-A single invocation completes the flush when dstCapacity >= LZ4F_compressBound(0, preferencesPtr).
-dstCapacity == 0 is rejected (dstCapacity_tooSmall) when there is something to flush, without modifying the frame.
-LZ4F_compressOptions_t* is optional : NULL is a valid argument.
-
 **Result:** : nb of bytes written into dstBuffer (can be zero, when there is no data stored within cctx)
 or an error code if it fails (which can be tested using LZ4F_isError())
 dstCapacity == 0 is rejected (LZ4F_ERROR_dstCapacity_tooSmall) when output remains, without modifying the frame.
@@ -956,6 +1014,26 @@ LZ4F_flush() requires a frame in progress.
 ```lm2
 archive\lz4\LZ4F_flush(input_cctx input_dstBuffer input_dstCapacity input_cOptPtr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+When data must be generated and sent immediately, without waiting for a block to be completely filled, it's possible to call LZ4_flush(). It will immediately compress any data buffered within cctx. Each invocation fills dstBuffer, or completes the flush (v1.11.0+) : while it returns dstCapacity, output may remain : invoke LZ4F_flush() again, with any dstCapacity.
+
+In single-threaded mode, a single invocation completes the flush when dstCapacity >= LZ4F_compressBound(0, prefsPtr). The first invocation compresses buffered input : after it returns, input is no longer read (see LZ4F_srcStableUntilFlush). LZ4F_compressUpdate() may follow an incomplete flush : remaining output comes first. `cOptPtr` is optional : it's possible to provide NULL, all options will be set to default.
+
+LZ4F_flush() :
+When compressed data must be sent immediately, without waiting for a block to be filled,
+invoke LZ4F_flush(), which will immediately compress any remaining data stored within LZ4F_cctx. The invocation fills @dstBuffer, or completes the flush :
+as long as it returns @dstCapacity, output may remain : invoke LZ4F_flush() again. The first invocation sets the flush point : input retained within cctx is compressed (all jobs completed).
+
+The result of the function is the number of bytes written into dstBuffer. It can be zero, this means there was no data left within LZ4F_cctx. The function outputs an error code if it fails (can be tested using LZ4F_isError())
+A single invocation completes the flush when dstCapacity >= LZ4F_compressBound(0, preferencesPtr).
+dstCapacity == 0 is rejected (dstCapacity_tooSmall) when there is something to flush, without modifying the frame.
+
+LZ4F_compressOptions_t* is optional : NULL is a valid argument.
+
+</details>
 
 **C implementation:** [lz4frame.c:2619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2619)
 
@@ -1087,6 +1165,8 @@ Source: [lz4frame.h:821](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_9d8371761afd7873"></a>
 ## `LZ4F_getErrorCode`
 
+former name, kept for compatibility
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1098,8 +1178,6 @@ Source: [lz4frame.h:821](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCodes LZ4F_getErrorCode ( size_t functionResult )
 ```
-
-former name, kept for compatibility
 
 **Native result:** `LZ4F_errorCodes`.
 
@@ -1134,6 +1212,8 @@ Source: [lz4frame.h:812](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_d0700752777414d1"></a>
 ## `LZ4F_getErrorName`
 
+< return error code string; for debugging
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1145,8 +1225,6 @@ Source: [lz4frame.h:812](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_API const char * LZ4F_getErrorName ( LZ4F_errorCode_t code )
 ```
-
-< return error code string; for debugging
 
 **Native result:** `const char *`.
 
@@ -1166,6 +1244,8 @@ Source: [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_81734c5f1e7c9f60"></a>
 ## `LZ4F_getFrameInfo`
 
+This function extracts frame parameters (max blockSize, dictID, etc.). Its usage is optional: user can also invoke LZ4F_decompress() directly.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1181,7 +1261,24 @@ Source: [lz4frame.h:120](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 LZ4FLIB_API size_t LZ4F_getFrameInfo ( LZ4F_dctx * dctx , LZ4F_frameInfo_t * frameInfoPtr , const void * srcBuffer , size_t * srcSizePtr )
 ```
 
-This function extracts frame parameters (max blockSize, dictID, etc.). Its usage is optional: user can also invoke LZ4F_decompress() directly.
+**Result:** : a hint about how many srcSize bytes LZ4F_decompress() expects for next call,
+or an error code which can be tested using LZ4F_isError().
+note 1 : in case of error, dctx is not modified. Decoding operation can resume from beginning safely.
+note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
+
+: an hint about how many srcSize bytes LZ4F_decompress() expects for next call,
+or an error code which can be tested using LZ4F_isError()
+note 1 : in case of error, dctx is not modified. Decoding operations can resume from where they stopped.
+note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
+
+**Call shape [`LZ4F_getFrameInfo`](../archive.lm2#L1862):**
+
+```lm2
+archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Extracted information will fill an existing LZ4F_frameInfo_t structure.
 This can be useful for allocation and dictionary identification purposes.
@@ -1228,21 +1325,7 @@ A header size is variable, but is guaranteed to be <= LZ4F_HEADER_SIZE_MAX bytes
 The number of bytes consumed from srcBuffer will be updated within *srcSizePtr (necessarily <= original value).
 Decompression must resume from (srcBuffer + *srcSizePtr).
 
-**Result:** : a hint about how many srcSize bytes LZ4F_decompress() expects for next call,
-or an error code which can be tested using LZ4F_isError().
-note 1 : in case of error, dctx is not modified. Decoding operation can resume from beginning safely.
-note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
-
-: an hint about how many srcSize bytes LZ4F_decompress() expects for next call,
-or an error code which can be tested using LZ4F_isError()
-note 1 : in case of error, dctx is not modified. Decoding operations can resume from where they stopped.
-note 2 : frame parameters are *copied into* an already allocated LZ4F_frameInfo_t structure.
-
-**Call shape [`LZ4F_getFrameInfo`](../archive.lm2#L1862):**
-
-```lm2
-archive\lz4\LZ4F_getFrameInfo(input_dctx input_frameInfoPtr input_srcBuffer input_srcSizePtr)
-```
+</details>
 
 **C implementation:** [lz4frame.c:2961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2961)
 
@@ -1254,6 +1337,8 @@ Source: [lz4frame.c:2946](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 <a id="method-capi_4feb96acae0c09df"></a>
 ## `LZ4F_getMaxNbWorkers`
 
+v1.11.0+ (experimental, see LZ4F_preferences_t.nbWorkers)
+
 ### Arguments
 
 No arguments.
@@ -1263,8 +1348,6 @@ No arguments.
 ```c
 LZ4FLIB_STATIC_API unsigned LZ4F_getMaxNbWorkers ( void )
 ```
-
-v1.11.0+ (experimental, see LZ4F_preferences_t.nbWorkers)
 
 **Result:** : the maximum nb of worker threads a compression context can employ :
 0 when this library is compiled without multi-threading support (LZ4F_MULTITHREAD),
@@ -1314,6 +1397,8 @@ Source: [lz4frame.h:337](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_f89a1e927bcd6da3"></a>
 ## `LZ4F_headerSize`
 
+v1.9.0+ Provide the header size of a frame starting at `src`. `srcSize` must be >= LZ4F_MIN_SIZE_TO_KNOW_HEADER_LENGTH, which is enough to decode the header length.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1326,10 +1411,6 @@ Source: [lz4frame.h:337](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_API size_t LZ4F_headerSize ( const void * src , size_t srcSize )
 ```
-
-v1.9.0+ Provide the header size of a frame starting at `src`. `srcSize` must be >= LZ4F_MIN_SIZE_TO_KNOW_HEADER_LENGTH, which is enough to decode the header length.
-
-LZ4F_headerSize() :
 
 **Result:** : size of frame header
 or an error code, which can be tested using LZ4F_isError()
@@ -1345,6 +1426,13 @@ or an error code, which can be tested using LZ4F_isError()
 archive\lz4\LZ4F_headerSize(input_src input_srcSize)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+LZ4F_headerSize() :
+
+</details>
+
 **C implementation:** [lz4frame.c:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2920)
 
 Source: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.c#L2916) · [lz4frame.h:512](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L512) · [lz4frame.h:521](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4frame.h#L521)
@@ -1354,6 +1442,8 @@ Source: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 <a id="method-capi_961ebc4ec0dc51a1"></a>
 ## `LZ4F_isError`
+
+< tells when a function result is an error code
 
 ### Arguments
 
@@ -1366,8 +1456,6 @@ Source: [lz4frame.c:2916](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 ```c
 LZ4FLIB_API unsigned LZ4F_isError ( LZ4F_errorCode_t code )
 ```
-
-< tells when a function result is an error code
 
 **Native result:** `unsigned`.
 
@@ -1387,6 +1475,8 @@ Source: [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 <a id="method-capi_be6f4b92f91ba64e"></a>
 ## `LZ4F_read`
 
+Read lz4file content to buffer. `lz4f` must use LZ4_readOpen to set first. `buf` read data buffer. `size` read data buffer size.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1400,8 +1490,6 @@ Source: [lz4frame.h:119](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaa
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_read ( LZ4_readFile_t * lz4fRead , void * buf , size_t size )
 ```
-
-Read lz4file content to buffer. `lz4f` must use LZ4_readOpen to set first. `buf` read data buffer. `size` read data buffer size.
 
 **Result:** : number of bytes read, 0 at end of file, or an error code (can be tested using LZ4F_isError()).
 A file ending within a frame (truncated) is reported as an error (ERROR_io_read).
@@ -1423,6 +1511,8 @@ Source: [lz4file.h:74](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_67cb41926cdfbb18"></a>
 ## `LZ4F_readClose`
 
+Close lz4file handle. `lz4f` must use LZ4_readOpen to set first.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1434,8 +1524,6 @@ Source: [lz4file.h:74](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readClose ( LZ4_readFile_t * lz4fRead )
 ```
-
-Close lz4file handle. `lz4f` must use LZ4_readOpen to set first.
 
 **Native result:** `LZ4F_errorCode_t`.
 
@@ -1455,6 +1543,8 @@ Source: [lz4file.h:104](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 <a id="method-capi_32e69b164d929bb7"></a>
 ## `LZ4F_readOpen`
 
+Opens an LZ4 file for reading. Note that the FILE* handle `fp` must be opened in binary mode.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1468,18 +1558,21 @@ Source: [lz4file.h:104](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen ( LZ4_readFile_t * * lz4fRead , FILE * fp )
 ```
 
-Opens an LZ4 file for reading. Note that the FILE* handle `fp` must be opened in binary mode.
-
 **Result:** LZ4F_OK_NoError on success, or error code on failure.
 Can be tested with LZ4F_isError().
-
-note: Must be closed with LZ4F_readClose() when done.
 
 **Call shape [`LZ4F_readOpen`](../archive.lm2#L2588):**
 
 ```lm2
 archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: Must be closed with LZ4F_readClose() when done.
+
+</details>
 
 **C implementation:** [lz4file.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-222)
 
@@ -1490,6 +1583,8 @@ Source: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 <a id="method-capi_027bf0813a7a4eb3"></a>
 ## `LZ4F_readOpen_advanced`
+
+v1.11.0+ Same as LZ4F_readOpen(), with all allocations performed by @customMem : the handle, its buffers, and its decompression context, up to LZ4F_readClose().
 
 ### Arguments
 
@@ -1504,8 +1599,6 @@ Source: [lz4file.h:51](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_readOpen_advanced ( LZ4_readFile_t * * lz4fRead , FILE * fp , LZ4F_CustomMem customMem )
 ```
-
-v1.11.0+ Same as LZ4F_readOpen(), with all allocations performed by @customMem : the handle, its buffers, and its decompression context, up to LZ4F_readClose().
 
 **Native result:** `LZ4F_errorCode_t`.
 
@@ -1525,6 +1618,8 @@ Source: [lz4file.h:68](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_832e0ca9a0a112cb"></a>
 ## `LZ4F_resetDecompressionContext`
 
+added in v1.8.0 In case of an error, the context is left in "undefined" state. In which case, it's necessary to reset it, before re-using it. This method can also be used to abruptly stop any unfinished decompression, and start a new one using same context resources.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1535,10 +1630,6 @@ Source: [lz4file.h:68](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 LZ4FLIB_API void LZ4F_resetDecompressionContext ( LZ4F_dctx * dctx )
 ```
 
-added in v1.8.0 In case of an error, the context is left in "undefined" state. In which case, it's necessary to reset it, before re-using it. This method can also be used to abruptly stop any unfinished decompression, and start a new one using same context resources.
-
-==---   Streaming Decompression operations   ---==
-
 **Native result:** `void`.
 
 **Call shape [`LZ4F_resetDecompressionContext`](../archive.lm2#L2831):**
@@ -1546,6 +1637,13 @@ added in v1.8.0 In case of an error, the context is left in "undefined" state. I
 ```lm2
 archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+==---   Streaming Decompression operations   ---==
+
+</details>
 
 **C implementation:** [lz4frame.c:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-2804)
 
@@ -1556,6 +1654,8 @@ Source: [lz4frame.c:2803](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 <a id="method-capi_50eaa9b6efe028c6"></a>
 ## `LZ4F_resumeFrame`
+
+v1.11.0+ Prepares @dctx to decode a frame starting from one of its blocks, instead of from its beginning. Typical use case is random access, using information recorded during a previous decoding pass.
 
 ### Arguments
 
@@ -1573,11 +1673,6 @@ Source: [lz4frame.c:2803](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 LZ4FLIB_STATIC_API size_t LZ4F_resumeFrame ( LZ4F_dctx * dctx , const LZ4F_frameInfo_t * frameInfo , unsigned long long decodedPos , const void * dict , size_t dictSize )
 ```
 
-v1.11.0+ Prepares @dctx to decode a frame starting from one of its blocks, instead of from its beginning. Typical use case is random access, using information recorded during a previous decoding pass. Block starts can be located by providing LZ4F_decompress() with exactly the hinted amount of input : decoding then stops right after a block header (the block starts at the beginning of this header). : frame parameters, as provided by LZ4F_getFrameInfo(). : position of the block within the frame's decoded content. , @dictSize : data the block may refer to, which must be saved during the previous decoding pass : - linked blocks : a copy of the (up to) 64 KB decoded right before the block. When less than 64 KB were decoded, they must be preceded by the end of the frame's dictionary, if any. Saving 64 KB per resume point is the cost of random access within frames using linked blocks. - independent blocks : the frame's dictionary if any, or NULL. No history needed. must remain accessible until the end of the frame. Then, provide LZ4F_decompress() with compressed data starting at the block header. Block checksums and content size remain verified, but the content checksum, which covers the whole frame, is skipped. Any decoding in progress within @dctx is abandoned.
-
-LZ4F_resumeFrame() :
-see lz4frame.h (static section)
-
 **Result:** : 0, or an error code (can be tested using LZ4F_isError())
 
 **Call shape [`LZ4F_resumeFrame`](../archive.lm2#L1945):**
@@ -1585,6 +1680,22 @@ see lz4frame.h (static section)
 ```lm2
 archive\lz4\LZ4F_resumeFrame(input_dctx input_frameInfo input_decodedPos input_dict input_dictSize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+v1.11.0+ Prepares @dctx to decode a frame starting from one of its blocks, instead of from its beginning. Typical use case is random access, using information recorded during a previous decoding pass.
+
+Block starts can be located by providing LZ4F_decompress() with exactly the hinted amount of input : decoding then stops right after a block header (the block starts at the beginning of this header). : frame parameters, as provided by LZ4F_getFrameInfo(). : position of the block within the frame's decoded content. , @dictSize : data the block may refer to, which must be saved during the previous decoding pass : - linked blocks : a copy of the (up to) 64 KB decoded right before the block. When less than 64 KB were decoded, they must be preceded by the end of the frame's dictionary, if any.
+
+Saving 64 KB per resume point is the cost of random access within frames using linked blocks. - independent blocks : the frame's dictionary if any, or NULL. No history needed. must remain accessible until the end of the frame. Then, provide LZ4F_decompress() with compressed data starting at the block header.
+
+Block checksums and content size remain verified, but the content checksum, which covers the whole frame, is skipped. Any decoding in progress within @dctx is abandoned.
+
+LZ4F_resumeFrame() :
+see lz4frame.h (static section)
+
+</details>
 
 **C implementation:** [lz4frame.c:3600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=en#line-3600)
 
@@ -1595,6 +1706,8 @@ Source: [lz4frame.c:3598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 
 <a id="method-capi_66bf90bcd786c72d"></a>
 ## `LZ4F_seek`
+
+v1.11.0+ Moves the reading position within decoded data, like fseek(). : SEEK_SET (from the beginning) or SEEK_CUR (from current position). SEEK_END is not supported. Seeking forward decodes and discards data up to the requested position. Seeking backward requires the FILE* to be seekable : decoding restarts from the closest preceding resume point, recorded automatically while reading : frame starts, and block starts within frames using independent blocks. Within frames using linked blocks, decoding restarts from the frame start : prefer independent blocks for files meant for random access.
 
 ### Arguments
 
@@ -1609,8 +1722,6 @@ Source: [lz4frame.c:3598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_seek ( LZ4_readFile_t * lz4fRead , long long offset , int origin )
 ```
-
-v1.11.0+ Moves the reading position within decoded data, like fseek(). : SEEK_SET (from the beginning) or SEEK_CUR (from current position). SEEK_END is not supported. Seeking forward decodes and discards data up to the requested position. Seeking backward requires the FILE* to be seekable : decoding restarts from the closest preceding resume point, recorded automatically while reading : frame starts, and block starts within frames using independent blocks. Within frames using linked blocks, decoding restarts from the frame start : prefer independent blocks for files meant for random access.
 
 **Result:** : 0 on success, or an error code (can be tested using LZ4F_isError()).
 Seeking beyond the end of decoded data stops at the end, and returns an error.
@@ -1631,6 +1742,8 @@ Source: [lz4file.h:85](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_c34335bc4eeab175"></a>
 ## `LZ4F_tell`
 
+v1.11.0+
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1642,8 +1755,6 @@ Source: [lz4file.h:85](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 LZ4FLIB_STATIC_API unsigned long long LZ4F_tell ( const LZ4_readFile_t * lz4fRead )
 ```
-
-v1.11.0+
 
 **Result:** : current reading position within decoded data.
 
@@ -1675,6 +1786,8 @@ Source: [lz4file.h:99](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_cdd2c47964ea3cd7"></a>
 ## `LZ4F_uncompressedUpdate`
 
+deprecated LZ4F_compressUpdate() with option uncompressed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1690,8 +1803,6 @@ Source: [lz4file.h:99](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) LZ4FLIB_STATIC_API size_t LZ4F_uncompressedUpdate ( LZ4F_cctx * cctx , void * dstBuffer , size_t dstCapacity , const void * srcBuffer , size_t srcSize , const LZ4F_compressOptions_t * cOptPtr )
 ```
 
-deprecated LZ4F_compressUpdate() with option uncompressed.
-
 **Native result:** `LZ4F_DEPRECATED ( "use LZ4F_compressUpdate() with LZ4F_compressOptions_t.uncompressed instead" ) size_t`.
 
 **Call form `LZ4F_uncompressedUpdate`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
@@ -1706,6 +1817,8 @@ Source: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 <a id="method-capi_f695ee67bdc6b0ed"></a>
 ## `LZ4F_write`
 
+Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` write data buffer. `size` write data buffer size.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1719,8 +1832,6 @@ Source: [lz4frame.c:2551](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaa
 ```c
 LZ4FLIB_STATIC_API size_t LZ4F_write ( LZ4_writeFile_t * lz4fWrite , const void * buf , size_t size )
 ```
-
-Write buffer to lz4file. `lz4f` must use LZ4F_writeOpen to set first. `buf` write data buffer. `size` write data buffer size.
 
 **Native result:** `size_t`.
 
@@ -1740,6 +1851,8 @@ Source: [lz4file.h:136](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 <a id="method-capi_ca77e4e57f45a637"></a>
 ## `LZ4F_writeClose`
 
+Close lz4file handle. `lz4f` must use LZ4F_writeOpen to set first.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1751,8 +1864,6 @@ Source: [lz4file.h:136](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeClose ( LZ4_writeFile_t * lz4fWrite )
 ```
-
-Close lz4file handle. `lz4f` must use LZ4F_writeOpen to set first.
 
 **Result:** LZ4F_OK_NoError on success, or error code on failure,
 including one from a previous LZ4F_write() : the frame is then incomplete.
@@ -1774,6 +1885,8 @@ Source: [lz4file.h:144](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 <a id="method-capi_9f7c9d1543b4b367"></a>
 ## `LZ4F_writeOpen`
 
+Opens an LZ4 file for writing. Note that the FILE* handle `fp` must be opened in write binary mode.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1788,18 +1901,21 @@ Source: [lz4file.h:144](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr )
 ```
 
-Opens an LZ4 file for writing. Note that the FILE* handle `fp` must be opened in write binary mode.
-
 **Result:** LZ4F_OK_NoError on success, or error code on failure.
 Can be tested with LZ4F_isError().
-
-note: Must be closed with LZ4F_writeClose() when done.
 
 **Call shape [`LZ4F_writeOpen`](../archive.lm2#L2622):**
 
 ```lm2
 archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: Must be closed with LZ4F_writeClose() when done.
+
+</details>
 
 **C implementation:** [lz4file.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=en#line-553)
 
@@ -1810,6 +1926,8 @@ Source: [lz4file.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 
 <a id="method-capi_01133ac1c3853fb0"></a>
 ## `LZ4F_writeOpen_advanced`
+
+v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem : the handle, its buffer, and its compression context, up to LZ4F_writeClose().
 
 ### Arguments
 
@@ -1825,8 +1943,6 @@ Source: [lz4file.h:112](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 ```c
 LZ4FLIB_STATIC_API LZ4F_errorCode_t LZ4F_writeOpen_advanced ( LZ4_writeFile_t * * lz4fWrite , FILE * fp , const LZ4F_preferences_t * prefsPtr , LZ4F_CustomMem customMem )
 ```
-
-v1.11.0+ Same as LZ4F_writeOpen(), with all allocations performed by @customMem : the handle, its buffer, and its compression context, up to LZ4F_writeClose().
 
 **Native result:** `LZ4F_errorCode_t`.
 
@@ -1846,6 +1962,8 @@ Source: [lz4file.h:129](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 <a id="method-capi_827d28a166c98c79"></a>
 ## `LZ4_attach_HC_dictionary`
 
+stable since v1.10.0 This API allows for the efficient re-use of a static dictionary many times.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1857,7 +1975,16 @@ Source: [lz4file.h:129](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaad
 LZ4LIB_API void LZ4_attach_HC_dictionary ( LZ4_streamHC_t * working_stream , const LZ4_streamHC_t * dictionary_stream )
 ```
 
-stable since v1.10.0 This API allows for the efficient re-use of a static dictionary many times.
+**Native result:** `void`.
+
+**Call shape [`LZ4_attach_HC_dictionary`](../archive.lm2#L2166):**
+
+```lm2
+archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Rather than re-loading the dictionary buffer into a working context before
 each compression, or copying a pre-loaded dictionary's LZ4_streamHC_t into a
@@ -1880,13 +2007,7 @@ will remove the dictionary context association from the working stream. The dict
 stream (and source buffer) must remain in-place / accessible / unchanged
 through the lifetime of the stream session.
 
-**Native result:** `void`.
-
-**Call shape [`LZ4_attach_HC_dictionary`](../archive.lm2#L2166):**
-
-```lm2
-archive\lz4\attach_HC_dictionary(input_working_stream input_dictionary_stream)
-```
+</details>
 
 **C implementation:** [lz4hc.c:1763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1763)
 
@@ -1897,6 +2018,8 @@ Source: [lz4hc.h:191](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 
 <a id="method-capi_dffbd32229c9d603"></a>
 ## `LZ4_attach_dictionary`
+
+stable since v1.10.0
 
 ### Arguments
 
@@ -1909,7 +2032,16 @@ Source: [lz4hc.h:191](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 LZ4LIB_API void LZ4_attach_dictionary ( LZ4_stream_t * workingStream , const LZ4_stream_t * dictionaryStream )
 ```
 
-stable since v1.10.0
+**Native result:** `void`.
+
+**Call shape [`LZ4_attach_dictionary`](../archive.lm2#L2259):**
+
+```lm2
+archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This allows efficient re-use of a static dictionary multiple times.
 
@@ -1941,13 +2073,7 @@ To decompress LZ4 blocks using dictionary, attached or not,
 just employ the regular LZ4_setStreamDecode() for streaming,
 or the stateless LZ4_decompress_safe_usingDict() for one-shot decompression.
 
-**Native result:** `void`.
-
-**Call shape [`LZ4_attach_dictionary`](../archive.lm2#L2259):**
-
-```lm2
-archive\lz4\attach_dictionary(input_workingStream input_dictionaryStream)
-```
+</details>
 
 **C implementation:** [lz4.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1790)
 
@@ -1958,6 +2084,8 @@ Source: [lz4.h:391](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 <a id="method-capi_0ee85d15bc2c0093"></a>
 ## `LZ4_compressBound`
+
+Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible) This function is primarily useful for memory allocation purposes (destination buffer size). Macro LZ4_COMPRESSBOUND() is also provided for compilation-time evaluation (stack memory allocation for example). Note that LZ4_compress_default() compresses faster when dstCapacity is >= LZ4_compressBound(srcSize)
 
 ### Arguments
 
@@ -1970,8 +2098,6 @@ Source: [lz4.h:391](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 ```c
 LZ4LIB_API int LZ4_compressBound ( int inputSize )
 ```
-
-Provides the maximum size that LZ4 compression may output in a "worst case" scenario (input data not compressible) This function is primarily useful for memory allocation purposes (destination buffer size). Macro LZ4_COMPRESSBOUND() is also provided for compilation-time evaluation (stack memory allocation for example). Note that LZ4_compress_default() compresses faster when dstCapacity is >= LZ4_compressBound(srcSize)
 
 **Result:** maximum output size in a "worst case" scenario
 or 0, if input size is incorrect (too large or negative)
@@ -2000,6 +2126,8 @@ Source: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_5cf766a8517df0ea"></a>
 ## `LZ4_compress_HC`
 
+Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. `dst` must be already allocated.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2016,8 +2144,6 @@ Source: [lz4.h:224](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 LZ4LIB_API int LZ4_compress_HC ( const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
 ```
 
-Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. `dst` must be already allocated. Compression is guaranteed to succeed if `dstCapacity >= LZ4_compressBound(srcSize)` (see "lz4.h") Max supported `srcSize` value is LZ4_MAX_INPUT_SIZE (see "lz4.h") `compressionLevel` : any value between 1 and LZ4HC_CLEVEL_MAX will work. Levels 1 and 2 are identical : the fastest HC mode (since v1.10.0). Levels 3 to 9 trade speed for ratio (LZ4HC_CLEVEL_DEFAULT is 9). Levels from LZ4HC_CLEVEL_OPT_MIN (10) use the optimal parser, the slowest. Values < 1 select LZ4HC_CLEVEL_DEFAULT. Values > LZ4HC_CLEVEL_MAX behave the same as LZ4HC_CLEVEL_MAX.
-
 **Result:** : the number of bytes written into 'dst'
 or 0 if compression fails.
 
@@ -2026,6 +2152,13 @@ or 0 if compression fails.
 ```lm2
 archive\lz4\compress_HC(input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Compress data from `src` into `dst`, using the powerful but slower "HC" algorithm. `dst` must be already allocated. Compression is guaranteed to succeed if `dstCapacity >= LZ4_compressBound(srcSize)` (see "lz4.h") Max supported `srcSize` value is LZ4_MAX_INPUT_SIZE (see "lz4.h") `compressionLevel` : any value between 1 and LZ4HC_CLEVEL_MAX will work. Levels 1 and 2 are identical : the fastest HC mode (since v1.10.0). Levels 3 to 9 trade speed for ratio (LZ4HC_CLEVEL_DEFAULT is 9). Levels from LZ4HC_CLEVEL_OPT_MIN (10) use the optimal parser, the slowest. Values < 1 select LZ4HC_CLEVEL_DEFAULT. Values > LZ4HC_CLEVEL_MAX behave the same as LZ4HC_CLEVEL_MAX.
+
+</details>
 
 **C implementation:** [lz4hc.c:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1619)
 
@@ -2071,6 +2204,8 @@ Source: [lz4hc.h:163](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 <a id="method-capi_2ecfc1ead01a8e0b"></a>
 ## `LZ4_compress_HC_continue_destSize`
 
+v1.9.0+ Similar to LZ4_compress_HC_continue(), but will read as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided into 2 parts :
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2086,8 +2221,6 @@ Source: [lz4hc.h:163](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 ```c
 LZ4LIB_API int LZ4_compress_HC_continue_destSize ( LZ4_streamHC_t * LZ4_streamHCPtr , const char * src , char * dst , int * srcSizePtr , int targetDstSize )
 ```
-
-v1.9.0+ Similar to LZ4_compress_HC_continue(), but will read as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided into 2 parts :
 
 **Result:** : the number of bytes written into 'dst' (necessarily <= targetDstSize)
 or 0 if compression fails.
@@ -2110,6 +2243,8 @@ Source: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 <a id="method-capi_1da1619925921289"></a>
 ## `LZ4_compress_HC_destSize`
 
+v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided in 2 parts :
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2127,10 +2262,6 @@ Source: [lz4hc.h:167](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 LZ4LIB_API int LZ4_compress_HC_destSize ( void * stateHC , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int compressionLevel )
 ```
 
-v1.9.0+ Will compress as much data as possible from `src` to fit into `targetDstSize` budget. Result is provided in 2 parts :
-
-state is presumed sized correctly (>= sizeof(LZ4_streamHC_t))
-
 **Result:** : the number of bytes written into 'dst' (necessarily <= targetDstSize)
 or 0 if compression fails.
 `srcSizePtr` : on success, *srcSizePtr is updated to indicate how much bytes were read from `src`
@@ -2140,6 +2271,13 @@ or 0 if compression fails.
 ```lm2
 archive\lz4\compress_HC_destSize(input_stateHC input_src input_dst input_srcSizePtr input_targetDstSize input_compressionLevel)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+state is presumed sized correctly (>= sizeof(LZ4_streamHC_t))
+
+</details>
 
 **C implementation:** [lz4hc.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1639)
 
@@ -2186,6 +2324,8 @@ Source: [lz4hc.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 <a id="method-capi_45470915828328f6"></a>
 ## `LZ4_compress_HC_extStateHC_fastReset`
 
+A variant of LZ4_compress_HC_extStateHC().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2203,7 +2343,16 @@ Source: [lz4hc.h:83](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 LZ4LIB_STATIC_API int LZ4_compress_HC_extStateHC_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int compressionLevel )
 ```
 
-A variant of LZ4_compress_HC_extStateHC().
+**Native result:** `int`.
+
+**Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L2446):**
+
+```lm2
+archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Using this variant avoids an expensive initialization step. It is only safe
 to call if the state buffer is known to be correctly initialized already
@@ -2216,13 +2365,7 @@ call to LZ4_initStreamHC().
 state is presumed correctly initialized,
 in which case its size and alignment have already been validate
 
-**Native result:** `int`.
-
-**Call shape [`LZ4_compress_HC_extStateHC_fastReset`](../archive.lm2#L2446):**
-
-```lm2
-archive\lz4\compress_HC_extStateHC_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_compressionLevel)
-```
+</details>
 
 **C implementation:** [lz4hc.c:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1600)
 
@@ -2233,6 +2376,8 @@ Source: [lz4hc.c:1598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 <a id="method-capi_0ca034a42c30754a"></a>
 ## `LZ4_compress_default`
+
+Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer of size 'dstCapacity'. Compression is guaranteed to succeed if 'dstCapacity' >= LZ4_compressBound(srcSize). It also runs faster, so it's a recommended setting. If the function cannot compress 'src' into a more limited 'dst' budget, compression stops *immediately*, and the function result is zero. In which case, 'dst' content is undefined (invalid).
 
 ### Arguments
 
@@ -2248,8 +2393,6 @@ Source: [lz4hc.c:1598](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 LZ4LIB_API int LZ4_compress_default ( const char * src , char * dst , int srcSize , int dstCapacity )
 ```
-
-Compresses 'srcSize' bytes from buffer 'src' into already allocated 'dst' buffer of size 'dstCapacity'. Compression is guaranteed to succeed if 'dstCapacity' >= LZ4_compressBound(srcSize). It also runs faster, so it's a recommended setting. If the function cannot compress 'src' into a more limited 'dst' budget, compression stops *immediately*, and the function result is zero. In which case, 'dst' content is undefined (invalid).
 
 **Result:** : the number of bytes written into buffer 'dst' (necessarily <= dstCapacity)
 or 0 if compression fails
@@ -2271,6 +2414,8 @@ Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_d81facf8a6b1433c"></a>
 ## `LZ4_compress_destSize`
 
+Reverse the logic : compresses as much data as possible from 'src' buffer into already allocated buffer 'dst', of size >= 'dstCapacity'. This function either compresses the entire 'src' content into 'dst' if it's large enough, or fill 'dst' buffer completely with as much data as possible from 'src'. note: acceleration parameter is fixed to "default".
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2285,12 +2430,6 @@ Source: [lz4.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 ```c
 LZ4LIB_API int LZ4_compress_destSize ( const char * src , char * dst , int * srcSizePtr , int targetDstSize )
 ```
-
-Reverse the logic : compresses as much data as possible from 'src' buffer into already allocated buffer 'dst', of size >= 'dstCapacity'. This function either compresses the entire 'src' content into 'dst' if it's large enough, or fill 'dst' buffer completely with as much data as possible from 'src'. note: acceleration parameter is fixed to "default".
-
-*srcSizePtr : in+out parameter. Initially contains size of input.
-Will be modified to indicate how many bytes where read from 'src' to fill 'dst'.
-New value is necessarily <= input value.
 
 **Result:** : Nb bytes written into 'dst' (necessarily <= dstCapacity)
 or 0 if compression fails.
@@ -2314,6 +2453,15 @@ See https://github.com/lz4/lz4/issues/859 for details
 archive\lz4\compress_destSize(input_src input_dst input_srcSizePtr input_targetDstSize)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+*srcSizePtr : in+out parameter. Initially contains size of input.
+Will be modified to indicate how many bytes where read from 'src' to fill 'dst'.
+New value is necessarily <= input value.
+
+</details>
+
 **C implementation:** [lz4.c:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1636)
 
 Source: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L255) · [lz4.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L281)
@@ -2323,6 +2471,8 @@ Source: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 <a id="method-capi_8515a2519fe9eb72"></a>
 ## `LZ4_compress_destSize_extState`
+
+introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally allocated state. Also: exposes @acceleration
 
 ### Arguments
 
@@ -2340,8 +2490,6 @@ Source: [lz4.h:255](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 ```c
 int LZ4_compress_destSize_extState ( void * state , const char * src , char * dst , int * srcSizePtr , int targetDstSize , int acceleration )
 ```
-
-introduced in v1.10.0 Same as LZ4_compress_destSize(), but using an externally allocated state. Also: exposes @acceleration
 
 **Native result:** `int`.
 
@@ -2361,6 +2509,8 @@ Source: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_b1e0a8d65957c079"></a>
 ## `LZ4_compress_fast`
 
+Same as LZ4_compress_default(), but allows selection of "acceleration" factor. The larger the acceleration value, the faster the algorithm, but also the lesser the compression. It's a trade-off. It can be fine tuned, with each successive value providing roughly +~3% to speed. An acceleration value of "1" is the same as regular LZ4_compress_default() Values <= 0 will be replaced by LZ4_ACCELERATION_DEFAULT (currently == 1, see LZ4_STATIC_LINKING_ONLY section). Values > LZ4_ACCELERATION_MAX will be replaced by LZ4_ACCELERATION_MAX (currently == 65537, see LZ4_STATIC_LINKING_ONLY section).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2376,8 +2526,6 @@ Source: [lz4.h:630](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 ```c
 LZ4LIB_API int LZ4_compress_fast ( const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
 ```
-
-Same as LZ4_compress_default(), but allows selection of "acceleration" factor. The larger the acceleration value, the faster the algorithm, but also the lesser the compression. It's a trade-off. It can be fine tuned, with each successive value providing roughly +~3% to speed. An acceleration value of "1" is the same as regular LZ4_compress_default() Values <= 0 will be replaced by LZ4_ACCELERATION_DEFAULT (currently == 1, see LZ4_STATIC_LINKING_ONLY section). Values > LZ4_ACCELERATION_MAX will be replaced by LZ4_ACCELERATION_MAX (currently == 65537, see LZ4_STATIC_LINKING_ONLY section).
 
 **Native result:** `int`.
 
@@ -2397,6 +2545,8 @@ Source: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_cc10d850e9ac99a4"></a>
 ## `LZ4_compress_fast_continue`
 
+Compress 'src' content using data from previously compressed blocks, for better compression ratio. 'dst' buffer must be already allocated. If dstCapacity >= LZ4_compressBound(srcSize), compression is guaranteed to succeed, and runs faster.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2413,12 +2563,6 @@ Source: [lz4.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 ```c
 LZ4LIB_API int LZ4_compress_fast_continue ( LZ4_stream_t * streamPtr , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
 ```
-
-Compress 'src' content using data from previously compressed blocks, for better compression ratio. 'dst' buffer must be already allocated. If dstCapacity >= LZ4_compressBound(srcSize), compression is guaranteed to succeed, and runs faster.
-
-from this input size (2 KB by default, at most 4 KB),
-copying the tables of an attached dictionary is faster than looking into both tables.
-The copy cost follows the table size.
 
 **Result:** : size of compressed block
 or 0 if there is an error (typically, cannot fit into 'dst').
@@ -2443,6 +2587,15 @@ Note 5 : After an error, the stream status is undefined (invalid), it can only b
 ```lm2
 archive\lz4\compress_fast_continue(input_streamPtr input_src input_dst input_srcSize input_dstCapacity input_acceleration)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+from this input size (2 KB by default, at most 4 KB),
+copying the tables of an attached dictionary is faster than looking into both tables.
+The copy cost follows the table size.
+
+</details>
 
 **C implementation:** [lz4.c:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1854)
 
@@ -2489,6 +2642,8 @@ Source: [lz4.h:253](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_96bf5921acdc9697"></a>
 ## `LZ4_compress_fast_extState_fastReset`
 
+A variant of LZ4_compress_fast_extState().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2506,7 +2661,16 @@ Source: [lz4.h:253](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 LZ4LIB_STATIC_API int LZ4_compress_fast_extState_fastReset ( void * state , const char * src , char * dst , int srcSize , int dstCapacity , int acceleration )
 ```
 
-A variant of LZ4_compress_fast_extState().
+**Native result:** `int`.
+
+**Call shape [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L2426):**
+
+```lm2
+archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Using this variant avoids an expensive initialization step.
 It is only safe to call if the state buffer is known to be correctly initialized already
@@ -2523,13 +2687,7 @@ to call if the state buffer is known to be correctly initialized already
 (see comment in lz4.h on LZ4_resetStream_fast() for a definition of
 "correctly initialized").
 
-**Native result:** `int`.
-
-**Call shape [`LZ4_compress_fast_extState_fastReset`](../archive.lm2#L2426):**
-
-```lm2
-archive\lz4\compress_fast_extState_fastReset(input_state input_src input_dst input_srcSize input_dstCapacity input_acceleration)
-```
+</details>
 
 **C implementation:** [lz4.c:1569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1569)
 
@@ -2541,6 +2699,8 @@ Source: [lz4.c:1560](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 <a id="method-capi_3ba7b90f4e0e1228"></a>
 ## `LZ4_createStream`
 
+-****************************** Streaming functions ******************************
+
 ### Arguments
 
 No arguments.
@@ -2550,8 +2710,6 @@ No arguments.
 ```c
 LZ4LIB_API LZ4_stream_t * LZ4_createStream ( void )
 ```
-
--****************************** Streaming functions ******************************
 
 **Native result:** `LZ4_stream_t *`.
 
@@ -2583,6 +2741,8 @@ Source: [lz4.c:1656](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 <a id="method-capi_439c57dd8c21b6ec"></a>
 ## `LZ4_createStreamDecode`
 
+===== streaming decompression functions =====
+
 ### Arguments
 
 No arguments.
@@ -2592,8 +2752,6 @@ No arguments.
 ```c
 LZ4LIB_API LZ4_streamDecode_t * LZ4_createStreamDecode ( void )
 ```
-
-===== streaming decompression functions =====
 
 **Native result:** `LZ4_streamDecode_t *`.
 
@@ -2625,6 +2783,8 @@ Source: [lz4.c:2684](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 <a id="method-capi_67b9f928e1b7b43e"></a>
 ## `LZ4_createStreamHC`
 
+These functions create and release memory for LZ4 HC streaming state. Newly created states are automatically initialized. A same state can be used multiple times consecutively, starting with LZ4_resetStreamHC_fast() to start a new stream of blocks.
+
 ### Arguments
 
 No arguments.
@@ -2635,10 +2795,6 @@ No arguments.
 LZ4LIB_API LZ4_streamHC_t * LZ4_createStreamHC ( void )
 ```
 
-These functions create and release memory for LZ4 HC streaming state. Newly created states are automatically initialized. A same state can be used multiple times consecutively, starting with LZ4_resetStreamHC_fast() to start a new stream of blocks.
-
-allocation
-
 **Native result:** `LZ4_streamHC_t *`.
 
 **Call shape [`LZ4_createStreamHC`](../archive.lm2#L2741):**
@@ -2646,6 +2802,13 @@ allocation
 ```lm2
 archive\lz4\createStreamHC()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+allocation
+
+</details>
 
 **C implementation:** [lz4hc.c:1655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1655)
 
@@ -2656,6 +2819,8 @@ Source: [lz4hc.c:1653](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 <a id="method-capi_f34b805dd3ae6eeb"></a>
 ## `LZ4_decoderRingBufferSize`
+
+v1.8.2+ Note : in a ring buffer scenario (optional), blocks are presumed decompressed next to each other up to the moment there is not enough remaining space for next block (remainingSize < maxBlockSize), at which stage it resumes from beginning of ring buffer. When setting such a ring buffer for streaming decompression, provides the minimum size of this ring buffer to be compatible with any source respecting maxBlockSize condition.
 
 ### Arguments
 
@@ -2668,17 +2833,6 @@ Source: [lz4hc.c:1653](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 LZ4LIB_API int LZ4_decoderRingBufferSize ( int maxBlockSize )
 ```
-
-v1.8.2+ Note : in a ring buffer scenario (optional), blocks are presumed decompressed next to each other up to the moment there is not enough remaining space for next block (remainingSize < maxBlockSize), at which stage it resumes from beginning of ring buffer. When setting such a ring buffer for streaming decompression, provides the minimum size of this ring buffer to be compatible with any source respecting maxBlockSize condition.
-
-LZ4_decoderRingBufferSize() :
-when setting a ring buffer for streaming decompression (optional scenario),
-provides the minimum size of this ring buffer
-to be compatible with any source respecting maxBlockSize condition.
-Note : in a ring buffer scenario,
-blocks are presumed decompressed next to each other.
-When not enough space remains for next block (remainingSize < maxBlockSize),
-decoding resumes from beginning of ring buffer.
 
 **Result:** : minimum ring buffer size,
 or 0 if there is an error (invalid maxBlockSize).
@@ -2701,6 +2855,20 @@ int: usable bufferBytes > 0
 ```
 
 Zero signals an error. A positive result gives the minimum buffer size in bytes.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+LZ4_decoderRingBufferSize() :
+when setting a ring buffer for streaming decompression (optional scenario),
+provides the minimum size of this ring buffer
+to be compatible with any source respecting maxBlockSize condition.
+Note : in a ring buffer scenario,
+blocks are presumed decompressed next to each other.
+When not enough space remains for next block (remainingSize < maxBlockSize),
+decoding resumes from beginning of ring buffer.
+
+</details>
 
 **C implementation:** [lz4.c:2734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2734)
 
@@ -2793,6 +2961,8 @@ Source: [lz4.h:857](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_2624c67b655554ba"></a>
 ## `LZ4_decompress_safe`
 
+: is the exact complete size of the compressed block. : is the size of destination buffer (which must be already allocated), presumed an upper bound of decompressed size.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2808,29 +2978,31 @@ Source: [lz4.h:857](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 LZ4LIB_API int LZ4_decompress_safe ( const char * src , char * dst , int compressedSize , int dstCapacity )
 ```
 
-: is the exact complete size of the compressed block. : is the size of destination buffer (which must be already allocated), presumed an upper bound of decompressed size.
-
-===== Instantiate the API decoding functions. =====
-
 **Result:** : the number of bytes decompressed into destination buffer (necessarily <= dstCapacity),
 or a negative error code (v1.11.0+) :
 -1 : generic error : malformed or truncated input, or invalid parameters
 -2 : decoded data doesn't fit into dstCapacity : buffer too small, or corrupted input
 -3 : data references bytes before the start of output : missing or wrong dictionary, or corrupted input
 Any negative value is an error : more specific codes may be added in future versions.
+
 Note 1 : This function is protected against malicious data packets :
 it will never writes outside 'dst' buffer, nor read outside 'source' buffer,
-even if the compressed block is maliciously modified to order the decoder to do these actions.
-In such case, the decoder stops immediately, and considers the compressed block malformed.
-Note 2 : compressedSize and dstCapacity must be provided to the function, the compressed block does not contain them.
-The implementation is free to send / store / derive this information in whichever way is most beneficial.
-If there is a need for a different format which bundles together both compressed data and its metadata, consider looking at lz4frame.h instead.
+even if the compressed block is maliciously modified to order the decoder to do these actions. In such case, the decoder stops immediately, and considers the compressed block malformed. Note 2 : compressedSize and dstCapacity must be provided to the function, the compressed block does not contain them.
+
+The implementation is free to send / store / derive this information in whichever way is most beneficial. If there is a need for a different format which bundles together both compressed data and its metadata, consider looking at lz4frame.h instead.
 
 **Call shape [`LZ4_decompress_safe`](../archive.lm2#L1427):**
 
 ```lm2
 archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+===== Instantiate the API decoding functions. =====
+
+</details>
 
 **C implementation:** [lz4.c:2569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2569)
 
@@ -2841,6 +3013,8 @@ Source: [lz4.c:2566](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 <a id="method-capi_b7771acf889e315b"></a>
 ## `LZ4_decompress_safe_continue`
+
+This decoding function allows decompression of consecutive blocks in "streaming" mode. The difference with the usual independent blocks is that new blocks are allowed to find references into former blocks. A block is an unsplittable entity, and must be presented entirely to the decompression function. LZ4_decompress_safe_continue() only accepts one block at a time. It's modeled after `LZ4_decompress_safe()` and behaves similarly.
 
 ### Arguments
 
@@ -2857,19 +3031,6 @@ Source: [lz4.c:2566](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 ```c
 LZ4LIB_API int LZ4_decompress_safe_continue ( LZ4_streamDecode_t * LZ4_streamDecode , const char * src , char * dst , int srcSize , int dstCapacity )
 ```
-
-This decoding function allows decompression of consecutive blocks in "streaming" mode. The difference with the usual independent blocks is that new blocks are allowed to find references into former blocks. A block is an unsplittable entity, and must be presented entirely to the decompression function. LZ4_decompress_safe_continue() only accepts one block at a time. It's modeled after `LZ4_decompress_safe()` and behaves similarly.
-
-@LZ4_streamDecode : decompression state, tracking the position in memory of past data
-: exact complete size of one compressed block.
-: size of destination buffer (which must be already allocated),
-must be an upper bound of decompressed size.
-
-_continue() :
-These decoding functions allow decompression of multiple blocks in "streaming" mode.
-Previously decoded blocks must still be available at the memory position where they were decoded.
-If it's not possible, save the relevant part of decoded data into a safe buffer,
-and indicate where it stands using LZ4_setStreamDecode()
 
 **Result:** : number of bytes decompressed into destination buffer (necessarily <= dstCapacity)
 or a negative error code (see LZ4_decompress_safe()).
@@ -2903,6 +3064,22 @@ then indicate where this data is saved using LZ4_setStreamDecode(), before decom
 archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+@LZ4_streamDecode : decompression state, tracking the position in memory of past data
+: exact complete size of one compressed block.
+: size of destination buffer (which must be already allocated),
+must be an upper bound of decompressed size.
+
+_continue() :
+These decoding functions allow decompression of multiple blocks in "streaming" mode.
+Previously decoded blocks must still be available at the memory position where they were decoded.
+If it's not possible, save the relevant part of decoded data into a safe buffer,
+and indicate where it stands using LZ4_setStreamDecode()
+
+</details>
+
 **C implementation:** [lz4.c:2754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2754)
 
 Source: [lz4.c:2746](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L2746) · [lz4.h:502](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L502) · [lz4.h:541](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L541)
@@ -2912,6 +3089,8 @@ Source: [lz4.c:2746](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 <a id="method-capi_7805f144f9e885f8"></a>
 ## `LZ4_decompress_safe_partial`
+
+Decompress an LZ4 compressed block, of size 'srcSize' at position 'src', into destination buffer 'dst' of size 'dstCapacity'. Up to 'targetOutputSize' bytes will be decoded. The function stops decoding on reaching this objective. This can be useful to boost performance whenever only the beginning of a block is required.
 
 ### Arguments
 
@@ -2928,8 +3107,6 @@ Source: [lz4.c:2746](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial ( const char * src , char * dst , int srcSize , int targetOutputSize , int dstCapacity )
 ```
-
-Decompress an LZ4 compressed block, of size 'srcSize' at position 'src', into destination buffer 'dst' of size 'dstCapacity'. Up to 'targetOutputSize' bytes will be decoded. The function stops decoding on reaching this objective. This can be useful to boost performance whenever only the beginning of a block is required.
 
 **Result:** : the number of bytes decoded in `dst` (necessarily <= targetOutputSize)
 or a negative error code (see LZ4_decompress_safe()), never -2.
@@ -2973,6 +3150,8 @@ Source: [lz4.h:283](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_fdb66a6865f2b666"></a>
 ## `LZ4_decompress_safe_partial_usingDict`
 
+Behaves the same as LZ4_decompress_safe_partial() with the added ability to specify a memory segment for past data. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2990,8 +3169,6 @@ Source: [lz4.h:283](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 ```c
 LZ4LIB_API int LZ4_decompress_safe_partial_usingDict ( const char * src , char * dst , int compressedSize , int targetOutputSize , int maxOutputSize , const char * dictStart , int dictSize )
 ```
-
-Behaves the same as LZ4_decompress_safe_partial() with the added ability to specify a memory segment for past data. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
 
 **Native result:** `int`.
 
@@ -3011,6 +3188,8 @@ Source: [lz4.h:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_be7ef5ae67e767e7"></a>
 ## `LZ4_decompress_safe_usingDict`
 
+Works the same as a combination of LZ4_setStreamDecode() followed by LZ4_decompress_safe_continue() However, it's stateless: it doesn't need any LZ4_streamDecode_t state. Dictionary is presumed stable : it must remain accessible and unmodified during decompression. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3028,13 +3207,6 @@ Source: [lz4.h:559](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 LZ4LIB_API int LZ4_decompress_safe_usingDict ( const char * src , char * dst , int srcSize , int dstCapacity , const char * dictStart , int dictSize )
 ```
 
-Works the same as a combination of LZ4_setStreamDecode() followed by LZ4_decompress_safe_continue() However, it's stateless: it doesn't need any LZ4_streamDecode_t state. Dictionary is presumed stable : it must remain accessible and unmodified during decompression. Performance tip : Decompression speed can be substantially increased when dst == dictStart + dictSize.
-
-Advanced decoding functions :
-_usingDict() :
-These decoding functions work the same as "_continue" ones,
-the dictionary must be explicitly provided within parameters
-
 **Native result:** `int`.
 
 **Call shape [`LZ4_decompress_safe_usingDict`](../archive.lm2#L1473):**
@@ -3042,6 +3214,16 @@ the dictionary must be explicitly provided within parameters
 ```lm2
 archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Advanced decoding functions :
+_usingDict() :
+These decoding functions work the same as "_continue" ones,
+the dictionary must be explicitly provided within parameters
+
+</details>
 
 **C implementation:** [lz4.c:2842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2842)
 
@@ -3053,6 +3235,8 @@ Source: [lz4.c:2835](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 <a id="method-capi_191e3f77f1311bfb"></a>
 ## `LZ4_favorDecompressionSpeed`
 
+v1.8.2+ (experimental) Opt. Parser will favor decompression speed over compression ratio. Only applicable to levels >= LZ4HC_CLEVEL_OPT_MIN. The setting is preserved by LZ4_resetStreamHC_fast() and LZ4_loadDictHC(), it is reset by LZ4_initStreamHC().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3063,8 +3247,6 @@ Source: [lz4.c:2835](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 ```c
 LZ4LIB_STATIC_API void LZ4_favorDecompressionSpeed ( LZ4_streamHC_t * LZ4_streamHCPtr , int favor )
 ```
-
-v1.8.2+ (experimental) Opt. Parser will favor decompression speed over compression ratio. Only applicable to levels >= LZ4HC_CLEVEL_OPT_MIN. The setting is preserved by LZ4_resetStreamHC_fast() and LZ4_loadDictHC(), it is reset by LZ4_initStreamHC().
 
 **Native result:** `void`.
 
@@ -3174,6 +3356,8 @@ Source: [lz4hc.h:113](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 <a id="method-capi_4d134e20d5a29623"></a>
 ## `LZ4_initStream`
 
+v1.9.0+ An LZ4_stream_t structure must be initialized at least once. This is automatically done when invoking LZ4_createStream(), but it's not when the structure is simply declared on stack (for example).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3187,7 +3371,16 @@ Source: [lz4hc.h:113](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 LZ4LIB_API LZ4_stream_t * LZ4_initStream ( void * stateBuffer , size_t size )
 ```
 
-v1.9.0+ An LZ4_stream_t structure must be initialized at least once. This is automatically done when invoking LZ4_createStream(), but it's not when the structure is simply declared on stack (for example).
+**Native result:** `LZ4_stream_t *`.
+
+**Call shape [`LZ4_initStream`](../archive.lm2#L2518):**
+
+```lm2
+archive\lz4\initStream(input_stateBuffer input_size)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Use LZ4_initStream() to properly initialize a newly declared LZ4_stream_t.
 It can also initialize any arbitrary buffer of sufficient size,
@@ -3198,13 +3391,7 @@ In which case, the function will @return NULL.
 Note2: An LZ4_stream_t structure guarantees correct alignment and size.
 Note3: Before v1.9.0, use LZ4_resetStream() instead
 
-**Native result:** `LZ4_stream_t *`.
-
-**Call shape [`LZ4_initStream`](../archive.lm2#L2518):**
-
-```lm2
-archive\lz4\initStream(input_stateBuffer input_size)
-```
+</details>
 
 **C implementation:** [lz4.c:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1682)
 
@@ -3215,6 +3402,8 @@ Source: [lz4.h:752](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 <a id="method-capi_2ca520f16aa82984"></a>
 ## `LZ4_initStreamHC`
+
+v1.9.0+ Required before first use of a statically allocated LZ4_streamHC_t. Before v1.9.0 : use LZ4_resetStreamHC() instead
 
 ### Arguments
 
@@ -3228,8 +3417,6 @@ Source: [lz4.h:752](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 ```c
 LZ4LIB_API LZ4_streamHC_t * LZ4_initStreamHC ( void * buffer , size_t size )
 ```
-
-v1.9.0+ Required before first use of a statically allocated LZ4_streamHC_t. Before v1.9.0 : use LZ4_resetStreamHC() instead
 
 **Native result:** `LZ4_streamHC_t *`.
 
@@ -3249,6 +3436,8 @@ Source: [lz4hc.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 <a id="method-capi_b474b88fc128f4f6"></a>
 ## `LZ4_loadDict`
 
+Use this function to reference a static dictionary into LZ4_stream_t. The dictionary must remain available during compression. LZ4_loadDict() triggers a reset, so any previous data will be forgotten. The same dictionary will have to be loaded on decompression side for successful decoding. Dictionary are useful for better compression of small data (KB range). While LZ4 itself accepts any input as dictionary, dictionary efficiency is also a topic. When in doubt, employ the Zstandard's Dictionary Builder. Loading a size of 0 is allowed, and is the same as reset.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3262,8 +3451,6 @@ Source: [lz4hc.h:281](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 ```c
 LZ4LIB_API int LZ4_loadDict ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
 ```
-
-Use this function to reference a static dictionary into LZ4_stream_t. The dictionary must remain available during compression. LZ4_loadDict() triggers a reset, so any previous data will be forgotten. The same dictionary will have to be loaded on decompression side for successful decoding. Dictionary are useful for better compression of small data (KB range). While LZ4 itself accepts any input as dictionary, dictionary efficiency is also a topic. When in doubt, employ the Zstandard's Dictionary Builder. Loading a size of 0 is allowed, and is the same as reset.
 
 **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
@@ -3283,6 +3470,8 @@ Source: [lz4.h:369](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_b136e0761dcffdad"></a>
 ## `LZ4_loadDictHC`
 
+LZ4_streamHCPtr is presumed properly initialized
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3296,8 +3485,6 @@ Source: [lz4.h:369](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 ```c
 LZ4LIB_API int LZ4_loadDictHC ( LZ4_streamHC_t * streamHCPtr , const char * dictionary , int dictSize )
 ```
-
-LZ4_streamHCPtr is presumed properly initialized
 
 **Native result:** `int`.
 
@@ -3317,6 +3504,8 @@ Source: [lz4hc.c:1730](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_21664c960e7bcfe3"></a>
 ## `LZ4_loadDictSlow`
 
+v1.10.0+ Same as LZ4_loadDict(), but uses a bit more cpu to reference the dictionary content more thoroughly. This is expected to slightly improve compression ratio. The extra-cpu cost is likely worth it if the dictionary is re-used across multiple sessions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3330,8 +3519,6 @@ Source: [lz4hc.c:1730](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 LZ4LIB_API int LZ4_loadDictSlow ( LZ4_stream_t * streamPtr , const char * dictionary , int dictSize )
 ```
-
-v1.10.0+ Same as LZ4_loadDict(), but uses a bit more cpu to reference the dictionary content more thoroughly. This is expected to slightly improve compression ratio. The extra-cpu cost is likely worth it if the dictionary is re-used across multiple sessions.
 
 **Result:** : loaded dictionary size, in bytes (note: only the last 64 KB are loaded)
 
@@ -3351,6 +3538,8 @@ Source: [lz4.h:382](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_4a91aca907d594e4"></a>
 ## `LZ4_resetStream`
 
+deprecated (v1.11.0) LZ4_resetStream(s) is replaced by LZ4_initStream(s, sizeof(*s)) : same behavior, @s may contain garbage. To start a new stream on an already initialized state, LZ4_resetStream_fast(s) is faster.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3361,14 +3550,17 @@ Source: [lz4.h:382](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) LZ4LIB_API void LZ4_resetStream ( LZ4_stream_t * streamPtr )
 ```
 
-deprecated (v1.11.0) LZ4_resetStream(s) is replaced by LZ4_initStream(s, sizeof(*s)) : same behavior, @s may contain garbage. To start a new stream on an already initialized state, LZ4_resetStream_fast(s) is faster.
+**Native result:** `LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) void`.
+
+**Call form `LZ4_resetStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+<details>
+<summary>Details from the library documentation</summary>
 
 resetStream is now deprecated,
 prefer initStream() which is more general
 
-**Native result:** `LZ4_DEPRECATED ( "use LZ4_initStream(s, sizeof(*s)) instead" ) void`.
-
-**Call form `LZ4_resetStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+</details>
 
 **C implementation:** [lz4.c:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1694)
 
@@ -3379,6 +3571,8 @@ Source: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 <a id="method-capi_61605422b5ff3e24"></a>
 ## `LZ4_resetStreamHC`
+
+deprecated (v1.11.0) LZ4_resetStreamHC(s, level) is replaced by : LZ4_initStreamHC(s, sizeof(*s)); LZ4_resetStreamHC_fast(s, level); Same behavior : @s may contain garbage, and is initialized as a state of sizeof(LZ4_streamHC_t) bytes. To start a new stream on an already initialized state, LZ4_resetStreamHC_fast(s, level) alone is faster.
 
 ### Arguments
 
@@ -3391,13 +3585,16 @@ Source: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead" ) LZ4LIB_API void LZ4_resetStreamHC ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )
 ```
 
-deprecated (v1.11.0) LZ4_resetStreamHC(s, level) is replaced by : LZ4_initStreamHC(s, sizeof(*s)); LZ4_resetStreamHC_fast(s, level); Same behavior : @s may contain garbage, and is initialized as a state of sizeof(LZ4_streamHC_t) bytes. To start a new stream on an already initialized state, LZ4_resetStreamHC_fast(s, level) alone is faster.
-
-initializes arbitrary data, as LZ4_initStreamHC() : its extension marker can't be trusted
-
 **Native result:** `LZ4_DEPRECATED ( "use LZ4_initStreamHC(s, sizeof(*s)) then LZ4_resetStreamHC_fast(s, level) instead" ) void`.
 
 **Call form `LZ4_resetStreamHC`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+<details>
+<summary>Details from the library documentation</summary>
+
+initializes arbitrary data, as LZ4_initStreamHC() : its extension marker can't be trusted
+
+</details>
 
 **C implementation:** [lz4hc.c:1698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1698)
 
@@ -3408,6 +3605,8 @@ Source: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 <a id="method-capi_d6d68f9b9b0081ca"></a>
 ## `LZ4_resetStreamHC_fast`
+
+These functions compress data in successive blocks of any size, using previous blocks as dictionary, to improve compression ratio. One key assumption is that previous blocks (up to 64 KB) remain read-accessible while compressing next blocks. There is an exception for ring buffers, which can be smaller than 64 KB. Ring-buffer scenario is automatically detected and handled within LZ4_compress_HC_continue().
 
 ### Arguments
 
@@ -3420,7 +3619,16 @@ Source: [lz4hc.c:1697](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 LZ4LIB_API void LZ4_resetStreamHC_fast ( LZ4_streamHC_t * streamHCPtr , int compressionLevel )
 ```
 
-These functions compress data in successive blocks of any size, using previous blocks as dictionary, to improve compression ratio. One key assumption is that previous blocks (up to 64 KB) remain read-accessible while compressing next blocks. There is an exception for ring buffers, which can be smaller than 64 KB. Ring-buffer scenario is automatically detected and handled within LZ4_compress_HC_continue().
+**Native result:** `void`.
+
+**Call shape [`LZ4_resetStreamHC_fast`](../archive.lm2#L2136):**
+
+```lm2
+archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Before starting compression, state must be allocated and properly initialized.
 LZ4_createStreamHC() does both, though compression level is set to LZ4HC_CLEVEL_DEFAULT.
@@ -3432,6 +3640,7 @@ which is automatically the case when state is created using LZ4_createStreamHC()
 
 After reset, a first "fictional block" can be designated as initial dictionary,
 using LZ4_loadDictHC() (Optional).
+
 Note: In order for LZ4_loadDictHC() to create the correct data structure,
 it is essential to set the compression level _before_ loading the dictionary.
 
@@ -3459,13 +3668,7 @@ After completing a streaming compression,
 it's possible to start a new stream of blocks, using the same LZ4_streamHC_t state,
 just by resetting it, using LZ4_resetStreamHC_fast().
 
-**Native result:** `void`.
-
-**Call shape [`LZ4_resetStreamHC_fast`](../archive.lm2#L2136):**
-
-```lm2
-archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
-```
+</details>
 
 **C implementation:** [lz4hc.c:1704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1704)
 
@@ -3477,6 +3680,8 @@ Source: [lz4hc.h:115](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 <a id="method-capi_c044169c122a1ba6"></a>
 ## `LZ4_resetStream_fast`
 
+v1.9.0+ Use this to prepare an LZ4_stream_t for a new chain of dependent blocks (e.g., LZ4_compress_fast_continue()).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3487,7 +3692,16 @@ Source: [lz4hc.h:115](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 LZ4LIB_API void LZ4_resetStream_fast ( LZ4_stream_t * streamPtr )
 ```
 
-v1.9.0+ Use this to prepare an LZ4_stream_t for a new chain of dependent blocks (e.g., LZ4_compress_fast_continue()).
+**Native result:** `void`.
+
+**Call shape [`LZ4_resetStream_fast`](../archive.lm2#L2882):**
+
+```lm2
+archive\lz4\resetStream_fast(input_streamPtr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 An LZ4_stream_t must be initialized once before usage.
 This is automatically done when created by LZ4_createStream().
@@ -3507,13 +3721,7 @@ in the context of streaming compression.
 The *extState* functions perform their own resets.
 Invoking LZ4_resetStream_fast() before is redundant, and even counterproductive.
 
-**Native result:** `void`.
-
-**Call shape [`LZ4_resetStream_fast`](../archive.lm2#L2882):**
-
-```lm2
-archive\lz4\resetStream_fast(input_streamPtr)
-```
+</details>
 
 **C implementation:** [lz4.c:1700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1700)
 
@@ -3524,6 +3732,8 @@ Source: [lz4.h:345](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 
 <a id="method-capi_245644ee0e8808fc"></a>
 ## `LZ4_saveDict`
+
+If last 64KB data cannot be guaranteed to remain available at its current memory location, save it into a safer place (char* safeBuffer). This is schematically equivalent to a memcpy() followed by LZ4_loadDict(), but is much faster, because LZ4_saveDict() doesn't need to rebuild tables.
 
 ### Arguments
 
@@ -3539,14 +3749,6 @@ Source: [lz4.h:345](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 LZ4LIB_API int LZ4_saveDict ( LZ4_stream_t * streamPtr , char * safeBuffer , int maxDictSize )
 ```
 
-If last 64KB data cannot be guaranteed to remain available at its current memory location, save it into a safer place (char* safeBuffer). This is schematically equivalent to a memcpy() followed by LZ4_loadDict(), but is much faster, because LZ4_saveDict() doesn't need to rebuild tables.
-
-LZ4_saveDict() :
-If previously compressed data block is not guaranteed to remain available at its memory location,
-save it into a safer place (char* safeBuffer).
-Note : no need to call LZ4_loadDict() afterwards, dictionary is immediately usable,
-one can therefore call LZ4_compress_fast_continue() right after.
-
 **Result:** : saved dictionary size in bytes (necessarily <= maxDictSize), or 0 if error.
 
 : saved dictionary size in bytes (necessarily <= dictSize), or 0 if error.
@@ -3557,6 +3759,17 @@ one can therefore call LZ4_compress_fast_continue() right after.
 archive\lz4\saveDict(input_streamPtr input_safeBuffer input_maxDictSize)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+LZ4_saveDict() :
+If previously compressed data block is not guaranteed to remain available at its memory location,
+save it into a safer place (char* safeBuffer).
+Note : no need to call LZ4_loadDict() afterwards, dictionary is immediately usable,
+one can therefore call LZ4_compress_fast_continue() right after.
+
+</details>
+
 **C implementation:** [lz4.c:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1965)
 
 Source: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1958) · [lz4.h:452](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L452) · [lz4.h:459](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L459)
@@ -3566,6 +3779,8 @@ Source: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 
 <a id="method-capi_6a54d0b127fd9d33"></a>
 ## `LZ4_saveDictHC`
+
+save history content (up to 64 KB) into a user-provided buffer @param safeBuffer.
 
 ### Arguments
 
@@ -3581,13 +3796,6 @@ Source: [lz4.c:1958](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 LZ4LIB_API int LZ4_saveDictHC ( LZ4_streamHC_t * streamHCPtr , char * safeBuffer , int maxDictSize )
 ```
 
-save history content (up to 64 KB) into a user-provided buffer @param safeBuffer.
-
-LZ4_saveDictHC :
-save history content
-into a user-provided buffer
-which is then used to continue compression
-
 **Result:** value is the size of dictionary effectively saved (<= MIN(maxDictSize, 64 KB)).
 This function is always successful, and expects its arguments to be valid.
 To this end, let's remind that (NULL,0) is valid,
@@ -3599,6 +3807,16 @@ but (NULL,!0) is not, and will result in a segfault (or assert() depending on co
 archive\lz4\saveDictHC(input_streamHCPtr input_safeBuffer input_maxDictSize)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+LZ4_saveDictHC :
+save history content
+into a user-provided buffer
+which is then used to continue compression
+
+</details>
+
 **C implementation:** [lz4hc.c:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1856)
 
 Source: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1851) · [lz4hc.h:181](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L181) · [lz4hc.h:188](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L188)
@@ -3608,6 +3826,8 @@ Source: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 
 <a id="method-capi_b22312df03c82294"></a>
 ## `LZ4_setCompressionLevel`
+
+v1.8.0+ (experimental) It's possible to change compression level between successive invocations of LZ4_compress_HC_continue*() for dynamic adaptation.
 
 ### Arguments
 
@@ -3619,8 +3839,6 @@ Source: [lz4hc.c:1851](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 LZ4LIB_STATIC_API void LZ4_setCompressionLevel ( LZ4_streamHC_t * LZ4_streamHCPtr , int compressionLevel )
 ```
-
-v1.8.0+ (experimental) It's possible to change compression level between successive invocations of LZ4_compress_HC_continue*() for dynamic adaptation.
 
 **Native result:** `void`.
 
@@ -3640,6 +3858,8 @@ Source: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 <a id="method-capi_33fee554de88eff4"></a>
 ## `LZ4_setStreamDecode`
 
+An LZ4_streamDecode_t context can be allocated once and re-used multiple times. Use this function to start decompression of a new stream of blocks. A dictionary can optionally be set. Use NULL or size 0 for a reset order. Dictionary is presumed stable : it must remain accessible and unmodified during next decompression.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3654,13 +3874,6 @@ Source: [lz4hc.h:333](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcd
 LZ4LIB_API int LZ4_setStreamDecode ( LZ4_streamDecode_t * LZ4_streamDecode , const char * dictionary , int dictSize )
 ```
 
-An LZ4_streamDecode_t context can be allocated once and re-used multiple times. Use this function to start decompression of a new stream of blocks. A dictionary can optionally be set. Use NULL or size 0 for a reset order. Dictionary is presumed stable : it must remain accessible and unmodified during next decompression.
-
-LZ4_setStreamDecode() :
-Use this function to instruct where to find the dictionary.
-This function is not necessary if previous data is still available where it was decoded.
-Loading a size of 0 is allowed (same effect as no dictionary).
-
 **Result:** : 1 if OK, 0 if error
 
 **Call shape [`LZ4_setStreamDecode`](../archive.lm2#L2002):**
@@ -3668,6 +3881,16 @@ Loading a size of 0 is allowed (same effect as no dictionary).
 ```lm2
 archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+LZ4_setStreamDecode() :
+Use this function to instruct where to find the dictionary.
+This function is not necessary if previous data is still available where it was decoded.
+Loading a size of 0 is allowed (same effect as no dictionary).
+
+</details>
 
 **C implementation:** [lz4.c:2707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-2707)
 
@@ -3679,6 +3902,8 @@ Source: [lz4.c:2701](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 <a id="method-capi_a3e61d7d0c1b5b30"></a>
 ## `LZ4_sizeofState`
 
+Same as LZ4_compress_fast(), using an externally allocated memory space for its state. Use LZ4_sizeofState() to know how much memory must be allocated, and allocate it on 8-bytes boundaries (using `malloc()` typically). Then, provide this buffer as `void* state` to compression function.
+
 ### Arguments
 
 No arguments.
@@ -3688,8 +3913,6 @@ No arguments.
 ```c
 LZ4LIB_API int LZ4_sizeofState ( void )
 ```
-
-Same as LZ4_compress_fast(), using an externally allocated memory space for its state. Use LZ4_sizeofState() to know how much memory must be allocated, and allocate it on 8-bytes boundaries (using `malloc()` typically). Then, provide this buffer as `void* state` to compression function.
 
 **Native result:** `int`.
 
@@ -3709,6 +3932,8 @@ Source: [lz4.h:246](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_1622b4c3fd922208"></a>
 ## `LZ4_sizeofStateHC`
 
+Same as LZ4_compress_HC(), but using an externally allocated memory segment for `state`. `state` size is provided by LZ4_sizeofStateHC(). Memory segment must be aligned on 8-bytes boundaries (which a normal malloc() should do properly).
+
 ### Arguments
 
 No arguments.
@@ -3718,8 +3943,6 @@ No arguments.
 ```c
 LZ4LIB_API int LZ4_sizeofStateHC ( void )
 ```
-
-Same as LZ4_compress_HC(), but using an externally allocated memory segment for `state`. `state` size is provided by LZ4_sizeofStateHC(). Memory segment must be aligned on 8-bytes boundaries (which a normal malloc() should do properly).
 
 **Native result:** `int`.
 
@@ -3739,6 +3962,8 @@ Source: [lz4hc.h:77](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdb
 <a id="method-capi_f872f19f87a72ee1"></a>
 ## `LZ4_versionNumber`
 
+< library version number; useful to check dll version; requires v1.3.0+
+
 ### Arguments
 
 No arguments.
@@ -3749,12 +3974,6 @@ No arguments.
 LZ4LIB_API int LZ4_versionNumber ( void )
 ```
 
-< library version number; useful to check dll version; requires v1.3.0+
-
--************************************
-Local Utils
-************************************
-
 **Native result:** `int`.
 
 **Call shape [`LZ4_versionNumber`](../archive.lm2#L2721):**
@@ -3762,6 +3981,15 @@ Local Utils
 ```lm2
 archive\lz4\versionNumber()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+-************************************
+Local Utils
+************************************
+
+</details>
 
 **C implementation:** [lz4.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-777)
 
@@ -3773,6 +4001,8 @@ Source: [lz4.c:774](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_0e8e0a9aaf11a490"></a>
 ## `LZ4_versionString`
 
+< library version string; useful to check dll version; requires v1.7.5+
+
 ### Arguments
 
 No arguments.
@@ -3782,8 +4012,6 @@ No arguments.
 ```c
 LZ4LIB_API const char * LZ4_versionString ( void )
 ```
-
-< library version string; useful to check dll version; requires v1.7.5+
 
 **Native result:** `const char *`.
 
@@ -3803,6 +4031,8 @@ Source: [lz4.h:147](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 <a id="method-capi_333a3dcb43470d1b"></a>
 ## `XXH32`
 
+Calculate the 32-bit hash of sequence "length" bytes stored at memory address "input". The memory between input & input+length must be valid (allocated and read-accessible). "seed" can be used to alter the result predictably. Speed on Core 2 Duo @ 3 GHz (single thread, SMHasher benchmark) : 5.4 GB/s
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3816,8 +4046,6 @@ Source: [lz4.h:147](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe
 ```c
 XXH_PUBLIC_API XXH32_hash_t XXH32 ( const void * input , size_t length , unsigned int seed )
 ```
-
-Calculate the 32-bit hash of sequence "length" bytes stored at memory address "input". The memory between input & input+length must be valid (allocated and read-accessible). "seed" can be used to alter the result predictably. Speed on Core 2 Duo @ 3 GHz (single thread, SMHasher benchmark) : 5.4 GB/s
 
 **Native result:** `XXH32_hash_t`.
 
@@ -3837,6 +4065,8 @@ Source: [xxhash.h:164](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_74b63ddd20e0abce"></a>
 ## `XXH32_canonicalFromHash`
 
+Default XXH result types are basic unsigned 32 and 64 bits. The canonical representation follows human-readable write convention, aka big-endian (large digits first). These functions allow transformation of hash result into and from its canonical format. This way, hash values can be written into a file or buffer, remaining comparable across different systems.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3847,8 +4077,6 @@ Source: [xxhash.h:164](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 XXH_PUBLIC_API void XXH32_canonicalFromHash ( XXH32_canonical_t * dst , XXH32_hash_t hash )
 ```
-
-Default XXH result types are basic unsigned 32 and 64 bits. The canonical representation follows human-readable write convention, aka big-endian (large digits first). These functions allow transformation of hash result into and from its canonical format. This way, hash values can be written into a file or buffer, remaining comparable across different systems.
 
 **Native result:** `void`.
 
@@ -3897,6 +4125,8 @@ Source: [xxhash.h:175](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_2bc8cd91c141b3fd"></a>
 ## `XXH32_createState`
 
+====== Hash streaming ======
+
 ### Arguments
 
 No arguments.
@@ -3906,8 +4136,6 @@ No arguments.
 ```c
 XXH_PUBLIC_API XXH32_state_t * XXH32_createState ( void )
 ```
-
-====== Hash streaming ======
 
 **Native result:** `XXH32_state_t *`.
 
@@ -4080,6 +4308,8 @@ Source: [xxhash.h:178](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_13faa360c257c582"></a>
 ## `XXH64`
 
+Calculate the 64-bit hash of sequence of length "len" stored at memory address "input". "seed" can be used to alter the result predictably. This function runs faster on 64-bit systems, but slower on 32-bit systems (see benchmark).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4093,8 +4323,6 @@ Source: [xxhash.h:178](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 XXH_PUBLIC_API XXH64_hash_t XXH64 ( const void * input , size_t length , unsigned long long seed )
 ```
-
-Calculate the 64-bit hash of sequence of length "len" stored at memory address "input". "seed" can be used to alter the result predictably. This function runs faster on 64-bit systems, but slower on 32-bit systems (see benchmark).
 
 **Native result:** `XXH64_hash_t`.
 
@@ -4114,6 +4342,8 @@ Source: [xxhash.h:221](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_4850cb63b001141c"></a>
 ## `XXH64_canonicalFromHash`
 
+====== Canonical representation ======
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4124,8 +4354,6 @@ Source: [xxhash.h:221](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 ```c
 XXH_PUBLIC_API void XXH64_canonicalFromHash ( XXH64_canonical_t * dst , XXH64_hash_t hash )
 ```
-
-====== Canonical representation ======
 
 **Native result:** `void`.
 
@@ -4174,6 +4402,8 @@ Source: [xxhash.h:232](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_a45be822702e4ae1"></a>
 ## `XXH64_createState`
 
+====== Hash Streaming ======
+
 ### Arguments
 
 No arguments.
@@ -4183,8 +4413,6 @@ No arguments.
 ```c
 XXH_PUBLIC_API XXH64_state_t * XXH64_createState ( void )
 ```
-
-====== Hash Streaming ======
 
 **Native result:** `XXH64_state_t *`.
 
@@ -4357,6 +4585,8 @@ Source: [xxhash.h:235](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadc
 <a id="method-capi_06f3187ba047c0ca"></a>
 ## `XXH_versionNumber`
 
+************************************ Version *************************************
+
 ### Arguments
 
 No arguments.
@@ -4366,8 +4596,6 @@ No arguments.
 ```c
 XXH_PUBLIC_API unsigned XXH_versionNumber ( void )
 ```
-
-************************************ Version *************************************
 
 **Native result:** `unsigned`.
 

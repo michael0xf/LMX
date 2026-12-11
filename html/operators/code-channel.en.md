@@ -42,6 +42,21 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns the number of bits written to encoded. If
+  this is not an exact multiple of 8, then it occupies an additional
+  byte.
+
+  shift in most significant bit every time, one byte at a time
+  shift register takes most recent bit on right, shifts left
+  poly is written in same order, just & mask message w/ poly
+
+  assume that encoded length is long enough?
+
+  </details>
+
   **C implementation:** [encode.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-14)
 
   Source: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/encode.c#L9) · [correct.h:62](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L62)
@@ -117,6 +132,19 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  encoded should be at least msg_length + parity length bytes long
+
+  It is allowable for msg and encoded to be the same pointer. In
+  that case, the parity bytes will be written after the msg bytes
+  end.
+
+  This function returns the number of bytes written to encoded.
+
+  </details>
 
   **C implementation:** [encode.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=en#line-3)
 
@@ -209,6 +237,29 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  num_encoded_bits should contain the length of encoded in *bits*.
+  This value need not be an exact multiple of 8. However,
+  it must be a multiple of the inv_rate used to create
+  the conv instance.
+
+  This function writes the result to msg, which must be large
+  enough to hold the decoded message. A good conservative size
+  for this buffer is the number of encoded bits multiplied by the
+  rate of the code, e.g. for a rate 1/2 code, divide by 2. This
+  value should then be converted to bytes to find the correct
+  length for msg.
+
+  This function returns the number of bytes written to msg. If
+  it fails, it returns -1.
+
+  perform viterbi decoding
+  hard decoder
+
+  </details>
+
   **C implementation:** [decode.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-294)
 
   Source: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/convolutional/decode.c#L292) · [correct.h:76](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L76)
@@ -226,6 +277,26 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   ```lm2
   code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  num_encoded_bits should contain the length of encoded in *bits*.
+  This value need not be an exact multiple of 8. However,
+  it must be a multiple of the inv_rate used to create
+  the conv instance.
+
+  This function writes the result to msg, which must be large
+  enough to hold the decoded message. A good conservative size
+  for this buffer is the number of encoded bits multiplied by the
+  rate of the code, e.g. for a rate 1/2 code, divide by 2. This
+  value should then be converted to bytes to find the correct
+  length for msg.
+
+  This function returns the number of bytes written to msg. If
+  it fails, it returns -1.
+
+  </details>
 
   **C implementation:** [decode.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-309)
 
@@ -291,6 +362,22 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   Calling `run` yields a `native_ssize_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In most cases, if the block is too corrupted, this function
+  will return -1 and not perform decoding. It is possible but
+  unlikely that the payload written to msg will contain
+  errors when this function returns a positive value.
+
+  msg should be long enough to contain a decoded payload for
+  this encoded block.
+
+  This function returns a positive number of bytes written to msg
+  if it has decoded or -1 if it has encountered an error.
+
+  </details>
+
   **C implementation:** [decode.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-299)
 
   Source: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L220) · [correct.h:235](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L235)
@@ -308,6 +395,30 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In order to successfully decode, the quantity
+  (num_erasures + 2*num_errors) must be less than
+  num_roots.
+
+  erasure_locations shold contain erasure_length items.
+  erasure_length should not exceed the number of parity
+  bytes encoded into this block.
+
+  In most cases, if the block is too corrupted, this function
+  will return -1 and not perform decoding. It is possible but
+  unlikely that the payload written to msg will contain
+  errors when this function returns a positive value.
+
+  msg should be long enough to contain a decoded payload for
+  this encoded block.
+
+  This function returns a positive number of bytes written to msg
+  if it has decoded or -1 if it has encountered an error.
+
+  </details>
 
   **C implementation:** [decode.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-381)
 
@@ -587,6 +698,13 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Rate 1/2, k = 7
+
+  </details>
+
   **C implementation:** [fec_shim.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-162)
 
   Source: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L161) · [fec_shim.h:39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L39)
@@ -741,6 +859,13 @@ Creation and initialization prepare working state; reset returns it to the start
   code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If this call is successful, it returns a non-NULL pointer.
+
+  </details>
+
   **C implementation:** [convolutional.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=en#line-34)
 
   Source: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L36) · [correct.h:44](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L44)
@@ -774,6 +899,22 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This block can repair corrupted bytes. It can handle as
+  many as num_roots/2 bytes having corruption and still recover
+  the encoded payload. However, using more num_roots
+  adds more parity overhead and substantially increases
+  the computational time for decoding.
+
+  primitive_polynomial should be one of the given values in this
+  file. Sane values for first_consecutive_root and
+  generator_root_gap are 1 and 1. Not all combinations of
+  values produce valid codes.
+
+  </details>
 
   **C implementation:** [reed-solomon.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=en#line-14)
 

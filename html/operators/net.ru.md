@@ -107,6 +107,13 @@
   net\lwip\udp_bind(input_pcb input_ipaddr input_port)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: udp_disconnect()
+
+  </details>
+
   **Реализация C:** [udp.c:935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-935)
 
   Источник: [udp.c:914](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L914) · [udp.h:122](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L122)
@@ -128,6 +135,13 @@
   ```lm2
   net\lwip\udp_connect(input_pcb input_ipaddr input_port)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: udp_disconnect()
+
+  </details>
 
   **Реализация C:** [udp.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1078)
 
@@ -194,6 +208,15 @@
   net\lwip\udp_input(input_p input_inp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обработать входящую датаграмму UDP.
+
+  Учитывая входящую датаграмму UDP (как цепочку pbufs), эта function находит соответствующий UDP PCB  и передает pbuf function Recv pcbs. Если плата не найдена или датаграмма неверна, pbuf освобождается.
+
+  </details>
+
   **Реализация C:** [udp.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-194)
 
   Источник: [udp.c:181](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L181) · [udp.h:162](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L162)
@@ -226,6 +249,13 @@
   net\lwip\udp_remove(input_pcb)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: udp_new()
+
+  </details>
+
   **Реализация C:** [udp.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1186)
 
   Источник: [udp.c:1176](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L1176) · [udp.h:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L121)
@@ -248,6 +278,13 @@
   ```lm2
   net\lwip\udp_send(input_pcb input_p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: udp_disconnect() udp_sendto()
+
+  </details>
 
   **Реализация C:** [udp.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-470)
 
@@ -283,6 +320,13 @@
   net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: udp_disconnect() udp_send()
+
+  </details>
+
   **Реализация C:** [udp.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-523)
 
   Источник: [udp.c:504](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/udp.c#L504) · [udp.h:136](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/udp.h#L136)
@@ -316,6 +360,13 @@
   ```lm2
   net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: udp_disconnect() udp_send()
+
+  </details>
 
   **Реализация C:** [udp.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-627)
 
@@ -599,6 +650,13 @@
   net\lwip\altcp_tls_alloc(input_arg input_ip_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта стандартная function allocator создает плату altcp для TLS поверх TCP.
+
+  </details>
+
   **Реализация C:** [altcp_alloc.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=ru#line-80)
 
   Источник: [altcp_alloc.c:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/altcp_alloc.c#L77) · [altcp_tls.h:139](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/altcp_tls.h#L139)
@@ -720,6 +778,13 @@
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализировать context
+
+  </details>
+
   **Реализация C:** [net_sockets.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-148)
 
   Источник: [net_sockets.c:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L145) · [net_sockets.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L94)
@@ -804,6 +869,13 @@
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите блокировку или неблокировку socket
+
+  </details>
 
   **Реализация C:** [net_sockets.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-425)
 
@@ -944,6 +1016,16 @@
   net\mbedtls\mbedtls_net_bind(input_ctx input_bind_ip input_port input_proto)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте socket прослушивания на bind_ip:port.
+
+  примечание: независимо от протокола открывает socket и привязывает их.
+  Кроме того, настройте прослушивание socket, если протокол TCP.
+
+  </details>
+
   **Реализация C:** [net_sockets.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-203)
 
   Источник: [net_sockets.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L200) · [net_sockets.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L119)
@@ -966,6 +1048,15 @@
   ```lm2
   net\mbedtls\mbedtls_net_connect(input_ctx input_host input_port input_proto)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициируйте соединение TCP с хостом:порт и заданным протоколом.
+
+  Примечание. Устанавливает socket в подключенный режим даже с UDP.
+
+  </details>
 
   **Реализация C:** [net_sockets.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-156)
 
@@ -1000,6 +1091,15 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте, доступны ли данные в socket
+
+  Примечание. Текущая реализация этой function использует select() и возвращает ошибку, если file descriptor равен `FD_SETSIZE` или выше.
+
+  </details>
+
   **Реализация C:** [net_sockets.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-451)
 
   Источник: [net_sockets.c:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L447) · [net_sockets.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L161)
@@ -1019,6 +1119,13 @@
   ```lm2
   net\mbedtls\mbedtls_net_recv(input_ctx input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прочитайте не более символов 'len'.
+
+  </details>
 
   **Реализация C:** [net_sockets.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-538)
 
@@ -1043,6 +1150,17 @@
   net\mbedtls\mbedtls_net_recv_timeout(input_ctx input_buf input_len input_timeout)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Чтение не более символов 'len', блокировка не более 'timeout' мс.
+
+  Примечание. Текущая реализация этой function использует select() и возвращает ошибку, если file descriptor равен `FD_SETSIZE` или выше.
+
+  Примечание. Эта function будет блокироваться (до тех пор, пока данные не станут доступны или не истечет timeout), даже если socket установлен в неблокирующий режим. Обработка timeout с помощью неблокирующего чтения требует другой стратегии.
+
+  </details>
+
   **Реализация C:** [net_sockets.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-579)
 
   Источник: [net_sockets.c:576](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L576) · [net_sockets.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L244)
@@ -1063,6 +1181,13 @@
   net\mbedtls\mbedtls_net_send(input_ctx input_buf input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Введите не более 'len' символов.
+
+  </details>
+
   **Реализация C:** [net_sockets.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-627)
 
   Источник: [net_sockets.c:624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L624) · [net_sockets.h:230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L230)
@@ -1080,6 +1205,13 @@
   ```lm2
   net\mbedtls\mbedtls_net_usleep(input_usec)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Реальное количество времени сна не будет меньше, чем гранулярность timeout select() (обычно 10 мс).
+
+  </details>
 
   **Реализация C:** [net_sockets.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-518)
 
@@ -1147,6 +1279,15 @@
   net\mbedtls\mbedtls_net_close(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закрыть соединение
+
+  Примечание. Эта function освобождает и очищает данные, связанные с context, но не освобождает memory, на которую указывает `ctx.`. За эту memory отвечает вызывающая сторона.
+
+  </details>
+
   **Реализация C:** [net_sockets.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-668)
 
   Источник: [net_sockets.c:665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/net_sockets.c#L665) · [net_sockets.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/net_sockets.h#L273)
@@ -1177,6 +1318,15 @@
   ```
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `mbedtls_net_free`.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Грамотно закройте соединение
+
+  Примечание. Эта function освобождает и очищает данные, связанные с context, но не освобождает memory, на которую указывает `ctx.`. За эту memory отвечает вызывающая сторона.
+
+  </details>
 
   **Реализация C:** [net_sockets.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnet_sockets.c&lang=ru#line-682)
 

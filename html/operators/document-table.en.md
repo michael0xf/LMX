@@ -50,6 +50,19 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBAget_fill(input_loc_id input_dset_name input_dset_id input_dst_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Example
+  H5TBAget_fill.c
+
+  -------------------------------------------------------------------------
+  Function: H5TBAget_fill
+
+  Purpose: Read the table attribute fill values
+
+  </details>
+
   **C implementation:** [H5TB.c:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2842)
 
   Source: [H5TB.c:2830](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2830) · [H5TBpublic.h:723](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L723)
@@ -88,6 +101,16 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5TBAget_title
+
+  Purpose: Read the table title
+
+  </details>
+
   **C implementation:** [H5TB.c:2820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2820)
 
   Source: [H5TB.c:2808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2808) · [H5TBpublic.h:705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L705)
@@ -98,7 +121,7 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
 
 - [`document\table\H5TBdelete_field`](../../docs/core_catalog/bindings/document.lm2#L106581)
 
-  -------------------------------------------------------------------------- H5TBdelete_field() deletes a field named `field_name` from the table `dset_name.` Note: this function requires the table to be re-created and rewritten in its entirety, and this can result in some unused space in the file, and can also take a great deal of time if the table is large.
+  -------------------------------------------------------------------------- H5TBdelete_field() deletes a field named `field_name` from the table `dset_name.`
 
   **Result:** \herr_t
 
@@ -113,6 +136,20 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   ```lm2
   document\table\hdf5\H5TBdelete_field(input_loc_id input_dset_name input_field_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------- H5TBdelete_field() deletes a field named `field_name` from the table `dset_name.`
+
+  Note: this function requires the table to be re-created and rewritten in its entirety, and this can result in some unused space in the file, and can also take a great deal of time if the table is large.
+
+  -------------------------------------------------------------------------
+  Function: H5TBdelete_field
+
+  Purpose: Deletes a field
+
+  </details>
 
   **C implementation:** [H5TB.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2362)
 
@@ -140,6 +177,16 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBget_field_info(input_loc_id input_dset_name input_field_names input_field_sizes input_field_offsets input_type_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5TBget_field_info
+
+  Purpose: Get information about fields
+
+  </details>
+
   **C implementation:** [H5TB.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2989)
 
   Source: [H5TB.c:2977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2977) · [H5TBpublic.h:493](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L493)
@@ -166,6 +213,16 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBget_table_info(input_loc_id input_dset_name input_nfields input_nrecords)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5TBget_table_info
+
+  Purpose: Gets the number of records and fields of a table
+
+  </details>
+
   **C implementation:** [H5TB.c:2908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-2908)
 
   Source: [H5TB.c:2896](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L2896) · [H5TBpublic.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L472)
@@ -176,7 +233,7 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
 
 - [`document\table\H5TBinsert_field`](../../docs/core_catalog/bindings/document.lm2#L106609)
 
-  -------------------------------------------------------------------------- H5TBinsert_field() inserts a new field named `field_name` into the table `dset_name.` Note: this function requires the table to be re-created and rewritten in its entirety, and this can result in some unused space in the file, and can also take a great deal of time if the table is large.
+  -------------------------------------------------------------------------- H5TBinsert_field() inserts a new field named `field_name` into the table `dset_name.`
 
   **Result:** \herr_t
 
@@ -191,6 +248,20 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   ```lm2
   document\table\hdf5\H5TBinsert_field(input_loc_id input_dset_name input_field_name input_field_type input_position input_fill_data input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------- H5TBinsert_field() inserts a new field named `field_name` into the table `dset_name.`
+
+  Note: this function requires the table to be re-created and rewritten in its entirety, and this can result in some unused space in the file, and can also take a great deal of time if the table is large.
+
+  -------------------------------------------------------------------------
+  Function: H5TBinsert_field
+
+  Purpose: Inserts a field
+
+  </details>
 
   **C implementation:** [H5TB.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1940)
 
@@ -218,6 +289,20 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBread_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  type_size can be obtained with `sizeof`(), if the data is
+  stored in a predefined C struct. Otherwise, it can be obtained
+  by calling H5TBget_field_info() if not already known.
+
+  -------------------------------------------------------------------------
+  Function: H5TBread_fields_index
+
+  Purpose: Reads fields
+
+  </details>
+
   **C implementation:** [H5TB.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1005)
 
   Source: [H5TB.c:993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L993) · [H5TBpublic.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L392)
@@ -243,6 +328,20 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   ```lm2
   document\table\hdf5\H5TBread_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  type_size can be obtained with `sizeof`(), if the data is
+  stored in a predefined C struct. Otherwise, it can be obtained
+  by calling H5TBget_field_info() if not already known.
+
+  -------------------------------------------------------------------------
+  Function: H5TBread_fields_name
+
+  Purpose: Reads fields
+
+  </details>
 
   **C implementation:** [H5TB.c:852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-852)
 
@@ -270,6 +369,20 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   document\table\hdf5\H5TBread_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_dst_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  type_size can be obtained with `sizeof`(), if the data is
+  stored in a predefined C struct. Otherwise, it can be obtained
+  by calling H5TBget_field_info() if not already known.
+
+  -------------------------------------------------------------------------
+  Function: H5TBread_records
+
+  Purpose: Reads records
+
+  </details>
+
   **C implementation:** [H5TB.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-790)
 
   Source: [H5TB.c:778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L778) · [H5TBpublic.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L431)
@@ -295,6 +408,20 @@ H5TB represents an HDF5 table as records with named fields. Read the whole table
   ```lm2
   document\table\hdf5\H5TBread_table(input_loc_id input_dset_name input_dst_size input_dst_offset input_dst_sizes input_dst_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dst_size can be obtained with `sizeof`(), if the data is
+  stored in a predefined C struct. Otherwise, it can be obtained
+  by calling H5TBget_field_info() if not already known.
+
+  -------------------------------------------------------------------------
+  Function: H5TBread_table
+
+  Purpose: Reads a table
+
+  </details>
 
   **C implementation:** [H5TB.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-721)
 
@@ -346,6 +473,20 @@ Overwriting records preserves table structure and replaces data from a specified
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  type_size can be obtained with `sizeof`(), if the data is
+  stored in a predefined C struct. Otherwise, it can be obtained
+  by calling H5TBget_field_info() if not already known.
+
+  -------------------------------------------------------------------------
+  Function: H5TBwrite_records
+
+  Purpose: Writes records
+
+  </details>
+
   **C implementation:** [H5TB.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-313)
 
   Source: [H5TB.c:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L301) · [H5TBpublic.h:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L213)
@@ -372,6 +513,20 @@ Overwriting records preserves table structure and replaces data from a specified
   document\table\hdf5\H5TBwrite_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  type_size can be obtained with `sizeof`(), if the data is
+  stored in a predefined C struct. Otherwise, it can be obtained
+  by calling H5TBget_field_info() if not already known.
+
+  -------------------------------------------------------------------------
+  Function: H5TBwrite_fields_index
+
+  Purpose: Writes fields
+
+  </details>
+
   **C implementation:** [H5TB.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-560)
 
   Source: [H5TB.c:548](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L548) · [H5TBpublic.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L281)
@@ -397,6 +552,20 @@ Overwriting records preserves table structure and replaces data from a specified
   ```lm2
   document\table\hdf5\H5TBwrite_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  type_size can be obtained with `sizeof`(), if the data is
+  stored in a predefined C struct. Otherwise, it can be obtained
+  by calling H5TBget_field_info() if not already known.
+
+  -------------------------------------------------------------------------
+  Function: H5TBwrite_fields_name
+
+  Purpose: Writes fields
+
+  </details>
 
   **C implementation:** [H5TB.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-401)
 
@@ -436,6 +605,16 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   document\table\hdf5\H5TBadd_records_from(input_loc_id input_dset_name1 input_start1 input_nrecords input_dset_name2 input_start2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5TBadd_records_from
+
+  Purpose: Add records from first table to second table
+
+  </details>
+
   **C implementation:** [H5TB.c:1463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1463)
 
   Source: [H5TB.c:1451](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1451) · [H5TBpublic.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L590)
@@ -462,6 +641,20 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   document\table\hdf5\H5TBappend_records(input_loc_id input_dset_name input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  type_size can be obtained with `sizeof`(), if the data is
+  stored in a predefined C struct. Otherwise, it can be obtained
+  by calling H5TBget_field_info() if not already known.
+
+  -------------------------------------------------------------------------
+  Function: H5TBappend_records
+
+  Purpose: Appends records to a table
+
+  </details>
+
   **C implementation:** [H5TB.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-252)
 
   Source: [H5TB.c:240](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L240) · [H5TBpublic.h:181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L181)
@@ -487,6 +680,16 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   ```lm2
   document\table\hdf5\H5TBcombine_tables(input_loc_id1 input_dset_name1 input_loc_id2 input_dset_name2 input_dset_name3)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5TBcombine_tables
+
+  Purpose: Combine records from two tables into a third
+
+  </details>
 
   **C implementation:** [H5TB.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1588)
 
@@ -524,6 +727,16 @@ Creation defines fields and initial records. Appending, insertion and deletion c
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5TBdelete_record
+
+  Purpose: Delete records from middle of table ("pulling up" all the records after it)
+
+  </details>
+
   **C implementation:** [H5TB.c:1157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1157)
 
   Source: [H5TB.c:1147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1147) · [H5TBpublic.h:536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L536)
@@ -550,6 +763,20 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   document\table\hdf5\H5TBinsert_record(input_loc_id input_dset_name input_start input_nrecords input_dst_size input_dst_offset input_dst_sizes input_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dst_size can be obtained with `sizeof`() if the predefined C
+  structure is available, otherwise, use H5Tget_size() on the
+  compound datatype.
+
+  -------------------------------------------------------------------------
+  Function: H5TBinsert_record
+
+  Purpose: Inserts records into middle of table ("pushing down" all the records after it)
+
+  </details>
+
   **C implementation:** [H5TB.c:1315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-1315)
 
   Source: [H5TB.c:1303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TB.c#L1303) · [H5TBpublic.h:557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5TBpublic.h#L557)
@@ -572,6 +799,22 @@ Creation defines fields and initial records. Appending, insertion and deletion c
   ```lm2
   document\table\hdf5\H5TBmake_table(input_table_title input_loc_id input_dset_name input_nfields input_nrecords input_type_size input_field_names input_field_offset input_field_types input_chunk_size input_fill_data input_compress input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  type_size can be obtained with `sizeof`(), if the data is
+  stored in a predefined C struct.  Otherwise, `type_size` should
+  be calculated based on the highest offset in `field_offset`, the
+  size of its corresponding datatype in `field_types`, and any
+  padding bytes desired after that field.
+
+  -------------------------------------------------------------------------
+  Function:    H5TBmake_table
+
+  Purpose:     Make a table
+
+  </details>
 
   **C implementation:** [H5TB.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5TB.c&lang=en#line-47)
 

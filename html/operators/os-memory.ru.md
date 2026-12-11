@@ -66,6 +66,15 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_malloc.c:6442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6442)
 
   Источник: [SDL_stdinc.h:1625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1625) · [SDL_stdinc.h:1635](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1635)
@@ -94,13 +103,20 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
 - [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4166)
 
-  Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу. Эта function поддерживается только на платформах, которые поддерживают сегменты общей memory на основе имен, и возвращает APR_ENOTIMPL на платформах без такой поддержки. Удаление файла во время использования shm не является полностью переносимым, вызывающая сторона может использовать это для повышения неясности ресурса, но будьте готовы к сбою вызова и к тому, что одновременные попытки создать ресурс с тем же именем также завершатся неудачей. Очистка пула apr_shm_create (apr_shm_destroy)  также удаляет указанный ресурс.
+  Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу.
 
   **Форма вызова [`apr_shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4166):**
 
   ```lm2
   os\memory\apr\shm_delete(input_m)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу. Эта function поддерживается только на платформах, которые поддерживают сегменты общей memory на основе имен, и возвращает APR_ENOTIMPL на платформах без такой поддержки. Удаление файла во время использования shm не является полностью переносимым, вызывающая сторона может использовать это для повышения неясности ресурса, но будьте готовы к сбою вызова и к тому, что одновременные попытки создать ресурс с тем же именем также завершатся неудачей. Очистка пула apr_shm_create (apr_shm_destroy)  также удаляет указанный ресурс.
+
+  </details>
 
   **Реализация C — варианты исходников:** [beos/shm.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-103) · [os2/shm.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-80) · [unix/shm.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-492) · [win32/shm.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-264)
 
@@ -148,6 +164,24 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  memory, возвращаемая этой function, должна быть освобождена с помощью SDL_aligned_free(),
+  _not_ SDL_free().
+
+  . Если размер `alignment` меньше размера `void *`, он будет увеличен в соответствии с этим размером.
+
+  Возвращаемый адрес memory будет кратен значению alignment, а размер выделенной memory будет кратен значению alignment.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_aligned_free
+
+  </details>
+
   **Реализация C:** [SDL_stdlib.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-526)
 
   Источник: [SDL_stdinc.h:1583](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1583) · [SDL_stdinc.h:1605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1605)
@@ -165,6 +199,21 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   ```lm2
   os\memory\sdl\aligned_free(input_mem)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После этого вызова pointer недействителен; разыменовывать его больше нельзя.
+
+  Если `mem` равен NULL, function ничего не делает.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_aligned_alloc
+
+  </details>
 
   **Реализация C:** [SDL_stdlib.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_stdlib.c&lang=ru#line-560)
 
@@ -300,6 +349,25 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   **Форма вызова `SDL_calloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  memory, возвращаемая этой function, должна быть освобождена с помощью SDL_free().
+
+  Если любой из `nmemb` или `size` равен 0, им обоим будет присвоено значение 1.
+
+  Если выделение прошло успешно, возвращаемый pointer гарантированно будет выровнен либо по *фундаментальному alignment* (`alignof(max_align_t)` в C11 и более поздних версиях), либо по `2 * sizeof(void *)`, в зависимости от того, что меньше.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_free
+  са: SDL_malloc
+  са: SDL_realloc
+
+  </details>
+
   **Реализация C:** [SDL_malloc.c:6469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6469)
 
   Источник: [SDL_stdinc.h:1344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1344) · [SDL_stdinc.h:1367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1367)
@@ -332,6 +400,26 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  memory, выделенную этой function, необходимо освободить вызовом SDL_free().
+
+  Если `size` равен 0, вместо него используется 1.
+
+  При успешном выделении возвращаемый pointer гарантированно выровнен на меньшую из двух величин: *фундаментальное alignment* (`alignof(max_align_t)` в C11 и более поздних версиях) или `2 * sizeof(void *)`. Если требуется большее alignment, используйте SDL_aligned_alloc().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  См. также: SDL_free
+  См. также: SDL_calloc
+  См. также: SDL_realloc
+  См. также: SDL_aligned_alloc
+
+  </details>
+
   **Реализация C:** [SDL_malloc.c:6451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6451)
 
   Источник: [SDL_stdinc.h:1316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1316) · [SDL_stdinc.h:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1342)
@@ -347,6 +435,32 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Результат:** pointer на вновь выделенную memory или NULL, если выделение не удалось.
 
   **Форма вызова `SDL_realloc`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  memory, возвращаемая этой function, должна быть освобождена с помощью SDL_free().
+
+  Если `size` равен 0, ему будет присвоено значение 1. Обратите внимание, что это отличается от некоторых других реализаций `realloc` во время выполнения C, которые могут обрабатывать `realloc(mem, 0)` так же, как `free(mem)`.
+
+  Если `mem` равен NULL, поведение этой function эквивалентно SDL_malloc(). В противном случае function может иметь одно из трех возможных значений.
+  результаты:
+
+  - Если он возвращает тот же pointer, что и `mem`, это означает, что размер `mem` был изменен на месте без освобождения.
+  - Если он возвращает другой pointer, отличный от NULL, это означает, что `mem` был освобожден и больше не может быть разыменован.
+  - Если он возвращает NULL (что указывает на ошибку), то `mem` останется действительным и его все равно необходимо освободить с помощью SDL_free().
+
+  Если размер выделения успешно изменен, возвращаемый pointer гарантированно будет выровнен либо по *фундаментальному alignment* (`alignof(max_align_t)` в C11 и более поздних версиях), либо по `2 * sizeof(void *)`, в зависимости от того, что меньше.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_free
+  са: SDL_malloc
+  са: SDL_calloc
+
+  </details>
 
   **Реализация C:** [SDL_malloc.c:6488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6488)
 
@@ -638,6 +752,23 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   ```
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `free`.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  После этого вызова pointer недействителен; разыменовывать его больше нельзя.
+
+  Если `mem` равен NULL, function ничего не делает.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  См. также: SDL_malloc
+  См. также: SDL_calloc
+  См. также: SDL_realloc
+
+  </details>
 
   **Реализация C:** [SDL_malloc.c:6506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6506)
 
@@ -980,6 +1111,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   os\memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В последней зарегистрированной очистке с `p`, имеющей те же значения данных и `plain_cleanup`, зарегистрированная дочерняя function очистки будет заменена на `child_cleanup.`.
+
+  </details>
+
   **Реализация C:** [apr_pools.c:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2629)
 
   Источник: [apr_pools.h:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L667) · [apr_pools.h:679](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L679)
@@ -1016,6 +1154,15 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   os\memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последняя зарегистрированная очистка с `p`, имеющая те же значения данных и `cleanup`, будет удалена.
+
+  По какой-то странной причине этой function обрабатывается только plain_cleanup.
+
+  </details>
+
   **Реализация C:** [apr_pools.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2566)
 
   Источник: [apr_pools.h:651](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L651) · [apr_pools.h:663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L663)
@@ -1033,6 +1180,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   ```lm2
   os\memory\apr\pool_cleanup_null(input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Передается в apr_pool_cleanup_register(), когда очистка не требуется.
+
+  </details>
 
   **Реализация C:** [apr_pools.c:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2716)
 
@@ -1070,6 +1224,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   os\memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последняя зарегистрированная очистка `p`, имеющая те же значения данных и `cleanup`, будет удалена, а `cleanup` будет вызван с `data` в качестве argument.
+
+  </details>
+
   **Реализация C:** [apr_pools.c:2653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2653)
 
   Источник: [apr_pools.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L685) · [apr_pools.h:696](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L696)
@@ -1087,6 +1248,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   ```lm2
   os\memory\apr\pool_clear(input_p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: apr_pool_destroy()
+
+  </details>
 
   **Реализация C — варианты исходников:** [apr_pools.c:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-920) · [apr_pools.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2914)
 
@@ -1156,6 +1324,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   os\memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: @see apr_pool_create_unmanaged_ex.
+
+  </details>
+
   **Реализация C — варианты исходников:** [apr_pools.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1131) · [apr_pools.c:2948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2948)
 
   Источник: [apr_pools.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L202) · [apr_pools.h:206](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L206)
@@ -1173,6 +1348,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   ```lm2
   os\memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: @see apr_pool_create_unmanaged_ex_debug.
+
+  </details>
 
   **Реализация C — варианты исходников:** [apr_pools.c:2086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2086) · [apr_pools.c:2877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2877)
 
@@ -1241,6 +1423,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   ```lm2
   os\memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: любые дочерние очистки, зарегистрированные в новом пуле или в его подпулах, не будут выполняться во время вызова apr_proc_create(), поэтому ресурсы, созданные в иерархии пула "unmanaged", будут передаваться дочерним процессам.
+
+  </details>
 
   **Реализация C — варианты исходников:** [apr_pools.c:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1138) · [apr_pools.c:2961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2961)
 
@@ -1464,6 +1653,13 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   os\memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В отличие от apr_pool_cleanup_register, который регистрирует очистку, вызываемую после уничтожения всех подпулов, эта function регистрирует function, которая будет вызываться перед уничтожением любого из подпулов.
+
+  </details>
+
   **Реализация C:** [apr_pools.c:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2536)
 
   Источник: [apr_pools.h:634](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L634) · [apr_pools.h:646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L646)
@@ -1536,6 +1732,16 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   os\memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: данные, которые будут прикреплены к пулу, должны иметь срок жизни, по крайней мере, до тех пор, пока пул, к которому они прикреплены.
+
+  Пользователи APR должны проявлять осторожность при выборе EXTREME при выборе ключа для своих данных.  Можно случайно перезаписать данные, выбрав ключ, который использует другая часть программы.
+  Поэтому рекомендуется принять меры для обеспечения постоянного использования уникальных ключей для всех object пользовательских данных в определенном пуле (один и тот же ключ в двух разных пулах или в пуле и одном из его подпулов допускается).  Тщательное добавление префиксов в namespace к именам ключей — типичный способ обеспечить эту уникальность.
+
+  </details>
+
   **Реализация C:** [apr_pools.c:2430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2430)
 
   Источник: [apr_pools.h:544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L544) · [apr_pools.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_pools.h#L563)
@@ -1553,6 +1759,18 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   ```lm2
   os\memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: то же, что и apr_pool_userdata_set(), за исключением того, что эта версия не создает копию ключа (эта function полезна, например, когда ключ является строковым литералом)
+  предупреждение: это не следует использовать, если ключ может каким-либо образом изменить address между вызовом apr_pool_userdata_setn() и последующим apr_pool_userdata_get() для этого ключа, например, если статическая string используется в качестве ключа пользовательских данных в DSO, а DSO может быть выгружен и перезагружен между _setn() и _get().
+
+  Ты
+  в таких случаях необходимо использовать apr_pool_userdata_set().
+  предупреждение: в более общем плане ключ и данные, которые будут прикреплены к пулу, должны иметь срок службы, по крайней мере, такой же, как и сам пул.
+
+  </details>
 
   **Реализация C:** [apr_pools.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2455)
 
@@ -1858,17 +2076,24 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   Сведения о блоке TLSF позволяют реализовать realloc с увеличением или уменьшением уже выделенного блока по мере необходимости.
 
+  **Форма вызова [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5653):**
+
+  ```lm2
+  os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
+  ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сведения о блоке TLSF позволяют реализовать realloc с увеличением или уменьшением уже выделенного блока по мере необходимости.
+
   Функция обрабатывает следующие особые случаи realloc:
   - Ненулевой размер при null pointer приводит к поведению malloc.
   - Нулевой размер при ненулевом pointer приводит к поведению free.
   - Если запрос невозможно удовлетворить, исходный buffer остаётся нетронутым.
   - При увеличении buffer содержимое дополнительно выделенной области не определено.
 
-  **Форма вызова [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5653):**
-
-  ```lm2
-  os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
-  ```
+  </details>
 
   **Реализация C:** [tlsf.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1208)
 
@@ -2035,13 +2260,24 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941)
 
-  Создайте и сделайте доступным сегмент общей memory со свойствами по умолчанию. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory. Если такой системы нет, возвращается APR_ENOTIMPL. Примечание о размерах выделения: на некоторых платформах необходимо хранить некоторую метаинформацию о сегменте внутри фактического сегмента. Чтобы предоставить вызывающему объекту запрошенный размер, реализации может потребоваться запросить у подсистемы сегмент немного большей длины. Во всех случаях function apr_shm_baseaddr_get() вернет первый пригодный для использования byte memory.
+  Создайте и сделайте доступным сегмент общей memory со свойствами по умолчанию. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory.
 
   **Форма вызова [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3941):**
 
   ```lm2
   os\memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте и сделайте доступным сегмент общей memory со свойствами по умолчанию. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory.
+
+  Если такой системы нет, возвращается APR_ENOTIMPL. Примечание о размерах выделения: на некоторых платформах необходимо хранить некоторую метаинформацию о сегменте внутри фактического сегмента. Чтобы предоставить вызывающему объекту запрошенный размер, реализации может потребоваться запросить у подсистемы сегмент немного большей длины.
+
+  Во всех случаях function apr_shm_baseaddr_get() вернет первый пригодный для использования byte memory.
+
+  </details>
 
   **Реализация C — варианты исходников:** [beos/shm.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-36) · [os2/shm.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-29) · [unix/shm.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-144) · [win32/shm.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-243)
 
@@ -2053,13 +2289,24 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963)
 
-  Создайте и сделайте доступным сегмент общей memory с обработкой, зависящей от платформы. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory. Если такой системы нет, возвращается APR_ENOTIMPL. Примечание о размерах выделения: на некоторых платформах необходимо хранить некоторую метаинформацию о сегменте внутри фактического сегмента. Чтобы предоставить вызывающему объекту запрошенный размер, реализации может потребоваться запросить у подсистемы сегмент немного большей длины. Во всех случаях function apr_shm_baseaddr_get() вернет первый пригодный для использования byte memory.
+  Создайте и сделайте доступным сегмент общей memory с обработкой, зависящей от платформы. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory.
 
   **Форма вызова [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3963):**
 
   ```lm2
   os\memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте и сделайте доступным сегмент общей memory с обработкой, зависящей от платформы. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory.
+
+  Если такой системы нет, возвращается APR_ENOTIMPL. Примечание о размерах выделения: на некоторых платформах необходимо хранить некоторую метаинформацию о сегменте внутри фактического сегмента. Чтобы предоставить вызывающему объекту запрошенный размер, реализации может потребоваться запросить у подсистемы сегмент немного большей длины.
+
+  Во всех случаях function apr_shm_baseaddr_get() вернет первый пригодный для использования byte memory.
+
+  </details>
 
   **Реализация C — варианты исходников:** [beos/shm.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-74) · [os2/shm.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-59) · [unix/shm.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-424) · [win32/shm.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-117)
 
@@ -2107,13 +2354,20 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 - [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446)
 
-  Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу, но не уничтожая его. Эта function поддерживается только на платформах, которые поддерживают сегменты общей memory на основе имен, и возвращает APR_ENOTIMPL на платформах без такой поддержки. Удаление файла во время использования shm не является полностью переносимым, вызывающая сторона может использовать это для повышения неясности ресурса, но будьте готовы к сбою вызова и к тому, что одновременные попытки создать ресурс с тем же именем также завершатся неудачей. Очистка пула apr_shm_create (apr_shm_destroy)  также удаляет указанный ресурс.
+  Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу, но не уничтожая его.
 
   **Форма вызова [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3446):**
 
   ```lm2
   os\memory\apr\shm_remove(input_filename input_pool)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу, но не уничтожая его. Эта function поддерживается только на платформах, которые поддерживают сегменты общей memory на основе имен, и возвращает APR_ENOTIMPL на платформах без такой поддержки. Удаление файла во время использования shm не является полностью переносимым, вызывающая сторона может использовать это для повышения неясности ресурса, но будьте готовы к сбою вызова и к тому, что одновременные попытки создать ресурс с тем же именем также завершатся неудачей. Очистка пула apr_shm_create (apr_shm_destroy)  также удаляет указанный ресурс.
+
+  </details>
 
   **Реализация C — варианты исходников:** [beos/shm.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-91) · [os2/shm.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-74) · [unix/shm.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-433) · [win32/shm.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-258)
 
@@ -2246,6 +2500,22 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Небезопасно вызывать эту function после того, как были сделаны какие-либо выделения, поскольку будущие вызовы SDL_free будут использовать новый allocator, даже если они поступили из SDL_malloc, созданного с использованием старого!
+
+  Если она используется, обычно это должен быть первый вызов библиотеки SDL, если не самое первое, что делается во время запуска программы.
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, но не следует заменять function memory после выделения memory!
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetMemoryFunctions
+  са: SDL_GetOriginalMemoryFunctions
+
+  </details>
+
   **Реализация C:** [SDL_malloc.c:6417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6417)
 
   Источник: [SDL_stdinc.h:1552](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1552) · [SDL_stdinc.h:1578](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1578)
@@ -2266,6 +2536,15 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   os\memory\sdl\memcmp(input_s1 input_s2 input_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_string.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=ru#line-695)
 
   Источник: [SDL_stdinc.h:2677](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2677) · [SDL_stdinc.h:2691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2691)
@@ -2281,6 +2560,19 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   **Результат:** `dst`.
 
   **Форма вызова `SDL_memcpy`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Области memory не должны перекрываться. Если да, используйте вместо этого SDL_memmove().
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_memmove
+
+  </details>
 
   **Реализация C:** [SDL_memcpy.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memcpy.c&lang=ru#line-30)
 
@@ -2298,6 +2590,19 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   **Форма вызова `SDL_memmove`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это нормально, если области memory перекрываются. Если вы уверены, что регионы никогда не перекрываются, использование SDL_memcpy() может улучшить производительность.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_memcpy
+
+  </details>
+
   **Реализация C:** [SDL_memmove.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memmove.c&lang=ru#line-30)
 
   Источник: [SDL_stdinc.h:2544](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2544) · [SDL_stdinc.h:2561](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2561)
@@ -2313,6 +2618,19 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   **Результат:** `dst`.
 
   **Форма вызова `SDL_memset`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function установит byte `len`, на которые указывает `dst`, в значение, указанное в `c`.
+
+  Несмотря на то, что `c` — это `int`, а не `char`, это работает только с byte; `c` должен быть значением от 0 до 255 включительно.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_memset.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memset.c&lang=ru#line-30)
 
@@ -2333,6 +2651,21 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   ```lm2
   os\memory\sdl\memset4(input_dst input_val input_dwords)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function установит buffer значений `dwords` Uint32, на который указывает `dst`, в значение, указанное в `val`.
+
+  В отличие от SDL_memset, здесь устанавливаются значения bit 32, а не byte, поэтому они не ограничиваются диапазоном 0-255.
+
+  . Обратите внимание, что memset() — это присвоение byte, а это присвоение bit 32, поэтому они не эквивалентны напрямую.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_memset.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_memset.c&lang=ru#line-83)
 
@@ -2533,6 +2866,18 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   os\memory\sdl\GetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: это не удерживает lock, поэтому не вызывайте ее в том маловероятном случае, когда фоновый thread одновременно вызывает SDL_SetMemoryFunctions.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetMemoryFunctions
+  са: SDL_GetOriginalMemoryFunctions
+
+  </details>
+
   **Реализация C:** [SDL_malloc.c:6398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6398)
 
   Источник: [SDL_stdinc.h:1530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1530) · [SDL_stdinc.h:1547](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L1547)
@@ -2550,6 +2895,20 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   ```lm2
   os\memory\sdl\GetOriginalMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это то, что SDL_malloc и его друзья будут использовать по умолчанию, если не было вызова SDL_SetMemoryFunctions. Это не обязательно использование function `malloc` среды выполнения C за кулисами! Различные платформы и конфигурации сборки могут делать множество неожиданных вещей.
+
+  Определите это, если вы хотите отслеживать количество активных выделений.
+  #define SDL_TRACK_ALLOCATION_COUNT
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_malloc.c:6379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_malloc.c&lang=ru#line-6379)
 
@@ -2734,6 +3093,13 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   ```lm2
   os\memory\gb\virtual_memory(input_data input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Виртуальная memory
+
+  </details>
 
   **Реализация в заголовке:** [gb.h:5181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5181)
 
@@ -3002,6 +3368,14 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  * Размер structure TLSF в данном блоке memory, передаваемом в
+  * tlsf_create, соответствует размеру control_t.
+
+  </details>
 
   **Реализация C:** [tlsf.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-945)
 

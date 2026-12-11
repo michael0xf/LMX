@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_19318b3d400c50b3"></a>
 ## `enet_address_get_host`
 
+Attempts to do a reverse lookup of the host field in the address parameter.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -49,8 +51,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 ENET_API int enet_address_get_host ( const ENetAddress * address , char * hostName , size_t nameLength )
 ```
-
-Attempts to do a reverse lookup of the host field in the address parameter.
 
 **Result:** the null-terminated name of the host in hostName on success
 0 on success
@@ -72,6 +72,8 @@ Source: [enet.h:550](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_1eef69c015e6b309"></a>
 ## `enet_address_get_host_ip`
 
+Gives the printable form of the IP address specified in the address parameter.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -85,8 +87,6 @@ Source: [enet.h:550](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API int enet_address_get_host_ip ( const ENetAddress * address , char * hostName , size_t nameLength )
 ```
-
-Gives the printable form of the IP address specified in the address parameter.
 
 **Result:** the null-terminated name of the host in hostName on success
 0 on success
@@ -108,6 +108,8 @@ Source: [enet.h:540](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_d6f0944f0ff4b699"></a>
 ## `enet_address_set_host`
 
+Attempts to resolve the host named by the parameter hostName and sets the host field in the address parameter if successful.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -120,8 +122,6 @@ Source: [enet.h:540](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API int enet_address_set_host ( ENetAddress * address , const char * hostName )
 ```
-
-Attempts to resolve the host named by the parameter hostName and sets the host field in the address parameter if successful.
 
 **Result:** 0 on success
 < 0 on failure
@@ -143,6 +143,8 @@ Source: [enet.h:530](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_23884bc6b11fd201"></a>
 ## `enet_address_set_host_ip`
 
+Attempts to parse the printable form of the IP address in the parameter hostName and sets the host field in the address parameter if successful.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -155,8 +157,6 @@ Source: [enet.h:530](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API int enet_address_set_host_ip ( ENetAddress * address , const char * hostName )
 ```
-
-Attempts to parse the printable form of the IP address in the parameter hostName and sets the host field in the address parameter if successful.
 
 **Result:** 0 on success
 < 0 on failure
@@ -209,6 +209,8 @@ Source: [enet.h:565](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_d687bcd92a334e83"></a>
 ## `enet_deinitialize`
 
+Shuts down ENet globally. Should be called when a program that has initialized ENet exits.
+
 ### Arguments
 
 No arguments.
@@ -216,8 +218,6 @@ No arguments.
 ```c
 ENET_API void enet_deinitialize ( void )
 ```
-
-Shuts down ENet globally. Should be called when a program that has initialized ENet exits.
 
 **Native result:** `void`.
 
@@ -265,6 +265,8 @@ Source: [callbacks.h:22](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2
 <a id="method-capi_66940a52dc133bf4"></a>
 ## `enet_host_bandwidth_limit`
 
+Adjusts the bandwidth limits of a host. the incoming and outgoing bandwidth parameters are identical in function to those specified in enet_host_create().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -276,8 +278,6 @@ Source: [callbacks.h:22](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2
 ```c
 ENET_API void enet_host_bandwidth_limit ( ENetHost * , enet_uint32 , enet_uint32 )
 ```
-
-Adjusts the bandwidth limits of a host. the incoming and outgoing bandwidth parameters are identical in function to those specified in enet_host_create().
 
 **Native result:** `void`.
 
@@ -325,6 +325,8 @@ Source: [enet.h:578](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_4dcc7ce8c879559e"></a>
 ## `enet_host_broadcast`
 
+Queues a packet to be sent to all peers associated with the host.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -336,8 +338,6 @@ Source: [enet.h:578](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API void enet_host_broadcast ( ENetHost * , enet_uint8 , ENetPacket * )
 ```
-
-Queues a packet to be sent to all peers associated with the host.
 
 **Native result:** `void`.
 
@@ -357,6 +357,8 @@ Source: [host.c:266](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_031a97569f2c730e"></a>
 ## `enet_host_channel_limit`
 
+Limits the maximum allowed channels of future incoming connections.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -367,8 +369,6 @@ Source: [host.c:266](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API void enet_host_channel_limit ( ENetHost * , size_t )
 ```
-
-Limits the maximum allowed channels of future incoming connections.
 
 **Native result:** `void`.
 
@@ -401,6 +401,8 @@ Source: [host.c:306](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_9231fb418f86124f"></a>
 ## `enet_host_check_events`
 
+Checks for any queued events on the host and dispatches one if available.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -413,8 +415,6 @@ Source: [host.c:306](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API int enet_host_check_events ( ENetHost * , ENetEvent * )
 ```
-
-Checks for any queued events on the host and dispatches one if available.
 
 **Result:** > 0 if an event was dispatched
 0 if no events are available
@@ -436,6 +436,8 @@ Source: [protocol.c:1759](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a
 <a id="method-capi_07cc1209f93ed7b7"></a>
 ## `enet_host_compress`
 
+Sets the packet compressor the host should use to compress and decompress packets.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -446,8 +448,6 @@ Source: [protocol.c:1759](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a
 ```c
 ENET_API void enet_host_compress ( ENetHost * , const ENetCompressor * )
 ```
-
-Sets the packet compressor the host should use to compress and decompress packets.
 
 **Native result:** `void`.
 
@@ -467,6 +467,8 @@ Source: [host.c:290](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_9c5b94a085865ed4"></a>
 ## `enet_host_compress_with_range_coder`
 
+Sets the packet compressor the host should use to the default range coder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -478,8 +480,6 @@ Source: [host.c:290](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API int enet_host_compress_with_range_coder ( ENetHost * host )
 ```
-
-Sets the packet compressor the host should use to the default range coder.
 
 **Result:** 0 on success, < 0 on failure
 
@@ -499,6 +499,8 @@ Source: [compress.c:633](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2
 <a id="method-capi_cc3996afb49ea388"></a>
 ## `enet_host_connect`
 
+Initiates a connection to a foreign host. The peer returned will have not completed the connection until enet_host_service() notifies of an ENET_EVENT_TYPE_CONNECT event for the peer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -513,8 +515,6 @@ Source: [compress.c:633](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2
 ```c
 ENET_API ENetPeer * enet_host_connect ( ENetHost * , const ENetAddress * , size_t , enet_uint32 )
 ```
-
-Initiates a connection to a foreign host. The peer returned will have not completed the connection until enet_host_service() notifies of an ENET_EVENT_TYPE_CONNECT event for the peer.
 
 **Result:** a peer representing the foreign host on success, NULL on failure
 
@@ -534,6 +534,8 @@ Source: [host.c:174](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_d2bf17e64f0360d4"></a>
 ## `enet_host_create`
 
+Creates a host for communicating to peers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -550,13 +552,6 @@ Source: [host.c:174](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ENET_API ENetHost * enet_host_create ( const ENetAddress * , size_t , size_t , enet_uint32 , enet_uint32 )
 ```
 
-Creates a host for communicating to peers.
-
-ENet will strategically drop packets on specific sides of a connection between hosts
-to ensure the host's bandwidth is not overwhelmed.  The bandwidth parameters also determine
-the window size of a connection which limits the amount of reliable packets that may be in transit
-at any given time.
-
 **Result:** the host on success and NULL on failure
 
 **Call shape [`enet_host_create`](../net.lm2#L9162):**
@@ -564,6 +559,16 @@ at any given time.
 ```lm2
 net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+ENet will strategically drop packets on specific sides of a connection between hosts
+to ensure the host's bandwidth is not overwhelmed.  The bandwidth parameters also determine
+the window size of a connection which limits the amount of reliable packets that may be in transit
+at any given time.
+
+</details>
 
 **C implementation:** [host.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-29)
 
@@ -575,6 +580,8 @@ Source: [host.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 <a id="method-capi_f2a35b058b676fe3"></a>
 ## `enet_host_destroy`
 
+Destroys the host and all resources associated with it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -584,8 +591,6 @@ Source: [host.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 ```c
 ENET_API void enet_host_destroy ( ENetHost * )
 ```
-
-Destroys the host and all resources associated with it.
 
 **Native result:** `void`.
 
@@ -605,6 +610,8 @@ Source: [host.c:137](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_176ee1420728e47a"></a>
 ## `enet_host_flush`
 
+Sends any queued packets on the host specified to its designated peers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -615,10 +622,6 @@ Source: [host.c:137](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ENET_API void enet_host_flush ( ENetHost * )
 ```
 
-Sends any queued packets on the host specified to its designated peers.
-
-this function need only be used in circumstances where one wishes to send queued packets earlier than in a call to enet_host_service().
-
 **Native result:** `void`.
 
 **Call shape [`enet_host_flush`](../net.lm2#L9269):**
@@ -626,6 +629,13 @@ this function need only be used in circumstances where one wishes to send queued
 ```lm2
 net\enet\enet_host_flush(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+this function need only be used in circumstances where one wishes to send queued packets earlier than in a call to enet_host_service().
+
+</details>
 
 **C implementation:** [protocol.c:1752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1752)
 
@@ -695,6 +705,8 @@ Source: [enet.h:579](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_3153064a9e075cfd"></a>
 ## `enet_host_service`
 
+Waits for events on the host specified and shuttles packets between the host and its peers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -709,10 +721,6 @@ Source: [enet.h:579](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ENET_API int enet_host_service ( ENetHost * , ENetEvent * , enet_uint32 )
 ```
 
-Waits for events on the host specified and shuttles packets between the host and its peers.
-
-enet_host_service should be called fairly regularly for adequate performance
-
 **Result:** > 0 if an event occurred within the specified time limit
 0 if no event occurred
 < 0 on failure
@@ -722,6 +730,13 @@ enet_host_service should be called fairly regularly for adequate performance
 ```lm2
 net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+enet_host_service should be called fairly regularly for adequate performance
+
+</details>
 
 **C implementation:** [protocol.c:1794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1794)
 
@@ -733,6 +748,8 @@ Source: [protocol.c:1780](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a
 <a id="method-capi_0999b4a7787886f9"></a>
 ## `enet_initialize`
 
+Initializes ENet globally. Must be called prior to using any functions in ENet.
+
 ### Arguments
 
 No arguments.
@@ -742,8 +759,6 @@ No arguments.
 ```c
 ENET_API int enet_initialize ( void )
 ```
-
-Initializes ENet globally. Must be called prior to using any functions in ENet.
 
 **Result:** 0 on success, < 0 on failure
 
@@ -763,6 +778,8 @@ Source: [enet.h:454](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_f2b4f130166b8ba7"></a>
 ## `enet_initialize_with_callbacks`
 
+Initializes ENet globally and supplies user-overridden callbacks. Must be called prior to using any functions in ENet. Do not use enet_initialize() if you use this variant. Make sure the ENetCallbacks structure is zeroed out so that any additional callbacks added in future versions will be properly ignored.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -775,8 +792,6 @@ Source: [enet.h:454](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API int enet_initialize_with_callbacks ( ENetVersion version , const ENetCallbacks * inits )
 ```
-
-Initializes ENet globally and supplies user-overridden callbacks. Must be called prior to using any functions in ENet. Do not use enet_initialize() if you use this variant. Make sure the ENetCallbacks structure is zeroed out so that any additional callbacks added in future versions will be properly ignored.
 
 **Result:** 0 on success, < 0 on failure
 
@@ -796,6 +811,8 @@ Source: [enet.h:461](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_e9f8f3732a9cfb93"></a>
 ## `enet_linked_version`
 
+Gives the linked version of the ENet library.
+
 ### Arguments
 
 No arguments.
@@ -805,8 +822,6 @@ No arguments.
 ```c
 ENET_API ENetVersion enet_linked_version ( void )
 ```
-
-Gives the linked version of the ENet library.
 
 **Result:** the version number
 
@@ -1021,6 +1036,8 @@ Source: [callbacks.h:17](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2
 <a id="method-capi_fb15a872bee1a47c"></a>
 ## `enet_packet_create`
 
+Creates a packet that may be sent to a peer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1034,8 +1051,6 @@ Source: [callbacks.h:17](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2
 ```c
 ENET_API ENetPacket * enet_packet_create ( const void * , size_t , enet_uint32 )
 ```
-
-Creates a packet that may be sent to a peer.
 
 **Result:** the packet on success, NULL on failure
 
@@ -1055,6 +1070,8 @@ Source: [packet.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 <a id="method-capi_bc4f91bd7cb1a65d"></a>
 ## `enet_packet_destroy`
 
+Destroys the packet and deallocates its data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1064,8 +1081,6 @@ Source: [packet.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 ```c
 ENET_API void enet_packet_destroy ( ENetPacket * )
 ```
-
-Destroys the packet and deallocates its data.
 
 **Native result:** `void`.
 
@@ -1085,6 +1100,8 @@ Source: [packet.c:53](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 <a id="method-capi_f5b2ccadcaf39144"></a>
 ## `enet_packet_resize`
 
+Attempts to resize the data in the packet to length specified in the dataLength parameter
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1097,8 +1114,6 @@ Source: [packet.c:53](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 ```c
 ENET_API int enet_packet_resize ( ENetPacket * , size_t )
 ```
-
-Attempts to resize the data in the packet to length specified in the dataLength parameter
 
 **Result:** 0 on success, < 0 on failure
 
@@ -1130,6 +1145,8 @@ Source: [packet.c:70](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 <a id="method-capi_c325e5a3b04d492e"></a>
 ## `enet_peer_disconnect`
 
+Request a disconnection from a peer. An ENET_EVENT_DISCONNECT event will be generated by enet_host_service() once the disconnection is complete.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1140,8 +1157,6 @@ Source: [packet.c:70](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030
 ```c
 ENET_API void enet_peer_disconnect ( ENetPeer * , enet_uint32 )
 ```
-
-Request a disconnection from a peer. An ENET_EVENT_DISCONNECT event will be generated by enet_host_service() once the disconnection is complete.
 
 **Native result:** `void`.
 
@@ -1161,6 +1176,8 @@ Source: [peer.c:531](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_1950d17151ecb8c9"></a>
 ## `enet_peer_disconnect_later`
 
+Request a disconnection from a peer, but only after all queued outgoing packets are sent. An ENET_EVENT_DISCONNECT event will be generated by enet_host_service() once the disconnection is complete.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1171,8 +1188,6 @@ Source: [peer.c:531](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API void enet_peer_disconnect_later ( ENetPeer * , enet_uint32 )
 ```
-
-Request a disconnection from a peer, but only after all queued outgoing packets are sent. An ENET_EVENT_DISCONNECT event will be generated by enet_host_service() once the disconnection is complete.
 
 **Native result:** `void`.
 
@@ -1192,6 +1207,8 @@ Source: [peer.c:585](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_6060085453caaf07"></a>
 ## `enet_peer_disconnect_now`
 
+Force an immediate disconnection from a peer. No ENET_EVENT_DISCONNECT event will be generated. The foreign peer is not guaranteed to receive the disconnect notification, and is reset immediately upon return from this function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1202,8 +1219,6 @@ Source: [peer.c:585](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API void enet_peer_disconnect_now ( ENetPeer * , enet_uint32 )
 ```
-
-Force an immediate disconnection from a peer. No ENET_EVENT_DISCONNECT event will be generated. The foreign peer is not guaranteed to receive the disconnect notification, and is reset immediately upon return from this function.
 
 **Native result:** `void`.
 
@@ -1369,6 +1384,8 @@ Source: [enet.h:602](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_5c9e4bc633700f75"></a>
 ## `enet_peer_ping`
 
+Sends a ping request to a peer. ping requests factor into the mean round trip time as designated by the roundTripTime field in the ENetPeer structure. ENet automatically pings all connected peers at regular intervals, however, this function may be called to ensure more frequent ping requests.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1378,8 +1395,6 @@ Source: [enet.h:602](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API void enet_peer_ping ( ENetPeer * )
 ```
-
-Sends a ping request to a peer. ping requests factor into the mean round trip time as designated by the roundTripTime field in the ENetPeer structure. ENet automatically pings all connected peers at regular intervals, however, this function may be called to ensure more frequent ping requests.
 
 **Native result:** `void`.
 
@@ -1399,6 +1414,8 @@ Source: [peer.c:438](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_3c4113e5ab3f07b0"></a>
 ## `enet_peer_ping_interval`
 
+Sets the interval at which pings will be sent to a peer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1410,12 +1427,6 @@ Source: [peer.c:438](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ENET_API void enet_peer_ping_interval ( ENetPeer * , enet_uint32 )
 ```
 
-Sets the interval at which pings will be sent to a peer.
-
-Pings are used both to monitor the liveness of the connection and also to dynamically
-adjust the throttle during periods of low traffic so that the throttle has reasonable
-responsiveness during traffic spikes.
-
 **Native result:** `void`.
 
 **Call shape [`enet_peer_ping_interval`](../net.lm2#L8936):**
@@ -1423,6 +1434,15 @@ responsiveness during traffic spikes.
 ```lm2
 net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Pings are used both to monitor the liveness of the connection and also to dynamically
+adjust the throttle during periods of low traffic so that the throttle has reasonable
+responsiveness during traffic spikes.
+
+</details>
 
 **C implementation:** [peer.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-469)
 
@@ -1535,6 +1555,8 @@ Source: [enet.h:596](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_289a493a5e43989a"></a>
 ## `enet_peer_receive`
 
+Attempts to dequeue any incoming queued packet.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1547,8 +1569,6 @@ Source: [enet.h:596](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API ENetPacket * enet_peer_receive ( ENetPeer * , enet_uint8 * channelID )
 ```
-
-Attempts to dequeue any incoming queued packet.
 
 **Result:** a pointer to the packet, or NULL if there are no available incoming queued packets
 
@@ -1580,6 +1600,8 @@ Source: [peer.c:224](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_00573c214da3068a"></a>
 ## `enet_peer_reset`
 
+Forcefully disconnects a peer. The foreign host represented by the peer is not notified of the disconnection and will timeout on its connection to the local host.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1589,8 +1611,6 @@ Source: [peer.c:224](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API void enet_peer_reset ( ENetPeer * )
 ```
-
-Forcefully disconnects a peer. The foreign host represented by the peer is not notified of the disconnection and will timeout on its connection to the local host.
 
 **Native result:** `void`.
 
@@ -1638,6 +1658,8 @@ Source: [enet.h:593](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_f0b12ca441a9b669"></a>
 ## `enet_peer_send`
 
+Queues a packet to be sent.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1652,14 +1674,6 @@ Source: [enet.h:593](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ENET_API int enet_peer_send ( ENetPeer * , enet_uint8 , ENetPacket * )
 ```
 
-Queues a packet to be sent.
-
-On success, ENet will assume ownership of the packet, and so enet_packet_destroy
-should not be called on it thereafter. On failure, the caller still must destroy
-the packet on its own as ENet has not queued the packet. The caller can also
-check the packet's referenceCount field after sending to check if ENet queued
-the packet and thus incremented the referenceCount.
-
 **Result:** 0 on success
 < 0 on failure
 
@@ -1668,6 +1682,17 @@ the packet and thus incremented the referenceCount.
 ```lm2
 net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+On success, ENet will assume ownership of the packet, and so enet_packet_destroy
+should not be called on it thereafter. On failure, the caller still must destroy
+the packet on its own as ENet has not queued the packet. The caller can also
+check the packet's referenceCount field after sending to check if ENet queued
+the packet and thus incremented the referenceCount.
+
+</details>
 
 **C implementation:** [peer.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-107)
 
@@ -1739,6 +1764,8 @@ Source: [enet.h:592](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_d8eaace214de8a19"></a>
 ## `enet_peer_throttle_configure`
 
+Configures throttle parameter for a peer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1752,30 +1779,6 @@ Source: [enet.h:592](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ENET_API void enet_peer_throttle_configure ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
 ```
 
-Configures throttle parameter for a peer.
-
-Unreliable packets are dropped by ENet in response to the varying conditions
-of the Internet connection to the peer.  The throttle represents a probability
-that an unreliable packet should not be dropped and thus sent by ENet to the peer.
-The lowest mean round trip time from the sending of a reliable packet to the
-receipt of its acknowledgement is measured over an amount of time specified by
-the interval parameter in milliseconds.  If a measured round trip time happens to
-be significantly less than the mean round trip time measured over the interval,
-then the throttle probability is increased to allow more traffic by an amount
-specified in the acceleration parameter, which is a ratio to the ENET_PEER_PACKET_THROTTLE_SCALE
-constant.  If a measured round trip time happens to be significantly greater than
-the mean round trip time measured over the interval, then the throttle probability
-is decreased to limit traffic by an amount specified in the deceleration parameter, which
-is a ratio to the ENET_PEER_PACKET_THROTTLE_SCALE constant.  When the throttle has
-a value of ENET_PEER_PACKET_THROTTLE_SCALE, no unreliable packets are dropped by
-ENet, and so 100% of all unreliable packets will be sent.  When the throttle has a
-value of 0, all unreliable packets are dropped by ENet, and so 0% of all unreliable
-packets will be sent.  Intermediate values for the throttle represent intermediate
-probabilities between 0% and 100% of unreliable packets being sent.  The bandwidth
-limits of the local and foreign hosts are taken into account to determine a
-sensible limit for the throttle probability above which it should not raise even in
-the best of conditions.
-
 **Native result:** `void`.
 
 **Call shape [`enet_peer_throttle_configure`](../net.lm2#L8953):**
@@ -1783,6 +1786,38 @@ the best of conditions.
 ```lm2
 net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Unreliable packets are dropped by ENet in response to the varying conditions
+of the Internet connection to the peer. The throttle represents a probability
+that an unreliable packet should not be dropped and thus sent by ENet to the peer. The lowest mean round trip time from the sending of a reliable packet to the
+receipt of its acknowledgement is measured over an amount of time specified by
+the interval parameter in milliseconds.
+
+If a measured round trip time happens to
+be significantly less than the mean round trip time measured over the interval,
+then the throttle probability is increased to allow more traffic by an amount
+specified in the acceleration parameter, which is a ratio to the ENET_PEER_PACKET_THROTTLE_SCALE
+constant.
+
+If a measured round trip time happens to be significantly greater than
+the mean round trip time measured over the interval, then the throttle probability
+is decreased to limit traffic by an amount specified in the deceleration parameter, which
+is a ratio to the ENET_PEER_PACKET_THROTTLE_SCALE constant. When the throttle has
+a value of ENET_PEER_PACKET_THROTTLE_SCALE, no unreliable packets are dropped by
+ENet, and so 100% of all unreliable packets will be sent. When the throttle has a
+value of 0, all unreliable packets are dropped by ENet, and so 0% of all unreliable
+packets will be sent.
+
+Intermediate values for the throttle represent intermediate
+probabilities between 0% and 100% of unreliable packets being sent. The bandwidth
+limits of the local and foreign hosts are taken into account to determine a
+sensible limit for the throttle probability above which it should not raise even in
+the best of conditions.
+
+</details>
 
 **C implementation:** [peer.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-43)
 
@@ -1793,6 +1828,8 @@ Source: [peer.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 
 <a id="method-capi_dab361d10782627b"></a>
 ## `enet_peer_timeout`
+
+Sets the timeout parameters for a peer.
 
 ### Arguments
 
@@ -1807,7 +1844,16 @@ Source: [peer.c:13](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030cc
 ENET_API void enet_peer_timeout ( ENetPeer * , enet_uint32 , enet_uint32 , enet_uint32 )
 ```
 
-Sets the timeout parameters for a peer.
+**Native result:** `void`.
+
+**Call shape [`enet_peer_timeout`](../net.lm2#L8962):**
+
+```lm2
+net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The timeout parameter control how and when a peer will timeout from a failure to acknowledge
 reliable traffic. Timeout values use an exponential backoff mechanism, where if a reliable
@@ -1818,13 +1864,7 @@ period, the peer will be disconnected. Alternatively, if reliable packets have b
 but not acknowledged for a certain maximum time period, the peer will be disconnected regardless
 of the current timeout limit value.
 
-**Native result:** `void`.
-
-**Call shape [`enet_peer_timeout`](../net.lm2#L8962):**
-
-```lm2
-net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
-```
+</details>
 
 **C implementation:** [peer.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-492)
 
@@ -2442,6 +2482,8 @@ Source: [enet.h:512](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_ba04ff619bdb43b3"></a>
 ## `enet_time_get`
 
+Returns the wall-time in milliseconds. Its initial value is unspecified unless otherwise set.
+
 ### Arguments
 
 No arguments.
@@ -2451,8 +2493,6 @@ No arguments.
 ```c
 ENET_API enet_uint32 enet_time_get ( void )
 ```
-
-Returns the wall-time in milliseconds. Its initial value is unspecified unless otherwise set.
 
 **Native result:** `enet_uint32`.
 
@@ -2486,6 +2526,8 @@ Source: [enet.h:486](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 <a id="method-capi_c7933224b6c69530"></a>
 ## `enet_time_set`
 
+Sets the current wall-time in milliseconds.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2495,8 +2537,6 @@ Source: [enet.h:486](https://github.com/lsalzman/enet/blob/2662c0de09e36f2a2030c
 ```c
 ENET_API void enet_time_set ( enet_uint32 )
 ```
-
-Sets the current wall-time in milliseconds.
 
 **Native result:** `void`.
 

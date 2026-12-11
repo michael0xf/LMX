@@ -32,6 +32,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_17cca74c4d6d4e21"></a>
 ## `hubbub_error_to_string`
 
+Convert a hubbub error value to a string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -44,10 +46,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 const char * hubbub_error_to_string ( hubbub_error error )
 ```
 
-Convert a hubbub error value to a string
-
-Convert a hubbub error code to a string
-
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
 **Call shape [`hubbub_error_to_string`](../document.lm2#L62168):**
@@ -55,6 +53,13 @@ Convert a hubbub error code to a string
 ```lm2
 document\html\libhubbub\hubbub_error_to_string(input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convert a hubbub error code to a string
+
+</details>
 
 **C implementation:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
@@ -65,6 +70,8 @@ Source: [errors.c:12](https://github.com/netsurf-browser/libhubbub/blob/68989e60
 
 <a id="method-capi_4cd886a8d69706ad"></a>
 ## `hubbub_parser_completed`
+
+Inform the parser that the last chunk of data has been parsed
 
 ### Arguments
 
@@ -77,8 +84,6 @@ Source: [errors.c:12](https://github.com/netsurf-browser/libhubbub/blob/68989e60
 ```c
 hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
 ```
-
-Inform the parser that the last chunk of data has been parsed
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
@@ -98,6 +103,8 @@ Source: [parser.c:273](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 <a id="method-capi_86a323297ca71ae4"></a>
 ## `hubbub_parser_create`
 
+Create a hubbub parser
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -111,8 +118,6 @@ Source: [parser.c:273](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 ```c
 hubbub_error hubbub_parser_create ( const char * enc , bool fix_enc , hubbub_parser * * parser )
 ```
-
-Create a hubbub parser
 
 **Result:** HUBBUB_OK on success,
 HUBBUB_BADPARM on bad parameters,
@@ -135,6 +140,8 @@ Source: [parser.c:30](https://github.com/netsurf-browser/libhubbub/blob/68989e60
 <a id="method-capi_8d1840bcbefef2a3"></a>
 ## `hubbub_parser_destroy`
 
+Destroy a hubbub parser
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -146,8 +153,6 @@ Source: [parser.c:30](https://github.com/netsurf-browser/libhubbub/blob/68989e60
 ```c
 hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
 ```
-
-Destroy a hubbub parser
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
@@ -182,6 +187,8 @@ Source: [parser.c:96](https://github.com/netsurf-browser/libhubbub/blob/68989e60
 <a id="method-capi_08a5921e4bfab31c"></a>
 ## `hubbub_parser_insert_chunk`
 
+Insert a chunk of data into a hubbub parser input stream
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -196,7 +203,16 @@ Source: [parser.c:96](https://github.com/netsurf-browser/libhubbub/blob/68989e60
 hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )
 ```
 
-Insert a chunk of data into a hubbub parser input stream
+**Result:** HUBBUB_OK on success, appropriate error otherwise
+
+**Call shape [`hubbub_parser_insert_chunk`](../document.lm2#L62231):**
+
+```lm2
+document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This data is encoded in the input charset
 
@@ -210,13 +226,7 @@ Inserts the given data into the input stream ready for parsing but
 does not cause any additional processing of the input. This is
 useful to allow hubbub callbacks to add computed data to the input.
 
-**Result:** HUBBUB_OK on success, appropriate error otherwise
-
-**Call shape [`hubbub_parser_insert_chunk`](../document.lm2#L62231):**
-
-```lm2
-document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
-```
+</details>
 
 **C implementation:** [parser.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-218)
 
@@ -227,6 +237,8 @@ Source: [parser.c:206](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 
 <a id="method-capi_23415260c32947c8"></a>
 ## `hubbub_parser_parse_chunk`
+
+This data is encoded in the input charset
 
 ### Arguments
 
@@ -242,10 +254,6 @@ Source: [parser.c:206](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t * data , size_t len )
 ```
 
-This data is encoded in the input charset
-
-Pass a chunk of data to a hubbub parser for parsing
-
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 
 **Call shape [`hubbub_parser_parse_chunk`](../document.lm2#L62240):**
@@ -253,6 +261,13 @@ Pass a chunk of data to a hubbub parser for parsing
 ```lm2
 document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Pass a chunk of data to a hubbub parser for parsing
+
+</details>
 
 **C implementation:** [parser.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-235)
 
@@ -263,6 +278,8 @@ Source: [parser.c:227](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 
 <a id="method-capi_e2784a553a9c62f1"></a>
 ## `hubbub_parser_read_charset`
+
+Read the document charset
 
 ### Arguments
 
@@ -276,8 +293,6 @@ Source: [parser.c:227](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 ```c
 const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charset_source * source )
 ```
-
-Read the document charset
 
 **Result:** Pointer to charset name (constant; do not free), or NULL if unknown
 
@@ -297,6 +312,8 @@ Source: [parser.c:298](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 <a id="method-capi_53e6c2b008cdd53d"></a>
 ## `hubbub_parser_setopt`
 
+Configure a hubbub parser
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -310,8 +327,6 @@ Source: [parser.c:298](https://github.com/netsurf-browser/libhubbub/blob/68989e6
 ```c
 hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_opttype type , hubbub_parser_optparams * params )
 ```
-
-Configure a hubbub parser
 
 **Result:** HUBBUB_OK on success, appropriate error otherwise
 

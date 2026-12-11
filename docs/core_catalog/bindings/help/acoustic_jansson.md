@@ -77,6 +77,8 @@ Source: [jansson.h:419](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_6219d15ac036be8f"></a>
 ## `jansson_version_str`
 
+runtime version checking
+
 ### Arguments
 
 No arguments.
@@ -86,8 +88,6 @@ No arguments.
 ```c
 const char * jansson_version_str ( void )
 ```
-
-runtime version checking
 
 **Native result:** `const char *`.
 
@@ -107,6 +107,8 @@ Source: [jansson.h:416](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_93fa6a62ecd0e15c"></a>
 ## `json_array`
 
+array **
+
 ### Arguments
 
 No arguments.
@@ -116,8 +118,6 @@ No arguments.
 ```c
 json_t * json_array ( void )
 ```
-
-array **
 
 **Native result:** `json_t *`.
 
@@ -492,6 +492,8 @@ Source: [jansson.h:289](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_7f90e103d223f411"></a>
 ## `json_copy`
 
+copying
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -504,10 +506,6 @@ Source: [jansson.h:289](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 json_t * json_copy ( json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )
 ```
 
-copying
-
-copying **
-
 **Native result:** `json_t *`.
 
 **Call shape [`json_copy`](../document.lm2#L65783):**
@@ -515,6 +513,13 @@ copying **
 ```lm2
 document\json\jansson\copy(input_value)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+copying **
+
+</details>
 
 **C implementation:** [value.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1058)
 
@@ -612,6 +617,8 @@ Source: [jansson.h:354](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_67f111ced3c6be18"></a>
 ## `json_delete`
 
+do not call json_delete directly
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -622,10 +629,6 @@ Source: [jansson.h:354](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 void json_delete ( json_t * json )
 ```
 
-do not call json_delete directly
-
-deletion **
-
 **Native result:** `void`.
 
 **Call shape [`json_delete`](../document.lm2#L65708):**
@@ -633,6 +636,13 @@ deletion **
 ```lm2
 document\json\jansson\delete(input_json)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+deletion **
+
+</details>
 
 **C implementation:** [value.c:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-993)
 
@@ -837,6 +847,8 @@ Source: [jansson.h:394](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_c0c2021a34cf995c"></a>
 ## `json_equal`
 
+equality
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -850,10 +862,6 @@ Source: [jansson.h:394](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 int json_equal ( const json_t * value1 , const json_t * value2 )
 ```
 
-equality
-
-equality **
-
 **Native result:** `int`.
 
 **Call shape [`json_equal`](../document.lm2#L65638):**
@@ -861,6 +869,13 @@ equality **
 ```lm2
 document\json\jansson\equal(input_value1 input_value2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+equality **
+
+</details>
 
 **C implementation:** [value.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1022)
 
@@ -1019,6 +1034,8 @@ Source: [jansson.h:122](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_a7cffc64e44397ab"></a>
 ## `json_integer`
 
+integer **
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1030,8 +1047,6 @@ Source: [jansson.h:122](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 ```c
 json_t * json_integer ( json_int_t value )
 ```
-
-integer **
 
 **Native result:** `json_t *`.
 
@@ -1334,6 +1349,8 @@ Source: [jansson.h:106](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_d3554a9c0c990f82"></a>
 ## `json_number_value`
 
+number **
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1345,8 +1362,6 @@ Source: [jansson.h:106](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 ```c
 double json_number_value ( const json_t * json )
 ```
-
-number **
 
 **Native result:** `double`.
 
@@ -1366,6 +1381,8 @@ Source: [value.c:963](https://github.com/akheron/jansson/blob/dbb5fb3636e155fccf
 <a id="method-capi_df3b87cba35b0d34"></a>
 ## `json_object`
 
+construction, destruction, reference counting
+
 ### Arguments
 
 No arguments.
@@ -1375,8 +1392,6 @@ No arguments.
 ```c
 json_t * json_object ( void )
 ```
-
-construction, destruction, reference counting
 
 **Native result:** `json_t *`.
 
@@ -1828,6 +1843,8 @@ Source: [jansson.h:207](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_907532dff4e6022c"></a>
 ## `json_object_seed`
 
+getters, setters, manipulation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1837,10 +1854,6 @@ Source: [jansson.h:207](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 ```c
 void json_object_seed ( size_t seed )
 ```
-
-getters, setters, manipulation
-
-Fall back to a thread-unsafe version
 
 **Native result:** `void`.
 
@@ -1862,6 +1875,13 @@ if: hasItem
 ```
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Fall back to a thread-unsafe version
+
+</details>
 
 **C implementation — source variants:** [hashtable_seed.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-199) · [hashtable_seed.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-220) · [hashtable_seed.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-247) · [hashtable_seed.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fhashtable_seed.c&lang=en#line-267)
 
@@ -2392,6 +2412,8 @@ Source: [jansson.h:204](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_e79c0d07a7e298e0"></a>
 ## `json_pack`
 
+pack, unpack
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2406,8 +2428,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 ```c
 json_t * json_pack ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result ) )
 ```
-
-pack, unpack
 
 **Native result:** `json_t *`.
 
@@ -2454,6 +2474,8 @@ Source: [jansson.h:327](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_e4e86c2173006d3f"></a>
 ## `json_real`
 
+real **
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2465,8 +2487,6 @@ Source: [jansson.h:327](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 ```c
 json_t * json_real ( double value )
 ```
-
-real **
 
 **Native result:** `json_t *`.
 
@@ -2606,6 +2626,8 @@ Source: [jansson.h:411](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_f40f7612785b2f6b"></a>
 ## `json_sprintf`
 
+sprintf
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2620,8 +2642,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 ```c
 json_t * json_sprintf ( const char * fmt , ... ) JANSSON_ATTRS ( ( warn_unused_result , format ( printf , 1 , 2 ) ) )
 ```
-
-sprintf
 
 **Native result:** `json_t *`.
 
@@ -2945,6 +2965,8 @@ Source: [jansson.h:100](https://github.com/akheron/jansson/blob/dbb5fb3636e155fc
 <a id="method-capi_6226aa7f87b4e3c0"></a>
 ## `json_true`
 
+simple values **
+
 ### Arguments
 
 No arguments.
@@ -2954,8 +2976,6 @@ No arguments.
 ```c
 json_t * json_true ( void )
 ```
-
-simple values **
 
 **Native result:** `json_t *`.
 

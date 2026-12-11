@@ -41,6 +41,17 @@
   image\gpu\sdl\InsertGPUDebugLabel(input_command_buffer input_text)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Полезно для отладки.
+
+  В Direct3D 12 для использования SDL_InsertGPUDebugLabel требуется, чтобы WinPixEventRuntime.dll находился в вашем PATH или в том же каталоге, что и ваш исполняемый файл. См. [здесь](https://devblogs.microsoft.com/pix/winpixeventruntime/) инструкции о том, как его получить.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1475)
 
   Источник: [SDL_gpu.h:2984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2984) · [SDL_gpu.h:3000](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3000)
@@ -72,6 +83,17 @@
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В Direct3D 12 для использования SDL_PopGPUDebugGroup требуется, чтобы WinPixEventRuntime.dll находился в вашем PATH или в том же каталоге, что и ваш исполняемый файл. См. [здесь](https://devblogs.microsoft.com/pix/winpixeventruntime/) инструкции о том, как его получить.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PushGPUDebugGroup
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1519)
 
   Источник: [SDL_gpu.h:3034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3034) · [SDL_gpu.h:3048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3048)
@@ -89,6 +111,23 @@
   ```lm2
   image\gpu\sdl\PushGPUDebugGroup(input_command_buffer input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используется для обозначения групп вызовов при просмотре потока вызовов command buffer в инструменте отладки графики.
+
+  Каждый вызов SDL_PushGPUDebugGroup должен иметь соответствующий вызов SDL_PopGPUDebugGroup.
+
+  В Direct3D 12 для использования SDL_PushGPUDebugGroup требуется, чтобы WinPixEventRuntime.dll находился в вашем PATH или в том же каталоге, что и ваш исполняемый файл. См. [здесь](https://devblogs.microsoft.com/pix/winpixeventruntime/) инструкции о том, как его получить.
+
+  На некоторых бэкэндах (например, Metal) нажатие группы отладки во время прохода рендеринга/блитирования/вычисления создаст группу, область действия которой ограничена собственным проходом, а не командным buffer. Для достижения наилучших результатов, если вы отправляете группу отладки во время прохода, всегда добавляйте ее в одном и том же проходе.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_PopGPUDebugGroup
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1497)
 
@@ -477,6 +516,34 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function преобразует текстовую строку в SDL_Renderer. Обратите внимание, что это удобная function для отладки с серьезными ограничениями, которая не предназначена для использования в производственных приложениях и играх.
+
+  Среди этих ограничений:
+
+  - Он принимает строки UTF-8 , но отображает только символы ASCII.
+  - Имеет одинарный крошечный размер (8х8 пикселей). Вы можете использовать логическое представление или SDL_SetRenderScale(), чтобы настроить его.
+  - Он использует простой, жестко закодированный растровый шрифт. Он не позволяет выбирать разные шрифты и не поддерживает truetype для правильного масштабирования.
+  - Он не выполняет перенос слов и не рассматривает символы новой строки как разрыв строки. Если текст выходит из окна, он исчез.
+
+  Для серьезного рендеринга текста есть несколько хороших вариантов, например SDL_ttf, stb_truetype,  или другие внешние библиотеки.
+
+  При первом использовании это создаст внутреннюю texture для рендеринга глифов.
+  Эта texture будет жить до тех пор, пока рендерер не будет уничтожен.
+
+  Текст рисуется цветом, заданным SDL_SetRenderDrawColor().
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderDebugTextFormat
+  са: SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE
+
+  </details>
+
   **Реализация C:** [SDL_render.c:6010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-6010)
 
   Источник: [SDL_render.h:2817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2817) · [SDL_render.h:2856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2856)
@@ -492,6 +559,25 @@
   **Результат:** true при успехе или false при ошибке; подробности ошибки можно получить вызовом SDL_GetError().
 
   **Форма вызова `SDL_RenderDebugTextFormat`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function будет отображать string format в стиле printf() для средства визуализации.
+  Обратите внимание, что это удобная function для отладки с серьезными ограничениями, и она не предназначена для использования в производственных приложениях и играх.
+
+  Полный список ограничений и другую полезную информацию см. в SDL_RenderDebugText.
+
+  ... дополнительные parameter, соответствующие token % в string `fmt`, если таковые имеются.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RenderDebugText
+  са: SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE
+
+  </details>
 
   **Реализация C:** [SDL_render.c:6039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-6039)
 
@@ -781,6 +867,13 @@
   image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  saudio_setup(&(saudio_desc){ .logger = { .func = slog_func } });
+
+  </details>
+
   **Реализация в заголовке:** [sokol_log.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=ru#line-252)
 
   Источник: [sokol_log.h:124](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_log.h#L124) · [sokol_log.h:134](https://github.com/floooh/sokol/blob/09558a10085705e664eed01bdaf0a6cdadd960dd/sokol_log.h#L134)
@@ -811,6 +904,20 @@
   ```lm2
   image\gpu\sdl\GetGPUDriver(input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Драйверы GPU представлены в том порядке, в котором они обычно проверяются при инициализации.
+
+  Имена драйверов представляют собой простые идентификаторы с низким ASCII, например "vulkan",
+  "metal"  или "direct3d12". Они никогда не содержат символов Юникода и не являются именами собственными.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumGPUDrivers
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-768)
 
@@ -844,6 +951,15 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetGPUDriver
+
+  </details>
+
   **Реализация C:** [SDL_gpu.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-759)
 
   Источник: [SDL_gpu.h:2437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2437) · [SDL_gpu.h:2446](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2446)
@@ -864,6 +980,22 @@
   image\gpu\sdl\GetNumRenderDrivers()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Драйвер рендеринга — это набор кода, который обрабатывает рендеринг и управление texture на конкретном дисплее. Обычно есть только один, но у некоторых драйверов может быть несколько с разными возможностями.
+
+  Их может не быть, если SDL был скомпилирован без поддержки рендеринга.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateRenderer
+  са: SDL_GetRenderDriver
+
+  </details>
+
   **Реализация C:** [SDL_render.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-892)
 
   Источник: [SDL_render.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L174) · [SDL_render.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L192)
@@ -883,6 +1015,22 @@
   ```lm2
   image\gpu\sdl\GetRenderDriver(input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Список драйверов рендеринга приведен в том порядке, в котором они обычно инициализируются по умолчанию; драйверы, которые кажется разумнее выбрать первыми (насколько считают разработчики SDL), находятся в списке раньше.
+
+  Имена драйверов представляют собой простые идентификаторы с низким ASCII, например "opengl",
+  "direct3d12"  или "metal". Они никогда не содержат символов Юникода и не являются именами собственными.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetNumRenderDrivers
+
+  </details>
 
   **Реализация C:** [SDL_render.c:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=ru#line-901)
 
@@ -1007,6 +1155,21 @@
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вместо этой function следует использовать SDL_PROP_GPU_BUFFER_CREATE_NAME_STRING с SDL_CreateGPUBuffer, чтобы избежать проблем с thread-safe.
+
+  Именование отладки
+
+  thread-safe: эта function не является thread-safe, вы должны убедиться, что buffer не используется одновременно каким-либо другим thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateGPUBuffer
+
+  </details>
 
   **Реализация C:** [SDL_gpu.c:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=ru#line-1433)
 

@@ -154,6 +154,8 @@ Source: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb
 <a id="method-capi_6e5e534ece637e10"></a>
 ## `xtprint`
 
+Prints an array of floats. Useful for printing predictions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -164,8 +166,6 @@ Source: [Tinn.h:28](https://github.com/glouw/tinn/blob/815225a8f11c7aff2f3d008cb
 ```c
 void xtprint ( const float * arr , const int size )
 ```
-
-Prints an array of floats. Useful for printing predictions.
 
 **Native result:** `void`.
 

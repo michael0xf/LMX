@@ -45,6 +45,16 @@ Contexts hold decoder settings and working storage. The same source collection a
   image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  reflect is tested as 0 or non-zero
+  peak_time is clamped to 0..1
+  half_height is not clamped
+  zero_wait is clamped to 0..1
+
+  </details>
+
   **Implementation in header:** [stb_hexwave.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-287)
 
   Source: [stb_hexwave.h:242](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L242) · [stb_hexwave.h:249](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_hexwave.h#L249)
@@ -98,6 +108,13 @@ Contexts hold decoder settings and working storage. The same source collection a
   ```lm2
   image\stb\hexwave_shutdown(input_user_buffer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  width can be larger than 64 if you define STB_HEXWAVE_MAX_BLEP_LENGTH to a larger value
+
+  </details>
 
   **Implementation in header:** [stb_hexwave.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-546)
 
@@ -440,6 +457,13 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   image\libwebp\WebPMalloc(input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public API functions.
+
+  </details>
+
   **C implementation:** [utils.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Futils%2Futils.c&lang=en#line-226)
 
   Source: [utils.c:224](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/utils/utils.c#L224) · [types.h:81](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/types.h#L81)
@@ -457,6 +481,13 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   ```lm2
   image\libnsbmp\bmp_finalise(input_bmp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported interface documented in libnsbmp.h
+
+  </details>
 
   **C implementation:** [libnsbmp.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1378)
 
@@ -507,6 +538,13 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   ```lm2
   image\libnsbmp\ico_finalise(input_ico)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported interface documented in libnsbmp.h
+
+  </details>
 
   **C implementation:** [libnsbmp.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1390)
 
@@ -768,6 +806,13 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   image\libnsbmp\bmp_create(input_bmp input_callbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported interface documented in libnsbmp.h
+
+  </details>
+
   **C implementation:** [libnsbmp.c:1215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1215)
 
   Source: [libnsbmp.c:1213](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/src/libnsbmp.c#L1213) · [libnsbmp.h:142](https://github.com/netsurf-browser/libnsbmp/blob/3406e7e0bfb5a8edc73af1cd4ae39553907514fb/include/libnsbmp.h#L142)
@@ -787,6 +832,13 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   ```lm2
   image\libnsbmp\ico_collection_create(input_ico input_callbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported interface documented in libnsbmp.h
+
+  </details>
 
   **C implementation:** [libnsbmp.c:1227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1227)
 
@@ -1526,6 +1578,16 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   image\stb\stb_c_lexer_get_token(input_lexer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note, if input_stream_end is NULL, then the input string must be NUL-terminated,
+  and it is legal to use STB_C_LEX_USE_STDLIB to parse numbers. If you want to use
+  non-NULL input_stream_end, STB_C_LEX_USE_STDLIB must be set to N, otherwise the
+  library will just return parse errors.
+
+  </details>
+
   **Implementation in header:** [stb_c_lexer.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=en#line-599)
 
   Source: [stb_c_lexer.h:151](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L151) · [stb_c_lexer.h:163](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_c_lexer.h#L163)
@@ -1666,6 +1728,16 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
   ```lm2
   image\libnsbmp\ico_find(input_ico input_width input_height)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function finds the BMP with dimensions as close to a specified set
+  as possible from the images in the collection.
+
+  exported interface documented in libnsbmp.h
+
+  </details>
 
   **C implementation:** [libnsbmp.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsbmp%2Fsrc%2Flibnsbmp.c&lang=en#line-1352)
 

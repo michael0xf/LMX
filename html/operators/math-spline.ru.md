@@ -50,6 +50,23 @@
   math\spline\tinyspline\ts_bspline_bisect(input_spline input_value input_epsilon input_persnickety input_index input_ascending input_max_iter input_net input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ts_distance(P[index], значение, 1) <= fabs(эпсилон)
+
+  Эта function использует method деления пополам для определения P. Соответственно, ожидается, что контрольные точки `spline` отсортированы по index компонента либо в порядке возрастания (если `ascending` != 0), либо в порядке убывания (если `ascending` == 0). , если контрольные точки `spline` не отсортированы по компоненту). `index`, поведение этой function не определено.
+  В целях безопасности расстояние P[index] и `value` сравнивается с абсолютным значением `epsilon` (с использованием fabs).
+
+  method деления пополам представляет собой итерационный подход, который минимизирует ошибку (`epsilon`) на каждом шаге итерации, пока не будет найден "optimum". Однако может не быть точки P, удовлетворяющей условию расстояния. Таким образом, количество итераций должно быть ограничено (`max_iter`).
+
+  В зависимости от домена контрольных точек `spline` у компонентов `index` и `epsilon`,
+  max_iter  варьируется от 7 до 50. Однако в большинстве случаев с `max_iter` == 30  должно быть все в порядке. parameter `persnickety` позволяет определить поведение этой function в случае, если после итераций `max_iter` не было найдено ни одной точки. Если включено (!= 0), TS_NO_RESULT , возвращается.
+
+  Если отключено (== 0), возвращается наилучшая точка подгонки.
+
+  </details>
+
   **Реализация C:** [tinyspline.c:1419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1419)
 
   Источник: [tinyspline.h:1817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1817) · [tinyspline.h:1873](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1873)
@@ -114,6 +131,13 @@
   math\spline\tinyspline\ts_bspline_eval_all(input_spline input_knots input_num input_points input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function особенно полезна в случаях, когда необходимо оценить множество узлов, поскольку создается и повторно используется для всех задач оценки только один instance ::tsDeBoorNet (поэтому объем memory сокращается до минимума).
+
+  </details>
+
   **Реализация C:** [tinyspline.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1356)
 
   Источник: [tinyspline.h:1746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1746) · [tinyspline.h:1777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1777)
@@ -155,6 +179,15 @@
   ```lm2
   math\spline\tinyspline\ts_bspline_sample(input_spline input_num input_points input_actual_num input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В целях стабильности будущих изменений фактическое количество сгенерированных узлов (которое отличается от `num` только в том случае, если `num` равно 0) сохраняется в actual_num. Если `num` равен 1, оценивается точка, расположенная в минимуме области `spline`.
+
+  номер 0. Не должно быть NULL.
+
+  </details>
 
   **Реализация C:** [tinyspline.c:1393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1393)
 
@@ -207,6 +240,23 @@
 
   При вызове `run` получим значение типа `tsError`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  {eqnarray*}{ s'(u) &=& \sum_{i=0}^{n-1} N_{i+1,p-1}(u) * (P_{i+1} - P_{i}) * p / (u_{i+p+1}-u_{i+1}) \\ &=& \sum_{i=1}^{n} N_{i,p-1}(u) * (P_{i} - P_{i-1}) * p / (u_{i+p}-u_{i}) }
+
+  Если `s` имеет вектор зажатого узла, можно показать, что:
+
+  {eqnarray*}{ s'(u) &=& \sum_{i=0}^{n-1} N_{i,p-1}(u) * (P_{i+1} - P_{i}) * p / (u_{i+p+1}-u_{i+1}) }
+
+  где кратность первого и последнего значения узла `u` равна `p`, а не `p`+1. . Производная точки (степень 0) представляет собой другую точку с координатой 0. Более подробную информацию см.:
+
+  http://www.cs.mtu.edu/~shene/COURSES/cs3621/NOTES/spline/B-spline/bspline-derv.html
+
+  Если `spline` != `deriv`, внутреннее состояние `spline` не изменяется, то есть `deriv` является новым, независимым instance ::tsBSpline.
+
+  </details>
+
   **Реализация C:** [tinyspline.c:1988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1988)
 
   Источник: [tinyspline.h:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2175) · [tinyspline.h:2228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2228)
@@ -247,6 +297,13 @@
   math\spline\tinyspline\ts_bspline_set_knot_at(input_spline input_index input_knot input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  узел кратностью больше порядка `spline.`
+
+  </details>
+
   **Реализация C:** [tinyspline.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-368)
 
   Источник: [tinyspline.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1039) · [tinyspline.h:1061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1061)
@@ -267,6 +324,15 @@
   ```lm2
   math\spline\tinyspline\ts_bspline_set_control_point_at(input_spline input_index input_ctrlp input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ctrlp имеет длину ::ts_bspline_dimension.
+
+  предварительно:
+
+  </details>
 
   **Реализация C:** [tinyspline.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-247)
 
@@ -350,6 +416,13 @@
   ```lm2
   math\spline\tinyspline\ts_bspline_equidistant_knot_seq(input_spline input_num input_knots input_num_samples input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  200 дает довольно точное отображение (с точностью до субпикселя). Для очень и очень высоких требований точности `500` должно быть достаточно. Если `0`, в качестве резервного используется значение по умолчанию `200`.
+
+  </details>
 
   **Реализация C:** [tinyspline.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1896)
 
@@ -460,6 +533,14 @@
 
   **Форма вызова `ts_bspline_new_with_control_points`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  [in] ...
+  Остальные components (control points).
+
+  </details>
+
   **Реализация C:** [tinyspline.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-511)
 
   Источник: [tinyspline.h:1133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1133) · [tinyspline.h:1170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1170)
@@ -532,6 +613,15 @@
   math\spline\tinyspline\ts_bspline_set_control_points(input_spline input_ctrlp input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ctrlp имеет длину ::ts_bspline_len_control_points.
+
+  предварительно:
+
+  </details>
+
   **Реализация C:** [tinyspline.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-237)
 
   Источник: [tinyspline.h:855](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L855) · [tinyspline.h:870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L870)
@@ -554,6 +644,15 @@
   math\spline\tinyspline\ts_bspline_set_knots(input_spline input_knots input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  узлы имеют длину ::ts_bspline_num_knots.
+
+  предварительно:
+
+  </details>
+
   **Реализация C:** [tinyspline.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-303)
 
   Источник: [tinyspline.h:982](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L982) · [tinyspline.h:1001](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1001)
@@ -572,6 +671,17 @@
   TS_MULTIPLICITY Если есть узел с кратностью > заказывайте
 
   **Форма вызова `ts_bspline_set_knots_varargs`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  [in] ...
+  Оставшиеся knots.
+
+  предварительно:
+  ::Узлы ts_bspline_num_knots поставляются как varargs.
+
+  </details>
 
   **Реализация C:** [tinyspline.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-338)
 
@@ -705,6 +815,15 @@
   math\spline\tinyspline\ts_chord_lengths_equidistant_knot_seq(input_knots input_lengths input_num input_num_knot_seq input_knot_seq input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  длины монотонно возрастает и содержит только неотрицательные значения (расстояния не могут быть отрицательными).
+
+  предварительно:
+
+  </details>
+
   **Реализация C:** [tinyspline.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3418)
 
   Источник: [tinyspline.h:3016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L3016) · [tinyspline.h:3043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L3043)
@@ -729,6 +848,17 @@
   math\spline\tinyspline\ts_chord_lengths_length_to_knot(input_knots input_lengths input_num input_len input_knot input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Точность отображения зависит от разрешения длин `knots` и \p. То есть, чем больше длин хорд было вычислено, тем точнее становится сопоставление длины с узлом. Как правило, длины хорд `200` дают довольно точное отображение (с точностью до субпикселя). Для очень и очень высоких требований точности длины хорды `500` должно быть достаточно.
+
+  длины монотонно возрастает и содержит только неотрицательные значения (расстояния не могут быть отрицательными).
+
+  предварительно:
+
+  </details>
+
   **Реализация C:** [tinyspline.c:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3336)
 
   Источник: [tinyspline.h:2935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2935) · [tinyspline.h:2972](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2972)
@@ -749,6 +879,15 @@
   ```lm2
   math\spline\tinyspline\ts_chord_lengths_t_to_knot(input_knots input_lengths input_num input_t input_knot input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  длины монотонно возрастает и содержит только неотрицательные значения (расстояния не могут быть отрицательными).
+
+  предварительно:
+
+  </details>
 
   **Реализация C:** [tinyspline.c:3399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3399)
 
@@ -986,6 +1125,23 @@
   math\spline\tinyspline\ts_bspline_interpolate_cubic_natural(input_points input_num_points input_dimension input_spline input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  https://en.wikipedia.org/wiki/Tridiagonal_matrix_algorithm
+  http://www.math.ucla.edu/~baker/149.1.02w/handouts/dd_splines.pdf
+  http://www.bakoma-tex.com/doc/generic/pst-bspline/pst-bspline-doc.pdf
+
+  Интерполированный сплайн представляет собой последовательность кривых Безье, соединяющих каждую точку в `points.`. Каждая кривая Безье имеет степень `3` с размерностью \p. Общее количество контрольных точек составляет:
+
+  min(1, `num_points` - 1) * 4
+
+  Примечание: `num_points` — это количество точек в `points`, а не длина `points.`. Например, следующий вектор точек имеет num_points = 4  и `dimension` = 2:
+
+  [x0, y0, x1, y1, x2, y2, x3, y3]
+
+  </details>
+
   **Реализация C:** [tinyspline.c:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-946)
 
   Источник: [tinyspline.h:1604](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1604) · [tinyspline.h:1645](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1645)
@@ -1010,6 +1166,15 @@
   ```lm2
   math\spline\tinyspline\ts_bspline_interpolate_catmull_rom(input_points input_num_points input_dimension input_alpha input_first input_last input_epsilon input_spline input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  точки. Если расстояние между `first` и первой контрольной точкой в ​​`points` меньше или равно `epsilon`, `first` , оно рассматривается как NULL. Это необходимо, чтобы избежать деления на ноль.
+  точки. Если расстояние между `last` и последней контрольной точкой в ​​`points` меньше или равно `epsilon`, `last` , оно рассматривается как NULL. Это необходимо, чтобы избежать деления на ноль.
+  эпсилон, они считаются равными. В целях надежности табличка с фабов убрана. Желательно передать значение больше нуля, однако это не обязательно.
+
+  </details>
 
   **Реализация C:** [tinyspline.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1036)
 
@@ -1077,6 +1242,13 @@
   math\spline\tinyspline\ts_bspline_chord_lengths(input_spline input_knots input_num input_lengths input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  pre: `knots` и `lengths` имеют длину `num.`.
+
+  </details>
+
   **Реализация C:** [tinyspline.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1691)
 
   Источник: [tinyspline.h:2005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2005) · [tinyspline.h:2037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2037)
@@ -1098,6 +1270,23 @@
   math\spline\tinyspline\ts_bspline_compute_rmf(input_spline input_knots input_num input_has_first_normal input_frames input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  {10.1145/1330511.1330513,
+  author = {Ван, Вэньпин и J\"{u}ttler, Берт и Чжэн, Дайю и Лю, Ян}, title = {Вычисление фреймов, минимизирующих вращение}, год = {2008}, issue_date = {Март 2008}, издатель = {Association for Computing Machinery}, адрес = {Нью-Йорк, NY, USA}, том = {27}, номер = {1}, issn = {0730-0301}, url = {https://doi.org/10.1145/1330511.1330513}, doi = {10.1145/1330511.1330513}, абстракт = {Из-за минимального поворота, вращение минимизирующий frame (RMF) широко используется в компьютерной графике, включая моделирование поверхности с разверткой или смешиванием, проектирование и управление движением в компьютерной анимации и робототехнике, оптимизацию визуализации и планирование траектории инструмента в CAD/CAM. .
+
+  Мы представляем новый простой и эффективный method для точного и стабильного расчета RMF кривой в 3D.
+
+  Этот method, называемый method отражения double, использует. два отражения для вычисления каждого frame из предыдущего, чтобы получить последовательность frame для аппроксимации точного RMF. method отражения double имеет глобальную ошибку аппроксимации четвертого порядка, поэтому он намного точнее, чем два преобладающих в настоящее время method с ошибкой аппроксимации второго порядка - method проекции Клока и method вращения Блументаля, хотя все эти method имеют почти одинаковую вычислительную стоимость каждого frame. method отражения double намного проще и быстрее, чем использование стандартного method Рунге-Кутты четвертого порядка для интеграции определяющих ODE из RMF, хотя они имеют одинаковую точность.
+
+  Мы также исследуем дополнительные свойства и расширения method отражения double и обсуждаем вариационные принципы проектирования движущихся frame с граничными условиями на основе. RMF.}, журнал = {ACM График.}, месяц = март,
+  номер статьи = {2}, numpages = {18}, ключевые слова = {дизайн движения, поверхность развертки, движение, дифференциальная геометрия, кривая, рама, минимизирующая вращение} }
+
+  pre: `knots` и `frames` имеют записи `num`.
+
+  </details>
+
   **Реализация C:** [tinyspline.c:1537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-1537)
 
   Источник: [tinyspline.h:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1922) · [tinyspline.h:1998](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L1998)
@@ -1118,6 +1307,13 @@
   ```lm2
   math\spline\tinyspline\ts_bspline_copy(input_src input_dest input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. В отличие от `memcpy` и `memmove`, первый parameter является источником, а второй parameter — местом назначения.
+
+  </details>
 
   **Реализация C:** [tinyspline.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-544)
 
@@ -1278,7 +1474,7 @@
 
 - [`math\spline\ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L38517)
 
-  Интерполирует между `origin` и `target` относительно parameter времени `t` (домен: [0, 1]; , при необходимости фиксируется). Результирующий сплайн сохраняется в `out.`. Поскольку следует ожидать, что эта function будет вызываться несколько раз подряд (например, для плавного перехода от одного сплайна к другому), memory для `out` выделяется только в том случае, если она указывает на NULL или если ее необходимо увеличить для хранения результата интерполяции (что может произойти только в случае, если `origin` или `target` — или оба — были изменены с момента последнего вызова). Таким образом, эту function можно использовать следующим образом:
+  Интерполирует между `origin` и `target` относительно parameter времени `t` (домен: [0, 1]; , при необходимости фиксируется).
 
   **Результат:** [out] TS_SUCCESS
   Об успехе.
@@ -1289,6 +1485,22 @@
   ```lm2
   math\spline\tinyspline\ts_bspline_morph(input_origin input_target input_t input_epsilon input_out input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Интерполирует между `origin` и `target` относительно parameter времени `t` (домен: [0, 1]; , при необходимости фиксируется). Результирующий сплайн сохраняется в `out.`. Поскольку следует ожидать, что эта function будет вызываться несколько раз подряд (например, для плавного перехода от одного сплайна к другому), memory для `out` выделяется только в том случае, если она указывает на NULL или если ее необходимо увеличить для хранения результата интерполяции (что может произойти только в случае, если `origin` или `target` — или оба — были изменены с момента последнего вызова). Таким образом, эту function можно использовать следующим образом:
+
+  tsReal т; tsBSpline происхождение = ...
+  tsBSpline цель = ...
+  tsBSpline морф = ts_bspline_init(); for (t = (tsReal) 0.0; t <= (tsReal) 1.0; t += (tsReal) 0.001)
+  ts_bspline_morph(&origin, &target, t, ..., &morph, ...); ts_bspline_free(&morph);
+
+  Следует отметить, что эта function при необходимости выравнивает `origin` и цель \p с помощью ::ts_bspline_align. Чтобы избежать дополнительных затрат на alignment шлицев, `origin` и `target` следует выровнять заранее.
+
+  цель. Обратите внимание, что передаваемое значение привязано к домену [0, 1].
+
+  </details>
 
   **Реализация C:** [tinyspline.c:2730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2730)
 
@@ -1467,6 +1679,24 @@
   math\spline\tinyspline\ts_bspline_tension(input_spline input_beta input_out input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function основана на:
+
+  {10.1109/TVCG.2006.147,
+  author = {Холтен, Дэнни}, журнал = {IEEE Транзакции по визуализации и компьютерной графике}, title = {Hierarchical Edge Bundles: визуализация отношений смежности в иерархических данных}, год = {2006}, том = {12}, номер = {5}, страницы = {741-748}, абстракт = {Составной график — это часто встречающийся type dataset. Между элементами задаются отношения, а также для элементов определяется иерархия. Мы представляем новый method визуализации таких составных графов.
+
+  Наш подход основан на визуальном объединении ребер смежности, то есть неиерархических ребер, вместе. Мы понимаем это следующим образом. Мы предполагаем, что иерархия отображается с помощью стандартного method визуализации дерева.
+
+  Затем мы сгибаем каждое ребро смежности, смоделированное как кривая B-сплайна, к полилинии, определяемой путем через ребра включения от одного узла к другому. Такое иерархическое объединение уменьшает визуальный беспорядок, а также визуализирует неявные ребра смежности между родительскими узлами, которые являются результатом явных ребер смежности между соответствующими дочерними узлами. Более того, иерархическое объединение ребер — это универсальный method, который можно использовать в сочетании с существующими method визуализации дерева.
+
+  Мы иллюстрируем нашу технику, предоставляя примеры визуализаций, и обсуждаем результаты на основе неформальной оценки, предоставленной потенциальными пользователями таких визуализаций.}, ключевые слова = {}, doi = {10.1109/TVCG.2006.147}, ISSN = {1941-0506}, месяц = {Сентябрь}, }
+
+  Холтен называет его "straightening" (страница 744, уравнение 1).
+
+  </details>
+
   **Реализация C:** [tinyspline.c:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-2273)
 
   Источник: [tinyspline.h:2300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2300) · [tinyspline.h:2363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2363)
@@ -1572,6 +1802,15 @@ SplineOrder:
   math\spline\tinyspline\ts_vec2_init(input_out input_x input_y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  out имеет размерность `2.`
+
+  предварительно:
+
+  </details>
+
   **Реализация C:** [tinyspline.c:3148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3148)
 
   Источник: [tinyspline.h:2646](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2646) · [tinyspline.h:2659](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2659)
@@ -1589,6 +1828,15 @@ SplineOrder:
   ```lm2
   math\spline\tinyspline\ts_vec2_set(input_out input_x input_dim)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  out имеет размерность `2.`
+
+  предварительно:
+
+  </details>
 
   **Реализация C:** [tinyspline.c:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3181)
 
@@ -1608,6 +1856,13 @@ SplineOrder:
   math\spline\tinyspline\ts_vec3_cross(input_x input_y input_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  до: `x` и `y` имеют размерность `3.`.
+
+  </details>
+
   **Реализация C:** [tinyspline.c:3278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3278)
 
   Источник: [tinyspline.h:2854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2854) · [tinyspline.h:2868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2868)
@@ -1625,6 +1880,15 @@ SplineOrder:
   ```lm2
   math\spline\tinyspline\ts_vec3_init(input_out input_x input_y input_z)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  out имеет размерность `3.`
+
+  предварительно:
+
+  </details>
 
   **Реализация C:** [tinyspline.c:3157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3157)
 
@@ -1644,6 +1908,15 @@ SplineOrder:
   math\spline\tinyspline\ts_vec3_set(input_out input_x input_dim)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  out имеет размерность `3.`
+
+  предварительно:
+
+  </details>
+
   **Реализация C:** [tinyspline.c:3192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3192)
 
   Источник: [tinyspline.h:2726](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2726) · [tinyspline.h:2742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2742)
@@ -1662,6 +1935,15 @@ SplineOrder:
   math\spline\tinyspline\ts_vec4_init(input_out input_x input_y input_z input_w)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  out имеет размерность `4.`
+
+  предварительно:
+
+  </details>
+
   **Реализация C:** [tinyspline.c:3168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3168)
 
   Источник: [tinyspline.h:2683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2683) · [tinyspline.h:2700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2700)
@@ -1679,6 +1961,15 @@ SplineOrder:
   ```lm2
   math\spline\tinyspline\ts_vec4_set(input_out input_x input_dim)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  out имеет размерность `4.`
+
+  предварительно:
+
+  </details>
 
   **Реализация C:** [tinyspline.c:3203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3203)
 
@@ -1718,6 +2009,16 @@ SplineOrder:
   math\spline\tinyspline\ts_vec_angle(input_x input_y input_buf input_dim)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  buf имеет либо `NULL`, либо длину <tt>2 * dim</tt>.
+  NULL, . Ожидается, что `x` и `y` уже нормализованы.
+
+  предварительно:
+
+  </details>
+
   **Реализация C:** [tinyspline.c:3253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3253)
 
   Источник: [tinyspline.h:2825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2825) · [tinyspline.h:2849](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2849)
@@ -1755,6 +2056,15 @@ SplineOrder:
 
   При вызове `run` получим значение типа `tsReal`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  0, если `dim` равен `0.`
+
+  сообщение:
+
+  </details>
+
   **Реализация C:** [tinyspline.c:3241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3241)
 
   Источник: [tinyspline.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2805) · [tinyspline.h:2821](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/tinyspline/src/tinyspline.h#L2821)
@@ -1772,6 +2082,15 @@ SplineOrder:
   ```lm2
   math\spline\tinyspline\ts_vec_mag(input_x input_dim)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  0, если `dim` равен `0.`
+
+  сообщение:
+
+  </details>
 
   **Реализация C:** [tinyspline.c:3307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3307)
 
@@ -1808,6 +2127,15 @@ SplineOrder:
   ```lm2
   math\spline\tinyspline\ts_vec_norm(input_x input_dim input_out)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  0, если длина `x` (см. ::ts_vec_mag) меньше ::TS_LENGTH_ZERO.
+
+  сообщение:
+
+  </details>
 
   **Реализация C:** [tinyspline.c:3292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-3292)
 
@@ -1856,6 +2184,13 @@ SplineOrder:
   ```lm2
   math\spline\tinyspline\ts_deboornet_copy(input_src input_dest input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. В отличие от `memcpy` и `memmove`, первый parameter является источником, а второй parameter — местом назначения.
+
+  </details>
 
   **Реализация C:** [tinyspline.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyspline%2Fsrc%2Ftinyspline.c&lang=ru#line-737)
 

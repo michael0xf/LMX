@@ -35,6 +35,8 @@ ReadMidiHeader:
 <a id="method-capi_5afbbd2e0744d75a"></a>
 ## `tml_free`
 
+Освободите всю memory связанного списка сообщений (также можно вызвать free() вручную)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,8 +48,6 @@ ReadMidiHeader:
 ```c
 TMLDEF void tml_free ( tml_message * f )
 ```
-
-Освободите всю memory связанного списка сообщений (также можно вызвать free() вручную)
 
 **Нативный результат:** `TMLDEF void`.
 
@@ -67,6 +67,8 @@ audio\TinySoundFont\tml_free(input_f)
 <a id="method-capi_4ad8a8d6d2152512"></a>
 ## `tml_get_info`
 
+Получите информацию об этом загруженном файле MIDI, возвращает количество нот. NULL может быть передан для любого pointer выходного значения, если он не нужен. (т. е. 1, если используется канал 15, а не другой)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -83,8 +85,6 @@ audio\TinySoundFont\tml_free(input_f)
 ```c
 TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , int * used_programs , int * total_notes , unsigned int * time_first_note , unsigned int * time_length )
 ```
-
-Получите информацию об этом загруженном файле MIDI, возвращает количество нот. NULL может быть передан для любого pointer выходного значения, если он не нужен. (т. е. 1, если используется канал 15, а не другой)
 
 **Нативный результат:** `TMLDEF int`.
 
@@ -104,6 +104,8 @@ audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_u
 <a id="method-capi_7a84557756d9192b"></a>
 ## `tml_get_tempo_value`
 
+Считайте значение темпа (микросекунды на четвертную ноту) из сообщения type TML_SET_TEMPO.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -115,8 +117,6 @@ audio\TinySoundFont\tml_get_info(input_first_message input_used_channels input_u
 ```c
 TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
 ```
-
-Считайте значение темпа (микросекунды на четвертную ноту) из сообщения type TML_SET_TEMPO.
 
 **Нативный результат:** `TMLDEF int`.
 
@@ -136,6 +136,8 @@ audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 <a id="method-capi_ddc63b9a40b06947"></a>
 ## `tml_load`
 
+Общий method загрузки Midi с использованием приведенной выше structure stream.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -147,8 +149,6 @@ audio\TinySoundFont\tml_get_tempo_value(input_set_tempo_message)
 ```c
 TMLDEF tml_message * tml_load ( struct tml_stream * stream )
 ```
-
-Общий method загрузки Midi с использованием приведенной выше structure stream.
 
 **Нативный результат:** `TMLDEF tml_message *`.
 
@@ -168,6 +168,8 @@ audio\TinySoundFont\tml_load(input_stream)
 <a id="method-capi_c493c7a42dd2b68f"></a>
 ## `tml_load_filename`
 
+Непосредственно загрузите файл MIDI по пути к файлу .mid.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -179,8 +181,6 @@ audio\TinySoundFont\tml_load(input_stream)
 ```c
 TMLDEF tml_message * tml_load_filename ( const char * filename )
 ```
-
-Непосредственно загрузите файл MIDI по пути к файлу .mid.
 
 **Нативный результат:** `TMLDEF tml_message *`.
 
@@ -212,6 +212,8 @@ int: hasAddress address != 0
 <a id="method-capi_8f224458342e90f4"></a>
 ## `tml_load_memory`
 
+Загрузите файл MIDI из блока memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -224,8 +226,6 @@ int: hasAddress address != 0
 ```c
 TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
 ```
-
-Загрузите файл MIDI из блока memory.
 
 **Нативный результат:** `TMLDEF tml_message *`.
 
@@ -275,6 +275,8 @@ audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 <a id="method-capi_f2e9ece13cafbdf3"></a>
 ## `tsf_active_voice_count`
 
+Возвращает количество активных голосов
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -286,8 +288,6 @@ audio\TinySoundFont\tml_load_tsf_stream(input_stream)
 ```c
 TSFDEF int tsf_active_voice_count ( tsf * f )
 ```
-
-Возвращает количество активных голосов
 
 **Нативный результат:** `TSFDEF int`.
 
@@ -307,6 +307,8 @@ audio\TinySoundFont\tsf_active_voice_count(input_f)
 <a id="method-capi_85175a4c92ab2315"></a>
 ## `tsf_bank_get_presetname`
 
+Возвращает имя пресета по банку и номеру пресета.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -320,8 +322,6 @@ audio\TinySoundFont\tsf_active_voice_count(input_f)
 ```c
 TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int preset_number )
 ```
-
-Возвращает имя пресета по банку и номеру пресета.
 
 **Нативный результат:** `TSFDEF const char *`.
 
@@ -532,6 +532,8 @@ audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 <a id="method-capi_e497da609bd35e47"></a>
 ## `tsf_channel_get_preset_index`
 
+Получить текущие значения, установленные на каналах
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -544,8 +546,6 @@ audio\TinySoundFont\tsf_channel_get_preset_bank(input_f input_channel)
 ```c
 TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
 ```
-
-Получить текущие значения, установленные на каналах
 
 **Нативный результат:** `TSFDEF int`.
 
@@ -754,6 +754,8 @@ audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 <a id="method-capi_b32accd926dcfba4"></a>
 ## `tsf_channel_note_on`
 
+Запуск или остановка воспроизведения нот на канале (необходимо установить предустановку канала) (tsf_channel_note_on возвращает 0 в случае неудачи выделения нового голоса, в противном случае 1)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -768,8 +770,6 @@ audio\TinySoundFont\tsf_channel_note_off_all(input_f input_channel)
 ```c
 TSFDEF int tsf_channel_note_on ( tsf * f , int channel , int key , float vel )
 ```
-
-Запуск или остановка воспроизведения нот на канале (необходимо установить предустановку канала) (tsf_channel_note_on возвращает 0 в случае неудачи выделения нового голоса, в противном случае 1)
 
 **Нативный результат:** `TSFDEF int`.
 
@@ -950,6 +950,8 @@ audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch
 <a id="method-capi_3516db733864dbaa"></a>
 ## `tsf_channel_set_presetindex`
 
+function канала более высокого уровня, настройка parameter канала preset_number: номер пресета (альтернативно preset_index) flag_mididrums: 0  для обычных каналов, в противном случае примените MIDI правила канала ударных. Bank: номер банка инструментов (альтернативно preset_index).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -964,8 +966,6 @@ audio\TinySoundFont\tsf_channel_set_pitchwheel(input_f input_channel input_pitch
 TSFDEF int tsf_channel_set_presetindex ( tsf * f , int channel , int preset_index )
 ```
 
-function канала более высокого уровня, настройка parameter канала preset_number: номер пресета (альтернативно preset_index) flag_mididrums: 0  для обычных каналов, в противном случае примените MIDI правила канала ударных. Bank: номер банка инструментов (альтернативно preset_index). Pan: значение стереопанорамирования от 0.0 (слева) до 1.0. (справа) (по умолчанию 0.5 в центре) объем: линейный масштабный коэффициент объема (по умолчанию 1.0 полный) pitch_wheel: положение колеса шага от 0 до 16383 (по умолчанию 8192) без изменения высоты тона) pitch_range: диапазон pitch wheel в полутонах (по умолчанию 2.0, всего +/- 2 полутона) tuning: настройка всех звучащих voices в полутонах (по умолчанию 0.0, стандартная настройка (A440)) flag_sustain: 0 завершает notes, удерживаемые sustain, и отключает удержание sustain; иначе включает его (tsf_set_preset_number и set_bank_preset возвращают 0, если preset не существует, иначе 1) (tsf_channel_set_... возвращают 0, если новому channel требовалось allocation и оно не удалось, иначе 1)
-
 **Нативный результат:** `TSFDEF int`.
 
 **Форма вызова [`tsf_channel_set_presetindex`](../audio.lm2#L496):**
@@ -973,6 +973,15 @@ function канала более высокого уровня, настройк
 ```lm2
 audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+function канала более высокого уровня, настройка parameter канала preset_number: номер пресета (альтернативно preset_index) flag_mididrums: 0  для обычных каналов, в противном случае примените MIDI правила канала ударных. Bank: номер банка инструментов (альтернативно preset_index).
+
+Pan: значение стереопанорамирования от 0.0 (слева) до 1.0. (справа) (по умолчанию 0.5 в центре) объем: линейный масштабный коэффициент объема (по умолчанию 1.0 полный) pitch_wheel: положение колеса шага от 0 до 16383 (по умолчанию 8192) без изменения высоты тона) pitch_range: диапазон pitch wheel в полутонах (по умолчанию 2.0, всего +/- 2 полутона) tuning: настройка всех звучащих voices в полутонах (по умолчанию 0.0, стандартная настройка (A440)) flag_sustain: 0 завершает notes, удерживаемые sustain, и отключает удержание sustain; иначе включает его (tsf_set_preset_number и set_bank_preset возвращают 0, если preset не существует, иначе 1) (tsf_channel_set_... возвращают 0, если новому channel требовалось allocation и оно не удалось, иначе 1)
+
+</details>
 
 **Реализация в заголовке:** [tsf.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=ru#line-1804)
 
@@ -1144,6 +1153,8 @@ audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 <a id="method-capi_25392c31f14654c5"></a>
 ## `tsf_close`
 
+Освободите memory, связанную с этим instance tsf.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1155,8 +1166,6 @@ audio\TinySoundFont\tsf_channel_sounds_off_all(input_f input_channel)
 ```c
 TSFDEF void tsf_close ( tsf * f )
 ```
-
-Освободите memory, связанную с этим instance tsf.
 
 **Нативный результат:** `TSFDEF void`.
 
@@ -1176,6 +1185,8 @@ audio\TinySoundFont\tsf_close(input_f)
 <a id="method-capi_df9a966c4510b295"></a>
 ## `tsf_copy`
 
+Скопируйте instance tsf из существующего, также используйте tsf_close, чтобы закрыть его. Все скопированные instance tsf и их исходный instance связаны между собой и используют общий звуковой шрифт. Это позволяет загрузить звуковой шрифт только один раз, но использовать его для нескольких независимых воспроизведений. (Эта function не является thread-safe без блокировки.)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1187,8 +1198,6 @@ audio\TinySoundFont\tsf_close(input_f)
 ```c
 TSFDEF tsf * tsf_copy ( tsf * f )
 ```
-
-Скопируйте instance tsf из существующего, также используйте tsf_close, чтобы закрыть его. Все скопированные instance tsf и их исходный instance связаны между собой и используют общий звуковой шрифт. Это позволяет загрузить звуковой шрифт только один раз, но использовать его для нескольких независимых воспроизведений. (Эта function не является thread-safe без блокировки.)
 
 **Нативный результат:** `TSFDEF tsf *`.
 
@@ -1208,6 +1217,8 @@ audio\TinySoundFont\tsf_copy(input_f)
 <a id="method-capi_1c8aa7870cef8a56"></a>
 ## `tsf_get_presetcount`
 
+Возвращает количество пресетов в загруженном SoundFont.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1219,8 +1230,6 @@ audio\TinySoundFont\tsf_copy(input_f)
 ```c
 TSFDEF int tsf_get_presetcount ( const tsf * f )
 ```
-
-Возвращает количество пресетов в загруженном SoundFont.
 
 **Нативный результат:** `TSFDEF int`.
 
@@ -1255,6 +1264,8 @@ ReadTsfGetPresetcount:
 <a id="method-capi_486b056f147d2cf9"></a>
 ## `tsf_get_presetindex`
 
+Возвращает index пресета из банка и номера пресета или -1, если он не существует в загруженном SoundFont.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1268,8 +1279,6 @@ ReadTsfGetPresetcount:
 ```c
 TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
 ```
-
-Возвращает index пресета из банка и номера пресета или -1, если он не существует в загруженном SoundFont.
 
 **Нативный результат:** `TSFDEF int`.
 
@@ -1289,6 +1298,8 @@ audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 <a id="method-capi_8a4eb5f102dd917f"></a>
 ## `tsf_get_presetname`
 
+Возвращает имя предустановленного index >= 0 и < tsf_get_presetcount().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1301,8 +1312,6 @@ audio\TinySoundFont\tsf_get_presetindex(input_f input_bank input_preset_number)
 ```c
 TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
 ```
-
-Возвращает имя предустановленного index >= 0 и < tsf_get_presetcount().
 
 **Нативный результат:** `TSFDEF const char *`.
 
@@ -1322,6 +1331,8 @@ audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 <a id="method-capi_2d1cec361388f64c"></a>
 ## `tsf_load`
 
+Общий method загрузки SoundFont с использованием приведенной выше structure stream.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1333,8 +1344,6 @@ audio\TinySoundFont\tsf_get_presetname(input_f input_preset_index)
 ```c
 TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
 ```
-
-Общий method загрузки SoundFont с использованием приведенной выше structure stream.
 
 **Нативный результат:** `TSFDEF tsf *`.
 
@@ -1354,6 +1363,8 @@ audio\TinySoundFont\tsf_load(input_stream)
 <a id="method-capi_eff01f1da4cf7ae6"></a>
 ## `tsf_load_filename`
 
+Непосредственно загрузите SoundFont из пути к файлу .sf2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1365,8 +1376,6 @@ audio\TinySoundFont\tsf_load(input_stream)
 ```c
 TSFDEF tsf * tsf_load_filename ( const char * filename )
 ```
-
-Непосредственно загрузите SoundFont из пути к файлу .sf2.
 
 **Нативный результат:** `TSFDEF tsf *`.
 
@@ -1386,6 +1395,8 @@ audio\TinySoundFont\tsf_load_filename(input_filename)
 <a id="method-capi_bc1551804c844b00"></a>
 ## `tsf_load_memory`
 
+Загрузите SoundFont из блока memory
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1398,8 +1409,6 @@ audio\TinySoundFont\tsf_load_filename(input_filename)
 ```c
 TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
 ```
-
-Загрузите SoundFont из блока memory
 
 **Нативный результат:** `TSFDEF tsf *`.
 
@@ -1419,6 +1428,8 @@ audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 <a id="method-capi_e7488aa46dd5910f"></a>
 ## `tsf_note_off`
 
+Остановить воспроизведение ноты (bank_note_off возвращает 0, если пресет не существует, в противном случае 1)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1432,8 +1443,6 @@ audio\TinySoundFont\tsf_load_memory(input_buffer input_size)
 ```c
 TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
 ```
-
-Остановить воспроизведение ноты (bank_note_off возвращает 0, если пресет не существует, в противном случае 1)
 
 **Нативный результат:** `TSFDEF void`.
 
@@ -1453,6 +1462,8 @@ audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 <a id="method-capi_7b29f6374cd9f265"></a>
 ## `tsf_note_off_all`
 
+Остановить воспроизведение всех нот (завершить сустейном и отпустить)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1464,8 +1475,6 @@ audio\TinySoundFont\tsf_note_off(input_f input_preset_index input_key)
 ```c
 TSFDEF void tsf_note_off_all ( tsf * f )
 ```
-
-Остановить воспроизведение всех нот (завершить сустейном и отпустить)
 
 **Нативный результат:** `TSFDEF void`.
 
@@ -1485,6 +1494,8 @@ audio\TinySoundFont\tsf_note_off_all(input_f)
 <a id="method-capi_ed4d04c2447d0540"></a>
 ## `tsf_note_on`
 
+Начало воспроизведения банка нот: номер банка инструментов (альтернативный номер предустановки preset_index) preset_number:  (альтернатива preset_index) (tsf_note_on  возвращает 0, если не удалось выделить новый голос, в противном случае 1) (tsf_bank_note_on  возвращает 0, если пресет не существует или выделение не удалось, в противном случае 1)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1499,8 +1510,6 @@ audio\TinySoundFont\tsf_note_off_all(input_f)
 ```c
 TSFDEF int tsf_note_on ( tsf * f , int preset_index , int key , float vel )
 ```
-
-Начало воспроизведения банка нот: номер банка инструментов (альтернативный номер предустановки preset_index) preset_number:  (альтернатива preset_index) (tsf_note_on  возвращает 0, если не удалось выделить новый голос, в противном случае 1) (tsf_bank_note_on  возвращает 0, если пресет не существует или выделение не удалось, в противном случае 1)
 
 **Нативный результат:** `TSFDEF int`.
 
@@ -1553,6 +1562,8 @@ audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CP
 <a id="method-capi_35a64b7fc0b0dff8"></a>
 ## `tsf_render_short`
 
+Рендеринг выходных выборок в buffer. Вы можете визуализировать либо как signed значения bit 16 (tsf_render_short), либо как значения bit 32 float (tsf_render_float) flag_mixing: , если 0 сначала очищает buffer, в противном случае смешивайте с существующими данными).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1567,8 +1578,6 @@ audio\TinySoundFont\tsf_render_float(input_f input_buffer input_samples input_CP
 ```c
 TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
 ```
-
-Рендеринг выходных выборок в buffer. Вы можете визуализировать либо как signed значения bit 16 (tsf_render_short), либо как значения bit 32 float (tsf_render_float) flag_mixing: , если 0 сначала очищает buffer, в противном случае смешивайте с существующими данными).
 
 **Нативный результат:** `TSFDEF void`.
 
@@ -1588,6 +1597,8 @@ audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CP
 <a id="method-capi_67ce18d22980401c"></a>
 ## `tsf_reset`
 
+Немедленно остановите воспроизведение всех нот и сбросьте все parameter канала.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1599,8 +1610,6 @@ audio\TinySoundFont\tsf_render_short(input_f input_buffer input_samples input_CP
 ```c
 TSFDEF void tsf_reset ( tsf * f )
 ```
-
-Немедленно остановите воспроизведение всех нот и сбросьте все parameter канала.
 
 **Нативный результат:** `TSFDEF void`.
 
@@ -1620,6 +1629,8 @@ audio\TinySoundFont\tsf_reset(input_f)
 <a id="method-capi_bcd2e06d1ba68838"></a>
 ## `tsf_set_max_voices`
 
+Установите максимальное количество голосов для одновременного воспроизведения. В зависимости от звукового фонда одна нота может вызвать запуск множества новых голосов, поэтому не делайте это число слишком маленьким, иначе звуки могут не воспроизводиться. (tsf_set_max_voices возвращает 0, если выделение не удалось, в противном случае 1)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1632,8 +1643,6 @@ audio\TinySoundFont\tsf_reset(input_f)
 ```c
 TSFDEF int tsf_set_max_voices ( tsf * f , int max_voices )
 ```
-
-Установите максимальное количество голосов для одновременного воспроизведения. В зависимости от звукового фонда одна нота может вызвать запуск множества новых голосов, поэтому не делайте это число слишком маленьким, иначе звуки могут не воспроизводиться. (tsf_set_max_voices возвращает 0, если выделение не удалось, в противном случае 1)
 
 **Нативный результат:** `TSFDEF int`.
 
@@ -1653,6 +1662,8 @@ audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 <a id="method-capi_7119b990a0e5d12c"></a>
 ## `tsf_set_output`
 
+Безопасность резьбы:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1668,22 +1679,6 @@ audio\TinySoundFont\tsf_set_max_voices(input_f input_max_voices)
 TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int samplerate , float global_gain_db CPP_DEFAULT0 )
 ```
 
-Безопасность резьбы:
-
-1. Рендеринг/голоса:
-
-Ваш аудиовыход, который вызывает function tsf_render*, скорее всего, будет работать в другом thread, чем тот, в котором вызываются function воспроизведения tsf_note*. В этом случае необходимо использовать какой-то элемент управления параллелизмом, например mutex, чтобы они не вызывались одновременно.
-Альтернативно, вы можете заранее выделить максимальное количество голосов, которые могут воспроизводиться одновременно, вызвав tsf_set_max_voices после загрузки.
-Таким образом, перераспределение memory не произойдет во время tsf_note_on, а TSF должен стать в основном thread-safe.
-Существует теоретическая вероятность того, что конечные ноты окажут негативное влияние на голос, воспроизводимый в данный момент, но это трудно сказать.
-Также имейте в виду, что это не тестировалось.
-
-2. Каналы:
-
-Вызовы function tsf_channel_set_... могут выделять новые каналы, если ранее не использовался канал с таким номером. Обязательно создайте все каналы вначале, если вы вызываете tsf_render* из другого thread.
-
-Настройте parameter method рендеринга голоса global_gain_db: прирост громкости в децибелах (>0 означает выше, <0 означает ниже)
-
 **Нативный результат:** `TSFDEF void`.
 
 **Форма вызова [`tsf_set_output`](../audio.lm2#L269):**
@@ -1691,6 +1686,23 @@ TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int sampl
 ```lm2
 audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+1. Рендеринг/голоса:
+
+Ваш аудиовыход, который вызывает function tsf_render*, скорее всего, будет работать в другом thread, чем тот, в котором вызываются function воспроизведения tsf_note*. В этом случае необходимо использовать какой-то элемент управления параллелизмом, например mutex, чтобы они не вызывались одновременно. Альтернативно, вы можете заранее выделить максимальное количество голосов, которые могут воспроизводиться одновременно, вызвав tsf_set_max_voices после загрузки.
+
+Таким образом, перераспределение memory не произойдет во время tsf_note_on, а TSF должен стать в основном thread-safe. Существует теоретическая вероятность того, что конечные ноты окажут негативное влияние на голос, воспроизводимый в данный момент, но это трудно сказать. Также имейте в виду, что это не тестировалось.
+
+2. Каналы:
+
+Вызовы function tsf_channel_set_... могут выделять новые каналы, если ранее не использовался канал с таким номером. Обязательно создайте все каналы вначале, если вы вызываете tsf_render* из другого thread.
+
+Настройте parameter method рендеринга голоса global_gain_db: прирост громкости в децибелах (>0 означает выше, <0 означает ниже)
+
+</details>
 
 **Реализация в заголовке:** [tsf.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=ru#line-1528)
 
@@ -1701,6 +1713,8 @@ audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate inp
 
 <a id="method-capi_0427211921e9adb4"></a>
 ## `tsf_set_volume`
+
+Установите глобальный выигрыш как коэффициент объема
 
 ### Аргументы
 
@@ -1714,8 +1728,6 @@ audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate inp
 ```c
 TSFDEF void tsf_set_volume ( tsf * f , float global_gain )
 ```
-
-Установите глобальный выигрыш как коэффициент объема
 
 **Нативный результат:** `TSFDEF void`.
 

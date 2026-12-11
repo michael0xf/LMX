@@ -53,6 +53,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_d8a3397a06caea26"></a>
 ## `lmx_sokol_compiled_backend`
 
+The compiled API, queryable before the host creates a context/device. Upstream sg_query_backend() instead describes initialized sg_setup state.
+
 ### Arguments
 
 No arguments.
@@ -62,8 +64,6 @@ No arguments.
 ```c
 sg_backend lmx_sokol_compiled_backend ( void )
 ```
-
-The compiled API, queryable before the host creates a context/device. Upstream sg_query_backend() instead describes initialized sg_setup state.
 
 **Native result:** `sg_backend`.
 
@@ -83,6 +83,8 @@ Source: [lmx_sokol_backend.h:7](https://github.com/michael0xf/LMX/blob/43981fc23
 <a id="method-capi_ea5fcb05c0ab645d"></a>
 ## `sapp_acquire_swapchain`
 
+acquire swapchain info for the next swapchain render pass, call exactly once per frame
+
 ### Arguments
 
 No arguments.
@@ -92,8 +94,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL sapp_swapchain sapp_acquire_swapchain ( void )
 ```
-
-acquire swapchain info for the next swapchain render pass, call exactly once per frame
 
 **Native result:** `sapp_swapchain`.
 
@@ -113,6 +113,8 @@ Source: [sokol_app.h:2200](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_0dc38fbfb164aaeb"></a>
 ## `sapp_android_get_native_activity`
 
+Android: get native activity handle
+
 ### Arguments
 
 No arguments.
@@ -122,8 +124,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_android_get_native_activity ( void )
 ```
-
-Android: get native activity handle
 
 **Native result:** `const void *`.
 
@@ -143,6 +143,8 @@ Source: [sokol_app.h:2316](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_1caa34253c77e7de"></a>
 ## `sapp_android_get_native_window`
 
+Android: get native window handle
+
 ### Arguments
 
 No arguments.
@@ -152,8 +154,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_android_get_native_window ( void )
 ```
-
-Android: get native window handle
 
 **Native result:** `const void *`.
 
@@ -173,6 +173,8 @@ Source: [sokol_app.h:2318](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_4280226fe6e1f2d1"></a>
 ## `sapp_bind_mouse_cursor_image`
 
+associate a custom mouse cursor image to a sapp_mouse_cursor enum entry
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -185,8 +187,6 @@ Source: [sokol_app.h:2318](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL sapp_mouse_cursor sapp_bind_mouse_cursor_image ( sapp_mouse_cursor cursor , const sapp_image_desc * desc )
 ```
-
-associate a custom mouse cursor image to a sapp_mouse_cursor enum entry
 
 **Native result:** `sapp_mouse_cursor`.
 
@@ -206,6 +206,8 @@ Source: [sokol_app.h:2243](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_20d3718a1efdda46"></a>
 ## `sapp_cancel_quit`
 
+cancel a pending quit (when SAPP_EVENTTYPE_QUIT_REQUESTED has been received)
+
 ### Arguments
 
 No arguments.
@@ -213,8 +215,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL void sapp_cancel_quit ( void )
 ```
-
-cancel a pending quit (when SAPP_EVENTTYPE_QUIT_REQUESTED has been received)
 
 **Native result:** `void`.
 
@@ -234,6 +234,8 @@ Source: [sokol_app.h:2253](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_c82c74ae38032841"></a>
 ## `sapp_color_format`
 
+get default framebuffer color pixel format
+
 ### Arguments
 
 No arguments.
@@ -243,8 +245,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL sapp_pixel_format sapp_color_format ( void )
 ```
-
-get default framebuffer color pixel format
 
 **Native result:** `sapp_pixel_format`.
 
@@ -264,6 +264,8 @@ Source: [sokol_app.h:2213](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_80674dcc4a1400e8"></a>
 ## `sapp_consume_event`
 
+call from inside event callback to consume the current event (don't forward to platform)
+
 ### Arguments
 
 No arguments.
@@ -271,8 +273,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL void sapp_consume_event ( void )
 ```
-
-call from inside event callback to consume the current event (don't forward to platform)
 
 **Native result:** `void`.
 
@@ -292,6 +292,8 @@ Source: [sokol_app.h:2257](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_56db0f47188acfa0"></a>
 ## `sapp_d3d11_get_swap_chain`
 
+D3D11: get pointer to IDXGISwapChain object
+
 ### Arguments
 
 No arguments.
@@ -301,8 +303,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_d3d11_get_swap_chain ( void )
 ```
-
-D3D11: get pointer to IDXGISwapChain object
 
 **Native result:** `const void *`.
 
@@ -322,6 +322,8 @@ Source: [sokol_app.h:2298](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_fa045acd9bd93e4f"></a>
 ## `sapp_depth_format`
 
+get default framebuffer depth pixel format
+
 ### Arguments
 
 No arguments.
@@ -331,8 +333,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL sapp_pixel_format sapp_depth_format ( void )
 ```
-
-get default framebuffer depth pixel format
 
 **Native result:** `sapp_pixel_format`.
 
@@ -352,6 +352,8 @@ Source: [sokol_app.h:2215](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_9080c6cabed50b03"></a>
 ## `sapp_dpi_scale`
 
+returns the dpi scaling factor (window pixels to framebuffer pixels)
+
 ### Arguments
 
 No arguments.
@@ -361,8 +363,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL float sapp_dpi_scale ( void )
 ```
-
-returns the dpi scaling factor (window pixels to framebuffer pixels)
 
 **Native result:** `float`.
 
@@ -382,6 +382,8 @@ Source: [sokol_app.h:2221](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_88a795716111079c"></a>
 ## `sapp_egl_get_context`
 
+EGL: get EGLContext object
+
 ### Arguments
 
 No arguments.
@@ -391,8 +393,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_egl_get_context ( void )
 ```
-
-EGL: get EGLContext object
 
 **Native result:** `const void *`.
 
@@ -412,6 +412,8 @@ Source: [sokol_app.h:2283](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_2e1b6fe12d0bd646"></a>
 ## `sapp_egl_get_display`
 
+EGL: get EGLDisplay object
+
 ### Arguments
 
 No arguments.
@@ -421,8 +423,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_egl_get_display ( void )
 ```
-
-EGL: get EGLDisplay object
 
 **Native result:** `const void *`.
 
@@ -442,6 +442,8 @@ Source: [sokol_app.h:2281](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_8f6d09523ef35872"></a>
 ## `sapp_frame_count`
 
+get the current frame counter (for comparison with sapp_event.frame_count)
+
 ### Arguments
 
 No arguments.
@@ -451,8 +453,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL uint64_t sapp_frame_count ( void )
 ```
-
-get the current frame counter (for comparison with sapp_event.frame_count)
 
 **Native result:** `uint64_t`.
 
@@ -472,6 +472,8 @@ Source: [sokol_app.h:2259](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_a6411ebad487be8d"></a>
 ## `sapp_frame_duration`
 
+get an averaged/smoothed frame duration in seconds
+
 ### Arguments
 
 No arguments.
@@ -481,8 +483,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL double sapp_frame_duration ( void )
 ```
-
-get an averaged/smoothed frame duration in seconds
 
 **Native result:** `double`.
 
@@ -514,6 +514,8 @@ Source: [sokol_app.h:2261](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_27d99a95fa7349c7"></a>
 ## `sapp_frame_duration_unfiltered`
 
+get 'raw' unfiltered frame duration in seconds
+
 ### Arguments
 
 No arguments.
@@ -523,8 +525,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL double sapp_frame_duration_unfiltered ( void )
 ```
-
-get 'raw' unfiltered frame duration in seconds
 
 **Native result:** `double`.
 
@@ -544,6 +544,8 @@ Source: [sokol_app.h:2263](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_f719405f94d55f13"></a>
 ## `sapp_get_clipboard_string`
 
+read string from clipboard (usually during SAPP_EVENTTYPE_CLIPBOARD_PASTED)
+
 ### Arguments
 
 No arguments.
@@ -553,8 +555,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const char * sapp_get_clipboard_string ( void )
 ```
-
-read string from clipboard (usually during SAPP_EVENTTYPE_CLIPBOARD_PASTED)
 
 **Native result:** `const char *`.
 
@@ -574,6 +574,8 @@ Source: [sokol_app.h:2267](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_f67e8a425105e334"></a>
 ## `sapp_get_dropped_file_path`
 
+gets the dropped file paths
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -585,8 +587,6 @@ Source: [sokol_app.h:2267](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL const char * sapp_get_dropped_file_path ( int index )
 ```
-
-gets the dropped file paths
 
 **Native result:** `const char *`.
 
@@ -606,6 +606,8 @@ Source: [sokol_app.h:2275](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_7fd7ba67608b0f7f"></a>
 ## `sapp_get_environment`
 
+get runtime environment information
+
 ### Arguments
 
 No arguments.
@@ -615,8 +617,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL sapp_environment sapp_get_environment ( void )
 ```
-
-get runtime environment information
 
 **Native result:** `sapp_environment`.
 
@@ -636,6 +636,8 @@ Source: [sokol_app.h:2198](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_37d26a94174446af"></a>
 ## `sapp_get_mouse_cursor`
 
+get current mouse cursor type
+
 ### Arguments
 
 No arguments.
@@ -645,8 +647,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL sapp_mouse_cursor sapp_get_mouse_cursor ( void )
 ```
-
-get current mouse cursor type
 
 **Native result:** `sapp_mouse_cursor`.
 
@@ -666,6 +666,8 @@ Source: [sokol_app.h:2241](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_4a53f0adacf3d09f"></a>
 ## `sapp_get_num_dropped_files`
 
+gets the total number of dropped files (after an SAPP_EVENTTYPE_FILES_DROPPED event)
+
 ### Arguments
 
 No arguments.
@@ -675,8 +677,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL int sapp_get_num_dropped_files ( void )
 ```
-
-gets the total number of dropped files (after an SAPP_EVENTTYPE_FILES_DROPPED event)
 
 **Native result:** `int`.
 
@@ -696,6 +696,8 @@ Source: [sokol_app.h:2273](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_c4b7cf648a223473"></a>
 ## `sapp_gl_get_major_version`
 
+GL: get major version
+
 ### Arguments
 
 No arguments.
@@ -705,8 +707,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL int sapp_gl_get_major_version ( void )
 ```
-
-GL: get major version
 
 **Native result:** `int`.
 
@@ -726,6 +726,8 @@ Source: [sokol_app.h:2304](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_5f5665eced2a0e2a"></a>
 ## `sapp_gl_get_minor_version`
 
+GL: get minor version
+
 ### Arguments
 
 No arguments.
@@ -735,8 +737,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL int sapp_gl_get_minor_version ( void )
 ```
-
-GL: get minor version
 
 **Native result:** `int`.
 
@@ -756,6 +756,8 @@ Source: [sokol_app.h:2306](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_e07b2847eda459da"></a>
 ## `sapp_gl_is_gles`
 
+GL: return true if the context is GLES
+
 ### Arguments
 
 No arguments.
@@ -765,8 +767,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL bool sapp_gl_is_gles ( void )
 ```
-
-GL: return true if the context is GLES
 
 **Native result:** `bool`.
 
@@ -800,6 +800,8 @@ Source: [sokol_app.h:2308](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_49df59d9cce996ad"></a>
 ## `sapp_height`
 
+returns the current framebuffer height in pixels
+
 ### Arguments
 
 No arguments.
@@ -809,8 +811,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL int sapp_height ( void )
 ```
-
-returns the current framebuffer height in pixels
 
 **Native result:** `int`.
 
@@ -830,6 +830,8 @@ Source: [sokol_app.h:2209](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_92c9b5f64733519e"></a>
 ## `sapp_heightf`
 
+same as sapp_height(), but returns float
+
 ### Arguments
 
 No arguments.
@@ -839,8 +841,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL float sapp_heightf ( void )
 ```
-
-same as sapp_height(), but returns float
 
 **Native result:** `float`.
 
@@ -872,6 +872,8 @@ Source: [sokol_app.h:2211](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_61014fbc9ed4db07"></a>
 ## `sapp_high_dpi`
 
+returns true when high_dpi was requested and actually running in a high-dpi scenario
+
 ### Arguments
 
 No arguments.
@@ -881,8 +883,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL bool sapp_high_dpi ( void )
 ```
-
-returns true when high_dpi was requested and actually running in a high-dpi scenario
 
 **Native result:** `bool`.
 
@@ -902,6 +902,8 @@ Source: [sokol_app.h:2219](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_115d6c5f6c6f923e"></a>
 ## `sapp_html5_ask_leave_site`
 
+HTML5: enable or disable the hardwired "Leave Site?" dialog box
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -911,8 +913,6 @@ Source: [sokol_app.h:2219](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_html5_ask_leave_site ( bool ask )
 ```
-
-HTML5: enable or disable the hardwired "Leave Site?" dialog box
 
 **Native result:** `void`.
 
@@ -932,6 +932,8 @@ Source: [sokol_app.h:2286](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_f9c702824701754a"></a>
 ## `sapp_html5_fetch_dropped_file`
 
+HTML5: asynchronously load the content of a dropped file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -941,8 +943,6 @@ Source: [sokol_app.h:2286](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_html5_fetch_dropped_file ( const sapp_html5_fetch_request * request )
 ```
-
-HTML5: asynchronously load the content of a dropped file
 
 **Native result:** `void`.
 
@@ -962,6 +962,8 @@ Source: [sokol_app.h:2290](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_083771a9cc950cc0"></a>
 ## `sapp_html5_get_dropped_file_size`
 
+HTML5: get byte size of a dropped file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -973,8 +975,6 @@ Source: [sokol_app.h:2290](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL uint32_t sapp_html5_get_dropped_file_size ( int index )
 ```
-
-HTML5: get byte size of a dropped file
 
 **Native result:** `uint32_t`.
 
@@ -1006,6 +1006,8 @@ Source: [sokol_app.h:2288](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_c6812a963cca1085"></a>
 ## `sapp_ios_get_window`
 
+iOS: get bridged pointer to iOS UIWindow
+
 ### Arguments
 
 No arguments.
@@ -1015,8 +1017,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_ios_get_window ( void )
 ```
-
-iOS: get bridged pointer to iOS UIWindow
 
 **Native result:** `const void *`.
 
@@ -1036,6 +1036,8 @@ Source: [sokol_app.h:2295](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_a8952dcd462fe061"></a>
 ## `sapp_is_fullscreen`
 
+query fullscreen mode
+
 ### Arguments
 
 No arguments.
@@ -1045,8 +1047,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL bool sapp_is_fullscreen ( void )
 ```
-
-query fullscreen mode
 
 **Native result:** `bool`.
 
@@ -1066,6 +1066,8 @@ Source: [sokol_app.h:2227](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_8258145ffae37235"></a>
 ## `sapp_isvalid`
 
+returns true after sokol-app has been initialized
+
 ### Arguments
 
 No arguments.
@@ -1075,8 +1077,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL bool sapp_isvalid ( void )
 ```
-
-returns true after sokol-app has been initialized
 
 **Native result:** `bool`.
 
@@ -1096,6 +1096,8 @@ Source: [sokol_app.h:2203](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_09b7d6954ccbf63e"></a>
 ## `sapp_keyboard_shown`
 
+return true if the mobile device onscreen keyboard is currently shown
+
 ### Arguments
 
 No arguments.
@@ -1105,8 +1107,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL bool sapp_keyboard_shown ( void )
 ```
-
-return true if the mobile device onscreen keyboard is currently shown
 
 **Native result:** `bool`.
 
@@ -1126,6 +1126,8 @@ Source: [sokol_app.h:2225](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_ba882ce11468e55a"></a>
 ## `sapp_lock_mouse`
 
+enable/disable mouse-pointer-lock mode
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1135,8 +1137,6 @@ Source: [sokol_app.h:2225](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_lock_mouse ( bool lock )
 ```
-
-enable/disable mouse-pointer-lock mode
 
 **Native result:** `void`.
 
@@ -1156,6 +1156,8 @@ Source: [sokol_app.h:2235](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_cb8db6d5b7fc4ce9"></a>
 ## `sapp_macos_get_window`
 
+macOS: get bridged pointer to macOS NSWindow
+
 ### Arguments
 
 No arguments.
@@ -1165,8 +1167,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_macos_get_window ( void )
 ```
-
-macOS: get bridged pointer to macOS NSWindow
 
 **Native result:** `const void *`.
 
@@ -1186,6 +1186,8 @@ Source: [sokol_app.h:2293](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_855b2eeaa5fe6064"></a>
 ## `sapp_mouse_locked`
 
+return true if in mouse-pointer-lock mode (this may toggle a few frames later)
+
 ### Arguments
 
 No arguments.
@@ -1195,8 +1197,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL bool sapp_mouse_locked ( void )
 ```
-
-return true if in mouse-pointer-lock mode (this may toggle a few frames later)
 
 **Native result:** `bool`.
 
@@ -1216,6 +1216,8 @@ Source: [sokol_app.h:2237](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_6c5c5270c1bb6cbc"></a>
 ## `sapp_mouse_shown`
 
+show or hide the mouse cursor
+
 ### Arguments
 
 No arguments.
@@ -1225,8 +1227,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL bool sapp_mouse_shown ( void )
 ```
-
-show or hide the mouse cursor
 
 **Native result:** `bool`.
 
@@ -1246,6 +1246,8 @@ Source: [sokol_app.h:2233](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_8357d0cbe844e672"></a>
 ## `sapp_query_desc`
 
+return a copy of the sapp_desc structure
+
 ### Arguments
 
 No arguments.
@@ -1255,8 +1257,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL sapp_desc sapp_query_desc ( void )
 ```
-
-return a copy of the sapp_desc structure
 
 **Native result:** `sapp_desc`.
 
@@ -1276,6 +1276,8 @@ Source: [sokol_app.h:2249](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_490a09576b9fb415"></a>
 ## `sapp_quit`
 
+initiate a "hard quit" (quit application without sending SAPP_EVENTTYPE_QUIT_REQUESTED)
+
 ### Arguments
 
 No arguments.
@@ -1283,8 +1285,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL void sapp_quit ( void )
 ```
-
-initiate a "hard quit" (quit application without sending SAPP_EVENTTYPE_QUIT_REQUESTED)
 
 **Native result:** `void`.
 
@@ -1304,6 +1304,8 @@ Source: [sokol_app.h:2255](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_da473aa61e98e4e4"></a>
 ## `sapp_request_quit`
 
+initiate a "soft quit" (sends SAPP_EVENTTYPE_QUIT_REQUESTED)
+
 ### Arguments
 
 No arguments.
@@ -1311,8 +1313,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL void sapp_request_quit ( void )
 ```
-
-initiate a "soft quit" (sends SAPP_EVENTTYPE_QUIT_REQUESTED)
 
 **Native result:** `void`.
 
@@ -1332,6 +1332,8 @@ Source: [sokol_app.h:2251](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_235e5a78a9c0715a"></a>
 ## `sapp_run`
 
+special run-function for SOKOL_NO_ENTRY (in standard mode this is an empty stub)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1341,8 +1343,6 @@ Source: [sokol_app.h:2251](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_run ( const sapp_desc * desc )
 ```
-
-special run-function for SOKOL_NO_ENTRY (in standard mode this is an empty stub)
 
 **Native result:** `void`.
 
@@ -1362,6 +1362,8 @@ Source: [sokol_app.h:2278](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_0d9435c8130395e8"></a>
 ## `sapp_sample_count`
 
+get default framebuffer sample count
+
 ### Arguments
 
 No arguments.
@@ -1371,8 +1373,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL int sapp_sample_count ( void )
 ```
-
-get default framebuffer sample count
 
 **Native result:** `int`.
 
@@ -1392,6 +1392,8 @@ Source: [sokol_app.h:2217](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_8876c61ce2715fb6"></a>
 ## `sapp_set_clipboard_string`
 
+write string into clipboard
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1401,8 +1403,6 @@ Source: [sokol_app.h:2217](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_set_clipboard_string ( const char * str )
 ```
-
-write string into clipboard
 
 **Native result:** `void`.
 
@@ -1422,6 +1422,8 @@ Source: [sokol_app.h:2265](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_64fc134a29f79b1f"></a>
 ## `sapp_set_icon`
 
+set the window icon (only on Windows and Linux)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1431,8 +1433,6 @@ Source: [sokol_app.h:2265](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_set_icon ( const sapp_icon_desc * icon_desc )
 ```
-
-set the window icon (only on Windows and Linux)
 
 **Native result:** `void`.
 
@@ -1452,6 +1452,8 @@ Source: [sokol_app.h:2271](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_4f9a788a55e2a66d"></a>
 ## `sapp_set_mouse_cursor`
 
+set mouse cursor type
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1461,8 +1463,6 @@ Source: [sokol_app.h:2271](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_set_mouse_cursor ( sapp_mouse_cursor cursor )
 ```
-
-set mouse cursor type
 
 **Native result:** `void`.
 
@@ -1482,6 +1482,8 @@ Source: [sokol_app.h:2239](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_a16182cb1264fa3c"></a>
 ## `sapp_set_window_title`
 
+set the window title (only on desktop platforms)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1491,8 +1493,6 @@ Source: [sokol_app.h:2239](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_set_window_title ( const char * str )
 ```
-
-set the window title (only on desktop platforms)
 
 **Native result:** `void`.
 
@@ -1512,6 +1512,8 @@ Source: [sokol_app.h:2269](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_466f09151d4ab72e"></a>
 ## `sapp_show_keyboard`
 
+show or hide the mobile device onscreen keyboard
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1521,8 +1523,6 @@ Source: [sokol_app.h:2269](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_show_keyboard ( bool show )
 ```
-
-show or hide the mobile device onscreen keyboard
 
 **Native result:** `void`.
 
@@ -1542,6 +1542,8 @@ Source: [sokol_app.h:2223](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_84398679bc19841f"></a>
 ## `sapp_show_mouse`
 
+show or hide the mouse cursor
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1551,8 +1553,6 @@ Source: [sokol_app.h:2223](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_show_mouse ( bool show )
 ```
-
-show or hide the mouse cursor
 
 **Native result:** `void`.
 
@@ -1585,6 +1585,8 @@ Source: [sokol_app.h:2231](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_5cad4510bc023e6b"></a>
 ## `sapp_toggle_fullscreen`
 
+toggle fullscreen mode
+
 ### Arguments
 
 No arguments.
@@ -1592,8 +1594,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL void sapp_toggle_fullscreen ( void )
 ```
-
-toggle fullscreen mode
 
 **Native result:** `void`.
 
@@ -1613,6 +1613,8 @@ Source: [sokol_app.h:2229](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_f22c39375ce23287"></a>
 ## `sapp_unbind_mouse_cursor_image`
 
+restore the sapp_mouse_cursor enum entry to it's default system appearance
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1622,8 +1624,6 @@ Source: [sokol_app.h:2229](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_APP_API_DECL void sapp_unbind_mouse_cursor_image ( sapp_mouse_cursor cursor )
 ```
-
-restore the sapp_mouse_cursor enum entry to it's default system appearance
 
 **Native result:** `void`.
 
@@ -1643,6 +1643,8 @@ Source: [sokol_app.h:2245](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_57f4d59185203e75"></a>
 ## `sapp_userdata`
 
+return the userdata pointer optionally provided in sapp_desc
+
 ### Arguments
 
 No arguments.
@@ -1652,8 +1654,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL void * sapp_userdata ( void )
 ```
-
-return the userdata pointer optionally provided in sapp_desc
 
 **Native result:** `void *`.
 
@@ -1673,6 +1673,8 @@ Source: [sokol_app.h:2247](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_02bac28d5695febe"></a>
 ## `sapp_width`
 
+returns the current framebuffer width in pixels
+
 ### Arguments
 
 No arguments.
@@ -1682,8 +1684,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL int sapp_width ( void )
 ```
-
-returns the current framebuffer width in pixels
 
 **Native result:** `int`.
 
@@ -1703,6 +1703,8 @@ Source: [sokol_app.h:2205](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_f96bdd372983d3d9"></a>
 ## `sapp_widthf`
 
+same as sapp_width(), but returns float
+
 ### Arguments
 
 No arguments.
@@ -1712,8 +1714,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL float sapp_widthf ( void )
 ```
-
-same as sapp_width(), but returns float
 
 **Native result:** `float`.
 
@@ -1745,6 +1745,8 @@ Source: [sokol_app.h:2207](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_25d842952495a37f"></a>
 ## `sapp_win32_get_hwnd`
 
+Win32: get the HWND window handle
+
 ### Arguments
 
 No arguments.
@@ -1754,8 +1756,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_win32_get_hwnd ( void )
 ```
-
-Win32: get the HWND window handle
 
 **Native result:** `const void *`.
 
@@ -1787,6 +1787,8 @@ Source: [sokol_app.h:2301](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_d19225752bc91e1d"></a>
 ## `sapp_x11_get_display`
 
+X11: get Display
+
 ### Arguments
 
 No arguments.
@@ -1796,8 +1798,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_x11_get_display ( void )
 ```
-
-X11: get Display
 
 **Native result:** `const void *`.
 
@@ -1817,6 +1817,8 @@ Source: [sokol_app.h:2313](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_e2b0c3a3732168e4"></a>
 ## `sapp_x11_get_window`
 
+X11: get Window
+
 ### Arguments
 
 No arguments.
@@ -1826,8 +1828,6 @@ No arguments.
 ```c
 SOKOL_APP_API_DECL const void * sapp_x11_get_window ( void )
 ```
-
-X11: get Window
 
 **Native result:** `const void *`.
 
@@ -1859,6 +1859,8 @@ Source: [sokol_app.h:2311](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_fe8abf2eb106b130"></a>
 ## `sargs_boolean`
 
+return true if key's value is "true", "yes", "on" or an existing key has no value
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1870,8 +1872,6 @@ Source: [sokol_app.h:2311](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_ARGS_API_DECL bool sargs_boolean ( const char * key )
 ```
-
-return true if key's value is "true", "yes", "on" or an existing key has no value
 
 **Native result:** `bool`.
 
@@ -1891,6 +1891,8 @@ Source: [sokol_args.h:350](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_dee5fc551c304078"></a>
 ## `sargs_equals`
 
+return true if val arg matches the value associated with key
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1903,8 +1905,6 @@ Source: [sokol_args.h:350](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_ARGS_API_DECL bool sargs_equals ( const char * key , const char * val )
 ```
-
-return true if val arg matches the value associated with key
 
 **Native result:** `bool`.
 
@@ -1924,6 +1924,8 @@ Source: [sokol_args.h:348](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_994190245292b1f9"></a>
 ## `sargs_exists`
 
+test if an argument exists by key name
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1935,8 +1937,6 @@ Source: [sokol_args.h:348](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_ARGS_API_DECL bool sargs_exists ( const char * key )
 ```
-
-test if an argument exists by key name
 
 **Native result:** `bool`.
 
@@ -1956,6 +1956,8 @@ Source: [sokol_args.h:342](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_d63dee681f910296"></a>
 ## `sargs_find`
 
+get index of arg by key name, return -1 if not exists
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1967,8 +1969,6 @@ Source: [sokol_args.h:342](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_ARGS_API_DECL int sargs_find ( const char * key )
 ```
-
-get index of arg by key name, return -1 if not exists
 
 **Native result:** `int`.
 
@@ -1988,6 +1988,8 @@ Source: [sokol_args.h:352](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_222b6bf6e6ff7fc2"></a>
 ## `sargs_isvalid`
 
+true between sargs_setup() and sargs_shutdown()
+
 ### Arguments
 
 No arguments.
@@ -1997,8 +1999,6 @@ No arguments.
 ```c
 SOKOL_ARGS_API_DECL bool sargs_isvalid ( void )
 ```
-
-true between sargs_setup() and sargs_shutdown()
 
 **Native result:** `bool`.
 
@@ -2032,6 +2032,8 @@ Source: [sokol_args.h:340](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_7230a82a34f47566"></a>
 ## `sargs_key_at`
 
+get key name of argument at index, or empty string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2043,8 +2045,6 @@ Source: [sokol_args.h:340](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_key_at ( int index )
 ```
-
-get key name of argument at index, or empty string
 
 **Native result:** `const char *`.
 
@@ -2064,6 +2064,8 @@ Source: [sokol_args.h:356](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_e48bd3f1f2923583"></a>
 ## `sargs_num_args`
 
+get number of parsed arguments
+
 ### Arguments
 
 No arguments.
@@ -2073,8 +2075,6 @@ No arguments.
 ```c
 SOKOL_ARGS_API_DECL int sargs_num_args ( void )
 ```
-
-get number of parsed arguments
 
 **Native result:** `int`.
 
@@ -2094,6 +2094,8 @@ Source: [sokol_args.h:354](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_2571d1b93ea694fe"></a>
 ## `sargs_setup`
 
+setup sokol-args
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2103,8 +2105,6 @@ Source: [sokol_args.h:354](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_ARGS_API_DECL void sargs_setup ( const sargs_desc * desc )
 ```
-
-setup sokol-args
 
 **Native result:** `void`.
 
@@ -2124,6 +2124,8 @@ Source: [sokol_args.h:336](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_bbb9f8b48e5a2bb7"></a>
 ## `sargs_shutdown`
 
+shutdown sokol-args
+
 ### Arguments
 
 No arguments.
@@ -2131,8 +2133,6 @@ No arguments.
 ```c
 SOKOL_ARGS_API_DECL void sargs_shutdown ( void )
 ```
-
-shutdown sokol-args
 
 **Native result:** `void`.
 
@@ -2152,6 +2152,8 @@ Source: [sokol_args.h:338](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_b586ff9c91aedc3c"></a>
 ## `sargs_value`
 
+get value by key name, return empty string if key doesn't exist or an existing key has no value
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2163,8 +2165,6 @@ Source: [sokol_args.h:338](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value ( const char * key )
 ```
-
-get value by key name, return empty string if key doesn't exist or an existing key has no value
 
 **Native result:** `const char *`.
 
@@ -2184,6 +2184,8 @@ Source: [sokol_args.h:344](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_bd98e08bf3880ac4"></a>
 ## `sargs_value_at`
 
+get value string of argument at index, or empty string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2195,8 +2197,6 @@ Source: [sokol_args.h:344](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_at ( int index )
 ```
-
-get value string of argument at index, or empty string
 
 **Native result:** `const char *`.
 
@@ -2216,6 +2216,8 @@ Source: [sokol_args.h:358](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_f89beab4a60f10ac"></a>
 ## `sargs_value_def`
 
+get value by key name, return provided default if key doesn't exist or has no value
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2228,8 +2230,6 @@ Source: [sokol_args.h:358](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_ARGS_API_DECL const char * sargs_value_def ( const char * key , const char * def )
 ```
-
-get value by key name, return provided default if key doesn't exist or has no value
 
 **Native result:** `const char *`.
 
@@ -2249,6 +2249,8 @@ Source: [sokol_args.h:346](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_00feed6ad57d195a"></a>
 ## `scb_apply_bindings`
 
+record apply bindings command
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2259,8 +2261,6 @@ Source: [sokol_args.h:346](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_bindings ( scb_cmdbuf cb , const sg_bindings * bindings )
 ```
-
-record apply bindings command
 
 **Native result:** `void`.
 
@@ -2280,6 +2280,8 @@ Source: [sokol_cmdbuf.h:427](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_ea490dac4c73e808"></a>
 ## `scb_apply_pipeline`
 
+record apply pipeline command
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2290,8 +2292,6 @@ Source: [sokol_cmdbuf.h:427](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_pipeline ( scb_cmdbuf cb , sg_pipeline pip )
 ```
-
-record apply pipeline command
 
 **Native result:** `void`.
 
@@ -2311,6 +2311,8 @@ Source: [sokol_cmdbuf.h:425](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_e42221d3c491d903"></a>
 ## `scb_apply_scissor_rect`
 
+record apply-scissor-rect command (integer variant)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2325,8 +2327,6 @@ Source: [sokol_cmdbuf.h:425](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rect ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
 ```
-
-record apply-scissor-rect command (integer variant)
 
 **Native result:** `void`.
 
@@ -2346,6 +2346,8 @@ Source: [sokol_cmdbuf.h:421](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_9bf32404a33fb0b5"></a>
 ## `scb_apply_scissor_rectf`
 
+record apply-scissor-rect command (float variant)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2360,8 +2362,6 @@ Source: [sokol_cmdbuf.h:421](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rectf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
 ```
-
-record apply-scissor-rect command (float variant)
 
 **Native result:** `void`.
 
@@ -2381,6 +2381,8 @@ Source: [sokol_cmdbuf.h:423](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_0b23ca2b2e7d7f79"></a>
 ## `scb_apply_uniforms`
 
+record apply uniforms command
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2392,8 +2394,6 @@ Source: [sokol_cmdbuf.h:423](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_uniforms ( scb_cmdbuf cb , int ub_slot , const sg_range * data )
 ```
-
-record apply uniforms command
 
 **Native result:** `void`.
 
@@ -2413,6 +2413,8 @@ Source: [sokol_cmdbuf.h:429](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_5d0e3812176532b4"></a>
 ## `scb_apply_viewport`
 
+record apply-viewport command (integer variant)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2427,8 +2429,6 @@ Source: [sokol_cmdbuf.h:429](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewport ( scb_cmdbuf cb , int x , int y , int width , int height , bool origin_top_left )
 ```
-
-record apply-viewport command (integer variant)
 
 **Native result:** `void`.
 
@@ -2448,6 +2448,8 @@ Source: [sokol_cmdbuf.h:417](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_8f6b065fa88c7568"></a>
 ## `scb_apply_viewportf`
 
+record apply-viewport command (float variant)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2462,8 +2464,6 @@ Source: [sokol_cmdbuf.h:417](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_apply_viewportf ( scb_cmdbuf cb , float x , float y , float width , float height , bool origin_top_left )
 ```
-
-record apply-viewport command (float variant)
 
 **Native result:** `void`.
 
@@ -2483,6 +2483,8 @@ Source: [sokol_cmdbuf.h:419](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_62571f3d562178bd"></a>
 ## `scb_destroy_cmdbuf`
 
+destroy cmdbuf object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2492,8 +2494,6 @@ Source: [sokol_cmdbuf.h:419](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_destroy_cmdbuf ( scb_cmdbuf cb )
 ```
-
-destroy cmdbuf object
 
 **Native result:** `void`.
 
@@ -2513,6 +2513,8 @@ Source: [sokol_cmdbuf.h:410](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_5829eee1bfbab247"></a>
 ## `scb_dispatch`
 
+record dispatch command
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2525,8 +2527,6 @@ Source: [sokol_cmdbuf.h:410](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_dispatch ( scb_cmdbuf cb , int num_groups_x , int num_groups_y , int num_groups_z )
 ```
-
-record dispatch command
 
 **Native result:** `void`.
 
@@ -2546,6 +2546,8 @@ Source: [sokol_cmdbuf.h:437](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_861e61afa6a4304e"></a>
 ## `scb_dispatch_indirect`
 
+record dispatch-indirect command
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2557,8 +2559,6 @@ Source: [sokol_cmdbuf.h:437](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_dispatch_indirect ( scb_cmdbuf cb , sg_buffer buf , int offset )
 ```
-
-record dispatch-indirect command
 
 **Native result:** `void`.
 
@@ -2578,6 +2578,8 @@ Source: [sokol_cmdbuf.h:439](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_f90d8b9bff619402"></a>
 ## `scb_draw`
 
+record draw command
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2590,8 +2592,6 @@ Source: [sokol_cmdbuf.h:439](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_draw ( scb_cmdbuf cb , int base_element , int num_elements , int num_instances )
 ```
-
-record draw command
 
 **Native result:** `void`.
 
@@ -2611,6 +2611,8 @@ Source: [sokol_cmdbuf.h:431](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_a199630b026537eb"></a>
 ## `scb_draw_ex`
 
+record draw-ex command
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2625,8 +2627,6 @@ Source: [sokol_cmdbuf.h:431](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_draw_ex ( scb_cmdbuf cb , int base_element , int num_elements , int num_instances , int base_vertex , int base_instance )
 ```
-
-record draw-ex command
 
 **Native result:** `void`.
 
@@ -2646,6 +2646,8 @@ Source: [sokol_cmdbuf.h:433](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_f369882713cd681c"></a>
 ## `scb_draw_indirect`
 
+record draw-indirect command
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2657,8 +2659,6 @@ Source: [sokol_cmdbuf.h:433](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_draw_indirect ( scb_cmdbuf cb , sg_buffer buf , int offset )
 ```
-
-record draw-indirect command
 
 **Native result:** `void`.
 
@@ -2678,6 +2678,8 @@ Source: [sokol_cmdbuf.h:435](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_6dbac76ff62de967"></a>
 ## `scb_make_cmdbuf`
 
+create a cmdbuf object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2689,8 +2691,6 @@ Source: [sokol_cmdbuf.h:435](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf scb_make_cmdbuf ( const scb_cmdbuf_desc * desc )
 ```
-
-create a cmdbuf object
 
 **Native result:** `scb_cmdbuf`.
 
@@ -2710,6 +2710,8 @@ Source: [sokol_cmdbuf.h:408](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_838140879eaa6e1a"></a>
 ## `scb_query_cmdbuf_info`
 
+query current command buffer properties
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2721,8 +2723,6 @@ Source: [sokol_cmdbuf.h:408](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL scb_cmdbuf_info scb_query_cmdbuf_info ( scb_cmdbuf cb )
 ```
-
-query current command buffer properties
 
 **Native result:** `scb_cmdbuf_info`.
 
@@ -2742,6 +2742,8 @@ Source: [sokol_cmdbuf.h:444](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_7ecd18d74d578286"></a>
 ## `scb_query_cmdbuf_state`
 
+query command buffer resource state (valid, failed, invalid)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2753,8 +2755,6 @@ Source: [sokol_cmdbuf.h:444](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL scb_resource_state scb_query_cmdbuf_state ( scb_cmdbuf cb )
 ```
-
-query command buffer resource state (valid, failed, invalid)
 
 **Native result:** `scb_resource_state`.
 
@@ -2774,6 +2774,8 @@ Source: [sokol_cmdbuf.h:442](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_f70805c15cb5d53d"></a>
 ## `scb_reset`
 
+reset a recorded command buffer, discarding its content
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2783,8 +2785,6 @@ Source: [sokol_cmdbuf.h:442](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_reset ( scb_cmdbuf cb )
 ```
-
-reset a recorded command buffer, discarding its content
 
 **Native result:** `void`.
 
@@ -2817,6 +2817,8 @@ Source: [sokol_cmdbuf.h:414](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_f2d045ae349cc935"></a>
 ## `scb_setup`
 
+setup sokol-cmdbuf
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2826,8 +2828,6 @@ Source: [sokol_cmdbuf.h:414](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_setup ( const scb_desc * desc )
 ```
-
-setup sokol-cmdbuf
 
 **Native result:** `void`.
 
@@ -2847,6 +2847,8 @@ Source: [sokol_cmdbuf.h:403](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_2688487161835955"></a>
 ## `scb_shutdown`
 
+shutdown sokol-cmdbuf
+
 ### Arguments
 
 No arguments.
@@ -2854,8 +2856,6 @@ No arguments.
 ```c
 SOKOL_CMDBUF_API_DECL void scb_shutdown ( void )
 ```
-
-shutdown sokol-cmdbuf
 
 **Native result:** `void`.
 
@@ -2875,6 +2875,8 @@ Source: [sokol_cmdbuf.h:405](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_9473501d55c3ffb2"></a>
 ## `scb_submit`
 
+submit command buffer to sokol-gfx and rewind the command buffer (call inside a sokol-gfx pass)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2884,8 +2886,6 @@ Source: [sokol_cmdbuf.h:405](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_CMDBUF_API_DECL void scb_submit ( scb_cmdbuf cb )
 ```
-
-submit command buffer to sokol-gfx and rewind the command buffer (call inside a sokol-gfx pass)
 
 **Native result:** `void`.
 
@@ -2918,6 +2918,8 @@ Source: [sokol_cmdbuf.h:412](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_1b243b73f44475aa"></a>
 ## `sdtx_canvas`
 
+set a new virtual canvas size in screen pixels
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2928,8 +2930,6 @@ Source: [sokol_cmdbuf.h:412](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_canvas ( float w , float h )
 ```
-
-set a new virtual canvas size in screen pixels
 
 **Native result:** `void`.
 
@@ -2977,6 +2977,8 @@ Source: [sokol_debugtext.h:748](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_6bec9442227d3dbe"></a>
 ## `sdtx_color3b`
 
+set the current text color
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2988,8 +2990,6 @@ Source: [sokol_debugtext.h:748](https://github.com/floooh/sokol/blob/09558a10085
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_color3b ( uint8_t r , uint8_t g , uint8_t b )
 ```
-
-set the current text color
 
 **Native result:** `void`.
 
@@ -3240,6 +3240,8 @@ Source: [sokol_debugtext.h:710](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_c338f542c7e21e39"></a>
 ## `sdtx_draw`
 
+drawing functions (call inside sokol-gfx render pass)
+
 ### Arguments
 
 No arguments.
@@ -3247,8 +3249,6 @@ No arguments.
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_draw ( void )
 ```
-
-drawing functions (call inside sokol-gfx render pass)
 
 **Native result:** `void`.
 
@@ -3296,6 +3296,8 @@ Source: [sokol_debugtext.h:718](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_ef0e67f19d58f34e"></a>
 ## `sdtx_font`
 
+switch to a different font
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3305,8 +3307,6 @@ Source: [sokol_debugtext.h:718](https://github.com/floooh/sokol/blob/09558a10085
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_font ( int font_index )
 ```
-
-switch to a different font
 
 **Native result:** `void`.
 
@@ -3382,6 +3382,8 @@ Source: [sokol_debugtext.h:704](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_1c124ff15efc715e"></a>
 ## `sdtx_font_kc853`
 
+builtin font data (use to populate sdtx_desc.font[])
+
 ### Arguments
 
 No arguments.
@@ -3391,8 +3393,6 @@ No arguments.
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc853 ( void )
 ```
-
-builtin font data (use to populate sdtx_desc.font[])
 
 **Native result:** `sdtx_font_desc_t`.
 
@@ -3496,6 +3496,8 @@ Source: [sokol_debugtext.h:703](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_f5daf4dc9ed8cedf"></a>
 ## `sdtx_get_cleared_fmt_buffer`
 
+language bindings helper: get the internal printf format buffer
+
 ### Arguments
 
 No arguments.
@@ -3505,8 +3507,6 @@ No arguments.
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_range sdtx_get_cleared_fmt_buffer ( void )
 ```
-
-language bindings helper: get the internal printf format buffer
 
 **Native result:** `sdtx_range`.
 
@@ -3568,6 +3568,8 @@ Source: [sokol_debugtext.h:712](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_093d3a6c6fa8a54a"></a>
 ## `sdtx_home`
 
+cursor movement functions (relative to origin in character grid coordinates)
+
 ### Arguments
 
 No arguments.
@@ -3575,8 +3577,6 @@ No arguments.
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_home ( void )
 ```
-
-cursor movement functions (relative to origin in character grid coordinates)
 
 **Native result:** `void`.
 
@@ -3596,6 +3596,8 @@ Source: [sokol_debugtext.h:733](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_a201bc2aea883220"></a>
 ## `sdtx_layer`
 
+switch render layer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3605,8 +3607,6 @@ Source: [sokol_debugtext.h:733](https://github.com/floooh/sokol/blob/09558a10085
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_layer ( int layer_id )
 ```
-
-switch render layer
 
 **Native result:** `void`.
 
@@ -3626,6 +3626,8 @@ Source: [sokol_debugtext.h:721](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_61786012798584d1"></a>
 ## `sdtx_make_context`
 
+context functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3637,8 +3639,6 @@ Source: [sokol_debugtext.h:721](https://github.com/floooh/sokol/blob/09558a10085
 ```c
 SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_make_context ( const sdtx_context_desc_t * desc )
 ```
-
-context functions
 
 **Native result:** `sdtx_context`.
 
@@ -3743,6 +3743,8 @@ Source: [sokol_debugtext.h:740](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_203dc6b697e9ade7"></a>
 ## `sdtx_origin`
 
+set a new origin in character grid coordinates
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3753,8 +3755,6 @@ Source: [sokol_debugtext.h:740](https://github.com/floooh/sokol/blob/09558a10085
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_origin ( float x , float y )
 ```
-
-set a new origin in character grid coordinates
 
 **Native result:** `void`.
 
@@ -3888,6 +3888,8 @@ Source: [sokol_debugtext.h:754](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_0636c408909c897a"></a>
 ## `sdtx_putc`
 
+text rendering
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3897,8 +3899,6 @@ Source: [sokol_debugtext.h:754](https://github.com/floooh/sokol/blob/09558a10085
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_putc ( char c )
 ```
-
-text rendering
 
 **Native result:** `void`.
 
@@ -4003,6 +4003,8 @@ Source: [sokol_debugtext.h:711](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_3a78e512e288d930"></a>
 ## `sdtx_setup`
 
+initialization/shutdown
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4012,8 +4014,6 @@ Source: [sokol_debugtext.h:711](https://github.com/floooh/sokol/blob/09558a10085
 ```c
 SOKOL_DEBUGTEXT_API_DECL void sdtx_setup ( const sdtx_desc_t * desc )
 ```
-
-initialization/shutdown
 
 **Native result:** `void`.
 
@@ -4090,6 +4090,8 @@ Source: [sokol_debugtext.h:755](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_14f001ecf379b527"></a>
 ## `sfb_destroy_framebuffer`
 
+destroy framebuffer object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4099,8 +4101,6 @@ Source: [sokol_debugtext.h:755](https://github.com/floooh/sokol/blob/09558a10085
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_destroy_framebuffer ( sfb_framebuffer fb )
 ```
-
-destroy framebuffer object
 
 **Native result:** `void`.
 
@@ -4120,6 +4120,8 @@ Source: [sokol_framebuffer.h:538](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_4bb429fb25b09e58"></a>
 ## `sfb_make_framebuffer`
 
+create a framebuffer object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4131,8 +4133,6 @@ Source: [sokol_framebuffer.h:538](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer sfb_make_framebuffer ( const sfb_framebuffer_desc * desc )
 ```
-
-create a framebuffer object
 
 **Native result:** `sfb_framebuffer`.
 
@@ -4167,6 +4167,8 @@ Source: [sokol_framebuffer.h:536](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_46973499858fb29b"></a>
 ## `sfb_query_framebuffer_desc`
 
+query the framebuffer desc, with default values patched in
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4178,8 +4180,6 @@ Source: [sokol_framebuffer.h:536](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_desc sfb_query_framebuffer_desc ( sfb_framebuffer fb )
 ```
-
-query the framebuffer desc, with default values patched in
 
 **Native result:** `sfb_framebuffer_desc`.
 
@@ -4199,6 +4199,8 @@ Source: [sokol_framebuffer.h:553](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_a342b8e63fa0d465"></a>
 ## `sfb_query_framebuffer_info`
 
+query current framebuffer properties
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4210,8 +4212,6 @@ Source: [sokol_framebuffer.h:553](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_info sfb_query_framebuffer_info ( sfb_framebuffer fb )
 ```
-
-query current framebuffer properties
 
 **Native result:** `sfb_framebuffer_info`.
 
@@ -4231,6 +4231,8 @@ Source: [sokol_framebuffer.h:551](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_037e1ee040cc35cc"></a>
 ## `sfb_query_framebuffer_state`
 
+query framebuffer resource state (valid or failed)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4242,8 +4244,6 @@ Source: [sokol_framebuffer.h:551](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FRAMEBUFFER_API_DECL sfb_resource_state sfb_query_framebuffer_state ( sfb_framebuffer fb )
 ```
-
-query framebuffer resource state (valid or failed)
 
 **Native result:** `sfb_resource_state`.
 
@@ -4263,6 +4263,8 @@ Source: [sokol_framebuffer.h:549](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_28e1fb3c968a5a5c"></a>
 ## `sfb_render`
 
+draw framebuffer content with default shader (must be called inside a sokol-gfx render pass)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4272,8 +4274,6 @@ Source: [sokol_framebuffer.h:549](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render ( sfb_framebuffer fb )
 ```
-
-draw framebuffer content with default shader (must be called inside a sokol-gfx render pass)
 
 **Native result:** `void`.
 
@@ -4293,6 +4293,8 @@ Source: [sokol_framebuffer.h:544](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_bfc15723a39ef88a"></a>
 ## `sfb_render_ex`
 
+draw framebuffer content with injected shader (must be called inside a sokol-gfx render pass)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4303,8 +4305,6 @@ Source: [sokol_framebuffer.h:544](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_render_ex ( sfb_framebuffer fb , const sfb_render_desc * desc )
 ```
-
-draw framebuffer content with injected shader (must be called inside a sokol-gfx render pass)
 
 **Native result:** `void`.
 
@@ -4324,6 +4324,8 @@ Source: [sokol_framebuffer.h:546](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_52e8da7ad0fd667e"></a>
 ## `sfb_resize`
 
+resize internal images (no-op if resize isn't needed), return true when images had to be re-created
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4336,8 +4338,6 @@ Source: [sokol_framebuffer.h:546](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FRAMEBUFFER_API_DECL bool sfb_resize ( sfb_framebuffer fb , const sfb_resize_desc * desc )
 ```
-
-resize internal images (no-op if resize isn't needed), return true when images had to be re-created
 
 **Native result:** `bool`.
 
@@ -4371,6 +4371,8 @@ Source: [sokol_framebuffer.h:540](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_11c4cd32053f073a"></a>
 ## `sfb_setup`
 
+setup sokol-framebuffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4380,8 +4382,6 @@ Source: [sokol_framebuffer.h:540](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_setup ( const sfb_desc * desc )
 ```
-
-setup sokol-framebuffer
 
 **Native result:** `void`.
 
@@ -4401,6 +4401,8 @@ Source: [sokol_framebuffer.h:531](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_277e5712b3f60aaa"></a>
 ## `sfb_shutdown`
 
+shutdown sokol-framebuffer
+
 ### Arguments
 
 No arguments.
@@ -4408,8 +4410,6 @@ No arguments.
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_shutdown ( void )
 ```
-
-shutdown sokol-framebuffer
 
 **Native result:** `void`.
 
@@ -4429,6 +4429,8 @@ Source: [sokol_framebuffer.h:533](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_54a5499b232860c8"></a>
 ## `sfb_update`
 
+update framebuffer and/or color palette content (must be called outside any sokol-gfx pass)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4439,8 +4441,6 @@ Source: [sokol_framebuffer.h:533](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FRAMEBUFFER_API_DECL void sfb_update ( sfb_framebuffer fb , const sfb_update_desc * desc )
 ```
-
-update framebuffer and/or color palette content (must be called outside any sokol-gfx pass)
 
 **Native result:** `void`.
 
@@ -4460,6 +4460,8 @@ Source: [sokol_framebuffer.h:542](https://github.com/floooh/sokol/blob/09558a100
 <a id="method-capi_29e32547e7c87923"></a>
 ## `sfetch_bind_buffer`
 
+bind a data buffer to a request (request must not currently have a buffer bound, must be called from response callback
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4470,8 +4472,6 @@ Source: [sokol_framebuffer.h:542](https://github.com/floooh/sokol/blob/09558a100
 ```c
 SOKOL_FETCH_API_DECL void sfetch_bind_buffer ( sfetch_handle_t h , sfetch_range_t buffer )
 ```
-
-bind a data buffer to a request (request must not currently have a buffer bound, must be called from response callback
 
 **Native result:** `void`.
 
@@ -4491,6 +4491,8 @@ Source: [sokol_fetch.h:1105](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_1d1d0999cd245bf5"></a>
 ## `sfetch_cancel`
 
+cancel a request that's in flight (will call response callback with .cancelled + .finished)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4500,8 +4502,6 @@ Source: [sokol_fetch.h:1105](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_FETCH_API_DECL void sfetch_cancel ( sfetch_handle_t h )
 ```
-
-cancel a request that's in flight (will call response callback with .cancelled + .finished)
 
 **Native result:** `void`.
 
@@ -4521,6 +4521,8 @@ Source: [sokol_fetch.h:1109](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_d57e6fa33b499ea4"></a>
 ## `sfetch_continue`
 
+continue a paused request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4530,8 +4532,6 @@ Source: [sokol_fetch.h:1109](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_FETCH_API_DECL void sfetch_continue ( sfetch_handle_t h )
 ```
-
-continue a paused request
 
 **Native result:** `void`.
 
@@ -4551,6 +4551,8 @@ Source: [sokol_fetch.h:1113](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_e030d28b9a93e786"></a>
 ## `sfetch_desc`
 
+get the desc struct that was passed to sfetch_setup()
+
 ### Arguments
 
 No arguments.
@@ -4560,8 +4562,6 @@ No arguments.
 ```c
 SOKOL_FETCH_API_DECL sfetch_desc_t sfetch_desc ( void )
 ```
-
-get the desc struct that was passed to sfetch_setup()
 
 **Native result:** `sfetch_desc_t`.
 
@@ -4581,6 +4581,8 @@ Source: [sokol_fetch.h:1091](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_c816a048b9fc50a1"></a>
 ## `sfetch_dowork`
 
+do per-frame work, moves requests into and out of IO threads, and invokes response-callbacks
+
 ### Arguments
 
 No arguments.
@@ -4588,8 +4590,6 @@ No arguments.
 ```c
 SOKOL_FETCH_API_DECL void sfetch_dowork ( void )
 ```
-
-do per-frame work, moves requests into and out of IO threads, and invokes response-callbacks
 
 **Native result:** `void`.
 
@@ -4609,6 +4609,8 @@ Source: [sokol_fetch.h:1102](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_a423a31cacd78c04"></a>
 ## `sfetch_handle_valid`
 
+return true if a handle is valid *and* the request is alive
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4620,8 +4622,6 @@ Source: [sokol_fetch.h:1102](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_FETCH_API_DECL bool sfetch_handle_valid ( sfetch_handle_t h )
 ```
-
-return true if a handle is valid *and* the request is alive
 
 **Native result:** `bool`.
 
@@ -4655,6 +4655,8 @@ Source: [sokol_fetch.h:1100](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_cd4725b56a252026"></a>
 ## `sfetch_max_path`
 
+return the value of the SFETCH_MAX_PATH implementation config value
+
 ### Arguments
 
 No arguments.
@@ -4664,8 +4666,6 @@ No arguments.
 ```c
 SOKOL_FETCH_API_DECL int sfetch_max_path ( void )
 ```
-
-return the value of the SFETCH_MAX_PATH implementation config value
 
 **Native result:** `int`.
 
@@ -4685,6 +4685,8 @@ Source: [sokol_fetch.h:1095](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_335889a590959b85"></a>
 ## `sfetch_max_userdata_bytes`
 
+return the max userdata size in number of bytes (SFETCH_MAX_USERDATA_UINT64 * sizeof(uint64_t))
+
 ### Arguments
 
 No arguments.
@@ -4694,8 +4696,6 @@ No arguments.
 ```c
 SOKOL_FETCH_API_DECL int sfetch_max_userdata_bytes ( void )
 ```
-
-return the max userdata size in number of bytes (SFETCH_MAX_USERDATA_UINT64 * sizeof(uint64_t))
 
 **Native result:** `int`.
 
@@ -4715,6 +4715,8 @@ Source: [sokol_fetch.h:1093](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_33535e37564a56ae"></a>
 ## `sfetch_pause`
 
+pause a request (will call response callback each frame with .paused)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4724,8 +4726,6 @@ Source: [sokol_fetch.h:1093](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_FETCH_API_DECL void sfetch_pause ( sfetch_handle_t h )
 ```
-
-pause a request (will call response callback each frame with .paused)
 
 **Native result:** `void`.
 
@@ -4745,6 +4745,8 @@ Source: [sokol_fetch.h:1111](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_284b03b8528bb0ac"></a>
 ## `sfetch_send`
 
+send a fetch-request, get handle to request back
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4756,8 +4758,6 @@ Source: [sokol_fetch.h:1111](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_FETCH_API_DECL sfetch_handle_t sfetch_send ( const sfetch_request_t * request )
 ```
-
-send a fetch-request, get handle to request back
 
 **Native result:** `sfetch_handle_t`.
 
@@ -4777,6 +4777,8 @@ Source: [sokol_fetch.h:1098](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_4d0aa44ade260cb3"></a>
 ## `sfetch_setup`
 
+setup sokol-fetch (can be called on multiple threads)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4786,8 +4788,6 @@ Source: [sokol_fetch.h:1098](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_FETCH_API_DECL void sfetch_setup ( const sfetch_desc_t * desc )
 ```
-
-setup sokol-fetch (can be called on multiple threads)
 
 **Native result:** `void`.
 
@@ -4807,6 +4807,8 @@ Source: [sokol_fetch.h:1085](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_6ac27dcbe143a197"></a>
 ## `sfetch_shutdown`
 
+discard a sokol-fetch context
+
 ### Arguments
 
 No arguments.
@@ -4814,8 +4816,6 @@ No arguments.
 ```c
 SOKOL_FETCH_API_DECL void sfetch_shutdown ( void )
 ```
-
-discard a sokol-fetch context
 
 **Native result:** `void`.
 
@@ -4835,6 +4835,8 @@ Source: [sokol_fetch.h:1087](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_a7de266250cd401c"></a>
 ## `sfetch_unbind_buffer`
 
+clear the 'buffer binding' of a request, returns previous buffer pointer (can be 0), must be called from response callback
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4846,8 +4848,6 @@ Source: [sokol_fetch.h:1087](https://github.com/floooh/sokol/blob/09558a10085705
 ```c
 SOKOL_FETCH_API_DECL void * sfetch_unbind_buffer ( sfetch_handle_t h )
 ```
-
-clear the 'buffer binding' of a request, returns previous buffer pointer (can be 0), must be called from response callback
 
 **Native result:** `void *`.
 
@@ -4867,6 +4867,8 @@ Source: [sokol_fetch.h:1107](https://github.com/floooh/sokol/blob/09558a10085705
 <a id="method-capi_4d8a6f54865540f1"></a>
 ## `sfetch_valid`
 
+return true if sokol-fetch has been setup
+
 ### Arguments
 
 No arguments.
@@ -4876,8 +4878,6 @@ No arguments.
 ```c
 SOKOL_FETCH_API_DECL bool sfetch_valid ( void )
 ```
-
-return true if sokol-fetch has been setup
 
 **Native result:** `bool`.
 
@@ -4941,6 +4941,8 @@ Source: [sokol_gfx.h:6293](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_09738acafa7e4d1a"></a>
 ## `sg_alloc_buffer`
 
+separate resource allocation and initialization (for async setup)
+
 ### Arguments
 
 No arguments.
@@ -4950,8 +4952,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_alloc_buffer ( void )
 ```
-
-separate resource allocation and initialization (for async setup)
 
 **Native result:** `sg_buffer`.
 
@@ -5324,6 +5324,8 @@ Source: [sokol_gfx.h:6313](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_083a7f9f856384e9"></a>
 ## `sg_begin_pass`
 
+render and compute functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5333,8 +5335,6 @@ Source: [sokol_gfx.h:6313](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL void sg_begin_pass ( const sg_pass * pass )
 ```
-
-render and compute functions
 
 **Native result:** `void`.
 
@@ -5559,6 +5559,8 @@ Source: [sokol_gfx.h:6336](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_6327a15c0ca548e6"></a>
 ## `sg_d3d11_device`
 
+D3D11: return ID3D11Device
+
 ### Arguments
 
 No arguments.
@@ -5568,8 +5570,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_d3d11_device ( void )
 ```
-
-D3D11: return ID3D11Device
 
 **Native result:** `const void *`.
 
@@ -5589,6 +5589,8 @@ Source: [sokol_gfx.h:6546](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_ff2fbfe62da9a483"></a>
 ## `sg_d3d11_device_context`
 
+D3D11: return ID3D11DeviceContext
+
 ### Arguments
 
 No arguments.
@@ -5598,8 +5600,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_d3d11_device_context ( void )
 ```
-
-D3D11: return ID3D11DeviceContext
 
 **Native result:** `const void *`.
 
@@ -5619,6 +5619,8 @@ Source: [sokol_gfx.h:6548](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_50a0653fa3bea8e9"></a>
 ## `sg_d3d11_query_buffer_info`
 
+D3D11: get internal buffer resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5630,8 +5632,6 @@ Source: [sokol_gfx.h:6548](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_buffer_info sg_d3d11_query_buffer_info ( sg_buffer buf )
 ```
-
-D3D11: get internal buffer resource objects
 
 **Native result:** `sg_d3d11_buffer_info`.
 
@@ -5651,6 +5651,8 @@ Source: [sokol_gfx.h:6550](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_ca06fc0762145145"></a>
 ## `sg_d3d11_query_image_info`
 
+D3D11: get internal image resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5662,8 +5664,6 @@ Source: [sokol_gfx.h:6550](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_image_info sg_d3d11_query_image_info ( sg_image img )
 ```
-
-D3D11: get internal image resource objects
 
 **Native result:** `sg_d3d11_image_info`.
 
@@ -5683,6 +5683,8 @@ Source: [sokol_gfx.h:6552](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_fc6dbc9febb90a87"></a>
 ## `sg_d3d11_query_pipeline_info`
 
+D3D11: get internal pipeline resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5694,8 +5696,6 @@ Source: [sokol_gfx.h:6552](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_pipeline_info sg_d3d11_query_pipeline_info ( sg_pipeline pip )
 ```
-
-D3D11: get internal pipeline resource objects
 
 **Native result:** `sg_d3d11_pipeline_info`.
 
@@ -5715,6 +5715,8 @@ Source: [sokol_gfx.h:6558](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_afee6860332f9683"></a>
 ## `sg_d3d11_query_sampler_info`
 
+D3D11: get internal sampler resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5726,8 +5728,6 @@ Source: [sokol_gfx.h:6558](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_sampler_info sg_d3d11_query_sampler_info ( sg_sampler smp )
 ```
-
-D3D11: get internal sampler resource objects
 
 **Native result:** `sg_d3d11_sampler_info`.
 
@@ -5747,6 +5747,8 @@ Source: [sokol_gfx.h:6554](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_fc09662a54efe2c2"></a>
 ## `sg_d3d11_query_shader_info`
 
+D3D11: get internal shader resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5758,8 +5760,6 @@ Source: [sokol_gfx.h:6554](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_shader_info sg_d3d11_query_shader_info ( sg_shader shd )
 ```
-
-D3D11: get internal shader resource objects
 
 **Native result:** `sg_d3d11_shader_info`.
 
@@ -5779,6 +5779,8 @@ Source: [sokol_gfx.h:6556](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_917a2c5203f338a0"></a>
 ## `sg_d3d11_query_view_info`
 
+D3D11: get internal view resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5790,8 +5792,6 @@ Source: [sokol_gfx.h:6556](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_d3d11_view_info sg_d3d11_query_view_info ( sg_view view )
 ```
-
-D3D11: get internal view resource objects
 
 **Native result:** `sg_d3d11_view_info`.
 
@@ -6349,6 +6349,8 @@ Source: [sokol_gfx.h:6321](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_0f85543de587714e"></a>
 ## `sg_enable_stats`
 
+frame and total stats
+
 ### Arguments
 
 No arguments.
@@ -6356,8 +6358,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL void sg_enable_stats ( void )
 ```
-
-frame and total stats
 
 **Native result:** `void`.
 
@@ -6571,6 +6571,8 @@ Source: [sokol_gfx.h:6420](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_40c4068eba976987"></a>
 ## `sg_gl_query_buffer_info`
 
+GL: get internal buffer resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6582,8 +6584,6 @@ Source: [sokol_gfx.h:6420](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_gl_buffer_info sg_gl_query_buffer_info ( sg_buffer buf )
 ```
-
-GL: get internal buffer resource objects
 
 **Native result:** `sg_gl_buffer_info`.
 
@@ -6603,6 +6603,8 @@ Source: [sokol_gfx.h:6605](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_7638835bd159df24"></a>
 ## `sg_gl_query_image_info`
 
+GL: get internal image resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6614,8 +6616,6 @@ Source: [sokol_gfx.h:6605](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_gl_image_info sg_gl_query_image_info ( sg_image img )
 ```
-
-GL: get internal image resource objects
 
 **Native result:** `sg_gl_image_info`.
 
@@ -6635,6 +6635,8 @@ Source: [sokol_gfx.h:6607](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_7f8b0113b465c04b"></a>
 ## `sg_gl_query_sampler_info`
 
+GL: get internal sampler resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6646,8 +6648,6 @@ Source: [sokol_gfx.h:6607](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_gl_sampler_info sg_gl_query_sampler_info ( sg_sampler smp )
 ```
-
-GL: get internal sampler resource objects
 
 **Native result:** `sg_gl_sampler_info`.
 
@@ -6667,6 +6667,8 @@ Source: [sokol_gfx.h:6609](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_3788fdb4396a0267"></a>
 ## `sg_gl_query_shader_info`
 
+GL: get internal shader resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6678,8 +6680,6 @@ Source: [sokol_gfx.h:6609](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_gl_shader_info sg_gl_query_shader_info ( sg_shader shd )
 ```
-
-GL: get internal shader resource objects
 
 **Native result:** `sg_gl_shader_info`.
 
@@ -6699,6 +6699,8 @@ Source: [sokol_gfx.h:6611](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_e8b895ded74f4817"></a>
 ## `sg_gl_query_view_info`
 
+GL: get internal view resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6710,8 +6712,6 @@ Source: [sokol_gfx.h:6611](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_gl_view_info sg_gl_query_view_info ( sg_view view )
 ```
-
-GL: get internal view resource objects
 
 **Native result:** `sg_gl_view_info`.
 
@@ -6992,6 +6992,8 @@ Source: [sokol_gfx.h:6288](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_0c6947c205901ea5"></a>
 ## `sg_make_buffer`
 
+resource creation and destruction
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7003,8 +7005,6 @@ Source: [sokol_gfx.h:6288](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_buffer sg_make_buffer ( const sg_buffer_desc * desc )
 ```
-
-resource creation and destruction
 
 **Native result:** `sg_buffer`.
 
@@ -7315,6 +7315,8 @@ Source: [sokol_gfx.h:6302](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_d13017f1192edad6"></a>
 ## `sg_mtl_command_queue`
 
+Metal: return __bridge-casted MTLCommandQueue
+
 ### Arguments
 
 No arguments.
@@ -7324,8 +7326,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_command_queue ( void )
 ```
-
-Metal: return __bridge-casted MTLCommandQueue
 
 **Native result:** `const void *`.
 
@@ -7345,6 +7345,8 @@ Source: [sokol_gfx.h:6569](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_53d1e166447e156b"></a>
 ## `sg_mtl_compute_command_encoder`
 
+Metal: return __bridge-casted MTLComputeCommandEncoder when inside compute pass (otherwise zero)
+
 ### Arguments
 
 No arguments.
@@ -7354,8 +7356,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_compute_command_encoder ( void )
 ```
-
-Metal: return __bridge-casted MTLComputeCommandEncoder when inside compute pass (otherwise zero)
 
 **Native result:** `const void *`.
 
@@ -7375,6 +7375,8 @@ Source: [sokol_gfx.h:6567](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_e6ce67faa7eef5dc"></a>
 ## `sg_mtl_device`
 
+Metal: return __bridge-casted MTLDevice
+
 ### Arguments
 
 No arguments.
@@ -7384,8 +7386,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_device ( void )
 ```
-
-Metal: return __bridge-casted MTLDevice
 
 **Native result:** `const void *`.
 
@@ -7405,6 +7405,8 @@ Source: [sokol_gfx.h:6563](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_922b23adc829ee28"></a>
 ## `sg_mtl_query_buffer_info`
 
+Metal: get internal __bridge-casted buffer resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7416,8 +7418,6 @@ Source: [sokol_gfx.h:6563](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_mtl_buffer_info sg_mtl_query_buffer_info ( sg_buffer buf )
 ```
-
-Metal: get internal __bridge-casted buffer resource objects
 
 **Native result:** `sg_mtl_buffer_info`.
 
@@ -7437,6 +7437,8 @@ Source: [sokol_gfx.h:6571](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_62c87473198c2377"></a>
 ## `sg_mtl_query_image_info`
 
+Metal: get internal __bridge-casted image resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7448,8 +7450,6 @@ Source: [sokol_gfx.h:6571](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_mtl_image_info sg_mtl_query_image_info ( sg_image img )
 ```
-
-Metal: get internal __bridge-casted image resource objects
 
 **Native result:** `sg_mtl_image_info`.
 
@@ -7469,6 +7469,8 @@ Source: [sokol_gfx.h:6573](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_e28a815c982cbce9"></a>
 ## `sg_mtl_query_pipeline_info`
 
+Metal: get internal __bridge-casted pipeline resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7480,8 +7482,6 @@ Source: [sokol_gfx.h:6573](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_mtl_pipeline_info sg_mtl_query_pipeline_info ( sg_pipeline pip )
 ```
-
-Metal: get internal __bridge-casted pipeline resource objects
 
 **Native result:** `sg_mtl_pipeline_info`.
 
@@ -7501,6 +7501,8 @@ Source: [sokol_gfx.h:6579](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_162617a4eb23ea01"></a>
 ## `sg_mtl_query_sampler_info`
 
+Metal: get internal __bridge-casted sampler resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7512,8 +7514,6 @@ Source: [sokol_gfx.h:6579](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_mtl_sampler_info sg_mtl_query_sampler_info ( sg_sampler smp )
 ```
-
-Metal: get internal __bridge-casted sampler resource objects
 
 **Native result:** `sg_mtl_sampler_info`.
 
@@ -7533,6 +7533,8 @@ Source: [sokol_gfx.h:6575](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_e6cf78e8b5912925"></a>
 ## `sg_mtl_query_shader_info`
 
+Metal: get internal __bridge-casted shader resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7544,8 +7546,6 @@ Source: [sokol_gfx.h:6575](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_mtl_shader_info sg_mtl_query_shader_info ( sg_shader shd )
 ```
-
-Metal: get internal __bridge-casted shader resource objects
 
 **Native result:** `sg_mtl_shader_info`.
 
@@ -7565,6 +7565,8 @@ Source: [sokol_gfx.h:6577](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_25f96e04dc0d3def"></a>
 ## `sg_mtl_render_command_encoder`
 
+Metal: return __bridge-casted MTLRenderCommandEncoder when inside render pass (otherwise zero)
+
 ### Arguments
 
 No arguments.
@@ -7574,8 +7576,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_mtl_render_command_encoder ( void )
 ```
-
-Metal: return __bridge-casted MTLRenderCommandEncoder when inside render pass (otherwise zero)
 
 **Native result:** `const void *`.
 
@@ -7677,6 +7677,8 @@ Source: [sokol_gfx.h:6340](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_6e6b2b4dbcd182d7"></a>
 ## `sg_query_buffer_defaults`
 
+get resource creation desc struct with their default values replaced
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7688,8 +7690,6 @@ Source: [sokol_gfx.h:6340](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_defaults ( const sg_buffer_desc * desc )
 ```
-
-get resource creation desc struct with their default values replaced
 
 **Native result:** `sg_buffer_desc`.
 
@@ -7709,6 +7709,8 @@ Source: [sokol_gfx.h:6368](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_fa304bbf38b053dd"></a>
 ## `sg_query_buffer_desc`
 
+get desc structs matching a specific resource (NOTE that not all creation attributes may be provided)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7720,8 +7722,6 @@ Source: [sokol_gfx.h:6368](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_desc ( sg_buffer buf )
 ```
-
-get desc structs matching a specific resource (NOTE that not all creation attributes may be provided)
 
 **Native result:** `sg_buffer_desc`.
 
@@ -7741,6 +7741,8 @@ Source: [sokol_gfx.h:6361](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_61da51dc43fb38d9"></a>
 ## `sg_query_buffer_info`
 
+get runtime information about a resource
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7752,8 +7754,6 @@ Source: [sokol_gfx.h:6361](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_buffer_info sg_query_buffer_info ( sg_buffer buf )
 ```
-
-get runtime information about a resource
 
 **Native result:** `sg_buffer_info`.
 
@@ -7773,6 +7773,8 @@ Source: [sokol_gfx.h:6354](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_5c8f02a8b41b6479"></a>
 ## `sg_query_buffer_size`
 
+assorted query functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7784,8 +7786,6 @@ Source: [sokol_gfx.h:6354](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL size_t sg_query_buffer_size ( sg_buffer buf )
 ```
-
-assorted query functions
 
 **Native result:** `size_t`.
 
@@ -7817,6 +7817,8 @@ Source: [sokol_gfx.h:6375](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_4a9c4aa72e703ed4"></a>
 ## `sg_query_buffer_state`
 
+get current state of a resource (INITIAL, ALLOC, VALID, FAILED, INVALID)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7828,8 +7830,6 @@ Source: [sokol_gfx.h:6375](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_resource_state sg_query_buffer_state ( sg_buffer buf )
 ```
-
-get current state of a resource (INITIAL, ALLOC, VALID, FAILED, INVALID)
 
 **Native result:** `sg_resource_state`.
 
@@ -7879,6 +7879,8 @@ Source: [sokol_gfx.h:6377](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_9613dda770f3bdd6"></a>
 ## `sg_query_desc`
 
+getting information
+
 ### Arguments
 
 No arguments.
@@ -7888,8 +7890,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL sg_desc sg_query_desc ( void )
 ```
-
-getting information
 
 **Native result:** `sg_desc`.
 
@@ -9185,6 +9185,8 @@ Source: [sokol_gfx.h:6333](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_5ba4459c1b7e019e"></a>
 ## `sg_setup`
 
+setup and misc functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9194,8 +9196,6 @@ Source: [sokol_gfx.h:6333](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL void sg_setup ( const sg_desc * desc )
 ```
-
-setup and misc functions
 
 **Native result:** `void`.
 
@@ -9451,6 +9451,8 @@ Source: [sokol_gfx.h:6414](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_522afd885b313bbe"></a>
 ## `sg_wgpu_command_encoder`
 
+WebGPU: return this frame's WGPUCommandEncoder
+
 ### Arguments
 
 No arguments.
@@ -9460,8 +9462,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_command_encoder ( void )
 ```
-
-WebGPU: return this frame's WGPUCommandEncoder
 
 **Native result:** `const void *`.
 
@@ -9481,6 +9481,8 @@ Source: [sokol_gfx.h:6586](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_b441dc324649bf94"></a>
 ## `sg_wgpu_compute_pass_encoder`
 
+WebGPU: return WGPUComputePassEncoder of current pass (returns 0 when outside pass or in a render pass)
+
 ### Arguments
 
 No arguments.
@@ -9490,8 +9492,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_compute_pass_encoder ( void )
 ```
-
-WebGPU: return WGPUComputePassEncoder of current pass (returns 0 when outside pass or in a render pass)
 
 **Native result:** `const void *`.
 
@@ -9511,6 +9511,8 @@ Source: [sokol_gfx.h:6590](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_02db78be69e2179a"></a>
 ## `sg_wgpu_device`
 
+WebGPU: return WGPUDevice object
+
 ### Arguments
 
 No arguments.
@@ -9520,8 +9522,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_device ( void )
 ```
-
-WebGPU: return WGPUDevice object
 
 **Native result:** `const void *`.
 
@@ -9541,6 +9541,8 @@ Source: [sokol_gfx.h:6582](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_18305fb882b7ad49"></a>
 ## `sg_wgpu_query_buffer_info`
 
+WebGPU: get internal buffer resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9552,8 +9554,6 @@ Source: [sokol_gfx.h:6582](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_buffer_info sg_wgpu_query_buffer_info ( sg_buffer buf )
 ```
-
-WebGPU: get internal buffer resource objects
 
 **Native result:** `sg_wgpu_buffer_info`.
 
@@ -9573,6 +9573,8 @@ Source: [sokol_gfx.h:6592](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_4b55d9ca865250f0"></a>
 ## `sg_wgpu_query_image_info`
 
+WebGPU: get internal image resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9584,8 +9586,6 @@ Source: [sokol_gfx.h:6592](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_image_info sg_wgpu_query_image_info ( sg_image img )
 ```
-
-WebGPU: get internal image resource objects
 
 **Native result:** `sg_wgpu_image_info`.
 
@@ -9605,6 +9605,8 @@ Source: [sokol_gfx.h:6594](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_c0878d80c07b28f0"></a>
 ## `sg_wgpu_query_pipeline_info`
 
+WebGPU: get internal pipeline resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9616,8 +9618,6 @@ Source: [sokol_gfx.h:6594](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_pipeline_info sg_wgpu_query_pipeline_info ( sg_pipeline pip )
 ```
-
-WebGPU: get internal pipeline resource objects
 
 **Native result:** `sg_wgpu_pipeline_info`.
 
@@ -9637,6 +9637,8 @@ Source: [sokol_gfx.h:6600](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_3943318bf9880b17"></a>
 ## `sg_wgpu_query_sampler_info`
 
+WebGPU: get internal sampler resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9648,8 +9650,6 @@ Source: [sokol_gfx.h:6600](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_sampler_info sg_wgpu_query_sampler_info ( sg_sampler smp )
 ```
-
-WebGPU: get internal sampler resource objects
 
 **Native result:** `sg_wgpu_sampler_info`.
 
@@ -9669,6 +9669,8 @@ Source: [sokol_gfx.h:6596](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_40f5fd03c87f1157"></a>
 ## `sg_wgpu_query_shader_info`
 
+WebGPU: get internal shader resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9680,8 +9682,6 @@ Source: [sokol_gfx.h:6596](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_shader_info sg_wgpu_query_shader_info ( sg_shader shd )
 ```
-
-WebGPU: get internal shader resource objects
 
 **Native result:** `sg_wgpu_shader_info`.
 
@@ -9701,6 +9701,8 @@ Source: [sokol_gfx.h:6598](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_f0a3959dd25d13c2"></a>
 ## `sg_wgpu_query_view_info`
 
+WebGPU: get internal view resource objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9712,8 +9714,6 @@ Source: [sokol_gfx.h:6598](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL sg_wgpu_view_info sg_wgpu_query_view_info ( sg_view view )
 ```
-
-WebGPU: get internal view resource objects
 
 **Native result:** `sg_wgpu_view_info`.
 
@@ -9733,6 +9733,8 @@ Source: [sokol_gfx.h:6602](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_c0bac260a452ffbb"></a>
 ## `sg_wgpu_queue`
 
+WebGPU: return WGPUQueue object
+
 ### Arguments
 
 No arguments.
@@ -9742,8 +9744,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_queue ( void )
 ```
-
-WebGPU: return WGPUQueue object
 
 **Native result:** `const void *`.
 
@@ -9775,6 +9775,8 @@ Source: [sokol_gfx.h:6584](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_a400a586145299da"></a>
 ## `sg_wgpu_render_pass_encoder`
 
+WebGPU: return WGPURenderPassEncoder of current pass (returns 0 when outside pass or in a compute pass)
+
 ### Arguments
 
 No arguments.
@@ -9784,8 +9786,6 @@ No arguments.
 ```c
 SOKOL_GFX_API_DECL const void * sg_wgpu_render_pass_encoder ( void )
 ```
-
-WebGPU: return WGPURenderPassEncoder of current pass (returns 0 when outside pass or in a compute pass)
 
 **Native result:** `const void *`.
 
@@ -9805,6 +9805,8 @@ Source: [sokol_gfx.h:6588](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_e4308525245de0b6"></a>
 ## `sg_write_buffer_transient`
 
+resource update functions (wip new resource update api)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9814,8 +9816,6 @@ Source: [sokol_gfx.h:6588](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_GFX_API_DECL void sg_write_buffer_transient ( const sg_write_buffer_desc * desc )
 ```
-
-resource update functions (wip new resource update api)
 
 **Native result:** `void`.
 
@@ -9984,6 +9984,8 @@ Source: [sokol_gl.h:908](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_204c33df1aeea532"></a>
 ## `sgl_begin_points`
 
+define primitives, each begin/end is one draw command
+
 ### Arguments
 
 No arguments.
@@ -9991,8 +9993,6 @@ No arguments.
 ```c
 SOKOL_GL_API_DECL void sgl_begin_points ( void )
 ```
-
-define primitives, each begin/end is one draw command
 
 **Native result:** `void`.
 
@@ -10399,6 +10399,8 @@ Source: [sokol_gl.h:844](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_ff35791416f95e1d"></a>
 ## `sgl_defaults`
 
+render state functions
+
 ### Arguments
 
 No arguments.
@@ -10406,8 +10408,6 @@ No arguments.
 ```c
 SOKOL_GL_API_DECL void sgl_defaults ( void )
 ```
-
-render state functions
 
 **Native result:** `void`.
 
@@ -10551,6 +10551,8 @@ Source: [sokol_gl.h:868](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_5048fe8a00160d67"></a>
 ## `sgl_draw`
 
+draw recorded commands (call inside a sokol-gfx render pass)
+
 ### Arguments
 
 No arguments.
@@ -10558,8 +10560,6 @@ No arguments.
 ```c
 SOKOL_GL_API_DECL void sgl_draw ( void )
 ```
-
-draw recorded commands (call inside a sokol-gfx render pass)
 
 **Native result:** `void`.
 
@@ -10776,6 +10776,8 @@ Source: [sokol_gl.h:870](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_42c7fa91916ee927"></a>
 ## `sgl_load_default_pipeline`
 
+pipeline stack functions
+
 ### Arguments
 
 No arguments.
@@ -10783,8 +10785,6 @@ No arguments.
 ```c
 SOKOL_GL_API_DECL void sgl_load_default_pipeline ( void )
 ```
-
-pipeline stack functions
 
 **Native result:** `void`.
 
@@ -10950,6 +10950,8 @@ Source: [sokol_gl.h:893](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_2424232952d893dd"></a>
 ## `sgl_make_context`
 
+context functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10961,8 +10963,6 @@ Source: [sokol_gl.h:893](https://github.com/floooh/sokol/blob/09558a10085705e664
 ```c
 SOKOL_GL_API_DECL sgl_context sgl_make_context ( const sgl_context_desc_t * desc )
 ```
-
-context functions
 
 **Native result:** `sgl_context`.
 
@@ -10997,6 +10997,8 @@ Source: [sokol_gl.h:839](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_4e0c25d81ab4eef2"></a>
 ## `sgl_make_pipeline`
 
+create and destroy pipeline objects
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11008,8 +11010,6 @@ Source: [sokol_gl.h:839](https://github.com/floooh/sokol/blob/09558a10085705e664
 ```c
 SOKOL_GL_API_DECL sgl_pipeline sgl_make_pipeline ( const sg_pipeline_desc * desc )
 ```
-
-create and destroy pipeline objects
 
 **Native result:** `sgl_pipeline`.
 
@@ -11044,6 +11044,8 @@ Source: [sokol_gl.h:856](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_f2c03cdfe2596e14"></a>
 ## `sgl_matrix_mode_modelview`
 
+matrix stack functions
+
 ### Arguments
 
 No arguments.
@@ -11051,8 +11053,6 @@ No arguments.
 ```c
 SOKOL_GL_API_DECL void sgl_matrix_mode_modelview ( void )
 ```
-
-matrix stack functions
 
 **Native result:** `void`.
 
@@ -11221,6 +11221,8 @@ Source: [sokol_gl.h:848](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_1f329286b6de9c34"></a>
 ## `sgl_num_vertices`
 
+get information about recorded vertices and commands in current context
+
 ### Arguments
 
 No arguments.
@@ -11230,8 +11232,6 @@ No arguments.
 ```c
 SOKOL_GL_API_DECL int sgl_num_vertices ( void )
 ```
-
-get information about recorded vertices and commands in current context
 
 **Native result:** `int`.
 
@@ -11655,6 +11655,8 @@ Source: [sokol_gl.h:842](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_a220f83c6ade6f9e"></a>
 ## `sgl_setup`
 
+setup/shutdown/misc
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11664,8 +11666,6 @@ Source: [sokol_gl.h:842](https://github.com/floooh/sokol/blob/09558a10085705e664
 ```c
 SOKOL_GL_API_DECL void sgl_setup ( const sgl_desc_t * desc )
 ```
-
-setup/shutdown/misc
 
 **Native result:** `void`.
 
@@ -11711,6 +11711,8 @@ Source: [sokol_gl.h:833](https://github.com/floooh/sokol/blob/09558a10085705e664
 <a id="method-capi_73998d482e47d47d"></a>
 ## `sgl_t2f`
 
+these functions only set the internal 'current texcoord / color / point size' (valid inside or outside begin/end)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11721,8 +11723,6 @@ Source: [sokol_gl.h:833](https://github.com/floooh/sokol/blob/09558a10085705e664
 ```c
 SOKOL_GL_API_DECL void sgl_t2f ( float u , float v )
 ```
-
-these functions only set the internal 'current texcoord / color / point size' (valid inside or outside begin/end)
 
 **Native result:** `void`.
 
@@ -12752,6 +12752,8 @@ Source: [sokol_glue.h:107](https://github.com/floooh/sokol/blob/09558a10085705e6
 <a id="method-capi_ae8f8b92a0a336f2"></a>
 ## `slbx_letterbox`
 
+compute viewport for 'letterboxing' fixed-aspect content in a variable-aspect framebuffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12765,8 +12767,6 @@ Source: [sokol_glue.h:107](https://github.com/floooh/sokol/blob/09558a10085705e6
 ```c
 SOKOL_LETTERBOX_API_DECL slbx_viewport slbx_letterbox ( int width , int height , const slbx_letterbox_desc * desc )
 ```
-
-compute viewport for 'letterboxing' fixed-aspect content in a variable-aspect framebuffer
 
 **Native result:** `slbx_viewport`.
 
@@ -12786,6 +12786,8 @@ Source: [sokol_letterbox.h:173](https://github.com/floooh/sokol/blob/09558a10085
 <a id="method-capi_ccf8395681f46c77"></a>
 ## `slog_func`
 
+Plug this function into the 'logger.func' struct item when initializing any of the sokol headers. For instance for sokol_audio.h it would look like this:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12802,14 +12804,6 @@ Source: [sokol_letterbox.h:173](https://github.com/floooh/sokol/blob/09558a10085
 SOKOL_LOG_API_DECL void slog_func ( const char * tag , uint32_t log_level , uint32_t log_item , const char * message , uint32_t line_nr , const char * filename , void * user_data )
 ```
 
-Plug this function into the 'logger.func' struct item when initializing any of the sokol headers. For instance for sokol_audio.h it would look like this:
-
-saudio_setup(&(saudio_desc){
-.logger = {
-.func = slog_func
-}
-});
-
 **Native result:** `void`.
 
 **Call shape [`slog_func`](../image.lm2#L57782):**
@@ -12817,6 +12811,17 @@ saudio_setup(&(saudio_desc){
 ```lm2
 image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+saudio_setup(&(saudio_desc){
+.logger = {
+.func = slog_func
+}
+});
+
+</details>
 
 **Implementation in header:** [sokol_log.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_log.h&lang=en#line-252)
 
@@ -12930,6 +12935,8 @@ Source: [sokol_memtrack.h:98](https://github.com/floooh/sokol/blob/09558a1008570
 <a id="method-capi_88f4db49a709e7eb"></a>
 ## `sokol_main`
 
+this is just a stub so the linker doesn't complain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12942,8 +12949,6 @@ Source: [sokol_memtrack.h:98](https://github.com/floooh/sokol/blob/09558a1008570
 ```c
 extern sapp_desc sokol_main ( int argc , char * argv [ ] )
 ```
-
-this is just a stub so the linker doesn't complain
 
 **Native result:** `sapp_desc`.
 
@@ -13068,6 +13073,8 @@ Source: [sokol_shape.h:533](https://github.com/floooh/sokol/blob/09558a10085705e
 <a id="method-capi_88f769846cb783ff"></a>
 ## `sshape_build_plane`
 
+shape builder functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13078,8 +13085,6 @@ Source: [sokol_shape.h:533](https://github.com/floooh/sokol/blob/09558a10085705e
 ```c
 SOKOL_SHAPE_API_DECL void sshape_build_plane ( sshape_state_t * state , const sshape_plane_t * params )
 ```
-
-shape builder functions
 
 **Native result:** `void`.
 
@@ -13254,6 +13259,8 @@ Source: [sokol_shape.h:559](https://github.com/floooh/sokol/blob/09558a10085705e
 <a id="method-capi_e44a5a10b236f44b"></a>
 ## `sshape_color_4f`
 
+helper functions to build packed color value from floats or bytes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13268,8 +13275,6 @@ Source: [sokol_shape.h:559](https://github.com/floooh/sokol/blob/09558a10085705e
 ```c
 SOKOL_SHAPE_API_DECL uint32_t sshape_color_4f ( float r , float g , float b , float a )
 ```
-
-helper functions to build packed color value from floats or bytes
 
 **Native result:** `uint32_t`.
 
@@ -13351,6 +13356,8 @@ Source: [sokol_shape.h:543](https://github.com/floooh/sokol/blob/09558a10085705e
 <a id="method-capi_e8fe70b4048cad60"></a>
 ## `sshape_element_range`
 
+extract sokol-gfx desc structs and primitive ranges from build state
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13362,8 +13369,6 @@ Source: [sokol_shape.h:543](https://github.com/floooh/sokol/blob/09558a10085705e
 ```c
 SOKOL_SHAPE_API_DECL sshape_element_range_t sshape_element_range ( const sshape_state_t * state )
 ```
-
-extract sokol-gfx desc structs and primitive ranges from build state
 
 **Native result:** `sshape_element_range_t`.
 
@@ -13413,6 +13418,8 @@ Source: [sokol_shape.h:549](https://github.com/floooh/sokol/blob/09558a10085705e
 <a id="method-capi_33b57831e88b8c83"></a>
 ## `sshape_mat4`
 
+adapter function for filling matrix struct from generic float[16] array
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13424,8 +13431,6 @@ Source: [sokol_shape.h:549](https://github.com/floooh/sokol/blob/09558a10085705e
 ```c
 SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4 ( const float m [ 16 ] )
 ```
-
-adapter function for filling matrix struct from generic float[16] array
 
 **Native result:** `sshape_mat4_t`.
 
@@ -13505,6 +13510,8 @@ Source: [sokol_shape.h:552](https://github.com/floooh/sokol/blob/09558a10085705e
 <a id="method-capi_54817bff2d3a6f29"></a>
 ## `sshape_plane_sizes`
 
+query required vertex- and index-buffer sizes in bytes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13517,8 +13524,6 @@ Source: [sokol_shape.h:552](https://github.com/floooh/sokol/blob/09558a10085705e
 ```c
 SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_plane_sizes ( uint32_t tiles , size_t vertex_size )
 ```
-
-query required vertex- and index-buffer sizes in bytes
 
 **Native result:** `sshape_sizes_t`.
 
@@ -13722,6 +13727,8 @@ Source: [sokol_shape.h:550](https://github.com/floooh/sokol/blob/09558a10085705e
 <a id="method-capi_a85b158b48f1748e"></a>
 ## `sshape_vertex_size`
 
+compute size of vertex given optional components
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13733,8 +13740,6 @@ Source: [sokol_shape.h:550](https://github.com/floooh/sokol/blob/09558a10085705e
 ```c
 SOKOL_SHAPE_API_DECL size_t sshape_vertex_size ( const sshape_optional_components_t * components )
 ```
-
-compute size of vertex given optional components
 
 **Native result:** `size_t`.
 

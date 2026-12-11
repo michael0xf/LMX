@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_1fe68c07d348c766"></a>
 ## `njDecode`
 
+njDecode: Decode a JPEG image. Decodes a memory dump of a JPEG file into internal buffers. Parameters: jpeg = The pointer to the memory dump. size = The size of the JPEG file.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,8 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 nj_result_t njDecode ( const void * jpeg , const int size )
 ```
-
-njDecode: Decode a JPEG image. Decodes a memory dump of a JPEG file into internal buffers. Parameters: jpeg = The pointer to the memory dump. size = The size of the JPEG file.
 
 **Result:** The error code in case of failure, or NJ_OK (zero) on success.
 
@@ -67,6 +67,8 @@ Source: [nanojpeg.c:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_7ebc52cc054eafed"></a>
 ## `njDone`
 
+njDone: Uninitialize NanoJPEG. Resets NanoJPEG's internal state and frees all memory that has been allocated at run-time by NanoJPEG. It is still possible to decode another image after a njDone() call.
+
 ### Arguments
 
 No arguments.
@@ -74,8 +76,6 @@ No arguments.
 ```c
 void njDone ( void )
 ```
-
-njDone: Uninitialize NanoJPEG. Resets NanoJPEG's internal state and frees all memory that has been allocated at run-time by NanoJPEG. It is still possible to decode another image after a njDone() call.
 
 **Native result:** `void`.
 
@@ -95,6 +95,8 @@ Source: [nanojpeg.c:167](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_37f50cffca86a3bb"></a>
 ## `njGetHeight`
 
+njGetHeight: Return the height (in pixels) of the most recently decoded image. If njDecode() failed, the result of njGetHeight() is undefined.
+
 ### Arguments
 
 No arguments.
@@ -104,8 +106,6 @@ No arguments.
 ```c
 int njGetHeight ( void )
 ```
-
-njGetHeight: Return the height (in pixels) of the most recently decoded image. If njDecode() failed, the result of njGetHeight() is undefined.
 
 **Native result:** `int`.
 
@@ -137,6 +137,8 @@ Source: [nanojpeg.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_837502caa5cd4d3b"></a>
 ## `njGetImage`
 
+njGetImage: Returns the decoded image data. Returns a pointer to the most recently image. The memory layout it byte- oriented, top-down, without any padding between lines. Pixels of color images will be stored as three consecutive bytes for the red, green and blue channels. This data format is thus compatible with the PGM or PPM file formats and the OpenGL texture formats GL_LUMINANCE8 or GL_RGB8. If njDecode() failed, the result of njGetImage() is undefined.
+
 ### Arguments
 
 No arguments.
@@ -146,8 +148,6 @@ No arguments.
 ```c
 unsigned char * njGetImage ( void )
 ```
-
-njGetImage: Returns the decoded image data. Returns a pointer to the most recently image. The memory layout it byte- oriented, top-down, without any padding between lines. Pixels of color images will be stored as three consecutive bytes for the red, green and blue channels. This data format is thus compatible with the PGM or PPM file formats and the OpenGL texture formats GL_LUMINANCE8 or GL_RGB8. If njDecode() failed, the result of njGetImage() is undefined.
 
 **Native result:** `unsigned char *`.
 
@@ -167,6 +167,8 @@ Source: [nanojpeg.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_6f2a7ce8bcc9359a"></a>
 ## `njGetImageSize`
 
+njGetImageSize: Returns the size (in bytes) of the image data returned by njGetImage(). If njDecode() failed, the result of njGetImageSize() is undefined.
+
 ### Arguments
 
 No arguments.
@@ -176,8 +178,6 @@ No arguments.
 ```c
 int njGetImageSize ( void )
 ```
-
-njGetImageSize: Returns the size (in bytes) of the image data returned by njGetImage(). If njDecode() failed, the result of njGetImageSize() is undefined.
 
 **Native result:** `int`.
 
@@ -197,6 +197,8 @@ Source: [nanojpeg.c:162](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_ce856e10ad48ded1"></a>
 ## `njGetWidth`
 
+njGetWidth: Return the width (in pixels) of the most recently decoded image. If njDecode() failed, the result of njGetWidth() is undefined.
+
 ### Arguments
 
 No arguments.
@@ -206,8 +208,6 @@ No arguments.
 ```c
 int njGetWidth ( void )
 ```
-
-njGetWidth: Return the width (in pixels) of the most recently decoded image. If njDecode() failed, the result of njGetWidth() is undefined.
 
 **Native result:** `int`.
 
@@ -227,6 +227,8 @@ Source: [nanojpeg.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_c0e83c8c0708b7a8"></a>
 ## `njInit`
 
+njInit: Initialize NanoJPEG. For safety reasons, this should be called at least one time before using using any of the other NanoJPEG functions.
+
 ### Arguments
 
 No arguments.
@@ -234,8 +236,6 @@ No arguments.
 ```c
 void njInit ( void )
 ```
-
-njInit: Initialize NanoJPEG. For safety reasons, this should be called at least one time before using using any of the other NanoJPEG functions.
 
 **Native result:** `void`.
 
@@ -255,6 +255,8 @@ Source: [nanojpeg.c:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_782971db28315e2c"></a>
 ## `njIsColor`
 
+njIsColor: Return 1 if the most recently decoded image is a color image (RGB) or 0 if it is a grayscale image. If njDecode() failed, the result of njGetWidth() is undefined.
+
 ### Arguments
 
 No arguments.
@@ -264,8 +266,6 @@ No arguments.
 ```c
 int njIsColor ( void )
 ```
-
-njIsColor: Return 1 if the most recently decoded image is a color image (RGB) or 0 if it is a grayscale image. If njDecode() failed, the result of njGetWidth() is undefined.
 
 **Native result:** `int`.
 

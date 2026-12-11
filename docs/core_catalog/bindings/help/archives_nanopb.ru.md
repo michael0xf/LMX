@@ -66,6 +66,8 @@ document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 <a id="method-capi_eacca447bf380600"></a>
 ## `pb_decode`
 
+Декодируйте сообщение buffer одного протокола из input stream в structure C. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает dest, должна соответствовать описанию в field. field callback целевой structure должны быть инициализированы вызывающей стороной. Все остальные field будут инициализированы этой function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -80,7 +82,16 @@ document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
 bool pb_decode ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct )
 ```
 
-Декодируйте сообщение buffer одного протокола из input stream в structure C. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает dest, должна соответствовать описанию в field. field callback целевой structure должны быть инициализированы вызывающей стороной. Все остальные field будут инициализированы этой function.
+**Нативный результат:** `bool`.
+
+**Форма вызова [`pb_decode`](../document.lm2#L7816):**
+
+```lm2
+document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Пример использования:
 MyMessage msg = {};
@@ -92,13 +103,7 @@ pb_istream_t stream;
 stream = pb_istream_from_buffer(buffer, count);
 pb_decode(&stream, MyMessage_fields, &msg);
 
-**Нативный результат:** `bool`.
-
-**Форма вызова [`pb_decode`](../document.lm2#L7816):**
-
-```lm2
-document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
-```
+</details>
 
 **Реализация C:** [pb_decode.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1280)
 
@@ -109,6 +114,8 @@ document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
 
 <a id="method-capi_d09f8c7bad46bb3c"></a>
 ## `pb_decode_bool`
+
+Декодируйте значение bool в format varint.
 
 ### Аргументы
 
@@ -122,10 +129,6 @@ document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
 ```c
 bool pb_decode_bool ( pb_istream_t * stream , bool * dest )
 ```
-
-Декодируйте значение bool в format varint.
-
-Полевые декодеры
 
 **Нативный результат:** `bool`.
 
@@ -149,6 +152,13 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Полевые декодеры
+
+</details>
+
 **Реализация C:** [pb_decode.c:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1450)
 
 Источник: [pb_decode.c:1448](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.c#L1448) · [pb_decode.h:182](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L182) · [pb_decode.h:183](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_decode.h#L183)
@@ -158,6 +168,8 @@ if: flag
 
 <a id="method-capi_ec49aebf299e2229"></a>
 ## `pb_decode_double_as_float`
+
+Декодируйте значение double в переменную float.
 
 ### Аргументы
 
@@ -171,8 +183,6 @@ if: flag
 ```c
 bool pb_decode_double_as_float ( pb_istream_t * stream , float * dest )
 ```
-
-Декодируйте значение double в переменную float.
 
 **Нативный результат:** `bool`.
 
@@ -192,6 +202,8 @@ document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 <a id="method-capi_fa118257211c9d67"></a>
 ## `pb_decode_ex`
 
+Расширенная версия pb_decode, с несколькими опциями управления процессом декодирования:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -207,7 +219,16 @@ document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
 bool pb_decode_ex ( pb_istream_t * stream , const pb_msgdesc_t * fields , void * dest_struct , unsigned int flags )
 ```
 
-Расширенная версия pb_decode, с несколькими опциями управления процессом декодирования:
+**Нативный результат:** `bool`.
+
+**Форма вызова [`pb_decode_ex`](../document.lm2#L7833):**
+
+```lm2
+document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 PB_DECODE_NOINIT: Не инициализируйте field значениями по умолчанию.
 Это будет немного быстрее, если вам не нужны значения по умолчанию и вместо этого инициализируете structure 0, используя, например, memset(). Это также можно использовать для объединения двух сообщений, т. е. объединения уже существующих данных с новыми значениями.
@@ -220,13 +241,7 @@ PB_DECODE_NULLTERMINATED: Остановить чтение, когда тег f
 
 Несколько flag можно комбинировать с помощью побитового operator или (|).
 
-**Нативный результат:** `bool`.
-
-**Форма вызова [`pb_decode_ex`](../document.lm2#L7833):**
-
-```lm2
-document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
-```
+</details>
 
 **Реализация C:** [pb_decode.c:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1252)
 
@@ -237,6 +252,8 @@ document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct 
 
 <a id="method-capi_442a0972c3731f98"></a>
 ## `pb_decode_fixed32`
+
+Декодировать значение fixed32, sfixed32 или float. Нужно передать pointer на C variable размером 4 byte.
 
 ### Аргументы
 
@@ -250,8 +267,6 @@ document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct 
 ```c
 bool pb_decode_fixed32 ( pb_istream_t * stream , void * dest )
 ```
-
-Декодировать значение fixed32, sfixed32 или float. Нужно передать pointer на C variable размером 4 byte.
 
 **Нативный результат:** `bool`.
 
@@ -271,6 +286,8 @@ document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 <a id="method-capi_840a79ecd2f52735"></a>
 ## `pb_decode_fixed64`
 
+Декодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на переменную C размером 8 bytes.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -283,8 +300,6 @@ document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
 ```c
 bool pb_decode_fixed64 ( pb_istream_t * stream , void * dest )
 ```
-
-Декодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на переменную C размером 8 bytes.
 
 **Нативный результат:** `bool`.
 
@@ -304,6 +319,8 @@ document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 <a id="method-capi_d9aadb871499d889"></a>
 ## `pb_decode_svarint`
 
+Декодируйте integer в format зигзагообразного сваринта. Это работает для sint32 и sint64.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -316,8 +333,6 @@ document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
 ```c
 bool pb_decode_svarint ( pb_istream_t * stream , int64_t * dest )
 ```
-
-Декодируйте integer в format зигзагообразного сваринта. Это работает для sint32 и sint64.
 
 **Нативный результат:** `bool`.
 
@@ -337,6 +352,8 @@ document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
 <a id="method-capi_bc02e1b443fd3ecf"></a>
 ## `pb_decode_tag`
 
+Раскодируйте тег для следующего field в stream. Указывает type провода и тег field. В конце сообщения возвращает false и присваивает eof значение true.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -351,8 +368,6 @@ document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
 ```c
 bool pb_decode_tag ( pb_istream_t * stream , pb_wire_type_t * wire_type , uint32_t * tag , bool * eof )
 ```
-
-Раскодируйте тег для следующего field в stream. Указывает type провода и тег field. В конце сообщения возвращает false и присваивает eof значение true.
 
 **Нативный результат:** `bool`.
 
@@ -372,6 +387,8 @@ document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag inpu
 <a id="method-capi_d4b0434a59cbbe38"></a>
 ## `pb_decode_varint`
 
+Декодируйте integer в format varint. Это работает для type field enum, int32, int64, uint32 и uint64.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -384,8 +401,6 @@ document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag inpu
 ```c
 bool pb_decode_varint ( pb_istream_t * stream , uint64_t * dest )
 ```
-
-Декодируйте integer в format varint. Это работает для type field enum, int32, int64, uint32 и uint64.
 
 **Нативный результат:** `bool`.
 
@@ -405,6 +420,8 @@ document\binary\nanopb\pb_decode_varint(input_stream input_dest)
 <a id="method-capi_332269acbc6c4581"></a>
 ## `pb_decode_varint32`
 
+Декодируйте integer в format varint. Это работает для type field enum, int32 и uint32.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -417,8 +434,6 @@ document\binary\nanopb\pb_decode_varint(input_stream input_dest)
 ```c
 bool pb_decode_varint32 ( pb_istream_t * stream , uint32_t * dest )
 ```
-
-Декодируйте integer в format varint. Это работает для type field enum, int32 и uint32.
 
 **Нативный результат:** `bool`.
 
@@ -470,6 +485,8 @@ document\binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 <a id="method-capi_33f10b4ea11fed0d"></a>
 ## `pb_encode`
 
+Закодируйте сообщение buffer одного протокола из structure C в stream. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает src_struct, должна соответствовать описанию в field. Предполагается, что все обязательные field в structure заполнены.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -484,7 +501,16 @@ document\binary\nanopb\pb_default_field_callback(input_istream input_ostream inp
 bool pb_encode ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
 ```
 
-Закодируйте сообщение buffer одного протокола из structure C в stream. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает src_struct, должна соответствовать описанию в field. Предполагается, что все обязательные field в structure заполнены.
+**Нативный результат:** `bool`.
+
+**Форма вызова [`pb_encode`](../document.lm2#L8069):**
+
+```lm2
+document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Пример использования:
 MyMessage msg = {};
@@ -499,13 +525,7 @@ pb_encode(&stream, MyMessage_fields, &msg);
 Закодировать все field *
 *******************
 
-**Нативный результат:** `bool`.
-
-**Форма вызова [`pb_encode`](../document.lm2#L8069):**
-
-```lm2
-document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
-```
+</details>
 
 **Реализация C:** [pb_encode.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-521)
 
@@ -516,6 +536,8 @@ document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
 
 <a id="method-capi_fd5681b3d8d2645f"></a>
 ## `pb_encode_ex`
+
+Расширенная версия pb_encode с несколькими опциями управления процессом кодирования:
 
 ### Аргументы
 
@@ -532,14 +554,6 @@ document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
 bool pb_encode_ex ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct , unsigned int flags )
 ```
 
-Расширенная версия pb_encode с несколькими опциями управления процессом кодирования:
-
-PB_ENCODE_DELIMITED: добавьте длину сообщения в виде переменной.
-Соответствует writeDelimitedTo() в protobuf Google API.
-
-PB_ENCODE_NULLTERMINATED: . Добавьте к сообщению нулевой byte для завершения.
-Примечание. Такое поведение не поддерживается в большинстве других реализаций protobuf, поэтому PB_ENCODE_DELIMITED — лучший вариант для совместимости.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`pb_encode_ex`](../document.lm2#L8096):**
@@ -547,6 +561,17 @@ PB_ENCODE_NULLTERMINATED: . Добавьте к сообщению нулево�
 ```lm2
 document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+PB_ENCODE_DELIMITED: добавьте длину сообщения в виде переменной.
+Соответствует writeDelimitedTo() в protobuf Google API.
+
+PB_ENCODE_NULLTERMINATED: . Добавьте к сообщению нулевой byte для завершения.
+Примечание. Такое поведение не поддерживается в большинстве других реализаций protobuf, поэтому PB_ENCODE_DELIMITED — лучший вариант для совместимости.
+
+</details>
 
 **Реализация C:** [pb_encode.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-545)
 
@@ -557,6 +582,8 @@ document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct i
 
 <a id="method-capi_21725e27a32d82e2"></a>
 ## `pb_encode_fixed32`
+
+Закодируйте значение fixed32, sfixed32 или float. Вам нужно передать pointer на C-переменную размером 4 bytes.
 
 ### Аргументы
 
@@ -570,8 +597,6 @@ document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct i
 ```c
 bool pb_encode_fixed32 ( pb_ostream_t * stream , const void * value )
 ```
-
-Закодируйте значение fixed32, sfixed32 или float. Вам нужно передать pointer на C-переменную размером 4 bytes.
 
 **Нативный результат:** `bool`.
 
@@ -591,6 +616,8 @@ document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 <a id="method-capi_88816a066ece8c87"></a>
 ## `pb_encode_fixed64`
 
+Закодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на C-переменную размером 8 bytes.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -603,8 +630,6 @@ document\binary\nanopb\pb_encode_fixed32(input_stream input_value)
 ```c
 bool pb_encode_fixed64 ( pb_ostream_t * stream , const void * value )
 ```
-
-Закодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на C-переменную размером 8 bytes.
 
 **Нативный результат:** `bool`.
 
@@ -624,6 +649,8 @@ document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
 <a id="method-capi_4d8e57d91903814f"></a>
 ## `pb_encode_float_as_double`
 
+Закодируйте значение float, чтобы оно выглядело в закодированном сообщении как double.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -636,8 +663,6 @@ document\binary\nanopb\pb_encode_fixed64(input_stream input_value)
 ```c
 bool pb_encode_float_as_double ( pb_ostream_t * stream , float value )
 ```
-
-Закодируйте значение float, чтобы оно выглядело в закодированном сообщении как double.
 
 **Нативный результат:** `bool`.
 
@@ -657,6 +682,8 @@ document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 <a id="method-capi_485f0b4ddeac7324"></a>
 ## `pb_encode_string`
 
+Закодируйте field type string или byte. Для string передайте strlen(s) в качестве размера.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -670,8 +697,6 @@ document\binary\nanopb\pb_encode_float_as_double(input_stream input_value)
 ```c
 bool pb_encode_string ( pb_ostream_t * stream , const pb_byte_t * buffer , size_t size )
 ```
-
-Закодируйте field type string или byte. Для string передайте strlen(s) в качестве размера.
 
 **Нативный результат:** `bool`.
 
@@ -691,6 +716,8 @@ document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 <a id="method-capi_59ee3ef668f7aa1b"></a>
 ## `pb_encode_submessage`
 
+Закодируйте field подсообщения. Вам нужно передать array pb_field_t и pointer на структуру, как и в случае с pb_encode(). При этом подсообщение кодируется дважды: сначала для расчета размера сообщения, а затем для его фактической записи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -704,8 +731,6 @@ document\binary\nanopb\pb_encode_string(input_stream input_buffer input_size)
 ```c
 bool pb_encode_submessage ( pb_ostream_t * stream , const pb_msgdesc_t * fields , const void * src_struct )
 ```
-
-Закодируйте field подсообщения. Вам нужно передать array pb_field_t и pointer на структуру, как и в случае с pb_encode(). При этом подсообщение кодируется дважды: сначала для расчета размера сообщения, а затем для его фактической записи.
 
 **Нативный результат:** `bool`.
 
@@ -725,6 +750,8 @@ document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_
 <a id="method-capi_80b46ca6f04d3e98"></a>
 ## `pb_encode_svarint`
 
+Закодируйте integer в зигзагообразном format сварта. Это работает для sint32 и sint64.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -737,8 +764,6 @@ document\binary\nanopb\pb_encode_submessage(input_stream input_fields input_src_
 ```c
 bool pb_encode_svarint ( pb_ostream_t * stream , int64_t value )
 ```
-
-Закодируйте integer в зигзагообразном format сварта. Это работает для sint32 и sint64.
 
 **Нативный результат:** `bool`.
 
@@ -758,6 +783,8 @@ document\binary\nanopb\pb_encode_svarint(input_stream input_value)
 <a id="method-capi_a54e4a7cd9436da1"></a>
 ## `pb_encode_tag`
 
+Закодируйте заголовок field, указав type провода вручную. Вам нужно использовать это, если вы хотите записать упакованные array из field callback.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -771,8 +798,6 @@ document\binary\nanopb\pb_encode_svarint(input_stream input_value)
 ```c
 bool pb_encode_tag ( pb_ostream_t * stream , pb_wire_type_t wiretype , uint32_t field_number )
 ```
-
-Закодируйте заголовок field, указав type провода вручную. Вам нужно использовать это, если вы хотите записать упакованные array из field callback.
 
 **Нативный результат:** `bool`.
 
@@ -792,6 +817,8 @@ document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_num
 <a id="method-capi_cc645e2bce8325eb"></a>
 ## `pb_encode_tag_for_field`
 
+Кодируйте заголовок field на основе type и номера field, определенных в structure field. Вызовите это из callback перед записью содержимого field.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -804,8 +831,6 @@ document\binary\nanopb\pb_encode_tag(input_stream input_wiretype input_field_num
 ```c
 bool pb_encode_tag_for_field ( pb_ostream_t * stream , const pb_field_iter_t * field )
 ```
-
-Кодируйте заголовок field на основе type и номера field, определенных в structure field. Вызовите это из callback перед записью содержимого field.
 
 **Нативный результат:** `bool`.
 
@@ -825,6 +850,8 @@ document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 <a id="method-capi_c147d1fb808842eb"></a>
 ## `pb_encode_varint`
 
+Закодируйте integer в format varint. Это работает для type field bool, enum, int32, int64, uint32 и uint64.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -837,8 +864,6 @@ document\binary\nanopb\pb_encode_tag_for_field(input_stream input_field)
 ```c
 bool pb_encode_varint ( pb_ostream_t * stream , uint64_t value )
 ```
-
-Закодируйте integer в format varint. Это работает для type field bool, enum, int32, int64, uint32 и uint64.
 
 **Нативный результат:** `bool`.
 
@@ -858,6 +883,8 @@ document\binary\nanopb\pb_encode_varint(input_stream input_value)
 <a id="method-capi_eb471c4867fb7323"></a>
 ## `pb_field_iter_begin`
 
+Инициализируйте structure iterator field в начале. Возвращает false, если type сообщения пуст.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -871,8 +898,6 @@ document\binary\nanopb\pb_encode_varint(input_stream input_value)
 ```c
 bool pb_field_iter_begin ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , void * message )
 ```
-
-Инициализируйте structure iterator field в начале. Возвращает false, если type сообщения пуст.
 
 **Нативный результат:** `bool`.
 
@@ -892,6 +917,8 @@ document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 <a id="method-capi_b893e321c12cd883"></a>
 ## `pb_field_iter_begin_const`
 
+То же, что pb_field_iter_begin(), но для константного pointer сообщения. Обратите внимание, что pointer в pb_field_iter_t не будут константными, но их не следует записывать при использовании этих function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -905,8 +932,6 @@ document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
 ```c
 bool pb_field_iter_begin_const ( pb_field_iter_t * iter , const pb_msgdesc_t * desc , const void * message )
 ```
-
-То же, что pb_field_iter_begin(), но для константного pointer сообщения. Обратите внимание, что pointer в pb_field_iter_t не будут константными, но их не следует записывать при использовании этих function.
 
 **Нативный результат:** `bool`.
 
@@ -926,6 +951,8 @@ document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_mes
 <a id="method-capi_578b259e10b59f75"></a>
 ## `pb_field_iter_begin_extension`
 
+Получите iterator field для field расширения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -938,8 +965,6 @@ document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_mes
 ```c
 bool pb_field_iter_begin_extension ( pb_field_iter_t * iter , pb_extension_t * extension )
 ```
-
-Получите iterator field для field расширения.
 
 **Нативный результат:** `bool`.
 
@@ -990,6 +1015,8 @@ document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_exte
 <a id="method-capi_9b9ee467dc069452"></a>
 ## `pb_field_iter_find`
 
+Перемещайте iterator до тех пор, пока он не укажет на field с данным тегом. Возвращает false, если такого field не существует.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1002,8 +1029,6 @@ document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_exte
 ```c
 bool pb_field_iter_find ( pb_field_iter_t * iter , uint32_t tag )
 ```
-
-Перемещайте iterator до тех пор, пока он не укажет на field с данным тегом. Возвращает false, если такого field не существует.
 
 **Нативный результат:** `bool`.
 
@@ -1023,6 +1048,8 @@ document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
 <a id="method-capi_0ce51e3e884ffe94"></a>
 ## `pb_field_iter_find_extension`
 
+Найдите field type PB_LTYPE_EXTENSION или верните false, если оно не найдено. В сообщении может быть только одно field диапазона расширений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1034,8 +1061,6 @@ document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
 ```c
 bool pb_field_iter_find_extension ( pb_field_iter_t * iter )
 ```
-
-Найдите field type PB_LTYPE_EXTENSION или верните false, если оно не найдено. В сообщении может быть только одно field диапазона расширений.
 
 **Нативный результат:** `bool`.
 
@@ -1055,6 +1080,8 @@ document\binary\nanopb\pb_field_iter_find_extension(input_iter)
 <a id="method-capi_b1fbdf1349b110c0"></a>
 ## `pb_field_iter_next`
 
+Переместить iterator к следующему field. Возвращает false, когда iterator возвращается к первому field.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1066,8 +1093,6 @@ document\binary\nanopb\pb_field_iter_find_extension(input_iter)
 ```c
 bool pb_field_iter_next ( pb_field_iter_t * iter )
 ```
-
-Переместить iterator к следующему field. Возвращает false, когда iterator возвращается к первому field.
 
 **Нативный результат:** `bool`.
 
@@ -1087,6 +1112,8 @@ document\binary\nanopb\pb_field_iter_next(input_iter)
 <a id="method-capi_2c2de848b28f8979"></a>
 ## `pb_get_encoded_size`
 
+Закодируйте сообщение, чтобы получить размер закодированных данных, но не сохраняйте данные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1100,8 +1127,6 @@ document\binary\nanopb\pb_field_iter_next(input_iter)
 ```c
 bool pb_get_encoded_size ( size_t * size , const pb_msgdesc_t * fields , const void * src_struct )
 ```
-
-Закодируйте сообщение, чтобы получить размер закодированных данных, но не сохраняйте данные.
 
 **Нативный результат:** `bool`.
 
@@ -1121,6 +1146,8 @@ document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_str
 <a id="method-capi_749724f6a09cbfc0"></a>
 ## `pb_istream_from_buffer`
 
+Создайте input stream для чтения из buffer memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1134,13 +1161,6 @@ document\binary\nanopb\pb_get_encoded_size(input_size input_fields input_src_str
 pb_istream_t pb_istream_from_buffer ( const pb_byte_t * buf , size_t msglen )
 ```
 
-Создайте input stream для чтения из buffer memory.
-
-msglen должна быть фактической длиной сообщения, а не полным размером выделенного buffer.
-
-В качестве альтернативы вы можете использовать собственный stream, который читается непосредственно, например.
-файл или сетевой socket.
-
 **Нативный результат:** `pb_istream_t`.
 
 **Форма вызова [`pb_istream_from_buffer`](../document.lm2#L7669):**
@@ -1148,6 +1168,16 @@ msglen должна быть фактической длиной сообщен�
 ```lm2
 document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+msglen должна быть фактической длиной сообщения, а не полным размером выделенного buffer.
+
+В качестве альтернативы вы можете использовать собственный stream, который читается непосредственно, например.
+файл или сетевой socket.
+
+</details>
 
 **Реализация C:** [pb_decode.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-143)
 
@@ -1158,6 +1188,8 @@ document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
 
 <a id="method-capi_310818ad93097060"></a>
 ## `pb_make_string_substream`
+
+Создайте подпоток ограниченной длины для чтения field PB_WT_STRING.
 
 ### Аргументы
 
@@ -1172,11 +1204,6 @@ document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
 bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream )
 ```
 
-Создайте подпоток ограниченной длины для чтения field PB_WT_STRING.
-
-Декодировать длину string из stream и вернуть подпоток ограниченной длины.
-Не забудьте закрыть подпоток с помощью pb_close_string_substream().
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`pb_make_string_substream`](../document.lm2#L8221):**
@@ -1184,6 +1211,14 @@ bool pb_make_string_substream ( pb_istream_t * stream , pb_istream_t * substream
 ```lm2
 document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Декодировать длину string из stream и вернуть подпоток ограниченной длины.
+Не забудьте закрыть подпоток с помощью pb_close_string_substream().
+
+</details>
 
 **Реализация C:** [pb_decode.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-365)
 
@@ -1194,6 +1229,8 @@ document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
 
 <a id="method-capi_8176051447849d37"></a>
 ## `pb_ostream_from_buffer`
+
+Создайте output stream для записи в buffer memory. Количество записанных byte можно узнать в потокеstream.bytes_written после кодирования сообщения.
 
 ### Аргументы
 
@@ -1208,11 +1245,6 @@ document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
 pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
 ```
 
-Создайте output stream для записи в buffer memory. Количество записанных byte можно узнать в потокеstream.bytes_written после кодирования сообщения.
-
-В качестве альтернативы вы можете использовать собственный stream, который записывает непосредственно, например.
-файл или сетевой socket.
-
 **Нативный результат:** `pb_ostream_t`.
 
 **Форма вызова [`pb_ostream_from_buffer`](../document.lm2#L7697):**
@@ -1220,6 +1252,14 @@ pb_ostream_t pb_ostream_from_buffer ( pb_byte_t * buf , size_t bufsize )
 ```lm2
 document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В качестве альтернативы вы можете использовать собственный stream, который записывает непосредственно, например.
+файл или сетевой socket.
+
+</details>
 
 **Реализация C:** [pb_encode.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=ru#line-72)
 
@@ -1230,6 +1270,8 @@ document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 
 <a id="method-capi_82670cb00e26698b"></a>
 ## `pb_read`
+
+function для чтения из pb_istream_t. Вы можете использовать это, если вам нужно прочитать некоторые данные пользовательского заголовка или прочитать данные в callback field.
 
 ### Аргументы
 
@@ -1244,8 +1286,6 @@ document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
 ```c
 bool pb_read ( pb_istream_t * stream , pb_byte_t * buf , size_t count )
 ```
-
-function для чтения из pb_istream_t. Вы можете использовать это, если вам нужно прочитать некоторые данные пользовательского заголовка или прочитать данные в callback field.
 
 **Нативный результат:** `bool`.
 
@@ -1265,6 +1305,8 @@ document\binary\nanopb\pb_read(input_stream input_buf input_count)
 <a id="method-capi_e214601120be9049"></a>
 ## `pb_release`
 
+Освободите все выделенные field pointer. Если вы используете динамическое размещение, вам следует вызывать это для любого успешно декодированного сообщения, когда вы закончите с ним. Если pb_decode() возвращает ошибку, сообщение уже выпущено.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1275,8 +1317,6 @@ document\binary\nanopb\pb_read(input_stream input_buf input_count)
 ```c
 void pb_release ( const pb_msgdesc_t * fields , void * dest_struct )
 ```
-
-Освободите все выделенные field pointer. Если вы используете динамическое размещение, вам следует вызывать это для любого успешно декодированного сообщения, когда вы закончите с ним. Если pb_decode() возвращает ошибку, сообщение уже выпущено.
 
 **Нативный результат:** `void`.
 
@@ -1296,6 +1336,8 @@ document\binary\nanopb\pb_release(input_fields input_dest_struct)
 <a id="method-capi_ce05218773a74065"></a>
 ## `pb_skip_field`
 
+Пропустите данные payload field, учитывая type провода.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1308,8 +1350,6 @@ document\binary\nanopb\pb_release(input_fields input_dest_struct)
 ```c
 bool pb_skip_field ( pb_istream_t * stream , pb_wire_type_t wire_type )
 ```
-
-Пропустите данные payload field, учитывая type провода.
 
 **Нативный результат:** `bool`.
 
@@ -1343,6 +1383,8 @@ if: flag
 <a id="method-capi_a91b7bd7b30e865e"></a>
 ## `pb_validate_utf8`
 
+Проверьте текстовую string UTF-8 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1354,8 +1396,6 @@ if: flag
 ```c
 bool pb_validate_utf8 ( const char * s )
 ```
-
-Проверьте текстовую string UTF-8 .
 
 **Нативный результат:** `bool`.
 
@@ -1389,6 +1429,8 @@ if: flag
 <a id="method-capi_7cbc287123f968c0"></a>
 ## `pb_write`
 
+function для записи в stream pb_ostream_t. Вы можете использовать это, если вам нужно добавить к сообщению некоторые пользовательские заголовки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1402,8 +1444,6 @@ if: flag
 ```c
 bool pb_write ( pb_ostream_t * stream , const pb_byte_t * buf , size_t count )
 ```
-
-function для записи в stream pb_ostream_t. Вы можете использовать это, если вам нужно добавить к сообщению некоторые пользовательские заголовки.
 
 **Нативный результат:** `bool`.
 

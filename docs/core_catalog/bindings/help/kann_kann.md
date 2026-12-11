@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_493263fca773885a"></a>
 ## `kad_1minus`
 
+f(x) = 1 - x
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -47,8 +49,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 kad_node_t * kad_1minus ( kad_node_t * x )
 ```
-
-f(x) = 1 - x
 
 **Native result:** `kad_node_t *`.
 
@@ -68,6 +68,8 @@ Source: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_80dab22db0aeaf31"></a>
 ## `kad_add`
 
+operators taking two operands
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -80,8 +82,6 @@ Source: [kautodiff.h:180](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
 ```
-
-operators taking two operands
 
 **Native result:** `kad_node_t *`.
 
@@ -101,6 +101,8 @@ Source: [kautodiff.h:147](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_6fc5b2ad9b567664"></a>
 ## `kad_avg`
 
+operators taking an indefinite number of operands (e.g. pooling)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -113,8 +115,6 @@ Source: [kautodiff.h:147](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_avg ( int n , kad_node_t * * x )
 ```
-
-operators taking an indefinite number of operands (e.g. pooling)
 
 **Native result:** `kad_node_t *`.
 
@@ -134,6 +134,8 @@ Source: [kautodiff.h:187](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_0d27fe4c69897794"></a>
 ## `kad_avg1d`
 
+1D average pooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -148,8 +150,6 @@ Source: [kautodiff.h:187](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad )
 ```
-
-1D average pooling
 
 **Native result:** `kad_node_t *`.
 
@@ -169,6 +169,8 @@ Source: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_1f4d7d8662a7a2f8"></a>
 ## `kad_ce_bin`
 
+binary cross-entropy for (0,1)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -181,8 +183,6 @@ Source: [kautodiff.h:169](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
 ```
-
-binary cross-entropy for (0,1)
 
 **Native result:** `kad_node_t *`.
 
@@ -202,6 +202,8 @@ Source: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_d1db985db8c3b958"></a>
 ## `kad_ce_bin_neg`
 
+binary cross-entropy for (-1,1)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -214,8 +216,6 @@ Source: [kautodiff.h:158](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
 ```
-
-binary cross-entropy for (-1,1)
 
 **Native result:** `kad_node_t *`.
 
@@ -235,6 +235,8 @@ Source: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_a3b11324a4cc9e7e"></a>
 ## `kad_ce_multi`
 
+multi-class cross-entropy; x is the preidction and y is the truth
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -247,8 +249,6 @@ Source: [kautodiff.h:159](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
 ```
-
-multi-class cross-entropy; x is the preidction and y is the truth
 
 **Native result:** `kad_node_t *`.
 
@@ -362,6 +362,8 @@ Source: [kautodiff.h:140](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_95a3f31afcb314b8"></a>
 ## `kad_cmul`
 
+f(x,y) = x * y^T (column-wise matrix product; i.e. y is transposed)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -374,8 +376,6 @@ Source: [kautodiff.h:140](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
 ```
-
-f(x,y) = x * y^T (column-wise matrix product; i.e. y is transposed)
 
 **Native result:** `kad_node_t *`.
 
@@ -395,6 +395,8 @@ Source: [kautodiff.h:153](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_7e95130378a9b29c"></a>
 ## `kad_compile`
 
+an alternative API to above
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -411,8 +413,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )
 ```
 
-an alternative API to above
-
 **Native result:** `kad_node_t * *`.
 
 **Call form `kad_compile`:** variadic arguments require a finite typed specialization
@@ -426,6 +426,8 @@ Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e4
 
 <a id="method-capi_edcf4e1e498559b6"></a>
 ## `kad_compile_array`
+
+Compile/linearize a computational graph
 
 ### Arguments
 
@@ -441,10 +443,6 @@ Source: [kautodiff.h:100](https://github.com/attractivechaos/kann/blob/e260712e4
 kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * roots )
 ```
 
-Compile/linearize a computational graph
-
-IMPORTANT: kad_node_t::tmp MUST BE set to zero before calling this function
-
 **Result:** list of nodes, of size *n_node
 
 **Call shape [`kad_compile_array`](../ml.lm2#L999):**
@@ -452,6 +450,13 @@ IMPORTANT: kad_node_t::tmp MUST BE set to zero before calling this function
 ```lm2
 ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+IMPORTANT: kad_node_t::tmp MUST BE set to zero before calling this function
+
+</details>
 
 **C implementation:** [kautodiff.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-432)
 
@@ -462,6 +467,8 @@ Source: [kautodiff.c:431](https://github.com/attractivechaos/kann/blob/e260712e4
 
 <a id="method-capi_e381295b3ef30304"></a>
 ## `kad_concat`
+
+concatenate on the axis-th dimension
 
 ### Arguments
 
@@ -479,8 +486,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 kad_node_t * kad_concat ( int axis , int n , ... )
 ```
 
-concatenate on the axis-th dimension
-
 **Native result:** `kad_node_t *`.
 
 **Call form `kad_concat`:** variadic arguments require a finite typed specialization
@@ -495,6 +500,8 @@ Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_4f0228f3ef56b3f1"></a>
 ## `kad_concat_array`
 
+the array version of concat
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -508,8 +515,6 @@ Source: [kautodiff.h:199](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
 ```
-
-the array version of concat
 
 **Native result:** `kad_node_t *`.
 
@@ -541,6 +546,8 @@ Source: [kautodiff.h:200](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_146cd3b48f3751fd"></a>
 ## `kad_const`
 
+a constant; no gradients computed; not unrolled
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -557,8 +564,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 kad_node_t * kad_const ( float * x , int n_d , ... )
 ```
 
-a constant; no gradients computed; not unrolled
-
 **Native result:** `kad_node_t *`.
 
 **Call form `kad_const`:** variadic arguments require a finite typed specialization
@@ -572,6 +577,8 @@ Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e4
 
 <a id="method-capi_7b3d5a05d701bded"></a>
 ## `kad_conv1d`
+
+1D convolution with weight flipped
 
 ### Arguments
 
@@ -587,8 +594,6 @@ Source: [kautodiff.h:144](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad )
 ```
-
-1D convolution with weight flipped
 
 **Native result:** `kad_node_t *`.
 
@@ -608,6 +613,8 @@ Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_8a9b2a5916660091"></a>
 ## `kad_conv2d`
 
+2D convolution with weight matrix flipped
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -624,8 +631,6 @@ Source: [kautodiff.h:167](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c_stride , int r_pad , int c_pad )
 ```
-
-2D convolution with weight matrix flipped
 
 **Native result:** `kad_node_t *`.
 
@@ -645,6 +650,8 @@ Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_7acc2c90845727a8"></a>
 ## `kad_delete`
 
+deallocate a compiled/linearized graph
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -656,12 +663,6 @@ Source: [kautodiff.h:165](https://github.com/attractivechaos/kann/blob/e260712e4
 void kad_delete ( int n , kad_node_t * * a )
 ```
 
-deallocate a compiled/linearized graph
-
-*********************************
-Miscellaneous on compiled graphs *
-**********************************
-
 **Native result:** `void`.
 
 **Call shape [`kad_delete`](../ml.lm2#L746):**
@@ -669,6 +670,15 @@ Miscellaneous on compiled graphs *
 ```lm2
 ml\kann\kad_delete(input_n input_a)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+*********************************
+Miscellaneous on compiled graphs *
+**********************************
+
+</details>
 
 **C implementation:** [kautodiff.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-500)
 
@@ -740,6 +750,8 @@ Source: [kautodiff.h:218](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_8e7c0206ace0253f"></a>
 ## `kad_dropout`
 
+dropout at rate r
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -753,10 +765,6 @@ Source: [kautodiff.h:218](https://github.com/attractivechaos/kann/blob/e260712e4
 kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
 ```
 
-dropout at rate r
-
-******* Sampling related *********
-
 **Native result:** `kad_node_t *`.
 
 **Call shape [`kad_dropout`](../ml.lm2#L1709):**
@@ -764,6 +772,13 @@ dropout at rate r
 ```lm2
 ml\kann\kad_dropout(input_x input_r)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+******* Sampling related *********
+
+</details>
 
 **C implementation:** [kautodiff.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-275)
 
@@ -774,6 +789,8 @@ Source: [kautodiff.c:273](https://github.com/attractivechaos/kann/blob/e260712e4
 
 <a id="method-capi_c064cb719c5aec17"></a>
 ## `kad_eval_at`
+
+Compute the value at a node
 
 ### Arguments
 
@@ -788,8 +805,6 @@ Source: [kautodiff.c:273](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 const float * kad_eval_at ( int n , kad_node_t * * a , int from )
 ```
-
-Compute the value at a node
 
 **Result:** a pointer to the value (pointing to kad_node_t::x, so don't call
 free() on it!)
@@ -839,6 +854,8 @@ Source: [kautodiff.h:115](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_e09e074b7201c279"></a>
 ## `kad_exp`
 
+f(x) = exp(x)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -850,8 +867,6 @@ Source: [kautodiff.h:115](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_exp ( kad_node_t * x )
 ```
-
-f(x) = exp(x)
 
 **Native result:** `kad_node_t *`.
 
@@ -871,6 +886,8 @@ Source: [kautodiff.h:181](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_e4fc1ecd376b769e"></a>
 ## `kad_feed`
 
+an input/output; no gradients computed; unrolled
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -886,8 +903,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 kad_node_t * kad_feed ( int n_d , ... )
 ```
 
-an input/output; no gradients computed; unrolled
-
 **Native result:** `kad_node_t *`.
 
 **Call form `kad_feed`:** variadic arguments require a finite typed specialization
@@ -902,6 +917,8 @@ Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_bf54fd4d9e028445"></a>
 ## `kad_grad`
 
+Compute gradient
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -913,8 +930,6 @@ Source: [kautodiff.h:145](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 void kad_grad ( int n , kad_node_t * * a , int from )
 ```
-
-Compute gradient
 
 **Native result:** `void`.
 
@@ -995,6 +1010,8 @@ Source: [kautodiff.h:211](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_72358cb238599186"></a>
 ## `kad_log`
 
+f(x) = log(x)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1006,8 +1023,6 @@ Source: [kautodiff.h:211](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_log ( kad_node_t * x )
 ```
-
-f(x) = log(x)
 
 **Native result:** `kad_node_t *`.
 
@@ -1027,6 +1042,8 @@ Source: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_16dff0fed62da5a2"></a>
 ## `kad_matmul`
 
+f(x,y) = x * y (general matrix product)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1039,8 +1056,6 @@ Source: [kautodiff.h:182](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
 ```
-
-f(x,y) = x * y (general matrix product)
 
 **Native result:** `kad_node_t *`.
 
@@ -1072,6 +1087,8 @@ Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_817b4b6b9a439cb7"></a>
 ## `kad_max`
 
+f(x_1,...,x_n) = max{x_1,...,x_n} (max pooling)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1084,8 +1101,6 @@ Source: [kautodiff.h:152](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_max ( int n , kad_node_t * * x )
 ```
-
-f(x_1,...,x_n) = max{x_1,...,x_n} (max pooling)
 
 **Native result:** `kad_node_t *`.
 
@@ -1117,6 +1132,8 @@ Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_555b84f912adce3d"></a>
 ## `kad_max1d`
 
+1D max pooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1131,8 +1148,6 @@ Source: [kautodiff.h:189](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad )
 ```
-
-1D max pooling
 
 **Native result:** `kad_node_t *`.
 
@@ -1152,6 +1167,8 @@ Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_b7b6ab957e334eed"></a>
 ## `kad_max2d`
 
+2D max pooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1169,8 +1186,6 @@ Source: [kautodiff.h:168](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_stride , int c_stride , int r_pad , int c_pad )
 ```
-
-2D max pooling
 
 **Native result:** `kad_node_t *`.
 
@@ -1190,6 +1205,8 @@ Source: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_397d0229a9f7e297"></a>
 ## `kad_mse`
 
+loss functions; output scalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1202,8 +1219,6 @@ Source: [kautodiff.h:166](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
 ```
-
-loss functions; output scalar
 
 **Native result:** `kad_node_t *`.
 
@@ -1223,6 +1238,8 @@ Source: [kautodiff.h:155](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_ce1f500ab4ff820d"></a>
 ## `kad_mul`
 
+f(x,y) = x * y (generalized element-wise product)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1235,8 +1252,6 @@ Source: [kautodiff.h:155](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
 ```
-
-f(x,y) = x * y (generalized element-wise product)
 
 **Native result:** `kad_node_t *`.
 
@@ -1347,6 +1362,8 @@ Source: [kautodiff.h:216](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_b47aaf864360e49c"></a>
 ## `kad_reduce_mean`
 
+tf.reduce_mean(x, axis)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1359,8 +1376,6 @@ Source: [kautodiff.h:216](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
 ```
-
-tf.reduce_mean(x, axis)
 
 **Native result:** `kad_node_t *`.
 
@@ -1380,6 +1395,8 @@ Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_5fdf576e49f0284d"></a>
 ## `kad_reduce_sum`
 
+dimension reduction
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1392,8 +1409,6 @@ Source: [kautodiff.h:195](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
 ```
-
-dimension reduction
 
 **Native result:** `kad_node_t *`.
 
@@ -1413,6 +1428,8 @@ Source: [kautodiff.h:193](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_e3ace1753ea180a3"></a>
 ## `kad_relu`
 
+f(x) = max{0,x} (element-wise rectifier, aka ReLU)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1424,8 +1441,6 @@ Source: [kautodiff.h:193](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_relu ( kad_node_t * x )
 ```
-
-f(x) = max{0,x} (element-wise rectifier, aka ReLU)
 
 **Native result:** `kad_node_t *`.
 
@@ -1445,6 +1460,8 @@ Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_4073921fff24b830"></a>
 ## `kad_reshape`
 
+reshape; similar behavior to TensorFlow's reshape()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1458,8 +1475,6 @@ Source: [kautodiff.h:178](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
 ```
-
-reshape; similar behavior to TensorFlow's reshape()
 
 **Native result:** `kad_node_t *`.
 
@@ -1510,6 +1525,8 @@ Source: [kautodiff.h:202](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_7ebca89b3babe0f7"></a>
 ## `kad_rng`
 
+random number generator
+
 ### Arguments
 
 No arguments.
@@ -1519,8 +1536,6 @@ No arguments.
 ```c
 void * kad_rng ( void )
 ```
-
-random number generator
 
 **Native result:** `void *`.
 
@@ -1540,6 +1555,8 @@ Source: [kautodiff.h:213](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_b54805fbdc7aaa3a"></a>
 ## `kad_sample_normal`
 
+f(x) = x * r, where r is drawn from a standard normal distribution
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1551,8 +1568,6 @@ Source: [kautodiff.h:213](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_sample_normal ( kad_node_t * x )
 ```
-
-f(x) = x * r, where r is drawn from a standard normal distribution
 
 **Native result:** `kad_node_t *`.
 
@@ -1572,6 +1587,8 @@ Source: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_8ca04975c53f90b0"></a>
 ## `kad_save`
 
+graph I/O
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1585,8 +1602,6 @@ Source: [kautodiff.h:172](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
 ```
-
-graph I/O
 
 **Native result:** `int`.
 
@@ -1637,6 +1652,8 @@ Source: [kautodiff.h:219](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_9edc40f460c113ad"></a>
 ## `kad_select`
 
+f(x_1,...,x_n;i) = x_i (select pooling; -1 for the last)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1650,8 +1667,6 @@ Source: [kautodiff.h:219](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
 ```
-
-f(x_1,...,x_n;i) = x_i (select pooling; -1 for the last)
 
 **Native result:** `kad_node_t *`.
 
@@ -1671,6 +1686,8 @@ Source: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_eef0bca8b0e898ae"></a>
 ## `kad_sigm`
 
+f(x) = 1/(1+exp(-x)) (element-wise sigmoid)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1682,8 +1699,6 @@ Source: [kautodiff.h:191](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_sigm ( kad_node_t * x )
 ```
-
-f(x) = 1/(1+exp(-x)) (element-wise sigmoid)
 
 **Native result:** `kad_node_t *`.
 
@@ -1703,6 +1718,8 @@ Source: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_bd040247e2c7073a"></a>
 ## `kad_sin`
 
+f(x) = sin(x)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1714,8 +1731,6 @@ Source: [kautodiff.h:176](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_sin ( kad_node_t * x )
 ```
-
-f(x) = sin(x)
 
 **Native result:** `kad_node_t *`.
 
@@ -1735,6 +1750,8 @@ Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_487e691987a71e0b"></a>
 ## `kad_size_const`
 
+total size of all constants
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1747,8 +1764,6 @@ Source: [kautodiff.h:183](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 int kad_size_const ( int n , kad_node_t * const * v )
 ```
-
-total size of all constants
 
 **Native result:** `int`.
 
@@ -1768,6 +1783,8 @@ Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_227a6b14a1d4413d"></a>
 ## `kad_size_var`
 
+miscellaneous operations on a compiled graph
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1780,8 +1797,6 @@ Source: [kautodiff.h:207](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 int kad_size_var ( int n , kad_node_t * const * v )
 ```
-
-miscellaneous operations on a compiled graph
 
 **Native result:** `int`.
 
@@ -1813,6 +1828,8 @@ Source: [kautodiff.h:205](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_dd6ecbf6637bcea5"></a>
 ## `kad_slice`
 
+special operators
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1828,10 +1845,6 @@ Source: [kautodiff.h:205](https://github.com/attractivechaos/kann/blob/e260712e4
 kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
 ```
 
-special operators
-
-******* Miscellaneous *********
-
 **Native result:** `kad_node_t *`.
 
 **Call shape [`kad_slice`](../ml.lm2#L1179):**
@@ -1839,6 +1852,13 @@ special operators
 ```lm2
 ml\kann\kad_slice(input_x input_axis input_start input_end)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+******* Miscellaneous *********
+
+</details>
 
 **C implementation:** [kautodiff.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-293)
 
@@ -1849,6 +1869,8 @@ Source: [kautodiff.c:291](https://github.com/attractivechaos/kann/blob/e260712e4
 
 <a id="method-capi_fb101f6e5bfe5032"></a>
 ## `kad_softmax`
+
+f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
 ### Arguments
 
@@ -1861,8 +1883,6 @@ Source: [kautodiff.c:291](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_softmax ( kad_node_t * x )
 ```
-
-f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
 **Native result:** `kad_node_t *`.
 
@@ -1894,6 +1914,8 @@ Source: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_9124310967e14942"></a>
 ## `kad_square`
 
+operators taking one operand
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1905,8 +1927,6 @@ Source: [kautodiff.h:179](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_square ( kad_node_t * x )
 ```
-
-operators taking one operand
 
 **Native result:** `kad_node_t *`.
 
@@ -1955,6 +1975,8 @@ Source: [kautodiff.h:215](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_d2bdf71a24b82150"></a>
 ## `kad_stack`
 
+f(x_1,...,x_n) = [x_1,...,x_n] (stack pooling)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1967,8 +1989,6 @@ Source: [kautodiff.h:215](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_stack ( int n , kad_node_t * * x )
 ```
-
-f(x_1,...,x_n) = [x_1,...,x_n] (stack pooling)
 
 **Native result:** `kad_node_t *`.
 
@@ -1988,6 +2008,8 @@ Source: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_6b5aa5f227feafa6"></a>
 ## `kad_stdnorm`
 
+layer normalization; applied to the last dimension
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1999,8 +2021,6 @@ Source: [kautodiff.h:190](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_stdnorm ( kad_node_t * x )
 ```
-
-layer normalization; applied to the last dimension
 
 **Native result:** `kad_node_t *`.
 
@@ -2020,6 +2040,8 @@ Source: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_1bba56aa1b23597c"></a>
 ## `kad_sub`
 
+f(x,y) = x - y (generalized element-wise subtraction)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2032,8 +2054,6 @@ Source: [kautodiff.h:185](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
 ```
-
-f(x,y) = x - y (generalized element-wise subtraction)
 
 **Native result:** `kad_node_t *`.
 
@@ -2053,6 +2073,8 @@ Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_d11d46cdc06bf60e"></a>
 ## `kad_switch`
 
+manually (as a hyperparameter) choose one input, default to 0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2065,8 +2087,6 @@ Source: [kautodiff.h:149](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_switch ( int n , kad_node_t * * p )
 ```
-
-manually (as a hyperparameter) choose one input, default to 0
 
 **Native result:** `kad_node_t *`.
 
@@ -2118,6 +2138,8 @@ Source: [kautodiff.h:116](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_93e5cb805bbdc6a6"></a>
 ## `kad_tanh`
 
+f(x) = (1-exp(-2x)) / (1+exp(-2x)) (element-wise tanh)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2129,8 +2151,6 @@ Source: [kautodiff.h:116](https://github.com/attractivechaos/kann/blob/e260712e4
 ```c
 kad_node_t * kad_tanh ( kad_node_t * x )
 ```
-
-f(x) = (1-exp(-2x)) / (1+exp(-2x)) (element-wise tanh)
 
 **Native result:** `kad_node_t *`.
 
@@ -2150,6 +2170,8 @@ Source: [kautodiff.h:177](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_19befc21ee3d9778"></a>
 ## `kad_trap_fe`
 
+debugging routines
+
 ### Arguments
 
 No arguments.
@@ -2158,12 +2180,6 @@ No arguments.
 void kad_trap_fe ( void )
 ```
 
-debugging routines
-
-***********************
-** Debugging routines ***
-************************
-
 **Native result:** `void`.
 
 **Call shape [`kad_trap_fe`](../ml.lm2#L1560):**
@@ -2171,6 +2187,15 @@ debugging routines
 ```lm2
 ml\kann\kad_trap_fe()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+***********************
+** Debugging routines ***
+************************
+
+</details>
 
 **C implementation:** [kautodiff.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=en#line-2362)
 
@@ -2181,6 +2206,8 @@ Source: [kautodiff.c:2358](https://github.com/attractivechaos/kann/blob/e260712e
 
 <a id="method-capi_d66a0ee11268cb80"></a>
 ## `kad_unroll`
+
+Unroll a recurrent computation graph
 
 ### Arguments
 
@@ -2196,8 +2223,6 @@ Source: [kautodiff.c:2358](https://github.com/attractivechaos/kann/blob/e260712e
 ```c
 kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len )
 ```
-
-Unroll a recurrent computation graph
 
 **Result:** list of nodes in the unrolled graph
 
@@ -2217,6 +2242,8 @@ Source: [kautodiff.h:127](https://github.com/attractivechaos/kann/blob/e260712e4
 <a id="method-capi_4955583869d30c7f"></a>
 ## `kad_var`
 
+define a variable, a constant or a feed (placeholder in TensorFlow)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2234,8 +2261,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 kad_node_t * kad_var ( float * x , float * g , int n_d , ... )
 ```
 
-define a variable, a constant or a feed (placeholder in TensorFlow)
-
 **Native result:** `kad_node_t *`.
 
 **Call form `kad_var`:** variadic arguments require a finite typed specialization
@@ -2249,6 +2274,8 @@ Source: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e4
 
 <a id="method-capi_08c8ddbefc4d01b5"></a>
 ## `kann_RMSprop`
+
+RMSprop update
 
 ### Arguments
 
@@ -2266,12 +2293,6 @@ Source: [kautodiff.h:142](https://github.com/attractivechaos/kann/blob/e260712e4
 void kann_RMSprop ( int n , float h0 , const float * h , float decay , const float * g , float * t , float * r )
 ```
 
-RMSprop update
-
-************************
-** @@MIN: minimization ***
-*************************
-
 **Native result:** `void`.
 
 **Call shape [`kann_RMSprop`](../ml.lm2#L662):**
@@ -2279,6 +2300,15 @@ RMSprop update
 ```lm2
 ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+************************
+** @@MIN: minimization ***
+*************************
+
+</details>
 
 **C implementation — source variants:** [kann.c:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-802) · [kann.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-826)
 
@@ -2416,6 +2446,8 @@ Source: [kann.h:95](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 <a id="method-capi_82c432d9de452161"></a>
 ## `kann_copy_mt`
 
+Copy internal values back to a node
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2428,11 +2460,6 @@ Source: [kann.h:95](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 void kann_copy_mt ( kann_t * a , int mbs , int i )
 ```
 
-Copy internal values back to a node
-
-In the multi-threading mode, node values are stored in kann_t::mt but not in
-each node. This function copies values back to a specified node.
-
 **Native result:** `void`.
 
 **Call shape [`kann_copy_mt`](../ml.lm2#L1429):**
@@ -2440,6 +2467,14 @@ each node. This function copies values back to a specified node.
 ```lm2
 ml\kann\kann_copy_mt(input_a input_mbs input_i)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+In the multi-threading mode, node values are stored in kann_t::mt but not in
+each node. This function copies values back to a specified node.
+
+</details>
 
 **C implementation:** [kann.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-409)
 
@@ -2450,6 +2485,8 @@ Source: [kann.h:139](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 <a id="method-capi_1fe190d17f88d382"></a>
 ## `kann_cost`
+
+Compute the cost and optionally gradients
 
 ### Arguments
 
@@ -2464,8 +2501,6 @@ Source: [kann.h:139](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 ```c
 float kann_cost ( kann_t * a , int cost_label , int cal_grad )
 ```
-
-Compute the cost and optionally gradients
 
 **Result:** cost
 
@@ -2588,6 +2623,8 @@ Source: [kann_data.h:15](https://github.com/attractivechaos/kann/blob/e260712e41
 <a id="method-capi_7b2e99f701e84da9"></a>
 ## `kann_delete`
 
+delete a network generated by kann_new() or kann_layer_final()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2597,8 +2634,6 @@ Source: [kann_data.h:15](https://github.com/attractivechaos/kann/blob/e260712e41
 ```c
 void kann_delete ( kann_t * a )
 ```
-
-delete a network generated by kann_new() or kann_layer_final()
 
 **Native result:** `void`.
 
@@ -2618,6 +2653,8 @@ Source: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 <a id="method-capi_60df097b606fae6b"></a>
 ## `kann_delete_unrolled`
 
+delete a network generated by kann_unroll()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2627,8 +2664,6 @@ Source: [kann.h:96](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 ```c
 void kann_delete_unrolled ( kann_t * a )
 ```
-
-delete a network generated by kann_unroll()
 
 **Native result:** `void`.
 
@@ -2710,6 +2745,8 @@ Source: [kann.h:136](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_643c4425eaf59884"></a>
 ## `kann_feed_bind`
 
+Bind float arrays to feed nodes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2724,8 +2761,6 @@ Source: [kann.h:136](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 ```c
 int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float * * x )
 ```
-
-Bind float arrays to feed nodes
 
 **Result:** number of matching feed nodes
 
@@ -2745,6 +2780,8 @@ Source: [kann.h:112](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_52b5d97be6564da2"></a>
 ## `kann_feed_dim`
 
+Get the size of a feed node, assuming mini-batch size 1
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2758,8 +2795,6 @@ Source: [kann.h:112](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 ```c
 int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 ```
-
-Get the size of a feed node, assuming mini-batch size 1
 
 **Result:** size>=0; -1 if not found; -2 if found multiple
 
@@ -2779,6 +2814,8 @@ Source: [kann.h:162](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_983d53368a84e5ba"></a>
 ## `kann_find`
 
+Find a node
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2792,8 +2829,6 @@ Source: [kann.h:162](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 ```c
 int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 ```
-
-Find a node
 
 **Result:** >=0 if found; -1 if not found; -2 if found multiple
 
@@ -3154,6 +3189,8 @@ Source: [kann.h:230](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_3b7ed1a0529eb21b"></a>
 ## `kann_layer_input`
 
+common layers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3165,8 +3202,6 @@ Source: [kann.h:230](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 ```c
 kad_node_t * kann_layer_input ( int n1 )
 ```
-
-common layers
 
 **Native result:** `kad_node_t *`.
 
@@ -3406,6 +3441,8 @@ Source: [kann.h:242](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_1745e1d1b7d64741"></a>
 ## `kann_mt`
 
+Enable/disable multi-threading (requiring pthread)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3418,12 +3455,6 @@ Source: [kann.h:242](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 void kann_mt ( kann_t * ann , int n_threads , int max_batch_size )
 ```
 
-Enable/disable multi-threading (requiring pthread)
-
-KANN splits a mini-batch to $n_threads mini-mini-batches and puts each of
-them on one thread. So far, only kann_cost() takes the advantage of
-multi-threading.
-
 **Native result:** `void`.
 
 **Call shape [`kann_mt`](../ml.lm2#L1442):**
@@ -3431,6 +3462,15 @@ multi-threading.
 ```lm2
 ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+KANN splits a mini-batch to $n_threads mini-mini-batches and puts each of
+them on one thread. So far, only kann_cost() takes the advantage of
+multi-threading.
+
+</details>
 
 **C implementation — source variants:** [kann.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-319) · [kann.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-466)
 
@@ -3441,6 +3481,8 @@ Source: [kann.h:99](https://github.com/attractivechaos/kann/blob/e260712e414e1fa
 
 <a id="method-capi_bc4f64cd69969f61"></a>
 ## `kann_new`
+
+Generate a network from a computational graph
 
 ### Arguments
 
@@ -3458,7 +3500,12 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 kann_t * kann_new ( kad_node_t * cost , int n_rest , ... )
 ```
 
-Generate a network from a computational graph
+**Result:** network on success, or NULL otherwise
+
+**Call form `kann_new`:** variadic arguments require a finite typed specialization
+
+<details>
+<summary>Details from the library documentation</summary>
 
 A network must have at least one scalar cost node (i.e. whose n_d==0). It
 may optionally contain other cost nodes or output nodes not leading to the
@@ -3466,9 +3513,7 @@ primary cost node.
 
 ...     other nodes (of type kad_node_t*) without predecessors
 
-**Result:** network on success, or NULL otherwise
-
-**Call form `kann_new`:** variadic arguments require a finite typed specialization
+</details>
 
 **C implementation:** [kann.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-59)
 
@@ -3510,6 +3555,8 @@ Source: [kann.h:221](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_8698b6649c673b7d"></a>
 ## `kann_new_leaf`
 
+flag can be KAD_CONST or KAD_VAR
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3526,8 +3573,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 ```c
 kad_node_t * kann_new_leaf ( uint8_t flag , float x0_01 , int n_d , ... )
 ```
-
-flag can be KAD_CONST or KAD_VAR
 
 **Native result:** `kad_node_t *`.
 
@@ -3731,6 +3776,8 @@ Source: [kann.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_93e9f7f09fae7151"></a>
 ## `kann_rnn_start`
 
+Get an RNN ready for continuous feeding
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3740,8 +3787,6 @@ Source: [kann.h:180](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 ```c
 void kann_rnn_start ( kann_t * a )
 ```
-
-Get an RNN ready for continuous feeding
 
 **Native result:** `void`.
 
@@ -3790,6 +3835,8 @@ Source: [kann.h:241](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_e91d8b60c0874fc6"></a>
 ## `kann_save_fp`
 
+model I/O
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3801,12 +3848,6 @@ Source: [kann.h:241](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 void kann_save_fp ( FILE * fp , kann_t * ann )
 ```
 
-model I/O
-
-********************
-** @@IO: model I/O ***
-*********************
-
 **Native result:** `void`.
 
 **Call shape [`kann_save_fp`](../ml.lm2#L935):**
@@ -3814,6 +3855,15 @@ model I/O
 ```lm2
 ml\kann\kann_save_fp(input_fp input_ann)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+********************
+** @@IO: model I/O ***
+*********************
+
+</details>
 
 **C implementation:** [kann.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-479)
 
@@ -3854,6 +3904,8 @@ Source: [kann.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_13efd091c3c24235"></a>
 ## `kann_switch`
 
+Switch between training and prediction networks (effective only when there are switch nodes)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3864,8 +3916,6 @@ Source: [kann.h:203](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 ```c
 void kann_switch ( kann_t * a , int is_train )
 ```
-
-Switch between training and prediction networks (effective only when there are switch nodes)
 
 **Native result:** `void`.
 
@@ -3923,6 +3973,8 @@ Source: [kann.h:234](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 <a id="method-capi_768441b83edb91f6"></a>
 ## `kann_train_fnn1b`
 
+operations on network with a single input node and a single output node
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3944,12 +3996,6 @@ Source: [kann.h:234](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch , int min_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )
 ```
 
-operations on network with a single input node and a single output node
-
-*************************************************************
-** @@XY: simpler API for network with a single input/output ***
-**************************************************************
-
 **Native result:** `int`.
 
 **Call shape [`kann_train_fnn1b`](../ml.lm2#L1377):**
@@ -3957,6 +4003,15 @@ operations on network with a single input node and a single output node
 ```lm2
 ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+*************************************************************
+** @@XY: simpler API for network with a single input/output ***
+**************************************************************
+
+</details>
 
 **C implementation:** [kann.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=en#line-854)
 
@@ -3967,6 +4022,8 @@ Source: [kann.c:850](https://github.com/attractivechaos/kann/blob/e260712e414e1f
 
 <a id="method-capi_2d2a5a75d2d58227"></a>
 ## `kann_unroll`
+
+Unroll an RNN
 
 ### Arguments
 
@@ -3982,8 +4039,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 ```c
 kann_t * kann_unroll ( kann_t * a , ... )
 ```
-
-Unroll an RNN
 
 **Result:** an unrolled network, or NULL if the network is not an RNN
 

@@ -32,7 +32,9 @@ RetryMessage:
         return: retry(request, @Http503\retryOn, 3, delay := partial(@Wait\pause, (delay)))
 ```
 
-The shared retry accepts a callback, a retry predicate, a limit, and an optional delay. Http503 specifies only the domain condition status = 503; Wait converts the completed attempt number into the previous intervals 1, 2. Iteration, retention of the actual result, and stopping reside in the core. request/read/delay are not executed when their references are passed. The synchronous provider is called in a separate Message and does not wait for its own mailbox. This is the same idempotent HTTP-read profile, not a new timer or scheduler guarantee.
+`retry` calls the supplied method, checks its result and decides whether to try again. `Http503` allows a retry only after status 503. `Wait` converts the completed attempt number into delays of 1 and 2.
+
+`request` performs one synchronous read; `delay` supplies the pause. In LMX the method runs in a separate Message. Waiting for the external read does not start another turn of the same owner. The asynchronous example covers an exchange completed by a later reply message.
 
 [Standalone listing](examples/lmx/039_retry.lm3)
 
@@ -45,7 +47,7 @@ func Retry(request func() int, delay func(int)) int {
 }
 ```
 
-request(): int is one completed synchronous HTTP attempt at an idempotent read, returning a status; delay(int): void is a host timer. In the test, delay records the intervals. In LMX, the work is performed by a separate Message; waiting does not start a concurrent turn of the same owner. The Go fragment uses supplied functions/interfaces; the package and test runner remain shared scaffolding. A state machine with a separate answer turn is used for post request/reply, as in P54; this synchronous provider does not wait for its own mailbox. RetryLibrary is a custom application library from the accompanying implementation example, not a native builtin or a new Message guarantee. The client count includes the import and usage, while the full shared library code is counted separately and once for the two users. The module path example/retryhelper is the build-defined name of the displayed retryhelper package; it is not an external hidden dependency. The application selects three attempts and a supplied delay; the shared policy retries only 503 and calls delay with 1, then 2.
+`request` is a supplied function returning the response status, and `delay` supplies the pause. `example/retryhelper` is the module containing the displayed retry library. The client selects three attempts; the shared library decides when another attempt is allowed.
 
 [Standalone listing](examples/go/039_retry.go)
 
@@ -58,13 +60,15 @@ static int Retry(System.Func<int> request, System.Action<int> delay) {
 }
 ```
 
-request(): int is one completed synchronous HTTP attempt at an idempotent read, returning a status; delay(int): void is a host timer. In the test, delay records the intervals. In LMX, the work is performed by a separate Message; waiting does not start a concurrent turn of the same owner. The C# fragment uses supplied delegates; the namespace and test runner remain shared scaffolding. A state machine with a separate answer turn is used for post request/reply, as in P54; this synchronous provider does not wait for its own mailbox. RetryLibrary is a custom application library from the accompanying implementation example, not a native builtin or a new Message guarantee. The client count includes the import and usage, while the full shared library code is counted separately and once for the two users. The PatternHelpers namespace contains the static RetryLibrary shown alongside it; the client application includes this implementation. The application selects three attempts and a supplied delay; the shared policy retries only 503 and calls delay with 1, then 2.
+The `request` delegate returns the response status, while `delay` supplies the pause. `RetryLibrary` in `PatternHelpers` holds the shared retry policy. The client passes the two actions and selects three attempts.
 
 [Standalone listing](examples/csharp/039_retry.cs)
 
 ## Comparison
 
-The synchronous contract: callbacks that complete in finite time, with retries only for status 503. All three clients use the fully displayed helper 097. Its implementation is counted separately once. The asynchronous retryPost/Polly/backoff examples from are retained separately and are not mixed with this contract. [Asynchronous counterpart](extended_comparisons/039_retry_async_comparision.md). The LMX implementation is shared and generic; the reference client retains the stated application profile. This does not assert equal full coverage of the standard libraries.
+All three clients use the shared component [097](097_retry_library_implementation_comparision.en.md). Each call completes synchronously; only status 503 permits a retry. The complete component is shown and counted separately once.
+
+A later reply message is covered by the [asynchronous example](extended_comparisons/039_retry_async_comparision.md).
 
 ## Separate extended contract
 

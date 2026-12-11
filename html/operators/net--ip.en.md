@@ -94,6 +94,14 @@ Input handling, routing and output connect a packet to the appropriate interface
   net\lwip\ip4_frag(input_p input_netif input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Chop the datagram in MTU sized chunks and send them in order
+  by pointing PBUF_REFs into p.
+
+  </details>
+
   **C implementation:** [ip4_frag.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-742)
 
   Source: [ip4_frag.c:729](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_frag.c#L729) · [ip4_frag.h:91](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_frag.h#L91)
@@ -114,6 +122,13 @@ Input handling, routing and output connect a packet to the appropriate interface
   ```lm2
   net\lwip\ip4_input(input_p input_inp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finally, the packet is sent to the upper layer protocol input function.
+
+  </details>
 
   **C implementation:** [ip4.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-460)
 
@@ -179,6 +194,14 @@ Input handling, routing and output connect a packet to the appropriate interface
   net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: ip_id: RFC791 "some host may be able to simply use
+  unique identifiers independent of destination"
+
+  </details>
+
   **C implementation:** [ip4.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-821)
 
   Source: [ip4.c:795](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L795) · [ip4.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L74)
@@ -196,6 +219,14 @@ Input handling, routing and output connect a packet to the appropriate interface
   ```lm2
   net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  @ param ip_options pointer to the IP options, copied into the IP header
+  @ param optlen length of ip_options
+
+  </details>
 
   **C implementation:** [ip4.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-836)
 
@@ -303,6 +334,14 @@ Input handling, routing and output connect a packet to the appropriate interface
   net\lwip\ip6_frag(input_p input_netif input_dest)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Chop the datagram in MTU sized chunks and send them in order
+  by pointing PBUF_REFs into p
+
+  </details>
+
   **C implementation:** [ip6_frag.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-736)
 
   Source: [ip6_frag.c:723](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_frag.c#L723) · [ip6_frag.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_frag.h#L145)
@@ -324,6 +363,13 @@ Input handling, routing and output connect a packet to the appropriate interface
   net\lwip\ip6_input(input_p input_inp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Finally, the packet is sent to the upper layer protocol input function.
+
+  </details>
+
   **C implementation:** [ip6.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-509)
 
   Source: [ip6.c:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L494) · [ip6.h:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L62)
@@ -343,6 +389,13 @@ Input handling, routing and output connect a packet to the appropriate interface
   ```lm2
   net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Used by MLD when sending a Multicast listener report/done message.
+
+  </details>
 
   **C implementation:** [ip6.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1406)
 
@@ -511,6 +564,13 @@ Input handling, routing and output connect a packet to the appropriate interface
   net\lwip\ip_reass_tmr()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Should be called every 1000 msec (defined by IP_TMR_INTERVAL).
+
+  </details>
+
   **C implementation:** [ip4_frag.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=en#line-128)
 
   Source: [ip4_frag.c:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_frag.c#L121) · [ip4_frag.h:71](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_frag.h#L71)
@@ -526,6 +586,13 @@ Input handling, routing and output connect a packet to the appropriate interface
   ```lm2
   net\lwip\raw_new_ip_type(input_type input_proto)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: raw_remove()
+
+  </details>
 
   **C implementation:** [raw.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-636)
 
@@ -563,6 +630,13 @@ Input handling, routing and output connect a packet to the appropriate interface
   ```lm2
   net\lwip\udp_new_ip_type(input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: udp_remove()
+
+  </details>
 
   **C implementation:** [udp.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1265)
 
@@ -747,6 +821,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   net\lwip\icmp6_packet_too_big(input_p input_mtu)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function must be used only in direct response to a packet that is being
+  received right now. Otherwise, address zones would be lost.
+
+  </details>
+
   **C implementation:** [icmp6.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-236)
 
   Source: [icmp6.c:225](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L225) · [icmp6.h:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L58)
@@ -861,6 +943,18 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   ```lm2
   net\lwip\pbuf_chain(input_head input_tail)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The pbufs MUST belong to the same packet.
+  note: MAY NOT be called on a packet queue.
+
+  The ->tot_len fields of all pbufs of the head chain are adjusted.
+  The ->next field of the last pbuf of the head chain is adjusted.
+  The ->ref field of the first pbuf of the tail chain is adjusted.
+
+  </details>
 
   **C implementation:** [pbuf.c:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-900)
 
@@ -999,6 +1093,15 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   net\lwip\pbuf_dechain(input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Makes p->tot_len field equal to p->len.
+
+  note: May not be called on a packet queue.
+
+  </details>
+
   **C implementation:** [pbuf.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-917)
 
   Source: [pbuf.c:908](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L908) · [pbuf.h:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L297)
@@ -1041,6 +1144,23 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   net\lwip\pbuf_free(input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Assuming existing chains a->b->c with the following reference
+  counts, calling pbuf_free(a) results in:
+
+  1->2->3 becomes ...1->3
+  3->3->3 becomes 2->3->3
+  1->1->2 becomes ......1
+  2->1->1 becomes 1->1->1
+  1->1->1 becomes .......
+
+  note: the reference counter of a pbuf equals the number of pointers
+  that refer to the pbuf (or into the pbuf).
+
+  </details>
+
   **C implementation:** [pbuf.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-729)
 
   Source: [pbuf.c:695](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L695) · [pbuf.h:293](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L293)
@@ -1074,6 +1194,14 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   ```lm2
   net\lwip\pbuf_free_ooseq()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This must be done in the correct thread context therefore this function
+  can only be used with NO_SYS=0 and through tcpip_callback.
+
+  </details>
 
   **C implementation:** [pbuf.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-128)
 
@@ -1181,6 +1309,16 @@ A buffer can contain one block or a chain of chunks; operations manage lengths, 
   ```lm2
   net\lwip\pbuf_realloc(input_p input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If the pbuf is ROM/REF, only the ->tot_len and ->len fields are adjusted.
+  note: May not be called on a packet queue.
+
+  note: Despite its name, pbuf_realloc cannot grow the size of a pbuf (chain).
+
+  </details>
 
   **C implementation:** [pbuf.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-404)
 
@@ -1335,6 +1473,14 @@ ICMP handles control replies and reports problems delivering IP packets.
   net\lwip\icmp6_dest_unreach(input_p input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function must be used only in direct response to a packet that is being
+  received right now. Otherwise, address zones would be lost.
+
+  </details>
+
   **C implementation:** [icmp6.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-220)
 
   Source: [icmp6.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L209) · [icmp6.h:57](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L57)
@@ -1352,6 +1498,14 @@ ICMP handles control replies and reports problems delivering IP packets.
   ```lm2
   net\lwip\icmp6_input(input_p input_inp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Will generate a reply for echo requests. Other messages are forwarded
+  to nd6_input, or mld6_input.
+
+  </details>
 
   **C implementation:** [icmp6.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-83)
 
@@ -1371,6 +1525,15 @@ ICMP handles control replies and reports problems delivering IP packets.
   net\lwip\icmp6_param_problem(input_p input_c input_pointer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function must be used only in direct response to a packet that is being
+  received right now. Otherwise, address zones would be lost and the calculated
+  offset would be wrong (calculated against ip6_current_header()).
+
+  </details>
+
   **C implementation:** [icmp6.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-292)
 
   Source: [icmp6.c:279](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L279) · [icmp6.h:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L62)
@@ -1388,6 +1551,14 @@ ICMP handles control replies and reports problems delivering IP packets.
   ```lm2
   net\lwip\icmp6_time_exceeded(input_p input_c)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function must be used only in direct response to a packet that is being
+  received right now. Otherwise, address zones would be lost.
+
+  </details>
 
   **C implementation:** [icmp6.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=en#line-252)
 
@@ -1424,6 +1595,14 @@ ICMP handles control replies and reports problems delivering IP packets.
   ```lm2
   net\lwip\icmp_input(input_p input_inp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Currently only processes icmp echo requests and sends
+  out the echo response.
+
+  </details>
 
   **C implementation:** [icmp.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-80)
 

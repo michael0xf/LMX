@@ -168,6 +168,8 @@ Source: [fec_shim.h:61](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 <a id="method-capi_474805c5f9d651f6"></a>
 ## `correct_convolutional_create`
 
+correct_convolutional_create allocates and initializes an encoder/decoder for a convolutional code with the given parameters. This function expects that poly will contain inv_rate elements. E.g., to create a conv. code instance with rate 1/2, order 7 and polynomials 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -182,10 +184,6 @@ Source: [fec_shim.h:61](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t order , const correct_convolutional_polynomial_t * poly )
 ```
 
-correct_convolutional_create allocates and initializes an encoder/decoder for a convolutional code with the given parameters. This function expects that poly will contain inv_rate elements. E.g., to create a conv. code instance with rate 1/2, order 7 and polynomials 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
-
-If this call is successful, it returns a non-NULL pointer.
-
 **Native result:** `correct_convolutional *`.
 
 **Call shape [`correct_convolutional_create`](../code.lm2#L446):**
@@ -193,6 +191,13 @@ If this call is successful, it returns a non-NULL pointer.
 ```lm2
 code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If this call is successful, it returns a non-NULL pointer.
+
+</details>
 
 **C implementation:** [convolutional.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=en#line-34)
 
@@ -203,6 +208,8 @@ Source: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 <a id="method-capi_993620d9b9309b06"></a>
 ## `correct_convolutional_decode`
+
+correct_convolutional_decode uses the given conv instance to decode a block encoded by correct_convolutional_encode. This call can cope with some bits being corrupted. This function cannot detect if there are too many bits corrupted, however, and will still write a message even if it is not recovered correctly. It is up to the user to perform checksums or CRC in order to guarantee that the decoded message is intact.
 
 ### Arguments
 
@@ -219,7 +226,16 @@ Source: [correct.h:36](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )
 ```
 
-correct_convolutional_decode uses the given conv instance to decode a block encoded by correct_convolutional_encode. This call can cope with some bits being corrupted. This function cannot detect if there are too many bits corrupted, however, and will still write a message even if it is not recovered correctly. It is up to the user to perform checksums or CRC in order to guarantee that the decoded message is intact.
+**Native result:** `ssize_t`.
+
+**Call shape [`correct_convolutional_decode`](../code.lm2#L258):**
+
+```lm2
+code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 num_encoded_bits should contain the length of encoded in *bits*.
 This value need not be an exact multiple of 8. However,
@@ -239,13 +255,7 @@ it fails, it returns -1.
 perform viterbi decoding
 hard decoder
 
-**Native result:** `ssize_t`.
-
-**Call shape [`correct_convolutional_decode`](../code.lm2#L258):**
-
-```lm2
-code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
-```
+</details>
 
 **C implementation:** [decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-294)
 
@@ -256,6 +266,8 @@ Source: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 
 <a id="method-capi_0798ab870cb95668"></a>
 ## `correct_convolutional_decode_soft`
+
+correct_convolutional_decode_soft uses the given conv instance to decode a block encoded by correct_convolutional_encode and then modulated/demodulated to 8-bit symbols. This function expects that 1 is mapped to 255 and 0 to 0. An erased symbol should be set to 128. The decoded message may contain errors.
 
 ### Arguments
 
@@ -272,7 +284,16 @@ Source: [decode.c:292](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )
 ```
 
-correct_convolutional_decode_soft uses the given conv instance to decode a block encoded by correct_convolutional_encode and then modulated/demodulated to 8-bit symbols. This function expects that 1 is mapped to 255 and 0 to 0. An erased symbol should be set to 128. The decoded message may contain errors.
+**Native result:** `ssize_t`.
+
+**Call shape [`correct_convolutional_decode_soft`](../code.lm2#L295):**
+
+```lm2
+code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 num_encoded_bits should contain the length of encoded in *bits*.
 This value need not be an exact multiple of 8. However,
@@ -289,13 +310,7 @@ length for msg.
 This function returns the number of bytes written to msg. If
 it fails, it returns -1.
 
-**Native result:** `ssize_t`.
-
-**Call shape [`correct_convolutional_decode_soft`](../code.lm2#L295):**
-
-```lm2
-code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
-```
+</details>
 
 **C implementation:** [decode.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=en#line-309)
 
@@ -307,6 +322,8 @@ Source: [correct.h:102](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 <a id="method-capi_b1249244e2976ccc"></a>
 ## `correct_convolutional_destroy`
 
+correct_convolutional_destroy releases all resources associated with conv. This pointer should not be used for further calls after calling destroy.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -316,8 +333,6 @@ Source: [correct.h:102](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 ```c
 void correct_convolutional_destroy ( correct_convolutional * conv )
 ```
-
-correct_convolutional_destroy releases all resources associated with conv. This pointer should not be used for further calls after calling destroy.
 
 **Native result:** `void`.
 
@@ -337,6 +352,8 @@ Source: [correct.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 <a id="method-capi_128e6e0a854da17b"></a>
 ## `correct_convolutional_encode`
 
+correct_convolutional_encode uses the given conv instance to encode a block of data and write it to encoded. The length of encoded must be long enough to hold the resulting encoded length, which can be calculated by calling correct_convolutional_encode_len. However, this length should first be converted to bytes, as that function returns the length in bits.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -352,7 +369,16 @@ Source: [correct.h:47](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )
 ```
 
-correct_convolutional_encode uses the given conv instance to encode a block of data and write it to encoded. The length of encoded must be long enough to hold the resulting encoded length, which can be calculated by calling correct_convolutional_encode_len. However, this length should first be converted to bytes, as that function returns the length in bits.
+**Native result:** `size_t`.
+
+**Call shape [`correct_convolutional_encode`](../code.lm2#L276):**
+
+```lm2
+code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This function returns the number of bits written to encoded. If
 this is not an exact multiple of 8, then it occupies an additional
@@ -364,13 +390,7 @@ poly is written in same order, just & mask message w/ poly
 
 assume that encoded length is long enough?
 
-**Native result:** `size_t`.
-
-**Call shape [`correct_convolutional_encode`](../code.lm2#L276):**
-
-```lm2
-code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
-```
+</details>
 
 **C implementation:** [encode.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=en#line-14)
 
@@ -381,6 +401,8 @@ Source: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0
 
 <a id="method-capi_7417b0b7eb49a01f"></a>
 ## `correct_convolutional_encode_len`
+
+correct_convolutional_encode_len returns the number of *bits* in a msg_len of given size, in *bytes*. In order to convert this returned length to bytes, save the result of the length modulo 8. If it's nonzero, then the length in bytes is length/8 + 1. If it is zero, then the length is just length/8.
 
 ### Arguments
 
@@ -394,8 +416,6 @@ Source: [encode.c:9](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0
 ```c
 size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t msg_len )
 ```
-
-correct_convolutional_encode_len returns the number of *bits* in a msg_len of given size, in *bytes*. In order to convert this returned length to bytes, save the result of the length modulo 8. If it's nonzero, then the length in bytes is length/8 + 1. If it is zero, then the length is just length/8.
 
 **Native result:** `size_t`.
 
@@ -427,6 +447,8 @@ Source: [correct.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 <a id="method-capi_3679d2f31b1c9741"></a>
 ## `correct_convolutional_sse_create`
 
+SSE versions of libcorrect's convolutional encoder/decoder. These instances should not be used with the non-sse functions, and non-sse instances should not be used with the sse functions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -440,8 +462,6 @@ Source: [correct.h:53](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfd
 ```c
 correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , size_t order , const correct_convolutional_polynomial_t * poly )
 ```
-
-SSE versions of libcorrect's convolutional encoder/decoder. These instances should not be used with the non-sse functions, and non-sse instances should not be used with the sse functions.
 
 **Native result:** `correct_convolutional_sse *`.
 
@@ -607,6 +627,8 @@ Source: [correct-sse.h:18](https://github.com/quiet/libcorrect/blob/ee82e6673a80
 <a id="method-capi_97379cf98839f8c8"></a>
 ## `correct_reed_solomon_create`
 
+correct_reed_solomon_create allocates and initializes an encoder/decoder for a given reed solomon error correction code. The block size must be 255 bytes with 8-bit symbols.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -622,7 +644,16 @@ Source: [correct-sse.h:18](https://github.com/quiet/libcorrect/blob/ee82e6673a80
 correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomial , uint8_t first_consecutive_root , uint8_t generator_root_gap , size_t num_roots )
 ```
 
-correct_reed_solomon_create allocates and initializes an encoder/decoder for a given reed solomon error correction code. The block size must be 255 bytes with 8-bit symbols.
+**Native result:** `correct_reed_solomon *`.
+
+**Call shape [`correct_reed_solomon_create`](../code.lm2#L479):**
+
+```lm2
+code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This block can repair corrupted bytes. It can handle as
 many as num_roots/2 bytes having corruption and still recover
@@ -635,13 +666,7 @@ file. Sane values for first_consecutive_root and
 generator_root_gap are 1 and 1. Not all combinations of
 values produce valid codes.
 
-**Native result:** `correct_reed_solomon *`.
-
-**Call shape [`correct_reed_solomon_create`](../code.lm2#L479):**
-
-```lm2
-code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
-```
+</details>
 
 **C implementation:** [reed-solomon.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=en#line-14)
 
@@ -652,6 +677,8 @@ Source: [correct.h:183](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 <a id="method-capi_bb61b7190aef74af"></a>
 ## `correct_reed_solomon_decode`
+
+correct_reed_solomon_decode uses the rs instance to decode a payload from a block containing payload and parity bytes. This function can recover in spite of some bytes being corrupted.
 
 ### Arguments
 
@@ -667,19 +694,6 @@ Source: [correct.h:183](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 ```c
 ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , uint8_t * msg )
 ```
-
-correct_reed_solomon_decode uses the rs instance to decode a payload from a block containing payload and parity bytes. This function can recover in spite of some bytes being corrupted.
-
-In most cases, if the block is too corrupted, this function
-will return -1 and not perform decoding. It is possible but
-unlikely that the payload written to msg will contain
-errors when this function returns a positive value.
-
-msg should be long enough to contain a decoded payload for
-this encoded block.
-
-This function returns a positive number of bytes written to msg
-if it has decoded or -1 if it has encountered an error.
 
 **Native result:** `ssize_t`.
 
@@ -707,6 +721,22 @@ ReadCorrectReedSolomonDecode:
 
 Calling `run` yields a `native_ssize_t` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+In most cases, if the block is too corrupted, this function
+will return -1 and not perform decoding. It is possible but
+unlikely that the payload written to msg will contain
+errors when this function returns a positive value.
+
+msg should be long enough to contain a decoded payload for
+this encoded block.
+
+This function returns a positive number of bytes written to msg
+if it has decoded or -1 if it has encountered an error.
+
+</details>
+
 **C implementation:** [decode.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-299)
 
 Source: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L220) · [correct.h:235](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L235)
@@ -716,6 +746,8 @@ Source: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 <a id="method-capi_4e1e5b57421ba93e"></a>
 ## `correct_reed_solomon_decode_with_erasures`
+
+correct_reed_solomon_decode_with_erasures uses the rs instance to decode a payload from a block containing payload and parity bytes. Additionally, the user can provide the indices of bytes which have been suspected to be corrupted. This erasure information is typically provided by a demodulating or receiving device. This function can recover with some additional errors on top of the erasures.
 
 ### Arguments
 
@@ -734,7 +766,16 @@ Source: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , const uint8_t * erasure_locations , size_t erasure_length , uint8_t * msg )
 ```
 
-correct_reed_solomon_decode_with_erasures uses the rs instance to decode a payload from a block containing payload and parity bytes. Additionally, the user can provide the indices of bytes which have been suspected to be corrupted. This erasure information is typically provided by a demodulating or receiving device. This function can recover with some additional errors on top of the erasures.
+**Native result:** `ssize_t`.
+
+**Call shape [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L393):**
+
+```lm2
+code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 In order to successfully decode, the quantity
 (num_erasures + 2*num_errors) must be less than
@@ -755,13 +796,7 @@ this encoded block.
 This function returns a positive number of bytes written to msg
 if it has decoded or -1 if it has encountered an error.
 
-**Native result:** `ssize_t`.
-
-**Call shape [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L393):**
-
-```lm2
-code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
-```
+</details>
 
 **C implementation:** [decode.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=en#line-381)
 
@@ -773,6 +808,8 @@ Source: [correct.h:238](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 <a id="method-capi_b72530ca8e8be5f3"></a>
 ## `correct_reed_solomon_destroy`
 
+correct_reed_solomon_destroy releases the resources associated with rs. This pointer should not be used for any functions after this call.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -782,8 +819,6 @@ Source: [correct.h:238](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 ```c
 void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
 ```
-
-correct_reed_solomon_destroy releases the resources associated with rs. This pointer should not be used for any functions after this call.
 
 **Native result:** `void`.
 
@@ -816,6 +851,8 @@ Source: [correct.h:270](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 <a id="method-capi_320400d09ffa620f"></a>
 ## `correct_reed_solomon_encode`
 
+correct_reed_solomon_encode uses the rs instance to encode parity information onto a block of data. msg_length should be no more than the payload size for one block e.g. no more than 223 for a (255, 223) code. Shorter blocks will be encoded with virtual padding where the padding is not emitted.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -831,7 +868,16 @@ Source: [correct.h:270](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t * msg , size_t msg_length , uint8_t * encoded )
 ```
 
-correct_reed_solomon_encode uses the rs instance to encode parity information onto a block of data. msg_length should be no more than the payload size for one block e.g. no more than 223 for a (255, 223) code. Shorter blocks will be encoded with virtual padding where the padding is not emitted.
+**Native result:** `ssize_t`.
+
+**Call shape [`correct_reed_solomon_encode`](../code.lm2#L429):**
+
+```lm2
+code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 encoded should be at least msg_length + parity length bytes long
 
@@ -841,13 +887,7 @@ end.
 
 This function returns the number of bytes written to encoded.
 
-**Native result:** `ssize_t`.
-
-**Call shape [`correct_reed_solomon_encode`](../code.lm2#L429):**
-
-```lm2
-code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
-```
+</details>
 
 **C implementation:** [encode.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=en#line-3)
 
@@ -858,6 +898,8 @@ Source: [correct.h:203](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 
 <a id="method-capi_054767d4a3f7c150"></a>
 ## `create_viterbi27`
+
+Convolutional Methods
 
 ### Arguments
 
@@ -870,10 +912,6 @@ Source: [correct.h:203](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 ```c
 void * create_viterbi27 ( int num_decoded_bits )
 ```
-
-Convolutional Methods
-
-Rate 1/2, k = 7
 
 **Native result:** `void *`.
 
@@ -895,6 +933,13 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Rate 1/2, k = 7
+
+</details>
+
 **C implementation:** [fec_shim.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=en#line-162)
 
 Source: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L161) · [fec_shim.h:39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L39) · [fec_shim.h:40](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L40)
@@ -904,6 +949,8 @@ Source: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 
 <a id="method-capi_5c6d0b1cc6364c3d"></a>
 ## `create_viterbi29`
+
+Rate 1/2, k = 9
 
 ### Arguments
 
@@ -916,8 +963,6 @@ Source: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 ```c
 void * create_viterbi29 ( int num_decoded_bits )
 ```
-
-Rate 1/2, k = 9
 
 **Native result:** `void *`.
 
@@ -937,6 +982,8 @@ Source: [fec_shim.c:185](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 <a id="method-capi_90329349fc535a03"></a>
 ## `create_viterbi39`
 
+Rate 1/3, k = 9
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -948,8 +995,6 @@ Source: [fec_shim.c:185](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 ```c
 void * create_viterbi39 ( int num_decoded_bits )
 ```
-
-Rate 1/3, k = 9
 
 **Native result:** `void *`.
 
@@ -969,6 +1014,8 @@ Source: [fec_shim.c:209](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 <a id="method-capi_5919f728de22d7df"></a>
 ## `create_viterbi615`
 
+Rate 1/6, k = 15
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -980,8 +1027,6 @@ Source: [fec_shim.c:209](https://github.com/quiet/libcorrect/blob/ee82e6673a806d
 ```c
 void * create_viterbi615 ( int num_decoded_bits )
 ```
-
-Rate 1/6, k = 15
 
 **Native result:** `void *`.
 
@@ -1215,6 +1260,8 @@ Source: [fec_shim.h:11](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 <a id="method-capi_2368c531b6f44f28"></a>
 ## `init_rs_char`
 
+Reed-Solomon
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1231,8 +1278,6 @@ Source: [fec_shim.h:11](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 ```c
 void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_consecutive_root , int root_gap , int number_roots , unsigned int pad )
 ```
-
-Reed-Solomon
 
 **Native result:** `void *`.
 
@@ -1376,6 +1421,8 @@ Source: [fec_shim.h:59](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 <a id="method-capi_3a3fdd65c233230c"></a>
 ## `parity`
 
+Misc other
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1387,8 +1434,6 @@ Source: [fec_shim.h:59](https://github.com/quiet/libcorrect/blob/ee82e6673a806df
 ```c
 static inline int parity ( unsigned int x )
 ```
-
-Misc other
 
 **Native result:** `int`.
 

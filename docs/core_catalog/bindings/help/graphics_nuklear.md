@@ -49,6 +49,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_4751e2be561dd940"></a>
 ## `nk__begin`
 
+Returns a draw command list iterator to iterate all draw commands accumulated over one frame.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -59,12 +61,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 
 ```c
 NK_API const struct nk_command * nk__begin ( struct nk_context * )
-```
-
-Returns a draw command list iterator to iterate all draw commands accumulated over one frame.
-
-```c
-const struct nk_command* nk__begin(struct nk_context*);
 ```
 
 **Result:** draw command pointer pointing to the first command inside the draw command list
@@ -87,6 +83,15 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+const struct nk_command* nk__begin(struct nk_context*);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:19902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19902)
 
 Source: [nuklear.h:1226](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1226) · [nuklear.h:1239](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1239) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -96,6 +101,8 @@ Source: [nuklear.h:1226](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_0a5c906e0133d699"></a>
 ## `nk__draw_begin`
+
+Returns a draw vertex command buffer iterator to iterate over the vertex draw command buffer
 
 ### Arguments
 
@@ -110,12 +117,6 @@ Source: [nuklear.h:1226](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API const struct nk_draw_command * nk__draw_begin ( const struct nk_context * , const struct nk_buffer * )
 ```
 
-Returns a draw vertex command buffer iterator to iterate over the vertex draw command buffer
-
-```c
-const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const struct nk_buffer*);
-```
-
 **Result:** vertex draw command pointer pointing to the first command inside the vertex draw command buffer
 
 **Call shape [`nk__draw_begin`](../ui.lm2#L2229):**
@@ -123,6 +124,15 @@ const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const str
 ```lm2
 ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const struct nk_buffer*);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:11173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-11173)
 
@@ -133,6 +143,8 @@ Source: [nuklear.h:1301](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_090abb47290cb244"></a>
 ## `nk__draw_end`
+
+# # nk__draw_end
 
 ### Arguments
 
@@ -146,8 +158,6 @@ Source: [nuklear.h:1301](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API const struct nk_draw_command * nk__draw_end ( const struct nk_context * , const struct nk_buffer * )
 ```
-
-# # nk__draw_end
 
 **Result:** the vertex draw command at the end of the vertex draw command buffer
 
@@ -175,6 +185,8 @@ Source: [nuklear.h:1316](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_c66e3e7d0f41a2f9"></a>
 ## `nk__draw_list_begin`
 
+drawing
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -187,8 +199,6 @@ Source: [nuklear.h:1316](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API const struct nk_draw_command * nk__draw_list_begin ( const struct nk_draw_list * , const struct nk_buffer * )
 ```
-
-drawing
 
 **Native result:** `const struct nk_draw_command *`.
 
@@ -271,6 +281,8 @@ Source: [nuklear.h:5097](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_3dd132601429835f"></a>
 ## `nk__draw_next`
 
+# # nk__draw_next Increments the vertex draw command buffer iterator
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -285,7 +297,16 @@ Source: [nuklear.h:5097](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API const struct nk_draw_command * nk__draw_next ( const struct nk_draw_command * , const struct nk_buffer * , const struct nk_context * )
 ```
 
-# # nk__draw_next Increments the vertex draw command buffer iterator
+**Result:** vertex draw command pointer pointing to the end of the last vertex draw command inside the vertex draw command buffer
+
+**Call shape [`nk__draw_next`](../ui.lm2#L2384):**
+
+```lm2
+ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 ```c
 const struct nk_draw_command* nk__draw_next(const struct nk_draw_command*, const struct nk_buffer*, const struct nk_context*);
@@ -294,13 +315,7 @@ const struct nk_draw_command* nk__draw_next(const struct nk_draw_command*, const
 Parameter   | Description
 ------------|-----------------------------------------------------------
 
-**Result:** vertex draw command pointer pointing to the end of the last vertex draw command inside the vertex draw command buffer
-
-**Call shape [`nk__draw_next`](../ui.lm2#L2384):**
-
-```lm2
-ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:11184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-11184)
 
@@ -311,6 +326,8 @@ Source: [nuklear.h:1335](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_e1d2945d4acfb543"></a>
 ## `nk__next`
+
+Returns draw command pointer pointing to the next command inside the draw command list
 
 ### Arguments
 
@@ -325,12 +342,6 @@ Source: [nuklear.h:1335](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API const struct nk_command * nk__next ( struct nk_context * , const struct nk_command * )
 ```
 
-Returns draw command pointer pointing to the next command inside the draw command list
-
-```c
-const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
-```
-
 **Result:** draw command pointer pointing to the next command inside the draw command list
 
 **Call shape [`nk__next`](../ui.lm2#L6341):**
@@ -338,6 +349,15 @@ const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
 ```lm2
 ui\nuklear\nk__next(input_arg1 input_arg2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:19924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19924)
 
@@ -348,6 +368,8 @@ Source: [nuklear.h:1241](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_1781e192a863ac77"></a>
 ## `nk_begin`
+
+# # nk_begin Starts a new window; needs to be called every frame for every window (unless hidden) or otherwise the window gets removed
 
 ### Arguments
 
@@ -363,15 +385,6 @@ Source: [nuklear.h:1241](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API nk_bool nk_begin ( struct nk_context * ctx , const char * title , struct nk_rect bounds , nk_flags flags )
 ```
-
-# # nk_begin Starts a new window; needs to be called every frame for every window (unless hidden) or otherwise the window gets removed
-
-```c
-nk_bool nk_begin(struct nk_context *ctx, const char *title, struct nk_rect bounds, nk_flags flags);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Result:** `true(1)` if the window can be filled up with widgets from this point
 until `nk_end` or `false(0)` otherwise for example if minimized
@@ -401,6 +414,18 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+nk_bool nk_begin(struct nk_context *ctx, const char *title, struct nk_rect bounds, nk_flags flags);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:20913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-20913)
 
 Source: [nuklear.h:1539](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1539) · [nuklear.h:1559](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1559) · [calculator.c:5](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L5)
@@ -410,6 +435,8 @@ Source: [nuklear.h:1539](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_401c05d6bc0b40fc"></a>
 ## `nk_begin_titled`
+
+# # nk_begin_titled Extended window start with separated title and identifier to allow multiple windows with same title but not name
 
 ### Arguments
 
@@ -427,15 +454,6 @@ Source: [nuklear.h:1539](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_begin_titled ( struct nk_context * ctx , const char * name , const char * title , struct nk_rect bounds , nk_flags flags )
 ```
 
-# # nk_begin_titled Extended window start with separated title and identifier to allow multiple windows with same title but not name
-
-```c
-nk_bool nk_begin_titled(struct nk_context *ctx, const char *name, const char *title, struct nk_rect bounds, nk_flags flags);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Result:** `true(1)` if the window can be filled up with widgets from this point
 until `nk_end` or `false(0)` otherwise for example if minimized
 
@@ -444,6 +462,18 @@ until `nk_end` or `false(0)` otherwise for example if minimized
 ```lm2
 ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+nk_bool nk_begin_titled(struct nk_context *ctx, const char *name, const char *title, struct nk_rect bounds, nk_flags flags);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:20919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-20919)
 
@@ -2425,6 +2455,8 @@ Source: [nuklear.h:3438](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_51d1989995c3a660"></a>
 ## `nk_clear`
 
+Resets the context state at the end of the frame.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2435,7 +2467,16 @@ Source: [nuklear.h:3438](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_clear ( struct nk_context * )
 ```
 
-Resets the context state at the end of the frame.
+**Native result:** `void`.
+
+**Call shape [`nk_clear`](../ui.lm2#L8795):**
+
+```lm2
+ui\nuklear\nk_clear(input_arg1)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This includes mostly garbage collector tasks like removing windows or table
 not called and therefore used anymore.
@@ -2444,13 +2485,7 @@ not called and therefore used anymore.
 void nk_clear(struct nk_context *ctx);
 ```
 
-**Native result:** `void`.
-
-**Call shape [`nk_clear`](../ui.lm2#L8795):**
-
-```lm2
-ui\nuklear\nk_clear(input_arg1)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:19702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19702)
 
@@ -2553,6 +2588,8 @@ Source: [nuklear.h:3997](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_1ed666d79dafab75"></a>
 ## `nk_color_f`
 
+color (conversion nuklear --> user)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2566,8 +2603,6 @@ Source: [nuklear.h:3997](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_color_f ( float * r , float * g , float * b , float * a , struct nk_color )
 ```
-
-color (conversion nuklear --> user)
 
 **Native result:** `void`.
 
@@ -4527,6 +4562,8 @@ Source: [nuklear.h:3826](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_1b1696673d6f64fd"></a>
 ## `nk_convert`
 
+Converts all internal draw commands into vertex draw commands and fills three buffers with vertices, vertex draw commands and vertex indices.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4541,16 +4578,6 @@ Source: [nuklear.h:3826](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API nk_flags nk_convert ( struct nk_context * , struct nk_buffer * cmds , struct nk_buffer * vertices , struct nk_buffer * elements , const struct nk_convert_config * )
-```
-
-Converts all internal draw commands into vertex draw commands and fills three buffers with vertices, vertex draw commands and vertex indices.
-
-The vertex format as well as some other configuration values have to be
-configured by filling out a `nk_convert_config` struct.
-
-```c
-nk_flags nk_convert(struct nk_context *ctx, struct nk_buffer *cmds,
-struct nk_buffer *vertices, struct nk_buffer *elements, const struct nk_convert_config*);
 ```
 
 **Result:** one of enum nk_convert_result error codes
@@ -4568,6 +4595,19 @@ NK_CONVERT_ELEMENT_BUFFER_FULL  | The provided buffer for storing indices is ful
 ```lm2
 ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The vertex format as well as some other configuration values have to be
+configured by filling out a `nk_convert_config` struct.
+
+```c
+nk_flags nk_convert(struct nk_context *ctx, struct nk_buffer *cmds,
+struct nk_buffer *vertices, struct nk_buffer *elements, const struct nk_convert_config*);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:11031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-11031)
 
@@ -4712,6 +4752,8 @@ Source: [nuklear.h:3843](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_b64894638a7f16a5"></a>
 ## `nk_draw_image`
 
+misc
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4724,8 +4766,6 @@ Source: [nuklear.h:3843](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_draw_image ( struct nk_command_buffer * , struct nk_rect , const struct nk_image * , struct nk_color )
 ```
-
-misc
 
 **Native result:** `void`.
 
@@ -4745,6 +4785,8 @@ Source: [nuklear.h:4914](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_98ced45ee9bfddb6"></a>
 ## `nk_draw_list_add_image`
 
+misc
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4757,8 +4799,6 @@ Source: [nuklear.h:4914](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_draw_list_add_image ( struct nk_draw_list * , struct nk_image texture , struct nk_rect rect , struct nk_color )
 ```
-
-misc
 
 **Native result:** `void`.
 
@@ -4876,6 +4916,8 @@ Source: [nuklear.h:5123](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_628139bff312d49a"></a>
 ## `nk_draw_list_fill_rect`
 
+fill
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4888,8 +4930,6 @@ Source: [nuklear.h:5123](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_draw_list_fill_rect ( struct nk_draw_list * , struct nk_rect rect , struct nk_color , float rounding )
 ```
-
-fill
 
 **Native result:** `void`.
 
@@ -4974,6 +5014,8 @@ Source: [nuklear.h:5121](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_e7e11cfb4d43f71f"></a>
 ## `nk_draw_list_init`
 
+draw list
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4983,8 +5025,6 @@ Source: [nuklear.h:5121](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_draw_list_init ( struct nk_draw_list * )
 ```
-
-draw list
 
 **Native result:** `void`.
 
@@ -5069,6 +5109,8 @@ Source: [nuklear.h:5103](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_5ffcdcdfae5c0a2c"></a>
 ## `nk_draw_list_path_clear`
 
+path
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5078,8 +5120,6 @@ Source: [nuklear.h:5103](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_draw_list_path_clear ( struct nk_draw_list * )
 ```
-
-path
 
 **Native result:** `void`.
 
@@ -5395,6 +5435,8 @@ Source: [nuklear.h:5115](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_ee4be610d33fd9c6"></a>
 ## `nk_draw_list_stroke_line`
 
+stroke
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5408,8 +5450,6 @@ Source: [nuklear.h:5115](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_draw_list_stroke_line ( struct nk_draw_list * , struct nk_vec2 a , struct nk_vec2 b , struct nk_color , float thickness )
 ```
-
-stroke
 
 **Native result:** `void`.
 
@@ -5792,6 +5832,8 @@ Source: [nuklear.h:3760](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_497ecf63b66acc89"></a>
 ## `nk_end`
 
+# # nk_end Needs to be called at the end of the window building process to process scaling, scrollbars and general cleanup. All widget calls after this functions will result in asserts or no state changes
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5801,15 +5843,6 @@ Source: [nuklear.h:3760](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_end ( struct nk_context * ctx )
 ```
-
-# # nk_end Needs to be called at the end of the window building process to process scaling, scrollbars and general cleanup. All widget calls after this functions will result in asserts or no state changes
-
-```c
-void nk_end(struct nk_context *ctx);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -5833,6 +5866,18 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ```lm2
 ui\nuklear\nk_end(input_ctx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_end(struct nk_context *ctx);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21074)
 
@@ -5999,6 +6044,8 @@ Source: [nuklear.h:4912](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_117e44cc097a7762"></a>
 ## `nk_fill_rect`
 
+filled shades
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6011,8 +6058,6 @@ Source: [nuklear.h:4912](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_fill_rect ( struct nk_command_buffer * , struct nk_rect , float rounding , struct nk_color )
 ```
-
-filled shades
 
 **Native result:** `void`.
 
@@ -6246,6 +6291,8 @@ Source: [nuklear.h:4625](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_1da694699efe3bde"></a>
 ## `nk_filter_default`
 
+filter function
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6258,8 +6305,6 @@ Source: [nuklear.h:4625](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API nk_bool nk_filter_default ( const struct nk_text_edit * , nk_rune unicode )
 ```
-
-filter function
 
 **Native result:** `nk_bool`.
 
@@ -6889,6 +6934,8 @@ Source: [nuklear.h:4355](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_14eb968b7c6df019"></a>
 ## `nk_font_default_glyph_ranges`
 
+some language glyph codepoint ranges
+
 ### Arguments
 
 No arguments.
@@ -6898,8 +6945,6 @@ No arguments.
 ```c
 NK_API const nk_rune * nk_font_default_glyph_ranges ( void )
 ```
-
-some language glyph codepoint ranges
 
 **Native result:** `const nk_rune *`.
 
@@ -6990,6 +7035,8 @@ Source: [nuklear.h:4356](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_8d121012a0f9d66e"></a>
 ## `nk_free`
 
+Frees all memory allocated by nuklear; Not needed if context was initialized with `nk_init_fixed`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6998,12 +7045,6 @@ Source: [nuklear.h:4356](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API void nk_free ( struct nk_context * )
-```
-
-Frees all memory allocated by nuklear; Not needed if context was initialized with `nk_init_fixed`.
-
-```c
-void nk_free(struct nk_context *ctx);
 ```
 
 **Native result:** `void`.
@@ -7026,6 +7067,15 @@ if: releasePending
 ```
 
 The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `nk_free`.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_free(struct nk_context *ctx);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:19680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19680)
 
@@ -7065,6 +7115,8 @@ Source: [nuklear.h:4055](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_cb04848447116e60"></a>
 ## `nk_group_begin`
 
+Starts a new widget group. Requires a previous layouting function to specify a pos/size. ```c nk_bool nk_group_begin(struct nk_context*, const char *title, nk_flags); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7078,11 +7130,6 @@ Source: [nuklear.h:4055](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API nk_bool nk_group_begin ( struct nk_context * , const char * title , nk_flags )
 ```
-
-Starts a new widget group. Requires a previous layouting function to specify a pos/size. ```c nk_bool nk_group_begin(struct nk_context*, const char *title, nk_flags); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
@@ -7112,6 +7159,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:23535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23535)
 
 Source: [nuklear.h:2889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2889) · [nuklear.h:2903](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2903) · [node_editor.c:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L192) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2899) · [nuklear.h:23535](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L23535)
@@ -7121,6 +7176,8 @@ Source: [nuklear.h:2889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_e0cdf75283f456e4"></a>
 ## `nk_group_begin_titled`
+
+Starts a new widget group. Requires a previous layouting function to specify a pos/size. ```c nk_bool nk_group_begin_titled(struct nk_context*, const char *name, const char *title, nk_flags); ```
 
 ### Arguments
 
@@ -7136,8 +7193,6 @@ Source: [nuklear.h:2889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API nk_bool nk_group_begin_titled ( struct nk_context * , const char * name , const char * title , nk_flags )
 ```
-
-Starts a new widget group. Requires a previous layouting function to specify a pos/size. ```c nk_bool nk_group_begin_titled(struct nk_context*, const char *name, const char *title, nk_flags); ```
 
 **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
@@ -7157,6 +7212,8 @@ Source: [nuklear.h:2905](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_e72ff9a24cc37db1"></a>
 ## `nk_group_end`
 
+# # nk_group_end Ends a widget group ```c void nk_group_end(struct nk_context*); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7166,11 +7223,6 @@ Source: [nuklear.h:2905](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_group_end ( struct nk_context * )
 ```
-
-# # nk_group_end Ends a widget group ```c void nk_group_end(struct nk_context*); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -7200,6 +7252,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_group_end(input_arg1)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:23540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23540)
 
 Source: [nuklear.h:2920](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2920) · [nuklear.h:2931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2931) · [node_editor.c:213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L213) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -7209,6 +7269,8 @@ Source: [nuklear.h:2920](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_eefeb4575f6b0fd7"></a>
 ## `nk_group_get_scroll`
+
+# # nk_group_get_scroll Gets the scroll position of the given group. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
 
 ### Arguments
 
@@ -7223,11 +7285,6 @@ Source: [nuklear.h:2920](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_group_get_scroll ( struct nk_context * , const char * id , nk_uint * x_offset , nk_uint * y_offset )
 ```
 
-# # nk_group_get_scroll Gets the scroll position of the given group. ```c void nk_group_get_scroll(struct nk_context*, const char *id, nk_uint *x_offset, nk_uint *y_offset); ```
-
-Parameter    | Description
--------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_group_get_scroll`](../ui.lm2#L4783):**
@@ -7235,6 +7292,14 @@ Parameter    | Description
 ```lm2
 ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter    | Description
+-------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23545)
 
@@ -7245,6 +7310,8 @@ Source: [nuklear.h:2985](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_81bce14f63f5e337"></a>
 ## `nk_group_scrolled_begin`
+
+# # nk_group_scrolled_begin Starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
 
 ### Arguments
 
@@ -7261,11 +7328,6 @@ Source: [nuklear.h:2985](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_group_scrolled_begin ( struct nk_context * , struct nk_scroll * off , const char * title , nk_flags )
 ```
 
-# # nk_group_scrolled_begin Starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_begin(struct nk_context*, struct nk_scroll *off, const char *title, nk_flags); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
 **Call shape [`nk_group_scrolled_begin`](../ui.lm2#L6772):**
@@ -7273,6 +7335,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23490)
 
@@ -7284,6 +7354,8 @@ Source: [nuklear.h:2953](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_45c6dd959d26dcf9"></a>
 ## `nk_group_scrolled_end`
 
+# # nk_group_scrolled_end Ends a widget group after calling nk_group_scrolled_offset_begin or nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7294,11 +7366,6 @@ Source: [nuklear.h:2953](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_group_scrolled_end ( struct nk_context * )
 ```
 
-# # nk_group_scrolled_end Ends a widget group after calling nk_group_scrolled_offset_begin or nk_group_scrolled_begin. ```c void nk_group_scrolled_end(struct nk_context*); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_group_scrolled_end`](../ui.lm2#L8846):**
@@ -7306,6 +7373,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_group_scrolled_end(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23428)
 
@@ -7316,6 +7391,8 @@ Source: [nuklear.h:2972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_f4373d9ab0a3625d"></a>
 ## `nk_group_scrolled_offset_begin`
+
+# # nk_group_scrolled_offset_begin starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
 
 ### Arguments
 
@@ -7333,11 +7410,6 @@ Source: [nuklear.h:2972](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_group_scrolled_offset_begin ( struct nk_context * , nk_uint * x_offset , nk_uint * y_offset , const char * title , nk_flags flags )
 ```
 
-# # nk_group_scrolled_offset_begin starts a new widget group. requires a previous layouting function to specify a size. Does not keep track of scrollbar. ```c nk_bool nk_group_scrolled_offset_begin(struct nk_context*, nk_uint *x_offset, nk_uint *y_offset, const char *title, nk_flags flags); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
 **Call shape [`nk_group_scrolled_offset_begin`](../ui.lm2#L6647):**
@@ -7345,6 +7417,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23379)
 
@@ -7355,6 +7435,8 @@ Source: [nuklear.h:2933](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_441e904cfc04e35a"></a>
 ## `nk_group_set_scroll`
+
+# # nk_group_set_scroll Sets the scroll position of the given group. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
 
 ### Arguments
 
@@ -7369,11 +7451,6 @@ Source: [nuklear.h:2933](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_group_set_scroll ( struct nk_context * , const char * id , nk_uint x_offset , nk_uint y_offset )
 ```
 
-# # nk_group_set_scroll Sets the scroll position of the given group. ```c void nk_group_set_scroll(struct nk_context*, const char *id, nk_uint x_offset, nk_uint y_offset); ```
-
-Parameter    | Description
--------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_group_set_scroll`](../ui.lm2#L4694):**
@@ -7381,6 +7458,14 @@ Parameter    | Description
 ```lm2
 ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter    | Description
+-------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23585)
 
@@ -8024,6 +8109,8 @@ Source: [nuklear.h:4024](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_49f6b38ad3558d85"></a>
 ## `nk_init`
 
+# nk_init Initializes a `nk_context` struct with memory allocation callbacks for nuklear to allocate memory from. Used internally for `nk_init_default` and provides a kitchen sink allocation interface to nuklear. Can be useful for cases like monitoring memory consumption.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8038,7 +8125,16 @@ Source: [nuklear.h:4024](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_init ( struct nk_context * , const struct nk_allocator * , const struct nk_user_font * )
 ```
 
-# nk_init Initializes a `nk_context` struct with memory allocation callbacks for nuklear to allocate memory from. Used internally for `nk_init_default` and provides a kitchen sink allocation interface to nuklear. Can be useful for cases like monitoring memory consumption.
+**Result:** either `false(0)` on failure or `true(1)` on success.
+
+**Call shape [`nk_init`](../ui.lm2#L6312):**
+
+```lm2
+ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 ```c
 nk_bool nk_init(struct nk_context *ctx, const struct nk_allocator *alloc, const struct nk_user_font *font);
@@ -8047,13 +8143,7 @@ nk_bool nk_init(struct nk_context *ctx, const struct nk_allocator *alloc, const 
 Parameter   | Description
 ------------|---------------------------------------------------------------
 
-**Result:** either `false(0)` on failure or `true(1)` on success.
-
-**Call shape [`nk_init`](../ui.lm2#L6312):**
-
-```lm2
-ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:19658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19658)
 
@@ -8064,6 +8154,8 @@ Source: [nuklear.h:627](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_0d577a8be5aa08e0"></a>
 ## `nk_init_custom`
+
+Initializes a `nk_context` struct from two different either fixed or growing buffers.
 
 ### Arguments
 
@@ -8080,7 +8172,16 @@ Source: [nuklear.h:627](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 NK_API nk_bool nk_init_custom ( struct nk_context * , struct nk_buffer * cmds , struct nk_buffer * pool , const struct nk_user_font * )
 ```
 
-Initializes a `nk_context` struct from two different either fixed or growing buffers.
+**Result:** either `false(0)` on failure or `true(1)` on success.
+
+**Call shape [`nk_init_custom`](../ui.lm2#L6668):**
+
+```lm2
+ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The first buffer is for allocating draw commands while the second buffer is
 used for allocating windows, panels and state tables.
@@ -8089,13 +8190,7 @@ used for allocating windows, panels and state tables.
 nk_bool nk_init_custom(struct nk_context *ctx, struct nk_buffer *cmds, struct nk_buffer *pool, const struct nk_user_font *font);
 ```
 
-**Result:** either `false(0)` on failure or `true(1)` on success.
-
-**Call shape [`nk_init_custom`](../ui.lm2#L6668):**
-
-```lm2
-ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:19637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19637)
 
@@ -8106,6 +8201,8 @@ Source: [nuklear.h:647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_24bfb7f80e50d418"></a>
 ## `nk_init_default`
+
+# nk_init_default Initializes a `nk_context` struct with a default standard library allocator. Should be used if you don't want to be bothered with memory management in nuklear.
 
 ### Arguments
 
@@ -8119,15 +8216,6 @@ Source: [nuklear.h:647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 ```c
 NK_API nk_bool nk_init_default ( struct nk_context * , const struct nk_user_font * )
 ```
-
-# nk_init_default Initializes a `nk_context` struct with a default standard library allocator. Should be used if you don't want to be bothered with memory management in nuklear.
-
-```c
-nk_bool nk_init_default(struct nk_context *ctx, const struct nk_user_font *font);
-```
-
-Parameter   | Description
-------------|---------------------------------------------------------------
 
 **Result:** either `false(0)` on failure or `true(1)` on success.
 
@@ -8151,6 +8239,18 @@ if: flag
 
 After this call the count is 1 for true and 0 for false.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+nk_bool nk_init_default(struct nk_context *ctx, const struct nk_user_font *font);
+```
+
+Parameter   | Description
+------------|---------------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:19616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19616)
 
 Source: [nuklear.h:584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L584) · [nuklear.h:600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L600) · [nuklear.h:595](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L595) · [nuklear.h:596](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L596)
@@ -8160,6 +8260,8 @@ Source: [nuklear.h:584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_08f70698b1f2d195"></a>
 ## `nk_init_fixed`
+
+# nk_init_fixed Initializes a `nk_context` struct from single fixed size memory block Should be used if you want complete control over nuklear's memory management. Especially recommended for system with little memory or systems with virtual memory. For the later case you can just allocate for example 16MB of virtual memory and only the required amount of memory will actually be committed.
 
 ### Arguments
 
@@ -8176,24 +8278,27 @@ Source: [nuklear.h:584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 NK_API nk_bool nk_init_fixed ( struct nk_context * , void * memory , nk_size size , const struct nk_user_font * )
 ```
 
-# nk_init_fixed Initializes a `nk_context` struct from single fixed size memory block Should be used if you want complete control over nuklear's memory management. Especially recommended for system with little memory or systems with virtual memory. For the later case you can just allocate for example 16MB of virtual memory and only the required amount of memory will actually be committed.
-
-```c
-nk_bool nk_init_fixed(struct nk_context *ctx, void *memory, nk_size size, const struct nk_user_font *font);
-```
-
 **Result:** either `false(0)` on failure or `true(1)` on success.
-
-warning: Make sure the passed memory block is aligned correctly for `nk_draw_commands`.
-
-Parameter   | Description
-------------|--------------------------------------------------------------
 
 **Call shape [`nk_init_fixed`](../ui.lm2#L6293):**
 
 ```lm2
 ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+nk_bool nk_init_fixed(struct nk_context *ctx, void *memory, nk_size size, const struct nk_user_font *font);
+```
+
+warning: Make sure the passed memory block is aligned correctly for `nk_draw_commands`.
+
+Parameter   | Description
+------------|--------------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:19626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19626)
 
@@ -8236,6 +8341,8 @@ Source: [nuklear.h:4966](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_ed63e76093658728"></a>
 ## `nk_input_begin`
 
+Begins the input mirroring process by resetting text, scroll mouse, previous mouse position and movement as well as key state transitions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8246,12 +8353,6 @@ Source: [nuklear.h:4966](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_input_begin ( struct nk_context * )
 ```
 
-Begins the input mirroring process by resetting text, scroll mouse, previous mouse position and movement as well as key state transitions.
-
-```c
-void nk_input_begin(struct nk_context*);
-```
-
 **Native result:** `void`.
 
 **Call shape [`nk_input_begin`](../ui.lm2#L8854):**
@@ -8259,6 +8360,15 @@ void nk_input_begin(struct nk_context*);
 ```lm2
 ui\nuklear\nk_input_begin(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_input_begin(struct nk_context*);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:18290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18290)
 
@@ -8269,6 +8379,8 @@ Source: [nuklear.h:835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_b4630e8e1da6baa5"></a>
 ## `nk_input_button`
+
+Mirrors the state of a specific mouse button to nuklear
 
 ### Arguments
 
@@ -8284,12 +8396,6 @@ Source: [nuklear.h:835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 NK_API void nk_input_button ( struct nk_context * , enum nk_buttons , int x , int y , nk_bool down )
 ```
 
-Mirrors the state of a specific mouse button to nuklear
-
-```c
-void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, nk_bool down);
-```
-
 **Native result:** `void`.
 
 **Call shape [`nk_input_button`](../ui.lm2#L5129):**
@@ -8297,6 +8403,15 @@ void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, 
 ```lm2
 ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, nk_bool down);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:18352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18352)
 
@@ -8307,6 +8422,8 @@ Source: [nuklear.h:876](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_97c6f2dfbb6c9b56"></a>
 ## `nk_input_char`
+
+Copies a single ASCII character into an internal text buffer
 
 ### Arguments
 
@@ -8319,18 +8436,7 @@ Source: [nuklear.h:876](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 NK_API void nk_input_char ( struct nk_context * , char )
 ```
 
-Copies a single ASCII character into an internal text buffer
-
-This is basically a helper function to quickly push ASCII characters into
-nuklear.
-
 **Native result:** `void`.
-
-note: Stores up to NK_INPUT_MAX bytes between `nk_input_begin` and `nk_input_end`.
-
-```c
-void nk_input_char(struct nk_context *ctx, char c);
-```
 
 **Call shape [`nk_input_char`](../ui.lm2#L3389):**
 
@@ -8351,6 +8457,20 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+This is basically a helper function to quickly push ASCII characters into
+nuklear.
+
+note: Stores up to NK_INPUT_MAX bytes between `nk_input_begin` and `nk_input_end`.
+
+```c
+void nk_input_char(struct nk_context *ctx, char c);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:18405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18405)
 
 Source: [nuklear.h:908](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L908) · [nuklear.h:924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L924) · [nuklear.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L921) · [nuklear.h:922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L922)
@@ -8360,6 +8480,8 @@ Source: [nuklear.h:908](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_21e730ebd98c38d0"></a>
 ## `nk_input_end`
+
+End the input mirroring process by resetting mouse grabbing state to ensure the mouse cursor is not grabbed indefinitely.
 
 ### Arguments
 
@@ -8371,12 +8493,6 @@ Source: [nuklear.h:908](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 NK_API void nk_input_end ( struct nk_context * )
 ```
 
-End the input mirroring process by resetting mouse grabbing state to ensure the mouse cursor is not grabbed indefinitely.
-
-```c
-void nk_input_end(struct nk_context *ctx);
-```
-
 **Native result:** `void`.
 
 **Call shape [`nk_input_end`](../ui.lm2#L8861):**
@@ -8384,6 +8500,15 @@ void nk_input_end(struct nk_context *ctx);
 ```lm2
 ui\nuklear\nk_input_end(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_input_end(struct nk_context *ctx);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:18310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18310)
 
@@ -8394,6 +8519,8 @@ Source: [nuklear.h:957](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_7a7545ccb702493b"></a>
 ## `nk_input_glyph`
+
+Converts an encoded unicode rune into UTF-8 and copies the result into an internal text buffer.
 
 ### Arguments
 
@@ -8406,9 +8533,16 @@ Source: [nuklear.h:957](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 NK_API void nk_input_glyph ( struct nk_context * , const nk_glyph )
 ```
 
-Converts an encoded unicode rune into UTF-8 and copies the result into an internal text buffer.
-
 **Native result:** `void`.
+
+**Call shape [`nk_input_glyph`](../ui.lm2#L5087):**
+
+```lm2
+ui\nuklear\nk_input_glyph(input_arg1 input_arg2)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 note: Stores up to NK_INPUT_MAX bytes between `nk_input_begin` and `nk_input_end`.
 
@@ -8416,11 +8550,7 @@ note: Stores up to NK_INPUT_MAX bytes between `nk_input_begin` and `nk_input_end
 void nk_input_glyph(struct nk_context *ctx, const nk_glyph g);
 ```
 
-**Call shape [`nk_input_glyph`](../ui.lm2#L5087):**
-
-```lm2
-ui\nuklear\nk_input_glyph(input_arg1 input_arg2)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:18387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18387)
 
@@ -9188,6 +9318,8 @@ Source: [nuklear.h:4977](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_9aa49e8dcd45ec22"></a>
 ## `nk_input_key`
 
+Mirrors the state of a specific key to nuklear
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9200,12 +9332,6 @@ Source: [nuklear.h:4977](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_input_key ( struct nk_context * , enum nk_keys , nk_bool down )
 ```
 
-Mirrors the state of a specific key to nuklear
-
-```c
-void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
-```
-
 **Native result:** `void`.
 
 **Call shape [`nk_input_key`](../ui.lm2#L5225):**
@@ -9213,6 +9339,15 @@ void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
 ```lm2
 ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:18337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18337)
 
@@ -9223,6 +9358,8 @@ Source: [nuklear.h:862](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_4c23222a9cbe76be"></a>
 ## `nk_input_motion`
+
+Mirrors current mouse position to nuklear
 
 ### Arguments
 
@@ -9236,12 +9373,6 @@ Source: [nuklear.h:862](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 NK_API void nk_input_motion ( struct nk_context * , int x , int y )
 ```
 
-Mirrors current mouse position to nuklear
-
-```c
-void nk_input_motion(struct nk_context *ctx, int x, int y);
-```
-
 **Native result:** `void`.
 
 **Call shape [`nk_input_motion`](../ui.lm2#L5951):**
@@ -9249,6 +9380,15 @@ void nk_input_motion(struct nk_context *ctx, int x, int y);
 ```lm2
 ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_input_motion(struct nk_context *ctx, int x, int y);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:18325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18325)
 
@@ -9312,6 +9452,8 @@ Source: [nuklear.h:4974](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_a5ea3929d14bdd72"></a>
 ## `nk_input_scroll`
 
+Copies the last mouse scroll value to nuklear.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9321,15 +9463,6 @@ Source: [nuklear.h:4974](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API void nk_input_scroll ( struct nk_context * , struct nk_vec2 val )
-```
-
-Copies the last mouse scroll value to nuklear.
-
-Is generally a scroll value. So does not have to come from mouse and could
-also originate from balls, tracks, linear guide rails, or other programs.
-
-```c
-void nk_input_scroll(struct nk_context *ctx, struct nk_vec2 val);
 ```
 
 **Native result:** `void`.
@@ -9353,6 +9486,18 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Is generally a scroll value. So does not have to come from mouse and could
+also originate from balls, tracks, linear guide rails, or other programs.
+
+```c
+void nk_input_scroll(struct nk_context *ctx, struct nk_vec2 val);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:18379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18379)
 
 Source: [nuklear.h:892](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L892) · [nuklear.h:906](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L906) · [nuklear.h:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L903)
@@ -9362,6 +9507,8 @@ Source: [nuklear.h:892](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_588a399f23546598"></a>
 ## `nk_input_unicode`
+
+Converts a unicode rune into UTF-8 and copies the result into an internal text buffer.
 
 ### Arguments
 
@@ -9374,9 +9521,16 @@ Source: [nuklear.h:892](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 NK_API void nk_input_unicode ( struct nk_context * , nk_rune )
 ```
 
-Converts a unicode rune into UTF-8 and copies the result into an internal text buffer.
-
 **Native result:** `void`.
+
+**Call shape [`nk_input_unicode`](../ui.lm2#L6205):**
+
+```lm2
+ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 note: Stores up to NK_INPUT_MAX bytes between `nk_input_begin` and `nk_input_end`.
 
@@ -9384,11 +9538,7 @@ note: Stores up to NK_INPUT_MAX bytes between `nk_input_begin` and `nk_input_end
 void nk_input_unicode(struct nk_context*, nk_rune rune);
 ```
 
-**Call shape [`nk_input_unicode`](../ui.lm2#L6205):**
-
-```lm2
-ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:18414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18414)
 
@@ -9399,6 +9549,8 @@ Source: [nuklear.h:941](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 
 <a id="method-capi_c39c3e6581821802"></a>
 ## `nk_item_is_any_active`
+
+# # nk_item_is_any_active
 
 ### Arguments
 
@@ -9411,8 +9563,6 @@ Source: [nuklear.h:941](https://github.com/Immediate-Mode-UI/Nuklear/blob/f10176
 ```c
 NK_API nk_bool nk_item_is_any_active ( const struct nk_context * ctx )
 ```
-
-# # nk_item_is_any_active
 
 **Result:** if the any window is being hovered or any widget is currently active.
 Can be used to decide if input should be processed by UI or your specific input handling.
@@ -9993,6 +10143,8 @@ Source: [nuklear.h:3373](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_c93a3845fd63d1c1"></a>
 ## `nk_layout_ratio_from_pixel`
 
+Utility functions to calculate window ratio from pixel size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10006,12 +10158,6 @@ Source: [nuklear.h:3373](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API float nk_layout_ratio_from_pixel ( const struct nk_context * ctx , float pixel_width )
 ```
 
-Utility functions to calculate window ratio from pixel size
-
-```c
-float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
-```
-
 **Result:** `nk_rect` with both position and size of the next row
 
 **Call shape [`nk_layout_ratio_from_pixel`](../ui.lm2#L2213):**
@@ -10019,6 +10165,15 @@ float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
 ```lm2
 ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:22385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22385)
 
@@ -10030,6 +10185,8 @@ Source: [nuklear.h:2490](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_0dc5b9531e1e6563"></a>
 ## `nk_layout_reset_min_row_height`
 
+Reset the currently used minimum row height back to `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10039,8 +10196,6 @@ Source: [nuklear.h:2490](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_layout_reset_min_row_height ( struct nk_context * )
 ```
-
-Reset the currently used minimum row height back to `font_height + text_padding + padding` ```c void nk_layout_reset_min_row_height(struct nk_context*); ```
 
 **Native result:** `void`.
 
@@ -10060,6 +10215,8 @@ Source: [nuklear.h:2466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_8c322fbaed76900a"></a>
 ## `nk_layout_row`
 
+Specifies row columns in array as either window ratio or size
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10072,12 +10229,6 @@ Source: [nuklear.h:2466](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API void nk_layout_row ( struct nk_context * , enum nk_layout_format , float height , int cols , const float * ratio )
-```
-
-Specifies row columns in array as either window ratio or size
-
-```c
-void nk_layout_row(struct nk_context*, enum nk_layout_format, float height, int cols, const float *ratio);
 ```
 
 **Native result:** `void`.
@@ -10108,6 +10259,15 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_layout_row(struct nk_context*, enum nk_layout_format, float height, int cols, const float *ratio);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:22477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22477)
 
 Source: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2578) · [nuklear.h:2591](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2591) · [overview.c:295](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L295) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2587) · [nuklear.h:22477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L22477) · [nuklear.h:2591](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2591)
@@ -10117,6 +10277,8 @@ Source: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_64c50adda544caa5"></a>
 ## `nk_layout_row_begin`
+
+Starts a new dynamic or fixed row with given height and columns.
 
 ### Arguments
 
@@ -10129,12 +10291,6 @@ Source: [nuklear.h:2578](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API void nk_layout_row_begin ( struct nk_context * ctx , enum nk_layout_format fmt , float row_height , int cols )
-```
-
-Starts a new dynamic or fixed row with given height and columns.
-
-```c
-void nk_layout_row_begin(struct nk_context *ctx, enum nk_layout_format fmt, float row_height, int cols);
 ```
 
 **Native result:** `void`.
@@ -10165,6 +10321,15 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_layout_row_begin(struct nk_context *ctx, enum nk_layout_format fmt, float row_height, int cols);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:22405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22405)
 
 Source: [nuklear.h:2538](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2538) · [nuklear.h:2551](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2551) · [overview.c:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L44) · [nuklear.h:2551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2551)
@@ -10174,6 +10339,8 @@ Source: [nuklear.h:2538](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_9ab58dae79083606"></a>
 ## `nk_layout_row_dynamic`
+
+Sets current row layout to share horizontal space between @cols number of widgets evenly. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
 
 ### Arguments
 
@@ -10185,12 +10352,6 @@ Source: [nuklear.h:2538](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API void nk_layout_row_dynamic ( struct nk_context * ctx , float height , int cols )
-```
-
-Sets current row layout to share horizontal space between @cols number of widgets evenly. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
-
-```c
-void nk_layout_row_dynamic(struct nk_context *ctx, float height, int cols);
 ```
 
 **Native result:** `void`.
@@ -10221,6 +10382,15 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_layout_row_dynamic(struct nk_context *ctx, float height, int cols);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:22395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22395)
 
 Source: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2505) · [nuklear.h:2519](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2519) · [calculator.c:17](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/calculator.c#L17) · [nuklear.h:2519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2519)
@@ -10231,6 +10401,8 @@ Source: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_483b2ca832fbd497"></a>
 ## `nk_layout_row_end`
 
+Finished previously started row
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10239,12 +10411,6 @@ Source: [nuklear.h:2505](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API void nk_layout_row_end ( struct nk_context * )
-```
-
-Finished previously started row
-
-```c
-void nk_layout_row_end(struct nk_context*);
 ```
 
 **Native result:** `void`.
@@ -10275,6 +10441,15 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_end(input_arg1)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_layout_row_end(struct nk_context*);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:22457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22457)
 
 Source: [nuklear.h:2566](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2566) · [nuklear.h:2576](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2576) · [overview.c:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L590) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10285,6 +10460,8 @@ Source: [nuklear.h:2566](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_e924f453a39a8dcf"></a>
 ## `nk_layout_row_push`
 
+Specifies either window ratio or width of a single column
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10294,12 +10471,6 @@ Source: [nuklear.h:2566](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API void nk_layout_row_push ( struct nk_context * , float value )
-```
-
-Specifies either window ratio or width of a single column
-
-```c
-void nk_layout_row_push(struct nk_context*, float value);
 ```
 
 **Native result:** `void`.
@@ -10330,6 +10501,15 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_push(input_arg1 input_value)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_layout_row_push(struct nk_context*, float value);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:22431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22431)
 
 Source: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2553) · [nuklear.h:2564](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2564) · [overview.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L45) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10339,6 +10519,8 @@ Source: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_d61d31e1c212e3d2"></a>
 ## `nk_layout_row_static`
+
+Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
 
 ### Arguments
 
@@ -10351,12 +10533,6 @@ Source: [nuklear.h:2553](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API void nk_layout_row_static ( struct nk_context * ctx , float height , int item_width , int cols )
-```
-
-Sets current row layout to fill @cols number of widgets in row with same @item_width horizontal size. Once called all subsequent widget calls greater than @cols will allocate a new row with same layout.
-
-```c
-void nk_layout_row_static(struct nk_context *ctx, float height, int item_width, int cols);
 ```
 
 **Native result:** `void`.
@@ -10387,6 +10563,15 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_layout_row_static(struct nk_context *ctx, float height, int item_width, int cols);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:22400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22400)
 
 Source: [nuklear.h:2521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2521) · [nuklear.h:2536](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2536) · [overview.c:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L187) · [nuklear.h:2536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2536)
@@ -10396,6 +10581,8 @@ Source: [nuklear.h:2521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_aedf8f97e4515b68"></a>
 ## `nk_layout_row_template_begin`
+
+# # nk_layout_row_template_begin Begins the row template declaration ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
 
 ### Arguments
 
@@ -10407,11 +10594,6 @@ Source: [nuklear.h:2521](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_layout_row_template_begin ( struct nk_context * , float row_height )
 ```
-
-# # nk_layout_row_template_begin Begins the row template declaration ```c void nk_layout_row_template_begin(struct nk_context*, float row_height); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -10441,6 +10623,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22516)
 
 Source: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2593) · [nuklear.h:2605](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2605) · [overview.c:1049](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1049) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2605)
@@ -10451,6 +10641,8 @@ Source: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_f38025e5bebf887d"></a>
 ## `nk_layout_row_template_end`
 
+# # nk_layout_row_template_end Marks the end of the row template ```c void nk_layout_row_template_end(struct nk_context*); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10460,11 +10652,6 @@ Source: [nuklear.h:2593](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_layout_row_template_end ( struct nk_context * )
 ```
-
-# # nk_layout_row_template_end Marks the end of the row template ```c void nk_layout_row_template_end(struct nk_context*); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -10494,6 +10681,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_template_end(input_arg1)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22603)
 
 Source: [nuklear.h:2649](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2649) · [nuklear.h:2660](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2660) · [overview.c:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1053) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10504,6 +10699,8 @@ Source: [nuklear.h:2649](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_96d583d0b18f9b8a"></a>
 ## `nk_layout_row_template_push_dynamic`
 
+# # nk_layout_row_template_push_dynamic Adds a dynamic column that dynamically grows and can go to zero if not enough space ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10513,11 +10710,6 @@ Source: [nuklear.h:2649](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_layout_row_template_push_dynamic ( struct nk_context * )
 ```
-
-# # nk_layout_row_template_push_dynamic Adds a dynamic column that dynamically grows and can go to zero if not enough space ```c void nk_layout_row_template_push_dynamic(struct nk_context*); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -10547,6 +10739,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22543)
 
 Source: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2607) · [nuklear.h:2619](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2619) · [overview.c:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1050) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10556,6 +10756,8 @@ Source: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_5e47731525dc6e69"></a>
 ## `nk_layout_row_template_push_static`
+
+# # nk_layout_row_template_push_static Adds a static column that does not grow and will always have the same size ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```
 
 ### Arguments
 
@@ -10567,11 +10769,6 @@ Source: [nuklear.h:2607](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_layout_row_template_push_static ( struct nk_context * , float width )
 ```
-
-# # nk_layout_row_template_push_static Adds a static column that does not grow and will always have the same size ```c void nk_layout_row_template_push_static(struct nk_context*, float width); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -10601,6 +10798,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22583)
 
 Source: [nuklear.h:2635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2635) · [nuklear.h:2647](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2647) · [overview.c:1052](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1052) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10610,6 +10815,8 @@ Source: [nuklear.h:2635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_4a052d8a50d0914a"></a>
 ## `nk_layout_row_template_push_variable`
+
+# # nk_layout_row_template_push_variable Adds a variable column that dynamically grows but does not shrink below specified pixel width ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
 
 ### Arguments
 
@@ -10621,11 +10828,6 @@ Source: [nuklear.h:2635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_layout_row_template_push_variable ( struct nk_context * , float min_width )
 ```
-
-# # nk_layout_row_template_push_variable Adds a variable column that dynamically grows but does not shrink below specified pixel width ```c void nk_layout_row_template_push_variable(struct nk_context*, float min_width); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -10655,6 +10857,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22563)
 
 Source: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2621) · [nuklear.h:2633](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2633) · [overview.c:1051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L1051) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2633)
@@ -10664,6 +10874,8 @@ Source: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_2b39f40fca9905e4"></a>
 ## `nk_layout_set_min_row_height`
+
+Sets the currently used minimum row height.
 
 ### Arguments
 
@@ -10676,9 +10888,16 @@ Source: [nuklear.h:2621](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_layout_set_min_row_height ( struct nk_context * , float height )
 ```
 
-Sets the currently used minimum row height.
-
 **Native result:** `void`.
+
+**Call shape [`nk_layout_set_min_row_height`](../ui.lm2#L5735):**
+
+```lm2
+ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: The passed height needs to include both your preferred row height
 as well as padding. No internal padding is added.
@@ -10687,11 +10906,7 @@ as well as padding. No internal padding is added.
 void nk_layout_set_min_row_height(struct nk_context*, float height);
 ```
 
-**Call shape [`nk_layout_set_min_row_height`](../ui.lm2#L5735):**
-
-```lm2
-ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:22258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22258)
 
@@ -10702,6 +10917,8 @@ Source: [nuklear.h:2452](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_f3ec732a44bcf670"></a>
 ## `nk_layout_space_begin`
+
+# # nk_layout_space_begin Begins a new layouting space that allows to specify each widgets position and size. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
 
 ### Arguments
 
@@ -10715,11 +10932,6 @@ Source: [nuklear.h:2452](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_layout_space_begin ( struct nk_context * , enum nk_layout_format , float height , int widget_count )
 ```
-
-# # nk_layout_space_begin Begins a new layouting space that allows to specify each widgets position and size. ```c void nk_layout_space_begin(struct nk_context*, enum nk_layout_format, float height, int widget_count); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -10749,6 +10961,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22654)
 
 Source: [nuklear.h:2662](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2662) · [nuklear.h:2676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2676) · [node_editor.c:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L168) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549) · [nuklear.h:2672](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2672) · [nuklear.h:22654](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L22654) · [nuklear.h:2676](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2676)
@@ -10758,6 +10978,8 @@ Source: [nuklear.h:2662](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_e36226d25a3be3ff"></a>
 ## `nk_layout_space_bounds`
+
+# # nk_layout_space_bounds Utility function to calculate total space allocated for `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
 
 ### Arguments
 
@@ -10770,11 +10992,6 @@ Source: [nuklear.h:2662](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API struct nk_rect nk_layout_space_bounds ( const struct nk_context * ctx )
 ```
-
-# # nk_layout_space_bounds Utility function to calculate total space allocated for `nk_layout_space` ```c struct nk_rect nk_layout_space_bounds(struct nk_context*); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Result:** `nk_rect` holding the total space allocated
 
@@ -10804,6 +11021,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_space_bounds(input_ctx)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22714)
 
 Source: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2705) · [nuklear.h:2718](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2718) · [node_editor.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L171)
@@ -10814,6 +11039,8 @@ Source: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_9371993d4c5c4296"></a>
 ## `nk_layout_space_end`
 
+# # nk_layout_space_end Marks the end of the layout space ```c void nk_layout_space_end(struct nk_context*); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10823,11 +11050,6 @@ Source: [nuklear.h:2705](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_layout_space_end ( struct nk_context * )
 ```
-
-# # nk_layout_space_end Marks the end of the layout space ```c void nk_layout_space_end(struct nk_context*); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -10857,6 +11079,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_space_end(input_arg1)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22679)
 
 Source: [nuklear.h:2692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2692) · [nuklear.h:2703](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2703) · [node_editor.c:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L331) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -10866,6 +11096,8 @@ Source: [nuklear.h:2692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_a9695fa654c36aa6"></a>
 ## `nk_layout_space_push`
+
+# # nk_layout_space_push Pushes position and size of the next widget in own coordinate space either as pixel or ratio ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```
 
 ### Arguments
 
@@ -10877,11 +11109,6 @@ Source: [nuklear.h:2692](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_layout_space_push ( struct nk_context * , struct nk_rect bounds )
 ```
-
-# # nk_layout_space_push Pushes position and size of the next widget in own coordinate space either as pixel or ratio ```c void nk_layout_space_push(struct nk_context *ctx, struct nk_rect bounds); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -10911,6 +11138,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22698)
 
 Source: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2678) · [nuklear.h:2690](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2690) · [node_editor.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L188) · [nuklear.h:2687](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L2687)
@@ -10920,6 +11155,8 @@ Source: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_6f57cc3f1aa15671"></a>
 ## `nk_layout_space_rect_to_local`
+
+# # nk_layout_space_rect_to_local Converts rectangle from layout space into screen space ```c struct nk_rect nk_layout_space_rect_to_local(struct nk_context*, struct nk_rect); ```
 
 ### Arguments
 
@@ -10933,11 +11170,6 @@ Source: [nuklear.h:2678](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API struct nk_rect nk_layout_space_rect_to_local ( const struct nk_context * ctx , struct nk_rect bounds )
 ```
-
-# # nk_layout_space_rect_to_local Converts rectangle from layout space into screen space ```c struct nk_rect nk_layout_space_rect_to_local(struct nk_context*, struct nk_rect); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Result:** transformed `nk_rect` in layout space coordinates
 
@@ -10967,6 +11199,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22800)
 
 Source: [nuklear.h:2768](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2768) · [nuklear.h:2782](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2782) · [node_editor.c:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L219)
@@ -10976,6 +11216,8 @@ Source: [nuklear.h:2768](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_d925e97217e6fa61"></a>
 ## `nk_layout_space_rect_to_screen`
+
+# # nk_layout_space_rect_to_screen Converts rectangle from screen space into layout space ```c struct nk_rect nk_layout_space_rect_to_screen(struct nk_context*, struct nk_rect); ```
 
 ### Arguments
 
@@ -10989,11 +11231,6 @@ Source: [nuklear.h:2768](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API struct nk_rect nk_layout_space_rect_to_screen ( const struct nk_context * ctx , struct nk_rect bounds )
 ```
-
-# # nk_layout_space_rect_to_screen Converts rectangle from screen space into layout space ```c struct nk_rect nk_layout_space_rect_to_screen(struct nk_context*, struct nk_rect); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Result:** transformed `nk_rect` in screen space coordinates
 
@@ -11023,6 +11260,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22784)
 
 Source: [nuklear.h:2752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2752) · [nuklear.h:2766](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2766) · [node_editor.c:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L199)
@@ -11032,6 +11277,8 @@ Source: [nuklear.h:2752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_337d25efc26bb5b1"></a>
 ## `nk_layout_space_to_local`
+
+# # nk_layout_space_to_local Converts vector from layout space into screen space ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
 
 ### Arguments
 
@@ -11046,11 +11293,6 @@ Source: [nuklear.h:2752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_vec2 nk_layout_space_to_local ( const struct nk_context * ctx , struct nk_vec2 vec )
 ```
 
-# # nk_layout_space_to_local Converts vector from layout space into screen space ```c struct nk_vec2 nk_layout_space_to_local(struct nk_context*, struct nk_vec2); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Result:** transformed `nk_vec2` in layout space coordinates
 
 **Call shape [`nk_layout_space_to_local`](../ui.lm2#L2354):**
@@ -11058,6 +11300,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:22768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22768)
 
@@ -11068,6 +11318,8 @@ Source: [nuklear.h:2736](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_c5538d4193524ca5"></a>
 ## `nk_layout_space_to_screen`
+
+# # nk_layout_space_to_screen Converts vector from nk_layout_space coordinate space into screen space ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
 
 ### Arguments
 
@@ -11081,11 +11333,6 @@ Source: [nuklear.h:2736](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API struct nk_vec2 nk_layout_space_to_screen ( const struct nk_context * ctx , struct nk_vec2 vec )
 ```
-
-# # nk_layout_space_to_screen Converts vector from nk_layout_space coordinate space into screen space ```c struct nk_vec2 nk_layout_space_to_screen(struct nk_context*, struct nk_vec2); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Result:** transformed `nk_vec2` in screen space coordinates
 
@@ -11115,6 +11362,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:22752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22752)
 
 Source: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2720) · [nuklear.h:2734](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2734) · [node_editor.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L285)
@@ -11124,6 +11379,8 @@ Source: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_b92f234577a874cc"></a>
 ## `nk_layout_widget_bounds`
+
+Returns the width of the next row allocate by one of the layouting functions
 
 ### Arguments
 
@@ -11137,12 +11394,6 @@ Source: [nuklear.h:2720](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_rect nk_layout_widget_bounds ( const struct nk_context * ctx )
 ```
 
-Returns the width of the next row allocate by one of the layouting functions
-
-```c
-struct nk_rect nk_layout_widget_bounds(struct nk_context*);
-```
-
 **Result:** `nk_rect` with both position and size of the next row
 
 **Call shape [`nk_layout_widget_bounds`](../ui.lm2#L8567):**
@@ -11150,6 +11401,15 @@ struct nk_rect nk_layout_widget_bounds(struct nk_context*);
 ```lm2
 ui\nuklear\nk_layout_widget_bounds(input_ctx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+struct nk_rect nk_layout_widget_bounds(struct nk_context*);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:22733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-22733)
 
@@ -13122,6 +13382,8 @@ Source: [nuklear.h:3496](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_0ba32387f8b34bce"></a>
 ## `nk_property_double`
 
+# # nk_property_double Double property directly modifying a passed in value
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13140,9 +13402,16 @@ Source: [nuklear.h:3496](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_property_double ( struct nk_context * , const char * name , double min , double * val , double max , double step , float inc_per_pixel )
 ```
 
-# # nk_property_double Double property directly modifying a passed in value
-
 **Result:** `true(1)` if the value changed
+
+**Call shape [`nk_property_double`](../ui.lm2#L3577):**
+
+```lm2
+ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: To generate a unique property ID using the same label make sure to insert
 a `#` at the beginning. It will not be shown but guarantees correct behavior.
@@ -13154,11 +13423,7 @@ nk_bool nk_property_double(struct nk_context *ctx, const char *name, double min,
 Parameter           | Description
 --------------------|-----------------------------------------------------------
 
-**Call shape [`nk_property_double`](../ui.lm2#L3577):**
-
-```lm2
-ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:29722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29722)
 
@@ -13169,6 +13434,8 @@ Source: [nuklear.h:3630](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_388c0dbb79f3c57b"></a>
 ## `nk_property_float`
+
+# # nk_property_float Float property directly modifying a passed in value
 
 ### Arguments
 
@@ -13188,19 +13455,7 @@ Source: [nuklear.h:3630](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_property_float ( struct nk_context * , const char * name , float min , float * val , float max , float step , float inc_per_pixel )
 ```
 
-# # nk_property_float Float property directly modifying a passed in value
-
 **Result:** `true(1)` if the value changed
-
-warning: To generate a unique property ID using the same label make sure to insert
-a `#` at the beginning. It will not be shown but guarantees correct behavior.
-
-```c
-nk_bool nk_property_float(struct nk_context *ctx, const char *name, float min, float *val, float max, float step, float inc_per_pixel);
-```
-
-Parameter           | Description
---------------------|-----------------------------------------------------------
 
 **Upstream usage excerpt:**
 
@@ -13228,6 +13483,21 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: To generate a unique property ID using the same label make sure to insert
+a `#` at the beginning. It will not be shown but guarantees correct behavior.
+
+```c
+nk_bool nk_property_float(struct nk_context *ctx, const char *name, float min, float *val, float max, float step, float inc_per_pixel);
+```
+
+Parameter           | Description
+--------------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:29705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29705)
 
 Source: [nuklear.h:3606](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3606) · [nuklear.h:3628](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3628) · [overview.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L312) · [nuklear.h:3618](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L3618)
@@ -13237,6 +13507,8 @@ Source: [nuklear.h:3606](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_ab3d76a2782a8fc3"></a>
 ## `nk_property_int`
+
+Properties Properties are the main value modification widgets in Nuklear. Changing a value can be achieved by dragging, adding/removing incremental steps on button click or by directly typing a number.
 
 ### Arguments
 
@@ -13256,7 +13528,36 @@ Source: [nuklear.h:3606](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_property_int ( struct nk_context * , const char * name , int min , int * val , int max , int step , float inc_per_pixel )
 ```
 
-Properties Properties are the main value modification widgets in Nuklear. Changing a value can be achieved by dragging, adding/removing incremental steps on button click or by directly typing a number.
+**Result:** `true(1)` if the value changed
+
+**Upstream usage excerpt:**
+
+```c
+
+nk_layout_row(ctx, NK_STATIC, 25, 2, ratio);
+nk_label(ctx, "Property float:", NK_TEXT_LEFT);
+nk_property_float(ctx, "Float:", 0, &property_float, 64.0f, 0.1f, 0.2f);
+nk_label(ctx, "Property int:", NK_TEXT_LEFT);
+nk_property_int(ctx, "Int:", 0, &property_int, 100, 1, 1);
+nk_label(ctx, "Property neg:", NK_TEXT_LEFT);
+nk_property_int(ctx, "Neg:", -10, &property_neg, 10, 1, 1);
+
+nk_layout_row_dynamic(ctx, 25, 1);
+nk_label(ctx, "Range:", NK_TEXT_LEFT);
+nk_layout_row_dynamic(ctx, 25, 3);
+nk_property_float(ctx, "#min:", 0, &range_float_min, range_float_max, 1.0f, 0.2f);
+```
+
+The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
+
+**Call shape [`nk_property_int`](../ui.lm2#L4228):**
+
+```lm2
+ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 # Usage
 Each property requires a unique name for identification that is also used for
@@ -13326,8 +13627,6 @@ nk_propertyd        | Double property returning the modified double value
 # # nk_property_int
 Integer property directly modifying a passed in value
 
-**Result:** `true(1)` if the value changed
-
 warning: To generate a unique property ID using the same label make sure to insert
 a `#` at the beginning. It will not be shown but guarantees correct behavior.
 
@@ -13338,31 +13637,7 @@ nk_bool nk_property_int(struct nk_context *ctx, const char *name, int min, int *
 Parameter           | Description
 --------------------|-----------------------------------------------------------
 
-**Upstream usage excerpt:**
-
-```c
-
-nk_layout_row(ctx, NK_STATIC, 25, 2, ratio);
-nk_label(ctx, "Property float:", NK_TEXT_LEFT);
-nk_property_float(ctx, "Float:", 0, &property_float, 64.0f, 0.1f, 0.2f);
-nk_label(ctx, "Property int:", NK_TEXT_LEFT);
-nk_property_int(ctx, "Int:", 0, &property_int, 100, 1, 1);
-nk_label(ctx, "Property neg:", NK_TEXT_LEFT);
-nk_property_int(ctx, "Neg:", -10, &property_neg, 10, 1, 1);
-
-nk_layout_row_dynamic(ctx, 25, 1);
-nk_label(ctx, "Range:", NK_TEXT_LEFT);
-nk_layout_row_dynamic(ctx, 25, 3);
-nk_property_float(ctx, "#min:", 0, &range_float_min, range_float_max, 1.0f, 0.2f);
-```
-
-The application supplies `nk_context`, processes input and renders each frame from the resulting commands. Example license — MIT OR Unlicense.
-
-**Call shape [`nk_property_int`](../ui.lm2#L4228):**
-
-```lm2
-ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:29688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29688)
 
@@ -13373,6 +13648,8 @@ Source: [nuklear.h:3511](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_55bed1b9610e37be"></a>
 ## `nk_propertyd`
+
+# # nk_propertyd Float property modifying a passed in value and returning the new value
 
 ### Arguments
 
@@ -13392,9 +13669,16 @@ Source: [nuklear.h:3511](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API double nk_propertyd ( struct nk_context * , const char * name , double min , double val , double max , double step , float inc_per_pixel )
 ```
 
-# # nk_propertyd Float property modifying a passed in value and returning the new value
-
 **Result:** the new modified double value
+
+**Call shape [`nk_propertyd`](../ui.lm2#L3552):**
+
+```lm2
+ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: To generate a unique property ID using the same label make sure to insert
 a `#` at the beginning. It will not be shown but guarantees correct behavior.
@@ -13403,11 +13687,7 @@ a `#` at the beginning. It will not be shown but guarantees correct behavior.
 float nk_propertyd(struct nk_context *ctx, const char *name, double min, double val, double max, double step, double inc_per_pixel);
 ```
 
-**Call shape [`nk_propertyd`](../ui.lm2#L3552):**
-
-```lm2
-ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:29767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29767)
 
@@ -13418,6 +13698,8 @@ Source: [nuklear.h:3698](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_659ec75029032d58"></a>
 ## `nk_propertyf`
+
+# # nk_propertyf Float property modifying a passed in value and returning the new value
 
 ### Arguments
 
@@ -13437,16 +13719,7 @@ Source: [nuklear.h:3698](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API float nk_propertyf ( struct nk_context * , const char * name , float min , float val , float max , float step , float inc_per_pixel )
 ```
 
-# # nk_propertyf Float property modifying a passed in value and returning the new value
-
 **Result:** the new modified float value
-
-warning: To generate a unique property ID using the same label make sure to insert
-a `#` at the beginning. It will not be shown but guarantees correct behavior.
-
-```c
-float nk_propertyf(struct nk_context *ctx, const char *name, float min, float val, float max, float step, float inc_per_pixel);
-```
 
 **Upstream usage excerpt:**
 
@@ -13474,6 +13747,18 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: To generate a unique property ID using the same label make sure to insert
+a `#` at the beginning. It will not be shown but guarantees correct behavior.
+
+```c
+float nk_propertyf(struct nk_context *ctx, const char *name, float min, float val, float max, float step, float inc_per_pixel);
+```
+
+</details>
+
 **Implementation in header:** [nuklear.h:29753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29753)
 
 Source: [nuklear.h:3676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3676) · [nuklear.h:3696](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3696) · [overview.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L461) · [nuklear.h:3686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L3686)
@@ -13483,6 +13768,8 @@ Source: [nuklear.h:3676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_82aec9f2ce36c76b"></a>
 ## `nk_propertyi`
+
+# # nk_propertyi Integer property modifying a passed in value and returning the new value
 
 ### Arguments
 
@@ -13502,16 +13789,7 @@ Source: [nuklear.h:3676](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API int nk_propertyi ( struct nk_context * , const char * name , int min , int val , int max , int step , float inc_per_pixel )
 ```
 
-# # nk_propertyi Integer property modifying a passed in value and returning the new value
-
 **Result:** the new modified integer value
-
-warning: To generate a unique property ID using the same label make sure to insert
-a `#` at the beginning. It will not be shown but guarantees correct behavior.
-
-```c
-int nk_propertyi(struct nk_context *ctx, const char *name, int min, int val, int max, int step, float inc_per_pixel);
-```
 
 **Upstream usage excerpt:**
 
@@ -13538,6 +13816,18 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ```lm2
 ui\nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: To generate a unique property ID using the same label make sure to insert
+a `#` at the beginning. It will not be shown but guarantees correct behavior.
+
+```c
+int nk_propertyi(struct nk_context *ctx, const char *name, int min, int val, int max, int step, float inc_per_pixel);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:29739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-29739)
 
@@ -14525,6 +14815,8 @@ Source: [nuklear.h:3967](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_b304b3cdf65b998a"></a>
 ## `nk_rule_horizontal`
 
+# # nk_window_show_if Line for visual separation. Draws a line with thickness determined by the current row height. ```c void nk_rule_horizontal(struct nk_context *ctx, struct nk_color color, nk_bool rounding) ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14536,11 +14828,6 @@ Source: [nuklear.h:3967](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_rule_horizontal ( struct nk_context * ctx , struct nk_color color , nk_bool rounding )
 ```
-
-# # nk_window_show_if Line for visual separation. Draws a line with thickness determined by the current row height. ```c void nk_rule_horizontal(struct nk_context *ctx, struct nk_color color, nk_bool rounding) ```
-
-Parameter       | Description
-----------------|-------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -14569,6 +14856,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ```lm2
 ui\nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter       | Description
+----------------|-------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21450)
 
@@ -15030,6 +15325,8 @@ Source: [nuklear.h:3460](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_a6ec798f94be84f4"></a>
 ## `nk_set_user_data`
 
+Sets the currently passed userdata passed down into each draw command.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15039,12 +15336,6 @@ Source: [nuklear.h:3460](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 ```c
 NK_API void nk_set_user_data ( struct nk_context * , nk_handle handle )
-```
-
-Sets the currently passed userdata passed down into each draw command.
-
-```c
-void nk_set_user_data(struct nk_context *ctx, nk_handle data);
 ```
 
 **Native result:** `void`.
@@ -15067,6 +15358,15 @@ if: settingsChanged
 ```
 
 The next pass skips the call. Set the flag again when the settings change.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+void nk_set_user_data(struct nk_context *ctx, nk_handle data);
+```
+
+</details>
 
 **Implementation in header:** [nuklear.h:19671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19671)
 
@@ -15274,6 +15574,8 @@ Source: [nuklear.h:3481](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_ef408c5dbef63637"></a>
 ## `nk_spacer`
 
+# # nk_spacer Spacer is a dummy widget that consumes space as usual but doesn't draw anything ```c void nk_spacer(struct nk_context* ); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15284,11 +15586,6 @@ Source: [nuklear.h:3481](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_spacer ( struct nk_context * ctx )
 ```
 
-# # nk_spacer Spacer is a dummy widget that consumes space as usual but doesn't draw anything ```c void nk_spacer(struct nk_context* ); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_spacer`](../ui.lm2#L8997):**
@@ -15296,6 +15593,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_spacer(input_ctx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23012)
 
@@ -16728,6 +17033,8 @@ Source: [nuklear.h:4898](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_26b2098bee7a2825"></a>
 ## `nk_stroke_line`
 
+shape outlines
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16743,8 +17050,6 @@ Source: [nuklear.h:4898](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_stroke_line ( struct nk_command_buffer * b , float x0 , float y0 , float x1 , float y1 , float line_thickness , struct nk_color )
 ```
-
-shape outlines
 
 **Native result:** `void`.
 
@@ -18444,6 +18749,8 @@ Source: [nuklear.h:4634](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_7cf94e8ea44d964d"></a>
 ## `nk_textedit_init_default`
 
+text editor
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18453,8 +18760,6 @@ Source: [nuklear.h:4634](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_textedit_init_default ( struct nk_text_edit * )
 ```
-
-text editor
 
 **Native result:** `void`.
 
@@ -19118,6 +19423,8 @@ Source: [nuklear.h:3284](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_79dac62e85860ae5"></a>
 ## `nk_tree_image_push_hashed`
 
+# # nk_tree_image_push_hashed Start a collapsible UI section with internal state management with full control over internal unique ID used to store state ```c nk_bool nk_tree_image_push_hashed(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19137,11 +19444,6 @@ Source: [nuklear.h:3284](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_tree_image_push_hashed ( struct nk_context * , enum nk_tree_type , struct nk_image , const char * title , enum nk_collapse_states initial_state , const char * hash , int len , int seed )
 ```
 
-# # nk_tree_image_push_hashed Start a collapsible UI section with internal state management with full control over internal unique ID used to store state ```c nk_bool nk_tree_image_push_hashed(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
 **Call shape [`nk_tree_image_push_hashed`](../ui.lm2#L5710):**
@@ -19149,6 +19451,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23200)
 
@@ -19160,6 +19470,8 @@ Source: [nuklear.h:3196](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_32608a5b40f2167e"></a>
 ## `nk_tree_pop`
 
+# # nk_tree_pop Ends a collapsabale UI section ```c void nk_tree_pop(struct nk_context*); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19169,11 +19481,6 @@ Source: [nuklear.h:3196](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_tree_pop ( struct nk_context * )
 ```
-
-# # nk_tree_pop Ends a collapsabale UI section ```c void nk_tree_pop(struct nk_context*); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -19216,6 +19523,14 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:23207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23207)
 
 Source: [nuklear.h:3219](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3219) · [nuklear.h:3230](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L3230) · [overview.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/overview.c#L77) · [nuklear.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/nuklear/nuklear.h#L549)
@@ -19225,6 +19540,8 @@ Source: [nuklear.h:3219](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_efd02c6a1e819926"></a>
 ## `nk_tree_push_hashed`
+
+# # nk_tree_push_hashed Start a collapsible UI section with internal state management with full control over internal unique ID used to store state ```c nk_bool nk_tree_push_hashed(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```
 
 ### Arguments
 
@@ -19244,11 +19561,6 @@ Source: [nuklear.h:3219](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_tree_push_hashed ( struct nk_context * , enum nk_tree_type , const char * title , enum nk_collapse_states initial_state , const char * hash , int len , int seed )
 ```
 
-# # nk_tree_push_hashed Start a collapsible UI section with internal state management with full control over internal unique ID used to store state ```c nk_bool nk_tree_push_hashed(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states initial_state, const char *hash, int len,int seed); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
 **Call shape [`nk_tree_push_hashed`](../ui.lm2#L5580):**
@@ -19256,6 +19568,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23193)
 
@@ -19266,6 +19586,8 @@ Source: [nuklear.h:3129](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_1b34de6b30d66330"></a>
 ## `nk_tree_state_image_push`
+
+# # nk_tree_state_image_push Start a collapsible UI section with image and label header and external state management ```c nk_bool nk_tree_state_image_push(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states *state); ```
 
 ### Arguments
 
@@ -19283,11 +19605,6 @@ Source: [nuklear.h:3129](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_tree_state_image_push ( struct nk_context * , enum nk_tree_type , struct nk_image , const char * title , enum nk_collapse_states * state )
 ```
 
-# # nk_tree_state_image_push Start a collapsible UI section with image and label header and external state management ```c nk_bool nk_tree_state_image_push(struct nk_context*, enum nk_tree_type, struct nk_image, const char *title, enum nk_collapse_states *state); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
 **Call shape [`nk_tree_state_image_push`](../ui.lm2#L5651):**
@@ -19295,6 +19612,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23168)
 
@@ -19306,6 +19631,8 @@ Source: [nuklear.h:3250](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_ba3a825a2699b783"></a>
 ## `nk_tree_state_pop`
 
+# # nk_tree_state_pop Ends a collapsabale UI section ```c void nk_tree_state_pop(struct nk_context*); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19316,11 +19643,6 @@ Source: [nuklear.h:3250](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_tree_state_pop ( struct nk_context * )
 ```
 
-# # nk_tree_state_pop Ends a collapsabale UI section ```c void nk_tree_state_pop(struct nk_context*); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_tree_state_pop`](../ui.lm2#L8979):**
@@ -19328,6 +19650,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_tree_state_pop(input_arg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23174)
 
@@ -19338,6 +19668,8 @@ Source: [nuklear.h:3269](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_2ab42c87768c7937"></a>
 ## `nk_tree_state_push`
+
+# # nk_tree_state_push Start a collapsible UI section with external state management ```c nk_bool nk_tree_state_push(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states *state); ```
 
 ### Arguments
 
@@ -19353,11 +19685,6 @@ Source: [nuklear.h:3269](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API nk_bool nk_tree_state_push ( struct nk_context * , enum nk_tree_type , const char * title , enum nk_collapse_states * state )
 ```
-
-# # nk_tree_state_push Start a collapsible UI section with external state management ```c nk_bool nk_tree_state_push(struct nk_context*, enum nk_tree_type, const char *title, enum nk_collapse_states *state); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Result:** `true(1)` if visible and fillable with widgets or `false(0)` otherwise
 
@@ -19386,6 +19713,14 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ```lm2
 ui\nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:23162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-23162)
 
@@ -20344,6 +20679,8 @@ Source: [nuklear.h:3330](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_81682c171170f2e5"></a>
 ## `nk_window_close`
 
+# # nk_window_close Closes a window and marks it for being freed at the end of the frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20355,11 +20692,6 @@ Source: [nuklear.h:3330](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_close ( struct nk_context * ctx , const char * name )
 ```
 
-# # nk_window_close Closes a window and marks it for being freed at the end of the frame ```c void nk_window_close(struct nk_context *ctx, const char *name); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_window_close`](../ui.lm2#L3432):**
@@ -20367,6 +20699,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_window_close(input_ctx input_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21326)
 
@@ -20377,6 +20717,8 @@ Source: [nuklear.h:2071](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_01b1405ed6a0267e"></a>
 ## `nk_window_collapse`
+
+# # nk_window_collapse Updates collapse state of a window with given name ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```
 
 ### Arguments
 
@@ -20390,11 +20732,6 @@ Source: [nuklear.h:2071](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_collapse ( struct nk_context * ctx , const char * name , enum nk_collapse_states state )
 ```
 
-# # nk_window_collapse Updates collapse state of a window with given name ```c void nk_window_collapse(struct nk_context*, const char *name, enum nk_collapse_states state); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_window_collapse`](../ui.lm2#L3592):**
@@ -20402,6 +20739,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21380)
 
@@ -20412,6 +20757,8 @@ Source: [nuklear.h:2086](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_b3372cc955e56e13"></a>
 ## `nk_window_collapse_if`
+
+# # nk_window_collapse_if Updates collapse state of a window with given name if given condition is met ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
 
 ### Arguments
 
@@ -20426,11 +20773,6 @@ Source: [nuklear.h:2086](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_collapse_if ( struct nk_context * ctx , const char * name , enum nk_collapse_states state , int cond )
 ```
 
-# # nk_window_collapse_if Updates collapse state of a window with given name if given condition is met ```c void nk_window_collapse_if(struct nk_context*, const char *name, enum nk_collapse_states, int cond); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_window_collapse_if`](../ui.lm2#L3609):**
@@ -20438,6 +20780,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21398)
 
@@ -20448,6 +20798,8 @@ Source: [nuklear.h:2102](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_39b2c246ebed4243"></a>
 ## `nk_window_find`
+
+# # nk_window_find Finds and returns a window from passed name
 
 ### Arguments
 
@@ -20462,15 +20814,6 @@ Source: [nuklear.h:2102](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_window * nk_window_find ( const struct nk_context * ctx , const char * name )
 ```
 
-# # nk_window_find Finds and returns a window from passed name
-
-```c
-struct nk_window *nk_window_find(struct nk_context *ctx, const char *name);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Result:** a `nk_window` struct pointing to the identified window or NULL if
 no window with the given name was found
 
@@ -20479,6 +20822,18 @@ no window with the given name was found
 ```lm2
 ui\nuklear\nk_window_find(input_ctx input_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+```c
+struct nk_window *nk_window_find(struct nk_context *ctx, const char *name);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21317)
 
@@ -20489,6 +20844,8 @@ Source: [nuklear.h:1600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_e626cb3cee8535f9"></a>
 ## `nk_window_get_bounds`
+
+# # nk_window_get_bounds
 
 ### Arguments
 
@@ -20502,20 +20859,9 @@ Source: [nuklear.h:1600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_rect nk_window_get_bounds ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_bounds
-
 **Result:** a rectangle with screen position and size of the currently processed window
 
 a `nk_rect` struct with window upper left window position and size
-
-warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
-
-```c
-struct nk_rect nk_window_get_bounds(const struct nk_context *ctx);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Upstream usage excerpt:**
 
@@ -20543,6 +20889,20 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_window_get_bounds(input_ctx)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+```c
+struct nk_rect nk_window_get_bounds(const struct nk_context *ctx);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:21092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21092)
 
 Source: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1618) · [nuklear.h:1635](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1635) · [node_editor.c:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L320)
@@ -20552,6 +20912,8 @@ Source: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_11c04f70d2b9ff7c"></a>
 ## `nk_window_get_canvas`
+
+# # nk_window_get_canvas
 
 ### Arguments
 
@@ -20565,21 +20927,9 @@ Source: [nuklear.h:1618](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_command_buffer * nk_window_get_canvas ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_canvas
-
 **Result:** the draw command buffer. Can be used to draw custom widgets
 a pointer to window internal `nk_command_buffer` struct used as
 drawing canvas. Can be used to do custom drawing.
-
-warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
-warning: Do not keep the returned command buffer pointer around it is only valid until `nk_end`
-
-```c
-struct nk_command_buffer* nk_window_get_canvas(struct nk_context *ctx);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Upstream usage excerpt:**
 
@@ -20619,6 +20969,21 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+warning: Do not keep the returned command buffer pointer around it is only valid until `nk_end`
+
+```c
+struct nk_command_buffer* nk_window_get_canvas(struct nk_context *ctx);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:21168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21168)
 
 Source: [nuklear.h:1816](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1816) · [nuklear.h:1833](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1833) · [canvas.c:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L33)
@@ -20628,6 +20993,8 @@ Source: [nuklear.h:1816](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_2ff381b020e1590f"></a>
 ## `nk_window_get_content_region`
+
+# # nk_window_get_content_region
 
 ### Arguments
 
@@ -20641,22 +21008,11 @@ Source: [nuklear.h:1816](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_rect nk_window_get_content_region ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_content_region
-
 **Result:** the position and size of the currently visible and non-clipped space
 inside the currently processed window.
 
 `nk_rect` struct with screen position and size (no scrollbar offset)
 of the visible space inside the current window
-
-warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
-
-```c
-struct nk_rect nk_window_get_content_region(struct nk_context *ctx);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Upstream usage excerpt:**
 
@@ -20684,6 +21040,20 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_window_get_content_region(input_ctx)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+
+```c
+struct nk_rect nk_window_get_content_region(struct nk_context *ctx);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:21132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21132)
 
 Source: [nuklear.h:1733](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1733) · [nuklear.h:1752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1752) · [canvas.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/canvas.c#L30)
@@ -20693,6 +21063,8 @@ Source: [nuklear.h:1733](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_9cc8bcbc39b46d05"></a>
 ## `nk_window_get_content_region_max`
+
+# # nk_window_get_content_region_max
 
 ### Arguments
 
@@ -20706,13 +21078,20 @@ Source: [nuklear.h:1733](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_vec2 nk_window_get_content_region_max ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_content_region_max
-
 **Result:** the lower right screen position of the currently visible and
 non-clipped space inside the currently processed window.
 
 `nk_vec2` struct with lower right screen position (no scrollbar offset)
 of the visible space inside the current window
+
+**Call shape [`nk_window_get_content_region_max`](../ui.lm2#L8597):**
+
+```lm2
+ui\nuklear\nk_window_get_content_region_max(input_ctx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
 
@@ -20723,11 +21102,7 @@ struct nk_vec2 nk_window_get_content_region_max(struct nk_context *ctx);
 Parameter   | Description
 ------------|-----------------------------------------------------------
 
-**Call shape [`nk_window_get_content_region_max`](../ui.lm2#L8597):**
-
-```lm2
-ui\nuklear\nk_window_get_content_region_max(input_ctx)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:21149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21149)
 
@@ -20738,6 +21113,8 @@ Source: [nuklear.h:1775](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_f57870da2e627d6c"></a>
 ## `nk_window_get_content_region_min`
+
+# # nk_window_get_content_region_min
 
 ### Arguments
 
@@ -20751,10 +21128,17 @@ Source: [nuklear.h:1775](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_vec2 nk_window_get_content_region_min ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_content_region_min
-
 **Result:** the upper left position of the currently visible and non-clipped
 space inside the currently processed window.
+
+**Call shape [`nk_window_get_content_region_min`](../ui.lm2#L8607):**
+
+```lm2
+ui\nuklear\nk_window_get_content_region_min(input_ctx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
 
@@ -20765,11 +21149,7 @@ struct nk_vec2 nk_window_get_content_region_min(struct nk_context *ctx);
 Parameter   | Description
 ------------|-----------------------------------------------------------
 
-**Call shape [`nk_window_get_content_region_min`](../ui.lm2#L8607):**
-
-```lm2
-ui\nuklear\nk_window_get_content_region_min(input_ctx)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:21140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21140)
 
@@ -20780,6 +21160,8 @@ Source: [nuklear.h:1754](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_cf18c435182968e4"></a>
 ## `nk_window_get_content_region_size`
+
+# # nk_window_get_content_region_size
 
 ### Arguments
 
@@ -20793,12 +21175,19 @@ Source: [nuklear.h:1754](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_vec2 nk_window_get_content_region_size ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_content_region_size
-
 **Result:** the size of the currently visible and non-clipped space inside the
 currently processed window
 
 `nk_vec2` struct with size the visible space inside the current window
+
+**Call shape [`nk_window_get_content_region_size`](../ui.lm2#L8615):**
+
+```lm2
+ui\nuklear\nk_window_get_content_region_size(input_ctx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
 
@@ -20809,11 +21198,7 @@ struct nk_vec2 nk_window_get_content_region_size(struct nk_context *ctx);
 Parameter   | Description
 ------------|-----------------------------------------------------------
 
-**Call shape [`nk_window_get_content_region_size`](../ui.lm2#L8615):**
-
-```lm2
-ui\nuklear\nk_window_get_content_region_size(input_ctx)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:21159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21159)
 
@@ -20824,6 +21209,8 @@ Source: [nuklear.h:1796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_bdfa85cb93b0793e"></a>
 ## `nk_window_get_height`
+
+# # nk_window_get_height
 
 ### Arguments
 
@@ -20837,11 +21224,18 @@ Source: [nuklear.h:1796](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API float nk_window_get_height ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_height
-
 **Result:** the height of the currently processed window.
 
 the current window height
+
+**Call shape [`nk_window_get_height`](../ui.lm2#L8476):**
+
+```lm2
+ui\nuklear\nk_window_get_height(input_ctx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
 
@@ -20852,11 +21246,7 @@ float nk_window_get_height(const struct nk_context *ctx);
 Parameter   | Description
 ------------|-----------------------------------------------------------
 
-**Call shape [`nk_window_get_height`](../ui.lm2#L8476):**
-
-```lm2
-ui\nuklear\nk_window_get_height(input_ctx)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:21124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21124)
 
@@ -20867,6 +21257,8 @@ Source: [nuklear.h:1693](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_c526e77ab4497639"></a>
 ## `nk_window_get_panel`
+
+# # nk_window_get_panel
 
 ### Arguments
 
@@ -20880,22 +21272,9 @@ Source: [nuklear.h:1693](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_panel * nk_window_get_panel ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_panel
-
 **Result:** the underlying panel which contains all processing state of the current window.
 
 a pointer to window internal `nk_panel` state.
-
-warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
-
-warning: Do not keep the returned panel pointer around, it is only valid until `nk_end`.
-
-```c
-struct nk_panel* nk_window_get_panel(struct nk_context *ctx);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Upstream usage excerpt:**
 
@@ -20923,6 +21302,22 @@ The application supplies `nk_context`, processes input and renders each frame fr
 ui\nuklear\nk_window_get_panel(input_ctx)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
+
+warning: Do not keep the returned panel pointer around, it is only valid until `nk_end`.
+
+```c
+struct nk_panel* nk_window_get_panel(struct nk_context *ctx);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:21177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21177)
 
 Source: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1712) · [nuklear.h:1731](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1731) · [node_editor.c:196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/nuklear/demo/common/node_editor.c#L196)
@@ -20932,6 +21327,8 @@ Source: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_7b960735a66dcc12"></a>
 ## `nk_window_get_position`
+
+# # nk_window_get_position
 
 ### Arguments
 
@@ -20945,11 +21342,18 @@ Source: [nuklear.h:1712](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_vec2 nk_window_get_position ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_position
-
 **Result:** the position of the currently processed window.
 
 a `nk_vec2` struct with window upper left position
+
+**Call shape [`nk_window_get_position`](../ui.lm2#L8622):**
+
+```lm2
+ui\nuklear\nk_window_get_position(input_ctx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
 
@@ -20960,11 +21364,7 @@ struct nk_vec2 nk_window_get_position(const struct nk_context *ctx);
 Parameter   | Description
 ------------|-----------------------------------------------------------
 
-**Call shape [`nk_window_get_position`](../ui.lm2#L8622):**
-
-```lm2
-ui\nuklear\nk_window_get_position(input_ctx)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:21100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21100)
 
@@ -20975,6 +21375,8 @@ Source: [nuklear.h:1637](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_bca3f8c9d8469224"></a>
 ## `nk_window_get_scroll`
+
+# # nk_window_get_scroll Gets the scroll offset for the current window
 
 ### Arguments
 
@@ -20988,9 +21390,16 @@ Source: [nuklear.h:1637](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_get_scroll ( const struct nk_context * ctx , nk_uint * offset_x , nk_uint * offset_y )
 ```
 
-# # nk_window_get_scroll Gets the scroll offset for the current window
-
 **Native result:** `void`.
+
+**Call shape [`nk_window_get_scroll`](../ui.lm2#L2269):**
+
+```lm2
+ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
 
@@ -21001,11 +21410,7 @@ void nk_window_get_scroll(struct nk_context *ctx, nk_uint *offset_x, nk_uint *of
 Parameter    | Description
 -------------|-----------------------------------------------------------
 
-**Call shape [`nk_window_get_scroll`](../ui.lm2#L2269):**
-
-```lm2
-ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:21185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21185)
 
@@ -21016,6 +21421,8 @@ Source: [nuklear.h:1835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_101be88a5c4fdcf0"></a>
 ## `nk_window_get_size`
+
+# # nk_window_get_size
 
 ### Arguments
 
@@ -21029,20 +21436,9 @@ Source: [nuklear.h:1835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API struct nk_vec2 nk_window_get_size ( const struct nk_context * ctx )
 ```
 
-# # nk_window_get_size
-
 **Result:** the size with width and height of the currently processed window.
 
 a `nk_vec2` struct with window width and height
-
-warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
-
-```c
-struct nk_vec2 nk_window_get_size(const struct nk_context *ctx);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Call shape [`nk_window_get_size`](../ui.lm2#L8630):**
 
@@ -21065,6 +21461,20 @@ ReadNkWindowGetSize:
 
 Calling `run` yields a `struct_nk_vec2` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+```c
+struct nk_vec2 nk_window_get_size(const struct nk_context *ctx);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:21108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21108)
 
 Source: [nuklear.h:1656](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1656) · [nuklear.h:1673](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1673)
@@ -21074,6 +21484,8 @@ Source: [nuklear.h:1656](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_7bec1053f7d2c881"></a>
 ## `nk_window_get_width`
+
+nk_window_get_width
 
 ### Arguments
 
@@ -21087,20 +21499,9 @@ Source: [nuklear.h:1656](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API float nk_window_get_width ( const struct nk_context * ctx )
 ```
 
-nk_window_get_width
-
 **Result:** the width of the currently processed window.
 
 the current window width
-
-warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
-
-```c
-float nk_window_get_width(const struct nk_context *ctx);
-```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Call shape [`nk_window_get_width`](../ui.lm2#L8483):**
 
@@ -21120,6 +21521,20 @@ float: difference observed - reference
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
+
+```c
+float nk_window_get_width(const struct nk_context *ctx);
+```
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:21116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21116)
 
 Source: [nuklear.h:1675](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1675) · [nuklear.h:1691](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1691)
@@ -21129,6 +21544,8 @@ Source: [nuklear.h:1675](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_22bbcc1e9c6fa228"></a>
 ## `nk_window_has_focus`
+
+# # nk_window_has_focus
 
 ### Arguments
 
@@ -21142,10 +21559,17 @@ Source: [nuklear.h:1675](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_window_has_focus ( const struct nk_context * ctx )
 ```
 
-# # nk_window_has_focus
-
 **Result:** if the currently processed window is currently active
 `false(0)` if current window is not active or `true(1)` if it is
+
+**Call shape [`nk_window_has_focus`](../ui.lm2#L8506):**
+
+```lm2
+ui\nuklear\nk_window_has_focus(input_ctx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
 
@@ -21156,11 +21580,7 @@ nk_bool nk_window_has_focus(const struct nk_context *ctx);
 Parameter   | Description
 ------------|-----------------------------------------------------------
 
-**Call shape [`nk_window_has_focus`](../ui.lm2#L8506):**
-
-```lm2
-ui\nuklear\nk_window_has_focus(input_ctx)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:21199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21199)
 
@@ -21171,6 +21591,8 @@ Source: [nuklear.h:1853](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_14f0c6c51a7d24c8"></a>
 ## `nk_window_is_active`
+
+# # nk_window_is_active Same as nk_window_has_focus for some reason ```c nk_bool nk_window_is_active(struct nk_context *ctx, const char *name); ```
 
 ### Arguments
 
@@ -21185,11 +21607,6 @@ Source: [nuklear.h:1853](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_window_is_active ( const struct nk_context * ctx , const char * name )
 ```
 
-# # nk_window_is_active Same as nk_window_has_focus for some reason ```c nk_bool nk_window_is_active(struct nk_context *ctx, const char *name); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Result:** `true(1)` if current window is active or `false(0)` window not found or not active
 
 **Call shape [`nk_window_is_active`](../ui.lm2#L2123):**
@@ -21197,6 +21614,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_window_is_active(input_ctx input_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21302)
 
@@ -21207,6 +21632,8 @@ Source: [nuklear.h:1941](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_c15626a7b4bdf484"></a>
 ## `nk_window_is_any_hovered`
+
+# # nk_window_is_any_hovered
 
 ### Arguments
 
@@ -21219,8 +21646,6 @@ Source: [nuklear.h:1941](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API nk_bool nk_window_is_any_hovered ( const struct nk_context * ctx )
 ```
-
-# # nk_window_is_any_hovered
 
 **Result:** if the any window is being hovered
 ```c
@@ -21247,6 +21672,8 @@ Source: [nuklear.h:1957](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_76a3eaa3ba1ebda7"></a>
 ## `nk_window_is_closed`
 
+# # nk_window_is_closed
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21259,8 +21686,6 @@ Source: [nuklear.h:1957](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API nk_bool nk_window_is_closed ( const struct nk_context * ctx , const char * name )
 ```
-
-# # nk_window_is_closed
 
 **Result:** if the window with given name was closed by calling `nk_close`
 ```c
@@ -21316,6 +21741,8 @@ Source: [nuklear.h:1907](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_46cda6dda97548c5"></a>
 ## `nk_window_is_collapsed`
 
+# # nk_window_is_collapsed
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21328,8 +21755,6 @@ Source: [nuklear.h:1907](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API nk_bool nk_window_is_collapsed ( const struct nk_context * ctx , const char * name )
 ```
-
-# # nk_window_is_collapsed
 
 **Result:** if the window with given name is currently minimized/collapsed
 ```c
@@ -21357,6 +21782,8 @@ Source: [nuklear.h:1889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_a5c0017a31a4ea13"></a>
 ## `nk_window_is_hidden`
 
+# # nk_window_is_hidden
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21369,8 +21796,6 @@ Source: [nuklear.h:1889](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API nk_bool nk_window_is_hidden ( const struct nk_context * ctx , const char * name )
 ```
-
-# # nk_window_is_hidden
 
 **Result:** if the window with given name is hidden
 ```c
@@ -21397,6 +21822,8 @@ Source: [nuklear.h:1924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_d1653c6c04ea3c32"></a>
 ## `nk_window_is_hovered`
 
+# # nk_window_is_hovered Return if the current window is being hovered
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21409,9 +21836,16 @@ Source: [nuklear.h:1924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API nk_bool nk_window_is_hovered ( const struct nk_context * ctx )
 ```
 
-# # nk_window_is_hovered Return if the current window is being hovered
-
 **Result:** `true(1)` if current window is hovered or `false(0)` otherwise
+
+**Call shape [`nk_window_is_hovered`](../ui.lm2#L8522):**
+
+```lm2
+ui\nuklear\nk_window_is_hovered(input_ctx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: Only call this function between calls `nk_begin_xxx` and `nk_end`.
 
@@ -21422,11 +21856,7 @@ nk_bool nk_window_is_hovered(struct nk_context *ctx);
 Parameter   | Description
 ------------|-----------------------------------------------------------
 
-**Call shape [`nk_window_is_hovered`](../ui.lm2#L8522):**
-
-```lm2
-ui\nuklear\nk_window_is_hovered(input_ctx)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:21208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21208)
 
@@ -21437,6 +21867,8 @@ Source: [nuklear.h:1871](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_a3e72a3af5d11adc"></a>
 ## `nk_window_set_bounds`
+
+# # nk_window_set_bounds Updates position and size of window with passed in name ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```
 
 ### Arguments
 
@@ -21450,11 +21882,6 @@ Source: [nuklear.h:1871](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_set_bounds ( struct nk_context * ctx , const char * name , struct nk_rect bounds )
 ```
 
-# # nk_window_set_bounds Updates position and size of window with passed in name ```c void nk_window_set_bounds(struct nk_context*, const char *name, struct nk_rect bounds); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_window_set_bounds`](../ui.lm2#L4906):**
@@ -21462,6 +21889,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21339)
 
@@ -21473,6 +21908,8 @@ Source: [nuklear.h:1990](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 <a id="method-capi_8ffda1c85d951b9d"></a>
 ## `nk_window_set_focus`
 
+# # nk_window_set_focus Sets the window with given name as active ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21483,11 +21920,6 @@ Source: [nuklear.h:1990](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 ```c
 NK_API void nk_window_set_focus ( struct nk_context * ctx , const char * name )
 ```
-
-# # nk_window_set_focus Sets the window with given name as active ```c void nk_window_set_focus(struct nk_context*, const char *name); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -21510,6 +21942,14 @@ if: settingsChanged
 
 The next pass skips the call. Set the flag again when the settings change.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
+
 **Implementation in header:** [nuklear.h:21432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21432)
 
 Source: [nuklear.h:2038](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2038) · [nuklear.h:2051](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2051)
@@ -21519,6 +21959,8 @@ Source: [nuklear.h:2038](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_ea9cbae9607ba08c"></a>
 ## `nk_window_set_position`
+
+# # nk_window_set_position Updates position of window with passed name ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```
 
 ### Arguments
 
@@ -21532,11 +21974,6 @@ Source: [nuklear.h:2038](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_set_position ( struct nk_context * ctx , const char * name , struct nk_vec2 pos )
 ```
 
-# # nk_window_set_position Updates position of window with passed name ```c void nk_window_set_position(struct nk_context*, const char *name, struct nk_vec2 pos); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_window_set_position`](../ui.lm2#L4992):**
@@ -21544,6 +21981,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21350)
 
@@ -21554,6 +21999,8 @@ Source: [nuklear.h:2006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_493d51c4b21bc0a8"></a>
 ## `nk_window_set_scroll`
+
+# # nk_window_set_scroll Sets the scroll offset for the current window
 
 ### Arguments
 
@@ -21567,9 +22014,16 @@ Source: [nuklear.h:2006](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_set_scroll ( struct nk_context * ctx , nk_uint offset_x , nk_uint offset_y )
 ```
 
-# # nk_window_set_scroll Sets the scroll offset for the current window
-
 **Native result:** `void`.
+
+**Call shape [`nk_window_set_scroll`](../ui.lm2#L6249):**
+
+```lm2
+ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 warning: Only call this function between calls `nk_begin_xxx` and `nk_end`
 
@@ -21580,11 +22034,7 @@ void nk_window_set_scroll(struct nk_context *ctx, nk_uint offset_x, nk_uint offs
 Parameter    | Description
 -------------|-----------------------------------------------------------
 
-**Call shape [`nk_window_set_scroll`](../ui.lm2#L6249):**
-
-```lm2
-ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
-```
+</details>
 
 **Implementation in header:** [nuklear.h:21368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21368)
 
@@ -21595,6 +22045,8 @@ Source: [nuklear.h:2053](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_01ccb98dda8c1abc"></a>
 ## `nk_window_set_size`
+
+# # nk_window_set_size Updates size of window with passed in name ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```
 
 ### Arguments
 
@@ -21608,11 +22060,6 @@ Source: [nuklear.h:2053](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_set_size ( struct nk_context * ctx , const char * name , struct nk_vec2 size )
 ```
 
-# # nk_window_set_size Updates size of window with passed in name ```c void nk_window_set_size(struct nk_context*, const char *name, struct nk_vec2); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_window_set_size`](../ui.lm2#L5006):**
@@ -21620,6 +22067,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21359)
 
@@ -21630,6 +22085,8 @@ Source: [nuklear.h:2022](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_025f17053cb97ace"></a>
 ## `nk_window_show`
+
+# # nk_window_show updates visibility state of a window with given name ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
 
 ### Arguments
 
@@ -21643,11 +22100,6 @@ Source: [nuklear.h:2022](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_show ( struct nk_context * ctx , const char * name , enum nk_show_states state )
 ```
 
-# # nk_window_show updates visibility state of a window with given name ```c void nk_window_show(struct nk_context*, const char *name, enum nk_show_states); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_window_show`](../ui.lm2#L3624):**
@@ -21655,6 +22107,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_window_show(input_ctx input_name input_state)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21406)
 
@@ -21665,6 +22125,8 @@ Source: [nuklear.h:2119](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 
 <a id="method-capi_5d38556863a2f341"></a>
 ## `nk_window_show_if`
+
+# # nk_window_show_if Updates visibility state of a window with given name if a given condition is met ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
 
 ### Arguments
 
@@ -21679,11 +22141,6 @@ Source: [nuklear.h:2119](https://github.com/Immediate-Mode-UI/Nuklear/blob/f1017
 NK_API void nk_window_show_if ( struct nk_context * ctx , const char * name , enum nk_show_states state , int cond )
 ```
 
-# # nk_window_show_if Updates visibility state of a window with given name if a given condition is met ```c void nk_window_show_if(struct nk_context*, const char *name, enum nk_show_states, int cond); ```
-
-Parameter   | Description
-------------|-----------------------------------------------------------
-
 **Native result:** `void`.
 
 **Call shape [`nk_window_show_if`](../ui.lm2#L3641):**
@@ -21691,6 +22148,14 @@ Parameter   | Description
 ```lm2
 ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Parameter   | Description
+------------|-----------------------------------------------------------
+
+</details>
 
 **Implementation in header:** [nuklear.h:21423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-21423)
 

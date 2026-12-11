@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_e7e7b4bb34eabf47"></a>
 ## `mt_adaptive_avg_pool_2d`
 
+Adaptive version of average pooling. This typically allows the use of any arbitrary input size to obtain consistent size for the intermediate layer representation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -55,8 +57,6 @@ static inline mt_tensor * mt_adaptive_avg_pool_2d ( mt_tensor * x , int out_h , 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Adaptive version of average pooling. This typically allows the use of any arbitrary input size to obtain consistent size for the intermediate layer representation.
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_adaptive_avg_pool_2d`](../tensor.lm2#L316):**
@@ -74,6 +74,8 @@ Source: [mint.h:216](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_fc09cdc183d52517"></a>
 ## `mt_add`
+
+Element-wise addition
 
 ### Arguments
 
@@ -93,8 +95,6 @@ static inline mt_tensor * mt_add ( mt_tensor * a , mt_tensor * b )
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Element-wise addition
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_add`](../tensor.lm2#L727):**
@@ -112,6 +112,8 @@ Source: [mint.h:220](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_f23a2c432d8b3834"></a>
 ## `mt_affine`
+
+Affine transformation, i.e., matmul(x, w) + b. Tensor b needs to have one dimension with length of matmul result's trailing dimension. The addition operation will broadcast b along matmul(x, w)'s first dimension.
 
 ### Arguments
 
@@ -132,8 +134,6 @@ static inline mt_tensor * mt_affine ( mt_tensor * x , mt_tensor * w , mt_tensor 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Affine transformation, i.e., matmul(x, w) + b. Tensor b needs to have one dimension with length of matmul result's trailing dimension. The addition operation will broadcast b along matmul(x, w)'s first dimension.
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_affine`](../tensor.lm2#L909):**
@@ -151,6 +151,8 @@ Source: [mint.h:222](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_8766bad795ecbff4"></a>
 ## `mt_avg_pool_2d`
+
+Average pooling
 
 ### Arguments
 
@@ -172,8 +174,6 @@ static inline mt_tensor * mt_avg_pool_2d ( mt_tensor * x , int kernel_size , int
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Average pooling
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_avg_pool_2d`](../tensor.lm2#L338):**
@@ -191,6 +191,8 @@ Source: [mint.h:226](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_cb788388ea32c9f6"></a>
 ## `mt_concat`
+
+Concatenate several tensors at a certain axis
 
 ### Arguments
 
@@ -211,8 +213,6 @@ static inline mt_tensor * mt_concat ( mt_tensor * * inputs , int num_inputs , in
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Concatenate several tensors at a certain axis
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_concat`](../tensor.lm2#L579):**
@@ -230,6 +230,8 @@ Source: [mint.h:229](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_6a205b43351af0cb"></a>
 ## `mt_convolve_2d`
+
+Convolution 2d
 
 ### Arguments
 
@@ -254,8 +256,6 @@ static inline mt_tensor * mt_convolve_2d ( mt_tensor * x , mt_tensor * w , mt_te
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Convolution 2d
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_convolve_2d`](../tensor.lm2#L559):**
@@ -273,6 +273,8 @@ Source: [mint.h:231](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_68f8dd7124abbc89"></a>
 ## `mt_div`
+
+Element-wise division
 
 ### Arguments
 
@@ -292,8 +294,6 @@ static inline mt_tensor * mt_div ( mt_tensor * a , mt_tensor * b )
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Element-wise division
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_div`](../tensor.lm2#L739):**
@@ -312,6 +312,8 @@ Source: [mint.h:235](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_4587ad6c4485d03e"></a>
 ## `mt_exp`
 
+Element-wise exponentiation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -328,8 +330,6 @@ static inline mt_tensor * mt_exp ( mt_tensor * a )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Element-wise exponentiation
 
 **Native result:** `mt_tensor *`.
 
@@ -361,6 +361,8 @@ Source: [mint.h:237](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_c17d632f5a0cfc8f"></a>
 ## `mt_global_avg_pool_2d`
 
+Pooling by taking average of each channel, reducing each channel's matrix into a single value, i.e., the mean.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -377,8 +379,6 @@ static inline mt_tensor * mt_global_avg_pool_2d ( mt_tensor * x )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Pooling by taking average of each channel, reducing each channel's matrix into a single value, i.e., the mean.
 
 **Native result:** `mt_tensor *`.
 
@@ -398,6 +398,8 @@ Source: [mint.h:239](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_790bfbde82b171bc"></a>
 ## `mt_image_resize`
 
+Resize image to a certain target using bilinear interpolation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -416,8 +418,6 @@ static inline mt_tensor * mt_image_resize ( mt_tensor * t , int target_height , 
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Resize image to a certain target using bilinear interpolation
 
 **Native result:** `mt_tensor *`.
 
@@ -449,6 +449,8 @@ Source: [mint.h:242](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_1a1fc643fdb3f324"></a>
 ## `mt_image_standardize`
 
+Standardize tensor RGB image. Both mu and std must have 3 elements.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -465,8 +467,6 @@ static inline void mt_image_standardize ( mt_tensor * t , float * mu , float * s
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Standardize tensor RGB image. Both mu and std must have 3 elements.
 
 **Native result:** `void`.
 
@@ -485,6 +485,8 @@ Source: [mint.h:245](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_5ddf7975f330e3f5"></a>
 ## `mt_instance_normalize`
+
+Perform instance normalization
 
 ### Arguments
 
@@ -505,8 +507,6 @@ static inline mt_tensor * mt_instance_normalize ( mt_tensor * t , mt_tensor * sc
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Perform instance normalization
 
 **Native result:** `mt_tensor *`.
 
@@ -596,6 +596,8 @@ Source: [mint.h:391](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_9c8d1033dfe4b583"></a>
 ## `mt_leaky_relu_inplace`
 
+Leaky relu
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -611,8 +613,6 @@ static inline void mt_leaky_relu_inplace ( mt_tensor * t , float alpha )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Leaky relu
 
 **Native result:** `void`.
 
@@ -631,6 +631,8 @@ Source: [mint.h:250](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_b29a051fc5257f8b"></a>
 ## `mt_local_response_norm`
+
+Local response norm, as introduced in AlexNet paper
 
 ### Arguments
 
@@ -653,8 +655,6 @@ static inline mt_tensor * mt_local_response_norm ( mt_tensor * t , int size , fl
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Local response norm, as introduced in AlexNet paper
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_local_response_norm`](../tensor.lm2#L218):**
@@ -673,6 +673,8 @@ Source: [mint.h:252](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_0a4443a4477ca02f"></a>
 ## `mt_matmul`
 
+Matrix multiplication. Both a and b must have 2 dimensions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -690,8 +692,6 @@ static inline mt_tensor * mt_matmul ( mt_tensor * a , mt_tensor * b )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Matrix multiplication. Both a and b must have 2 dimensions.
 
 **Native result:** `mt_tensor *`.
 
@@ -723,6 +723,8 @@ Source: [mint.h:255](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_e14346718031e20b"></a>
 ## `mt_max`
 
+Find maximum values along dimensions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -741,8 +743,6 @@ static inline mt_tensor * mt_max ( mt_tensor * input , int axis , int keep_dims 
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Find maximum values along dimensions
 
 **Native result:** `mt_tensor *`.
 
@@ -774,6 +774,8 @@ Source: [mint.h:260](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_d437989e58b19361"></a>
 ## `mt_maxpool_2d`
 
+This function performs 2D max pooling on a 4D input tensor (NCHW format). It slides a kernel over the input, selecting the maximum value in each of the window.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -794,8 +796,6 @@ static inline mt_tensor * mt_maxpool_2d ( mt_tensor * x , int kernel_size , int 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-This function performs 2D max pooling on a 4D input tensor (NCHW format). It slides a kernel over the input, selecting the maximum value in each of the window.
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_maxpool_2d`](../tensor.lm2#L360):**
@@ -813,6 +813,8 @@ Source: [mint.h:2195](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b188
 
 <a id="method-capi_51a4568d2922a976"></a>
 ## `mt_mean`
+
+Find mean values along dimensions
 
 ### Arguments
 
@@ -833,8 +835,6 @@ static inline mt_tensor * mt_mean ( mt_tensor * input , int axis , int keep_dims
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Find mean values along dimensions
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_mean`](../tensor.lm2#L251):**
@@ -852,6 +852,8 @@ Source: [mint.h:262](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_955e8c53bd63686b"></a>
 ## `mt_min`
+
+Find minimum values along dimensions
 
 ### Arguments
 
@@ -871,8 +873,6 @@ static inline mt_tensor * mt_min ( mt_tensor * input , int axis , int keep_dims 
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Find minimum values along dimensions
 
 **Native result:** `mt_tensor *`.
 
@@ -1041,6 +1041,8 @@ Source: [mint.h:388](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_450a7a5d21c3a3c2"></a>
 ## `mt_mul`
 
+Element-wise multiplication
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1059,8 +1061,6 @@ static inline mt_tensor * mt_mul ( mt_tensor * a , mt_tensor * b )
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Element-wise multiplication
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_mul`](../tensor.lm2#L763):**
@@ -1078,6 +1078,8 @@ Source: [mint.h:266](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_f06cb40a7ade7d6a"></a>
 ## `mt_reduce`
+
+Generic reduce function
 
 ### Arguments
 
@@ -1100,8 +1102,6 @@ static inline mt_tensor * mt_reduce ( mt_tensor * t , int axis , mt_reduce_func 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Generic reduce function
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_reduce`](../tensor.lm2#L384):**
@@ -1120,6 +1120,8 @@ Source: [mint.h:268](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_2fee9d9ad6b51807"></a>
 ## `mt_relu_inplace`
 
+Relu activation function, in-place version.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1134,8 +1136,6 @@ static inline void mt_relu_inplace ( mt_tensor * t )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Relu activation function, in-place version.
 
 **Native result:** `void`.
 
@@ -1168,6 +1168,8 @@ Source: [mint.h:271](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_0adfb184da699e0c"></a>
 ## `mt_sigmoid_inplace`
 
+Sigmoid activation function, in-place version.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1182,8 +1184,6 @@ static inline void mt_sigmoid_inplace ( mt_tensor * t )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Sigmoid activation function, in-place version.
 
 **Native result:** `void`.
 
@@ -1203,6 +1203,8 @@ Source: [mint.h:273](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_629e7060c7e095e7"></a>
 ## `mt_softmax`
 
+softmax
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1220,8 +1222,6 @@ static inline mt_tensor * mt_softmax ( mt_tensor * input , int axis )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-softmax
 
 **Native result:** `mt_tensor *`.
 
@@ -1241,6 +1241,8 @@ Source: [mint.h:275](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_1fa233b5800a3352"></a>
 ## `mt_sub`
 
+Element-wise subtraction
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1259,8 +1261,6 @@ static inline mt_tensor * mt_sub ( mt_tensor * a , mt_tensor * b )
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Element-wise subtraction
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_sub`](../tensor.lm2#L775):**
@@ -1278,6 +1278,8 @@ Source: [mint.h:277](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_abcf1e70168650a7"></a>
 ## `mt_sum`
+
+Find sum values along dimensions
 
 ### Arguments
 
@@ -1298,8 +1300,6 @@ static inline mt_tensor * mt_sum ( mt_tensor * input , int axis , int keep_dims 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Find sum values along dimensions
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_sum`](../tensor.lm2#L277):**
@@ -1317,6 +1317,8 @@ Source: [mint.h:279](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_7b860fe894029519"></a>
 ## `mt_tensor_alloc`
+
+Allocate tensor without value initialization
 
 ### Arguments
 
@@ -1336,8 +1338,6 @@ static inline mt_tensor * mt_tensor_alloc ( int * shape , int ndim )
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Allocate tensor without value initialization
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_tensor_alloc`](../tensor.lm2#L31):**
@@ -1355,6 +1355,8 @@ Source: [mint.h:289](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_3187fe68c01b575c"></a>
 ## `mt_tensor_alloc_fill`
+
+Allocate tensor and fill the data with a consant value
 
 ### Arguments
 
@@ -1375,8 +1377,6 @@ static inline mt_tensor * mt_tensor_alloc_fill ( int * shape , int ndim , float 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Allocate tensor and fill the data with a consant value
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_tensor_alloc_fill`](../tensor.lm2#L63):**
@@ -1394,6 +1394,8 @@ Source: [mint.h:291](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_5b685e55776bfcfb"></a>
 ## `mt_tensor_alloc_random`
+
+Allocate tensor and fill the data with random values, ranging from 0 to 1
 
 ### Arguments
 
@@ -1413,8 +1415,6 @@ static inline mt_tensor * mt_tensor_alloc_random ( int * shape , int ndim )
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Allocate tensor and fill the data with random values, ranging from 0 to 1
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_tensor_alloc_random`](../tensor.lm2#L43):**
@@ -1432,6 +1432,8 @@ Source: [mint.h:295](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_3f49313fce314214"></a>
 ## `mt_tensor_alloc_values`
+
+Allocate tensor and fill the data with a specified array of values
 
 ### Arguments
 
@@ -1452,8 +1454,6 @@ static inline mt_tensor * mt_tensor_alloc_values ( int * shape , int ndim , floa
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Allocate tensor and fill the data with a specified array of values
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_tensor_alloc_values`](../tensor.lm2#L83):**
@@ -1472,6 +1472,8 @@ Source: [mint.h:293](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_62bcc0a0d156c544"></a>
 ## `mt_tensor_clone`
 
+Clone a tensor. The new tensor will manage its own memory region for its data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1488,8 +1490,6 @@ static inline mt_tensor * mt_tensor_clone ( mt_tensor * t )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Clone a tensor. The new tensor will manage its own memory region for its data.
 
 **Native result:** `mt_tensor *`.
 
@@ -1509,6 +1509,8 @@ Source: [mint.h:297](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_8ec8ab463f0558b0"></a>
 ## `mt_tensor_count_element`
 
+Get the number of elements of a tensor
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1525,8 +1527,6 @@ static inline int mt_tensor_count_element ( mt_tensor * t )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Get the number of elements of a tensor
 
 **Native result:** `int`.
 
@@ -1546,6 +1546,8 @@ Source: [mint.h:300](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_d3f80f258667dbd9"></a>
 ## `mt_tensor_debug_info`
 
+Helper function to print tensor summary
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1560,8 +1562,6 @@ static inline void mt_tensor_debug_info ( mt_tensor * t )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Helper function to print tensor summary
 
 **Native result:** `void`.
 
@@ -1581,6 +1581,8 @@ Source: [mint.h:302](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_71ba831c07f927f5"></a>
 ## `mt_tensor_free`
 
+Free tensor
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1595,8 +1597,6 @@ static inline void mt_tensor_free ( mt_tensor * t )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Free tensor
 
 **Native result:** `void`.
 
@@ -1629,6 +1629,8 @@ Source: [mint.h:304](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_2e17e0f214a978b2"></a>
 ## `mt_tensor_load_image`
 
+Load image as a tensor with shape of CxHxW. C is the number of channel, H is the image height, and W is the image width
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1645,8 +1647,6 @@ mt_tensor * mt_tensor_load_image ( char * filename )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Load image as a tensor with shape of CxHxW. C is the number of channel, H is the image height, and W is the image width
 
 **Native result:** `mt_tensor *`.
 
@@ -1678,6 +1678,8 @@ Source: [mint.h:306](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_545a72391594ef55"></a>
 ## `mt_tensor_pad`
 
+This function pads a tensor with up to 4 dimensions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1697,10 +1699,6 @@ static inline mt_tensor * mt_tensor_pad ( mt_tensor * t , int * pads , mt_pad_mo
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-This function pads a tensor with up to 4 dimensions.
-
-constant_val: Value for constant padding (unused in reflect mode)
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_tensor_pad`](../tensor.lm2#L483):**
@@ -1708,6 +1706,13 @@ constant_val: Value for constant padding (unused in reflect mode)
 ```lm2
 tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+constant_val: Value for constant padding (unused in reflect mode)
+
+</details>
 
 **Implementation in header:** [mint.h:2271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=en#line-2271)
 
@@ -1718,6 +1723,8 @@ Source: [mint.h:2264](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b188
 
 <a id="method-capi_eb0c11df479e7466"></a>
 ## `mt_tensor_permute_dims`
+
+Main permute function that selects the appropriate implementation
 
 ### Arguments
 
@@ -1737,8 +1744,6 @@ static inline mt_tensor * mt_tensor_permute_dims ( mt_tensor * t , int * dims )
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Main permute function that selects the appropriate implementation
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_tensor_permute_dims`](../tensor.lm2#L444):**
@@ -1757,6 +1762,8 @@ Source: [mint.h:2659](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b188
 <a id="method-capi_927be6f2cd9bff60"></a>
 ## `mt_tensor_print`
 
+Print tensor content representation
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1771,8 +1778,6 @@ static inline void mt_tensor_print ( mt_tensor * t )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Print tensor content representation
 
 **Native result:** `void`.
 
@@ -1792,6 +1797,8 @@ Source: [mint.h:313](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_73d23ad378630020"></a>
 ## `mt_tensor_reshape_inplace`
 
+Reshape tensor in-place. The old and new shape should be compatible.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1808,8 +1815,6 @@ static inline void mt_tensor_reshape_inplace ( mt_tensor * t , int * new_shape ,
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Reshape tensor in-place. The old and new shape should be compatible.
 
 **Native result:** `void`.
 
@@ -1828,6 +1833,8 @@ Source: [mint.h:315](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_ad9ec8914531a3dc"></a>
 ## `mt_tensor_slice`
+
+Tensor slice
 
 ### Arguments
 
@@ -1851,8 +1858,6 @@ static inline mt_tensor * mt_tensor_slice ( mt_tensor * t , int * starts , int *
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Tensor slice
-
 **Native result:** `mt_tensor *`.
 
 **Call shape [`mt_tensor_slice`](../tensor.lm2#L509):**
@@ -1870,6 +1875,8 @@ Source: [mint.h:318](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_33e9a4129d882ff6"></a>
 ## `mt_tensor_split`
+
+Split tensor into `n_split` parts
 
 ### Arguments
 
@@ -1890,8 +1897,6 @@ static inline void mt_tensor_split ( mt_tensor * t , int axis , int * splits , i
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
 
-Split tensor into `n_split` parts
-
 **Native result:** `void`.
 
 **Call shape [`mt_tensor_split`](../tensor.lm2#L407):**
@@ -1910,6 +1915,8 @@ Source: [mint.h:321](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_62863910810296d9"></a>
 ## `mt_tensor_squeeze_inplace`
 
+Squeeze tensor at given axis
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1924,8 +1931,6 @@ static inline void mt_tensor_squeeze_inplace ( mt_tensor * t )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Squeeze tensor at given axis
 
 **Native result:** `void`.
 
@@ -1945,6 +1950,8 @@ Source: [mint.h:326](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 <a id="method-capi_2c4717a9147186af"></a>
 ## `mt_tensor_unsqueeze_inplace`
 
+Unsqueeze at given axis
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1960,8 +1967,6 @@ static inline void mt_tensor_unsqueeze_inplace ( mt_tensor * t , int axis )
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Unsqueeze at given axis
 
 **Native result:** `void`.
 
@@ -1980,6 +1985,8 @@ Source: [mint.h:324](https://github.com/ariaghora/mint/blob/8002e1adf8cfbe3b1886
 
 <a id="method-capi_3836ad0fea24b776"></a>
 ## `mt_upsample`
+
+Upsample 4D tensor (NCHW, a batch of images). The scaling mode 0: nearest, 1: bilinear.
 
 ### Arguments
 
@@ -2000,8 +2007,6 @@ static inline mt_tensor * mt_upsample ( mt_tensor * input , float x_scale , floa
 
 - Use the reviewed generated mint.h view from LMX::mint with LMX_MINT_TENSORS_ONLY=1 and the retained default mt_float=float profile.
 - Provide MT_IMPLEMENTATION in one compatible native translation unit; the selected methods must use that implementation/linkage (MTDEF defaults to static inline). LMX::mint is an INTERFACE target, not a compiled library.
-
-Upsample 4D tensor (NCHW, a batch of images). The scaling mode 0: nearest, 1: bilinear.
 
 **Native result:** `mt_tensor *`.
 

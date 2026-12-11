@@ -40,6 +40,15 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
   text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  CHARACTER TO GLYPH-INDEX CONVERSION
+
+  </details>
+
   **Implementation in header:** [stb_truetype.h:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-1525)
 
   Source: [stb_truetype.h:738](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L738) · [stb_truetype.h:749](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L749)
@@ -112,6 +121,13 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
   text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  xoff/yoff are the offset it pixel space from the glyph origin to the top-left of the bitmap
+
+  </details>
+
   **Implementation in header:** [stb_truetype.h:3897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3897)
 
   Source: [stb_truetype.h:892](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L892) · [stb_truetype.h:900](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L900)
@@ -147,6 +163,13 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
   ```lm2
   text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns 1 on success (table present), 0 on failure.
+
+  </details>
 
   **Implementation in header:** [stb_truetype.h:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2714)
 
@@ -303,6 +326,14 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
   ```lm2
   text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  the following functions are equivalent to the above functions, but operate
+  on glyph indices instead of Unicode codepoints (for efficiency)
+
+  </details>
 
   **Implementation in header:** [stb_truetype.h:3868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3868)
 
@@ -664,6 +695,23 @@ A code point maps to a glyph index in the selected font. Metrics define placemen
   text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function sets the amount of oversampling for all following calls to
+  stbtt_PackFontRange(s) or stbtt_PackFontRangesGatherRects for a given
+  pack context. The default (no oversampling) is achieved by h_oversample=1
+  and v_oversample=1. The total number of pixels required is
+  h_oversample*v_oversample larger than the default; for example, 2x2
+  oversampling requires 4x the storage of 1x1. For best results, render
+  oversampled textures with bilinear filtering. Look at the readme in
+  stb/tests/oversample for information about oversampled fonts
+
+  To use with PackFontRangesGather etc., you must set it before calls
+  call to PackFontRangesGatherRects.
+
+  </details>
+
   **Implementation in header:** [stb_truetype.h:4120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4120)
 
   Source: [stb_truetype.h:640](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L640) · [stb_truetype.h:655](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L655)
@@ -709,6 +757,15 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
   ```lm2
   text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  BITMAP RENDERING
+
+  </details>
 
   **Implementation in header:** [stb_truetype.h:3823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-3823)
 
@@ -806,6 +863,13 @@ Convert font size to scale, then rasterize individual glyphs or pack a set into 
   ```
 
   Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns 0 on failure, 1 on success.
+
+  </details>
 
   **Implementation in header:** [stb_truetype.h:4104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-4104)
 
@@ -969,6 +1033,68 @@ A file can contain several fonts. Select an offset and initialize before reading
   text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These functions compute a discretized SDF field for a single character, suitable for storing in a single-channel texture, sampling with bilinear filtering, and testing against larger than some threshold to produce scalable fonts. info -- the font scale -- controls the size of the resulting SDF bitmap, same as it would be creating a regular bitmap glyph/codepoint -- the character to generate the SDF for padding -- extra "pixels" around the character which are filled with the distance to the character (not 0), which allows effects like bit outlines onedge_value -- value 0-255 to test the SDF against to reconstruct the character (i.e. the isocontour of the character) pixel_dist_scale -- what value the SDF should increase by when moving one SDF "pixel" away from the edge (on the 0..255 scale) if positive, > onedge_value is inside; if negative, < onedge_value is inside width,height -- output height & width of the SDF bitmap (including padding) xoff,yoff -- output origin of the character return value -- a 2D array of bytes 0..255, width*height in size
+
+  pixel_dist_scale & onedge_value are a scale & bias that allows you to make
+  optimal use of the limited 0..255 for your application, trading off precision
+  and special effects. SDF values outside the range 0..255 are clamped to 0..255.
+
+  Example:
+  scale = stbtt_ScaleForPixelHeight(22)
+  padding = 5
+  onedge_value = 180
+  pixel_dist_scale = 180/5.0 = 36.0
+
+  This will create an SDF bitmap in which the character is about 22 pixels
+  high but the whole bitmap is about 22+5+5=32 pixels high. To produce a filled
+  shape, sample the SDF at each pixel and fill the pixel if the SDF value
+  is greater than or equal to 180/255. (You'll actually want to antialias,
+  which is beyond the scope of this example.) Additionally, you can compute
+  offset outlines (e.g. to stroke the character border inside & outside,
+  or only outside). For example, to fill outside the character up to 3 SDF
+  pixels, you would compare against (180-36.0*3)/255 = 72/255.
+
+  The above
+  choice of variables maps a range from 5 pixels outside the shape to
+  2 pixels inside the shape to 0..255; this is intended primarily for apply
+  outside effects only (the interior range is needed to allow proper
+  antialiasing of the font at *smaller* sizes)
+
+  The function computes the SDF analytically at each SDF pixel, not by e.g.
+  building a higher-res bitmap and approximating it. In theory the quality
+  should be as high as possible for an SDF of this size & representation, but
+  unclear if this is true in practice (perhaps building a higher-res bitmap
+  and computing from that can allow drop-out prevention).
+
+  The algorithm has not been optimized at all, so expect it to be slow
+  if computing lots of characters or very large sizes.
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  Finding the right font...
+
+  You should really just solve this offline, keep your own tables
+  of what font is what, and don't try to get it out of the .ttf file.
+  That's because getting it out of the .ttf file is really hard, because
+  the names in the file can appear in many possible encodings, in many
+  possible languages, and e.g. if you need a case-insensitive comparison,
+  the details of that depend on the encoding & language in a complex way
+  (actually underspecified in truetype, but also gigantic).
+
+  But you can use the provided functions in two possible ways:
+  stbtt_FindMatchingFont() will use *case-sensitive* comparisons on
+  unicode-encoded names to try to find the font you want;
+  you can run this before calling stbtt_InitFont()
+
+  stbtt_GetFontNameString() lets you get any of the various strings
+  from the file yourself and do your own comparisons on them.
+  You have to have called stbtt_InitFont() first.
+
+  </details>
+
   **Implementation in header:** [stb_truetype.h:5201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5201)
 
   Source: [stb_truetype.h:967](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L967) · [stb_truetype.h:1038](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L1038)
@@ -1005,6 +1131,18 @@ A file can contain several fonts. Select an offset and initialize before reading
   text\font\stb\stbtt_FreeShape(input_info input_vertices)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The shape is a series of contours. Each one starts with
+  a STBTT_moveto, then consists of a series of mixed
+  STBTT_lineto and STBTT_curveto segments. A lineto
+  draws a line from previous endpoint to its x,y; a curveto
+  draws a quadratic bezier from previous endpoint to
+  its x,y, using cx,cy as the bezier control point.
+
+  </details>
+
   **Implementation in header:** [stb_truetype.h:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2785)
 
   Source: [stb_truetype.h:864](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L864) · [stb_truetype.h:874](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L874)
@@ -1023,6 +1161,13 @@ A file can contain several fonts. Select an offset and initialize before reading
   text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns 1 on success (table present), 0 on failure.
+
+  </details>
+
   **Implementation in header:** [stb_truetype.h:2749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2749)
 
   Source: [stb_truetype.h:791](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L791) · [stb_truetype.h:796](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L796)
@@ -1040,6 +1185,15 @@ A file can contain several fonts. Select an offset and initialize before reading
   ```lm2
   text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  some of the values for the IDs are below; for more see the truetype spec:
+  https://developer.apple.com/fonts/TrueType-Reference-Manual/RM06/Chap6name.html
+  http://www.microsoft.com/typography/otspec/name.htm
+
+  </details>
 
   **Implementation in header:** [stb_truetype.h:5041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5041)
 
@@ -1107,6 +1261,13 @@ A file can contain several fonts. Select an offset and initialize before reading
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  FONT LOADING
+
+  </details>
+
   **Implementation in header:** [stb_truetype.h:5191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-5191)
 
   Source: [stb_truetype.h:695](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L695) · [stb_truetype.h:701](https://github.com/nothings/stb/blob/6b5799bae8a1fe3792691ef4b72ae26434c3e799/stb_truetype.h#L701)
@@ -1158,6 +1319,15 @@ A file can contain several fonts. Select an offset and initialize before reading
   ```lm2
   text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ///////////////////////////////////////////////////////////////////////////
+
+  CHARACTER PROPERTIES
+
+  </details>
 
   **Implementation in header:** [stb_truetype.h:2767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=en#line-2767)
 

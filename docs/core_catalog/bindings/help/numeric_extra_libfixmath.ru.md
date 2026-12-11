@@ -36,6 +36,8 @@ DecodeFixed:
 <a id="method-capi_f581149da0d44ac4"></a>
 ## `fix16_abs`
 
+Макрос для определения константных значений fix16_t. Вышеуказанные function нельзя использовать, например. инициализаторы глобальных переменных, и их имена также довольно длинные. Этот макрос полезен для констант, связанных с кодом, например. F16(1.234).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -48,10 +50,6 @@ DecodeFixed:
 static inline fix16_t fix16_abs ( fix16_t x )
 ```
 
-Макрос для определения константных значений fix16_t. Вышеуказанные function нельзя использовать, например. инициализаторы глобальных переменных, и их имена также довольно длинные. Этот макрос полезен для констант, связанных с кодом, например. F16(1.234).
-
-Обратите внимание, что argument вычисляется несколько раз, и в противном случае его следует использовать только для постоянных значений. Для преобразований во время выполнения используйте приведенные выше function.
-
 **Нативный результат:** `fix16_t`.
 
 **Форма вызова [`fix16_abs`](../number.lm2#L12426):**
@@ -59,6 +57,13 @@ static inline fix16_t fix16_abs ( fix16_t x )
 ```lm2
 number\fixed\libfixmath\fix16_abs(input_x)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что argument вычисляется несколько раз, и в противном случае его следует использовать только для постоянных значений. Для преобразований во время выполнения используйте приведенные выше function.
+
+</details>
 
 **Реализация в заголовке:** [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-106)
 
@@ -69,6 +74,8 @@ number\fixed\libfixmath\fix16_abs(input_x)
 
 <a id="method-capi_6054a6a29935a63c"></a>
 ## `fix16_acos`
+
+Возвращает арккосинус заданного fix16_t.
 
 ### Аргументы
 
@@ -81,8 +88,6 @@ number\fixed\libfixmath\fix16_abs(input_x)
 ```c
 extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает арккосинус заданного fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -102,6 +107,8 @@ number\fixed\libfixmath\fix16_acos(input_inValue)
 <a id="method-capi_be05e5e850bf4240"></a>
 ## `fix16_add`
 
+Вычитание и сложение с обнаружением переполнения. Версии без обнаружения переполнения встроены в заголовок.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -114,8 +121,6 @@ number\fixed\libfixmath\fix16_acos(input_inValue)
 ```c
 extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 ```
-
-Вычитание и сложение с обнаружением переполнения. Версии без обнаружения переполнения встроены в заголовок.
 
 **Нативный результат:** `fix16_t`.
 
@@ -137,6 +142,8 @@ number\fixed\libfixmath\fix16_add(input_a input_b)
 <a id="method-capi_30833f9368e6b123"></a>
 ## `fix16_asin`
 
+Возвращает арксинус заданного fix16_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -148,8 +155,6 @@ number\fixed\libfixmath\fix16_add(input_a input_b)
 ```c
 extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает арксинус заданного fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -169,6 +174,8 @@ number\fixed\libfixmath\fix16_asin(input_inValue)
 <a id="method-capi_2eb2d97760baedd6"></a>
 ## `fix16_atan`
 
+Возвращает арктангенс заданного fix16_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -180,8 +187,6 @@ number\fixed\libfixmath\fix16_asin(input_inValue)
 ```c
 extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает арктангенс заданного fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -201,6 +206,8 @@ number\fixed\libfixmath\fix16_atan(input_inValue)
 <a id="method-capi_faa89674796e4407"></a>
 ## `fix16_atan2`
 
+Возвращает арктангенс inY/inX..
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -213,8 +220,6 @@ number\fixed\libfixmath\fix16_atan(input_inValue)
 ```c
 extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает арктангенс inY/inX..
 
 **Нативный результат:** `fix16_t`.
 
@@ -311,6 +316,8 @@ number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 <a id="method-capi_f2280b5d9af141f7"></a>
 ## `fix16_cos`
 
+Возвращает косинус заданного fix16_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -322,8 +329,6 @@ number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 ```c
 extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает косинус заданного fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -388,6 +393,8 @@ number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 <a id="method-capi_472d068a83364174"></a>
 ## `fix16_div`
 
+Делит первое заданное значение fix16_t на второе и возвращает результат.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -401,11 +408,6 @@ number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```
 
-Делит первое заданное значение fix16_t на второе и возвращает результат.
-
-Альтернативная реализация 32-bit fix16_div. Самый быстрый, например. Атмел AVR.
-При этом деление выполняется вручную и поэтому подходит для процессоров, у которых нет аппаратного разделения.
-
 **Нативный результат:** `fix16_t`.
 
 **Форма вызова [`fix16_div`](../number.lm2#L12323):**
@@ -413,6 +415,14 @@ extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```lm2
 number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Альтернативная реализация 32-bit fix16_div. Самый быстрый, например. Атмел AVR.
+При этом деление выполняется вручную и поэтому подходит для процессоров, у которых нет аппаратного разделения.
+
+</details>
 
 **Реализация C — варианты исходников:** [fix16.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-293) · [fix16.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-379)
 
@@ -423,6 +433,8 @@ number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 
 <a id="method-capi_e5be00fd202178d4"></a>
 ## `fix16_exp`
+
+Возвращает показатель степени (e^) заданного fix16_t.
 
 ### Аргументы
 
@@ -435,8 +447,6 @@ number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 ```c
 extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает показатель степени (e^) заданного fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -561,6 +571,8 @@ number\fixed\libfixmath\fix16_from_float(input_a)
 <a id="method-capi_cd4c00569622717f"></a>
 ## `fix16_from_int`
 
+function преобразования между fix16_t и float/integer. Они встроены, чтобы позволить compiler оптимизировать постоянные числа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -572,8 +584,6 @@ number\fixed\libfixmath\fix16_from_float(input_a)
 ```c
 static inline fix16_t fix16_from_int ( int a )
 ```
-
-function преобразования между fix16_t и float/integer. Они встроены, чтобы позволить compiler оптимизировать постоянные числа.
 
 **Нативный результат:** `fix16_t`.
 
@@ -608,6 +618,8 @@ ReadFix16FromInt:
 <a id="method-capi_98f8c7b426021d21"></a>
 ## `fix16_from_str`
 
+Преобразовать string в значение fix16_t. Игнорирует пробелы в начале и конце. Возвращает fix16_overflow, если значение слишком велико или имеются мусорные символы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -619,8 +631,6 @@ ReadFix16FromInt:
 ```c
 extern fix16_t fix16_from_str ( const char * buf )
 ```
-
-Преобразовать string в значение fix16_t. Игнорирует пробелы в начале и конце. Возвращает fix16_overflow, если значение слишком велико или имеются мусорные символы.
 
 **Нативный результат:** `fix16_t`.
 
@@ -704,6 +714,8 @@ number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 <a id="method-capi_6a73e0cff94b57dd"></a>
 ## `fix16_lerp8`
 
+Возвращает линейную интерполяцию: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -717,8 +729,6 @@ number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 ```c
 extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает линейную интерполяцию: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 
 **Нативный результат:** `fix16_t`.
 
@@ -738,6 +748,8 @@ number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
 <a id="method-capi_bd92956fb2a056d2"></a>
 ## `fix16_log`
 
+Возвращает натуральный логарифм заданного значения fix16_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -749,8 +761,6 @@ number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
 ```c
 extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает натуральный логарифм заданного значения fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -770,6 +780,8 @@ number\fixed\libfixmath\fix16_log(input_inValue)
 <a id="method-capi_ea6f20bd7953971d"></a>
 ## `fix16_log2`
 
+Возвращает базовый логарифм 2 заданного fix16_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -782,7 +794,16 @@ number\fixed\libfixmath\fix16_log(input_inValue)
 extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 ```
 
-Возвращает базовый логарифм 2 заданного fix16_t.
+**Нативный результат:** `fix16_t`.
+
+**Форма вызова [`fix16_log2`](../number.lm2#L12442):**
+
+```lm2
+number\fixed\libfixmath\fix16_log2(input_x)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 вычисляет базу журнала входных данных 2.
 Обратите внимание, что отрицательные входные данные недействительны! (вернёт fix16_overflow, поскольку исключений нет)
@@ -793,13 +814,7 @@ extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 
 Это можно использовать как вспомогательную function для вычисления степеней с нецелыми степенями и/или основаниями.
 
-**Нативный результат:** `fix16_t`.
-
-**Форма вызова [`fix16_log2`](../number.lm2#L12442):**
-
-```lm2
-number\fixed\libfixmath\fix16_log2(input_x)
-```
+</details>
 
 **Реализация C:** [fix16_exp.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=ru#line-177)
 
@@ -889,6 +904,8 @@ number\fixed\libfixmath\fix16_min(input_x input_y)
 <a id="method-capi_498a72045e026dfe"></a>
 ## `fix16_mod`
 
+Делит первое заданное значение fix16_t на второе и возвращает результат.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -901,8 +918,6 @@ number\fixed\libfixmath\fix16_min(input_x input_y)
 ```c
 extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
 ```
-
-Делит первое заданное значение fix16_t на второе и возвращает результат.
 
 **Нативный результат:** `fix16_t`.
 
@@ -922,6 +937,8 @@ number\fixed\libfixmath\fix16_mod(input_x input_y)
 <a id="method-capi_dd1cc40a9a41698c"></a>
 ## `fix16_mul`
 
+Умножает два заданных значения fix16_t и возвращает результат.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -934,8 +951,6 @@ number\fixed\libfixmath\fix16_mod(input_x input_y)
 ```c
 extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```
-
-Умножает два заданных значения fix16_t и возвращает результат.
 
 **Нативный результат:** `fix16_t`.
 
@@ -985,6 +1000,8 @@ number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
 <a id="method-capi_42c3fc7a50803630"></a>
 ## `fix16_sadd`
 
+Насыщающая арифметика
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -997,8 +1014,6 @@ number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
 ```c
 extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 ```
-
-Насыщающая арифметика
 
 **Нативный результат:** `fix16_t`.
 
@@ -1018,6 +1033,8 @@ number\fixed\libfixmath\fix16_sadd(input_a input_b)
 <a id="method-capi_3767905c9b5ab296"></a>
 ## `fix16_sdiv`
 
+Выполняет насыщенное деление (с защитой от переполнения) первого fix16_t на второе и возвращает результат.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1031,10 +1048,6 @@ number\fixed\libfixmath\fix16_sadd(input_a input_b)
 extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```
 
-Выполняет насыщенное деление (с защитой от переполнения) первого fix16_t на второе и возвращает результат.
-
-Обертка вокруг fix16_div для добавления насыщающей арифметики.
-
 **Нативный результат:** `fix16_t`.
 
 **Форма вызова [`fix16_sdiv`](../number.lm2#L12337):**
@@ -1042,6 +1055,13 @@ extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```lm2
 number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обертка вокруг fix16_div для добавления насыщающей арифметики.
+
+</details>
 
 **Реализация C:** [fix16.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-459)
 
@@ -1052,6 +1072,8 @@ number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 
 <a id="method-capi_fec4d45ce59e88c5"></a>
 ## `fix16_sin`
+
+Возвращает синус заданного fix16_t.
 
 ### Аргументы
 
@@ -1064,8 +1086,6 @@ number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 ```c
 extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает синус заданного fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -1085,6 +1105,8 @@ number\fixed\libfixmath\fix16_sin(input_inAngle)
 <a id="method-capi_e120abc61c965d4c"></a>
 ## `fix16_sin_parabola`
 
+Возвращает синус заданного fix16_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1096,8 +1118,6 @@ number\fixed\libfixmath\fix16_sin(input_inAngle)
 ```c
 extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает синус заданного fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -1117,6 +1137,8 @@ number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
 <a id="method-capi_5ead741d9d33ef88"></a>
 ## `fix16_slog2`
 
+Возвращает насыщенный логарифм 2 по основанию заданного fix16_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1129,10 +1151,6 @@ number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
 extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 ```
 
-Возвращает насыщенный логарифм 2 по основанию заданного fix16_t.
-
-Это оболочка для fix16_log2, реализующая арифметику насыщения.
-
 **Нативный результат:** `fix16_t`.
 
 **Форма вызова [`fix16_slog2`](../number.lm2#L12448):**
@@ -1140,6 +1158,13 @@ extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 ```lm2
 number\fixed\libfixmath\fix16_slog2(input_x)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это оболочка для fix16_log2, реализующая арифметику насыщения.
+
+</details>
 
 **Реализация C:** [fix16_exp.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=ru#line-204)
 
@@ -1150,6 +1175,8 @@ number\fixed\libfixmath\fix16_slog2(input_x)
 
 <a id="method-capi_18cdc5209b5d00e9"></a>
 ## `fix16_smul`
+
+Выполняет насыщенное умножение (с защитой от переполнения) двух данных fix16_t и возвращает результат.
 
 ### Аргументы
 
@@ -1164,10 +1191,6 @@ number\fixed\libfixmath\fix16_slog2(input_x)
 extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```
 
-Выполняет насыщенное умножение (с защитой от переполнения) двух данных fix16_t и возвращает результат.
-
-Обертка вокруг fix16_mul для добавления насыщающей арифметики.
-
 **Нативный результат:** `fix16_t`.
 
 **Форма вызова [`fix16_smul`](../number.lm2#L12344):**
@@ -1175,6 +1198,13 @@ extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```lm2
 number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обертка вокруг fix16_mul для добавления насыщающей арифметики.
+
+</details>
 
 **Реализация C:** [fix16.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-258)
 
@@ -1185,6 +1215,8 @@ number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 
 <a id="method-capi_0516cccff336be1e"></a>
 ## `fix16_sq`
+
+Возвращает квадрат заданного fix16_t.
 
 ### Аргументы
 
@@ -1197,8 +1229,6 @@ number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 ```c
 static inline fix16_t fix16_sq ( fix16_t x )
 ```
-
-Возвращает квадрат заданного fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -1233,6 +1263,8 @@ ReadFix16Sq:
 <a id="method-capi_160cee2b171c190d"></a>
 ## `fix16_sqrt`
 
+Возвращает квадратный корень из заданного значения fix16_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1245,13 +1277,6 @@ ReadFix16Sq:
 extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
 
-Возвращает квадратный корень из заданного значения fix16_t.
-
-Алгоритм квадратного корня напрямую взят из http://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_.28base_2.29. Важным отличием является то, что он разделен на две части, чтобы использовать только 32-битовые операции.
-
-Обратите внимание, что для отрицательных чисел мы возвращаем -sqrt(-inValue).
-Не уверен, что кто-то полагается на такое поведение, но пока не собираюсь его нарушать. В целом это не сильно замедляет код.
-
 **Нативный результат:** `fix16_t`.
 
 **Форма вызова [`fix16_sqrt`](../number.lm2#L12384):**
@@ -1259,6 +1284,16 @@ extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```lm2
 number\fixed\libfixmath\fix16_sqrt(input_inValue)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Алгоритм квадратного корня напрямую взят из http://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_.28base_2.29. Важным отличием является то, что он разделен на две части, чтобы использовать только 32-битовые операции.
+
+Обратите внимание, что для отрицательных чисел мы возвращаем -sqrt(-inValue).
+Не уверен, что кто-то полагается на такое поведение, но пока не собираюсь его нарушать. В целом это не сильно замедляет код.
+
+</details>
 
 **Реализация C:** [fix16_sqrt.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_sqrt.c&lang=ru#line-12)
 
@@ -1334,6 +1369,8 @@ number\fixed\libfixmath\fix16_sub(input_a input_b)
 <a id="method-capi_8627d20720866ff6"></a>
 ## `fix16_tan`
 
+Возвращает тангенс заданного fix16_t.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1345,8 +1382,6 @@ number\fixed\libfixmath\fix16_sub(input_a input_b)
 ```c
 extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 ```
-
-Возвращает тангенс заданного fix16_t.
 
 **Нативный результат:** `fix16_t`.
 
@@ -1456,6 +1491,8 @@ number\fixed\libfixmath\fix16_to_int(input_a)
 <a id="method-capi_1cde697f21d1a5fd"></a>
 ## `fix16_to_str`
 
+Преобразуйте значение fix16_t в string. Требуемая длина buffer для самых больших значений — 13 byte.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1467,8 +1504,6 @@ number\fixed\libfixmath\fix16_to_int(input_a)
 ```c
 extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
 ```
-
-Преобразуйте значение fix16_t в string. Требуемая длина buffer для самых больших значений — 13 byte.
 
 **Нативный результат:** `void`.
 
@@ -1518,6 +1553,8 @@ number\fixed\libfixmath\fix_abs(input_in)
 <a id="method-capi_618bdcb3cef9e74d"></a>
 ## `fract32_create`
 
+Создает дробь, используя integer без знака.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1530,8 +1567,6 @@ number\fixed\libfixmath\fix_abs(input_in)
 ```c
 extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator )
 ```
-
-Создает дробь, используя integer без знака.
 
 **Результат:** дробь, используя заданные числитель и знаменатель
 
@@ -1567,6 +1602,8 @@ ReadFract32Create:
 <a id="method-capi_2ba7596543c72b46"></a>
 ## `fract32_invert`
 
+Инвертирует заданную дробь, меняя местами числитель и знаменатель.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1578,8 +1615,6 @@ ReadFract32Create:
 ```c
 extern fract32_t fract32_invert ( fract32_t inFract )
 ```
-
-Инвертирует заданную дробь, меняя местами числитель и знаменатель.
 
 **Нативный результат:** `fract32_t`.
 
@@ -1599,6 +1634,8 @@ number\fixed\libfixmath\fract32_invert(input_inFract)
 <a id="method-capi_c700a5e255bdb3df"></a>
 ## `fract32_smul`
 
+Выполняет насыщенное (с защитой от переполнения) умножение двух заданных дробей и возвращает результат в виде integer со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1611,8 +1648,6 @@ number\fixed\libfixmath\fract32_invert(input_inFract)
 ```c
 extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
 ```
-
-Выполняет насыщенное (с защитой от переполнения) умножение двух заданных дробей и возвращает результат в виде integer со знаком.
 
 **Нативный результат:** `int32_t`.
 
@@ -1632,6 +1667,8 @@ number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
 <a id="method-capi_3bb07d635308c741"></a>
 ## `fract32_usmul`
 
+Выполняет unsigned насыщенное умножение (с защитой от переполнения) двух заданных дробей и возвращает результат в виде integer без знака.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1644,8 +1681,6 @@ number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
 ```c
 extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
 ```
-
-Выполняет unsigned насыщенное умножение (с защитой от переполнения) двух заданных дробей и возвращает результат в виде integer без знака.
 
 **Нативный результат:** `uint32_t`.
 
@@ -1665,6 +1700,8 @@ number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
 <a id="method-capi_f94f26a077d4e61b"></a>
 ## `uint32_log2`
 
+Выполняет unsigned log-base2 для указанного integer без знака и возвращает результат.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1676,8 +1713,6 @@ number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
 ```c
 extern uint32_t uint32_log2 ( uint32_t inVal )
 ```
-
-Выполняет unsigned log-base2 для указанного integer без знака и возвращает результат.
 
 **Нативный результат:** `uint32_t`.
 

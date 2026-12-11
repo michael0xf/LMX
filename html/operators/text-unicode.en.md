@@ -76,6 +76,13 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Windows UTF-8 Handling
+
+  </details>
+
   **Implementation in header:** [gb.h:6746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6746)
 
   Source: [gb.h:6739](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L6739) · [gb.h:1407](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1407)
@@ -178,6 +185,14 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Encoding of UCS values outside the UTF-16 plane has been removed from
+  RFC3629. This function conforms to RFC2279, however.
+
+  </details>
+
   **C implementation:** [utf8.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-51)
 
   Source: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L39) · [utf8.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L24)
@@ -209,6 +224,13 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The value pointed to by `ctx` must be zero to begin the iteration.
+
+  </details>
 
   **C implementation:** [vector.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-198)
 
@@ -254,6 +276,30 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   The strings compare equal and the command is recognized.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will work with Unicode strings, using a technique called
+  "case-folding" to handle the vast majority of case-sensitive human
+  languages regardless of system locale. It can deal with expanding values: a
+  German Eszett character can compare against two ASCII 's' chars and be
+  considered a match, for example. A notable exception: it does not handle
+  the Turkish 'i' character; human language is complicated!
+
+  Depending on your platform, "wchar_t" might be 2 bytes, and expected to be
+  UTF-16 encoded (like Windows), or 4 bytes in UTF-32 format. Since this
+  handles Unicode, it expects the string to be well-formed and not a
+  null-terminated string of arbitrary bytes. Characters that are not valid
+  UTF-16 (or UTF-32) are treated as Unicode character U+FFFD (REPLACEMENT
+  CHARACTER), which is to say two strings of random bits may turn out to
+  match if they convert to the same amount of replacement characters.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-877)
 
   Source: [SDL_stdinc.h:2920](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2920) · [SDL_stdinc.h:2948](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2948)
@@ -275,6 +321,41 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   ```lm2
   text\unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will work with Unicode strings, using a technique called
+  "case-folding" to handle the vast majority of case-sensitive human
+  languages regardless of system locale. It can deal with expanding values: a
+  German Eszett character can compare against two ASCII 's' chars and be
+  considered a match, for example. A notable exception: it does not handle
+  the Turkish 'i' character; human language is complicated!
+
+  Depending on your platform, "wchar_t" might be 2 bytes, and expected to be
+  UTF-16 encoded (like Windows), or 4 bytes in UTF-32 format. Since this
+  handles Unicode, it expects the string to be well-formed and not a
+  null-terminated string of arbitrary bytes. Characters that are not valid
+  UTF-16 (or UTF-32) are treated as Unicode character U+FFFD (REPLACEMENT
+  CHARACTER), which is to say two strings of random bits may turn out to
+  match if they convert to the same amount of replacement characters.
+
+  Note that while this function might deal with variable-sized characters,
+  `maxlen` specifies a _wchar_ limit! If the limit lands in the middle of a
+  multi-byte UTF-16 sequence, it may convert a portion of the final character
+  to one or more Unicode character U+FFFD (REPLACEMENT CHARACTER) so as not
+  to overflow a buffer.
+
+  `maxlen` specifies a maximum number of wchar_t values to compare; if the
+  strings match to this number of wchar_t (or both have matched to a
+  null-terminator character before this number of bytes), they will be
+  considered equal.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-893)
 
@@ -543,6 +624,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Clear a charset codec's encoding state
+
+  </details>
+
   **C implementation:** [codec.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-182)
 
   Source: [codec.c:176](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/codec.c#L176) · [codec.h:116](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/codec.h#L116)
@@ -583,6 +671,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Retrieve the MIB enum value assigned to an encoding name
+
+  </details>
+
   **C implementation:** [aliases.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-107)
 
   Source: [aliases.c:100](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L100) · [mibenum.h:22](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L22)
@@ -602,6 +697,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   ```lm2
   text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Detect if a parserutils_charset is Unicode
+
+  </details>
 
   **C implementation:** [aliases.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-147)
 
@@ -634,6 +736,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Retrieve the canonical name of an encoding from the MIB enum
+
+  </details>
 
   **C implementation:** [aliases.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-127)
 
@@ -795,6 +904,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Encoding of UCS values outside the UTF-16 plane has been removed from
+  RFC3629. This function conforms to RFC2279, however.
+
+  </details>
+
   **C implementation:** [utf8.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-72)
 
   Source: [utf8.c:61](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/encodings/utf8.c#L61) · [utf8.h:26](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/utf8.h#L26)
@@ -899,6 +1016,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Change the source charset of the input stream
+
+  </details>
+
   **C implementation:** [inputstream.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-321)
 
   Source: [inputstream.c:309](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L309) · [inputstream.h:174](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L174)
@@ -918,6 +1042,13 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   ```lm2
   text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read the source charset of the input stream
+
+  </details>
 
   **C implementation:** [inputstream.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-292)
 
@@ -1036,6 +1167,15 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Gets the next Unicode character in a UTF-8 sequence.  The index will
+  be advanced to the next complete character, unless the end of string
+  is reached in the middle of a UTF-8 sequence.
+
+  </details>
+
   **C implementation:** [unibreakdef.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-50)
 
   Source: [unibreakdef.c:39](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.c#L39) · [unibreakdef.h:60](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/unibreakdef.h#L60)
@@ -1087,6 +1227,30 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The buffer pointed to by `dst` must be at least 4 bytes long, as this
+  function may generate between 1 and 4 bytes of output.
+
+  This function returns the first byte _after_ the newly-written UTF-8
+  sequence, which is useful for encoding multiple codepoints in a loop, or
+  knowing where to write a NULL-terminator character to end the string (in
+  either case, plan to have a buffer of _more_ than 4 bytes!).
+
+  If `codepoint` is an invalid value (outside the Unicode range, or a UTF-16
+  surrogate value, etc), this will use U+FFFD (REPLACEMENT CHARACTER) for the
+  codepoint instead, and not set an error.
+
+  If `dst` is NULL, this returns NULL immediately without writing to the
+  pointer and without setting an error.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-47)
 
   Source: [SDL_stdinc.h:4063](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4063) · [SDL_stdinc.h:4090](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4090)
@@ -1106,6 +1270,36 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It returns the number of successful conversions on success. On error,
+  SDL_ICONV_E2BIG is returned when the output buffer is too small, or
+  SDL_ICONV_EILSEQ is returned when an invalid input sequence is encountered,
+  or SDL_ICONV_EINVAL is returned when an incomplete input sequence is
+  encountered.
+
+  On exit:
+
+  - inbuf will point to the beginning of the next multibyte sequence. On
+  error, this is the location of the problematic input sequence. On
+  success, this is the end of the input sequence.
+  - inbytesleft will be set to the number of bytes left to convert, which
+  will be 0 on success.
+  - outbuf will point to the location where to store the next output byte.
+  - outbytesleft will be set to the number of bytes left in the output
+  buffer.
+
+  threadsafety: Do not use the same SDL_iconv_t from two threads at once.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_iconv_open
+  sa: SDL_iconv_close
+  sa: SDL_iconv_string
+
+  </details>
 
   **C implementation — source variants:** [SDL_iconv.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-48) · [SDL_iconv.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-234)
 
@@ -1139,6 +1333,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_iconv
+  sa: SDL_iconv_open
+  sa: SDL_iconv_string
+
+  </details>
+
   **C implementation — source variants:** [SDL_iconv.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-40) · [SDL_iconv.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-779)
 
   Source: [SDL_stdinc.h:5837](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5837) · [SDL_stdinc.h:5851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5851)
@@ -1160,6 +1367,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\iconv_open(input_tocode input_fromcode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_iconv
+  sa: SDL_iconv_close
+  sa: SDL_iconv_string
+
+  </details>
+
   **C implementation — source variants:** [SDL_iconv.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-35) · [SDL_iconv.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-195)
 
   Source: [SDL_stdinc.h:5817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5817) · [SDL_stdinc.h:5834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5834)
@@ -1180,6 +1400,28 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function converts a buffer or string between encodings in one pass.
+
+  The string does not need to be NULL-terminated; this function operates on
+  the number of bytes specified in `inbytesleft` whether there is a NULL
+  character anywhere in the buffer.
+
+  The returned string is owned by the caller, and should be passed to
+  SDL_free when no longer needed.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_iconv_open
+  sa: SDL_iconv_close
+  sa: SDL_iconv
+
+  </details>
+
   **C implementation:** [SDL_iconv.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_iconv.c&lang=en#line-790)
 
   Source: [SDL_stdinc.h:5901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5901) · [SDL_stdinc.h:5928](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L5928)
@@ -1198,6 +1440,22 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns APR_ENOTIMPL if charset transcoding is not available
+  in this instance of apr-util (i.e., APR_HAS_XLATE is undefined).
+  Returns APR_INCOMPLETE if the input buffer ends in an incomplete
+  multi-byte character.
+
+  To correctly terminate the output buffer for some multi-byte
+  character set encodings, a final call must be made to this function
+  after the complete input string has been converted, passing
+  the inbuf and inbytes_left parameters as NULL.  (Note that this
+  mode only works from version 1.1.0 onwards)
+
+  </details>
+
   **C implementation — source variants:** [xlate.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-283) · [xlate.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-446)
 
   Source: [apr_xlate.h:95](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L95) · [apr_xlate.h:117](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L117)
@@ -1215,6 +1473,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This only works when converting between single-byte character sets.
+  -1 will be returned if the conversion can't be performed.
+
+  </details>
 
   **C implementation — source variants:** [xlate.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-409) · [xlate.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-440)
 
@@ -1244,6 +1510,33 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\StepBackUTF8(input_start input_pstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will go to the start of the previous Unicode codepoint in the string,
+  move `*pstr` to that location and return that codepoint.
+
+  If `*pstr` is already at the start of the string), it will not advance
+  `*pstr` at all.
+
+  Generally this function is called in a loop until it returns zero,
+  adjusting its parameter each iteration.
+
+  If an invalid UTF-8 sequence is encountered, this function returns
+  SDL_INVALID_UNICODE_CODEPOINT.
+
+  Several things can generate invalid UTF-8 sequences, including overlong
+  encodings, the use of UTF-16 surrogate values, and truncated data. Please
+  refer to
+  [RFC3629](https://www.ietf.org/rfc/rfc3629.txt)
+  for details.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-270)
 
   Source: [SDL_stdinc.h:4032](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4032) · [SDL_stdinc.h:4061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4061)
@@ -1264,6 +1557,46 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\StepUTF8(input_pstr input_pslen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will return the first Unicode codepoint in the UTF-8 encoded string in
+  `*pstr`, and then advance `*pstr` past any consumed bytes before returning.
+
+  It will not access more than `*pslen` bytes from the string. `*pslen` will
+  be adjusted, as well, subtracting the number of bytes consumed.
+
+  `pslen` is allowed to be NULL, in which case the string _must_ be
+  NULL-terminated, as the function will blindly read until it sees the NULL
+  char.
+
+  if `*pslen` is zero, it assumes the end of string is reached and returns a
+  zero codepoint regardless of the contents of the string buffer.
+
+  If the resulting codepoint is zero (a NULL terminator), or `*pslen` is
+  zero, it will not advance `*pstr` or `*pslen` at all.
+
+  Generally this function is called in a loop until it returns zero,
+  adjusting its parameters each iteration.
+
+  If an invalid UTF-8 sequence is encountered, this function returns
+  SDL_INVALID_UNICODE_CODEPOINT and advances the string/length by one byte
+  (which is to say, a multibyte sequence might produce several
+  SDL_INVALID_UNICODE_CODEPOINT returns before it syncs to the next valid
+  UTF-8 sequence).
+
+  Several things can generate invalid UTF-8 sequences, including overlong
+  encodings, the use of UTF-16 surrogate values, and truncated data. Please
+  refer to
+  [RFC3629](https://www.ietf.org/rfc/rfc3629.txt)
+  for details.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-259)
 
   Source: [SDL_stdinc.h:3987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3987) · [SDL_stdinc.h:4030](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L4030)
@@ -1279,6 +1612,26 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Result:** the number of bytes written, excluding the null terminator.
 
   **Call form `SDL_utf8strlcpy`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function copies up to `dst_bytes` - 1 bytes from `src` to `dst` while
+  also ensuring that the string written to `dst` does not end in a truncated
+  multi-byte sequence. Finally, it appends a null terminator.
+
+  `src` and `dst` must not overlap.
+
+  Note that unlike SDL_strlcpy(), this function returns the number of bytes
+  written, not the length of `src`.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_strlcpy
+
+  </details>
 
   **C implementation:** [SDL_string.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-941)
 
@@ -1301,6 +1654,30 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\utf8strlen(input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Counts the _codepoints_, not _bytes_, in `str`, excluding the null
+  terminator.
+
+  If you need to count the bytes in a string instead, consider using
+  SDL_strlen().
+
+  Since this handles Unicode, it expects the strings to be well-formed UTF-8
+  and not a null-terminated string of arbitrary bytes. Bytes that are not
+  valid UTF-8 are treated as Unicode character U+FFFD (REPLACEMENT
+  CHARACTER), so a malformed or incomplete UTF-8 sequence might increase the
+  count by several replacement characters.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_utf8strnlen
+  sa: SDL_strlen
+
+  </details>
+
   **C implementation:** [SDL_string.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-976)
 
   Source: [SDL_stdinc.h:3393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3393) · [SDL_stdinc.h:3419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3419)
@@ -1321,6 +1698,34 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\sdl\utf8strnlen(input_str input_bytes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Counts the _codepoints_, not _bytes_, in `str`, excluding the null
+  terminator.
+
+  If you need to count the bytes in a string instead, consider using
+  SDL_strnlen().
+
+  The counting stops at `bytes` bytes (not codepoints!). This seems
+  counterintuitive, but makes it easy to express the total size of the
+  string's buffer.
+
+  Since this handles Unicode, it expects the strings to be well-formed UTF-8
+  and not a null-terminated string of arbitrary bytes. Bytes that are not
+  valid UTF-8 are treated as Unicode character U+FFFD (REPLACEMENT
+  CHARACTER), so a malformed or incomplete UTF-8 sequence might increase the
+  count by several replacement characters.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_utf8strlen
+  sa: SDL_strnlen
+
+  </details>
 
   **C implementation:** [SDL_string.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-985)
 
@@ -1355,6 +1760,29 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   The test is false for 15 and true for 16. The measured value remains available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Counts the number of wchar_t values in `wstr`, excluding the null
+  terminator.
+
+  Like SDL_strlen only counts bytes and not codepoints in a UTF-8 string,
+  this counts wchar_t values in a string, even if the string's encoding is of
+  variable width, like UTF-16.
+
+  Also be aware that wchar_t is different sizes on different platforms (4
+  bytes on Linux, 2 on Windows, etc).
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_wcsnlen
+  sa: SDL_utf8strlen
+  sa: SDL_utf8strnlen
+
+  </details>
+
   **C implementation:** [SDL_string.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-750)
 
   Source: [SDL_stdinc.h:2693](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2693) · [SDL_stdinc.h:2718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2718)
@@ -1375,6 +1803,31 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\sdl\wcsnlen(input_wstr input_maxlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Counts up to a maximum of `maxlen` wchar_t values in `wstr`, excluding the
+  null terminator.
+
+  Like SDL_strnlen only counts bytes and not codepoints in a UTF-8 string,
+  this counts wchar_t values in a string, even if the string's encoding is of
+  variable width, like UTF-16.
+
+  Also be aware that wchar_t is different sizes on different platforms (4
+  bytes on Linux, 2 on Windows, etc).
+
+  Also, `maxlen` is a count of wide characters, not bytes!
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_wcslen
+  sa: SDL_utf8strlen
+  sa: SDL_utf8strnlen
+
+  </details>
 
   **C implementation:** [SDL_string.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-763)
 
@@ -1410,6 +1863,15 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\gb\utf8_strlen(input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  UTF-8 Handling
+
+  NOTE(bill): Does not check if utf-8 string is valid
+
+  </details>
+
   **Implementation in header:** [gb.h:6115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6115)
 
   Source: [gb.h:1396](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1396) · [gb.h:1403](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1403)
@@ -1444,6 +1906,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: #set_linebreaks for a note about `lang.`
+
+  </details>
+
   **C implementation:** [linebreak.c:1545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1545)
 
   Source: [linebreak.c:1534](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1534) · [linebreak.h:66](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L66)
@@ -1464,6 +1933,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: #set_linebreaks for a note about `lang.`
+
+  </details>
 
   **C implementation:** [linebreak.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1568)
 
@@ -1806,6 +2282,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Look at the character in the stream that starts at
+  offset bytes from the cursor (slow version)
+
+  </details>
+
   **C implementation:** [inputstream.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-232)
 
   Source: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L211) · [inputstream.h:65](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L65)
@@ -1994,6 +2478,19 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\wcscmp(input_str1 input_str2)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This only compares wchar_t values until it hits a null-terminating
+  character; it does not care if the string is well-formed UTF-16 (or UTF-32,
+  depending on your platform's wchar_t size), or uses valid Unicode values.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-840)
 
   Source: [SDL_stdinc.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2870) · [SDL_stdinc.h:2887](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2887)
@@ -2014,6 +2511,21 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\wcsdup(input_wstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allocates enough space for a null-terminated copy of `wstr`, using
+  SDL_malloc, and then makes a copy of the string into this space.
+
+  The returned string is owned by the caller, and should be passed to
+  SDL_free when no longer needed.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-805)
 
   Source: [SDL_stdinc.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2807) · [SDL_stdinc.h:2823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2823)
@@ -2031,6 +2543,26 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   **Call form `SDL_wcslcat`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function appends up to `maxlen` - SDL_wcslen(dst) - 1 wide characters
+  from `src` to the end of the wide string in `dst`, then appends a null
+  terminator.
+
+  `src` and `dst` must not overlap.
+
+  If `maxlen` - SDL_wcslen(dst) - 1 is less than or equal to 0, then `dst` is
+  unmodified.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_wcslcpy
+
+  </details>
+
   **C implementation:** [SDL_string.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-791)
 
   Source: [SDL_stdinc.h:2778](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2778) · [SDL_stdinc.h:2805](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2805)
@@ -2047,6 +2579,25 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   `src`.
 
   **Call form `SDL_wcslcpy`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function copies `maxlen` - 1 wide characters from `src` to `dst`, then
+  appends a null terminator.
+
+  `src` and `dst` must not overlap.
+
+  If `maxlen` is 0, no wide characters are copied and no null terminator is
+  written.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_wcslcat
+
+  </details>
 
   **C implementation:** [SDL_string.c:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-776)
 
@@ -2070,6 +2621,30 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This only compares wchar_t values; it does not care if the string is
+  well-formed UTF-16 (or UTF-32, depending on your platform's wchar_t size),
+  or uses valid Unicode values.
+
+  Note that while this function is intended to be used with UTF-16 (or
+  UTF-32, depending on your platform's definition of wchar_t), it is
+  comparing raw wchar_t values and not Unicode codepoints: `maxlen` specifies
+  a wchar_t limit! If the limit lands in the middle of a multi-wchar UTF-16
+  sequence, it will only compare a portion of the final character.
+
+  `maxlen` specifies a maximum number of wchar_t to compare; if the strings
+  match to this number of wide chars (or both have matched to a
+  null-terminator character before this count), they will be considered
+  equal.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-856)
 
   Source: [SDL_stdinc.h:2889](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2889) · [SDL_stdinc.h:2918](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2918)
@@ -2090,6 +2665,23 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The search ends once it finds the requested substring, or a null terminator
+  value to end the string, or `maxlen` wide character have been examined. It
+  is possible to use this function on a wide string without a null
+  terminator.
+
+  Note that this looks for strings of _wide characters_, not _codepoints_, so
+  it's legal to search for malformed and incomplete UTF-16 sequences.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_string.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-815)
 
@@ -2112,6 +2704,21 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\wcsstr(input_haystack input_needle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The search ends once it finds the requested substring, or a null terminator
+  byte to end the string.
+
+  Note that this looks for strings of _wide characters_, not _codepoints_, so
+  it's legal to search for malformed and incomplete UTF-16 sequences.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_string.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-831)
 
   Source: [SDL_stdinc.h:2825](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2825) · [SDL_stdinc.h:2843](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2843)
@@ -2132,6 +2739,23 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\sdl\wcstol(input_str input_endp input_base)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `str` starts with whitespace, then those whitespace characters are
+  skipped before attempting to parse the number.
+
+  If the parsed number does not fit inside a `long`, the result is clamped to
+  the minimum and maximum representable `long` values.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_strtol
+
+  </details>
+
   **C implementation:** [SDL_string.c:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fstdlib%2FSDL_string.c&lang=en#line-912)
 
   Source: [SDL_stdinc.h:2992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L2992) · [SDL_stdinc.h:3017](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h#L3017)
@@ -2149,6 +2773,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\apr_util\xlate_close(input_convset)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return APR_ENOTIMPL if charset transcoding is not available
+  in this instance of apr-util (i.e., APR_HAS_XLATE is undefined).
+
+  </details>
 
   **C implementation — source variants:** [xlate.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-420) · [xlate.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-455)
 
@@ -2168,6 +2800,27 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Specify APR_DEFAULT_CHARSET for one of the charset
+  names to indicate the charset of the source code at
+  compile time.  This is useful if there are literal
+  strings in the source code which must be translated
+  according to the charset of the source code.
+  APR_DEFAULT_CHARSET is not useful if the source code
+  of the caller was not encoded in the same charset as
+  APR at compile time.
+
+  Specify APR_LOCALE_CHARSET for one of the charset
+  names to indicate the charset of the current locale.
+
+  Return APR_EINVAL if unable to procure a convset, or APR_ENOTIMPL
+  if charset transcoding is not available in this instance of
+  apr-util at all (i.e., APR_HAS_XLATE is undefined).
+
+  </details>
+
   **C implementation — source variants:** [xlate.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-198) · [xlate.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-427)
 
   Source: [apr_xlate.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L41) · [apr_xlate.h:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_xlate.h#L66)
@@ -2185,6 +2838,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return APR_ENOTIMPL if charset transcoding is not available
+  in this instance of apr-util (i.e., APR_HAS_XLATE is undefined).
+
+  </details>
 
   **C implementation — source variants:** [xlate.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-277) · [xlate.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxlate%2Fxlate.c&lang=en#line-435)
 
@@ -2372,6 +3033,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convert a string representation of an error name to a parserutils error code
+
+  </details>
+
   **C implementation:** [errors.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-59)
 
   Source: [errors.c:52](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/errors.c#L52) · [errors.h:32](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/errors.h#L32)
@@ -2391,6 +3059,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\libparserutils\parserutils_error_to_string(input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convert a parserutils error code to a string
+
+  </details>
 
   **C implementation:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
@@ -2512,6 +3187,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: #set_linebreaks for a note about `lang.`
+
+  </details>
+
   **C implementation:** [linebreak.c:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1589)
 
   Source: [linebreak.c:1578](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1578) · [linebreak.h:68](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L68)
@@ -2533,6 +3215,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: #set_linebreaks for a note about `lang.`
+
+  </details>
+
   **C implementation:** [linebreak.c:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1612)
 
   Source: [linebreak.c:1599](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.c#L1599) · [linebreak.h:74](https://github.com/adah1972/libunibreak/blob/28a2756b864c343f438cd22537d49d394d4666a5/src/linebreak.h#L74)
@@ -2550,6 +3239,13 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   ```lm2
   text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: #set_linebreaks for a note about `lang.`
+
+  </details>
 
   **C implementation:** [linebreak.c:1633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1633)
 

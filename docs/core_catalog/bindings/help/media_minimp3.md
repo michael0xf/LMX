@@ -31,6 +31,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_78e4e0e0ed659329"></a>
 ## `mp3dec_decode_frame`
 
+Decodes one MPEG frame, first locating the next frame and skipping any leading garbage or ID3v2 tag.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,8 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int mp3dec_decode_frame ( mp3dec_t * dec , const uint8_t * mp3 , int mp3_bytes , mp3d_sample_t * pcm , mp3dec_frame_info_t * info )
 ```
-
-Decodes one MPEG frame, first locating the next frame and skipping any leading garbage or ID3v2 tag.
 
 **Result:** number of PCM samples per channel, or 0 on error/EOF
 
@@ -67,6 +67,8 @@ Source: [minimp3.h:1791](https://github.com/lieff/minimp3/blob/48e3a085f0e1a9944
 <a id="method-capi_b313b25441d4e1f5"></a>
 ## `mp3dec_detect`
 
+stdio versions of file detect, load, iterate and stream
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -78,8 +80,6 @@ Source: [minimp3.h:1791](https://github.com/lieff/minimp3/blob/48e3a085f0e1a9944
 ```c
 int mp3dec_detect ( const char * file_name )
 ```
-
-stdio versions of file detect, load, iterate and stream
 
 **Native result:** `int`.
 
@@ -99,6 +99,8 @@ Source: [minimp3_ex.h:128](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 <a id="method-capi_7e39e65659d399ff"></a>
 ## `mp3dec_detect_buf`
 
+detect mp3/mpa format
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -111,8 +113,6 @@ Source: [minimp3_ex.h:128](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 ```c
 int mp3dec_detect_buf ( const uint8_t * buf , size_t buf_size )
 ```
-
-detect mp3/mpa format
 
 **Native result:** `int`.
 
@@ -254,6 +254,8 @@ Source: [minimp3_ex.h:132](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 <a id="method-capi_bbb82ed76de042e8"></a>
 ## `mp3dec_ex_open_buf`
 
+streaming decoder with seeking capability
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -268,8 +270,6 @@ Source: [minimp3_ex.h:132](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 ```c
 int mp3dec_ex_open_buf ( mp3dec_ex_t * dec , const uint8_t * buf , size_t buf_size , int flags )
 ```
-
-streaming decoder with seeking capability
 
 **Native result:** `int`.
 
@@ -539,6 +539,8 @@ Source: [minimp3_ex.h:131](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 <a id="method-capi_5c23372f0261e08c"></a>
 ## `mp3dec_iterate_buf`
 
+iterate through frames
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -553,8 +555,6 @@ Source: [minimp3_ex.h:131](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 ```c
 int mp3dec_iterate_buf ( const uint8_t * buf , size_t buf_size , MP3D_ITERATE_CB callback , void * user_data )
 ```
-
-iterate through frames
 
 **Native result:** `int`.
 
@@ -674,6 +674,8 @@ Source: [minimp3_ex.h:130](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 <a id="method-capi_d1c3fc89c8031670"></a>
 ## `mp3dec_load_buf`
 
+decode whole buffer block
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -690,8 +692,6 @@ Source: [minimp3_ex.h:130](https://github.com/lieff/minimp3/blob/48e3a085f0e1a99
 ```c
 int mp3dec_load_buf ( mp3dec_t * dec , const uint8_t * buf , size_t buf_size , mp3dec_file_info_t * info , MP3D_PROGRESS_CB progress_cb , void * user_data )
 ```
-
-decode whole buffer block
 
 **Native result:** `int`.
 

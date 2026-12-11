@@ -64,6 +64,47 @@ Triangle:
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The contents of this buffer are undefined until data is written to the
+  buffer.
+
+  Note that certain combinations of usage flags are invalid. For example, a
+  buffer cannot have both the VERTEX and INDEX flags.
+
+  If you use a STORAGE flag, the data in the buffer must respect std140
+  layout conventions. In practical terms this means you must ensure that vec3
+  and vec4 fields are 16-byte aligned.
+
+  For better understanding of underlying concepts and memory management with
+  SDL GPU API, you may refer
+  [this blog post](https://moonside.games/posts/sdl-gpu-concepts-cycling/)
+  .
+
+  There are optional properties that can be provided through `props`. These
+  are the supported properties:
+
+  - `SDL_PROP_GPU_BUFFER_CREATE_NAME_STRING`: a name that can be displayed in
+  debugging tools.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_UploadToGPUBuffer
+  sa: SDL_DownloadFromGPUBuffer
+  sa: SDL_CopyGPUBufferToBuffer
+  sa: SDL_BindGPUVertexBuffers
+  sa: SDL_BindGPUIndexBuffer
+  sa: SDL_BindGPUVertexStorageBuffers
+  sa: SDL_BindGPUFragmentStorageBuffers
+  sa: SDL_DrawGPUPrimitivesIndirect
+  sa: SDL_DrawGPUIndexedPrimitivesIndirect
+  sa: SDL_BindGPUComputeStorageBuffers
+  sa: SDL_DispatchGPUComputeIndirect
+  sa: SDL_ReleaseGPUBuffer
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1378)
 
   Source: [SDL_gpu.h:2854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2854) · [SDL_gpu.h:2898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2898)
@@ -85,6 +126,28 @@ Triangle:
   image\gpu\sdl\CreateGPUTransferBuffer(input_device input_createinfo)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Download buffers can be particularly expensive to create, so it is good
+  practice to reuse them if data will be downloaded regularly.
+
+  There are optional properties that can be provided through `props`. These
+  are the supported properties:
+
+  - `SDL_PROP_GPU_TRANSFERBUFFER_CREATE_NAME_STRING`: a name that can be
+  displayed in debugging tools.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_UploadToGPUBuffer
+  sa: SDL_DownloadFromGPUBuffer
+  sa: SDL_UploadToGPUTexture
+  sa: SDL_DownloadFromGPUTexture
+  sa: SDL_ReleaseGPUTransferBuffer
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1404)
 
   Source: [SDL_gpu.h:2904](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2904) · [SDL_gpu.h:2931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2931)
@@ -103,6 +166,15 @@ Triangle:
   image\gpu\sdl\ReleaseGPUBuffer(input_device input_buffer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must not reference the buffer after calling this function.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1567)
 
   Source: [SDL_gpu.h:3081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3081) · [SDL_gpu.h:3091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3091)
@@ -120,6 +192,15 @@ Triangle:
   ```lm2
   image\gpu\sdl\ReleaseGPUTransferBuffer(input_device input_transfer_buffer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must not reference the transfer buffer after calling this function.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:1582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-1582)
 
@@ -469,6 +550,19 @@ Triangle:
   image\gpu\sdl\MapGPUTransferBuffer(input_device input_transfer_buffer input_cycle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must unmap the transfer buffer before encoding upload commands. The
+  memory is owned by the graphics driver - do NOT call SDL_free() on the
+  returned pointer.
+
+  TransferBuffer Data
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2764)
 
   Source: [SDL_gpu.c:2762](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/gpu/SDL_gpu.c#L2762) · [SDL_gpu.h:3865](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3865)
@@ -486,6 +580,13 @@ Triangle:
   ```lm2
   image\gpu\sdl\UnmapGPUTransferBuffer(input_device input_transfer_buffer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:2782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2782)
 
@@ -759,6 +860,16 @@ Triangle:
   image\gpu\sdl\CopyGPUBufferToBuffer(input_copy_pass input_source input_destination input_size input_cycle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This copy occurs on the GPU timeline. You may assume the copy has finished
+  in subsequent commands.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2954)
 
   Source: [SDL_gpu.h:3989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3989) · [SDL_gpu.h:4004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4004)
@@ -777,6 +888,16 @@ Triangle:
   image\gpu\sdl\DownloadFromGPUBuffer(input_copy_pass input_source input_destination)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This data is not guaranteed to be copied until the command buffer fence is
+  signaled.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:3030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3030)
 
   Source: [SDL_gpu.h:4029](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4029) · [SDL_gpu.h:4041](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4041)
@@ -794,6 +915,16 @@ Triangle:
   ```lm2
   image\gpu\sdl\UploadToGPUBuffer(input_copy_pass input_source input_destination input_cycle)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The upload occurs on the GPU timeline. You may assume that the upload has
+  finished in subsequent commands.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:2865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2865)
 
@@ -1318,6 +1449,21 @@ Triangle:
   image\gpu\sdl\BindGPUComputeStorageBuffers(input_compute_pass input_first_slot input_storage_buffers input_num_bindings)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These buffers must have been created with
+  SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_READ.
+
+  Be sure your shader is set up according to the requirements documented in
+  SDL_CreateGPUComputePipeline().
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUComputePipeline
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2653)
 
   Source: [SDL_gpu.h:3777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3777) · [SDL_gpu.h:3795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3795)
@@ -1335,6 +1481,21 @@ Triangle:
   ```lm2
   image\gpu\sdl\BindGPUFragmentStorageBuffers(input_render_pass input_first_slot input_storage_buffers input_num_bindings)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These buffers must have been created with
+  SDL_GPU_BUFFERUSAGE_GRAPHICS_STORAGE_READ.
+
+  Be sure your shader is set up according to the requirements documented in
+  SDL_CreateGPUShader().
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUShader
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2289)
 
@@ -1354,6 +1515,13 @@ Triangle:
   image\gpu\sdl\BindGPUIndexBuffer(input_render_pass input_binding input_index_element_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2060)
 
   Source: [SDL_gpu.h:3373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3373) · [SDL_gpu.h:3384](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3384)
@@ -1372,6 +1540,13 @@ Triangle:
   image\gpu\sdl\BindGPUVertexBuffers(input_render_pass input_first_slot input_bindings input_num_bindings)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2030)
 
   Source: [SDL_gpu.h:3355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3355) · [SDL_gpu.h:3367](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L3367)
@@ -1389,6 +1564,21 @@ Triangle:
   ```lm2
   image\gpu\sdl\BindGPUVertexStorageBuffers(input_render_pass input_first_slot input_storage_buffers input_num_bindings)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These buffers must have been created with
+  SDL_GPU_BUFFERUSAGE_GRAPHICS_STORAGE_READ.
+
+  Be sure your shader is set up according to the requirements documented in
+  SDL_CreateGPUShader().
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUShader
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:2170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-2170)
 

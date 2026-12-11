@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_87cafad4034d4a0a"></a>
 ## `mpf_abs`
 
+sign operators
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -49,20 +51,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int mpf_abs ( mp_float * a , mp_float * b )
 ```
-
-sign operators
-
-LibTomFloat, multiple-precision floating-point library
-
-LibTomFloat is a library that provides multiple-precision
-floating-point artihmetic as well as trigonometric functionality.
-
-This library requires the public domain LibTomMath to be installed.
-
-This library is free for all purposes without any express
-gurantee it works
-
-Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
@@ -84,6 +72,23 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+LibTomFloat, multiple-precision floating-point library
+
+LibTomFloat is a library that provides multiple-precision
+floating-point artihmetic as well as trigonometric functionality.
+
+This library requires the public domain LibTomMath to be installed.
+
+This library is free for all purposes without any express
+gurantee it works
+
+Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+</details>
+
 **C implementation:** [mpf_abs.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_abs.c&lang=en#line-15)
 
 Source: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_abs.c#L1) · [tomfloat.h:62](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L62) · [tomfloat.h:63](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L63)
@@ -93,6 +98,8 @@ Source: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 <a id="method-capi_688b08b1817f98c5"></a>
 ## `mpf_acos`
+
+b = acos(a)
 
 ### Arguments
 
@@ -107,7 +114,16 @@ Source: [mpf_abs.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 int mpf_acos ( mp_float * a , mp_float * b )
 ```
 
-b = acos(a)
+**Native result:** `int`.
+
+**Call shape [`mpf_acos`](../number.lm2#L18109):**
+
+```lm2
+number\real\libtomfloat\mpf_acos(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -121,13 +137,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_acos`](../number.lm2#L18109):**
-
-```lm2
-number\real\libtomfloat\mpf_acos(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_acos.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_acos.c&lang=en#line-15)
 
@@ -138,6 +148,8 @@ Source: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_ffcea5ccf6129986"></a>
 ## `mpf_add`
+
+c = a + b
 
 ### Arguments
 
@@ -153,7 +165,16 @@ Source: [mpf_acos.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 int mpf_add ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-c = a + b
+**Native result:** `int`.
+
+**Call shape [`mpf_add`](../number.lm2#L18246):**
+
+```lm2
+number\real\libtomfloat\mpf_add(input_a input_b input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -167,13 +188,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_add`](../number.lm2#L18246):**
-
-```lm2
-number\real\libtomfloat\mpf_add(input_a input_b input_c)
-```
+</details>
 
 **C implementation:** [mpf_add.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add.c&lang=en#line-15)
 
@@ -184,6 +199,8 @@ Source: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 <a id="method-capi_f44fa6912feb2c9e"></a>
 ## `mpf_add_d`
+
+c = a + b
 
 ### Arguments
 
@@ -199,7 +216,16 @@ Source: [mpf_add.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 int mpf_add_d ( mp_float * a , long b , mp_float * c )
 ```
 
-c = a + b
+**Native result:** `int`.
+
+**Call shape [`mpf_add_d`](../number.lm2#L17942):**
+
+```lm2
+number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -213,13 +239,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_add_d`](../number.lm2#L17942):**
-
-```lm2
-number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
-```
+</details>
 
 **C implementation:** [mpf_add_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_add_d.c&lang=en#line-15)
 
@@ -230,6 +250,8 @@ Source: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 <a id="method-capi_e70f465842658115"></a>
 ## `mpf_asin`
+
+b = asin(a)
 
 ### Arguments
 
@@ -244,7 +266,16 @@ Source: [mpf_add_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 int mpf_asin ( mp_float * a , mp_float * b )
 ```
 
-b = asin(a)
+**Native result:** `int`.
+
+**Call shape [`mpf_asin`](../number.lm2#L18116):**
+
+```lm2
+number\real\libtomfloat\mpf_asin(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -258,13 +289,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_asin`](../number.lm2#L18116):**
-
-```lm2
-number\real\libtomfloat\mpf_asin(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_asin.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_asin.c&lang=en#line-15)
 
@@ -275,6 +300,8 @@ Source: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_fc987d7507330bc2"></a>
 ## `mpf_atan`
+
+b = atan(a)
 
 ### Arguments
 
@@ -289,10 +316,6 @@ Source: [mpf_asin.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 int mpf_atan ( mp_float * a , mp_float * b )
 ```
 
-b = atan(a)
-
-y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
-
 **Native result:** `int`.
 
 **Call shape [`mpf_atan`](../number.lm2#L18123):**
@@ -300,6 +323,13 @@ y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
 ```lm2
 number\real\libtomfloat\mpf_atan(input_a input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+y = y - (tan(y) - x)/(tan(y+0.1)-tan(x))
+
+</details>
 
 **C implementation:** [mpf_atan.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_atan.c&lang=en#line-17)
 
@@ -311,6 +341,8 @@ Source: [mpf_atan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 <a id="method-capi_20240fc501ba4d4f"></a>
 ## `mpf_clear`
 
+LibTomFloat, multiple-precision floating-point library
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -321,7 +353,16 @@ Source: [mpf_atan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 void mpf_clear ( mp_float * a )
 ```
 
-LibTomFloat, multiple-precision floating-point library
+**Native result:** `void`.
+
+**Call shape [`mpf_clear`](../number.lm2#L18090):**
+
+```lm2
+number\real\libtomfloat\mpf_clear(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat is a library that provides multiple-precision
 floating-point artihmetic as well as trigonometric functionality.
@@ -333,13 +374,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `void`.
-
-**Call shape [`mpf_clear`](../number.lm2#L18090):**
-
-```lm2
-number\real\libtomfloat\mpf_clear(input_a)
-```
+</details>
 
 **C implementation:** [mpf_clear.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_clear.c&lang=en#line-15)
 
@@ -378,6 +413,8 @@ Source: [tomfloat.h:30](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 <a id="method-capi_48095c3c0ba9665c"></a>
 ## `mpf_cmp`
 
+compares
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -391,7 +428,16 @@ Source: [tomfloat.h:30](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 int mpf_cmp ( mp_float * a , mp_float * b )
 ```
 
-compares
+**Native result:** `int`.
+
+**Call shape [`mpf_cmp`](../number.lm2#L18130):**
+
+```lm2
+number\real\libtomfloat\mpf_cmp(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -405,13 +451,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_cmp`](../number.lm2#L18130):**
-
-```lm2
-number\real\libtomfloat\mpf_cmp(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_cmp.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp.c&lang=en#line-15)
 
@@ -422,6 +462,8 @@ Source: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 <a id="method-capi_2f9408b56a46ad38"></a>
 ## `mpf_cmp_d`
+
+LibTomFloat, multiple-precision floating-point library
 
 ### Arguments
 
@@ -437,7 +479,16 @@ Source: [mpf_cmp.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 int mpf_cmp_d ( mp_float * a , long b , int * res )
 ```
 
-LibTomFloat, multiple-precision floating-point library
+**Native result:** `int`.
+
+**Call shape [`mpf_cmp_d`](../number.lm2#L17927):**
+
+```lm2
+number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat is a library that provides multiple-precision
 floating-point artihmetic as well as trigonometric functionality.
@@ -449,13 +500,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_cmp_d`](../number.lm2#L17927):**
-
-```lm2
-number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
-```
+</details>
 
 **C implementation:** [mpf_cmp_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cmp_d.c&lang=en#line-15)
 
@@ -466,6 +511,8 @@ Source: [mpf_cmp_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 <a id="method-capi_f730f5dac6fc7c4d"></a>
 ## `mpf_const_0`
+
+constants
 
 ### Arguments
 
@@ -478,10 +525,6 @@ Source: [mpf_cmp_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 ```c
 int mpf_const_0 ( mp_float * a )
 ```
-
-constants
-
-zero defined as 0 * 2^1
 
 **Native result:** `int`.
 
@@ -503,6 +546,13 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+zero defined as 0 * 2^1
+
+</details>
+
 **C implementation:** [mpf_const_0.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_0.c&lang=en#line-16)
 
 Source: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_const_0.c#L15) · [tomfloat.h:42](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L42) · [tomfloat.h:43](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L43)
@@ -512,6 +562,8 @@ Source: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 
 <a id="method-capi_98ca656df55090da"></a>
 ## `mpf_const_1pi`
+
+1/Pi
 
 ### Arguments
 
@@ -525,7 +577,16 @@ Source: [mpf_const_0.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 int mpf_const_1pi ( mp_float * a )
 ```
 
-1/Pi
+**Native result:** `int`.
+
+**Call shape [`mpf_const_1pi`](../number.lm2#L18003):**
+
+```lm2
+number\real\libtomfloat\mpf_const_1pi(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -539,13 +600,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_1pi`](../number.lm2#L18003):**
-
-```lm2
-number\real\libtomfloat\mpf_const_1pi(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_1pi.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1pi.c&lang=en#line-15)
 
@@ -556,6 +611,8 @@ Source: [mpf_const_1pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 <a id="method-capi_7b0ed449f1d4ffcc"></a>
 ## `mpf_const_1r2`
+
+1/sqrt(2)
 
 ### Arguments
 
@@ -569,7 +626,16 @@ Source: [mpf_const_1pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 int mpf_const_1r2 ( mp_float * a )
 ```
 
-1/sqrt(2)
+**Native result:** `int`.
+
+**Call shape [`mpf_const_1r2`](../number.lm2#L18009):**
+
+```lm2
+number\real\libtomfloat\mpf_const_1r2(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -583,13 +649,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_1r2`](../number.lm2#L18009):**
-
-```lm2
-number\real\libtomfloat\mpf_const_1r2(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_1r2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_1r2.c&lang=en#line-15)
 
@@ -600,6 +660,8 @@ Source: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 <a id="method-capi_7aa952d7cb6ac57f"></a>
 ## `mpf_const_2pi`
+
+2/Pi
 
 ### Arguments
 
@@ -613,7 +675,16 @@ Source: [mpf_const_1r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 int mpf_const_2pi ( mp_float * a )
 ```
 
-2/Pi
+**Native result:** `int`.
+
+**Call shape [`mpf_const_2pi`](../number.lm2#L18015):**
+
+```lm2
+number\real\libtomfloat\mpf_const_2pi(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -627,13 +698,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_2pi`](../number.lm2#L18015):**
-
-```lm2
-number\real\libtomfloat\mpf_const_2pi(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_2pi.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2pi.c&lang=en#line-15)
 
@@ -644,6 +709,8 @@ Source: [mpf_const_2pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 <a id="method-capi_c333f3df8b97b454"></a>
 ## `mpf_const_2rpi`
+
+2/sqrt(Pi)
 
 ### Arguments
 
@@ -657,7 +724,16 @@ Source: [mpf_const_2pi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 int mpf_const_2rpi ( mp_float * a )
 ```
 
-2/sqrt(Pi)
+**Native result:** `int`.
+
+**Call shape [`mpf_const_2rpi`](../number.lm2#L18021):**
+
+```lm2
+number\real\libtomfloat\mpf_const_2rpi(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -671,13 +747,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_2rpi`](../number.lm2#L18021):**
-
-```lm2
-number\real\libtomfloat\mpf_const_2rpi(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_2rpi.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_2rpi.c&lang=en#line-15)
 
@@ -688,6 +758,8 @@ Source: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 <a id="method-capi_18a254230cc03683"></a>
 ## `mpf_const_d`
+
+valid d
 
 ### Arguments
 
@@ -702,7 +774,16 @@ Source: [mpf_const_2rpi.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 int mpf_const_d ( mp_float * a , long d )
 ```
 
-valid d
+**Native result:** `int`.
+
+**Call shape [`mpf_const_d`](../number.lm2#L17912):**
+
+```lm2
+number\real\libtomfloat\mpf_const_d(input_a input_d)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -716,13 +797,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_d`](../number.lm2#L17912):**
-
-```lm2
-number\real\libtomfloat\mpf_const_d(input_a input_d)
-```
+</details>
 
 **C implementation:** [mpf_const_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_d.c&lang=en#line-15)
 
@@ -733,6 +808,8 @@ Source: [mpf_const_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe
 
 <a id="method-capi_a9c26559e130ddba"></a>
 ## `mpf_const_e`
+
+math constants as they appear in math.h
 
 ### Arguments
 
@@ -746,7 +823,16 @@ Source: [mpf_const_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe
 int mpf_const_e ( mp_float * a )
 ```
 
-math constants as they appear in math.h
+**Native result:** `int`.
+
+**Call shape [`mpf_const_e`](../number.lm2#L18027):**
+
+```lm2
+number\real\libtomfloat\mpf_const_e(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -760,13 +846,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_e`](../number.lm2#L18027):**
-
-```lm2
-number\real\libtomfloat\mpf_const_e(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_e.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_e.c&lang=en#line-15)
 
@@ -777,6 +857,8 @@ Source: [mpf_const_e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe
 
 <a id="method-capi_d4cf5f51443d88f1"></a>
 ## `mpf_const_l10e`
+
+log_10 e
 
 ### Arguments
 
@@ -790,7 +872,16 @@ Source: [mpf_const_e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe
 int mpf_const_l10e ( mp_float * a )
 ```
 
-log_10 e
+**Native result:** `int`.
+
+**Call shape [`mpf_const_l10e`](../number.lm2#L18033):**
+
+```lm2
+number\real\libtomfloat\mpf_const_l10e(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -804,13 +895,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_l10e`](../number.lm2#L18033):**
-
-```lm2
-number\real\libtomfloat\mpf_const_l10e(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_l10e.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l10e.c&lang=en#line-15)
 
@@ -821,6 +906,8 @@ Source: [mpf_const_l10e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 <a id="method-capi_02d37ba18de7d7bc"></a>
 ## `mpf_const_l2e`
+
+log_2 e
 
 ### Arguments
 
@@ -834,7 +921,16 @@ Source: [mpf_const_l10e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 int mpf_const_l2e ( mp_float * a )
 ```
 
-log_2 e
+**Native result:** `int`.
+
+**Call shape [`mpf_const_l2e`](../number.lm2#L18039):**
+
+```lm2
+number\real\libtomfloat\mpf_const_l2e(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -848,13 +944,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_l2e`](../number.lm2#L18039):**
-
-```lm2
-number\real\libtomfloat\mpf_const_l2e(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_l2e.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_l2e.c&lang=en#line-15)
 
@@ -865,6 +955,8 @@ Source: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 <a id="method-capi_007bc709b0f5f8a4"></a>
 ## `mpf_const_le2`
+
+log_e 2
 
 ### Arguments
 
@@ -878,7 +970,16 @@ Source: [mpf_const_l2e.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 int mpf_const_le2 ( mp_float * a )
 ```
 
-log_e 2
+**Native result:** `int`.
+
+**Call shape [`mpf_const_le2`](../number.lm2#L18045):**
+
+```lm2
+number\real\libtomfloat\mpf_const_le2(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -892,13 +993,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_le2`](../number.lm2#L18045):**
-
-```lm2
-number\real\libtomfloat\mpf_const_le2(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_le2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_le2.c&lang=en#line-15)
 
@@ -909,6 +1004,8 @@ Source: [mpf_const_le2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 <a id="method-capi_3fbe6e72764f71ef"></a>
 ## `mpf_const_ln_d`
+
+a = ln(b)
 
 ### Arguments
 
@@ -923,7 +1020,16 @@ Source: [mpf_const_le2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 int mpf_const_ln_d ( mp_float * a , long b )
 ```
 
-a = ln(b)
+**Native result:** `int`.
+
+**Call shape [`mpf_const_ln_d`](../number.lm2#L17893):**
+
+```lm2
+number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -937,13 +1043,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_ln_d`](../number.lm2#L17893):**
-
-```lm2
-number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_const_ln_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_ln_d.c&lang=en#line-15)
 
@@ -954,6 +1054,8 @@ Source: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 <a id="method-capi_84bae14db7413476"></a>
 ## `mpf_const_pi`
+
+Pi
 
 ### Arguments
 
@@ -967,10 +1069,6 @@ Source: [mpf_const_ln_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 int mpf_const_pi ( mp_float * a )
 ```
 
-Pi
-
-Pi = 4arctan(1)
-
 **Native result:** `int`.
 
 **Call shape [`mpf_const_pi`](../number.lm2#L18051):**
@@ -978,6 +1076,13 @@ Pi = 4arctan(1)
 ```lm2
 number\real\libtomfloat\mpf_const_pi(input_a)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Pi = 4arctan(1)
+
+</details>
 
 **C implementation:** [mpf_const_pi.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi.c&lang=en#line-17)
 
@@ -988,6 +1093,8 @@ Source: [mpf_const_pi.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 <a id="method-capi_e8c0c280fa256be8"></a>
 ## `mpf_const_pi2`
+
+Pi/2
 
 ### Arguments
 
@@ -1001,7 +1108,16 @@ Source: [mpf_const_pi.c:16](https://github.com/libtom/libtomfloat/blob/e7812b59b
 int mpf_const_pi2 ( mp_float * a )
 ```
 
-Pi/2
+**Native result:** `int`.
+
+**Call shape [`mpf_const_pi2`](../number.lm2#L18057):**
+
+```lm2
+number\real\libtomfloat\mpf_const_pi2(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1015,13 +1131,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_pi2`](../number.lm2#L18057):**
-
-```lm2
-number\real\libtomfloat\mpf_const_pi2(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_pi2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi2.c&lang=en#line-15)
 
@@ -1032,6 +1142,8 @@ Source: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 <a id="method-capi_375b1c9ba8112b5c"></a>
 ## `mpf_const_pi4`
+
+Pi/4
 
 ### Arguments
 
@@ -1045,7 +1157,16 @@ Source: [mpf_const_pi2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 int mpf_const_pi4 ( mp_float * a )
 ```
 
-Pi/4
+**Native result:** `int`.
+
+**Call shape [`mpf_const_pi4`](../number.lm2#L18063):**
+
+```lm2
+number\real\libtomfloat\mpf_const_pi4(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1059,13 +1180,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_pi4`](../number.lm2#L18063):**
-
-```lm2
-number\real\libtomfloat\mpf_const_pi4(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_pi4.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_pi4.c&lang=en#line-15)
 
@@ -1076,6 +1191,8 @@ Source: [mpf_const_pi4.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 <a id="method-capi_8a841622c7c8fd55"></a>
 ## `mpf_const_r2`
+
+sqrt(2)
 
 ### Arguments
 
@@ -1089,7 +1206,16 @@ Source: [mpf_const_pi4.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 int mpf_const_r2 ( mp_float * a )
 ```
 
-sqrt(2)
+**Native result:** `int`.
+
+**Call shape [`mpf_const_r2`](../number.lm2#L18069):**
+
+```lm2
+number\real\libtomfloat\mpf_const_r2(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1103,13 +1229,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_r2`](../number.lm2#L18069):**
-
-```lm2
-number\real\libtomfloat\mpf_const_r2(input_a)
-```
+</details>
 
 **C implementation:** [mpf_const_r2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_r2.c&lang=en#line-15)
 
@@ -1120,6 +1240,8 @@ Source: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 
 <a id="method-capi_fc0c8b3f89779159"></a>
 ## `mpf_const_sqrt_d`
+
+a = sqrt(b);
 
 ### Arguments
 
@@ -1134,7 +1256,16 @@ Source: [mpf_const_r2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 int mpf_const_sqrt_d ( mp_float * a , long b )
 ```
 
-a = sqrt(b);
+**Native result:** `int`.
+
+**Call shape [`mpf_const_sqrt_d`](../number.lm2#L17900):**
+
+```lm2
+number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1148,13 +1279,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_const_sqrt_d`](../number.lm2#L17900):**
-
-```lm2
-number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_const_sqrt_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_const_sqrt_d.c&lang=en#line-15)
 
@@ -1165,6 +1290,8 @@ Source: [mpf_const_sqrt_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b
 
 <a id="method-capi_2f421e9a36dd92d9"></a>
 ## `mpf_copy`
+
+LibTomFloat, multiple-precision floating-point library
 
 ### Arguments
 
@@ -1179,7 +1306,16 @@ Source: [mpf_const_sqrt_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b
 int mpf_copy ( mp_float * src , mp_float * dest )
 ```
 
-LibTomFloat, multiple-precision floating-point library
+**Native result:** `int`.
+
+**Call shape [`mpf_copy`](../number.lm2#L18290):**
+
+```lm2
+number\real\libtomfloat\mpf_copy(input_src input_dest)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat is a library that provides multiple-precision
 floating-point artihmetic as well as trigonometric functionality.
@@ -1191,13 +1327,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_copy`](../number.lm2#L18290):**
-
-```lm2
-number\real\libtomfloat\mpf_copy(input_src input_dest)
-```
+</details>
 
 **C implementation:** [mpf_copy.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_copy.c&lang=en#line-15)
 
@@ -1208,6 +1338,8 @@ Source: [mpf_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_d5aa6643b3cc0f87"></a>
 ## `mpf_cos`
+
+Trig
 
 ### Arguments
 
@@ -1221,10 +1353,6 @@ Source: [mpf_copy.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 ```c
 int mpf_cos ( mp_float * a , mp_float * b )
 ```
-
-Trig
-
-using cos x == \sum_{n=0}^{\infty} ((-1)^n/(2n)!) * x^2n
 
 **Native result:** `int`.
 
@@ -1246,6 +1374,13 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+using cos x == \sum_{n=0}^{\infty} ((-1)^n/(2n)!) * x^2n
+
+</details>
+
 **C implementation:** [mpf_cos.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_cos.c&lang=en#line-16)
 
 Source: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_cos.c#L15) · [tomfloat.h:93](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L93) · [tomfloat.h:94](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L94)
@@ -1255,6 +1390,8 @@ Source: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_03ccb17d61954630"></a>
 ## `mpf_div`
+
+c = a / b
 
 ### Arguments
 
@@ -1270,7 +1407,16 @@ Source: [mpf_cos.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 int mpf_div ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-c = a / b
+**Native result:** `int`.
+
+**Call shape [`mpf_div`](../number.lm2#L18254):**
+
+```lm2
+number\real\libtomfloat\mpf_div(input_a input_b input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1284,13 +1430,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_div`](../number.lm2#L18254):**
-
-```lm2
-number\real\libtomfloat\mpf_div(input_a input_b input_c)
-```
+</details>
 
 **C implementation:** [mpf_div.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div.c&lang=en#line-15)
 
@@ -1301,6 +1441,8 @@ Source: [mpf_div.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 <a id="method-capi_0aa63fe908b6a181"></a>
 ## `mpf_div_2`
+
+b = a/2
 
 ### Arguments
 
@@ -1315,7 +1457,16 @@ Source: [mpf_div.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 int mpf_div_2 ( mp_float * a , mp_float * b )
 ```
 
-b = a/2
+**Native result:** `int`.
+
+**Call shape [`mpf_div_2`](../number.lm2#L18144):**
+
+```lm2
+number\real\libtomfloat\mpf_div_2(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1329,13 +1480,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_div_2`](../number.lm2#L18144):**
-
-```lm2
-number\real\libtomfloat\mpf_div_2(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_div_2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_2.c&lang=en#line-15)
 
@@ -1346,6 +1491,8 @@ Source: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 <a id="method-capi_2744afd3163b7aa4"></a>
 ## `mpf_div_d`
+
+c = a / b
 
 ### Arguments
 
@@ -1361,7 +1508,16 @@ Source: [mpf_div_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 int mpf_div_d ( mp_float * a , long b , mp_float * c )
 ```
 
-c = a / b
+**Native result:** `int`.
+
+**Call shape [`mpf_div_d`](../number.lm2#L17950):**
+
+```lm2
+number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1375,13 +1531,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_div_d`](../number.lm2#L17950):**
-
-```lm2
-number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
-```
+</details>
 
 **C implementation:** [mpf_div_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_div_d.c&lang=en#line-15)
 
@@ -1392,6 +1542,8 @@ Source: [mpf_div_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 <a id="method-capi_8c46b35b56ad2f9b"></a>
 ## `mpf_exch`
+
+LibTomFloat, multiple-precision floating-point library
 
 ### Arguments
 
@@ -1404,7 +1556,16 @@ Source: [mpf_div_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 void mpf_exch ( mp_float * a , mp_float * b )
 ```
 
-LibTomFloat, multiple-precision floating-point library
+**Native result:** `void`.
+
+**Call shape [`mpf_exch`](../number.lm2#L18232):**
+
+```lm2
+number\real\libtomfloat\mpf_exch(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat is a library that provides multiple-precision
 floating-point artihmetic as well as trigonometric functionality.
@@ -1416,13 +1577,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `void`.
-
-**Call shape [`mpf_exch`](../number.lm2#L18232):**
-
-```lm2
-number\real\libtomfloat\mpf_exch(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_exch.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exch.c&lang=en#line-15)
 
@@ -1433,6 +1588,8 @@ Source: [mpf_exch.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_8cd3d17e7e95bc52"></a>
 ## `mpf_exp`
+
+Algebra
 
 ### Arguments
 
@@ -1447,10 +1604,6 @@ Source: [mpf_exch.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 int mpf_exp ( mp_float * a , mp_float * b )
 ```
 
-Algebra
-
-compute b = e^a using e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
-
 **Native result:** `int`.
 
 **Call shape [`mpf_exp`](../number.lm2#L18151):**
@@ -1458,6 +1611,13 @@ compute b = e^a using e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
 ```lm2
 number\real\libtomfloat\mpf_exp(input_a input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+compute b = e^a using e^x == \sum_{n=0}^{\infty} {1 \over n!}x^n
+
+</details>
 
 **C implementation:** [mpf_exp.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_exp.c&lang=en#line-17)
 
@@ -1495,6 +1655,8 @@ Source: [tomfloat.h:103](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1
 <a id="method-capi_8e03711a1c8704c5"></a>
 ## `mpf_init`
 
+initializers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1508,7 +1670,16 @@ Source: [tomfloat.h:103](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1
 int mpf_init ( mp_float * a , long radix )
 ```
 
-initializers
+**Native result:** `int`.
+
+**Call shape [`mpf_init`](../number.lm2#L17874):**
+
+```lm2
+number\real\libtomfloat\mpf_init(input_a input_radix)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1522,13 +1693,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_init`](../number.lm2#L17874):**
-
-```lm2
-number\real\libtomfloat\mpf_init(input_a input_radix)
-```
+</details>
 
 **C implementation:** [mpf_init.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init.c&lang=en#line-15)
 
@@ -1539,6 +1704,8 @@ Source: [mpf_init.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_7311b870ffdbb78e"></a>
 ## `mpf_init_copy`
+
+LibTomFloat, multiple-precision floating-point library
 
 ### Arguments
 
@@ -1553,7 +1720,16 @@ Source: [mpf_init.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 int mpf_init_copy ( mp_float * a , mp_float * b )
 ```
 
-LibTomFloat, multiple-precision floating-point library
+**Native result:** `int`.
+
+**Call shape [`mpf_init_copy`](../number.lm2#L18158):**
+
+```lm2
+number\real\libtomfloat\mpf_init_copy(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat is a library that provides multiple-precision
 floating-point artihmetic as well as trigonometric functionality.
@@ -1565,13 +1741,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_init_copy`](../number.lm2#L18158):**
-
-```lm2
-number\real\libtomfloat\mpf_init_copy(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_init_copy.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_init_copy.c&lang=en#line-15)
 
@@ -1613,6 +1783,8 @@ Source: [tomfloat.h:29](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 <a id="method-capi_19dc811c7ef17da6"></a>
 ## `mpf_inv`
 
+b = 1/a
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1626,10 +1798,6 @@ Source: [tomfloat.h:29](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 int mpf_inv ( mp_float * a , mp_float * b )
 ```
 
-b = 1/a
-
-compute 1/x by (1/sqrt(x))^2
-
 **Native result:** `int`.
 
 **Call shape [`mpf_inv`](../number.lm2#L18165):**
@@ -1637,6 +1805,13 @@ compute 1/x by (1/sqrt(x))^2
 ```lm2
 number\real\libtomfloat\mpf_inv(input_a input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+compute 1/x by (1/sqrt(x))^2
+
+</details>
 
 **C implementation:** [mpf_inv.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_inv.c&lang=en#line-16)
 
@@ -1647,6 +1822,8 @@ Source: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_afce5d2174c7764a"></a>
 ## `mpf_invsqrt`
+
+b = 1/sqrt(a)
 
 ### Arguments
 
@@ -1661,10 +1838,6 @@ Source: [mpf_inv.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 int mpf_invsqrt ( mp_float * a , mp_float * b )
 ```
 
-b = 1/sqrt(a)
-
-using newtons method we have 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
-
 **Native result:** `int`.
 
 **Call shape [`mpf_invsqrt`](../number.lm2#L18172):**
@@ -1672,6 +1845,13 @@ using newtons method we have 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
 ```lm2
 number\real\libtomfloat\mpf_invsqrt(input_a input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+using newtons method we have 1/sqrt(x) = Y_{n+1} = y_n * ((3 - xy^2_n)/2)
+
+</details>
 
 **C implementation:** [mpf_invsqrt.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_invsqrt.c&lang=en#line-16)
 
@@ -1682,6 +1862,8 @@ Source: [mpf_invsqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 
 <a id="method-capi_582d2cacdc5ad7c3"></a>
 ## `mpf_iterations`
+
+LibTomFloat, multiple-precision floating-point library
 
 ### Arguments
 
@@ -1695,7 +1877,16 @@ Source: [mpf_invsqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bb
 int mpf_iterations ( mp_float * a )
 ```
 
-LibTomFloat, multiple-precision floating-point library
+**Native result:** `int`.
+
+**Call shape [`mpf_iterations`](../number.lm2#L18075):**
+
+```lm2
+number\real\libtomfloat\mpf_iterations(input_a)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat is a library that provides multiple-precision
 floating-point artihmetic as well as trigonometric functionality.
@@ -1707,13 +1898,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_iterations`](../number.lm2#L18075):**
-
-```lm2
-number\real\libtomfloat\mpf_iterations(input_a)
-```
+</details>
 
 **C implementation:** [mpf_iterations.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_iterations.c&lang=en#line-15)
 
@@ -1724,6 +1909,8 @@ Source: [mpf_iterations.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 
 <a id="method-capi_69c7250e3bd01b34"></a>
 ## `mpf_ln`
+
+b = ln a
 
 ### Arguments
 
@@ -1737,12 +1924,6 @@ Source: [mpf_iterations.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59
 ```c
 int mpf_ln ( mp_float * a , mp_float * b )
 ```
-
-b = ln a
-
-Using the newton approximation y1 = y - (e^y - x)/e^y
-
-Which converges quickly and we can reuse e^y so we only calc it once per loop
 
 **Native result:** `int`.
 
@@ -1764,6 +1945,15 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Using the newton approximation y1 = y - (e^y - x)/e^y
+
+Which converges quickly and we can reuse e^y so we only calc it once per loop
+
+</details>
+
 **C implementation:** [mpf_ln.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_ln.c&lang=en#line-22)
 
 Source: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_ln.c#L15) · [tomfloat.h:88](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L88)
@@ -1773,6 +1963,8 @@ Source: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 <a id="method-capi_2186c8ebda070eb5"></a>
 ## `mpf_mul`
+
+c = a * b
 
 ### Arguments
 
@@ -1788,7 +1980,16 @@ Source: [mpf_ln.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 int mpf_mul ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-c = a * b
+**Native result:** `int`.
+
+**Call shape [`mpf_mul`](../number.lm2#L18262):**
+
+```lm2
+number\real\libtomfloat\mpf_mul(input_a input_b input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1802,13 +2003,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_mul`](../number.lm2#L18262):**
-
-```lm2
-number\real\libtomfloat\mpf_mul(input_a input_b input_c)
-```
+</details>
 
 **C implementation:** [mpf_mul.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul.c&lang=en#line-15)
 
@@ -1819,6 +2014,8 @@ Source: [mpf_mul.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 <a id="method-capi_e6f12c286aebde9a"></a>
 ## `mpf_mul_2`
+
+basic math
 
 ### Arguments
 
@@ -1833,7 +2030,16 @@ Source: [mpf_mul.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 int mpf_mul_2 ( mp_float * a , mp_float * b )
 ```
 
-basic math
+**Native result:** `int`.
+
+**Call shape [`mpf_mul_2`](../number.lm2#L18186):**
+
+```lm2
+number\real\libtomfloat\mpf_mul_2(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1847,13 +2053,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_mul_2`](../number.lm2#L18186):**
-
-```lm2
-number\real\libtomfloat\mpf_mul_2(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_mul_2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_2.c&lang=en#line-15)
 
@@ -1864,6 +2064,8 @@ Source: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 <a id="method-capi_e6c67d24cd0d5706"></a>
 ## `mpf_mul_d`
+
+c = a * b
 
 ### Arguments
 
@@ -1879,7 +2081,16 @@ Source: [mpf_mul_2.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 int mpf_mul_d ( mp_float * a , long b , mp_float * c )
 ```
 
-c = a * b
+**Native result:** `int`.
+
+**Call shape [`mpf_mul_d`](../number.lm2#L17958):**
+
+```lm2
+number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1893,13 +2104,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_mul_d`](../number.lm2#L17958):**
-
-```lm2
-number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
-```
+</details>
 
 **C implementation:** [mpf_mul_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_mul_d.c&lang=en#line-15)
 
@@ -1910,6 +2115,8 @@ Source: [mpf_mul_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 <a id="method-capi_9df98605170586f7"></a>
 ## `mpf_neg`
+
+negation
 
 ### Arguments
 
@@ -1924,7 +2131,16 @@ Source: [mpf_mul_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 int mpf_neg ( mp_float * a , mp_float * b )
 ```
 
-negation
+**Native result:** `int`.
+
+**Call shape [`mpf_neg`](../number.lm2#L18193):**
+
+```lm2
+number\real\libtomfloat\mpf_neg(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -1938,13 +2154,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_neg`](../number.lm2#L18193):**
-
-```lm2
-number\real\libtomfloat\mpf_neg(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_neg.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_neg.c&lang=en#line-15)
 
@@ -1955,6 +2165,8 @@ Source: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 <a id="method-capi_84d532432567cdf5"></a>
 ## `mpf_normalize`
+
+maintainers/misc
 
 ### Arguments
 
@@ -1967,20 +2179,6 @@ Source: [mpf_neg.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 ```c
 int mpf_normalize ( mp_float * a )
 ```
-
-maintainers/misc
-
-LibTomFloat, multiple-precision floating-point library
-
-LibTomFloat is a library that provides multiple-precision
-floating-point artihmetic as well as trigonometric functionality.
-
-This library requires the public domain LibTomMath to be installed.
-
-This library is free for all purposes without any express
-gurantee it works
-
-Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
 **Native result:** `int`.
 
@@ -2002,6 +2200,23 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+LibTomFloat, multiple-precision floating-point library
+
+LibTomFloat is a library that provides multiple-precision
+floating-point artihmetic as well as trigonometric functionality.
+
+This library requires the public domain LibTomMath to be installed.
+
+This library is free for all purposes without any express
+gurantee it works
+
+Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
+
+</details>
+
 **C implementation:** [mpf_normalize.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize.c&lang=en#line-15)
 
 Source: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/mpf_normalize.c#L1) · [tomfloat.h:37](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L37) · [tomfloat.h:38](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10030f27e721c295535278dd09335/tomfloat.h#L38)
@@ -2011,6 +2226,8 @@ Source: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 
 <a id="method-capi_936f2bedaf895c87"></a>
 ## `mpf_normalize_to`
+
+LibTomFloat, multiple-precision floating-point library
 
 ### Arguments
 
@@ -2025,7 +2242,16 @@ Source: [mpf_normalize.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59b
 int mpf_normalize_to ( mp_float * a , long radix )
 ```
 
-LibTomFloat, multiple-precision floating-point library
+**Native result:** `int`.
+
+**Call shape [`mpf_normalize_to`](../number.lm2#L17881):**
+
+```lm2
+number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat is a library that provides multiple-precision
 floating-point artihmetic as well as trigonometric functionality.
@@ -2037,13 +2263,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_normalize_to`](../number.lm2#L17881):**
-
-```lm2
-number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
-```
+</details>
 
 **C implementation:** [mpf_normalize_to.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_normalize_to.c&lang=en#line-15)
 
@@ -2054,6 +2274,8 @@ Source: [mpf_normalize_to.c:1](https://github.com/libtom/libtomfloat/blob/e7812b
 
 <a id="method-capi_b586c0bbce1f11e6"></a>
 ## `mpf_pow`
+
+c = a^b
 
 ### Arguments
 
@@ -2069,10 +2291,6 @@ Source: [mpf_normalize_to.c:1](https://github.com/libtom/libtomfloat/blob/e7812b
 int mpf_pow ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-c = a^b
-
-we have e^x, so why not write a^b as e^(lna * b) ;-) w00t w00t
-
 **Native result:** `int`.
 
 **Call shape [`mpf_pow`](../number.lm2#L18270):**
@@ -2080,6 +2298,13 @@ we have e^x, so why not write a^b as e^(lna * b) ;-) w00t w00t
 ```lm2
 number\real\libtomfloat\mpf_pow(input_a input_b input_c)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+we have e^x, so why not write a^b as e^(lna * b) ;-) w00t w00t
+
+</details>
 
 **C implementation:** [mpf_pow.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_pow.c&lang=en#line-16)
 
@@ -2090,6 +2315,8 @@ Source: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_466d7935555a7392"></a>
 ## `mpf_sin`
+
+b = sin(a)
 
 ### Arguments
 
@@ -2104,10 +2331,6 @@ Source: [mpf_pow.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 int mpf_sin ( mp_float * a , mp_float * b )
 ```
 
-b = sin(a)
-
-using sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)!) * x^(2n+1)
-
 **Native result:** `int`.
 
 **Call shape [`mpf_sin`](../number.lm2#L18200):**
@@ -2115,6 +2338,13 @@ using sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)!) * x^(2n+1)
 ```lm2
 number\real\libtomfloat\mpf_sin(input_a input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+using sin x == \sum_{n=0}^{\infty} ((-1)^n/(2n+1)!) * x^(2n+1)
+
+</details>
 
 **C implementation:** [mpf_sin.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sin.c&lang=en#line-16)
 
@@ -2125,6 +2355,8 @@ Source: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_f6f51896f924bded"></a>
 ## `mpf_sqr`
+
+b = a^2
 
 ### Arguments
 
@@ -2139,7 +2371,16 @@ Source: [mpf_sin.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 int mpf_sqr ( mp_float * a , mp_float * b )
 ```
 
-b = a^2
+**Native result:** `int`.
+
+**Call shape [`mpf_sqr`](../number.lm2#L18207):**
+
+```lm2
+number\real\libtomfloat\mpf_sqr(input_a input_b)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -2153,13 +2394,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_sqr`](../number.lm2#L18207):**
-
-```lm2
-number\real\libtomfloat\mpf_sqr(input_a input_b)
-```
+</details>
 
 **C implementation:** [mpf_sqr.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqr.c&lang=en#line-15)
 
@@ -2170,6 +2405,8 @@ Source: [mpf_sqr.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 <a id="method-capi_82518e7ce3f7f104"></a>
 ## `mpf_sqrt`
+
+b = sqrt(a)
 
 ### Arguments
 
@@ -2184,10 +2421,6 @@ Source: [mpf_sqr.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 int mpf_sqrt ( mp_float * a , mp_float * b )
 ```
 
-b = sqrt(a)
-
-compute using sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
-
 **Native result:** `int`.
 
 **Call shape [`mpf_sqrt`](../number.lm2#L18214):**
@@ -2195,6 +2428,13 @@ compute using sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
 ```lm2
 number\real\libtomfloat\mpf_sqrt(input_a input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+compute using sqrt(x) = y_{n+1} = 0.5 * (y_{n} + x/y_{n})
+
+</details>
 
 **C implementation:** [mpf_sqrt.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sqrt.c&lang=en#line-16)
 
@@ -2205,6 +2445,8 @@ Source: [mpf_sqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 <a id="method-capi_12cbe832d8704371"></a>
 ## `mpf_sub`
+
+c = a - b
 
 ### Arguments
 
@@ -2220,7 +2462,16 @@ Source: [mpf_sqrt.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 int mpf_sub ( mp_float * a , mp_float * b , mp_float * c )
 ```
 
-c = a - b
+**Native result:** `int`.
+
+**Call shape [`mpf_sub`](../number.lm2#L18278):**
+
+```lm2
+number\real\libtomfloat\mpf_sub(input_a input_b input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -2234,13 +2485,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_sub`](../number.lm2#L18278):**
-
-```lm2
-number\real\libtomfloat\mpf_sub(input_a input_b input_c)
-```
+</details>
 
 **C implementation:** [mpf_sub.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub.c&lang=en#line-15)
 
@@ -2251,6 +2496,8 @@ Source: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 
 <a id="method-capi_82f606dc7085092e"></a>
 ## `mpf_sub_d`
+
+c = a - b
 
 ### Arguments
 
@@ -2266,7 +2513,16 @@ Source: [mpf_sub.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe1003
 int mpf_sub_d ( mp_float * a , long b , mp_float * c )
 ```
 
-c = a - b
+**Native result:** `int`.
+
+**Call shape [`mpf_sub_d`](../number.lm2#L17966):**
+
+```lm2
+number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 LibTomFloat, multiple-precision floating-point library
 
@@ -2280,13 +2536,7 @@ gurantee it works
 
 Tom St Denis, tomstdenis@iahu.ca, http://float.libtomcrypt.org
 
-**Native result:** `int`.
-
-**Call shape [`mpf_sub_d`](../number.lm2#L17966):**
-
-```lm2
-number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
-```
+</details>
 
 **C implementation:** [mpf_sub_d.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_sub_d.c&lang=en#line-15)
 
@@ -2297,6 +2547,8 @@ Source: [mpf_sub_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 
 <a id="method-capi_d08816e66a905e52"></a>
 ## `mpf_tan`
+
+b = tan(a)
 
 ### Arguments
 
@@ -2311,10 +2563,6 @@ Source: [mpf_sub_d.c:1](https://github.com/libtom/libtomfloat/blob/e7812b59bbe10
 int mpf_tan ( mp_float * a , mp_float * b )
 ```
 
-b = tan(a)
-
-tan = sin/cos, prolly fix this up later
-
 **Native result:** `int`.
 
 **Call shape [`mpf_tan`](../number.lm2#L18221):**
@@ -2322,6 +2570,13 @@ tan = sin/cos, prolly fix this up later
 ```lm2
 number\real\libtomfloat\mpf_tan(input_a input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+tan = sin/cos, prolly fix this up later
+
+</details>
 
 **C implementation:** [mpf_tan.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Fmpf_tan.c&lang=en#line-16)
 
@@ -2332,6 +2587,8 @@ Source: [mpf_tan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 
 <a id="method-capi_7ddf466f5c2f9226"></a>
 ## `mpf_to_string`
+
+ASCII <=> mp_float conversions
 
 ### Arguments
 
@@ -2345,8 +2602,6 @@ Source: [mpf_tan.c:15](https://github.com/libtom/libtomfloat/blob/e7812b59bbe100
 ```c
 char * mpf_to_string ( mp_float * a , mp_digit radix )
 ```
-
-ASCII <=> mp_float conversions
 
 **Native result:** `char *`.
 

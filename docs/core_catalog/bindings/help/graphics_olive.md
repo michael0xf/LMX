@@ -38,6 +38,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_c8ba4b084c05d9cb"></a>
 ## `olivec_barycentric`
 
+NOTE: we imply u3 = det - u1 - u2
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -59,8 +61,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 static inline bool olivec_barycentric ( int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , int xp , int yp , int * u1 , int * u2 , int * det )
 ```
-
-NOTE: we imply u3 = det - u1 - u2
 
 **Native result:** `bool`.
 
@@ -94,6 +94,8 @@ Source: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 <a id="method-capi_b8fc14b5872f4673"></a>
 ## `olivec_blend_color`
 
+TODO: custom pixel formats Maybe we can store pixel format info in Olivec_Canvas
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -104,8 +106,6 @@ Source: [olive.c:743](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 ```c
 static inline void olivec_blend_color ( uint32_t * c1 , uint32_t c2 )
 ```
-
-TODO: custom pixel formats Maybe we can store pixel format info in Olivec_Canvas
 
 **Native result:** `void`.
 
@@ -423,6 +423,8 @@ Source: [olive.c:417](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 <a id="method-capi_f122704adca9e1c9"></a>
 ## `olivec_line`
 
+TODO: lines with different thiccness
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -438,10 +440,6 @@ Source: [olive.c:417](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 static inline void olivec_line ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , uint32_t color )
 ```
 
-TODO: lines with different thiccness
-
-TODO: AA for line
-
 **Native result:** `void`.
 
 **Call shape [`olivec_line`](../image.lm2#L73619):**
@@ -449,6 +447,13 @@ TODO: AA for line
 ```lm2
 image\olive\olivec_line(input_oc input_x1 input_y1 input_x2 input_y2 input_color)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+TODO: AA for line
+
+</details>
 
 **C implementation:** [olive.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-644)
 
@@ -459,6 +464,8 @@ Source: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 
 <a id="method-capi_40b10d4f82dc2b17"></a>
 ## `olivec_normalize_rect`
+
+The point of this function is to produce two ranges x1..x2 and y1..y2 that are guaranteed to be safe to iterate over the canvas of size pixels_width by pixels_height without any boundary checks.
 
 ### Arguments
 
@@ -478,7 +485,16 @@ Source: [olive.c:643](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 static inline bool olivec_normalize_rect ( int x , int y , int w , int h , size_t canvas_width , size_t canvas_height , Olivec_Normalized_Rect * nr )
 ```
 
-The point of this function is to produce two ranges x1..x2 and y1..y2 that are guaranteed to be safe to iterate over the canvas of size pixels_width by pixels_height without any boundary checks.
+**Native result:** `bool`.
+
+**Call shape [`olivec_normalize_rect`](../image.lm2#L73720):**
+
+```lm2
+image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Olivec_Normalized_Rect nr = {0};
 if (olivec_normalize_rect(x, y, w, h, WIDTH, HEIGHT, &nr)) {
@@ -491,13 +507,7 @@ OLIVEC_PIXEL(oc, x, y) = 0x69696969;
 // Rectangle is invisible cause it's completely out-of-bounds
 }
 
-**Native result:** `bool`.
-
-**Call shape [`olivec_normalize_rect`](../image.lm2#L73720):**
-
-```lm2
-image\olive\olivec_normalize_rect(input_x input_y input_w input_h input_canvas_width input_canvas_height input_nr)
-```
+</details>
 
 **C implementation:** [olive.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-480)
 
@@ -550,6 +560,8 @@ Source: [olive.c:426](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 <a id="method-capi_4722bec7f1f36495"></a>
 ## `olivec_pixel_bilinear`
 
+TODO: olivec_pixel_bilinear does not check for out-of-bounds But maybe it shouldn't. Maybe it's a responsibility of the caller of the function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -565,8 +577,6 @@ Source: [olive.c:426](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 ```c
 static inline uint32_t olivec_pixel_bilinear ( Olivec_Canvas sprite , int nx , int ny , int w , int h )
 ```
-
-TODO: olivec_pixel_bilinear does not check for out-of-bounds But maybe it shouldn't. Maybe it's a responsibility of the caller of the function.
 
 **Native result:** `uint32_t`.
 
@@ -847,6 +857,8 @@ Source: [olive.c:433](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 <a id="method-capi_ef98a55772782ac9"></a>
 ## `olivec_triangle`
 
+TODO: AA for triangle
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -863,8 +875,6 @@ Source: [olive.c:433](https://github.com/tsoding/olive.c/blob/e2a3edb585ea643717
 ```c
 static inline void olivec_triangle ( Olivec_Canvas oc , int x1 , int y1 , int x2 , int y2 , int x3 , int y3 , uint32_t color )
 ```
-
-TODO: AA for triangle
 
 **Native result:** `void`.
 

@@ -39,6 +39,15 @@
   document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Добавляет данное field в structure. field должны представлять собой array pointer matvar_t того же размера, что и structure (т. е. field 1 на каждый элемент structure).
+
+  устарело: вместо этого используйте Mat_VarAddStructField2.
+
+  </details>
+
   **Реализация C:** [matvar_struct.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-131)
 
   Источник: [matvar_struct.c:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L119) · [matio.h:304](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L304)
@@ -56,6 +65,13 @@
   ```lm2
   document\matrix\matio\Mat_VarCalloc()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделяет memory для нового matvar_t и инициализирует все field.
+
+  </details>
 
   **Реализация C:** [mat.c:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1202)
 
@@ -89,6 +105,22 @@
   ```lm2
   document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создает переменную MAT, которую можно записать в файл Matlab MAT с заданным именем, datatype, размерами и данными.  Ранг всегда должен быть 2 или выше.
+  т.е. скалярные значения будут иметь Rank=2 и dims[2] = {1,1}.  datatype — один из type MAT_T.  MAT добавляет MAT_T_STRUCT и MAT_T_CELL для создания structure и array ячеек соответственно.  Для MAT_T_STRUCT данные должны быть
+  NULL завершаемый array переменных matvar_t * (т.е. для structure 3x2 с field 10 должны быть переменные 61 matvar_t * , где последней является NULL).  Для array ячеек завершение NULL не требуется.  Таким образом, чтобы создать array ячеек размером 3x2, данными будет адрес array переменных 6
+  matvar_t * .
+
+  пример:
+  Чтобы создать structure размером 3x2 с field 3:
+
+  пример:
+  Чтобы создать array ячеек размером 3x2:
+
+  </details>
 
   **Реализация C:** [mat.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1308)
 
@@ -170,6 +202,13 @@
   document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предоставляет чистую function для дублирования structure matvar_t.
+
+  </details>
+
   **Реализация C:** [mat.c:1749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1749)
 
   Источник: [mat.c:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1736) · [matio.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L296)
@@ -187,6 +226,13 @@
   ```lm2
   document\matrix\matio\Mat_VarFree(input_matvar)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освобождает memory, используемую переменной MAT.  Освобождает данные, связанные с переменной MAT, если она не NULL и MAT_F_DONT_COPY_DATA не использовалась.
+
+  </details>
 
   **Реализация C:** [mat.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1984)
 
@@ -208,6 +254,14 @@
   document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает pointer на field array ячеек по заданному относительному index 1.
+  Файл MAT должен быть файлом Matlab версии 5.
+
+  </details>
+
   **Реализация C:** [matvar_cell.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-23)
 
   Источник: [matvar_cell.c:13](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L13) · [matio.h:298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L298)
@@ -228,6 +282,16 @@
   document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Находит ячейки array ячеек по началу, stride и краю для каждой.
+  измерение.  Ячейки помещаются в array pointer.  Ячейки освобождаться не должны, но array pointer должен быть освобожден.  Если необходимы копии, используйте Mat_VarDuplicate для каждой ячейки.
+
+  Обратите внимание, что эта function ограничена array structure ранга меньше 10.
+
+  </details>
+
   **Реализация C:** [matvar_cell.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-62)
 
   Источник: [matvar_cell.c:42](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_cell.c#L42) · [matio.h:299](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L299)
@@ -247,6 +311,15 @@
   ```lm2
   document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Находит ячейки array ячеек по линейному индексу начала, stride и края.
+  Ячейки помещаются в array pointer.  Сами ячейки не должны освобождаться, поскольку они являются частью исходного array ячеек, но array pointer должен быть освобожден.  Если необходимы копии, используйте Mat_VarDuplicate для каждой ячейки.
+  Версия файла MAT должна быть 5.
+
+  </details>
 
   **Реализация C:** [matvar_cell.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-147)
 
@@ -287,6 +360,13 @@
   ```lm2
   document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает количество field в заданной structure.
+
+  </details>
 
   **Реализация C:** [matvar_struct.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-192)
 
@@ -343,6 +423,13 @@
   document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает pointer на field structure по заданному относительному index 0.
+
+  </details>
+
   **Реализация C:** [matvar_struct.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-325)
 
   Источник: [matvar_struct.c:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L311) · [matio.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L310)
@@ -362,6 +449,13 @@
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает pointer на field structure по заданному относительному index 0.
+
+  </details>
 
   **Реализация C:** [matvar_struct.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-235)
 
@@ -383,6 +477,13 @@
   document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает pointer на field structure по заданному относительному index 0.
+
+  </details>
+
   **Реализация C:** [matvar_struct.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-275)
 
   Источник: [matvar_struct.c:265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L265) · [matio.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L308)
@@ -402,6 +503,13 @@
   ```lm2
   document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает имена полей для данной structure. Возвращенные pointer являются внутренними по отношению к structure и не должны быть освобождены.
+
+  </details>
 
   **Реализация C:** [matvar_struct.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-214)
 
@@ -423,6 +531,15 @@
   document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Находит structure array structure по началу, stride и краю для каждого измерения.  structure помещаются в новый array structure.  Если copy_fields не равен нулю, индексированные structure копируются и должны быть освобождены, но если copy_fields равен нулю, индексированные structure представляют собой мелкие дубликаты оригинала с сохраненной memory и должны быть освобождены.
+
+  Обратите внимание, что эта function ограничена array structure с рангом ниже 10.
+
+  </details>
+
   **Реализация C:** [matvar_struct.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-374)
 
   Источник: [matvar_struct.c:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L352) · [matio.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L312)
@@ -443,6 +560,14 @@
   document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Находит structure array structure по одному (линейному) началу, stride и краю.  structure помещаются в новый array structure.  Если copy_fields не равен нулю, индексированные structure копируются и должны быть освобождены, но если copy_fields равен нулю, индексированные structure представляют собой мелкие дубликаты оригинала с сохраненной memory и должны быть освобождены.
+  Версия файла MAT должна быть 5.
+
+  </details>
+
   **Реализация C:** [matvar_struct.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-499)
 
   Источник: [matvar_struct.c:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L482) · [matio.h:314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L314)
@@ -460,6 +585,13 @@
   ```lm2
   document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выводит в стандартный формат значения structure `matvar_t`.
+
+  </details>
 
   **Реализация C:** [mat.c:2481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2481)
 
@@ -481,6 +613,13 @@
   document\matrix\matio\Mat_VarRead(input_mat input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает следующую переменную в файле Matlab MAT.
+
+  </details>
+
   **Реализация C:** [mat.c:2941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2941)
 
   Источник: [mat.c:2931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2931) · [matio.h:318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L318)
@@ -500,6 +639,13 @@
   ```lm2
   document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает данные из переменной MAT.  Переменная должна быть прочитана Mat_VarReadInfo.
+
+  </details>
 
   **Реализация C:** [mat.c:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2675)
 
@@ -521,6 +667,13 @@
   document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выделяет memory и считывает данные для данной переменной Matlab.
+
+  </details>
+
   **Реализация C:** [mat.c:2727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2727)
 
   Источник: [mat.c:2718](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2718) · [matio.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L321)
@@ -540,6 +693,13 @@
   ```lm2
   document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает данные из переменной MAT, используя линейный (1-D) режим индексации. Переменная должна быть прочитана Mat_VarReadInfo.
+
+  </details>
 
   **Реализация C:** [mat.c:2753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2753)
 
@@ -561,6 +721,13 @@
   document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает информацию именованной переменной (или следующей переменной, если имя NULL) (class, комплекс flag/глобальный/логический, ранг, размеры и имя) из файла Matlab MAT.
+
+  </details>
+
   **Реализация C:** [mat.c:2875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2875)
 
   Источник: [mat.c:2863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2863) · [matio.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L324)
@@ -580,6 +747,13 @@
   ```lm2
   document\matrix\matio\Mat_VarReadNext(input_mat)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает следующую переменную в файле Matlab MAT.
+
+  </details>
 
   **Реализация C:** [mat.c:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2989)
 
@@ -601,6 +775,13 @@
   document\matrix\matio\Mat_VarReadNextInfo(input_mat)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает информацию о следующей переменной (class, комплексные/глобальные/логические flag, ранг, размеры, имя и т. д.) из файла Matlab MAT. После чтения файл MAT располагается после текущей переменной.
+
+  </details>
+
   **Реализация C:** [mat.c:2806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2806)
 
   Источник: [mat.c:2795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2795) · [matio.h:327](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L327)
@@ -620,6 +801,15 @@
   ```lm2
   document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает информацию о следующей переменной (class, комплексные/глобальные/логические flag, ранг, размеры, имя и т. д.) из файла Matlab MAT. Вызывает callback пользователя, чтобы проверить, где переменная должна быть полностью прочитана или пропущена.
+  Если пропущено, пытается прочитать следующее до принятия или EOF.
+  После чтения файл MAT располагается после текущей переменной.
+
+  </details>
 
   **Реализация C:** [mat.c:2826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2826)
 
@@ -641,6 +831,14 @@
   document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Считывает следующую переменную в файле Matlab MAT. Вызывает callback пользователя, чтобы проверить, где переменная должна быть полностью прочитана или пропущена.
+  Если пропущено, пытается прочитать следующее до принятия или EOF.
+
+  </details>
+
   **Реализация C:** [mat.c:3006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3006)
 
   Источник: [mat.c:2994](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2994) · [matio.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L326)
@@ -660,6 +858,13 @@
   ```lm2
   document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устанавливает элемент array ячеек по заданному относительному index 0 в `cell.`.
+
+  </details>
 
   **Реализация C:** [matvar_cell.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=ru#line-181)
 
@@ -681,6 +886,13 @@
   document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устанавливает field structure, заданное index относительного field 0 field_index для данного index относительной structure 0 `index`, в field.
+
+  </details>
+
   **Реализация C:** [matvar_struct.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-569)
 
   Источник: [matvar_struct.c:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matvar_struct.c#L556) · [matio.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L331)
@@ -700,6 +912,13 @@
   ```lm2
   document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устанавливает указанное имя field structure в заданном field 0 относительно `index`.
+
+  </details>
 
   **Реализация C:** [matvar_struct.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-609)
 
@@ -721,6 +940,14 @@
   document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Записывает информацию переменной MAT, хранящуюся в matvar, в данный файл MAT.
+  Переменная будет записана в конец файла.
+
+  </details>
+
   **Реализация C:** [mat.c:3101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3101)
 
   Источник: [mat.c:3088](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3088) · [matio.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L335)
@@ -740,6 +967,13 @@
   ```lm2
   document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Записывает числовые данные переменной MAT, хранящиеся в matvar, в заданный файл MAT. Переменная будет записана в конец файла, если она еще не существует или добавлена ​​к существующей переменной.
+
+  </details>
 
   **Реализация C:** [mat.c:3198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3198)
 
@@ -761,6 +995,16 @@
   document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Записывает данные в переменную MAT.  Переменная должна быть предварительно записана с помощью Mat_VarWriteInfo.
+
+  устарел:
+  см.: Mat_VarWrite/Mat_VarWriteAppend
+
+  </details>
+
   **Реализация C:** [mat.c:3078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3078)
 
   Источник: [mat.c:3062](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L3062) · [matio.h:339](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L339)
@@ -780,6 +1024,17 @@
   ```lm2
   document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Записывает информацию переменной MAT, хранящуюся в matvar, в данный файл MAT.
+  Переменная будет записана в конец файла.
+
+  устарел:
+  см.: Mat_VarWrite/Mat_VarWriteAppend
+
+  </details>
 
   **Реализация C:** [mat.c:3053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-3053)
 
@@ -813,6 +1068,16 @@ MAT-файл открывают, читают или записывают пер
   document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычислить один index из набора значений index
+
+  Вычисляет один линейный index (относительно 0) с учетом относительного index 1 для каждого измерения.  В расчетах используется формула, приведенная ниже, где index — это линейный index, s — array длиной RANK, где каждый элемент — это index соответствующего измерения, D — array, элементы которого являются размерами переменной.
+  [ index = \sum\limits_{k=0}^{RANK-1} [(s_k - 1) \prod\limits_{l=0}^{k} D_l ] ]
+
+  </details>
+
   **Реализация C:** [mat.c:2180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2180)
 
   Источник: [mat.c:2163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2163) · [matio.h:342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L342)
@@ -832,6 +1097,14 @@ MAT-файл открывают, читают или записывают пер
   ```lm2
   document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет один линейный index (относительно 0) с учетом относительного index 1 для каждого измерения.  В расчетах используется формула, приведенная ниже, где index — это линейный index, s — array длиной RANK, где каждый элемент — это index соответствующего измерения, D — array, элементы которого являются размерами переменной.
+  [ index = \sum\limits_{k=0}^{RANK-1} [(s_k - 1) \prod\limits_{l=0}^{k} D_l ] ]
+
+  </details>
 
   **Реализация C:** [mat.c:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2229)
 
@@ -853,6 +1126,14 @@ MAT-файл открывают, читают или записывают пер
   document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет index относительно 1 для каждого измерения с учетом линейного index относительно 0.  index вычисляются следующим образом: s — array index измерений, D — array измерений, а index — линейный index.
+  [ s_k = \lfloor\frac{1}{L} \prod\limits_{l = 0}^{k} D_l\rfloor + 1 ] [ L = index - \sum\limits_{l = k}^{RANK - 1} s_k \prod\limits_{m = 0}^{k} D_m ]
+
+  </details>
+
   **Реализация C:** [mat.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2272)
 
   Источник: [mat.c:2253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L2253) · [matio.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L346)
@@ -872,6 +1153,14 @@ MAT-файл открывают, читают или записывают пер
   ```lm2
   document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет index относительно 1 для каждого измерения с учетом линейного index относительно 0.  index вычисляются следующим образом: s — array index измерений, D — array измерений, а index — линейный index.
+  [ s_k = \lfloor\frac{1}{L} \prod\limits_{l = 0}^{k} D_l\rfloor + 1 ] [ L = index - \sum\limits_{l = k}^{RANK - 1} s_k \prod\limits_{m = 0}^{k} D_m ]
+
+  </details>
 
   **Реализация C:** [mat.c:2314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2314)
 
@@ -893,6 +1182,13 @@ MAT-файл открывают, читают или записывают пер
   document\matrix\matio\Mat_Close(input_mat)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Закрывает данный файл Matlab MAT и освобождает всю memory вместе с ним.
+
+  </details>
+
   **Реализация C:** [mat.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-927)
 
   Источник: [mat.c:919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L919) · [matio.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L276)
@@ -912,6 +1208,16 @@ MAT-файл открывают, читают или записывают пер
   ```lm2
   document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создает новый файл Matlab MAT.
+
+  Пытается создать новый файл Matlab MAT с заданным именем и необязательной string заголовка.  Если string заголовка не указана, используется string по умолчанию, содержащая программное обеспечение, версию и дату.  Если задана string заголовка, в файл записываются не более первых символов 116.
+  Данная string заголовка не обязательно должна состоять из полных символов 116, но должна заканчиваться NULL.
+
+  </details>
 
   **Реализация C:** [mat.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-683)
 
@@ -969,6 +1275,13 @@ MAT-файл открывают, читают или записывают пер
   document\matrix\matio\Mat_GetDir(input_mat input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получает список переменных файла MAT.
+
+  </details>
+
   **Реализация C:** [mat.c:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1046)
 
   Источник: [mat.c:1037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1037) · [matio.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L282)
@@ -988,6 +1301,13 @@ MAT-файл открывают, читают или записывают пер
   ```lm2
   document\matrix\matio\Mat_GetFileAccessMode(input_mat)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получает режим доступа к файлу данного файла MAT.
+
+  </details>
 
   **Реализация C:** [mat.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-981)
 
@@ -1009,6 +1329,13 @@ MAT-файл открывают, читают или записывают пер
   document\matrix\matio\Mat_GetFilename(input_mat)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получает имя для данного файла MAT.
+
+  </details>
+
   **Реализация C:** [mat.c:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-997)
 
   Источник: [mat.c:989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L989) · [matio.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L279)
@@ -1029,6 +1356,13 @@ MAT-файл открывают, читают или записывают пер
   document\matrix\matio\Mat_GetHeader(input_mat)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получает заголовок для данного файла MAT.
+
+  </details>
+
   **Реализация C:** [mat.c:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1013)
 
   Источник: [mat.c:1005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1005) · [matio.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L280)
@@ -1046,6 +1380,15 @@ MAT-файл открывают, читают или записывают пер
   ```lm2
   document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получить версию библиотеки
+
+  Получает номер версии библиотеки
+
+  </details>
 
   **Реализация C:** [mat.c:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-657)
 
@@ -1066,6 +1409,13 @@ MAT-файл открывают, читают или записывают пер
   ```lm2
   document\matrix\matio\Mat_GetVersion(input_mat)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получает версию данного файла MAT.
+
+  </details>
 
   **Реализация C:** [mat.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1029)
 
@@ -1091,6 +1441,13 @@ MAT-файл открывают, читают или записывают пер
   ```lm2
   document\matrix\matio\Mat_Help(input_helpstr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выводит array string на стандартный вывод и завершает работу со статусом EXIT_SUCCESS.  array string должен иметь NULL в качестве последнего элемента.
+
+  </details>
 
   **Реализация C:** [io.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-420)
 
@@ -1182,6 +1539,13 @@ MAT-файл открывают, читают или записывают пер
   document\matrix\matio\Mat_Open(input_matname input_mode)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Пытается открыть файл Matlab MAT с заданным именем.
+
+  </details>
+
   **Реализация C:** [mat.c:719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-719)
 
   Источник: [mat.c:709](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L709) · [matio.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L277)
@@ -1202,6 +1566,13 @@ MAT-файл открывают, читают или записывают пер
   document\matrix\matio\Mat_Rewind(input_mat)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перематывает файл Matlab MAT к первой переменной.
+
+  </details>
+
   **Реализация C:** [mat.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1128)
 
   Источник: [mat.c:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/mat.c#L1120) · [matio.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L283)
@@ -1220,6 +1591,13 @@ MAT-файл открывают, читают или записывают пер
   document\matrix\matio\Mat_SetDebug(input_d)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устанавливает уровень отладки.  Это значение используется программой для определения того, какую информацию следует вывести на экран.
+
+  </details>
+
   **Реализация C:** [io.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-293)
 
   Источник: [io.c:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/io.c#L285) · [matio.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/matio/src/matio.h#L256)
@@ -1237,6 +1615,15 @@ MAT-файл открывают, читают или записывают пер
   ```lm2
   document\matrix\matio\Mat_SetVerbose(input_verb input_s)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устанавливает подробные parameter
+
+  Устанавливает уровень подробностей и уровень молчания.  Эти значения используются программами для определения того, какую информацию следует вывести на экран.
+
+  </details>
 
   **Реализация C:** [io.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-277)
 
@@ -1292,6 +1679,13 @@ MAT-файл открывают, читают или записывают пер
   ```lm2
   document\matrix\matio\Mat_SizeOfClass(input_class_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает размер (в byte) class Matlab class_type.
+
+  </details>
 
   **Реализация C:** [mat.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1156)
 

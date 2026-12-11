@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_f581149da0d44ac4"></a>
 ## `fix16_abs`
 
+Macro for defining fix16_t constant values. The functions above can't be used from e.g. global variable initializers, and their names are quite long also. This macro is useful for constants springled alongside code, e.g. F16(1.234).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,12 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 static inline fix16_t fix16_abs ( fix16_t x )
 ```
 
-Macro for defining fix16_t constant values. The functions above can't be used from e.g. global variable initializers, and their names are quite long also. This macro is useful for constants springled alongside code, e.g. F16(1.234).
-
-Note that the argument is evaluated multiple times, and also otherwise
-you should only use this for constant values. For runtime-conversions,
-use the functions above.
-
 **Native result:** `fix16_t`.
 
 **Call shape [`fix16_abs`](../number.lm2#L12426):**
@@ -61,6 +57,15 @@ use the functions above.
 ```lm2
 number\fixed\libfixmath\fix16_abs(input_x)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note that the argument is evaluated multiple times, and also otherwise
+you should only use this for constant values. For runtime-conversions,
+use the functions above.
+
+</details>
 
 **Implementation in header:** [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-106)
 
@@ -71,6 +76,8 @@ Source: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 
 <a id="method-capi_6054a6a29935a63c"></a>
 ## `fix16_acos`
+
+Returns the arccosine of the given fix16_t.
 
 ### Arguments
 
@@ -83,8 +90,6 @@ Source: [fix16.h:95](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 ```c
 extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the arccosine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -104,6 +109,8 @@ Source: [fix16.h:188](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_be05e5e850bf4240"></a>
 ## `fix16_add`
 
+Subtraction and addition with overflow detection. The versions without overflow detection are inlined in the header.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -116,8 +123,6 @@ Source: [fix16.h:188](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 ```
-
-Subtraction and addition with overflow detection. The versions without overflow detection are inlined in the header.
 
 **Native result:** `fix16_t`.
 
@@ -139,6 +144,8 @@ Source: [fix16.c:5](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf914
 <a id="method-capi_30833f9368e6b123"></a>
 ## `fix16_asin`
 
+Returns the arcsine of the given fix16_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -150,8 +157,6 @@ Source: [fix16.c:5](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf914
 ```c
 extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the arcsine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -171,6 +176,8 @@ Source: [fix16.h:184](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_2eb2d97760baedd6"></a>
 ## `fix16_atan`
 
+Returns the arctangent of the given fix16_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -182,8 +189,6 @@ Source: [fix16.h:184](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the arctangent of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -203,6 +208,8 @@ Source: [fix16.h:192](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_faa89674796e4407"></a>
 ## `fix16_atan2`
 
+Returns the arctangent of inY/inX.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -215,8 +222,6 @@ Source: [fix16.h:192](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the arctangent of inY/inX.
 
 **Native result:** `fix16_t`.
 
@@ -313,6 +318,8 @@ Source: [fix16.h:116](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_f2280b5d9af141f7"></a>
 ## `fix16_cos`
 
+Returns the cosine of the given fix16_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -324,8 +331,6 @@ Source: [fix16.h:116](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the cosine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -390,6 +395,8 @@ Source: [fix16.h:205](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_472d068a83364174"></a>
 ## `fix16_div`
 
+Divides the first given fix16_t by the second and returns the result.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -403,12 +410,6 @@ Source: [fix16.h:205](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```
 
-Divides the first given fix16_t by the second and returns the result.
-
-Alternative 32-bit implementation of fix16_div. Fastest on e.g. Atmel AVR.
-This does the division manually, and is therefore good for processors that
-do not have hardware division.
-
 **Native result:** `fix16_t`.
 
 **Call shape [`fix16_div`](../number.lm2#L12323):**
@@ -416,6 +417,15 @@ do not have hardware division.
 ```lm2
 number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Alternative 32-bit implementation of fix16_div. Fastest on e.g. Atmel AVR.
+This does the division manually, and is therefore good for processors that
+do not have hardware division.
+
+</details>
 
 **C implementation — source variants:** [fix16.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-293) · [fix16.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-379)
 
@@ -426,6 +436,8 @@ Source: [fix16.c:374](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 <a id="method-capi_e5be00fd202178d4"></a>
 ## `fix16_exp`
+
+Returns the exponent (e^) of the given fix16_t.
 
 ### Arguments
 
@@ -438,8 +450,6 @@ Source: [fix16.c:374](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the exponent (e^) of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -564,6 +574,8 @@ Source: [fix16.h:76](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 <a id="method-capi_cd4c00569622717f"></a>
 ## `fix16_from_int`
 
+Conversion functions between fix16_t and float/integer. These are inlined to allow compiler to optimize away constant numbers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -575,8 +587,6 @@ Source: [fix16.h:76](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 ```c
 static inline fix16_t fix16_from_int ( int a )
 ```
-
-Conversion functions between fix16_t and float/integer. These are inlined to allow compiler to optimize away constant numbers
 
 **Native result:** `fix16_t`.
 
@@ -611,6 +621,8 @@ Source: [fix16.h:54](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 <a id="method-capi_98f8c7b426021d21"></a>
 ## `fix16_from_str`
 
+Convert string to a fix16_t value Ignores spaces at beginning and end. Returns fix16_overflow if value is too large or there were garbage characters.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -622,8 +634,6 @@ Source: [fix16.h:54](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 ```c
 extern fix16_t fix16_from_str ( const char * buf )
 ```
-
-Convert string to a fix16_t value Ignores spaces at beginning and end. Returns fix16_overflow if value is too large or there were garbage characters.
 
 **Native result:** `fix16_t`.
 
@@ -707,6 +717,8 @@ Source: [fix16.h:164](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_6a73e0cff94b57dd"></a>
 ## `fix16_lerp8`
 
+Returns the linear interpolation: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -720,8 +732,6 @@ Source: [fix16.h:164](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the linear interpolation: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 
 **Native result:** `fix16_t`.
 
@@ -741,6 +751,8 @@ Source: [fix16.h:160](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_bd92956fb2a056d2"></a>
 ## `fix16_log`
 
+Returns the natural logarithm of the given fix16_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -752,8 +764,6 @@ Source: [fix16.h:160](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the natural logarithm of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -773,6 +783,8 @@ Source: [fix16.h:223](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_ea6f20bd7953971d"></a>
 ## `fix16_log2`
 
+Returns the base 2 logarithm of the given fix16_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -785,7 +797,16 @@ Source: [fix16.h:223](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 ```
 
-Returns the base 2 logarithm of the given fix16_t.
+**Native result:** `fix16_t`.
+
+**Call shape [`fix16_log2`](../number.lm2#L12442):**
+
+```lm2
+number\fixed\libfixmath\fix16_log2(input_x)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 calculates the log base 2 of input.
 Note that negative inputs are invalid! (will return fix16_overflow, since there are no exceptions)
@@ -796,13 +817,7 @@ This is useful as binary things like this are easy for binary devices, like mode
 
 This can be used as a helper function to calculate powers with non-integer powers and/or bases.
 
-**Native result:** `fix16_t`.
-
-**Call shape [`fix16_log2`](../number.lm2#L12442):**
-
-```lm2
-number\fixed\libfixmath\fix16_log2(input_x)
-```
+</details>
 
 **C implementation:** [fix16_exp.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-177)
 
@@ -892,6 +907,8 @@ Source: [fix16.h:112](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_498a72045e026dfe"></a>
 ## `fix16_mod`
 
+Divides the first given fix16_t by the second and returns the result.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -904,8 +921,6 @@ Source: [fix16.h:112](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
 ```
-
-Divides the first given fix16_t by the second and returns the result.
 
 **Native result:** `fix16_t`.
 
@@ -925,6 +940,8 @@ Source: [fix16.h:154](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_dd1cc40a9a41698c"></a>
 ## `fix16_mul`
 
+Multiplies the two given fix16_t's and returns the result.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -937,8 +954,6 @@ Source: [fix16.h:154](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```
-
-Multiplies the two given fix16_t's and returns the result.
 
 **Native result:** `fix16_t`.
 
@@ -988,6 +1003,8 @@ Source: [fix16.h:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_42c3fc7a50803630"></a>
 ## `fix16_sadd`
 
+Saturating arithmetic
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1000,8 +1017,6 @@ Source: [fix16.h:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 ```
-
-Saturating arithmetic
 
 **Native result:** `fix16_t`.
 
@@ -1021,6 +1036,8 @@ Source: [fix16.c:39](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 <a id="method-capi_3767905c9b5ab296"></a>
 ## `fix16_sdiv`
 
+Performs a saturated division (overflow-protected) of the first fix16_t by the second and returns the result.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1034,10 +1051,6 @@ Source: [fix16.c:39](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```
 
-Performs a saturated division (overflow-protected) of the first fix16_t by the second and returns the result.
-
-Wrapper around fix16_div to add saturating arithmetic.
-
 **Native result:** `fix16_t`.
 
 **Call shape [`fix16_sdiv`](../number.lm2#L12337):**
@@ -1045,6 +1058,13 @@ Wrapper around fix16_div to add saturating arithmetic.
 ```lm2
 number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Wrapper around fix16_div to add saturating arithmetic.
+
+</details>
 
 **C implementation:** [fix16.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-459)
 
@@ -1055,6 +1075,8 @@ Source: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 <a id="method-capi_fec4d45ce59e88c5"></a>
 ## `fix16_sin`
+
+Returns the sine of the given fix16_t.
 
 ### Arguments
 
@@ -1067,8 +1089,6 @@ Source: [fix16.c:458](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the sine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -1088,6 +1108,8 @@ Source: [fix16.h:172](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_e120abc61c965d4c"></a>
 ## `fix16_sin_parabola`
 
+Returns the sine of the given fix16_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1099,8 +1121,6 @@ Source: [fix16.h:172](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the sine of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -1120,6 +1140,8 @@ Source: [fix16.h:168](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_5ead741d9d33ef88"></a>
 ## `fix16_slog2`
 
+Returns the saturated base 2 logarithm of the given fix16_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1132,10 +1154,6 @@ Source: [fix16.h:168](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 ```
 
-Returns the saturated base 2 logarithm of the given fix16_t.
-
-This is a wrapper for fix16_log2 which implements saturation arithmetic.
-
 **Native result:** `fix16_t`.
 
 **Call shape [`fix16_slog2`](../number.lm2#L12448):**
@@ -1143,6 +1161,13 @@ This is a wrapper for fix16_log2 which implements saturation arithmetic.
 ```lm2
 number\fixed\libfixmath\fix16_slog2(input_x)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This is a wrapper for fix16_log2 which implements saturation arithmetic.
+
+</details>
 
 **C implementation:** [fix16_exp.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-204)
 
@@ -1153,6 +1178,8 @@ Source: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19
 
 <a id="method-capi_18cdc5209b5d00e9"></a>
 ## `fix16_smul`
+
+Performs a saturated multiplication (overflow-protected) of the two given fix16_t's and returns the result.
 
 ### Arguments
 
@@ -1167,10 +1194,6 @@ Source: [fix16_exp.c:201](https://github.com/PetteriAimonen/libfixmath/blob/aa19
 extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 ```
 
-Performs a saturated multiplication (overflow-protected) of the two given fix16_t's and returns the result.
-
-Wrapper around fix16_mul to add saturating arithmetic.
-
 **Native result:** `fix16_t`.
 
 **Call shape [`fix16_smul`](../number.lm2#L12344):**
@@ -1178,6 +1201,13 @@ Wrapper around fix16_mul to add saturating arithmetic.
 ```lm2
 number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Wrapper around fix16_mul to add saturating arithmetic.
+
+</details>
 
 **C implementation:** [fix16.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-258)
 
@@ -1188,6 +1218,8 @@ Source: [fix16.c:257](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 
 <a id="method-capi_0516cccff336be1e"></a>
 ## `fix16_sq`
+
+Returns the square of the given fix16_t.
 
 ### Arguments
 
@@ -1200,8 +1232,6 @@ Source: [fix16.c:257](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 static inline fix16_t fix16_sq ( fix16_t x )
 ```
-
-Returns the square of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -1236,6 +1266,8 @@ Source: [fix16.h:214](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_160cee2b171c190d"></a>
 ## `fix16_sqrt`
 
+Returns the square root of the given fix16_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1248,7 +1280,16 @@ Source: [fix16.h:214](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 ```
 
-Returns the square root of the given fix16_t.
+**Native result:** `fix16_t`.
+
+**Call shape [`fix16_sqrt`](../number.lm2#L12384):**
+
+```lm2
+number\fixed\libfixmath\fix16_sqrt(input_inValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The square root algorithm is quite directly from
 http://en.wikipedia.org/wiki/Methods_of_computing_square_roots#Binary_numeral_system_.28base_2.29
@@ -1259,13 +1300,7 @@ Note that for negative numbers we return -sqrt(-inValue).
 Not sure if someone relies on this behaviour, but not going
 to break it for now. It doesn't slow the code much overall.
 
-**Native result:** `fix16_t`.
-
-**Call shape [`fix16_sqrt`](../number.lm2#L12384):**
-
-```lm2
-number\fixed\libfixmath\fix16_sqrt(input_inValue)
-```
+</details>
 
 **C implementation:** [fix16_sqrt.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_sqrt.c&lang=en#line-12)
 
@@ -1341,6 +1376,8 @@ Source: [fix16.h:128](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_8627d20720866ff6"></a>
 ## `fix16_tan`
 
+Returns the tangent of the given fix16_t.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1352,8 +1389,6 @@ Source: [fix16.h:128](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 ```
-
-Returns the tangent of the given fix16_t.
 
 **Native result:** `fix16_t`.
 
@@ -1463,6 +1498,8 @@ Source: [fix16.h:61](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 <a id="method-capi_1cde697f21d1a5fd"></a>
 ## `fix16_to_str`
 
+Convert fix16_t value to a string. Required buffer length for largest values is 13 bytes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1474,8 +1511,6 @@ Source: [fix16.h:61](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf91
 ```c
 extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
 ```
-
-Convert fix16_t value to a string. Required buffer length for largest values is 13 bytes.
 
 **Native result:** `void`.
 
@@ -1525,6 +1560,8 @@ Source: [fix16.h:246](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 <a id="method-capi_618bdcb3cef9e74d"></a>
 ## `fract32_create`
 
+Creates a fraction using unsigned integers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1537,8 +1574,6 @@ Source: [fix16.h:246](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf9
 ```c
 extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator )
 ```
-
-Creates a fraction using unsigned integers.
 
 **Result:** a fraction using the given numerator and denominator
 
@@ -1574,6 +1609,8 @@ Source: [fract32.h:17](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 <a id="method-capi_2ba7596543c72b46"></a>
 ## `fract32_invert`
 
+Inverts the given fraction, swapping the numerator and the denominator.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1585,8 +1622,6 @@ Source: [fract32.h:17](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 ```c
 extern fract32_t fract32_invert ( fract32_t inFract )
 ```
-
-Inverts the given fraction, swapping the numerator and the denominator.
 
 **Native result:** `fract32_t`.
 
@@ -1606,6 +1641,8 @@ Source: [fract32.h:24](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 <a id="method-capi_c700a5e255bdb3df"></a>
 ## `fract32_smul`
 
+Performs saturated (overflow-protected) multiplication with the two given fractions and returns the result as a signed integer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1618,8 +1655,6 @@ Source: [fract32.h:24](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 ```c
 extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
 ```
-
-Performs saturated (overflow-protected) multiplication with the two given fractions and returns the result as a signed integer.
 
 **Native result:** `int32_t`.
 
@@ -1639,6 +1674,8 @@ Source: [fract32.h:33](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 <a id="method-capi_3bb07d635308c741"></a>
 ## `fract32_usmul`
 
+Performs unsigned saturated (overflow-protected) multiplication with the two given fractions and returns the result as an unsigned integer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1651,8 +1688,6 @@ Source: [fract32.h:33](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 ```c
 extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
 ```
-
-Performs unsigned saturated (overflow-protected) multiplication with the two given fractions and returns the result as an unsigned integer.
 
 **Native result:** `uint32_t`.
 
@@ -1672,6 +1707,8 @@ Source: [fract32.h:29](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 <a id="method-capi_f94f26a077d4e61b"></a>
 ## `uint32_log2`
 
+Performs an unsigned log-base2 on the specified unsigned integer and returns the result.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1683,8 +1720,6 @@ Source: [fract32.h:29](https://github.com/PetteriAimonen/libfixmath/blob/aa19cbf
 ```c
 extern uint32_t uint32_log2 ( uint32_t inVal )
 ```
-
-Performs an unsigned log-base2 on the specified unsigned integer and returns the result.
 
 **Native result:** `uint32_t`.
 

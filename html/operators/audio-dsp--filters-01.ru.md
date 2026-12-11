@@ -58,6 +58,17 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   audio\dsp\liquid_dsp\bilinear_nd(input__b input__b_order input__a input__a_order input__m input__bd input__ad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  b[0] + b[1]*s + ... + b[nb]*s^(nb-1) H(s) = ----------------------------------- a[0] + a[1]*s + ... + а[на]*s^(на-1)
+
+  вычисляет H(z) = H( s -> _m*(z-1)/(z+1)) и расширяется как
+
+  bd[0] + bd[1]*z^-1 + ... + bd[nb]*z^-n H(z) = -------------------------------------- ad[0] + ad[1]*z^-1 + ... + объявление[nb]*z^-m
+
+  </details>
+
   **Реализация C:** [iirdes.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fiirdes.c&lang=ru#line-294)
 
   Источник: [liquid.h:3054](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3054) · [liquid.h:3074](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L3074)
@@ -93,6 +104,13 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   ```lm2
   audio\dsp\liquid_dsp\butter_azpkf(input__n input__za input__pa input__ka)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычислите аналоговые нули, полюса, коэффициент усиления фильтра Баттерворта нижних частот, группируя комплексно-сопряженные элементы вместе. Если порядок фильтра нечетный, единственный вещественный полюс (-1) находится в конце array.  В аналоговом фильтре Баттерворта нулей нет.  Выигрыш – единство.
+
+  </details>
 
   **Реализация C:** [butter.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fbutter.c&lang=ru#line-44)
 
@@ -213,6 +231,13 @@ FIR-фильтр хранит коэффициенты и историю вхо�
 
   В `taps` получим оценку числа коэффициентов фильтра.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  оценить требуемую длину фильтра с учетом пропускной способности перехода и затухания в полосе задерживания
+
+  </details>
+
   **Реализация C:** [firdes.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-76)
 
   Источник: [firdes.c:72](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L72) · [liquid.h:2627](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2627)
@@ -230,6 +255,13 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   ```lm2
   audio\dsp\liquid_dsp\fir_group_delay(input__h input__n input__fc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычислить групповую задержку для фильтра FIR
+
+  </details>
 
   **Реализация C:** [group_delay.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fgroup_delay.c&lang=ru#line-34)
 
@@ -249,6 +281,13 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   audio\dsp\liquid_dsp\firdespm_copy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  копировать object
+
+  </details>
+
   **Реализация C:** [firdespm.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=ru#line-413)
 
   Источник: [firdespm.c:412](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdespm.c#L412) · [liquid.h:2741](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2741)
@@ -266,6 +305,13 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   ```lm2
   audio\dsp\liquid_dsp\firdespm_create(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object firdespm
+
+  </details>
 
   **Реализация C:** [firdespm.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=ru#line-221)
 
@@ -375,6 +421,13 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   audio\dsp\liquid_dsp\firdespm_run(input__h_len input__num_bands input__bands input__des input__weights input__wtype input__btype input__h)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  запустить проектирование фильтра (полный жизненный цикл object)
+
+  </details>
+
   **Реализация C:** [firdespm.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdespm.c&lang=ru#line-142)
 
   Источник: [firdespm.c:133](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdespm.c#L133) · [liquid.h:2668](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2668)
@@ -392,6 +445,13 @@ FIR-фильтр хранит коэффициенты и историю вхо�
   ```lm2
   audio\dsp\liquid_dsp\iir_group_delay(input__b input__nb input__a input__na input__fc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычислить групповую задержку для фильтра IIR
+
+  </details>
 
   **Реализация C:** [group_delay.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fgroup_delay.c&lang=ru#line-64)
 

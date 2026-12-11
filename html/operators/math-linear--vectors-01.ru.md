@@ -42,6 +42,13 @@
   math\linear\cglm\cross(input_a input_b input_d)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это просто удобная обертка
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1134)
 
   Источник: [vec3.h:1123](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1123) · [vec3.h:1134](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1134)
@@ -62,6 +69,13 @@
   math\linear\cglm\dot(input_a input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это просто удобная обертка
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1150)
 
   Источник: [vec3.h:1138](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1138) · [vec3.h:1150](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1150)
@@ -80,6 +94,13 @@
   math\linear\cglm\normalize(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это просто удобная обертка
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:1163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1163)
 
   Источник: [vec3.h:1154](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1154) · [vec3.h:1163](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1163)
@@ -97,6 +118,13 @@
   ```lm2
   math\linear\cglm\normalize_to(input_v input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это просто удобная обертка
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:1177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1177)
 
@@ -190,6 +218,13 @@
   math\linear\cglm\vec3_addadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-426)
 
   Источник: [vec3.h:415](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L415) · [vec3.h:426](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L426)
@@ -225,6 +260,13 @@
   ```lm2
   math\linear\cglm\vec3_addsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-545)
 
@@ -578,6 +620,13 @@
   math\linear\cglm\vec3_faceforward(input_n input_v input_nref input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ориентирует вектор так, чтобы он указывал от поверхности, как это определено его нормалью
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1207)
 
   Источник: [vec3.h:1195](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1195) · [vec3.h:1207](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1207)
@@ -664,6 +713,13 @@
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: может переполниться
+
+  </details>
+
   **Реализация в заголовке:** [vec3-ext.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-329)
 
   Источник: [vec3-ext.h:320](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3-ext.h#L320) · [vec3-ext.h:329](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3-ext.h#L329)
@@ -736,6 +792,13 @@
   math\linear\cglm\vec3_lerp(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + s * (до – от)
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-959)
 
   Источник: [vec3.h:947](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L947) · [vec3.h:959](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L959)
@@ -753,6 +816,13 @@
   ```lm2
   math\linear\cglm\vec3_lerpc(input_from input_to input_t input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + s * (до – от)
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-981)
 
@@ -808,6 +878,13 @@
   math\linear\cglm\vec3_maxadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-494)
 
   Источник: [vec3.h:483](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L483) · [vec3.h:494](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L494)
@@ -825,6 +902,13 @@
   ```lm2
   math\linear\cglm\vec3_maxsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-596)
 
@@ -880,6 +964,13 @@
   math\linear\cglm\vec3_minadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-511)
 
   Источник: [vec3.h:500](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L500) · [vec3.h:511](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L511)
@@ -897,6 +988,13 @@
   ```lm2
   math\linear\cglm\vec3_minsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-613)
 
@@ -934,6 +1032,13 @@
   math\linear\cglm\vec3_mix(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + s * (до – от)
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-997)
 
   Источник: [vec3.h:985](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L985) · [vec3.h:997](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L997)
@@ -951,6 +1056,13 @@
   ```lm2
   math\linear\cglm\vec3_mixc(input_from input_to input_t input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + s * (до – от)
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1013)
 
@@ -1006,6 +1118,13 @@
   math\linear\cglm\vec3_muladd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-460)
 
   Источник: [vec3.h:449](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L449) · [vec3.h:460](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L460)
@@ -1023,6 +1142,13 @@
   ```lm2
   math\linear\cglm\vec3_muladds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-477)
 
@@ -1042,6 +1168,13 @@
   math\linear\cglm\vec3_mulsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-562)
 
   Источник: [vec3.h:551](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L551) · [vec3.h:562](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L562)
@@ -1059,6 +1192,13 @@
   ```lm2
   math\linear\cglm\vec3_mulsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-579)
 
@@ -1136,6 +1276,13 @@
   math\linear\cglm\vec3_norm2(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  мы можем использовать эту function вместо вызова норма * норма, потому что она вызовет function sqrtf дважды, но с помощью этой function мы можем избежать вызова function, возможно, это не хорошее имя для этой function
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-213)
 
   Источник: [vec3.h:200](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L200) · [vec3.h:213](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L213)
@@ -1156,6 +1303,14 @@
   math\linear\cglm\vec3_norm_inf(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вычисляет:
+  inf норма = max(|v[0]|, |v[1]|, |v[2]|)
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-268)
 
   Источник: [vec3.h:253](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L253) · [vec3.h:268](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L268)
@@ -1175,6 +1330,14 @@
   ```lm2
   math\linear\cglm\vec3_norm_one(input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вычисляет:
+  р = |v[0]| + |v[1]| + |v[2]|
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-247)
 
@@ -1320,6 +1483,14 @@
   math\linear\cglm\vec3_refract(input_v input_n input_eta input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет вектор преломления на основе закона Снеллиуса. Если происходит полное внутреннее отражение (угол слишком велик для данной эта), dest устанавливается в ноль и возвращает false.
+  В противном случае вычисляет вектор преломления, сохраняет его в dest и возвращает true.
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1248)
 
   Источник: [vec3.h:1232](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1232) · [vec3.h:1248](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1248)
@@ -1373,6 +1544,14 @@
   ```lm2
   math\linear\cglm\vec3_rotate_m4(input_m input_v input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  format матрицы должен быть (без перспективы):
+  a b c x e f g y i j k z 0  0  0  w
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-789)
 
@@ -1428,6 +1607,13 @@
   math\linear\cglm\vec3_sign(input_v input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Важно: он возвращает 0 для ввода нуля/NaN.
+
+  </details>
+
   **Реализация в заголовке:** [vec3-ext.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=ru#line-225)
 
   Источник: [vec3-ext.h:216](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3-ext.h#L216) · [vec3-ext.h:225](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3-ext.h#L225)
@@ -1446,6 +1632,13 @@
   math\linear\cglm\vec3_smoothinterp(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + s * (до – от)
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1076)
 
   Источник: [vec3.h:1064](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1064) · [vec3.h:1076](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L1076)
@@ -1463,6 +1656,13 @@
   ```lm2
   math\linear\cglm\vec3_smoothinterpc(input_from input_to input_t input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + s * (до – от)
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1098)
 
@@ -1608,6 +1808,13 @@
   math\linear\cglm\vec3_subadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-443)
 
   Источник: [vec3.h:432](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L432) · [vec3.h:443](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L443)
@@ -1644,6 +1851,13 @@
   math\linear\cglm\vec3_subsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec3.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-528)
 
   Источник: [vec3.h:517](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L517) · [vec3.h:528](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec3.h#L528)
@@ -1679,6 +1893,13 @@
   ```lm2
   math\linear\cglm\vec3_swizzle(input_v input_mask input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вы можете использовать существующие mask, например. GLM_XXX, GLM_ZYX
+
+  </details>
 
   **Реализация в заголовке:** [vec3.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=ru#line-1113)
 
@@ -1779,6 +2000,13 @@
   math\linear\cglm\ivec2_addadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec2.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-285)
 
   Источник: [ivec2.h:274](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L274) · [ivec2.h:285](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L285)
@@ -1796,6 +2024,13 @@
   ```lm2
   math\linear\cglm\ivec2_addadds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec2.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-301)
 
@@ -1833,6 +2068,13 @@
   math\linear\cglm\ivec2_addsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec2.h:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-445)
 
   Источник: [ivec2.h:434](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L434) · [ivec2.h:445](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L445)
@@ -1850,6 +2092,13 @@
   ```lm2
   math\linear\cglm\ivec2_addsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec2.h:461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-461)
 
@@ -1906,6 +2155,13 @@
   ```lm2
   math\linear\cglm\ivec2_cross(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  REF: http://allenchou.net/2013/07/cross-product-of-2d-vectors/
+
+  </details>
 
   **Реализация в заголовке:** [ivec2.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-144)
 
@@ -2087,6 +2343,13 @@
   math\linear\cglm\ivec2_maxadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec2.h:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-381)
 
   Источник: [ivec2.h:370](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L370) · [ivec2.h:381](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L381)
@@ -2104,6 +2367,13 @@
   ```lm2
   math\linear\cglm\ivec2_maxsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec2.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-509)
 
@@ -2141,6 +2411,13 @@
   math\linear\cglm\ivec2_minadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec2.h:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-397)
 
   Источник: [ivec2.h:386](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L386) · [ivec2.h:397](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L397)
@@ -2158,6 +2435,13 @@
   ```lm2
   math\linear\cglm\ivec2_minsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec2.h:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-525)
 
@@ -2231,6 +2515,13 @@
   math\linear\cglm\ivec2_muladd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec2.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-349)
 
   Источник: [ivec2.h:338](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L338) · [ivec2.h:349](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L349)
@@ -2248,6 +2539,13 @@
   ```lm2
   math\linear\cglm\ivec2_muladds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec2.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-365)
 
@@ -2267,6 +2565,13 @@
   math\linear\cglm\ivec2_mulsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec2.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-477)
 
   Источник: [ivec2.h:466](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L466) · [ivec2.h:477](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L477)
@@ -2284,6 +2589,13 @@
   ```lm2
   math\linear\cglm\ivec2_mulsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec2.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-493)
 
@@ -2373,6 +2685,13 @@
   math\linear\cglm\ivec2_subadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec2.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-317)
 
   Источник: [ivec2.h:306](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L306) · [ivec2.h:317](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L317)
@@ -2390,6 +2709,13 @@
   ```lm2
   math\linear\cglm\ivec2_subadds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec2.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-333)
 
@@ -2427,6 +2753,13 @@
   math\linear\cglm\ivec2_subsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec2.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-413)
 
   Источник: [ivec2.h:402](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L402) · [ivec2.h:413](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec2.h#L413)
@@ -2444,6 +2777,13 @@
   ```lm2
   math\linear\cglm\ivec2_subsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec2.h:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=ru#line-429)
 
@@ -2544,6 +2884,13 @@
   math\linear\cglm\ivec3_addadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec3.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-314)
 
   Источник: [ivec3.h:303](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L303) · [ivec3.h:314](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L314)
@@ -2561,6 +2908,13 @@
   ```lm2
   math\linear\cglm\ivec3_addadds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec3.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-331)
 
@@ -2598,6 +2952,13 @@
   math\linear\cglm\ivec3_addsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec3.h:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-484)
 
   Источник: [ivec3.h:473](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L473) · [ivec3.h:484](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L484)
@@ -2615,6 +2976,13 @@
   ```lm2
   math\linear\cglm\ivec3_addsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec3.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-501)
 
@@ -2820,6 +3188,13 @@
   math\linear\cglm\ivec3_maxadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec3.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-416)
 
   Источник: [ivec3.h:405](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L405) · [ivec3.h:416](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L416)
@@ -2837,6 +3212,13 @@
   ```lm2
   math\linear\cglm\ivec3_maxsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec3.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-552)
 
@@ -2874,6 +3256,13 @@
   math\linear\cglm\ivec3_minadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec3.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-433)
 
   Источник: [ivec3.h:422](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L422) · [ivec3.h:433](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L433)
@@ -2891,6 +3280,13 @@
   ```lm2
   math\linear\cglm\ivec3_minsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec3.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-569)
 
@@ -2928,6 +3324,13 @@
   math\linear\cglm\ivec3_mod(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Выполняет поэлементное выражение по модулю для каждого компонента векторов `a` и `b`.
+
+  </details>
+
   **Реализация в заголовке:** [ivec3.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-297)
 
   Источник: [ivec3.h:286](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L286) · [ivec3.h:297](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L297)
@@ -2964,6 +3367,13 @@
   math\linear\cglm\ivec3_muladd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec3.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-382)
 
   Источник: [ivec3.h:371](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L371) · [ivec3.h:382](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L382)
@@ -2981,6 +3391,13 @@
   ```lm2
   math\linear\cglm\ivec3_muladds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec3.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-399)
 
@@ -3000,6 +3417,13 @@
   math\linear\cglm\ivec3_mulsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec3.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-518)
 
   Источник: [ivec3.h:507](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L507) · [ivec3.h:518](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L518)
@@ -3017,6 +3441,13 @@
   ```lm2
   math\linear\cglm\ivec3_mulsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec3.h:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-535)
 
@@ -3069,6 +3500,13 @@
   ```lm2
   math\linear\cglm\ivec3_norm2(input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  мы можем использовать эту function вместо вызова норма * норма, потому что она вызовет function sqrtf дважды, но с помощью этой function мы можем избежать вызова function, возможно, это не хорошее имя для этой function
+
+  </details>
 
   **Реализация в заголовке:** [ivec3.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-148)
 
@@ -3158,6 +3596,13 @@
   math\linear\cglm\ivec3_subadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec3.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-348)
 
   Источник: [ivec3.h:337](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L337) · [ivec3.h:348](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L348)
@@ -3175,6 +3620,13 @@
   ```lm2
   math\linear\cglm\ivec3_subadds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec3.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-365)
 
@@ -3212,6 +3664,13 @@
   math\linear\cglm\ivec3_subsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec3.h:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-450)
 
   Источник: [ivec3.h:439](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L439) · [ivec3.h:450](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec3.h#L450)
@@ -3229,6 +3688,13 @@
   ```lm2
   math\linear\cglm\ivec3_subsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec3.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=ru#line-467)
 
@@ -3329,6 +3795,13 @@
   math\linear\cglm\ivec4_addadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec4.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-222)
 
   Источник: [ivec4.h:211](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L211) · [ivec4.h:222](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L222)
@@ -3346,6 +3819,13 @@
   ```lm2
   math\linear\cglm\ivec4_addadds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec4.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-240)
 
@@ -3383,6 +3863,13 @@
   math\linear\cglm\ivec4_addsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec4.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-402)
 
   Источник: [ivec4.h:391](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L391) · [ivec4.h:402](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L402)
@@ -3400,6 +3887,13 @@
   ```lm2
   math\linear\cglm\ivec4_addsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec4.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-420)
 
@@ -3507,6 +4001,13 @@
   math\linear\cglm\ivec4_maxadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec4.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-330)
 
   Источник: [ivec4.h:319](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L319) · [ivec4.h:330](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L330)
@@ -3524,6 +4025,13 @@
   ```lm2
   math\linear\cglm\ivec4_maxsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec4.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-474)
 
@@ -3561,6 +4069,13 @@
   math\linear\cglm\ivec4_minadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec4.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-348)
 
   Источник: [ivec4.h:337](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L337) · [ivec4.h:348](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L348)
@@ -3578,6 +4093,13 @@
   ```lm2
   math\linear\cglm\ivec4_minsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec4.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-492)
 
@@ -3633,6 +4155,13 @@
   math\linear\cglm\ivec4_muladd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec4.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-294)
 
   Источник: [ivec4.h:283](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L283) · [ivec4.h:294](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L294)
@@ -3650,6 +4179,13 @@
   ```lm2
   math\linear\cglm\ivec4_muladds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec4.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-312)
 
@@ -3669,6 +4205,13 @@
   math\linear\cglm\ivec4_mulsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec4.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-438)
 
   Источник: [ivec4.h:427](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L427) · [ivec4.h:438](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L438)
@@ -3686,6 +4229,13 @@
   ```lm2
   math\linear\cglm\ivec4_mulsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec4.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-456)
 
@@ -3775,6 +4325,13 @@
   math\linear\cglm\ivec4_subadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec4.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-258)
 
   Источник: [ivec4.h:247](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L247) · [ivec4.h:258](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L258)
@@ -3792,6 +4349,13 @@
   ```lm2
   math\linear\cglm\ivec4_subadds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec4.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-276)
 
@@ -3829,6 +4393,13 @@
   math\linear\cglm\ivec4_subsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [ivec4.h:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-366)
 
   Источник: [ivec4.h:355](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L355) · [ivec4.h:366](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/ivec4.h#L366)
@@ -3846,6 +4417,13 @@
   ```lm2
   math\linear\cglm\ivec4_subsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [ivec4.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=ru#line-384)
 
@@ -3969,6 +4547,13 @@
   math\linear\cglm\vec2_addadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec2.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-331)
 
   Источник: [vec2.h:320](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L320) · [vec2.h:331](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L331)
@@ -4004,6 +4589,13 @@
   ```lm2
   math\linear\cglm\vec2_addsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec2.h:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-443)
 
@@ -4132,6 +4724,13 @@
   ```lm2
   math\linear\cglm\vec2_cross(input_a input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  REF: http://allenchou.net/2013/07/cross-product-of-2d-vectors/
+
+  </details>
 
   **Реализация в заголовке:** [vec2.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-152)
 
@@ -4445,6 +5044,13 @@
   math\linear\cglm\vec2_lerp(input_from input_to input_t input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  формула: от + s * (до – от)
+
+  </details>
+
   **Реализация в заголовке:** [vec2.h:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-715)
 
   Источник: [vec2.h:703](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L703) · [vec2.h:715](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L715)
@@ -4499,6 +5105,13 @@
   math\linear\cglm\vec2_maxadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec2.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-395)
 
   Источник: [vec2.h:384](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L384) · [vec2.h:395](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L395)
@@ -4516,6 +5129,13 @@
   ```lm2
   math\linear\cglm\vec2_maxsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec2.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-491)
 
@@ -4571,6 +5191,13 @@
   math\linear\cglm\vec2_minadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec2.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-411)
 
   Источник: [vec2.h:400](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L400) · [vec2.h:411](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L411)
@@ -4588,6 +5215,13 @@
   ```lm2
   math\linear\cglm\vec2_minsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec2.h:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-507)
 
@@ -4661,6 +5295,13 @@
   math\linear\cglm\vec2_muladd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec2.h:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-363)
 
   Источник: [vec2.h:352](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L352) · [vec2.h:363](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L363)
@@ -4678,6 +5319,13 @@
   ```lm2
   math\linear\cglm\vec2_muladds(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec2.h:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-379)
 
@@ -4697,6 +5345,13 @@
   math\linear\cglm\vec2_mulsub(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec2.h:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-459)
 
   Источник: [vec2.h:448](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L448) · [vec2.h:459](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L459)
@@ -4714,6 +5369,13 @@
   ```lm2
   math\linear\cglm\vec2_mulsubs(input_a input_s input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec2.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-475)
 
@@ -4802,6 +5464,13 @@
   ```lm2
   math\linear\cglm\vec2_norm2(input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  мы можем использовать эту function вместо вызова норма * норма, потому что она вызовет function sqrtf дважды, но с помощью этой function мы можем избежать вызова function, возможно, это не хорошее имя для этой function
+
+  </details>
 
   **Реализация в заголовке:** [vec2.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-170)
 
@@ -4911,6 +5580,14 @@
   math\linear\cglm\vec2_refract(input_v input_n input_eta input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вычисляет вектор преломления на основе закона Снеллиуса. Если происходит полное внутреннее отражение (угол слишком велик для данной эта), dest устанавливается в ноль и возвращает false.
+  В противном случае вычисляет вектор преломления, сохраняет его в dest и возвращает true.
+
+  </details>
+
   **Реализация в заголовке:** [vec2.h:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-782)
 
   Источник: [vec2.h:766](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L766) · [vec2.h:782](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L782)
@@ -4928,6 +5605,14 @@
   ```lm2
   math\linear\cglm\vec2_rotate(input_v input_angle input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Формула:
+  𝑥2 = cos(a)𝑥1 − sin(a)𝑦1 𝑦2 = sin(a)𝑥1 + cos(a)𝑦1
+
+  </details>
 
   **Реализация в заголовке:** [vec2.h:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-590)
 
@@ -4982,6 +5667,13 @@
   ```lm2
   math\linear\cglm\vec2_sign(input_v input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Важно: он возвращает 0 для ввода нуля/NaN.
+
+  </details>
 
   **Реализация в заголовке:** [vec2-ext.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=ru#line-190)
 
@@ -5091,6 +5783,13 @@
   math\linear\cglm\vec2_subadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec2.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-347)
 
   Источник: [vec2.h:336](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L336) · [vec2.h:347](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec2.h#L347)
@@ -5126,6 +5825,13 @@
   ```lm2
   math\linear\cglm\vec2_subsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec2.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=ru#line-427)
 
@@ -5312,6 +6018,13 @@
   math\linear\cglm\vec4_addadd(input_a input_b input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator +=, поэтому необходимо инициализировать dest
+
+  </details>
+
   **Реализация в заголовке:** [vec4.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-548)
 
   Источник: [vec4.h:537](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L537) · [vec4.h:548](https://github.com/recp/cglm/blob/888aca08d5bdf38e873ec23d6cac42d7f23a669c/include/cglm/vec4.h#L548)
@@ -5347,6 +6060,13 @@
   ```lm2
   math\linear\cglm\vec4_addsub(input_a input_b input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  применяется operator -=, поэтому необходимо инициализировать dest
+
+  </details>
 
   **Реализация в заголовке:** [vec4.h:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=ru#line-746)
 

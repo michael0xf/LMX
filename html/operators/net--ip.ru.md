@@ -94,6 +94,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_frag(input_p input_netif input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разрежьте datagram на куски размером MTU и отправьте их по порядку, указав PBUF_REFs в p.
+
+  </details>
+
   **Реализация C:** [ip4_frag.c:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=ru#line-742)
 
   Источник: [ip4_frag.c:729](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_frag.c#L729) · [ip4_frag.h:91](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_frag.h#L91)
@@ -113,6 +120,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   ```lm2
   net\lwip\ip4_input(input_p input_inp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Наконец, packet отправляется function ввода протокола верхнего уровня.
+
+  </details>
 
   **Реализация C:** [ip4.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=ru#line-460)
 
@@ -175,6 +189,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: ip_id: RFC791  «некоторые хосты могут просто использовать уникальные идентификаторы независимо от места назначения»
+
+  </details>
+
   **Реализация C:** [ip4.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=ru#line-821)
 
   Источник: [ip4.c:795](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4.c#L795) · [ip4.h:74](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4.h#L74)
@@ -192,6 +213,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   ```lm2
   net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  @ param ip_options pointer на параметры IP, скопированный в заголовок IP @ param optlen длина ip_options
+
+  </details>
 
   **Реализация C:** [ip4.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=ru#line-836)
 
@@ -299,6 +327,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_frag(input_p input_netif input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разрежьте datagram на куски размером MTU и отправьте их по порядку, указав PBUF_REFs в p.
+
+  </details>
+
   **Реализация C:** [ip6_frag.c:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=ru#line-736)
 
   Источник: [ip6_frag.c:723](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_frag.c#L723) · [ip6_frag.h:145](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_frag.h#L145)
@@ -319,6 +354,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip6_input(input_p input_inp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Наконец, packet отправляется function ввода протокола верхнего уровня.
+
+  </details>
+
   **Реализация C:** [ip6.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-509)
 
   Источник: [ip6.c:494](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6.c#L494) · [ip6.h:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6.h#L62)
@@ -338,6 +380,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   ```lm2
   net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Используется MLD при отправке отчета/сообщения о завершении прослушивателя многоадресной рассылки.
+
+  </details>
 
   **Реализация C:** [ip6.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=ru#line-1406)
 
@@ -502,6 +551,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\ip_reass_tmr()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Должен вызываться каждую 1000 мс (определяется IP_TMR_INTERVAL).
+
+  </details>
+
   **Реализация C:** [ip4_frag.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_frag.c&lang=ru#line-128)
 
   Источник: [ip4_frag.c:121](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_frag.c#L121) · [ip4_frag.h:71](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_frag.h#L71)
@@ -517,6 +573,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   ```lm2
   net\lwip\raw_new_ip_type(input_type input_proto)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: raw_remove()
+
+  </details>
 
   **Реализация C:** [raw.c:636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-636)
 
@@ -553,6 +616,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   ```lm2
   net\lwip\udp_new_ip_type(input_type)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  см.: udp_remove()
+
+  </details>
 
   **Реализация C:** [udp.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=ru#line-1265)
 
@@ -737,6 +807,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\icmp6_packet_too_big(input_p input_mtu)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
+
+  </details>
+
   **Реализация C:** [icmp6.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-236)
 
   Источник: [icmp6.c:225](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L225) · [icmp6.h:58](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L58)
@@ -850,6 +927,18 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   ```lm2
   net\lwip\pbuf_chain(input_head input_tail)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: pbufs должны принадлежать одному и тому же packet.
+  примечание: MAY не может быть вызван в queue packet.
+
+  field ->tot_len всех pbufs головной цепочки скорректированы.
+  field ->next последнего pbuf головной цепочки корректируется.
+  field ->ref первого pbuf хвостовой цепочки настраивается.
+
+  </details>
 
   **Реализация C:** [pbuf.c:900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-900)
 
@@ -982,6 +1071,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_dechain(input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Делает field p->tot_len равным p->len.
+
+  Примечание. Не может быть вызван в queue packet.
+
+  </details>
+
   **Реализация C:** [pbuf.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-917)
 
   Источник: [pbuf.c:908](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L908) · [pbuf.h:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L297)
@@ -1022,6 +1120,21 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_free(input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предполагая, что существуют цепочки a->b->c со следующими reference count, вызов pbuf_free(a) приводит к:
+
+  1->2->3  становится ...1->3
+  3->3->3  становится 2->3->3
+  1->1->2  становится ......1
+  2->1->1  становится 1->1->1
+  1->1->1  становится .......
+
+  примечание: счетчик ссылок pbuf равен количеству pointer, ссылающихся на pbuf (или на pbuf).
+
+  </details>
+
   **Реализация C:** [pbuf.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-729)
 
   Источник: [pbuf.c:695](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L695) · [pbuf.h:293](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L293)
@@ -1055,6 +1168,13 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   ```lm2
   net\lwip\pbuf_free_ooseq()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это должно быть сделано в правильном context thread, поэтому эту function можно использовать только с NO_SYS=0  и через tcpip_callback.
+
+  </details>
 
   **Реализация C:** [pbuf.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-128)
 
@@ -1162,6 +1282,16 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   net\lwip\pbuf_realloc(input_p input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если pbuf равен ROM/REF, , изменяются только field ->tot_len и ->len.
+  Примечание. Не может быть вызван в queue packet.
+
+  Примечание. Несмотря на свое название, pbuf_realloc не может увеличивать размер pbuf (цепочки).
+
+  </details>
+
   **Реализация C:** [pbuf.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-404)
 
   Источник: [pbuf.c:387](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/pbuf.c#L387) · [pbuf.h:282](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/pbuf.h#L282)
@@ -1224,7 +1354,7 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
 
 - [`net\pbuf_strstr`](../../docs/core_catalog/bindings/net.lm2#L20318)
 
-  Найдите вхождение substr длиной substr_len в pbuf p, начните со offset start_offset. Внимание: в отличие от strstr(), здесь не заканчивается первый \0 в string pbuf/source!
+  Найдите вхождение substr длиной substr_len в pbuf p, начните со offset start_offset.
 
   **Результат:** 0xFFFF, если substr не найден в p или index, где он был найден
 
@@ -1233,6 +1363,15 @@ IP передаёт отдельные пакеты; ICMP сообщает о с
   ```lm2
   net\lwip\pbuf_strstr(input_p input_substr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите вхождение substr длиной substr_len в pbuf p, начните со offset start_offset.
+
+  Внимание: в отличие от strstr(), здесь не заканчивается первый \0 в string pbuf/source!
+
+  </details>
 
   **Реализация C:** [pbuf.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=ru#line-1543)
 
@@ -1315,6 +1454,13 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\icmp6_dest_unreach(input_p input_c)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
+
+  </details>
+
   **Реализация C:** [icmp6.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-220)
 
   Источник: [icmp6.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L209) · [icmp6.h:57](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L57)
@@ -1332,6 +1478,13 @@ ICMP обрабатывает служебные ответы и сообщен�
   ```lm2
   net\lwip\icmp6_input(input_p input_inp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Будет генерировать ответ на эхо-запросы. Остальные сообщения перенаправляются на nd6_input или mld6_input.
+
+  </details>
 
   **Реализация C:** [icmp6.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-83)
 
@@ -1351,6 +1504,13 @@ ICMP обрабатывает служебные ответы и сообщен�
   net\lwip\icmp6_param_problem(input_p input_c input_pointer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны, а вычисленное offset будет неправильным (рассчитано по ip6_current_header()).
+
+  </details>
+
   **Реализация C:** [icmp6.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-292)
 
   Источник: [icmp6.c:279](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/icmp6.c#L279) · [icmp6.h:62](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/icmp6.h#L62)
@@ -1368,6 +1528,13 @@ ICMP обрабатывает служебные ответы и сообщен�
   ```lm2
   net\lwip\icmp6_time_exceeded(input_p input_c)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function необходимо использовать только в прямом ответе на packet, который принимается прямо сейчас. В противном случае адресные зоны будут потеряны.
+
+  </details>
 
   **Реализация C:** [icmp6.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-252)
 
@@ -1404,6 +1571,13 @@ ICMP обрабатывает служебные ответы и сообщен�
   ```lm2
   net\lwip\icmp_input(input_p input_inp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В настоящее время обрабатывает только эхо-запросы icmp и отправляет эхо-ответ.
+
+  </details>
 
   **Реализация C:** [icmp.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=ru#line-80)
 

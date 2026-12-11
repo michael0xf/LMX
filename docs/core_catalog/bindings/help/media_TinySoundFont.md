@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_5afbbd2e0744d75a"></a>
 ## `tml_free`
 
+Free all the memory of the linked message list (can also call free() manually)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,8 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 TMLDEF void tml_free ( tml_message * f )
 ```
-
-Free all the memory of the linked message list (can also call free() manually)
 
 **Native result:** `TMLDEF void`.
 
@@ -67,6 +67,8 @@ Source: [tml.h:140](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_4ad8a8d6d2152512"></a>
 ## `tml_get_info`
 
+Get infos about this loaded MIDI file, returns the note count NULL can be passed for any output value pointer if not needed. (i.e. 1 if channel 15 is used but no other)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -83,8 +85,6 @@ Source: [tml.h:140](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TMLDEF int tml_get_info ( tml_message * first_message , int * used_channels , int * used_programs , int * total_notes , unsigned int * time_first_note , unsigned int * time_length )
 ```
-
-Get infos about this loaded MIDI file, returns the note count NULL can be passed for any output value pointer if not needed. (i.e. 1 if channel 15 is used but no other)
 
 **Native result:** `TMLDEF int`.
 
@@ -104,6 +104,8 @@ Source: [tml.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_7a84557756d9192b"></a>
 ## `tml_get_tempo_value`
 
+Read the tempo (microseconds per quarter note) value from a message with the type TML_SET_TEMPO
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -115,8 +117,6 @@ Source: [tml.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TMLDEF int tml_get_tempo_value ( tml_message * set_tempo_message )
 ```
-
-Read the tempo (microseconds per quarter note) value from a message with the type TML_SET_TEMPO
 
 **Native result:** `TMLDEF int`.
 
@@ -136,6 +136,8 @@ Source: [tml.h:137](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_ddc63b9a40b06947"></a>
 ## `tml_load`
 
+Generic Midi loading method using the stream structure above
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -147,8 +149,6 @@ Source: [tml.h:137](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TMLDEF tml_message * tml_load ( struct tml_stream * stream )
 ```
-
-Generic Midi loading method using the stream structure above
 
 **Native result:** `TMLDEF tml_message *`.
 
@@ -168,6 +168,8 @@ Source: [tml.h:153](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_c493c7a42dd2b68f"></a>
 ## `tml_load_filename`
 
+Directly load a MIDI file from a .mid file path
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -179,8 +181,6 @@ Source: [tml.h:153](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TMLDEF tml_message * tml_load_filename ( const char * filename )
 ```
-
-Directly load a MIDI file from a .mid file path
 
 **Native result:** `TMLDEF tml_message *`.
 
@@ -212,6 +212,8 @@ Source: [tml.h:120](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_8f224458342e90f4"></a>
 ## `tml_load_memory`
 
+Load a MIDI file from a block of memory
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -224,8 +226,6 @@ Source: [tml.h:120](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TMLDEF tml_message * tml_load_memory ( const void * buffer , int size )
 ```
-
-Load a MIDI file from a block of memory
 
 **Native result:** `TMLDEF tml_message *`.
 
@@ -275,6 +275,8 @@ Source: [tml.h:158](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_f2e9ece13cafbdf3"></a>
 ## `tsf_active_voice_count`
 
+Returns the number of active voices
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -286,8 +288,6 @@ Source: [tml.h:158](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF int tsf_active_voice_count ( tsf * f )
 ```
-
-Returns the number of active voices
 
 **Native result:** `TSFDEF int`.
 
@@ -307,6 +307,8 @@ Source: [tsf.h:186](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_85175a4c92ab2315"></a>
 ## `tsf_bank_get_presetname`
 
+Returns the name of a preset by bank and preset number
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -320,8 +322,6 @@ Source: [tsf.h:186](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF const char * tsf_bank_get_presetname ( const tsf * f , int bank , int preset_number )
 ```
-
-Returns the name of a preset by bank and preset number
 
 **Native result:** `TSFDEF const char *`.
 
@@ -532,6 +532,8 @@ Source: [tsf.h:239](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_e497da609bd35e47"></a>
 ## `tsf_channel_get_preset_index`
 
+Get current values set on the channels
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -544,8 +546,6 @@ Source: [tsf.h:239](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF int tsf_channel_get_preset_index ( tsf * f , int channel )
 ```
-
-Get current values set on the channels
 
 **Native result:** `TSFDEF int`.
 
@@ -754,6 +754,8 @@ Source: [tsf.h:230](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_b32accd926dcfba4"></a>
 ## `tsf_channel_note_on`
 
+Start or stop playing notes on a channel (needs channel preset to be set) (tsf_channel_note_on returns 0 on allocation failure of new voice, otherwise 1)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -768,8 +770,6 @@ Source: [tsf.h:230](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF int tsf_channel_note_on ( tsf * f , int channel , int key , float vel )
 ```
-
-Start or stop playing notes on a channel (needs channel preset to be set) (tsf_channel_note_on returns 0 on allocation failure of new voice, otherwise 1)
 
 **Native result:** `TSFDEF int`.
 
@@ -950,6 +950,8 @@ Source: [tsf.h:218](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_3516db733864dbaa"></a>
 ## `tsf_channel_set_presetindex`
 
+Higher level channel based functions, set up channel parameters preset_number: preset number (alternative to preset_index) flag_mididrums: 0 for normal channels, otherwise apply MIDI drum channel rules bank: instrument bank number (alternative to preset_index) pan: stereo panning value from 0.0 (left) to 1.0 (right) (default 0.5 center) volume: linear volume scale factor (default 1.0 full) pitch_wheel: pitch wheel position 0 to 16383 (default 8192 unpitched) pitch_range: range of the pitch wheel in semitones (default 2.0, total +/- 2 semitones) tuning: tuning of all playing voices in semitones (default 0.0, standard (A440) tuning) flag_sustain: 0 to end notes that were held sustained and disable holding sustain otherwise enable it (tsf_set_preset_number and set_bank_preset return 0 if preset does not exist, otherwise 1) (tsf_channel_set_... return 0 if a new channel needed allocation and that failed, otherwise 1)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -964,8 +966,6 @@ Source: [tsf.h:218](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 TSFDEF int tsf_channel_set_presetindex ( tsf * f , int channel , int preset_index )
 ```
 
-Higher level channel based functions, set up channel parameters preset_number: preset number (alternative to preset_index) flag_mididrums: 0 for normal channels, otherwise apply MIDI drum channel rules bank: instrument bank number (alternative to preset_index) pan: stereo panning value from 0.0 (left) to 1.0 (right) (default 0.5 center) volume: linear volume scale factor (default 1.0 full) pitch_wheel: pitch wheel position 0 to 16383 (default 8192 unpitched) pitch_range: range of the pitch wheel in semitones (default 2.0, total +/- 2 semitones) tuning: tuning of all playing voices in semitones (default 0.0, standard (A440) tuning) flag_sustain: 0 to end notes that were held sustained and disable holding sustain otherwise enable it (tsf_set_preset_number and set_bank_preset return 0 if preset does not exist, otherwise 1) (tsf_channel_set_... return 0 if a new channel needed allocation and that failed, otherwise 1)
-
 **Native result:** `TSFDEF int`.
 
 **Call shape [`tsf_channel_set_presetindex`](../audio.lm2#L496):**
@@ -973,6 +973,13 @@ Higher level channel based functions, set up channel parameters preset_number: p
 ```lm2
 audio\TinySoundFont\tsf_channel_set_presetindex(input_f input_channel input_preset_index)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Higher level channel based functions, set up channel parameters preset_number: preset number (alternative to preset_index) flag_mididrums: 0 for normal channels, otherwise apply MIDI drum channel rules bank: instrument bank number (alternative to preset_index) pan: stereo panning value from 0.0 (left) to 1.0 (right) (default 0.5 center) volume: linear volume scale factor (default 1.0 full) pitch_wheel: pitch wheel position 0 to 16383 (default 8192 unpitched) pitch_range: range of the pitch wheel in semitones (default 2.0, total +/- 2 semitones) tuning: tuning of all playing voices in semitones (default 0.0, standard (A440) tuning) flag_sustain: 0 to end notes that were held sustained and disable holding sustain otherwise enable it (tsf_set_preset_number and set_bank_preset return 0 if preset does not exist, otherwise 1) (tsf_channel_set_... return 0 if a new channel needed allocation and that failed, otherwise 1)
+
+</details>
 
 **Implementation in header:** [tsf.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1804)
 
@@ -1144,6 +1151,8 @@ Source: [tsf.h:231](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_25392c31f14654c5"></a>
 ## `tsf_close`
 
+Free the memory related to this tsf instance
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1155,8 +1164,6 @@ Source: [tsf.h:231](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF void tsf_close ( tsf * f )
 ```
-
-Free the memory related to this tsf instance
 
 **Native result:** `TSFDEF void`.
 
@@ -1176,6 +1183,8 @@ Source: [tsf.h:98](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 <a id="method-capi_df9a966c4510b295"></a>
 ## `tsf_copy`
 
+Copy a tsf instance from an existing one, use tsf_close to close it as well. All copied tsf instances and their original instance are linked, and share the underlying soundfont. This allows loading a soundfont only once, but using it for multiple independent playbacks. (This function isn't thread-safe without locking.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1187,8 +1196,6 @@ Source: [tsf.h:98](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 ```c
 TSFDEF tsf * tsf_copy ( tsf * f )
 ```
-
-Copy a tsf instance from an existing one, use tsf_close to close it as well. All copied tsf instances and their original instance are linked, and share the underlying soundfont. This allows loading a soundfont only once, but using it for multiple independent playbacks. (This function isn't thread-safe without locking.)
 
 **Native result:** `TSFDEF tsf *`.
 
@@ -1208,6 +1215,8 @@ Source: [tsf.h:92](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 <a id="method-capi_1c8aa7870cef8a56"></a>
 ## `tsf_get_presetcount`
 
+Returns the number of presets in the loaded SoundFont
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1219,8 +1228,6 @@ Source: [tsf.h:92](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 ```c
 TSFDEF int tsf_get_presetcount ( const tsf * f )
 ```
-
-Returns the number of presets in the loaded SoundFont
 
 **Native result:** `TSFDEF int`.
 
@@ -1255,6 +1262,8 @@ Source: [tsf.h:107](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_486b056f147d2cf9"></a>
 ## `tsf_get_presetindex`
 
+Returns the preset index from a bank and preset number, or -1 if it does not exist in the loaded SoundFont
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1268,8 +1277,6 @@ Source: [tsf.h:107](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF int tsf_get_presetindex ( const tsf * f , int bank , int preset_number )
 ```
-
-Returns the preset index from a bank and preset number, or -1 if it does not exist in the loaded SoundFont
 
 **Native result:** `TSFDEF int`.
 
@@ -1289,6 +1296,8 @@ Source: [tsf.h:104](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_8a4eb5f102dd917f"></a>
 ## `tsf_get_presetname`
 
+Returns the name of a preset index >= 0 and < tsf_get_presetcount()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1301,8 +1310,6 @@ Source: [tsf.h:104](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF const char * tsf_get_presetname ( const tsf * f , int preset_index )
 ```
-
-Returns the name of a preset index >= 0 and < tsf_get_presetcount()
 
 **Native result:** `TSFDEF const char *`.
 
@@ -1322,6 +1329,8 @@ Source: [tsf.h:110](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_2d1cec361388f64c"></a>
 ## `tsf_load`
 
+Generic SoundFont loading method using the stream structure above
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1333,8 +1342,6 @@ Source: [tsf.h:110](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF tsf * tsf_load ( struct tsf_stream * stream )
 ```
-
-Generic SoundFont loading method using the stream structure above
 
 **Native result:** `TSFDEF tsf *`.
 
@@ -1354,6 +1361,8 @@ Source: [tsf.h:89](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 <a id="method-capi_eff01f1da4cf7ae6"></a>
 ## `tsf_load_filename`
 
+Directly load a SoundFont from a .sf2 file path
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1365,8 +1374,6 @@ Source: [tsf.h:89](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 ```c
 TSFDEF tsf * tsf_load_filename ( const char * filename )
 ```
-
-Directly load a SoundFont from a .sf2 file path
 
 **Native result:** `TSFDEF tsf *`.
 
@@ -1386,6 +1393,8 @@ Source: [tsf.h:69](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 <a id="method-capi_bc1551804c844b00"></a>
 ## `tsf_load_memory`
 
+Load a SoundFont from a block of memory
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1398,8 +1407,6 @@ Source: [tsf.h:69](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 ```c
 TSFDEF tsf * tsf_load_memory ( const void * buffer , int size )
 ```
-
-Load a SoundFont from a block of memory
 
 **Native result:** `TSFDEF tsf *`.
 
@@ -1419,6 +1426,8 @@ Source: [tsf.h:73](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 <a id="method-capi_e7488aa46dd5910f"></a>
 ## `tsf_note_off`
 
+Stop playing a note (bank_note_off returns 0 if preset does not exist, otherwise 1)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1432,8 +1441,6 @@ Source: [tsf.h:73](https://github.com/schellingb/TinySoundFont/blob/a3621a19c650
 ```c
 TSFDEF void tsf_note_off ( tsf * f , int preset_index , int key )
 ```
-
-Stop playing a note (bank_note_off returns 0 if preset does not exist, otherwise 1)
 
 **Native result:** `TSFDEF void`.
 
@@ -1453,6 +1460,8 @@ Source: [tsf.h:178](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_7b29f6374cd9f265"></a>
 ## `tsf_note_off_all`
 
+Stop playing all notes (end with sustain and release)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1464,8 +1473,6 @@ Source: [tsf.h:178](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF void tsf_note_off_all ( tsf * f )
 ```
-
-Stop playing all notes (end with sustain and release)
 
 **Native result:** `TSFDEF void`.
 
@@ -1485,6 +1492,8 @@ Source: [tsf.h:183](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_ed4d04c2447d0540"></a>
 ## `tsf_note_on`
 
+Start playing a note bank: instrument bank number (alternative to preset_index) preset_number: preset number (alternative to preset_index) (tsf_note_on returns 0 if the allocation of a new voice failed, otherwise 1) (tsf_bank_note_on returns 0 if preset does not exist or allocation failed, otherwise 1)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1499,8 +1508,6 @@ Source: [tsf.h:183](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF int tsf_note_on ( tsf * f , int preset_index , int key , float vel )
 ```
-
-Start playing a note bank: instrument bank number (alternative to preset_index) preset_number: preset number (alternative to preset_index) (tsf_note_on returns 0 if the allocation of a new voice failed, otherwise 1) (tsf_bank_note_on returns 0 if preset does not exist or allocation failed, otherwise 1)
 
 **Native result:** `TSFDEF int`.
 
@@ -1553,6 +1560,8 @@ Source: [tsf.h:196](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_35a64b7fc0b0dff8"></a>
 ## `tsf_render_short`
 
+Render output samples into a buffer You can either render as signed 16-bit values (tsf_render_short) or as 32-bit float values (tsf_render_float) flag_mixing: if 0 clear the buffer first, otherwise mix into existing data
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1567,8 +1576,6 @@ Source: [tsf.h:196](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF void tsf_render_short ( tsf * f , short * buffer , int samples , int flag_mixing CPP_DEFAULT0 )
 ```
-
-Render output samples into a buffer You can either render as signed 16-bit values (tsf_render_short) or as 32-bit float values (tsf_render_float) flag_mixing: if 0 clear the buffer first, otherwise mix into existing data
 
 **Native result:** `TSFDEF void`.
 
@@ -1588,6 +1595,8 @@ Source: [tsf.h:189](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_67ce18d22980401c"></a>
 ## `tsf_reset`
 
+Stop all playing notes immediately and reset all channel parameters
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1599,8 +1608,6 @@ Source: [tsf.h:189](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF void tsf_reset ( tsf * f )
 ```
-
-Stop all playing notes immediately and reset all channel parameters
 
 **Native result:** `TSFDEF void`.
 
@@ -1620,6 +1627,8 @@ Source: [tsf.h:101](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_bcd2e06d1ba68838"></a>
 ## `tsf_set_max_voices`
 
+Set the maximum number of voices to play simultaneously Depending on the soundfond, one note can cause many new voices to be started, so don't keep this number too low or otherwise sounds may not play. (tsf_set_max_voices returns 0 if allocation failed, otherwise 1)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1632,8 +1641,6 @@ Source: [tsf.h:101](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF int tsf_set_max_voices ( tsf * f , int max_voices )
 ```
-
-Set the maximum number of voices to play simultaneously Depending on the soundfond, one note can cause many new voices to be started, so don't keep this number too low or otherwise sounds may not play. (tsf_set_max_voices returns 0 if allocation failed, otherwise 1)
 
 **Native result:** `TSFDEF int`.
 
@@ -1653,6 +1660,8 @@ Source: [tsf.h:160](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 <a id="method-capi_7119b990a0e5d12c"></a>
 ## `tsf_set_output`
 
+Thread safety:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1668,7 +1677,16 @@ Source: [tsf.h:160](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 TSFDEF void tsf_set_output ( tsf * f , enum TSFOutputMode outputmode , int samplerate , float global_gain_db CPP_DEFAULT0 )
 ```
 
-Thread safety:
+**Native result:** `TSFDEF void`.
+
+**Call shape [`tsf_set_output`](../audio.lm2#L269):**
+
+```lm2
+audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 1. Rendering / voices:
 
@@ -1694,13 +1712,7 @@ from a different thread.
 Setup the parameters for the voice render methods
 global_gain_db: volume gain in decibels (>0 means higher, <0 means lower)
 
-**Native result:** `TSFDEF void`.
-
-**Call shape [`tsf_set_output`](../audio.lm2#L269):**
-
-```lm2
-audio\TinySoundFont\tsf_set_output(input_f input_outputmode input_samplerate input_CPP_DEFAULT0)
-```
+</details>
 
 **Implementation in header:** [tsf.h:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinysoundfont%2Ftsf.h&lang=en#line-1528)
 
@@ -1711,6 +1723,8 @@ Source: [tsf.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 
 <a id="method-capi_0427211921e9adb4"></a>
 ## `tsf_set_volume`
+
+Set the global gain as a volume factor
 
 ### Arguments
 
@@ -1724,8 +1738,6 @@ Source: [tsf.h:127](https://github.com/schellingb/TinySoundFont/blob/a3621a19c65
 ```c
 TSFDEF void tsf_set_volume ( tsf * f , float global_gain )
 ```
-
-Set the global gain as a volume factor
 
 **Native result:** `TSFDEF void`.
 

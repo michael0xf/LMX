@@ -46,6 +46,8 @@ DomTextBytes:
 <a id="method-capi_0dbb77b8862760f5"></a>
 ## `dom__html_select_element_add`
 
+function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -59,8 +61,6 @@ DomTextBytes:
 ```c
 dom_exception dom__html_select_element_add ( dom_html_select_element * select , struct dom_html_element * ele , struct dom_html_element * before )
 ```
-
-function
 
 **Нативный результат:** `dom_exception`.
 
@@ -80,6 +80,8 @@ document\dom\libdom\dom__html_select_element_add(input_select input_ele input_be
 <a id="method-capi_30e61df7138c4ddc"></a>
 ## `dom__html_select_element_get_options`
 
+Коллекция элементов OPTION этого элемента
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -92,8 +94,6 @@ document\dom\libdom\dom__html_select_element_add(input_select input_ele input_be
 ```c
 dom_exception dom__html_select_element_get_options ( dom_html_select_element * ele , struct dom_html_options_collection * * col )
 ```
-
-Коллекция элементов OPTION этого элемента
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -113,6 +113,8 @@ document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
 <a id="method-capi_26eda91c0dfe246a"></a>
 ## `dom_attr_get_bool`
 
+Получите значение bool этого атрибута.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -125,8 +127,6 @@ document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
 ```c
 dom_exception dom_attr_get_bool ( dom_attr * a , bool * value )
 ```
-
-Получите значение bool этого атрибута.
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool.
 
@@ -146,6 +146,8 @@ document\dom\libdom\dom_attr_get_bool(input_a input_value)
 <a id="method-capi_3d8a68f74dfa1983"></a>
 ## `dom_attr_get_integer`
 
+Получить integer значение этого атрибута
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -158,8 +160,6 @@ document\dom\libdom\dom_attr_get_bool(input_a input_value)
 ```c
 dom_exception dom_attr_get_integer ( dom_attr * a , uint32_t * value )
 ```
-
-Получить integer значение этого атрибута
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом.
 
@@ -272,6 +272,8 @@ document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
 <a id="method-capi_3c5182171d499ee1"></a>
 ## `dom_attr_get_short`
 
+Получить короткое значение этого атрибута
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -284,8 +286,6 @@ document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
 ```c
 dom_exception dom_attr_get_short ( dom_attr * a , unsigned short * value )
 ```
-
-Получить короткое значение этого атрибута
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом.
 
@@ -336,6 +336,8 @@ document\dom\libdom\dom_attr_get_specified(input_attr input_result)
 <a id="method-capi_122ba09db486eb7e"></a>
 ## `dom_attr_get_type`
 
+Ниже приведены API-интерфейсы нашей реализации.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -347,23 +349,6 @@ document\dom\libdom\dom_attr_get_specified(input_attr input_result)
 ```c
 dom_attr_type dom_attr_get_type ( dom_attr * a )
 ```
-
-Ниже приведены API-интерфейсы нашей реализации.
-
-Эти API определены для того, чтобы в HTML и других модулях DOM были некоторые атрибуты, type которых не DOMString, а uint32_t или boolean. Для этих type атрибутов клиенты должны вызвать один из следующих API, чтобы установить его.
-
-При создании узла Attr его type не задан, и его можно преобразовать в любой из четырех type. Как только type будет зафиксирован вызовом любого из четырех
-API:
-dom_attr_set_value
-dom_attr_set_integer
-dom_attr_set_short
-dom_attr_set_bool
-it нельзя изменить в будущем.
-
-Для атрибутов целого/короткого type/bool мы не предоставляем их строковое представление, поэтому при вызове dom_attr_get_value для этих трех type узлов атрибутов вы всегда будете получать пустой dom_string.
-Если вы хотите что-то сделать с узлом Attr, вы должны сначала узнать его type, вызвав dom_attr_get_type, прежде чем вы решите вызывать другие function dom_attr_get_*.
-
-Получить type узла Attr
 
 **Результат:** type
 
@@ -387,6 +372,26 @@ ReadDomAttrGetType:
 ```
 
 При вызове `run` получим значение типа `dom_attr_type`. Его можно передать следующему методу с таким же типом входа.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эти API определены для того, чтобы в HTML и других модулях DOM были некоторые атрибуты, type которых не DOMString, а uint32_t или boolean. Для этих type атрибутов клиенты должны вызвать один из следующих API, чтобы установить его.
+
+При создании узла Attr его type не задан, и его можно преобразовать в любой из четырех type. Как только type будет зафиксирован вызовом любого из четырех
+API:
+dom_attr_set_value
+dom_attr_set_integer
+dom_attr_set_short
+dom_attr_set_bool
+it нельзя изменить в будущем.
+
+Для атрибутов целого/короткого type/bool мы не предоставляем их строковое представление, поэтому при вызове dom_attr_get_value для этих трех type узлов атрибутов вы всегда будете получать пустой dom_string.
+Если вы хотите что-то сделать с узлом Attr, вы должны сначала узнать его type, вызвав dom_attr_get_type, прежде чем вы решите вызывать другие function dom_attr_get_*.
+
+Получить type узла Attr
+
+</details>
 
 **Реализация C:** [attr.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-193)
 
@@ -460,6 +465,8 @@ document\dom\libdom\dom_attr_is_id(input_attr input_result)
 <a id="method-capi_1845c03f8e4e9029"></a>
 ## `dom_attr_mark_readonly`
 
+Сделать узел атрибута доступным только для чтения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -470,10 +477,6 @@ document\dom\libdom\dom_attr_is_id(input_attr input_result)
 void dom_attr_mark_readonly ( dom_attr * a )
 ```
 
-Сделать узел атрибута доступным только для чтения
-
-Установите узел как атрибут только для чтения.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`dom_attr_mark_readonly`](../document.lm2#L36455):**
@@ -481,6 +484,13 @@ void dom_attr_mark_readonly ( dom_attr * a )
 ```lm2
 document\dom\libdom\dom_attr_mark_readonly(input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Установите узел как атрибут только для чтения.
+
+</details>
 
 **Реализация C:** [attr.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=ru#line-404)
 
@@ -491,6 +501,8 @@ document\dom\libdom\dom_attr_mark_readonly(input_a)
 
 <a id="method-capi_9769bedb3c881030"></a>
 ## `dom_attr_set_bool`
+
+Установите значение bool этого атрибута.
 
 ### Аргументы
 
@@ -504,8 +516,6 @@ document\dom\libdom\dom_attr_mark_readonly(input_a)
 ```c
 dom_exception dom_attr_set_bool ( dom_attr * a , bool value )
 ```
-
-Установите значение bool этого атрибута.
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является атрибутом bool, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
@@ -525,6 +535,8 @@ document\dom\libdom\dom_attr_set_bool(input_a input_value)
 <a id="method-capi_492120e30e7467f5"></a>
 ## `dom_attr_set_integer`
 
+Установите integer значение этого атрибута
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -537,8 +549,6 @@ document\dom\libdom\dom_attr_set_bool(input_a input_value)
 ```c
 dom_exception dom_attr_set_integer ( dom_attr * a , uint32_t value )
 ```
-
-Установите integer значение этого атрибута
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является integer атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
@@ -558,6 +568,8 @@ document\dom\libdom\dom_attr_set_integer(input_a input_value)
 <a id="method-capi_06a654ef9aee50c1"></a>
 ## `dom_attr_set_short`
 
+Установите короткое значение этого атрибута
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -570,8 +582,6 @@ document\dom\libdom\dom_attr_set_integer(input_a input_value)
 ```c
 dom_exception dom_attr_set_short ( dom_attr * a , unsigned short value )
 ```
-
-Установите короткое значение этого атрибута
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_ATTR_WRONG_TYPE_ERR, если узел атрибута не является коротким атрибутом, DOM_NO_MODIFICATION_ALLOWED_ERR, если ::a доступен только для чтения.
 
@@ -2540,6 +2550,8 @@ document\dom\libdom\dom_element_has_class(input_element input_name input_match)
 <a id="method-capi_fab0ecfb28b3dca3"></a>
 ## `dom_element_named_ancestor_node`
 
+function для реализации некоторых callback выбора libcss. Обратите внимание, что они не принимают ссылку на возвращаемый элемент, поэтому они называются UNSAFE, если вам требуется, чтобы возвращаемый элемент продолжал существовать после следующего раза, когда DOM получит возможность измениться.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2554,12 +2566,6 @@ document\dom\libdom\dom_element_has_class(input_element input_name input_match)
 dom_exception dom_element_named_ancestor_node ( dom_element * element , lwc_string * name , dom_element * * ancestor )
 ```
 
-function для реализации некоторых callback выбора libcss. Обратите внимание, что они не принимают ссылку на возвращаемый элемент, поэтому они называются UNSAFE, если вам требуется, чтобы возвращаемый элемент продолжал существовать после следующего раза, когда DOM получит возможность измениться.
-
-Получить именованный родительский узел
-
-Вызывающая сторона несет ответственность за отмену возврата возвращаемого узла.
-
 **Результат:** DOM_NO_ERR.
 
 **Форма вызова [`dom_element_named_ancestor_node`](../document.lm2#L27678):**
@@ -2567,6 +2573,15 @@ function для реализации некоторых callback выбора li
 ```lm2
 document\dom\libdom\dom_element_named_ancestor_node(input_element input_name input_ancestor)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получить именованный родительский узел
+
+Вызывающая сторона несет ответственность за отмену возврата возвращаемого узла.
+
+</details>
 
 **Реализация C:** [element.c:1242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=ru#line-1242)
 
@@ -2577,6 +2592,8 @@ document\dom\libdom\dom_element_named_ancestor_node(input_element input_name inp
 
 <a id="method-capi_777111b93bb54270"></a>
 ## `dom_element_named_parent_node`
+
+Получить именованный родительский узел
 
 ### Аргументы
 
@@ -2592,10 +2609,6 @@ document\dom\libdom\dom_element_named_ancestor_node(input_element input_name inp
 dom_exception dom_element_named_parent_node ( dom_element * element , lwc_string * name , dom_element * * parent )
 ```
 
-Получить именованный родительский узел
-
-Вызывающая сторона несет ответственность за отмену возврата возвращаемого узла.
-
 **Результат:** DOM_NO_ERR.
 
 **Форма вызова [`dom_element_named_parent_node`](../document.lm2#L27693):**
@@ -2603,6 +2616,13 @@ dom_exception dom_element_named_parent_node ( dom_element * element , lwc_string
 ```lm2
 document\dom\libdom\dom_element_named_parent_node(input_element input_name input_parent)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вызывающая сторона несет ответственность за отмену возврата возвращаемого узла.
+
+</details>
 
 **Реализация C:** [element.c:1274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=ru#line-1274)
 
@@ -2613,6 +2633,8 @@ document\dom\libdom\dom_element_named_parent_node(input_element input_name input
 
 <a id="method-capi_33c5b23bb0129325"></a>
 ## `dom_element_parent_node`
+
+Получить именованный родительский узел
 
 ### Аргументы
 
@@ -2627,10 +2649,6 @@ document\dom\libdom\dom_element_named_parent_node(input_element input_name input
 dom_exception dom_element_parent_node ( dom_element * element , dom_element * * parent )
 ```
 
-Получить именованный родительский узел
-
-Вызывающая сторона несет ответственность за отмену возврата возвращаемого узла.
-
 **Результат:** DOM_NO_ERR.
 
 **Форма вызова [`dom_element_parent_node`](../document.lm2#L27707):**
@@ -2638,6 +2656,13 @@ dom_exception dom_element_parent_node ( dom_element * element , dom_element * * 
 ```lm2
 document\dom\libdom\dom_element_parent_node(input_element input_parent)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Вызывающая сторона несет ответственность за отмену возврата возвращаемого узла.
+
+</details>
 
 **Реализация C:** [element.c:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=ru#line-1306)
 
@@ -2970,6 +2995,8 @@ document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespac
 <a id="method-capi_536dc7fd13111ce2"></a>
 ## `dom_event_listener_create`
 
+Создать EventListener.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2983,8 +3010,6 @@ document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespac
 ```c
 dom_exception dom_event_listener_create ( handle_event handler , void * pw , dom_event_listener * * listener )
 ```
-
-Создать EventListener.
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_NO_MEM_ERR в случае исчерпания memory.
 
@@ -3004,6 +3029,8 @@ document\dom\libdom\dom_event_listener_create(input_handler input_pw input_liste
 <a id="method-capi_c9fc7253b6267b89"></a>
 ## `dom_event_listener_ref`
 
+Заявить новую ссылку на object прослушивателя
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3013,8 +3040,6 @@ document\dom\libdom\dom_event_listener_create(input_handler input_pw input_liste
 ```c
 void dom_event_listener_ref ( dom_event_listener * listener )
 ```
-
-Заявить новую ссылку на object прослушивателя
 
 **Нативный результат:** `void`.
 
@@ -3047,6 +3072,8 @@ if: hasItem
 <a id="method-capi_37f3be83ffb6c985"></a>
 ## `dom_event_listener_unref`
 
+Освободите ссылку на object прослушивателя
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3056,8 +3083,6 @@ if: hasItem
 ```c
 void dom_event_listener_unref ( dom_event_listener * listener )
 ```
-
-Освободите ссылку на object прослушивателя
 
 **Нативный результат:** `void`.
 
@@ -3243,6 +3268,8 @@ document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_nam
 <a id="method-capi_899d4ab586609ca0"></a>
 ## `dom_html_anchor_element_blur`
 
+Размытие этого элемента управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3254,8 +3281,6 @@ document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_nam
 ```c
 dom_exception dom_html_anchor_element_blur ( dom_html_anchor_element * ele )
 ```
-
-Размытие этого элемента управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -3287,6 +3312,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_747f18fe5a8e37c3"></a>
 ## `dom_html_anchor_element_focus`
 
+Сосредоточьте этот элемент управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3298,8 +3325,6 @@ int: matched observed = expectedStatus
 ```c
 dom_exception dom_html_anchor_element_focus ( dom_html_anchor_element * ele )
 ```
-
-Сосредоточьте этот элемент управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -4881,6 +4906,8 @@ document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
 <a id="method-capi_68a6dc2cd760a53b"></a>
 ## `dom_html_area_element_get_no_href`
 
+Получите свойство no_href.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4893,8 +4920,6 @@ document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
 ```c
 dom_exception dom_html_area_element_get_no_href ( dom_html_area_element * ele , bool * no_href )
 ```
-
-Получите свойство no_href.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -4945,6 +4970,8 @@ document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
 <a id="method-capi_769a1e7e35b3fcea"></a>
 ## `dom_html_area_element_get_tab_index`
 
+Установите свойство tab_index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4957,8 +4984,6 @@ document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
 ```c
 dom_exception dom_html_area_element_get_tab_index ( dom_html_area_element * area , int32_t * tab_index )
 ```
-
-Установите свойство tab_index.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -5133,6 +5158,8 @@ document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
 <a id="method-capi_757fb3bdfb587d7f"></a>
 ## `dom_html_area_element_set_no_href`
 
+Установите свойство no_href.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5145,8 +5172,6 @@ document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
 ```c
 dom_exception dom_html_area_element_set_no_href ( dom_html_area_element * ele , bool no_href )
 ```
-
-Установите свойство no_href.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -5197,6 +5222,8 @@ document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
 <a id="method-capi_9623214bc527cb72"></a>
 ## `dom_html_area_element_set_tab_index`
 
+Установите свойство tab_index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5209,8 +5236,6 @@ document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
 ```c
 dom_exception dom_html_area_element_set_tab_index ( dom_html_area_element * area , uint32_t tab_index )
 ```
-
-Установите свойство tab_index.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -5447,6 +5472,8 @@ document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face
 <a id="method-capi_4bb710229128f42f"></a>
 ## `dom_html_base_font_element_get_size`
 
+Получить свойство ширины
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5459,8 +5486,6 @@ document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face
 ```c
 dom_exception dom_html_base_font_element_get_size ( dom_html_base_font_element * element , int32_t * size )
 ```
-
-Получить свойство ширины
 
 **Нативный результат:** `dom_exception`.
 
@@ -5542,6 +5567,8 @@ document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face
 <a id="method-capi_4f78f3014bcacf6b"></a>
 ## `dom_html_base_font_element_set_size`
 
+Установите свойство ширины
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -5554,8 +5581,6 @@ document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face
 ```c
 dom_exception dom_html_base_font_element_set_size ( dom_html_base_font_element * element , uint32_t size )
 ```
-
-Установите свойство ширины
 
 **Нативный результат:** `dom_exception`.
 
@@ -6052,6 +6077,8 @@ document\dom\libdom\dom_html_button_element_get_access_key(input_button input_ac
 <a id="method-capi_4dae1c164648a04e"></a>
 ## `dom_html_button_element_get_disabled`
 
+Получить инвалидное имущество
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6064,8 +6091,6 @@ document\dom\libdom\dom_html_button_element_get_access_key(input_button input_ac
 ```c
 dom_exception dom_html_button_element_get_disabled ( dom_html_button_element * button , bool * disabled )
 ```
-
-Получить инвалидное имущество
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -6271,6 +6296,8 @@ document\dom\libdom\dom_html_button_element_set_access_key(input_button input_ac
 <a id="method-capi_e5d19e4905587996"></a>
 ## `dom_html_button_element_set_disabled`
 
+Установить отключенное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6283,8 +6310,6 @@ document\dom\libdom\dom_html_button_element_set_access_key(input_button input_ac
 ```c
 dom_exception dom_html_button_element_set_disabled ( dom_html_button_element * button , bool disabled )
 ```
-
-Установить отключенное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -6428,6 +6453,8 @@ document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height
 <a id="method-capi_3bdd9f33eab8b617"></a>
 ## `dom_html_canvas_element_get_width`
 
+API function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6440,8 +6467,6 @@ document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height
 ```c
 dom_exception dom_html_canvas_element_get_width ( dom_html_canvas_element * object , dom_ulong * width )
 ```
-
-API function
 
 **Нативный результат:** `dom_exception`.
 
@@ -6523,6 +6548,8 @@ document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
 <a id="method-capi_e5ac8d8709e7ed8b"></a>
 ## `dom_html_collection_get_length`
 
+Получите длину этого dom_html_collection
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6535,8 +6562,6 @@ document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
 ```c
 dom_exception dom_html_collection_get_length ( dom_html_collection * col , uint32_t * len )
 ```
-
-Получите длину этого dom_html_collection
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -6556,6 +6581,8 @@ document\dom\libdom\dom_html_collection_get_length(input_col input_len)
 <a id="method-capi_8b80a3f693bf0f14"></a>
 ## `dom_html_collection_item`
 
+Получить узел с определенным index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6569,8 +6596,6 @@ document\dom\libdom\dom_html_collection_get_length(input_col input_len)
 ```c
 dom_exception dom_html_collection_item ( dom_html_collection * col , uint32_t index , struct dom_node * * node )
 ```
-
-Получить узел с определенным index
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -6590,6 +6615,8 @@ document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
 <a id="method-capi_5771697c4bcef093"></a>
 ## `dom_html_collection_named_item`
 
+Получить узел в коллекции по имени
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6603,8 +6630,6 @@ document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
 ```c
 dom_exception dom_html_collection_named_item ( dom_html_collection * col , dom_string * name , struct dom_node * * node )
 ```
-
-Получить узел в коллекции по имени
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -6624,6 +6649,8 @@ document\dom\libdom\dom_html_collection_named_item(input_col input_name input_no
 <a id="method-capi_a7deca7081003c9e"></a>
 ## `dom_html_collection_ref`
 
+Запросить ссылку на эту коллекцию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6633,8 +6660,6 @@ document\dom\libdom\dom_html_collection_named_item(input_col input_name input_no
 ```c
 void dom_html_collection_ref ( dom_html_collection * col )
 ```
-
-Запросить ссылку на эту коллекцию
 
 **Нативный результат:** `void`.
 
@@ -6654,6 +6679,8 @@ document\dom\libdom\dom_html_collection_ref(input_col)
 <a id="method-capi_be6f5ab1bcc698e1"></a>
 ## `dom_html_collection_unref`
 
+Выпустите ссылку на эту коллекцию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6663,8 +6690,6 @@ document\dom\libdom\dom_html_collection_ref(input_col)
 ```c
 void dom_html_collection_unref ( dom_html_collection * col )
 ```
-
-Выпустите ссылку на эту коллекцию
 
 **Нативный результат:** `void`.
 
@@ -6684,6 +6709,8 @@ document\dom\libdom\dom_html_collection_unref(input_col)
 <a id="method-capi_30bb81c92eebf48d"></a>
 ## `dom_html_directory_element_get_compact`
 
+Получите компактное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6696,8 +6723,6 @@ document\dom\libdom\dom_html_collection_unref(input_col)
 ```c
 dom_exception dom_html_directory_element_get_compact ( dom_html_directory_element * ele , bool * compact )
 ```
-
-Получите компактное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -6717,6 +6742,8 @@ document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compa
 <a id="method-capi_0541ef510d5f5a79"></a>
 ## `dom_html_directory_element_set_compact`
 
+Установите свойство компактности
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6729,8 +6756,6 @@ document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compa
 ```c
 dom_exception dom_html_directory_element_set_compact ( dom_html_directory_element * ele , bool compact )
 ```
-
-Установите свойство компактности
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -6812,6 +6837,8 @@ document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
 <a id="method-capi_7734260b7dfbc7c7"></a>
 ## `dom_html_dlist_element_get_compact`
 
+Получите компактное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6824,8 +6851,6 @@ document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
 ```c
 dom_exception dom_html_dlist_element_get_compact ( dom_html_dlist_element * ele , bool * compact )
 ```
-
-Получите компактное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -6845,6 +6870,8 @@ document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
 <a id="method-capi_0571ac96515a62ae"></a>
 ## `dom_html_dlist_element_set_compact`
 
+Установите свойство компактности
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -6857,8 +6884,6 @@ document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
 ```c
 dom_exception dom_html_dlist_element_set_compact ( dom_html_dlist_element * ele , bool compact )
 ```
-
-Установите свойство компактности
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -7807,6 +7832,8 @@ document\dom\libdom\dom_html_element_set_title(input_element input_title)
 <a id="method-capi_f2be6f0c4f588a55"></a>
 ## `dom_html_field_set_element_get_form`
 
+Получите object dom_html_form_element.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -7819,8 +7846,6 @@ document\dom\libdom\dom_html_element_set_title(input_element input_title)
 ```c
 dom_exception dom_html_field_set_element_get_form ( dom_html_field_set_element * ele , dom_html_form_element * * form )
 ```
-
-Получите object dom_html_form_element.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -8088,6 +8113,8 @@ document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
 <a id="method-capi_1687bde682a20db7"></a>
 ## `dom_html_form_element_get_elements`
 
+Получите элементы управления формой под этим элементом формы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8100,8 +8127,6 @@ document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
 ```c
 dom_exception dom_html_form_element_get_elements ( dom_html_form_element * ele , struct dom_html_collection * * col )
 ```
-
-Получите элементы управления формой под этим элементом формы.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -8152,6 +8177,8 @@ document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
 <a id="method-capi_28592d1167b2e5cd"></a>
 ## `dom_html_form_element_get_length`
 
+Получить количество элементов управления формы под этим элементом формы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8164,8 +8191,6 @@ document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
 ```c
 dom_exception dom_html_form_element_get_length ( dom_html_form_element * ele , uint32_t * len )
 ```
-
-Получить количество элементов управления формы под этим элементом формы.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -8259,6 +8284,8 @@ document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
 <a id="method-capi_a4caa5f9232517cf"></a>
 ## `dom_html_form_element_reset`
 
+Сбросить эту форму
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8270,8 +8297,6 @@ document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
 ```c
 dom_exception dom_html_form_element_reset ( dom_html_form_element * ele )
 ```
-
-Сбросить эту форму
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -8446,6 +8471,8 @@ document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
 <a id="method-capi_c78042ced323cd5e"></a>
 ## `dom_html_form_element_submit`
 
+Отправьте эту форму
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8457,8 +8484,6 @@ document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
 ```c
 dom_exception dom_html_form_element_submit ( dom_html_form_element * ele )
 ```
-
-Отправьте эту форму
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -8664,6 +8689,8 @@ document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
 <a id="method-capi_24cebd5d3228323e"></a>
 ## `dom_html_frame_element_get_no_resize`
 
+Получите свойство no_resize.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8676,8 +8703,6 @@ document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
 ```c
 dom_exception dom_html_frame_element_get_no_resize ( dom_html_frame_element * ele , bool * no_resize )
 ```
-
-Получите свойство no_resize.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -8914,6 +8939,8 @@ document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
 <a id="method-capi_7125bfbb82eca3ff"></a>
 ## `dom_html_frame_element_set_no_resize`
 
+Установите свойство no_resize.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -8926,8 +8953,6 @@ document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
 ```c
 dom_exception dom_html_frame_element_set_no_resize ( dom_html_frame_element * ele , bool no_resize )
 ```
-
-Установите свойство no_resize.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -9300,6 +9325,8 @@ document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
 <a id="method-capi_2bff823caddce32d"></a>
 ## `dom_html_hr_element_get_no_shade`
 
+Получите свойство no_shade.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9312,8 +9339,6 @@ document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
 ```c
 dom_exception dom_html_hr_element_get_no_shade ( dom_html_hr_element * ele , bool * no_shade )
 ```
-
-Получите свойство no_shade.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -9426,6 +9451,8 @@ document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
 <a id="method-capi_c9827d1b750fce76"></a>
 ## `dom_html_hr_element_set_no_shade`
 
+Установите свойство no_shade.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9438,8 +9465,6 @@ document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
 ```c
 dom_exception dom_html_hr_element_set_no_shade ( dom_html_hr_element * ele , bool no_shade )
 ```
-
-Установите свойство no_shade.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -9626,6 +9651,8 @@ document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
 <a id="method-capi_e9d2dc7bfb2ea65d"></a>
 ## `dom_html_iframe_element_get_content_document`
 
+Получите свойство content_document.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -9638,8 +9665,6 @@ document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
 ```c
 dom_exception dom_html_iframe_element_get_content_document ( dom_html_iframe_element * ele , dom_document * * content_document )
 ```
-
-Получите свойство content_document.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -10403,6 +10428,8 @@ document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
 <a id="method-capi_6bfc9964ffe6aa22"></a>
 ## `dom_html_image_element_get_is_map`
 
+Получите свойство is_map.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10415,8 +10442,6 @@ document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
 ```c
 dom_exception dom_html_image_element_get_is_map ( dom_html_image_element * ele , bool * is_map )
 ```
-
-Получите свойство is_map.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -10789,6 +10814,8 @@ document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
 <a id="method-capi_49c47008ed6c8ad9"></a>
 ## `dom_html_image_element_set_is_map`
 
+Установите свойство is_map.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -10801,8 +10828,6 @@ document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
 ```c
 dom_exception dom_html_image_element_set_is_map ( dom_html_image_element * ele , bool is_map )
 ```
-
-Установите свойство is_map.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11008,6 +11033,8 @@ document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
 <a id="method-capi_55465c380e16d950"></a>
 ## `dom_html_input_element_blur`
 
+Размытие этого элемента управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11019,8 +11046,6 @@ document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
 ```c
 dom_exception dom_html_input_element_blur ( dom_html_input_element * ele )
 ```
-
-Размытие этого элемента управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11040,6 +11065,8 @@ document\dom\libdom\dom_html_input_element_blur(input_ele)
 <a id="method-capi_f5814ba39534c6c3"></a>
 ## `dom_html_input_element_click`
 
+Нажмите на этот элемент управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11051,8 +11078,6 @@ document\dom\libdom\dom_html_input_element_blur(input_ele)
 ```c
 dom_exception dom_html_input_element_click ( dom_html_input_element * ele )
 ```
-
-Нажмите на этот элемент управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11072,6 +11097,8 @@ document\dom\libdom\dom_html_input_element_click(input_ele)
 <a id="method-capi_6786063f49a1ee52"></a>
 ## `dom_html_input_element_focus`
 
+Сосредоточьте этот элемент управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11083,8 +11110,6 @@ document\dom\libdom\dom_html_input_element_click(input_ele)
 ```c
 dom_exception dom_html_input_element_focus ( dom_html_input_element * ele )
 ```
-
-Сосредоточьте этот элемент управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11228,6 +11253,8 @@ document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
 <a id="method-capi_382893322c54de57"></a>
 ## `dom_html_input_element_get_checked`
 
+Получить проверенное имущество
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11240,8 +11267,6 @@ document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
 ```c
 dom_exception dom_html_input_element_get_checked ( dom_html_input_element * input , bool * checked )
 ```
-
-Получить проверенное имущество
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11261,6 +11286,8 @@ document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked
 <a id="method-capi_6d67032cc2a46a01"></a>
 ## `dom_html_input_element_get_default_checked`
 
+Получите свойство defaultChecked.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11273,8 +11300,6 @@ document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked
 ```c
 dom_exception dom_html_input_element_get_default_checked ( dom_html_input_element * input , bool * default_checked )
 ```
-
-Получите свойство defaultChecked.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11294,6 +11319,8 @@ document\dom\libdom\dom_html_input_element_get_default_checked(input_input input
 <a id="method-capi_7fda0491e39f2897"></a>
 ## `dom_html_input_element_get_default_value`
 
+Получите свойство defaultValue.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11306,8 +11333,6 @@ document\dom\libdom\dom_html_input_element_get_default_checked(input_input input
 ```c
 dom_exception dom_html_input_element_get_default_value ( dom_html_input_element * input , dom_string * * default_value )
 ```
-
-Получите свойство defaultValue.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11327,6 +11352,8 @@ document\dom\libdom\dom_html_input_element_get_default_value(input_input input_d
 <a id="method-capi_2cd56a0038463e07"></a>
 ## `dom_html_input_element_get_disabled`
 
+Получить инвалидное имущество
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11339,8 +11366,6 @@ document\dom\libdom\dom_html_input_element_get_default_value(input_input input_d
 ```c
 dom_exception dom_html_input_element_get_disabled ( dom_html_input_element * input , bool * disabled )
 ```
-
-Получить инвалидное имущество
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11453,6 +11478,8 @@ document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
 <a id="method-capi_ede9d40d39a46322"></a>
 ## `dom_html_input_element_get_read_only`
 
+Получите свойство readOnly.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11465,8 +11492,6 @@ document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
 ```c
 dom_exception dom_html_input_element_get_read_only ( dom_html_input_element * input , bool * read_only )
 ```
-
-Получите свойство readOnly.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11672,6 +11697,8 @@ document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
 <a id="method-capi_0cdcd96195f1c242"></a>
 ## `dom_html_input_element_select`
 
+Выберите этот элемент управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11683,8 +11710,6 @@ document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
 ```c
 dom_exception dom_html_input_element_select ( dom_html_input_element * ele )
 ```
-
-Выберите этот элемент управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11828,6 +11853,8 @@ document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
 <a id="method-capi_2425e0d08692d18a"></a>
 ## `dom_html_input_element_set_checked`
 
+Установить проверенное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11840,8 +11867,6 @@ document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
 ```c
 dom_exception dom_html_input_element_set_checked ( dom_html_input_element * input , bool checked )
 ```
-
-Установить проверенное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11861,6 +11886,8 @@ document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked
 <a id="method-capi_2ec129e88aa6052e"></a>
 ## `dom_html_input_element_set_default_checked`
 
+Установите свойство defaultChecked.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11873,8 +11900,6 @@ document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked
 ```c
 dom_exception dom_html_input_element_set_default_checked ( dom_html_input_element * input , bool default_checked )
 ```
-
-Установите свойство defaultChecked.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11894,6 +11919,8 @@ document\dom\libdom\dom_html_input_element_set_default_checked(input_input input
 <a id="method-capi_8f4bc41b617746d9"></a>
 ## `dom_html_input_element_set_default_value`
 
+Установите свойство defaultValue.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11906,8 +11933,6 @@ document\dom\libdom\dom_html_input_element_set_default_checked(input_input input
 ```c
 dom_exception dom_html_input_element_set_default_value ( dom_html_input_element * input , dom_string * default_value )
 ```
-
-Установите свойство defaultValue.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -11927,6 +11952,8 @@ document\dom\libdom\dom_html_input_element_set_default_value(input_input input_d
 <a id="method-capi_931ef66083aee89a"></a>
 ## `dom_html_input_element_set_disabled`
 
+Установить отключенное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -11939,8 +11966,6 @@ document\dom\libdom\dom_html_input_element_set_default_value(input_input input_d
 ```c
 dom_exception dom_html_input_element_set_disabled ( dom_html_input_element * input , bool disabled )
 ```
-
-Установить отключенное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -12022,6 +12047,8 @@ document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
 <a id="method-capi_33674863fbfd973e"></a>
 ## `dom_html_input_element_set_read_only`
 
+Установите свойство readOnly.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12034,8 +12061,6 @@ document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
 ```c
 dom_exception dom_html_input_element_set_read_only ( dom_html_input_element * input , bool read_only )
 ```
-
-Установите свойство readOnly.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -12222,6 +12247,8 @@ document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
 <a id="method-capi_47daf23bcb4b4c70"></a>
 ## `dom_html_isindex_element_get_form`
 
+Получить элемент формы, содержащий этот элемент
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12234,8 +12261,6 @@ document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
 ```c
 dom_exception dom_html_isindex_element_get_form ( dom_html_isindex_element * ele , struct dom_html_form_element * * form )
 ```
-
-Получить элемент формы, содержащий этот элемент
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -12348,6 +12373,8 @@ document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access
 <a id="method-capi_b42e50bc2d8e7d76"></a>
 ## `dom_html_label_element_get_form`
 
+Получите object dom_html_form_element.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12360,8 +12387,6 @@ document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access
 ```c
 dom_exception dom_html_label_element_get_form ( dom_html_label_element * ele , dom_html_form_element * * form )
 ```
-
-Получите object dom_html_form_element.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -12548,6 +12573,8 @@ document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
 <a id="method-capi_c64015770f9fc4ec"></a>
 ## `dom_html_legend_element_get_form`
 
+Получите object dom_html_form_element.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12560,8 +12587,6 @@ document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
 ```c
 dom_exception dom_html_legend_element_get_form ( dom_html_legend_element * ele , dom_html_form_element * * form )
 ```
-
-Получите object dom_html_form_element.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -12674,6 +12699,8 @@ document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
 <a id="method-capi_0521480ab0582fd7"></a>
 ## `dom_html_li_element_get_value`
 
+Получить значение свойства
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12686,8 +12713,6 @@ document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
 ```c
 dom_exception dom_html_li_element_get_value ( dom_html_li_element * ele , dom_long * value )
 ```
-
-Получить значение свойства
 
 **Нативный результат:** `dom_exception`.
 
@@ -12738,6 +12763,8 @@ document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
 <a id="method-capi_0c1556691d23648a"></a>
 ## `dom_html_li_element_set_value`
 
+Установите значение свойства
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12750,8 +12777,6 @@ document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
 ```c
 dom_exception dom_html_li_element_set_value ( dom_html_li_element * ele , dom_long value )
 ```
-
-Установите значение свойства
 
 **Нативный результат:** `dom_exception`.
 
@@ -12802,6 +12827,8 @@ document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
 <a id="method-capi_7da1ed8c9cd5c8e6"></a>
 ## `dom_html_link_element_get_disabled`
 
+Получить инвалидное имущество
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -12814,8 +12841,6 @@ document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
 ```c
 dom_exception dom_html_link_element_get_disabled ( dom_html_link_element * ele , bool * disabled )
 ```
-
-Получить инвалидное имущество
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -13083,6 +13108,8 @@ document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
 <a id="method-capi_38a255db1e79acb2"></a>
 ## `dom_html_link_element_set_disabled`
 
+Установить отключенное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13095,8 +13122,6 @@ document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
 ```c
 dom_exception dom_html_link_element_set_disabled ( dom_html_link_element * ele , bool disabled )
 ```
-
-Установить отключенное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -13333,6 +13358,8 @@ document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
 <a id="method-capi_d0798b1968b3f98f"></a>
 ## `dom_html_map_element_get_areas`
 
+Получить собственность на территории
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13345,8 +13372,6 @@ document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
 ```c
 dom_exception dom_html_map_element_get_areas ( dom_html_map_element * ele , dom_html_collection * * areas )
 ```
-
-Получить собственность на территории
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -13428,6 +13453,8 @@ document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
 <a id="method-capi_31025f73f526ada3"></a>
 ## `dom_html_menu_element_get_compact`
 
+Получите компактное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13440,8 +13467,6 @@ document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
 ```c
 dom_exception dom_html_menu_element_get_compact ( dom_html_menu_element * ele , bool * compact )
 ```
-
-Получите компактное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -13461,6 +13486,8 @@ document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
 <a id="method-capi_6b3e802bbe7b39a0"></a>
 ## `dom_html_menu_element_set_compact`
 
+Установите свойство компактности
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -13473,8 +13500,6 @@ document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
 ```c
 dom_exception dom_html_menu_element_set_compact ( dom_html_menu_element * ele , bool compact )
 ```
-
-Установите свойство компактности
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -14982,6 +15007,8 @@ document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
 <a id="method-capi_627845216757a3d8"></a>
 ## `dom_html_olist_element_get_compact`
 
+Получите компактное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -14994,8 +15021,6 @@ document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
 ```c
 dom_exception dom_html_olist_element_get_compact ( dom_html_olist_element * ele , bool * compact )
 ```
-
-Получите компактное свойство
 
 **Нативный результат:** `dom_exception`.
 
@@ -15015,6 +15040,8 @@ document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
 <a id="method-capi_23a36ed829811be4"></a>
 ## `dom_html_olist_element_get_start`
 
+Начало Недвижимость
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15027,8 +15054,6 @@ document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
 ```c
 dom_exception dom_html_olist_element_get_start ( dom_html_olist_element * ele , dom_long * start )
 ```
-
-Начало Недвижимость
 
 **Нативный результат:** `dom_exception`.
 
@@ -15079,6 +15104,8 @@ document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
 <a id="method-capi_8608881e7ec0779b"></a>
 ## `dom_html_olist_element_set_compact`
 
+Установите компактное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15091,8 +15118,6 @@ document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
 ```c
 dom_exception dom_html_olist_element_set_compact ( dom_html_olist_element * ele , bool compact )
 ```
-
-Установите компактное свойство
 
 **Нативный результат:** `dom_exception`.
 
@@ -15112,6 +15137,8 @@ document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
 <a id="method-capi_8edcbe65c25e0f9e"></a>
 ## `dom_html_olist_element_set_start`
 
+Установите начальное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15124,8 +15151,6 @@ document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
 ```c
 dom_exception dom_html_olist_element_set_start ( dom_html_olist_element * ele , dom_long start )
 ```
-
-Установите начальное свойство
 
 **Нативный результат:** `dom_exception`.
 
@@ -15176,6 +15201,8 @@ document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
 <a id="method-capi_2809e42120f79bc3"></a>
 ## `dom_html_opt_group_element_get_disabled`
 
+Получить инвалидное имущество
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15188,8 +15215,6 @@ document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
 ```c
 dom_exception dom_html_opt_group_element_get_disabled ( dom_html_opt_group_element * opt_group , bool * disabled )
 ```
-
-Получить инвалидное имущество
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -15265,6 +15290,8 @@ document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_l
 <a id="method-capi_711d37fbaef524e9"></a>
 ## `dom_html_opt_group_element_set_disabled`
 
+Установить отключенное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15277,8 +15304,6 @@ document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_l
 ```c
 dom_exception dom_html_opt_group_element_set_disabled ( dom_html_opt_group_element * opt_group , bool disabled )
 ```
-
-Установить отключенное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -15329,6 +15354,8 @@ document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_l
 <a id="method-capi_6064da74e61ddc54"></a>
 ## `dom_html_option_element_get_default_selected`
 
+Получите свойство defaultSelected.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15341,8 +15368,6 @@ document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_l
 ```c
 dom_exception dom_html_option_element_get_default_selected ( dom_html_option_element * option , bool * default_selected )
 ```
-
-Получите свойство defaultSelected.
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -15362,6 +15387,8 @@ document\dom\libdom\dom_html_option_element_get_default_selected(input_option in
 <a id="method-capi_953bb1c777e43382"></a>
 ## `dom_html_option_element_get_disabled`
 
+Получить инвалидное имущество
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15374,8 +15401,6 @@ document\dom\libdom\dom_html_option_element_get_default_selected(input_option in
 ```c
 dom_exception dom_html_option_element_get_disabled ( dom_html_option_element * option , bool * disabled )
 ```
-
-Получить инвалидное имущество
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -15395,6 +15420,8 @@ document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disa
 <a id="method-capi_28613e4d7584f674"></a>
 ## `dom_html_option_element_get_form`
 
+Публичные API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15407,8 +15434,6 @@ document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disa
 ```c
 dom_exception dom_html_option_element_get_form ( dom_html_option_element * option , dom_html_form_element * * form )
 ```
-
-Публичные API
 
 **Нативный результат:** `dom_exception`.
 
@@ -15428,6 +15453,8 @@ document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
 <a id="method-capi_c5a177184d7d8e78"></a>
 ## `dom_html_option_element_get_index`
 
+Получите index этой опции в ее родительском элементе.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15440,8 +15467,6 @@ document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
 ```c
 dom_exception dom_html_option_element_get_index ( dom_html_option_element * option , int32_t * index )
 ```
-
-Получите index этой опции в ее родительском элементе.
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -15461,6 +15486,8 @@ document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
 <a id="method-capi_f37746753c57f07e"></a>
 ## `dom_html_option_element_get_label`
 
+Получить свойство метки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15473,8 +15500,6 @@ document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
 ```c
 dom_exception dom_html_option_element_get_label ( dom_html_option_element * option , dom_string * * label )
 ```
-
-Получить свойство метки
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -15494,6 +15519,8 @@ document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
 <a id="method-capi_6e42eb4232eee980"></a>
 ## `dom_html_option_element_get_selected`
 
+Получить выбранную недвижимость
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15506,8 +15533,6 @@ document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
 ```c
 dom_exception dom_html_option_element_get_selected ( dom_html_option_element * option , bool * selected )
 ```
-
-Получить выбранную недвижимость
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -15527,6 +15552,8 @@ document\dom\libdom\dom_html_option_element_get_selected(input_option input_sele
 <a id="method-capi_fc27b625ad228843"></a>
 ## `dom_html_option_element_get_text`
 
+Получить текст, содержащийся в опции
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15539,8 +15566,6 @@ document\dom\libdom\dom_html_option_element_get_selected(input_option input_sele
 ```c
 dom_exception dom_html_option_element_get_text ( dom_html_option_element * option , dom_string * * text )
 ```
-
-Получить текст, содержащийся в опции
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -15560,6 +15585,8 @@ document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
 <a id="method-capi_ebb5b5fc905c9d34"></a>
 ## `dom_html_option_element_get_value`
 
+Получить свойство значения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15572,8 +15599,6 @@ document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
 ```c
 dom_exception dom_html_option_element_get_value ( dom_html_option_element * option , dom_string * * value )
 ```
-
-Получить свойство значения
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -15593,6 +15618,8 @@ document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
 <a id="method-capi_df040ba60c044e13"></a>
 ## `dom_html_option_element_set_default_selected`
 
+Установите свойство defaultSelected.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15605,8 +15632,6 @@ document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
 ```c
 dom_exception dom_html_option_element_set_default_selected ( dom_html_option_element * option , bool default_selected )
 ```
-
-Установите свойство defaultSelected.
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -15626,6 +15651,8 @@ document\dom\libdom\dom_html_option_element_set_default_selected(input_option in
 <a id="method-capi_fd1ee1bc775e5e4f"></a>
 ## `dom_html_option_element_set_disabled`
 
+Установить отключенное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15638,8 +15665,6 @@ document\dom\libdom\dom_html_option_element_set_default_selected(input_option in
 ```c
 dom_exception dom_html_option_element_set_disabled ( dom_html_option_element * option , bool disabled )
 ```
-
-Установить отключенное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -15659,6 +15684,8 @@ document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disa
 <a id="method-capi_a4eee432c9262df7"></a>
 ## `dom_html_option_element_set_label`
 
+Установите свойство метки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15671,8 +15698,6 @@ document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disa
 ```c
 dom_exception dom_html_option_element_set_label ( dom_html_option_element * option , dom_string * label )
 ```
-
-Установите свойство метки
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -15692,6 +15717,8 @@ document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
 <a id="method-capi_19b85361600d53a0"></a>
 ## `dom_html_option_element_set_selected`
 
+Установить выбранное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15704,8 +15731,6 @@ document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
 ```c
 dom_exception dom_html_option_element_set_selected ( dom_html_option_element * option , bool selected )
 ```
-
-Установить выбранное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -15725,6 +15750,8 @@ document\dom\libdom\dom_html_option_element_set_selected(input_option input_sele
 <a id="method-capi_3e97334399bfadd4"></a>
 ## `dom_html_option_element_set_value`
 
+Установите свойство значения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15737,8 +15764,6 @@ document\dom\libdom\dom_html_option_element_set_selected(input_option input_sele
 ```c
 dom_exception dom_html_option_element_set_value ( dom_html_option_element * option , dom_string * value )
 ```
-
-Установите свойство значения
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -15758,6 +15783,8 @@ document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
 <a id="method-capi_b9cd26c0e24f905c"></a>
 ## `dom_html_options_collection_get_length`
 
+Получите длину этого dom_html_options_collection
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15770,8 +15797,6 @@ document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
 ```c
 dom_exception dom_html_options_collection_get_length ( dom_html_options_collection * col , uint32_t * len )
 ```
-
-Получите длину этого dom_html_options_collection
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -15791,6 +15816,8 @@ document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
 <a id="method-capi_efc58562932d9a07"></a>
 ## `dom_html_options_collection_item`
 
+Получить узел с определенным index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15804,8 +15831,6 @@ document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
 ```c
 dom_exception dom_html_options_collection_item ( dom_html_options_collection * col , uint32_t index , struct dom_node * * node )
 ```
-
-Получить узел с определенным index
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -15825,6 +15850,8 @@ document\dom\libdom\dom_html_options_collection_item(input_col input_index input
 <a id="method-capi_01728e8500111ac8"></a>
 ## `dom_html_options_collection_named_item`
 
+Получить узел в коллекции по имени
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15838,8 +15865,6 @@ document\dom\libdom\dom_html_options_collection_item(input_col input_index input
 ```c
 dom_exception dom_html_options_collection_named_item ( dom_html_options_collection * col , dom_string * name , struct dom_node * * node )
 ```
-
-Получить узел в коллекции по имени
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -15859,6 +15884,8 @@ document\dom\libdom\dom_html_options_collection_named_item(input_col input_name 
 <a id="method-capi_d182eee94abb5bfe"></a>
 ## `dom_html_options_collection_ref`
 
+Запросить ссылку на эту коллекцию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15869,10 +15896,6 @@ document\dom\libdom\dom_html_options_collection_named_item(input_col input_name 
 void dom_html_options_collection_ref ( dom_html_options_collection * col )
 ```
 
-Запросить ссылку на эту коллекцию
-
-col object коллекции
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`dom_html_options_collection_ref`](../document.lm2#L36583):**
@@ -15880,6 +15903,13 @@ col object коллекции
 ```lm2
 document\dom\libdom\dom_html_options_collection_ref(input_col)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+col object коллекции
+
+</details>
 
 **Реализация C:** [html_options_collection.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=ru#line-219)
 
@@ -15890,6 +15920,8 @@ document\dom\libdom\dom_html_options_collection_ref(input_col)
 
 <a id="method-capi_f2f4baafd8a6c2be"></a>
 ## `dom_html_options_collection_set_length`
+
+Установите длину этого dom_html_options_collection
 
 ### Аргументы
 
@@ -15903,8 +15935,6 @@ document\dom\libdom\dom_html_options_collection_ref(input_col)
 ```c
 dom_exception dom_html_options_collection_set_length ( dom_html_options_collection * col , uint32_t len )
 ```
-
-Установите длину этого dom_html_options_collection
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -15924,6 +15954,8 @@ document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
 <a id="method-capi_1c8e692e399103c1"></a>
 ## `dom_html_options_collection_unref`
 
+Выпустите ссылку на эту коллекцию
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -15934,10 +15966,6 @@ document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
 void dom_html_options_collection_unref ( dom_html_options_collection * col )
 ```
 
-Выпустите ссылку на эту коллекцию
-
-col object коллекции
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`dom_html_options_collection_unref`](../document.lm2#L36589):**
@@ -15945,6 +15973,13 @@ col object коллекции
 ```lm2
 document\dom\libdom\dom_html_options_collection_unref(input_col)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+col object коллекции
+
+</details>
 
 **Реализация C:** [html_options_collection.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=ru#line-232)
 
@@ -16266,6 +16301,8 @@ document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_
 <a id="method-capi_59e9bc499e30e9f1"></a>
 ## `dom_html_pre_element_get_width`
 
+Получить свойство ширины
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16278,8 +16315,6 @@ document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_
 ```c
 dom_exception dom_html_pre_element_get_width ( dom_html_pre_element * element , dom_long * width )
 ```
-
-Получить свойство ширины
 
 **Нативный результат:** `dom_exception`.
 
@@ -16299,6 +16334,8 @@ document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
 <a id="method-capi_8e8e71714324d2a8"></a>
 ## `dom_html_pre_element_set_width`
 
+Установите свойство ширины
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16311,8 +16348,6 @@ document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
 ```c
 dom_exception dom_html_pre_element_set_width ( dom_html_pre_element * element , dom_long width )
 ```
-
-Установите свойство ширины
 
 **Нативный результат:** `dom_exception`.
 
@@ -16394,6 +16429,8 @@ document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
 <a id="method-capi_14d70a3053cc4998"></a>
 ## `dom_html_script_element_get_async`
 
+Получить асинхронное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16406,8 +16443,6 @@ document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
 ```c
 dom_exception dom_html_script_element_get_async ( dom_html_script_element * ele , bool * async )
 ```
-
-Получить асинхронное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -16458,6 +16493,8 @@ document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
 <a id="method-capi_d91acd652e37defc"></a>
 ## `dom_html_script_element_get_defer`
 
+Получить свойство отсрочки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16470,8 +16507,6 @@ document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
 ```c
 dom_exception dom_html_script_element_get_defer ( dom_html_script_element * ele , bool * defer )
 ```
-
-Получить свойство отсрочки
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -16522,6 +16557,8 @@ document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
 <a id="method-capi_0bebd2df0553fb1a"></a>
 ## `dom_html_script_element_get_flags`
 
+Чтение flag внутреннего узла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16534,8 +16571,6 @@ document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
 ```c
 dom_exception dom_html_script_element_get_flags ( dom_html_script_element * ele , dom_html_script_element_flags * flags )
 ```
-
-Чтение flag внутреннего узла
 
 **Результат:** DOM_NO_ERR об успехе
 
@@ -16617,6 +16652,8 @@ document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
 <a id="method-capi_a18aef44e8a5188b"></a>
 ## `dom_html_script_element_get_text`
 
+Получить свойство текста
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16629,8 +16666,6 @@ document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
 ```c
 dom_exception dom_html_script_element_get_text ( dom_html_script_element * element , dom_string * * text )
 ```
-
-Получить свойство текста
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -16681,6 +16716,8 @@ document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
 <a id="method-capi_9d7db2515ec738fa"></a>
 ## `dom_html_script_element_set_async`
 
+Установите свойство async
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16693,8 +16730,6 @@ document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
 ```c
 dom_exception dom_html_script_element_set_async ( dom_html_script_element * ele , bool async )
 ```
-
-Установите свойство async
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -16745,6 +16780,8 @@ document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
 <a id="method-capi_12478cd0f63b29a0"></a>
 ## `dom_html_script_element_set_defer`
 
+Установите свойство отсрочки
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16757,8 +16794,6 @@ document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
 ```c
 dom_exception dom_html_script_element_set_defer ( dom_html_script_element * ele , bool defer )
 ```
-
-Установите свойство отсрочки
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -16809,6 +16844,8 @@ document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
 <a id="method-capi_13bcd835af4136e3"></a>
 ## `dom_html_script_element_set_flags`
 
+Установите flag внутреннего узла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16821,8 +16858,6 @@ document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
 ```c
 dom_exception dom_html_script_element_set_flags ( dom_html_script_element * ele , dom_html_script_element_flags flags )
 ```
-
-Установите flag внутреннего узла
 
 **Результат:** DOM_NO_ERR об успехе
 
@@ -16904,6 +16939,8 @@ document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
 <a id="method-capi_ed7a68525e8bfe1b"></a>
 ## `dom_html_script_element_set_text`
 
+Установите свойство текста
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16916,8 +16953,6 @@ document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
 ```c
 dom_exception dom_html_script_element_set_text ( dom_html_script_element * element , dom_string * text )
 ```
-
-Установите свойство текста
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -16968,6 +17003,8 @@ document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
 <a id="method-capi_ae2fef6cdc3bf79b"></a>
 ## `dom_html_select_element_blur`
 
+Размытие этого элемента управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -16979,8 +17016,6 @@ document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
 ```c
 dom_exception dom_html_select_element_blur ( struct dom_html_select_element * ele )
 ```
-
-Размытие этого элемента управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -17000,6 +17035,8 @@ document\dom\libdom\dom_html_select_element_blur(input_ele)
 <a id="method-capi_bff1061d97c5f181"></a>
 ## `dom_html_select_element_focus`
 
+Сосредоточьте этот элемент управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17011,8 +17048,6 @@ document\dom\libdom\dom_html_select_element_blur(input_ele)
 ```c
 dom_exception dom_html_select_element_focus ( struct dom_html_select_element * ele )
 ```
-
-Сосредоточьте этот элемент управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -17032,6 +17067,8 @@ document\dom\libdom\dom_html_select_element_focus(input_ele)
 <a id="method-capi_f6e2d958cf0e1ec0"></a>
 ## `dom_html_select_element_get_disabled`
 
+Отключен ли этот элемент
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17044,8 +17081,6 @@ document\dom\libdom\dom_html_select_element_focus(input_ele)
 ```c
 dom_exception dom_html_select_element_get_disabled ( dom_html_select_element * ele , bool * disabled )
 ```
-
-Отключен ли этот элемент
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -17065,6 +17100,8 @@ document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disable
 <a id="method-capi_2700b8990220d450"></a>
 ## `dom_html_select_element_get_form`
 
+Получить форму, связанную с выбором
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17077,8 +17114,6 @@ document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disable
 ```c
 dom_exception dom_html_select_element_get_form ( dom_html_select_element * ele , dom_html_form_element * * form )
 ```
-
-Получить форму, связанную с выбором
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17098,6 +17133,8 @@ document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
 <a id="method-capi_7dab384888552642"></a>
 ## `dom_html_select_element_get_length`
 
+Получить количество опций в этом элементе выбора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17110,8 +17147,6 @@ document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
 ```c
 dom_exception dom_html_select_element_get_length ( dom_html_select_element * ele , uint32_t * len )
 ```
-
-Получить количество опций в этом элементе выбора
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -17131,6 +17166,8 @@ document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
 <a id="method-capi_8a40ba97213a57e3"></a>
 ## `dom_html_select_element_get_multiple`
 
+Может ли этот элемент быть выбран несколько раз
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17143,8 +17180,6 @@ document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
 ```c
 dom_exception dom_html_select_element_get_multiple ( dom_html_select_element * ele , bool * multiple )
 ```
-
-Может ли этот элемент быть выбран несколько раз
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -17164,6 +17199,8 @@ document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multipl
 <a id="method-capi_dbd2c5732153f61c"></a>
 ## `dom_html_select_element_get_name`
 
+Получить свойство имени
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17176,8 +17213,6 @@ document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multipl
 ```c
 dom_exception dom_html_select_element_get_name ( dom_html_select_element * ele , dom_string * * name )
 ```
-
-Получить свойство имени
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17197,6 +17232,8 @@ document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
 <a id="method-capi_2db8606d1ad09627"></a>
 ## `dom_html_select_element_get_selected_index`
 
+Получить порядковый index выбранного варианта
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17209,8 +17246,6 @@ document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
 ```c
 dom_exception dom_html_select_element_get_selected_index ( dom_html_select_element * ele , int32_t * index )
 ```
-
-Получить порядковый index выбранного варианта
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -17230,6 +17265,8 @@ document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_i
 <a id="method-capi_2f7aac0e6793d12e"></a>
 ## `dom_html_select_element_get_size`
 
+Получить свойство размера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17242,8 +17279,6 @@ document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_i
 ```c
 dom_exception dom_html_select_element_get_size ( dom_html_select_element * ele , int32_t * size )
 ```
-
-Получить свойство размера
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17263,6 +17298,8 @@ document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
 <a id="method-capi_9c3174129deb0c8f"></a>
 ## `dom_html_select_element_get_tab_index`
 
+Получить свойство tabindex
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17275,8 +17312,6 @@ document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
 ```c
 dom_exception dom_html_select_element_get_tab_index ( dom_html_select_element * ele , int32_t * tab_index )
 ```
-
-Получить свойство tabindex
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17296,6 +17331,8 @@ document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_in
 <a id="method-capi_e4f5fb370fb547a6"></a>
 ## `dom_html_select_element_get_type`
 
+Получить type управления выбором
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17308,8 +17345,6 @@ document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_in
 ```c
 dom_exception dom_html_select_element_get_type ( dom_html_select_element * ele , dom_string * * type )
 ```
-
-Получить type управления выбором
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17329,6 +17364,8 @@ document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
 <a id="method-capi_7b009e187169dd64"></a>
 ## `dom_html_select_element_get_value`
 
+Получить значение этого элемента управления формой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17341,8 +17378,6 @@ document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
 ```c
 dom_exception dom_html_select_element_get_value ( dom_html_select_element * ele , dom_string * * value )
 ```
-
-Получить значение этого элемента управления формой
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17393,6 +17428,8 @@ document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
 <a id="method-capi_313f2d68462bba87"></a>
 ## `dom_html_select_element_set_disabled`
 
+Установить отключенный статус этого элемента
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17405,8 +17442,6 @@ document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
 ```c
 dom_exception dom_html_select_element_set_disabled ( dom_html_select_element * ele , bool disabled )
 ```
-
-Установить отключенный статус этого элемента
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -17426,6 +17461,8 @@ document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disable
 <a id="method-capi_9459654aa2d4df38"></a>
 ## `dom_html_select_element_set_length`
 
+Установите количество опций в этом элементе выбора
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17438,8 +17475,6 @@ document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disable
 ```c
 dom_exception dom_html_select_element_set_length ( dom_html_select_element * ele , uint32_t len )
 ```
-
-Установите количество опций в этом элементе выбора
 
 **Результат:** DOM_NOT_SUPPORTED_ERR.
 
@@ -17461,6 +17496,8 @@ document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
 <a id="method-capi_aca48347373e92de"></a>
 ## `dom_html_select_element_set_multiple`
 
+Установите, может ли этот элемент быть выбран несколько раз.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17473,8 +17510,6 @@ document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
 ```c
 dom_exception dom_html_select_element_set_multiple ( dom_html_select_element * ele , bool multiple )
 ```
-
-Установите, может ли этот элемент быть выбран несколько раз.
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -17494,6 +17529,8 @@ document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multipl
 <a id="method-capi_013cd27fd0d87091"></a>
 ## `dom_html_select_element_set_name`
 
+Установите свойство имени
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17506,8 +17543,6 @@ document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multipl
 ```c
 dom_exception dom_html_select_element_set_name ( dom_html_select_element * ele , dom_string * name )
 ```
-
-Установите свойство имени
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17527,6 +17562,8 @@ document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
 <a id="method-capi_687b7f7b915f167a"></a>
 ## `dom_html_select_element_set_selected_index`
 
+Установить порядковый index выбранной опции
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17539,8 +17576,6 @@ document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
 ```c
 dom_exception dom_html_select_element_set_selected_index ( dom_html_select_element * ele , int32_t index )
 ```
-
-Установить порядковый index выбранной опции
 
 **Результат:** DOM_NO_ERR об успехе.
 
@@ -17560,6 +17595,8 @@ document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_i
 <a id="method-capi_3d4d14ddae1d214d"></a>
 ## `dom_html_select_element_set_size`
 
+Установите свойство размера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17572,8 +17609,6 @@ document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_i
 ```c
 dom_exception dom_html_select_element_set_size ( dom_html_select_element * ele , int32_t size )
 ```
-
-Установите свойство размера
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17605,6 +17640,8 @@ int: matched observed = expectedStatus
 <a id="method-capi_50893561f482bab5"></a>
 ## `dom_html_select_element_set_tab_index`
 
+Установите свойство tabindex
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17617,8 +17654,6 @@ int: matched observed = expectedStatus
 ```c
 dom_exception dom_html_select_element_set_tab_index ( dom_html_select_element * ele , int32_t tab_index )
 ```
-
-Установите свойство tabindex
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17638,6 +17673,8 @@ document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_in
 <a id="method-capi_63bb3f731f5c16d9"></a>
 ## `dom_html_select_element_set_value`
 
+Установите значение этого элемента управления формой
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17650,8 +17687,6 @@ document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_in
 ```c
 dom_exception dom_html_select_element_set_value ( dom_html_select_element * ele , dom_string * value )
 ```
-
-Установите значение этого элемента управления формой
 
 **Результат:** DOM_NO_ERR в случае успеха, в противном случае соответствующая ошибка.
 
@@ -17671,6 +17706,8 @@ document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
 <a id="method-capi_a953227ae1c3ade5"></a>
 ## `dom_html_style_element_get_disabled`
 
+Получить инвалидное имущество
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17683,8 +17720,6 @@ document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
 ```c
 dom_exception dom_html_style_element_get_disabled ( dom_html_style_element * ele , bool * disabled )
 ```
-
-Получить инвалидное имущество
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -17766,6 +17801,8 @@ document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
 <a id="method-capi_a126254fad832068"></a>
 ## `dom_html_style_element_set_disabled`
 
+Установить отключенное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -17778,8 +17815,6 @@ document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
 ```c
 dom_exception dom_html_style_element_set_disabled ( dom_html_style_element * ele , bool disabled )
 ```
-
-Установить отключенное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -18047,6 +18082,8 @@ document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell in
 <a id="method-capi_36bb363bc8925b74"></a>
 ## `dom_html_table_cell_element_get_cell_index`
 
+Получите свойство cell_index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18059,8 +18096,6 @@ document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell in
 ```c
 dom_exception dom_html_table_cell_element_get_cell_index ( dom_html_table_cell_element * table_cell , dom_long * cell_index )
 ```
-
-Получите свойство cell_index.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -18142,6 +18177,8 @@ document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell inpu
 <a id="method-capi_123dd34c02f75b50"></a>
 ## `dom_html_table_cell_element_get_col_span`
 
+Получите свойство col_span.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18154,8 +18191,6 @@ document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell inpu
 ```c
 dom_exception dom_html_table_cell_element_get_col_span ( dom_html_table_cell_element * table_cell , dom_ulong * col_span )
 ```
-
-Получите свойство col_span.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -18237,6 +18272,8 @@ document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell inpu
 <a id="method-capi_8f0d2eda9a8362ba"></a>
 ## `dom_html_table_cell_element_get_no_wrap`
 
+Получите свойство no_wrap.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18249,8 +18286,6 @@ document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell inpu
 ```c
 dom_exception dom_html_table_cell_element_get_no_wrap ( dom_html_table_cell_element * ele , bool * no_wrap )
 ```
-
-Получите свойство no_wrap.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -18270,6 +18305,8 @@ document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_w
 <a id="method-capi_2b2ddcda1f3bd3ea"></a>
 ## `dom_html_table_cell_element_get_row_span`
 
+Получите свойство row_span.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18282,8 +18319,6 @@ document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_w
 ```c
 dom_exception dom_html_table_cell_element_get_row_span ( dom_html_table_cell_element * table_cell , dom_ulong * row_span )
 ```
-
-Получите свойство row_span.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -18594,6 +18629,8 @@ document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell inpu
 <a id="method-capi_159b4f81ac0ba10a"></a>
 ## `dom_html_table_cell_element_set_col_span`
 
+Установите свойство col_span.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18606,8 +18643,6 @@ document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell inpu
 ```c
 dom_exception dom_html_table_cell_element_set_col_span ( dom_html_table_cell_element * table_cell , dom_ulong col_span )
 ```
-
-Установите свойство col_span.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -18689,6 +18724,8 @@ document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell inpu
 <a id="method-capi_cf6e827514eb137c"></a>
 ## `dom_html_table_cell_element_set_no_wrap`
 
+Установите свойство no_wrap.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18701,8 +18738,6 @@ document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell inpu
 ```c
 dom_exception dom_html_table_cell_element_set_no_wrap ( dom_html_table_cell_element * ele , bool no_wrap )
 ```
-
-Установите свойство no_wrap.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -18722,6 +18757,8 @@ document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_w
 <a id="method-capi_be8b498e7419e589"></a>
 ## `dom_html_table_cell_element_set_row_span`
 
+Установите свойство row_span.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18734,8 +18771,6 @@ document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_w
 ```c
 dom_exception dom_html_table_cell_element_set_row_span ( dom_html_table_cell_element * table_cell , dom_ulong row_span )
 ```
-
-Установите свойство row_span.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -18941,6 +18976,8 @@ document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_
 <a id="method-capi_4be38122f1e9ea17"></a>
 ## `dom_html_table_col_element_get_span`
 
+Получить свойство ширины
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -18953,8 +18990,6 @@ document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_
 ```c
 dom_exception dom_html_table_col_element_get_span ( dom_html_table_col_element * table_col , int32_t * span )
 ```
-
-Получить свойство ширины
 
 **Нативный результат:** `dom_exception`.
 
@@ -19141,6 +19176,8 @@ document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_
 <a id="method-capi_35be6466d55cf723"></a>
 ## `dom_html_table_col_element_set_span`
 
+Установите свойство ширины
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19153,8 +19190,6 @@ document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_
 ```c
 dom_exception dom_html_table_col_element_set_span ( dom_html_table_col_element * table_col , uint32_t span )
 ```
-
-Установите свойство ширины
 
 **Нативный результат:** `dom_exception`.
 
@@ -19236,6 +19271,8 @@ document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_w
 <a id="method-capi_187f090cba1fc744"></a>
 ## `dom_html_table_element_create_caption`
 
+Получить или создать заголовок таблицы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19248,8 +19285,6 @@ document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_w
 ```c
 dom_exception dom_html_table_element_create_caption ( dom_html_table_element * element , dom_html_element * * caption )
 ```
-
-Получить или создать заголовок таблицы
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -19269,6 +19304,8 @@ document\dom\libdom\dom_html_table_element_create_caption(input_element input_ca
 <a id="method-capi_cb193551fd4a003f"></a>
 ## `dom_html_table_element_create_t_foot`
 
+Получите или создайте ножку стола
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19281,8 +19318,6 @@ document\dom\libdom\dom_html_table_element_create_caption(input_element input_ca
 ```c
 dom_exception dom_html_table_element_create_t_foot ( dom_html_table_element * element , dom_html_element * * t_foot )
 ```
-
-Получите или создайте ножку стола
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -19302,6 +19337,8 @@ document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_f
 <a id="method-capi_0f8b6e8b5e9792ac"></a>
 ## `dom_html_table_element_create_t_head`
 
+Получить или создать заголовок таблицы
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19314,8 +19351,6 @@ document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_f
 ```c
 dom_exception dom_html_table_element_create_t_head ( dom_html_table_element * element , dom_html_element * * t_head )
 ```
-
-Получить или создать заголовок таблицы
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -19335,6 +19370,8 @@ document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_h
 <a id="method-capi_bc91010144783839"></a>
 ## `dom_html_table_element_delete_caption`
 
+Удалить заголовок таблицы, если он существует.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19346,8 +19383,6 @@ document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_h
 ```c
 dom_exception dom_html_table_element_delete_caption ( dom_html_table_element * element )
 ```
-
-Удалить заголовок таблицы, если он существует.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -19367,6 +19402,8 @@ document\dom\libdom\dom_html_table_element_delete_caption(input_element)
 <a id="method-capi_087ff465031dc21e"></a>
 ## `dom_html_table_element_delete_row`
 
+Удалить заголовок таблицы, если он существует.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19379,8 +19416,6 @@ document\dom\libdom\dom_html_table_element_delete_caption(input_element)
 ```c
 dom_exception dom_html_table_element_delete_row ( dom_html_table_element * element , int32_t index )
 ```
-
-Удалить заголовок таблицы, если он существует.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -19400,6 +19435,8 @@ document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 <a id="method-capi_980c7403605c795e"></a>
 ## `dom_html_table_element_delete_t_foot`
 
+Удалить таблицу Foot, если она существует.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19411,8 +19448,6 @@ document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 ```c
 dom_exception dom_html_table_element_delete_t_foot ( dom_html_table_element * element )
 ```
-
-Удалить таблицу Foot, если она существует.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -19432,6 +19467,8 @@ document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
 <a id="method-capi_4e0dc51d82d56e0c"></a>
 ## `dom_html_table_element_delete_t_head`
 
+Удалить заголовок таблицы, если он существует.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19443,8 +19480,6 @@ document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
 ```c
 dom_exception dom_html_table_element_delete_t_head ( dom_html_table_element * element )
 ```
-
-Удалить заголовок таблицы, если он существует.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -19557,6 +19592,8 @@ document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
 <a id="method-capi_8d1da6617797d345"></a>
 ## `dom_html_table_element_get_caption`
 
+Получить заголовок Атрибут
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19569,8 +19606,6 @@ document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
 ```c
 dom_exception dom_html_table_element_get_caption ( dom_html_table_element * element , dom_html_table_caption_element * * caption )
 ```
-
-Получить заголовок Атрибут
 
 **Нативный результат:** `dom_exception`.
 
@@ -19683,6 +19718,8 @@ document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
 <a id="method-capi_35a323ac58e0482d"></a>
 ## `dom_html_table_element_get_rows`
 
+Получить коллекцию строк
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19695,8 +19732,6 @@ document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
 ```c
 dom_exception dom_html_table_element_get_rows ( dom_html_table_element * element , dom_html_collection * * rows )
 ```
-
-Получить коллекцию строк
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -19790,6 +19825,8 @@ document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary
 <a id="method-capi_7a372078298c5183"></a>
 ## `dom_html_table_element_get_t_bodies`
 
+Получите коллекцию tBodies.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19802,8 +19839,6 @@ document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary
 ```c
 dom_exception dom_html_table_element_get_t_bodies ( dom_html_table_element * element , dom_html_collection * * t_bodies )
 ```
-
-Получите коллекцию tBodies.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -19823,6 +19858,8 @@ document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bo
 <a id="method-capi_3c9bc747b814e911"></a>
 ## `dom_html_table_element_get_t_foot`
 
+Получите атрибут t_foot.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19835,8 +19872,6 @@ document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bo
 ```c
 dom_exception dom_html_table_element_get_t_foot ( dom_html_table_element * element , dom_html_table_section_element * * t_foot )
 ```
-
-Получите атрибут t_foot.
 
 **Нативный результат:** `dom_exception`.
 
@@ -19856,6 +19891,8 @@ document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot
 <a id="method-capi_ffcb674566d17226"></a>
 ## `dom_html_table_element_get_t_head`
 
+Получите атрибут t_head.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19868,8 +19905,6 @@ document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot
 ```c
 dom_exception dom_html_table_element_get_t_head ( dom_html_table_element * element , dom_html_table_section_element * * t_head )
 ```
-
-Получите атрибут t_head.
 
 **Нативный результат:** `dom_exception`.
 
@@ -19920,6 +19955,8 @@ document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
 <a id="method-capi_ff26a79e893e6a8b"></a>
 ## `dom_html_table_element_insert_row`
 
+Вставьте новую строку в таблицу
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -19933,8 +19970,6 @@ document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
 ```c
 dom_exception dom_html_table_element_insert_row ( dom_html_table_element * element , int32_t index , dom_html_element * * row_out )
 ```
-
-Вставьте новую строку в таблицу
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -20047,6 +20082,8 @@ document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
 <a id="method-capi_3e7f265a2a9f1dc4"></a>
 ## `dom_html_table_element_set_caption`
 
+Установите атрибут заголовка
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20059,8 +20096,6 @@ document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
 ```c
 dom_exception dom_html_table_element_set_caption ( dom_html_table_element * element , dom_html_table_caption_element * caption )
 ```
-
-Установите атрибут заголовка
 
 **Нативный результат:** `dom_exception`.
 
@@ -20235,6 +20270,8 @@ document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary
 <a id="method-capi_5d850e5c0c7eb62e"></a>
 ## `dom_html_table_element_set_t_foot`
 
+Установите атрибут t_foot.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20247,8 +20284,6 @@ document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary
 ```c
 dom_exception dom_html_table_element_set_t_foot ( dom_html_table_element * element , dom_html_table_section_element * t_foot )
 ```
-
-Установите атрибут t_foot.
 
 **Нативный результат:** `dom_exception`.
 
@@ -20268,6 +20303,8 @@ document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot
 <a id="method-capi_0e37df86724cf993"></a>
 ## `dom_html_table_element_set_t_head`
 
+Установите атрибут t_head.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20280,8 +20317,6 @@ document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot
 ```c
 dom_exception dom_html_table_element_set_t_head ( dom_html_table_element * element , dom_html_table_section_element * t_head )
 ```
-
-Установите атрибут t_head.
 
 **Нативный результат:** `dom_exception`.
 
@@ -20332,6 +20367,8 @@ document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
 <a id="method-capi_efa90f303973d442"></a>
 ## `dom_html_table_row_element_delete_cell`
 
+Удалить ячейку по заданному index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20344,8 +20381,6 @@ document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
 ```c
 dom_exception dom_html_table_row_element_delete_cell ( dom_html_table_row_element * element , int32_t index )
 ```
-
-Удалить ячейку по заданному index
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -20427,6 +20462,8 @@ document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg
 <a id="method-capi_163e0611e5cfed46"></a>
 ## `dom_html_table_row_element_get_cells`
 
+Получить коллекцию Cells
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20439,8 +20476,6 @@ document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg
 ```c
 dom_exception dom_html_table_row_element_get_cells ( dom_html_table_row_element * element , dom_html_collection * * cells )
 ```
-
-Получить коллекцию Cells
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -20534,6 +20569,8 @@ document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_o
 <a id="method-capi_50a83641e22ef8f6"></a>
 ## `dom_html_table_row_element_get_row_index`
 
+Получить index строки в логическом порядке
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20546,8 +20583,6 @@ document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_o
 ```c
 dom_exception dom_html_table_row_element_get_row_index ( dom_html_table_row_element * table , int32_t * index )
 ```
-
-Получить index строки в логическом порядке
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -20567,6 +20602,8 @@ document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_i
 <a id="method-capi_30c67cd5cb2e7ed8"></a>
 ## `dom_html_table_row_element_get_section_row_index`
 
+Получить index строки в ее разделе
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20579,8 +20616,6 @@ document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_i
 ```c
 dom_exception dom_html_table_row_element_get_section_row_index ( dom_html_table_row_element * table_row , int32_t * section_row_index )
 ```
-
-Получить index строки в ее разделе
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -20631,6 +20666,8 @@ document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_a
 <a id="method-capi_cddb5d3527342110"></a>
 ## `dom_html_table_row_element_insert_cell`
 
+Вставить ячейку перед данным index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20644,8 +20681,6 @@ document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_a
 ```c
 dom_exception dom_html_table_row_element_insert_cell ( dom_html_table_row_element * element , int32_t index , dom_html_element * * cell )
 ```
-
-Вставить ячейку перед данным index
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -20820,6 +20855,8 @@ document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_a
 <a id="method-capi_4e3d4fee4b93ab51"></a>
 ## `dom_html_table_section_element_delete_row`
 
+Удалить строку по заданному index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20832,8 +20869,6 @@ document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_a
 ```c
 dom_exception dom_html_table_section_element_delete_row ( dom_html_table_section_element * element , int32_t index )
 ```
-
-Удалить строку по заданному index
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -20946,6 +20981,8 @@ document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_sectio
 <a id="method-capi_93dd0a21d9ba0bc3"></a>
 ## `dom_html_table_section_element_get_rows`
 
+Получить коллекцию строк
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -20958,8 +20995,6 @@ document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_sectio
 ```c
 dom_exception dom_html_table_section_element_get_rows ( dom_html_table_section_element * table_section , dom_html_collection * * rows )
 ```
-
-Получить коллекцию строк
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21010,6 +21045,8 @@ document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_secti
 <a id="method-capi_e43615b82e8308ca"></a>
 ## `dom_html_table_section_element_insert_row`
 
+Вставить строку перед данным index
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21023,8 +21060,6 @@ document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_secti
 ```c
 dom_exception dom_html_table_section_element_insert_row ( dom_html_table_section_element * element , int32_t index , dom_html_element * * new_row )
 ```
-
-Вставить строку перед данным index
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21168,6 +21203,8 @@ document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_secti
 <a id="method-capi_5834803e39f58b3d"></a>
 ## `dom_html_text_area_element_blur`
 
+Размытие этого элемента управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21179,8 +21216,6 @@ document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_secti
 ```c
 dom_exception dom_html_text_area_element_blur ( dom_html_text_area_element * ele )
 ```
-
-Размытие этого элемента управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21200,6 +21235,8 @@ document\dom\libdom\dom_html_text_area_element_blur(input_ele)
 <a id="method-capi_58fa931c5f79750b"></a>
 ## `dom_html_text_area_element_focus`
 
+Сосредоточьте этот элемент управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21211,8 +21248,6 @@ document\dom\libdom\dom_html_text_area_element_blur(input_ele)
 ```c
 dom_exception dom_html_text_area_element_focus ( dom_html_text_area_element * ele )
 ```
-
-Сосредоточьте этот элемент управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21294,6 +21329,8 @@ document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_co
 <a id="method-capi_e6ccc14cba74d18b"></a>
 ## `dom_html_text_area_element_get_default_value`
 
+Получите свойство defaultValue.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21306,8 +21343,6 @@ document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_co
 ```c
 dom_exception dom_html_text_area_element_get_default_value ( dom_html_text_area_element * text_area , dom_string * * default_value )
 ```
-
-Получите свойство defaultValue.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21327,6 +21362,8 @@ document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area
 <a id="method-capi_849548b24122d699"></a>
 ## `dom_html_text_area_element_get_disabled`
 
+Получить инвалидное имущество
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21339,8 +21376,6 @@ document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area
 ```c
 dom_exception dom_html_text_area_element_get_disabled ( dom_html_text_area_element * text_area , bool * disabled )
 ```
-
-Получить инвалидное имущество
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21422,6 +21457,8 @@ document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_na
 <a id="method-capi_1dffd820ec8353b1"></a>
 ## `dom_html_text_area_element_get_read_only`
 
+Получите свойство readOnly.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21434,8 +21471,6 @@ document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_na
 ```c
 dom_exception dom_html_text_area_element_get_read_only ( dom_html_text_area_element * text_area , bool * read_only )
 ```
-
-Получите свойство readOnly.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21560,6 +21595,8 @@ document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_ty
 <a id="method-capi_08a066ac532aea5a"></a>
 ## `dom_html_text_area_element_get_value`
 
+Получить свойство значения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21572,8 +21609,6 @@ document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_ty
 ```c
 dom_exception dom_html_text_area_element_get_value ( dom_html_text_area_element * text_area , dom_string * * value )
 ```
-
-Получить свойство значения
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21593,6 +21628,8 @@ document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_v
 <a id="method-capi_d1ba941f6b32a98c"></a>
 ## `dom_html_text_area_element_select`
 
+Выберите этот элемент управления
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21604,8 +21641,6 @@ document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_v
 ```c
 dom_exception dom_html_text_area_element_select ( dom_html_text_area_element * ele )
 ```
-
-Выберите этот элемент управления
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21687,6 +21722,8 @@ document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_co
 <a id="method-capi_ebf24f00a2147ff0"></a>
 ## `dom_html_text_area_element_set_default_value`
 
+Установите свойство defaultValue.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21699,8 +21736,6 @@ document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_co
 ```c
 dom_exception dom_html_text_area_element_set_default_value ( dom_html_text_area_element * text_area , dom_string * default_value )
 ```
-
-Установите свойство defaultValue.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21720,6 +21755,8 @@ document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area
 <a id="method-capi_db061440ab21df20"></a>
 ## `dom_html_text_area_element_set_disabled`
 
+Установить отключенное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21732,8 +21769,6 @@ document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area
 ```c
 dom_exception dom_html_text_area_element_set_disabled ( dom_html_text_area_element * text_area , bool disabled )
 ```
-
-Установить отключенное свойство
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21784,6 +21819,8 @@ document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_na
 <a id="method-capi_9063d959d5bb97d8"></a>
 ## `dom_html_text_area_element_set_read_only`
 
+Установите свойство readOnly.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21796,8 +21833,6 @@ document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_na
 ```c
 dom_exception dom_html_text_area_element_set_read_only ( dom_html_text_area_element * text_area , bool read_only )
 ```
-
-Установите свойство readOnly.
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21879,6 +21914,8 @@ document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area inp
 <a id="method-capi_1193afdccb8e0d41"></a>
 ## `dom_html_text_area_element_set_value`
 
+Установите свойство значения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21891,8 +21928,6 @@ document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area inp
 ```c
 dom_exception dom_html_text_area_element_set_value ( dom_html_text_area_element * text_area , dom_string * value )
 ```
-
-Установите свойство значения
 
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
@@ -21912,6 +21947,8 @@ document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_v
 <a id="method-capi_69e11e43ba218a39"></a>
 ## `dom_html_title_element_get_text`
 
+Получить текст заголовка
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21924,8 +21961,6 @@ document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_v
 ```c
 dom_exception dom_html_title_element_get_text ( dom_html_title_element * ele , dom_string * * text )
 ```
-
-Получить текст заголовка
 
 **Результат:** DOM_NO_ERR в случае успеха, присваивается dom_exception в случае неудачи.
 
@@ -21945,6 +21980,8 @@ document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
 <a id="method-capi_7bc11c7bdbc4f44a"></a>
 ## `dom_html_title_element_set_text`
 
+Установить текст заголовка
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21957,8 +21994,6 @@ document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
 ```c
 dom_exception dom_html_title_element_set_text ( dom_html_title_element * ele , dom_string * text )
 ```
-
-Установить текст заголовка
 
 **Результат:** DOM_NO_ERR в случае успеха, присваивается dom_exception в случае неудачи.
 
@@ -21978,6 +22013,8 @@ document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
 <a id="method-capi_5a21269799c0bc0f"></a>
 ## `dom_html_u_list_element_get_compact`
 
+Получите компактное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -21990,8 +22027,6 @@ document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
 ```c
 dom_exception dom_html_u_list_element_get_compact ( dom_html_u_list_element * ele , bool * compact )
 ```
-
-Получите компактное свойство
 
 **Нативный результат:** `dom_exception`.
 
@@ -22042,6 +22077,8 @@ document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
 <a id="method-capi_421dbc6c33a34347"></a>
 ## `dom_html_u_list_element_set_compact`
 
+Установите компактное свойство
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22054,8 +22091,6 @@ document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
 ```c
 dom_exception dom_html_u_list_element_set_compact ( dom_html_u_list_element * ele , bool compact )
 ```
-
-Установите компактное свойство
 
 **Нативный результат:** `dom_exception`.
 
@@ -22106,6 +22141,8 @@ document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
 <a id="method-capi_3c8fe2ca89d9eb33"></a>
 ## `dom_hubbub_fragment_parser_create`
 
+Создайте instance parser Hubbub для фрагмента документа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22121,10 +22158,6 @@ document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
 dom_hubbub_error dom_hubbub_fragment_parser_create ( dom_hubbub_parser_params * params , dom_document * document , dom_hubbub_parser * * parser , dom_document_fragment * * fragment )
 ```
 
-Создайте instance parser Hubbub для фрагмента документа.
-
-Создайте instance parser Hubbub
-
 **Результат:** error code
 
 **Форма вызова [`dom_hubbub_fragment_parser_create`](../document.lm2#L34430):**
@@ -22132,6 +22165,13 @@ dom_hubbub_error dom_hubbub_fragment_parser_create ( dom_hubbub_parser_params * 
 ```lm2
 document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_document input_parser input_fragment)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Создайте instance parser Hubbub
+
+</details>
 
 **Реализация C:** [parser.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-877)
 
@@ -22142,6 +22182,8 @@ document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_documen
 
 <a id="method-capi_ab9d6a0f807683ea"></a>
 ## `dom_hubbub_parser_completed`
+
+Сообщите parser, что поток данных пуст.
 
 ### Аргументы
 
@@ -22155,10 +22197,6 @@ document\dom\libdom\dom_hubbub_fragment_parser_create(input_params input_documen
 dom_hubbub_error dom_hubbub_parser_completed ( dom_hubbub_parser * parser )
 ```
 
-Сообщите parser, что поток данных пуст.
-
-Уведомить parser о завершении синтаксического анализа
-
 **Результат:** DOM_HUBBUB_OK в случае успеха, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error> on сбой базового parser DOMHUBBUB_UNKNOWN | <lwc_error>        on сбой libwapcaplet
 
 **Форма вызова [`dom_hubbub_parser_completed`](../document.lm2#L36654):**
@@ -22166,6 +22204,13 @@ dom_hubbub_error dom_hubbub_parser_completed ( dom_hubbub_parser * parser )
 ```lm2
 document\dom\libdom\dom_hubbub_parser_completed(input_parser)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Уведомить parser о завершении синтаксического анализа
+
+</details>
 
 **Реализация C:** [parser.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1039)
 
@@ -22176,6 +22221,8 @@ document\dom\libdom\dom_hubbub_parser_completed(input_parser)
 
 <a id="method-capi_22dd82d4acca2ccb"></a>
 ## `dom_hubbub_parser_create`
+
+Создайте instance parser Hubbub
 
 ### Аргументы
 
@@ -22190,8 +22237,6 @@ document\dom\libdom\dom_hubbub_parser_completed(input_parser)
 ```c
 dom_hubbub_error dom_hubbub_parser_create ( dom_hubbub_parser_params * params , dom_hubbub_parser * * parser , dom_document * * document )
 ```
-
-Создайте instance parser Hubbub
 
 **Результат:** error code
 
@@ -22211,6 +22256,8 @@ document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_doc
 <a id="method-capi_0df3eae5fc69d9d3"></a>
 ## `dom_hubbub_parser_destroy`
 
+Уничтожить instance parser Hubbub
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22220,8 +22267,6 @@ document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_doc
 ```c
 void dom_hubbub_parser_destroy ( dom_hubbub_parser * parser )
 ```
-
-Уничтожить instance parser Hubbub
 
 **Нативный результат:** `void`.
 
@@ -22241,6 +22286,8 @@ document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
 <a id="method-capi_bf9fbe7b242b8392"></a>
 ## `dom_hubbub_parser_get_encoding`
 
+Получить кодировку документа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22254,10 +22301,6 @@ document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
 const char * dom_hubbub_parser_get_encoding ( dom_hubbub_parser * parser , dom_hubbub_encoding_source * source )
 ```
 
-Получить кодировку документа
-
-Получить кодировку
-
 **Результат:** имя кодировки
 
 **Форма вызова [`dom_hubbub_parser_get_encoding`](../document.lm2#L34460):**
@@ -22265,6 +22308,13 @@ const char * dom_hubbub_parser_get_encoding ( dom_hubbub_parser * parser , dom_h
 ```lm2
 document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получить кодировку
+
+</details>
 
 **Реализация C:** [parser.c:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1062)
 
@@ -22275,6 +22325,8 @@ document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 
 <a id="method-capi_c371a6fadd00e001"></a>
 ## `dom_hubbub_parser_insert_chunk`
+
+вставить данные в stream анализа, но не анализировать его
 
 ### Аргументы
 
@@ -22289,8 +22341,6 @@ document\dom\libdom\dom_hubbub_parser_get_encoding(input_parser input_source)
 ```c
 dom_hubbub_error dom_hubbub_parser_insert_chunk ( dom_hubbub_parser * parser , const uint8_t * data , size_t length )
 ```
-
-вставить данные в stream анализа, но не анализировать его
 
 **Нативный результат:** `dom_hubbub_error`.
 
@@ -22310,6 +22360,8 @@ document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input
 <a id="method-capi_b50c667beada9fea"></a>
 ## `dom_hubbub_parser_parse_chunk`
 
+Разобрать фрагмент данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22324,10 +22376,6 @@ document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input
 dom_hubbub_error dom_hubbub_parser_parse_chunk ( dom_hubbub_parser * parser , const uint8_t * data , size_t len )
 ```
 
-Разобрать фрагмент данных
-
-Анализ данных с помощью parser Hubbub
-
 **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
 **Форма вызова [`dom_hubbub_parser_parse_chunk`](../document.lm2#L34384):**
@@ -22335,6 +22383,13 @@ dom_hubbub_error dom_hubbub_parser_parse_chunk ( dom_hubbub_parser * parser , co
 ```lm2
 document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Анализ данных с помощью parser Hubbub
+
+</details>
 
 **Реализация C:** [parser.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=ru#line-1019)
 
@@ -22345,6 +22400,8 @@ document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_
 
 <a id="method-capi_20f78fe091e31cbc"></a>
 ## `dom_hubbub_parser_pause`
+
+Установите состояние паузы анализа.
 
 ### Аргументы
 
@@ -22358,8 +22415,6 @@ document\dom\libdom\dom_hubbub_parser_parse_chunk(input_parser input_data input_
 ```c
 dom_hubbub_error dom_hubbub_parser_pause ( dom_hubbub_parser * parser , bool pause )
 ```
-
-Установите состояние паузы анализа.
 
 **Результат:** DOM_HUBBUB_OK при успехе, DOM_HUBBUB_HUBBUB_ERR | <hubbub_error>  при сбое
 
@@ -22379,6 +22434,8 @@ document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 <a id="method-capi_f40c68b8b1831ab1"></a>
 ## `dom_implementation_create_document`
 
+Создать узел документа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22396,8 +22453,6 @@ document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 ```c
 dom_exception dom_implementation_create_document ( uint32_t impl_type , const char * namespace , const char * qname , struct dom_document_type * doctype , dom_events_default_action_fetcher daf , void * daf_ctx , struct dom_document * * doc )
 ```
-
-Создать узел документа
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_INVALID_CHARACTER_ERR, если ::qname недействителен, DOM_NAMESPACE_ERR, если ::qname имеет неправильный формат, или если ::qname имеет префикс и ::namespace — NULL, или если ::qname — NULL и ::namespace — не NULL, или если ::qname имеет префикс "xml" и ::namespace не "http://www.w3.org/XML/1998/namespace", или если ::impl не поддерживает функцию "XML" и ::namespace не NULL,
 DOM_WRONG_DOCUMENT_ERR    if ::doctype уже используется в документе или если он не был создан ::impl, DOM_NOT_SUPPORTED_ERR, если ::impl не поддерживает эту функцию "XML" и язык, представленный через Document, не поддерживают namespace XML.
@@ -22420,6 +22475,8 @@ document\dom\libdom\dom_implementation_create_document(input_impl_type input_nam
 <a id="method-capi_4488c29556c01d7a"></a>
 ## `dom_implementation_create_document_type`
 
+Создайте узел type документа
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22434,8 +22491,6 @@ document\dom\libdom\dom_implementation_create_document(input_impl_type input_nam
 ```c
 dom_exception dom_implementation_create_document_type ( const char * qname , const char * public_id , const char * system_id , struct dom_document_type * * doctype )
 ```
-
-Создайте узел type документа
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_INVALID_CHARACTER_ERR, если ::qname недействителен, DOM_NAMESPACE_ERR, если ::qname имеет неправильный формат, DOM_NOT_SUPPORTED_ERR, если ::impl не поддерживает функцию "XML", а язык, предоставляемый через Document, не поддерживает namespace XML.
 
@@ -22457,6 +22512,8 @@ document\dom\libdom\dom_implementation_create_document_type(input_qname input_pu
 <a id="method-capi_a9a5c73b94d1466f"></a>
 ## `dom_implementation_get_feature`
 
+Получить специализированный object, реализующий указанную функцию и версию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22470,8 +22527,6 @@ document\dom\libdom\dom_implementation_create_document_type(input_qname input_pu
 ```c
 dom_exception dom_implementation_get_feature ( const char * feature , const char * version , void * * object )
 ```
-
-Получить специализированный object, реализующий указанную функцию и версию.
 
 **Результат:** DOM_NO_ERR.
 
@@ -22493,6 +22548,8 @@ document\dom\libdom\dom_implementation_get_feature(input_feature input_version i
 <a id="method-capi_57c64d260f55ed06"></a>
 ## `dom_implementation_has_feature`
 
+Проверьте, реализует ли реализация DOM определенную функцию и версию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -22506,8 +22563,6 @@ document\dom\libdom\dom_implementation_get_feature(input_feature input_version i
 ```c
 dom_exception dom_implementation_has_feature ( const char * feature , const char * version , bool * result )
 ```
-
-Проверьте, реализует ли реализация DOM определенную функцию и версию.
 
 **Результат:** DOM_NO_ERR.
 
@@ -22626,6 +22681,8 @@ document\dom\libdom\dom_namednodemap_unref(input_map)
 <a id="method-capi_e1105d10562346f1"></a>
 ## `dom_namespace_finalise`
 
+Дополнительная function очистки namespace, вызываемая клиентом
+
 ### Аргументы
 
 Без аргументов.
@@ -22636,10 +22693,6 @@ document\dom\libdom\dom_namednodemap_unref(input_map)
 extern dom_exception dom_namespace_finalise ( void )
 ```
 
-Дополнительная function очистки namespace, вызываемая клиентом
-
-Завершение компонента namespace
-
 **Результат:** DOM_NO_ERR об успехе.
 
 **Форма вызова [`dom_namespace_finalise`](../document.lm2#L36391):**
@@ -22647,6 +22700,13 @@ extern dom_exception dom_namespace_finalise ( void )
 ```lm2
 document\dom\libdom\dom_namespace_finalise()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Завершение компонента namespace
+
+</details>
 
 **Реализация C:** [namespace.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fnamespace.c&lang=ru#line-85)
 
@@ -23035,6 +23095,8 @@ document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
 <a id="method-capi_210eafb45f91a1c5"></a>
 ## `dom_node_get_node_name`
 
+Все остальное виртуально.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23047,8 +23109,6 @@ document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
 ```c
 static inline dom_exception dom_node_get_node_name ( struct dom_node * node , dom_string * * result )
 ```
-
-Все остальное виртуально.
 
 **Нативный результат:** `dom_exception`.
 
@@ -23635,6 +23695,8 @@ document\dom\libdom\dom_node_normalize(input_node)
 <a id="method-capi_823b3836420dc3d7"></a>
 ## `dom_node_ref`
 
+method ref/unref определяют
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -23646,8 +23708,6 @@ document\dom\libdom\dom_node_normalize(input_node)
 ```c
 static inline dom_node * dom_node_ref ( dom_node * node )
 ```
-
-method ref/unref определяют
 
 **Нативный результат:** `dom_node *`.
 
@@ -24016,6 +24076,8 @@ document\dom\libdom\dom_nodelist_unref(input_list)
 <a id="method-capi_d1441c5225c1e03f"></a>
 ## `dom_string_at`
 
+Получите символ UCS-4  по index позиции, index должен быть в [0, длина), а длину можно получить, вызвав dom_string_length.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24030,10 +24092,6 @@ document\dom\libdom\dom_nodelist_unref(input_list)
 dom_exception dom_string_at ( dom_string * str , uint32_t index , uint32_t * ch )
 ```
 
-Получите символ UCS-4  по index позиции, index должен быть в [0, длина), а длину можно получить, вызвав dom_string_length.
-
-Получите символ UCS4 по index позиции.
-
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
 **Форма вызова [`dom_string_at`](../document.lm2#L34602):**
@@ -24041,6 +24099,13 @@ dom_exception dom_string_at ( dom_string * str , uint32_t index , uint32_t * ch 
 ```lm2
 document\dom\libdom\dom_string_at(input_str input_index input_ch)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получите символ UCS4 по index позиции.
+
+</details>
 
 **Реализация C:** [string.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-493)
 
@@ -24051,6 +24116,8 @@ document\dom\libdom\dom_string_at(input_str input_index input_ch)
 
 <a id="method-capi_faf6f2a2f9a6c60e"></a>
 ## `dom_string_byte_length`
+
+Получите длину этого dom_string в byte.
 
 ### Аргументы
 
@@ -24063,8 +24130,6 @@ document\dom\libdom\dom_string_at(input_str input_index input_ch)
 ```c
 size_t dom_string_byte_length ( const dom_string * str )
 ```
-
-Получите длину этого dom_string в byte.
 
 **Нативный результат:** `size_t`.
 
@@ -24084,6 +24149,8 @@ document\dom\libdom\dom_string_byte_length(input_str)
 <a id="method-capi_f84968ec22e590a1"></a>
 ## `dom_string_caseless_isequal`
 
+Без учета регистра сравнить две string DOM
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24096,8 +24163,6 @@ document\dom\libdom\dom_string_byte_length(input_str)
 ```c
 bool dom_string_caseless_isequal ( const dom_string * s1 , const dom_string * s2 )
 ```
-
-Без учета регистра сравнить две string DOM
 
 **Результат:** true, если string совпадают, в противном случае — false
 
@@ -24117,6 +24182,8 @@ document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
 <a id="method-capi_d6c081f872517652"></a>
 ## `dom_string_caseless_lwc_isequal`
 
+Сравнение string DOM и lwc_string без учета регистра
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24130,10 +24197,6 @@ document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
 bool dom_string_caseless_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 ```
 
-Сравнение string DOM и lwc_string без учета регистра
-
-Без учета регистра сравнить string DOM с lwc_string
-
 **Результат:** true, если string совпадают, в противном случае — false
 
 Возвращает false, если любой из них равен NULL.
@@ -24144,6 +24207,13 @@ bool dom_string_caseless_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Без учета регистра сравнить string DOM с lwc_string
+
+</details>
+
 **Реализация C:** [string.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-344)
 
 Источник: [string.c:335](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L335) · [string.h:60](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L60) · [string.h:61](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L61)
@@ -24153,6 +24223,8 @@ document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
 
 <a id="method-capi_af30744b5e0f119f"></a>
 ## `dom_string_concat`
+
+Объединить две string dom
 
 ### Аргументы
 
@@ -24167,8 +24239,6 @@ document\dom\libdom\dom_string_caseless_lwc_isequal(input_s1 input_s2)
 ```c
 dom_exception dom_string_concat ( dom_string * s1 , dom_string * s2 , dom_string * * result )
 ```
-
-Объединить две string dom
 
 **Результат:** DOM_NO_ERR при успехе, DOM_NO_MEM_ERR при нехватке memory.
 
@@ -24190,6 +24260,8 @@ document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 <a id="method-capi_cc2e0c17fd035f7c"></a>
 ## `dom_string_create`
 
+Создайте string DOM из string символов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24203,8 +24275,6 @@ document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 ```c
 dom_exception dom_string_create ( const uint8_t * ptr , size_t len , dom_string * * str )
 ```
-
-Создайте string DOM из string символов.
 
 **Результат:** DOM_NO_ERR при успехе, DOM_NO_MEM_ERR при нехватке memory.
 
@@ -24228,6 +24298,8 @@ document\dom\libdom\dom_string_create(input_ptr input_len input_str)
 <a id="method-capi_cdab38d0e4071443"></a>
 ## `dom_string_create_interned`
 
+Создайте внутреннюю string DOM из string символов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24241,8 +24313,6 @@ document\dom\libdom\dom_string_create(input_ptr input_len input_str)
 ```c
 dom_exception dom_string_create_interned ( const uint8_t * ptr , size_t len , dom_string * * str )
 ```
-
-Создайте внутреннюю string DOM из string символов.
 
 **Результат:** DOM_NO_ERR при успехе, DOM_NO_MEM_ERR при нехватке memory.
 
@@ -24266,6 +24336,8 @@ document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
 <a id="method-capi_e3d8eec69efbb889"></a>
 ## `dom_string_data`
 
+Получите необработанные данные символов dom_string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24277,8 +24349,6 @@ document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
 ```c
 const char * dom_string_data ( const dom_string * str )
 ```
-
-Получите необработанные данные символов dom_string.
 
 **Результат:** pointer string C
 
@@ -24298,6 +24368,8 @@ document\dom\libdom\dom_string_data(input_str)
 <a id="method-capi_bc4cc39fb54a9833"></a>
 ## `dom_string_destroy`
 
+Уничтожить string DOM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24307,8 +24379,6 @@ document\dom\libdom\dom_string_data(input_str)
 ```c
 void dom_string_destroy ( dom_string * str )
 ```
-
-Уничтожить string DOM.
 
 **Нативный результат:** `void`.
 
@@ -24328,6 +24398,8 @@ document\dom\libdom\dom_string_destroy(input_str)
 <a id="method-capi_d7c906152f506317"></a>
 ## `dom_string_hash`
 
+Вычислить хеш-значение из string dom
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24339,8 +24411,6 @@ document\dom\libdom\dom_string_destroy(input_str)
 ```c
 uint32_t dom_string_hash ( dom_string * str )
 ```
-
-Вычислить хеш-значение из string dom
 
 **Результат:** Хэш-значение, связанное со string
 
@@ -24360,6 +24430,8 @@ document\dom\libdom\dom_string_hash(input_str)
 <a id="method-capi_07ca2307c14f2321"></a>
 ## `dom_string_index`
 
+Получить index первого вхождения символа в string dom
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24372,8 +24444,6 @@ document\dom\libdom\dom_string_hash(input_str)
 ```c
 uint32_t dom_string_index ( dom_string * str , uint32_t chr )
 ```
-
-Получить index первого вхождения символа в string dom
 
 **Результат:** index найденного символа или -1, если он не найден.
 
@@ -24393,6 +24463,8 @@ document\dom\libdom\dom_string_index(input_str input_chr)
 <a id="method-capi_113604229fad01e0"></a>
 ## `dom_string_insert`
 
+Вставьте данные в string dom в заданном месте.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24407,8 +24479,6 @@ document\dom\libdom\dom_string_index(input_str input_chr)
 ```c
 dom_exception dom_string_insert ( dom_string * target , dom_string * source , uint32_t offset , dom_string * * result )
 ```
-
-Вставьте данные в string dom в заданном месте.
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_NO_MEM_ERR в случае исчерпания memory, DOM_INDEX_SIZE_ERR, если ::offset > len(::target).
 
@@ -24430,6 +24500,8 @@ document\dom\libdom\dom_string_insert(input_target input_source input_offset inp
 <a id="method-capi_95246c1e7b569256"></a>
 ## `dom_string_intern`
 
+Получить внутреннее представление string dom
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24443,10 +24515,6 @@ document\dom\libdom\dom_string_insert(input_target input_source input_offset inp
 dom_exception dom_string_intern ( dom_string * str , struct lwc_string_s * * lwcstr )
 ```
 
-Получить внутреннее представление string dom
-
-Сделать dom_string интернированным
-
 **Результат:** DOM_NO_ERR в случае успеха, dom_exception в случае неудачи.
 
 **Форма вызова [`dom_string_intern`](../document.lm2#L34563):**
@@ -24454,6 +24522,13 @@ dom_exception dom_string_intern ( dom_string * str , struct lwc_string_s * * lwc
 ```lm2
 document\dom\libdom\dom_string_intern(input_str input_lwcstr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сделать dom_string интернированным
+
+</details>
 
 **Реализация C:** [string.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-173)
 
@@ -24464,6 +24539,8 @@ document\dom\libdom\dom_string_intern(input_str input_lwcstr)
 
 <a id="method-capi_456e4765f59dd6fd"></a>
 ## `dom_string_isequal`
+
+Чувствительно к регистру сравнить две string DOM
 
 ### Аргументы
 
@@ -24477,8 +24554,6 @@ document\dom\libdom\dom_string_intern(input_str input_lwcstr)
 ```c
 bool dom_string_isequal ( const dom_string * s1 , const dom_string * s2 )
 ```
-
-Чувствительно к регистру сравнить две string DOM
 
 **Результат:** true, если string совпадают, в противном случае — false
 
@@ -24498,6 +24573,8 @@ document\dom\libdom\dom_string_isequal(input_s1 input_s2)
 <a id="method-capi_5d0f532024de640c"></a>
 ## `dom_string_length`
 
+Получить длину в символах string dom
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24509,8 +24586,6 @@ document\dom\libdom\dom_string_isequal(input_s1 input_s2)
 ```c
 uint32_t dom_string_length ( dom_string * str )
 ```
-
-Получить длину в символах string dom
 
 **Результат:** Длина string, в символах
 
@@ -24542,6 +24617,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_f696c731d25c8f1e"></a>
 ## `dom_string_lwc_isequal`
 
+Чувствительно к регистру сравнивайте string DOM и lwc_string.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24555,10 +24632,6 @@ int: atLeast16 measured >= 16
 bool dom_string_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 ```
 
-Чувствительно к регистру сравнивайте string DOM и lwc_string.
-
-Чувствительно к регистру сравнивайте string DOM со string lwc_string.
-
 **Результат:** true, если string совпадают, в противном случае — false
 
 Возвращает false, если любой из них равен NULL.
@@ -24569,6 +24642,13 @@ bool dom_string_lwc_isequal ( const dom_string * s1 , lwc_string * s2 )
 document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Чувствительно к регистру сравнивайте string DOM со string lwc_string.
+
+</details>
+
 **Реализация C:** [string.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-309)
 
 Источник: [string.c:300](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/src/core/string.c#L300) · [string.h:58](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L58) · [string.h:59](https://github.com/netsurf-browser/libdom/blob/e4150b65e4e77d6e028912c5cdae084b3a564c93/include/dom/core/string.h#L59)
@@ -24578,6 +24658,8 @@ document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 
 <a id="method-capi_00e39f5757f8ffa0"></a>
 ## `dom_string_ref`
+
+Заявить ссылку на string DOM
 
 ### Аргументы
 
@@ -24590,8 +24672,6 @@ document\dom\libdom\dom_string_lwc_isequal(input_s1 input_s2)
 ```c
 static inline dom_string * dom_string_ref ( dom_string * str )
 ```
-
-Заявить ссылку на string DOM
 
 **Нативный результат:** `dom_string *`.
 
@@ -24611,6 +24691,8 @@ document\dom\libdom\dom_string_ref(input_str)
 <a id="method-capi_e879e4f0e423a822"></a>
 ## `dom_string_replace`
 
+Заменить часть string dom
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24626,8 +24708,6 @@ document\dom\libdom\dom_string_ref(input_str)
 ```c
 dom_exception dom_string_replace ( dom_string * target , dom_string * source , uint32_t i1 , uint32_t i2 , dom_string * * result )
 ```
-
-Заменить часть string dom
 
 **Результат:** DOM_NO_ERR в случае успеха, DOM_NO_MEM_ERR в случае исчерпания memory.
 
@@ -24649,6 +24729,8 @@ document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_
 <a id="method-capi_2777e29a91c328b2"></a>
 ## `dom_string_rindex`
 
+Получить index последнего вхождения символа в string dom
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24661,8 +24743,6 @@ document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_
 ```c
 uint32_t dom_string_rindex ( dom_string * str , uint32_t chr )
 ```
-
-Получить index последнего вхождения символа в string dom
 
 **Результат:** index найденного символа или -1, если он не найден.
 
@@ -24682,6 +24762,8 @@ document\dom\libdom\dom_string_rindex(input_str input_chr)
 <a id="method-capi_02a86612b8add1fc"></a>
 ## `dom_string_substr`
 
+Извлечь подстроку из string dom
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24696,8 +24778,6 @@ document\dom\libdom\dom_string_rindex(input_str input_chr)
 ```c
 dom_exception dom_string_substr ( dom_string * str , uint32_t i1 , uint32_t i2 , dom_string * * result )
 ```
-
-Извлечь подстроку из string dom
 
 **Результат:** DOM_NO_ERR при успехе, DOM_NO_MEM_ERR при нехватке memory.
 
@@ -24719,6 +24799,8 @@ document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
 <a id="method-capi_0f06760317d0337b"></a>
 ## `dom_string_tolower`
 
+Создать строчную версию данной string
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24733,19 +24815,22 @@ document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
 dom_exception dom_string_tolower ( dom_string * source , bool ascii_only , dom_string * * lower )
 ```
 
-Создать строчную версию данной string
-
-Преобразовать данную string в нижний регистр
-
 **Результат:** DOM_NO_ERR об успехе.
-
-примечание: прямо сейчас вернет DOM_NOT_SUPPORTED_ERR, если ascii_only имеет значение false.
 
 **Форма вызова [`dom_string_tolower`](../document.lm2#L34476):**
 
 ```lm2
 document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразовать данную string в нижний регистр
+
+примечание: прямо сейчас вернет DOM_NOT_SUPPORTED_ERR, если ascii_only имеет значение false.
+
+</details>
 
 **Реализация C:** [string.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-977)
 
@@ -24756,6 +24841,8 @@ document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower
 
 <a id="method-capi_48bd23621b97dfda"></a>
 ## `dom_string_toupper`
+
+Создать версию заданной string в верхнем регистре
 
 ### Аргументы
 
@@ -24771,19 +24858,22 @@ document\dom\libdom\dom_string_tolower(input_source input_ascii_only input_lower
 dom_exception dom_string_toupper ( dom_string * source , bool ascii_only , dom_string * * upper )
 ```
 
-Создать версию заданной string в верхнем регистре
-
-Преобразовать данную string в верхний регистр
-
 **Результат:** DOM_NO_ERR об успехе.
-
-примечание: прямо сейчас вернет DOM_NOT_SUPPORTED_ERR, если ascii_only имеет значение false.
 
 **Форма вызова [`dom_string_toupper`](../document.lm2#L34491):**
 
 ```lm2
 document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Преобразовать данную string в верхний регистр
+
+примечание: прямо сейчас вернет DOM_NOT_SUPPORTED_ERR, если ascii_only имеет значение false.
+
+</details>
 
 **Реализация C:** [string.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=ru#line-931)
 
@@ -24795,6 +24885,8 @@ document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper
 <a id="method-capi_fa4f38dd0dab1857"></a>
 ## `dom_string_unref`
 
+Освободите ссылку на string DOM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -24804,8 +24896,6 @@ document\dom\libdom\dom_string_toupper(input_source input_ascii_only input_upper
 ```c
 static inline void dom_string_unref ( dom_string * str )
 ```
-
-Освободите ссылку на string DOM.
 
 **Нативный результат:** `void`.
 
@@ -25226,6 +25316,8 @@ document\dom\libdom\dom_tokenlist_unref(input_list)
 <a id="method-capi_76fc9df448c63c6b"></a>
 ## `dom_xml_parser_completed`
 
+Сообщите parser, что поток данных пуст.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25237,8 +25329,6 @@ document\dom\libdom\dom_tokenlist_unref(input_list)
 ```c
 dom_xml_error dom_xml_parser_completed ( dom_xml_parser * parser )
 ```
-
-Сообщите parser, что поток данных пуст.
 
 **Результат:** DOM_XML_OK об успехе, DOM_XML_EXTERNAL_ERR | ошибка экспата при сбое
 
@@ -25275,6 +25365,8 @@ ReadDomXmlParserCompleted:
 <a id="method-capi_0540ac296697a9b0"></a>
 ## `dom_xml_parser_create`
 
+Создайте instance parser XML.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25290,8 +25382,6 @@ ReadDomXmlParserCompleted:
 ```c
 dom_xml_parser * dom_xml_parser_create ( const char * enc , const char * int_enc , dom_msg msg , void * mctx , dom_document * * document )
 ```
-
-Создайте instance parser XML.
 
 **Результат:** pointer на instance или NULL при исчерпании memory.
 
@@ -25313,6 +25403,8 @@ document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg inpu
 <a id="method-capi_0b769c88be061e49"></a>
 ## `dom_xml_parser_destroy`
 
+Уничтожить instance parser XML.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25322,8 +25414,6 @@ document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg inpu
 ```c
 void dom_xml_parser_destroy ( dom_xml_parser * parser )
 ```
-
-Уничтожить instance parser XML.
 
 **Нативный результат:** `void`.
 
@@ -25343,6 +25433,8 @@ document\dom\libdom\dom_xml_parser_destroy(input_parser)
 <a id="method-capi_44c49a2d77b62056"></a>
 ## `dom_xml_parser_parse_chunk`
 
+Разобрать фрагмент данных
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25356,8 +25448,6 @@ document\dom\libdom\dom_xml_parser_destroy(input_parser)
 ```c
 dom_xml_error dom_xml_parser_parse_chunk ( dom_xml_parser * parser , uint8_t * data , size_t len )
 ```
-
-Разобрать фрагмент данных
 
 **Результат:** DOM_XML_OK об успехе, DOM_XML_EXTERNAL_ERR | ошибка экспата при сбое
 
@@ -25377,6 +25467,8 @@ document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len
 <a id="method-capi_8a40613bca4daeaf"></a>
 ## `libdom_treewalk`
 
+Пройдите по поддереву DOM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -25392,10 +25484,6 @@ document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len
 dom_exception libdom_treewalk ( enum dom_walk_enable mask , dom_walk_cb cb , dom_node * root , void * pw )
 ```
 
-Пройдите по поддереву DOM.
-
-экспортированный интерфейс описан в include/dom/walk.h
-
 **Результат:** false для досрочного прекращения ходьбы, в противном случае — true.
 
 **Форма вызова [`libdom_treewalk`](../document.lm2#L27482):**
@@ -25403,6 +25491,13 @@ dom_exception libdom_treewalk ( enum dom_walk_enable mask , dom_walk_cb cb , dom
 ```lm2
 document\dom\libdom\libdom_treewalk(input_mask input_cb input_root input_pw)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+экспортированный интерфейс описан в include/dom/walk.h
+
+</details>
 
 **Реализация C:** [walk.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fwalk.c&lang=ru#line-50)
 

@@ -39,6 +39,19 @@
   document\hdf5\hdf5\H5TSmutex_acquire(input_lock_count input_acquired)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  --------------------------------------------------------------------------
+  function: H5TSmutex_acquire
+
+  Цель: попытка получить глобальную lock библиотеки HDF5. Должен предшествовать вызов H5TSmutex_release().
+
+  parameter:
+  lock_count; IN: Счетчик блокировок, которые удерживались во mutex до его освобождения; OUT: была ли получена глобальная lock библиотеки HDF5.
+
+  </details>
+
   **Реализация C:** [H5TS.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=ru#line-89)
 
   Источник: [H5TS.c:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5TS.c#L74) · [H5TSdevelop.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5TSdevelop.h#L41)
@@ -75,6 +88,13 @@
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Получить текущее количество попыток глобальной lock.
+
+  </details>
+
   **Реализация C:** [H5TS.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=ru#line-116)
 
   Источник: [H5TS.c:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5TS.c#L103) · [H5TSdevelop.h:44](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5TSdevelop.h#L44)
@@ -95,6 +115,18 @@
   ```lm2
   document\hdf5\hdf5\H5TSmutex_release(input_lock_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Снимает глобальную lock библиотеки HDF5. За этим должен следовать вызов H5TSmutex_acquire().
+
+  Это должно использоваться приложениями для временного снятия lock, чтобы либо выполнить собственную многопоточную работу, либо передать управление другому thread с помощью HDF5. Значение, возвращаемое в lock_count, должно быть передано в H5TSmutex_acquire(), чтобы возобновить согласованное состояние библиотеки.
+
+  parameter:
+  lock_count; OUT: Текущий счетчик блокировок для вызывающего thread.
+
+  </details>
 
   **Реализация C:** [H5TS.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=ru#line-144)
 
@@ -118,6 +150,49 @@
   ```lm2
   document\hdf5\hdf5\H5TSset_internal_threads(input_num_threads)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В настоящее время это используется только для ускорения операций чтения для фрагментированных dataset, к которым либо применены фильтры данных, либо для которых фрагменты достаточно малы, чтобы поместиться в cache. В этом случае библиотека распараллеливает чтение с диска, операции фильтрации данных и операцию разброса memory. Однако все эти операции в настоящее время защищены mutex, поэтому прироста производительности не ожидается, и эта function является чисто экспериментальной. В будущем эти mutex будут ослаблены, чтобы обеспечить ускорение производительности.
+
+  В настоящее время библиотека немедленно создаст thread `num_threads` и сохранит их до тех пор, пока эта function не будет вызвана снова. Вызов этой function с `num_threads`, установленным в `0` или `1`, завершит эти thread и отключит внутреннюю многопоточность.
+
+  В настоящее время это используется только для ускорения чтения необработанных данных из фрагментированных dataset. Это произойдет при выполнении следующих условий:
+  Эту function необходимо вызывать с помощью `num_threads` > `0` . H5Pset_io_threads() , ее нельзя вызывать с `threads_enabled`, установленным на `false`.
+
+  Выбор ввода/вывода не должен использоваться. См. H5Pset_selection_io().
+
+  По крайней мере один фрагмент должен существовать на диске и не кэшироваться cache фрагментов dataset. Для нефильтрованных dataset cache фрагментов должен быть достаточно большим, чтобы вместить хотя бы один фрагмент. См.
+
+  H5Pset_chunk_cache(). Ни один фильтр данных не входит повторно в HDF5 API. . Все фильтры данных должны установить flag возможности `H5Z_FEAT_FILTER_NO_H5_CALLS`.
+
+  Драйвер файла не должен повторно входить в HDF5 API. . Он должен установить flag возможности H5FD_FEAT_READWRITE_NO_H5_CALLS. Для одновременного выполнения фильтра данных этот фильтр должен быть thread-safe и сообщать об этой возможности с помощью flag возможности H5Z_FEAT_FILTER_THREADSAFE.
+
+  В файле не должен использоваться файловый драйвер на основе MPI.
+
+  --------------------------------------------------------------------------
+  function: H5TSset_internal_threads
+
+  Назначение: устанавливает количество thread, которые библиотека может использовать внутри себя для ускорения распараллеливаемых операций.
+  Это число добавляется к main thread, который библиотека в настоящее время не использует для параллельного выполнения этого type.
+
+  Создает глобальный thread pool для библиотеки HDF5, который будет использоваться для ускорения распараллеливаемых операций, или уничтожает его, если num_threads == 0.
+
+  Эта function использует stack ошибок, поскольку она не предназначена для вызова в параллельном разделе.
+
+  parameter:
+  num_threads; IN: Количество thread, используемых для внутреннего параллельного выполнения.
+
+  Примечание. Эта function присутствует только в том случае, если библиотека построена с поддержкой thread, т. е. когда определен `H5_HAVE_THREADS`.  Это обычный случай; исключениями являются сборки без пакета потоковой обработки и статических библиотек в Windows.
+
+  Примечание. Использование этой function может увеличить использование memory во время параллельных операций из-за необходимости одновременного сохранения состояния каждого thread.
+
+  предупреждение: ошибки, которые печатаются внутри области thread, например фильтрами данных, в настоящее время не учитывают настройки ошибок, отличные от настроек по умолчанию, за исключением того, что если ошибки отключены в родительском thread, например, с помощью #H5E_BEGIN_TRY или H5Epause_stack(), они также будут отключены в дочерних thread.
+
+  с: 2.3.0
+
+  </details>
 
   **Реализация C:** [H5TS.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5TS.c&lang=ru#line-183)
 
@@ -143,6 +218,26 @@
   document\hdf5\hdf5\H5Tset_cset(input_type_id input_cset)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Допустимые значения для cset включают следующее:
+
+  Например, если набор символов для datatype `type_id` установлен на #H5T_CSET_UTF8, строковые или символьные данные datatype dtype_id будут закодированы с использованием набора символов UTF-8 Unicode.
+
+  ASCII и UTF-8 Unicode — единственные поддерживаемые в настоящее время кодировки символов. Расширенные кодировки ASCII (например, ISO 8859) a не поддерживаются. Эта политика кодирования не поддерживается библиотекой HDF5. Использование кодировок, отличных от ASCII и UTF-8 , может привести к проблемам совместимости и удобства использования.
+
+  Обратите внимание, что H5Tset_cset() устанавливает набор символов для символьного или строкового datatype, а H5Pset_char_encoding() устанавливает набор символов, используемый для ссылки или имени атрибута HDF5.
+
+  -------------------------------------------------------------------------
+  function: H5Tset_cset
+
+  Назначение: HDF5 умеет различать наборы символов разных национальностей и конвертировать между ними, насколько это возможно.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tcset.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcset.c&lang=ru#line-77)
 
   Источник: [H5Tcset.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcset.c#L65) · [H5Tpublic.h:2969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2969)
@@ -166,6 +261,18 @@
   ```lm2
   document\hdf5\hdf5\H5Tset_ebias(input_type_id input_ebias)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tset_ebias
+
+  Назначение: устанавливает смещение экспоненты для type с плавающей запятой.
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Tfloat.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=ru#line-177)
 
@@ -191,6 +298,27 @@
   document\hdf5\hdf5\H5Tset_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field не могут выходить за пределы количества bit точности, а также не могут перекрываться друг с другом.
+
+  -------------------------------------------------------------------------
+  function: H5Tset_fields
+
+  Цель: устанавливает расположение и размеры различных битовых field с плавающей запятой.  Позиции field представляют собой позиции bit в значимой области datatype.  bit нумеруются, начиная с нулевого младшего bit.
+
+  field не могут выходить за пределы количества bit точности, а также не могут перекрываться друг с другом.
+
+  Примечание. Размер и точность, а также любое offset для datatype с плавающей запятой обычно следует устанавливать соответствующим образом перед вызовом H5Tset_fields(). В противном случае H5Tset_fields() может дать сбой при проверке соответствия значений данному datatype.
+
+  Однако если точность datatype с плавающей запятой будет уменьшена во время его создания с помощью вызова H5Tset_precision(), то вместо этого сначала следует вызвать H5Tset_fields(), чтобы установить соответствующие значения для `spos`, `epos`, `esize`, `mpos`
+   и `msize`, прежде чем уменьшать точность datatype с помощью H5Tset_precision(). Это вызывает особую озабоченность, если в качестве отправной точки был скопирован другой datatype с плавающей запятой.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tfloat.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=ru#line-91)
 
   Источник: [H5Tfloat.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tfloat.c#L75) · [H5Tpublic.h:2876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2876)
@@ -214,6 +342,18 @@
   ```lm2
   document\hdf5\hdf5\H5Tset_inpad(input_type_id input_pad)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tset_inpad
+
+  Назначение: если какие-либо внутренние bit type с плавающей запятой не используются (то есть те значащие bit, которые не являются частью знака, экспоненты или мантиссы), то они будут заполнены в соответствии со значением этого свойства.
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Tfloat.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=ru#line-323)
 
@@ -239,6 +379,18 @@
   document\hdf5\hdf5\H5Tset_norm(input_type_id input_norm)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tset_norm
+
+  Назначение: устанавливает method нормализации мантиссы для datatype с плавающей запятой.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tfloat.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=ru#line-247)
 
   Источник: [H5Tfloat.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tfloat.c#L236) · [H5Tpublic.h:2930](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2930)
@@ -249,7 +401,7 @@
 
 - [`document\hdf5\H5Tset_offset`](../../docs/core_catalog/bindings/document.lm2#L55450)
 
-  H5Tset_offset() устанавливает битовое offset первого значимого bit. Значимые bit atomic данных могут быть смещены от начала memory для этих данных на величину заполнения. Свойство offset определяет количество bit заполнения, которые отображаются «справа» от значения. То есть, если у нас есть битовые данные 32 с bit точности 16, имеющими значение 0x1122, то они будут размещены в memory следующим образом (от address меньшего byte к address большего byte): Если offset увеличивается, то общий размер также увеличивается, если необходимо, чтобы предотвратить зависание значительных bit значения за границей datatype.
+  H5Tset_offset() устанавливает битовое offset первого значимого bit.
 
   **Результат:** \herr_t
 
@@ -271,6 +423,32 @@
   ```lm2
   document\hdf5\hdf5\H5Tset_offset(input_type_id input_offset)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  H5Tset_offset() устанавливает битовое offset первого значимого bit. Значимые bit atomic данных могут быть смещены от начала memory для этих данных на величину заполнения. Свойство offset определяет количество bit заполнения, которые отображаются «справа» от значения. То есть, если у нас есть битовые данные 32 с bit точности 16, имеющими значение 0x1122, то они будут размещены в memory следующим образом (от address меньшего byte к address большего byte): Если offset увеличивается, то общий размер также увеличивается, если необходимо, чтобы предотвратить зависание значительных bit значения за границей datatype.
+
+  offset #H5T_STRING не может быть установлено ни на что, кроме нуля.
+
+  При вызове с datatype #H5T_COMPLEX H5Tset_offset() устанавливает offset для базового datatype type комплексного числа.
+
+  -------------------------------------------------------------------------
+  function: H5Tset_offset
+
+  Назначение: Устанавливает битовое offset первого значимого bit.  Значимые bit atomic данных могут быть смещены от начала memory для этих данных на величину заполнения. Свойство offset определяет количество bit заполнения, которые появляются в значении "right of".  То есть, если у нас есть битовые данные 32 с bit точности 16, имеющими значение 0x1122, то они будут размещены в memory как (от address меньшего byte к address большего byte):
+
+  Big Big Little Little Endian Endian Endian offset=0 offset=16 offset=0 offset=16
+
+  0:  [ pad] [0x11] [0x22] [pad] 1: [pad] [0x22] [0x11] [pad] 2: [0x11] [pad] [pad] [0x22] 3: [0x22] [pad] [pad] [0x11]
+
+  Если offset увеличивается, то при необходимости увеличивается и общий размер, чтобы предотвратить выступление значительных bit значения за границу datatype.
+
+  offset H5T_STRING не может быть установлено ни на что, кроме нуля.
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Toffset.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Toffset.c&lang=ru#line-153)
 
@@ -296,6 +474,35 @@
   document\hdf5\hdf5\H5Tset_order(input_type_id input_order)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  #H5T_ORDER_NONE (4)  — допустимое значение для заказа, но оно не имеет никакого эффекта. Он действителен только для string фиксированной длины, а также ссылок на object и регионы и не указывает «особого порядка».
+
+  byte order производного datatype изначально такой же, как и в родительском type, но его можно изменить с помощью H5Tset_order().
+
+  Эту function нельзя использовать с datatype после его фиксации.
+
+  datatype ENUM: byte order должен быть установлен до определения любого member в ENUM.
+  Составные datatype: byte order устанавливается индивидуально для каждого member составного datatype; member составного datatype не обязательно должны иметь одинаковый byte order.
+  Непрозрачные datatype: byte order можно установить, но это не имеет никакого эффекта.
+
+  -------------------------------------------------------------------------
+  function: H5Tset_order
+
+  Назначение: устанавливает byte order для datatype.
+
+  Примечания: Существуют некоторые ограничения на эту операцию:
+  1. Для type перечисления member еще не должны быть определены.
+  2. H5T_ORDER_NONE on работает только для ссылок и string фиксированной длины.
+  3. Для непрозрачного type порядок будет игнорироваться.
+  4. Для составного type все вышеперечисленные ограничения применяются к member.
+
+  примечание: Особые соображения:
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Torder.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Torder.c&lang=ru#line-177)
 
   Источник: [H5Torder.c:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Torder.c#L159) · [H5Tpublic.h:2731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2731)
@@ -319,6 +526,18 @@
   ```lm2
   document\hdf5\hdf5\H5Tset_pad(input_type_id input_lsb input_msb)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tset_pad
+
+  Цель: Устанавливает type контактных площадок LSB и MSB.
+
+  с: 1.2.0
+
+  </details>
 
   **Реализация C:** [H5Tpad.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpad.c&lang=ru#line-72)
 
@@ -344,6 +563,38 @@
   document\hdf5\hdf5\H5Tset_precision(input_type_id input_prec)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При увеличении precision сначала уменьшается offset,
+  а затем увеличивается size, чтобы значащие bits не выходили
+  за границу datatype ("hang over").
+
+  Изменение precision для #H5T_STRING автоматически изменяет
+  и size. Precision должна быть кратна 8.
+
+  При уменьшении precision floating point type сначала задайте
+  положение и размеры fields sign, mantissa и exponent.
+
+  При call с datatype #H5T_COMPLEX function H5Tset_precision() задаёт
+  точность базового datatype type комплексного числа.
+
+  -------------------------------------------------------------------------
+  function: H5Tset_precision
+
+  Назначение: устанавливает точность datatype.  Точность — это количество значащих bit, которое, если не присутствует дополнение, в 8 раз превышает значение, возвращаемое function H5Tget_size().
+
+  Если точность увеличивается, то offset уменьшается, а затем размер увеличивается, чтобы обеспечить значительную значимость.
+  bit не "hang over" являются границей datatype.
+
+  Свойство точности string доступно read-only.
+
+  При уменьшении точности type с плавающей запятой сначала установите расположение и размеры field знака, мантиссы и экспоненты.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tprecis.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tprecis.c&lang=ru#line-120)
 
   Источник: [H5Tprecis.c:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tprecis.c#L97) · [H5Tpublic.h:2770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2770)
@@ -367,6 +618,18 @@
   ```lm2
   document\hdf5\hdf5\H5Tset_sign(input_type_id input_sign)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tset_sign
+
+  Назначение: устанавливает свойство знака для integer.
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Tfixed.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfixed.c&lang=ru#line-98)
 
@@ -392,6 +655,52 @@
   document\hdf5\hdf5\H5Tset_size(input_type_id input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  size должен быть положительным, кроме случая, когда передано #H5T_VARIABLE
+  и datatype является string datatype.
+
+  Numeric datatypes: если datatype является atomic и после уменьшения size
+  его значащие bits выходят за новую границу, свойство offset уменьшается
+  в сторону нуля. Если offset достиг нуля, а значащие bits всё ещё выходят
+  за границу, уменьшается количество значащих bits.
+
+  String или character datatypes: size для string datatype должен включать
+  место для null-terminator character, иначе он не сохраняется на диск
+  и не считывается с диска. Изменение size string автоматически устанавливает
+  precision в `8*size.`
+
+  Variable-length string datatypes: если `dtype_id` — variable-length string,
+  size обычно задаётся как #H5T_VARIABLE. См. \ref_vlen_strings.
+
+  Compound datatypes: function позволяет увеличивать и уменьшать size compound
+  datatype. Если новый size не вмещает все member fields, function завершается
+  ошибкой.
+
+  Неподдерживаемые datatypes: function нельзя использовать для enumerated
+  datatypes (#H5T_ENUM), array datatypes (#H5T_ARRAY), variable-length array
+  datatypes (#H5T_VLEN), reference datatypes (#H5T_REFERENCE) и complex number
+  datatypes (#H5T_COMPLEX).
+
+  -------------------------------------------------------------------------
+  Function:    H5Tset_size
+
+  Назначение: задаёт общий size datatype в bytes. Для reference datatypes
+  эта операция не разрешена. Если после уменьшения size значащие bits выходят
+  за новую границу, свойство offset уменьшается в сторону нуля. Если offset
+  достиг нуля, а значащие bits всё ещё выходят за границу, уменьшается их количество.
+
+  Изменение size H5T_STRING автоматически устанавливает precision в 8*size.
+
+  Все datatypes имеют положительный size.
+
+  см.: H5Tget_size()
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5T.c:3092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3092)
 
   Источник: [H5T.c:3070](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L3070) · [H5Tpublic.h:2683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2683)
@@ -416,6 +725,29 @@
   document\hdf5\hdf5\H5Tset_strpad(input_type_id input_strpad)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  method, используемый для хранения string символов, зависит от языка программирования.  C обычно завершает string нулем, в то время как Fortran выравнивает их по левому краю и дополняет string пробелами.
+
+  Допустимые значения `strpad` следующие:
+  \str_pad_type При преобразовании более длинной string в более короткую происходит следующее. Если более короткая string — #H5T_STR_NULLPAD или #H5T_STR_SPACEPAD, то string просто усекается. Если короткая string — #H5T_STR_NULLTERM, она усекается и добавляется нулевой знак завершения.
+
+  При преобразовании более короткой string в более длинную более длинная string дополняется в конце добавлением нулей или пробелов.
+
+  -------------------------------------------------------------------------
+  function: H5Tset_strpad
+
+  Цель: method, используемый для хранения string символов, различается в зависимости от языка программирования: C обычно завершает string нулем, а Фортран выравнивает их по левому краю и дополняет пробелами.	Это свойство определяет механизм хранения string.
+
+  При преобразовании длинной string в короткую, если короткой string является H5T_STR_NULLPAD или H5T_STR_SPACEPAD, string просто усекается; в противном случае, если короткая string равна H5T_STR_NULLTERM, она будет усечена и добавлен нулевой терминатор.
+
+  При преобразовании короткой string в длинную длинная string дополняется в конце добавлением нулей или пробелов.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tstrpad.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tstrpad.c&lang=ru#line-88)
 
   Источник: [H5Tstrpad.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tstrpad.c#L65) · [H5Tpublic.h:3002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L3002)
@@ -439,6 +771,22 @@
   ```lm2
   document\hdf5\hdf5\H5Tset_tag(input_type input_tag)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  тег предназначен для предоставления краткого описания; максимальный размер жестко запрограммирован в библиотеке HDF5 как 256 byte (#H5T_OPAQUE_TAG_MAX).
+
+  1.6.5 Макроконстанта #H5T_OPAQUE_TAG_MAX, определяющая максимальный размер тега непрозрачного datatype, была добавлена в H5Tpublic.h.
+
+  -------------------------------------------------------------------------
+  function: H5Tset_tag
+
+  Цель: пометить непрозрачный datatype уникальным идентификатором ASCII.
+
+  с: 1.2.0
+
+  </details>
 
   **Реализация C:** [H5Topaque.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Topaque.c&lang=ru#line-36)
 
@@ -473,6 +821,21 @@
   document\hdf5\hdf5\H5Tarray_create1(input_base_id input_ndims input_dim input_perm)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ранг — это количество измерений, а размер каждого измерения указан в array dims. Значение ранга в настоящее время ограничено #H5S_MAX_RANK и должно быть больше 0 (ноль). Все размеры, указанные в размерах, должны быть больше 0 (ноль).
+
+  array `perm` предназначен для хранения перестановок измерений, т. е. порядка array C и FORTRAN.   (parameter perm в настоящее время не используется и еще не реализован.)
+
+  1.8.0 function H5Tarray_create() переименована в H5Tarray_create1() и устарела в этом выпуске.
+
+  устарела: эта function была переименована в H5Tarray_create() и устарела в пользу макроса #H5Tarray_create или function H5Tarray_create2().
+
+  с: 1.4.0
+
+  </details>
+
   **Реализация C:** [H5Tarray.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=ru#line-309)
 
   Источник: [H5Tpublic.h:3230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L3230) · [H5Tpublic.h:3265](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L3265)
@@ -492,6 +855,15 @@
   ```lm2
   document\hdf5\hdf5\H5Tarray_create2(input_base_id input_ndims input_dim)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ndims — это количество измерений, размер каждого измерения указан в array `dim.`. Значение `rank` в настоящее время ограничено #H5S_MAX_RANK и должно быть больше 0 (ноль). Все размеры, указанные в `dim`, должны быть больше 0 (ноль).
+
+  с: 1.8.0
+
+  </details>
 
   **Реализация C:** [H5Tarray.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=ru#line-81)
 
@@ -515,6 +887,13 @@
   document\hdf5\hdf5\H5Tclose(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Освобождает datatype и всю связанную с ним memory.
+
+  </details>
+
   **Реализация C:** [H5T.c:2671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-2671)
 
   Источник: [H5T.c:2661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L2661) · [H5Tpublic.h:1364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1364)
@@ -536,6 +915,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tclose_async(input_app_file input_app_func input_app_line input_type_id input_es_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Асинхронная версия H5Tclose.
+
+  </details>
 
   **Реализация C:** [H5T.c:2702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-2702)
 
@@ -561,6 +947,35 @@
   document\hdf5\hdf5\H5Tcommit1(input_loc_id input_name input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  datatype `dtype_id` фиксируется как именованный datatype по адресу `loc_id`, который является идентификатором файла или группы, с именем `name.`.
+
+  имя может быть относительным путем, основанным на `loc_id`, или абсолютным путем от корня файла. Для использования этой function необходимо, чтобы все промежуточные группы, указанные в пути, уже существовали.
+
+  Как и в случае с любым object в группе, длина имени именованного datatype не ограничена.
+
+  См. H5Tcommit_anon() для обсуждения различий между H5Tcommit() и H5Tcommit_anon().
+
+  Эта function не примет datatype, который фактически не может содержать данные. В настоящее время сюда входят составные datatype без field и перечисляемые datatype без member.
+
+  1.8.7 function изменена в этом выпуске для отклонения datatype, которые не поддерживают фактические данные, например составного datatype без field или перечисляемого datatype без member.
+  1.8.0 C function H5Tcommit() переименована в H5Tcommit1() и устарела в этом выпуске.
+
+  -------------------------------------------------------------------------
+  function: H5Tcommit1
+
+  Цель: сохранить временный datatype в файл и превратить handle type в именованный immutable type.
+
+  Примечание. Устарело в пользу H5Tcommit2.
+
+  устарела: эта function была переименована из H5Tcommit() и устарела в пользу макроса #H5Tcommit или function H5Tcommit2().
+
+  с: 1.2.0
+
+  </details>
+
   **Реализация C:** [H5Tdeprec.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=ru#line-92)
 
   Источник: [H5Tdeprec.c:79](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tdeprec.c#L79) · [H5Tpublic.h:3159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L3159)
@@ -585,6 +1000,30 @@
   document\hdf5\hdf5\H5Tcommit2(input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  loc_id может быть идентификатором файла или идентификатором группы внутри этого файла. `name` может быть либо абсолютным путем в файле, либо относительным путем от `loc_id`, указывающим на вновь зафиксированный datatype.
+
+  Список свойств создания ссылок, `lcpl_id`, управляет созданием ссылок, по которым осуществляется доступ к новому зафиксированному datatype, а также созданием любых промежуточных групп, которые могут отсутствовать.
+
+  После фиксации этот datatype можно использовать для определения datatype любого другого dataset или атрибута в файле.
+
+  Эта function не примет datatype, который фактически не может содержать информацию. В настоящее время сюда входят составные datatype без field и перечисляемые datatype без member.
+
+  Зафиксированные datatype иногда называют именованными datatype.
+
+  В этом выпуске function 1.8.7 Function изменена для отклонения datatype, которые не поддерживают фактические данные, например составного datatype без field или перечисляемого datatype без member.
+
+  -------------------------------------------------------------------------
+  function: H5Tcommit2
+
+  Цель: сохранить временный datatype в файл и превратить handle type в immutable type "named".
+
+  с: 1.8.0
+
+  </details>
+
   **Реализация C:** [H5Tcommit.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=ru#line-160)
 
   Источник: [H5Tcommit.c:149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcommit.c#L149) · [H5Tpublic.h:1431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1431)
@@ -606,6 +1045,26 @@
   ```lm2
   document\hdf5\hdf5\H5Tcommit_anon(input_loc_id input_type_id input_tcpl_id input_tapl_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function не примет datatype, который фактически не может содержать данные. В настоящее время сюда входят составные datatype без field и перечисляемые datatype без member.
+
+  1.8.7 function изменена в этом выпуске для отклонения datatype, которые не поддерживают фактические данные, например составного datatype без field или перечисляемого datatype без member.
+
+  -------------------------------------------------------------------------
+  function: H5Tcommit_anon
+
+  Цель: сохранить временный datatype в файл и превратить handle type в immutable type "named".
+
+  Полученный ID должен быть связан с файлом с помощью H5Olink, иначе он будет удален при закрытии.
+
+  Примечание. Список свойств доступа к datatype в настоящее время не используется, но все равно проверяется на работоспособность.
+
+  с: 1.2.0
+
+  </details>
 
   **Реализация C:** [H5Tcommit.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=ru#line-309)
 
@@ -629,6 +1088,13 @@
   document\hdf5\hdf5\H5Tcommit_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_es_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Асинхронная версия H5Tcommit2.
+
+  </details>
+
   **Реализация C:** [H5Tcommit.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=ru#line-185)
 
   Источник: [H5Tcommit.c:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcommit.c#L175) · [H5Tpublic.h:1479](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1479)
@@ -650,6 +1116,18 @@
   ```lm2
   document\hdf5\hdf5\H5Tcommitted(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tcommitted
+
+  Цель: определяет, зафиксирован ли datatype или нет.
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Tcommit.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=ru#line-568)
 
@@ -674,6 +1152,30 @@
   ```lm2
   document\hdf5\hdf5\H5Tconvert(input_src_id input_dst_id input_nelmts input_buf input_background input_plist_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Дополнительный фоновый buffer предназначен для использования с составными datatype.
+  Это array значений `nelmts` для целевого datatype, который затем можно объединить с преобразованными значениями для воссоздания составного datatype. Например, фон может представлять собой array структур с уже инициализированными field `a` и `b`, а преобразование buf предоставляет значения field `c` и `d`.
+
+  parameter `plist_id` содержит идентификатор списка свойств передачи dataset, который передается function преобразования. Начиная с версии 1.2, этот parameter используется только для передачи информации о пользовательском распределении datatype переменной длины.
+
+  1.6.3 `nelmts` type parameter изменен на size_t.
+  1.4.0 `nelmts` type parameter изменен на hsize_t.
+
+  -------------------------------------------------------------------------
+  function: H5Tconvert
+
+  Цель: Преобразовать элементы NELMTS из type SRC_ID в type DST_ID. Исходные элементы упаковываются в BUF, а при возврате пункт назначения будет упакован в BUF. То есть конвертация выполняется на месте.
+
+  Необязательный фоновый buffer представляет собой array значений NELMTS целевого type, которые объединяются с преобразованными значениями для заполнения пробелов (например, BACKGROUND может представлять собой array структур с уже инициализированными field `a' and `b, а преобразование BUF предоставляет значения field `c' and `d). PLIST_ID — список свойств передачи dataset, который передается function преобразования.  (В настоящее время он используется только для передачи информации о пользовательском распределении datatype VL -QAK 7/1/99).
+
+  примечание: H5Tconvert() не будет изменять размер buffer `buf`; он должен быть достаточно большим, чтобы вместить больший объем входных и выходных данных.
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5T.c:3721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3721)
 
@@ -700,6 +1202,14 @@
   ```lm2
   document\hdf5\hdf5\H5Tcopy(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Копирует datatype.  Результирующий datatype не заблокирован.
+  datatype должен быть закрыт, когда он больше не нужен, путем вызова H5Tclose().
+
+  </details>
 
   **Реализация C:** [H5T.c:2575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-2575)
 
@@ -731,6 +1241,32 @@
   ```lm2
   document\hdf5\hdf5\H5Tcreate(input_type input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Другие datatype, включая integer datatype и datatype с плавающей запятой, обычно создаются с помощью H5Tcopy() для копирования и изменения предопределенного datatype.
+
+  При создании строкового datatype переменной длины `size` должен быть #H5T_VARIABLE; см. \ref_vlen_strings.
+
+  При создании строкового datatype фиксированной длины `size` будет длиной string в byte. Длина string в символах будет зависеть от используемой кодировки; увидеть
+  #H5Pset_char_encoding.
+
+  ENUM, созданные с помощью этой function, имеют signed native integer base datatype.  Используйте H5Tenum_create(), если требуется другой integer базовый datatype.
+
+  Идентификатор datatype, возвращаемый этой function, должен быть освобожден с помощью H5Tclose, иначе произойдет утечка ресурсов.
+
+  -------------------------------------------------------------------------
+  function: H5Tcreate
+
+  Цель: создать новый type и инициализировать его разумными значениями.
+  type является member class type TYPE и имеет размер SIZE byte.
+
+  см.: H5Tclose()
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5T.c:2533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-2533)
 
@@ -773,6 +1309,20 @@
 
   При вызове `run` получим значение типа `hid_t`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если требуется определенный datatype архитектуры, например, datatype с прямым порядком байтов или с прямым порядком байтов, используйте собственный datatype в качестве базового datatype и используйте H5Tconvert() для значений, когда они считываются из dataset или записываются в него.
+
+  -------------------------------------------------------------------------
+  function: H5Tenum_create
+
+  Цель: создать новый datatype перечисления на основе указанного TYPE, который должен быть integer type.
+
+  с: 1.2.0
+
+  </details>
+
   **Реализация C:** [H5Tenum.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=ru#line-43)
 
   Источник: [H5Tenum.c:30](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tenum.c#L30) · [H5Tpublic.h:1798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1798)
@@ -798,6 +1348,26 @@
   ```lm2
   document\hdf5\hdf5\H5Tenum_insert(input_type input_name input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  type_id — это идентификатор datatype для datatype перечисления, name — это имя нового member, а `value` указывает на значение нового member.
+
+  имя и `value` должны быть уникальными в пределах `dtype_id.`.
+
+  Значение указывает на данные, которые должны иметь базовый integer datatype, использованный при создании datatype перечисления. Если требуется определенный datatype архитектуры, например, datatype с прямым порядком байтов или с прямым порядком байтов, используйте собственный datatype в качестве базового datatype и используйте H5Tconvert() для значений, когда они считываются из dataset или записываются в него.
+
+  -------------------------------------------------------------------------
+  function: H5Tenum_insert
+
+  Цель: вставить новый элемент datatype перечисления в type перечисления. TYPE — это type перечисления, NAME — имя нового member, а VALUE указывает на значение нового member.
+  Оба NAME и VALUE должны быть уникальными в пределах TYPE. VALUE
+  , указывая на данные, которые относятся к datatype, определенному при создании type перечисления.
+
+  с: 1.2.0
+
+  </details>
 
   **Реализация C:** [H5Tenum.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=ru#line-120)
 
@@ -848,6 +1418,22 @@
   document\hdf5\hdf5\H5Tinsert(input_parent_id input_name input_offset input_member_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Новый member имеет `name`, который должен быть уникальным в пределах составного datatype. argument `offset` определяет начало элемента в instance составного datatype, а `member_id` — это идентификатор datatype нового member.
+
+  -------------------------------------------------------------------------
+  function: H5Tinsert
+
+  Цель: Добавляет еще один элемент в составной datatype PARENT_ID.  Новый member имеет NAME, который должен быть уникальным в пределах составного datatype. argument OFFSET определяет начало member в instance составного datatype, а MEMBER_ID — это type нового member.
+
+  примечание: member составного datatype не обязательно должны быть atomic datatype; составной datatype может иметь member, который является составным datatype.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tcompound.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=ru#line-317)
 
   Источник: [H5Tcompound.c:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcompound.c#L297) · [H5Tpublic.h:1752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1752)
@@ -869,6 +1455,16 @@
   ```lm2
   document\hdf5\hdf5\H5Tlock(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: блокирует type, делая его доступным read-only и не подлежащим уничтожению.
+  Обычно это делается библиотекой для предопределенных datatype, чтобы приложение случайно не изменило или не удалило предопределенный type.
+
+  Если datatype заблокирован, его невозможно разблокировать, пока не будет закрыта вся библиотека.
+
+  </details>
 
   **Реализация C:** [H5T.c:2799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-2799)
 
@@ -896,6 +1492,24 @@
   document\hdf5\hdf5\H5Topen1(input_loc_id input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  1.8.0 function H5Topen() переименована в H5Topen1() и устарела в этом выпуске.
+
+  -------------------------------------------------------------------------
+  function: H5Topen1
+
+  Цель: открывает именованный datatype.
+
+  Примечание. Устарело в пользу H5Topen2.
+
+  устарела: эта function была переименована из H5Topen() и устарела в пользу макроса #H5Topen или function H5Topen2().
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tdeprec.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=ru#line-154)
 
   Источник: [H5Tdeprec.c:140](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tdeprec.c#L140) · [H5Tpublic.h:3204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L3204)
@@ -922,6 +1536,20 @@
   document\hdf5\hdf5\H5Topen2(input_loc_id input_name input_tapl_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Зафиксированный datatype открывается со списком свойств доступа к datatype tapl_id.
+
+  -------------------------------------------------------------------------
+  function: H5Topen2
+
+  Цель: открывает именованный datatype, используя список свойств доступа к datatype.
+
+  с: 1.8.0
+
+  </details>
+
   **Реализация C:** [H5Tcommit.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=ru#line-680)
 
   Источник: [H5Tcommit.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcommit.c#L667) · [H5Tpublic.h:1495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1495)
@@ -946,6 +1574,13 @@
   document\hdf5\hdf5\H5Topen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_tapl_id input_es_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Асинхронная версия H5Topen2.
+
+  </details>
+
   **Реализация C:** [H5Tcommit.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=ru#line-706)
 
   Источник: [H5Tcommit.c:694](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcommit.c#L694) · [H5Tpublic.h:1519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1519)
@@ -967,6 +1602,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tpack(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: рекурсивно удаляет заполнение внутри составного datatype, чтобы сделать его более эффективным (с точки зрения пространства) для хранения этих данных.
+
+  </details>
 
   **Реализация C:** [H5Tcompound.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=ru#line-357)
 
@@ -991,6 +1633,34 @@
   ```lm2
   document\hdf5\hdf5\H5Tregister(input_pers input_name input_src_id input_dst_id input_func)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Путь преобразования может иметь только одну жесткую function. Когда type
+  #H5T_PERS_HARD, `func`  заменяет любую предыдущую аппаратную function.
+
+  Если type #H5T_PERS_SOFT, H5Tregister() добавляет function в конец главного программного списка и заменяет программную function во всех применимых существующих путях преобразования. Мягкие function используются при определении того, какая function преобразования подходит для этого пути.
+
+  `name` используется только для отладки и должен быть коротким идентификатором function.
+
+  Путь указывается datatype источника и назначения \p src_id и `dst_id.`. Для function мягкого преобразования важен только class этих type.
+
+  type pointer function преобразования объявляется как:
+  это H5T_conv_t_snip
+
+  `H5T_cdata_t` `struct`  заявлен как:
+  это H5T_cdata_t_snip
+
+  -------------------------------------------------------------------------
+  function: H5Tregister
+
+  Цель: зарегистрировать function жесткого или мягкого преобразования для пути преобразования datatype.  Путь указывается datatype источника и назначения SRC_ID и DST_ID (для программных function важен только class этих type). Если FUNC — жесткая function, она заменяет любой предыдущий путь; если это мягкая function, то она заменяет все существующие пути, к которым она применяется, и используется для любого нового пути, к которому она применяется, если этот путь не имеет жесткой function.
+
+  с момента: 1.6.3  В function `H5T_conv_t` произошло следующее изменение:
+  type parameter `nelmts` изменен на size_t.
+
+  </details>
 
   **Реализация C:** [H5T.c:3459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3459)
 
@@ -1018,6 +1688,27 @@
   document\hdf5\hdf5\H5Tunregister(input_pers input_name input_src_id input_dst_id input_func)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если пользователь пытается удалить зарегистрированную им function преобразования, можно использовать все parameter. Если он пытается удалить function преобразования библиотеки по умолчанию, нет никакой гарантии, что parameter `name` и func будут соответствовать выбранным пользователем значениям. Передача некоторых значений может привести к сбою этой function. Хорошей практикой является передача NULL в качестве их значений.
+
+  Все parameter являются необязательными. Недостающие parameter будут использованы для обобщения критериев поиска.
+
+  Объявление type pointer function преобразования описано в H5Tregister().
+
+  1.6.3 В function `H5T_conv_t` произошло следующее изменение:
+  type parameter `nelmts` изменен на size_t.
+
+  -------------------------------------------------------------------------
+  function: H5Tunregister
+
+  Цель: Удаляет пути конверсии, соответствующие указанным критериям.
+  Все argument являются необязательными. Отсутствующие argument являются подстановочными знаками.
+  Специальный неактивный путь удалить невозможно.
+
+  </details>
+
   **Реализация C:** [H5T.c:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3600)
 
   Источник: [H5T.c:3586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L3586) · [H5Tdevelop.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tdevelop.h#L139)
@@ -1040,6 +1731,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tvlen_create(input_base_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: создать новый datatype переменной длины на основе указанного базового datatype ID.
+
+  </details>
 
   **Реализация C:** [H5Tvlen.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tvlen.c&lang=ru#line-139)
 
@@ -1077,6 +1775,14 @@
   document\hdf5\hdf5\H5Tcompiler_conv(input_src_id input_dst_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Выясняет, является ли function преобразования библиотеки из type src_id в type dst_id преобразованием compiler (жестким).
+  При жестком преобразовании используется преобразование compiler; мягкое преобразование использует собственную function преобразования библиотеки.
+
+  </details>
+
   **Реализация C:** [H5T.c:3680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3680)
 
   Источник: [H5T.c:3665](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L3665) · [H5Tdevelop.h:194](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tdevelop.h#L194)
@@ -1099,6 +1805,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tcomplex_create(input_base_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: создать новый datatype комплексного числа на основе указанного базового datatype ID.
+
+  </details>
 
   **Реализация C:** [H5Tcomplex.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcomplex.c&lang=ru#line-76)
 
@@ -1126,6 +1839,25 @@
   document\hdf5\hdf5\H5Tdecode1(input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Идентификатор datatype, возвращаемый этой function, может быть освобожден с помощью H5Tclose(), когда идентификатор больше не нужен, чтобы не возникло утечек ресурсов.
+  2.0.0 C function H5Tdecode() переименована в H5Tdecode1() и устарела в этом выпуске.
+
+  -------------------------------------------------------------------------
+  function: H5Tdecode1
+
+  Цель: декодировать описание двоичного object и вернуть handle нового object.
+
+  Примечание. Устарело в пользу H5Tdecode2.
+
+  устарела: эта function была переименована из H5Tdecode() и устарела в пользу макроса #H5Tdecode или function H5Tdecode2().
+
+  с: 1.8.0
+
+  </details>
+
   **Реализация C:** [H5Tdeprec.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tdeprec.c&lang=ru#line-208)
 
   Источник: [H5Tdeprec.c:193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tdeprec.c#L193) · [H5Tpublic.h:3130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L3130)
@@ -1152,6 +1884,20 @@
   document\hdf5\hdf5\H5Tdecode2(input_buf input_buf_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Идентификатор datatype, возвращаемый этой function, может быть освобожден с помощью H5Tclose(), когда идентификатор больше не нужен, чтобы не возникло утечек ресурсов.
+
+  -------------------------------------------------------------------------
+  function: H5Tdecode2
+
+  Цель: декодировать описание двоичного object и вернуть handle нового object.
+
+  с: 2.0.0
+
+  </details>
+
   **Реализация C:** [H5T.c:3846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3846)
 
   Источник: [H5T.c:3833](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L3833) · [H5Tpublic.h:1663](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1663)
@@ -1175,6 +1921,23 @@
   ```lm2
   document\hdf5\hdf5\H5Tdetect_class(input_type_id input_cls)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function полезна в первую очередь при рекурсивном исследовании всех field и/или базовых type составных type, array и datatype переменной длины.
+
+  Допустимые идентификаторы class, определенные в H5Tpublic.h:
+  это H5T_class_t_snip
+
+  -------------------------------------------------------------------------
+  function: H5Tdetect_class
+
+  Цель: проверить, содержит ли datatype (или является ли) определенный datatype.
+
+  с: 1.6.0
+
+  </details>
 
   **Реализация C:** [H5T.c:2895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-2895)
 
@@ -1202,6 +1965,25 @@
   document\hdf5\hdf5\H5Tencode(input_obj_id input_buf input_nalloc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если предоставленный buffer — NULL, через `nalloc.` возвращается только необходимый размер buffer.
+
+  Можно выполнить предварительный вызов H5Tencode(), чтобы узнать размер необходимого buffer. Это значение возвращается как `nalloc.`. Это значение затем можно присвоить `nalloc` для второго вызова H5Tencode(), который получит фактически закодированный object.
+
+  Если библиотека обнаруживает, что `nalloc` недостаточно велик для object, она просто возвращает размер необходимого buffer через
+  nalloc без кодирования предоставленного buffer.
+
+  -------------------------------------------------------------------------
+  function: H5Tencode
+
+  Назначение: Учитывая datatype ID, преобразует описание object в двоичный формат в buffer.
+
+  с: 1.2.0
+
+  </details>
+
   **Реализация C:** [H5T.c:3812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3812)
 
   Источник: [H5T.c:3799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L3799) · [H5Tpublic.h:1629](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1629)
@@ -1222,6 +2004,15 @@
   document\hdf5\hdf5\H5Tenum_nameof(input_type input_value input_name input_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В buffer `name` копируется не более символов `size` символа `name`. Если все имя символа и нулевой терминатор не помещаются в buffer имени, то копируется максимально возможное количество символов (не завершающихся нулем), и function завершается с ошибкой.
+
+  с: 1.2.0
+
+  </details>
+
   **Реализация C:** [H5Tenum.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=ru#line-284)
 
   Источник: [H5Tpublic.h:1851](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1851) · [H5Tpublic.h:1876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1876)
@@ -1241,6 +2032,17 @@
   ```lm2
   document\hdf5\hdf5\H5Tenum_valueof(input_type input_name input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Значения, возвращаемые в `value`, будут относиться к базовому type перечислимого type, то есть к datatype, который использовался функцией H5Tenum_create() при создании перечислимого type.
+
+  buffer `value` должен быть как минимум достаточно большим, чтобы хранить значение этого базового type. Если размер неизвестен, его можно определить с помощью H5Tget_size().
+
+  с: 1.2.0
+
+  </details>
 
   **Реализация C:** [H5Tenum.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=ru#line-414)
 
@@ -1266,6 +2068,13 @@
   document\hdf5\hdf5\H5Tequal(input_type1_id input_type2_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Определяет, равны ли два datatype.
+
+  </details>
+
   **Реализация C:** [H5T.c:2763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-2763)
 
   Источник: [H5T.c:2751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L2751) · [H5Tpublic.h:1395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1395)
@@ -1290,6 +2099,26 @@
   document\hdf5\hdf5\H5Tflush(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  HDF5 не обладает полным контролем над буферизацией.  H5Tflush() очищает внутренние buffer HDF5, а затем просит операционную систему (OS) очистить системные buffer для открытых файлов. После этого OS отвечает за то, чтобы данные действительно были сброшены на диск.
+
+  -------------------------------------------------------------------------
+  function: H5Tflush
+
+  Цель: Сбрасывает на диск все buffer, связанные с именованным datatype.
+
+  начиная с: 1.10.0
+
+  см.: H5Dflush() H5Drefresh() H5Tflush() H5Grefresh() H5Oflush() H5Orefresh() H5Tflush() H5Trefresh() H5Fstart_swmr_write()
+  H5Pget_append_flush()
+  H5Pget_object_flush_cb()
+  H5Pset_append_flush()
+  H5Pset_object_flush_cb()
+
+  </details>
+
   **Реализация C:** [H5Tcommit.c:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=ru#line-818)
 
   Источник: [H5Tcommit.c:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcommit.c#L808) · [H5Tpublic.h:1689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L1689)
@@ -1310,6 +2139,19 @@
   document\hdf5\hdf5\H5Tget_array_dims1(input_type_id input_dims input_perm)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Размеры размеров возвращаются в array `dims.`
+
+  1.8.0 . function H5Tarray_create() переименована в H5Tarray_create1() и устарела в этом выпуске.
+
+  устарела: эта function была переименована в H5Tget_array_dims() и устарела в пользу макроса #H5Tget_array_dims или function H5Tget_array_dims2().
+
+  с: 1.4.0
+
+  </details>
+
   **Реализация C:** [H5Tarray.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=ru#line-357)
 
   Источник: [H5Tpublic.h:3267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L3267) · [H5Tpublic.h:3294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L3294)
@@ -1329,6 +2171,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_array_dims2(input_type_id input_dims)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 1.2.0
+
+  </details>
 
   **Реализация C:** [H5Tarray.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=ru#line-240)
 
@@ -1352,6 +2201,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_array_ndims(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: запрос количества измерений для datatype array.
+
+  </details>
 
   **Реализация C:** [H5Tarray.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tarray.c&lang=ru#line-186)
 
@@ -1377,6 +2233,22 @@
   document\hdf5\hdf5\H5Tget_class(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tget_class
+
+  Назначение: Возвращает идентификатор class datatype для datatype TYPE_ID.
+
+  Примечание. Библиотека возвращает #H5T_STRING как для string фиксированной, так и для string переменной длины.
+
+  Примечание. Неподдерживаемый datatype: class datatype времени, #H5T_TIME, не поддерживается. Если используется #H5T_TIME, полученные данные будут доступны для чтения и изменения только на исходной вычислительной платформе; он не будет перенесен на другие платформы.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5T.c:2831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-2831)
 
   Источник: [H5T.c:2819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L2819) · [H5Tpublic.h:2102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2102)
@@ -1400,6 +2272,15 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_create_plist(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Возвращает копию списка свойств создания datatype.
+
+  Примечание. В настоящее время нет свойств создания datatype, только свойства создания object.
+
+  </details>
 
   **Реализация C:** [H5Tcommit.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=ru#line-758)
 
@@ -1425,6 +2306,15 @@
   document\hdf5\hdf5\H5Tget_cset(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: HDF5 умеет различать наборы символов разных национальностей и конвертировать между ними, насколько это возможно.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tcset.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcset.c&lang=ru#line-39)
 
   Источник: [H5Tcset.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcset.c#L25) · [H5Tpublic.h:2551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2551)
@@ -1449,6 +2339,13 @@
   document\hdf5\hdf5\H5Tget_ebias(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Получает смещение экспоненты type с плавающей запятой.
+
+  </details>
+
   **Реализация C:** [H5Tfloat.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=ru#line-145)
 
   Источник: [H5Tfloat.c:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tfloat.c#L133) · [H5Tpublic.h:2318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2318)
@@ -1468,6 +2365,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Tfloat.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=ru#line-43)
 
@@ -1492,6 +2396,18 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_inpad(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tget_inpad
+
+  Назначение: если какие-либо внутренние bit type с плавающей запятой не используются (то есть те значащие bit, которые не являются частью знака, экспоненты или мантиссы), то они будут заполнены в соответствии со значением этого свойства.
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Tfloat.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=ru#line-288)
 
@@ -1519,6 +2435,21 @@
   document\hdf5\hdf5\H5Tget_member_class(input_type_id input_membno)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Допустимые идентификаторы class, определенные в H5Tpublic.h:
+  это H5T_class_t_snip
+
+  -------------------------------------------------------------------------
+  function: H5Tget_member_class
+
+  Назначение: Возвращает class datatype member составного datatype.
+
+  с: 1.4.0
+
+  </details>
+
   **Реализация C:** [H5Tcompound.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=ru#line-143)
 
   Источник: [H5Tcompound.c:131](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcompound.c#L131) · [H5Tpublic.h:2482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2482)
@@ -1543,6 +2474,22 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_member_index(input_type_id input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Имя целевого field или элемента указывается `name.`.
+
+  field хранятся в произвольном порядке со значениями index от 0 до N-1, где N — значение, возвращаемое function H5Tget_nmembers() .
+
+  -------------------------------------------------------------------------
+  function: H5Tget_member_index
+
+  Назначение: Возвращает index member в составном или перечислимом datatype по заданному имени. member сохраняются в произвольном порядке с номерами от 0 до N-1, где N — значение, возвращаемое function H5Tget_nmembers().
+
+  с: 1.4.0
+
+  </details>
 
   **Реализация C:** [H5Tfields.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=ru#line-199)
 
@@ -1570,6 +2517,22 @@
   document\hdf5\hdf5\H5Tget_member_name(input_type_id input_membno)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  index целевого field или элемента указан в \p member_no. field составных datatype и элементы datatype перечисления хранятся в произвольном порядке со значениями index от 0 до N-1, где N — значение, возвращаемое function H5Tget_nmembers().
+
+  Библиотека HDF5 выделяет buffer для получения имени field. Вызывающая сторона должна впоследствии освободить buffer с помощью H5free_memory().
+
+  -------------------------------------------------------------------------
+  function: H5Tget_member_name
+
+  Назначение: Возвращает имя member составного или перечислимого datatype. member хранятся в произвольном порядке с номерами от 0 до N-1, где N — значение, возвращаемое function H5Tget_nmembers().
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tfields.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=ru#line-110)
 
   Источник: [H5Tfields.c:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tfields.c#L94) · [H5Tpublic.h:2409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2409)
@@ -1595,6 +2558,22 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_member_offset(input_type_id input_membno)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что ноль является допустимым offset и что эта function завершится ошибкой, только если вызов H5Tget_member_class() завершится неудачно с теми же argument.
+
+  1.6.4 `member_no` type parameter изменен на unsigned.
+
+  -------------------------------------------------------------------------
+  function: H5Tget_member_offset
+
+  Назначение: Возвращает offset в byte начала элемента относительно начала данных составного datatype.
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Tcompound.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=ru#line-84)
 
@@ -1622,6 +2601,20 @@
   document\hdf5\hdf5\H5Tget_member_type(input_type_id input_membno)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  1.6.4 `membno` type parameter изменен на unsigned.
+
+  -------------------------------------------------------------------------
+  function: H5Tget_member_type
+
+  Цель: Возвращает datatype указанного member.	Вызывающий должен вызвать H5Tclose(), чтобы освободить ресурсы, связанные с type.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tcompound.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcompound.c&lang=ru#line-181)
 
   Источник: [H5Tcompound.c:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tcompound.c#L165) · [H5Tpublic.h:2503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2503)
@@ -1641,6 +2634,17 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_member_value(input_type_id input_membno input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Значение member возвращается в предоставленный пользователем buffer, на который указывает `value.`. Значения, возвращаемые в `value`, будут относиться к базовому type перечисляемого type, то есть datatype, используемому H5Tenum_create() при создании перечисляемого type.
+
+  buffer значений должен быть как минимум достаточно большим, чтобы вместить значение этого базового type. Если размер неизвестен, его можно определить с помощью H5Tget_size().
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Tenum.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tenum.c&lang=ru#line-218)
 
@@ -1668,6 +2672,80 @@
   document\hdf5\hdf5\H5Tget_native_type(input_type_id input_direction)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  H5Tget_native_type() предназначен в первую очередь для облегчения использования function H5Dread(), для которой в противном случае пользователи должны выполнить многоэтапный процесс для определения собственного datatype dataset перед его чтением в memory. Эту function можно использовать для следующих целей:
+
+  Чтобы определить собственный datatype atomic datatype. Чтобы определить базовый datatype array, перечисляемого datatype или datatype переменной длины. Чтобы определить собственные atomic datatype отдельных компонентов составного datatype.
+
+  Например, если `type_id` является составным datatype, возвращаемый идентификатор datatype будет для аналогичного составного datatype, при этом каждый элемент преобразуется в соответствующий собственный datatype; вложенные составные datatype будут раскручены. Если `type_id` является array, возвращаемый идентификатор datatype будет относиться к собственному datatype одного элемента array.
+
+  H5Tget_native_type() выбирает первый соответствующий собственный datatype из следующего списка:
+
+  #H5T_NATIVE_CHAR
+  #H5T_NATIVE_SHORT
+  #H5T_NATIVE_INT
+  #H5T_NATIVE_LONG
+  #H5T_NATIVE_LLONG
+
+  #H5T_NATIVE_UCHAR
+  #H5T_NATIVE_USHORT
+  #H5T_NATIVE_UINT
+  #H5T_NATIVE_ULONG
+  #H5T_NATIVE_ULLONG
+
+  #H5T_NATIVE_FLOAT16 (если имеется)
+  #H5T_NATIVE_FLOAT
+  #H5T_NATIVE_DOUBLE
+  #H5T_NATIVE_LDOUBLE
+
+  #H5T_NATIVE_FLOAT_COMPLEX (если имеется)
+  #H5T_NATIVE_DOUBLE_COMPLEX (если имеется)
+  #H5T_NATIVE_LDOUBLE_COMPLEX (если имеется)
+
+  #H5T_NATIVE_B8
+  #H5T_NATIVE_B16
+  #H5T_NATIVE_B32
+  #H5T_NATIVE_B64
+
+  parameter направления указывает порядок, в котором библиотека ищет совпадение собственного datatype. Допустимые значения направления следующие:
+  этот H5T_direction_t_snip
+
+  H5Tget_native_type()  предназначен в первую очередь для использования с integer datatype, datatype с плавающей запятой и битовыми полями. Строковые, временные, непрозрачные и ссылочные datatype возвращаются как копия dtype_id. См. выше составные datatype, array, перечислимые datatype и datatype переменной длины.
+
+  Идентификатор, возвращаемый function H5Tget_native_type(), в конечном итоге должен быть закрыт путем вызова H5Tclose() для освобождения ресурсов.
+
+  -------------------------------------------------------------------------
+  function: H5Tget_native_type
+
+  Цель: API высокого уровня для возврата собственного type datatype.
+  Собственный type выбирается путем сопоставления размера и class запрашиваемого datatype из следующего собственного примитива.
+  datatype:
+  H5T_NATIVE_CHAR         H5T_NATIVE_UCHAR
+  H5T_NATIVE_SHORT        H5T_NATIVE_USHORT
+  H5T_NATIVE_INT          H5T_NATIVE_UINT
+  H5T_NATIVE_LONG         H5T_NATIVE_ULONG
+  H5T_NATIVE_LLONG        H5T_NATIVE_ULLONG
+
+  H5T_NATIVE_FLOAT16 (при наличии) H5T_NATIVE_FLOAT
+  H5T_NATIVE_DOUBLE
+  H5T_NATIVE_LDOUBLE
+
+  H5T_NATIVE_FLOAT_COMPLEX (при наличии) H5T_NATIVE_DOUBLE_COMPLEX (при наличии) H5T_NATIVE_LDOUBLE_COMPLEX (при наличии)
+
+  Составные type, type array, перечисления и VL выбирают среди этих type свои member.  type Time, Bitfield, Opaque, Reference предназначены только для копирования.
+
+  Примечание. Обратите внимание, что datatype на самом деле является идентификатором object или handle, возвращаемым при открытии datatype. Он не является постоянным, и его значение может отличаться от одного сеанса HDF5 к другому.
+
+  примечание: H5Tequal() можно использовать для сравнения datatype.
+
+  Примечание. HDF5 API высокого уровня, которые также могут представлять интерес: H5LTdtype_to_text() создает текстовое описание datatype. H5LTtext_to_dtype() создает datatype HDF5 с текстовым описанием.
+
+  с: 1.6.0
+
+  </details>
+
   **Реализация C:** [H5Tnative.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tnative.c&lang=ru#line-71)
 
   Источник: [H5Tnative.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tnative.c#L38) · [H5Tpublic.h:2592](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2592)
@@ -1694,6 +2772,13 @@
   document\hdf5\hdf5\H5Tget_nmembers(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: определяет количество member TYPE_ID.  type должен быть либо составным datatype, либо datatype перечисления.
+
+  </details>
+
   **Реализация C:** [H5Tfields.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfields.c&lang=ru#line-41)
 
   Источник: [H5Tfields.c:26](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tfields.c#L26) · [H5Tpublic.h:2392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2392)
@@ -1717,6 +2802,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_norm(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Назначение: Возвращает нормализацию мантиссы datatype с плавающей запятой.
+
+  </details>
 
   **Реализация C:** [H5Tfloat.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfloat.c&lang=ru#line-214)
 
@@ -1750,6 +2842,17 @@
   document\hdf5\hdf5\H5Tget_offset(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Получает битовое offset первого значимого bit.	Значимые bit atomic данных могут быть смещены от начала memory для этих данных на величину заполнения. Свойство offset определяет количество bit заполнения, которые появляются в значении "right of".  То есть, если у нас есть битовые данные 32 с bit точности 16, имеющими значение 0x1122, то они будут размещены в memory как (от address меньшего byte к address большего byte):
+
+  Big Big Little Little Endian Endian Endian offset=0 offset=16 offset=0 offset=16
+
+  0:  [ pad] [0x11] [0x22] [pad] 1: [pad] [0x22] [0x11] [pad] 2: [0x11] [pad] [pad] [0x22] 3: [0x22] [pad] [pad] [0x11]
+
+  </details>
+
   **Реализация C:** [H5Toffset.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Toffset.c&lang=ru#line-55)
 
   Источник: [H5Toffset.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Toffset.c#L28) · [H5Tpublic.h:2228](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2228)
@@ -1773,6 +2876,18 @@
   document\hdf5\hdf5\H5Tget_order(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tget_order
+
+  Назначение: Возвращает byte order datatype.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Torder.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Torder.c&lang=ru#line-78)
 
   Источник: [H5Torder.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Torder.c#L65) · [H5Tpublic.h:2182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2182)
@@ -1792,6 +2907,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_pad(input_type_id input_lsb input_msb)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 1.0.0
+
+  </details>
 
   **Реализация C:** [H5Tpad.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tpad.c&lang=ru#line-37)
 
@@ -1817,6 +2939,13 @@
   document\hdf5\hdf5\H5Tget_precision(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: Получает точность datatype.  Точность — это количество значащих bit, которое, если не присутствует дополнение, в 8 раз превышает значение, возвращаемое функцией H5Tget_size().
+
+  </details>
+
   **Реализация C:** [H5Tprecis.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tprecis.c&lang=ru#line-44)
 
   Источник: [H5Tprecis.c:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tprecis.c#L28) · [H5Tpublic.h:2208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2208)
@@ -1840,6 +2969,18 @@
   document\hdf5\hdf5\H5Tget_sign(input_type_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tget_sign
+
+  Цель: Получает type знака для integer type.
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5Tfixed.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tfixed.c&lang=ru#line-36)
 
   Источник: [H5Tfixed.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tfixed.c#L25) · [H5Tpublic.h:2276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2276)
@@ -1850,7 +2991,7 @@
 
 - [`document\hdf5\H5Tget_size`](../../docs/core_catalog/bindings/document.lm2#L43240)
 
-  Для atomic datatype, datatype array, составных datatype и других datatype постоянного размера возвращаемое значение — это размер фактического datatype в byte. Для строковых datatype переменной длины возвращаемое значение — это размер pointer на фактическую string или `sizeof`(\c char `*`). Эта function не возвращает размер фактических строковых данных переменной длины. Для datatype последовательности переменной длины (см. H5Tvlen_create()) возвращаемое значение — это размер структуры `hvl_t` или \c. sizeof(`hvl_t`) Структура `hvl_t` содержит pointer на фактические данные и значение размера. Эта function не возвращает размер фактических данных последовательности переменной длины.
+  Для atomic datatype, datatype array, составных datatype и других datatype постоянного размера возвращаемое значение — это размер фактического datatype в byte.
 
   **Результат:** Успех: Размер datatype в byte.     Размер datatype — это размер instance этого datatype.
 
@@ -1876,6 +3017,22 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для atomic datatype, datatype array, составных datatype и других datatype постоянного размера возвращаемое значение — это размер фактического datatype в byte. Для строковых datatype переменной длины возвращаемое значение — это размер pointer на фактическую string или `sizeof`(\c char `*`). Эта function не возвращает размер фактических строковых данных переменной длины. Для datatype последовательности переменной длины (см. H5Tvlen_create()) возвращаемое значение — это размер структуры `hvl_t` или \c. sizeof(`hvl_t`) Структура `hvl_t` содержит pointer на фактические данные и значение размера. Эта function не возвращает размер фактических данных последовательности переменной длины.
+
+  -------------------------------------------------------------------------
+  function: H5Tget_size
+
+  Цель: Определяет общий размер datatype в byte.
+
+  см.: H5Tset_size()
+
+  с: 1.0.0
+
+  </details>
+
   **Реализация C:** [H5T.c:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3052)
 
   Источник: [H5T.c:3038](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L3038) · [H5Tpublic.h:2153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2153)
@@ -1899,6 +3056,13 @@
   ```lm2
   document\hdf5\hdf5\H5Tget_strpad(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: method, используемый для хранения string символов, различается в зависимости от языка программирования: C обычно завершает string нулем, а Фортран выравнивает их по левому краю и дополняет пробелами.	Это свойство определяет механизм хранения string.
+
+  </details>
 
   **Реализация C:** [H5Tstrpad.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tstrpad.c&lang=ru#line-40)
 
@@ -1924,6 +3088,20 @@
   document\hdf5\hdf5\H5Tget_super(input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Идентификатор datatype, возвращаемый этой function, должен быть освобожден с помощью H5Tclose(), когда идентификатор больше не нужен, чтобы не возникло утечек ресурсов.
+
+  -------------------------------------------------------------------------
+  function: H5Tget_super
+
+  Назначение: Возвращает type, от которого получен TYPE. В случае type перечисления return value является integer type.
+
+  с: 1.2.0
+
+  </details>
+
   **Реализация C:** [H5T.c:3136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3136)
 
   Источник: [H5T.c:3123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L3123) · [H5Tpublic.h:2081](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2081)
@@ -1946,6 +3124,20 @@
   document\hdf5\hdf5\H5Tget_tag(input_type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Tget_tag
+
+  Цель: получить тег, связанный с непрозрачным datatype.
+
+  внимание: тег возвращается через pointer на выделенную string, которую вызывающая сторона должна освободить.
+
+  с: 1.2.0
+
+  </details>
+
   **Реализация C:** [H5Topaque.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Topaque.c&lang=ru#line-76)
 
   Источник: [H5Topaque.c:65](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Topaque.c#L65) · [H5Tpublic.h:2059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L2059)
@@ -1967,6 +3159,22 @@
   ```lm2
   document\hdf5\hdf5\H5Tis_variable_str(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  H5Tis_variable_str() определяет, является ли datatype, определенный `dtype_id`, string переменной длины.
+
+  Эту function можно использовать для различения строковых datatype фиксированной и переменной длины.
+
+  -------------------------------------------------------------------------
+  function: H5Tis_variable_str
+
+  Цель: проверить, является ли datatype string переменной длины.
+
+  с: 1.6.0
+
+  </details>
 
   **Реализация C:** [H5T.c:3002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3002)
 
@@ -1992,6 +3200,18 @@
   document\hdf5\hdf5\H5Treclaim(input_type_id input_space_id input_plist_id input_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5Treclaim
+
+  Цель: Освобождает buffer, выделенные для хранения данных переменной длины в memory.  Освобождает только данные VL в выделенной области, определенной в dataspace.  Список свойств передачи dataset необходим для поиска правильных method выделения/освобождения данных VL в buffer.
+
+  с: 1.12.0
+
+  </details>
+
   **Реализация C:** [H5T.c:3765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=ru#line-3765)
 
   Источник: [H5T.c:3752](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5T.c#L3752) · [H5Tpublic.h:3079](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/src/H5Tpublic.h#L3079)
@@ -2013,6 +3233,13 @@
   ```lm2
   document\hdf5\hdf5\H5Trefresh(input_type_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цель: обновляет все buffer, связанные с именованным datatype.
+
+  </details>
 
   **Реализация C:** [H5Tcommit.c:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Tcommit.c&lang=ru#line-861)
 

@@ -758,6 +758,8 @@ Source: [utensil.h:993](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9d
 <a id="method-capi_34f7cef6fb928adb"></a>
 ## `ut_avgpool2d`
 
+(padding counts as zero, matching PyTorch's count_include_pad=True default)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -778,8 +780,6 @@ ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-(padding counts as zero, matching PyTorch's count_include_pad=True default)
 
 **Native result:** `ut_tensor *`.
 
@@ -950,6 +950,8 @@ Source: [utensil.h:2573](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 <a id="method-capi_1b32303707fde3df"></a>
 ## `ut_batchnorm2d_forward`
 
+stats and updates running_mean/running_var (EMA); training=false normalises with the running stats instead (eval/inference), matching nn.BatchNorm2d.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -969,8 +971,6 @@ ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool t
 
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-stats and updates running_mean/running_var (EMA); training=false normalises with the running stats instead (eval/inference), matching nn.BatchNorm2d.
 
 **Native result:** `ut_tensor *`.
 
@@ -1666,6 +1666,8 @@ Source: [utensil.h:2361](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 <a id="method-capi_fcf75e38df77fecc"></a>
 ## `ut_dwconv2d_forward`
 
+filter (no cross-channel mixing) -- the depthwise half of a depthwise- separable conv; follow with a 1x1 ut_conv2d for the pointwise half.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1684,8 +1686,6 @@ ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_
 
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-filter (no cross-channel mixing) -- the depthwise half of a depthwise- separable conv; follow with a 1x1 ut_conv2d for the pointwise half.
 
 **Native result:** `ut_tensor *`.
 
@@ -1844,6 +1844,8 @@ Source: [utensil.h:1020](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 <a id="method-capi_5c1951294be48454"></a>
 ## `ut_global_avgpool2d`
 
+========================================================= Pooling =========================================================
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1860,10 +1862,6 @@ ut_tensor * ut_global_avgpool2d ( ut_tensor * x )
 
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-========================================================= Pooling =========================================================
-
-only needs H,W, which the caller already has from x's own shape.
 
 **Native result:** `ut_tensor *`.
 
@@ -1884,6 +1882,13 @@ int: hasAddress address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+only needs H,W, which the caller already has from x's own shape.
+
+</details>
 
 **Implementation in header:** [utensil.h:2588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2588)
 
@@ -2348,6 +2353,8 @@ Source: [utensil.h:1362](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 <a id="method-capi_8f9847aea7bbb0c2"></a>
 ## `ut_linear_forward`
 
+out = x @ W + bias
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2365,8 +2372,6 @@ ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )
 
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-out = x @ W + bias
 
 **Native result:** `ut_tensor *`.
 
@@ -2431,6 +2436,8 @@ Source: [utensil.h:1385](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 <a id="method-capi_59216c3c357f44e1"></a>
 ## `ut_lstm_alloc`
 
+========================================================= LSTM ========================================================= Vanilla single-layer LSTM. The two big matmuls per step (x@W_ih, h@W_hh) go through ut_matmul, so they run on whichever device the weights/inputs are on; the gating nonlinearities and state update are a plain CPU loop, the same way conv1d/conv2d finish their bias-add and layernorm/batchnorm2d compute their statistics. Stacking layers or running bidirectionally is left to the caller — wire two ut_lstm instances together.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2450,8 +2457,6 @@ ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-========================================================= LSTM ========================================================= Vanilla single-layer LSTM. The two big matmuls per step (x@W_ih, h@W_hh) go through ut_matmul, so they run on whichever device the weights/inputs are on; the gating nonlinearities and state update are a plain CPU loop, the same way conv1d/conv2d finish their bias-add and layernorm/batchnorm2d compute their statistics. Stacking layers or running bidirectionally is left to the caller — wire two ut_lstm instances together.
-
 **Native result:** `ut_lstm`.
 
 **Call shape [`ut_lstm_alloc`](../tensor.lm2#L1221):**
@@ -2469,6 +2474,8 @@ Source: [utensil.h:1777](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 <a id="method-capi_86807652916e09e0"></a>
 ## `ut_lstm_backward`
+
+zeroed [B,hidden] tensor at the last step of a sequence). Accumulates into dW_ih/dW_hh/db (caller-owned accumulators, like every other _backward in this file); writes fresh *dx/*dh_prev/*dc_prev.
 
 ### Arguments
 
@@ -2494,8 +2501,6 @@ void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_te
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
 
-zeroed [B,hidden] tensor at the last step of a sequence). Accumulates into dW_ih/dW_hh/db (caller-owned accumulators, like every other _backward in this file); writes fresh *dx/*dh_prev/*dc_prev.
-
 **Native result:** `void`.
 
 **Call shape [`ut_lstm_backward`](../tensor.lm2#L1762):**
@@ -2513,6 +2518,8 @@ Source: [utensil.h:1859](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 
 <a id="method-capi_a6c1bf189d0b1acc"></a>
 ## `ut_lstm_backward_seq`
+
+timestep (zero everywhere except where h_t is actually consumed — e.g. only the last slice populated for a many-to-one classifier that reads h_n). Accumulates into dW_ih/dW_hh/db; returns dx_seq [T,B,in].
 
 ### Arguments
 
@@ -2535,8 +2542,6 @@ ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_
 
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-timestep (zero everywhere except where h_t is actually consumed — e.g. only the last slice populated for a many-to-one classifier that reads h_n). Accumulates into dW_ih/dW_hh/db; returns dx_seq [T,B,in].
 
 **Native result:** `ut_tensor *`.
 
@@ -2589,6 +2594,8 @@ Source: [utensil.h:1931](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 <a id="method-capi_a4d096f293fd92fe"></a>
 ## `ut_lstm_forward_seq`
 
+cache may be NULL for an inference-only pass (no per-step gate state is kept, same as passing NULL to any other layer's _forward in this file). Returns h_seq [T,B,hidden]; writes the final state into *h_n/*c_n if given (both freshly owned tensors the caller must free).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2611,8 +2618,6 @@ ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * 
 
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-cache may be NULL for an inference-only pass (no per-step gate state is kept, same as passing NULL to any other layer's _forward in this file). Returns h_seq [T,B,hidden]; writes the final state into *h_n/*c_n if given (both freshly owned tensors the caller must free).
 
 **Native result:** `ut_tensor *`.
 
@@ -2711,6 +2716,8 @@ Source: [utensil.h:2013](https://github.com/zserge/utensil/blob/e6e77dd4eef2c5e9
 <a id="method-capi_8122b140bc2822c5"></a>
 ## `ut_lstm_step`
 
+state into *c_out:[B,hidden] (required; caller owns the returned tensor and typically feeds it back in as c_prev on the next step).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2732,8 +2739,6 @@ ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut
 
 - Use the reviewed generated utensil.h view from LMX::utensil with LMX_UTENSIL_CPU_ONLY=1.
 - The header contains externally linked function definitions: include the implementation in exactly one native translation unit, or use a compatible declaration facade. LMX::utensil is an INTERFACE target, not a compiled library.
-
-state into *c_out:[B,hidden] (required; caller owns the returned tensor and typically feeds it back in as c_prev on the next step).
 
 **Native result:** `ut_tensor *`.
 

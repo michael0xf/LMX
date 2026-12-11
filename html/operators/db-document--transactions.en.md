@@ -329,6 +329,18 @@ A session connects commands and transactions. Read concern specifies requirement
   db\document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_start_session --
+
+  Creates a structure to communicate in a session over @client.
+
+  This structure should be freed when the caller is done with it
+  using mongoc_client_session_destroy().
+
+  </details>
+
   **C implementation:** [mongoc-client.c:1281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1281)
 
   Source: [mongoc-client.c:1261](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1261) · [mongoc-client.h:179](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L179)
@@ -752,6 +764,15 @@ A session connects commands and transactions. Read concern specifies requirement
   db\document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_get_read_concern --
+
+  Fetches the default read concern for @client.
+
+  </details>
+
   **C implementation:** [mongoc-client.c:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1554)
 
   Source: [mongoc-client.c:1537](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1537) · [mongoc-client.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L218)
@@ -776,6 +797,15 @@ A session connects commands and transactions. Read concern specifies requirement
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_set_read_concern --
+
+  Sets the default read concern for @client.
+
+  </details>
 
   **C implementation:** [mongoc-client.c:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1579)
 
@@ -802,6 +832,15 @@ A session connects commands and transactions. Read concern specifies requirement
   db\document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_database_get_read_concern --
+
+  Fetches the read concern for @database.
+
+  </details>
+
   **C implementation:** [mongoc-database.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-520)
 
   Source: [mongoc-database.c:503](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L503) · [mongoc-database.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L131)
@@ -826,6 +865,15 @@ A session connects commands and transactions. Read concern specifies requirement
   ```lm2
   db\document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_database_set_read_concern --
+
+  Set the default read concern for @database.
+
+  </details>
 
   **C implementation:** [mongoc-database.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-545)
 
@@ -948,6 +996,13 @@ A session connects commands and transactions. Read concern specifies requirement
   db\document\mongo_c_driver\mongoc_read_concern_new()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new mongoc_read_concern_t.
+
+  </details>
+
   **C implementation:** [mongoc-read-concern.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=en#line-39)
 
   Source: [mongoc-read-concern.c:30](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-read-concern.c#L30) · [mongoc-read-concern.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-read-concern.h#L39)
@@ -1031,6 +1086,15 @@ A session connects commands and transactions. Read concern specifies requirement
   db\document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_get_write_concern --
+
+  Fetches the default write concern for @client.
+
+  </details>
+
   **C implementation:** [mongoc-client.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1499)
 
   Source: [mongoc-client.c:1482](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1482) · [mongoc-client.h:212](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L212)
@@ -1055,6 +1119,15 @@ A session connects commands and transactions. Read concern specifies requirement
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_set_write_concern --
+
+  Sets the default write concern for @client.
+
+  </details>
 
   **C implementation:** [mongoc-client.c:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1524)
 
@@ -1081,6 +1154,15 @@ A session connects commands and transactions. Read concern specifies requirement
   db\document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_database_get_write_concern --
+
+  Fetches the write concern for @database.
+
+  </details>
+
   **C implementation:** [mongoc-database.c:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-577)
 
   Source: [mongoc-database.c:560](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L560) · [mongoc-database.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L125)
@@ -1105,6 +1187,15 @@ A session connects commands and transactions. Read concern specifies requirement
   ```lm2
   db\document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_database_set_write_concern --
+
+  Set the default write concern for @database.
+
+  </details>
 
   **C implementation:** [mongoc-database.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-602)
 
@@ -1395,6 +1486,13 @@ A session connects commands and transactions. Read concern specifies requirement
   db\document\mongo_c_driver\mongoc_write_concern_new()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new mongoc_write_concern_t.
+
+  </details>
+
   **C implementation:** [mongoc-write-concern.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-40)
 
   Source: [mongoc-write-concern.c:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-write-concern.c#L31) · [mongoc-write-concern.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-write-concern.h#L39)
@@ -1530,6 +1628,15 @@ A session connects commands and transactions. Read concern specifies requirement
   db\document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_get_read_prefs --
+
+  Fetch the default read preferences for @client.
+
+  </details>
+
   **C implementation:** [mongoc-client.c:1609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1609)
 
   Source: [mongoc-client.c:1592](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1592) · [mongoc-client.h:224](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L224)
@@ -1554,6 +1661,15 @@ A session connects commands and transactions. Read concern specifies requirement
   ```lm2
   db\document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_client_set_read_prefs --
+
+  Set the default read preferences for @client.
+
+  </details>
 
   **C implementation:** [mongoc-client.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1634)
 
@@ -1595,6 +1711,15 @@ A session connects commands and transactions. Read concern specifies requirement
   ```lm2
   db\document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mongoc_database_set_read_prefs --
+
+  Sets the default read preferences for @database.
+
+  </details>
 
   **C implementation:** [mongoc-database.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-488)
 

@@ -220,6 +220,16 @@ A group associates names with variables, dimensions and child groups. Use identi
   document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  nc_def_grp_example Example
+
+  Here is an example using nc_def_grp() to create a new group and
+  define a variable in it.
+
+  </details>
+
   **C implementation:** [dgroup.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-296)
 
   Source: [dgroup.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L253) · [netcdf.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L720)
@@ -278,6 +288,13 @@ A group associates names with variables, dimensions and child groups. Use identi
   ```lm2
   document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: {This has same semantics as nc_inq_ncid}
+
+  </details>
 
   **C implementation:** [dgroup.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-170)
 
@@ -469,6 +486,17 @@ A group associates names with variables, dimensions and child groups. Use identi
   document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Using a paths argument of NULL or npaths argument of 0 will clear the set of plugin paths.
+
+  Empty the current internal path sequence
+  and replace with the sequence of directories argument.
+  Using a dirs->ndirs argument of 0 will clear the set of plugin dirs.
+
+  </details>
+
   **C implementation:** [dplugins.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=en#line-271)
 
   Source: [dplugins.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dplugins.c#L260) · [netcdf_filter.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L160)
@@ -588,6 +616,17 @@ A group associates names with variables, dimensions and child groups. Use identi
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The pathlist argument has the following syntax:
+  paths :=   | dirlist
+  dirlist := dir | dirlist separator dir
+  separator := ';' | ':'
+  dir := <OS specific directory path>
+
+  </details>
 
   **C implementation:** [daux.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-981)
 
@@ -743,6 +782,17 @@ A group associates names with variables, dimensions and child groups. Use identi
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The resulting string has following syntax:
+  paths :=   | dirlist
+  dirlist := dir | dirlist separator dir
+  separator := ';' | ':'
+  dir := <OS specific directory path>
+
+  </details>
 
   **C implementation:** [daux.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1062)
 
@@ -914,6 +964,25 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Define a new dimension. The function nc_def_dim() adds a new
+  dimension to an open netCDF dataset in define mode. It returns (as an
+  argument) a dimension ID, given the netCDF ID, the dimension name, and
+  the dimension length. At most one unlimited length dimension, called
+  the record dimension, may be defined for each classic or 64-bit offset
+  netCDF dataset. NetCDF-4 datasets may have multiple unlimited
+  dimensions.
+
+  nc_def_dim_example Example
+
+  Here is an example using nc_def_dim() to create a dimension named lat of
+  length 18 and a unlimited dimension named rec in a new netCDF dataset
+  named foo.nc:
+
+  </details>
+
   **C implementation:** [ddim.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-121)
 
   Source: [ddim.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L67) · [netcdf.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1095)
@@ -959,6 +1028,20 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The length for the unlimited dimension, if any, is the number of
+  records written so far.
+
+  nc_inq_dim_example Example
+
+  Here is an example using nc_inq_dim() to determine the length of a
+  dimension named lat, and the name and current maximum length of the
+  unlimited dimension for an existing netCDF dataset named foo.nc:
+
+  </details>
+
   **C implementation:** [ddim.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-216)
 
   Source: [ddim.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L161) · [netcdf.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1104)
@@ -980,6 +1063,16 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ```lm2
   document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function nc_inq_dimid returns (as an argument) the ID of a
+  netCDF dimension, given the name of the dimension. If ndims is the
+  number of dimensions defined for a netCDF dataset, each dimension
+  has an ID between 0 and ndims-1.
+
+  </details>
 
   **C implementation:** [ddim.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-152)
 
@@ -1059,6 +1152,20 @@ A dimension names one axis and its length. A variable uses a list of dimension i
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The length for the unlimited dimension, if any, is the number of
+  records written so far.
+
+  nc_inq_dim_example3 Example
+
+  Here is an example using nc_inq_dim() to determine the length of a
+  dimension named lat, and the name and current maximum length of the
+  unlimited dimension for an existing netCDF dataset named foo.nc:
+
+  </details>
+
   **C implementation:** [ddim.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-467)
 
   Source: [ddim.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L419) · [netcdf.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1110)
@@ -1104,6 +1211,17 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  nc_inq_dim_example2 Example
+
+  Here is an example using nc_inq_dim() to determine the length of a
+  dimension named lat, and the name and current maximum length of the
+  unlimited dimension for an existing netCDF dataset named foo.nc:
+
+  </details>
+
   **C implementation:** [ddim.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-409)
 
   Source: [ddim.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L359) · [netcdf.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1107)
@@ -1124,6 +1242,17 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ```lm2
   document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function finds the ID of the unlimited dimension. For
+  netCDF-4/HDF5 files (which may have more than one unlimited
+  dimension), the ID of the first unlimited dimension is
+  returned. For these files, nc_inq_unlimdims() will return all the
+  unlimited dimension IDs.
+
+  </details>
 
   **C implementation:** [ddim.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-350)
 
@@ -1175,6 +1304,29 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ```lm2
   document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return number and list of unlimited dimensions.
+
+  In netCDF-4 files, it's possible to have multiple unlimited
+  dimensions. This function returns a list of the unlimited dimension
+  ids visible in a group.
+
+  Dimensions are visible in a group if they have been defined in that
+  group, or any ancestor group.
+
+  nc_inq_unlimdims_example Example
+
+  Here is an example from nc_test4/tst_dims.c. In this example we create
+  a file with two unlimited dimensions, and then call nc_inq_unlimdims()
+  to check that there are 2 unlimited dimensions, and that they have
+  dimids 0 and 1.
+
+  This function will return one of the following values.
+
+  </details>
 
   **C implementation:** [dvarinq.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=en#line-673)
 
@@ -1244,6 +1396,29 @@ A dimension names one axis and its length. A variable uses a list of dimension i
   ```lm2
   document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function renames an existing dimension in a netCDF dataset
+  open for writing. You cannot rename a dimension to have the same
+  name as another dimension.
+
+  For netCDF classic and 64-bit offset files, if the new name is
+  longer than the old name, which has been flushed to disk, the
+  netCDF dataset must be in define mode.
+
+  For netCDF-4 files the length of the name is not checked against
+  the length of the old name, even for classic model files. This is
+  due to the difficulty of exactly reproducing classic library
+  behavior in this case.
+
+  nc_rename_dim_example Example
+
+  Here is an example using nc_rename_dim to rename the dimension lat
+  to latitude in an existing netCDF dataset named foo.nc:
+
+  </details>
 
   **C implementation:** [ddim.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=en#line-285)
 
@@ -1556,6 +1731,18 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Provide get function to retrieve global data alignment
+  information.
+
+  The nc_get_alignment function return the last values set by
+  nc_set_alignment.  If nc_set_alignment has not been called, then
+  it returns the value 0 for both threshold and alignment.
+
+  </details>
+
   **C implementation:** [ddispatch.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-386)
 
   Source: [ddispatch.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddispatch.c#L368) · [netcdf.h:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L636)
@@ -1576,6 +1763,16 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get current netCDF chunk cache settings. These settings may be
+  changed with nc_set_chunk_cache(). This function does not get the
+  settings from HDF5, it simply reports the current netCDF chunk
+  cache settings.
+
+  </details>
+
   **C implementation:** [nc4cache.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-95)
 
   Source: [nc4cache.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libsrc4/nc4cache.c#L77) · [netcdf.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1034)
@@ -1595,6 +1792,17 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   ```lm2
   document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Retrieve the current global minimum HDF5 metadata block size.
+
+  Returns the value most recently set by nc_set_meta_block_size. If
+  nc_set_meta_block_size has not been called, or was last called with size
+  0, sizep is set to 0 on return.
+
+  </details>
 
   **C implementation:** [ddispatch.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-464)
 
@@ -1617,6 +1825,15 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function was used in the old days with the Cray at
+  NCAR. The Cray is long gone, and this call is now meaningless. The
+  value returned for pe is always 0.
+
+  </details>
+
   **C implementation:** [dfile.c:1527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1527)
 
   Source: [dfile.c:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1512) · [netcdf.h:1987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1987)
@@ -1638,6 +1855,15 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   ```lm2
   document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Test if filter is available. Would prefer
+  returning a list of all available filters, but HDF5
+  does not support that capability.
+
+  </details>
 
   **C implementation:** [dfilter.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=en#line-209)
 
@@ -1710,6 +1936,48 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Provide a function to store global data alignment
+  information.
+  Repeated calls to nc_set_alignment will overwrite any existing values.
+
+  If defined, then for every file created or opened after the call to
+  nc_set_alignment, and for every new variable added to the file, the
+  most recently set threshold and alignment values will be applied
+  to that variable.
+
+  The nc_set_alignment function causes new data written to a
+  netCDF-4 file to be aligned on disk to a specified block
+  size. To be effective, alignment should be the system disk block
+  size, or a multiple of it. This setting is effective with MPI
+  I/O and other parallel systems.
+
+  This is a trade-off of write speed versus file size. Alignment
+  leaves holes between file objects. The default of no alignment
+  writes file objects contiguously, without holes. Alignment has
+  no impact on file readability.
+
+  Alignment settings apply only indirectly, through the file open
+  functions. Call nc_set_alignment first, then nc_create or
+  nc_open for one or more files. Current alignment settings are
+  locked in when each file is opened, then forgotten when the same
+  file is closed. For illustration, it is possible to write
+  different files at the same time with different alignments, by
+  interleaving nc_set_alignment and nc_open calls.
+
+  Alignment applies to all newly written low-level file objects at
+  or above the threshold size, including chunks of variables,
+  attributes, and internal infrastructure. Alignment is not locked
+  in to a data variable. It can change between data chunks of the
+  same variable, based on a file's history.
+
+  Refer to H5Pset_alignment in HDF5 documentation for more
+  specific details, interactions, and additional rules.
+
+  </details>
+
   **C implementation:** [ddispatch.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-359)
 
   Source: [ddispatch.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddispatch.c#L312) · [netcdf.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L632)
@@ -1731,6 +1999,15 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function was used in the old days with the Cray at
+  NCAR. The Cray is long gone, and this call is supported only for
+  backward compatibility.
+
+  </details>
+
   **C implementation:** [dfile.c:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1551)
 
   Source: [dfile.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1536) · [netcdf.h:1984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1984)
@@ -1751,6 +2028,30 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   ```lm2
   document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set chunk cache size. Only affects netCDF-4/HDF5 files
+  opened/created *after* it is called.
+
+  The HDF5 chunk cache for each dataset is used by HDF5 when reading
+  and writing files. The size of the chunk cache can be set with this
+  function (for all variables in the file) or on a variable basis
+  with nc_set_var_chunk_cache().
+
+  Increasing the size of the cache only helps if data access patterns
+  support it. If data is read in one sequential pass through the
+  file, then the cache will not help much. If data are read from the
+  same file multiple times, the chunk cache can improve performance.
+
+  The current settings for the file level chunk cache can be obtained
+  with nc_get_chunk_cache().
+
+  For more information on HDF5 caching, see
+  https://support.hdfgroup.org/HDF5/doc/RM/RM_H5P.html#Property-SetCache.
+
+  </details>
 
   **C implementation:** [nc4cache.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=en#line-66)
 
@@ -1783,6 +2084,40 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the global minimum HDF5 metadata block size.
+
+  If defined (size > 0), this value is passed as the FAPL meta_block_size
+  argument to H5Pset_meta_block_size for every netCDF-4/HDF5 file created
+  or opened after this call. Setting size to 0 disables the override and
+  allows HDF5 to use its built-in default (2048 bytes).
+
+  HDF5 writes metadata — chunk index B-trees, attribute headers, and other
+  bookkeeping structures — into a contiguous block at the beginning of the
+  file. When the block is exhausted, HDF5 appends a new block after the
+  current data and records its address at the end of the previous block,
+  creating a linked chain. A reader must issue one additional I/O request
+  per link in the chain, which is costly over remote storage. A
+  sufficiently large meta_block_size keeps all metadata in a single
+  allocation and eliminates that traversal overhead.
+
+  Repeated calls overwrite the previous value. The setting is global and
+  not per-file; it applies to all files created or opened after this call
+  until the process exits or the setting is changed.
+
+  Call nc_set_meta_block_size before nc_create or nc_open. The setting is
+  locked in when the file is opened and forgotten when the file is closed.
+  Multiple files with different values can coexist by interleaving
+  nc_set_meta_block_size and nc_create/nc_open calls.
+
+  Refer to H5Pset_meta_block_size in the HDF5 documentation for
+  implementation specifics, defaults, and interactions with other FAPL
+  properties.
+
+  </details>
 
   **C implementation:** [ddispatch.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=en#line-442)
 
@@ -1838,6 +2173,15 @@ Alignment, chunk caches and filters configure storage and access. File-level and
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mem8 is a pointer to the 8-byte value either to fix.
+  decode is 1 if the function should apply the 8-byte decoding algorithm
+  else apply the encoding algorithm.
+
+  </details>
 
   **C implementation:** [daux.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-401)
 

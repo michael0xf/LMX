@@ -239,6 +239,8 @@ Source: [libbf.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_9f888009c89e55f5"></a>
 ## `bf_atof`
 
+return the exponent separately
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -255,8 +257,6 @@ Source: [libbf.h:411](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_atof ( bf_t * a , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
 ```
-
-return the exponent separately
 
 **Native result:** `int`.
 
@@ -276,6 +276,8 @@ Source: [libbf.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_9b76c8a8c91e5e13"></a>
 ## `bf_atof2`
 
+this version accepts prec = BF_PREC_INF and returns the radix exponent
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -294,7 +296,16 @@ Source: [libbf.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 int bf_atof2 ( bf_t * r , slimb_t * pexponent , const char * str , const char * * pnext , int radix , limb_t prec , bf_flags_t flags )
 ```
 
-this version accepts prec = BF_PREC_INF and returns the radix exponent
+**Native result:** `int`.
+
+**Call shape [`bf_atof2`](../number.lm2#L16713):**
+
+```lm2
+number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Return (status, n, exp). 'status' is the floating point status. 'n'
 is the parsed number.
@@ -303,13 +314,7 @@ If (flags & BF_ATOF_EXPONENT) and if the radix is not a power of
 two, the parsed number is equal to r *
 (*pexponent)^radix. Otherwise *pexponent = 0.
 
-**Native result:** `int`.
-
-**Call shape [`bf_atof2`](../number.lm2#L16713):**
-
-```lm2
-number\real\libbf\atof2(input_r input_pexponent input_str input_pnext input_radix input_prec input_flags)
-```
+</details>
 
 **C implementation:** [libbf.c:3156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-3156)
 
@@ -320,6 +325,8 @@ Source: [libbf.c:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_1f94194f44ff425d"></a>
 ## `bf_can_round`
+
+XXX: check the case where the exponent would be incremented by the rounding
 
 ### Arguments
 
@@ -335,8 +342,6 @@ Source: [libbf.c:3148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bf_can_round ( const bf_t * a , slimb_t prec , bf_rnd_t rnd_mode , slimb_t k )
 ```
-
-XXX: check the case where the exponent would be incremented by the rounding
 
 **Native result:** `int`.
 
@@ -356,6 +361,8 @@ Source: [libbf.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_47bbd9dc90a56774"></a>
 ## `bf_clear_cache`
 
+free memory allocated for the bf cache data
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -365,8 +372,6 @@ Source: [libbf.c:647](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 void bf_clear_cache ( bf_context_t * s )
 ```
-
-free memory allocated for the bf cache data
 
 **Native result:** `void`.
 
@@ -386,6 +391,8 @@ Source: [libbf.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_da0b7b16007e4fd2"></a>
 ## `bf_cmp`
 
+Standard floating point comparison: return 2 if one of the operands is NaN (unordered) or -1, 0, 1 depending on the ordering assuming -0 == +0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -398,8 +405,6 @@ Source: [libbf.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_cmp ( const bf_t * a , const bf_t * b )
 ```
-
-Standard floating point comparison: return 2 if one of the operands is NaN (unordered) or -1, 0, 1 depending on the ordering assuming -0 == +0
 
 **Native result:** `int`.
 
@@ -450,6 +455,8 @@ Source: [libbf.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_6e56743d98b2dc2f"></a>
 ## `bf_cmp_full`
 
+Full order: -0 < 0, NaN == NaN and NaN is larger than all other numbers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -462,8 +469,6 @@ Source: [libbf.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_cmp_full ( const bf_t * a , const bf_t * b )
 ```
-
-Full order: -0 < 0, NaN == NaN and NaN is larger than all other numbers
 
 **Native result:** `int`.
 
@@ -545,6 +550,8 @@ Source: [libbf.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_d932f4d8cc7c673e"></a>
 ## `bf_cmpu`
 
+compare the absolute value of 'a' and 'b'. Return < 0 if a < b, 0 if a = b and > 0 otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -557,8 +564,6 @@ Source: [libbf.h:277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_cmpu ( const bf_t * a , const bf_t * b )
 ```
-
-compare the absolute value of 'a' and 'b'. Return < 0 if a < b, 0 if a = b and > 0 otherwise.
 
 **Native result:** `int`.
 
@@ -578,6 +583,8 @@ Source: [libbf.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_276b1f570ec2f057"></a>
 ## `bf_const_log2`
 
+transcendental functions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -591,8 +598,6 @@ Source: [libbf.c:754](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_const_log2 ( bf_t * T , limb_t prec , bf_flags_t flags )
 ```
-
-transcendental functions
 
 **Native result:** `int`.
 
@@ -797,6 +802,8 @@ Source: [libbf.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_1035c68376448cbb"></a>
 ## `bf_divrem`
 
+division and remainder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -815,14 +822,6 @@ Source: [libbf.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 int bf_divrem ( bf_t * q , bf_t * r , const bf_t * a , const bf_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
 ```
 
-division and remainder.
-
-rnd_mode is the rounding mode for the quotient. The additional
-rounding mode BF_RND_EUCLIDIAN is supported.
-
-'q' is an integer. 'r' is rounded with prec and flags (prec can be
-BF_PREC_INF).
-
 **Native result:** `int`.
 
 **Call shape [`bf_divrem`](../number.lm2#L16373):**
@@ -830,6 +829,17 @@ BF_PREC_INF).
 ```lm2
 number\real\libbf\divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+rnd_mode is the rounding mode for the quotient. The additional
+rounding mode BF_RND_EUCLIDIAN is supported.
+
+'q' is an integer. 'r' is rounded with prec and flags (prec can be
+BF_PREC_INF).
+
+</details>
 
 **C implementation:** [libbf.c:1751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1751)
 
@@ -903,6 +913,8 @@ Source: [libbf.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_0572138ef2b679cb"></a>
 ## `bf_ftoa`
 
+return "Infinity" instead of "Inf" and add a "+" for positive exponents
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -918,8 +930,6 @@ Source: [libbf.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 char * bf_ftoa ( size_t * plen , const bf_t * a , int radix , limb_t prec , bf_flags_t flags )
 ```
-
-return "Infinity" instead of "Inf" and add a "+" for positive exponents
 
 **Native result:** `char *`.
 
@@ -969,6 +979,8 @@ Source: [libbf.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_db382467ffe60684"></a>
 ## `bf_get_exp_min`
 
+Return e such as a=m*2^e with m odd integer. return 0 if a is zero, Infinite or Nan.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -980,8 +992,6 @@ Source: [libbf.h:152](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 slimb_t bf_get_exp_min ( const bf_t * a )
 ```
-
-Return e such as a=m*2^e with m odd integer. return 0 if a is zero, Infinite or Nan.
 
 **Native result:** `slimb_t`.
 
@@ -1077,6 +1087,8 @@ Source: [libbf.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_b9755024318ed55b"></a>
 ## `bf_get_int32`
 
+modulo 2^n instead of saturation. NaN and infinity return 0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1091,11 +1103,6 @@ Source: [libbf.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 int bf_get_int32 ( int * pres , const bf_t * a , int flags )
 ```
 
-modulo 2^n instead of saturation. NaN and infinity return 0
-
-The rounding mode is always BF_RNDZ. Return BF_ST_INVALID_OP if there
-is an overflow and 0 otherwise.
-
 **Native result:** `int`.
 
 **Call shape [`bf_get_int32`](../number.lm2#L17128):**
@@ -1103,6 +1110,14 @@ is an overflow and 0 otherwise.
 ```lm2
 number\real\libbf\get_int32(input_pres input_a input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The rounding mode is always BF_RNDZ. Return BF_ST_INVALID_OP if there
+is an overflow and 0 otherwise.
+
+</details>
 
 **C implementation:** [libbf.c:2552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2552)
 
@@ -1113,6 +1128,8 @@ Source: [libbf.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_26de958ce1107171"></a>
 ## `bf_get_int64`
+
+The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise.
 
 ### Arguments
 
@@ -1127,8 +1144,6 @@ Source: [libbf.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bf_get_int64 ( int64_t * pres , const bf_t * a , int flags )
 ```
-
-The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise.
 
 **Native result:** `int`.
 
@@ -1148,6 +1163,8 @@ Source: [libbf.c:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_b8dfab4e78b286c6"></a>
 ## `bf_get_uint64`
 
+The rounding mode is always BF_RNDZ. Return BF_ST_INVALID_OP if there is an overflow and 0 otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1160,8 +1177,6 @@ Source: [libbf.c:2594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bf_get_uint64 ( uint64_t * pres , const bf_t * a )
 ```
-
-The rounding mode is always BF_RNDZ. Return BF_ST_INVALID_OP if there is an overflow and 0 otherwise.
 
 **Native result:** `int`.
 
@@ -1312,6 +1327,8 @@ Source: [libbf.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_345ed07460974413"></a>
 ## `bf_isqrt`
 
+return floor(sqrt(a))
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1323,8 +1340,6 @@ Source: [libbf.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 limb_t bf_isqrt ( limb_t a )
 ```
-
-return floor(sqrt(a))
 
 **Native result:** `limb_t`.
 
@@ -1377,6 +1392,8 @@ Source: [libbf.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_6cba8d131c3a6d77"></a>
 ## `bf_logic_and`
 
+'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1390,8 +1407,6 @@ Source: [libbf.h:404](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_logic_and ( bf_t * r , const bf_t * a , const bf_t * b )
 ```
-
-'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
 
 **Native result:** `int`.
 
@@ -1411,6 +1426,8 @@ Source: [libbf.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_bb593c1ff96d9cfd"></a>
 ## `bf_logic_or`
 
+'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1424,8 +1441,6 @@ Source: [libbf.c:2439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bf_logic_or ( bf_t * r , const bf_t * a , const bf_t * b )
 ```
-
-'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
 
 **Native result:** `int`.
 
@@ -1445,6 +1460,8 @@ Source: [libbf.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_a4d27fb2ccb12955"></a>
 ## `bf_logic_xor`
 
+'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1458,8 +1475,6 @@ Source: [libbf.c:2427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bf_logic_xor ( bf_t * r , const bf_t * a , const bf_t * b )
 ```
-
-'a' and 'b' must be integers. Return 0 or BF_ST_MEM_ERROR.
 
 **Native result:** `int`.
 
@@ -1479,6 +1494,8 @@ Source: [libbf.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_a9cb5a4804cd5372"></a>
 ## `bf_malloc`
 
+'size' must be != 0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1491,8 +1508,6 @@ Source: [libbf.c:2433](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 static inline void * bf_malloc ( bf_context_t * s , size_t size )
 ```
-
-'size' must be != 0
 
 **Native result:** `void *`.
 
@@ -1603,6 +1618,8 @@ Source: [libbf.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_adc5f17dcd68908d"></a>
 ## `bf_move`
 
+equivalent to bf_set(r, a); bf_delete(a)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1613,8 +1630,6 @@ Source: [libbf.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 void bf_move ( bf_t * r , bf_t * a )
 ```
-
-equivalent to bf_set(r, a); bf_delete(a)
 
 **Native result:** `void`.
 
@@ -1668,6 +1683,8 @@ Source: [libbf.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_30083e3c852a611f"></a>
 ## `bf_mul_2exp`
 
+multiply 'r' by 2^e
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1682,8 +1699,6 @@ Source: [libbf.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_mul_2exp ( bf_t * r , slimb_t e , limb_t prec , bf_flags_t flags )
 ```
-
-multiply 'r' by 2^e
 
 **Native result:** `int`.
 
@@ -1703,6 +1718,8 @@ Source: [libbf.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_20ae7197e6d55e04"></a>
 ## `bf_mul_log2_radix`
 
+compute floor(a*b) or ceil(a*b) with b = log2(radix) or b=1/log2(radix). For is_inv = 0, strict accuracy is not guaranteed when radix is not a power of two.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1717,8 +1734,6 @@ Source: [libbf.c:1624](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 slimb_t bf_mul_log2_radix ( slimb_t a1 , unsigned int radix , int is_inv , int is_ceil1 )
 ```
-
-compute floor(a*b) or ceil(a*b) with b = log2(radix) or b=1/log2(radix). For is_inv = 0, strict accuracy is not guaranteed when radix is not a power of two.
 
 **Native result:** `slimb_t`.
 
@@ -1738,6 +1753,8 @@ Source: [libbf.c:3331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_f8d9dbe3a5deb830"></a>
 ## `bf_mul_pow_radix`
 
+compute and round T * radix^expn.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1754,8 +1771,6 @@ Source: [libbf.c:3331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bf_mul_pow_radix ( bf_t * r , const bf_t * T , limb_t radix , slimb_t expn , limb_t prec , bf_flags_t flags )
 ```
-
-compute and round T * radix^expn.
 
 **Native result:** `int`.
 
@@ -1871,6 +1886,8 @@ Source: [libbf.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_af2ec6c129d47d06"></a>
 ## `bf_normalize_and_round`
 
+'r' must be a finite number.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1884,8 +1901,6 @@ Source: [libbf.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_normalize_and_round ( bf_t * r , limb_t prec1 , bf_flags_t flags )
 ```
-
-'r' must be a finite number.
 
 **Native result:** `int`.
 
@@ -1905,6 +1920,8 @@ Source: [libbf.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_0182f6ab12e9f336"></a>
 ## `bf_pow`
 
+prec = BF_PREC_INF is accepted for x and y integers and y >= 0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1920,8 +1937,6 @@ Source: [libbf.c:609](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_pow ( bf_t * r , const bf_t * x , const bf_t * y , limb_t prec , bf_flags_t flags )
 ```
-
-prec = BF_PREC_INF is accepted for x and y integers and y >= 0
 
 **Native result:** `int`.
 
@@ -1941,6 +1956,8 @@ Source: [libbf.c:4652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_e0f2b0069ed0f28b"></a>
 ## `bf_print_str`
 
+for debugging
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1951,8 +1968,6 @@ Source: [libbf.c:4652](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 void bf_print_str ( const char * str , const bf_t * a )
 ```
-
-for debugging
 
 **Native result:** `void`.
 
@@ -2075,6 +2090,8 @@ Source: [libbf.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_0817dbcfc406c738"></a>
 ## `bf_resize`
 
+return 0 if OK, -1 if alloc error
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2087,8 +2104,6 @@ Source: [libbf.h:296](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_resize ( bf_t * r , limb_t len )
 ```
-
-return 0 if OK, -1 if alloc error
 
 **Native result:** `int`.
 
@@ -2120,6 +2135,8 @@ Source: [libbf.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_75fbac45f1fa7937"></a>
 ## `bf_rint`
 
+round to integer with infinite precision
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2133,10 +2150,6 @@ Source: [libbf.c:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 int bf_rint ( bf_t * r , int rnd_mode )
 ```
 
-round to integer with infinite precision
-
-convert to integer (infinite precision)
-
 **Native result:** `int`.
 
 **Call shape [`bf_rint`](../number.lm2#L16258):**
@@ -2144,6 +2157,13 @@ convert to integer (infinite precision)
 ```lm2
 number\real\libbf\rint(input_r input_rnd_mode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+convert to integer (infinite precision)
+
+</details>
 
 **C implementation:** [libbf.c:2318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-2318)
 
@@ -2154,6 +2174,8 @@ Source: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_91408160fff3fef6"></a>
 ## `bf_round`
+
+Cannot fail with BF_ST_MEM_ERROR.
 
 ### Arguments
 
@@ -2168,8 +2190,6 @@ Source: [libbf.c:2317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bf_round ( bf_t * r , limb_t prec , bf_flags_t flags )
 ```
-
-Cannot fail with BF_ST_MEM_ERROR.
 
 **Native result:** `int`.
 
@@ -2189,6 +2209,8 @@ Source: [libbf.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_543d821aaf9341eb"></a>
 ## `bf_set`
 
+return 0 or BF_ST_MEM_ERROR
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2201,8 +2223,6 @@ Source: [libbf.c:684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_set ( bf_t * r , const bf_t * a )
 ```
-
-return 0 or BF_ST_MEM_ERROR
 
 **Native result:** `int`.
 
@@ -2340,6 +2360,8 @@ Source: [libbf.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_ebccf2b4e5b03801"></a>
 ## `bf_set_si`
 
+return 0 or BF_ST_MEM_ERROR
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2352,8 +2374,6 @@ Source: [libbf.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_set_si ( bf_t * r , int64_t a )
 ```
-
-return 0 or BF_ST_MEM_ERROR
 
 **Native result:** `int`.
 
@@ -2373,6 +2393,8 @@ Source: [libbf.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e05ec20c7410f2ac"></a>
 ## `bf_set_ui`
 
+return 0 or BF_ST_MEM_ERROR
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2385,8 +2407,6 @@ Source: [libbf.c:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_set_ui ( bf_t * r , uint64_t a )
 ```
-
-return 0 or BF_ST_MEM_ERROR
 
 **Native result:** `int`.
 
@@ -2501,6 +2521,8 @@ Source: [libbf.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_959def0550091688"></a>
 ## `bf_sqrtrem`
 
+Integer square root with remainder. 'a' must be an integer. r = floor(sqrt(a)) and rem = a - r^2. BF_ST_INEXACT is set if the result is inexact. 'rem' can be NULL if the remainder is not needed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2514,8 +2536,6 @@ Source: [libbf.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bf_sqrtrem ( bf_t * r , bf_t * rem1 , const bf_t * a )
 ```
-
-Integer square root with remainder. 'a' must be an integer. r = floor(sqrt(a)) and rem = a - r^2. BF_ST_INEXACT is set if the result is inexact. 'rem' can be NULL if the remainder is not needed.
 
 **Native result:** `int`.
 
@@ -2952,6 +2972,8 @@ Source: [libbf.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_edd2de0aa5e8c2c8"></a>
 ## `bfdec_divrem`
 
+division and remainder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2970,14 +2992,6 @@ Source: [libbf.h:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 int bfdec_divrem ( bfdec_t * q , bfdec_t * r , const bfdec_t * a , const bfdec_t * b , limb_t prec , bf_flags_t flags , int rnd_mode )
 ```
 
-division and remainder.
-
-rnd_mode is the rounding mode for the quotient. The additional
-rounding mode BF_RND_EUCLIDIAN is supported.
-
-'q' is an integer. 'r' is rounded with prec and flags (prec can be
-BF_PREC_INF).
-
 **Native result:** `int`.
 
 **Call shape [`bfdec_divrem`](../number.lm2#L16866):**
@@ -2985,6 +2999,17 @@ BF_PREC_INF).
 ```lm2
 number\real\libbf\bfdec_divrem(input_q input_r input_a input_b input_prec input_flags input_rnd_mode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+rnd_mode is the rounding mode for the quotient. The additional
+rounding mode BF_RND_EUCLIDIAN is supported.
+
+'q' is an integer. 'r' is rounded with prec and flags (prec can be
+BF_PREC_INF).
+
+</details>
 
 **C implementation:** [libbf.c:6931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-6931)
 
@@ -2995,6 +3020,8 @@ Source: [libbf.c:6923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_8cde6e90baae9fd4"></a>
 ## `bfdec_from_f`
+
+convert a binary float to decimal float.
 
 ### Arguments
 
@@ -3010,8 +3037,6 @@ Source: [libbf.c:6923](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bfdec_from_f ( bfdec_t * r , const bf_t * a , limb_t prec , bf_flags_t flags )
 ```
-
-convert a binary float to decimal float.
 
 **Native result:** `int`.
 
@@ -3064,6 +3089,8 @@ Source: [libbf.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_bbefd6dc01cb1250"></a>
 ## `bfdec_get_int32`
 
+The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise. No memory error is possible.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3076,8 +3103,6 @@ Source: [libbf.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bfdec_get_int32 ( int * pres , const bfdec_t * a )
 ```
-
-The rounding mode is always BF_RNDZ. Return BF_ST_OVERFLOW if there is an overflow and 0 otherwise. No memory error is possible.
 
 **Native result:** `int`.
 
@@ -3109,6 +3134,8 @@ Source: [libbf.c:7136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_260405adae2be8c3"></a>
 ## `bfdec_init`
 
+decimal floating point
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3119,8 +3146,6 @@ Source: [libbf.c:7136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 static inline void bfdec_init ( bf_context_t * s , bfdec_t * r )
 ```
-
-decimal floating point
 
 **Native result:** `void`.
 
@@ -3397,6 +3422,8 @@ Source: [libbf.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_2b573dc88d5868fd"></a>
 ## `bfdec_normalize_and_round`
 
+'r' must be a finite number. Cannot fail with BF_ST_MEM_ERROR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3410,8 +3437,6 @@ Source: [libbf.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bfdec_normalize_and_round ( bfdec_t * r , limb_t prec1 , bf_flags_t flags )
 ```
-
-'r' must be a finite number. Cannot fail with BF_ST_MEM_ERROR.
 
 **Native result:** `int`.
 
@@ -3431,6 +3456,8 @@ Source: [libbf.c:6508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_e451b242b811ff66"></a>
 ## `bfdec_pow_ui`
 
+power to an integer with infinite precision
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3444,8 +3471,6 @@ Source: [libbf.c:6508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bfdec_pow_ui ( bfdec_t * r , const bfdec_t * a , limb_t b )
 ```
-
-power to an integer with infinite precision
 
 **Native result:** `int`.
 
@@ -3465,6 +3490,8 @@ Source: [libbf.c:7185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d518c77c391450a3"></a>
 ## `bfdec_print_str`
 
+for debugging
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3475,8 +3502,6 @@ Source: [libbf.c:7185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 void bfdec_print_str ( const char * str , const bfdec_t * a )
 ```
-
-for debugging
 
 **Native result:** `void`.
 
@@ -3562,6 +3587,8 @@ Source: [libbf.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_a50ce035e8b8625f"></a>
 ## `bfdec_rint`
 
+convert to integer (infinite precision)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3574,8 +3601,6 @@ Source: [libbf.h:531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bfdec_rint ( bfdec_t * r , int rnd_mode )
 ```
-
-convert to integer (infinite precision)
 
 **Native result:** `int`.
 
@@ -3595,6 +3620,8 @@ Source: [libbf.c:7048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_4e67051435674471"></a>
 ## `bfdec_round`
 
+Cannot fail with BF_ST_MEM_ERROR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3608,8 +3635,6 @@ Source: [libbf.c:7048](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int bfdec_round ( bfdec_t * r , limb_t prec , bf_flags_t flags )
 ```
-
-Cannot fail with BF_ST_MEM_ERROR.
 
 **Native result:** `int`.
 
@@ -3875,6 +3900,8 @@ Source: [libbf.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_4fba6d3872f296b5"></a>
 ## `bfdec_to_f`
 
+convert a decimal float to binary float.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3889,8 +3916,6 @@ Source: [libbf.h:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int bfdec_to_f ( bf_t * r , const bfdec_t * a , limb_t prec , bf_flags_t flags )
 ```
-
-convert a decimal float to binary float.
 
 **Native result:** `int`.
 
@@ -3942,6 +3967,8 @@ Source: [cutils.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_a78e57fb2a55e230"></a>
 ## `clz32`
 
+WARNING: undefined if a = 0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3953,8 +3980,6 @@ Source: [cutils.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 static inline int clz32 ( unsigned int a )
 ```
-
-WARNING: undefined if a = 0
 
 **Native result:** `int`.
 
@@ -3986,6 +4011,8 @@ Source: [cutils.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_94c0b73bb37c7b47"></a>
 ## `clz64`
 
+WARNING: undefined if a = 0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3997,8 +4024,6 @@ Source: [cutils.h:87](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 static inline int clz64 ( uint64_t a )
 ```
-
-WARNING: undefined if a = 0
 
 **Native result:** `int`.
 
@@ -4018,6 +4043,8 @@ Source: [cutils.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_aa932435fa2a5e51"></a>
 ## `ctz32`
 
+WARNING: undefined if a = 0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4029,8 +4056,6 @@ Source: [cutils.h:93](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 static inline int ctz32 ( unsigned int a )
 ```
-
-WARNING: undefined if a = 0
 
 **Native result:** `int`.
 
@@ -4050,6 +4075,8 @@ Source: [cutils.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_94c5bffbfa030b78"></a>
 ## `ctz64`
 
+WARNING: undefined if a = 0
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4061,8 +4088,6 @@ Source: [cutils.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 static inline int ctz64 ( uint64_t a )
 ```
-
-WARNING: undefined if a = 0
 
 **Native result:** `int`.
 
@@ -4382,6 +4407,8 @@ Source: [cutils.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_ba894702a7d1b1cf"></a>
 ## `dbuf_realloc`
 
+return < 0 if error
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4394,8 +4421,6 @@ Source: [cutils.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int dbuf_realloc ( DynBuf * s , size_t new_size )
 ```
-
-return < 0 if error
 
 **Native result:** `int`.
 
@@ -4636,6 +4661,8 @@ Source: [libbf.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_cdfa10d0667a4a68"></a>
 ## `mp_mul`
 
+XXX: change API so that result can be allocated
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4652,8 +4679,6 @@ Source: [libbf.h:395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int mp_mul ( bf_context_t * s , limb_t * result , const limb_t * op1 , limb_t op1_size , const limb_t * op2 , limb_t op2_size )
 ```
-
-XXX: change API so that result can be allocated
 
 **Native result:** `int`.
 
@@ -4673,6 +4698,8 @@ Source: [libbf.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_5bbfe1a319d1ffab"></a>
 ## `mp_print_str`
 
+the following functions are exported for testing only.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4684,8 +4711,6 @@ Source: [libbf.c:1193](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 void mp_print_str ( const char * str , const limb_t * tab , limb_t n )
 ```
-
-the following functions are exported for testing only.
 
 **Native result:** `void`.
 
@@ -4705,6 +4730,8 @@ Source: [libbf.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_e648f88c0ca0576a"></a>
 ## `mp_recip`
 
+compute r=B^(2*n)/a such as a*r < B^(2*n) < a*r + 2 with n >= 1. 'a' has n limbs with a[n-1] >= B/2 and 'r' has n+1 limbs with r[n] = 1.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4720,11 +4747,6 @@ Source: [libbf.h:381](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 int mp_recip ( bf_context_t * s , limb_t * tabr , const limb_t * taba , limb_t n )
 ```
 
-compute r=B^(2*n)/a such as a*r < B^(2*n) < a*r + 2 with n >= 1. 'a' has n limbs with a[n-1] >= B/2 and 'r' has n+1 limbs with r[n] = 1.
-
-See Modern Computer Arithmetic by Richard P. Brent and Paul
-Zimmermann, algorithm 3.5
-
 **Native result:** `int`.
 
 **Call shape [`mp_recip`](../number.lm2#L16145):**
@@ -4732,6 +4754,14 @@ Zimmermann, algorithm 3.5
 ```lm2
 number\real\libbf\mp_recip(input_s input_tabr input_taba input_n)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+See Modern Computer Arithmetic by Richard P. Brent and Paul
+Zimmermann, algorithm 3.5
+
+</details>
 
 **C implementation:** [libbf.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibbf%2Flibbf.c&lang=en#line-1367)
 
@@ -4742,6 +4772,8 @@ Source: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_f9f1ec93d6bc034e"></a>
 ## `mp_sqrtrem`
+
+Algorithm from the article "Karatsuba Square Root" by Paul Zimmermann and inspirated from its GMP implementation
 
 ### Arguments
 
@@ -4757,8 +4789,6 @@ Source: [libbf.c:1362](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int mp_sqrtrem ( bf_context_t * s , limb_t * tabs , limb_t * taba , limb_t n )
 ```
-
-Algorithm from the article "Karatsuba Square Root" by Paul Zimmermann and inspirated from its GMP implementation
 
 **Native result:** `int`.
 
@@ -4778,6 +4808,8 @@ Source: [libbf.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_4700be90f5073a78"></a>
 ## `pstrcat`
 
+strcat and truncate.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4791,8 +4823,6 @@ Source: [libbf.c:2067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 char * pstrcat ( char * buf , int buf_size , const char * s )
 ```
-
-strcat and truncate.
 
 **Native result:** `char *`.
 
@@ -4932,6 +4962,8 @@ Source: [cutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_d828f607eb066697"></a>
 ## `unicode_from_utf8`
 
+return -1 if error. *pp is not updated in this case. max_len must be >= 1.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4945,8 +4977,6 @@ Source: [cutils.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 int unicode_from_utf8 ( const uint8_t * p , int max_len , const uint8_t * * pp )
 ```
-
-return -1 if error. *pp is not updated in this case. max_len must be >= 1.
 
 **Native result:** `int`.
 
@@ -4966,6 +4996,8 @@ Source: [cutils.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d7e23a9e8940c7b4"></a>
 ## `unicode_to_utf8`
 
+Note: at most 21 bits are encoded. At most UTF8_CHAR_LEN_MAX bytes are output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4978,8 +5010,6 @@ Source: [cutils.c:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 int unicode_to_utf8 ( uint8_t * buf , unsigned int c )
 ```
-
-Note: at most 21 bits are encoded. At most UTF8_CHAR_LEN_MAX bytes are output.
 
 **Native result:** `int`.
 

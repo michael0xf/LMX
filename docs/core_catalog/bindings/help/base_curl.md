@@ -63,6 +63,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_225046a52fbf3ea1"></a>
 ## `curl_easy_cleanup`
 
+curl_easy_cleanup() is the external interface to cleaning/freeing the given easy handle.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -72,8 +74,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 CURL_EXTERN void curl_easy_cleanup ( CURL * curl )
 ```
-
-curl_easy_cleanup() is the external interface to cleaning/freeing the given easy handle.
 
 **Native result:** `void`.
 
@@ -110,6 +110,8 @@ Source: [easy.c:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_beaf9af516f52561"></a>
 ## `curl_easy_duphandle`
 
+NAME curl_easy_duphandle()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -122,7 +124,16 @@ Source: [easy.c:879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
 ```
 
-NAME curl_easy_duphandle()
+**Native result:** `CURL *`.
+
+**Call shape [`curl_easy_duphandle`](../net.lm2#L3214):**
+
+```lm2
+net\curl\curl_easy_duphandle(input_curl)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -137,13 +148,7 @@ curl_easy_duphandle() is an external interface to allow duplication of a
 given input easy handle. The returned handle will be a new working handle
 with all options set exactly as the input source handle.
 
-**Native result:** `CURL *`.
-
-**Call shape [`curl_easy_duphandle`](../net.lm2#L3214):**
-
-```lm2
-net\curl\curl_easy_duphandle(input_curl)
-```
+</details>
 
 **C implementation:** [easy.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1002)
 
@@ -154,6 +159,8 @@ Source: [easy.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_d906f296f48c763b"></a>
 ## `curl_easy_escape`
+
+NAME curl_easy_escape()
 
 ### Arguments
 
@@ -169,7 +176,16 @@ Source: [easy.c:997](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int length )
 ```
 
-NAME curl_easy_escape()
+**Native result:** `char *`.
+
+**Call shape [`curl_easy_escape`](../net.lm2#L2730):**
+
+```lm2
+net\curl\curl_easy_escape(input_curl input_string input_length)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -180,13 +196,7 @@ error occurred.
 Escapes for URL the given unescaped string of given length.
 'data' is ignored since 7.82.0.
 
-**Native result:** `char *`.
-
-**Call shape [`curl_easy_escape`](../net.lm2#L2730):**
-
-```lm2
-net\curl\curl_easy_escape(input_curl input_string input_length)
-```
+</details>
 
 **C implementation:** [escape.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-156)
 
@@ -197,6 +207,8 @@ Source: [escape.c:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_64e04b4d26bae66b"></a>
 ## `curl_easy_getinfo`
+
+NAME curl_easy_getinfo()
 
 ### Arguments
 
@@ -213,18 +225,6 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 ```c
 CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )
 ```
-
-NAME curl_easy_getinfo()
-
-DESCRIPTION
-
-Request internal information from the curl session with this function.
-The third argument MUST be pointing to the specific type of the used option
-which is documented in each man page of the option. The data pointed to
-is filled in accordingly and can be relied upon only if the function
-returns CURLE_OK. This function is intended to get used *AFTER* a performed
-transfer, all results from this function are undefined until the transfer
-is completed.
 
 **Native result:** `CURLcode`.
 
@@ -249,6 +249,21 @@ is completed.
 ```
 
 The source specifies the server URL. HTTPS needs a trusted certificate bundle. Example license — curl; COPYING retained.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Request internal information from the curl session with this function.
+The third argument MUST be pointing to the specific type of the used option
+which is documented in each man page of the option. The data pointed to
+is filled in accordingly and can be relied upon only if the function
+returns CURLE_OK. This function is intended to get used *AFTER* a performed
+transfer, all results from this function are undefined until the transfer
+is completed.
+
+</details>
 
 **C implementation:** [easy.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-902)
 
@@ -598,6 +613,8 @@ A duration of 0.30 seconds exceeds the threshold. Exactly 0.25 seconds is within
 <a id="method-capi_d0c2ec1b38c6544e"></a>
 ## `curl_easy_header`
 
+public API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -614,8 +631,6 @@ A duration of 0.30 seconds exceeds the threshold. Exactly 0.25 seconds is within
 ```c
 CURL_EXTERN CURLHcode curl_easy_header ( CURL * curl , const char * name , size_t nameindex , unsigned int origin , int request , struct curl_header * * hout )
 ```
-
-public API
 
 **Native result:** `CURLHcode`.
 
@@ -655,6 +670,8 @@ Source: [headers.c:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_bb3a1e7def17c747"></a>
 ## `curl_easy_init`
 
+curl_easy_init() is the external interface to alloc, setup and init an easy handle that is returned. If anything goes wrong, NULL is returned.
+
 ### Arguments
 
 No arguments.
@@ -664,8 +681,6 @@ No arguments.
 ```c
 CURL_EXTERN CURL * curl_easy_init ( void )
 ```
-
-curl_easy_init() is the external interface to alloc, setup and init an easy handle that is returned. If anything goes wrong, NULL is returned.
 
 **Native result:** `CURL *`.
 
@@ -705,6 +720,8 @@ Source: [easy.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_2a234657cd441322"></a>
 ## `curl_easy_nextheader`
 
+public API
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -719,8 +736,6 @@ Source: [easy.c:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CURL_EXTERN struct curl_header * curl_easy_nextheader ( CURL * curl , unsigned int origin , int request , struct curl_header * prev )
 ```
-
-public API
 
 **Native result:** `struct curl_header *`.
 
@@ -820,6 +835,8 @@ Source: [options.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_3631c6d89d8fbb87"></a>
 ## `curl_easy_option_next`
 
+Iterates over available options
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -831,8 +848,6 @@ Source: [options.h:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct curl_easyoption * prev )
 ```
-
-Iterates over available options
 
 **Native result:** `const struct curl_easyoption *`.
 
@@ -852,6 +867,8 @@ Source: [easygetopt.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_ab559074f9c3151d"></a>
 ## `curl_easy_pause`
 
+NAME curl_easy_pause()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -865,7 +882,16 @@ Source: [easygetopt.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
 ```
 
-NAME curl_easy_pause()
+**Native result:** `CURLcode`.
+
+**Call shape [`curl_easy_pause`](../net.lm2#L2819):**
+
+```lm2
+net\curl\curl_easy_pause(input_curl input_action)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -884,13 +910,7 @@ Action is a bitmask consisting of CURLPAUSE_* bits in curl/curl.h
 NOTE: This is one of few API functions that are allowed to be called from
 within a callback.
 
-**Native result:** `CURLcode`.
-
-**Call shape [`curl_easy_pause`](../net.lm2#L2819):**
-
-```lm2
-net\curl\curl_easy_pause(input_curl input_action)
-```
+</details>
 
 **C implementation:** [easy.c:1194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1194)
 
@@ -901,6 +921,8 @@ Source: [easy.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_e6f36bbff10761af"></a>
 ## `curl_easy_perform`
+
+curl_easy_perform() is the external interface that performs a blocking transfer as previously setup.
 
 ### Arguments
 
@@ -913,8 +935,6 @@ Source: [easy.c:1181](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN CURLcode curl_easy_perform ( CURL * curl )
 ```
-
-curl_easy_perform() is the external interface that performs a blocking transfer as previously setup.
 
 **Native result:** `CURLcode`.
 
@@ -954,6 +974,8 @@ Source: [easy.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_92223f22e4fb4985"></a>
 ## `curl_easy_recv`
 
+NAME curl_easy_recv()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -969,13 +991,6 @@ Source: [easy.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t buflen , size_t * n )
 ```
 
-NAME curl_easy_recv()
-
-DESCRIPTION
-
-Receives data from the connected socket. Use after successful
-curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_easy_recv`](../net.lm2#L2836):**
@@ -983,6 +998,16 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 ```lm2
 net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Receives data from the connected socket. Use after successful
+curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
+
+</details>
 
 **C implementation:** [easy.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1300)
 
@@ -994,6 +1019,8 @@ Source: [easy.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_3a658951007c2916"></a>
 ## `curl_easy_reset`
 
+NAME curl_easy_reset()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1004,7 +1031,16 @@ Source: [easy.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 CURL_EXTERN void curl_easy_reset ( CURL * curl )
 ```
 
-NAME curl_easy_reset()
+**Native result:** `void`.
+
+**Call shape [`curl_easy_reset`](../net.lm2#L3255):**
+
+```lm2
+net\curl\curl_easy_reset(input_curl)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -1017,13 +1053,7 @@ cookies.
 curl_easy_reset() is an external interface that allows an app to re-
 initialize a session handle to the default values.
 
-**Native result:** `void`.
-
-**Call shape [`curl_easy_reset`](../net.lm2#L3255):**
-
-```lm2
-net\curl\curl_easy_reset(input_curl)
-```
+</details>
 
 **C implementation:** [easy.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1142)
 
@@ -1034,6 +1064,8 @@ Source: [easy.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_b9ff88788ecc8aaf"></a>
 ## `curl_easy_send`
+
+NAME curl_easy_send()
 
 ### Arguments
 
@@ -1050,7 +1082,16 @@ Source: [easy.c:1138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t buflen , size_t * n )
 ```
 
-NAME curl_easy_send()
+**Native result:** `CURLcode`.
+
+**Call shape [`curl_easy_send`](../net.lm2#L2785):**
+
+```lm2
+net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -1060,13 +1101,7 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 Sends data over the connected socket. Use after successful
 curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 
-**Native result:** `CURLcode`.
-
-**Call shape [`curl_easy_send`](../net.lm2#L2785):**
-
-```lm2
-net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
-```
+</details>
 
 **C implementation:** [easy.c:1371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1371)
 
@@ -2608,6 +2643,8 @@ Receiving 512 of 2048 bytes gives 25% progress. Skip the division when the total
 <a id="method-capi_fbe67489847645ac"></a>
 ## `curl_easy_ssls_export`
 
+NAME curl_easy_ssls_export()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2622,14 +2659,6 @@ Receiving 512 of 2048 bytes gives 25% progress. Skip the division when the total
 CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb * export_fn , void * userptr )
 ```
 
-NAME curl_easy_ssls_export()
-
-DESCRIPTION
-
-The curl_easy_ssls_export function iterates over all SSL sessions stored
-in the easy handle (or underlying share) and invokes the passed
-callback.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_easy_ssls_export`](../net.lm2#L2870):**
@@ -2637,6 +2666,17 @@ callback.
 ```lm2
 net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+The curl_easy_ssls_export function iterates over all SSL sessions stored
+in the easy handle (or underlying share) and invokes the passed
+callback.
+
+</details>
 
 **C implementation:** [easy.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1437)
 
@@ -2647,6 +2687,8 @@ Source: [curl.h:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_b214fdcd95bfb5d9"></a>
 ## `curl_easy_ssls_import`
+
+NAME curl_easy_ssls_import()
 
 ### Arguments
 
@@ -2665,13 +2707,6 @@ Source: [curl.h:3322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_key , const unsigned char * shmac , size_t shmac_len , const unsigned char * sdata , size_t sdata_len )
 ```
 
-NAME curl_easy_ssls_import()
-
-DESCRIPTION
-
-The curl_easy_ssls_import function adds a previously exported SSL session
-to the SSL session cache of the easy handle (or the underlying share).
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_easy_ssls_import`](../net.lm2#L2715):**
@@ -2679,6 +2714,16 @@ to the SSL session cache of the easy handle (or the underlying share).
 ```lm2
 net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+The curl_easy_ssls_import function adds a previously exported SSL session
+to the SSL session cache of the easy handle (or the underlying share).
+
+</details>
 
 **C implementation:** [easy.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1409)
 
@@ -2689,6 +2734,8 @@ Source: [curl.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_2f7fae68b63fb233"></a>
 ## `curl_easy_strerror`
+
+NAME curl_easy_strerror()
 
 ### Arguments
 
@@ -2701,14 +2748,6 @@ Source: [curl.h:3293](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN const char * curl_easy_strerror ( CURLcode error )
 ```
-
-NAME curl_easy_strerror()
-
-DESCRIPTION
-
-The curl_easy_strerror function may be used to turn a CURLcode value
-into the equivalent human readable error string. This is useful
-for printing meaningful error messages.
 
 **Native result:** `const char *`.
 
@@ -2750,6 +2789,17 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+The curl_easy_strerror function may be used to turn a CURLcode value
+into the equivalent human readable error string. This is useful
+for printing meaningful error messages.
+
+</details>
+
 **C implementation:** [strerror.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-34)
 
 Source: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3251) · [curl.h:3260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3260) · [http-post.c:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L56)
@@ -2759,6 +2809,8 @@ Source: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_31b6df92ceabde26"></a>
 ## `curl_easy_unescape`
+
+NAME curl_easy_unescape()
 
 ### Arguments
 
@@ -2775,14 +2827,25 @@ Source: [curl.h:3251](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int inlength , int * outlength )
 ```
 
-NAME curl_easy_unescape()
+**Native result:** `char *`.
+
+**Call shape [`curl_easy_unescape`](../net.lm2#L2747):**
+
+```lm2
+net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
 Unescapes URL encoding in strings (converts all %XX codes to their 8-bit
 versions). This function returns a new allocated string or NULL if an error
 occurred.
-Conversion Note: On non-ASCII platforms the ASCII %XX codes are
+Conversion
+
+Note: On non-ASCII platforms the ASCII %XX codes are
 converted into the host encoding.
 
 Unescapes the given URL escaped string of given length. Returns a
@@ -2791,13 +2854,7 @@ If length == 0, the length is assumed to be strlen(string).
 If olen == NULL, no output length is stored.
 'data' is ignored since 7.82.0.
 
-**Native result:** `char *`.
-
-**Call shape [`curl_easy_unescape`](../net.lm2#L2747):**
-
-```lm2
-net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
-```
+</details>
 
 **C implementation:** [escape.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-312)
 
@@ -2808,6 +2865,8 @@ Source: [escape.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_e4c4e2223f807aab"></a>
 ## `curl_easy_upkeep`
+
+NAME curl_easy_upkeep()
 
 ### Arguments
 
@@ -2821,14 +2880,6 @@ Source: [escape.c:305](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
 ```
 
-NAME curl_easy_upkeep()
-
-DESCRIPTION
-
-Performs connection upkeep for the given session handle.
-
-Performs connection upkeep for the given session handle.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_easy_upkeep`](../net.lm2#L3230):**
@@ -2836,6 +2887,17 @@ Performs connection upkeep for the given session handle.
 ```lm2
 net\curl\curl_easy_upkeep(input_curl)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Performs connection upkeep for the given session handle.
+
+Performs connection upkeep for the given session handle.
+
+</details>
 
 **C implementation:** [easy.c:1396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-1396)
 
@@ -2846,6 +2908,8 @@ Source: [easy.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_da64c0f3926c796e"></a>
 ## `curl_escape`
+
+the previous version:
 
 ### Arguments
 
@@ -2860,10 +2924,6 @@ Source: [easy.c:1393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN char * curl_escape ( const char * string , int length )
 ```
 
-the previous version:
-
-for ABI-compatibility with previous versions
-
 **Native result:** `char *`.
 
 **Call shape [`curl_escape`](../net.lm2#L2381):**
@@ -2871,6 +2931,13 @@ for ABI-compatibility with previous versions
 ```lm2
 net\curl\curl_escape(input_string input_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+for ABI-compatibility with previous versions
+
+</details>
 
 **C implementation:** [escape.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-36)
 
@@ -2910,6 +2977,8 @@ Source: [curl.h:2662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_ca5c02049f0b8508"></a>
 ## `curl_formfree`
 
+curl_formfree() is an external function to free up a whole form post chain
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2919,8 +2988,6 @@ Source: [curl.h:2662](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_formfree ( struct curl_httppost * form )
 ```
-
-curl_formfree() is an external function to free up a whole form post chain
 
 **Native result:** `void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" )`.
 
@@ -2936,6 +3003,8 @@ Source: [formdata.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_5d96da4dee86cf7b"></a>
 ## `curl_formget`
 
+curl_formget() Serialize a curl_httppost struct. Returns 0 on success.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2947,8 +3016,6 @@ Source: [formdata.c:667](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_httppost * form , void * arg , curl_formget_callback append )
 ```
-
-curl_formget() Serialize a curl_httppost struct. Returns 0 on success.
 
 **Native result:** `int CURL_DEPRECATED ( 7.56 . 0 , "" )`.
 
@@ -2964,6 +3031,8 @@ Source: [formdata.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_570104005b07b024"></a>
 ## `curl_free`
 
+NAME curl_free()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2973,17 +3042,6 @@ Source: [formdata.c:626](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 CURL_EXTERN void curl_free ( void * p )
 ```
-
-NAME curl_free()
-
-DESCRIPTION
-
-Provided for de-allocation in the same translation unit that did the
-allocation. Added in libcurl 7.10
-
-For operating systems/environments that use different malloc/free
-systems for the app and for this library, we provide a free that uses
-the library's memory system
 
 **Native result:** `void`.
 
@@ -3006,6 +3064,20 @@ if: releasePending
 
 The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `curl_free`.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Provided for de-allocation in the same translation unit that did the
+allocation. Added in libcurl 7.10
+
+For operating systems/environments that use different malloc/free
+systems for the app and for this library, we provide a free that uses
+the library's memory system
+
+</details>
+
 **C implementation:** [escape.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-339)
 
 Source: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/escape.c#L336) · [curl.h:2756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2756) · [curl.h:2764](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2764)
@@ -3015,6 +3087,8 @@ Source: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 
 <a id="method-capi_025e62202beef778"></a>
 ## `curl_getdate`
+
+NAME curl_getdate()
 
 ### Arguments
 
@@ -3029,14 +3103,6 @@ Source: [escape.c:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
 ```
 
-NAME curl_getdate()
-
-DESCRIPTION
-
-Returns the time, in seconds since 1 Jan 1970 of the time string given in
-the first argument. The time argument in the second parameter is unused
-and should be set to NULL.
-
 **Native result:** `time_t`.
 
 **Call shape [`curl_getdate`](../net.lm2#L2401):**
@@ -3044,6 +3110,17 @@ and should be set to NULL.
 ```lm2
 net\curl\curl_getdate(input_p input_unused)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Returns the time, in seconds since 1 Jan 1970 of the time string given in
+the first argument. The time argument in the second parameter is unused
+and should be set to NULL.
+
+</details>
 
 **C implementation:** [parsedate.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fparsedate.c&lang=en#line-718)
 
@@ -3054,6 +3131,8 @@ Source: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_c02ce1a818ab347d"></a>
 ## `curl_getenv`
+
+NAME curl_getenv()
 
 ### Arguments
 
@@ -3067,13 +3146,6 @@ Source: [curl.h:2890](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN char * curl_getenv ( const char * variable )
 ```
 
-NAME curl_getenv()
-
-DESCRIPTION
-
-Returns a malloc()'ed string that MUST be curl_free()ed after usage is
-complete. DEPRECATED - see lib/README.curlx
-
 **Native result:** `char *`.
 
 **Call shape [`curl_getenv`](../net.lm2#L2129):**
@@ -3081,6 +3153,16 @@ complete. DEPRECATED - see lib/README.curlx
 ```lm2
 net\curl\curl_getenv(input_variable)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Returns a malloc()'ed string that MUST be curl_free()ed after usage is
+complete. DEPRECATED - see lib/README.curlx
+
+</details>
 
 **C implementation:** [getenv.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fgetenv.c&lang=en#line-26)
 
@@ -3092,6 +3174,8 @@ Source: [curl.h:2700](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_393d7668044fb391"></a>
 ## `curl_global_cleanup`
 
+NAME curl_global_cleanup()
+
 ### Arguments
 
 No arguments.
@@ -3099,15 +3183,6 @@ No arguments.
 ```c
 CURL_EXTERN void curl_global_cleanup ( void )
 ```
-
-NAME curl_global_cleanup()
-
-DESCRIPTION
-
-curl_global_cleanup() should be invoked exactly once for each application
-that uses libcurl
-
-curl_global_cleanup() globally cleanups curl.
 
 **Native result:** `void`.
 
@@ -3132,6 +3207,18 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 net\curl\curl_global_cleanup()
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+curl_global_cleanup() should be invoked exactly once for each application
+that uses libcurl
+
+curl_global_cleanup() globally cleanups curl.
+
+</details>
+
 **C implementation:** [easy.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-289)
 
 Source: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L286) · [curl.h:2799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2799) · [curl.h:2807](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2807) · [http-post.c:61](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L61)
@@ -3141,6 +3228,8 @@ Source: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_0f3b55fc07f96b64"></a>
 ## `curl_global_init`
+
+NAME curl_global_init()
 
 ### Arguments
 
@@ -3153,19 +3242,6 @@ Source: [easy.c:286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CURL_EXTERN CURLcode curl_global_init ( long flags )
 ```
-
-NAME curl_global_init()
-
-DESCRIPTION
-
-curl_global_init() should be invoked exactly once for each application that
-uses libcurl and before any call of other libcurl functions.
-
-This function is thread-safe if CURL_VERSION_THREADSAFE is set in the
-curl_version_info_data.features flag (fetch by curl_version_info()).
-
-curl_global_init() globally initializes curl given a bitwise set of the
-different features of what to initialize.
 
 **Native result:** `CURLcode`.
 
@@ -3195,6 +3271,22 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 net\curl\curl_global_init(input_flags)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+curl_global_init() should be invoked exactly once for each application that
+uses libcurl and before any call of other libcurl functions.
+
+This function is thread-safe if CURL_VERSION_THREADSAFE is set in the
+curl_version_info_data.features flag (fetch by curl_version_info()).
+
+curl_global_init() globally initializes curl given a bitwise set of the
+different features of what to initialize.
+
+</details>
+
 **C implementation:** [easy.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-233)
 
 Source: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/easy.c#L229) · [curl.h:2766](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2766) · [curl.h:2777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2777) · [http-post.c:38](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/http-post.c#L38)
@@ -3204,6 +3296,8 @@ Source: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_963668ef3b257294"></a>
 ## `curl_global_init_mem`
+
+NAME curl_global_init_mem()
 
 ### Arguments
 
@@ -3222,7 +3316,16 @@ Source: [easy.c:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m , curl_free_callback f , curl_realloc_callback r , curl_strdup_callback s , curl_calloc_callback c )
 ```
 
-NAME curl_global_init_mem()
+**Native result:** `CURLcode`.
+
+**Call shape [`curl_global_init_mem`](../net.lm2#L2476):**
+
+```lm2
+net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -3237,13 +3340,7 @@ memory management routines like malloc, free etc.
 curl_global_init_mem() globally initializes curl and also registers the
 user provided callback routines.
 
-**Native result:** `CURLcode`.
-
-**Call shape [`curl_global_init_mem`](../net.lm2#L2476):**
-
-```lm2
-net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
-```
+</details>
 
 **C implementation:** [easy.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-249)
 
@@ -3254,6 +3351,8 @@ Source: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 
 <a id="method-capi_a4f0df4269109bcd"></a>
 ## `curl_global_sslset`
+
+curl_global_sslset() globally initializes the SSL backend to use.
 
 ### Arguments
 
@@ -3268,8 +3367,6 @@ Source: [easy.c:245](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * name , const curl_ssl_backend * * * avail )
 ```
-
-curl_global_sslset() globally initializes the SSL backend to use.
 
 **Native result:** `CURLsslset`.
 
@@ -3289,6 +3386,8 @@ Source: [easy.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_9b1e58ae188d4e29"></a>
 ## `curl_global_trace`
 
+NAME curl_global_trace()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3301,7 +3400,16 @@ Source: [easy.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 CURL_EXTERN CURLcode curl_global_trace ( const char * config )
 ```
 
-NAME curl_global_trace()
+**Native result:** `CURLcode`.
+
+**Call shape [`curl_global_trace`](../net.lm2#L2098):**
+
+```lm2
+net\curl\curl_global_trace(input_config)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -3313,13 +3421,7 @@ curl_version_info_data.features flag (fetch by curl_version_info()).
 
 curl_global_trace() globally initializes curl logging.
 
-**Native result:** `CURLcode`.
-
-**Call shape [`curl_global_trace`](../net.lm2#L2098):**
-
-```lm2
-net\curl\curl_global_trace(input_config)
-```
+</details>
 
 **C implementation:** [easy.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-330)
 
@@ -3390,6 +3492,8 @@ Source: [mprintf.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_9b1e48e1140819a7"></a>
 ## `curl_mime_addpart`
 
+NAME curl_mime_addpart()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3402,7 +3506,16 @@ Source: [mprintf.h:58](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
 ```
 
-NAME curl_mime_addpart()
+**Native result:** `curl_mimepart *`.
+
+**Call shape [`curl_mime_addpart`](../net.lm2#L3350):**
+
+```lm2
+net\curl\curl_mime_addpart(input_mime)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -3411,13 +3524,7 @@ the created part.
 
 Create a mime part and append it to a mime handle's part list.
 
-**Native result:** `curl_mimepart *`.
-
-**Call shape [`curl_mime_addpart`](../net.lm2#L3350):**
-
-```lm2
-net\curl\curl_mime_addpart(input_mime)
-```
+</details>
 
 **C implementation — source variants:** [mime.c:1278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1278) · [mime.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2245)
 
@@ -3428,6 +3535,8 @@ Source: [mime.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_6cc3058b3d13ee35"></a>
 ## `curl_mime_data`
+
+NAME curl_mime_data()
 
 ### Arguments
 
@@ -3443,14 +3552,6 @@ Source: [mime.c:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data , size_t datasize )
 ```
 
-NAME curl_mime_data()
-
-DESCRIPTION
-
-Set mime part data source from memory data,
-
-Set mime part content from memory data.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_mime_data`](../net.lm2#L3051):**
@@ -3458,6 +3559,17 @@ Set mime part content from memory data.
 ```lm2
 net\curl\curl_mime_data(input_part input_data input_datasize)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Set mime part data source from memory data,
+
+Set mime part content from memory data.
+
+</details>
 
 **C implementation — source variants:** [mime.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1337) · [mime.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2279)
 
@@ -3468,6 +3580,8 @@ Source: [mime.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_91ae41d0baab0760"></a>
 ## `curl_mime_data_cb`
+
+NAME curl_mime_data_cb()
 
 ### Arguments
 
@@ -3486,14 +3600,6 @@ Source: [mime.c:1336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datasize , curl_read_callback readfunc , curl_seek_callback seekfunc , curl_free_callback freefunc , void * arg )
 ```
 
-NAME curl_mime_data_cb()
-
-DESCRIPTION
-
-Set mime part data source from callback function.
-
-Set mime part content from callback.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_mime_data_cb`](../net.lm2#L3072):**
@@ -3501,6 +3607,17 @@ Set mime part content from callback.
 ```lm2
 net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Set mime part data source from callback function.
+
+Set mime part content from callback.
+
+</details>
 
 **C implementation — source variants:** [mime.c:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1479) · [mime.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2294)
 
@@ -3511,6 +3628,8 @@ Source: [mime.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_930fa55d6f440a7f"></a>
 ## `curl_mime_encoder`
+
+NAME curl_mime_encoder()
 
 ### Arguments
 
@@ -3525,14 +3644,6 @@ Source: [mime.c:1478](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * encoding )
 ```
 
-NAME curl_mime_encoder()
-
-DESCRIPTION
-
-Set mime data transfer encoder.
-
-Set mime data transfer encoder.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_mime_encoder`](../net.lm2#L2993):**
@@ -3540,6 +3651,17 @@ Set mime data transfer encoder.
 ```lm2
 net\curl\curl_mime_encoder(input_part input_encoding)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Set mime data transfer encoder.
+
+Set mime data transfer encoder.
+
+</details>
 
 **C implementation — source variants:** [mime.c:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1438) · [mime.c:2272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2272)
 
@@ -3550,6 +3672,8 @@ Source: [mime.c:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_09ee675dbb504652"></a>
 ## `curl_mime_filedata`
+
+NAME curl_mime_filedata()
 
 ### Arguments
 
@@ -3564,14 +3688,6 @@ Source: [mime.c:1437](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * filename )
 ```
 
-NAME curl_mime_filedata()
-
-DESCRIPTION
-
-Set mime part data source from named file.
-
-Set mime part content from named local file.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_mime_filedata`](../net.lm2#L3005):**
@@ -3579,6 +3695,17 @@ Set mime part content from named local file.
 ```lm2
 net\curl\curl_mime_filedata(input_part input_filename)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Set mime part data source from named file.
+
+Set mime part content from named local file.
+
+</details>
 
 **C implementation — source variants:** [mime.c:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1364) · [mime.c:2287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2287)
 
@@ -3589,6 +3716,8 @@ Source: [mime.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_702a710aae35a2f4"></a>
 ## `curl_mime_filename`
+
+NAME curl_mime_filename()
 
 ### Arguments
 
@@ -3602,14 +3731,6 @@ Source: [mime.c:1363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * filename )
 ```
-
-NAME curl_mime_filename()
-
-DESCRIPTION
-
-Set mime part remote filename.
-
-Set mime part remote filename.
 
 **Native result:** `CURLcode`.
 
@@ -3635,6 +3756,17 @@ ReadCurlMimeFilename:
 
 Calling `run` yields a `CURLcode` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Set mime part remote filename.
+
+Set mime part remote filename.
+
+</details>
+
 **C implementation — source variants:** [mime.c:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1320) · [mime.c:2258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2258)
 
 Source: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/mime.c#L1319) · [curl.h:2501](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2501) · [curl.h:2508](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2508)
@@ -3644,6 +3776,8 @@ Source: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_b481787d032f339a"></a>
 ## `curl_mime_free`
+
+NAME curl_mime_free()
 
 ### Arguments
 
@@ -3655,14 +3789,6 @@ Source: [mime.c:1319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN void curl_mime_free ( curl_mime * mime )
 ```
 
-NAME curl_mime_free()
-
-DESCRIPTION
-
-release a mime handle and its substructures.
-
-Non-recursively delete a mime handle and its parts.
-
 **Native result:** `void`.
 
 **Call shape [`curl_mime_free`](../net.lm2#L3359):**
@@ -3670,6 +3796,17 @@ Non-recursively delete a mime handle and its parts.
 ```lm2
 net\curl\curl_mime_free(input_mime)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+release a mime handle and its substructures.
+
+Non-recursively delete a mime handle and its parts.
+
+</details>
 
 **C implementation — source variants:** [mime.c:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1094) · [mime.c:2240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2240)
 
@@ -3680,6 +3817,8 @@ Source: [mime.c:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_830f31febd312f8f"></a>
 ## `curl_mime_headers`
+
+NAME curl_mime_headers()
 
 ### Arguments
 
@@ -3695,14 +3834,6 @@ Source: [mime.c:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slist * headers , int take_ownership )
 ```
 
-NAME curl_mime_headers()
-
-DESCRIPTION
-
-Set mime part headers.
-
-Set mime part headers.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_mime_headers`](../net.lm2#L3100):**
@@ -3710,6 +3841,17 @@ Set mime part headers.
 ```lm2
 net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Set mime part headers.
+
+Set mime part headers.
+
+</details>
 
 **C implementation — source variants:** [mime.c:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1461) · [mime.c:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2316)
 
@@ -3720,6 +3862,8 @@ Source: [mime.c:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_3632f1ce8af6a479"></a>
 ## `curl_mime_init`
+
+NAME curl_mime_init()
 
 ### Arguments
 
@@ -3733,7 +3877,16 @@ Source: [mime.c:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
 ```
 
-NAME curl_mime_init()
+**Native result:** `curl_mime *`.
+
+**Call shape [`curl_mime_init`](../net.lm2#L3265):**
+
+```lm2
+net\curl\curl_mime_init(input_easy)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -3742,13 +3895,7 @@ target handle.
 
 Mime not compiled in: define stubs for externally-referenced functions.
 
-**Native result:** `curl_mime *`.
-
-**Call shape [`curl_mime_init`](../net.lm2#L3265):**
-
-```lm2
-net\curl\curl_mime_init(input_easy)
-```
+</details>
 
 **C implementation — source variants:** [mime.c:1246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1246) · [mime.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2234)
 
@@ -3759,6 +3906,8 @@ Source: [mime.c:2233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_e64a5792f2125256"></a>
 ## `curl_mime_name`
+
+NAME curl_mime_name()
 
 ### Arguments
 
@@ -3773,14 +3922,6 @@ Source: [mime.c:2233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
 ```
 
-NAME curl_mime_name()
-
-DESCRIPTION
-
-Set mime/form part name.
-
-Set mime part name.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_mime_name`](../net.lm2#L3036):**
@@ -3788,6 +3929,17 @@ Set mime part name.
 ```lm2
 net\curl\curl_mime_name(input_part input_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Set mime/form part name.
+
+Set mime part name.
+
+</details>
 
 **C implementation — source variants:** [mime.c:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1303) · [mime.c:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2251)
 
@@ -3798,6 +3950,8 @@ Source: [mime.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_af47510b16345f1c"></a>
 ## `curl_mime_subparts`
+
+NAME curl_mime_subparts()
 
 ### Arguments
 
@@ -3812,12 +3966,6 @@ Source: [mime.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * subparts )
 ```
 
-NAME curl_mime_subparts()
-
-DESCRIPTION
-
-Set mime part data source from subparts.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_mime_subparts`](../net.lm2#L3085):**
@@ -3825,6 +3973,15 @@ Set mime part data source from subparts.
 ```lm2
 net\curl\curl_mime_subparts(input_part input_subparts)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Set mime part data source from subparts.
+
+</details>
 
 **C implementation — source variants:** [mime.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1553) · [mime.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2309)
 
@@ -3835,6 +3992,8 @@ Source: [curl.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_09eb18e37e6575a5"></a>
 ## `curl_mime_type`
+
+NAME curl_mime_type()
 
 ### Arguments
 
@@ -3849,14 +4008,6 @@ Source: [curl.h:2564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimetype )
 ```
 
-NAME curl_mime_type()
-
-DESCRIPTION
-
-Set mime part type.
-
-Set mime part type.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_mime_type`](../net.lm2#L3024):**
@@ -3864,6 +4015,17 @@ Set mime part type.
 ```lm2
 net\curl\curl_mime_type(input_part input_mimetype)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Set mime part type.
+
+Set mime part type.
+
+</details>
 
 **C implementation — source variants:** [mime.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-1412) · [mime.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=en#line-2265)
 
@@ -3965,6 +4127,8 @@ Source: [mprintf.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_6221abd410beecac"></a>
 ## `curl_multi_add_handle`
 
+Name: curl_multi_add_handle()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3977,10 +4141,6 @@ Source: [mprintf.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 CURL_EXTERN CURLMcode curl_multi_add_handle ( CURLM * m , CURL * curl )
 ```
-
-Name: curl_multi_add_handle()
-
-Desc:    add a standard curl handle to the multi stack
 
 **Result:** CURLMcode type, general multi error code.
 
@@ -4010,6 +4170,13 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 net\curl\curl_multi_add_handle(input_m input_curl)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    add a standard curl handle to the multi stack
+
+</details>
+
 **C implementation:** [multi.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-573)
 
 Source: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L128) · [multi.h:135](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L135) · [multi-single.c:59](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L59)
@@ -4019,6 +4186,8 @@ Source: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_cb05bf14aa944f2f"></a>
 ## `curl_multi_assign`
+
+Name: curl_multi_assign()
 
 ### Arguments
 
@@ -4034,12 +4203,6 @@ Source: [multi.h:128](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , void * sockp )
 ```
 
-Name: curl_multi_assign()
-
-Desc:    This function sets an association in the multi handle between the
-given socket and a private pointer of the application. This is
-(only) useful for curl_multi_socket uses.
-
 **Result:** CURLM error code.
 
 **Call shape [`curl_multi_assign`](../net.lm2#L2524):**
@@ -4047,6 +4210,15 @@ given socket and a private pointer of the application. This is
 ```lm2
 net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    This function sets an association in the multi handle between the
+given socket and a private pointer of the application. This is
+(only) useful for curl_multi_socket uses.
+
+</details>
 
 **C implementation:** [multi.c:3835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3835)
 
@@ -4057,6 +4229,8 @@ Source: [multi.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_2b628589caaae459"></a>
 ## `curl_multi_cleanup`
+
+Name: curl_multi_cleanup()
 
 ### Arguments
 
@@ -4069,13 +4243,6 @@ Source: [multi.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN CURLMcode curl_multi_cleanup ( CURLM * m )
 ```
-
-Name: curl_multi_cleanup()
-
-Desc:    Cleans up and removes a whole multi stack. It does not free or
-touch any individual easy handles in any way. We need to define
-in what state those handles are going to be if this function is
-called in the middle of a transfer.
 
 **Result:** CURLMcode type, general multi error code.
 
@@ -4105,6 +4272,16 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 net\curl\curl_multi_cleanup(input_m)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    Cleans up and removes a whole multi stack. It does not free or
+touch any individual easy handles in any way. We need to define
+in what state those handles are going to be if this function is
+called in the middle of a transfer.
+
+</details>
+
 **C implementation:** [multi.c:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-2984)
 
 Source: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L219) · [multi.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L229) · [multi-single.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L78)
@@ -4114,6 +4291,8 @@ Source: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_6894d80b99b9bf51"></a>
 ## `curl_multi_fdset`
+
+Name: curl_multi_fdset()
 
 ### Arguments
 
@@ -4131,12 +4310,6 @@ Source: [multi.h:219](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_set * write_fd_set , fd_set * exc_fd_set , int * max_fd )
 ```
 
-Name: curl_multi_fdset()
-
-Desc:    Ask curl for its fd_set sets. The app can use these to select() or
-poll() on. We want curl_multi_perform() called as soon as one of
-them are ready.
-
 **Result:** CURLMcode type, general multi error code.
 
 **Call shape [`curl_multi_fdset`](../net.lm2#L2566):**
@@ -4144,6 +4317,15 @@ them are ready.
 ```lm2
 net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    Ask curl for its fd_set sets. The app can use these to select() or
+poll() on. We want curl_multi_perform() called as soon as one of
+them are ready.
+
+</details>
 
 **C implementation:** [multi.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1240)
 
@@ -4154,6 +4336,8 @@ Source: [multi.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_8a04cab82b5f6cf5"></a>
 ## `curl_multi_get_handles`
+
+Name: curl_multi_get_handles()
 
 ### Arguments
 
@@ -4166,13 +4350,6 @@ Source: [multi.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
 ```
-
-Name: curl_multi_get_handles()
-
-Desc:    Returns an allocated array holding all handles currently added to
-the multi handle. Marks the final entry with a NULL pointer. If
-there is no easy handle added to the multi handle, this function
-returns an array with the first entry as a NULL pointer.
 
 **Result:** NULL on failure, otherwise a CURL **array pointer
 
@@ -4194,6 +4371,16 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    Returns an allocated array holding all handles currently added to
+the multi handle. Marks the final entry with a NULL pointer. If
+there is no easy handle added to the multi handle, this function
+returns an array with the first entry as a NULL pointer.
+
+</details>
+
 **C implementation:** [multi.c:3916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3916)
 
 Source: [multi.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L453) · [multi.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L463)
@@ -4203,6 +4390,8 @@ Source: [multi.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_76cacf19caab702f"></a>
 ## `curl_multi_get_offt`
+
+Name: curl_multi_get_offt()
 
 ### Arguments
 
@@ -4218,10 +4407,6 @@ Source: [multi.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , curl_off_t * pvalue )
 ```
 
-Name: curl_multi_get_offt()
-
-Desc:    Retrieves a numeric value for the `CURLMINFO_*` enums.
-
 **Result:** CULRM_OK or error when value could not be obtained.
 
 **Call shape [`curl_multi_get_offt`](../net.lm2#L2492):**
@@ -4229,6 +4414,13 @@ Desc:    Retrieves a numeric value for the `CURLMINFO_*` enums.
 ```lm2
 net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    Retrieves a numeric value for the `CURLMINFO_*` enums.
+
+</details>
 
 **C implementation:** [multi.c:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3946)
 
@@ -4239,6 +4431,8 @@ Source: [multi.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_4f4cb555673f7a53"></a>
 ## `curl_multi_info_read`
+
+Name: curl_multi_info_read()
 
 ### Arguments
 
@@ -4253,7 +4447,19 @@ Source: [multi.h:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLMsg * curl_multi_info_read ( CURLM * m , int * msgs_in_queue )
 ```
 
-Name: curl_multi_info_read()
+**Result:** A pointer to a filled-in struct, or NULL if it failed or ran out
+of structs. It also writes the number of messages left in the
+queue (after this read) in the integer the second argument points
+to.
+
+**Call shape [`curl_multi_info_read`](../net.lm2#L2581):**
+
+```lm2
+net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Desc:    Ask the multi handle if there is any messages/informationals from
 the individual transfers. Messages include informationals such as
@@ -4280,16 +4486,7 @@ curl_multi_info_read()
 This function is the primary way for a multi/multi_socket application to
 figure out if a transfer has ended.
 
-**Result:** A pointer to a filled-in struct, or NULL if it failed or ran out
-of structs. It also writes the number of messages left in the
-queue (after this read) in the integer the second argument points
-to.
-
-**Call shape [`curl_multi_info_read`](../net.lm2#L2581):**
-
-```lm2
-net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
-```
+</details>
 
 **C implementation:** [multi.c:3094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3094)
 
@@ -4301,6 +4498,8 @@ Source: [multi.c:3087](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_75f95689eb694736"></a>
 ## `curl_multi_init`
 
+Name: curl_multi_init()
+
 ### Arguments
 
 No arguments.
@@ -4310,10 +4509,6 @@ No arguments.
 ```c
 CURL_EXTERN CURLM * curl_multi_init ( void )
 ```
-
-Name: curl_multi_init()
-
-Desc:    initialize multi-style curl usage
 
 **Result:** a new CURLM handle to use in all 'curl_multi' functions.
 
@@ -4342,6 +4537,13 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 ```lm2
 net\curl\curl_multi_init()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    initialize multi-style curl usage
+
+</details>
 
 **C implementation:** [multi.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-377)
 
@@ -4415,6 +4617,8 @@ Source: [multi.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_eaefb387b512de84"></a>
 ## `curl_multi_perform`
 
+Name: curl_multi_perform()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4427,16 +4631,6 @@ Source: [multi.h:554](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN CURLMcode curl_multi_perform ( CURLM * m , int * running_handles )
 ```
-
-Name: curl_multi_perform()
-
-Desc: When the app thinks there is data available for curl it calls this
-function to read/write whatever there is right now. This returns
-as soon as the reads and writes are done. This function does not
-require that there actually is data available for reading or that
-data can be written, it can be called. It returns the number of
-handles that still transfer data in the second argument's
-integer-pointer.
 
 **Result:** CURLMcode type, general multi error code. *NOTE* that this only
 returns errors etc regarding the whole multi stack. There might
@@ -4469,6 +4663,19 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 net\curl\curl_multi_perform(input_m input_running_handles)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc: When the app thinks there is data available for curl it calls this
+function to read/write whatever there is right now. This returns
+as soon as the reads and writes are done. This function does not
+require that there actually is data available for reading or that
+data can be written, it can be called. It returns the number of
+handles that still transfer data in the second argument's
+integer-pointer.
+
+</details>
+
 **C implementation:** [multi.c:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-2972)
 
 Source: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L200) · [multi.h:216](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L216) · [multi-single.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L62)
@@ -4478,6 +4685,8 @@ Source: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_d0627e579b718477"></a>
 ## `curl_multi_poll`
+
+Name: curl_multi_poll()
 
 ### Arguments
 
@@ -4494,11 +4703,6 @@ Source: [multi.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN CURLMcode curl_multi_poll ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
 ```
-
-Name: curl_multi_poll()
-
-Desc:     Poll on all fds within a CURLM set as well as any
-additional fds passed to the function.
 
 **Result:** CURLMcode type, general multi error code.
 
@@ -4528,6 +4732,14 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:     Poll on all fds within a CURLM set as well as any
+additional fds passed to the function.
+
+</details>
+
 **C implementation:** [multi.c:1660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1660)
 
 Source: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L177) · [multi.h:185](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L185) · [multi-single.c:66](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L66)
@@ -4537,6 +4749,8 @@ Source: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_834406933edd29b2"></a>
 ## `curl_multi_remove_handle`
+
+Name: curl_multi_remove_handle()
 
 ### Arguments
 
@@ -4550,10 +4764,6 @@ Source: [multi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN CURLMcode curl_multi_remove_handle ( CURLM * m , CURL * curl )
 ```
-
-Name: curl_multi_remove_handle()
-
-Desc:    removes a curl handle from the multi stack again
 
 **Result:** CURLMcode type, general multi error code.
 
@@ -4583,6 +4793,13 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 net\curl\curl_multi_remove_handle(input_m input_curl)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    removes a curl handle from the multi stack again
+
+</details>
+
 **C implementation:** [multi.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-884)
 
 Source: [multi.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L138) · [multi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/multi.h#L145) · [multi-single.c:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/multi-single.c#L76)
@@ -4592,6 +4809,8 @@ Source: [multi.h:138](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_e68ae901e3f85f95"></a>
 ## `curl_multi_setopt`
+
+Name: curl_multi_setopt()
 
 ### Arguments
 
@@ -4609,13 +4828,16 @@ The variable part of the C call is one `[]lmx` array argument. [C binding](../..
 CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
 ```
 
-Name: curl_multi_setopt()
-
-Desc:    Sets options for the multi handle.
-
 **Result:** CURLM error code.
 
 **Call form `curl_multi_setopt`:** variadic arguments require a finite typed specialization
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    Sets options for the multi handle.
+
+</details>
 
 **C implementation:** [multi.c:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3330)
 
@@ -4956,6 +5178,8 @@ A zero result confirms registration. When libcurl supplies an interval of −1, 
 <a id="method-capi_dcd9e803d8780000"></a>
 ## `curl_multi_socket`
 
+we define curl_multi_socket() in the public multi.h header
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4967,8 +5191,6 @@ A zero result confirms registration. When libcurl supplies an interval of −1, 
 ```c
 CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" ) curl_multi_socket ( CURLM * m , curl_socket_t s , int * running_handles )
 ```
-
-we define curl_multi_socket() in the public multi.h header
 
 **Native result:** `CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action()" )`.
 
@@ -5042,6 +5264,8 @@ Source: [multi.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_27f1032fcae3c447"></a>
 ## `curl_multi_strerror`
 
+Name: curl_multi_strerror()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5054,12 +5278,6 @@ Source: [multi.h:325](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
 ```
 
-Name: curl_multi_strerror()
-
-Desc:    The curl_multi_strerror function may be used to turn a CURLMcode
-value into the equivalent human readable error string. This is
-useful for printing meaningful error messages.
-
 **Result:** A pointer to a null-terminated error message.
 
 **Call shape [`curl_multi_strerror`](../net.lm2#L1881):**
@@ -5067,6 +5285,15 @@ useful for printing meaningful error messages.
 ```lm2
 net\curl\curl_multi_strerror(input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    The curl_multi_strerror function may be used to turn a CURLMcode
+value into the equivalent human readable error string. This is
+useful for printing meaningful error messages.
+
+</details>
 
 **C implementation:** [strerror.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-326)
 
@@ -5077,6 +5304,8 @@ Source: [multi.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_5ce1f93c1fee37d8"></a>
 ## `curl_multi_timeout`
+
+Name: curl_multi_timeout()
 
 ### Arguments
 
@@ -5091,12 +5320,6 @@ Source: [multi.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
 ```
 
-Name: curl_multi_timeout()
-
-Desc:    Returns the maximum number of milliseconds the app is allowed to
-wait before curl_multi_socket() or curl_multi_perform() must be
-called (to allow libcurl's timed events to take place).
-
 **Result:** CURLM error code.
 
 **Call shape [`curl_multi_timeout`](../net.lm2#L2609):**
@@ -5104,6 +5327,15 @@ called (to allow libcurl's timed events to take place).
 ```lm2
 net\curl\curl_multi_timeout(input_m input_timeout_ms)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    Returns the maximum number of milliseconds the app is allowed to
+wait before curl_multi_socket() or curl_multi_perform() must be
+called (to allow libcurl's timed events to take place).
+
+</details>
 
 **C implementation:** [multi.c:3562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3562)
 
@@ -5114,6 +5346,8 @@ Source: [multi.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_ba9e42482d3e61cd"></a>
 ## `curl_multi_wait`
+
+Name: curl_multi_wait()
 
 ### Arguments
 
@@ -5131,11 +5365,6 @@ Source: [multi.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds [ ] , unsigned int extra_nfds , int timeout_ms , int * ret )
 ```
 
-Name: curl_multi_wait()
-
-Desc:     Poll on all fds within a CURLM set as well as any
-additional fds passed to the function.
-
 **Result:** CURLMcode type, general multi error code.
 
 **Call shape [`curl_multi_wait`](../net.lm2#L2658):**
@@ -5143,6 +5372,14 @@ additional fds passed to the function.
 ```lm2
 net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:     Poll on all fds within a CURLM set as well as any
+additional fds passed to the function.
+
+</details>
 
 **C implementation:** [multi.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1644)
 
@@ -5153,6 +5390,8 @@ Source: [multi.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_b5834e5ab3ef66e6"></a>
 ## `curl_multi_waitfds`
+
+Name: curl_multi_waitfds()
 
 ### Arguments
 
@@ -5169,12 +5408,6 @@ Source: [multi.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds , unsigned int size , unsigned int * fd_count )
 ```
 
-Name: curl_multi_waitfds()
-
-Desc:    Ask curl for fds for polling. The app can use these to poll on.
-We want curl_multi_perform() called as soon as one of them are
-ready. Passing zero size allows to get a number of fds.
-
 **Result:** CURLMcode type, general multi error code.
 
 **Call shape [`curl_multi_waitfds`](../net.lm2#L2627):**
@@ -5182,6 +5415,15 @@ ready. Passing zero size allows to get a number of fds.
 ```lm2
 net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:    Ask curl for fds for polling. The app can use these to poll on.
+We want curl_multi_perform() called as soon as one of them are
+ready. Passing zero size allows to get a number of fds.
+
+</details>
 
 **C implementation:** [multi.c:1295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1295)
 
@@ -5192,6 +5434,8 @@ Source: [multi.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_469c91b150b07d33"></a>
 ## `curl_multi_wakeup`
+
+Name: curl_multi_wakeup()
 
 ### Arguments
 
@@ -5205,10 +5449,6 @@ Source: [multi.h:522](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
 ```
 
-Name: curl_multi_wakeup()
-
-Desc:     wakes up a sleeping curl_multi_poll call.
-
 **Result:** CURLMcode type, general multi error code.
 
 **Call shape [`curl_multi_wakeup`](../net.lm2#L3284):**
@@ -5216,6 +5456,13 @@ Desc:     wakes up a sleeping curl_multi_poll call.
 ```lm2
 net\curl\curl_multi_wakeup(input_m)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Desc:     wakes up a sleeping curl_multi_poll call.
+
+</details>
 
 **C implementation:** [multi.c:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-1676)
 
@@ -5386,6 +5633,8 @@ Source: [mprintf.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_3f88402d7ade763e"></a>
 ## `curl_pushheader_byname`
 
+push header access function. Only to be used from within the push callback
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5398,8 +5647,6 @@ Source: [mprintf.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const char * name )
 ```
-
-push header access function. Only to be used from within the push callback
 
 **Native result:** `char *`.
 
@@ -5550,6 +5797,8 @@ Source: [curl.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_1696662a194137b0"></a>
 ## `curl_share_strerror`
 
+NAME curl_share_strerror()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5561,14 +5810,6 @@ Source: [curl.h:3110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
 ```
-
-NAME curl_share_strerror()
-
-DESCRIPTION
-
-The curl_share_strerror function may be used to turn a CURLSHcode value
-into the equivalent human readable error string. This is useful
-for printing meaningful error messages.
 
 **Native result:** `const char *`.
 
@@ -5590,6 +5831,17 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+The curl_share_strerror function may be used to turn a CURLSHcode value
+into the equivalent human readable error string. This is useful
+for printing meaningful error messages.
+
+</details>
+
 **C implementation:** [strerror.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-385)
 
 Source: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3262) · [curl.h:3271](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3271)
@@ -5599,6 +5851,8 @@ Source: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_77ed6ee7f7815598"></a>
 ## `curl_slist_append`
+
+NAME curl_slist_append()
 
 ### Arguments
 
@@ -5612,19 +5866,6 @@ Source: [curl.h:3262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN struct curl_slist * curl_slist_append ( struct curl_slist * list , const char * data )
 ```
-
-NAME curl_slist_append()
-
-DESCRIPTION
-
-Appends a string to a linked list. If no list exists, it is created first.
-Returns the new list, after appending.
-
-curl_slist_append() appends a string to the linked list. It always returns
-the address of the first record, so that you can use this function as an
-initialization function as well as an append function. If you find this
-bothersome, then create a separate _init function and call it
-appropriately from within the program.
 
 **Native result:** `struct curl_slist *`.
 
@@ -5654,6 +5895,22 @@ Provide a local HTTP server or replace the localhost address in the source. Exam
 net\curl\curl_slist_append(input_list input_data)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Appends a string to a linked list. If no list exists, it is created first.
+Returns the new list, after appending.
+
+curl_slist_append() appends a string to the linked list. It always returns
+the address of the first record, so that you can use this function as an
+initialization function as well as an append function. If you find this
+bothersome, then create a separate _init function and call it
+appropriately from within the program.
+
+</details>
+
 **C implementation:** [slist.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-85)
 
 Source: [slist.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L78) · [curl.h:2870](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2870) · [curl.h:2878](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2878) · [httpcustomheader.c:45](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/httpcustomheader.c#L45)
@@ -5664,6 +5921,8 @@ Source: [slist.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_92dbb5fb8e17cde2"></a>
 ## `curl_slist_free_all`
 
+NAME curl_slist_free_all()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5673,14 +5932,6 @@ Source: [slist.c:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 CURL_EXTERN void curl_slist_free_all ( struct curl_slist * list )
 ```
-
-NAME curl_slist_free_all()
-
-DESCRIPTION
-
-free a previously built curl_slist.
-
-be nice and clean up resources
 
 **Native result:** `void`.
 
@@ -5707,6 +5958,17 @@ Provide a local HTTP server or replace the localhost address in the source. Exam
 net\curl\curl_slist_free_all(input_list)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+free a previously built curl_slist.
+
+be nice and clean up resources
+
+</details>
+
 **C implementation:** [slist.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=en#line-124)
 
 Source: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/lib/slist.c#L123) · [curl.h:2881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2881) · [curl.h:2888](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L2888) · [httpcustomheader.c:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/curl/docs/examples/httpcustomheader.c#L73)
@@ -5716,6 +5978,8 @@ Source: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_24a6fc47304e058f"></a>
 ## `curl_strequal`
+
+curl_strequal() and curl_strnequal() are subject for removal in a future release
 
 ### Arguments
 
@@ -5730,10 +5994,6 @@ Source: [slist.c:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
 ```
 
-curl_strequal() and curl_strnequal() are subject for removal in a future release
-
---- public function ---
-
 **Native result:** `int`.
 
 **Call shape [`curl_strequal`](../net.lm2#L2119):**
@@ -5741,6 +6001,13 @@ curl_strequal() and curl_strnequal() are subject for removal in a future release
 ```lm2
 net\curl\curl_strequal(input_s1 input_s2)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+--- public function ---
+
+</details>
 
 **C implementation:** [strequal.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-76)
 
@@ -5751,6 +6018,8 @@ Source: [strequal.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_fbbdc53a0aa06eeb"></a>
 ## `curl_strnequal`
+
+--- public function ---
 
 ### Arguments
 
@@ -5765,8 +6034,6 @@ Source: [strequal.c:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
 ```
-
---- public function ---
 
 **Native result:** `int`.
 
@@ -5786,6 +6053,8 @@ Source: [strequal.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 <a id="method-capi_9c8f34182d0750e1"></a>
 ## `curl_unescape`
 
+the previous version
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5799,10 +6068,6 @@ Source: [strequal.c:86](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 CURL_EXTERN char * curl_unescape ( const char * string , int length )
 ```
 
-the previous version
-
-for ABI-compatibility with previous versions
-
 **Native result:** `char *`.
 
 **Call shape [`curl_unescape`](../net.lm2#L2388):**
@@ -5810,6 +6075,13 @@ for ABI-compatibility with previous versions
 ```lm2
 net\curl\curl_unescape(input_string input_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+for ABI-compatibility with previous versions
+
+</details>
 
 **C implementation:** [escape.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=en#line-42)
 
@@ -5821,6 +6093,8 @@ Source: [escape.c:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 <a id="method-capi_c6d8a63c6aafabe5"></a>
 ## `curl_url`
 
+curl_url() creates a new CURLU handle and returns a pointer to it. Must be freed with curl_url_cleanup().
+
 ### Arguments
 
 No arguments.
@@ -5830,8 +6104,6 @@ No arguments.
 ```c
 CURL_EXTERN CURLU * curl_url ( void )
 ```
-
-curl_url() creates a new CURLU handle and returns a pointer to it. Must be freed with curl_url_cleanup().
 
 **Native result:** `CURLU *`.
 
@@ -5871,6 +6143,8 @@ Source: [urlapi.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_4c6a748e9b425ef1"></a>
 ## `curl_url_cleanup`
 
+curl_url_cleanup() frees the CURLU handle and related resources used for the URL parsing. It does not free strings previously returned with the URL API.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5880,8 +6154,6 @@ Source: [urlapi.h:110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 CURL_EXTERN void curl_url_cleanup ( CURLU * u )
 ```
-
-curl_url_cleanup() frees the CURLU handle and related resources used for the URL parsing. It does not free strings previously returned with the URL API.
 
 **Native result:** `void`.
 
@@ -5918,6 +6190,8 @@ Source: [urlapi.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_d77164632747734a"></a>
 ## `curl_url_dup`
 
+curl_url_dup() duplicates a CURLU handle and returns a new copy. The new handle must also be freed with curl_url_cleanup().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5929,8 +6203,6 @@ Source: [urlapi.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
 ```
-
-curl_url_dup() duplicates a CURLU handle and returns a new copy. The new handle must also be freed with curl_url_cleanup().
 
 **Native result:** `CURLU *`.
 
@@ -5950,6 +6222,8 @@ Source: [urlapi.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_9361f87c1683fde4"></a>
 ## `curl_url_get`
 
+curl_url_get() extracts a specific part of the URL from a CURLU handle. Returns error code. The returned pointer MUST be freed with curl_free() afterwards.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5964,8 +6238,6 @@ Source: [urlapi.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * * part , unsigned int flags )
 ```
-
-curl_url_get() extracts a specific part of the URL from a CURLU handle. Returns error code. The returned pointer MUST be freed with curl_free() afterwards.
 
 **Native result:** `CURLUcode`.
 
@@ -5985,6 +6257,8 @@ Source: [urlapi.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_f5e5d0ca05df4fe6"></a>
 ## `curl_url_set`
 
+curl_url_set() sets a specific part of the URL in a CURLU handle. Returns error code. The passed in string is copied. Passing a NULL instead of a part string, clears that part.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5999,8 +6273,6 @@ Source: [urlapi.h:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 CURL_EXTERN CURLUcode curl_url_set ( CURLU * u , CURLUPart what , const char * part , unsigned int flags )
 ```
-
-curl_url_set() sets a specific part of the URL in a CURLU handle. Returns error code. The passed in string is copied. Passing a NULL instead of a part string, clears that part.
 
 **Native result:** `CURLUcode`.
 
@@ -6040,6 +6312,8 @@ Source: [urlapi.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_f8fddac1b197a527"></a>
 ## `curl_url_strerror`
 
+curl_url_strerror() turns a CURLUcode value into the equivalent human readable error string. This is useful for printing meaningful error messages.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6051,8 +6325,6 @@ Source: [urlapi.h:137](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 ```c
 CURL_EXTERN const char * curl_url_strerror ( CURLUcode error )
 ```
-
-curl_url_strerror() turns a CURLUcode value into the equivalent human readable error string. This is useful for printing meaningful error messages.
 
 **Native result:** `const char *`.
 
@@ -6092,6 +6364,8 @@ Source: [urlapi.h:145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3a
 <a id="method-capi_73b66e32017748d9"></a>
 ## `curl_version`
 
+NAME curl_version()
+
 ### Arguments
 
 No arguments.
@@ -6102,7 +6376,16 @@ No arguments.
 CURL_EXTERN char * curl_version ( void )
 ```
 
-NAME curl_version()
+**Native result:** `char *`.
+
+**Call shape [`curl_version`](../net.lm2#L3185):**
+
+```lm2
+net\curl\curl_version()
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 DESCRIPTION
 
@@ -6114,13 +6397,7 @@ It is implemented to work multi-threaded by making sure repeated invokes
 generate the exact same string and never write any temporary data like
 zeros in the data.
 
-**Native result:** `char *`.
-
-**Call shape [`curl_version`](../net.lm2#L3185):**
-
-```lm2
-net\curl\curl_version()
-```
+</details>
 
 **C implementation:** [version.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-140)
 
@@ -6131,6 +6408,8 @@ Source: [version.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 
 <a id="method-capi_8de366afb6fc7876"></a>
 ## `curl_version_info`
+
+NAME curl_version_info()
 
 ### Arguments
 
@@ -6143,13 +6422,6 @@ Source: [version.c:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3
 ```c
 CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
 ```
-
-NAME curl_version_info()
-
-DESCRIPTION
-
-This function returns a pointer to a static copy of the version info
-struct. See above.
 
 **Native result:** `curl_version_info_data *`.
 
@@ -6171,6 +6443,16 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+This function returns a pointer to a static copy of the version info
+struct. See above.
+
+</details>
+
 **C implementation:** [version.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=en#line-574)
 
 Source: [curl.h:3241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3241) · [curl.h:3249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/curl/include/curl/curl.h#L3249)
@@ -6180,6 +6462,8 @@ Source: [curl.h:3241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 
 <a id="method-capi_c968663621a573d8"></a>
 ## `curl_ws_meta`
+
+bits for the CURLOPT_WS_OPTIONS bitmask:
 
 ### Arguments
 
@@ -6192,8 +6476,6 @@ Source: [curl.h:3241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3ab
 ```c
 CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
 ```
-
-bits for the CURLOPT_WS_OPTIONS bitmask:
 
 **Native result:** `const struct curl_ws_frame *`.
 
@@ -6225,6 +6507,8 @@ Source: [websockets.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_7269e28ba48a2bf5"></a>
 ## `curl_ws_recv`
 
+NAME curl_ws_recv()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6241,13 +6525,6 @@ Source: [websockets.h:88](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen , size_t * recv , const struct curl_ws_frame * * metap )
 ```
 
-NAME curl_ws_recv()
-
-DESCRIPTION
-
-Receives data from the websocket connection. Use after successful
-curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_ws_recv`](../net.lm2#L2855):**
@@ -6255,6 +6532,16 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 ```lm2
 net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Receives data from the websocket connection. Use after successful
+curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
+
+</details>
 
 **C implementation — source variants:** [ws.c:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1596) · [ws.c:2034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2034)
 
@@ -6265,6 +6552,8 @@ Source: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_bf206ba5de51853b"></a>
 ## `curl_ws_send`
+
+NAME curl_ws_send()
 
 ### Arguments
 
@@ -6283,13 +6572,6 @@ Source: [websockets.h:47](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size_t buflen , size_t * sent , curl_off_t fragsize , unsigned int flags )
 ```
 
-NAME curl_ws_send()
-
-DESCRIPTION
-
-Sends data over the websocket connection. Use after successful
-curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_ws_send`](../net.lm2#L2806):**
@@ -6297,6 +6579,16 @@ curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
 ```lm2
 net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Sends data over the websocket connection. Use after successful
+curl_easy_perform() with CURLOPT_CONNECT_ONLY option.
+
+</details>
 
 **C implementation — source variants:** [ws.c:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1855) · [ws.c:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2046)
 
@@ -6307,6 +6599,8 @@ Source: [websockets.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 
 <a id="method-capi_9583a41df0c18242"></a>
 ## `curl_ws_start_frame`
+
+NAME curl_ws_start_frame()
 
 ### Arguments
 
@@ -6322,14 +6616,6 @@ Source: [websockets.h:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , curl_off_t frame_len )
 ```
 
-NAME curl_ws_start_frame()
-
-DESCRIPTION
-
-Buffers a websocket frame header with the given flags and length.
-Errors when a previous frame is not complete, e.g. not all its
-payload has been added.
-
 **Native result:** `CURLcode`.
 
 **Call shape [`curl_ws_start_frame`](../net.lm2#L2885):**
@@ -6337,6 +6623,17 @@ payload has been added.
 ```lm2
 net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+DESCRIPTION
+
+Buffers a websocket frame header with the given flags and length.
+Errors when a previous frame is not complete, e.g. not all its
+payload has been added.
+
+</details>
 
 **C implementation — source variants:** [ws.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-1963) · [ws.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fws.c&lang=en#line-2066)
 

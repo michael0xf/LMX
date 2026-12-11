@@ -4226,6 +4226,14 @@ PositiveAngle:
   astro\erfa\eraVersion()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  config.h определяет макросы информации о версии; он автоматически генерируется в процессе сборки autotools.
+  без него макросы придется определять явно при вызове compiler.
+
+  </details>
+
   **Реализация C:** [erfaversion.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=ru#line-20)
 
   Источник: [erfaversion.c:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaversion.c#L9) · [erfaextra.h:29](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/erfa/src/erfaextra.h#L29)

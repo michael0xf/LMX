@@ -44,6 +44,15 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\apr\socket_accept(input_new_sock input_sock input_connection_pool)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The pool will be used by various functions that operate on the
+  socket. The caller must ensure that it is not used by other threads
+  at the same time.
+
+  </details>
+
   **C implementation — source variants:** [os2/sockets.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-162) · [unix/sockets.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-247) · [win32/sockets.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-253)
 
   Source: [apr_network_io.h:364](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L364) · [apr_network_io.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L375)
@@ -134,6 +143,15 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The pool will be used by various functions that operate on the
+  socket. The caller must ensure that it is not used by other threads
+  at the same time.
+
+  </details>
+
   **C implementation — source variants:** [os2/sockets.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-82) · [unix/sockets.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-116) · [win32/sockets.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-93)
 
   Source: [apr_network_io.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L306) · [apr_network_io.h:317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L317)
@@ -170,6 +188,13 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\apr\socket_shutdown(input_thesocket input_how)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: apr_shutdown_how_e
+
+  </details>
+
   **C implementation — source variants:** [os2/sockets.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-119) · [unix/sockets.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-205) · [win32/sockets.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-176)
 
   Source: [apr_network_io.h:322](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L322) · [apr_network_io.h:335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L335)
@@ -187,6 +212,23 @@ Creation, address binding and connect or listen prepare a connection for communi
   ```lm2
   net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  It's recommended to setup a web service specifically for allowing players to authenticate
+  themselves (login). Once authenticated, the webservice can call this function and hand
+  the connect token to the client. The client can then read the public section of the
+  connect token and see the `address_list` of servers to try and connect to. The client then
+  sends the connect token to one of these servers to start the connection handshake. If the
+  handshake completes successfully, the client will connect to the server.
+
+  The connect token is protected by an AEAD primitive (https://en.wikipedia.org/wiki/Authenticated_encryption),
+  which means the token cannot be modified or forged as long as the `shared_secret_key` is
+  not leaked. In the event your secret key is accidentally leaked, you can always roll a
+  new one and distribute it to your webservice and game servers.
+
+  </details>
 
   **Implementation in header:** [cute_net.h:5570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-5570)
 
@@ -725,6 +767,13 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\lwip\raw_bind(input_pcb input_ipaddr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: raw_disconnect()
+
+  </details>
+
   **C implementation:** [raw.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-221)
 
   Source: [raw.c:205](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/raw.c#L205) · [raw.h:107](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/raw.h#L107)
@@ -742,6 +791,13 @@ Creation, address binding and connect or listen prepare a connection for communi
   ```lm2
   net\lwip\raw_connect(input_pcb input_ipaddr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: raw_disconnect() and raw_sendto()
+
+  </details>
 
   **C implementation:** [raw.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-278)
 
@@ -777,6 +833,13 @@ Creation, address binding and connect or listen prepare a connection for communi
   net\lwip\raw_new(input_proto)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: raw_remove()
+
+  </details>
+
   **C implementation:** [raw.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-596)
 
   Source: [raw.c:584](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/raw.c#L584) · [raw.h:102](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/raw.h#L102)
@@ -792,6 +855,13 @@ Creation, address binding and connect or listen prepare a connection for communi
   ```lm2
   net\lwip\raw_remove(input_pcb)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: raw_new()
+
+  </details>
 
   **C implementation:** [raw.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-562)
 
@@ -1706,6 +1776,21 @@ Operations transfer the next chunk or report received data; interpret the result
   net\apr\socket_recv(input_sock input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions acts like a blocking read by default.  To change
+  this behavior, use apr_socket_timeout_set() or the APR_SO_NONBLOCK
+  socket option.
+  The number of bytes actually received is stored in argument 3.
+
+  It is possible for both bytes to be received and an APR_EOF or
+  other error to be returned.
+
+  APR_EINTR is never returned.
+
+  </details>
+
   **C implementation — source variants:** [beos/sendrecv.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=en#line-94) · [os2/sendrecv.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv.c&lang=en#line-68) · [unix/sendrecv.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-70) · [win32/sendrecv.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=en#line-68)
 
   Source: [apr_network_io.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L650) · [apr_network_io.h:669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L669)
@@ -1742,6 +1827,21 @@ Operations transfer the next chunk or report received data; interpret the result
   net\apr\socket_send(input_sock input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions acts like a blocking write by default.  To change
+  this behavior, use apr_socket_timeout_set() or the APR_SO_NONBLOCK
+  socket option.
+
+  It is possible for both bytes to be sent and an error to be returned.
+
+  APR_EINTR is never returned.
+
+  osreldate.h is only needed on FreeBSD for sendfile detection
+
+  </details>
+
   **C implementation — source variants:** [beos/sendrecv.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=en#line-60) · [os2/sendrecv.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv.c&lang=en#line-24) · [unix/sendrecv.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-30) · [win32/sendrecv.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=en#line-39)
 
   Source: [sendrecv.c:25](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/network_io/unix/sendrecv.c#L25) · [apr_network_io.h:549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L549)
@@ -1760,7 +1860,18 @@ Operations transfer the next chunk or report received data; interpret the result
   net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
   ```
 
-  **C implementation — source variants:** [unix/sendrecv.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-257) · [unix/sendrecv.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-413) · [unix/sendrecv.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-531) · [unix/sendrecv.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-667) · [unix/sendrecv.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-815) · [unix/sendrecv.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-977) · [win32/sendrecv.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=en#line-241)
+  <details>
+  <summary>C implementation — source variants (7)</summary>
+
+  - [unix/sendrecv.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-257)
+  - [unix/sendrecv.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-413)
+  - [unix/sendrecv.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-531)
+  - [unix/sendrecv.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-667)
+  - [unix/sendrecv.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-815)
+  - [unix/sendrecv.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-977)
+  - [win32/sendrecv.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=en#line-241)
+
+  </details>
 
   Source: [apr_network_io.h:623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L623) · [apr_network_io.h:641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L641)
 
@@ -1793,6 +1904,20 @@ Operations transfer the next chunk or report received data; interpret the result
   ```lm2
   net\apr\socket_sendv(input_sock input_vec input_nvec input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This functions acts like a blocking write by default.  To change
+  this behavior, use apr_socket_timeout_set() or the APR_SO_NONBLOCK
+  socket option.
+  The number of bytes actually sent is stored in argument 4.
+
+  It is possible for both bytes to be sent and an error to be returned.
+
+  APR_EINTR is never returned.
+
+  </details>
 
   **C implementation — source variants:** [beos/sendrecv.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=en#line-127) · [os2/sendrecv.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv.c&lang=en#line-108) · [unix/sendrecv.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-194) · [win32/sendrecv.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=en#line-97)
 
@@ -2248,6 +2373,14 @@ Operations transfer the next chunk or report received data; interpret the result
   net\lwip\sio_read(input_fd input_data input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function will block until data can be received. The blocking
+  can be cancelled by calling sio_read_abort().
+
+  </details>
+
   **C implementation — source variants:** [netif/sio.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-314) · [win32/sio.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-239)
 
   Source: [sio.h:88](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L88) · [sio.h:99](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L99)
@@ -2299,6 +2432,13 @@ Operations transfer the next chunk or report received data; interpret the result
 
   Calling `run` yields a `u8_t` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function will block until a character is received.
+
+  </details>
+
   **C implementation — source variants:** [netif/sio.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-265) · [win32/sio.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-218)
 
   Source: [sio.h:77](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L77) · [sio.h:84](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/sio.h#L84)
@@ -2316,6 +2456,13 @@ Operations transfer the next chunk or report received data; interpret the result
   ```lm2
   net\lwip\sio_send(input_c input_fd)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function will block until the character can be sent.
+
+  </details>
 
   **C implementation — source variants:** [netif/sio.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-232) · [win32/sio.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-203)
 
@@ -2356,6 +2503,13 @@ Operations transfer the next chunk or report received data; interpret the result
   ```lm2
   net\lwip\sio_write(input_fd input_data input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function will block until all data can be sent.
+
+  </details>
 
   **C implementation — source variants:** [netif/sio.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-308) · [win32/sio.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-281)
 

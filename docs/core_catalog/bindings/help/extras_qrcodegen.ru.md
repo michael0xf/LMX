@@ -34,6 +34,8 @@ NumericQr:
 <a id="method-capi_32335b1553244aae"></a>
 ## `qrcodegen_calcSegmentBufferSize`
 
+Возвращает количество byte (uint8_t), необходимое для buffer данных сегмента, содержащего заданное количество символов, в данном режиме.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -46,10 +48,6 @@ NumericQr:
 ```c
 size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numChars )
 ```
-
-Возвращает количество byte (uint8_t), необходимое для buffer данных сегмента, содержащего заданное количество символов, в данном режиме. Примечания: - В случае ошибки возвращает SIZE_MAX, т. е. numChars > INT16_MAX , или внутренний расчет количества необходимых bit превышает INT16_MAX (т. е. 32767). - В противном случае все действительные результаты находятся в диапазоне [0, ceil(INT16_MAX / 8)], i.e. не более 4096. - Пользователь может выделить для buffer больше byte, чем необходимо. - Для байтового режима numChars измеряет количество byte, а не кодовых точек Unicode. - Для В режиме ECI numChars должен быть 0, и возвращается наихудшее количество byte. Фактический сегмент ECI может иметь более короткие данные. Для режимов, отличных от ECI, результат будет точным.
-
-Открытая function — см. комментарий к документации в заголовочном файле.
 
 **Нативный результат:** `size_t`.
 
@@ -79,6 +77,19 @@ size_t qrcodegen_calcSegmentBufferSize ( enum qrcodegen_Mode mode , size_t numCh
 image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает количество byte (uint8_t), необходимое для buffer данных сегмента, содержащего заданное количество символов, в данном режиме.
+
+Примечания: - В случае ошибки возвращает SIZE_MAX, т. е. numChars > INT16_MAX , или внутренний расчет количества необходимых bit превышает INT16_MAX (т. е. 32767). - В противном случае все действительные результаты находятся в диапазоне [0, ceil(INT16_MAX / 8)], i.e. не более 4096. - Пользователь может выделить для buffer больше byte, чем необходимо. - Для байтового режима numChars измеряет количество byte, а не кодовых точек Unicode. - Для В режиме ECI numChars должен быть 0, и возвращается наихудшее количество byte. Фактический сегмент ECI может иметь более короткие данные.
+
+Для режимов, отличных от ECI, результат будет точным.
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
+
 **Реализация C:** [qrcodegen.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-832)
 
 Источник: [qrcodegen.c:831](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L831) · [qrcodegen.h:321](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L321) · [qrcodegen.h:332](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L332) · [qrcodegen-demo.c:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L144) · [qrcodegen.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L332)
@@ -88,6 +99,8 @@ image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 
 <a id="method-capi_65187046eaffcf92"></a>
 ## `qrcodegen_encodeBinary`
+
+Кодирует заданные двоичные данные в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
 ### Аргументы
 
@@ -108,7 +121,16 @@ image\code\qrcodegen\qrcodegen_calcSegmentBufferSize(input_mode input_numChars)
 bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
 ```
 
-Кодирует заданные двоичные данные в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
+**Нативный результат:** `bool`.
+
+**Форма вызова [`qrcodegen_encodeBinary`](../image.lm2#L2068):**
+
+```lm2
+image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Требуется 1 <= minVersion <= maxVersion <= 40.
 
@@ -133,13 +155,7 @@ bool qrcodegen_encodeBinary ( uint8_t dataAndTemp [ ] , size_t dataLen , uint8_t
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Нативный результат:** `bool`.
-
-**Форма вызова [`qrcodegen_encodeBinary`](../image.lm2#L2068):**
-
-```lm2
-image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
-```
+</details>
 
 **Реализация C:** [qrcodegen.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-167)
 
@@ -150,6 +166,8 @@ image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen inpu
 
 <a id="method-capi_d3a76b5635b38a20"></a>
 ## `qrcodegen_encodeSegments`
+
+Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию на данном уровне ECC, возвращается false.
 
 ### Аргументы
 
@@ -166,29 +184,6 @@ image\code\qrcodegen\qrcodegen_encodeBinary(input_dataAndTemp input_dataLen inpu
 ```c
 bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
 ```
-
-Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию на данном уровне ECC, возвращается false.
-
-Для вывода автоматически выбирается наименьшая возможная версия кода QR. Уровень результата ECC может быть выше, чем argument ecl, если это можно сделать без увеличения версии.
-
-Что касается байтовых array, положим len = qrcodegen_BUFFER_LEN_FOR_VERSION(qrcodegen_VERSION_MAX):
--  перед вызовом function:
-— Диапазоны array tempBuffer[0 : len] и qrcode[0 :len] должны разрешать чтение и запись; следовательно, каждый array должен иметь длину не менее len.
-- Два диапазона не должны перекрываться (алиасинг).
-— Исходное состояние обоих диапазонов может быть неинициализировано, поскольку function всегда записывает перед чтением.
-— Сегменты входного array могут содержать сегменты, buffer данных которых перекрываются с tempBuffer.
-- После возврата function:
-— Оба диапазона не гарантируют, какие элементы инициализируются и какие значения сохраняются.
-- tempBuffer не содержит полезных данных и его следует рассматривать как полностью неинициализированный.
-- Любой сегмент, buffer данных которого перекрывается с tempBuffer[0 : len], должен рассматриваться как имеющий недопустимые значения в этом array.
-- В случае успеха qrcode можно передать в qrcodegen_getSize() и qrcodegen_getModule().
-
-Пожалуйста, обратитесь к спецификации кода QR для получения информации о емкости данных для каждой версии, уровне ECC и режиме кодирования текста.
-
-Эта function позволяет пользователю создавать собственную последовательность сегментов, которая переключается между режимами (например, буквенно-цифровым и байтовым) для кодирования текста в меньшем пространстве.
-Это API низкого уровня; API высокого уровня — это qrcodegen_encodeText() и qrcodegen_encodeBinary().
-
-Открытая function — см. комментарий к документации в заголовочном файле.
 
 **Нативный результат:** `bool`.
 
@@ -218,6 +213,32 @@ bool qrcodegen_encodeSegments ( const struct qrcodegen_Segment segs [ ] , size_t
 image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl input_tempBuffer input_qrcode)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Для вывода автоматически выбирается наименьшая возможная версия кода QR. Уровень результата ECC может быть выше, чем argument ecl, если это можно сделать без увеличения версии.
+
+Что касается байтовых array, положим len = qrcodegen_BUFFER_LEN_FOR_VERSION(qrcodegen_VERSION_MAX):
+-  перед вызовом function:
+— Диапазоны array tempBuffer[0 : len] и qrcode[0 :len] должны разрешать чтение и запись; следовательно, каждый array должен иметь длину не менее len.
+- Два диапазона не должны перекрываться (алиасинг).
+— Исходное состояние обоих диапазонов может быть неинициализировано, поскольку function всегда записывает перед чтением.
+— Сегменты входного array могут содержать сегменты, buffer данных которых перекрываются с tempBuffer.
+- После возврата function:
+— Оба диапазона не гарантируют, какие элементы инициализируются и какие значения сохраняются.
+- tempBuffer не содержит полезных данных и его следует рассматривать как полностью неинициализированный.
+- Любой сегмент, buffer данных которого перекрывается с tempBuffer[0 : len], должен рассматриваться как имеющий недопустимые значения в этом array.
+- В случае успеха qrcode можно передать в qrcodegen_getSize() и qrcodegen_getModule().
+
+Пожалуйста, обратитесь к спецификации кода QR для получения информации о емкости данных для каждой версии, уровне ECC и режиме кодирования текста.
+
+Эта function позволяет пользователю создавать собственную последовательность сегментов, которая переключается между режимами (например, буквенно-цифровым и байтовым) для кодирования текста в меньшем пространстве.
+Это API низкого уровня; API высокого уровня — это qrcodegen_encodeText() и qrcodegen_encodeBinary().
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
+
 **Реализация C:** [qrcodegen.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-196)
 
 Источник: [qrcodegen.c:195](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L195) · [qrcodegen.h:232](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L232) · [qrcodegen.h:263](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L263) · [qrcodegen-demo.c:154](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L154) · [qrcodegen.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L263)
@@ -227,6 +248,8 @@ image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl inp
 
 <a id="method-capi_7f218d1787f90060"></a>
 ## `qrcodegen_encodeSegmentsAdvanced`
+
+Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
 ### Аргументы
 
@@ -248,7 +271,16 @@ image\code\qrcodegen\qrcodegen_encodeSegments(input_segs input_len input_ecl inp
 bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] , size_t len , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] )
 ```
 
-Кодирует данные сегменты в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
+**Нативный результат:** `bool`.
+
+**Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1959):**
+
+```lm2
+image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Требуется 1 <= minVersion <= maxVersion <= 40.
 
@@ -273,13 +305,7 @@ bool qrcodegen_encodeSegmentsAdvanced ( const struct qrcodegen_Segment segs [ ] 
 
 Открытая function — см. комментарий к документации в заголовочном файле.
 
-**Нативный результат:** `bool`.
-
-**Форма вызова [`qrcodegen_encodeSegmentsAdvanced`](../image.lm2#L1959):**
-
-```lm2
-image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input_ecl input_minVersion input_maxVersion input_mask input_boostEcl input_tempBuffer input_qrcode)
-```
+</details>
 
 **Реализация C:** [qrcodegen.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-204)
 
@@ -290,6 +316,8 @@ image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input
 
 <a id="method-capi_8accdad006b01311"></a>
 ## `qrcodegen_encodeText`
+
+Кодирует данную текстовую string в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
 
 ### Аргументы
 
@@ -309,32 +337,6 @@ image\code\qrcodegen\qrcodegen_encodeSegmentsAdvanced(input_segs input_len input
 ```c
 bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t qrcode [ ] , enum qrcodegen_Ecc ecl , int minVersion , int maxVersion , enum qrcodegen_Mask mask , bool boostEcl )
 ```
-
-Кодирует данную текстовую string в код QR, возвращая true в случае успеха. Если данные слишком длинные, чтобы поместиться в любую версию в заданном диапазоне на данном уровне ECC, возвращается false.
-
-Входной текст должен быть закодирован в UTF-8  и не содержать NUL.
-Требуется 1 <= minVersion <= maxVersion <= 40.
-
-. Для вывода автоматически выбирается наименьшая возможная версия кода QR в заданном диапазоне. Если boostEcl истинно, то уровень результата ECC может быть выше, чем argument ecl, если это можно сделать без увеличения версии. mask находится в диапазоне от qrcodegen_Mask_0 до 7, чтобы принудительно использовать эту mask, или qrcodegen_Mask_AUTO, чтобы автоматически выбрать подходящую mask (что может быть медленным).
-
-По поводу array, положим len = qrcodegen_BUFFER_LEN_FOR_VERSION(maxVersion):
--  перед вызовом function:
-— Диапазоны array tempBuffer[0 : len] и qrcode[0 :len] должны разрешать чтение и запись; следовательно, каждый array должен иметь длину не менее len.
-- Два диапазона не должны перекрываться (алиасинг).
-— Исходное состояние обоих диапазонов может быть неинициализировано, поскольку function всегда записывает перед чтением.
-- После возврата function:
-— Оба диапазона не гарантируют, какие элементы инициализируются и какие значения сохраняются.
-- tempBuffer не содержит полезных данных и его следует рассматривать как полностью неинициализированный.
-- В случае успеха qrcode можно передать в qrcodegen_getSize() и qrcodegen_getModule().
-
-В случае успеха результирующий код QR может использовать числовой, буквенно-цифровой или байтовый режим для кодирования текста.
-
-В наиболее оптимистичном случае код QR версии 40 с младшим ECC может содержать любую string UTF-8  длиной до 2953 byte или любую буквенно-цифровую string длиной до 4296 символов или любую string цифр до Символы 7089.
-Эти цифры представляют собой жесткий верхний предел стандарта кода QR.
-
-Пожалуйста, обратитесь к спецификации кода QR для получения информации о емкости данных для каждой версии, уровне ECC и режиме кодирования текста.
-
-Открытая function — см. комментарий к документации в заголовочном файле.
 
 **Нативный результат:** `bool`.
 
@@ -364,6 +366,35 @@ bool qrcodegen_encodeText ( const char * text , uint8_t tempBuffer [ ] , uint8_t
 image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrcode input_ecl input_minVersion input_maxVersion input_mask input_boostEcl)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Входной текст должен быть закодирован в UTF-8  и не содержать NUL.
+Требуется 1 <= minVersion <= maxVersion <= 40.
+
+. Для вывода автоматически выбирается наименьшая возможная версия кода QR в заданном диапазоне. Если boostEcl истинно, то уровень результата ECC может быть выше, чем argument ecl, если это можно сделать без увеличения версии. mask находится в диапазоне от qrcodegen_Mask_0 до 7, чтобы принудительно использовать эту mask, или qrcodegen_Mask_AUTO, чтобы автоматически выбрать подходящую mask (что может быть медленным).
+
+По поводу array, положим len = qrcodegen_BUFFER_LEN_FOR_VERSION(maxVersion):
+-  перед вызовом function:
+— Диапазоны array tempBuffer[0 : len] и qrcode[0 :len] должны разрешать чтение и запись; следовательно, каждый array должен иметь длину не менее len.
+- Два диапазона не должны перекрываться (алиасинг).
+— Исходное состояние обоих диапазонов может быть неинициализировано, поскольку function всегда записывает перед чтением.
+- После возврата function:
+— Оба диапазона не гарантируют, какие элементы инициализируются и какие значения сохраняются.
+- tempBuffer не содержит полезных данных и его следует рассматривать как полностью неинициализированный.
+- В случае успеха qrcode можно передать в qrcodegen_getSize() и qrcodegen_getModule().
+
+В случае успеха результирующий код QR может использовать числовой, буквенно-цифровой или байтовый режим для кодирования текста.
+
+В наиболее оптимистичном случае код QR версии 40 с младшим ECC может содержать любую string UTF-8  длиной до 2953 byte или любую буквенно-цифровую string длиной до 4296 символов или любую string цифр до Символы 7089.
+Эти цифры представляют собой жесткий верхний предел стандарта кода QR.
+
+Пожалуйста, обратитесь к спецификации кода QR для получения информации о емкости данных для каждой версии, уровне ECC и режиме кодирования текста.
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
+
 **Реализация C:** [qrcodegen.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-129)
 
 Источник: [qrcodegen.c:128](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L128) · [qrcodegen.h:150](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L150) · [qrcodegen.h:187](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L187) · [qrcodegen-demo.c:64](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L64) · [qrcodegen.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L187)
@@ -373,6 +404,8 @@ image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrco
 
 <a id="method-capi_a122e965b5e2274b"></a>
 ## `qrcodegen_getModule`
+
+Возвращает цвет модуля (пикселя) по заданным координатам, который является ложным для светлого или истинным для темного. В верхнем левом углу указаны координаты (x=0, y=0). Если данные координаты выходят за пределы, возвращается false (свет).
 
 ### Аргументы
 
@@ -387,10 +420,6 @@ image\code\qrcodegen\qrcodegen_encodeText(input_text input_tempBuffer input_qrco
 ```c
 bool qrcodegen_getModule ( const uint8_t qrcode [ ] , int x , int y )
 ```
-
-Возвращает цвет модуля (пикселя) по заданным координатам, который является ложным для светлого или истинным для темного. В верхнем левом углу указаны координаты (x=0, y=0). Если данные координаты выходят за пределы, возвращается false (свет).
-
-Открытая function — см. комментарий к документации в заголовочном файле.
 
 **Нативный результат:** `bool`.
 
@@ -418,6 +447,13 @@ static void printQr(const uint8_t qrcode[]) {
 image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
+
 **Реализация C:** [qrcodegen.c:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-762)
 
 Источник: [qrcodegen.c:761](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L761) · [qrcodegen.h:375](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L375) · [qrcodegen.h:380](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L380) · [qrcodegen-demo.c:330](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L330) · [qrcodegen.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L380)
@@ -427,6 +463,8 @@ image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 
 <a id="method-capi_be22a293de9daf6d"></a>
 ## `qrcodegen_getSize`
+
+Возвращает длину стороны заданного кода QR, предполагая, что кодирование прошло успешно. Результат находится в диапазоне [21, 177]. . Обратите внимание, что длина buffer array связана с длиной стороны: каждый 'uint8_t qrcode[]' должен иметь длину не менее qrcodegen_BUFFER_LEN_FOR_VERSION(версия), что равно ceil(size^2 / 8 + 1).
 
 ### Аргументы
 
@@ -439,10 +477,6 @@ image\code\qrcodegen\qrcodegen_getModule(input_qrcode input_x input_y)
 ```c
 int qrcodegen_getSize ( const uint8_t qrcode [ ] )
 ```
-
-Возвращает длину стороны заданного кода QR, предполагая, что кодирование прошло успешно. Результат находится в диапазоне [21, 177]. . Обратите внимание, что длина buffer array связана с длиной стороны: каждый 'uint8_t qrcode[]' должен иметь длину не менее qrcodegen_BUFFER_LEN_FOR_VERSION(версия), что равно ceil(size^2 / 8 + 1).
-
-Открытая function — см. комментарий к документации в заголовочном файле.
 
 **Нативный результат:** `int`.
 
@@ -484,6 +518,13 @@ int: atLeast16 measured >= 16
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
+
 **Реализация C:** [qrcodegen.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-752)
 
 Источник: [qrcodegen.c:751](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L751) · [qrcodegen.h:366](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L366) · [qrcodegen.h:372](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L372) · [qrcodegen-demo.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L326) · [qrcodegen.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L372)
@@ -493,6 +534,8 @@ int: atLeast16 measured >= 16
 
 <a id="method-capi_afdcdccab64f388a"></a>
 ## `qrcodegen_isAlphanumeric`
+
+Проверяет, может ли данная string быть закодирована как сегмент в буквенно-цифровом режиме. string является кодируемой, если каждый символ находится в следующем наборе: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
 
 ### Аргументы
 
@@ -506,10 +549,6 @@ int: atLeast16 measured >= 16
 bool qrcodegen_isAlphanumeric ( const char * text )
 ```
 
-Проверяет, может ли данная string быть закодирована как сегмент в буквенно-цифровом режиме. string является кодируемой, если каждый символ находится в следующем наборе: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
-
-Открытая function — см. комментарий к документации в заголовочном файле.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`qrcodegen_isAlphanumeric`](../image.lm2#L1819):**
@@ -517,6 +556,13 @@ bool qrcodegen_isAlphanumeric ( const char * text )
 ```lm2
 image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
 
 **Реализация C:** [qrcodegen.c:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-821)
 
@@ -527,6 +573,8 @@ image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 
 <a id="method-capi_4768e115539dce6b"></a>
 ## `qrcodegen_isNumeric`
+
+Проверяет, может ли данная string быть закодирована как сегмент в числовом режиме. string является кодируемой, если каждый символ находится в диапазоне от 0 до 9.
 
 ### Аргументы
 
@@ -540,10 +588,6 @@ image\code\qrcodegen\qrcodegen_isAlphanumeric(input_text)
 bool qrcodegen_isNumeric ( const char * text )
 ```
 
-Проверяет, может ли данная string быть закодирована как сегмент в числовом режиме. string является кодируемой, если каждый символ находится в диапазоне от 0 до 9.
-
-Открытая function — см. комментарий к документации в заголовочном файле.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`qrcodegen_isNumeric`](../image.lm2#L1826):**
@@ -551,6 +595,13 @@ bool qrcodegen_isNumeric ( const char * text )
 ```lm2
 image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
 
 **Реализация C:** [qrcodegen.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-810)
 
@@ -561,6 +612,8 @@ image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 
 <a id="method-capi_b8f00c94c4a07583"></a>
 ## `qrcodegen_makeAlphanumeric`
+
+Возвращает сегмент, представляющий данную текстовую string, закодированную в буквенно-цифровом режиме. Допустимые символы: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
 
 ### Аргументы
 
@@ -574,10 +627,6 @@ image\code\qrcodegen\qrcodegen_isNumeric(input_text)
 ```c
 struct qrcodegen_Segment qrcodegen_makeAlphanumeric ( const char * text , uint8_t buf [ ] )
 ```
-
-Возвращает сегмент, представляющий данную текстовую string, закодированную в буквенно-цифровом режиме. Допустимые символы: от 0 до 9, от A до Z (только заглавные буквы), пробел, доллар, процент, звездочка, плюс, дефис, точка, косая черта, двоеточие.
-
-Открытая function — см. комментарий к документации в заголовочном файле.
 
 **Нативный результат:** `struct qrcodegen_Segment`.
 
@@ -607,6 +656,13 @@ if (ok)
 image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
+
 **Реализация C:** [qrcodegen.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-925)
 
 Источник: [qrcodegen.c:924](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L924) · [qrcodegen.h:349](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L349) · [qrcodegen.h:354](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L354) · [qrcodegen-demo.c:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L151) · [qrcodegen.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L354)
@@ -616,6 +672,8 @@ image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 
 <a id="method-capi_0fd95e0845734005"></a>
 ## `qrcodegen_makeBytes`
+
+Возвращает сегмент, представляющий заданные двоичные данные, закодированные в байтовом режиме. Все входные array byte приемлемы. Любая текстовая string может быть преобразована в UTF-8 bytes и закодирована как сегмент байтового режима.
 
 ### Аргументы
 
@@ -630,10 +688,6 @@ image\code\qrcodegen\qrcodegen_makeAlphanumeric(input_text input_buf)
 ```c
 struct qrcodegen_Segment qrcodegen_makeBytes ( const uint8_t data [ ] , size_t len , uint8_t buf [ ] )
 ```
-
-Возвращает сегмент, представляющий заданные двоичные данные, закодированные в байтовом режиме. Все входные array byte приемлемы. Любая текстовая string может быть преобразована в UTF-8 bytes и закодирована как сегмент байтового режима.
-
-Открытая function — см. комментарий к документации в заголовочном файле.
 
 **Нативный результат:** `struct qrcodegen_Segment`.
 
@@ -663,6 +717,13 @@ free(segBuf1);
 image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 ```
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
+
 **Реализация C:** [qrcodegen.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-876)
 
 Источник: [qrcodegen.c:875](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.c#L875) · [qrcodegen.h:335](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L335) · [qrcodegen.h:340](https://github.com/nayuki/QR-Code-generator/blob/720f62bddb7226106071d4728c292cb1df519ceb/c/qrcodegen.h#L340) · [qrcodegen-demo.c:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/qrcodegen/c/qrcodegen-demo.c#L200) · [qrcodegen.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/qrcodegen/c/qrcodegen.h#L340)
@@ -672,6 +733,8 @@ image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 
 <a id="method-capi_56f12dbc5a34ae1f"></a>
 ## `qrcodegen_makeEci`
+
+Возвращает сегмент, представляющий указатель расширенной интерпретации канала (ECI) с заданным значением назначения.
 
 ### Аргументы
 
@@ -686,10 +749,6 @@ image\code\qrcodegen\qrcodegen_makeBytes(input_data input_len input_buf)
 struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
 ```
 
-Возвращает сегмент, представляющий указатель расширенной интерпретации канала (ECI) с заданным значением назначения.
-
-Открытая function — см. комментарий к документации в заголовочном файле.
-
 **Нативный результат:** `struct qrcodegen_Segment`.
 
 **Форма вызова [`qrcodegen_makeEci`](../image.lm2#L2042):**
@@ -697,6 +756,13 @@ struct qrcodegen_Segment qrcodegen_makeEci ( long assignVal , uint8_t buf [ ] )
 ```lm2
 image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
 
 **Реализация C:** [qrcodegen.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-959)
 
@@ -707,6 +773,8 @@ image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 
 <a id="method-capi_d61d105219a1b755"></a>
 ## `qrcodegen_makeNumeric`
+
+Возвращает сегмент, представляющий заданную string десятичных цифр, закодированную в числовом режиме.
 
 ### Аргументы
 
@@ -720,10 +788,6 @@ image\code\qrcodegen\qrcodegen_makeEci(input_assignVal input_buf)
 ```c
 struct qrcodegen_Segment qrcodegen_makeNumeric ( const char * digits , uint8_t buf [ ] )
 ```
-
-Возвращает сегмент, представляющий заданную string десятичных цифр, закодированную в числовом режиме.
-
-Открытая function — см. комментарий к документации в заголовочном файле.
 
 **Нативный результат:** `struct qrcodegen_Segment`.
 
@@ -768,6 +832,13 @@ ReadQrcodegenMakeNumeric:
 ```
 
 При вызове `run` получим значение типа `struct_qrcodegen_Segment`. Его можно передать следующему методу с таким же типом входа.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Открытая function — см. комментарий к документации в заголовочном файле.
+
+</details>
 
 **Реализация C:** [qrcodegen.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.c&lang=ru#line-891)
 

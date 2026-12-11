@@ -38,6 +38,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_68f759436cc20ed5"></a>
 ## `QCBORDecode_EndCheck`
 
+Tell whether cursor is at end of the input.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -49,10 +51,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 QCBORError QCBORDecode_EndCheck ( QCBORDecodeContext * pCtx )
 ```
-
-Tell whether cursor is at end of the input.
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Result:** Error code possibly indicating end of input.
 
@@ -67,6 +65,13 @@ map).
 document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
+
 **C implementation:** [qcbor_decode.c:3218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3218)
 
 Source: [qcbor_decode.c:3214](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3214) · [qcbor_decode.h:1113](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1113) · [qcbor_decode.h:1126](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1126)
@@ -76,6 +81,8 @@ Source: [qcbor_decode.c:3214](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_a6c23271a94b39e4"></a>
 ## `QCBORDecode_EnterArray`
+
+Enter an array for decoding in bounded mode.
 
 ### Arguments
 
@@ -88,7 +95,16 @@ Source: [qcbor_decode.c:3214](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBORDecode_EnterArray ( QCBORDecodeContext * pCtx , QCBORItem * pItem )
 ```
 
-Enter an array for decoding in bounded mode.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_EnterArray`](../document.lm2#L10178):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_NO_MORE_ITEMS. Other methods like QCBORDecode_GetInt64(),
 QCBORDecode_GetBignum() and such may also called until
@@ -130,13 +146,7 @@ QCBOR_MAX_ARRAY_NESTING.
 See also QCBORDecode_ExitArray(), QCBORDecode_EnterMap(),
 QCBORDecode_EnterBstrWrapped() and QCBORDecode_GetArray().
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_EnterArray`](../document.lm2#L10178):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2256)
 
@@ -148,6 +158,8 @@ Source: [qcbor_spiffy_decode.h:650](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_84785822a1b275a1"></a>
 ## `QCBORDecode_EnterArrayFromMapN`
 
+Public function, see header qcbor/qcbor_decode.h file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -158,8 +170,6 @@ Source: [qcbor_spiffy_decode.h:650](https://github.com/laurencelundblade/QCBOR/b
 ```c
 void QCBORDecode_EnterArrayFromMapN ( QCBORDecodeContext * pMe , int64_t uLabel )
 ```
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Native result:** `void`.
 
@@ -179,6 +189,8 @@ Source: [qcbor_decode.c:4112](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_72788ab6dad08ce3"></a>
 ## `QCBORDecode_EnterArrayFromMapSZ`
 
+Public function, see header qcbor/qcbor_decode.h file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -189,8 +201,6 @@ Source: [qcbor_decode.c:4112](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_EnterArrayFromMapSZ ( QCBORDecodeContext * pMe , const char * szLabel )
 ```
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Native result:** `void`.
 
@@ -210,6 +220,8 @@ Source: [qcbor_decode.c:4127](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_2928f73f1a1cb071"></a>
 ## `QCBORDecode_EnterBstrWrapped`
 
+Decode some byte-string wrapped CBOR.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -221,8 +233,6 @@ Source: [qcbor_decode.c:4127](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_EnterBstrWrapped ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pBstr )
 ```
-
-Decode some byte-string wrapped CBOR.
 
 **Native result:** `void`.
 
@@ -304,6 +314,8 @@ Source: [qcbor_spiffy_decode.h:2013](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_68d6dd2a23e4c6ca"></a>
 ## `QCBORDecode_EnterMap`
 
+Enter a map for decoding and searching.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -314,8 +326,6 @@ Source: [qcbor_spiffy_decode.h:2013](https://github.com/laurencelundblade/QCBOR/
 ```c
 static void QCBORDecode_EnterMap ( QCBORDecodeContext * pCtx , QCBORItem * pItem )
 ```
-
-Enter a map for decoding and searching.
 
 **Native result:** `void`.
 
@@ -335,6 +345,8 @@ Source: [qcbor_spiffy_decode.h:796](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_aac9a0f6db3def5a"></a>
 ## `QCBORDecode_EnterMapFromMapN`
 
+Public function, see header qcbor/qcbor_decode.h file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -345,8 +357,6 @@ Source: [qcbor_spiffy_decode.h:796](https://github.com/laurencelundblade/QCBOR/b
 ```c
 void QCBORDecode_EnterMapFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel )
 ```
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Native result:** `void`.
 
@@ -366,6 +376,8 @@ Source: [qcbor_decode.c:4075](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_6879d6e6fc80f44e"></a>
 ## `QCBORDecode_EnterMapFromMapSZ`
 
+Public function, see header qcbor/qcbor_decode.h file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -376,8 +388,6 @@ Source: [qcbor_decode.c:4075](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_EnterMapFromMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel )
 ```
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Native result:** `void`.
 
@@ -397,6 +407,8 @@ Source: [qcbor_decode.c:4092](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_0aca1ce275336039"></a>
 ## `QCBORDecode_ExitArray`
 
+Exit an array that has been enetered.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -406,8 +418,6 @@ Source: [qcbor_decode.c:4092](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBORDecode_ExitArray ( QCBORDecodeContext * pCtx )
 ```
-
-Exit an array that has been enetered.
 
 **Native result:** `void`.
 
@@ -427,6 +437,8 @@ Source: [qcbor_spiffy_decode.h:714](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_e5e2233ceb82b1b7"></a>
 ## `QCBORDecode_ExitBstrWrapped`
 
+Exit some bstr-wrapped CBOR has been enetered.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -437,10 +449,6 @@ Source: [qcbor_spiffy_decode.h:714](https://github.com/laurencelundblade/QCBOR/b
 void QCBORDecode_ExitBstrWrapped ( QCBORDecodeContext * pCtx )
 ```
 
-Exit some bstr-wrapped CBOR has been enetered.
-
-Public function, see header qcbor/qcbor_decode.h file
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_ExitBstrWrapped`](../document.lm2#L13812):**
@@ -448,6 +456,13 @@ Public function, see header qcbor/qcbor_decode.h file
 ```lm2
 document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
 
 **C implementation:** [qcbor_decode.c:4499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4499)
 
@@ -459,6 +474,8 @@ Source: [qcbor_decode.c:4495](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_1d9b3ce434185c7f"></a>
 ## `QCBORDecode_ExitMap`
 
+Exit a map that has been enetered.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -468,8 +485,6 @@ Source: [qcbor_decode.c:4495](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBORDecode_ExitMap ( QCBORDecodeContext * pCtx )
 ```
-
-Exit a map that has been enetered.
 
 **Native result:** `void`.
 
@@ -489,6 +504,8 @@ Source: [qcbor_spiffy_decode.h:860](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_c46dc32f0a97fc64"></a>
 ## `QCBORDecode_Finish`
 
+Check that a decode completed successfully.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -501,7 +518,26 @@ Source: [qcbor_spiffy_decode.h:860](https://github.com/laurencelundblade/QCBOR/b
 QCBORError QCBORDecode_Finish ( QCBORDecodeContext * pCtx )
 ```
 
-Check that a decode completed successfully.
+**Result:** The internal tracked decode error or `QCBOR_SUCCESS`.
+
+Please see `Decode`-Errors-Overview "Decode Errors Overview".
+
+This should always be called at the end of a decode to determine if
+it completed successfully.  For some protocols, checking the return
+value here may be the only error check necessary.
+
+This returns the internal tracked error if the decoder is in the
+error state, the same one returned by QCBORDecode_GetError().  This
+performs final checks at the end of the decode, and may also return
+
+**Call shape [`QCBORDecode_Finish`](../document.lm2#L13742):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_ARRAY_OR_MAP_STILL_OPEN
 or `QCBOR_ERR_EXTRA_BYTES`.
@@ -527,23 +563,7 @@ successful decode.  See also QCBORDecode_PartialFinish().
 
 Public function, see header qcbor/qcbor_decode.h file
 
-**Result:** The internal tracked decode error or `QCBOR_SUCCESS`.
-
-Please see `Decode`-Errors-Overview "Decode Errors Overview".
-
-This should always be called at the end of a decode to determine if
-it completed successfully.  For some protocols, checking the return
-value here may be the only error check necessary.
-
-This returns the internal tracked error if the decoder is in the
-error state, the same one returned by QCBORDecode_GetError().  This
-performs final checks at the end of the decode, and may also return
-
-**Call shape [`QCBORDecode_Finish`](../document.lm2#L13742):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:2885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2885)
 
@@ -554,6 +574,8 @@ Source: [qcbor_decode.c:2881](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_437e63fdca1688e8"></a>
 ## `QCBORDecode_GetAndResetError`
+
+Get and reset the decoding error.
 
 ### Arguments
 
@@ -566,8 +588,6 @@ Source: [qcbor_decode.c:2881](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static QCBORError QCBORDecode_GetAndResetError ( QCBORDecodeContext * pCtx )
 ```
-
-Get and reset the decoding error.
 
 **Result:** The decoding error.
 
@@ -590,6 +610,8 @@ Source: [qcbor_decode.h:1304](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_9fd894c50f7b67a4"></a>
 ## `QCBORDecode_GetArray`
 
+Get the encoded bytes that make up an array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -602,7 +624,16 @@ Source: [qcbor_decode.h:1304](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBORDecode_GetArray ( QCBORDecodeContext * pCtx , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
 ```
 
-Get the encoded bytes that make up an array.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetArray`](../document.lm2#L10262):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 pItem will have the label and tags for the array. It is filled
 in the same as if QCBORDecode_GetNext() were called on the array item. In
@@ -634,13 +665,7 @@ This uses a few hundred bytes of stack, more than most methods.
 
 See also QCBORDecode_EnterArray().
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetArray`](../document.lm2#L10262):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2291)
 
@@ -714,6 +739,8 @@ Source: [qcbor_spiffy_decode.h:790](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_48275e1d7760fb04"></a>
 ## `QCBORDecode_GetB64`
 
+Decode the next item as base64 encoded text.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -726,10 +753,6 @@ Source: [qcbor_spiffy_decode.h:790](https://github.com/laurencelundblade/QCBOR/b
 static void QCBORDecode_GetB64 ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pB64Text )
 ```
 
-Decode the next item as base64 encoded text.
-
-QCBOR_TYPE_BASE64.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetB64`](../document.lm2#L10692):**
@@ -737,6 +760,13 @@ QCBOR_TYPE_BASE64.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_TYPE_BASE64.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2817)
 
@@ -810,6 +840,8 @@ Source: [qcbor_spiffy_decode.h:1783](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_8ec51c10b8f23db6"></a>
 ## `QCBORDecode_GetB64URL`
 
+Decode the next item as base64URL encoded text.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -822,10 +854,6 @@ Source: [qcbor_spiffy_decode.h:1783](https://github.com/laurencelundblade/QCBOR/
 static void QCBORDecode_GetB64URL ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pB64Text )
 ```
 
-Decode the next item as base64URL encoded text.
-
-QCBOR_TYPE_BASE64URL.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetB64URL`](../document.lm2#L10704):**
@@ -833,6 +861,13 @@ QCBOR_TYPE_BASE64URL.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_TYPE_BASE64URL.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2864)
 
@@ -906,6 +941,8 @@ Source: [qcbor_spiffy_decode.h:1820](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_c235b44fb7f0aa02"></a>
 ## `QCBORDecode_GetBigFloat`
 
+Decode the next item as a big float.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -918,8 +955,6 @@ Source: [qcbor_spiffy_decode.h:1820](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_GetBigFloat ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
 ```
-
-Decode the next item as a big float.
 
 **Native result:** `void`.
 
@@ -939,6 +974,8 @@ Source: [qcbor_spiffy_decode.h:1612](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_649f8d0f0917d253"></a>
 ## `QCBORDecode_GetBigFloatBig`
 
+Decode the next item as a big float with a big number mantissa.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -954,10 +991,6 @@ Source: [qcbor_spiffy_decode.h:1612](https://github.com/laurencelundblade/QCBOR/
 void QCBORDecode_GetBigFloatBig ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
 ```
 
-Decode the next item as a big float with a big number mantissa.
-
-QCBOR_TYPE_BIGFLOAT and QCBORDecode_GetBigFloat().
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetBigFloatBig`](../document.lm2#L10620):**
@@ -965,6 +998,13 @@ QCBOR_TYPE_BIGFLOAT and QCBORDecode_GetBigFloat().
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_TYPE_BIGFLOAT and QCBORDecode_GetBigFloat().
+
+</details>
 
 **C implementation:** [qcbor_decode.c:7277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7277)
 
@@ -1108,6 +1148,8 @@ Source: [qcbor_spiffy_decode.h:1653](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_3aed8a430d485ca3"></a>
 ## `QCBORDecode_GetBignum`
 
+Decode the next item as a big number.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1121,7 +1163,16 @@ Source: [qcbor_spiffy_decode.h:1653](https://github.com/laurencelundblade/QCBOR/
 void QCBORDecode_GetBignum ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pValue , bool * pbIsNegative )
 ```
 
-Decode the next item as a big number.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetBignum`](../document.lm2#L10846):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_TAG_REQUIREMENT_TAG.
 
@@ -1163,13 +1214,7 @@ See also `CBOR_TAG_POS_BIGNUM`, `CBOR_TAG_NEG_BIGNUM`,
 QCBOREncode_AddTPositiveBignum(), QCBOREncode_AddTNegativeBignum(),
 QCBOR_TYPE_POSBIGNUM and `QCBOR_TYPE_NEGBIGNUM`.
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetBignum`](../document.lm2#L10846):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:4957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4957)
 
@@ -1245,6 +1290,8 @@ Source: [qcbor_spiffy_decode.h:1464](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_87927bc4249dc322"></a>
 ## `QCBORDecode_GetBinaryUUID`
 
+Decode the next item as a UUID.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1257,10 +1304,6 @@ Source: [qcbor_spiffy_decode.h:1464](https://github.com/laurencelundblade/QCBOR/
 static void QCBORDecode_GetBinaryUUID ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pUUID )
 ```
 
-Decode the next item as a UUID.
-
-QCBOR_TYPE_UUID.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetBinaryUUID`](../document.lm2#L10810):**
@@ -1268,6 +1311,13 @@ QCBOR_TYPE_UUID.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_TYPE_UUID.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:3021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-3021)
 
@@ -1341,6 +1391,8 @@ Source: [qcbor_spiffy_decode.h:1943](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_27686f8d5cf74f40"></a>
 ## `QCBORDecode_GetBool`
 
+Decode the next item as a Boolean.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1352,10 +1404,6 @@ Source: [qcbor_spiffy_decode.h:1943](https://github.com/laurencelundblade/QCBOR/
 void QCBORDecode_GetBool ( QCBORDecodeContext * pCtx , bool * pbBool )
 ```
 
-Decode the next item as a Boolean.
-
-Public function, see header qcbor/qcbor_decode.h file
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetBool`](../document.lm2#L10409):**
@@ -1363,6 +1411,13 @@ Public function, see header qcbor/qcbor_decode.h file
 ```lm2
 document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
 
 **C implementation:** [qcbor_decode.c:4567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4567)
 
@@ -1404,6 +1459,8 @@ Source: [qcbor_spiffy_decode.h:1144](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_a7f35d7f0e950820"></a>
 ## `QCBORDecode_GetBoolInMapSZ`
 
+Public function, see header qcbor/qcbor_decode.h file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1415,8 +1472,6 @@ Source: [qcbor_spiffy_decode.h:1144](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_GetBoolInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , bool * pbBool )
 ```
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Native result:** `void`.
 
@@ -1436,6 +1491,8 @@ Source: [qcbor_decode.c:4589](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_cef7cbad33ab23d6"></a>
 ## `QCBORDecode_GetByteString`
 
+Decode the next item as a byte string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1447,10 +1504,6 @@ Source: [qcbor_decode.c:4589](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBORDecode_GetByteString ( QCBORDecodeContext * pCtx , UsefulBufC * pBytes )
 ```
 
-Decode the next item as a byte string
-
-QCBOR_ERR_UNEXPECTED_TYPE error is set.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetByteString`](../document.lm2#L10301):**
@@ -1458,6 +1511,13 @@ QCBOR_ERR_UNEXPECTED_TYPE error is set.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ERR_UNEXPECTED_TYPE error is set.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2527)
 
@@ -1529,6 +1589,8 @@ Source: [qcbor_spiffy_decode.h:483](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_112f698b009792ed"></a>
 ## `QCBORDecode_GetDateString`
 
+Decode the next item as a date string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1541,10 +1603,6 @@ Source: [qcbor_spiffy_decode.h:483](https://github.com/laurencelundblade/QCBOR/b
 static void QCBORDecode_GetDateString ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pDateString )
 ```
 
-Decode the next item as a date string.
-
-QCBOR_TYPE_DATE_STRING.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetDateString`](../document.lm2#L10751):**
@@ -1552,6 +1610,13 @@ QCBOR_TYPE_DATE_STRING.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_TYPE_DATE_STRING.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2673)
 
@@ -1625,6 +1690,8 @@ Source: [qcbor_spiffy_decode.h:1260](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_1844462dfbdf800a"></a>
 ## `QCBORDecode_GetDaysString`
 
+Decode the next item as a date-only string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1637,10 +1704,6 @@ Source: [qcbor_spiffy_decode.h:1260](https://github.com/laurencelundblade/QCBOR/
 static void QCBORDecode_GetDaysString ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pDateString )
 ```
 
-Decode the next item as a date-only string.
-
-QCBOR_TYPE_DAYS_STRING.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetDaysString`](../document.lm2#L10762):**
@@ -1648,6 +1711,13 @@ QCBOR_TYPE_DAYS_STRING.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_TYPE_DAYS_STRING.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2720)
 
@@ -1721,6 +1791,8 @@ Source: [qcbor_spiffy_decode.h:1296](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_1cd7f8e99f6b4afb"></a>
 ## `QCBORDecode_GetDecimalFraction`
 
+Decode the next item as a decimal fraction.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1734,7 +1806,16 @@ Source: [qcbor_spiffy_decode.h:1296](https://github.com/laurencelundblade/QCBOR/
 void QCBORDecode_GetDecimalFraction ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , int64_t * pnMantissa , int64_t * pnExponent )
 ```
 
-Decode the next item as a decimal fraction.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetDecimalFraction`](../document.lm2#L10926):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 INT64_MAX while CBOR allows the range of @c -UINT64_MAX to
 UINT64_MAX.
@@ -1756,13 +1837,7 @@ If QCBOR_DISABLE_TAGS is set, the only input this will decode is an
 array of two integers. It will set an error if the the array is
 preceded by by a tag number or if the mantissa is a big number.
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetDecimalFraction`](../document.lm2#L10926):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:7006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7006)
 
@@ -1773,6 +1848,8 @@ Source: [qcbor_spiffy_decode.h:1474](https://github.com/laurencelundblade/QCBOR/
 
 <a id="method-capi_674286e72af02209"></a>
 ## `QCBORDecode_GetDecimalFractionBig`
+
+Decode the next item as a decimal fraction with a big number mantissa.
 
 ### Arguments
 
@@ -1788,8 +1865,6 @@ Source: [qcbor_spiffy_decode.h:1474](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_GetDecimalFractionBig ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBuf MantissaBuffer , UsefulBufC * pMantissa , bool * pbMantissaIsNegative , int64_t * pnExponent )
 ```
-
-Decode the next item as a decimal fraction with a big number mantissa.
 
 **Native result:** `void`.
 
@@ -1941,6 +2016,8 @@ Source: [qcbor_spiffy_decode.h:1534](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_e27c798bae766011"></a>
 ## `QCBORDecode_GetDouble`
 
+Decode next item into a double floating-point value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1952,7 +2029,16 @@ Source: [qcbor_spiffy_decode.h:1534](https://github.com/laurencelundblade/QCBOR/
 static void QCBORDecode_GetDouble ( QCBORDecodeContext * pCtx , double * pValue )
 ```
 
-Decode next item into a double floating-point value.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetDouble`](../document.lm2#L10381):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_UNEXPECTED_TYPE is set.
 
@@ -1967,13 +2053,7 @@ Please see `Decode`-Errors-Overview "Decode Errors Overview".
 See also QCBORDecode_GetDoubleConvert() and
 QCBORDecode_GetDoubleConvertAll().
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetDouble`](../document.lm2#L10381):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2494)
 
@@ -1984,6 +2064,8 @@ Source: [qcbor_spiffy_decode.h:521](https://github.com/laurencelundblade/QCBOR/b
 
 <a id="method-capi_2722a07809cd7d6a"></a>
 ## `QCBORDecode_GetDoubleConvert`
+
+Decode next item into a double floating-point with basic conversion.
 
 ### Arguments
 
@@ -1997,7 +2079,16 @@ Source: [qcbor_spiffy_decode.h:521](https://github.com/laurencelundblade/QCBOR/b
 static void QCBORDecode_GetDoubleConvert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , double * pdValue )
 ```
 
-Decode next item into a double floating-point with basic conversion.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetDoubleConvert`](../document.lm2#L10473):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_CONVERT_TYPE_XINT64 and `QCBOR_CONVERT_TYPE_FLOAT`
 conversions. If the encoded CBOR is not one of the requested types
@@ -2021,13 +2112,7 @@ of precision in some conversions.
 
 See also QCBORDecode_GetDouble() and QCBORDecode_GetDoubleConvertAll().
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetDoubleConvert`](../document.lm2#L10473):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2457)
 
@@ -2038,6 +2123,8 @@ Source: [qcbor_spiffy_decode.h:557](https://github.com/laurencelundblade/QCBOR/b
 
 <a id="method-capi_fbc597a058dd8249"></a>
 ## `QCBORDecode_GetDoubleConvertAll`
+
+Decode next item as a double floating-point value with conversion.
 
 ### Arguments
 
@@ -2051,7 +2138,16 @@ Source: [qcbor_spiffy_decode.h:557](https://github.com/laurencelundblade/QCBOR/b
 void QCBORDecode_GetDoubleConvertAll ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , double * pdValue )
 ```
 
-Decode next item as a double floating-point value with conversion.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetDoubleConvertAll`](../document.lm2#L10483):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_CONVERT_TYPE_FLOAT, `QCBOR_CONVERT_TYPE_BIG_NUM`,
 QCBOR_CONVERT_TYPE_DECIMAL_FRACTION and
@@ -2066,13 +2162,7 @@ There is often loss of precision in the conversion.
 
 See also QCBORDecode_GetDoubleConvert() and QCBORDecode_GetDoubleConvert().
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetDoubleConvertAll`](../document.lm2#L10483):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:6606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6606)
 
@@ -2268,6 +2358,8 @@ Source: [qcbor_spiffy_decode.h:552](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_40416f53ff21db76"></a>
 ## `QCBORDecode_GetEpochDate`
 
+Decode the next item as an epoch date.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2280,7 +2372,16 @@ Source: [qcbor_spiffy_decode.h:552](https://github.com/laurencelundblade/QCBOR/b
 void QCBORDecode_GetEpochDate ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , int64_t * pnTime )
 ```
 
-Decode the next item as an epoch date.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetEpochDate`](../document.lm2#L10887):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_FLOAT_DATE_DISABLED in some, but not all, cases when
 floating-point decoding was disabled.
@@ -2298,13 +2399,7 @@ QCBOR_TYPE_DATE_EPOCH.
 
 Public function, see header qcbor/qcbor_spiffy_decode.h file
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetEpochDate`](../document.lm2#L10887):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:4747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4747)
 
@@ -2315,6 +2410,8 @@ Source: [qcbor_decode.c:4743](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_02a1ddd2f526091c"></a>
 ## `QCBORDecode_GetEpochDateInMapN`
+
+Public function, see header qcbor/qcbor_spiffy_decode.h file
 
 ### Arguments
 
@@ -2328,8 +2425,6 @@ Source: [qcbor_decode.c:4743](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_GetEpochDateInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnTime )
 ```
-
-Public function, see header qcbor/qcbor_spiffy_decode.h file
 
 **Native result:** `void`.
 
@@ -2349,6 +2444,8 @@ Source: [qcbor_decode.c:4757](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_0fa4bd328b692ff6"></a>
 ## `QCBORDecode_GetEpochDateInMapSZ`
 
+Public function, see header qcbor/qcbor_spiffy_decode.h file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2361,8 +2458,6 @@ Source: [qcbor_decode.c:4757](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_GetEpochDateInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t * pnTime )
 ```
-
-Public function, see header qcbor/qcbor_spiffy_decode.h file
 
 **Native result:** `void`.
 
@@ -2382,6 +2477,8 @@ Source: [qcbor_decode.c:4772](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_5fc43eeaea282276"></a>
 ## `QCBORDecode_GetEpochDays`
 
+Decode the next item as an days-count epoch date.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2394,12 +2491,6 @@ Source: [qcbor_decode.c:4772](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_GetEpochDays ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , int64_t * pnDays )
 ```
 
-Decode the next item as an days-count epoch date.
-
-QCBOR_TYPE_DAYS_EPOCH.
-
-Public function, see header qcbor/qcbor_decode.h
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetEpochDays`](../document.lm2#L10864):**
@@ -2407,6 +2498,15 @@ Public function, see header qcbor/qcbor_decode.h
 ```lm2
 document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_TYPE_DAYS_EPOCH.
+
+Public function, see header qcbor/qcbor_decode.h
+
+</details>
 
 **C implementation:** [qcbor_decode.c:4843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4843)
 
@@ -2417,6 +2517,8 @@ Source: [qcbor_decode.c:4839](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_db441bd5632fbb0b"></a>
 ## `QCBORDecode_GetEpochDaysInMapN`
+
+Public function, see header qcbor/qcbor_decode.h
 
 ### Arguments
 
@@ -2430,8 +2532,6 @@ Source: [qcbor_decode.c:4839](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_GetEpochDaysInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uTagRequirement , int64_t * pnDays )
 ```
-
-Public function, see header qcbor/qcbor_decode.h
 
 **Native result:** `void`.
 
@@ -2451,6 +2551,8 @@ Source: [qcbor_decode.c:4853](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_f5f5771a986bcb2d"></a>
 ## `QCBORDecode_GetEpochDaysInMapSZ`
 
+Public function, see header qcbor/qcbor_decode.h
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2463,8 +2565,6 @@ Source: [qcbor_decode.c:4853](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_GetEpochDaysInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uTagRequirement , int64_t * pnDays )
 ```
-
-Public function, see header qcbor/qcbor_decode.h
 
 **Native result:** `void`.
 
@@ -2484,6 +2584,8 @@ Source: [qcbor_decode.c:4868](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_d98dfc818f786412"></a>
 ## `QCBORDecode_GetError`
 
+Get the decoding error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2495,8 +2597,6 @@ Source: [qcbor_decode.c:4868](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static QCBORError QCBORDecode_GetError ( QCBORDecodeContext * pCtx )
 ```
-
-Get the decoding error.
 
 **Result:** The decoding error.
 
@@ -2537,6 +2637,8 @@ Source: [qcbor_decode.h:1273](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_9d8eceb67b66215c"></a>
 ## `QCBORDecode_GetInt64`
 
+Decode next item into a signed 64-bit integer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2548,7 +2650,16 @@ Source: [qcbor_decode.h:1273](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBORDecode_GetInt64 ( QCBORDecodeContext * pCtx , int64_t * pnValue )
 ```
 
-Decode next item into a signed 64-bit integer.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetInt64`](../document.lm2#L10395):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_CONVERSION_UNDER_OVER_FLOW is set.  Note that type 0
 unsigned integers can be larger than will fit in an int64_t and
@@ -2560,13 +2671,7 @@ Please see `Decode`-Errors-Overview "Decode Errors Overview".
 See also QCBORDecode_GetUInt64(), QCBORDecode_GetInt64Convert(),
 QCBORDecode_GetInt64ConvertAll() and QCBORDecode_GetDoubleConvert()
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetInt64`](../document.lm2#L10395):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2424)
 
@@ -2577,6 +2682,8 @@ Source: [qcbor_spiffy_decode.h:209](https://github.com/laurencelundblade/QCBOR/b
 
 <a id="method-capi_970e70b4591166b4"></a>
 ## `QCBORDecode_GetInt64Convert`
+
+Decode next item into a signed 64-bit integer with basic conversions.
 
 ### Arguments
 
@@ -2590,7 +2697,16 @@ Source: [qcbor_spiffy_decode.h:209](https://github.com/laurencelundblade/QCBOR/b
 static void QCBORDecode_GetInt64Convert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , int64_t * pnValue )
 ```
 
-Decode next item into a signed 64-bit integer with basic conversions.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetInt64Convert`](../document.lm2#L10513):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 uConvertTypes controls what conversions this will perform and
 thus what CBOR types will be decoded.  `uConvertType` is a bit map
@@ -2622,13 +2738,7 @@ See also QCBORDecode_GetInt64ConvertAll() which will perform the
 same conversions as this and a lot more at the cost of adding more
 object code to your executable.
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetInt64Convert`](../document.lm2#L10513):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2387)
 
@@ -2639,6 +2749,8 @@ Source: [qcbor_spiffy_decode.h:245](https://github.com/laurencelundblade/QCBOR/b
 
 <a id="method-capi_ff1b8edb11b428be"></a>
 ## `QCBORDecode_GetInt64ConvertAll`
+
+Decode next item into a signed 64-bit integer with conversions.
 
 ### Arguments
 
@@ -2652,7 +2764,16 @@ Source: [qcbor_spiffy_decode.h:245](https://github.com/laurencelundblade/QCBOR/b
 void QCBORDecode_GetInt64ConvertAll ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , int64_t * pnValue )
 ```
 
-Decode next item into a signed 64-bit integer with conversions.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetInt64ConvertAll`](../document.lm2#L10524):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_CONVERT_TYPE_XINT64, `QCBOR_CONVERT_TYPE_FLOAT`,
 QCBOR_CONVERT_TYPE_BIG_NUM,
@@ -2680,13 +2801,7 @@ be one of these.  (If QCBOR_DISABLE_TAGS is set, this is effectively
 the same as QCBORDecode_GetInt64Convert() because all the additional
 number types this decodes are tags).
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetInt64ConvertAll`](../document.lm2#L10524):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:5800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5800)
 
@@ -2882,6 +2997,8 @@ Source: [qcbor_spiffy_decode.h:240](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_01056ac818259299"></a>
 ## `QCBORDecode_GetItemInMapN`
 
+Get an item in map by label and type.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2895,7 +3012,16 @@ Source: [qcbor_spiffy_decode.h:240](https://github.com/laurencelundblade/QCBOR/b
 void QCBORDecode_GetItemInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t uQcborType , QCBORItem * pItem )
 ```
 
-Get an item in map by label and type.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetItemInMapN`](../document.lm2#L9906):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_MAP_NOT_ENTERED is set.
 
@@ -2924,13 +3050,7 @@ See also QCBORDecode_GetItemsInMap() for error discussion.
 
 Public function, see header qcbor/qcbor_decode.h file
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetItemInMapN`](../document.lm2#L9906):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:3535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3535)
 
@@ -2941,6 +3061,8 @@ Source: [qcbor_decode.c:3531](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_b66ba4262de31122"></a>
 ## `QCBORDecode_GetItemInMapSZ`
+
+Public function, see header qcbor/qcbor_decode.h file
 
 ### Arguments
 
@@ -2954,8 +3076,6 @@ Source: [qcbor_decode.c:3531](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_GetItemInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t uQcborType , QCBORItem * pItem )
 ```
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Native result:** `void`.
 
@@ -2975,6 +3095,8 @@ Source: [qcbor_decode.c:3570](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_a9f0d8abb54d91b2"></a>
 ## `QCBORDecode_GetItemsInMap`
 
+Get multiple labeled items from a CBOR map efficiently.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2986,7 +3108,16 @@ Source: [qcbor_decode.c:3570](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_GetItemsInMap ( QCBORDecodeContext * pCtx , QCBORItem * pItemList )
 ```
 
-Get multiple labeled items from a CBOR map efficiently.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetItemsInMap`](../document.lm2#L10163):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 pItemList is an array of up to `QCBOR_DECODE_MAX_GET_ITEMS` items,
 terminated by an item with `uLabelType` == `QCBOR_TYPE_NONE`.
@@ -3038,16 +3169,10 @@ unrelated items—not just those being searched for.
 
 Public function, see header qcbor/qcbor_decode.h file
 
-**Native result:** `void`.
-
 sa: QCBORDecode_GetItemInMapN(), QCBORDecode_GetItemInMapSZ() and
 QCBORDecode_GetItemsInMapWithCallback().
 
-**Call shape [`QCBORDecode_GetItemsInMap`](../document.lm2#L10163):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:3986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3986)
 
@@ -3058,6 +3183,8 @@ Source: [qcbor_decode.c:3982](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_3b10f3f342b58df9"></a>
 ## `QCBORDecode_GetItemsInMapWithCallback`
+
+Get a group of labeled items all at once from a map with a callback.
 
 ### Arguments
 
@@ -3072,7 +3199,16 @@ Source: [qcbor_decode.c:3982](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_GetItemsInMapWithCallback ( QCBORDecodeContext * pCtx , QCBORItem * pItemList , void * pCallbackCtx , QCBORItemCallback pfCB )
 ```
 
-Get a group of labeled items all at once from a map with a callback.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetItemsInMapWithCallback`](../document.lm2#L10287):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBORItemCallback
 QCBORItemCallback that is called on
@@ -3092,13 +3228,7 @@ See QCBORItemCallback() for error handling.
 
 Public function, see header qcbor/qcbor_decode.h file
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetItemsInMapWithCallback`](../document.lm2#L10287):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:3996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3996)
 
@@ -3109,6 +3239,8 @@ Source: [qcbor_decode.c:3992](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_4b045a9ddc743e7a"></a>
 ## `QCBORDecode_GetMIMEMessage`
+
+Decode the next item as a MIME message.
 
 ### Arguments
 
@@ -3123,7 +3255,16 @@ Source: [qcbor_decode.c:3992](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBORDecode_GetMIMEMessage ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pMessage , bool * pbIsTag257 )
 ```
 
-Decode the next item as a MIME message.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetMIMEMessage`](../document.lm2#L10830):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 true. The difference between the two is that tag 36 is utf8 and
 tag 257 is a byte string that can carry binary MIME. QCBOR
@@ -3137,13 +3278,7 @@ QCBOR_TYPE_BINARY_MIME.
 This does no translation of line endings. See QCBOREncode_AddText()
 for a discussion of line endings in CBOR.
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetMIMEMessage`](../document.lm2#L10830):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2960)
 
@@ -3219,6 +3354,8 @@ Source: [qcbor_spiffy_decode.h:1907](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_3033a66d80253bbf"></a>
 ## `QCBORDecode_GetMap`
 
+Get the bytes that make up a map.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3231,7 +3368,16 @@ Source: [qcbor_spiffy_decode.h:1907](https://github.com/laurencelundblade/QCBOR/
 static void QCBORDecode_GetMap ( QCBORDecodeContext * pCtx , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
 ```
 
-Get the bytes that make up a map.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetMap`](../document.lm2#L10271):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 pItem will have the label and tags for the array. It is filled
 in the same as if QCBORDecode_GetNext() were called on the map item. In
@@ -3264,13 +3410,7 @@ This uses a few hundred bytes of stack, more than most methods.
 
 See also QCBORDecode_EnterMap().
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetMap`](../document.lm2#L10271):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2338)
 
@@ -3344,6 +3484,8 @@ Source: [qcbor_spiffy_decode.h:936](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_b0a224d1ec3e7b28"></a>
 ## `QCBORDecode_GetNext`
 
+Preorder traversal like QCBORDecode_VGetNext() without use of internal error state.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3357,10 +3499,6 @@ Source: [qcbor_spiffy_decode.h:936](https://github.com/laurencelundblade/QCBOR/b
 QCBORError QCBORDecode_GetNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
 ```
 
-Preorder traversal like QCBORDecode_VGetNext() without use of internal error state.
-
-Public function, see header qcbor/qcbor_decode.h file
-
 **Result:** See error table of decoding errors set by QCBORDecode_VGetNext().
 
 This is the same as QCBORDecode_VGetNext() except it
@@ -3373,6 +3511,13 @@ even if the decoder is in the error state.
 document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
+
 **C implementation:** [qcbor_decode.c:2705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2705)
 
 Source: [qcbor_decode.c:2701](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2701) · [qcbor_decode.h:982](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L982) · [qcbor_decode.h:996](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L996)
@@ -3382,6 +3527,8 @@ Source: [qcbor_decode.c:2701](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_cb8e2c52bfe288b2"></a>
 ## `QCBORDecode_GetNextWithTags`
+
+Deprecated -- Gets the next item including full list of tags for item.
 
 ### Arguments
 
@@ -3396,12 +3543,6 @@ Source: [qcbor_decode.c:2701](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 QCBORError QCBORDecode_GetNextWithTags ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem , QCBORTagListOut * pTagList )
 ```
-
-Deprecated -- Gets the next item including full list of tags for item.
-
-QCBORTagListOut.
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Result:** See return values for QCBORDecode_GetNext().
 
@@ -3434,6 +3575,15 @@ hold all the tags for the item.
 document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBORTagListOut.
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
+
 **C implementation:** [qcbor_decode.c:2783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2783)
 
 Source: [qcbor_decode.c:2779](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2779) · [qcbor_decode.h:1587](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1587) · [qcbor_decode.h:1622](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1622)
@@ -3443,6 +3593,8 @@ Source: [qcbor_decode.c:2779](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_d5ae757195ca7bc1"></a>
 ## `QCBORDecode_GetNthTag`
+
+Returns the tag numbers for an item.
 
 ### Arguments
 
@@ -3458,7 +3610,25 @@ Source: [qcbor_decode.c:2779](https://github.com/laurencelundblade/QCBOR/blob/7a
 uint64_t QCBORDecode_GetNthTag ( QCBORDecodeContext * pCtx , const QCBORItem * pItem , uint32_t uIndex )
 ```
 
-Returns the tag numbers for an item.
+**Result:** The nth tag number or CBOR_TAG_INVALID64.
+
+When QCBOR decodes an item that is a tag, it will fully decode tags
+it is able to. Tags that it is unable to process are put in a list
+in the QCBORItem.
+
+Tags nest. Here the tag with index 0 has the data item as its content. The
+tag with index 1 has the tag at index 0 has its content and so forth.
+
+Deep tag nesting is rare so this implementation imposes a limit of
+
+**Call shape [`QCBORDecode_GetNthTag`](../document.lm2#L10333):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_MAX_TAGS_PER_ITEM on nesting and returns @ref
 QCBOR_ERR_TOO_MANY_TAGS if there are more. This is a limit of this
@@ -3478,22 +3648,7 @@ item or no tag at `uIndex.`
 
 Public function, see header qcbor/qcbor_decode.h file
 
-**Result:** The nth tag number or CBOR_TAG_INVALID64.
-
-When QCBOR decodes an item that is a tag, it will fully decode tags
-it is able to. Tags that it is unable to process are put in a list
-in the QCBORItem.
-
-Tags nest. Here the tag with index 0 has the data item as its content. The
-tag with index 1 has the tag at index 0 has its content and so forth.
-
-Deep tag nesting is rare so this implementation imposes a limit of
-
-**Call shape [`QCBORDecode_GetNthTag`](../document.lm2#L10333):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:2902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2902)
 
@@ -3504,6 +3659,8 @@ Source: [qcbor_decode.c:2898](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_cc95a573f602c605"></a>
 ## `QCBORDecode_GetNthTagOfLast`
+
+Returns the tag numbers for last-decoded item.
 
 ### Arguments
 
@@ -3517,14 +3674,6 @@ Source: [qcbor_decode.c:2898](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 uint64_t QCBORDecode_GetNthTagOfLast ( const QCBORDecodeContext * pCtx , uint32_t uIndex )
 ```
-
-Returns the tag numbers for last-decoded item.
-
-QCBORItem, so it is not necessary.
-
-If a decoding error is set, then this returns CBOR_TAG_INVALID64.
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Result:** The nth tag number or CBOR_TAG_INVALID64.
 
@@ -3542,6 +3691,17 @@ QCBORDecode_VGetNextConsume() but these all return a
 document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBORItem, so it is not necessary.
+
+If a decoding error is set, then this returns CBOR_TAG_INVALID64.
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
+
 **C implementation:** [qcbor_decode.c:2929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2929)
 
 Source: [qcbor_decode.c:2925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2925) · [qcbor_decode.h:1166](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1166) · [qcbor_decode.h:1186](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1186)
@@ -3551,6 +3711,8 @@ Source: [qcbor_decode.c:2925](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_db2cb44ee7e57ee0"></a>
 ## `QCBORDecode_GetNull`
+
+Decode the next item as a null.
 
 ### Arguments
 
@@ -3562,12 +3724,6 @@ Source: [qcbor_decode.c:2925](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBORDecode_GetNull ( QCBORDecodeContext * pCtx )
 ```
 
-Decode the next item as a null.
-
-null. The reason to call this is to see if an error is returned
-or not indicating whether the item is a CBOR null. If it is not
-then the `QCBOR_ERR_UNEXPECTED_TYPE` error is set.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetNull`](../document.lm2#L13829):**
@@ -3575,6 +3731,15 @@ then the `QCBOR_ERR_UNEXPECTED_TYPE` error is set.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+null. The reason to call this is to see if an error is returned
+or not indicating whether the item is a CBOR null. If it is not
+then the `QCBOR_ERR_UNEXPECTED_TYPE` error is set.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2617)
 
@@ -3644,6 +3809,8 @@ Source: [qcbor_spiffy_decode.h:1172](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_9032818cd0eabe55"></a>
 ## `QCBORDecode_GetRegex`
 
+Decode the next item as a regular expression.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3656,10 +3823,6 @@ Source: [qcbor_spiffy_decode.h:1172](https://github.com/laurencelundblade/QCBOR/
 static void QCBORDecode_GetRegex ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pRegex )
 ```
 
-Decode the next item as a regular expression.
-
-QCBOR_TYPE_REGEX.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetRegex`](../document.lm2#L10778):**
@@ -3667,6 +3830,13 @@ QCBOR_TYPE_REGEX.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_TYPE_REGEX.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2912)
 
@@ -3740,6 +3910,8 @@ Source: [qcbor_spiffy_decode.h:1855](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_9fda14ebdc9eacf6"></a>
 ## `QCBORDecode_GetSimple`
 
+Decode the next item as a CBOR simple value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3751,10 +3923,6 @@ Source: [qcbor_spiffy_decode.h:1855](https://github.com/laurencelundblade/QCBOR/
 void QCBORDecode_GetSimple ( QCBORDecodeContext * pCtx , uint8_t * puSimpleValue )
 ```
 
-Decode the next item as a CBOR simple value.
-
-Public function, see header qcbor/qcbor_decode.h file
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetSimple`](../document.lm2#L10458):**
@@ -3762,6 +3930,13 @@ Public function, see header qcbor/qcbor_decode.h file
 ```lm2
 document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
 
 **C implementation:** [qcbor_decode.c:4657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4657)
 
@@ -3772,6 +3947,8 @@ Source: [qcbor_decode.c:4653](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_04e2d4372bf0581d"></a>
 ## `QCBORDecode_GetSimpleInMapN`
+
+Public function, see header qcbor/qcbor_decode.h file
 
 ### Arguments
 
@@ -3784,8 +3961,6 @@ Source: [qcbor_decode.c:4653](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_GetSimpleInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint8_t * puSimpleValue )
 ```
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Native result:** `void`.
 
@@ -3805,6 +3980,8 @@ Source: [qcbor_decode.c:4664](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_7b6bcef90ca90c5c"></a>
 ## `QCBORDecode_GetSimpleInMapSZ`
 
+Public function, see header qcbor/qcbor_decode.h file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3816,8 +3993,6 @@ Source: [qcbor_decode.c:4664](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_GetSimpleInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint8_t * puSimpleValue )
 ```
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Native result:** `void`.
 
@@ -3837,6 +4012,8 @@ Source: [qcbor_decode.c:4677](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_c752c68d97cb1a7c"></a>
 ## `QCBORDecode_GetTextString`
 
+Decode the next item as a text string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3848,13 +4025,6 @@ Source: [qcbor_decode.c:4677](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBORDecode_GetTextString ( QCBORDecodeContext * pCtx , UsefulBufC * pText )
 ```
 
-Decode the next item as a text string.
-
-QCBOR_ERR_UNEXPECTED_TYPE error is set.
-
-This does no translation of line endings. See QCBOREncode_AddText()
-for a discussion of line endings in CBOR.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetTextString`](../document.lm2#L10314):**
@@ -3862,6 +4032,16 @@ for a discussion of line endings in CBOR.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ERR_UNEXPECTED_TYPE error is set.
+
+This does no translation of line endings. See QCBOREncode_AddText()
+for a discussion of line endings in CBOR.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2571)
 
@@ -3933,6 +4113,8 @@ Source: [qcbor_spiffy_decode.h:513](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_51538dae0c49d0db"></a>
 ## `QCBORDecode_GetUInt64`
 
+Decode next item into an unsigned 64-bit integer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3944,7 +4126,16 @@ Source: [qcbor_spiffy_decode.h:513](https://github.com/laurencelundblade/QCBOR/b
 static void QCBORDecode_GetUInt64 ( QCBORDecodeContext * pCtx , uint64_t * puValue )
 ```
 
-Decode next item into an unsigned 64-bit integer.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetUInt64`](../document.lm2#L10443):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_NUMBER_SIGN_CONVERSION is set if the input is a negative
 integer.
@@ -3953,13 +4144,7 @@ Please see `Decode`-Errors-Overview "Decode Errors Overview".
 
 See also QCBORDecode_GetUInt64Convert() and QCBORDecode_GetUInt64ConvertAll().
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetUInt64`](../document.lm2#L10443):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2222)
 
@@ -3970,6 +4155,8 @@ Source: [qcbor_spiffy_decode.h:355](https://github.com/laurencelundblade/QCBOR/b
 
 <a id="method-capi_801c46144f508163"></a>
 ## `QCBORDecode_GetUInt64Convert`
+
+Decode next item as an unsigned 64-bit integer with basic conversions.
 
 ### Arguments
 
@@ -3983,7 +4170,16 @@ Source: [qcbor_spiffy_decode.h:355](https://github.com/laurencelundblade/QCBOR/b
 static void QCBORDecode_GetUInt64Convert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , uint64_t * puValue )
 ```
 
-Decode next item as an unsigned 64-bit integer with basic conversions.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_GetUInt64Convert`](../document.lm2#L10557):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_HW_FLOAT_DISABLED if a single-precision number is
 encountered. If half-precision support is disabled, this will set
@@ -3997,13 +4193,7 @@ encountered.
 See also QCBORDecode_GetUInt64Convert() and
 QCBORDecode_GetUInt64ConvertAll().
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_GetUInt64Convert`](../document.lm2#L10557):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
-```
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2185)
 
@@ -4014,6 +4204,8 @@ Source: [qcbor_spiffy_decode.h:385](https://github.com/laurencelundblade/QCBOR/b
 
 <a id="method-capi_ec2820adcacffe4e"></a>
 ## `QCBORDecode_GetUInt64ConvertAll`
+
+Decode next item into an unsigned 64-bit integer with conversions
 
 ### Arguments
 
@@ -4026,8 +4218,6 @@ Source: [qcbor_spiffy_decode.h:385](https://github.com/laurencelundblade/QCBOR/b
 ```c
 void QCBORDecode_GetUInt64ConvertAll ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , uint64_t * puValue )
 ```
-
-Decode next item into an unsigned 64-bit integer with conversions
 
 **Native result:** `void`.
 
@@ -4231,6 +4421,8 @@ Source: [qcbor_spiffy_decode.h:380](https://github.com/laurencelundblade/QCBOR/b
 <a id="method-capi_c29ae75e9a8d8d5a"></a>
 ## `QCBORDecode_GetURI`
 
+Decode the next item as a URI.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4243,10 +4435,6 @@ Source: [qcbor_spiffy_decode.h:380](https://github.com/laurencelundblade/QCBOR/b
 static void QCBORDecode_GetURI ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC * pURI )
 ```
 
-Decode the next item as a URI.
-
-QCBOR_TYPE_URI.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetURI`](../document.lm2#L10794):**
@@ -4254,6 +4442,13 @@ QCBOR_TYPE_URI.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_TYPE_URI.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2769)
 
@@ -4327,6 +4522,8 @@ Source: [qcbor_spiffy_decode.h:1745](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_7d2eb9efd5c3f890"></a>
 ## `QCBORDecode_GetUndefined`
 
+Decode the next item as a CBOR "undefined" item.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4337,13 +4534,6 @@ Source: [qcbor_spiffy_decode.h:1745](https://github.com/laurencelundblade/QCBOR/
 static void QCBORDecode_GetUndefined ( QCBORDecodeContext * pCtx )
 ```
 
-Decode the next item as a CBOR "undefined" item.
-
-undefined. The reason to call this is to see if an error is
-returned or not indicating whether the item is a CBOR undefed
-item. If it is not then the `QCBOR_ERR_UNEXPECTED_TYPE` error is
-set.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_GetUndefined`](../document.lm2#L13836):**
@@ -4351,6 +4541,16 @@ set.
 ```lm2
 document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+undefined. The reason to call this is to see if an error is
+returned or not indicating whether the item is a CBOR undefed
+item. If it is not then the `QCBOR_ERR_UNEXPECTED_TYPE` error is
+set.
+
+</details>
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2644)
 
@@ -4420,6 +4620,8 @@ Source: [qcbor_spiffy_decode.h:1195](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_65483e9b2ce7864a"></a>
 ## `QCBORDecode_Init`
 
+Initialize the CBOR decoder context.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4432,10 +4634,6 @@ Source: [qcbor_spiffy_decode.h:1195](https://github.com/laurencelundblade/QCBOR/
 void QCBORDecode_Init ( QCBORDecodeContext * pCtx , UsefulBufC EncodedCBOR , QCBORDecodeMode nMode )
 ```
 
-Initialize the CBOR decoder context.
-
-Public function, see header file
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_Init`](../document.lm2#L8992):**
@@ -4443,6 +4641,13 @@ Public function, see header file
 ```lm2
 document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header file
+
+</details>
 
 **C implementation:** [qcbor_decode.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-656)
 
@@ -4453,6 +4658,8 @@ Source: [qcbor_decode.c:652](https://github.com/laurencelundblade/QCBOR/blob/7a2
 
 <a id="method-capi_f90a71f4dabd3f9b"></a>
 ## `QCBORDecode_IsNotWellFormedError`
+
+Whether an error indicates non-well-formed CBOR.
 
 ### Arguments
 
@@ -4465,8 +4672,6 @@ Source: [qcbor_decode.c:652](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static bool QCBORDecode_IsNotWellFormedError ( QCBORError uErr )
 ```
-
-Whether an error indicates non-well-formed CBOR.
 
 **Result:** `true` if the error code indicates non-well-formed CBOR.
 
@@ -4486,6 +4691,8 @@ Source: [qcbor_decode.h:1317](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_571879618416c0c7"></a>
 ## `QCBORDecode_IsTagged`
 
+Deprecated -- Determine if a CBOR item is a particular tag.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4499,10 +4706,6 @@ Source: [qcbor_decode.h:1317](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 bool QCBORDecode_IsTagged ( QCBORDecodeContext * pCtx , const QCBORItem * pItem , uint64_t uTag )
 ```
-
-Deprecated -- Determine if a CBOR item is a particular tag.
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Result:** true if it was tagged, false if not.
 
@@ -4527,6 +4730,13 @@ this function.
 document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
+
 **C implementation:** [qcbor_decode.c:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2826)
 
 Source: [qcbor_decode.c:2822](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2822) · [qcbor_decode.h:1556](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1556) · [qcbor_decode.h:1582](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1582)
@@ -4536,6 +4746,8 @@ Source: [qcbor_decode.c:2822](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_7a39bb14e002db6a"></a>
 ## `QCBORDecode_IsUnrecoverableError`
+
+Whether a decoding error is recoverable.
 
 ### Arguments
 
@@ -4548,10 +4760,6 @@ Source: [qcbor_decode.c:2822](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static bool QCBORDecode_IsUnrecoverableError ( QCBORError uErr )
 ```
-
-Whether a decoding error is recoverable.
-
-QCBORError.
 
 **Result:** `true` if the error code indicates and uncrecoverable error.
 
@@ -4573,6 +4781,13 @@ The unrecoverable errors are a range of the errors in
 document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBORError.
+
+</details>
+
 **Implementation in header:** [qcbor_decode.h:1681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1681)
 
 Source: [qcbor_decode.h:1327](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1327) · [qcbor_decode.h:1347](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1347)
@@ -4582,6 +4797,8 @@ Source: [qcbor_decode.h:1327](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_d951d800ddd3c79e"></a>
 ## `QCBORDecode_PartialFinish`
+
+Return number of bytes consumed so far.
 
 ### Arguments
 
@@ -4595,10 +4812,6 @@ Source: [qcbor_decode.h:1327](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 QCBORError QCBORDecode_PartialFinish ( QCBORDecodeContext * pCtx , size_t * puConsumed )
 ```
-
-Return number of bytes consumed so far.
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Result:** The same as QCBORDecode_Finish();
 
@@ -4624,6 +4837,13 @@ decoding stopped with no open arrays, maps or byte strings.
 document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
+
 **C implementation:** [qcbor_decode.c:2853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2853)
 
 Source: [qcbor_decode.c:2849](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L2849) · [qcbor_decode.h:1231](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1231) · [qcbor_decode.h:1257](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L1257)
@@ -4633,6 +4853,8 @@ Source: [qcbor_decode.c:2849](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_f87265f93f97a317"></a>
 ## `QCBORDecode_PeekNext`
+
+Get the next data item without consuming it without use of internal error state.
 
 ### Arguments
 
@@ -4647,10 +4869,6 @@ Source: [qcbor_decode.c:2849](https://github.com/laurencelundblade/QCBOR/blob/7a
 QCBORError QCBORDecode_PeekNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
 ```
 
-Get the next data item without consuming it without use of internal error state.
-
-Public function, see header qcbor/qcbor_decode.h file
-
 **Native result:** `QCBORError`.
 
 **Call shape [`QCBORDecode_PeekNext`](../document.lm2#L10121):**
@@ -4658,6 +4876,13 @@ Public function, see header qcbor/qcbor_decode.h file
 ```lm2
 document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
 
 **C implementation:** [qcbor_decode.c:2721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2721)
 
@@ -4668,6 +4893,8 @@ Source: [qcbor_decode.c:2717](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_5b008b01cfe3c1ed"></a>
 ## `QCBORDecode_Private_EnterBoundedMapOrArray`
+
+Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 ### Arguments
 
@@ -4680,8 +4907,6 @@ Source: [qcbor_decode.c:2717](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBORDecode_Private_EnterBoundedMapOrArray ( QCBORDecodeContext * pCtx , uint8_t uType , QCBORItem * pItem )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -4701,6 +4926,8 @@ Source: [qcbor_spiffy_decode.h:2068](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_7a15f3ff18fbde70"></a>
 ## `QCBORDecode_Private_ExitBoundedMapOrArray`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4711,8 +4938,6 @@ Source: [qcbor_spiffy_decode.h:2068](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_ExitBoundedMapOrArray ( QCBORDecodeContext * pCtx , uint8_t uType )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -4732,6 +4957,8 @@ Source: [qcbor_spiffy_decode.h:2074](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_56d2907f64f7d6f7"></a>
 ## `QCBORDecode_Private_GetArrayOrMap`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4744,8 +4971,6 @@ Source: [qcbor_spiffy_decode.h:2074](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetArrayOrMap ( QCBORDecodeContext * pCtx , uint8_t uType , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -4765,6 +4990,8 @@ Source: [qcbor_spiffy_decode.h:2274](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_5664cafa407a243a"></a>
 ## `QCBORDecode_Private_GetDoubleConvert`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4777,8 +5004,6 @@ Source: [qcbor_spiffy_decode.h:2274](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetDoubleConvert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , double * pValue , QCBORItem * pItem )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -4798,6 +5023,8 @@ Source: [qcbor_spiffy_decode.h:2105](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_f7b3fd051f9181b8"></a>
 ## `QCBORDecode_Private_GetDoubleConvertInMapN`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4811,8 +5038,6 @@ Source: [qcbor_spiffy_decode.h:2105](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetDoubleConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , double * pdValue , QCBORItem * pItem )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -4832,6 +5057,8 @@ Source: [qcbor_spiffy_decode.h:2112](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_eebb4071c7a5f6cc"></a>
 ## `QCBORDecode_Private_GetDoubleConvertInMapSZ`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4845,8 +5072,6 @@ Source: [qcbor_spiffy_decode.h:2112](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetDoubleConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , double * pdValue , QCBORItem * pItem )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -4866,6 +5091,8 @@ Source: [qcbor_spiffy_decode.h:2120](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_0522e8e7ca85bde7"></a>
 ## `QCBORDecode_Private_GetInt64Convert`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4879,10 +5106,6 @@ Source: [qcbor_spiffy_decode.h:2120](https://github.com/laurencelundblade/QCBOR/
 void QCBORDecode_Private_GetInt64Convert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , int64_t * pnValue , QCBORItem * pItem )
 ```
 
-Semi-private funcion used by public inline functions. See qcbor_decode.c
-
-Almost-public method to decode a number and convert to int64_t (semi-private).
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_Private_GetInt64Convert`](../document.lm2#L10540):**
@@ -4890,6 +5113,13 @@ Almost-public method to decode a number and convert to int64_t (semi-private).
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Almost-public method to decode a number and convert to int64_t (semi-private).
+
+</details>
 
 **C implementation:** [qcbor_decode.c:5590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5590)
 
@@ -4900,6 +5130,8 @@ Source: [qcbor_decode.c:5579](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_1d18962b5ec167d0"></a>
 ## `QCBORDecode_Private_GetInt64ConvertInMapN`
+
+Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 ### Arguments
 
@@ -4915,10 +5147,6 @@ Source: [qcbor_decode.c:5579](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_Private_GetInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , int64_t * pnValue , QCBORItem * pItem )
 ```
 
-Semi-private funcion used by public inline functions. See qcbor_decode.c
-
-Almost-public method to decode a number and convert to int64_t (semi-private).
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapN`](../document.lm2#L9808):**
@@ -4926,6 +5154,13 @@ Almost-public method to decode a number and convert to int64_t (semi-private).
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Almost-public method to decode a number and convert to int64_t (semi-private).
+
+</details>
 
 **C implementation:** [qcbor_decode.c:5617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5617)
 
@@ -4936,6 +5171,8 @@ Source: [qcbor_decode.c:5605](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_f6d5c30954f1a357"></a>
 ## `QCBORDecode_Private_GetInt64ConvertInMapSZ`
+
+Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 ### Arguments
 
@@ -4951,10 +5188,6 @@ Source: [qcbor_decode.c:5605](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_Private_GetInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , int64_t * pnValue , QCBORItem * pItem )
 ```
 
-Semi-private funcion used by public inline functions. See qcbor_decode.c
-
-Almost-public method to decode a number and convert to int64_t (semi-private).
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapSZ`](../document.lm2#L9273):**
@@ -4962,6 +5195,13 @@ Almost-public method to decode a number and convert to int64_t (semi-private).
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Almost-public method to decode a number and convert to int64_t (semi-private).
+
+</details>
 
 **C implementation:** [qcbor_decode.c:5645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5645)
 
@@ -4972,6 +5212,8 @@ Source: [qcbor_decode.c:5633](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_302e9db6f3f24ce6"></a>
 ## `QCBORDecode_Private_GetMIME`
+
+Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 ### Arguments
 
@@ -4987,8 +5229,6 @@ Source: [qcbor_decode.c:5633](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 QCBORError QCBORDecode_Private_GetMIME ( uint8_t uTagRequirement , const QCBORItem * pItem , UsefulBufC * pMessage , bool * pbIsTag257 )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `QCBORError`.
 
@@ -5008,6 +5248,8 @@ Source: [qcbor_spiffy_decode.h:2173](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_f0cecab83943d12d"></a>
 ## `QCBORDecode_Private_GetTaggedString`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5019,8 +5261,6 @@ Source: [qcbor_spiffy_decode.h:2173](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetTaggedString ( QCBORDecodeContext * pCtx , QCBOR_Private_TagSpec TagSpec , UsefulBufC * pBstr )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -5040,6 +5280,8 @@ Source: [qcbor_spiffy_decode.h:2151](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_c80661fbe60b893c"></a>
 ## `QCBORDecode_Private_GetTaggedStringInMapN`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5052,8 +5294,6 @@ Source: [qcbor_spiffy_decode.h:2151](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetTaggedStringInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , QCBOR_Private_TagSpec TagSpec , UsefulBufC * pString )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -5073,6 +5313,8 @@ Source: [qcbor_spiffy_decode.h:2158](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_2428de3807fdc886"></a>
 ## `QCBORDecode_Private_GetTaggedStringInMapSZ`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5085,8 +5327,6 @@ Source: [qcbor_spiffy_decode.h:2158](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetTaggedStringInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , QCBOR_Private_TagSpec TagSpec , UsefulBufC * pString )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -5106,6 +5346,8 @@ Source: [qcbor_spiffy_decode.h:2165](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_ae754ec887b38f9d"></a>
 ## `QCBORDecode_Private_GetUInt64Convert`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5118,8 +5360,6 @@ Source: [qcbor_spiffy_decode.h:2165](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetUInt64Convert ( QCBORDecodeContext * pCtx , uint32_t uConvertTypes , uint64_t * puValue , QCBORItem * pItem )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -5139,6 +5379,8 @@ Source: [qcbor_spiffy_decode.h:2043](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_b2b95ee9d6aa6758"></a>
 ## `QCBORDecode_Private_GetUInt64ConvertInMapN`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5152,8 +5394,6 @@ Source: [qcbor_spiffy_decode.h:2043](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetUInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , uint32_t uConvertTypes , uint64_t * puValue , QCBORItem * pItem )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -5173,6 +5413,8 @@ Source: [qcbor_spiffy_decode.h:2051](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_3a96df8b7b7e60e0"></a>
 ## `QCBORDecode_Private_GetUInt64ConvertInMapSZ`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5186,8 +5428,6 @@ Source: [qcbor_spiffy_decode.h:2051](https://github.com/laurencelundblade/QCBOR/
 ```c
 void QCBORDecode_Private_GetUInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , const char * szLabel , uint32_t uConvertTypes , uint64_t * puValue , QCBORItem * pItem )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_decode.c
 
 **Native result:** `void`.
 
@@ -5207,6 +5447,8 @@ Source: [qcbor_spiffy_decode.h:2060](https://github.com/laurencelundblade/QCBOR/
 <a id="method-capi_8203417f995bc9ca"></a>
 ## `QCBORDecode_Private_SearchAndGetArrayOrMap`
 
+Semi-private funcion used by public inline functions. See qcbor_decode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5220,10 +5462,6 @@ Source: [qcbor_spiffy_decode.h:2060](https://github.com/laurencelundblade/QCBOR/
 void QCBORDecode_Private_SearchAndGetArrayOrMap ( QCBORDecodeContext * pCtx , QCBORItem * pTarget , QCBORItem * pItem , UsefulBufC * pEncodedCBOR )
 ```
 
-Semi-private funcion used by public inline functions. See qcbor_decode.c
-
-Semi-private. Get pointer, length and item count of an array or map.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_Private_SearchAndGetArrayOrMap`](../document.lm2#L10221):**
@@ -5231,6 +5469,13 @@ Semi-private. Get pointer, length and item count of an array or map.
 ```lm2
 document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Semi-private. Get pointer, length and item count of an array or map.
+
+</details>
 
 **C implementation:** [qcbor_decode.c:3736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3736)
 
@@ -5241,6 +5486,8 @@ Source: [qcbor_decode.c:3725](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_76ff5b7be265bff9"></a>
 ## `QCBORDecode_RetrieveUndecodedInput`
+
+Retrieve the undecoded input buffer.
 
 ### Arguments
 
@@ -5253,8 +5500,6 @@ Source: [qcbor_decode.c:3725](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static UsefulBufC QCBORDecode_RetrieveUndecodedInput ( QCBORDecodeContext * pCtx )
 ```
-
-Retrieve the undecoded input buffer.
 
 **Result:** The input that was given to QCBORDecode_Init().
 
@@ -5276,6 +5521,8 @@ Source: [qcbor_decode.h:1260](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_ccbcbd1666b2789f"></a>
 ## `QCBORDecode_Rewind`
 
+Reset traversal cursor to start of map, array, byte-string wrapped CBOR or start of input.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5286,10 +5533,6 @@ Source: [qcbor_decode.h:1260](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_Rewind ( QCBORDecodeContext * pCtx )
 ```
 
-Reset traversal cursor to start of map, array, byte-string wrapped CBOR or start of input.
-
-Public function, see header qcbor/qcbor_decode.h file
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_Rewind`](../document.lm2#L13846):**
@@ -5297,6 +5540,13 @@ Public function, see header qcbor/qcbor_decode.h file
 ```lm2
 document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
 
 **C implementation:** [qcbor_decode.c:3263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3263)
 
@@ -5307,6 +5557,8 @@ Source: [qcbor_decode.c:3259](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_0167fbf710a5c6d6"></a>
 ## `QCBORDecode_SetCallerConfiguredTagList`
+
+Deprecated -- Configure list of caller-selected tags to be recognized.
 
 ### Arguments
 
@@ -5319,10 +5571,6 @@ Source: [qcbor_decode.c:3259](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_SetCallerConfiguredTagList ( QCBORDecodeContext * pCtx , const QCBORTagListIn * pTagList )
 ```
 
-Deprecated -- Configure list of caller-selected tags to be recognized.
-
-Deprecated public function, see header file
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_SetCallerConfiguredTagList`](../document.lm2#L10368):**
@@ -5330,6 +5578,13 @@ Deprecated public function, see header file
 ```lm2
 document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Deprecated public function, see header file
+
+</details>
 
 **C implementation:** [qcbor_decode.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-698)
 
@@ -5340,6 +5595,8 @@ Source: [qcbor_decode.c:694](https://github.com/laurencelundblade/QCBOR/blob/7a2
 
 <a id="method-capi_d11ccf369440d35e"></a>
 ## `QCBORDecode_SetError`
+
+Manually set error condition, or set user-defined error.
 
 ### Arguments
 
@@ -5352,11 +5609,6 @@ Source: [qcbor_decode.c:694](https://github.com/laurencelundblade/QCBOR/blob/7a2
 static void QCBORDecode_SetError ( QCBORDecodeContext * pCtx , QCBORError uError )
 ```
 
-Manually set error condition, or set user-defined error.
-
-QCBOR_ERR_LAST_USER_DEFINED, but it is OK to set QCBOR-defined
-error codes too.
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_SetError`](../document.lm2#L8929):**
@@ -5364,6 +5616,14 @@ error codes too.
 ```lm2
 document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ERR_LAST_USER_DEFINED, but it is OK to set QCBOR-defined
+error codes too.
+
+</details>
 
 **Implementation in header:** [qcbor_decode.h:1693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1693)
 
@@ -5374,6 +5634,8 @@ Source: [qcbor_decode.h:1350](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_d264ed79f438c7c1"></a>
 ## `QCBORDecode_SetMemPool`
+
+Set up the MemPool string allocator for indefinite-length strings.
 
 ### Arguments
 
@@ -5388,10 +5650,6 @@ Source: [qcbor_decode.h:1350](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 QCBORError QCBORDecode_SetMemPool ( QCBORDecodeContext * pCtx , UsefulBuf MemPool , bool bAllStrings )
 ```
-
-Set up the MemPool string allocator for indefinite-length strings.
-
-Public function, see header qcbor/qcbor_decode.h file
 
 **Result:** Error if the MemPool was greater than `UINT32_MAX`
 or less than `QCBOR_DECODE_MIN_MEM_POOL_SIZE`.
@@ -5436,6 +5694,13 @@ if this one isn't sufficient.
 document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
+
 **C implementation:** [qcbor_decode.c:3105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3105)
 
 Source: [qcbor_decode.c:3101](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_decode.c#L3101) · [qcbor_decode.h:707](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L707) · [qcbor_decode.h:754](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_decode.h#L754)
@@ -5445,6 +5710,8 @@ Source: [qcbor_decode.c:3101](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_825025ca7b5c0f11"></a>
 ## `QCBORDecode_SetUpAllocator`
+
+Sets up a custom string allocator for indefinite-length strings
 
 ### Arguments
 
@@ -5459,7 +5726,16 @@ Source: [qcbor_decode.c:3101](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_SetUpAllocator ( QCBORDecodeContext * pCtx , QCBORStringAllocate pfAllocateFunction , void * pAllocateContext , bool bAllStrings )
 ```
 
-Sets up a custom string allocator for indefinite-length strings
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_SetUpAllocator`](../document.lm2#L8952):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBORDecode_MakeMallocStringAllocator(). It will return a
 function and pointer that can be given here as `pAllocatorFunction`
@@ -5470,13 +5746,7 @@ separate GitHub repository.
 
 Public function, see header file
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_SetUpAllocator`](../document.lm2#L8952):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-680)
 
@@ -5487,6 +5757,8 @@ Source: [qcbor_decode.c:676](https://github.com/laurencelundblade/QCBOR/blob/7a2
 
 <a id="method-capi_41e3bf8a693424ba"></a>
 ## `QCBORDecode_Tell`
+
+Get the current traversal cursort offset in the input CBOR.
 
 ### Arguments
 
@@ -5500,7 +5772,24 @@ Source: [qcbor_decode.c:676](https://github.com/laurencelundblade/QCBOR/blob/7a2
 static uint32_t QCBORDecode_Tell ( QCBORDecodeContext * pCtx )
 ```
 
-Get the current traversal cursort offset in the input CBOR.
+**Result:** The traversal cursor offset or `UINT32_MAX.`
+
+The position returned is always the start of the next item that
+would be next decoded with QCBORDecode_VGetNext(). The cursor
+returned may be at the end of the input in which case the next call
+to QCBORDecode_VGetNext() will result in the @ref
+QCBOR_ERR_NO_MORE_ITEMS. See also QCBORDecode_AtEnd().
+
+If the decoder is in error state from previous decoding,
+
+**Call shape [`QCBORDecode_Tell`](../document.lm2#L13791):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 UINT32_MAX is returned.
 
@@ -5530,21 +5819,7 @@ then it is possible to decode to the end.
 There is no corresponding seek method because it is too complicated
 to restore the internal decoder state that tracks nesting.
 
-**Result:** The traversal cursor offset or `UINT32_MAX.`
-
-The position returned is always the start of the next item that
-would be next decoded with QCBORDecode_VGetNext(). The cursor
-returned may be at the end of the input in which case the next call
-to QCBORDecode_VGetNext() will result in the @ref
-QCBOR_ERR_NO_MORE_ITEMS. See also QCBORDecode_AtEnd().
-
-If the decoder is in error state from previous decoding,
-
-**Call shape [`QCBORDecode_Tell`](../document.lm2#L13791):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
-```
+</details>
 
 **Implementation in header:** [qcbor_decode.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1639)
 
@@ -5555,6 +5830,8 @@ Source: [qcbor_decode.h:1067](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_0abfc7e49af93ae4"></a>
 ## `QCBORDecode_VGetNext`
+
+Get the next item (integer, byte string, array...) in the preorder traversal of the CBOR tree.
 
 ### Arguments
 
@@ -5567,7 +5844,35 @@ Source: [qcbor_decode.h:1067](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_VGetNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
 ```
 
-Get the next item (integer, byte string, array...) in the preorder traversal of the CBOR tree.
+**Native result:** `void`.
+
+**Upstream example:**
+
+```c
+Data Item           Nesting Level
+integer                     0
+byte string                 0
+```
+
+**Upstream example:**
+
+```c
+Data Item           Nesting Level
+integer                     0
+array with 2 items          0
+   byte string              1
+   byte string              1
+integer                     0
+```
+
+**Call shape [`QCBORDecode_VGetNext`](../document.lm2#L10132):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 pDecodedItem is filled from the decoded item. Generally, the
 following data is returned in the structure:
@@ -5615,12 +5920,16 @@ In `QCBORItem`, `uNextNestLevel` is the nesting level for the
 next call to QCBORDecode_VGetNext(). It indicates if any maps or
 arrays were closed out during the processing of the just-fetched
 QCBORItem. This processing includes a look-ahead for any
-breaks that close out indefinite-length arrays or maps. This value
+breaks that close out indefinite-length arrays or maps.
+
+This value
 is needed to be able to understand the hierarchical structure. If
 uNextNestLevel is not equal to `uNestLevel` the end of the
 current map or array has been encountered. This works for both
 definite and indefinite-length arrays so it is the best way to find the
-end of a map or array. Alternatively, for definite-length arrays,
+end of a map or array.
+
+Alternatively, for definite-length arrays,
 QCBORItem.val.uCount contains the number of items in the
 array. For indefinite-length arrays, `QCBORItem.val.uCount`
 is `UINT16_MAX.`
@@ -5716,32 +6025,7 @@ that, this implementation does no dynamic memory allocation.
 
 Public function, see header qcbor/qcbor_decode.h file
 
-**Native result:** `void`.
-
-**Upstream example:**
-
-```c
-Data Item           Nesting Level
-integer                     0
-byte string                 0
-```
-
-**Upstream example:**
-
-```c
-Data Item           Nesting Level
-integer                     0
-array with 2 items          0
-   byte string              1
-   byte string              1
-integer                     0
-```
-
-**Call shape [`QCBORDecode_VGetNext`](../document.lm2#L10132):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2766)
 
@@ -5752,6 +6036,8 @@ Source: [qcbor_decode.c:2762](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_d45699224b6002f6"></a>
 ## `QCBORDecode_VGetNextConsume`
+
+Get the next item, fully consuming it if it is a map or array.
 
 ### Arguments
 
@@ -5764,7 +6050,16 @@ Source: [qcbor_decode.c:2762](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_VGetNextConsume ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
 ```
 
-Get the next item, fully consuming it if it is a map or array.
+**Native result:** `void`.
+
+**Call shape [`QCBORDecode_VGetNextConsume`](../document.lm2#L10139):**
+
+```lm2
+document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 pItem returned is the same as QCBORDecode_VGetNext(). If the
 item is an array or map, the entire contents of the array or map
@@ -5784,13 +6079,7 @@ QCBORDecode_Rewind().
 
 Public function, see header qcbor/qcbor_decode.h file
 
-**Native result:** `void`.
-
-**Call shape [`QCBORDecode_VGetNextConsume`](../document.lm2#L10139):**
-
-```lm2
-document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
-```
+</details>
 
 **C implementation:** [qcbor_decode.c:3203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3203)
 
@@ -5801,6 +6090,8 @@ Source: [qcbor_decode.c:3199](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_a3fcb4a007d8fc69"></a>
 ## `QCBORDecode_VPeekNext`
+
+Get the next data item without consuming it.
 
 ### Arguments
 
@@ -5813,12 +6104,6 @@ Source: [qcbor_decode.c:3199](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBORDecode_VPeekNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedItem )
 ```
 
-Get the next data item without consuming it.
-
-pDecodedItem.
-
-Public function, see header qcbor/qcbor_decode.h file
-
 **Native result:** `void`.
 
 **Call shape [`QCBORDecode_VPeekNext`](../document.lm2#L10152):**
@@ -5826,6 +6111,15 @@ Public function, see header qcbor/qcbor_decode.h file
 ```lm2
 document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pDecodedItem.
+
+Public function, see header qcbor/qcbor_decode.h file
+
+</details>
 
 **C implementation:** [qcbor_decode.c:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-2739)
 
@@ -5837,6 +6131,8 @@ Source: [qcbor_decode.c:2735](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_a616d2201b55f6ca"></a>
 ## `QCBOREncode_AddB64Text`
 
+Use QCBOREncode_AddTB64Text() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5847,8 +6143,6 @@ Source: [qcbor_decode.c:2735](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddB64Text ( QCBOREncodeContext * pCtx , UsefulBufC B64Text )
 ```
-
-Use QCBOREncode_AddTB64Text() instead
 
 **Native result:** `void`.
 
@@ -5868,6 +6162,8 @@ Source: [qcbor_encode.h:2422](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_7ba1112261d1cc6d"></a>
 ## `QCBOREncode_AddB64TextToMap`
 
+Use QCBOREncode_AddTB64TextToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5879,8 +6175,6 @@ Source: [qcbor_encode.h:2422](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddB64TextToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC B64Text )
 ```
-
-Use QCBOREncode_AddTB64TextToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -5900,6 +6194,8 @@ Source: [qcbor_encode.h:2426](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_3b823661a0dadfe3"></a>
 ## `QCBOREncode_AddB64TextToMapN`
 
+Use QCBOREncode_AddTB64TextToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5911,8 +6207,6 @@ Source: [qcbor_encode.h:2426](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddB64TextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC B64Text )
 ```
-
-Use QCBOREncode_AddTB64TextToMapN() instead
 
 **Native result:** `void`.
 
@@ -5932,6 +6226,8 @@ Source: [qcbor_encode.h:2430](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_64240c88dd3bdd07"></a>
 ## `QCBOREncode_AddB64URLText`
 
+Use QCBOREncode_AddTB64URLText() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5942,8 +6238,6 @@ Source: [qcbor_encode.h:2430](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddB64URLText ( QCBOREncodeContext * pCtx , UsefulBufC B64Text )
 ```
-
-Use QCBOREncode_AddTB64URLText() instead
 
 **Native result:** `void`.
 
@@ -5963,6 +6257,8 @@ Source: [qcbor_encode.h:2434](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_121a34921b0888d9"></a>
 ## `QCBOREncode_AddB64URLTextToMap`
 
+Use QCBOREncode_AddTB64URLTextToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5974,8 +6270,6 @@ Source: [qcbor_encode.h:2434](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddB64URLTextToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC B64Text )
 ```
-
-Use QCBOREncode_AddTB64URLTextToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -5995,6 +6289,8 @@ Source: [qcbor_encode.h:2438](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_1c1b9df43a2c9bf8"></a>
 ## `QCBOREncode_AddB64URLTextToMapN`
 
+Use QCBOREncode_AddTB64URLTextToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6006,8 +6302,6 @@ Source: [qcbor_encode.h:2438](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddB64URLTextToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC B64Text )
 ```
-
-Use QCBOREncode_AddTB64URLTextToMapN() instead
 
 **Native result:** `void`.
 
@@ -6027,6 +6321,8 @@ Source: [qcbor_encode.h:2444](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_8c3310b3d1c98fb6"></a>
 ## `QCBOREncode_AddBigFloat`
 
+Use QCBOREncode_AddTBigFloat() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6038,8 +6334,6 @@ Source: [qcbor_encode.h:2444](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBigFloat ( QCBOREncodeContext * pCtx , int64_t nMantissa , int64_t nBase2Exponent )
 ```
-
-Use QCBOREncode_AddTBigFloat() instead
 
 **Native result:** `void`.
 
@@ -6059,6 +6353,8 @@ Source: [qcbor_encode.h:2366](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_8db36298ed9b31f1"></a>
 ## `QCBOREncode_AddBigFloatBigNum`
 
+Use QCBOREncode_AddTBigFloatBigNum() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6071,8 +6367,6 @@ Source: [qcbor_encode.h:2366](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBigFloatBigNum ( QCBOREncodeContext * pCtx , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
 ```
-
-Use QCBOREncode_AddTBigFloatBigNum() instead
 
 **Native result:** `void`.
 
@@ -6092,6 +6386,8 @@ Source: [qcbor_encode.h:2386](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_37ca9dadc56ab263"></a>
 ## `QCBOREncode_AddBigFloatBigNumToMap`
 
+Use QCBOREncode_AddTBigFloatBigNumToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6105,8 +6401,6 @@ Source: [qcbor_encode.h:2386](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBigFloatBigNumToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
 ```
-
-Use QCBOREncode_AddTBigFloatBigNumToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -6126,6 +6420,8 @@ Source: [qcbor_encode.h:2393](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_8cc94a0cb03f6ac6"></a>
 ## `QCBOREncode_AddBigFloatBigNumToMapN`
 
+Use QCBOREncode_AddTBigFloatBigNumToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6139,8 +6435,6 @@ Source: [qcbor_encode.h:2393](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBigFloatBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
 ```
-
-Use QCBOREncode_AddTBigFloatBigNumToMapN() instead
 
 **Native result:** `void`.
 
@@ -6160,6 +6454,8 @@ Source: [qcbor_encode.h:2401](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_27d3ed680c38701d"></a>
 ## `QCBOREncode_AddBigFloatToMap`
 
+Use QCBOREncode_AddTBigFloatToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6172,8 +6468,6 @@ Source: [qcbor_encode.h:2401](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBigFloatToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nMantissa , int64_t nBase2Exponent )
 ```
-
-Use QCBOREncode_AddTBigFloatToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -6193,6 +6487,8 @@ Source: [qcbor_encode.h:2372](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_2ddc351002304c94"></a>
 ## `QCBOREncode_AddBigFloatToMapN`
 
+Use QCBOREncode_AddTBigFloatToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6205,8 +6501,6 @@ Source: [qcbor_encode.h:2372](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBigFloatToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nMantissa , int64_t nBase2Exponent )
 ```
-
-Use QCBOREncode_AddTBigFloatToMapN() instead
 
 **Native result:** `void`.
 
@@ -6226,6 +6520,8 @@ Source: [qcbor_encode.h:2379](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_b3c4a47ced47db59"></a>
 ## `QCBOREncode_AddBinaryUUID`
 
+Use QCBOREncode_AddTBinaryUUID() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6236,8 +6532,6 @@ Source: [qcbor_encode.h:2379](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBinaryUUID ( QCBOREncodeContext * pCtx , UsefulBufC Bytes )
 ```
-
-Use QCBOREncode_AddTBinaryUUID() instead
 
 **Native result:** `void`.
 
@@ -6257,6 +6551,8 @@ Source: [qcbor_encode.h:2280](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_f96b159b6b25f8b2"></a>
 ## `QCBOREncode_AddBinaryUUIDToMap`
 
+Use QCBOREncode_AddTBinaryUUIDToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6268,8 +6564,6 @@ Source: [qcbor_encode.h:2280](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBinaryUUIDToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
 ```
-
-Use QCBOREncode_AddTBinaryUUIDToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -6289,6 +6583,8 @@ Source: [qcbor_encode.h:2284](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_fdfa761053be03b3"></a>
 ## `QCBOREncode_AddBinaryUUIDToMapN`
 
+Use QCBOREncode_AddTBinaryUUIDToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6300,8 +6596,6 @@ Source: [qcbor_encode.h:2284](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBinaryUUIDToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Bytes )
 ```
-
-Use QCBOREncode_AddTBinaryUUIDToMapN() instead
 
 **Native result:** `void`.
 
@@ -6321,6 +6615,8 @@ Source: [qcbor_encode.h:2288](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_8163573b9a7410f4"></a>
 ## `QCBOREncode_AddBool`
 
+Add a standard Boolean.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6331,8 +6627,6 @@ Source: [qcbor_encode.h:2288](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBool ( QCBOREncodeContext * pCtx , bool b )
 ```
-
-Add a standard Boolean.
 
 **Native result:** `void`.
 
@@ -6352,6 +6646,8 @@ Source: [qcbor_encode.h:1540](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_0ed7036221e72333"></a>
 ## `QCBOREncode_AddBoolToMap`
 
+Use QCBOREncode_AddBoolToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6363,8 +6659,6 @@ Source: [qcbor_encode.h:1540](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBoolToMap ( QCBOREncodeContext * pCtx , const char * szLabel , bool b )
 ```
-
-Use QCBOREncode_AddBoolToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -6444,6 +6738,8 @@ Source: [qcbor_encode.h:1554](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_123eb2a2fe9749e8"></a>
 ## `QCBOREncode_AddBytes`
 
+Add a byte string to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6454,8 +6750,6 @@ Source: [qcbor_encode.h:1554](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBytes ( QCBOREncodeContext * pCtx , UsefulBufC Bytes )
 ```
-
-Add a byte string to the encoded output.
 
 **Native result:** `void`.
 
@@ -6475,6 +6769,8 @@ Source: [qcbor_encode.h:868](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_da18987150e50bfc"></a>
 ## `QCBOREncode_AddBytesLenOnly`
 
+Semi-private method to add only the type and length of a byte string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6485,8 +6781,6 @@ Source: [qcbor_encode.h:868](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddBytesLenOnly ( QCBOREncodeContext * pCtx , UsefulBufC Bytes )
 ```
-
-Semi-private method to add only the type and length of a byte string.
 
 **Native result:** `void`.
 
@@ -6566,6 +6860,8 @@ Source: [qcbor_encode.h:2671](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_b183e9e1084f0b3a"></a>
 ## `QCBOREncode_AddBytesToMap`
 
+Use QCBOREncode_AddBytesToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6577,8 +6873,6 @@ Source: [qcbor_encode.h:2671](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddBytesToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Bytes )
 ```
-
-Use QCBOREncode_AddBytesToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -6658,6 +6952,8 @@ Source: [qcbor_encode.h:885](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_e7c7fa8af9fc6ed3"></a>
 ## `QCBOREncode_AddDateEpoch`
 
+Use QCBOREncode_AddTDateEpoch() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6668,8 +6964,6 @@ Source: [qcbor_encode.h:885](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddDateEpoch ( QCBOREncodeContext * pCtx , int64_t nDate )
 ```
-
-Use QCBOREncode_AddTDateEpoch() instead
 
 **Native result:** `void`.
 
@@ -6689,6 +6983,8 @@ Source: [qcbor_encode.h:2264](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_16382eae73da181b"></a>
 ## `QCBOREncode_AddDateEpochToMap`
 
+Use QCBOREncode_AddTDateEpochToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6700,8 +6996,6 @@ Source: [qcbor_encode.h:2264](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDateEpochToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nDate )
 ```
-
-Use QCBOREncode_AddTDateEpochToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -6721,6 +7015,8 @@ Source: [qcbor_encode.h:2268](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_035901e701535699"></a>
 ## `QCBOREncode_AddDateEpochToMapN`
 
+Use QCBOREncode_AddTDateEpochToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6732,8 +7028,6 @@ Source: [qcbor_encode.h:2268](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDateEpochToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nDate )
 ```
-
-Use QCBOREncode_AddTDateEpochToMapN() instead
 
 **Native result:** `void`.
 
@@ -6753,6 +7047,8 @@ Source: [qcbor_encode.h:2272](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_552b731ae8681f2c"></a>
 ## `QCBOREncode_AddDateString`
 
+Use QCBOREncode_AddTDateString() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6763,8 +7059,6 @@ Source: [qcbor_encode.h:2272](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDateString ( QCBOREncodeContext * pCtx , const char * szDate )
 ```
-
-Use QCBOREncode_AddTDateString() instead
 
 **Native result:** `void`.
 
@@ -6784,6 +7078,8 @@ Source: [qcbor_encode.h:2482](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_3fc331892ef1abe2"></a>
 ## `QCBOREncode_AddDateStringToMap`
 
+Use QCBOREncode_AddTDateStringToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6795,8 +7091,6 @@ Source: [qcbor_encode.h:2482](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDateStringToMap ( QCBOREncodeContext * pCtx , const char * szLabel , const char * szDate )
 ```
-
-Use QCBOREncode_AddTDateStringToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -6816,6 +7110,8 @@ Source: [qcbor_encode.h:2486](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_0344642129de2da8"></a>
 ## `QCBOREncode_AddDateStringToMapN`
 
+Use QCBOREncode_AddTDateStringToMapN instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6827,8 +7123,6 @@ Source: [qcbor_encode.h:2486](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDateStringToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , const char * szDate )
 ```
-
-Use QCBOREncode_AddTDateStringToMapN instead
 
 **Native result:** `void`.
 
@@ -6848,6 +7142,8 @@ Source: [qcbor_encode.h:2492](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_de03b68b2e90f32d"></a>
 ## `QCBOREncode_AddDecimalFraction`
 
+Use QCBOREncode_AddTDecimalFraction() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6859,8 +7155,6 @@ Source: [qcbor_encode.h:2492](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDecimalFraction ( QCBOREncodeContext * pCtx , int64_t nMantissa , int64_t nBase10Exponent )
 ```
-
-Use QCBOREncode_AddTDecimalFraction() instead
 
 **Native result:** `void`.
 
@@ -6880,6 +7174,8 @@ Source: [qcbor_encode.h:2323](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_67abd936248ab31a"></a>
 ## `QCBOREncode_AddDecimalFractionBigNum`
 
+Use QCBOREncode_AddTDecimalFractionBigNum() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6892,8 +7188,6 @@ Source: [qcbor_encode.h:2323](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDecimalFractionBigNum ( QCBOREncodeContext * pCtx , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
 ```
-
-Use QCBOREncode_AddTDecimalFractionBigNum() instead
 
 **Native result:** `void`.
 
@@ -6913,6 +7207,8 @@ Source: [qcbor_encode.h:2343](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_3ce5209b9d31312a"></a>
 ## `QCBOREncode_AddDecimalFractionBigNumToMapN`
 
+Use QCBOREncode_AddTDecimalFractionBigNumToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6926,8 +7222,6 @@ Source: [qcbor_encode.h:2343](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDecimalFractionBigNumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
 ```
-
-Use QCBOREncode_AddTDecimalFractionBigNumToMapN() instead
 
 **Native result:** `void`.
 
@@ -6947,6 +7241,8 @@ Source: [qcbor_encode.h:2358](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_44f8bfbd2287a318"></a>
 ## `QCBOREncode_AddDecimalFractionBigNumToMapSZ`
 
+Use QCBOREncode_AddTDecimalFractionBigNumToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6960,8 +7256,6 @@ Source: [qcbor_encode.h:2358](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDecimalFractionBigNumToMapSZ ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
 ```
-
-Use QCBOREncode_AddTDecimalFractionBigNumToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -6981,6 +7275,8 @@ Source: [qcbor_encode.h:2350](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_7a7cb70cfd82e704"></a>
 ## `QCBOREncode_AddDecimalFractionToMap`
 
+Use QCBOREncode_AddTDecimalFractionToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6993,8 +7289,6 @@ Source: [qcbor_encode.h:2350](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDecimalFractionToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nMantissa , int64_t nBase10Exponent )
 ```
-
-Use QCBOREncode_AddTDecimalFractionToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -7014,6 +7308,8 @@ Source: [qcbor_encode.h:2329](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_b0ed83355d8a7fbf"></a>
 ## `QCBOREncode_AddDecimalFractionToMapN`
 
+Use QCBOREncode_AddTDecimalFractionToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7026,8 +7322,6 @@ Source: [qcbor_encode.h:2329](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDecimalFractionToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , int64_t nMantissa , int64_t nBase10Exponent )
 ```
-
-Use QCBOREncode_AddTDecimalFractionToMapN() instead
 
 **Native result:** `void`.
 
@@ -7047,6 +7341,8 @@ Source: [qcbor_encode.h:2336](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_22e9f0f1c56f8760"></a>
 ## `QCBOREncode_AddDouble`
 
+Add a double-precision floating-point number to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7057,8 +7353,6 @@ Source: [qcbor_encode.h:2336](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddDouble ( QCBOREncodeContext * pCtx , double dNum )
 ```
-
-Add a double-precision floating-point number to the encoded output.
 
 **Native result:** `void`.
 
@@ -7078,6 +7372,8 @@ Source: [qcbor_encode.h:630](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_44f541a9cdb257ab"></a>
 ## `QCBOREncode_AddDoubleNoPreferred`
 
+Add a double-precision floating-point number without preferred encoding.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7088,8 +7384,6 @@ Source: [qcbor_encode.h:630](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddDoubleNoPreferred ( QCBOREncodeContext * pCtx , double dNum )
 ```
-
-Add a double-precision floating-point number without preferred encoding.
 
 **Native result:** `void`.
 
@@ -7109,6 +7403,8 @@ Source: [qcbor_encode.h:699](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_a50fb9c72b6b14b7"></a>
 ## `QCBOREncode_AddDoubleNoPreferredToMap`
 
+Use QCBOREncode_AddDoubleNoPreferredToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7120,8 +7416,6 @@ Source: [qcbor_encode.h:699](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddDoubleNoPreferredToMap ( QCBOREncodeContext * pCtx , const char * szLabel , double dNum )
 ```
-
-Use QCBOREncode_AddDoubleNoPreferredToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -7201,6 +7495,8 @@ Source: [qcbor_encode.h:717](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_ad97eb14f1dd8dfc"></a>
 ## `QCBOREncode_AddDoubleToMap`
 
+Use QCBOREncode_AddDoubleToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7212,8 +7508,6 @@ Source: [qcbor_encode.h:717](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddDoubleToMap ( QCBOREncodeContext * pCtx , const char * szLabel , double dNum )
 ```
-
-Use QCBOREncode_AddDoubleToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -7293,6 +7587,8 @@ Source: [qcbor_encode.h:670](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_975fb575b95f18af"></a>
 ## `QCBOREncode_AddEncoded`
 
+Add some already-encoded CBOR bytes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7303,8 +7599,6 @@ Source: [qcbor_encode.h:670](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 void QCBOREncode_AddEncoded ( QCBOREncodeContext * pCtx , UsefulBufC Encoded )
 ```
-
-Add some already-encoded CBOR bytes.
 
 **Native result:** `void`.
 
@@ -7324,6 +7618,8 @@ Source: [qcbor_encode.h:1948](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_2a8f5b6a50d16cbb"></a>
 ## `QCBOREncode_AddEncodedToMap`
 
+Use QCBOREncode_AddEncodedToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7335,8 +7631,6 @@ Source: [qcbor_encode.h:1948](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddEncodedToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Encoded )
 ```
-
-Use QCBOREncode_AddEncodedToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -7416,6 +7710,8 @@ Source: [qcbor_encode.h:1970](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_599b14a0d22fed9c"></a>
 ## `QCBOREncode_AddFloat`
 
+Add a single-precision floating-point number to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7426,8 +7722,6 @@ Source: [qcbor_encode.h:1970](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddFloat ( QCBOREncodeContext * pCtx , float fNum )
 ```
-
-Add a single-precision floating-point number to the encoded output.
 
 **Native result:** `void`.
 
@@ -7447,6 +7741,8 @@ Source: [qcbor_encode.h:676](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_f8379f8076741be0"></a>
 ## `QCBOREncode_AddFloatNoPreferred`
 
+Add a single-precision floating-point number without preferred encoding.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7457,8 +7753,6 @@ Source: [qcbor_encode.h:676](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddFloatNoPreferred ( QCBOREncodeContext * pCtx , float fNum )
 ```
-
-Add a single-precision floating-point number without preferred encoding.
 
 **Native result:** `void`.
 
@@ -7478,6 +7772,8 @@ Source: [qcbor_encode.h:723](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_93aa7cc12143f2de"></a>
 ## `QCBOREncode_AddFloatNoPreferredToMap`
 
+Use QCBOREncode_AddFloatNoPreferredToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7489,8 +7785,6 @@ Source: [qcbor_encode.h:723](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddFloatNoPreferredToMap ( QCBOREncodeContext * pCtx , const char * szLabel , float fNum )
 ```
-
-Use QCBOREncode_AddFloatNoPreferredToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -7570,6 +7864,8 @@ Source: [qcbor_encode.h:741](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_19607bfd5af0e6f4"></a>
 ## `QCBOREncode_AddFloatToMap`
 
+Use QCBOREncode_AddFloatToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7581,8 +7877,6 @@ Source: [qcbor_encode.h:741](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddFloatToMap ( QCBOREncodeContext * pCtx , const char * szLabel , float fNum )
 ```
-
-Use QCBOREncode_AddFloatToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -7662,6 +7956,8 @@ Source: [qcbor_encode.h:693](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_7d4a38de93f55aba"></a>
 ## `QCBOREncode_AddInt64`
 
+Add a signed 64-bit integer to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7672,8 +7968,6 @@ Source: [qcbor_encode.h:693](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 void QCBOREncode_AddInt64 ( QCBOREncodeContext * pCtx , int64_t nNum )
 ```
-
-Add a signed 64-bit integer to the encoded output.
 
 **Native result:** `void`.
 
@@ -7693,6 +7987,8 @@ Source: [qcbor_encode.h:489](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_780cfb63070e7bf0"></a>
 ## `QCBOREncode_AddInt64ToMap`
 
+Use QCBOREncode_AddInt64ToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7704,8 +8000,6 @@ Source: [qcbor_encode.h:489](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddInt64ToMap ( QCBOREncodeContext * pCtx , const char * szLabel , int64_t nNum )
 ```
-
-Use QCBOREncode_AddInt64ToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -7785,6 +8079,8 @@ Source: [qcbor_encode.h:533](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_2825120695121111"></a>
 ## `QCBOREncode_AddMIMEData`
 
+Use QCBOREncode_AddTMIMEData() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7795,8 +8091,6 @@ Source: [qcbor_encode.h:533](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddMIMEData ( QCBOREncodeContext * pCtx , UsefulBufC MIMEData )
 ```
-
-Use QCBOREncode_AddTMIMEData() instead
 
 **Native result:** `void`.
 
@@ -7816,6 +8110,8 @@ Source: [qcbor_encode.h:2466](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_6f8cc28fcd3defb0"></a>
 ## `QCBOREncode_AddMIMEDataToMap`
 
+Use QCBOREncode_AddTMIMEDataToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7827,8 +8123,6 @@ Source: [qcbor_encode.h:2466](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddMIMEDataToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC MIMEData )
 ```
-
-Use QCBOREncode_AddTMIMEDataToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -7848,6 +8142,8 @@ Source: [qcbor_encode.h:2470](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_fb5a5f99edd33a09"></a>
 ## `QCBOREncode_AddMIMEDataToMapN`
 
+Use QCBOREncode_AddTMIMEDataToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7859,8 +8155,6 @@ Source: [qcbor_encode.h:2470](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddMIMEDataToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC MIMEData )
 ```
-
-Use QCBOREncode_AddTMIMEDataToMapN() instead
 
 **Native result:** `void`.
 
@@ -7880,6 +8174,8 @@ Source: [qcbor_encode.h:2476](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_50773885ba193c4d"></a>
 ## `QCBOREncode_AddNULL`
 
+Add a NULL to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7889,8 +8185,6 @@ Source: [qcbor_encode.h:2476](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddNULL ( QCBOREncodeContext * pCtx )
 ```
-
-Add a NULL to the encoded output.
 
 **Native result:** `void`.
 
@@ -7910,6 +8204,8 @@ Source: [qcbor_encode.h:1560](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_7b0023d2366f2dfa"></a>
 ## `QCBOREncode_AddNULLToMap`
 
+Use QCBOREncode_AddNULLToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7920,8 +8216,6 @@ Source: [qcbor_encode.h:1560](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddNULLToMap ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
-
-Use QCBOREncode_AddNULLToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -7999,6 +8293,8 @@ Source: [qcbor_encode.h:1576](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_3ae51b14838e83af"></a>
 ## `QCBOREncode_AddNegativeBignum`
 
+Use QCBOREncode_AddTNegativeBignum() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8009,8 +8305,6 @@ Source: [qcbor_encode.h:1576](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddNegativeBignum ( QCBOREncodeContext * pCtx , UsefulBufC BigNumber )
 ```
-
-Use QCBOREncode_AddTNegativeBignum() instead
 
 **Native result:** `void`.
 
@@ -8030,6 +8324,8 @@ Source: [qcbor_encode.h:2308](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_4b2b1b01655d335a"></a>
 ## `QCBOREncode_AddNegativeBignumToMap`
 
+Use QCBOREncode_AddTNegativeBignumToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8041,8 +8337,6 @@ Source: [qcbor_encode.h:2308](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddNegativeBignumToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC BigNumber )
 ```
-
-Use QCBOREncode_AddTNegativeBignumToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -8062,6 +8356,8 @@ Source: [qcbor_encode.h:2312](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_e11bb083eaaca0cf"></a>
 ## `QCBOREncode_AddNegativeBignumToMapN`
 
+Use QCBOREncode_AddTNegativeBignumToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8073,8 +8369,6 @@ Source: [qcbor_encode.h:2312](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddNegativeBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC BigNumber )
 ```
-
-Use QCBOREncode_AddTNegativeBignumToMapN() instead
 
 **Native result:** `void`.
 
@@ -8094,6 +8388,8 @@ Source: [qcbor_encode.h:2316](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_e9d11a8d13690ba7"></a>
 ## `QCBOREncode_AddPositiveBignum`
 
+Use QCBOREncode_AddTPositiveBignum() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8104,8 +8400,6 @@ Source: [qcbor_encode.h:2316](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddPositiveBignum ( QCBOREncodeContext * pCtx , UsefulBufC BigNumber )
 ```
-
-Use QCBOREncode_AddTPositiveBignum() instead
 
 **Native result:** `void`.
 
@@ -8125,6 +8419,8 @@ Source: [qcbor_encode.h:2292](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_56f5c3d79d6014ae"></a>
 ## `QCBOREncode_AddPositiveBignumToMap`
 
+QCBOREncode_AddTPositiveBignumToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8136,8 +8432,6 @@ Source: [qcbor_encode.h:2292](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddPositiveBignumToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC BigNumber )
 ```
-
-QCBOREncode_AddTPositiveBignumToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -8157,6 +8451,8 @@ Source: [qcbor_encode.h:2296](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_ec2badffec5df847"></a>
 ## `QCBOREncode_AddPositiveBignumToMapN`
 
+Use QCBOREncode_AddTPositiveBignumToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8168,8 +8464,6 @@ Source: [qcbor_encode.h:2296](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddPositiveBignumToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC BigNumber )
 ```
-
-Use QCBOREncode_AddTPositiveBignumToMapN() instead
 
 **Native result:** `void`.
 
@@ -8189,6 +8483,8 @@ Source: [qcbor_encode.h:2302](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_2f82fea169b5d45a"></a>
 ## `QCBOREncode_AddRegex`
 
+Use QCBOREncode_AddTRegex() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8199,8 +8495,6 @@ Source: [qcbor_encode.h:2302](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddRegex ( QCBOREncodeContext * pCtx , UsefulBufC Regex )
 ```
-
-Use QCBOREncode_AddTRegex() instead
 
 **Native result:** `void`.
 
@@ -8220,6 +8514,8 @@ Source: [qcbor_encode.h:2450](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_327e3989f317dfc0"></a>
 ## `QCBOREncode_AddRegexToMap`
 
+Use QCBOREncode_AddTRegexToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8231,8 +8527,6 @@ Source: [qcbor_encode.h:2450](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddRegexToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Regex )
 ```
-
-Use QCBOREncode_AddTRegexToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -8252,6 +8546,8 @@ Source: [qcbor_encode.h:2454](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_a71ba1905f96956f"></a>
 ## `QCBOREncode_AddRegexToMapN`
 
+Use QCBOREncode_AddTRegexToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8263,8 +8559,6 @@ Source: [qcbor_encode.h:2454](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddRegexToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC Regex )
 ```
-
-Use QCBOREncode_AddTRegexToMapN() instead
 
 **Native result:** `void`.
 
@@ -8284,6 +8578,8 @@ Source: [qcbor_encode.h:2460](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_ae049ff88c80597f"></a>
 ## `QCBOREncode_AddSZString`
 
+Add a UTF-8 text string to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8294,8 +8590,6 @@ Source: [qcbor_encode.h:2460](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddSZString ( QCBOREncodeContext * pCtx , const char * szString )
 ```
-
-Add a UTF-8 text string to the encoded output.
 
 **Native result:** `void`.
 
@@ -8315,6 +8609,8 @@ Source: [qcbor_encode.h:611](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_054857e7d082c95e"></a>
 ## `QCBOREncode_AddSZStringToMap`
 
+Use QCBOREncode_AddSZStringToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8326,8 +8622,6 @@ Source: [qcbor_encode.h:611](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddSZStringToMap ( QCBOREncodeContext * pCtx , const char * szLabel , const char * szString )
 ```
-
-Use QCBOREncode_AddSZStringToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -8407,6 +8701,8 @@ Source: [qcbor_encode.h:623](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_11786bd6aa0f684a"></a>
 ## `QCBOREncode_AddSimple`
 
+Add a simple value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8417,8 +8713,6 @@ Source: [qcbor_encode.h:623](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddSimple ( QCBOREncodeContext * pCtx , const uint8_t uNum )
 ```
-
-Add a simple value.
 
 **Native result:** `void`.
 
@@ -8438,6 +8732,8 @@ Source: [qcbor_encode.h:1606](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_32bcf6e5b214ea13"></a>
 ## `QCBOREncode_AddSimpleToMap`
 
+Use QCBOREncode_AddSimpleToMapSZ instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8449,8 +8745,6 @@ Source: [qcbor_encode.h:1606](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddSimpleToMap ( QCBOREncodeContext * pCtx , const char * szLabel , const uint8_t uSimple )
 ```
-
-Use QCBOREncode_AddSimpleToMapSZ instead
 
 **Native result:** `void`.
 
@@ -8530,6 +8824,8 @@ Source: [qcbor_encode.h:1628](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_9c53e670c0032226"></a>
 ## `QCBOREncode_AddTB64Text`
 
+Add Base64-encoded text to encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8542,10 +8838,6 @@ Source: [qcbor_encode.h:1628](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTB64Text ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC B64Text )
 ```
 
-Add Base64-encoded text to encoded output.
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTB64Text`](../document.lm2#L12985):**
@@ -8553,6 +8845,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3719)
 
@@ -8626,6 +8925,8 @@ Source: [qcbor_encode.h:1333](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_b4d69e1d64986e22"></a>
 ## `QCBOREncode_AddTB64URLText`
 
+Add base64url encoded data to encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8638,12 +8939,6 @@ Source: [qcbor_encode.h:1333](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTB64URLText ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC B64Text )
 ```
 
-Add base64url encoded data to encoded output.
-
-QCBOR_ENCODE_AS_BORROWED.
-CBOR_TAG_B64URL indicating the text string is a Base64url
-encoded.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTB64URLText`](../document.lm2#L12995):**
@@ -8651,6 +8946,15 @@ encoded.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+CBOR_TAG_B64URL indicating the text string is a Base64url
+encoded.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3774)
 
@@ -8724,6 +9028,8 @@ Source: [qcbor_encode.h:1366](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_b7ba66835d6933f7"></a>
 ## `QCBOREncode_AddTBigFloat`
 
+Add a big floating-point number to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8737,7 +9043,16 @@ Source: [qcbor_encode.h:1366](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTBigFloat ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase2Exponent )
 ```
 
-Add a big floating-point number to the encoded output.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_AddTBigFloat`](../document.lm2#L13236):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ENCODE_AS_BORROWED.
 INT64_MAX for both encoding and decoding (CBOR allows @c
@@ -8753,13 +9068,7 @@ environments that don't support IEEE 754.
 
 See `expAndMantissa` for decoded representation.
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_AddTBigFloat`](../document.lm2#L13236):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
-```
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3485)
 
@@ -8770,6 +9079,8 @@ Source: [qcbor_encode.h:1171](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_6ed93b9ce87ba9bb"></a>
 ## `QCBOREncode_AddTBigFloatBigNum`
+
+Add a big floating-point number with a big number mantissa to the encoded output.
 
 ### Arguments
 
@@ -8785,10 +9096,6 @@ Source: [qcbor_encode.h:1171](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTBigFloatBigNum ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase2Exponent )
 ```
 
-Add a big floating-point number with a big number mantissa to the encoded output.
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTBigFloatBigNum`](../document.lm2#L13119):**
@@ -8796,6 +9103,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3566)
 
@@ -8937,6 +9251,8 @@ Source: [qcbor_encode.h:1215](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_3553f495834444ec"></a>
 ## `QCBOREncode_AddTBinaryUUID`
 
+Add a binary UUID to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8949,10 +9265,6 @@ Source: [qcbor_encode.h:1215](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTBinaryUUID ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC Bytes )
 ```
 
-Add a binary UUID to the encoded output.
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTBinaryUUID`](../document.lm2#L13031):**
@@ -8960,6 +9272,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3118)
 
@@ -9033,6 +9352,8 @@ Source: [qcbor_encode.h:975](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_65e617a5631f727e"></a>
 ## `QCBOREncode_AddTDateEpoch`
 
+Add an epoch-based date.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9045,10 +9366,6 @@ Source: [qcbor_encode.h:975](https://github.com/laurencelundblade/QCBOR/blob/7a2
 static void QCBOREncode_AddTDateEpoch ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , int64_t nDate )
 ```
 
-Add an epoch-based date.
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTDateEpoch`](../document.lm2#L13177):**
@@ -9056,6 +9373,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2953)
 
@@ -9129,6 +9453,8 @@ Source: [qcbor_encode.h:815](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_ee6cb086fff05157"></a>
 ## `QCBOREncode_AddTDateString`
 
+Add an RFC 3339 date string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9141,10 +9467,6 @@ Source: [qcbor_encode.h:815](https://github.com/laurencelundblade/QCBOR/blob/7a2
 static void QCBOREncode_AddTDateString ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , const char * szDate )
 ```
 
-Add an RFC 3339 date string
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTDateString`](../document.lm2#L13139):**
@@ -9152,6 +9474,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3941)
 
@@ -9225,6 +9554,8 @@ Source: [qcbor_encode.h:1485](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_ebd59f7fcb0761ea"></a>
 ## `QCBOREncode_AddTDaysEpoch`
 
+Add an epoch-based day-count date.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9237,10 +9568,6 @@ Source: [qcbor_encode.h:1485](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTDaysEpoch ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , int64_t nDays )
 ```
 
-Add an epoch-based day-count date.
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTDaysEpoch`](../document.lm2#L13194):**
@@ -9248,6 +9575,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3010)
 
@@ -9321,6 +9655,8 @@ Source: [qcbor_encode.h:854](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_f0a3b53923ac2f85"></a>
 ## `QCBOREncode_AddTDaysString`
 
+Add a date-only string.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9333,10 +9669,6 @@ Source: [qcbor_encode.h:854](https://github.com/laurencelundblade/QCBOR/blob/7a2
 static void QCBOREncode_AddTDaysString ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , const char * szDate )
 ```
 
-Add a date-only string.
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTDaysString`](../document.lm2#L13153):**
@@ -9344,6 +9676,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3995)
 
@@ -9417,6 +9756,8 @@ Source: [qcbor_encode.h:1528](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_5541db1b82b5e91a"></a>
 ## `QCBOREncode_AddTDecimalFraction`
 
+Add a decimal fraction to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9430,7 +9771,16 @@ Source: [qcbor_encode.h:1528](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTDecimalFraction ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , int64_t nMantissa , int64_t nBase10Exponent )
 ```
 
-Add a decimal fraction to the encoded output.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_AddTDecimalFraction`](../document.lm2#L13215):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ENCODE_AS_BORROWED.
 INT64_MAX for both encoding and decoding (CBOR allows
@@ -9450,13 +9800,7 @@ There is no representation of positive or negative infinity or NaN
 
 See `expAndMantissa` for decoded representation.
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_AddTDecimalFraction`](../document.lm2#L13215):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
-```
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3298)
 
@@ -9467,6 +9811,8 @@ Source: [qcbor_encode.h:1067](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_36cba87e48d12ce3"></a>
 ## `QCBOREncode_AddTDecimalFractionBigNum`
+
+Add a decimal fraction with a big number mantissa to the encoded output.
 
 ### Arguments
 
@@ -9482,10 +9828,6 @@ Source: [qcbor_encode.h:1067](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTDecimalFractionBigNum ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC Mantissa , bool bIsNegative , int64_t nBase10Exponent )
 ```
 
-Add a decimal fraction with a big number mantissa to the encoded output.
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTDecimalFractionBigNum`](../document.lm2#L13099):**
@@ -9493,6 +9835,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3385)
 
@@ -9634,6 +9983,8 @@ Source: [qcbor_encode.h:1114](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_f776ee8e2d65153d"></a>
 ## `QCBOREncode_AddTMIMEData`
 
+MIME encoded data to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9646,7 +9997,16 @@ Source: [qcbor_encode.h:1114](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTMIMEData ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC MIMEData )
 ```
 
-MIME encoded data to the encoded output.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_AddTMIMEData`](../document.lm2#L13046):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ENCODE_AS_BORROWED.
 CBOR_TAG_BINARY_MIME indicating the string is MIME data.  This
@@ -9665,13 +10025,7 @@ QCBOR_TYPE_BINARY_MIME.
 This does no translation of line endings. See QCBOREncode_AddText()
 for a discussion of line endings in CBOR.
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_AddTMIMEData`](../document.lm2#L13046):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
-```
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3887)
 
@@ -9745,6 +10099,8 @@ Source: [qcbor_encode.h:1444](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_469a5eb2fc0558ed"></a>
 ## `QCBOREncode_AddTNegativeBignum`
 
+Add a negative big number to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9757,7 +10113,16 @@ Source: [qcbor_encode.h:1444](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTNegativeBignum ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC BigNumber )
 ```
 
-Add a negative big number to the encoded output.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_AddTNegativeBignum`](../document.lm2#L13008):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ENCODE_AS_BORROWED.
 BigNumber makes up an aribtrary precision integer in
@@ -9774,13 +10139,7 @@ RFC 8949 preferred serialization requires big numbers that
 will fit in integers be encoded as integers. That is NOT
 performed.
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_AddTNegativeBignum`](../document.lm2#L13008):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
-```
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3235)
 
@@ -9854,6 +10213,8 @@ Source: [qcbor_encode.h:1054](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_5c76516daae9f2c8"></a>
 ## `QCBOREncode_AddTPositiveBignum`
 
+Add a positive big number to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9866,7 +10227,16 @@ Source: [qcbor_encode.h:1054](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTPositiveBignum ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC BigNumber )
 ```
 
-Add a positive big number to the encoded output.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_AddTPositiveBignum`](../document.lm2#L13016):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ENCODE_AS_BORROWED.
 BigNumber makes up an aribtrary precision integer in
@@ -9882,13 +10252,7 @@ RFC 8949 preferred serialization requires big numbers that
 will fit in integers be encoded as integers. That is NOT
 performed.
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_AddTPositiveBignum`](../document.lm2#L13016):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
-```
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3175)
 
@@ -9962,6 +10326,8 @@ Source: [qcbor_encode.h:1014](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_aaa8ed91f7428828"></a>
 ## `QCBOREncode_AddTRegex`
 
+Add Perl Compatible Regular Expression.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9974,10 +10340,6 @@ Source: [qcbor_encode.h:1014](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTRegex ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC Regex )
 ```
 
-Add Perl Compatible Regular Expression.
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTRegex`](../document.lm2#L13061):**
@@ -9985,6 +10347,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3832)
 
@@ -10058,6 +10427,8 @@ Source: [qcbor_encode.h:1398](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_cdd691ed25ea22df"></a>
 ## `QCBOREncode_AddTURI`
 
+Add a text URI to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10070,10 +10441,6 @@ Source: [qcbor_encode.h:1398](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_AddTURI ( QCBOREncodeContext * pCtx , uint8_t uTagRequirement , UsefulBufC URI )
 ```
 
-Add a text URI to the encoded output.
-
-QCBOR_ENCODE_AS_BORROWED.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddTURI`](../document.lm2#L13077):**
@@ -10081,6 +10448,13 @@ QCBOR_ENCODE_AS_BORROWED.
 ```lm2
 document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ENCODE_AS_BORROWED.
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:3664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3664)
 
@@ -10154,6 +10528,8 @@ Source: [qcbor_encode.h:1301](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_9c30bd0346293e21"></a>
 ## `QCBOREncode_AddTag`
 
+Add a tag number.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10164,8 +10540,6 @@ Source: [qcbor_encode.h:1301](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddTag ( QCBOREncodeContext * pCtx , uint64_t uTag )
 ```
-
-Add a tag number.
 
 **Native result:** `void`.
 
@@ -10185,6 +10559,8 @@ Source: [qcbor_encode.h:748](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_03cbea4c681446d9"></a>
 ## `QCBOREncode_AddText`
 
+Add a UTF-8 text string to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10195,8 +10571,6 @@ Source: [qcbor_encode.h:748](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddText ( QCBOREncodeContext * pCtx , UsefulBufC Text )
 ```
-
-Add a UTF-8 text string to the encoded output.
 
 **Native result:** `void`.
 
@@ -10216,6 +10590,8 @@ Source: [qcbor_encode.h:563](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_c0e5a0811fc63ad3"></a>
 ## `QCBOREncode_AddTextToMap`
 
+Use QCBOREncode_AddTextToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10227,8 +10603,6 @@ Source: [qcbor_encode.h:563](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddTextToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC Text )
 ```
-
-Use QCBOREncode_AddTextToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -10308,6 +10682,8 @@ Source: [qcbor_encode.h:605](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_bfb5b767ddb4cd21"></a>
 ## `QCBOREncode_AddUInt64`
 
+Add an unsigned 64-bit integer to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10319,13 +10695,6 @@ Source: [qcbor_encode.h:605](https://github.com/laurencelundblade/QCBOR/blob/7a2
 static void QCBOREncode_AddUInt64 ( QCBOREncodeContext * pCtx , uint64_t uNum )
 ```
 
-Add an unsigned 64-bit integer to the encoded output.
-
-INT64_MAX and smaller than `UINT64_MAX.` Otherwise
-QCBOREncode_AddInt64() will work fine.
-
-Error handling is the same as for QCBOREncode_AddInt64().
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_AddUInt64`](../document.lm2#L12885):**
@@ -10333,6 +10702,16 @@ Error handling is the same as for QCBOREncode_AddInt64().
 ```lm2
 document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+INT64_MAX and smaller than `UINT64_MAX.` Otherwise
+QCBOREncode_AddInt64() will work fine.
+
+Error handling is the same as for QCBOREncode_AddInt64().
+
+</details>
 
 **Implementation in header:** [qcbor_encode.h:2709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2709)
 
@@ -10343,6 +10722,8 @@ Source: [qcbor_encode.h:539](https://github.com/laurencelundblade/QCBOR/blob/7a2
 
 <a id="method-capi_2a7477cfbf939be3"></a>
 ## `QCBOREncode_AddUInt64ToMap`
+
+Use QCBOREncode_AddUInt64ToMapSZ() instead
 
 ### Arguments
 
@@ -10355,8 +10736,6 @@ Source: [qcbor_encode.h:539](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddUInt64ToMap ( QCBOREncodeContext * pCtx , const char * szLabel , uint64_t uNum )
 ```
-
-Use QCBOREncode_AddUInt64ToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -10436,6 +10815,8 @@ Source: [qcbor_encode.h:557](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_6c9e7ce7c1aacb3c"></a>
 ## `QCBOREncode_AddURI`
 
+Use QCBOREncode_AddTURI() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10446,8 +10827,6 @@ Source: [qcbor_encode.h:557](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static void QCBOREncode_AddURI ( QCBOREncodeContext * pCtx , UsefulBufC URI )
 ```
-
-Use QCBOREncode_AddTURI() instead
 
 **Native result:** `void`.
 
@@ -10467,6 +10846,8 @@ Source: [qcbor_encode.h:2410](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_12547a8e4ecf438f"></a>
 ## `QCBOREncode_AddURIToMap`
 
+Use QCBOREncode_AddTURIToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10478,8 +10859,6 @@ Source: [qcbor_encode.h:2410](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddURIToMap ( QCBOREncodeContext * pCtx , const char * szLabel , UsefulBufC URI )
 ```
-
-Use QCBOREncode_AddTURIToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -10499,6 +10878,8 @@ Source: [qcbor_encode.h:2414](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_dd9b9a85a45f2216"></a>
 ## `QCBOREncode_AddURIToMapN`
 
+Use QCBOREncode_AddTURIToMapN() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10510,8 +10891,6 @@ Source: [qcbor_encode.h:2414](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddURIToMapN ( QCBOREncodeContext * pCtx , int64_t nLabel , UsefulBufC URI )
 ```
-
-Use QCBOREncode_AddTURIToMapN() instead
 
 **Native result:** `void`.
 
@@ -10531,6 +10910,8 @@ Source: [qcbor_encode.h:2418](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_8cb5ac618d0d2da8"></a>
 ## `QCBOREncode_AddUndef`
 
+Add an "undef" to the encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10540,8 +10921,6 @@ Source: [qcbor_encode.h:2418](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddUndef ( QCBOREncodeContext * pCtx )
 ```
-
-Add an "undef" to the encoded output.
 
 **Native result:** `void`.
 
@@ -10561,6 +10940,8 @@ Source: [qcbor_encode.h:1582](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_85a1eb30673ab3bf"></a>
 ## `QCBOREncode_AddUndefToMap`
 
+Use QCBOREncode_AddUndefToMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10571,8 +10952,6 @@ Source: [qcbor_encode.h:1582](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_AddUndefToMap ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
-
-Use QCBOREncode_AddUndefToMapSZ() instead
 
 **Native result:** `void`.
 
@@ -10650,6 +11029,8 @@ Source: [qcbor_encode.h:1600](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_7c62738cdbecb7e2"></a>
 ## `QCBOREncode_BstrWrap`
 
+Indicate start of encoded CBOR to be wrapped in a bstr.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10659,8 +11040,6 @@ Source: [qcbor_encode.h:1600](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_BstrWrap ( QCBOREncodeContext * pCtx )
 ```
-
-Indicate start of encoded CBOR to be wrapped in a bstr.
 
 **Native result:** `void`.
 
@@ -10680,6 +11059,8 @@ Source: [qcbor_encode.h:1845](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_900b5474c33caa54"></a>
 ## `QCBOREncode_BstrWrapInMap`
 
+Use QCBOREncode_BstrWrapInMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10690,8 +11071,6 @@ Source: [qcbor_encode.h:1845](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_BstrWrapInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
-
-Use QCBOREncode_BstrWrapInMapSZ() instead
 
 **Native result:** `void`.
 
@@ -10769,6 +11148,8 @@ Source: [qcbor_encode.h:1880](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_1ac16fb0aea0aec7"></a>
 ## `QCBOREncode_CancelBstrWrap`
 
+Cancel byte string wrapping.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10779,12 +11160,6 @@ Source: [qcbor_encode.h:1880](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBOREncode_CancelBstrWrap ( QCBOREncodeContext * pCtx )
 ```
 
-Cancel byte string wrapping.
-
-QCBOR_ERR_CANNOT_CANCEL.
-
-Public function for canceling a bstr wrap. See qcbor/qcbor_encode.h
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_CancelBstrWrap`](../document.lm2#L13954):**
@@ -10792,6 +11167,15 @@ Public function for canceling a bstr wrap. See qcbor/qcbor_encode.h
 ```lm2
 document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ERR_CANNOT_CANCEL.
+
+Public function for canceling a bstr wrap. See qcbor/qcbor_encode.h
+
+</details>
 
 **C implementation:** [qcbor_encode.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-967)
 
@@ -10803,6 +11187,8 @@ Source: [qcbor_encode.c:963](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_d33c3a9638e20e49"></a>
 ## `QCBOREncode_CloseArray`
 
+Close an open array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10813,7 +11199,16 @@ Source: [qcbor_encode.c:963](https://github.com/laurencelundblade/QCBOR/blob/7a2
 static void QCBOREncode_CloseArray ( QCBOREncodeContext * pCtx )
 ```
 
-Close an open array.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_CloseArray`](../document.lm2#L13964):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_TOO_MANY_CLOSES will be returned when QCBOREncode_Finish()
 is called.
@@ -10822,13 +11217,7 @@ If this is called and it is not an array that is currently open,
 QCBOR_ERR_CLOSE_MISMATCH will be returned when
 QCBOREncode_Finish() is called.
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_CloseArray`](../document.lm2#L13964):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
-```
+</details>
 
 **Implementation in header:** [qcbor_encode.h:4180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4180)
 
@@ -10840,6 +11229,8 @@ Source: [qcbor_encode.h:1681](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_7211e07611f448e8"></a>
 ## `QCBOREncode_CloseArrayIndefiniteLength`
 
+Close an open indefinite length array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10849,8 +11240,6 @@ Source: [qcbor_encode.h:1681](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_CloseArrayIndefiniteLength ( QCBOREncodeContext * pCtx )
 ```
-
-Close an open indefinite length array.
 
 **Native result:** `void`.
 
@@ -10899,6 +11288,8 @@ Source: [qcbor_encode.h:1925](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_0ae4a9b3b9e4e298"></a>
 ## `QCBOREncode_CloseBstrWrap2`
 
+Close a wrapping bstr.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10910,8 +11301,6 @@ Source: [qcbor_encode.h:1925](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBOREncode_CloseBstrWrap2 ( QCBOREncodeContext * pCtx , bool bIncludeCBORHead , UsefulBufC * pWrappedCBOR )
 ```
-
-Close a wrapping bstr.
 
 **Native result:** `void`.
 
@@ -10931,6 +11320,8 @@ Source: [qcbor_encode.h:1886](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_260e624667ba42cc"></a>
 ## `QCBOREncode_CloseBytes`
 
+Close out a byte string written directly to encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10941,8 +11332,6 @@ Source: [qcbor_encode.h:1886](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBOREncode_CloseBytes ( QCBOREncodeContext * pCtx , size_t uAmount )
 ```
-
-Close out a byte string written directly to encoded output.
 
 **Native result:** `void`.
 
@@ -10962,6 +11351,8 @@ Source: [qcbor_encode.h:936](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_87056016a159aa6f"></a>
 ## `QCBOREncode_CloseMap`
 
+Close an open map.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10972,7 +11363,16 @@ Source: [qcbor_encode.h:936](https://github.com/laurencelundblade/QCBOR/blob/7a2
 static void QCBOREncode_CloseMap ( QCBOREncodeContext * pCtx )
 ```
 
-Close an open map.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_CloseMap`](../document.lm2#L13980):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_ERR_TOO_MANY_CLOSES will be returned when
 QCBOREncode_Finish() is called.
@@ -10981,13 +11381,7 @@ If this is called and it is not a map that is currently open,
 QCBOR_ERR_CLOSE_MISMATCH will be returned when
 QCBOREncode_Finish() is called.
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_CloseMap`](../document.lm2#L13980):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
-```
+</details>
 
 **Implementation in header:** [qcbor_encode.h:4213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4213)
 
@@ -10999,6 +11393,8 @@ Source: [qcbor_encode.h:1749](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_f75c89fbe4b39e21"></a>
 ## `QCBOREncode_CloseMapIndefiniteLength`
 
+Close an open indefinite length map.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11008,8 +11404,6 @@ Source: [qcbor_encode.h:1749](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_CloseMapIndefiniteLength ( QCBOREncodeContext * pCtx )
 ```
-
-Close an open indefinite length map.
 
 **Native result:** `void`.
 
@@ -11029,6 +11423,8 @@ Source: [qcbor_encode.h:1831](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_ef6f1f9a89cb86b4"></a>
 ## `QCBOREncode_EncodeHead`
 
+Encode the head of a CBOR data item.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11044,7 +11440,16 @@ Source: [qcbor_encode.h:1831](https://github.com/laurencelundblade/QCBOR/blob/7a
 UsefulBufC QCBOREncode_EncodeHead ( UsefulBuf Buffer , uint8_t uMajorType , uint8_t uMinLen , uint64_t uNumber )
 ```
 
-Encode the head of a CBOR data item.
+**Result:** Pointer and length of the encoded head or
+
+**Call shape [`QCBOREncode_EncodeHead`](../document.lm2#L8810):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOR_HEAD_BUFFER_SIZE bytes in size.
 NULLUsefulBufC if the output buffer is too small
@@ -11069,13 +11474,7 @@ then hash the 100,000 bytes using the same hash context.
 
 Public function to encode a CBOR head. See qcbor/qcbor_encode.h
 
-**Result:** Pointer and length of the encoded head or
-
-**Call shape [`QCBOREncode_EncodeHead`](../document.lm2#L8810):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
-```
+</details>
 
 **C implementation:** [qcbor_encode.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-269)
 
@@ -11086,6 +11485,8 @@ Source: [qcbor_encode.c:265](https://github.com/laurencelundblade/QCBOR/blob/7a2
 
 <a id="method-capi_e6647c020fd84248"></a>
 ## `QCBOREncode_Finish`
+
+Get the encoded result.
 
 ### Arguments
 
@@ -11099,32 +11500,6 @@ Source: [qcbor_encode.c:265](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 QCBORError QCBOREncode_Finish ( QCBOREncodeContext * pCtx , UsefulBufC * pEncodedCBOR )
 ```
-
-Get the encoded result.
-
-QCBOR_ERR_ARRAY_NESTING_TOO_DEEP can be worked around by
-encoding the CBOR in two (or more) phases and adding the CBOR from
-the first phase to the second with `QCBOREncode_AddEncoded`().
-
-If an error is returned, the buffer may have partially encoded
-incorrect CBOR in it and it should not be used. Likewise, the length
-may be incorrect and should not be used.
-
-Note that the error could have occurred in one of the many
-QCBOREncode_AddXxx() calls long before QCBOREncode_Finish() was
-called. This error handling reduces the CBOR implementation size
-but makes debugging harder.
-
-This may be called multiple times. It will always return the
-same. It can also be interleaved with calls to
-QCBOREncode_FinishGetSize(). See QCBOREncode_SubString() for a
-means to get the thus-far-encoded CBOR.
-
-QCBOREncode_GetErrorState() can be called to get the current
-error state in order to abort encoding early as an optimization, but
-calling it is is never required.
-
-Public function to finish and get the encoded result. See qcbor/qcbor_encode.h
 
 **Result:** QCBOR_SUCCESS                     Encoded CBOR is returned.
 
@@ -11174,6 +11549,35 @@ The third type are due to limits in this implementation.
 document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+QCBOR_ERR_ARRAY_NESTING_TOO_DEEP can be worked around by
+encoding the CBOR in two (or more) phases and adding the CBOR from
+the first phase to the second with `QCBOREncode_AddEncoded`().
+
+If an error is returned, the buffer may have partially encoded
+incorrect CBOR in it and it should not be used. Likewise, the length
+may be incorrect and should not be used.
+
+Note that the error could have occurred in one of the many
+QCBOREncode_AddXxx() calls long before QCBOREncode_Finish() was
+called. This error handling reduces the CBOR implementation size
+but makes debugging harder.
+
+This may be called multiple times. It will always return the
+same. It can also be interleaved with calls to
+QCBOREncode_FinishGetSize(). See QCBOREncode_SubString() for a
+means to get the thus-far-encoded CBOR.
+
+QCBOREncode_GetErrorState() can be called to get the current
+error state in order to abort encoding early as an optimization, but
+calling it is is never required.
+
+Public function to finish and get the encoded result. See qcbor/qcbor_encode.h
+
+</details>
+
 **C implementation:** [qcbor_encode.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1060)
 
 Source: [qcbor_encode.c:1056](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1056) · [qcbor_encode.h:1976](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L1976) · [qcbor_encode.h:2047](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2047)
@@ -11183,6 +11587,8 @@ Source: [qcbor_encode.c:1056](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_a540d99b5d4e2cfc"></a>
 ## `QCBOREncode_FinishGetSize`
+
+Get the encoded CBOR and error status.
 
 ### Arguments
 
@@ -11196,10 +11602,6 @@ Source: [qcbor_encode.c:1056](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 QCBORError QCBOREncode_FinishGetSize ( QCBOREncodeContext * pCtx , size_t * uEncodedLen )
 ```
-
-Get the encoded CBOR and error status.
-
-Public function to get size of the encoded result. See qcbor/qcbor_encode.h
 
 **Result:** The same errors as QCBOREncode_Finish().
 
@@ -11228,6 +11630,13 @@ ReadQCBOREncodeFinishGetSize:
 
 Calling `run` yields a `QCBORError` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function to get size of the encoded result. See qcbor/qcbor_encode.h
+
+</details>
+
 **C implementation:** [qcbor_encode.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1084)
 
 Source: [qcbor_encode.c:1080](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/qcbor_encode.c#L1080) · [qcbor_encode.h:2050](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2050) · [qcbor_encode.h:2063](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/qcbor_encode.h#L2063)
@@ -11237,6 +11646,8 @@ Source: [qcbor_encode.c:1080](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_70693b5c57065d9c"></a>
 ## `QCBOREncode_GetErrorState`
+
+Get the encoding error state.
 
 ### Arguments
 
@@ -11249,8 +11660,6 @@ Source: [qcbor_encode.c:1080](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static QCBORError QCBOREncode_GetErrorState ( QCBOREncodeContext * pCtx )
 ```
-
-Get the encoding error state.
 
 **Result:** One of `QCBORError`. See return values from
 QCBOREncode_Finish()
@@ -11276,6 +11685,8 @@ Source: [qcbor_encode.h:2095](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_408f897c03725f99"></a>
 ## `QCBOREncode_Init`
 
+Initialize the encoder.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11287,7 +11698,16 @@ Source: [qcbor_encode.h:2095](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBOREncode_Init ( QCBOREncodeContext * pCtx , UsefulBuf Storage )
 ```
 
-Initialize the encoder.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_Init`](../document.lm2#L10956):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 UINT32_MAX (4GB) even on 64-bit CPUs because the internal
 offsets used to track the start of an array/map are 32 bits to
@@ -11298,13 +11718,7 @@ QCBOREncode_Init() is called before each use.
 
 Public function for initialization. See qcbor/qcbor_encode.h
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_Init`](../document.lm2#L10956):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
-```
+</details>
 
 **C implementation:** [qcbor_encode.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-257)
 
@@ -11315,6 +11729,8 @@ Source: [qcbor_encode.c:253](https://github.com/laurencelundblade/QCBOR/blob/7a2
 
 <a id="method-capi_c6a797e5dae0ace3"></a>
 ## `QCBOREncode_IsBufferNULL`
+
+Indicate whether the output storage buffer is NULL.
 
 ### Arguments
 
@@ -11327,8 +11743,6 @@ Source: [qcbor_encode.c:253](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static int QCBOREncode_IsBufferNULL ( QCBOREncodeContext * pCtx )
 ```
-
-Indicate whether the output storage buffer is NULL.
 
 **Result:** 1 if the output buffer is `NULL.`
 
@@ -11351,6 +11765,8 @@ Source: [qcbor_encode.h:2066](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_b0e45de2f7f5a22f"></a>
 ## `QCBOREncode_OpenArray`
 
+Indicates that the next items added are in an array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11361,7 +11777,16 @@ Source: [qcbor_encode.h:2066](https://github.com/laurencelundblade/QCBOR/blob/7a
 static void QCBOREncode_OpenArray ( QCBOREncodeContext * pCtx )
 ```
 
-Indicates that the next items added are in an array.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_OpenArray`](../document.lm2#L13994):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 QCBOREncode_AddXxx() functions to add the items that go into the
 array. Then call QCBOREncode_CloseArray() when all items have been
@@ -11389,13 +11814,7 @@ Note that array elements do not have labels (but map elements do).
 An array itself may be tagged by calling QCBOREncode_AddTag()
 before this call.
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_OpenArray`](../document.lm2#L13994):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
-```
+</details>
 
 **Implementation in header:** [qcbor_encode.h:4153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4153)
 
@@ -11407,6 +11826,8 @@ Source: [qcbor_encode.h:1638](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_2e086e284890ef6d"></a>
 ## `QCBOREncode_OpenArrayInMap`
 
+Use QCBOREncode_OpenArrayInMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11417,8 +11838,6 @@ Source: [qcbor_encode.h:1638](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_OpenArrayInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
-
-Use QCBOREncode_OpenArrayInMapSZ() instead
 
 **Native result:** `void`.
 
@@ -11496,6 +11915,8 @@ Source: [qcbor_encode.h:1675](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_0c95333196e102bb"></a>
 ## `QCBOREncode_OpenArrayIndefiniteLength`
 
+Indicates that the next items added are in an indefinite length array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11505,8 +11926,6 @@ Source: [qcbor_encode.h:1675](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_OpenArrayIndefiniteLength ( QCBOREncodeContext * pCtx )
 ```
-
-Indicates that the next items added are in an indefinite length array.
 
 **Native result:** `void`.
 
@@ -11526,6 +11945,8 @@ Source: [qcbor_encode.h:1773](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_15d20460473dbe26"></a>
 ## `QCBOREncode_OpenArrayIndefiniteLengthInMap`
 
+Use QCBOREncode_OpenArrayIndefiniteLengthInMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11536,8 +11957,6 @@ Source: [qcbor_encode.h:1773](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_OpenArrayIndefiniteLengthInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
-
-Use QCBOREncode_OpenArrayIndefiniteLengthInMapSZ() instead
 
 **Native result:** `void`.
 
@@ -11615,6 +12034,8 @@ Source: [qcbor_encode.h:1787](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_0b32c8334303ff3f"></a>
 ## `QCBOREncode_OpenBytes`
 
+Set up to write a byte string value directly to encoded output.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11626,10 +12047,6 @@ Source: [qcbor_encode.h:1787](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBOREncode_OpenBytes ( QCBOREncodeContext * pCtx , UsefulBuf * pPlace )
 ```
 
-Set up to write a byte string value directly to encoded output.
-
-Public function for opening a byte string. See qcbor/qcbor_encode.h
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_OpenBytes`](../document.lm2#L12804):**
@@ -11637,6 +12054,13 @@ Public function for opening a byte string. See qcbor/qcbor_encode.h
 ```lm2
 document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function for opening a byte string. See qcbor/qcbor_encode.h
+
+</details>
 
 **C implementation:** [qcbor_encode.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-998)
 
@@ -11708,6 +12132,8 @@ Source: [qcbor_encode.h:926](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_51161fbcc30cd078"></a>
 ## `QCBOREncode_OpenMap`
 
+Indicates that the next items added are in a map.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11718,7 +12144,16 @@ Source: [qcbor_encode.h:926](https://github.com/laurencelundblade/QCBOR/blob/7a2
 static void QCBOREncode_OpenMap ( QCBOREncodeContext * pCtx )
 ```
 
-Indicates that the next items added are in a map.
+**Native result:** `void`.
+
+**Call shape [`QCBOREncode_OpenMap`](../document.lm2#L14013):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 InMap for adding items to maps with string labels and one that
 ends with `InMapN` that is for adding with integer labels.
@@ -11732,13 +12167,7 @@ explicitly to add the label. Then call it again to add the value.
 See the [RFC 8949] (https://www.rfc-editor.org/rfc/rfc8949.html)
 for a lot more information on creating maps.
 
-**Native result:** `void`.
-
-**Call shape [`QCBOREncode_OpenMap`](../document.lm2#L14013):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
-```
+</details>
 
 **Implementation in header:** [qcbor_encode.h:4187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4187)
 
@@ -11750,6 +12179,8 @@ Source: [qcbor_encode.h:1708](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_869021cfab6248c7"></a>
 ## `QCBOREncode_OpenMapInMap`
 
+Use QCBOREncode_OpenMapInMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11760,8 +12191,6 @@ Source: [qcbor_encode.h:1708](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_OpenMapInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
-
-Use QCBOREncode_OpenMapInMapSZ() instead
 
 **Native result:** `void`.
 
@@ -11839,6 +12268,8 @@ Source: [qcbor_encode.h:1743](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_f5c16c4e87434922"></a>
 ## `QCBOREncode_OpenMapIndefiniteLength`
 
+Indicates that the next items added are in an indefinite length map.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11848,8 +12279,6 @@ Source: [qcbor_encode.h:1743](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_OpenMapIndefiniteLength ( QCBOREncodeContext * pCtx )
 ```
-
-Indicates that the next items added are in an indefinite length map.
 
 **Native result:** `void`.
 
@@ -11882,6 +12311,8 @@ Source: [qcbor_encode.h:1807](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_85f142e38ab6e7cc"></a>
 ## `QCBOREncode_OpenMapIndefiniteLengthInMap`
 
+Use QCBOREncode_OpenMapIndefiniteLengthInMapSZ() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11892,8 +12323,6 @@ Source: [qcbor_encode.h:1807](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static void QCBOREncode_OpenMapIndefiniteLengthInMap ( QCBOREncodeContext * pCtx , const char * szLabel )
 ```
-
-Use QCBOREncode_OpenMapIndefiniteLengthInMapSZ() instead
 
 **Native result:** `void`.
 
@@ -11971,6 +12400,8 @@ Source: [qcbor_encode.h:1821](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_af3d981c95ba879b"></a>
 ## `QCBOREncode_Private_AddBuffer`
 
+Semi-private funcion used by public inline functions. See qcbor_encode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11982,8 +12413,6 @@ Source: [qcbor_encode.h:1821](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBOREncode_Private_AddBuffer ( QCBOREncodeContext * pCtx , uint8_t uMajorType , UsefulBufC Bytes )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_encode.c
 
 **Native result:** `void`.
 
@@ -12003,6 +12432,8 @@ Source: [qcbor_encode.h:2562](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_c5414ce7ed5ad81c"></a>
 ## `QCBOREncode_Private_AddExpMantissa`
 
+Semi-private funcion used by public inline functions. See qcbor_encode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12017,8 +12448,6 @@ Source: [qcbor_encode.h:2562](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBOREncode_Private_AddExpMantissa ( QCBOREncodeContext * pCtx , uint64_t uTag , UsefulBufC BigNumMantissa , bool bBigNumIsNegative , int64_t nMantissa , int64_t nExponent )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_encode.c
 
 **Native result:** `void`.
 
@@ -12038,6 +12467,8 @@ Source: [qcbor_encode.h:2603](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_a8b3ab26eaa1c3a4"></a>
 ## `QCBOREncode_Private_AddPreferredDouble`
 
+Semi-private function for adding a double with preferred encoding. See qcbor_encode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12049,10 +12480,6 @@ Source: [qcbor_encode.h:2603](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBOREncode_Private_AddPreferredDouble ( QCBOREncodeContext * pMe , const double dNum )
 ```
 
-Semi-private function for adding a double with preferred encoding. See qcbor_encode.c
-
-Semi-private method to add a double using preferred encoding.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_Private_AddPreferredDouble`](../document.lm2#L11924):**
@@ -12060,6 +12487,13 @@ Semi-private method to add a double using preferred encoding.
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Semi-private method to add a double using preferred encoding.
+
+</details>
 
 **C implementation:** [qcbor_encode.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-653)
 
@@ -12070,6 +12504,8 @@ Source: [qcbor_encode.c:643](https://github.com/laurencelundblade/QCBOR/blob/7a2
 
 <a id="method-capi_26edc01e051e9057"></a>
 ## `QCBOREncode_Private_AddPreferredFloat`
+
+Semi-private function for adding a float with preferred encoding. See qcbor_encode.c
 
 ### Arguments
 
@@ -12082,10 +12518,6 @@ Source: [qcbor_encode.c:643](https://github.com/laurencelundblade/QCBOR/blob/7a2
 void QCBOREncode_Private_AddPreferredFloat ( QCBOREncodeContext * pMe , const float fNum )
 ```
 
-Semi-private function for adding a float with preferred encoding. See qcbor_encode.c
-
-Semi-private method to add a float using preferred encoding.
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_Private_AddPreferredFloat`](../document.lm2#L11937):**
@@ -12093,6 +12525,13 @@ Semi-private method to add a float using preferred encoding.
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Semi-private method to add a float using preferred encoding.
+
+</details>
 
 **C implementation:** [qcbor_encode.c:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-670)
 
@@ -12103,6 +12542,8 @@ Source: [qcbor_encode.c:660](https://github.com/laurencelundblade/QCBOR/blob/7a2
 
 <a id="method-capi_1f0027d9b27dfd0a"></a>
 ## `QCBOREncode_Private_AddType7`
+
+Semi-private method to add simple items and floating-point.
 
 ### Arguments
 
@@ -12115,8 +12556,6 @@ Source: [qcbor_encode.c:660](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 static inline void QCBOREncode_Private_AddType7 ( QCBOREncodeContext * pMe , const uint8_t uMinLen , const uint64_t uArgument )
 ```
-
-Semi-private method to add simple items and floating-point.
 
 **Native result:** `void`.
 
@@ -12136,6 +12575,8 @@ Source: [qcbor_encode.h:2613](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_ba0daeeb620d8333"></a>
 ## `QCBOREncode_Private_AppendCBORHead`
 
+Semi-private funcion used by public inline functions. See qcbor_encode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12149,10 +12590,6 @@ Source: [qcbor_encode.h:2613](https://github.com/laurencelundblade/QCBOR/blob/7a
 void QCBOREncode_Private_AppendCBORHead ( QCBOREncodeContext * pMe , const uint8_t uMajorType , const uint64_t uArgument , const uint8_t uMinLen )
 ```
 
-Semi-private funcion used by public inline functions. See qcbor_encode.c
-
-Append the CBOR head, the major type and argument
-
 **Native result:** `void`.
 
 **Call shape [`QCBOREncode_Private_AppendCBORHead`](../document.lm2#L12015):**
@@ -12160,6 +12597,13 @@ Append the CBOR head, the major type and argument
 ```lm2
 document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Append the CBOR head, the major type and argument
+
+</details>
 
 **C implementation:** [qcbor_encode.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-548)
 
@@ -12171,6 +12615,8 @@ Source: [qcbor_encode.c:535](https://github.com/laurencelundblade/QCBOR/blob/7a2
 <a id="method-capi_6f3c03d3c34312da"></a>
 ## `QCBOREncode_Private_CloseMapOrArray`
 
+Semi-private funcion used by public inline functions. See qcbor_encode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12181,8 +12627,6 @@ Source: [qcbor_encode.c:535](https://github.com/laurencelundblade/QCBOR/blob/7a2
 ```c
 void QCBOREncode_Private_CloseMapOrArray ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_encode.c
 
 **Native result:** `void`.
 
@@ -12202,6 +12646,8 @@ Source: [qcbor_encode.h:2591](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_406f978d99005a8f"></a>
 ## `QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`
 
+Semi-private funcion used by public inline functions. See qcbor_encode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12212,8 +12658,6 @@ Source: [qcbor_encode.h:2591](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBOREncode_Private_CloseMapOrArrayIndefiniteLength ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_encode.c
 
 **Native result:** `void`.
 
@@ -12233,6 +12677,8 @@ Source: [qcbor_encode.h:2597](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_fd49c6f2eb2ab14c"></a>
 ## `QCBOREncode_Private_OpenMapOrArray`
 
+Semi-private funcion used by public inline functions. See qcbor_encode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12243,8 +12689,6 @@ Source: [qcbor_encode.h:2597](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBOREncode_Private_OpenMapOrArray ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_encode.c
 
 **Native result:** `void`.
 
@@ -12264,6 +12708,8 @@ Source: [qcbor_encode.h:2579](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_44627be16f57cc3d"></a>
 ## `QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`
 
+Semi-private funcion used by public inline functions. See qcbor_encode.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12274,8 +12720,6 @@ Source: [qcbor_encode.h:2579](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 void QCBOREncode_Private_OpenMapOrArrayIndefiniteLength ( QCBOREncodeContext * pCtx , uint8_t uMajorType )
 ```
-
-Semi-private funcion used by public inline functions. See qcbor_encode.c
 
 **Native result:** `void`.
 
@@ -12295,6 +12739,8 @@ Source: [qcbor_encode.h:2585](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_0c14e08a600a8956"></a>
 ## `QCBOREncode_RetrieveOutputStorage`
 
+Retrieve the storage buffer passed in to QCBOREncode_Init().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12306,8 +12752,6 @@ Source: [qcbor_encode.h:2585](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static UsefulBuf QCBOREncode_RetrieveOutputStorage ( QCBOREncodeContext * pCtx )
 ```
-
-Retrieve the storage buffer passed in to QCBOREncode_Init().
 
 **Result:** The output storage buffer passed to QCBOREncode_Init().
 
@@ -12331,6 +12775,8 @@ Source: [qcbor_encode.h:2080](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_5b5ac1f25193aeb2"></a>
 ## `QCBOREncode_SubString`
 
+Get a substring of encoded CBOR for cryptographic hash
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12344,7 +12790,16 @@ Source: [qcbor_encode.h:2080](https://github.com/laurencelundblade/QCBOR/blob/7a
 UsefulBufC QCBOREncode_SubString ( QCBOREncodeContext * pCtx , const size_t uStart )
 ```
 
-Get a substring of encoded CBOR for cryptographic hash
+**Result:** Pointer and length of of substring.
+
+**Call shape [`QCBOREncode_SubString`](../document.lm2#L11964):**
+
+```lm2
+document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 uStart is obtained by calling QCBOREncode_Tell() before encoding
 the first item in the substring. Then encode some data items. Then
@@ -12366,13 +12821,7 @@ See important usage WARNING in QCBOREncode_Tell()
 
 Public function to get substring of encoded-so-far. See qcbor/qcbor_encode.h
 
-**Result:** Pointer and length of of substring.
-
-**Call shape [`QCBOREncode_SubString`](../document.lm2#L11964):**
-
-```lm2
-document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
-```
+</details>
 
 **C implementation:** [qcbor_encode.c:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1102)
 
@@ -12383,6 +12832,8 @@ Source: [qcbor_encode.c:1098](https://github.com/laurencelundblade/QCBOR/blob/7a
 
 <a id="method-capi_2df2ef5f2c86a43a"></a>
 ## `QCBOREncode_Tell`
+
+Returns current end of encoded data.
 
 ### Arguments
 
@@ -12395,8 +12846,6 @@ Source: [qcbor_encode.c:1098](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static size_t QCBOREncode_Tell ( QCBOREncodeContext * pCtx )
 ```
-
-Returns current end of encoded data.
 
 **Result:** Byte offset of end of encoded data.
 
@@ -12472,6 +12921,8 @@ Source: [qcbor_decode.h:1431](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_546e7d5689646c22"></a>
 ## `QCBOR_Int64ToInt32`
 
+Convert int64_t to smaller integers safely.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12485,7 +12936,19 @@ Source: [qcbor_decode.h:1431](https://github.com/laurencelundblade/QCBOR/blob/7a
 static inline int QCBOR_Int64ToInt32 ( int64_t src , int32_t * dest )
 ```
 
-Convert int64_t to smaller integers safely.
+**Result:** 0 on success -1 if not
+
+When decoding an integer, the CBOR decoder will return the value as
+an int64_t unless the integer is in the range of `INT64_MAX` and
+
+**Call shape [`QCBOR_Int64ToInt32`](../document.lm2#L8851):**
+
+```lm2
+document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 UINT64_MAX. That is, unless the value is so large that it can only be
 represented as a `uint64_t`, it will be an `int64_t.`
@@ -12520,16 +12983,7 @@ decoder more complex in most use cases.  In most use cases on 64-bit
 machines it is no burden to carry around even small integers as
 64-bit values).
 
-**Result:** 0 on success -1 if not
-
-When decoding an integer, the CBOR decoder will return the value as
-an int64_t unless the integer is in the range of `INT64_MAX` and
-
-**Call shape [`QCBOR_Int64ToInt32`](../document.lm2#L8851):**
-
-```lm2
-document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
-```
+</details>
 
 **Implementation in header:** [qcbor_decode.h:1420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1420)
 
@@ -12572,6 +13026,8 @@ Source: [qcbor_decode.h:1442](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_234fe67188b9f63a"></a>
 ## `QCBOR_Int64ToUInt16`
 
+https://github.com/laurencelundblade/QCBOR/pull/243 For backwards compatibility
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12584,8 +13040,6 @@ Source: [qcbor_decode.h:1442](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static inline int QCBOR_Int64ToUInt16 ( int64_t src , uint16_t * dest )
 ```
-
-https://github.com/laurencelundblade/QCBOR/pull/243 For backwards compatibility
 
 **Native result:** `int`.
 
@@ -12698,6 +13152,8 @@ Source: [qcbor_decode.h:1481](https://github.com/laurencelundblade/QCBOR/blob/7a
 <a id="method-capi_dfdf32dc9e30824c"></a>
 ## `UsefulBufC_Unconst`
 
+Deprecated function; use UsefulBuf_Unconst() instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12709,8 +13165,6 @@ Source: [qcbor_decode.h:1481](https://github.com/laurencelundblade/QCBOR/blob/7a
 ```c
 static inline UsefulBuf UsefulBufC_Unconst ( const UsefulBufC UBC )
 ```
-
-Deprecated function; use UsefulBuf_Unconst() instead
 
 **Native result:** `UsefulBuf`.
 
@@ -12730,6 +13184,8 @@ Source: [UsefulBuf.h:696](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_4b715c57f13a7bf5"></a>
 ## `UsefulBufUtil_CopyDoubleToUint64`
 
+Copy a `double` to a `uint64_t.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12741,8 +13197,6 @@ Source: [UsefulBuf.h:696](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline uint64_t UsefulBufUtil_CopyDoubleToUint64 ( double d )
 ```
-
-Copy a `double` to a `uint64_t.`
 
 **Result:** A `uint64_t` with the double bits.
 
@@ -12766,6 +13220,8 @@ Source: [UsefulBuf.h:728](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_e16f6e2fe5fb164a"></a>
 ## `UsefulBufUtil_CopyFloatToUint32`
 
+Copy a `float` to a `uint32_t.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12777,8 +13233,6 @@ Source: [UsefulBuf.h:728](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline uint32_t UsefulBufUtil_CopyFloatToUint32 ( float f )
 ```
-
-Copy a `float` to a `uint32_t.`
 
 **Result:** A `uint32_t` with the float bits.
 
@@ -12802,6 +13256,8 @@ Source: [UsefulBuf.h:714](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_ea9a170f317f4156"></a>
 ## `UsefulBufUtil_CopyUint32ToFloat`
 
+Copy a `uint32_t` to a `float.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12813,8 +13269,6 @@ Source: [UsefulBuf.h:714](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline float UsefulBufUtil_CopyUint32ToFloat ( uint32_t u32 )
 ```
-
-Copy a `uint32_t` to a `float.`
 
 **Result:** The value as a `float.`
 
@@ -12838,6 +13292,8 @@ Source: [UsefulBuf.h:742](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_bd6d3460d6c03efb"></a>
 ## `UsefulBufUtil_CopyUint64ToDouble`
 
+Copy a `uint64_t` to a `double.`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12849,8 +13305,6 @@ Source: [UsefulBuf.h:742](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline double UsefulBufUtil_CopyUint64ToDouble ( uint64_t u64 )
 ```
-
-Copy a `uint64_t` to a `double.`
 
 **Result:** The value as a `double.`
 
@@ -12874,6 +13328,8 @@ Source: [UsefulBuf.h:756](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_c2ae643063f79042"></a>
 ## `UsefulBuf_Compare`
 
+Compare one `UsefulBufC` to another.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12886,10 +13342,6 @@ Source: [UsefulBuf.h:756](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 int UsefulBuf_Compare ( const UsefulBufC UB1 , const UsefulBufC UB2 )
 ```
-
-Compare one `UsefulBufC` to another.
-
-Public function -- see UsefulBuf.h
 
 **Result:** 0, positive or negative value.
 
@@ -12911,6 +13363,13 @@ non-matching byte like `memcmp`() ).
 document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function -- see UsefulBuf.h
+
+</details>
+
 **C implementation:** [UsefulBuf.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-95)
 
 Source: [UsefulBuf.c:92](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L92) · [UsefulBuf.h:606](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L606) · [UsefulBuf.h:626](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L626)
@@ -12920,6 +13379,8 @@ Source: [UsefulBuf.c:92](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e6
 
 <a id="method-capi_9bccb28bb47a3268"></a>
 ## `UsefulBuf_Const`
+
+Convert a non-const `UsefulBuf` to a const `UsefulBufC`.
 
 ### Arguments
 
@@ -12932,8 +13393,6 @@ Source: [UsefulBuf.c:92](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e6
 ```c
 static inline UsefulBufC UsefulBuf_Const ( const UsefulBuf UB )
 ```
-
-Convert a non-const `UsefulBuf` to a const `UsefulBufC`.
 
 **Result:** A `UsefulBufC` struct.
 
@@ -12953,6 +13412,8 @@ Source: [UsefulBuf.h:405](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_c8e093749f219639"></a>
 ## `UsefulBuf_Copy`
 
+Copy one `UsefulBuf` into another.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12965,8 +13426,6 @@ Source: [UsefulBuf.h:405](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline UsefulBufC UsefulBuf_Copy ( UsefulBuf Dest , const UsefulBufC Src )
 ```
-
-Copy one `UsefulBuf` into another.
 
 **Result:** Filled in `UsefulBufC` on success, `NULLUsefulBufC`
 on failure.
@@ -12995,6 +13454,8 @@ Source: [UsefulBuf.h:526](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_3352a2a4d7e95321"></a>
 ## `UsefulBuf_CopyOffset`
 
+Copy one `UsefulBuf` into another at an offset.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13008,10 +13469,6 @@ Source: [UsefulBuf.h:526](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 UsefulBufC UsefulBuf_CopyOffset ( UsefulBuf Dest , size_t uOffset , const UsefulBufC Src )
 ```
-
-Copy one `UsefulBuf` into another at an offset.
-
-Public function -- see UsefulBuf.h
 
 **Result:** Pointer and length of the copy or `NULLUsefulBufC`.
 
@@ -13033,6 +13490,13 @@ Dest and goes to `Src.len` @c + `uOffset.`
 document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function -- see UsefulBuf.h
+
+</details>
+
 **C implementation:** [UsefulBuf.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-76)
 
 Source: [UsefulBuf.c:73](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L73) · [UsefulBuf.h:502](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L502) · [UsefulBuf.h:523](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L523)
@@ -13042,6 +13506,8 @@ Source: [UsefulBuf.c:73](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e6
 
 <a id="method-capi_1f9d7b8469ffcbd8"></a>
 ## `UsefulBuf_CopyPtr`
+
+Copy a pointer into a `UsefulBuf`.
 
 ### Arguments
 
@@ -13056,8 +13522,6 @@ Source: [UsefulBuf.c:73](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e6
 ```c
 static inline UsefulBufC UsefulBuf_CopyPtr ( UsefulBuf Dest , const void * ptr , size_t uLen )
 ```
-
-Copy a pointer into a `UsefulBuf`.
 
 **Result:** Filled in `UsefulBufC` on success, `NULLUsefulBufC`
 on failure.
@@ -13084,6 +13548,8 @@ Source: [UsefulBuf.h:558](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_23e430ef57d7f276"></a>
 ## `UsefulBuf_FindBytes`
 
+Find one `UsefulBufC` in another.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13096,10 +13562,6 @@ Source: [UsefulBuf.h:558](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 size_t UsefulBuf_FindBytes ( UsefulBufC BytesToSearch , UsefulBufC BytesToFind )
 ```
-
-Find one `UsefulBufC` in another.
-
-Public function -- see UsefulBuf.h
 
 **Result:** Position of found bytes or `SIZE_MAX` if not found.
 
@@ -13121,6 +13583,13 @@ int: matches observed = expected
 
 The call runs once. On a mismatch both the actual and expected values remain available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function -- see UsefulBuf.h
+
+</details>
+
 **C implementation:** [UsefulBuf.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-137)
 
 Source: [UsefulBuf.c:134](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L134) · [UsefulBuf.h:650](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L650) · [UsefulBuf.h:658](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L658)
@@ -13130,6 +13599,8 @@ Source: [UsefulBuf.c:134](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_b643648dbec04c9d"></a>
 ## `UsefulBuf_FromSZ`
+
+Convert a NULL-terminated string to a `UsefulBufC`.
 
 ### Arguments
 
@@ -13143,13 +13614,6 @@ Source: [UsefulBuf.c:134](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 static inline UsefulBufC UsefulBuf_FromSZ ( const char * szString )
 ```
 
-Convert a NULL-terminated string to a `UsefulBufC`.
-
-UsefulBufC.ptr points to the string so its lifetime must be
-maintained.
-
-The terminating \0 (NULL) is NOT included in the length.
-
 **Result:** A `UsefulBufC` struct.
 
 **Call shape [`UsefulBuf_FromSZ`](../document.lm2#L8644):**
@@ -13157,6 +13621,16 @@ The terminating \0 (NULL) is NOT included in the length.
 ```lm2
 document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+UsefulBufC.ptr points to the string so its lifetime must be
+maintained.
+
+The terminating \0 (NULL) is NOT included in the length.
+
+</details>
 
 **Implementation in header:** [UsefulBuf.h:1842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1842)
 
@@ -13167,6 +13641,8 @@ Source: [UsefulBuf.h:487](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_92847b32252a79db"></a>
 ## `UsefulBuf_Head`
+
+Returns a truncation of a `UsefulBufC`.
 
 ### Arguments
 
@@ -13180,8 +13656,6 @@ Source: [UsefulBuf.h:487](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline UsefulBufC UsefulBuf_Head ( UsefulBufC UB , size_t uAmount )
 ```
-
-Returns a truncation of a `UsefulBufC`.
 
 **Result:** A `UsefulBufC` that is the head of UB.
 
@@ -13201,6 +13675,8 @@ Source: [UsefulBuf.h:579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_240580e68d9c26ab"></a>
 ## `UsefulBuf_IsEmpty`
 
+Check if a `UsefulBuf` is empty or not.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13212,12 +13688,6 @@ Source: [UsefulBuf.h:579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline int UsefulBuf_IsEmpty ( UsefulBuf UB )
 ```
-
-Check if a `UsefulBuf` is empty or not.
-
-len 0.  However if a use of `UsefulBuf` needs to make a
-distinction then `ptr` should not be `NULL` when the @ref
-UsefulBuf is considered empty, but not `NULL.`
 
 **Result:** 1 if it is empty, 0 if not.
 
@@ -13234,6 +13704,15 @@ UsefulBuf from an empty one and can have the `ptr` `NULL` and the
 document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+len 0.  However if a use of `UsefulBuf` needs to make a
+distinction then `ptr` should not be `NULL` when the @ref
+UsefulBuf is considered empty, but not `NULL.`
+
+</details>
+
 **Implementation in header:** [UsefulBuf.h:1794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1794)
 
 Source: [UsefulBuf.h:355](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L355) · [UsefulBuf.h:372](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L372)
@@ -13243,6 +13722,8 @@ Source: [UsefulBuf.h:355](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_e14c215edcdfe043"></a>
 ## `UsefulBuf_IsEmptyC`
+
+Check if a `UsefulBufC` is empty or not.
 
 ### Arguments
 
@@ -13255,8 +13736,6 @@ Source: [UsefulBuf.h:355](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline int UsefulBuf_IsEmptyC ( UsefulBufC UB )
 ```
-
-Check if a `UsefulBufC` is empty or not.
 
 **Result:** 1 if it is empty, 0 if not.
 
@@ -13276,6 +13755,8 @@ Source: [UsefulBuf.h:375](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_ff1bab28f9e7be11"></a>
 ## `UsefulBuf_IsNULL`
 
+Check if a `UsefulBuf` is `NULLUsefulBuf` or not.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13287,8 +13768,6 @@ Source: [UsefulBuf.h:375](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline int UsefulBuf_IsNULL ( UsefulBuf UB )
 ```
-
-Check if a `UsefulBuf` is `NULLUsefulBuf` or not.
 
 **Result:** 1 if it is `NULLUsefulBuf`, 0 if not.
 
@@ -13308,6 +13787,8 @@ Source: [UsefulBuf.h:335](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_c1c0284a609bdf33"></a>
 ## `UsefulBuf_IsNULLC`
 
+Check if a `UsefulBufC` is `NULLUsefulBufC` or not.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13319,8 +13800,6 @@ Source: [UsefulBuf.h:335](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline int UsefulBuf_IsNULLC ( UsefulBufC UB )
 ```
-
-Check if a `UsefulBufC` is `NULLUsefulBufC` or not.
 
 **Result:** 1 if it is `NULLUsefulBufC`, 0 if not.
 
@@ -13340,6 +13819,8 @@ Source: [UsefulBuf.h:345](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_d8e717f5f0a78fda"></a>
 ## `UsefulBuf_IsNULLOrEmpty`
 
+Check if a `UsefulBuf` is `NULLUsefulBuf` or empty.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13351,8 +13832,6 @@ Source: [UsefulBuf.h:345](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline int UsefulBuf_IsNULLOrEmpty ( UsefulBuf UB )
 ```
-
-Check if a `UsefulBuf` is `NULLUsefulBuf` or empty.
 
 **Result:** 1 if it is either `NULLUsefulBuf` or empty, 0 if not.
 
@@ -13372,6 +13851,8 @@ Source: [UsefulBuf.h:385](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_4958fcbcba68b184"></a>
 ## `UsefulBuf_IsNULLOrEmptyC`
 
+Check if a `UsefulBufC` is `NULLUsefulBufC` or empty.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13383,8 +13864,6 @@ Source: [UsefulBuf.h:385](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline int UsefulBuf_IsNULLOrEmptyC ( UsefulBufC UB )
 ```
-
-Check if a `UsefulBufC` is `NULLUsefulBufC` or empty.
 
 **Result:** 1 if it is either `NULLUsefulBufC` or empty, 0 if not.
 
@@ -13404,6 +13883,8 @@ Source: [UsefulBuf.h:395](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_740c9239e8013182"></a>
 ## `UsefulBuf_IsValue`
 
+Find first byte that is not a particular byte value.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13417,7 +13898,16 @@ Source: [UsefulBuf.h:395](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 size_t UsefulBuf_IsValue ( const UsefulBufC UB , uint8_t uValue )
 ```
 
-Find first byte that is not a particular byte value.
+**Result:** Offset of first byte that isn't `uValue` or
+
+**Call shape [`UsefulBuf_IsValue`](../document.lm2#L8824):**
+
+```lm2
+document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 SIZE_MAX if all bytes are `uValue.`
 
@@ -13432,13 +13922,7 @@ and 0 is returned.
 
 Public function -- see UsefulBuf.h
 
-**Result:** Offset of first byte that isn't `uValue` or
-
-**Call shape [`UsefulBuf_IsValue`](../document.lm2#L8824):**
-
-```lm2
-document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
-```
+</details>
 
 **C implementation:** [UsefulBuf.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-113)
 
@@ -13449,6 +13933,8 @@ Source: [UsefulBuf.c:110](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_76db48a509829d46"></a>
 ## `UsefulBuf_OffsetToPointer`
+
+Convert an offset to a pointer with bounds checking.
 
 ### Arguments
 
@@ -13462,8 +13948,6 @@ Source: [UsefulBuf.c:110](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline const void * UsefulBuf_OffsetToPointer ( UsefulBufC UB , size_t uOffset )
 ```
-
-Convert an offset to a pointer with bounds checking.
 
 **Result:** `NULL` if `uOffset` is out of range, a pointer into the buffer if not.
 
@@ -13483,6 +13967,8 @@ Source: [UsefulBuf.h:672](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_725fdb1a84fd8a09"></a>
 ## `UsefulBuf_PointerToOffset`
 
+Convert a pointer to an offset with bounds checking.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13495,8 +13981,6 @@ Source: [UsefulBuf.h:672](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline size_t UsefulBuf_PointerToOffset ( UsefulBufC UB , const void * p )
 ```
-
-Convert a pointer to an offset with bounds checking.
 
 **Result:** SIZE_MAX if `p` is out of range, the byte offset if not.
 
@@ -13516,6 +14000,8 @@ Source: [UsefulBuf.h:661](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_4e760c14a9b7c179"></a>
 ## `UsefulBuf_Set`
 
+Set all bytes in a `UsefulBuf` to a value, for example to 0.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13528,8 +14014,6 @@ Source: [UsefulBuf.h:661](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline UsefulBufC UsefulBuf_Set ( UsefulBuf pDest , uint8_t value )
 ```
-
-Set all bytes in a `UsefulBuf` to a value, for example to 0.
 
 **Native result:** `UsefulBufC`.
 
@@ -13549,6 +14033,8 @@ Source: [UsefulBuf.h:546](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_bd2e1d39eaa3fdf9"></a>
 ## `UsefulBuf_Tail`
 
+Returns bytes from the end of a `UsefulBufC`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13561,8 +14047,6 @@ Source: [UsefulBuf.h:546](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline UsefulBufC UsefulBuf_Tail ( UsefulBufC UB , size_t uAmount )
 ```
-
-Returns bytes from the end of a `UsefulBufC`.
 
 **Result:** A `UsefulBufC` that is the tail of `UB` or `NULLUsefulBufC`
 if `uAmount` is greater than the length of the `UsefulBufC`.
@@ -13587,6 +14071,8 @@ Source: [UsefulBuf.h:590](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_69cbcf69bbae1829"></a>
 ## `UsefulBuf_Unconst`
 
+Convert a const `UsefulBufC` to a non-const `UsefulBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13598,8 +14084,6 @@ Source: [UsefulBuf.h:590](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline UsefulBuf UsefulBuf_Unconst ( const UsefulBufC UBC )
 ```
-
-Convert a const `UsefulBufC` to a non-const `UsefulBuf`.
 
 **Result:** A non-const `UsefulBuf` struct.
 
@@ -13629,6 +14113,8 @@ Source: [UsefulBuf.h:415](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_8aa3c2ed845bd439"></a>
 ## `UsefulInputBuf_BytesAvailable`
 
+Check if there are unconsumed bytes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13641,8 +14127,6 @@ Source: [UsefulBuf.h:415](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static int UsefulInputBuf_BytesAvailable ( UsefulInputBuf * pUInBuf , size_t uLen )
 ```
-
-Check if there are unconsumed bytes.
 
 **Result:** 1 if `uLen` bytes are available after the cursor, and 0 if not.
 
@@ -13662,6 +14146,8 @@ Source: [UsefulBuf.h:1527](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_1ff3f3cbafe681ee"></a>
 ## `UsefulInputBuf_BytesUnconsumed`
 
+Returns the number of bytes from the cursor to the end of the buffer, the unconsumed bytes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13673,10 +14159,6 @@ Source: [UsefulBuf.h:1527](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static size_t UsefulInputBuf_BytesUnconsumed ( UsefulInputBuf * pUInBuf )
 ```
-
-Returns the number of bytes from the cursor to the end of the buffer, the unconsumed bytes.
-
-UsefulInputBuf structure is detected.
 
 **Result:** Number of bytes unconsumed or 0 on error.
 
@@ -13700,6 +14182,13 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+UsefulInputBuf structure is detected.
+
+</details>
+
 **Implementation in header:** [UsefulBuf.h:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2319)
 
 Source: [UsefulBuf.h:1513](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1513) · [UsefulBuf.h:1524](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1524)
@@ -13709,6 +14198,8 @@ Source: [UsefulBuf.h:1513](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 
 <a id="method-capi_1c6121a2b0dd5203"></a>
 ## `UsefulInputBuf_GetBufferLength`
+
+Gets the input buffer length.
 
 ### Arguments
 
@@ -13721,8 +14212,6 @@ Source: [UsefulBuf.h:1513](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline size_t UsefulInputBuf_GetBufferLength ( UsefulInputBuf * pUInBuf )
 ```
-
-Gets the input buffer length.
 
 **Result:** The length of the input buffer.
 
@@ -13757,6 +14246,8 @@ Source: [UsefulBuf.h:1729](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_b5256344326e9b1d"></a>
 ## `UsefulInputBuf_GetByte`
 
+Get a byte out of the input buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13768,8 +14259,6 @@ Source: [UsefulBuf.h:1729](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline uint8_t UsefulInputBuf_GetByte ( UsefulInputBuf * pUInBuf )
 ```
-
-Get a byte out of the input buffer.
 
 **Result:** The byte.
 
@@ -13801,6 +14290,8 @@ Source: [UsefulBuf.h:1598](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_2af1126e5036cbb9"></a>
 ## `UsefulInputBuf_GetBytes`
 
+Get pointer to bytes out of the input buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13813,14 +14304,6 @@ Source: [UsefulBuf.h:1598](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 const void * UsefulInputBuf_GetBytes ( UsefulInputBuf * pUInBuf , size_t uNum )
 ```
-
-Get pointer to bytes out of the input buffer.
-
-Public function -- see UsefulBuf.h
-
-The core of UsefulInputBuf -- consume bytes without going off end of buffer.
-
-Code Reviewers: THIS FUNCTION DOES POINTER MATH
 
 **Result:** Pointer to bytes.
 
@@ -13850,6 +14333,17 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function -- see UsefulBuf.h
+
+The core of UsefulInputBuf -- consume bytes without going off end of buffer.
+
+Code Reviewers: THIS FUNCTION DOES POINTER MATH
+
+</details>
+
 **C implementation:** [UsefulBuf.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-455)
 
 Source: [UsefulBuf.c:448](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L448) · [UsefulBuf.h:1560](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1560) · [UsefulBuf.h:1576](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1576)
@@ -13859,6 +14353,8 @@ Source: [UsefulBuf.c:448](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_504386a0c9c591cd"></a>
 ## `UsefulInputBuf_GetDouble`
+
+Get a double out of the input buffer.
 
 ### Arguments
 
@@ -13871,8 +14367,6 @@ Source: [UsefulBuf.c:448](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static double UsefulInputBuf_GetDouble ( UsefulInputBuf * pUInBuf )
 ```
-
-Get a double out of the input buffer.
 
 **Result:** The double.
 
@@ -13897,6 +14391,8 @@ Source: [UsefulBuf.h:1681](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_2d0dbd661db758ed"></a>
 ## `UsefulInputBuf_GetError`
 
+Get the error status.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -13908,11 +14404,6 @@ Source: [UsefulBuf.h:1681](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static int UsefulInputBuf_GetError ( UsefulInputBuf * pUInBuf )
 ```
-
-Get the error status.
-
-NULL if the error state has been entered. (The others can't stand
-in because they don't return a clearly distinct error value.)
 
 **Result:** 0 if not in the error state, 1 if in the error state.
 
@@ -13942,6 +14433,14 @@ UsefulInputBuf_GetBytes() can stand in for this because they return
 document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+NULL if the error state has been entered. (The others can't stand
+in because they don't return a clearly distinct error value.)
+
+</details>
+
 **Implementation in header:** [UsefulBuf.h:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2544)
 
 Source: [UsefulBuf.h:1697](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1697) · [UsefulBuf.h:1726](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1726)
@@ -13951,6 +14450,8 @@ Source: [UsefulBuf.h:1697](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 
 <a id="method-capi_1317c3095427c1ab"></a>
 ## `UsefulInputBuf_GetFloat`
+
+Get a float out of the input buffer.
 
 ### Arguments
 
@@ -13963,8 +14464,6 @@ Source: [UsefulBuf.h:1697](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static float UsefulInputBuf_GetFloat ( UsefulInputBuf * pUInBuf )
 ```
-
-Get a float out of the input buffer.
 
 **Result:** The float.
 
@@ -13989,6 +14488,8 @@ Source: [UsefulBuf.h:1666](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_eb0e3dc508d72e21"></a>
 ## `UsefulInputBuf_GetUint16`
 
+Get a `uint16_t` out of the input buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14000,8 +14501,6 @@ Source: [UsefulBuf.h:1666](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline uint16_t UsefulInputBuf_GetUint16 ( UsefulInputBuf * pUInBuf )
 ```
-
-Get a `uint16_t` out of the input buffer.
 
 **Result:** The `uint16_t.`
 
@@ -14026,6 +14525,8 @@ Source: [UsefulBuf.h:1620](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_d9ba3a0ce6356a5c"></a>
 ## `UsefulInputBuf_GetUint32`
 
+Get a `uint32_t` out of the input buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14037,8 +14538,6 @@ Source: [UsefulBuf.h:1620](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static uint32_t UsefulInputBuf_GetUint32 ( UsefulInputBuf * pUInBuf )
 ```
-
-Get a `uint32_t` out of the input buffer.
 
 **Result:** The `uint32_t.`
 
@@ -14063,6 +14562,8 @@ Source: [UsefulBuf.h:1635](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_2df488b78cacc601"></a>
 ## `UsefulInputBuf_GetUint64`
 
+Get a `uint64_t` out of the input buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14074,8 +14575,6 @@ Source: [UsefulBuf.h:1635](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static uint64_t UsefulInputBuf_GetUint64 ( UsefulInputBuf * pUInBuf )
 ```
-
-Get a `uint64_t` out of the input buffer.
 
 **Result:** The uint64_t.
 
@@ -14100,6 +14599,8 @@ Source: [UsefulBuf.h:1650](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_6e946bb768439007"></a>
 ## `UsefulInputBuf_GetUsefulBuf`
 
+Get `UsefulBuf` out of the input buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14113,13 +14614,6 @@ Source: [UsefulBuf.h:1650](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 static inline UsefulBufC UsefulInputBuf_GetUsefulBuf ( UsefulInputBuf * pUInBuf , size_t uNum )
 ```
 
-Get `UsefulBuf` out of the input buffer.
-
-uNum bytes.
-
-If there are not `uNum` bytes in the input buffer, @ref
-NULLUsefulBufC will be returned and the error state is entered.
-
 **Result:** A `UsefulBufC` with ptr and length of bytes consumed.
 
 This consumes `uNum` bytes from the input buffer and returns the
@@ -14132,6 +14626,16 @@ returned will always be `uNum.` The position cursor is advanced by
 document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+uNum bytes.
+
+If there are not `uNum` bytes in the input buffer, @ref
+NULLUsefulBufC will be returned and the error state is entered.
+
+</details>
+
 **Implementation in header:** [UsefulBuf.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2363)
 
 Source: [UsefulBuf.h:1579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1579) · [UsefulBuf.h:1595](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1595)
@@ -14141,6 +14645,8 @@ Source: [UsefulBuf.h:1579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 
 <a id="method-capi_090b7ece90da8e86"></a>
 ## `UsefulInputBuf_Init`
+
+Initialize the `UsefulInputBuf` structure before use.
 
 ### Arguments
 
@@ -14152,8 +14658,6 @@ Source: [UsefulBuf.h:1579](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulInputBuf_Init ( UsefulInputBuf * pUInBuf , UsefulBufC UB )
 ```
-
-Initialize the `UsefulInputBuf` structure before use.
 
 **Native result:** `void`.
 
@@ -14173,6 +14677,8 @@ Source: [UsefulBuf.h:1477](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_295e955ec2ea11c5"></a>
 ## `UsefulInputBuf_OffsetToPointer`
 
+Convert an offset to a pointer with bounds checking.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14185,8 +14691,6 @@ Source: [UsefulBuf.h:1477](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static const void * UsefulInputBuf_OffsetToPointer ( UsefulInputBuf * pUInBuf , size_t uOffset )
 ```
-
-Convert an offset to a pointer with bounds checking.
 
 **Result:** `NULL` if `uOffset` is out of range, a pointer into the buffer if not.
 
@@ -14206,6 +14710,8 @@ Source: [UsefulBuf.h:1549](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_f66f3cde0c13c06d"></a>
 ## `UsefulInputBuf_PointerToOffset`
 
+Convert a pointer to an offset with bounds checking.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14218,8 +14724,6 @@ Source: [UsefulBuf.h:1549](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static size_t UsefulInputBuf_PointerToOffset ( UsefulInputBuf * pUInBuf , const void * p )
 ```
-
-Convert a pointer to an offset with bounds checking.
 
 **Result:** SIZE_MAX if `p` is out of range, the byte offset if not.
 
@@ -14239,6 +14743,8 @@ Source: [UsefulBuf.h:1538](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_eaf8b62e34182793"></a>
 ## `UsefulInputBuf_RetrieveUndecodedInput`
 
+Retrieve the undecoded input buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14250,8 +14756,6 @@ Source: [UsefulBuf.h:1538](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static UsefulBufC UsefulInputBuf_RetrieveUndecodedInput ( UsefulInputBuf * pUInBuf )
 ```
-
-Retrieve the undecoded input buffer.
 
 **Result:** The input that was given to UsefulInputBuf_Init().
 
@@ -14273,6 +14777,8 @@ Source: [UsefulBuf.h:1767](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_7c0917e9544d7865"></a>
 ## `UsefulInputBuf_Seek`
 
+Sets the current position in input buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14283,8 +14789,6 @@ Source: [UsefulBuf.h:1767](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static void UsefulInputBuf_Seek ( UsefulInputBuf * pUInBuf , size_t uPos )
 ```
-
-Sets the current position in input buffer.
 
 **Native result:** `void`.
 
@@ -14304,6 +14808,8 @@ Source: [UsefulBuf.h:1498](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_95c7ba6872b8f74d"></a>
 ## `UsefulInputBuf_SetBufferLength`
 
+Alters the input buffer length (use with caution).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14315,11 +14821,6 @@ Source: [UsefulBuf.h:1498](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 static void UsefulInputBuf_SetBufferLength ( UsefulInputBuf * pUInBuf , size_t uNewLen )
 ```
 
-Alters the input buffer length (use with caution).
-
-UsefulInputBuf method that can violate the safety of input
-buffer parsing.
-
 **Native result:** `void`.
 
 **Call shape [`UsefulInputBuf_SetBufferLength`](../document.lm2#L13292):**
@@ -14327,6 +14828,14 @@ buffer parsing.
 ```lm2
 document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+UsefulInputBuf method that can violate the safety of input
+buffer parsing.
+
+</details>
 
 **Implementation in header:** [UsefulBuf.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2550)
 
@@ -14337,6 +14846,8 @@ Source: [UsefulBuf.h:1742](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 
 <a id="method-capi_417b88f3c419c22d"></a>
 ## `UsefulInputBuf_Tell`
+
+Returns current position in input buffer.
 
 ### Arguments
 
@@ -14349,8 +14860,6 @@ Source: [UsefulBuf.h:1742](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static size_t UsefulInputBuf_Tell ( UsefulInputBuf * pUInBuf )
 ```
-
-Returns current position in input buffer.
 
 **Result:** Integer position of the cursor.
 
@@ -14372,6 +14881,8 @@ Source: [UsefulBuf.h:1486](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_158568affc2b0550"></a>
 ## `UsefulOutBuf_Advance`
 
+Advance the amount output assuming it was written by the caller.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14383,10 +14894,6 @@ Source: [UsefulBuf.h:1486](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 void UsefulOutBuf_Advance ( UsefulOutBuf * pUOutBuf , size_t uAmount )
 ```
 
-Advance the amount output assuming it was written by the caller.
-
-Public function for advancing data length. See qcbor/UsefulBuf.h
-
 **Native result:** `void`.
 
 **Call shape [`UsefulOutBuf_Advance`](../document.lm2#L13551):**
@@ -14394,6 +14901,13 @@ Public function for advancing data length. See qcbor/UsefulBuf.h
 ```lm2
 document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function for advancing data length. See qcbor/UsefulBuf.h
+
+</details>
 
 **C implementation:** [UsefulBuf.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-329)
 
@@ -14405,6 +14919,8 @@ Source: [UsefulBuf.c:326](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_3547bba9b6f8d936"></a>
 ## `UsefulOutBuf_AppendByte`
 
+Append a byte to the `UsefulOutBuf`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14415,8 +14931,6 @@ Source: [UsefulBuf.c:326](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline void UsefulOutBuf_AppendByte ( UsefulOutBuf * pUOutBuf , uint8_t byte )
 ```
-
-Append a byte to the `UsefulOutBuf`
 
 **Native result:** `void`.
 
@@ -14436,6 +14950,8 @@ Source: [UsefulBuf.h:1161](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_628d1844a1850c99"></a>
 ## `UsefulOutBuf_AppendData`
 
+Append bytes to the `UsefulOutBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14447,8 +14963,6 @@ Source: [UsefulBuf.h:1161](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_AppendData ( UsefulOutBuf * pUOutBuf , const void * pBytes , size_t uLen )
 ```
-
-Append bytes to the `UsefulOutBuf`.
 
 **Native result:** `void`.
 
@@ -14468,6 +14982,8 @@ Source: [UsefulBuf.h:1136](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_43b50ed29bf0b49d"></a>
 ## `UsefulOutBuf_AppendDouble`
 
+Append a `double` to the `UsefulOutBuf`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14478,8 +14994,6 @@ Source: [UsefulBuf.h:1136](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_AppendDouble ( UsefulOutBuf * pUOutBuf , double d )
 ```
-
-Append a `double` to the `UsefulOutBuf`
 
 **Native result:** `void`.
 
@@ -14499,6 +15013,8 @@ Source: [UsefulBuf.h:1235](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_92ff907c5b7ee3e9"></a>
 ## `UsefulOutBuf_AppendFloat`
 
+Append a `float` to the `UsefulOutBuf`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14509,8 +15025,6 @@ Source: [UsefulBuf.h:1235](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_AppendFloat ( UsefulOutBuf * pUOutBuf , float f )
 ```
-
-Append a `float` to the `UsefulOutBuf`
 
 **Native result:** `void`.
 
@@ -14530,6 +15044,8 @@ Source: [UsefulBuf.h:1220](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_135389ac075ec40d"></a>
 ## `UsefulOutBuf_AppendString`
 
+Append a NULL-terminated string to the `UsefulOutBuf`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14540,8 +15056,6 @@ Source: [UsefulBuf.h:1220](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_AppendString ( UsefulOutBuf * pUOutBuf , const char * szString )
 ```
-
-Append a NULL-terminated string to the `UsefulOutBuf`
 
 **Native result:** `void`.
 
@@ -14561,6 +15075,8 @@ Source: [UsefulBuf.h:1151](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_020a5200f25c469d"></a>
 ## `UsefulOutBuf_AppendUint16`
 
+Append an integer to the `UsefulOutBuf`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14571,8 +15087,6 @@ Source: [UsefulBuf.h:1151](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_AppendUint16 ( UsefulOutBuf * pUOutBuf , uint16_t uInteger16 )
 ```
-
-Append an integer to the `UsefulOutBuf`
 
 **Native result:** `void`.
 
@@ -14592,6 +15106,8 @@ Source: [UsefulBuf.h:1174](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_a5e96707dee58d99"></a>
 ## `UsefulOutBuf_AppendUint32`
 
+Append an integer to the `UsefulOutBuf`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14602,8 +15118,6 @@ Source: [UsefulBuf.h:1174](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_AppendUint32 ( UsefulOutBuf * pUOutBuf , uint32_t uInteger32 )
 ```
-
-Append an integer to the `UsefulOutBuf`
 
 **Native result:** `void`.
 
@@ -14623,6 +15137,8 @@ Source: [UsefulBuf.h:1189](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_43f3c6950eea39d3"></a>
 ## `UsefulOutBuf_AppendUint64`
 
+Append an integer to the `UsefulOutBuf`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14633,8 +15149,6 @@ Source: [UsefulBuf.h:1189](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_AppendUint64 ( UsefulOutBuf * pUOutBuf , uint64_t uInteger64 )
 ```
-
-Append an integer to the `UsefulOutBuf`
 
 **Native result:** `void`.
 
@@ -14654,6 +15168,8 @@ Source: [UsefulBuf.h:1204](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_878181554c338cce"></a>
 ## `UsefulOutBuf_AppendUsefulBuf`
 
+Append a `UsefulBuf` into the `UsefulOutBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14664,8 +15180,6 @@ Source: [UsefulBuf.h:1204](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_AppendUsefulBuf ( UsefulOutBuf * pUOutBuf , UsefulBufC NewData )
 ```
-
-Append a `UsefulBuf` into the `UsefulOutBuf`.
 
 **Native result:** `void`.
 
@@ -14685,6 +15199,8 @@ Source: [UsefulBuf.h:1123](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_d9044b9d41ffac7d"></a>
 ## `UsefulOutBuf_AtStart`
 
+Returns whether any data has been added to the `UsefulOutBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14696,8 +15212,6 @@ Source: [UsefulBuf.h:1123](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline int UsefulOutBuf_AtStart ( UsefulOutBuf * pUOutBuf )
 ```
-
-Returns whether any data has been added to the `UsefulOutBuf`.
 
 **Result:** 1 if output position is at start, 0 if not.
 
@@ -14717,6 +15231,8 @@ Source: [UsefulBuf.h:942](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_d9d6ac398d215cb9"></a>
 ## `UsefulOutBuf_CopyOut`
 
+Copies the valid data into a supplied buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14729,12 +15245,6 @@ Source: [UsefulBuf.h:942](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 UsefulBufC UsefulOutBuf_CopyOut ( UsefulOutBuf * pUOutBuf , UsefulBuf Dest )
 ```
-
-Copies the valid data into a supplied buffer
-
-Public function -- see UsefulBuf.h
-
-Copy out the data accumulated in to the output buffer.
 
 **Result:** Pointer and length of copied data or `NULLUsefulBufC`
 if it will not fit in the `Dest` buffer or the error
@@ -14749,6 +15259,15 @@ data to `Dest.`
 document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function -- see UsefulBuf.h
+
+Copy out the data accumulated in to the output buffer.
+
+</details>
+
 **C implementation:** [UsefulBuf.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-407)
 
 Source: [UsefulBuf.c:402](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/src/UsefulBuf.c#L402) · [UsefulBuf.h:1379](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1379) · [UsefulBuf.h:1392](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e66b3a61cf62444bf981a2c1efc0f5f6faa/inc/qcbor/UsefulBuf.h#L1392)
@@ -14758,6 +15277,8 @@ Source: [UsefulBuf.c:402](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_3013db0c49bfb591"></a>
 ## `UsefulOutBuf_GetEndPosition`
+
+Returns position of end of data in the `UsefulOutBuf`.
 
 ### Arguments
 
@@ -14770,8 +15291,6 @@ Source: [UsefulBuf.c:402](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline size_t UsefulOutBuf_GetEndPosition ( UsefulOutBuf * pUOutBuf )
 ```
-
-Returns position of end of data in the `UsefulOutBuf`.
 
 **Result:** position of end of data.
 
@@ -14798,6 +15317,8 @@ Source: [UsefulBuf.h:925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_3e8da9021385465d"></a>
 ## `UsefulOutBuf_GetError`
 
+Returns the current error status.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14809,8 +15330,6 @@ Source: [UsefulBuf.h:925](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline int UsefulOutBuf_GetError ( UsefulOutBuf * pUOutBuf )
 ```
-
-Returns the current error status.
 
 **Result:** 0 if all OK, 1 on error.
 
@@ -14841,6 +15360,8 @@ Source: [UsefulBuf.h:1251](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_10d674f84e16eeaa"></a>
 ## `UsefulOutBuf_GetOutPlace`
 
+Returns pointer and length of the output buffer not yet used.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14852,8 +15373,6 @@ Source: [UsefulBuf.h:1251](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline UsefulBuf UsefulOutBuf_GetOutPlace ( UsefulOutBuf * pUOutBuf )
 ```
-
-Returns pointer and length of the output buffer not yet used.
 
 **Result:** pointer and length of output buffer not used.
 
@@ -14891,6 +15410,8 @@ Source: [UsefulBuf.h:1314](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_06369861423ea7f4"></a>
 ## `UsefulOutBuf_Init`
 
+Initialize and supply the actual output buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14902,12 +15423,6 @@ Source: [UsefulBuf.h:1314](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 void UsefulOutBuf_Init ( UsefulOutBuf * pUOutBuf , UsefulBuf Storage )
 ```
 
-Initialize and supply the actual output buffer.
-
-Public function -- see UsefulBuf.h
-
-Code Reviewers: THIS FUNCTION DOES POINTER MATH
-
 **Native result:** `void`.
 
 **Call shape [`UsefulOutBuf_Init`](../document.lm2#L13377):**
@@ -14915,6 +15430,15 @@ Code Reviewers: THIS FUNCTION DOES POINTER MATH
 ```lm2
 document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function -- see UsefulBuf.h
+
+Code Reviewers: THIS FUNCTION DOES POINTER MATH
+
+</details>
 
 **C implementation:** [UsefulBuf.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-162)
 
@@ -14925,6 +15449,8 @@ Source: [UsefulBuf.c:157](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_f169a66743292d86"></a>
 ## `UsefulOutBuf_InsertByte`
+
+Insert a byte into the `UsefulOutBuf`.
 
 ### Arguments
 
@@ -14937,8 +15463,6 @@ Source: [UsefulBuf.c:157](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline void UsefulOutBuf_InsertByte ( UsefulOutBuf * pUOutBuf , uint8_t byte , size_t uPos )
 ```
-
-Insert a byte into the `UsefulOutBuf`.
 
 **Native result:** `void`.
 
@@ -14958,6 +15482,8 @@ Source: [UsefulBuf.h:1021](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_aac6a6d14cfea7cc"></a>
 ## `UsefulOutBuf_InsertData`
 
+Insert a data buffer into the `UsefulOutBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -14971,10 +15497,6 @@ Source: [UsefulBuf.h:1021](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 static inline void UsefulOutBuf_InsertData ( UsefulOutBuf * pUOutBuf , const void * pBytes , size_t uLen , size_t uPos )
 ```
 
-Insert a data buffer into the `UsefulOutBuf`.
-
-UsefulBufC.
-
 **Native result:** `void`.
 
 **Call shape [`UsefulOutBuf_InsertData`](../document.lm2#L13479):**
@@ -14982,6 +15504,13 @@ UsefulBufC.
 ```lm2
 document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+UsefulBufC.
+
+</details>
 
 **Implementation in header:** [UsefulBuf.h:1997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1997)
 
@@ -14992,6 +15521,8 @@ Source: [UsefulBuf.h:991](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_a9bb2aaad58365c0"></a>
 ## `UsefulOutBuf_InsertDouble`
+
+Insert a `double` into the `UsefulOutBuf`.
 
 ### Arguments
 
@@ -15004,8 +15535,6 @@ Source: [UsefulBuf.h:991](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline void UsefulOutBuf_InsertDouble ( UsefulOutBuf * pUOutBuf , double d , size_t uPos )
 ```
-
-Insert a `double` into the `UsefulOutBuf`.
 
 **Native result:** `void`.
 
@@ -15025,6 +15554,8 @@ Source: [UsefulBuf.h:1105](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_6c88abef91a03ab9"></a>
 ## `UsefulOutBuf_InsertFloat`
 
+Insert a `float` into the `UsefulOutBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15036,8 +15567,6 @@ Source: [UsefulBuf.h:1105](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_InsertFloat ( UsefulOutBuf * pUOutBuf , float f , size_t uPos )
 ```
-
-Insert a `float` into the `UsefulOutBuf`.
 
 **Native result:** `void`.
 
@@ -15057,6 +15586,8 @@ Source: [UsefulBuf.h:1088](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_2aaf62a764bd359c"></a>
 ## `UsefulOutBuf_InsertString`
 
+Insert a NULL-terminated string into the UsefulOutBuf.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15068,8 +15599,6 @@ Source: [UsefulBuf.h:1088](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_InsertString ( UsefulOutBuf * pUOutBuf , const char * szString , size_t uPos )
 ```
-
-Insert a NULL-terminated string into the UsefulOutBuf.
 
 **Native result:** `void`.
 
@@ -15089,6 +15618,8 @@ Source: [UsefulBuf.h:1009](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_623b83dc39a1f833"></a>
 ## `UsefulOutBuf_InsertUint16`
 
+Insert a 16-bit integer into the `UsefulOutBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15100,8 +15631,6 @@ Source: [UsefulBuf.h:1009](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_InsertUint16 ( UsefulOutBuf * pUOutBuf , uint16_t uInteger16 , size_t uPos )
 ```
-
-Insert a 16-bit integer into the `UsefulOutBuf`.
 
 **Native result:** `void`.
 
@@ -15121,6 +15650,8 @@ Source: [UsefulBuf.h:1036](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_b33894a3c4c3c0b3"></a>
 ## `UsefulOutBuf_InsertUint32`
 
+Insert a 32-bit integer into the `UsefulOutBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15132,8 +15663,6 @@ Source: [UsefulBuf.h:1036](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_InsertUint32 ( UsefulOutBuf * pUOutBuf , uint32_t uInteger32 , size_t uPos )
 ```
-
-Insert a 32-bit integer into the `UsefulOutBuf`.
 
 **Native result:** `void`.
 
@@ -15153,6 +15682,8 @@ Source: [UsefulBuf.h:1053](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_931f2cbf7894f92a"></a>
 ## `UsefulOutBuf_InsertUint64`
 
+Insert a 64-bit integer into the `UsefulOutBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15164,8 +15695,6 @@ Source: [UsefulBuf.h:1053](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline void UsefulOutBuf_InsertUint64 ( UsefulOutBuf * pUOutBuf , uint64_t uInteger64 , size_t uPos )
 ```
-
-Insert a 64-bit integer into the `UsefulOutBuf`.
 
 **Native result:** `void`.
 
@@ -15185,6 +15714,8 @@ Source: [UsefulBuf.h:1070](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_a6ae11544afc013f"></a>
 ## `UsefulOutBuf_InsertUsefulBuf`
 
+Inserts bytes into the `UsefulOutBuf`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15197,7 +15728,16 @@ Source: [UsefulBuf.h:1070](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 void UsefulOutBuf_InsertUsefulBuf ( UsefulOutBuf * pUOutBuf , UsefulBufC NewData , size_t uPos )
 ```
 
-Inserts bytes into the `UsefulOutBuf`.
+**Native result:** `void`.
+
+**Call shape [`UsefulOutBuf_InsertUsefulBuf`](../document.lm2#L13404):**
+
+```lm2
+document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 NewData is the pointer and length for the bytes to be added to
 the output buffer. There must be room in the output buffer for all
@@ -15261,13 +15801,7 @@ insertion point to the right
 
 4. Put the new data in at the insertion position.
 
-**Native result:** `void`.
-
-**Call shape [`UsefulOutBuf_InsertUsefulBuf`](../document.lm2#L13404):**
-
-```lm2
-document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
-```
+</details>
 
 **C implementation:** [UsefulBuf.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-224)
 
@@ -15278,6 +15812,8 @@ Source: [UsefulBuf.c:187](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_18ecc524cbac5131"></a>
 ## `UsefulOutBuf_IsBufferNULL`
+
+Returns 1 if buffer given to UsefulOutBuf_Init() was `NULL.`
 
 ### Arguments
 
@@ -15290,8 +15826,6 @@ Source: [UsefulBuf.c:187](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline int UsefulOutBuf_IsBufferNULL ( UsefulOutBuf * pUOutBuf )
 ```
-
-Returns 1 if buffer given to UsefulOutBuf_Init() was `NULL.`
 
 **Result:** 1 if buffer given to UsefulOutBuf_Init() was `NULL.`
 
@@ -15314,6 +15848,8 @@ Source: [UsefulBuf.h:1301](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_810db30a2202313c"></a>
 ## `UsefulOutBuf_OutUBuf`
 
+Returns the resulting valid data in a UsefulOutBuf
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15326,7 +15862,16 @@ Source: [UsefulBuf.h:1301](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 UsefulBufC UsefulOutBuf_OutUBuf ( UsefulOutBuf * pUOutBuf )
 ```
 
-Returns the resulting valid data in a UsefulOutBuf
+**Result:** The valid data in `UsefulOutBuf` or
+
+**Call shape [`UsefulOutBuf_OutUBuf`](../document.lm2#L14191):**
+
+```lm2
+document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 NULLUsefulBufC if there was an error adding data.
 
@@ -15339,13 +15884,7 @@ so further data can be added.
 
 Public function -- see UsefulBuf.h
 
-**Result:** The valid data in `UsefulOutBuf` or
-
-**Call shape [`UsefulOutBuf_OutUBuf`](../document.lm2#L14191):**
-
-```lm2
-document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
-```
+</details>
 
 **C implementation:** [UsefulBuf.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-387)
 
@@ -15357,6 +15896,8 @@ Source: [UsefulBuf.c:384](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_cd1f87281ac2aeb8"></a>
 ## `UsefulOutBuf_Reset`
 
+Reset a `UsefulOutBuf` for re use.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15366,8 +15907,6 @@ Source: [UsefulBuf.c:384](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline void UsefulOutBuf_Reset ( UsefulOutBuf * pUOutBuf )
 ```
-
-Reset a `UsefulOutBuf` for re use.
 
 **Native result:** `void`.
 
@@ -15387,6 +15926,8 @@ Source: [UsefulBuf.h:909](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 <a id="method-capi_7a331a9f0c70b06c"></a>
 ## `UsefulOutBuf_RetrieveOutputStorage`
 
+Retrieve the storage buffer passed in to UsefulOutBuf_Init().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15398,8 +15939,6 @@ Source: [UsefulBuf.h:909](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static UsefulBuf UsefulOutBuf_RetrieveOutputStorage ( UsefulOutBuf * pUOutBuf )
 ```
-
-Retrieve the storage buffer passed in to UsefulOutBuf_Init().
 
 **Result:** The output storage buffer passed to UsefulOutBuf_Init().
 
@@ -15423,6 +15962,8 @@ Source: [UsefulBuf.h:1411](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_6c47d7af4008f724"></a>
 ## `UsefulOutBuf_RoomLeft`
 
+Returns number of bytes unused used in the output buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15434,8 +15975,6 @@ Source: [UsefulBuf.h:1411](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 static inline size_t UsefulOutBuf_RoomLeft ( UsefulOutBuf * pUOutBuf )
 ```
-
-Returns number of bytes unused used in the output buffer.
 
 **Result:** Number of unused bytes or zero.
 
@@ -15459,6 +15998,8 @@ Source: [UsefulBuf.h:1272](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_51f10a6b22e2793d"></a>
 ## `UsefulOutBuf_SubString`
 
+Return a substring of the output data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15473,12 +16014,6 @@ Source: [UsefulBuf.h:1272](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 UsefulBufC UsefulOutBuf_SubString ( UsefulOutBuf * pUOutBuf , const size_t uStart , const size_t uLen )
 ```
 
-Return a substring of the output data.
-
-Public function -- see UsefulBuf.h
-
-Code Reviewers: THIS FUNCTION DOES POINTER MATH
-
 **Native result:** `UsefulBufC`.
 
 **Call shape [`UsefulOutBuf_SubString`](../document.lm2#L13447):**
@@ -15486,6 +16021,15 @@ Code Reviewers: THIS FUNCTION DOES POINTER MATH
 ```lm2
 document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public function -- see UsefulBuf.h
+
+Code Reviewers: THIS FUNCTION DOES POINTER MATH
+
+</details>
 
 **C implementation:** [UsefulBuf.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2FUsefulBuf.c&lang=en#line-422)
 
@@ -15496,6 +16040,8 @@ Source: [UsefulBuf.c:417](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 
 <a id="method-capi_03a3139762255a69"></a>
 ## `UsefulOutBuf_WillItFit`
+
+Returns 1 if some number of bytes will fit in the `UsefulOutBuf`.
 
 ### Arguments
 
@@ -15509,8 +16055,6 @@ Source: [UsefulBuf.c:417](https://github.com/laurencelundblade/QCBOR/blob/7a2f7e
 ```c
 static inline int UsefulOutBuf_WillItFit ( UsefulOutBuf * pUOutBuf , size_t uLen )
 ```
-
-Returns 1 if some number of bytes will fit in the `UsefulOutBuf`.
 
 **Result:** 1 if `uLen` bytes will fit, 0 if not.
 
@@ -15534,6 +16078,8 @@ Source: [UsefulBuf.h:1286](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 <a id="method-capi_613a46034d7a217c"></a>
 ## `qcbor_err_to_str`
 
+Get string describing an error code.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15545,8 +16091,6 @@ Source: [UsefulBuf.h:1286](https://github.com/laurencelundblade/QCBOR/blob/7a2f7
 ```c
 const char * qcbor_err_to_str ( QCBORError uErr )
 ```
-
-Get string describing an error code.
 
 **Result:** NULL-terminated string describing error or "Unidentified
 error" if the error is not known.

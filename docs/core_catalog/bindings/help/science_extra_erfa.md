@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_bde448c0023b3706"></a>
 ## `eraA2af`
 
+VectorMatrix/AngleOps
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -46,8 +48,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 void eraA2af ( int ndp , double angle , char * sign , int idmsf [ 4 ] )
 ```
-
-VectorMatrix/AngleOps
 
 **Native result:** `void`.
 
@@ -98,6 +98,8 @@ Source: [erfa.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_ff365e3a0423b5da"></a>
 ## `eraAb`
 
+Astronomy/Astrometry
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -111,8 +113,6 @@ Source: [erfa.h:444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraAb ( double pnat [ 3 ] , double v [ 3 ] , double s , double bm1 , double ppr [ 3 ] )
 ```
-
-Astronomy/Astrometry
 
 **Native result:** `void`.
 
@@ -132,6 +132,8 @@ Source: [erfa.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_f1f961242d064650"></a>
 ## `eraAe2hd`
 
+Astronomy/HorizonEquatorial
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -145,8 +147,6 @@ Source: [erfa.h:60](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 void eraAe2hd ( double az , double el , double phi , double * ha , double * dec )
 ```
-
-Astronomy/HorizonEquatorial
 
 **Native result:** `void`.
 
@@ -1275,6 +1275,8 @@ Source: [erfa.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_1382de5cd58da2b9"></a>
 ## `eraBi00`
 
+Astronomy/PrecNutPolar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1286,8 +1288,6 @@ Source: [erfa.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraBi00 ( double * dpsibi , double * depsbi , double * dra )
 ```
-
-Astronomy/PrecNutPolar
 
 **Native result:** `void`.
 
@@ -1585,6 +1585,8 @@ Source: [erfa.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_e197142b743eb051"></a>
 ## `eraC2s`
 
+VectorMatrix/SphericalCartesian
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1596,8 +1598,6 @@ Source: [erfa.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraC2s ( double p [ 3 ] , double * theta , double * phi )
 ```
-
-VectorMatrix/SphericalCartesian
 
 **Native result:** `void`.
 
@@ -1853,6 +1853,8 @@ Source: [erfa.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_d862494f7b336d95"></a>
 ## `eraCal2jd`
 
+Astronomy/Calendars
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1868,8 +1870,6 @@ Source: [erfa.h:222](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 int eraCal2jd ( int iy , int im , int id , double * djm0 , double * djm )
 ```
-
-Astronomy/Calendars
 
 **Native result:** `int`.
 
@@ -1889,6 +1889,8 @@ Source: [erfa.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_f257df4a71838d8e"></a>
 ## `eraCp`
 
+VectorMatrix/CopyExtendExtract
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1899,8 +1901,6 @@ Source: [erfa.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 void eraCp ( double p [ 3 ] , double c [ 3 ] )
 ```
-
-VectorMatrix/CopyExtendExtract
 
 **Native result:** `void`.
 
@@ -1978,6 +1978,8 @@ Source: [erfa.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_84563a7958ef2fa5"></a>
 ## `eraD2dtf`
 
+Astronomy/Timescales
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1996,8 +1998,6 @@ Source: [erfa.h:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 int eraD2dtf ( const char * scale , int ndp , double d1 , double d2 , int * iy , int * im , int * id , int ihmsf [ 4 ] )
 ```
-
-Astronomy/Timescales
 
 **Native result:** `int`.
 
@@ -2155,6 +2155,8 @@ Source: [erfa.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_5795082fb0d9b156"></a>
 ## `eraEceq06`
 
+Astronomy/EclipticCoordinates
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2169,8 +2171,6 @@ Source: [erfa.h:396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraEceq06 ( double date1 , double date2 , double dl , double db , double * dr , double * dd )
 ```
-
-Astronomy/EclipticCoordinates
 
 **Native result:** `void`.
 
@@ -2220,6 +2220,8 @@ Source: [erfa.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_22796729158b9a98"></a>
 ## `eraEe00`
 
+Astronomy/RotationAndTime
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2234,8 +2236,6 @@ Source: [erfa.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 double eraEe00 ( double date1 , double date2 , double epsa , double dpsi )
 ```
-
-Astronomy/RotationAndTime
 
 **Native result:** `double`.
 
@@ -2379,6 +2379,8 @@ Source: [erfa.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0c754ba51202fdf5"></a>
 ## `eraEform`
 
+Astronomy/GeodeticGeocentric
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2392,8 +2394,6 @@ Source: [erfa.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 int eraEform ( int n , double * a , double * f )
 ```
-
-Astronomy/GeodeticGeocentric
 
 **Native result:** `int`.
 
@@ -2626,6 +2626,8 @@ Source: [erfa.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 <a id="method-capi_a181ee2fab5178d3"></a>
 ## `eraEpv00`
 
+Astronomy/Ephemerides
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2640,8 +2642,6 @@ Source: [erfa.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba6
 ```c
 int eraEpv00 ( double date1 , double date2 , double pvh [ 2 ] [ 3 ] , double pvb [ 2 ] [ 3 ] )
 ```
-
-Astronomy/Ephemerides
 
 **Native result:** `int`.
 
@@ -2768,6 +2768,8 @@ Source: [erfa.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_22047e155dbb40be"></a>
 ## `eraFad03`
 
+Astronomy/FundamentalArgs
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2779,8 +2781,6 @@ Source: [erfa.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 double eraFad03 ( double t )
 ```
-
-Astronomy/FundamentalArgs
 
 **Native result:** `double`.
 
@@ -3202,6 +3202,8 @@ Source: [erfa.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_80a86ba93eaa0b89"></a>
 ## `eraFk425`
 
+Astronomy/StarCatalogs
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3222,8 +3224,6 @@ Source: [erfa.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraFk425 ( double r1950 , double d1950 , double dr1950 , double dd1950 , double p1950 , double v1950 , double * r2000 , double * d2000 , double * dr2000 , double * dd2000 , double * p2000 , double * v2000 )
 ```
-
-Astronomy/StarCatalogs
 
 **Native result:** `void`.
 
@@ -3527,6 +3527,8 @@ Source: [erfa.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_8a89ac616fdf1860"></a>
 ## `eraG2icrs`
 
+Astronomy/GalacticCoordinates
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3539,8 +3541,6 @@ Source: [erfa.h:229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraG2icrs ( double dl , double db , double * dr , double * dd )
 ```
-
-Astronomy/GalacticCoordinates
 
 **Native result:** `void`.
 
@@ -4156,6 +4156,8 @@ Source: [erfa.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_7448f064615586d6"></a>
 ## `eraIr`
 
+VectorMatrix/Initialization
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4165,8 +4167,6 @@ Source: [erfa.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraIr ( double r [ 3 ] [ 3 ] )
 ```
-
-VectorMatrix/Initialization
 
 **Native result:** `void`.
 
@@ -5032,6 +5032,8 @@ Source: [erfa.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_a0caf67b36370b1e"></a>
 ## `eraPap`
 
+VectorMatrix/SeparationAndAngle
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5044,8 +5046,6 @@ Source: [erfa.h:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 double eraPap ( double a [ 3 ] , double b [ 3 ] )
 ```
-
-VectorMatrix/SeparationAndAngle
 
 **Native result:** `double`.
 
@@ -5130,6 +5130,8 @@ Source: [erfa.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_46012da0a9b23792"></a>
 ## `eraPdp`
 
+VectorMatrix/VectorOps
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5142,8 +5144,6 @@ Source: [erfa.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 double eraPdp ( double a [ 3 ] , double b [ 3 ] )
 ```
-
-VectorMatrix/VectorOps
 
 **Native result:** `double`.
 
@@ -6135,6 +6135,8 @@ Source: [erfa.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_247e308844c15175"></a>
 ## `eraPvstar`
 
+Astronomy/SpaceMotion
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6152,8 +6154,6 @@ Source: [erfa.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 int eraPvstar ( double pv [ 2 ] [ 3 ] , double * ra , double * dec , double * pmr , double * pmd , double * px , double * rv )
 ```
-
-Astronomy/SpaceMotion
 
 **Native result:** `int`.
 
@@ -6361,6 +6361,8 @@ Source: [erfa.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_0003c13aa1446c24"></a>
 ## `eraRm2v`
 
+VectorMatrix/RotationVectors
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6371,8 +6373,6 @@ Source: [erfa.h:169](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraRm2v ( double r [ 3 ] [ 3 ] , double w [ 3 ] )
 ```
-
-VectorMatrix/RotationVectors
 
 **Native result:** `void`.
 
@@ -6421,6 +6421,8 @@ Source: [erfa.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_ffafccf0aa489ca5"></a>
 ## `eraRx`
 
+VectorMatrix/BuildRotations
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6431,8 +6433,6 @@ Source: [erfa.h:482](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraRx ( double phi , double r [ 3 ] [ 3 ] )
 ```
-
-VectorMatrix/BuildRotations
 
 **Native result:** `void`.
 
@@ -6452,6 +6452,8 @@ Source: [erfa.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_13a0b2a5781299af"></a>
 ## `eraRxp`
 
+VectorMatrix/MatrixVectorProducts
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6463,8 +6465,6 @@ Source: [erfa.h:452](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraRxp ( double r [ 3 ] [ 3 ] , double p [ 3 ] , double rp [ 3 ] )
 ```
-
-VectorMatrix/MatrixVectorProducts
 
 **Native result:** `void`.
 
@@ -6514,6 +6514,8 @@ Source: [erfa.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_9d724135dc16fb82"></a>
 ## `eraRxr`
 
+VectorMatrix/MatrixOps
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6525,8 +6527,6 @@ Source: [erfa.h:476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 void eraRxr ( double a [ 3 ] [ 3 ] , double b [ 3 ] [ 3 ] , double atb [ 3 ] [ 3 ] )
 ```
-
-VectorMatrix/MatrixOps
 
 **Native result:** `void`.
 
@@ -6995,6 +6995,8 @@ Source: [erfaextra.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_829cb52971946b97"></a>
 ## `eraSofaVersion`
 
+* Returns the orresponding SOFA version * as defined in configure.ac * in string format
+
 ### Arguments
 
 No arguments.
@@ -7004,8 +7006,6 @@ No arguments.
 ```c
 const char * eraSofaVersion ( void )
 ```
-
-* Returns the orresponding SOFA version * as defined in configure.ac * in string format
 
 **Native result:** `const char *`.
 
@@ -7498,6 +7498,8 @@ Source: [erfa.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_ab7954310ea5d9d6"></a>
 ## `eraTpors`
 
+Astronomy/Gnomonic
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7516,8 +7518,6 @@ Source: [erfa.h:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 ```c
 int eraTpors ( double xi , double eta , double a , double b , double * a01 , double * b01 , double * a02 , double * b02 )
 ```
-
-Astronomy/Gnomonic
 
 **Native result:** `int`.
 
@@ -8095,6 +8095,8 @@ Source: [erfa.h:420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba
 <a id="method-capi_a3fc426a4cda2cba"></a>
 ## `eraVersion`
 
+* Returns the package version * as defined in configure.ac * in string format
+
 ### Arguments
 
 No arguments.
@@ -8105,13 +8107,6 @@ No arguments.
 const char * eraVersion ( void )
 ```
 
-* Returns the package version * as defined in configure.ac * in string format
-
-config.h defines the version information macros;
-it is auto-generated in the autotools build process.
-without it, the macros have to be defined explicitly
-in the call to the compiler.
-
 **Native result:** `const char *`.
 
 **Call shape [`eraVersion`](../astro.lm2#L3781):**
@@ -8119,6 +8114,16 @@ in the call to the compiler.
 ```lm2
 astro\erfa\eraVersion()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+config.h defines the version information macros;
+it is auto-generated in the autotools build process.
+without it, the macros have to be defined explicitly
+in the call to the compiler.
+
+</details>
 
 **C implementation:** [erfaversion.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ferfa%2Fsrc%2Ferfaversion.c&lang=en#line-20)
 
@@ -8130,6 +8135,8 @@ Source: [erfaversion.c:9](https://github.com/michael0xf/LMX/blob/43981fc237f54a0
 <a id="method-capi_b4865be6302a62a2"></a>
 ## `eraVersionMajor`
 
+* Returns the package major version * as defined in configure.ac * as integer
+
 ### Arguments
 
 No arguments.
@@ -8139,8 +8146,6 @@ No arguments.
 ```c
 int eraVersionMajor ( void )
 ```
-
-* Returns the package major version * as defined in configure.ac * as integer
 
 **Native result:** `int`.
 
@@ -8160,6 +8165,8 @@ Source: [erfaextra.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_fdd537f651c29220"></a>
 ## `eraVersionMicro`
 
+* Returns the package micro version * as defined in configure.ac * as integer
+
 ### Arguments
 
 No arguments.
@@ -8169,8 +8176,6 @@ No arguments.
 ```c
 int eraVersionMicro ( void )
 ```
-
-* Returns the package micro version * as defined in configure.ac * as integer
 
 **Native result:** `int`.
 
@@ -8190,6 +8195,8 @@ Source: [erfaextra.h:50](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_1912fd28910e6539"></a>
 ## `eraVersionMinor`
 
+* Returns the package minor version * as defined in configure.ac * as integer
+
 ### Arguments
 
 No arguments.
@@ -8199,8 +8206,6 @@ No arguments.
 ```c
 int eraVersionMinor ( void )
 ```
-
-* Returns the package minor version * as defined in configure.ac * as integer
 
 **Native result:** `int`.
 

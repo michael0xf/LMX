@@ -47,6 +47,23 @@ Settings control subsequent work; a callback connects an event to an application
   net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set how often keepalive messages should be sent.  WANT_REPLY
+  indicates whether the keepalive messages should request a response
+  from the server.  INTERVAL is number of seconds that can pass
+  without any I/O, use 0 (the default) to disable keepalives.  To
+  avoid some busy-loop corner-cases, if you specify an interval of 1
+  it will be treated as 2.
+
+  Note that non-blocking applications are responsible for sending the
+  keepalive messages using libssh2_keepalive_send().
+
+  Keep-alive stuff.
+
+  </details>
+
   **C implementation:** [keepalive.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-46)
 
   Source: [keepalive.c:43](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/keepalive.c#L43) · [libssh2.h:1459](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1459)
@@ -109,6 +126,14 @@ Settings control subsequent work; a callback connects an event to an application
   net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set (or reset) a callback function
+  Returns the prior address
+
+  </details>
+
   **C implementation:** [session.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-492)
 
   Source: [session.c:485](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L485) · [libssh2.h:656](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L656)
@@ -147,6 +172,14 @@ Settings control subsequent work; a callback connects an event to an application
   net\ssh\libssh2\session_set_blocking(input_session input_blocking)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a channel's blocking mode on or off, similar to a socket's
+  fcntl(fd, F_SETFL, O_NONBLOCK); type command
+
+  </details>
+
   **C implementation:** [session.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1464)
 
   Source: [session.c:1458](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1458) · [libssh2.h:988](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L988)
@@ -164,6 +197,17 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sets the internal error code for the session.
+
+  This function is available specifically to be used by high level
+  language wrappers (i.e. Python or Perl) that may extend the library
+  features while still relying on its error reporting mechanism.
+
+  </details>
 
   **C implementation:** [session.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1406)
 
@@ -183,6 +227,14 @@ Settings control subsequent work; a callback connects an event to an application
   net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a session's timeout (in sec) when reading packets,
+  or 0 to use default of 60 seconds.
+
+  </details>
+
   **C implementation:** [session.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1507)
 
   Source: [session.c:1501](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1501) · [libssh2.h:999](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L999)
@@ -200,6 +252,14 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\ssh\libssh2\session_set_timeout(input_session input_timeout)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a session's timeout (in msec) for blocking mode,
+  or 0 to disable timeouts.
+
+  </details>
 
   **C implementation:** [session.c:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1486)
 
@@ -229,6 +289,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Send a keepalive message if needed.  SECONDS_TO_NEXT indicates how
+  many seconds you can sleep after this call before you need to call
+  it again.  Returns 0 on success, or LIBSSH2_ERROR_SOCKET_SEND on
+  I/O errors.
+
+  </details>
 
   **C implementation:** [keepalive.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=en#line-58)
 
@@ -283,6 +353,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\session_flag(input_session input_flag input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set/Get session flags
+
+  Return error code.
+
+  </details>
 
   **C implementation:** [session.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1421)
 
@@ -374,6 +453,13 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\session_last_errno(input_session)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns error code
+
+  </details>
+
   **C implementation:** [session.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1392)
 
   Source: [session.c:1387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1387) · [libssh2.h:698](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L698)
@@ -412,6 +498,15 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns error code and populates an error string into errmsg If want_buf is
+  non-zero then the string placed into errmsg must be freed by the calling
+  program. Otherwise it is assumed to be owned by libssh2
+
+  </details>
+
   **C implementation:** [session.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1339)
 
   Source: [session.c:1332](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1332) · [libssh2.h:695](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L695)
@@ -448,6 +543,16 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\session_methods(input_session input_method_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the currently active methods for method_type
+
+  NOTE: Currently lang_cs and lang_sc are ALWAYS set to empty string
+  regardless of actual negotiation Strings should NOT be freed
+
+  </details>
+
   **C implementation:** [session.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1264)
 
   Source: [session.c:1256](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1256) · [libssh2.h:693](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L693)
@@ -463,6 +568,14 @@ The following methods operate on the selected family’s state and data.
   **Result:** 0 on success, or non-zero on failure
 
   **Call form `libssh2_session_startup`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DEPRECATED. Use libssh2_session_handshake() instead! This function is not
+  portable enough.
+
+  </details>
 
   **C implementation:** [session.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-896)
 
@@ -481,6 +594,22 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Fills algs with a list of supported acryptographic algorithms. Returns a
+  non-negative number (number of supported algorithms) on success or a
+  negative number (an error code) on failure.
+
+  NOTE: on success, algs must be deallocated (by calling libssh2_free) when
+  not needed anymore
+
+  libssh2_session_supported_algs
+  returns a number of returned algorithms (a positive number) on success,
+  a negative number on failure
+
+  </details>
 
   **C implementation:** [kex.c:4331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=en#line-4331)
 
@@ -536,6 +665,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\ssh\libssh2\session_get_blocking(input_session)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns a session's blocking mode on or off
+
+  </details>
+
   **C implementation:** [session.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1474)
 
   Source: [session.c:1469](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1469) · [libssh2.h:990](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L990)
@@ -554,6 +690,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\ssh\libssh2\session_get_read_timeout(input_session)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns a session's timeout. Default is 60 seconds.
+
+  </details>
+
   **C implementation:** [session.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1520)
 
   Source: [session.c:1515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1515) · [libssh2.h:1001](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1001)
@@ -571,6 +714,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\ssh\libssh2\session_get_timeout(input_session)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns a session's timeout, or 0 if disabled
+
+  </details>
 
   **C implementation:** [session.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1496)
 
@@ -646,6 +796,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Frees the memory allocated to the session
+  Also closes and frees any channels attached to this session
+
+  </details>
+
   **C implementation:** [session.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1176)
 
   Source: [session.c:1169](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/session.c#L1169) · [libssh2.h:682](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L682)
@@ -716,6 +874,21 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\agent_connect(input_agent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Connect to an ssh-agent.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  libssh2_agent_connect
+
+  Connect to an ssh-agent.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  </details>
+
   **C implementation:** [agent.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-816)
 
   Source: [agent.c:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L808) · [libssh2.h:1355](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1355)
@@ -733,6 +906,21 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\agent_disconnect(input_agent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Close a connection to an ssh-agent.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  libssh2_agent_disconnect
+
+  Close a connection to an ssh-agent.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  </details>
 
   **C implementation:** [agent.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-970)
 
@@ -752,6 +940,21 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\agent_list_identities(input_agent)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Request an ssh-agent to list identities.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  libssh2_agent_list_identities
+
+  Request ssh-agent to list identities.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  </details>
+
   **C implementation:** [agent.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-836)
 
   Source: [agent.c:828](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L828) · [libssh2.h:1365](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1365)
@@ -769,6 +972,21 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sign a payload using a system-installed ssh-agent.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  libssh2_agent_sign
+
+  Sign a payload using a system-installed ssh-agent.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  </details>
 
   **C implementation:** [agent.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-919)
 
@@ -788,6 +1006,21 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Do publickey user authentication with the help of ssh-agent.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  libssh2_agent_userauth
+
+  Do publickey user authentication with the help of ssh-agent.
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  </details>
+
   **C implementation:** [agent.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-889)
 
   Source: [agent.c:881](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L881) · [libssh2.h:1392](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1392)
@@ -805,6 +1038,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\channel_request_auth_agent(input_channel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Requests that agent forwarding be enabled for the session. The
+  request must be sent over a specific channel, which starts the agent
+  listener on the remote side. Once the channel is closed, the agent
+  listener continues to exist.
+
+  </details>
 
   **C implementation:** [channel.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1222)
 
@@ -844,6 +1087,16 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns hash signature
+  Returned buffer should NOT be freed
+  Length of buffer is determined by hash type
+  i.e. MD5 == 16, SHA1 == 20, SHA256 == 32
+
+  </details>
+
   **C implementation:** [hostkey.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1392)
 
   Source: [hostkey.c:1383](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1383) · [libssh2.h:684](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L684)
@@ -862,6 +1115,29 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add a host and its associated key to the collection of known hosts.
+
+  The 'type' argument specifies on what format the given host and keys are:
+
+  plain  - ascii "hostname.domain.tld"
+  sha1   - SHA1(<salt> <host>) base64-encoded!
+  custom - another hash
+
+  If 'sha1' is selected as type, the salt must be provided to the salt
+  argument. This too base64 encoded.
+
+  The SHA-1 hash is what OpenSSH can be told to use in known_hosts files.  If
+  a custom type is used, salt is ignored and you must provide the host
+  pre-hashed when checking for it in the libssh2_knownhost_check() function.
+
+  The keylen parameter may be omitted (zero) if the key is provided as a
+  NULL-terminated base64-encoded string.
+
+  </details>
+
   **C implementation:** [knownhost.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-284)
 
   Source: [knownhost.c:261](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L261) · [libssh2.h:1158](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1158)
@@ -879,6 +1155,59 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add a host and its associated key to the collection of known hosts.
+
+  Takes a comment argument that may be NULL.  A NULL comment indicates
+  there is no comment and the entry will end directly after the key
+  when written out to a file.  An empty string "" comment will indicate an
+  empty comment which will cause a single space to be written after the key.
+
+  The 'type' argument specifies on what format the given host and keys are:
+
+  plain  - ascii "hostname.domain.tld"
+  sha1   - SHA1(<salt> <host>) base64-encoded!
+  custom - another hash
+
+  If 'sha1' is selected as type, the salt must be provided to the salt
+  argument. This too base64 encoded.
+
+  The SHA-1 hash is what OpenSSH can be told to use in known_hosts files.
+  If a custom type is used, salt is ignored and you must provide the host
+  pre-hashed when checking for it in the libssh2_knownhost_check() function.
+
+  The keylen parameter may be omitted (zero) if the key is provided as a
+  NULL-terminated base64-encoded string.
+
+  libssh2_knownhost_addc
+
+  Add a host and its associated key to the collection of known hosts.
+
+  Takes a comment argument that may be NULL.  A NULL comment indicates
+  there is no comment and the entry will end directly after the key
+  when written out to a file.  An empty string "" comment will indicate an
+  empty comment which will cause a single space to be written after the key.
+
+  The 'type' argument specifies on what format the given host and keys are:
+
+  plain  - ascii "hostname.domain.tld"
+  sha1   - SHA1(<salt> <host>) base64-encoded!
+  custom - another hash
+
+  If 'sha1' is selected as type, the salt must be provided to the salt
+  argument. This too base64 encoded.
+
+  The SHA-1 hash is what OpenSSH can be told to use in known_hosts files.  If
+  a custom type is used, salt is ignored and you must provide the host
+  pre-hashed when checking for it in the libssh2_knownhost_check() function.
+
+  The keylen parameter may be omitted (zero) if the key is provided as a
+  NULL-terminated base64-encoded string.
+
+  </details>
 
   **C implementation:** [knownhost.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-322)
 
@@ -904,6 +1233,30 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check a host and its associated key against the collection of known hosts.
+
+  The type is the type/format of the given host name.
+
+  plain  - ascii "hostname.domain.tld"
+  custom - prehashed base64 encoded. Note that this cannot use any salts.
+
+  'knownhost' may be set to NULL if you don't care about that info.
+
+  libssh2_knownhost_check
+
+  Check a host and its associated key against the collection of known hosts.
+
+  The typemask is the type/format of the given host name and key
+
+  plain  - ascii "hostname.domain.tld"
+  sha1   - NOT SUPPORTED AS INPUT
+  custom - prehashed base64 encoded. Note that this cannot use any salts.
+
+  </details>
 
   **C implementation:** [knownhost.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-518)
 
@@ -948,6 +1301,26 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_knownhost_checkp
+
+  Check a host+port and its associated key against the collection of known
+  hosts.
+
+  Note that if 'port' is specified as greater than zero, the check function
+  will be able to check for a dedicated key for this particular host+port
+  combo, and if 'port' is negative it only checks for the generic host key.
+
+  The typemask is the type/format of the given host name and key
+
+  plain  - ascii "hostname.domain.tld"
+  sha1   - NOT SUPPORTED AS INPUT
+  custom - prehashed base64 encoded. Note that this cannot use any salts.
+
+  </details>
+
   **C implementation:** [knownhost.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-551)
 
   Source: [knownhost.c:527](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L527) · [libssh2.h:1229](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1229)
@@ -965,6 +1338,18 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\knownhost_del(input_hosts input_entry)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Remove a host from the collection of known hosts. The 'entry' struct is
+  retrieved by a call to libssh2_knownhost_check().
+
+  libssh2_knownhost_del
+
+  Remove a host from the collection of known hosts.
+
+  </details>
 
   **C implementation:** [knownhost.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-569)
 
@@ -1004,6 +1389,24 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add hosts+key pairs from a given file.
+
+  Returns a negative value for error or number of successfully added hosts.
+
+  This implementation currently only knows one 'type' (openssh), all others
+  are reserved for future use.
+
+  libssh2_knownhost_readfile
+
+  Read hosts+key pairs from a given file.
+
+  Returns a negative value for error or number of successfully added hosts.
+
+  </details>
+
   **C implementation:** [knownhost.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-960)
 
   Source: [knownhost.c:950](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L950) · [libssh2.h:1270](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1270)
@@ -1021,6 +1424,41 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Pass in a line of a file of 'type'. It makes libssh2 read this line.
+
+  LIBSSH2_KNOWNHOST_FILE_OPENSSH is the only supported type.
+
+  libssh2_knownhost_readline
+
+  Pass in a line of a file of 'type'.
+
+  LIBSSH2_KNOWNHOST_FILE_OPENSSH is the only supported type.
+
+  OpenSSH line format:
+
+  <host> <key>
+
+  Where the two parts can be created like:
+
+  <host> can be either
+  <name> or <hash>
+
+  <name> consists of
+  [name] optionally followed by [,name] one or more times
+
+  <hash> consists of
+  |1|<salt>|hash
+
+  <key> can be one of:
+  [RSA bits] [e] [n as a decimal number]
+  'ssh-dss' [base64-encoded-key]
+  'ssh-rsa' [base64-encoded-key]
+
+  </details>
 
   **C implementation:** [knownhost.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-879)
 
@@ -1060,6 +1498,20 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write hosts+key pairs to a given file.
+
+  This implementation currently only knows one 'type' (openssh), all others
+  are reserved for future use.
+
+  libssh2_knownhost_writefile
+
+  Write hosts+key pairs to the given file.
+
+  </details>
+
   **C implementation:** [knownhost.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1200)
 
   Source: [knownhost.c:1194](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L1194) · [libssh2.h:1306](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1306)
@@ -1078,6 +1530,19 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Ask libssh2 to convert a known host to an output line for storage.
+
+  Note that this function returns LIBSSH2_ERROR_BUFFER_TOO_SMALL if the given
+  output buffer is too small to hold the desired output.
+
+  This implementation currently only knows one 'type' (openssh), all others
+  are reserved for future use.
+
+  </details>
+
   **C implementation:** [knownhost.c:1177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1177)
 
   Source: [libssh2.h:1287](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1287) · [libssh2.h:1300](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1300)
@@ -1095,6 +1560,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add a new public key entry
+
+  </details>
 
   **C implementation:** [publickey.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-589)
 
@@ -1170,6 +1642,13 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\session_hostkey(input_session input_len input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the server key and length.
+
+  </details>
+
   **C implementation:** [hostkey.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=en#line-1479)
 
   Source: [hostkey.c:1472](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/hostkey.c#L1472) · [libssh2.h:687](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L687)
@@ -1221,6 +1700,15 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\userauth_banner(input_session input_banner)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Retrieve banner message from server, if available.
+  When no such message is sent by server or if no authentication attempt has
+  been made, this function returns LIBSSH2_ERROR_MISSING_AUTH_BANNER.
+
+  </details>
+
   **C implementation:** [userauth.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-254)
 
   Source: [userauth.c:247](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L247) · [libssh2.h:712](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L712)
@@ -1252,6 +1740,15 @@ The following methods operate on the selected family’s state and data.
   response_callback is provided with filled by library prompts array, but client must allocate and fill individual responses. Responses array is already allocated. Responses data will be freed by libssh2 after callback return, but before subsequent callback invocation.
 
   **Call form `libssh2_userauth_keyboard_interactive_ex`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_userauth_keyboard_interactive_ex
+
+  Authenticate using a challenge-response authentication
+
+  </details>
 
   **C implementation:** [userauth.c:2374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2374)
 
@@ -1291,6 +1788,18 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_userauth_list
+
+  List authentication methods
+  Will yield successful login if "none" happens to be allowable for this user
+  Not a common configuration for any SSH server though
+  username should be NULL, or a null terminated string
+
+  </details>
+
   **C implementation:** [userauth.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-238)
 
   Source: [userauth.c:230](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L230) · [libssh2.h:708](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L708)
@@ -1304,6 +1813,13 @@ The following methods operate on the selected family’s state and data.
   libssh2_userauth_password_ex
 
   **Call form `libssh2_userauth_password_ex`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Plain ol' login
+
+  </details>
 
   **C implementation:** [userauth.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-548)
 
@@ -1369,6 +1885,13 @@ The following methods operate on the selected family’s state and data.
 
   **Call form `libssh2_userauth_publickey_sk`:** source types are resolved; a native adapter body and its admission have not been generated for this retained contract
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Authenticate using an external callback function
+
+  </details>
+
   **C implementation:** [userauth.c:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=en#line-2393)
 
   Source: [userauth.c:2387](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/userauth.c#L2387) · [libssh2.h:808](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L808)
@@ -1395,6 +1918,19 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net\ssh\libssh2\agent_free(input_agent)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free an ssh-agent handle.  This function also frees the internal
+  collection of public keys.
+
+  libssh2_agent_free
+
+  Free an ssh-agent handle.  This function also frees the internal
+  collection of public keys.
+
+  </details>
 
   **C implementation:** [agent.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-984)
 
@@ -1433,6 +1969,17 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net\ssh\libssh2\knownhost_free(input_hosts)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free an entire collection of known hosts.
+
+  libssh2_knownhost_free
+
+  Free an entire collection of known hosts.
+
+  </details>
 
   **C implementation:** [knownhost.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-602)
 
@@ -1513,6 +2060,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Traverse the internal list of public keys. Pass NULL to 'prev' to get
+  the first one. Or pass a pointer to the previously returned one to get the
+  next.
+
+  libssh2_agent_get_identity
+
+  Traverse the internal list of public keys. Pass NULL to 'prev' to get
+  the first one. Or pass a pointer to the previously returned one to get the
+  next.
+
+  </details>
+
   **C implementation:** [agent.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-857)
 
   Source: [agent.c:844](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L844) · [libssh2.h:1375](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1375)
@@ -1543,6 +2105,17 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the custom agent identity socket path if set
+
+  libssh2_agent_get_identity_path
+
+  Returns the custom agent socket path if set
+
+  </details>
+
   **C implementation:** [agent.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-1029)
 
   Source: [agent.c:1023](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/agent.c#L1023) · [libssh2.h:1450](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1450)
@@ -1564,6 +2137,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Traverse the internal list of known hosts. Pass NULL to 'prev' to get
+  the first one. Or pass a pointer to the previously returned one to get the
+  next.
+
+  libssh2_knownhost_get
+
+  Traverse the internal list of known hosts. Pass NULL to 'prev' to get
+  the first one.
+
+  </details>
 
   **C implementation:** [knownhost.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-1257)
 
@@ -1600,6 +2187,17 @@ Creation and initialization prepare working state; reset returns it to the start
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Init an ssh-agent handle. Returns the pointer to the handle.
+
+  libssh2_agent_init
+
+  Init an ssh-agent handle. Returns the pointer to the handle.
+
+  </details>
 
   **C implementation:** [agent.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-784)
 
@@ -1639,6 +2237,17 @@ Creation and initialization prepare working state; reset returns it to the start
   net\ssh\libssh2\knownhost_init(input_session)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Init a collection of known hosts. Returns the pointer to a collection.
+
+  libssh2_knownhost_init
+
+  Init a collection of known hosts. Returns the pointer to a collection.
+
+  </details>
+
   **C implementation:** [knownhost.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=en#line-94)
 
   Source: [knownhost.c:87](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/knownhost.c#L87) · [libssh2.h:1103](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1103)
@@ -1656,6 +2265,15 @@ Creation and initialization prepare working state; reset returns it to the start
   ```lm2
   net\ssh\libssh2\publickey_init(input_session)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_publickey_init
+
+  Startup the publickey subsystem
+
+  </details>
 
   **C implementation:** [publickey.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=en#line-572)
 
@@ -1693,6 +2311,17 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allows a custom agent identity socket path beyond SSH_AUTH_SOCK env
+
+  libssh2_agent_set_identity_path
+
+  Allows a custom agent socket path beyond SSH_AUTH_SOCK env
+
+  </details>
 
   **C implementation:** [agent.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=en#line-1005)
 
@@ -1742,6 +2371,13 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net\ssh\libssh2\channel_close(input_channel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Close a channel
+
+  </details>
 
   **C implementation:** [channel.c:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2735)
 
@@ -1793,6 +2429,16 @@ Completion operations close an exchange or release resources owned by an object.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Make sure a channel is closed, then remove the channel from the session
+  and free its resource(s)
+
+  Returns 0 on success, negative on failure
+
+  </details>
+
   **C implementation:** [channel.c:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2902)
 
   Source: [channel.c:2893](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2893) · [libssh2.h:1047](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1047)
@@ -1810,6 +2456,13 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   net\ssh\libssh2\channel_wait_closed(input_channel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Awaiting channel close after EOF
+
+  </details>
 
   **C implementation:** [channel.c:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2796)
 
@@ -1843,6 +2496,13 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Tunnel TCP/IP connect through the SSH session to direct UNIX socket
+
+  </details>
+
   **C implementation:** [channel.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-521)
 
   Source: [channel.c:515](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L515) · [libssh2.h:856](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L856)
@@ -1860,6 +2520,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Tunnel TCP/IP connect through the SSH session to direct host/port
+
+  </details>
 
   **C implementation:** [channel.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-443)
 
@@ -1891,6 +2558,13 @@ The following methods operate on the selected family’s state and data.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read channel's eof status
+
+  </details>
+
   **C implementation:** [channel.c:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2544)
 
   Source: [channel.c:2538](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2538) · [libssh2.h:1043](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1043)
@@ -1908,6 +2582,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Flush data from one (or all) stream
+  Returns number of bytes flushed, or negative on failure
+
+  </details>
 
   **C implementation:** [channel.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1768)
 
@@ -1927,6 +2609,13 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\channel_forward_accept(input_listener)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Accept a connection
+
+  </details>
+
   **C implementation:** [channel.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-865)
 
   Source: [channel.c:859](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L859) · [libssh2.h:870](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L870)
@@ -1944,6 +2633,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\channel_forward_cancel(input_listener)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Stop listening on a remote port and free the listener
+  Toss out any pending (un-accept()ed) connections
+
+  Return 0 on success, LIBSSH2_ERROR_EAGAIN if would block, -1 on error
+
+  </details>
 
   **C implementation:** [channel.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-809)
 
@@ -1963,6 +2662,13 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Bind a port on the remote host and listen for connections
+
+  </details>
+
   **C implementation:** [channel.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-696)
 
   Source: [channel.c:690](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L690) · [libssh2.h:861](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L861)
@@ -1976,6 +2682,16 @@ The following methods operate on the selected family’s state and data.
   libssh2_channel_handle_extended_data (DEPRECATED, DO NOT USE!)
 
   **Call form `libssh2_channel_handle_extended_data`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  How should extended data look to the calling app?  Keep it in separate
+  channels[_read() _read_stdder()]? (NORMAL) Merge the extended data to the
+  standard data? [everything via _read()]? (MERGE) Ignore it entirely [toss
+  out packets as they come in]? (IGNORE)
+
+  </details>
 
   **C implementation:** [channel.c:2051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2051)
 
@@ -2013,6 +2729,15 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_channel_open_ex
+
+  Establish a generic session channel
+
+  </details>
+
   **C implementation:** [channel.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-358)
 
   Source: [channel.c:352](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L352) · [libssh2.h:835](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L835)
@@ -2030,6 +2755,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Primitive for libssh2_channel_(shell|exec|subsystem)
+
+  </details>
 
   **C implementation:** [channel.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1634)
 
@@ -2049,6 +2781,22 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read data from a channel (blocking or non-blocking depending on set state)
+
+  When this is done non-blocking, it is important to not return 0 until the
+  currently read channel is complete. If we read stuff from the wire but it
+  was no payload data to fill in the buffer with, we MUST make sure to return
+  LIBSSH2_ERROR_EAGAIN.
+
+  This function will first make sure there's a receive window enough to
+  receive a full buffer's wort of contents. An application may choose to
+  adjust the receive window more to increase transfer performance.
+
+  </details>
+
   **C implementation:** [channel.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2242)
 
   Source: [channel.c:2227](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2227) · [libssh2.h:938](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L938)
@@ -2062,6 +2810,18 @@ The following methods operate on the selected family’s state and data.
   libssh2_channel_receive_window_adjust (DEPRECATED, DO NOT USE!)
 
   **Call form `libssh2_channel_receive_window_adjust`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Adjust the receive window for a channel by adjustment bytes. If the amount
+  to be adjusted is less than LIBSSH2_CHANNEL_MINADJUST and force is 0 the
+  adjustment amount will be queued for a later packet.
+
+  Returns the new size of the receive window (as understood by remote end).
+  Note that it might return EAGAIN too which is highly stupid.
+
+  </details>
 
   **C implementation:** [channel.c:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1946)
 
@@ -2080,6 +2840,19 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Adjust the receive window for a channel by adjustment bytes. If the amount
+  to be adjusted is less than LIBSSH2_CHANNEL_MINADJUST and force is 0 the
+  adjustment amount will be queued for a later packet.
+
+  Stores the new size of the receive window in the data 'window' points to.
+
+  Returns the "normal" error code: 0 for success, negative for failure.
+
+  </details>
 
   **C implementation:** [channel.c:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1979)
 
@@ -2117,6 +2890,13 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\channel_send_eof(input_channel)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Send EOF on channel
+
+  </details>
+
   **C implementation:** [channel.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2527)
 
   Source: [channel.c:2521](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2521) · [libssh2.h:1042](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1042)
@@ -2150,6 +2930,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\channel_wait_eof(input_channel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Awaiting channel EOF
+
+  </details>
 
   **C implementation:** [channel.c:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2635)
 
@@ -2185,6 +2972,16 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check the status of the write window Returns the number of bytes which may
+  be safely written on the channel without blocking window_size_initial (if
+  passed) will be populated with the size of the initial window as defined by
+  the channel_open request
+
+  </details>
+
   **C implementation:** [channel.c:2978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2978)
 
   Source: [channel.c:2969](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L2969) · [libssh2.h:983](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L983)
@@ -2202,6 +2999,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Send data to a channel
+
+  </details>
 
   **C implementation:** [channel.c:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-2476)
 
@@ -2238,6 +3042,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\poll_channel_read(input_channel input_extended)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns 0 if no data is waiting on channel,
+  non-0 if data is available
+
+  </details>
 
   **C implementation:** [session.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1532)
 
@@ -2287,6 +3099,18 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get exit signal (without leading "SIG"), error message, and language
+  tag into newly allocated buffers of indicated length.  Caller can
+  use NULL pointers to indicate that the value should not be set.  The
+  *_len variables are set if they are non-NULL even if the
+  corresponding string parameter is NULL.  Returns LIBSSH2_ERROR_NONE
+  on success, or an API error code.
+
+  </details>
+
   **C implementation:** [channel.c:1808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1808)
 
   Source: [channel.c:1797](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1797) · [libssh2.h:1035](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1035)
@@ -2324,6 +3148,16 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\ssh\libssh2\channel_get_exit_status(input_channel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the channel's program exit status. Note that the actual protocol
+  provides the full 32bit this function returns.  We cannot abuse it to
+  return error values in case of errors so we return a zero if channel is
+  NULL.
+
+  </details>
 
   **C implementation:** [channel.c:1789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1789)
 
@@ -2411,6 +3245,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   The next pass skips the call. Set the flag again when the settings change.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a channel's BEHAVIOR blocking on or off. The socket will remain non-
+  blocking.
+
+  </details>
+
   **C implementation:** [channel.c:1657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-1657)
 
   Source: [channel.c:1650](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/channel.c#L1650) · [libssh2.h:992](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L992)
@@ -2428,6 +3270,13 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set an environment variable prior to requesting a shell/program/subsystem
+
+  </details>
 
   **C implementation:** [channel.c:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=en#line-992)
 
@@ -2461,6 +3310,17 @@ The following methods operate on the selected family’s state and data.
 
   **Call form `libssh2_scp_recv`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  DEPRECATED
+
+  Open a channel and request a remote file via SCP.  This receives files
+  larger than 2 GB, but is unable to report the proper size on platforms
+  where the st_size member of struct stat is limited to 2 GB (e.g. windows).
+
+  </details>
+
   **C implementation:** [scp.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-807)
 
   Source: [scp.c:796](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L796) · [libssh2.h:1051](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1051)
@@ -2478,6 +3338,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_scp_recv2
+
+  Open a channel and request a remote file via SCP.  This supports files > 2GB
+  on platforms that support it.
+
+  </details>
 
   **C implementation:** [scp.c:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-842)
 
@@ -2497,6 +3367,13 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Send a file using SCP
+
+  </details>
+
   **C implementation:** [scp.c:1178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1178)
 
   Source: [scp.c:1172](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/scp.c#L1172) · [libssh2.h:1064](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L1064)
@@ -2514,6 +3391,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Send a file using SCP. Old API.
+
+  </details>
 
   **C implementation:** [scp.c:1162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=en#line-1162)
 
@@ -2552,6 +3436,15 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\session_block_directions(input_session)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get blocked direction when a function returns LIBSSH2_ERROR_EAGAIN
+  Returns LIBSSH2_SOCKET_BLOCK_INBOUND if recv() blocked
+  or LIBSSH2_SOCKET_BLOCK_OUTBOUND if send() blocked
+
+  </details>
 
   **C implementation:** [session.c:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1938)
 
@@ -2681,6 +3574,13 @@ The following methods operate on the selected family’s state and data.
   net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_sftp_open_ex
+
+  </details>
+
   **C implementation:** [sftp.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1364)
 
   Source: [sftp.c:1361](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1361) · [libssh2_sftp.h:228](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L228)
@@ -2784,6 +3684,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_sftp_rename_ex
+  Rename a file on the remote server
+
+  </details>
 
   **C implementation:** [sftp.c:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-3007)
 
@@ -3001,6 +3909,14 @@ Completion operations close an exchange or release resources owned by an object.
   net\ssh\libssh2\sftp_close_handle(input_handle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Close a file or directory handle
+  Also frees handle resource and unlinks it from the SFTP structure
+
+  </details>
+
   **C implementation:** [sftp.c:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-2766)
 
   Source: [sftp.c:2760](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L2760) · [libssh2_sftp.h:271](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L271)
@@ -3107,6 +4023,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_sftp_init
+  Startup an SFTP session
+
+  </details>
+
   **C implementation:** [sftp.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=en#line-1034)
 
   Source: [sftp.c:1031](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/src/sftp.c#L1031) · [libssh2_sftp.h:222](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2_sftp.h#L222)
@@ -3151,6 +4075,15 @@ Settings determine operating mode; error codes and text describe session-operati
   ```lm2
   net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  libssh2_base64_decode
+
+  Legacy public function. DEPRECATED.
+
+  </details>
 
   **C implementation:** [misc.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-361)
 
@@ -3206,6 +4139,13 @@ Settings determine operating mode; error codes and text describe session-operati
   net\ssh\libssh2\exit()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Exit the libssh2 functions and free's all memory used internal.
+
+  </details>
+
   **C implementation:** [global.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=en#line-60)
 
   Source: [libssh2.h:616](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L616) · [libssh2.h:621](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L621)
@@ -3223,6 +4163,15 @@ Settings determine operating mode; error codes and text describe session-operati
   ```lm2
   net\ssh\libssh2\free(input_session input_ptr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Deallocate memory allocated by earlier call to libssh2 functions.
+
+  ---- End of Base64 Encoding ----
+
+  </details>
 
   **C implementation:** [misc.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=en#line-512)
 
@@ -3262,6 +4211,22 @@ Settings determine operating mode; error codes and text describe session-operati
   net\ssh\libssh2\init(input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize the libssh2 functions.  This typically initialize the
+  crypto library.  It uses a global state, and is not thread safe --
+  you must make sure this function is not called concurrently.
+
+  Flags can be:
+  0:                              Normal initialize
+  LIBSSH2_INIT_NO_CRYPTO:         Do not initialize the crypto library (ie.
+  OPENSSL_add_cipher_algoritms() for OpenSSL
+
+  Returns 0 if succeeded, or a negative value for error.
+
+  </details>
+
   **C implementation:** [global.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=en#line-47)
 
   Source: [libssh2.h:600](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L600) · [libssh2.h:614](https://github.com/libssh2/libssh2/blob/a312b43325e3383c865a87bb1d26cb52e3292641/include/libssh2.h#L614)
@@ -3279,6 +4244,13 @@ Settings determine operating mode; error codes and text describe session-operati
   ```lm2
   net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Poll sockets, channels, and listeners for activity
+
+  </details>
 
   **C implementation:** [session.c:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=en#line-1596)
 

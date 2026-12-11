@@ -220,6 +220,15 @@
   document\netcdf\netcdf\nc_def_grp(input_parent_ncid input_name input_new_ncid)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  nc_def_grp_example Пример
+
+  Вот пример использования nc_def_grp() для создания новой группы и определения в ней переменной.
+
+  </details>
+
   **Реализация C:** [dgroup.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-296)
 
   Источник: [dgroup.c:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dgroup.c#L253) · [netcdf.h:720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L720)
@@ -278,6 +287,13 @@
   ```lm2
   document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: {Это имеет ту же семантику, что и nc_inq_ncid}
+
+  </details>
 
   **Реализация C:** [dgroup.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-170)
 
@@ -469,6 +485,16 @@
   document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использование argument paths NULL или argument npaths 0 очистит набор путей к плагинам.
+
+  Очистите текущую последовательность внутренних путей и замените argument последовательности каталогов.
+  Использование argument dirs->ndirs 0 очистит набор каталогов плагинов.
+
+  </details>
+
   **Реализация C:** [dplugins.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=ru#line-271)
 
   Источник: [dplugins.c:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dplugins.c#L260) · [netcdf_filter.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_filter.h#L160)
@@ -586,6 +612,15 @@
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_parsen(input_pathlen input_pathlist input_sep input_dirs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  argument списка путей имеет следующий синтаксис:
+  пути := | список каталогов список каталогов := каталог | разделитель списка каталогов разделитель каталогов := ';' | ':'
+  dir := <OS specific directory path>
+
+  </details>
 
   **Реализация C:** [daux.c:981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-981)
 
@@ -739,6 +774,15 @@
   ```lm2
   document\netcdf\netcdf\ncaux_plugin_path_tostring(input_dirs input_sep input_catp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Результирующая string имеет следующий синтаксис:
+  пути := | список каталогов список каталогов := каталог | разделитель списка каталогов разделитель каталогов := ';' | ':'
+  dir := <OS specific directory path>
+
+  </details>
 
   **Реализация C:** [daux.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1062)
 
@@ -907,6 +951,17 @@
   document\netcdf\netcdf\nc_def_dim(input_ncid input_name input_len input_idp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Определите новое измерение. function nc_def_dim() добавляет новое измерение к открытому dataset netCDF в режиме определения. Он возвращает (в качестве argument) измерение ID, учитывая имя измерения netCDF ID,  и длину измерения. Для каждого классического dataset или dataset с битовым offset 64 netCDF может быть определено не более одного измерения неограниченной длины, называемого измерением record. dataset NetCDF-4 могут иметь несколько неограниченных измерений.
+
+  nc_def_dim_example Пример
+
+  Вот пример использования nc_def_dim() для создания измерения с именем lat длиной 18 и неограниченного измерения с именем Rec в новом dataset netCDF с именем foo.nc:
+
+  </details>
+
   **Реализация C:** [ddim.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-121)
 
   Источник: [ddim.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L67) · [netcdf.h:1095](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1095)
@@ -952,6 +1007,17 @@
   document\netcdf\netcdf\nc_inq_dim(input_ncid input_dimid input_name input_lenp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Длина неограниченного измерения, если таковое имеется, равна количеству записей, записанных на данный момент.
+
+  nc_inq_dim_example Пример
+
+  Вот пример использования nc_inq_dim() для определения длины измерения с именем lat, а также имени и текущей максимальной длины неограниченного измерения для существующего dataset netCDF с именем foo.nc:
+
+  </details>
+
   **Реализация C:** [ddim.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-216)
 
   Источник: [ddim.c:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L161) · [netcdf.h:1104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1104)
@@ -973,6 +1039,13 @@
   ```lm2
   document\netcdf\netcdf\nc_inq_dimid(input_ncid input_name input_idp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function nc_inq_dimid возвращает (в качестве argument) ID измерения netCDF, учитывая имя измерения. Если ndims — это количество измерений, определенных для dataset netCDF, каждое измерение имеет ID между 0 и ndims-1.
+
+  </details>
 
   **Реализация C:** [ddim.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-152)
 
@@ -1052,6 +1125,17 @@
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Длина неограниченного измерения, если таковое имеется, равна количеству записей, записанных на данный момент.
+
+  nc_inq_dim_example3 Пример
+
+  Вот пример использования nc_inq_dim() для определения длины измерения с именем lat, а также имени и текущей максимальной длины неограниченного измерения для существующего dataset netCDF с именем foo.nc:
+
+  </details>
+
   **Реализация C:** [ddim.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-467)
 
   Источник: [ddim.c:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L419) · [netcdf.h:1110](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1110)
@@ -1097,6 +1181,15 @@
   document\netcdf\netcdf\nc_inq_dimname(input_ncid input_dimid input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  nc_inq_dim_example2 Пример
+
+  Вот пример использования nc_inq_dim() для определения длины измерения с именем lat, а также имени и текущей максимальной длины неограниченного измерения для существующего dataset netCDF с именем foo.nc:
+
+  </details>
+
   **Реализация C:** [ddim.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-409)
 
   Источник: [ddim.c:359](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddim.c#L359) · [netcdf.h:1107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1107)
@@ -1117,6 +1210,13 @@
   ```lm2
   document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function находит ID неограниченного размера. Для файлов netCDF-4/HDF5  (которые могут иметь более одного неограниченного измерения) возвращается ID первого неограниченного измерения. Для этих файлов nc_inq_unlimdims() вернет все неограниченные идентификаторы измерений.
+
+  </details>
 
   **Реализация C:** [ddim.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-350)
 
@@ -1165,6 +1265,23 @@
   ```lm2
   document\netcdf\netcdf\nc_inq_unlimdims(input_ncid input_nunlimdimsp input_unlimdimidsp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Номер возврата и список неограниченных размеров.
+
+  В файлах netCDF-4  возможно иметь несколько неограниченных размеров. Эта function возвращает список неограниченных идентификаторов измерений, видимых в группе.
+
+  Измерения видны в группе, если они были определены в этой группе или любой родительской группе.
+
+  nc_inq_unlimdims_example Пример
+
+  Вот пример из nc_test4/tst_dims.c. В этом примере мы создаем файл с двумя неограниченными размерами, а затем вызываем nc_inq_unlimdims(), чтобы проверить, что существуют неограниченные размеры 2 и что у них есть димиды 0 и 1.
+
+  Эта function вернет одно из следующих значений.
+
+  </details>
 
   **Реализация C:** [dvarinq.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-673)
 
@@ -1230,6 +1347,21 @@
   ```lm2
   document\netcdf\netcdf\nc_rename_dim(input_ncid input_dimid input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function переименовывает существующее измерение в dataset netCDF, открытом для записи. Вы не можете переименовать измерение, чтобы оно имело то же имя, что и другое измерение.
+
+  Для файлов netCDF classic и 64-битового offset, если новое имя длиннее старого имени, которое было записано на диск, dataset netCDF должен находиться в режиме определения.
+
+  Для файлов netCDF-4  длина имени не сверяется с длиной старого имени, даже для файлов классической модели. Это связано со сложностью точного воспроизведения поведения классической библиотеки в данном случае.
+
+  nc_rename_dim_example Пример
+
+  Вот пример использования nc_rename_dim для переименования измерения от широты к широте в существующем dataset netCDF с именем foo.nc:
+
+  </details>
 
   **Реализация C:** [ddim.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-285)
 
@@ -1539,6 +1671,15 @@
   document\netcdf\netcdf\nc_get_alignment(input_thresholdp input_alignmentp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предоставьте function get для получения информации о глобальном alignment данных.
+
+  function nc_get_alignment возвращает последние значения, установленные nc_set_alignment.  Если nc_set_alignment не был вызван, он возвращает значение 0 как для порога, так и для alignment.
+
+  </details>
+
   **Реализация C:** [ddispatch.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-386)
 
   Источник: [ddispatch.c:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddispatch.c#L368) · [netcdf.h:636](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L636)
@@ -1559,6 +1700,13 @@
   document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemptionp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите текущие настройки cache фрагментов netCDF. Эти настройки можно изменить с помощью nc_set_chunk_cache(). Эта function не получает настройки из HDF5, она просто сообщает текущие настройки cache фрагментов netCDF.
+
+  </details>
+
   **Реализация C:** [nc4cache.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=ru#line-95)
 
   Источник: [nc4cache.c:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libsrc4/nc4cache.c#L77) · [netcdf.h:1034](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1034)
@@ -1578,6 +1726,15 @@
   ```lm2
   document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Получите текущий глобальный минимальный размер блока метаданных HDF5.
+
+  Возвращает значение, последнее установленное nc_set_meta_block_size. Если nc_set_meta_block_size не вызывался или последний раз вызывался с размером 0, при возврате sizep устанавливается в 0.
+
+  </details>
 
   **Реализация C:** [ddispatch.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-464)
 
@@ -1600,6 +1757,13 @@
   document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Края давно нет, и этот призыв теперь бессмыслен. Значение, возвращаемое для pe, всегда равно 0.
+
+  </details>
+
   **Реализация C:** [dfile.c:1527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1527)
 
   Источник: [dfile.c:1512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1512) · [netcdf.h:1987](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1987)
@@ -1619,6 +1783,13 @@
   ```lm2
   document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте, доступен ли фильтр. Предпочел бы вернуть список всех доступных фильтров, но HDF5 не поддерживает такую ​​возможность.
+
+  </details>
 
   **Реализация C:** [dfilter.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-209)
 
@@ -1689,6 +1860,26 @@
   document\netcdf\netcdf\nc_set_alignment(input_threshold input_alignment)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предоставьте function для хранения информации о глобальном alignment данных.
+  Повторные вызовы nc_set_alignment перезапишут любые существующие значения.
+
+  Если определено, то для каждого файла, созданного или открытого после вызова nc_set_alignment, и для каждой новой переменной, добавленной в файл, к этой переменной будут применяться самые последние установленные пороговые значения и значения alignment.
+
+  function nc_set_alignment приводит к тому, что новые данные, записанные в файл netCDF-4 , выравниваются на диске по указанному размеру блока. Чтобы быть эффективным, alignment должно соответствовать размеру блока системного диска или кратному ему. Этот параметр эффективен для MPI ввода-вывода и других параллельных систем.
+
+  Это компромисс между скоростью записи и размером файла. alignment оставляет пробелы между object файла. По умолчанию без alignment object файла записываются последовательно, без дыр. alignment не влияет на читаемость файла.
+
+  Настройки alignment применяются только косвенно, через function открытия файла. Сначала вызовите nc_set_alignment, затем nc_create или nc_open для одного или нескольких файлов. Текущие настройки alignment фиксируются при открытии каждого файла, а затем забываются при закрытии того же файла. Например, можно одновременно записывать разные файлы с разным alignment, чередуя вызовы nc_set_alignment и nc_open.
+
+  alignment применяется ко всем вновь записанным низкоуровневым файловым object порогового размера или выше, включая фрагменты переменных, атрибуты и внутреннюю инфраструктуру. alignment не привязано к переменной данных. Он может меняться между фрагментами данных одной и той же переменной в зависимости от истории файла.
+
+  Обратитесь к H5Pset_alignment в документации HDF5 для получения более подробной информации, взаимодействий и дополнительных правил.
+
+  </details>
+
   **Реализация C:** [ddispatch.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-359)
 
   Источник: [ddispatch.c:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/ddispatch.c#L312) · [netcdf.h:632](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L632)
@@ -1710,6 +1901,13 @@
   document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function использовалась в старые времена с Cray по адресу NCAR. Cray уже давно нет, и этот вызов поддерживается только для обратной совместимости.
+
+  </details>
+
   **Реализация C:** [dfile.c:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1551)
 
   Источник: [dfile.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dfile.c#L1536) · [netcdf.h:1984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1984)
@@ -1730,6 +1928,21 @@
   ```lm2
   document\netcdf\netcdf\nc_set_chunk_cache(input_size input_nelems input_preemption)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите размер cache фрагментов. Влияет только на файлы netCDF-4/HDF5 , открытые/созданные *после* его вызова.
+
+  cache фрагментов HDF5 для каждого dataset используется HDF5 при чтении и записи файлов. Размер cache фрагментов можно установить с помощью этой function (для всех переменных в файле) или на основе переменных с помощью nc_set_var_chunk_cache().
+
+  Увеличение размера cache помогает только в том случае, если шаблоны доступа к данным поддерживают это. Если данные читаются за один последовательный проход через файл, то cache особо не поможет. Если данные считываются из одного и того же файла несколько раз, cache фрагментов может повысить производительность.
+
+  Текущие настройки cache фрагментов на уровне файла можно получить с помощью nc_get_chunk_cache().
+
+  Дополнительную информацию о кэшировании HDF5 см. в разделе https://support.hdfgroup.org/HDF5/doc/RM/RM_H5P.html#Property-SetCache..
+
+  </details>
 
   **Реализация C:** [nc4cache.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=ru#line-66)
 
@@ -1762,6 +1975,25 @@
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите глобальный минимальный размер блока метаданных HDF5.
+
+  Если определено (размер > 0), это значение передается в качестве argument FAPL meta_block_size
+   в H5Pset_meta_block_size для каждого файла netCDF-4/HDF5 , созданного или открытого после этого вызова. Установка размера 0 отключает переопределение и позволяет HDF5 использовать встроенное значение по умолчанию (byte 2048).
+
+  HDF5 записывает метаданные — B-деревья index фрагментов, заголовки атрибутов и другие structure бухгалтерского учета — в непрерывный блок в начале файла. Когда блок исчерпан, HDF5 добавляет новый блок после текущих данных и записывает его адрес в конец предыдущего блока, создавая связанную цепочку. Читатель должен выдать один дополнительный запрос ввода-вывода на каждое звено цепочки, что требует больших затрат по сравнению с удаленным storage. Достаточно большой meta_block_size сохраняет все метаданные в одном месте и устраняет накладные расходы на обход.
+
+  Повторные вызовы перезаписывают предыдущее значение. Эта настройка является глобальной, а не индивидуальной для каждого файла; оно применяется ко всем файлам, созданным или открытым после этого вызова, пока процесс не завершится или настройка не будет изменена.
+
+  Вызовите nc_set_meta_block_size перед nc_create или nc_open. Настройка фиксируется при открытии файла и забывается при его закрытии.
+  Несколько файлов с разными значениями могут сосуществовать, чередуя вызовы nc_set_meta_block_size и nc_create/nc_open .
+
+  Обратитесь к H5Pset_meta_block_size в документации HDF5 для получения информации об особенностях реализации, значениях по умолчанию и взаимодействии с другими свойствами FAPL.
+
+  </details>
 
   **Реализация C:** [ddispatch.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-442)
 
@@ -1817,6 +2049,14 @@
   ```lm2
   document\netcdf\netcdf\ncaux_h5filterspec_fix8(input_mem input_decode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mem8 — это pointer на значение byte 8, которое необходимо исправить.
+  decode — 1, если function должна применять алгоритм декодирования byte 8, иначе применяется алгоритм кодирования.
+
+  </details>
 
   **Реализация C:** [daux.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-401)
 

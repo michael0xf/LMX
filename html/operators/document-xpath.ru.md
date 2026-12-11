@@ -42,6 +42,13 @@ XPath вычисляется относительно контекста док�
   document\xpath\libxml2\xmlXPathCompile(input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Скомпилируйте выражение XPath
+
+  </details>
+
   **Реализация C:** [xpath.c:11906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-11906)
 
   Источник: [xpath.c:11898](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L11898) · [xpath.h:542](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpath.h#L542)
@@ -143,6 +150,13 @@ XPath вычисляется относительно контекста док�
   document\xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Устаревшая внутренняя функция. Не используйте её в прикладном коде.
+
+  </details>
+
   **Реализация C:** [xpath.c:12002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-12002)
 
   Источник: [xpath.c:11993](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L11993) · [xpathInternals.h:496](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L496)
@@ -242,6 +256,13 @@ XPath вычисляется относительно контекста док�
   document\xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте новый xmlXPathParserContext.
+
+  </details>
+
   **Реализация C:** [xpath.c:4807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4807)
 
   Источник: [xpath.c:4799](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L4799) · [xpathInternals.h:448](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L448)
@@ -334,6 +355,18 @@ XPath вычисляется относительно контекста док�
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  [30a] Float ::= Число ('e' Цифры?)?
+
+  [30] Число ::= Цифры ('.' Цифры?)?
+  | '.' Цифры [31] Цифры ::= [0-9]+
+
+  Компиляция числа в string В дополнение к выражению числа эта function также обрабатывает отрицательные значения: '-' Число.
+
+  </details>
 
   **Реализация C:** [xpath.c:8236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8236)
 
@@ -552,6 +585,16 @@ XPath вычисляется относительно контекста док�
   ```lm2
   document\xpath\libxml2\xmlXPathIsNodeType(input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  [38]   NodeType ::=   'comment'
+  | 'text'
+  | 'processing-instruction'
+  | 'node'
+
+  </details>
 
   **Реализация C:** [xpath.c:8548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-8548)
 
@@ -773,6 +816,13 @@ XPath вычисляется относительно контекста док�
   document\xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Мы оставляем узел namespace XML в конце списка.
+
+  </details>
+
   **Реализация C:** [xpath.c:6814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6814)
 
   Источник: [xpath.c:6801](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L6801) · [xpathInternals.h:559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L559)
@@ -852,6 +902,13 @@ XPath вычисляется относительно контекста док�
   ```lm2
   document\xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  function обхода для направления "self". Собственная ось содержит только сам узел context.
+
+  </details>
 
   **Реализация C:** [xpath.c:6138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6138)
 
@@ -973,6 +1030,13 @@ XPath вычисляется относительно контекста док�
   document\xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  проверяет, содержит ли `cur` `val`
+
+  </details>
+
   **Реализация C:** [xpath.c:2707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2707)
 
   Источник: [xpath.c:2699](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L2699) · [xpathInternals.h:348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L348)
@@ -1029,6 +1093,13 @@ XPath вычисляется относительно контекста док�
   document\xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Узлы namespace в libxml не соответствуют семантике XPath. В наборе узлов узлы namespace дублируются, а следующий pointer устанавливается на родительский узел в семантике XPath. Проверьте, нужно ли освобождать такой узел
+
+  </details>
+
   **Реализация C:** [xpath.c:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2647)
 
   Источник: [xpath.c:2639](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L2639) · [xpathInternals.h:599](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L599)
@@ -1048,6 +1119,13 @@ XPath вычисляется относительно контекста док�
   ```lm2
   document\xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освобождает `val1` в случае ошибки.
+
+  </details>
 
   **Реализация C:** [xpath.c:2880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2880)
 
@@ -1203,6 +1281,13 @@ XPath вычисляется относительно контекста док�
   document\xpath\libxml2\xmlXPathWrapNodeSet(input_val)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае ошибки набор узлов уничтожается и возвращается NULL.
+
+  </details>
+
   **Реализация C:** [xpath.c:3267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3267)
 
   Источник: [xpath.c:3258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L3258) · [xpathInternals.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L524)
@@ -1274,6 +1359,13 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразует число в его boolean значение
+
+  </details>
 
   **Реализация C:** [xpath.c:4617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4617)
 
@@ -1546,6 +1638,13 @@ XPath работает с boolean, числами, строками и набо�
   document\xpath\libxml2\xmlXPathNewContext(input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте новый xmlXPathContext.
+
+  </details>
+
   **Реализация C:** [xpath.c:4720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4720)
 
   Источник: [xpath.c:4713](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L4713) · [xpath.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpath.h#L505)
@@ -1686,6 +1785,13 @@ XPath работает с boolean, числами, строками и набо�
   document\xpath\libxml2\xmlXPathWrapString(input_val)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Освобождает `val` в случае ошибки.
+
+  </details>
+
   **Реализация C:** [xpath.c:4121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4121)
 
   Источник: [xpath.c:4112](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L4112) · [xpathInternals.h:468](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L468)
@@ -1807,13 +1913,24 @@ XPath работает с boolean, числами, строками и набо�
 
 - [`document\xpath\xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L125510)
 
-  Реализуйте function XPath string() string string(object?) function string преобразует object в string следующим образом: — Набор узлов преобразуется в string путем возврата значения узла в наборе узлов, который находится первым в порядке документа. Если набор узлов пуст, возвращается пустая string. - Число преобразуется в string следующим образом: + NaN преобразуется в string NaN + положительный ноль преобразуется в string 0 + отрицательный ноль преобразуется в string 0 + положительная бесконечность преобразуется в string Infinity + отрицательная бесконечность преобразуется в string -Infinity + если число является целым, то число представляется в десятичной форме как число без десятичной точки и без ведущих нулей, ему предшествует знак минус (-), если число отрицательное + в противном случае число представляется в десятичной форме как число, включающее десятичную точку, по крайней мере, с одной цифрой перед десятичной точкой и хотя бы с одной цифрой после десятичной точки, которому предшествует знак минус (-), если число отрицательное; перед десятичной запятой не должно быть ведущих нулей, за исключением, возможно, одной обязательной цифры непосредственно перед десятичной запятой; Помимо одной обязательной цифры после десятичной точки, должно быть столько цифр, но только столько, сколько необходимо, чтобы однозначно отличить число от всех других числовых значений IEEE 754 . - boolean значение false преобразуется в string false. boolean значение true преобразуется в string true.
+  Реализуйте function XPath string() string string(object?) function string преобразует object в string следующим образом: — Набор узлов преобразуется в string путем возврата значения узла в наборе узлов, который находится первым в порядке документа.
 
   **Форма вызова [`xmlXPathStringFunction`](../../docs/core_catalog/bindings/document.lm2#L125510):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализуйте function XPath string() string string(object?) function string преобразует object в string следующим образом: — Набор узлов преобразуется в string путем возврата значения узла в наборе узлов, который находится первым в порядке документа.
+
+  Если набор узлов пуст, возвращается пустая string. - Число преобразуется в string следующим образом: + NaN преобразуется в string NaN + положительный ноль преобразуется в string 0 + отрицательный ноль преобразуется в string 0 + положительная бесконечность преобразуется в string Infinity + отрицательная бесконечность преобразуется в string -Infinity + если число является целым, то число представляется в десятичной форме как число без десятичной точки и без ведущих нулей, ему предшествует знак минус (-), если число отрицательное + в противном случае число представляется в десятичной форме как число, включающее десятичную точку, по крайней мере, с одной цифрой перед десятичной точкой и хотя бы с одной цифрой после десятичной точки, которому предшествует знак минус (-), если число отрицательное; перед десятичной запятой не должно быть ведущих нулей, за исключением, возможно, одной обязательной цифры непосредственно перед десятичной запятой; Помимо одной обязательной цифры после десятичной точки, должно быть столько цифр, но только столько, сколько необходимо, чтобы однозначно отличить число от всех других числовых значений IEEE 754 . - boolean значение false преобразуется в string false. boolean значение true преобразуется в string true.
+
+  Если argument опущен, по умолчанию используется набор узлов, единственным member которого является узел context.
+
+  </details>
 
   **Реализация C:** [xpath.c:7312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7312)
 
@@ -1879,13 +1996,24 @@ XPath работает с boolean, числами, строками и набо�
 
 - [`document\xpath\xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L125549)
 
-  Реализуйте function XPath substring() string substring(string, Number, Number?) function substring возвращает подстроку первого argument, начиная с позиции, указанной во втором argument, с длиной, указанной в третьем argument. Например, substring("12345",2,3)  возвращает "234". Если третий argument не указан, она возвращает подстроку, начиная с позиции, указанной во втором argument, и продолжая до конца string. Например, substring("12345",2)  возвращает "2345". Точнее, каждый символ string (см. [3.6 Strings]) имеет числовую позицию: позиция первого символа — 1, позиция второго символа — 2 и т. д. Возвращаемая подстрока содержит те символы, у которых позиция символа больше или равна второму argument и, если указан третий argument, меньше суммы использованных второго и третьего argument; для приведенного выше следуйте стандартным правилам IEEE 754 . Таким образом: - substring("12345", 1.5, 2.6) returns "234" - substring("12345", 0, 3) returns "12" - substring("12345", 0 div 0, 3) returns. "" - подстрока("12345", 1, 0 div 0) возвращает "" - подстрока("12345", -42, 1 div 0) возвращает "12345" - подстрока("12345", -1 div 0, 1 div 0) возвращает ""
+  Реализуйте function XPath substring() string substring(string, Number, Number?) function substring возвращает подстроку первого argument, начиная с позиции, указанной во втором argument, с длиной, указанной в третьем argument. Например, substring("12345",2,3)  возвращает "234". Если третий argument не указан, она возвращает подстроку, начиная с позиции, указанной во втором argument, и продолжая до конца string.
 
   **Форма вызова [`xmlXPathSubstringFunction`](../../docs/core_catalog/bindings/document.lm2#L125549):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализуйте function XPath substring() string substring(string, Number, Number?) function substring возвращает подстроку первого argument, начиная с позиции, указанной во втором argument, с длиной, указанной в третьем argument. Например, substring("12345",2,3)  возвращает "234". Если третий argument не указан, она возвращает подстроку, начиная с позиции, указанной во втором argument, и продолжая до конца string.
+
+  Например, substring("12345",2)  возвращает "2345". Точнее, каждый символ string (см. [3.6 Strings]) имеет числовую позицию: позиция первого символа — 1, позиция второго символа — 2 и т. д. Возвращаемая подстрока содержит те символы, у которых позиция символа больше или равна второму argument и, если указан третий argument, меньше суммы использованных второго и третьего argument; для приведенного выше следуйте стандартным правилам IEEE 754 .
+
+  Таким образом: - substring("12345", 1.5, 2.6) returns "234" - substring("12345", 0, 3) returns "12" - substring("12345", 0 div 0, 3) returns. "" - подстрока("12345", 1, 0 div 0) возвращает "" - подстрока("12345", -42, 1 div 0) возвращает "12345" - подстрока("12345", -1 div 0, 1 div 0) возвращает ""
+
+  </details>
 
   **Реализация C:** [xpath.c:7520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7520)
 
@@ -1897,13 +2025,22 @@ XPath работает с boolean, числами, строками и набо�
 
 - [`document\xpath\xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L125566)
 
-  Реализуйте function Translate() XPath stringtranslate(string, string, string) function перевода возвращает первую string argument, в которой вхождения символов во второй string argument заменены символом в соответствующей позиции в третьей string argument. Например, write("bar","abc","ABC") возвращает string BAr. Если во второй string argument есть символ, а в соответствующей позиции в третьей string argument нет символа (поскольку вторая string argument длиннее третьей string argument), то вхождения этого символа в первую string argument удаляются. Например, Translation("--aaa--","abc-","ABC") возвращает "AAA". Если символ встречается во втором argument более одного раза string, то первое вхождение определяет символ замены. Если третья string argument длиннее второй string argument, лишние символы игнорируются.
+  Реализуйте function Translate() XPath stringtranslate(string, string, string) function перевода возвращает первую string argument, в которой вхождения символов во второй string argument заменены символом в соответствующей позиции в третьей string argument. Например, write("bar","abc","ABC") возвращает string BAr. Если во второй string argument есть символ, а в соответствующей позиции в третьей string argument нет символа (поскольку вторая string argument длиннее третьей string argument), то вхождения этого символа в первую string argument удаляются.
 
   **Форма вызова [`xmlXPathTranslateFunction`](../../docs/core_catalog/bindings/document.lm2#L125566):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализуйте function Translate() XPath stringtranslate(string, string, string) function перевода возвращает первую string argument, в которой вхождения символов во второй string argument заменены символом в соответствующей позиции в третьей string argument. Например, write("bar","abc","ABC") возвращает string BAr. Если во второй string argument есть символ, а в соответствующей позиции в третьей string argument нет символа (поскольку вторая string argument длиннее третьей string argument), то вхождения этого символа в первую string argument удаляются.
+
+  Например, Translation("--aaa--","abc-","ABC") возвращает "AAA". Если символ встречается во втором argument более одного раза string, то первое вхождение определяет символ замены. Если третья string argument длиннее второй string argument, лишние символы игнорируются.
+
+  </details>
 
   **Реализация C:** [xpath.c:7762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7762)
 
@@ -2071,13 +2208,22 @@ XPath работает с boolean, числами, строками и набо�
 
 - [`document\xpath\xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L125413)
 
-  Реализуйте function id() XPath node-set id(object). function id выбирает элементы по их уникальному ID (см. [5.2.1 Unique IDs]). Если argument id имеет type набора узлов, то результатом является объединение результата применения id к строковому значению каждого из узлов в наборе узлов argument. Если argument id имеет любой другой type, он преобразуется в string, как если бы это был вызов строковой function; string разбивается на список token, разделенных пробелами (пробелами является любая последовательность символов, соответствующая продукции S); результатом является набор узлов, содержащий элементы в том же документе, что и узел context, который имеет уникальный ID, равный любому из token в списке.
+  Реализуйте function id() XPath node-set id(object). function id выбирает элементы по их уникальному ID (см. [5.2.1 Unique IDs]). Если argument id имеет type набора узлов, то результатом является объединение результата применения id к строковому значению каждого из узлов в наборе узлов argument.
 
   **Форма вызова [`xmlXPathIdFunction`](../../docs/core_catalog/bindings/document.lm2#L125413):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализуйте function id() XPath node-set id(object). function id выбирает элементы по их уникальному ID (см. [5.2.1 Unique IDs]). Если argument id имеет type набора узлов, то результатом является объединение результата применения id к строковому значению каждого из узлов в наборе узлов argument.
+
+  Если argument id имеет любой другой type, он преобразуется в string, как если бы это был вызов строковой function; string разбивается на список token, разделенных пробелами (пробелами является любая последовательность символов, соответствующая продукции S); результатом является набор узлов, содержащий элементы в том же документе, что и узел context, который имеет уникальный ID, равный любому из token в списке.
+
+  </details>
 
   **Реализация C:** [xpath.c:7047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7047)
 
@@ -2089,13 +2235,22 @@ XPath работает с boolean, числами, строками и набо�
 
 - [`document\xpath\xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L125423)
 
-  Реализуйте function lang() XPath boolean lang(string) function lang возвращает true или false в зависимости от того, совпадает ли язык узла context, указанный атрибутами xml:lang, с языком, указанным в string argument, или является его подъязыком. Язык узла context определяется значением атрибута xml:lang на узле context или, если узел context не имеет атрибута xml:lang, значением атрибута xml:lang на ближайшем предке узла context, который имеет атрибут xml:lang. Если такого атрибута нет, lang возвращает false. Если такой атрибут существует, то lang возвращает true, если значение атрибута равно регистру argument, игнорирующему регистр, или если существует какой-либо суффикс, начинающийся с -, такой, что значение атрибута равно argument, игнорирующему этот суффикс значения атрибута и игнорирующему регистр.
+  Реализуйте function lang() XPath boolean lang(string) function lang возвращает true или false в зависимости от того, совпадает ли язык узла context, указанный атрибутами xml:lang, с языком, указанным в string argument, или является его подъязыком. Язык узла context определяется значением атрибута xml:lang на узле context или, если узел context не имеет атрибута xml:lang, значением атрибута xml:lang на ближайшем предке узла context, который имеет атрибут xml:lang. Если такого атрибута нет, lang возвращает false.
 
   **Форма вызова [`xmlXPathLangFunction`](../../docs/core_catalog/bindings/document.lm2#L125423):**
 
   ```lm2
   document\xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализуйте function lang() XPath boolean lang(string) function lang возвращает true или false в зависимости от того, совпадает ли язык узла context, указанный атрибутами xml:lang, с языком, указанным в string argument, или является его подъязыком. Язык узла context определяется значением атрибута xml:lang на узле context или, если узел context не имеет атрибута xml:lang, значением атрибута xml:lang на ближайшем предке узла context, который имеет атрибут xml:lang. Если такого атрибута нет, lang возвращает false.
+
+  Если такой атрибут существует, то lang возвращает true, если значение атрибута равно регистру argument, игнорирующему регистр, или если существует какой-либо суффикс, начинающийся с -, такой, что значение атрибута равно argument, игнорирующему этот суффикс значения атрибута и игнорирующему регистр.
+
+  </details>
 
   **Реализация C:** [xpath.c:7942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-7942)
 
@@ -2114,6 +2269,13 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Реализуйте function Last() XPath. Number Last() function Last возвращает количество узлов в списке узлов context.
+
+  </details>
 
   **Реализация C:** [xpath.c:6911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-6911)
 
@@ -2208,6 +2370,14 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Извлекает boolean значение из stack, при необходимости обрабатывая преобразование.
+  Проверьте ошибку с помощью xmlXPathCheckError.
+
+  </details>
 
   **Реализация C:** [xpath.c:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2049)
 
@@ -2332,6 +2502,13 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Регистрирует внешний механизм для поиска function.
+
+  </details>
 
   **Реализация C:** [xpath.c:3725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3725)
 
@@ -2493,6 +2670,13 @@ XPath работает с boolean, числами, строками и набо�
   document\xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если ни один из сравниваемых object не является набором узлов и operator является <=, <, >=, >, тогда object сравниваются путем преобразования обоих object в числа и сравнения чисел в соответствии с IEEE 754. . Сравнение < будет истинным тогда и только тогда, когда первое число меньше второго числа. Сравнение <= будет истинным тогда и только тогда, когда первое число меньше или равно второму числу. Сравнение > будет истинным тогда и только тогда, когда первое число больше второго. Сравнение >= будет истинным тогда и только тогда, когда первое число больше или равно второму числу.
+
+  </details>
+
   **Реализация C:** [xpath.c:5864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-5864)
 
   Источник: [xpath.c:5841](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L5841) · [xpathInternals.h:530](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpathInternals.h#L530)
@@ -2512,6 +2696,18 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `options` должен быть установлен на 0, чтобы включить кэширование object XPath.
+  Другие значения для `options` в настоящее время не действуют.
+
+  `value` устанавливает максимальное количество object XPath, кэшируемых на слот.
+  Есть два слота для object набора узлов и object разного типа.
+  Используйте <0 для номера по умолчанию (100).
+
+  </details>
 
   **Реализация C:** [xpath.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-1577)
 
@@ -2696,6 +2892,13 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathInit()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: псевдоним #xmlInitParser.
+
+  </details>
 
   **Реализация C:** [xpath.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-180)
 
@@ -2907,6 +3110,14 @@ XPath работает с boolean, числами, строками и набо�
   document\xpath\libxml2\xmlXPathOrderDocElems(input_doc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызовите эту процедуру, чтобы ускорить вычисления XPath для статических документов.
+  Это помечает все узлы элемента порядком документа. Как и для информации о строке, порядок сохраняется в field element->content, фактически сохраненное значение - это номер узла (начиная с -1), чтобы можно было отличить его от номеров строк.
+
+  </details>
+
   **Реализация C:** [xpath.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2364)
 
   Источник: [xpath.c:2352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xpath.c#L2352) · [xpath.h:521](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xpath.h#L521)
@@ -2926,6 +3137,13 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Зарегистрируйте новое namespace. Если `ns_uri` равен NULL, регистрация namespace отменяется.
+
+  </details>
 
   **Реализация C:** [xpath.c:3960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3960)
 
@@ -2964,6 +3182,13 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  зарегистрировать внешний механизм для поиска переменных
+
+  </details>
 
   **Реализация C:** [xpath.c:3874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-3874)
 
@@ -3038,6 +3263,13 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
 
   **Реализация C:** [xpath.c:4784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-4784)
 
@@ -3134,6 +3366,13 @@ XPath работает с boolean, числами, строками и набо�
   ```lm2
   document\xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае ошибки object уничтожается.
+
+  </details>
 
   **Реализация C:** [xpath.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=ru#line-2006)
 

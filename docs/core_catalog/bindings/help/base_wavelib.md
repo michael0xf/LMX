@@ -389,6 +389,8 @@ Source: [wavelib.h:271](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a
 <a id="method-capi_f17cead4809255ae"></a>
 ## `fft_init`
 
+hsfft.c
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -402,11 +404,6 @@ Source: [wavelib.h:271](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a
 fft_object fft_init ( int N , int sgn )
 ```
 
-hsfft.c
-
-Created on: Apr 14, 2013
-Author: Rafat Hussain
-
 **Native result:** `fft_object`.
 
 **Call shape [`fft_init`](../math.lm2#L41403):**
@@ -414,6 +411,14 @@ Author: Rafat Hussain
 ```lm2
 math\transform\wavelib\fft_init(input_N input_sgn)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Created on: Apr 14, 2013
+Author: Rafat Hussain
+
+</details>
 
 **C implementation:** [hsfft.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Fhsfft.c&lang=en#line-11)
 
@@ -424,6 +429,8 @@ Source: [hsfft.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d81
 
 <a id="method-capi_f9816f5992956126"></a>
 ## `fft_real_init`
+
+real.c
 
 ### Arguments
 
@@ -438,11 +445,6 @@ Source: [hsfft.c:1](https://github.com/rafat/wavelib/blob/7f61bf592f3c470b2a7d81
 fft_real_object fft_real_init ( int N , int sgn )
 ```
 
-real.c
-
-Created on: Apr 20, 2013
-Author: Rafat Hussain
-
 **Native result:** `fft_real_object`.
 
 **Call shape [`fft_real_init`](../math.lm2#L41415):**
@@ -450,6 +452,14 @@ Author: Rafat Hussain
 ```lm2
 math\transform\wavelib\fft_real_init(input_N input_sgn)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Created on: Apr 20, 2013
+Author: Rafat Hussain
+
+</details>
 
 **C implementation:** [real.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fwavelib%2Fsrc%2Freal.c&lang=en#line-10)
 

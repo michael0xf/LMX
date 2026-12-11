@@ -154,6 +154,13 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   archive\lz4\createStreamHC()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  allocation
+
+  </details>
+
   **C implementation:** [lz4hc.c:1655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1655)
 
   Source: [lz4hc.c:1653](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.c#L1653) · [lz4hc.h:106](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L106)
@@ -1974,6 +1981,15 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   archive\lz4\versionNumber()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -************************************
+  Local Utils
+  ************************************
+
+  </details>
+
   **C implementation:** [lz4.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-777)
 
   Source: [lz4.c:774](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L774) · [lz4.h:146](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L146)
@@ -2072,6 +2088,19 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   ```lm2
   archive\zstd\CStreamInSize()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  However, note that these recommendations are from the perspective of a C caller program.
+  If the streaming interface is invoked from some other language,
+  especially managed ones such as Java or Go, through a foreign function interface such as jni or cgo,
+  a major performance rule is to reduce crossing such interface to an absolute minimum.
+  It's not rare that performance ends being spent more into the interface, rather than compression itself.
+  In which cases, prefer using large buffers, as large as practical,
+  for both input and output, to reduce the nb of roundtrips.
+
+  </details>
 
   **C implementation:** [zstd.c:29544](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29544)
 
@@ -2217,6 +2246,32 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   archive\zstd\estimateCCtxSize(input_maxCompressionLevel)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ZSTD_estimateCCtxSize() will provide a memory budget large enough
+  to compress data of any size using one-shot compression ZSTD_compressCCtx() or ZSTD_compress2()
+  associated with any compression level up to max specified one.
+  The estimate will assume the input may be arbitrarily large,
+  which is the worst case.
+
+  Note that the size estimation is specific for one-shot compression,
+  it is not valid for streaming (see ZSTD_estimateCStreamSize*())
+  nor other potential ways of using a ZSTD_CCtx* state.
+
+  When srcSize can be bound by a known and rather "small" value,
+  this knowledge can be used to provide a tighter budget estimation
+  because the ZSTD_CCtx* state will need less memory for small inputs.
+  This tighter estimation can be provided by employing more advanced functions
+  ZSTD_estimateCCtxSize_usingCParams(), which can be used in tandem with ZSTD_getCParams(),
+  and ZSTD_estimateCCtxSize_usingCCtxParams(), which can be used in tandem with ZSTD_CCtxParams_setParameter().
+  Both can be used to estimate memory using custom compression parameters and arbitrary srcSize limits.
+
+  Note : only single-threaded compression is supported.
+  ZSTD_estimateCCtxSize_usingCCtxParams() will return an error code if ZSTD_c_nbWorkers is >= 1.
+
+  </details>
+
   **C implementation:** [zstd.c:25407](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25407)
 
   Source: [zstd.h:1826](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1826) · [zstd.h:1853](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L1853)
@@ -2227,13 +2282,34 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
 - [`archive\estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L14141)
 
-  ZSTD_estimateCStreamSize() will provide a memory budget large enough for streaming compression using any compression level up to the max specified one. It will also consider src size to be arbitrarily "large", which is a worst case scenario. If srcSize is known to always be small, ZSTD_estimateCStreamSize_usingCParams() can provide a tighter estimation. ZSTD_estimateCStreamSize_usingCParams() can be used in tandem with ZSTD_getCParams() to create cParams from compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams() can be used in tandem with ZSTD_CCtxParams_setParameter(). Only single-threaded compression is supported. This function will return an error code if ZSTD_c_nbWorkers is >= 1. Note : CStream size estimation is only correct for single-threaded compression. ZSTD_estimateCStreamSize_usingCCtxParams() will return an error code if ZSTD_c_nbWorkers is >= 1. Note 2 : ZSTD_estimateCStreamSize* functions are not compatible with the Block-Level Sequence Producer API at this time. Size estimates assume that no external sequence producer is registered.
+  ZSTD_estimateCStreamSize() will provide a memory budget large enough for streaming compression using any compression level up to the max specified one. It will also consider src size to be arbitrarily "large", which is a worst case scenario. If srcSize is known to always be small, ZSTD_estimateCStreamSize_usingCParams() can provide a tighter estimation.
 
   **Call shape [`ZSTD_estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L14141):**
 
   ```lm2
   archive\zstd\estimateCStreamSize(input_maxCompressionLevel)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ZSTD_estimateCStreamSize() will provide a memory budget large enough for streaming compression using any compression level up to the max specified one. It will also consider src size to be arbitrarily "large", which is a worst case scenario. If srcSize is known to always be small, ZSTD_estimateCStreamSize_usingCParams() can provide a tighter estimation.
+
+  ZSTD_estimateCStreamSize_usingCParams() can be used in tandem with ZSTD_getCParams() to create cParams from compressionLevel. ZSTD_estimateCStreamSize_usingCCtxParams() can be used in tandem with ZSTD_CCtxParams_setParameter(). Only single-threaded compression is supported.
+
+  This function will return an error code if ZSTD_c_nbWorkers is >= 1. Note : CStream size estimation is only correct for single-threaded compression. ZSTD_estimateCStreamSize_usingCCtxParams() will return an error code if ZSTD_c_nbWorkers is >= 1.
+
+  Note 2 : ZSTD_estimateCStreamSize* functions are not compatible with the Block-Level Sequence Producer API at this time. Size estimates assume that no external sequence producer is registered.
+
+  ZSTD_DStream memory budget depends on frame's window Size.
+  This information can be passed manually, using ZSTD_estimateDStreamSize,
+  or deducted from a valid frame Header, using ZSTD_estimateDStreamSize_fromFrame();
+  Any frame requesting a window size larger than max specified one will be rejected.
+  Note : if streaming is init with function ZSTD_init?Stream_usingDict(),
+  an internal ?Dict will be created, which additional size is not estimated here.
+  In this case, get total size by adding ZSTD_estimate?DictSize
+
+  </details>
 
   **C implementation:** [zstd.c:25466](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-25466)
 
@@ -2571,6 +2647,14 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
   archive\zlib\zError(input_arg1)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  exported to allow conversion of error code to string for compress() and
+  uncompress()
+
+  </details>
+
   **C implementation:** [zutil.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-139)
 
   Source: [zutil.c:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zutil.c#L136) · [zlib.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L2043)
@@ -2614,6 +2698,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   ```lm2
   archive\lzma_sdk\Delta_Init(input_state)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Delta.c -- Delta converter
+  2021-02-09 : Igor Pavlov : Public domain
+
+  </details>
 
   **C implementation:** [Delta.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=en#line-8)
 
@@ -2679,6 +2771,20 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   archive\lz4\initStream(input_stateBuffer input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Use LZ4_initStream() to properly initialize a newly declared LZ4_stream_t.
+  It can also initialize any arbitrary buffer of sufficient size,
+  and will @return a pointer of proper type upon initialization.
+
+  Note : initialization fails if size and alignment conditions are not respected.
+  In which case, the function will @return NULL.
+  Note2: An LZ4_stream_t structure guarantees correct alignment and size.
+  Note3: Before v1.9.0, use LZ4_resetStream() instead
+
+  </details>
+
   **C implementation:** [lz4.c:1682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1682)
 
   Source: [lz4.h:752](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L752) · [lz4.h:766](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L766)
@@ -2711,6 +2817,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   **Call form `LZ4_resetStream`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  resetStream is now deprecated,
+  prefer initStream() which is more general
+
+  </details>
+
   **C implementation:** [lz4.c:1694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1694)
 
   Source: [lz4.c:1692](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.c#L1692) · [lz4.h:859](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4.h#L859)
@@ -2724,6 +2838,13 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   deprecated (v1.11.0) LZ4_resetStreamHC(s, level) is replaced by : LZ4_initStreamHC(s, sizeof(*s)); LZ4_resetStreamHC_fast(s, level); Same behavior : @s may contain garbage, and is initialized as a state of sizeof(LZ4_streamHC_t) bytes. To start a new stream on an already initialized state, LZ4_resetStreamHC_fast(s, level) alone is faster.
 
   **Call form `LZ4_resetStreamHC`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  initializes arbitrary data, as LZ4_initStreamHC() : its extension marker can't be trusted
+
+  </details>
 
   **C implementation:** [lz4hc.c:1698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1698)
 
@@ -2743,6 +2864,49 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   archive\lz4\resetStreamHC_fast(input_streamHCPtr input_compressionLevel)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Before starting compression, state must be allocated and properly initialized.
+  LZ4_createStreamHC() does both, though compression level is set to LZ4HC_CLEVEL_DEFAULT.
+
+  Selecting the compression level can be done with LZ4_resetStreamHC_fast() (starts a new stream)
+  or LZ4_setCompressionLevel() (anytime, between blocks in the same stream) (experimental).
+  LZ4_resetStreamHC_fast() only works on states which have been properly initialized at least once,
+  which is automatically the case when state is created using LZ4_createStreamHC().
+
+  After reset, a first "fictional block" can be designated as initial dictionary,
+  using LZ4_loadDictHC() (Optional).
+
+  Note: In order for LZ4_loadDictHC() to create the correct data structure,
+  it is essential to set the compression level _before_ loading the dictionary.
+
+  Invoke LZ4_compress_HC_continue() to compress each successive block.
+  The number of blocks is unlimited.
+  Previous input blocks, including initial dictionary when present,
+  must remain accessible and unmodified during compression.
+
+  It's allowed to update compression level anytime between blocks,
+  using LZ4_setCompressionLevel() (experimental).
+
+  buffer should be sized to handle worst case scenarios
+  (see LZ4_compressBound(), it ensures compression success).
+  In case of failure, the API does not guarantee recovery,
+  so the state _must_ be reset.
+  To ensure compression success
+  whenever @dst buffer size cannot be made >= LZ4_compressBound(),
+  consider using LZ4_compress_HC_continue_destSize().
+
+  Whenever previous input blocks can't be preserved unmodified in-place during compression of next blocks,
+  it's possible to copy the last blocks into a more stable memory space, using LZ4_saveDictHC().
+  Return value of LZ4_saveDictHC() is the size of dictionary effectively saved into 'safeBuffer' (<= 64 KB)
+
+  After completing a streaming compression,
+  it's possible to start a new stream of blocks, using the same LZ4_streamHC_t state,
+  just by resetting it, using LZ4_resetStreamHC_fast().
+
+  </details>
+
   **C implementation:** [lz4hc.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=en#line-1704)
 
   Source: [lz4hc.h:115](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L115) · [lz4hc.h:160](https://github.com/lz4/lz4/blob/aa4647fad575d01a874aaaadcdbe8e6a40e072f5/lib/lz4hc.h#L160)
@@ -2760,6 +2924,29 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   ```lm2
   archive\lz4\resetStream_fast(input_streamPtr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  An LZ4_stream_t must be initialized once before usage.
+  This is automatically done when created by LZ4_createStream().
+  However, should the LZ4_stream_t be simply declared on stack (for example),
+  it's necessary to initialize it first, using LZ4_initStream().
+
+  After init, start any new stream with LZ4_resetStream_fast().
+  A same LZ4_stream_t can be re-used multiple times consecutively
+  and compress multiple streams,
+  provided that it starts each new stream with LZ4_resetStream_fast().
+
+  LZ4_resetStream_fast() is much faster than LZ4_initStream(),
+  but is not compatible with memory regions containing garbage data.
+
+  Note: it's only useful to call LZ4_resetStream_fast()
+  in the context of streaming compression.
+  The *extState* functions perform their own resets.
+  Invoking LZ4_resetStream_fast() before is redundant, and even counterproductive.
+
+  </details>
 
   **C implementation:** [lz4.c:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=en#line-1700)
 
@@ -3233,13 +3420,24 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
 - [`archive\CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14482)
 
-  There are 2 different things that can be reset, independently or jointly : - The session : will stop compressing current frame, and make CCtx ready to start a new one. Useful after an error, or to interrupt any ongoing compression. Any internal data not yet flushed is cancelled. With nbWorkers >= 1, it waits for the jobs already started to complete. Compression parameters and dictionary remain unchanged. They will be used to compress next frame. Resetting session never fails. - The parameters : changes all parameters back to "default". This also removes any reference to any dictionary or external sequence producer. Parameters can only be changed between 2 sessions (i.e. no compression is currently ongoing) otherwise the reset fails, and function returns an error value (which can be tested using ZSTD_isError()) - Both : similar to resetting the session, followed by resetting parameters.
+  There are 2 different things that can be reset, independently or jointly : - The session : will stop compressing current frame, and make CCtx ready to start a new one. Useful after an error, or to interrupt any ongoing compression. Any internal data not yet flushed is cancelled.
 
   **Call shape [`ZSTD_CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14482):**
 
   ```lm2
   archive\zstd\CCtx_reset(input_cctx input_reset)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  There are 2 different things that can be reset, independently or jointly : - The session : will stop compressing current frame, and make CCtx ready to start a new one. Useful after an error, or to interrupt any ongoing compression. Any internal data not yet flushed is cancelled.
+
+  With nbWorkers >= 1, it waits for the jobs already started to complete. Compression parameters and dictionary remain unchanged. They will be used to compress next frame.
+
+  Resetting session never fails. - The parameters : changes all parameters back to "default". This also removes any reference to any dictionary or external sequence producer. Parameters can only be changed between 2 sessions (i.e. no compression is currently ongoing) otherwise the reset fails, and function returns an error value (which can be tested using ZSTD_isError()) - Both : similar to resetting the session, followed by resetting parameters.
+
+  </details>
 
   **C implementation:** [zstd.c:24966](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-24966)
 
@@ -3333,6 +3531,18 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   archive\zstd\initCStream(input_zcs input_compressionLevel)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ZSTD_CCtx_reset(zcs, ZSTD_reset_session_only);
+  ZSTD_CCtx_refCDict(zcs, NULL); // clear the dictionary (if any)
+  ZSTD_CCtx_setParameter(zcs, ZSTD_c_compressionLevel, compressionLevel);
+
+  Note that ZSTD_initCStream() clears any previously set dictionary. Use the new API
+  to compress with a dictionary.
+
+  </details>
+
   **C implementation:** [zstd.c:29669](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29669)
 
   Source: [zstd.h:882](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L882) · [zstd.h:892](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L892)
@@ -3363,6 +3573,15 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   archive\zstd\initDStream(input_zds)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note : This function is redundant with the advanced API and equivalent to:
+  ZSTD_DCtx_reset(zds, ZSTD_reset_session_only);
+  ZSTD_DCtx_refDDict(zds, NULL);
+
+  </details>
+
   **C implementation:** [zstd.c:44948](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44948)
 
   Source: [zstd.h:946](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L946) · [zstd.h:954](https://github.com/facebook/zstd/blob/916e8e70b33317d469a41ee837e47317807815c8/lib/zstd.h#L954)
@@ -3377,19 +3596,16 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   **Result:** : pointer to object (same address as workspace, just different type),
   or NULL if error (size too small, incorrect alignment, etc.)
-  Note : zstd will never resize nor malloc() when using a static buffer.
-  If the object requires more memory than available,
-  zstd will just error out (typically ZSTD_error_memory_allocation).
-  Note 2 : there is no corresponding "free" function.
-  Since workspace is allocated externally, it must be freed externally too.
-  Note 3 : cParams : use ZSTD_getCParams() to convert a compression level
-  into its associated cParams.
-  Limitation 1 : currently not compatible with internal dictionary creation, triggered by
+  Note : zstd will never resize nor malloc() when using a static buffer. If the object requires more memory than available,
+  zstd will just error out (typically ZSTD_error_memory_allocation). Note 2 : there is no corresponding "free" function.
+
+  Since workspace is allocated externally, it must be freed externally too. Note 3 : cParams : use ZSTD_getCParams() to convert a compression level
+  into its associated cParams. Limitation 1 : currently not compatible with internal dictionary creation, triggered by
   ZSTD_CCtx_loadDictionary(), ZSTD_DCtx_loadDictionary(), ZSTD_DCtx_refPrefix(),
   ZSTD_initCStream_usingDict() or ZSTD_initDStream_usingDict().
-  For one-shot decompression, ZSTD_decompress_usingDict() needs no allocation.
-  Otherwise, use ZSTD_initStaticDDict() + ZSTD_DCtx_refDDict().
-  Limitation 2 : static cctx currently not compatible with multi-threading.
+
+  For one-shot decompression, ZSTD_decompress_usingDict() needs no allocation. Otherwise, use ZSTD_initStaticDDict() + ZSTD_DCtx_refDDict(). Limitation 2 : static cctx currently not compatible with multi-threading.
+
   Limitation 3 : static dctx is incompatible with legacy support.
 
   **Call shape [`ZSTD_initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15440):**
@@ -3588,6 +3804,13 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In darwin and perhaps other BSD variants off_t is a 64 bit value, hence no need for specific 64 bit functions
+
+  </details>
+
   **C implementation:** [ioapi.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-31)
 
   Source: [ioapi.c:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.c#L18) · [ioapi.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/contrib/minizip/ioapi.h#L165)
@@ -3638,6 +3861,29 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   archive\zlib\gzbuffer(input_file input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The next call of gzclose on the returned gzFile will also close the file
+  descriptor fd, just like fclose(fdopen(fd, mode)) closes the file descriptor
+  fd.  If you want to keep fd open, use fd = dup(fd_keep); gz = gzdopen(fd,
+  mode);.  The duplicated descriptor should be saved to avoid a leak, since
+  gzdopen does not close fd if it fails.  If you are using fileno() to get the
+  file descriptor from a FILE *, then you will have to use dup() to avoid
+  double-close()ing the file descriptor.  Both gzclose() and fclose() will
+  close the associated file descriptor, so they need to have different file
+  descriptors.
+
+  gzdopen returns NULL if there was insufficient memory to allocate the
+  gzFile state, if an invalid mode was specified (an 'r', 'w', or 'a' was not
+  provided, or '+' was provided), or if fd is -1.  The file descriptor is not
+  used until the next gz* read, write, seek, or close operation, so gzdopen
+  will not detect if fd is invalid (unless fd is -1).
+
+  -- see zlib.h --
+
+  </details>
+
   **C implementation:** [gzlib.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-327)
 
   Source: [gzlib.c:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L326) · [zlib.h:1409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1409)
@@ -3655,6 +3901,17 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   ```lm2
   archive\zlib\gzdirect(input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If gzeof() returns true, then the read functions will return no more data,
+  unless the end-of-file indicator is reset by gzclearerr() and the input file
+  has grown since the previous end of file was detected.
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzread.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-684)
 
@@ -3674,6 +3931,63 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   archive\zlib\gzdopen(input_fd input_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open the gzip (.gz) file at path for reading and decompressing, or
+  compressing and writing.
+
+  The mode parameter is as in fopen ("rb" or "wb")
+  but can also include a compression level ("wb9") or a strategy: 'f' for
+  filtered data as in "wb6f", 'h' for Huffman-only compression as in "wb1h",
+  'R' for run-length encoding as in "wb1R", or 'F' for fixed code compression
+  as in "wb9F".  (See the description of deflateInit2 for more information
+  about the strategy parameter.)  'T' will request transparent writing or
+  appending with no compression and not using the gzip format. 'T' cannot be
+  used to force transparent reading.
+
+  Transparent reading is automatically
+  performed if there is no gzip header at the start. Transparent reading can
+  be disabled with the 'G' option, which will instead return an error if there
+  is no gzip header. 'N' will open the file in non-blocking mode.
+
+  'a' can be used instead of 'w' to request that the gzip stream that will
+  be written be appended to the file.  '+' will result in an error, since
+  reading and writing to the same gzip file is not supported.  The addition of
+  'x' when writing will create the file exclusively, which fails if the file
+  already exists.  On systems that support it, the addition of 'e' when
+  reading or writing will set the flag to close the file on an execve() call.
+
+  These functions, as well as gzip, will read and decode a sequence of gzip
+  streams in a file.  The append function of gzopen() can be used to create
+  such a file.  (Also see gzflush() for another way to do this.)  When
+  appending, gzopen does not test whether the file begins with a gzip stream,
+  nor does it look for the end of the gzip streams to begin appending.  gzopen
+  will simply append a gzip stream to the existing file.
+
+  gzopen can be used to read a file which is not in gzip format; in this
+  case gzread will directly read from the file without decompression.  When
+  reading, this will be detected automatically by looking for the magic two-
+  byte gzip header.
+
+  gzopen returns NULL if the file could not be opened, if there was
+  insufficient memory to allocate the gzFile state, or if an invalid mode was
+  specified (an 'r', 'w', or 'a' was not provided, or '+' was provided).
+  errno can be checked to determine if the reason gzopen failed was that the
+  file could not be opened. Note that if 'N' is in mode for non-blocking, the
+  open() itself can fail in order to not block. In that case gzopen() will
+  return NULL and errno will be EAGAIN or EWOULDBLOCK.
+
+  The call to gzopen()
+  can then be re-tried. If the application would like to block on opening the
+  file, then it can use open() without O_NONBLOCK, and then gzdopen() with the
+  resulting file descriptor and 'N' in the mode, which will set it to non-
+  blocking.
+
+  -- see zlib.h --
+
+  </details>
+
   **C implementation:** [gzlib.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-303)
 
   Source: [gzlib.c:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L302) · [zlib.h:1360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1360)
@@ -3691,6 +4005,45 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   ```lm2
   archive\zlib\gzfread(input_buf input_size input_nitems input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  After reaching the end of a gzip stream in the input, gzread will continue
+  to read, looking for another gzip stream.  Any number of gzip streams may be
+  concatenated in the input file, and will all be decompressed by gzread().
+  If something other than a gzip stream is encountered after a gzip stream,
+  that remaining trailing garbage is ignored (and no error is returned).
+
+  gzread can be used to read a gzip file that is being concurrently written. Upon reaching the end of the input, gzread will return with the available
+  data. If the error code returned by gzerror is Z_OK or Z_BUF_ERROR, then
+  gzclearerr can be used to clear the end of file indicator in order to permit
+  gzread to be tried again.
+
+  Z_OK indicates that a gzip stream was completed
+  on the last gzread. Z_BUF_ERROR indicates that the input file ended in the
+  middle of a gzip stream. Note that gzread does not return -1 in the event
+  of an incomplete gzip stream.
+
+  This error is deferred until gzclose(), which
+  will return Z_BUF_ERROR if the last gzread ended in the middle of a gzip
+  stream. Alternatively, gzerror can be used before gzclose to detect this
+  case.
+
+  gzread can be used to read a gzip file on a non-blocking device. If the
+  input stalls and there is no uncompressed data to return, then gzread() will
+  return -1, and errno will be EAGAIN or EWOULDBLOCK. gzread() can then be
+  called again.
+
+  gzread returns the number of uncompressed bytes actually read, less than
+  len for end of file, or -1 for error.  If len is too large to fit in an int,
+  then nothing is read, -1 is returned, and the error state is set to
+  Z_STREAM_ERROR. If some data was read before an error, then that data is
+  returned until exhausted, after which the next call will signal the error.
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzread.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-474)
 
@@ -3710,6 +4063,15 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   archive\zlib\gzfwrite(input_buf input_size input_nitems input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If len does not fit in an int, then 0 is returned and nothing is written.
+
+  -- see zlib.h --
+
+  </details>
+
   **C implementation:** [gzwrite.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=en#line-295)
 
   Source: [gzwrite.c:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzwrite.c#L294) · [zlib.h:1527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1527)
@@ -3727,6 +4089,20 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   ```lm2
   archive\zlib\gzgets(input_file input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  gzputs returns the number of characters written, or -1 in case of error.
+  The number of characters written may be less than the length of the string
+  if the write destination is non-blocking.
+
+  If the length of the string does not fit in an int, then -1 is returned
+  and nothing is written.
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzread.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-618)
 
@@ -3797,6 +4173,31 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   archive\zlib\gzrewind(input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the starting position to offset relative to whence for the next gzread
+  or gzwrite on file.  The offset represents a number of bytes in the
+  uncompressed data stream.  The whence parameter is defined as in lseek(2);
+  the value SEEK_END is not supported.
+
+  If the file is opened for reading, this function is emulated but can be
+  extremely slow.  If the file is opened for writing, only forward seeks are
+  supported; gzseek then compresses a sequence of zeroes up to the new
+  starting position. For reading or writing, any actual seeking is deferred
+  until the next read or write operation, or close operation when writing.
+
+  gzseek returns the resulting offset location as measured in bytes from
+  the beginning of the uncompressed stream, or -1 in case of error, in
+  particular if the file is opened for writing and the new starting position
+  would be before the current position, or if the resulting position would
+  not be representable in the offset type. If gzseek returns -1, the stream
+  position is unchanged.
+
+  -- see zlib.h --
+
+  </details>
+
   **C implementation:** [gzlib.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=en#line-351)
 
   Source: [gzlib.c:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/gzlib.c#L350) · [zlib.h:1669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/zlib/zlib.h#L1669)
@@ -3814,6 +4215,22 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   ```lm2
   archive\zlib\gzungetc(input_c input_file)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is implemented as a macro for speed. As such, it does not do all of
+  the checking the other functions do. I.e. it does not check to see if file
+  is NULL, nor whether the structure file points to has been clobbered or not.
+
+  gzgetc can be used to read a gzip file on a non-blocking device. If the
+  input stalls and there is no uncompressed data to return, then gzgetc() will
+  return -1, and errno will be EAGAIN or EWOULDBLOCK. gzread() can then be
+  called again.
+
+  -- see zlib.h --
+
+  </details>
 
   **C implementation:** [gzread.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=en#line-551)
 
@@ -3850,6 +4267,14 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
   ```lm2
   archive\zlib\zlibCompileFlags()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  inflateBackEnd() returns Z_OK on success, or Z_STREAM_ERROR if the stream
+  state was inconsistent.
+
+  </details>
 
   **C implementation:** [zutil.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fzutil.c&lang=en#line-31)
 

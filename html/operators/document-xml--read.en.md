@@ -55,6 +55,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   document\xml\libxml2\xmlNewTextReader(input_input input_URI)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an xmlTextReader structure fed with `input`
+
+  </details>
+
   **C implementation:** [xmlreader.c:1986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1986)
 
   Source: [xmlreader.c:1978](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L1978) · [xmlreader.h:119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L119)
@@ -327,6 +334,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   document\xml\libxml2\xmlReaderWalker(input_doc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create an xmltextReader for a preparsed document.
+
+  </details>
+
   **C implementation:** [xmlreader.c:4958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4958)
 
   Source: [xmlreader.c:4951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L4951) · [xmlreader.h:336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L336)
@@ -346,6 +360,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   ```lm2
   document\xml\libxml2\xmlTextReaderClose(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This method releases any resources allocated by the current instance
+  changes the state to Closed and close any underlying input.
+
+  </details>
 
   **C implementation:** [xmlreader.c:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2201)
 
@@ -694,6 +716,14 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   document\xml\libxml2\xmlTextReaderRead(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Moves the position of the current instance to the next node in
+  the stream, exposing its properties.
+
+  </details>
+
   **C implementation:** [xmlreader.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1200)
 
   Source: [xmlreader.c:1191](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L1191) · [xmlreader.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L141)
@@ -721,6 +751,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   document\xml\libxml2\xmlTextReaderAttributeCount(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Provides the number of attributes of the current node
+
+  </details>
+
   **C implementation:** [xmlreader.c:2883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2883)
 
   Source: [xmlreader.c:2876](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L2876) · [xmlreader.h:160](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L160)
@@ -742,6 +779,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   document\xml\libxml2\xmlTextReaderBaseUri(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The base URI of the node.
+
+  </details>
+
   **C implementation:** [xmlreader.c:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3326)
 
   Source: [xmlreader.c:3318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L3318) · [xmlreader.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L202)
@@ -762,6 +806,21 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   ```lm2
   document\xml\libxml2\xmlTextReaderByteConsumed(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function provides the current index of the parser used
+  by the reader, relative to the start of the current entity.
+  This function actually just wraps a call to #xmlByteConsumed
+  for the parser context associated with the reader.
+  See #xmlByteConsumed for more information.
+
+  deprecated: The returned value is mostly random and useless.
+  It reflects the parser reading ahead and is in no way related to
+  the current node.
+
+  </details>
 
   **C implementation:** [xmlreader.c:4939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4939)
 
@@ -1068,6 +1127,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   document\xml\libxml2\xmlTextReaderGetLastError(input_reader)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [xmlreader.c:4916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4916)
 
   Source: [xmlreader.c:4909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L4909) · [xmlreader.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L139)
@@ -1160,6 +1226,15 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   ```lm2
   document\xml\libxml2\xmlTextReaderGetRemainder(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The implementation is not good, the parser certainly progressed past
+  what's left in reader->input, and there is an allocation problem. Best
+  would be to rewrite it differently.
+
+  </details>
 
   **C implementation:** [xmlreader.c:2436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2436)
 
@@ -1596,6 +1671,15 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   document\xml\libxml2\xmlTextReaderSetErrorHandler(input_reader input_f input_arg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlTextReaderSetStructuredErrorHandler.
+
+  If `f` is NULL, the default error and warning handlers are restored.
+
+  </details>
+
   **C implementation:** [xmlreader.c:4532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4532)
 
   Source: [xmlreader.c:4520](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L4520) · [xmlreader.h:426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L426)
@@ -1634,6 +1718,15 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   document\xml\libxml2\xmlTextReaderSetParserProp(input_reader input_prop input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Change the parser processing behaviour by changing some of its internal
+  properties. Note that some properties can only be changed before any
+  read has been done.
+
+  </details>
+
   **C implementation:** [xmlreader.c:3667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3667)
 
   Source: [xmlreader.c:3656](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlreader.c#L3656) · [xmlreader.h:262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlreader.h#L262)
@@ -1651,6 +1744,13 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   ```lm2
   document\xml\libxml2\xmlTextReaderSetResourceLoader(input_reader input_loader input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [xmlreader.c:4661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4661)
 
@@ -1690,6 +1790,15 @@ TextReader advances through XML nodes. Check Read's result before inspecting nod
   ```lm2
   document\xml\libxml2\xmlTextReaderSetStructuredErrorHandler(input_reader input_f input_arg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Register a callback function that will be called on error and warnings.
+
+  If `f` is NULL, the default error and warning handlers are restored.
+
+  </details>
 
   **C implementation:** [xmlreader.c:4589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4589)
 

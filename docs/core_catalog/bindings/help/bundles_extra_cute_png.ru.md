@@ -37,6 +37,8 @@ UnpackLetters:
 <a id="method-capi_9686327f68b1fc15"></a>
 ## `cp_default_save_atlas`
 
+Достойная function "default", готовая к использованию «из коробки». Сохраняет удобный для анализа текстовый информационный файл вместе с изображением атласа. Параметр `names` может быть опционально NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -53,8 +55,6 @@ UnpackLetters:
 ```c
 int cp_default_save_atlas ( const char * out_path_image , const char * out_path_atlas_txt , const cp_image_t * atlas , const cp_atlas_image_t * imgs , int img_count , const char * * names )
 ```
-
-Достойная function "default", готовая к использованию «из коробки». Сохраняет удобный для анализа текстовый информационный файл вместе с изображением атласа. Параметр `names` может быть опционально NULL.
 
 **Нативный результат:** `int`.
 
@@ -74,6 +74,8 @@ image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_t
 <a id="method-capi_97f6352b0124b7f7"></a>
 ## `cp_depallete_indexed_image`
 
+конвертирует изображение из палитры в стандартное изображение RGBA, бесплатно вызывая cp_image_t::pix после завершения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -85,8 +87,6 @@ image\cute_png\cp_default_save_atlas(input_out_path_image input_out_path_atlas_t
 ```c
 cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
 ```
-
-конвертирует изображение из палитры в стандартное изображение RGBA, бесплатно вызывая cp_image_t::pix после завершения
 
 **Нативный результат:** `cp_image_t`.
 
@@ -190,6 +190,8 @@ image\cute_png\cp_free_png(input_img)
 <a id="method-capi_aaeba1d4aaa853bc"></a>
 ## `cp_inflate`
 
+верните 1 в случае успеха, 0 в случае неудачи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -204,8 +206,6 @@ image\cute_png\cp_free_png(input_img)
 ```c
 int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
 ```
-
-верните 1 в случае успеха, 0 в случае неудачи.
 
 **Нативный результат:** `int`.
 
@@ -256,6 +256,8 @@ image\cute_png\cp_load_blank(input_w input_h)
 <a id="method-capi_d6624ab61d095213"></a>
 ## `cp_load_indexed_png`
 
+загружает индексированные (с палитрой) png-файлы, но не разделяет изображение на пиксели RGBA. Эти две function возвращают cp_indexed_image_t::pix как 0. В случае ошибок вызовите бесплатно cp_indexed_image_t::pix, когда закончите, или вызовите cp_free_indexed_png.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -267,8 +269,6 @@ image\cute_png\cp_load_blank(input_w input_h)
 ```c
 cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
 ```
-
-загружает индексированные (с палитрой) png-файлы, но не разделяет изображение на пиксели RGBA. Эти две function возвращают cp_indexed_image_t::pix как 0. В случае ошибок вызовите бесплатно cp_indexed_image_t::pix, когда закончите, или вызовите cp_free_indexed_png.
 
 **Нативный результат:** `cp_indexed_image_t`.
 
@@ -319,6 +319,8 @@ image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 <a id="method-capi_c45af86eae44e39f"></a>
 ## `cp_load_png`
 
+эти две function возвращают cp_image_t::pix как 0 в случае ошибок, вызовите бесплатно cp_image_t::pix после завершения или вызовите cp_free_png
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -330,8 +332,6 @@ image\cute_png\cp_load_indexed_png_mem(input_png_data input_png_length)
 ```c
 cp_image_t cp_load_png ( const char * file_name )
 ```
-
-эти две function возвращают cp_image_t::pix как 0 в случае ошибок, вызовите бесплатно cp_image_t::pix после завершения или вызовите cp_free_png
 
 **Нативный результат:** `cp_image_t`.
 
@@ -382,6 +382,8 @@ image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 <a id="method-capi_1f6c5ef8d872f001"></a>
 ## `cp_load_png_wh`
 
+Считывает w/h png без выполнения какой-либо другой распаковки или анализа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -394,8 +396,6 @@ image\cute_png\cp_load_png_mem(input_png_data input_png_length)
 ```c
 void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h )
 ```
-
-Считывает w/h png без выполнения какой-либо другой распаковки или анализа.
 
 **Нативный результат:** `void`.
 
@@ -415,6 +415,8 @@ image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 <a id="method-capi_51dcaf983d581812"></a>
 ## `cp_make_atlas`
 
+Создает изображение атласа в memory. Пиксели атласа сохраняются в возвращенном изображении. освободите пиксели, когда закончите с ними. Пользователь должен предоставить array cp_atlas_image_t для параметра `imgs`. `imgs` содержит информацию об ультрафиолетовых координатах связанного изображения в array `pngs`. Выходное изображение имеет buffer пикселей NULL на случай ошибок.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -430,8 +432,6 @@ image\cute_png\cp_load_png_wh(input_png_data input_png_length input_w input_h)
 ```c
 cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t * pngs , int png_count , cp_atlas_image_t * imgs_out )
 ```
-
-Создает изображение атласа в memory. Пиксели атласа сохраняются в возвращенном изображении. освободите пиксели, когда закончите с ними. Пользователь должен предоставить array cp_atlas_image_t для параметра `imgs`. `imgs` содержит информацию об ультрафиолетовых координатах связанного изображения в array `pngs`. Выходное изображение имеет buffer пикселей NULL на случай ошибок.
 
 **Нативный результат:** `cp_image_t`.
 
@@ -470,6 +470,8 @@ ReadCpMakeAtlas:
 <a id="method-capi_1a750512c208ee2c"></a>
 ## `cp_premultiply`
 
+Предварительно обработайте пиксели, чтобы преобразовать данные изображения в предварительно умноженный альфа-format. Ресурс: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -479,8 +481,6 @@ ReadCpMakeAtlas:
 ```c
 void cp_premultiply ( cp_image_t * img )
 ```
-
-Предварительно обработайте пиксели, чтобы преобразовать данные изображения в предварительно умноженный альфа-format. Ресурс: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
 **Нативный результат:** `void`.
 
@@ -531,6 +531,8 @@ image\cute_png\cp_save_png(input_file_name input_img)
 <a id="method-capi_6e4e61fa1afc35de"></a>
 ## `cp_save_png_to_memory`
 
+Сохраняет файл PNG в memory. Когда закончите, вызовите CUTE_PNG_FREE в .data.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -542,8 +544,6 @@ image\cute_png\cp_save_png(input_file_name input_img)
 ```c
 cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
 ```
-
-Сохраняет файл PNG в memory. Когда закончите, вызовите CUTE_PNG_FREE в .data.
 
 **Нативный результат:** `cp_saved_png_t`.
 

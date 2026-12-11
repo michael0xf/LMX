@@ -100,6 +100,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\mpack\mpack_finish_array(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called only after a corresponding call to mpack_start_array()
+  and after the array contents are written.
+
+  In debug mode (or if MPACK_WRITE_TRACKING is not 0), this will track writes
+  to ensure that the correct number of elements are written.
+
+  see: mpack_start_array()
+
+  </details>
+
   **Implementation in header:** [mpack-writer.h:742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-742)
 
   Source: [mpack-writer.h:731](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L731) · [mpack-writer.h:742](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L742)
@@ -117,6 +130,19 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\mpack\mpack_finish_map(input_writer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called only after a corresponding call to mpack_start_map()
+  and after the map contents are written.
+
+  In debug mode (or if MPACK_WRITE_TRACKING is not 0), this will track writes
+  to ensure that the correct number of elements are written.
+
+  see: mpack_start_map()
+
+  </details>
 
   **Implementation in header:** [mpack-writer.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-758)
 
@@ -136,6 +162,20 @@ An encoder writes values and container boundaries in sequence. Close each array 
   document\binary\mpack\mpack_start_array(input_writer input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `count` elements must follow, and mpack_finish_array() must be called
+  when done.
+
+  If you do not know the number of elements to be written ahead of time, call
+  mpack_build_array() instead.
+
+  see: mpack_finish_array()
+  see: mpack_build_array() to count the number of elements automatically
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1143)
 
   Source: [mpack-writer.h:676](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L676) · [mpack-writer.h:688](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L688)
@@ -153,6 +193,24 @@ An encoder writes values and container boundaries in sequence. Close each array 
   ```lm2
   document\binary\mpack\mpack_start_map(input_writer input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `count * 2` elements must follow, and mpack_finish_map() must be called
+  when done.
+
+  If you do not know the number of elements to be written ahead of time, call
+  mpack_build_map() instead.
+
+  Remember that while map elements in MessagePack are implicitly ordered,
+  they are not ordered in JSON. If you need elements to be read back
+  in the order they are written, consider use an array instead.
+
+  see: mpack_finish_map()
+  see: mpack_build_map() to count the number of key/value pairs automatically
+
+  </details>
 
   **C implementation:** [mpack-writer.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1150)
 
@@ -1160,6 +1218,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_finish_bin(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called only after a corresponding call to mpack_start_bin()
+  and after the binary bytes are written with mpack_write_bytes().
+
+  This will track writes to ensure that the correct number of bytes are written.
+
+  see: mpack_start_bin()
+  see: mpack_write_bytes()
+
+  </details>
+
   **Implementation in header:** [mpack-writer.h:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1050)
 
   Source: [mpack-writer.h:1039](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1039) · [mpack-writer.h:1050](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1050)
@@ -1178,6 +1249,21 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_finish_ext(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called only after a corresponding call to mpack_start_bin()
+  and after the binary bytes are written with mpack_write_bytes().
+
+  This will track writes to ensure that the correct number of bytes are written.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  see: mpack_start_ext()
+  see: mpack_write_bytes()
+
+  </details>
+
   **Implementation in header:** [mpack-writer.h:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1068)
 
   Source: [mpack-writer.h:1055](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1055) · [mpack-writer.h:1068](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1068)
@@ -1195,6 +1281,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_finish_str(input_writer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called only after a corresponding call to mpack_start_str()
+  and after the string bytes are written with mpack_write_bytes().
+
+  This will track writes to ensure that the correct number of elements are written.
+
+  see: mpack_start_str()
+  see: mpack_write_bytes()
+
+  </details>
 
   **Implementation in header:** [mpack-writer.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1035)
 
@@ -1232,6 +1331,16 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Extension types [0, 127] are available for application-specific types. Extension
+  types [-128, -1] are reserved for future extensions of MessagePack.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1209)
 
   Source: [mpack-writer.h:987](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L987) · [mpack-writer.h:997](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L997)
@@ -1249,6 +1358,17 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_start_str(input_writer input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To write an entire string at once, use mpack_write_str() or
+  mpack_write_cstr() instead.
+
+  MPack does not care about the underlying encoding, but UTF-8 is highly
+  recommended, especially for compatibility with JSON.
+
+  </details>
 
   **C implementation:** [mpack-writer.c:1196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1196)
 
@@ -1268,6 +1388,16 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To stream a binary blob in chunks, use mpack_start_bin() instead.
+
+  You should not call mpack_finish_bin() after calling this; this
+  performs both start and finish.
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1303)
 
   Source: [mpack-writer.h:930](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L930) · [mpack-writer.h:938](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L938)
@@ -1285,6 +1415,29 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called multiple times to write the data in chunks, as long as
+  the total amount of bytes written matches the count given when the compound
+  type was started.
+
+  The corresponding mpack_finish_*() function must be called when done.
+
+  To write an entire string, binary blob or extension type at
+  once, use one of the mpack_write_*() functions instead.
+
+  see: mpack_write_tag()
+  see: mpack_start_str()
+  see: mpack_start_bin()
+  see: mpack_start_ext()
+  see: mpack_finish_str()
+  see: mpack_finish_bin()
+  see: mpack_finish_ext()
+  see: mpack_finish_type()
+
+  </details>
 
   **C implementation:** [mpack-writer.c:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1319)
 
@@ -1304,6 +1457,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MPack does not care about the underlying encoding, but UTF-8 is highly
+  recommended, especially for compatibility with JSON. You should consider
+  calling mpack_write_utf8_cstr() instead, especially if you will be reading
+  it back as UTF-8.
+
+  You should not call mpack_finish_str() after calling this; this
+  performs both start and finish.
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1325)
 
   Source: [mpack-writer.h:874](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L874) · [mpack-writer.h:885](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L885)
@@ -1322,6 +1488,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MPack does not care about the underlying encoding, but UTF-8 is highly
+  recommended, especially for compatibility with JSON. You should consider
+  calling mpack_write_utf8_cstr_or_nil() instead, especially if you will
+  be reading it back as UTF-8.
+
+  You should not call mpack_finish_str() after calling this; this
+  performs both start and finish.
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1333)
 
   Source: [mpack-writer.h:887](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L887) · [mpack-writer.h:899](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L899)
@@ -1339,6 +1518,21 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To stream an extension blob in chunks, use mpack_start_ext() instead.
+
+  Extension types [0, 127] are available for application-specific types. Extension
+  types [-128, -1] are reserved for future extensions of MessagePack.
+
+  You should not call mpack_finish_ext() after calling this; this
+  performs both start and finish.
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
 
   **C implementation:** [mpack-writer.c:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1311)
 
@@ -1394,6 +1588,23 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_write_str(input_writer input_str input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To stream a string in chunks, use mpack_start_str() instead.
+
+  MPack does not care about the underlying encoding, but UTF-8 is highly
+  recommended, especially for compatibility with JSON. You should consider
+  calling mpack_write_utf8() instead, especially if you will be reading
+  it back as UTF-8.
+
+  You should not call mpack_finish_str() after calling this; this
+  performs both start and finish.
+
+  Compound helpers and other functions
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1248)
 
   Source: [mpack-writer.c:1244](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.c#L1244) · [mpack-writer.h:846](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L846)
@@ -1411,6 +1622,24 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_write_tag(input_writer input_tag)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the value is a map, array, string, binary or extension type, the
+  containing elements or bytes must be written separately and the
+  appropriate finish function must be called (as though one of the
+  mpack_start_*() functions was called.)
+
+  see: mpack_write_bytes()
+  see: mpack_finish_map()
+  see: mpack_finish_array()
+  see: mpack_finish_str()
+  see: mpack_finish_bin()
+  see: mpack_finish_ext()
+  see: mpack_finish_type()
+
+  </details>
 
   **C implementation:** [mpack-writer.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-592)
 
@@ -1430,6 +1659,13 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
+
   **Implementation in header:** [mpack-writer.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-662)
 
   Source: [mpack-writer.h:657](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L657) · [mpack-writer.h:662](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L662)
@@ -1447,6 +1683,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does not accept any UTF-8 variant such as Modified UTF-8, CESU-8 or
+  WTF-8. Only pure UTF-8 is allowed.
+
+  You should not call mpack_finish_str() after calling this; this
+  performs both start and finish.
+
+  mpack_error_invalid if the string is not valid UTF-8
+
+  </details>
 
   **C implementation:** [mpack-writer.c:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1349)
 
@@ -1466,6 +1715,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does not accept any UTF-8 variant such as Modified UTF-8, CESU-8 or
+  WTF-8. Only pure UTF-8 is allowed.
+
+  You should not call mpack_finish_str() after calling this; this
+  performs both start and finish.
+
+  mpack_error_invalid if the string is not valid UTF-8
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1359)
 
   Source: [mpack-writer.h:915](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L915) · [mpack-writer.h:928](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L928)
@@ -1483,6 +1745,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_writer_context(input_writer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: mpack_writer_set_context
+  see: mpack_writer_set_flush
+
+  </details>
 
   **Implementation in header:** [mpack-writer.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-400)
 
@@ -1502,6 +1772,33 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_writer_destroy(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  No flushing is performed if the writer is in an error state. The attached
+  teardown function is called whether or not the writer is in an error state.
+
+  This will assert in tracking mode if the writer is not in an error
+  state and has any unclosed compound types. If you want to cancel
+  writing in the middle of a document, you need to flag an error on
+  the writer before destroying it (such as mpack_error_data).
+
+  Note that a writer may raise an error and call your error handler during
+  the final flush. It is safe to longjmp or throw out of this error handler,
+  but if you do, the writer will not be destroyed, and the teardown function
+  will not be called. You can still get the writer's error state, and you
+  must call `mpack_writer_destroy`() again. (The second call is guaranteed
+  not to call your error handler again since the writer is already in an error
+  state.)
+
+  see: mpack_writer_set_error_handler
+  see: mpack_writer_set_flush
+  see: mpack_writer_set_teardown
+  see: mpack_writer_flag_error
+  see: mpack_error_data
+
+  </details>
+
   **C implementation:** [mpack-writer.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-531)
 
   Source: [mpack-writer.h:330](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L330) · [mpack-writer.h:356](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L356)
@@ -1519,6 +1816,13 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_writer_set_context(input_writer input_context)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: mpack_writer_context()
+
+  </details>
 
   **Implementation in header:** [mpack-writer.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-390)
 
@@ -1609,6 +1913,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\nanopb\pb_ostream_from_buffer(input_buf input_bufsize)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Alternatively, you can use a custom stream that writes directly to e.g.
+  a file or a network socket.
+
+  </details>
 
   **C implementation:** [pb_encode.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-72)
 
@@ -1772,6 +2084,26 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_build_array(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Elements must follow, and mpack_complete_array() must be called when done. The
+  number of elements is determined automatically.
+
+  If you know ahead of time the number of elements in the array, it is more
+  efficient to call mpack_start_array() instead, even if you are already
+  within another open build.
+
+  Builder containers can be nested within normal (known size) containers and
+  vice versa. You can call mpack_build_array(), then mpack_start_array()
+  inside it, then mpack_build_array() inside that, and so forth.
+
+  see: mpack_complete_array() to complete this array
+  see: mpack_start_array() if you already know the size of the array
+  see: mpack_build_map() for implementation details
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1815)
 
   Source: [mpack-writer.h:763](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L763) · [mpack-writer.h:781](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L781)
@@ -1789,6 +2121,46 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_build_map(input_writer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  An even number of elements must follow, and mpack_complete_map() must be
+  called when done. The number of elements is determined automatically.
+
+  If you know ahead of time the number of elements in the map, it is more
+  efficient to call mpack_start_map() instead, even if you are already within
+  another open build.
+
+  Builder containers can be nested within normal (known size) containers and
+  vice versa. You can call mpack_build_map(), then mpack_start_map() inside
+  it, then mpack_build_map() inside that, and so forth.
+
+  A writer in build mode diverts writes to a builder buffer that allocates as
+  needed. Once the last map or array being built is completed, the deferred
+  message is composed with computed array and map sizes into the writer.
+  Builder maps and arrays are encoded exactly the same as ordinary maps and
+  arrays in the final message.
+
+  This indirect encoding is costly, as it incurs at least an extra copy of all
+  data written within a builder (but not additional copies for nested
+  builders.) Expect a speed penalty of half or more.
+
+  A good strategy is to use this during early development when your messages
+  are constantly changing, and then closer to release when your message
+  formats have stabilized, replace all your build calls with start calls with
+  pre-computed sizes. Or don't, if you find the builder has little impact on
+  performance, because even with builders MPack is extremely fast.
+
+  note: When an array or map starts being built, nothing will be flushed
+  until it is completed. If you are building a large message that
+  does not fit in the output stream, you won't get an error about it
+  until everything is written.
+
+  see: mpack_complete_map() to complete this map
+  see: mpack_start_map() if you already know the size of the map
+
+  </details>
 
   **C implementation:** [mpack-writer.c:1811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1811)
 
@@ -1840,6 +2212,13 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_complete_array(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: mpack_build_array()
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1823)
 
   Source: [mpack-writer.h:823](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L823) · [mpack-writer.h:828](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L828)
@@ -1858,6 +2237,13 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_complete_map(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  see: mpack_build_map()
+
+  </details>
+
   **C implementation:** [mpack-writer.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1819)
 
   Source: [mpack-writer.h:830](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L830) · [mpack-writer.h:835](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L835)
@@ -1875,6 +2261,17 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_finish_type(input_writer input_type)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will track writes to ensure that the correct number of elements
+  or bytes are written.
+
+  This can be called with the appropriate type instead the corresponding
+  mpack_finish_*() function if you want to finish a dynamic type.
+
+  </details>
 
   **Implementation in header:** [mpack-writer.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1082)
 
@@ -1958,7 +2355,24 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_write(input_writer input_value)
   ```
 
-  **Implementation in header — source variants:** [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1185) · [mpack-writer.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1189) · [mpack-writer.h:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1193) · [mpack-writer.h:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1197) · [mpack-writer.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1201) · [mpack-writer.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1205) · [mpack-writer.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1209) · [mpack-writer.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1213) · [mpack-writer.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1217) · [mpack-writer.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1221) · [mpack-writer.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1225) · [mpack-writer.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1229) · [mpack-writer.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1233)
+  <details>
+  <summary>Implementation in header — source variants (13)</summary>
+
+  - [mpack-writer.h:1185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1185)
+  - [mpack-writer.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1189)
+  - [mpack-writer.h:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1193)
+  - [mpack-writer.h:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1197)
+  - [mpack-writer.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1201)
+  - [mpack-writer.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1205)
+  - [mpack-writer.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1209)
+  - [mpack-writer.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1213)
+  - [mpack-writer.h:1217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1217)
+  - [mpack-writer.h:1221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1221)
+  - [mpack-writer.h:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1225)
+  - [mpack-writer.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1229)
+  - [mpack-writer.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1233)
+
+  </details>
 
   Source: [mpack-writer.h:1176](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1176) · [mpack-writer.h:1185](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1185)
 
@@ -2066,7 +2480,24 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
   ```
 
-  **Implementation in header — source variants:** [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1239) · [mpack-writer.h:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1244) · [mpack-writer.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1249) · [mpack-writer.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1254) · [mpack-writer.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1259) · [mpack-writer.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1264) · [mpack-writer.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1269) · [mpack-writer.h:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1274) · [mpack-writer.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1279) · [mpack-writer.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1284) · [mpack-writer.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1289) · [mpack-writer.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1294) · [mpack-writer.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1299)
+  <details>
+  <summary>Implementation in header — source variants (13)</summary>
+
+  - [mpack-writer.h:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1239)
+  - [mpack-writer.h:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1244)
+  - [mpack-writer.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1249)
+  - [mpack-writer.h:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1254)
+  - [mpack-writer.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1259)
+  - [mpack-writer.h:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1264)
+  - [mpack-writer.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1269)
+  - [mpack-writer.h:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1274)
+  - [mpack-writer.h:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1279)
+  - [mpack-writer.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1284)
+  - [mpack-writer.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1289)
+  - [mpack-writer.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1294)
+  - [mpack-writer.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-1299)
+
+  </details>
 
   Source: [mpack-writer.h:1237](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1237) · [mpack-writer.h:1239](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L1239)
 
@@ -2083,6 +2514,13 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
 
   **C implementation:** [mpack-writer.c:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1096)
 
@@ -2101,6 +2539,13 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This requires `MPACK_EXTENSIONS`.
+
+  </details>
 
   **Implementation in header:** [mpack-writer.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-653)
 
@@ -2137,6 +2582,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This does not accept any UTF-8 variant such as Modified UTF-8, CESU-8 or
+  WTF-8. Only pure UTF-8 is allowed.
+
+  You should not call mpack_finish_str() after calling this; this
+  performs both start and finish.
+
+  mpack_error_invalid if the string is not valid UTF-8
+
+  </details>
 
   **C implementation:** [mpack-writer.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1340)
 
@@ -2222,6 +2680,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_writer_error(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a writer is in an error state, you should discard all data since the
+  last time the error flag was checked. The error flag cannot be cleared.
+
+  </details>
+
   **Implementation in header:** [mpack-writer.h:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-528)
 
   Source: [mpack-writer.h:522](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L522) · [mpack-writer.h:528](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L528)
@@ -2239,6 +2705,23 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This allows you to externally flag errors, for example if you are validating
+  data as you write it, or if you want to cancel writing in the middle of a
+  document. (The writer will assert if you try to destroy it without error and
+  with unclosed compound types. In this case you should flag mpack_error_data
+  before destroying it.)
+
+  If the writer is already in an error state, this call is ignored and no
+  error callback is called.
+
+  see: mpack_writer_destroy
+  see: mpack_error_data
+
+  </details>
 
   **C implementation:** [mpack-writer.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-363)
 
@@ -2258,6 +2741,26 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_writer_flush_message(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the writer is connected to a socket and you are keeping it open,
+  you will want to call this after writing a message (or set of
+  messages) so that the data is actually sent.
+
+  It is not necessary to call this if you are not keeping the writer
+  open afterwards. You can just call `mpack_writer_destroy()` and it
+  will flush before cleaning up.
+
+  This will assert if no flush function is assigned to the writer.
+
+  If write tracking is enabled, this will break and flag @ref
+  mpack_error_bug if the writer has any open compound types, ensuring
+  that no compound types are still open. This prevents a "missing
+  finish" bug from causing a never-ending message.
+
+  </details>
+
   **C implementation:** [mpack-writer.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-382)
 
   Source: [mpack-writer.h:459](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L459) · [mpack-writer.h:477](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L477)
@@ -2275,6 +2778,16 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Trying to write past the end of the buffer will result in mpack_error_too_big
+  unless a flush function is set with mpack_writer_set_flush(). To use the data
+  without flushing, call mpack_writer_buffer_used() to determine the number of
+  bytes written.
+
+  </details>
 
   **C implementation:** [mpack-writer.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-124)
 
@@ -2312,6 +2825,13 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Renamed to mpack_writer_init_filename().
+
+  </details>
+
   **Implementation in header:** [mpack-writer.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-287)
 
   Source: [mpack-writer.h:282](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L282) · [mpack-writer.h:287](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L287)
@@ -2329,6 +2849,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mpack_error_memory if allocation fails
+  mpack_error_io if the file cannot be opened
+
+  </details>
 
   **C implementation:** [mpack-writer.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-350)
 
@@ -2348,6 +2876,21 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The data is placed in the given data pointer if and when the writer
+  is destroyed without error. The data pointer is NULL during writing,
+  and will remain NULL if an error occurs.
+
+  The allocated data must be freed with MPACK_FREE() (or simply free()
+  if MPack's allocator hasn't been customized.)
+
+  mpack_error_memory if the buffer fails to grow when
+  flushing.
+
+  </details>
+
   **C implementation:** [mpack-writer.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-276)
 
   Source: [mpack-writer.h:247](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L247) · [mpack-writer.h:264](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L264)
@@ -2365,6 +2908,16 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The writer is buffered. If you want to write other data to the FILE in
+  between messages, you must flush it first.
+
+  see: mpack_writer_flush_message
+
+  </details>
 
   **C implementation:** [mpack-writer.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-329)
 
@@ -2384,6 +2937,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should normally be used with mpack_writer_set_context() to register
+  a custom pointer to pass to the error function.
+
+  See the definition of mpack_writer_error_t for more information about
+  what you can do from an error callback.
+
+  see: mpack_writer_error_t
+
+  </details>
+
   **Implementation in header:** [mpack-writer.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-433)
 
   Source: [mpack-writer.h:420](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L420) · [mpack-writer.h:433](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L433)
@@ -2401,6 +2967,19 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If no flush function is used, trying to write past the end of the
+  buffer will result in mpack_error_too_big.
+
+  This should normally be used with mpack_writer_set_context() to register
+  a custom pointer to pass to the flush function.
+
+  see: mpack_writer_context()
+
+  </details>
 
   **C implementation:** [mpack-writer.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-147)
 
@@ -2420,6 +2999,14 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should normally be used with mpack_writer_set_context() to register
+  a custom pointer to pass to the teardown function.
+
+  </details>
+
   **Implementation in header:** [mpack-writer.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-446)
 
   Source: [mpack-writer.h:437](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L437) · [mpack-writer.h:446](https://github.com/ludocode/mpack/blob/79d3fcd3e04338b06e82d01a62f4aa98c7bad5f7/src/mpack/mpack-writer.h#L446)
@@ -2437,6 +3024,16 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\mpack\mpack_writer_set_version(input_writer input_version)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be used to interface with older libraries that do not support
+  the newest MessagePack features (such as the `str8` type.)
+
+  note: This requires `MPACK_COMPATIBILITY`.
+
+  </details>
 
   **Implementation in header:** [mpack-writer.h:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-376)
 
@@ -2528,6 +3125,24 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   document\binary\nanopb\pb_encode(input_stream input_fields input_src_struct)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Example usage:
+  MyMessage msg = {};
+  uint8_t buffer[64];
+  pb_ostream_t stream;
+
+  msg.field1 = 42;
+  stream = pb_ostream_from_buffer(buffer, sizeof(buffer));
+  pb_encode(&stream, MyMessage_fields, &msg);
+
+  ******************
+  Encode all fields *
+  *******************
+
+  </details>
+
   **C implementation:** [pb_encode.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-521)
 
   Source: [pb_encode.c:517](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.c#L517) · [pb_encode.h:63](https://github.com/nanopb/nanopb/blob/93550bb52a6216a7396d0a168a42b3a88223d811/pb_encode.h#L63)
@@ -2545,6 +3160,20 @@ On success the buffer contains hexadecimal `96 01`. The high bit of the first by
   ```lm2
   document\binary\nanopb\pb_encode_ex(input_stream input_fields input_src_struct input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PB_ENCODE_DELIMITED:      Prepend the length of message as a varint.
+  Corresponds to writeDelimitedTo() in Google's
+  protobuf API.
+
+  PB_ENCODE_NULLTERMINATED: Append a null byte to the message for termination.
+  NOTE: This behaviour is not supported in most other
+  protobuf implementations, so PB_ENCODE_DELIMITED
+  is a better option for compatibility.
+
+  </details>
 
   **C implementation:** [pb_encode.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_encode.c&lang=en#line-545)
 

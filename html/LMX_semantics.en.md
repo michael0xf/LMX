@@ -55,6 +55,8 @@ The program consists of its complete LMX graph and compiled methods. The graph r
 
 The parser builds the **pure graph** according to the grammar. Compilation and execution check the selected bodies and the data they use. Other grammatically valid Structures and literals may remain in the graph, including fragments used by no call.
 
+The parser recognizes grammar-defined operators as whole **atoms**: indivisible parts of the notation. This includes compound operators such as `:=`, `**` and `<<=`. The graph builder also knows primitive types so it can store finished primitives and arrays as typed values. Different tree readers preserve the shared meaning of these designations.
+
 The program changes and serializes the graph through explicit operations. The state of an individual call is stored separately from that graph.
 
 <a id="language-levels"></a>
@@ -3072,7 +3074,9 @@ Interoperability concerns semantic bytes and outcomes, not backend object layout
 <a id="external-runtimes"></a>
 ## 16. Machine code and external runtimes
 
-A method can run in the interpreter or as prepared machine code. Check rules depend on L2/L3. C and Python interfaces additionally define the representation, transfer and lifetime of external values.
+An LMX method can run in the interpreter or as prepared machine code. Calls into another language use **gateways**: `c.*` leads to C and `py.*` to Python. The parser and graph builder retain such a name as one atom; the common parser and translator process its arguments.
+
+An external interface defines value transfer, representation and lifetime. Checks on the LMX side depend on L2/L3; the following sections describe these boundaries.
 
 <a id="c-boundary"></a>
 

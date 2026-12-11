@@ -47,6 +47,15 @@ Choose a salt and computation costs; verify a stored string representation using
   crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If *key is NULL, a apr_crypto_key_t will be created from a pool. If
+  *key is not NULL, *key must point at a previously created structure.
+  deprecated: Replaced by apr_crypto_key().
+
+  </details>
+
   **C implementation:** [apr_crypto.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-477)
 
   Source: [apr_crypto.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L316) · [apr_crypto.h:345](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L345)
@@ -1453,6 +1462,21 @@ Deriving subkeys associates the source key with a context, identifier or additio
   crypto\mbedtls\psa_key_derivation_abort(input_operation)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Aborting an operation frees all associated resources except for the \c
+  operation structure itself. Once aborted, the operation object can be reused
+  for another operation by calling psa_key_derivation_setup() again.
+
+  This function may be called at any time after the operation
+  object has been initialized as described in #psa_key_derivation_operation_t.
+
+  In particular, it is valid to call psa_key_derivation_abort() twice, or to
+  call psa_key_derivation_abort() on an operation that has not been set up.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:5726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5726)
 
   Source: [crypto.h:4082](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4082) · [crypto.h:4105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4105)
@@ -1493,6 +1517,15 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The capacity of a key derivation is the maximum number of bytes that it can
+  return. When you get *N* bytes of output from a key derivation operation,
+  this reduces its capacity by *N*.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:5796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5796)
 
   Source: [crypto.h:3317](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3317) · [crypto.h:3336](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3336)
@@ -1525,6 +1558,28 @@ Deriving subkeys associates the source key with a context, identifier or additio
   crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Which inputs are required and in what order depends on the algorithm.
+  Refer to the documentation of each key derivation or key agreement
+  algorithm for information.
+
+  This function passes direct inputs, which is usually correct for
+  non-secret inputs. To pass a secret input, which should be in a key
+  object, call psa_key_derivation_input_key() instead of this function.
+  Refer to the documentation of individual step types
+  (`PSA_KEY_DERIVATION_INPUT_xxx` values of type ::psa_key_derivation_step_t)
+  for more information.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_key_derivation_abort().
+
+  step is not compatible with the operation's algorithm, or
+  step does not allow direct inputs.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:7676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-7676)
 
   Source: [crypto.h:3377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3377) · [crypto.h:3417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3417)
@@ -1556,6 +1611,26 @@ Deriving subkeys associates the source key with a context, identifier or additio
   ```lm2
   crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Which inputs are required and in what order depends on the algorithm.
+  However, when an algorithm requires a particular order, numeric inputs
+  usually come first as they tend to be configuration parameters.
+  Refer to the documentation of each key derivation or key agreement
+  algorithm for information.
+
+  This function is used for inputs which are fixed-size non-negative
+  integers.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_key_derivation_abort().
+
+  step is not compatible with the operation's algorithm, or
+  step does not allow numeric inputs.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:7697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-7697)
 
@@ -1594,6 +1669,43 @@ Deriving subkeys associates the source key with a context, identifier or additio
   crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Which inputs are required and in what order depends on the algorithm.
+  Refer to the documentation of each key derivation or key agreement
+  algorithm for information.
+
+  This function obtains input from a key object, which is usually correct for
+  secret inputs or for non-secret personalization strings kept in the key
+  store. To pass a non-secret parameter which is not in the key store,
+  call psa_key_derivation_input_bytes() instead of this function.
+  Refer to the documentation of individual step types
+  (`PSA_KEY_DERIVATION_INPUT_xxx` values of type ::psa_key_derivation_step_t)
+  for more information.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_key_derivation_abort().
+
+  step is not compatible with the operation's algorithm, or
+  step does not allow key inputs of the given type
+  or does not allow key inputs at all.
+
+  note: Once all inputs steps are completed, the operations will allow:
+  - psa_key_derivation_output_bytes() if each input was either a direct input
+  or  a key with #PSA_KEY_USAGE_DERIVE set;
+  - psa_key_derivation_output_key() or psa_key_derivation_output_key_custom()
+  if the input for step
+  #PSA_KEY_DERIVATION_INPUT_SECRET or #PSA_KEY_DERIVATION_INPUT_PASSWORD
+  was from a key slot with #PSA_KEY_USAGE_DERIVE and each other input was
+  either a direct input or a key with #PSA_KEY_USAGE_DERIVE set;
+  - psa_key_derivation_verify_bytes() if each input was either a direct input
+  or  a key with #PSA_KEY_USAGE_VERIFY_DERIVATION set;
+  - psa_key_derivation_verify_key() under the same conditions as
+  psa_key_derivation_verify_bytes().
+
+  </details>
+
   **C implementation:** [psa_crypto.c:7705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-7705)
 
   Source: [crypto.h:3465](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3465) · [crypto.h:3528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3528)
@@ -1628,6 +1740,32 @@ Deriving subkeys associates the source key with a context, identifier or additio
   ```lm2
   crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A key agreement algorithm takes two inputs: a private key `private_key`
+  a public key `peer_key.`
+  The result of this function is passed as input to a key derivation.
+  The output of this key derivation can be extracted by reading from the
+  resulting operation to produce keys and other cryptographic material.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_key_derivation_abort().
+
+  alg (`PSA_ALG_XXX` value such that
+  #PSA_ALG_IS_KEY_AGREEMENT(`alg`) is true
+  and #PSA_ALG_IS_RAW_KEY_AGREEMENT(`alg`)
+  is false).
+  The operation must be ready for an
+  input of the type given by `step.`
+  private_key is not compatible with `alg`,
+  or `peer_key` is not valid for `alg` or not compatible with
+  private_key, or `step` does not allow an input resulting
+  from a key agreement.
+  alg is not supported or is not a key derivation algorithm.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:7855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-7855)
 
@@ -1682,6 +1820,28 @@ Deriving subkeys associates the source key with a context, identifier or additio
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function calculates output bytes from a key derivation algorithm and
+  return those bytes.
+  If you view the key derivation's output as a stream of bytes, this
+  function destructively reads the requested number of bytes from the
+  stream.
+  The operation's capacity decreases by the number of bytes read.
+
+  If this function returns an error status other than
+  #PSA_ERROR_INSUFFICIENT_DATA, the operation enters an error
+  state and must be aborted by calling psa_key_derivation_abort().
+
+  output_length bytes. Note that in this case,
+  no output is written to the output buffer.
+  The operation's capacity is set to 0, thus
+  subsequent calls to this function will not
+  succeed, even with a smaller output buffer.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-6260)
 
@@ -1738,6 +1898,113 @@ Deriving subkeys associates the source key with a context, identifier or additio
   crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function calculates output bytes from a key derivation algorithm
+  and uses those bytes to generate a key deterministically.
+  The key's location, usage policy, type and size are taken from
+  attributes.
+
+  If you view the key derivation's output as a stream of bytes, this
+  function destructively reads as many bytes as required from the
+  stream.
+  The operation's capacity decreases by the number of bytes read.
+
+  If this function returns an error status other than
+  #PSA_ERROR_INSUFFICIENT_DATA, the operation enters an error
+  state and must be aborted by calling psa_key_derivation_abort().
+
+  How much output is produced and consumed from the operation, and how
+  the key is derived, depends on the key type and on the key size
+  (denoted `bits` below):
+
+  - For key types for which the key is an arbitrary sequence of bytes
+  of a given size, this function is functionally equivalent to
+  calling #psa_key_derivation_output_bytes
+  and passing the resulting output to #psa_import_key.
+  However, this function has a security benefit:
+  if the implementation provides an isolation boundary then
+  the key material is not exposed outside the isolation boundary.
+  As a consequence, for these key types, this function always consumes
+  exactly (`bits` / 8) bytes from the operation.
+  The following key types defined in this specification follow this scheme:
+
+  - #PSA_KEY_TYPE_AES;
+  - #PSA_KEY_TYPE_ARIA;
+  - #PSA_KEY_TYPE_CAMELLIA;
+  - #PSA_KEY_TYPE_DERIVE;
+  - #PSA_KEY_TYPE_HMAC;
+  - #PSA_KEY_TYPE_PASSWORD_HASH.
+
+  - For ECC keys on a Montgomery elliptic curve
+  (#PSA_KEY_TYPE_ECC_KEY_PAIR(`curve`) where `curve` designates a
+  Montgomery curve), this function always draws a byte string whose
+  length is determined by the curve, and sets the mandatory bits
+  accordingly. That is:
+
+  - Curve25519 (#PSA_ECC_FAMILY_MONTGOMERY, 255 bits): draw a 32-byte
+  string and process it as specified in RFC 7748 §5.
+  - Curve448 (#PSA_ECC_FAMILY_MONTGOMERY, 448 bits): draw a 56-byte
+  string and process it as specified in RFC 7748 §5.
+
+  - For key types for which the key is represented by a single sequence of
+  bits bits with constraints as to which bit sequences are acceptable,
+  this function draws a byte string of length (`bits` / 8) bytes rounded
+  up to the nearest whole number of bytes. If the resulting byte string
+  is acceptable, it becomes the key, otherwise the drawn bytes are discarded.
+  This process is repeated until an acceptable byte string is drawn.
+  The byte string drawn from the operation is interpreted as specified
+  for the output produced by psa_export_key().
+  The following key types defined in this specification follow this scheme:
+
+  - #PSA_KEY_TYPE_DES.
+  Force-set the parity bits, but discard forbidden weak keys.
+  For 2-key and 3-key triple-DES, the three keys are generated
+  successively (for example, for 3-key triple-DES,
+  if the first 8 bytes specify a weak key and the next 8 bytes do not,
+  discard the first 8 bytes, use the next 8 bytes as the first key,
+  and continue reading output from the operation to derive the other
+  two keys).
+  - Finite-field Diffie-Hellman keys (#PSA_KEY_TYPE_DH_KEY_PAIR(`group`)
+  where `group` designates any Diffie-Hellman group) and
+  ECC keys on a Weierstrass elliptic curve
+  (#PSA_KEY_TYPE_ECC_KEY_PAIR(`curve`) where `curve` designates a
+  Weierstrass curve).
+  For these key types, interpret the byte string as integer
+  in big-endian order. Discard it if it is not in the range
+  [0, *N* - 2] where *N* is the boundary of the private key domain
+  (the prime *p* for Diffie-Hellman, the subprime *q* for DSA,
+  or the order of the curve's base point for ECC).
+  Add 1 to the resulting integer and use this as the private key *x*.
+  This method allows compliance to NIST standards, specifically
+  the methods titled "key-pair generation by testing candidates"
+  in NIST SP 800-56A §5.6.1.1.4 for Diffie-Hellman,
+  in FIPS 186-4 §B.1.2 for DSA, and
+  in NIST SP 800-56A §5.6.1.2.2 or
+  FIPS 186-4 §B.4.2 for elliptic curve keys.
+
+  - For other key types, including #PSA_KEY_TYPE_RSA_KEY_PAIR,
+  the way in which the operation output is consumed is
+  implementation-defined.
+
+  In all cases, the data that is read is discarded from the operation.
+  The operation's capacity is decreased by the number of bytes read.
+
+  For algorithms that take an input step #PSA_KEY_DERIVATION_INPUT_SECRET,
+  the input to that step must be provided with psa_key_derivation_input_key().
+  Future versions of this specification may include additional restrictions
+  on the derived key based on the attributes and strength of the secret key.
+
+  0 on failure.
+
+  note: This function is equivalent to calling
+  psa_key_derivation_output_key_custom()
+  with the custom production parameters #PSA_CUSTOM_KEY_PARAMETERS_INIT
+  and `custom_data_length == 0` (i.e. `custom_data` is empty).
+
+  </details>
+
   **C implementation:** [psa_crypto.c:6748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-6748)
 
   Source: [crypto.h:3648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3648) · [crypto.h:3798](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3798)
@@ -1792,6 +2059,21 @@ Deriving subkeys associates the source key with a context, identifier or additio
   ```lm2
   crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See the description of psa_key_derivation_out_key() for the operation of
+  this function with the default production parameters.
+  Mbed TLS currently does not currently support any non-default production
+  parameters.
+
+  0 on failure.
+
+  note: This function is experimental and may change in future minor
+  versions of Mbed TLS.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:6678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-6678)
 
@@ -1848,6 +2130,19 @@ Deriving subkeys associates the source key with a context, identifier or additio
   crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  0 on failure.
+
+  note:
+  This is a deprecated variant of psa_key_derivation_output_key_custom().
+  It is equivalent except that the associated variable-length data
+  is passed in `params->data` instead of a separate parameter.
+  This function will be removed in a future version of Mbed TLS.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:6734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-6734)
 
   Source: [crypto.h:3884](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3884) · [crypto.h:3952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3952)
@@ -1876,6 +2171,18 @@ Deriving subkeys associates the source key with a context, identifier or additio
   ```lm2
   crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The capacity of a key derivation operation is the maximum number of bytes
+  that the key derivation operation can return from this point onwards.
+
+  capacity is larger than the operation's current capacity.
+  In this case, the operation object remains valid and its capacity
+  remains unchanged.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:5808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-5808)
 
@@ -1909,6 +2216,47 @@ Deriving subkeys associates the source key with a context, identifier or additio
   ```lm2
   crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A key derivation algorithm takes some inputs and uses them to generate
+  a byte stream in a deterministic way.
+  This byte stream can be used to produce keys and other
+  cryptographic material.
+
+  To derive a key:
+  -# Start with an initialized object of type #psa_key_derivation_operation_t.
+  -# Call psa_key_derivation_setup() to select the algorithm.
+  -# Provide the inputs for the key derivation by calling
+  psa_key_derivation_input_bytes() or psa_key_derivation_input_key()
+  as appropriate. Which inputs are needed, in what order, and whether
+  they may be keys and if so of what type depends on the algorithm.
+  -# Optionally set the operation's maximum capacity with
+  psa_key_derivation_set_capacity(). You may do this before, in the middle
+  of or after providing inputs.
+
+  For some algorithms, this step is mandatory
+  because the output depends on the maximum capacity.
+  -# To derive a key, call psa_key_derivation_output_key() or
+  psa_key_derivation_output_key_custom(). To derive a byte string for a different purpose, call
+  psa_key_derivation_output_bytes(). Successive calls to these functions use successive output bytes
+  calculated by the key derivation algorithm.
+  -# Clean up the key derivation operation object with
+  psa_key_derivation_abort().
+
+  If this function returns an error, the key derivation operation object is
+  not changed.
+
+  If an error occurs at any step after a call to psa_key_derivation_setup(),
+  the operation will need to be reset by a call to psa_key_derivation_abort().
+
+  Implementations must reject an attempt to derive a key of size 0.
+
+  alg is not a key derivation algorithm.
+  alg is not supported or is not a key derivation algorithm.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:6950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-6950)
 
@@ -1957,6 +2305,32 @@ Deriving subkeys associates the source key with a context, identifier or additio
   crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function calculates output bytes from a key derivation algorithm and
+  compares those bytes to an expected value in constant time.
+  If you view the key derivation's output as a stream of bytes, this
+  function destructively reads the expected number of bytes from the
+  stream before comparing them.
+  The operation's capacity decreases by the number of bytes read.
+
+  This is functionally equivalent to the following code:
+  except (1) it works even if the key's policy does not allow outputting the
+  bytes, and (2) the comparison will be done in constant time.
+
+  If this function returns an error status other than
+  #PSA_ERROR_INSUFFICIENT_DATA or #PSA_ERROR_INVALID_SIGNATURE,
+  the operation enters an error state and must be aborted by calling
+  psa_key_derivation_abort().
+
+  output_length bytes. Note that in this case,
+  the operation's capacity is set to 0, thus
+  subsequent calls to this function will not
+  succeed, even with a smaller expected output.
+
+  </details>
+
   Source: [crypto.h:3960](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L3960) · [crypto.h:4013](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4013)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_5dc65b22fecd9d95).
@@ -2002,6 +2376,28 @@ Deriving subkeys associates the source key with a context, identifier or additio
   ```lm2
   crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function calculates output bytes from a key derivation algorithm and
+  compares those bytes to an expected value, provided as key of type
+  #PSA_KEY_TYPE_PASSWORD_HASH.
+  If you view the key derivation's output as a stream of bytes, this
+  function destructively reads the number of bytes corresponding to the
+  length of the expected value from the stream before comparing them.
+  The operation's capacity decreases by the number of bytes read.
+
+  This is functionally equivalent to exporting the key and calling
+  psa_key_derivation_verify_bytes() on the result, except that it
+  works even if the key cannot be exported.
+
+  If this function returns an error status other than
+  #PSA_ERROR_INSUFFICIENT_DATA or #PSA_ERROR_INVALID_SIGNATURE,
+  the operation enters an error state and must be aborted by calling
+  psa_key_derivation_abort().
+
+  </details>
 
   Source: [crypto.h:4018](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4018) · [crypto.h:4078](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4078)
 
@@ -2423,6 +2819,17 @@ Extract obtains an intermediate key; expand produces the requested output length
   crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_hkdf instead.
+
+  warning: This function should only be used if the security of it has been
+  studied and established in that particular context (eg. TLS 1.3
+  key schedule). For standard HKDF security guarantees use
+
+  </details>
+
   **C implementation:** [hkdf.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=en#line-63)
 
   Source: [hkdf.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L90) · [hkdf.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/hkdf.h#L116)
@@ -2445,6 +2852,17 @@ Extract obtains an intermediate key; expand produces the requested output length
   ```lm2
   crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  mbedtls_hkdf instead.
+
+  warning: This function should only be used if the security of it has been
+  studied and established in that particular context (eg. TLS 1.3
+  key schedule). For standard HKDF security guarantees use
+
+  </details>
 
   **C implementation:** [hkdf.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=en#line-36)
 
@@ -2822,6 +3240,13 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Check if context is ready for use
+
+  </details>
+
   **C implementation:** [ecjpake.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-142)
 
   Source: [ecjpake.c:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L139) · [ecjpake.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L133)
@@ -2861,6 +3286,15 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL, it must point to an initialized ECJPAKE context.
+
+  Free context
+
+  </details>
+
   **C implementation:** [ecjpake.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-70)
 
   Source: [ecjpake.c:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L67) · [ecjpake.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L272)
@@ -2878,6 +3312,13 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize context
+
+  </details>
 
   **C implementation:** [ecjpake.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-50)
 
@@ -2900,6 +3341,13 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read and process the first round message
+
+  </details>
+
   **C implementation:** [ecjpake.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-516)
 
   Source: [ecjpake.c:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ecjpake.c#L513) · [ecjpake.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ecjpake.h#L168)
@@ -2920,6 +3368,13 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read and process second round message (C: 7.4.2.5, S: 7.4.2.6)
+
+  </details>
 
   **C implementation:** [ecjpake.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-566)
 
@@ -2983,6 +3438,16 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   ```lm2
   crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Setup context
+
+  note: Currently the only values for hash/curve allowed by the
+  standard are #MBEDTLS_MD_SHA256/#MBEDTLS_ECP_DP_SECP256R1.
+
+  </details>
 
   **C implementation:** [ecjpake.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-93)
 
@@ -3251,6 +3716,22 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\psa_pake_abort(input_operation)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Aborting an operation frees all associated resources except for the \c
+  operation structure itself. Once aborted, the operation object can be reused
+  for another operation by calling psa_pake_setup() again.
+
+  This function may be called at any time after the operation
+  object has been initialized as described in #psa_pake_operation_t.
+
+  In particular, calling psa_pake_abort() after the operation has been
+  terminated by a call to psa_pake_abort() or psa_pake_get_implicit_key()
+  is safe and has no effect.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:9327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-9327)
 
   Source: [crypto_extra.h:2040](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L2040) · [crypto_extra.h:2064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L2064)
@@ -3389,6 +3870,18 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function overwrites any PAKE algorithm
+  previously set in `cipher_suite.`
+
+  cipher_suite becomes unspecified.
+
+  note: For #PSA_ALG_JPAKE, the only supported hash algorithm is SHA-256.
+
+  </details>
+
   **Implementation in header:** [crypto_extra.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2074)
 
   Source: [crypto_extra.h:1373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1373) · [crypto_extra.h:1387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1387)
@@ -3407,6 +3900,20 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function overwrites any hash algorithm
+  previously set in `cipher_suite.`
+
+  Refer to the documentation of individual PAKE algorithm types (`PSA_ALG_XXX`
+  values of type ::psa_algorithm_t such that #PSA_ALG_IS_PAKE(`alg`) is true)
+  for more information.
+
+  cipher_suite becomes unspecified.
+
+  </details>
+
   **Implementation in header:** [crypto_extra.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2119)
 
   Source: [crypto_extra.h:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1444) · [crypto_extra.h:1460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1460)
@@ -3424,6 +3931,17 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   ```lm2
   crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function overwrites any primitive previously set in `cipher_suite.`
+
+  note: For #PSA_ALG_JPAKE, the only supported primitive is ECC on the curve
+  secp256r1, i.e. `PSA_PAKE_PRIMITIVE(PSA_PAKE_PRIMITIVE_TYPE_ECC,
+  PSA_ECC_FAMILY_SECP_R1, 256)`.
+
+  </details>
 
   **Implementation in header:** [crypto_extra.h:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2092)
 
@@ -3468,6 +3986,37 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  At this point there is a cryptographic guarantee that only the authenticated
+  party who used the same password is able to compute the key. But there is no
+  guarantee that the peer is the party it claims to be and was able to do so.
+
+  That is, the authentication is only implicit. Since the peer is not
+  authenticated yet, no action should be taken yet that assumes that the peer
+  is who it claims to be. For example, do not access restricted files on the
+  peer's behalf until an explicit authentication has succeeded.
+
+  This function can be called after the key exchange phase of the operation
+  has completed. It imports the shared secret output of the PAKE into the
+  provided derivation operation. The input step
+  #PSA_KEY_DERIVATION_INPUT_SECRET is used when placing the shared key
+  material in the key derivation operation.
+
+  The exact sequence of calls to perform a password-authenticated key
+  exchange depends on the algorithm in use.  Refer to the documentation of
+  individual PAKE algorithm types (`PSA_ALG_XXX` values of type
+  ::psa_algorithm_t such that #PSA_ALG_IS_PAKE(`alg`) is true) for more
+  information.
+
+  When this function returns successfully, `operation` becomes inactive.
+  If this function returns an error status, both `operation`
+  and `key_derivation` operations enter an error state and must be aborted by
+  calling psa_pake_abort() and psa_key_derivation_abort() respectively.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:9278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-9278)
 
   Source: [crypto_extra.h:1979](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1979) · [crypto_extra.h:2037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L2037)
@@ -3505,6 +4054,32 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   ```lm2
   crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Depending on the algorithm being executed, you might need to call this
+  function several times or you might not need to call this at all.
+
+  The exact sequence of calls to perform a password-authenticated key
+  exchange depends on the algorithm in use.  Refer to the documentation of
+  individual PAKE algorithm types (`PSA_ALG_XXX` values of type
+  ::psa_algorithm_t such that #PSA_ALG_IS_PAKE(`alg`) is true) for more
+  information.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_pake_abort().
+
+  PSA_PAKE_STEP_XXX constants for more
+  information.
+  input_length is not compatible with the `operation`’s algorithm,
+  or the `input` is not valid for the `operation`'s algorithm,
+  cipher suite or `step.`
+  step p is not supported with the `operation`'s algorithm, or the
+  input is not supported for the `operation`'s algorithm, cipher
+  suite or `step.`
+
+  </details>
 
   **C implementation:** [psa_crypto.c:9201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-9201)
 
@@ -3563,6 +4138,32 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Depending on the algorithm being executed, you might need to call this
+  function several times or you might not need to call this at all.
+
+  The exact sequence of calls to perform a password-authenticated key
+  exchange depends on the algorithm in use.  Refer to the documentation of
+  individual PAKE algorithm types (`PSA_ALG_XXX` values of type
+  ::psa_algorithm_t such that #PSA_ALG_IS_PAKE(`alg`) is true) for more
+  information.
+
+  If this function returns an error status, the operation enters an error
+  state and must be aborted by calling psa_pake_abort().
+
+  PSA_PAKE_STEP_XXX constants for more
+  information.
+  primitive are the PAKE algorithm and primitive
+  in the operation's cipher suite, and `step` is
+  the output step.
+
+  step is not compatible with the operation's algorithm.
+  step is not supported with the operation's algorithm.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:9124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-9124)
 
   Source: [crypto_extra.h:1864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1864) · [crypto_extra.h:1919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1919)
@@ -3604,6 +4205,17 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function when the password, or a value derived from the password,
+  is already present in the key store.
+
+  password is not a valid key identifier.
+  operation's cipher suite.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8810)
 
   Source: [crypto_extra.h:1684](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1684) · [crypto_extra.h:1729](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1729)
@@ -3637,6 +4249,27 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function in addition to psa_pake_set_user() for PAKE algorithms
+  that associate a user identifier with each side of the session. For PAKE
+  algorithms that associate a single user identifier with the session, call
+  psa_pake_set_user() only.
+
+  Refer to the documentation of individual PAKE algorithm types (`PSA_ALG_XXX`
+  values of type ::psa_algorithm_t such that #PSA_ALG_IS_PAKE(`alg`) is true)
+  for more information.
+
+  peer_id is not valid for the `operation`'s algorithm and cipher
+  suite.
+
+  note: When using the built-in implementation of #PSA_ALG_JPAKE, the peer ID
+  must be `"client"` (6-byte string) or `"server"` (6-byte string).
+  Third-party drivers may or may not have this limitation.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8901)
 
   Source: [crypto_extra.h:1777](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1777) · [crypto_extra.h:1819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1819)
@@ -3669,6 +4302,20 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   crypto\mbedtls\psa_pake_set_role(input_operation input_role)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Not all PAKE algorithms need to differentiate the communicating entities.
+  It is optional to call this function for PAKEs that don't require a role
+  to be specified. For such PAKEs the application role parameter is ignored,
+  or #PSA_PAKE_ROLE_NONE can be passed as `role.`
+
+  Refer to the documentation of individual PAKE algorithm types (`PSA_ALG_XXX`
+  values of type ::psa_algorithm_t such that #PSA_ALG_IS_PAKE(`alg`) is true)
+  for more information.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8945)
 
   Source: [crypto_extra.h:1823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1823) · [crypto_extra.h:1861](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L1861)
@@ -3700,6 +4347,27 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   ```lm2
   crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function to set the user ID. For PAKE algorithms that associate a
+  user identifier with each side of the session you need to call
+  psa_pake_set_peer() as well. For PAKE algorithms that associate a single
+  user identifier with the session, call psa_pake_set_user() only.
+
+  Refer to the documentation of individual PAKE algorithm types (`PSA_ALG_XXX`
+  values of type ::psa_algorithm_t such that #PSA_ALG_IS_PAKE(`alg`) is true)
+  for more information.
+
+  user_id is not valid for the `operation`'s algorithm and cipher
+  suite.
+
+  note: When using the built-in implementation of #PSA_ALG_JPAKE, the user ID
+  must be `"client"` (6-byte string) or `"server"` (6-byte string).
+  Third-party drivers may or may not have this limitation.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:8857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8857)
 
@@ -3737,6 +4405,55 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   ```lm2
   crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The sequence of operations to set up a password-authenticated key exchange
+  is as follows:
+  -# Allocate an operation object which will be passed to all the functions
+  listed here.
+  -# Initialize the operation object with one of the methods described in the
+  documentation for #psa_pake_operation_t, e.g.
+  #PSA_PAKE_OPERATION_INIT.
+  -# Call psa_pake_setup() to specify the cipher suite.
+  -# Call `psa_pake_set_xxx`() functions on the operation to complete the
+  setup. The exact sequence of `psa_pake_set_xxx`() functions that needs
+  to be called depends on the algorithm in use.
+
+  Refer to the documentation of individual PAKE algorithm types (`PSA_ALG_XXX`
+  values of type ::psa_algorithm_t such that #PSA_ALG_IS_PAKE(`alg`) is true)
+  for more information.
+
+  A typical sequence of calls to perform a password-authenticated key
+  exchange:
+  -# Call psa_pake_output(operation, #PSA_PAKE_STEP_KEY_SHARE, ...) to get the
+  key share that needs to be sent to the peer.
+  -# Call psa_pake_input(operation, #PSA_PAKE_STEP_KEY_SHARE, ...) to provide
+  the key share that was received from the peer.
+  -# Depending on the algorithm additional calls to psa_pake_output() and
+  psa_pake_input() might be necessary.
+  -# Call psa_pake_get_implicit_key() for accessing the shared secret.
+
+  Refer to the documentation of individual PAKE algorithm types (`PSA_ALG_XXX`
+  values of type ::psa_algorithm_t such that #PSA_ALG_IS_PAKE(`alg`) is true)
+  for more information.
+
+  If an error occurs at any step after a call to psa_pake_setup(),
+  the operation will need to be reset by a call to psa_pake_abort(). The
+  application may call psa_pake_abort() at any time after the operation
+  has been initialized.
+
+  After a successful call to psa_pake_setup(), the application must
+  eventually terminate the operation. The following events terminate an
+  operation:
+  - A call to psa_pake_abort().
+  - A successful call to psa_pake_get_implicit_key().
+
+  cipher_suite is not supported or not compatible with the PAKE
+  algorithm and primitive.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:8760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8760)
 
@@ -3790,6 +4507,17 @@ These families derive key material according to the parameters of their format a
   crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Depending on the given id, this function can produce an
+  encryption/decryption key, an initialization vector or an
+  integrity key.
+
+  saltlen is 0.
+
+  </details>
+
   **C implementation:** [pkcs12.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=en#line-326)
 
   Source: [pkcs12.h:150](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L150) · [pkcs12.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L177)
@@ -3809,6 +4537,34 @@ These families derive key material according to the parameters of their format a
   ```lm2
   crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pwdlen is 0. No null terminator should be used.
+  len + 1 bytes, rounded up to the block size of
+  the block cipher identified by `pbe_params.`
+
+  note: When encrypting, #MBEDTLS_CIPHER_PADDING_PKCS7 must
+  be enabled at compile time.
+
+  deprecated: This function is deprecated and will be removed in a
+  future version of the library.
+  Please use mbedtls_pkcs12_pbe_ext() instead.
+
+  warning: When decrypting:
+  - if #MBEDTLS_CIPHER_PADDING_PKCS7 is enabled at compile
+  time, this function validates the CBC padding and returns
+  #MBEDTLS_ERR_PKCS12_PASSWORD_MISMATCH if the padding is
+  invalid. Note that this can help active adversaries
+  attempting to brute-forcing the password. Note also that
+  there is no guarantee that an invalid password will be
+  detected (the chances of a valid padding with a random
+  password are about 1/255).
+  - if #MBEDTLS_CIPHER_PADDING_PKCS7 is disabled at compile
+  time, this function does not validate the CBC padding.
+
+  </details>
 
   **C implementation:** [pkcs12.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=en#line-132)
 
@@ -3830,6 +4586,24 @@ These families derive key material according to the parameters of their format a
   crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  pwdlen is 0. No null terminator should be used.
+  len + 1 bytes, rounded up to the block size of
+  the block cipher identified by `pbe_params.`
+
+  warning: When decrypting:
+  - This function validates the CBC padding and returns
+  #MBEDTLS_ERR_PKCS12_PASSWORD_MISMATCH if the padding is
+  invalid. Note that this can help active adversaries
+  attempting to brute-forcing the password. Note also that
+  there is no guarantee that an invalid password will be
+  detected (the chances of a valid padding with a random
+  password are about 1/255).
+
+  </details>
+
   **C implementation:** [pkcs12.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=en#line-150)
 
   Source: [pkcs12.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L99) · [pkcs12.h:139](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs12.h#L139)
@@ -3849,6 +4623,33 @@ These families derive key material according to the parameters of their format a
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  datalen + 1 bytes, rounded up to the block size of
+  the block cipher identified by `pbe_params.`
+
+  note: When encrypting, #MBEDTLS_CIPHER_PADDING_PKCS7 must
+  be enabled at compile time.
+
+  deprecated: This function is deprecated and will be removed in a
+  future version of the library.
+  Please use mbedtls_pkcs5_pbes2_ext() instead.
+
+  warning: When decrypting:
+  - if #MBEDTLS_CIPHER_PADDING_PKCS7 is enabled at compile
+  time, this function validates the CBC padding and returns
+  #MBEDTLS_ERR_PKCS5_PASSWORD_MISMATCH if the padding is
+  invalid. Note that this can help active adversaries
+  attempting to brute-forcing the password. Note also that
+  there is no guarantee that an invalid password will be
+  detected (the chances of a valid padding with a random
+  password are about 1/255).
+  - if #MBEDTLS_CIPHER_PADDING_PKCS7 is disabled at compile
+  time, this function does not validate the CBC padding.
+
+  </details>
 
   **C implementation:** [pkcs5.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=en#line-113)
 
@@ -3870,6 +4671,23 @@ These families derive key material according to the parameters of their format a
   crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  datalen + 1 bytes, rounded up to the block size of
+  the block cipher identified by `pbe_params.`
+
+  warning: When decrypting:
+  - This function validates the CBC padding and returns
+  #MBEDTLS_ERR_PKCS5_PASSWORD_MISMATCH if the padding is
+  invalid. Note that this can help active adversaries
+  attempting to brute-forcing the password. Note also that
+  there is no guarantee that an invalid password will be
+  detected (the chances of a valid padding with a random
+  password are about 1/255).
+
+  </details>
+
   **C implementation:** [pkcs5.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=en#line-129)
 
   Source: [pkcs5.h:92](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L92) · [pkcs5.h:125](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/pkcs5.h#L125)
@@ -3889,6 +4707,13 @@ These families derive key material according to the parameters of their format a
   ```lm2
   crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Superseded by mbedtls_pkcs5_pbkdf2_hmac_ext().
+
+  </details>
 
   **C implementation:** [pkcs5.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=en#line-358)
 

@@ -37,6 +37,8 @@ ReadThreeBytes:
 <a id="method-capi_987d276ada44983a"></a>
 ## `SPIFFS_buffer_bytes_for_cache`
 
+Возвращает количество byte, необходимое для buffer cache, учитывая количество страниц cache.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -49,8 +51,6 @@ ReadThreeBytes:
 ```c
 u32_t SPIFFS_buffer_bytes_for_cache ( spiffs * fs , u32_t num_pages )
 ```
-
-Возвращает количество byte, необходимое для buffer cache, учитывая количество страниц cache.
 
 **Нативный результат:** `u32_t`.
 
@@ -70,6 +70,8 @@ fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
 <a id="method-capi_cbd45b4bc8c53f12"></a>
 ## `SPIFFS_buffer_bytes_for_filedescs`
 
+Возвращает количество byte, необходимое для buffer file descriptor при заданном количестве file descriptor.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -82,8 +84,6 @@ fs\spiffs\SPIFFS_buffer_bytes_for_cache(input_fs input_num_pages)
 ```c
 u32_t SPIFFS_buffer_bytes_for_filedescs ( spiffs * fs , u32_t num_descs )
 ```
-
-Возвращает количество byte, необходимое для buffer file descriptor при заданном количестве file descriptor.
 
 **Нативный результат:** `u32_t`.
 
@@ -103,6 +103,8 @@ fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
 <a id="method-capi_faad740fc7c28d8f"></a>
 ## `SPIFFS_bytes_to_ix_map_entries`
 
+Служебная function для получения количества записей spiffs_page_ix, которые должен содержать buffer карты, чтобы сопоставить заданный объем данных файла в byte. См. function SPIFFS_ix_map и SPIFFS_ix_map_entries_to_bytes.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -115,8 +117,6 @@ fs\spiffs\SPIFFS_buffer_bytes_for_filedescs(input_fs input_num_descs)
 ```c
 s32_t SPIFFS_bytes_to_ix_map_entries ( spiffs * fs , u32_t bytes )
 ```
-
-Служебная function для получения количества записей spiffs_page_ix, которые должен содержать buffer карты, чтобы сопоставить заданный объем данных файла в byte. См. function SPIFFS_ix_map и SPIFFS_ix_map_entries_to_bytes.
 
 **Результат:** необходимое количество элементов в array spiffs_page_ix, необходимое для отображения заданного количества byte в файле
 
@@ -149,6 +149,8 @@ int: fits entries > 0 && entries <= 32
 <a id="method-capi_031d6b881f475947"></a>
 ## `SPIFFS_check`
 
+Запускает проверку целостности данной файловой системы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -160,8 +162,6 @@ int: fits entries > 0 && entries <= 32
 ```c
 s32_t SPIFFS_check ( spiffs * fs )
 ```
-
-Запускает проверку целостности данной файловой системы.
 
 **Нативный результат:** `s32_t`.
 
@@ -181,6 +181,8 @@ fs\spiffs\SPIFFS_check(input_fs)
 <a id="method-capi_cbb5602700c22c54"></a>
 ## `SPIFFS_clearerr`
 
+Удаляет последнюю ошибку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -190,8 +192,6 @@ fs\spiffs\SPIFFS_check(input_fs)
 ```c
 void SPIFFS_clearerr ( spiffs * fs )
 ```
-
-Удаляет последнюю ошибку.
 
 **Нативный результат:** `void`.
 
@@ -211,6 +211,8 @@ fs\spiffs\SPIFFS_clearerr(input_fs)
 <a id="method-capi_173f1b6ea97c8787"></a>
 ## `SPIFFS_close`
 
+Закрывает дескриптор файла. Если есть ожидающие операции записи, они завершаются перед закрытием.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -223,8 +225,6 @@ fs\spiffs\SPIFFS_clearerr(input_fs)
 ```c
 s32_t SPIFFS_close ( spiffs * fs , spiffs_file fh )
 ```
-
-Закрывает дескриптор файла. Если есть ожидающие операции записи, они завершаются перед закрытием.
 
 **Нативный результат:** `s32_t`.
 
@@ -244,6 +244,8 @@ fs\spiffs\SPIFFS_close(input_fs input_fh)
 <a id="method-capi_d1d0605692f34462"></a>
 ## `SPIFFS_closedir`
 
+Закрывает stream каталога
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -255,8 +257,6 @@ fs\spiffs\SPIFFS_close(input_fs input_fh)
 ```c
 s32_t SPIFFS_closedir ( spiffs_DIR * d )
 ```
-
-Закрывает stream каталога
 
 **Нативный результат:** `s32_t`.
 
@@ -276,6 +276,8 @@ fs\spiffs\SPIFFS_closedir(input_d)
 <a id="method-capi_3b805087fd28709b"></a>
 ## `SPIFFS_creat`
 
+Создает новый файл.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -289,8 +291,6 @@ fs\spiffs\SPIFFS_closedir(input_d)
 ```c
 s32_t SPIFFS_creat ( spiffs * fs , const char * path , spiffs_mode mode )
 ```
-
-Создает новый файл.
 
 **Нативный результат:** `s32_t`.
 
@@ -310,6 +310,8 @@ fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
 <a id="method-capi_cb9acf17835425ae"></a>
 ## `SPIFFS_eof`
 
+Проверьте, достиг ли EOF.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -322,8 +324,6 @@ fs\spiffs\SPIFFS_creat(input_fs input_path input_mode)
 ```c
 s32_t SPIFFS_eof ( spiffs * fs , spiffs_file fh )
 ```
-
-Проверьте, достиг ли EOF.
 
 **Нативный результат:** `s32_t`.
 
@@ -343,6 +343,8 @@ fs\spiffs\SPIFFS_eof(input_fs input_fh)
 <a id="method-capi_064dc8b54420982e"></a>
 ## `SPIFFS_errno`
 
+Возвращает последнюю ошибку последней операции с файлом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -354,8 +356,6 @@ fs\spiffs\SPIFFS_eof(input_fs input_fh)
 ```c
 s32_t SPIFFS_errno ( spiffs * fs )
 ```
-
-Возвращает последнюю ошибку последней операции с файлом.
 
 **Нативный результат:** `s32_t`.
 
@@ -375,6 +375,8 @@ fs\spiffs\SPIFFS_errno(input_fs)
 <a id="method-capi_cbcbaa717885764c"></a>
 ## `SPIFFS_fflush`
 
+Сбрасывает все ожидающие операции записи из cache для данного файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -387,8 +389,6 @@ fs\spiffs\SPIFFS_errno(input_fs)
 ```c
 s32_t SPIFFS_fflush ( spiffs * fs , spiffs_file fh )
 ```
-
-Сбрасывает все ожидающие операции записи из cache для данного файла.
 
 **Нативный результат:** `s32_t`.
 
@@ -408,6 +408,8 @@ fs\spiffs\SPIFFS_fflush(input_fs input_fh)
 <a id="method-capi_dca7746b18558b3d"></a>
 ## `SPIFFS_format`
 
+Форматирует всю файловую систему. Все данные будут потеряны. Файловая система не должна быть смонтирована при вызове этого метода.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -420,12 +422,6 @@ fs\spiffs\SPIFFS_fflush(input_fs input_fh)
 s32_t SPIFFS_format ( spiffs * fs )
 ```
 
-Форматирует всю файловую систему. Все данные будут потеряны. Файловая система не должна быть смонтирована при вызове этого метода.
-
-NB: форматирование неудобно. Из-за обратной совместимости перед форматированием необходимо вызвать SPIFFS_mount, чтобы настроить файловую систему.
-Если SPIFFS_mount завершается успешно, перед вызовом SPIFFS_format необходимо вызвать SPIFFS_unmount.
-В случае сбоя SPIFFS_mount можно вызвать SPIFFS_format напрямую, без предварительного вызова SPIFFS_unmount.
-
 **Нативный результат:** `s32_t`.
 
 **Форма вызова [`SPIFFS_format`](../fs.lm2#L4337):**
@@ -433,6 +429,15 @@ NB: форматирование неудобно. Из-за обратной с
 ```lm2
 fs\spiffs\SPIFFS_format(input_fs)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+NB: форматирование неудобно. Из-за обратной совместимости перед форматированием необходимо вызвать SPIFFS_mount, чтобы настроить файловую систему.
+Если SPIFFS_mount завершается успешно, перед вызовом SPIFFS_format необходимо вызвать SPIFFS_unmount.
+В случае сбоя SPIFFS_mount можно вызвать SPIFFS_format напрямую, без предварительного вызова SPIFFS_unmount.
+
+</details>
 
 **Реализация C:** [spiffs_hydrogen.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-30)
 
@@ -443,6 +448,8 @@ fs\spiffs\SPIFFS_format(input_fs)
 
 <a id="method-capi_b0f084af325fcfbc"></a>
 ## `SPIFFS_fremove`
+
+Удаляет файл по дескриптору файла
 
 ### Аргументы
 
@@ -456,8 +463,6 @@ fs\spiffs\SPIFFS_format(input_fs)
 ```c
 s32_t SPIFFS_fremove ( spiffs * fs , spiffs_file fh )
 ```
-
-Удаляет файл по дескриптору файла
 
 **Нативный результат:** `s32_t`.
 
@@ -477,6 +482,8 @@ fs\spiffs\SPIFFS_fremove(input_fs input_fh)
 <a id="method-capi_5234e69ce0b9efd2"></a>
 ## `SPIFFS_fstat`
 
+Получает статус файла по дескриптору файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -490,8 +497,6 @@ fs\spiffs\SPIFFS_fremove(input_fs input_fh)
 ```c
 s32_t SPIFFS_fstat ( spiffs * fs , spiffs_file fh , spiffs_stat * s )
 ```
-
-Получает статус файла по дескриптору файла
 
 **Нативный результат:** `s32_t`.
 
@@ -511,6 +516,8 @@ fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
 <a id="method-capi_00062190d14f2844"></a>
 ## `SPIFFS_ftruncate`
 
+Усекает файл до заданного размера
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -524,8 +531,6 @@ fs\spiffs\SPIFFS_fstat(input_fs input_fh input_s)
 ```c
 s32_t SPIFFS_ftruncate ( spiffs * fs , spiffs_file fh , u32_t new_size )
 ```
-
-Усекает файл до заданного размера
 
 **Результат:** 0 в случае успеха, в противном случае — error code.
 
@@ -545,6 +550,8 @@ fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
 <a id="method-capi_460b0907e5239997"></a>
 ## `SPIFFS_fupdate_meta`
 
+Обновляет метаданные файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -558,8 +565,6 @@ fs\spiffs\SPIFFS_ftruncate(input_fs input_fh input_new_size)
 ```c
 s32_t SPIFFS_fupdate_meta ( spiffs * fs , spiffs_file fh , const void * meta )
 ```
-
-Обновляет метаданные файла
 
 **Нативный результат:** `s32_t`.
 
@@ -579,6 +584,8 @@ fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
 <a id="method-capi_0174057ca7a93fa8"></a>
 ## `SPIFFS_gc`
 
+Попытается освободить место для заданного количества byte в файловой системе путем перемещения страниц и стирания блоков. Если это физически невозможно, err_no будет установлен на SPIFFS_ERR_FULL. Если такое количество (или больше) свободного места уже есть, SPIFFS_gc автоматически вернется. Рекомендуется вызвать SPIFFS_info перед вызовом этого method, чтобы определить, какое количество byte нужно передать.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -592,12 +599,6 @@ fs\spiffs\SPIFFS_fupdate_meta(input_fs input_fh input_meta)
 s32_t SPIFFS_gc ( spiffs * fs , u32_t size )
 ```
 
-Попытается освободить место для заданного количества byte в файловой системе путем перемещения страниц и стирания блоков. Если это физически невозможно, err_no будет установлен на SPIFFS_ERR_FULL. Если такое количество (или больше) свободного места уже есть, SPIFFS_gc автоматически вернется. Рекомендуется вызвать SPIFFS_info перед вызовом этого method, чтобы определить, какое количество byte нужно передать.
-
-NB: garbage collector вызывается автоматически, когда spiffs требуются свободные страницы. Целью этой function является предоставление возможности выполнять фоновую уборку, когда пользователь знает, что система простаивает.
-
-Используйте с осторожностью.
-
 **Нативный результат:** `s32_t`.
 
 **Форма вызова [`SPIFFS_gc`](../fs.lm2#L4314):**
@@ -605,6 +606,15 @@ NB: garbage collector вызывается автоматически, когд�
 ```lm2
 fs\spiffs\SPIFFS_gc(input_fs input_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+NB: garbage collector вызывается автоматически, когда spiffs требуются свободные страницы. Целью этой function является предоставление возможности выполнять фоновую уборку, когда пользователь знает, что система простаивает.
+
+Используйте с осторожностью.
+
+</details>
 
 **Реализация C:** [spiffs_hydrogen.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1219)
 
@@ -615,6 +625,8 @@ fs\spiffs\SPIFFS_gc(input_fs input_size)
 
 <a id="method-capi_5c1f460d045df2e3"></a>
 ## `SPIFFS_gc_quick`
+
+Пытается найти блок, в котором удалено большинство или все страницы, и стереть этот блок, если он найден. Не заботится о выравнивании износа. Не перемещает страницы. Если parameter max_free_pages установлен на 0, будут выбраны только блоки только с удаленными страницами.
 
 ### Аргументы
 
@@ -629,7 +641,16 @@ fs\spiffs\SPIFFS_gc(input_fs input_size)
 s32_t SPIFFS_gc_quick ( spiffs * fs , u16_t max_free_pages )
 ```
 
-Пытается найти блок, в котором удалено большинство или все страницы, и стереть этот блок, если он найден. Не заботится о выравнивании износа. Не перемещает страницы. Если parameter max_free_pages установлен на 0, будут выбраны только блоки только с удаленными страницами.
+**Нативный результат:** `s32_t`.
+
+**Форма вызова [`SPIFFS_gc_quick`](../fs.lm2#L4245):**
+
+```lm2
+fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 NB: garbage collector вызывается автоматически, когда spiffs требуются свободные страницы. Целью этой function является предоставление возможности выполнять фоновую уборку, когда пользователь знает, что система простаивает.
 
@@ -639,13 +660,7 @@ NB: garbage collector вызывается автоматически, когд�
 
 Для err_no будет установлено значение SPIFFS_OK, если блок был найден и удален, SPIFFS_ERR_NO_DELETED_BLOCK, если соответствующий блок не найден или другая ошибка.
 
-**Нативный результат:** `s32_t`.
-
-**Форма вызова [`SPIFFS_gc_quick`](../fs.lm2#L4245):**
-
-```lm2
-fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
-```
+</details>
 
 **Реализация C:** [spiffs_hydrogen.c:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1199)
 
@@ -656,6 +671,8 @@ fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
 
 <a id="method-capi_2736da3112d6b159"></a>
 ## `SPIFFS_info`
+
+Возвращает общее количество доступных byte и количество использованных byte. Это приблизительная оценка, которая зависит от того, много ли файлов с небольшим количеством данных или мало файлов с большим количеством данных. NB: Если использованное количество byte превышает общее количество byte, должен запуститься SPIFFS_check. Это указывает на потерю мощности в разгар событий. В худшем случае (повторяющиеся сбои питания при исправлении или сборке мусора) вам, возможно, придется удалить некоторые файлы.
 
 ### Аргументы
 
@@ -670,8 +687,6 @@ fs\spiffs\SPIFFS_gc_quick(input_fs input_max_free_pages)
 ```c
 s32_t SPIFFS_info ( spiffs * fs , u32_t * total , u32_t * used )
 ```
-
-Возвращает общее количество доступных byte и количество использованных byte. Это приблизительная оценка, которая зависит от того, много ли файлов с небольшим количеством данных или мало файлов с большим количеством данных. NB: Если использованное количество byte превышает общее количество byte, должен запуститься SPIFFS_check. Это указывает на потерю мощности в разгар событий. В худшем случае (повторяющиеся сбои питания при исправлении или сборке мусора) вам, возможно, придется удалить некоторые файлы.
 
 **Нативный результат:** `s32_t`.
 
@@ -691,6 +706,8 @@ fs\spiffs\SPIFFS_info(input_fs input_total input_used)
 <a id="method-capi_e299f66c1cbf6e30"></a>
 ## `SPIFFS_ix_map`
 
+Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -708,8 +725,6 @@ fs\spiffs\SPIFFS_info(input_fs input_total input_used)
 s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t offset , u32_t len , spiffs_page_ix * map_buf )
 ```
 
-Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array. Можно сопоставить весь файл или только его части. Карта index будет охватывать содержимое файла от offset argument до argument (offset+длина) включительно. Допустимо отображать более длинный диапазон, чем текущий размер файла. Карта будет заполняться по мере роста файла. При сборке мусора и перемещении страниц данных файла array карт будет автоматически обновляться. Не изменяйте array карты, поскольку он содержит ссылки на страницы данных. Изменение его извне приведет к повреждению любых будущих показаний с использованием этого file descriptor. Карта больше не будет использоваться, когда file descriptor закрыт или файл не сопоставлен. Это может быть полезно для получения более быстрого и более детерминированного времени при чтении больших файлов или при поиске и чтении большого количества файлов в файле.
-
 **Нативный результат:** `s32_t`.
 
 **Форма вызова [`SPIFFS_ix_map`](../fs.lm2#L4144):**
@@ -717,6 +732,19 @@ s32_t SPIFFS_ix_map ( spiffs * fs , spiffs_file fh , spiffs_ix_map * map , u32_t
 ```lm2
 fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input_map_buf)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сопоставляет поиск index первого уровня с заданной картой memory. Это ускорит чтение больших файлов, поскольку карта memory будет использоваться для поиска страниц данных, а не для поиска index на физическом носителе. При сопоставлении обнаруживаются все затронутые index и информация копируется в array.
+
+Можно сопоставить весь файл или только его части. Карта index будет охватывать содержимое файла от offset argument до argument (offset+длина) включительно. Допустимо отображать более длинный диапазон, чем текущий размер файла.
+
+Карта будет заполняться по мере роста файла. При сборке мусора и перемещении страниц данных файла array карт будет автоматически обновляться. Не изменяйте array карты, поскольку он содержит ссылки на страницы данных.
+
+Изменение его извне приведет к повреждению любых будущих показаний с использованием этого file descriptor. Карта больше не будет использоваться, когда file descriptor закрыт или файл не сопоставлен. Это может быть полезно для получения более быстрого и более детерминированного времени при чтении больших файлов или при поиске и чтении большого количества файлов в файле.
+
+</details>
 
 **Реализация C:** [spiffs_hydrogen.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1296)
 
@@ -727,6 +755,8 @@ fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input
 
 <a id="method-capi_fd36db41e0b707f7"></a>
 ## `SPIFFS_ix_map_entries_to_bytes`
+
+Служебная function для количества byte данных файла, которые могут быть сопоставлены при сопоставлении файла с buffer, имеющим заданное количество записей spiffs_page_ix. См. function SPIFFS_ix_map и SPIFFS_bytes_to_ix_map_entries.
 
 ### Аргументы
 
@@ -740,8 +770,6 @@ fs\spiffs\SPIFFS_ix_map(input_fs input_fh input_map input_offset input_len input
 ```c
 s32_t SPIFFS_ix_map_entries_to_bytes ( spiffs * fs , u32_t map_page_ix_entries )
 ```
-
-Служебная function для количества byte данных файла, которые могут быть сопоставлены при сопоставлении файла с buffer, имеющим заданное количество записей spiffs_page_ix. См. function SPIFFS_ix_map и SPIFFS_bytes_to_ix_map_entries.
 
 **Результат:** количество данных файла в byte, которые могут быть сопоставлены с учетом buffer карты, имеющего заданное количество записей spiffs_page_ix
 
@@ -761,6 +789,8 @@ fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
 <a id="method-capi_9164d3b0c2a61b3a"></a>
 ## `SPIFFS_ix_remap`
 
+Перемещает offset для карты index, заданной в function SPIFFS_ix_map. Части или весь buffer карты будут перезаселены.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -774,8 +804,6 @@ fs\spiffs\SPIFFS_ix_map_entries_to_bytes(input_fs input_map_page_ix_entries)
 ```c
 s32_t SPIFFS_ix_remap ( spiffs * fs , spiffs_file fh , u32_t offs )
 ```
-
-Перемещает offset для карты index, заданной в function SPIFFS_ix_map. Части или весь buffer карты будут перезаселены.
 
 **Нативный результат:** `s32_t`.
 
@@ -795,6 +823,8 @@ fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
 <a id="method-capi_0a84ba82c555a96d"></a>
 ## `SPIFFS_ix_unmap`
 
+Отменяет поиск по index из этого дескриптора файла. Все последующие чтения будут проходить как обычно, требуя чтения index первого уровня с физического носителя. Карта и buffer карты, заданные в function SPIFFS_ix_map, больше не будут ссылаться на spiffs. Нет строгой необходимости отменять сопоставление файла перед его закрытием, поскольку закрытие файла автоматически отменяет сопоставление.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -807,8 +837,6 @@ fs\spiffs\SPIFFS_ix_remap(input_fs input_fh input_offs)
 ```c
 s32_t SPIFFS_ix_unmap ( spiffs * fs , spiffs_file fh )
 ```
-
-Отменяет поиск по index из этого дескриптора файла. Все последующие чтения будут проходить как обычно, требуя чтения index первого уровня с физического носителя. Карта и buffer карты, заданные в function SPIFFS_ix_map, больше не будут ссылаться на spiffs. Нет строгой необходимости отменять сопоставление файла перед его закрытием, поскольку закрытие файла автоматически отменяет сопоставление.
 
 **Нативный результат:** `s32_t`.
 
@@ -828,6 +856,8 @@ fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
 <a id="method-capi_5cc8653fdc3557d3"></a>
 ## `SPIFFS_lseek`
 
+Перемещает offset файла чтения/записи. Результирующее offset возвращается или отрицательное в случае ошибки. Таким образом, lseek(fs, fd, 0, SPIFFS_SEEK_CUR)  вернет текущее offset.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -842,8 +872,6 @@ fs\spiffs\SPIFFS_ix_unmap(input_fs input_fh)
 ```c
 s32_t SPIFFS_lseek ( spiffs * fs , spiffs_file fh , s32_t offs , int whence )
 ```
-
-Перемещает offset файла чтения/записи. Результирующее offset возвращается или отрицательное в случае ошибки. Таким образом, lseek(fs, fd, 0, SPIFFS_SEEK_CUR)  вернет текущее offset.
 
 **Нативный результат:** `s32_t`.
 
@@ -862,6 +890,8 @@ fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
 
 <a id="method-capi_ba9e4ef8efb9bb83"></a>
 ## `SPIFFS_mount`
+
+Инициализирует динамические parameter файловой системы и монтирует файловую систему. Если SPIFFS_USE_MAGIC включен, монтирование может завершиться неудачно с SPIFFS_ERR_NOT_A_FS, если флэш-память не содержит распознаваемой файловой системы. В этом случае перед перемонтированием необходимо вызвать SPIFFS_format.
 
 ### Аргументы
 
@@ -882,8 +912,6 @@ fs\spiffs\SPIFFS_lseek(input_fs input_fh input_offs input_whence)
 s32_t SPIFFS_mount ( spiffs * fs , spiffs_config * config , u8_t * work , u8_t * fd_space , u32_t fd_space_size , void * cache , u32_t cache_size , spiffs_check_callback check_cb_f )
 ```
 
-Инициализирует динамические parameter файловой системы и монтирует файловую систему. Если SPIFFS_USE_MAGIC включен, монтирование может завершиться неудачно с SPIFFS_ERR_NOT_A_FS, если флэш-память не содержит распознаваемой файловой системы. В этом случае перед перемонтированием необходимо вызвать SPIFFS_format.
-
 **Нативный результат:** `s32_t`.
 
 **Форма вызова [`SPIFFS_mount`](../fs.lm2#L3970):**
@@ -902,6 +930,8 @@ fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_
 <a id="method-capi_9f858b4a3277e95d"></a>
 ## `SPIFFS_mounted`
 
+Возвращает ненулевое значение, если spiffs смонтирован, или ноль, если он не смонтирован.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -913,8 +943,6 @@ fs\spiffs\SPIFFS_mount(input_fs input_config input_work input_fd_space input_fd_
 ```c
 u8_t SPIFFS_mounted ( spiffs * fs )
 ```
-
-Возвращает ненулевое значение, если spiffs смонтирован, или ноль, если он не смонтирован.
 
 **Нативный результат:** `u8_t`.
 
@@ -934,6 +962,8 @@ fs\spiffs\SPIFFS_mounted(input_fs)
 <a id="method-capi_7828c9983e54fee1"></a>
 ## `SPIFFS_open`
 
+Открывает/создает файл.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -948,8 +978,6 @@ fs\spiffs\SPIFFS_mounted(input_fs)
 ```c
 spiffs_file SPIFFS_open ( spiffs * fs , const char * path , spiffs_flags flags , spiffs_mode mode )
 ```
-
-Открывает/создает файл.
 
 **Нативный результат:** `spiffs_file`.
 
@@ -969,6 +997,8 @@ fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
 <a id="method-capi_e73c615f884b2035"></a>
 ## `SPIFFS_open_by_dirent`
 
+Открывает файл по указанной записи каталога. В целях оптимизации при обходе файловой системы с помощью SPIFFS_readdir обычному SPIFFS_open потребуется снова пройти через файловую систему, чтобы найти файл, в то время как SPIFFS_open_by_dirent уже знает, где находится файл.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -983,8 +1013,6 @@ fs\spiffs\SPIFFS_open(input_fs input_path input_flags input_mode)
 ```c
 spiffs_file SPIFFS_open_by_dirent ( spiffs * fs , struct spiffs_dirent * e , spiffs_flags flags , spiffs_mode mode )
 ```
-
-Открывает файл по указанной записи каталога. В целях оптимизации при обходе файловой системы с помощью SPIFFS_readdir обычному SPIFFS_open потребуется снова пройти через файловую систему, чтобы найти файл, в то время как SPIFFS_open_by_dirent уже знает, где находится файл.
 
 **Нативный результат:** `spiffs_file`.
 
@@ -1004,6 +1032,8 @@ fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
 <a id="method-capi_6b5a3d4c7e487728"></a>
 ## `SPIFFS_open_by_page`
 
+Открывает файл по заданному index страницы. В целях оптимизации файл открывается путем прямого указания index страницы во флэш-памяти spi. Если index страницы не указывает на заголовок файла, возвращается SPIFFS_ERR_NOT_A_FILE.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1018,8 +1048,6 @@ fs\spiffs\SPIFFS_open_by_dirent(input_fs input_e input_flags input_mode)
 ```c
 spiffs_file SPIFFS_open_by_page ( spiffs * fs , spiffs_page_ix page_ix , spiffs_flags flags , spiffs_mode mode )
 ```
-
-Открывает файл по заданному index страницы. В целях оптимизации файл открывается путем прямого указания index страницы во флэш-памяти spi. Если index страницы не указывает на заголовок файла, возвращается SPIFFS_ERR_NOT_A_FILE.
 
 **Нативный результат:** `spiffs_file`.
 
@@ -1039,6 +1067,8 @@ fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
 <a id="method-capi_9455808d5c3552c4"></a>
 ## `SPIFFS_opendir`
 
+Открывает stream каталога, соответствующий данному имени. stream располагается в первой записи каталога. В водородных сборках argument имени игнорируется, поскольку водородные сборки всегда соответствуют плоской файловой structure — без каталогов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1052,8 +1082,6 @@ fs\spiffs\SPIFFS_open_by_page(input_fs input_page_ix input_flags input_mode)
 ```c
 spiffs_DIR * SPIFFS_opendir ( spiffs * fs , const char * name , spiffs_DIR * d )
 ```
-
-Открывает stream каталога, соответствующий данному имени. stream располагается в первой записи каталога. В водородных сборках argument имени игнорируется, поскольку водородные сборки всегда соответствуют плоской файловой structure — без каталогов.
 
 **Нативный результат:** `spiffs_DIR *`.
 
@@ -1073,6 +1101,8 @@ fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
 <a id="method-capi_d2d4d784d9a22385"></a>
 ## `SPIFFS_probe_fs`
 
+Специальная function. Это принимает структуру конфигурации spiffs и возвращает количество блоков, в которых была отформатирована эта файловая система. Эта function полагается на то, что в данной структуре конфигурации правильно установлена следующая информация:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1085,7 +1115,16 @@ fs\spiffs\SPIFFS_opendir(input_fs input_name input_d)
 s32_t SPIFFS_probe_fs ( spiffs_config * config )
 ```
 
-Специальная function. Это принимает структуру конфигурации spiffs и возвращает количество блоков, в которых была отформатирована эта файловая система. Эта function полагается на то, что в данной структуре конфигурации правильно установлена следующая информация:
+**Нативный результат:** `s32_t`.
+
+**Форма вызова [`SPIFFS_probe_fs`](../fs.lm2#L4391):**
+
+```lm2
+fs\spiffs\SPIFFS_probe_fs(input_config)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 phys_addr, log_page_size,  и log_block_size.
 
@@ -1099,13 +1138,7 @@ phys_addr, log_page_size,  и log_block_size.
 
 Примечание: эта function не защищена макросами SPIFFS_LOCK и SPIFFS_UNLOCK. Он возвращает error code напрямую, а не так, как читает SPIFFS_errno.
 
-**Нативный результат:** `s32_t`.
-
-**Форма вызова [`SPIFFS_probe_fs`](../fs.lm2#L4391):**
-
-```lm2
-fs\spiffs\SPIFFS_probe_fs(input_config)
-```
+</details>
 
 **Реализация C:** [spiffs_hydrogen.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-63)
 
@@ -1116,6 +1149,8 @@ fs\spiffs\SPIFFS_probe_fs(input_config)
 
 <a id="method-capi_5066c634cb8c45e1"></a>
 ## `SPIFFS_read`
+
+Читает из заданного дескриптора файла.
 
 ### Аргументы
 
@@ -1131,8 +1166,6 @@ fs\spiffs\SPIFFS_probe_fs(input_config)
 ```c
 s32_t SPIFFS_read ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 ```
-
-Читает из заданного дескриптора файла.
 
 **Результат:** количество прочитанных byte или -1 в случае ошибки
 
@@ -1152,6 +1185,8 @@ fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
 <a id="method-capi_b4ad350957b1335f"></a>
 ## `SPIFFS_readdir`
 
+Считывает каталог в заданную структуру spifs_dirent.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1164,8 +1199,6 @@ fs\spiffs\SPIFFS_read(input_fs input_fh input_buf input_len)
 ```c
 struct spiffs_dirent * SPIFFS_readdir ( spiffs_DIR * d , struct spiffs_dirent * e )
 ```
-
-Считывает каталог в заданную структуру spifs_dirent.
 
 **Результат:** null, если ошибка или конец stream, иначе возвращается указанный адрес
 
@@ -1185,6 +1218,8 @@ fs\spiffs\SPIFFS_readdir(input_d input_e)
 <a id="method-capi_d73c4f68368b6d7d"></a>
 ## `SPIFFS_remove`
 
+Удаляет файл по пути
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1197,8 +1232,6 @@ fs\spiffs\SPIFFS_readdir(input_d input_e)
 ```c
 s32_t SPIFFS_remove ( spiffs * fs , const char * path )
 ```
-
-Удаляет файл по пути
 
 **Нативный результат:** `s32_t`.
 
@@ -1218,6 +1251,8 @@ fs\spiffs\SPIFFS_remove(input_fs input_path)
 <a id="method-capi_4fdf5f03beb3949b"></a>
 ## `SPIFFS_rename`
 
+Переименовывает файл
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1231,8 +1266,6 @@ fs\spiffs\SPIFFS_remove(input_fs input_path)
 ```c
 s32_t SPIFFS_rename ( spiffs * fs , const char * old , const char * newPath )
 ```
-
-Переименовывает файл
 
 **Нативный результат:** `s32_t`.
 
@@ -1252,6 +1285,8 @@ fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
 <a id="method-capi_f1174040a3d05cbb"></a>
 ## `SPIFFS_set_file_callback_func`
 
+Регистрирует callback, которая отслеживает операции с заголовками файлов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1265,8 +1300,6 @@ fs\spiffs\SPIFFS_rename(input_fs input_old input_newPath)
 s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func )
 ```
 
-Регистрирует callback, которая отслеживает операции с заголовками файлов. Обратите внимание, что этот callback вызывается из внутренних механизмов spiffs. Любые операции с фактической файловой системой, из которой выполняется callback в этом callback, наверняка все испортят - не делайте этого. Это можно использовать для отслеживания местонахождения файлов и их перемещения во время garbage collection, что, в свою очередь, можно использовать для построения таблиц местоположений в оперативной памяти. При использовании совместно с SPIFFS_open_by_page это может повысить производительность при открытии большого количества файлов. Должен быть вызван после монтирования.
-
 **Нативный результат:** `s32_t`.
 
 **Форма вызова [`SPIFFS_set_file_callback_func`](../fs.lm2#L4076):**
@@ -1274,6 +1307,13 @@ s32_t SPIFFS_set_file_callback_func ( spiffs * fs , spiffs_file_callback cb_func
 ```lm2
 fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Регистрирует callback, которая отслеживает операции с заголовками файлов. Обратите внимание, что этот callback вызывается из внутренних механизмов spiffs. Любые операции с фактической файловой системой, из которой выполняется callback в этом callback, наверняка все испортят - не делайте этого. Это можно использовать для отслеживания местонахождения файлов и их перемещения во время garbage collection, что, в свою очередь, можно использовать для построения таблиц местоположений в оперативной памяти. При использовании совместно с SPIFFS_open_by_page это может повысить производительность при открытии большого количества файлов. Должен быть вызван после монтирования.
+
+</details>
 
 **Реализация C:** [spiffs_hydrogen.c:1286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fspiffs%2Fsrc%2Fspiffs_hydrogen.c&lang=ru#line-1286)
 
@@ -1284,6 +1324,8 @@ fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
 
 <a id="method-capi_3e398e7ee15d5ca2"></a>
 ## `SPIFFS_stat`
+
+Получает статус файла по пути
 
 ### Аргументы
 
@@ -1298,8 +1340,6 @@ fs\spiffs\SPIFFS_set_file_callback_func(input_fs input_cb_func)
 ```c
 s32_t SPIFFS_stat ( spiffs * fs , const char * path , spiffs_stat * s )
 ```
-
-Получает статус файла по пути
 
 **Нативный результат:** `s32_t`.
 
@@ -1319,6 +1359,8 @@ fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
 <a id="method-capi_fd1061728c57b3a0"></a>
 ## `SPIFFS_tell`
 
+Получить позицию в файле.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1331,8 +1373,6 @@ fs\spiffs\SPIFFS_stat(input_fs input_path input_s)
 ```c
 s32_t SPIFFS_tell ( spiffs * fs , spiffs_file fh )
 ```
-
-Получить позицию в файле.
 
 **Нативный результат:** `s32_t`.
 
@@ -1352,6 +1392,8 @@ fs\spiffs\SPIFFS_tell(input_fs input_fh)
 <a id="method-capi_bc3e2686f725ce0d"></a>
 ## `SPIFFS_unmount`
 
+Размонтирует файловую систему. Все file handle будут очищены от всех кэшированных записей и закрыты.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1361,8 +1403,6 @@ fs\spiffs\SPIFFS_tell(input_fs input_fh)
 ```c
 void SPIFFS_unmount ( spiffs * fs )
 ```
-
-Размонтирует файловую систему. Все file handle будут очищены от всех кэшированных записей и закрыты.
 
 **Нативный результат:** `void`.
 
@@ -1382,6 +1422,8 @@ fs\spiffs\SPIFFS_unmount(input_fs)
 <a id="method-capi_ecabda1cb65f9601"></a>
 ## `SPIFFS_update_meta`
 
+Обновляет метаданные файла
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1395,8 +1437,6 @@ fs\spiffs\SPIFFS_unmount(input_fs)
 ```c
 s32_t SPIFFS_update_meta ( spiffs * fs , const char * name , const void * meta )
 ```
-
-Обновляет метаданные файла
 
 **Нативный результат:** `s32_t`.
 
@@ -1416,6 +1456,8 @@ fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
 <a id="method-capi_9c3719bb0e0fe071"></a>
 ## `SPIFFS_vis`
 
+Распечатывает визуализацию файловой системы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1427,8 +1469,6 @@ fs\spiffs\SPIFFS_update_meta(input_fs input_name input_meta)
 ```c
 s32_t SPIFFS_vis ( spiffs * fs )
 ```
-
-Распечатывает визуализацию файловой системы.
 
 **Нативный результат:** `s32_t`.
 
@@ -1448,6 +1488,8 @@ fs\spiffs\SPIFFS_vis(input_fs)
 <a id="method-capi_9d3ee9e9dc17d877"></a>
 ## `SPIFFS_write`
 
+Записывает в заданный дескриптор файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1462,8 +1504,6 @@ fs\spiffs\SPIFFS_vis(input_fs)
 ```c
 s32_t SPIFFS_write ( spiffs * fs , spiffs_file fh , void * buf , s32_t len )
 ```
-
-Записывает в заданный дескриптор файла.
 
 **Результат:** количество записанных byte или -1 в случае ошибки
 

@@ -460,6 +460,13 @@
   audio\dsp\liquid_dsp\bsequence_create(input_num_bits)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте двоичную последовательность определенной длины
+
+  </details>
+
   **Реализация C:** [bsequence.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-46)
 
   Источник: [bsequence.c:45](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L45) · [liquid.h:10577](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10577)
@@ -477,6 +484,15 @@
   ```lm2
   audio\dsp\liquid_dsp\bsequence_create_ccodes(input__a input__b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  инициализировать две последовательности дополнительными кодами.  последовательности должны иметь длину не менее 8 и степень 2 (например, 8, 16, 32, 64,...)
+
+  инициализировать две последовательности дополняющими кодами. Последовательности должны иметь длину не менее 8 и степень 2 (например, 8, 16, 32, 64,...))
+
+  </details>
 
   **Реализация C:** [bsequence.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-293)
 
@@ -526,6 +542,13 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вернуть количество единиц в последовательности
+
+  </details>
+
   **Реализация C:** [bsequence.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-269)
 
   Источник: [bsequence.c:268](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L268) · [liquid.h:10612](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10612)
@@ -543,6 +566,13 @@
   ```lm2
   audio\dsp\liquid_dsp\bsequence_index(input__bs input__i)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вернуть i-й bit последовательности
+
+  </details>
 
   **Реализация C:** [bsequence.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-275)
 
@@ -579,6 +609,13 @@
   ```lm2
   audio\dsp\liquid_dsp\bsequence_init_msequence(input__bs input__ms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  инициализировать object bsequence для object msequence
+
+  </details>
 
   **Реализация C:** [msequence.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-201)
 
@@ -634,6 +671,13 @@
   audio\dsp\liquid_dsp\bsequence_push(input__bs input__bit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вставить bit справа
+
+  </details>
+
   **Реализация C:** [bsequence.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fbsequence.c&lang=ru#line-147)
 
   Источник: [bsequence.c:146](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/bsequence.c#L146) · [liquid.h:10593](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10593)
@@ -669,6 +713,13 @@
   ```lm2
   audio\dsp\liquid_dsp\msequence_advance(input__ms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  продвижение mпоследовательности в сдвиговом регистре, возврат выходного bit
+
+  </details>
 
   **Реализация C:** [msequence.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-163)
 
@@ -706,6 +757,13 @@
   audio\dsp\liquid_dsp\msequence_create(input__m input__g input__a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создайте object последовательности максимальной длины (m-последовательность) с длиной внутреннего сдвигового регистра _m bit.
+
+  </details>
+
   **Реализация C:** [msequence.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-51)
 
   Источник: [msequence.c:46](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L46) · [liquid.h:10664](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10664)
@@ -723,6 +781,13 @@
   ```lm2
   audio\dsp\liquid_dsp\msequence_create_default(input__m)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создает последовательность максимальной длины по умолчанию
+
+  </details>
 
   **Реализация C:** [msequence.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-105)
 
@@ -760,6 +825,13 @@
   audio\dsp\liquid_dsp\msequence_destroy(input__m)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object msequence, освободив всю внутреннюю memory
+
+  </details>
+
   **Реализация C:** [msequence.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-148)
 
   Источник: [msequence.c:147](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L147) · [liquid.h:10682](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10682)
@@ -777,6 +849,13 @@
   ```lm2
   audio\dsp\liquid_dsp\msequence_generate_symbol(input__ms input__bps)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  генерировать псевдослучайный символ из сдвигового регистра
+
+  </details>
 
   **Реализация C:** [msequence.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-179)
 
@@ -796,6 +875,13 @@
   audio\dsp\liquid_dsp\msequence_genpoly_period(input__g)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  измерить период генераторного полинома
+
+  </details>
+
   **Реализация C:** [msequence.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-268)
 
   Источник: [msequence.c:267](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L267) · [liquid.h:10726](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10726)
@@ -813,6 +899,13 @@
   ```lm2
   audio\dsp\liquid_dsp\msequence_get_genpoly(input__ms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить полином генератора, g
+
+  </details>
 
   **Реализация C:** [msequence.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-226)
 
@@ -832,6 +925,13 @@
   audio\dsp\liquid_dsp\msequence_get_genpoly_length(input__ms)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить длину образующего полинома, г (м)
+
+  </details>
+
   **Реализация C:** [msequence.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-214)
 
   Источник: [msequence.c:213](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L213) · [liquid.h:10707](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10707)
@@ -849,6 +949,13 @@
   ```lm2
   audio\dsp\liquid_dsp\msequence_get_length(input__ms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить длину последовательности
+
+  </details>
 
   **Реализация C:** [msequence.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-220)
 
@@ -868,6 +975,13 @@
   audio\dsp\liquid_dsp\msequence_get_state(input__ms)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить внутреннее состояние последовательности
+
+  </details>
+
   **Реализация C:** [msequence.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-232)
 
   Источник: [msequence.c:231](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L231) · [liquid.h:10716](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10716)
@@ -885,6 +999,13 @@
   ```lm2
   audio\dsp\liquid_dsp\msequence_measure_period(input__ms)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  измерьте период сдвигового регистра (должен быть 2^m-1 с правильным полиномом генератора)
+
+  </details>
 
   **Реализация C:** [msequence.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-249)
 
@@ -904,6 +1025,13 @@
   audio\dsp\liquid_dsp\msequence_print(input__m)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выводит внутреннее состояние последовательности на экран
+
+  </details>
+
   **Реализация C:** [msequence.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-155)
 
   Источник: [msequence.c:154](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L154) · [liquid.h:10685](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10685)
@@ -922,6 +1050,13 @@
   audio\dsp\liquid_dsp\msequence_reset(input__ms)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сбросить сдвиговый регистр msequence в исходное состояние, обычно '1'
+
+  </details>
+
   **Реализация C:** [msequence.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-192)
 
   Источник: [msequence.c:191](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/sequence/src/msequence.c#L191) · [liquid.h:10698](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10698)
@@ -939,6 +1074,13 @@
   ```lm2
   audio\dsp\liquid_dsp\msequence_set_state(input__ms input__a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  установить внутреннее состояние последовательности
+
+  </details>
 
   **Реализация C:** [msequence.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fsequence%2Fsrc%2Fmsequence.c&lang=ru#line-238)
 
@@ -1064,6 +1206,13 @@
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возвращает бета-коэффициент окна Кайзера, давая целевое затухание в полосе задерживания фильтра (_as) [Vaidyanathan:1993]
+
+  </details>
+
   **Реализация C:** [firdes.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffirdes.c&lang=ru#line-248)
 
   Источник: [firdes.c:245](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/filter/src/firdes.c#L245) · [liquid.h:2646](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L2646)
@@ -1114,6 +1263,13 @@
   audio\dsp\liquid_dsp\liquid_blackmanharris(input__i input__wlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Окно Блэкмана-Харриса [harris:1978]
+
+  </details>
+
   **Реализация C:** [windows.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-262)
 
   Источник: [windows.c:261](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L261) · [liquid.h:7925](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7925)
@@ -1131,6 +1287,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_blackmanharris7(input__i input__wlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Окно Блэкмана-Харриса 7-го порядка
+
+  </details>
 
   **Реализация C:** [windows.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-283)
 
@@ -1150,6 +1313,13 @@
   audio\dsp\liquid_dsp\liquid_flattop(input__i input__wlen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Окно с плоской верхушкой
+
+  </details>
+
   **Реализация C:** [windows.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-306)
 
   Источник: [windows.c:305](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L305) · [liquid.h:7937](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7937)
@@ -1167,6 +1337,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_hann(input__i input__wlen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  окно Ханна
+
+  </details>
 
   **Реализация C:** [windows.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-247)
 
@@ -1186,6 +1363,13 @@
   audio\dsp\liquid_dsp\liquid_kaiser(input__i input__wlen input__beta)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Окно Кайзера [Kaiser:1980]
+
+  </details>
+
   **Реализация C:** [windows.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-212)
 
   Источник: [windows.c:208](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L208) · [liquid.h:7905](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7905)
@@ -1203,6 +1387,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_kbd(input__i input__wlen input__beta)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Производное окно Кайзера-Бесселя TODO добавить ссылку
+
+  </details>
 
   **Реализация C:** [windows.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-128)
 
@@ -1222,6 +1413,13 @@
   audio\dsp\liquid_dsp\liquid_kbd_window(input__wlen input__beta input__w)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Производное окно Кайзера-Бесселя (function полного окна) TODO добавить ссылку
+
+  </details>
+
   **Реализация C:** [windows.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-168)
 
   Источник: [windows.c:166](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L166) · [liquid.h:7967](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7967)
@@ -1239,6 +1437,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_rcostaper_window(input__i input__wlen input__t)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  окно с приподнятым косинусом
+
+  </details>
 
   **Реализация C:** [windows.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-351)
 
@@ -1690,13 +1895,25 @@
 
 - [`audio\dsp\cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L25902)
 
-  Создайте object cvsd для кодирования/декодирования аудиосигнала. Примечание: _alpha должен находиться в [0,1]
+  Создайте object cvsd для кодирования/декодирования аудиосигнала.
 
   **Форма вызова [`cvsd_create`](../../docs/core_catalog/bindings/audio.lm2#L25902):**
 
   ```lm2
   audio\dsp\liquid_dsp\cvsd_create(input__num_bits input__zeta input__alpha)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте object cvsd для кодирования/декодирования аудиосигнала.
+
+  Примечание: _alpha должен находиться в [0,1]
+
+  создать object cvsd
+  примечание: _alpha должен находиться в [0,1]
+
+  </details>
 
   **Реализация C:** [cvsd.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=ru#line-59)
 
@@ -1716,6 +1933,13 @@
   audio\dsp\liquid_dsp\cvsd_decode(input__q input__bit)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  декодировать одиночный образец
+
+  </details>
+
   **Реализация C:** [cvsd.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=ru#line-164)
 
   Источник: [cvsd.c:163](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L163) · [liquid.h:864](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L864)
@@ -1733,6 +1957,13 @@
   ```lm2
   audio\dsp\liquid_dsp\cvsd_decode8(input__q input__data input__audio)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  декодировать образцы 8
+
+  </details>
 
   **Реализация C:** [cvsd.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=ru#line-218)
 
@@ -1752,6 +1983,13 @@
   audio\dsp\liquid_dsp\cvsd_destroy(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  уничтожить object cvsd
+
+  </details>
+
   **Реализация C:** [cvsd.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=ru#line-99)
 
   Источник: [cvsd.c:98](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L98) · [liquid.h:855](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L855)
@@ -1770,6 +2008,13 @@
   audio\dsp\liquid_dsp\cvsd_encode(input__q input__audio_sample)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  кодировать один образец
+
+  </details>
+
   **Реализация C:** [cvsd.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=ru#line-124)
 
   Источник: [cvsd.c:123](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L123) · [liquid.h:861](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L861)
@@ -1787,6 +2032,13 @@
   ```lm2
   audio\dsp\liquid_dsp\cvsd_encode8(input__q input__audio input__data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  кодировать образцы 8
+
+  </details>
 
   **Реализация C:** [cvsd.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=ru#line-201)
 
@@ -1818,6 +2070,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  распечатать parameter object CVSD
+
+  </details>
+
   **Реализация C:** [cvsd.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Faudio%2Fsrc%2Fcvsd.c&lang=ru#line-113)
 
   Источник: [cvsd.c:112](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/audio/src/cvsd.c#L112) · [liquid.h:858](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L858)
@@ -1835,6 +2094,15 @@
   ```lm2
   audio\dsp\liquid_dsp\quantize_adc(input__x input__num_bits)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  встроенный квантователь: сигнал 'analog' в [-1, 1]
+
+  Inline квантователь: сигнал 'analog' в [-1, 1]]
+
+  </details>
 
   **Реализация C:** [quantizer.inline.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fquantization%2Fsrc%2Fquantizer.inline.c&lang=ru#line-38)
 
@@ -2250,6 +2518,13 @@
   audio\dsp\liquid_dsp\liquid_getopt_str2window(input__str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  возвращает modulation_scheme на основе входной string
+
+  </details>
+
   **Реализация C:** [windows.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fwindows.c&lang=ru#line-85)
 
   Источник: [windows.c:84](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/math/src/windows.c#L84) · [liquid.h:7892](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L7892)
@@ -2330,6 +2605,15 @@
   audio\dsp\liquid_dsp\liquid_malloc_copy(input__orig input__num input__size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  выделить memory и скопировать из исходного места
+
+  выделить memory и скопировать из исходного места
+
+  </details>
+
   **Реализация C:** [memory.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fmemory.c&lang=ru#line-31)
 
   Источник: [memory.c:27](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/utility/src/memory.c#L27) · [liquid.h:10730](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L10730)
@@ -2347,6 +2631,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_print_bitstring(input__x input__n)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вывести string bit на стандартный вывод
+
+  </details>
 
   **Реализация C:** [byte_utilities.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-151)
 
@@ -2422,6 +2713,13 @@
   audio\dsp\liquid_dsp\liquid_runtime_detect(input__impl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  определить лучший режим аппаратного ускорения во время выполнения
+
+  </details>
+
   **Реализация C:** [runtime.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Fruntime.c&lang=ru#line-221)
 
   Источник: [runtime.c:220](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/runtime.c#L220) · [liquid.h:217](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L217)
@@ -2476,6 +2774,13 @@
   audio\dsp\liquid_dsp\liquid_timer_create(input__type)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object liquid_timer
+
+  </details>
+
   **Реализация C:** [timer.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=ru#line-45)
 
   Источник: [timer.c:44](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/timer.c#L44) · [liquid.h:602](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L602)
@@ -2493,6 +2798,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_timer_destroy(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object liquid_timer
+
+  </details>
 
   **Реализация C:** [timer.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=ru#line-68)
 
@@ -2512,6 +2824,13 @@
   audio\dsp\liquid_dsp\liquid_timer_tic(input__q)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  создать object liquid_timer
+
+  </details>
+
   **Реализация C:** [timer.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=ru#line-75)
 
   Источник: [timer.c:74](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/src/core/src/timer.c#L74) · [liquid.h:608](https://github.com/jgaeddert/liquid-dsp/blob/10041f70cebbe3b97887e75bb41e48b73dda1b23/include/liquid.h#L608)
@@ -2529,6 +2848,13 @@
   ```lm2
   audio\dsp\liquid_dsp\liquid_timer_toc(input__q)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  получить время, прошедшее с момента 'tic' в секундах
+
+  </details>
 
   **Реализация C:** [timer.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fcore%2Fsrc%2Ftimer.c&lang=ru#line-89)
 

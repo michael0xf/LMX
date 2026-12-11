@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_d21de8e81c08d6f6"></a>
 ## `parserutils_buffer_append`
 
+Append data to a memory buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -48,8 +50,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , const uint8_t * data , size_t len )
 ```
-
-Append data to a memory buffer
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
@@ -99,6 +99,8 @@ Source: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_a69a57eb940bae13"></a>
 ## `parserutils_buffer_create`
 
+Create a memory buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -110,8 +112,6 @@ Source: [buffer.h:33](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_buffer_create ( parserutils_buffer * * buffer )
 ```
-
-Create a memory buffer
 
 **Result:** PARSERUTILS_OK on success,
 PARSERUTILS_BADPARM on bad parameters,
@@ -133,6 +133,8 @@ Source: [buffer.c:15](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_b619cbe29f2671f5"></a>
 ## `parserutils_buffer_destroy`
 
+Destroy a memory buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -144,8 +146,6 @@ Source: [buffer.c:15](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
 ```
-
-Destroy a memory buffer
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -165,6 +165,8 @@ Source: [buffer.c:49](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_10d0a5d1797e2861"></a>
 ## `parserutils_buffer_discard`
 
+Discard a section of a memory buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -178,8 +180,6 @@ Source: [buffer.c:49](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , size_t offset , size_t len )
 ```
-
-Discard a section of a memory buffer
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
@@ -199,6 +199,8 @@ Source: [buffer.c:200](https://github.com/netsurf-browser/libparserutils/blob/c9
 <a id="method-capi_cb8a4a9f70641602"></a>
 ## `parserutils_buffer_grow`
 
+Extend the amount of space allocated for a memory buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -210,8 +212,6 @@ Source: [buffer.c:200](https://github.com/netsurf-browser/libparserutils/blob/c9
 ```c
 parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
 ```
-
-Extend the amount of space allocated for a memory buffer
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
@@ -231,6 +231,8 @@ Source: [buffer.c:229](https://github.com/netsurf-browser/libparserutils/blob/c9
 <a id="method-capi_acf24a41f17c67d9"></a>
 ## `parserutils_buffer_insert`
 
+Insert data into a memory buffer
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -245,8 +247,6 @@ Source: [buffer.c:229](https://github.com/netsurf-browser/libparserutils/blob/c9
 ```c
 parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size_t offset , const uint8_t * data , size_t len )
 ```
-
-Insert data into a memory buffer
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -296,6 +296,8 @@ Source: [buffer.h:42](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_04c781057d8334f5"></a>
 ## `parserutils_charset_codec_create`
 
+Create a charset codec
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -308,8 +310,6 @@ Source: [buffer.h:42](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_charset_codec_create ( const char * charset , parserutils_charset_codec * * codec )
 ```
-
-Create a charset codec
 
 **Result:** PARSERUTILS_OK on success,
 PARSERUTILS_BADPARM on bad parameters,
@@ -332,6 +332,8 @@ Source: [codec.c:28](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_c049d180df59dd7c"></a>
 ## `parserutils_charset_codec_decode`
 
+Decode a chunk of data in a codec's charset into UCS-4
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -347,8 +349,6 @@ Source: [codec.c:28](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 parserutils_error parserutils_charset_codec_decode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
 ```
-
-Decode a chunk of data in a codec's charset into UCS-4
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
@@ -372,6 +372,8 @@ Source: [codec.c:149](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_debcb3d5f7419d5a"></a>
 ## `parserutils_charset_codec_destroy`
 
+Destroy a charset codec
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -383,8 +385,6 @@ Source: [codec.c:149](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec * codec )
 ```
-
-Destroy a charset codec
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -404,6 +404,8 @@ Source: [codec.c:80](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_7bd8f79ee87a27f5"></a>
 ## `parserutils_charset_codec_encode`
 
+Encode a chunk of UCS-4 data into a codec's charset
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -419,8 +421,6 @@ Source: [codec.c:80](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 parserutils_error parserutils_charset_codec_encode ( parserutils_charset_codec * codec , const uint8_t * * source , size_t * sourcelen , uint8_t * * dest , size_t * destlen )
 ```
-
-Encode a chunk of UCS-4 data into a codec's charset
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
@@ -442,6 +442,8 @@ Source: [codec.c:124](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_4ddda6200d64308c"></a>
 ## `parserutils_charset_codec_reset`
 
+Reset a charset codec
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -454,10 +456,6 @@ Source: [codec.c:124](https://github.com/netsurf-browser/libparserutils/blob/c99
 parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * codec )
 ```
 
-Reset a charset codec
-
-Clear a charset codec's encoding state
-
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
 **Call shape [`parserutils_charset_codec_reset`](../text.lm2#L10797):**
@@ -465,6 +463,13 @@ Clear a charset codec's encoding state
 ```lm2
 text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Clear a charset codec's encoding state
+
+</details>
 
 **C implementation:** [codec.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-182)
 
@@ -475,6 +480,8 @@ Source: [codec.c:176](https://github.com/netsurf-browser/libparserutils/blob/c99
 
 <a id="method-capi_ef302159dd710cef"></a>
 ## `parserutils_charset_codec_setopt`
+
+Configure a charset codec
 
 ### Arguments
 
@@ -489,8 +496,6 @@ Source: [codec.c:176](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec * codec , parserutils_charset_codec_opttype type , parserutils_charset_codec_optparams * params )
 ```
-
-Configure a charset codec
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -510,6 +515,8 @@ Source: [codec.c:99](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_3cad491b1a01facf"></a>
 ## `parserutils_charset_mibenum_from_name`
 
+Convert an encoding alias to a MIB enum value
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -523,10 +530,6 @@ Source: [codec.c:99](https://github.com/netsurf-browser/libparserutils/blob/c997
 uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len )
 ```
 
-Convert an encoding alias to a MIB enum value
-
-Retrieve the MIB enum value assigned to an encoding name
-
 **Result:** The MIB enum value, or 0 if not found
 
 **Call shape [`parserutils_charset_mibenum_from_name`](../text.lm2#L10116):**
@@ -534,6 +537,13 @@ Retrieve the MIB enum value assigned to an encoding name
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Retrieve the MIB enum value assigned to an encoding name
+
+</details>
 
 **C implementation:** [aliases.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-107)
 
@@ -544,6 +554,8 @@ Source: [aliases.c:100](https://github.com/netsurf-browser/libparserutils/blob/c
 
 <a id="method-capi_cdf1f7738e4412c0"></a>
 ## `parserutils_charset_mibenum_is_unicode`
+
+Determine if a MIB enum value represents a Unicode variant
 
 ### Arguments
 
@@ -557,10 +569,6 @@ Source: [aliases.c:100](https://github.com/netsurf-browser/libparserutils/blob/c
 bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
 ```
 
-Determine if a MIB enum value represents a Unicode variant
-
-Detect if a parserutils_charset is Unicode
-
 **Result:** true if a Unicode variant, false otherwise
 
 **Call shape [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10893):**
@@ -568,6 +576,13 @@ Detect if a parserutils_charset is Unicode
 ```lm2
 text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Detect if a parserutils_charset is Unicode
+
+</details>
 
 **C implementation:** [aliases.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-147)
 
@@ -578,6 +593,8 @@ Source: [aliases.c:141](https://github.com/netsurf-browser/libparserutils/blob/c
 
 <a id="method-capi_6840abf2d887854c"></a>
 ## `parserutils_charset_mibenum_to_name`
+
+Convert a MIB enum value into an encoding alias
 
 ### Arguments
 
@@ -590,10 +607,6 @@ Source: [aliases.c:141](https://github.com/netsurf-browser/libparserutils/blob/c
 ```c
 const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
 ```
-
-Convert a MIB enum value into an encoding alias
-
-Retrieve the canonical name of an encoding from the MIB enum
 
 **Result:** Pointer to canonical name, or NULL if not found
 
@@ -615,6 +628,13 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Retrieve the canonical name of an encoding from the MIB enum
+
+</details>
+
 **C implementation:** [aliases.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Faliases.c&lang=en#line-127)
 
 Source: [aliases.c:121](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/charset/aliases.c#L121) · [mibenum.h:24](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L24) · [mibenum.h:25](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/charset/mibenum.h#L25)
@@ -624,6 +644,8 @@ Source: [aliases.c:121](https://github.com/netsurf-browser/libparserutils/blob/c
 
 <a id="method-capi_93f153b163b8b053"></a>
 ## `parserutils_charset_utf16_char_byte_length`
+
+Calculate the length (in bytes) of a UTF-16 character
 
 ### Arguments
 
@@ -637,8 +659,6 @@ Source: [aliases.c:121](https://github.com/netsurf-browser/libparserutils/blob/c
 ```c
 parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s , size_t * len )
 ```
-
-Calculate the length (in bytes) of a UTF-16 character
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -658,6 +678,8 @@ Source: [utf16.c:126](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_26c262fad9d07c2d"></a>
 ## `parserutils_charset_utf16_from_ucs4`
 
+Convert a single UCS-4 character into a UTF-16 sequence
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -671,8 +693,6 @@ Source: [utf16.c:126](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t * s , size_t * len )
 ```
-
-Convert a single UCS-4 character into a UTF-16 sequence
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -692,6 +712,8 @@ Source: [utf16.c:62](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_4dea5386af0e80ae"></a>
 ## `parserutils_charset_utf16_length`
 
+Calculate the length (in characters) of a bounded UTF-16 string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -705,8 +727,6 @@ Source: [utf16.c:62](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t max , size_t * len )
 ```
-
-Calculate the length (in characters) of a bounded UTF-16 string
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -726,6 +746,8 @@ Source: [utf16.c:94](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_160b021ed14ce03c"></a>
 ## `parserutils_charset_utf16_next`
 
+Find next legal UTF-16 char in string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -740,8 +762,6 @@ Source: [utf16.c:94](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
 ```
-
-Find next legal UTF-16 char in string
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -761,6 +781,8 @@ Source: [utf16.c:176](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_0452c044155478b6"></a>
 ## `parserutils_charset_utf16_next_paranoid`
 
+Find next legal UTF-16 char in string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -775,8 +797,6 @@ Source: [utf16.c:176](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
 ```
-
-Find next legal UTF-16 char in string
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -796,6 +816,8 @@ Source: [utf16.c:204](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_d47d8579e47d8dd3"></a>
 ## `parserutils_charset_utf16_prev`
 
+Find previous legal UTF-16 char in string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -809,8 +831,6 @@ Source: [utf16.c:204](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
 ```
-
-Find previous legal UTF-16 char in string
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -830,6 +850,8 @@ Source: [utf16.c:149](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_f463b7e3aae915c8"></a>
 ## `parserutils_charset_utf16_to_ucs4`
 
+Convert a UTF-16 sequence into a single UCS-4 character
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -844,8 +866,6 @@ Source: [utf16.c:149](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
 ```
-
-Convert a UTF-16 sequence into a single UCS-4 character
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -865,6 +885,8 @@ Source: [utf16.c:18](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_1463e704c4b4154e"></a>
 ## `parserutils_charset_utf8_char_byte_length`
 
+Calculate the length (in bytes) of a UTF-8 character
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -877,8 +899,6 @@ Source: [utf16.c:18](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s , size_t * len )
 ```
-
-Calculate the length (in bytes) of a UTF-8 character
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -898,6 +918,8 @@ Source: [utf8.c:100](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_adc30cec288227d4"></a>
 ## `parserutils_charset_utf8_from_ucs4`
 
+Convert a single UCS-4 character into a UTF-8 multibyte sequence
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -912,11 +934,6 @@ Source: [utf8.c:100](https://github.com/netsurf-browser/libparserutils/blob/c997
 parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t * * s , size_t * len )
 ```
 
-Convert a single UCS-4 character into a UTF-8 multibyte sequence
-
-Encoding of UCS values outside the UTF-16 plane has been removed from
-RFC3629. This function conforms to RFC2279, however.
-
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
 **Call shape [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10636):**
@@ -924,6 +941,14 @@ RFC3629. This function conforms to RFC2279, however.
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Encoding of UCS values outside the UTF-16 plane has been removed from
+RFC3629. This function conforms to RFC2279, however.
+
+</details>
 
 **C implementation:** [utf8.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-72)
 
@@ -934,6 +959,8 @@ Source: [utf8.c:61](https://github.com/netsurf-browser/libparserutils/blob/c9971
 
 <a id="method-capi_2dff577fc7fcdab5"></a>
 ## `parserutils_charset_utf8_length`
+
+Calculate the length (in characters) of a bounded UTF-8 string
 
 ### Arguments
 
@@ -948,8 +975,6 @@ Source: [utf8.c:61](https://github.com/netsurf-browser/libparserutils/blob/c9971
 ```c
 parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t max , size_t * len )
 ```
-
-Calculate the length (in characters) of a bounded UTF-8 string
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -969,6 +994,8 @@ Source: [utf8.c:82](https://github.com/netsurf-browser/libparserutils/blob/c9971
 <a id="method-capi_2ae203aaf4047d5e"></a>
 ## `parserutils_charset_utf8_next`
 
+Find next legal UTF-8 char in string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -983,8 +1010,6 @@ Source: [utf8.c:82](https://github.com/netsurf-browser/libparserutils/blob/c9971
 ```c
 parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
 ```
-
-Find next legal UTF-8 char in string
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -1004,6 +1029,8 @@ Source: [utf8.c:136](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_8dd06372deeb00e9"></a>
 ## `parserutils_charset_utf8_next_paranoid`
 
+Find next legal UTF-8 char in string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1018,8 +1045,6 @@ Source: [utf8.c:136](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , uint32_t len , uint32_t off , uint32_t * nextoff )
 ```
-
-Find next legal UTF-8 char in string
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -1039,6 +1064,8 @@ Source: [utf8.c:156](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_a13930b2a05273c6"></a>
 ## `parserutils_charset_utf8_prev`
 
+Find previous legal UTF-8 char in string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1052,8 +1079,6 @@ Source: [utf8.c:156](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t off , uint32_t * prevoff )
 ```
-
-Find previous legal UTF-8 char in string
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -1073,6 +1098,8 @@ Source: [utf8.c:117](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_cd9cb5717e85bcd9"></a>
 ## `parserutils_charset_utf8_to_ucs4`
 
+Convert a UTF-8 multibyte sequence into a single UCS-4 character
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1088,11 +1115,6 @@ Source: [utf8.c:117](https://github.com/netsurf-browser/libparserutils/blob/c997
 parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t len , uint32_t * ucs4 , size_t * clen )
 ```
 
-Convert a UTF-8 multibyte sequence into a single UCS-4 character
-
-Encoding of UCS values outside the UTF-16 plane has been removed from
-RFC3629. This function conforms to RFC2279, however.
-
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
 **Call shape [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L10225):**
@@ -1100,6 +1122,14 @@ RFC3629. This function conforms to RFC2279, however.
 ```lm2
 text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Encoding of UCS values outside the UTF-16 plane has been removed from
+RFC3629. This function conforms to RFC2279, however.
+
+</details>
 
 **C implementation:** [utf8.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-51)
 
@@ -1110,6 +1140,8 @@ Source: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971
 
 <a id="method-capi_99e3cf4a3252993f"></a>
 ## `parserutils_error_from_string`
+
+Convert a string to a parserutils error value
 
 ### Arguments
 
@@ -1124,10 +1156,6 @@ Source: [utf8.c:39](https://github.com/netsurf-browser/libparserutils/blob/c9971
 parserutils_error parserutils_error_from_string ( const char * str , size_t len )
 ```
 
-Convert a string to a parserutils error value
-
-Convert a string representation of an error name to a parserutils error code
-
 **Result:** Error code, or PARSERUTILS_OK if unknown
 
 **Call shape [`parserutils_error_from_string`](../text.lm2#L10129):**
@@ -1135,6 +1163,13 @@ Convert a string representation of an error name to a parserutils error code
 ```lm2
 text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convert a string representation of an error name to a parserutils error code
+
+</details>
 
 **C implementation:** [errors.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-59)
 
@@ -1145,6 +1180,8 @@ Source: [errors.c:52](https://github.com/netsurf-browser/libparserutils/blob/c99
 
 <a id="method-capi_63e55d793af8587b"></a>
 ## `parserutils_error_to_string`
+
+Convert a parserutils error value to a string
 
 ### Arguments
 
@@ -1158,10 +1195,6 @@ Source: [errors.c:52](https://github.com/netsurf-browser/libparserutils/blob/c99
 const char * parserutils_error_to_string ( parserutils_error error )
 ```
 
-Convert a parserutils error value to a string
-
-Convert a parserutils error code to a string
-
 **Result:** Pointer to string representation of error, or NULL if unknown.
 
 **Call shape [`parserutils_error_to_string`](../text.lm2#L10724):**
@@ -1169,6 +1202,13 @@ Convert a parserutils error code to a string
 ```lm2
 text\unicode\libparserutils\parserutils_error_to_string(input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Convert a parserutils error code to a string
+
+</details>
 
 **C implementation:** [errors.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Ferrors.c&lang=en#line-18)
 
@@ -1180,6 +1220,8 @@ Source: [errors.c:12](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_2c34957c0bb6eecd"></a>
 ## `parserutils_inputstream_advance`
 
+Advance the stream's current position
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1190,8 +1232,6 @@ Source: [errors.c:12](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 static inline void parserutils_inputstream_advance ( parserutils_inputstream * stream , size_t bytes )
 ```
-
-Advance the stream's current position
 
 **Native result:** `void`.
 
@@ -1211,6 +1251,8 @@ Source: [inputstream.h:145](https://github.com/netsurf-browser/libparserutils/bl
 <a id="method-capi_7942889af8a252d3"></a>
 ## `parserutils_inputstream_append`
 
+Append data to an input stream
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1224,8 +1266,6 @@ Source: [inputstream.h:145](https://github.com/netsurf-browser/libparserutils/bl
 ```c
 parserutils_error parserutils_inputstream_append ( parserutils_inputstream * stream , const uint8_t * data , size_t len )
 ```
-
-Append data to an input stream
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -1245,6 +1285,8 @@ Source: [inputstream.c:161](https://github.com/netsurf-browser/libparserutils/bl
 <a id="method-capi_b0ea4f7728cf491e"></a>
 ## `parserutils_inputstream_change_charset`
 
+Change the document charset
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1259,10 +1301,6 @@ Source: [inputstream.c:161](https://github.com/netsurf-browser/libparserutils/bl
 parserutils_error parserutils_inputstream_change_charset ( parserutils_inputstream * stream , const char * enc , uint32_t source )
 ```
 
-Change the document charset
-
-Change the source charset of the input stream
-
 **Result:** PARSERUTILS_OK on success,
 PARSERUTILS_BADPARM on invalid parameters,
 PARSERUTILS_INVALID if called after data has been read from stream,
@@ -1275,6 +1313,13 @@ PARSERUTILS_NOMEM on memory exhaustion.
 text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Change the source charset of the input stream
+
+</details>
+
 **C implementation:** [inputstream.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-321)
 
 Source: [inputstream.c:309](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L309) · [inputstream.h:174](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L174) · [inputstream.h:175](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L175)
@@ -1284,6 +1329,8 @@ Source: [inputstream.c:309](https://github.com/netsurf-browser/libparserutils/bl
 
 <a id="method-capi_4df13508fa7c1813"></a>
 ## `parserutils_inputstream_create`
+
+Create an input stream
 
 ### Arguments
 
@@ -1299,8 +1346,6 @@ Source: [inputstream.c:309](https://github.com/netsurf-browser/libparserutils/bl
 ```c
 parserutils_error parserutils_inputstream_create ( const char * enc , uint32_t encsrc , parserutils_charset_detect_func csdetect , parserutils_inputstream * * stream )
 ```
-
-Create an input stream
 
 **Result:** PARSERUTILS_OK on success,
 PARSERUTILS_BADPARM on bad parameters,
@@ -1327,6 +1372,8 @@ Source: [inputstream.c:43](https://github.com/netsurf-browser/libparserutils/blo
 <a id="method-capi_9cf443765e870cef"></a>
 ## `parserutils_inputstream_destroy`
 
+Destroy an input stream
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1338,8 +1385,6 @@ Source: [inputstream.c:43](https://github.com/netsurf-browser/libparserutils/blo
 ```c
 parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * stream )
 ```
-
-Destroy an input stream
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -1359,6 +1404,8 @@ Source: [inputstream.c:138](https://github.com/netsurf-browser/libparserutils/bl
 <a id="method-capi_935aadb691a208c5"></a>
 ## `parserutils_inputstream_insert`
 
+Insert data into stream at current location
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1372,8 +1419,6 @@ Source: [inputstream.c:138](https://github.com/netsurf-browser/libparserutils/bl
 ```c
 parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * stream , const uint8_t * data , size_t len )
 ```
-
-Insert data into stream at current location
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -1393,6 +1438,8 @@ Source: [inputstream.c:187](https://github.com/netsurf-browser/libparserutils/bl
 <a id="method-capi_4a25dca357aa3913"></a>
 ## `parserutils_inputstream_peek`
 
+Look at the character in the stream that starts at offset bytes from the cursor
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1407,8 +1454,6 @@ Source: [inputstream.c:187](https://github.com/netsurf-browser/libparserutils/bl
 ```c
 static inline parserutils_error parserutils_inputstream_peek ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
 ```
-
-Look at the character in the stream that starts at offset bytes from the cursor
 
 **Result:** PARSERUTILS_OK on success,
 _NEEDDATA on reaching the end of available input,
@@ -1439,6 +1484,8 @@ Source: [inputstream.h:70](https://github.com/netsurf-browser/libparserutils/blo
 <a id="method-capi_b79a2aa160f8aa4c"></a>
 ## `parserutils_inputstream_peek_slow`
 
+Slow form of css_inputstream_peek.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1453,11 +1500,6 @@ Source: [inputstream.h:70](https://github.com/netsurf-browser/libparserutils/blo
 ```c
 parserutils_error parserutils_inputstream_peek_slow ( parserutils_inputstream * stream , size_t offset , const uint8_t * * ptr , size_t * length )
 ```
-
-Slow form of css_inputstream_peek.
-
-Look at the character in the stream that starts at
-offset bytes from the cursor (slow version)
 
 **Result:** PARSERUTILS_OK on success,
 _NEEDDATA on reaching the end of available input,
@@ -1478,6 +1520,14 @@ advancing past the data it points to is a bug.
 text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Look at the character in the stream that starts at
+offset bytes from the cursor (slow version)
+
+</details>
+
 **C implementation:** [inputstream.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-232)
 
 Source: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/input/inputstream.c#L211) · [inputstream.h:65](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L65) · [inputstream.h:66](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/input/inputstream.h#L66)
@@ -1487,6 +1537,8 @@ Source: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/bl
 
 <a id="method-capi_b4999d551a756095"></a>
 ## `parserutils_inputstream_read_charset`
+
+Read the document charset
 
 ### Arguments
 
@@ -1501,10 +1553,6 @@ Source: [inputstream.c:211](https://github.com/netsurf-browser/libparserutils/bl
 const char * parserutils_inputstream_read_charset ( parserutils_inputstream * stream , uint32_t * source )
 ```
 
-Read the document charset
-
-Read the source charset of the input stream
-
 **Result:** Pointer to charset name (constant; do not free)
 
 **Call shape [`parserutils_inputstream_read_charset`](../text.lm2#L10482):**
@@ -1512,6 +1560,13 @@ Read the source charset of the input stream
 ```lm2
 text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Read the source charset of the input stream
+
+</details>
 
 **C implementation:** [inputstream.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-292)
 
@@ -1522,6 +1577,8 @@ Source: [inputstream.c:285](https://github.com/netsurf-browser/libparserutils/bl
 
 <a id="method-capi_9ff3080f9aa1aa5d"></a>
 ## `parserutils_stack_create`
+
+Create a stack
 
 ### Arguments
 
@@ -1536,8 +1593,6 @@ Source: [inputstream.c:285](https://github.com/netsurf-browser/libparserutils/bl
 ```c
 parserutils_error parserutils_stack_create ( size_t item_size , size_t chunk_size , parserutils_stack * * stack )
 ```
-
-Create a stack
 
 **Result:** PARSERUTILS_OK on success,
 PARSERUTILS_BADPARM on bad parameters
@@ -1559,6 +1614,8 @@ Source: [stack.c:25](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_ef8677069caf987b"></a>
 ## `parserutils_stack_destroy`
 
+Destroy a stack instance
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1570,8 +1627,6 @@ Source: [stack.c:25](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
 ```
-
-Destroy a stack instance
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
@@ -1591,6 +1646,8 @@ Source: [stack.c:63](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_911edf4d67cb15ec"></a>
 ## `parserutils_stack_get_current`
 
+Retrieve a pointer to the current item on the stack
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1602,8 +1659,6 @@ Source: [stack.c:63](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 void * parserutils_stack_get_current ( parserutils_stack * stack )
 ```
-
-Retrieve a pointer to the current item on the stack
 
 **Result:** Pointer to item on stack, or NULL if none
 
@@ -1623,6 +1678,8 @@ Source: [stack.c:145](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_62acb99751c38669"></a>
 ## `parserutils_stack_pop`
 
+Pop an item off a stack
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1635,8 +1692,6 @@ Source: [stack.c:145](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * item )
 ```
-
-Pop an item off a stack
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
@@ -1656,6 +1711,8 @@ Source: [stack.c:119](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_8ab6e302a470f631"></a>
 ## `parserutils_stack_push`
 
+Push an item onto the stack
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1668,8 +1725,6 @@ Source: [stack.c:119](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_stack_push ( parserutils_stack * stack , const void * item )
 ```
-
-Push an item onto the stack
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -1689,6 +1744,8 @@ Source: [stack.c:80](https://github.com/netsurf-browser/libparserutils/blob/c997
 <a id="method-capi_711ead8bf76592cd"></a>
 ## `parserutils_vector_append`
 
+Append an item to the vector
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1701,8 +1758,6 @@ Source: [stack.c:80](https://github.com/netsurf-browser/libparserutils/blob/c997
 ```c
 parserutils_error parserutils_vector_append ( parserutils_vector * vector , void * item )
 ```
-
-Append an item to the vector
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -1722,6 +1777,8 @@ Source: [vector.c:80](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_184c390952db5836"></a>
 ## `parserutils_vector_clear`
 
+Clear a vector
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1733,8 +1790,6 @@ Source: [vector.c:80](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
 ```
-
-Clear a vector
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
@@ -1754,6 +1809,8 @@ Source: [vector.c:130](https://github.com/netsurf-browser/libparserutils/blob/c9
 <a id="method-capi_08a182e582fef122"></a>
 ## `parserutils_vector_create`
 
+Create a vector
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1767,8 +1824,6 @@ Source: [vector.c:130](https://github.com/netsurf-browser/libparserutils/blob/c9
 ```c
 parserutils_error parserutils_vector_create ( size_t item_size , size_t chunk_size , parserutils_vector * * vector )
 ```
-
-Create a vector
 
 **Result:** PARSERUTILS_OK on success,
 PARSERUTILS_BADPARM on bad parameters,
@@ -1790,6 +1845,8 @@ Source: [vector.c:25](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_74e0c63baae83f74"></a>
 ## `parserutils_vector_destroy`
 
+Destroy a vector instance
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1801,8 +1858,6 @@ Source: [vector.c:25](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
 ```
-
-Destroy a vector instance
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise.
 
@@ -1822,6 +1877,8 @@ Source: [vector.c:63](https://github.com/netsurf-browser/libparserutils/blob/c99
 <a id="method-capi_8c0aae38811a975b"></a>
 ## `parserutils_vector_get_length`
 
+Acquire the length (in items) of the vector.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1834,8 +1891,6 @@ Source: [vector.c:63](https://github.com/netsurf-browser/libparserutils/blob/c99
 ```c
 parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , size_t * length )
 ```
-
-Acquire the length (in items) of the vector.
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 
@@ -1871,6 +1926,8 @@ Source: [vector.c:168](https://github.com/netsurf-browser/libparserutils/blob/c9
 <a id="method-capi_0682add936719ca5"></a>
 ## `parserutils_vector_iterate`
 
+Iterate over a vector
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1884,11 +1941,7 @@ Source: [vector.c:168](https://github.com/netsurf-browser/libparserutils/blob/c9
 const void * parserutils_vector_iterate ( const parserutils_vector * vector , int32_t * ctx )
 ```
 
-Iterate over a vector
-
 **Result:** Pointer to current item, or NULL if no more
-
-note: The value pointed to by `ctx` must be zero to begin the iteration.
 
 **Call shape [`parserutils_vector_iterate`](../text.lm2#L10326):**
 
@@ -1908,6 +1961,13 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+note: The value pointed to by `ctx` must be zero to begin the iteration.
+
+</details>
+
 **C implementation:** [vector.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-198)
 
 Source: [vector.c:189](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/src/utils/vector.c#L189) · [vector.h:34](https://github.com/netsurf-browser/libparserutils/blob/c9971265064b194505c6cd398dbdef8788725de7/include/parserutils/utils/vector.h#L34)
@@ -1917,6 +1977,8 @@ Source: [vector.c:189](https://github.com/netsurf-browser/libparserutils/blob/c9
 
 <a id="method-capi_ab370ec5422c0da5"></a>
 ## `parserutils_vector_peek`
+
+Peek at an item in a vector
 
 ### Arguments
 
@@ -1930,8 +1992,6 @@ Source: [vector.c:189](https://github.com/netsurf-browser/libparserutils/blob/c9
 ```c
 const void * parserutils_vector_peek ( const parserutils_vector * vector , int32_t ctx )
 ```
-
-Peek at an item in a vector
 
 **Result:** Pointer to item, or NULL if no more
 
@@ -1951,6 +2011,8 @@ Source: [vector.c:216](https://github.com/netsurf-browser/libparserutils/blob/c9
 <a id="method-capi_185e653fa767d1be"></a>
 ## `parserutils_vector_remove_last`
 
+Remove the last item from a vector
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1962,8 +2024,6 @@ Source: [vector.c:216](https://github.com/netsurf-browser/libparserutils/blob/c9
 ```c
 parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
 ```
-
-Remove the last item from a vector
 
 **Result:** PARSERUTILS_OK on success, appropriate error otherwise
 

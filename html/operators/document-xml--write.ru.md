@@ -54,6 +54,14 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlNewTextWriter(input_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте новую structure xmlTextWriter, используя xmlOutputBuffer.
+  примечание: parameter `out` будет освобожден при закрытии средства записи (если вызов успешен).
+
+  </details>
+
   **Реализация C:** [xmlwriter.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-166)
 
   Источник: [xmlwriter.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L157) · [xmlwriter.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L33)
@@ -177,6 +185,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlTextWriterClose(input_writer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
 
   **Реализация C:** [xmlwriter.c:4098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-4098)
 
@@ -318,6 +333,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlTextWriterFlush(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Очистите output buffer.
+
+  </details>
+
   **Реализация C:** [xmlwriter.c:4074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-4074)
 
   Источник: [xmlwriter.c:4067](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L4067) · [xmlwriter.h:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L477)
@@ -357,6 +379,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установите вывод отступа. indent = 0 не делать отступов. отступ > 0 сделать отступ.
+
+  </details>
 
   **Реализация C:** [xmlwriter.c:4425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-4425)
 
@@ -418,6 +447,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запустите атрибут xml.
+
+  </details>
+
   **Реализация C:** [xmlwriter.c:1694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-1694)
 
   Источник: [xmlwriter.c:1686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L1686) · [xmlwriter.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L186)
@@ -458,6 +494,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlTextWriterStartCDATA(input_writer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запустите раздел xml CDATA.
+
+  </details>
+
   **Реализация C:** [xmlwriter.c:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2516)
 
   Источник: [xmlwriter.c:2509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L2509) · [xmlwriter.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L279)
@@ -477,6 +520,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlTextWriterStartComment(input_writer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Создайте комментарий в формате XML.
+
+  </details>
 
   **Реализация C:** [xmlwriter.c:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-693)
 
@@ -498,6 +548,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Начать новый XML-документ
+
+  </details>
+
   **Реализация C:** [xmlwriter.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-487)
 
   Источник: [xmlwriter.c:477](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlwriter.c#L477) · [xmlwriter.h:56](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlwriter.h#L56)
@@ -517,6 +574,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запустите элемент XML.
+
+  </details>
 
   **Реализация C:** [xmlwriter.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-914)
 
@@ -557,6 +621,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запустите XML-файл PI.
+
+  </details>
 
   **Реализация C:** [xmlwriter.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=ru#line-2285)
 
@@ -1224,6 +1295,15 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использует кодировку документа. Если документ не имеет кодировки, используется ASCII без объявления кодировки.
+
+  Обратите внимание, что `format` работает только в том случае, если документ был проанализирован с помощью XML_PARSE_NOBLANKS.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2237)
 
   Источник: [xmlsave.c:2218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2218) · [tree.h:1366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1366)
@@ -1388,6 +1468,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlDebugDumpString(input_output input_str)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сбрасывает информацию о string, при необходимости укорачивает ее
+
+  </details>
+
   **Реализация C:** [debugXML.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=ru#line-1292)
 
   Источник: [debugXML.c:1285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/debugXML.c#L1285) · [debugXML.h:28](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/debugXML.h#L28)
@@ -1408,6 +1495,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlDocDump(input_f input_cur)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использует кодировку документа. Если документ не имеет кодировки, используется ASCII без объявления кодировки.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2545)
 
   Источник: [xmlsave.c:2534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2534) · [tree.h:1352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1352)
@@ -1426,6 +1520,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  То же, что #xmlDocDumpFormatMemoryEnc с `encoding`, установленным на NULL.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2484)
 
   Источник: [xmlsave.c:2474](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2474) · [tree.h:1324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1324)
@@ -1443,6 +1544,17 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `encoding` — NULL, используется кодировка документа. Если документ не имеет кодировки, он сериализуется как ASCII без объявления кодировки.
+
+  Вызвавший эту function должен освободить возвращаемую memory с помощью #xmlFree.
+
+  Обратите внимание, что `format` работает только в том случае, если документ был проанализирован с помощью XML_PARSE_NOBLANKS.
+
+  </details>
 
   **Реализация C:** [xmlsave.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2427)
 
@@ -1500,6 +1612,15 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использует кодировку документа. Если документ не имеет кодировки, используется ASCII без объявления кодировки.
+
+  Обратите внимание, что `format` работает только в том случае, если документ был проанализирован с помощью XML_PARSE_NOBLANKS.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2519)
 
   Источник: [xmlsave.c:2504](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2504) · [tree.h:1348](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1348)
@@ -1518,6 +1639,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlElemDump(input_f input_doc input_cur)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использует кодировку документа. Если документ не имеет кодировки, используется ASCII без объявления кодировки.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2286)
 
   Источник: [xmlsave.c:2275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2275) · [tree.h:1355](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1355)
@@ -1533,6 +1661,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlMemoryDump()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта функция была удалена.
+
+  </details>
 
   **Реализация C:** [xmlmemory.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-342)
 
@@ -1554,6 +1689,17 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Использует кодировку документа. Если документ не имеет кодировки, используется ASCII без объявления кодировки.
+
+  Обратите внимание, что `format` работает только в том случае, если документ был проанализирован с помощью XML_PARSE_NOBLANKS.
+
+  Поскольку здесь используются structure xmlBuffer, они ограничены 2 ГБ и несколько устарели, вместо этого используйте #xmlNodeDumpOutput.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2195)
 
   Источник: [xmlsave.c:2175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2175) · [tree.h:1372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1372)
@@ -1571,6 +1717,15 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `encoding` — NULL, используется кодировка документа. Если документ не имеет кодировки, он сериализуется как ASCII без объявления кодировки.
+
+  Обратите внимание, что `format` работает только в том случае, если документ был проанализирован с помощью XML_PARSE_NOBLANKS.
+
+  </details>
 
   **Реализация C:** [xmlsave.c:2332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2332)
 
@@ -1611,6 +1766,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если context сохранения не имеет кодировки, используется кодировка документа. Если документ не имеет кодировки, используется ASCII без объявления кодировки.
+
+  </details>
 
   **Реализация C:** [xmlsave.c:1958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-1958)
 
@@ -1672,6 +1834,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: это вызывает #xmlOutputBufferClose и освобождает `buf`.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:2560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2560)
 
   Источник: [xmlsave.c:2549](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2549) · [tree.h:1379](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1379)
@@ -1691,6 +1860,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlSaveFinish(input_ctxt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.13.0
+
+  </details>
 
   **Реализация C:** [xmlsave.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2073)
 
@@ -1752,6 +1928,15 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `encoding` — NULL, используется кодировка документа. Если документ не имеет кодировки, он сериализуется как ASCII без объявления кодировки.
+
+  Обратите внимание, что `format` работает только в том случае, если документ был проанализирован с помощью XML_PARSE_NOBLANKS.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2619)
 
   Источник: [xmlsave.c:2600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2600) · [tree.h:1396](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/tree.h#L1396)
@@ -1771,6 +1956,17 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если output buffer уже использует кодировку (не по умолчанию), `encoding` игнорируется. Если output buffer не имеет кодировки и `encoding` — NULL, используется кодировка документа или ASCII без объявления кодировки.
+
+  Обратите внимание, что `format` работает только в том случае, если документ был проанализирован с помощью XML_PARSE_NOBLANKS.
+
+  предупреждение: это вызывает #xmlOutputBufferClose и освобождает `buf`.
+
+  </details>
 
   **Реализация C:** [xmlsave.c:2584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2584)
 
@@ -1808,6 +2004,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: не использовать.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2102)
 
   Источник: [xmlsave.c:2091](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L2091) · [xmlsave.h:132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L132)
@@ -1827,6 +2030,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  с: 2.14.0
+
+  </details>
 
   **Реализация C:** [xmlsave.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-126)
 
@@ -1848,6 +2058,15 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `encoding` — NULL, #xmlSaveDoc использует кодировку документа, а #xmlSaveTree использует UTF-8.
+
+  . Эта function не позволяет отличить неподдерживаемые ошибки кодирования от неудачного выделения memory.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:1896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-1896)
 
   Источник: [xmlsave.c:1879](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1879) · [xmlsave.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L103)
@@ -1867,6 +2086,15 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `encoding` — NULL, #xmlSaveDoc использует кодировку документа, а #xmlSaveTree использует UTF-8.
+
+  . Эта function не позволяет отличить неподдерживаемые ошибки кодирования от неудачного выделения memory.
+
+  </details>
 
   **Реализация C:** [xmlsave.c:1831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-1831)
 
@@ -1900,6 +2128,15 @@ Writer последовательно открывает и закрывает �
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `encoding` — NULL, #xmlSaveDoc использует кодировку документа, а #xmlSaveTree использует UTF-8.
+
+  . Эта function не позволяет отличить неподдерживаемые ошибки кодирования от неудачного выделения memory.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-1862)
 
   Источник: [xmlsave.c:1846](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1846) · [xmlsave.h:98](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L98)
@@ -1920,6 +2157,15 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если `encoding` — NULL, #xmlSaveDoc использует кодировку документа, а #xmlSaveTree использует UTF-8.
+
+  . Эта function не позволяет отличить неподдерживаемые ошибки кодирования от неудачного выделения memory.
+
+  </details>
+
   **Реализация C:** [xmlsave.c:1929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-1929)
 
   Источник: [xmlsave.c:1911](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlsave.c#L1911) · [xmlsave.h:108](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L108)
@@ -1939,6 +2185,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlSaveTree(input_ctxt input_node)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если context сохранения не имеет кодировки, используется UTF-8..
+
+  </details>
 
   **Реализация C:** [xmlsave.c:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-1978)
 
@@ -1987,6 +2240,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlAllocOutputBuffer(input_encoder)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Потребляет `encoder`, но не в случае ошибки.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1367)
 
   Источник: [xmlIO.c:1358](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1358) · [xmlIO.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L260)
@@ -2004,6 +2264,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlCleanupOutputCallbacks()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  очищает всю выходную таблицу callback. сюда входят встроенные callback ввода-вывода.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:2916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2916)
 
@@ -2045,6 +2312,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Потребляет `encoder`, но не в случае ошибки.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:1805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1805)
 
   Источник: [xmlIO.c:1795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1795) · [xmlIO.h:272](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L272)
@@ -2065,6 +2339,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Потребляет `encoder`, но не в случае ошибки.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2072)
 
   Источник: [xmlIO.c:2061](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2061) · [xmlIO.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L276)
@@ -2084,6 +2365,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Потребляет `encoder`, но не в случае ошибки.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:1778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1778)
 
@@ -2141,6 +2429,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Потребляет `encoder`, но не в случае ошибки.
+
+  </details>
+
   **Реализация C:** [xmlIO.c:2145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2145)
 
   Источник: [xmlIO.c:2132](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2132) · [xmlIO.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L280)
@@ -2180,6 +2475,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlOutputBufferGetContent(input_out)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Дает pointer на данные, которые в данный момент хранятся в output buffer.
+
+  </details>
 
   **Реализация C:** [xmlIO.c:1826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1826)
 
@@ -2351,6 +2653,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: отступы включены по умолчанию. Используйте файлы xmlsave.h API и xmlSaveOption XML_SAVE_NO_INDENT , чтобы отключить отступы.
+
+  </details>
+
   **Реализация C:** [globals.c:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-936)
 
   Источник: [globals.c:927](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L927) · [xmlsave.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L141)
@@ -2370,6 +2679,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: вызовите #xmlOutputBufferCreateFilenameDefault в каждом thread.
+
+  </details>
 
   **Реализация C:** [globals.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1143)
 
@@ -2391,6 +2707,13 @@ Writer последовательно открывает и закрывает �
   document\xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарело: используйте xmlsave.h API и xmlSaveOption XML_SAVE_NO_EMPTY..
+
+  </details>
+
   **Реализация C:** [globals.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-970)
 
   Источник: [globals.c:962](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L962) · [xmlsave.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlsave.h#L147)
@@ -2410,6 +2733,13 @@ Writer последовательно открывает и закрывает �
   ```lm2
   document\xml\libxml2\xmlThrDefTreeIndentString(input_v)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: используйте xmlsave.h API и #xmlSaveSetIndentString.
+
+  </details>
 
   **Реализация C:** [globals.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-953)
 

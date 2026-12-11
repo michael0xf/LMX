@@ -35,6 +35,8 @@ FoundQr:
 <a id="method-capi_03f6ef7bc55621cb"></a>
 ## `quirc_begin`
 
+Эти function используются для обработки изображений для распознавания QR-кода. Сначала необходимо вызвать quirc_begin(), чтобы получить доступ к buffer, в который должно быть помещено входное изображение. При желании можно вернуть текущую ширину и высоту.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -49,10 +51,6 @@ FoundQr:
 uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
 ```
 
-Эти function используются для обработки изображений для распознавания QR-кода. Сначала необходимо вызвать quirc_begin(), чтобы получить доступ к buffer, в который должно быть помещено входное изображение. При желании можно вернуть текущую ширину и высоту.
-
-После заполнения buffer должна быть вызвана function quirc_end() для обработки изображения для распознавания QR-кода. Местоположение и содержимое каждого кода можно получить с помощью function доступа, описанных ниже.
-
 **Нативный результат:** `uint8_t *`.
 
 **Форма вызова [`quirc_begin`](../image.lm2#L2183):**
@@ -60,6 +58,13 @@ uint8_t * quirc_begin ( struct quirc * q , int * w , int * h )
 ```lm2
 image\code\quirc\quirc_begin(input_q input_w input_h)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+После заполнения buffer должна быть вызвана function quirc_end() для обработки изображения для распознавания QR-кода. Местоположение и содержимое каждого кода можно получить с помощью function доступа, описанных ниже.
+
+</details>
 
 **Реализация C:** [identify.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fidentify.c&lang=ru#line-1090)
 
@@ -70,6 +75,8 @@ image\code\quirc\quirc_begin(input_q input_w input_h)
 
 <a id="method-capi_ec93b02db9ed6c17"></a>
 ## `quirc_count`
+
+Возвращает количество QR-кодов, идентифицированных в последнем обработанном изображении.
 
 ### Аргументы
 
@@ -82,8 +89,6 @@ image\code\quirc\quirc_begin(input_q input_w input_h)
 ```c
 int quirc_count ( const struct quirc * q )
 ```
-
-Возвращает количество QR-кодов, идентифицированных в последнем обработанном изображении.
 
 **Нативный результат:** `int`.
 
@@ -103,6 +108,8 @@ image\code\quirc\quirc_count(input_q)
 <a id="method-capi_e61edb7fe7deb593"></a>
 ## `quirc_decode`
 
+Декодируйте код QR, возвращая payload.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -115,8 +122,6 @@ image\code\quirc\quirc_count(input_q)
 ```c
 quirc_decode_error_t quirc_decode ( const struct quirc_code * code , struct quirc_data * data )
 ```
-
-Декодируйте код QR, возвращая payload.
 
 **Нативный результат:** `quirc_decode_error_t`.
 
@@ -136,6 +141,8 @@ image\code\quirc\quirc_decode(input_code input_data)
 <a id="method-capi_4138438764bdc40f"></a>
 ## `quirc_destroy`
 
+Уничтожьте распознаватель кода QR.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -145,8 +152,6 @@ image\code\quirc\quirc_decode(input_code input_data)
 ```c
 void quirc_destroy ( struct quirc * q )
 ```
-
-Уничтожьте распознаватель кода QR.
 
 **Нативный результат:** `void`.
 
@@ -194,6 +199,8 @@ image\code\quirc\quirc_end(input_q)
 <a id="method-capi_924cbcce0b44151b"></a>
 ## `quirc_extract`
 
+Извлеките код QR, указанный по данному index.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -205,8 +212,6 @@ image\code\quirc\quirc_end(input_q)
 ```c
 void quirc_extract ( const struct quirc * q , int index , struct quirc_code * code )
 ```
-
-Извлеките код QR, указанный по данному index.
 
 **Нативный результат:** `void`.
 
@@ -226,6 +231,8 @@ image\code\quirc\quirc_extract(input_q input_index input_code)
 <a id="method-capi_8965102ceee75c04"></a>
 ## `quirc_flip`
 
+Переверните код QR в соответствии с дополнительной функцией зеркала ISO 18004:2015.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -235,8 +242,6 @@ image\code\quirc\quirc_extract(input_q input_index input_code)
 ```c
 void quirc_flip ( struct quirc_code * code )
 ```
-
-Переверните код QR в соответствии с дополнительной функцией зеркала ISO 18004:2015.
 
 **Нативный результат:** `void`.
 
@@ -256,6 +261,8 @@ image\code\quirc\quirc_flip(input_code)
 <a id="method-capi_10f25b8a0ab13248"></a>
 ## `quirc_new`
 
+Создайте новый распознаватель кода QR. Эта function вернет NULL, если не удалось выделить достаточно memory.
+
 ### Аргументы
 
 Без аргументов.
@@ -265,8 +272,6 @@ image\code\quirc\quirc_flip(input_code)
 ```c
 struct quirc * quirc_new ( void )
 ```
-
-Создайте новый распознаватель кода QR. Эта function вернет NULL, если не удалось выделить достаточно memory.
 
 **Нативный результат:** `struct quirc *`.
 
@@ -286,6 +291,8 @@ image\code\quirc\quirc_new()
 <a id="method-capi_b1a990fe277e9878"></a>
 ## `quirc_resize`
 
+Измените размер распознавателя кода QR. Размер изображения должен быть указан перед анализом кодов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -300,10 +307,6 @@ image\code\quirc\quirc_new()
 int quirc_resize ( struct quirc * q , int w , int h )
 ```
 
-Измените размер распознавателя кода QR. Размер изображения должен быть указан перед анализом кодов.
-
-Эта function возвращает 0 в случае успеха или -1, если не удалось выделить достаточно memory.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`quirc_resize`](../image.lm2#L2166):**
@@ -311,6 +314,13 @@ int quirc_resize ( struct quirc * q , int w , int h )
 ```lm2
 image\code\quirc\quirc_resize(input_q input_w input_h)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function возвращает 0 в случае успеха или -1, если не удалось выделить достаточно memory.
+
+</details>
 
 **Реализация C:** [quirc.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.c&lang=ru#line-48)
 
@@ -321,6 +331,8 @@ image\code\quirc\quirc_resize(input_q input_w input_h)
 
 <a id="method-capi_b0acb2607813b0a1"></a>
 ## `quirc_strerror`
+
+Возвращает строковое сообщение об ошибке для error code.
 
 ### Аргументы
 
@@ -333,8 +345,6 @@ image\code\quirc\quirc_resize(input_q input_w input_h)
 ```c
 const char * quirc_strerror ( quirc_decode_error_t err )
 ```
-
-Возвращает строковое сообщение об ошибке для error code.
 
 **Нативный результат:** `const char *`.
 
@@ -354,6 +364,8 @@ image\code\quirc\quirc_strerror(input_err)
 <a id="method-capi_8f7438bdf0f21bf5"></a>
 ## `quirc_version`
 
+Получите string версии библиотеки.
+
 ### Аргументы
 
 Без аргументов.
@@ -363,8 +375,6 @@ image\code\quirc\quirc_strerror(input_err)
 ```c
 const char * quirc_version ( void )
 ```
-
-Получите string версии библиотеки.
 
 **Нативный результат:** `const char *`.
 

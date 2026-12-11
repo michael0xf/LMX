@@ -69,6 +69,8 @@ number\bigint\imath\MP_ALLOC(input_Z)
 <a id="method-capi_6c029f92d5d97c0f"></a>
 ## `MP_DENOM_P`
 
+Вернуть pointer на знаменатель.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -80,8 +82,6 @@ number\bigint\imath\MP_ALLOC(input_Z)
 ```c
 static inline mp_int MP_DENOM_P ( mp_rat Q )
 ```
-
-Вернуть pointer на знаменатель.
 
 **Нативный результат:** `mp_int`.
 
@@ -131,6 +131,8 @@ number\bigint\imath\MP_DIGITS(input_Z)
 <a id="method-capi_2066ad8a01c5a038"></a>
 ## `MP_NUMER_P`
 
+Вернуть pointer на числитель.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -142,8 +144,6 @@ number\bigint\imath\MP_DIGITS(input_Z)
 ```c
 static inline mp_int MP_NUMER_P ( mp_rat Q )
 ```
-
-Вернуть pointer на числитель.
 
 **Нативный результат:** `mp_int`.
 
@@ -223,6 +223,8 @@ number\bigint\imath\MP_USED(input_Z)
 <a id="method-capi_61613ec43d1f13c1"></a>
 ## `mp_error_string`
 
+Возвращает pointer на короткую, удобочитаемую string с нулевым завершением, описывающую `res`. Возвращаемая string статически выделяется и не может быть освобождена вызывающей стороной.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -234,8 +236,6 @@ number\bigint\imath\MP_USED(input_Z)
 ```c
 const char * mp_error_string ( mp_result res )
 ```
-
-Возвращает pointer на короткую, удобочитаемую string с нулевым завершением, описывающую `res`. Возвращаемая string статически выделяется и не может быть освобождена вызывающей стороной.
 
 **Нативный результат:** `const char *`.
 
@@ -255,6 +255,8 @@ number\bigint\imath\mp_error_string(input_res)
 <a id="method-capi_31a805f6f25f2a2e"></a>
 ## `mp_int_abs`
 
+Устанавливает `c` в абсолютное значение `a`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -267,8 +269,6 @@ number\bigint\imath\mp_error_string(input_res)
 ```c
 mp_result mp_int_abs ( mp_int a , mp_int c )
 ```
-
-Устанавливает `c` в абсолютное значение `a`.
 
 **Нативный результат:** `mp_result`.
 
@@ -288,6 +288,8 @@ number\bigint\imath\mp_int_abs(input_a input_c)
 <a id="method-capi_8c73713c543b2e41"></a>
 ## `mp_int_add`
 
+Устанавливает `c` в сумму `a` и `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -301,8 +303,6 @@ number\bigint\imath\mp_int_abs(input_a input_c)
 ```c
 mp_result mp_int_add ( mp_int a , mp_int b , mp_int c )
 ```
-
-Устанавливает `c` в сумму `a` и `b`.
 
 **Нативный результат:** `mp_result`.
 
@@ -322,6 +322,8 @@ number\bigint\imath\mp_int_add(input_a input_b input_c)
 <a id="method-capi_6c32e66a4cd2e18c"></a>
 ## `mp_int_add_value`
 
+Устанавливает `c` в сумму `a` и `value`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -335,8 +337,6 @@ number\bigint\imath\mp_int_add(input_a input_b input_c)
 ```c
 mp_result mp_int_add_value ( mp_int a , mp_small value , mp_int c )
 ```
-
-Устанавливает `c` в сумму `a` и `value`.
 
 **Нативный результат:** `mp_result`.
 
@@ -356,6 +356,8 @@ number\bigint\imath\mp_int_add_value(input_a input_value input_c)
 <a id="method-capi_5d2ffadd6783e2b3"></a>
 ## `mp_int_alloc`
 
+Выделяет в heap новый `mpz_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
+
 ### Аргументы
 
 Без аргументов.
@@ -365,8 +367,6 @@ number\bigint\imath\mp_int_add_value(input_a input_value input_c)
 ```c
 mp_int mp_int_alloc ( void )
 ```
-
-Выделяет в heap новый `mpz_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
 **Нативный результат:** `mp_int`.
 
@@ -386,6 +386,8 @@ number\bigint\imath\mp_int_alloc()
 <a id="method-capi_4d775b35e5bd191f"></a>
 ## `mp_int_binary_len`
 
+Возвращает количество byte, представляющих `z` в дополнительном двоичном файле 2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -397,8 +399,6 @@ number\bigint\imath\mp_int_alloc()
 ```c
 mp_size mp_int_binary_len ( mp_int z )
 ```
-
-Возвращает количество byte, представляющих `z` в дополнительном двоичном файле 2.
 
 **Нативный результат:** `mp_size`.
 
@@ -433,6 +433,8 @@ ReadMpIntBinaryLen:
 <a id="method-capi_f6555e5f00705415"></a>
 ## `mp_int_clear`
 
+Освобождает storage, используемое `z`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -442,8 +444,6 @@ ReadMpIntBinaryLen:
 ```c
 void mp_int_clear ( mp_int z )
 ```
-
-Освобождает storage, используемое `z`.
 
 **Нативный результат:** `void`.
 
@@ -463,6 +463,8 @@ number\bigint\imath\mp_int_clear(input_z)
 <a id="method-capi_28ef9e3874b200d0"></a>
 ## `mp_int_compare`
 
+Возвращает компаратор `a` и `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -475,8 +477,6 @@ number\bigint\imath\mp_int_clear(input_z)
 ```c
 int mp_int_compare ( mp_int a , mp_int b )
 ```
-
-Возвращает компаратор `a` и `b`.
 
 **Нативный результат:** `int`.
 
@@ -496,6 +496,8 @@ number\bigint\imath\mp_int_compare(input_a input_b)
 <a id="method-capi_58741ae668a8c73a"></a>
 ## `mp_int_compare_unsigned`
 
+Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -508,8 +510,6 @@ number\bigint\imath\mp_int_compare(input_a input_b)
 ```c
 int mp_int_compare_unsigned ( mp_int a , mp_int b )
 ```
-
-Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
 **Нативный результат:** `int`.
 
@@ -529,6 +529,8 @@ number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
 <a id="method-capi_ed591dcb02fc1dd1"></a>
 ## `mp_int_compare_uvalue`
 
+Возвращает компаратор `z` и unsigned значения `uv`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -541,8 +543,6 @@ number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
 ```c
 int mp_int_compare_uvalue ( mp_int z , mp_usmall uv )
 ```
-
-Возвращает компаратор `z` и unsigned значения `uv`.
 
 **Нативный результат:** `int`.
 
@@ -562,6 +562,8 @@ number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 <a id="method-capi_49f432690079a7f5"></a>
 ## `mp_int_compare_value`
 
+Возвращает компаратор `z` и значения со знаком `v`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -574,8 +576,6 @@ number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 ```c
 int mp_int_compare_value ( mp_int z , mp_small v )
 ```
-
-Возвращает компаратор `z` и значения со знаком `v`.
 
 **Нативный результат:** `int`.
 
@@ -595,6 +595,8 @@ number\bigint\imath\mp_int_compare_value(input_z input_v)
 <a id="method-capi_c005a5e48cc4df6e"></a>
 ## `mp_int_compare_zero`
 
+Возвращает компаратор `z` и нуля.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -606,8 +608,6 @@ number\bigint\imath\mp_int_compare_value(input_z input_v)
 ```c
 int mp_int_compare_zero ( mp_int z )
 ```
-
-Возвращает компаратор `z` и нуля.
 
 **Нативный результат:** `int`.
 
@@ -627,6 +627,8 @@ number\bigint\imath\mp_int_compare_zero(input_z)
 <a id="method-capi_d243b2a5a275e3e0"></a>
 ## `mp_int_copy`
 
+Заменяет значение `c` копией значения `a`. Новая memory не выделяется, если `a` не имеет более значащих цифр, чем выделено `c`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -639,8 +641,6 @@ number\bigint\imath\mp_int_compare_zero(input_z)
 ```c
 mp_result mp_int_copy ( mp_int a , mp_int c )
 ```
-
-Заменяет значение `c` копией значения `a`. Новая memory не выделяется, если `a` не имеет более значащих цифр, чем выделено `c`.
 
 **Нативный результат:** `mp_result`.
 
@@ -660,6 +660,8 @@ number\bigint\imath\mp_int_copy(input_a input_c)
 <a id="method-capi_4035b2b0b90684c3"></a>
 ## `mp_int_count_bits`
 
+Возвращает количество значащих bit в `z`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -671,8 +673,6 @@ number\bigint\imath\mp_int_copy(input_a input_c)
 ```c
 mp_size mp_int_count_bits ( mp_int z )
 ```
-
-Возвращает количество значащих bit в `z`.
 
 **Нативный результат:** `mp_size`.
 
@@ -707,6 +707,8 @@ ReadMpIntCountBits:
 <a id="method-capi_c4a5d88c5d657b33"></a>
 ## `mp_int_default_precision`
 
+Устанавливает количество цифр по умолчанию, выделенное для `mp_int`, созданного `mp_int_init_size()` с помощью `prec == 0`. Распределения округляются до кратных этому значению. `MP_DEFAULT_PREC` — значение по умолчанию. Требуется `ndigits > 0`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -716,8 +718,6 @@ ReadMpIntCountBits:
 ```c
 void mp_int_default_precision ( mp_size ndigits )
 ```
-
-Устанавливает количество цифр по умолчанию, выделенное для `mp_int`, созданного `mp_int_init_size()` с помощью `prec == 0`. Распределения округляются до кратных этому значению. `MP_DEFAULT_PREC` — значение по умолчанию. Требуется `ndigits > 0`.
 
 **Нативный результат:** `void`.
 
@@ -750,6 +750,8 @@ if: hasItem
 <a id="method-capi_31417285b56fcab7"></a>
 ## `mp_int_div`
 
+Устанавливает `q` и `r` в частное и остаток от `a / b`, так что уравнение `a == b*q + r` удовлетворяется и `0 <= |r| < |b|`. Деление по степеням 2 обнаруживается и эффективно обрабатывается.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -765,10 +767,6 @@ if: hasItem
 mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )
 ```
 
-Устанавливает `q` и `r` в частное и остаток от `a / b`, так что уравнение `a == b*q + r` удовлетворяется и `0 <= |r| < |b|`. Деление по степеням 2 обнаруживается и эффективно обрабатывается.
-
-Любой из `q` или `r` может быть NULL, но не оба, и `q` и `r` не могут указывать на одно и то же значение.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_div`](../number.lm2#L936):**
@@ -776,6 +774,13 @@ mp_result mp_int_div ( mp_int a , mp_int b , mp_int q , mp_int r )
 ```lm2
 number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Любой из `q` или `r` может быть NULL, но не оба, и `q` и `r` не могут указывать на одно и то же значение.
+
+</details>
 
 **Реализация C:** [imath.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-734)
 
@@ -786,6 +791,8 @@ number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 
 <a id="method-capi_3f3907bcb31b2ee0"></a>
 ## `mp_int_div_pow2`
+
+Устанавливает `q` и `r` в частное и остаток от `a / 2^p2`. Это особый случай деления на степени двойки, который более эффективен, чем обычное деление. Обратите внимание, что `mp_int_div()` автоматически обрабатывает этот случай. Эта function предназначена для случаев, когда у вас есть только показатель степени.
 
 ### Аргументы
 
@@ -801,8 +808,6 @@ number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
 ```c
 mp_result mp_int_div_pow2 ( mp_int a , mp_small p2 , mp_int q , mp_int r )
 ```
-
-Устанавливает `q` и `r` в частное и остаток от `a / 2^p2`. Это особый случай деления на степени двойки, который более эффективен, чем обычное деление. Обратите внимание, что `mp_int_div()` автоматически обрабатывает этот случай. Эта function предназначена для случаев, когда у вас есть только показатель степени.
 
 **Нативный результат:** `mp_result`.
 
@@ -822,6 +827,8 @@ number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 <a id="method-capi_226aaceb3fbbdfe0"></a>
 ## `mp_int_div_value`
 
+Устанавливает `q` и `*r` в частное и остаток от `a / value`. Деление по степеням 2 обнаруживается и эффективно обрабатывается. Остаток закреплен за `0 <= *r < b`. Любой из `q` или `r` может быть NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -836,8 +843,6 @@ number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 ```c
 mp_result mp_int_div_value ( mp_int a , mp_small value , mp_int q , mp_small * r )
 ```
-
-Устанавливает `q` и `*r` в частное и остаток от `a / value`. Деление по степеням 2 обнаруживается и эффективно обрабатывается. Остаток закреплен за `0 <= *r < b`. Любой из `q` или `r` может быть NULL.
 
 **Нативный результат:** `mp_result`.
 
@@ -857,6 +862,8 @@ number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 <a id="method-capi_931e35ff38e82c55"></a>
 ## `mp_int_divisible_value`
 
+Сообщает, делится ли `a` на `v`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -869,8 +876,6 @@ number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 ```c
 bool mp_int_divisible_value ( mp_int a , mp_small v )
 ```
-
-Сообщает, делится ли `a` на `v`.
 
 **Нативный результат:** `bool`.
 
@@ -904,6 +909,8 @@ if: flag
 <a id="method-capi_0cd46d6c9fb571c6"></a>
 ## `mp_int_egcd`
 
+Устанавливает для `c` наибольший общий делитель `a` и `b`, а для `x` и `y` — значения, удовлетворяющие тождеству Безу `gcd(a, b) = ax + by`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -920,12 +927,6 @@ if: flag
 mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )
 ```
 
-Устанавливает для `c` наибольший общий делитель `a` и `b`, а для `x` и `y` — значения, удовлетворяющие тождеству Безу `gcd(a, b) = ax + by`.
-
-Он возвращает `MP_UNDEF`, если GCD не определен, например, если `a` и `b` оба равны нулю.
-
-Это снова двоичный алгоритм GCD, но на этот раз мы отслеживаем элементарные матричные операции по ходу дела, поэтому мы можем получить значения x и y, удовлетворяющие c = ax + by.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_egcd`](../number.lm2#L902):**
@@ -933,6 +934,15 @@ mp_result mp_int_egcd ( mp_int a , mp_int b , mp_int c , mp_int x , mp_int y )
 ```lm2
 number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Он возвращает `MP_UNDEF`, если GCD не определен, например, если `a` и `b` оба равны нулю.
+
+Это снова двоичный алгоритм GCD, но на этот раз мы отслеживаем элементарные матричные операции по ходу дела, поэтому мы можем получить значения x и y, удовлетворяющие c = ax + by.
+
+</details>
 
 **Реализация C:** [imath.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1175)
 
@@ -943,6 +953,8 @@ number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 
 <a id="method-capi_f662a9524940e68c"></a>
 ## `mp_int_expt`
+
+Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
 ### Аргументы
 
@@ -957,8 +969,6 @@ number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
 ```c
 mp_result mp_int_expt ( mp_int a , mp_small b , mp_int c )
 ```
-
-Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
 **Нативный результат:** `mp_result`.
 
@@ -978,6 +988,8 @@ number\bigint\imath\mp_int_expt(input_a input_b input_c)
 <a id="method-capi_c1beb035c3b8a404"></a>
 ## `mp_int_expt_full`
 
+Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`), если `b < 0`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -991,8 +1003,6 @@ number\bigint\imath\mp_int_expt(input_a input_b input_c)
 ```c
 mp_result mp_int_expt_full ( mp_int a , mp_int b , mp_int c )
 ```
-
-Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`), если `b < 0`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1012,6 +1022,8 @@ number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
 <a id="method-capi_3797a1aa9e1d36b9"></a>
 ## `mp_int_expt_value`
 
+Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1025,8 +1037,6 @@ number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
 ```c
 mp_result mp_int_expt_value ( mp_small a , mp_small b , mp_int c )
 ```
-
-Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1046,6 +1056,8 @@ number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
 <a id="method-capi_e364ac30c62b8c42"></a>
 ## `mp_int_exptmod`
 
+Устанавливает для `c` значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1060,8 +1072,6 @@ number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
 ```c
 mp_result mp_int_exptmod ( mp_int a , mp_int b , mp_int m , mp_int c )
 ```
-
-Устанавливает для `c` значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1081,6 +1091,8 @@ number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 <a id="method-capi_b2ba632e27016e7a"></a>
 ## `mp_int_exptmod_bvalue`
 
+Устанавливает для `c` значение `value`, возведенное в степень `b` по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1095,8 +1107,6 @@ number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 ```c
 mp_result mp_int_exptmod_bvalue ( mp_small value , mp_int b , mp_int m , mp_int c )
 ```
-
-Устанавливает для `c` значение `value`, возведенное в степень `b` по модулю `m`. Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1116,6 +1126,8 @@ number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 <a id="method-capi_1310bc4b8815a33e"></a>
 ## `mp_int_exptmod_evalue`
 
+Устанавливает для `c` значение `a`, возведенное в степень `value` по модулю `m`. Он возвращает `MP_RANGE`, если `value < 0`, или `MP_UNDEF`, если `m == 0`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1130,8 +1142,6 @@ number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 ```c
 mp_result mp_int_exptmod_evalue ( mp_int a , mp_small value , mp_int m , mp_int c )
 ```
-
-Устанавливает для `c` значение `a`, возведенное в степень `value` по модулю `m`. Он возвращает `MP_RANGE`, если `value < 0`, или `MP_UNDEF`, если `m == 0`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1151,6 +1161,8 @@ number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 <a id="method-capi_fea09f096e2b1d49"></a>
 ## `mp_int_exptmod_known`
 
+Устанавливает `c` в значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`, с учетом заранее вычисленной константы приведения `mu`, определенной для алгоритма модульного приведения Барретта.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1167,10 +1179,6 @@ number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp_int c )
 ```
 
-Устанавливает `c` в значение `a`, возведенное в степень `b`, уменьшенное по модулю `m`, с учетом заранее вычисленной константы приведения `mu`, определенной для алгоритма модульного приведения Барретта.
-
-Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_exptmod_known`](../number.lm2#L809):**
@@ -1178,6 +1186,13 @@ mp_result mp_int_exptmod_known ( mp_int a , mp_int b , mp_int m , mp_int mu , mp
 ```lm2
 number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Он возвращает `MP_RANGE`, если `b < 0`, или `MP_UNDEF`, если `m == 0`.
+
+</details>
 
 **Реализация C:** [imath.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1048)
 
@@ -1189,6 +1204,8 @@ number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_
 <a id="method-capi_1c6d156e5ad62687"></a>
 ## `mp_int_free`
 
+Освобождает storage, используемое `z`, а также сам `z`. Это следует использовать только для `z`, выделенного `mp_int_alloc()`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1198,8 +1215,6 @@ number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_
 ```c
 void mp_int_free ( mp_int z )
 ```
-
-Освобождает storage, используемое `z`, а также сам `z`. Это следует использовать только для `z`, выделенного `mp_int_alloc()`.
 
 **Нативный результат:** `void`.
 
@@ -1219,6 +1234,8 @@ number\bigint\imath\mp_int_free(input_z)
 <a id="method-capi_f23ac49ce2bca728"></a>
 ## `mp_int_gcd`
 
+Устанавливает `c` как наибольший общий делитель `a` и `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1233,12 +1250,6 @@ number\bigint\imath\mp_int_free(input_z)
 mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )
 ```
 
-Устанавливает `c` как наибольший общий делитель `a` и `b`.
-
-Он возвращает `MP_UNDEF`, если GCD не определен, например, если `a` и `b` оба равны нулю.
-
-Бинарный алгоритм GCD Йозефа Штейна, 1961
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_gcd`](../number.lm2#L859):**
@@ -1246,6 +1257,15 @@ mp_result mp_int_gcd ( mp_int a , mp_int b , mp_int c )
 ```lm2
 number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Он возвращает `MP_UNDEF`, если GCD не определен, например, если `a` и `b` оба равны нулю.
+
+Бинарный алгоритм GCD Йозефа Штейна, 1961
+
+</details>
 
 **Реализация C:** [imath.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1114)
 
@@ -1256,6 +1276,8 @@ number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 
 <a id="method-capi_9cd02ab70e1ad721"></a>
 ## `mp_int_init`
+
+Инициализирует `z` с точностью в один разряд и устанавливает его значение в ноль. function не может завершиться ошибкой, кроме случая `z == NULL`.
 
 ### Аргументы
 
@@ -1268,8 +1290,6 @@ number\bigint\imath\mp_int_gcd(input_a input_b input_c)
 ```c
 mp_result mp_int_init ( mp_int z )
 ```
-
-Инициализирует `z` с точностью в один разряд и устанавливает его значение в ноль. function не может завершиться ошибкой, кроме случая `z == NULL`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1289,6 +1309,8 @@ number\bigint\imath\mp_int_init(input_z)
 <a id="method-capi_70ec603aec211b81"></a>
 ## `mp_int_init_copy`
 
+Инициализирует `z` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1301,8 +1323,6 @@ number\bigint\imath\mp_int_init(input_z)
 ```c
 mp_result mp_int_init_copy ( mp_int z , mp_int old )
 ```
-
-Инициализирует `z` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
 **Нативный результат:** `mp_result`.
 
@@ -1322,6 +1342,8 @@ number\bigint\imath\mp_int_init_copy(input_z input_old)
 <a id="method-capi_59bd4bcdd34f3bda"></a>
 ## `mp_int_init_size`
 
+Инициализирует `z`, используя не менее `prec` цифр памяти, и устанавливает его в ноль. Если `prec` равен нулю, используется точность по умолчанию. В любом случае размер округляется до ближайшего кратного размера слова.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1334,8 +1356,6 @@ number\bigint\imath\mp_int_init_copy(input_z input_old)
 ```c
 mp_result mp_int_init_size ( mp_int z , mp_size prec )
 ```
-
-Инициализирует `z`, используя не менее `prec` цифр памяти, и устанавливает его в ноль. Если `prec` равен нулю, используется точность по умолчанию. В любом случае размер округляется до ближайшего кратного размера слова.
 
 **Нативный результат:** `mp_result`.
 
@@ -1355,6 +1375,8 @@ number\bigint\imath\mp_int_init_size(input_z input_prec)
 <a id="method-capi_5508fc498619a890"></a>
 ## `mp_int_init_uvalue`
 
+Инициализирует `z` указанным unsigned `value` с точностью по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1367,8 +1389,6 @@ number\bigint\imath\mp_int_init_size(input_z input_prec)
 ```c
 mp_result mp_int_init_uvalue ( mp_int z , mp_usmall uvalue )
 ```
-
-Инициализирует `z` указанным unsigned `value` с точностью по умолчанию.
 
 **Нативный результат:** `mp_result`.
 
@@ -1388,6 +1408,8 @@ number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 <a id="method-capi_b56e9ea04452b660"></a>
 ## `mp_int_init_value`
 
+Инициализирует `z` указанным знаком `value` с точностью по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1400,8 +1422,6 @@ number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 ```c
 mp_result mp_int_init_value ( mp_int z , mp_small value )
 ```
-
-Инициализирует `z` указанным знаком `value` с точностью по умолчанию.
 
 **Нативный результат:** `mp_result`.
 
@@ -1421,6 +1441,8 @@ number\bigint\imath\mp_int_init_value(input_z input_value)
 <a id="method-capi_bfef9b59978f030f"></a>
 ## `mp_int_invmod`
 
+Устанавливает `c` в мультипликативное значение, обратное `a` по модулю `m`, если он существует. Вычисляется наименьший неотрицательный представитель class конгруэнтности.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1435,10 +1457,6 @@ number\bigint\imath\mp_int_init_value(input_z input_value)
 mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )
 ```
 
-Устанавливает `c` в мультипликативное значение, обратное `a` по модулю `m`, если он существует. Вычисляется наименьший неотрицательный представитель class конгруэнтности.
-
-Он возвращает `MP_UNDEF`, если инверсия не существует, или `MP_RANGE`, если `a == 0` or `m <= 0`.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_invmod`](../number.lm2#L1004):**
@@ -1446,6 +1464,13 @@ mp_result mp_int_invmod ( mp_int a , mp_int m , mp_int c )
 ```lm2
 number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Он возвращает `MP_UNDEF`, если инверсия не существует, или `MP_RANGE`, если `a == 0` or `m <= 0`.
+
+</details>
 
 **Реализация C:** [imath.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1082)
 
@@ -1456,6 +1481,8 @@ number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 
 <a id="method-capi_c2a6fddac5e7cdd7"></a>
 ## `mp_int_is_even`
+
+Сообщает, является ли `z` четным, имея остаток 0 при делении на 2.
 
 ### Аргументы
 
@@ -1468,8 +1495,6 @@ number\bigint\imath\mp_int_invmod(input_a input_m input_c)
 ```c
 static inline bool mp_int_is_even ( mp_int z )
 ```
-
-Сообщает, является ли `z` четным, имея остаток 0 при делении на 2.
 
 **Нативный результат:** `bool`.
 
@@ -1489,6 +1514,8 @@ number\bigint\imath\mp_int_is_even(input_z)
 <a id="method-capi_dfac7ebaa3ab30bf"></a>
 ## `mp_int_is_odd`
 
+Сообщает, является ли `z` нечетным, имея остаток 1 при делении на 2.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1500,8 +1527,6 @@ number\bigint\imath\mp_int_is_even(input_z)
 ```c
 static inline bool mp_int_is_odd ( mp_int z )
 ```
-
-Сообщает, является ли `z` нечетным, имея остаток 1 при делении на 2.
 
 **Нативный результат:** `bool`.
 
@@ -1535,6 +1560,8 @@ if: flag
 <a id="method-capi_c6478bccac6c5fc4"></a>
 ## `mp_int_is_pow2`
 
+Возвращает `k >= 0` так, что `z` — это `2^k`, если такой `k` существует. Если такого `k` не существует, function возвращает -1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1546,8 +1573,6 @@ if: flag
 ```c
 int mp_int_is_pow2 ( mp_int z )
 ```
-
-Возвращает `k >= 0` так, что `z` — это `2^k`, если такой `k` существует. Если такого `k` не существует, function возвращает -1.
 
 **Нативный результат:** `int`.
 
@@ -1567,6 +1592,8 @@ number\bigint\imath\mp_int_is_pow2(input_z)
 <a id="method-capi_24fc9dc031de6058"></a>
 ## `mp_int_lcm`
 
+Устанавливает `c` как наименьшее общее кратное `a` и `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1581,10 +1608,6 @@ number\bigint\imath\mp_int_is_pow2(input_z)
 mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )
 ```
 
-Устанавливает `c` как наименьшее общее кратное `a` и `b`.
-
-Он возвращает `MP_UNDEF`, если LCM не определен, например, если `a` и `b` оба равны нулю.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_lcm`](../number.lm2#L867):**
@@ -1592,6 +1615,13 @@ mp_result mp_int_lcm ( mp_int a , mp_int b , mp_int c )
 ```lm2
 number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Он возвращает `MP_UNDEF`, если LCM не определен, например, если `a` и `b` оба равны нулю.
+
+</details>
 
 **Реализация C:** [imath.c:1272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1272)
 
@@ -1602,6 +1632,8 @@ number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 
 <a id="method-capi_f872e5d5283e216b"></a>
 ## `mp_int_mod`
+
+Устанавливает `c` в остаток `a / m`. Он возвращает `MP_UNDEF`, если `m == 0`, или `MP_RANGE`, если `m < 0`. В противном случае остаток закрепляется за `0 <= c < m`.
 
 ### Аргументы
 
@@ -1616,8 +1648,6 @@ number\bigint\imath\mp_int_lcm(input_a input_b input_c)
 ```c
 mp_result mp_int_mod ( mp_int a , mp_int m , mp_int c )
 ```
-
-Устанавливает `c` в остаток `a / m`. Он возвращает `MP_UNDEF`, если `m == 0`, или `MP_RANGE`, если `m < 0`. В противном случае остаток закрепляется за `0 <= c < m`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1637,6 +1667,8 @@ number\bigint\imath\mp_int_mod(input_a input_m input_c)
 <a id="method-capi_17ed5bf29462926b"></a>
 ## `mp_int_mod_value`
 
+Устанавливает `*r` в остаток `a / value`. Остаток закреплен за `0 <= r < value`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1650,8 +1682,6 @@ number\bigint\imath\mp_int_mod(input_a input_m input_c)
 ```c
 static inline mp_result mp_int_mod_value ( mp_int a , mp_small value , mp_small * r )
 ```
-
-Устанавливает `*r` в остаток `a / value`. Остаток закреплен за `0 <= r < value`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1671,6 +1701,8 @@ number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
 <a id="method-capi_d66396d4601772dd"></a>
 ## `mp_int_mul`
 
+Устанавливает `c` в продукт `a` и `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1684,8 +1716,6 @@ number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
 ```c
 mp_result mp_int_mul ( mp_int a , mp_int b , mp_int c )
 ```
-
-Устанавливает `c` в продукт `a` и `b`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1705,6 +1735,8 @@ number\bigint\imath\mp_int_mul(input_a input_b input_c)
 <a id="method-capi_e60f0ab22992d195"></a>
 ## `mp_int_mul_pow2`
 
+Устанавливает `c` в продукт `a` и `2^p2`. Требуется `p2 >= 0`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1718,8 +1750,6 @@ number\bigint\imath\mp_int_mul(input_a input_b input_c)
 ```c
 mp_result mp_int_mul_pow2 ( mp_int a , mp_small p2 , mp_int c )
 ```
-
-Устанавливает `c` в продукт `a` и `2^p2`. Требуется `p2 >= 0`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1739,6 +1769,8 @@ number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 <a id="method-capi_8d09e862e98daecd"></a>
 ## `mp_int_mul_value`
 
+Устанавливает `c` в продукт `a` и `value`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1752,8 +1784,6 @@ number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 ```c
 mp_result mp_int_mul_value ( mp_int a , mp_small value , mp_int c )
 ```
-
-Устанавливает `c` в продукт `a` и `value`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1773,6 +1803,8 @@ number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
 <a id="method-capi_b52ac918d1653fb7"></a>
 ## `mp_int_multiply_threshold`
 
+Устанавливает количество цифр, ниже которого при умножении будет использоваться стандартный алгоритм квадратичного умножения "schoolbook", а не алгоритм Карацубы-Офмана. Требуется `ndigits >= sizeof(mp_word)`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1782,8 +1814,6 @@ number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
 ```c
 void mp_int_multiply_threshold ( mp_size ndigits )
 ```
-
-Устанавливает количество цифр, ниже которого при умножении будет использоваться стандартный алгоритм квадратичного умножения "schoolbook", а не алгоритм Карацубы-Офмана. Требуется `ndigits >= sizeof(mp_word)`.
 
 **Нативный результат:** `void`.
 
@@ -1803,6 +1833,8 @@ number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
 <a id="method-capi_ba2bc2199161c812"></a>
 ## `mp_int_neg`
 
+Устанавливает `c` в аддитивную инверсию (отрицание) `a`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1815,8 +1847,6 @@ number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
 ```c
 mp_result mp_int_neg ( mp_int a , mp_int c )
 ```
-
-Устанавливает `c` в аддитивную инверсию (отрицание) `a`.
 
 **Нативный результат:** `mp_result`.
 
@@ -1836,6 +1866,8 @@ number\bigint\imath\mp_int_neg(input_a input_c)
 <a id="method-capi_d847595ac8c9ac00"></a>
 ## `mp_int_read_binary`
 
+Считывает двоичное значение, дополняющее 2, из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` может быть перезаписано во время обработки, однако оно будет восстановлено при возврате function.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1849,8 +1881,6 @@ number\bigint\imath\mp_int_neg(input_a input_c)
 ```c
 mp_result mp_int_read_binary ( mp_int z , unsigned char * buf , int len )
 ```
-
-Считывает двоичное значение, дополняющее 2, из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` может быть перезаписано во время обработки, однако оно будет восстановлено при возврате function.
 
 **Нативный результат:** `mp_result`.
 
@@ -1870,6 +1900,8 @@ number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 <a id="method-capi_d6d75c8af1de6e1a"></a>
 ## `mp_int_read_cstring`
 
+Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1885,14 +1917,6 @@ number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , char * * end )
 ```
 
-Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
-
-Ведущие пробелы игнорируются, а ведущие `+` или `-` интерпретируются как знаковый flag. Обработка останавливается, когда встречается NUL или любой другой символ, выходящий за пределы диапазона для цифры в данном основании.
-
-Если вся string была использована, возвращается `MP_OK`; в противном случае `MP_TRUNC`. возвращается. Если `end` не равен NULL, `*end` , он указывает на первый неиспользуемый byte входной string (byte NUL, если была использована вся string). Это эмулирует поведение стандартной function C `strtol()`.
-
-Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_read_cstring`](../number.lm2#L74):**
@@ -1900,6 +1924,17 @@ mp_result mp_int_read_cstring ( mp_int z , mp_size radix , const char * str , ch
 ```lm2
 number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Ведущие пробелы игнорируются, а ведущие `+` или `-` интерпретируются как знаковый flag. Обработка останавливается, когда встречается NUL или любой другой символ, выходящий за пределы диапазона для цифры в данном основании.
+
+Если вся string была использована, возвращается `MP_OK`; в противном случае `MP_TRUNC`. возвращается. Если `end` не равен NULL, `*end` , он указывает на первый неиспользуемый byte входной string (byte NUL, если была использована вся string). Это эмулирует поведение стандартной function C `strtol()`.
+
+Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
+</details>
 
 **Реализация C:** [imath.c:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1471)
 
@@ -1910,6 +1945,8 @@ number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 
 <a id="method-capi_84623b25606c0555"></a>
 ## `mp_int_read_string`
+
+Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
 
 ### Аргументы
 
@@ -1925,7 +1962,16 @@ number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
 mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )
 ```
 
-Считывает string цифр ASCII в указанном `radix` из `str` с нулевым завершением, предоставленного в `z`. Для значений `radix > 10` принимаются буквы `A`..`Z`  или `a`..`z` a. Буквы интерпретируются без учета регистра.
+**Нативный результат:** `mp_result`.
+
+**Форма вызова [`mp_int_read_string`](../number.lm2#L55):**
+
+```lm2
+number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Ведущие пробелы игнорируются, а ведущие `+` или `-` интерпретируются как знаковый flag. Обработка останавливается, когда встречается NUL или любой другой символ, выходящий за пределы диапазона для цифры в данном основании.
 
@@ -1935,13 +1981,7 @@ mp_result mp_int_read_string ( mp_int z , mp_size radix , const char * str )
 
 Считать string с нулевым завершением в z
 
-**Нативный результат:** `mp_result`.
-
-**Форма вызова [`mp_int_read_string`](../number.lm2#L55):**
-
-```lm2
-number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
-```
+</details>
 
 **Реализация C:** [imath.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1467)
 
@@ -1952,6 +1992,8 @@ number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
 
 <a id="method-capi_0ed53a411b8f7a17"></a>
 ## `mp_int_read_unsigned`
+
+Считывает unsigned двоичное значение из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` не изменяется во время обработки.
 
 ### Аргументы
 
@@ -1966,8 +2008,6 @@ number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
 ```c
 mp_result mp_int_read_unsigned ( mp_int z , unsigned char * buf , int len )
 ```
-
-Считывает unsigned двоичное значение из `buf` в `z`, где `len` — длина buffer. Содержимое `buf` не изменяется во время обработки.
 
 **Нативный результат:** `mp_result`.
 
@@ -1987,6 +2027,8 @@ number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 <a id="method-capi_9bfc475f99818b9b"></a>
 ## `mp_int_redux_const`
 
+Устанавливает `c` в константу уменьшения Барретта по модулю `m`. Требуется, чтобы `c` и `m` указывали на разные местоположения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1999,8 +2041,6 @@ number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 ```c
 mp_result mp_int_redux_const ( mp_int m , mp_int c )
 ```
-
-Устанавливает `c` в константу уменьшения Барретта по модулю `m`. Требуется, чтобы `c` и `m` указывали на разные местоположения.
 
 **Нативный результат:** `mp_result`.
 
@@ -2020,6 +2060,8 @@ number\bigint\imath\mp_int_redux_const(input_m input_c)
 <a id="method-capi_d4756115fe9df6f5"></a>
 ## `mp_int_root`
 
+Устанавливает для `c` наибольшее integer, не меньшее `b`-го корня из `a`, используя алгоритм поиска корня Ньютона. Он возвращает `MP_UNDEF`, если `a < 0` и `b` четные.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2034,10 +2076,6 @@ number\bigint\imath\mp_int_redux_const(input_m input_c)
 mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )
 ```
 
-Устанавливает для `c` наибольшее integer, не меньшее `b`-го корня из `a`, используя алгоритм поиска корня Ньютона. Он возвращает `MP_UNDEF`, если `a < 0` и `b` четные.
-
-Реализация method поиска корня Ньютона, основанная на патче, предоставленном Хэлом Финкелем <half@halssoftware.com>, модифицированном М. Дж. Фромбергером.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_root`](../number.lm2#L204):**
@@ -2045,6 +2083,13 @@ mp_result mp_int_root ( mp_int a , mp_small b , mp_int c )
 ```lm2
 number\bigint\imath\mp_int_root(input_a input_b input_c)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Реализация method поиска корня Ньютона, основанная на патче, предоставленном Хэлом Финкелем <half@halssoftware.com>, модифицированном М. Дж. Фромбергером.
+
+</details>
 
 **Реализация C:** [imath.c:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1310)
 
@@ -2055,6 +2100,8 @@ number\bigint\imath\mp_int_root(input_a input_b input_c)
 
 <a id="method-capi_f9108b91d68b06c1"></a>
 ## `mp_int_set_uvalue`
+
+Устанавливает `z` в значение указанного unsigned `value`.
 
 ### Аргументы
 
@@ -2068,8 +2115,6 @@ number\bigint\imath\mp_int_root(input_a input_b input_c)
 ```c
 mp_result mp_int_set_uvalue ( mp_int z , mp_usmall uvalue )
 ```
-
-Устанавливает `z` в значение указанного unsigned `value`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2089,6 +2134,8 @@ number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 <a id="method-capi_2717fa8493ff6241"></a>
 ## `mp_int_set_value`
 
+Устанавливает `z` в значение указанного `value` со знаком.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2101,8 +2148,6 @@ number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 ```c
 mp_result mp_int_set_value ( mp_int z , mp_small value )
 ```
-
-Устанавливает `z` в значение указанного `value` со знаком.
 
 **Нативный результат:** `mp_result`.
 
@@ -2122,6 +2167,8 @@ number\bigint\imath\mp_int_set_value(input_z input_value)
 <a id="method-capi_b82de3fe9268837b"></a>
 ## `mp_int_sqr`
 
+Устанавливает `c` в квадрат `a`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2134,8 +2181,6 @@ number\bigint\imath\mp_int_set_value(input_z input_value)
 ```c
 mp_result mp_int_sqr ( mp_int a , mp_int c )
 ```
-
-Устанавливает `c` в квадрат `a`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2155,6 +2200,8 @@ number\bigint\imath\mp_int_sqr(input_a input_c)
 <a id="method-capi_329d8178587c8d73"></a>
 ## `mp_int_sqrt`
 
+Устанавливает для `c` наибольшее integer, не меньшее квадратного корня из `a`. Это частный случай `mp_int_root()`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2167,8 +2214,6 @@ number\bigint\imath\mp_int_sqr(input_a input_c)
 ```c
 static inline mp_result mp_int_sqrt ( mp_int a , mp_int c )
 ```
-
-Устанавливает для `c` наибольшее integer, не меньшее квадратного корня из `a`. Это частный случай `mp_int_root()`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2204,6 +2249,8 @@ ReadMpIntSqrt:
 <a id="method-capi_b80bee1c7d2efbfd"></a>
 ## `mp_int_string_len`
 
+Сообщает минимальное количество символов, необходимое для представления `z` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2216,8 +2263,6 @@ ReadMpIntSqrt:
 ```c
 mp_size mp_int_string_len ( mp_int z , mp_size radix )
 ```
-
-Сообщает минимальное количество символов, необходимое для представления `z` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 **Нативный результат:** `mp_size`.
 
@@ -2237,6 +2282,8 @@ number\bigint\imath\mp_int_string_len(input_z input_radix)
 <a id="method-capi_e6f519e77770ae96"></a>
 ## `mp_int_sub`
 
+Устанавливает `c` на разницу `a` минус `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2250,8 +2297,6 @@ number\bigint\imath\mp_int_string_len(input_z input_radix)
 ```c
 mp_result mp_int_sub ( mp_int a , mp_int b , mp_int c )
 ```
-
-Устанавливает `c` на разницу `a` минус `b`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2271,6 +2316,8 @@ number\bigint\imath\mp_int_sub(input_a input_b input_c)
 <a id="method-capi_d3be7e16a782a2e5"></a>
 ## `mp_int_sub_value`
 
+Устанавливает `c` на разницу `a` минус `value`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2284,8 +2331,6 @@ number\bigint\imath\mp_int_sub(input_a input_b input_c)
 ```c
 mp_result mp_int_sub_value ( mp_int a , mp_small value , mp_int c )
 ```
-
-Устанавливает `c` на разницу `a` минус `value`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2305,6 +2350,8 @@ number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
 <a id="method-capi_eb88df08dc4c6244"></a>
 ## `mp_int_swap`
 
+Меняет местами значения и storage между `a` и `c`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2315,8 +2362,6 @@ number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
 ```c
 void mp_int_swap ( mp_int a , mp_int c )
 ```
-
-Меняет местами значения и storage между `a` и `c`.
 
 **Нативный результат:** `void`.
 
@@ -2336,6 +2381,8 @@ number\bigint\imath\mp_int_swap(input_a input_c)
 <a id="method-capi_286a280fb38ca646"></a>
 ## `mp_int_to_binary`
 
+Преобразует `z` в дополнительный двоичный файл 2, записывая не более byte `limit` в заданный `buf`. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое buf будет фактически мусором, поскольку function использует buffer как scratch space.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2350,12 +2397,6 @@ number\bigint\imath\mp_int_swap(input_a input_c)
 mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )
 ```
 
-Преобразует `z` в дополнительный двоичный файл 2, записывая не более byte `limit` в заданный `buf`. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое buf будет фактически мусором, поскольку function использует buffer как scratch space.
-
-Двоичное представление `z` находится в базе 256, где цифры упорядочены от наиболее значимого к наименее значимому (сетевой порядок byte).  Старший bit первого byte устанавливается для отрицательных значений и очищается для неотрицательных значений.
-
-В результате неотрицательные значения будут дополнены начальным нулевым byte, если установлен старший byte базовой величины 256.  Этот дополнительный byte учитывается function `mp_int_binary_len()`.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_to_binary`](../number.lm2#L374):**
@@ -2363,6 +2404,15 @@ mp_result mp_int_to_binary ( mp_int z , unsigned char * buf , int limit )
 ```lm2
 number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Двоичное представление `z` находится в базе 256, где цифры упорядочены от наиболее значимого к наименее значимому (сетевой порядок byte).  Старший bit первого byte устанавливается для отрицательных значений и очищается для неотрицательных значений.
+
+В результате неотрицательные значения будут дополнены начальным нулевым byte, если установлен старший byte базовой величины 256.  Этот дополнительный byte учитывается function `mp_int_binary_len()`.
+
+</details>
 
 **Реализация C:** [imath.c:1542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1542)
 
@@ -2373,6 +2423,8 @@ number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 
 <a id="method-capi_473f2adc8e8f2f24"></a>
 ## `mp_int_to_int`
+
+Возвращает `MP_OK`, если `z` можно представить как `mp_small`, иначе `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
 ### Аргументы
 
@@ -2386,8 +2438,6 @@ number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
 ```c
 mp_result mp_int_to_int ( mp_int z , mp_small * out )
 ```
-
-Возвращает `MP_OK`, если `z` можно представить как `mp_small`, иначе `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2407,6 +2457,8 @@ number\bigint\imath\mp_int_to_int(input_z input_out)
 <a id="method-capi_68fcae8ec425509c"></a>
 ## `mp_int_to_string`
 
+Преобразует `z` в string символов с нулевым завершением в указанном `radix`, записывая не более символов `limit` в `str`, включая завершающее значение NUL. Ведущий `-` используется для обозначения отрицательного значения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2422,11 +2474,6 @@ number\bigint\imath\mp_int_to_int(input_z input_out)
 mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )
 ```
 
-Преобразует `z` в string символов с нулевым завершением в указанном `radix`, записывая не более символов `limit` в `str`, включая завершающее значение NUL. Ведущий `-` используется для обозначения отрицательного значения.
-
-Возвращает `MP_TRUNC`, если `limit` слишком мал для записи всего `z`.
-Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_to_string`](../number.lm2#L92):**
@@ -2434,6 +2481,14 @@ mp_result mp_int_to_string ( mp_int z , mp_size radix , char * str , int limit )
 ```lm2
 number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает `MP_TRUNC`, если `limit` слишком мал для записи всего `z`.
+Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
+</details>
 
 **Реализация C:** [imath.c:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1405)
 
@@ -2444,6 +2499,8 @@ number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 
 <a id="method-capi_369b5a6d6e82f4f4"></a>
 ## `mp_int_to_uint`
+
+Возвращает `MP_OK`, если `z` можно представить как `mp_usmall` или `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
 ### Аргументы
 
@@ -2457,8 +2514,6 @@ number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
 ```c
 mp_result mp_int_to_uint ( mp_int z , mp_usmall * out )
 ```
-
-Возвращает `MP_OK`, если `z` можно представить как `mp_usmall` или `MP_RANGE`. Если `out` не равен NULL, `*out` , то для `MP_OK` устанавливается значение `z`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2478,6 +2533,8 @@ number\bigint\imath\mp_int_to_uint(input_z input_out)
 <a id="method-capi_46528c690621ca17"></a>
 ## `mp_int_to_unsigned`
 
+Преобразует величину `z` в unsigned двоичный формат, записывая не более byte `limit` в заданный `buf`. Знак `z` игнорируется, но `z` не изменяется. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое `buf` будет фактически мусором, поскольку function использует buffer в качестве scratch space во время преобразования.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2492,10 +2549,6 @@ number\bigint\imath\mp_int_to_uint(input_z input_out)
 mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )
 ```
 
-Преобразует величину `z` в unsigned двоичный формат, записывая не более byte `limit` в заданный `buf`. Знак `z` игнорируется, но `z` не изменяется. Возвращает `MP_TRUNC`, если предел buffer слишком мал, чтобы вместить все значение. Если это произойдет, содержимое `buf` будет фактически мусором, поскольку function использует buffer в качестве scratch space во время преобразования.
-
-Двоичное представление `z` находится в базе 256, где цифры упорядочены от наиболее значимого к наименее значимому (сетевой порядок byte).
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_int_to_unsigned`](../number.lm2#L385):**
@@ -2503,6 +2556,13 @@ mp_result mp_int_to_unsigned ( mp_int z , unsigned char * buf , int limit )
 ```lm2
 number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Двоичное представление `z` находится в базе 256, где цифры упорядочены от наиболее значимого к наименее значимому (сетевой порядок byte).
+
+</details>
 
 **Реализация C:** [imath.c:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=ru#line-1598)
 
@@ -2513,6 +2573,8 @@ number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 
 <a id="method-capi_c824387efddb610e"></a>
 ## `mp_int_unsigned_len`
+
+Возвращает количество byte, необходимое для представления `z` как unsigned двоичного значения в базе 256.
 
 ### Аргументы
 
@@ -2525,8 +2587,6 @@ number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
 ```c
 mp_size mp_int_unsigned_len ( mp_int z )
 ```
-
-Возвращает количество byte, необходимое для представления `z` как unsigned двоичного значения в базе 256.
 
 **Нативный результат:** `mp_size`.
 
@@ -2546,6 +2606,8 @@ number\bigint\imath\mp_int_unsigned_len(input_z)
 <a id="method-capi_b795f89fa70a50ac"></a>
 ## `mp_int_zero`
 
+Устанавливает `z` в ноль. Выделенное storage `z` не изменяется.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2555,8 +2617,6 @@ number\bigint\imath\mp_int_unsigned_len(input_z)
 ```c
 void mp_int_zero ( mp_int z )
 ```
-
-Устанавливает `z` в ноль. Выделенное storage `z` не изменяется.
 
 **Нативный результат:** `void`.
 
@@ -2576,6 +2636,8 @@ number\bigint\imath\mp_int_zero(input_z)
 <a id="method-capi_f07f86521bc86108"></a>
 ## `mp_rat_abs`
 
+Устанавливает `c` в абсолютное значение `a`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2588,8 +2650,6 @@ number\bigint\imath\mp_int_zero(input_z)
 ```c
 mp_result mp_rat_abs ( mp_rat a , mp_rat c )
 ```
-
-Устанавливает `c` в абсолютное значение `a`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2609,6 +2669,8 @@ number\bigint\imath\mp_rat_abs(input_a input_c)
 <a id="method-capi_c4eb05351ba24690"></a>
 ## `mp_rat_add`
 
+Устанавливает `c` в сумму `a` и `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2622,8 +2684,6 @@ number\bigint\imath\mp_rat_abs(input_a input_c)
 ```c
 mp_result mp_rat_add ( mp_rat a , mp_rat b , mp_rat c )
 ```
-
-Устанавливает `c` в сумму `a` и `b`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2643,6 +2703,8 @@ number\bigint\imath\mp_rat_add(input_a input_b input_c)
 <a id="method-capi_b23fb5c0f7f1da01"></a>
 ## `mp_rat_add_int`
 
+Устанавливает `c` в сумму `a` и integer `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2656,8 +2718,6 @@ number\bigint\imath\mp_rat_add(input_a input_b input_c)
 ```c
 mp_result mp_rat_add_int ( mp_rat a , mp_int b , mp_rat c )
 ```
-
-Устанавливает `c` в сумму `a` и integer `b`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2677,6 +2737,8 @@ number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
 <a id="method-capi_6f86228b28f84d07"></a>
 ## `mp_rat_alloc`
 
+Выделяет в heap новый `mpq_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
+
 ### Аргументы
 
 Без аргументов.
@@ -2686,8 +2748,6 @@ number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
 ```c
 mp_rat mp_rat_alloc ( void )
 ```
-
-Выделяет в heap новый `mpq_t` с нулевым значением, возвращая NULL в случае ошибки. Единственная возможная ошибка — нехватка memory.
 
 **Нативный результат:** `mp_rat`.
 
@@ -2707,6 +2767,8 @@ number\bigint\imath\mp_rat_alloc()
 <a id="method-capi_30bff19178cfebf1"></a>
 ## `mp_rat_clear`
 
+Освобождает storage, используемое `r`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2716,8 +2778,6 @@ number\bigint\imath\mp_rat_alloc()
 ```c
 void mp_rat_clear ( mp_rat r )
 ```
-
-Освобождает storage, используемое `r`.
 
 **Нативный результат:** `void`.
 
@@ -2737,6 +2797,8 @@ number\bigint\imath\mp_rat_clear(input_r)
 <a id="method-capi_6f1c6f444a15142b"></a>
 ## `mp_rat_compare`
 
+Возвращает компаратор `a` и `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2749,8 +2811,6 @@ number\bigint\imath\mp_rat_clear(input_r)
 ```c
 int mp_rat_compare ( mp_rat a , mp_rat b )
 ```
-
-Возвращает компаратор `a` и `b`.
 
 **Нативный результат:** `int`.
 
@@ -2770,6 +2830,8 @@ number\bigint\imath\mp_rat_compare(input_a input_b)
 <a id="method-capi_24fed9fa4d24941e"></a>
 ## `mp_rat_compare_unsigned`
 
+Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2782,8 +2844,6 @@ number\bigint\imath\mp_rat_compare(input_a input_b)
 ```c
 int mp_rat_compare_unsigned ( mp_rat a , mp_rat b )
 ```
-
-Возвращает компаратор величин `a` и `b`, независимо от их знаков. Ни `a`, ни `b` не изменяются при сравнении.
 
 **Нативный результат:** `int`.
 
@@ -2803,6 +2863,8 @@ number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 <a id="method-capi_a1086fd046ebdd7c"></a>
 ## `mp_rat_compare_value`
 
+Возвращает компаратор `r` и signed отношения `n / d`. Он возвращает `MP_UNDEF`, если `d` равен нулю.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2816,8 +2878,6 @@ number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 ```c
 int mp_rat_compare_value ( mp_rat r , mp_small n , mp_small d )
 ```
-
-Возвращает компаратор `r` и signed отношения `n / d`. Он возвращает `MP_UNDEF`, если `d` равен нулю.
 
 **Нативный результат:** `int`.
 
@@ -2837,6 +2897,8 @@ number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 <a id="method-capi_2cd1b46b20b44186"></a>
 ## `mp_rat_compare_zero`
 
+Возвращает компаратор `r` и нуля.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2848,8 +2910,6 @@ number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 ```c
 int mp_rat_compare_zero ( mp_rat r )
 ```
-
-Возвращает компаратор `r` и нуля.
 
 **Нативный результат:** `int`.
 
@@ -2869,6 +2929,8 @@ number\bigint\imath\mp_rat_compare_zero(input_r)
 <a id="method-capi_7a4fc3b0b31d2e1c"></a>
 ## `mp_rat_copy`
 
+Устанавливает `c` в копию значения `a`. Новая memory не выделяется, если только терм `a` не имеет более значащих цифр, чем выделенный соответствующий терм `c`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2881,8 +2943,6 @@ number\bigint\imath\mp_rat_compare_zero(input_r)
 ```c
 mp_result mp_rat_copy ( mp_rat a , mp_rat c )
 ```
-
-Устанавливает `c` в копию значения `a`. Новая memory не выделяется, если только терм `a` не имеет более значащих цифр, чем выделенный соответствующий терм `c`.
 
 **Нативный результат:** `mp_result`.
 
@@ -2902,6 +2962,8 @@ number\bigint\imath\mp_rat_copy(input_a input_c)
 <a id="method-capi_936f8596980e70a6"></a>
 ## `mp_rat_decimal_len`
 
+Сообщает длину в byte buffer, необходимого для преобразования `r` с помощью function `mp_rat_to_decimal()` с указанными `radix` и `prec`. Оценка размера buffer может немного превышать фактическую требуемую емкость.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2915,8 +2977,6 @@ number\bigint\imath\mp_rat_copy(input_a input_c)
 ```c
 mp_size mp_rat_decimal_len ( mp_rat r , mp_size radix , mp_size prec )
 ```
-
-Сообщает длину в byte buffer, необходимого для преобразования `r` с помощью function `mp_rat_to_decimal()` с указанными `radix` и `prec`. Оценка размера buffer может немного превышать фактическую требуемую емкость.
 
 **Нативный результат:** `mp_size`.
 
@@ -2936,6 +2996,8 @@ number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 <a id="method-capi_895d13f9d2c85fec"></a>
 ## `mp_rat_decompose`
 
+Устанавливает `ipart` в целую часть `r`, а `fpart` в разность `r - ipart`. Если `r < 0`, то знаки `ipart` и `fpart` также будут отрицательными, если только они не равны нулю.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2950,12 +3012,6 @@ number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )
 ```
 
-Устанавливает `ipart` в целую часть `r`, а `fpart` в разность `r - ipart`. Если `r < 0`, то знаки `ipart` и `fpart` также будут отрицательными, если только они не равны нулю.
-
-По крайней мере один из `ipart` и `fpart` не должен быть NULL.
-Если `ipart` равен NULL, целая часть отбрасывается.
-Если `fpart` равен NULL, дробная часть отбрасывается.
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_rat_decompose`](../number.lm2#L475):**
@@ -2963,6 +3019,15 @@ mp_result mp_rat_decompose ( mp_rat r , mp_int ipart , mp_rat fpart )
 ```lm2
 number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+По крайней мере один из `ipart` и `fpart` не должен быть NULL.
+Если `ipart` равен NULL, целая часть отбрасывается.
+Если `fpart` равен NULL, дробная часть отбрасывается.
+
+</details>
 
 **Реализация C:** [imrat.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-359)
 
@@ -2973,6 +3038,8 @@ number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 
 <a id="method-capi_b8554b551bafdefc"></a>
 ## `mp_rat_denom`
+
+Устанавливает `z` в копию знаменателя `r`.
 
 ### Аргументы
 
@@ -2986,8 +3053,6 @@ number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
 ```c
 mp_result mp_rat_denom ( mp_rat r , mp_int z )
 ```
-
-Устанавливает `z` в копию знаменателя `r`.
 
 **Нативный результат:** `mp_result`.
 
@@ -3007,6 +3072,8 @@ number\bigint\imath\mp_rat_denom(input_r input_z)
 <a id="method-capi_da4c46ca09d72adc"></a>
 ## `mp_rat_denom_ref`
 
+Возвращает pointer на знаменатель `r`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3018,8 +3085,6 @@ number\bigint\imath\mp_rat_denom(input_r input_z)
 ```c
 mp_int mp_rat_denom_ref ( mp_rat r )
 ```
-
-Возвращает pointer на знаменатель `r`.
 
 **Нативный результат:** `mp_int`.
 
@@ -3039,6 +3104,8 @@ number\bigint\imath\mp_rat_denom_ref(input_r)
 <a id="method-capi_2b90c0fcb939a8b5"></a>
 ## `mp_rat_div`
 
+Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3052,8 +3119,6 @@ number\bigint\imath\mp_rat_denom_ref(input_r)
 ```c
 mp_result mp_rat_div ( mp_rat a , mp_rat b , mp_rat c )
 ```
-
-Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
 **Нативный результат:** `mp_result`.
 
@@ -3073,6 +3138,8 @@ number\bigint\imath\mp_rat_div(input_a input_b input_c)
 <a id="method-capi_7756f6525637e8ac"></a>
 ## `mp_rat_div_int`
 
+Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3086,8 +3153,6 @@ number\bigint\imath\mp_rat_div(input_a input_b input_c)
 ```c
 mp_result mp_rat_div_int ( mp_rat a , mp_int b , mp_rat c )
 ```
-
-Устанавливает для `c` соотношение `a / b`, если это соотношение определено. Он возвращает `MP_UNDEF`, если `b` равен нулю.
 
 **Нативный результат:** `mp_result`.
 
@@ -3107,6 +3172,8 @@ number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
 <a id="method-capi_6f728d6bf0d2ed23"></a>
 ## `mp_rat_expt`
 
+Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3120,8 +3187,6 @@ number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
 ```c
 mp_result mp_rat_expt ( mp_rat a , mp_small b , mp_rat c )
 ```
-
-Устанавливает для `c` значение `a`, возведенное в степень `b`. Он возвращает `MP_RANGE`, если `b < 0`.
 
 **Нативный результат:** `mp_result`.
 
@@ -3141,6 +3206,8 @@ number\bigint\imath\mp_rat_expt(input_a input_b input_c)
 <a id="method-capi_3b6f7a46509d55ae"></a>
 ## `mp_rat_free`
 
+Освобождает storage, используемое `r`, а также сам `r`. Это следует использовать только для `r`, выделенного `mp_rat_alloc()`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3150,8 +3217,6 @@ number\bigint\imath\mp_rat_expt(input_a input_b input_c)
 ```c
 void mp_rat_free ( mp_rat r )
 ```
-
-Освобождает storage, используемое `r`, а также сам `r`. Это следует использовать только для `r`, выделенного `mp_rat_alloc()`.
 
 **Нативный результат:** `void`.
 
@@ -3171,6 +3236,8 @@ number\bigint\imath\mp_rat_free(input_r)
 <a id="method-capi_207f48dc405c5b5b"></a>
 ## `mp_rat_init`
 
+Инициализирует `r` с точностью до цифры 1 и устанавливает ее в ноль. Эта function не может завершиться ошибкой, если `r` не равен NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3182,8 +3249,6 @@ number\bigint\imath\mp_rat_free(input_r)
 ```c
 mp_result mp_rat_init ( mp_rat r )
 ```
-
-Инициализирует `r` с точностью до цифры 1 и устанавливает ее в ноль. Эта function не может завершиться ошибкой, если `r` не равен NULL.
 
 **Нативный результат:** `mp_result`.
 
@@ -3203,6 +3268,8 @@ number\bigint\imath\mp_rat_init(input_r)
 <a id="method-capi_b8a62edcae53a666"></a>
 ## `mp_rat_init_copy`
 
+Инициализирует `r` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3215,8 +3282,6 @@ number\bigint\imath\mp_rat_init(input_r)
 ```c
 mp_result mp_rat_init_copy ( mp_rat r , mp_rat old )
 ```
-
-Инициализирует `r` как копию уже инициализированного значения в `old`. Новая копия не использует общее storage с оригиналом.
 
 **Нативный результат:** `mp_result`.
 
@@ -3236,6 +3301,8 @@ number\bigint\imath\mp_rat_init_copy(input_r input_old)
 <a id="method-capi_99022c396b0b89b3"></a>
 ## `mp_rat_init_size`
 
+Инициализирует `r`, используя не менее `n_prec` цифр для хранения числителя и `d_prec` цифр для хранения знаменателя, а также нулевое значение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3249,10 +3316,6 @@ number\bigint\imath\mp_rat_init_copy(input_r input_old)
 ```c
 mp_result mp_rat_init_size ( mp_rat r , mp_size n_prec , mp_size d_prec )
 ```
-
-Инициализирует `r`, используя не менее `n_prec` цифр для хранения числителя и `d_prec` цифр для хранения знаменателя, а также нулевое значение.
-
-Если любая точность равна нулю, используется точность по умолчанию, округленная до ближайшего размера слова.
 
 **Нативный результат:** `mp_result`.
 
@@ -3279,6 +3342,13 @@ ReadMpRatInitSize:
 
 При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если любая точность равна нулю, используется точность по умолчанию, округленная до ближайшего размера слова.
+
+</details>
+
 **Реализация C:** [imrat.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-76)
 
 Источник: [imrat.h:71](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L71) · [imrat.h:76](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L76) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
@@ -3288,6 +3358,8 @@ ReadMpRatInitSize:
 
 <a id="method-capi_18774102c75c9d7c"></a>
 ## `mp_rat_is_integer`
+
+Сообщает, является ли `r` integer с каноническим знаменателем 1.
 
 ### Аргументы
 
@@ -3300,8 +3372,6 @@ ReadMpRatInitSize:
 ```c
 bool mp_rat_is_integer ( mp_rat r )
 ```
-
-Сообщает, является ли `r` integer с каноническим знаменателем 1.
 
 **Нативный результат:** `bool`.
 
@@ -3321,6 +3391,8 @@ number\bigint\imath\mp_rat_is_integer(input_r)
 <a id="method-capi_a803704972e074a1"></a>
 ## `mp_rat_mul`
 
+Устанавливает `c` в продукт `a` и `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3334,8 +3406,6 @@ number\bigint\imath\mp_rat_is_integer(input_r)
 ```c
 mp_result mp_rat_mul ( mp_rat a , mp_rat b , mp_rat c )
 ```
-
-Устанавливает `c` в продукт `a` и `b`.
 
 **Нативный результат:** `mp_result`.
 
@@ -3355,6 +3425,8 @@ number\bigint\imath\mp_rat_mul(input_a input_b input_c)
 <a id="method-capi_9105874e25186fd0"></a>
 ## `mp_rat_mul_int`
 
+Устанавливает `c` в произведение `a` и integer `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3368,8 +3440,6 @@ number\bigint\imath\mp_rat_mul(input_a input_b input_c)
 ```c
 mp_result mp_rat_mul_int ( mp_rat a , mp_int b , mp_rat c )
 ```
-
-Устанавливает `c` в произведение `a` и integer `b`.
 
 **Нативный результат:** `mp_result`.
 
@@ -3389,6 +3459,8 @@ number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 <a id="method-capi_00a85e93572b2406"></a>
 ## `mp_rat_neg`
 
+Устанавливает `c` в абсолютное значение `a`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3401,8 +3473,6 @@ number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 ```c
 mp_result mp_rat_neg ( mp_rat a , mp_rat c )
 ```
-
-Устанавливает `c` в абсолютное значение `a`.
 
 **Нативный результат:** `mp_result`.
 
@@ -3422,6 +3492,8 @@ number\bigint\imath\mp_rat_neg(input_a input_c)
 <a id="method-capi_e08e388871cc6a1d"></a>
 ## `mp_rat_numer`
 
+Устанавливает `z` в копию числителя `r`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3434,8 +3506,6 @@ number\bigint\imath\mp_rat_neg(input_a input_c)
 ```c
 mp_result mp_rat_numer ( mp_rat r , mp_int z )
 ```
-
-Устанавливает `z` в копию числителя `r`.
 
 **Нативный результат:** `mp_result`.
 
@@ -3455,6 +3525,8 @@ number\bigint\imath\mp_rat_numer(input_r input_z)
 <a id="method-capi_34578fcb3935d52c"></a>
 ## `mp_rat_numer_ref`
 
+Возвращает pointer на числитель `r`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3466,8 +3538,6 @@ number\bigint\imath\mp_rat_numer(input_r input_z)
 ```c
 mp_int mp_rat_numer_ref ( mp_rat r )
 ```
-
-Возвращает pointer на числитель `r`.
 
 **Нативный результат:** `mp_int`.
 
@@ -3502,6 +3572,8 @@ ReadMpRatNumerRef:
 <a id="method-capi_6324c619a1c48b7e"></a>
 ## `mp_rat_read_cdecimal`
 
+Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3516,8 +3588,6 @@ ReadMpRatNumerRef:
 ```c
 mp_result mp_rat_read_cdecimal ( mp_rat r , mp_size radix , const char * str , char * * end )
 ```
-
-Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
 **Нативный результат:** `mp_result`.
 
@@ -3537,6 +3607,8 @@ number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end
 <a id="method-capi_f1a0b5ecc56967b4"></a>
 ## `mp_rat_read_cstring`
 
+Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3551,8 +3623,6 @@ number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end
 ```c
 mp_result mp_rat_read_cstring ( mp_rat r , mp_size radix , const char * str , char * * end )
 ```
-
-Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение. Если `end` не NULL, то `*end` устанавливается так, чтобы указывать на первый неиспользуемый символ в string после анализа.
 
 **Нативный результат:** `mp_result`.
 
@@ -3572,6 +3642,8 @@ number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 <a id="method-capi_b693b785233c4072"></a>
 ## `mp_rat_read_decimal`
 
+Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3585,8 +3657,6 @@ number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 ```c
 mp_result mp_rat_read_decimal ( mp_rat r , mp_size radix , const char * str )
 ```
-
-Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"z.ffff"`, включая flag знака. Он возвращает `MP_UNDEF`, если эффективный знаменатель равен нулю.
 
 **Нативный результат:** `mp_result`.
 
@@ -3606,6 +3676,8 @@ number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 <a id="method-capi_5e217f5e6e1ed70a"></a>
 ## `mp_rat_read_string`
 
+Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3619,8 +3691,6 @@ number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 ```c
 mp_result mp_rat_read_string ( mp_rat r , mp_size radix , const char * str )
 ```
-
-Устанавливает `r` в значение, представленное string с нулевым завершением `str` в format `"n/d"`, включая flag знака. Он возвращает `MP_UNDEF`, если закодированный знаменатель имеет нулевое значение.
 
 **Нативный результат:** `mp_result`.
 
@@ -3640,6 +3710,8 @@ number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 <a id="method-capi_c21089cb931a2c21"></a>
 ## `mp_rat_read_ustring`
 
+Устанавливает `r` в значение, представленное string с нулевым завершением `str`, имеющей один из следующих format, каждый из которых имеет необязательный flag ведущего знака:
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3655,7 +3727,16 @@ number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 mp_result mp_rat_read_ustring ( mp_rat r , mp_size radix , const char * str , char * * end )
 ```
 
-Устанавливает `r` в значение, представленное string с нулевым завершением `str`, имеющей один из следующих format, каждый из которых имеет необязательный flag ведущего знака:
+**Нативный результат:** `mp_result`.
+
+**Форма вызова [`mp_rat_read_ustring`](../number.lm2#L554):**
+
+```lm2
+number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 n : integer format, например. "123" n/d : format соотношения, например, "-12/5" z.ffff : десятичный format, например, "1.627"
 
@@ -3665,13 +3746,7 @@ n : integer format, например. "123" n/d : format соотношения,
 
 Эта function принимает либо обозначение a/b, либо десятичное обозначение.
 
-**Нативный результат:** `mp_result`.
-
-**Форма вызова [`mp_rat_read_ustring`](../number.lm2#L554):**
-
-```lm2
-number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
-```
+</details>
 
 **Реализация C:** [imrat.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-702)
 
@@ -3682,6 +3757,8 @@ number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
 
 <a id="method-capi_093edffecb5608ac"></a>
 ## `mp_rat_recip`
+
+Устанавливает `c` в значение, обратное `a`, если обратное значение определено. Он возвращает `MP_UNDEF`, если `a` равен нулю.
 
 ### Аргументы
 
@@ -3695,8 +3772,6 @@ number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
 ```c
 mp_result mp_rat_recip ( mp_rat a , mp_rat c )
 ```
-
-Устанавливает `c` в значение, обратное `a`, если обратное значение определено. Он возвращает `MP_UNDEF`, если `a` равен нулю.
 
 **Нативный результат:** `mp_result`.
 
@@ -3716,6 +3791,8 @@ number\bigint\imath\mp_rat_recip(input_a input_c)
 <a id="method-capi_6729cd18774009a5"></a>
 ## `mp_rat_reduce`
 
+Сокращает `r` на месте до наименьших значений и канонической формы.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3727,10 +3804,6 @@ number\bigint\imath\mp_rat_recip(input_a input_c)
 ```c
 mp_result mp_rat_reduce ( mp_rat r )
 ```
-
-Сокращает `r` на месте до наименьших значений и канонической формы.
-
-Ноль представлен как 0/1, one как 1/1, , а знаки корректируются таким образом, чтобы знак значения переносился в числитель.
 
 **Нативный результат:** `mp_result`.
 
@@ -3755,6 +3828,13 @@ ReadMpRatReduce:
 
 При вызове `run` получим значение типа `mp_result`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Ноль представлен как 0/1, one как 1/1, , а знаки корректируются таким образом, чтобы знак значения переносился в числитель.
+
+</details>
+
 **Реализация C:** [imrat.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-74)
 
 Источник: [imrat.h:65](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L65) · [imrat.h:69](https://github.com/creachadair/imath/blob/b7271d04621449a07355b9b7272335fd5030b0ae/imrat.h#L69) · [imrat.h:39](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/imath/imrat.h#L39)
@@ -3764,6 +3844,8 @@ ReadMpRatReduce:
 
 <a id="method-capi_1c8f971181dceefa"></a>
 ## `mp_rat_set`
+
+Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
 ### Аргументы
 
@@ -3779,12 +3861,6 @@ ReadMpRatReduce:
 mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )
 ```
 
-Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
-
-По крайней мере один из `numer` и `denom` не должен быть NULL.
-Если `numer` равно NULL, значение `r` установлено на 1 / `denom`.
-. Если `denom` равно NULL, значение `r` установлено на `numer` / 1..
-
 **Нативный результат:** `mp_result`.
 
 **Форма вызова [`mp_rat_set`](../number.lm2#L421):**
@@ -3792,6 +3868,15 @@ mp_result mp_rat_set ( mp_rat r , mp_int numer , mp_int denom )
 ```lm2
 number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+По крайней мере один из `numer` и `denom` не должен быть NULL.
+Если `numer` равно NULL, значение `r` установлено на 1 / `denom`.
+. Если `denom` равно NULL, значение `r` установлено на `numer` / 1..
+
+</details>
 
 **Реализация C:** [imrat.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-102)
 
@@ -3802,6 +3887,8 @@ number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 
 <a id="method-capi_3b166587f8914a12"></a>
 ## `mp_rat_set_uvalue`
+
+Устанавливает значение `r` как отношение unsigned `numer` к unsigned `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
 ### Аргументы
 
@@ -3816,8 +3903,6 @@ number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
 ```c
 mp_result mp_rat_set_uvalue ( mp_rat r , mp_usmall numer , mp_usmall denom )
 ```
-
-Устанавливает значение `r` как отношение unsigned `numer` к unsigned `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
 **Нативный результат:** `mp_result`.
 
@@ -3837,6 +3922,8 @@ number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 <a id="method-capi_bb4bf10c19d0be68"></a>
 ## `mp_rat_set_value`
 
+Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3850,8 +3937,6 @@ number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 ```c
 mp_result mp_rat_set_value ( mp_rat r , mp_small numer , mp_small denom )
 ```
-
-Устанавливает значение `r` в соотношении подписанного `numer` к подписанному `denom`. Он возвращает `MP_UNDEF`, если `denom` равен нулю.
 
 **Нативный результат:** `mp_result`.
 
@@ -3871,6 +3956,8 @@ number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 <a id="method-capi_a4bd8d6caacebd86"></a>
 ## `mp_rat_sign`
 
+Сообщает знак `r`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3882,8 +3969,6 @@ number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 ```c
 mp_sign mp_rat_sign ( mp_rat r )
 ```
-
-Сообщает знак `r`.
 
 **Нативный результат:** `mp_sign`.
 
@@ -3903,6 +3988,8 @@ number\bigint\imath\mp_rat_sign(input_r)
 <a id="method-capi_399cc43d1c10239e"></a>
 ## `mp_rat_string_len`
 
+Сообщает минимальное количество символов, необходимое для представления `r` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3915,8 +4002,6 @@ number\bigint\imath\mp_rat_sign(input_r)
 ```c
 mp_size mp_rat_string_len ( mp_rat r , mp_size radix )
 ```
-
-Сообщает минимальное количество символов, необходимое для представления `r` как string с нулевым завершением в заданном `radix`. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 **Нативный результат:** `mp_size`.
 
@@ -3936,6 +4021,8 @@ number\bigint\imath\mp_rat_string_len(input_r input_radix)
 <a id="method-capi_9c2acb0d119e956d"></a>
 ## `mp_rat_sub`
 
+Устанавливает `c` на разницу `a` минус `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3949,8 +4036,6 @@ number\bigint\imath\mp_rat_string_len(input_r input_radix)
 ```c
 mp_result mp_rat_sub ( mp_rat a , mp_rat b , mp_rat c )
 ```
-
-Устанавливает `c` на разницу `a` минус `b`.
 
 **Нативный результат:** `mp_result`.
 
@@ -3970,6 +4055,8 @@ number\bigint\imath\mp_rat_sub(input_a input_b input_c)
 <a id="method-capi_46f5bce4b1b8dd63"></a>
 ## `mp_rat_sub_int`
 
+Устанавливает `c` на разницу `a` минус integer `b`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3983,8 +4070,6 @@ number\bigint\imath\mp_rat_sub(input_a input_b input_c)
 ```c
 mp_result mp_rat_sub_int ( mp_rat a , mp_int b , mp_rat c )
 ```
-
-Устанавливает `c` на разницу `a` минус integer `b`.
 
 **Нативный результат:** `mp_result`.
 
@@ -4004,6 +4089,8 @@ number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 <a id="method-capi_d9b61b5273142beb"></a>
 ## `mp_rat_to_decimal`
 
+Преобразует значение `r` в string в формате десятичной точки с указанным основанием, записывая не более `limit` byte данных в заданный output buffer. Он генерирует цифры точности `prec` и требует `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4021,7 +4108,16 @@ number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 mp_result mp_rat_to_decimal ( mp_rat r , mp_size radix , mp_size prec , mp_round_mode round , char * str , int limit )
 ```
 
-Преобразует значение `r` в string в формате десятичной точки с указанным основанием, записывая не более `limit` byte данных в заданный output buffer. Он генерирует цифры точности `prec` и требует `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+**Нативный результат:** `mp_result`.
+
+**Форма вызова [`mp_rat_to_decimal`](../number.lm2#L608):**
+
+```lm2
+number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Коэффициенты обычно необходимо округлять при их преобразовании для вывода в виде десятичных значений.  В настоящее время поддерживаются четыре режима округления:
 
@@ -4040,13 +4136,7 @@ MP_ROUND_HALF_UP
  Округляет значение до ближайшей цифры, округляя половину вверх.
 Пример: 12.005 в 2dp становится 12.01, а 12.004 в 2dp становится 12.00.
 
-**Нативный результат:** `mp_result`.
-
-**Форма вызова [`mp_rat_to_decimal`](../number.lm2#L608):**
-
-```lm2
-number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
-```
+</details>
 
 **Реализация C:** [imrat.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=ru#line-514)
 
@@ -4057,6 +4147,8 @@ number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round
 
 <a id="method-capi_70ad8bb14b39f78a"></a>
 ## `mp_rat_to_ints`
+
+Сообщает, могут ли числитель и знаменатель `r` быть представлены в виде небольших целых чисел со знаком, и если да, то сохраняет соответствующие значения в `num` и `den`. Он возвращает `MP_RANGE`, если любой из них не может быть представлен таким образом.
 
 ### Аргументы
 
@@ -4071,8 +4163,6 @@ number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round
 ```c
 mp_result mp_rat_to_ints ( mp_rat r , mp_small * num , mp_small * den )
 ```
-
-Сообщает, могут ли числитель и знаменатель `r` быть представлены в виде небольших целых чисел со знаком, и если да, то сохраняет соответствующие значения в `num` и `den`. Он возвращает `MP_RANGE`, если любой из них не может быть представлен таким образом.
 
 **Нативный результат:** `mp_result`.
 
@@ -4092,6 +4182,8 @@ number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 <a id="method-capi_b1d2133d4906fdef"></a>
 ## `mp_rat_to_string`
 
+Преобразует `r` в string с нулевым завершением format `"n/d"` с `n` и `d` в указанном основании и записывает не более `limit` byte в заданный output buffer `str`. Выходные данные числителя включают flag знака, если `r` отрицательный. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4106,8 +4198,6 @@ number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 ```c
 mp_result mp_rat_to_string ( mp_rat r , mp_size radix , char * str , int limit )
 ```
-
-Преобразует `r` в string с нулевым завершением format `"n/d"` с `n` и `d` в указанном основании и записывает не более `limit` byte в заданный output buffer `str`. Выходные данные числителя включают flag знака, если `r` отрицательный. Требуется `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 **Нативный результат:** `mp_result`.
 
@@ -4127,6 +4217,8 @@ number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 <a id="method-capi_6b770423b24a6e73"></a>
 ## `mp_rat_zero`
 
+Устанавливает `r` в ноль. Выделенное storage `r` не изменяется.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -4136,8 +4228,6 @@ number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 ```c
 void mp_rat_zero ( mp_rat r )
 ```
-
-Устанавливает `r` в ноль. Выделенное storage `r` не изменяется.
 
 **Нативный результат:** `void`.
 

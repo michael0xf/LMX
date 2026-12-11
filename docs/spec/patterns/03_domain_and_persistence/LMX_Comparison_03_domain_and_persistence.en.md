@@ -29,6 +29,8 @@ Each number counts the non-whitespace characters in one solution. Read across a 
 
 Python shows compact functions, dataclasses, and explicit adapters; C# shows records, interfaces, and conventional organization of application data access. LMX is compared with both without requiring a class hierarchy.
 
-The 19 original patterns 16–34 are retained separately. The listings show the same bounded task. External databases and collections with methods not specified by the language are listed as ports: their cost is not treated as zero. A database transaction differs from a sequential Message turn. The LMX HTTP profile exists; it delivers a request to the application boundary without creating automatic persistence guarantees. All listings are the author's own; sources were used to define the pattern. The LMX fixture places dependencies and initial state in the owner's actual DATA in advance; inputs with potentially ambiguous positions are passed explicitly by name. For example, account\debit(amount := 30). The reference listings target Python 3.10+, C# 12, Java 17, and Go 1.18+ wherever the corresponding language appears.
+These examples connect application data with its storage. Each comparison fixes one bounded task: find an object, save a change or coordinate several actions.
+
+An external database is accessed through an explicit interface. Its guarantees matter separately from call order: sequential handler execution does not replace a database transaction. Dependencies and initial values are placed in the owner's DATA before the call. Named arguments such as `account\debit(amount := 30)` show which field receives a value.
 
 [How to compare the examples](../COMPARISON_METHODOLOGY.en.md).

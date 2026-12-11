@@ -99,6 +99,20 @@
   net\apr\parse_addr_port(input_addr input_scope_id input_port input_str input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Принимаются любые из следующих string:
+  8080 (только номер порта) www.apache.org (только имя хоста) www.apache.org:8080 (имя хоста и номер порта) [fe80::1]:80          (IPv6 только числовая string адреса) [fe80::1%eth0] (числовая string адреса IPv6 и идентификатор области)
+
+  Неверные string:
+  (пустая string) [abc] (недопустимая string числового адреса IPv6)
+  abc:65536 (неверный номер порта)
+
+  Если идентификатор области не должен быть разрешен, проверьте наличие scope_id != NULL в дополнение к проверке кода возврата.  Если необходимо указать адрес/имя хоста, помимо проверки кода возврата проверьте наличие адреса == NULL.
+
+  </details>
+
   **Реализация C:** [sockaddr.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-250)
 
   Источник: [apr_network_io.h:483](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L483) · [apr_network_io.h:513](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr/include/apr_network_io.h#L513)
@@ -116,6 +130,13 @@
   ```lm2
   net\apr\sockaddr_equal(input_addr1 input_addr2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  return value будет отличным от нуля, если address эквивалентны.
+
+  </details>
 
   **Реализация C:** [sockaddr.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-949)
 
@@ -220,6 +241,13 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  return value будет отличным от нуля, если адрес инициализирован и является адресом с подстановочным знаком.
+
+  </details>
 
   **Реализация C:** [sockaddr.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockaddr.c&lang=ru#line-968)
 
@@ -679,6 +707,13 @@
   net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  обратите внимание: address в таблице ARP указаны в сетевом порядке!
+
+  </details>
+
   **Реализация C:** [etharp.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=ru#line-584)
 
   Источник: [etharp.c:572](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/etharp.c#L572) · [etharp.h:78](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/etharp.h#L78)
@@ -696,6 +731,13 @@
   ```lm2
   net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно использовать для отправки ответа через некоторое время после получения packet, для которого предназначен этот ответ. Предоставленные address источника и назначения используются в первую очередь для сохранения информации об их зоне.
+
+  </details>
 
   **Реализация C:** [icmp6.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Ficmp6.c&lang=ru#line-273)
 
@@ -716,6 +758,13 @@
   ```lm2
   net\lwip\inet_chksum(input_dataptr input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет контрольную сумму Интернета по участку memory. Используется в основном для IP и ICMP.
+
+  </details>
 
   **Реализация C:** [inet_chksum.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-555)
 
@@ -757,6 +806,14 @@
   net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет псевдоинтернет-контрольную сумму IPv4, используемую TCP и UDP для цепочки pbuf.
+  Ожидается, что address IP будут располагаться в сетевом byte order.
+
+  </details>
+
   **Реализация C:** [inet_chksum.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-310)
 
   Источник: [inet_chksum.c:297](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L297) · [inet_chksum.h:81](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L81)
@@ -776,6 +833,14 @@
   ```lm2
   net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет псевдоинтернет-контрольную сумму IPv4, используемую TCP и UDP для цепочки pbuf.
+  Ожидается, что address IP будут располагаться в сетевом byte order.
+
+  </details>
 
   **Реализация C:** [inet_chksum.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-456)
 
@@ -797,6 +862,14 @@
   net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет псевдоинтернет-контрольную сумму IPv4 или IPv6, используемую TCP и UDP для цепочки pbuf.
+  Ожидается, что address IP будут располагаться в сетевом byte order.
+
+  </details>
+
   **Реализация C:** [inet_chksum.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-379)
 
   Источник: [inet_chksum.c:366](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L366) · [inet_chksum.h:95](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L95)
@@ -817,6 +890,13 @@
   net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вычисляет псевдоинтернет-контрольную сумму IPv4 или IPv6, используемую TCP и UDP для цепочки pbuf.
+
+  </details>
+
   **Реализация C:** [inet_chksum.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=ru#line-526)
 
   Источник: [inet_chksum.c:514](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/inet_chksum.c#L514) · [inet_chksum.h:97](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/inet_chksum.h#L97)
@@ -836,6 +916,14 @@
   ```lm2
   net\lwip\ipaddr_addr(input_cp)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Процедура интерпретации интернет-адресов Ascii.
+  Возвращаемое значение находится в сетевом порядке.
+
+  </details>
 
   **Реализация C:** [ip4_addr.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-123)
 
@@ -985,6 +1073,17 @@
   net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Таким образом, эта function возвращает один из трех возможных результатов:
+
+  - ERR_OK с кодом, отличным от NULL 'hwaddrp': , вызывающий абонент должен отправить packet сейчас.
+  - ERR_OK с NULL 'hwaddrp':  — packet поставлен в очередь на позднее время.
+  - не ERR_OK: что-то пошло не так; переслать ошибку вверх по stack.
+
+  </details>
+
   **Реализация C:** [nd6.c:2299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=ru#line-2299)
 
   Источник: [nd6.c:2276](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/nd6.c#L2276) · [nd6.h:73](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/nd6.h#L73)
@@ -1076,6 +1175,13 @@
   ```lm2
   net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вызовите netif_set_addr(), если вы также хотите изменить маску сети и шлюз по умолчанию.
+
+  </details>
 
   **Реализация C:** [netif.c:523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-523)
 
@@ -1312,6 +1418,13 @@ SameEndpoint:
   net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарел: переименован в ip4_addr_eq.
+
+  </details>
+
   **Реализация C:** [ip4_addr.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-58)
 
   Источник: [ip4_addr.c:50](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv4/ip4_addr.c#L50) · [ip4_addr.h:150](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip4_addr.h#L150)
@@ -1383,6 +1496,14 @@ SameEndpoint:
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразуйте числовой адрес IP в десятичное представление ASCII, разделенное точками.
+  возвращает ptr в статический buffer; не реентерабельный!
+
+  </details>
 
   **Реализация C:** [ip4_addr.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=ru#line-269)
 
@@ -1542,6 +1663,14 @@ SingleAddressMask:
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразуйте числовой адрес IPv6 в представление ASCII.
+  возвращает ptr в статический buffer; не реентерабельный!
+
+  </details>
+
   **Реализация C:** [ip6_addr.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=ru#line-218)
 
   Источник: [ip6_addr.c:209](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/ipv6/ip6_addr.c#L209) · [ip6_addr.h:360](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/ip6_addr.h#L360)
@@ -1614,6 +1743,13 @@ SingleAddressMask:
   net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Данный адрес может быть зонирован или не зонирован (т. е. иметь index зоны, отличный от IP6_NO_ZONE). Если адрес зонирован, он должен иметь правильную зону для данного нетифа, иначе совпадение не будет найдено.
+
+  </details>
+
   **Реализация C:** [netif.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1520)
 
   Источник: [netif.c:1505](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/core/netif.c#L1505) · [netif.h:540](https://github.com/lwip-tcpip/lwip/blob/3aa95579e578b97b42d7871fe480f2601313066e/src/include/lwip/netif.h#L540)
@@ -1629,6 +1765,13 @@ SingleAddressMask:
   ```lm2
   net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: вызовите netif_ip6_addr_set_state(), чтобы установить действительный/желательный адрес.
+
+  </details>
 
   **Реализация C:** [netif.c:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=ru#line-1370)
 

@@ -51,6 +51,17 @@
   crypto\certificate\mbedtls\mbedtls_x509_crl_parse(input_chain input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проанализируйте один или несколько CRL и добавьте их в связанный список.
+
+  Примечание. Несколько CRL принимаются только при использовании format PEM.
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  </details>
+
   **Реализация C:** [x509_crl.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-505)
 
   Источник: [x509_crl.c:502](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crl.c#L502) · [x509_crl.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L111)
@@ -70,6 +81,15 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_parse_der(input_chain input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проанализируйте один CRL в format DER и добавьте его в связанный список.
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  </details>
 
   **Реализация C:** [x509_crl.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-283)
 
@@ -103,6 +123,17 @@
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Загрузите один или несколько CRL и добавьте их в связанный список.
+
+  Примечание. Несколько CRL принимаются только при использовании format PEM.
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  </details>
+
   **Реализация C:** [x509_crl.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-567)
 
   Источник: [x509_crl.c:564](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crl.c#L564) · [x509_crl.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L130)
@@ -125,6 +156,21 @@
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse(input_chain input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для CRTs в кодировке PEM function разрешает анализ:
+  если хотя бы один сертификат может быть проанализирован, function возвращает количество сертификатов, анализ которых не удался (следовательно, `0`, если все сертификаты были проанализированы успешно).
+  Если ни один сертификат не удалось проанализировать, function возвращает первую (отрицательную) ошибку, обнаруженную во время анализа.
+
+  Сертификаты, закодированные PEM, могут чередоваться с другими данными, такими как удобочитаемые описания их содержимого, при условии, что сертификаты заключены в специальные для PEM разделители '-----{BEGIN/END} CERTIFICATE-----'.
+
+  Проанализируйте один или несколько сертификатов PEM из buffer и добавьте их в связанный список.
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  </details>
+
   **Реализация C:** [x509_crt.c:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1399)
 
   Источник: [x509_crt.c:1395](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L1395) · [x509_crt.h:495](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L495)
@@ -145,6 +191,13 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_cn_inet_pton(input_cn input_dst)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. `cn` анализируется как адрес IPv6, если string содержит ':', в противном случае `cn` анализируется как адрес IPv4.
+
+  </details>
 
   **Реализация C:** [x509_crt.c:2885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-2885)
 
@@ -167,6 +220,17 @@
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der(input_chain input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  буф. В частности, `buf` может быть уничтожен или повторно использован после возврата этого вызова. Чтобы избежать дублирования buffer CRT (за счет более строгих ограничений срока службы), используйте вместо него mbedtls_x509_crt_parse_der_nocopy().
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  Примечание. Эта function создает внутреннюю копию buffer CRT.
+
+  </details>
+
   **Реализация C:** [x509_crt.c:1388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1388)
 
   Источник: [x509_crt.h:344](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L344) · [x509_crt.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L368)
@@ -187,6 +251,15 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_nocopy(input_chain input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  Примечание. Этот вызов функционально эквивалентен mbedtls_x509_crt_parse_der(), но позволяет избежать создания копии input buffer за счет более строгих ограничений срока службы. Это полезно в средах с ограниченными возможностями, где дублирование CRT недопустимо.
+
+  </details>
 
   **Реализация C:** [x509_crt.c:1371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1371)
 
@@ -209,6 +282,18 @@
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_der_with_ext_cb(input_chain input_buf input_buflen input_make_copy input_cb input_p_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  Примечание. Этот вызов функционально эквивалентен mbedtls_x509_crt_parse_der() и/или mbedtls_x509_crt_parse_der_nocopy(), но он вызывает callback для каждого неподдерживаемого расширения сертификата и, кроме того, расширения "certificate policies", если оно содержит какие-либо неподдерживаемые политики сертификатов.
+  callback должен вернуть отрицательный error code, если он не знает, как обработать такое расширение. Когда callback не удается проанализировать критическое расширение, mbedtls_x509_crt_parse_der_with_ext_cb() также терпит неудачу.
+
+  Когда callback не удается проанализировать некритическое расширение, mbedtls_x509_crt_parse_der_with_ext_cb() просто пропускает расширение и продолжает анализ. Будущие версии библиотеки могут вызывать callback в других случаях, если возникнет такая необходимость.
+
+  </details>
+
   **Реализация C:** [x509_crt.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1378)
 
   Источник: [x509_crt.h:409](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L409) · [x509_crt.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L453)
@@ -228,6 +313,15 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_parse_file(input_chain input_path)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Загрузите один или несколько сертификатов и добавьте их в связанный список.
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  </details>
 
   **Реализация C:** [x509_crt.c:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1513)
 
@@ -269,6 +363,17 @@
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse(input_csr input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Анализ CSR, позволяющий использовать PEM или необработанную кодировку DER.
+
+  примечание: см. примечания к `mbedtls_x509_csr_parse_der`().
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  </details>
+
   **Реализация C:** [x509_csr.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-463)
 
   Источник: [x509_csr.c:460](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L460) · [x509_csr.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L156)
@@ -288,6 +393,17 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der(input_csr input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разобрать CSR в format DER
+
+  Примечание. Любые неподдерживаемые запрошенные расширения игнорируются, если только не установлен критический flag, и в этом случае CSR отклоняется.
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  </details>
 
   **Реализация C:** [x509_csr.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-443)
 
@@ -309,6 +425,17 @@
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse_der_with_ext_cb(input_csr input_buf input_buflen input_cb input_p_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Разобрать CSR в format DER с callback для неизвестных расширений.
+
+  Примечание. Любые неподдерживаемые запрошенные расширения молча игнорируются, если только не установлен критический flag, и в этом случае результат callback решает, отклонен ли CSR.
+
+  Примечание. Если #MBEDTLS_USE_PSA_CRYPTO включен, криптоподсистема PSA должна быть инициализирована путем вызова psa_crypto_init() перед вызовом этой function.
+
+  </details>
+
   **Реализация C:** [x509_csr.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-452)
 
   Источник: [x509_csr.c:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L449) · [x509_csr.h:130](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L130)
@@ -329,6 +456,15 @@
   crypto\certificate\mbedtls\mbedtls_x509_csr_parse_file(input_csr input_path)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Загрузите CSR в structure.
+
+  примечание: см. примечания к `mbedtls_x509_csr_parse`().
+
+  </details>
+
   **Реализация C:** [x509_csr.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-513)
 
   Источник: [x509_csr.c:510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L510) · [x509_csr.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L175)
@@ -339,7 +475,7 @@
 
 - [`crypto\certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1608)
 
-  Запись встроенного сертификата в structure X509 DER . Примечание: данные записываются в конец buffer! Используйте return value, чтобы определить, где вам следует начать использовать buffer.
+  Запись встроенного сертификата в structure X509 DER .
 
   **Результат:** длина записываемых данных в случае успеха или конкретный error code
 
@@ -348,6 +484,17 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_crt_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запись встроенного сертификата в structure X509 DER .
+
+  Примечание: данные записываются в конец buffer! Используйте return value, чтобы определить, где вам следует начать использовать buffer.
+
+  примечание: `f_rng` используется для операции подписи.
+
+  </details>
 
   **Реализация C:** [x509write_crt.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-421)
 
@@ -369,6 +516,13 @@
   crypto\certificate\mbedtls\mbedtls_x509write_crt_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: `f_rng` используется для операции подписи.
+
+  </details>
+
   **Реализация C:** [x509write_crt.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-665)
 
   Источник: [x509_crt.h:1183](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1183) · [x509_crt.h:1196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L1196)
@@ -379,7 +533,7 @@
 
 - [`crypto\certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1743)
 
-  Запишите CSR (запрос на подпись сертификата) в structure DER. Примечание: данные записываются в конец buffer! Используйте return value, чтобы определить, где вам следует начать использовать buffer.
+  Запишите CSR (запрос на подпись сертификата) в structure DER.
 
   **Результат:** длина записываемых данных в случае успеха или конкретный error code
 
@@ -388,6 +542,17 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_der(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запишите CSR (запрос на подпись сертификата) в structure DER.
+
+  Примечание: данные записываются в конец buffer! Используйте return value, чтобы определить, где вам следует начать использовать buffer.
+
+  примечание: `f_rng` используется для операции подписи.
+
+  </details>
 
   **Реализация C:** [x509write_csr.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-289)
 
@@ -408,6 +573,13 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_pem(input_ctx input_buf input_size input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: `f_rng` используется для операции подписи.
+
+  </details>
 
   **Реализация C:** [x509write_csr.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-314)
 
@@ -448,6 +620,20 @@
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  crt->subject_alt_names и передайте его этой function.
+
+  Примечание. Поддерживаемые type GeneralName, как определено в RFC 5280:
+  "rfc822Name", "dnsName", "directoryName",
+  "uniformResourceIdentifier"  и "hardware_module_name" type "otherName", как определено в RFC 4108.
+
+  . Примечание. Эту function следует вызывать для отдельных необработанных данных альтернативного имени субъекта. Например, после успешного анализа сертификата необходимо выполнить итерацию по каждому элементу в
+  предупреждение: целевая structure содержит pointer на необработанные данные анализируемого сертификата, а ее срок действия ограничен сроком действия сертификата.
+
+  </details>
 
   **Реализация C:** [x509.c:1394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1394)
 
@@ -500,6 +686,13 @@
   crypto\certificate\mbedtls\mbedtls_x509_crl_info(input_buf input_size input_prefix input_crl)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает информационную string о CRL.
+
+  </details>
+
   **Реализация C:** [x509_crl.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-589)
 
   Источник: [x509_crl.c:586](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crl.c#L586) · [x509_crl.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crl.h#L148)
@@ -517,6 +710,13 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crl_init(input_crl)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализируйте цепочку CRL.
+
+  </details>
 
   **Реализация C:** [x509_crl.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crl.c&lang=ru#line-664)
 
@@ -538,6 +738,13 @@
   crypto\certificate\mbedtls\mbedtls_x509_crt_check_extended_key_usage(input_crt input_usage_oid input_usage_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Обычно имеет смысл только для листовых сертификатов.
+
+  </details>
+
   **Реализация C:** [x509_crt.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1961)
 
   Источник: [x509_crt.h:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L845) · [x509_crt.h:858](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L858)
@@ -557,6 +764,15 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_check_key_usage(input_crt input_usage)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. За исключением decipherOnly и encipherOnly, bit, установленный в argument использования, означает, что этот bit должен быть установлен в сертификате. Для decipherOnly и encipherOnly это означает, что такой bit может быть установлен.
+
+  Примечание. Эту function следует вызывать только для конечных сертификатов. Для (промежуточных) CA расширение keyUsage автоматически проверяется с помощью `mbedtls_x509_crt_verify`().
+
+  </details>
 
   **Реализация C:** [x509_crt.c:1935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1935)
 
@@ -592,6 +808,13 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Верните 1, если сертификат отозван, или 0 в противном случае.
+
+  </details>
+
   **Реализация C:** [x509_crt.c:1995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1995)
 
   Источник: [x509_crt.c:1992](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L1992) · [x509_crt.h:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L863)
@@ -612,6 +835,30 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify(input_crt input_trust_ca input_ca_crl input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  callback проверки — это callback, предоставляемый пользователем, который может очищать/изменять/добавлять flag для сертификата. Если установлено, callback проверки вызывается для каждого сертификата в цепочке (от доверительного центра до представленного crt). parameter callback:
+  (void *parameter, mbedtls_x509_crt *crt, int certificate_depth,
+  int *flag). flag представляют текущие flag для этого конкретного сертификата и глубину сертификата снизу (глубина однорангового сертификата = 0).
+
+  Все flag, оставшиеся после возврата из callback, также возвращаются приложению. function должна возвращать 0 в случае любого события (включая недействительные сертификаты), кроме фатальной ошибки, поскольку ненулевой код возврата немедленно прерывает процесс проверки. Для фатальных ошибок следует использовать конкретный error code (отличный от MBEDTLS_ERR_X509_CERT_VERIFY_FAILED, который не следует возвращать на этом этапе) или можно использовать MBEDTLS_ERR_X509_FATAL_ERROR, если лучший код недоступен.
+
+  *flag будут иметь один или несколько установленных flag MBEDTLS_X509_BADCERT_XXX или `MBEDTLS_X509_BADCRL_XXX`.
+
+  Проверьте действительность сертификата (профиль по умолчанию, не перезапускаемый)
+
+  Примечание. В случае неудачной проверки результаты можно отобразить с помощью `mbedtls_x509_crt_verify_info`().
+
+  Примечание. То же, что и `mbedtls_x509_crt_verify_with_profile`() с профилем безопасности по умолчанию.
+
+  Примечание. Вы обязаны предоставлять актуальные списки отзыва сертификатов для всех доверенных центров сертификации. Если для CA, который использовался для подписи сертификата, не указан CRL, проверка CRL пропускается автоматически, то есть *без* установки какого-либо flag.
+
+  примечание: список `trust_ca` может содержать два type сертификатов:
+  (1) сертификаты доверенных корневых центров сертификации, чтобы сертификаты, связанные с этими центрами сертификации, были доверенными, и (2) самозаверяющие сертификаты конечного объекта, которым следует доверять (для определенных одноранговых узлов, которые вы знаете) - в этом случае самозаверяющий сертификат не должен иметь установленный bit CA.
+
+  </details>
 
   **Реализация C:** [x509_crt.c:3159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3159)
 
@@ -654,6 +901,13 @@
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_restartable(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy input_rs_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Выполняет ту же работу, что и `mbedtls_crt_verify_with_profile`(), но может завершить работу раньше и перезапуститься в соответствии с ограничением, установленным с помощью `mbedtls_ecp_set_max_ops`(), чтобы уменьшить блокировку.
+
+  </details>
+
   **Реализация C:** [x509_crt.c:3210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3210)
 
   Источник: [x509_crt.h:719](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L719) · [x509_crt.h:745](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L745)
@@ -673,6 +927,13 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_ca_cb(input_crt input_f_ca_cb input_p_ca_cb input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Проверьте действительность сертификата (профиль, выбранный пользователем, callback CA, невозможен перезапуск).
+
+  </details>
 
   **Реализация C:** [x509_crt.c:3195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3195)
 
@@ -694,6 +955,19 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_verify_with_profile(input_crt input_trust_ca input_ca_crl input_profile input_cn input_flags input_f_vrfy input_p_vrfy)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  *flags будет иметь один или несколько установленных flag MBEDTLS_X509_BADCERT_XXX или `MBEDTLS_X509_BADCRL_XXX`.
+
+  Проверьте действительность сертификата (профиль, выбранный пользователем, не перезапускаемый)
+
+  Примечание. То же, что и `mbedtls_x509_crt_verify`(), но с явным профилем безопасности.
+
+  Примечание. Ограничения на ключи (минимальный размер RSA, разрешенные кривые для ECDSA) применяются ко всем сертификатам: доверенному корневому сертификату, промежуточным CA, если таковые имеются, и сертификату конечного объекта.
+
+  </details>
 
   **Реализация C:** [x509_crt.c:3176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3176)
 
@@ -814,6 +1088,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает информационную string о CSR.
+
+  </details>
+
   **Реализация C:** [x509_csr.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_csr.c&lang=ru#line-537)
 
   Источник: [x509_csr.c:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_csr.c#L534) · [x509_csr.h:189](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L189)
@@ -869,6 +1150,16 @@
   crypto\certificate\mbedtls\mbedtls_x509write_crt_init(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ссылки:
+  - сертификаты: RFC 5280, обновлено RFC 6818
+  - CSR: PKCS#10 v1.7 aka RFC 2986
+  - атрибуты: PKCS#9 v2.0 он же RFC 2985
+
+  </details>
+
   **Реализация C:** [x509write_crt.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-40)
 
   Источник: [x509write_crt.c:7](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509write_crt.c#L7) · [x509_crt.h:934](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L934)
@@ -886,6 +1177,15 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ссылки:
+  - CSR: PKCS#10 v1.7 aka RFC 2986
+  - attributes: PKCS#9 v2.0 aka RFC 2985
+
+  </details>
 
   **Реализация C:** [x509write_csr.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-39)
 
@@ -1076,6 +1376,15 @@
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_serial(input_ctx input_serial)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function устарела и будет удалена в будущей версии библиотеки. Вместо этого используйте mbedtls_x509write_crt_set_serial_raw().
+
+  Примечание. Несмотря на то, что защита MBEDTLS_BIGNUM_C выглядит избыточной, поскольку X509 зависит от PK, а PK зависит от BIGNUM, это подчеркивает прямую зависимость между X509 и BIGNUM, которая в будущем будет прекращена.
+
+  </details>
+
   **Реализация C:** [x509write_crt.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-99)
 
   Источник: [x509_crt.h:952](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L952) · [x509_crt.h:969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L969)
@@ -1224,6 +1533,15 @@
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_key_usage(input_ctx input_key_usage)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. flag decipherOnly из расширения использования ключа представлен bit 8 (т. е.
+  0x8000 ), который обычно не может быть представлен в виде unsigned char. Поэтому flag decipherOnly (т.е.
+  #MBEDTLS_X509_KU_DECIPHER_ONLY) невозможно установить с помощью этой function.
+
+  </details>
+
   **Реализация C:** [x509write_csr.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-88)
 
   Источник: [x509_csr.h:263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L263) · [x509_csr.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_csr.h#L280)
@@ -1313,6 +1631,15 @@
   crypto\certificate\mbedtls\mbedtls_x509write_crt_set_subject_alternative_name(input_ctx input_san_list)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: "dnsName", "uniformResourceIdentifier", "IP address",
+  "otherName",  и "DirectoryName", как определено в RFC 5280,
+  a, поддерживаются.
+
+  </details>
+
   **Реализация C:** [x509write_crt.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_crt.c&lang=ru#line-151)
 
   Источник: [x509_crt.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L232) · [x509_crt.h:244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L244)
@@ -1383,6 +1710,13 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509write_csr_set_subject_alternative_name(input_ctx input_san_list)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Поддерживаются только "dnsName", "uniformResourceIdentifier"  и "otherName", как определено в RFC 5280, a.
+
+  </details>
 
   **Реализация C:** [x509write_csr.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509write_csr.c&lang=ru#line-82)
 
@@ -1497,6 +1831,13 @@
   crypto\certificate\mbedtls\mbedtls_x509_crt_info(input_buf input_size input_prefix input_crt)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает информационную string о сертификате.
+
+  </details>
+
   **Реализация C:** [x509_crt.c:1756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-1756)
 
   Источник: [x509_crt.c:1751](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509_crt.c#L1751) · [x509_crt.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509_crt.h#L569)
@@ -1514,6 +1855,13 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_crt_init(input_crt)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Инициализация цепочки сертификатов
+
+  </details>
 
   **Реализация C:** [x509_crt.c:3229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_crt.c&lang=ru#line-3229)
 
@@ -1571,6 +1919,13 @@
   crypto\certificate\mbedtls\mbedtls_x509_dn_get_next(input_dn)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Предполагаемое использование — сравнение результата function с dn->next для обнаружения границ многозначных RDN.
+
+  </details>
+
   **Реализация в заголовке:** [x509.h:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fx509.h&lang=ru#line-354)
 
   Источник: [x509.h:343](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L343) · [x509.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L354)
@@ -1590,6 +1945,13 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_dn_gets(input_buf input_size input_dn)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сохраните имя в печатной форме в buf; будет записано не более размера символов
+
+  </details>
 
   **Реализация C:** [x509.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-812)
 
@@ -1629,6 +1991,13 @@
   crypto\certificate\mbedtls\mbedtls_x509_serial_gets(input_buf input_size input_serial)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сохраните серийный номер в печатном виде в buf; будет записано не более размера символов
+
+  </details>
+
   **Реализация C:** [x509.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-945)
 
   Источник: [x509.c:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/x509.c#L941) · [x509.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L363)
@@ -1648,6 +2017,13 @@
   ```lm2
   crypto\certificate\mbedtls\mbedtls_x509_string_to_names(input_head input_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Эта function выделяет связанный список и помещает pointer заголовка в `head.`. Этот список позже необходимо освободить вызовом mbedtls_asn1_free_named_data_list().
+
+  </details>
 
   **Реализация C:** [x509_create.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509_create.c&lang=ru#line-281)
 
@@ -1710,6 +2086,14 @@
   crypto\certificate\mbedtls\mbedtls_x509_time_is_future(input_from)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Предполагаемое использование — "if( is_future( valid_from ) ) ERROR".
+  Следовательно, return value 1 при внутренних ошибках.
+
+  </details>
+
   **Реализация C — варианты исходников:** [x509.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1086) · [x509.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1105)
 
   Источник: [x509.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L415) · [x509.h:427](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/x509.h#L427)
@@ -1743,6 +2127,14 @@
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Предполагаемое использование — "if( is_past( valid_to ) ) ERROR".
+  Следовательно, return value 1 при внутренних ошибках.
+
+  </details>
 
   **Реализация C — варианты исходников:** [x509.c:1075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1075) · [x509.c:1099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fx509.c&lang=ru#line-1099)
 

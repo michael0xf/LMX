@@ -41,6 +41,8 @@ IsDigit:
 <a id="method-capi_21b85d747195a51c"></a>
 ## `ic_add_completion`
 
+В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. (string завершения копируется по изоклине, ее не нужно сохранять или выделять).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -54,11 +56,6 @@ IsDigit:
 bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
 ```
 
-В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. (string завершения копируется по изоклине, ее не нужно сохранять или выделять).
-
-Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
-Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`ic_add_completion`](../ui.lm2#L11827):**
@@ -66,6 +63,14 @@ bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
 ```lm2
 ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
+Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
+
+</details>
 
 **Реализация C:** [completions.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-274)
 
@@ -76,6 +81,8 @@ ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
 
 <a id="method-capi_786036d83e0e4089"></a>
 ## `ic_add_completion_ex`
+
+В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. `display` используется для отображения завершения в меню завершения, а `help` отображается, например, для подсказок. По умолчанию оба могут быть `NULL`. (все копируются по изоклине и их не нужно сохранять или выделять).
 
 ### Аргументы
 
@@ -92,11 +99,6 @@ ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
 bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help )
 ```
 
-В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. `display` используется для отображения завершения в меню завершения, а `help` отображается, например, для подсказок. По умолчанию оба могут быть `NULL`. (все копируются по изоклине и их не нужно сохранять или выделять).
-
-Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
-Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`ic_add_completion_ex`](../ui.lm2#L11867):**
@@ -104,6 +106,14 @@ bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion
 ```lm2
 ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
+Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
+
+</details>
 
 **Реализация C:** [completions.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-278)
 
@@ -114,6 +124,8 @@ ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_disp
 
 <a id="method-capi_9e8bb2abb1549007"></a>
 ## `ic_add_completion_prim`
+
+Примитивное завершение, не может использоваться с большинством трансформаторов (таких как `ic_complete_word` и `ic_complete_qword`). По завершении `delete_before` _bytes_  удаляется перед позицией курсора, `delete_after` _bytes_  удаляется после курсора и, наконец, `completion` вставляется. `display` используется для отображения завершения в меню завершения, а `help` отображается с подсказкой. И `display`, и `help` могут быть NULL. (все копируются по изоклине и их не нужно сохранять или выделять).
 
 ### Аргументы
 
@@ -132,11 +144,6 @@ ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_disp
 bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completion , const char * display , const char * help , long delete_before , long delete_after )
 ```
 
-Примитивное завершение, не может использоваться с большинством трансформаторов (таких как `ic_complete_word` и `ic_complete_qword`). По завершении `delete_before` _bytes_  удаляется перед позицией курсора, `delete_after` _bytes_  удаляется после курсора и, наконец, `completion` вставляется. `display` используется для отображения завершения в меню завершения, а `help` отображается с подсказкой. И `display`, и `help` могут быть NULL. (все копируются по изоклине и их не нужно сохранять или выделять).
-
-Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
-Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`ic_add_completion_prim`](../ui.lm2#L11891):**
@@ -144,6 +151,14 @@ bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completi
 ```lm2
 ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
+Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
+
+</details>
 
 **Реализация C:** [completions.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-282)
 
@@ -154,6 +169,8 @@ ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_di
 
 <a id="method-capi_74fe044a4c08fee3"></a>
 ## `ic_add_completions`
+
+В callback завершения (обычно из ic_complete_word()) используйте эту function для добавления дополнений. array `completions` должен завершаться элементом NULL, и все элементы добавляются как дополнения, если они начинаются с `prefix`.
 
 ### Аргументы
 
@@ -169,14 +186,6 @@ ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_di
 bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , const char * * completions )
 ```
 
-В callback завершения (обычно из ic_complete_word()) используйте эту function для добавления дополнений. array `completions` должен завершаться элементом NULL, и все элементы добавляются как дополнения, если они начинаются с `prefix`.
-
-Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
-Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
-
-------------------------------------------------------------- Полные function
--------------------------------------------------------------
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`ic_add_completions`](../ui.lm2#L11908):**
@@ -184,6 +193,17 @@ bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , con
 ```lm2
 ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает `true`, если callback должен продолжать попытки найти больше возможных завершений.
+Если возвращается `false`, callback должен попытаться вернуться и не добавлять дополнительные завершения (для уменьшения задержки).
+
+------------------------------------------------------------- Полные function
+-------------------------------------------------------------
+
+</details>
 
 **Реализация C:** [completions.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-265)
 
@@ -195,6 +215,8 @@ ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completion
 <a id="method-capi_f93fe91368a8df4e"></a>
 ## `ic_async_stop`
 
+------------------------------------------------------------ Интерфейс -------------------------------------------------------------
+
 ### Аргументы
 
 Без аргументов.
@@ -204,8 +226,6 @@ ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completion
 ```c
 bool ic_async_stop ( void )
 ```
-
------------------------------------------------------------- Интерфейс -------------------------------------------------------------
 
 **Нативный результат:** `bool`.
 
@@ -225,6 +245,8 @@ ui\terminal\isocline\ic_async_stop()
 <a id="method-capi_431c8368cb0a34c1"></a>
 ## `ic_char_is_digit`
 
+Удобство: class символов для цифр (`[0-9]`).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -237,8 +259,6 @@ ui\terminal\isocline\ic_async_stop()
 ```c
 bool ic_char_is_digit ( const char * s , long len )
 ```
-
-Удобство: class символов для цифр (`[0-9]`).
 
 **Нативный результат:** `bool`.
 
@@ -258,6 +278,8 @@ ui\terminal\isocline\ic_char_is_digit(input_s input_len)
 <a id="method-capi_4f68658d91d0157b"></a>
 ## `ic_char_is_filename_letter`
 
+Удобство: class символов для букв имени файла (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -271,10 +293,6 @@ ui\terminal\isocline\ic_char_is_digit(input_s input_len)
 bool ic_char_is_filename_letter ( const char * s , long len )
 ```
 
-Удобство: class символов для букв имени файла (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
-
-Удобство: class символов для букв имени файла (`[^ \t\r\n`@$><=;|&{(]`).
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`ic_char_is_filename_letter`](../ui.lm2#L11611):**
@@ -282,6 +300,13 @@ bool ic_char_is_filename_letter ( const char * s , long len )
 ```lm2
 ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Удобство: class символов для букв имени файла (`[^ \t\r\n`@$><=;|&{(]`).
+
+</details>
 
 **Реализация C:** [stringbuf.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1005)
 
@@ -292,6 +317,8 @@ ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
 
 <a id="method-capi_383867abf4cdf41d"></a>
 ## `ic_char_is_hexdigit`
+
+Удобство: class символов для шестнадцатеричных цифр (`[A-Fa-f0-9]`).
 
 ### Аргументы
 
@@ -305,8 +332,6 @@ ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
 ```c
 bool ic_char_is_hexdigit ( const char * s , long len )
 ```
-
-Удобство: class символов для шестнадцатеричных цифр (`[A-Fa-f0-9]`).
 
 **Нативный результат:** `bool`.
 
@@ -326,6 +351,8 @@ ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
 <a id="method-capi_10c607ac1a8c31d5"></a>
 ## `ic_char_is_idletter`
 
+Удобство: class символов для букв-идентификаторов (`[A-Za-z0-9_-]` и любой юникод > 0x80).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -338,8 +365,6 @@ ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
 ```c
 bool ic_char_is_idletter ( const char * s , long len )
 ```
-
-Удобство: class символов для букв-идентификаторов (`[A-Za-z0-9_-]` и любой юникод > 0x80).
 
 **Нативный результат:** `bool`.
 
@@ -359,6 +384,8 @@ ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
 <a id="method-capi_b92b4ce8654985ba"></a>
 ## `ic_char_is_letter`
 
+Удобство: class символов для букв (`[A-Za-z]` и любой юникод >0x80).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -371,8 +398,6 @@ ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
 ```c
 bool ic_char_is_letter ( const char * s , long len )
 ```
-
-Удобство: class символов для букв (`[A-Za-z]` и любой юникод >0x80).
 
 **Нативный результат:** `bool`.
 
@@ -392,6 +417,8 @@ ui\terminal\isocline\ic_char_is_letter(input_s input_len)
 <a id="method-capi_e821a131fb52d595"></a>
 ## `ic_char_is_nonseparator`
 
+Удобство: class символов для неразделителей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -404,8 +431,6 @@ ui\terminal\isocline\ic_char_is_letter(input_s input_len)
 ```c
 bool ic_char_is_nonseparator ( const char * s , long len )
 ```
-
-Удобство: class символов для неразделителей.
 
 **Нативный результат:** `bool`.
 
@@ -425,6 +450,8 @@ ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
 <a id="method-capi_179df7be17a1b099"></a>
 ## `ic_char_is_nonwhite`
 
+Удобство: class символов для непробельных `[^ \t\r\n]`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -437,8 +464,6 @@ ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
 ```c
 bool ic_char_is_nonwhite ( const char * s , long len )
 ```
-
-Удобство: class символов для непробельных `[^ \t\r\n]`.
 
 **Нативный результат:** `bool`.
 
@@ -458,6 +483,8 @@ ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
 <a id="method-capi_d86adefe37be8572"></a>
 ## `ic_char_is_separator`
 
+Удобство: class символов для разделителей. (``[ \t\r\n,.;:/\\(){}\[\]]``.) Используется для границ слов на изоклине.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -471,10 +498,6 @@ ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
 bool ic_char_is_separator ( const char * s , long len )
 ```
 
-Удобство: class символов для разделителей. (``[ \t\r\n,.;:/\\(){}\[\]]``.) Используется для границ слов на изоклине.
-
-Удобство: class символов для разделителей `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`ic_char_is_separator`](../ui.lm2#L11654):**
@@ -482,6 +505,13 @@ bool ic_char_is_separator ( const char * s , long len )
 ```lm2
 ui\terminal\isocline\ic_char_is_separator(input_s input_len)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Удобство: class символов для разделителей `[ \t\r\n,.;:/\\\(\)\{\}\[\]]`.
+
+</details>
 
 **Реализация C:** [stringbuf.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-964)
 
@@ -492,6 +522,8 @@ ui\terminal\isocline\ic_char_is_separator(input_s input_len)
 
 <a id="method-capi_d8ef1e0e6a226db6"></a>
 ## `ic_char_is_white`
+
+Удобство: class символов для пробелов `[ \t\r\n]`.
 
 ### Аргументы
 
@@ -505,8 +537,6 @@ ui\terminal\isocline\ic_char_is_separator(input_s input_len)
 ```c
 bool ic_char_is_white ( const char * s , long len )
 ```
-
-Удобство: class символов для пробелов `[ \t\r\n]`.
 
 **Нативный результат:** `bool`.
 
@@ -540,6 +570,8 @@ if: flag
 <a id="method-capi_5905a580de9b7c96"></a>
 ## `ic_complete_filename`
 
+Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым (".").
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -554,8 +586,6 @@ if: flag
 void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , char dir_separator , const char * roots , const char * extensions )
 ```
 
-Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым ("."). Если `extensions` — это NULL, любое расширение будет соответствовать. Каждый корневой каталог должен заканчиваться разделителем каталогов _not_. Если каталог завершен, в конец добавляется `dir_separator`, если это не `0`. Обычно `dir_separator` — это `/`, но в системах Windows его можно установить на `\\`. Например: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (здесь уже используется ic_complete_quoted_word(), поэтому не вызывайте его из обработчика слов).
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`ic_complete_filename`](../ui.lm2#L11848):**
@@ -563,6 +593,17 @@ void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , c
 ```lm2
 ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым (".").
+
+Если `extensions` — это NULL, любое расширение будет соответствовать. Каждый корневой каталог должен заканчиваться разделителем каталогов _not_. Если каталог завершен, в конец добавляется `dir_separator`, если это не `0`.
+
+Обычно `dir_separator` — это `/`, но в системах Windows его можно установить на `\\`. Например: ``` /ho --> /home/ /home/.ba --> /home/.bashrc ``` (здесь уже используется ic_complete_quoted_word(), поэтому не вызывайте его из обработчика слов).
+
+</details>
 
 **Реализация C:** [completers.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=ru#line-673)
 
@@ -573,6 +614,8 @@ ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_sepa
 
 <a id="method-capi_5c5092158630d737"></a>
 ## `ic_complete_qword`
+
+Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются.
 
 ### Аргументы
 
@@ -587,17 +630,24 @@ ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_sepa
 void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
 ```
 
-Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются. Например, завершая `hello world`, `fun` всегда просто завершает `hel` или `hello w` до `hello world`, но в зависимости от ввода пользователя он будет завершен как: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` с соответствующими кавычками и escape-символами. Если `is_word_char` — NULL, используется `&ic_char_is_nonseparator` по умолчанию.
-
 **Нативный результат:** `void`.
-
-см.: ic_complete_quoted_word() для настройки границы слова, кавычек и т. д.
 
 **Форма вызова [`ic_complete_qword`](../ui.lm2#L11949):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются.
+
+Например, завершая `hello world`, `fun` всегда просто завершает `hel` или `hello w` до `hello world`, но в зависимости от ввода пользователя он будет завершен как: ``` hel --> hello\ world hello\ w --> hello\ world hello w --> # no completion, the word is just 'w'> "hel --> "hello world" "hello w --> "hello world" ``` с соответствующими кавычками и escape-символами. Если `is_word_char` — NULL, используется `&ic_char_is_nonseparator` по умолчанию.
+
+см.: ic_complete_quoted_word() для настройки границы слова, кавычек и т. д.
+
+</details>
 
 **Реализация C:** [completers.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=ru#line-126)
 
@@ -608,6 +658,8 @@ ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_i
 
 <a id="method-capi_348e806bef8cd59e"></a>
 ## `ic_complete_qword_ex`
+
+Заполните _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `is_word_char` — это набор символов, которые являются частью "word". Используйте NULL по умолчанию (`&ic_char_is_nonseparator`). `escape_char` — это escape-символ, обычно `\`, но используйте 0, чтобы не было escape-символов. `quote_chars` определяет котировки, используйте NULL для котировок `"\'\""` по умолчанию.
 
 ### Аргументы
 
@@ -624,17 +676,20 @@ ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_i
 void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t fun , ic_is_char_class_fun_t * is_word_char , char escape_char , const char * quote_chars )
 ```
 
-Заполните _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `is_word_char` — это набор символов, которые являются частью "word". Используйте NULL по умолчанию (`&ic_char_is_nonseparator`). `escape_char` — это escape-символ, обычно `\`, но используйте 0, чтобы не было escape-символов. `quote_chars` определяет котировки, используйте NULL для котировок `"\'\""` по умолчанию.
-
 **Нативный результат:** `void`.
-
-см.: ic_complete_word(), который использует значения по умолчанию для `non_word_chars`, `quote_chars`  и `\` для escape-символов.
 
 **Форма вызова [`ic_complete_qword_ex`](../ui.lm2#L11931):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: ic_complete_word(), который использует значения по умолчанию для `non_word_chars`, `quote_chars`  и `\` для escape-символов.
+
+</details>
 
 Источник: [isocline.h:255](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L255) · [isocline.h:262](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L262)
 
@@ -643,6 +698,8 @@ ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun inpu
 
 <a id="method-capi_1d78493910db1d65"></a>
 ## `ic_complete_word`
+
+Заполните _word_ (т. е. _token_).
 
 ### Аргументы
 
@@ -657,17 +714,22 @@ ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun inpu
 void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_completer_fun_t * fun , ic_is_char_class_fun_t * is_word_char )
 ```
 
-Заполните _word_ (т. е. _token_). Вызывает предоставленную пользователем function `fun` для завершения на текущем _word_. Эту function должны использовать почти все средства завершения, предоставленные пользователем. Если `is_word_char` — NULL, используется значение по умолчанию `&ic_char_is_nonseparator`. `prefix`, переданный в `fun`, модифицируется так, чтобы содержать только текущее слово, а любые результаты из `ic_add_completion` автоматически корректируются для замены этой части. Например, при вводе "hello w" пользователь `fun` получает только `w` и может просто завершить "world", в результате чего получится "hello world" без необходимости учитывать `delete_before` и т. д.
-
 **Нативный результат:** `void`.
-
-см.: ic_complete_qword() для завершения цитируемых и экранированных token.
 
 **Форма вызова [`ic_complete_word`](../ui.lm2#L11961):**
 
 ```lm2
 ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Заполните _word_ (т. е. _token_). Вызывает предоставленную пользователем function `fun` для завершения на текущем _word_. Эту function должны использовать почти все средства завершения, предоставленные пользователем. Если `is_word_char` — NULL, используется значение по умолчанию `&ic_char_is_nonseparator`. `prefix`, переданный в `fun`, модифицируется так, чтобы содержать только текущее слово, а любые результаты из `ic_add_completion` автоматически корректируются для замены этой части. Например, при вводе "hello w" пользователь `fun` получает только `w` и может просто завершить "world", в результате чего получится "hello world" без необходимости учитывать `delete_before` и т. д.
+
+см.: ic_complete_qword() для завершения цитируемых и экранированных token.
+
+</details>
 
 **Реализация C:** [completers.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompleters.c&lang=ru#line-40)
 
@@ -678,6 +740,8 @@ ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is
 
 <a id="method-capi_629408f068cd8c4f"></a>
 ## `ic_completion_arg`
+
+Получите argument завершения, переданный в `ic_set_completer`.
 
 ### Аргументы
 
@@ -690,8 +754,6 @@ ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is
 ```c
 void * ic_completion_arg ( const ic_completion_env_t * cenv )
 ```
-
-Получите argument завершения, переданный в `ic_set_completer`.
 
 **Нативный результат:** `void *`.
 
@@ -736,6 +798,8 @@ const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
 <a id="method-capi_8b28f10be45f8b3b"></a>
 ## `ic_enable_auto_tab`
 
+Отключите или включите автоматическое завершение табуляции после завершения, чтобы максимально расширить его, если завершения уникальны. (отключено по умолчанию). Возвращает предыдущую настройку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -747,8 +811,6 @@ const char * ic_completion_input ( ic_completion_env_t * cenv , long * cursor )
 ```c
 bool ic_enable_auto_tab ( bool enable )
 ```
-
-Отключите или включите автоматическое завершение табуляции после завершения, чтобы максимально расширить его, если завершения уникальны. (отключено по умолчанию). Возвращает предыдущую настройку.
 
 **Нативный результат:** `bool`.
 
@@ -768,6 +830,8 @@ ui\terminal\isocline\ic_enable_auto_tab(input_enable)
 <a id="method-capi_80c8c2b51174a179"></a>
 ## `ic_enable_beep`
 
+Отключить или включить звук (включено по умолчанию). Звуковой сигнал используется, например, когда вкладка не может найти завершение. Возвращает предыдущую настройку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -779,8 +843,6 @@ ui\terminal\isocline\ic_enable_auto_tab(input_enable)
 ```c
 bool ic_enable_beep ( bool enable )
 ```
-
-Отключить или включить звук (включено по умолчанию). Звуковой сигнал используется, например, когда вкладка не может найти завершение. Возвращает предыдущую настройку.
 
 **Нативный результат:** `bool`.
 
@@ -800,6 +862,8 @@ ui\terminal\isocline\ic_enable_beep(input_enable)
 <a id="method-capi_e8b4777b3c3a90ca"></a>
 ## `ic_enable_brace_insertion`
 
+Включить автоматическую вставку скобок (включено по умолчанию).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -811,8 +875,6 @@ ui\terminal\isocline\ic_enable_beep(input_enable)
 ```c
 bool ic_enable_brace_insertion ( bool enable )
 ```
-
-Включить автоматическую вставку скобок (включено по умолчанию).
 
 **Нативный результат:** `bool`.
 
@@ -832,6 +894,8 @@ ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
 <a id="method-capi_15dd6f79bd8d6688"></a>
 ## `ic_enable_brace_matching`
 
+Включить подсветку совпадающих фигурных скобок (и выделение несовпадающих фигурных скобок при ошибке).`
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -843,8 +907,6 @@ ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
 ```c
 bool ic_enable_brace_matching ( bool enable )
 ```
-
-Включить подсветку совпадающих фигурных скобок (и выделение несовпадающих фигурных скобок при ошибке).`
 
 **Нативный результат:** `bool`.
 
@@ -864,6 +926,8 @@ ui\terminal\isocline\ic_enable_brace_matching(input_enable)
 <a id="method-capi_24d07236d0cdd56d"></a>
 ## `ic_enable_color`
 
+Отключите или включите цветной вывод (включено по умолчанию). Возвращает предыдущую настройку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -875,8 +939,6 @@ ui\terminal\isocline\ic_enable_brace_matching(input_enable)
 ```c
 bool ic_enable_color ( bool enable )
 ```
-
-Отключите или включите цветной вывод (включено по умолчанию). Возвращает предыдущую настройку.
 
 **Нативный результат:** `bool`.
 
@@ -910,6 +972,8 @@ if: flag
 <a id="method-capi_622cbac067f022e1"></a>
 ## `ic_enable_completion_preview`
 
+Отключить или включить предварительный просмотр выбора завершения (включено по умолчанию). Возвращает предыдущий параметр.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -921,8 +985,6 @@ if: flag
 ```c
 bool ic_enable_completion_preview ( bool enable )
 ```
-
-Отключить или включить предварительный просмотр выбора завершения (включено по умолчанию). Возвращает предыдущий параметр.
 
 **Нативный результат:** `bool`.
 
@@ -942,6 +1004,8 @@ ui\terminal\isocline\ic_enable_completion_preview(input_enable)
 <a id="method-capi_2a95c471382a3a05"></a>
 ## `ic_enable_highlight`
 
+Отключите или включите подсветку синтаксиса (включено по умолчанию). Это применяется независимо от того, был ли установлен callback подсветки синтаксиса (`ic_set_highlighter`). Возвращает предыдущую настройку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -953,8 +1017,6 @@ ui\terminal\isocline\ic_enable_completion_preview(input_enable)
 ```c
 bool ic_enable_highlight ( bool enable )
 ```
-
-Отключите или включите подсветку синтаксиса (включено по умолчанию). Это применяется независимо от того, был ли установлен callback подсветки синтаксиса (`ic_set_highlighter`). Возвращает предыдущую настройку.
 
 **Нативный результат:** `bool`.
 
@@ -974,6 +1036,8 @@ ui\terminal\isocline\ic_enable_highlight(input_enable)
 <a id="method-capi_2322d43fc14d4e73"></a>
 ## `ic_enable_hint`
 
+Отключить или включить подсказку (по умолчанию включено). Показывает встроенную подсказку, когда существует одно возможное завершение.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -985,8 +1049,6 @@ ui\terminal\isocline\ic_enable_highlight(input_enable)
 ```c
 bool ic_enable_hint ( bool enable )
 ```
-
-Отключить или включить подсказку (по умолчанию включено). Показывает встроенную подсказку, когда существует одно возможное завершение.
 
 **Результат:** предыдущую настройку.
 
@@ -1020,6 +1082,8 @@ if: flag
 <a id="method-capi_a2e86ada4ec39d1c"></a>
 ## `ic_enable_history_duplicates`
 
+Отключить или включить дублирование записей в истории (по умолчанию отключено). Возвращает предыдущую настройку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1031,8 +1095,6 @@ if: flag
 ```c
 bool ic_enable_history_duplicates ( bool enable )
 ```
-
-Отключить или включить дублирование записей в истории (по умолчанию отключено). Возвращает предыдущую настройку.
 
 **Нативный результат:** `bool`.
 
@@ -1066,6 +1128,8 @@ if: flag
 <a id="method-capi_dfc58e9acc2bffe6"></a>
 ## `ic_enable_inline_help`
 
+Отключить или включить отображение коротких справочных сообщений для поиска по истории и т. д. (полная справка всегда отображается при нажатии F1, независимо от этой настройки)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1077,8 +1141,6 @@ if: flag
 ```c
 bool ic_enable_inline_help ( bool enable )
 ```
-
-Отключить или включить отображение коротких справочных сообщений для поиска по истории и т. д. (полная справка всегда отображается при нажатии F1, независимо от этой настройки)
 
 **Результат:** предыдущую настройку.
 
@@ -1098,6 +1160,8 @@ ui\terminal\isocline\ic_enable_inline_help(input_enable)
 <a id="method-capi_422d348f9b1d291d"></a>
 ## `ic_enable_multiline`
 
+Отключите или включите многострочный ввод (включено по умолчанию). Возвращает предыдущую настройку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1109,8 +1173,6 @@ ui\terminal\isocline\ic_enable_inline_help(input_enable)
 ```c
 bool ic_enable_multiline ( bool enable )
 ```
-
-Отключите или включите многострочный ввод (включено по умолчанию). Возвращает предыдущую настройку.
 
 **Нативный результат:** `bool`.
 
@@ -1130,6 +1192,8 @@ ui\terminal\isocline\ic_enable_multiline(input_enable)
 <a id="method-capi_98333dcc06c73619"></a>
 ## `ic_enable_multiline_indent`
 
+Отключите или включите автоматическое определение строк продолжения при многострочном вводе, чтобы оно соответствовало первоначальному запросу. Возвращает предыдущую настройку.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1141,8 +1205,6 @@ ui\terminal\isocline\ic_enable_multiline(input_enable)
 ```c
 bool ic_enable_multiline_indent ( bool enable )
 ```
-
-Отключите или включите автоматическое определение строк продолжения при многострочном вводе, чтобы оно соответствовало первоначальному запросу. Возвращает предыдущую настройку.
 
 **Нативный результат:** `bool`.
 
@@ -1162,6 +1224,8 @@ ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
 <a id="method-capi_687bed36b02f2175"></a>
 ## `ic_free`
 
+Освободите потенциально пользовательский pointer выделения (в частности, результат, возвращаемый из `ic_readline`)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1171,8 +1235,6 @@ ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
 ```c
 void ic_free ( void * p )
 ```
-
-Освободите потенциально пользовательский pointer выделения (в частности, результат, возвращаемый из `ic_readline`)
 
 **Нативный результат:** `void`.
 
@@ -1205,6 +1267,8 @@ if: releasePending
 <a id="method-capi_5f0f01bf97f0d71a"></a>
 ## `ic_get_continuation_prompt_marker`
 
+Получите текущий маркер приглашения продолжения.
+
 ### Аргументы
 
 Без аргументов.
@@ -1214,8 +1278,6 @@ if: releasePending
 ```c
 const char * ic_get_continuation_prompt_marker ( void )
 ```
-
-Получите текущий маркер приглашения продолжения.
 
 **Нативный результат:** `const char *`.
 
@@ -1235,6 +1297,8 @@ ui\terminal\isocline\ic_get_continuation_prompt_marker()
 <a id="method-capi_2b0d81eabe873216"></a>
 ## `ic_get_prompt_marker`
 
+Получите текущий маркер подсказки.
+
 ### Аргументы
 
 Без аргументов.
@@ -1244,8 +1308,6 @@ ui\terminal\isocline\ic_get_continuation_prompt_marker()
 ```c
 const char * ic_get_prompt_marker ( void )
 ```
-
-Получите текущий маркер подсказки.
 
 **Нативный результат:** `const char *`.
 
@@ -1265,6 +1327,8 @@ ui\terminal\isocline\ic_get_prompt_marker()
 <a id="method-capi_997c2493e3e5d4c7"></a>
 ## `ic_has_completions`
 
+Есть ли у нас уже какие-то доработки?
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1276,8 +1340,6 @@ ui\terminal\isocline\ic_get_prompt_marker()
 ```c
 bool ic_has_completions ( const ic_completion_env_t * cenv )
 ```
-
-Есть ли у нас уже какие-то доработки?
 
 **Нативный результат:** `bool`.
 
@@ -1311,6 +1373,8 @@ if: flag
 <a id="method-capi_9741ce80f92e34e8"></a>
 ## `ic_highlight`
 
+Установите стиль символов, начиная с позиции `pos`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1323,8 +1387,6 @@ if: flag
 ```c
 void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const char * style )
 ```
-
-Установите стиль символов, начиная с позиции `pos`.
 
 **Нативный результат:** `void`.
 
@@ -1344,6 +1406,8 @@ ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
 <a id="method-capi_d7f50b7bf1ecd77c"></a>
 ## `ic_highlight_formatted`
 
+Экспериментально: Удобная function выделения с помощью bb-кодов. Может быть вызван в callback `ic_highlight_fun_t` для раскрашивания `input` с использованием предоставленного ввода `formatted`, который представляет собой стиль `input` с bb-кодами. Содержимое `formatted` без тегов bbcode должно точно соответствовать `input`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1355,8 +1419,6 @@ ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
 ```c
 void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , const char * formatted )
 ```
-
-Экспериментально: Удобная function выделения с помощью bb-кодов. Может быть вызван в callback `ic_highlight_fun_t` для раскрашивания `input` с использованием предоставленного ввода `formatted`, который представляет собой стиль `input` с bb-кодами. Содержимое `formatted` без тегов bbcode должно точно соответствовать `input`.
 
 **Нативный результат:** `void`.
 
@@ -1376,6 +1438,8 @@ ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatt
 <a id="method-capi_500d39e44a73e125"></a>
 ## `ic_history_add`
 
+Добавить запись в историю
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1385,8 +1449,6 @@ ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatt
 ```c
 void ic_history_add ( const char * entry )
 ```
-
-Добавить запись в историю
 
 **Нативный результат:** `void`.
 
@@ -1406,6 +1468,8 @@ ui\terminal\isocline\ic_history_add(input_entry)
 <a id="method-capi_abff5f08250e384c"></a>
 ## `ic_history_clear`
 
+Очистите историю.
+
 ### Аргументы
 
 Без аргументов.
@@ -1413,8 +1477,6 @@ ui\terminal\isocline\ic_history_add(input_entry)
 ```c
 void ic_history_clear ( void )
 ```
-
-Очистите историю.
 
 **Нативный результат:** `void`.
 
@@ -1434,6 +1496,8 @@ ui\terminal\isocline\ic_history_clear()
 <a id="method-capi_7421b425a9a54bdf"></a>
 ## `ic_history_remove_last`
 
+Удалить последнюю запись в истории. Последний возвращенный ввод из ic_readline() автоматически добавляется в историю; эта function удаляет его.
+
 ### Аргументы
 
 Без аргументов.
@@ -1441,8 +1505,6 @@ ui\terminal\isocline\ic_history_clear()
 ```c
 void ic_history_remove_last ( void )
 ```
-
-Удалить последнюю запись в истории. Последний возвращенный ввод из ic_readline() автоматически добавляется в историю; эта function удаляет его.
 
 **Нативный результат:** `void`.
 
@@ -1462,6 +1524,8 @@ ui\terminal\isocline\ic_history_remove_last()
 <a id="method-capi_657f2b3320c8eced"></a>
 ## `ic_init_custom_alloc`
 
+Инициализируйте с помощью пользовательских function распределения. Эту function следует вызывать как первую function в программе!
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1474,8 +1538,6 @@ ui\terminal\isocline\ic_history_remove_last()
 void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _realloc , ic_free_fun_t * _free )
 ```
 
-Инициализируйте с помощью пользовательских function распределения. Эту function следует вызывать как первую function в программе!
-
 **Нативный результат:** `void`.
 
 **Форма вызова `ic_init_custom_alloc`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
@@ -1487,6 +1549,8 @@ void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _real
 
 <a id="method-capi_bfb5c7eccd0dffdb"></a>
 ## `ic_is_token`
+
+Удобство: если это начало token, верните длину. В противном случае верните 0.
 
 ### Аргументы
 
@@ -1502,10 +1566,6 @@ void ic_init_custom_alloc ( ic_malloc_fun_t * _malloc , ic_realloc_fun_t * _real
 long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char )
 ```
 
-Удобство: если это начало token, верните длину. В противном случае верните 0.
-
-Удобство: если это начало token, возвращает длину (или <= 0, если не найден).
-
 **Нативный результат:** `long`.
 
 **Форма вызова [`ic_is_token`](../ui.lm2#L11697):**
@@ -1513,6 +1573,13 @@ long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token
 ```lm2
 ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Удобство: если это начало token, возвращает длину (или <= 0, если не найден).
+
+</details>
 
 **Реализация C:** [stringbuf.c:1012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1012)
 
@@ -1523,6 +1590,8 @@ ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
 
 <a id="method-capi_641e05dcd89c8be1"></a>
 ## `ic_istarts_with`
+
+Удобство: начинается ли string `s` с заданного `prefix`, игнорируя регистр (ascii)?
 
 ### Аргументы
 
@@ -1536,8 +1605,6 @@ ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
 ```c
 bool ic_istarts_with ( const char * s , const char * prefix )
 ```
-
-Удобство: начинается ли string `s` с заданного `prefix`, игнорируя регистр (ascii)?
 
 **Нативный результат:** `bool`.
 
@@ -1557,6 +1624,8 @@ ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
 <a id="method-capi_5e2f6139bac65a1b"></a>
 ## `ic_malloc`
 
+Выделить с помощью текущего memory allocator.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1568,8 +1637,6 @@ ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
 ```c
 void * ic_malloc ( size_t sz )
 ```
-
-Выделить с помощью текущего memory allocator.
 
 **Нативный результат:** `void *`.
 
@@ -1601,6 +1668,8 @@ int: hasAddress address != 0
 <a id="method-capi_6ec3857fc0d04bd9"></a>
 ## `ic_match_any_token`
 
+Удобство: совпадают ли какие-либо из указанных token? Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0. а `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 4.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1616,13 +1685,6 @@ int: hasAddress address != 0
 long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * * tokens )
 ```
 
-Удобство: совпадают ли какие-либо из указанных token? Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0. а `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 4.
-
-Удобство: совпадают ли какие-либо из указанных token?
-Гарантирует несовпадение префиксов или суффиксов и возвращает длину совпадения (в byte).
-Гарантирует несовпадение префиксов или суффиксов.
-Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0.
-
 **Нативный результат:** `long`.
 
 **Форма вызова [`ic_match_any_token`](../ui.lm2#L11735):**
@@ -1630,6 +1692,16 @@ long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * i
 ```lm2
 ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Удобство: совпадают ли какие-либо из указанных token?
+Гарантирует несовпадение префиксов или суффиксов и возвращает длину совпадения (в byte).
+Гарантирует несовпадение префиксов или суффиксов.
+Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0.
+
+</details>
 
 **Реализация C:** [stringbuf.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1045)
 
@@ -1640,6 +1712,8 @@ ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char in
 
 <a id="method-capi_d6fdec3a5dc59fb4"></a>
 ## `ic_match_token`
+
+Удобство: соответствует ли это указанному token? Гарантирует несовпадение префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0. а `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` возвращает 3.
 
 ### Аргументы
 
@@ -1656,12 +1730,6 @@ ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char in
 long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token_char , const char * token )
 ```
 
-Удобство: соответствует ли это указанному token? Гарантирует несовпадение префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0. а `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` возвращает 3.
-
-Удобство: соответствует ли это указанному token?
-Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte).
-Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0.
-
 **Нативный результат:** `long`.
 
 **Форма вызова [`ic_match_token`](../ui.lm2#L11716):**
@@ -1669,6 +1737,15 @@ long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_to
 ```lm2
 ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Удобство: соответствует ли это указанному token?
+Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte).
+Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0.
+
+</details>
 
 **Реализация C:** [stringbuf.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-1030)
 
@@ -1679,6 +1756,8 @@ ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_
 
 <a id="method-capi_9281e5076b28b044"></a>
 ## `ic_next_char`
+
+Удобство: возвращает позицию следующей code point в string UTF-8  `s` из позиции `pos`. Возвращает `-1`, если `pos < 0` или `pos >= strlen(s)` (или другие ошибки).
 
 ### Аргументы
 
@@ -1692,8 +1771,6 @@ ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_
 ```c
 long ic_next_char ( const char * s , long pos )
 ```
-
-Удобство: возвращает позицию следующей code point в string UTF-8  `s` из позиции `pos`. Возвращает `-1`, если `pos < 0` или `pos >= strlen(s)` (или другие ошибки).
 
 **Нативный результат:** `long`.
 
@@ -1713,6 +1790,8 @@ ui\terminal\isocline\ic_next_char(input_s input_pos)
 <a id="method-capi_7bf81d9788fd6f6e"></a>
 ## `ic_prev_char`
 
+------------------------------------------------------------- Строковые помощники -------------------------------------------------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1725,8 +1804,6 @@ ui\terminal\isocline\ic_next_char(input_s input_pos)
 ```c
 long ic_prev_char ( const char * s , long pos )
 ```
-
-------------------------------------------------------------- Строковые помощники -------------------------------------------------------------
 
 **Нативный результат:** `long`.
 
@@ -1786,6 +1863,8 @@ ui\terminal\isocline\ic_print(input_s)
 <a id="method-capi_2e76b63a2d3af3e1"></a>
 ## `ic_printf`
 
+Печать в формате с разметкой bbcode.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1799,13 +1878,16 @@ ui\terminal\isocline\ic_print(input_s)
 void ic_printf ( const char * fmt , ... )
 ```
 
-Печать в формате с разметкой bbcode.
-
 **Нативный результат:** `void`.
+
+**Форма вызова `ic_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 см.: ic_print()
 
-**Форма вызова `ic_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+</details>
 
 **Реализация C:** [isocline.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-111)
 
@@ -1817,6 +1899,8 @@ void ic_printf ( const char * fmt , ... )
 <a id="method-capi_8622c71372dcb45a"></a>
 ## `ic_println`
 
+Печать с разметкой bbcode, заканчивающейся новой строкой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1827,11 +1911,7 @@ void ic_printf ( const char * fmt , ... )
 void ic_println ( const char * s )
 ```
 
-Печать с разметкой bbcode, заканчивающейся новой строкой.
-
 **Нативный результат:** `void`.
-
-см.: ic_print()
 
 **Форма вызова [`ic_println`](../ui.lm2#L11435):**
 
@@ -1852,6 +1932,13 @@ if: hasItem
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: ic_print()
+
+</details>
+
 **Реализация C:** [isocline.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-128)
 
 Источник: [isocline.h:94](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L94) · [isocline.h:96](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L96)
@@ -1861,6 +1948,8 @@ if: hasItem
 
 <a id="method-capi_209ce23533dedb8d"></a>
 ## `ic_readline`
+
+Прочитайте вводимые пользователем данные, используя широкие возможности редактирования.
 
 ### Аргументы
 
@@ -1874,15 +1963,11 @@ if: hasItem
 char * ic_readline ( const char * prompt_text )
 ```
 
-Прочитайте вводимые пользователем данные, используя широкие возможности редактирования.
-
 **Результат:** в heap выделяются входные данные в случае успеха, которые вызывающей стороной должны быть `free`d.
 Возвращает NULL в случае ошибки или если пользователь нажал ctrl+d или ctrl+c.
 
 Если стандартный ввод (`stdin`) не имеет возможности редактирования (например, тупой терминал (например, `TERM`=`dumb`), , работающий в отладочной программе, канале или перенаправленном файле и т. д.), ввод считывается непосредственно из input stream до следующей строки без возможности редактирования.
 См. также `ic_set_prompt_marker`(), `ic_style_def`().
-
-см.: ic_set_prompt_marker(), ic_style_def()
 
 **Форма вызова [`ic_readline`](../ui.lm2#L11392):**
 
@@ -1902,6 +1987,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: ic_set_prompt_marker(), ic_style_def()
+
+</details>
+
 **Реализация C:** [isocline.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-58)
 
 Источник: [isocline.h:51](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L51) · [isocline.h:64](https://github.com/daanx/isocline/blob/d55a58139badbe83d61c5d89954fa5bddcabe6d7/include/isocline.h#L64)
@@ -1911,6 +2003,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_3452f8f3be11817e"></a>
 ## `ic_readline_ex`
+
+------------------------------------------------------------ Линия чтения с временным заполнителем и маркером -------------------------------------------------------------
 
 ### Аргументы
 
@@ -1927,8 +2021,6 @@ int: hasAddress address != 0
 ```c
 char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * completer , void * completer_arg , ic_highlight_fun_t * highlighter , void * highlighter_arg )
 ```
-
------------------------------------------------------------- Линия чтения с временным заполнителем и маркером -------------------------------------------------------------
 
 **Нативный результат:** `char *`.
 
@@ -1948,6 +2040,8 @@ ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_comp
 <a id="method-capi_3393fa33dc42a126"></a>
 ## `ic_set_default_completer`
 
+Установите обработчик завершения по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1958,8 +2052,6 @@ ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_comp
 ```c
 void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )
 ```
-
-Установите обработчик завершения по умолчанию.
 
 **Нативный результат:** `void`.
 
@@ -1979,6 +2071,8 @@ ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
 <a id="method-capi_8d62eb5031ab95ec"></a>
 ## `ic_set_default_highlighter`
 
+Установите подсветку синтаксиса. Может быть только одна function выделения, повторная установка которой отключает предыдущую.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1989,8 +2083,6 @@ ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
 ```c
 void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg )
 ```
-
-Установите подсветку синтаксиса. Может быть только одна function выделения, повторная установка которой отключает предыдущую.
 
 **Нативный результат:** `void`.
 
@@ -2010,6 +2102,8 @@ ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
 <a id="method-capi_92c9323cfd89adde"></a>
 ## `ic_set_hint_delay`
 
+Установите задержку в миллисекундах перед отображением подсказки. Может быть нулевым. (500 мс по умолчанию).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2021,8 +2115,6 @@ ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
 ```c
 long ic_set_hint_delay ( long delay_ms )
 ```
-
-Установите задержку в миллисекундах перед отображением подсказки. Может быть нулевым. (500 мс по умолчанию).
 
 **Нативный результат:** `long`.
 
@@ -2071,6 +2163,8 @@ ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
 <a id="method-capi_a50a297a2d4013fe"></a>
 ## `ic_set_insertion_braces`
 
+Установите соответствующие пары скобок для автоматической вставки. Передайте `NULL` для `()[]{}\"\"''` по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2080,8 +2174,6 @@ ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
 ```c
 void ic_set_insertion_braces ( const char * brace_pairs )
 ```
-
-Установите соответствующие пары скобок для автоматической вставки. Передайте `NULL` для `()[]{}\"\"''` по умолчанию.
 
 **Нативный результат:** `void`.
 
@@ -2101,6 +2193,8 @@ ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
 <a id="method-capi_80a212c5dc28c113"></a>
 ## `ic_set_matching_braces`
 
+Установите соответствующие пары скобок. Передайте `NULL` для `"()[]{}"` по умолчанию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2110,8 +2204,6 @@ ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
 ```c
 void ic_set_matching_braces ( const char * brace_pairs )
 ```
-
-Установите соответствующие пары скобок. Передайте `NULL` для `"()[]{}"` по умолчанию.
 
 **Нативный результат:** `void`.
 
@@ -2160,6 +2252,8 @@ ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation
 <a id="method-capi_6c5fcf7acf42bfcd"></a>
 ## `ic_set_tty_esc_delay`
 
+Установите задержку в миллисекундах для чтения escape-последовательностей, чтобы отличить одиночный ESC от начала escape-последовательности. По умолчанию установлено значение 100 мс и 10 мс, но оно может быть увеличено при работе с очень медленными терминалами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2170,8 +2264,6 @@ ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation
 ```c
 void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
 ```
-
-Установите задержку в миллисекундах для чтения escape-последовательностей, чтобы отличить одиночный ESC от начала escape-последовательности. По умолчанию установлено значение 100 мс и 10 мс, но оно может быть увеличено при работе с очень медленными терминалами.
 
 **Нативный результат:** `void`.
 
@@ -2191,6 +2283,8 @@ ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_
 <a id="method-capi_687d1351069a49c0"></a>
 ## `ic_starts_with`
 
+Удобство: string `s` начинается с заданного `prefix`?
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2204,11 +2298,6 @@ ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_
 bool ic_starts_with ( const char * s , const char * prefix )
 ```
 
-Удобство: string `s` начинается с заданного `prefix`?
-
-------------------------------------------------------------- Сопоставление string
--------------------------------------------------------------
-
 **Нативный результат:** `bool`.
 
 **Форма вызова [`ic_starts_with`](../ui.lm2#L11421):**
@@ -2216,6 +2305,14 @@ bool ic_starts_with ( const char * s , const char * prefix )
 ```lm2
 ui\terminal\isocline\ic_starts_with(input_s input_prefix)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+------------------------------------------------------------- Сопоставление string
+-------------------------------------------------------------
+
+</details>
 
 **Реализация C:** [common.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=ru#line-80)
 
@@ -2226,6 +2323,8 @@ ui\terminal\isocline\ic_starts_with(input_s input_prefix)
 
 <a id="method-capi_5c9430ea973b3a65"></a>
 ## `ic_stop_completing`
+
+Достаточно ли у нас уже завершенных проектов и стоит ли нам возвращаться, если это возможно? (для улучшения задержки)
 
 ### Аргументы
 
@@ -2238,8 +2337,6 @@ ui\terminal\isocline\ic_starts_with(input_s input_prefix)
 ```c
 bool ic_stop_completing ( const ic_completion_env_t * cenv )
 ```
-
-Достаточно ли у нас уже завершенных проектов и стоит ли нам возвращаться, если это возможно? (для улучшения задержки)
 
 **Нативный результат:** `bool`.
 
@@ -2273,6 +2370,8 @@ if: flag
 <a id="method-capi_cbe84f70431e3246"></a>
 ## `ic_strdup`
 
+Дублируйте string, используя текущий memory allocator.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2284,8 +2383,6 @@ if: flag
 ```c
 const char * ic_strdup ( const char * s )
 ```
-
-Дублируйте string, используя текущий memory allocator.
 
 **Нативный результат:** `const char *`.
 
@@ -2305,6 +2402,8 @@ ui\terminal\isocline\ic_strdup(input_s)
 <a id="method-capi_38e0ba10921e93bd"></a>
 ## `ic_style_close`
 
+Покончить с глобальным стилем.
+
 ### Аргументы
 
 Без аргументов.
@@ -2312,8 +2411,6 @@ ui\terminal\isocline\ic_strdup(input_s)
 ```c
 void ic_style_close ( void )
 ```
-
-Покончить с глобальным стилем.
 
 **Нативный результат:** `void`.
 
@@ -2346,6 +2443,8 @@ if: releasePending
 <a id="method-capi_5f3f2441b053e3a5"></a>
 ## `ic_style_def`
 
+Определите или переопределите стиль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2356,8 +2455,6 @@ if: releasePending
 ```c
 void ic_style_def ( const char * style_name , const char * fmt )
 ```
-
-Определите или переопределите стиль.
 
 **Нативный результат:** `void`.
 
@@ -2377,6 +2474,8 @@ ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
 <a id="method-capi_b111cd99f579832a"></a>
 ## `ic_style_open`
 
+Запустите глобальный стиль, который сбрасывается только при вызове соответствующего ic_style_close().
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2386,8 +2485,6 @@ ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
 ```c
 void ic_style_open ( const char * fmt )
 ```
-
-Запустите глобальный стиль, который сбрасывается только при вызове соответствующего ic_style_close().
 
 **Нативный результат:** `void`.
 
@@ -2420,6 +2517,8 @@ if: hasItem
 <a id="method-capi_28cc46224cff211a"></a>
 ## `ic_term_bold`
 
+Установите атрибут текста полужирным шрифтом.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2429,8 +2528,6 @@ if: hasItem
 ```c
 void ic_term_bold ( bool enable )
 ```
-
-Установите атрибут текста полужирным шрифтом.
 
 **Нативный результат:** `void`.
 
@@ -2450,6 +2547,8 @@ ui\terminal\isocline\ic_term_bold(input_enable)
 <a id="method-capi_3006fe08e240fc02"></a>
 ## `ic_term_color_ansi`
 
+Установите для атрибута текста index цветовой палитры ansi между 0 и 255 (или 256 для цвета ANSI "default" ). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2460,8 +2559,6 @@ ui\terminal\isocline\ic_term_bold(input_enable)
 ```c
 void ic_term_color_ansi ( bool foreground , int color )
 ```
-
-Установите для атрибута текста index цветовой палитры ansi между 0 и 255 (или 256 для цвета ANSI "default" ). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
 **Нативный результат:** `void`.
 
@@ -2481,6 +2578,8 @@ ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
 <a id="method-capi_e466eb5c034acf7b"></a>
 ## `ic_term_color_rgb`
 
+Установите текстовый атрибут на цвет 24-bit RGB (между `0x000000` и `0xFFFFFF`). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2491,8 +2590,6 @@ ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
 ```c
 void ic_term_color_rgb ( bool foreground , uint32_t color )
 ```
-
-Установите текстовый атрибут на цвет 24-bit RGB (между `0x000000` и `0xFFFFFF`). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
 **Нативный результат:** `void`.
 
@@ -2512,6 +2609,8 @@ ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
 <a id="method-capi_e446d263db9c2f4d"></a>
 ## `ic_term_done`
 
+Вызовите это, когда закончите с function терминала.
+
 ### Аргументы
 
 Без аргументов.
@@ -2519,8 +2618,6 @@ ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
 ```c
 void ic_term_done ( void )
 ```
-
-Вызовите это, когда закончите с function терминала.
 
 **Нативный результат:** `void`.
 
@@ -2540,6 +2637,8 @@ ui\terminal\isocline\ic_term_done()
 <a id="method-capi_a173d8b3151bc214"></a>
 ## `ic_term_flush`
 
+Промойте выход терминала. (также происходит автоматически с символами новой строки ('\n')).
+
 ### Аргументы
 
 Без аргументов.
@@ -2547,8 +2646,6 @@ ui\terminal\isocline\ic_term_done()
 ```c
 void ic_term_flush ( void )
 ```
-
-Промойте выход терминала. (также происходит автоматически с символами новой строки ('\n')).
 
 **Нативный результат:** `void`.
 
@@ -2568,6 +2665,8 @@ ui\terminal\isocline\ic_term_flush()
 <a id="method-capi_fbf6ed1ab4f53088"></a>
 ## `ic_term_get_color_bits`
 
+Получите палитру, используемую терминалом: обычно она инициализируется из переменной среды COLORTERM. Возможные значения COLORTERM для каждой палитры указаны в скобках.
+
 ### Аргументы
 
 Без аргументов.
@@ -2578,14 +2677,6 @@ ui\terminal\isocline\ic_term_flush()
 int ic_term_get_color_bits ( void )
 ```
 
-Получите палитру, используемую терминалом: обычно она инициализируется из переменной среды COLORTERM. Возможные значения COLORTERM для каждой палитры указаны в скобках.
-
-- 1: монохромный terminal (`monochrome`)
-- 3: старый ANSI terminal с 8 цветами; bold используется для ярких цветов (`8color`/`3bit`)
-- 4: обычный ANSI terminal с 16 цветами.     (`16color`/`4bit`)
-- 8: terminal с палитрой ANSI из 256 цветов.     (`256color`/`8bit`)
-- 24: true-color terminal с полным набором RGB цветов. (`truecolor`/`24bit`/`direct`)
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`ic_term_get_color_bits`](../ui.lm2#L12142):**
@@ -2593,6 +2684,17 @@ int ic_term_get_color_bits ( void )
 ```lm2
 ui\terminal\isocline\ic_term_get_color_bits()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+- 1: монохромный terminal (`monochrome`)
+- 3: старый ANSI terminal с 8 цветами; bold используется для ярких цветов (`8color`/`3bit`)
+- 4: обычный ANSI terminal с 16 цветами.     (`16color`/`4bit`)
+- 8: terminal с палитрой ANSI из 256 цветов.     (`256color`/`8bit`)
+- 24: true-color terminal с полным набором RGB цветов. (`truecolor`/`24bit`/`direct`)
+
+</details>
 
 **Реализация C:** [isocline.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-414)
 
@@ -2604,6 +2706,8 @@ ui\terminal\isocline\ic_term_get_color_bits()
 <a id="method-capi_3957c08faa95c2f2"></a>
 ## `ic_term_init`
 
+------------------------------------------------------------ Терминал -------------------------------------------------------------
+
 ### Аргументы
 
 Без аргументов.
@@ -2611,8 +2715,6 @@ ui\terminal\isocline\ic_term_get_color_bits()
 ```c
 void ic_term_init ( void )
 ```
-
------------------------------------------------------------- Терминал -------------------------------------------------------------
 
 **Нативный результат:** `void`.
 
@@ -2632,6 +2734,8 @@ ui\terminal\isocline\ic_term_init()
 <a id="method-capi_29f3f8112c79c04e"></a>
 ## `ic_term_italic`
 
+Установите для атрибута текста курсив.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2641,8 +2745,6 @@ ui\terminal\isocline\ic_term_init()
 ```c
 void ic_term_italic ( bool enable )
 ```
-
-Установите для атрибута текста курсив.
 
 **Нативный результат:** `void`.
 
@@ -2662,6 +2764,8 @@ ui\terminal\isocline\ic_term_italic(input_enable)
 <a id="method-capi_fd31b148a34a0d13"></a>
 ## `ic_term_reset`
 
+Сбросьте атрибуты текста.
+
 ### Аргументы
 
 Без аргументов.
@@ -2669,8 +2773,6 @@ ui\terminal\isocline\ic_term_italic(input_enable)
 ```c
 void ic_term_reset ( void )
 ```
-
-Сбросьте атрибуты текста.
 
 **Нативный результат:** `void`.
 
@@ -2690,6 +2792,8 @@ ui\terminal\isocline\ic_term_reset()
 <a id="method-capi_e1e6569a5de43718"></a>
 ## `ic_term_reverse`
 
+Установите текстовый атрибут для обратного видео.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2699,8 +2803,6 @@ ui\terminal\isocline\ic_term_reset()
 ```c
 void ic_term_reverse ( bool enable )
 ```
-
-Установите текстовый атрибут для обратного видео.
 
 **Нативный результат:** `void`.
 
@@ -2720,6 +2822,8 @@ ui\terminal\isocline\ic_term_reverse(input_enable)
 <a id="method-capi_9f547aee30db0611"></a>
 ## `ic_term_style`
 
+Установите атрибуты текста из стиля.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2729,8 +2833,6 @@ ui\terminal\isocline\ic_term_reverse(input_enable)
 ```c
 void ic_term_style ( const char * style )
 ```
-
-Установите атрибуты текста из стиля.
 
 **Нативный результат:** `void`.
 
@@ -2750,6 +2852,8 @@ ui\terminal\isocline\ic_term_style(input_style)
 <a id="method-capi_726446a333202550"></a>
 ## `ic_term_underline`
 
+Установите для атрибута текста значение подчеркивания.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2759,8 +2863,6 @@ ui\terminal\isocline\ic_term_style(input_style)
 ```c
 void ic_term_underline ( bool enable )
 ```
-
-Установите для атрибута текста значение подчеркивания.
 
 **Нативный результат:** `void`.
 
@@ -2780,6 +2882,8 @@ ui\terminal\isocline\ic_term_underline(input_enable)
 <a id="method-capi_642ef950c2bf7970"></a>
 ## `ic_term_vwritef`
 
+Запишите форматированную string в консоль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2790,8 +2894,6 @@ ui\terminal\isocline\ic_term_underline(input_enable)
 ```c
 void ic_term_vwritef ( const char * fmt , va_list args )
 ```
-
-Запишите форматированную string в консоль.
 
 **Нативный результат:** `void`.
 
@@ -2811,6 +2913,8 @@ ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
 <a id="method-capi_4b36eaa0e0460bc7"></a>
 ## `ic_term_write`
 
+Запишите string в консоль (и обработайте escape-последовательности CSI).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2820,8 +2924,6 @@ ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
 ```c
 void ic_term_write ( const char * s )
 ```
-
-Запишите string в консоль (и обработайте escape-последовательности CSI).
 
 **Нативный результат:** `void`.
 
@@ -2841,6 +2943,8 @@ ui\terminal\isocline\ic_term_write(input_s)
 <a id="method-capi_e01127a75d27b729"></a>
 ## `ic_term_writef`
 
+Запишите форматированную string в консоль. (и обрабатывать escape-последовательности CSI)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2853,8 +2957,6 @@ ui\terminal\isocline\ic_term_write(input_s)
 ```c
 void ic_term_writef ( const char * fmt , ... )
 ```
-
-Запишите форматированную string в консоль. (и обрабатывать escape-последовательности CSI)
 
 **Нативный результат:** `void`.
 
@@ -2870,6 +2972,8 @@ void ic_term_writef ( const char * fmt , ... )
 <a id="method-capi_1e4f6762a2e26e9d"></a>
 ## `ic_term_writeln`
 
+Напишите string в консоль и завершите ее новой string (и обработайте escape-последовательности CSI).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2879,8 +2983,6 @@ void ic_term_writef ( const char * fmt , ... )
 ```c
 void ic_term_writeln ( const char * s )
 ```
-
-Напишите string в консоль и завершите ее новой string (и обработайте escape-последовательности CSI).
 
 **Нативный результат:** `void`.
 
@@ -2900,6 +3002,8 @@ ui\terminal\isocline\ic_term_writeln(input_s)
 <a id="method-capi_204c76298c197590"></a>
 ## `ic_vprintf`
 
+Печать в формате с разметкой bbcode.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2911,17 +3015,20 @@ ui\terminal\isocline\ic_term_writeln(input_s)
 void ic_vprintf ( const char * fmt , va_list args )
 ```
 
-Печать в формате с разметкой bbcode.
-
 **Нативный результат:** `void`.
-
-см.: ic_print
 
 **Форма вызова [`ic_vprintf`](../ui.lm2#L11774):**
 
 ```lm2
 ui\terminal\isocline\ic_vprintf(input_fmt input_args)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: ic_print
+
+</details>
 
 **Реализация C:** [isocline.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-118)
 

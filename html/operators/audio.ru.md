@@ -68,6 +68,13 @@ PCM-кадр содержит по одному отсчёту каждого к
   audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он удерживает внутренний object FILE до вызова drwav_uninit(). Имейте это в виду, если вы кэшируете object drwav, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:5581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5581)
 
   Источник: [dr_wav.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1255) · [dr_wav.h:1262](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1262)
@@ -166,6 +173,15 @@ PCM-кадр содержит по одному отсчёту каждого к
   audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  dr_wav будет управлять выделением memory, однако освобождать данные с помощью drwav_free() должен вызывающий абонент.
+
+  buffer останется выделенным даже после вызова drwav_uninit(). buffer не следует считать действительным до тех пор, пока не будет вызван drwav_uninit().
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:5821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5821)
 
   Источник: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1282) · [dr_wav.h:1290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
@@ -215,6 +231,26 @@ PCM-кадр содержит по одному отсчёту каждого к
   ```lm2
   audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  onWrite               [in]           function, вызываемая при необходимости записи данных.
+  onSeek                [in]           function, вызываемая при необходимости перемещения позиции записи.
+  pUserData [in, необязательно] pointer на данные, определенные приложением, которые будут переданы в onWrite и onSeek.
+  метаданные, numMetadata [in, необязательно] array object метаданных, которые следует записать в файл. array не редактируется. Вы несете ответственность за эту memory метаданных, и она должна оставаться актуальной до тех пор, пока не будет вызван drwav_uninit().
+
+  Возвращает true в случае успеха; ложь в противном случае.
+
+  Закройте средство записи с помощью drwav_uninit().
+
+  Это function самого низкого уровня для инициализации файла WAV. Вы также можете использовать drwav_init_file_write() и drwav_init_memory_write(), чтобы открыть stream из файла или из блока memory соответственно.
+
+  Если общее количество выборок известно, вы можете использовать drwav_init_write_sequential(). Это позволяет избежать необходимости для dr_wav выполнять этап постобработки для сохранения общего количества выборок и размера фрагмента данных, который требует обратного поиска.
+
+  См. также: drwav_init_file_write(), drwav_init_memory_write(), drwav_uninit()
+
+  </details>
 
   **Реализация в заголовке:** [dr_wav.h:4778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4778)
 
@@ -300,6 +336,21 @@ PCM-кадр содержит по одному отсчёту каждого к
 
   При вызове `run` получим значение типа `drwav_uint64`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает целевой размер в byte.
+
+  argument метаданных может быть NULL, что означает отсутствие метаданных.
+
+  Полезно, если приложению необходимо знать размер для выделения.
+
+  В настоящее время поддерживается запись только в фрагмент RIFF и один фрагмент данных.
+
+  См. также: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:4818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4818)
 
   Источник: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1025) · [dr_wav.h:1038](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1038)
@@ -317,6 +368,15 @@ PCM-кадр содержит по одному отсчёту каждого к
   ```lm2
   audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает количество записанных frame PCM.
+
+  Входные образцы должны быть в byte order с прямым byte order. В архитектурах с прямым byte order входные данные будут преобразованы в формат с прямым byte order. Используйте drwav_write_raw() для записи необработанных аудиоданных без выполнения какого-либо преобразования.
+
+  </details>
 
   **Реализация в заголовке:** [dr_wav.h:6413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6413)
 
@@ -368,6 +428,13 @@ PCM-кадр содержит по одному отсчёту каждого к
   audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает количество фактически записанных byte. Если оно отличается от bytesToWrite, это указывает на ошибку.
+
+  </details>
+
   **Реализация в заголовке:** [dr_wav.h:6287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6287)
 
   Источник: [dr_wav.h:1108](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1108) · [dr_wav.h:1113](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1113)
@@ -385,6 +452,21 @@ PCM-кадр содержит по одному отсчёту каждого к
   ```lm2
   audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  История изменений:
+  1.00 (2014-26-1) Первоначальный выпуск.
+
+  Основное использование:
+  int hz, channels, outputSize;
+  short *output;
+  jo_read_mp1(input, inputSize, output, outputSize, hz, channels);
+  // Do something with the data here
+  free(output);
+
+  </details>
 
   Источник: [jo_mp1.cpp:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L1) · [jo_mp1.cpp:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L18)
 
@@ -970,6 +1052,13 @@ CheckAudioHeader:
   audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращаемое значение не включает кэшированные входные frame. Он возвращает только количество дополнительных frame, которые необходимо прочитать из input buffer, чтобы вывести указанное количество выходных frame.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:54425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54425)
 
   Источник: [miniaudio.h:5503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5503) · [miniaudio.h:5510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5510)
@@ -1021,6 +1110,23 @@ CheckAudioHeader:
   ```lm2
   audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  И входные, и выходные frame должны быть в format, указанном в конфигурации при инициализации ресэмплера.
+
+  На входе [pFrameCountOut] содержит количество выходных frame для обработки. На выходе он содержит количество фактически обработанных выходных frame, которое может быть меньше запрошенного количества, что произойдет, если входных данных недостаточно. Вы можете использовать ma_resampler_get_expected_output_frame_count(), чтобы узнать, сколько выходных frame будет обработано для заданного количества входных frame.
+
+  При вводе [pFrameCountIn] содержит количество входных frame, содержащихся в [pFramesIn]. На выходе он содержит количество целых входных frame, которые были фактически обработаны. Вы можете использовать ma_resampler_get_required_input_frame_count(), чтобы узнать, сколько входных frame вы должны предоставить для заданного количества выходных frame. [pFramesIn] может быть NULL, и в этом случае вместо него будут использоваться нули.
+
+  Если [pFramesOut] равно NULL, выполняется поиск. В этом случае, если [pFrameCountOut] не NULL, поиск будет осуществляться по указанному количеству выходных frame. В противном случае, если [pFramesCountOut] — это NULL, а [pFrameCountIn] — не NULL, поиск будет осуществляться по указанному количеству входных frame. При поиске [pFramesIn] разрешено NULL, и в этом случае внутреннее состояние синхронизации будет обновлено, но ввод не будет обработан. В этом случае любое состояние внутреннего фильтра будет обновлено, как если бы были переданы нули.
+
+  Это ошибка, если [pFramesOut] не является NULL, а [pFrameCountOut] — NULL.
+
+  Это ошибка, если [pFrameCountOut] и [pFrameCountIn] равны NULL.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:54330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54330)
 
@@ -1092,6 +1198,13 @@ CheckAudioHeader:
 
   Отношение равно 0,5. При коде 0 преобразователь применит новую настройку.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Рацион входной/выходной.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:54374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-54374)
 
   Источник: [miniaudio.h:5486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5486) · [miniaudio.h:5491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5491)
@@ -1141,6 +1254,26 @@ CheckAudioHeader:
   audio\sdl\MixAudio(input_dst input_src input_format input_len input_volume)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  При этом берется аудиобуфер `src` из `len` byte данных `format` и смешивается с `dst`, выполняя сложение, регулировку громкости и отсечение переполнения. buffer, на который указывает `dst`, также должен содержать byte `len` данных `format`.
+
+  Это сделано для удобства — вы можете микшировать свои собственные аудиоданные.
+
+  Не используйте эту function для смешивания более двух stream выборочных данных. Выходные данные повторного применения этой function могут быть искажены из-за ограничения, поскольку не существует аккумулятора с большим диапазоном, чем входной (не говоря уже о том, что это неэффективный способ сделать это).
+
+  Распространенным заблуждением является то, что эта function необходима для записи аудиоданных в output stream в callback аудио. Хотя вы можете это сделать, SDL_MixAudio() на самом деле необходим только тогда, когда вы микшируете один audio stream с регулировкой громкости.
+
+  !!! FIXME: Для этого нужна магия SIMD.
+  !!! FIXME: Добавить быстрый путь для тома = 1 !!! FIXME: используйте более крупные масштабы для целых чисел 16-bit/32-bit.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_mixer.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_mixer.c&lang=ru#line-89)
 
   Источник: [SDL_mixer.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/audio/SDL_mixer.c#L85) · [SDL_audio.h:2280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2280)
@@ -1160,6 +1293,34 @@ CheckAudioHeader:
   ```lm2
   audio\sdl\SetAudioPostmixCallback(input_devid input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это полезно для доступа к окончательному миксу, например, для написания визуализатора или применения окончательного эффекта к аудиоданным перед воспроизведением.
+
+  buffer представляет собой окончательную смесь всех связанных audio stream на открытом устройстве; этот callback будет регулярно срабатывать для любого устройства, которое открыто и не находится на паузе. Если нет новых данных для смешивания, либо потому, что к устройству не привязаны потоки, либо все потоки пусты, этот callback все равно будет срабатывать со всем buffer, установленным в молчание.
+
+  Этот callback позволяет вносить изменения в данные; содержимое buffer после этого вызова в конечном итоге передается оборудованию.
+
+  callback всегда предоставляет данные в format float (значения от -1.0f до 1.0f), но количество каналов или частота дискретизации могут отличаться от format, запрошенного приложением при открытии устройства; SDL, возможно, пришлось управлять преобразованием за кулисами, или воспроизведение могло перейти на новое физическое оборудование при изменении системных настроек по умолчанию и т. д. Эти детали могут меняться между вызовами. Соответственно, размер buffer также может меняться между вызовами.
+
+  Этот callback может выполняться в любое время и из любого потока; Если вам необходимо сериализовать доступ к данным вашего приложения, вам следует предоставить и использовать mutex или другое устройство синхронизации.
+
+  Все это говорит о том, что этот callback может удовлетворить определенные потребности, но это не самый простой интерфейс. Приложения обычно должны предоставлять звук в предпочтительном для них format через SDL_AudioStream, а SDL обрабатывает разницу.
+
+  Эта function чрезвычайно чувствительна ко времени; callback должен выполнять как можно меньше работы и возвращаться как можно быстрее. Чем дольше выполняется callback, тем выше риск пропадания звука или других проблем.
+
+  Эта function будет блокироваться до тех пор, пока аудиоустройство не окажется в промежутке между итерациями.
+  поэтому любой существующий callback, который может выполняться, завершится до того, как эта function установит новый callback и вернет результат.
+
+  Установка callback NULL отключает любой ранее установленный callback.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_audio.c:2025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=ru#line-2025)
 
@@ -1743,6 +1904,13 @@ CheckAudioHeader:
   audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Обратите внимание, что исходный и целевой buffer могут быть одинаковыми, и в этом случае операция будет выполняться на месте.
+
+  </details>
+
   **Реализация в заголовке:** [miniaudio.h:44903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44903)
 
   Источник: [miniaudio.h:9806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9806) · [miniaudio.h:9811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9811)
@@ -1778,6 +1946,13 @@ CheckAudioHeader:
   ```lm2
   audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это будет работать по оптимизированному пути, когда том равен 1.
+
+  </details>
 
   **Реализация в заголовке:** [miniaudio.h:45246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-45246)
 

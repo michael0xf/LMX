@@ -40,6 +40,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_5053ff09decb8782"></a>
 ## `allocate_abs_local_context`
 
+@}
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -52,10 +54,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 rt_function_error_t allocate_abs_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Abs
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_abs_local_context`](../ml.lm2#L2358):**
@@ -63,6 +61,13 @@ Abs
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Abs
+
+</details>
 
 **C implementation:** [abs.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fabs.c&lang=en#line-39)
 
@@ -73,6 +78,8 @@ Source: [abs.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 <a id="method-capi_9ec1a82c1083b50d"></a>
 ## `allocate_add2_local_context`
+
+Allocate Add2 local context
 
 ### Arguments
 
@@ -86,10 +93,6 @@ Source: [abs.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 rt_function_error_t allocate_add2_local_context ( rt_function_t * f )
 ```
 
-Allocate Add2 local context
-
-Add2
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_add2_local_context`](../ml.lm2#L2364):**
@@ -97,6 +100,13 @@ Add2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Add2
+
+</details>
 
 **C implementation:** [add2.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=en#line-28)
 
@@ -107,6 +117,8 @@ Source: [add2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_3d0e2bc3ff24ae3e"></a>
 ## `allocate_add_scalar_local_context`
+
+Allocate AddScalar local context
 
 ### Arguments
 
@@ -120,10 +132,6 @@ Source: [add2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_add_scalar_local_context ( rt_function_t * f )
 ```
 
-Allocate AddScalar local context
-
-AddScalar
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_add_scalar_local_context`](../ml.lm2#L2370):**
@@ -131,6 +139,13 @@ AddScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+AddScalar
+
+</details>
 
 **C implementation:** [add_scalar.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=en#line-29)
 
@@ -141,6 +156,8 @@ Source: [add_scalar.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 <a id="method-capi_2c27f6f45e1ca536"></a>
 ## `allocate_affine_local_context`
+
+Allocate Affine local context
 
 ### Arguments
 
@@ -154,10 +171,6 @@ Source: [add_scalar.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_affine_local_context ( rt_function_t * f )
 ```
 
-Allocate Affine local context
-
-Affine
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_affine_local_context`](../ml.lm2#L2376):**
@@ -165,6 +178,13 @@ Affine
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Affine
+
+</details>
 
 **C implementation:** [affine.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=en#line-27)
 
@@ -175,6 +195,8 @@ Source: [affine.c:26](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e
 
 <a id="method-capi_94cb100905f18b80"></a>
 ## `allocate_average_pooling_local_context`
+
+Allocate AveragePooling local context
 
 ### Arguments
 
@@ -187,8 +209,6 @@ Source: [affine.c:26](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e
 ```c
 rt_function_error_t allocate_average_pooling_local_context ( rt_function_t * f )
 ```
-
-Allocate AveragePooling local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -208,6 +228,8 @@ Source: [functions.h:416](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_2e6de29dee3316fc"></a>
 ## `allocate_batch_matmul_local_context`
 
+Allocate BatchMatmul local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -220,10 +242,6 @@ Source: [functions.h:416](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_batch_matmul_local_context ( rt_function_t * f )
 ```
 
-Allocate BatchMatmul local context
-
-BatchMatmul
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_batch_matmul_local_context`](../ml.lm2#L2388):**
@@ -231,6 +249,13 @@ BatchMatmul
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+BatchMatmul
+
+</details>
 
 **C implementation:** [batch_matmul.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fbatch_matmul.c&lang=en#line-48)
 
@@ -241,6 +266,8 @@ Source: [batch_matmul.c:47](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 <a id="method-capi_fa6fb2d6c48d434e"></a>
 ## `allocate_batch_normalization_local_context`
+
+Allocate BatchNormalization local context
 
 ### Arguments
 
@@ -254,10 +281,6 @@ Source: [batch_matmul.c:47](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 rt_function_error_t allocate_batch_normalization_local_context ( rt_function_t * f )
 ```
 
-Allocate BatchNormalization local context
-
-BatchNormalization
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_batch_normalization_local_context`](../ml.lm2#L2394):**
@@ -265,6 +288,13 @@ BatchNormalization
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+BatchNormalization
+
+</details>
 
 **C implementation:** [batch_normalization.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fbatch_normalization.c&lang=en#line-38)
 
@@ -275,6 +305,8 @@ Source: [batch_normalization.c:36](https://github.com/sony/nnabla-c-runtime/blob
 
 <a id="method-capi_1ee0eaf67601c714"></a>
 ## `allocate_binary_connect_affine_local_context`
+
+Allocate BinaryConnectAffine local context
 
 ### Arguments
 
@@ -288,10 +320,6 @@ Source: [batch_normalization.c:36](https://github.com/sony/nnabla-c-runtime/blob
 rt_function_error_t allocate_binary_connect_affine_local_context ( rt_function_t * f )
 ```
 
-Allocate BinaryConnectAffine local context
-
-BinaryConnectAffine
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_binary_connect_affine_local_context`](../ml.lm2#L2400):**
@@ -299,6 +327,13 @@ BinaryConnectAffine
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+BinaryConnectAffine
+
+</details>
 
 **C implementation:** [binary_connect_affine.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=en#line-26)
 
@@ -309,6 +344,8 @@ Source: [binary_connect_affine.c:24](https://github.com/sony/nnabla-c-runtime/bl
 
 <a id="method-capi_e2e3bb43d74776db"></a>
 ## `allocate_binary_connect_convolution_local_context`
+
+Allocate BinaryConnectConvolution local context
 
 ### Arguments
 
@@ -321,8 +358,6 @@ Source: [binary_connect_affine.c:24](https://github.com/sony/nnabla-c-runtime/bl
 ```c
 rt_function_error_t allocate_binary_connect_convolution_local_context ( rt_function_t * f )
 ```
-
-Allocate BinaryConnectConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -342,6 +377,8 @@ Source: [functions.h:3991](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_19fb4dcc0e3a0dda"></a>
 ## `allocate_binary_sigmoid_local_context`
 
+@}
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -354,14 +391,6 @@ Source: [functions.h:3991](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 rt_function_error_t allocate_binary_sigmoid_local_context ( rt_function_t * f )
 ```
 
-@}
-
-@}
-
-/////////////////////////////////////////////////////////////////////////////
-
-BinarySigmoid
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_binary_sigmoid_local_context`](../ml.lm2#L2412):**
@@ -369,6 +398,17 @@ BinarySigmoid
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+@}
+
+/////////////////////////////////////////////////////////////////////////////
+
+BinarySigmoid
+
+</details>
 
 **C implementation:** [binary_sigmoid.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=en#line-36)
 
@@ -379,6 +419,8 @@ Source: [binary_sigmoid.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 
 <a id="method-capi_c84735183e4303a9"></a>
 ## `allocate_binary_tanh_local_context`
+
+@}
 
 ### Arguments
 
@@ -392,10 +434,6 @@ Source: [binary_sigmoid.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 rt_function_error_t allocate_binary_tanh_local_context ( rt_function_t * f )
 ```
 
-@}
-
-BinaryTanh
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_binary_tanh_local_context`](../ml.lm2#L2418):**
@@ -403,6 +441,13 @@ BinaryTanh
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+BinaryTanh
+
+</details>
 
 **C implementation:** [binary_tanh.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=en#line-36)
 
@@ -413,6 +458,8 @@ Source: [binary_tanh.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 <a id="method-capi_9b1aee2d1821ef7f"></a>
 ## `allocate_binary_weight_affine_local_context`
+
+Allocate BinaryWeightAffine local context
 
 ### Arguments
 
@@ -426,10 +473,6 @@ Source: [binary_tanh.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 rt_function_error_t allocate_binary_weight_affine_local_context ( rt_function_t * f )
 ```
 
-Allocate BinaryWeightAffine local context
-
-BinaryWeightAffine
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_binary_weight_affine_local_context`](../ml.lm2#L2424):**
@@ -437,6 +480,13 @@ BinaryWeightAffine
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+BinaryWeightAffine
+
+</details>
 
 **C implementation:** [binary_weight_affine.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=en#line-27)
 
@@ -447,6 +497,8 @@ Source: [binary_weight_affine.c:25](https://github.com/sony/nnabla-c-runtime/blo
 
 <a id="method-capi_da2acd6ad9615584"></a>
 ## `allocate_binary_weight_convolution_local_context`
+
+Allocate BinaryWeightConvolution local context
 
 ### Arguments
 
@@ -459,8 +511,6 @@ Source: [binary_weight_affine.c:25](https://github.com/sony/nnabla-c-runtime/blo
 ```c
 rt_function_error_t allocate_binary_weight_convolution_local_context ( rt_function_t * f )
 ```
-
-Allocate BinaryWeightConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -480,6 +530,8 @@ Source: [functions.h:4038](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_27736f5621e9abb5"></a>
 ## `allocate_celu_local_context`
 
+Allocate CELU local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -492,10 +544,6 @@ Source: [functions.h:4038](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 rt_function_error_t allocate_celu_local_context ( rt_function_t * f )
 ```
 
-Allocate CELU local context
-
-CELU
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_celu_local_context`](../ml.lm2#L2436):**
@@ -503,6 +551,13 @@ CELU
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+CELU
+
+</details>
 
 **C implementation:** [celu.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=en#line-39)
 
@@ -513,6 +568,8 @@ Source: [celu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_93d71af56bc1c8e4"></a>
 ## `allocate_concatenate_local_context`
+
+Allocate Concatenate local context
 
 ### Arguments
 
@@ -526,10 +583,6 @@ Source: [celu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_concatenate_local_context ( rt_function_t * f )
 ```
 
-Allocate Concatenate local context
-
-Concatenate
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_concatenate_local_context`](../ml.lm2#L2442):**
@@ -537,6 +590,13 @@ Concatenate
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Concatenate
+
+</details>
 
 **C implementation:** [concatenate.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=en#line-39)
 
@@ -547,6 +607,8 @@ Source: [concatenate.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 <a id="method-capi_c801c84e1c7dd0a9"></a>
 ## `allocate_convolution_local_context`
+
+Allocate Convolution local context
 
 ### Arguments
 
@@ -559,8 +621,6 @@ Source: [concatenate.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t allocate_convolution_local_context ( rt_function_t * f )
 ```
-
-Allocate Convolution local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -580,6 +640,8 @@ Source: [functions.h:204](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_776cd883c107ccb1"></a>
 ## `allocate_crelu_local_context`
 
+Allocate CReLU local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -592,10 +654,6 @@ Source: [functions.h:204](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_crelu_local_context ( rt_function_t * f )
 ```
 
-Allocate CReLU local context
-
-CReLU
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_crelu_local_context`](../ml.lm2#L2454):**
@@ -603,6 +661,13 @@ CReLU
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+CReLU
+
+</details>
 
 **C implementation:** [crelu.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=en#line-39)
 
@@ -613,6 +678,8 @@ Source: [crelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 <a id="method-capi_d3a6651e9f76a17c"></a>
 ## `allocate_deconvolution_local_context`
+
+Allocate Deconvolution local context
 
 ### Arguments
 
@@ -626,10 +693,6 @@ Source: [crelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 rt_function_error_t allocate_deconvolution_local_context ( rt_function_t * f )
 ```
 
-Allocate Deconvolution local context
-
-Deconvolution
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_deconvolution_local_context`](../ml.lm2#L2460):**
@@ -637,6 +700,13 @@ Deconvolution
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Deconvolution
+
+</details>
 
 **C implementation:** [deconvolution.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=en#line-52)
 
@@ -647,6 +717,8 @@ Source: [deconvolution.c:51](https://github.com/sony/nnabla-c-runtime/blob/8ca09
 
 <a id="method-capi_b6599fcf28bc6a07"></a>
 ## `allocate_depthwise_convolution_local_context`
+
+Allocate DepthwiseConvolution local context
 
 ### Arguments
 
@@ -659,8 +731,6 @@ Source: [deconvolution.c:51](https://github.com/sony/nnabla-c-runtime/blob/8ca09
 ```c
 rt_function_error_t allocate_depthwise_convolution_local_context ( rt_function_t * f )
 ```
-
-Allocate DepthwiseConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -680,6 +750,8 @@ Source: [functions.h:277](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_dd05833c327893a0"></a>
 ## `allocate_div2_local_context`
 
+Allocate Div2 local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -692,10 +764,6 @@ Source: [functions.h:277](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_div2_local_context ( rt_function_t * f )
 ```
 
-Allocate Div2 local context
-
-Div2
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_div2_local_context`](../ml.lm2#L2472):**
@@ -703,6 +771,13 @@ Div2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Div2
+
+</details>
 
 **C implementation:** [div2.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=en#line-28)
 
@@ -713,6 +788,8 @@ Source: [div2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_aa03fb2f4583d043"></a>
 ## `allocate_dropout_local_context`
+
+Allocate Dropout local context
 
 ### Arguments
 
@@ -726,10 +803,6 @@ Source: [div2.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_dropout_local_context ( rt_function_t * f )
 ```
 
-Allocate Dropout local context
-
-Dropout
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_dropout_local_context`](../ml.lm2#L2478):**
@@ -737,6 +810,13 @@ Dropout
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Dropout
+
+</details>
 
 **C implementation:** [dropout.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=en#line-34)
 
@@ -747,6 +827,8 @@ Source: [dropout.c:33](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 
 <a id="method-capi_6931f941e795126e"></a>
 ## `allocate_elu_local_context`
+
+Allocate ELU local context
 
 ### Arguments
 
@@ -759,8 +841,6 @@ Source: [dropout.c:33](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 ```c
 rt_function_error_t allocate_elu_local_context ( rt_function_t * f )
 ```
-
-Allocate ELU local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -780,6 +860,8 @@ Source: [functions.h:649](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_435073533d505420"></a>
 ## `allocate_exp_local_context`
 
+@}
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -792,10 +874,6 @@ Source: [functions.h:649](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_exp_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Exp
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_exp_local_context`](../ml.lm2#L2490):**
@@ -803,6 +881,13 @@ Exp
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Exp
+
+</details>
 
 **C implementation:** [exp.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=en#line-38)
 
@@ -813,6 +898,8 @@ Source: [exp.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 <a id="method-capi_36991db850eabe56"></a>
 ## `allocate_flip_local_context`
+
+Allocate Flip local context
 
 ### Arguments
 
@@ -826,10 +913,6 @@ Source: [exp.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 rt_function_error_t allocate_flip_local_context ( rt_function_t * f )
 ```
 
-Allocate Flip local context
-
-Flip
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_flip_local_context`](../ml.lm2#L2496):**
@@ -837,6 +920,13 @@ Flip
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Flip
+
+</details>
 
 **C implementation:** [flip.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fflip.c&lang=en#line-38)
 
@@ -847,6 +937,8 @@ Source: [flip.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_392539d46c2ad35a"></a>
 ## `allocate_identity_local_context`
+
+@}
 
 ### Arguments
 
@@ -860,10 +952,6 @@ Source: [flip.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_identity_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Identity
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_identity_local_context`](../ml.lm2#L2502):**
@@ -871,6 +959,13 @@ Identity
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Identity
+
+</details>
 
 **C implementation:** [identity.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=en#line-35)
 
@@ -881,6 +976,8 @@ Source: [identity.c:34](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 <a id="method-capi_9c57e20451a117c5"></a>
 ## `allocate_leaky_relu_local_context`
+
+Allocate LeakyReLU local context
 
 ### Arguments
 
@@ -894,10 +991,6 @@ Source: [identity.c:34](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 rt_function_error_t allocate_leaky_relu_local_context ( rt_function_t * f )
 ```
 
-Allocate LeakyReLU local context
-
-LeakyReLU
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_leaky_relu_local_context`](../ml.lm2#L2508):**
@@ -905,6 +998,13 @@ LeakyReLU
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+LeakyReLU
+
+</details>
 
 **C implementation:** [leakyrelu.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=en#line-28)
 
@@ -915,6 +1015,8 @@ Source: [leakyrelu.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0c
 
 <a id="method-capi_fc0494b0ecfa5eb2"></a>
 ## `allocate_log_local_context`
+
+@}
 
 ### Arguments
 
@@ -928,10 +1030,6 @@ Source: [leakyrelu.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0c
 rt_function_error_t allocate_log_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Log
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_log_local_context`](../ml.lm2#L2514):**
@@ -939,6 +1037,13 @@ Log
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Log
+
+</details>
 
 **C implementation:** [log.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=en#line-37)
 
@@ -949,6 +1054,8 @@ Source: [log.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 <a id="method-capi_acefa5d7f14cdfc5"></a>
 ## `allocate_matrix_diag_local_context`
+
+@}
 
 ### Arguments
 
@@ -962,10 +1069,6 @@ Source: [log.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 rt_function_error_t allocate_matrix_diag_local_context ( rt_function_t * f )
 ```
 
-@}
-
-MatrixDiag
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_matrix_diag_local_context`](../ml.lm2#L2520):**
@@ -973,6 +1076,13 @@ MatrixDiag
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+MatrixDiag
+
+</details>
 
 **C implementation:** [matrix_diag.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=en#line-36)
 
@@ -983,6 +1093,8 @@ Source: [matrix_diag.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 
 <a id="method-capi_52265642c0302fbe"></a>
 ## `allocate_matrix_diag_part_local_context`
+
+@}
 
 ### Arguments
 
@@ -996,10 +1108,6 @@ Source: [matrix_diag.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 rt_function_error_t allocate_matrix_diag_part_local_context ( rt_function_t * f )
 ```
 
-@}
-
-MatrixDiag
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_matrix_diag_part_local_context`](../ml.lm2#L2526):**
@@ -1007,6 +1115,13 @@ MatrixDiag
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+MatrixDiag
+
+</details>
 
 **C implementation:** [matrix_diag_part.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=en#line-36)
 
@@ -1017,6 +1132,8 @@ Source: [matrix_diag_part.c:35](https://github.com/sony/nnabla-c-runtime/blob/8c
 
 <a id="method-capi_6219b501b40f60ee"></a>
 ## `allocate_max_pooling_local_context`
+
+Allocate MaxPooling local context
 
 ### Arguments
 
@@ -1029,8 +1146,6 @@ Source: [matrix_diag_part.c:35](https://github.com/sony/nnabla-c-runtime/blob/8c
 ```c
 rt_function_error_t allocate_max_pooling_local_context ( rt_function_t * f )
 ```
-
-Allocate MaxPooling local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -1050,6 +1165,8 @@ Source: [functions.h:392](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_8b02b6363d60098f"></a>
 ## `allocate_maximum2_local_context`
 
+@}
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1062,10 +1179,6 @@ Source: [functions.h:392](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_maximum2_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Maximum2
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_maximum2_local_context`](../ml.lm2#L2538):**
@@ -1073,6 +1186,13 @@ Maximum2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Maximum2
+
+</details>
 
 **C implementation:** [maximum2.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=en#line-26)
 
@@ -1083,6 +1203,8 @@ Source: [maximum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 <a id="method-capi_5518bb03eb4b9013"></a>
 ## `allocate_maximum_scalar_local_context`
+
+Allocate MaximumScalar local context
 
 ### Arguments
 
@@ -1096,10 +1218,6 @@ Source: [maximum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 rt_function_error_t allocate_maximum_scalar_local_context ( rt_function_t * f )
 ```
 
-Allocate MaximumScalar local context
-
-MaximumScalar
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_maximum_scalar_local_context`](../ml.lm2#L2544):**
@@ -1107,6 +1225,13 @@ MaximumScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+MaximumScalar
+
+</details>
 
 **C implementation:** [maximum_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=en#line-26)
 
@@ -1117,6 +1242,8 @@ Source: [maximum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 
 <a id="method-capi_83381025bcfbee43"></a>
 ## `allocate_mean_subtraction_local_context`
+
+Allocate MeanSubtraction local context
 
 ### Arguments
 
@@ -1130,10 +1257,6 @@ Source: [maximum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 rt_function_error_t allocate_mean_subtraction_local_context ( rt_function_t * f )
 ```
 
-Allocate MeanSubtraction local context
-
-MeanSubtraction
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_mean_subtraction_local_context`](../ml.lm2#L2550):**
@@ -1141,6 +1264,13 @@ MeanSubtraction
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+MeanSubtraction
+
+</details>
 
 **C implementation:** [mean_subtraction.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=en#line-28)
 
@@ -1151,6 +1281,8 @@ Source: [mean_subtraction.c:27](https://github.com/sony/nnabla-c-runtime/blob/8c
 
 <a id="method-capi_09ed25762606e064"></a>
 ## `allocate_minimum2_local_context`
+
+@}
 
 ### Arguments
 
@@ -1164,10 +1296,6 @@ Source: [mean_subtraction.c:27](https://github.com/sony/nnabla-c-runtime/blob/8c
 rt_function_error_t allocate_minimum2_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Minimum2
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_minimum2_local_context`](../ml.lm2#L2556):**
@@ -1175,6 +1303,13 @@ Minimum2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Minimum2
+
+</details>
 
 **C implementation:** [minimum2.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=en#line-26)
 
@@ -1185,6 +1320,8 @@ Source: [minimum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 <a id="method-capi_d6f7942b84dfb584"></a>
 ## `allocate_minimum_scalar_local_context`
+
+Allocate MinimumScalar local context
 
 ### Arguments
 
@@ -1198,10 +1335,6 @@ Source: [minimum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 rt_function_error_t allocate_minimum_scalar_local_context ( rt_function_t * f )
 ```
 
-Allocate MinimumScalar local context
-
-MinimumScalar
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_minimum_scalar_local_context`](../ml.lm2#L2562):**
@@ -1209,6 +1342,13 @@ MinimumScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+MinimumScalar
+
+</details>
 
 **C implementation:** [minimum_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=en#line-26)
 
@@ -1219,6 +1359,8 @@ Source: [minimum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 
 <a id="method-capi_a07566dda4c12aa2"></a>
 ## `allocate_mul2_local_context`
+
+Allocate Mul2 local context
 
 ### Arguments
 
@@ -1232,10 +1374,6 @@ Source: [minimum_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca0
 rt_function_error_t allocate_mul2_local_context ( rt_function_t * f )
 ```
 
-Allocate Mul2 local context
-
-Mul2
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_mul2_local_context`](../ml.lm2#L2568):**
@@ -1243,6 +1381,13 @@ Mul2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Mul2
+
+</details>
 
 **C implementation:** [mul2.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=en#line-29)
 
@@ -1253,6 +1398,8 @@ Source: [mul2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_123240844b994c0c"></a>
 ## `allocate_mul_scalar_local_context`
+
+Allocate MulScalar local context
 
 ### Arguments
 
@@ -1266,10 +1413,6 @@ Source: [mul2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_mul_scalar_local_context ( rt_function_t * f )
 ```
 
-Allocate MulScalar local context
-
-MulScalar
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_mul_scalar_local_context`](../ml.lm2#L2574):**
@@ -1277,6 +1420,13 @@ MulScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+MulScalar
+
+</details>
 
 **C implementation:** [mul_scalar.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=en#line-28)
 
@@ -1287,6 +1437,8 @@ Source: [mul_scalar.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 <a id="method-capi_5494789656642022"></a>
 ## `allocate_pad_local_context`
+
+Allocate Pad local context
 
 ### Arguments
 
@@ -1300,10 +1452,6 @@ Source: [mul_scalar.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_pad_local_context ( rt_function_t * f )
 ```
 
-Allocate Pad local context
-
-Pad
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_pad_local_context`](../ml.lm2#L2580):**
@@ -1311,6 +1459,13 @@ Pad
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Pad
+
+</details>
 
 **C implementation:** [pad.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fpad.c&lang=en#line-40)
 
@@ -1321,6 +1476,8 @@ Source: [pad.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 <a id="method-capi_1023a08d5cc1ee44"></a>
 ## `allocate_pow2_local_context`
+
+Allocate Pow2 local context
 
 ### Arguments
 
@@ -1334,10 +1491,6 @@ Source: [pad.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 rt_function_error_t allocate_pow2_local_context ( rt_function_t * f )
 ```
 
-Allocate Pow2 local context
-
-Pow2
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_pow2_local_context`](../ml.lm2#L2586):**
@@ -1345,6 +1498,13 @@ Pow2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Pow2
+
+</details>
 
 **C implementation:** [pow2.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=en#line-26)
 
@@ -1355,6 +1515,8 @@ Source: [pow2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_3198bc7f2fe9668a"></a>
 ## `allocate_pow_scalar_local_context`
+
+Allocate PowScalar local context
 
 ### Arguments
 
@@ -1368,10 +1530,6 @@ Source: [pow2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_pow_scalar_local_context ( rt_function_t * f )
 ```
 
-Allocate PowScalar local context
-
-PowScalar
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_pow_scalar_local_context`](../ml.lm2#L2592):**
@@ -1379,6 +1537,13 @@ PowScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+PowScalar
+
+</details>
 
 **C implementation:** [pow_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=en#line-26)
 
@@ -1389,6 +1554,8 @@ Source: [pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 
 <a id="method-capi_ffb17441094d1876"></a>
 ## `allocate_prelu_local_context`
+
+Allocate PReLU local context
 
 ### Arguments
 
@@ -1402,10 +1569,6 @@ Source: [pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_prelu_local_context ( rt_function_t * f )
 ```
 
-Allocate PReLU local context
-
-PRelu
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_prelu_local_context`](../ml.lm2#L2598):**
@@ -1413,6 +1576,13 @@ PRelu
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+PRelu
+
+</details>
 
 **C implementation:** [prelu.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=en#line-39)
 
@@ -1423,6 +1593,8 @@ Source: [prelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 <a id="method-capi_d98103235d3fe925"></a>
 ## `allocate_r_div_scalar_local_context`
+
+Allocate RDivScalar local context
 
 ### Arguments
 
@@ -1436,10 +1608,6 @@ Source: [prelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 rt_function_error_t allocate_r_div_scalar_local_context ( rt_function_t * f )
 ```
 
-Allocate RDivScalar local context
-
-RDivScalar
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_r_div_scalar_local_context`](../ml.lm2#L2604):**
@@ -1447,6 +1615,13 @@ RDivScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+RDivScalar
+
+</details>
 
 **C implementation:** [r_div_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=en#line-26)
 
@@ -1457,6 +1632,8 @@ Source: [r_div_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 <a id="method-capi_00f287e4c6a37d88"></a>
 ## `allocate_r_pow_scalar_local_context`
+
+Allocate RPowScalar local context
 
 ### Arguments
 
@@ -1470,10 +1647,6 @@ Source: [r_div_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 rt_function_error_t allocate_r_pow_scalar_local_context ( rt_function_t * f )
 ```
 
-Allocate RPowScalar local context
-
-RPowScalar
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_r_pow_scalar_local_context`](../ml.lm2#L2610):**
@@ -1481,6 +1654,13 @@ RPowScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+RPowScalar
+
+</details>
 
 **C implementation:** [r_pow_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=en#line-26)
 
@@ -1491,6 +1671,8 @@ Source: [r_pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 <a id="method-capi_f6199dd4e96cd374"></a>
 ## `allocate_r_sub_scalar_local_context`
+
+Allocate RSubScalar local context
 
 ### Arguments
 
@@ -1504,10 +1686,6 @@ Source: [r_pow_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 rt_function_error_t allocate_r_sub_scalar_local_context ( rt_function_t * f )
 ```
 
-Allocate RSubScalar local context
-
-RSubScalar
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_r_sub_scalar_local_context`](../ml.lm2#L2616):**
@@ -1515,6 +1693,13 @@ RSubScalar
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+RSubScalar
+
+</details>
 
 **C implementation:** [r_sub_scalar.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=en#line-26)
 
@@ -1525,6 +1710,8 @@ Source: [r_sub_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 
 <a id="method-capi_59c8d73901f148d4"></a>
 ## `allocate_relu_local_context`
+
+Allocate ReLU local context
 
 ### Arguments
 
@@ -1538,10 +1725,6 @@ Source: [r_sub_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090
 rt_function_error_t allocate_relu_local_context ( rt_function_t * f )
 ```
 
-Allocate ReLU local context
-
-Relu
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_relu_local_context`](../ml.lm2#L2622):**
@@ -1549,6 +1732,13 @@ Relu
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Relu
+
+</details>
 
 **C implementation:** [relu.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Frelu.c&lang=en#line-41)
 
@@ -1559,6 +1749,8 @@ Source: [relu.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_7a936bd22f3e9ffe"></a>
 ## `allocate_reshape_local_context`
+
+Allocate Reshape local context
 
 ### Arguments
 
@@ -1572,10 +1764,6 @@ Source: [relu.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_reshape_local_context ( rt_function_t * f )
 ```
 
-Allocate Reshape local context
-
-Reshape
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_reshape_local_context`](../ml.lm2#L2628):**
@@ -1583,6 +1771,13 @@ Reshape
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Reshape
+
+</details>
 
 **C implementation:** [reshape.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=en#line-38)
 
@@ -1593,6 +1788,8 @@ Source: [reshape.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 
 <a id="method-capi_d0aaf1cdda55847f"></a>
 ## `allocate_round_local_context`
+
+@}
 
 ### Arguments
 
@@ -1606,10 +1803,6 @@ Source: [reshape.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 rt_function_error_t allocate_round_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Round
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_round_local_context`](../ml.lm2#L2634):**
@@ -1617,6 +1810,13 @@ Round
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Round
+
+</details>
 
 **C implementation:** [round.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=en#line-37)
 
@@ -1627,6 +1827,8 @@ Source: [round.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 <a id="method-capi_cf88b6116eb48b2e"></a>
 ## `allocate_selu_local_context`
+
+Allocate SELU local context
 
 ### Arguments
 
@@ -1639,8 +1841,6 @@ Source: [round.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 ```c
 rt_function_error_t allocate_selu_local_context ( rt_function_t * f )
 ```
-
-Allocate SELU local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -1660,6 +1860,8 @@ Source: [functions.h:669](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_65b0fe3483d46ad5"></a>
 ## `allocate_shift_local_context`
 
+Allocate Shift local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1672,10 +1874,6 @@ Source: [functions.h:669](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_shift_local_context ( rt_function_t * f )
 ```
 
-Allocate Shift local context
-
-Shift
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_shift_local_context`](../ml.lm2#L2646):**
@@ -1683,6 +1881,13 @@ Shift
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Shift
+
+</details>
 
 **C implementation:** [shift.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=en#line-45)
 
@@ -1693,6 +1898,8 @@ Source: [shift.c:44](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 <a id="method-capi_c73ba4d6c315c569"></a>
 ## `allocate_sigmoid_local_context`
+
+@}
 
 ### Arguments
 
@@ -1706,14 +1913,6 @@ Source: [shift.c:44](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 rt_function_error_t allocate_sigmoid_local_context ( rt_function_t * f )
 ```
 
-@}
-
-@}
-
-/////////////////////////////////////////////////////////////////////////////
-
-Sigmoid
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_sigmoid_local_context`](../ml.lm2#L2652):**
@@ -1721,6 +1920,17 @@ Sigmoid
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+@}
+
+/////////////////////////////////////////////////////////////////////////////
+
+Sigmoid
+
+</details>
 
 **C implementation:** [sigmoid.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=en#line-38)
 
@@ -1731,6 +1941,8 @@ Source: [sigmoid.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 
 <a id="method-capi_b54a518fb8afdbd1"></a>
 ## `allocate_sign_local_context`
+
+Allocate Sign local context
 
 ### Arguments
 
@@ -1744,10 +1956,6 @@ Source: [sigmoid.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3
 rt_function_error_t allocate_sign_local_context ( rt_function_t * f )
 ```
 
-Allocate Sign local context
-
-Sign
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_sign_local_context`](../ml.lm2#L2658):**
@@ -1755,6 +1963,13 @@ Sign
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Sign
+
+</details>
 
 **C implementation:** [sign.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=en#line-26)
 
@@ -1765,6 +1980,8 @@ Source: [sign.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_6ed5d0d6d85158e6"></a>
 ## `allocate_slice_local_context`
+
+Allocate Slice local context
 
 ### Arguments
 
@@ -1778,10 +1995,6 @@ Source: [sign.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_slice_local_context ( rt_function_t * f )
 ```
 
-Allocate Slice local context
-
-Slice
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_slice_local_context`](../ml.lm2#L2664):**
@@ -1789,6 +2002,13 @@ Slice
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Slice
+
+</details>
 
 **C implementation:** [slice.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fslice.c&lang=en#line-39)
 
@@ -1799,6 +2019,8 @@ Source: [slice.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 <a id="method-capi_dd58b140fae6efa8"></a>
 ## `allocate_softmax_local_context`
+
+Allocate Softmax local context
 
 ### Arguments
 
@@ -1811,8 +2033,6 @@ Source: [slice.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 ```c
 rt_function_error_t allocate_softmax_local_context ( rt_function_t * f )
 ```
-
-Allocate Softmax local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -1832,6 +2052,8 @@ Source: [functions.h:611](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_8d512ac152f0adff"></a>
 ## `allocate_split_local_context`
 
+Allocate Split local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1844,10 +2066,6 @@ Source: [functions.h:611](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_split_local_context ( rt_function_t * f )
 ```
 
-Allocate Split local context
-
-Split
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_split_local_context`](../ml.lm2#L2676):**
@@ -1855,6 +2073,13 @@ Split
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Split
+
+</details>
 
 **C implementation:** [split.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=en#line-40)
 
@@ -1865,6 +2090,8 @@ Source: [split.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 <a id="method-capi_161513a1a42f5ec1"></a>
 ## `allocate_stack_local_context`
+
+Allocate Stack local context
 
 ### Arguments
 
@@ -1878,10 +2105,6 @@ Source: [split.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 rt_function_error_t allocate_stack_local_context ( rt_function_t * f )
 ```
 
-Allocate Stack local context
-
-Stack
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_stack_local_context`](../ml.lm2#L2682):**
@@ -1889,6 +2112,13 @@ Stack
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Stack
+
+</details>
 
 **C implementation:** [stack.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=en#line-39)
 
@@ -1899,6 +2129,8 @@ Source: [stack.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 <a id="method-capi_99b20dbb724da28a"></a>
 ## `allocate_sub2_local_context`
+
+Allocate Sub2 local context
 
 ### Arguments
 
@@ -1912,10 +2144,6 @@ Source: [stack.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 rt_function_error_t allocate_sub2_local_context ( rt_function_t * f )
 ```
 
-Allocate Sub2 local context
-
-Sub2
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_sub2_local_context`](../ml.lm2#L2688):**
@@ -1923,6 +2151,13 @@ Sub2
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Sub2
+
+</details>
 
 **C implementation:** [sub2.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=en#line-29)
 
@@ -1933,6 +2168,8 @@ Source: [sub2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_bafb130cca2e6e0b"></a>
 ## `allocate_sum_local_context`
+
+Allocate Sum local context
 
 ### Arguments
 
@@ -1946,10 +2183,6 @@ Source: [sub2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_sum_local_context ( rt_function_t * f )
 ```
 
-Allocate Sum local context
-
-Sum
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_sum_local_context`](../ml.lm2#L2694):**
@@ -1957,6 +2190,13 @@ Sum
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Sum
+
+</details>
 
 **C implementation:** [sum.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Freduction%2Fsum.c&lang=en#line-37)
 
@@ -1967,6 +2207,8 @@ Source: [sum.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 
 <a id="method-capi_70a43997e00a24a6"></a>
 ## `allocate_sum_pooling_local_context`
+
+Allocate SumPooling local context
 
 ### Arguments
 
@@ -1979,8 +2221,6 @@ Source: [sum.c:36](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf
 ```c
 rt_function_error_t allocate_sum_pooling_local_context ( rt_function_t * f )
 ```
-
-Allocate SumPooling local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -2000,6 +2240,8 @@ Source: [functions.h:453](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_aaae92efb48a9079"></a>
 ## `allocate_swish_local_context`
 
+@}
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2012,10 +2254,6 @@ Source: [functions.h:453](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t allocate_swish_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Swish
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_swish_local_context`](../ml.lm2#L2706):**
@@ -2023,6 +2261,13 @@ Swish
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Swish
+
+</details>
 
 **C implementation:** [swish.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=en#line-38)
 
@@ -2033,6 +2278,8 @@ Source: [swish.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 <a id="method-capi_43c5d4ac7645850c"></a>
 ## `allocate_tanh_local_context`
+
+@}
 
 ### Arguments
 
@@ -2046,10 +2293,6 @@ Source: [swish.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 rt_function_error_t allocate_tanh_local_context ( rt_function_t * f )
 ```
 
-@}
-
-Tanh
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_tanh_local_context`](../ml.lm2#L2712):**
@@ -2057,6 +2300,13 @@ Tanh
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Tanh
+
+</details>
 
 **C implementation:** [tanh.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=en#line-38)
 
@@ -2067,6 +2317,8 @@ Source: [tanh.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_840f13c0dc093370"></a>
 ## `allocate_transpose_local_context`
+
+Allocate Transpose local context
 
 ### Arguments
 
@@ -2080,10 +2332,6 @@ Source: [tanh.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 rt_function_error_t allocate_transpose_local_context ( rt_function_t * f )
 ```
 
-Allocate Transpose local context
-
-Transpose
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`allocate_transpose_local_context`](../ml.lm2#L2718):**
@@ -2091,6 +2339,13 @@ Transpose
 ```lm2
 ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Transpose
+
+</details>
 
 **C implementation:** [transpose.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=en#line-41)
 
@@ -2101,6 +2356,8 @@ Source: [transpose.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0c
 
 <a id="method-capi_1fd3b66a0b72e0d0"></a>
 ## `allocate_unpooling_local_context`
+
+Allocate Unpooling local context
 
 ### Arguments
 
@@ -2113,8 +2370,6 @@ Source: [transpose.c:40](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0c
 ```c
 rt_function_error_t allocate_unpooling_local_context ( rt_function_t * f )
 ```
-
-Allocate Unpooling local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -2134,6 +2389,8 @@ Source: [functions.h:473](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_7086e769364ea4bd"></a>
 ## `exec_abs`
 
+Exec Abs
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2145,8 +2402,6 @@ Source: [functions.h:473](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_abs ( rt_function_t * f )
 ```
-
-Exec Abs
 
 **Native result:** `rt_function_error_t`.
 
@@ -2178,6 +2433,8 @@ Source: [functions.h:2226](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_282e273706882684"></a>
 ## `exec_add2`
 
+Exec Add2
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2189,8 +2446,6 @@ Source: [functions.h:2226](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_add2 ( rt_function_t * f )
 ```
-
-Exec Add2
 
 **Native result:** `rt_function_error_t`.
 
@@ -2210,6 +2465,8 @@ Source: [functions.h:1420](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_1def07b87fadd859"></a>
 ## `exec_add_scalar`
 
+Exec AddScalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2221,8 +2478,6 @@ Source: [functions.h:1420](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_add_scalar ( rt_function_t * f )
 ```
-
-Exec AddScalar
 
 **Native result:** `rt_function_error_t`.
 
@@ -2242,6 +2497,8 @@ Source: [functions.h:1561](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_0a5ae4b46a0a9063"></a>
 ## `exec_affine`
 
+Exec Affine
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2253,8 +2510,6 @@ Source: [functions.h:1561](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_affine ( rt_function_t * f )
 ```
-
-Exec Affine
 
 **Native result:** `rt_function_error_t`.
 
@@ -2274,6 +2529,8 @@ Source: [functions.h:112](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_1c74c741a4cf3ecb"></a>
 ## `exec_average_pooling`
 
+Exec AveragePooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2285,8 +2542,6 @@ Source: [functions.h:112](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_average_pooling ( rt_function_t * f )
 ```
-
-Exec AveragePooling
 
 **Native result:** `rt_function_error_t`.
 
@@ -2306,6 +2561,8 @@ Source: [functions.h:422](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_1af3c3f7fbccb42f"></a>
 ## `exec_batch_matmul`
 
+Exec BatchMatmul
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2317,8 +2574,6 @@ Source: [functions.h:422](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_batch_matmul ( rt_function_t * f )
 ```
-
-Exec BatchMatmul
 
 **Native result:** `rt_function_error_t`.
 
@@ -2350,6 +2605,8 @@ Source: [functions.h:2285](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_1c38ae42c07e6d5a"></a>
 ## `exec_batch_normalization`
 
+Exec BatchNormalization
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2361,8 +2618,6 @@ Source: [functions.h:2285](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_batch_normalization ( rt_function_t * f )
 ```
-
-Exec BatchNormalization
 
 **Native result:** `rt_function_error_t`.
 
@@ -2394,6 +2649,8 @@ Source: [functions.h:931](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_c7ea6674a7229b3b"></a>
 ## `exec_binary_connect_affine`
 
+Exec BinaryConnectAffine
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2405,8 +2662,6 @@ Source: [functions.h:931](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_binary_connect_affine ( rt_function_t * f )
 ```
-
-Exec BinaryConnectAffine
 
 **Native result:** `rt_function_error_t`.
 
@@ -2426,6 +2681,8 @@ Source: [functions.h:3973](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_db6daca4fa240ad8"></a>
 ## `exec_binary_connect_convolution`
 
+Exec BinaryConnectConvolution
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2437,8 +2694,6 @@ Source: [functions.h:3973](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_binary_connect_convolution ( rt_function_t * f )
 ```
-
-Exec BinaryConnectConvolution
 
 **Native result:** `rt_function_error_t`.
 
@@ -2458,6 +2713,8 @@ Source: [functions.h:3999](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_c87603918a2192b3"></a>
 ## `exec_binary_sigmoid`
 
+Exec BinarySigmoid
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2469,8 +2726,6 @@ Source: [functions.h:3999](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_binary_sigmoid ( rt_function_t * f )
 ```
-
-Exec BinarySigmoid
 
 **Native result:** `rt_function_error_t`.
 
@@ -2490,6 +2745,8 @@ Source: [functions.h:3939](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_80ac6c33a35b36e1"></a>
 ## `exec_binary_tanh`
 
+Exec BinaryTanh
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2501,8 +2758,6 @@ Source: [functions.h:3939](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_binary_tanh ( rt_function_t * f )
 ```
-
-Exec BinaryTanh
 
 **Native result:** `rt_function_error_t`.
 
@@ -2522,6 +2777,8 @@ Source: [functions.h:3952](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_e7e3a6fbbb715b27"></a>
 ## `exec_binary_weight_affine`
 
+Exec BinaryWeightAffine
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2533,8 +2790,6 @@ Source: [functions.h:3952](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_binary_weight_affine ( rt_function_t * f )
 ```
-
-Exec BinaryWeightAffine
 
 **Native result:** `rt_function_error_t`.
 
@@ -2554,6 +2809,8 @@ Source: [functions.h:4020](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_e9f270b5743180a7"></a>
 ## `exec_binary_weight_convolution`
 
+Exec BinaryWeightConvolution
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2565,8 +2822,6 @@ Source: [functions.h:4020](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_binary_weight_convolution ( rt_function_t * f )
 ```
-
-Exec BinaryWeightConvolution
 
 **Native result:** `rt_function_error_t`.
 
@@ -2586,6 +2841,8 @@ Source: [functions.h:4046](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_b3f07a8d2e83b1a3"></a>
 ## `exec_celu`
 
+Exec CELU
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2598,12 +2855,6 @@ Source: [functions.h:4046](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 rt_function_error_t exec_celu ( rt_function_t * f )
 ```
 
-Exec CELU
-
-https://arxiv.org/pdf/1603.05201.pdf
-Definition 2.1. CReLU activation, denoted by ρc : R →R2
-,* is defined as follows: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`exec_celu`](../ml.lm2#L2808):**
@@ -2611,6 +2862,15 @@ Definition 2.1. CReLU activation, denoted by ρc : R →R2
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+https://arxiv.org/pdf/1603.05201.pdf
+Definition 2.1. CReLU activation, denoted by ρc : R →R2
+,* is defined as follows: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
+
+</details>
 
 **C implementation:** [celu.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=en#line-93)
 
@@ -2621,6 +2881,8 @@ Source: [celu.c:88](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 
 <a id="method-capi_7cc570286eb08c33"></a>
 ## `exec_concatenate`
+
+Exec Concatenate
 
 ### Arguments
 
@@ -2633,8 +2895,6 @@ Source: [celu.c:88](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1b
 ```c
 rt_function_error_t exec_concatenate ( rt_function_t * f )
 ```
-
-Exec Concatenate
 
 **Native result:** `rt_function_error_t`.
 
@@ -2654,6 +2914,8 @@ Source: [functions.h:2518](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_02ccca4aec0d4641"></a>
 ## `exec_convolution`
 
+Exec Convolution
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2665,8 +2927,6 @@ Source: [functions.h:2518](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_convolution ( rt_function_t * f )
 ```
-
-Exec Convolution
 
 **Native result:** `rt_function_error_t`.
 
@@ -2686,6 +2946,8 @@ Source: [functions.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_aeb08e320766394f"></a>
 ## `exec_crelu`
 
+Exec CReLU
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2698,12 +2960,6 @@ Source: [functions.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 rt_function_error_t exec_crelu ( rt_function_t * f )
 ```
 
-Exec CReLU
-
-https://arxiv.org/pdf/1603.05201.pdf
-Definition 2.1. CReLU activation, denoted by ρc : R →R2
-,* is defined as follows: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
-
 **Native result:** `rt_function_error_t`.
 
 **Call shape [`exec_crelu`](../ml.lm2#L2826):**
@@ -2711,6 +2967,15 @@ Definition 2.1. CReLU activation, denoted by ρc : R →R2
 ```lm2
 ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+https://arxiv.org/pdf/1603.05201.pdf
+Definition 2.1. CReLU activation, denoted by ρc : R →R2
+,* is defined as follows: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
+
+</details>
 
 **C implementation:** [crelu.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=en#line-94)
 
@@ -2721,6 +2986,8 @@ Source: [crelu.c:89](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 
 <a id="method-capi_22428a19631acee5"></a>
 ## `exec_deconvolution`
+
+Exec Deconvolution
 
 ### Arguments
 
@@ -2733,8 +3000,6 @@ Source: [crelu.c:89](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1
 ```c
 rt_function_error_t exec_deconvolution ( rt_function_t * f )
 ```
-
-Exec Deconvolution
 
 **Native result:** `rt_function_error_t`.
 
@@ -2754,6 +3019,8 @@ Source: [functions.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_f4615defc46f9b8a"></a>
 ## `exec_depthwise_convolution`
 
+Exec DepthwiseConvolution
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2765,8 +3032,6 @@ Source: [functions.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_depthwise_convolution ( rt_function_t * f )
 ```
-
-Exec DepthwiseConvolution
 
 **Native result:** `rt_function_error_t`.
 
@@ -2798,6 +3063,8 @@ Source: [functions.h:284](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_449b35d5af6a5bfa"></a>
 ## `exec_div2`
 
+Exec Div2
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2809,8 +3076,6 @@ Source: [functions.h:284](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_div2 ( rt_function_t * f )
 ```
-
-Exec Div2
 
 **Native result:** `rt_function_error_t`.
 
@@ -2830,6 +3095,8 @@ Source: [functions.h:1522](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_f861907d1a7d3a43"></a>
 ## `exec_dropout`
 
+Exec Dropout
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2841,8 +3108,6 @@ Source: [functions.h:1522](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_dropout ( rt_function_t * f )
 ```
-
-Exec Dropout
 
 **Native result:** `rt_function_error_t`.
 
@@ -2862,6 +3127,8 @@ Source: [functions.h:3353](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_553420b88ae17257"></a>
 ## `exec_elu`
 
+Exec ELU
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2873,8 +3140,6 @@ Source: [functions.h:3353](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_elu ( rt_function_t * f )
 ```
-
-Exec ELU
 
 **Native result:** `rt_function_error_t`.
 
@@ -2906,6 +3171,8 @@ Source: [functions.h:655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_ced020ad915caba8"></a>
 ## `exec_exp`
 
+Exec Exp
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2917,8 +3184,6 @@ Source: [functions.h:655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_exp ( rt_function_t * f )
 ```
-
-Exec Exp
 
 **Native result:** `rt_function_error_t`.
 
@@ -2938,6 +3203,8 @@ Source: [functions.h:2239](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_aef941bbf596908e"></a>
 ## `exec_flip`
 
+Exec Flip
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2949,8 +3216,6 @@ Source: [functions.h:2239](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_flip ( rt_function_t * f )
 ```
-
-Exec Flip
 
 **Native result:** `rt_function_error_t`.
 
@@ -2970,6 +3235,8 @@ Source: [functions.h:2720](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_3028934063a2c1c5"></a>
 ## `exec_identity`
 
+Exec Identity
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -2981,8 +3248,6 @@ Source: [functions.h:2720](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_identity ( rt_function_t * f )
 ```
-
-Exec Identity
 
 **Native result:** `rt_function_error_t`.
 
@@ -3002,6 +3267,8 @@ Source: [functions.h:2265](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_1f267960f1fa1ea8"></a>
 ## `exec_leaky_relu`
 
+Exec LeakyReLU
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3013,8 +3280,6 @@ Source: [functions.h:2265](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_leaky_relu ( rt_function_t * f )
 ```
-
-Exec LeakyReLU
 
 **Native result:** `rt_function_error_t`.
 
@@ -3034,6 +3299,8 @@ Source: [functions.h:598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_23fbc208d4c2274d"></a>
 ## `exec_log`
 
+Exec Log
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3045,8 +3312,6 @@ Source: [functions.h:598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_log ( rt_function_t * f )
 ```
-
-Exec Log
 
 **Native result:** `rt_function_error_t`.
 
@@ -3066,6 +3331,8 @@ Source: [functions.h:2252](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_5e1738fc705217f3"></a>
 ## `exec_matrix_diag`
 
+Exec MatrixDiag
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3077,8 +3344,6 @@ Source: [functions.h:2252](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_matrix_diag ( rt_function_t * f )
 ```
-
-Exec MatrixDiag
 
 **Native result:** `rt_function_error_t`.
 
@@ -3098,6 +3363,8 @@ Source: [functions.h:2822](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_426f22462c2d059c"></a>
 ## `exec_matrix_diag_part`
 
+Exec MatrixDiagPart
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3109,8 +3376,6 @@ Source: [functions.h:2822](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_matrix_diag_part ( rt_function_t * f )
 ```
-
-Exec MatrixDiagPart
 
 **Native result:** `rt_function_error_t`.
 
@@ -3130,6 +3395,8 @@ Source: [functions.h:2835](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_b530a8ad3d9cbf62"></a>
 ## `exec_max_pooling`
 
+Exec MaxPooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3141,8 +3408,6 @@ Source: [functions.h:2835](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_max_pooling ( rt_function_t * f )
 ```
-
-Exec MaxPooling
 
 **Native result:** `rt_function_error_t`.
 
@@ -3162,6 +3427,8 @@ Source: [functions.h:398](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_83ed4eaf01ca6c88"></a>
 ## `exec_maximum2`
 
+Exec Maximum2
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3173,8 +3440,6 @@ Source: [functions.h:398](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_maximum2 ( rt_function_t * f )
 ```
-
-Exec Maximum2
 
 **Native result:** `rt_function_error_t`.
 
@@ -3194,6 +3459,8 @@ Source: [functions.h:1709](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_734d8e4cf305d6a9"></a>
 ## `exec_maximum_scalar`
 
+Exec MaximumScalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3205,8 +3472,6 @@ Source: [functions.h:1709](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_maximum_scalar ( rt_function_t * f )
 ```
-
-Exec MaximumScalar
 
 **Native result:** `rt_function_error_t`.
 
@@ -3226,6 +3491,8 @@ Source: [functions.h:1747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_b63a70e5b2148838"></a>
 ## `exec_mean_subtraction`
 
+Exec MeanSubtraction
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3237,11 +3504,6 @@ Source: [functions.h:1747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_mean_subtraction ( rt_function_t * f )
 ```
-
-Exec MeanSubtraction
-
-ctx->update_running_mean is omitted, since in inferring time,
-we do not update running mean any more.
 
 **Native result:** `rt_function_error_t`.
 
@@ -3263,6 +3525,14 @@ int: matched observed = expectedStatus
 
 Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+ctx->update_running_mean is omitted, since in inferring time,
+we do not update running mean any more.
+
+</details>
+
 **C implementation:** [mean_subtraction.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=en#line-62)
 
 Source: [mean_subtraction.c:58](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/normalization/mean_subtraction.c#L58) · [functions.h:1163](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1163) · [functions.h:1164](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1164)
@@ -3272,6 +3542,8 @@ Source: [mean_subtraction.c:58](https://github.com/sony/nnabla-c-runtime/blob/8c
 
 <a id="method-capi_9bd220bceeb570ba"></a>
 ## `exec_minimum2`
+
+Exec Minimum2
 
 ### Arguments
 
@@ -3284,8 +3556,6 @@ Source: [mean_subtraction.c:58](https://github.com/sony/nnabla-c-runtime/blob/8c
 ```c
 rt_function_error_t exec_minimum2 ( rt_function_t * f )
 ```
-
-Exec Minimum2
 
 **Native result:** `rt_function_error_t`.
 
@@ -3305,6 +3575,8 @@ Source: [functions.h:1696](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_eb5e6aa8b44ec3c5"></a>
 ## `exec_minimum_scalar`
 
+Exec MinimumScalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3316,8 +3588,6 @@ Source: [functions.h:1696](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_minimum_scalar ( rt_function_t * f )
 ```
-
-Exec MinimumScalar
 
 **Native result:** `rt_function_error_t`.
 
@@ -3337,6 +3607,8 @@ Source: [functions.h:1728](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_1d897cd503289f85"></a>
 ## `exec_mul2`
 
+Exec Mul2
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3348,8 +3620,6 @@ Source: [functions.h:1728](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_mul2 ( rt_function_t * f )
 ```
-
-Exec Mul2
 
 **Native result:** `rt_function_error_t`.
 
@@ -3369,6 +3639,8 @@ Source: [functions.h:1490](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_bdc2e9efd03a3ebf"></a>
 ## `exec_mul_scalar`
 
+Exec MulScalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3380,8 +3652,6 @@ Source: [functions.h:1490](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_mul_scalar ( rt_function_t * f )
 ```
-
-Exec MulScalar
 
 **Native result:** `rt_function_error_t`.
 
@@ -3401,6 +3671,8 @@ Source: [functions.h:1581](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_4d1bf3072e26bec3"></a>
 ## `exec_pad`
 
+Exec Pad
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3412,8 +3684,6 @@ Source: [functions.h:1581](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_pad ( rt_function_t * f )
 ```
-
-Exec Pad
 
 **Native result:** `rt_function_error_t`.
 
@@ -3445,6 +3715,8 @@ Source: [functions.h:2606](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_698f22ad4c64d7a4"></a>
 ## `exec_pow2`
 
+Exec Pow2
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3456,8 +3728,6 @@ Source: [functions.h:2606](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_pow2 ( rt_function_t * f )
 ```
-
-Exec Pow2
 
 **Native result:** `rt_function_error_t`.
 
@@ -3477,6 +3747,8 @@ Source: [functions.h:1541](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_9f37e5d84d429d91"></a>
 ## `exec_pow_scalar`
 
+Exec PowScalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3488,8 +3760,6 @@ Source: [functions.h:1541](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_pow_scalar ( rt_function_t * f )
 ```
-
-Exec PowScalar
 
 **Native result:** `rt_function_error_t`.
 
@@ -3509,6 +3779,8 @@ Source: [functions.h:1601](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_e270ea391425ce7e"></a>
 ## `exec_prelu`
 
+Exec PReLU
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3520,8 +3792,6 @@ Source: [functions.h:1601](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_prelu ( rt_function_t * f )
 ```
-
-Exec PReLU
 
 **Native result:** `rt_function_error_t`.
 
@@ -3541,6 +3811,8 @@ Source: [functions.h:733](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_63a0453383b93ed3"></a>
 ## `exec_r_div_scalar`
 
+Exec RDivScalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3552,8 +3824,6 @@ Source: [functions.h:733](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_r_div_scalar ( rt_function_t * f )
 ```
-
-Exec RDivScalar
 
 **Native result:** `rt_function_error_t`.
 
@@ -3573,6 +3843,8 @@ Source: [functions.h:1639](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_6f7712bdf7003dea"></a>
 ## `exec_r_pow_scalar`
 
+Exec RPowScalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3584,8 +3856,6 @@ Source: [functions.h:1639](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_r_pow_scalar ( rt_function_t * f )
 ```
-
-Exec RPowScalar
 
 **Native result:** `rt_function_error_t`.
 
@@ -3605,6 +3875,8 @@ Source: [functions.h:1658](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_f4ec30306c760845"></a>
 ## `exec_r_sub_scalar`
 
+Exec RSubScalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3616,8 +3888,6 @@ Source: [functions.h:1658](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_r_sub_scalar ( rt_function_t * f )
 ```
-
-Exec RSubScalar
 
 **Native result:** `rt_function_error_t`.
 
@@ -3637,6 +3907,8 @@ Source: [functions.h:1620](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_042a9c4f38cc5ef9"></a>
 ## `exec_relu`
 
+Exec ReLU
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3648,8 +3920,6 @@ Source: [functions.h:1620](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_relu ( rt_function_t * f )
 ```
-
-Exec ReLU
 
 **Native result:** `rt_function_error_t`.
 
@@ -3681,6 +3951,8 @@ Source: [functions.h:578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_8c37f9962ab6d4f4"></a>
 ## `exec_reshape`
 
+Exec Reshape
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3692,8 +3964,6 @@ Source: [functions.h:578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_reshape ( rt_function_t * f )
 ```
-
-Exec Reshape
 
 **Native result:** `rt_function_error_t`.
 
@@ -3713,6 +3983,8 @@ Source: [functions.h:2789](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_cddc7b815cbc124f"></a>
 ## `exec_round`
 
+Exec Round
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3724,8 +3996,6 @@ Source: [functions.h:2789](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_round ( rt_function_t * f )
 ```
-
-Exec Round
 
 **Native result:** `rt_function_error_t`.
 
@@ -3745,6 +4015,8 @@ Source: [functions.h:2298](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_6ed9bef827618b00"></a>
 ## `exec_selu`
 
+Exec SELU
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3756,8 +4028,6 @@ Source: [functions.h:2298](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_selu ( rt_function_t * f )
 ```
-
-Exec SELU
 
 **Native result:** `rt_function_error_t`.
 
@@ -3777,6 +4047,8 @@ Source: [functions.h:675](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_04792bd241baacfe"></a>
 ## `exec_shift`
 
+Exec Shift
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3788,8 +4060,6 @@ Source: [functions.h:675](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_shift ( rt_function_t * f )
 ```
-
-Exec Shift
 
 **Native result:** `rt_function_error_t`.
 
@@ -3809,6 +4079,8 @@ Source: [functions.h:2747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_6930e6513f04ad28"></a>
 ## `exec_sigmoid`
 
+Exec Sigmoid
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3820,8 +4092,6 @@ Source: [functions.h:2747](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_sigmoid ( rt_function_t * f )
 ```
-
-Exec Sigmoid
 
 **Native result:** `rt_function_error_t`.
 
@@ -3841,6 +4111,8 @@ Source: [functions.h:533](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_6c991cfae0edf4e1"></a>
 ## `exec_sign`
 
+Exec Sign
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3852,8 +4124,6 @@ Source: [functions.h:533](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_sign ( rt_function_t * f )
 ```
-
-Exec Sign
 
 **Native result:** `rt_function_error_t`.
 
@@ -3873,6 +4143,8 @@ Source: [functions.h:1683](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_8b99bffc782babe6"></a>
 ## `exec_slice`
 
+Exec Slice
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3884,8 +4156,6 @@ Source: [functions.h:1683](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_slice ( rt_function_t * f )
 ```
-
-Exec Slice
 
 **Native result:** `rt_function_error_t`.
 
@@ -3917,6 +4187,8 @@ Source: [functions.h:2577](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_37a9350ce8f5a4e4"></a>
 ## `exec_softmax`
 
+Exec Softmax
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3928,8 +4200,6 @@ Source: [functions.h:2577](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_softmax ( rt_function_t * f )
 ```
-
-Exec Softmax
 
 **Native result:** `rt_function_error_t`.
 
@@ -3961,6 +4231,8 @@ Source: [functions.h:617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_24f46ad650854baa"></a>
 ## `exec_split`
 
+Exec Split
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -3972,8 +4244,6 @@ Source: [functions.h:617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_split ( rt_function_t * f )
 ```
-
-Exec Split
 
 **Native result:** `rt_function_error_t`.
 
@@ -3993,6 +4263,8 @@ Source: [functions.h:2537](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_a684a1779518f0ae"></a>
 ## `exec_stack`
 
+Exec Stack
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4004,8 +4276,6 @@ Source: [functions.h:2537](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_stack ( rt_function_t * f )
 ```
-
-Exec Stack
 
 **Native result:** `rt_function_error_t`.
 
@@ -4025,6 +4295,8 @@ Source: [functions.h:2556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_9feffe6a98ea6562"></a>
 ## `exec_sub2`
 
+Exec Sub2
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4036,8 +4308,6 @@ Source: [functions.h:2556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_sub2 ( rt_function_t * f )
 ```
-
-Exec Sub2
 
 **Native result:** `rt_function_error_t`.
 
@@ -4057,6 +4327,8 @@ Source: [functions.h:1471](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_a05a946e247687a2"></a>
 ## `exec_sum`
 
+Exec Sum
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4068,8 +4340,6 @@ Source: [functions.h:1471](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_sum ( rt_function_t * f )
 ```
-
-Exec Sum
 
 **Native result:** `rt_function_error_t`.
 
@@ -4101,6 +4371,8 @@ Source: [functions.h:1222](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_db7231f3c9d87072"></a>
 ## `exec_sum_pooling`
 
+Exec SumPooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4112,8 +4384,6 @@ Source: [functions.h:1222](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_sum_pooling ( rt_function_t * f )
 ```
-
-Exec SumPooling
 
 **Native result:** `rt_function_error_t`.
 
@@ -4133,6 +4403,8 @@ Source: [functions.h:459](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_1604ca3d7fa0b3d0"></a>
 ## `exec_swish`
 
+Exec Swish
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4144,8 +4416,6 @@ Source: [functions.h:459](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_swish ( rt_function_t * f )
 ```
-
-Exec Swish
 
 **Native result:** `rt_function_error_t`.
 
@@ -4165,6 +4435,8 @@ Source: [functions.h:546](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_e39505f7d633c434"></a>
 ## `exec_tanh`
 
+Exec Tanh
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4176,8 +4448,6 @@ Source: [functions.h:546](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_tanh ( rt_function_t * f )
 ```
-
-Exec Tanh
 
 **Native result:** `rt_function_error_t`.
 
@@ -4197,6 +4467,8 @@ Source: [functions.h:559](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_0af84a6406c702bd"></a>
 ## `exec_transpose`
 
+Exec Transpose
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4208,8 +4480,6 @@ Source: [functions.h:559](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t exec_transpose ( rt_function_t * f )
 ```
-
-Exec Transpose
 
 **Native result:** `rt_function_error_t`.
 
@@ -4229,6 +4499,8 @@ Source: [functions.h:2625](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_d9343089e08687dd"></a>
 ## `exec_unpooling`
 
+Exec Unpooling
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4240,8 +4512,6 @@ Source: [functions.h:2625](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t exec_unpooling ( rt_function_t * f )
 ```
-
-Exec Unpooling
 
 **Native result:** `rt_function_error_t`.
 
@@ -4261,6 +4531,8 @@ Source: [functions.h:479](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_be7be342afc396bc"></a>
 ## `free_abs_local_context`
 
+Free Abs local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4272,8 +4544,6 @@ Source: [functions.h:479](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_abs_local_context ( rt_function_t * f )
 ```
-
-Free Abs local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4293,6 +4563,8 @@ Source: [functions.h:2223](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_ba21cadd59e5b13f"></a>
 ## `free_add2_local_context`
 
+Free Add2 local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4304,8 +4576,6 @@ Source: [functions.h:2223](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_add2_local_context ( rt_function_t * f )
 ```
-
-Free Add2 local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4325,6 +4595,8 @@ Source: [functions.h:1417](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_87fc70b9849dbe57"></a>
 ## `free_add_scalar_local_context`
 
+Free AddScalar local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4336,8 +4608,6 @@ Source: [functions.h:1417](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_add_scalar_local_context ( rt_function_t * f )
 ```
-
-Free AddScalar local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4357,6 +4627,8 @@ Source: [functions.h:1558](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_e08d11b10c30164e"></a>
 ## `free_affine_local_context`
 
+Free Affine local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4368,8 +4640,6 @@ Source: [functions.h:1558](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_affine_local_context ( rt_function_t * f )
 ```
-
-Free Affine local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4389,6 +4659,8 @@ Source: [functions.h:109](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_2353530d2f62e9c9"></a>
 ## `free_average_pooling_local_context`
 
+Free AveragePooling local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4400,8 +4672,6 @@ Source: [functions.h:109](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_average_pooling_local_context ( rt_function_t * f )
 ```
-
-Free AveragePooling local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4421,6 +4691,8 @@ Source: [functions.h:419](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_1bfcfd49b8dc2e26"></a>
 ## `free_batch_matmul_local_context`
 
+Free BatchMatmul local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4432,8 +4704,6 @@ Source: [functions.h:419](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_batch_matmul_local_context ( rt_function_t * f )
 ```
-
-Free BatchMatmul local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4453,6 +4723,8 @@ Source: [functions.h:2282](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_d4d217e33bee609b"></a>
 ## `free_batch_normalization_local_context`
 
+Free BatchNormalization local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4464,8 +4736,6 @@ Source: [functions.h:2282](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_batch_normalization_local_context ( rt_function_t * f )
 ```
-
-Free BatchNormalization local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4485,6 +4755,8 @@ Source: [functions.h:928](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_ab8a604b82a2efcc"></a>
 ## `free_binary_connect_affine_local_context`
 
+Free BinaryConnectAffine local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4496,8 +4768,6 @@ Source: [functions.h:928](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_binary_connect_affine_local_context ( rt_function_t * f )
 ```
-
-Free BinaryConnectAffine local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4517,6 +4787,8 @@ Source: [functions.h:3970](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_f026de18208aed2d"></a>
 ## `free_binary_connect_convolution_local_context`
 
+Free BinaryConnectConvolution local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4528,8 +4800,6 @@ Source: [functions.h:3970](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_binary_connect_convolution_local_context ( rt_function_t * f )
 ```
-
-Free BinaryConnectConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4549,6 +4819,8 @@ Source: [functions.h:3995](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_1f2865b968cc3bee"></a>
 ## `free_binary_sigmoid_local_context`
 
+Free BinarySigmoid local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4560,8 +4832,6 @@ Source: [functions.h:3995](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_binary_sigmoid_local_context ( rt_function_t * f )
 ```
-
-Free BinarySigmoid local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4581,6 +4851,8 @@ Source: [functions.h:3936](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_5ecad27a81a689f9"></a>
 ## `free_binary_tanh_local_context`
 
+Free BinaryTanh local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4592,8 +4864,6 @@ Source: [functions.h:3936](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_binary_tanh_local_context ( rt_function_t * f )
 ```
-
-Free BinaryTanh local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4613,6 +4883,8 @@ Source: [functions.h:3949](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_ed052ea6117ec483"></a>
 ## `free_binary_weight_affine_local_context`
 
+Free BinaryWeightAffine local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4624,8 +4896,6 @@ Source: [functions.h:3949](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_binary_weight_affine_local_context ( rt_function_t * f )
 ```
-
-Free BinaryWeightAffine local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4645,6 +4915,8 @@ Source: [functions.h:4017](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_4b3d2f16b774a84b"></a>
 ## `free_binary_weight_convolution_local_context`
 
+Free BinaryWeightConvolution local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4656,8 +4928,6 @@ Source: [functions.h:4017](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_binary_weight_convolution_local_context ( rt_function_t * f )
 ```
-
-Free BinaryWeightConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4677,6 +4947,8 @@ Source: [functions.h:4042](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_aa7c9fe455e88bd6"></a>
 ## `free_celu_local_context`
 
+Free CELU local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4688,8 +4960,6 @@ Source: [functions.h:4042](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_celu_local_context ( rt_function_t * f )
 ```
-
-Free CELU local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4709,6 +4979,8 @@ Source: [functions.h:711](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_540975d1520f0e66"></a>
 ## `free_concatenate_local_context`
 
+Free Concatenate local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4720,8 +4992,6 @@ Source: [functions.h:711](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_concatenate_local_context ( rt_function_t * f )
 ```
-
-Free Concatenate local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4741,6 +5011,8 @@ Source: [functions.h:2515](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_9d2e1539bfc71796"></a>
 ## `free_convolution_local_context`
 
+Free Convolution local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4752,8 +5024,6 @@ Source: [functions.h:2515](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_convolution_local_context ( rt_function_t * f )
 ```
-
-Free Convolution local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4773,6 +5043,8 @@ Source: [functions.h:207](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_0aea2e13a9fc07a1"></a>
 ## `free_crelu_local_context`
 
+Free CReLU local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4784,8 +5056,6 @@ Source: [functions.h:207](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_crelu_local_context ( rt_function_t * f )
 ```
-
-Free CReLU local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4805,6 +5075,8 @@ Source: [functions.h:691](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_82f07069f2a35148"></a>
 ## `free_deconvolution_local_context`
 
+Free Deconvolution local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4816,8 +5088,6 @@ Source: [functions.h:691](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_deconvolution_local_context ( rt_function_t * f )
 ```
-
-Free Deconvolution local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4837,6 +5107,8 @@ Source: [functions.h:306](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_d8cd9e12b8403932"></a>
 ## `free_depthwise_convolution_local_context`
 
+Free DepthwiseConvolution local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4848,8 +5120,6 @@ Source: [functions.h:306](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_depthwise_convolution_local_context ( rt_function_t * f )
 ```
-
-Free DepthwiseConvolution local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4869,6 +5139,8 @@ Source: [functions.h:281](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_5623847fdf52f4e7"></a>
 ## `free_div2_local_context`
 
+Free Div2 local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4880,8 +5152,6 @@ Source: [functions.h:281](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_div2_local_context ( rt_function_t * f )
 ```
-
-Free Div2 local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4901,6 +5171,8 @@ Source: [functions.h:1519](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_68eb6829d1eec359"></a>
 ## `free_dropout_local_context`
 
+Free Dropout local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4912,8 +5184,6 @@ Source: [functions.h:1519](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_dropout_local_context ( rt_function_t * f )
 ```
-
-Free Dropout local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4933,6 +5203,8 @@ Source: [functions.h:3350](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_870ffe1ed0e4599d"></a>
 ## `free_elu_local_context`
 
+Free ELU local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4944,8 +5216,6 @@ Source: [functions.h:3350](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_elu_local_context ( rt_function_t * f )
 ```
-
-Free ELU local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4965,6 +5235,8 @@ Source: [functions.h:652](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_d7291963c5aba664"></a>
 ## `free_exp_local_context`
 
+Free Exp local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4976,8 +5248,6 @@ Source: [functions.h:652](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_exp_local_context ( rt_function_t * f )
 ```
-
-Free Exp local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -4997,6 +5267,8 @@ Source: [functions.h:2236](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_b4aaf2256969bab9"></a>
 ## `free_flip_local_context`
 
+Free Flip local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5008,8 +5280,6 @@ Source: [functions.h:2236](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_flip_local_context ( rt_function_t * f )
 ```
-
-Free Flip local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5041,6 +5311,8 @@ Source: [functions.h:2717](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_60ed00a04facc59f"></a>
 ## `free_identity_local_context`
 
+Free Identity local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5052,8 +5324,6 @@ Source: [functions.h:2717](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_identity_local_context ( rt_function_t * f )
 ```
-
-Free Identity local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5073,6 +5343,8 @@ Source: [functions.h:2262](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_5fdf4b1547ba3f2c"></a>
 ## `free_leaky_relu_local_context`
 
+Free LeakyReLU local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5084,8 +5356,6 @@ Source: [functions.h:2262](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_leaky_relu_local_context ( rt_function_t * f )
 ```
-
-Free LeakyReLU local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5105,6 +5375,8 @@ Source: [functions.h:595](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_1a15935e408397e4"></a>
 ## `free_log_local_context`
 
+Free Log local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5116,8 +5388,6 @@ Source: [functions.h:595](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_log_local_context ( rt_function_t * f )
 ```
-
-Free Log local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5137,6 +5407,8 @@ Source: [functions.h:2249](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_8b337257f9077ac3"></a>
 ## `free_matrix_diag_local_context`
 
+Free MatrixDiag local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5148,8 +5420,6 @@ Source: [functions.h:2249](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_matrix_diag_local_context ( rt_function_t * f )
 ```
-
-Free MatrixDiag local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5169,6 +5439,8 @@ Source: [functions.h:2819](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_ce4854e8aef1266e"></a>
 ## `free_matrix_diag_part_local_context`
 
+Free MatrixDiagPart local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5180,8 +5452,6 @@ Source: [functions.h:2819](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_matrix_diag_part_local_context ( rt_function_t * f )
 ```
-
-Free MatrixDiagPart local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5201,6 +5471,8 @@ Source: [functions.h:2832](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_7a0cb2c764214d2d"></a>
 ## `free_max_pooling_local_context`
 
+Free MaxPooling local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5212,8 +5484,6 @@ Source: [functions.h:2832](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_max_pooling_local_context ( rt_function_t * f )
 ```
-
-Free MaxPooling local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5233,6 +5503,8 @@ Source: [functions.h:395](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_cf18be5fa3d7e2b9"></a>
 ## `free_maximum2_local_context`
 
+Free Maximum2 local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5244,8 +5516,6 @@ Source: [functions.h:395](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_maximum2_local_context ( rt_function_t * f )
 ```
-
-Free Maximum2 local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5265,6 +5535,8 @@ Source: [functions.h:1706](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_be41390369c3d5c2"></a>
 ## `free_maximum_scalar_local_context`
 
+Free MaximumScalar local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5276,8 +5548,6 @@ Source: [functions.h:1706](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_maximum_scalar_local_context ( rt_function_t * f )
 ```
-
-Free MaximumScalar local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5297,6 +5567,8 @@ Source: [functions.h:1744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_700199c3db683cfc"></a>
 ## `free_mean_subtraction_local_context`
 
+Free MeanSubtraction local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5308,8 +5580,6 @@ Source: [functions.h:1744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_mean_subtraction_local_context ( rt_function_t * f )
 ```
-
-Free MeanSubtraction local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5329,6 +5599,8 @@ Source: [functions.h:1160](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_1237832555f3b29c"></a>
 ## `free_minimum2_local_context`
 
+Free Minimum2 local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5340,8 +5612,6 @@ Source: [functions.h:1160](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_minimum2_local_context ( rt_function_t * f )
 ```
-
-Free Minimum2 local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5361,6 +5631,8 @@ Source: [functions.h:1693](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_839e38b1f7bf17a5"></a>
 ## `free_minimum_scalar_local_context`
 
+Free MinimumScalar local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5372,8 +5644,6 @@ Source: [functions.h:1693](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_minimum_scalar_local_context ( rt_function_t * f )
 ```
-
-Free MinimumScalar local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5393,6 +5663,8 @@ Source: [functions.h:1725](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_dd356a151a973a06"></a>
 ## `free_mul2_local_context`
 
+Free Mul2 local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5404,8 +5676,6 @@ Source: [functions.h:1725](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_mul2_local_context ( rt_function_t * f )
 ```
-
-Free Mul2 local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5425,6 +5695,8 @@ Source: [functions.h:1487](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_880b35d49d99e501"></a>
 ## `free_mul_scalar_local_context`
 
+Free MulScalar local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5436,8 +5708,6 @@ Source: [functions.h:1487](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_mul_scalar_local_context ( rt_function_t * f )
 ```
-
-Free MulScalar local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5457,6 +5727,8 @@ Source: [functions.h:1578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_94f3c3a568f8127f"></a>
 ## `free_pad_local_context`
 
+Free Pad local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5468,8 +5740,6 @@ Source: [functions.h:1578](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_pad_local_context ( rt_function_t * f )
 ```
-
-Free Pad local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5489,6 +5759,8 @@ Source: [functions.h:2603](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_319ff3bef1fe7167"></a>
 ## `free_pow2_local_context`
 
+Free Pow2 local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5500,8 +5772,6 @@ Source: [functions.h:2603](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_pow2_local_context ( rt_function_t * f )
 ```
-
-Free Pow2 local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5521,6 +5791,8 @@ Source: [functions.h:1538](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_b216e78234a5273e"></a>
 ## `free_pow_scalar_local_context`
 
+Free PowScalar local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5532,8 +5804,6 @@ Source: [functions.h:1538](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_pow_scalar_local_context ( rt_function_t * f )
 ```
-
-Free PowScalar local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5553,6 +5823,8 @@ Source: [functions.h:1598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_af0b10a3866a2e3e"></a>
 ## `free_prelu_local_context`
 
+Free PReLU local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5564,8 +5836,6 @@ Source: [functions.h:1598](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_prelu_local_context ( rt_function_t * f )
 ```
-
-Free PReLU local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5585,6 +5855,8 @@ Source: [functions.h:730](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_50a3385bcb5319c5"></a>
 ## `free_r_div_scalar_local_context`
 
+Free RDivScalar local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5596,8 +5868,6 @@ Source: [functions.h:730](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_r_div_scalar_local_context ( rt_function_t * f )
 ```
-
-Free RDivScalar local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5617,6 +5887,8 @@ Source: [functions.h:1636](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_a859cc9c441bafff"></a>
 ## `free_r_pow_scalar_local_context`
 
+Free RPowScalar local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5628,8 +5900,6 @@ Source: [functions.h:1636](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_r_pow_scalar_local_context ( rt_function_t * f )
 ```
-
-Free RPowScalar local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5649,6 +5919,8 @@ Source: [functions.h:1655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_08fad4a89d68eb14"></a>
 ## `free_r_sub_scalar_local_context`
 
+Free RSubScalar local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5660,8 +5932,6 @@ Source: [functions.h:1655](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_r_sub_scalar_local_context ( rt_function_t * f )
 ```
-
-Free RSubScalar local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5681,6 +5951,8 @@ Source: [functions.h:1617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_4bfb250ef919b4d7"></a>
 ## `free_relu_local_context`
 
+Free ReLU local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5692,8 +5964,6 @@ Source: [functions.h:1617](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_relu_local_context ( rt_function_t * f )
 ```
-
-Free ReLU local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5713,6 +5983,8 @@ Source: [functions.h:575](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_a23c07afc8727176"></a>
 ## `free_reshape_local_context`
 
+Free Reshape local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5724,8 +5996,6 @@ Source: [functions.h:575](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_reshape_local_context ( rt_function_t * f )
 ```
-
-Free Reshape local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5745,6 +6015,8 @@ Source: [functions.h:2786](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_bc59c96fa6b796dc"></a>
 ## `free_round_local_context`
 
+Free Round local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5756,8 +6028,6 @@ Source: [functions.h:2786](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_round_local_context ( rt_function_t * f )
 ```
-
-Free Round local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5777,6 +6047,8 @@ Source: [functions.h:2295](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_28ed0a7a4c290114"></a>
 ## `free_selu_local_context`
 
+Free SELU local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5788,8 +6060,6 @@ Source: [functions.h:2295](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_selu_local_context ( rt_function_t * f )
 ```
-
-Free SELU local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5809,6 +6079,8 @@ Source: [functions.h:672](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_2c523d04c5c03512"></a>
 ## `free_shift_local_context`
 
+Free Shift local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5820,8 +6092,6 @@ Source: [functions.h:672](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_shift_local_context ( rt_function_t * f )
 ```
-
-Free Shift local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5841,6 +6111,8 @@ Source: [functions.h:2744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_d02eb93e3da8ffd8"></a>
 ## `free_sigmoid_local_context`
 
+Free Sigmoid local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5852,8 +6124,6 @@ Source: [functions.h:2744](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_sigmoid_local_context ( rt_function_t * f )
 ```
-
-Free Sigmoid local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5873,6 +6143,8 @@ Source: [functions.h:530](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_bda6fc2c0b3374dd"></a>
 ## `free_sign_local_context`
 
+Free Sign local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5884,8 +6156,6 @@ Source: [functions.h:530](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_sign_local_context ( rt_function_t * f )
 ```
-
-Free Sign local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5905,6 +6175,8 @@ Source: [functions.h:1680](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_2d48eaa9a8a26d7b"></a>
 ## `free_slice_local_context`
 
+Free Slice local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5916,8 +6188,6 @@ Source: [functions.h:1680](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_slice_local_context ( rt_function_t * f )
 ```
-
-Free Slice local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5937,6 +6207,8 @@ Source: [functions.h:2574](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_86062892295d5564"></a>
 ## `free_softmax_local_context`
 
+Free Softmax local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5948,8 +6220,6 @@ Source: [functions.h:2574](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_softmax_local_context ( rt_function_t * f )
 ```
-
-Free Softmax local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -5969,6 +6239,8 @@ Source: [functions.h:614](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_894a4b745a7b23c4"></a>
 ## `free_split_local_context`
 
+Free Split local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5980,8 +6252,6 @@ Source: [functions.h:614](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_split_local_context ( rt_function_t * f )
 ```
-
-Free Split local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -6001,6 +6271,8 @@ Source: [functions.h:2534](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_b8f18d0f0f8e3606"></a>
 ## `free_stack_local_context`
 
+Free Stack local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6012,8 +6284,6 @@ Source: [functions.h:2534](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_stack_local_context ( rt_function_t * f )
 ```
-
-Free Stack local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -6033,6 +6303,8 @@ Source: [functions.h:2553](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_e34038c0f71440c6"></a>
 ## `free_sub2_local_context`
 
+Free Sub2 local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6044,8 +6316,6 @@ Source: [functions.h:2553](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_sub2_local_context ( rt_function_t * f )
 ```
-
-Free Sub2 local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -6065,6 +6335,8 @@ Source: [functions.h:1468](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_7ef1d0dfc98b3224"></a>
 ## `free_sum_local_context`
 
+Free Sum local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6076,8 +6348,6 @@ Source: [functions.h:1468](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_sum_local_context ( rt_function_t * f )
 ```
-
-Free Sum local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -6097,6 +6367,8 @@ Source: [functions.h:1219](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_7742a0cef16ba174"></a>
 ## `free_sum_pooling_local_context`
 
+Free SumPooling local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6108,8 +6380,6 @@ Source: [functions.h:1219](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_sum_pooling_local_context ( rt_function_t * f )
 ```
-
-Free SumPooling local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -6129,6 +6399,8 @@ Source: [functions.h:456](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_6b507c0e0df03c51"></a>
 ## `free_swish_local_context`
 
+Free Swish local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6140,8 +6412,6 @@ Source: [functions.h:456](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_swish_local_context ( rt_function_t * f )
 ```
-
-Free Swish local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -6161,6 +6431,8 @@ Source: [functions.h:543](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_7da2eec1b6672d88"></a>
 ## `free_tanh_local_context`
 
+Free Tanh local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6172,8 +6444,6 @@ Source: [functions.h:543](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_tanh_local_context ( rt_function_t * f )
 ```
-
-Free Tanh local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -6193,6 +6463,8 @@ Source: [functions.h:556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 <a id="method-capi_748c575bd0a6336b"></a>
 ## `free_transpose_local_context`
 
+Free Transpose local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6204,8 +6476,6 @@ Source: [functions.h:556](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0
 ```c
 rt_function_error_t free_transpose_local_context ( rt_function_t * f )
 ```
-
-Free Transpose local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -6225,6 +6495,8 @@ Source: [functions.h:2622](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 <a id="method-capi_399f79d4e4e2fe49"></a>
 ## `free_unpooling_local_context`
 
+Free Unpooling local context
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6236,8 +6508,6 @@ Source: [functions.h:2622](https://github.com/sony/nnabla-c-runtime/blob/8ca090d
 ```c
 rt_function_error_t free_unpooling_local_context ( rt_function_t * f )
 ```
-
-Free Unpooling local context
 
 **Native result:** `rt_function_error_t`.
 
@@ -6320,6 +6590,8 @@ Source: [lmx_nnabla_nnb.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f
 <a id="method-capi_0cbb6064365e6d3c"></a>
 ## `rt_add_callback`
 
+Add callback function to runtime context.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6333,8 +6605,6 @@ Source: [lmx_nnabla_nnb.h:26](https://github.com/michael0xf/LMX/blob/43981fc237f
 ```c
 rt_return_value_t rt_add_callback ( rt_context_pointer context , nn_function_type_t type , rt_return_value_t ( * allocate_local_context ) ( nn_network_t * net , void * function_context ) )
 ```
-
-Add callback function to runtime context.
 
 **Result:** `rt_return_value_t`
 
@@ -6354,6 +6624,8 @@ Source: [runtime.h:159](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_a053ee6d3dfef8cb"></a>
 ## `rt_allocate_context`
 
+Create runtime context. In this function only allocates runtime context. You must initialize context with `rt_initialize_context`
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6365,8 +6637,6 @@ Source: [runtime.h:159](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 rt_return_value_t rt_allocate_context ( rt_context_pointer * context )
 ```
-
-Create runtime context. In this function only allocates runtime context. You must initialize context with `rt_initialize_context`
 
 **Result:** `rt_return_value_t`
 
@@ -6386,6 +6656,8 @@ Source: [runtime.h:151](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_32da5c15bfc12106"></a>
 ## `rt_c_runtime_version`
 
+return c runtime version string
+
 ### Arguments
 
 No arguments.
@@ -6395,8 +6667,6 @@ No arguments.
 ```c
 const char * const rt_c_runtime_version ( void )
 ```
-
-return c runtime version string
 
 **Native result:** `const char * const`.
 
@@ -6416,6 +6686,8 @@ Source: [runtime.h:316](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_6fd75676788467ad"></a>
 ## `rt_forward`
 
+Execute feed forward calculation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6427,8 +6699,6 @@ Source: [runtime.h:316](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 rt_return_value_t rt_forward ( rt_context_pointer context )
 ```
-
-Execute feed forward calculation.
 
 **Result:** `rt_return_value_t`
 
@@ -6448,6 +6718,8 @@ Source: [runtime.h:292](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_abc7864c9fbe511f"></a>
 ## `rt_free_context`
 
+Free context.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6459,8 +6731,6 @@ Source: [runtime.h:292](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 rt_return_value_t rt_free_context ( rt_context_pointer * context )
 ```
-
-Free context.
 
 **Result:** `rt_return_value_t`
 
@@ -6480,6 +6750,8 @@ Source: [runtime.h:205](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_995b1cfa76d1d63b"></a>
 ## `rt_initialize_context`
 
+Initialize runtime context with parsing `nn_network_t`. Initialize all functions in context and prepare forward calculation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6493,7 +6765,16 @@ Source: [runtime.h:205](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 rt_return_value_t rt_initialize_context ( rt_context_pointer context , nn_network_t * network )
 ```
 
-Initialize runtime context with parsing `nn_network_t`. Initialize all functions in context and prepare forward calculation.
+**Result:** `rt_return_value_t`
+
+**Call shape [`rt_initialize_context`](../ml.lm2#L2159):**
+
+```lm2
+ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Callback selection rule.
 
@@ -6518,13 +6799,7 @@ else (no)
 stop
 endif
 
-**Result:** `rt_return_value_t`
-
-**Call shape [`rt_initialize_context`](../ml.lm2#L2159):**
-
-```lm2
-ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
-```
+</details>
 
 **C implementation — source variants:** [compat/src/runtime/runtime.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-61) · [nnabla_c_runtime/src/runtime/runtime.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-104)
 
@@ -6535,6 +6810,8 @@ Source: [runtime.h:169](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 
 <a id="method-capi_2808dfbd7aa994bd"></a>
 ## `rt_input_buffer`
+
+Get input buffer at index NOTE: This function may use for debug purpose.
 
 ### Arguments
 
@@ -6548,8 +6825,6 @@ Source: [runtime.h:169](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 void * rt_input_buffer ( rt_context_pointer context , size_t index )
 ```
-
-Get input buffer at index NOTE: This function may use for debug purpose.
 
 **Result:** pointer
 
@@ -6569,6 +6844,8 @@ Source: [runtime.h:235](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_04972c92424587f8"></a>
 ## `rt_input_dimension`
 
+Get dimension of input data at index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6581,8 +6858,6 @@ Source: [runtime.h:235](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 int rt_input_dimension ( rt_context_pointer context , size_t index )
 ```
-
-Get dimension of input data at index
 
 **Result:** Dimension size
 
@@ -6602,6 +6877,8 @@ Source: [runtime.h:221](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_f458dc82f69b2b94"></a>
 ## `rt_input_shape`
 
+Shape size at shape_index.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6615,8 +6892,6 @@ Source: [runtime.h:221](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 int rt_input_shape ( rt_context_pointer context , size_t index , size_t shape_index )
 ```
-
-Shape size at shape_index.
 
 **Result:** Size
 
@@ -6636,6 +6911,8 @@ Source: [runtime.h:227](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_8687f6f531099ef7"></a>
 ## `rt_input_size`
 
+Size of input data at index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6648,8 +6925,6 @@ Source: [runtime.h:227](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 int rt_input_size ( rt_context_pointer context , size_t index )
 ```
-
-Size of input data at index
 
 **Result:** Size of data
 
@@ -6681,6 +6956,8 @@ Source: [runtime.h:215](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_b5bcd6010ee364d7"></a>
 ## `rt_input_variable`
 
+Get input variable description at index This function obtains variable description such as data type, floating point position(e.g.0.5 means fp=1), and so on. NOTE: This function may use for debug purpose.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6693,8 +6970,6 @@ Source: [runtime.h:215](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 nn_variable_t * rt_input_variable ( rt_context_pointer context , size_t index )
 ```
-
-Get input variable description at index This function obtains variable description such as data type, floating point position(e.g.0.5 means fp=1), and so on. NOTE: This function may use for debug purpose.
 
 **Result:** pointer to variable description.
 
@@ -6714,6 +6989,8 @@ Source: [runtime.h:274](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_13c3614275336dfe"></a>
 ## `rt_nnabla_version`
 
+return nnabla version string
+
 ### Arguments
 
 No arguments.
@@ -6723,8 +7000,6 @@ No arguments.
 ```c
 const char * const rt_nnabla_version ( void )
 ```
-
-return nnabla version string
 
 **Native result:** `const char * const`.
 
@@ -6744,6 +7019,8 @@ Source: [runtime.h:313](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_bc04d706a56fdb1a"></a>
 ## `rt_nnb_revision`
 
+return nnb revision
+
 ### Arguments
 
 No arguments.
@@ -6753,8 +7030,6 @@ No arguments.
 ```c
 const char * const rt_nnb_revision ( void )
 ```
-
-return nnb revision
 
 **Native result:** `const char * const`.
 
@@ -6774,6 +7049,8 @@ Source: [runtime.h:322](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_ba13fbc7a4db6d45"></a>
 ## `rt_nnb_version`
 
+return nnb version number
+
 ### Arguments
 
 No arguments.
@@ -6783,8 +7060,6 @@ No arguments.
 ```c
 const int rt_nnb_version ( void )
 ```
-
-return nnb version number
 
 **Native result:** `const int`.
 
@@ -6812,6 +7087,8 @@ Source: [runtime.h:319](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_94f0e8bd75b127bf"></a>
 ## `rt_num_of_input`
 
+Get number of network inputs.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6823,8 +7100,6 @@ Source: [runtime.h:319](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 int rt_num_of_input ( rt_context_pointer context )
 ```
-
-Get number of network inputs.
 
 **Result:** Number of inputs
 
@@ -6844,6 +7119,8 @@ Source: [runtime.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_26cec71d738841ee"></a>
 ## `rt_num_of_output`
 
+Get number of network outputs.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6855,8 +7132,6 @@ Source: [runtime.h:210](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 int rt_num_of_output ( rt_context_pointer context )
 ```
-
-Get number of network outputs.
 
 **Result:** Number of outputs
 
@@ -6876,6 +7151,8 @@ Source: [runtime.h:242](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_971e85d3d56dbe3c"></a>
 ## `rt_output_buffer`
 
+Get output buffer at index NOTE: This function may use for debug purpose.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6888,8 +7165,6 @@ Source: [runtime.h:242](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 void * rt_output_buffer ( rt_context_pointer context , size_t index )
 ```
-
-Get output buffer at index NOTE: This function may use for debug purpose.
 
 **Result:** pointer
 
@@ -6909,6 +7184,8 @@ Source: [runtime.h:267](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_a987b954dca43e9b"></a>
 ## `rt_output_dimension`
 
+Get dimension of output data at index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6921,8 +7198,6 @@ Source: [runtime.h:267](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 int rt_output_dimension ( rt_context_pointer context , size_t index )
 ```
-
-Get dimension of output data at index
 
 **Result:** Dimension size
 
@@ -6942,6 +7217,8 @@ Source: [runtime.h:253](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_833c153b1de6df78"></a>
 ## `rt_output_shape`
 
+Shape size at shape_index.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6955,8 +7232,6 @@ Source: [runtime.h:253](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 int rt_output_shape ( rt_context_pointer context , size_t index , size_t shape_index )
 ```
-
-Shape size at shape_index.
 
 **Result:** Size
 
@@ -6976,6 +7251,8 @@ Source: [runtime.h:259](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_28f5bf46de8a0dfb"></a>
 ## `rt_output_size`
 
+Size of output data at index
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6988,8 +7265,6 @@ Source: [runtime.h:259](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 int rt_output_size ( rt_context_pointer context , size_t index )
 ```
-
-Size of output data at index
 
 **Result:** Size of data
 
@@ -7009,6 +7284,8 @@ Source: [runtime.h:247](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_ca20214b674c778e"></a>
 ## `rt_output_variable`
 
+Get output variable description at index This function obtains variable description such as data type, floating point position(e.g.0.5 means fp=1), and so on. NOTE: This function may use for debug purpose.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7021,8 +7298,6 @@ Source: [runtime.h:247](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 nn_variable_t * rt_output_variable ( rt_context_pointer context , size_t index )
 ```
-
-Get output variable description at index This function obtains variable description such as data type, floating point position(e.g.0.5 means fp=1), and so on. NOTE: This function may use for debug purpose.
 
 **Result:** pointer to variable description.
 
@@ -7042,6 +7317,8 @@ Source: [runtime.h:283](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_8553347ed4ad0f7f"></a>
 ## `rt_set_free`
 
+user set free func.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7051,8 +7328,6 @@ Source: [runtime.h:283](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 void rt_set_free ( void ( * user_free ) ( void * ptr ) )
 ```
-
-user set free func.
 
 **Native result:** `void`.
 
@@ -7072,6 +7347,8 @@ Source: [runtime.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_c43222506a7d1d2f"></a>
 ## `rt_set_malloc`
 
+user set malloc func.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7081,8 +7358,6 @@ Source: [runtime.h:309](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 void rt_set_malloc ( void * ( * user_malloc ) ( size_t size ) )
 ```
-
-user set malloc func.
 
 **Native result:** `void`.
 
@@ -7102,6 +7377,8 @@ Source: [runtime.h:305](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_d6bb4ddce729a7a3"></a>
 ## `rt_set_variable_free`
 
+user set variable free func.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7111,8 +7388,6 @@ Source: [runtime.h:305](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 void rt_set_variable_free ( void ( * user_free ) ( void * ptr ) )
 ```
-
-user set variable free func.
 
 **Native result:** `void`.
 
@@ -7132,6 +7407,8 @@ Source: [runtime.h:301](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 <a id="method-capi_dd8fe2de86e79c30"></a>
 ## `rt_set_variable_malloc`
 
+user set variable malloc func.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7141,8 +7418,6 @@ Source: [runtime.h:301](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca
 ```c
 void rt_set_variable_malloc ( void * ( * user_malloc ) ( size_t size ) )
 ```
-
-user set variable malloc func.
 
 **Native result:** `void`.
 

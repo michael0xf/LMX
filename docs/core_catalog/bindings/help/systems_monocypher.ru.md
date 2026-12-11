@@ -480,6 +480,8 @@ crypto\monocypher\crypto_blake2b_update(input_ctx input_message input_message_si
 <a id="method-capi_de3740ee022f0358"></a>
 ## `crypto_chacha20_djb`
 
+ChaCha20 преобразует текст XOR с помощью stream, полученного из ключа/одноразового номера. Эта же операция расшифровывает его. В этом варианте используется одноразовый номер 8-byte и счетчик блоков 64-bit. Нулевой plain_text запрашивает необработанный stream.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -497,17 +499,20 @@ crypto\monocypher\crypto_blake2b_update(input_ctx input_message input_message_si
 uint64_t crypto_chacha20_djb ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 8 ] , uint64_t ctr )
 ```
 
-ChaCha20 преобразует текст XOR с помощью stream, полученного из ключа/одноразового номера. Эта же операция расшифровывает его. В этом варианте используется одноразовый номер 8-byte и счетчик блоков 64-bit. Нулевой plain_text запрашивает необработанный stream.
-
 **Результат:** Следующий счетчик блока: начальный ctr плюс ceil(text_size / 64), в объявленном unsigned type счетчика. Это не результат аутентификации.
-
-Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
 
 **Форма вызова [`crypto_chacha20_djb`](../crypto.lm2#L27506):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
+
+</details>
 
 **Реализация C:** [monocypher.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-220)
 
@@ -518,6 +523,8 @@ crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_t
 
 <a id="method-capi_3ad2ad99796abd31"></a>
 ## `crypto_chacha20_h`
+
+HChaCha20 получает выходной byte 32 из байтового ключа 32 и входного byte 16. Реализация XChaCha20 использует его для получения подраздела перед вызовом ChaCha20.
 
 ### Аргументы
 
@@ -531,17 +538,20 @@ crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_t
 void crypto_chacha20_h ( uint8_t out [ 32 ] , const uint8_t key [ 32 ] , const uint8_t in [ 16 ] )
 ```
 
-HChaCha20 получает выходной byte 32 из байтового ключа 32 и входного byte 16. Реализация XChaCha20 использует его для получения подраздела перед вызовом ChaCha20.
-
 **Результат:** Нет return value C; результат записывается в out.
-
-Это специализированная конструкция, а не хеш общего назначения. См. [официальный раздел использования HChaCha20](https://monocypher.org/manual/chacha20), чтобы узнать об использовании по назначению.
 
 **Форма вызова [`crypto_chacha20_h`](../crypto.lm2#L27806):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это специализированная конструкция, а не хеш общего назначения. См. [официальный раздел использования HChaCha20](https://monocypher.org/manual/chacha20), чтобы узнать об использовании по назначению.
+
+</details>
 
 **Реализация C:** [monocypher.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-205)
 
@@ -552,6 +562,8 @@ crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
 
 <a id="method-capi_bfa8ba0694e99bdb"></a>
 ## `crypto_chacha20_ietf`
+
+ChaCha20 преобразует текст XOR с помощью stream, полученного из ключа/одноразового номера. Эта же операция расшифровывает его. В этом варианте используется одноразовый номер 12-byte и счетчик блоков 32-bit. Нулевой plain_text запрашивает необработанный stream.
 
 ### Аргументы
 
@@ -570,17 +582,20 @@ crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
 uint32_t crypto_chacha20_ietf ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 12 ] , uint32_t ctr )
 ```
 
-ChaCha20 преобразует текст XOR с помощью stream, полученного из ключа/одноразового номера. Эта же операция расшифровывает его. В этом варианте используется одноразовый номер 12-byte и счетчик блоков 32-bit. Нулевой plain_text запрашивает необработанный stream.
-
 **Результат:** Следующий счетчик блока: начальный ctr плюс ceil(text_size / 64), в объявленном unsigned type счетчика. Это не результат аутентификации.
-
-Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
 
 **Форма вызова [`crypto_chacha20_ietf`](../crypto.lm2#L27479):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
+
+</details>
 
 **Реализация C:** [monocypher.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-279)
 
@@ -591,6 +606,8 @@ crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_
 
 <a id="method-capi_013c815f79d9dcfb"></a>
 ## `crypto_chacha20_x`
+
+XChaCha20 преобразует текст XOR с помощью stream, полученного из ключа/одноразового номера. Эта же операция расшифровывает его. В этом варианте используется одноразовый номер 24-byte и счетчик блоков 64-bit. Нулевой plain_text запрашивает необработанный stream.
 
 ### Аргументы
 
@@ -609,17 +626,20 @@ crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_
 uint64_t crypto_chacha20_x ( uint8_t * cipher_text , const uint8_t * plain_text , size_t text_size , const uint8_t key [ 32 ] , const uint8_t nonce [ 24 ] , uint64_t ctr )
 ```
 
-XChaCha20 преобразует текст XOR с помощью stream, полученного из ключа/одноразового номера. Эта же операция расшифровывает его. В этом варианте используется одноразовый номер 24-byte и счетчик блоков 64-bit. Нулевой plain_text запрашивает необработанный stream.
-
 **Результат:** Следующий счетчик блока: начальный ctr плюс ceil(text_size / 64), в объявленном unsigned type счетчика. Это не результат аутентификации.
-
-Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
 
 **Форма вызова [`crypto_chacha20_x`](../crypto.lm2#L27533):**
 
 ```lm2
 crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
+
+</details>
 
 **Реализация C:** [monocypher.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-288)
 
@@ -726,6 +746,8 @@ crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input
 <a id="method-capi_a587bd3d7d067776"></a>
 ## `crypto_ed25519_ph_sign`
 
+Варианты предварительного хеширования
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -737,8 +759,6 @@ crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input
 ```c
 void crypto_ed25519_ph_sign ( uint8_t signature [ 64 ] , const uint8_t secret_key [ 64 ] , const uint8_t message_hash [ 64 ] )
 ```
-
-Варианты предварительного хеширования
 
 **Нативный результат:** `void`.
 
@@ -1004,6 +1024,8 @@ crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_messa
 <a id="method-capi_1a96c4d4019746d8"></a>
 ## `crypto_eddsa_to_x25519`
 
+Конвертация в X25519
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1014,8 +1036,6 @@ crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_messa
 ```c
 void crypto_eddsa_to_x25519 ( uint8_t x25519 [ 32 ] , const uint8_t eddsa [ 32 ] )
 ```
-
-Конвертация в X25519
 
 **Нативный результат:** `void`.
 
@@ -1035,6 +1055,8 @@ crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
 <a id="method-capi_afb124e58d90502c"></a>
 ## `crypto_eddsa_trim_scalar`
 
+Строительные блоки EdDSA
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1045,8 +1067,6 @@ crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
 ```c
 void crypto_eddsa_trim_scalar ( uint8_t out [ 32 ] , const uint8_t in [ 32 ] )
 ```
-
-Строительные блоки EdDSA
 
 **Нативный результат:** `void`.
 
@@ -1066,6 +1086,8 @@ crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
 <a id="method-capi_cce8dc061933a130"></a>
 ## `crypto_elligator_key_pair`
 
+Простое в использовании создание key pair
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1077,8 +1099,6 @@ crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
 ```c
 void crypto_elligator_key_pair ( uint8_t hidden [ 32 ] , uint8_t secret_key [ 32 ] , uint8_t seed [ 32 ] )
 ```
-
-Простое в использовании создание key pair
 
 **Нативный результат:** `void`.
 
@@ -1159,6 +1179,8 @@ crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
 <a id="method-capi_e42d998e7a39d1a6"></a>
 ## `crypto_poly1305`
 
+Поли 1305 ---------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1172,14 +1194,6 @@ crypto\monocypher\crypto_elligator_rev(input_hidden input_curve input_tweak)
 void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t message_size , const uint8_t key [ 32 ] )
 ```
 
-Поли 1305 ---------
-
-Это *одноразовый* аутентификатор.
-Раскрытие Mac открывает ключ.
-См. crypto_lock() о том, как правильно его использовать.
-
-Прямой интерфейс
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`crypto_poly1305`](../crypto.lm2#L27666):**
@@ -1187,6 +1201,17 @@ void crypto_poly1305 ( uint8_t mac [ 16 ] , const uint8_t * message , size_t mes
 ```lm2
 crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это *одноразовый* аутентификатор.
+Раскрытие Mac открывает ключ.
+См. crypto_lock() о том, как правильно его использовать.
+
+Прямой интерфейс
+
+</details>
 
 **Реализация C:** [monocypher.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-443)
 
@@ -1534,6 +1559,8 @@ crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_messag
 <a id="method-capi_485f062d722ec821"></a>
 ## `crypto_sha512_init`
 
+SHA 512 -------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1543,8 +1570,6 @@ crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_messag
 ```c
 void crypto_sha512_init ( crypto_sha512_ctx * ctx )
 ```
-
-SHA 512 -------
 
 **Нативный результат:** `void`.
 
@@ -1775,6 +1800,8 @@ crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
 <a id="method-capi_bff702dac6edc445"></a>
 ## `crypto_x25519_dirty_small`
 
+"Dirty" версии x25519_public_key(). Используйте с crypto_elligator_rev(). Утечка bit 3 private key.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1785,8 +1812,6 @@ crypto\monocypher\crypto_x25519_dirty_fast(input_pk input_sk)
 ```c
 void crypto_x25519_dirty_small ( uint8_t pk [ 32 ] , const uint8_t sk [ 32 ] )
 ```
-
-"Dirty" версии x25519_public_key(). Используйте с crypto_elligator_rev(). Утечка bit 3 private key.
 
 **Нативный результат:** `void`.
 
@@ -1806,6 +1831,8 @@ crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
 <a id="method-capi_9b94762901977381"></a>
 ## `crypto_x25519_inverse`
 
+скаляр "division" Используется для OPRF. Имейте в виду, что экспоненциальное ослепление менее безопасно, чем key exchange Диффи-Хеллмана.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1817,8 +1844,6 @@ crypto\monocypher\crypto_x25519_dirty_small(input_pk input_sk)
 ```c
 void crypto_x25519_inverse ( uint8_t blind_salt [ 32 ] , const uint8_t private_key [ 32 ] , const uint8_t curve_point [ 32 ] )
 ```
-
-скаляр "division" Используется для OPRF. Имейте в виду, что экспоненциальное ослепление менее безопасно, чем key exchange Диффи-Хеллмана.
 
 **Нативный результат:** `void`.
 
@@ -1838,6 +1863,8 @@ crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input
 <a id="method-capi_ed05323c05397ef7"></a>
 ## `crypto_x25519_public_key`
 
+key exchange (X-25519) ----------------------
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1849,11 +1876,6 @@ crypto\monocypher\crypto_x25519_inverse(input_blind_salt input_private_key input
 void crypto_x25519_public_key ( uint8_t public_key [ 32 ] , const uint8_t secret_key [ 32 ] )
 ```
 
-key exchange (X-25519) ----------------------
-
-Общие секреты не совсем случайны.
-Хэшируйте их, чтобы получить фактический общий ключ.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`crypto_x25519_public_key`](../crypto.lm2#L27737):**
@@ -1861,6 +1883,14 @@ key exchange (X-25519) ----------------------
 ```lm2
 crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Общие секреты не совсем случайны.
+Хэшируйте их, чтобы получить фактический общий ключ.
+
+</details>
 
 **Реализация C:** [monocypher.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1589)
 
@@ -1872,6 +1902,8 @@ crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
 <a id="method-capi_5ded4ce4c812af2e"></a>
 ## `crypto_x25519_to_eddsa`
 
+Преобразование в EdDSA
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1882,8 +1914,6 @@ crypto\monocypher\crypto_x25519_public_key(input_public_key input_secret_key)
 ```c
 void crypto_x25519_to_eddsa ( uint8_t eddsa [ 32 ] , const uint8_t x25519 [ 32 ] )
 ```
-
-Преобразование в EdDSA
 
 **Нативный результат:** `void`.
 

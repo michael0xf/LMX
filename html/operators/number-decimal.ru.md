@@ -1201,6 +1201,14 @@
   number\decimal\mpdecimal\qrescale(input_result input_a input_exp input_ctx input_status)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MPD_MIN_ETINY <= exp <= MPD_MAX_EMAX+1
+  result->цифры <= MPD_MAX_PREC+1
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:7403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-7403)
 
   Источник: [mpdecimal.c:7394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L7394) · [mpdecimal.h.in:485](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L485)
@@ -1218,6 +1226,14 @@
   ```lm2
   number\decimal\mpdecimal\qrescale_fmt(input_result input_a input_exp input_ctx input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  MPD_MIN_ETINY-MPD_MAX_PREC <= exp <= MPD_MAX_EMAX+1
+  result->цифры <= MPD_MAX_PREC+1
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:7423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-7423)
 
@@ -1688,6 +1704,13 @@
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Количество цифр в показателе степени. Не определено для MPD_SSIZE_MIN.
+
+  </details>
+
   **Реализация C:** [mpdecimal.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-257)
 
   Источник: [mpdecimal.c:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.c#L255) · [mpdecimal.h.in:689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mpdecimal/libmpdec/mpdecimal.h.in#L689)
@@ -1853,6 +1876,13 @@
   ```lm2
   number\decimal\mpdecimal\qln10(input_result input_prec input_status)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Относительная ошибка не выводится из ошибки ulp, а рассчитывается отдельно с использованием того факта, что 23/10 < log(10) < 24/10.
+
+  </details>
 
   **Реализация C:** [mpdecimal.c:4753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=ru#line-4753)
 

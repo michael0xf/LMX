@@ -41,6 +41,15 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   sensor\sdl\CloseSensor(input_sensor)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Close a sensor previously opened with SDL_OpenSensor()
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_sensor.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-495)
 
   Source: [SDL_sensor.c:492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L492) · [SDL_sensor.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L290)
@@ -74,6 +83,17 @@ Open a sensor and obtain measurements before passing them to an orientation esti
 
   On success the buffer contains X, Y and Z readings. If `ready` is false, the buffer cannot be treated as a new measurement.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The number of values and interpretation of the data is sensor dependent.
+
+  Get the current state of this sensor
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_sensor.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-478)
 
   Source: [SDL_sensor.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L475) · [SDL_sensor.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L275)
@@ -94,6 +114,15 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   ```lm2
   sensor\sdl\GetSensorFromID(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find the SDL_Sensor that owns this instance id
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_sensor.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-368)
 
@@ -116,6 +145,15 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   sensor\sdl\GetSensorID(input_sensor)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the instance id for this opened sensor
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_sensor.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-460)
 
   Source: [SDL_sensor.c:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L457) · [SDL_sensor.h:264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L264)
@@ -137,6 +175,15 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   sensor\sdl\GetSensorName(input_sensor)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the friendly name of this sensor
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_sensor.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-406)
 
   Source: [SDL_sensor.c:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L403) · [SDL_sensor.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L232)
@@ -157,6 +204,17 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   sensor\sdl\GetSensorNameForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any sensors are opened.
+
+  Get the implementation dependent name of a sensor
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_sensor.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-245)
 
   Source: [SDL_sensor.c:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L242) · [SDL_sensor.h:161](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L161)
@@ -176,6 +234,15 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   ```lm2
   sensor\sdl\GetSensorNonPortableType(input_sensor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the platform dependent type of this sensor
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_sensor.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-442)
 
@@ -198,6 +265,15 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   sensor\sdl\GetSensorNonPortableTypeForID(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any sensors are opened.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_sensor.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-275)
 
   Source: [SDL_sensor.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L186) · [SDL_sensor.h:197](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L197)
@@ -218,6 +294,13 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   ```lm2
   sensor\sdl\GetSensorProperties(input_sensor)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_sensor.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-385)
 
@@ -240,6 +323,15 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   sensor\sdl\GetSensorType(input_sensor)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get the type of this sensor
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_sensor.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-424)
 
   Source: [SDL_sensor.c:421](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L421) · [SDL_sensor.h:243](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L243)
@@ -260,6 +352,15 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   ```lm2
   sensor\sdl\GetSensorTypeForID(input_instance_id)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This can be called before any sensors are opened.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_sensor.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-260)
 
@@ -283,6 +384,13 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   sensor\sdl\GetSensors(input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_sensor.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-177)
 
   Source: [SDL_sensor.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L148) · [SDL_sensor.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L159)
@@ -304,6 +412,19 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   sensor\sdl\OpenSensor(input_instance_id)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open a sensor for use - the index passed as an argument refers to
+  the N'th sensor on the system.  This index is the value which will
+  identify this sensor in future sensor events.
+
+  This function returns a sensor identifier, or NULL if an error occurred.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_sensor.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-297)
 
   Source: [SDL_sensor.c:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/sensor/SDL_sensor.c#L290) · [SDL_sensor.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_sensor.h#L199)
@@ -321,6 +442,19 @@ Open a sensor and obtain measurements before passing them to an orientation esti
   ```lm2
   sensor\sdl\UpdateSensors()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is called automatically by the event loop if sensor events are
+  enabled.
+
+  This needs to be called from the thread that initialized the sensor
+  subsystem.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_sensor.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fsensor%2FSDL_sensor.c&lang=en#line-602)
 
@@ -1101,6 +1235,14 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   sensor\fusion\FusionQuaternionToEuler(input_q)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Quaternions and Rotation Sequences by Jack B. Kuipers, ISBN 0-691-10298-8,
+  Page 168.
+
+  </details>
+
   **Implementation in header:** [FusionMath.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-571)
 
   Source: [FusionMath.h:562](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L562) · [FusionMath.h:571](https://github.com/xioTechnologies/Fusion/blob/a8d7224f36a0ec82345ef49a3db50e65f8d3bab8/Fusion/FusionMath.h#L571)
@@ -1120,6 +1262,14 @@ AHRS state persists between measurements. After an update, obtain the orientatio
   ```lm2
   sensor\fusion\FusionQuaternionToMatrix(input_q)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Quaternions and Rotation Sequences by Jack B. Kuipers, ISBN 0-691-10298-8,
+  Page 168. The matrix is the transpose of that shown in the book.
+
+  </details>
 
   **Implementation in header:** [FusionMath.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-539)
 

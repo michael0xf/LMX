@@ -21,24 +21,24 @@ observer:
         return: node\total
 ```
 
-In `demo` two **observers** receive the numbers 3 and 8. The first remembers the latest number. The second adds each number to a running total. After `notify(8)`, `last` holds 8 and `demo` returns 11.
+In `demo`, two **observers** receive the numbers 3 and 8. The first remembers the latest number, while the second adds each number to a running total. Thus, after `notify(8)`, `last` holds 8 and `demo` returns 11.
 
-Why can `notify` work without knowing what to do with a number? The fields `first` and `second` hold references to `remember` and `accumulate`. Replacing a reference changes the response to the next number while keeping the notification mechanism intact.
+Each observer is a method: a part of the program that defines an action. `first` and `second` hold references to `remember` and `accumulate`. Method `notify` passes them a number, while these references select the response. Replacing a reference changes how the next number is handled.
 
-In **Lingvamyxa (LMX)** data and code have the same structure. One record can hold a number, a reference to a method and the method itself. These records make up the program. While running, it can inspect and change its parts and save its new state as source text.
+In **Lingvamyxa (LMX)**, data and code share one structural notation. Here, `observer` groups numbers, references and method bodies. Such Structures make up the program. It can read and explicitly edit its graph, then save the changed graph as source text.
 
 ## From one structure to a program
 
-References connect structures into a graph. Each independent participant in a program, called an **actor**, has its own data. It handles messages one at a time. Different actors can work in parallel, even on different machines.
+References let a program connect existing parts. To connect them, it must check whether the data suits the selected method. `satisfies` checks the fields the method accesses and the permitted conversions of their values. An additional `test` can check behaviour. The method therefore states requirements for the part of the structure it uses.
 
-How can a method tell whether it can use the data? `satisfies` checks the fields the method accesses and the permitted conversions of their values. A `test` can check behaviour as well. The method can therefore state requirements for just the part of the structure it uses.
+Parts that need to work independently can be organized as **actors**. Each actor has its own data and handles received messages one at a time. Different actors can work in parallel, even on different machines. References connect structures within the program; messages let independent participants exchange data and requests.
 
 ## How the program runs
 
 - At **L3**, operations check their requirements on data. This makes it convenient to combine methods into an application.
 - At **L2**, code can access memory directly and call C functions. This is where libraries connect to LMX.
 
-The same method can be interpreted or compiled to machine code. LMX is designed to express its own core. A compact C99 version of the core provides the starting point on a new platform.
+Both levels share the same structural foundation. A method can be interpreted by executing its graph record or compiled to machine code. Each call uses an applicable machine implementation when available; otherwise the interpreter executes the body.
 
 **Where to go next**. To trace a call such as `notify(3)` through to its result, start with Semantics through examples. To compare solutions to the same problem across languages, open the design patterns. The example at the top of this page is called Observer.
 

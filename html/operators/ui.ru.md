@@ -85,6 +85,21 @@
 
   При вызове `run` получим значение типа `SDL_AssertionHandler`. Его можно передать следующему методу с таким же типом входа.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает pointer function, которая вызывается при срабатывании утверждения. Это либо значение, последнее переданное в SDL_SetAssertionHandler(), либо, если function, указанная приложением, не установлена, это эквивалентно вызову SDL_GetDefaultAssertionHandler().
+
+  parameter `puserdata` является pointer на void*, который будет хранить pointer "userdata", переданный в SDL_SetAssertionHandler(). Для обработчика по умолчанию это значение всегда будет NULL. Если вас не интересуют эти данные, можно безопасно передать этой function pointer NULL, чтобы игнорировать ее.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetAssertionHandler
+
+  </details>
+
   **Реализация C:** [SDL_assert.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=ru#line-435)
 
   Источник: [SDL_assert.h:627](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L627) · [SDL_assert.h:650](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L650)
@@ -104,6 +119,32 @@
   ```lm2
   ui\sdl\GetAssertionReport()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function получает все утверждения, вызванные с момента последнего вызова SDL_ResetAssertionReport() или запуска программы.
+
+  Правильный способ проверки этих данных выглядит примерно так:
+
+  ```c
+  const SDL_AssertData *item = SDL_GetAssertionReport();
+  while (item) {
+  printf("'%s', %s (%s:%d), triggered %u times, always ignore: %s.\\n",
+  item->condition, item->function, item->filename,
+  item->linenum, item->trigger_count,
+  item->always_ignore ? "yes" : "no");
+  item = item->next;
+  }
+  ```
+
+  thread-safe: эта function не является thread-safe. Другие thread, одновременно вызывающие SDL_ResetAssertionReport(), могут сделать возвращаемый pointer недействительным.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ResetAssertionReport
+
+  </details>
 
   **Реализация C:** [SDL_assert.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=ru#line-411)
 
@@ -125,6 +166,19 @@
   ui\sdl\GetDefaultAssertionHandler()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это возвращает function pointer, которая вызывается по умолчанию при срабатывании утверждения. Это внутренняя function, предоставляемая SDL, которая используется для утверждений, когда SDL_SetAssertionHandler() не использовался для предоставления другой function.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetAssertionHandler
+
+  </details>
+
   **Реализация C:** [SDL_assert.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=ru#line-430)
 
   Источник: [SDL_assert.h:608](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L608) · [SDL_assert.h:625](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L625)
@@ -144,6 +198,25 @@
   ```lm2
   ui\sdl\GetPlatform()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вот имена, возвращаемые для некоторых (но не всех) поддерживаемых платформ:
+
+  - "Windows"
+  - "macOS"
+  - "Linux"
+  - "iOS"
+  - "Android"
+
+  Получить название платформы
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=ru#line-761)
 
@@ -231,6 +304,23 @@
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Откройте URL в отдельном системном приложении. То, как это работает, будет сильно различаться в зависимости от платформы. Это, вероятно, запустит то, что имеет смысл для обработки определенного протокола URL (веб-браузер для `http://` и т. д.), но также может запускать файловые менеджеры для каталогов и других вещей.
+
+  То, что происходит, когда вы открываете URL, также сильно различается: ваше игровое окно может потерять фокус (и может потерять фокус, а может и не потерять, если ваша игра была в полноэкранном режиме или захватывала ввод в тот момент). На мобильных устройствах ваше приложение, скорее всего, перейдет в фоновый режим или ваш процесс может быть приостановлен. Любая данная платформа может обрабатывать или не обрабатывать данный URL.
+
+  Если это не реализовано (или просто недоступно) для платформы, произойдет ошибка. Успешный результат не означает, что URL загружен, просто мы запустили _something_ для его обработки (или, по крайней мере, верим, что сделали это).
+
+  Все это к тому, что эта function может быть полезной, но вам обязательно следует протестировать ее на каждой целевой платформе.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_url.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fmisc%2FSDL_url.c&lang=ru#line-25)
 
   Источник: [SDL_misc.h:41](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_misc.h#L41) · [SDL_misc.h:72](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_misc.h#L72)
@@ -250,6 +340,17 @@
   ```lm2
   ui\sdl\ReportAssertion(input_data input_func input_file input_line)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вместо этого используйте макросы SDL_assert.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_assert.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=ru#line-317)
 
@@ -368,6 +469,15 @@
   ```lm2
   ui\nuklear\nk__next(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:19924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19924)
 
@@ -499,6 +609,17 @@
   ui\nuklear\nk_clear(input_arg1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В основном это включает в себя задачи garbage collector, такие как удаление окон или таблиц, которые не вызываются и, следовательно, больше не используются.
+
+  ```c
+  void nk_clear(struct nk_context *ctx);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:19702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19702)
 
   Источник: [nuklear.h:667](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L667) · [nuklear.h:680](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L680)
@@ -521,6 +642,18 @@
   ```lm2
   ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  format vertex, а также некоторые другие значения конфигурации необходимо настроить, заполнив структуру `nk_convert_config`.
+
+  ```c
+  nk_flags nk_convert(struct nk_context *ctx, struct nk_buffer *cmds,
+  struct nk_buffer *vertices, struct nk_buffer *elements, const struct nk_convert_config*);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:11031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11031)
 
@@ -688,6 +821,19 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\sdl\ResetAssertionReport()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function очистит список всех утверждений, сработавших до этого момента. Сразу после этого вызова SDL_GetAssertionReport не вернет никаких элементов. Кроме того, все ранее активированные утверждения будут сброшены до trigger_count, равного нулю, а их состояние always_ignore будет ложным.
+
+  thread-safe: эта function не является thread-safe. Другие thread, запускающие утверждение или одновременно вызывающие эту function, могут вызвать утечки memory или сбои.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetAssertionReport
+
+  </details>
+
   **Реализация C:** [SDL_assert.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=ru#line-416)
 
   Источник: [SDL_assert.h:686](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L686) · [SDL_assert.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_assert.h#L702)
@@ -806,6 +952,18 @@ ResetAssertionReport вызывается без аргументов и очи�
   ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  nk_bool nk_init(struct nk_context *ctx, const struct nk_allocator *alloc, const struct nk_user_font *font);
+  ```
+
+  parameter | Описание
+  ------------|---------------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:19658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19658)
 
   Источник: [nuklear.h:627](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L627) · [nuklear.h:645](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L645)
@@ -825,6 +983,17 @@ ResetAssertionReport вызывается без аргументов и очи�
   ```lm2
   ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Первый buffer предназначен для размещения команд рисования, а второй buffer используется для размещения окон, панелей и таблиц состояний.
+
+  ```c
+  nk_bool nk_init_custom(struct nk_context *ctx, struct nk_buffer *cmds, struct nk_buffer *pool, const struct nk_user_font *font);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:19637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19637)
 
@@ -860,6 +1029,18 @@ ResetAssertionReport вызывается без аргументов и очи�
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  nk_bool nk_init_default(struct nk_context *ctx, const struct nk_user_font *font);
+  ```
+
+  parameter | Описание
+  ------------|---------------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:19616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19616)
 
   Источник: [nuklear.h:584](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L584) · [nuklear.h:600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L600)
@@ -879,6 +1060,20 @@ ResetAssertionReport вызывается без аргументов и очи�
   ```lm2
   ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  nk_bool nk_init_fixed(struct nk_context *ctx, void *memory, nk_size size, const struct nk_user_font *font);
+  ```
+
+  предупреждение: убедитесь, что переданный блок memory правильно выровнен для `nk_draw_commands`.
+
+  parameter | Описание
+  ------------|--------------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:19626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19626)
 
@@ -906,6 +1101,23 @@ ResetAssertionReport вызывается без аргументов и очи�
   ```lm2
   ui\sdl\SetAssertionHandler(input_handler input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function позволяет приложению отображать собственное утверждение UI и/или принудительно реагировать на сбой утверждения. Если приложение не обеспечивает этого, SDL попытается поступить правильно, отобразив системное диалоговое окно GUI и, возможно, свернув все полноэкранные окна.
+
+  Этот callback может срабатывать из любого thread, но он выполняется во mutex, поэтому он будет срабатывать только из одного thread одновременно.
+
+  Этот callback не сбрасывается во внутренний обработчик SDL при вызове SDL_Quit()!
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetAssertionHandler
+
+  </details>
 
   **Реализация C:** [SDL_assert.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL_assert.c&lang=ru#line-400)
 
@@ -937,6 +1149,15 @@ ResetAssertionReport вызывается без аргументов и очи�
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_set_user_data(struct nk_context *ctx, nk_handle data);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:19671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19671)
 
@@ -990,6 +1211,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `nk_free`.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_free(struct nk_context *ctx);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:19680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19680)
 
@@ -1169,6 +1399,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  const struct nk_command* nk__begin(struct nk_context*);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:19902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19902)
 
   Источник: [nuklear.h:1226](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1226) · [nuklear.h:1239](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1239)
@@ -1208,6 +1447,18 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  nk_bool nk_begin(struct nk_context *ctx, const char *title, struct nk_rect bounds, nk_flags flags);
+  ```
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:20913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-20913)
 
   Источник: [nuklear.h:1539](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1539) · [nuklear.h:1559](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1559)
@@ -1227,6 +1478,18 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  nk_bool nk_begin_titled(struct nk_context *ctx, const char *name, const char *title, struct nk_rect bounds, nk_flags flags);
+  ```
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:20919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-20919)
 
@@ -1260,6 +1523,18 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_end(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_end(struct nk_context *ctx);
+  ```
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21074)
 
@@ -1300,6 +1575,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:23535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23535)
 
@@ -1359,6 +1642,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_group_end(input_arg1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:23540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23540)
 
   Источник: [nuklear.h:2920](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2920) · [nuklear.h:2931](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2931)
@@ -1377,6 +1668,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_begin(input_arg1)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_input_begin(struct nk_context*);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:18290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18290)
 
   Источник: [nuklear.h:835](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L835) · [nuklear.h:846](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L846)
@@ -1394,6 +1694,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_input_end(input_arg1)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_input_end(struct nk_context *ctx);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:18310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18310)
 
@@ -1565,6 +1874,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21380)
 
   Источник: [nuklear.h:2086](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2086) · [nuklear.h:2100](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2100)
@@ -1582,6 +1899,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21398)
 
@@ -1603,6 +1928,18 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_find(input_ctx input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  struct nk_window *nk_window_find(struct nk_context *ctx, const char *name);
+  ```
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21317)
 
   Источник: [nuklear.h:1600](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1600) · [nuklear.h:1616](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1616)
@@ -1621,6 +1958,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_show(input_ctx input_name input_state)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21406)
 
   Источник: [nuklear.h:2119](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2119) · [nuklear.h:2132](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2132)
@@ -1638,6 +1983,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21423)
 
@@ -1696,12 +2049,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   Может использоваться, чтобы решить, должен ли ввод обрабатываться UI или вашей конкретной обработкой ввода.
   Примером может быть UI и 3D-камера для перемещения внутри трехмерного пространства.
 
-
   ```c
   nk_bool nk_item_is_any_active(struct nk_context*);
   ```
-
-
 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если какое-либо окно наведено или какой-либо элемент активен, или `false(0)` в противном случае
@@ -1754,6 +2104,20 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_get_content_region(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+  ```c
+  struct nk_rect nk_window_get_content_region(struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21132)
 
   Источник: [nuklear.h:1733](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1733) · [nuklear.h:1752](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1752)
@@ -1776,6 +2140,20 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_get_content_region_max(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+  ```c
+  struct nk_vec2 nk_window_get_content_region_max(struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21149)
 
   Источник: [nuklear.h:1775](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1775) · [nuklear.h:1794](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1794)
@@ -1795,6 +2173,20 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_window_get_content_region_min(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`
+
+  ```c
+  struct nk_vec2 nk_window_get_content_region_min(struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21140)
 
@@ -1817,6 +2209,20 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_window_get_height(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+  ```c
+  float nk_window_get_height(const struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21124)
 
@@ -1852,6 +2258,20 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+  ```c
+  float nk_window_get_width(const struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21116)
 
   Источник: [nuklear.h:1675](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1675) · [nuklear.h:1691](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1691)
@@ -1871,6 +2291,20 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_window_has_focus(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+  ```c
+  nk_bool nk_window_has_focus(const struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21199)
 
@@ -1892,6 +2326,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_is_active(input_ctx input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21302)
 
   Источник: [nuklear.h:1941](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1941) · [nuklear.h:1955](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L1955)
@@ -1909,8 +2351,6 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```c
   nk_bool nk_window_is_any_hovered(struct nk_context*);
   ```
-
-
 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если наведено какое-либо окно, или `false(0)` в противном случае
@@ -1939,8 +2379,6 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   nk_bool nk_window_is_collapsed(struct nk_context *ctx, const char *name);
   ```
 
-
-
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если текущее окно свернуто, и `false(0)`, если окно не найдено или не свернуто
 
@@ -1967,8 +2405,6 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```c
   nk_bool nk_window_is_hidden(struct nk_context *ctx, const char *name);
   ```
-
-
 
   parameter | Описание
   ------------|----------------------------------------------------------- `true(1)`, если текущее окно скрыто или окно `false(0)` не найдено или не видно
@@ -1998,6 +2434,20 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_window_is_hovered(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: вызывайте эту function только между вызовами `nk_begin_xxx` и `nk_end`.
+
+  ```c
+  nk_bool nk_window_is_hovered(struct nk_context *ctx);
+  ```
+
+  Parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21208)
 
@@ -2054,6 +2504,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:21432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21432)
 
@@ -2118,6 +2576,14 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_window_close(input_ctx input_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  parameter | Описание
+  ------------|-----------------------------------------------------------
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:21326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21326)
 
   Источник: [nuklear.h:2071](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2071) · [nuklear.h:2084](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L2084)
@@ -2132,12 +2598,9 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   **Результат:** если окно с данным именем было закрыто вызовом `nk_close`
 
-
   ```c
   nk_bool nk_window_is_closed(struct nk_context *ctx, const char *name);
   ```
-
-
 
   Parameter | Описание
   ------------|------------------------------------------------------------ `true(1)`, если текущее окно было закрыто или `false(0)` окно не найдено или не закрыто
@@ -2323,6 +2786,19 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  По сути, это вспомогательная function для быстрого ввода символов ASCII в nuklear.
+
+  примечание: сохраняет до NK_INPUT_MAX byte между `nk_input_begin` и `nk_input_end`.
+
+  ```c
+  void nk_input_char(struct nk_context *ctx, char c);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:18405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18405)
 
   Источник: [nuklear.h:908](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L908) · [nuklear.h:924](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L924)
@@ -2341,6 +2817,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
+  ```
+
+  </details>
+
   **Реализация в заголовке:** [nuklear.h:18337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18337)
 
   Источник: [nuklear.h:862](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L862) · [nuklear.h:874](https://github.com/Immediate-Mode-UI/Nuklear/blob/f101764f7a2ec99e0db7895d148069eda96cce2b/nuklear.h#L874)
@@ -2358,6 +2843,15 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ```c
+  void nk_input_motion(struct nk_context *ctx, int x, int y);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:18325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18325)
 
@@ -2412,6 +2906,17 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: сохраняет до NK_INPUT_MAX byte между `nk_input_begin` и `nk_input_end`.
+
+  ```c
+  void nk_input_unicode(struct nk_context*, nk_rune rune);
+  ```
+
+  </details>
 
   **Реализация в заголовке:** [nuklear.h:18414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18414)
 
@@ -2661,6 +3166,36 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\sdl\ShowFileDialogWithProperties(input_type input_callback input_userdata input_props)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вот поддерживаемые свойства:
+
+  - `SDL_PROP_FILE_DIALOG_FILTERS_POINTER`: pointer на список структур SDL_DialogFileFilter, которые будут использоваться в качестве фильтров для выбора на основе файлов. Игнорируется, если диалог представляет собой диалог "Open Folder".
+  Если значение не NULL, array фильтров должен оставаться действительным, по крайней мере, до тех пор, пока не будет вызван callback.
+  - `SDL_PROP_FILE_DIALOG_NFILTERS_NUMBER`: количество фильтров в array фильтров, если он существует.
+  - `SDL_PROP_FILE_DIALOG_WINDOW_POINTER`: окно, для которого диалог должен быть модальным.
+  - `SDL_PROP_FILE_DIALOG_LOCATION_STRING`: папка или файл по умолчанию, с которого начинается диалоговое окно.
+  - `SDL_PROP_FILE_DIALOG_MANY_BOOLEAN`: true, чтобы позволить пользователю выбрать более одной записи.
+  - `SDL_PROP_FILE_DIALOG_TITLE_STRING`: заголовок диалогового окна.
+  - `SDL_PROP_FILE_DIALOG_ACCEPT_STRING`: метка, которую должна иметь кнопка принятия.
+  - `SDL_PROP_FILE_DIALOG_CANCEL_STRING`: метка, которую должна иметь кнопка отмены.
+
+  Обратите внимание, что каждая платформа может поддерживать или не поддерживать какое-либо из свойств.
+
+  потокобезопасность: эту function следует вызывать только из main thread. callback может быть вызван из того же thread или из другого, в зависимости от ограничений OS.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_FileDialogType
+  са: SDL_DialogFileCallback
+  са: SDL_DialogFileFilter
+  са: SDL_ShowOpenFileDialog
+  са: SDL_ShowSaveFileDialog
+  са: SDL_ShowOpenFolderDialog
+
+  </details>
+
   **Реализация C:** [SDL_dialog.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fdialog%2FSDL_dialog.c&lang=ru#line-26)
 
   Источник: [SDL_dialog.h:279](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L279) · [SDL_dialog.h:326](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L326)
@@ -2695,6 +3230,27 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если ваши потребности несложны, возможно, будет проще использовать SDL_ShowSimpleMessageBox.
+
+  Эту function следует вызывать в thread, создавшем родительское окно, или в main thread, если у окна сообщений нет родителя. Он будет блокировать выполнение этого thread до тех пор, пока пользователь не нажмет кнопку или не закроет окно сообщения.
+
+  Эту function можно вызвать в любое время, даже до SDL_Init(). Это делает его полезным для сообщения об ошибках, таких как невозможность создания средства рендеринга или context OpenGL.
+
+  В X11, SDL  создается собственное диалоговое окно с примитивами X11 вместо формального набора инструментов, такого как GTK+ или Qt.
+
+  Обратите внимание: если SDL_Init() завершится ошибкой из-за отсутствия доступного целевого видео, эта function, скорее всего, завершится ошибкой по тем же причинам. Если это вас беспокоит, проверьте return value этой function и, если можете, вернитесь к записи в stderr.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ShowSimpleMessageBox
+
+  </details>
+
   **Реализация C:** [SDL_video.c:5975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-5975)
 
   Источник: [SDL_messagebox.h:141](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_messagebox.h#L141) · [SDL_messagebox.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_messagebox.h#L177)
@@ -2712,6 +3268,31 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\sdl\ShowOpenFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location input_allow_many)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это асинхронная function; он немедленно вернется, и результат будет передан в callback.
+
+  callback будет вызван со списком файлов, заканчивающихся нулем, выбранных пользователем. Список будет пустым, если пользователь отменил диалог, и будет NULL, если произошла ошибка.
+
+  Обратите внимание, что callback может быть вызван из другого thread, отличного от того, в котором была вызвана function.
+
+  В зависимости от платформы пользователю может быть разрешено вводить пути, которые еще не существуют.
+
+  В Linux для диалогов могут потребоваться порталы XDG, для которых требуется DBus, для которого требуется цикл обработки событий. Приложения, которые не используют SDL для обработки событий, должны добавить вызов SDL_PumpEvents в свой основной цикл.
+
+  потокобезопасность: эту function следует вызывать только из main thread. callback может быть вызван из того же thread или из другого, в зависимости от ограничений OS.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DialogFileCallback
+  са: SDL_DialogFileFilter
+  са: SDL_ShowSaveFileDialog
+  са: SDL_ShowOpenFolderDialog
+  са: SDL_ShowFileDialogWithProperties
+
+  </details>
 
   **Реализация C:** [SDL_dialog.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fdialog%2FSDL_dialog.c&lang=ru#line-67)
 
@@ -2731,6 +3312,30 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ui\sdl\ShowOpenFolderDialog(input_callback input_userdata input_window input_default_location input_allow_many)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это асинхронная function; он немедленно вернется, и результат будет передан в callback.
+
+  callback будет вызван со списком файлов, заканчивающихся нулем, выбранных пользователем. Список будет пустым, если пользователь отменил диалог, и будет NULL, если произошла ошибка.
+
+  Обратите внимание, что callback может быть вызван из другого thread, отличного от того, в котором была вызвана function.
+
+  В зависимости от платформы пользователю может быть разрешено вводить пути, которые еще не существуют.
+
+  В Linux для диалогов могут потребоваться порталы XDG, для которых требуется DBus, для которого требуется цикл обработки событий. Приложения, которые не используют SDL для обработки событий, должны добавить вызов SDL_PumpEvents в свой основной цикл.
+
+  потокобезопасность: эту function следует вызывать только из main thread. callback может быть вызван из того же thread или из другого, в зависимости от ограничений OS.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DialogFileCallback
+  са: SDL_ShowOpenFileDialog
+  са: SDL_ShowSaveFileDialog
+  са: SDL_ShowFileDialogWithProperties
+
+  </details>
+
   **Реализация C:** [SDL_dialog.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fdialog%2FSDL_dialog.c&lang=ru#line-112)
 
   Источник: [SDL_dialog.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L217) · [SDL_dialog.h:260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_dialog.h#L260)
@@ -2748,6 +3353,31 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\sdl\ShowSaveFileDialog(input_callback input_userdata input_window input_filters input_nfilters input_default_location)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это асинхронная function; он немедленно вернется, и результат будет передан в callback.
+
+  callback будет вызван со списком файлов, заканчивающихся нулем, выбранных пользователем. Список будет пустым, если пользователь отменил диалог, и будет NULL, если произошла ошибка.
+
+  Обратите внимание, что callback может быть вызван из другого thread, отличного от того, в котором была вызвана function.
+
+  Выбранный файл может уже существовать, а может и не существовать.
+
+  В Linux для диалогов могут потребоваться порталы XDG, для которых требуется DBus, для которого требуется цикл обработки событий. Приложения, которые не используют SDL для обработки событий, должны добавить вызов SDL_PumpEvents в свой основной цикл.
+
+  потокобезопасность: эту function следует вызывать только из main thread. callback может быть вызван из того же thread или из другого, в зависимости от ограничений OS.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DialogFileCallback
+  са: SDL_DialogFileFilter
+  са: SDL_ShowOpenFileDialog
+  са: SDL_ShowOpenFolderDialog
+  са: SDL_ShowFileDialogWithProperties
+
+  </details>
 
   **Реализация C:** [SDL_dialog.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fdialog%2FSDL_dialog.c&lang=ru#line-90)
 
@@ -2768,6 +3398,33 @@ Arg1 — буфер b у nk_buffer_free или контекст ctx у nk_free. 
   ```lm2
   ui\sdl\ShowSimpleMessageBox(input_flags input_title input_message input_window)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если ваши потребности не сложны, эта function предпочтительнее SDL_ShowMessageBox.
+
+  `flags`  может быть любой из следующих:
+
+  - `SDL_MESSAGEBOX_ERROR`: диалоговое окно ошибки.
+  - `SDL_MESSAGEBOX_WARNING`: диалоговое окно с предупреждением.
+  - `SDL_MESSAGEBOX_INFORMATION`: информационный диалог.
+
+  Эту function следует вызывать в thread, создавшем родительское окно, или в main thread, если у окна сообщений нет родителя. Он будет блокировать выполнение этого thread до тех пор, пока пользователь не нажмет кнопку или не закроет окно сообщения.
+
+  Эту function можно вызвать в любое время, даже до SDL_Init(). Это делает его полезным для сообщения об ошибках, таких как невозможность создания средства рендеринга или context OpenGL.
+
+  В X11, SDL  создается собственное диалоговое окно с примитивами X11 вместо формального набора инструментов, такого как GTK+ или Qt.
+
+  Обратите внимание: если SDL_Init() завершится ошибкой из-за отсутствия доступного целевого видео, эта function, скорее всего, завершится ошибкой по тем же причинам. Если это вас беспокоит, проверьте return value этой function и, если можете, вернитесь к записи в stderr.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ShowMessageBox
+
+  </details>
 
   **Реализация C:** [SDL_video.c:6101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=ru#line-6101)
 
@@ -3597,6 +4254,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\ClearClipboardData()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetClipboardData
+
+  </details>
+
   **Реализация C:** [SDL_clipboard.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-166)
 
   Источник: [SDL_clipboard.h:257](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L257) · [SDL_clipboard.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L269)
@@ -3616,6 +4284,20 @@ AIntVariableName — имя глобального целочисленного 
   ```lm2
   ui\sdl\GetClipboardData(input_mime_type input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Размер текстовых данных не включает терминатор, но текст гарантированно завершается нулем.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasClipboardData
+  са: SDL_SetClipboardData
+
+  </details>
 
   **Реализация C:** [SDL_clipboard.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-196)
 
@@ -3637,6 +4319,17 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\GetClipboardMimeTypes(input_num_mime_types)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetClipboardData
+
+  </details>
+
   **Реализация C:** [SDL_clipboard.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-303)
 
   Источник: [SDL_clipboard.h:308](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L308) · [SDL_clipboard.h:323](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L323)
@@ -3657,6 +4350,20 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\GetClipboardText()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает пустую string, если для копии содержимого буфера обмена недостаточно memory.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasClipboardText
+  са: SDL_SetClipboardText
+
+  </details>
+
   **Реализация C:** [SDL_clipboard.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-372)
 
   Источник: [SDL_clipboard.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L106) · [SDL_clipboard.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L123)
@@ -3676,6 +4383,20 @@ AIntVariableName — имя глобального целочисленного 
   ```lm2
   ui\sdl\GetPrimarySelectionText()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function возвращает пустую string, если для копии содержимого первичного выделения недостаточно memory.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_HasPrimarySelectionText
+  са: SDL_SetPrimarySelectionText
+
+  </details>
 
   **Реализация C:** [SDL_clipboard.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-449)
 
@@ -3711,6 +4432,18 @@ AIntVariableName — имя глобального целочисленного 
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetClipboardData
+  са: SDL_GetClipboardData
+
+  </details>
+
   **Реализация C:** [SDL_clipboard.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-247)
 
   Источник: [SDL_clipboard.h:292](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L292) · [SDL_clipboard.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L306)
@@ -3730,6 +4463,18 @@ AIntVariableName — имя глобального целочисленного 
   ```lm2
   ui\sdl\HasClipboardText()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetClipboardText
+  са: SDL_SetClipboardText
+
+  </details>
 
   **Реализация C:** [SDL_clipboard.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-400)
 
@@ -3751,6 +4496,18 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\HasPrimarySelectionText()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPrimarySelectionText
+  са: SDL_SetPrimarySelectionText
+
+  </details>
+
   **Реализация C:** [SDL_clipboard.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-469)
 
   Источник: [SDL_clipboard.h:174](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L174) · [SDL_clipboard.h:187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L187)
@@ -3770,6 +4527,23 @@ AIntVariableName — имя глобального целочисленного 
   ```lm2
   ui\sdl\SetClipboardData(input_callback input_cleanup input_userdata input_mime_types input_num_mime_types)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сообщите операционной системе, что приложение предлагает данные буфера обмена для каждого из предоставленных type mime. Как только другое приложение запрашивает данные, будет вызвана callback, позволяющая ему сгенерировать и ответить данными для запрошенного type mime.
+
+  Размер текстовых данных не включает в себя терминатор, и текст не обязательно должен заканчиваться нулем (например, вы можете напрямую скопировать часть документа).
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ClearClipboardData
+  са: SDL_GetClipboardData
+  са: SDL_HasClipboardData
+
+  </details>
 
   **Реализация C:** [SDL_clipboard.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-96)
 
@@ -3791,6 +4565,18 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\SetClipboardText(input_text)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetClipboardText
+  са: SDL_HasClipboardText
+
+  </details>
+
   **Реализация C:** [SDL_clipboard.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-354)
 
   Источник: [SDL_clipboard.h:90](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L90) · [SDL_clipboard.h:104](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_clipboard.h#L104)
@@ -3810,6 +4596,20 @@ AIntVariableName — имя глобального целочисленного 
   ```lm2
   ui\sdl\SetPrimarySelectionText(input_text)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Основной текст выбора
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPrimarySelectionText
+  са: SDL_HasPrimarySelectionText
+
+  </details>
 
   **Реализация C:** [SDL_clipboard.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_clipboard.c&lang=ru#line-421)
 
@@ -3856,6 +4656,15 @@ AIntVariableName — имя глобального целочисленного 
 
   Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-117) · [unix/SDL_tray.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-690) · [windows/SDL_tray.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-677)
 
   Источник: [SDL_tray.h:443](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L443) · [SDL_tray.h:453](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L453)
@@ -3876,6 +4685,24 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\InsertTrayEntryAt(input_menu input_pos input_label input_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если метка NULL, запись будет разделителем. Многие function не будут работать для записи, которая является разделителем.
+
+  Запись не обязательно уничтожать; он будет уничтожен вместе с лотком.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_TrayEntryFlags
+  са: SDL_GetTrayEntries
+  са: SDL_RemoveTrayEntry
+  са: SDL_GetTrayEntryParent
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-79) · [unix/SDL_tray.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-502) · [windows/SDL_tray.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-478)
 
   Источник: [SDL_tray.h:284](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L284) · [SDL_tray.h:310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L310)
@@ -3894,6 +4721,18 @@ AIntVariableName — имя глобального целочисленного 
   ui\sdl\RemoveTrayEntry(input_entry)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  са: SDL_InsertTrayEntryAt
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-75) · [unix/SDL_tray.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-462) · [windows/SDL_tray.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-438)
 
   Источник: [SDL_tray.h:269](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L269) · [SDL_tray.h:282](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L282)
@@ -3911,6 +4750,17 @@ AIntVariableName — имя глобального целочисленного 
   ```lm2
   ui\sdl\UpdateTrays()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вызывается автоматически event loop и необходимо только в том случае, если вы используете лотки, но не обрабатываете события SDL.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-28) · [unix/SDL_tray.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-235) · [windows/SDL_tray.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-221)
 
@@ -3940,6 +4790,23 @@ AIntVariableName — имя глобального целочисленного 
   ```lm2
   ui\sdl\CreateTray(input_icon input_tooltip)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Многие платформы советуют не использовать системный трей, если постоянство не является необходимой функцией. Избегайте ненужного создания значка на панели задач, поскольку пользователю может показаться, что он загромождает интерфейс.
+
+  Для использования значков в трее требуется видеоподсистема.
+
+  Вызывайте функцию только из главного потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTrayMenu
+  са: SDL_GetTrayMenu
+  са: SDL_DestroyTray
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-32) · [unix/SDL_tray.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-242) · [windows/SDL_tray.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-270)
 
@@ -3973,6 +4840,25 @@ AIntVariableName — имя глобального целочисленного 
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это следует вызывать не чаще одного раза для каждого значка в трее.
+
+  Эта function делает то же самое, что и SDL_CreateTraySubmenu(), за исключением того, что она принимает SDL_Tray вместо SDL_TrayEntry.
+
+  Меню не нужно уничтожать; он будет уничтожен вместе с лотком.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTray
+  са: SDL_GetTrayMenu
+  са: SDL_GetTrayMenuParentTray
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-46) · [unix/SDL_tray.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-359) · [windows/SDL_tray.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-370)
 
   Источник: [SDL_tray.h:153](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L153) · [SDL_tray.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L175)
@@ -3992,6 +4878,25 @@ AIntVariableName — имя глобального целочисленного 
   ```lm2
   ui\sdl\CreateTraySubmenu(input_entry)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Этот вызов следует вызывать не чаще одного раза для каждой записи в лотке.
+
+  Эта function делает то же самое, что и SDL_CreateTrayMenu, за исключением того, что она принимает SDL_TrayEntry вместо SDL_Tray.
+
+  Меню не нужно уничтожать; он будет уничтожен вместе с лотком.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_InsertTrayEntryAt
+  са: SDL_GetTraySubmenu
+  са: SDL_GetTrayMenuParentEntry
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-58) · [unix/SDL_tray.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-398) · [windows/SDL_tray.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-400)
 
@@ -4030,6 +4935,19 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   Владелец устанавливает `releasePending` после получения ресурса. Повторный проход с нулевым флагом пропустит вызов `DestroyTray`.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это также уничтожает все связанные меню и записи.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTray
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-139) · [unix/SDL_tray.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-730) · [windows/SDL_tray.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-722)
 
   Источник: [SDL_tray.h:455](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L455) · [SDL_tray.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L469)
@@ -4058,6 +4976,18 @@ Tray — значок системного tray; DestroyTray освобожда�
   ```lm2
   ui\sdl\GetTrayEntries(input_menu input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_RemoveTrayEntry
+  са: SDL_InsertTrayEntryAt
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-69) · [unix/SDL_tray.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-449) · [windows/SDL_tray.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-425)
 
@@ -4093,6 +5023,21 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запись должна быть создана с flag SDL_TRAYENTRY_CHECKBOX.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  са: SDL_InsertTrayEntryAt
+  са: SDL_SetTrayEntryChecked
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-99) · [unix/SDL_tray.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-633) · [windows/SDL_tray.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-628)
 
   Источник: [SDL_tray.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L372) · [SDL_tray.h:389](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L389)
@@ -4112,6 +5057,19 @@ Tray — значок системного tray; DestroyTray освобожда�
   ```lm2
   ui\sdl\GetTrayEntryEnabled(input_entry)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  са: SDL_InsertTrayEntryAt
+  са: SDL_SetTrayEntryEnabled
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-108) · [unix/SDL_tray.c:663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-663) · [windows/SDL_tray.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-652)
 
@@ -4133,6 +5091,21 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayEntryLabel(input_entry)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если возвращаемое значение — NULL, запись является разделителем.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  са: SDL_InsertTrayEntryAt
+  са: SDL_SetTrayEntryLabel
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-89) · [unix/SDL_tray.c:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-600) · [windows/SDL_tray.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-609)
 
   Источник: [SDL_tray.h:334](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L334) · [SDL_tray.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L351)
@@ -4152,6 +5125,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ```lm2
   ui\sdl\GetTrayEntryParent(input_entry)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_InsertTrayEntryAt
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-121) · [unix/SDL_tray.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-705) · [windows/SDL_tray.c:692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-692)
 
@@ -4173,6 +5157,24 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayMenu(input_tray)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вам следовало вызвать SDL_CreateTrayMenu() для object лотка. Эта function позволяет вам получить его снова позже.
+
+  Эта function делает то же самое, что и SDL_GetTraySubmenu(), за исключением того, что она принимает SDL_Tray вместо SDL_TrayEntry.
+
+  Меню не нужно уничтожать; он будет уничтожен вместе с лотком.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTray
+  са: SDL_CreateTrayMenu
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-52) · [unix/SDL_tray.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-388) · [windows/SDL_tray.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-390)
 
   Источник: [SDL_tray.h:201](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L201) · [SDL_tray.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L223)
@@ -4192,6 +5194,20 @@ Tray — значок системного tray; DestroyTray освобожда�
   ```lm2
   ui\sdl\GetTrayMenuParentEntry(input_menu)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Либо эта function, либо SDL_GetTrayMenuParentTray() вернет значение, отличное от NULL, для любого данного меню.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTraySubmenu
+  са: SDL_GetTrayMenuParentTray
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-127) · [unix/SDL_tray.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-715) · [windows/SDL_tray.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-702)
 
@@ -4213,6 +5229,20 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\GetTrayMenuParentTray(input_menu)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Либо эта function, либо SDL_GetTrayMenuParentEntry() вернет значение, отличное от NULL, для любого данного меню.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTrayMenu
+  са: SDL_GetTrayMenuParentEntry
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-133) · [unix/SDL_tray.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-720) · [windows/SDL_tray.c:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-712)
 
   Источник: [SDL_tray.h:506](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L506) · [SDL_tray.h:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L524)
@@ -4232,6 +5262,24 @@ Tray — значок системного tray; DestroyTray освобожда�
   ```lm2
   ui\sdl\GetTraySubmenu(input_entry)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Вам следовало вызвать SDL_CreateTraySubmenu() для object записи. Эта function позволяет вам получить его снова позже.
+
+  Эта function делает то же самое, что и SDL_GetTrayMenu(), за исключением того, что она принимает SDL_TrayEntry вместо SDL_Tray.
+
+  Меню не нужно уничтожать; он будет уничтожен вместе с лотком.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_InsertTrayEntryAt
+  са: SDL_CreateTraySubmenu
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-64) · [unix/SDL_tray.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-439) · [windows/SDL_tray.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-415)
 
@@ -4260,6 +5308,18 @@ Tray — значок системного tray; DestroyTray освобожда�
   ```lm2
   ui\sdl\SetTrayEntryCallback(input_entry input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  са: SDL_InsertTrayEntryAt
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-113) · [unix/SDL_tray.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-680) · [windows/SDL_tray.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-667)
 
@@ -4292,6 +5352,21 @@ Tray — значок системного tray; DestroyTray освобожда�
 
   При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запись должна быть создана с flag SDL_TRAYENTRY_CHECKBOX.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  са: SDL_InsertTrayEntryAt
+  са: SDL_GetTrayEntryChecked
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-95) · [unix/SDL_tray.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-618) · [windows/SDL_tray.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-619)
 
   Источник: [SDL_tray.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L353) · [SDL_tray.h:370](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L370)
@@ -4309,6 +5384,19 @@ Tray — значок системного tray; DestroyTray освобожда�
   ```lm2
   ui\sdl\SetTrayEntryEnabled(input_entry input_enabled)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  са: SDL_InsertTrayEntryAt
+  са: SDL_GetTrayEntryEnabled
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-104) · [unix/SDL_tray.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-650) · [windows/SDL_tray.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-643)
 
@@ -4328,6 +5416,21 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\SetTrayEntryLabel(input_entry input_label)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Запись не может меняться между разделителем и обычной записью; то есть невозможно установить метку, отличную от NULL, для записи, которая имеет метку NULL (разделители), или установить метку NULL для записи, которая имеет метку, отличную от NULL. Если это произойдет, function автоматически выдаст ошибку.
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetTrayEntries
+  са: SDL_InsertTrayEntryAt
+  са: SDL_GetTrayEntryLabel
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-85) · [unix/SDL_tray.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-587) · [windows/SDL_tray.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-581)
 
   Источник: [SDL_tray.h:312](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L312) · [SDL_tray.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L332)
@@ -4346,6 +5449,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ui\sdl\SetTrayIcon(input_tray input_icon)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTray
+
+  </details>
+
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-38) · [unix/SDL_tray.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-330) · [windows/SDL_tray.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-327)
 
   Источник: [SDL_tray.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L123) · [SDL_tray.h:136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_tray.h#L136)
@@ -4363,6 +5477,17 @@ Tray — значок системного tray; DestroyTray освобожда�
   ```lm2
   ui\sdl\SetTrayTooltip(input_tray input_tooltip)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function следует вызывать в thread, создавшем лоток.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreateTray
+
+  </details>
 
   **Реализация C — варианты исходников:** [dummy/SDL_tray.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fdummy%2FSDL_tray.c&lang=ru#line-42) · [unix/SDL_tray.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Funix%2FSDL_tray.c&lang=ru#line-354) · [windows/SDL_tray.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftray%2Fwindows%2FSDL_tray.c&lang=ru#line-353)
 

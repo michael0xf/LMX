@@ -43,6 +43,13 @@ Prepare the context, input tensors and storage before executing a network and re
   ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Flip
+
+  </details>
+
   **C implementation:** [flip.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fflip.c&lang=en#line-38)
 
   Source: [flip.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/flip.c#L37) · [functions.h:2714](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2714)
@@ -60,6 +67,13 @@ Prepare the context, input tensors and storage before executing a network and re
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Identity
+
+  </details>
 
   **C implementation:** [identity.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=en#line-35)
 
@@ -79,6 +93,13 @@ Prepare the context, input tensors and storage before executing a network and re
   ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MatrixDiag
+
+  </details>
+
   **C implementation:** [matrix_diag.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=en#line-36)
 
   Source: [matrix_diag.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/matrix_diag.c#L35) · [functions.h:2811](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2811)
@@ -97,6 +118,13 @@ Prepare the context, input tensors and storage before executing a network and re
   ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MatrixDiag
+
+  </details>
+
   **C implementation:** [matrix_diag_part.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=en#line-36)
 
   Source: [matrix_diag_part.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/matrix_diag_part.c#L35) · [functions.h:2824](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2824)
@@ -114,6 +142,13 @@ Prepare the context, input tensors and storage before executing a network and re
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Shift
+
+  </details>
 
   **C implementation:** [shift.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=en#line-45)
 
@@ -277,6 +312,13 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Slice
+
+  </details>
+
   **C implementation:** [slice.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fslice.c&lang=en#line-39)
 
   Source: [slice.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/slice.c#L38) · [functions.h:2571](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2571)
@@ -294,6 +336,13 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Concatenate
+
+  </details>
 
   **C implementation:** [concatenate.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=en#line-39)
 
@@ -313,6 +362,13 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Pad
+
+  </details>
+
   **C implementation:** [pad.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fpad.c&lang=en#line-40)
 
   Source: [pad.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/pad.c#L39) · [functions.h:2600](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2600)
@@ -330,6 +386,13 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Reshape
+
+  </details>
 
   **C implementation:** [reshape.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=en#line-38)
 
@@ -349,6 +412,13 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Split
+
+  </details>
+
   **C implementation:** [split.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=en#line-40)
 
   Source: [split.c:39](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/split.c#L39) · [functions.h:2531](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2531)
@@ -367,6 +437,13 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Stack
+
+  </details>
+
   **C implementation:** [stack.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=en#line-39)
 
   Source: [stack.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/array/stack.c#L38) · [functions.h:2550](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2550)
@@ -384,6 +461,13 @@ A shape specifies axis sizes. Permutation changes their order; reshape supplies 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Transpose
+
+  </details>
 
   **C implementation:** [transpose.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=en#line-41)
 
@@ -642,6 +726,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Abs
+
+  </details>
+
   **C implementation:** [abs.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fabs.c&lang=en#line-39)
 
   Source: [abs.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/abs.c#L38) · [functions.h:2215](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2215)
@@ -659,6 +750,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Add2
+
+  </details>
 
   **C implementation:** [add2.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=en#line-28)
 
@@ -678,6 +776,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  AddScalar
+
+  </details>
+
   **C implementation:** [add_scalar.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=en#line-29)
 
   Source: [add_scalar.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/add_scalar.c#L28) · [functions.h:1555](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1555)
@@ -695,6 +800,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Div2
+
+  </details>
 
   **C implementation:** [div2.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=en#line-28)
 
@@ -714,6 +826,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Exp
+
+  </details>
+
   **C implementation:** [exp.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=en#line-38)
 
   Source: [exp.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/exp.c#L37) · [functions.h:2228](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2228)
@@ -731,6 +850,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Log
+
+  </details>
 
   **C implementation:** [log.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=en#line-37)
 
@@ -750,6 +876,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Maximum2
+
+  </details>
+
   **C implementation:** [maximum2.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=en#line-26)
 
   Source: [maximum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/maximum2.c#L25) · [functions.h:1698](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1698)
@@ -767,6 +900,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MaximumScalar
+
+  </details>
 
   **C implementation:** [maximum_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=en#line-26)
 
@@ -786,6 +926,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Minimum2
+
+  </details>
+
   **C implementation:** [minimum2.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=en#line-26)
 
   Source: [minimum2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/minimum2.c#L25) · [functions.h:1685](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1685)
@@ -803,6 +950,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MinimumScalar
+
+  </details>
 
   **C implementation:** [minimum_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=en#line-26)
 
@@ -822,6 +976,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Mul2
+
+  </details>
+
   **C implementation:** [mul2.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=en#line-29)
 
   Source: [mul2.c:28](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/mul2.c#L28) · [functions.h:1484](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1484)
@@ -839,6 +1000,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MulScalar
+
+  </details>
 
   **C implementation:** [mul_scalar.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=en#line-28)
 
@@ -858,6 +1026,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Pow2
+
+  </details>
+
   **C implementation:** [pow2.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=en#line-26)
 
   Source: [pow2.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/pow2.c#L25) · [functions.h:1535](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1535)
@@ -875,6 +1050,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PowScalar
+
+  </details>
 
   **C implementation:** [pow_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=en#line-26)
 
@@ -894,6 +1076,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RDivScalar
+
+  </details>
+
   **C implementation:** [r_div_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=en#line-26)
 
   Source: [r_div_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/r_div_scalar.c#L25) · [functions.h:1633](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1633)
@@ -911,6 +1100,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RPowScalar
+
+  </details>
 
   **C implementation:** [r_pow_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=en#line-26)
 
@@ -930,6 +1126,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  RSubScalar
+
+  </details>
+
   **C implementation:** [r_sub_scalar.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=en#line-26)
 
   Source: [r_sub_scalar.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/arithmetic/r_sub_scalar.c#L25) · [functions.h:1614](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1614)
@@ -947,6 +1150,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Round
+
+  </details>
 
   **C implementation:** [round.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=en#line-37)
 
@@ -966,6 +1176,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sign
+
+  </details>
+
   **C implementation:** [sign.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=en#line-26)
 
   Source: [sign.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/logical/sign.c#L25) · [functions.h:1677](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1677)
@@ -983,6 +1200,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sub2
+
+  </details>
 
   **C implementation:** [sub2.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=en#line-29)
 
@@ -1739,6 +1963,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  BatchMatmul
+
+  </details>
+
   **C implementation:** [batch_matmul.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fbatch_matmul.c&lang=en#line-48)
 
   Source: [batch_matmul.c:47](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/math/batch_matmul.c#L47) · [functions.h:2279](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L2279)
@@ -1809,6 +2040,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  BatchNormalization
+
+  </details>
 
   **C implementation:** [batch_normalization.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fbatch_normalization.c&lang=en#line-38)
 
@@ -1881,6 +2119,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  MeanSubtraction
+
+  </details>
+
   **C implementation:** [mean_subtraction.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=en#line-28)
 
   Source: [mean_subtraction.c:27](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/normalization/mean_subtraction.c#L27) · [functions.h:1157](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L1157)
@@ -1910,6 +2155,14 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ctx->update_running_mean is omitted, since in inferring time,
+  we do not update running mean any more.
+
+  </details>
 
   **C implementation:** [mean_subtraction.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=en#line-62)
 
@@ -1951,6 +2204,13 @@ Element-wise operations match values by coordinates. Matrix multiplication sums 
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Sum
+
+  </details>
 
   **C implementation:** [sum.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Freduction%2Fsum.c&lang=en#line-37)
 
@@ -2029,6 +2289,17 @@ An activation transforms a neuron or layer output. During training, its derivati
   ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  @}
+
+  /////////////////////////////////////////////////////////////////////////////
+
+  BinarySigmoid
+
+  </details>
+
   **C implementation:** [binary_sigmoid.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=en#line-36)
 
   Source: [binary_sigmoid.c:35](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/quantization/binary_sigmoid.c#L35) · [functions.h:3922](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L3922)
@@ -2046,6 +2317,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  BinaryTanh
+
+  </details>
 
   **C implementation:** [binary_tanh.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=en#line-36)
 
@@ -2065,6 +2343,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  CReLU
+
+  </details>
+
   **C implementation:** [crelu.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=en#line-39)
 
   Source: [crelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/crelu.c#L38) · [functions.h:688](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L688)
@@ -2082,6 +2367,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  LeakyReLU
+
+  </details>
 
   **C implementation:** [leakyrelu.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=en#line-28)
 
@@ -2101,6 +2393,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  PRelu
+
+  </details>
+
   **C implementation:** [prelu.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=en#line-39)
 
   Source: [prelu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/prelu.c#L38) · [functions.h:727](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L727)
@@ -2118,6 +2417,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Relu
+
+  </details>
 
   **C implementation:** [relu.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Frelu.c&lang=en#line-41)
 
@@ -2137,6 +2443,17 @@ An activation transforms a neuron or layer output. During training, its derivati
   ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  @}
+
+  /////////////////////////////////////////////////////////////////////////////
+
+  Sigmoid
+
+  </details>
+
   **C implementation:** [sigmoid.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=en#line-38)
 
   Source: [sigmoid.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/sigmoid.c#L37) · [functions.h:515](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L515)
@@ -2154,6 +2471,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Tanh
+
+  </details>
 
   **C implementation:** [tanh.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=en#line-38)
 
@@ -2208,6 +2532,15 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  https://arxiv.org/pdf/1603.05201.pdf
+  Definition 2.1. CReLU activation, denoted by ρc : R →R2
+  ,* is defined as follows: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
+
+  </details>
 
   **C implementation:** [crelu.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=en#line-94)
 
@@ -2478,6 +2811,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  CELU
+
+  </details>
+
   **C implementation:** [celu.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=en#line-39)
 
   Source: [celu.c:38](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/celu.c#L38) · [functions.h:708](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L708)
@@ -2532,6 +2872,13 @@ An activation transforms a neuron or layer output. During training, its derivati
   ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Swish
+
+  </details>
+
   **C implementation:** [swish.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=en#line-38)
 
   Source: [swish.c:37](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/activation/swish.c#L37) · [functions.h:535](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L535)
@@ -2549,6 +2896,15 @@ An activation transforms a neuron or layer output. During training, its derivati
   ```lm2
   ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  https://arxiv.org/pdf/1603.05201.pdf
+  Definition 2.1. CReLU activation, denoted by ρc : R →R2
+  ,* is defined as follows: ∀x ∈ R, ρc(x) = ([x]+, [−x]+).
+
+  </details>
 
   **C implementation:** [celu.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=en#line-93)
 
@@ -2855,6 +3211,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Deconvolution
+
+  </details>
 
   **C implementation:** [deconvolution.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=en#line-52)
 
@@ -3312,6 +3675,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Affine
+
+  </details>
+
   **C implementation:** [affine.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=en#line-27)
 
   Source: [affine.c:26](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/neural_network/affine/affine.c#L26) · [functions.h:106](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L106)
@@ -3329,6 +3699,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  BinaryConnectAffine
+
+  </details>
 
   **C implementation:** [binary_connect_affine.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=en#line-26)
 
@@ -3348,6 +3725,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  BinaryWeightAffine
+
+  </details>
+
   **C implementation:** [binary_weight_affine.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=en#line-27)
 
   Source: [binary_weight_affine.c:25](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/src/functions/implements/quantization/binary_weight_affine.c#L25) · [functions.h:4013](https://github.com/sony/nnabla-c-runtime/blob/8ca090d0ca3e1bf36beec897bde83872ff8f438d/include/nnablart/functions.h#L4013)
@@ -3365,6 +3749,13 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Dropout
+
+  </details>
 
   **C implementation:** [dropout.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=en#line-34)
 
@@ -3607,6 +3998,34 @@ Convolution applies a learned kernel; pooling aggregates values within a window.
   ```lm2
   ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Callback selection rule.
+
+  skinparam monochrome true
+  start
+
+  if (impl <= NN_END_OF_SYSTEM_DEFINED_FUNCTION_IMPLEMENT) then (yes)
+  if (Found callback->type is same as func->type) then (yes)
+  :Call user defined allocator;
+  if (return value == RT_RET_FUNCTION_MATCH) then (yes)
+  stop
+  else (no)
+  :Call default allocator;
+  stop
+  endif
+  else (no)
+  :Call default allocator;
+  stop
+  endif
+  else (no)
+  :Call default allocator;
+  stop
+  endif
+
+  </details>
 
   **C implementation — source variants:** [compat/src/runtime/runtime.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-61) · [nnabla_c_runtime/src/runtime/runtime.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=en#line-104)
 

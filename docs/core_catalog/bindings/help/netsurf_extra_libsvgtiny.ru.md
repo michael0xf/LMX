@@ -39,6 +39,8 @@ ReadRectangle:
 <a id="method-capi_6cf4d2e35be6982c"></a>
 ## `svgtiny_create`
 
+Создайте новую structure svgtiny_diagram.
+
 ### Аргументы
 
 Без аргументов.
@@ -48,8 +50,6 @@ ReadRectangle:
 ```c
 struct svgtiny_diagram * svgtiny_create ( void )
 ```
-
-Создайте новую structure svgtiny_diagram.
 
 **Нативный результат:** `struct svgtiny_diagram *`.
 
@@ -81,6 +81,8 @@ int: hasAddress address != 0
 <a id="method-capi_352a1c0fb5fe6ac7"></a>
 ## `svgtiny_free`
 
+Освободите всю memory, используемую диаграммой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -90,8 +92,6 @@ int: hasAddress address != 0
 ```c
 void svgtiny_free ( struct svgtiny_diagram * svg )
 ```
-
-Освободите всю memory, используемую диаграммой.
 
 **Нативный результат:** `void`.
 
@@ -111,6 +111,8 @@ image\svg\libsvgtiny\svgtiny_free(input_svg)
 <a id="method-capi_58bd4a7e8160fa7a"></a>
 ## `svgtiny_parse`
 
+Разобрать блок memory на svgtiny_diagram.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -127,8 +129,6 @@ image\svg\libsvgtiny\svgtiny_free(input_svg)
 ```c
 svgtiny_code svgtiny_parse ( struct svgtiny_diagram * diagram , const char * buffer , size_t size , const char * url , int width , int height )
 ```
-
-Разобрать блок memory на svgtiny_diagram.
 
 **Нативный результат:** `svgtiny_code`.
 

@@ -65,6 +65,13 @@
   db\document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эту function можно вызвать, даже если сообщение RPC находится в состоянии iovecs.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1675)
 
   Источник: [mcd-rpc.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L156) · [mcd-rpc.h:160](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L160)
@@ -119,6 +126,13 @@
   db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_message_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает длину field как часть msgHeader.messageLength..
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1683)
 
   Источник: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L162) · [mcd-rpc.h:166](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L166)
@@ -136,6 +150,15 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. field msgHeader.opCode  можно задать более одного раза.
+
+  Возвращает длину field как часть msgHeader.messageLength..
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1707)
 
@@ -155,6 +178,13 @@
   db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает длину field как часть msgHeader.messageLength..
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1691)
 
   Источник: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L168) · [mcd-rpc.h:172](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L172)
@@ -172,6 +202,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_response_to)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает длину field как часть msgHeader.messageLength..
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1699)
 
@@ -209,6 +246,17 @@
   db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  действительные входные данные. Полезно для диагностики неисправностей.
+
+  Примечание. field object сообщения RPC автоматически преобразуются из прямого порядка байтов в собственный порядок байтов.
+
+  В случае успеха возвращает новый object сообщения RPC. Возвращает `NULL` в случае сбоя.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-808)
 
   Источник: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L84) · [mcd-rpc.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L96)
@@ -226,6 +274,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_data input_length input_data_end)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В случае успеха возвращает `true`. Возвращает `false` в случае сбоя.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-831)
 
@@ -299,6 +354,19 @@
   db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если не указано иное, поведение доступа к любому field сообщения RPC, когда object находится в состоянии iovecs, является неопределенным. Используйте `mcd_rpc_message_reset`, чтобы вернуть object в инициализированное состояние перед дальнейшим повторным использованием.
+
+  Расположение данных structure iovec соответствует определению `mongoc_iovec_t`, определенному в `<mongoc/mongoc-iovec.h>`.
+
+  длина: если не `NULL`, `*length` , устанавливается количество structure iovec в array.
+
+  В случае успеха возвращает array structure iovec. Возвращает `NULL` в случае сбоя.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1449)
 
   Источник: [mcd-rpc.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L106) · [mcd-rpc.h:124](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L124)
@@ -325,6 +393,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1744)
 
   Источник: [mcd-rpc.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L209) · [mcd-rpc.h:213](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L213)
@@ -342,6 +417,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1752)
 
@@ -361,6 +443,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1736)
 
   Источник: [mcd-rpc.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L203) · [mcd-rpc.h:207](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L207)
@@ -378,6 +467,15 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+  Эту function можно вызвать, даже если сообщение RPC находится в состоянии iovecs.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1719)
 
@@ -397,6 +495,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1728)
 
   Источник: [mcd-rpc.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L197) · [mcd-rpc.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L201)
@@ -414,6 +519,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rpc input_compressed_message input_compressed_message_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1787)
 
@@ -433,6 +545,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc input_compressor_id)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1778)
 
   Источник: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L233) · [mcd-rpc.h:237](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L237)
@@ -450,6 +569,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc input_original_opcode)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1760)
 
@@ -469,6 +595,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc input_uncompressed_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_COMPRESSED.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1769)
 
   Источник: [mcd-rpc.h:227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L227) · [mcd-rpc.h:231](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L231)
@@ -486,6 +619,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2420)
 
@@ -505,6 +645,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2428)
 
   Источник: [mcd-rpc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L691) · [mcd-rpc.h:695](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L695)
@@ -522,6 +669,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2451)
 
@@ -541,6 +695,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_selector)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_DELETE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2460)
 
   Источник: [mcd-rpc.h:709](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L709) · [mcd-rpc.h:713](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L713)
@@ -558,6 +719,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2362)
 
@@ -577,6 +745,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc input_number_to_return)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_GET_MORE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2393)
 
   Источник: [mcd-rpc.h:666](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L666) · [mcd-rpc.h:670](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L670)
@@ -594,6 +769,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2191)
 
@@ -613,6 +795,15 @@
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание: длина — это количество byte, а не количество документов.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2199)
 
   Источник: [mcd-rpc.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L536) · [mcd-rpc.h:542](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L542)
@@ -630,6 +821,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2175)
 
@@ -649,6 +847,15 @@
   db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_documents input_documents_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `documents_len` должен равняться длине array документов в byte.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2231)
 
   Источник: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L556) · [mcd-rpc.h:562](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L562)
@@ -666,6 +873,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_INSERT.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2207)
 
@@ -685,6 +899,15 @@
   db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает `NULL`, если field не установлено.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1972)
 
   Источник: [mcd-rpc.h:369](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L369) · [mcd-rpc.h:375](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L375)
@@ -702,6 +925,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1956)
 
@@ -733,6 +963,13 @@
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1964)
 
   Источник: [mcd-rpc.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L363) · [mcd-rpc.h:367](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L367)
@@ -750,6 +987,15 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+  Вид раздела по данному index должен быть равен 0.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1845)
 
@@ -769,6 +1015,15 @@
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rpc input_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+  Вид раздела по данному index должен быть равен 1.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1857)
 
   Источник: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L283) · [mcd-rpc.h:290](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L290)
@@ -786,6 +1041,17 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(input_rpc input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание: длина — это количество byte, а не количество документов.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+  Вид раздела по данному index должен быть равен 1.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1869)
 
@@ -805,6 +1071,15 @@
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+  Вид раздела по данному index должен быть равен 1.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1833)
 
   Источник: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L265) · [mcd-rpc.h:272](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L272)
@@ -822,6 +1097,14 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1801)
 
@@ -841,6 +1124,17 @@
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_index)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Если тип раздела — 0, возвращает длину одного object BSON.
+  Если тип раздела — 1, возвращает общую длину раздела.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1810)
 
   Источник: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L255) · [mcd-rpc.h:263](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L263)
@@ -858,6 +1152,17 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Длина раздела тела OP_MSG равна длине одного object BSON, поэтому не требуется отдельный установщик.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+  Вид раздела по данному index должен быть равен 0.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1919)
 
@@ -877,6 +1182,17 @@
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `document_sequence_length` должен равняться длине последовательности документа в byte.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+  Вид раздела по данному index должен быть равен 1.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1935)
 
   Источник: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L341) · [mcd-rpc.h:351](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L351)
@@ -894,6 +1210,15 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input_index input_identifier)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+  Вид раздела по данному index должен быть равен 1.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1902)
 
@@ -913,6 +1238,14 @@
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index input_kind)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1881)
 
   Источник: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L303) · [mcd-rpc.h:308](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L308)
@@ -930,6 +1263,17 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Длина раздела тела OP_MSG равна длине одного object BSON, поэтому не требуется отдельный установщик.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+  Данный index должен быть допустимым index в array разделов OP_MSG.
+  Вид раздела по данному index должен быть равен 1.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1891)
 
@@ -949,6 +1293,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1999)
 
   Источник: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L389) · [mcd-rpc.h:393](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L393)
@@ -966,6 +1317,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bits)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:1980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1980)
 
@@ -985,6 +1343,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_section_count)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_MSG.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-1989)
 
   Источник: [mcd-rpc.h:383](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L383) · [mcd-rpc.h:387](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L387)
@@ -1002,6 +1367,15 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращает `NULL`, если field OP_REPLY numberReturned  равно 0.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2042)
 
@@ -1021,6 +1395,15 @@
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание: длина — это количество byte, а не количество документов.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2050)
 
   Источник: [mcd-rpc.h:428](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L428) · [mcd-rpc.h:434](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L434)
@@ -1038,6 +1421,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2034)
 
@@ -1057,6 +1447,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2010)
 
   Источник: [mcd-rpc.h:396](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L396) · [mcd-rpc.h:400](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L400)
@@ -1074,6 +1471,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2026)
 
@@ -1093,6 +1497,15 @@
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_documents input_documents_len)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  `documents_len` должен равняться длине array документов в byte.
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2090)
 
   Источник: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L460) · [mcd-rpc.h:466](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L466)
@@ -1110,6 +1523,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_number_returned)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2082)
 
@@ -1129,6 +1549,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_response_flags)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2058)
 
   Источник: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L436) · [mcd-rpc.h:440](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L440)
@@ -1146,6 +1573,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_starting_from)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_REPLY.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2074)
 
@@ -1165,6 +1599,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2111)
 
   Источник: [mcd-rpc.h:475](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L475) · [mcd-rpc.h:479](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L479)
@@ -1182,6 +1623,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2119)
 
@@ -1201,6 +1649,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2127)
 
   Источник: [mcd-rpc.h:487](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L487) · [mcd-rpc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L491)
@@ -1218,6 +1673,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2150)
 
@@ -1237,6 +1699,13 @@
   db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_selector)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+  </details>
+
   **Реализация C:** [mcd-rpc.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2158)
 
   Источник: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L505) · [mcd-rpc.h:509](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L509)
@@ -1254,6 +1723,13 @@
   ```lm2
   db\document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  field msgHeader.opCode  должно быть равно MONGOC_OP_CODE_UPDATE.
+
+  </details>
 
   **Реализация C:** [mcd-rpc.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=ru#line-2166)
 
@@ -1656,6 +2132,13 @@
 
   **Форма вызова `mongoc_handshake_data_append`:** Не удалось разрешить извлечённое исходное объявление
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Все argument являются необязательными.
+
+  </details>
+
   **Реализация C:** [mongoc-handshake.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-handshake.c&lang=ru#line-892)
 
   Источник: [mongoc-handshake.c:882](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.c#L882) · [mongoc-handshake.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-handshake.h#L32)
@@ -1976,6 +2459,13 @@
   db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host input_timeout_msec input_events input_error)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Исполняет танец рукопожатия TLS.
+
+  </details>
+
   **Реализация C:** [mongoc-stream-tls.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=ru#line-61)
 
   Источник: [mongoc-stream-tls.c:55](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L55) · [mongoc-stream-tls.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L34)
@@ -2010,6 +2500,15 @@
   db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream input_host input_opt input_client)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Побочный эффект: можно установить для opt->allow_invalid_hostname значение true.
+
+  Возвращает новый stream в случае успеха. Возвращает `NULL` в случае сбоя.
+
+  </details>
+
   **Реализация C:** [mongoc-stream-tls.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=ru#line-141)
 
   Источник: [mongoc-stream-tls.c:130](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.c#L130) · [mongoc-stream-tls.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-stream-tls.h#L41)
@@ -2030,6 +2529,19 @@
   --------------------------------------------------------------------------
 
   **Форма вызова `mongoc_stream_tls_openssl_new`:** Не удалось разрешить извлечённое исходное объявление
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mongoc_stream_tls_openssl_new --
+
+  Создаёт новый mongoc_stream_tls_openssl_t для обмена с удалённым
+  server через TLS stream.
+
+  @base_stream должен быть stream, владение которым перейдёт
+  созданному tls stream. Он будет использоваться для raw I/O.
+
+  </details>
 
   **Реализация C:** [mongoc-stream-tls-openssl.c:832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls-openssl.c&lang=ru#line-832)
 

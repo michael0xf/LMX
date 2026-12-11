@@ -322,6 +322,15 @@ The following methods operate on the selected family’s state and data.
   net\mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function processes the property builder and updates the connect properties
+  in the MQTT context. It handles the conversion and validation of properties from
+  the property builder to the connect properties structure.
+
+  </details>
+
   **C implementation:** [core_mqtt_serializer.c:3012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3012)
 
   Source: [core_mqtt_serializer.h:2481](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2481) · [core_mqtt_serializer.h:2517](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2517)
@@ -922,6 +931,21 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: The API assumes that the passed topic name is valid to meet the
+  requirements of the MQTT 5.0 specification. Invalid topic names (for example,
+  containing wildcard characters) should not be passed to the function.
+  Also, the API checks validity of topic filter for wildcard characters ONLY if
+  the passed topic name and topic filter do not have an exact string match.
+
+  note: As MQTT 5.0 section 4.7.1 specifies, a topic level can be empty, and
+  the '#' wildcard also matches the parent level. For example, "sport/" matches
+  "sport/+" and "+/+", and "sport" matches "sport/#".
+
+  </details>
 
   **C implementation:** [core_mqtt.c:5222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5222)
 
@@ -1688,6 +1712,21 @@ The following methods operate on the selected family’s state and data.
   net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function advances the current index past the property at the current position
+  in the property buffer. It validates the property ID and ensures the property data
+  is within bounds, but does not extract or return the property value. This is useful
+  for iterating through properties when only specific properties need to be extracted.
+
+  warning: When iterating through properties with #MQTT_GetNextPropertyType, you MUST
+  call this function for any property you do not handle with a MQTTPropGet_* function.
+  Without this, the index will not advance past the unhandled property, resulting in
+  an infinite loop.
+
+  </details>
+
   **C implementation:** [core_mqtt_prop_deserializer.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-448)
 
   Source: [core_mqtt_serializer.h:2545](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2545) · [core_mqtt_serializer.h:2611](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2611)
@@ -2101,6 +2140,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
   net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function retrieves the property identifier byte at the specified index
+  and validates that it is a recognized MQTT v5 property type. The index is
+  not advanced by this function - use the appropriate MQTTPropGet_* function
+  to retrieve the property value and advance the index.
+
+  warning: When iterating through properties in a loop, every property returned
+  by this function MUST be consumed by either calling the corresponding
+  MQTTPropGet_* function or #MQTT_SkipNextProperty. Failing to do so will leave
+  the index unchanged, causing an infinite loop.
+
+  </details>
+
   **C implementation:** [core_mqtt_prop_deserializer.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-386)
 
   Source: [core_mqtt_serializer.h:2520](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2520) · [core_mqtt_serializer.h:2541](https://github.com/FreeRTOS/coreMQTT/blob/1d2a3eac563466663454ccabd15facb2ec29ebb8/source/include/core_mqtt_serializer.h#L2541)
@@ -2147,6 +2201,20 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function converts an MQTT packet type byte into a corresponding
+  string representation for debugging and logging purposes.
+
+  note: The returned string is statically allocated and should not be freed.
+  note: For PUBLISH packets, the function masks the lower 4 bits (flags) and
+  returns "PUBLISH" regardless of the QoS, DUP, or RETAIN flag values.
+
+  Example
+
+  </details>
 
   **C implementation:** [core_mqtt.c:5610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5610)
 

@@ -35,6 +35,8 @@ SameText:
 <a id="method-capi_be734616003b04fd"></a>
 ## `gumbo_destroy_output`
 
+Освободите memory, используемую для дерева разбора и ошибок синтаксического анализа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -45,8 +47,6 @@ SameText:
 ```c
 void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output )
 ```
-
-Освободите memory, используемую для дерева разбора и ошибок синтаксического анализа.
 
 **Нативный результат:** `void`.
 
@@ -81,6 +81,8 @@ document\markup\gumbo\gumbo_destroy_output(input_options input_output)
 <a id="method-capi_ae6679635bb5e163"></a>
 ## `gumbo_get_attribute`
 
+Учитывая вектор GumboAttributes, найдите тот, который имеет указанное имя, и верните его или NULL, если такого атрибута не существует. При этом используется совпадение без учета регистра, поскольку HTML не учитывает регистр.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -93,8 +95,6 @@ document\markup\gumbo\gumbo_destroy_output(input_options input_output)
 ```c
 GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * name )
 ```
-
-Учитывая вектор GumboAttributes, найдите тот, который имеет указанное имя, и верните его или NULL, если такого атрибута не существует. При этом используется совпадение без учета регистра, поскольку HTML не учитывает регистр.
 
 **Нативный результат:** `GumboAttribute *`.
 
@@ -114,6 +114,8 @@ document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 <a id="method-capi_dd70a688154d68a9"></a>
 ## `gumbo_normalize_svg_tagname`
 
+Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -126,8 +128,6 @@ document\markup\gumbo\gumbo_get_attribute(input_attrs input_name)
 const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 ```
 
-Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости. Возвращает тэг SVG с нормализацией регистра, если найдена замена, или NULL, если нормализация не требуется. return value — это статические данные, принадлежащие библиотеке.
-
 **Нативный результат:** `const char *`.
 
 **Форма вызова [`gumbo_normalize_svg_tagname`](../document.lm2#L68634):**
@@ -135,6 +135,15 @@ const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 ```lm2
 document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Исправляет регистр элементов SVG, которые не все написаны строчными буквами. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign Это не делается во время анализа, поскольку нет места для хранения измененного имени тега. tag_name — это перечисление (которое будет TAG_UNKNOWN для большинства тегов SVG без специальной обработки), а original_tag_name — pointer на исходный buffer. Вместо этого мы предоставляем эту вспомогательную function, которую клиенты могут использовать для переименования тегов SVG по мере необходимости.
+
+Возвращает тэг SVG с нормализацией регистра, если найдена замена, или NULL, если нормализация не требуется. return value — это статические данные, принадлежащие библиотеке.
+
+</details>
 
 **Реализация C:** [parser.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-1671)
 
@@ -145,6 +154,8 @@ document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 
 <a id="method-capi_0e1e4b31c44256f7"></a>
 ## `gumbo_normalized_tagname`
+
+Возвращает нормализованное имя тега (обычно в нижнем регистре, за исключением внешнего контента) для перечисления GumboTag. return value — это статические данные, принадлежащие библиотеке.
 
 ### Аргументы
 
@@ -157,8 +168,6 @@ document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 ```c
 const char * gumbo_normalized_tagname ( GumboTag tag )
 ```
-
-Возвращает нормализованное имя тега (обычно в нижнем регистре, за исключением внешнего контента) для перечисления GumboTag. return value — это статические данные, принадлежащие библиотеке.
 
 **Нативный результат:** `const char *`.
 
@@ -178,6 +187,8 @@ document\markup\gumbo\gumbo_normalized_tagname(input_tag)
 <a id="method-capi_c9ebbb232ddc24bc"></a>
 ## `gumbo_parse`
 
+Анализирует buffer текста UTF8 в дерево разбора GumboNode. buffer должен существовать по крайней мере столько же, сколько дерево синтаксического анализа, поскольку некоторые field (например, original_text) указывают непосредственно на исходный buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -190,10 +201,6 @@ document\markup\gumbo\gumbo_normalized_tagname(input_tag)
 GumboOutput * gumbo_parse ( const char * buffer )
 ```
 
-Анализирует buffer текста UTF8 в дерево разбора GumboNode. buffer должен существовать по крайней мере столько же, сколько дерево синтаксического анализа, поскольку некоторые field (например, original_text) указывают непосредственно на исходный buffer.
-
-Это не поддерживает buffer длиной более 4 гигабайт.
-
 **Нативный результат:** `GumboOutput *`.
 
 **Форма вызова [`gumbo_parse`](../document.lm2#L68510):**
@@ -201,6 +208,13 @@ GumboOutput * gumbo_parse ( const char * buffer )
 ```lm2
 document\markup\gumbo\gumbo_parse(input_buffer)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это не поддерживает buffer длиной более 4 гигабайт.
+
+</details>
 
 **Реализация C:** [parser.c:4066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4066)
 
@@ -211,6 +225,8 @@ document\markup\gumbo\gumbo_parse(input_buffer)
 
 <a id="method-capi_53d532c4109be566"></a>
 ## `gumbo_parse_with_options`
+
+Расширенная версия gumbo_parse, которая принимает явную structure параметров, buffer и длину.
 
 ### Аргументы
 
@@ -225,8 +241,6 @@ document\markup\gumbo\gumbo_parse(input_buffer)
 ```c
 GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const char * buffer , size_t buffer_length )
 ```
-
-Расширенная версия gumbo_parse, которая принимает явную structure параметров, buffer и длину.
 
 **Нативный результат:** `GumboOutput *`.
 
@@ -265,6 +279,8 @@ document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_
 <a id="method-capi_cafcbfab56552dae"></a>
 ## `gumbo_string_equals`
 
+Сравнивает два GumboStringPieces и возвращает true, если они равны, или false в противном случае.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -277,8 +293,6 @@ document\markup\gumbo\gumbo_parse_with_options(input_options input_buffer input_
 ```c
 bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )
 ```
-
-Сравнивает два GumboStringPieces и возвращает true, если они равны, или false в противном случае.
 
 **Нативный результат:** `bool`.
 
@@ -298,6 +312,8 @@ document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 <a id="method-capi_b28737df7f011191"></a>
 ## `gumbo_string_equals_ignore_case`
 
+Сравнивает два GumboStringPieces, игнорируя регистр, и возвращает true, если они равны, или false в противном случае.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -310,8 +326,6 @@ document\markup\gumbo\gumbo_string_equals(input_str1 input_str2)
 ```c
 bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )
 ```
-
-Сравнивает два GumboStringPieces, игнорируя регистр, и возвращает true, если они равны, или false в противном случае.
 
 **Нативный результат:** `bool`.
 
@@ -331,6 +345,8 @@ document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 <a id="method-capi_1e16ec3fea535930"></a>
 ## `gumbo_tag_enum`
 
+Преобразует string имени тега (которая может быть в верхнем или смешанном регистре) в перечисление тегов. Версия `tag` предполагает, что `tagname` будет завершаться NULL.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -342,8 +358,6 @@ document\markup\gumbo\gumbo_string_equals_ignore_case(input_str1 input_str2)
 ```c
 GumboTag gumbo_tag_enum ( const char * tagname )
 ```
-
-Преобразует string имени тега (которая может быть в верхнем или смешанном регистре) в перечисление тегов. Версия `tag` предполагает, что `tagname` будет завершаться NULL.
 
 **Нативный результат:** `GumboTag`.
 
@@ -378,6 +392,8 @@ ReadGumboTagEnum:
 <a id="method-capi_7888b70b8f37675f"></a>
 ## `gumbo_tag_from_original_text`
 
+Извлекает имя тега из field original_text элемента или token, удаляя символы </> и атрибуты и соответствующим образом корректируя переданный GumboStringPiece. Имя тега указано в исходном регистре и использует общий buffer с исходным текстом, чтобы упростить управление memory. Поведение не определено, если передается фрагмент string, который не представляет тег HTML (<tagname> или </tagname>). Если фрагмент string полностью пуст (pointer данных NULL), то эта function успешно завершится как недействующая.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -387,8 +403,6 @@ ReadGumboTagEnum:
 ```c
 void gumbo_tag_from_original_text ( GumboStringPiece * text )
 ```
-
-Извлекает имя тега из field original_text элемента или token, удаляя символы </> и атрибуты и соответствующим образом корректируя переданный GumboStringPiece. Имя тега указано в исходном регистре и использует общий buffer с исходным текстом, чтобы упростить управление memory. Поведение не определено, если передается фрагмент string, который не представляет тег HTML (<tagname> или </tagname>). Если фрагмент string полностью пуст (pointer данных NULL), то эта function успешно завершится как недействующая.
 
 **Нативный результат:** `void`.
 
@@ -439,6 +453,8 @@ document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 <a id="method-capi_2671948aec07e0bd"></a>
 ## `gumbo_vector_index_of`
 
+Возвращает первый index, по которому элемент появляется в этом векторе (проверка на равенство pointer), или -1, если он никогда не появляется.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -451,8 +467,6 @@ document\markup\gumbo\gumbo_tagn_enum(input_tagname input_length)
 ```c
 int gumbo_vector_index_of ( GumboVector * vector , const void * element )
 ```
-
-Возвращает первый index, по которому элемент появляется в этом векторе (проверка на равенство pointer), или -1, если он никогда не появляется.
 
 **Нативный результат:** `int`.
 

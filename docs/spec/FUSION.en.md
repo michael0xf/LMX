@@ -142,6 +142,6 @@ If the plan is unsupported, the translator/interpreter reports it. It cannot fal
 
 ## 7. Verification and performance scope
 
-The [host reference](tools/array_expression_reference.py) and [tests](tools/test_array_expression_reference.py) model the explicit minimum and its rejection paths. They use [depth transport](tools/operand_depth_reference.py). They do not prove production LMX parser, translator or native execution; that status remains **NOT_RUN** until checked with the project's tools.
+The [reference model](tools/array_expression_reference.py) and [checks](tools/test_array_expression_reference.py) illustrate the minimum Scalar/Map profile and its rejection cases. The [depth model](tools/operand_depth_reference.py) explains how traversal depth is passed.
 
 For an admitted `fuse(A * B + C)`, the structural guarantee is no intermediate product Array and one final result. It is not a benchmark, mandatory SIMD, zero RAM access or a universal speed promise. Scalar values with their own variable-sized storage retain that type's allocation semantics. Future executors must state working-memory budgets; a full intermediate Array does not become a small tile merely by being renamed.

@@ -32,6 +32,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_857e86208a906625"></a>
 ## `re_compile`
 
+Compile regex string pattern to a regex_t-array.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -43,8 +45,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 re_t re_compile ( const char * pattern )
 ```
-
-Compile regex string pattern to a regex_t-array.
 
 **Native result:** `re_t`.
 
@@ -64,6 +64,8 @@ Source: [re.h:49](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 <a id="method-capi_25f09bf8f4ed9160"></a>
 ## `re_match`
 
+Find matches of the txt pattern inside text (will compile automatically first).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -78,10 +80,6 @@ Source: [re.h:49](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 int re_match ( const char * pattern , const char * text , int * matchlength )
 ```
 
-Find matches of the txt pattern inside text (will compile automatically first).
-
-Public functions:
-
 **Native result:** `int`.
 
 **Call shape [`re_match`](../text.lm2#L9589):**
@@ -89,6 +87,13 @@ Public functions:
 ```lm2
 text\tiny_regex_c\re_match(input_pattern input_text input_matchlength)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Public functions:
+
+</details>
 
 **C implementation:** [re.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftiny_regex_c%2Fre.c&lang=en#line-73)
 
@@ -99,6 +104,8 @@ Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 
 <a id="method-capi_c96d28a23380a292"></a>
 ## `re_matchp`
+
+Find matches of the compiled pattern inside text.
 
 ### Arguments
 
@@ -113,8 +120,6 @@ Source: [re.c:72](https://github.com/kokke/tiny-regex-c/blob/f2632c6d9ed25272987
 ```c
 int re_matchp ( re_t pattern , const char * text , int * matchlength )
 ```
-
-Find matches of the compiled pattern inside text.
 
 **Native result:** `int`.
 

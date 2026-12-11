@@ -49,6 +49,13 @@
   crypto\monocypher\crypto_chacha20_djb(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
+
+  </details>
+
   **Реализация C:** [monocypher.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-220)
 
   Источник: [monocypher.c:220](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.c#L220) · [monocypher.h:256](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L256)
@@ -68,6 +75,13 @@
   ```lm2
   crypto\monocypher\crypto_chacha20_h(input_out input_key input_in)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это специализированная конструкция, а не хеш общего назначения. См. [официальный раздел использования HChaCha20](https://monocypher.org/manual/chacha20), чтобы узнать об использовании по назначению.
+
+  </details>
 
   **Реализация C:** [monocypher.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-205)
 
@@ -89,6 +103,13 @@
   crypto\monocypher\crypto_chacha20_ietf(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
+
+  </details>
+
   **Реализация C:** [monocypher.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-279)
 
   Источник: [monocypher.c:279](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.c#L279) · [monocypher.h:262](https://github.com/LoupVaillant/Monocypher/blob/ab2b16dd619ad5f6979a4fbe69cfa324a6fcc35f/src/monocypher.h#L262)
@@ -108,6 +129,13 @@
   ```lm2
   crypto\monocypher\crypto_chacha20_x(input_cipher_text input_plain_text input_text_size input_key input_nonce input_ctr)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сохраненный заголовок идентифицирует это как шифрование без аутентификации. В [официальном руководстве ChaCha20] (https://monocypher.org/manual/chacha20) объясняется выбор nonce, постепенное использование и аутентификация. Собственные buffer должны оставаться действительными для вызова.
+
+  </details>
 
   **Реализация C:** [monocypher.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-288)
 
@@ -563,6 +591,17 @@
   crypto\mbedtls\mbedtls_chacha20_crypt(input_key input_nonce input_counter input_size input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поскольку ChaCha20 является потоковым шифром, для шифрования и дешифрования данных используется одна и та же операция.
+
+  предупреждение: никогда не следует использовать одну и ту же пару (ключ, одноразовый номер) более одного раза. Это void даст какие-либо гарантии конфиденциальности для сообщений, зашифрованных с помощью одного и того же nonce и ключа.
+
+  Примечание. pointer `input` и `output` должны быть либо равными, либо указывать на неперекрывающиеся buffer.
+
+  </details>
+
   **Реализация C:** [chacha20.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-311)
 
   Источник: [chacha20.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L157) · [chacha20.h:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L188)
@@ -581,6 +620,13 @@
   crypto\mbedtls\mbedtls_chacha20_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, он должен указывать на инициализированный context.
+
+  </details>
+
   **Реализация C:** [chacha20.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-158)
 
   Источник: [chacha20.h:67](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L67) · [chacha20.h:76](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L76)
@@ -598,6 +644,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это должен быть первый API, вызываемый перед использованием context.
+
+  Обычно за ним следуют вызовы mbedtls_chacha20_setkey() и mbedtls_chacha20_starts(), затем один или несколько вызовов `mbedtls_chacha20_update`() и, наконец, mbedtls_chacha20_free().
+
+  </details>
 
   **Реализация C:** [chacha20.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-149)
 
@@ -641,6 +696,15 @@
   crypto\mbedtls\mbedtls_chacha20_setkey(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  mbedtls_chacha20_starts(), чтобы установить одноразовый номер перед началом шифрования/дешифрования данных с помощью mbedtls_chacha_update().
+
+  Примечание. После использования этой function необходимо также вызвать
+
+  </details>
+
   **Реализация C:** [chacha20.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-165)
 
   Источник: [chacha20.h:78](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L78) · [chacha20.h:94](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/chacha20.h#L94)
@@ -661,6 +725,16 @@
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_starts(input_ctx input_nonce input_counter)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. context ChaCha20 можно повторно использовать с тем же ключом, вызвав эту function для изменения nonce.
+
+  предупреждение: вы никогда не должны использовать один и тот же nonce дважды с одним и тем же ключом.
+  Это void даст какие-либо гарантии конфиденциальности для сообщений, зашифрованных с помощью одного и того же nonce и ключа.
+
+  </details>
 
   **Реализация C:** [chacha20.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-187)
 
@@ -683,6 +757,20 @@
   ```lm2
   crypto\mbedtls\mbedtls_chacha20_update(input_ctx input_size input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Поскольку ChaCha20 является потоковым шифром, для шифрования и дешифрования данных используется одна и та же операция.
+
+  mbedtls_chacha20_starts() необходимо вызвать хотя бы один раз, чтобы настроить context, прежде чем эту function можно будет вызвать.
+
+  Примечание. pointer `input` и `output` должны быть либо равными, либо указывать на неперекрывающиеся buffer.
+
+  примечание: `mbedtls_chacha20_setkey`() и
+  Примечание. Эту function можно вызывать несколько раз подряд, чтобы по частям зашифровать расшифрованные данные с помощью одного и того же ключа и одноразового номера.
+
+  </details>
 
   **Реализация C:** [chacha20.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchacha20.c&lang=ru#line-252)
 
@@ -2024,6 +2112,22 @@
   crypto\mbedtls\mbedtls_aes_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он выполняет операцию, определенную в parameter `mode` (шифрование/дешифрование), над buffer входных данных, определенным в parameter `input`.
+
+  Его можно вызывать столько раз, сколько необходимо, пока не будут обработаны все входные данные. mbedtls_aes_init(), и mbedtls_aes_setkey_enc() или mbedtls_aes_setkey_dec() должны быть вызваны перед первым вызовом этого API с тем же context.
+
+  AES-CBC буферное шифрование/дешифрование
+
+  Примечание. Эта function работает с полными блоками, то есть размер входных данных должен быть кратен размеру блока AES, равному `16` byte.
+
+  Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
+  Если вам нужно сохранить содержимое IV, вам следует либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  </details>
+
   **Реализация C:** [aes.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1072)
 
   Источник: [aes.c:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1069) · [aes.h:253](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L253)
@@ -2043,6 +2147,20 @@
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он выполняет операцию, определенную в parameter `mode` (шифрование или дешифрование), в buffer входных данных, определенном в parameter `input`.
+
+  Для CFB необходимо настроить context с помощью mbedtls_aes_setkey_enc() независимо от того, выполняете ли вы операцию шифрования или дешифрования, то есть независимо от parameter `mode`. Это связано с тем, что режим CFB использует одно и то же расписание ключей для шифрования и дешифрования.
+
+  AES-CFB128 буферное шифрование/дешифрование
+
+  Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
+  Если вам необходимо сохранить содержимое IV, вам необходимо либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  </details>
 
   **Реализация C:** [aes.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1292)
 
@@ -2064,6 +2182,20 @@
   crypto\mbedtls\mbedtls_aes_crypt_cfb8(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он выполняет операцию, определенную в parameter `mode` (шифрование/дешифрование), над buffer входных данных, определенным в parameter `input`.
+
+  Из-за особенностей CFB вы должны использовать одно и то же расписание ключей как для операций шифрования, так и для дешифрования. Таким образом, вы должны использовать context, инициализированный с помощью mbedtls_aes_setkey_enc(), как для #MBEDTLS_AES_ENCRYPT, так и для #MBEDTLS_AES_DECRYPT.
+
+  AES-CFB8 буферного шифрования/дешифрования.
+
+  Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
+  Если вам нужно сохранить содержимое IV, вам следует либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  </details>
+
   **Реализация C:** [aes.c:1354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1354)
 
   Источник: [aes.c:1351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1351) · [aes.h:397](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L397)
@@ -2083,6 +2215,37 @@
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Из-за особенностей CTR вы должны использовать одно и то же расписание ключей как для операций шифрования, так и для дешифрования. Таким образом, вы должны использовать context, инициализированный с помощью mbedtls_aes_setkey_enc(), как для #MBEDTLS_AES_ENCRYPT, так и для #MBEDTLS_AES_DECRYPT.
+
+  AES-CTR шифрования/дешифрования buffer.
+
+  предупреждение: никогда нельзя повторно использовать значение nonce с одним и тем же ключом. Это приведет к шифрованию void для двух сообщений, зашифрованных с помощью одного и того же nonce и ключа.
+
+  Существует две распространенные стратегии управления одноразовыми номерами с помощью CTR:
+
+  1. . Вы можете обрабатывать все как одно сообщение, обрабатываемое последовательными вызовами этой function. В этом случае вы хотите установить для `nonce_counter` и `nc_off` значение 0 для первого вызова, а затем сохранить значения `nonce_counter`, `nc_off`  и \p stream_block при вызовах этой function, поскольку они будут обновляться этой function.
+
+  Используя эту стратегию, вы не должны шифровать более 2**128
+   блоков данных одним и тем же ключом.
+
+  2. Вы можете зашифровать отдельные сообщения, разделив buffer \p nonce_counter на две области: первая используется для одноразового номера каждого сообщения и обрабатывается вами, а вторая обновляется этой function внутри.
+
+  Например, вы можете зарезервировать первые byte 12 для одноразового номера каждого сообщения, а последние byte 4 для внутреннего использования. В этом случае, прежде чем вызывать эту function для нового сообщения, вам необходимо установить для первых byte 12 `nonce_counter` выбранное вами значение nonce, для последнего 4 — 0, а для `nc_off` — 0 (что приведет к \p stream_block игнорировать). Таким образом, вы можете зашифровать не более 2**96 -сообщений, содержащих до 2**32 -блоков, каждый с одним и тем же ключом.
+
+  Одноразовый номер сообщения (или информация, достаточная для его восстановления) должен передаваться вместе с зашифрованным текстом и должен быть уникальным.
+  Рекомендуемый способ обеспечить уникальность — использовать счетчик сообщений. Альтернативой является генерация случайных одноразовых номеров, но это ограничивает количество сообщений, которые можно надежно зашифровать:
+  например, при использовании случайных одноразовых номеров 96 не следует шифровать более 2**32  сообщений одним и тем же ключом.
+
+  Обратите внимание, что для обеих стратегий размеры измеряются в блоках и
+  что блок AES представляет собой 16 byte.
+
+  предупреждение: по возвращении `stream_block` содержит конфиденциальные данные. Его содержимое не должно быть записано в небезопасное storage и должно быть безопасно удалено, как только оно больше не понадобится.
+
+  </details>
 
   **Реализация C:** [aes.c:1437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1437)
 
@@ -2104,6 +2267,17 @@
   crypto\mbedtls\mbedtls_aes_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он выполняет операцию, определенную в parameter `mode` (шифрование или дешифрование), в buffer входных данных, определенном в parameter `input`.
+
+  mbedtls_aes_init(), и mbedtls_aes_setkey_enc() или mbedtls_aes_setkey_dec() должны быть вызваны перед первым вызовом этого API с тем же context.
+
+  AES-ECB блочное шифрование/дешифрование
+
+  </details>
+
   **Реализация C:** [aes.c:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1024)
 
   Источник: [aes.c:1021](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1021) · [aes.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L223)
@@ -2123,6 +2297,25 @@
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_ofb(input_ctx input_length input_iv_off input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для OFB вы должны настроить context с помощью mbedtls_aes_setkey_enc(), независимо от того, выполняете ли вы операцию шифрования или дешифрования. Это связано с тем, что режим OFB использует одно и то же расписание ключей для шифрования и дешифрования.
+
+  Операция OFB идентична для шифрования и дешифрования, поэтому указывать режим работы не требуется.
+
+  AES-OFB (Output Feedback Mode) шифрование/дешифрование buffer
+
+  Примечание. При выходе содержимое iv, вектора инициализации, обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming" путем инициализации iv_off до 0 перед первым вызовом и сохранения его значения между вызовами.
+
+  Для использования без потоковой передачи iv должен инициализироваться при каждом вызове с уникальным значением, а для iv_off при каждом вызове должно быть установлено значение 0.
+
+  Если вам необходимо сохранить содержимое вектора инициализации, вы должны либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  предупреждение: для режима OFB вектор инициализации должен быть уникальным для каждой операции шифрования. Повторное использование вектора инициализации поставит под угрозу безопасность.
+
+  </details>
 
   **Реализация C:** [aes.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1398)
 
@@ -2144,6 +2337,20 @@
   ```lm2
   crypto\mbedtls\mbedtls_aes_crypt_xts(input_ctx input_mode input_length input_data_unit input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  AES-XTS Шифрование или расшифровка блоков в зависимости от их местоположения, определенного номером блока данных. Номер блока данных должен быть указан с помощью `data_unit.`
+
+  NIST SP 800-38E. Максимальный размер блока данных ограничивается блоками 2^20
+  AES . Если блок данных больше этого, эта function возвращает #MBEDTLS_ERR_AES_INVALID_INPUT_LENGTH.
+
+  AES-XTS buffer шифрование/дешифрование.
+
+  Использование MBEDTLS_OPTIMIZE_FOR_PERFORMANCE здесь и для mbedtls_gf128mul_x_ble() — это трехкратное улучшение производительности для gcc -Os, если у нас есть аппаратная поддержка AES.
+
+  </details>
 
   **Реализация C:** [aes.c:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1189)
 
@@ -2181,6 +2388,13 @@
   crypto\mbedtls\mbedtls_aes_init(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это должен быть первый API, вызываемый перед использованием context.
+
+  </details>
+
   **Реализация C:** [aes.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-492)
 
   Источник: [aes.h:99](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L99) · [aes.h:107](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L107)
@@ -2215,6 +2429,13 @@
 
   Нулевой код даёт `passed = 1`. Сам код остаётся в `status` для диагностики.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  План осмотра
+
+  </details>
+
   **Реализация C:** [aes.c:1817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-1817)
 
   Источник: [aes.c:1814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L1814) · [aes.h:616](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L616)
@@ -2236,6 +2457,13 @@
   crypto\mbedtls\mbedtls_aes_setkey_dec(input_ctx input_key input_keybits)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Расписание ключей AES (расшифровка)
+
+  </details>
+
   **Реализация C:** [aes.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-687)
 
   Источник: [aes.c:683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L683) · [aes.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L159)
@@ -2256,6 +2484,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_aes_setkey_enc(input_ctx input_key input_keybits)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Расписание ключей AES (шифрование)
+
+  </details>
 
   **Реализация C:** [aes.c:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-576)
 
@@ -2292,6 +2527,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_aes_xts_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это должен быть первый API, вызываемый перед использованием context.
+
+  </details>
 
   **Реализация C:** [aes.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-507)
 
@@ -2355,6 +2597,13 @@
   crypto\mbedtls\mbedtls_internal_aes_decrypt(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  AES-ECB расшифровка блока
+
+  </details>
+
   **Реализация C:** [aes.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-945)
 
   Источник: [aes.c:941](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aes.c#L941) · [aes.h:598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aes.h#L598)
@@ -2374,6 +2623,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_internal_aes_encrypt(input_ctx input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  AES-ECB блочное шифрование
+
+  </details>
 
   **Реализация C:** [aes.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faes.c&lang=ru#line-883)
 
@@ -2425,6 +2681,22 @@
   crypto\mbedtls\mbedtls_aria_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он выполняет операцию, определенную в parameter `mode` (шифрование/дешифрование), над buffer входных данных, определенным в parameter `input`.
+
+  Его можно вызывать столько раз, сколько необходимо, пока не будут обработаны все входные данные. mbedtls_aria_init(), и mbedtls_aria_setkey_enc() или mbedtls_aria_setkey_dec() должны быть вызваны перед первым вызовом этого API с тем же context.
+
+  ARIA-CBC буферное шифрование/дешифрование
+
+  Примечание. Эта function работает с выровненными блоками, то есть входной размер должен быть кратен размеру блока ARIA, равному 16 byte.
+
+  Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
+  Если вам нужно сохранить содержимое IV, вам следует либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  </details>
+
   **Реализация C:** [aria.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-512)
 
   Источник: [aria.c:509](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L509) · [aria.h:147](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L147)
@@ -2445,6 +2717,20 @@
   ```lm2
   crypto\mbedtls\mbedtls_aria_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он выполняет операцию, определенную в parameter `mode` (шифрование или дешифрование), в buffer входных данных, определенном в parameter `input`.
+
+  Для CFB необходимо настроить context с помощью mbedtls_aria_setkey_enc() независимо от того, выполняете ли вы операцию шифрования или дешифрования, то есть независимо от parameter `mode`. Это связано с тем, что режим CFB использует одно и то же расписание ключей для шифрования и дешифрования.
+
+  ARIA-CFB128 буферное шифрование/дешифрование
+
+  Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
+  Если вам необходимо сохранить содержимое IV, вам необходимо либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  </details>
 
   **Реализация C:** [aria.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-563)
 
@@ -2467,6 +2753,37 @@
   crypto\mbedtls\mbedtls_aria_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Из-за особенностей CTR вы должны использовать одно и то же расписание ключей как для операций шифрования, так и для дешифрования. Таким образом, вы должны использовать context, инициализированный с помощью mbedtls_aria_setkey_enc(), как для #MBEDTLS_ARIA_ENCRYPT, так и для #MBEDTLS_ARIA_DECRYPT.
+
+  ARIA-CTR шифрования/дешифрования buffer.
+
+  предупреждение: никогда нельзя повторно использовать значение nonce с одним и тем же ключом. Это приведет к шифрованию void для двух сообщений, зашифрованных с помощью одного и того же nonce и ключа.
+
+  Существует две распространенные стратегии управления одноразовыми номерами с помощью CTR:
+
+  1. . Вы можете обрабатывать все как одно сообщение, обрабатываемое последовательными вызовами этой function. В этом случае вы хотите установить для `nonce_counter` и `nc_off` значение 0 для первого вызова, а затем сохранить значения `nonce_counter`, `nc_off`  и \p stream_block при вызовах этой function, поскольку они будут обновляться этой function.
+
+  Используя эту стратегию, вы не должны шифровать более 2**128
+   блоков данных одним и тем же ключом.
+
+  2. Вы можете зашифровать отдельные сообщения, разделив buffer \p nonce_counter на две области: первая используется для одноразового номера каждого сообщения и обрабатывается вами, а вторая обновляется этой function внутри.
+
+  Например, вы можете зарезервировать первые byte 12 для одноразового номера каждого сообщения, а последние byte 4 для внутреннего использования. В этом случае, прежде чем вызывать эту function для нового сообщения, вам необходимо установить для первых byte 12 `nonce_counter` выбранное вами значение nonce, для последнего 4 — 0, а для `nc_off` — 0 (что приведет к \p stream_block игнорировать). Таким образом, вы можете зашифровать не более 2**96 -сообщений, содержащих до 2**32 -блоков, каждый с одним и тем же ключом.
+
+  Одноразовый номер сообщения (или информация, достаточная для его восстановления) должен передаваться вместе с зашифрованным текстом и должен быть уникальным.
+  Рекомендуемый способ обеспечить уникальность — использовать счетчик сообщений. Альтернативой является генерация случайных одноразовых номеров, но это ограничивает количество сообщений, которые можно надежно зашифровать:
+  например, при использовании случайных одноразовых номеров 96 не следует шифровать более 2**32  сообщений одним и тем же ключом.
+
+  Обратите внимание, что для обеих стратегий размеры измеряются в блоках и
+  что блок ARIA представляет собой 16 byte.
+
+  предупреждение: по возвращении `stream_block` содержит конфиденциальные данные. Его содержимое не должно быть записано в небезопасное storage и должно быть безопасно удалено, как только оно больше не понадобится.
+
+  </details>
+
   **Реализация C:** [aria.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-620)
 
   Источник: [aria.c:617](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L617) · [aria.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L248)
@@ -2488,6 +2805,17 @@
   crypto\mbedtls\mbedtls_aria_crypt_ecb(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Он выполняет шифрование или дешифрование (в зависимости от того, был ли установлен ключ для шифрования при дешифровании) в buffer входных данных, определенном в parameter `input`.
+
+  mbedtls_aria_init(), и mbedtls_aria_setkey_enc() или mbedtls_aria_setkey_dec() должны быть вызваны перед первым вызовом этого API с тем же context.
+
+  Зашифровать блок
+
+  </details>
+
   **Реализация C:** [aria.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-441)
 
   Источник: [aria.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L438) · [aria.h:122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L122)
@@ -2506,6 +2834,13 @@
   crypto\mbedtls\mbedtls_aria_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Очистить context
+
+  </details>
+
   **Реализация C:** [aria.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-499)
 
   Источник: [aria.c:498](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L498) · [aria.h:73](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L73)
@@ -2523,6 +2858,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_aria_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это должен быть первый API, вызываемый перед использованием context.
+
+  Инициализировать context
+
+  </details>
 
   **Реализация C:** [aria.c:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-493)
 
@@ -2543,6 +2887,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_aria_self_test(input_verbose)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  План осмотра
+
+  </details>
 
   **Реализация C:** [aria.c:811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-811)
 
@@ -2565,6 +2916,13 @@
   crypto\mbedtls\mbedtls_aria_setkey_dec(input_ctx input_key input_keybits)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить ключ дешифрования
+
+  </details>
+
   **Реализация C:** [aria.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-409)
 
   Источник: [aria.c:405](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/aria.c#L405) · [aria.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/aria.h#L102)
@@ -2585,6 +2943,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_aria_setkey_enc(input_ctx input_key input_keybits)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установить cryptographic key
+
+  </details>
 
   **Реализация C:** [aria.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Faria.c&lang=ru#line-347)
 
@@ -2673,6 +3038,16 @@
   crypto\mbedtls\mbedtls_camellia_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Camellia-CBC буферное шифрование/дешифрование
+
+  Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
+  С другой стороны, если вам необходимо сохранить содержимое IV, вам следует либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  </details>
+
   **Реализация C:** [camellia.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-519)
 
   Источник: [camellia.c:516](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/camellia.c#L516) · [camellia.h:123](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L123)
@@ -2693,6 +3068,18 @@
   ```lm2
   crypto\mbedtls\mbedtls_camellia_crypt_cfb128(input_ctx input_mode input_length input_iv_off input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Camellia-CFB128 буферное шифрование/дешифрование
+
+  Примечание. Из-за особенностей режима CFB вам следует использовать один и тот же ключ как для шифрования, так и для дешифрования. В частности, вызовам этой function должно предшествовать расписание ключей через mbedtls_camellia_setkey_enc() независимо от того, является ли `mode` #MBEDTLS_CAMELLIA_ENCRYPT или #MBEDTLS_CAMELLIA_DECRYPT.
+
+  Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
+  С другой стороны, если вам необходимо сохранить содержимое IV, вам следует либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  </details>
 
   **Реализация C:** [camellia.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-569)
 
@@ -2715,6 +3102,37 @@
   crypto\mbedtls\mbedtls_camellia_crypt_ctr(input_ctx input_length input_nc_off input_nonce_counter input_stream_block input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  *Примечание Из-за особенностей режима CTR вам следует использовать один и тот же ключ как для шифрования, так и для дешифрования. В частности, вызовам этой function должно предшествовать ключевое расписание через mbedtls_camellia_setkey_enc() независимо от того, является ли режим #MBEDTLS_CAMELLIA_ENCRYPT или #MBEDTLS_CAMELLIA_DECRYPT.
+
+  Camellia-CTR буферное шифрование/дешифрование
+
+  предупреждение: никогда нельзя повторно использовать значение nonce с одним и тем же ключом. Это приведет к шифрованию void для двух сообщений, зашифрованных с помощью одного и того же nonce и ключа.
+
+  Существует две распространенные стратегии управления одноразовыми номерами с помощью CTR:
+
+  1. . Вы можете обрабатывать все как одно сообщение, обрабатываемое последовательными вызовами этой function. В этом случае вы хотите установить для `nonce_counter` и `nc_off` значение 0 для первого вызова, а затем сохранить значения `nonce_counter`, `nc_off`  и \p stream_block при вызовах этой function, поскольку они будут обновляться этой function.
+
+  Используя эту стратегию, вы не должны шифровать более 2**128
+   блоков данных одним и тем же ключом.
+
+  2. Вы можете зашифровать отдельные сообщения, разделив buffer \p nonce_counter на две области: первая используется для одноразового номера каждого сообщения и обрабатывается вами, а вторая обновляется этой function внутри.
+
+  Например, вы можете зарезервировать первые byte `12` для одноразового номера каждого сообщения, а последние byte `4` для внутреннего использования.
+  В этом случае перед вызовом этой function для нового сообщения вам необходимо установить для первых `12` byte `nonce_counter` выбранное вами значение nonce, для последних четырех - `0`, а для `nc_off` - `0` (что приведет к игнорированию `stream_block`). Таким образом, вы можете зашифровать максимум сообщений `2**96`, содержащих до блоков `2**32`, каждое с одним и тем же ключом.
+
+  Nonce для каждого сообщения (или информация, достаточная для его восстановления) должен передаваться вместе с зашифрованным текстом и должен быть уникальным. Рекомендуемый способ обеспечить уникальность — использовать счетчик сообщений. Альтернативой является генерация случайных одноразовых номеров, но это ограничивает количество сообщений, которые могут быть безопасно переданы.
+  зашифровано: например, с помощью случайных одноразовых номеров 96-bit не следует шифровать более 2**32  сообщений одним и тем же ключом.
+
+  Обратите внимание, что для обеих стратегий размеры измеряются в блоках и
+  что блок CAMELLIA представляет собой `16` byte.
+
+  предупреждение: по возвращении `stream_block` содержит конфиденциальные данные. Его содержимое не должно быть записано в небезопасное storage и должно быть безопасно удалено, как только оно больше не понадобится.
+
+  </details>
+
   **Реализация C:** [camellia.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-622)
 
   Источник: [camellia.c:619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/camellia.c#L619) · [camellia.h:207](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L207)
@@ -2736,6 +3154,13 @@
   crypto\mbedtls\mbedtls_camellia_crypt_ecb(input_ctx input_mode input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Camellia-ECB блочное шифрование/дешифрование
+
+  </details>
+
   **Реализация C:** [camellia.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-453)
 
   Источник: [camellia.c:450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/camellia.c#L450) · [camellia.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L102)
@@ -2753,6 +3178,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_camellia_free(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL, его необходимо инициализировать.
+
+  </details>
 
   **Реализация C:** [camellia.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-279)
 
@@ -2826,6 +3258,15 @@
   crypto\mbedtls\mbedtls_camellia_setkey_dec(input_ctx input_key input_keybits)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  192 или `256.`
+
+  Расписание ключей Камелии (расшифровка)
+
+  </details>
+
   **Реализация C:** [camellia.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-403)
 
   Источник: [camellia.c:399](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/camellia.c#L399) · [camellia.h:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/camellia.h#L85)
@@ -2846,6 +3287,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_camellia_setkey_enc(input_ctx input_key input_keybits)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  192 или `256.`
+
+  Расписание ключей Camellia (шифрование)
+
+  </details>
 
   **Реализация C:** [camellia.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcamellia.c&lang=ru#line-291)
 
@@ -2906,6 +3356,17 @@
   crypto\mbedtls\mbedtls_cipher_crypt(input_ctx input_iv input_iv_len input_input input_ilen input_output input_olen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL.
+
+  Пакетно-ориентированная оболочка для режимов, отличных от AEAD.
+
+  Примечание. Некоторые шифры не используют IV и nonce. Для этих шифров используйте `iv` = NULL  и `iv_len` = 0..
+
+  </details>
+
   **Реализация C:** [cipher.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1335)
 
   Источник: [cipher.c:1332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/cipher.c#L1332) · [cipher.h:1100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1100)
@@ -2950,6 +3411,14 @@
   crypto\mbedtls\mbedtls_cipher_finish(input_ctx input_output input_olen)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: эта function сообщает о недопустимом заполнении посредством error code. Злоумышленники смогут расшифровать зашифрованные данные, если они смогут отправить выбранные зашифрованные тексты и определить, имеет ли он допустимое заполнение или нет, либо посредством прямого наблюдения, либо через побочный канал, такой как синхронизация. Это известно как атака оракула заполнения.
+  Поэтому приложения, вызывающие эту function для расшифровки с использованием шифра, включающего заполнение, должны позаботиться об обработке ошибок. Предпочтительно, чтобы такие приложения использовали mbedtls_cipher_finish_padded() вместо этой function.
+
+  </details>
+
   **Реализация C:** [cipher.c:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1134)
 
   Источник: [cipher.h:970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L970) · [cipher.h:1011](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L1011)
@@ -2973,6 +3442,19 @@
   ```lm2
   crypto\mbedtls\mbedtls_cipher_finish_padded(input_ctx input_output input_olen input_invalid_padding)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  *invalid_padding — это `0`, если зашифрованный текст был действительным, и все bit равны единице, если зашифрованный текст имел недопустимое дополнение.
+  При шифровании или в режиме без заполнения (включая все режимы с аутентификацией) `*invalid_padding` в случае успеха становится `0`.
+  Значение в `*invalid_padding` не указано, если эта function возвращает ненулевой статус.
+
+  Примечание. Эта function аналогична mbedtls_cipher_finish().
+  Единственное отличие состоит в том, что он сообщает о недопустимой расшифровке заполнения по-другому, через parameter `invalid_padding`, а не через error code.
+  Для шифрования и в режимах без заполнения (включая все режимы с аутентификацией) эта function идентична mbedtls_cipher_finish().
+
+  </details>
 
   **Реализация C:** [cipher.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1025)
 
@@ -3254,6 +3736,13 @@
   crypto\mbedtls\mbedtls_cipher_info_from_string(input_cipher_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL.
+
+  </details>
+
   **Реализация C:** [cipher.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-100)
 
   Источник: [cipher.h:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L392) · [cipher.h:403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L403)
@@ -3524,6 +4013,13 @@
   crypto\mbedtls\mbedtls_cipher_list()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Для любого идентификатора шифрования в возвращаемом списке вы можете получить соответствующую общую structure информации о шифре с помощью mbedtls_cipher_info_from_type(), которую затем можно использовать для подготовки context шифрования с помощью mbedtls_cipher_setup().
+
+  </details>
+
   **Реализация C:** [cipher.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-65)
 
   Источник: [cipher.h:377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L377) · [cipher.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L390)
@@ -3565,6 +4061,25 @@
   crypto\mbedtls\mbedtls_cipher_reset(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. При использовании шифров, отличных от AEAD, порядок вызовов каждого сообщения следующий:
+  1. mbedtls_cipher_set_iv() , если в режиме используется IV/nonce; 2. mbedtls_cipher_reset();
+  3. mbedtls_cipher_update() ноль, один или несколько раз; 4. mbedtls_cipher_finish_padded() (рекомендуется для расшифровки, если в режиме используется дополнение) или mbedtls_cipher_finish().
+  .
+  Эту последовательность можно повторить для шифрования или дешифрования нескольких сообщений с помощью одного и того же ключа.
+
+  Примечание. При использовании шифров AEAD порядок вызовов каждого сообщения следующий:
+  1. mbedtls_cipher_set_iv() , если в режиме используется IV/nonce; 2. mbedtls_cipher_reset();
+  3. mbedtls_cipher_update_ad();
+  4. mbedtls_cipher_update() ноль, один или несколько раз; 5. mbedtls_cipher_finish() ( или mbedtls_cipher_finish_padded());
+  6. mbedtls_cipher_check_tag() ( для расшифровки) или mbedtls_cipher_write_tag() (для шифрования).
+  .
+  Эту последовательность можно повторить для шифрования или дешифрования нескольких сообщений с помощью одного и того же ключа.
+
+  </details>
+
   **Реализация C:** [cipher.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-512)
 
   Источник: [cipher.h:883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L883) · [cipher.h:916](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L916)
@@ -3605,6 +4120,17 @@
   ```lm2
   crypto\mbedtls\mbedtls_cipher_set_iv(input_ctx input_iv input_iv_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Некоторые шифры не используют IV и nonce. Для этих шифров эта function не имеет никакого эффекта.
+
+  Примечание. Для #MBEDTLS_CIPHER_CHACHA20 длина nonce должна быть 12, а начальное значение счетчика — 0.
+
+  Примечание. Для #MBEDTLS_CIPHER_CHACHA20_POLY1305 длина nonce должна быть 12.
+
+  </details>
 
   **Реализация C:** [cipher.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-413)
 
@@ -3712,6 +4238,16 @@
   crypto\mbedtls\mbedtls_cipher_setup(input_ctx input_cipher_info)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. После вызова этой function вы должны вызвать mbedtls_cipher_setkey() и, если в режиме используется дополнение, mbedtls_cipher_set_padding_mode(), то для каждого сообщения, которое необходимо зашифровать или расшифровать с помощью этого ключа, либо:
+  - mbedtls_cipher_crypt() для одноразовой обработки в режимах, отличных от AEAD;
+  - mbedtls_cipher_auth_encrypt_ext() или mbedtls_cipher_auth_decrypt_ext() для однократной обработки с режимами AEAD или NIST_KW;
+  - для обработки нескольких частей см. документацию mbedtls_cipher_reset().
+
+  </details>
+
   **Реализация C:** [cipher.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-246)
 
   Источник: [cipher.h:612](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L612) · [cipher.h:638](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/cipher.h#L638)
@@ -3733,6 +4269,16 @@
   ```lm2
   crypto\mbedtls\mbedtls_cipher_setup_psa(input_ctx input_cipher_info input_taglen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  устарела: эта function устарела и будет удалена в будущей версии библиотеки.
+  Вместо этого используйте psa_aead_xxx() / psa_cipher_xxx()  напрямую.
+
+  примечание: информацию о PSA см. в #MBEDTLS_USE_PSA_CRYPTO.
+
+  </details>
 
   **Реализация C:** [cipher.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-268)
 
@@ -3776,6 +4322,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_cipher_update(input_ctx input_input input_ilen input_output input_olen)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  NULL.
+
+  </details>
 
   **Реализация C:** [cipher.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-580)
 
@@ -3879,6 +4432,15 @@
   crypto\mbedtls\psa_can_do_cipher(input_key_type input_cipher_alg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: При использовании встроенной версии ядра PSA (т.е.
+  #MBEDTLS_PSA_CRYPTO_C установлен), на данный момент эта function проверяет только состояние подсистемы драйвера, а не type ключа и алгоритм.
+  Это может быть улучшено в будущем.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-293)
 
   Источник: [crypto_extra.h:782](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L782) · [crypto_extra.h:795](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L795)
@@ -3903,6 +4465,17 @@
   ```lm2
   crypto\mbedtls\psa_cipher_abort(input_operation)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Прерывание операции освобождает все связанные ресурсы, за исключением самой structure операции. После прерывания object операции можно повторно использовать для другой операции, снова вызвав psa_cipher_encrypt_setup() или psa_cipher_decrypt_setup().
+
+  Вы можете вызвать эту function в любое время после инициализации object операции, как описано в #psa_cipher_operation_t.
+
+  В частности, вызов psa_cipher_abort() после завершения операции вызовом psa_cipher_abort() или psa_cipher_finish() безопасен и не имеет никакого эффекта.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:4712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4712)
 
@@ -3936,6 +4509,15 @@
   crypto\mbedtls\psa_cipher_decrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function расшифровывает сообщение, зашифрованное симметричным шифром.
+
+  ключ несовместим с `alg.`. Alg не поддерживается или не является алгоритмом шифрования.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:4807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4807)
 
   Источник: [crypto.h:1641](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1641) · [crypto.h:1680](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1680)
@@ -3966,6 +4548,29 @@
   ```lm2
   crypto\mbedtls\psa_cipher_decrypt_setup(input_operation input_key input_alg)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последовательность операций по расшифровке сообщения симметричным шифром следующая:
+  -# Выделить object операции, который будет передан всем перечисленным здесь function.
+  -# Инициализировать object операции одним из method, описанных в документации для #psa_cipher_operation_t, например.
+  #PSA_CIPHER_OPERATION_INIT.
+  -# Вызовите psa_cipher_decrypt_setup(), чтобы указать алгоритм и ключ.
+  -# Вызовите psa_cipher_set_iv() с IV (вектором инициализации) для расшифровки. Если IV добавлен к зашифрованному тексту, вы можете вызвать psa_cipher_update() для buffer, содержащего IV, за которым следует начало сообщения.
+  -# Вызовите psa_cipher_update() ноль, один или несколько раз, каждый раз передавая фрагмент сообщения.
+  -# Вызов psa_cipher_finish().
+
+  Если ошибка возникает на любом этапе после вызова psa_cipher_decrypt_setup(), операцию необходимо будет сбросить вызовом psa_cipher_abort(). Приложение может вызвать psa_cipher_abort() в любое время после инициализации операции.
+
+  После успешного вызова psa_cipher_decrypt_setup() приложение должно в конечном итоге завершить операцию. Следующие события прекращают
+  операция:
+  - Успешный вызов psa_cipher_finish().
+  - Вызов psa_cipher_abort().
+
+  ключ несовместим с `alg.`. Alg не поддерживается или не является алгоритмом шифрования.
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:4511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4511)
 
@@ -3999,6 +4604,16 @@
   crypto\mbedtls\psa_cipher_encrypt(input_key input_alg input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function шифрует сообщение случайным IV (вектором инициализации). Используйте интерфейс многочастной операции с
+  object #psa_cipher_operation_t для предоставления других форм IV.
+
+  ключ несовместим с `alg.`. Alg не поддерживается или не является алгоритмом шифрования.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:4730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4730)
 
   Источник: [crypto.h:1594](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1594) · [crypto.h:1633](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1633)
@@ -4030,6 +4645,29 @@
   crypto\mbedtls\psa_cipher_encrypt_setup(input_operation input_key input_alg)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Последовательность операций по шифрованию сообщения симметричным шифром следующая:
+  -# Выделить object операции, который будет передан всем перечисленным здесь function.
+  -# Инициализировать object операции одним из method, описанных в документации для #psa_cipher_operation_t, например.
+  #PSA_CIPHER_OPERATION_INIT.
+  -# Вызовите psa_cipher_encrypt_setup(), чтобы указать алгоритм и ключ.
+  -# Вызовите psa_cipher_generate_iv() или psa_cipher_set_iv(), чтобы сгенерировать или установить IV (вектор инициализации). Вам следует использовать psa_cipher_generate_iv(), если протокол, который вы реализуете, не требует определенного значения IV.
+  -# Вызовите psa_cipher_update() ноль, один или несколько раз, каждый раз передавая фрагмент сообщения.
+  -# Вызов psa_cipher_finish().
+
+  Если ошибка возникает на любом этапе после вызова psa_cipher_encrypt_setup(), операцию необходимо будет сбросить вызовом psa_cipher_abort(). Приложение может вызвать psa_cipher_abort() в любое время после инициализации операции.
+
+  После успешного вызова psa_cipher_encrypt_setup() приложение должно в конечном итоге завершить операцию. Следующие события прекращают
+  операция:
+  - Успешный вызов psa_cipher_finish().
+  - Вызов psa_cipher_abort().
+
+  ключ несовместим с `alg.`. Alg не поддерживается или не является алгоритмом шифрования.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:4504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4504)
 
   Источник: [crypto.h:1728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1728) · [crypto.h:1787](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1787)
@@ -4060,6 +4698,18 @@
   crypto\mbedtls\psa_cipher_finish(input_operation input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Приложение должно вызвать psa_cipher_encrypt_setup() или psa_cipher_decrypt_setup() перед вызовом этой function. Выбор function настройки определяет, будет ли эта function шифровать или расшифровывать входные данные.
+
+  Эта function завершает шифрование или дешифрование сообщения, сформированного путем объединения входных данных, переданных предыдущим вызовам psa_cipher_update().
+
+  Когда эта function завершается успешно, операция становится неактивной.
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_cipher_abort().
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:4659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4659)
 
   Источник: [crypto.h:1977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1977) · [crypto.h:2022](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L2022)
@@ -4087,6 +4737,17 @@
   ```lm2
   crypto\mbedtls\psa_cipher_generate_iv(input_operation input_iv input_iv_size input_iv_length)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function генерирует случайный IV (вектор инициализации), одноразовый номер или начальное значение счетчика для операции шифрования в зависимости от выбранного алгоритма, type ключа и размера ключа.
+
+  Приложение должно вызвать psa_cipher_encrypt_setup() перед вызовом этой function.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_cipher_abort().
+
+  </details>
 
   **Реализация C:** [psa_crypto.c:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4518)
 
@@ -4134,6 +4795,19 @@
   crypto\mbedtls\psa_cipher_set_iv(input_operation input_iv input_iv_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function устанавливает IV (вектор инициализации), nonce или начальное значение счетчика для операции шифрования или дешифрования.
+
+  Приложение должно вызвать psa_cipher_encrypt_setup() перед вызовом этой function.
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_cipher_abort().
+
+  Примечание. При шифровании приложения должны использовать psa_cipher_generate_iv() вместо этой function, если только не реализован протокол, требующий неслучайного IV.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4575)
 
   Источник: [crypto.h:1893](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1893) · [crypto.h:1929](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1929)
@@ -4162,6 +4836,18 @@
   crypto\mbedtls\psa_cipher_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Перед вызовом этой function необходимо:
+  1. Вызовите psa_cipher_encrypt_setup() или psa_cipher_decrypt_setup().
+  Выбор function настройки определяет, будет ли эта function шифровать или расшифровывать входные данные.
+  2. Если алгоритм требует IV, вызовите psa_cipher_generate_iv() (рекомендуется при шифровании) или psa_cipher_set_iv().
+
+  Если эта function возвращает статус ошибки, операция переходит в состояние ошибки и должна быть прервана вызовом psa_cipher_abort().
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:4616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-4616)
 
   Источник: [crypto.h:1933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1933) · [crypto.h:1970](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L1970)
@@ -4182,6 +4868,13 @@
   crypto\apr_util\crypto_block_cleanup(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. После очистки context можно использовать повторно, если это необходимо.
+
+  </details>
+
   **Реализация C:** [apr_crypto.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-635)
 
   Источник: [apr_crypto.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L475) · [apr_crypto.h:481](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L481)
@@ -4201,6 +4894,13 @@
   ```lm2
   crypto\apr_util\crypto_block_decrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_decrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
+
+  </details>
 
   **Реализация C:** [apr_crypto.c:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-598)
 
@@ -4224,6 +4924,13 @@
   crypto\apr_util\crypto_block_decrypt_finish(input_out input_outlen input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_decrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_decrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_decrypt_init().
+
+  </details>
+
   **Реализация C:** [apr_crypto.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-623)
 
   Источник: [apr_crypto.h:454](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L454) · [apr_crypto.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L472)
@@ -4245,6 +4952,14 @@
   crypto\apr_util\crypto_block_decrypt_init(input_ctx input_blockSize input_iv input_key input_p)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
+  *ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
+
+  </details>
+
   **Реализация C:** [apr_crypto.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-573)
 
   Источник: [apr_crypto.h:415](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L415) · [apr_crypto.h:428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L428)
@@ -4264,6 +4979,13 @@
   ```lm2
   crypto\apr_util\crypto_block_encrypt(input_out input_outlen input_in input_inlen input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  примечание: количество записанных byte будет записано в outlen. Если out равен NULL, outlen будет содержать максимальный размер buffer, необходимый для хранения данных, включая любые данные, сгенерированные apr_crypto_block_encrypt_finish ниже. Если *out указывает на NULL, из предоставленного пула будет создан buffer достаточно большого размера. Если *out указывает на значение, отличное от NULL, вместо этого это значение будет использоваться в качестве buffer.
+
+  </details>
 
   **Реализация C:** [apr_crypto.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-529)
 
@@ -4287,6 +5009,13 @@
   crypto\apr_util\crypto_block_encrypt_finish(input_out input_outlen input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. При необходимости последний блок будет записан после заполнения. Обычно последний блок записывается в тот же buffer, который используется apr_crypto_block_encrypt, со offset на количество byte, возвращенных в том виде, в каком они были фактически записаны вызовом apr_crypto_block_encrypt(). После этого вызова context очищается и может быть повторно использован apr_crypto_block_encrypt_init().
+
+  </details>
+
   **Реализация C:** [apr_crypto.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-554)
 
   Источник: [apr_crypto.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L394) · [apr_crypto.h:412](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L412)
@@ -4307,6 +5036,14 @@
   ```lm2
   crypto\apr_util\crypto_block_encrypt_init(input_ctx input_iv input_key input_blockSize input_p)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Если *ctx — NULL, из пула будет создан apr_crypto_block_t. Если
+  *ctx — это не NULL, *ctx должен указывать на ранее созданную structure.
+
+  </details>
 
   **Реализация C:** [apr_crypto.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-504)
 
@@ -4338,6 +5075,16 @@
   crypto\mbedtls\mbedtls_des3_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
+  С другой стороны, если вам необходимо сохранить содержимое IV, вам следует либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-724)
 
   Источник: [des.h:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L321) · [des.h:346](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L346)
@@ -4358,6 +5105,13 @@
   crypto\mbedtls\mbedtls_des3_crypt_ecb(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-682)
 
   Источник: [des.h:302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L302) · [des.h:316](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L316)
@@ -4376,6 +5130,13 @@
   crypto\mbedtls\mbedtls_des3_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-284)
 
   Источник: [des.h:102](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L102) · [des.h:111](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L111)
@@ -4393,6 +5154,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_des3_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
 
   **Реализация C:** [des.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-279)
 
@@ -4414,6 +5182,13 @@
   crypto\mbedtls\mbedtls_des3_set2key_dec(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-529)
 
   Источник: [des.h:204](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L204) · [des.h:217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L217)
@@ -4433,6 +5208,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_des3_set2key_enc(input_ctx input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
 
   **Реализация C:** [des.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-515)
 
@@ -4454,6 +5236,13 @@
   crypto\mbedtls\mbedtls_des3_set3key_dec(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-579)
 
   Источник: [des.h:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L236) · [des.h:249](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L249)
@@ -4474,6 +5263,13 @@
   crypto\mbedtls\mbedtls_des3_set3key_enc(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-565)
 
   Источник: [des.h:220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L220) · [des.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L233)
@@ -4491,6 +5287,16 @@
   ```lm2
   crypto\mbedtls\mbedtls_des_crypt_cbc(input_ctx input_mode input_length input_iv input_input input_output)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. При выходе содержимое IV обновляется, так что вы можете снова вызвать ту же function для следующего блока(ов) данных и получить тот же результат, как если бы она была зашифрована за один вызов. Это позволяет использовать "streaming".
+  С другой стороны, если вам необходимо сохранить содержимое IV, вам следует либо сохранить его вручную, либо вместо этого использовать модуль шифрования.
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
 
   **Реализация C:** [des.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-626)
 
@@ -4512,6 +5318,13 @@
   crypto\mbedtls\mbedtls_des_crypt_ecb(input_ctx input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-594)
 
   Источник: [des.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L252) · [des.h:266](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L266)
@@ -4530,6 +5343,13 @@
   crypto\mbedtls\mbedtls_des_free(input_ctx)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-270)
 
   Источник: [des.h:80](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L80) · [des.h:89](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L89)
@@ -4547,6 +5367,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_des_init(input_ctx)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
 
   **Реализация C:** [des.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-265)
 
@@ -4568,6 +5395,17 @@
   crypto\mbedtls\mbedtls_des_key_check_key_parity(input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключи DES имеют длину 56, но каждый byte дополняется bit четности для обеспечения проверки.
+
+  Проверяет четность данного ключа, возвращает 1 в случае ошибки, 0 в случае SUCCESS.
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-324)
 
   Источник: [des.c:321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/des.c#L321) · [des.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L127)
@@ -4588,6 +5426,13 @@
   crypto\mbedtls\mbedtls_des_key_check_weak(input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-381)
 
   Источник: [des.h:144](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L144) · [des.h:156](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L156)
@@ -4605,6 +5450,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_des_key_set_parity(input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Ключи DES имеют длину 56, но каждый byte дополняется bit четности, чтобы обеспечить проверку.
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
 
   **Реализация C:** [des.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-312)
 
@@ -4657,6 +5511,13 @@
   crypto\mbedtls\mbedtls_des_setkey(input_SK input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-395)
 
   Источник: [des.h:354](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L354) · [des.h:366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L366)
@@ -4677,6 +5538,13 @@
   crypto\mbedtls\mbedtls_des_setkey_dec(input_ctx input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
+
   **Реализация C:** [des.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-474)
 
   Источник: [des.h:173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L173) · [des.h:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/des.h#L186)
@@ -4696,6 +5564,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_des_setkey_enc(input_ctx input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: DES/3DES считаются слабыми шифрами, и их использование представляет собой угрозу безопасности. Вместо этого мы рекомендуем рассмотреть более сильные шифры.
+
+  </details>
 
   **Реализация C:** [des.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fdes.c&lang=ru#line-464)
 

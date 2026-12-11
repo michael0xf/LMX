@@ -2,7 +2,9 @@
 
 Python contributes compact functions, dataclasses and explicit adapters; C# contributes records, interfaces and conventional application persistence boundaries. LMX is compared without forcing class hierarchies.
 
-All original patterns 16–34 remain separate. Each triplet shows the same bounded task. External database and collection contracts are explicit ports, not zero-cost builtins. Database transactions differ from serial Message turns. LMX has an HTTP profile; transport does not create storage guarantees. All listings are newly written; sources establish pattern definitions. The LMX fixture installs dependencies and initial state in the actual owner DATA before calls; potentially ambiguous actual positions are named explicitly, for example account\debit(amount := 30). Applicable control baselines are Python 3.10+, C# 12, Java 17 and Go 1.18+.
+These examples connect application data with its storage. Each comparison fixes one bounded task: find an object, save a change or coordinate several actions.
+
+An external database is accessed through an explicit interface. Its guarantees matter separately from call order: sequential handler execution does not replace a database transaction. Dependencies and initial values are placed in the owner's DATA before the call. Named arguments such as `account\debit(amount := 30)` show which field receives a value.
 
 ## Files
 

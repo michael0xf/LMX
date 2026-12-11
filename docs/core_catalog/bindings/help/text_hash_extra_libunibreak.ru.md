@@ -32,6 +32,8 @@ BetweenLetters:
 <a id="method-capi_b48deb2d01ed6ab5"></a>
 ## `init_graphemebreak`
 
+Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
+
 ### Аргументы
 
 Без аргументов.
@@ -39,8 +41,6 @@ BetweenLetters:
 ```c
 void init_graphemebreak ( void )
 ```
-
-Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
 **Нативный результат:** `void`.
 
@@ -60,6 +60,8 @@ text\unicode\libunibreak\init_graphemebreak()
 <a id="method-capi_d24606064a58768e"></a>
 ## `init_linebreak`
 
+Ничего не делает. Это сохранено для двоичной совместимости.
+
 ### Аргументы
 
 Без аргументов.
@@ -67,8 +69,6 @@ text\unicode\libunibreak\init_graphemebreak()
 ```c
 void init_linebreak ( void )
 ```
-
-Ничего не делает. Это сохранено для двоичной совместимости.
 
 **Нативный результат:** `void`.
 
@@ -88,6 +88,8 @@ text\unicode\libunibreak\init_linebreak()
 <a id="method-capi_4de5968266451706"></a>
 ## `init_wordbreak`
 
+Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
+
 ### Аргументы
 
 Без аргументов.
@@ -95,8 +97,6 @@ text\unicode\libunibreak\init_linebreak()
 ```c
 void init_wordbreak ( void )
 ```
-
-Инициализирует внутренние компоненты wordbreak. В настоящее время он ничего не делает, но может это сделать в будущем.
 
 **Нативный результат:** `void`.
 
@@ -116,6 +116,8 @@ text\unicode\libunibreak\init_wordbreak()
 <a id="method-capi_2478e5bc67112c89"></a>
 ## `is_line_breakable`
 
+Сообщает, может ли произойти разрыв строки между двумя символами Юникода. Это function-оболочка, предоставляющая простой интерфейс. Вообще говоря, вместо этого лучше использовать #set_linebreaks_utf32, поскольку сложные случаи совмещения знаков, пробелов и т. д. не могут быть корректно обработаны.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -129,8 +131,6 @@ text\unicode\libunibreak\init_wordbreak()
 ```c
 int is_line_breakable ( utf32_t char1 , utf32_t char2 , const char * lang )
 ```
-
-Сообщает, может ли произойти разрыв строки между двумя символами Юникода. Это function-оболочка, предоставляющая простой интерфейс. Вообще говоря, вместо этого лучше использовать #set_linebreaks_utf32, поскольку сложные случаи совмещения знаков, пробелов и т. д. не могут быть корректно обработаны.
 
 **Результат:** один из #LINEBREAK_MUSTBREAK, #LINEBREAK_ALLOWBREAK,
 #LINEBREAK_NOBREAK или #LINEBREAK_INSIDEACHAR
@@ -151,6 +151,8 @@ text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
 <a id="method-capi_bb669dd7d9c42054"></a>
 ## `set_graphemebreaks_utf16`
 
+Устанавливает информацию о разрыве графемы для входной string UTF-16 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -163,8 +165,6 @@ text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
 ```c
 void set_graphemebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Устанавливает информацию о разрыве графемы для входной string UTF-16 .
 
 **Нативный результат:** `void`.
 
@@ -184,6 +184,8 @@ text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang i
 <a id="method-capi_984d1a666f433106"></a>
 ## `set_graphemebreaks_utf32`
 
+Устанавливает информацию о разрыве графемы для входной string UTF-32 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -196,8 +198,6 @@ text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang i
 ```c
 void set_graphemebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Устанавливает информацию о разрыве графемы для входной string UTF-32 .
 
 **Нативный результат:** `void`.
 
@@ -217,6 +217,8 @@ text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang i
 <a id="method-capi_b891eef88b9d3255"></a>
 ## `set_graphemebreaks_utf8`
 
+Устанавливает информацию о разрыве графемы для входной string UTF-8 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -229,8 +231,6 @@ text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang i
 ```c
 void set_graphemebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Устанавливает информацию о разрыве графемы для входной string UTF-8 .
 
 **Нативный результат:** `void`.
 
@@ -250,6 +250,8 @@ text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang in
 <a id="method-capi_f06785d5966c5853"></a>
 ## `set_linebreaks_utf16`
 
+Устанавливает информацию о разрыве строки для входной строки UTF-16 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -263,17 +265,20 @@ text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang in
 void set_linebreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Устанавливает информацию о разрыве строки для входной строки UTF-16 .
-
 **Нативный результат:** `void`.
-
-см.: #set_linebreaks для примечания о `lang.`.
 
 **Форма вызова [`set_linebreaks_utf16`](../text.lm2#L11098):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+</details>
 
 **Реализация C:** [linebreak.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1589)
 
@@ -284,6 +289,8 @@ text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input
 
 <a id="method-capi_f8eac6bcfe9283d7"></a>
 ## `set_linebreaks_utf16_per_code_point`
+
+Устанавливает информацию о разрыве строки для входной строки UTF-16 .
 
 ### Аргументы
 
@@ -300,17 +307,20 @@ text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input
 size_t set_linebreaks_utf16_per_code_point ( const utf16_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Устанавливает информацию о разрыве строки для входной строки UTF-16 .
-
 **Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
-
-см.: #set_linebreaks для примечания о `lang.`.
 
 **Форма вызова [`set_linebreaks_utf16_per_code_point`](../text.lm2#L11071):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+</details>
 
 **Реализация C:** [linebreak.c:1612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1612)
 
@@ -321,6 +331,8 @@ text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len i
 
 <a id="method-capi_064a12979df5095d"></a>
 ## `set_linebreaks_utf32`
+
+Устанавливает информацию о разрыве строки для входной строки UTF-32 .
 
 ### Аргументы
 
@@ -335,17 +347,20 @@ text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len i
 void set_linebreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Устанавливает информацию о разрыве строки для входной строки UTF-32 .
-
 **Нативный результат:** `void`.
-
-см.: #set_linebreaks для примечания о `lang.`.
 
 **Форма вызова [`set_linebreaks_utf32`](../text.lm2#L11136):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+</details>
 
 **Реализация C:** [linebreak.c:1633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1633)
 
@@ -356,6 +371,8 @@ text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input
 
 <a id="method-capi_ca52386c878ed1f0"></a>
 ## `set_linebreaks_utf8`
+
+Устанавливает информацию о разрыве строки для входной строки UTF-8 .
 
 ### Аргументы
 
@@ -370,17 +387,20 @@ text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input
 void set_linebreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Устанавливает информацию о разрыве строки для входной строки UTF-8 .
-
 **Нативный результат:** `void`.
-
-см.: #set_linebreaks для примечания о `lang.`.
 
 **Форма вызова [`set_linebreaks_utf8`](../text.lm2#L11192):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+</details>
 
 **Реализация C:** [linebreak.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1545)
 
@@ -391,6 +411,8 @@ text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_
 
 <a id="method-capi_db82fc500e67e2c2"></a>
 ## `set_linebreaks_utf8_per_code_point`
+
+Устанавливает информацию о разрыве строки для входной строки UTF-8 .
 
 ### Аргументы
 
@@ -407,17 +429,20 @@ text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_
 size_t set_linebreaks_utf8_per_code_point ( const utf8_t * s , size_t len , const char * lang , char * brks )
 ```
 
-Устанавливает информацию о разрыве строки для входной строки UTF-8 .
-
 **Результат:** Количество заполненных записей в brks. Это равно количеству кодовых точек в исходной string.
-
-см.: #set_linebreaks для примечания о `lang.`.
 
 **Форма вызова [`set_linebreaks_utf8_per_code_point`](../text.lm2#L11165):**
 
 ```lm2
 text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+см.: #set_linebreaks для примечания о `lang.`.
+
+</details>
 
 **Реализация C:** [linebreak.c:1568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=ru#line-1568)
 
@@ -428,6 +453,8 @@ text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len in
 
 <a id="method-capi_cb2d23e092c29375"></a>
 ## `set_wordbreaks_utf16`
+
+Устанавливает информацию о разбиении на слова для входной string UTF-16 .
 
 ### Аргументы
 
@@ -441,8 +468,6 @@ text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len in
 ```c
 void set_wordbreaks_utf16 ( const utf16_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Устанавливает информацию о разбиении на слова для входной string UTF-16 .
 
 **Нативный результат:** `void`.
 
@@ -462,6 +487,8 @@ text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input
 <a id="method-capi_7f28fbd1caf64b93"></a>
 ## `set_wordbreaks_utf32`
 
+Устанавливает информацию о разбиении на слова для входной string UTF-32 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -474,8 +501,6 @@ text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input
 ```c
 void set_wordbreaks_utf32 ( const utf32_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Устанавливает информацию о разбиении на слова для входной string UTF-32 .
 
 **Нативный результат:** `void`.
 
@@ -495,6 +520,8 @@ text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input
 <a id="method-capi_970608ec0995ecb6"></a>
 ## `set_wordbreaks_utf8`
 
+Устанавливает информацию о разбиении на слова для входной string UTF-8 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -507,8 +534,6 @@ text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input
 ```c
 void set_wordbreaks_utf8 ( const utf8_t * s , size_t len , const char * lang , char * brks )
 ```
-
-Устанавливает информацию о разбиении на слова для входной string UTF-8 .
 
 **Нативный результат:** `void`.
 
@@ -561,6 +586,8 @@ text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 <a id="method-capi_2853df539df9a409"></a>
 ## `ub_get_next_char_utf16`
 
+Получает следующий символ Юникода в последовательности UTF-16 . index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине суррогатной пары UTF-16 .
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -574,8 +601,6 @@ text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
 ```c
 utf32_t ub_get_next_char_utf16 ( const void * sv , size_t len , size_t * ip )
 ```
-
-Получает следующий символ Юникода в последовательности UTF-16 . index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине суррогатной пары UTF-16 .
 
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
@@ -596,6 +621,8 @@ text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
 <a id="method-capi_72611734c5fad56d"></a>
 ## `ub_get_next_char_utf32`
 
+Получает следующий символ Юникода в последовательности UTF-32 . index будет повышен до следующего символа.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -609,8 +636,6 @@ text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
 ```c
 utf32_t ub_get_next_char_utf32 ( const void * sv , size_t len , size_t * ip )
 ```
-
-Получает следующий символ Юникода в последовательности UTF-32 . index будет повышен до следующего символа.
 
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
@@ -631,6 +656,8 @@ text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
 <a id="method-capi_32e149b3ccd1c48f"></a>
 ## `ub_get_next_char_utf8`
 
+Прототип function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -645,10 +672,6 @@ text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
 utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
 ```
 
-Прототип function
-
-Получает следующий символ Юникода в последовательности UTF-8 .  index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине последовательности UTF-8 .
-
 **Результат:** символ Юникода, начинающийся с index; или
 #EOS, если обнаружен конец ввода
 
@@ -657,6 +680,13 @@ utf32_t ub_get_next_char_utf8 ( const void * sv , size_t len , size_t * ip )
 ```lm2
 text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Получает следующий символ Юникода в последовательности UTF-8 .  index будет увеличен до следующего полного символа, если только конец string не будет достигнут в середине последовательности UTF-8 .
+
+</details>
 
 **Реализация C:** [unibreakdef.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=ru#line-50)
 

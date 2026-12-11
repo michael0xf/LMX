@@ -166,6 +166,13 @@
   document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  nc_def_compound_example Пример
+
+  </details>
+
   **Реализация C:** [dcompound.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-63)
 
   Источник: [dcompound.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dcompound.c#L14) · [netcdf.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L730)
@@ -941,6 +948,13 @@
   document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: эта function работает только в том случае, если базовый type type vlen имеет фиксированный размер. Это означает, что это atomic type, за исключением NC_STRING, или NC_ENUM, или NC_OPAQUE, или NC_COMPOUND, где все field составного type сами имеют фиксированный размер.
+
+  </details>
+
   **Реализация C:** [dvlen.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-39)
 
   Источник: [dvlen.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvlen.c#L14) · [netcdf.h:1842](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1842)
@@ -1017,6 +1031,16 @@
   document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предполагается, что ему передан pointer для подсчета instance xtype.
+  предупреждение: nc_copy_data не копирует memory верхнего уровня, но предполагает, что был передан блок подходящего размера. Однако nc_copy_data_all выделяет копию memory верхнего уровня.
+
+  Должно работать для любого format netcdf.
+
+  </details>
+
   **Реализация C:** [dinstance.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-184)
 
   Источник: [dinstance.c:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dinstance.c#L157) · [netcdf.h:1883](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1883)
@@ -1067,6 +1091,17 @@
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Свободное строковое пространство, выделенное библиотекой.
+
+  Когда вы читаете данные типа string array, библиотека выделяет место для хранения данных. Выделенные string должны быть освобождены, поэтому передайте в эту function pointer на array плюс количество элементов в array, когда вы закончите с данными, и она освободит выделенную строковую memory.
+
+  предупреждение: это не освобождает сам array верхнего уровня, а только string, на которые он указывает.
+
+  </details>
+
   **Реализация C:** [dvar.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1320)
 
   Источник: [dvar.c:1302](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dvar.c#L1302) · [netcdf.h:1831](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf.h#L1831)
@@ -1086,6 +1121,17 @@
   ```lm2
   document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  предупреждение: nc_reclaim_data не освобождает memory верхнего уровня, поскольку мы не знаем, как она была выделена.  Однако nc_reclaim_data_all пытается вернуть memory верхнего уровня.
+
+  предупреждение: все блоки данных ниже верхнего уровня (например, instance string) будут восстановлены, поэтому не вызывайте, если в instance есть какие-либо статические данные.
+
+  Должно работать для любого format netcdf.
+
+  </details>
 
   **Реализация C:** [dinstance.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-95)
 
@@ -1144,6 +1190,28 @@
   ```lm2
   document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Предполагается, что ему передан pointer для подсчета instance xtype.
+  Восстанавливает любые вложенные данные.
+  предупреждение: ncaux_reclaim_data не освобождает memory верхнего уровня, поскольку мы не знаем, как она была выделена.
+  Однако ncaux_reclaim_data_all освобождает memory верхнего уровня.
+
+  предупреждение: все блоки данных ниже верхнего уровня (например, instance string) будут восстановлены, поэтому не вызывайте, если в instance есть какие-либо статические данные.
+
+  Должно работать для любого format netcdf.
+
+  предупреждение: устарело в пользу соответствующей function в netcdf.h.
+  Это всего лишь оболочки для nc_reclaim_data, nc_reclaim_data_all, nc_copy_data и nc_copy_data_all и они здесь для обратной совместимости.
+
+  Восстановите выходное дерево данных из вызова, например. nc_get_vara или вход, например. nc_put_vara.
+  Это рекурсивно обходит instance верхнего уровня, чтобы вернуть любые вложенные данные, такие как vlen, string и т. д.
+
+  Эта function является просто оберткой nc_reclaim_data.
+
+  </details>
 
   **Реализация C:** [daux.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-902)
 
@@ -1426,6 +1494,13 @@
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Найдите длину type. Это то, сколько места требуется в memory для хранения одного элемента этого type.
+
+  </details>
 
   **Реализация C:** [dvar.c:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1091)
 

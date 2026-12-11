@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_be734616003b04fd"></a>
 ## `gumbo_destroy_output`
 
+Release the memory used for the parse tree & parse errors.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -45,8 +47,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 void gumbo_destroy_output ( const GumboOptions * options , GumboOutput * output )
 ```
-
-Release the memory used for the parse tree & parse errors.
 
 **Native result:** `void`.
 
@@ -81,6 +81,8 @@ Source: [gumbo.h:664](https://github.com/google/gumbo-parser/blob/3973c58d759574
 <a id="method-capi_ae6679635bb5e163"></a>
 ## `gumbo_get_attribute`
 
+Given a vector of GumboAttributes, look up the one with the specified name and return it, or NULL if no such attribute exists. This uses a case-insensitive match, as HTML is case-insensitive.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -93,8 +95,6 @@ Source: [gumbo.h:664](https://github.com/google/gumbo-parser/blob/3973c58d759574
 ```c
 GumboAttribute * gumbo_get_attribute ( const GumboVector * attrs , const char * name )
 ```
-
-Given a vector of GumboAttributes, look up the one with the specified name and return it, or NULL if no such attribute exists. This uses a case-insensitive match, as HTML is case-insensitive.
 
 **Native result:** `GumboAttribute *`.
 
@@ -114,6 +114,8 @@ Source: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574
 <a id="method-capi_dd70a688154d68a9"></a>
 ## `gumbo_normalize_svg_tagname`
 
+Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -126,8 +128,6 @@ Source: [gumbo.h:280](https://github.com/google/gumbo-parser/blob/3973c58d759574
 const char * gumbo_normalize_svg_tagname ( const GumboStringPiece * tagname )
 ```
 
-Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer. Instead, we provide this helper function that clients can use to rename SVG tags as appropriate. Returns the case-normalized SVG tagname if a replacement is found, or NULL if no normalization is called for. The return value is static data and owned by the library.
-
 **Native result:** `const char *`.
 
 **Call shape [`gumbo_normalize_svg_tagname`](../document.lm2#L68634):**
@@ -135,6 +135,13 @@ Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org
 ```lm2
 document\markup\gumbo\gumbo_normalize_svg_tagname(input_tagname)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Fixes the case of SVG elements that are not all lowercase. http://www.whatwg.org/specs/web-apps/current-work/multipage/tree-construction.html#parsing-main-inforeign This is not done at parse time because there's no place to store a mutated tag name. tag_name is an enum (which will be TAG_UNKNOWN for most SVG tags without special handling), while original_tag_name is a pointer into the original buffer. Instead, we provide this helper function that clients can use to rename SVG tags as appropriate. Returns the case-normalized SVG tagname if a replacement is found, or NULL if no normalization is called for. The return value is static data and owned by the library.
+
+</details>
 
 **C implementation:** [parser.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-1671)
 
@@ -145,6 +152,8 @@ Source: [gumbo.h:186](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 <a id="method-capi_0e1e4b31c44256f7"></a>
 ## `gumbo_normalized_tagname`
+
+Returns the normalized (usually all-lowercased, except for foreign content) tag name for an GumboTag enum. Return value is static data owned by the library.
 
 ### Arguments
 
@@ -157,8 +166,6 @@ Source: [gumbo.h:186](https://github.com/google/gumbo-parser/blob/3973c58d759574
 ```c
 const char * gumbo_normalized_tagname ( GumboTag tag )
 ```
-
-Returns the normalized (usually all-lowercased, except for foreign content) tag name for an GumboTag enum. Return value is static data owned by the library.
 
 **Native result:** `const char *`.
 
@@ -178,6 +185,8 @@ Source: [gumbo.h:167](https://github.com/google/gumbo-parser/blob/3973c58d759574
 <a id="method-capi_c9ebbb232ddc24bc"></a>
 ## `gumbo_parse`
 
+Parses a buffer of UTF8 text into an GumboNode parse tree. The buffer must live at least as long as the parse tree, as some fields (eg. original_text) point directly into the original buffer.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -190,10 +199,6 @@ Source: [gumbo.h:167](https://github.com/google/gumbo-parser/blob/3973c58d759574
 GumboOutput * gumbo_parse ( const char * buffer )
 ```
 
-Parses a buffer of UTF8 text into an GumboNode parse tree. The buffer must live at least as long as the parse tree, as some fields (eg. original_text) point directly into the original buffer.
-
-This doesn't support buffers longer than 4 gigabytes.
-
 **Native result:** `GumboOutput *`.
 
 **Call shape [`gumbo_parse`](../document.lm2#L68510):**
@@ -201,6 +206,13 @@ This doesn't support buffers longer than 4 gigabytes.
 ```lm2
 document\markup\gumbo\gumbo_parse(input_buffer)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This doesn't support buffers longer than 4 gigabytes.
+
+</details>
 
 **C implementation:** [parser.c:4066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=en#line-4066)
 
@@ -211,6 +223,8 @@ Source: [gumbo.h:648](https://github.com/google/gumbo-parser/blob/3973c58d759574
 
 <a id="method-capi_53d532c4109be566"></a>
 ## `gumbo_parse_with_options`
+
+Extended version of gumbo_parse that takes an explicit options structure, buffer, and length.
 
 ### Arguments
 
@@ -225,8 +239,6 @@ Source: [gumbo.h:648](https://github.com/google/gumbo-parser/blob/3973c58d759574
 ```c
 GumboOutput * gumbo_parse_with_options ( const GumboOptions * options , const char * buffer , size_t buffer_length )
 ```
-
-Extended version of gumbo_parse that takes an explicit options structure, buffer, and length.
 
 **Native result:** `GumboOutput *`.
 
@@ -265,6 +277,8 @@ Source: [gumbo.h:657](https://github.com/google/gumbo-parser/blob/3973c58d759574
 <a id="method-capi_cafcbfab56552dae"></a>
 ## `gumbo_string_equals`
 
+Compares two GumboStringPieces, and returns true if they're equal or false otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -277,8 +291,6 @@ Source: [gumbo.h:657](https://github.com/google/gumbo-parser/blob/3973c58d759574
 ```c
 bool gumbo_string_equals ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )
 ```
-
-Compares two GumboStringPieces, and returns true if they're equal or false otherwise.
 
 **Native result:** `bool`.
 
@@ -298,6 +310,8 @@ Source: [gumbo.h:99](https://github.com/google/gumbo-parser/blob/3973c58d759574f
 <a id="method-capi_b28737df7f011191"></a>
 ## `gumbo_string_equals_ignore_case`
 
+Compares two GumboStringPieces ignoring case, and returns true if they're equal or false otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -310,8 +324,6 @@ Source: [gumbo.h:99](https://github.com/google/gumbo-parser/blob/3973c58d759574f
 ```c
 bool gumbo_string_equals_ignore_case ( const GumboStringPiece * str1 , const GumboStringPiece * str2 )
 ```
-
-Compares two GumboStringPieces ignoring case, and returns true if they're equal or false otherwise.
 
 **Native result:** `bool`.
 
@@ -331,6 +343,8 @@ Source: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574
 <a id="method-capi_1e16ec3fea535930"></a>
 ## `gumbo_tag_enum`
 
+Converts a tag name string (which may be in upper or mixed case) to a tag enum. The `tag` version expects `tagname` to be NULL-terminated
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -342,8 +356,6 @@ Source: [gumbo.h:106](https://github.com/google/gumbo-parser/blob/3973c58d759574
 ```c
 GumboTag gumbo_tag_enum ( const char * tagname )
 ```
-
-Converts a tag name string (which may be in upper or mixed case) to a tag enum. The `tag` version expects `tagname` to be NULL-terminated
 
 **Native result:** `GumboTag`.
 
@@ -378,6 +390,8 @@ Source: [gumbo.h:200](https://github.com/google/gumbo-parser/blob/3973c58d759574
 <a id="method-capi_7888b70b8f37675f"></a>
 ## `gumbo_tag_from_original_text`
 
+Extracts the tag name from the original_text field of an element or token by stripping off </> characters and attributes and adjusting the passed-in GumboStringPiece appropriately. The tag name is in the original case and shares a buffer with the original text, to simplify memory management. Behavior is undefined if a string-piece that doesn't represent an HTML tag (<tagname> or </tagname>) is passed in. If the string piece is completely empty (NULL data pointer), then this function will exit successfully as a no-op.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -387,8 +401,6 @@ Source: [gumbo.h:200](https://github.com/google/gumbo-parser/blob/3973c58d759574
 ```c
 void gumbo_tag_from_original_text ( GumboStringPiece * text )
 ```
-
-Extracts the tag name from the original_text field of an element or token by stripping off </> characters and attributes and adjusting the passed-in GumboStringPiece appropriately. The tag name is in the original case and shares a buffer with the original text, to simplify memory management. Behavior is undefined if a string-piece that doesn't represent an HTML tag (<tagname> or </tagname>) is passed in. If the string piece is completely empty (NULL data pointer), then this function will exit successfully as a no-op.
 
 **Native result:** `void`.
 
@@ -439,6 +451,8 @@ Source: [gumbo.h:205](https://github.com/google/gumbo-parser/blob/3973c58d759574
 <a id="method-capi_2671948aec07e0bd"></a>
 ## `gumbo_vector_index_of`
 
+Returns the first index at which an element appears in this vector (testing by pointer equality), or -1 if it never does.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -451,8 +465,6 @@ Source: [gumbo.h:205](https://github.com/google/gumbo-parser/blob/3973c58d759574
 ```c
 int gumbo_vector_index_of ( GumboVector * vector , const void * element )
 ```
-
-Returns the first index at which an element appears in this vector (testing by pointer equality), or -1 if it never does.
 
 **Native result:** `int`.
 

@@ -33,12 +33,7 @@ that reference, not an integer code. The normalized complete left requirement
 alone determines a constructor result's type; initializer length, row boundaries,
 names, and reserve never specialize it. See [type identity](ARRAY_STORAGE.en.md#array-profiles).
 
-This chapter records the author's current positive forms and the acceptance
-conditions for all source carriers. It supplements the
-[grammar](LMX_grammar.en.md#paths),
-[place declarations](LMX_semantics.en.md#receiver-args-only),
-[worked guide](LMX_semantics_guide.en.md#receiver-arities), and
-[complete type contract](CORE_SEQUENCES_REGEX.en.md#types).
+This chapter explains how declarations distinguish type requirements, names, and initializers. It supplements the [grammar](LMX_grammar.en.md#paths), [place declarations](LMX_semantics.en.md#receiver-args-only), [worked guide](LMX_semantics_guide.en.md#receiver-arities), and [complete type contract](CORE_SEQUENCES_REGEX.en.md#types).
 
 <a id="dynamic-computed-type"></a>
 ## Receiving dynamic and computed-type declarations
@@ -221,7 +216,7 @@ For later pointer rebinding, an explicit stage is available:
 destinationPointer := replacement
 ```
 
-Here Source is an existing Structure and destinationPointer is a compatible writable ordinary pointer place. The declaration consumes its one group; the later assignment receives an ordinary pointer RHS. It does not reinterpret a naked lmx-link as a pointer or introduce `@(copy(...))` syntax. This is the group contract recorded in [S5 decision 1](../../design/pointer-forms/S5-SWITCH-CRITERION.md), with the empty-group leaf confirmed in [path review §12](../../design/path-step/REVIEW-DESIGN-PATH-STEP.md). These new consolidated examples are not a production execution receipt.
+Here Source is an existing Structure and destinationPointer is a compatible writable ordinary pointer place. The declaration consumes its one group; the later assignment receives an ordinary pointer RHS. It does not reinterpret a naked lmx-link as a pointer or introduce `@(copy(...))` syntax. This is the group contract recorded in [S5 decision 1](../../design/pointer-forms/S5-SWITCH-CRITERION.md), with the empty-group leaf confirmed in [path review §12](../../design/path-step/REVIEW-DESIGN-PATH-STEP.md).
 
 ## 4. Acceptance across documentation and code
 
@@ -263,7 +258,15 @@ When the required dimensions are available, `arr[5]` and `arr[1][0][1]`
 address the same place without manufacturing row or layer objects. Flat access
 remains available when complete coordinates cannot be resolved.
 
-Every Array object has its primary Lmx instance descriptor in value, with parent/length/storage. `lmx` is a distinct link type to the Array representing a Structure. A bare link used as a value preserves its target Array as a group in the current expression; `@link` yields the ordinary target pointer with the same address value, without an extra indirection. Ordinary pointer RHS and numeric address candidates use existing pointer admission through the conversion table and satisfies; Array RHS through an Array pointer copies into target storage. Address 0 passes ordinary admission, with no special assignment branch. Array value assignment copies into existing target storage and changes none of descriptor, parent, TypeRef, length or storage pointer. Exact shape and snapshot-before-writes still apply. The complete axis requirements select fixed storage with no capacity or dynamic storage with capacity. Only a dynamic instance may omit its optional reserve entry at capacity=length, when `sys\capacity` returns length; fixed capacity/reserve queries are inapplicable. No hidden shape prefix or Lmx field is introduced. A View's system-parent access context remains separate from the primary instance descriptor, shared TYPE and optional dynamic reserve.
+Every Array object has its primary Lmx instance descriptor in value, with parent/length/storage. `lmx` is a distinct link type to the Array representing a Structure. A bare link used as a value preserves its target Array as a group in the current expression; `@link` yields the ordinary target pointer with the same address value, without an extra indirection.
+
+Ordinary pointer RHS and numeric address candidates use existing pointer admission through the conversion table and satisfies; Array RHS through an Array pointer copies into target storage. Address 0 passes ordinary admission, with no special assignment branch.
+
+Array value assignment copies into existing target storage and changes none of descriptor, parent, TypeRef, length or storage pointer. Exact shape and snapshot-before-writes still apply.
+
+The complete axis requirements select fixed storage with no capacity or dynamic storage with capacity. Only a dynamic instance may omit its optional reserve entry at capacity=length, when `sys\capacity` returns length; fixed capacity/reserve queries are inapplicable. No hidden shape prefix or Lmx field is introduced.
+
+A View's system-parent access context remains separate from the primary instance descriptor, shared TYPE and optional dynamic reserve.
 
 The type of a constructor result is determined only by its normalized complete left requirement. Its canonical immutable system Structure is interned when that TYPE is mentioned and directly addressed by TypeRef. Initializer dimensions, names and dynamic reserve do not specialize it. Admission checks compatibility; it does not itself copy or retag a source. Assignment into an existing Array separately copies admitted elements after exact-shape validation. To retain an existing Array's identity and actual TYPE, pass a pointer to it. [Type identity and compatibility](ARRAY_STORAGE.en.md#array-profiles) retain directed admission.
 
@@ -398,25 +401,15 @@ second has P pointer levels to an Array with R axes. P and R are ordinary
 positive integer expressions; each written occurrence is obtained once in
 its consumption order. The first declaration creates a dynamic Array instance, whose pointer elements may be uninitialized; the second creates no Array instance. Both complete TYPE descriptions and the second pointer's Array target description are materialized on mention. The two requirements remain distinct.
 
-The attached count region belongs to the prefix TYPE requirement. It is not
-an Array index, an initializer, a size tail, or the arguments of a subsequent
-call to a constructed type value. The common P0 and receiving-role machinery
-retain these boundaries; a separate parser or textual expansion into N source
-prefix nodes is not introduced. In a completed declaration Frame, `@(name)` and
-`[](name)` use the ordinary NAME contract. In TYPE the attached group is always
-a count and never a description of the base. When an explicit base T is
-written, it follows the attached count: `@(N)T` or `[](N)T`. An Array TYPE
-may end without an element type: `[](3)` is a complete void Array requirement
-with three unspecified axes, as described [above](#omitted-array-element-type).
-In an Array prefix chain the last counted address prefix can also end the
-TYPE with an implicit address base. `[](2)@(3)` is the
-same requirement as `[][]@@@`: two unspecified axes with depth-three
-address elements. `[]@` and `[5]@` have depth-one address elements and one
-axis, unspecified and fixed at five respectively. These are complete TYPEs
-on their own. With `: NAME` the same TYPEs declare places, for example
-`[]@: voidarray`, `[5]@: voidarray` and `[](2)@(3): arr`. An omitted
-initializer still creates an Array descriptor: `[5]@` has fixed storage for five pointer elements (whose values may be uninitialized); the unsized forms are dynamic. These boundaries are determined
-before N is evaluated.
+The attached count region belongs to the prefix TYPE requirement. It is not an Array index, an initializer, a size tail, or the arguments of a subsequent call to a constructed type value. The common P0 and receiving-role machinery retain these boundaries; a separate parser or textual expansion into N source prefix nodes is not introduced.
+
+In a completed declaration Frame, `@(name)` and `[](name)` use the ordinary NAME contract. In TYPE the attached group is always a count and never a description of the base. When an explicit base T is written, it follows the attached count: `@(N)T` or `[](N)T`.
+
+An Array TYPE may end without an element type: `[](3)` is a complete void Array requirement with three unspecified axes, as described [above](#omitted-array-element-type).
+
+In an Array prefix chain the last counted address prefix can also end the TYPE with an implicit address base. `[](2)@(3)` is the same requirement as `[][]@@@`: two unspecified axes with depth-three address elements. `[]@` and `[5]@` have depth-one address elements and one axis, unspecified and fixed at five respectively. These are complete TYPEs on their own.
+
+With `: NAME` the same TYPEs declare places, for example `[]@: voidarray`, `[5]@: voidarray` and `[](2)@(3): arr`. An omitted initializer still creates an Array descriptor: `[5]@` has fixed storage for five pointer elements (whose values may be uninitialized); the unsized forms are dynamic. These boundaries are determined before N is evaluated.
 
 Written Array rank/axis constraints belong to its canonical TypeRef description.
 Unspecified axes remain unspecified except for values derivable from TYPE and
@@ -424,8 +417,6 @@ length for ordinary owned storage. An explicit View has its separately validated
 access context in system parent. Fully specified lengths select fixed storage without capacity; otherwise storage is dynamic. Only dynamic capacity=length can omit a reserve entry. Pointer counts add no Lmx field or user-graph field. See
 [grammar](LMX_grammar.en.md#dynamic-type-postfix) and
 [storage](ARRAY_STORAGE.en.md#dynamic-postfix).
-Array-storage host checks model selected contracts and are **not production
-validation of these dynamic type forms**.
 
 
 <a id="sized-postfix"></a>
@@ -560,20 +551,11 @@ the existing fixed constraints.
 
 Dynamic reserve and admitted dynamic resize retain the same **actual TypeRef** and primary descriptor; resize may change its storage pointer. Fixed size cannot change and fixed Arrays have no reserve/capacity. Ordinary Array assignment copies elements into existing storage and changes neither TypeRef nor any descriptor field. A pointer formal can retain an existing actual Array as an alias; an Array formal has its own construction/copying contract. The [complete identity and compatibility rules](ARRAY_STORAGE.en.md#array-profiles) include equal []int types for lengths two and three, and distinct [2][3]int and [3][2]int types despite equal total lengths.
 
-A rank-one initializer opens its anonymous Structures into one flat element
-stream. At higher ranks, sibling Structures must describe a compatible shape.
-For a flat portion at any depth, the element count must satisfy the product of
-the remaining written extents. The initializer's discovered extents do not
-enter the retained type. A single unspecified size can be derived from TYPE and length by exact
-division by a positive known product. Several unknown sizes, or an unknown
-multiplied by zero, remain unspecified. Flat `[][]int: [1 2 3 4 5 6]`,
-`[0][]int: []`, and `[][0]int: []` are therefore valid storage declarations;
-they do not guess a complete shape. Missing dimensions are an error only when
-a later consumer needs them. Contradictory written sizes, nonrectangular rows,
-or impossible length/product are still errors. No factorization, implicit
-reshape of a ready value, or inference from indentation is performed. The
-[complete algorithm and positive/negative examples](ARRAY_STORAGE.en.md#shape-inference)
-also cover empty Arrays and zero extents.
+A rank-one initializer opens its anonymous Structures into one flat element stream. At higher ranks, sibling Structures must describe a compatible shape. For a flat portion at any depth, the element count must satisfy the product of the remaining written extents. The initializer's discovered extents do not enter the retained type.
+
+A single unspecified size can be derived from TYPE and length by exact division by a positive known product. Several unknown sizes, or an unknown multiplied by zero, remain unspecified. Flat `[][]int: [1 2 3 4 5 6]`, `[0][]int: []`, and `[][0]int: []` are therefore valid storage declarations; they do not guess a complete shape.
+
+Missing dimensions are an error only when a later consumer needs them. Contradictory written sizes, nonrectangular rows, or impossible length/product are still errors. No factorization, implicit reshape of a ready value, or inference from indentation is performed. The [complete algorithm and positive/negative examples](ARRAY_STORAGE.en.md#shape-inference) also cover empty Arrays and zero extents.
 
 `[2]Struct: [a b]` and `Struct[2]:= [a b]` are different constructions. The
 first example has a declaration colon and the sized TYPE head described above.
@@ -588,8 +570,7 @@ head-resolution and receiving-role mechanisms determine TYPE versus VALUE;
 capitalization, trial execution, and a spelling-specific rewrite do not.
 
 Canonical storage and inference rules: [English](ARRAY_STORAGE.en.md#sized-postfix)
-and [Russian](ARRAY_STORAGE.ru.md#sized-postfix). The older host-check totals
-do not constitute production acceptance of these new sized-type forms.
+and [Russian](ARRAY_STORAGE.ru.md#sized-postfix).
 
 
 <a id="type-descriptor"></a>
@@ -648,11 +629,11 @@ Array rank in a type constructor is the positive number of logical axes; `.(d)op
 
 Once cells are selected, the wrapper invokes the base handler without another automatic Map that would erase depth. Unsupported remaining Array cells are diagnosed. Explicit ordinary operations in a user's body are unaffected. Scalars and explicitly held arguments contribute no synthetic axes.
 
-Ordinary Array operators are pointwise, including `*` and `:=`. `[*]` selects
-a matrix/tensor product; `.:` assigns a slice with RHS broadcasting. The element
-contract remains concrete: `[]int` stores ints, `[]@` raw pointers, and `[]lmx`
-validated Structure-link values. Text remains an Array of its character type.
-Unsupported element operations are application diagnostics. A nonoperator lmx returned to an Expression retains the boundary of its target Array, including after computation. Every anonymous group is also an LMX Array/Structure. The selected consumer obtains its value or reads its elements under its own contract; adjacent expressions are not joined. Ordinary pointer RHS and numeric address candidates follow existing pointer admission; an Array RHS through a pointer-to-Array copies into its target storage. `@link` explicitly supplies the ordinary pointer with the same target address. Passing a named Structure explicitly whole uses `@Struct`. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
+Ordinary Array operators are pointwise, including `*` and `:=`. `[*]` selects a matrix/tensor product; `.:` assigns a slice with RHS broadcasting. The element contract remains concrete: `[]int` stores ints, `[]@` raw pointers, and `[]lmx` validated Structure-link values. Text remains an Array of its character type. Unsupported element operations are application diagnostics.
+
+A nonoperator lmx returned to an Expression retains the boundary of its target Array, including after computation. Every anonymous group is also an LMX Array/Structure. The selected consumer obtains its value or reads its elements under its own contract; adjacent expressions are not joined.
+
+Ordinary pointer RHS and numeric address candidates follow existing pointer admission; an Array RHS through a pointer-to-Array copies into its target storage. `@link` explicitly supplies the ordinary pointer with the same target address. Passing a named Structure explicitly whole uses `@Struct`. [Pointer assignment](LMX_semantics.en.md#pointer-assignment).
 
 The Array's primary instance descriptor is in its value. A View's separately required access context is available through its **system parent**. Ordinary construction and deep merge build a derived access context; copy transfers prepared field addresses with shared original targets. Their respective contracts preserve required source/owner relationships, logical region, lifetime and rights. A same-named user field is not a hidden header accessor. Context does not refine an owner's canonical type from initializer rows. Persistent Views initially retain their source and reject invalidating backing/shape/length changes; temporary depth-selected cells cannot escape without retained context or materialization. [Storage and parent contract](ARRAY_STORAGE.en.md#parent-context).
 

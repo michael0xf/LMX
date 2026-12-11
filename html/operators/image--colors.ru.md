@@ -55,6 +55,21 @@ Red:
   image\sdl\CreatePalette(input_ncolors)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Записи палитры инициализируются белым цветом.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_DestroyPalette
+  са: SDL_SetPaletteColors
+  са: SDL_SetSurfacePalette
+
+  </details>
+
   **Реализация C:** [SDL_pixels.c:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-1160)
 
   Источник: [SDL_pixels.h:1246](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1246) · [SDL_pixels.h:1264](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1264)
@@ -75,6 +90,23 @@ Red:
   image\sdl\CreateSurfacePalette(input_surface)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function создает палитру, совместимую с предоставленной поверхностью. Затем палитра возвращается для изменения, и поверхность будет автоматически использовать новую палитру в будущих операциях. Вам не нужно уничтожать возвращенную палитру, она будет освобождена, когда reference count достигнет 0, обычно при уничтожении поверхности.
+
+  Растровые поверхности (с format SDL_PIXELFORMAT_INDEX1LSB или SDL_PIXELFORMAT_INDEX1MSB) будут иметь палитру, инициализированную с 0 как белая и 1 как черная. Другие поверхности получат палитру, инициализированную белым цветом в каждой записи.
+
+  Если эта function вызывается для поверхности, у которой уже есть палитра, на ее замену будет создана новая палитра.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetPaletteColors
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-384)
 
   Источник: [SDL_surface.h:309](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L309) · [SDL_surface.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L338)
@@ -92,6 +124,17 @@ Red:
   ```lm2
   image\sdl\DestroyPalette(input_palette)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, если палитра не изменяется и не уничтожается в другом thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreatePalette
+
+  </details>
 
   **Реализация C:** [SDL_pixels.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-1213)
 
@@ -113,6 +156,17 @@ Red:
   image\sdl\GetSurfacePalette(input_surface)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetSurfacePalette
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-455)
 
   Источник: [SDL_surface.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L363) · [SDL_surface.h:376](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L376)
@@ -132,6 +186,15 @@ Red:
   ```lm2
   image\sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, если палитра не изменяется и не уничтожается в другом thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_pixels.c:1188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-1188)
 
@@ -166,6 +229,22 @@ Red:
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установка палитры сохраняет внутреннюю ссылку на палитру, которую впоследствии можно безопасно уничтожить.
+
+  Одну палитру можно использовать на многих поверхностях.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_CreatePalette
+  са: SDL_GetSurfacePalette
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-424)
 
@@ -287,6 +366,17 @@ Red:
   image\sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatForMasks
+
+  </details>
+
   **Реализация C:** [SDL_pixels.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-227)
 
   Источник: [SDL_pixels.h:1187](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1187) · [SDL_pixels.h:1205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1205)
@@ -307,6 +397,17 @@ Red:
   image\sdl\GetPixelFormatDetails(input_format)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Возвращаемая structure может быть получена из общего глобального cache (т. е. не выделена заново) и, следовательно, не должна изменяться, особенно палитра. Могут возникнуть странные ошибки, такие как `Blit combination not supported`.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_pixels.c:775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-775)
 
   Источник: [SDL_pixels.h:1229](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1229) · [SDL_pixels.h:1244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1244)
@@ -326,6 +427,19 @@ Red:
   ```lm2
   image\sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это вернет `SDL_PIXELFORMAT_UNKNOWN`, если преобразование невозможно.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetMasksForPixelFormat
+
+  </details>
 
   **Реализация C:** [SDL_pixels.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-467)
 
@@ -361,6 +475,15 @@ Red:
   ```
 
   Код соответствует SDL_PIXELFORMAT_RGB24. Альфа-канала в этом формате нет.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_pixels.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-152)
 
@@ -541,6 +664,17 @@ PixelBits:
   image\sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: одни и те же пиксели назначения не должны использоваться из двух thread одновременно. Безопасно использовать одни и те же исходные пиксели из нескольких thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ConvertPixelsAndColorspace
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2455)
 
   Источник: [SDL_surface.h:1151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1151) · [SDL_surface.h:1173](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1173)
@@ -560,6 +694,17 @@ PixelBits:
   ```lm2
   image\sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  безопасность thread: одни и те же пиксели назначения не должны использоваться из двух thread одновременно. Безопасно использовать одни и те же исходные пиксели из нескольких thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ConvertPixels
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:2368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2368)
 
@@ -581,6 +726,24 @@ PixelBits:
   image\sdl\ConvertSurface(input_surface input_format)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function используется для оптимизации изображений для более быстрого *повторного* копирования. Это достигается путем преобразования оригинала и сохранения результата как новой поверхности. Новую оптимизированную поверхность можно затем использовать в качестве источника для будущих блитов, что сделает их быстрее.
+
+  Если вы конвертируете в индексированную поверхность и хотите сопоставить цвета с палитрой, вместо этого вы можете использовать SDL_ConvertSurfaceAndColorspace().
+
+  Если исходная поверхность имеет альтернативные изображения, новая поверхность также будет иметь ссылку на них.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ConvertSurfaceAndColorspace
+  са: SDL_DestroySurface
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:2336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2336)
 
   Источник: [SDL_surface.h:1093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1093) · [SDL_surface.h:1120](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1120)
@@ -601,6 +764,22 @@ PixelBits:
   image\sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function преобразует существующую поверхность в новый format и цветовое пространство и возвращает новую поверхность. Это позволит выполнить любое необходимое преобразование format пикселей и цветового пространства.
+
+  Если исходная поверхность имеет альтернативные изображения, новая поверхность также будет иметь ссылку на них.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_ConvertSurface
+  са: SDL_DestroySurface
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:2176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2176)
 
   Источник: [SDL_surface.h:1122](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1122) · [SDL_surface.h:1149](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1149)
@@ -619,6 +798,22 @@ PixelBits:
   image\sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует весь bit 8 [диапазон 0..255]  при преобразовании компонентов цвета из format пикселей с менее чем 8 bit на каждый компонент RGB (например, полностью белый пиксель в format 16-bit RGB565 вернет [0xff, 0xff, 0xff], а не [0xf8, 0xfc, 0xf8]).
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, если палитра не изменяется.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatDetails
+  са: SDL_GetRGBA
+  са: SDL_MapRGB
+  са: SDL_MapRGBA
+
+  </details>
+
   **Реализация C:** [SDL_pixels.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-1406)
 
   Источник: [SDL_pixels.h:1374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1374) · [SDL_pixels.h:1400](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1400)
@@ -636,6 +831,24 @@ PixelBits:
   ```lm2
   image\sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function использует весь bit 8 [диапазон 0..255]  при преобразовании компонентов цвета из format пикселей с менее чем 8 bit на каждый компонент RGB (например, полностью белый пиксель в format 16-bit RGB565 вернет [0xff, 0xff, 0xff], а не [0xf8, 0xfc, 0xf8]).
+
+  Если поверхность не имеет альфа-компонента, альфа будет возвращена как 0xff (100% непрозрачности).
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, если палитра не изменяется.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatDetails
+  са: SDL_GetRGB
+  са: SDL_MapRGB
+  са: SDL_MapRGBA
+
+  </details>
 
   **Реализация C:** [SDL_pixels.c:1455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-1455)
 
@@ -657,6 +870,18 @@ PixelBits:
   image\sdl\GetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetSurfaceColorMod
+  са: SDL_SetSurfaceAlphaMod
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-864)
 
   Источник: [SDL_surface.h:906](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L906) · [SDL_surface.h:921](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L921)
@@ -676,6 +901,30 @@ PixelBits:
   ```lm2
   image\sdl\MapRGB(input_format input_palette input_r input_g input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function сопоставляет значение цвета RGB с указанным format пикселей и возвращает значение пикселя, наилучшим образом приближающее заданное значение цвета RGB для данного format пикселей.
+
+  Если format имеет палитру (bit 8), будет возвращен index ближайшего соответствующего цвета в палитре.
+
+  Если указанный format пикселей имеет альфа-компонент, он будет возвращен в виде всех bit 1 (полностью непрозрачных).
+
+  Если format пикселя bpp (глубина цвета) меньше 32-bpp, то неиспользуемые старшие bit return value можно безопасно игнорировать (например, в format 16-bpp return value может быть присвоено Uint16 и аналогично Uint8 для format 8-bpp).
+
+  Найдите значение непрозрачного пикселя, соответствующее тройке RGB.
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, если палитра не изменяется.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatDetails
+  са: SDL_GetRGB
+  са: SDL_MapRGBA
+  са: SDL_MapSurfaceRGB
+
+  </details>
 
   **Реализация C:** [SDL_pixels.c:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-1349)
 
@@ -697,6 +946,30 @@ PixelBits:
   image\sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function сопоставляет значение цвета RGBA с указанным format пикселей и возвращает значение пикселя, наилучшим образом приближающее заданное значение цвета RGBA для данного format пикселей.
+
+  Если указанный format пикселей не имеет альфа-компонента, значение альфа будет игнорироваться (как и в format с палитрой).
+
+  Если format имеет палитру (bit 8), будет возвращен index ближайшего соответствующего цвета в палитре.
+
+  Если format пикселя bpp (глубина цвета) меньше 32-bpp, то неиспользуемые старшие bit return value можно безопасно игнорировать (например, в format 16-bpp return value может быть присвоено Uint16 и аналогично Uint8 для format 8-bpp).
+
+  Найдите значение пикселя, соответствующее четверке RGBA.
+
+  безопасность thread: эту function можно безопасно вызывать из любого thread, если палитра не изменяется.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetPixelFormatDetails
+  са: SDL_GetRGBA
+  са: SDL_MapRGB
+  са: SDL_MapSurfaceRGBA
+
+  </details>
+
   **Реализация C:** [SDL_pixels.c:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_pixels.c&lang=ru#line-1378)
 
   Источник: [SDL_pixels.c:1377](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/video/SDL_pixels.c#L1377) · [SDL_pixels.h:1335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_pixels.h#L1335)
@@ -716,6 +989,25 @@ PixelBits:
   ```lm2
   image\sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function сопоставляет значение цвета RGB с указанным format пикселей и возвращает значение пикселя, наилучшим образом приближающее заданное значение цвета RGB для данного format пикселей.
+
+  Если поверхность имеет палитру, будет возвращен index ближайшего совпадающего цвета в палитре.
+
+  Если format пикселей поверхности имеет альфа-компонент, он будет возвращен как все bit 1 (полностью непрозрачные).
+
+  Если format пикселя bpp (глубина цвета) меньше 32-bpp, то неиспользуемые старшие bit return value можно безопасно игнорировать (например, в format 16-bpp return value может быть присвоено Uint16 и аналогично Uint8 для format 8-bpp).
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_MapSurfaceRGBA
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:2745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2745)
 
@@ -737,6 +1029,25 @@ PixelBits:
   image\sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function сопоставляет значение цвета RGBA с указанным format пикселей и возвращает значение пикселя, наилучшим образом приближающее заданное значение цвета RGBA для данного format пикселей.
+
+  Если format пикселей поверхности не имеет альфа-компонента, значение альфа будет игнорироваться (как и в format с палитрой).
+
+  Если поверхность имеет палитру, будет возвращен index ближайшего совпадающего цвета в палитре.
+
+  Если format пикселя bpp (глубина цвета) меньше 32-bpp, то неиспользуемые старшие bit return value можно безопасно игнорировать (например, в format 16-bpp return value может быть присвоено Uint16 и аналогично Uint8 для format 8-bpp).
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_MapSurfaceRGB
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:2750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2750)
 
   Источник: [SDL_surface.h:1623](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1623) · [SDL_surface.h:1655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1655)
@@ -756,6 +1067,17 @@ PixelBits:
   ```lm2
   image\sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это безопасно использовать с src == dst, но не для других перекрывающихся областей.
+
+  безопасность thread: одни и те же пиксели назначения не должны использоваться из двух thread одновременно. Безопасно использовать одни и те же исходные пиксели из нескольких thread.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:2664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2664)
 
@@ -777,6 +1099,17 @@ PixelBits:
   image\sdl\PremultiplySurfaceAlpha(input_surface input_linear)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это безопасно использовать с src == dst, но не для других перекрывающихся областей.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:2674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-2674)
 
   Источник: [SDL_surface.h:1234](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1234) · [SDL_surface.h:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1250)
@@ -796,6 +1129,22 @@ PixelBits:
   ```lm2
   image\sdl\SetSurfaceAlphaMod(input_surface input_alpha)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Когда эта поверхность копируется, во время операции копирования исходное значение альфа модулируется этим значением альфа в соответствии со следующей формулой:
+
+  `srcA = srcA * (alpha / 255)`
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetSurfaceAlphaMod
+  са: SDL_SetSurfaceColorMod
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-842)
 
@@ -825,13 +1174,26 @@ PixelBits:
 
 - [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L69821)
 
-  Преобразует RGB в YUV420 с использованием алгоритма понижающей дискретизации, который минимизирует артефакты, вызванные субдискретизацией цветности. Это медленнее, чем стандартная понижающая дискретизация (усреднение значений 4 UV ). Предполагается, что изображение будет подвергнуто повышению дискретизации с использованием билинейного фильтра. Если вместо этого используется ближайший сосед, изображение с повышенным разрешением может выглядеть хуже, чем при стандартном понижении разрешения. r_ptr, g_ptr, b_ptr:  pointer на исходные каналы r, g и b. Должен указывать на buffer uint8_t, если rgb_bit_depth — это 8, или на buffer uint16_t в противном случае. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. Примечание. Входной bit 16 усекается до bit 14 перед преобразованием в yuv. y_ptr, u_ptr, v_ptr: pointer на каналы назначения y, u и v. Должен указывать на buffer uint8_t, если yuv_bit_depth — это 8, или на buffer uint16_t в противном случае. y_stride, u_stride, v_stride: Расстояние в byte между двумя соседними по вертикали пикселями в каналах y, u и v. Если yuv_bit_depth > 8, , они должны быть кратны 2. ширина, высота: ширина и высота изображения в пикселях зависят от входного rgb_bit_depth. Эта function вызывает SharpYuvConvertWithOptions с function передачи по умолчанию kSharpYuvTransferFunctionSrgb.
+  Преобразует RGB в YUV420 с использованием алгоритма понижающей дискретизации, который минимизирует артефакты, вызванные субдискретизацией цветности. Это медленнее, чем стандартная понижающая дискретизация (усреднение значений 4 UV ). Предполагается, что изображение будет подвергнуто повышению дискретизации с использованием билинейного фильтра.
 
   **Форма вызова [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L69821):**
 
   ```lm2
   image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразует RGB в YUV420 с использованием алгоритма понижающей дискретизации, который минимизирует артефакты, вызванные субдискретизацией цветности. Это медленнее, чем стандартная понижающая дискретизация (усреднение значений 4 UV ). Предполагается, что изображение будет подвергнуто повышению дискретизации с использованием билинейного фильтра.
+
+  Если вместо этого используется ближайший сосед, изображение с повышенным разрешением может выглядеть хуже, чем при стандартном понижении разрешения. r_ptr, g_ptr, b_ptr:  pointer на исходные каналы r, g и b. Должен указывать на buffer uint8_t, если rgb_bit_depth — это 8, или на buffer uint16_t в противном случае. каналы r, g и b. Если rgb_bit_depth > 8, оно должно быть кратно 2. каналы r, g и b.
+
+  Если rgb_bit_depth > 8, оно должно быть кратно 2. Примечание. Входной bit 16 усекается до bit 14 перед преобразованием в yuv. y_ptr, u_ptr, v_ptr: pointer на каналы назначения y, u и v.
+
+  Должен указывать на buffer uint8_t, если yuv_bit_depth — это 8, или на buffer uint16_t в противном случае. y_stride, u_stride, v_stride: Расстояние в byte между двумя соседними по вертикали пикселями в каналах y, u и v. Если yuv_bit_depth > 8, , они должны быть кратны 2. ширина, высота: ширина и высота изображения в пикселях зависят от входного rgb_bit_depth. Эта function вызывает SharpYuvConvertWithOptions с function передачи по умолчанию kSharpYuvTransferFunctionSrgb.
+
+  </details>
 
   **Реализация C:** [sharpyuv.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=ru#line-482)
 
@@ -979,13 +1341,22 @@ PixelBits:
 
 - [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L72616)
 
-  Преобразует необработанный buffer из одного type цвета в другой type цвета на основе структур LodePNGColorMode для описания type входного и выходного цвета. См. справочное руководство в конце этого заголовочного файла, чтобы узнать, какие преобразования цветов поддерживаются. return value = error code LodePNG (0, если все прошло нормально, ошибка, если преобразование не поддерживается). Выходной buffer должен иметь размер (w * h * bpp + 7) / 8, , где bpp — это количество bit на пиксель выходного цветового type (lodepng_get_bpp). Для изображений < 8 bpp в конце не должно быть bit заполнения. Для 16-bit на цвет канала используется format с прямым порядком байтов, как это делает PNG. return value — это error code LodePNG.
+  Преобразует необработанный buffer из одного type цвета в другой type цвета на основе структур LodePNGColorMode для описания type входного и выходного цвета. См. справочное руководство в конце этого заголовочного файла, чтобы узнать, какие преобразования цветов поддерживаются. return value = error code LodePNG (0, если все прошло нормально, ошибка, если преобразование не поддерживается). Выходной buffer должен иметь размер (w * h * bpp + 7) / 8, , где bpp — это количество bit на пиксель выходного цветового type (lodepng_get_bpp).
 
   **Форма вызова [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L72616):**
 
   ```lm2
   image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Преобразует необработанный buffer из одного type цвета в другой type цвета на основе структур LodePNGColorMode для описания type входного и выходного цвета. См. справочное руководство в конце этого заголовочного файла, чтобы узнать, какие преобразования цветов поддерживаются. return value = error code LodePNG (0, если все прошло нормально, ошибка, если преобразование не поддерживается). Выходной buffer должен иметь размер (w * h * bpp + 7) / 8, , где bpp — это количество bit на пиксель выходного цветового type (lodepng_get_bpp).
+
+  Для изображений < 8 bpp в конце не должно быть bit заполнения. Для 16-bit на цвет канала используется format с прямым порядком байтов, как это делает PNG. return value — это error code LodePNG.
+
+  </details>
 
   **Реализация C в исходном .cpp:** [lodepng.cpp:3882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=ru#line-3882)
 
@@ -1175,6 +1546,22 @@ TryPng:
   image\sdl\GetSurfaceColorKey(input_surface input_key)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цветовой ключ — это пиксель format, используемого поверхностью, сгенерированный SDL_MapRGB().
+
+  Если на поверхности не включен цветовой ключ, эта function возвращает false.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetSurfaceColorKey
+  са: SDL_SurfaceHasColorKey
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-680)
 
   Источник: [SDL_surface.h:814](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L814) · [SDL_surface.h:834](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L834)
@@ -1194,6 +1581,18 @@ TryPng:
   ```lm2
   image\sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetSurfaceAlphaMod
+  са: SDL_SetSurfaceColorMod
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-815)
 
@@ -1215,6 +1614,19 @@ TryPng:
   image\sdl\GetSurfaceColorspace(input_surface)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цветовое пространство по умолчанию равно SDL_COLORSPACE_SRGB_LINEAR для format с плавающей запятой, SDL_COLORSPACE_HDR10 для битовых format 10, SDL_COLORSPACE_SRGB для других поверхностей RGB и SDL_COLORSPACE_BT709_FULL для texture YUV.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetSurfaceColorspace
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-318)
 
   Источник: [SDL_surface.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L289) · [SDL_surface.h:307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L307)
@@ -1234,6 +1646,23 @@ TryPng:
   ```lm2
   image\sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Цветовой ключ определяет значение пикселя, которое будет считаться прозрачным при блитировании. Например, это можно использовать, чтобы указать, что голубые пиксели должны считаться прозрачными и, следовательно, не отображаться.
+
+  Это пиксель format, используемого поверхностью, сгенерированный SDL_MapRGB().
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetSurfaceColorKey
+  са: SDL_SetSurfaceRLE
+  са: SDL_SurfaceHasColorKey
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-641)
 
@@ -1255,6 +1684,22 @@ TryPng:
   image\sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Когда эта поверхность копируется, во время операции копирования каждый исходный цветовой канал модулируется соответствующим значением цвета в соответствии со следующей формулой:
+
+  `srcC = srcC * (color / 255)`
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetSurfaceColorMod
+  са: SDL_SetSurfaceAlphaMod
+
+  </details>
+
   **Реализация C:** [SDL_surface.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-791)
 
   Источник: [SDL_surface.h:836](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L836) · [SDL_surface.h:860](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L860)
@@ -1274,6 +1719,19 @@ TryPng:
   ```lm2
   image\sdl\SetSurfaceColorspace(input_surface input_colorspace)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Установка цветового пространства не меняет пиксели, а только то, как они интерпретируются в операциях с цветом.
+
+  потокобезопасность: эту function можно вызывать в разных thread с разными поверхностями.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_GetSurfaceColorspace
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-308)
 
@@ -1308,6 +1766,20 @@ TryPng:
   ```
 
   После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Безопасно передать NULL `surface` here; он вернет ложь.
+
+  Функцию можно вызывать из любого потока.
+
+  Функция доступна с версии SDL 3.2.0.
+
+  sa: SDL_SetSurfaceColorKey
+  са: SDL_GetSurfaceColorKey
+
+  </details>
 
   **Реализация C:** [SDL_surface.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=ru#line-667)
 

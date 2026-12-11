@@ -46,6 +46,26 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\CreateGPUDevice(input_format_flags input_debug_mode input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The GPU driver name can be one of the following:
+
+  - "vulkan": [Vulkan](CategoryGPU#vulkan)
+  - "direct3d12": [D3D12](CategoryGPU#d3d12)
+  - "metal": [Metal](CategoryGPU#metal)
+  - NULL: let SDL pick the optimal driver
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUDeviceWithProperties
+  sa: SDL_GetGPUShaderFormats
+  sa: SDL_GetGPUDeviceDriver
+  sa: SDL_DestroyGPUDevice
+  sa: SDL_GPUSupportsShaderFormats
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-695)
 
   Source: [SDL_gpu.h:2230](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2230) · [SDL_gpu.h:2256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2256)
@@ -67,6 +87,116 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\CreateGPUDeviceWithProperties(input_props)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These are the supported properties:
+
+  - `SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN`: enable debug mode
+  properties and validations, defaults to true.
+  - `SDL_PROP_GPU_DEVICE_CREATE_PREFERLOWPOWER_BOOLEAN`: enable to prefer
+  energy efficiency over maximum GPU performance, defaults to false.
+  - `SDL_PROP_GPU_DEVICE_CREATE_VERBOSE_BOOLEAN`: enable to automatically log
+  useful debug information on device creation, defaults to true.
+  - `SDL_PROP_GPU_DEVICE_CREATE_NAME_STRING`: the name of the GPU driver to
+  use, if a specific one is desired.
+  - `SDL_PROP_GPU_DEVICE_CREATE_FEATURE_CLIP_DISTANCE_BOOLEAN`: Enable Vulkan
+  device feature shaderClipDistance. If disabled, clip distances are not
+  supported in shader code: gl_ClipDistance[] built-ins of GLSL,
+  SV_ClipDistance0/1 semantics of HLSL and [[clip_distance]] attribute of
+  Metal. Disabling optional features allows the application to run on some
+  older Android devices. Defaults to true.
+  - `SDL_PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN`: Enable
+  Vulkan device feature depthClamp. If disabled, there is no depth clamp
+  support and enable_depth_clip in SDL_GPURasterizerState must always be
+  set to true. Disabling optional features allows the application to run on
+  some older Android devices. Defaults to true.
+  - `SDL_PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN`:
+  Enable Vulkan device feature drawIndirectFirstInstance. If disabled, the
+  argument first_instance of SDL_GPUIndirectDrawCommand must be set to
+  zero. Disabling optional features allows the application to run on some
+  older Android devices. Defaults to true.
+  - `SDL_PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN`: Enable Vulkan
+  device feature samplerAnisotropy. If disabled, enable_anisotropy of
+  SDL_GPUSamplerCreateInfo must be set to false. Disabling optional
+  features allows the application to run on some older Android devices.
+  Defaults to true.
+
+  These are the current shader format properties:
+
+  - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_PRIVATE_BOOLEAN`: The app is able to
+  provide shaders for an NDA platform.
+  - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN`: The app is able to
+  provide SPIR-V shaders if applicable.
+  - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXBC_BOOLEAN`: The app is able to
+  provide DXBC shaders if applicable
+  - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN`: The app is able to
+  provide DXIL shaders if applicable.
+  - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN`: The app is able to
+  provide MSL shaders if applicable.
+  - `SDL_PROP_GPU_DEVICE_CREATE_SHADERS_METALLIB_BOOLEAN`: The app is able to
+  provide Metal shader libraries if applicable.
+
+  With the D3D12 backend:
+
+  - `SDL_PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING`: the prefix to
+  use for all vertex semantics, default is "TEXCOORD".
+  - `SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN`: By
+  default, Resourcing Binding Tier 2 is required for D3D12 support.
+  However, an application can set this property to true to enable Tier 1
+  support, if (and only if) the application uses 8 or fewer storage
+  resources across all shader stages. As of writing, this property is
+  useful for targeting Intel Haswell and Broadwell GPUs; other hardware
+  either supports Tier 2 Resource Binding or does not support D3D12 in any
+  capacity. Defaults to false.
+  - `SDL_PROP_GPU_DEVICE_CREATE_D3D12_AGILITY_SDK_VERSION_NUMBER`: Certain
+  feature checks are only possible on Windows 11 by default. By setting
+  this alongside `SDL_PROP_GPU_DEVICE_CREATE_D3D12_AGILITY_SDK_PATH_STRING`
+  and vendoring D3D12Core.dll from the D3D12 Agility SDK, you can make
+  those feature checks possible on older platforms. The version you provide
+  must match the one given in the DLL.
+  - `SDL_PROP_GPU_DEVICE_CREATE_D3D12_AGILITY_SDK_PATH_STRING`: Certain
+  feature checks are only possible on Windows 11 by default. By setting
+  this alongside
+  `SDL_PROP_GPU_DEVICE_CREATE_D3D12_AGILITY_SDK_VERSION_NUMBER` and
+  vendoring D3D12Core.dll from the D3D12 Agility SDK, you can make those
+  feature checks possible on older platforms. The path you provide must be
+  relative to the executable path of your app. Be sure not to put the DLL
+  in the same directory as the exe; Microsoft strongly advises against
+  this!
+
+  With the Vulkan backend:
+
+  - `SDL_PROP_GPU_DEVICE_CREATE_VULKAN_REQUIRE_HARDWARE_ACCELERATION_BOOLEAN`:
+  By default, Vulkan device enumeration includes drivers of all types,
+  including software renderers (for example, the Lavapipe Mesa driver).
+  This can be useful if your application _requires_ SDL_GPU, but if you can
+  provide your own fallback renderer (for example, an OpenGL renderer) this
+  property can be set to true. Defaults to false.
+  - `SDL_PROP_GPU_DEVICE_CREATE_VULKAN_OPTIONS_POINTER`: a pointer to an
+  SDL_GPUVulkanOptions structure to be processed during device creation.
+  This allows configuring a variety of Vulkan-specific options such as
+  increasing the API version and opting into extensions aside from the
+  minimal set SDL requires.
+
+  With the Metal backend: -
+  `SDL_PROP_GPU_DEVICE_CREATE_METAL_ALLOW_MACFAMILY1_BOOLEAN`: By default,
+  macOS support requires what Apple calls "MTLGPUFamilyMac2" hardware or
+  newer. However, an application can set this property to true to enable
+  support for "MTLGPUFamilyMac1" hardware, if (and only if) the application
+  does not write to sRGB textures. (For history's sake: MacFamily1 also does
+  not support indirect command buffers, MSAA depth resolve, and stencil
+  resolve/feedback, but these are not exposed features in SDL_GPU.)
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetGPUShaderFormats
+  sa: SDL_GetGPUDeviceDriver
+  sa: SDL_DestroyGPUDevice
+  sa: SDL_GPUSupportsProperties
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-713)
 
   Source: [SDL_gpu.h:2261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2261) · [SDL_gpu.h:2373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2373)
@@ -87,6 +217,35 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\CreateRenderer(input_window input_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you want a specific renderer, you can specify its name here. A list of
+  available renderers can be obtained by calling SDL_GetRenderDriver()
+  multiple times, with indices from 0 to SDL_GetNumRenderDrivers()-1. If you
+  don't need a specific renderer, specify NULL and SDL will attempt to choose
+  the best option for you, based on what is available on the user's system.
+
+  If `name` is a comma-separated list, SDL will try each name, in the order
+  listed, until one succeeds or all of them fail.
+
+  By default the rendering size matches the window size in pixels, but you
+  can call SDL_SetRenderLogicalPresentation() to change the content size and
+  scaling options.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateRendererWithProperties
+  sa: SDL_CreateSoftwareRenderer
+  sa: SDL_DestroyRenderer
+  sa: SDL_GetNumRenderDrivers
+  sa: SDL_GetRenderDriver
+  sa: SDL_GetRendererName
+
+  </details>
 
   **C implementation:** [SDL_render.c:1281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1281)
 
@@ -121,6 +280,66 @@ For example, window rendering creates a graphics device, associates the window w
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  These are the supported properties:
+
+  - `SDL_PROP_RENDERER_CREATE_NAME_STRING`: the name of the rendering driver
+  to use, if a specific one is desired
+  - `SDL_PROP_RENDERER_CREATE_WINDOW_POINTER`: the window where rendering is
+  displayed, required if this isn't a software renderer using a surface
+  - `SDL_PROP_RENDERER_CREATE_SURFACE_POINTER`: the surface where rendering
+  is displayed, if you want a software renderer without a window
+  - `SDL_PROP_RENDERER_CREATE_OUTPUT_COLORSPACE_NUMBER`: an SDL_Colorspace
+  value describing the colorspace for output to the display, defaults to
+  SDL_COLORSPACE_SRGB. The direct3d11, direct3d12, and metal renderers
+  support SDL_COLORSPACE_SRGB_LINEAR, which is a linear color space and
+  supports HDR output. If you select SDL_COLORSPACE_SRGB_LINEAR, drawing
+  still uses the sRGB colorspace, but values can go beyond 1.0 and float
+  (linear) format textures can be used for HDR content.
+  - `SDL_PROP_RENDERER_CREATE_PRESENT_VSYNC_NUMBER`: non-zero if you want
+  present synchronized with the refresh rate. This property can take any
+  value that is supported by SDL_SetRenderVSync() for the renderer.
+
+  With the SDL GPU renderer (since SDL 3.4.0):
+
+  - `SDL_PROP_RENDERER_CREATE_GPU_DEVICE_POINTER`: the device to use with the
+  renderer, optional.
+  - `SDL_PROP_RENDERER_CREATE_GPU_SHADERS_SPIRV_BOOLEAN`: the app is able to
+  provide SPIR-V shaders to SDL_GPURenderState, optional.
+  - `SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXIL_BOOLEAN`: the app is able to
+  provide DXIL shaders to SDL_GPURenderState, optional.
+  - `SDL_PROP_RENDERER_CREATE_GPU_SHADERS_MSL_BOOLEAN`: the app is able to
+  provide MSL shaders to SDL_GPURenderState, optional.
+
+  With the vulkan renderer:
+
+  - `SDL_PROP_RENDERER_CREATE_VULKAN_INSTANCE_POINTER`: the VkInstance to use
+  with the renderer, optional.
+  - `SDL_PROP_RENDERER_CREATE_VULKAN_SURFACE_NUMBER`: the VkSurfaceKHR to use
+  with the renderer, optional.
+  - `SDL_PROP_RENDERER_CREATE_VULKAN_PHYSICAL_DEVICE_POINTER`: the
+  VkPhysicalDevice to use with the renderer, optional.
+  - `SDL_PROP_RENDERER_CREATE_VULKAN_DEVICE_POINTER`: the VkDevice to use
+  with the renderer, optional.
+  - `SDL_PROP_RENDERER_CREATE_VULKAN_GRAPHICS_QUEUE_FAMILY_INDEX_NUMBER`: the
+  queue family index used for rendering.
+  - `SDL_PROP_RENDERER_CREATE_VULKAN_PRESENT_QUEUE_FAMILY_INDEX_NUMBER`: the
+  queue family index used for presentation.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateProperties
+  sa: SDL_CreateRenderer
+  sa: SDL_CreateSoftwareRenderer
+  sa: SDL_DestroyRenderer
+  sa: SDL_GetRendererName
+
+  </details>
+
   **C implementation:** [SDL_render.c:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1047)
 
   Source: [SDL_render.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L275) · [SDL_render.h:337](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L337)
@@ -142,6 +361,18 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\CreateWindowAndRenderer(input_title input_width input_height input_window_flags input_window input_renderer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateRenderer
+  sa: SDL_CreateWindow
+
+  </details>
+
   **C implementation:** [SDL_render.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-955)
 
   Source: [SDL_render.h:218](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L218) · [SDL_render.h:238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L238)
@@ -160,6 +391,15 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\DestroyGPUDevice(input_device)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUDevice
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-753)
 
   Source: [SDL_gpu.h:2426](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2426) · [SDL_gpu.h:2435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2435)
@@ -177,6 +417,19 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\DestroyRenderer(input_renderer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called before destroying the associated window.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateRenderer
+
+  </details>
 
   **C implementation:** [SDL_render.c:5704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5704)
 
@@ -198,6 +451,24 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\Metal_CreateView(input_window)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  On macOS, this does *not* associate a MTLDevice with the CAMetalLayer on
+  its own. It is up to user code to do that.
+
+  The returned handle can be casted directly to a NSView or UIView. To access
+  the backing CAMetalLayer, call SDL_Metal_GetLayer().
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Metal_DestroyView
+  sa: SDL_Metal_GetLayer
+
+  </details>
+
   **C implementation:** [SDL_video.c:6411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6411)
 
   Source: [SDL_metal.h:55](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_metal.h#L55) · [SDL_metal.h:75](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_metal.h#L75)
@@ -216,6 +487,20 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\Metal_DestroyView(input_view)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called before SDL_DestroyWindow, if SDL_Metal_CreateView was
+  called after SDL_CreateWindow.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Metal_CreateView
+
+  </details>
+
   **C implementation:** [SDL_video.c:6436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6436)
 
   Source: [SDL_metal.h:77](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_metal.h#L77) · [SDL_metal.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_metal.h#L91)
@@ -233,6 +518,15 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\ReleaseWindowFromGPUDevice(input_device input_window)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ClaimWindowForGPUDevice
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3254)
 
@@ -255,6 +549,23 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\Vulkan_CreateSurface(input_window input_instance input_allocator input_surface)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `window` must have been created with the `SDL_WINDOW_VULKAN` flag and
+  `instance` must have been created with extensions returned by
+  SDL_Vulkan_GetInstanceExtensions() enabled.
+
+  If `allocator` is NULL, Vulkan will use the system default allocator. This
+  argument is passed directly to Vulkan and isn't used by SDL itself.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Vulkan_GetInstanceExtensions
+  sa: SDL_Vulkan_DestroySurface
+
+  </details>
+
   **C implementation:** [SDL_video.c:6332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6332)
 
   Source: [SDL_vulkan.h:202](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_vulkan.h#L202) · [SDL_vulkan.h:226](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_vulkan.h#L226)
@@ -272,6 +583,26 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\Vulkan_DestroySurface(input_instance input_surface input_allocator)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called before SDL_DestroyWindow, if SDL_Vulkan_CreateSurface
+  was called after SDL_CreateWindow.
+
+  The `instance` must have been created with extensions returned by
+  SDL_Vulkan_GetInstanceExtensions() enabled and `surface` must have been
+  created successfully by an SDL_Vulkan_CreateSurface() call.
+
+  If `allocator` is NULL, Vulkan will use the system default allocator. This
+  argument is passed directly to Vulkan and isn't used by SDL itself.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Vulkan_GetInstanceExtensions
+  sa: SDL_Vulkan_CreateSurface
+
+  </details>
 
   **C implementation:** [SDL_video.c:6372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6372)
 
@@ -841,6 +1172,45 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\AcquireGPUSwapchainTexture(input_command_buffer input_window input_swapchain_texture input_swapchain_texture_width input_swapchain_texture_height)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When a swapchain texture is acquired on a command buffer, it will
+  automatically be submitted for presentation when the command buffer is
+  submitted. The swapchain texture should only be referenced by the command
+  buffer used to acquire it.
+
+  This function will fill the swapchain texture handle with NULL if too many
+  frames are in flight. This is not an error. This NULL pointer should not be
+  passed back into SDL. Instead, it should be considered as an indication to
+  wait until the swapchain is available.
+
+  If you use this function, it is possible to create a situation where many
+  command buffers are allocated while the rendering context waits for the GPU
+  to catch up, which will cause memory usage to grow. You should use
+  SDL_WaitAndAcquireGPUSwapchainTexture() unless you know what you are doing
+  with timing.
+
+  The swapchain texture is managed by the implementation and must not be
+  freed by the user. You MUST NOT call this function from any thread other
+  than the one that created the window.
+
+  threadsafety: This function should only be called from the thread that
+  created the window.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ClaimWindowForGPUDevice
+  sa: SDL_SubmitGPUCommandBuffer
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+  sa: SDL_CancelGPUCommandBuffer
+  sa: SDL_GetWindowSizeInPixels
+  sa: SDL_WaitForGPUSwapchain
+  sa: SDL_WaitAndAcquireGPUSwapchainTexture
+  sa: SDL_SetGPUAllowedFramesInFlight
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:3331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3331)
 
   Source: [SDL_gpu.h:4242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4242) · [SDL_gpu.h:4290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4290)
@@ -862,6 +1232,30 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\ClaimWindowForGPUDevice(input_device input_window)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This must be called before SDL_AcquireGPUSwapchainTexture is called using
+  the window. You should only call this function from the thread that created
+  the window.
+
+  The swapchain will be created with SDL_GPU_SWAPCHAINCOMPOSITION_SDR and
+  SDL_GPU_PRESENTMODE_VSYNC. If you want to have different swapchain
+  parameters, you must call SDL_SetGPUSwapchainParameters after claiming the
+  window.
+
+  threadsafety: This function should only be called from the thread that
+  created the window.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WaitAndAcquireGPUSwapchainTexture
+  sa: SDL_ReleaseWindowFromGPUDevice
+  sa: SDL_WindowSupportsGPUPresentMode
+  sa: SDL_WindowSupportsGPUSwapchainComposition
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:3235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3235)
 
   Source: [SDL_gpu.h:4124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4124) · [SDL_gpu.h:4151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4151)
@@ -881,6 +1275,15 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\GetGPUSwapchainTextureFormat(input_device input_window)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that this format can change if the swapchain parameters change.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3315)
 
@@ -903,6 +1306,15 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\GetRenderWindow(input_renderer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_render.c:1344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1344)
 
   Source: [SDL_render.h:436](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L436) · [SDL_render.h:447](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L447)
@@ -923,6 +1335,25 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\RenderCoordinatesFromWindow(input_renderer input_window_x input_window_y input_x input_y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This takes into account several states:
+
+  - The window dimensions.
+  - The logical presentation settings (SDL_SetRenderLogicalPresentation)
+  - The scale (SDL_SetRenderScale)
+  - The viewport (SDL_SetRenderViewport)
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderLogicalPresentation
+  sa: SDL_SetRenderScale
+
+  </details>
 
   **C implementation:** [SDL_render.c:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3043)
 
@@ -945,6 +1376,26 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\RenderCoordinatesToWindow(input_renderer input_x input_y input_window_x input_window_y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This takes into account several states:
+
+  - The window dimensions.
+  - The logical presentation settings (SDL_SetRenderLogicalPresentation)
+  - The scale (SDL_SetRenderScale)
+  - The viewport (SDL_SetRenderViewport)
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SetRenderLogicalPresentation
+  sa: SDL_SetRenderScale
+  sa: SDL_SetRenderViewport
+
+  </details>
+
   **C implementation:** [SDL_render.c:3074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-3074)
 
   Source: [SDL_render.h:1655](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1655) · [SDL_render.h:1683](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L1683)
@@ -965,6 +1416,24 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\SetGPUSwapchainParameters(input_device input_window input_swapchain_composition input_present_mode)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function will fail if the requested present mode or swapchain
+  composition are unsupported by the device. Check if the parameters are
+  supported via SDL_WindowSupportsGPUPresentMode /
+  SDL_WindowSupportsGPUSwapchainComposition prior to calling this function.
+
+  SDL_GPU_PRESENTMODE_VSYNC with SDL_GPU_SWAPCHAINCOMPOSITION_SDR is always
+  supported.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_WindowSupportsGPUPresentMode
+  sa: SDL_WindowSupportsGPUSwapchainComposition
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3270)
 
@@ -1000,6 +1469,18 @@ For example, window rendering creates a graphics device, associates the window w
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The `instance` must have been created with extensions returned by
+  SDL_Vulkan_GetInstanceExtensions() enabled.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Vulkan_GetInstanceExtensions
+
+  </details>
+
   **C implementation:** [SDL_video.c:6381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6381)
 
   Source: [SDL_vulkan.h:258](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_vulkan.h#L258) · [SDL_vulkan.h:275](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_vulkan.h#L275)
@@ -1020,6 +1501,38 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\WaitAndAcquireGPUSwapchainTexture(input_command_buffer input_window input_swapchain_texture input_swapchain_texture_width input_swapchain_texture_height)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When a swapchain texture is acquired on a command buffer, it will
+  automatically be submitted for presentation when the command buffer is
+  submitted. The swapchain texture should only be referenced by the command
+  buffer used to acquire it. It is an error to call
+  SDL_CancelGPUCommandBuffer() after a swapchain texture is acquired.
+
+  This function can fill the swapchain texture handle with NULL in certain
+  cases, for example if the window is minimized. This is not an error. You
+  should always make sure to check whether the pointer is NULL before
+  actually using it.
+
+  The swapchain texture is managed by the implementation and must not be
+  freed by the user. You MUST NOT call this function from any thread other
+  than the one that created the window.
+
+  The swapchain texture is write-only and cannot be used as a sampler or for
+  another reading operation.
+
+  threadsafety: This function should only be called from the thread that
+  created the window.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_SubmitGPUCommandBuffer
+  sa: SDL_SubmitGPUCommandBufferAndAcquireFence
+  sa: SDL_AcquireGPUSwapchainTexture
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3384)
 
@@ -1042,6 +1555,20 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\WaitForGPUSwapchain(input_device input_window)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called from the thread that
+  created the window.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_AcquireGPUSwapchainTexture
+  sa: SDL_WaitAndAcquireGPUSwapchainTexture
+  sa: SDL_SetGPUAllowedFramesInFlight
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:3369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3369)
 
   Source: [SDL_gpu.h:4297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4297) · [SDL_gpu.h:4314](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4314)
@@ -1062,6 +1589,17 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\WindowSupportsGPUPresentMode(input_device input_window input_present_mode)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The window must be claimed before calling this function.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ClaimWindowForGPUDevice
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:3213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3213)
 
   Source: [SDL_gpu.h:4105](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4105) · [SDL_gpu.h:4119](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L4119)
@@ -1081,6 +1619,19 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\WindowSupportsGPUSwapchainComposition(input_device input_window input_swapchain_composition)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The window must be claimed before calling this function.
+
+  Submission/Presentation
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_ClaimWindowForGPUDevice
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-3191)
 
@@ -2296,6 +2847,26 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\AddVulkanRenderSemaphores(input_renderer input_wait_stage_mask input_wait_semaphore input_signal_semaphore)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The Vulkan renderer will wait for `wait_semaphore` before submitting
+  rendering commands and signal `signal_semaphore` after rendering commands
+  are complete for this frame.
+
+  This should be called each frame that you want semaphore synchronization.
+  The Vulkan renderer may have multiple frames in flight on the GPU, so you
+  should have multiple semaphores that are used for synchronization. Querying
+  SDL_PROP_RENDERER_VULKAN_SWAPCHAIN_IMAGE_COUNT_NUMBER will give you the
+  maximum number of semaphores you'll need.
+
+  threadsafety: It is **NOT** safe to call this function from two threads at
+  once.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_render.c:5757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5757)
 
   Source: [SDL_render.h:2731](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2731) · [SDL_render.h:2759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2759)
@@ -2316,6 +2887,25 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\GetRenderMetalCommandEncoder(input_renderer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns `void *`, so SDL doesn't have to include Metal's
+  headers, but it can be safely cast to an `id<MTLRenderCommandEncoder>`.
+
+  This will return NULL if Metal refuses to give SDL a drawable to render to,
+  which might happen if the window is hidden/minimized/offscreen. This
+  doesn't apply to command encoders for render targets, just the window's
+  backbuffer. Check your return values!
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderMetalLayer
+
+  </details>
 
   **C implementation:** [SDL_render.c:5746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5746)
 
@@ -2338,6 +2928,20 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\GetRenderMetalLayer(input_renderer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns `void *`, so SDL doesn't have to include Metal's
+  headers, but it can be safely cast to a `CAMetalLayer *`.
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_GetRenderMetalCommandEncoder
+
+  </details>
+
   **C implementation:** [SDL_render.c:5735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-5735)
 
   Source: [SDL_render.h:2689](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2689) · [SDL_render.h:2705](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L2705)
@@ -2357,6 +2961,15 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\Metal_GetLayer(input_view)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function should only be called on the main thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_video.c:6443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6443)
 
@@ -2379,6 +2992,26 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\Vulkan_GetInstanceExtensions(input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called after either calling SDL_Vulkan_LoadLibrary() or
+  creating an SDL_Window with the `SDL_WINDOW_VULKAN` flag.
+
+  On return, the variable pointed to by `count` will be set to the number of
+  elements returned, suitable for using with
+  VkInstanceCreateInfo::enabledExtensionCount, and the returned array can be
+  used with VkInstanceCreateInfo::ppEnabledExtensionNames, for calling
+  Vulkan's vkCreateInstance API.
+
+  You should not free the returned array; it is owned by SDL.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Vulkan_CreateSurface
+
+  </details>
+
   **C implementation:** [SDL_video.c:6327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6327)
 
   Source: [SDL_vulkan.h:178](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_vulkan.h#L178) · [SDL_vulkan.h:200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_vulkan.h#L200)
@@ -2399,6 +3032,24 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\Vulkan_GetVkGetInstanceProcAddr()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called after either calling SDL_Vulkan_LoadLibrary() or
+  creating an SDL_Window with the `SDL_WINDOW_VULKAN` flag.
+
+  The actual type of the returned function pointer is
+  PFN_vkGetInstanceProcAddr, but that isn't available because the Vulkan
+  headers are not included here. You should cast the return value of this
+  function to that type, e.g.
+
+  `vkGetInstanceProcAddr =
+  (PFN_vkGetInstanceProcAddr)SDL_Vulkan_GetVkGetInstanceProcAddr();`
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_video.c:6298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6298)
 
@@ -2435,6 +3086,54 @@ For example, window rendering creates a graphics device, associates the window w
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This should be called after initializing the video driver, but before
+  creating any Vulkan windows. If no Vulkan loader library is loaded, the
+  default library will be loaded upon creation of the first Vulkan window.
+
+  SDL keeps a counter of how many times this function has been successfully
+  called, so it is safe to call this function multiple times, so long as it
+  is eventually paired with an equivalent number of calls to
+  SDL_Vulkan_UnloadLibrary. The `path` argument is ignored unless there is no
+  library currently loaded, and and the library isn't actually unloaded until
+  there have been an equivalent number of calls to SDL_Vulkan_UnloadLibrary.
+
+  It is fairly common for Vulkan applications to link with libvulkan instead
+  of explicitly loading it at run time. This will work with SDL provided the
+  application links to a dynamic library and both it and SDL use the same
+  search path.
+
+  If you specify a non-NULL `path`, an application should retrieve all of the
+  Vulkan functions it uses from the dynamic library using
+  SDL_Vulkan_GetVkGetInstanceProcAddr unless you can guarantee `path` points
+  to the same vulkan loader library the application linked to.
+
+  On Apple devices, if `path` is NULL, SDL will attempt to find the
+  `vkGetInstanceProcAddr` address within all the Mach-O images of the current
+  process. This is because it is fairly common for Vulkan applications to
+  link with libvulkan (and historically MoltenVK was provided as a static
+  library). If it is not found, on macOS, SDL will attempt to load
+  `vulkan.framework/vulkan`, `libvulkan.1.dylib`,
+  `MoltenVK.framework/MoltenVK`, and `libMoltenVK.dylib`, in that order. On
+  iOS, SDL will attempt to load `libMoltenVK.dylib`. Applications using a
+  dynamic framework or .dylib must ensure it is included in its application
+  bundle.
+
+  On non-Apple devices, application linking with a static libvulkan is not
+  supported. Either do not link to the Vulkan loader or link to a dynamic
+  library version.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Vulkan_GetVkGetInstanceProcAddr
+  sa: SDL_Vulkan_UnloadLibrary
+
+  </details>
+
   **C implementation:** [SDL_video.c:6274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6274)
 
   Source: [SDL_vulkan.h:83](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_vulkan.h#L83) · [SDL_vulkan.h:133](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_vulkan.h#L133)
@@ -2452,6 +3151,28 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\Vulkan_UnloadLibrary()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  SDL keeps a counter of how many times this function has been called, so it
+  is safe to call this function multiple times, so long as it is paired with
+  an equivalent number of calls to SDL_Vulkan_LoadLibrary. The library isn't
+  actually unloaded until there have been an equivalent number of calls to
+  SDL_Vulkan_UnloadLibrary.
+
+  Once the library has actually been unloaded, if any Vulkan instances
+  remain, they will likely crash the program. Clean up any existing Vulkan
+  resources, and destroy appropriate windows, renderers and GPU devices
+  before calling this function.
+
+  threadsafety: This function is not thread safe.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_Vulkan_LoadLibrary
+
+  </details>
 
   **C implementation:** [SDL_video.c:6311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_video.c&lang=en#line-6311)
 
@@ -4177,6 +4898,15 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\GPUSupportsProperties(input_props)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUDeviceWithProperties
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-685)
 
   Source: [SDL_gpu.h:2217](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2217) · [SDL_gpu.h:2227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2227)
@@ -4197,6 +4927,15 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\GPUSupportsShaderFormats(input_format_flags input_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateGPUDevice
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-668)
 
   Source: [SDL_gpu.h:2200](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2200) · [SDL_gpu.h:2213](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2213)
@@ -4216,6 +4955,13 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\GetGPUDeviceDriver(input_device)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_gpu.c:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-781)
 
@@ -4238,6 +4984,106 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\GetGPUDeviceProperties(input_device)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  All properties are optional and may differ between GPU backends and SDL
+  versions.
+
+  The following properties are provided by SDL:
+
+  `SDL_PROP_GPU_DEVICE_NAME_STRING`: Contains the name of the underlying
+  device as reported by the system driver. This string has no standardized
+  format, is highly inconsistent between hardware devices and drivers, and is
+  able to change at any time. Do not attempt to parse this string as it is
+  bound to fail at some point in the future when system drivers are updated,
+  new hardware devices are introduced, or when SDL adds new GPU backends or
+  modifies existing ones.
+
+  Strings that have been found in the wild include:
+
+  - GTX 970
+  - GeForce GTX 970
+  - NVIDIA GeForce GTX 970
+  - Microsoft Direct3D12 (NVIDIA GeForce GTX 970)
+  - NVIDIA Graphics Device
+  - GeForce GPU
+  - P106-100
+  - AMD 15D8:C9
+  - AMD Custom GPU 0405
+  - AMD Radeon (TM) Graphics
+  - ASUS Radeon RX 470 Series
+  - Intel(R) Arc(tm) A380 Graphics (DG2)
+  - Virtio-GPU Venus (NVIDIA TITAN V)
+  - SwiftShader Device (LLVM 16.0.0)
+  - llvmpipe (LLVM 15.0.4, 256 bits)
+  - Microsoft Basic Render Driver
+  - unknown device
+
+  The above list shows that the same device can have different formats, the
+  vendor name may or may not appear in the string, the included vendor name
+  may not be the vendor of the chipset on the device, some manufacturers
+  include pseudo-legal marks while others don't, some devices may not use a
+  marketing name in the string, the device string may be wrapped by the name
+  of a translation interface, the device may be emulated in software, or the
+  string may contain generic text that does not identify the device at all.
+
+  `SDL_PROP_GPU_DEVICE_DRIVER_NAME_STRING`: Contains the self-reported name
+  of the underlying system driver.
+
+  Strings that have been found in the wild include:
+
+  - Intel Corporation
+  - Intel open-source Mesa driver
+  - Qualcomm Technologies Inc. Adreno Vulkan Driver
+  - MoltenVK
+  - Mali-G715
+  - venus
+
+  `SDL_PROP_GPU_DEVICE_DRIVER_VERSION_STRING`: Contains the self-reported
+  version of the underlying system driver. This is a relatively short version
+  string in an unspecified format. If SDL_PROP_GPU_DEVICE_DRIVER_INFO_STRING
+  is available then that property should be preferred over this one as it may
+  contain additional information that is useful for identifying the exact
+  driver version used.
+
+  Strings that have been found in the wild include:
+
+  - 53.0.0
+  - 0.405.2463
+  - 32.0.15.6614
+
+  `SDL_PROP_GPU_DEVICE_DRIVER_INFO_STRING`: Contains the detailed version
+  information of the underlying system driver as reported by the driver. This
+  is an arbitrary string with no standardized format and it may contain
+  newlines. This property should be preferred over
+  SDL_PROP_GPU_DEVICE_DRIVER_VERSION_STRING if it is available as it usually
+  contains the same information but in a format that is easier to read.
+
+  Strings that have been found in the wild include:
+
+  - 101.6559
+  - 1.2.11
+  - Mesa 21.2.2 (LLVM 12.0.1)
+  - Mesa 22.2.0-devel (git-f226222 2022-04-14 impish-oibaf-ppa)
+  - v1.r53p0-00eac0.824c4f31403fb1fbf8ee1042422c2129
+
+  This string has also been observed to be a multiline string (which has a
+  trailing newline):
+
+  ```
+  Driver Build: 85da404, I46ff5fc46f, 1606794520
+  Date: 11/30/20
+  Compiler Version: EV031.31.04.01
+  Driver Branch: promo490_3_Google
+  ```
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
+
   **C implementation:** [SDL_gpu.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fgpu%2FSDL_gpu.c&lang=en#line-793)
 
   Source: [SDL_gpu.h:2488](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2488) · [SDL_gpu.h:2590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_gpu.h#L2590)
@@ -4258,6 +5104,15 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\GetGPURendererDevice(input_renderer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
 
   **C implementation:** [SDL_render.c:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1306)
 
@@ -4280,6 +5135,15 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\GetRenderer(input_window)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_render.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1339)
 
   Source: [SDL_render.h:423](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L423) · [SDL_render.h:434](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L434)
@@ -4300,6 +5164,15 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\GetRendererFromTexture(input_texture)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_render.c:1905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1905)
 
@@ -4322,6 +5195,18 @@ For example, window rendering creates a graphics device, associates the window w
   image\gpu\sdl\GetRendererName(input_renderer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_CreateRenderer
+  sa: SDL_CreateRendererWithProperties
+
+  </details>
+
   **C implementation:** [SDL_render.c:1350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1350)
 
   Source: [SDL_render.h:449](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L449) · [SDL_render.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_render.h#L463)
@@ -4342,6 +5227,90 @@ For example, window rendering creates a graphics device, associates the window w
   ```lm2
   image\gpu\sdl\GetRendererProperties(input_renderer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The following read-only properties are provided by SDL:
+
+  - `SDL_PROP_RENDERER_NAME_STRING`: the name of the rendering driver
+  - `SDL_PROP_RENDERER_WINDOW_POINTER`: the window where rendering is
+  displayed, if any
+  - `SDL_PROP_RENDERER_SURFACE_POINTER`: the surface where rendering is
+  displayed, if this is a software renderer without a window
+  - `SDL_PROP_RENDERER_VSYNC_NUMBER`: the current vsync setting
+  - `SDL_PROP_RENDERER_MAX_TEXTURE_SIZE_NUMBER`: the maximum texture width
+  and height
+  - `SDL_PROP_RENDERER_TEXTURE_FORMATS_POINTER`: a (const SDL_PixelFormat *)
+  array of pixel formats, terminated with SDL_PIXELFORMAT_UNKNOWN,
+  representing the available texture formats for this renderer.
+  - `SDL_PROP_RENDERER_TEXTURE_WRAPPING_BOOLEAN`: true if the renderer
+  supports SDL_TEXTURE_ADDRESS_WRAP on non-power-of-two textures.
+  - `SDL_PROP_RENDERER_OUTPUT_COLORSPACE_NUMBER`: an SDL_Colorspace value
+  describing the colorspace for output to the display, defaults to
+  SDL_COLORSPACE_SRGB.
+  - `SDL_PROP_RENDERER_HDR_ENABLED_BOOLEAN`: true if the output colorspace is
+  SDL_COLORSPACE_SRGB_LINEAR and the renderer is showing on a display with
+  HDR enabled. This property can change dynamically when
+  SDL_EVENT_WINDOW_HDR_STATE_CHANGED is sent.
+  - `SDL_PROP_RENDERER_SDR_WHITE_POINT_FLOAT`: the value of SDR white in the
+  SDL_COLORSPACE_SRGB_LINEAR colorspace. When HDR is enabled, this value is
+  automatically multiplied into the color scale. This property can change
+  dynamically when SDL_EVENT_WINDOW_HDR_STATE_CHANGED is sent.
+  - `SDL_PROP_RENDERER_HDR_HEADROOM_FLOAT`: the additional high dynamic range
+  that can be displayed, in terms of the SDR white point. When HDR is not
+  enabled, this will be 1.0. This property can change dynamically when
+  SDL_EVENT_WINDOW_HDR_STATE_CHANGED is sent.
+
+  With the direct3d renderer:
+
+  - `SDL_PROP_RENDERER_D3D9_DEVICE_POINTER`: the IDirect3DDevice9 associated
+  with the renderer
+
+  With the direct3d11 renderer:
+
+  - `SDL_PROP_RENDERER_D3D11_DEVICE_POINTER`: the ID3D11Device associated
+  with the renderer
+  - `SDL_PROP_RENDERER_D3D11_SWAPCHAIN_POINTER`: the IDXGISwapChain1
+  associated with the renderer. This may change when the window is resized.
+
+  With the direct3d12 renderer:
+
+  - `SDL_PROP_RENDERER_D3D12_DEVICE_POINTER`: the ID3D12Device associated
+  with the renderer
+  - `SDL_PROP_RENDERER_D3D12_SWAPCHAIN_POINTER`: the IDXGISwapChain4
+  associated with the renderer.
+  - `SDL_PROP_RENDERER_D3D12_COMMAND_QUEUE_POINTER`: the ID3D12CommandQueue
+  associated with the renderer
+
+  With the vulkan renderer:
+
+  - `SDL_PROP_RENDERER_VULKAN_INSTANCE_POINTER`: the VkInstance associated
+  with the renderer
+  - `SDL_PROP_RENDERER_VULKAN_SURFACE_NUMBER`: the VkSurfaceKHR associated
+  with the renderer
+  - `SDL_PROP_RENDERER_VULKAN_PHYSICAL_DEVICE_POINTER`: the VkPhysicalDevice
+  associated with the renderer
+  - `SDL_PROP_RENDERER_VULKAN_DEVICE_POINTER`: the VkDevice associated with
+  the renderer
+  - `SDL_PROP_RENDERER_VULKAN_GRAPHICS_QUEUE_FAMILY_INDEX_NUMBER`: the queue
+  family index used for rendering
+  - `SDL_PROP_RENDERER_VULKAN_PRESENT_QUEUE_FAMILY_INDEX_NUMBER`: the queue
+  family index used for presentation
+  - `SDL_PROP_RENDERER_VULKAN_SWAPCHAIN_IMAGE_COUNT_NUMBER`: the number of
+  swapchain images, or potential frames in flight, used by the Vulkan
+  renderer
+
+  With the gpu renderer:
+
+  - `SDL_PROP_RENDERER_GPU_DEVICE_POINTER`: the SDL_GPUDevice associated with
+  the renderer
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_render.c:1357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Frender%2FSDL_render.c&lang=en#line-1357)
 

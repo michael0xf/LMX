@@ -135,6 +135,13 @@ GenannLinearExample:
   ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  (устарело в версии tensor_hwc2chw) изменить format с CHW на HWC форму данных, входные данные, выходные данные
+
+  </details>
+
   **Реализация C:** [nnom_tensor.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-210)
 
   Источник: [nnom_tensor.c:207](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L207) · [nnom_tensor.h:46](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L46)
@@ -168,6 +175,13 @@ GenannLinearExample:
   ```lm2
   ml\kann\kann_copy_mt(input_a input_mbs input_i)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  В многопоточном режиме значения узлов сохраняются в kann_t::mt, но не в каждом узле. Эта function копирует значения обратно в указанный узел.
+
+  </details>
 
   **Реализация C:** [kann.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-409)
 
@@ -204,6 +218,15 @@ GenannLinearExample:
   **Результат:** сеть в случае успеха или NULL в противном случае
 
   **Форма вызова `kann_new`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Сеть должна иметь хотя бы один скалярный узел стоимости (т. е. чей n_d==0). It может опционально содержать другие узлы стоимости или выходные узлы, не ведущие к основному узлу стоимости.
+
+  ... другие узлы (type kad_node_t*) без предшественников
+
+  </details>
 
   **Реализация C:** [kann.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-59)
 
@@ -351,6 +374,13 @@ GenannLinearExample:
   ml\nnom\tensor_chw2hwc_q7(input_des input_src)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  поддерживает только format изменения 3D-тензора с CHW на HWC
+
+  </details>
+
   **Реализация C:** [nnom_tensor.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-183)
 
   Источник: [nnom_tensor.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_tensor.c#L181) · [nnom_tensor.h:42](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_tensor.h#L42)
@@ -402,6 +432,13 @@ GenannLinearExample:
   ```lm2
   ml\nnom\tensor_hwc2chw_q7(input_des input_src)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  изменить format с CHW на HWC форму данных, входные данные, выходные данные
+
+  </details>
 
   **Реализация C:** [nnom_tensor.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-162)
 
@@ -793,6 +830,15 @@ GenannLinearExample:
   ```lm2
   ml\kann\kann_save_fp(input_fp input_ann)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ********************
+  ** @@IO: модель ввода-вывода ***
+  *********************
+
+  </details>
 
   **Реализация C:** [kann.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-479)
 
@@ -2103,6 +2149,13 @@ GenannLinearExample:
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  вернуть десятичный bit, если активация изменит format q слоя.
+
+  </details>
+
   **Реализация C:** [nnom_activation.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-364)
 
   Источник: [nnom_activation.c:363](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_activation.c#L363) · [nnom_activation.h:89](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_activation.h#L89)
@@ -2218,6 +2271,13 @@ GenannLinearExample:
   ```lm2
   ml\nnom\act_tensor_run(input_act input_tensor)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  прямой API для запуска активации тензора
+
+  </details>
 
   **Реализация C:** [nnom_activation.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-383)
 
@@ -2524,6 +2584,13 @@ GenannLinearExample:
   ```lm2
   ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  альфа в format q7 с dec_bit=7
+
+  </details>
 
   **Реализация C:** [nnom_local.c:1505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1505)
 
@@ -2872,6 +2939,13 @@ LinearOutput:
   ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Множитель Conv2D (выходной/входной канал), форма ядра, форма stride, структура веса, структура смещения
+
+  </details>
+
   **Реализация C:** [nnom_conv2d.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-108)
 
   Источник: [nnom_conv2d.c:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L105) · [nnom_layers.h:105](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L105)
@@ -3071,6 +3145,13 @@ LinearOutput:
   ```
 
   Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  машинно-дружественный API с суффиксом _s для структурированной конфигурации.
+
+  </details>
 
   **Реализация C:** [nnom_conv2d.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-29)
 
@@ -3749,6 +3830,14 @@ LinearOutput:
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  реализация кераса.
+  источник: https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L85
+
+  </details>
+
   **Реализация C:** [nnom_conv2d.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-183)
 
   Источник: [nnom_conv2d.c:181](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_conv2d.c#L181) · [nnom_conv2d.h:71](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_conv2d.h#L71)
@@ -3766,6 +3855,14 @@ LinearOutput:
   ```lm2
   ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  утилиты, method кераса https://github.com/keras-team/keras/blob/7a39b6c62d43c25472b2c2476bd2a8983ae4f682/keras/utils/conv_utils.py#L114
+  https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b56c315/tensorflow/python/layers/utils.py#L156
+
+  </details>
 
   **Реализация C:** [nnom_conv2d_trans.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-52)
 
@@ -4177,6 +4274,14 @@ LinearOutput:
   ml\nnom\lstm_cell_s(input_config)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  LSTM RNN
+  unit = форма вывода, type активации
+
+  </details>
+
   **Реализация C:** [nnom_lstm_cell.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-30)
 
   Источник: [nnom_lstm_cell.c:27](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_lstm_cell.c#L27) · [nnom_lstm_cell.h:53](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_lstm_cell.h#L53)
@@ -4242,6 +4347,13 @@ LinearOutput:
   ```lm2
   ml\nnom\rnn_s(input_cell input_config)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  RNN
+
+  </details>
 
   **Реализация C:** [nnom_rnn.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-27)
 
@@ -4310,6 +4422,13 @@ LinearOutput:
   ml\nnom\Input(input_input_shape input_p_buf)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ввод/вывод
+
+  </details>
+
   **Реализация C:** [nnom_input.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=ru#line-73)
 
   Источник: [nnom_layers.h:70](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L70) · [nnom_input.h:50](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/layers/nnom_input.h#L50)
@@ -4343,6 +4462,13 @@ LinearOutput:
   ```lm2
   ml\nnom\baselayer_s(input_config)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  этот слой копирует входные данные на выходные
+
+  </details>
 
   **Реализация C:** [nnom_baselayer.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-24)
 
@@ -4391,6 +4517,14 @@ LinearOutput:
   ```lm2
   ml\nnom\default_build(input_layer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  это вызов, пока форма вывода не определена.
+  это установит выходную форму так же, как и входную форму, и установит только основной IO, его, конечно, нельзя использовать в качестве первого слоя...
+
+  </details>
 
   **Реализация C:** [nnom_baselayer.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-64)
 
@@ -4612,6 +4746,14 @@ LinearOutput:
   ml\nnom\model_compile(input_m input_input input_output)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  compiler можно использовать как для последовательной, так и для функциональной модели.
+  выходной слой является необязательным только тогда, когда модель представляет собой одну выходную модель. В этом случае, если выход = NULL, компиляция сможет найти его самостоятельно.
+
+  </details>
+
   **Реализация C:** [nnom.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-923)
 
   Источник: [nnom.c:920](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L920) · [nnom.h:395](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L395)
@@ -4646,6 +4788,13 @@ LinearOutput:
   ml\nnom\model_run(input_m)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  запустить все слои.
+
+  </details>
+
   **Реализация C:** [nnom.c:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1070)
 
   Источник: [nnom.c:1069](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L1069) · [nnom.h:397](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L397)
@@ -4663,6 +4812,13 @@ LinearOutput:
   ```lm2
   ml\nnom\model_set_callback(input_m input_layer_callback)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  callback, вызываемый после завершения вычислений каждого слоя.
+
+  </details>
 
   **Реализация C:** [nnom.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1076)
 
@@ -4698,6 +4854,13 @@ LinearOutput:
   ml\nnom\new_model(input_m)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  когда model=NULL, создается новая последовательная модель.
+
+  </details>
+
   **Реализация C:** [nnom.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-271)
 
   Источник: [nnom.c:270](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L270) · [nnom.h:390](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L390)
@@ -4715,6 +4878,15 @@ LinearOutput:
   ```lm2
   ml\nnom\nnom_predict(input_m input_label input_prob)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  автономное прогнозирование API, этот API проверяет один набор данных, возвращает прогноз, возвращает прогнозируемую метку, возвращает NN_ARGUMENT_ERROR, если ошибка parameter
+
+  автономный прогноз API этот API проверяет один набор данных, возвращает прогноз
+
+  </details>
 
   **Реализация C:** [nnom_utils.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-258)
 
@@ -4852,6 +5024,13 @@ LinearOutput:
   ml\nnom\prediction_top_k(input_pre)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  топ-к
+
+  </details>
+
   **Реализация C:** [nnom_utils.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-209)
 
   Источник: [nnom_utils.c:208](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom_utils.c#L208) · [nnom_utils.h:69](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_utils.h#L69)
@@ -4897,6 +5076,13 @@ LinearOutput:
   ```lm2
   ml\nnom\Lambda(input_run input_build input_free input_parameters)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  TODO: расширено до нескольких слоев IO.
+
+  </details>
 
   **Реализация C:** [nnom_lambda.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=ru#line-35)
 
@@ -5174,6 +5360,13 @@ LinearOutput:
   ml\nnom\sequencial_compile(input_m)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это упрощенный API для компиляции моделей с последовательной моделью, только для этого не требуются определенные слои ввода/вывода.
+
+  </details>
+
   **Реализация C:** [nnom.c:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-999)
 
   Источник: [nnom.c:997](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/core/nnom.c#L997) · [nnom.h:393](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom.h#L393)
@@ -5191,6 +5384,17 @@ LinearOutput:
   ```lm2
   ml\nnom\simple_cell_run(input_cell)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  h = K.dot(входные данные, self.kernel) h = K.bias_add(h, self.bias)
+
+  h2 = K.dot(prev_output, self.recurrent_kernel) вывод = h + H2 вывод = self.activation(выход)
+
+  new_state = [вывод], если гнездо.is_sequence(составляет) иначе вывод, возврат вывода, new_state
+
+  </details>
 
   **Реализация C:** [nnom_simple_cell.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-115)
 
@@ -5621,6 +5825,15 @@ ImageElements:
   ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  **********************************************************
+  ** @@XY: более простой API для сети с одним входом/выходом ***
+  **************************************************************
+
+  </details>
+
   **Реализация C:** [kann.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-854)
 
   Источник: [kann.c:850](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.c#L850) · [kann.h:232](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L232)
@@ -5894,6 +6107,13 @@ FixedPrediction:
   ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  важно: kad_node_t::tmp должен быть установлен в ноль для BE перед вызовом этой function.
+
+  </details>
+
   **Реализация C:** [kautodiff.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-432)
 
   Источник: [kautodiff.c:431](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L431) · [kautodiff.h:89](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L89)
@@ -5962,6 +6182,14 @@ FixedPrediction:
   ml\kann\kad_delete(input_n input_a)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ********************************* Разное на скомпилированных графиках *
+  **********************************
+
+  </details>
+
   **Реализация C:** [kautodiff.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-500)
 
   Источник: [kautodiff.c:496](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L496) · [kautodiff.h:101](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L101)
@@ -6011,6 +6239,13 @@ FixedPrediction:
   ```lm2
   ml\kann\kad_dropout(input_x input_r)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ******* Отбор проб *********
+
+  </details>
 
   **Реализация C:** [kautodiff.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-275)
 
@@ -6632,6 +6867,15 @@ FixedPrediction:
   ml\kann\kad_trap_fe()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ***********************
+  ** Процедуры отладки ***
+  ************************
+
+  </details>
+
   **Реализация C:** [kautodiff.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2362)
 
   Источник: [kautodiff.c:2358](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.c#L2358) · [kautodiff.h:221](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kautodiff.h#L221)
@@ -6771,6 +7015,13 @@ NodeElements:
   ```lm2
   ml\kann\kad_slice(input_x input_axis input_start input_end)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ******* Разное *********
+
+  </details>
 
   **Реализация C:** [kautodiff.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-293)
 
@@ -7051,6 +7302,13 @@ NodeElements:
   ml\nnom\UpSample(input_kernel)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  верхний слой выборки
+
+  </details>
+
   **Реализация C:** [nnom_upsample.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-31)
 
   Источник: [nnom_upsample.c:30](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/src/layers/nnom_upsample.c#L30) · [nnom_layers.h:85](https://github.com/majianjia/nnom/blob/4d1d8fc05999e239ca2f3c482fc028362a52e3af/inc/nnom_layers.h#L85)
@@ -7086,6 +7344,15 @@ NodeElements:
   ```lm2
   ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  ************************
+  ** @@MIN: минимизация ***
+  *************************
+
+  </details>
 
   **Реализация C — варианты исходников:** [kann.c:802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-802) · [kann.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-826)
 
@@ -7193,6 +7460,13 @@ NodeElements:
   ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  KANN разбивает мини-пакет на мини-мини-пакеты $n_threads и помещает каждый из них в один thread. Пока что только kann_cost() использует преимущества многопоточности.
+
+  </details>
+
   **Реализация C — варианты исходников:** [kann.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-319) · [kann.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-466)
 
   Источник: [kann.h:99](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L99) · [kann.h:110](https://github.com/attractivechaos/kann/blob/e260712e414e1fae5f57a2da6178b7a8af6bf0af/kann.h#L110)
@@ -7276,6 +7550,13 @@ NodeElements:
   ```lm2
   ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  сдвиг вправо с q15 на q7
+
+  </details>
 
   **Реализация C:** [nnom_local.c:1680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1680)
 
@@ -7430,6 +7711,15 @@ NodeElements:
   ```lm2
   ml\nnom\simple_cell_s(input_config)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  SimpleCell
+
+  Простой блок RNN = форма вывода, type активации
+
+  </details>
 
   **Реализация C:** [nnom_simple_cell.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-30)
 

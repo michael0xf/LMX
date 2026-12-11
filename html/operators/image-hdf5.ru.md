@@ -49,6 +49,16 @@ HDF5 хранит изображение как dataset с соглашения�
   image\hdf5\hdf5\H5IMget_image_info(input_loc_id input_dset_name input_width input_height input_planes input_interlace input_npals)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMget_image_info
+
+  Цель: Получает информацию о dataset изображения (размеры, режим чересстрочной развертки и количество связанных палитр).
+
+  </details>
+
   **Реализация C:** [H5IM.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-200)
 
   Источник: [H5IM.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L186) · [H5IMpublic.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L164)
@@ -88,6 +98,16 @@ HDF5 хранит изображение как dataset с соглашения�
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMis_image
+
+  Цель:
+
+  </details>
+
   **Реализация C:** [H5IM.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1078)
 
   Источник: [H5IM.c:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L1064) · [H5IMpublic.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L331)
@@ -117,6 +137,22 @@ HDF5 хранит изображение как dataset с соглашения�
   image\hdf5\hdf5\H5IMmake_image_24bit(input_loc_id input_dset_name input_width input_height input_interlace input_buffer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Настоящее цветное изображение — это изображение, в котором память пикселей содержит несколько цветовых плоскостей. В цветовой модели 24 bit RGB эти плоскости имеют красный, зеленый и синий цвета. В полноцветном изображении stream byte может храниться несколькими различными способами, что определяет режим чересстрочной развертки (или чередования).
+
+  Наиболее часто используемые type режима чересстрочной развертки 2 — это чересстрочная развертка по пикселям и чересстрочная развертка по плоскости. В примере цветовой модели 24 bit RGB чересстрочная развертка по плоскости означает, что сначала сохраняются все красные компоненты для всего dataset, затем все зеленые компоненты, а затем все синие компоненты. Чересстрочная развертка по пикселям в этом примере означает, что для каждого пикселя определена последовательность красного, зеленого и синего.
+
+  В этой function режим чересстрочной развертки определяется parameter interlace — string, которая может иметь значения INTERLACE_PIXEL или INTERLACE_PLANE.
+
+  -------------------------------------------------------------------------
+  function: H5IMmake_image_24bit
+
+  Цель:
+
+  </details>
+
   **Реализация C:** [H5IM.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-80)
 
   Источник: [H5IM.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L62) · [H5IMpublic.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L124)
@@ -144,6 +180,16 @@ HDF5 хранит изображение как dataset с соглашения�
   image\hdf5\hdf5\H5IMmake_image_8bit(input_loc_id input_dset_name input_width input_height input_buffer)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMmake_image_8bit
+
+  Цель: Создает и записывает образ битового образа 8.
+
+  </details>
+
   **Реализация C:** [H5IM.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-30)
 
   Источник: [H5IM.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L16) · [H5IMpublic.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L97)
@@ -170,6 +216,16 @@ HDF5 хранит изображение как dataset с соглашения�
   ```lm2
   image\hdf5\hdf5\H5IMread_image(input_loc_id input_dset_name input_buffer)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMread_image
+
+  Назначение: Считывает данные изображения с диска.
+
+  </details>
 
   **Реализация C:** [H5IM.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-362)
 
@@ -218,6 +274,16 @@ IndexedImage:
   image\hdf5\hdf5\H5IMget_npalettes(input_loc_id input_image_name input_npals)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMget_npalettes
+
+  Цель: Получает количество палитр, связанных с изображением.
+
+  </details>
+
   **Реализация C:** [H5IM.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-704)
 
   Источник: [H5IM.c:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L691) · [H5IMpublic.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L270)
@@ -244,6 +310,16 @@ IndexedImage:
   ```lm2
   image\hdf5\hdf5\H5IMget_palette(input_loc_id input_image_name input_pal_number input_pal_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMget_palette
+
+  Цель: прочитать палитру
+
+  </details>
 
   **Реализация C:** [H5IM.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-887)
 
@@ -272,6 +348,16 @@ IndexedImage:
   image\hdf5\hdf5\H5IMget_palette_info(input_loc_id input_image_name input_pal_number input_pal_dims)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMget_palette_info
+
+  Цель: Получить информацию о палитре.
+
+  </details>
+
   **Реализация C:** [H5IM.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-784)
 
   Источник: [H5IM.c:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L770) · [H5IMpublic.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L288)
@@ -298,6 +384,16 @@ IndexedImage:
   ```lm2
   image\hdf5\hdf5\H5IMis_palette(input_loc_id input_dset_name)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMis_palette
+
+  Цель:
+
+  </details>
 
   **Реализация C:** [H5IM.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-1097)
 
@@ -328,6 +424,16 @@ IndexedImage:
   image\hdf5\hdf5\H5IMlink_palette(input_loc_id input_image_name input_pal_name)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMlink_palette
+
+  Цель: эта function присоединяет палитру к существующему dataset изображения.
+
+  </details>
+
   **Реализация C:** [H5IM.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-453)
 
   Источник: [H5IM.c:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L435) · [H5IMpublic.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L231)
@@ -354,6 +460,16 @@ IndexedImage:
   ```lm2
   image\hdf5\hdf5\H5IMmake_palette(input_loc_id input_pal_name input_pal_dims input_pal_data)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMmake_palette
+
+  Цель: Создает и записывает палитру.
+
+  </details>
 
   **Реализация C:** [H5IM.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-403)
 
@@ -393,6 +509,16 @@ IndexedImage:
   ```
 
   Отрицательный результат означает ошибку. Нулевой и положительный коды эту проверку проходят.
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  -------------------------------------------------------------------------
+  function: H5IMunlink_palette
+
+  Цель: эта function отделяет палитру от существующего dataset изображения.
+
+  </details>
 
   **Реализация C:** [H5IM.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=ru#line-614)
 

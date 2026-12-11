@@ -168,6 +168,8 @@ code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_dec
 <a id="method-capi_474805c5f9d651f6"></a>
 ## `correct_convolutional_create`
 
+correct_convolutional_create выделяет и инициализирует кодер/декодер для сверточного кода с заданными parameter. Эта function ожидает, что поли будет содержать элементы inv_rate. Например, чтобы создать конв. instance кода со скоростью 1/2, order 7 и полиномами 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -182,10 +184,6 @@ code\channel\libcorrect\chainback_viterbi615(input_vit input_decoded input_n_dec
 correct_convolutional * correct_convolutional_create ( size_t inv_rate , size_t order , const correct_convolutional_polynomial_t * poly )
 ```
 
-correct_convolutional_create выделяет и инициализирует кодер/декодер для сверточного кода с заданными parameter. Эта function ожидает, что поли будет содержать элементы inv_rate. Например, чтобы создать конв. instance кода со скоростью 1/2, order 7 и полиномами 0161, 0127, call correct_convolutional_create(2, 7, []correct_convolutional_polynomial_t{0161, 0127});
-
-Если этот вызов успешен, он возвращает pointer, отличный от NULL.
-
 **Нативный результат:** `correct_convolutional *`.
 
 **Форма вызова [`correct_convolutional_create`](../code.lm2#L446):**
@@ -193,6 +191,13 @@ correct_convolutional_create выделяет и инициализирует к
 ```lm2
 code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order input_poly)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Если этот вызов успешен, он возвращает pointer, отличный от NULL.
+
+</details>
 
 **Реализация C:** [convolutional.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fconvolutional.c&lang=ru#line-34)
 
@@ -203,6 +208,8 @@ code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order 
 
 <a id="method-capi_993620d9b9309b06"></a>
 ## `correct_convolutional_decode`
+
+correct_convolutional_decode использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode. Этот вызов может справиться с повреждением некоторых bit. Однако эта function не может обнаружить, если повреждено слишком много bit, и все равно запишет сообщение, даже если оно не будет восстановлено правильно. Пользователь должен выполнить контрольные суммы или CRC, чтобы гарантировать целостность декодированного сообщения.
 
 ### Аргументы
 
@@ -219,7 +226,16 @@ code\channel\libcorrect\correct_convolutional_create(input_inv_rate input_order 
 ssize_t correct_convolutional_decode ( correct_convolutional * conv , const uint8_t * encoded , size_t num_encoded_bits , uint8_t * msg )
 ```
 
-correct_convolutional_decode использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode. Этот вызов может справиться с повреждением некоторых bit. Однако эта function не может обнаружить, если повреждено слишком много bit, и все равно запишет сообщение, даже если оно не будет восстановлено правильно. Пользователь должен выполнить контрольные суммы или CRC, чтобы гарантировать целостность декодированного сообщения.
+**Нативный результат:** `ssize_t`.
+
+**Форма вызова [`correct_convolutional_decode`](../code.lm2#L258):**
+
+```lm2
+code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 num_encoded_bits должен содержать длину, закодированную в *bit*.
 Это значение не обязательно должно быть кратным 8. Однако оно должно быть кратно inv_rate, использованному для создания instance conv.
@@ -230,13 +246,7 @@ num_encoded_bits должен содержать длину, закодиров�
 
 выполнить декодирование Витерби с помощью жесткого декодера
 
-**Нативный результат:** `ssize_t`.
-
-**Форма вызова [`correct_convolutional_decode`](../code.lm2#L258):**
-
-```lm2
-code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded input_num_encoded_bits input_msg)
-```
+</details>
 
 **Реализация C:** [decode.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-294)
 
@@ -247,6 +257,8 @@ code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded in
 
 <a id="method-capi_0798ab870cb95668"></a>
 ## `correct_convolutional_decode_soft`
+
+correct_convolutional_decode_soft использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode, а затем модулированного/демодулированного в битовые символы 8. Эта function ожидает, что 1 сопоставлен с 255, а 0 — с 0. Стертый символ должен быть установлен на 128. Декодированное сообщение может содержать ошибки.
 
 ### Аргументы
 
@@ -263,7 +275,16 @@ code\channel\libcorrect\correct_convolutional_decode(input_conv input_encoded in
 ssize_t correct_convolutional_decode_soft ( correct_convolutional * conv , const correct_convolutional_soft_t * encoded , size_t num_encoded_bits , uint8_t * msg )
 ```
 
-correct_convolutional_decode_soft использует данный instance conv для декодирования блока, закодированного correct_convolutional_encode, а затем модулированного/демодулированного в битовые символы 8. Эта function ожидает, что 1 сопоставлен с 255, а 0 — с 0. Стертый символ должен быть установлен на 128. Декодированное сообщение может содержать ошибки.
+**Нативный результат:** `ssize_t`.
+
+**Форма вызова [`correct_convolutional_decode_soft`](../code.lm2#L295):**
+
+```lm2
+code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 num_encoded_bits должен содержать длину, закодированную в *bit*.
 Это значение не обязательно должно быть кратным 8. Однако оно должно быть кратно inv_rate, использованному для создания instance conv.
@@ -272,13 +293,7 @@ num_encoded_bits должен содержать длину, закодиров�
 
 Эта function возвращает количество byte, записанных в msg. В случае неудачи возвращается -1.
 
-**Нативный результат:** `ssize_t`.
-
-**Форма вызова [`correct_convolutional_decode_soft`](../code.lm2#L295):**
-
-```lm2
-code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encoded input_num_encoded_bits input_msg)
-```
+</details>
 
 **Реализация C:** [decode.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fdecode.c&lang=ru#line-309)
 
@@ -290,6 +305,8 @@ code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encod
 <a id="method-capi_b1249244e2976ccc"></a>
 ## `correct_convolutional_destroy`
 
+correct_convolutional_destroy освобождает все ресурсы, связанные с конв. Этот pointer не следует использовать для дальнейших вызовов после вызова уничтожения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -299,8 +316,6 @@ code\channel\libcorrect\correct_convolutional_decode_soft(input_conv input_encod
 ```c
 void correct_convolutional_destroy ( correct_convolutional * conv )
 ```
-
-correct_convolutional_destroy освобождает все ресурсы, связанные с конв. Этот pointer не следует использовать для дальнейших вызовов после вызова уничтожения.
 
 **Нативный результат:** `void`.
 
@@ -320,6 +335,8 @@ code\channel\libcorrect\correct_convolutional_destroy(input_conv)
 <a id="method-capi_128e6e0a854da17b"></a>
 ## `correct_convolutional_encode`
 
+correct_convolutional_encode использует данный instance conv для кодирования блока данных и записи его в закодированный. Длина закодированного значения должна быть достаточно длинной, чтобы вместить результирующую закодированную длину, которую можно вычислить, вызвав correct_convolutional_encode_len. Однако эту длину сначала следует преобразовать в byte, поскольку эта function возвращает длину в bit.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -335,14 +352,6 @@ code\channel\libcorrect\correct_convolutional_destroy(input_conv)
 size_t correct_convolutional_encode ( correct_convolutional * conv , const uint8_t * msg , size_t msg_len , uint8_t * encoded )
 ```
 
-correct_convolutional_encode использует данный instance conv для кодирования блока данных и записи его в закодированный. Длина закодированного значения должна быть достаточно длинной, чтобы вместить результирующую закодированную длину, которую можно вычислить, вызвав correct_convolutional_encode_len. Однако эту длину сначала следует преобразовать в byte, поскольку эта function возвращает длину в bit.
-
-Эта function возвращает количество bit, записанных в закодированные. Если это число не кратно 8, то оно занимает дополнительный byte.
-
-сдвиг старшего bit каждый раз, один byte за раз регистр сдвига занимает последний bit справа, сдвигает влево поли записывается в том же порядке, просто & сообщение mask с поли
-
-предположим, что закодированная длина достаточно велика?
-
 **Нативный результат:** `size_t`.
 
 **Форма вызова [`correct_convolutional_encode`](../code.lm2#L276):**
@@ -350,6 +359,17 @@ correct_convolutional_encode использует данный instance conv д�
 ```lm2
 code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_msg_len input_encoded)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function возвращает количество bit, записанных в закодированные. Если это число не кратно 8, то оно занимает дополнительный byte.
+
+сдвиг старшего bit каждый раз, один byte за раз регистр сдвига занимает последний bit справа, сдвигает влево поли записывается в том же порядке, просто & сообщение mask с поли
+
+предположим, что закодированная длина достаточно велика?
+
+</details>
 
 **Реализация C:** [encode.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Fconvolutional%2Fencode.c&lang=ru#line-14)
 
@@ -360,6 +380,8 @@ code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_
 
 <a id="method-capi_7417b0b7eb49a01f"></a>
 ## `correct_convolutional_encode_len`
+
+correct_convolutional_encode_len возвращает количество *bit* в msg_len заданного размера в *byte*. Чтобы преобразовать полученную длину в byte, сохраните результат длины по модулю 8. Если оно не равно нулю, то длина в byte равна длине/8 + 1. . Если оно равно нулю, то длина равна просто длине/8.
 
 ### Аргументы
 
@@ -373,8 +395,6 @@ code\channel\libcorrect\correct_convolutional_encode(input_conv input_msg input_
 ```c
 size_t correct_convolutional_encode_len ( correct_convolutional * conv , size_t msg_len )
 ```
-
-correct_convolutional_encode_len возвращает количество *bit* в msg_len заданного размера в *byte*. Чтобы преобразовать полученную длину в byte, сохраните результат длины по модулю 8. Если оно не равно нулю, то длина в byte равна длине/8 + 1. . Если оно равно нулю, то длина равна просто длине/8.
 
 **Нативный результат:** `size_t`.
 
@@ -406,6 +426,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_3679d2f31b1c9741"></a>
 ## `correct_convolutional_sse_create`
 
+SSE версии сверточного кодера/декодера libcorrect. Эти instance не следует использовать с function, отличными от sse, а instance, отличные от sse, не следует использовать с function sse.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -419,8 +441,6 @@ int: atLeast16 measured >= 16
 ```c
 correct_convolutional_sse * correct_convolutional_sse_create ( size_t rate , size_t order , const correct_convolutional_polynomial_t * poly )
 ```
-
-SSE версии сверточного кодера/декодера libcorrect. Эти instance не следует использовать с function, отличными от sse, а instance, отличные от sse, не следует использовать с function sse.
 
 **Нативный результат:** `correct_convolutional_sse *`.
 
@@ -586,6 +606,8 @@ code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_ms
 <a id="method-capi_97379cf98839f8c8"></a>
 ## `correct_reed_solomon_create`
 
+correct_reed_solomon_create выделяет и инициализирует кодер/декодер для данного кода коррекции ошибок Рида-Соломона. Размер блока должен составлять 255 byte с 8-битовыми символами.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -601,12 +623,6 @@ code\channel\libcorrect\correct_convolutional_sse_encode_len(input_conv input_ms
 correct_reed_solomon * correct_reed_solomon_create ( uint16_t primitive_polynomial , uint8_t first_consecutive_root , uint8_t generator_root_gap , size_t num_roots )
 ```
 
-correct_reed_solomon_create выделяет и инициализирует кодер/декодер для данного кода коррекции ошибок Рида-Соломона. Размер блока должен составлять 255 byte с 8-битовыми символами.
-
-Этот блок может восстанавливать поврежденные byte. Он может обрабатывать до num_roots/2 byte, поврежденных, и при этом восстанавливать закодированную payload. Однако использование большего количества num_roots добавляет больше накладных расходов на четность и существенно увеличивает время вычислений для декодирования.
-
-primitive_polynomial должно быть одним из заданных значений в этом файле. Разумные значения для first_consecutive_root и generator_root_gap — 1 и 1. Не все комбинации значений создают действительные коды.
-
 **Нативный результат:** `correct_reed_solomon *`.
 
 **Форма вызова [`correct_reed_solomon_create`](../code.lm2#L479):**
@@ -614,6 +630,15 @@ primitive_polynomial должно быть одним из заданных зн
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial input_first_consecutive_root input_generator_root_gap input_num_roots)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Этот блок может восстанавливать поврежденные byte. Он может обрабатывать до num_roots/2 byte, поврежденных, и при этом восстанавливать закодированную payload. Однако использование большего количества num_roots добавляет больше накладных расходов на четность и существенно увеличивает время вычислений для декодирования.
+
+primitive_polynomial должно быть одним из заданных значений в этом файле. Разумные значения для first_consecutive_root и generator_root_gap — 1 и 1. Не все комбинации значений создают действительные коды.
+
+</details>
 
 **Реализация C:** [reed-solomon.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Freed-solomon.c&lang=ru#line-14)
 
@@ -624,6 +649,8 @@ code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial i
 
 <a id="method-capi_bb61b7190aef74af"></a>
 ## `correct_reed_solomon_decode`
+
+correct_reed_solomon_decode использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Эта function может восстановиться, несмотря на повреждение некоторых byte.
 
 ### Аргументы
 
@@ -639,14 +666,6 @@ code\channel\libcorrect\correct_reed_solomon_create(input_primitive_polynomial i
 ```c
 ssize_t correct_reed_solomon_decode ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , uint8_t * msg )
 ```
-
-correct_reed_solomon_decode использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Эта function может восстановиться, несмотря на повреждение некоторых byte.
-
-В большинстве случаев, если блок слишком поврежден, эта function вернет -1 и не выполнит декодирование. Возможно, но маловероятно, что payload, записанные в msg, будут содержать ошибки, когда эта function возвращает положительное значение.
-
-msg должно быть достаточно длинным, чтобы содержать декодированную payload для этого закодированного блока.
-
-Эта function возвращает положительное количество byte, записанных в msg, если оно декодировано, или -1, если произошла ошибка.
 
 **Нативный результат:** `ssize_t`.
 
@@ -674,6 +693,17 @@ ReadCorrectReedSolomonDecode:
 
 При вызове `run` получим значение типа `native_ssize_t`. Его можно передать следующему методу с таким же типом входа.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В большинстве случаев, если блок слишком поврежден, эта function вернет -1 и не выполнит декодирование. Возможно, но маловероятно, что payload, записанные в msg, будут содержать ошибки, когда эта function возвращает положительное значение.
+
+msg должно быть достаточно длинным, чтобы содержать декодированную payload для этого закодированного блока.
+
+Эта function возвращает положительное количество byte, записанных в msg, если оно декодировано, или -1, если произошла ошибка.
+
+</details>
+
 **Реализация C:** [decode.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-299)
 
 Источник: [correct.h:220](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L220) · [correct.h:235](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/correct.h#L235)
@@ -683,6 +713,8 @@ ReadCorrectReedSolomonDecode:
 
 <a id="method-capi_4e1e5b57421ba93e"></a>
 ## `correct_reed_solomon_decode_with_erasures`
+
+correct_reed_solomon_decode_with_erasures использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Кроме того, пользователь может предоставить index byte, которые предположительно повреждены. Эта информация об удалении обычно предоставляется демодулирующим или приемным устройством. Эта function может восстанавливаться с некоторыми дополнительными ошибками помимо стираний.
 
 ### Аргументы
 
@@ -701,7 +733,16 @@ ReadCorrectReedSolomonDecode:
 ssize_t correct_reed_solomon_decode_with_erasures ( correct_reed_solomon * rs , const uint8_t * encoded , size_t encoded_length , const uint8_t * erasure_locations , size_t erasure_length , uint8_t * msg )
 ```
 
-correct_reed_solomon_decode_with_erasures использует instance rs для декодирования payload из блока, содержащего byte payload и четности. Кроме того, пользователь может предоставить index byte, которые предположительно повреждены. Эта информация об удалении обычно предоставляется демодулирующим или приемным устройством. Эта function может восстанавливаться с некоторыми дополнительными ошибками помимо стираний.
+**Нативный результат:** `ssize_t`.
+
+**Форма вызова [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L393):**
+
+```lm2
+code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Для успешного декодирования количество (num_erasures + 2*num_errors)  должно быть меньше num_roots.
 
@@ -714,13 +755,7 @@ msg должно быть достаточно длинным, чтобы сод
 
 Эта function возвращает положительное количество byte, записанных в msg, если оно декодировалось, или -1, если произошла ошибка.
 
-**Нативный результат:** `ssize_t`.
-
-**Форма вызова [`correct_reed_solomon_decode_with_erasures`](../code.lm2#L393):**
-
-```lm2
-code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input_encoded input_encoded_length input_erasure_locations input_erasure_length input_msg)
-```
+</details>
 
 **Реализация C:** [decode.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fdecode.c&lang=ru#line-381)
 
@@ -732,6 +767,8 @@ code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input
 <a id="method-capi_b72530ca8e8be5f3"></a>
 ## `correct_reed_solomon_destroy`
 
+correct_reed_solomon_destroy освобождает ресурсы, связанные с rs. Этот pointer не следует использовать ни для каких function после этого вызова.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -741,8 +778,6 @@ code\channel\libcorrect\correct_reed_solomon_decode_with_erasures(input_rs input
 ```c
 void correct_reed_solomon_destroy ( correct_reed_solomon * rs )
 ```
-
-correct_reed_solomon_destroy освобождает ресурсы, связанные с rs. Этот pointer не следует использовать ни для каких function после этого вызова.
 
 **Нативный результат:** `void`.
 
@@ -775,6 +810,8 @@ if: releasePending
 <a id="method-capi_320400d09ffa620f"></a>
 ## `correct_reed_solomon_encode`
 
+correct_reed_solomon_encode использует instance rs для кодирования информации о четности в блок данных. msg_length не должен превышать размер payload для одного блока, например не более 223 для (255, 223) code. Более короткие блоки будут закодированы с виртуальным заполнением, где дополнение не создается.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -790,14 +827,6 @@ if: releasePending
 ssize_t correct_reed_solomon_encode ( correct_reed_solomon * rs , const uint8_t * msg , size_t msg_length , uint8_t * encoded )
 ```
 
-correct_reed_solomon_encode использует instance rs для кодирования информации о четности в блок данных. msg_length не должен превышать размер payload для одного блока, например не более 223 для (255, 223) code. Более короткие блоки будут закодированы с виртуальным заполнением, где дополнение не создается.
-
-закодированная длина должна быть не менее msg_length + длина четности в byte
-
-Допустимо, чтобы сообщение и закодировано были одним и тем же pointer. В этом случае byte четности будут записаны после окончания byte сообщения.
-
-Эта function возвращает количество записанных в закодированные byte.
-
 **Нативный результат:** `ssize_t`.
 
 **Форма вызова [`correct_reed_solomon_encode`](../code.lm2#L429):**
@@ -805,6 +834,17 @@ correct_reed_solomon_encode использует instance rs для кодиро
 ```lm2
 code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg_length input_encoded)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+закодированная длина должна быть не менее msg_length + длина четности в byte
+
+Допустимо, чтобы сообщение и закодировано были одним и тем же pointer. В этом случае byte четности будут записаны после окончания byte сообщения.
+
+Эта function возвращает количество записанных в закодированные byte.
+
+</details>
 
 **Реализация C:** [encode.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Freed-solomon%2Fencode.c&lang=ru#line-3)
 
@@ -815,6 +855,8 @@ code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg
 
 <a id="method-capi_054767d4a3f7c150"></a>
 ## `create_viterbi27`
+
+Сверточные method
 
 ### Аргументы
 
@@ -827,10 +869,6 @@ code\channel\libcorrect\correct_reed_solomon_encode(input_rs input_msg input_msg
 ```c
 void * create_viterbi27 ( int num_decoded_bits )
 ```
-
-Сверточные method
-
-Курс 1/2, k = 7
 
 **Нативный результат:** `void *`.
 
@@ -852,6 +890,13 @@ int: hasAddress address != 0
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Курс 1/2, k = 7
+
+</details>
+
 **Реализация C:** [fec_shim.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Fsrc%2Ffec_shim.c&lang=ru#line-162)
 
 Источник: [fec_shim.c:161](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/src/fec_shim.c#L161) · [fec_shim.h:39](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L39) · [fec_shim.h:40](https://github.com/quiet/libcorrect/blob/ee82e6673a806dfdf0a969b975ab36596ecc5401/include/fec_shim.h#L40)
@@ -861,6 +906,8 @@ int: hasAddress address != 0
 
 <a id="method-capi_5c6d0b1cc6364c3d"></a>
 ## `create_viterbi29`
+
+Курс 1/2, k = 9
 
 ### Аргументы
 
@@ -873,8 +920,6 @@ int: hasAddress address != 0
 ```c
 void * create_viterbi29 ( int num_decoded_bits )
 ```
-
-Курс 1/2, k = 9
 
 **Нативный результат:** `void *`.
 
@@ -894,6 +939,8 @@ code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
 <a id="method-capi_90329349fc535a03"></a>
 ## `create_viterbi39`
 
+Курс 1/3, k = 9
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -905,8 +952,6 @@ code\channel\libcorrect\create_viterbi29(input_num_decoded_bits)
 ```c
 void * create_viterbi39 ( int num_decoded_bits )
 ```
-
-Курс 1/3, k = 9
 
 **Нативный результат:** `void *`.
 
@@ -926,6 +971,8 @@ code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
 <a id="method-capi_5919f728de22d7df"></a>
 ## `create_viterbi615`
 
+Курс 1/6, k = 15
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -937,8 +984,6 @@ code\channel\libcorrect\create_viterbi39(input_num_decoded_bits)
 ```c
 void * create_viterbi615 ( int num_decoded_bits )
 ```
-
-Курс 1/6, k = 15
 
 **Нативный результат:** `void *`.
 
@@ -1172,6 +1217,8 @@ code\channel\libcorrect\free_rs_char(input_rs)
 <a id="method-capi_2368c531b6f44f28"></a>
 ## `init_rs_char`
 
+Рид-Соломон
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1188,8 +1235,6 @@ code\channel\libcorrect\free_rs_char(input_rs)
 ```c
 void * init_rs_char ( int symbol_size , int primitive_polynomial , int first_consecutive_root , int root_gap , int number_roots , unsigned int pad )
 ```
-
-Рид-Соломон
 
 **Нативный результат:** `void *`.
 
@@ -1333,6 +1378,8 @@ code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
 <a id="method-capi_3a3fdd65c233230c"></a>
 ## `parity`
 
+Разное другое
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1344,8 +1391,6 @@ code\channel\libcorrect\init_viterbi615(input_vit input__mystery)
 ```c
 static inline int parity ( unsigned int x )
 ```
-
-Разное другое
 
 **Нативный результат:** `int`.
 

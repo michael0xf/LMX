@@ -138,6 +138,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlAllocParserInputBuffer(input_enc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use xmlNewInputFrom*.
+
+  The encoding argument is deprecated and should be set to
+  XML_CHAR_ENCODING_NONE. The encoding can be changed with
+  #xmlSwitchEncoding or #xmlSwitchEncodingName later on.
+
+  </details>
+
   **C implementation:** [xmlIO.c:1324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1324)
 
   Source: [xmlIO.c:1311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1311) · [xmlIO.h:198](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L198)
@@ -155,6 +166,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlClearParserCtxt(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlCtxtReset
+
+  </details>
 
   **C implementation:** [parserInternals.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3499)
 
@@ -196,6 +214,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCreateFileParserCtxt(input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a parser context for a file content.
+  Automatic support for ZLIB/Compress compressed document is provided
+  by default if found at compile-time.
+
+  deprecated: Use #xmlNewParserCtxt and #xmlCtxtReadFile.
+
+  </details>
+
   **C implementation:** [parser.c:12498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12498)
 
   Source: [parser.c:12487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12487) · [parserInternals.h:261](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L261)
@@ -215,6 +244,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCreateIOParserCtxt(input_sax input_user_data input_ioread input_ioclose input_ioctx input_enc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a parser context for using the XML parser with an existing
+  I/O stream
+
+  </details>
 
   **C implementation:** [parser.c:11461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11461)
 
@@ -257,6 +294,22 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a parser context for using the XML parser in push mode.
+  See #xmlParseChunk.
+
+  Passing an initial chunk is useless and deprecated.
+
+  The push parser doesn't support recovery mode or the
+  XML_PARSE_NOBLANKS option.
+
+  `filename` is used as base URI to fetch external entities and for
+  error reports.
+
+  </details>
+
   **C implementation:** [parser.c:11395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11395)
 
   Source: [parser.c:11373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11373) · [parser.h:1615](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1615)
@@ -277,6 +330,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCreateURLParserCtxt(input_filename input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlNewParserCtxt and #xmlCtxtReadFile.
+
+  </details>
+
   **C implementation:** [parser.c:12462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12462)
 
   Source: [parser.c:12450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12450) · [parserInternals.h:267](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L267)
@@ -295,6 +355,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtErrMemory(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-178)
 
   Source: [parserInternals.c:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L171) · [parserInternals.h:278](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L278)
@@ -312,6 +379,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtGetDict(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3137)
 
@@ -333,6 +407,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtGetDocTypeDecl(input_ctxt input_name input_systemId input_publicId)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Should only be used by SAX callbacks.
+
+  since: 2.15.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:3361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3361)
 
   Source: [parserInternals.c:3347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3347) · [parser.h:1951](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1951)
@@ -352,6 +435,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtGetDocument(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:3209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3209)
 
@@ -373,6 +463,23 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtGetInputPosition(input_ctxt input_inputIndex input_filname input_line input_col input_bytePos)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Should only be used by error handlers or SAX callbacks.
+
+  Because of entities, there can be multiple inputs. Non-negative
+  values of `inputIndex` (0, 1, 2, ...)  select inputs starting
+  from the outermost input. Negative values (-1, -2, ...) select
+  inputs starting from the innermost input.
+
+  The byte position is counted in possibly decoded UTF-8 bytes,
+  so it won't match the position in the raw input data.
+
+  since: 2.15.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:3402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3402)
 
   Source: [parserInternals.c:3378](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3378) · [parser.h:1956](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1956)
@@ -392,6 +499,21 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtGetInputWindow(input_ctxt input_inputIndex input_startOut input_sizeInOut input_offsetOut)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Should only be used by error handlers or SAX callbacks.
+  The returned pointer is only valid until the callback returns.
+
+  Because of entities, there can be multiple inputs. Non-negative
+  values of `inputIndex` (0, 1, 2, ...)  select inputs starting
+  from the outermost input. Negative values (-1, -2, ...) select
+  inputs starting from the innermost input.
+
+  since: 2.15.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:3461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3461)
 
@@ -413,6 +535,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtGetLastError(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that the XML parser typically doesn't stop after
+  encountering an error and will often report multiple errors.
+  Most of the time, the last error isn't useful. Future
+  versions might return the first parser error instead.
+
+  </details>
+
   **C implementation:** [parserInternals.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-141)
 
   Source: [parserInternals.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L129) · [xmlerror.h:1053](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1053)
@@ -432,6 +564,20 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtGetNode(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is only useful if the default SAX callbacks which build
+  a document tree are intercepted. This mode of operation is
+  fragile and discouraged.
+
+  Returns the current element node, or the document node if no
+  element was parsed yet.
+
+  since: 2.15.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:3338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3338)
 
@@ -453,6 +599,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtGetOptions(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parser.c:13271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13271)
 
   Source: [parser.c:13262](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13262) · [parser.h:1899](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1899)
@@ -470,6 +623,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtGetPrivate(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:3077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3077)
 
@@ -490,6 +650,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtGetSaxHandler(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:3173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3173)
 
   Source: [parserInternals.c:3165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3165) · [parser.h:1922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1922)
@@ -507,6 +674,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtGetStandalone(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parser.c:10356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-10356)
 
@@ -528,6 +702,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtGetStatus(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-449)
 
   Source: [parserInternals.c:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L438) · [parser.h:1945](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1945)
@@ -548,6 +729,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtGetUserData(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return user data of a custom SAX parser or the parser context
+  itself if unset.
+
+  since: 2.15.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:3315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3315)
 
   Source: [parserInternals.c:3303](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3303) · [parser.h:1947](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1947)
@@ -566,6 +757,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtGetVersion(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parser.c:10342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-10342)
 
   Source: [parser.c:10335](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10335) · [parser.h:1939](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1939)
@@ -583,6 +781,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtIsHtml(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:3237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3237)
 
@@ -604,6 +809,21 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtIsInSubset(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Should only be used by SAX callbacks.
+
+  Return values are
+
+  - 0: not in DTD
+  - 1: in internal DTD subset
+  - 2: in external DTD subset
+
+  since: 2.15.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:3280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3280)
 
   Source: [parserInternals.c:3263](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3263) · [parser.h:1933](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1933)
@@ -623,6 +843,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtIsStopped(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The parser is stopped on fatal (non-wellformedness) errors or
+  on user request with #xmlStopParser.
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3256)
 
@@ -644,6 +874,18 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtParseContent(input_ctxt input_input input_node input_hasTextDecl)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Namespaces in scope of `node` and entities of `node`'s document are
+  recognized. When validating, the DTD of `node`'s document is used.
+
+  Always consumes `input` even in error case.
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parser.c:12043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12043)
 
   Source: [parser.c:12026](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12026) · [parser.h:2014](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2014)
@@ -663,6 +905,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtParseDocument(input_ctxt input_input)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  </details>
 
   **C implementation:** [parser.c:13363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13363)
 
@@ -724,6 +973,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `URL` is used as base to resolve external entities and for error
+  reporting.
+
+  </details>
+
   **C implementation:** [parser.c:13602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13602)
 
   Source: [parser.c:13588](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13588) · [parser.h:2019](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2019)
@@ -743,6 +1000,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE that the file descriptor will not be closed when the
+  context is freed or reset.
+
+  `URL` is used as base to resolve external entities and for error
+  reporting.
+
+  </details>
 
   **C implementation:** [parser.c:13702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13702)
 
@@ -784,6 +1052,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `URL` is used as base to resolve external entities and for error
+  reporting.
+
+  </details>
+
   **C implementation:** [parser.c:13737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13737)
 
   Source: [parser.c:13720](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13720) · [parser.h:2043](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2043)
@@ -803,6 +1079,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `URL` is used as base to resolve external entities and for error
+  reporting.
+
+  </details>
 
   **C implementation:** [parser.c:13666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13666)
 
@@ -878,6 +1162,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtSetCharEncConvImpl(input_ctxt input_impl input_vctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This bypasses legacy feature like global encoding handlers or
+  encoding aliases.
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1158)
 
   Source: [parserInternals.c:1145](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1145) · [parser.h:1977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1977)
@@ -895,6 +1189,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtSetDict(input_ctxt input_arg2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:3154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3154)
 
@@ -914,6 +1215,27 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtSetErrorHandler(input_ctxt input_handler input_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If you only want to disable parser errors being printed to
+  stderr, use xmlParserOption XML_PARSE_NOERROR.
+
+  This is the recommended way to collect errors from the parser and
+  takes precedence over all other error reporting mechanisms.
+  These are (in order of precedence):
+
+  - per-context structured handler (#xmlCtxtSetErrorHandler)
+  - per-context structured "serror" SAX handler
+  - global structured handler (#xmlSetStructuredErrorFunc)
+  - per-context generic "error" and "warning" SAX handlers
+  - global generic handler (#xmlSetGenericErrorFunc)
+  - print to stderr
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-120)
 
   Source: [parserInternals.c:96](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L96) · [parser.h:1969](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1969)
@@ -931,6 +1253,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtSetMaxAmplification(input_ctxt input_maxAmpl)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When working with documents making heavy use of entity expansion, it can
+  be necessary to increase the value. For security reasons, this should only
+  be considered when processing trusted input.
+
+  </details>
 
   **C implementation:** [parser.c:13343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13343)
 
@@ -953,6 +1284,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtSetOptions(input_ctxt input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.13.0
+
+  With older versions, you can use #xmlCtxtUseOptions.
+
+  </details>
+
   **C implementation:** [parser.c:13252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13252)
 
   Source: [parser.c:13238](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13238) · [parser.h:1901](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1901)
@@ -971,6 +1311,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtSetPrivate(input_ctxt input_priv)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:3093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3093)
 
   Source: [parserInternals.c:3084](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3084) · [parser.h:1909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1909)
@@ -988,6 +1335,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtSetResourceLoader(input_ctxt input_loader input_vctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `vctxt` is NULL, the parser context will be passed.
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:2644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2644)
 
@@ -1010,6 +1366,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCtxtSetSaxHandler(input_ctxt input_sax)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:3191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3191)
 
   Source: [parserInternals.c:3180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3180) · [parser.h:1924](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1924)
@@ -1030,6 +1393,25 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCtxtUseOptions(input_ctxt input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  - XML_PARSE_NOERROR
+  - XML_PARSE_NOWARNING
+  - XML_PARSE_NONET
+  - XML_PARSE_NSCLEAN
+  - XML_PARSE_NOCDATA
+  - XML_PARSE_COMPACT
+  - XML_PARSE_OLD10
+  - XML_PARSE_HUGE
+  - XML_PARSE_OLDSAX
+  - XML_PARSE_IGNORE_ENC
+  - XML_PARSE_BIG_LINES
+
+  deprecated: Use #xmlCtxtSetOptions.
+
+  </details>
 
   **C implementation:** [parser.c:13303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13303)
 
@@ -1083,6 +1465,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlInitGlobals()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Alias for #xmlInitParser.
+
+  </details>
+
   **C implementation:** [globals.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-350)
 
   Source: [globals.c:347](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L347) · [parser.h:1385](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1385)
@@ -1101,6 +1490,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlInitNodeInfoSeq(input_seq)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [parserInternals.c:3539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3539)
 
   Source: [parserInternals.c:3531](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3531) · [parser.h:1657](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1657)
@@ -1118,6 +1514,20 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlInitParser()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialization function for the XML parser.
+
+  For older versions, it's recommended to call this function once
+  from the main thread before using the library in multithreaded
+  programs.
+
+  Since 2.14.0, there's no distinction between threads. It should
+  be unnecessary to call this function.
+
+  </details>
 
   **C implementation:** [threads.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-404)
 
@@ -1139,6 +1549,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlInitParserCtxt(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function which will be made private in a future
+  version.
+
+  </details>
+
   **C implementation:** [parserInternals.c:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2933)
 
   Source: [parserInternals.c:2922](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2922) · [parser.h:1598](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1598)
@@ -1156,6 +1574,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlInitThreads()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Alias for #xmlInitParser.
+
+  </details>
 
   **C implementation:** [threads.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-313)
 
@@ -1177,6 +1602,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlNewParserCtxt()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allocate and initialize a new parser context.
+
+  </details>
+
   **C implementation:** [parserInternals.c:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3032)
 
   Source: [parserInternals.c:3025](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3025) · [parser.h:1589](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1589)
@@ -1196,6 +1628,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlNewSAXParserCtxt(input_sax input_userData)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: 2.11.0
+
+  If you want support older versions,
+  it's best to invoke #xmlNewParserCtxt and set ctxt->sax with
+  struct assignment.
+
+  </details>
 
   **C implementation:** [parserInternals.c:3053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3053)
 
@@ -1217,6 +1660,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParserInputBufferCreateFd(input_fd input_enc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlNewInputFromFd.
+
+  The encoding argument is deprecated and should be set to
+  XML_CHAR_ENCODING_NONE. The encoding can be changed with
+  #xmlSwitchEncoding or #xmlSwitchEncodingName later on.
+
+  </details>
+
   **C implementation:** [xmlIO.c:1871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1871)
 
   Source: [xmlIO.c:1856](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1856) · [xmlIO.h:208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L208)
@@ -1237,6 +1691,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParserInputBufferCreateFile(input_file input_enc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  The encoding argument is deprecated and should be set to
+  XML_CHAR_ENCODING_NONE. The encoding can be changed with
+  #xmlSwitchEncoding or #xmlSwitchEncodingName later on.
+
+  </details>
+
   **C implementation:** [xmlIO.c:1751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1751)
 
   Source: [xmlIO.c:1736](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1736) · [xmlIO.h:205](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L205)
@@ -1256,6 +1721,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateFilename(input_URI input_enc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allows the actual function to be overridden with
+  #xmlParserInputBufferCreateFilenameDefault.
+
+  deprecated: Use #xmlNewInputFromUrl.
+
+  </details>
 
   **C implementation:** [xmlIO.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1595)
 
@@ -1292,6 +1767,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   Calling `run` yields a `xmlParserInputBufferCreateFilenameFunc` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlCtxtSetResourceLoader or similar functions.
+
+  </details>
+
   **C implementation:** [xmlIO.c:2174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2174)
 
   Source: [xmlIO.c:2165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2165) · [xmlIO.h:383](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L383)
@@ -1311,6 +1793,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateIO(input_ioread input_ioclose input_ioctx input_enc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlNewInputFromIO.
+
+  The encoding argument is deprecated and should be set to
+  XML_CHAR_ENCODING_NONE. The encoding can be changed with
+  #xmlSwitchEncoding or #xmlSwitchEncodingName later on.
+
+  </details>
 
   **C implementation:** [xmlIO.c:2115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2115)
 
@@ -1332,6 +1825,22 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParserInputBufferCreateMem(input_mem input_size input_enc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlNewInputFromMemory.
+
+  This function makes a copy of the whole input buffer. If you are sure
+  that the contents of the buffer will remain valid until the document
+  was parsed, you can avoid the copy by using
+  #xmlParserInputBufferCreateStatic.
+
+  The encoding argument is deprecated and should be set to
+  XML_CHAR_ENCODING_NONE. The encoding can be changed with
+  #xmlSwitchEncoding or #xmlSwitchEncodingName later on.
+
+  </details>
+
   **C implementation:** [xmlIO.c:1997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1997)
 
   Source: [xmlIO.c:1977](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L1977) · [xmlIO.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L211)
@@ -1351,6 +1860,21 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParserInputBufferCreateStatic(input_mem input_size input_enc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlNewInputFromMemory.
+
+  This functions assumes that the contents of the input buffer remain
+  valid until the document was parsed. Use #xmlParserInputBufferCreateMem
+  otherwise.
+
+  The encoding argument is deprecated and should be set to
+  XML_CHAR_ENCODING_NONE. The encoding can be changed with
+  #xmlSwitchEncoding or #xmlSwitchEncodingName later on.
+
+  </details>
 
   **C implementation:** [xmlIO.c:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2023)
 
@@ -1373,6 +1897,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParserInputBufferGrow(input_in input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlIO.c:2290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2290)
 
   Source: [xmlIO.c:2277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2277) · [xmlIO.h:227](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L227)
@@ -1393,6 +1924,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParserInputBufferPush(input_in input_len input_buf)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [xmlIO.c:2222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2222)
 
@@ -1415,6 +1953,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParserInputBufferRead(input_in input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [xmlIO.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2377)
 
   Source: [xmlIO.c:2366](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/xmlIO.c#L2366) · [xmlIO.h:223](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlIO.h#L223)
@@ -1435,6 +1980,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParserInputGrow(input_in input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [parserInternals.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-710)
 
@@ -1472,6 +2024,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParserInputShrink(input_in)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [parserInternals.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-779)
 
   Source: [parserInternals.c:771](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L771) · [parserInternals.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L539)
@@ -1491,6 +2050,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlThrDefParserInputBufferCreateFilenameDefault(input_func)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Call #xmlParserInputBufferCreateFilenameDefault
+  in each thread.
+
+  </details>
 
   **C implementation:** [globals.c:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1117)
 
@@ -1541,6 +2108,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseBalancedChunkMemory(input_doc input_sax input_user_data input_depth input_string input_lst)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  [43] content ::= (element | CharData | Reference | CDSect | PI |
+  Comment)*
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  </details>
+
   **C implementation:** [parser.c:12019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12019)
 
   Source: [parser.c:11996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L11996) · [parser.h:1551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1551)
@@ -1562,6 +2140,24 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseBalancedChunkMemoryRecover(input_doc input_sax input_user_data input_depth input_string input_lst input_recover)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The allowed sequence for the Well Balanced Chunk is the one defined by
+  the content production in the XML grammar:
+
+  [43] content ::= (element | CharData | Reference | CDSect | PI |
+  Comment)*
+
+  In case recover is set to 1, the nodelist will not be empty even if
+  the parsed chunk is not well balanced, assuming the parsing succeeded to
+  some extent.
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  </details>
+
   **C implementation:** [parser.c:12271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12271)
 
   Source: [parser.c:12244](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12244) · [parser.h:1566](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1566)
@@ -1581,6 +2177,28 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Assumes that the parser context was initialized with
+  #xmlCreatePushParserCtxt.
+
+  The last chunk, which will often be empty, must be marked with
+  the `terminate` flag. With the default SAX callbacks, the resulting
+  document will be available in ctxt->myDoc. This pointer will not
+  be freed when calling #xmlFreeParserCtxt and must be freed by the
+  caller. If the document isn't well-formed, it will still be returned
+  in ctxt->myDoc.
+
+  As an exception, #xmlCtxtResetPush will free the document in
+  ctxt->myDoc. So ctxt->myDoc should be set to NULL after extracting
+  the document.
+
+  Since 2.14.0, #xmlCtxtGetDocument can be used to retrieve the
+  result document.
+
+  </details>
 
   **C implementation:** [parser.c:11274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11274)
 
@@ -1602,6 +2220,18 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseDoc(input_cur)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse an XML in-memory document and build a tree.
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlReadDoc.
+
+  </details>
+
   **C implementation:** [parser.c:13018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13018)
 
   Source: [parser.c:13005](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13005) · [parser.h:1401](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1401)
@@ -1619,6 +2249,20 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseDocTypeDecl(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [28] doctypedecl ::= '<!DOCTYPE' S Name (S ExternalID)? S?
+  ('[' (markupdecl | PEReference | S)* ']' S?)? '>'
+
+  [ VC: Root Element Type ]
+  The Name in the document type declaration must match the element
+  type of the root element.
+
+  </details>
 
   **C implementation:** [parser.c:7971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-7971)
 
@@ -1639,6 +2283,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseDocument(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse an XML document and invoke the SAX handlers. This is useful
+  if you're only interested in custom SAX callbacks. If you want a
+  document tree, use #xmlCtxtParseDocument.
+
+  </details>
 
   **C implementation:** [parser.c:10418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-10418)
 
@@ -1673,6 +2326,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlReadFile.
+
+  </details>
+
   **C implementation:** [parser.c:12615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12615)
 
   Source: [parser.c:12600](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12600) · [parser.h:1408](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1408)
@@ -1692,6 +2355,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseMemory(input_buffer input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlReadMemory.
+
+  </details>
 
   **C implementation:** [parser.c:12853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12853)
 
@@ -1713,6 +2386,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlCtxtReadDoc for details.
+
+  </details>
+
   **C implementation:** [parser.c:13406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13406)
 
   Source: [parser.c:13393](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13393) · [parser.h:1984](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1984)
@@ -1732,6 +2412,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlReadFd(input_fd input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlCtxtReadFd for details.
+
+  NOTE that the file descriptor will not be closed when the
+  context is freed or reset.
+
+  </details>
 
   **C implementation:** [parser.c:13530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13530)
 
@@ -1753,6 +2443,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlReadFile(input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If a "-" filename is passed, the function will read from stdin.
+  This feature is potentially insecure and might be removed from
+  later versions.
+
+  See #xmlCtxtReadFile for details.
+
+  </details>
+
   **C implementation:** [parser.c:13445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13445)
 
   Source: [parser.c:13429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13429) · [parser.h:1989](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1989)
@@ -1773,6 +2474,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlCtxtReadIO for details.
+
+  </details>
+
   **C implementation:** [parser.c:13565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13565)
 
   Source: [parser.c:13551](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L13551) · [parser.h:2004](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2004)
@@ -1792,6 +2500,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See #xmlCtxtReadMemory for details.
+
+  </details>
 
   **C implementation:** [parser.c:13489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13489)
 
@@ -1819,6 +2534,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlDefaultSAXHandlerInit()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is a no-op. Call #xmlInitParser to
+  initialize the library.
+
+  </details>
 
   **C implementation:** [SAX2.c:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2785)
 
@@ -2284,6 +3007,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlSAX2StartElement(input_ctx input_fullname input_atts)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't call this function directly.
+
+  Used for HTML and SAX1.
+
+  </details>
+
   **C implementation:** [SAX2.c:1713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-1713)
 
   Source: [SAX2.c:1701](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/SAX2.c#L1701) · [SAX2.h:103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L103)
@@ -2322,6 +3054,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlSAXDefaultVersion(input_version)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use parser option XML_PARSE_SAX1.
+
+  </details>
+
   **C implementation:** [SAX2.c:2694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2694)
 
   Source: [SAX2.c:2685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/SAX2.c#L2685) · [SAX2.h:151](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/SAX2.h#L151)
@@ -2341,6 +3080,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlSAXParseDoc(input_sax input_cur input_recovery)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlNewSAXParserCtxt and #xmlCtxtReadDoc.
+
+  </details>
 
   **C implementation:** [parser.c:12975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12975)
 
@@ -2362,6 +3111,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlSAXParseFile(input_sax input_filename input_recovery)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlNewSAXParserCtxt and #xmlCtxtReadFile.
+
+  </details>
+
   **C implementation:** [parser.c:12576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12576)
 
   Source: [parser.c:12557](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12557) · [parser.h:1505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1505)
@@ -2381,6 +3140,19 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlSAXParseFileWithData(input_sax input_filename input_recovery input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlNewSAXParserCtxt and #xmlCtxtReadFile.
+
+  User data (void *) is stored within the parser context in the
+  context's _private member, so it is available nearly everywhere in libxml
+
+  </details>
 
   **C implementation:** [parser.c:12527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12527)
 
@@ -2402,6 +3174,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlSAXParseMemory(input_sax input_buffer input_size input_recovery)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlNewSAXParserCtxt and #xmlCtxtReadMemory.
+
+  </details>
+
   **C implementation:** [parser.c:12835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12835)
 
   Source: [parser.c:12817](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12817) · [parser.h:1492](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1492)
@@ -2421,6 +3203,19 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlSAXParseMemoryWithData(input_sax input_buffer input_size input_recovery input_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlNewSAXParserCtxt and #xmlCtxtReadMemory.
+
+  User data (void *) is stored within the parser context in the
+  context's _private member, so it is available nearly everywhere in libxml
+
+  </details>
 
   **C implementation:** [parser.c:12786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12786)
 
@@ -2442,6 +3237,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlSAXUserParseFile(input_sax input_user_data input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlNewSAXParserCtxt and #xmlCtxtReadFile.
+
+  </details>
+
   **C implementation:** [parser.c:12685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12685)
 
   Source: [parser.c:12670](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12670) · [parser.h:1476](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1476)
@@ -2461,6 +3266,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlSAXUserParseMemory(input_sax input_user_data input_buffer input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT.
+
+  deprecated: Use #xmlNewSAXParserCtxt and #xmlCtxtReadMemory.
+
+  </details>
 
   **C implementation:** [parser.c:12890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12890)
 
@@ -2510,6 +3325,25 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCurrentChar(input_ctxt input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The current char value, if using UTF-8 this may actually span multiple
+  bytes in the input buffer. Implement the end of line normalization:
+
+  deprecated: Internal function, do not use.
+
+  2.11 End-of-Line Handling
+
+  Wherever an external parsed entity or the literal entity value
+  of an internal parsed entity contains either the literal two-character
+  sequence "#xD#xA" or a standalone literal \#xD, an XML processor
+  must pass to the application the single character \#xA.
+  This behavior can conveniently be produced by normalizing all
+  line breaks to \#xA on input, before parsing.)
+
+  </details>
+
   **C implementation:** [parserInternals.c:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-924)
 
   Source: [parserInternals.c:903](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L903) · [parserInternals.h:523](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L523)
@@ -2528,6 +3362,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlNextChar(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, do not use.
+
+  </details>
+
   **C implementation:** [parserInternals.c:817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-817)
 
   Source: [parserInternals.c:808](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L808) · [parserInternals.h:537](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L537)
@@ -2538,7 +3379,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
 - [`document\xml\xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L119430)
 
-  Parse a value for an attribute Note: the parser won't do substitution of entities here, this will be handled later in #xmlStringGetNodeList
+  Parse a value for an attribute
 
   **Result:** the AttValue parsed or NULL. The value has to be freed by the
   caller.
@@ -2548,6 +3389,42 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseAttValue(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse a value for an attribute
+
+  Note: the parser won't do substitution of entities here, this will be handled later in #xmlStringGetNodeList
+
+  deprecated: Internal function, don't use.
+
+  [10] AttValue ::= '"' ([^<&"] | Reference)* '"' |
+  "'" ([^<&'] | Reference)* "'"
+
+  3.3.3 Attribute-Value Normalization:
+
+  Before the value of an attribute is passed to the application or
+  checked for validity, the XML processor must normalize it as follows:
+
+  - a character reference is processed by appending the referenced
+  character to the attribute value
+  - an entity reference is processed by recursively processing the
+  replacement text of the entity
+  - a whitespace character (\#x20, \#xD, \#xA, \#x9) is processed by
+  appending \#x20 to the normalized value, except that only a single
+  \#x20 is appended for a "#xD#xA" sequence that is part of an external
+  parsed entity or the literal entity value of an internal parsed entity
+  - other characters are processed by appending them to the normalized value
+
+  If the declared value is not CDATA, then the XML processor must further
+  process the normalized attribute value by discarding any leading and
+  trailing space (\#x20) characters, and by replacing sequences of space
+  (\#x20) characters by a single space (\#x20) character.
+  All attributes for which no declaration has been read should be treated
+  by a non-validating parser as if declared CDATA.
+
+  </details>
 
   **C implementation:** [parser.c:4333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-4333)
 
@@ -2569,6 +3446,36 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseAttribute(input_ctxt input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [41] Attribute ::= Name Eq AttValue
+
+  [ WFC: No External Entity References ]
+  Attribute values cannot contain direct or indirect entity references
+  to external entities.
+
+  [ WFC: No < in Attribute Values ]
+  The replacement text of any entity referred to directly or indirectly in
+  an attribute value (other than "<") must not contain a <.
+
+  [ VC: Attribute Value Type ]
+  The attribute must have been declared; the value must be of the type
+  declared for it.
+
+  [25] Eq ::= S? '=' S?
+
+  With namespace:
+
+  [NS 11] Attribute ::= QName Eq AttValue
+
+  Also the case QName == xmlns:??? is handled independently as a namespace
+  definition.
+
+  </details>
+
   **C implementation:** [parser.c:8127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-8127)
 
   Source: [parser.c:8093](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L8093) · [parserInternals.h:438](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L438)
@@ -2586,6 +3493,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseAttributeListDecl(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [52] AttlistDecl ::= '<!ATTLIST' S Name AttDef* S? '>'
+
+  [53] AttDef ::= S Name S AttType S DefaultDecl
+
+  </details>
 
   **C implementation:** [parser.c:5999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5999)
 
@@ -2607,6 +3525,49 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseAttributeType(input_ctxt input_tree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [54] AttType ::= StringType | TokenizedType | EnumeratedType
+
+  [55] StringType ::= 'CDATA'
+
+  [56] TokenizedType ::= 'ID' | 'IDREF' | 'IDREFS' | 'ENTITY' |
+  'ENTITIES' | 'NMTOKEN' | 'NMTOKENS'
+
+  Validity constraints for attribute values syntax are checked in
+  #xmlValidateAttributeValue
+
+  [ VC: ID ]
+  Values of type ID must match the Name production. A name must not
+  appear more than once in an XML document as a value of this type;
+  i.e., ID values must uniquely identify the elements which bear them.
+
+  [ VC: One ID per Element Type ]
+  No element type may have more than one ID attribute specified.
+
+  [ VC: ID Attribute Default ]
+  An ID attribute must have a declared default of \#IMPLIED or \#REQUIRED.
+
+  [ VC: IDREF ]
+  Values of type IDREF must match the Name production, and values
+  of type IDREFS must match Names; each IDREF Name must match the value
+  of an ID attribute on some element in the XML document; i.e. IDREF
+  values must match the value of some ID attribute.
+
+  [ VC: Entity Name ]
+  Values of type ENTITY must match the Name production, values
+  of type ENTITIES must match Names; each Entity Name must match the
+  name of an unparsed entity declared in the DTD.
+
+  [ VC: Name Token ]
+  Values of type NMTOKEN must match the Nmtoken production; values
+  of type NMTOKENS must match Nmtokens.
+
+  </details>
+
   **C implementation:** [parser.c:5959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5959)
 
   Source: [parser.c:5913](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5913) · [parserInternals.h:394](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L394)
@@ -2624,6 +3585,21 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseCDSect(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [18] CDSect ::= CDStart CData CDEnd
+
+  [19] CDStart ::= '<![CDATA['
+
+  [20] Data ::= (Char* - (Char* ']]>' Char*))
+
+  [21] CDEnd ::= ']]>'
+
+  </details>
 
   **C implementation:** [parser.c:9480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-9480)
 
@@ -2682,6 +3658,20 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseCharRef(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [66] CharRef ::= '&#' [0-9]+ ';' |
+  '&#x' [0-9a-fA-F]+ ';'
+
+  [ WFC: Legal Character ]
+  Characters referred to using character references must match the
+  production for Char.
+
+  </details>
+
   **C implementation:** [parser.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2566)
 
   Source: [parser.c:2550](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L2550) · [parserInternals.h:422](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L422)
@@ -2699,6 +3689,18 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseComment(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  The spec says that "For compatibility, the string "--" (double-hyphen)
+  must not occur within comments. "
+
+  [15] Comment ::= '<!--' ((Char - '-') | ('-' (Char - '-')))* '-->'
+
+  </details>
 
   **C implementation:** [parser.c:4969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-4969)
 
@@ -2739,6 +3741,31 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseDefaultDecl(input_ctxt input_value)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [60] DefaultDecl ::= '#REQUIRED' | '#IMPLIED' | (('#FIXED' S)? AttValue)
+
+  [ VC: Required Attribute ]
+  if the default declaration is the keyword \#REQUIRED, then the
+  attribute must be specified for all elements of the type in the
+  attribute-list declaration.
+
+  [ VC: Attribute Default Legal ]
+  The declared default value must meet the lexical constraints of
+  the declared attribute type c.f. #xmlValidateAttributeDecl
+
+  [ VC: Fixed Attribute Default ]
+  if an attribute has a default value declared with the \#FIXED
+  keyword, instances of that attribute must match the default value.
+
+  [ WFC: No < in Attribute Values ]
+  handled in #xmlParseAttValue
+
+  </details>
+
   **C implementation:** [parser.c:5699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5699)
 
   Source: [parser.c:5669](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5669) · [parserInternals.h:380](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L380)
@@ -2756,6 +3783,19 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseElement(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [39] element ::= EmptyElemTag | STag content ETag
+
+  [ WFC: Element Type Match ]
+  The Name in an element's end-tag must match the element type in the
+  start-tag.
+
+  </details>
 
   **C implementation:** [parser.c:9707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-9707)
 
@@ -2778,6 +3818,32 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseElementChildrenContentDecl(input_ctxt input_inputchk)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [47] children ::= (choice | seq) ('?' | '*' | '+')?
+
+  [48] cp ::= (Name | choice | seq) ('?' | '*' | '+')?
+
+  [49] choice ::= '(' S? cp ( S? '|' S? cp )* S? ')'
+
+  [50] seq ::= '(' S? cp ( S? ',' S? cp )* S? ')'
+
+  [ VC: Proper Group/PE Nesting ] applies to [49] and [50]
+  TODO Parameter-entity replacement text must be properly nested
+  with parenthesized groups. That is to say, if either of the
+  opening or closing parentheses in a choice, seq, or Mixed
+  construct is contained in the replacement text for a parameter
+  entity, both must be contained in the same replacement text. For
+  interoperability, if a parameter-entity reference appears in a
+  choice, seq, or Mixed construct, its replacement text should not
+  be empty, and neither the first nor last non-blank character of
+  the replacement text should be a connector (| or ,).
+
+  </details>
+
   **C implementation:** [parser.c:6608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-6608)
 
   Source: [parser.c:6577](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L6577) · [parserInternals.h:406](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L406)
@@ -2797,6 +3863,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseElementContentDecl(input_ctxt input_name input_result)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [46] contentspec ::= 'EMPTY' | 'ANY' | Mixed | children
+
+  </details>
 
   **C implementation:** [parser.c:6628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-6628)
 
@@ -2818,6 +3893,18 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseElementDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [45] elementdecl ::= '<!ELEMENT' S Name S contentspec S? '>'
+
+  [ VC: Unique Element Type Declaration ]
+  No element type may be declared more than once
+
+  </details>
+
   **C implementation:** [parser.c:6672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-6672)
 
   Source: [parser.c:6658](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L6658) · [parserInternals.h:416](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L416)
@@ -2837,6 +3924,22 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseElementMixedContentDecl(input_ctxt input_inputchk)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [51] Mixed ::= '(' S? '#PCDATA' (S? '|' S? Name)* S? ')*' |
+  '(' S? '#PCDATA' S? ')'
+
+  [ VC: Proper Group/PE Nesting ] applies to [51] too (see [49])
+
+  [ VC: No Duplicate Types ]
+  The same name must not appear more than once in a single
+  mixed-content declaration.
+
+  </details>
 
   **C implementation:** [parser.c:6179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-6179)
 
@@ -2858,6 +3961,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseEncName(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [81] EncName ::= [A-Za-z] ([A-Za-z0-9._] | '-')*
+
+  </details>
+
   **C implementation:** [parser.c:10020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-10020)
 
   Source: [parser.c:10009](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10009) · [parserInternals.h:463](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L463)
@@ -2878,6 +3990,18 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseEncodingDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [80] EncodingDecl ::= S 'encoding' Eq ('"' EncName '"' |
+  "'" EncName "'")
+
+  this setups the conversion filters.
+
+  </details>
+
   **C implementation:** [parser.c:10091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-10091)
 
   Source: [parser.c:10076](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10076) · [parserInternals.h:466](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L466)
@@ -2895,6 +4019,19 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseEndTag(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [42] ETag ::= '</' Name S? '>'
+
+  With namespace
+
+  [NS 9] ETag ::= '</' QName S? '>'
+
+  </details>
 
   **C implementation:** [parser.c:8405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-8405)
 
@@ -2916,6 +4053,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseEnumeratedType(input_ctxt input_tree)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [57] EnumeratedType ::= NotationType | Enumeration
+
+  [58] NotationType ::= 'NOTATION' S '(' S? Name (S? '|' S? Name)* S? ')'
+
+  </details>
+
   **C implementation:** [parser.c:5896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5896)
 
   Source: [parser.c:5881](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5881) · [parserInternals.h:390](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L390)
@@ -2935,6 +4083,19 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseEnumerationType(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [59] Enumeration ::= '(' S? Nmtoken (S? '|' S? Nmtoken)* S? ')'
+
+  [ VC: Enumeration ]
+  Values of this type must match one of the Nmtoken tokens in
+  the declaration
+
+  </details>
 
   **C implementation:** [parser.c:5823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5823)
 
@@ -2956,6 +4117,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseExtParsedEnt(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [78] extParsedEnt ::= TextDecl? content
+
+  </details>
 
   **C implementation:** [parser.c:10543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-10543)
 
@@ -2979,6 +4149,21 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseExternalID(input_ctxt input_publicId input_strict)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  NOTE: Productions [75] and [83] interact badly since [75] can generate
+  `'PUBLIC' S PubidLiteral S SystemLiteral`
+
+  [75] ExternalID ::= 'SYSTEM' S SystemLiteral
+  | 'PUBLIC' S PubidLiteral S SystemLiteral
+
+  [83] PublicID ::= 'PUBLIC' S PubidLiteral
+
+  </details>
+
   **C implementation:** [parser.c:4792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-4792)
 
   Source: [parser.c:4769](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L4769) · [parserInternals.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L360)
@@ -2996,6 +4181,18 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseExternalSubset(input_ctxt input_publicId input_systemId)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [30] extSubset ::= textDecl? extSubsetDecl
+
+  [31] extSubsetDecl ::= (markupdecl | conditionalSect |
+  PEReference | S) *
+
+  </details>
 
   **C implementation:** [parser.c:7064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-7064)
 
@@ -3018,6 +4215,21 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseInNodeContext(input_node input_data input_datalen input_options input_lst)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The allowed sequence for the data is a Well Balanced Chunk defined by
+  the content production in the XML grammar:
+
+  [43] content ::= (element | CharData | Reference | CDSect | PI |
+  Comment)*
+
+  This function assumes the encoding of `node`'s document which is
+  typically not what you want. A better alternative is
+  #xmlCtxtParseContent.
+
+  </details>
+
   **C implementation:** [parser.c:12187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12187)
 
   Source: [parser.c:12164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12164) · [parser.h:1559](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1559)
@@ -3036,6 +4248,29 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseMarkupDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [29] markupdecl ::= elementdecl | AttlistDecl | EntityDecl |
+  NotationDecl | PI | Comment
+
+  [ VC: Proper Declaration/PE Nesting ]
+  Parameter-entity replacement text must be properly nested with
+  markup declarations. That is to say, if either the first character
+  or the last character of a markup declaration (markupdecl above) is
+  contained in the replacement text for a parameter-entity reference,
+  both must be contained in the same replacement text.
+
+  [ WFC: PEs in Internal Subset ]
+  In the internal DTD subset, parameter-entity references can occur
+  only where markup declarations can occur, not within markup declarations.
+  (This does not apply to references that occur in external parameter
+  entities or to the external subset.)
+
+  </details>
+
   **C implementation:** [parser.c:6943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-6943)
 
   Source: [parser.c:6919](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L6919) · [parserInternals.h:419](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L419)
@@ -3053,6 +4288,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseMisc(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [27] Misc ::= Comment | PI |  S
+
+  </details>
 
   **C implementation:** [parser.c:10373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-10373)
 
@@ -3074,6 +4318,22 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseName(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse an XML name.
+
+  deprecated: Internal function, don't use.
+
+  [4] NameChar ::= Letter | Digit | '.' | '-' | '_' | ':' |
+  CombiningChar | Extender
+
+  [5] Name ::= (Letter | '_' | ':') (NameChar)*
+
+  [6] Names ::= Name (#x20 Name)*
+
+  </details>
+
   **C implementation:** [parser.c:3187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-3187)
 
   Source: [parser.c:3170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L3170) · [parserInternals.h:332](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L332)
@@ -3094,6 +4354,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseNmtoken(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [7] Nmtoken ::= (NameChar)+
+
+  [8] Nmtokens ::= Nmtoken (#x20 Nmtoken)*
+
+  </details>
+
   **C implementation:** [parser.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-3417)
 
   Source: [parser.c:3403](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L3403) · [parserInternals.h:340](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L340)
@@ -3112,6 +4383,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParsePEReference(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [parser.c:7723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-7723)
 
   Source: [parser.c:7715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L7715) · [parserInternals.h:431](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L431)
@@ -3129,6 +4407,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParsePI(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [16] PI ::= '<?' PITarget (S (Char* - (Char* '?>' Char*)))? '?>'
+
+  The processing is transferred to SAX once parsed.
+
+  </details>
 
   **C implementation:** [parser.c:5235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5235)
 
@@ -3150,6 +4439,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParsePITarget(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [17] PITarget ::= Name - (('X' | 'x') ('M' | 'm') ('L' | 'l'))
+
+  </details>
+
   **C implementation:** [parser.c:5121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-5121)
 
   Source: [parser.c:5109](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L5109) · [parserInternals.h:368](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L368)
@@ -3170,6 +4468,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParsePubidLiteral(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [12] PubidLiteral ::= '"' PubidChar* '"' | "'" (PubidChar - "'")* "'"
+
+  </details>
+
   **C implementation:** [parser.c:4422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-4422)
 
   Source: [parser.c:4410](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L4410) · [parserInternals.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L353)
@@ -3187,6 +4494,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseReference(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  Always consumes '&'.
+
+  [67] Reference ::= EntityRef | CharRef
+
+  </details>
 
   **C implementation:** [parser.c:7133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-7133)
 
@@ -3212,6 +4530,30 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseSDDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [32] SDDecl ::= S 'standalone' Eq
+  (("'" ('yes' | 'no') "'") | ('"' ('yes' | 'no')'"'))
+
+  [ VC: Standalone Document Declaration ]
+  TODO The standalone document declaration must have the value "no"
+  if any external markup declarations contain declarations of:
+  - attributes with default values, if elements to which these
+  attributes apply appear in the document without specifications
+  of values for these attributes, or
+  - entities (other than amp, lt, gt, apos, quot), if references
+  to those entities appear in the document, or
+  - attributes with values subject to normalization, where the
+  attribute appears in the document with a value which will change
+  as a result of normalization, or
+  - element types with element content, if white space occurs directly
+  within any instance of those types.
+
+  </details>
+
   **C implementation:** [parser.c:10168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-10168)
 
   Source: [parser.c:10136](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10136) · [parserInternals.h:469](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L469)
@@ -3231,6 +4573,31 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseStartTag(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [40] STag ::= '<' Name (S Attribute)* S? '>'
+
+  [ WFC: Unique Att Spec ]
+  No attribute name may appear more than once in the same start-tag or
+  empty-element tag.
+
+  [44] EmptyElemTag ::= '<' Name (S Attribute)* S? '/>'
+
+  [ WFC: Unique Att Spec ]
+  No attribute name may appear more than once in the same start-tag or
+  empty-element tag.
+
+  With namespace:
+
+  [NS 8] STag ::= '<' QName (S Attribute)* S? '>'
+
+  [NS 10] EmptyElement ::= '<' QName (S Attribute)* S? '/>'
+
+  </details>
 
   **C implementation:** [parser.c:8214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-8214)
 
@@ -3252,6 +4619,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseSystemLiteral(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [11] SystemLiteral ::= ('"' [^"]* '"') | ("'" [^']* "'")
+
+  </details>
+
   **C implementation:** [parser.c:4350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-4350)
 
   Source: [parser.c:4338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L4338) · [parserInternals.h:350](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L350)
@@ -3269,6 +4645,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseTextDecl(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [77] TextDecl ::= '<?xml' VersionInfo? EncodingDecl S? '?>'
+
+  </details>
 
   **C implementation:** [parser.c:6990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-6990)
 
@@ -3290,6 +4675,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseURI(input_str)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  URI-reference = [ absoluteURI | relativeURI ] [ "\#" fragment ]
+
+  </details>
+
   **C implementation:** [uri.c:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-995)
 
   Source: [uri.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L986) · [uri.h:69](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L69)
@@ -3310,6 +4702,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseURIRaw(input_str input_raw)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  URI-reference = URI / relative-ref
+
+  </details>
+
   **C implementation:** [uri.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1026)
 
   Source: [uri.c:1016](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L1016) · [uri.h:74](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L74)
@@ -3329,6 +4728,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseURIReference(input_uri input_str)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  URI-reference = URI / relative-ref
+
+  </details>
 
   **C implementation:** [uri.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1012)
 
@@ -3351,6 +4757,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseURISafe(input_str input_uri)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  URI-reference = [ absoluteURI | relativeURI ] [ "\#" fragment ]
+
+  since: 2.13.0
+
+  </details>
+
   **C implementation:** [uri.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-962)
 
   Source: [uri.c:949](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/uri.c#L949) · [uri.h:71](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/uri.h#L71)
@@ -3370,6 +4785,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParseVersionInfo(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [24] VersionInfo ::= S 'version' Eq (' VersionNum ' | " VersionNum ")
+
+  [25] Eq ::= S? '=' S?
+
+  </details>
 
   **C implementation:** [parser.c:9976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-9976)
 
@@ -3403,6 +4829,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [26] VersionNum ::= '1.' [0-9]+
+
+  In practice allow [0-9].[0-9]+ at that level
+
+  </details>
+
   **C implementation:** [parser.c:9905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-9905)
 
   Source: [parser.c:9892](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L9892) · [parserInternals.h:457](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L457)
@@ -3421,6 +4858,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParseXMLDecl(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  [23] XMLDecl ::= '<?xml' VersionInfo EncodingDecl? SDDecl? S? '?>'
+
+  </details>
+
   **C implementation:** [parser.c:10230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-10230)
 
   Source: [parser.c:10220](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L10220) · [parserInternals.h:472](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L472)
@@ -3438,6 +4884,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [parserInternals.c:3616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3616)
 
@@ -3473,6 +4926,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParserFindNodeInfo(input_ctxt input_node)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Find the parser node info struct for a given node
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [parserInternals.c:3515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3515)
 
   Source: [parserInternals.c:3505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L3505) · [parser.h:1648](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1648)
@@ -3492,6 +4954,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParserFindNodeInfoIndex(input_seq input_node)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [parserInternals.c:3576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3576)
 
@@ -3531,6 +5000,39 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParserHandlePEReference(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, do not use.
+
+  [ WFC: No Recursion ]
+  A parsed entity must not contain a recursive
+  reference to itself, either directly or indirectly.
+
+  [ WFC: Entity Declared ]
+  In a document without any DTD, a document with only an internal DTD
+  subset which contains no parameter entity references, or a document
+  with "standalone='yes'", ...  ... The declaration of a parameter
+  entity must precede any reference to it...
+
+  [ VC: Entity Declared ]
+  In a document with an external subset or external parameter entities
+  with "standalone='no'", ...  ... The declaration of a parameter entity
+  must precede any reference to it...
+
+  [ WFC: In DTD ]
+  Parameter-entity references may only appear in the DTD.
+  NOTE: misleading but this is handled.
+
+  A PEReference may have been detected in the current input stream
+  the handling is done accordingly to
+  http://www.w3.org/TR/REC-xml#entproc
+  i.e.
+  - Included in literal in entity values
+  - Included as Parameter Entity reference within DTDs
+
+  </details>
+
   **C implementation:** [parser.c:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2779)
 
   Source: [parser.c:2746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L2746) · [parserInternals.h:519](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L519)
@@ -3549,6 +5051,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlParserPrintFileContext(input_input)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlFormatError.
+
+  </details>
+
   **C implementation:** [error.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-396)
 
   Source: [error.c:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/error.c#L387) · [xmlerror.h:1039](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/xmlerror.h#L1039)
@@ -3566,6 +5075,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlParserPrintFileInfo(input_input)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlFormatError.
+
+  </details>
 
   **C implementation:** [error.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-339)
 
@@ -3597,6 +5113,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlPopInput(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [parser.c:2517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2517)
 
   Source: [parser.c:2510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L2510) · [parserInternals.h:315](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L315)
@@ -3617,6 +5140,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlPushInput(input_ctxt input_input)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [parser.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2538)
 
   Source: [parser.c:2528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L2528) · [parserInternals.h:311](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L311)
@@ -3636,6 +5166,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlSkipBlankChars(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Skip whitespace in the input stream.
+
+  deprecated: Internal function, do not use.
+
+  </details>
 
   **C implementation:** [parser.c:2355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2355)
 
@@ -3683,6 +5222,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlByteConsumed(input_ctxt)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [encoding.c:2223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2223)
 
   Source: [encoding.c:2208](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/encoding.c#L2208) · [parser.h:1685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1685)
@@ -3702,6 +5248,64 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCheckLanguageID(input_lang)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, do not use.
+
+  NOTE: this is somewhat deprecated, those productions were removed from
+  the XML Second edition.
+
+  [33] LanguageID ::= Langcode ('-' Subcode)*
+  [34] Langcode ::= ISO639Code |  IanaCode |  UserCode
+  [35] ISO639Code ::= ([a-z] | [A-Z]) ([a-z] | [A-Z])
+  [36] IanaCode ::= ('i' | 'I') '-' ([a-z] | [A-Z])+
+  [37] UserCode ::= ('x' | 'X') '-' ([a-z] | [A-Z])+
+  [38] Subcode ::= ([a-z] | [A-Z])+
+
+  The current REC reference the successors of RFC 1766, currently 5646
+
+  http://www.rfc-editor.org/rfc/rfc5646.txt
+
+  langtag       = language
+  ["-" script]
+  ["-" region]
+  *("-" variant)
+  *("-" extension)
+  ["-" privateuse]
+  language      = 2*3ALPHA            ; shortest ISO 639 code
+  ["-" extlang]       ; sometimes followed by
+  ; extended language subtags
+  / 4ALPHA              ; or reserved for future use
+  / 5*8ALPHA            ; or registered language subtag
+
+  extlang       = 3ALPHA              ; selected ISO 639 codes
+  *2("-" 3ALPHA)      ; permanently reserved
+
+  script        = 4ALPHA              ; ISO 15924 code
+
+  region        = 2ALPHA              ; ISO 3166-1 code
+  / 3DIGIT              ; UN M.49 code
+
+  variant       = 5*8alphanum         ; registered variants
+  / (DIGIT 3alphanum)
+
+  extension     = singleton 1*("-" (2*8alphanum))
+
+  ; Single alphanumerics
+  ; "x" reserved for private use
+  singleton     = DIGIT               ; 0 - 9
+  / %x41-57             ; A - W
+  / %x59-5A             ; Y - Z
+  / %x61-77             ; a - w
+  / %x79-7A             ; y - z
+
+  it sounds right to still allow Irregular i-xxx IANA and user codes too
+  The parser below doesn't try to cope with extension or privateuse
+  that could be added but that's not interoperable anyway
+
+  </details>
 
   **C implementation:** [parser.c:1303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-1303)
 
@@ -3725,6 +5329,18 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCheckThreadLocalStorage()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In cross-platform code running in multithreaded environments, this
+  function should be called once in each thread before calling other
+  library functions to make sure that thread-local storage was
+  allocated properly.
+
+  since: 2.12.0
+
+  </details>
+
   **C implementation:** [globals.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-773)
 
   Source: [globals.c:759](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L759) · [threads.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/threads.h#L32)
@@ -3740,6 +5356,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCleanupGlobals()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is a no-op. Call #xmlCleanupParser
+  to free global state but see the warnings there. #xmlCleanupParser
+  should be only called once at program exit. In most cases, you don't
+  have call cleanup functions at all.
+
+  </details>
 
   **C implementation:** [globals.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-378)
 
@@ -3759,6 +5385,33 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlCleanupParser()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is named somewhat misleadingly. It does not clean up
+  parser state but frees global memory allocated by various components
+  of the library.
+
+  Since 2.9.11, cleanup is performed automatically on most platforms
+  and there's no need at all for manual cleanup. This includes all
+  compilers and platforms that support GCC-style destructor attributes
+  as well as Windows DLLs.
+
+  This function should only be used to avoid false positives from
+  memory leak checkers if automatic cleanup isn't possible, for
+  example with static builds on MSVC.
+
+  WARNING: xmlCleanupParser is not thread-safe. If this function is
+  called and any threads that could make calls into libxml2 are
+  still running, memory corruption is likely to occur.
+
+  No library calls must be made (from any thread) after calling this
+  function. In general, *this function should only be called right
+  before the whole process exits.* Calling this function too early
+  will lead to memory corruption.
+
+  </details>
+
   **C implementation:** [threads.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-443)
 
   Source: [threads.c:417](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/threads.c#L417) · [parser.h:1382](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1382)
@@ -3774,6 +5427,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCleanupThreads()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: This function is a no-op. Call #xmlCleanupParser
+  to free global state but see the warnings there. #xmlCleanupParser
+  should be only called once at program exit. In most cases, you don't
+  have call cleanup functions at all.
+
+  </details>
 
   **C implementation:** [threads.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-325)
 
@@ -3792,6 +5455,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlClearNodeInfoSeq(input_seq)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [parserInternals.c:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3556)
 
@@ -3828,6 +5498,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlCopyCharMultiByte(input_out input_val)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
 
   **C implementation:** [parserInternals.c:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1086)
 
@@ -3866,6 +5543,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlDOMWrapNewCtxt()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allocates and initializes a new DOM-wrapper context.
+
+  </details>
 
   **C implementation:** [tree.c:6933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6933)
 
@@ -3988,6 +5672,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlInputSetEncodingHandler(input_input input_handler)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Closes the handler on error.
+
+  </details>
+
   **C implementation:** [parserInternals.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1352)
 
   Source: [parserInternals.c:1342](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1342) · [parser.h:2071](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2071)
@@ -4008,6 +5699,17 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlIsLetter(input_c)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  ```
+  [84] Letter ::= BaseChar | Ideographic
+  ```
+
+  </details>
+
   **C implementation:** [parserInternals.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-584)
 
   Source: [parserInternals.c:571](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L571) · [parserInternals.h:256](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L256)
@@ -4027,6 +5729,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlKeepBlanksDefault(input_val)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use the modern options API with XML_PARSE_NOBLANKS.
+
+  </details>
 
   **C implementation:** [parserInternals.c:3731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3731)
 
@@ -4138,6 +5847,22 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlNewInputFromFd(input_url input_fd input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `url` is used as base to resolve external entities and for
+  error reporting.
+
+  `fd` is closed after parsing has finished.
+
+  Supported `flags` are XML_INPUT_UNZIP to decompress data
+  automatically. This feature is deprecated and will be removed
+  in a future release.
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2016)
 
   Source: [parserInternals.c:1996](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1996) · [parser.h:2065](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2065)
@@ -4157,6 +5882,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unlike the default external entity loader, this function
+  doesn't use XML catalogs.
+
+  deprecated: Use #xmlNewInputFromUrl.
+
+  </details>
 
   **C implementation:** [parserInternals.c:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2505)
 
@@ -4194,6 +5929,24 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlNewInputFromMemory(input_url input_mem input_size input_flags)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `url` is used as base to resolve external entities and for
+  error reporting.
+
+  If the XML_INPUT_BUF_STATIC flag is set, the memory area must
+  stay unchanged until parsing has finished. This can avoid
+  temporary copies.
+
+  If the XML_INPUT_BUF_ZERO_TERMINATED flag is set, the memory
+  area must contain a zero byte after the buffer at position `size`.
+  This can avoid temporary copies.
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1891)
 
   Source: [parserInternals.c:1868](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1868) · [parser.h:2059](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2059)
@@ -4213,6 +5966,20 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlNewInputFromString(input_url input_str input_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  `url` is used as base to resolve external entities and for
+  error reporting.
+
+  If the XML_INPUT_BUF_STATIC flag is set, the string must
+  stay unchanged until parsing has finished. This can avoid
+  temporary copies.
+
+  since: 2.14.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1953)
 
@@ -4234,6 +6001,30 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlNewInputFromUrl(input_url input_flags input_out)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new input stream based on a file or a URL.
+
+  The flag XML_INPUT_UNZIP allows decompression.
+
+  The flag XML_INPUT_NETWORK allows network access.
+
+  The following resource loaders will be called if they were
+  registered (in order of precedence):
+
+  - the per-thread #xmlParserInputBufferCreateFilenameFunc set with
+  #xmlParserInputBufferCreateFilenameDefault (deprecated)
+  - the default loader which will return
+  - the result from a matching global input callback set with
+  #xmlRegisterInputCallbacks (deprecated)
+  - a file opened from the filesystem, with automatic detection
+  of compressed files if support is compiled in.
+
+  since: 2.14.0
+
+  </details>
+
   **C implementation:** [parserInternals.c:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2446)
 
   Source: [parserInternals.c:2420](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2420) · [parser.h:2051](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L2051)
@@ -4253,6 +6044,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlNewInputStream(input_ctxt)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use #xmlNewInputFromUrl or similar functions.
+
+  </details>
 
   **C implementation:** [parserInternals.c:1789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1789)
 
@@ -4314,6 +6112,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlNewStringInputStream(input_ctxt input_buffer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a new input stream based on a memory buffer.
+
+  deprecated: Use #xmlNewInputFromString.
+
+  </details>
+
   **C implementation:** [parserInternals.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2265)
 
   Source: [parserInternals.c:2255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L2255) · [parserInternals.h:294](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L294)
@@ -4333,6 +6140,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlPedanticParserDefault(input_val)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use the modern options API with XML_PARSE_PEDANTIC.
+
+  </details>
 
   **C implementation:** [parserInternals.c:3683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3683)
 
@@ -4388,6 +6202,20 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlRecoverDoc(input_cur)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse an XML in-memory document and build a tree.
+  In the case the document is not Well Formed, a attempt to build a
+  tree is tried anyway
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT | XML_PARSE_RECOVER.
+
+  deprecated: Use #xmlReadDoc with XML_PARSE_RECOVER.
+
+  </details>
+
   **C implementation:** [parser.c:12596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12596)
 
   Source: [parser.c:12581](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12581) · [parser.h:1450](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1450)
@@ -4408,6 +6236,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlRecoverFile(input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT | XML_PARSE_RECOVER.
+
+  deprecated: Use #xmlReadFile with XML_PARSE_RECOVER.
+
+  </details>
+
   **C implementation:** [parser.c:12635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12635)
 
   Source: [parser.c:12619](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12619) · [parser.h:1462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1462)
@@ -4427,6 +6265,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlRecoverMemory(input_buffer input_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function uses deprecated global variables to set parser options
+  which default to XML_PARSE_NODICT | XML_PARSE_RECOVER.
+
+  deprecated: Use #xmlReadMemory with XML_PARSE_RECOVER.
+
+  </details>
 
   **C implementation:** [parser.c:12872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12872)
 
@@ -4486,6 +6334,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlSetupParserForBuffer(input_ctxt input_buffer input_filename)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Don't use.
+
+  </details>
+
   **C implementation:** [parser.c:12652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12652)
 
   Source: [parser.c:12640](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parser.c#L12640) · [parser.h:1607](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1607)
@@ -4506,6 +6361,15 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlSplitQName(input_ctxt input_name input_prefix)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Parse an UTF8 encoded XML qualified name string
+
+  deprecated: Don't use.
+
+  </details>
 
   **C implementation:** [parser.c:2940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2940)
 
@@ -4545,6 +6409,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlSwitchEncoding(input_ctxt input_enc)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function can also be used to override the encoding of chunks
+  passed to #xmlParseChunk.
+
+  </details>
+
   **C implementation:** [parserInternals.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1262)
 
   Source: [parserInternals.c:1250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1250) · [parserInternals.h:280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L280)
@@ -4564,6 +6436,16 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlSwitchEncodingName(input_ctxt input_encoding)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function can also be used to override the encoding of chunks
+  passed to #xmlParseChunk.
+
+  since: 2.13.0
+
+  </details>
 
   **C implementation:** [parserInternals.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1335)
 
@@ -4585,6 +6467,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlSwitchInputEncoding(input_ctxt input_input input_handler)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Internal function, don't use.
+
+  </details>
+
   **C implementation:** [parserInternals.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1451)
 
   Source: [parserInternals.c:1440](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/parserInternals.c#L1440) · [parserInternals.h:290](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parserInternals.h#L290)
@@ -4604,6 +6493,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlSwitchToEncoding(input_ctxt input_handler)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function can be used to enforce the encoding of chunks passed
+  to #xmlParseChunk.
+
+  </details>
 
   **C implementation:** [parserInternals.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1474)
 
@@ -4625,6 +6522,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   document\xml\libxml2\xmlThrDefGetWarningsDefaultValue(input_v)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use xmlParserOption XML_PARSE_NOWARNING.
+
+  </details>
+
   **C implementation:** [globals.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-917)
 
   Source: [globals.c:909](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/globals.c#L909) · [parser.h:1444](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libxml2/include/libxml/parser.h#L1444)
@@ -4644,6 +6548,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Whitespace is kept by default. Use xmlParserOption
+  XML_PARSE_NOBLANKS to remove whitespace.
+
+  </details>
 
   **C implementation:** [globals.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-989)
 
@@ -4680,6 +6592,13 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   ```lm2
   document\xml\libxml2\xmlThrDefPedanticParserDefaultValue(input_v)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Use xmlParserOption XML_PARSE_PEDANTIC.
+
+  </details>
 
   **C implementation:** [globals.c:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1035)
 

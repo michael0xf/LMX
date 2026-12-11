@@ -520,6 +520,8 @@ Source: [cgltf.h:880](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 <a id="method-capi_ec5d557425e57217"></a>
 ## `cgltf_copy_extras_json`
 
+this function is deprecated and will be removed in the future; use cgltf_extras::data instead
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -534,8 +536,6 @@ Source: [cgltf.h:880](https://github.com/jkuhlmann/cgltf/blob/360db1a95480fe102a
 ```c
 cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extras * extras , char * dest , cgltf_size * dest_size )
 ```
-
-this function is deprecated and will be removed in the future; use cgltf_extras::data instead
 
 **Native result:** `cgltf_result`.
 

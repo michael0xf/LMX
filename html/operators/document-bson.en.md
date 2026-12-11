@@ -2107,6 +2107,15 @@ An array builder appends elements in call order and supplies the numeric keys of
   document\bson\mongo_c_driver\bson_new()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Allocates a new bson_t structure. Call the various bson_append_*()
+  functions to add fields to the bson. You can iterate the bson_t at any
+  time using a bson_iter_t and bson_iter_init().
+
+  </details>
+
   **C implementation:** [bson.c:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1931)
 
   Source: [bson.h:155](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L155) · [bson.h:164](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson.h#L164)
@@ -2328,6 +2337,18 @@ An array builder appends elements in call order and supplies the numeric keys of
   ```lm2
   document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bson_reader_new_from_handle --
+
+  Allocates and initializes a new bson_reader_t using the opaque
+  handle provided.
+
+  Parameters:
+
+  </details>
 
   **C implementation:** [bson-reader.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-163)
 
@@ -3136,6 +3157,13 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   document\bson\mongo_c_driver\bson_get_major_version()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Helper function to return the runtime major version of the library.
+
+  </details>
+
   **C implementation:** [bson-version-functions.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-27)
 
   Source: [bson-version-functions.c:21](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L21) · [bson-version-functions.h:29](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L29)
@@ -3154,6 +3182,13 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   document\bson\mongo_c_driver\bson_get_micro_version()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Helper function to return the runtime micro version of the library.
+
+  </details>
+
   **C implementation:** [bson-version-functions.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-49)
 
   Source: [bson-version-functions.c:43](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L43) · [bson-version-functions.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L33)
@@ -3171,6 +3206,13 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   ```lm2
   document\bson\mongo_c_driver\bson_get_minor_version()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Helper function to return the runtime minor version of the library.
+
+  </details>
 
   **C implementation:** [bson-version-functions.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-38)
 
@@ -3196,6 +3238,17 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   ```lm2
   document\bson\mongo_c_driver\bson_get_monotonic_time()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bson_get_monotonic_time --
+
+  Returns the monotonic system time, if available. A best effort is
+  made to use the monotonic clock. However, some systems may not
+  support such a feature.
+
+  </details>
 
   **C implementation:** [bson-clock.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-clock.c&lang=en#line-114)
 
@@ -3226,6 +3279,13 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   ```
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Helper function to return the runtime string version of the library.
+
+  </details>
 
   **C implementation:** [bson-version-functions.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-60)
 
@@ -3283,6 +3343,19 @@ OID, Decimal128, strings and vectors have distinct representations. Extended JSO
   ```lm2
   document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bson_mem_set_vtable --
+
+  This function will change our allocation vtable.
+
+  It is imperative that this is called at the beginning of the
+  process before any memory has been allocated by the default
+  allocator.
+
+  </details>
 
   **C implementation:** [memory.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-482)
 
@@ -4441,6 +4514,13 @@ An iterator points to one document field. Initialize it and move to a field befo
   document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Similar to bson_iter_utf8() but performs no integrity checking.
+
+  </details>
+
   **Implementation in header:** [bson-iter.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-385)
 
   Source: [bson-iter.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L377) · [bson-iter.h:385](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-iter.h#L385)
@@ -4675,6 +4755,14 @@ BSON validation detects format violations and can report an error position. Docu
 
   Check the version once before processing documents.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  True if libmongoc's version is greater than or equal to the required
+  version.
+
+  </details>
+
   **C implementation:** [bson-version-functions.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-72)
 
   Source: [bson-version-functions.c:65](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.c#L65) · [bson-version-functions.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-version-functions.h#L37)
@@ -4832,6 +4920,18 @@ A reader consumes BSON documents sequentially from its source. Vector views sepa
   ```lm2
   document\bson\mongo_c_driver\bson_reader_reset(input_reader)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bson_reader_reset --
+
+  Restore the reader to its initial state. Valid only for readers
+  created with bson_reader_new_from_data.
+
+  --------------------------------------------------------------------------
+
+  </details>
 
   **C implementation:** [bson-reader.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-807)
 
@@ -5613,6 +5713,30 @@ Creation, copying and destruction determine ownership of a document and its memo
   ```lm2
   document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  bson_ascii_strtoll --
+
+  A portable strtoll.
+
+  Convert a string to a 64-bit signed integer according to the given
+  , which must be 16, 10, or 8. Leading whitespace will be ignored.
+
+  If base is 0 is passed in, the base is inferred from the string's
+  leading characters. Base-16 numbers start with "0x" or "0X", base-8
+  numbers start with "0", base-10 numbers start with a digit from 1 to 9.
+
+  If `is` not NULL, it will be assigned the address of the first invalid
+  character of @s, or its null terminating byte if the entire string was
+  valid.
+
+  If an invalid value is encountered, errno will be set to EINVAL and
+  zero will be returned. If the number is out of range, errno is set to
+  ERANGE and LLONG_MAX or LLONG_MIN is returned.
+
+  </details>
 
   **C implementation:** [bson-string.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-432)
 

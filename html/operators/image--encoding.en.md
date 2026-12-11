@@ -105,6 +105,15 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ------------------------------------------------------------------------------
+  WebPConfig
+  ------------------------------------------------------------------------------
+
+  </details>
+
   **C implementation:** [config_enc.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fconfig_enc.c&lang=en#line-27)
 
   Source: [config_enc.c:23](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/config_enc.c#L23) · [encode.h:168](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L168)
@@ -159,6 +168,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\libwebp\WebPMemoryWriterInit(input_writer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ------------------------------------------------------------------------------
+  WebPMemoryWriter: Write-to-memory
+
+  </details>
+
   **C implementation:** [picture_enc.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-191)
 
   Source: [picture_enc.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_enc.c#L188) · [encode.h:255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L255)
@@ -176,6 +193,16 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\libwebp\WebPPictureAlloc(input_picture)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Convenience allocation / deallocation based on picture->width/height:
+  Allocate y/u/v buffers as per colorspace/width/height specification.
+  Note! This function will free the previous buffer if needed.
+  Returns false in case of memory error.
+
+  </details>
 
   **C implementation:** [picture_enc.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-167)
 
@@ -213,6 +240,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ------------------------------------------------------------------------------
+  Picture cropping
+
+  </details>
+
   **C implementation — source variants:** [picture_rescale_enc.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-132) · [picture_rescale_enc.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-290)
 
   Source: [picture_rescale_enc.c:129](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_rescale_enc.c#L129) · [encode.h:429](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L429)
@@ -230,6 +265,13 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Public API
+
+  </details>
 
   **C implementation:** [picture_csp_enc.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-804)
 
@@ -381,13 +423,24 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L70949)
 
-  Extracts a view from 'src' picture into 'dst'. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture. If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values. Picture 'src' must out-live 'dst' picture. Self-extraction of view is allowed ('src' equal to 'dst') as a mean of fast-cropping (but note that doing so, the original dimension will be lost). Picture 'dst' need not be initialized with WebPPictureInit() if it is different from 'src', since its content will be overwritten. Returns false in case of invalid parameters.
+  Extracts a view from 'src' picture into 'dst'. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture.
 
   **Call shape [`WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L70949):**
 
   ```lm2
   image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Extracts a view from 'src' picture into 'dst'. The rectangle for the view is defined by the top-left corner pixel coordinates (left, top) as well as its width and height. This rectangle must be fully be comprised inside the 'src' source picture.
+
+  If the source picture uses the YUV420 colorspace, the top and left coordinates will be snapped to even values. Picture 'src' must out-live 'dst' picture. Self-extraction of view is allowed ('src' equal to 'dst') as a mean of fast-cropping (but note that doing so, the original dimension will be lost).
+
+  Picture 'dst' need not be initialized with WebPPictureInit() if it is different from 'src', since its content will be overwritten. Returns false in case of invalid parameters.
+
+  </details>
 
   **C implementation:** [picture_rescale_enc.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=en#line-98)
 
@@ -494,7 +547,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPAnimEncoderAdd`](../../docs/core_catalog/bindings/image.lm2#L70022)
 
-  Optimize the given frame for WebP, encode it and add it to the WebPAnimEncoder object. The last call to 'WebPAnimEncoderAdd' should be with frame = NULL, which indicates that no more frames are to be added. This call is also used to determine the duration of the last frame. Parameters: enc - (in/out) object to which the frame is to be added. frame - (in/out) frame data in ARGB or YUV(A) format. If it is in YUV(A) format, it will be converted to ARGB, which incurs a small loss. timestamp_ms - (in) timestamp of this frame in milliseconds. Duration of a frame would be calculated as "timestamp of next frame - timestamp of this frame". Hence, timestamps should be in non-decreasing order. config - (in) encoding options; can be passed NULL to pick reasonable defaults.
+  Optimize the given frame for WebP, encode it and add it to the WebPAnimEncoder object. The last call to 'WebPAnimEncoderAdd' should be with frame = NULL, which indicates that no more frames are to be added. This call is also used to determine the duration of the last frame.
 
   **Result:** On error, returns false and frame->error_code is set appropriately.
   Otherwise, returns true.
@@ -504,6 +557,17 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Optimize the given frame for WebP, encode it and add it to the WebPAnimEncoder object. The last call to 'WebPAnimEncoderAdd' should be with frame = NULL, which indicates that no more frames are to be added. This call is also used to determine the duration of the last frame.
+
+  Parameters: enc - (in/out) object to which the frame is to be added. frame - (in/out) frame data in ARGB or YUV(A) format. If it is in YUV(A) format, it will be converted to ARGB, which incurs a small loss. timestamp_ms - (in) timestamp of this frame in milliseconds. Duration of a frame would be calculated as "timestamp of next frame - timestamp of this frame".
+
+  Hence, timestamps should be in non-decreasing order. config - (in) encoding options; can be passed NULL to pick reasonable defaults.
+
+  </details>
 
   **C implementation:** [anim_encode.c:1340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-1340)
 
@@ -681,6 +745,26 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note: Only non-image related chunks should be managed through chunk APIs.
+  (Image related chunks are: "ANMF", "VP8 ", "VP8L" and "ALPH").
+
+  Adds a chunk with id 'fourcc' and data 'chunk_data' in the enc object.
+  Any existing chunk(s) with the same id will be removed.
+  Parameters:
+  enc - (in/out) object to which the chunk is to be added
+  fourcc - (in) a character array containing the fourcc of the given chunk;
+  e.g., "ICCP", "XMP ", "EXIF", etc.
+  chunk_data - (in) the chunk data to be added
+  copy_data - (in) value 1 indicates given data WILL be copied to the enc
+  object and value 0 indicates data will NOT be copied. If the
+  data is not copied, it must exist until a call to
+  WebPAnimEncoderAssemble() is made.
+
+  </details>
+
   **C implementation:** [anim_encode.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=en#line-1595)
 
   Source: [mux.h:534](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L534) · [mux.h:555](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/mux.h#L555)
@@ -716,6 +800,22 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\libwebp\WebPEncode(input_config input_picture)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Main encoding call, after config and picture have been initialized.
+  'picture' must be less than 16384x16384 in dimension (cf WEBP_MAX_DIMENSION),
+  and the 'config' object must be a valid one.
+  Returns false in case of error, true otherwise.
+  In case of error, picture->error_code is updated accordingly.
+  'picture' can hold the source samples in both YUV(A) or ARGB input, depending
+  on the value of 'picture->use_argb'. It is highly recommended to use
+  the former for lossy encoding, and the latter for lossless encoding
+  (when config.lossless is true). Automatic conversion from one format to
+  another is provided but they both incur some loss.
+
+  </details>
 
   **C implementation:** [webp_enc.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fwebp_enc.c&lang=en#line-334)
 
@@ -832,6 +932,18 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the size of the compressed data (pointed to by *output), or 0 if
+  an error occurred. The compressed data must be released by the caller
+  using the call 'WebPFree(*output)'.
+  These functions compress using the lossy format, and the quality_factor
+  can go from 0 (smaller output, lower quality) to 100 (best quality,
+  larger output).
+
+  </details>
 
   **Macro-generated implementation:** [picture_enc.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-281) · [macro body: picture_enc.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=en#line-275)
 
@@ -953,6 +1065,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\lodepng\lodepng_encode24_file(input_filename input_image input_w input_h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: Wide-character filenames are not supported, you can use an external method
+  to handle such files and encode in-memory.
+
+  </details>
+
   **C implementation in original .cpp:** [lodepng.cpp:6900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-6900)
 
   Source: [lodepng.h:240](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L240) · [lodepng.h:244](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L244)
@@ -1029,6 +1149,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\lodepng\lodepng_encode32_file(input_filename input_image input_w input_h)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: Wide-character filenames are not supported, you can use an external method
+  to handle such files and encode in-memory.
+
+  </details>
+
   **C implementation in original .cpp:** [lodepng.cpp:6896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-6896)
 
   Source: [lodepng.h:233](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L233) · [lodepng.h:237](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L237)
@@ -1047,6 +1175,16 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\lodepng\lodepng_encode_file(input_filename input_image input_w input_h input_colortype input_bitdepth)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NOTE: This overwrites existing files without warning!
+
+  NOTE: Wide-character filenames are not supported, you can use an external method
+  to handle such files and encode in-memory.
+
+  </details>
+
   **C implementation in original .cpp:** [lodepng.cpp:6886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-6886)
 
   Source: [lodepng.h:221](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L221) · [lodepng.h:229](https://github.com/lvandeve/lodepng/blob/7b2893e35891c0c85bee5595caafaf3c2044b409/lodepng.h#L229)
@@ -1057,7 +1195,7 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L72424)
 
-  Converts raw pixel data into a PNG image in memory. The colortype and bitdepth of the output PNG image cannot be chosen, they are automatically determined by the colortype, bitdepth and content of the input pixel data. Note: for 16-bit per channel colors, needs big endian format like PNG does. Must be freed after usage with free(*out). w * h * (bytes per pixel), bytes per pixel depends on colortype and bitdepth.
+  Converts raw pixel data into a PNG image in memory. The colortype and bitdepth of the output PNG image cannot be chosen, they are automatically determined by the colortype, bitdepth and content of the input pixel data.
 
   **Result:** LodePNG error code (0 means no error).
 
@@ -1066,6 +1204,15 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\lodepng\lodepng_encode_memory(input_out input_outsize input_image input_w input_h input_colortype input_bitdepth)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Converts raw pixel data into a PNG image in memory. The colortype and bitdepth of the output PNG image cannot be chosen, they are automatically determined by the colortype, bitdepth and content of the input pixel data.
+
+  Note: for 16-bit per channel colors, needs big endian format like PNG does. Must be freed after usage with free(*out). w * h * (bytes per pixel), bytes per pixel depends on colortype and bitdepth.
+
+  </details>
 
   **C implementation in original .cpp:** [lodepng.cpp:6863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-6863)
 
@@ -1120,6 +1267,17 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\qoi\qoi_encode(input_data input_desc input_out_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function either returns NULL on failure (invalid parameters or malloc
+  failed) or a pointer to the encoded data on success. On success the out_len
+  is set to the size in bytes of the encoded data.
+
+  The returned qoi data should be free()d after use.
+
+  </details>
 
   **Implementation in header:** [qoi.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-356)
 
@@ -1312,6 +1470,25 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   After this call the count is 1 for true and 0 for false.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Surfaces with a 24-bit, 32-bit and paletted 8-bit format get saved in the
+  BMP directly. Other RGB formats with 8-bit or higher get converted to a
+  24-bit surface or, if they have an alpha mask or a colorkey, to a 32-bit
+  surface before they are saved. YUV and paletted 1-bit and 4-bit formats are
+  not supported.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LoadBMP
+  sa: SDL_SaveBMP_IO
+
+  </details>
+
   **C implementation:** [SDL_bmp.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=en#line-930)
 
   Source: [SDL_surface.h:620](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L620) · [SDL_surface.h:642](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L642)
@@ -1332,6 +1509,25 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\sdl\SaveBMP_IO(input_surface input_dst input_closeio)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Surfaces with a 24-bit, 32-bit and paletted 8-bit format get saved in the
+  BMP directly. Other RGB formats with 8-bit or higher get converted to a
+  24-bit surface or, if they have an alpha mask or a colorkey, to a 32-bit
+  surface before they are saved. YUV and paletted 1-bit and 4-bit formats are
+  not supported.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_LoadBMP_IO
+  sa: SDL_SaveBMP
+
+  </details>
 
   **C implementation:** [SDL_bmp.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_bmp.c&lang=en#line-913)
 
@@ -1354,6 +1550,19 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\sdl\SavePNG(input_surface input_file)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_LoadPNG
+  sa: SDL_SavePNG_IO
+
+  </details>
+
   **C implementation:** [SDL_stb.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=en#line-513)
 
   Source: [SDL_surface.h:714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L714) · [SDL_surface.h:730](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L730)
@@ -1374,6 +1583,19 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\sdl\SavePNG_IO(input_surface input_dst input_closeio)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.4.0.
+
+  sa: SDL_LoadPNG_IO
+  sa: SDL_SavePNG
+
+  </details>
 
   **C implementation:** [SDL_stb.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_stb.c&lang=en#line-426)
 
@@ -1396,6 +1618,22 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\sdl\WriteSurfacePixel(input_surface input_x input_y input_r input_g input_b input_a)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function prioritizes correctness over speed: it is suitable for unit
+  tests, but is not intended for use in a game engine.
+
+  Like SDL_MapRGBA, this uses the entire 0..255 range when converting color
+  components from pixel formats with less than 8 bits per RGB component.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_surface.c:2947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-2947)
 
   Source: [SDL_surface.h:1714](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1714) · [SDL_surface.h:1738](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_surface.h#L1738)
@@ -1416,6 +1654,19 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\sdl\WriteSurfacePixelFloat(input_surface input_x input_y input_r input_g input_b input_a)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function prioritizes correctness over speed: it is suitable for unit
+  tests, but is not intended for use in a game engine.
+
+  threadsafety: This function can be called on different threads with
+  different surfaces.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_surface.c:3003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fvideo%2FSDL_surface.c&lang=en#line-3003)
 
@@ -1585,6 +1836,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\qoi\qoi_write(input_filename input_data input_desc)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The function returns 0 on failure (invalid parameters, or fopen or malloc
+  failed) or the number of bytes written on success.
+
+  </details>
 
   **Implementation in header:** [qoi.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-595)
 
@@ -1998,13 +2257,22 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
 - [`image\WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L70984)
 
-  Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are in dB, stored in result[] in the B/G/R/A/All order. The distortion is always performed using ARGB samples. Hence if the input is YUV(A), the picture will be internally converted to ARGB (just for the measurement). Warning: this function is rather CPU-intensive.
+  Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are in dB, stored in result[] in the B/G/R/A/All order. The distortion is always performed using ARGB samples. Hence if the input is YUV(A), the picture will be internally converted to ARGB (just for the measurement).
 
   **Call shape [`WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L70984):**
 
   ```lm2
   image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compute PSNR, SSIM or LSIM distortion metric between two pictures. Results are in dB, stored in result[] in the B/G/R/A/All order. The distortion is always performed using ARGB samples. Hence if the input is YUV(A), the picture will be internally converted to ARGB (just for the measurement).
+
+  Warning: this function is rather CPU-intensive.
+
+  </details>
 
   **C implementation — source variants:** [picture_psnr_enc.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=en#line-180) · [picture_psnr_enc.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=en#line-248)
 
@@ -2041,6 +2309,13 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\libwebp\WebPPictureHasTransparency(input_picture)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Checking for the presence of non-opaque alpha.
+
+  </details>
 
   **C implementation:** [picture_csp_enc.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-72)
 
@@ -2096,6 +2371,13 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  for backward compatibility
+
+  </details>
+
   **C implementation:** [picture_csp_enc.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-665)
 
   Source: [picture_csp_enc.c:664](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/enc/picture_csp_enc.c#L664) · [encode.h:512](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/libwebp/src/webp/encode.h#L512)
@@ -2113,6 +2395,14 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
   ```lm2
   image\libwebp\WebPPictureYUVAToARGB(input_picture)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ------------------------------------------------------------------------------
+  call for YUVA -> ARGB conversion
+
+  </details>
 
   **C implementation:** [picture_csp_enc.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=en#line-672)
 

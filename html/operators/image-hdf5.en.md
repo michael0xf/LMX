@@ -49,6 +49,17 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
   image\hdf5\hdf5\H5IMget_image_info(input_loc_id input_dset_name input_width input_height input_planes input_interlace input_npals)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMget_image_info
+
+  Purpose: Gets information about an image dataset (dimensions, interlace mode
+  and number of associated palettes).
+
+  </details>
+
   **C implementation:** [H5IM.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-200)
 
   Source: [H5IM.c:186](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L186) · [H5IMpublic.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L164)
@@ -88,6 +99,16 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
 
   Negative values indicate an error. Zero and positive values pass this check.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMis_image
+
+  Purpose:
+
+  </details>
+
   **C implementation:** [H5IM.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-1078)
 
   Source: [H5IM.c:1064](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L1064) · [H5IMpublic.h:331](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L331)
@@ -119,6 +140,33 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
   image\hdf5\hdf5\H5IMmake_image_24bit(input_loc_id input_dset_name input_width input_height input_interlace input_buffer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A true color image is an image where the pixel storage contains
+  several color planes. In a 24 bit RGB color model, these planes
+  are red, green and blue. In a true color image the stream of bytes
+  can be stored in several different ways, thus defining the
+  interlace (or interleaving) mode.
+
+  The 2 most used types of interlace mode
+  are interlace by pixel and interlace by plane. In the 24 bit RGB color
+  model example, interlace by plane means all the red components for the
+  entire dataset are stored first, followed by all the green components,
+  and then by all the blue components. Interlace by pixel in this example
+  means that for each pixel the sequence red, green, blue is defined.
+
+  In this function, the interlace mode is defined in the parameter
+  interlace, a string that can have the values INTERLACE_PIXEL
+  or INTERLACE_PLANE.
+
+  -------------------------------------------------------------------------
+  Function: H5IMmake_image_24bit
+
+  Purpose:
+
+  </details>
+
   **C implementation:** [H5IM.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-80)
 
   Source: [H5IM.c:62](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L62) · [H5IMpublic.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L124)
@@ -146,6 +194,16 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
   image\hdf5\hdf5\H5IMmake_image_8bit(input_loc_id input_dset_name input_width input_height input_buffer)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMmake_image_8bit
+
+  Purpose: Creates and writes an image an 8 bit image
+
+  </details>
+
   **C implementation:** [H5IM.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-30)
 
   Source: [H5IM.c:16](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L16) · [H5IMpublic.h:97](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L97)
@@ -172,6 +230,16 @@ HDF5 stores an image as a dataset with conventions for dimensions and color repr
   ```lm2
   image\hdf5\hdf5\H5IMread_image(input_loc_id input_dset_name input_buffer)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMread_image
+
+  Purpose: Reads image data from disk.
+
+  </details>
 
   **C implementation:** [H5IM.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-362)
 
@@ -220,6 +288,16 @@ IndexedImage:
   image\hdf5\hdf5\H5IMget_npalettes(input_loc_id input_image_name input_npals)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMget_npalettes
+
+  Purpose: Gets the number of palettes associated to an image
+
+  </details>
+
   **C implementation:** [H5IM.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-704)
 
   Source: [H5IM.c:691](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L691) · [H5IMpublic.h:270](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L270)
@@ -246,6 +324,16 @@ IndexedImage:
   ```lm2
   image\hdf5\hdf5\H5IMget_palette(input_loc_id input_image_name input_pal_number input_pal_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMget_palette
+
+  Purpose: Read palette
+
+  </details>
 
   **C implementation:** [H5IM.c:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-887)
 
@@ -274,6 +362,16 @@ IndexedImage:
   image\hdf5\hdf5\H5IMget_palette_info(input_loc_id input_image_name input_pal_number input_pal_dims)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMget_palette_info
+
+  Purpose: Get palette information
+
+  </details>
+
   **C implementation:** [H5IM.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-784)
 
   Source: [H5IM.c:770](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L770) · [H5IMpublic.h:288](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L288)
@@ -300,6 +398,16 @@ IndexedImage:
   ```lm2
   image\hdf5\hdf5\H5IMis_palette(input_loc_id input_dset_name)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMis_palette
+
+  Purpose:
+
+  </details>
 
   **C implementation:** [H5IM.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-1097)
 
@@ -332,6 +440,16 @@ IndexedImage:
   image\hdf5\hdf5\H5IMlink_palette(input_loc_id input_image_name input_pal_name)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMlink_palette
+
+  Purpose: This function attaches a palette to an existing image dataset
+
+  </details>
+
   **C implementation:** [H5IM.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-453)
 
   Source: [H5IM.c:435](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IM.c#L435) · [H5IMpublic.h:231](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/hdf5/hl/src/H5IMpublic.h#L231)
@@ -358,6 +476,16 @@ IndexedImage:
   ```lm2
   image\hdf5\hdf5\H5IMmake_palette(input_loc_id input_pal_name input_pal_dims input_pal_data)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMmake_palette
+
+  Purpose: Creates and writes a palette.
+
+  </details>
 
   **C implementation:** [H5IM.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-403)
 
@@ -397,6 +525,16 @@ IndexedImage:
   ```
 
   Negative values indicate an error. Zero and positive values pass this check.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  -------------------------------------------------------------------------
+  Function: H5IMunlink_palette
+
+  Purpose: This function detaches a palette from an existing image dataset
+
+  </details>
 
   **C implementation:** [H5IM.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5IM.c&lang=en#line-614)
 

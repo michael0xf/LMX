@@ -80,6 +80,35 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Create a netCDF file for parallel I/O.
+
+  This function creates a new netCDF file for parallel I/O access.
+
+  Parallel I/O access is only available in library build which support
+  parallel I/O. To support parallel I/O, netCDF must be built with
+  netCDF-4 enabled (configure options --enable-netcdf-4 and --enable-parallel4)
+  and with a HDF5 library that supports parallel I/O, or with support for the
+  PnetCDF library via the --enable-pnetcdf option.
+  This function is collective, i.e. must be called by all MPI processes defined
+  in the MPI communicator, argument comm. In addition,
+  values of arguments of this function must be the same among all MPI processes.
+
+  See nc_create() for a fuller discussion of file creation.
+
+  nc_create_par_example Example
+
+  In this example from nc_test4/tst_parallel.c, a file is created for
+  parallel I/O.
+
+  note: When opening a netCDF-4 file HDF5 error reporting is turned off,
+  if it is on. This doesn't stop the HDF5 error stack from recording the
+  errors, it simply stops their display to the user through stderr.
+
+  </details>
+
   **C implementation:** [dparallel.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-100)
 
   Source: [dparallel.c:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/dparallel.c#L14) · [netcdf_par.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_par.h#L34)
@@ -107,6 +136,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   ```lm2
   document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function calls nc_create_par() after converting the MPI comm and
+  info from Fortran to C, if necessary.
+
+  </details>
 
   **C implementation:** [dparallel.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-438)
 
@@ -153,6 +190,37 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   ```lm2
   document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open an existing netCDF file for parallel I/O.
+
+  This function opens an existing netCDF dataset for parallel I/O access. It
+  determines the underlying file format automatically. Use the same call to open
+  a netCDF classic, 64-bit offset, CDF-5, or netCDF-4 file.
+
+  Parallel I/O access is only available in library build which support
+  parallel I/O. To support parallel I/O, netCDF must be built with
+  netCDF-4 enabled (configure options --enable-netcdf-4 and --enable-parallel4)
+  and with a HDF5 library that supports parallel I/O, or with support for the
+  PnetCDF library via the --enable-pnetcdf option.
+  This function is collective, i.e. must be called by all MPI processes defined
+  in the MPI communicator, argument comm. In addition,
+  values of arguments of this function must be the same among all MPI processes.
+
+  It is not necessary to pass any information about the format of the
+  file being opened. The file type will be detected automatically by the
+  netCDF library.
+
+  As of version 4.3.1.2, multiple calls to nc_open_par() with the same
+  path will return the same ncid value.
+
+  note: When opening a netCDF-4 file HDF5 error reporting is turned off,
+  if it is on. This doesn't stop the HDF5 error stack from recording the
+  errors, it simply stops their display to the user through stderr.
+
+  </details>
 
   **C implementation:** [dparallel.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-208)
 
@@ -269,6 +337,13 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   ```lm2
   document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is a collective subroutine.
+
+  </details>
 
   **C implementation:** [file.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-881)
 
@@ -687,6 +762,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Construct the parsed provenance information
+  Provide a parser for _NCProperties attribute.
+
+  </details>
+
   **C implementation:** [daux.c:1317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-1317)
 
   Source: [daux.c:1307](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/libdispatch/daux.c#L1307) · [netcdf_aux.h:248](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/include/netcdf_aux.h#L248)
@@ -712,6 +795,13 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   ```lm2
   document\netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ncmpi_get_file_info() is now deprecated, replaced by ncmpi_inq_file_info()
+
+  </details>
 
   **C implementation:** [file.c:2522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2522)
 
@@ -872,6 +962,13 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   ```lm2
   document\netcdf\pnetcdf\ncmpi_inq_libvers()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  ----< ncmpi_inq_libvers() >------------------------------------------------
+
+  </details>
 
   **C implementation:** [lib_version.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Flib_version.c&lang=en#line-49)
 

@@ -33,6 +33,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_fccffc9fb2add23b"></a>
 ## `tpng_get_rgba`
 
+Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -47,8 +49,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 uint8_t * tpng_get_rgba ( const uint8_t * rawData , uint32_t rawSize , uint32_t * w , uint32_t * h )
 ```
-
-Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
 
 **Native result:** `uint8_t *`.
 

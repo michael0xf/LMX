@@ -243,6 +243,15 @@
   crypto\mbedtls\mbedtls_ct_memcmp(input_a input_b input_n)
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Это эквивалентно стандартной function memcmp, но, скорее всего, будет скомпилировано в код с использованием побитовых операций, а не ветвления, так что затраченное время будет постоянным относительно времени. данные, на которые указывают `a` и `b`, и относительно. равны ли `a` и `b` или нет. Это не постоянное время относительно. `n` .
+
+  Эту function можно использовать для записи кода с постоянным временем путем замены ветвей битовыми операциями с использованием масок.
+
+  </details>
+
   **Реализация C:** [constant_time.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fconstant_time.c&lang=ru#line-67)
 
   Источник: [constant_time.h:14](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/constant_time.h#L14) · [constant_time.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/constant_time.h#L32)
@@ -296,6 +305,13 @@
   ```lm2
   crypto\mbedtls\mbedtls_memory_buffer_alloc_init(input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Примечание. Этот код не оптимизирован и представляет собой простую реализацию memory allocator на основе stack.
+
+  </details>
 
   **Реализация C:** [memory_buffer_alloc.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-566)
 
@@ -404,6 +420,14 @@
   crypto\mbedtls\mbedtls_memory_buffer_alloc_verify()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Распечатывает первую ошибку, если определен MBEDTLS_MEMORY_DEBUG.
+  Распечатывает полную информацию заголовка, если определен MBEDTLS_MEMORY_DEBUG. (Включает информацию трассировки stack для каждого блока, если также определен MBEDTLS_MEMORY_BACKTRACE).
+
+  </details>
+
   **Реализация C:** [memory_buffer_alloc.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmemory_buffer_alloc.c&lang=ru#line-490)
 
   Источник: [memory_buffer_alloc.h:116](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L116) · [memory_buffer_alloc.h:127](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/memory_buffer_alloc.h#L127)
@@ -459,6 +483,15 @@
   ```lm2
   crypto\mbedtls\mbedtls_platform_zeroize(input_buf input_len)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function предназначена для стирания данных, содержащихся в buffer, чтобы их невозможно было восстановить, даже если впоследствии memory программы будет скомпрометирована. Вызовите эту function для конфиденциальных данных, хранящихся в stack, перед возвратом из function, а также для конфиденциальных данных, хранящихся в heap, перед освобождением object heap.
+
+  Чрезвычайно сложно гарантировать, что вызовы mbedtls_platform_zeroize() не будут удалены агрессивными оптимизациями compiler переносимым способом. По этой причине Mbed TLS предоставляет опцию конфигурации MBEDTLS_PLATFORM_ZEROIZE_ALT, которая позволяет пользователям настраивать mbedtls_platform_zeroize() для использования подходящей реализации для их платформы и потребностей.
+
+  </details>
 
   **Реализация C:** [platform_util.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fplatform_util.c&lang=ru#line-94)
 
@@ -795,6 +828,16 @@ SameBlock:
   crypto\mbedtls\mbedtls_psa_crypto_free()
   ```
 
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Эта function очищает все данные, связанные со слоем PSA, включая все хранилище ключей.
+  Эта function не является thread-safe, она очищает каждый слот ключа независимо от состояния и количества считывателей. Его следует вызывать только тогда, когда ни один слот не используется.
+
+  Это расширение Mbed TLS.
+
+  </details>
+
   **Реализация C:** [psa_crypto.c:8403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8403)
 
   Источник: [crypto_extra.h:232](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L232) · [crypto_extra.h:242](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L242)
@@ -812,6 +855,13 @@ SameBlock:
   ```lm2
   crypto\mbedtls\mbedtls_threading_free_alt()
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Бесплатные глобальные mutex
+
+  </details>
 
   **Реализация C:** [threading.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fthreading.c&lang=ru#line-159)
 
@@ -862,6 +912,32 @@ SameBlock:
   ```lm2
   crypto\libsodium\malloc(input_size)
   ```
+
+  <details>
+  <summary>Подробности из документации библиотеки</summary>
+
+  Они возвращают pointer на область, заполненную byte 0xd0, за которой сразу следует защитная страница. В результате доступ к одному byte после запрошенного размера выделения намеренно вызовет ошибку сегментации.
+
+  Канарейка и дополнительная защитная страница, помещенная перед началом региона, также могут завершить процесс, если обнаружено опустошение buffer.
+
+  Схема memory такая:
+  [размер незащищенной области (только чтение)][защитная страница (нет доступа)][незащищенные страницы (чтение/запись)][защитная страница (нет доступа)]
+
+  Расположение незащищенных страниц следующее:
+  [необязательное заполнение][16-byte канарейка][регион пользователя]
+
+  Важные ограничения:
+  — Эти function значительно медленнее стандартных function распределения.
+  - Для каждого распределения требуются дополнительные страницы 3 или 4.
+  — Возвращенный адрес не будет выровнен, если размер выделения не кратен требуемому alignment. По этой причине эти function предназначены для хранения таких данных, как secret key и сообщения.
+
+  sodium_malloc() можно использовать для размещения любой structure данных libsodium.
+
+  structure crypto_generichash_state упакована, ее длина равна 357 или 361 byte. При использовании sodium_malloc() для выделения structure crypto_generichash_state необходимо добавить заполнение, чтобы обеспечить правильное alignment. Используйте crypto_generichash_statebytes() вместо sizeof():
+
+  состояние = sodium_malloc(crypto_generichash_statebytes());
+
+  </details>
 
   **Реализация C:** [utils.c:647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-647)
 

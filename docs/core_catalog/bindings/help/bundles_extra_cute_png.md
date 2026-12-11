@@ -37,6 +37,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_9686327f68b1fc15"></a>
 ## `cp_default_save_atlas`
 
+A decent "default" function, ready to use out-of-the-box. Saves out an easy to parse text formatted info file along with an atlas image. `names` param can be optionally NULL.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -53,8 +55,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 int cp_default_save_atlas ( const char * out_path_image , const char * out_path_atlas_txt , const cp_image_t * atlas , const cp_atlas_image_t * imgs , int img_count , const char * * names )
 ```
-
-A decent "default" function, ready to use out-of-the-box. Saves out an easy to parse text formatted info file along with an atlas image. `names` param can be optionally NULL.
 
 **Native result:** `int`.
 
@@ -74,6 +74,8 @@ Source: [cute_png.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_97f6352b0124b7f7"></a>
 ## `cp_depallete_indexed_image`
 
+converts paletted image into a standard RGBA image call free on cp_image_t::pix when done
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -85,8 +87,6 @@ Source: [cute_png.h:163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 cp_image_t cp_depallete_indexed_image ( cp_indexed_image_t * img )
 ```
-
-converts paletted image into a standard RGBA image call free on cp_image_t::pix when done
 
 **Native result:** `cp_image_t`.
 
@@ -190,6 +190,8 @@ Source: [cute_png.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_aaeba1d4aaa853bc"></a>
 ## `cp_inflate`
 
+return 1 for success, 0 for failures
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -204,8 +206,6 @@ Source: [cute_png.h:172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 int cp_inflate ( void * in , int in_bytes , void * out , int out_bytes )
 ```
-
-return 1 for success, 0 for failures
 
 **Native result:** `int`.
 
@@ -256,6 +256,8 @@ Source: [cute_png.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_d6624ab61d095213"></a>
 ## `cp_load_indexed_png`
 
+loads indexed (paletted) pngs, but does not depalette the image into RGBA pixels these two functions return cp_indexed_image_t::pix as 0 in event of errors call free on cp_indexed_image_t::pix when done, or call cp_free_indexed_png
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -267,8 +269,6 @@ Source: [cute_png.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 cp_indexed_image_t cp_load_indexed_png ( const char * file_name )
 ```
-
-loads indexed (paletted) pngs, but does not depalette the image into RGBA pixels these two functions return cp_indexed_image_t::pix as 0 in event of errors call free on cp_indexed_image_t::pix when done, or call cp_free_indexed_png
 
 **Native result:** `cp_indexed_image_t`.
 
@@ -319,6 +319,8 @@ Source: [cute_png.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_c45af86eae44e39f"></a>
 ## `cp_load_png`
 
+these two functions return cp_image_t::pix as 0 in event of errors call free on cp_image_t::pix when done, or call cp_free_png
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -330,8 +332,6 @@ Source: [cute_png.h:182](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 cp_image_t cp_load_png ( const char * file_name )
 ```
-
-these two functions return cp_image_t::pix as 0 in event of errors call free on cp_image_t::pix when done, or call cp_free_png
 
 **Native result:** `cp_image_t`.
 
@@ -382,6 +382,8 @@ Source: [cute_png.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_1f6c5ef8d872f001"></a>
 ## `cp_load_png_wh`
 
+Reads the w/h of the png without doing any other decompression or parsing.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -394,8 +396,6 @@ Source: [cute_png.h:170](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 void cp_load_png_wh ( const void * png_data , int png_length , int * w , int * h )
 ```
-
-Reads the w/h of the png without doing any other decompression or parsing.
 
 **Native result:** `void`.
 
@@ -415,6 +415,8 @@ Source: [cute_png.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_51dcaf983d581812"></a>
 ## `cp_make_atlas`
 
+Constructs an atlas image in-memory. The atlas pixels are stored in the returned image. free the pixels when done with them. The user must provide an array of cp_atlas_image_t for the `imgs` param. `imgs` holds information about uv coordinates for an associated image in the `pngs` array. Output image has NULL pixels buffer in the event of errors.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -430,8 +432,6 @@ Source: [cute_png.h:175](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 cp_image_t cp_make_atlas ( int atlasWidth , int atlasHeight , const cp_image_t * pngs , int png_count , cp_atlas_image_t * imgs_out )
 ```
-
-Constructs an atlas image in-memory. The atlas pixels are stored in the returned image. free the pixels when done with them. The user must provide an array of cp_atlas_image_t for the `imgs` param. `imgs` holds information about uv coordinates for an associated image in the `pngs` array. Output image has NULL pixels buffer in the event of errors.
 
 **Native result:** `cp_image_t`.
 
@@ -470,6 +470,8 @@ Source: [cute_png.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_1a750512c208ee2c"></a>
 ## `cp_premultiply`
 
+Pre-process the pixels to transform the image data to a premultiplied alpha format. Resource: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -479,8 +481,6 @@ Source: [cute_png.h:157](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 void cp_premultiply ( cp_image_t * img )
 ```
-
-Pre-process the pixels to transform the image data to a premultiplied alpha format. Resource: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
 **Native result:** `void`.
 
@@ -531,6 +531,8 @@ Source: [cute_png.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 <a id="method-capi_6e4e61fa1afc35de"></a>
 ## `cp_save_png_to_memory`
 
+Saves a png file to memory. Call CUTE_PNG_FREE on .data when done.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -542,8 +544,6 @@ Source: [cute_png.h:143](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f
 ```c
 cp_saved_png_t cp_save_png_to_memory ( const cp_image_t * img )
 ```
-
-Saves a png file to memory. Call CUTE_PNG_FREE on .data when done.
 
 **Native result:** `cp_saved_png_t`.
 

@@ -36,6 +36,8 @@ DnsNumber:
 <a id="method-capi_a84d9e26160c5561"></a>
 ## `mdns_announce_multicast`
 
+Отправьте переменное многоадресное объявление mDNS (в качестве незапрошенного ответа) с переменным количеством record. buffer должен быть выровнен по bit 32. Возвращает 0 в случае успеха или <0 в случае ошибки. Используйте это при запуске службы, чтобы объявить о своем instance в локальной сети.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -54,8 +56,6 @@ DnsNumber:
 ```c
 static inline int mdns_announce_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
 ```
-
-Отправьте переменное многоадресное объявление mDNS (в качестве незапрошенного ответа) с переменным количеством record. buffer должен быть выровнен по bit 32. Возвращает 0 в случае успеха или <0 в случае ошибки. Используйте это при запуске службы, чтобы объявить о своем instance в локальной сети.
 
 **Нативный результат:** `int`.
 
@@ -298,6 +298,8 @@ net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer inpu
 <a id="method-capi_da7693767397058a"></a>
 ## `mdns_discovery_recv`
 
+Получайте одноадресные ответы на DNS-SD , отправленные с помощью mdns_discovery_send. Любые данные будут переданы в данный callback для анализа. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных ответов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -313,8 +315,6 @@ net\discovery\mdns\mdns_answer_multicast_rclass_ttl(input_sock input_buffer inpu
 ```c
 static inline size_t mdns_discovery_recv ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data )
 ```
-
-Получайте одноадресные ответы на DNS-SD , отправленные с помощью mdns_discovery_send. Любые данные будут переданы в данный callback для анализа. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных ответов.
 
 **Нативный результат:** `size_t`.
 
@@ -334,6 +334,8 @@ net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity in
 <a id="method-capi_1a17c528ee5ca7a0"></a>
 ## `mdns_discovery_send`
 
+Отправьте многоадресный запрос DNS-SD reqeuest на данный socket, чтобы обнаружить доступные службы. Возвращает 0 в случае успеха или <0 в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -345,8 +347,6 @@ net\discovery\mdns\mdns_discovery_recv(input_sock input_buffer input_capacity in
 ```c
 static inline int mdns_discovery_send ( int sock )
 ```
-
-Отправьте многоадресный запрос DNS-SD reqeuest на данный socket, чтобы обнаружить доступные службы. Возвращает 0 в случае успеха или <0 в случае ошибки.
 
 **Нативный результат:** `int`.
 
@@ -410,6 +410,8 @@ net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset
 <a id="method-capi_7d9b2d5a0eda1c06"></a>
 ## `mdns_goodbye_multicast`
 
+Отправьте переменное многоадресное объявление mDNS. Используйте это на стороне службы для удаления ресурса из локальной сети. record должны быть идентичны соответствующему объявлению.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -428,8 +430,6 @@ net\discovery\mdns\mdns_get_next_substring(input_rawdata input_size input_offset
 ```c
 static inline int mdns_goodbye_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
 ```
-
-Отправьте переменное многоадресное объявление mDNS. Используйте это на стороне службы для удаления ресурса из локальной сети. record должны быть идентичны соответствующему объявлению.
 
 **Нативный результат:** `int`.
 
@@ -587,6 +587,8 @@ net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
 <a id="method-capi_5571ffa97b189815"></a>
 ## `mdns_multiquery_send`
 
+Отправьте многоадресный запрос mDNS на указанный socket для заданных имен служб. Предоставленный buffer будет использоваться для построения packet запроса и должен быть выровнен по bit 32. Для запроса ID можно установить ненулевое значение для фильтрации ответов, однако в RFC указано, что для запроса ID должно быть установлено значение 0 для многоадресных запросов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -604,8 +606,6 @@ net\discovery\mdns\mdns_multicast_send(input_sock input_buffer input_size)
 static inline int mdns_multiquery_send ( int sock , const mdns_query_t * query , size_t count , void * buffer , size_t capacity , uint16_t query_id )
 ```
 
-Отправьте многоадресный запрос mDNS на указанный socket для заданных имен служб. Предоставленный buffer будет использоваться для построения packet запроса и должен быть выровнен по bit 32. Для запроса ID можно установить ненулевое значение для фильтрации ответов, однако в RFC указано, что для запроса ID должно быть установлено значение 0 для многоадресных запросов. Каждый дополнительный запрос имени службы состоит из тройки — type record (mdns_record_type_t), pointer string имени (const char*) и длины имени (size_t). Список переменных argument должен завершаться record type 0. Запрос запросит одноадресный ответ, если socket привязан к временному порту, или многоадресный ответ, если socket mDNS привязан к порту 5353. Возвращает использованный запрос ID или <0 в случае ошибки.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mdns_multiquery_send`](../net.lm2#L4929):**
@@ -613,6 +613,17 @@ static inline int mdns_multiquery_send ( int sock , const mdns_query_t * query ,
 ```lm2
 net\discovery\mdns\mdns_multiquery_send(input_sock input_query input_count input_buffer input_capacity input_query_id)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Отправьте многоадресный запрос mDNS на указанный socket для заданных имен служб. Предоставленный buffer будет использоваться для построения packet запроса и должен быть выровнен по bit 32. Для запроса ID можно установить ненулевое значение для фильтрации ответов, однако в RFC указано, что для запроса ID должно быть установлено значение 0 для многоадресных запросов.
+
+Каждый дополнительный запрос имени службы состоит из тройки — type record (mdns_record_type_t), pointer string имени (const char*) и длины имени (size_t). Список переменных argument должен завершаться record type 0. Запрос запросит одноадресный ответ, если socket привязан к временному порту, или многоадресный ответ, если socket mDNS привязан к порту 5353.
+
+Возвращает использованный запрос ID или <0 в случае ошибки.
+
+</details>
 
 **Реализация в заголовке:** [mdns.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1074)
 
@@ -654,6 +665,8 @@ net\discovery\mdns\mdns_ntohl(input_data)
 <a id="method-capi_37a84d2fbf02d1ca"></a>
 ## `mdns_ntohs`
 
+Реализации
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -665,8 +678,6 @@ net\discovery\mdns\mdns_ntohl(input_data)
 ```c
 static inline uint16_t mdns_ntohs ( const void * data )
 ```
-
-Реализации
 
 **Нативный результат:** `uint16_t`.
 
@@ -685,6 +696,8 @@ net\discovery\mdns\mdns_ntohs(input_data)
 
 <a id="method-capi_981c2be807c5abac"></a>
 ## `mdns_query_answer_multicast`
+
+Отправьте переменный многоадресный ответ на запрос mDNS на любой вопрос с переменным количеством record. Используйте верхний bit field class запроса (MDNS_UNICAST_RESPONSE) в полученном запросе, чтобы определить, должен ли ответ быть отправлен одноадресно (bit установлен) или многоадресно (bit не установлен). buffer должен быть выровнен по bit 32. Возвращает 0 в случае успеха или <0 в случае ошибки.
 
 ### Аргументы
 
@@ -705,8 +718,6 @@ net\discovery\mdns\mdns_ntohs(input_data)
 static inline int mdns_query_answer_multicast ( int sock , void * buffer , size_t capacity , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
 ```
 
-Отправьте переменный многоадресный ответ на запрос mDNS на любой вопрос с переменным количеством record. Используйте верхний bit field class запроса (MDNS_UNICAST_RESPONSE) в полученном запросе, чтобы определить, должен ли ответ быть отправлен одноадресно (bit установлен) или многоадресно (bit не установлен). buffer должен быть выровнен по bit 32. Возвращает 0 в случае успеха или <0 в случае ошибки.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mdns_query_answer_multicast`](../net.lm2#L4905):**
@@ -724,6 +735,8 @@ net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_cap
 
 <a id="method-capi_2cc0bd03e586fe76"></a>
 ## `mdns_query_answer_unicast`
+
+Отправьте переменный одноадресный ответ на запрос mDNS на любой вопрос с переменным количеством record на указанный адрес. Используйте верхний bit field class запроса (MDNS_UNICAST_RESPONSE) в полученном запросе, чтобы определить, должен ли ответ быть отправлен одноадресно (bit установлен) или многоадресно (bit не установлен). buffer должен быть выровнен по bit 32. type и имя record должны соответствовать данным из полученного запроса. Возвращает 0 в случае успеха или <0 в случае ошибки.
 
 ### Аргументы
 
@@ -750,8 +763,6 @@ net\discovery\mdns\mdns_query_answer_multicast(input_sock input_buffer input_cap
 static inline int mdns_query_answer_unicast ( int sock , const void * address , size_t address_size , void * buffer , size_t capacity , uint16_t query_id , mdns_record_type_t record_type , const char * name , size_t name_length , mdns_record_t answer , const mdns_record_t * authority , size_t authority_count , const mdns_record_t * additional , size_t additional_count )
 ```
 
-Отправьте переменный одноадресный ответ на запрос mDNS на любой вопрос с переменным количеством record на указанный адрес. Используйте верхний bit field class запроса (MDNS_UNICAST_RESPONSE) в полученном запросе, чтобы определить, должен ли ответ быть отправлен одноадресно (bit установлен) или многоадресно (bit не установлен). buffer должен быть выровнен по bit 32. type и имя record должны соответствовать данным из полученного запроса. Возвращает 0 в случае успеха или <0 в случае ошибки.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mdns_query_answer_unicast`](../net.lm2#L4737):**
@@ -770,6 +781,8 @@ net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_addr
 <a id="method-capi_72f6900ad2547067"></a>
 ## `mdns_query_recv`
 
+Получайте одноадресные ответы на запрос mDNS, отправленный с помощью mdns_[multi]query_send, при необходимости отфильтровывая любые ответы, не соответствующие данному запросу ID. Установите для запроса ID значение 0, чтобы проанализировать все ответы, даже если он не соответствует запросу ID, установленному в конкретном запросе. Любые данные будут переданы в данный callback для анализа. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных ответов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -786,8 +799,6 @@ net\discovery\mdns\mdns_query_answer_unicast(input_sock input_address input_addr
 ```c
 static inline size_t mdns_query_recv ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data , int query_id )
 ```
-
-Получайте одноадресные ответы на запрос mDNS, отправленный с помощью mdns_[multi]query_send, при необходимости отфильтровывая любые ответы, не соответствующие данному запросу ID. Установите для запроса ID значение 0, чтобы проанализировать все ответы, даже если он не соответствует запросу ID, установленному в конкретном запросе. Любые данные будут переданы в данный callback для анализа. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных ответов.
 
 **Нативный результат:** `size_t`.
 
@@ -807,6 +818,8 @@ net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_
 <a id="method-capi_780cb7c04ca944dc"></a>
 ## `mdns_query_send`
 
+Отправьте многоадресный запрос mDNS на указанный socket для данного имени службы. Предоставленный buffer будет использоваться для построения packet запроса и должен быть выровнен по bit 32. Для запроса ID можно установить ненулевое значение для фильтрации ответов, однако в RFC указано, что для запроса ID должно быть установлено значение 0 для многоадресных запросов. Запрос запросит одноадресный ответ, если socket привязан к временному порту, или многоадресный ответ, если socket mDNS привязан к порту 5353. Возвращает использованный запрос ID или <0 в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -824,8 +837,6 @@ net\discovery\mdns\mdns_query_recv(input_sock input_buffer input_capacity input_
 ```c
 static inline int mdns_query_send ( int sock , mdns_record_type_t type , const char * name , size_t length , void * buffer , size_t capacity , uint16_t query_id )
 ```
-
-Отправьте многоадресный запрос mDNS на указанный socket для данного имени службы. Предоставленный buffer будет использоваться для построения packet запроса и должен быть выровнен по bit 32. Для запроса ID можно установить ненулевое значение для фильтрации ответов, однако в RFC указано, что для запроса ID должно быть установлено значение 0 для многоадресных запросов. Запрос запросит одноадресный ответ, если socket привязан к временному порту, или многоадресный ответ, если socket mDNS привязан к порту 5353. Возвращает использованный запрос ID или <0 в случае ошибки.
 
 **Нативный результат:** `int`.
 
@@ -845,6 +856,8 @@ net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length
 <a id="method-capi_a74f2a5478d19ca2"></a>
 ## `mdns_record_parse_a`
 
+Анализ record A, возвращает адрес IPv4 в record.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -860,8 +873,6 @@ net\discovery\mdns\mdns_query_send(input_sock input_type input_name input_length
 ```c
 static inline struct sockaddr_in * mdns_record_parse_a ( const void * buffer , size_t size , size_t offset , size_t length , struct sockaddr_in * addr )
 ```
-
-Анализ record A, возвращает адрес IPv4 в record.
 
 **Нативный результат:** `struct sockaddr_in *`.
 
@@ -893,6 +904,8 @@ int: hasAddress address != 0
 <a id="method-capi_200d23e2526dfe95"></a>
 ## `mdns_record_parse_aaaa`
 
+Анализ record AAAA, возвращает IPv6-адрес в record.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -908,8 +921,6 @@ int: hasAddress address != 0
 ```c
 static inline struct sockaddr_in6 * mdns_record_parse_aaaa ( const void * buffer , size_t size , size_t offset , size_t length , struct sockaddr_in6 * addr )
 ```
-
-Анализ record AAAA, возвращает IPv6-адрес в record.
 
 **Нативный результат:** `struct sockaddr_in6 *`.
 
@@ -929,6 +940,8 @@ net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset i
 <a id="method-capi_f136557c653d82f0"></a>
 ## `mdns_record_parse_ptr`
 
+function анализа record
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -946,10 +959,6 @@ net\discovery\mdns\mdns_record_parse_aaaa(input_buffer input_size input_offset i
 static inline mdns_string_t mdns_record_parse_ptr ( const void * buffer , size_t size , size_t offset , size_t length , char * strbuffer , size_t capacity )
 ```
 
-function анализа record
-
-Разобрать record PTR, возвращает имя в record.
-
 **Нативный результат:** `mdns_string_t`.
 
 **Форма вызова [`mdns_record_parse_ptr`](../net.lm2#L4605):**
@@ -957,6 +966,13 @@ function анализа record
 ```lm2
 net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset input_length input_strbuffer input_capacity)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Разобрать record PTR, возвращает имя в record.
+
+</details>
 
 **Реализация в заголовке:** [mdns.h:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1504)
 
@@ -967,6 +983,8 @@ net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset in
 
 <a id="method-capi_3863965362d81c3a"></a>
 ## `mdns_record_parse_srv`
+
+Анализирует record SRV, возвращает приоритет, вес, порт и имя в record.
 
 ### Аргументы
 
@@ -984,8 +1002,6 @@ net\discovery\mdns\mdns_record_parse_ptr(input_buffer input_size input_offset in
 ```c
 static inline mdns_record_srv_t mdns_record_parse_srv ( const void * buffer , size_t size , size_t offset , size_t length , char * strbuffer , size_t capacity )
 ```
-
-Анализирует record SRV, возвращает приоритет, вес, порт и имя в record.
 
 **Нативный результат:** `mdns_record_srv_t`.
 
@@ -1005,6 +1021,8 @@ net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset in
 <a id="method-capi_d68661b4cf425fb7"></a>
 ## `mdns_record_parse_txt`
 
+Анализирует record TXT, возвращает количество проанализированных record ключ=значение и сохраняет пары ключ-значение в предоставленном buffer.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1021,8 +1039,6 @@ net\discovery\mdns\mdns_record_parse_srv(input_buffer input_size input_offset in
 ```c
 static inline size_t mdns_record_parse_txt ( const void * buffer , size_t size , size_t offset , size_t length , mdns_record_txt_t * records , size_t capacity )
 ```
-
-Анализирует record TXT, возвращает количество проанализированных record ключ=значение и сохраняет пары ключ-значение в предоставленном buffer.
 
 **Нативный результат:** `size_t`.
 
@@ -1112,6 +1128,8 @@ net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_
 <a id="method-capi_3fddaf01b5767298"></a>
 ## `mdns_socket_close`
 
+Закройте socket, открытый с помощью mdns_socket_open_ipv4 и mdns_socket_open_ipv6.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1121,8 +1139,6 @@ net\discovery\mdns\mdns_records_parse(input_sock input_from input_addrlen input_
 ```c
 static inline void mdns_socket_close ( int sock )
 ```
-
-Закройте socket, открытый с помощью mdns_socket_open_ipv4 и mdns_socket_open_ipv6.
 
 **Нативный результат:** `void`.
 
@@ -1155,6 +1171,8 @@ if: releasePending
 <a id="method-capi_46072de6decf85ed"></a>
 ## `mdns_socket_listen`
 
+Прослушивайте входящие запросы многоадресной рассылки DNS-SD  и mDNS. socket должен был быть открыт на порту MDNS_PORT с помощью одной из function открытия или настройки socket mdns. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных запросов.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1170,8 +1188,6 @@ if: releasePending
 ```c
 static inline size_t mdns_socket_listen ( int sock , void * buffer , size_t capacity , mdns_record_callback_fn callback , void * user_data )
 ```
-
-Прослушивайте входящие запросы многоадресной рассылки DNS-SD  и mDNS. socket должен был быть открыт на порту MDNS_PORT с помощью одной из function открытия или настройки socket mdns. buffer должен быть выровнен по bit 32. Анализ прекращается, когда callback возвращает ненулевое значение. Возвращает количество проанализированных запросов.
 
 **Нативный результат:** `size_t`.
 
@@ -1191,6 +1207,8 @@ net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity inp
 <a id="method-capi_1f6234831ce23796"></a>
 ## `mdns_socket_open_ipv4`
 
+mDNS/DNS-SD публичный API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1203,10 +1221,6 @@ net\discovery\mdns\mdns_socket_listen(input_sock input_buffer input_capacity inp
 static inline int mdns_socket_open_ipv4 ( const struct sockaddr_in * saddr )
 ```
 
-mDNS/DNS-SD публичный API
-
-Откройте и настройте socket IPv4 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для INADDR_ANY. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`mdns_socket_open_ipv4`](../net.lm2#L5189):**
@@ -1214,6 +1228,13 @@ mDNS/DNS-SD публичный API
 ```lm2
 net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Откройте и настройте socket IPv4 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для INADDR_ANY. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
+
+</details>
 
 **Реализация в заголовке:** [mdns.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-387)
 
@@ -1224,6 +1245,8 @@ net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 
 <a id="method-capi_8717cb23910b640f"></a>
 ## `mdns_socket_open_ipv6`
+
+Откройте и настройте socket IPv6 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для in6addr_any. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
 ### Аргументы
 
@@ -1236,8 +1259,6 @@ net\discovery\mdns\mdns_socket_open_ipv4(input_saddr)
 ```c
 static inline int mdns_socket_open_ipv6 ( const struct sockaddr_in6 * saddr )
 ```
-
-Откройте и настройте socket IPv6 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для in6addr_any. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
 **Нативный результат:** `int`.
 
@@ -1257,6 +1278,8 @@ net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
 <a id="method-capi_f95f9e332768de1b"></a>
 ## `mdns_socket_setup_ipv4`
 
+Настройте уже открытый socket IPv4 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для INADDR_ANY. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1269,8 +1292,6 @@ net\discovery\mdns\mdns_socket_open_ipv6(input_saddr)
 ```c
 static inline int mdns_socket_setup_ipv4 ( int sock , const struct sockaddr_in * saddr )
 ```
-
-Настройте уже открытый socket IPv4 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для INADDR_ANY. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
 **Нативный результат:** `int`.
 
@@ -1302,6 +1323,8 @@ int: matches observed = expected
 <a id="method-capi_33d90b6d763b00af"></a>
 ## `mdns_socket_setup_ipv6`
 
+Настройте уже открытый socket IPv6 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для in6addr_any. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1314,8 +1337,6 @@ int: matches observed = expected
 ```c
 static inline int mdns_socket_setup_ipv6 ( int sock , const struct sockaddr_in6 * saddr )
 ```
-
-Настройте уже открытый socket IPv6 для mDNS/DNS-SD. . Чтобы привязать socket к определенному интерфейсу, передайте соответствующий адрес socket в saddr, в противном случае передайте null pointer для in6addr_any. Для отправки одноразовых запросов и запросов на обнаружение передайте null pointer или установите 0 в качестве порта, чтобы назначить случайный эфемерный порт уровня пользователя. Чтобы запустить службу обнаружения, прослушивающую входящие открытия и запросы, вы должны установить MDNS_PORT в качестве порта.
 
 **Нативный результат:** `int`.
 
@@ -1335,6 +1356,8 @@ net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
 <a id="method-capi_8e59e636acd9c41b"></a>
 ## `mdns_string_equal`
 
+Сравните, равны ли две string. Если string равны, возвращается >0, а переменные offset обновляются до конца соответствующих string. Если string не равны, возвращается 0, а переменные offset не обновляются.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1351,8 +1374,6 @@ net\discovery\mdns\mdns_socket_setup_ipv6(input_sock input_saddr)
 ```c
 static inline int mdns_string_equal ( const void * buffer_lhs , size_t size_lhs , size_t * ofs_lhs , const void * buffer_rhs , size_t size_rhs , size_t * ofs_rhs )
 ```
-
-Сравните, равны ли две string. Если string равны, возвращается >0, а переменные offset обновляются до конца соответствующих string. Если string не равны, возвращается 0, а переменные offset не обновляются.
 
 **Нативный результат:** `int`.
 
@@ -1372,6 +1393,8 @@ net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_l
 <a id="method-capi_642a96e44e5c447d"></a>
 ## `mdns_string_extract`
 
+Внутренние function
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1387,8 +1410,6 @@ net\discovery\mdns\mdns_string_equal(input_buffer_lhs input_size_lhs input_ofs_l
 ```c
 static inline mdns_string_t mdns_string_extract ( const void * buffer , size_t size , size_t * offset , char * str , size_t capacity )
 ```
-
-Внутренние function
 
 **Нативный результат:** `mdns_string_t`.
 

@@ -58,6 +58,18 @@ Reading returns data and the length actually received; handle end of input and e
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the first byte of `data` to the Report ID of the report to be read.
+  Make sure to allow space for this extra byte in `data`. Upon return, the
+  first byte will still contain the Report ID, and the report data will start
+  in data[1].
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1623)
 
   Source: [SDL_hidapi.h:441](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L441) · [SDL_hidapi.h:462](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L462)
@@ -78,6 +90,16 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\device\sdl\hid_get_report_descriptor(input_dev input_buf input_buf_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  User has to provide a preallocated buffer where descriptor will be copied
+  to. The recommended size for a preallocated buffer is 4096 bytes.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1683)
 
@@ -102,6 +124,17 @@ Reading returns data and the length actually received; handle end of input and e
   io\device\sdl\hid_read(input_dev input_data input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Input reports are returned to the host through the INTERRUPT IN endpoint.
+  The first byte will contain the Report number if the device uses numbered
+  reports.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1595)
 
   Source: [SDL_hidapi.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L353) · [SDL_hidapi.h:372](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L372)
@@ -123,6 +156,17 @@ Reading returns data and the length actually received; handle end of input and e
   ```lm2
   io\device\sdl\hid_read_timeout(input_dev input_data input_length input_milliseconds)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Input reports are returned to the host through the INTERRUPT IN endpoint.
+  The first byte will contain the Report number if the device uses numbered
+  reports.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1588)
 
@@ -154,6 +198,23 @@ Writing sends prepared data and reports how much of the operation completed.
   ```lm2
   io\device\sdl\hid_send_feature_report(input_dev input_data input_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Feature reports are sent over the Control endpoint as a Set_Report
+  transfer. The first byte of `data` must contain the Report ID. For devices
+  which only support a single report, this must be set to 0x0. The remaining
+  bytes contain the report data. Since the Report ID is mandatory, calls to
+  SDL_hid_send_feature_report() will always contain one more byte than the
+  report contains. For example, if a hid report is 16 bytes long, 17 bytes
+  must be passed to SDL_hid_send_feature_report(): the Report ID (or 0x0, for
+  devices which do not use numbered reports), followed by the report data (16
+  bytes). In this example, the length passed in would be 17.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1609)
 
@@ -187,6 +248,26 @@ Writing sends prepared data and reports how much of the operation completed.
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The first byte of `data` must contain the Report ID. For devices which only
+  support a single report, this must be set to 0x0. The remaining bytes
+  contain the report data. Since the Report ID is mandatory, calls to
+  SDL_hid_write() will always contain one more byte than the report contains.
+  For example, if a hid report is 16 bytes long, 17 bytes must be passed to
+  SDL_hid_write(), the Report ID (or 0x0, for devices with a single report),
+  followed by the report data (16 bytes). In this example, the length passed
+  in would be 17.
+
+  SDL_hid_write() will send the data on the first OUT endpoint, if one
+  exists. If it does not, it will send the data through the Control Endpoint
+  (Endpoint 0).
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1581)
 
@@ -222,6 +303,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   io\device\sdl\hid_ble_scan(input_active)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1690)
 
   Source: [SDL_hidapi.h:556](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L556) · [SDL_hidapi.h:563](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L563)
@@ -243,6 +331,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   io\device\sdl\hid_close(input_dev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1630)
 
   Source: [SDL_hidapi.h:464](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L464) · [SDL_hidapi.h:473](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L473)
@@ -263,6 +358,24 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   ```lm2
   io\device\sdl\hid_device_change_count()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Enumerating the HID devices is an expensive operation, so you can call this
+  to see if there have been any system device changes since the last call to
+  this function. A change in the counter returned doesn't necessarily mean
+  that anything has changed, but you can call SDL_hid_enumerate() to get an
+  updated device list.
+
+  Calling this function for the first time may cause a thread or other system
+  resource to be allocated to track device change notifications.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_hid_enumerate
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1320)
 
@@ -299,6 +412,25 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
 
   Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function returns a linked list of all the HID devices attached to the
+  system which match vendor_id and product_id. If `vendor_id` is set to 0
+  then any vendor matches. If `product_id` is set to 0 then any product
+  matches. If `vendor_id` and `product_id` are both set to 0, then all HID
+  devices will be returned.
+
+  By default SDL will only enumerate controllers, to reduce risk of hanging
+  or crashing on bad drivers, but SDL_HINT_HIDAPI_ENUMERATE_ONLY_CONTROLLERS
+  can be set to "0" to enumerate all HID devices.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_hid_device_change_count
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1400)
 
   Source: [SDL_hidapi.h:215](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L215) · [SDL_hidapi.h:241](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L241)
@@ -320,6 +452,18 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   io\device\sdl\hid_exit()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function frees all of the static data associated with HIDAPI. It
+  should be called at the end of execution to avoid memory leaks.
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_hid_init
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1275)
 
   Source: [SDL_hidapi.h:179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L179) · [SDL_hidapi.h:192](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L192)
@@ -337,6 +481,15 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   ```lm2
   io\device\sdl\hid_free_enumeration(input_devs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function frees a linked list created by SDL_hid_enumerate().
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1476)
 
@@ -360,6 +513,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   io\device\sdl\hid_get_device_info(input_dev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1668)
 
   Source: [SDL_hidapi.h:528](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L528) · [SDL_hidapi.h:538](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L538)
@@ -382,6 +542,18 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   io\device\sdl\hid_get_feature_report(input_dev input_data input_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set the first byte of `data` to the Report ID of the report to be read.
+  Make sure to allow space for this extra byte in `data`. Upon return, the
+  first byte will still contain the Report ID, and the report data will start
+  in data[1].
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1616)
 
   Source: [SDL_hidapi.h:418](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L418) · [SDL_hidapi.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L439)
@@ -402,6 +574,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   ```lm2
   io\device\sdl\hid_get_indexed_string(input_dev input_string_index input_string input_maxlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1661)
 
@@ -424,6 +603,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   io\device\sdl\hid_get_manufacturer_string(input_dev input_string input_maxlen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1640)
 
   Source: [SDL_hidapi.h:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L475) · [SDL_hidapi.h:486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L486)
@@ -444,6 +630,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   ```lm2
   io\device\sdl\hid_get_product_string(input_dev input_string input_maxlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1647)
 
@@ -466,6 +659,18 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   io\device\sdl\hid_get_properties(input_dev)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The following read-only properties are provided by SDL:
+
+  - `SDL_PROP_HIDAPI_LIBUSB_DEVICE_HANDLE_POINTER`: the libusb_device_handle
+  associated with the device, if it was opened using libusb.
+
+  since: This function is available since SDL 3.4.0.
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1571)
 
   Source: [SDL_hidapi.h:287](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L287) · [SDL_hidapi.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L301)
@@ -486,6 +691,13 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   ```lm2
   io\device\sdl\hid_get_serial_number_string(input_dev input_string input_maxlen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1654)
 
@@ -508,6 +720,23 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   io\device\sdl\hid_init()
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function initializes the HIDAPI library. Calling it is not strictly
+  necessary, as it will be called automatically by SDL_hid_enumerate() and
+  any of the SDL_hid_open_*() functions if it is needed. This function should
+  be called at the beginning of execution however, if there is a chance of
+  HIDAPI handles being opened by different threads simultaneously.
+
+  Each call to this function should have a matching call to SDL_hid_exit()
+
+  since: This function is available since SDL 3.2.0.
+
+  sa: SDL_hid_exit
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1205)
 
   Source: [SDL_hidapi.h:159](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L159) · [SDL_hidapi.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L177)
@@ -528,6 +757,16 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   ```lm2
   io\device\sdl\hid_open(input_vendor_id input_product_id input_serial_number)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `serial_number` is NULL, the first device with the specified VID and PID
+  is opened.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1489)
 
@@ -550,6 +789,16 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   io\device\sdl\hid_open_path(input_path)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The path name be determined by calling SDL_hid_enumerate(), or a
+  platform-specific path name can be used (eg: /dev/hidraw0 on Linux).
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_hidapi.c:1530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1530)
 
   Source: [SDL_hidapi.h:273](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L273) · [SDL_hidapi.h:285](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_hidapi.h#L285)
@@ -570,6 +819,19 @@ Init/exit manage the HID subsystem without arguments; device_change_count return
   ```lm2
   io\device\sdl\hid_set_nonblocking(input_dev input_nonblock)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  In non-blocking mode calls to SDL_hid_read() will return immediately with a
+  value of 0 if there is no data to be read. In blocking mode, SDL_hid_read()
+  will wait (block) until there is data to read before returning.
+
+  Nonblocking can be turned on and off at any time.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_hidapi.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Fhidapi%2FSDL_hidapi.c&lang=en#line-1602)
 

@@ -68,6 +68,15 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   audio\dr_wav\drwav_init_file_write(input_pWav input_filename input_pFormat input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This holds the internal FILE object until drwav_uninit() is called. Keep this in mind if you're caching drwav
+  objects because the operating system may restrict the number of file handles an application can have open at
+  any given time.
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:5581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5581)
 
   Source: [dr_wav.h:1255](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1255) · [dr_wav.h:1262](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1262)
@@ -166,6 +175,16 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   audio\dr_wav\drwav_init_memory_write(input_pWav input_ppData input_pDataSize input_pFormat input_pAllocationCallbacks)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  dr_wav will manage the memory allocations, however it is up to the caller to free the data with drwav_free().
+
+  The buffer will remain allocated even after drwav_uninit() is called. The buffer should not be considered valid
+  until after drwav_uninit() has been called.
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:5821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-5821)
 
   Source: [dr_wav.h:1282](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1282) · [dr_wav.h:1290](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1290)
@@ -215,6 +234,28 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   ```lm2
   audio\dr_wav\drwav_init_write(input_pWav input_pFormat input_onWrite input_onSeek input_pUserData input_pAllocationCallbacks)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  onWrite               [in]           The function to call when data needs to be written.
+  onSeek                [in]           The function to call when the write position needs to move.
+  pUserData             [in, optional] A pointer to application defined data that will be passed to onWrite and onSeek.
+  metadata, numMetadata [in, optional] An array of metadata objects that should be written to the file. The array is not edited. You are responsible for this metadata memory and it must maintain valid until drwav_uninit() is called.
+
+  Returns true if successful; false otherwise.
+
+  Close the writer with drwav_uninit().
+
+  This is the lowest level function for initializing a WAV file. You can also use drwav_init_file_write() and drwav_init_memory_write()
+  to open the stream from a file or from a block of memory respectively.
+
+  If the total sample count is known, you can use drwav_init_write_sequential(). This avoids the need for dr_wav to perform
+  a post-processing step for storing the total sample count and the size of the data chunk which requires a backwards seek.
+
+  See also: drwav_init_file_write(), drwav_init_memory_write(), drwav_uninit()
+
+  </details>
 
   **Implementation in header:** [dr_wav.h:4778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4778)
 
@@ -300,6 +341,21 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
 
   Calling `run` yields a `drwav_uint64` value that another method of the same input type can receive.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the target size in bytes.
+
+  The metadata argument can be NULL meaning no metadata exists.
+
+  Useful if the application needs to know the size to allocate.
+
+  Only writing to the RIFF chunk and one data chunk is currently supported.
+
+  See also: drwav_init_write(), drwav_init_file_write(), drwav_init_memory_write()
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:4818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-4818)
 
   Source: [dr_wav.h:1025](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1025) · [dr_wav.h:1038](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1038)
@@ -317,6 +373,16 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   ```lm2
   audio\dr_wav\drwav_write_pcm_frames(input_pWav input_framesToWrite input_pData)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the number of PCM frames written.
+
+  Input samples need to be in native-endian byte order. On big-endian architectures the input data will be converted to
+  little-endian. Use drwav_write_raw() to write raw audio data without performing any conversion.
+
+  </details>
 
   **Implementation in header:** [dr_wav.h:6413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6413)
 
@@ -368,6 +434,13 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   audio\dr_wav\drwav_write_raw(input_pWav input_bytesToWrite input_pData)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Returns the number of bytes actually written. If this differs from bytesToWrite, it indicates an error.
+
+  </details>
+
   **Implementation in header:** [dr_wav.h:6287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=en#line-6287)
 
   Source: [dr_wav.h:1108](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1108) · [dr_wav.h:1113](https://github.com/mackron/dr_libs/blob/e381981afa52800b9a3864df548353ff67252fbc/dr_wav.h#L1113)
@@ -385,6 +458,21 @@ An encoder accepts PCM in the agreed format and writes a stream or container. Cl
   ```lm2
   audio\jo_mp1\jo_read_mp1(input_input input_inputSize input_output input_outputSize input_hz input_channels)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Revision History:
+  1.00 (2014-26-1) Initial release.
+
+  Basic usage:
+  int hz, channels, outputSize;
+  short *output;
+  jo_read_mp1(input, inputSize, output, outputSize, hz, channels);
+  // Do something with the data here
+  free(output);
+
+  </details>
 
   Source: [jo_mp1.cpp:1](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L1) · [jo_mp1.cpp:18](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/jo_mp1/jo_mp1.cpp#L18)
 
@@ -970,6 +1058,14 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   audio\miniaudio\ma_resampler_get_required_input_frame_count(input_pResampler input_outputFrameCount input_pInputFrameCount)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The returned value does not include cached input frames. It only returns the number of extra frames that would need to be
+  read from the input buffer in order to output the specified number of output frames.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:54425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54425)
 
   Source: [miniaudio.h:5503](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5503) · [miniaudio.h:5510](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5510)
@@ -1021,6 +1117,30 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   ```lm2
   audio\miniaudio\ma_resampler_process_pcm_frames(input_pResampler input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Both the input and output frames must be in the format specified in the config when the resampler was initialized.
+
+  On input, [pFrameCountOut] contains the number of output frames to process. On output it contains the number of output frames that
+  were actually processed, which may be less than the requested amount which will happen if there's not enough input data. You can use
+  ma_resampler_get_expected_output_frame_count() to know how many output frames will be processed for a given number of input frames.
+
+  On input, [pFrameCountIn] contains the number of input frames contained in [pFramesIn]. On output it contains the number of whole
+  input frames that were actually processed. You can use ma_resampler_get_required_input_frame_count() to know how many input frames
+  you should provide for a given number of output frames. [pFramesIn] can be NULL, in which case zeroes will be used instead.
+
+  If [pFramesOut] is NULL, a seek is performed. In this case, if [pFrameCountOut] is not NULL it will seek by the specified number of
+  output frames. Otherwise, if [pFramesCountOut] is NULL and [pFrameCountIn] is not NULL, it will seek by the specified number of input
+  frames. When seeking, [pFramesIn] is allowed to NULL, in which case the internal timing state will be updated, but no input will be
+  processed. In this case, any internal filter state will be updated as if zeroes were passed in.
+
+  It is an error for [pFramesOut] to be non-NULL and [pFrameCountOut] to be NULL.
+
+  It is an error for both [pFrameCountOut] and [pFrameCountIn] to be NULL.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:54330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54330)
 
@@ -1092,6 +1212,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
 
   The ratio is 0.5. Status 0 means the new setting was accepted.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The ration is in/out.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:54374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54374)
 
   Source: [miniaudio.h:5486](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5486) · [miniaudio.h:5491](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L5491)
@@ -1142,6 +1269,36 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   audio\sdl\MixAudio(input_dst input_src input_format input_len input_volume)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This takes an audio buffer `src` of `len` bytes of `format` data and mixes
+  it into `dst`, performing addition, volume adjustment, and overflow
+  clipping. The buffer pointed to by `dst` must also be `len` bytes of
+  `format` data.
+
+  This is provided for convenience -- you can mix your own audio data.
+
+  Do not use this function for mixing together more than two streams of
+  sample data. The output from repeated application of this function may be
+  distorted by clipping, because there is no accumulator with greater range
+  than the input (not to mention this being an inefficient way of doing it).
+
+  It is a common misconception that this function is required to write audio
+  data to an output stream in an audio callback. While you can do that,
+  SDL_MixAudio() is really only needed when you're mixing a single audio
+  stream with a volume adjustment.
+
+  !!! FIXME: This needs some SIMD magic.
+  !!! FIXME: Add fast-path for volume = 1
+  !!! FIXME: Use larger scales for 16-bit/32-bit integers
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
+
   **C implementation:** [SDL_mixer.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_mixer.c&lang=en#line-89)
 
   Source: [SDL_mixer.c:85](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/src/audio/SDL_mixer.c#L85) · [SDL_audio.h:2280](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_audio.h#L2280)
@@ -1162,6 +1319,54 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   ```lm2
   audio\sdl\SetAudioPostmixCallback(input_devid input_callback input_userdata)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This is useful for accessing the final mix, perhaps for writing a
+  visualizer or applying a final effect to the audio data before playback.
+
+  The buffer is the final mix of all bound audio streams on an opened device;
+  this callback will fire regularly for any device that is both opened and
+  unpaused. If there is no new data to mix, either because no streams are
+  bound to the device or all the streams are empty, this callback will still
+  fire with the entire buffer set to silence.
+
+  This callback is allowed to make changes to the data; the contents of the
+  buffer after this call is what is ultimately passed along to the hardware.
+
+  The callback is always provided the data in float format (values from -1.0f
+  to 1.0f), but the number of channels or sample rate may be different than
+  the format the app requested when opening the device; SDL might have had to
+  manage a conversion behind the scenes, or the playback might have jumped to
+  new physical hardware when a system default changed, etc. These details may
+  change between calls. Accordingly, the size of the buffer might change
+  between calls as well.
+
+  This callback can run at any time, and from any thread; if you need to
+  serialize access to your app's data, you should provide and use a mutex or
+  other synchronization device.
+
+  All of this to say: there are specific needs this callback can fulfill, but
+  it is not the simplest interface. Apps should generally provide audio in
+  their preferred format through an SDL_AudioStream and let SDL handle the
+  difference.
+
+  This function is extremely time-sensitive; the callback should do the least
+  amount of work possible and return as quickly as it can. The longer the
+  callback runs, the higher the risk of audio dropouts or other problems.
+
+  This function will block until the audio device is in between iterations,
+  so any existing callback that might be running will finish before this
+  function sets the new callback and returns.
+
+  Setting a NULL callback function disables any previously-set callback.
+
+  threadsafety: It is safe to call this function from any thread.
+
+  since: This function is available since SDL 3.2.0.
+
+  </details>
 
   **C implementation:** [SDL_audio.c:2025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Faudio%2FSDL_audio.c&lang=en#line-2025)
 
@@ -1745,6 +1950,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   audio\miniaudio\ma_copy_and_apply_volume_factor_u8(input_pSamplesOut input_pSamplesIn input_sampleCount input_factor)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Note that the source and destination buffers can be the same, in which case it'll perform the operation in-place.
+
+  </details>
+
   **Implementation in header:** [miniaudio.h:44903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44903)
 
   Source: [miniaudio.h:9806](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9806) · [miniaudio.h:9811](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/miniaudio/miniaudio.h#L9811)
@@ -1780,6 +1992,13 @@ Output-frame count depends on the rate ratio and converter state. Send successiv
   ```lm2
   audio\miniaudio\ma_mix_pcm_frames_f32(input_pDst input_pSrc input_frameCount input_channels input_volume)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This will run on an optimized path when the volume is equal to 1.
+
+  </details>
 
   **Implementation in header:** [miniaudio.h:45246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45246)
 

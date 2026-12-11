@@ -36,6 +36,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_6517eaa0e95eb228"></a>
 ## `canard_destroy`
 
+The application MUST destroy all subscriptions before invoking this (this is asserted). The application MUST also release all retained TX frame views before invoking this. The TX queue will be purged automatically if not empty.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -45,8 +47,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 void canard_destroy ( canard_t * const self )
 ```
-
-The application MUST destroy all subscriptions before invoking this (this is asserted). The application MUST also release all retained TX frame views before invoking this. The TX queue will be purged automatically if not empty.
 
 **Native result:** `void`.
 
@@ -79,6 +79,8 @@ Source: [canard.h:399](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_73fbbec55f05cc4f"></a>
 ## `canard_find_subscription`
 
+Returns the installed subscription if found, otherwise NULL. Invalid kind values also return NULL. Complexity is log-time in the subscription set of the requested kind.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -92,8 +94,6 @@ Source: [canard.h:399](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 canard_subscription_t * canard_find_subscription ( const canard_t * const self , const canard_kind_t kind , const uint16_t port_id )
 ```
-
-Returns the installed subscription if found, otherwise NULL. Invalid kind values also return NULL. Complexity is log-time in the subscription set of the requested kind.
 
 **Native result:** `canard_subscription_t *`.
 
@@ -113,6 +113,8 @@ Source: [canard.h:540](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_458b5233f44f5823"></a>
 ## `canard_ingest_frame`
 
+True if successfully processed, false if any of the arguments are invalid. Other failures are reported via the counters. This function should not be invoked from the callbacks. Subscription callbacks may run synchronously before this function returns. The lifetime of can_data can end after this function returns. Dominant steady-state cost is log-time subscription/session lookup; RX memory is allocated only when new state is needed, and multi-frame payload ownership is transferred via origin.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -128,8 +130,6 @@ Source: [canard.h:540](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 bool canard_ingest_frame ( canard_t * const self , const canard_us_t timestamp , const uint_least8_t iface_index , const uint32_t extended_can_id , const canard_bytes_t can_data )
 ```
-
-True if successfully processed, false if any of the arguments are invalid. Other failures are reported via the counters. This function should not be invoked from the callbacks. Subscription callbacks may run synchronously before this function returns. The lifetime of can_data can end after this function returns. Dominant steady-state cost is log-time subscription/session lookup; RX memory is allocated only when new state is needed, and multi-frame payload ownership is transferred via origin.
 
 **Native result:** `bool`.
 
@@ -208,6 +208,8 @@ Source: [canard.h:107](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_076a70152a96d111"></a>
 ## `canard_new`
 
+The TX queue is shared between all redundant interfaces with deduplication (each frame is enqueued only once). The capacity set here is therefore the total capacity across all interfaces.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -226,7 +228,30 @@ Source: [canard.h:107](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 bool canard_new ( canard_t * const self , const canard_vtable_t * const vtable , const canard_mem_set_t memory , const uint_least8_t iface_bitmap , const size_t tx_queue_capacity , const uint64_t prng_seed , const size_t filter_count )
 ```
 
-The TX queue is shared between all redundant interfaces with deduplication (each frame is enqueued only once). The capacity set here is therefore the total capacity across all interfaces.
+**Native result:** `bool`.
+
+**Call shape [`canard_new`](../net.lm2#L1697):**
+
+```lm2
+net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
+```
+
+<a id="worked-capi_076a70152a96d111"></a>
+**LMX example · `canard_new`**
+
+Record the answer from `canard_new` and count true results.
+
+```lm2
+int: matches 0
+native_bool: flag net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
+if: flag
+    matches += 1
+```
+
+After this call the count is 1 for true and 0 for false.
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The PRNG seed must be likely to be distinct per node on the network; it may be a constant value.
 In the absence of a true RNG, a good way to obtain the seed is to use a unique hardware identifier hashed
@@ -254,27 +279,7 @@ It may use only the CANARD_IFACE_COUNT least significant bits.
 
 Returns true on success, false if any of the parameters are invalid.
 
-**Native result:** `bool`.
-
-**Call shape [`canard_new`](../net.lm2#L1697):**
-
-```lm2
-net\can\libcanard\canard_new(input_self input_vtable input_memory input_iface_bitmap input_tx_queue_capacity input_prng_seed input_filter_count)
-```
-
-<a id="worked-capi_076a70152a96d111"></a>
-**LMX example · `canard_new`**
-
-Record the answer from `canard_new` and count true results.
-
-```lm2
-int: matches 0
-native_bool: flag net\can\libcanard\canard_new(self vtable memory iface_bitmap tx_queue_capacity prng_seed filter_count)
-if: flag
-    matches += 1
-```
-
-After this call the count is 1 for true and 0 for false.
+</details>
 
 **C implementation:** [canard.c:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1964)
 
@@ -285,6 +290,8 @@ Source: [canard.h:363](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 <a id="method-capi_f2b5fba630c4bf1f"></a>
 ## `canard_pending_ifaces`
+
+Returns a bitmap of interfaces that have pending transmissions. This is useful for IO multiplexing.
 
 ### Arguments
 
@@ -297,8 +304,6 @@ Source: [canard.h:363](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 uint_least8_t canard_pending_ifaces ( const canard_t * const self )
 ```
-
-Returns a bitmap of interfaces that have pending transmissions. This is useful for IO multiplexing.
 
 **Native result:** `uint_least8_t`.
 
@@ -318,6 +323,8 @@ Source: [canard.h:419](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_0fa886432a59bebe"></a>
 ## `canard_poll`
 
+This must be invoked periodically to ensure liveliness. The function must be called asap once any of the interfaces for which there are pending outgoing transfers become writable, and not less frequently than once in a few milliseconds. The invocation rate defines the resolution of deadline handling. Work is proportional to expired/pending TX work; dirty RX filters may add subscription-dependent one-time cost. This is also where deferred hardware filter reconfiguration is attempted.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -328,8 +335,6 @@ Source: [canard.h:419](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 void canard_poll ( canard_t * const self , const uint_least8_t tx_ready_iface_bitmap )
 ```
-
-This must be invoked periodically to ensure liveliness. The function must be called asap once any of the interfaces for which there are pending outgoing transfers become writable, and not less frequently than once in a few milliseconds. The invocation rate defines the resolution of deadline handling. Work is proportional to expired/pending TX work; dirty RX filters may add subscription-dependent one-time cost. This is also where deferred hardware filter reconfiguration is attempted.
 
 **Native result:** `void`.
 
@@ -386,6 +391,8 @@ Source: [canard.h:465](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_e58831eb81f471a7"></a>
 ## `canard_publish_16b`
 
+Enqueue a message transfer on the specified interfaces. Use CANARD_IFACE_BITMAP_ALL to send on all interfaces. The bitmap is ANDed with the node's available interfaces set at init; a transfer targeting no available interface is enqueued nowhere and false is returned. Message ordering observed on the bus is guaranteed per subject as long as the priority of later messages is not higher (numerically not lower) than that of earlier messages. The context is passed into the tx() vtable function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -405,7 +412,16 @@ Source: [canard.h:465](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 bool canard_publish_16b ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t subject_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Enqueue a message transfer on the specified interfaces. Use CANARD_IFACE_BITMAP_ALL to send on all interfaces. The bitmap is ANDed with the node's available interfaces set at init; a transfer targeting no available interface is enqueued nowhere and false is returned. Message ordering observed on the bus is guaranteed per subject as long as the priority of later messages is not higher (numerically not lower) than that of earlier messages. The context is passed into the tx() vtable function.
+**Native result:** `bool`.
+
+**Call shape [`canard_publish_16b`](../net.lm2#L1645):**
+
+```lm2
+net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Cost is roughly linear in the number of emitted CAN frames plus log-time queue indexing.
 Memory use is one TX transfer object plus one shared TX frame object per emitted CAN frame.
@@ -414,13 +430,7 @@ Returns true on success; false on invalid arguments, OOM, TX queue exhaustion, o
 See err.oom and err.tx_capacity for OOM/capacity failures; a drop because no requested interface is available
 increments no counter.
 
-**Native result:** `bool`.
-
-**Call shape [`canard_publish_16b`](../net.lm2#L1645):**
-
-```lm2
-net\can\libcanard\canard_publish_16b(input_self input_deadline input_iface_bitmap input_priority input_subject_id input_transfer_id input_payload input_user_context)
-```
+</details>
 
 **C implementation:** [canard.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-881)
 
@@ -432,6 +442,8 @@ Source: [canard.h:444](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_e3ddba7cf40ddc84"></a>
 ## `canard_refcount_dec`
 
+Release a TX frame retained earlier. self shall own the underlying tx_frame resource. This is not applicable to RX payload views.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -442,8 +454,6 @@ Source: [canard.h:444](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 void canard_refcount_dec ( canard_t * const self , const canard_bytes_t obj )
 ```
-
-Release a TX frame retained earlier. self shall own the underlying tx_frame resource. This is not applicable to RX payload views.
 
 **Native result:** `void`.
 
@@ -476,6 +486,8 @@ Source: [canard.h:440](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_e575c723ba17d47c"></a>
 ## `canard_refcount_inc`
 
+Retain a TX frame view obtained from tx() so it may outlive the callback and the TX queue entry. The retained view must be released before canard_destroy() is invoked on the owning instance. This is not applicable to RX payload views.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -485,8 +497,6 @@ Source: [canard.h:440](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 void canard_refcount_inc ( const canard_bytes_t obj )
 ```
-
-Retain a TX frame view obtained from tx() so it may outlive the callback and the TX queue entry. The retained view must be released before canard_destroy() is invoked on the owning instance. This is not applicable to RX payload views.
 
 **Native result:** `void`.
 
@@ -505,6 +515,8 @@ Source: [canard.h:435](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 <a id="method-capi_f80451e2c334d396"></a>
 ## `canard_request`
+
+Enqueue a service request on all ifaces; other semantics, failure modes, and memory model match canard_publish().
 
 ### Arguments
 
@@ -525,8 +537,6 @@ Source: [canard.h:435](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 bool canard_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Enqueue a service request on all ifaces; other semantics, failure modes, and memory model match canard_publish().
-
 **Native result:** `bool`.
 
 **Call shape [`canard_request`](../net.lm2#L1528):**
@@ -544,6 +554,8 @@ Source: [canard.h:474](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 <a id="method-capi_ad6fb6be0c2e7b5c"></a>
 ## `canard_respond`
+
+Enqueue a service response on all ifaces; other semantics, failure modes, and memory model match canard_publish().
 
 ### Arguments
 
@@ -564,8 +576,6 @@ Source: [canard.h:474](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 bool canard_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint16_t service_id , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Enqueue a service response on all ifaces; other semantics, failure modes, and memory model match canard_publish().
-
 **Native result:** `bool`.
 
 **Call shape [`canard_respond`](../net.lm2#L1503):**
@@ -584,6 +594,8 @@ Source: [canard.h:484](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_746362f4d7058aec"></a>
 ## `canard_set_node_id`
 
+This can be invoked after initialization to manually assign the desired node-ID. This does not disable the occupancy/collision monitoring; the assigned ID will be changed if a collision is found. Started multi-frame TX continuations are canceled and filter reconfiguration is scheduled at next canard_poll(). Anonymous node-ID is not allowed. Zero is fine only if compatibility with legacy protocol is not needed. Returns false if any of the arguments are invalid.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -596,8 +608,6 @@ Source: [canard.h:484](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 bool canard_set_node_id ( canard_t * const self , const uint_least8_t node_id )
 ```
-
-This can be invoked after initialization to manually assign the desired node-ID. This does not disable the occupancy/collision monitoring; the assigned ID will be changed if a collision is found. Started multi-frame TX continuations are canceled and filter reconfiguration is scheduled at next canard_poll(). Anonymous node-ID is not allowed. Zero is fine only if compatibility with legacy protocol is not needed. Returns false if any of the arguments are invalid.
 
 **Native result:** `bool`.
 
@@ -666,6 +676,8 @@ Source: [canard.h:510](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_9818ddd012a577a6"></a>
 ## `canard_subscribe_16b`
 
+Register a new subscription on a subject with 13-bit or 16-bit ID. There may be at most one subscription per subject-ID under each ID size; IDs of different sizes do not collide. The subscription instance must not be moved while in use.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -683,7 +695,16 @@ Source: [canard.h:510](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 canard_subscription_t * canard_subscribe_16b ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t subject_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
 ```
 
-Register a new subscription on a subject with 13-bit or 16-bit ID. There may be at most one subscription per subject-ID under each ID size; IDs of different sizes do not collide. The subscription instance must not be moved while in use.
+**Native result:** `canard_subscription_t *`.
+
+**Call shape [`canard_subscribe_16b`](../net.lm2#L1371):**
+
+```lm2
+net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 The extent specifies the maximum message size that can be received from the subject; longer messages will be
 truncated per the implicit truncation rule (see the Spec).
@@ -692,13 +713,7 @@ Subscription updates are log-time; per-remote RX session state is allocated lazi
 Returns the passed subscription on success, the incumbent if there is already a subscription for the same subject,
 or NULL if any of the arguments are invalid. Clobbers the passed subscription on failure.
 
-**Native result:** `canard_subscription_t *`.
-
-**Call shape [`canard_subscribe_16b`](../net.lm2#L1371):**
-
-```lm2
-net\can\libcanard\canard_subscribe_16b(input_self input_subscription input_subject_id input_extent input_transfer_id_timeout input_vtable)
-```
+</details>
 
 **C implementation:** [canard.c:1790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-1790)
 
@@ -709,6 +724,8 @@ Source: [canard.h:494](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 <a id="method-capi_33b0b9606b7943bd"></a>
 ## `canard_subscribe_request`
+
+Unicast transfers in Cyphal/CAN v1.1 are supposed to be modeled as requests to service-ID 511, with a 128-element array of transfer-ID counters, one per remote. Some large nonzero transfer-ID timeout is required to satisfy the deduplication requirement. This is outside of the scope of this library so it's not implemented here. There may be at most one request subscription per service-ID. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
 ### Arguments
 
@@ -726,8 +743,6 @@ Source: [canard.h:494](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 canard_subscription_t * canard_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
 ```
-
-Unicast transfers in Cyphal/CAN v1.1 are supposed to be modeled as requests to service-ID 511, with a 128-element array of transfer-ID counters, one per remote. Some large nonzero transfer-ID timeout is required to satisfy the deduplication requirement. This is outside of the scope of this library so it's not implemented here. There may be at most one request subscription per service-ID. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
 **Native result:** `canard_subscription_t *`.
 
@@ -747,6 +762,8 @@ Source: [canard.h:517](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_9b821bbc59d88c26"></a>
 ## `canard_subscribe_response`
 
+There may be at most one response subscription per service-ID. Response transfers necessarily have a zero transfer-ID timeout: https://github.com/OpenCyphal/libcanard/issues/247. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -762,8 +779,6 @@ Source: [canard.h:517](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 canard_subscription_t * canard_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t service_id , const size_t extent , const canard_subscription_vtable_t * const vtable )
 ```
-
-There may be at most one response subscription per service-ID. Response transfers necessarily have a zero transfer-ID timeout: https://github.com/OpenCyphal/libcanard/issues/247. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
 **Native result:** `canard_subscription_t *`.
 
@@ -783,6 +798,8 @@ Source: [canard.h:530](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_273567bd55378b53"></a>
 ## `canard_unsubscribe`
 
+This can be used to undo all kinds of subscriptions, incl. v0. Complexity is log-time in the subscription set plus linear in the number of remote sessions owned by it.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -793,8 +810,6 @@ Source: [canard.h:530](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 void canard_unsubscribe ( canard_t * const self , canard_subscription_t * const subscription )
 ```
-
-This can be used to undo all kinds of subscriptions, incl. v0. Complexity is log-time in the subscription set plus linear in the number of remote sessions owned by it.
 
 **Native result:** `void`.
 
@@ -814,6 +829,8 @@ Source: [canard.h:546](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_15f79afcd27ddaef"></a>
 ## `canard_v0_crc_seed_from_data_type_signature`
 
+Computes the CRC-16/CCITT-FALSE checksum of the data type signature in the little-endian byte order. This value is then used to seed the transfer CRC for UAVCAN v0 and DroneCAN transfers.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -825,8 +842,6 @@ Source: [canard.h:546](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 uint16_t canard_v0_crc_seed_from_data_type_signature ( const uint64_t data_type_signature )
 ```
-
-Computes the CRC-16/CCITT-FALSE checksum of the data type signature in the little-endian byte order. This value is then used to seed the transfer CRC for UAVCAN v0 and DroneCAN transfers.
 
 **Native result:** `uint16_t`.
 
@@ -845,6 +860,8 @@ Source: [canard.h:655](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 <a id="method-capi_27e9f985243c6dff"></a>
 ## `canard_v0_publish`
+
+--------------------------------- UAVCAN v0 & DroneCAN legacy compatibility API ---------------------------------
 
 ### Arguments
 
@@ -866,7 +883,16 @@ Source: [canard.h:655](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 bool canard_v0_publish ( canard_t * const self , const canard_us_t deadline , const uint_least8_t iface_bitmap , const canard_prio_t priority , const uint16_t data_type_id , const uint16_t crc_seed , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
---------------------------------- UAVCAN v0 & DroneCAN legacy compatibility API ---------------------------------
+**Native result:** `bool`.
+
+**Call shape [`canard_v0_publish`](../net.lm2#L1673):**
+
+```lm2
+net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 ATTENTION: Due to the v0 design, the problem of protocol version detection for correct frame parsing given
 multi-frame transfers is undecidable without imposing constraints on the network configuration.
@@ -904,13 +930,7 @@ The interface bitmap is ANDed with the node's available interfaces set at init, 
 Returns true on success; false on invalid arguments, OOM, TX queue exhaustion, or no available interface.
 A nonzero local node-ID is required.
 
-**Native result:** `bool`.
-
-**Call shape [`canard_v0_publish`](../net.lm2#L1673):**
-
-```lm2
-net\can\libcanard\canard_v0_publish(input_self input_deadline input_iface_bitmap input_priority input_data_type_id input_crc_seed input_transfer_id input_payload input_user_context)
-```
+</details>
 
 **C implementation:** [canard.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.c&lang=en#line-986)
 
@@ -921,6 +941,8 @@ Source: [canard.h:550](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 <a id="method-capi_83b69a62541fde90"></a>
 ## `canard_v0_request`
+
+Enqueue a legacy v0 service request on all interfaces. A nonzero local node-ID and a nonzero destination node-ID are required; other TX semantics match canard_v0_publish().
 
 ### Arguments
 
@@ -942,8 +964,6 @@ Source: [canard.h:550](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 bool canard_v0_request ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t server_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Enqueue a legacy v0 service request on all interfaces. A nonzero local node-ID and a nonzero destination node-ID are required; other TX semantics match canard_v0_publish().
-
 **Native result:** `bool`.
 
 **Call shape [`canard_v0_request`](../net.lm2#L1583):**
@@ -961,6 +981,8 @@ Source: [canard.h:597](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 <a id="method-capi_c407748969543ebf"></a>
 ## `canard_v0_respond`
+
+Enqueue a legacy v0 service response on all interfaces. A nonzero local node-ID and a nonzero destination node-ID are required; other TX semantics match canard_v0_publish().
 
 ### Arguments
 
@@ -982,8 +1004,6 @@ Source: [canard.h:597](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 bool canard_v0_respond ( canard_t * const self , const canard_us_t deadline , const canard_prio_t priority , const uint_least8_t data_type_id , const uint16_t crc_seed , const uint_least8_t client_node_id , const uint_least8_t transfer_id , const canard_bytes_chain_t payload , void * const user_context )
 ```
 
-Enqueue a legacy v0 service response on all interfaces. A nonzero local node-ID and a nonzero destination node-ID are required; other TX semantics match canard_v0_publish().
-
 **Native result:** `bool`.
 
 **Call shape [`canard_v0_respond`](../net.lm2#L1556):**
@@ -1001,6 +1021,8 @@ Source: [canard.h:609](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 <a id="method-capi_e5d59546f2ec7acf"></a>
 ## `canard_v0_subscribe`
+
+Register a legacy v0 message subscription. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b(). Anonymous v0 messages carry only the 2 low data-type-ID bits, so only data_type_id in [0,3] can receive them.
 
 ### Arguments
 
@@ -1020,8 +1042,6 @@ Source: [canard.h:609](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 canard_subscription_t * canard_v0_subscribe ( canard_t * const self , canard_subscription_t * const subscription , const uint16_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
 ```
 
-Register a legacy v0 message subscription. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b(). Anonymous v0 messages carry only the 2 low data-type-ID bits, so only data_type_id in [0,3] can receive them.
-
 **Native result:** `canard_subscription_t *`.
 
 **Call shape [`canard_v0_subscribe`](../net.lm2#L1396):**
@@ -1039,6 +1059,8 @@ Source: [canard.h:621](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 
 <a id="method-capi_73faa8fb783953bc"></a>
 ## `canard_v0_subscribe_request`
+
+Register a legacy v0 request subscription. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
 ### Arguments
 
@@ -1058,8 +1080,6 @@ Source: [canard.h:621](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 canard_subscription_t * canard_v0_subscribe_request ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_us_t transfer_id_timeout , const canard_subscription_vtable_t * const vtable )
 ```
 
-Register a legacy v0 request subscription. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
-
 **Native result:** `canard_subscription_t *`.
 
 **Call shape [`canard_v0_subscribe_request`](../net.lm2#L1441):**
@@ -1078,6 +1098,8 @@ Source: [canard.h:633](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 <a id="method-capi_842d7fafd0c42c74"></a>
 ## `canard_v0_subscribe_response`
 
+Register a legacy v0 response subscription. Response transfers necessarily have a zero transfer-ID timeout. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1094,8 +1116,6 @@ Source: [canard.h:633](https://github.com/OpenCyphal/libcanard/blob/f82291298ef1
 ```c
 canard_subscription_t * canard_v0_subscribe_response ( canard_t * const self , canard_subscription_t * const subscription , const uint_least8_t data_type_id , const uint16_t crc_seed , const size_t extent , const canard_subscription_vtable_t * const vtable )
 ```
-
-Register a legacy v0 response subscription. Response transfers necessarily have a zero transfer-ID timeout. Subscription updates are log-time; per-remote RX session state is allocated lazily on demand. Return semantics match canard_subscribe_16b().
 
 **Native result:** `canard_subscription_t *`.
 

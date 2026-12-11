@@ -143,6 +143,8 @@ Source: [bson-bcon.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_1275133e15cd605f"></a>
 ## `bcon_append_ctx_va`
 
+Append_ctx_va consumes the va_list until NULL is found, appending into bson as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -155,7 +157,16 @@ Source: [bson-bcon.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 BSON_EXPORT ( void ) bcon_append_ctx_va ( bson_t * bson , bcon_append_ctx_t * ctx , va_list * va )
 ```
 
-Append_ctx_va consumes the va_list until NULL is found, appending into bson as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
+**Native result:** `void`.
+
+**Call shape [`bcon_append_ctx_va`](../db.lm2#L2253):**
+
+```lm2
+db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note that passing in a va_list that isn't perferectly formatted for BCON
 ingestion will almost certainly result in undefined behavior
@@ -170,13 +181,7 @@ of introspecting, so just don't screw it up).
 There are also a few STACK_* macros in here which manipulate ctx that are
 defined up top.
 
-**Native result:** `void`.
-
-**Call shape [`bcon_append_ctx_va`](../db.lm2#L2253):**
-
-```lm2
-db\document\mongo_c_driver\bcon_append_ctx_va(input_bson input_ctx input_va)
-```
+</details>
 
 **C implementation:** [bson-bcon.c:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-740)
 
@@ -1005,6 +1010,8 @@ Source: [bson-bcon.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_40a1080a9434d99e"></a>
 ## `bcon_extract_ctx_va`
 
+extract_ctx_va consumes the va_list until NULL is found, extracting values as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1019,7 +1026,16 @@ Source: [bson-bcon.h:206](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 BSON_EXPORT ( bool ) bcon_extract_ctx_va ( bson_t * bson , bcon_extract_ctx_t * ctx , va_list * ap )
 ```
 
-extract_ctx_va consumes the va_list until NULL is found, extracting values as tokens are found. It can receive or return an in-progress bson object via the ctx param. It can also operate on the middle of a va_list, and so can be wrapped inside of another varargs function.
+**Native result:** `bool`.
+
+**Call shape [`bcon_extract_ctx_va`](../db.lm2#L2271):**
+
+```lm2
+db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note that passing in a va_list that isn't perferectly formatted for BCON
 ingestion will almost certainly result in undefined behavior
@@ -1037,13 +1053,7 @@ defined up top.
 The function returns true if all tokens could be successfully matched, false
 otherwise.
 
-**Native result:** `bool`.
-
-**Call shape [`bcon_extract_ctx_va`](../db.lm2#L2271):**
-
-```lm2
-db\document\mongo_c_driver\bcon_extract_ctx_va(input_bson input_ctx input_ap)
-```
+</details>
 
 **C implementation:** [bson-bcon.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=en#line-826)
 
@@ -4248,6 +4258,8 @@ Source: [bson.h:569](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 <a id="method-capi_c4b770e8779e3486"></a>
 ## `bson_array_builder_new`
 
+bson_array_builder_new may be used to build a top-level BSON array. Example: `[1,2,3]`. To append an array field to a document (Example: `{ "field": [1,2,3] }`), use `bson_append_array_builder_begin`.
+
 ### Arguments
 
 No arguments.
@@ -4257,8 +4269,6 @@ No arguments.
 ```c
 BSON_EXPORT ( bson_array_builder_t * ) bson_array_builder_new ( void )
 ```
-
-bson_array_builder_new may be used to build a top-level BSON array. Example: `[1,2,3]`. To append an array field to a document (Example: `{ "field": [1,2,3] }`), use `bson_append_array_builder_begin`.
 
 **Native result:** `bson_array_builder_t *`.
 
@@ -4463,6 +4473,8 @@ Source: [bson.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 <a id="method-capi_ed2b18609a08565d"></a>
 ## `bson_ascii_strtoll`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4477,7 +4489,21 @@ Source: [bson.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 BSON_EXPORT ( int64_t ) bson_ascii_strtoll ( const char * str , char * * endptr , int base )
 ```
 
+**Result:** The result of the conversion.
+
+Side effects:
+errno will be set on error.
+
 --------------------------------------------------------------------------
+
+**Call shape [`bson_ascii_strtoll`](../document.lm2#L18500):**
+
+```lm2
+document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 bson_ascii_strtoll --
 
@@ -4498,18 +4524,7 @@ If an invalid value is encountered, errno will be set to EINVAL and
 zero will be returned. If the number is out of range, errno is set to
 ERANGE and LLONG_MAX or LLONG_MIN is returned.
 
-**Result:** The result of the conversion.
-
-Side effects:
-errno will be set on error.
-
---------------------------------------------------------------------------
-
-**Call shape [`bson_ascii_strtoll`](../document.lm2#L18500):**
-
-```lm2
-document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
-```
+</details>
 
 **C implementation:** [bson-string.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=en#line-432)
 
@@ -4577,6 +4592,8 @@ Source: [bson-bcon.h:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_4af9a5c5b9c069a3"></a>
 ## `bson_check_version`
 
+bson_check_version:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -4590,11 +4607,6 @@ Source: [bson-bcon.h:243](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 BSON_EXPORT ( bool ) bson_check_version ( int required_major , int required_minor , int required_micro )
 ```
-
-bson_check_version:
-
-True if libmongoc's version is greater than or equal to the required
-version.
 
 **Native result:** `bool`.
 
@@ -4617,6 +4629,14 @@ native_bool: compatible document\bson\mongo_c_driver\bson_check_version(major mi
 ```
 
 Check the version once before processing documents.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+True if libmongoc's version is greater than or equal to the required
+version.
+
+</details>
 
 **C implementation:** [bson-version-functions.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-72)
 
@@ -5124,6 +5144,8 @@ Source: [bson.h:404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 <a id="method-capi_1bee20b5b919b4c5"></a>
 ## `bson_error_clear`
 
+Reset the content of a bson_error_t to indicate no error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5133,8 +5155,6 @@ Source: [bson.h:404](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 ```c
 static inline void bson_error_clear ( bson_error_t * error )
 ```
-
-Reset the content of a bson_error_t to indicate no error.
 
 **Native result:** `void`.
 
@@ -5229,6 +5249,8 @@ Source: [bson.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 <a id="method-capi_198a741c0cd2d423"></a>
 ## `bson_get_major_version`
 
+bson_get_major_version:
+
 ### Arguments
 
 No arguments.
@@ -5239,10 +5261,6 @@ No arguments.
 BSON_BEGIN_DECLS BSON_EXPORT ( int ) bson_get_major_version ( void )
 ```
 
-bson_get_major_version:
-
-Helper function to return the runtime major version of the library.
-
 **Native result:** `int`.
 
 **Call shape [`bson_get_major_version`](../document.lm2#L20925):**
@@ -5250,6 +5268,13 @@ Helper function to return the runtime major version of the library.
 ```lm2
 document\bson\mongo_c_driver\bson_get_major_version()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Helper function to return the runtime major version of the library.
+
+</details>
 
 **C implementation:** [bson-version-functions.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-27)
 
@@ -5261,6 +5286,8 @@ Source: [bson-version-functions.c:21](https://github.com/mongodb/mongo-c-driver/
 <a id="method-capi_644d8d6ec642bb68"></a>
 ## `bson_get_micro_version`
 
+bson_get_micro_version:
+
 ### Arguments
 
 No arguments.
@@ -5271,10 +5298,6 @@ No arguments.
 BSON_EXPORT ( int ) bson_get_micro_version ( void )
 ```
 
-bson_get_micro_version:
-
-Helper function to return the runtime micro version of the library.
-
 **Native result:** `int`.
 
 **Call shape [`bson_get_micro_version`](../document.lm2#L20931):**
@@ -5282,6 +5305,13 @@ Helper function to return the runtime micro version of the library.
 ```lm2
 document\bson\mongo_c_driver\bson_get_micro_version()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Helper function to return the runtime micro version of the library.
+
+</details>
 
 **C implementation:** [bson-version-functions.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-49)
 
@@ -5293,6 +5323,8 @@ Source: [bson-version-functions.c:43](https://github.com/mongodb/mongo-c-driver/
 <a id="method-capi_3477be4ff319dfda"></a>
 ## `bson_get_minor_version`
 
+bson_get_minor_version:
+
 ### Arguments
 
 No arguments.
@@ -5303,10 +5335,6 @@ No arguments.
 BSON_EXPORT ( int ) bson_get_minor_version ( void )
 ```
 
-bson_get_minor_version:
-
-Helper function to return the runtime minor version of the library.
-
 **Native result:** `int`.
 
 **Call shape [`bson_get_minor_version`](../document.lm2#L20937):**
@@ -5314,6 +5342,13 @@ Helper function to return the runtime minor version of the library.
 ```lm2
 document\bson\mongo_c_driver\bson_get_minor_version()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Helper function to return the runtime minor version of the library.
+
+</details>
 
 **C implementation:** [bson-version-functions.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-38)
 
@@ -5325,6 +5360,8 @@ Source: [bson-version-functions.c:32](https://github.com/mongodb/mongo-c-driver/
 <a id="method-capi_4a769ac09f1854f1"></a>
 ## `bson_get_monotonic_time`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 No arguments.
@@ -5334,14 +5371,6 @@ No arguments.
 ```c
 BSON_BEGIN_DECLS BSON_EXPORT ( int64_t ) bson_get_monotonic_time ( void )
 ```
-
---------------------------------------------------------------------------
-
-bson_get_monotonic_time --
-
-Returns the monotonic system time, if available. A best effort is
-made to use the monotonic clock. However, some systems may not
-support such a feature.
 
 **Result:** The monotonic clock in microseconds.
 
@@ -5356,6 +5385,17 @@ None.
 document\bson\mongo_c_driver\bson_get_monotonic_time()
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+bson_get_monotonic_time --
+
+Returns the monotonic system time, if available. A best effort is
+made to use the monotonic clock. However, some systems may not
+support such a feature.
+
+</details>
+
 **C implementation:** [bson-clock.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-clock.c&lang=en#line-114)
 
 Source: [bson-clock.c:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-clock.c#L95) · [bson-clock.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/bson-clock.h#L33)
@@ -5366,6 +5406,8 @@ Source: [bson-clock.c:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_7ee1338abd8c6261"></a>
 ## `bson_get_version`
 
+bson_get_version:
+
 ### Arguments
 
 No arguments.
@@ -5375,10 +5417,6 @@ No arguments.
 ```c
 BSON_EXPORT ( const char * ) bson_get_version ( void )
 ```
-
-bson_get_version:
-
-Helper function to return the runtime string version of the library.
 
 **Native result:** `const char *`.
 
@@ -5399,6 +5437,13 @@ int: hasAddress address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Helper function to return the runtime string version of the library.
+
+</details>
 
 **C implementation:** [bson-version-functions.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-version-functions.c&lang=en#line-60)
 
@@ -5900,6 +5945,8 @@ Source: [bson-iter.h:452](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_bea4310726c3eb09"></a>
 ## `bson_iter_bool_unsafe`
 
+bson_iter_bool_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5911,8 +5958,6 @@ Source: [bson-iter.h:452](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE bool bson_iter_bool_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_bool_unsafe:
 
 **Result:** true or false.
 
@@ -5977,6 +6022,8 @@ Source: [bson-iter.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_66ddf140c5fb4ac8"></a>
 ## `bson_iter_code_unsafe`
 
+bson_iter_code_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -5989,8 +6036,6 @@ Source: [bson-iter.h:138](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE const char * bson_iter_code_unsafe ( const bson_iter_t * iter , uint32_t * length )
 ```
-
-bson_iter_code_unsafe:
 
 **Result:** A string that should not be modified or freed.
 
@@ -6135,6 +6180,8 @@ Source: [bson-iter.h:322](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_6fc1c17a31589647"></a>
 ## `bson_iter_decimal128_unsafe`
 
+bson_iter_decimal128_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6145,8 +6192,6 @@ Source: [bson-iter.h:322](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE void bson_iter_decimal128_unsafe ( const bson_iter_t * iter , bson_decimal128_t * dec )
 ```
-
-bson_iter_decimal128_unsafe:
 
 **Result:** A #bson_decimal128_t.
 
@@ -6226,6 +6271,8 @@ Source: [bson-iter.h:173](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_220c2b386a0d3a03"></a>
 ## `bson_iter_double_unsafe`
 
+bson_iter_double_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6237,8 +6284,6 @@ Source: [bson-iter.h:173](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE double bson_iter_double_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_double_unsafe:
 
 **Result:** A double.
 
@@ -6639,6 +6684,8 @@ Source: [bson-iter.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_03bcc75a88ce6f6c"></a>
 ## `bson_iter_int32_unsafe`
 
+bson_iter_int32_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6650,8 +6697,6 @@ Source: [bson-iter.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE int32_t bson_iter_int32_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_int32_unsafe:
 
 **Result:** A 32-bit signed integer.
 
@@ -6701,6 +6746,8 @@ Source: [bson-iter.h:249](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_6646ea38eedead56"></a>
 ## `bson_iter_int64_unsafe`
 
+bson_iter_int64_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6712,8 +6759,6 @@ Source: [bson-iter.h:249](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE int64_t bson_iter_int64_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_int64_unsafe:
 
 **Result:** A 64-bit signed integer.
 
@@ -6793,6 +6838,8 @@ Source: [bson-iter.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_90b8873a8bcdf0fe"></a>
 ## `bson_iter_key_unsafe`
 
+bson_iter_key_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6804,8 +6851,6 @@ Source: [bson-iter.h:353](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE const char * bson_iter_key_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_key_unsafe:
 
 **Result:** A string that should not be modified or freed.
 
@@ -6929,6 +6974,8 @@ Source: [bson-iter.h:301](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_8f5c53f88a373ac2"></a>
 ## `bson_iter_oid_unsafe`
 
+bson_iter_oid_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -6940,8 +6987,6 @@ Source: [bson-iter.h:301](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE const bson_oid_t * bson_iter_oid_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_oid_unsafe:
 
 **Result:** A #bson_oid_t that should not be modified or freed.
 
@@ -7348,6 +7393,8 @@ Source: [bson-iter.h:403](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_49fa56c8628c589e"></a>
 ## `bson_iter_time_t_unsafe`
 
+bson_iter_time_t_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7359,8 +7406,6 @@ Source: [bson-iter.h:403](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE time_t bson_iter_time_t_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_time_t_unsafe:
 
 **Result:** A time_t containing the number of seconds since UNIX epoch
 in UTC.
@@ -7440,6 +7485,8 @@ Source: [bson-iter.h:423](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_fe8f9fca4fe74911"></a>
 ## `bson_iter_timeval_unsafe`
 
+bson_iter_timeval_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7450,8 +7497,6 @@ Source: [bson-iter.h:423](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE void bson_iter_timeval_unsafe ( const bson_iter_t * iter , struct timeval * tv )
 ```
-
-bson_iter_timeval_unsafe:
 
 **Native result:** `BSON_INLINE void`.
 
@@ -7501,6 +7546,8 @@ Source: [bson-iter.h:488](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_81d3cf6e81973718"></a>
 ## `bson_iter_type_unsafe`
 
+bson_iter_type_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7512,8 +7559,6 @@ Source: [bson-iter.h:488](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE bson_type_t bson_iter_type_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_type_unsafe:
 
 **Result:** A bson_type_t.
 
@@ -7564,6 +7609,8 @@ Source: [bson-iter.h:374](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_dce0fdbd6471e48e"></a>
 ## `bson_iter_utf8_len_unsafe`
 
+bson_iter_utf8_len_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7575,8 +7622,6 @@ Source: [bson-iter.h:374](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE uint32_t bson_iter_utf8_len_unsafe ( const bson_iter_t * iter )
 ```
-
-bson_iter_utf8_len_unsafe:
 
 **Native result:** `BSON_INLINE uint32_t`.
 
@@ -7596,6 +7641,8 @@ Source: [bson-iter.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_f9b17180c191a23b"></a>
 ## `bson_iter_utf8_unsafe`
 
+bson_iter_utf8_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -7609,10 +7656,6 @@ Source: [bson-iter.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 static BSON_INLINE const char * bson_iter_utf8_unsafe ( const bson_iter_t * iter , size_t * length )
 ```
 
-bson_iter_utf8_unsafe:
-
-Similar to bson_iter_utf8() but performs no integrity checking.
-
 **Result:** A string that should not be modified or freed.
 
 **Call shape [`bson_iter_utf8_unsafe`](../document.lm2#L20473):**
@@ -7620,6 +7663,13 @@ Similar to bson_iter_utf8() but performs no integrity checking.
 ```lm2
 document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Similar to bson_iter_utf8() but performs no integrity checking.
+
+</details>
 
 **Implementation in header:** [bson-iter.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=en#line-385)
 
@@ -8084,6 +8134,8 @@ Source: [memory.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 <a id="method-capi_cb4e6427fa92f7b3"></a>
 ## `bson_mem_set_vtable`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8093,16 +8145,6 @@ Source: [memory.h:41](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 ```c
 BSON_EXPORT ( void ) bson_mem_set_vtable ( const bson_mem_vtable_t * vtable )
 ```
-
---------------------------------------------------------------------------
-
-bson_mem_set_vtable --
-
-This function will change our allocation vtable.
-
-It is imperative that this is called at the beginning of the
-process before any memory has been allocated by the default
-allocator.
 
 **Result:** None.
 
@@ -8117,6 +8159,19 @@ None.
 document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+bson_mem_set_vtable --
+
+This function will change our allocation vtable.
+
+It is imperative that this is called at the beginning of the
+process before any memory has been allocated by the default
+allocator.
+
+</details>
+
 **C implementation:** [memory.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=en#line-482)
 
 Source: [memory.c:461](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.c#L461) · [memory.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/memory.h#L39) · [memory.c:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libbson/src/bson/memory.c#L461)
@@ -8126,6 +8181,8 @@ Source: [memory.c:461](https://github.com/mongodb/mongo-c-driver/blob/78e3c959ca
 
 <a id="method-capi_16f0a1130b980983"></a>
 ## `bson_new`
+
+bson_new:
 
 ### Arguments
 
@@ -8137,12 +8194,6 @@ No arguments.
 BSON_BEGIN_DECLS BSON_EXPORT ( bson_t * ) bson_new ( void )
 ```
 
-bson_new:
-
-Allocates a new bson_t structure. Call the various bson_append_*()
-functions to add fields to the bson. You can iterate the bson_t at any
-time using a bson_iter_t and bson_iter_init().
-
 **Result:** A newly allocated bson_t that should be freed with bson_destroy().
 
 **Call shape [`bson_new`](../document.lm2#L20976):**
@@ -8150,6 +8201,15 @@ time using a bson_iter_t and bson_iter_init().
 ```lm2
 document\bson\mongo_c_driver\bson_new()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Allocates a new bson_t structure. Call the various bson_append_*()
+functions to add fields to the bson. You can iterate the bson_t at any
+time using a bson_iter_t and bson_iter_init().
+
+</details>
 
 **C implementation:** [bson.c:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=en#line-1931)
 
@@ -8257,6 +8317,8 @@ Source: [bson.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 <a id="method-capi_540eb701685154e0"></a>
 ## `bson_next_power_of_two`
 
+bson_next_power_of_two:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8268,8 +8330,6 @@ Source: [bson.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab
 ```c
 static BSON_INLINE size_t bson_next_power_of_two ( size_t v )
 ```
-
-bson_next_power_of_two:
 
 **Result:** The next power of 2 from @v.
 
@@ -8320,6 +8380,8 @@ Source: [bson-oid.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_58ac9aa634226614"></a>
 ## `bson_oid_compare_unsafe`
 
+bson_oid_compare_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8332,8 +8394,6 @@ Source: [bson-oid.h:36](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 static BSON_INLINE int bson_oid_compare_unsafe ( const bson_oid_t * oid1 , const bson_oid_t * oid2 )
 ```
-
-bson_oid_compare_unsafe:
 
 **Result:** An integer < 0 if @oid1 is less than @oid2. Zero if they are equal.
 An integer > 0 if @oid1 is greater than @oid2.
@@ -8383,6 +8443,8 @@ Source: [bson-oid.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_6407199d4da10429"></a>
 ## `bson_oid_copy_unsafe`
 
+bson_oid_copy_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8393,8 +8455,6 @@ Source: [bson-oid.h:38](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 static BSON_INLINE void bson_oid_copy_unsafe ( const bson_oid_t * src , bson_oid_t * dst )
 ```
-
-bson_oid_copy_unsafe:
 
 **Native result:** `BSON_INLINE void`.
 
@@ -8445,6 +8505,8 @@ Source: [bson-oid.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_4c00eede778f1dfd"></a>
 ## `bson_oid_equal_unsafe`
 
+bson_oid_equal_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8457,8 +8519,6 @@ Source: [bson-oid.h:40](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 static BSON_INLINE bool bson_oid_equal_unsafe ( const bson_oid_t * oid1 , const bson_oid_t * oid2 )
 ```
-
-bson_oid_equal_unsafe:
 
 **Result:** true if @oid1 and @oid2 are equal; otherwise false.
 
@@ -8522,6 +8582,8 @@ Source: [bson-oid.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_590bfc24e9dbc2b0"></a>
 ## `bson_oid_get_time_t_unsafe`
 
+bson_oid_get_time_t_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8533,8 +8595,6 @@ Source: [bson-oid.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 static BSON_INLINE time_t bson_oid_get_time_t_unsafe ( const bson_oid_t * oid )
 ```
-
-bson_oid_get_time_t_unsafe:
 
 **Result:** A time_t containing the UNIX timestamp of generation.
 
@@ -8584,6 +8644,8 @@ Source: [bson-oid.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_5cb7fd1d724f8eeb"></a>
 ## `bson_oid_hash_unsafe`
 
+bson_oid_hash_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8595,8 +8657,6 @@ Source: [bson-oid.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 static BSON_INLINE uint32_t bson_oid_hash_unsafe ( const bson_oid_t * oid )
 ```
-
-bson_oid_hash_unsafe:
 
 **Result:** A uint32_t containing a hash code.
 
@@ -8703,6 +8763,8 @@ Source: [bson-oid.h:52](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_3ec5b41843bf1303"></a>
 ## `bson_oid_init_from_string_unsafe`
 
+bson_oid_init_from_string_unsafe:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8713,8 +8775,6 @@ Source: [bson-oid.h:52](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 static BSON_INLINE void bson_oid_init_from_string_unsafe ( bson_oid_t * oid , const char * str )
 ```
-
-bson_oid_init_from_string_unsafe:
 
 **Native result:** `BSON_INLINE void`.
 
@@ -8765,6 +8825,8 @@ Source: [bson-oid.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_b507257395e7b727"></a>
 ## `bson_oid_parse_hex_char`
 
+bson_oid_parse_hex_char:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8776,8 +8838,6 @@ Source: [bson-oid.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 static BSON_INLINE uint8_t bson_oid_parse_hex_char ( char hex )
 ```
-
-bson_oid_parse_hex_char:
 
 **Result:** An integer between 0 and 15.
 
@@ -8947,6 +9007,8 @@ Source: [bson-reader.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_9a5ed374b45c27d0"></a>
 ## `bson_reader_new_from_handle`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -8961,15 +9023,6 @@ Source: [bson-reader.h:95](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 BSON_EXPORT ( bson_reader_t * ) bson_reader_new_from_handle ( void * handle , bson_reader_read_func_t rf , bson_reader_destroy_func_t df )
 ```
 
---------------------------------------------------------------------------
-
-bson_reader_new_from_handle --
-
-Allocates and initializes a new bson_reader_t using the opaque
-handle provided.
-
-Parameters:
-
 **Result:** A newly allocated bson_reader_t if successful, otherwise NULL.
 Free the successful result with bson_reader_destroy().
 
@@ -8983,6 +9036,18 @@ None.
 ```lm2
 document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+bson_reader_new_from_handle --
+
+Allocates and initializes a new bson_reader_t using the opaque
+handle provided.
+
+Parameters:
+
+</details>
 
 **C implementation:** [bson-reader.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-163)
 
@@ -9025,6 +9090,8 @@ Source: [bson-reader.h:105](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 <a id="method-capi_cd991c412aca93ef"></a>
 ## `bson_reader_reset`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -9035,7 +9102,16 @@ Source: [bson-reader.h:105](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 BSON_EXPORT ( void ) bson_reader_reset ( bson_reader_t * reader )
 ```
 
---------------------------------------------------------------------------
+**Native result:** `void`.
+
+**Call shape [`bson_reader_reset`](../document.lm2#L21142):**
+
+```lm2
+document\bson\mongo_c_driver\bson_reader_reset(input_reader)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 bson_reader_reset --
 
@@ -9044,13 +9120,7 @@ created with bson_reader_new_from_data.
 
 --------------------------------------------------------------------------
 
-**Native result:** `void`.
-
-**Call shape [`bson_reader_reset`](../document.lm2#L21142):**
-
-```lm2
-document\bson\mongo_c_driver\bson_reader_reset(input_reader)
-```
+</details>
 
 **C implementation:** [bson-reader.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=en#line-807)
 
@@ -10099,6 +10169,8 @@ Source: [bson-value.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_62db4ed9dd33d10d"></a>
 ## `bson_vector_binary_view_impl_as_const`
 
+Implementation detail. Obtain a const reference from a non-const reference without re-validating.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -10110,8 +10182,6 @@ Source: [bson-value.h:34](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 static BSON_INLINE bson_vector_binary_const_view_impl_t bson_vector_binary_view_impl_as_const ( bson_vector_binary_view_impl_t view )
 ```
-
-Implementation detail. Obtain a const reference from a non-const reference without re-validating.
 
 **Native result:** `BSON_INLINE bson_vector_binary_const_view_impl_t`.
 
@@ -11485,6 +11555,8 @@ Source: [bson-vector.h:518](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 <a id="method-capi_03854bb73eabd964"></a>
 ## `bson_vector_padding_from_header_byte_1`
 
+Implementation detail, not part of documented API.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11496,8 +11568,6 @@ Source: [bson-vector.h:518](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 ```c
 static BSON_INLINE size_t bson_vector_padding_from_header_byte_1 ( uint8_t byte_1 )
 ```
-
-Implementation detail, not part of documented API.
 
 **Native result:** `BSON_INLINE size_t`.
 
@@ -11758,6 +11828,8 @@ Source: [memory.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 <a id="method-capi_a6878b3a0c579308"></a>
 ## `gcp_access_token_destroy`
 
+Destroy and zero-fill GCP service account token
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11767,8 +11839,6 @@ Source: [memory.h:61](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caa
 ```c
 void gcp_access_token_destroy ( gcp_service_account_token * token )
 ```
-
-Destroy and zero-fill GCP service account token
 
 **Native result:** `void`.
 
@@ -11788,6 +11858,8 @@ Source: [service-gcp.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_9c0d881ae2ab1bd3"></a>
 ## `gcp_access_token_from_gcp_server`
 
+Attempt to obtain a new GCP service account token from a GCP metadata server.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11804,18 +11876,21 @@ Source: [service-gcp.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 bool gcp_access_token_from_gcp_server ( gcp_service_account_token * out , const char * opt_host , int opt_port , const char * opt_extra_headers , bson_error_t * error )
 ```
 
-Attempt to obtain a new GCP service account token from a GCP metadata server.
-
 **Result:** true Upon success
 false Otherwise. Sets an error via `error`
-
-pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
 
 **Call shape [`gcp_access_token_from_gcp_server`](../db.lm2#L2965):**
 
 ```lm2
 db\document\mongo_c_driver\gcp_access_token_from_gcp_server(input_out input_opt_host input_opt_port input_opt_extra_headers input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+
+</details>
 
 **C implementation:** [service-gcp.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-162)
 
@@ -11826,6 +11901,8 @@ Source: [service-gcp.h:108](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 
 <a id="method-capi_562d8007c6b25662"></a>
 ## `gcp_access_token_try_parse_from_json`
+
+Try to parse a GCP access token from the metadata server JSON response
 
 ### Arguments
 
@@ -11842,19 +11919,22 @@ Source: [service-gcp.h:108](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 bool gcp_access_token_try_parse_from_json ( gcp_service_account_token * out , const char * json , int len , bson_error_t * error )
 ```
 
-Try to parse a GCP access token from the metadata server JSON response
-
 **Result:** true If 'out' was successfully initialized to a token.
 false Otherwise
-
-pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
-note: The 'out' token must later be given to gcp_access_token_destroy
 
 **Call shape [`gcp_access_token_try_parse_from_json`](../db.lm2#L2983):**
 
 ```lm2
 db\document\mongo_c_driver\gcp_access_token_try_parse_from_json(input_out input_json input_len input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+note: The 'out' token must later be given to gcp_access_token_destroy
+
+</details>
 
 **C implementation:** [service-gcp.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-116)
 
@@ -11865,6 +11945,8 @@ Source: [service-gcp.h:92](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 
 <a id="method-capi_cf3e8302e9f9dd9e"></a>
 ## `gcp_identity_token_from_gcp_server`
+
+Like `gcp_access_token_from_gcp_server`, but requests an identity token.
 
 ### Arguments
 
@@ -11881,18 +11963,21 @@ Source: [service-gcp.h:92](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 bool gcp_identity_token_from_gcp_server ( gcp_service_account_token * out , const char * audience , mlib_timer opt_timer , bson_error_t * error )
 ```
 
-Like `gcp_access_token_from_gcp_server`, but requests an identity token.
-
 **Result:** true Upon success
 false Otherwise. Sets an error via `error`
-
-pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
 
 **Call shape [`gcp_identity_token_from_gcp_server`](../db.lm2#L3001):**
 
 ```lm2
 db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+
+</details>
 
 **C implementation:** [service-gcp.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-220)
 
@@ -11904,6 +11989,8 @@ Source: [service-gcp.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 <a id="method-capi_a163e8c5103240e3"></a>
 ## `gcp_request_destroy`
 
+Destroy an GCP request created with gcp_request_init()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11913,8 +12000,6 @@ Source: [service-gcp.h:132](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 ```c
 void gcp_request_destroy ( gcp_request * req )
 ```
-
-Destroy an GCP request created with gcp_request_init()
 
 **Native result:** `void`.
 
@@ -11934,6 +12019,8 @@ Source: [service-gcp.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_342e06d4c6a0c10c"></a>
 ## `gcp_request_init`
 
+Initialize a new GCP HTTP request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11951,18 +12038,21 @@ Source: [service-gcp.h:75](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 bool gcp_request_init ( gcp_request * req , const char * metadata_path , const char * opt_audience , const char * const opt_host , int opt_port , const char * const opt_extra_headers )
 ```
 
-Initialize a new GCP HTTP request
-
 **Result:** true Upon success
 false Otherwise. Sets an error via `error`
-
-note: the request must later be destroyed with gcp_request_destroy
 
 **Call shape [`gcp_request_init`](../db.lm2#L2945):**
 
 ```lm2
 db\document\mongo_c_driver\gcp_request_init(input_req input_metadata_path input_opt_audience input_opt_host input_opt_port input_opt_extra_headers)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: the request must later be destroyed with gcp_request_destroy
+
+</details>
 
 **C implementation:** [service-gcp.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fservice-gcp.c&lang=en#line-31)
 
@@ -11974,6 +12064,8 @@ Source: [service-gcp.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_c6a0b364b1580501"></a>
 ## `mcd_azure_access_token_destroy`
 
+Destroy and zero-fill an access token object
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -11983,8 +12075,6 @@ Source: [service-gcp.h:50](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 void mcd_azure_access_token_destroy ( mcd_azure_access_token * token )
 ```
-
-Destroy and zero-fill an access token object
 
 **Native result:** `void`.
 
@@ -12003,6 +12093,8 @@ Source: [mcd-azure.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_d72878e02fdc0003"></a>
 ## `mcd_azure_access_token_from_imds`
+
+Attempt to obtain a new OAuth2 access token from an Azure IMDS HTTP server.
 
 ### Arguments
 
@@ -12023,18 +12115,21 @@ Source: [mcd-azure.h:66](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 bool mcd_azure_access_token_from_imds ( mcd_azure_access_token * const out , const char * token_resource , const char * const opt_imds_host , int opt_port , const char * opt_extra_headers , mlib_timer opt_timer , const char * opt_client_id , bson_error_t * error )
 ```
 
-Attempt to obtain a new OAuth2 access token from an Azure IMDS HTTP server.
-
 **Result:** true Upon success
 false Otherwise. Sets an error via `error`
-
-pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
 
 **Call shape [`mcd_azure_access_token_from_imds`](../db.lm2#L2198):**
 
 ```lm2
 db\document\mongo_c_driver\mcd_azure_access_token_from_imds(input_out input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_timer input_opt_client_id input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+
+</details>
 
 **C implementation:** [mcd-azure.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-191)
 
@@ -12045,6 +12140,8 @@ Source: [mcd-azure.h:122](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 
 <a id="method-capi_cab7d8908fef94df"></a>
 ## `mcd_azure_access_token_try_init_from_json_str`
+
+Try to parse an Azure access token from an IMDS metadata JSON response
 
 ### Arguments
 
@@ -12061,20 +12158,23 @@ Source: [mcd-azure.h:122](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 bool mcd_azure_access_token_try_init_from_json_str ( mcd_azure_access_token * out , const char * json , int len , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-Try to parse an Azure access token from an IMDS metadata JSON response
-
 **Result:** true If 'out' was successfully initialized to a token.
 false Otherwise
-
-pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
-note: The 'out' token must later be given to @ref
-mcd_azure_access_token_destroy
 
 **Call shape [`mcd_azure_access_token_try_init_from_json_str`](../db.lm2#L3019):**
 
 ```lm2
 db\document\mongo_c_driver\mcd_azure_access_token_try_init_from_json_str(input_out input_json input_len input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+pre: `*out` must be in a non-owning state (e.g. uninitialized or zero-initialized).
+note: The 'out' token must later be given to @ref
+mcd_azure_access_token_destroy
+
+</details>
 
 **C implementation:** [mcd-azure.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-102)
 
@@ -12086,6 +12186,8 @@ Source: [mcd-azure.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_03b9da6c1ab47a33"></a>
 ## `mcd_azure_imds_request_destroy`
 
+Destroy an IMDS request created with mcd_azure_imds_request_init()
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12095,8 +12197,6 @@ Source: [mcd-azure.h:46](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 void mcd_azure_imds_request_destroy ( mcd_azure_imds_request * req )
 ```
-
-Destroy an IMDS request created with mcd_azure_imds_request_init()
 
 **Native result:** `void`.
 
@@ -12116,6 +12216,8 @@ Source: [mcd-azure.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_b3899b83a4ceb8f5"></a>
 ## `mcd_azure_imds_request_init`
 
+Initialize a new IMDS HTTP request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12133,18 +12235,21 @@ Source: [mcd-azure.h:114](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 bool mcd_azure_imds_request_init ( mcd_azure_imds_request * req , const char * token_resource , const char * const opt_imds_host , int opt_port , const char * const opt_extra_headers , const char * opt_client_id )
 ```
 
-Initialize a new IMDS HTTP request
-
 **Result:** true Upon success.
 false Otherwise.
-
-note: the request must later be destroyed with mcd_azure_imds_request_destroy, even on error.
 
 **Call shape [`mcd_azure_imds_request_init`](../db.lm2#L3041):**
 
 ```lm2
 db\document\mongo_c_driver\mcd_azure_imds_request_init(input_req input_token_resource input_opt_imds_host input_opt_port input_opt_extra_headers input_opt_client_id)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+note: the request must later be destroyed with mcd_azure_imds_request_destroy, even on error.
+
+</details>
 
 **C implementation:** [mcd-azure.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-azure.c&lang=en#line-32)
 
@@ -12155,6 +12260,8 @@ Source: [mcd-azure.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_11dd6b980bb010e3"></a>
 ## `mcd_nsinfo_append`
+
+`mcd_nsinfo_append` adds `ns`. It is the callers responsibility to ensure duplicates are not inserted. Namespaces are assigned indexes in order of insertion, starting at 0. Returns the resulting non-negative index on success. Returns -1 on error.
 
 ### Arguments
 
@@ -12169,8 +12276,6 @@ Source: [mcd-azure.h:91](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 int32_t mcd_nsinfo_append ( mcd_nsinfo_t * self , const char * ns , bson_error_t * error )
 ```
-
-`mcd_nsinfo_append` adds `ns`. It is the callers responsibility to ensure duplicates are not inserted. Namespaces are assigned indexes in order of insertion, starting at 0. Returns the resulting non-negative index on success. Returns -1 on error.
 
 **Native result:** `int32_t`.
 
@@ -12190,6 +12295,8 @@ Source: [mcd-nsinfo.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_3308f9c0108fe50d"></a>
 ## `mcd_nsinfo_as_document_sequence`
 
+`mcd_nsinfo_as_document_sequence` returns a document sequence. Useful for constructing an OP_MSG Section with payloadType=1.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12201,8 +12308,6 @@ Source: [mcd-nsinfo.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 const mongoc_buffer_t * mcd_nsinfo_as_document_sequence ( const mcd_nsinfo_t * self )
 ```
-
-`mcd_nsinfo_as_document_sequence` returns a document sequence. Useful for constructing an OP_MSG Section with payloadType=1.
 
 **Native result:** `const mongoc_buffer_t *`.
 
@@ -12250,6 +12355,8 @@ Source: [mcd-nsinfo.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_293aca10b712cad6"></a>
 ## `mcd_nsinfo_find`
 
+`mcd_nsinfo_find` returns the non-negative index if found. Returns -1 if not found.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12262,8 +12369,6 @@ Source: [mcd-nsinfo.h:31](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 int32_t mcd_nsinfo_find ( const mcd_nsinfo_t * self , const char * ns )
 ```
-
-`mcd_nsinfo_find` returns the non-negative index if found. Returns -1 if not found.
 
 **Native result:** `int32_t`.
 
@@ -12283,6 +12388,8 @@ Source: [mcd-nsinfo.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_95514dafe1643416"></a>
 ## `mcd_nsinfo_get_bson_size`
 
+`mcd_nsinfo_get_bson_size` returns the size of the BSON document { "ns": "<ns>" } Useful for checking whether a namespace can be added without exceeding a size limit.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12294,8 +12401,6 @@ Source: [mcd-nsinfo.h:39](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 uint32_t mcd_nsinfo_get_bson_size ( const char * ns )
 ```
-
-`mcd_nsinfo_get_bson_size` returns the size of the BSON document { "ns": "<ns>" } Useful for checking whether a namespace can be added without exceeding a size limit.
 
 **Native result:** `uint32_t`.
 
@@ -12343,6 +12448,8 @@ Source: [mcd-nsinfo.h:28](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 <a id="method-capi_9d335bcc48452874"></a>
 ## `mcd_rpc_header_get_message_length`
 
+Get the msgHeader.messageLength field.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12354,8 +12461,6 @@ Source: [mcd-nsinfo.h:28](https://github.com/mongodb/mongo-c-driver/blob/78e3c95
 ```c
 int32_t mcd_rpc_header_get_message_length ( const mcd_rpc_message * rpc )
 ```
-
-Get the msgHeader.messageLength field.
 
 **Native result:** `int32_t`.
 
@@ -12387,6 +12492,8 @@ Source: [mcd-rpc.h:144](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_8c28ffc060025f44"></a>
 ## `mcd_rpc_header_get_op_code`
 
+Get the msgHeader.opCode field.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12399,10 +12506,6 @@ Source: [mcd-rpc.h:144](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_header_get_op_code ( const mcd_rpc_message * rpc )
 ```
 
-Get the msgHeader.opCode field.
-
-This function may be called even if the RPC message is in an iovecs state.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_header_get_op_code`](../db.lm2#L10294):**
@@ -12410,6 +12513,13 @@ This function may be called even if the RPC message is in an iovecs state.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_get_op_code(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+This function may be called even if the RPC message is in an iovecs state.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1675)
 
@@ -12420,6 +12530,8 @@ Source: [mcd-rpc.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_b6925fe5e7056540"></a>
 ## `mcd_rpc_header_get_request_id`
+
+Get the msgHeader.requestId field.
 
 ### Arguments
 
@@ -12432,8 +12544,6 @@ Source: [mcd-rpc.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 int32_t mcd_rpc_header_get_request_id ( const mcd_rpc_message * rpc )
 ```
-
-Get the msgHeader.requestId field.
 
 **Native result:** `int32_t`.
 
@@ -12453,6 +12563,8 @@ Source: [mcd-rpc.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_b2dbcd58b7798553"></a>
 ## `mcd_rpc_header_get_response_to`
 
+Get the msgHeader.responseTo field.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12464,8 +12576,6 @@ Source: [mcd-rpc.h:148](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 int32_t mcd_rpc_header_get_response_to ( const mcd_rpc_message * rpc )
 ```
-
-Get the msgHeader.responseTo field.
 
 **Native result:** `int32_t`.
 
@@ -12485,6 +12595,8 @@ Source: [mcd-rpc.h:152](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_74085047935bf3f0"></a>
 ## `mcd_rpc_header_set_message_length`
 
+Set the msgHeader.messageLength field.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12498,10 +12610,6 @@ Source: [mcd-rpc.h:152](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_header_set_message_length ( mcd_rpc_message * rpc , int32_t message_length )
 ```
 
-Set the msgHeader.messageLength field.
-
-Returns the length of the field as part of msgHeader.messageLength.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_header_set_message_length`](../db.lm2#L3271):**
@@ -12509,6 +12617,13 @@ Returns the length of the field as part of msgHeader.messageLength.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_set_message_length(input_rpc input_message_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns the length of the field as part of msgHeader.messageLength.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1683)
 
@@ -12519,6 +12634,8 @@ Source: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_953e059d7c6e6d15"></a>
 ## `mcd_rpc_header_set_op_code`
+
+Set the msgHeader.opCode field.
 
 ### Arguments
 
@@ -12533,12 +12650,6 @@ Source: [mcd-rpc.h:162](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_header_set_op_code ( mcd_rpc_message * rpc , int32_t op_code )
 ```
 
-Set the msgHeader.opCode field.
-
-Note: the msgHeader.opCode field may be set more than once.
-
-Returns the length of the field as part of msgHeader.messageLength.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_header_set_op_code`](../db.lm2#L3326):**
@@ -12546,6 +12657,15 @@ Returns the length of the field as part of msgHeader.messageLength.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_set_op_code(input_rpc input_op_code)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: the msgHeader.opCode field may be set more than once.
+
+Returns the length of the field as part of msgHeader.messageLength.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1707)
 
@@ -12556,6 +12676,8 @@ Source: [mcd-rpc.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_3153448baa82d22a"></a>
 ## `mcd_rpc_header_set_request_id`
+
+Set the msgHeader.requestId field.
 
 ### Arguments
 
@@ -12570,10 +12692,6 @@ Source: [mcd-rpc.h:180](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_header_set_request_id ( mcd_rpc_message * rpc , int32_t request_id )
 ```
 
-Set the msgHeader.requestId field.
-
-Returns the length of the field as part of msgHeader.messageLength.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_header_set_request_id`](../db.lm2#L3350):**
@@ -12581,6 +12699,13 @@ Returns the length of the field as part of msgHeader.messageLength.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_set_request_id(input_rpc input_request_id)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns the length of the field as part of msgHeader.messageLength.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1691)
 
@@ -12591,6 +12716,8 @@ Source: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_c9efb365e613ea63"></a>
 ## `mcd_rpc_header_set_response_to`
+
+Set the msgHeader.responseTo field.
 
 ### Arguments
 
@@ -12605,10 +12732,6 @@ Source: [mcd-rpc.h:168](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_header_set_response_to ( mcd_rpc_message * rpc , int32_t response_to )
 ```
 
-Set the msgHeader.responseTo field.
-
-Returns the length of the field as part of msgHeader.messageLength.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_header_set_response_to`](../db.lm2#L3374):**
@@ -12616,6 +12739,13 @@ Returns the length of the field as part of msgHeader.messageLength.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_header_set_response_to(input_rpc input_response_to)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns the length of the field as part of msgHeader.messageLength.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1699)
 
@@ -12627,6 +12757,8 @@ Source: [mcd-rpc.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_df1f6deaee02a757"></a>
 ## `mcd_rpc_message_destroy`
 
+Destroy the given RPC message object.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12636,8 +12768,6 @@ Source: [mcd-rpc.h:174](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 void mcd_rpc_message_destroy ( mcd_rpc_message * rpc )
 ```
-
-Destroy the given RPC message object.
 
 **Native result:** `void`.
 
@@ -12657,6 +12787,8 @@ Source: [mcd-rpc.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_8862386962221155"></a>
 ## `mcd_rpc_message_from_data`
 
+Convert the given array of bytes into an RPC message object. The RPC message object must be freed by `mcd_rpc_message_destroy`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12671,7 +12803,16 @@ Source: [mcd-rpc.h:131](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 mcd_rpc_message * mcd_rpc_message_from_data ( const void * data , size_t length , const void * * data_end )
 ```
 
-Convert the given array of bytes into an RPC message object. The RPC message object must be freed by `mcd_rpc_message_destroy`.
+**Native result:** `mcd_rpc_message *`.
+
+**Call shape [`mcd_rpc_message_from_data`](../db.lm2#L2161):**
+
+```lm2
+db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 valid input data. Useful for diagnosing failures.
 
@@ -12680,13 +12821,7 @@ little endian to native endian.
 
 Returns the new RPC message object on success. Returns `NULL` on failure.
 
-**Native result:** `mcd_rpc_message *`.
-
-**Call shape [`mcd_rpc_message_from_data`](../db.lm2#L2161):**
-
-```lm2
-db\document\mongo_c_driver\mcd_rpc_message_from_data(input_data input_length input_data_end)
-```
+</details>
 
 **C implementation:** [mcd-rpc.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-808)
 
@@ -12697,6 +12832,8 @@ Source: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959ca
 
 <a id="method-capi_5de83f5890a6eb80"></a>
 ## `mcd_rpc_message_from_data_in_place`
+
+The in-place version of `mcd_rpc_message_from_data`.
 
 ### Arguments
 
@@ -12713,10 +12850,6 @@ Source: [mcd-rpc.h:84](https://github.com/mongodb/mongo-c-driver/blob/78e3c959ca
 bool mcd_rpc_message_from_data_in_place ( mcd_rpc_message * rpc , const void * data , size_t length , const void * * data_end )
 ```
 
-The in-place version of `mcd_rpc_message_from_data`.
-
-Returns `true` on success. Returns `false` on failure.
-
 **Native result:** `bool`.
 
 **Call shape [`mcd_rpc_message_from_data_in_place`](../db.lm2#L3225):**
@@ -12724,6 +12857,13 @@ Returns `true` on success. Returns `false` on failure.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_message_from_data_in_place(input_rpc input_data input_length input_data_end)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns `true` on success. Returns `false` on failure.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-831)
 
@@ -12735,6 +12875,8 @@ Source: [mcd-rpc.h:98](https://github.com/mongodb/mongo-c-driver/blob/78e3c959ca
 <a id="method-capi_d6524081d4ae553a"></a>
 ## `mcd_rpc_message_new`
 
+Return an RPC message object in an initialized state whose fields will be set manually. The return value must be freed by `mcd_rpc_message_destroy`.
+
 ### Arguments
 
 No arguments.
@@ -12744,8 +12886,6 @@ No arguments.
 ```c
 mcd_rpc_message * mcd_rpc_message_new ( void )
 ```
-
-Return an RPC message object in an initialized state whose fields will be set manually. The return value must be freed by `mcd_rpc_message_destroy`.
 
 **Native result:** `mcd_rpc_message *`.
 
@@ -12765,6 +12905,8 @@ Source: [mcd-rpc.h:126](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_1a5dc86266cdb730"></a>
 ## `mcd_rpc_message_reset`
 
+Restore the given RPC message object to an initialized state.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12774,8 +12916,6 @@ Source: [mcd-rpc.h:126](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 void mcd_rpc_message_reset ( mcd_rpc_message * rpc )
 ```
-
-Restore the given RPC message object to an initialized state.
 
 **Native result:** `void`.
 
@@ -12795,6 +12935,8 @@ Source: [mcd-rpc.h:135](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_2ba7b666dc1612ed"></a>
 ## `mcd_rpc_message_set_length`
 
+Set the message length for the given RPC message object. Expected to be used in conjunction with the return values of setters.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12805,8 +12947,6 @@ Source: [mcd-rpc.h:135](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 void mcd_rpc_message_set_length ( mcd_rpc_message * rpc , int32_t value )
 ```
-
-Set the message length for the given RPC message object. Expected to be used in conjunction with the return values of setters.
 
 **Native result:** `void`.
 
@@ -12826,6 +12966,8 @@ Source: [mcd-rpc.h:139](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_1a49cfd854724cad"></a>
 ## `mcd_rpc_message_to_iovecs`
 
+Convert the given RPC message object into an array of iovec structures, putting the RPC message object in an iovecs state. The return value must be freed by `bson_free`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -12839,7 +12981,16 @@ Source: [mcd-rpc.h:139](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 void * mcd_rpc_message_to_iovecs ( mcd_rpc_message * rpc , size_t * count )
 ```
 
-Convert the given RPC message object into an array of iovec structures, putting the RPC message object in an iovecs state. The return value must be freed by `bson_free`.
+**Native result:** `void *`.
+
+**Call shape [`mcd_rpc_message_to_iovecs`](../db.lm2#L3444):**
+
+```lm2
+db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Unless otherwise specified, it is undefined behavior to access any RPC
 message field when the object is in an iovecs state. Use
@@ -12854,13 +13005,7 @@ the array.
 
 Returns the array of iovec structures on success. Returns `NULL` on failure.
 
-**Native result:** `void *`.
-
-**Call shape [`mcd_rpc_message_to_iovecs`](../db.lm2#L3444):**
-
-```lm2
-db\document\mongo_c_driver\mcd_rpc_message_to_iovecs(input_rpc input_count)
-```
+</details>
 
 **C implementation:** [mcd-rpc.c:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1449)
 
@@ -12871,6 +13016,8 @@ Source: [mcd-rpc.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_8567c6972d2e0ad0"></a>
 ## `mcd_rpc_op_compressed_get_compressed_message`
+
+Get the OP_COMPRESSED compressedMessage field.
 
 ### Arguments
 
@@ -12884,10 +13031,6 @@ Source: [mcd-rpc.h:106](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_compressed_get_compressed_message ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_COMPRESSED compressedMessage field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_compressed_get_compressed_message`](../db.lm2#L10236):**
@@ -12895,6 +13038,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1744)
 
@@ -12905,6 +13055,8 @@ Source: [mcd-rpc.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_a5025e5a724541a5"></a>
 ## `mcd_rpc_op_compressed_get_compressed_message_length`
+
+Get the length of the OP_COMPRESSED compressedMessage field.
 
 ### Arguments
 
@@ -12918,10 +13070,6 @@ Source: [mcd-rpc.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 size_t mcd_rpc_op_compressed_get_compressed_message_length ( const mcd_rpc_message * rpc )
 ```
 
-Get the length of the OP_COMPRESSED compressedMessage field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
-
 **Native result:** `size_t`.
 
 **Call shape [`mcd_rpc_op_compressed_get_compressed_message_length`](../db.lm2#L10410):**
@@ -12929,6 +13077,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressed_message_length(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1752)
 
@@ -12939,6 +13094,8 @@ Source: [mcd-rpc.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_6e2127204b6c1eb4"></a>
 ## `mcd_rpc_op_compressed_get_compressor_id`
+
+Get the OP_COMPRESSED compressorId field.
 
 ### Arguments
 
@@ -12952,10 +13109,6 @@ Source: [mcd-rpc.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 uint8_t mcd_rpc_op_compressed_get_compressor_id ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_COMPRESSED compressorId field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
-
 **Native result:** `uint8_t`.
 
 **Call shape [`mcd_rpc_op_compressed_get_compressor_id`](../db.lm2#L10448):**
@@ -12963,6 +13116,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_compressor_id(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1736)
 
@@ -12973,6 +13133,8 @@ Source: [mcd-rpc.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_eb0c3aa4bf82b688"></a>
 ## `mcd_rpc_op_compressed_get_original_opcode`
+
+Get the OP_COMPRESSED originalOpcode field.
 
 ### Arguments
 
@@ -12986,12 +13148,6 @@ Source: [mcd-rpc.h:203](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_compressed_get_original_opcode ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_COMPRESSED originalOpcode field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
-
-This function may be called even if the RPC message is in an iovecs state.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_compressed_get_original_opcode`](../db.lm2#L10312):**
@@ -12999,6 +13155,15 @@ This function may be called even if the RPC message is in an iovecs state.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_original_opcode(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+This function may be called even if the RPC message is in an iovecs state.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1719)
 
@@ -13009,6 +13174,8 @@ Source: [mcd-rpc.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_7bc1c0f8d9d9ec77"></a>
 ## `mcd_rpc_op_compressed_get_uncompressed_size`
+
+Get the OP_COMPRESSED uncompressedSize field.
 
 ### Arguments
 
@@ -13022,10 +13189,6 @@ Source: [mcd-rpc.h:189](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_compressed_get_uncompressed_size ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_COMPRESSED uncompressedSize field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_compressed_get_uncompressed_size`](../db.lm2#L10318):**
@@ -13033,6 +13196,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_get_uncompressed_size(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1728)
 
@@ -13043,6 +13213,8 @@ Source: [mcd-rpc.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_6307eddbd24914f0"></a>
 ## `mcd_rpc_op_compressed_set_compressed_message`
+
+Set the OP_COMPRESSED compressedMessage field.
 
 ### Arguments
 
@@ -13058,10 +13230,6 @@ Source: [mcd-rpc.h:197](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_compressed_set_compressed_message ( mcd_rpc_message * rpc , const void * compressed_message , size_t compressed_message_length )
 ```
 
-Set the OP_COMPRESSED compressedMessage field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_compressed_set_compressed_message`](../db.lm2#L3186):**
@@ -13069,6 +13237,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressed_message(input_rpc input_compressed_message input_compressed_message_length)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1787)
 
@@ -13079,6 +13254,8 @@ Source: [mcd-rpc.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_ac7c282ae40d5bc1"></a>
 ## `mcd_rpc_op_compressed_set_compressor_id`
+
+Set the OP_COMPRESSED compressorId field.
 
 ### Arguments
 
@@ -13093,10 +13270,6 @@ Source: [mcd-rpc.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_compressed_set_compressor_id ( mcd_rpc_message * rpc , uint8_t compressor_id )
 ```
 
-Set the OP_COMPRESSED compressorId field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_compressed_set_compressor_id`](../db.lm2#L3571):**
@@ -13104,6 +13277,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_set_compressor_id(input_rpc input_compressor_id)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1778)
 
@@ -13114,6 +13294,8 @@ Source: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_a6c800eefc3d8486"></a>
 ## `mcd_rpc_op_compressed_set_original_opcode`
+
+Set the OP_COMPRESSED originalOpcode field.
 
 ### Arguments
 
@@ -13128,10 +13310,6 @@ Source: [mcd-rpc.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_compressed_set_original_opcode ( mcd_rpc_message * rpc , int32_t original_opcode )
 ```
 
-Set the OP_COMPRESSED originalOpcode field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_compressed_set_original_opcode`](../db.lm2#L3338):**
@@ -13139,6 +13317,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_set_original_opcode(input_rpc input_original_opcode)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1760)
 
@@ -13149,6 +13334,8 @@ Source: [mcd-rpc.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_8c8bc8debbf707be"></a>
 ## `mcd_rpc_op_compressed_set_uncompressed_size`
+
+Set the OP_COMPRESSED uncompressedSize field.
 
 ### Arguments
 
@@ -13163,10 +13350,6 @@ Source: [mcd-rpc.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_compressed_set_uncompressed_size ( mcd_rpc_message * rpc , int32_t uncompressed_size )
 ```
 
-Set the OP_COMPRESSED uncompressedSize field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_compressed_set_uncompressed_size`](../db.lm2#L3398):**
@@ -13174,6 +13357,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_compressed_set_uncompressed_size(input_rpc input_uncompressed_size)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_COMPRESSED.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1769)
 
@@ -13184,6 +13374,8 @@ Source: [mcd-rpc.h:227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_fdd9c3fe25bfad07"></a>
 ## `mcd_rpc_op_delete_get_flags`
+
+Get the OP_DELETE flags field.
 
 ### Arguments
 
@@ -13197,10 +13389,6 @@ Source: [mcd-rpc.h:227](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_delete_get_flags ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_DELETE flags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_delete_get_flags`](../db.lm2#L10324):**
@@ -13208,6 +13396,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_get_flags(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2420)
 
@@ -13218,6 +13413,8 @@ Source: [mcd-rpc.h:685](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_dfd563d066c3b7c6"></a>
 ## `mcd_rpc_op_delete_get_full_collection_name`
+
+Get the OP_DELETE fullCollectionName field.
 
 ### Arguments
 
@@ -13231,10 +13428,6 @@ Source: [mcd-rpc.h:685](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const char * mcd_rpc_op_delete_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_DELETE fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
-
 **Native result:** `const char *`.
 
 **Call shape [`mcd_rpc_op_delete_get_full_collection_name`](../db.lm2#L10182):**
@@ -13242,6 +13435,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2412)
 
@@ -13252,6 +13452,8 @@ Source: [mcd-rpc.h:679](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_f5e6727df1217596"></a>
 ## `mcd_rpc_op_delete_get_selector`
+
+Get the OP_DELETE selector field.
 
 ### Arguments
 
@@ -13265,10 +13467,6 @@ Source: [mcd-rpc.h:679](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_delete_get_selector ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_DELETE selector field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_delete_get_selector`](../db.lm2#L10242):**
@@ -13276,6 +13474,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_get_selector(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2428)
 
@@ -13286,6 +13491,8 @@ Source: [mcd-rpc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_eeabcaad3fada0e8"></a>
 ## `mcd_rpc_op_delete_set_flags`
+
+Set the OP_DELETE flags field.
 
 ### Arguments
 
@@ -13300,10 +13507,6 @@ Source: [mcd-rpc.h:691](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_delete_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 ```
 
-Set the OP_DELETE flags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_delete_set_flags`](../db.lm2#L3238):**
@@ -13311,6 +13514,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_set_flags(input_rpc input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2451)
 
@@ -13321,6 +13531,8 @@ Source: [mcd-rpc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_c462d916907393e3"></a>
 ## `mcd_rpc_op_delete_set_full_collection_name`
+
+Set the OP_DELETE fullCollectionName field.
 
 ### Arguments
 
@@ -13335,10 +13547,6 @@ Source: [mcd-rpc.h:703](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_delete_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Set the OP_DELETE fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_delete_set_full_collection_name`](../db.lm2#L3072):**
@@ -13346,6 +13554,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2436)
 
@@ -13356,6 +13571,8 @@ Source: [mcd-rpc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_e8af4fafe6b3ea9d"></a>
 ## `mcd_rpc_op_delete_set_selector`
+
+Set the OP_DELETE selector field.
 
 ### Arguments
 
@@ -13370,10 +13587,6 @@ Source: [mcd-rpc.h:697](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_delete_set_selector ( mcd_rpc_message * rpc , const void * selector )
 ```
 
-Set the OP_DELETE selector field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_delete_set_selector`](../db.lm2#L3152):**
@@ -13381,6 +13594,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_delete_set_selector(input_rpc input_selector)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_DELETE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2460)
 
@@ -13391,6 +13611,8 @@ Source: [mcd-rpc.h:709](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_9cbd518207d35b47"></a>
 ## `mcd_rpc_op_get_more_get_cursor_id`
+
+Get the OP_GET_MORE cursorID field.
 
 ### Arguments
 
@@ -13404,10 +13626,6 @@ Source: [mcd-rpc.h:709](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int64_t mcd_rpc_op_get_more_get_cursor_id ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_GET_MORE cursorID field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
-
 **Native result:** `int64_t`.
 
 **Call shape [`mcd_rpc_op_get_more_get_cursor_id`](../db.lm2#L10394):**
@@ -13415,6 +13633,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_get_cursor_id(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2370)
 
@@ -13425,6 +13650,8 @@ Source: [mcd-rpc.h:654](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_e8c4ad0149297feb"></a>
 ## `mcd_rpc_op_get_more_get_full_collection_name`
+
+Get the OP_GET_MORE fullCollectionName field.
 
 ### Arguments
 
@@ -13438,10 +13665,6 @@ Source: [mcd-rpc.h:654](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const char * mcd_rpc_op_get_more_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_GET_MORE fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
-
 **Native result:** `const char *`.
 
 **Call shape [`mcd_rpc_op_get_more_get_full_collection_name`](../db.lm2#L10188):**
@@ -13449,6 +13672,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2354)
 
@@ -13459,6 +13689,8 @@ Source: [mcd-rpc.h:642](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_d0c6b98f3bd60a10"></a>
 ## `mcd_rpc_op_get_more_get_number_to_return`
+
+Get the OP_GET_MORE numberToReturn field.
 
 ### Arguments
 
@@ -13472,10 +13704,6 @@ Source: [mcd-rpc.h:642](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_get_more_get_number_to_return ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_GET_MORE numberToReturn field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_get_more_get_number_to_return`](../db.lm2#L10330):**
@@ -13483,6 +13711,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_get_number_to_return(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2362)
 
@@ -13493,6 +13728,8 @@ Source: [mcd-rpc.h:648](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_a321ea5b5b5d640c"></a>
 ## `mcd_rpc_op_get_more_set_cursor_id`
+
+Set the OP_GET_MORE cursorID field.
 
 ### Arguments
 
@@ -13507,10 +13744,6 @@ Source: [mcd-rpc.h:648](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_get_more_set_cursor_id ( mcd_rpc_message * rpc , int64_t cursor_id )
 ```
 
-Set the OP_GET_MORE cursorID field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_get_more_set_cursor_id`](../db.lm2#L3423):**
@@ -13518,6 +13751,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_set_cursor_id(input_rpc input_cursor_id)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2402)
 
@@ -13528,6 +13768,8 @@ Source: [mcd-rpc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_3879d3a0054a6f06"></a>
 ## `mcd_rpc_op_get_more_set_full_collection_name`
+
+Set the OP_GET_MORE fullCollectionName field.
 
 ### Arguments
 
@@ -13542,10 +13784,6 @@ Source: [mcd-rpc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_get_more_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Set the OP_GET_MORE fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_get_more_set_full_collection_name`](../db.lm2#L3079):**
@@ -13553,6 +13791,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2378)
 
@@ -13563,6 +13808,8 @@ Source: [mcd-rpc.h:660](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_193c275ade91b400"></a>
 ## `mcd_rpc_op_get_more_set_number_to_return`
+
+Set the OP_GET_MORE numberToReturn field.
 
 ### Arguments
 
@@ -13577,10 +13824,6 @@ Source: [mcd-rpc.h:660](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_get_more_set_number_to_return ( mcd_rpc_message * rpc , int32_t number_to_return )
 ```
 
-Set the OP_GET_MORE numberToReturn field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_get_more_set_number_to_return`](../db.lm2#L3295):**
@@ -13588,6 +13831,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_get_more_set_number_to_return(input_rpc input_number_to_return)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_GET_MORE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2393)
 
@@ -13598,6 +13848,8 @@ Source: [mcd-rpc.h:666](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_fc28d2abc1e4609c"></a>
 ## `mcd_rpc_op_insert_get_documents`
+
+Get a pointer to the beginning of the OP_INSERT documents array.
 
 ### Arguments
 
@@ -13611,10 +13863,6 @@ Source: [mcd-rpc.h:666](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_insert_get_documents ( const mcd_rpc_message * rpc )
 ```
 
-Get a pointer to the beginning of the OP_INSERT documents array.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_insert_get_documents`](../db.lm2#L10248):**
@@ -13622,6 +13870,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2191)
 
@@ -13632,6 +13887,8 @@ Source: [mcd-rpc.h:530](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_8d6a4ef4c18438a1"></a>
 ## `mcd_rpc_op_insert_get_documents_len`
+
+Get the length of the OP_INSERT documents array.
 
 ### Arguments
 
@@ -13645,12 +13902,6 @@ Source: [mcd-rpc.h:530](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 size_t mcd_rpc_op_insert_get_documents_len ( const mcd_rpc_message * rpc )
 ```
 
-Get the length of the OP_INSERT documents array.
-
-Note: the length is the number of bytes, NOT the number of documents.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
-
 **Native result:** `size_t`.
 
 **Call shape [`mcd_rpc_op_insert_get_documents_len`](../db.lm2#L10416):**
@@ -13658,6 +13909,15 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_get_documents_len(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: the length is the number of bytes, NOT the number of documents.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2199)
 
@@ -13668,6 +13928,8 @@ Source: [mcd-rpc.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_f02b955386543a87"></a>
 ## `mcd_rpc_op_insert_get_flags`
+
+Get the OP_INSERT flags field.
 
 ### Arguments
 
@@ -13681,10 +13943,6 @@ Source: [mcd-rpc.h:536](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_insert_get_flags ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_INSERT flags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_insert_get_flags`](../db.lm2#L10336):**
@@ -13692,6 +13950,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_get_flags(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2175)
 
@@ -13702,6 +13967,8 @@ Source: [mcd-rpc.h:518](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_5c77408985b61824"></a>
 ## `mcd_rpc_op_insert_get_full_collection_name`
+
+Get the OP_INSERT fullCollectionName field.
 
 ### Arguments
 
@@ -13715,10 +13982,6 @@ Source: [mcd-rpc.h:518](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const char * mcd_rpc_op_insert_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_INSERT fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
-
 **Native result:** `const char *`.
 
 **Call shape [`mcd_rpc_op_insert_get_full_collection_name`](../db.lm2#L10194):**
@@ -13726,6 +13989,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2183)
 
@@ -13736,6 +14006,8 @@ Source: [mcd-rpc.h:524](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_bd90bdfdf1f4763f"></a>
 ## `mcd_rpc_op_insert_set_documents`
+
+Set the OP_INSERT documents array.
 
 ### Arguments
 
@@ -13751,12 +14023,6 @@ Source: [mcd-rpc.h:524](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_insert_set_documents ( mcd_rpc_message * rpc , const void * documents , size_t documents_len )
 ```
 
-Set the OP_INSERT documents array.
-
-`documents_len` MUST equal the length in bytes of the documents array.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_insert_set_documents`](../db.lm2#L3200):**
@@ -13764,6 +14030,15 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_set_documents(input_rpc input_documents input_documents_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+`documents_len` MUST equal the length in bytes of the documents array.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2231)
 
@@ -13774,6 +14049,8 @@ Source: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_c69c64131b6fbd4f"></a>
 ## `mcd_rpc_op_insert_set_flags`
+
+Set the OP_INSERT flags field.
 
 ### Arguments
 
@@ -13788,10 +14065,6 @@ Source: [mcd-rpc.h:556](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_insert_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 ```
 
-Set the OP_INSERT flags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_insert_set_flags`](../db.lm2#L3245):**
@@ -13799,6 +14072,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_set_flags(input_rpc input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2207)
 
@@ -13809,6 +14089,8 @@ Source: [mcd-rpc.h:544](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_ef7d20b524abdcf4"></a>
 ## `mcd_rpc_op_insert_set_full_collection_name`
+
+Set the OP_INSERT fullCollectionName field.
 
 ### Arguments
 
@@ -13823,10 +14105,6 @@ Source: [mcd-rpc.h:544](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_insert_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Set the OP_INSERT fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_insert_set_full_collection_name`](../db.lm2#L3086):**
@@ -13834,6 +14112,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_insert_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_INSERT.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2216)
 
@@ -13844,6 +14129,8 @@ Source: [mcd-rpc.h:550](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_a375380e90aa0669"></a>
 ## `mcd_rpc_op_kill_cursors_get_cursor_ids`
+
+Get the OP_KILL_CURSORS cursorIDs field.
 
 ### Arguments
 
@@ -13857,12 +14144,6 @@ Source: [mcd-rpc.h:550](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const int64_t * mcd_rpc_op_kill_cursors_get_cursor_ids ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_KILL_CURSORS cursorIDs field.
-
-Returns `NULL` if the OP_KILL_CURSORS numberOfCursorIDs field equals 0.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
-
 **Native result:** `const int64_t *`.
 
 **Call shape [`mcd_rpc_op_kill_cursors_get_cursor_ids`](../db.lm2#L10216):**
@@ -13870,6 +14151,15 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_get_cursor_ids(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns `NULL` if the OP_KILL_CURSORS numberOfCursorIDs field equals 0.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2478)
 
@@ -13880,6 +14170,8 @@ Source: [mcd-rpc.h:722](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_bdcaaefc777d41ad"></a>
 ## `mcd_rpc_op_kill_cursors_get_number_of_cursor_ids`
+
+Get the OP_KILL_CURSORS numberOfCursorIDs field.
 
 ### Arguments
 
@@ -13892,10 +14184,6 @@ Source: [mcd-rpc.h:722](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 int32_t mcd_rpc_op_kill_cursors_get_number_of_cursor_ids ( const mcd_rpc_message * rpc )
 ```
-
-Get the OP_KILL_CURSORS numberOfCursorIDs field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
 
 **Native result:** `int32_t`.
 
@@ -13917,6 +14205,13 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
+
+</details>
+
 **C implementation:** [mcd-rpc.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2470)
 
 Source: [mcd-rpc.h:716](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L716) · [mcd-rpc.h:720](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L720)
@@ -13926,6 +14221,8 @@ Source: [mcd-rpc.h:716](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_e42d83d5e2d2a29f"></a>
 ## `mcd_rpc_op_kill_cursors_set_cursor_ids`
+
+Set the OP_KILL_CURSORS cursorIDs field.
 
 ### Arguments
 
@@ -13941,10 +14238,6 @@ Source: [mcd-rpc.h:716](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_kill_cursors_set_cursor_ids ( mcd_rpc_message * rpc , const int64_t * cursor_ids , int32_t number_of_cursor_ids )
 ```
 
-Set the OP_KILL_CURSORS cursorIDs field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_kill_cursors_set_cursor_ids`](../db.lm2#L3115):**
@@ -13952,6 +14245,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_kill_cursors_set_cursor_ids(input_rpc input_cursor_ids input_number_of_cursor_ids)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_KILL_CURSORS.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2486)
 
@@ -13962,6 +14262,8 @@ Source: [mcd-rpc.h:730](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_7356ce29d073f9cf"></a>
 ## `mcd_rpc_op_msg_get_checksum`
+
+Get the OP_MSG checksum field.
 
 ### Arguments
 
@@ -13975,12 +14277,6 @@ Source: [mcd-rpc.h:730](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const uint32_t * mcd_rpc_op_msg_get_checksum ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_MSG checksum field.
-
-Returns `NULL` if the field is not set.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-
 **Native result:** `const uint32_t *`.
 
 **Call shape [`mcd_rpc_op_msg_get_checksum`](../db.lm2#L10226):**
@@ -13988,6 +14284,15 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_get_checksum(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns `NULL` if the field is not set.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1972)
 
@@ -13998,6 +14303,8 @@ Source: [mcd-rpc.h:369](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_46aafd756982ddba"></a>
 ## `mcd_rpc_op_msg_get_flag_bits`
+
+Get the OP_MSG flagBits field.
 
 ### Arguments
 
@@ -14011,10 +14318,6 @@ Source: [mcd-rpc.h:369](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 uint32_t mcd_rpc_op_msg_get_flag_bits ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_MSG flagBits field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-
 **Native result:** `uint32_t`.
 
 **Call shape [`mcd_rpc_op_msg_get_flag_bits`](../db.lm2#L10438):**
@@ -14022,6 +14325,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_get_flag_bits(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1956)
 
@@ -14032,6 +14342,8 @@ Source: [mcd-rpc.h:357](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_45ffb66debdd6411"></a>
 ## `mcd_rpc_op_msg_get_sections_count`
+
+Get the number of sections in the OP_MSG sections array.
 
 ### Arguments
 
@@ -14044,10 +14356,6 @@ Source: [mcd-rpc.h:357](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 size_t mcd_rpc_op_msg_get_sections_count ( const mcd_rpc_message * rpc )
 ```
-
-Get the number of sections in the OP_MSG sections array.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
 
 **Native result:** `size_t`.
 
@@ -14069,6 +14377,13 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+</details>
+
 **C implementation:** [mcd-rpc.c:1964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1964)
 
 Source: [mcd-rpc.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L363) · [mcd-rpc.h:367](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L367)
@@ -14078,6 +14393,8 @@ Source: [mcd-rpc.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_ab9df2accc42a0e3"></a>
 ## `mcd_rpc_op_msg_section_get_body`
+
+Get a pointer to the beginning of the single BSON object of the OP_MSG body section at the given index.
 
 ### Arguments
 
@@ -14092,12 +14409,6 @@ Source: [mcd-rpc.h:363](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_msg_section_get_body ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Get a pointer to the beginning of the single BSON object of the OP_MSG body section at the given index.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-The given index MUST be a valid index into the OP_MSG sections array.
-The section kind at the given index MUST equal 0.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_msg_section_get_body`](../db.lm2#L2322):**
@@ -14105,6 +14416,15 @@ The section kind at the given index MUST equal 0.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_body(input_rpc input_index)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+The given index MUST be a valid index into the OP_MSG sections array.
+The section kind at the given index MUST equal 0.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1845)
 
@@ -14115,6 +14435,8 @@ Source: [mcd-rpc.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_0c245fe2bbc40d05"></a>
 ## `mcd_rpc_op_msg_section_get_document_sequence`
+
+Get a pointer to the beginning of the document sequence of the OP_MSG document sequence section at the given index.
 
 ### Arguments
 
@@ -14129,12 +14451,6 @@ Source: [mcd-rpc.h:274](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_msg_section_get_document_sequence ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Get a pointer to the beginning of the document sequence of the OP_MSG document sequence section at the given index.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-The given index MUST be a valid index into the OP_MSG sections array.
-The section kind at the given index MUST equal 1.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_msg_section_get_document_sequence`](../db.lm2#L2330):**
@@ -14142,6 +14458,15 @@ The section kind at the given index MUST equal 1.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence(input_rpc input_index)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+The given index MUST be a valid index into the OP_MSG sections array.
+The section kind at the given index MUST equal 1.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1857)
 
@@ -14152,6 +14477,8 @@ Source: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_f6ad89c881658dad"></a>
 ## `mcd_rpc_op_msg_section_get_document_sequence_length`
+
+Get the length of the document sequence of the OP_MSG document sequence section at the given index.
 
 ### Arguments
 
@@ -14166,14 +14493,6 @@ Source: [mcd-rpc.h:283](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 size_t mcd_rpc_op_msg_section_get_document_sequence_length ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Get the length of the document sequence of the OP_MSG document sequence section at the given index.
-
-Note: the length is the number of bytes, NOT the number of documents.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-The given index MUST be a valid index into the OP_MSG sections array.
-The section kind at the given index MUST equal 1.
-
 **Native result:** `size_t`.
 
 **Call shape [`mcd_rpc_op_msg_section_get_document_sequence_length`](../db.lm2#L2354):**
@@ -14181,6 +14500,17 @@ The section kind at the given index MUST equal 1.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_document_sequence_length(input_rpc input_index)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: the length is the number of bytes, NOT the number of documents.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+The given index MUST be a valid index into the OP_MSG sections array.
+The section kind at the given index MUST equal 1.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1869)
 
@@ -14191,6 +14521,8 @@ Source: [mcd-rpc.h:292](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_9e7025ec7e151e73"></a>
 ## `mcd_rpc_op_msg_section_get_identifier`
+
+Get the document sequence identifier of the OP_MSG document sequence section at the given index.
 
 ### Arguments
 
@@ -14205,12 +14537,6 @@ Source: [mcd-rpc.h:292](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const char * mcd_rpc_op_msg_section_get_identifier ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Get the document sequence identifier of the OP_MSG document sequence section at the given index.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-The given index MUST be a valid index into the OP_MSG sections array.
-The section kind at the given index MUST equal 1.
-
 **Native result:** `const char *`.
 
 **Call shape [`mcd_rpc_op_msg_section_get_identifier`](../db.lm2#L2310):**
@@ -14218,6 +14544,15 @@ The section kind at the given index MUST equal 1.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_identifier(input_rpc input_index)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+The given index MUST be a valid index into the OP_MSG sections array.
+The section kind at the given index MUST equal 1.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1833)
 
@@ -14228,6 +14563,8 @@ Source: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_df246187cc8a0e9f"></a>
 ## `mcd_rpc_op_msg_section_get_kind`
+
+Get the kind byte for the OP_MSG section at the given index.
 
 ### Arguments
 
@@ -14242,11 +14579,6 @@ Source: [mcd-rpc.h:265](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 uint8_t mcd_rpc_op_msg_section_get_kind ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Get the kind byte for the OP_MSG section at the given index.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-The given index MUST be a valid index into the OP_MSG sections array.
-
 **Native result:** `uint8_t`.
 
 **Call shape [`mcd_rpc_op_msg_section_get_kind`](../db.lm2#L2366):**
@@ -14254,6 +14586,14 @@ The given index MUST be a valid index into the OP_MSG sections array.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_kind(input_rpc input_index)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+The given index MUST be a valid index into the OP_MSG sections array.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1801)
 
@@ -14264,6 +14604,8 @@ Source: [mcd-rpc.h:248](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_b5d4644142f8f2b5"></a>
 ## `mcd_rpc_op_msg_section_get_length`
+
+Get the length of the OP_MSG section at the given index.
 
 ### Arguments
 
@@ -14278,14 +14620,6 @@ Source: [mcd-rpc.h:248](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_msg_section_get_length ( const mcd_rpc_message * rpc , size_t index )
 ```
 
-Get the length of the OP_MSG section at the given index.
-
-If the section kind is 0, returns the length of the single BSON object.
-If the section kind is 1, returns the total length of the section.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-The given index MUST be a valid index into the OP_MSG sections array.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_msg_section_get_length`](../db.lm2#L2342):**
@@ -14293,6 +14627,17 @@ The given index MUST be a valid index into the OP_MSG sections array.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_get_length(input_rpc input_index)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If the section kind is 0, returns the length of the single BSON object.
+If the section kind is 1, returns the total length of the section.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+The given index MUST be a valid index into the OP_MSG sections array.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1810)
 
@@ -14303,6 +14648,8 @@ Source: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_36b596fc2d4c0738"></a>
 ## `mcd_rpc_op_msg_section_set_body`
+
+Set the BSON object for the OP_MSG body section at the given index.
 
 ### Arguments
 
@@ -14318,7 +14665,16 @@ Source: [mcd-rpc.h:255](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_msg_section_set_body ( mcd_rpc_message * rpc , size_t index , const void * body )
 ```
 
-Set the BSON object for the OP_MSG body section at the given index.
+**Native result:** `int32_t`.
+
+**Call shape [`mcd_rpc_op_msg_section_set_body`](../db.lm2#L3486):**
+
+```lm2
+db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note: the section length of an OP_MSG body section is equal to the length
 of the single BSON object, thus does not require a separate setter.
@@ -14327,13 +14683,7 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
 The given index MUST be a valid index into the OP_MSG sections array.
 The section kind at the given index MUST equal 0.
 
-**Native result:** `int32_t`.
-
-**Call shape [`mcd_rpc_op_msg_section_set_body`](../db.lm2#L3486):**
-
-```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_body(input_rpc input_index input_body)
-```
+</details>
 
 **C implementation:** [mcd-rpc.c:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1919)
 
@@ -14344,6 +14694,8 @@ Source: [mcd-rpc.h:330](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_15ad42c5f81826a5"></a>
 ## `mcd_rpc_op_msg_section_set_document_sequence`
+
+Set the document sequence for the OP_MSG document sequence section at the given index.
 
 ### Arguments
 
@@ -14360,7 +14712,16 @@ Source: [mcd-rpc.h:330](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_msg_section_set_document_sequence ( mcd_rpc_message * rpc , size_t index , const void * document_sequence , size_t document_sequence_length )
 ```
 
-Set the document sequence for the OP_MSG document sequence section at the given index.
+**Native result:** `int32_t`.
+
+**Call shape [`mcd_rpc_op_msg_section_set_document_sequence`](../db.lm2#L3503):**
+
+```lm2
+db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 `document_sequence_length` MUST equal the length in bytes of the document
 sequence.
@@ -14369,13 +14730,7 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
 The given index MUST be a valid index into the OP_MSG sections array.
 The section kind at the given index MUST equal 1.
 
-**Native result:** `int32_t`.
-
-**Call shape [`mcd_rpc_op_msg_section_set_document_sequence`](../db.lm2#L3503):**
-
-```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_document_sequence(input_rpc input_index input_document_sequence input_document_sequence_length)
-```
+</details>
 
 **C implementation:** [mcd-rpc.c:1935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1935)
 
@@ -14386,6 +14741,8 @@ Source: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_93e59fd8fbe0fb78"></a>
 ## `mcd_rpc_op_msg_section_set_identifier`
+
+Set the document sequence identifier of the OP_MSG document sequence section at the given index.
 
 ### Arguments
 
@@ -14401,12 +14758,6 @@ Source: [mcd-rpc.h:341](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_msg_section_set_identifier ( mcd_rpc_message * rpc , size_t index , const char * identifier )
 ```
 
-Set the document sequence identifier of the OP_MSG document sequence section at the given index.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-The given index MUST be a valid index into the OP_MSG sections array.
-The section kind at the given index MUST equal 1.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_msg_section_set_identifier`](../db.lm2#L3471):**
@@ -14414,6 +14765,15 @@ The section kind at the given index MUST equal 1.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_identifier(input_rpc input_index input_identifier)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+The given index MUST be a valid index into the OP_MSG sections array.
+The section kind at the given index MUST equal 1.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1902)
 
@@ -14424,6 +14784,8 @@ Source: [mcd-rpc.h:321](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_c94e609ab60334b3"></a>
 ## `mcd_rpc_op_msg_section_set_kind`
+
+Set the kind byte for the OP_MSG section at the given index.
 
 ### Arguments
 
@@ -14439,11 +14801,6 @@ Source: [mcd-rpc.h:321](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_msg_section_set_kind ( mcd_rpc_message * rpc , size_t index , uint8_t kind )
 ```
 
-Set the kind byte for the OP_MSG section at the given index.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-The given index MUST be a valid index into the OP_MSG sections array.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_msg_section_set_kind`](../db.lm2#L3533):**
@@ -14451,6 +14808,14 @@ The given index MUST be a valid index into the OP_MSG sections array.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_kind(input_rpc input_index input_kind)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+The given index MUST be a valid index into the OP_MSG sections array.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1881)
 
@@ -14461,6 +14826,8 @@ Source: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_491073dd0c358ae3"></a>
 ## `mcd_rpc_op_msg_section_set_length`
+
+Set the length of the OP_MSG document sequence section at the given index.
 
 ### Arguments
 
@@ -14476,7 +14843,16 @@ Source: [mcd-rpc.h:303](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_msg_section_set_length ( mcd_rpc_message * rpc , size_t index , int32_t length )
 ```
 
-Set the length of the OP_MSG document sequence section at the given index.
+**Native result:** `int32_t`.
+
+**Call shape [`mcd_rpc_op_msg_section_set_length`](../db.lm2#L3518):**
+
+```lm2
+db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Note: the section length of an OP_MSG body section is equal to the length
 of the single BSON object, thus does not require a separate setter.
@@ -14485,13 +14861,7 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
 The given index MUST be a valid index into the OP_MSG sections array.
 The section kind at the given index MUST equal 1.
 
-**Native result:** `int32_t`.
-
-**Call shape [`mcd_rpc_op_msg_section_set_length`](../db.lm2#L3518):**
-
-```lm2
-db\document\mongo_c_driver\mcd_rpc_op_msg_section_set_length(input_rpc input_index input_length)
-```
+</details>
 
 **C implementation:** [mcd-rpc.c:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1891)
 
@@ -14502,6 +14872,8 @@ Source: [mcd-rpc.h:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_303cfd512de544a7"></a>
 ## `mcd_rpc_op_msg_set_checksum`
+
+Set the OP_MSG checksum field.
 
 ### Arguments
 
@@ -14516,10 +14888,6 @@ Source: [mcd-rpc.h:310](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_msg_set_checksum ( mcd_rpc_message * rpc , uint32_t checksum )
 ```
 
-Set the OP_MSG checksum field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_msg_set_checksum`](../db.lm2#L3546):**
@@ -14527,6 +14895,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_set_checksum(input_rpc input_checksum)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1999)
 
@@ -14537,6 +14912,8 @@ Source: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_4d2809e7294c99d6"></a>
 ## `mcd_rpc_op_msg_set_flag_bits`
+
+Set the OP_MSG flagBits field.
 
 ### Arguments
 
@@ -14551,10 +14928,6 @@ Source: [mcd-rpc.h:389](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_msg_set_flag_bits ( mcd_rpc_message * rpc , uint32_t flag_bits )
 ```
 
-Set the OP_MSG flagBits field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_msg_set_flag_bits`](../db.lm2#L3558):**
@@ -14562,6 +14935,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_set_flag_bits(input_rpc input_flag_bits)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1980)
 
@@ -14572,6 +14952,8 @@ Source: [mcd-rpc.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_f77f604e78b45c7d"></a>
 ## `mcd_rpc_op_msg_set_sections_count`
+
+Set the number of sections in the OP_MSG section array.
 
 ### Arguments
 
@@ -14584,10 +14966,6 @@ Source: [mcd-rpc.h:377](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 void mcd_rpc_op_msg_set_sections_count ( mcd_rpc_message * rpc , size_t section_count )
 ```
 
-Set the number of sections in the OP_MSG section array.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
-
 **Native result:** `void`.
 
 **Call shape [`mcd_rpc_op_msg_set_sections_count`](../db.lm2#L3456):**
@@ -14595,6 +14973,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_msg_set_sections_count(input_rpc input_section_count)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_MSG.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-1989)
 
@@ -14605,6 +14990,8 @@ Source: [mcd-rpc.h:383](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_7766e991e4ec1ead"></a>
 ## `mcd_rpc_op_query_get_flags`
+
+Get the OP_QUERY flags field.
 
 ### Arguments
 
@@ -14618,10 +15005,6 @@ Source: [mcd-rpc.h:383](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_query_get_flags ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_QUERY flags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_query_get_flags`](../db.lm2#L10348):**
@@ -14629,6 +15012,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_flags(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2245)
 
@@ -14639,6 +15029,8 @@ Source: [mcd-rpc.h:565](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_df657d0de1f5d564"></a>
 ## `mcd_rpc_op_query_get_full_collection_name`
+
+Get the OP_QUERY fullCollectionName field.
 
 ### Arguments
 
@@ -14652,10 +15044,6 @@ Source: [mcd-rpc.h:565](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const char * mcd_rpc_op_query_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_QUERY fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `const char *`.
 
 **Call shape [`mcd_rpc_op_query_get_full_collection_name`](../db.lm2#L10200):**
@@ -14663,6 +15051,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2253)
 
@@ -14673,6 +15068,8 @@ Source: [mcd-rpc.h:571](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_7792a88b1c7a549a"></a>
 ## `mcd_rpc_op_query_get_number_to_return`
+
+Get the OP_QUERY numberToReturn field.
 
 ### Arguments
 
@@ -14686,10 +15083,6 @@ Source: [mcd-rpc.h:571](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_query_get_number_to_return ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_QUERY numberToReturn field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_query_get_number_to_return`](../db.lm2#L10354):**
@@ -14697,6 +15090,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_number_to_return(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2269)
 
@@ -14707,6 +15107,8 @@ Source: [mcd-rpc.h:583](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_39d3eb84ff82a0b4"></a>
 ## `mcd_rpc_op_query_get_number_to_skip`
+
+Get the OP_QUERY numberToSkip field.
 
 ### Arguments
 
@@ -14719,10 +15121,6 @@ Source: [mcd-rpc.h:583](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 ```c
 int32_t mcd_rpc_op_query_get_number_to_skip ( const mcd_rpc_message * rpc )
 ```
-
-Get the OP_QUERY numberToSkip field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 
 **Native result:** `int32_t`.
 
@@ -14744,6 +15142,13 @@ int: atLeast16 measured >= 16
 
 The test is false for 15 and true for 16. The measured value remains available.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
+
 **C implementation:** [mcd-rpc.c:2261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2261)
 
 Source: [mcd-rpc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L577) · [mcd-rpc.h:581](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mcd-rpc.h#L581)
@@ -14753,6 +15158,8 @@ Source: [mcd-rpc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_55f15d9c1d4a0828"></a>
 ## `mcd_rpc_op_query_get_query`
+
+Get the OP_QUERY query field.
 
 ### Arguments
 
@@ -14766,10 +15173,6 @@ Source: [mcd-rpc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_query_get_query ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_QUERY query field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_query_get_query`](../db.lm2#L10254):**
@@ -14777,6 +15180,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_query(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2277)
 
@@ -14787,6 +15197,8 @@ Source: [mcd-rpc.h:589](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_6dca7e1f96cc5c2b"></a>
 ## `mcd_rpc_op_query_get_return_fields_selector`
+
+Get the OP_QUERY returnFieldsSelector field.
 
 ### Arguments
 
@@ -14800,12 +15212,6 @@ Source: [mcd-rpc.h:589](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_query_get_return_fields_selector ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_QUERY returnFieldsSelector field.
-
-Returns `NULL` if the field is not set.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_query_get_return_fields_selector`](../db.lm2#L10260):**
@@ -14813,6 +15219,15 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_get_return_fields_selector(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns `NULL` if the field is not set.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2285)
 
@@ -14823,6 +15238,8 @@ Source: [mcd-rpc.h:595](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_8cb5c4493e20b9b5"></a>
 ## `mcd_rpc_op_query_set_flags`
+
+Set the OP_QUERY flags field.
 
 ### Arguments
 
@@ -14837,10 +15254,6 @@ Source: [mcd-rpc.h:595](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_query_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 ```
 
-Set the OP_QUERY flags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_query_set_flags`](../db.lm2#L3252):**
@@ -14848,6 +15261,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_flags(input_rpc input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2293)
 
@@ -14858,6 +15278,8 @@ Source: [mcd-rpc.h:603](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_d35c63e3e85decd2"></a>
 ## `mcd_rpc_op_query_set_full_collection_name`
+
+Set the OP_QUERY fullCollectionName field.
 
 ### Arguments
 
@@ -14872,10 +15294,6 @@ Source: [mcd-rpc.h:603](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_query_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Set the OP_QUERY fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_query_set_full_collection_name`](../db.lm2#L3093):**
@@ -14883,6 +15301,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2302)
 
@@ -14893,6 +15318,8 @@ Source: [mcd-rpc.h:609](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_84b081522fe08a7c"></a>
 ## `mcd_rpc_op_query_set_number_to_return`
+
+Set the OP_QUERY numberToReturn field.
 
 ### Arguments
 
@@ -14907,10 +15334,6 @@ Source: [mcd-rpc.h:609](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_query_set_number_to_return ( mcd_rpc_message * rpc , int32_t number_to_return )
 ```
 
-Set the OP_QUERY numberToReturn field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_query_set_number_to_return`](../db.lm2#L3302):**
@@ -14918,6 +15341,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_return(input_rpc input_number_to_return)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2326)
 
@@ -14928,6 +15358,8 @@ Source: [mcd-rpc.h:621](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_9f9e6fd085bb0249"></a>
 ## `mcd_rpc_op_query_set_number_to_skip`
+
+Set the OP_QUERY numberToSkip field.
 
 ### Arguments
 
@@ -14942,10 +15374,6 @@ Source: [mcd-rpc.h:621](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_query_set_number_to_skip ( mcd_rpc_message * rpc , int32_t number_to_skip )
 ```
 
-Set the OP_QUERY numberToSkip field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_query_set_number_to_skip`](../db.lm2#L3314):**
@@ -14953,6 +15381,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_number_to_skip(input_rpc input_number_to_skip)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2317)
 
@@ -14963,6 +15398,8 @@ Source: [mcd-rpc.h:615](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_3e59abedf8179333"></a>
 ## `mcd_rpc_op_query_set_query`
+
+Set the OP_QUERY query field.
 
 ### Arguments
 
@@ -14977,10 +15414,6 @@ Source: [mcd-rpc.h:615](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_query_set_query ( mcd_rpc_message * rpc , const void * query )
 ```
 
-Set the OP_QUERY query field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_query_set_query`](../db.lm2#L3128):**
@@ -14988,6 +15421,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_query(input_rpc input_query)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2335)
 
@@ -14998,6 +15438,8 @@ Source: [mcd-rpc.h:627](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_93b150f35d970918"></a>
 ## `mcd_rpc_op_query_set_return_fields_selector`
+
+Set the OP_QUERY returnFieldsSelector field.
 
 ### Arguments
 
@@ -15012,12 +15454,6 @@ Source: [mcd-rpc.h:627](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_query_set_return_fields_selector ( mcd_rpc_message * rpc , const void * return_fields_selector )
 ```
 
-Set the OP_QUERY returnFieldsSelector field.
-
-Note: `return_fields_selector` may be `NULL` to unset the field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_query_set_return_fields_selector`](../db.lm2#L3140):**
@@ -15025,6 +15461,15 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_query_set_return_fields_selector(input_rpc input_return_fields_selector)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: `return_fields_selector` may be `NULL` to unset the field.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_QUERY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2344)
 
@@ -15035,6 +15480,8 @@ Source: [mcd-rpc.h:633](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_73c2f14ed675c859"></a>
 ## `mcd_rpc_op_reply_get_cursor_id`
+
+Get the OP_REPLY cursorID field.
 
 ### Arguments
 
@@ -15048,10 +15495,6 @@ Source: [mcd-rpc.h:633](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int64_t mcd_rpc_op_reply_get_cursor_id ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_REPLY cursorID field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `int64_t`.
 
 **Call shape [`mcd_rpc_op_reply_get_cursor_id`](../db.lm2#L10400):**
@@ -15059,6 +15502,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_cursor_id(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2018)
 
@@ -15069,6 +15519,8 @@ Source: [mcd-rpc.h:402](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_509a57a35bc6f932"></a>
 ## `mcd_rpc_op_reply_get_documents`
+
+Get a pointer to the beginning of the OP_REPLY documents array.
 
 ### Arguments
 
@@ -15082,12 +15534,6 @@ Source: [mcd-rpc.h:402](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_reply_get_documents ( const mcd_rpc_message * rpc )
 ```
 
-Get a pointer to the beginning of the OP_REPLY documents array.
-
-Returns `NULL` if the OP_REPLY numberReturned field equals 0.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_reply_get_documents`](../db.lm2#L10266):**
@@ -15095,6 +15541,15 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Returns `NULL` if the OP_REPLY numberReturned field equals 0.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2042)
 
@@ -15105,6 +15560,8 @@ Source: [mcd-rpc.h:420](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_b7599a0d9799cb1a"></a>
 ## `mcd_rpc_op_reply_get_documents_len`
+
+Get the length of the OP_REPLY documents array.
 
 ### Arguments
 
@@ -15118,12 +15575,6 @@ Source: [mcd-rpc.h:420](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 size_t mcd_rpc_op_reply_get_documents_len ( const mcd_rpc_message * rpc )
 ```
 
-Get the length of the OP_REPLY documents array.
-
-Note: the length is the number of bytes, NOT the number of documents.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `size_t`.
 
 **Call shape [`mcd_rpc_op_reply_get_documents_len`](../db.lm2#L10428):**
@@ -15131,6 +15582,15 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_documents_len(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Note: the length is the number of bytes, NOT the number of documents.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2050)
 
@@ -15141,6 +15601,8 @@ Source: [mcd-rpc.h:428](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_ba0623de858e6c48"></a>
 ## `mcd_rpc_op_reply_get_number_returned`
+
+Get the OP_REPLY numberReturned field.
 
 ### Arguments
 
@@ -15154,10 +15616,6 @@ Source: [mcd-rpc.h:428](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_reply_get_number_returned ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_REPLY numberReturned field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_reply_get_number_returned`](../db.lm2#L10366):**
@@ -15165,6 +15623,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_number_returned(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2034)
 
@@ -15175,6 +15640,8 @@ Source: [mcd-rpc.h:414](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_cb2aef9e3bedbaa3"></a>
 ## `mcd_rpc_op_reply_get_response_flags`
+
+Get the OP_REPLY responseFlags field.
 
 ### Arguments
 
@@ -15188,10 +15655,6 @@ Source: [mcd-rpc.h:414](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_reply_get_response_flags ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_REPLY responseFlags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_reply_get_response_flags`](../db.lm2#L10372):**
@@ -15199,6 +15662,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_response_flags(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2010)
 
@@ -15209,6 +15679,8 @@ Source: [mcd-rpc.h:396](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_a7ffe1799db08df0"></a>
 ## `mcd_rpc_op_reply_get_starting_from`
+
+Get the OP_REPLY startingFrom field.
 
 ### Arguments
 
@@ -15222,10 +15694,6 @@ Source: [mcd-rpc.h:396](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_reply_get_starting_from ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_REPLY startingFrom field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_reply_get_starting_from`](../db.lm2#L10378):**
@@ -15233,6 +15701,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_get_starting_from(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2026)
 
@@ -15243,6 +15718,8 @@ Source: [mcd-rpc.h:408](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_933a3a354ba745df"></a>
 ## `mcd_rpc_op_reply_set_cursor_id`
+
+Set the OP_REPLY cursorID field.
 
 ### Arguments
 
@@ -15257,10 +15734,6 @@ Source: [mcd-rpc.h:408](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_reply_set_cursor_id ( mcd_rpc_message * rpc , int64_t cursor_id )
 ```
 
-Set the OP_REPLY cursorID field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_reply_set_cursor_id`](../db.lm2#L3430):**
@@ -15268,6 +15741,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_cursor_id(input_rpc input_cursor_id)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2066)
 
@@ -15278,6 +15758,8 @@ Source: [mcd-rpc.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_0901af67c4cc6d94"></a>
 ## `mcd_rpc_op_reply_set_documents`
+
+Set the OP_REPLY documents field.
 
 ### Arguments
 
@@ -15293,12 +15775,6 @@ Source: [mcd-rpc.h:442](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_reply_set_documents ( mcd_rpc_message * rpc , const void * documents , size_t documents_len )
 ```
 
-Set the OP_REPLY documents field.
-
-`documents_len` MUST equal the length in bytes of the documents array.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_reply_set_documents`](../db.lm2#L3208):**
@@ -15306,6 +15782,15 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_documents(input_rpc input_documents input_documents_len)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+`documents_len` MUST equal the length in bytes of the documents array.
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2090)
 
@@ -15316,6 +15801,8 @@ Source: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_f6397ca7ca96cfba"></a>
 ## `mcd_rpc_op_reply_set_number_returned`
+
+Set the OP_REPLY numberReturned field.
 
 ### Arguments
 
@@ -15330,10 +15817,6 @@ Source: [mcd-rpc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_reply_set_number_returned ( mcd_rpc_message * rpc , int32_t number_returned )
 ```
 
-Set the OP_REPLY numberReturned field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_reply_set_number_returned`](../db.lm2#L3283):**
@@ -15341,6 +15824,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_number_returned(input_rpc input_number_returned)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2082)
 
@@ -15351,6 +15841,8 @@ Source: [mcd-rpc.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_fbb33686292842de"></a>
 ## `mcd_rpc_op_reply_set_response_flags`
+
+Set the OP_REPLY responseFlags field.
 
 ### Arguments
 
@@ -15365,10 +15857,6 @@ Source: [mcd-rpc.h:454](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_reply_set_response_flags ( mcd_rpc_message * rpc , int32_t response_flags )
 ```
 
-Set the OP_REPLY responseFlags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_reply_set_response_flags`](../db.lm2#L3362):**
@@ -15376,6 +15864,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_response_flags(input_rpc input_response_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2058)
 
@@ -15386,6 +15881,8 @@ Source: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_054b4703a6003627"></a>
 ## `mcd_rpc_op_reply_set_starting_from`
+
+Set the OP_REPLY startingFrom field.
 
 ### Arguments
 
@@ -15400,10 +15897,6 @@ Source: [mcd-rpc.h:436](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_reply_set_starting_from ( mcd_rpc_message * rpc , int32_t starting_from )
 ```
 
-Set the OP_REPLY startingFrom field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_reply_set_starting_from`](../db.lm2#L3386):**
@@ -15411,6 +15904,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_reply_set_starting_from(input_rpc input_starting_from)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_REPLY.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2074)
 
@@ -15421,6 +15921,8 @@ Source: [mcd-rpc.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_c63c1ce6af420225"></a>
 ## `mcd_rpc_op_update_get_flags`
+
+Get the OP_UPDATE flags field.
 
 ### Arguments
 
@@ -15434,10 +15936,6 @@ Source: [mcd-rpc.h:448](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_update_get_flags ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_UPDATE flags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_update_get_flags`](../db.lm2#L10384):**
@@ -15445,6 +15943,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_get_flags(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2111)
 
@@ -15455,6 +15960,8 @@ Source: [mcd-rpc.h:475](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_f9f71a58c7b69ddb"></a>
 ## `mcd_rpc_op_update_get_full_collection_name`
+
+Get the OP_UPDATE fullCollectionName field.
 
 ### Arguments
 
@@ -15468,10 +15975,6 @@ Source: [mcd-rpc.h:475](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const char * mcd_rpc_op_update_get_full_collection_name ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_UPDATE fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
-
 **Native result:** `const char *`.
 
 **Call shape [`mcd_rpc_op_update_get_full_collection_name`](../db.lm2#L10206):**
@@ -15479,6 +15982,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_get_full_collection_name(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2103)
 
@@ -15489,6 +15999,8 @@ Source: [mcd-rpc.h:469](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_537fef85174662dd"></a>
 ## `mcd_rpc_op_update_get_selector`
+
+Get the OP_UPDATE selector field.
 
 ### Arguments
 
@@ -15502,10 +16014,6 @@ Source: [mcd-rpc.h:469](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_update_get_selector ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_UPDATE selector field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_update_get_selector`](../db.lm2#L10272):**
@@ -15513,6 +16021,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_get_selector(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2119)
 
@@ -15523,6 +16038,8 @@ Source: [mcd-rpc.h:481](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_c0ca6d7e4694bb4c"></a>
 ## `mcd_rpc_op_update_get_update`
+
+Get the OP_UPDATE update field.
 
 ### Arguments
 
@@ -15536,10 +16053,6 @@ Source: [mcd-rpc.h:481](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 const void * mcd_rpc_op_update_get_update ( const mcd_rpc_message * rpc )
 ```
 
-Get the OP_UPDATE update field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
-
 **Native result:** `const void *`.
 
 **Call shape [`mcd_rpc_op_update_get_update`](../db.lm2#L10278):**
@@ -15547,6 +16060,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_get_update(input_rpc)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2127)
 
@@ -15557,6 +16077,8 @@ Source: [mcd-rpc.h:487](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_905adad63c0e71b7"></a>
 ## `mcd_rpc_op_update_set_flags`
+
+Set the OP_UPDATE flags field.
 
 ### Arguments
 
@@ -15571,10 +16093,6 @@ Source: [mcd-rpc.h:487](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_update_set_flags ( mcd_rpc_message * rpc , int32_t flags )
 ```
 
-Set the OP_UPDATE flags field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_update_set_flags`](../db.lm2#L3259):**
@@ -15582,6 +16100,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_set_flags(input_rpc input_flags)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2150)
 
@@ -15592,6 +16117,8 @@ Source: [mcd-rpc.h:499](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_fb933726aad8ee19"></a>
 ## `mcd_rpc_op_update_set_full_collection_name`
+
+Set the OP_UPDATE fullCollectionName field.
 
 ### Arguments
 
@@ -15606,10 +16133,6 @@ Source: [mcd-rpc.h:499](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_update_set_full_collection_name ( mcd_rpc_message * rpc , const char * full_collection_name )
 ```
 
-Set the OP_UPDATE fullCollectionName field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_update_set_full_collection_name`](../db.lm2#L3100):**
@@ -15617,6 +16140,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_set_full_collection_name(input_rpc input_full_collection_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2135)
 
@@ -15627,6 +16157,8 @@ Source: [mcd-rpc.h:493](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_fc03a319a7940979"></a>
 ## `mcd_rpc_op_update_set_selector`
+
+Set the OP_UPDATE selector field.
 
 ### Arguments
 
@@ -15641,10 +16173,6 @@ Source: [mcd-rpc.h:493](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_update_set_selector ( mcd_rpc_message * rpc , const void * selector )
 ```
 
-Set the OP_UPDATE selector field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_update_set_selector`](../db.lm2#L3159):**
@@ -15652,6 +16180,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_set_selector(input_rpc input_selector)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2158)
 
@@ -15662,6 +16197,8 @@ Source: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 
 <a id="method-capi_ba5445b5c846da3f"></a>
 ## `mcd_rpc_op_update_set_update`
+
+Set the OP_UPDATE update field.
 
 ### Arguments
 
@@ -15676,10 +16213,6 @@ Source: [mcd-rpc.h:505](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 int32_t mcd_rpc_op_update_set_update ( mcd_rpc_message * rpc , const void * update )
 ```
 
-Set the OP_UPDATE update field.
-
-The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
-
 **Native result:** `int32_t`.
 
 **Call shape [`mcd_rpc_op_update_set_update`](../db.lm2#L3171):**
@@ -15687,6 +16220,13 @@ The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
 ```lm2
 db\document\mongo_c_driver\mcd_rpc_op_update_set_update(input_rpc input_update)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The msgHeader.opCode field MUST equal MONGOC_OP_CODE_UPDATE.
+
+</details>
 
 **C implementation:** [mcd-rpc.c:2166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.c&lang=en#line-2166)
 
@@ -15726,6 +16266,8 @@ Source: [mongoc-apm.h:337](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_e6906fcce22f8ed7"></a>
 ## `mongoc_apm_callbacks_new`
 
+registering callbacks
+
 ### Arguments
 
 No arguments.
@@ -15735,8 +16277,6 @@ No arguments.
 ```c
 MONGOC_EXPORT ( mongoc_apm_callbacks_t * ) mongoc_apm_callbacks_new ( void ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-registering callbacks
 
 **Native result:** `mongoc_apm_callbacks_t *`.
 
@@ -15846,6 +16386,8 @@ Source: [mongoc-apm.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_70b9d642ad945b16"></a>
 ## `mongoc_apm_command_failed_get_duration`
 
+command-failed event fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -15857,8 +16399,6 @@ Source: [mongoc-apm.h:156](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( int64_t ) mongoc_apm_command_failed_get_duration ( const mongoc_apm_command_failed_t * event )
 ```
-
-command-failed event fields
 
 **Native result:** `int64_t`.
 
@@ -16129,6 +16669,8 @@ Source: [mongoc-apm.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_ab08c750a47076ab"></a>
 ## `mongoc_apm_command_started_get_command`
 
+command-started event fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16140,8 +16682,6 @@ Source: [mongoc-apm.h:178](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( const bson_t * ) mongoc_apm_command_started_get_command ( const mongoc_apm_command_started_t * event )
 ```
-
-command-started event fields
 
 **Native result:** `const bson_t *`.
 
@@ -16521,6 +17061,8 @@ Source: [mongoc-apm.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_53181e5f2f962e98"></a>
 ## `mongoc_apm_command_succeeded_get_duration`
 
+command-succeeded event fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16532,8 +17074,6 @@ Source: [mongoc-apm.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( int64_t ) mongoc_apm_command_succeeded_get_duration ( const mongoc_apm_command_succeeded_t * event )
 ```
-
-command-succeeded event fields
 
 **Native result:** `int64_t`.
 
@@ -16793,6 +17333,8 @@ Source: [mongoc-apm.h:202](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_645f0c752e0221a2"></a>
 ## `mongoc_apm_server_changed_get_host`
 
+server-changed event fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16804,8 +17346,6 @@ Source: [mongoc-apm.h:202](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_changed_get_host ( const mongoc_apm_server_changed_t * event )
 ```
-
-server-changed event fields
 
 **Native result:** `const mongoc_host_list_t *`.
 
@@ -16944,6 +17484,8 @@ Source: [mongoc-apm.h:226](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_83e363de0b0a4cb7"></a>
 ## `mongoc_apm_server_closed_get_host`
 
+server-closed event fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -16955,8 +17497,6 @@ Source: [mongoc-apm.h:226](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_closed_get_host ( const mongoc_apm_server_closed_t * event )
 ```
-
-server-closed event fields
 
 **Native result:** `const mongoc_host_list_t *`.
 
@@ -17065,6 +17605,8 @@ Source: [mongoc-apm.h:304](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_904c5bab6e2a47f9"></a>
 ## `mongoc_apm_server_heartbeat_failed_get_duration`
 
+heartbeat-failed event fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17076,8 +17618,6 @@ Source: [mongoc-apm.h:304](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( int64_t ) mongoc_apm_server_heartbeat_failed_get_duration ( const mongoc_apm_server_heartbeat_failed_t * event )
 ```
-
-heartbeat-failed event fields
 
 **Native result:** `int64_t`.
 
@@ -17216,6 +17756,8 @@ Source: [mongoc-apm.h:268](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_a4b38cf0193d7633"></a>
 ## `mongoc_apm_server_heartbeat_started_get_host`
 
+heartbeat-started event field
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17227,8 +17769,6 @@ Source: [mongoc-apm.h:268](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_heartbeat_started_get_host ( const mongoc_apm_server_heartbeat_started_t * event )
 ```
-
-heartbeat-started event field
 
 **Native result:** `const mongoc_host_list_t *`.
 
@@ -17308,6 +17848,8 @@ Source: [mongoc-apm.h:286](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_f6c92aed4bb081b3"></a>
 ## `mongoc_apm_server_heartbeat_succeeded_get_duration`
 
+heartbeat-succeeded event fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17319,8 +17861,6 @@ Source: [mongoc-apm.h:286](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( int64_t ) mongoc_apm_server_heartbeat_succeeded_get_duration ( const mongoc_apm_server_heartbeat_succeeded_t * event )
 ```
-
-heartbeat-succeeded event fields
 
 **Native result:** `int64_t`.
 
@@ -17430,6 +17970,8 @@ Source: [mongoc-apm.h:214](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_d34b786d42d5ae64"></a>
 ## `mongoc_apm_server_opening_get_host`
 
+server-opening event fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17441,8 +17983,6 @@ Source: [mongoc-apm.h:214](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_apm_server_opening_get_host ( const mongoc_apm_server_opening_t * event )
 ```
-
-server-opening event fields
 
 **Native result:** `const mongoc_host_list_t *`.
 
@@ -17929,6 +18469,8 @@ Source: [mongoc-apm.h:235](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_5df079f13f0bfc38"></a>
 ## `mongoc_apm_topology_changed_get_topology_id`
 
+topology-changed event fields
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -17939,8 +18481,6 @@ Source: [mongoc-apm.h:235](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( void ) mongoc_apm_topology_changed_get_topology_id ( const mongoc_apm_topology_changed_t * event , bson_oid_t * topology_id )
 ```
-
-topology-changed event fields
 
 **Native result:** `void`.
 
@@ -17990,6 +18530,8 @@ Source: [mongoc-apm.h:259](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_683e9b8fc2be4fb9"></a>
 ## `mongoc_apm_topology_closed_get_topology_id`
 
+topology-closed event field
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18000,8 +18542,6 @@ Source: [mongoc-apm.h:259](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( void ) mongoc_apm_topology_closed_get_topology_id ( const mongoc_apm_topology_closed_t * event , bson_oid_t * topology_id )
 ```
-
-topology-closed event field
 
 **Native result:** `void`.
 
@@ -18051,6 +18591,8 @@ Source: [mongoc-apm.h:250](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_e4a761ec6f907b71"></a>
 ## `mongoc_apm_topology_opening_get_topology_id`
 
+topology-opening event field
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18061,8 +18603,6 @@ Source: [mongoc-apm.h:250](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( void ) mongoc_apm_topology_opening_get_topology_id ( const mongoc_apm_topology_opening_t * event , bson_oid_t * topology_id )
 ```
-
-topology-opening event field
 
 **Native result:** `void`.
 
@@ -18801,6 +19341,8 @@ Source: [mongoc-bulk-operation.h:48](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_da2432f8a5064318"></a>
 ## `mongoc_bulk_operation_insert_with_opts`
 
+OUT
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18815,8 +19357,6 @@ Source: [mongoc-bulk-operation.h:48](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_insert_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * document , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Native result:** `bool`.
 
@@ -18836,6 +19376,8 @@ Source: [mongoc-bulk-operation.h:51](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_d646c94d141c7a8f"></a>
 ## `mongoc_bulk_operation_new`
 
+This is the implementation of both write commands and bulk write commands. They are all implemented as one contiguous set since we'd like to cut down on code duplication here.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18848,7 +19390,16 @@ Source: [mongoc-bulk-operation.h:51](https://github.com/mongodb/mongo-c-driver/b
 MONGOC_EXPORT ( mongoc_bulk_operation_t * ) mongoc_bulk_operation_new ( bool ordered ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-This is the implementation of both write commands and bulk write commands. They are all implemented as one contiguous set since we'd like to cut down on code duplication here.
+**Native result:** `mongoc_bulk_operation_t *`.
+
+**Call shape [`mongoc_bulk_operation_new`](../db.lm2#L9744):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 This implementation is currently naive.
 
@@ -18862,13 +19413,7 @@ when reading.
 - Try to use iovec to send write commands with subdocuments rather than
 copying them into the write command document.
 
-**Native result:** `mongoc_bulk_operation_t *`.
-
-**Call shape [`mongoc_bulk_operation_new`](../db.lm2#L9744):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_bulk_operation_new(input_ordered)
-```
+</details>
 
 **C implementation:** [mongoc-bulk-operation.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-bulk-operation.c&lang=en#line-50)
 
@@ -18909,6 +19454,8 @@ Source: [mongoc-bulk-operation.h:57](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_61508e80e0ea46d6"></a>
 ## `mongoc_bulk_operation_remove_many_with_opts`
 
+OUT
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18923,8 +19470,6 @@ Source: [mongoc-bulk-operation.h:57](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_remove_many_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Native result:** `bool`.
 
@@ -18973,6 +19518,8 @@ Source: [mongoc-bulk-operation.h:66](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_308f3a1d8c532f0e"></a>
 ## `mongoc_bulk_operation_remove_one_with_opts`
 
+OUT
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -18987,8 +19534,6 @@ Source: [mongoc-bulk-operation.h:66](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_remove_one_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Native result:** `bool`.
 
@@ -19039,6 +19584,8 @@ Source: [mongoc-bulk-operation.h:75](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_d5219155d236cc9f"></a>
 ## `mongoc_bulk_operation_replace_one_with_opts`
 
+OUT
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19054,8 +19601,6 @@ Source: [mongoc-bulk-operation.h:75](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_replace_one_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Native result:** `bool`.
 
@@ -19367,6 +19912,8 @@ Source: [mongoc-bulk-operation.h:88](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_c444ac463c20022f"></a>
 ## `mongoc_bulk_operation_update_many_with_opts`
 
+OUT
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19382,8 +19929,6 @@ Source: [mongoc-bulk-operation.h:88](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_update_many_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Native result:** `bool`.
 
@@ -19434,6 +19979,8 @@ Source: [mongoc-bulk-operation.h:101](https://github.com/mongodb/mongo-c-driver/
 <a id="method-capi_5e79b322e8750dee"></a>
 ## `mongoc_bulk_operation_update_one_with_opts`
 
+OUT
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -19449,8 +19996,6 @@ Source: [mongoc-bulk-operation.h:101](https://github.com/mongodb/mongo-c-driver/
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulk_operation_update_one_with_opts ( mongoc_bulk_operation_t * bulk , const bson_t * selector , const bson_t * document , const bson_t * opts , bson_error_t * error )
 ```
-
-OUT
 
 **Native result:** `bool`.
 
@@ -20741,6 +21286,8 @@ Source: [mongoc-bulkwrite.h:125](https://github.com/mongodb/mongo-c-driver/blob/
 <a id="method-capi_3d123cac60f123bd"></a>
 ## `mongoc_bulkwriteexception_error`
 
+Returns true if there was a top-level error.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -20753,8 +21300,6 @@ Source: [mongoc-bulkwrite.h:125](https://github.com/mongodb/mongo-c-driver/blob/
 ```c
 MONGOC_EXPORT ( bool ) mongoc_bulkwriteexception_error ( const mongoc_bulkwriteexception_t * self , bson_error_t * error )
 ```
-
-Returns true if there was a top-level error.
 
 **Native result:** `bool`.
 
@@ -21607,6 +22152,8 @@ Source: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/bl
 <a id="method-capi_28011e0e1cccaf35"></a>
 ## `mongoc_check_version`
 
+mongoc_check_version:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21621,11 +22168,6 @@ Source: [mongoc-change-stream.h:37](https://github.com/mongodb/mongo-c-driver/bl
 MONGOC_EXPORT ( bool ) mongoc_check_version ( int required_major , int required_minor , int required_micro )
 ```
 
-mongoc_check_version:
-
-True if libmongoc's version is greater than or equal to the required
-version.
-
 **Native result:** `bool`.
 
 **Call shape [`mongoc_check_version`](../db.lm2#L1975):**
@@ -21633,6 +22175,14 @@ version.
 ```lm2
 db\document\mongo_c_driver\mongoc_check_version(input_required_major input_required_minor input_required_micro)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+True if libmongoc's version is greater than or equal to the required
+version.
+
+</details>
 
 **C implementation:** [mongoc-version-functions.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-74)
 
@@ -21719,6 +22269,8 @@ Source: [mongoc-client.h:284](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_1f0b083d6a44c8a0"></a>
 ## `mongoc_client_bulkwrite_new`
 
+`mongoc_client_bulkwrite_new` creates a new bulk write operation.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21730,8 +22282,6 @@ Source: [mongoc-client.h:284](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( mongoc_bulkwrite_t * ) mongoc_client_bulkwrite_new ( mongoc_client_t * self )
 ```
-
-`mongoc_client_bulkwrite_new` creates a new bulk write operation.
 
 **Native result:** `mongoc_bulkwrite_t *`.
 
@@ -21878,6 +22428,8 @@ Source: [mongoc-client.h:158](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_065302dec8ab4a95"></a>
 ## `mongoc_client_destroy`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -21887,17 +22439,6 @@ Source: [mongoc-client.h:158](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_destroy ( mongoc_client_t * client )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_destroy --
-
-Destroys a mongoc_client_t and cleans up all resources associated
-with the client instance.
-
-is destroyed.
-
---------------------------------------------------------------------------
 
 **Result:** None.
 
@@ -21925,6 +22466,20 @@ Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its ad
 ```lm2
 db\document\mongo_c_driver\mongoc_client_destroy(input_client)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_destroy --
+
+Destroys a mongoc_client_t and cleans up all resources associated
+with the client instance.
+
+is destroyed.
+
+--------------------------------------------------------------------------
+
+</details>
 
 **C implementation:** [mongoc-client.c:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1201)
 
@@ -22624,6 +23179,8 @@ Source: [mongoc-client-side-encryption.h:381](https://github.com/mongodb/mongo-c
 <a id="method-capi_9f87e0573f075002"></a>
 ## `mongoc_client_encryption_encrypt_opts_set_string_opts`
 
+-------------------------------------------------------------------------- Explicit Encryption String Options --------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -22634,8 +23191,6 @@ Source: [mongoc-client-side-encryption.h:381](https://github.com/mongodb/mongo-c
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_opts_set_string_opts ( mongoc_client_encryption_encrypt_opts_t * opts , const mongoc_client_encryption_encrypt_string_opts_t * string_opts )
 ```
-
--------------------------------------------------------------------------- Explicit Encryption String Options --------------------------------------------------------------------------
 
 **Native result:** `void`.
 
@@ -22708,6 +23263,8 @@ Source: [mongoc-client-side-encryption.h:358](https://github.com/mongodb/mongo-c
 <a id="method-capi_35113da66c0f1d7f"></a>
 ## `mongoc_client_encryption_encrypt_range_opts_new`
 
+-------------------------------------------------------------------------- Explicit Encryption Range Options --------------------------------------------------------------------------
+
 ### Arguments
 
 No arguments.
@@ -22717,8 +23274,6 @@ No arguments.
 ```c
 MONGOC_EXPORT ( mongoc_client_encryption_encrypt_range_opts_t * ) mongoc_client_encryption_encrypt_range_opts_new ( void )
 ```
-
--------------------------------------------------------------------------- Explicit Encryption Range Options --------------------------------------------------------------------------
 
 **Native result:** `mongoc_client_encryption_encrypt_range_opts_t *`.
 
@@ -22997,6 +23552,8 @@ Source: [mongoc-client-side-encryption.h:347](https://github.com/mongodb/mongo-c
 <a id="method-capi_e7536fed3737ae30"></a>
 ## `mongoc_client_encryption_encrypt_string_opts_set_prefix`
 
+Setters for text opts
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -23007,8 +23564,6 @@ Source: [mongoc-client-side-encryption.h:347](https://github.com/mongodb/mongo-c
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_encryption_encrypt_string_opts_set_prefix ( mongoc_client_encryption_encrypt_string_opts_t * opts , const mongoc_client_encryption_encrypt_string_prefix_opts_t * popts )
 ```
-
-Setters for text opts
 
 **Native result:** `void`.
 
@@ -23228,6 +23783,8 @@ Source: [mongoc-client-side-encryption.h:221](https://github.com/mongodb/mongo-c
 <a id="method-capi_78baec25eaf81e06"></a>
 ## `mongoc_client_encryption_encrypt_string_substring_opts_new`
 
+Substring opts
+
 ### Arguments
 
 No arguments.
@@ -23237,8 +23794,6 @@ No arguments.
 ```c
 MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_substring_opts_t * ) mongoc_client_encryption_encrypt_string_substring_opts_new ( void )
 ```
-
-Substring opts
 
 **Native result:** `mongoc_client_encryption_encrypt_string_substring_opts_t *`.
 
@@ -23386,6 +23941,8 @@ Source: [mongoc-client-side-encryption.h:218](https://github.com/mongodb/mongo-c
 <a id="method-capi_e1c58a9ea9913773"></a>
 ## `mongoc_client_encryption_encrypt_string_suffix_opts_new`
 
+Suffix opts
+
 ### Arguments
 
 No arguments.
@@ -23395,8 +23952,6 @@ No arguments.
 ```c
 MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_suffix_opts_t * ) mongoc_client_encryption_encrypt_string_suffix_opts_new ( void )
 ```
-
-Suffix opts
 
 **Native result:** `mongoc_client_encryption_encrypt_string_suffix_opts_t *`.
 
@@ -23669,6 +24224,8 @@ Source: [mongoc-client-side-encryption.h:435](https://github.com/mongodb/mongo-c
 <a id="method-capi_508eb32a2855d172"></a>
 ## `mongoc_client_encryption_encrypt_text_prefix_opts_new`
 
+-------------------------------------------------------------------------- Deprecated "text" API wrappers. These forward to the "string" equivalents. --------------------------------------------------------------------------
+
 ### Arguments
 
 No arguments.
@@ -23676,8 +24233,6 @@ No arguments.
 ```c
 BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_new ) MONGOC_EXPORT ( mongoc_client_encryption_encrypt_string_prefix_opts_t * ) mongoc_client_encryption_encrypt_text_prefix_opts_new ( void )
 ```
-
--------------------------------------------------------------------------- Deprecated "text" API wrappers. These forward to the "string" equivalents. --------------------------------------------------------------------------
 
 **Native result:** `BSON_DEPRECATED_FOR ( mongoc_client_encryption_encrypt_string_prefix_opts_new ) mongoc_client_encryption_encrypt_string_prefix_opts_t *`.
 
@@ -24575,6 +25130,8 @@ Source: [mongoc-client.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_b475af40113d07e6"></a>
 ## `mongoc_client_get_collection`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24588,20 +25145,6 @@ Source: [mongoc-client.h:209](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( mongoc_collection_t * ) mongoc_client_get_collection ( mongoc_client_t * client , const char * db , const char * collection ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_collection --
-
-This function returns a newly allocated collection structure.
-
-should be the name of the database, such as "test".
-should be the name of the collection such as "test".
-
-The above would result in the namespace "test.test".
-
-You should free this structure when you are done with it using
-mongoc_collection_destroy().
 
 **Result:** A newly allocated mongoc_collection_t that should be freed with
 mongoc_collection_destroy().
@@ -24636,6 +25179,23 @@ Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its ad
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_collection(input_client input_db input_collection)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_get_collection --
+
+This function returns a newly allocated collection structure.
+
+should be the name of the database, such as "test".
+should be the name of the collection such as "test".
+
+The above would result in the namespace "test.test".
+
+You should free this structure when you are done with it using
+mongoc_collection_destroy().
+
+</details>
 
 **C implementation:** [mongoc-client.c:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1430)
 
@@ -24689,6 +25249,8 @@ Source: [mongoc-client.h:271](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_62a64e8fced6fc86"></a>
 ## `mongoc_client_get_database`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24701,18 +25263,6 @@ Source: [mongoc-client.h:271](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( mongoc_database_t * ) mongoc_client_get_database ( mongoc_client_t * client , const char * name ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_database --
-
-Fetches a newly allocated database structure to communicate with
-a database over @client.
-
-should be a db name such as "test".
-
-This structure should be freed when the caller is done with it
-using mongoc_database_destroy().
 
 **Result:** A newly allocated mongoc_database_t.
 
@@ -24746,6 +25296,21 @@ Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its ad
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_database(input_client input_name)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_get_database --
+
+Fetches a newly allocated database structure to communicate with
+a database over @client.
+
+should be a db name such as "test".
+
+This structure should be freed when the caller is done with it
+using mongoc_database_destroy().
+
+</details>
 
 **C implementation:** [mongoc-client.c:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1359)
 
@@ -24814,6 +25379,8 @@ Source: [mongoc-client.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_5de5a4a5d003c75f"></a>
 ## `mongoc_client_get_default_database`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24825,16 +25392,6 @@ Source: [mongoc-client.h:201](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( mongoc_database_t * ) mongoc_client_get_default_database ( mongoc_client_t * client ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_default_database --
-
-Get the database named in the MongoDB connection URI, or NULL
-if none was specified in the URI.
-
-This structure should be freed when the caller is done with it
-using mongoc_database_destroy().
 
 **Result:** A newly allocated mongoc_database_t or NULL.
 
@@ -24849,6 +25406,19 @@ None.
 db\document\mongo_c_driver\mongoc_client_get_default_database(input_client)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_get_default_database --
+
+Get the database named in the MongoDB connection URI, or NULL
+if none was specified in the URI.
+
+This structure should be freed when the caller is done with it
+using mongoc_database_destroy().
+
+</details>
+
 **C implementation:** [mongoc-client.c:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1389)
 
 Source: [mongoc-client.c:1368](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1368) · [mongoc-client.h:186](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L186) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
@@ -24858,6 +25428,8 @@ Source: [mongoc-client.c:1368](https://github.com/mongodb/mongo-c-driver/blob/78
 
 <a id="method-capi_7222ee84bb09a0bb"></a>
 ## `mongoc_client_get_gridfs`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -24874,18 +25446,6 @@ Source: [mongoc-client.c:1368](https://github.com/mongodb/mongo-c-driver/blob/78
 MONGOC_EXPORT ( mongoc_gridfs_t * ) mongoc_client_get_gridfs ( mongoc_client_t * client , const char * db , const char * prefix , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
---------------------------------------------------------------------------
-
-mongoc_client_get_gridfs --
-
-This function returns a newly allocated collection structure.
-
-should be the name of the database, such as "test".
-
-optional prefix for GridFS collection names, or NULL. Default
-is "fs", thus the default collection names for GridFS are "fs.files"
-and "fs.chunks".
-
 **Result:** A newly allocated mongoc_gridfs_t that should be freed with
 mongoc_gridfs_destroy().
 
@@ -24899,6 +25459,21 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_gridfs(input_client input_db input_prefix input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_get_gridfs --
+
+This function returns a newly allocated collection structure.
+
+should be the name of the database, such as "test".
+
+optional prefix for GridFS collection names, or NULL. Default
+is "fs", thus the default collection names for GridFS are "fs.files"
+and "fs.chunks".
+
+</details>
 
 **C implementation:** [mongoc-client.c:1465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1465)
 
@@ -24943,6 +25518,8 @@ Source: [mongoc-client.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_fa7d55900f7860d6"></a>
 ## `mongoc_client_get_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -24954,12 +25531,6 @@ Source: [mongoc-client.h:277](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_client_get_read_concern ( const mongoc_client_t * client )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_read_concern --
-
-Fetches the default read concern for @client.
 
 **Result:** A mongoc_read_concern_t that should not be modified or freed.
 
@@ -24974,6 +25545,15 @@ None.
 db\document\mongo_c_driver\mongoc_client_get_read_concern(input_client)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_get_read_concern --
+
+Fetches the default read concern for @client.
+
+</details>
+
 **C implementation:** [mongoc-client.c:1554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1554)
 
 Source: [mongoc-client.c:1537](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1537) · [mongoc-client.h:218](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L218) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
@@ -24983,6 +25563,8 @@ Source: [mongoc-client.c:1537](https://github.com/mongodb/mongo-c-driver/blob/78
 
 <a id="method-capi_9faa6924f608c15a"></a>
 ## `mongoc_client_get_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -24996,12 +25578,6 @@ Source: [mongoc-client.c:1537](https://github.com/mongodb/mongo-c-driver/blob/78
 MONGOC_EXPORT ( const mongoc_read_prefs_t * ) mongoc_client_get_read_prefs ( const mongoc_client_t * client )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_client_get_read_prefs --
-
-Fetch the default read preferences for @client.
-
 **Result:** None.
 
 Side effects:
@@ -25014,6 +25590,15 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_read_prefs(input_client)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_get_read_prefs --
+
+Fetch the default read preferences for @client.
+
+</details>
 
 **C implementation:** [mongoc-client.c:1609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1609)
 
@@ -25087,6 +25672,8 @@ Source: [mongoc-client.h:244](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_a0315974fcd064d7"></a>
 ## `mongoc_client_get_uri`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -25098,12 +25685,6 @@ Source: [mongoc-client.h:244](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( const mongoc_uri_t * ) mongoc_client_get_uri ( const mongoc_client_t * client )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_get_uri --
-
-Fetch the URI used for @client.
 
 **Result:** A mongoc_uri_t that should not be modified or freed.
 
@@ -25130,6 +25711,15 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_get_uri --
+
+Fetch the URI used for @client.
+
+</details>
+
 **C implementation:** [mongoc-client.c:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1254)
 
 Source: [mongoc-client.c:1237](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1237) · [mongoc-client.h:118](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L118) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101)
@@ -25139,6 +25729,8 @@ Source: [mongoc-client.c:1237](https://github.com/mongodb/mongo-c-driver/blob/78
 
 <a id="method-capi_14b10aff38184498"></a>
 ## `mongoc_client_get_write_concern`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -25152,12 +25744,6 @@ Source: [mongoc-client.c:1237](https://github.com/mongodb/mongo-c-driver/blob/78
 MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_client_get_write_concern ( const mongoc_client_t * client )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_client_get_write_concern --
-
-Fetches the default write concern for @client.
-
 **Result:** A mongoc_write_concern_t that should not be modified or freed.
 
 Side effects:
@@ -25170,6 +25756,15 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_client_get_write_concern(input_client)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_get_write_concern --
+
+Fetches the default write concern for @client.
+
+</details>
 
 **C implementation:** [mongoc-client.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1499)
 
@@ -26658,6 +27253,8 @@ Source: [mongoc-client.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_e482365e3defa3a5"></a>
 ## `mongoc_client_set_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -26668,12 +27265,6 @@ Source: [mongoc-client.h:281](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_read_concern ( mongoc_client_t * client , const mongoc_read_concern_t * read_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_set_read_concern --
-
-Sets the default read concern for @client.
 
 **Result:** None.
 
@@ -26688,6 +27279,15 @@ None.
 db\document\mongo_c_driver\mongoc_client_set_read_concern(input_client input_read_concern)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_set_read_concern --
+
+Sets the default read concern for @client.
+
+</details>
+
 **C implementation:** [mongoc-client.c:1579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1579)
 
 Source: [mongoc-client.c:1562](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1562) · [mongoc-client.h:221](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L221) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-read-concern-private.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-concern-private.h#L32)
@@ -26697,6 +27297,8 @@ Source: [mongoc-client.c:1562](https://github.com/mongodb/mongo-c-driver/blob/78
 
 <a id="method-capi_6db669001f321e49"></a>
 ## `mongoc_client_set_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -26708,12 +27310,6 @@ Source: [mongoc-client.c:1562](https://github.com/mongodb/mongo-c-driver/blob/78
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_read_prefs ( mongoc_client_t * client , const mongoc_read_prefs_t * read_prefs )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_set_read_prefs --
-
-Set the default read preferences for @client.
 
 **Result:** None.
 
@@ -26727,6 +27323,15 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_client_set_read_prefs(input_client input_read_prefs)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_set_read_prefs --
+
+Set the default read preferences for @client.
+
+</details>
 
 **C implementation:** [mongoc-client.c:1634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1634)
 
@@ -26919,6 +27524,8 @@ Source: [mongoc-sleep.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 <a id="method-capi_477c593101e8f9c9"></a>
 ## `mongoc_client_set_write_concern`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -26929,12 +27536,6 @@ Source: [mongoc-sleep.h:32](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 ```c
 MONGOC_EXPORT ( void ) mongoc_client_set_write_concern ( mongoc_client_t * client , const mongoc_write_concern_t * write_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_client_set_write_concern --
-
-Sets the default write concern for @client.
 
 **Result:** None.
 
@@ -26949,6 +27550,15 @@ None.
 db\document\mongo_c_driver\mongoc_client_set_write_concern(input_client input_write_concern)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_set_write_concern --
+
+Sets the default write concern for @client.
+
+</details>
+
 **C implementation:** [mongoc-client.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1524)
 
 Source: [mongoc-client.c:1507](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.c#L1507) · [mongoc-client.h:215](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-client.h#L215) · [mongoc-client-private.h:101](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-client-private.h#L101) · [mongoc-write-concern-private.h:35](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-write-concern-private.h#L35)
@@ -26958,6 +27568,8 @@ Source: [mongoc-client.c:1507](https://github.com/mongodb/mongo-c-driver/blob/78
 
 <a id="method-capi_adfef45c9dc3446b"></a>
 ## `mongoc_client_start_session`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -26973,15 +27585,6 @@ Source: [mongoc-client.c:1507](https://github.com/mongodb/mongo-c-driver/blob/78
 MONGOC_EXPORT ( mongoc_client_session_t * ) mongoc_client_start_session ( mongoc_client_t * client , const mongoc_session_opt_t * opts , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
---------------------------------------------------------------------------
-
-mongoc_client_start_session --
-
-Creates a structure to communicate in a session over @client.
-
-This structure should be freed when the caller is done with it
-using mongoc_client_session_destroy().
-
 **Result:** A newly allocated mongoc_client_session_t.
 
 Side effects:
@@ -26994,6 +27597,18 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_client_start_session(input_client input_opts input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_client_start_session --
+
+Creates a structure to communicate in a session over @client.
+
+This structure should be freed when the caller is done with it
+using mongoc_client_session_destroy().
+
+</details>
 
 **C implementation:** [mongoc-client.c:1281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=en#line-1281)
 
@@ -27583,6 +28198,8 @@ Source: [mongoc-collection.h:269](https://github.com/mongodb/mongo-c-driver/blob
 <a id="method-capi_38d7405684fe9bfe"></a>
 ## `mongoc_collection_find_and_modify`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -27604,7 +28221,22 @@ Source: [mongoc-collection.h:269](https://github.com/mongodb/mongo-c-driver/blob
 MONGOC_EXPORT ( bool ) mongoc_collection_find_and_modify ( mongoc_collection_t * collection , const bson_t * query , const bson_t * sort , const bson_t * update , const bson_t * fields , bool _remove , bool upsert , bool _new , bson_t * reply , bson_error_t * error )
 ```
 
+**Result:** true on success; false on failure.
+
+Side effects:
+reply is initialized.
+error is set if false is returned.
+
 --------------------------------------------------------------------------
+
+**Call shape [`mongoc_collection_find_and_modify`](../db.lm2#L6431):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_collection_find_and_modify --
 
@@ -27625,19 +28257,7 @@ instead of the old document.
 See for more information:
 https://www.mongodb.com/docs/manual/reference/command/findAndModify/
 
-**Result:** true on success; false on failure.
-
-Side effects:
-reply is initialized.
-error is set if false is returned.
-
---------------------------------------------------------------------------
-
-**Call shape [`mongoc_collection_find_and_modify`](../db.lm2#L6431):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_collection_find_and_modify(input_collection input_query input_sort input_update input_fields input__remove input_upsert input__new input_reply input_error)
-```
+</details>
 
 **C implementation:** [mongoc-collection.c:2483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2483)
 
@@ -27648,6 +28268,8 @@ Source: [mongoc-collection.c:2450](https://github.com/mongodb/mongo-c-driver/blo
 
 <a id="method-capi_075641fae5b13893"></a>
 ## `mongoc_collection_find_and_modify_with_opts`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -27665,18 +28287,6 @@ Source: [mongoc-collection.c:2450](https://github.com/mongodb/mongo-c-driver/blo
 MONGOC_EXPORT ( bool ) mongoc_collection_find_and_modify_with_opts ( mongoc_collection_t * collection , const bson_t * query , const mongoc_find_and_modify_opts_t * opts , bson_t * reply , bson_error_t * error )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_collection_find_and_modify_with_opts --
-
-Find a document in @collection matching @query, applying @opts.
-
-If @reply is not NULL, then the result document will be placed
-in reply and should be released with bson_destroy().
-
-See for more information:
-https://www.mongodb.com/docs/manual/reference/command/findAndModify/
-
 **Result:** true on success; false on failure.
 
 Side effects:
@@ -27690,6 +28300,21 @@ error is set if false is returned.
 ```lm2
 db\document\mongo_c_driver\mongoc_collection_find_and_modify_with_opts(input_collection input_query input_opts input_reply input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_find_and_modify_with_opts --
+
+Find a document in @collection matching @query, applying @opts.
+
+If @reply is not NULL, then the result document will be placed
+in reply and should be released with bson_destroy().
+
+See for more information:
+https://www.mongodb.com/docs/manual/reference/command/findAndModify/
+
+</details>
 
 **C implementation:** [mongoc-collection.c:2250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2250)
 
@@ -27732,6 +28357,8 @@ Source: [mongoc-collection.h:104](https://github.com/mongodb/mongo-c-driver/blob
 <a id="method-capi_bdd1c714b8d57024"></a>
 ## `mongoc_collection_find_with_opts`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -27746,15 +28373,6 @@ Source: [mongoc-collection.h:104](https://github.com/mongodb/mongo-c-driver/blob
 ```c
 MONGOC_EXPORT ( mongoc_cursor_t * ) mongoc_collection_find_with_opts ( mongoc_collection_t * collection , const bson_t * filter , const bson_t * opts , const mongoc_read_prefs_t * read_prefs ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_find_with_opts --
-
-Create a cursor with a query filter. All other options are
-specified in a free-form BSON document.
-
-Parameters:
 
 **Result:** A newly allocated mongoc_cursor_t that should be freed with
 mongoc_cursor_destroy().
@@ -27805,6 +28423,18 @@ int: hasAddress address != 0
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_find_with_opts --
+
+Create a cursor with a query filter. All other options are
+specified in a free-form BSON document.
+
+Parameters:
+
+</details>
+
 **C implementation:** [mongoc-collection.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-328)
 
 Source: [mongoc-collection.c:300](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L300) · [mongoc-collection.h:123](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L123) · [example-client.c:52](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/example-client.c#L52)
@@ -27814,6 +28444,8 @@ Source: [mongoc-collection.c:300](https://github.com/mongodb/mongo-c-driver/blob
 
 <a id="method-capi_14466b09d72fa534"></a>
 ## `mongoc_collection_get_name`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -27826,12 +28458,6 @@ Source: [mongoc-collection.c:300](https://github.com/mongodb/mongo-c-driver/blob
 ```c
 MONGOC_EXPORT ( const char * ) mongoc_collection_get_name ( mongoc_collection_t * collection )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_get_name --
-
-Returns the name of the collection, excluding the database name.
 
 **Result:** A string which should not be modified or freed.
 
@@ -27846,6 +28472,15 @@ None.
 db\document\mongo_c_driver\mongoc_collection_get_name(input_collection)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_get_name --
+
+Returns the name of the collection, excluding the database name.
+
+</details>
+
 **C implementation:** [mongoc-collection.c:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2070)
 
 Source: [mongoc-collection.c:2053](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L2053) · [mongoc-collection.h:251](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L251) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
@@ -27855,6 +28490,8 @@ Source: [mongoc-collection.c:2053](https://github.com/mongodb/mongo-c-driver/blo
 
 <a id="method-capi_5885c6e619e25411"></a>
 ## `mongoc_collection_get_read_concern`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -27867,12 +28504,6 @@ Source: [mongoc-collection.c:2053](https://github.com/mongodb/mongo-c-driver/blo
 ```c
 MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_collection_get_read_concern ( const mongoc_collection_t * collection )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_get_read_concern --
-
-Fetches the default read concern for the collection instance.
 
 **Result:** A mongoc_read_concern_t that should not be modified or freed.
 
@@ -27887,6 +28518,15 @@ None.
 db\document\mongo_c_driver\mongoc_collection_get_read_concern(input_collection)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_get_read_concern --
+
+Fetches the default read concern for the collection instance.
+
+</details>
+
 **C implementation:** [mongoc-collection.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1956)
 
 Source: [mongoc-collection.c:1939](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1939) · [mongoc-collection.h:239](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L239) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
@@ -27896,6 +28536,8 @@ Source: [mongoc-collection.c:1939](https://github.com/mongodb/mongo-c-driver/blo
 
 <a id="method-capi_136eda23b76304a8"></a>
 ## `mongoc_collection_get_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -27908,12 +28550,6 @@ Source: [mongoc-collection.c:1939](https://github.com/mongodb/mongo-c-driver/blo
 ```c
 MONGOC_EXPORT ( const mongoc_read_prefs_t * ) mongoc_collection_get_read_prefs ( const mongoc_collection_t * collection )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_get_read_prefs --
-
-Fetch the default read preferences for the collection.
 
 **Result:** A mongoc_read_prefs_t that should not be modified or freed.
 
@@ -27928,6 +28564,15 @@ None.
 db\document\mongo_c_driver\mongoc_collection_get_read_prefs(input_collection)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_get_read_prefs --
+
+Fetch the default read preferences for the collection.
+
+</details>
+
 **C implementation:** [mongoc-collection.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1900)
 
 Source: [mongoc-collection.c:1883](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1883) · [mongoc-collection.h:233](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L233) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33)
@@ -27937,6 +28582,8 @@ Source: [mongoc-collection.c:1883](https://github.com/mongodb/mongo-c-driver/blo
 
 <a id="method-capi_7ba6dab70c4b3741"></a>
 ## `mongoc_collection_get_write_concern`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -27950,12 +28597,6 @@ Source: [mongoc-collection.c:1883](https://github.com/mongodb/mongo-c-driver/blo
 MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_collection_get_write_concern ( const mongoc_collection_t * collection )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_collection_get_write_concern --
-
-Fetches the default write concern for the collection instance.
-
 **Result:** A mongoc_write_concern_t that should not be modified or freed.
 
 Side effects:
@@ -27968,6 +28609,15 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_collection_get_write_concern(input_collection)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_get_write_concern --
+
+Fetches the default write concern for the collection instance.
+
+</details>
 
 **C implementation:** [mongoc-collection.c:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2013)
 
@@ -28013,6 +28663,8 @@ Source: [mongoc-collection.h:129](https://github.com/mongodb/mongo-c-driver/blob
 <a id="method-capi_9f05639f94bd7562"></a>
 ## `mongoc_collection_insert_many`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -28030,14 +28682,6 @@ Source: [mongoc-collection.h:129](https://github.com/mongodb/mongo-c-driver/blob
 MONGOC_EXPORT ( bool ) mongoc_collection_insert_many ( mongoc_collection_t * collection , const bson_t * * documents , size_t n_documents , const bson_t * opts , bson_t * reply , bson_error_t * error )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_collection_insert_many --
-
-Insert documents into a MongoDB collection.
-
-Parameters:
-
 **Result:** true if successful; otherwise false and @error is set.
 
 If the write concern does not dictate checking the result of the
@@ -28052,6 +28696,17 @@ not actually inserted on the MongoDB server or cluster.
 db\document\mongo_c_driver\mongoc_collection_insert_many(input_collection input_documents input_n_documents input_opts input_reply input_error)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_insert_many --
+
+Insert documents into a MongoDB collection.
+
+Parameters:
+
+</details>
+
 **C implementation:** [mongoc-collection.c:1276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1276)
 
 Source: [mongoc-collection.c:1250](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1250) · [mongoc-collection.h:140](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L140)
@@ -28061,6 +28716,8 @@ Source: [mongoc-collection.c:1250](https://github.com/mongodb/mongo-c-driver/blo
 
 <a id="method-capi_53b6480514cd2f3c"></a>
 ## `mongoc_collection_insert_one`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -28077,14 +28734,6 @@ Source: [mongoc-collection.c:1250](https://github.com/mongodb/mongo-c-driver/blo
 ```c
 MONGOC_EXPORT ( bool ) mongoc_collection_insert_one ( mongoc_collection_t * collection , const bson_t * document , const bson_t * opts , bson_t * reply , bson_error_t * error )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_insert_one --
-
-Insert a document into a MongoDB collection.
-
-Parameters:
 
 **Result:** true if successful; otherwise false and @error is set.
 
@@ -28133,6 +28782,17 @@ if: flag
 ```
 
 After this call the count is 1 for true and 0 for false.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_insert_one --
+
+Insert a document into a MongoDB collection.
+
+Parameters:
+
+</details>
 
 **C implementation:** [mongoc-collection.c:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1184)
 
@@ -28278,6 +28938,8 @@ Source: [mongoc-collection.h:180](https://github.com/mongodb/mongo-c-driver/blob
 <a id="method-capi_c127ac709206c0e0"></a>
 ## `mongoc_collection_rename`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -28294,7 +28956,18 @@ Source: [mongoc-collection.h:180](https://github.com/mongodb/mongo-c-driver/blob
 MONGOC_EXPORT ( bool ) mongoc_collection_rename ( mongoc_collection_t * collection , const char * new_db , const char * new_name , bool drop_target_before_rename , bson_error_t * error )
 ```
 
---------------------------------------------------------------------------
+**Result:** true on success; false on failure and @error is set.
+
+Side effects:
+
+**Call shape [`mongoc_collection_rename`](../db.lm2#L6062):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_collection_rename --
 
@@ -28310,15 +28983,7 @@ is set on failure.
 
 --------------------------------------------------------------------------
 
-**Result:** true on success; false on failure and @error is set.
-
-Side effects:
-
-**Call shape [`mongoc_collection_rename`](../db.lm2#L6062):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_collection_rename(input_collection input_new_db input_new_name input_drop_target_before_rename input_error)
-```
+</details>
 
 **C implementation:** [mongoc-collection.c:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2101)
 
@@ -28400,6 +29065,8 @@ Source: [mongoc-collection.h:172](https://github.com/mongodb/mongo-c-driver/blob
 <a id="method-capi_4be05e724b7e5959"></a>
 ## `mongoc_collection_set_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -28410,12 +29077,6 @@ Source: [mongoc-collection.h:172](https://github.com/mongodb/mongo-c-driver/blob
 ```c
 MONGOC_EXPORT ( void ) mongoc_collection_set_read_concern ( mongoc_collection_t * collection , const mongoc_read_concern_t * read_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_set_read_concern --
-
-Sets the default read concern for the collection instance.
 
 **Result:** None.
 
@@ -28430,6 +29091,15 @@ None.
 db\document\mongo_c_driver\mongoc_collection_set_read_concern(input_collection input_read_concern)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_set_read_concern --
+
+Sets the default read concern for the collection instance.
+
+</details>
+
 **C implementation:** [mongoc-collection.c:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1981)
 
 Source: [mongoc-collection.c:1964](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1964) · [mongoc-collection.h:242](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L242) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [mongoc-read-concern-private.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-concern-private.h#L32)
@@ -28439,6 +29109,8 @@ Source: [mongoc-collection.c:1964](https://github.com/mongodb/mongo-c-driver/blo
 
 <a id="method-capi_a8920181325acf9b"></a>
 ## `mongoc_collection_set_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -28450,12 +29122,6 @@ Source: [mongoc-collection.c:1964](https://github.com/mongodb/mongo-c-driver/blo
 ```c
 MONGOC_EXPORT ( void ) mongoc_collection_set_read_prefs ( mongoc_collection_t * collection , const mongoc_read_prefs_t * read_prefs )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_set_read_prefs --
-
-Sets the default read preferences for the collection instance.
 
 **Result:** None.
 
@@ -28470,6 +29136,15 @@ None.
 db\document\mongo_c_driver\mongoc_collection_set_read_prefs(input_collection input_read_prefs)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_set_read_prefs --
+
+Sets the default read preferences for the collection instance.
+
+</details>
+
 **C implementation:** [mongoc-collection.c:1924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-1924)
 
 Source: [mongoc-collection.c:1907](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.c#L1907) · [mongoc-collection.h:236](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-collection.h#L236) · [mongoc-collection-private.h:33](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-collection-private.h#L33) · [mongoc-read-prefs-private.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-prefs-private.h#L34)
@@ -28479,6 +29154,8 @@ Source: [mongoc-collection.c:1907](https://github.com/mongodb/mongo-c-driver/blo
 
 <a id="method-capi_e2f71d6fc130c937"></a>
 ## `mongoc_collection_set_write_concern`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -28490,12 +29167,6 @@ Source: [mongoc-collection.c:1907](https://github.com/mongodb/mongo-c-driver/blo
 ```c
 MONGOC_EXPORT ( void ) mongoc_collection_set_write_concern ( mongoc_collection_t * collection , const mongoc_write_concern_t * write_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_collection_set_write_concern --
-
-Sets the default write concern for the collection instance.
 
 **Result:** None.
 
@@ -28509,6 +29180,15 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_collection_set_write_concern(input_collection input_write_concern)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_collection_set_write_concern --
+
+Sets the default write concern for the collection instance.
+
+</details>
 
 **C implementation:** [mongoc-collection.c:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-collection.c&lang=en#line-2038)
 
@@ -29339,6 +30019,8 @@ Source: [mongoc-cursor.h:78](https://github.com/mongodb/mongo-c-driver/blob/78e3
 <a id="method-capi_b890b27a047bc83e"></a>
 ## `mongoc_database_add_user`
 
+mongoc_database_add_user:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -29355,8 +30037,6 @@ Source: [mongoc-cursor.h:78](https://github.com/mongodb/mongo-c-driver/blob/78e3
 ```c
 MONGOC_EXPORT ( bool ) mongoc_database_add_user ( mongoc_database_t * database , const char * username , const char * password , const bson_t * roles , const bson_t * custom_data , bson_error_t * error )
 ```
-
-mongoc_database_add_user:
 
 **Result:** None.
 Side effects: None.
@@ -29499,6 +30179,8 @@ Source: [mongoc-database.h:89](https://github.com/mongodb/mongo-c-driver/blob/78
 <a id="method-capi_193af88b3674d7e0"></a>
 ## `mongoc_database_copy`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -29510,13 +30192,6 @@ Source: [mongoc-database.h:89](https://github.com/mongodb/mongo-c-driver/blob/78
 ```c
 MONGOC_EXPORT ( mongoc_database_t * ) mongoc_database_copy ( mongoc_database_t * database ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_copy --
-
-Returns a copy of @database that needs to be freed by calling
-mongoc_database_destroy.
 
 **Result:** A copy of this database.
 
@@ -29530,6 +30205,16 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_database_copy(input_database)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_database_copy --
+
+Returns a copy of @database that needs to be freed by calling
+mongoc_database_destroy.
+
+</details>
 
 **C implementation:** [mongoc-database.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-170)
 
@@ -29574,6 +30259,8 @@ Source: [mongoc-database.h:113](https://github.com/mongodb/mongo-c-driver/blob/7
 <a id="method-capi_2a3491a3c9cfa3ee"></a>
 ## `mongoc_database_destroy`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -29583,12 +30270,6 @@ Source: [mongoc-database.h:113](https://github.com/mongodb/mongo-c-driver/blob/7
 ```c
 MONGOC_EXPORT ( void ) mongoc_database_destroy ( mongoc_database_t * database )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_destroy --
-
-Releases resources associated with @database.
 
 **Result:** None.
 
@@ -29621,6 +30302,15 @@ Use an isolated MongoDB instance with no TLS or SCRAM requirement. Supply its ad
 db\document\mongo_c_driver\mongoc_database_destroy(input_database)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_database_destroy --
+
+Releases resources associated with @database.
+
+</details>
+
 **C implementation:** [mongoc-database.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-103)
 
 Source: [mongoc-database.c:86](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L86) · [mongoc-database.h:57](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L57) · [mongoc-ping.c:84](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/examples/upstream/mongo_c_driver/src/libmongoc/examples/mongoc-ping.c#L84) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
@@ -29630,6 +30320,8 @@ Source: [mongoc-database.c:86](https://github.com/mongodb/mongo-c-driver/blob/78
 
 <a id="method-capi_f0dd057c68bc239f"></a>
 ## `mongoc_database_drop`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -29643,19 +30335,6 @@ Source: [mongoc-database.c:86](https://github.com/mongodb/mongo-c-driver/blob/78
 ```c
 MONGOC_EXPORT ( bool ) mongoc_database_drop ( mongoc_database_t * database , bson_error_t * error )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_drop --
-
-Requests that the MongoDB server drops @database, including all
-collections and indexes associated with @database.
-
-Make sure this is really what you want!
-
-may be set.
-
---------------------------------------------------------------------------
 
 **Result:** true if @database was dropped.
 
@@ -29680,6 +30359,22 @@ if: flag
 ```
 
 After this call the count is 1 for true and 0 for false.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_database_drop --
+
+Requests that the MongoDB server drops @database, including all
+collections and indexes associated with @database.
+
+Make sure this is really what you want!
+
+may be set.
+
+--------------------------------------------------------------------------
+
+</details>
 
 **C implementation:** [mongoc-database.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-320)
 
@@ -29847,6 +30542,8 @@ Source: [mongoc-database.h:40](https://github.com/mongodb/mongo-c-driver/blob/78
 <a id="method-capi_58cab381b953d989"></a>
 ## `mongoc_database_get_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -29858,12 +30555,6 @@ Source: [mongoc-database.h:40](https://github.com/mongodb/mongo-c-driver/blob/78
 ```c
 MONGOC_EXPORT ( const mongoc_read_concern_t * ) mongoc_database_get_read_concern ( const mongoc_database_t * database )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_get_read_concern --
-
-Fetches the read concern for @database.
 
 **Result:** A mongoc_read_concern_t that should not be modified or freed.
 
@@ -29877,6 +30568,15 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_database_get_read_concern(input_database)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_database_get_read_concern --
+
+Fetches the read concern for @database.
+
+</details>
 
 **C implementation:** [mongoc-database.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-520)
 
@@ -29918,6 +30618,8 @@ Source: [mongoc-database.h:119](https://github.com/mongodb/mongo-c-driver/blob/7
 <a id="method-capi_ae9a5d81f703d5bf"></a>
 ## `mongoc_database_get_write_concern`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -29929,12 +30631,6 @@ Source: [mongoc-database.h:119](https://github.com/mongodb/mongo-c-driver/blob/7
 ```c
 MONGOC_EXPORT ( const mongoc_write_concern_t * ) mongoc_database_get_write_concern ( const mongoc_database_t * database )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_get_write_concern --
-
-Fetches the write concern for @database.
 
 **Result:** A mongoc_write_concern_t that should not be modified or freed.
 
@@ -29949,6 +30645,15 @@ None.
 db\document\mongo_c_driver\mongoc_database_get_write_concern(input_database)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_database_get_write_concern --
+
+Fetches the write concern for @database.
+
+</details>
+
 **C implementation:** [mongoc-database.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-577)
 
 Source: [mongoc-database.c:560](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L560) · [mongoc-database.h:125](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L125) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36)
@@ -29958,6 +30663,8 @@ Source: [mongoc-database.c:560](https://github.com/mongodb/mongo-c-driver/blob/7
 
 <a id="method-capi_1e8a8612928f6ae1"></a>
 ## `mongoc_database_has_collection`
+
+mongoc_database_has_collection:
 
 ### Arguments
 
@@ -29972,8 +30679,6 @@ Source: [mongoc-database.c:560](https://github.com/mongodb/mongo-c-driver/blob/7
 ```c
 MONGOC_EXPORT ( bool ) mongoc_database_has_collection ( mongoc_database_t * database , const char * name , bson_error_t * error )
 ```
-
-mongoc_database_has_collection:
 
 **Result:** %true if @name exists, otherwise %false. @error may be set.
 
@@ -30140,6 +30845,8 @@ Source: [mongoc-database.h:43](https://github.com/mongodb/mongo-c-driver/blob/78
 <a id="method-capi_c227faaa14fe912d"></a>
 ## `mongoc_database_set_read_concern`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -30150,12 +30857,6 @@ Source: [mongoc-database.h:43](https://github.com/mongodb/mongo-c-driver/blob/78
 ```c
 MONGOC_EXPORT ( void ) mongoc_database_set_read_concern ( mongoc_database_t * database , const mongoc_read_concern_t * read_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_set_read_concern --
-
-Set the default read concern for @database.
 
 **Result:** None.
 
@@ -30170,6 +30871,15 @@ None.
 db\document\mongo_c_driver\mongoc_database_set_read_concern(input_database input_read_concern)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_database_set_read_concern --
+
+Set the default read concern for @database.
+
+</details>
+
 **C implementation:** [mongoc-database.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-545)
 
 Source: [mongoc-database.c:528](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L528) · [mongoc-database.h:134](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L134) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36) · [mongoc-read-concern-private.h:32](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-concern-private.h#L32)
@@ -30179,6 +30889,8 @@ Source: [mongoc-database.c:528](https://github.com/mongodb/mongo-c-driver/blob/7
 
 <a id="method-capi_1e3e7c19417fcc2a"></a>
 ## `mongoc_database_set_read_prefs`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -30190,12 +30902,6 @@ Source: [mongoc-database.c:528](https://github.com/mongodb/mongo-c-driver/blob/7
 ```c
 MONGOC_EXPORT ( void ) mongoc_database_set_read_prefs ( mongoc_database_t * database , const mongoc_read_prefs_t * read_prefs )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_set_read_prefs --
-
-Sets the default read preferences for @database.
 
 **Result:** None.
 
@@ -30210,6 +30916,15 @@ None.
 db\document\mongo_c_driver\mongoc_database_set_read_prefs(input_database input_read_prefs)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_database_set_read_prefs --
+
+Sets the default read preferences for @database.
+
+</details>
+
 **C implementation:** [mongoc-database.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-488)
 
 Source: [mongoc-database.c:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.c#L471) · [mongoc-database.h:122](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-database.h#L122) · [mongoc-database-private.h:36](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-database-private.h#L36) · [mongoc-read-prefs-private.h:34](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-read-prefs-private.h#L34)
@@ -30219,6 +30934,8 @@ Source: [mongoc-database.c:471](https://github.com/mongodb/mongo-c-driver/blob/7
 
 <a id="method-capi_e68d6d039cafa679"></a>
 ## `mongoc_database_set_write_concern`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -30230,12 +30947,6 @@ Source: [mongoc-database.c:471](https://github.com/mongodb/mongo-c-driver/blob/7
 ```c
 MONGOC_EXPORT ( void ) mongoc_database_set_write_concern ( mongoc_database_t * database , const mongoc_write_concern_t * write_concern )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_database_set_write_concern --
-
-Set the default write concern for @database.
 
 **Result:** None.
 
@@ -30249,6 +30960,15 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_database_set_write_concern(input_database input_write_concern)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_database_set_write_concern --
+
+Set the default write concern for @database.
+
+</details>
 
 **C implementation:** [mongoc-database.c:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-database.c&lang=en#line-602)
 
@@ -30402,6 +31122,8 @@ Source: [mongoc-find-and-modify.h:77](https://github.com/mongodb/mongo-c-driver/
 <a id="method-capi_3dcb365069e0b5c5"></a>
 ## `mongoc_find_and_modify_opts_destroy`
 
+mongoc_find_and_modify_opts_destroy:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -30411,8 +31133,6 @@ Source: [mongoc-find-and-modify.h:77](https://github.com/mongodb/mongo-c-driver/
 ```c
 MONGOC_EXPORT ( void ) mongoc_find_and_modify_opts_destroy ( mongoc_find_and_modify_opts_t * opts )
 ```
-
-mongoc_find_and_modify_opts_destroy:
 
 **Native result:** `void`.
 
@@ -30652,6 +31372,8 @@ Source: [mongoc-find-and-modify.h:50](https://github.com/mongodb/mongo-c-driver/
 <a id="method-capi_82c3f46460bc4790"></a>
 ## `mongoc_find_and_modify_opts_new`
 
+mongoc_find_and_modify_new:
+
 ### Arguments
 
 No arguments.
@@ -30662,10 +31384,6 @@ No arguments.
 MONGOC_EXPORT ( mongoc_find_and_modify_opts_t * ) mongoc_find_and_modify_opts_new ( void ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-mongoc_find_and_modify_new:
-
-Create a new mongoc_find_and_modify_t.
-
 **Result:** A newly allocated mongoc_find_and_modify_t. This should be freed
 with mongoc_find_and_modify_destroy().
 
@@ -30674,6 +31392,13 @@ with mongoc_find_and_modify_destroy().
 ```lm2
 db\document\mongo_c_driver\mongoc_find_and_modify_opts_new()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Create a new mongoc_find_and_modify_t.
+
+</details>
 
 **C implementation:** [mongoc-find-and-modify.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-find-and-modify.c&lang=en#line-36)
 
@@ -30871,6 +31596,8 @@ Source: [mongoc-find-and-modify.h:47](https://github.com/mongodb/mongo-c-driver/
 <a id="method-capi_708b6ea3ca496f2e"></a>
 ## `mongoc_get_major_version`
 
+mongoc_get_major_version:
+
 ### Arguments
 
 No arguments.
@@ -30881,13 +31608,16 @@ No arguments.
 BSON_BEGIN_DECLS MONGOC_EXPORT ( int ) mongoc_get_major_version ( void )
 ```
 
-mongoc_get_major_version:
-
-Helper function to return the runtime major version of the library.
-
 **Native result:** `int`.
 
 **Call form `mongoc_get_major_version`:** the extracted source declaration is unresolved
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Helper function to return the runtime major version of the library.
+
+</details>
 
 **C implementation:** [mongoc-version-functions.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-28)
 
@@ -30899,6 +31629,8 @@ Source: [mongoc-version-functions.c:22](https://github.com/mongodb/mongo-c-drive
 <a id="method-capi_d8f7acbed96bcb13"></a>
 ## `mongoc_get_micro_version`
 
+mongoc_get_micro_version:
+
 ### Arguments
 
 No arguments.
@@ -30909,10 +31641,6 @@ No arguments.
 MONGOC_EXPORT ( int ) mongoc_get_micro_version ( void )
 ```
 
-mongoc_get_micro_version:
-
-Helper function to return the runtime micro version of the library.
-
 **Native result:** `int`.
 
 **Call shape [`mongoc_get_micro_version`](../db.lm2#L9763):**
@@ -30920,6 +31648,13 @@ Helper function to return the runtime micro version of the library.
 ```lm2
 db\document\mongo_c_driver\mongoc_get_micro_version()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Helper function to return the runtime micro version of the library.
+
+</details>
 
 **C implementation:** [mongoc-version-functions.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-51)
 
@@ -30931,6 +31666,8 @@ Source: [mongoc-version-functions.c:45](https://github.com/mongodb/mongo-c-drive
 <a id="method-capi_2d2a1fdcf00c9800"></a>
 ## `mongoc_get_minor_version`
 
+mongoc_get_minor_version:
+
 ### Arguments
 
 No arguments.
@@ -30941,10 +31678,6 @@ No arguments.
 MONGOC_EXPORT ( int ) mongoc_get_minor_version ( void )
 ```
 
-mongoc_get_minor_version:
-
-Helper function to return the runtime minor version of the library.
-
 **Native result:** `int`.
 
 **Call shape [`mongoc_get_minor_version`](../db.lm2#L9769):**
@@ -30952,6 +31685,13 @@ Helper function to return the runtime minor version of the library.
 ```lm2
 db\document\mongo_c_driver\mongoc_get_minor_version()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Helper function to return the runtime minor version of the library.
+
+</details>
 
 **C implementation:** [mongoc-version-functions.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-40)
 
@@ -30963,6 +31703,8 @@ Source: [mongoc-version-functions.c:34](https://github.com/mongodb/mongo-c-drive
 <a id="method-capi_3413b52c6eb58a36"></a>
 ## `mongoc_get_version`
 
+mongoc_get_version:
+
 ### Arguments
 
 No arguments.
@@ -30972,10 +31714,6 @@ No arguments.
 ```c
 MONGOC_EXPORT ( const char * ) mongoc_get_version ( void )
 ```
-
-mongoc_get_version:
-
-Helper function to return the runtime string version of the library.
 
 **Native result:** `const char *`.
 
@@ -30996,6 +31734,13 @@ int: hasAddress address != 0
 ```
 
 Zero means there is no address. For a nonzero result the library determines how long it is valid.
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Helper function to return the runtime string version of the library.
+
+</details>
 
 **C implementation:** [mongoc-version-functions.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-version-functions.c&lang=en#line-62)
 
@@ -31396,6 +32141,8 @@ Source: [mongoc-gridfs-bucket.h:61](https://github.com/mongodb/mongo-c-driver/bl
 <a id="method-capi_91a8c83dfb280e14"></a>
 ## `mongoc_gridfs_create_file`
 
+create an empty gridfs file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -31408,8 +32155,6 @@ Source: [mongoc-gridfs-bucket.h:61](https://github.com/mongodb/mongo-c-driver/bl
 ```c
 MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_create_file ( mongoc_gridfs_t * gridfs , mongoc_gridfs_file_opt_t * opt ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-create an empty gridfs file
 
 **Native result:** `mongoc_gridfs_file_t *`.
 
@@ -31429,6 +32174,8 @@ Source: [mongoc-gridfs.c:295](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_320b9d92fb824ce3"></a>
 ## `mongoc_gridfs_create_file_from_stream`
 
+create a gridfs file from a stream
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -31443,10 +32190,6 @@ Source: [mongoc-gridfs.c:295](https://github.com/mongodb/mongo-c-driver/blob/78e
 MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_create_file_from_stream ( mongoc_gridfs_t * gridfs , mongoc_stream_t * stream , mongoc_gridfs_file_opt_t * opt ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-create a gridfs file from a stream
-
-The stream is fully consumed in creating the file
-
 **Native result:** `mongoc_gridfs_file_t *`.
 
 **Call shape [`mongoc_gridfs_create_file_from_stream`](../db.lm2#L7643):**
@@ -31454,6 +32197,13 @@ The stream is fully consumed in creating the file
 ```lm2
 db\document\mongo_c_driver\mongoc_gridfs_create_file_from_stream(input_gridfs input_stream input_opt)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+The stream is fully consumed in creating the file
+
+</details>
 
 **C implementation:** [mongoc-gridfs.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs.c&lang=en#line-245)
 
@@ -31936,6 +32686,8 @@ Source: [mongoc-gridfs-file-list.h:35](https://github.com/mongodb/mongo-c-driver
 <a id="method-capi_5c00fe38b0b00cc4"></a>
 ## `mongoc_gridfs_file_readv`
 
+readv against a gridfs file timeout_msec is unused
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -31951,8 +32703,6 @@ Source: [mongoc-gridfs-file-list.h:35](https://github.com/mongodb/mongo-c-driver
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_gridfs_file_readv ( mongoc_gridfs_file_t * file , mongoc_iovec_t * iov , size_t iovcnt , size_t min_bytes , uint32_t timeout_msec )
 ```
-
-readv against a gridfs file timeout_msec is unused
 
 **Native result:** `ssize_t`.
 
@@ -32003,6 +32753,8 @@ Source: [mongoc-gridfs-file.h:95](https://github.com/mongodb/mongo-c-driver/blob
 <a id="method-capi_bd2c6530f2e16e42"></a>
 ## `mongoc_gridfs_file_save`
 
+save a gridfs file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -32014,8 +32766,6 @@ Source: [mongoc-gridfs-file.h:95](https://github.com/mongodb/mongo-c-driver/blob
 ```c
 MONGOC_EXPORT ( bool ) mongoc_gridfs_file_save ( mongoc_gridfs_file_t * file )
 ```
-
-save a gridfs file
 
 **Native result:** `bool`.
 
@@ -32049,6 +32799,8 @@ Source: [mongoc-gridfs-file.c:128](https://github.com/mongodb/mongo-c-driver/blo
 <a id="method-capi_e863845ad338e6bb"></a>
 ## `mongoc_gridfs_file_seek`
 
+mongoc_gridfs_file_seek:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -32063,7 +32815,17 @@ Source: [mongoc-gridfs-file.c:128](https://github.com/mongodb/mongo-c-driver/blo
 MONGOC_EXPORT ( int ) mongoc_gridfs_file_seek ( mongoc_gridfs_file_t * file , int64_t delta , int whence )
 ```
 
-mongoc_gridfs_file_seek:
+**Result:** 0 on success.
+-1 on error, and errno set to indicate the error.
+
+**Call shape [`mongoc_gridfs_file_seek`](../db.lm2#L7443):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Adjust the file position pointer in `file` by `delta`, starting from the
 position `whence`. The `whence` argument is interpreted as in fseek(2):
@@ -32074,14 +32836,7 @@ SEEK_END    Move `delta` from the end-of-file.
 
 Parameters:
 
-**Result:** 0 on success.
--1 on error, and errno set to indicate the error.
-
-**Call shape [`mongoc_gridfs_file_seek`](../db.lm2#L7443):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_gridfs_file_seek(input_file input_delta input_whence)
-```
+</details>
 
 **C implementation:** [mongoc-gridfs-file.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-991)
 
@@ -32180,6 +32935,8 @@ Source: [mongoc-gridfs-file.h:54](https://github.com/mongodb/mongo-c-driver/blob
 <a id="method-capi_a1343593185949e7"></a>
 ## `mongoc_gridfs_file_set_id`
 
+mongoc_gridfs_file_set_id:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -32194,11 +32951,6 @@ Source: [mongoc-gridfs-file.h:54](https://github.com/mongodb/mongo-c-driver/blob
 MONGOC_EXPORT ( bool ) mongoc_gridfs_file_set_id ( mongoc_gridfs_file_t * file , const bson_value_t * id , bson_error_t * error )
 ```
 
-mongoc_gridfs_file_set_id:
-
-the user can set the files_id to an id of any type. Must be called before
-mongoc_gridfs_file_save.
-
 **Native result:** `bool`.
 
 **Call shape [`mongoc_gridfs_file_set_id`](../db.lm2#L7499):**
@@ -32206,6 +32958,14 @@ mongoc_gridfs_file_save.
 ```lm2
 db\document\mongo_c_driver\mongoc_gridfs_file_set_id(input_file input_id input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+the user can set the files_id to an id of any type. Must be called before
+mongoc_gridfs_file_save.
+
+</details>
 
 **C implementation:** [mongoc-gridfs-file.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-gridfs-file.c&lang=en#line-117)
 
@@ -32305,6 +33065,8 @@ Source: [mongoc-gridfs-file.h:80](https://github.com/mongodb/mongo-c-driver/blob
 <a id="method-capi_02abac9502156dd5"></a>
 ## `mongoc_gridfs_file_writev`
 
+writev against a gridfs file timeout_msec is unused
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -32319,8 +33081,6 @@ Source: [mongoc-gridfs-file.h:80](https://github.com/mongodb/mongo-c-driver/blob
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_gridfs_file_writev ( mongoc_gridfs_file_t * file , const mongoc_iovec_t * iov , size_t iovcnt , uint32_t timeout_msec )
 ```
-
-writev against a gridfs file timeout_msec is unused
 
 **Native result:** `ssize_t`.
 
@@ -32340,6 +33100,8 @@ Source: [mongoc-gridfs-file.c:497](https://github.com/mongodb/mongo-c-driver/blo
 <a id="method-capi_9e51e273062c524f"></a>
 ## `mongoc_gridfs_find_one_by_filename`
 
+find a single gridfs file by filename
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -32353,8 +33115,6 @@ Source: [mongoc-gridfs-file.c:497](https://github.com/mongodb/mongo-c-driver/blo
 ```c
 MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_find_one_by_filename ( mongoc_gridfs_t * gridfs , const char * filename , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-find a single gridfs file by filename
 
 **Native result:** `mongoc_gridfs_file_t *`.
 
@@ -32374,6 +33134,8 @@ Source: [mongoc-gridfs.c:220](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_32731cef5b4629d3"></a>
 ## `mongoc_gridfs_find_one_with_opts`
 
+find a single gridfs file
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -32388,8 +33150,6 @@ Source: [mongoc-gridfs.c:220](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( mongoc_gridfs_file_t * ) mongoc_gridfs_find_one_with_opts ( mongoc_gridfs_t * gridfs , const bson_t * filter , const bson_t * opts , bson_error_t * error ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-find a single gridfs file
 
 **Native result:** `mongoc_gridfs_file_t *`.
 
@@ -32409,6 +33169,8 @@ Source: [mongoc-gridfs.c:187](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_8dcf2ee906015526"></a>
 ## `mongoc_gridfs_find_with_opts`
 
+find all matching gridfs files
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -32422,8 +33184,6 @@ Source: [mongoc-gridfs.c:187](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( mongoc_gridfs_file_list_t * ) mongoc_gridfs_find_with_opts ( mongoc_gridfs_t * gridfs , const bson_t * filter , const bson_t * opts ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
-find all matching gridfs files
 
 **Native result:** `mongoc_gridfs_file_list_t *`.
 
@@ -32473,6 +33233,8 @@ Source: [mongoc-gridfs.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3
 <a id="method-capi_f388a19506fedf40"></a>
 ## `mongoc_gridfs_get_files`
 
+accessor functions for collections
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -32484,8 +33246,6 @@ Source: [mongoc-gridfs.h:65](https://github.com/mongodb/mongo-c-driver/blob/78e3
 ```c
 MONGOC_EXPORT ( mongoc_collection_t * ) mongoc_gridfs_get_files ( mongoc_gridfs_t * gridfs )
 ```
-
-accessor functions for collections
 
 **Native result:** `mongoc_collection_t *`.
 
@@ -32537,6 +33297,8 @@ Source: [mongoc-gridfs.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3
 <a id="method-capi_be90ed8e12fcbce7"></a>
 ## `mongoc_handshake_data_append`
 
+Set some values in our global handshake struct. These values will be sent to the server as part of the initial connection handshake (hello). If this function is called more than once, or after we've connected to a mongod, then it will do nothing and return false. It will return true if it successfully sets the values.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -32551,13 +33313,16 @@ Source: [mongoc-gridfs.h:68](https://github.com/mongodb/mongo-c-driver/blob/78e3
 BSON_BEGIN_DECLS MONGOC_EXPORT ( bool ) mongoc_handshake_data_append ( const char * driver_name , const char * driver_version , const char * platform )
 ```
 
-Set some values in our global handshake struct. These values will be sent to the server as part of the initial connection handshake (hello). If this function is called more than once, or after we've connected to a mongod, then it will do nothing and return false. It will return true if it successfully sets the values.
-
-All arguments are optional.
-
 **Native result:** `bool`.
 
 **Call form `mongoc_handshake_data_append`:** the extracted source declaration is unresolved
+
+<details>
+<summary>Details from the library documentation</summary>
+
+All arguments are optional.
+
+</details>
 
 **C implementation:** [mongoc-handshake.c:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-handshake.c&lang=en#line-892)
 
@@ -33559,6 +34324,8 @@ Source: [mongoc-rand.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_acaf6a5cb682181a"></a>
 ## `mongoc_read_concern_append`
 
+mongoc_read_concern_append:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -33571,8 +34338,6 @@ Source: [mongoc-rand.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( bool ) mongoc_read_concern_append ( mongoc_read_concern_t * read_concern , bson_t * doc )
 ```
-
-mongoc_read_concern_append:
 
 **Native result:** `bool`.
 
@@ -33622,6 +34387,8 @@ Source: [mongoc-read-concern.h:41](https://github.com/mongodb/mongo-c-driver/blo
 <a id="method-capi_632f04f51e4b4889"></a>
 ## `mongoc_read_concern_destroy`
 
+mongoc_read_concern_destroy:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -33631,8 +34398,6 @@ Source: [mongoc-read-concern.h:41](https://github.com/mongodb/mongo-c-driver/blo
 ```c
 MONGOC_EXPORT ( void ) mongoc_read_concern_destroy ( mongoc_read_concern_t * read_concern )
 ```
-
-mongoc_read_concern_destroy:
 
 **Native result:** `void`.
 
@@ -33682,6 +34447,8 @@ Source: [mongoc-read-concern.h:45](https://github.com/mongodb/mongo-c-driver/blo
 <a id="method-capi_f105d281b8fd6478"></a>
 ## `mongoc_read_concern_is_default`
 
+mongoc_read_concern_is_default:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -33693,8 +34460,6 @@ Source: [mongoc-read-concern.h:45](https://github.com/mongodb/mongo-c-driver/blo
 ```c
 MONGOC_EXPORT ( bool ) mongoc_read_concern_is_default ( const mongoc_read_concern_t * read_concern )
 ```
-
-mongoc_read_concern_is_default:
 
 **Native result:** `bool`.
 
@@ -33728,6 +34493,8 @@ Source: [mongoc-read-concern.c:146](https://github.com/mongodb/mongo-c-driver/bl
 <a id="method-capi_0545975fead978a5"></a>
 ## `mongoc_read_concern_new`
 
+mongoc_read_concern_new:
+
 ### Arguments
 
 No arguments.
@@ -33738,10 +34505,6 @@ No arguments.
 MONGOC_EXPORT ( mongoc_read_concern_t * ) mongoc_read_concern_new ( void ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-mongoc_read_concern_new:
-
-Create a new mongoc_read_concern_t.
-
 **Result:** A newly allocated mongoc_read_concern_t. This should be freed
 with mongoc_read_concern_destroy().
 
@@ -33750,6 +34513,13 @@ with mongoc_read_concern_destroy().
 ```lm2
 db\document\mongo_c_driver\mongoc_read_concern_new()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Create a new mongoc_read_concern_t.
+
+</details>
 
 **C implementation:** [mongoc-read-concern.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-read-concern.c&lang=en#line-39)
 
@@ -33760,6 +34530,8 @@ Source: [mongoc-read-concern.c:30](https://github.com/mongodb/mongo-c-driver/blo
 
 <a id="method-capi_6143f8da6f1b45e0"></a>
 ## `mongoc_read_concern_set_level`
+
+mongoc_read_concern_set_level:
 
 ### Arguments
 
@@ -33773,8 +34545,6 @@ Source: [mongoc-read-concern.c:30](https://github.com/mongodb/mongo-c-driver/blo
 ```c
 MONGOC_EXPORT ( bool ) mongoc_read_concern_set_level ( mongoc_read_concern_t * read_concern , const char * level )
 ```
-
-mongoc_read_concern_set_level:
 
 **Native result:** `bool`.
 
@@ -34493,6 +35263,8 @@ Source: [mongoc-server-api.h:34](https://github.com/mongodb/mongo-c-driver/blob/
 <a id="method-capi_150e9a2c27339418"></a>
 ## `mongoc_server_description_compressor_id`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -34505,12 +35277,6 @@ Source: [mongoc-server-api.h:34](https://github.com/mongodb/mongo-c-driver/blob/
 MONGOC_EXPORT ( int32_t ) mongoc_server_description_compressor_id ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_compressor_id --
-
-Get the compressor id if compression was negotiated.
-
 **Result:** The compressor ID, or -1 if none was negotiated.
 
 --------------------------------------------------------------------------
@@ -34520,6 +35286,15 @@ Get the compressor id if compression was negotiated.
 ```lm2
 db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_server_description_compressor_id --
+
+Get the compressor id if compression was negotiated.
+
+</details>
 
 **C implementation:** [mongoc-server-description.c:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-1096)
 
@@ -34531,6 +35306,8 @@ Source: [mongoc-server-description.c:1082](https://github.com/mongodb/mongo-c-dr
 <a id="method-capi_6c47ccfffe14109a"></a>
 ## `mongoc_server_description_destroy`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -34540,13 +35317,6 @@ Source: [mongoc-server-description.c:1082](https://github.com/mongodb/mongo-c-dr
 ```c
 MONGOC_EXPORT ( void ) mongoc_server_description_destroy ( mongoc_server_description_t * description )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_server_description_destroy --
-
-Destroy allocated resources within @description and free
-.
 
 **Result:** None.
 
@@ -34561,6 +35331,16 @@ None.
 db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_server_description_destroy --
+
+Destroy allocated resources within @description and free
+.
+
+</details>
+
 **C implementation:** [mongoc-server-description.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-170)
 
 Source: [mongoc-server-description.c:153](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L153) · [mongoc-server-description.h:33](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L33)
@@ -34570,6 +35350,8 @@ Source: [mongoc-server-description.c:153](https://github.com/mongodb/mongo-c-dri
 
 <a id="method-capi_34bf35f23fc9ef8f"></a>
 ## `mongoc_server_description_hello_response`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -34583,12 +35365,6 @@ Source: [mongoc-server-description.c:153](https://github.com/mongodb/mongo-c-dri
 MONGOC_EXPORT ( const bson_t * ) mongoc_server_description_hello_response ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_hello_response --
-
-Return this server's most recent "hello" command response.
-
 **Result:** A reference to a BSON document, owned by the server description.
 
 --------------------------------------------------------------------------
@@ -34599,6 +35375,15 @@ Return this server's most recent "hello" command response.
 db\document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_server_description_hello_response --
+
+Return this server's most recent "hello" command response.
+
+</details>
+
 **C implementation:** [mongoc-server-description.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-388)
 
 Source: [mongoc-server-description.c:374](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L374) · [mongoc-server-description.h:54](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L54)
@@ -34608,6 +35393,8 @@ Source: [mongoc-server-description.c:374](https://github.com/mongodb/mongo-c-dri
 
 <a id="method-capi_5ad61c260c825085"></a>
 ## `mongoc_server_description_host`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -34621,12 +35408,6 @@ Source: [mongoc-server-description.c:374](https://github.com/mongodb/mongo-c-dri
 MONGOC_EXPORT ( const mongoc_host_list_t * ) mongoc_server_description_host ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_host --
-
-Return a reference to the host associated with this server description.
-
 **Result:** This server description's host, a const mongoc_host_list_t *.
 
 --------------------------------------------------------------------------
@@ -34637,6 +35418,15 @@ Return a reference to the host associated with this server description.
 db\document\mongo_c_driver\mongoc_server_description_host(input_description)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_server_description_host --
+
+Return a reference to the host associated with this server description.
+
+</details>
+
 **C implementation:** [mongoc-server-description.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-298)
 
 Source: [mongoc-server-description.c:284](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L284) · [mongoc-server-description.h:42](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L42)
@@ -34646,6 +35436,8 @@ Source: [mongoc-server-description.c:284](https://github.com/mongodb/mongo-c-dri
 
 <a id="method-capi_294766b31bfe571c"></a>
 ## `mongoc_server_description_id`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -34659,12 +35451,6 @@ Source: [mongoc-server-description.c:284](https://github.com/mongodb/mongo-c-dri
 MONGOC_EXPORT ( uint32_t ) mongoc_server_description_id ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_id --
-
-Get the id of this server.
-
 **Result:** Server's id.
 
 --------------------------------------------------------------------------
@@ -34674,6 +35460,15 @@ Get the id of this server.
 ```lm2
 db\document\mongo_c_driver\mongoc_server_description_id(input_description)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_server_description_id --
+
+Get the id of this server.
+
+</details>
 
 **C implementation:** [mongoc-server-description.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-279)
 
@@ -34715,6 +35510,8 @@ Source: [mongoc-server-description.h:45](https://github.com/mongodb/mongo-c-driv
 <a id="method-capi_8ddcb4be36e473f0"></a>
 ## `mongoc_server_description_new_copy`
 
+-------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -34727,14 +35524,6 @@ Source: [mongoc-server-description.h:45](https://github.com/mongodb/mongo-c-driv
 MONGOC_EXPORT ( mongoc_server_description_t * ) mongoc_server_description_new_copy ( const mongoc_server_description_t * description ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
--------------------------------------------------------------------------
-
-mongoc_server_description_new_copy --
-
-A copy of a server description that you must destroy, or NULL.
-
--------------------------------------------------------------------------
-
 **Native result:** `mongoc_server_description_t *`.
 
 **Call shape [`mongoc_server_description_new_copy`](../db.lm2#L11659):**
@@ -34742,6 +35531,17 @@ A copy of a server description that you must destroy, or NULL.
 ```lm2
 db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_server_description_new_copy --
+
+A copy of a server description that you must destroy, or NULL.
+
+-------------------------------------------------------------------------
+
+</details>
 
 **C implementation:** [mongoc-server-description.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-773)
 
@@ -34752,6 +35552,8 @@ Source: [mongoc-server-description.c:763](https://github.com/mongodb/mongo-c-dri
 
 <a id="method-capi_54f8429186d36130"></a>
 ## `mongoc_server_description_round_trip_time`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -34765,13 +35567,6 @@ Source: [mongoc-server-description.c:763](https://github.com/mongodb/mongo-c-dri
 MONGOC_EXPORT ( int64_t ) mongoc_server_description_round_trip_time ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_round_trip_time --
-
-Get the round trip time of this server, which is the client's
-measurement of the duration of a "hello" command.
-
 **Result:** The server's round trip time in milliseconds.
 
 --------------------------------------------------------------------------
@@ -34782,6 +35577,16 @@ measurement of the duration of a "hello" command.
 db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_server_description_round_trip_time --
+
+Get the round trip time of this server, which is the client's
+measurement of the duration of a "hello" command.
+
+</details>
+
 **C implementation:** [mongoc-server-description.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-324)
 
 Source: [mongoc-server-description.c:309](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.c#L309) · [mongoc-server-description.h:48](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-server-description.h#L48)
@@ -34791,6 +35596,8 @@ Source: [mongoc-server-description.c:309](https://github.com/mongodb/mongo-c-dri
 
 <a id="method-capi_9eb2cb95d69508e0"></a>
 ## `mongoc_server_description_type`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -34804,13 +35611,6 @@ Source: [mongoc-server-description.c:309](https://github.com/mongodb/mongo-c-dri
 MONGOC_EXPORT ( const char * ) mongoc_server_description_type ( const mongoc_server_description_t * description )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_server_description_type --
-
-Get this server's type, one of the types defined in the Server
-Discovery And Monitoring Spec.
-
 **Result:** A string.
 
 --------------------------------------------------------------------------
@@ -34820,6 +35620,16 @@ Discovery And Monitoring Spec.
 ```lm2
 db\document\mongo_c_driver\mongoc_server_description_type(input_description)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_server_description_type --
+
+Get this server's type, one of the types defined in the Server
+Discovery And Monitoring Spec.
+
+</details>
 
 **C implementation:** [mongoc-server-description.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=en#line-344)
 
@@ -35877,6 +36687,8 @@ Source: [mongoc-stream.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3
 <a id="method-capi_007c555a6672ac0a"></a>
 ## `mongoc_stream_close`
 
+mongoc_stream_close:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -35888,8 +36700,6 @@ Source: [mongoc-stream.h:81](https://github.com/mongodb/mongo-c-driver/blob/78e3
 ```c
 MONGOC_EXPORT ( int ) mongoc_stream_close ( mongoc_stream_t * stream )
 ```
-
-mongoc_stream_close:
 
 **Result:** 0 on success, -1 on failure.
 
@@ -35909,6 +36719,8 @@ Source: [mongoc-stream.c:48](https://github.com/mongodb/mongo-c-driver/blob/78e3
 <a id="method-capi_9858a54ecd60c858"></a>
 ## `mongoc_stream_destroy`
 
+mongoc_stream_destroy:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -35918,8 +36730,6 @@ Source: [mongoc-stream.c:48](https://github.com/mongodb/mongo-c-driver/blob/78e3
 ```c
 MONGOC_EXPORT ( void ) mongoc_stream_destroy ( mongoc_stream_t * stream )
 ```
-
-mongoc_stream_destroy:
 
 **Native result:** `void`.
 
@@ -35939,6 +36749,8 @@ Source: [mongoc-stream.c:100](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_b1445432eb2e2514"></a>
 ## `mongoc_stream_failed`
 
+mongoc_stream_failed:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -35948,8 +36760,6 @@ Source: [mongoc-stream.c:100](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( void ) mongoc_stream_failed ( mongoc_stream_t * stream )
 ```
-
-mongoc_stream_failed:
 
 **Native result:** `void`.
 
@@ -36061,6 +36871,8 @@ Source: [mongoc-stream-file.h:35](https://github.com/mongodb/mongo-c-driver/blob
 <a id="method-capi_96ed72cf085d70a2"></a>
 ## `mongoc_stream_flush`
 
+mongoc_stream_flush:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -36072,8 +36884,6 @@ Source: [mongoc-stream-file.h:35](https://github.com/mongodb/mongo-c-driver/blob
 ```c
 MONGOC_EXPORT ( int ) mongoc_stream_flush ( mongoc_stream_t * stream )
 ```
-
-mongoc_stream_flush:
 
 **Result:** 0 on success, -1 on failure.
 
@@ -36211,6 +37021,8 @@ Source: [mongoc-stream.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3
 <a id="method-capi_c44f81b93fff1c36"></a>
 ## `mongoc_stream_read`
 
+mongoc_stream_read:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -36226,8 +37038,6 @@ Source: [mongoc-stream.h:96](https://github.com/mongodb/mongo-c-driver/blob/78e3
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_stream_read ( mongoc_stream_t * stream , void * buf , size_t count , size_t min_bytes , int32_t timeout_msec )
 ```
-
-mongoc_stream_read:
 
 **Result:** -1 on failure, otherwise the number of bytes read.
 
@@ -36247,6 +37057,8 @@ Source: [mongoc-stream.c:243](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_c1f77bd7e501e69f"></a>
 ## `mongoc_stream_readv`
 
+mongoc_stream_readv:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -36262,8 +37074,6 @@ Source: [mongoc-stream.c:243](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_stream_readv ( mongoc_stream_t * stream , mongoc_iovec_t * iov , size_t iovcnt , size_t min_bytes , int32_t timeout_msec )
 ```
-
-mongoc_stream_readv:
 
 **Result:** the number of bytes read or -1 on failure.
 
@@ -36437,6 +37247,8 @@ Source: [mongoc-stream.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3
 <a id="method-capi_e4c0f0934d894425"></a>
 ## `mongoc_stream_tls_handshake`
 
+mongoc_stream_tls_handshake:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -36453,10 +37265,6 @@ Source: [mongoc-stream.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3
 MONGOC_EXPORT ( bool ) mongoc_stream_tls_handshake ( mongoc_stream_t * stream , const char * host , int32_t timeout_msec , int * events , bson_error_t * error )
 ```
 
-mongoc_stream_tls_handshake:
-
-Performs TLS handshake dance
-
 **Native result:** `bool`.
 
 **Call shape [`mongoc_stream_tls_handshake`](../db.lm2#L8011):**
@@ -36464,6 +37272,13 @@ Performs TLS handshake dance
 ```lm2
 db\document\mongo_c_driver\mongoc_stream_tls_handshake(input_stream input_host input_timeout_msec input_events input_error)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Performs TLS handshake dance
+
+</details>
 
 **C implementation:** [mongoc-stream-tls.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=en#line-61)
 
@@ -36508,6 +37323,8 @@ Source: [mongoc-stream-tls.h:38](https://github.com/mongodb/mongo-c-driver/blob/
 <a id="method-capi_26ab5e748308fd26"></a>
 ## `mongoc_stream_tls_new_with_hostname`
 
+mongoc_stream_tls_new_with_hostname creates a TLS stream.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -36523,12 +37340,6 @@ Source: [mongoc-stream-tls.h:38](https://github.com/mongodb/mongo-c-driver/blob/
 MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_tls_new_with_hostname ( mongoc_stream_t * base_stream , const char * host , mongoc_ssl_opt_t * opt , int client ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-mongoc_stream_tls_new_with_hostname creates a TLS stream.
-
-Side effect: May set opt->allow_invalid_hostname to true.
-
-Returns a new stream on success. Returns `NULL` on failure.
-
 **Native result:** `mongoc_stream_t *`.
 
 **Call shape [`mongoc_stream_tls_new_with_hostname`](../db.lm2#L8030):**
@@ -36536,6 +37347,15 @@ Returns a new stream on success. Returns `NULL` on failure.
 ```lm2
 db\document\mongo_c_driver\mongoc_stream_tls_new_with_hostname(input_base_stream input_host input_opt input_client)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Side effect: May set opt->allow_invalid_hostname to true.
+
+Returns a new stream on success. Returns `NULL` on failure.
+
+</details>
 
 **C implementation:** [mongoc-stream-tls.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls.c&lang=en#line-141)
 
@@ -36546,6 +37366,8 @@ Source: [mongoc-stream-tls.c:130](https://github.com/mongodb/mongo-c-driver/blob
 
 <a id="method-capi_e1e21fa4cfa3d9d6"></a>
 ## `mongoc_stream_tls_openssl_new`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -36562,7 +37384,17 @@ Source: [mongoc-stream-tls.c:130](https://github.com/mongodb/mongo-c-driver/blob
 BSON_BEGIN_DECLS MONGOC_EXPORT ( mongoc_stream_t * ) mongoc_stream_tls_openssl_new ( mongoc_stream_t * base_stream , const char * host , mongoc_ssl_opt_t * opt , int client ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
+**Result:** NULL on failure, otherwise a mongoc_stream_t.
+
+Side effects:
+None.
+
 --------------------------------------------------------------------------
+
+**Call form `mongoc_stream_tls_openssl_new`:** the extracted source declaration is unresolved
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_stream_tls_openssl_new --
 
@@ -36572,14 +37404,7 @@ server using a TLS stream.
 @base_stream should be a stream that will become owned by the
 resulting tls stream. It will be used for raw I/O.
 
-**Result:** NULL on failure, otherwise a mongoc_stream_t.
-
-Side effects:
-None.
-
---------------------------------------------------------------------------
-
-**Call form `mongoc_stream_tls_openssl_new`:** the extracted source declaration is unresolved
+</details>
 
 **C implementation:** [mongoc-stream-tls-openssl.c:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-stream-tls-openssl.c&lang=en#line-832)
 
@@ -36649,6 +37474,8 @@ Source: [mongoc-stream-tls-secure-transport.h:33](https://github.com/mongodb/mon
 <a id="method-capi_575286f2fe6c729f"></a>
 ## `mongoc_stream_write`
 
+mongoc_stream_write:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -36663,8 +37490,6 @@ Source: [mongoc-stream-tls-secure-transport.h:33](https://github.com/mongodb/mon
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_stream_write ( mongoc_stream_t * stream , void * buf , size_t count , int32_t timeout_msec )
 ```
-
-mongoc_stream_write:
 
 **Result:** -1 on failure, otherwise the number of bytes written.
 
@@ -36684,6 +37509,8 @@ Source: [mongoc-stream.c:174](https://github.com/mongodb/mongo-c-driver/blob/78e
 <a id="method-capi_11a88e7f389e0b8f"></a>
 ## `mongoc_stream_writev`
 
+mongoc_stream_writev:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -36698,8 +37525,6 @@ Source: [mongoc-stream.c:174](https://github.com/mongodb/mongo-c-driver/blob/78e
 ```c
 MONGOC_EXPORT ( ssize_t ) mongoc_stream_writev ( mongoc_stream_t * stream , mongoc_iovec_t * iov , size_t iovcnt , int32_t timeout_msec )
 ```
-
-mongoc_stream_writev:
 
 **Result:** the number of bytes written, or -1 upon failure.
 
@@ -37274,6 +38099,8 @@ Source: [mongoc-structured-log.h:74](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_44f0f1f1991e0ceb"></a>
 ## `mongoc_topology_description_destroy`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -37283,13 +38110,6 @@ Source: [mongoc-structured-log.h:74](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( void ) mongoc_topology_description_destroy ( mongoc_topology_description_t * description )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_topology_description_destroy --
-
-Destroy allocated resources within @description and free
-.
 
 **Result:** None.
 
@@ -37303,6 +38123,16 @@ None.
 ```lm2
 db\document\mongo_c_driver\mongoc_topology_description_destroy(input_description)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_topology_description_destroy --
+
+Destroy allocated resources within @description and free
+.
+
+</details>
 
 **C implementation:** [mongoc-topology-description.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-256)
 
@@ -37345,6 +38175,8 @@ Source: [mongoc-topology-description.h:50](https://github.com/mongodb/mongo-c-dr
 <a id="method-capi_e4409cbe3aaf80f9"></a>
 ## `mongoc_topology_description_has_readable_server`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -37358,7 +38190,16 @@ Source: [mongoc-topology-description.h:50](https://github.com/mongodb/mongo-c-dr
 MONGOC_EXPORT ( bool ) mongoc_topology_description_has_readable_server ( const mongoc_topology_description_t * td , const mongoc_read_prefs_t * prefs )
 ```
 
---------------------------------------------------------------------------
+**Native result:** `bool`.
+
+**Call shape [`mongoc_topology_description_has_readable_server`](../db.lm2#L2682):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_topology_description_has_readable_server --
 
@@ -37370,13 +38211,7 @@ Monitoring callback.
 
 --------------------------------------------------------------------------
 
-**Native result:** `bool`.
-
-**Call shape [`mongoc_topology_description_has_readable_server`](../db.lm2#L2682):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_topology_description_has_readable_server(input_td input_prefs)
-```
+</details>
 
 **C implementation:** [mongoc-topology-description.c:2567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-2567)
 
@@ -37387,6 +38222,8 @@ Source: [mongoc-topology-description.c:2553](https://github.com/mongodb/mongo-c-
 
 <a id="method-capi_f64970a89ff9f956"></a>
 ## `mongoc_topology_description_has_writable_server`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -37399,18 +38236,6 @@ Source: [mongoc-topology-description.c:2553](https://github.com/mongodb/mongo-c-
 ```c
 MONGOC_EXPORT ( bool ) mongoc_topology_description_has_writable_server ( const mongoc_topology_description_t * td )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_topology_description_has_writable_server --
-
-SDAM Monitoring Spec:
-"Determines if the topology has a writable server available."
-
-NOTE: this method should only be called by user code in an SDAM
-Monitoring callback.
-
---------------------------------------------------------------------------
 
 **Native result:** `bool`.
 
@@ -37434,6 +38259,21 @@ if: flag
 
 After this call the count is 1 for true and 0 for false.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_topology_description_has_writable_server --
+
+SDAM Monitoring Spec:
+"Determines if the topology has a writable server available."
+
+NOTE: this method should only be called by user code in an SDAM
+Monitoring callback.
+
+--------------------------------------------------------------------------
+
+</details>
+
 **C implementation:** [mongoc-topology-description.c:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-2594)
 
 Source: [mongoc-topology-description.c:2580](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L2580) · [mongoc-topology-description.h:44](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L44)
@@ -37443,6 +38283,8 @@ Source: [mongoc-topology-description.c:2580](https://github.com/mongodb/mongo-c-
 
 <a id="method-capi_d9f5da588ceb4202"></a>
 ## `mongoc_topology_description_new_copy`
+
+-------------------------------------------------------------------------
 
 ### Arguments
 
@@ -37455,13 +38297,6 @@ Source: [mongoc-topology-description.c:2580](https://github.com/mongodb/mongo-c-
 ```c
 MONGOC_EXPORT ( mongoc_topology_description_t * ) mongoc_topology_description_new_copy ( const mongoc_topology_description_t * description ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
-
--------------------------------------------------------------------------
-
-mongoc_topology_description_new_copy --
-
-Allocates a new topology description and deep-copies @description to it
-using _mongoc_topology_description_copy_to.
 
 **Result:** A copy of a topology description that you must destroy with
 mongoc_topology_description_destroy, or NULL if @description is NULL.
@@ -37477,6 +38312,16 @@ None.
 db\document\mongo_c_driver\mongoc_topology_description_new_copy(input_description)
 ```
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_topology_description_new_copy --
+
+Allocates a new topology description and deep-copies @description to it
+using _mongoc_topology_description_copy_to.
+
+</details>
+
 **C implementation:** [mongoc-topology-description.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-189)
 
 Source: [mongoc-topology-description.c:171](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.c#L171) · [mongoc-topology-description.h:37](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-topology-description.h#L37)
@@ -37486,6 +38331,8 @@ Source: [mongoc-topology-description.c:171](https://github.com/mongodb/mongo-c-d
 
 <a id="method-capi_11de3238f4b33ac9"></a>
 ## `mongoc_topology_description_type`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -37499,16 +38346,6 @@ Source: [mongoc-topology-description.c:171](https://github.com/mongodb/mongo-c-d
 MONGOC_EXPORT ( const char * ) mongoc_topology_description_type ( const mongoc_topology_description_t * td )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_topology_description_type --
-
-Get this topology's type, one of the types defined in the Server
-Discovery And Monitoring Spec.
-
-NOTE: this method should only be called by user code in an SDAM
-Monitoring callback.
-
 **Result:** A string.
 
 --------------------------------------------------------------------------
@@ -37518,6 +38355,19 @@ Monitoring callback.
 ```lm2
 db\document\mongo_c_driver\mongoc_topology_description_type(input_td)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_topology_description_type --
+
+Get this topology's type, one of the types defined in the Server
+Discovery And Monitoring Spec.
+
+NOTE: this method should only be called by user code in an SDAM
+Monitoring callback.
+
+</details>
 
 **C implementation:** [mongoc-topology-description.c:2622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-topology-description.c&lang=en#line-2622)
 
@@ -38168,6 +39018,8 @@ Source: [mongoc-uri.h:213](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_ba3364b07a9d07c4"></a>
 ## `mongoc_uri_get_option_as_bool`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -38181,16 +39033,6 @@ Source: [mongoc-uri.h:213](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 ```c
 MONGOC_EXPORT ( bool ) mongoc_uri_get_option_as_bool ( const mongoc_uri_t * uri , const char * option , bool fallback )
 ```
-
---------------------------------------------------------------------------
-
-mongoc_uri_get_option_as_bool --
-
-Checks if the URI 'option' is set and of correct type (bool).
-
-If not set, or set to invalid type, 'fallback' is returned.
-
-NOTE: 'option' is case*in*sensitive.
 
 **Result:** The value of 'option' if available as bool, or 'fallback'.
 
@@ -38216,6 +39058,19 @@ if: flag
 
 After this call the count is 1 for true and 0 for false.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_uri_get_option_as_bool --
+
+Checks if the URI 'option' is set and of correct type (bool).
+
+If not set, or set to invalid type, 'fallback' is returned.
+
+NOTE: 'option' is case*in*sensitive.
+
+</details>
+
 **C implementation:** [mongoc-uri.c:3336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3336)
 
 Source: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.h:159](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libmongoc/src/mongoc/mongoc-uri.h#L159) · [mongoc-uri.c:3318](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L3318) · [mongoc-uri.c:49](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/libmongoc/src/mongoc/mongoc-uri.c#L49)
@@ -38225,6 +39080,8 @@ Source: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 
 <a id="method-capi_1c97562fcbd7e38b"></a>
 ## `mongoc_uri_get_option_as_int32`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -38240,7 +39097,19 @@ Source: [mongoc-uri.c:3318](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 MONGOC_EXPORT ( int32_t ) mongoc_uri_get_option_as_int32 ( const mongoc_uri_t * uri , const char * option , int32_t fallback )
 ```
 
+**Result:** The value of 'option' if available as int32 (and not 0), or
+'fallback'.
+
 --------------------------------------------------------------------------
+
+**Call shape [`mongoc_uri_get_option_as_int32`](../db.lm2#L2743):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_uri_get_option_as_int32 --
 
@@ -38254,16 +39123,7 @@ If not set, or set to invalid type, 'fallback' is returned.
 
 NOTE: 'option' is case*in*sensitive.
 
-**Result:** The value of 'option' if available as int32 (and not 0), or
-'fallback'.
-
---------------------------------------------------------------------------
-
-**Call shape [`mongoc_uri_get_option_as_int32`](../db.lm2#L2743):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
-```
+</details>
 
 **C implementation:** [mongoc-uri.c:2974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-2974)
 
@@ -38274,6 +39134,8 @@ Source: [mongoc-uri.c:2951](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 
 <a id="method-capi_d0f3917436d16b99"></a>
 ## `mongoc_uri_get_option_as_int64`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -38289,7 +39151,19 @@ Source: [mongoc-uri.c:2951](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 MONGOC_EXPORT ( int64_t ) mongoc_uri_get_option_as_int64 ( const mongoc_uri_t * uri , const char * option , int64_t fallback )
 ```
 
+**Result:** The value of 'option' if available as int64 or int32 (and not 0), or
+'fallback'.
+
 --------------------------------------------------------------------------
+
+**Call shape [`mongoc_uri_get_option_as_int64`](../db.lm2#L2761):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_uri_get_option_as_int64 --
 
@@ -38304,16 +39178,7 @@ If not set, or set to invalid type, 'fallback' is returned.
 
 NOTE: 'option' is case*in*sensitive.
 
-**Result:** The value of 'option' if available as int64 or int32 (and not 0), or
-'fallback'.
-
---------------------------------------------------------------------------
-
-**Call shape [`mongoc_uri_get_option_as_int64`](../db.lm2#L2761):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
-```
+</details>
 
 **C implementation:** [mongoc-uri.c:3189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3189)
 
@@ -38324,6 +39189,8 @@ Source: [mongoc-uri.c:3165](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 
 <a id="method-capi_a907e5f1f5170d5c"></a>
 ## `mongoc_uri_get_option_as_utf8`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -38339,16 +39206,6 @@ Source: [mongoc-uri.c:3165](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 MONGOC_EXPORT ( const char * ) mongoc_uri_get_option_as_utf8 ( const mongoc_uri_t * uri , const char * option , const char * fallback )
 ```
 
---------------------------------------------------------------------------
-
-mongoc_uri_get_option_as_utf8 --
-
-Checks if the URI 'option' is set and of correct type (utf8).
-
-If not set, or set to invalid type, 'fallback' is returned.
-
-NOTE: 'option' is case*in*sensitive.
-
 **Result:** The value of 'option' if available as utf8, or 'fallback'.
 
 --------------------------------------------------------------------------
@@ -38358,6 +39215,19 @@ NOTE: 'option' is case*in*sensitive.
 ```lm2
 db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+mongoc_uri_get_option_as_utf8 --
+
+Checks if the URI 'option' is set and of correct type (utf8).
+
+If not set, or set to invalid type, 'fallback' is returned.
+
+NOTE: 'option' is case*in*sensitive.
+
+</details>
 
 **C implementation:** [mongoc-uri.c:3423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3423)
 
@@ -39178,6 +40048,8 @@ Source: [mongoc-uri.h:216](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 <a id="method-capi_efa18e29127900a3"></a>
 ## `mongoc_uri_set_option_as_bool`
 
+--------------------------------------------------------------------------
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -39192,7 +40064,18 @@ Source: [mongoc-uri.h:216](https://github.com/mongodb/mongo-c-driver/blob/78e3c9
 MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_bool ( mongoc_uri_t * uri , const char * option , bool value )
 ```
 
+**Result:** true on successfully setting the option, false on failure.
+
 --------------------------------------------------------------------------
+
+**Call shape [`mongoc_uri_set_option_as_bool`](../db.lm2#L8389):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_uri_set_option_as_bool --
 
@@ -39200,10 +40083,6 @@ Sets a URI option 'after the fact'. Allows users to set individual
 URI options without passing them as a connection string.
 
 Only allows a set of known options to be set.
-
-**Result:** true on successfully setting the option, false on failure.
-
---------------------------------------------------------------------------
 
 see: mongoc_uri_option_is_bool ().
 
@@ -39215,11 +40094,7 @@ function will return false.
 
 NOTE: 'option' is case*in*sensitive.
 
-**Call shape [`mongoc_uri_set_option_as_bool`](../db.lm2#L8389):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
-```
+</details>
 
 **C implementation:** [mongoc-uri.c:3377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3377)
 
@@ -39230,6 +40105,8 @@ Source: [mongoc-uri.c:3351](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 
 <a id="method-capi_70eb292e2e4853ae"></a>
 ## `mongoc_uri_set_option_as_int32`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -39245,7 +40122,18 @@ Source: [mongoc-uri.c:3351](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_int32 ( mongoc_uri_t * uri , const char * option , int32_t value )
 ```
 
+**Result:** true on successfully setting the option, false on failure.
+
 --------------------------------------------------------------------------
+
+**Call shape [`mongoc_uri_set_option_as_int32`](../db.lm2#L8353):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_uri_set_option_as_int32 --
 
@@ -39253,10 +40141,6 @@ Sets a URI option 'after the fact'. Allows users to set individual
 URI options without passing them as a connection string.
 
 Only allows a set of known options to be set.
-
-**Result:** true on successfully setting the option, false on failure.
-
---------------------------------------------------------------------------
 
 see: mongoc_uri_option_is_int32 ().
 
@@ -39268,11 +40152,7 @@ function will return false.
 
 NOTE: 'option' is case*in*sensitive.
 
-**Call shape [`mongoc_uri_set_option_as_int32`](../db.lm2#L8353):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
-```
+</details>
 
 **C implementation:** [mongoc-uri.c:3030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3030)
 
@@ -39283,6 +40163,8 @@ Source: [mongoc-uri.c:3004](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 
 <a id="method-capi_e74fa116d9925d90"></a>
 ## `mongoc_uri_set_option_as_int64`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -39298,7 +40180,18 @@ Source: [mongoc-uri.c:3004](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_int64 ( mongoc_uri_t * uri , const char * option , int64_t value )
 ```
 
+**Result:** true on successfully setting the option, false on failure.
+
 --------------------------------------------------------------------------
+
+**Call shape [`mongoc_uri_set_option_as_int64`](../db.lm2#L8371):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_uri_set_option_as_int64 --
 
@@ -39306,10 +40199,6 @@ Sets a URI option 'after the fact'. Allows users to set individual
 URI options without passing them as a connection string.
 
 Only allows a set of known options to be set.
-
-**Result:** true on successfully setting the option, false on failure.
-
---------------------------------------------------------------------------
 
 see: mongoc_uri_option_is_int64 ().
 
@@ -39321,11 +40210,7 @@ function will return false.
 
 NOTE: 'option' is case*in*sensitive.
 
-**Call shape [`mongoc_uri_set_option_as_int64`](../db.lm2#L8371):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
-```
+</details>
 
 **C implementation:** [mongoc-uri.c:3234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3234)
 
@@ -39336,6 +40221,8 @@ Source: [mongoc-uri.c:3208](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 
 <a id="method-capi_f95090464bd1f5c1"></a>
 ## `mongoc_uri_set_option_as_utf8`
+
+--------------------------------------------------------------------------
 
 ### Arguments
 
@@ -39351,7 +40238,18 @@ Source: [mongoc-uri.c:3208](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 MONGOC_EXPORT ( bool ) mongoc_uri_set_option_as_utf8 ( mongoc_uri_t * uri , const char * option , const char * value )
 ```
 
+**Result:** true on successfully setting the option, false on failure.
+
 --------------------------------------------------------------------------
+
+**Call shape [`mongoc_uri_set_option_as_utf8`](../db.lm2#L8335):**
+
+```lm2
+db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 mongoc_uri_set_option_as_utf8 --
 
@@ -39359,10 +40257,6 @@ Sets a URI option 'after the fact'. Allows users to set individual
 URI options without passing them as a connection string.
 
 Only allows a set of known options to be set.
-
-**Result:** true on successfully setting the option, false on failure.
-
---------------------------------------------------------------------------
 
 see: mongoc_uri_option_is_utf8 ().
 
@@ -39378,11 +40272,7 @@ NOTE: 'option' must be valid utf8.
 
 NOTE: 'option' is case*in*sensitive.
 
-**Call shape [`mongoc_uri_set_option_as_utf8`](../db.lm2#L8335):**
-
-```lm2
-db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
-```
+</details>
 
 **C implementation:** [mongoc-uri.c:3468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=en#line-3468)
 
@@ -39633,6 +40523,8 @@ Source: [mongoc-sleep.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 <a id="method-capi_8de3ae7862fa214e"></a>
 ## `mongoc_write_concern_append`
 
+mongoc_write_concern_append:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -39645,8 +40537,6 @@ Source: [mongoc-sleep.h:35](https://github.com/mongodb/mongo-c-driver/blob/78e3c
 ```c
 MONGOC_EXPORT ( bool ) mongoc_write_concern_append ( mongoc_write_concern_t * write_concern , bson_t * doc )
 ```
-
-mongoc_write_concern_append:
 
 **Native result:** `bool`.
 
@@ -39696,6 +40586,8 @@ Source: [mongoc-write-concern.h:42](https://github.com/mongodb/mongo-c-driver/bl
 <a id="method-capi_2b80a53814a73201"></a>
 ## `mongoc_write_concern_destroy`
 
+mongoc_write_concern_destroy:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -39705,8 +40597,6 @@ Source: [mongoc-write-concern.h:42](https://github.com/mongodb/mongo-c-driver/bl
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_destroy ( mongoc_write_concern_t * write_concern )
 ```
-
-mongoc_write_concern_destroy:
 
 **Native result:** `void`.
 
@@ -39906,6 +40796,8 @@ Source: [mongoc-write-concern.h:72](https://github.com/mongodb/mongo-c-driver/bl
 <a id="method-capi_5396c662d2f7cc2c"></a>
 ## `mongoc_write_concern_is_acknowledged`
 
+mongoc_write_concern_is_acknowledged:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -39917,8 +40809,6 @@ Source: [mongoc-write-concern.h:72](https://github.com/mongodb/mongo-c-driver/bl
 ```c
 MONGOC_EXPORT ( bool ) mongoc_write_concern_is_acknowledged ( const mongoc_write_concern_t * write_concern )
 ```
-
-mongoc_write_concern_is_acknowledged:
 
 **Result:** true if a getlasterror command should be sent.
 
@@ -39938,6 +40828,8 @@ Source: [mongoc-write-concern.c:315](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_b09e4a1f54800ae3"></a>
 ## `mongoc_write_concern_is_default`
 
+mongoc_write_concern_is_default:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -39949,8 +40841,6 @@ Source: [mongoc-write-concern.c:315](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( bool ) mongoc_write_concern_is_default ( const mongoc_write_concern_t * write_concern )
 ```
-
-mongoc_write_concern_is_default:
 
 **Native result:** `bool`.
 
@@ -39970,6 +40860,8 @@ Source: [mongoc-write-concern.c:260](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_f7ded853716b9051"></a>
 ## `mongoc_write_concern_is_valid`
 
+mongoc_write_concern_is_valid:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -39981,8 +40873,6 @@ Source: [mongoc-write-concern.c:260](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( bool ) mongoc_write_concern_is_valid ( const mongoc_write_concern_t * write_concern )
 ```
-
-mongoc_write_concern_is_valid:
 
 **Result:** true if the write concern is valid; otherwise false.
 
@@ -40046,6 +40936,8 @@ Source: [mongoc-write-concern.h:51](https://github.com/mongodb/mongo-c-driver/bl
 <a id="method-capi_93a77fb3c20d950d"></a>
 ## `mongoc_write_concern_new`
 
+mongoc_write_concern_new:
+
 ### Arguments
 
 No arguments.
@@ -40056,10 +40948,6 @@ No arguments.
 MONGOC_EXPORT ( mongoc_write_concern_t * ) mongoc_write_concern_new ( void ) BSON_GNUC_WARN_UNUSED_RESULT
 ```
 
-mongoc_write_concern_new:
-
-Create a new mongoc_write_concern_t.
-
 **Result:** A newly allocated mongoc_write_concern_t. This should be freed
 with mongoc_write_concern_destroy().
 
@@ -40068,6 +40956,13 @@ with mongoc_write_concern_destroy().
 ```lm2
 db\document\mongo_c_driver\mongoc_write_concern_new()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Create a new mongoc_write_concern_t.
+
+</details>
 
 **C implementation:** [mongoc-write-concern.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-write-concern.c&lang=en#line-40)
 
@@ -40079,6 +40974,8 @@ Source: [mongoc-write-concern.c:31](https://github.com/mongodb/mongo-c-driver/bl
 <a id="method-capi_46e917ab3cfcf621"></a>
 ## `mongoc_write_concern_set_journal`
 
+mongoc_write_concern_set_journal:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40089,8 +40986,6 @@ Source: [mongoc-write-concern.c:31](https://github.com/mongodb/mongo-c-driver/bl
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_journal ( mongoc_write_concern_t * write_concern , bool journal )
 ```
-
-mongoc_write_concern_set_journal:
 
 **Native result:** `void`.
 
@@ -40110,6 +41005,8 @@ Source: [mongoc-write-concern.c:102](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_83cc99c721b0b730"></a>
 ## `mongoc_write_concern_set_w`
 
+mongoc_write_concern_set_w:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40120,8 +41017,6 @@ Source: [mongoc-write-concern.c:102](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_w ( mongoc_write_concern_t * write_concern , int32_t w )
 ```
-
-mongoc_write_concern_set_w:
 
 **Native result:** `void`.
 
@@ -40141,6 +41036,8 @@ Source: [mongoc-write-concern.c:127](https://github.com/mongodb/mongo-c-driver/b
 <a id="method-capi_4ae115f38a2c08e3"></a>
 ## `mongoc_write_concern_set_wmajority`
 
+mongoc_write_concern_set_wmajority:
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40151,8 +41048,6 @@ Source: [mongoc-write-concern.c:127](https://github.com/mongodb/mongo-c-driver/b
 ```c
 MONGOC_EXPORT ( void ) mongoc_write_concern_set_wmajority ( mongoc_write_concern_t * write_concern , int32_t wtimeout_msec )
 ```
-
-mongoc_write_concern_set_wmajority:
 
 **Native result:** `void`.
 
@@ -40259,6 +41154,8 @@ Source: [mongoc-write-concern.h:78](https://github.com/mongodb/mongo-c-driver/bl
 <a id="method-capi_329171859d0f692b"></a>
 ## `utf8proc_NFC`
 
+NFC normalization (`UTF8PROC_COMPOSE`).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40270,8 +41167,6 @@ Source: [mongoc-write-concern.h:78](https://github.com/mongodb/mongo-c-driver/bl
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFC ( const utf8proc_uint8_t * str )
 ```
-
-NFC normalization (`UTF8PROC_COMPOSE`).
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40291,6 +41186,8 @@ Source: [utf8proc.h:783](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_8fd4fdb0a0bf56e6"></a>
 ## `utf8proc_NFD`
 
+NFD normalization (`UTF8PROC_DECOMPOSE`).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40302,8 +41199,6 @@ Source: [utf8proc.h:783](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFD ( const utf8proc_uint8_t * str )
 ```
-
-NFD normalization (`UTF8PROC_DECOMPOSE`).
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40323,6 +41218,8 @@ Source: [utf8proc.h:781](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_47457c8313e2a3e3"></a>
 ## `utf8proc_NFKC`
 
+NFKC normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT`).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40334,8 +41231,6 @@ Source: [utf8proc.h:781](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFKC ( const utf8proc_uint8_t * str )
 ```
-
-NFKC normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT`).
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40355,6 +41250,8 @@ Source: [utf8proc.h:787](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_6251c380104a17be"></a>
 ## `utf8proc_NFKC_Casefold`
 
+NFKC_Casefold normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT` and `UTF8PROC_CASEFOLD` and `UTF8PROC_IGNORE`).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40366,8 +41263,6 @@ Source: [utf8proc.h:787](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFKC_Casefold ( const utf8proc_uint8_t * str )
 ```
-
-NFKC_Casefold normalization (`UTF8PROC_COMPOSE` and `UTF8PROC_COMPAT` and `UTF8PROC_CASEFOLD` and `UTF8PROC_IGNORE`).
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40387,6 +41282,8 @@ Source: [utf8proc.h:789](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_b07ea85172dd134f"></a>
 ## `utf8proc_NFKD`
 
+NFKD normalization (`UTF8PROC_DECOMPOSE` and `UTF8PROC_COMPAT`).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40398,8 +41295,6 @@ Source: [utf8proc.h:789](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_uint8_t * utf8proc_NFKD ( const utf8proc_uint8_t * str )
 ```
-
-NFKD normalization (`UTF8PROC_DECOMPOSE` and `UTF8PROC_COMPAT`).
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_uint8_t *`.
 
@@ -40419,6 +41314,8 @@ Source: [utf8proc.h:785](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_b319f83b739af18b"></a>
 ## `utf8proc_category`
 
+Return the Unicode category for the codepoint (one of the utf8proc_category_t constants.)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40430,8 +41327,6 @@ Source: [utf8proc.h:785](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_category_t utf8proc_category ( utf8proc_int32_t codepoint )
 ```
-
-Return the Unicode category for the codepoint (one of the utf8proc_category_t constants.)
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_category_t`.
 
@@ -40451,6 +41346,8 @@ Source: [utf8proc.h:723](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_47e9acee088f5550"></a>
 ## `utf8proc_category_string`
 
+Return the two-letter (nul-terminated) Unicode category string for the codepoint (e.g. `"Lu"` or `"Co"`).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40462,8 +41359,6 @@ Source: [utf8proc.h:723](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT const char * utf8proc_category_string ( utf8proc_int32_t codepoint )
 ```
-
-Return the two-letter (nul-terminated) Unicode category string for the codepoint (e.g. `"Lu"` or `"Co"`).
 
 **Native result:** `UTF8PROC_DLLEXPORT const char *`.
 
@@ -40483,6 +41378,8 @@ Source: [utf8proc.h:729](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_24562ebef5ccc4c8"></a>
 ## `utf8proc_charwidth`
 
+Given a codepoint, return a character width analogous to `wcwidth(codepoint)`, except that a width of 0 is returned for non-printable codepoints instead of -1 as in `wcwidth`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40495,22 +41392,25 @@ Source: [utf8proc.h:729](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT int utf8proc_charwidth ( utf8proc_int32_t codepoint )
 ```
 
-Given a codepoint, return a character width analogous to `wcwidth(codepoint)`, except that a width of 0 is returned for non-printable codepoints instead of -1 as in `wcwidth`.
-
-return a character width analogous to wcwidth (except portable and
-hopefully less buggy than most system wcwidth functions).
-
 **Native result:** `UTF8PROC_DLLEXPORT int`.
-
-note:
-If you want to check for particular types of non-printable characters,
-(analogous to `isprint` or `iscntrl`), use utf8proc_category().
 
 **Call shape [`utf8proc_charwidth`](../db.lm2#L13307):**
 
 ```lm2
 db\document\mongo_c_driver\utf8proc_charwidth(input_codepoint)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+return a character width analogous to wcwidth (except portable and
+hopefully less buggy than most system wcwidth functions).
+
+note:
+If you want to check for particular types of non-printable characters,
+(analogous to `isprint` or `iscntrl`), use utf8proc_category().
+
+</details>
 
 **C implementation:** [utf8proc.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-431)
 
@@ -40521,6 +41421,8 @@ Source: [utf8proc.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_5ba8a95f36fa0c7f"></a>
 ## `utf8proc_charwidth_ambiguous`
+
+Given a codepoint, return whether it has East Asian width class A (Ambiguous)
 
 ### Arguments
 
@@ -40533,11 +41435,6 @@ Source: [utf8proc.c:429](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_charwidth_ambiguous ( utf8proc_int32_t codepoint )
 ```
-
-Given a codepoint, return whether it has East Asian width class A (Ambiguous)
-
-Codepoints with this property are considered to have charwidth 1 (if they are printable)
-but some East Asian fonts render them as double width.
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_bool`.
 
@@ -40562,6 +41459,14 @@ ReadUtf8procCharwidthAmbiguous:
 
 Calling `run` yields a `UTF8PROC_DLLEXPORT_utf8proc_bool` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Codepoints with this property are considered to have charwidth 1 (if they are printable)
+but some East Asian fonts render them as double width.
+
+</details>
+
 **C implementation:** [utf8proc.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-435)
 
 Source: [utf8proc.h:715](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L715) · [utf8proc.h:721](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/utf8proc-2.11.3/utf8proc.h#L721) · [utf8proc.h:715](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mongo_c_driver/src/utf8proc-2.11.3/utf8proc.h#L715)
@@ -40571,6 +41476,8 @@ Source: [utf8proc.h:715](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_b9f1ff32f311b790"></a>
 ## `utf8proc_codepoint_valid`
+
+Check if a codepoint is valid (regardless of whether it has been assigned a value by the current Unicode standard).
 
 ### Arguments
 
@@ -40583,8 +41490,6 @@ Source: [utf8proc.h:715](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_codepoint_valid ( utf8proc_int32_t codepoint )
 ```
-
-Check if a codepoint is valid (regardless of whether it has been assigned a value by the current Unicode standard).
 
 **Result:** 1 if the given `codepoint` is valid and otherwise return 0.
 
@@ -40604,6 +41509,8 @@ Source: [utf8proc.h:483](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_3ec442a5f22dfbbe"></a>
 ## `utf8proc_decompose`
 
+The same as utf8proc_decompose_char(), but acts on a whole UTF-8 string and orders the decomposed sequences correctly.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40620,7 +41527,16 @@ Source: [utf8proc.h:483](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_int32_t * buffer , utf8proc_ssize_t bufsize , utf8proc_option_t options )
 ```
 
-The same as utf8proc_decompose_char(), but acts on a whole UTF-8 string and orders the decomposed sequences correctly.
+**Native result:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
+
+**Call shape [`utf8proc_decompose`](../db.lm2#L2881):**
+
+```lm2
+db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the `UTF8PROC_NULLTERM` flag in `options` is set, processing
 will be stopped, when a NULL byte is encountered, otherwise `strlen`
@@ -40635,13 +41551,7 @@ If the number of written codepoints would be bigger than `bufsize`, the
 required buffer size is returned, while the buffer will be overwritten with
 undefined data.
 
-**Native result:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
-
-**Call shape [`utf8proc_decompose`](../db.lm2#L2881):**
-
-```lm2
-db\document\mongo_c_driver\utf8proc_decompose(input_str input_strlen input_buffer input_bufsize input_options)
-```
+</details>
 
 **C implementation:** [utf8proc.c:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-540)
 
@@ -40652,6 +41562,8 @@ Source: [utf8proc.h:555](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_a47074aea67ce536"></a>
 ## `utf8proc_decompose_char`
+
+Decompose a codepoint into an array of codepoints.
 
 ### Arguments
 
@@ -40669,12 +41581,6 @@ Source: [utf8proc.h:555](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose_char ( utf8proc_int32_t codepoint , utf8proc_int32_t * dst , utf8proc_ssize_t bufsize , utf8proc_option_t options , int * last_boundclass )
 ```
 
-Decompose a codepoint into an array of codepoints.
-
-If the number of written codepoints would be bigger than `bufsize`, the
-required buffer size is returned, while the buffer will be overwritten with
-undefined data.
-
 **Result:** In case of success, the number of codepoints written is returned; in case
 of an error, a negative error code is returned (utf8proc_errmsg()).
 
@@ -40683,6 +41589,15 @@ of an error, a negative error code is returned (utf8proc_errmsg()).
 ```lm2
 db\document\mongo_c_driver\utf8proc_decompose_char(input_codepoint input_dst input_bufsize input_options input_last_boundclass)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If the number of written codepoints would be bigger than `bufsize`, the
+required buffer size is returned, while the buffer will be overwritten with
+undefined data.
+
+</details>
 
 **C implementation:** [utf8proc.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-452)
 
@@ -40693,6 +41608,8 @@ Source: [utf8proc.h:516](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_2112c6517444a5da"></a>
 ## `utf8proc_decompose_custom`
+
+The same as utf8proc_decompose(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`. See also utf8proc_map_custom().
 
 ### Arguments
 
@@ -40712,8 +41629,6 @@ Source: [utf8proc.h:516](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_decompose_custom ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_int32_t * buffer , utf8proc_ssize_t bufsize , utf8proc_option_t options , utf8proc_custom_func custom_func , void * custom_data )
 ```
 
-The same as utf8proc_decompose(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`. See also utf8proc_map_custom().
-
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
 
 **Call shape [`utf8proc_decompose_custom`](../db.lm2#L2906):**
@@ -40732,6 +41647,8 @@ Source: [utf8proc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_a5b5766b590ec912"></a>
 ## `utf8proc_encode_char`
 
+Encodes the codepoint as an UTF-8 string in the byte array pointed to by `dst`. This array must be at least 4 bytes long.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40745,13 +41662,6 @@ Source: [utf8proc.h:577](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_encode_char ( utf8proc_int32_t codepoint , utf8proc_uint8_t * dst )
 ```
 
-Encodes the codepoint as an UTF-8 string in the byte array pointed to by `dst`. This array must be at least 4 bytes long.
-
-In case of success the number of bytes written is returned, and
-otherwise 0 is returned.
-
-This function does not check whether `codepoint` is valid Unicode.
-
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
 
 **Call shape [`utf8proc_encode_char`](../db.lm2#L8655):**
@@ -40759,6 +41669,16 @@ This function does not check whether `codepoint` is valid Unicode.
 ```lm2
 db\document\mongo_c_driver\utf8proc_encode_char(input_codepoint input_dst)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+In case of success the number of bytes written is returned, and
+otherwise 0 is returned.
+
+This function does not check whether `codepoint` is valid Unicode.
+
+</details>
 
 **C implementation:** [utf8proc.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-177)
 
@@ -40769,6 +41689,8 @@ Source: [utf8proc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_5b0a2f11be4ecc20"></a>
 ## `utf8proc_errmsg`
+
+Returns an informative error string for the given utf8proc error code (e.g. the error codes returned by utf8proc_map()).
 
 ### Arguments
 
@@ -40781,8 +41703,6 @@ Source: [utf8proc.h:491](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT const char * utf8proc_errmsg ( utf8proc_ssize_t errcode )
 ```
-
-Returns an informative error string for the given utf8proc error code (e.g. the error codes returned by utf8proc_map()).
 
 **Native result:** `UTF8PROC_DLLEXPORT const char *`.
 
@@ -40802,6 +41722,8 @@ Source: [utf8proc.h:465](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_187f01fc52e41d80"></a>
 ## `utf8proc_get_property`
 
+Look up the properties for a given codepoint.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40814,11 +41736,6 @@ Source: [utf8proc.h:465](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT const utf8proc_property_t * utf8proc_get_property ( utf8proc_int32_t codepoint )
 ```
 
-Look up the properties for a given codepoint.
-
-If the codepoint is unassigned or invalid, a pointer to a special struct is
-returned in which `category` is 0 (`UTF8PROC_CATEGORY_CN`).
-
 **Result:** A pointer to a (constant) struct containing information about
 the codepoint.
 
@@ -40827,6 +41744,14 @@ the codepoint.
 ```lm2
 db\document\mongo_c_driver\utf8proc_get_property(input_codepoint)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If the codepoint is unassigned or invalid, a pointer to a special struct is
+returned in which `category` is 0 (`UTF8PROC_CATEGORY_CN`).
+
+</details>
 
 **C implementation:** [utf8proc.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-242)
 
@@ -40837,6 +41762,8 @@ Source: [utf8proc.h:502](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_29ed428e05813d8c"></a>
 ## `utf8proc_grapheme_break`
+
+Same as utf8proc_grapheme_break_stateful(), except without support for the Unicode 9 additions to the algorithm. Supported for legacy reasons.
 
 ### Arguments
 
@@ -40850,8 +41777,6 @@ Source: [utf8proc.h:502](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_grapheme_break ( utf8proc_int32_t codepoint1 , utf8proc_int32_t codepoint2 )
 ```
-
-Same as utf8proc_grapheme_break_stateful(), except without support for the Unicode 9 additions to the algorithm. Supported for legacy reasons.
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_bool`.
 
@@ -40871,6 +41796,8 @@ Source: [utf8proc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_d8773e77c0554808"></a>
 ## `utf8proc_grapheme_break_stateful`
 
+Given a pair of consecutive codepoints, return whether a grapheme break is permitted between them (as defined by the extended grapheme clusters in UAX#29).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40885,19 +41812,22 @@ Source: [utf8proc.h:664](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT utf8proc_bool utf8proc_grapheme_break_stateful ( utf8proc_int32_t codepoint1 , utf8proc_int32_t codepoint2 , utf8proc_int32_t * state )
 ```
 
-Given a pair of consecutive codepoints, return whether a grapheme break is permitted between them (as defined by the extended grapheme clusters in UAX#29).
-
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_bool`.
-
-warning: If the state parameter is used, `utf8proc_grapheme_break_stateful` must
-be called IN ORDER on ALL potential breaks in a string.  However, it
-is safe to reset the state to zero after a grapheme break.
 
 **Call shape [`utf8proc_grapheme_break_stateful`](../db.lm2#L8674):**
 
 ```lm2
 db\document\mongo_c_driver\utf8proc_grapheme_break_stateful(input_codepoint1 input_codepoint2 input_state)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: If the state parameter is used, `utf8proc_grapheme_break_stateful` must
+be called IN ORDER on ALL potential breaks in a string.  However, it
+is safe to reset the state to zero after a grapheme break.
+
+</details>
 
 **C implementation:** [utf8proc.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-345)
 
@@ -40908,6 +41838,8 @@ Source: [utf8proc.h:644](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_b1f4d3728d6f9ef8"></a>
 ## `utf8proc_islower`
+
+Given a codepoint `c`, return `1` if the codepoint corresponds to a lower-case character and `0` otherwise.
 
 ### Arguments
 
@@ -40920,8 +41852,6 @@ Source: [utf8proc.h:644](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT int utf8proc_islower ( utf8proc_int32_t c )
 ```
-
-Given a codepoint `c`, return `1` if the codepoint corresponds to a lower-case character and `0` otherwise.
 
 **Native result:** `UTF8PROC_DLLEXPORT int`.
 
@@ -40941,6 +41871,8 @@ Source: [utf8proc.h:693](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_abee0fd94a657bd3"></a>
 ## `utf8proc_isupper`
 
+Given a codepoint `c`, return `1` if the codepoint corresponds to an upper-case character and `0` otherwise.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40952,8 +41884,6 @@ Source: [utf8proc.h:693](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT int utf8proc_isupper ( utf8proc_int32_t c )
 ```
-
-Given a codepoint `c`, return `1` if the codepoint corresponds to an upper-case character and `0` otherwise.
 
 **Native result:** `UTF8PROC_DLLEXPORT int`.
 
@@ -40973,6 +41903,8 @@ Source: [utf8proc.h:699](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_a828f1829fc736ce"></a>
 ## `utf8proc_iterate`
 
+Reads a single codepoint from the UTF-8 sequence being pointed to by `str`. The maximum number of bytes read is `strlen`, unless `strlen` is negative (in which case up to 4 bytes are read).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -40987,13 +41919,6 @@ Source: [utf8proc.h:699](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_iterate ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_int32_t * codepoint_ref )
 ```
 
-Reads a single codepoint from the UTF-8 sequence being pointed to by `str`. The maximum number of bytes read is `strlen`, unless `strlen` is negative (in which case up to 4 bytes are read).
-
-If a valid codepoint could be read, it is stored in the variable
-pointed to by `codepoint_ref`, otherwise that variable will be set to -1.
-In case of success, the number of bytes read is returned; otherwise, a
-negative error code is returned.
-
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
 
 **Call shape [`utf8proc_iterate`](../db.lm2#L2922):**
@@ -41001,6 +41926,16 @@ negative error code is returned.
 ```lm2
 db\document\mongo_c_driver\utf8proc_iterate(input_str input_strlen input_codepoint_ref)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+If a valid codepoint could be read, it is stored in the variable
+pointed to by `codepoint_ref`, otherwise that variable will be set to -1.
+In case of success, the number of bytes read is returned; otherwise, a
+negative error code is returned.
+
+</details>
 
 **C implementation:** [utf8proc.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-125)
 
@@ -41011,6 +41946,8 @@ Source: [utf8proc.h:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_155562dce25c9461"></a>
 ## `utf8proc_map`
+
+Maps the given UTF-8 string pointed to by `str` to a new UTF-8 string, allocated dynamically by `malloc` and returned via `dstptr`.
 
 ### Arguments
 
@@ -41027,7 +41964,16 @@ Source: [utf8proc.h:471](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_map ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_uint8_t * * dstptr , utf8proc_option_t options )
 ```
 
-Maps the given UTF-8 string pointed to by `str` to a new UTF-8 string, allocated dynamically by `malloc` and returned via `dstptr`.
+**Native result:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
+
+**Call shape [`utf8proc_map`](../db.lm2#L2861):**
+
+```lm2
+db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 If the `UTF8PROC_NULLTERM` flag in the `options` field is set,
 the length is determined by a NULL terminator, otherwise the
@@ -41041,8 +41987,6 @@ utf8proc_map_custom() to supply a custom codepoint transformation.
 In case of success the length of the new string is returned,
 otherwise a negative error code is returned.
 
-**Native result:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
-
 note: The memory of the new UTF-8 string will have been allocated
 with `malloc`, and should therefore be deallocated with `free`.
 
@@ -41050,11 +41994,7 @@ note: `utf8proc_map` simply calls `utf8proc_decompose` followed by `utf8proc_ree
 and applications requiring greater control over memory allocation should instead call
 those two functions directly.
 
-**Call shape [`utf8proc_map`](../db.lm2#L2861):**
-
-```lm2
-db\document\mongo_c_driver\utf8proc_map(input_str input_strlen input_dstptr input_options)
-```
+</details>
 
 **C implementation:** [utf8proc.c:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-769)
 
@@ -41065,6 +42005,8 @@ Source: [utf8proc.h:735](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_274a03dab3fd4ce4"></a>
 ## `utf8proc_map_custom`
+
+Like utf8proc_map(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`.
 
 ### Arguments
 
@@ -41082,8 +42024,6 @@ Source: [utf8proc.h:735](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_map_custom ( const utf8proc_uint8_t * str , utf8proc_ssize_t strlen , utf8proc_uint8_t * * dstptr , utf8proc_option_t options , utf8proc_custom_func custom_func , void * custom_data )
 ```
-
-Like utf8proc_map(), but also takes a `custom_func` mapping function that is called on each codepoint in `str` before any other transformations (along with a `custom_data` pointer that is passed through to `custom_func`). The `custom_func` argument is ignored if it is `NULL`.
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_ssize_t`.
 
@@ -41103,6 +42043,8 @@ Source: [utf8proc.h:762](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_04e23a11d7a45f9e"></a>
 ## `utf8proc_normalize_utf32`
 
+Normalizes the sequence of `length` codepoints pointed to by `buffer` in-place (i.e., the result is also stored in `buffer`).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -41117,19 +42059,22 @@ Source: [utf8proc.h:762](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_normalize_utf32 ( utf8proc_int32_t * buffer , utf8proc_ssize_t length , utf8proc_option_t options )
 ```
 
-Normalizes the sequence of `length` codepoints pointed to by `buffer` in-place (i.e., the result is also stored in `buffer`).
-
 **Result:** In case of success, the length (in codepoints) of the normalized UTF-32 string is
 returned; otherwise, a negative error code is returned (utf8proc_errmsg()).
-
-warning: The entries of the array pointed to by `str` have to be in the
-range `0x0000` to `0x10FFFF`. Otherwise, the program might crash!
 
 **Call shape [`utf8proc_normalize_utf32`](../db.lm2#L8593):**
 
 ```lm2
 db\document\mongo_c_driver\utf8proc_normalize_utf32(input_buffer input_length input_options)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: The entries of the array pointed to by `str` have to be in the
+range `0x0000` to `0x10FFFF`. Otherwise, the program might crash!
+
+</details>
 
 **C implementation:** [utf8proc.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-624)
 
@@ -41140,6 +42085,8 @@ Source: [utf8proc.h:589](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_d12adc8ee9c004cc"></a>
 ## `utf8proc_reencode`
+
+Reencodes the sequence of `length` codepoints pointed to by `buffer` UTF-8 data in-place (i.e., the result is also stored in `buffer`). Can optionally normalize the UTF-32 sequence prior to UTF-8 conversion.
 
 ### Arguments
 
@@ -41155,22 +42102,25 @@ Source: [utf8proc.h:589](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 UTF8PROC_DLLEXPORT utf8proc_ssize_t utf8proc_reencode ( utf8proc_int32_t * buffer , utf8proc_ssize_t length , utf8proc_option_t options )
 ```
 
-Reencodes the sequence of `length` codepoints pointed to by `buffer` UTF-8 data in-place (i.e., the result is also stored in `buffer`). Can optionally normalize the UTF-32 sequence prior to UTF-8 conversion.
-
 **Result:** In case of success, the length (in bytes) of the resulting nul-terminated
 UTF-8 string is returned; otherwise, a negative error code is returned
 (utf8proc_errmsg()).
-
-warning: The amount of free space pointed to by `buffer` must
-exceed the amount of the input data by one byte, and the
-entries of the array pointed to by `str` have to be in the
-range `0x0000` to `0x10FFFF`. Otherwise, the program might crash!
 
 **Call shape [`utf8proc_reencode`](../db.lm2#L8609):**
 
 ```lm2
 db\document\mongo_c_driver\utf8proc_reencode(input_buffer input_length input_options)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+warning: The amount of free space pointed to by `buffer` must
+exceed the amount of the input data by one byte, and the
+entries of the array pointed to by `str` have to be in the
+range `0x0000` to `0x10FFFF`. Otherwise, the program might crash!
+
+</details>
 
 **C implementation:** [utf8proc.c:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-745)
 
@@ -41181,6 +42131,8 @@ Source: [utf8proc.h:614](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 
 <a id="method-capi_b78ca6b49158731e"></a>
 ## `utf8proc_tolower`
+
+Given a codepoint `c`, return the codepoint of the corresponding lower-case character, if any; otherwise (if there is no lower-case variant, or if `c` is not a valid codepoint) return `c`.
 
 ### Arguments
 
@@ -41193,8 +42145,6 @@ Source: [utf8proc.h:614](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_int32_t utf8proc_tolower ( utf8proc_int32_t c )
 ```
-
-Given a codepoint `c`, return the codepoint of the corresponding lower-case character, if any; otherwise (if there is no lower-case variant, or if `c` is not a valid codepoint) return `c`.
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_int32_t`.
 
@@ -41214,6 +42164,8 @@ Source: [utf8proc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_5fcf02370ae7a758"></a>
 ## `utf8proc_totitle`
 
+Given a codepoint `c`, return the codepoint of the corresponding title-case character, if any; otherwise (if there is no title-case variant, or if `c` is not a valid codepoint) return `c`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -41225,8 +42177,6 @@ Source: [utf8proc.h:672](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_int32_t utf8proc_totitle ( utf8proc_int32_t c )
 ```
-
-Given a codepoint `c`, return the codepoint of the corresponding title-case character, if any; otherwise (if there is no title-case variant, or if `c` is not a valid codepoint) return `c`.
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_int32_t`.
 
@@ -41246,6 +42196,8 @@ Source: [utf8proc.h:686](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_4579a07f100be6cc"></a>
 ## `utf8proc_toupper`
 
+Given a codepoint `c`, return the codepoint of the corresponding upper-case character, if any; otherwise (if there is no upper-case variant, or if `c` is not a valid codepoint) return `c`.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -41257,8 +42209,6 @@ Source: [utf8proc.h:686](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 ```c
 UTF8PROC_DLLEXPORT utf8proc_int32_t utf8proc_toupper ( utf8proc_int32_t c )
 ```
-
-Given a codepoint `c`, return the codepoint of the corresponding upper-case character, if any; otherwise (if there is no upper-case variant, or if `c` is not a valid codepoint) return `c`.
 
 **Native result:** `UTF8PROC_DLLEXPORT utf8proc_int32_t`.
 
@@ -41278,6 +42228,8 @@ Source: [utf8proc.h:679](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_175b8d0f76fb30b3"></a>
 ## `utf8proc_unicode_version`
 
+Returns the utf8proc supported Unicode version as a string MAJOR.MINOR.PATCH.
+
 ### Arguments
 
 No arguments.
@@ -41287,8 +42239,6 @@ No arguments.
 ```c
 UTF8PROC_DLLEXPORT const char * utf8proc_unicode_version ( void )
 ```
-
-Returns the utf8proc supported Unicode version as a string MAJOR.MINOR.PATCH.
 
 **Native result:** `UTF8PROC_DLLEXPORT const char *`.
 
@@ -41308,6 +42258,8 @@ Source: [utf8proc.h:460](https://github.com/mongodb/mongo-c-driver/blob/78e3c959
 <a id="method-capi_0b24fe675a5187b0"></a>
 ## `utf8proc_version`
 
+Returns the utf8proc API version as a string MAJOR.MINOR.PATCH (http://semver.org format), possibly with a "-dev" suffix for development versions.
+
 ### Arguments
 
 No arguments.
@@ -41318,12 +42270,6 @@ No arguments.
 UTF8PROC_DLLEXPORT const char * utf8proc_version ( void )
 ```
 
-Returns the utf8proc API version as a string MAJOR.MINOR.PATCH (http://semver.org format), possibly with a "-dev" suffix for development versions.
-
-Should follow semantic-versioning rules (semver.org) based on API
-compatibility.  (Note that the shared-library version number will
-be different, being based on ABI compatibility.):
-
 **Native result:** `UTF8PROC_DLLEXPORT const char *`.
 
 **Call shape [`utf8proc_version`](../db.lm2#L9790):**
@@ -41331,6 +42277,15 @@ be different, being based on ABI compatibility.):
 ```lm2
 db\document\mongo_c_driver\utf8proc_version()
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Should follow semantic-versioning rules (semver.org) based on API
+compatibility.  (Note that the shared-library version number will
+be different, being based on ABI compatibility.):
+
+</details>
 
 **C implementation:** [utf8proc.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Futf8proc-2.11.3%2Futf8proc.c&lang=en#line-99)
 
@@ -41342,6 +42297,8 @@ Source: [utf8proc.c:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 <a id="method-capi_128612db227d4819"></a>
 ## `void`
 
+Given a `bson_error_t` pointer l-value, ensure that it is non-null, and clear any error value that it might hold.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -41352,13 +42309,16 @@ Source: [utf8proc.c:94](https://github.com/mongodb/mongo-c-driver/blob/78e3c959c
 static inline void ( bson_error_reset ) ( bson_error_t * * error , bson_error_t * localptr )
 ```
 
-Given a `bson_error_t` pointer l-value, ensure that it is non-null, and clear any error value that it might hold.
-
 **Native result:** `unknown`.
+
+**Call form `void`:** result: C type needs a resolved declaration
+
+<details>
+<summary>Details from the library documentation</summary>
 
 note: This macro is not valid in C++ because it relies on C99 compound literal semantics
 
-**Call form `void`:** result: C type needs a resolved declaration
+</details>
 
 Source: [error.h:71](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L71) · [error.h:83](https://github.com/mongodb/mongo-c-driver/blob/78e3c959caab2d4e5c86b4a18ec7951ba216d946/src/libbson/src/bson/error.h#L83)
 

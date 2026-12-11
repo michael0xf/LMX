@@ -36,6 +36,8 @@ SimplifyPath:
 <a id="method-capi_69c121dbf7dbe341"></a>
 ## `cwk_path_change_basename`
 
+Изменяет базовое имя пути к файлу.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -51,10 +53,6 @@ SimplifyPath:
 CWK_PUBLIC size_t cwk_path_change_basename ( const char * path , const char * new_basename , char * buffer , size_t buffer_size )
 ```
 
-Изменяет базовое имя пути к файлу.
-
-Эта function изменяет базовое имя пути к файлу. Эта function не будет записывать больше, чем может содержать указанный buffer. Однако сгенерированная string всегда заканчивается нулем, даже если записан не весь путь. function возвращает общее количество символов, которое будет иметь полный buffer, даже если он не был записан полностью. Путь может быть тем же адресом memory, что и buffer.
-
 **Результат:** Возвращает размер, который имел бы полный новый путь, если бы он не был усечен.
 
 **Форма вызова [`cwk_path_change_basename`](../os.lm2#L6196):**
@@ -62,6 +60,13 @@ CWK_PUBLIC size_t cwk_path_change_basename ( const char * path , const char * ne
 ```lm2
 os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffer input_buffer_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function изменяет базовое имя пути к файлу. Эта function не будет записывать больше, чем может содержать указанный buffer. Однако сгенерированная string всегда заканчивается нулем, даже если записан не весь путь. function возвращает общее количество символов, которое будет иметь полный buffer, даже если он не был записан полностью. Путь может быть тем же адресом memory, что и buffer.
+
+</details>
 
 **Реализация C:** [cwalk.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-972)
 
@@ -72,6 +77,8 @@ os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffe
 
 <a id="method-capi_a8bd7373d7c02b53"></a>
 ## `cwk_path_change_extension`
+
+Изменяет расширение пути к файлу.
 
 ### Аргументы
 
@@ -88,10 +95,6 @@ os\path\cwalk\cwk_path_change_basename(input_path input_new_basename input_buffe
 CWK_PUBLIC size_t cwk_path_change_extension ( const char * path , const char * new_extension , char * buffer , size_t buffer_size )
 ```
 
-Изменяет расширение пути к файлу.
-
-Эта function изменяет расширение имени файла. function добавит расширение, если базовое имя не имеет расширения, или будет использовать расширение в качестве базового имени, если путь не имеет базового имени. Эта function не будет записывать больше, чем может содержать указанный buffer. Однако сгенерированная string всегда заканчивается нулем, даже если записан не весь путь. function возвращает общее количество символов, которое будет иметь полный buffer, даже если он не был записан полностью. Путь может быть тем же адресом memory, что и buffer.
-
 **Результат:** Возвращает общий размер вывода, если бы он не был усечен.
 
 **Форма вызова [`cwk_path_change_extension`](../os.lm2#L6213):**
@@ -99,6 +102,13 @@ CWK_PUBLIC size_t cwk_path_change_extension ( const char * path , const char * n
 ```lm2
 os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buffer input_buffer_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function изменяет расширение имени файла. function добавит расширение, если базовое имя не имеет расширения, или будет использовать расширение в качестве базового имени, если путь не имеет базового имени. Эта function не будет записывать больше, чем может содержать указанный buffer. Однако сгенерированная string всегда заканчивается нулем, даже если записан не весь путь. function возвращает общее количество символов, которое будет иметь полный buffer, даже если он не был записан полностью. Путь может быть тем же адресом memory, что и buffer.
+
+</details>
 
 **Реализация C:** [cwalk.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1075)
 
@@ -109,6 +119,8 @@ os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buf
 
 <a id="method-capi_723ee1a29966d7d8"></a>
 ## `cwk_path_change_root`
+
+Изменяет корень пути.
 
 ### Аргументы
 
@@ -125,11 +137,6 @@ os\path\cwalk\cwk_path_change_extension(input_path input_new_extension input_buf
 CWK_PUBLIC size_t cwk_path_change_root ( const char * path , const char * new_root , char * buffer , size_t buffer_size )
 ```
 
-Изменяет корень пути.
-
-Эта function изменяет корень пути. Это не нормализует результат.
-Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (за исключением символа, завершающегося нулем).
-
 **Результат:** Возвращает общее количество символов нового пути.
 
 **Форма вызова [`cwk_path_change_root`](../os.lm2#L6230):**
@@ -137,6 +144,14 @@ CWK_PUBLIC size_t cwk_path_change_root ( const char * path , const char * new_ro
 ```lm2
 os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_buffer_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function изменяет корень пути. Это не нормализует результат.
+Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (за исключением символа, завершающегося нулем).
+
+</details>
 
 **Реализация C:** [cwalk.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-895)
 
@@ -147,6 +162,8 @@ os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_
 
 <a id="method-capi_8ee943a741172dff"></a>
 ## `cwk_path_change_segment`
+
+Изменяет содержимое сегмента.
 
 ### Аргументы
 
@@ -163,10 +180,6 @@ os\path\cwalk\cwk_path_change_root(input_path input_new_root input_buffer input_
 CWK_PUBLIC size_t cwk_path_change_segment ( struct cwk_segment * segment , const char * value , char * buffer , size_t buffer_size )
 ```
 
-Изменяет содержимое сегмента.
-
-Эта function заменяет содержимое сегмента отправленным значением и выводит весь новый путь к отправленному buffer. Результату может потребоваться меньше или больше места, чем раньше, если длина нового значения отличается от исходной длины. Вывод усекается, если новый путь превышает размер отправленного buffer, но он всегда завершается нулем. Источник сегмента и отправленный buffer могут быть одинаковыми.
-
 **Результат:** Возвращает общий размер, который был бы записан, если бы выходные данные не были усечены.
 
 **Форма вызова [`cwk_path_change_segment`](../os.lm2#L6321):**
@@ -174,6 +187,13 @@ CWK_PUBLIC size_t cwk_path_change_segment ( struct cwk_segment * segment , const
 ```lm2
 os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer input_buffer_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function заменяет содержимое сегмента отправленным значением и выводит весь новый путь к отправленному buffer. Результату может потребоваться меньше или больше места, чем раньше, если длина нового значения отличается от исходной длины. Вывод усекается, если новый путь превышает размер отправленного buffer, но он всегда завершается нулем. Источник сегмента и отправленный buffer могут быть одинаковыми.
+
+</details>
 
 **Реализация C:** [cwalk.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1361)
 
@@ -184,6 +204,8 @@ os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer inp
 
 <a id="method-capi_216201e0298dc98c"></a>
 ## `cwk_path_get_absolute`
+
+Генерирует абсолютный путь на основе базы.
 
 ### Аргументы
 
@@ -200,10 +222,6 @@ os\path\cwalk\cwk_path_change_segment(input_segment input_value input_buffer inp
 CWK_PUBLIC size_t cwk_path_get_absolute ( const char * base , const char * path , char * buffer , size_t buffer_size )
 ```
 
-Генерирует абсолютный путь на основе базы.
-
-Эта function генерирует абсолютный путь на основе базового пути и другого пути. Гарантированно возвращается абсолютный путь. Если второй отправленный путь является абсолютным, он переопределит базовый путь. Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (за исключением символа, завершающегося нулем).
-
 **Результат:** Возвращает общее количество символов нового абсолютного пути.
 
 **Форма вызова [`cwk_path_get_absolute`](../os.lm2#L6162):**
@@ -211,6 +229,13 @@ CWK_PUBLIC size_t cwk_path_get_absolute ( const char * base , const char * path 
 ```lm2
 os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buffer_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function генерирует абсолютный путь на основе базового пути и другого пути. Гарантированно возвращается абсолютный путь. Если второй отправленный путь является абсолютным, он переопределит базовый путь. Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (за исключением символа, завершающегося нулем).
+
+</details>
 
 **Реализация C:** [cwalk.c:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-681)
 
@@ -221,6 +246,8 @@ os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buf
 
 <a id="method-capi_f6ccd4486c2de713"></a>
 ## `cwk_path_get_basename`
+
+Получает базовое имя пути к файлу.
 
 ### Аргументы
 
@@ -234,10 +261,6 @@ os\path\cwalk\cwk_path_get_absolute(input_base input_path input_buffer input_buf
 CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basename , size_t * length )
 ```
 
-Получает базовое имя пути к файлу.
-
-Эта function получает базовое имя пути к файлу. pointer на начало базового имени будет возвращен через parameter basename. Этот pointer будет расположен на первой букве после разделителя. Длина пути к файлу будет возвращена через parameter длины. Длина будет равна нулю, а базовое имя — NULL, если базовое имя недоступно.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`cwk_path_get_basename`](../os.lm2#L6112):**
@@ -245,6 +268,13 @@ CWK_PUBLIC void cwk_path_get_basename ( const char * path , const char * * basen
 ```lm2
 os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function получает базовое имя пути к файлу. pointer на начало базового имени будет возвращен через parameter basename. Этот pointer будет расположен на первой букве после разделителя. Длина пути к файлу будет возвращена через parameter длины. Длина будет равна нулю, а базовое имя — NULL, если базовое имя недоступно.
+
+</details>
 
 **Реализация C:** [cwalk.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-947)
 
@@ -255,6 +285,8 @@ os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
 
 <a id="method-capi_1c7dbb91c503421f"></a>
 ## `cwk_path_get_dirname`
+
+Получает имя пути к файлу.
 
 ### Аргументы
 
@@ -267,10 +299,6 @@ os\path\cwalk\cwk_path_get_basename(input_path input_basename input_length)
 CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )
 ```
 
-Получает имя пути к файлу.
-
-Эта function определяет имя каталога пути к файлу и возвращает длину, до которой символ считается его частью. Если имя каталога не найдено, длина будет равна нулю. Начало имени каталога всегда равно отправленному pointer пути.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`cwk_path_get_dirname`](../os.lm2#L6274):**
@@ -278,6 +306,13 @@ CWK_PUBLIC void cwk_path_get_dirname ( const char * path , size_t * length )
 ```lm2
 os\path\cwalk\cwk_path_get_dirname(input_path input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function определяет имя каталога пути к файлу и возвращает длину, до которой символ считается его частью. Если имя каталога не найдено, длина будет равна нулю. Начало имени каталога всегда равно отправленному pointer пути.
+
+</details>
 
 **Реализация C:** [cwalk.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1021)
 
@@ -288,6 +323,8 @@ os\path\cwalk\cwk_path_get_dirname(input_path input_length)
 
 <a id="method-capi_490390dac14bebc0"></a>
 ## `cwk_path_get_extension`
+
+Получает расширение пути к файлу.
 
 ### Аргументы
 
@@ -303,10 +340,6 @@ os\path\cwalk\cwk_path_get_dirname(input_path input_length)
 CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * extension , size_t * length )
 ```
 
-Получает расширение пути к файлу.
-
-Эта function извлекает часть расширения пути к файлу. pointer на начало расширения будет возвращен через parameter расширения, если расширение найдено и возвращается true. Этот pointer будет расположен на точке. Длина имени расширения будет возвращена через parameter длины. Если расширение не найдено, оба parameter не будут затронуты и будет возвращено значение false.
-
 **Результат:** Возвращает true, если расширение найдено, или false в противном случае.
 
 **Форма вызова [`cwk_path_get_extension`](../os.lm2#L6127):**
@@ -314,6 +347,13 @@ CWK_PUBLIC bool cwk_path_get_extension ( const char * path , const char * * exte
 ```lm2
 os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function извлекает часть расширения пути к файлу. pointer на начало расширения будет возвращен через parameter расширения, если расширение найдено и возвращается true. Этот pointer будет расположен на точке. Длина имени расширения будет возвращена через parameter длины. Если расширение не найдено, оба parameter не будут затронуты и будет возвращено значение false.
+
+</details>
 
 **Реализация C:** [cwalk.c:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1038)
 
@@ -324,6 +364,8 @@ os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
 
 <a id="method-capi_a3ed9c04ac6e8da5"></a>
 ## `cwk_path_get_first_segment`
+
+Получает первый сегмент пути.
 
 ### Аргументы
 
@@ -338,10 +380,6 @@ os\path\cwalk\cwk_path_get_extension(input_path input_extension input_length)
 CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segment * segment )
 ```
 
-Получает первый сегмент пути.
-
-Эта function находит первый сегмент пути. Позиция сегмента устанавливается по первому символу после разделителя, а длина учитывает все символы до следующего разделителя (исключая разделитель).
-
 **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
 **Форма вызова [`cwk_path_get_first_segment`](../os.lm2#L6295):**
@@ -349,6 +387,13 @@ CWK_PUBLIC bool cwk_path_get_first_segment ( const char * path , struct cwk_segm
 ```lm2
 os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function находит первый сегмент пути. Позиция сегмента устанавливается по первому символу после разделителя, а длина учитывает все символы до следующего разделителя (исключая разделитель).
+
+</details>
 
 **Реализация C:** [cwalk.c:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1227)
 
@@ -359,6 +404,8 @@ os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
 
 <a id="method-capi_4a01ef7cfcfaeab9"></a>
 ## `cwk_path_get_intersection`
+
+Находит общие части в двух путях.
 
 ### Аргументы
 
@@ -373,10 +420,6 @@ os\path\cwalk\cwk_path_get_first_segment(input_path input_segment)
 CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const char * path_other )
 ```
 
-Находит общие части в двух путях.
-
-Эта function находит общие части в двух путях и возвращает числовые символы из начала базового пути, которые равны другому пути.
-
 **Результат:** Возвращает количество символов, которые являются общими в базовом пути.
 
 **Форма вызова [`cwk_path_get_intersection`](../os.lm2#L6011):**
@@ -384,6 +427,13 @@ CWK_PUBLIC size_t cwk_path_get_intersection ( const char * path_base , const cha
 ```lm2
 os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function находит общие части в двух путях и возвращает числовые символы из начала базового пути, которые равны другому пути.
+
+</details>
 
 **Реализация C:** [cwalk.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1158)
 
@@ -394,6 +444,8 @@ os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
 
 <a id="method-capi_d21933e8977a4e19"></a>
 ## `cwk_path_get_last_segment`
+
+Получает последний сегмент пути.
 
 ### Аргументы
 
@@ -408,10 +460,6 @@ os\path\cwalk\cwk_path_get_intersection(input_path_base input_path_other)
 CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segment * segment )
 ```
 
-Получает последний сегмент пути.
-
-Эта function получает последний сегмент пути. Эта function может возвращать значение false, если путь не содержит сегментов, и в этом случае отправленный parameter сегмента не изменяется. Позиция сегмента устанавливается по первому символу после разделителя, а длина учитывает все символы до конца пути (исключая разделитель).
-
 **Результат:** Возвращает true, если сегмент есть, или false, если его нет.
 
 **Форма вызова [`cwk_path_get_last_segment`](../os.lm2#L6303):**
@@ -419,6 +467,13 @@ CWK_PUBLIC bool cwk_path_get_last_segment ( const char * path , struct cwk_segme
 ```lm2
 os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function получает последний сегмент пути. Эта function может возвращать значение false, если путь не содержит сегментов, и в этом случае отправленный parameter сегмента не изменяется. Позиция сегмента устанавливается по первому символу после разделителя, а длина учитывает все символы до конца пути (исключая разделитель).
+
+</details>
 
 **Реализация C:** [cwalk.c:1242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1242)
 
@@ -429,6 +484,8 @@ os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
 
 <a id="method-capi_6cdac48814727d0f"></a>
 ## `cwk_path_get_next_segment`
+
+Переход к следующему сегменту.
 
 ### Аргументы
 
@@ -442,10 +499,6 @@ os\path\cwalk\cwk_path_get_last_segment(input_path input_segment)
 CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
 ```
 
-Переход к следующему сегменту.
-
-Эта function перемещает текущий сегмент к следующему сегменту. Если сегментов больше не осталось, отправленная structure сегмента останется неизменной и будет возвращено значение false.
-
 **Результат:** Возвращает true, если был найден другой сегмент, или false в противном случае.
 
 **Форма вызова [`cwk_path_get_next_segment`](../os.lm2#L6356):**
@@ -453,6 +506,13 @@ CWK_PUBLIC bool cwk_path_get_next_segment ( struct cwk_segment * segment )
 ```lm2
 os\path\cwalk\cwk_path_get_next_segment(input_segment)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function перемещает текущий сегмент к следующему сегменту. Если сегментов больше не осталось, отправленная structure сегмента останется неизменной и будет возвращено значение false.
+
+</details>
 
 **Реализация C:** [cwalk.c:1261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1261)
 
@@ -463,6 +523,8 @@ os\path\cwalk\cwk_path_get_next_segment(input_segment)
 
 <a id="method-capi_a367a53e0140b6f9"></a>
 ## `cwk_path_get_previous_segment`
+
+Переход к предыдущему сегменту.
 
 ### Аргументы
 
@@ -476,10 +538,6 @@ os\path\cwalk\cwk_path_get_next_segment(input_segment)
 CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )
 ```
 
-Переход к предыдущему сегменту.
-
-Эта function перемещает текущий сегмент к предыдущему сегменту. Если текущий сегмент является первым, отправленная structure сегмента останется неизменной и будет возвращено значение false.
-
 **Результат:** Возвращает true, если перед этим сегментом есть сегмент, или false в противном случае.
 
 **Форма вызова [`cwk_path_get_previous_segment`](../os.lm2#L6363):**
@@ -487,6 +545,13 @@ CWK_PUBLIC bool cwk_path_get_previous_segment ( struct cwk_segment * segment )
 ```lm2
 os\path\cwalk\cwk_path_get_previous_segment(input_segment)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function перемещает текущий сегмент к предыдущему сегменту. Если текущий сегмент является первым, отправленная structure сегмента останется неизменной и будет возвращено значение false.
+
+</details>
 
 **Реализация C:** [cwalk.c:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1299)
 
@@ -497,6 +562,8 @@ os\path\cwalk\cwk_path_get_previous_segment(input_segment)
 
 <a id="method-capi_8bdafbb7f8f05bcb"></a>
 ## `cwk_path_get_relative`
+
+Генерирует относительный путь на основе базы.
 
 ### Аргументы
 
@@ -513,10 +580,6 @@ os\path\cwalk\cwk_path_get_previous_segment(input_segment)
 CWK_PUBLIC size_t cwk_path_get_relative ( const char * base_directory , const char * path , char * buffer , size_t buffer_size )
 ```
 
-Генерирует относительный путь на основе базы.
-
-Эта function генерирует относительный путь на основе базового пути и другого пути. Он определяет, как добраться до отправленного пути, начиная с базового каталога. Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (за исключением символа, завершающегося нулем).
-
 **Результат:** Возвращает общее количество символов полного пути.
 
 **Форма вызова [`cwk_path_get_relative`](../os.lm2#L6145):**
@@ -524,6 +587,13 @@ CWK_PUBLIC size_t cwk_path_get_relative ( const char * base_directory , const ch
 ```lm2
 os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer input_buffer_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function генерирует относительный путь на основе базового пути и другого пути. Он определяет, как добраться до отправленного пути, начиная с базового каталога. Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (за исключением символа, завершающегося нулем).
+
+</details>
 
 **Реализация C:** [cwalk.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-753)
 
@@ -534,6 +604,8 @@ os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer
 
 <a id="method-capi_ca73545fb5618350"></a>
 ## `cwk_path_get_root`
+
+Определяет корень пути.
 
 ### Аргументы
 
@@ -546,10 +618,6 @@ os\path\cwalk\cwk_path_get_relative(input_base_directory input_path input_buffer
 CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )
 ```
 
-Определяет корень пути.
-
-Эта function определяет корень пути, находя его длину. Корень всегда начинается с указанного пути. Если путь не имеет корня, длина будет равна нулю.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`cwk_path_get_root`](../os.lm2#L6281):**
@@ -557,6 +625,13 @@ CWK_PUBLIC void cwk_path_get_root ( const char * path , size_t * length )
 ```lm2
 os\path\cwalk\cwk_path_get_root(input_path input_length)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function определяет корень пути, находя его длину. Корень всегда начинается с указанного пути. Если путь не имеет корня, длина будет равна нулю.
+
+</details>
 
 **Реализация C:** [cwalk.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-884)
 
@@ -567,6 +642,8 @@ os\path\cwalk\cwk_path_get_root(input_path input_length)
 
 <a id="method-capi_ba6c3f7205f18531"></a>
 ## `cwk_path_get_segment_type`
+
+Получает type отправленного сегмента пути.
 
 ### Аргументы
 
@@ -580,10 +657,6 @@ os\path\cwalk\cwk_path_get_root(input_path input_length)
 CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_segment * segment )
 ```
 
-Получает type отправленного сегмента пути.
-
-Эта function проверяет содержимое сегмента и определяет его type. В настоящее время существует три type CWK_NORMAL, CWK_CURRENT  и CWK_BACK. Сегмент CWK_NORMAL — это обычная папка или запись в файле. CWK_CURRENT — это "./", а CWK_BACK — это сегмент "../".
-
 **Результат:** Возвращает type сегмента.
 
 **Форма вызова [`cwk_path_get_segment_type`](../os.lm2#L6344):**
@@ -591,6 +664,13 @@ CWK_PUBLIC enum cwk_segment_type cwk_path_get_segment_type ( const struct cwk_se
 ```lm2
 os\path\cwalk\cwk_path_get_segment_type(input_segment)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function проверяет содержимое сегмента и определяет его type. В настоящее время существует три type CWK_NORMAL, CWK_CURRENT  и CWK_BACK. Сегмент CWK_NORMAL — это обычная папка или запись в файле. CWK_CURRENT — это "./", а CWK_BACK — это сегмент "../".
+
+</details>
 
 **Реализация C:** [cwalk.c:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1330)
 
@@ -602,6 +682,8 @@ os\path\cwalk\cwk_path_get_segment_type(input_segment)
 <a id="method-capi_825eaee5cbc088aa"></a>
 ## `cwk_path_get_style`
 
+Получает конфигурацию стиля пути.
+
 ### Аргументы
 
 Без аргументов.
@@ -612,10 +694,6 @@ os\path\cwalk\cwk_path_get_segment_type(input_segment)
 CWK_PUBLIC enum cwk_path_style cwk_path_get_style ( void )
 ```
 
-Получает конфигурацию стиля пути.
-
-Эта function получает конфигурацию стиля, которая в настоящее время используется для путей. Эта конфигурация определяет, как анализируются и генерируются пути.
-
 **Результат:** Возвращает текущую конфигурацию стиля пути.
 
 **Форма вызова [`cwk_path_get_style`](../os.lm2#L6332):**
@@ -623,6 +701,13 @@ CWK_PUBLIC enum cwk_path_style cwk_path_get_style ( void )
 ```lm2
 os\path\cwalk\cwk_path_get_style()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function получает конфигурацию стиля, которая в настоящее время используется для путей. Эта конфигурация определяет, как анализируются и генерируются пути.
+
+</details>
 
 **Реализация C:** [cwalk.c:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1475)
 
@@ -633,6 +718,8 @@ os\path\cwalk\cwk_path_get_style()
 
 <a id="method-capi_3c35b8300cc05418"></a>
 ## `cwk_path_guess_style`
+
+Угадывает стиль пути.
 
 ### Аргументы
 
@@ -646,10 +733,6 @@ os\path\cwalk\cwk_path_get_style()
 CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
 ```
 
-Угадывает стиль пути.
-
-Эта function угадывает стиль пути на основе отправленной string пути. При догадке будут учитываться корень и type косых черт, содержащихся в пути, и возвращаться стиль, который с большей вероятностью используется в пути.
-
 **Результат:** Возвращает стиль, который, скорее всего, используется для пути.
 
 **Форма вызова [`cwk_path_guess_style`](../os.lm2#L6022):**
@@ -657,6 +740,13 @@ CWK_PUBLIC enum cwk_path_style cwk_path_guess_style ( const char * path )
 ```lm2
 os\path\cwalk\cwk_path_guess_style(input_path)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function угадывает стиль пути на основе отправленной string пути. При догадке будут учитываться корень и type косых черт, содержащихся в пути, и возвращаться стиль, который с большей вероятностью используется в пути.
+
+</details>
 
 **Реализация C:** [cwalk.c:1414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1414)
 
@@ -667,6 +757,8 @@ os\path\cwalk\cwk_path_guess_style(input_path)
 
 <a id="method-capi_3b21db6a7aba0a1a"></a>
 ## `cwk_path_has_extension`
+
+Определяет, имеет ли путь к файлу расширение.
 
 ### Аргументы
 
@@ -679,11 +771,6 @@ os\path\cwalk\cwk_path_guess_style(input_path)
 ```c
 CWK_PUBLIC bool cwk_path_has_extension ( const char * path )
 ```
-
-Определяет, имеет ли путь к файлу расширение.
-
-Эта function определяет, имеет ли путь к отправленному файлу расширение.
-Это будет иметь значение true, если последний сегмент пути содержит точку.
 
 **Результат:** Возвращает true, если путь имеет расширение, или false в противном случае.
 
@@ -707,6 +794,14 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function определяет, имеет ли путь к отправленному файлу расширение.
+Это будет иметь значение true, если последний сегмент пути содержит точку.
+
+</details>
+
 **Реализация C:** [cwalk.c:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1066)
 
 Источник: [cwalk.h:283](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L283) · [cwalk.h:292](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L292)
@@ -716,6 +811,8 @@ if: flag
 
 <a id="method-capi_57429dc8c975e83d"></a>
 ## `cwk_path_is_absolute`
+
+Определите, является ли путь абсолютным или нет.
 
 ### Аргументы
 
@@ -728,10 +825,6 @@ if: flag
 ```c
 CWK_PUBLIC bool cwk_path_is_absolute ( const char * path )
 ```
-
-Определите, является ли путь абсолютным или нет.
-
-Эта function проверяет, является ли путь абсолютным путем или нет. Путь считается абсолютным, если его корень заканчивается разделителем.
 
 **Результат:** Возвращает true, если путь абсолютный, или false в противном случае.
 
@@ -755,6 +848,13 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function проверяет, является ли путь абсолютным путем или нет. Путь считается абсолютным, если его корень заканчивается разделителем.
+
+</details>
+
 **Реализация C:** [cwalk.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-929)
 
 Источник: [cwalk.h:191](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L191) · [cwalk.h:200](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L200)
@@ -764,6 +864,8 @@ if: flag
 
 <a id="method-capi_373e6cb7184a409a"></a>
 ## `cwk_path_is_relative`
+
+Определите, является ли путь относительным или нет.
 
 ### Аргументы
 
@@ -777,10 +879,6 @@ if: flag
 CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
 ```
 
-Определите, является ли путь относительным или нет.
-
-Эта function проверяет, является ли путь относительным или нет. Путь считается относительным, если корень не заканчивается разделителем.
-
 **Результат:** Возвращает true, если путь относительный, или false в противном случае.
 
 **Форма вызова [`cwk_path_is_relative`](../os.lm2#L6047):**
@@ -788,6 +886,13 @@ CWK_PUBLIC bool cwk_path_is_relative ( const char * path )
 ```lm2
 os\path\cwalk\cwk_path_is_relative(input_path)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function проверяет, является ли путь относительным или нет. Путь считается относительным, если корень не заканчивается разделителем.
+
+</details>
 
 **Реализация C:** [cwalk.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-941)
 
@@ -798,6 +903,8 @@ os\path\cwalk\cwk_path_is_relative(input_path)
 
 <a id="method-capi_670ea66024d36ce0"></a>
 ## `cwk_path_is_separator`
+
+Проверяет, указывает ли отправленный pointer на разделитель.
 
 ### Аргументы
 
@@ -810,10 +917,6 @@ os\path\cwalk\cwk_path_is_relative(input_path)
 ```c
 CWK_PUBLIC bool cwk_path_is_separator ( const char * str )
 ```
-
-Проверяет, указывает ли отправленный pointer на разделитель.
-
-Эта function просто проверяет, указывает ли отправленный pointer на разделитель, который должен заканчиваться нулем (но не обязательно после разделителя). function вернет true, если это разделитель, или false в противном случае.
 
 **Результат:** Возвращает true, если это разделитель, или false в противном случае.
 
@@ -837,6 +940,13 @@ if: flag
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function просто проверяет, указывает ли отправленный pointer на разделитель, который должен заканчиваться нулем (но не обязательно после разделителя). function вернет true, если это разделитель, или false в противном случае.
+
+</details>
+
 **Реализация C:** [cwalk.c:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1344)
 
 Источник: [cwalk.h:446](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L446) · [cwalk.h:457](https://github.com/likle/cwalk/blob/f45a23a13abf39d94b347d7c83810eca26a5a8d0/include/cwalk.h#L457)
@@ -846,6 +956,8 @@ if: flag
 
 <a id="method-capi_56b69d2109e12f89"></a>
 ## `cwk_path_join`
+
+Соединяет два пути вместе.
 
 ### Аргументы
 
@@ -862,10 +974,6 @@ if: flag
 CWK_PUBLIC size_t cwk_path_join ( const char * path_a , const char * path_b , char * buffer , size_t buffer_size )
 ```
 
-Соединяет два пути вместе.
-
-Эта function генерирует новый путь путем объединения двух отправленных путей. Он удалит разделители double и, в отличие от cwk_path_get_absolute, позволяет использовать два относительных пути для объединения. Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (исключая символ, завершающийся нулем).
-
 **Результат:** Возвращает общее количество символов полного объединенного пути.
 
 **Форма вызова [`cwk_path_join`](../os.lm2#L6179):**
@@ -873,6 +981,13 @@ CWK_PUBLIC size_t cwk_path_join ( const char * path_a , const char * path_b , ch
 ```lm2
 os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function генерирует новый путь путем объединения двух отправленных путей. Он удалит разделители double и, в отличие от cwk_path_get_absolute, позволяет использовать два относительных пути для объединения. Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (исключая символ, завершающийся нулем).
+
+</details>
 
 **Реализация C:** [cwalk.c:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-860)
 
@@ -883,6 +998,8 @@ os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_
 
 <a id="method-capi_981e5c75a2c15d7d"></a>
 ## `cwk_path_join_multiple`
+
+Объединяет несколько путей вместе.
 
 ### Аргументы
 
@@ -898,10 +1015,6 @@ os\path\cwalk\cwk_path_join(input_path_a input_path_b input_buffer input_buffer_
 CWK_PUBLIC size_t cwk_path_join_multiple ( const char * * paths , char * buffer , size_t buffer_size )
 ```
 
-Объединяет несколько путей вместе.
-
-Эта function генерирует новый путь, объединяя несколько путей вместе. Он удалит разделители double и, в отличие от cwk_path_get_absolute, позволяет использовать несколько относительных путей для объединения. Последний путь отправленного array string должен быть установлен как NULL. Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (исключая символ, завершающийся нулем).
-
 **Результат:** Возвращает общее количество символов полного объединенного пути.
 
 **Форма вызова [`cwk_path_join_multiple`](../os.lm2#L6246):**
@@ -909,6 +1022,13 @@ CWK_PUBLIC size_t cwk_path_join_multiple ( const char * * paths , char * buffer 
 ```lm2
 os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function генерирует новый путь, объединяя несколько путей вместе. Он удалит разделители double и, в отличие от cwk_path_get_absolute, позволяет использовать несколько относительных путей для объединения. Последний путь отправленного array string должен быть установлен как NULL. Результат будет записан в buffer, который может быть усечен, если buffer недостаточно велик для хранения полного пути. Однако усеченный результат всегда будет завершаться нулем. Возвращаемое значение — это количество символов, которое занял бы результирующий путь, если бы он не был усечен (исключая символ, завершающийся нулем).
+
+</details>
 
 **Реализация C:** [cwalk.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-876)
 
@@ -919,6 +1039,8 @@ os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
 
 <a id="method-capi_1470bbef0221734d"></a>
 ## `cwk_path_normalize`
+
+Создает нормализованную версию пути.
 
 ### Аргументы
 
@@ -934,7 +1056,16 @@ os\path\cwalk\cwk_path_join_multiple(input_paths input_buffer input_buffer_size)
 CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_t buffer_size )
 ```
 
-Создает нормализованную версию пути.
+**Результат:** Размер полного нормализованного пути, если он не был усечен.
+
+**Форма вызова [`cwk_path_normalize`](../os.lm2#L6262):**
+
+```lm2
+os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Эта function создает нормализованную версию пути в указанном buffer. Эта function не будет записывать больше, чем может содержать указанный buffer. Однако сгенерированная string всегда заканчивается нулем, даже если записан не весь путь. function возвращает общее количество символов, которое будет иметь полный buffer, даже если он не был записан полностью. Путь может быть тем же адресом memory, что и buffer.
 
@@ -944,13 +1075,7 @@ CWK_PUBLIC size_t cwk_path_normalize ( const char * path , char * buffer , size_
 Разделители 3) double  будут закреплены одним разделителем.
 4) суффиксы-разделители будут удалены.
 
-**Результат:** Размер полного нормализованного пути, если он не был усечен.
-
-**Форма вызова [`cwk_path_normalize`](../os.lm2#L6262):**
-
-```lm2
-os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
-```
+</details>
 
 **Реализация C:** [cwalk.c:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1146)
 
@@ -962,6 +1087,8 @@ os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
 <a id="method-capi_037b944d5b838ad2"></a>
 ## `cwk_path_set_style`
 
+Настраивает, какой стиль пути используется.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -972,13 +1099,6 @@ os\path\cwalk\cwk_path_normalize(input_path input_buffer input_buffer_size)
 CWK_PUBLIC void cwk_path_set_style ( enum cwk_path_style style )
 ```
 
-Настраивает, какой стиль пути используется.
-
-Эта function определяет, какой стиль пути используется. В настоящее время поддерживаются следующие стили.
-
-CWK_STYLE_WINDOWS: используйте обратную косую черту в качестве разделителя и тома для корня.
-CWK_STYLE_UNIX: используйте косую черту в качестве разделителя и косую черту для корня.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`cwk_path_set_style`](../os.lm2#L6088):**
@@ -986,6 +1106,16 @@ CWK_STYLE_UNIX: используйте косую черту в качестве
 ```lm2
 os\path\cwalk\cwk_path_set_style(input_style)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Эта function определяет, какой стиль пути используется. В настоящее время поддерживаются следующие стили.
+
+CWK_STYLE_WINDOWS: используйте обратную косую черту в качестве разделителя и тома для корня.
+CWK_STYLE_UNIX: используйте косую черту в качестве разделителя и косую черту для корня.
+
+</details>
 
 **Реализация C:** [cwalk.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcwalk%2Fsrc%2Fcwalk.c&lang=ru#line-1467)
 

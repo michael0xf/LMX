@@ -35,6 +35,8 @@ JobsLeft:
 <a id="method-capi_3b197b4c8378747a"></a>
 ## `cute_atomic_add`
 
+Реализация атомики. Используйте реализацию SDL3, если она доступна, в противном случае compiler, подобные WIN32 и GCC, поддерживаются «из коробки».
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -47,8 +49,6 @@ JobsLeft:
 ```c
 int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )
 ```
-
-Реализация атомики. Используйте реализацию SDL3, если она доступна, в противном случае compiler, подобные WIN32 и GCC, поддерживаются «из коробки».
 
 **Нативный результат:** `int`.
 
@@ -68,6 +68,8 @@ os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
 <a id="method-capi_9b0f17d04a998de7"></a>
 ## `cute_atomic_cas`
 
+atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -81,8 +83,6 @@ os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
 ```c
 int cute_atomic_cas ( cute_atomic_int_t * atomic , int expected , int value )
 ```
-
-atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
 **Нативный результат:** `int`.
 
@@ -102,6 +102,8 @@ os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
 <a id="method-capi_1485a27592554898"></a>
 ## `cute_atomic_get`
 
+atomic извлекает значение по адресу `atomic`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -113,8 +115,6 @@ os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
 ```c
 int cute_atomic_get ( cute_atomic_int_t * atomic )
 ```
-
-atomic извлекает значение по адресу `atomic`.
 
 **Нативный результат:** `int`.
 
@@ -134,6 +134,8 @@ os\thread\cute_sync\cute_atomic_get(input_atomic)
 <a id="method-capi_9a15bfa1eda3f4fa"></a>
 ## `cute_atomic_ptr_cas`
 
+atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -147,8 +149,6 @@ os\thread\cute_sync\cute_atomic_get(input_atomic)
 ```c
 int cute_atomic_ptr_cas ( void * * atomic , void * expected , void * value )
 ```
-
-atomic устанавливает `atomic` в `value`, если `expected` равен `atomic`. Возвращает 1 установленного значения, в противном случае — 0.
 
 **Нативный результат:** `int`.
 
@@ -168,6 +168,8 @@ os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
 <a id="method-capi_0e1dd35e3e87f689"></a>
 ## `cute_atomic_ptr_get`
 
+atomic извлекает значение по адресу `atomic`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -179,8 +181,6 @@ os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
 ```c
 void * cute_atomic_ptr_get ( void * * atomic )
 ```
-
-atomic извлекает значение по адресу `atomic`.
 
 **Нативный результат:** `void *`.
 
@@ -200,6 +200,8 @@ os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
 <a id="method-capi_0110f724f313e669"></a>
 ## `cute_atomic_ptr_set`
 
+atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -212,8 +214,6 @@ os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
 ```c
 void * cute_atomic_ptr_set ( void * * atomic , void * value )
 ```
-
-atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
 **Нативный результат:** `void *`.
 
@@ -233,6 +233,8 @@ os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
 <a id="method-capi_fb5c01c55b8ba325"></a>
 ## `cute_atomic_set`
 
+atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -245,8 +247,6 @@ os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
 ```c
 int cute_atomic_set ( cute_atomic_int_t * atomic , int value )
 ```
-
-atomic устанавливает `value` в `atomic` и возвращает старое значение в `atomic`.
 
 **Нативный результат:** `int`.
 
@@ -342,6 +342,8 @@ int: workers cores > 1 ? cores - 1 : 1
 <a id="method-capi_4db5a852c15c5a59"></a>
 ## `cute_cv_create`
 
+Создает условную переменную, используемую для перевода thread в режим сна или пробуждения.
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -351,8 +353,6 @@ C-объявление не задаёт прототип аргументов.
 ```c
 cute_cv_t cute_cv_create ( )
 ```
-
-Создает условную переменную, используемую для перевода thread в режим сна или пробуждения.
 
 **Нативный результат:** `cute_cv_t`.
 
@@ -396,6 +396,8 @@ os\thread\cute_sync\cute_cv_destroy(input_cv)
 <a id="method-capi_56735de19e06366b"></a>
 ## `cute_cv_wait`
 
+Размещает thread для ожидания условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -408,8 +410,6 @@ os\thread\cute_sync\cute_cv_destroy(input_cv)
 ```c
 int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )
 ```
-
-Размещает thread для ожидания условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
 **Нативный результат:** `int`.
 
@@ -429,6 +429,8 @@ os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
 <a id="method-capi_bb4c907529177bf3"></a>
 ## `cute_cv_wake_all`
 
+Сигнализирует о пробуждении всем спящим thread, ожидающим условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -440,8 +442,6 @@ os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
 ```c
 int cute_cv_wake_all ( cute_cv_t * cv )
 ```
-
-Сигнализирует о пробуждении всем спящим thread, ожидающим условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
 **Нативный результат:** `int`.
 
@@ -461,6 +461,8 @@ os\thread\cute_sync\cute_cv_wake_all(input_cv)
 <a id="method-capi_8e73aebd5dcff0d1"></a>
 ## `cute_cv_wake_one`
 
+Сигнализирует о пробуждении одному thread, ожидающему условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -472,8 +474,6 @@ os\thread\cute_sync\cute_cv_wake_all(input_cv)
 ```c
 int cute_cv_wake_one ( cute_cv_t * cv )
 ```
-
-Сигнализирует о пробуждении одному thread, ожидающему условной переменной. Возвращает 1 в случае успеха, в противном случае — ноль.
 
 **Нативный результат:** `int`.
 
@@ -493,6 +493,8 @@ os\thread\cute_sync\cute_cv_wake_one(input_cv)
 <a id="method-capi_5f88c2dd009e6783"></a>
 ## `cute_lock`
 
+Возвращает 1 в случае успеха, в противном случае — ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -504,8 +506,6 @@ os\thread\cute_sync\cute_cv_wake_one(input_cv)
 ```c
 int cute_lock ( cute_mutex_t * mutex )
 ```
-
-Возвращает 1 в случае успеха, в противном случае — ноль.
 
 **Нативный результат:** `int`.
 
@@ -525,6 +525,8 @@ os\thread\cute_sync\cute_lock(input_mutex)
 <a id="method-capi_976e1f48c0ed3e12"></a>
 ## `cute_mutex_create`
 
+Создает разблокированный mutex.
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -534,8 +536,6 @@ C-объявление не задаёт прототип аргументов.
 ```c
 cute_mutex_t cute_mutex_create ( )
 ```
-
-Создает разблокированный mutex.
 
 **Нативный результат:** `cute_mutex_t`.
 
@@ -617,6 +617,8 @@ int: cacheMB memoryMB > 0 ? memoryMB / 16 : 0
 <a id="method-capi_2f396e4c4b5f2d11"></a>
 ## `cute_read_lock`
 
+lock для чтения. Допускается одновременное использование нескольких читателей.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -626,8 +628,6 @@ int: cacheMB memoryMB > 0 ? memoryMB / 16 : 0
 ```c
 void cute_read_lock ( cute_rw_lock_t * rw )
 ```
-
-lock для чтения. Допускается одновременное использование нескольких читателей.
 
 **Нативный результат:** `void`.
 
@@ -647,6 +647,8 @@ os\thread\cute_sync\cute_read_lock(input_rw)
 <a id="method-capi_3e88166780ee8498"></a>
 ## `cute_read_unlock`
 
+Отменяет одиночный вызов `cute_read_lock`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -656,8 +658,6 @@ os\thread\cute_sync\cute_read_lock(input_rw)
 ```c
 void cute_read_unlock ( cute_rw_lock_t * rw )
 ```
-
-Отменяет одиночный вызов `cute_read_lock`.
 
 **Нативный результат:** `void`.
 
@@ -677,6 +677,8 @@ os\thread\cute_sync\cute_read_unlock(input_rw)
 <a id="method-capi_5c534ed27f6792c0"></a>
 ## `cute_rw_lock_create`
 
+Создает разблокированную lock чтения/записи взаимного исключения. Замок `rw` может безопасно храниться в stack.
+
 ### Аргументы
 
 C-объявление не задаёт прототип аргументов.
@@ -686,8 +688,6 @@ C-объявление не задаёт прототип аргументов.
 ```c
 cute_rw_lock_t cute_rw_lock_create ( )
 ```
-
-Создает разблокированную lock чтения/записи взаимного исключения. Замок `rw` может безопасно храниться в stack.
 
 **Нативный результат:** `cute_rw_lock_t`.
 
@@ -703,6 +703,8 @@ cute_rw_lock_t cute_rw_lock_create ( )
 <a id="method-capi_47bd4ab7f5be3f30"></a>
 ## `cute_rw_lock_destroy`
 
+Уничтожает внутренние semaphore и mutex.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -712,8 +714,6 @@ cute_rw_lock_t cute_rw_lock_create ( )
 ```c
 void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
 ```
-
-Уничтожает внутренние semaphore и mutex.
 
 **Нативный результат:** `void`.
 
@@ -733,6 +733,8 @@ os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
 <a id="method-capi_152910621df72896"></a>
 ## `cute_semaphore_create`
 
+Создает semaphore с начальным внутренним значением `initial_count`. Возвращает NULL в случае сбоя.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -744,8 +746,6 @@ os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
 ```c
 cute_semaphore_t cute_semaphore_create ( int initial_count )
 ```
-
-Создает semaphore с начальным внутренним значением `initial_count`. Возвращает NULL в случае сбоя.
 
 **Нативный результат:** `cute_semaphore_t`.
 
@@ -793,6 +793,8 @@ os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
 <a id="method-capi_2cbf2cb43b92c277"></a>
 ## `cute_semaphore_post`
 
+Автоматически увеличивает значение semaphore, а затем пробуждает спящий thread. Возвращает 1 в случае успеха, в противном случае — ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -804,8 +806,6 @@ os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
 ```c
 int cute_semaphore_post ( cute_semaphore_t * semaphore )
 ```
-
-Автоматически увеличивает значение semaphore, а затем пробуждает спящий thread. Возвращает 1 в случае успеха, в противном случае — ноль.
 
 **Нативный результат:** `int`.
 
@@ -825,6 +825,8 @@ os\thread\cute_sync\cute_semaphore_post(input_semaphore)
 <a id="method-capi_324231e1dc372afe"></a>
 ## `cute_semaphore_try`
 
+Неблокирующая версия `cute_semaphore_wait`. Возвращает 1 в случае успеха, в противном случае — ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -836,8 +838,6 @@ os\thread\cute_sync\cute_semaphore_post(input_semaphore)
 ```c
 int cute_semaphore_try ( cute_semaphore_t * semaphore )
 ```
-
-Неблокирующая версия `cute_semaphore_wait`. Возвращает 1 в случае успеха, в противном случае — ноль.
 
 **Нативный результат:** `int`.
 
@@ -887,6 +887,8 @@ os\thread\cute_sync\cute_semaphore_value(input_semaphore)
 <a id="method-capi_f3cbf45c69d469f5"></a>
 ## `cute_semaphore_wait`
 
+Приостанавливает выполнение вызывающего thread, если значение semaphore не является положительным. После этого значение будет уменьшаться атомарно. Возвращает 1 в случае успеха, в противном случае — ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -898,8 +900,6 @@ os\thread\cute_sync\cute_semaphore_value(input_semaphore)
 ```c
 int cute_semaphore_wait ( cute_semaphore_t * semaphore )
 ```
-
-Приостанавливает выполнение вызывающего thread, если значение semaphore не является положительным. После этого значение будет уменьшаться атомарно. Возвращает 1 в случае успеха, в противном случае — ноль.
 
 **Нативный результат:** `int`.
 
@@ -951,6 +951,8 @@ os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
 <a id="method-capi_d6b36eff8e33b8ad"></a>
 ## `cute_thread_detach`
 
+Оптимизация, означающая, что thread никогда не будет вызывать `cute_thread_wait`. Полезно для некоторых долгоживущих thread. Недопустимо вызывать `cute_thread_wait` в отдельном thread. Недопустимо вызывать `cute_thread_wait` в thread более одного раза. Более подробное описание смотрите по этой ссылке: https://wiki.libsdl.org/SDL3/SDL_DetachThread.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -960,8 +962,6 @@ os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
 ```c
 void cute_thread_detach ( cute_thread_t * thread )
 ```
-
-Оптимизация, означающая, что thread никогда не будет вызывать `cute_thread_wait`. Полезно для некоторых долгоживущих thread. Недопустимо вызывать `cute_thread_wait` в отдельном thread. Недопустимо вызывать `cute_thread_wait` в thread более одного раза. Более подробное описание смотрите по этой ссылке: https://wiki.libsdl.org/SDL3/SDL_DetachThread.
 
 **Нативный результат:** `void`.
 
@@ -1035,6 +1035,8 @@ cute_thread_id_t cute_thread_id ( )
 <a id="method-capi_def9e8b0c15c1ce1"></a>
 ## `cute_thread_wait`
 
+Ожидает завершения thread (если он еще не завершился) и возвращает код возврата thread. Если thread не был отсоединен, эту function необходимо использовать, в противном случае утечкой считается оставление thread висеть (даже если он завершил выполнение и вернулся).
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1046,8 +1048,6 @@ cute_thread_id_t cute_thread_id ( )
 ```c
 int cute_thread_wait ( cute_thread_t * thread )
 ```
-
-Ожидает завершения thread (если он еще не завершился) и возвращает код возврата thread. Если thread не был отсоединен, эту function необходимо использовать, в противном случае утечкой считается оставление thread висеть (даже если он завершил выполнение и вернулся).
 
 **Нативный результат:** `int`.
 
@@ -1067,6 +1067,8 @@ os\thread\cute_sync\cute_thread_wait(input_thread)
 <a id="method-capi_5309bdba957c9aad"></a>
 ## `cute_threadpool_add_task`
 
+Атомарно добавляет одну задачу во внутренний stack задач (порядок FIFO). Задача представлена ​​в виде function pointer `func`, которая работает. `param` передается `func` при запуске задачи.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1078,8 +1080,6 @@ os\thread\cute_sync\cute_thread_wait(input_thread)
 ```c
 void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( void * ) , void * param )
 ```
-
-Атомарно добавляет одну задачу во внутренний stack задач (порядок FIFO). Задача представлена ​​в виде function pointer `func`, которая работает. `param` передается `func` при запуске задачи.
 
 **Нативный результат:** `void`.
 
@@ -1099,6 +1099,8 @@ os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
 <a id="method-capi_0f6eb245efb585b9"></a>
 ## `cute_threadpool_create`
 
+Создает пул потоков, содержащий `thread_count`, полезный для реализации систем заданий/задач. `mem_ctx` может быть NULL и используется для целей пользовательского распределения.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1112,12 +1114,6 @@ os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
 cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
 ```
 
-Создает пул потоков, содержащий `thread_count`, полезный для реализации систем заданий/задач. `mem_ctx` может быть NULL и используется для целей пользовательского распределения.
-
-Возвращает NULL в случае ошибки. Возвращает NULL, если `CUTE_SYNC_CACHELINE_SIZE` меньше фактического размера строки cache на данной машине. `CUTE_SYNC_CACHELINE_SIZE` по умолчанию равен 128 byte, и его можно переопределить, определив CUTE_SYNC_CACHELINE_SIZE перед включением cute_sync.h.
-
-Делает скромную попытку выравнивания memory, чтобы избежать ложного разделения в качестве оптимизации.
-
 **Нативный результат:** `cute_threadpool_t *`.
 
 **Форма вызова [`cute_threadpool_create`](../os.lm2#L10797):**
@@ -1125,6 +1121,15 @@ cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
 ```lm2
 os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Возвращает NULL в случае ошибки. Возвращает NULL, если `CUTE_SYNC_CACHELINE_SIZE` меньше фактического размера строки cache на данной машине. `CUTE_SYNC_CACHELINE_SIZE` по умолчанию равен 128 byte, и его можно переопределить, определив CUTE_SYNC_CACHELINE_SIZE перед включением cute_sync.h.
+
+Делает скромную попытку выравнивания memory, чтобы избежать ложного разделения в качестве оптимизации.
+
+</details>
 
 **Реализация в заголовке:** [cute_sync.h:1285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1285)
 
@@ -1136,6 +1141,8 @@ os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
 <a id="method-capi_c826adbcc3ff62e6"></a>
 ## `cute_threadpool_destroy`
 
+Очищает все ресурсы, созданные из `cute_threadpool_create`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1145,8 +1152,6 @@ os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
 ```c
 void cute_threadpool_destroy ( cute_threadpool_t * pool )
 ```
-
-Очищает все ресурсы, созданные из `cute_threadpool_create`.
 
 **Нативный результат:** `void`.
 
@@ -1166,6 +1171,8 @@ os\thread\cute_sync\cute_threadpool_destroy(input_pool)
 <a id="method-capi_7ca1d6785cfa4b14"></a>
 ## `cute_threadpool_kick`
 
+Пробуждает внутренние thread для выполнения задач и немедленно возвращается.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1175,8 +1182,6 @@ os\thread\cute_sync\cute_threadpool_destroy(input_pool)
 ```c
 void cute_threadpool_kick ( cute_threadpool_t * pool )
 ```
-
-Пробуждает внутренние thread для выполнения задач и немедленно возвращается.
 
 **Нативный результат:** `void`.
 
@@ -1196,6 +1201,8 @@ os\thread\cute_sync\cute_threadpool_kick(input_pool)
 <a id="method-capi_892a8321564b6f4c"></a>
 ## `cute_threadpool_kick_and_wait`
 
+Пробуждает внутренние thread для выполнения задач и ожидает завершения всех задач перед возвратом. Вызывающий thread поможет выполнить доступные задачи во время ожидания.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1205,8 +1212,6 @@ os\thread\cute_sync\cute_threadpool_kick(input_pool)
 ```c
 void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
 ```
-
-Пробуждает внутренние thread для выполнения задач и ожидает завершения всех задач перед возвратом. Вызывающий thread поможет выполнить доступные задачи во время ожидания.
 
 **Нативный результат:** `void`.
 
@@ -1226,6 +1231,8 @@ os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
 <a id="method-capi_54d4465b6ed2b8a7"></a>
 ## `cute_trylock`
 
+Пытается заблокировать mutex без lock. Возвращает единицу, если была получена lock, в противном случае возвращает ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1237,8 +1244,6 @@ os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
 ```c
 int cute_trylock ( cute_mutex_t * mutex )
 ```
-
-Пытается заблокировать mutex без lock. Возвращает единицу, если была получена lock, в противном случае возвращает ноль.
 
 **Нативный результат:** `int`.
 
@@ -1258,6 +1263,8 @@ os\thread\cute_sync\cute_trylock(input_mutex)
 <a id="method-capi_8a6f831c599e07f8"></a>
 ## `cute_unlock`
 
+Возвращает 1 в случае успеха, в противном случае — ноль.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1269,8 +1276,6 @@ os\thread\cute_sync\cute_trylock(input_mutex)
 ```c
 int cute_unlock ( cute_mutex_t * mutex )
 ```
-
-Возвращает 1 в случае успеха, в противном случае — ноль.
 
 **Нативный результат:** `int`.
 
@@ -1290,6 +1295,8 @@ os\thread\cute_sync\cute_unlock(input_mutex)
 <a id="method-capi_daaa4b874469aac3"></a>
 ## `cute_write_lock`
 
+Замки для записи. При lock записи может присутствовать только один писатель и ни один читатель.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1300,10 +1307,6 @@ os\thread\cute_sync\cute_unlock(input_mutex)
 void cute_write_lock ( cute_rw_lock_t * rw )
 ```
 
-Замки для записи. При lock записи может присутствовать только один писатель и ни один читатель.
-
-Будет ждать, пока активные читатели позвонят по `cute_read_unlock` или активные писатели позвонят по `cute_write_unlock`.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`cute_write_lock`](../os.lm2#L10991):**
@@ -1311,6 +1314,13 @@ void cute_write_lock ( cute_rw_lock_t * rw )
 ```lm2
 os\thread\cute_sync\cute_write_lock(input_rw)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Будет ждать, пока активные читатели позвонят по `cute_read_unlock` или активные писатели позвонят по `cute_write_unlock`.
+
+</details>
 
 **Реализация в заголовке:** [cute_sync.h:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=ru#line-1175)
 
@@ -1322,6 +1332,8 @@ os\thread\cute_sync\cute_write_lock(input_rw)
 <a id="method-capi_99ea10d80d5e2f0a"></a>
 ## `cute_write_unlock`
 
+Отменяет одиночный вызов `cute_write_lock`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1331,8 +1343,6 @@ os\thread\cute_sync\cute_write_lock(input_rw)
 ```c
 void cute_write_unlock ( cute_rw_lock_t * rw )
 ```
-
-Отменяет одиночный вызов `cute_write_lock`.
 
 **Нативный результат:** `void`.
 

@@ -38,6 +38,8 @@ ReadMp3Frame:
 <a id="method-capi_ffb82c47e638cc0a"></a>
 ## `drmp3_bind_seek_table`
 
+Привязывает таблицу поиска к декодеру.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -52,12 +54,6 @@ ReadMp3Frame:
 DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekPointCount , drmp3_seek_point * pSeekPoints )
 ```
 
-Привязывает таблицу поиска к декодеру.
-
-Это делает _not_ копией pSeekPoints - он только ссылается на него. Приложение должно гарантировать, что это остается действительным, пока оно привязано к декодеру.
-
-Используйте drmp3_calculate_seek_points() для расчета точек поиска.
-
 **Нативный результат:** `drmp3_bool32`.
 
 **Форма вызова [`drmp3_bind_seek_table`](../audio.lm2#L2658):**
@@ -65,6 +61,15 @@ DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekP
 ```lm2
 audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это делает _not_ копией pSeekPoints - он только ссылается на него. Приложение должно гарантировать, что это остается действительным, пока оно привязано к декодеру.
+
+Используйте drmp3_calculate_seek_points() для расчета точек поиска.
+
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:4927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4927)
 
@@ -75,6 +80,8 @@ audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPo
 
 <a id="method-capi_02b6cd57bf5d28c2"></a>
 ## `drmp3_calculate_seek_points`
+
+Вычисляет точки поиска на основе frame PCM. Это медленно.
 
 ### Аргументы
 
@@ -90,13 +97,6 @@ audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPo
 DRMP3_API drmp3_bool32 drmp3_calculate_seek_points ( drmp3 * pMP3 , drmp3_uint32 * pSeekPointCount , drmp3_seek_point * pSeekPoints )
 ```
 
-Вычисляет точки поиска на основе frame PCM. Это медленно.
-
-pSeekpoint count — это pointer на uint32, содержащий количество точек поиска. На входе он содержит желаемое количество.
-На выходе он содержит фактическое количество. Причина такой конструкции заключается в том, что клиент может запросить слишком много точек поиска, и в этом случае dr_mp3 вернет исправленное количество.
-
-Обратите внимание, что поиск по таблице поиска не совсем точен, когда stream MP3 содержит противоречивые частоты дискретизации.
-
 **Нативный результат:** `drmp3_bool32`.
 
 **Форма вызова [`drmp3_calculate_seek_points`](../audio.lm2#L2716):**
@@ -104,6 +104,16 @@ pSeekpoint count — это pointer на uint32, содержащий колич
 ```lm2
 audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+pSeekpoint count — это pointer на uint32, содержащий количество точек поиска. На входе он содержит желаемое количество.
+На выходе он содержит фактическое количество. Причина такой конструкции заключается в том, что клиент может запросить слишком много точек поиска, и в этом случае dr_mp3 вернет исправленное количество.
+
+Обратите внимание, что поиск по таблице поиска не совсем точен, когда stream MP3 содержит противоречивые частоты дискретизации.
+
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:4817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4817)
 
@@ -115,6 +125,8 @@ audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_
 <a id="method-capi_dca02f86a9ac18f9"></a>
 ## `drmp3_free`
 
+Освобождает всю memory, выделенную общедоступным drmp3 API.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -125,8 +137,6 @@ audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_
 ```c
 DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Освобождает всю memory, выделенную общедоступным drmp3 API.
 
 **Нативный результат:** `void`.
 
@@ -146,6 +156,8 @@ audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 <a id="method-capi_5b23779478a1ccfb"></a>
 ## `drmp3_get_mp3_and_pcm_frame_count`
 
+Вычисляет общее количество frame MP3 и PCM в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Работает в линейном времени. Возвращает 0 в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -160,10 +172,6 @@ audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_uint64 * pMP3FrameCount , drmp3_uint64 * pPCMFrameCount )
 ```
 
-Вычисляет общее количество frame MP3 и PCM в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Работает в линейном времени. Возвращает 0 в случае ошибки.
-
-Это эквивалентно вызову drmp3_get_mp3_frame_count() и drmp3_get_pcm_frame_count(), но более эффективно.
-
 **Нативный результат:** `drmp3_bool32`.
 
 **Форма вызова [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2732):**
@@ -171,6 +179,13 @@ DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_
 ```lm2
 audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это эквивалентно вызову drmp3_get_mp3_frame_count() и drmp3_get_pcm_frame_count(), но более эффективно.
+
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:4690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4690)
 
@@ -181,6 +196,8 @@ audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount i
 
 <a id="method-capi_3af2fcdadc405762"></a>
 ## `drmp3_get_mp3_frame_count`
+
+Вычисляет общее количество frame MP3 в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Работает в линейном времени. В случае ошибки возвращает 0.
 
 ### Аргументы
 
@@ -193,8 +210,6 @@ audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount i
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
 ```
-
-Вычисляет общее количество frame MP3 в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Работает в линейном времени. В случае ошибки возвращает 0.
 
 **Нативный результат:** `drmp3_uint64`.
 
@@ -229,6 +244,8 @@ ReadDrmp3GetMp3FrameCount:
 <a id="method-capi_d184673810071299"></a>
 ## `drmp3_get_pcm_frame_count`
 
+Вычисляет общее количество frame PCM в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Следует считать подсказкой. Ненадежно для некорректных stream. Работает в линейном времени. В случае ошибки возвращает 0.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -240,8 +257,6 @@ ReadDrmp3GetMp3FrameCount:
 ```c
 DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
 ```
-
-Вычисляет общее количество frame PCM в stream MP3. Невозможно использовать для бесконечных stream, таких как интернет-радио. Следует считать подсказкой. Ненадежно для некорректных stream. Работает в линейном времени. В случае ошибки возвращает 0.
 
 **Нативный результат:** `drmp3_uint64`.
 
@@ -261,6 +276,8 @@ audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 <a id="method-capi_e085bfdfad662f72"></a>
 ## `drmp3_init`
 
+Инициализирует декодер MP3.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -279,7 +296,16 @@ audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 DRMP3_API drmp3_bool32 drmp3_init ( drmp3 * pMP3 , drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , drmp3_meta_proc onMeta , void * pUserData , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Инициализирует декодер MP3.
+**Нативный результат:** `drmp3_bool32`.
+
+**Форма вызова [`drmp3_init`](../audio.lm2#L2643):**
+
+```lm2
+audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
+```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 onRead    [in]           function, вызываемая, когда данные необходимо прочитать с клиента.
 onSeek    [in]           function, вызываемая при необходимости перемещения позиции чтения клиентских данных.
@@ -292,13 +318,7 @@ pUserData [in, необязательно] pointer на данные, опред
 
 См. также: drmp3_init_file(), drmp3_init_memory(), drmp3_uninit()
 
-**Нативный результат:** `drmp3_bool32`.
-
-**Форма вызова [`drmp3_init`](../audio.lm2#L2643):**
-
-```lm2
-audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
-```
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:3463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-3463)
 
@@ -374,6 +394,8 @@ audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallb
 <a id="method-capi_3c59bd94c51fe71e"></a>
 ## `drmp3_init_file_with_metadata`
 
+Инициализирует декодер MP3 из файла.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -390,10 +412,6 @@ audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallb
 DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char * pFilePath , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Инициализирует декодер MP3 из файла.
-
-Он удерживает внутренний object FILE до вызова drmp3_uninit(). Имейте это в виду, если вы кэшируете object drmp3, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
-
 **Нативный результат:** `drmp3_bool32`.
 
 **Форма вызова [`drmp3_init_file_with_metadata`](../audio.lm2#L2537):**
@@ -401,6 +419,13 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char
 ```lm2
 audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Он удерживает внутренний object FILE до вызова drmp3_uninit(). Имейте это в виду, если вы кэшируете object drmp3, поскольку операционная система может ограничить количество file handle, которые приложение может открыть в любой момент времени.
+
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:4189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4189)
 
@@ -479,6 +504,8 @@ audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllo
 <a id="method-capi_dbbf5f7627f74072"></a>
 ## `drmp3_init_memory_with_metadata`
 
+Инициализирует декодер MP3 из блока memory.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -496,12 +523,6 @@ audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllo
 DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const void * pData , size_t dataSize , drmp3_meta_proc onMeta , void * pUserDataMeta , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Инициализирует декодер MP3 из блока memory.
-
-Это не создает копию данных. Приложение должно гарантировать, что buffer остается действительным в течение всего времени существования object drmp3.
-
-buffer должен содержать содержимое всего файла MP3.
-
 **Нативный результат:** `drmp3_bool32`.
 
 **Форма вызова [`drmp3_init_memory_with_metadata`](../audio.lm2#L2572):**
@@ -509,6 +530,15 @@ buffer должен содержать содержимое всего файл�
 ```lm2
 audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Это не создает копию данных. Приложение должно гарантировать, что buffer остается действительным в течение всего времени существования object drmp3.
+
+buffer должен содержать содержимое всего файла MP3.
+
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:3538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-3538)
 
@@ -519,6 +549,8 @@ audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSi
 
 <a id="method-capi_72b8288581f542a9"></a>
 ## `drmp3_malloc`
+
+Выделяет блок memory в heap.
 
 ### Аргументы
 
@@ -532,8 +564,6 @@ audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSi
 ```c
 DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
-
-Выделяет блок memory в heap.
 
 **Нативный результат:** `void *`.
 
@@ -553,6 +583,8 @@ audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 <a id="method-capi_a73287fd983ed9d4"></a>
 ## `drmp3_open_and_read_pcm_frames_f32`
 
+Открывает и декодирует весь stream MP3 как одну операцию.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -571,12 +603,6 @@ audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , drmp3_seek_proc onSeek , drmp3_tell_proc onTell , void * pUserData , drmp3_config * pConfig , drmp3_uint64 * pTotalFrameCount , const drmp3_allocation_callbacks * pAllocationCallbacks )
 ```
 
-Открывает и декодирует весь stream MP3 как одну операцию.
-
-На выходе pConfig будет получено количество каналов и частота дискретизации stream.
-
-Освободите возвращенный pointer с помощью drmp3_free().
-
 **Нативный результат:** `float *`.
 
 **Форма вызова [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L2506):**
@@ -584,6 +610,15 @@ DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , 
 ```lm2
 audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+На выходе pConfig будет получено количество каналов и частота дискретизации stream.
+
+Освободите возвращенный pointer с помощью drmp3_free().
+
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:5086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-5086)
 
@@ -765,6 +800,8 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSiz
 <a id="method-capi_fceecda4040169b4"></a>
 ## `drmp3_read_pcm_frames_f32`
 
+Считывает frame PCM в виде чередующихся bit 32 IEEE с плавающей запятой PCM.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -779,10 +816,6 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSiz
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , float * pBufferOut )
 ```
 
-Считывает frame PCM в виде чередующихся bit 32 IEEE с плавающей запятой PCM.
-
-Обратите внимание, что framesToRead указывает количество frame PCM для чтения, _not_ — количество frame MP3.
-
 **Нативный результат:** `drmp3_uint64`.
 
 **Форма вызова [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2701):**
@@ -790,6 +823,13 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 f
 ```lm2
 audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что framesToRead указывает количество frame PCM для чтения, _not_ — количество frame MP3.
+
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:4404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4404)
 
@@ -800,6 +840,8 @@ audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBuff
 
 <a id="method-capi_3ebdcf0c906fed1a"></a>
 ## `drmp3_read_pcm_frames_s16`
+
+Считывает frame PCM как чередующиеся signed 16-битные integer PCM.
 
 ### Аргументы
 
@@ -815,10 +857,6 @@ audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBuff
 DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 framesToRead , drmp3_int16 * pBufferOut )
 ```
 
-Считывает frame PCM как чередующиеся signed 16-битные integer PCM.
-
-Обратите внимание, что framesToRead указывает количество frame PCM для чтения, _not_ — количество frame MP3.
-
 **Нативный результат:** `drmp3_uint64`.
 
 **Форма вызова [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2686):**
@@ -826,6 +864,13 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 f
 ```lm2
 audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что framesToRead указывает количество frame PCM для чтения, _not_ — количество frame MP3.
+
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:4441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4441)
 
@@ -836,6 +881,8 @@ audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBuff
 
 <a id="method-capi_1b35f3dee35d54f1"></a>
 ## `drmp3_seek_to_pcm_frame`
+
+Ищет определенный frame.
 
 ### Аргументы
 
@@ -850,10 +897,6 @@ audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBuff
 DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 frameIndex )
 ```
 
-Ищет определенный frame.
-
-Обратите внимание, что это _not_ frame MP3, а скорее frame PCM.
-
 **Нативный результат:** `drmp3_bool32`.
 
 **Форма вызова [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2671):**
@@ -861,6 +904,13 @@ DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 fra
 ```lm2
 audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что это _not_ frame MP3, а скорее frame PCM.
+
+</details>
 
 **Реализация в заголовке:** [dr_mp3.h:4672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-4672)
 
@@ -872,6 +922,8 @@ audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 <a id="method-capi_a101fa4df106c49e"></a>
 ## `drmp3_uninit`
 
+Деинициализирует декодер MP3.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -881,8 +933,6 @@ audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 ```c
 DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
 ```
-
-Деинициализирует декодер MP3.
 
 **Нативный результат:** `void`.
 
@@ -902,6 +952,8 @@ audio\dr_mp3\drmp3_uninit(input_pMP3)
 <a id="method-capi_9d5683221e476793"></a>
 ## `drmp3_version`
 
+Конец встроенного
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -913,8 +965,6 @@ audio\dr_mp3\drmp3_uninit(input_pMP3)
 ```c
 DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , drmp3_uint32 * pRevision )
 ```
-
-Конец встроенного
 
 **Нативный результат:** `void`.
 
@@ -962,6 +1012,8 @@ audio\dr_mp3\drmp3_version_string()
 <a id="method-capi_decf731eafcbadf0"></a>
 ## `drmp3dec_decode_frame`
 
+Считывает frame из декодера низкого уровня.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -977,8 +1029,6 @@ audio\dr_mp3\drmp3_version_string()
 ```c
 DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 , int mp3_bytes , void * pcm , drmp3dec_frame_info * info )
 ```
-
-Считывает frame из декодера низкого уровня.
 
 **Нативный результат:** `int`.
 
@@ -998,6 +1048,8 @@ audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm
 <a id="method-capi_bca8f284b0f812cd"></a>
 ## `drmp3dec_f32_to_s16`
 
+Помощник для конвертации между f32 и s16.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1009,8 +1061,6 @@ audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm
 ```c
 DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size_t num_samples )
 ```
-
-Помощник для конвертации между f32 и s16.
 
 **Нативный результат:** `void`.
 
@@ -1030,6 +1080,8 @@ audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 <a id="method-capi_bd4b77ae672c761d"></a>
 ## `drmp3dec_init`
 
+Инициализирует декодер низкого уровня.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1039,8 +1091,6 @@ audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 ```c
 DRMP3_API void drmp3dec_init ( drmp3dec * dec )
 ```
-
-Инициализирует декодер низкого уровня.
 
 **Нативный результат:** `void`.
 

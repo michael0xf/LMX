@@ -36,6 +36,8 @@ NodeElements:
 <a id="method-capi_493263fca773885a"></a>
 ## `kad_1minus`
 
+f(x) = 1 - х
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -47,8 +49,6 @@ NodeElements:
 ```c
 kad_node_t * kad_1minus ( kad_node_t * x )
 ```
-
-f(x) = 1 - х
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -68,6 +68,8 @@ ml\kann\kad_1minus(input_x)
 <a id="method-capi_80dab22db0aeaf31"></a>
 ## `kad_add`
 
+operator, принимающие два операнда
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -80,8 +82,6 @@ ml\kann\kad_1minus(input_x)
 ```c
 kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
 ```
-
-operator, принимающие два операнда
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -101,6 +101,8 @@ ml\kann\kad_add(input_x input_y)
 <a id="method-capi_6fc5b2ad9b567664"></a>
 ## `kad_avg`
 
+operator, принимающие неопределенное количество операндов (например, объединение в пул)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -113,8 +115,6 @@ ml\kann\kad_add(input_x input_y)
 ```c
 kad_node_t * kad_avg ( int n , kad_node_t * * x )
 ```
-
-operator, принимающие неопределенное количество операндов (например, объединение в пул)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -134,6 +134,8 @@ ml\kann\kad_avg(input_n input_x)
 <a id="method-capi_0d27fe4c69897794"></a>
 ## `kad_avg1d`
 
+Среднее объединение 1D
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -148,8 +150,6 @@ ml\kann\kad_avg(input_n input_x)
 ```c
 kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad )
 ```
-
-Среднее объединение 1D
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -169,6 +169,8 @@ ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
 <a id="method-capi_1f4d7d8662a7a2f8"></a>
 ## `kad_ce_bin`
 
+двоичная кросс-энтропия для (0,1)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -181,8 +183,6 @@ ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
 ```c
 kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
 ```
-
-двоичная кросс-энтропия для (0,1)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -202,6 +202,8 @@ ml\kann\kad_ce_bin(input_x input_y)
 <a id="method-capi_d1db985db8c3b958"></a>
 ## `kad_ce_bin_neg`
 
+двоичная кросс-энтропия для (-1,1)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -214,8 +216,6 @@ ml\kann\kad_ce_bin(input_x input_y)
 ```c
 kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
 ```
-
-двоичная кросс-энтропия для (-1,1)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -235,6 +235,8 @@ ml\kann\kad_ce_bin_neg(input_x input_y)
 <a id="method-capi_a3b11324a4cc9e7e"></a>
 ## `kad_ce_multi`
 
+многоклассовая кросс-энтропия; x — предсказание, а y — истина
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -247,8 +249,6 @@ ml\kann\kad_ce_bin_neg(input_x input_y)
 ```c
 kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
 ```
-
-многоклассовая кросс-энтропия; x — предсказание, а y — истина
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -362,6 +362,8 @@ ml\kann\kad_clone(input_n input_v input_batch_size)
 <a id="method-capi_95a3f31afcb314b8"></a>
 ## `kad_cmul`
 
+f(x,y) = x * y^T (произведение матрицы по столбцу; т.е. y транспонируется)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -374,8 +376,6 @@ ml\kann\kad_clone(input_n input_v input_batch_size)
 ```c
 kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
 ```
-
-f(x,y) = x * y^T (произведение матрицы по столбцу; т.е. y транспонируется)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -395,6 +395,8 @@ ml\kann\kad_cmul(input_x input_y)
 <a id="method-capi_7e95130378a9b29c"></a>
 ## `kad_compile`
 
+альтернатива API выше
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -411,8 +413,6 @@ ml\kann\kad_cmul(input_x input_y)
 kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )
 ```
 
-альтернатива API выше
-
 **Нативный результат:** `kad_node_t * *`.
 
 **Форма вызова `kad_compile`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -426,6 +426,8 @@ kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )
 
 <a id="method-capi_edcf4e1e498559b6"></a>
 ## `kad_compile_array`
+
+Скомпилировать/линеаризовать вычислительный граф
 
 ### Аргументы
 
@@ -441,10 +443,6 @@ kad_node_t * * kad_compile ( int * n_node , int n_roots , ... )
 kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * roots )
 ```
 
-Скомпилировать/линеаризовать вычислительный граф
-
-важно: kad_node_t::tmp должен быть установлен в ноль для BE перед вызовом этой function.
-
 **Результат:** список узлов размером *n_node
 
 **Форма вызова [`kad_compile_array`](../ml.lm2#L999):**
@@ -452,6 +450,13 @@ kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * r
 ```lm2
 ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+важно: kad_node_t::tmp должен быть установлен в ноль для BE перед вызовом этой function.
+
+</details>
 
 **Реализация C:** [kautodiff.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-432)
 
@@ -462,6 +467,8 @@ ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
 
 <a id="method-capi_e381295b3ef30304"></a>
 ## `kad_concat`
+
+объединить по оси-го измерения
 
 ### Аргументы
 
@@ -479,8 +486,6 @@ ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
 kad_node_t * kad_concat ( int axis , int n , ... )
 ```
 
-объединить по оси-го измерения
-
 **Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kad_concat`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -495,6 +500,8 @@ kad_node_t * kad_concat ( int axis , int n , ... )
 <a id="method-capi_4f0228f3ef56b3f1"></a>
 ## `kad_concat_array`
 
+версия array concat
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -508,8 +515,6 @@ kad_node_t * kad_concat ( int axis , int n , ... )
 ```c
 kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
 ```
-
-версия array concat
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -541,6 +546,8 @@ int: hasAddress address != 0
 <a id="method-capi_146cd3b48f3751fd"></a>
 ## `kad_const`
 
+константа; градиенты не рассчитываются; не развернутый
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -557,8 +564,6 @@ int: hasAddress address != 0
 kad_node_t * kad_const ( float * x , int n_d , ... )
 ```
 
-константа; градиенты не рассчитываются; не развернутый
-
 **Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kad_const`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -572,6 +577,8 @@ kad_node_t * kad_const ( float * x , int n_d , ... )
 
 <a id="method-capi_7b3d5a05d701bded"></a>
 ## `kad_conv1d`
+
+1D-свертка с перевернутым весом
 
 ### Аргументы
 
@@ -587,8 +594,6 @@ kad_node_t * kad_const ( float * x , int n_d , ... )
 ```c
 kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad )
 ```
-
-1D-свертка с перевернутым весом
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -608,6 +613,8 @@ ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
 <a id="method-capi_8a9b2a5916660091"></a>
 ## `kad_conv2d`
 
+2D-свертка с перевернутой весовой матрицей
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -624,8 +631,6 @@ ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
 ```c
 kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c_stride , int r_pad , int c_pad )
 ```
-
-2D-свертка с перевернутой весовой матрицей
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -645,6 +650,8 @@ ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad inp
 <a id="method-capi_7acc2c90845727a8"></a>
 ## `kad_delete`
 
+освободить скомпилированный/линеаризованный график
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -656,11 +663,6 @@ ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad inp
 void kad_delete ( int n , kad_node_t * * a )
 ```
 
-освободить скомпилированный/линеаризованный график
-
-********************************* Разное на скомпилированных графиках *
-**********************************
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`kad_delete`](../ml.lm2#L746):**
@@ -668,6 +670,14 @@ void kad_delete ( int n , kad_node_t * * a )
 ```lm2
 ml\kann\kad_delete(input_n input_a)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+********************************* Разное на скомпилированных графиках *
+**********************************
+
+</details>
 
 **Реализация C:** [kautodiff.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-500)
 
@@ -739,6 +749,8 @@ ml\kann\kad_drand_normal(input_d)
 <a id="method-capi_8e7c0206ace0253f"></a>
 ## `kad_dropout`
 
+отсев со скоростью r
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -752,10 +764,6 @@ ml\kann\kad_drand_normal(input_d)
 kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
 ```
 
-отсев со скоростью r
-
-******* Отбор проб *********
-
 **Нативный результат:** `kad_node_t *`.
 
 **Форма вызова [`kad_dropout`](../ml.lm2#L1709):**
@@ -763,6 +771,13 @@ kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
 ```lm2
 ml\kann\kad_dropout(input_x input_r)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+******* Отбор проб *********
+
+</details>
 
 **Реализация C:** [kautodiff.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-275)
 
@@ -773,6 +788,8 @@ ml\kann\kad_dropout(input_x input_r)
 
 <a id="method-capi_c064cb719c5aec17"></a>
 ## `kad_eval_at`
+
+Вычислить значение в узле
 
 ### Аргументы
 
@@ -787,8 +804,6 @@ ml\kann\kad_dropout(input_x input_r)
 ```c
 const float * kad_eval_at ( int n , kad_node_t * * a , int from )
 ```
-
-Вычислить значение в узле
 
 **Результат:** pointer на значение (указывающий на kad_node_t::x, поэтому не вызывайте для него free()!)
 
@@ -837,6 +852,8 @@ ml\kann\kad_eval_marked(input_n input_a)
 <a id="method-capi_e09e074b7201c279"></a>
 ## `kad_exp`
 
+е(х) = ехр(х)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -848,8 +865,6 @@ ml\kann\kad_eval_marked(input_n input_a)
 ```c
 kad_node_t * kad_exp ( kad_node_t * x )
 ```
-
-е(х) = ехр(х)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -869,6 +884,8 @@ ml\kann\kad_exp(input_x)
 <a id="method-capi_e4fc1ecd376b769e"></a>
 ## `kad_feed`
 
+ввод/вывод; градиенты не рассчитываются; развернутый
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -884,8 +901,6 @@ ml\kann\kad_exp(input_x)
 kad_node_t * kad_feed ( int n_d , ... )
 ```
 
-ввод/вывод; градиенты не рассчитываются; развернутый
-
 **Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kad_feed`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -900,6 +915,8 @@ kad_node_t * kad_feed ( int n_d , ... )
 <a id="method-capi_bf54fd4d9e028445"></a>
 ## `kad_grad`
 
+Вычислить градиент
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -911,8 +928,6 @@ kad_node_t * kad_feed ( int n_d , ... )
 ```c
 void kad_grad ( int n , kad_node_t * * a , int from )
 ```
-
-Вычислить градиент
 
 **Нативный результат:** `void`.
 
@@ -993,6 +1008,8 @@ ml\kann\kad_load(input_fp input__n_node)
 <a id="method-capi_72358cb238599186"></a>
 ## `kad_log`
 
+е (х) = журнал (х)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1004,8 +1021,6 @@ ml\kann\kad_load(input_fp input__n_node)
 ```c
 kad_node_t * kad_log ( kad_node_t * x )
 ```
-
-е (х) = журнал (х)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1025,6 +1040,8 @@ ml\kann\kad_log(input_x)
 <a id="method-capi_16dff0fed62da5a2"></a>
 ## `kad_matmul`
 
+f(x,y) = x * y (общее матричное произведение)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1037,8 +1054,6 @@ ml\kann\kad_log(input_x)
 ```c
 kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
 ```
-
-f(x,y) = x * y (общее матричное произведение)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1070,6 +1085,8 @@ int: hasAddress address != 0
 <a id="method-capi_817b4b6b9a439cb7"></a>
 ## `kad_max`
 
+f(x_1,...,x_n) = max{x_1,...,x_n} (максимальное объединение)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1082,8 +1099,6 @@ int: hasAddress address != 0
 ```c
 kad_node_t * kad_max ( int n , kad_node_t * * x )
 ```
-
-f(x_1,...,x_n) = max{x_1,...,x_n} (максимальное объединение)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1115,6 +1130,8 @@ int: hasAddress address != 0
 <a id="method-capi_555b84f912adce3d"></a>
 ## `kad_max1d`
 
+Максимальный пул 1D
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1129,8 +1146,6 @@ int: hasAddress address != 0
 ```c
 kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad )
 ```
-
-Максимальный пул 1D
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1150,6 +1165,8 @@ ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 <a id="method-capi_b7b6ab957e334eed"></a>
 ## `kad_max2d`
 
+2D макс пулинг
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1167,8 +1184,6 @@ ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 ```c
 kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_stride , int c_stride , int r_pad , int c_pad )
 ```
-
-2D макс пулинг
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1188,6 +1203,8 @@ ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_s
 <a id="method-capi_397d0229a9f7e297"></a>
 ## `kad_mse`
 
+function потерь; выходной скаляр
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1200,8 +1217,6 @@ ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_s
 ```c
 kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
 ```
-
-function потерь; выходной скаляр
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1221,6 +1236,8 @@ ml\kann\kad_mse(input_x input_y)
 <a id="method-capi_ce1f500ab4ff820d"></a>
 ## `kad_mul`
 
+f(x,y) = x * y (обобщенное поэлементное произведение)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1233,8 +1250,6 @@ ml\kann\kad_mse(input_x input_y)
 ```c
 kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
 ```
-
-f(x,y) = x * y (обобщенное поэлементное произведение)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1345,6 +1360,8 @@ ml\kann\kad_rand(input_d)
 <a id="method-capi_b47aaf864360e49c"></a>
 ## `kad_reduce_mean`
 
+tf.reduce_mean(x, ось)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1357,8 +1374,6 @@ ml\kann\kad_rand(input_d)
 ```c
 kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
 ```
-
-tf.reduce_mean(x, ось)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1378,6 +1393,8 @@ ml\kann\kad_reduce_mean(input_x input_axis)
 <a id="method-capi_5fdf576e49f0284d"></a>
 ## `kad_reduce_sum`
 
+уменьшение размеров
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1390,8 +1407,6 @@ ml\kann\kad_reduce_mean(input_x input_axis)
 ```c
 kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
 ```
-
-уменьшение размеров
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1411,6 +1426,8 @@ ml\kann\kad_reduce_sum(input_x input_axis)
 <a id="method-capi_e3ace1753ea180a3"></a>
 ## `kad_relu`
 
+f(x) = max{0,x} (поэлементный выпрямитель, он же ReLU)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1422,8 +1439,6 @@ ml\kann\kad_reduce_sum(input_x input_axis)
 ```c
 kad_node_t * kad_relu ( kad_node_t * x )
 ```
-
-f(x) = max{0,x} (поэлементный выпрямитель, он же ReLU)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1443,6 +1458,8 @@ ml\kann\kad_relu(input_x)
 <a id="method-capi_4073921fff24b830"></a>
 ## `kad_reshape`
 
+изменить форму; поведение аналогично функции reshape() TensorFlow
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1456,8 +1473,6 @@ ml\kann\kad_relu(input_x)
 ```c
 kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
 ```
-
-изменить форму; поведение аналогично функции reshape() TensorFlow
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1508,6 +1523,8 @@ ml\kann\kad_reverse(input_x input_axis)
 <a id="method-capi_7ebca89b3babe0f7"></a>
 ## `kad_rng`
 
+генератор случайных чисел
+
 ### Аргументы
 
 Без аргументов.
@@ -1517,8 +1534,6 @@ ml\kann\kad_reverse(input_x input_axis)
 ```c
 void * kad_rng ( void )
 ```
-
-генератор случайных чисел
 
 **Нативный результат:** `void *`.
 
@@ -1538,6 +1553,8 @@ ml\kann\kad_rng()
 <a id="method-capi_b54805fbdc7aaa3a"></a>
 ## `kad_sample_normal`
 
+f(x) = x * r, где r взято из стандартного нормального распределения
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1549,8 +1566,6 @@ ml\kann\kad_rng()
 ```c
 kad_node_t * kad_sample_normal ( kad_node_t * x )
 ```
-
-f(x) = x * r, где r взято из стандартного нормального распределения
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1570,6 +1585,8 @@ ml\kann\kad_sample_normal(input_x)
 <a id="method-capi_8ca04975c53f90b0"></a>
 ## `kad_save`
 
+графический ввод/вывод
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1583,8 +1600,6 @@ ml\kann\kad_sample_normal(input_x)
 ```c
 int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
 ```
-
-графический ввод/вывод
 
 **Нативный результат:** `int`.
 
@@ -1635,6 +1650,8 @@ ml\kann\kad_saxpy(input_n input_a input_x input_y)
 <a id="method-capi_9edc40f460c113ad"></a>
 ## `kad_select`
 
+f(x_1,...,x_n;i) = x_i (выберите пул; -1 для последнего)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1648,8 +1665,6 @@ ml\kann\kad_saxpy(input_n input_a input_x input_y)
 ```c
 kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
 ```
-
-f(x_1,...,x_n;i) = x_i (выберите пул; -1 для последнего)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1669,6 +1684,8 @@ ml\kann\kad_select(input_n input_x input_which)
 <a id="method-capi_eef0bca8b0e898ae"></a>
 ## `kad_sigm`
 
+f(x) = 1/(1+exp(-x)) (поэлементная сигмоида)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1680,8 +1697,6 @@ ml\kann\kad_select(input_n input_x input_which)
 ```c
 kad_node_t * kad_sigm ( kad_node_t * x )
 ```
-
-f(x) = 1/(1+exp(-x)) (поэлементная сигмоида)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1701,6 +1716,8 @@ ml\kann\kad_sigm(input_x)
 <a id="method-capi_bd040247e2c7073a"></a>
 ## `kad_sin`
 
+е(х) = грех(х)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1712,8 +1729,6 @@ ml\kann\kad_sigm(input_x)
 ```c
 kad_node_t * kad_sin ( kad_node_t * x )
 ```
-
-е(х) = грех(х)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1733,6 +1748,8 @@ ml\kann\kad_sin(input_x)
 <a id="method-capi_487e691987a71e0b"></a>
 ## `kad_size_const`
 
+общий размер всех констант
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1745,8 +1762,6 @@ ml\kann\kad_sin(input_x)
 ```c
 int kad_size_const ( int n , kad_node_t * const * v )
 ```
-
-общий размер всех констант
 
 **Нативный результат:** `int`.
 
@@ -1766,6 +1781,8 @@ ml\kann\kad_size_const(input_n input_v)
 <a id="method-capi_227a6b14a1d4413d"></a>
 ## `kad_size_var`
 
+разные операции над скомпилированным графом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1778,8 +1795,6 @@ ml\kann\kad_size_const(input_n input_v)
 ```c
 int kad_size_var ( int n , kad_node_t * const * v )
 ```
-
-разные операции над скомпилированным графом
 
 **Нативный результат:** `int`.
 
@@ -1811,6 +1826,8 @@ int: atLeast16 measured >= 16
 <a id="method-capi_dd6ecbf6637bcea5"></a>
 ## `kad_slice`
 
+специальные operator
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1826,10 +1843,6 @@ int: atLeast16 measured >= 16
 kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
 ```
 
-специальные operator
-
-******* Разное *********
-
 **Нативный результат:** `kad_node_t *`.
 
 **Форма вызова [`kad_slice`](../ml.lm2#L1179):**
@@ -1837,6 +1850,13 @@ kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
 ```lm2
 ml\kann\kad_slice(input_x input_axis input_start input_end)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+******* Разное *********
+
+</details>
 
 **Реализация C:** [kautodiff.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-293)
 
@@ -1847,6 +1867,8 @@ ml\kann\kad_slice(input_x input_axis input_start input_end)
 
 <a id="method-capi_fb101f6e5bfe5032"></a>
 ## `kad_softmax`
+
+f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
 ### Аргументы
 
@@ -1859,8 +1881,6 @@ ml\kann\kad_slice(input_x input_axis input_start input_end)
 ```c
 kad_node_t * kad_softmax ( kad_node_t * x )
 ```
-
-f_i(x_1,...,x_n) = exp(x_i) / \sum_j exp(x_j) (softmax: tf.nn.softmax(x,dim=-1))
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1892,6 +1912,8 @@ int: hasAddress address != 0
 <a id="method-capi_9124310967e14942"></a>
 ## `kad_square`
 
+operator, принимающие один операнд
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1903,8 +1925,6 @@ int: hasAddress address != 0
 ```c
 kad_node_t * kad_square ( kad_node_t * x )
 ```
-
-operator, принимающие один операнд
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1953,6 +1973,8 @@ ml\kann\kad_srand(input_d input_seed)
 <a id="method-capi_d2bdf71a24b82150"></a>
 ## `kad_stack`
 
+f(x_1,...,x_n) = [x_1,...,x_n] (объединение stack)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1965,8 +1987,6 @@ ml\kann\kad_srand(input_d input_seed)
 ```c
 kad_node_t * kad_stack ( int n , kad_node_t * * x )
 ```
-
-f(x_1,...,x_n) = [x_1,...,x_n] (объединение stack)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -1986,6 +2006,8 @@ ml\kann\kad_stack(input_n input_x)
 <a id="method-capi_6b5aa5f227feafa6"></a>
 ## `kad_stdnorm`
 
+нормализация слоев; применяется к последнему размеру
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -1997,8 +2019,6 @@ ml\kann\kad_stack(input_n input_x)
 ```c
 kad_node_t * kad_stdnorm ( kad_node_t * x )
 ```
-
-нормализация слоев; применяется к последнему размеру
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -2018,6 +2038,8 @@ ml\kann\kad_stdnorm(input_x)
 <a id="method-capi_1bba56aa1b23597c"></a>
 ## `kad_sub`
 
+f(x,y) = x - y (обобщенное поэлементное вычитание)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2030,8 +2052,6 @@ ml\kann\kad_stdnorm(input_x)
 ```c
 kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
 ```
-
-f(x,y) = x - y (обобщенное поэлементное вычитание)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -2051,6 +2071,8 @@ ml\kann\kad_sub(input_x input_y)
 <a id="method-capi_d11d46cdc06bf60e"></a>
 ## `kad_switch`
 
+вручную (в качестве гиперпараметра) выберите один вход, по умолчанию 0
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2063,8 +2085,6 @@ ml\kann\kad_sub(input_x input_y)
 ```c
 kad_node_t * kad_switch ( int n , kad_node_t * * p )
 ```
-
-вручную (в качестве гиперпараметра) выберите один вход, по умолчанию 0
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -2116,6 +2136,8 @@ ml\kann\kad_sync_dim(input_n input_v input_batch_size)
 <a id="method-capi_93e5cb805bbdc6a6"></a>
 ## `kad_tanh`
 
+f(x) = (1-exp(-2x)) / (1+exp(-2x)) (поэлементный tanh)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2127,8 +2149,6 @@ ml\kann\kad_sync_dim(input_n input_v input_batch_size)
 ```c
 kad_node_t * kad_tanh ( kad_node_t * x )
 ```
-
-f(x) = (1-exp(-2x)) / (1+exp(-2x)) (поэлементный tanh)
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -2148,6 +2168,8 @@ ml\kann\kad_tanh(input_x)
 <a id="method-capi_19befc21ee3d9778"></a>
 ## `kad_trap_fe`
 
+процедуры отладки
+
 ### Аргументы
 
 Без аргументов.
@@ -2156,12 +2178,6 @@ ml\kann\kad_tanh(input_x)
 void kad_trap_fe ( void )
 ```
 
-процедуры отладки
-
-***********************
-** Процедуры отладки ***
-************************
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`kad_trap_fe`](../ml.lm2#L1560):**
@@ -2169,6 +2185,15 @@ void kad_trap_fe ( void )
 ```lm2
 ml\kann\kad_trap_fe()
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+***********************
+** Процедуры отладки ***
+************************
+
+</details>
 
 **Реализация C:** [kautodiff.c:2362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2362)
 
@@ -2179,6 +2204,8 @@ ml\kann\kad_trap_fe()
 
 <a id="method-capi_d66a0ee11268cb80"></a>
 ## `kad_unroll`
+
+Разверните граф рекуррентных вычислений
 
 ### Аргументы
 
@@ -2194,8 +2221,6 @@ ml\kann\kad_trap_fe()
 ```c
 kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len )
 ```
-
-Разверните граф рекуррентных вычислений
 
 **Результат:** список узлов в развернутом графе
 
@@ -2215,6 +2240,8 @@ ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
 <a id="method-capi_4955583869d30c7f"></a>
 ## `kad_var`
 
+определить переменную, константу или канал (заполнитель в TensorFlow)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2232,8 +2259,6 @@ ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
 kad_node_t * kad_var ( float * x , float * g , int n_d , ... )
 ```
 
-определить переменную, константу или канал (заполнитель в TensorFlow)
-
 **Нативный результат:** `kad_node_t *`.
 
 **Форма вызова `kad_var`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
@@ -2247,6 +2272,8 @@ kad_node_t * kad_var ( float * x , float * g , int n_d , ... )
 
 <a id="method-capi_08c8ddbefc4d01b5"></a>
 ## `kann_RMSprop`
+
+Обновление RMSprop
 
 ### Аргументы
 
@@ -2264,12 +2291,6 @@ kad_node_t * kad_var ( float * x , float * g , int n_d , ... )
 void kann_RMSprop ( int n , float h0 , const float * h , float decay , const float * g , float * t , float * r )
 ```
 
-Обновление RMSprop
-
-************************
-** @@MIN: минимизация ***
-*************************
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`kann_RMSprop`](../ml.lm2#L662):**
@@ -2277,6 +2298,15 @@ void kann_RMSprop ( int n , float h0 , const float * h , float decay , const flo
 ```lm2
 ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+************************
+** @@MIN: минимизация ***
+*************************
+
+</details>
 
 **Реализация C — варианты исходников:** [kann.c:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-802) · [kann.c:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-826)
 
@@ -2414,6 +2444,8 @@ ml\kann\kann_clone(input_a input_batch_size)
 <a id="method-capi_82c432d9de452161"></a>
 ## `kann_copy_mt`
 
+Скопируйте внутренние значения обратно в узел
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2426,10 +2458,6 @@ ml\kann\kann_clone(input_a input_batch_size)
 void kann_copy_mt ( kann_t * a , int mbs , int i )
 ```
 
-Скопируйте внутренние значения обратно в узел
-
-В многопоточном режиме значения узлов сохраняются в kann_t::mt, но не в каждом узле. Эта function копирует значения обратно в указанный узел.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`kann_copy_mt`](../ml.lm2#L1429):**
@@ -2437,6 +2465,13 @@ void kann_copy_mt ( kann_t * a , int mbs , int i )
 ```lm2
 ml\kann\kann_copy_mt(input_a input_mbs input_i)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+В многопоточном режиме значения узлов сохраняются в kann_t::mt, но не в каждом узле. Эта function копирует значения обратно в указанный узел.
+
+</details>
 
 **Реализация C:** [kann.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-409)
 
@@ -2447,6 +2482,8 @@ ml\kann\kann_copy_mt(input_a input_mbs input_i)
 
 <a id="method-capi_1fe190d17f88d382"></a>
 ## `kann_cost`
+
+Рассчитайте стоимость и, при необходимости, градиенты
 
 ### Аргументы
 
@@ -2461,8 +2498,6 @@ ml\kann\kann_copy_mt(input_a input_mbs input_i)
 ```c
 float kann_cost ( kann_t * a , int cost_label , int cal_grad )
 ```
-
-Рассчитайте стоимость и, при необходимости, градиенты
 
 **Результат:** стоимость
 
@@ -2585,6 +2620,8 @@ ml\kann\kann_data_read(input_fn)
 <a id="method-capi_7b2e99f701e84da9"></a>
 ## `kann_delete`
 
+удалить сеть, созданную kann_new() или kann_layer_final()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2594,8 +2631,6 @@ ml\kann\kann_data_read(input_fn)
 ```c
 void kann_delete ( kann_t * a )
 ```
-
-удалить сеть, созданную kann_new() или kann_layer_final()
 
 **Нативный результат:** `void`.
 
@@ -2615,6 +2650,8 @@ ml\kann\kann_delete(input_a)
 <a id="method-capi_60df097b606fae6b"></a>
 ## `kann_delete_unrolled`
 
+удалить сеть, созданную kann_unroll()
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2624,8 +2661,6 @@ ml\kann\kann_delete(input_a)
 ```c
 void kann_delete_unrolled ( kann_t * a )
 ```
-
-удалить сеть, созданную kann_unroll()
 
 **Нативный результат:** `void`.
 
@@ -2707,6 +2742,8 @@ ml\kann\kann_eval_out(input_a)
 <a id="method-capi_643c4425eaf59884"></a>
 ## `kann_feed_bind`
 
+Привязка array float к узлам подачи
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2721,8 +2758,6 @@ ml\kann\kann_eval_out(input_a)
 ```c
 int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float * * x )
 ```
-
-Привязка array float к узлам подачи
 
 **Результат:** количество совпадающих узлов подачи
 
@@ -2742,6 +2777,8 @@ ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
 <a id="method-capi_52b5d97be6564da2"></a>
 ## `kann_feed_dim`
 
+Получите размер узла подачи, предполагая размер мини-пакета 1.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2755,8 +2792,6 @@ ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
 ```c
 int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 ```
-
-Получите размер узла подачи, предполагая размер мини-пакета 1.
 
 **Результат:** размер>=0; -1 если не найден; -2, если обнаружено несколько
 
@@ -2776,6 +2811,8 @@ ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
 <a id="method-capi_983d53368a84e5ba"></a>
 ## `kann_find`
 
+Найти узел
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -2789,8 +2826,6 @@ ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
 ```c
 int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 ```
-
-Найти узел
 
 **Результат:** >=0, если найден; -1, если не найден; -2, если обнаружено несколько
 
@@ -3151,6 +3186,8 @@ ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
 <a id="method-capi_3b7ed1a0529eb21b"></a>
 ## `kann_layer_input`
 
+общие слои
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3162,8 +3199,6 @@ ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
 ```c
 kad_node_t * kann_layer_input ( int n1 )
 ```
-
-общие слои
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -3403,6 +3438,8 @@ ml\kann\kann_load_fp(input_fp)
 <a id="method-capi_1745e1d1b7d64741"></a>
 ## `kann_mt`
 
+Включить/отключить многопоточность (требуется pthread)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3415,10 +3452,6 @@ ml\kann\kann_load_fp(input_fp)
 void kann_mt ( kann_t * ann , int n_threads , int max_batch_size )
 ```
 
-Включить/отключить многопоточность (требуется pthread)
-
-KANN разбивает мини-пакет на мини-мини-пакеты $n_threads и помещает каждый из них в один thread. Пока что только kann_cost() использует преимущества многопоточности.
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`kann_mt`](../ml.lm2#L1442):**
@@ -3426,6 +3459,13 @@ KANN разбивает мини-пакет на мини-мини-пакеты 
 ```lm2
 ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+KANN разбивает мини-пакет на мини-мини-пакеты $n_threads и помещает каждый из них в один thread. Пока что только kann_cost() использует преимущества многопоточности.
+
+</details>
 
 **Реализация C — варианты исходников:** [kann.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-319) · [kann.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-466)
 
@@ -3436,6 +3476,8 @@ ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
 
 <a id="method-capi_bc4f64cd69969f61"></a>
 ## `kann_new`
+
+Создайте сеть из вычислительного графа
 
 ### Аргументы
 
@@ -3453,15 +3495,18 @@ ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
 kann_t * kann_new ( kad_node_t * cost , int n_rest , ... )
 ```
 
-Создайте сеть из вычислительного графа
+**Результат:** сеть в случае успеха или NULL в противном случае
+
+**Форма вызова `kann_new`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
 
 Сеть должна иметь хотя бы один скалярный узел стоимости (т. е. чей n_d==0). It может опционально содержать другие узлы стоимости или выходные узлы, не ведущие к основному узлу стоимости.
 
 ... другие узлы (type kad_node_t*) без предшественников
 
-**Результат:** сеть в случае успеха или NULL в противном случае
-
-**Форма вызова `kann_new`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
+</details>
 
 **Реализация C:** [kann.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-59)
 
@@ -3503,6 +3548,8 @@ ml\kann\kann_new_bias(input_n)
 <a id="method-capi_8698b6649c673b7d"></a>
 ## `kann_new_leaf`
 
+flag может быть KAD_CONST или KAD_VAR
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3519,8 +3566,6 @@ ml\kann\kann_new_bias(input_n)
 ```c
 kad_node_t * kann_new_leaf ( uint8_t flag , float x0_01 , int n_d , ... )
 ```
-
-flag может быть KAD_CONST или KAD_VAR
 
 **Нативный результат:** `kad_node_t *`.
 
@@ -3724,6 +3769,8 @@ ml\kann\kann_rnn_end(input_a)
 <a id="method-capi_93e9f7f09fae7151"></a>
 ## `kann_rnn_start`
 
+Подготовьте RNN к непрерывной подаче.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3733,8 +3780,6 @@ ml\kann\kann_rnn_end(input_a)
 ```c
 void kann_rnn_start ( kann_t * a )
 ```
-
-Подготовьте RNN к непрерывной подаче.
 
 **Нативный результат:** `void`.
 
@@ -3783,6 +3828,8 @@ ml\kann\kann_save(input_fn input_ann)
 <a id="method-capi_e91d8b60c0874fc6"></a>
 ## `kann_save_fp`
 
+модель ввода-вывода
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3794,12 +3841,6 @@ ml\kann\kann_save(input_fn input_ann)
 void kann_save_fp ( FILE * fp , kann_t * ann )
 ```
 
-модель ввода-вывода
-
-********************
-** @@IO: модель ввода-вывода ***
-*********************
-
 **Нативный результат:** `void`.
 
 **Форма вызова [`kann_save_fp`](../ml.lm2#L935):**
@@ -3807,6 +3848,15 @@ void kann_save_fp ( FILE * fp , kann_t * ann )
 ```lm2
 ml\kann\kann_save_fp(input_fp input_ann)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+********************
+** @@IO: модель ввода-вывода ***
+*********************
+
+</details>
 
 **Реализация C:** [kann.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-479)
 
@@ -3847,6 +3897,8 @@ ml\kann\kann_shuffle(input_n input_s)
 <a id="method-capi_13efd091c3c24235"></a>
 ## `kann_switch`
 
+Переключение между сетями обучения и прогнозирования (эффективно только при наличии узлов переключения)
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3857,8 +3909,6 @@ ml\kann\kann_shuffle(input_n input_s)
 ```c
 void kann_switch ( kann_t * a , int is_train )
 ```
-
-Переключение между сетями обучения и прогнозирования (эффективно только при наличии узлов переключения)
 
 **Нативный результат:** `void`.
 
@@ -3916,6 +3966,8 @@ ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input
 <a id="method-capi_768441b83edb91f6"></a>
 ## `kann_train_fnn1b`
 
+операции в сети с одним входным узлом и одним выходным узлом
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -3937,12 +3989,6 @@ ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input
 int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch , int min_epoch , int max_drop_streak , float frac_val , int n , float * * _x , float * * _y )
 ```
 
-операции в сети с одним входным узлом и одним выходным узлом
-
-**********************************************************
-** @@XY: более простой API для сети с одним входом/выходом ***
-**************************************************************
-
 **Нативный результат:** `int`.
 
 **Форма вызова [`kann_train_fnn1b`](../ml.lm2#L1377):**
@@ -3950,6 +3996,15 @@ int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch ,
 ```lm2
 ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+**********************************************************
+** @@XY: более простой API для сети с одним входом/выходом ***
+**************************************************************
+
+</details>
 
 **Реализация C:** [kann.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-854)
 
@@ -3960,6 +4015,8 @@ ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch inpu
 
 <a id="method-capi_2d2a5a75d2d58227"></a>
 ## `kann_unroll`
+
+Разверните RNN
 
 ### Аргументы
 
@@ -3975,8 +4032,6 @@ ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch inpu
 ```c
 kann_t * kann_unroll ( kann_t * a , ... )
 ```
-
-Разверните RNN
 
 **Результат:** развернутая сеть или NULL, если сеть не RNN
 

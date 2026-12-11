@@ -64,6 +64,8 @@ image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
 <a id="method-capi_2d369764c2d816c7"></a>
 ## `jd_prepare`
 
+function TJpgDec API
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -79,8 +81,6 @@ image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
 ```c
 JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size_t ) , void * pool , size_t sz_pool , void * dev )
 ```
-
-function TJpgDec API
 
 **Нативный результат:** `JRESULT`.
 

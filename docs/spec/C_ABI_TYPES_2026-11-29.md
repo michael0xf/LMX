@@ -232,19 +232,11 @@ owner/context, native thread contract, срок жизни callable и допу�
 
 ## 7. Проверки и границы результата
 
-[abi_verification.json](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/types/abi_verification.json)
-фиксирует четыре сборки одного локального C99 host reference. Проверены
-минимумы/максимумы типов, отказ за границей, embedded NUL, неканонический
-текст, output atomicity, оба режима plain char, exact narrowing и complex
-компоненты. [Проверка классификатора](../core_catalog/types/check_abi_types.py)
-включает pointer-to-array, callback с pointer аргументом, массив callback,
-qualifiers и array minimum qualifier.
+[Примеры преобразований ABI](https://github.com/michael0xf/LMX/blob/main/docs/core_catalog/types/abi_verification.json) охватывают минимумы и максимумы типов, отказ за границами диапазона, внутренний NUL, неканонический текст и атомарную запись результата. Также разобраны знаковый и беззнаковый `char`, сужение без потери значения и компоненты комплексных чисел.
 
-**LMX execution и сборки других платформ — NOT_RUN.** Limited static check
-обнаруживает ошибки shielding/layout/c.* scope, но не доказывает TYPE/DATA
-admission и работу native lowering. Опциональные C типы загружаются только
-при наличии capability macro; full host reference требует использованные
-заголовки libc и не обещает их наличия в любом freestanding окружении.
+[Проверка классификатора](../core_catalog/types/check_abi_types.py) охватывает указатели на массивы, функции обратного вызова, массивы таких функций, квалификаторы и минимальный размер параметра-массива.
+
+Опциональный тип C используется только при наличии соответствующего макроса возможностей платформы. Для проверки C-примеров нужны задействованные заголовки libc. Набор доступных типов и заголовков определяется целевой платформой, в том числе для окружений без полной стандартной библиотеки.
 
 Для повторения из `LMX/`:
 

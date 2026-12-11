@@ -155,6 +155,18 @@ Creation and initialization prepare working state; reset returns it to the start
 
   The next pass skips the call. Set the flag again when the settings change.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  CTR_DRBG context initialization
+
+  note: The reseed interval is
+  #MBEDTLS_CTR_DRBG_RESEED_INTERVAL by default.
+  You can override it by calling
+  mbedtls_ctr_drbg_set_reseed_interval().
+
+  </details>
+
   **C implementation:** [ctr_drbg.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-73)
 
   Source: [ctr_drbg.c:70](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L70) · [ctr_drbg.h:233](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L233)
@@ -228,6 +240,38 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function automatically reseeds if the reseed counter is exceeded
+  or prediction resistance is enabled.
+
+  CTR_DRBG_Generate with derivation function (SP 800-90A §10.2.1.5.2)
+  mbedtls_ctr_drbg_random_with_add(ctx, output, output_len, additional, add_len)
+  implements
+  CTR_DRBG_Reseed(working_state, entropy_input, additional[:add_len])
+  -> working_state_after_reseed
+  if required, then
+  CTR_DRBG_Generate(working_state_after_reseed,
+  requested_number_of_bits, additional_input)
+  -> status, returned_bits, new_working_state
+  with inputs
+  ctx contains working_state
+  requested_number_of_bits = 8 * output_len
+  additional[:add_len] = additional_input
+  and entropy_input comes from calling ctx->f_entropy
+  and with outputs
+  status = SUCCESS (this function does the reseed internally)
+  returned_bits = output[:output_len]
+  ctx contains new_working_state
+
+  note: This function is not thread-safe. It is not safe
+  to call this function if another thread might be
+  concurrently obtaining random numbers from the same
+  context or updating or reseeding the same context.
+
+  </details>
+
   **C implementation:** [ctr_drbg.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-609)
 
   Source: [ctr_drbg.c:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L590) · [ctr_drbg.h:487](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L487)
@@ -248,6 +292,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: This function is not thread-safe. It is not safe
+  to call this function if another thread might be
+  concurrently obtaining random numbers from the same
+  context or updating or reseeding the same context.
+
+  </details>
 
   **C implementation:** [ctr_drbg.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-504)
 
@@ -290,6 +344,42 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  p_entropy context, the buffer to fill, and the
+  length of the buffer.
+  f_entropy is always called with a buffer size
+  less than or equal to the entropy length.
+
+  CTR_DRBG_Instantiate with derivation function (SP 800-90A §10.2.1.3.2)
+  mbedtls_ctr_drbg_seed(ctx, f_entropy, p_entropy, custom, len)
+  implements
+  CTR_DRBG_Instantiate(entropy_input, nonce, personalization_string,
+  security_strength) -> initial_working_state
+  with inputs
+  custom[:len] = nonce || personalization_string
+  where entropy_input comes from f_entropy for ctx->entropy_len bytes
+  and with outputs
+  ctx = initial_working_state
+
+  note: To achieve the nominal security strength permitted
+  by CTR_DRBG, the entropy length must be:
+  - at least 16 bytes for a 128-bit strength
+  (maximum achievable strength when using AES-128);
+  - at least 32 bytes for a 256-bit strength
+  (maximum achievable strength when using AES-256).
+
+  In addition, if you do not pass a nonce in `custom`,
+  the sum of the entropy length
+  and the entropy nonce length must be:
+  - at least 24 bytes for a 128-bit strength
+  (maximum achievable strength when using AES-128);
+  - at least 48 bytes for a 256-bit strength
+  (maximum achievable strength when using AES-256).
+
+  </details>
+
   **C implementation:** [ctr_drbg.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-535)
 
   Source: [ctr_drbg.c:524](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/ctr_drbg.c#L524) · [ctr_drbg.h:301](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L301)
@@ -310,6 +400,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Checkup routine
+
+  </details>
 
   **C implementation:** [ctr_drbg.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-949)
 
@@ -332,6 +429,32 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL unless `add_len` is `0.`
+  add_len is more than
+  #MBEDTLS_CTR_DRBG_MAX_SEED_INPUT.
+
+  CTR_DRBG_Instantiate with derivation function (SP 800-90A §10.2.1.3.2)
+  mbedtls_ctr_drbg_update(ctx, additional, add_len)
+  implements
+  CTR_DRBG_Instantiate(entropy_input, nonce, personalization_string,
+  security_strength) -> initial_working_state
+  with inputs
+  ctx->counter = all-bits-0
+  ctx->aes_ctx = context from all-bits-0 key
+  additional[:add_len] = entropy_input || nonce || personalization_string
+  and with outputs
+  ctx = initial_working_state
+
+  note: This function is not thread-safe. It is not safe
+  to call this function if another thread might be
+  concurrently obtaining random numbers from the same
+  context or updating or reseeding the same context.
+
+  </details>
 
   **C implementation:** [ctr_drbg.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-411)
 
@@ -469,6 +592,56 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function injects data to be used as a seed for the random generator
+  used by the PSA Crypto implementation. On devices that lack a trusted
+  entropy source (preferably a hardware random number generator),
+  the Mbed PSA Crypto implementation uses this value to seed its
+  random generator.
+
+  On devices without a trusted entropy source, this function must be
+  called exactly once in the lifetime of the device. On devices with
+  a trusted entropy source, calling this function is optional.
+  In all cases, this function may only be called before calling any
+  other function in the PSA Crypto API, including psa_crypto_init().
+
+  When this function returns successfully, it populates a file in
+  persistent storage. Once the file has been created, this function
+  can no longer succeed.
+
+  If any error occurs, this function does not change the system state.
+  You can call this function again after correcting the reason for the
+  error if possible.
+
+  seed_size is out of range.
+
+  warning: This function **can** fail! Callers MUST check the return status.
+
+  warning: If you use this function, you should use it as part of a
+  factory provisioning process. The value of the injected seed
+  is critical to the security of the device. It must be
+  *secret*, *unpredictable* and (statistically) *unique per device*.
+  You should be generate it randomly using a cryptographically
+  secure random generator seeded from trusted entropy sources.
+  You should transmit it securely to the device and ensure
+  that its value is not leaked or stored anywhere beyond the
+  needs of transmitting it from the point of generation to
+  the call of this function, and erase all copies of the value
+  once this function returns.
+
+  This is an Mbed TLS extension.
+
+  note: This function is only available on the following platforms:
+  * If the compile-time option MBEDTLS_PSA_INJECT_ENTROPY is enabled.
+  Note that you must provide compatible implementations of
+  mbedtls_nv_seed_read and mbedtls_nv_seed_write.
+  * In a client-server integration of PSA Cryptography, on the client side,
+  if the server supports this feature.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8116)
 
   Source: [crypto_extra.h:283](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L283) · [crypto_extra.h:352](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L352)
@@ -511,6 +684,17 @@ The following methods operate on the selected family’s state and data.
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  warning: This function **can** fail! Callers MUST check the return status
+  and MUST NOT use the content of the output buffer if the return
+  status is not #PSA_SUCCESS.
+
+  note: To generate a key, use psa_generate_key() instead.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8098)
 
   Source: [crypto.h:4172](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4172) · [crypto.h:4196](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4196)
@@ -537,6 +721,30 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\psa_random_deplete()
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The entropy source(s) are the ones configured at compile time.
+
+  The random generator is always seeded automatically before use, and
+  it is reseeded as needed based on the configured policy, so most
+  applications do not need to call this function.
+
+  This function has a similar purpose as psa_random_reseed(),
+  but the reseed will happen the next time the random generator is used.
+  The advantage of this function is that it does not fail unless the
+  system is in an unintended state, so it can be used in contexts where
+  propagating errors is difficult.
+
+  note: This function has no effect when #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG
+  is enabled.
+
+  note: If prediction resistance is enabled (either explicitly, or because
+  the reseed interval is set to 1), calling this function is
+  unnecessary since the random generator will always reseed anyway.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:8043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8043)
 
@@ -567,6 +775,58 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The entropy source(s) are the ones configured at compile time.
+
+  The random generator is always seeded automatically before use, and
+  it is reseeded as needed based on the configured policy, so most
+  applications do not need to call this function.
+
+  The main reason to call this function is in scenarios where the process
+  state is cloned (i.e. duplicated) while the random generator is active.
+  In such scenarios, you must call this function in every clone of
+  the original process before performing any cryptographic operation
+  that uses randomness. (Note that any operation that uses a private or
+  secret key may use randomness internally even if the result is not
+  randomized, but hashing and signature verification are ok.) For example:
+
+  - If the process is part of a live virtual machine that is cloned,
+  call this function after cloning so that the new instance has a
+  distinct random generator state.
+  - If the process is part of a hibernated image that may be resumed
+  multiple times, call this function after resuming so that each
+  resumed instance has a distinct random generator state.
+  - If the process is cloned through the fork() system call, the
+  child process should call this function before using the random
+  generator.
+
+  An additional consideration applies in configurations where there is no
+  actual entropy source, only a nonvolatile seed (i.e.
+  #MBEDTLS_ENTROPY_NV_SEED is enabled, #MBEDTLS_NO_PLATFORM_ENTROPY is
+  enabled and #MBEDTLS_ENTROPY_HARDWARE_ALT is disabled).
+  In such configurations, simply calling psa_random_reseed() in multiple
+  cloned processes would result in the same random generator state in
+  all the clones. To avoid this, in such configurations, you must pass
+  a unique `perso` string in every clone.
+
+  note: This function has no effect when the compilation option
+  #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG is enabled.
+
+  note: In client-server builds, this function may not be available
+  from clients, since the decision to reseed is generally based
+  on the server state.
+
+  note: If the entropy source fails, the random generator remains usable:
+  subsequent calls to generate random data will succeed until
+  the random generator itself decides to reseed. If you want to
+  force a reseed, either treat the failure as a fatal error,
+  or call psa_random_deplete() instead of this function (or in
+  addition).
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8021)
 
   Source: [crypto_extra.h:505](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L505) · [crypto_extra.h:575](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L575)
@@ -593,6 +853,26 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The default value is #MBEDTLS_CTR_DRBG_ENTROPY_LEN.
+
+  len must be at least 32 (in bytes)
+  to achieve a 256-bit strength.
+  - When using AES-128
+  (`MBEDTLS_CTR_DRBG_USE_128_BIT_KEY` is enabled)
+  len must be at least 16 (in bytes)
+  to achieve a 128-bit strength.
+
+  note: The security strength of CTR_DRBG is bounded by the
+  entropy length. Thus:
+  - When using AES-256
+  (`MBEDTLS_CTR_DRBG_USE_128_BIT_KEY` is disabled,
+  which is the default),
+
+  </details>
 
   **C implementation:** [ctr_drbg.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-121)
 
@@ -629,6 +909,14 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Call this function before calling mbedtls_ctr_drbg_seed() to read
+  a nonce from the entropy source during the initial seeding.
+
+  </details>
 
   **C implementation:** [ctr_drbg.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-127)
 
@@ -668,6 +956,17 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If enabled, entropy is gathered at the beginning of
+  every call to mbedtls_ctr_drbg_random_with_add()
+  or mbedtls_ctr_drbg_random().
+  Only use this if your entropy source has sufficient
+  throughput.
+
+  </details>
+
   **C implementation:** [ctr_drbg.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-115)
 
   Source: [ctr_drbg.h:360](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L360) · [ctr_drbg.h:373](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/ctr_drbg.h#L373)
@@ -685,6 +984,17 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The reseed interval is the number of calls to mbedtls_ctr_drbg_random()
+  or mbedtls_ctr_drbg_random_with_add() after which the entropy function
+  is called again.
+
+  The default value is #MBEDTLS_CTR_DRBG_RESEED_INTERVAL.
+
+  </details>
 
   **C implementation:** [ctr_drbg.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-155)
 
@@ -715,6 +1025,40 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When prediction resistance is enabled, the random generator
+  injects extra entropy before each request regardless of its size.
+  As a consequence, a temporary compromise of the random generator
+  state does not, by itself, compromise future steps.
+  Furthermore, duplicating the random generator state (because the
+  running application instance is cloned) is safe since it will
+  not lead to identical random generator outputs in the clones.
+
+  When prediction resistance is disabled, the random generator injects
+  extra entropy periodically only as determined by
+  #MBEDTLS_CTR_DRBG_RESEED_INTERVAL if #MBEDTLS_CTR_DRBG_C
+  is enabled, or #MBEDTLS_HMAC_DRBG_RESEED_INTERVAL otherwise.
+
+  Prediction resistance is disabled by default, although setting
+  #MBEDTLS_CTR_DRBG_RESEED_INTERVAL or #MBEDTLS_HMAC_DRBG_RESEED_INTERVAL
+  to `1` satisfies the prediction resistance property even when the
+  option is disabled.
+
+  0 to disable prediction resistance.
+
+  enabled is not valid.
+
+  note: This function has no effect when #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG
+  is enabled.
+
+  note: Prediction resistance cannot be enabled when the only entropy source
+  is a nonvolatile seed, since prediction resistance is effectively
+  impossible to achieve without actual entropy.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:8062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8062)
 
@@ -759,6 +1103,23 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When the compile-time option #MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG is enabled,
+  this function replaces Mbed TLS's entropy and DRBG modules for all
+  random generation triggered via PSA crypto interfaces.
+
+  note: This random generator must deliver random numbers with cryptographic
+  quality and high performance. It must supply unpredictable numbers
+  with a uniform distribution. The implementation of this function
+  is responsible for ensuring that the random generator is seeded
+  with sufficient entropy. If you have a hardware TRNG which is slow
+  or delivers non-uniform output, declare it as an entropy source
+  with mbedtls_entropy_add_source() instead of enabling this option.
+
+  </details>
+
   Source: [crypto_extra.h:461](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L461) · [crypto_extra.h:500](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L500)
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mbedtls.md#method-capi_da1c18af70c51ad9).
@@ -792,6 +1153,30 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function is suitable as the `f_rng` random generator function
+  parameter of many `mbedtls_xxx` functions.
+
+  The implementation of this function depends on the configuration of the
+  library.
+
+  output_size bytes.
+
+  Wrapper function allowing the classic API to use the PSA RNG.
+
+  `mbedtls_psa_get_random(MBEDTLS_PSA_RANDOM_STATE, ...)` calls
+  `psa_generate_random(...)`. The state parameter is ignored since the
+  PSA API doesn't support passing an explicit state.
+
+  note: This function may only be used if the PSA crypto subsystem is active.
+  This means that you must call psa_crypto_init() before any call to
+  this function, and you must not call this function after calling
+  mbedtls_psa_crypto_free().
+
+  </details>
 
   **C implementation:** [psa_util.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_util.c&lang=en#line-348)
 
@@ -886,6 +1271,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: When Mbed TLS is built as part of a service, with isolation
+  between the application and the keystore, the service may or
+  may not expose this function.
+
+  </details>
+
   **C implementation:** [psa_crypto_slot_management.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=en#line-1097)
 
   Source: [crypto_extra.h:274](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L274) · [crypto_extra.h:281](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L281)
@@ -917,6 +1311,23 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  An application-specific implementation of this function must be provided if
+  #MBEDTLS_PSA_CRYPTO_BUILTIN_KEYS is enabled. This would typically be provided
+  as part of a platform's system image.
+
+  #MBEDTLS_SVC_KEY_ID_GET_KEY_ID(`key_id`) needs to be in the range from
+  #MBEDTLS_PSA_KEY_ID_BUILTIN_MIN to #MBEDTLS_PSA_KEY_ID_BUILTIN_MAX.
+
+  In a multi-application configuration
+  (`MBEDTLS_PSA_CRYPTO_KEY_ID_ENCODES_OWNER` is defined),
+  this function should check that #MBEDTLS_SVC_KEY_ID_GET_OWNER_ID(`key_id`)
+  is allowed to use the given key.
+
+  </details>
 
   Source: [crypto_extra.h:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L702) · [crypto_extra.h:746](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L746)
 
@@ -955,6 +1366,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\psa_get_key_algorithm(input_attributes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate its argument exactly once.
+
+  </details>
 
   **Implementation in header:** [crypto_struct.h:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-413)
 
@@ -1007,6 +1427,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function first resets the attribute structure as with
+  psa_reset_key_attributes(). It then copies the attributes of
+  the given key into the given attribute structure.
+
+  Retrieve all the publicly-accessible attributes of a key.
+
+  note: This function may allocate memory or other resources.
+  Once you have called this function on an attribute structure,
+  you must call psa_reset_key_attributes() to free these resources.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1430)
 
   Source: [psa_crypto.c:1428](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/psa_crypto.c#L1428) · [crypto.h:365](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L365)
@@ -1047,6 +1482,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\mbedtls\psa_get_key_bits(input_attributes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate its argument exactly once.
+
+  </details>
+
   **Implementation in header:** [crypto_struct.h:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-441)
 
   Source: [crypto.h:353](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L353) · [crypto.h:363](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L363)
@@ -1066,6 +1510,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Mbed TLS no longer supports any domain parameters.
+  This function alwaya has an empty output and will be
+  removed in a future version of the library.
+
+  </details>
 
   **Implementation in header:** [crypto_compat.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-206)
 
@@ -1109,6 +1562,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\mbedtls\psa_get_key_id(input_attributes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate its argument exactly once.
+
+  </details>
+
   **Implementation in header:** [crypto_struct.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-350)
 
   Source: [crypto.h:199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L199) · [crypto.h:211](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L211)
@@ -1128,6 +1590,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\psa_get_key_lifetime(input_attributes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate its argument exactly once.
+
+  </details>
 
   **Implementation in header:** [crypto_struct.h:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-377)
 
@@ -1155,6 +1626,19 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  A slot number is only defined for keys that are stored in a secure
+  element.
+
+  This information is only useful if the secure element is not entirely
+  managed through the PSA Cryptography API. It is up to the secure
+  element driver to decide how PSA slot numbers map to any other interface
+  that the secure element may have.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:1456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1456)
 
@@ -1196,6 +1680,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\mbedtls\psa_get_key_type(input_attributes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate its argument exactly once.
+
+  </details>
+
   **Implementation in header:** [crypto_struct.h:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-425)
 
   Source: [crypto.h:341](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L341) · [crypto.h:351](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L351)
@@ -1215,6 +1708,15 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate its argument exactly once.
+
+  </details>
 
   **Implementation in header:** [crypto_struct.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-401)
 
@@ -1309,6 +1811,14 @@ The following methods operate on the selected family’s state and data.
   crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  note: If *key is NULL, a apr_crypto_key_t will be created from a pool. If
+  *key is not NULL, *key must point at a previously created structure.
+
+  </details>
+
   **C implementation:** [apr_crypto.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-443)
 
   Source: [apr_crypto.h:297](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L297) · [apr_crypto.h:313](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/apr-util/include/apr_crypto.h#L313)
@@ -1373,6 +1883,22 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key must be located in a secure element designated by the
+  lifetime field in `attributes`, in the slot set with
+  psa_set_key_slot_number() in the attribute structure.
+  This function makes the key available through the key identifier
+  specified in `attributes.`
+
+  attributes.
+  attributes specifies a lifetime which is not located
+  in a secure element, or no slot number is specified in `attributes`,
+  or the specified slot number is not valid.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2168)
 
   Source: [crypto_extra.h:177](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L177) · [crypto_extra.h:225](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L225)
@@ -1429,6 +1955,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function undoes the action of psa_set_key_slot_number().
+
+  </details>
+
   **Implementation in header:** [crypto_extra.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-171)
 
   Source: [crypto_extra.h:165](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L165) · [crypto_extra.h:171](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_extra.h#L171)
@@ -1472,6 +2005,53 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Copy key material from one location to another.
+
+  This function is primarily useful to copy a key from one location
+  to another, since it populates a key using the material from
+  another key which may have a different lifetime.
+
+  This function may be used to share a key with a different party,
+  subject to implementation-defined restrictions on key sharing.
+
+  The policy on the source key must have the usage flag
+  #PSA_KEY_USAGE_COPY set.
+  This flag is sufficient to permit the copy if the key has the lifetime
+  #PSA_KEY_LIFETIME_VOLATILE or #PSA_KEY_LIFETIME_PERSISTENT.
+  Some secure elements do not provide a way to copy a key without
+  making it extractable from the secure element. If a key is located
+  in such a secure element, then the key must have both usage flags
+  #PSA_KEY_USAGE_COPY and #PSA_KEY_USAGE_EXPORT in order to make
+  a copy of the key outside the secure element.
+
+  The resulting key may only be used in a way that conforms to
+  both the policy of the original key and the policy specified in
+  the `attributes` parameter:
+  - The usage flags on the resulting key are the bitwise-and of the
+  usage flags on the source policy and the usage flags in `attributes.`
+  - If both allow the same algorithm or wildcard-based
+  algorithm policy, the resulting key has the same algorithm policy.
+  - If either of the policies allows an algorithm and the other policy
+  allows a wildcard-based algorithm policy that includes this algorithm,
+  the resulting key allows the same algorithm.
+  - If the policies do not allow any algorithm in common, this function
+  fails with the status #PSA_ERROR_INVALID_ARGUMENT.
+
+  The effect of this function on implementation-defined attributes is
+  implementation-defined.
+
+  0 on failure.
+
+  source_key is invalid.
+  attributes are incompatible, or
+  attributes specifies a key type or key size
+  which does not match the attributes of the source key.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2214)
 
   Source: [crypto.h:439](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L439) · [crypto.h:527](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L527)
@@ -1511,6 +2091,67 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The output of this function can be passed to psa_import_key() to
+  create an equivalent object.
+
+  If the implementation of psa_import_key() supports other formats
+  beyond the format specified here, the output from psa_export_key()
+  must use the representation specified here, not the original
+  representation.
+
+  For standard key types, the output format is as follows:
+
+  - For symmetric keys (including MAC keys), the format is the
+  raw bytes of the key.
+  - For DES, the key data consists of 8 bytes. The parity bits must be
+  correct.
+  - For Triple-DES, the format is the concatenation of the
+  two or three DES keys.
+  - For RSA key pairs (#PSA_KEY_TYPE_RSA_KEY_PAIR), the format
+  is the non-encrypted DER encoding of the representation defined by
+  PKCS\#1 (RFC 8017) as `RSAPrivateKey`, version 0.
+  ```
+  RSAPrivateKey ::= SEQUENCE {
+  version             INTEGER,  -- must be 0
+  modulus             INTEGER,  -- n
+  publicExponent      INTEGER,  -- e
+  privateExponent     INTEGER,  -- d
+  prime1              INTEGER,  -- p
+  prime2              INTEGER,  -- q
+  exponent1           INTEGER,  -- d mod (p-1)
+  exponent2           INTEGER,  -- d mod (q-1)
+  coefficient         INTEGER,  -- (inverse of q) mod p
+  }
+  ```
+  - For elliptic curve key pairs (key types for which
+  #PSA_KEY_TYPE_IS_ECC_KEY_PAIR is true), the format is
+  a representation of the private value as a `ceiling(m/8)`-byte string
+  where `m` is the bit size associated with the curve, i.e. the bit size
+  of the order of the curve's coordinate field. This byte string is
+  in little-endian order for Montgomery curves (curve types
+  `PSA_ECC_FAMILY_CURVEXXX`), and in big-endian order for Weierstrass
+  curves (curve types `PSA_ECC_FAMILY_SECTXXX`, `PSA_ECC_FAMILY_SECPXXX`
+  and `PSA_ECC_FAMILY_BRAINPOOL_PXXX`).
+  For Weierstrass curves, this is the content of the `privateKey` field of
+  the `ECPrivateKey` format defined by RFC 5915.  For Montgomery curves,
+  the format is defined by RFC 7748, and output is masked according to §5.
+  For twisted Edwards curves, the private key is as defined by RFC 8032
+  (a 32-byte string for Edwards25519, a 57-byte string for Edwards448).
+  - For Diffie-Hellman key exchange key pairs (key types for which
+  #PSA_KEY_TYPE_IS_DH_KEY_PAIR is true), the
+  format is the representation of the private key `x` as a big-endian byte
+  string. The length of the byte string is the private key size in bytes
+  (leading zeroes are not stripped).
+  - For public keys (key types for which #PSA_KEY_TYPE_IS_PUBLIC_KEY is
+  true), the format is the same as for psa_export_public_key().
+
+  The policy on the key must have the usage flag #PSA_KEY_USAGE_EXPORT set.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1507)
 
   Source: [crypto.h:668](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L668) · [crypto.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L756)
@@ -1549,6 +2190,51 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The output of this function can be passed to psa_import_key() to
+  create an object that is equivalent to the public key.
+
+  This specification supports a single format for each key type.
+  Implementations may support other formats as long as the standard
+  format is supported. Implementations that support other formats
+  should ensure that the formats are clearly unambiguous so as to
+  minimize the risk that an invalid input is accidentally interpreted
+  according to a different format.
+
+  For standard key types, the output format is as follows:
+  - For RSA public keys (#PSA_KEY_TYPE_RSA_PUBLIC_KEY), the DER encoding of
+  the representation defined by RFC 3279 §2.3.1 as `RSAPublicKey`.
+  ```
+  RSAPublicKey ::= SEQUENCE {
+  modulus            INTEGER,    -- n
+  publicExponent     INTEGER  }  -- e
+  ```
+  - For elliptic curve keys on a twisted Edwards curve (key types for which
+  #PSA_KEY_TYPE_IS_ECC_PUBLIC_KEY is true and #PSA_KEY_TYPE_ECC_GET_FAMILY
+  returns #PSA_ECC_FAMILY_TWISTED_EDWARDS), the public key is as defined
+  by RFC 8032
+  (a 32-byte string for Edwards25519, a 57-byte string for Edwards448).
+  - For other elliptic curve public keys (key types for which
+  #PSA_KEY_TYPE_IS_ECC_PUBLIC_KEY is true), the format is the uncompressed
+  representation defined by SEC1 §2.3.3 as the content of an ECPoint.
+  Let `m` be the bit size associated with the curve, i.e. the bit size of
+  `q` for a curve over `F_q`. The representation consists of:
+  - The byte 0x04;
+  - `x_P` as a `ceiling(m/8)`-byte string, big-endian;
+  - `y_P` as a `ceiling(m/8)`-byte string, big-endian.
+  - For Diffie-Hellman key exchange public keys (key types for which
+  #PSA_KEY_TYPE_IS_DH_PUBLIC_KEY is true),
+  the format is the representation of the public key `y = g^x mod p` as a
+  big-endian byte string. The length of the byte string is the length of the
+  base prime `p` in bytes.
+
+  Exporting a public key object or the public part of a key pair is
+  always permitted, regardless of the key's usage flags.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:1622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1622)
 
@@ -1619,6 +2305,29 @@ The following methods operate on the selected family’s state and data.
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The key is generated randomly.
+  Its location, usage policy, type and size are taken from `attributes.`
+
+  Implementations must reject an attempt to generate a key of size 0.
+
+  The following type-specific considerations apply:
+  - For RSA keys (#PSA_KEY_TYPE_RSA_KEY_PAIR),
+  the public exponent is 65537.
+  The modulus is a product of two probabilistic primes
+  between 2^{n-1} and 2^n where n is the bit size specified in the
+  attributes.
+
+  0 on failure.
+
+  note: This function is equivalent to calling psa_generate_key_custom()
+  with the custom production parameters #PSA_CUSTOM_KEY_PARAMETERS_INIT
+  and `custom_data_length == 0` (i.e. `custom_data` is empty).
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8361)
 
   Source: [crypto.h:4199](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4199) · [crypto.h:4247](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4247)
@@ -1660,6 +2369,23 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  See the description of psa_generate_key() for the operation of this
+  function with the default production parameters. In addition, this function
+  supports the following production customizations, described in more detail
+  in the documentation of ::psa_custom_key_parameters_t:
+
+  - RSA keys: generation with a custom public exponent.
+
+  0 on failure.
+
+  note: This function is experimental and may change in future minor
+  versions of Mbed TLS.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:8258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8258)
 
   Source: [crypto.h:4250](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4250) · [crypto.h:4300](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L4300)
@@ -1700,6 +2426,19 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  0 on failure.
+
+  note:
+  This is a deprecated variant of psa_key_derivation_output_key_custom().
+  It is equivalent except that the associated variable-length data
+  is passed in `params->data` instead of a separate parameter.
+  This function will be removed in a future version of Mbed TLS.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:8349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8349)
 
@@ -1767,6 +2506,35 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function supports any output from psa_export_key(). Refer to the
+  documentation of psa_export_public_key() for the format of public keys
+  and to the documentation of psa_export_key() for the format for
+  other key types.
+
+  The key data determines the key size. The attributes may optionally
+  specify a key size; in this case it must match the size determined
+  from the key data. A key size of 0 in `attributes` indicates that
+  the key size is solely determined by the key data.
+
+  Implementations must reject an attempt to import a key of size 0.
+
+  This specification supports a single format for each key type.
+  Implementations may support other formats as long as the standard
+  format is supported. Implementations that support other formats
+  should ensure that the formats are clearly unambiguous so as to
+  minimize the risk that an invalid input is accidentally interpreted
+  according to a different format.
+
+  data buffer.
+  If the key size in `attributes` is nonzero,
+  it must be equal to the size from `data.`
+  0 on failure.
+
+  </details>
+
   **C implementation:** [psa_crypto.c:2077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-2077)
 
   Source: [crypto.h:590](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L590) · [crypto.h:661](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L661)
@@ -1811,6 +2579,40 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\psa_open_key(input_key input_handle)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Open a handle to a persistent key. A key is persistent if it was created
+  with a lifetime other than #PSA_KEY_LIFETIME_VOLATILE. A persistent key
+  always has a nonzero key identifier, set with psa_set_key_id() when
+  creating the key. Implementations may provide additional pre-provisioned
+  keys that can be opened with psa_open_key(). Such keys have an application
+  key identifier in the vendor range, as documented in the description of
+  #psa_key_id_t.
+
+  The application must eventually close the handle with psa_close_key() or
+  psa_destroy_key() to release associated resources. If the application dies
+  without calling one of these functions, the implementation should perform
+  the equivalent of a call to psa_close_key().
+
+  Some implementations permit an application to open the same key multiple
+  times. If this is successful, each call to psa_open_key() will return a
+  different key handle.
+
+  key is not a valid persistent key identifier.
+
+  note: This API is not part of the PSA Cryptography API Release 1.0.0
+  specification. It was defined in the 1.0 Beta 3 version of the
+  specification but was removed in the 1.0.0 released version. This API is
+  kept for the time being to not break applications relying on it. It is not
+  deprecated yet but will be in the near future.
+
+  note: Applications that rely on opening a key multiple times will not be
+  portable to implementations that only permit a single key handle to be
+  opened. See also :ref:\`key-handles\`.
+
+  </details>
+
   **C implementation:** [psa_crypto_slot_management.c:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=en#line-993)
 
   Source: [crypto_compat.h:46](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L46) · [crypto_compat.h:106](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L106)
@@ -1837,6 +2639,20 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\psa_purge_key(input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the key identifier designates a volatile key, this functions does not do
+  anything and returns successfully.
+
+  If the key identifier designates a persistent key, then this function will
+  free all resources associated with the key in volatile memory. The key
+  data in persistent storage is not affected and the key can still be used.
+
+  key is not a valid key identifier.
+
+  </details>
 
   **C implementation:** [psa_crypto_slot_management.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=en#line-1062)
 
@@ -1865,6 +2681,20 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  When key identifiers encode key owner identifiers, psa_set_key_id() does
+  not allow to define in key attributes the owner of volatile keys as
+  psa_set_key_id() enforces the key to be persistent.
+
+  This function allows to set in key attributes the owner identifier of a
+  key. It is intended to be used for volatile keys. For persistent keys,
+  it is recommended to use the PSA Cryptography API psa_set_key_id() to define
+  the owner of a key.
+
+  </details>
 
   **Implementation in header:** [crypto_struct.h:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-357)
 
@@ -1904,6 +2734,36 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  The permitted algorithm policy of a key encodes which algorithm or
+  algorithms are permitted to be used with this key. The following
+  algorithm policies are supported:
+  - 0 does not allow any cryptographic operation with the key. The key
+  may be used for non-cryptographic actions such as exporting (if
+  permitted by the usage flags).
+  - An algorithm value permits this particular algorithm.
+  - An algorithm wildcard built from #PSA_ALG_ANY_HASH allows the specified
+  signature scheme with any hash algorithm.
+  - An algorithm built from #PSA_ALG_AT_LEAST_THIS_LENGTH_MAC allows
+  any MAC algorithm from the same base class (e.g. CMAC) which
+  generates/verifies a MAC length greater than or equal to the length
+  encoded in the wildcard algorithm.
+  - An algorithm built from #PSA_ALG_AEAD_WITH_AT_LEAST_THIS_LENGTH_TAG
+  allows any AEAD algorithm from the same base class (e.g. CCM) which
+  generates/verifies a tag length greater than or equal to the length
+  encoded in the wildcard algorithm.
+
+  This function overwrites any algorithm policy
+  previously set in `attributes.`
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate each of its arguments exactly once.
+
+  </details>
+
   **Implementation in header:** [crypto_struct.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-407)
 
   Source: [crypto.h:259](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L259) · [crypto.h:289](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L289)
@@ -1942,6 +2802,17 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function overwrites any key size previously set in `attributes.`
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate each of its arguments exactly once.
+
+  </details>
+
   **Implementation in header:** [crypto_struct.h:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-431)
 
   Source: [crypto.h:324](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L324) · [crypto.h:338](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L338)
@@ -1963,6 +2834,16 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  deprecated: Mbed TLS no longer supports any domain parameters.
+  This function only does the equivalent of
+  psa_set_key_type() and will be removed in a future version
+  of the library.
+
+  </details>
+
   **Implementation in header:** [crypto_compat.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-180)
 
   Source: [crypto_compat.h:164](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L164) · [crypto_compat.h:180](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto_compat.h#L180)
@@ -1980,6 +2861,23 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  An operation on a key may indifferently use the algorithm set with
+  psa_set_key_algorithm() or with this function.
+
+  warning: Setting an enrollment algorithm is not recommended, because
+  using the same key with different algorithms can allow some
+  attacks based on arithmetic relations between different
+  computations made with the same key, or can escalate harmless
+  side channels into exploitable ones. Use this function only
+  if it is necessary to support a protocol for which it has been
+  verified that the usage of the key with multiple algorithms
+  is safe.
+
+  </details>
 
   **Implementation in header:** [crypto_extra.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-87)
 
@@ -1999,6 +2897,27 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\mbedtls\psa_set_key_id(input_attributes input_key)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the attribute structure currently declares the key as volatile (which
+  is the default content of an attribute structure), this function sets
+  the lifetime attribute to #PSA_KEY_LIFETIME_PERSISTENT.
+
+  This function does not access storage, it merely stores the given
+  value in the structure.
+  The persistent key will be written to storage when the attribute
+  structure is passed to a key creation function such as
+  psa_import_key(), psa_generate_key(), psa_generate_key_custom(),
+  psa_key_derivation_output_key(), psa_key_derivation_output_key_custom()
+  or psa_copy_key().
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate each of its arguments exactly once.
+
+  </details>
+
   **Implementation in header:** [crypto_struct.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-335)
 
   Source: [crypto.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L124) · [crypto.h:148](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L148)
@@ -2016,6 +2935,29 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  To make a key persistent, you must give it a persistent key identifier
+  with psa_set_key_id(). By default, a key that has a persistent identifier
+  is stored in the default storage area identifier by
+  #PSA_KEY_LIFETIME_PERSISTENT. Call this function to choose a storage
+  area, or to explicitly declare the key as volatile.
+
+  This function does not access storage, it merely stores the given
+  value in the structure.
+  The persistent key will be written to storage when the attribute
+  structure is passed to a key creation function such as
+  psa_import_key(), psa_generate_key(), psa_generate_key_custom(),
+  psa_key_derivation_output_key(), psa_key_derivation_output_key_custom()
+  or psa_copy_key().
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate each of its arguments exactly once.
+
+  </details>
 
   **Implementation in header:** [crypto_struct.h:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-364)
 
@@ -2047,6 +2989,29 @@ Settings control subsequent work; a callback connects an event to an application
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function declares a slot number in the specified attribute
+  structure.
+
+  A slot number is only meaningful for keys that are stored in a secure
+  element. It is up to the secure element driver to decide how PSA slot
+  numbers map to any other interface that the secure element may have.
+
+  note: Setting a slot number in key attributes for a key creation can
+  cause the following errors when creating the key:
+  - #PSA_ERROR_NOT_SUPPORTED if the selected secure element does
+  not support choosing a specific slot number.
+  - #PSA_ERROR_NOT_PERMITTED if the caller is not permitted to
+  choose slot numbers in general or to choose this specific slot.
+  - #PSA_ERROR_INVALID_ARGUMENT if the chosen slot number is not
+  valid in general or not valid for this specific key.
+  - #PSA_ERROR_ALREADY_EXISTS if there is already a key in the
+  selected slot.
+
+  </details>
 
   **Implementation in header:** [crypto_extra.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-157)
 
@@ -2086,6 +3051,18 @@ Settings control subsequent work; a callback connects an event to an application
   crypto\mbedtls\psa_set_key_type(input_attributes input_type)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function overwrites any key type
+  previously set in `attributes.`
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate each of its arguments exactly once.
+
+  </details>
+
   **Implementation in header:** [crypto_struct.h:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-419)
 
   Source: [crypto.h:306](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L306) · [crypto.h:320](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/psa/crypto.h#L320)
@@ -2123,6 +3100,22 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Usage flags are part of a key's usage policy. They encode what
+  kind of operations are permitted on the key. For more details,
+  refer to the documentation of the type #psa_key_usage_t.
+
+  This function overwrites any usage flags
+  previously set in `attributes.`
+
+  This function may be declared as `static` (i.e. without external
+  linkage). This function may be provided as a function-like macro,
+  but in this case it must evaluate each of its arguments exactly once.
+
+  </details>
 
   **Implementation in header:** [crypto_struct.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-394)
 
@@ -2168,6 +3161,36 @@ Completion operations close an exchange or release resources owned by an object.
   ```
 
   Let `expectedStatus` hold the expected code of the same type. A match gives 1, including when testing an expected failure.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If the handle designates a volatile key, this will destroy the key material
+  and free all associated resources, just like psa_destroy_key().
+
+  If this is the last open handle to a persistent key, then closing the handle
+  will free all resources associated with the key in volatile memory. The key
+  data in persistent storage is not affected and can be opened again later
+  with a call to psa_open_key().
+
+  Closing the key handle makes the handle invalid, and the key handle
+  must not be used again by the application.
+
+  handle was a valid handle or `0.` It is now closed.
+  handle is not a valid handle nor `0.`
+
+  note: This API is not part of the PSA Cryptography API Release 1.0.0
+  specification. It was defined in the 1.0 Beta 3 version of the
+  specification but was removed in the 1.0.0 released version. This API is
+  kept for the time being to not break applications relying on it. It is not
+  deprecated yet but will be in the near future.
+
+  note: If the key handle was used to set up an active
+  :ref:\`multipart operation <multipart-operations>\`, then closing the
+  key handle can cause the multipart operation to fail. Applications should
+  maintain the key handle until after the multipart operation has finished.
+
+  </details>
 
   **C implementation:** [psa_crypto_slot_management.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_slot_management.c&lang=en#line-1021)
 
@@ -2232,6 +3255,30 @@ Completion operations close an exchange or release resources owned by an object.
   ```lm2
   crypto\mbedtls\psa_destroy_key(input_key)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function destroys a key from both volatile
+  memory and, if applicable, non-volatile storage. Implementations shall
+  make a best effort to ensure that the key material cannot be recovered.
+
+  This function also erases any metadata such as policies and frees
+  resources associated with the key.
+
+  If a key is currently in use in a multipart operation, then destroying the
+  key will cause the multipart operation to fail.
+
+  key was a valid identifier and the key material that it
+  referred to has been erased. Alternatively, `key` is `0.`
+  key is not a valid identifier nor `0.`
+
+  warning: We can only guarantee that the the key material will
+  eventually be wiped from memory. With threading enabled
+  and during concurrent execution, copies of the key material may
+  still exist until all threads have finished using the key.
+
+  </details>
 
   **C implementation:** [psa_crypto.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-1280)
 
@@ -2304,6 +3351,19 @@ Init functions take no arguments and return an empty attributes/policy value. In
   ```lm2
   crypto\mbedtls\psa_reset_key_attributes(input_attributes)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  You must initialize the attribute structure as described in the
+  documentation of the type #psa_key_attributes_t before calling this
+  function. Once the structure has been initialized, you may call this
+  function at any time.
+
+  This function frees any auxiliary resources that the structure
+  may contain.
+
+  </details>
 
   **C implementation:** [psa_crypto_client.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto_client.c&lang=en#line-17)
 
@@ -2841,6 +3901,13 @@ Key wrapping protects key material for storage or transfer under another key.
   crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Free context
+
+  </details>
+
   **C implementation:** [nist_kw.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-103)
 
   Source: [nist_kw.c:100](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/nist_kw.c#L100) · [nist_kw.h:91](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L91)
@@ -2858,6 +3925,13 @@ Key wrapping protects key material for storage or transfer under another key.
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Initialize context
+
+  </details>
 
   **C implementation:** [nist_kw.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-46)
 
@@ -2940,6 +4014,14 @@ Key wrapping protects key material for storage or transfer under another key.
   crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  KW-AD as defined in SP 800-38F section 6.2
+  KWP-AD as defined in SP 800-38F section 6.3
+
+  </details>
+
   **C implementation:** [nist_kw.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-323)
 
   Source: [nist_kw.c:319](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/nist_kw.c#L319) · [nist_kw.h:124](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/nist_kw.h#L124)
@@ -2961,6 +4043,14 @@ Key wrapping protects key material for storage or transfer under another key.
   ```lm2
   crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  KW-AE as defined in SP 800-38F section 6.2
+  KWP-AE as defined in SP 800-38F section 6.3
+
+  </details>
 
   **C implementation:** [nist_kw.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-129)
 
@@ -3002,6 +4092,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unsigned addition: X = |A| + |B|  (HAC 14.7)
+
+  </details>
+
   **C implementation:** [bignum.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1005)
 
   Source: [bignum.c:1002](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1002) · [bignum.h:685](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L685)
@@ -3024,6 +4121,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Signed addition: X = A + b
+
+  </details>
+
   **C implementation:** [bignum.c:1166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1166)
 
   Source: [bignum.c:1163](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1163) · [bignum.h:742](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L742)
@@ -3045,6 +4149,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Signed addition: X = A + B
+
+  </details>
 
   **C implementation:** [bignum.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1150)
 
@@ -3079,6 +4190,16 @@ The following methods operate on the selected family’s state and data.
 
   The call runs once. On a mismatch both the actual and expected values remain available.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  * \note         This is same as the one-based index of the most
+  significant bit of value `1.`
+
+  Return the number of bits
+
+  </details>
+
   **C implementation:** [bignum.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-478)
 
   Source: [bignum.c:475](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L475) · [bignum.h:430](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L430)
@@ -3100,6 +4221,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compare unsigned values
+
+  </details>
 
   **C implementation:** [bignum.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-899)
 
@@ -3123,6 +4251,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compare signed values
+
+  </details>
+
   **C implementation:** [bignum.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-989)
 
   Source: [bignum.c:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L986) · [bignum.h:673](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L673)
@@ -3145,6 +4280,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Compare signed values
+
+  </details>
+
   **C implementation:** [bignum.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-940)
 
   Source: [bignum.c:937](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L937) · [bignum.h:643](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L643)
@@ -3166,6 +4308,21 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Copy the contents of Y into X.
+
+  This function is not constant-time. Leading zeros in Y may be removed.
+
+  Ensure that X does not shrink. This is not guaranteed by the public API,
+  but some code in the bignum module might still rely on this property.
+
+  note: The limb-buffer in the destination MPI is enlarged
+  if necessary to hold the value in the source MPI.
+
+  </details>
 
   **C implementation:** [bignum.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-307)
 
@@ -3190,6 +4347,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Division by int: A = Q * b + R
+
+  </details>
+
   **C implementation:** [bignum.c:1521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1521)
 
   Source: [bignum.c:1518](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1518) · [bignum.h:823](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L823)
@@ -3212,6 +4376,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Division by mbedtls_mpi: A = Q * B + R  (HAC 14.20)
+
+  </details>
 
   **C implementation:** [bignum.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1398)
 
@@ -3259,6 +4430,17 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  NULL if `f_rng` doesn't need a context argument.
+
+  note: The bytes obtained from the RNG are interpreted
+  as a big-endian representation of an MPI; this can
+  be relevant in applications like deterministic ECDSA.
+
+  </details>
+
   **C implementation:** [bignum.c:1881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1881)
 
   Source: [bignum.h:914](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L914) · [bignum.h:931](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L931)
@@ -3280,6 +4462,14 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Greatest common divisor: G = gcd(A, B)
+  Wrapper around mbedtls_mpi_gcd_modinv() that removes its restrictions.
+
+  </details>
 
   **C implementation:** [bignum.c:1825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1825)
 
@@ -3304,6 +4494,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  3 and #MBEDTLS_MPI_MAX_BITS.
+
+  </details>
+
   **C implementation:** [bignum.c:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2278)
 
   Source: [bignum.h:1050](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L1050) · [bignum.h:1069](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L1069)
@@ -3325,6 +4522,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Enlarge to the specified number of limbs
+
+  note: This function does nothing if the MPI is
+  already large enough.
+
+  </details>
 
   **C implementation:** [bignum.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-209)
 
@@ -3351,6 +4558,15 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Modular inverse: X = A^-1 mod N
+
+  Wrapper around mbedtls_mpi_gcd_modinv_odd() that lifts its limitations.
+
+  </details>
+
   **C implementation:** [bignum.c:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2042)
 
   Source: [bignum.c:2037](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L2037) · [bignum.h:988](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L988)
@@ -3371,6 +4587,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lsb(input_X)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the number of less significant zero-bits
+
+  note: This is the same as the zero-based index of
+  the least significant bit of value `1.`
+
+  </details>
 
   **C implementation:** [bignum.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-462)
 
@@ -3393,6 +4619,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  1 if `X` is less than `Y.`
+  0 if `X` is greater than or equal to `Y.`
+
+  Compare signed values in constant time
+
+  </details>
 
   **C implementation:** [bignum.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-57)
 
@@ -3418,6 +4654,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Modulo: r = A mod b
+
+  </details>
+
   **C implementation:** [bignum.c:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1565)
 
   Source: [bignum.c:1562](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1562) · [bignum.h:864](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L864)
@@ -3442,6 +4685,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Modulo: R = A mod B
+
+  </details>
+
   **C implementation:** [bignum.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1539)
 
   Source: [bignum.c:1536](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1536) · [bignum.h:844](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L844)
@@ -3464,6 +4714,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Baseline multiplication: X = A * b
+
+  </details>
+
   **C implementation:** [bignum.c:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1258)
 
   Source: [bignum.c:1255](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1255) · [bignum.h:786](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L786)
@@ -3485,6 +4742,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Baseline multiplication: X = A * B  (HAC 14.12)
+
+  </details>
 
   **C implementation:** [bignum.c:1198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1198)
 
@@ -3515,6 +4779,24 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This function generates a random number between `min` inclusive and
+  N exclusive.
+
+  The procedure complies with RFC 6979 §3.3 (deterministic ECDSA)
+  when the RNG is a suitably parametrized instance of HMAC_DRBG
+  and `min` is `1.`
+
+  min can be reached, but the upper bound `N` cannot.
+
+  N must be strictly larger than `min.`
+
+  note: There are `N - min` possible outputs. The lower bound
+
+  </details>
+
   **C implementation:** [bignum.c:1900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1900)
 
   Source: [bignum.h:935](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L935) · [bignum.h:967](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L967)
@@ -3537,6 +4819,18 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  buflen Bytes.
+
+  Import X from unsigned binary data, big endian
+
+  This function is guaranteed to return an MPI with exactly the necessary
+  number of limbs (in particular, it does not skip 0s in the input).
+
+  </details>
+
   **C implementation:** [bignum.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-825)
 
   Source: [bignum.c:819](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L819) · [bignum.h:539](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L539)
@@ -3558,6 +4852,18 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  buflen Bytes.
+
+  Import X from unsigned binary data, little endian
+
+  This function is guaranteed to return an MPI with exactly the necessary
+  number of limbs (in particular, it does not skip 0s in the input).
+
+  </details>
 
   **C implementation:** [bignum.c:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-798)
 
@@ -3582,6 +4888,21 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Read X from an opened file
+
+  note: On success, this function advances the file stream
+  to the end of the current line or to EOF.
+
+  The function returns `0` on an empty line.
+
+  Leading whitespaces are ignored, as is a
+  '0x' prefix for radix `16.`
+
+  </details>
+
   **C implementation:** [bignum.c:705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-705)
 
   Source: [bignum.c:702](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L702) · [bignum.h:497](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L497)
@@ -3602,6 +4923,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Import from an ASCII string
+
+  </details>
 
   **C implementation:** [bignum.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-518)
 
@@ -3624,6 +4952,27 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Conditionally swap X and Y, without leaking information
+  about whether the swap was made or not.
+  Here it is not ok to simply swap the pointers, which would lead to
+  different memory access patterns when X and Y are used afterwards.
+
+  note: This function is equivalent to
+  if( swap ) mbedtls_mpi_swap( X, Y );
+  except that it avoids leaking any information about whether
+  the swap was done or not (the above code may leak
+  information through branch prediction and/or memory access
+  patterns analysis).
+
+  warning: If `swap` is neither 0 nor 1, the result of this function
+  is indeterminate, and both `X` and `Y` might end up with
+  values different to either of the original ones.
+
+  </details>
 
   **C implementation:** [bignum.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-149)
 
@@ -3667,6 +5016,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Left-shift: X <<= count
+
+  </details>
+
   **C implementation:** [bignum.c:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-866)
 
   Source: [bignum.c:863](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L863) · [bignum.h:605](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L605)
@@ -3688,6 +5044,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Right-shift: X >>= count
+
+  </details>
 
   **C implementation:** [bignum.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-888)
 
@@ -3712,6 +5075,17 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  If `X` is smaller than `nblimbs`, it is resized up
+  instead.
+
+  Resize down as much as possible,
+  while keeping at least the specified number of limbs
+
+  </details>
+
   **C implementation:** [bignum.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-240)
 
   Source: [bignum.c:236](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L236) · [bignum.h:276](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L276)
@@ -3733,6 +5107,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unsigned subtraction: X = |A| - |B|  (HAC 14.9, 14.10)
+
+  </details>
 
   **C implementation:** [bignum.c:1066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1066)
 
@@ -3756,6 +5137,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Signed subtraction: X = A - b
+
+  </details>
+
   **C implementation:** [bignum.c:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1182)
 
   Source: [bignum.c:1179](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1179) · [bignum.h:756](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L756)
@@ -3778,6 +5166,13 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Signed subtraction: X = A - B
+
+  </details>
+
   **C implementation:** [bignum.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1158)
 
   Source: [bignum.c:1155](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L1155) · [bignum.h:728](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L728)
@@ -3795,6 +5190,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Swap the contents of X and Y
+
+  </details>
 
   **C implementation:** [bignum.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-349)
 
@@ -3819,6 +5221,15 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  buflen Bytes.
+
+  Export X into unsigned binary data, big endian
+
+  </details>
+
   **C implementation:** [bignum.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-857)
 
   Source: [bignum.c:854](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L854) · [bignum.h:569](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L569)
@@ -3842,6 +5253,15 @@ The following methods operate on the selected family’s state and data.
   crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  buflen Bytes.
+
+  Export X into unsigned binary data, little endian
+
+  </details>
+
   **C implementation:** [bignum.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-848)
 
   Source: [bignum.c:845](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L845) · [bignum.h:587](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L587)
@@ -3862,6 +5282,13 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Write X into an opened file (or stdout if fout == NULL)
+
+  </details>
 
   **C implementation:** [bignum.c:750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-750)
 
@@ -3887,6 +5314,16 @@ The following methods operate on the selected family’s state and data.
   ```lm2
   crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Export into an ASCII string
+
+  note: You can call this function with `buflen == 0` to obtain the
+  minimum required buffer size in `*olen`.
+
+  </details>
 
   **C implementation:** [bignum.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-620)
 
@@ -3925,6 +5362,13 @@ Completion operations close an exchange or release resources owned by an object.
 
   The owner sets `releasePending` after acquiring the resource. A second pass with the flag cleared skips `mbedtls_mpi_free`.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Unallocate one MPI
+
+  </details>
+
   **C implementation:** [bignum.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-191)
 
   Source: [bignum.c:188](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L188) · [bignum.h:252](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L252)
@@ -3956,6 +5400,13 @@ Queries return properties of an existing object, sizes and results of earlier wo
   crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
   ```
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Get a specific bit
+
+  </details>
+
   **C implementation:** [bignum.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-395)
 
   Source: [bignum.c:392](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L392) · [bignum.h:387](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L387)
@@ -3978,6 +5429,21 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```lm2
   crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  rounds should be at least the half of the security
+  strength of the cryptographic algorithm. On the other hand,
+  if `X` is chosen uniformly or non-adversarially (as is the
+  case when mbedtls_mpi_gen_prime calls this function), then
+  rounds can be much lower.
+
+  warning: If `X` is potentially generated by an adversary, for example
+  when validating cryptographic parameters that you didn't
+  generate yourself and that are supposed to be prime, then
+
+  </details>
 
   **C implementation:** [bignum.c:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2240)
 
@@ -4011,6 +5477,18 @@ Queries return properties of an existing object, sizes and results of earlier wo
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Return the total size in bytes
+
+  note: The value returned by this function may be less than
+  the number of bytes used to store `X` internally.
+  This happens if and only if there are trailing bytes
+  of value zero.
+
+  </details>
 
   **C implementation:** [bignum.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-486)
 
@@ -4048,6 +5526,16 @@ Creation and initialization prepare working state; reset returns it to the start
   ```
 
   The next pass skips the call. Set the flag again when the settings change.
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  This makes the MPI ready to be set or freed,
+  but does not define a value for the MPI.
+
+  Initialize one MPI
+
+  </details>
 
   **C implementation:** [bignum.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-181)
 
@@ -4092,6 +5580,13 @@ Settings control subsequent work; a callback connects an event to an application
 
   Success gives 1. On failure `status` retains the original diagnostic code.
 
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set value from integer
+
+  </details>
+
   **C implementation:** [bignum.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-377)
 
   Source: [bignum.c:374](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/library/bignum.c#L374) · [bignum.h:375](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/mbedtls/include/mbedtls/bignum.h#L375)
@@ -4113,6 +5608,17 @@ Settings control subsequent work; a callback connects an event to an application
   ```lm2
   crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
   ```
+
+  <details>
+  <summary>Details from the library documentation</summary>
+
+  Set a bit to a specific value of 0 or 1
+
+  note: This function will grow the target MPI if necessary to set a
+  bit to `1` in a not yet existing limb. It will not grow if
+  the bit should be set to `0.`
+
+  </details>
 
   **C implementation:** [bignum.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-407)
 

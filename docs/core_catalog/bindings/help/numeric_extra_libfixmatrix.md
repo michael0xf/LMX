@@ -35,6 +35,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_b300240bbb38e718"></a>
 ## `fa16_dot`
 
+Calculates the dotproduct of two vectors of size n. If overflow happens, returns fix16_overflow.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -50,8 +52,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 fix16_t fa16_dot ( const fix16_t * a , uint_fast8_t a_stride , const fix16_t * b , uint_fast8_t b_stride , uint_fast8_t n )
 ```
-
-Calculates the dotproduct of two vectors of size n. If overflow happens, returns fix16_overflow.
 
 **Native result:** `fix16_t`.
 
@@ -71,6 +71,8 @@ Source: [fixarray.h:8](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_c894517d45a4f507"></a>
 ## `fa16_norm`
 
+Calculates the norm of a vector of size n.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -84,10 +86,6 @@ Source: [fixarray.h:8](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 fix16_t fa16_norm ( const fix16_t * a , uint_fast8_t a_stride , uint_fast8_t n )
 ```
-
-Calculates the norm of a vector of size n.
-
-Calculates the norm of a vector
 
 **Native result:** `fix16_t`.
 
@@ -114,6 +112,13 @@ ReadFa16Norm:
 
 Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Calculates the norm of a vector
+
+</details>
+
 **C implementation — source variants:** [fixarray.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=en#line-121) · [fixarray.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=en#line-161)
 
 Source: [fixarray.c:120](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.c#L120) · [fixarray.h:14](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.h#L14) · [fixarray.h:15](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixarray.h#L15)
@@ -123,6 +128,8 @@ Source: [fixarray.c:120](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 <a id="method-capi_4640c8884ca5e34b"></a>
 ## `fa16_unalias`
+
+Unalias function arguments using a temporary storage if necessary (not really related to arrays, but common to fixquat/fixvector/fixmatrix)
 
 ### Arguments
 
@@ -137,8 +144,6 @@ Source: [fixarray.c:120](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 ```c
 void fa16_unalias ( void * dest , void * * a , void * * b , void * tmp , unsigned size )
 ```
-
-Unalias function arguments using a temporary storage if necessary (not really related to arrays, but common to fixquat/fixvector/fixmatrix)
 
 **Native result:** `void`.
 
@@ -158,6 +163,8 @@ Source: [fixarray.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 <a id="method-capi_9b5f724e8d4e66de"></a>
 ## `mf16_add`
 
+In addition and subtraction, a = dest and b = dest are allowed.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -169,8 +176,6 @@ Source: [fixarray.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 ```c
 void mf16_add ( mf16 * dest , const mf16 * a , const mf16 * b )
 ```
-
-In addition and subtraction, a = dest and b = dest are allowed.
 
 **Native result:** `void`.
 
@@ -190,6 +195,8 @@ Source: [fixmatrix.h:80](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 <a id="method-capi_eeddb47ff9c38534"></a>
 ## `mf16_cholesky`
 
+Cholesky decomposition of a symmetric positive-definite matrix (matrix square root)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -201,7 +208,16 @@ Source: [fixmatrix.h:80](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 void mf16_cholesky ( mf16 * dest , const mf16 * matrix )
 ```
 
-Cholesky decomposition of a symmetric positive-definite matrix (matrix square root)
+**Native result:** `void`.
+
+**Call shape [`mf16_cholesky`](../math.lm2#L33579):**
+
+```lm2
+math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Finds L so that L L' = A and L is lower triangular.
 
@@ -220,13 +236,7 @@ Dest and matrix can alias.
 Cholesky decomposition *
 ************************
 
-**Native result:** `void`.
-
-**Call shape [`mf16_cholesky`](../math.lm2#L33579):**
-
-```lm2
-math\linear\libfixmatrix\mf16_cholesky(input_dest input_matrix)
-```
+</details>
 
 **C implementation:** [fixmatrix.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-410)
 
@@ -268,6 +278,8 @@ Source: [fixmatrix.h:91](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 <a id="method-capi_d47daf5b099cb261"></a>
 ## `mf16_fill`
 
+Initialization functions. These expect rows and column counts to be set be the caller, everything else is initialized by the functions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -278,14 +290,6 @@ Source: [fixmatrix.h:91](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 ```c
 void mf16_fill ( mf16 * dest , fix16_t value )
 ```
-
-Initialization functions. These expect rows and column counts to be set be the caller, everything else is initialized by the functions.
-
-Fill all the entries with the same value, and clear error status.
-
-*************************
-Initialization functions *
-**************************
 
 **Native result:** `void`.
 
@@ -308,6 +312,17 @@ if: hasItem
 
 Initialise `calls` to zero before processing. An empty queue leaves the count unchanged.
 
+<details>
+<summary>Details from the library documentation</summary>
+
+Fill all the entries with the same value, and clear error status.
+
+*************************
+Initialization functions *
+**************************
+
+</details>
+
 **C implementation:** [fixmatrix.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-8)
 
 Source: [fixmatrix.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.c#L4) · [fixmatrix.h:62](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L62) · [fixmatrix.h:66](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583e4fe1fa27ba2e0ec55970f73a1b1e6928b/fixmatrix.h#L66)
@@ -317,6 +332,8 @@ Source: [fixmatrix.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 
 <a id="method-capi_815efb4ef6d87d4e"></a>
 ## `mf16_fill_diagonal`
+
+Fill the diagonal entries with the given value and everything else with zeroes, and clear error status.
 
 ### Arguments
 
@@ -328,8 +345,6 @@ Source: [fixmatrix.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d5
 ```c
 void mf16_fill_diagonal ( mf16 * dest , fix16_t value )
 ```
-
-Fill the diagonal entries with the given value and everything else with zeroes, and clear error status.
 
 **Native result:** `void`.
 
@@ -349,6 +364,8 @@ Source: [fixmatrix.h:68](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 <a id="method-capi_dabeddf574585582"></a>
 ## `mf16_invert_lt`
 
+Matrix inversion of a matrix through its lower triangular decomposition.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -360,7 +377,16 @@ Source: [fixmatrix.h:68](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 void mf16_invert_lt ( mf16 * dest , const mf16 * matrix )
 ```
 
-Matrix inversion of a matrix through its lower triangular decomposition.
+**Native result:** `void`.
+
+**Call shape [`mf16_invert_lt`](../math.lm2#L33586):**
+
+```lm2
+math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Finds inv(A) through L, so that A inv(A) = I and I is the identitiy matrix
 and L a lower triangular matrix such that L L' = A.
@@ -376,13 +402,7 @@ Dest and matrix can alias.
 Lower-triangular matrix inverse *
 ********************************
 
-**Native result:** `void`.
-
-**Call shape [`mf16_invert_lt`](../math.lm2#L33586):**
-
-```lm2
-math\linear\libfixmatrix\mf16_invert_lt(input_dest input_matrix)
-```
+</details>
 
 **C implementation:** [fixmatrix.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-488)
 
@@ -393,6 +413,8 @@ Source: [fixmatrix.c:484](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 <a id="method-capi_6cf9b89544559a6a"></a>
 ## `mf16_mul`
+
+Operations between two matrices
 
 ### Arguments
 
@@ -406,12 +428,6 @@ Source: [fixmatrix.c:484](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 void mf16_mul ( mf16 * dest , const mf16 * a , const mf16 * b )
 ```
 
-Operations between two matrices
-
-******************************
-Operations between 2 matrices *
-*******************************
-
 **Native result:** `void`.
 
 **Call shape [`mf16_mul`](../math.lm2#L33636):**
@@ -419,6 +435,15 @@ Operations between 2 matrices *
 ```lm2
 math\linear\libfixmatrix\mf16_mul(input_dest input_a input_b)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+******************************
+Operations between 2 matrices *
+*******************************
+
+</details>
 
 **C implementation:** [fixmatrix.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-39)
 
@@ -429,6 +454,8 @@ Source: [fixmatrix.c:35](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 <a id="method-capi_1b658dde67f7005f"></a>
 ## `mf16_mul_at`
+
+Multiply transpose of at with b
 
 ### Arguments
 
@@ -441,8 +468,6 @@ Source: [fixmatrix.c:35](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 ```c
 void mf16_mul_at ( mf16 * dest , const mf16 * at , const mf16 * b )
 ```
-
-Multiply transpose of at with b
 
 **Native result:** `void`.
 
@@ -462,6 +487,8 @@ Source: [fixmatrix.c:70](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 <a id="method-capi_e750a3b914e05c59"></a>
 ## `mf16_mul_bt`
 
+Multiply a with transpose of bt
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -473,8 +500,6 @@ Source: [fixmatrix.c:70](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 ```c
 void mf16_mul_bt ( mf16 * dest , const mf16 * a , const mf16 * bt )
 ```
-
-Multiply a with transpose of bt
 
 **Native result:** `void`.
 
@@ -494,6 +519,8 @@ Source: [fixmatrix.h:77](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 <a id="method-capi_8b99ed3c63cc877c"></a>
 ## `mf16_mul_s`
 
+Operations of a matrix and a scalar matrix and dest can alias.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -505,8 +532,6 @@ Source: [fixmatrix.h:77](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 ```c
 void mf16_mul_s ( mf16 * dest , const mf16 * matrix , fix16_t scalar )
 ```
-
-Operations of a matrix and a scalar matrix and dest can alias.
 
 **Native result:** `void`.
 
@@ -526,6 +551,8 @@ Source: [fixmatrix.h:88](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 <a id="method-capi_430c6b6cd34a0b11"></a>
 ## `mf16_qr_decomposition`
 
+QR-decomposition of a matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -539,7 +566,16 @@ Source: [fixmatrix.h:88](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 void mf16_qr_decomposition ( mf16 * q , mf16 * r , const mf16 * matrix , int reorthogonalize )
 ```
 
-QR-decomposition of a matrix
+**Native result:** `void`.
+
+**Call shape [`mf16_qr_decomposition`](../math.lm2#L33716):**
+
+```lm2
+math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
+```
+
+<details>
+<summary>Details from the library documentation</summary>
 
 Finds Q and R so that QR = A and Q is orthogonal and R is upper triangular.
 
@@ -559,13 +595,7 @@ rarely improve precision.
 In mf16_qr_decomposition, q and matrix, or alternatively, r and matrix
 may alias i.e. point to the same memory location.
 
-**Native result:** `void`.
-
-**Call shape [`mf16_qr_decomposition`](../math.lm2#L33716):**
-
-```lm2
-math\linear\libfixmatrix\mf16_qr_decomposition(input_q input_r input_matrix input_reorthogonalize)
-```
+</details>
 
 **C implementation:** [fixmatrix.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-282)
 
@@ -576,6 +606,8 @@ Source: [fixmatrix.h:93](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 
 <a id="method-capi_3ad3cbe1f15c479f"></a>
 ## `mf16_solve`
+
+Solving a system of linear equations Ax = b, or equivalently, left division A\b, using QR-decomposition. matrix is the b and x is stored to dest. Dest can alias with matrix or q, but not with r. matrix may have multiple columns, which are then solved independently. If you really really want and think that it is a good idea to invert matrices, you can do it by passing identity matrix as 'matrix'.
 
 ### Arguments
 
@@ -589,8 +621,6 @@ Source: [fixmatrix.h:93](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 ```c
 void mf16_solve ( mf16 * dest , const mf16 * q , const mf16 * r , const mf16 * matrix )
 ```
-
-Solving a system of linear equations Ax = b, or equivalently, left division A\b, using QR-decomposition. matrix is the b and x is stored to dest. Dest can alias with matrix or q, but not with r. matrix may have multiple columns, which are then solved independently. If you really really want and think that it is a good idea to invert matrices, you can do it by passing identity matrix as 'matrix'.
 
 **Native result:** `void`.
 
@@ -640,6 +670,8 @@ Source: [fixmatrix.h:82](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 <a id="method-capi_19748d40ecea5ec3"></a>
 ## `mf16_transpose`
 
+Operations on a single matrix matrix and dest can alias.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -651,12 +683,6 @@ Source: [fixmatrix.h:82](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 void mf16_transpose ( mf16 * dest , const mf16 * matrix )
 ```
 
-Operations on a single matrix matrix and dest can alias.
-
-******************************
-Operations on a single matrix *
-*******************************
-
 **Native result:** `void`.
 
 **Call shape [`mf16_transpose`](../math.lm2#L33593):**
@@ -664,6 +690,15 @@ Operations on a single matrix *
 ```lm2
 math\linear\libfixmatrix\mf16_transpose(input_dest input_matrix)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+******************************
+Operations on a single matrix *
+*******************************
+
+</details>
 
 **C implementation:** [fixmatrix.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixmatrix.c&lang=en#line-176)
 
@@ -674,6 +709,8 @@ Source: [fixmatrix.c:172](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 
 <a id="method-capi_53fa2f5972d1b2e0"></a>
 ## `print_fix16_t`
+
+All print_*() functions have interface similar to fprintf().
 
 ### Arguments
 
@@ -687,8 +724,6 @@ Source: [fixmatrix.c:172](https://github.com/PetteriAimonen/libfixmatrix/blob/a8
 ```c
 void print_fix16_t ( FILE * stream , fix16_t value , uint_fast8_t width , uint_fast8_t decimals )
 ```
-
-All print_*() functions have interface similar to fprintf().
 
 **Native result:** `void`.
 
@@ -824,6 +859,8 @@ Source: [fixstring.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 <a id="method-capi_7e5420bcffd72436"></a>
 ## `qf16_add`
 
+Add two quaternions, dest = q + r
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -835,8 +872,6 @@ Source: [fixstring.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d
 ```c
 void qf16_add ( qf16 * dest , const qf16 * q , const qf16 * r )
 ```
-
-Add two quaternions, dest = q + r
 
 **Native result:** `void`.
 
@@ -856,6 +891,8 @@ Source: [fixquat.h:23](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_2449dd299436a853"></a>
 ## `qf16_avg`
 
+Weighted average of two quaternions Think of it as q = w * q1 + (1 - w) * q2, but the internal algorithm considers attitudes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -869,11 +906,6 @@ Source: [fixquat.h:23](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 void qf16_avg ( qf16 * dest , const qf16 * q1 , const qf16 * q2 , fix16_t weight )
 ```
 
-Weighted average of two quaternions Think of it as q = w * q1 + (1 - w) * q2, but the internal algorithm considers attitudes.
-
-Weighted average
-See http://www.acsu.buffalo.edu/~johnc/ave_sfm07.pdf
-
 **Native result:** `void`.
 
 **Call shape [`qf16_avg`](../math.lm2#L33809):**
@@ -881,6 +913,14 @@ See http://www.acsu.buffalo.edu/~johnc/ave_sfm07.pdf
 ```lm2
 math\linear\libfixmatrix\qf16_avg(input_dest input_q1 input_q2 input_weight)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Weighted average
+See http://www.acsu.buffalo.edu/~johnc/ave_sfm07.pdf
+
+</details>
 
 **C implementation:** [fixquat.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-89)
 
@@ -892,6 +932,8 @@ Source: [fixquat.c:87](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_424ff4a7a943b459"></a>
 ## `qf16_conj`
 
+Conjugate of quaternion
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -902,8 +944,6 @@ Source: [fixquat.c:87](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 void qf16_conj ( qf16 * dest , const qf16 * q )
 ```
-
-Conjugate of quaternion
 
 **Native result:** `void`.
 
@@ -923,6 +963,8 @@ Source: [fixquat.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583
 <a id="method-capi_0d7ed99fafeb573e"></a>
 ## `qf16_div_s`
 
+Divide quaternion by scalar
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -934,8 +976,6 @@ Source: [fixquat.c:4](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d583
 ```c
 void qf16_div_s ( qf16 * dest , const qf16 * q , fix16_t s )
 ```
-
-Divide quaternion by scalar
 
 **Native result:** `void`.
 
@@ -955,6 +995,8 @@ Source: [fixquat.c:42](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_b8b10c164bbc214e"></a>
 ## `qf16_dot`
 
+Dot product of two quaternions
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -967,8 +1009,6 @@ Source: [fixquat.c:42](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 fix16_t qf16_dot ( const qf16 * q , const qf16 * r )
 ```
-
-Dot product of two quaternions
 
 **Native result:** `fix16_t`.
 
@@ -988,6 +1028,8 @@ Source: [fixquat.h:32](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_46412928403c9f3d"></a>
 ## `qf16_from_axis_angle`
 
+Unit quaternion from axis and angle. Axis should have unit length and angle in radians.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -999,8 +1041,6 @@ Source: [fixquat.h:32](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 void qf16_from_axis_angle ( qf16 * dest , const v3d * axis , fix16_t angle )
 ```
-
-Unit quaternion from axis and angle. Axis should have unit length and angle in radians.
 
 **Native result:** `void`.
 
@@ -1050,6 +1090,8 @@ Source: [fixquat.h:58](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_8ec9bb6f01782916"></a>
 ## `qf16_mul`
 
+Multiply two quaternions, dest = q * r.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1062,10 +1104,6 @@ Source: [fixquat.h:58](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 void qf16_mul ( qf16 * dest , const qf16 * q , const qf16 * r )
 ```
 
-Multiply two quaternions, dest = q * r.
-
-Multiply two quaternions, dest = a * b.
-
 **Native result:** `void`.
 
 **Call shape [`qf16_mul`](../math.lm2#L33792):**
@@ -1073,6 +1111,13 @@ Multiply two quaternions, dest = a * b.
 ```lm2
 math\linear\libfixmatrix\qf16_mul(input_dest input_q input_r)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Multiply two quaternions, dest = a * b.
+
+</details>
 
 **C implementation:** [fixquat.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-14)
 
@@ -1083,6 +1128,8 @@ Source: [fixquat.c:13](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 <a id="method-capi_7c4add17fbb1e0a8"></a>
 ## `qf16_mul_s`
+
+Multiply quaternion by scalar
 
 ### Arguments
 
@@ -1095,8 +1142,6 @@ Source: [fixquat.c:13](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 void qf16_mul_s ( qf16 * dest , const qf16 * q , fix16_t s )
 ```
-
-Multiply quaternion by scalar
 
 **Native result:** `void`.
 
@@ -1116,6 +1161,8 @@ Source: [fixquat.c:33](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_5ca2106055515a97"></a>
 ## `qf16_norm`
 
+Quaternion norm
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1127,8 +1174,6 @@ Source: [fixquat.c:33](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 fix16_t qf16_norm ( const qf16 * q )
 ```
-
-Quaternion norm
 
 **Native result:** `fix16_t`.
 
@@ -1148,6 +1193,8 @@ Source: [fixquat.c:56](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_ab3d6b934ae953d0"></a>
 ## `qf16_normalize`
 
+Normalize quaternion
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1158,8 +1205,6 @@ Source: [fixquat.c:56](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 void qf16_normalize ( qf16 * dest , const qf16 * q )
 ```
-
-Normalize quaternion
 
 **Native result:** `void`.
 
@@ -1179,6 +1224,8 @@ Source: [fixquat.c:62](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_f7e0c40787bdfe37"></a>
 ## `qf16_pow`
 
+Quaternion power (exponentation)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1191,10 +1238,6 @@ Source: [fixquat.c:62](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 void qf16_pow ( qf16 * dest , const qf16 * q , fix16_t power )
 ```
 
-Quaternion power (exponentation)
-
-Quaternion power
-
 **Native result:** `void`.
 
 **Call shape [`qf16_pow`](../math.lm2#L33749):**
@@ -1202,6 +1245,13 @@ Quaternion power
 ```lm2
 math\linear\libfixmatrix\qf16_pow(input_dest input_q input_power)
 ```
+
+<details>
+<summary>Details from the library documentation</summary>
+
+Quaternion power
+
+</details>
 
 **C implementation:** [fixquat.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixquat.c&lang=en#line-69)
 
@@ -1212,6 +1262,8 @@ Source: [fixquat.c:68](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 
 <a id="method-capi_adf80ad7aeb7cb19"></a>
 ## `qf16_rotate`
+
+Rotate vector using quaternion
 
 ### Arguments
 
@@ -1224,8 +1276,6 @@ Source: [fixquat.c:68](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 void qf16_rotate ( v3d * dest , const qf16 * q , const v3d * v )
 ```
-
-Rotate vector using quaternion
 
 **Native result:** `void`.
 
@@ -1245,6 +1295,8 @@ Source: [fixquat.h:55](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_e895db2fac699dbc"></a>
 ## `qf16_to_matrix`
 
+Unit quaternion to rotation matrix
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1255,8 +1307,6 @@ Source: [fixquat.h:55](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 void qf16_to_matrix ( mf16 * dest , const qf16 * q )
 ```
-
-Unit quaternion to rotation matrix
 
 **Native result:** `void`.
 
@@ -1305,6 +1355,8 @@ Source: [fixquat.h:66](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 <a id="method-capi_bb07c74937b31e4f"></a>
 ## `v2d_add`
 
+Basic arithmetic
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1316,8 +1368,6 @@ Source: [fixquat.h:66](https://github.com/PetteriAimonen/libfixmatrix/blob/a8d58
 ```c
 void v2d_add ( v2d * dest , const v2d * a , const v2d * b )
 ```
-
-Basic arithmetic
 
 **Native result:** `void`.
 
@@ -1367,6 +1417,8 @@ Source: [fixvector2d.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 <a id="method-capi_0200870c1a405c7c"></a>
 ## `v2d_dot`
 
+Dot product
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1379,8 +1431,6 @@ Source: [fixvector2d.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 ```c
 fix16_t v2d_dot ( const v2d * a , const v2d * b )
 ```
-
-Dot product
 
 **Native result:** `fix16_t`.
 
@@ -1430,6 +1480,8 @@ Source: [fixvector2d.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 <a id="method-capi_116d8407d7e2e312"></a>
 ## `v2d_norm`
 
+Norm
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1441,8 +1493,6 @@ Source: [fixvector2d.h:16](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 ```c
 fix16_t v2d_norm ( const v2d * a )
 ```
-
-Norm
 
 **Native result:** `fix16_t`.
 
@@ -1506,6 +1556,8 @@ Source: [fixvector2d.h:21](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 <a id="method-capi_8e0f0da3ab9f40da"></a>
 ## `v2d_rotate`
 
+Rotation (positive direction = counter-clockwise, angle in radians)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1517,8 +1569,6 @@ Source: [fixvector2d.h:21](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 ```c
 void v2d_rotate ( v2d * dest , const v2d * a , fix16_t angle )
 ```
-
-Rotation (positive direction = counter-clockwise, angle in radians)
 
 **Native result:** `void`.
 
@@ -1568,6 +1618,8 @@ Source: [fixvector2d.h:15](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 <a id="method-capi_001a2a64d8f1e3ef"></a>
 ## `v3d_add`
 
+Basic arithmetic
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1579,8 +1631,6 @@ Source: [fixvector2d.h:15](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 ```c
 void v3d_add ( v3d * dest , const v3d * a , const v3d * b )
 ```
-
-Basic arithmetic
 
 **Native result:** `void`.
 
@@ -1600,6 +1650,8 @@ Source: [fixvector3d.h:14](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 <a id="method-capi_b0f9f67632c9f374"></a>
 ## `v3d_cross`
 
+Cross product
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1611,8 +1663,6 @@ Source: [fixvector3d.h:14](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 ```c
 void v3d_cross ( v3d * dest , const v3d * a , const v3d * b )
 ```
-
-Cross product
 
 **Native result:** `void`.
 
@@ -1662,6 +1712,8 @@ Source: [fixvector3d.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 <a id="method-capi_d2a7f51042d2c690"></a>
 ## `v3d_dot`
 
+Dot product
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1674,8 +1726,6 @@ Source: [fixvector3d.h:18](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 ```c
 fix16_t v3d_dot ( const v3d * a , const v3d * b )
 ```
-
-Dot product
 
 **Native result:** `fix16_t`.
 
@@ -1725,6 +1775,8 @@ Source: [fixvector3d.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 <a id="method-capi_b0bf8822bf94a129"></a>
 ## `v3d_norm`
 
+Norm
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1736,8 +1788,6 @@ Source: [fixvector3d.h:17](https://github.com/PetteriAimonen/libfixmatrix/blob/a
 ```c
 fix16_t v3d_norm ( const v3d * a )
 ```
-
-Norm
 
 **Native result:** `fix16_t`.
 

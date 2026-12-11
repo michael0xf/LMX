@@ -59,6 +59,8 @@ image\gifdec\gd_close_gif(input_gif)
 <a id="method-capi_d4936fc32c91ea9e"></a>
 ## `gd_get_frame`
 
+Вернуть 1, если получен frame; 0, если есть прицеп GIF; -1 в случае ошибки.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -70,8 +72,6 @@ image\gifdec\gd_close_gif(input_gif)
 ```c
 int gd_get_frame ( gd_GIF * gif )
 ```
-
-Вернуть 1, если получен frame; 0, если есть прицеп GIF; -1 в случае ошибки.
 
 **Нативный результат:** `int`.
 

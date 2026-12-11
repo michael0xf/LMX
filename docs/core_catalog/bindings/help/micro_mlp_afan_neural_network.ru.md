@@ -243,6 +243,8 @@ double: difference observed - reference
 <a id="method-capi_f72c89f5c15a80d2"></a>
 ## `create_network`
 
+Создано afan на 2024/7/6.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -257,8 +259,6 @@ double: difference observed - reference
 ```c
 NeuralNetwork * create_network ( int num_layers , const int * neurons_per_layer , ActivationFunction activation , LossFunction lossFunction )
 ```
-
-Создано afan на 2024/7/6.
 
 **Нативный результат:** `NeuralNetwork *`.
 

@@ -34,6 +34,8 @@ TileNumber:
 <a id="method-capi_e09e1a54bf4a5f1f"></a>
 ## `cute_tiled_free_external_tileset`
 
+Освободите всю динамическую memory, связанную с этим внешним набором плиток.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -43,8 +45,6 @@ TileNumber:
 ```c
 void cute_tiled_free_external_tileset ( cute_tiled_tileset_t * tileset )
 ```
-
-Освободите всю динамическую memory, связанную с этим внешним набором плиток.
 
 **Нативный результат:** `void`.
 
@@ -64,6 +64,8 @@ document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
 <a id="method-capi_b46b2bb3d9a209b6"></a>
 ## `cute_tiled_free_map`
 
+Освободите всю динамическую memory, связанную с этой картой.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -73,8 +75,6 @@ document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
 ```c
 void cute_tiled_free_map ( cute_tiled_map_t * map )
 ```
-
-Освободите всю динамическую memory, связанную с этой картой.
 
 **Нативный результат:** `void`.
 
@@ -107,6 +107,8 @@ if: releasePending
 <a id="method-capi_0a9c35c8175b407f"></a>
 ## `cute_tiled_get_flags`
 
+Помощник для обработки данных тайла в /ref `cute_tiled_layer_t` `data`. flag хранятся в array GID `data` для переворачивания изображения. Получает все три type flag.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -119,8 +121,6 @@ if: releasePending
 ```c
 static CUTE_TILED_INLINE void cute_tiled_get_flags ( int tile_data_gid , int * flip_horizontal , int * flip_vertical , int * flip_diagonal )
 ```
-
-Помощник для обработки данных тайла в /ref `cute_tiled_layer_t` `data`. flag хранятся в array GID `data` для переворачивания изображения. Получает все три type flag.
 
 **Нативный результат:** `CUTE_TILED_INLINE void`.
 
@@ -140,6 +140,8 @@ document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_hori
 <a id="method-capi_bacd8d415d2c5c6e"></a>
 ## `cute_tiled_load_external_tileset`
 
+Загрузите внешний набор тайлов с диска, помещенный в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -153,10 +155,6 @@ document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_hori
 cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , void * mem_ctx )
 ```
 
-Загрузите внешний набор тайлов с диска, помещенный в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
-
-Обратите внимание, что эта function *совершенно необязательна* и полезна только в том случае, если вы хотите намеренно загружать наборы тайлов извне с вашей карты. Если да, рассмотрите возможность определения `CUTE_TILED_NO_EXTERNAL_TILESET_WARNING`, чтобы отключить предупреждения об отсутствии встроенных наборов плиток.
-
 **Нативный результат:** `cute_tiled_tileset_t *`.
 
 **Форма вызова [`cute_tiled_load_external_tileset`](../document.lm2#L66669):**
@@ -164,6 +162,13 @@ cute_tiled_tileset_t * cute_tiled_load_external_tileset ( const char * path , vo
 ```lm2
 document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что эта function *совершенно необязательна* и полезна только в том случае, если вы хотите намеренно загружать наборы тайлов извне с вашей карты. Если да, рассмотрите возможность определения `CUTE_TILED_NO_EXTERNAL_TILESET_WARNING`, чтобы отключить предупреждения об отсутствии встроенных наборов плиток.
+
+</details>
 
 **Реализация в заголовке:** [cute_tiled.h:3146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3146)
 
@@ -174,6 +179,8 @@ document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ct
 
 <a id="method-capi_f7d52b32b7b8e664"></a>
 ## `cute_tiled_load_external_tileset_from_memory`
+
+Загрузите внешний набор тайлов из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
 ### Аргументы
 
@@ -189,10 +196,6 @@ document\map\cute_tiled\cute_tiled_load_external_tileset(input_path input_mem_ct
 cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
 ```
 
-Загрузите внешний набор тайлов из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
-
-Обратите внимание, что эта function *совершенно необязательна* и полезна только в том случае, если вы хотите намеренно загружать наборы тайлов извне с вашей карты. Если да, рассмотрите возможность определения `CUTE_TILED_NO_EXTERNAL_TILESET_WARNING`, чтобы отключить предупреждения об отсутствии встроенных наборов плиток.
-
 **Нативный результат:** `cute_tiled_tileset_t *`.
 
 **Форма вызова [`cute_tiled_load_external_tileset_from_memory`](../document.lm2#L66698):**
@@ -200,6 +203,13 @@ cute_tiled_tileset_t * cute_tiled_load_external_tileset_from_memory ( const void
 ```lm2
 document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memory input_size_in_bytes input_mem_ctx)
 ```
+
+<details>
+<summary>Подробности из документации библиотеки</summary>
+
+Обратите внимание, что эта function *совершенно необязательна* и полезна только в том случае, если вы хотите намеренно загружать наборы тайлов извне с вашей карты. Если да, рассмотрите возможность определения `CUTE_TILED_NO_EXTERNAL_TILESET_WARNING`, чтобы отключить предупреждения об отсутствии встроенных наборов плиток.
+
+</details>
 
 **Реализация в заголовке:** [cute_tiled.h:3163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=ru#line-3163)
 
@@ -210,6 +220,8 @@ document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memor
 
 <a id="method-capi_30a34d217c53af01"></a>
 ## `cute_tiled_load_map_from_file`
+
+Загрузите карту с диска, помещенную в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
 ### Аргументы
 
@@ -223,8 +235,6 @@ document\map\cute_tiled\cute_tiled_load_external_tileset_from_memory(input_memor
 ```c
 cute_tiled_map_t * cute_tiled_load_map_from_file ( const char * path , void * mem_ctx )
 ```
-
-Загрузите карту с диска, помещенную в выделенную heap memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
 **Нативный результат:** `cute_tiled_map_t *`.
 
@@ -244,6 +254,8 @@ document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
 <a id="method-capi_597aeaa91faaf2d4"></a>
 ## `cute_tiled_load_map_from_memory`
 
+Загрузите карту из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -257,8 +269,6 @@ document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
 ```c
 cute_tiled_map_t * cute_tiled_load_map_from_memory ( const void * memory , int size_in_bytes , void * mem_ctx )
 ```
-
-Загрузите карту из memory. `mem_ctx` может быть NULL. Он используется для пользовательских распределений.
 
 **Нативный результат:** `cute_tiled_map_t *`.
 
@@ -278,6 +288,8 @@ document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_
 <a id="method-capi_62d9235ce830da8d"></a>
 ## `cute_tiled_reverse_layers`
 
+Меняет порядок слоев на обратный, поэтому они отображаются в порядке, обратном тому, который отображается в редакторе плиток.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -287,8 +299,6 @@ document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_
 ```c
 void cute_tiled_reverse_layers ( cute_tiled_map_t * map )
 ```
-
-Меняет порядок слоев на обратный, поэтому они отображаются в порядке, обратном тому, который отображается в редакторе плиток.
 
 **Нативный результат:** `void`.
 
@@ -308,6 +318,8 @@ document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
 <a id="method-capi_1ff8f679298e1845"></a>
 ## `cute_tiled_unset_flags`
 
+Помощник для обработки данных фрагмента в /ref `cute_tiled_layer_t` `data`. Снимает все flag переворачивания изображения в старшем bit /p `tile_data_gid`.
+
 ### Аргументы
 
 | Имя | Тип LMX | Назначение |
@@ -319,8 +331,6 @@ document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
 ```c
 static CUTE_TILED_INLINE int cute_tiled_unset_flags ( int tile_data_gid )
 ```
-
-Помощник для обработки данных фрагмента в /ref `cute_tiled_layer_t` `data`. Снимает все flag переворачивания изображения в старшем bit /p `tile_data_gid`.
 
 **Нативный результат:** `CUTE_TILED_INLINE int`.
 

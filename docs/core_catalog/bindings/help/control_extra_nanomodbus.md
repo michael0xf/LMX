@@ -34,6 +34,8 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 <a id="method-capi_63c99a8e5a69fb81"></a>
 ## `nmbs_callbacks_create`
 
+Create a new nmbs_callbacks struct.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -43,8 +45,6 @@ In a call shape, a name starting with `input_` stands for a value in the argumen
 ```c
 void nmbs_callbacks_create ( nmbs_callbacks * callbacks )
 ```
-
-Create a new nmbs_callbacks struct.
 
 **Native result:** `void`.
 
@@ -64,6 +64,8 @@ Source: [nanomodbus.h:305](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_fa0c996e9eac46f4"></a>
 ## `nmbs_client_create`
 
+Create a new Modbus client.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -76,8 +78,6 @@ Source: [nanomodbus.h:305](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_client_create ( nmbs_t * nmbs , const nmbs_platform_conf * platform_conf )
 ```
-
-Create a new Modbus client.
 
 **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
@@ -97,6 +97,8 @@ Source: [nanomodbus.h:338](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_bce7824b23c58671"></a>
 ## `nmbs_crc_calc`
 
+Calculate the Modbus CRC of some data.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -110,8 +112,6 @@ Source: [nanomodbus.h:338](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 uint16_t nmbs_crc_calc ( const uint8_t * data , uint32_t length , void * arg )
 ```
-
-Calculate the Modbus CRC of some data.
 
 **Native result:** `uint16_t`.
 
@@ -131,6 +131,8 @@ Source: [nanomodbus.h:541](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_148e00fd8ed9464d"></a>
 ## `nmbs_platform_conf_create`
 
+Create a new nmbs_platform_conf struct.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -140,8 +142,6 @@ Source: [nanomodbus.h:541](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 void nmbs_platform_conf_create ( nmbs_platform_conf * platform_conf )
 ```
-
-Create a new nmbs_platform_conf struct.
 
 **Native result:** `void`.
 
@@ -161,6 +161,8 @@ Source: [nanomodbus.h:293](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_6333411f696f30d9"></a>
 ## `nmbs_read_coils`
 
+Send a FC 01 (0x01) Read Coils request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -175,8 +177,6 @@ Source: [nanomodbus.h:293](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield coils_out )
 ```
-
-Send a FC 01 (0x01) Read Coils request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -196,6 +196,8 @@ Source: [nanomodbus.h:352](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_16c74b04ce969c29"></a>
 ## `nmbs_read_device_identification`
 
+Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to retrieve a single Object Id value (Read Device ID code 4)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -210,8 +212,6 @@ Source: [nanomodbus.h:352](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_device_identification ( nmbs_t * nmbs , uint8_t object_id , char * buffer , uint8_t buffer_length )
 ```
-
-Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to retrieve a single Object Id value (Read Device ID code 4)
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -231,6 +231,8 @@ Source: [nanomodbus.h:510](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_ffb2855e26f471c4"></a>
 ## `nmbs_read_device_identification_basic`
 
+Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Basic Object Id values (Read Device ID code 1)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -246,8 +248,6 @@ Source: [nanomodbus.h:510](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_device_identification_basic ( nmbs_t * nmbs , char * vendor_name , char * product_code , char * major_minor_revision , uint8_t buffers_length )
 ```
-
-Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Basic Object Id values (Read Device ID code 1)
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -267,6 +267,8 @@ Source: [nanomodbus.h:469](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_78416b4a0135c0fb"></a>
 ## `nmbs_read_device_identification_extended`
 
+Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Extended Object Id values (Read Device ID code 3)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -284,8 +286,6 @@ Source: [nanomodbus.h:469](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_device_identification_extended ( nmbs_t * nmbs , uint8_t object_id_start , uint8_t * ids , char * * buffers , uint8_t ids_length , uint8_t buffer_length , uint8_t * objects_count_out )
 ```
-
-Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Extended Object Id values (Read Device ID code 3)
 
 **Result:** NMBS_ERROR_NONE if successful, NMBS_INVALID_ARGUMENT if buffers_count is less than retrieved Object Ids count,
 other errors otherwise.
@@ -306,6 +306,8 @@ Source: [nanomodbus.h:494](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_eaa752d188749f18"></a>
 ## `nmbs_read_device_identification_regular`
 
+Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Regular Object Id values (Read Device ID code 2)
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -322,8 +324,6 @@ Source: [nanomodbus.h:494](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_device_identification_regular ( nmbs_t * nmbs , char * vendor_url , char * product_name , char * model_name , char * user_application_name , uint8_t buffers_length )
 ```
-
-Send a FC 43 / 14 (0x2B / 0x0E) Read Device Identification to read all Regular Object Id values (Read Device ID code 2)
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -343,6 +343,8 @@ Source: [nanomodbus.h:481](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_896bc9e7db416b69"></a>
 ## `nmbs_read_discrete_inputs`
 
+Send a FC 02 (0x02) Read Discrete Inputs request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -357,8 +359,6 @@ Source: [nanomodbus.h:481](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_discrete_inputs ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , nmbs_bitfield inputs_out )
 ```
-
-Send a FC 02 (0x02) Read Discrete Inputs request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -378,6 +378,8 @@ Source: [nanomodbus.h:362](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_9e0077755d086aae"></a>
 ## `nmbs_read_file_record`
 
+Send a FC 20 (0x14) Read File Record
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -393,8 +395,6 @@ Source: [nanomodbus.h:362](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , uint16_t * registers , uint16_t count )
 ```
-
-Send a FC 20 (0x14) Read File Record
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -414,6 +414,8 @@ Source: [nanomodbus.h:430](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_3c2112b0822b51ca"></a>
 ## `nmbs_read_holding_registers`
 
+Send a FC 03 (0x03) Read Holding Registers request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -428,8 +430,6 @@ Source: [nanomodbus.h:430](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_holding_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
 ```
-
-Send a FC 03 (0x03) Read Holding Registers request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -449,6 +449,8 @@ Source: [nanomodbus.h:372](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_8743e02e095efe8b"></a>
 ## `nmbs_read_input_registers`
 
+Send a FC 04 (0x04) Read Input Registers request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -463,8 +465,6 @@ Source: [nanomodbus.h:372](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_input_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , uint16_t * registers_out )
 ```
-
-Send a FC 04 (0x04) Read Input Registers request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -484,6 +484,8 @@ Source: [nanomodbus.h:382](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_14ee930cb1545d43"></a>
 ## `nmbs_read_write_registers`
 
+Send a FC 23 (0x17) Read Write Multiple registers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -501,8 +503,6 @@ Source: [nanomodbus.h:382](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_read_write_registers ( nmbs_t * nmbs , uint16_t read_address , uint16_t read_quantity , uint16_t * registers_out , uint16_t write_address , uint16_t write_quantity , const uint16_t * registers )
 ```
-
-Send a FC 23 (0x17) Read Write Multiple registers
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -522,6 +522,8 @@ Source: [nanomodbus.h:454](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_c6ee27c00e06ebbe"></a>
 ## `nmbs_receive_raw_pdu_response`
 
+Receive a raw response Modbus PDU.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -535,8 +537,6 @@ Source: [nanomodbus.h:454](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_receive_raw_pdu_response ( nmbs_t * nmbs , uint8_t * data_out , uint8_t data_out_len )
 ```
-
-Receive a raw response Modbus PDU.
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -573,6 +573,8 @@ Source: [nanomodbus.h:531](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_0b3db436a56508fa"></a>
 ## `nmbs_send_raw_pdu`
 
+Send a raw Modbus PDU. CRC on RTU will be calculated and sent by this function.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -587,8 +589,6 @@ Source: [nanomodbus.h:531](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_send_raw_pdu ( nmbs_t * nmbs , uint8_t fc , const uint8_t * data , uint16_t data_len )
 ```
-
-Send a raw Modbus PDU. CRC on RTU will be calculated and sent by this function.
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -608,6 +608,8 @@ Source: [nanomodbus.h:520](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_c00a582f5b2df6c3"></a>
 ## `nmbs_server_create`
 
+Create a new Modbus server.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -622,8 +624,6 @@ Source: [nanomodbus.h:520](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_server_create ( nmbs_t * nmbs , uint8_t address_rtu , const nmbs_platform_conf * platform_conf , const nmbs_callbacks * callbacks )
 ```
-
-Create a new Modbus server.
 
 **Result:** NMBS_ERROR_NONE if successful, NMBS_ERROR_INVALID_ARGUMENT otherwise.
 
@@ -643,6 +643,8 @@ Source: [nanomodbus.h:310](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_346021da5466ae43"></a>
 ## `nmbs_server_poll`
 
+Handle incoming requests to the server. This function should be called in a loop in order to serve any incoming request. Its maximum duration, in case of no received request, is the value set with nmbs_set_read_timeout() (unless set to < 0).
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -654,8 +656,6 @@ Source: [nanomodbus.h:310](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_server_poll ( nmbs_t * nmbs )
 ```
-
-Handle incoming requests to the server. This function should be called in a loop in order to serve any incoming request. Its maximum duration, in case of no received request, is the value set with nmbs_set_read_timeout() (unless set to < 0).
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -675,6 +675,8 @@ Source: [nanomodbus.h:321](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_e5d2ecb1ab826809"></a>
 ## `nmbs_set_byte_timeout`
 
+Set the timeout between the reception/transmission of two consecutive bytes.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -685,8 +687,6 @@ Source: [nanomodbus.h:321](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 void nmbs_set_byte_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 ```
-
-Set the timeout between the reception/transmission of two consecutive bytes.
 
 **Native result:** `void`.
 
@@ -706,6 +706,8 @@ Source: [nanomodbus.h:287](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_ef6d0e3a2b01d6ec"></a>
 ## `nmbs_set_callbacks_arg`
 
+Set the pointer to user data argument passed to server request callbacks.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -716,8 +718,6 @@ Source: [nanomodbus.h:287](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 void nmbs_set_callbacks_arg ( nmbs_t * nmbs , void * arg )
 ```
-
-Set the pointer to user data argument passed to server request callbacks.
 
 **Native result:** `void`.
 
@@ -737,6 +737,8 @@ Source: [nanomodbus.h:330](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_9843b2b70f975cfa"></a>
 ## `nmbs_set_destination_rtu_address`
 
+Set the recipient server address of the next request on RTU transport.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -747,8 +749,6 @@ Source: [nanomodbus.h:330](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 void nmbs_set_destination_rtu_address ( nmbs_t * nmbs , uint8_t address )
 ```
-
-Set the recipient server address of the next request on RTU transport.
 
 **Native result:** `void`.
 
@@ -768,6 +768,8 @@ Source: [nanomodbus.h:346](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_c0fef3744b773109"></a>
 ## `nmbs_set_platform_arg`
 
+Set the pointer to user data argument passed to platform functions.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -778,8 +780,6 @@ Source: [nanomodbus.h:346](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 void nmbs_set_platform_arg ( nmbs_t * nmbs , void * arg )
 ```
-
-Set the pointer to user data argument passed to platform functions.
 
 **Native result:** `void`.
 
@@ -799,6 +799,8 @@ Source: [nanomodbus.h:298](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_649c240b0b841837"></a>
 ## `nmbs_set_read_timeout`
 
+Set the request/response timeout. If the target instance is a server, sets the timeout of the nmbs_server_poll() function. If the target instance is a client, sets the response timeout after sending a request. In case of timeout, the called method will return NMBS_ERROR_TIMEOUT.
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -809,8 +811,6 @@ Source: [nanomodbus.h:298](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 void nmbs_set_read_timeout ( nmbs_t * nmbs , int32_t timeout_ms )
 ```
-
-Set the request/response timeout. If the target instance is a server, sets the timeout of the nmbs_server_poll() function. If the target instance is a client, sets the response timeout after sending a request. In case of timeout, the called method will return NMBS_ERROR_TIMEOUT.
 
 **Native result:** `void`.
 
@@ -830,6 +830,8 @@ Source: [nanomodbus.h:278](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_3ba89788dff69a56"></a>
 ## `nmbs_strerror`
 
+Convert a nmbs_error to string
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -841,8 +843,6 @@ Source: [nanomodbus.h:278](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 const char * nmbs_strerror ( nmbs_error error )
 ```
-
-Convert a nmbs_error to string
 
 **Result:** string representation of the error
 
@@ -874,6 +874,8 @@ Source: [nanomodbus.h:549](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_79551df3b5374d3f"></a>
 ## `nmbs_write_file_record`
 
+Send a FC 21 (0x15) Write File Record
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -889,8 +891,6 @@ Source: [nanomodbus.h:549](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_write_file_record ( nmbs_t * nmbs , uint16_t file_number , uint16_t record_number , const uint16_t * registers , uint16_t count )
 ```
-
-Send a FC 21 (0x15) Write File Record
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -910,6 +910,8 @@ Source: [nanomodbus.h:442](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_5869c1097fc90d25"></a>
 ## `nmbs_write_multiple_coils`
 
+Send a FC 15 (0x0F) Write Multiple Coils
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -924,8 +926,6 @@ Source: [nanomodbus.h:442](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_write_multiple_coils ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const nmbs_bitfield coils )
 ```
-
-Send a FC 15 (0x0F) Write Multiple Coils
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -945,6 +945,8 @@ Source: [nanomodbus.h:410](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_d598ed73619d0437"></a>
 ## `nmbs_write_multiple_registers`
 
+Send a FC 16 (0x10) Write Multiple Registers
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -959,8 +961,6 @@ Source: [nanomodbus.h:410](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_write_multiple_registers ( nmbs_t * nmbs , uint16_t address , uint16_t quantity , const uint16_t * registers )
 ```
-
-Send a FC 16 (0x10) Write Multiple Registers
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -980,6 +980,8 @@ Source: [nanomodbus.h:420](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_429f92611ca5076b"></a>
 ## `nmbs_write_single_coil`
 
+Send a FC 05 (0x05) Write Single Coil request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -993,8 +995,6 @@ Source: [nanomodbus.h:420](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_write_single_coil ( nmbs_t * nmbs , uint16_t address , bool value )
 ```
-
-Send a FC 05 (0x05) Write Single Coil request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
@@ -1031,6 +1031,8 @@ Source: [nanomodbus.h:392](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 <a id="method-capi_9660b78995c131cb"></a>
 ## `nmbs_write_single_register`
 
+Send a FC 06 (0x06) Write Single Register request
+
 ### Arguments
 
 | Name | LMX type | Meaning |
@@ -1044,8 +1046,6 @@ Source: [nanomodbus.h:392](https://github.com/debevv/nanoMODBUS/blob/91d6782930e
 ```c
 nmbs_error nmbs_write_single_register ( nmbs_t * nmbs , uint16_t address , uint16_t value )
 ```
-
-Send a FC 06 (0x06) Write Single Register request
 
 **Result:** NMBS_ERROR_NONE if successful, other errors otherwise.
 
